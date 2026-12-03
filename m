@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796336683;
-	b=Xwsk4WoRr8/BdflPX9pxkUrnXCrTCFTVrWnciz1ostj77/Fkc5+9dilS0yYLpSDRy2iI
-	 VZaZ5mSxnH4bf8IM27B3fRG5NLLWfgJX/NQWC+sS7ovePLY+oxieLg31CNx0YTsVCk+i0
-	 Bz3lcxSMoDwc9CgKsRXjnz3MPtkU4X7Ip1EQv0JNOWMNChUeekLaXsBrhTOXTi0XvOYjo
-	 u+zkrLLm26TaxaErScCqplItQzfyyZZDpMEMk/xh5Mf4ciU0TL7MPoSuIlTa/oJJJXxK1
-	 mE/SnqnIZOEDst1DyG947pwJUP89OqYqaXtmTkRuV4Mm7Z3h4gYe0vlw8VdwyJ0sM4w==
+	t=1796337133;
+	b=uuRg2vos0n01IJzsioEXXEKDmFoX7m7R5GKp2Y8UPJjjCAWBWzvadRknA2diNelZZBUE
+	 pyaf6PRPKzUqe7QInVFHOtAAN/GZN0xtKpOI14v9/xbhUSTV0Y9CGfDwd5ajOLQuRi1FB
+	 Soq+tl/LAaDST0G/rLJYGFV/4C26cmo2kcng/oVN6wvbknDzaRBZ0tcG1hQbjGCZNPOwq
+	 NtIiaCK0VT9iDHyO8GPNYKMR4iBelBtKk0NCLbZFGpG49CEdmdOqXo2nZVZklbJ291b1q
+	 j5aHUeS3Jx9PLJbIfSXW05K7IMTXQwPze543NgGdmu7cb2BHaYTxFaJFI4WJr4SkE4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796336683;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=O2ja/OVmLJ0OqQmZTpwk9+qcj8vvNg/p8EmJfRqOoyE=;
-	b=L/rOAQXc+fvPu+LEFPqH8kv007yVdD/Ej/FrPxWTZZ5ZZM8J4wDDiEdqqMpYZRlEcimB
-	 tzwlGCK4TSVb6+bgqT1QWFzUoamZrSW5TxenULpVTOl7Z5uQPqhGsbMddinmXrd0r/O1O
-	 /be/yodab/kR7kNlds6MIxC1m+oMjJV9lNQHOH0QBkSKbRdXLAf3+1g3xyDvOU/dpbPgu
-	 WmTdwLqU/b/MZtw5uc9Sy4gktRI/UJkioJZrJSQVNmi/4KjNZw4Bp6BLLg6D5hlyfS4Gx
-	 qI8aXT3YYJSmY0KcJc+borQBbHXNuqDc4tQR4jNVgADM1ZYIQOGXQlJS/xD2K/BPDHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796337133;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=DXeJh8gmI3xlXg0vTHyGh1qaZInrqs3wjutNkMx7fOY=;
+	b=LbrVXVf4F1OjvgdngcwhPlQJ3IsZjH9lHRzpYVpbwhGHzPXw0pm7J4vFqOsUsEWG4GaE
+	 cnJcpeHoQgJ1f5ExCz0tSkTfiZ8q35ZNGfY8eGxtIovAMqs4BleNKi0yf/A0UF2INEJU4
+	 SAsSQqiGgy2Sl/Lsen2zK8/SmdwQxonc5xS/W6kSUvWo//HPMHoUH9ksgHPcG5xDwI0sM
+	 Wo/LbeenIyZXXWJU59CoRtFVjaCCLRIXU2mzn4Q2T+WviJmTC10bOBKzcSBLaiiHJ85Q3
+	 d8c2SlAGuzk0yvSb9kP1I8EZG774SUXAUYGs9wNmYto1hjYuquNuxx13WaByKamEGvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igqRPdTG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=I3Ft0+ZS;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E15FC606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 22:24:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD48606A336
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 22:32:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CD48606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igqRPdTG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EE1B1F000C2;
-	Thu,  3 Dec 2026 22:24:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796336682;
-	bh=O2ja/OVmLJ0OqQmZTpwk9+qcj8vvNg/p8EmJfRqOoyE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=igqRPdTGqbGgAp6kSqmfW8ghmN3E076oGKMI1G7u9A+hqpfJEe4PqkXsfYhywp7Jw
-	 0Lz4utnQhA2USKzLkKA9eYK1l+2BhT8jeKSIVxY5SI7O3qz68E9RGmA6NeTy18P1sS
-	 t/DmHCxg3G819G13LmUysaLbzhAbQYbEtKYeQez7PBl1Y//INEDgPCpIYAt5sdsUEq
-	 nVK3p9mfsO3sJeSCdfqVmRQeM3wYBgURIa4GsMTi0jOZ9794DtnAyNn/kIftTYfQVq
-	 7duAN2NuCHqZq7Htw14t//klGcE1hl/fpjszTTaVj36zoeHVxvJynqey7z0hI3meWh
-	 LlzJmzs3cFqQw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: David Thompson <davthompson@nvidia.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] gpio: mlxbf2: Disable interrupts around the chip lock in direction ops
-Date: Thu,  3 Dec 2026 17:24:40 -0500
-Message-ID: <20261203222402.827405-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120226-emblaze-unhearing-33bb@gregkh>
-References: <2026120226-emblaze-unhearing-33bb@gregkh>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=I3Ft0+ZS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796337133;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=DXeJh8gmI3xlXg0vTHyGh1qaZInrqs3wjutNkMx7fOY=;
+	b=I3Ft0+ZS4QMV5IoqPmS7XqlUHvG5hDupZVniVAPAxJanT1oV3U49PtpmRbAwTfQ3QN4PHh
+	Npl/R+7oU1uJctH91gPxaV8MH1jYdCwbZYOheK/q8IRysH8qlwEuJ6xwoElOp7F9KX3Mlc
+	wmDb5sfDefHN7dcOuBcGnSx09kdlDSE=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-224-MB2L59aeN42Cn_gC7zI9rw-1; Thu,
+ 3 Dec 2026 22:32:08 +0000
+X-MC-Unique: MB2L59aeN42Cn_gC7zI9rw-1
+X-Mimecast-MFC-AGG-ID: MB2L59aeN42Cn_gC7zI9rw_1796337126
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 3D36E18FDFCF;
+	Thu,  3 Dec 2026 22:32:06 +0000 (UTC)
+Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 326583002D13;
+	Thu,  3 Dec 2026 22:32:04 +0000 (UTC)
+From: Bruno Meneguele <bmeneg@redhat.com>
+To: linux-crypto@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	herbert@gondor.apana.org.au,
+	davem@davemloft.net,
+	ebiggers@google.com,
+	Bruno Meneguele <bmeneg@redhat.com>,
+	stable@vger.kernel.org,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH v2] crypto: algapi - add REQ_VIRT to shash/scomp type check
+Date: Thu,  3 Dec 2026 19:31:49 -0300
+Message-ID: <20261203223149.71733-1-bmeneg@redhat.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,152 +80,56 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-From: David Thompson <davthompson@nvidia.com>
+Since commit 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API"),
+crypto_ahash_init_tfm() allocates a fallback for every async driver by setting
+the CRYPTO_ALG_REQ_VIRT flag in both type and mask.
 
-[ Upstream commit f95bdff1d53471159e3c7112c5de4f6240772521 ]
+However, templates like cmac, xcbc and cbcmac validates the request with:
 
-mlxbf2_gpio_lock_acquire() takes the generic GPIO chip lock with
-gpio_generic_chip_lock(), a plain raw_spin_lock() that leaves
-interrupts enabled. The same lock is also taken with the irqsave
-variant by the IRQ callbacks (irq_set_type, irq_enable, irq_disable),
-which run with the IRQ descriptor lock held.
+  crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask)
 
-This creates a possible deadlock that lockdep reports as an IRQ lock
-inversion:
+which compares the whole flag word, including the previously set
+CRYPTO_ALG_REQ_VIRT flag, and fails with -EINVAL in the current code because
+REQ_VIRT flag is missing from 'type' during comparison.
 
-  CPU0                              CPU1
-  ----                              ----
-  lock(&chip->lock)                 lock(irq_desc->lock)
-  <GPIO interrupt>                  lock(&chip->lock)
-    lock(irq_desc->lock)
+The error propagates to crypto_ahash_init_tfm(), even before a driver's own init
+runs, causing the driver to fail on its self-test.  For instance, on NVIDIA
+Tegra:
 
-If a GPIO interrupt arrives on CPU0 while it holds the chip lock during
-a direction change, the interrupt handler spins on the descriptor lock
-that CPU1 holds, while CPU1 spins on the chip lock held by CPU0.
+  alg: hash: failed to allocate transform for tegra-se-cmac: -22
+  alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=-22)
 
-This was seen during probe of pwr-mlxbf. acpi_dev_gpio_irq_get() sets
-the pin to input through mlxbf2_gpio_direction_input(), and then
-irq_set_irq_type() runs with the descriptor lock held.
+Considering shash and scomp algorithms always carry CRYPTO_ALG_REQ_VIRT, add the
+flag to the type for those two directly, so the check validates every template.
 
-Use the irqsave variant for the chip lock in mlxbf2_gpio_lock_acquire()
-and its release counterpart, and pass the saved flags from
-mlxbf2_gpio_direction_input() and mlxbf2_gpio_direction_output(). This
-matches the IRQ callbacks, so interrupts stay disabled for the whole
-ModeX update.
-
-Fixes: 2b725265cb08 ("gpio: mlxbf2: Introduce IRQ support")
+Fixes: 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API")
 Cc: stable@vger.kernel.org
-Signed-off-by: David Thompson <davthompson@nvidia.com>
-Link: https://patch.msgid.link/20261113184444.3431-1-davthompson@nvidia.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Backport uses the older raw_spin_lock_irqsave()/raw_spin_unlock_irqrestore() calls on gs->gc.bgpio_lock instead of the generic chip lock helpers on gs->chip. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Suggested-by: Eric Biggers <ebiggers@kernel.org>
+Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
 ---
- drivers/gpio/gpio-mlxbf2.c | 29 ++++++++++++++++++++---------
- 1 file changed, 20 insertions(+), 9 deletions(-)
+v2: moved fix into crypto_check_attr_type() instead of each shash template
+v1: https://lore.kernel.org/all/20261203210119.42352-1-bmeneg@redhat.com/
 
-diff --git a/drivers/gpio/gpio-mlxbf2.c b/drivers/gpio/gpio-mlxbf2.c
-index b306722ee8b28..5d3a912bbde67 100644
---- a/drivers/gpio/gpio-mlxbf2.c
-+++ b/drivers/gpio/gpio-mlxbf2.c
-@@ -126,12 +126,20 @@ static int mlxbf2_gpio_get_lock_res(struct platform_device *pdev)
-  * Acquire the YU arm_gpio_lock to be able to change the direction
-  * mode. If the lock_active bit is already set, return an error.
-  */
--static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
-+static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs,
-+				    unsigned long *flags)
- {
- 	u32 arm_gpio_lock_val;
- 
- 	mutex_lock(yu_arm_gpio_lock_param.lock);
--	raw_spin_lock(&gs->gc.bgpio_lock);
-+	/*
-+	 * Disable interrupts before taking the chip lock. The GPIO irq
-+	 * callbacks take this lock while holding the irq descriptor lock,
-+	 * and the irq handler takes the descriptor lock in hardirq context.
-+	 * A plain spin_lock() here lets lockdep report an inversion, and
-+	 * can deadlock if a GPIO interrupt arrives on this CPU.
-+	 */
-+	raw_spin_lock_irqsave(&gs->gc.bgpio_lock, *flags);
- 
- 	arm_gpio_lock_val = readl(yu_arm_gpio_lock_param.io);
- 
-@@ -139,7 +147,7 @@ static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
- 	 * When lock active bit[31] is set, ModeX is write enabled
- 	 */
- 	if (YU_LOCK_ACTIVE_BIT(arm_gpio_lock_val)) {
--		raw_spin_unlock(&gs->gc.bgpio_lock);
-+		raw_spin_unlock_irqrestore(&gs->gc.bgpio_lock, *flags);
- 		mutex_unlock(yu_arm_gpio_lock_param.lock);
+ crypto/algapi.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/crypto/algapi.c b/crypto/algapi.c
+index a6839e2a20f3..343e989a5a08 100644
+--- a/crypto/algapi.c
++++ b/crypto/algapi.c
+@@ -916,6 +916,10 @@ int crypto_check_attr_type(struct rtattr **tb, u32 type, u32 *mask_ret)
+ 	if (IS_ERR(algt))
+ 		return PTR_ERR(algt);
+
++	/* shash and scomp algs always set REQ_VIRT */
++	if (type == CRYPTO_ALG_TYPE_SHASH || type == CRYPTO_ALG_TYPE_SCOMPRESS)
++		type |= CRYPTO_ALG_REQ_VIRT;
++
+ 	if ((algt->type ^ type) & algt->mask)
  		return -EINVAL;
- 	}
-@@ -152,12 +160,13 @@ static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
- /*
-  * Release the YU arm_gpio_lock after changing the direction mode.
-  */
--static void mlxbf2_gpio_lock_release(struct mlxbf2_gpio_context *gs)
-+static void mlxbf2_gpio_lock_release(struct mlxbf2_gpio_context *gs,
-+				     unsigned long flags)
- 	__releases(&gs->gc.bgpio_lock)
- 	__releases(yu_arm_gpio_lock_param.lock)
- {
- 	writel(YU_ARM_GPIO_LOCK_RELEASE, yu_arm_gpio_lock_param.io);
--	raw_spin_unlock(&gs->gc.bgpio_lock);
-+	raw_spin_unlock_irqrestore(&gs->gc.bgpio_lock, flags);
- 	mutex_unlock(yu_arm_gpio_lock_param.lock);
- }
- 
-@@ -183,20 +192,21 @@ static int mlxbf2_gpio_direction_input(struct gpio_chip *chip,
- 				       unsigned int offset)
- {
- 	struct mlxbf2_gpio_context *gs = gpiochip_get_data(chip);
-+	unsigned long flags;
- 	int ret;
- 
- 	/*
- 	 * Although the arm_gpio_lock was set in the probe function, check again
- 	 * if it is still enabled to be able to write to the ModeX registers.
- 	 */
--	ret = mlxbf2_gpio_lock_acquire(gs);
-+	ret = mlxbf2_gpio_lock_acquire(gs, &flags);
- 	if (ret < 0)
- 		return ret;
- 
- 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE0_CLEAR);
- 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE1_CLEAR);
- 
--	mlxbf2_gpio_lock_release(gs);
-+	mlxbf2_gpio_lock_release(gs, flags);
- 
- 	return ret;
- }
-@@ -210,6 +220,7 @@ static int mlxbf2_gpio_direction_output(struct gpio_chip *chip,
- 					int value)
- {
- 	struct mlxbf2_gpio_context *gs = gpiochip_get_data(chip);
-+	unsigned long flags;
- 	int ret = 0;
- 
- 	/*
-@@ -217,14 +228,14 @@ static int mlxbf2_gpio_direction_output(struct gpio_chip *chip,
- 	 * check again it is still enabled to be able to write to the
- 	 * ModeX registers.
- 	 */
--	ret = mlxbf2_gpio_lock_acquire(gs);
-+	ret = mlxbf2_gpio_lock_acquire(gs, &flags);
- 	if (ret < 0)
- 		return ret;
- 
- 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE1_CLEAR);
- 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE0_SET);
- 
--	mlxbf2_gpio_lock_release(gs);
-+	mlxbf2_gpio_lock_release(gs, flags);
- 
- 	return ret;
- }
--- 
-2.53.0
+
+--
+2.55.0
 
