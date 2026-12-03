@@ -1,79 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298693;
-	b=UIpI0aii2CF0Lo1Eq9mGlgl4FbwrHbngmc5KdgFAb0hWVccE+R7MlLbqvee0AydzhZ2I
-	 ujaXcsIpbb8wLXyvtGTtnOHozmD9/o/VQqyONTndDsW+mhWlZLq/IdZZgtF+IQb3UC3y6
-	 3/i58LFufPyeUfjV7CGF24qzzSKbv4/xC8+o/ChtqlSSFvtK7P32+kPWpXD+xCz7g8zFt
-	 5jpEiIT2gXnrRuZIo6JviNCR5Nic5Sw0GkTkjsCyFx2ToDyxFsw0TtYbnDPw8PbGRp6gB
-	 hShVkyc/W4GPZNIJdiR+NNj77OcQ1y+A+9o802dcyrYr8/csWQJR2H+vgpb5HB/TaJg==
+	t=1796299001;
+	b=Zyt+SAfx/ZySlsvXA/ZgDL3bqI+mv149MNAtKtXShfw028JdTVK3/63QBS0XXrbLyKVT
+	 n6KE3LLOjIfjQu5OxT+Ui1sGlYQvXAJZ6HwNFA3EzqS7WxY1lah+/wiXGbzzIzM8zx3kl
+	 /0/LAj/gpvHyb0c7WT4LdlFkScSeXoekPNsIGAwn1eY/o9/ybu51LTk/e9O9+Ayavf4nL
+	 +Cpg6gvKCE+pzIyLBvyHOw+APq5DL+0so852BsxKtKS+fbG2f4Cre22FbHgscXa6u3x/v
+	 FToKimkQB7CjATU8Xk7bFhcAkDK+GG0Qf1keZPw71VtgbpnxiDIK5Ma+2CHKt0dJMcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298693;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=zfrO8y13cyswqjTu5j/l2etYiEybHUVXjTTEx3qCZaw=;
-	b=n15j7crDqAmFvclKd2gJllff8agNOyHKE1DP945+HaOVLB1BmBTENiN9zHJyO8HxxxGq
-	 79GqfM6kJRPN1rRH7x4Ai1VWXYo5JRYtEPe7S/9PYKDdb25AAhNw7WlioFdHzWC7XBLrq
-	 XcyDKO6jleoCZ5iRhugL/TbdUF4eOEiBUA0UDDOJVb2FLWagscZw1PnKm9KHWqflcNXIR
-	 i2ckSQd4yQP7BCCpHZziFBeo1nDbVi9cbFqX5lo2TxNTNGis/khmBGH1oLFJj1SclF6XZ
-	 NM3VZc0ZZAArr7kzamUazMJLYz0hkjQKE9QmLfSmqtEdl268b+1lac3tK/YaiFUTN9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299001;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=vz0vxynpJIPMHGNPZmKI786ZEDjfSKf8vv8lHVpili8=;
+	b=xmd7bU1GOiK2Up6h/YluekhPhrhPcbPZ9djwKjGC25a/YGkCCKy+l4ZcWWh8uuEq7P3O
+	 iJZk1RjhQAMusBMEfDXqAUGzJg8Ns4F7gDqWQjyFDqzj91yoUBOP0Wn7ypY6DMhnwSGUw
+	 +/Ce2Dx/1CVAby9myKVXM+nZ+eXRy3Ngs1UmvT3Rq9nS58kxgxbuJe9Y0U+jJJs38kP3A
+	 44Mt2Fd8WDJJD7NWxsL1j2sx3COwjAmDdlgOdvOMote23zvu27gKWHoq2/JBMtUHQzO5V
+	 oT4KmyZl5QuTb74ZglZWJcP84CMYeooybV04TOjfKI/2aA+7YCqEf6OjIC9zRoMuQsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QoWFTeEG;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Vu4AA8HD;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3490606A322;
-	Thu,  3 Dec 2026 11:51:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3490606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCB71606A322;
+	Thu,  3 Dec 2026 11:56:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCB71606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QoWFTeEG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796298694; x=1827834694;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=zfrO8y13cyswqjTu5j/l2etYiEybHUVXjTTEx3qCZaw=;
-  b=QoWFTeEGKFkZyA56NafWgbqRnBVnF41jdeHkpZ35f2uOZfV9Stp1lgRb
-   w/lumygBsLstPMGLRBkIDTWmAoNY94qKV1/ql3b/W+Fk1D6JQ3sOyy/fU
-   NihnnEveZXdQ1bOmC/FVaYmQBueXQBg9nzTWl7J4CXjiUC+iEx/Hbe0o+
-   KNy+q8HrK3j9BviAgpZaYW1vSMqYxY1x8eBkAC2Zh3fMH5uqr6tLHom7U
-   I4j+2MQ5mjr1v26wfk1IG/L/Ce78BUZCLJSqVMWM5TwVVOxvDr/3RjE4o
-   4b+2TTC3kNUuNW0eo2aJq5IGWFkaOGeS+p4samq9td5RK49eR+L9djAeR
-   Q==;
-X-CSE-ConnectionGUID: s9UBfRw2SMyPh7QyOiemmA==
-X-CSE-MsgGUID: 8zESsV2CT+WBEWVvFdHdfg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5192487"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5192487"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:51:33 -0800
-X-CSE-ConnectionGUID: L5BkAP69QvGWA8KgCa0VcQ==
-X-CSE-MsgGUID: QL2EJ2kuQR2+syis+4FXLA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13719632"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:51:30 -0800
-Date: Thu, 3 Dec 2026 13:51:27 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
-	Mathieu Othacehe <othacehe@gnu.org>
-Subject: Re: [PATCH v3 3/3] iio: proximity: isl29501: Fix division by zero
- and overflow in isl29501_set_freq()
-Message-ID: <axFXvzvauaPm067g@ashevche-desk.local>
-References: <cover.1796242847.git.lee@kernel.org>
- <d152e7b47f288cb36136dfb3bbb715807a8da137.1796242847.git.lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Vu4AA8HD
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AYk851893495;
+	Thu, 3 Dec 2026 11:56:38 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=vz0vxy
+	npJIPMHGNPZmKI786ZEDjfSKf8vv8lHVpili8=; b=Vu4AA8HDdGAwFu4SewQ/El
+	YvZbuhTjSjH7rDGnamB+AQRLjBDA+/+57Kdf9HUJ5RnUN+QrAe8IB5MMdZJ6M58J
+	ogjkrsSKNhOkEiv4zm8QtxjA69g0S+UV63qXSl2CXLnAwD55TUxDPj8y1asYlDx9
+	D8p2XtDnueZbBlRX4kiitNRanz8+9Y3Fv6czohilI0aHIocD35pGFf1Ujhhqn7M3
+	IxCrm9PBZ4Qui1Z1Aoa9SpKxQXB/ombW+XObvohuvhSwLjjSEI7y+mHm+bQLpeps
+	sM/G2ER2EFwJG387HfB2anBviV3EHe1BosIbxaoAgALhs6M5c1641ryQaZMIhS6g
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchxshb-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 11:56:37 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJEOr289225;
+	Thu, 3 Dec 2026 11:56:37 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1gm3d-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 11:56:37 +0000 (GMT)
+Received: from smtpav05.fra02v.mail.ibm.com (smtpav05.fra02v.mail.ibm.com [10.20.54.104])
+	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3BuXYD50200936
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 3 Dec 2026 11:56:33 GMT
+Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 52A2B2004E;
+	Thu,  3 Dec 2026 11:56:33 +0000 (GMT)
+Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DB10C2004B;
+	Thu,  3 Dec 2026 11:56:32 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav05.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Thu,  3 Dec 2026 11:56:32 +0000 (GMT)
+Message-ID: <0fa1a3b2-4102-41d7-8404-c51582af1834@linux.ibm.com>
+Date: Thu, 3 Dec 2026 12:56:32 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,53 +85,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <d152e7b47f288cb36136dfb3bbb715807a8da137.1796242847.git.lee@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] s390/uvdevice: Fix typos
+To: Timo Keller <tkeller@linux.ibm.com>,
+        Janosch Frank
+ <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev
+ <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Steffen Eiden <seiden@linux.ibm.com>,
+        Christoph Schlameuss <schlameuss@linux.ibm.com>
+Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org, stable@vger.kernel.org
+References: <20261203-uv-fixes-v1-0-3c605396591e@linux.ibm.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+In-Reply-To: <20261203-uv-fixes-v1-0-3c605396591e@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0NiBTYWx0ZWRfX4Dk1+WsIFWLY
+ USLi2mtkVv7aqY+QrjjEP8n55jAjpAGXQjpeOvY9w3oIjAvUMLfmbqtoFC4+ZIyL9Z+HIlaT4O7
+ AIrugTcGLc7JyWmFMdI/Hg2MdY+apy4kswmvFcCOKGME2ZPuOb5VfCkMTfgYZS3QnVSYhsNg8M4
+ JFHRhd4JeUv+0c2onr3Hk+Qnnp0z8iwSsiEiOb+8QGcfcFOnGUVbmJOZKRB1a+m87fpHGSMu77T
+ s+ESDkUpe6H2I2AtbWZJYO2MIZgUcMAHj4ua5FjSZHjeTabmYg429BRVBUFjq4dfqqZ+DbbTOy2
+ FElGjvcUw+7NjHlTRX6VJ95/4M6QaMf4uqiJumILk2HWMDpl2AyRHhuLt4CbKLcqIqTUX0JlCQd
+ g0/9zU0n96sraE/eBFdD+OsVZXK2ruF06tfD2EugcXiDX1KEC4Aamwai69UEK6IPqTE8Xf1DI3s
+ 5jtfrtQZ+JciKkdHioQ==
+X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b1158f5 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
+ a=_qLU6l25BG9bupwblJYA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: ONXXkrrZE5QDevr4lkmIJg6cvoGcY8lo
+X-Proofpoint-GUID: ONXXkrrZE5QDevr4lkmIJg6cvoGcY8lo
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0NiBTYWx0ZWRfXw8h2541qfq2b
+ risdf8NZg+mLUt+fCSoa0jSgdG7w06OEl1n/R0eiWyhNsAaRfHVn54JxnQdVDizaWKm2im4hR3y
+ bf9OVsMQBPwpYU9enR6AzOZC84ZqYO8=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1015
+ adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030046
 
-On Wed, Dec 02, 2026 at 08:21:12PM +0000, Lee Jones wrote:
-> isl29501_set_freq() computes freq = val * 1000000 + val2 % 1000000 in a
-> signed 32-bit int and passes it directly to do_div() without checking
-> for zero or negative inputs.  Writing 0 to the sampling_frequency
-> attribute triggers a division by zero in the kernel, while valid
-> frequencies above 2147 Hz up to the sensor's 2222 Hz limit overflow
-> signed int.
+Am 03.12.26 um 10:02 schrieb Timo Keller:
+> UVIO_SUPP_UDEV_INFO referred to UVIO_IOCTL_UDEV_INFO_NR, which does not
+> exist. Rename it to the existing UVIO_IOCTL_UVDEV_INFO_NR.
 > 
-> Validate val and val2 up front so that the requested frequency lies
-> within (0, 2222] Hz with val2 in [0, MICROHZ_PER_HZ), compute freq as
-> an unsigned int using MICROHZ_PER_HZ, and return -ERANGE otherwise.
+> UVIO_IOCTL_RETR_SECRET_NR wrongly referred to BIT_UVC_CMD_RETR_ATTEST.
+> Rename it to BIT_UVC_CMD_RETR_SECRET.
+> 
+> Signed-off-by: Timo Keller <tkeller@linux.ibm.com>
+Timo,
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+the subject line for the cover letter is not ideal.
+Yes, those are typos, but the effect is more severe.
+The word typo can result in your patches being sorted in the
+"not so important" bucket.
 
-...
-
-> +++ b/drivers/iio/proximity/isl29501.c
-
->  #include <linux/iio/trigger_consumer.h>
->  #include <linux/iio/buffer.h>
->  #include <linux/iio/triggered_buffer.h>
-> +#include <linux/units.h>
-
-Yes, the headers are mess in the driver, but please make them as
-
-#include <linux/kernel.h>
-#include <linux/module.h>
-#include <linux/i2c.h>
-#include <linux/err.h>
-#include <linux/units.h>
-
-#include <linux/iio/iio.h>
-#include <linux/iio/sysfs.h>
-#include <linux/iio/trigger_consumer.h>
-#include <linux/iio/buffer.h>
-#include <linux/iio/triggered_buffer.h>
-
-(this will be a minimal intrusion with a small step towards an improvement).
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+Maybe Fix wrong definitions or so the next time
 
