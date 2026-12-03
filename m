@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325774;
-	b=Z9HoYTUJ5C1Yo6pvmUXGYi22K4eeEcAB3GFiHqbOR5ohAw0c3h40NdENo5paeG5RpqpU
-	 Z62c6mHlBhxQJGbDR2876V6/dA6zv9CsDM4CCjPViX0YSzOvtlRgp86+QUhZJbSsLEC0J
-	 BQRLSVVcryMrtsmUeBEZzbgTaIgQj+2Y8gH59vraZvigsX3wq0Cpi54rzBAZvb8H7XETS
-	 xL0VndvjkQM/Ck+XpXOp8efyxghkVfEvrPf0q6jAJN96AYwR7hiccFlo53hitKz+Ul2fD
-	 FTRFQ2p888K5n7QPHNVrx8WCDgIm4sX5wgTZYBDreNWM5x73/ncTTFekrpJtiwiX9cQ==
+	t=1796325806;
+	b=KBDRimsNps0TlfAHaKrinoc292GNYS+LUtnZvvksDbUODRQ/3g67jPJIkkBTz6Y2UvZJ
+	 0Yi2xtzpn1A1TWecgvCjPgESiV46IlOLFx7vqJi3QiF4svSb3fMr/lVCm6+H1tfrXLx/u
+	 Y2RkbIIJR/IWZnPr2t6ISPNqQY8+E23Gm+YLJ2Pk81mVlXJeqhUnWpgu7VlzyZgcZE/+/
+	 4D1WF4s3PEf8qEdrj7ycCC3+I6A+vHkTxpp5e6oWPz/RhtA3Tr4Cw63Lncmzb8lkCjIk+
+	 VMXUqSic3efOU7NOERifk6qjriLPT0L41McKswErRfvXsp+tSzF+FTrDY9bC8EL/Vbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325806;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XwyGZaZ9nlcqikLS56L7kB6oqL7DtW+d0QoKrzEde4c=;
-	b=Z2dJN6nDVhPPDwndgdmjAf8vMTQLfv5xllIPQ1XWB/kwg0+p5C5Jxx3MX2eFDQDJgg7B
-	 45LxnfwhaE1SUU2kyi2hnj22+9Oj1sbxOou3ozPg+/gyXRTTvOn7c3vvH8VX1rnMm0AYC
-	 QklS32XcNl252gmc98mkbg7cKMiWhw95qfYj62A/8zjOC1Eg3ugMxq0x6dPfd/Up6wsqy
-	 3NEdlNYZzYtpiL1I5WIbfjD+dgDq60ASzMnuVg/WpZxM0albkcytHPyQW4QJ3o8Sk/0Df
-	 NZveU6cjseyff3/etJd2c1whAGzUD2H+ZtYLNmsjuRG6IxJHFC3P2Y1cfaq+2ssCxWQ==
+	bh=e2O+PXaLXDXoZ0KRgsc3M75DALB5iVS3e06linbSXEw=;
+	b=ipDQ8bIhySjGg91JPCFKAtDZWtDPlyHoo3XKYqEYZbKoZWflEG4+xH4FhjNAWTJB0Kaf
+	 5H8BMT+Z4g92Ae3DRZ2iSvdQaK4W+Cu0ipC6FLWUxkZDQZFR/eMgSBqaTn1WfWapJMnT2
+	 8BgGMWvH/4bpL7V+V/Kj5DrBubl3j2TEzbHO44eTMaRN7lKzPcGMf2Uuo2+hArsZ3ykW2
+	 xET5ZVvBwUlZt3dvPqYDwO5USvK9XTq4aAKcCVBnAycsndSY6owin/SLbnCqoXspWQfBs
+	 32MIc8tBvQ9L+3lSySBPoOPcRL3UXZbdg0YTy0J/G2nAHFCuWGRgL9vC2J2HqZc3S2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3nkQ63e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sl4znIi6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B9D4606A338
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 19:22:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACB01606A333
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 19:23:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3nkQ63e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 362C51F0092C;
-	Thu,  3 Dec 2026 19:22:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sl4znIi6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86D2D1F0093B;
+	Thu,  3 Dec 2026 19:23:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325773;
-	bh=XwyGZaZ9nlcqikLS56L7kB6oqL7DtW+d0QoKrzEde4c=;
+	s=k20260515; t=1796325806;
+	bh=e2O+PXaLXDXoZ0KRgsc3M75DALB5iVS3e06linbSXEw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z3nkQ63e8kLXqAcHn3KKkv7k8gLjrJ6Ql5XchHdN+91vukBqQYpNLbabnY1MxjRQH
-	 65okkrZKriSFRY4eiYPxPbxmB1OfkrpHQ/xPaEMZMfMIi3siQcFjNmhhOUqUId1DTN
-	 eiUPNNib0BgF6rDT9nr8yXmYthLhizzOMFihrvk5Cm0iDYqhkAVulpVnD0JJX8SQOl
-	 xLNdLI9C3nx4CTiyvk/FItWSq9CH7gU3q7fkE5w+Dp3yFmMJzBD5/Fp+rdrRraMxlA
-	 cuUNS7a74aukrYvDPnaGt9ktvoG/KmCnJzuJyvtebs35sqg558zs2CaGTu6yOtRBlN
-	 cxxYV46aRlaxg==
+	b=Sl4znIi66nS30nYs3J3mNMo8OqG+kgVtlgswG4munj0ewJgyeN9t//sP1EY2CTsGA
+	 sf8c4UM+TFwvBv54PBrfUSsskec6Oh3D4kuxh7I0eNY33MYzo+XHVH/G13qvBqLYrl
+	 zRO4o1AOJMWqK97nCnCvsjJQOVLDZtS1h5xqqA2WxGrVCWjsVC//EEM4Li0FIvI/wN
+	 ZN14ZmJ68TnkWPZNUE8UM4N7w03boLrKfJ1Gvs0A4tyoA0CYcSe7p88jCNIvi2jVPd
+	 4MScnBOK8lsWPNxPO1pLtJQ/bz7X0rxSCMaGvihwLgkzKaAIx+ynxgBo6M/d2Biwiv
+	 DuUA4Hzd6Vp9A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
-	Giorgi Kobakhia <gkobakhi@asu.edu>,
+Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+	Jason Gunthorpe <jgg@nvidia.com>,
 	Michael Kelley <mhklinux@outlook.com>,
+	Mostafa Saleh <smostafa@google.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] dma: swiotlb: Round restricted DMA pool size down to IO_TLB_SEGSIZE
-Date: Thu,  3 Dec 2026 14:22:51 -0500
-Message-ID: <20261203192217.628646-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y 1/2] dma-pool: fix page leak in atomic_pool_expand() cleanup
+Date: Thu,  3 Dec 2026 14:23:23 -0500
+Message-ID: <20261203192313.622519-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120222-bottom-shortwave-016f@gregkh>
-References: <2026120222-bottom-shortwave-016f@gregkh>
+In-Reply-To: <2026120205-villain-friend-b1d2@gregkh>
+References: <2026120205-villain-friend-b1d2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,72 +64,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Marek Szyprowski <m.szyprowski@samsung.com>
+From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 
-[ Upstream commit 5b4b87935bf9c6c81b603558c2e167fc27c22a1b ]
+[ Upstream commit 0510cb5b23037dbaaf57b8ddd6af32cbfc173ef2 ]
 
-All other paths creating a swiotlb pool ensure that nslabs is a multiple
-of IO_TLB_SEGSIZE, and the swiotlb code relies on that. Since commit
-0b84e4f8b793 ("swiotlb: Add restricted DMA pool initialization") a
-restricted pool can have an arbitrary size taken from the device tree.
+atomic_pool_expand() frees the allocated pages from the remove_mapping
+error path only when CONFIG_DMA_DIRECT_REMAP is enabled.
 
-If the pool size is not a multiple of IO_TLB_SEGSIZE, the last segment is
-partial and swiotlb_release_slots() reads mem->slots[index + nslabs],
-which is one past the end of the slots array when the freed buffer ends
-at the end of the pool:
+When CONFIG_DMA_DIRECT_REMAP is disabled, failures after page allocation,
+such as gen_pool_add_virt(), jump to remove_mapping and return without
+freeing the pages.
 
- BUG: KASAN: slab-out-of-bounds in swiotlb_release_slots
- Read of size 2
+Move __free_pages(page, order) out of the CONFIG_DMA_DIRECT_REMAP block so
+that cleanup paths always release the allocation.
 
-Round the pool size down to a multiple of IO_TLB_SEGSIZE, wasting a bit
-of memory, and warn about it.
-
-Reported-by: Giorgi Kobakhia <gkobakhi@asu.edu>
-Closes: https://lore.kernel.org/all/20261026032007.1957949-1-gkobakhi@asu.edu/
-Fixes: 0b84e4f8b793 ("swiotlb: Add restricted DMA pool initialization")
-CC: stable@vger.kernel.org
-Reviewed-by: Michael Kelley <mhklinux@outlook.com>
-Link: https://lore.kernel.org/r/20261103155016.1107958-1-m.szyprowski@samsung.com
+Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+Tested-by: Michael Kelley <mhklinux@outlook.com>
+Tested-by: Mostafa Saleh <smostafa@google.com>
+Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+Link: https://lore.kernel.org/r/20260717180442.110954-3-aneesh.kumar@kernel.org
 Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-[ sashal: adapted to older tree: kzalloc(sizeof(*mem), GFP_KERNEL) instead of kzalloc_obj, and the size fix applied to the plain set_memory_decrypted() call (no cc_shared/ret error handling). ]
+Stable-dep-of: ca010d38da7b ("dma-pool: release CMA pages on atomic_pool_expand() error path")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/dma/swiotlb.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ kernel/dma/pool.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index c0cc95297222b..58eba9f70b0f6 100644
---- a/kernel/dma/swiotlb.c
-+++ b/kernel/dma/swiotlb.c
-@@ -1849,6 +1849,19 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
- 	mem = rmem->priv;
- 	if (!mem) {
- 		struct io_tlb_pool *pool;
-+		unsigned long aligned_nslabs = ALIGN_DOWN(nslabs, IO_TLB_SEGSIZE);
-+
-+		if (aligned_nslabs != nslabs) {
-+			dev_warn(dev, "Restricted DMA pool size %zu is not a multiple of %lu, rounding down to %lu bytes\n",
-+				 (size_t)rmem->size,
-+				 (unsigned long)IO_TLB_SEGSIZE << IO_TLB_SHIFT,
-+				 aligned_nslabs << IO_TLB_SHIFT);
-+			nslabs = aligned_nslabs;
-+		}
-+		if (!nslabs) {
-+			dev_err(dev, "Restricted DMA pool is too small\n");
-+			return -EINVAL;
-+		}
+diff --git a/kernel/dma/pool.c b/kernel/dma/pool.c
+index 985d6aa102b67..c7bbf32adeacf 100644
+--- a/kernel/dma/pool.c
++++ b/kernel/dma/pool.c
+@@ -81,6 +81,7 @@ static int atomic_pool_expand(struct gen_pool *pool, size_t pool_size,
+ {
+ 	unsigned int order;
+ 	struct page *page = NULL;
++	bool leak_pages = false;
+ 	void *addr;
+ 	int ret = -ENOMEM;
  
- 		mem = kzalloc(sizeof(*mem), GFP_KERNEL);
- 		if (!mem)
-@@ -1870,7 +1883,7 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
- 		}
- 
- 		set_memory_decrypted((unsigned long)phys_to_virt(rmem->base),
--				     rmem->size >> PAGE_SHIFT);
-+				     (nslabs << IO_TLB_SHIFT) >> PAGE_SHIFT);
- 		swiotlb_init_io_tlb_pool(pool, rmem->base, phys_to_virt(rmem->base),
- 					 nslabs,
- 					 false, nareas);
+@@ -115,8 +116,10 @@ static int atomic_pool_expand(struct gen_pool *pool, size_t pool_size,
+ 	 */
+ 	ret = set_memory_decrypted((unsigned long)page_to_virt(page),
+ 				   1 << order);
+-	if (ret)
++	if (ret) {
++		leak_pages = true;
+ 		goto remove_mapping;
++	}
+ 	ret = gen_pool_add_virt(pool, (unsigned long)addr, page_to_phys(page),
+ 				pool_size, NUMA_NO_NODE);
+ 	if (ret)
+@@ -130,14 +133,15 @@ static int atomic_pool_expand(struct gen_pool *pool, size_t pool_size,
+ 				   1 << order);
+ 	if (WARN_ON_ONCE(ret)) {
+ 		/* Decrypt succeeded but encrypt failed, purposely leak */
+-		goto out;
++		leak_pages = true;
+ 	}
+ remove_mapping:
+ #ifdef CONFIG_DMA_DIRECT_REMAP
+ 	dma_common_free_remap(addr, pool_size);
+ free_page:
+-	__free_pages(page, order);
+ #endif
++	if (!leak_pages)
++		__free_pages(page, order);
+ out:
+ 	return ret;
+ }
 -- 
 2.53.0
 
