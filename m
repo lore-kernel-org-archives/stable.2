@@ -1,98 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342195;
-	b=j5cS6v6fLktsUjdI+b3Es9AhMil5bOfzMg0MWmMdSWloKajEolQDTRFMQrHpYsWHUhVE
-	 IKfaJyHTx8TcGRh1QsOVgUfeqI2ERxiGr4a0yzVRUUqxYcliAQ0yzj6gc3AVg/3/e6ToT
-	 PvuT8F+aNhkzX4a+XkMbAAGuVoOv/wuhzEQzJ3o62ulOSWKRQkgco7f/Nbg/q6yq9sbDT
-	 mEqeSQfJn6ozA13RTnezLBh8uHJHrTMLADRJXC0lNWjMSnEGfjKq2SPW/J14b8UvjmzKf
-	 JkwXVAaGj/ZmT3AJQbrzF+qoXGIiTWQFYEF6VSTNB0OdzTP4LMjNeGNXw4WTWGohDQQ==
+	t=1796342212;
+	b=vwJjRbPHTYyMsZQif9RcEYlxJ+DlZ1jaAoDAeJHG+t3KzV+wcBLfsVtds+Y6S5yiehb5
+	 gKk5jMOXCK+63O/2iSTqSU6pHc9l7iA22KUBmlj9T+CSY2xeAQl1XsE3XcM9Lsva5XV51
+	 MgHSD7Nxg6NGgcQ1CdS+jy41XSIm+3SW//47OIdRgBGT+0dV2mNu3XbQwMcJVT+WvCJYS
+	 Sm0xkQuspQ/NsHXMDEQdwJQuaw0NAd/iDTDLuF8Q839lZrpkJVC+Aa5i0YlSEedJDUmfY
+	 M95aRfNlhOA7LXgWDzV8St19DQNnh1gWhNr0PvkhJxF6hZxSOVxb5xqxJF8PMkSfWEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342212;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fWN8Hs+8oKlxW+VASXlcuB8YVyY3UbN0vcD/Qdg9TD4=;
-	b=TdHbGsJNPutic64LeCYGPmfmB3SoYkkgiNMXkzd3qaGTxk63gvGuKt3p4xKqDsKx7Krs
-	 AzJGj1REaFEZD8PZJSksuNojdCPgqeW9gssNikZsvTK2mnq52AhPhy3l0oHJ2f1lsqHIU
-	 PxpJSW2/RHPwi5t+GyQyu8/x5qKoN6GG53i2bA7/xFPeOz2ym0o72eFrM+yZTw8DTSKyQ
-	 5BEPTFTUzIecBLFQJWQ5z94bTlUAoWAvFjNm4uFctvYQPy7TQ7BMGn5g24QCd8AeYwIIZ
-	 Vgc3qK0UUliDseNnNERqhwUvxqBNJ1Q8y2b1rdUx3eU/JvwVIuEOJq68XFmXj5OpaiQ==
+	bh=cLpFgR0I9hHLov8p32a73qoIlrLNT5yMV5A4njTgnbc=;
+	b=cgWKOsAoZr9sjEeDt3+ZAkVJYyl+g4GJmr+PezGB02IFPoA3vKUh1q2jRnLWP43L9Eql
+	 iNn/01vHJDHsfNCHp+exubbwifQBj5awVsXio/OcVJLh8zI3AHP/I5Q51V5S+P2cV8vGO
+	 c5DMg6gx7FeTcc8EyySkO8pg730+bBxPEs0pDFb8H0HefhZ3Svbg7Aybeu5m7S5gpGsA+
+	 EM/JbFb/43avsS+1S/ENUrFIew2RZ7FYh7TJL6IrU8W3pnnXArzXlUkhRqifz8nKUKD2L
+	 CkNiJZDsmq4ctN05XqKKTfzwJ7TsgsndmzMa7esqnOPGz5X2uZ0Xs7MDVwEzZwCdYDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rsmLkH7h;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SeNUpJlC;
+	arc=none smtp.remote-ip=74.125.224.132
+Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69029606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 23:56:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69029606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C72BB606A336
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 23:56:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C72BB606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rsmLkH7h
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f05bc71e01so2896395ad.0
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 15:56:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SeNUpJlC
+Received: by mail-yx2-f4.google.com with SMTP id 956f58d0204a3-67dadb25d08so164559d50.0
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 15:56:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796342194; x=1796946994; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796342211; x=1796947011; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fWN8Hs+8oKlxW+VASXlcuB8YVyY3UbN0vcD/Qdg9TD4=;
-        b=rsmLkH7hZ0l2GdhJ1t9hKOIzLLnfUnjmD4lMWJ4YbPLf7OUnDNQB7SqocHwqxQoysA
-         rd7GTCx2KL9abWX3m0ITy98JwEIBUfa0FPchkuJeOz2L4yIyREOJlBGEZSsuyoK4d4n1
-         H3DuFEvTmHuxisux8aZD2zeTi2LStw+PGg8xUi+37S8cbU0elKE6FQABcg8SbdCejwsC
-         Fom/fTHF0Bd9gy7paG/Zi0Ua65UjY2TOnNFFjc4EOsa7rCEH4sI4xVyzEozAea6P5iIu
-         C2R0Ac7T8MGVhQhB0TxEM1rFx1rvhWSqQlbXV5AxgC6r3SgwhCPq8PN4LeU3Pr7QK4DG
-         gxig==
+        bh=cLpFgR0I9hHLov8p32a73qoIlrLNT5yMV5A4njTgnbc=;
+        b=SeNUpJlCX22m+3bXpsyyD8U3d3uC7GN9+Xe9SNKglXABf7TNDujUBA8nsWw540+UtI
+         WF2JoPkYbMCkEc2B03WtGI35kVRBTC9nfBbNshnE1SeXenE1DsQ8MVTEQw3jY+NLfaWS
+         7ZC1avGQZgcInoSEsx1uxOn6SWP22hdztDx2sd+hKG4S+8iVJ/yNBvdQzABUJNoIacS0
+         3Xr3dmC8Y1J8g6a9qbjR6tTs3wmohVkHb5bJTfqjesVGCuJoIqioXKc7tqxhRc+dqPah
+         oxrhAQy6BVIf+G8+Py7o2tL8rdsum3hag0W1EokPv9OVFr2LxHampunC1gggtNkS4ocq
+         KNVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796342194; x=1796946994;
+        d=1e100.net; s=20260707; t=1796342211; x=1796947011;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fWN8Hs+8oKlxW+VASXlcuB8YVyY3UbN0vcD/Qdg9TD4=;
-        b=iCLiQCyGBfUfe2VdT+ivx0FwczWIdlk9OWNpbRxscEuH90mvurETaTUazcBkyIBVjd
-         RdcovAjy1Lh/CdM44jSZVl96Ut8HhUktHMqs+0oLUSTrhoiJQjqsINCloY1X5Tu4m/xK
-         wkybDPgwaHmPuIKOZOdM8UJl6E/ksJBsoIl4Urpa/yQGDnDxnkSi54xACC2QOI8wUz9L
-         9APpoGIAcONp0EJO4DlsL+hrvKrhxSmhVhsH3ASu5g9CZPXWEYWLr54IEaJrYfbFXwpx
-         0KN8zIzECX/cH0GLBu/c3MC+rRK9XyiTMcNVAadFRLwzf1sqBBksST6NnWFADKa/i5Dj
-         COGg==
-X-Forwarded-Encrypted: i=1; AL+hErGsjm3Td0pa2v8rSQPxZlcunCdFFnqNgKSvlSaEQo8vYufTTcwEfB3hCvBteFYHIyxjotGIUrg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/68c7Ni07hOp613e358HxC5AmMoJ+1l+faHhOCdMFvFG+lnk39
-	Q5BuqaCiun0KeKsXSKcfrTxANJAn3Axx+3lVDb2GpVsYaXI0AndvdRVR
-X-Gm-Gg: AZFdTZdbGdIm4AT+yP0/X3n5+brHyHmwRjDBj/x4WzNofR+h+7oplxPsoY80Umx7yZA
-	zUwrkS9N5FA5a1+jXY0FexcQgyaFW7h5igSHu4kEOVbRjovtQ5+wXYHzVHsyEzJzIa+bATWoB3R
-	M1NPVup5MLlXpiJRkmc7j6F1rVNQTer7BjfB9PPVtjbriFNnshDxKXA0c+nzvhswexbw/jdM5cx
-	HSTBNIc4elfSFtRpbx3lJG7CEHND4Dlfi/cAU+iCUWg95GoCH1r/SKNxfOPJ3CHJw0uL28/FG2D
-	5b+mW2FwWFaZfNzYX6IXITQvRfc5frJgcwGixGmcttBWopJxWaLcZkzG67W4zVPGqnpJt6OlBAT
-	W0e+GzxybgyywTAip2JEPRvBiQr6hWGa9aReh2iGE8Z5bXFh7U67hJYTUNnLeKXfsbFjxdnHgxR
-	CD3U7QSg2XxPBbYOsfeJkvsYk0+PJRwOGWzOdz70zydu0O+EbcTFFn0onsSmD2IFAA23hqRNdTy
-	sEaPHwVRdD2NmaPE+juJS6OmV0PNfd5CzYSQ0u5ZlJmHbofTmtG6LyZYa4n3Wj8cJ2Q3jegirzd
-	bNI/0mgKKY8TTB12G8XDHnWCnrD94h3YpMFWAEp4UjcEtFNgNxjoo8DGrOO9aHdkNNqIBuF4rz+
-	0mR/qNCAfEpeHNo2+q3Fre0jt9zFRGrjlTOP7LXj0sbaHHWt6sEvathbT3Udwu93c9XwAYuDXtN
-	fWLS8CjeCDi+UEkUI3i2nJe0JqxNwr7i0oADVtjfVtIbcZhjZgHvjdCoDfykp51WF6Wg==
-X-Received: by 2002:a17:902:d504:b0:2df:4dc5:e12e with SMTP id d9443c01a7336-2f1ba173275mr1401695ad.27.1796342193598;
-        Thu, 03 Dec 2026 15:56:33 -0800 (PST)
-Received: from josephctchan-96c-1t.c.googlers.com.com (95.100.125.34.bc.googleusercontent.com. [34.125.100.95])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7967a2bsm1660345ad.68.2026.12.03.15.56.32
+        bh=cLpFgR0I9hHLov8p32a73qoIlrLNT5yMV5A4njTgnbc=;
+        b=feqfLz7NlnMueCwyhDTrGS6nLyHlaV9cgJKFYCzOknbvdAQhkjwjRXVFe5HHE61DJr
+         238iX1KaJavbC13K6AqD7Z8Su2yVrDOY3RI0q00ZGW/btRojDu+KBNFVfMDKfWLiQES5
+         Z/+Y5F1P3KXvYEkyuV9ZVOUMY7HXdiVW6W9oaZpP/2UtEIgnvfpE7ieK65L0fDTQP3Zc
+         eS9JAzppjnLyZwpuFZus2wdrhclUyAbRcnsNKAHJNXIxTj8G5uMZm4yfca5FfIFNntNa
+         JkBW3vMHqRuwW4gCdqvH+8X75+B9PPok+w17dp5RH+xB0fMMmh1/Rg8T37IsIOmSriIr
+         Fkcg==
+X-Forwarded-Encrypted: i=1; AL+hErHnM9dWpU7z6cWqBsEI+s9FNnU8fl09gl7WzwPb63hbYyJlANPU4EJd2EKQ+KD3KuY/XvGlm/0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9q/ZmocdRJsyOoj6NaWZTzFIotIMfyTs+bg1cedXDObn2hgqV1
+	sC4yESarIvuZjKEyx8RL8/wyLO06tY5QQFzehkdcejN3avt0nr3iclJe
+X-Gm-Gg: AZFdTZePaId4gvi+Jj8MVM2P/lvrJCRgarFm5VeXf4U0fqQXAYyBwE9JK/72C0wZsII
+	MCQBf6kx3Im9QoCRcsPMyhVzdgAoEZafnrMx1l83jpdFwPp9OQQs/CZwdOMLkgNOb7P8faBVhEA
+	WuGE3n5NoNCBin7xX8DoHq4yo2SjDiEWmbuDNIOQzUa5I9Xzm6/Mv6m3cxClOOoRTiadJBBwV1d
+	x3n+KuIXFTndgcciaG53Hi5FEQe++mMyph6gK/of6Ygubhnhj1l8Da09fh7njfPEGzwkF74TA3G
+	GUcVPaW75Y82aseoWBCzNHm1cXVoRT8l74Y5I4HhUJ36rxGVtKRr5dBLoHcq5fzbSXoCoNMaPW/
+	ib3awjas+2w4iXObqcy/GPaF2W73mfECoWJbXK1P2afn6B/PbgSmumCvxMrMjh9Pm1kitbT0tEi
+	JJP7Z0n/vPH2MZHiKj8I7/wYQEeIA+sgQoRD5WaOLBiL8qXj+bpG0YuaK/ev6n+uE3eyaISBp74
+	ZYTKenB28xzDhsvHQaT9XAIEcLsVQ246QKLKKGO945MeMG3w20cQqgT6If5+vPYvpaa7OkZiald
+	8Oirkkah/R97cBcBrMce6Fw3
+X-Received: by 2002:a05:690e:d47:b0:67e:dd17:2d3e with SMTP id 956f58d0204a3-67f6ec9d1b8mr132727d50.46.1796342210852;
+        Thu, 03 Dec 2026 15:56:50 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:45::])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd2da22sm366134d50.23.2026.12.03.15.56.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 15:56:33 -0800 (PST)
-From: Joseph CT Chan <jctchan@gmail.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-spi@vger.kernel.org,
-	David Lechner <dlechner@baylibre.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Joseph CT Chan <josephctchan@google.com>,
+        Thu, 03 Dec 2026 15:56:50 -0800 (PST)
+From: Leo Martins <loemra.dev@gmail.com>
+To: linux-btrfs@vger.kernel.org,
+	kernel-team@fb.com
+Cc: David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>,
+	Filipe Manana <fdmanana@suse.com>,
+	Josef Bacik <josef@toxicpanda.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v3 3/5] spi: spi-mux: finalize message when forwarding fails
-Date: Thu,  3 Dec 2026 23:56:23 +0000
-Message-ID: <20261203235626.1437609-4-jctchan@gmail.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-In-Reply-To: <20261203235626.1437609-1-jctchan@gmail.com>
-References: <20261203235626.1437609-1-jctchan@gmail.com>
+Subject: [PATCH v2 1/2] btrfs: fix loss of fsynced data when ordered extent completion fails
+Date: Thu,  3 Dec 2026 15:56:45 -0800
+Message-ID: <892505f71250015b3278f457266c49d7565e51ec.1796341585.git.loemra.dev@gmail.com>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <cover.1796341585.git.loemra.dev@gmail.com>
+References: <cover.1796341585.git.loemra.dev@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,114 +103,252 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Joseph CT Chan <josephctchan@google.com>
+A fast fsync waits for the data I/O of its ordered extents, but not for
+them to complete. It logs the new extents from their extent maps, with
+the checksums attached to the ordered extents, and syncs the log. For a
+COW write, the file extent item and the checksums are inserted only when
+btrfs_finish_one_ordered() joins a transaction to complete the ordered
+extent. Until then, the synced log is the only on-disk record that maps
+the file range to the new extent.
 
-spi_mux_transfer_one_message() forwards a child's message to the parent
-controller. When spi_mux_select() or spi_async() on the parent fails,
-it returns the error without finalizing the message. The SPI core then
-logs "failed to transfer one message from queue" and does not finalize
-it either, so the child's completion callback never runs and spi_sync()
-on the child waits forever. After a spi_async() failure the mux also
-stays locked, so the next message on any child of the mux blocks the
-spi-mux message pump in mux_control_select(), and the message keeps the
-spi-mux device and callback in place of the child's.
+If the transaction aborts after the log is synced but before
+btrfs_finish_one_ordered() joins it, the join fails and the error path
+returns the new extent, X, to the free space cache while the synced log
+still points to it. Writeback keeps running after an abort, so writeback
+of another dirty page can allocate X and overwrite it:
 
-This is easy to hit: spi_async() on the parent returns -EBUSY whenever
-another device on the parent bus holds spi_bus_lock(), which mmc_spi
-does for every request. It also returns an error when the parent
-rejects the message, for example a transfer with 16-bit words and an
-odd length, which spi-mux does not validate because it defers message
-optimization to the parent.
+  fast fsync            ordered extent completion   writeback
 
-On select failure, set the message status and finalize it; there is
-nothing to restore yet and, with patch 1 of this series ("spi: spi-mux:
-release mux when parent setup fails"), spi_mux_select() has already
-released the mux. On spi_async() failure, set the status and call
-spi_mux_complete_cb(), which restores the child's pointers, finalizes
-the message and releases the mux, in the same order as a successful
-transfer. In both cases return 0: the message is already finalized
-with m->status set, so the error reaches the caller through the
-message, and the core does not wait for it. Returning the error would
-only make the core log "failed to transfer one message from queue"
-once per -EBUSY while another device holds the bus lock.
+  wait for I/O to X
+  log file range -> X
+  sync log, return 0
 
-Behavior change: a device behind spi-mux now gets -EBUSY while another
-device holds spi_bus_lock() on the parent, instead of hanging. A device
-wired directly to the parent would instead wait in spi_sync(), because
-spi_sync() takes the bus_lock_mutex that spi_bus_lock() holds
-(drivers/spi/spi.c spi_sync() and spi_bus_lock()); spi-mux forwards
-with spi_async(), which returns -EBUSY while the bus is locked. Making
-spi-mux wait for the bus lock needs a core helper and is left for a
-follow-up.
+  ------------------- transaction aborts -------------------
 
-spi_async() on the parent optimizes the message for the parent and, since
-commit 91db5febb159 ("spi: unoptimize message when queuing it fails"),
-unoptimizes it on queue failure before spi_mux_complete_cb() restores
-m->spi.
+                        join fails
+                        return X to free space
+                                                    allocate X,
+                                                    write X
 
-Tested with KUnit (spi_mux: spi_mux_error_test, added later in this
-series) on ARCH=um and x86_64; before this patch they time out with the
-message never finalized. Builds with W=1 on ARCH=um and x86_64. Not
-tested on hardware.
+At the next mount, log replay points the file range at X again, with the
+logged checksums, and reads of the fsynced range fail checksum
+verification.
 
-Developed with help from the Claude and Gemini AI assistants.
+Fix this in btrfs_finish_one_ordered(). If a COW ordered extent that a
+fast fsync logged (BTRFS_ORDERED_LOGGED) fails, release its space
+reservation, but keep X out of the free space cache and skip the
+synchronous discard, as clean_log_buffer() does for a log tree block
+when it has no transaction. Log replay allocates X again at the next
+mount. Until then X is neither free nor reserved, which is fine because
+the filesystem has an error by then, as described below.
 
-Fixes: e9e40543ad5b ("spi: Add generic SPI multiplexer")
-Cc: stable@vger.kernel.org
-Signed-off-by: Joseph CT Chan <josephctchan@google.com>
+The transaction that logged X must not commit either, because its commit
+drops the log. It can't commit before the ordered extent completes,
+since the fsync registered the ordered extent as pending and the commit
+waits for it. Any failure after joining the transaction aborts it. If
+the filesystem has no error yet, for example because allocating the
+transaction handle failed, call btrfs_handle_fs_error() before
+btrfs_remove_ordered_extent() wakes the commit. With the filesystem in
+error, the commit fails to write its tree blocks and never writes a
+superblock, so the superblock written by the log sync keeps pointing at
+the log.
+
+A logged PREALLOC or NOCOW write needs the error too, although its
+blocks are never freed. Until the ordered extent completes, only the log
+records that a PREALLOC range was written, and only the log has the
+inode update of any write: the new i_size of a write that extended the
+file, and the new mtime and ctime.
+
+Ordered extent completion can also fail while fsync is still logging. If
+the error path checks LOGGED before fsync sets it, it frees X although
+the log tree already points to it. To close that window, have
+btrfs_log_changed_extents() check BTRFS_ORDERED_IOERR and set LOGGED
+under ordered_tree_lock. The error path sets IOERR before it checks
+LOGGED under the same lock, so either it sees LOGGED and keeps X, or
+fsync sees IOERR. In that case btrfs_log_changed_extents() returns -EIO,
+which makes btrfs_log_inode_parent() mark the transaction for a full
+commit, so the log is never synced and fsync returns the error.
+
+The failed ordered extent keeps LOGGED clear, so its error path doesn't
+force the filesystem read-only. A failed NOCOW write relies on this: a
+fast fsync doesn't wait for it to complete, so without the check a plain
+write error would force the filesystem read-only. Ordered extents that
+fsync logged before the failed one keep LOGGED, so if one of them fails
+as well, the filesystem still goes read-only, although the log is never
+synced.
+
+This relies on "btrfs: make fsync wait for all incomplete COW writes"
+and "btrfs: wait for ordered extent IO in fast fsync". With them, a fast
+fsync waits for BTRFS_ORDERED_IO_DONE, which is set after IOERR if the
+write failed, and when a write that isn't NOCOW fails, it waits for the
+ordered extent to complete instead of logging it. So a plain write error
+can't reach the new error path with LOGGED set. Stable backports need
+both commits, which go back to 6.10.
+
+Fixes: 487781796d30 ("btrfs: make fast fsyncs wait only for writeback")
+CC: stable@vger.kernel.org # 6.10+
+Signed-off-by: Leo Martins <loemra.dev@gmail.com>
 ---
-v3: Rebased on spi/for-7.5; updated commit message now that commit
-    91db5febb159 ("spi: unoptimize message when queuing it fails") is
-    applied.
-v2: Updated the patch references in the commit message after the split.
+ fs/btrfs/inode.c    | 75 ++++++++++++++++++++++++++++++++++++---------
+ fs/btrfs/tree-log.c | 26 +++++++++++-----
+ 2 files changed, 79 insertions(+), 22 deletions(-)
 
- drivers/spi/spi-mux.c | 26 +++++++++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/spi/spi-mux.c b/drivers/spi/spi-mux.c
-index a7ea6585b374..0e770137b5bb 100644
---- a/drivers/spi/spi-mux.c
-+++ b/drivers/spi/spi-mux.c
-@@ -117,8 +117,12 @@ static int spi_mux_transfer_one_message(struct spi_controller *ctlr,
- 	int ret;
- 
- 	ret = spi_mux_select(spi);
--	if (ret)
--		return ret;
-+	if (ret) {
-+		/* spi_mux_select() released the mux on failure */
-+		m->status = ret;
-+		spi_finalize_current_message(ctlr);
-+		return 0;
-+	}
- 
- 	/*
- 	 * Replace the complete callback, context and spi_device with our own
-@@ -133,7 +137,23 @@ static int spi_mux_transfer_one_message(struct spi_controller *ctlr,
- 	m->spi = priv->spi;
- 
- 	/* do the transfer */
--	return spi_async(priv->spi, m);
-+	ret = spi_async(priv->spi, m);
-+	if (ret) {
-+		/*
-+		 * The parent did not take the message, so it will not call
-+		 * spi_mux_complete_cb(). Call it here to restore the child's
-+		 * pointers, finalize the message and release the mux.
-+		 */
-+		m->status = ret;
-+		spi_mux_complete_cb(priv);
-+	}
-+
-+	/*
-+	 * On error the message is already finalized with m->status set, so
-+	 * the error reaches the caller; returning it would only make the core
-+	 * log it once more.
-+	 */
-+	return 0;
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index 402bbba0b11a..c31b96082686 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -3173,6 +3173,23 @@ static int insert_ordered_extent_file_extent(struct btrfs_trans_handle *trans,
+ 					   update_inode_bytes, oe->qgroup_rsv);
  }
  
- static int spi_mux_probe(struct spi_device *spi)
++/*
++ * A synced log may point to this extent. Release its reservation, but keep it
++ * out of the free space cache, so it can't be reused before log replay at the
++ * next mount allocates it again. The caller has made sure the filesystem has an
++ * error, so no transaction commit can write a superblock that drops the log.
++ */
++static void keep_logged_extent(struct btrfs_ordered_extent *oe)
++{
++	struct btrfs_fs_info *fs_info = oe->inode->root->fs_info;
++	struct btrfs_block_group *bg;
++
++	bg = btrfs_lookup_block_group(fs_info, oe->disk_bytenr);
++	ASSERT(bg);
++	btrfs_free_reserved_bytes(bg, oe->disk_num_bytes, true);
++	btrfs_put_block_group(bg);
++}
++
+ /*
+  * As ordered data IO finishes, this gets called so we can finish
+  * an ordered extent if the range of bytes in the file it covers are
+@@ -3192,6 +3209,7 @@ int btrfs_finish_one_ordered(struct btrfs_ordered_extent *ordered_extent)
+ 	u64 logical_len = ordered_extent->num_bytes;
+ 	u64 unwritten_start;
+ 	bool truncated = false;
++	bool logged = false;
+ 	bool clear_reserved_extent = true;
+ 	unsigned int clear_bits = 0;
+ 
+@@ -3352,10 +3370,32 @@ int btrfs_finish_one_ordered(struct btrfs_ordered_extent *ordered_extent)
+ 		if (ret)
+ 			btrfs_mark_ordered_extent_error(ordered_extent);
+ 
++		/*
++		 * A fast fsync may have logged this ordered extent and synced
++		 * the log, which is then the only record of what the ordered
++		 * extent should have added to the subvolume tree: the extent of
++		 * a COW write, the written state of a PREALLOC range, and the
++		 * inode update of any write, such as a new i_size or mtime. A
++		 * transaction commit drops the log, so if the filesystem has no
++		 * error yet, set one, which keeps any commit from writing a
++		 * superblock.
++		 *
++		 * IOERR is set by now. Testing LOGGED under ordered_tree_lock
++		 * pairs with the end of btrfs_log_changed_extents(): either
++		 * fsync sees IOERR and never syncs its log, or we see LOGGED.
++		 */
++		if (ret) {
++			spin_lock(&inode->ordered_tree_lock);
++			logged = test_bit(BTRFS_ORDERED_LOGGED, &ordered_extent->flags);
++			spin_unlock(&inode->ordered_tree_lock);
++			if (logged && !BTRFS_FS_ERROR(fs_info))
++				btrfs_handle_fs_error(fs_info, ret, NULL);
++		}
++
+ 		/*
+ 		 * Drop extent maps for the part of the extent we didn't write.
+-		 * On error the written part is freed below as well, so drop
+-		 * its maps too.
++		 * On error the written part doesn't make it into the subvolume
++		 * tree either, so drop its maps too.
+ 		 */
+ 		unwritten_start = start;
+ 		if (truncated && !ret)
+@@ -3371,23 +3411,30 @@ int btrfs_finish_one_ordered(struct btrfs_ordered_extent *ordered_extent)
+ 		 * If we made it past insert_reserved_file_extent before we
+ 		 * errored out then we don't need to do this as the accounting
+ 		 * has already been done.
++		 *
++		 * If a fast fsync logged the ordered extent, keep the extent out
++		 * of the free space cache instead, see keep_logged_extent().
+ 		 */
+ 		if ((ret || !logical_len) &&
+ 		    clear_reserved_extent &&
+ 		    !test_bit(BTRFS_ORDERED_NOCOW, &ordered_extent->flags) &&
+ 		    !test_bit(BTRFS_ORDERED_PREALLOC, &ordered_extent->flags)) {
+-			/*
+-			 * Discard the range before returning it back to the
+-			 * free space pool
+-			 */
+-			if (ret && btrfs_test_opt(fs_info, DISCARD_SYNC))
+-				btrfs_discard_extent(fs_info,
+-						ordered_extent->disk_bytenr,
+-						ordered_extent->disk_num_bytes,
+-						NULL, true);
+-			btrfs_free_reserved_extent(fs_info,
+-					ordered_extent->disk_bytenr,
+-					ordered_extent->disk_num_bytes, true);
++			const u64 disk_bytenr = ordered_extent->disk_bytenr;
++			const u64 disk_num_bytes = ordered_extent->disk_num_bytes;
++
++			if (logged) {
++				keep_logged_extent(ordered_extent);
++			} else {
++				/*
++				 * Discard the range before returning it to the
++				 * free space pool.
++				 */
++				if (ret && btrfs_test_opt(fs_info, DISCARD_SYNC))
++					btrfs_discard_extent(fs_info, disk_bytenr,
++							     disk_num_bytes, NULL, true);
++				btrfs_free_reserved_extent(fs_info, disk_bytenr,
++							   disk_num_bytes, true);
++			}
+ 			/*
+ 			 * Actually free the qgroup rsv which was released when
+ 			 * the ordered extent was created.
+diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
+index 2a014087dd83..1a4367ce8202 100644
+--- a/fs/btrfs/tree-log.c
++++ b/fs/btrfs/tree-log.c
+@@ -5456,19 +5456,29 @@ static int btrfs_log_changed_extents(struct btrfs_trans_handle *trans,
+ 	 * before it commits and wipes out the log trees, otherwise we would
+ 	 * lose data if an ordered extents completes after the transaction
+ 	 * commits and a power failure happens after the transaction commit.
++	 *
++	 * btrfs_finish_one_ordered() sets IOERR and then tests LOGGED under the
++	 * same lock. If we see IOERR, its completion may already have found
++	 * LOGGED clear and freed an extent we just logged, so this log must
++	 * never be synced: return an error, which makes
++	 * btrfs_log_inode_parent() mark the transaction for a full commit.
++	 * Leaving LOGGED clear also keeps a failed NOCOW write, whose
++	 * completion a fast fsync doesn't wait for, from forcing the
++	 * filesystem read-only.
+ 	 */
+ 	list_for_each_entry_safe(ordered, tmp, &ctx->ordered_extents, log_list) {
+-		list_del_init(&ordered->log_list);
++		spin_lock(&inode->ordered_tree_lock);
++		if (test_bit(BTRFS_ORDERED_IOERR, &ordered->flags)) {
++			spin_unlock(&inode->ordered_tree_lock);
++			return -EIO;
++		}
+ 		set_bit(BTRFS_ORDERED_LOGGED, &ordered->flags);
+-
+ 		if (!test_bit(BTRFS_ORDERED_COMPLETE, &ordered->flags)) {
+-			spin_lock(&inode->ordered_tree_lock);
+-			if (!test_bit(BTRFS_ORDERED_COMPLETE, &ordered->flags)) {
+-				set_bit(BTRFS_ORDERED_PENDING, &ordered->flags);
+-				atomic_inc(&trans->transaction->pending_ordered);
+-			}
+-			spin_unlock(&inode->ordered_tree_lock);
++			set_bit(BTRFS_ORDERED_PENDING, &ordered->flags);
++			atomic_inc(&trans->transaction->pending_ordered);
+ 		}
++		spin_unlock(&inode->ordered_tree_lock);
++		list_del_init(&ordered->log_list);
+ 		btrfs_put_ordered_extent(ordered);
+ 	}
+ 
 -- 
-2.56.1.915.g69d5ec7298-goog
+2.53.1-Meta
 
