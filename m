@@ -1,50 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323258;
-	b=IzkUGljIkzGcZxgspJCk9U3EathaHXdtujNI5ryEKkOKXal4hYCb+jbooDLDNKED5zE+
-	 jxih7vRFxg10OlQZiaHFtC8elDTDnpfGyBTqO1hT2XeZ9wtxTkcwncH54U4BQnGk6Ddxk
-	 EuK8Yhsx5svZ7OzYPplZqrV5XA4G4mt9yHMnEis6Swo9uZnQQ0zXfCqIOkvyr8pATf6M0
-	 pA+eoNKD5OvdFj6vHwUYjvlXvM0NtJyMnUKBPcCLNqRxIm9yGKxSpT3+2AGoBxEmqTBZU
-	 MUCDnOWG/UWwrZy/lGUTjrF3nhwSPYT+7gRVq0VVpA+W4ELfROUT0bwbI+uSKWIilog==
+	t=1796323530;
+	b=5Vj+jNfuCpDKd7hphLR6xjKpjqJXli+uW8EYPVdRPiM8yDqmG+2Ph1kw1LJHrCmwQmOf
+	 jQnalkQN+8dAPzkWS+2v//l6ICOKCXEovaCmxFC8BHrr1ol6kwqrw35yJTyl4FDcTdYW9
+	 ohparZZ62CpYaz7pOB81pfMT6XdJ4C59gI3mKfzuMH4wacdehaiKj4Qk8VWyxR4BU0Oys
+	 0CXDR4IsCGnyhWh0+CCB7+IpDtSWUxLSGafK4ILXZ4vf8D2M6bKRciyT63JG96+hVrqon
+	 VSxU9gs9nOgRDTY1OWc66q5MMKWLziC+ITXCzXLpIzFrRSeWgSd6vqh5Q0qJHkYG89A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323258;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=h+wQWfUIOTUQMvYxsPL/ftqt3eUWfL68AEv+XEjTmYw=;
-	b=dZkAfkGNxGZTL2UShoLehicLIzKDqKS4y0DSGgrHNp1ico2ndvF0e5Fw7H7KNq9XoyMm
-	 FqMlkLUQJy4H+PrkW+0CIkNYm6CpJ9xKBVnuB3JcA9F92zbuRwj69WMijivl+4/xRFKrA
-	 VrndK5a6JoiaiSy9tlEEtICvhJgAtAWA+4ck7ODvHWCirmZek7fsa/I4K8nu/LkPdXfek
-	 1mV9gkcstX6nR1/jJtaCTOE+HxEM+8klJssex1bCKXc9R00mYKx1aFjb5nkYDKPDkO6GC
-	 NGo2ebc0suECWCZqZWU0NrxDux5Ki/klt7j+WYMUmbxA0FqqCUWY9/qpFHZzXUMx6Iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323530;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WDtP2eJDic29vc+z05sBOgFcRdd72GY9G0bfFKa2uhg=;
+	b=VncFU6CY/1Aowp/V/khYQPVYg7DKj3ox4gmHdIaHMSEjd01pg/gMCQwakaihHNQcWof7
+	 fXjL1tj6TjBNZe1QE+X/eC3Gr1F6otAFU4wWSMvH7IUNx9ciER0KOoLQZ7fBrUH2B8Fq2
+	 JpJDaeWXgGnu4SYtZmKU7MJ/my79JLRdex/R+eJpo6xyZN3BOModnPA4R5BqK5fTQTRKQ
+	 DI8uzrSek/RoIunLM79aGcq7C8Dhy0GGqcl3sDgvqUxK62kPP7oXb023xtymRB+0qLZGR
+	 dTpv6QMOMury7h1mBWQD+/kyuC3SxhBIjOnFcGy8v0L3kUw8uFjAwRQHecAL3oMBoAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HPcW0TA2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIerTD32;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65651606A32D;
-	Thu,  3 Dec 2026 18:40:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2BD606A33B;
+	Thu,  3 Dec 2026 18:45:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HPcW0TA2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD9D51F00893;
-	Thu,  3 Dec 2026 18:40:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796323257;
-	bh=h+wQWfUIOTUQMvYxsPL/ftqt3eUWfL68AEv+XEjTmYw=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=HPcW0TA23DtsgvgvyJZNq19xvNRoa6vA4dBI3nqbyxre7hKhZOwbXKUmSkEmZx5qS
-	 KUWHMyt2F8r2NO302d58F/n7uFxzV8qe4hniFlqQHki1M+4OHMSdNcc9Vv8BSn7hvh
-	 8wFr/Zv9jvylmp8Gd+jLlInEZv8J87Rrk1y5fuOY=
-Date: Thu, 03 Dec 2026 10:40:57 -0800
-To: mm-commits@vger.kernel.org,tongweilin@linux.alibaba.com,
-	stable@vger.kernel.org,leitao@debian.org,david@kernel.org,
-	catalin.marinas@arm.com,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203152515.2270778-3-catalin.marinas@arm.com>
-References: <20261203152515.2270778-3-catalin.marinas@arm.com>
-Subject: + mm-kmemleak-do-not-hex-dump-objects-once-free-tracking-has-stopped.patch added to mm-new branch
-Message-Id: <20261203184057.CD9D51F00893@smtp.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIerTD32
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A22A1F000C1;
+	Thu,  3 Dec 2026 18:45:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796323530;
+	bh=WDtP2eJDic29vc+z05sBOgFcRdd72GY9G0bfFKa2uhg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WIerTD32qo4+bvf5w9CRSyuFkhuIQCxw1HSeBeErq/ABvW2Scpo0WeQDmgby4lmm2
+	 tiGRzUveAZX/f9PXy3yXiayDBe4xq0iG60NnRjCpKbqz3XRvC9VHVGDu5y+uRq3A32
+	 ijbMVnA2JyqPkZf6tzCV5W24Ha0HY5XkXn0Xs/Ex8618aThm1rq+GybYA/CiQtx/C+
+	 L7VsZxhlyOwjgQfwgwf/mqqlRX1OGJwlAf+g5Gt3A3wq2CDwqvuVTUdRClnanR0xqp
+	 JeOvx+LM5uCYSGv8wsgj++qhuChG4jeFOM9mc6D8UMunzdOR3c/eBgnMOSweixskeU
+	 XPlLILEyJJglw==
+Date: Thu, 3 Dec 2026 10:45:28 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Mimi Zohar <zohar@us.ibm.com>
+Cc: Dan Carpenter <dan@pereq.eu>, Andrew Morton <akpm@linux-foundation.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Nicolai Stange <nicstange@gmail.com>,
+	Karthik Bhargavan <karthik@pereq.eu>,
+	=?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>,
+	"linux-crypto@vger.kernel.org" <linux-crypto@vger.kernel.org>,
+	"linux-integrity@vger.kernel.org" <linux-integrity@vger.kernel.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
+Subject: Re: [PATCH 0/3] lib/digsig: fix some bugs in digsig
+Message-ID: <20261203184528.GD2267@sol>
+References: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
+ <20261202125716.6d3b02ad55f627a480550617@linux-foundation.org>
+ <axEJzXaPNmEYtgSG@stanley.mountain>
+ <20261203064437.GA69004@sol>
+ <dc14dcfbd1a0ff17aabc36593276341fe78e3cf4.camel@us.ibm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,90 +68,81 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <dc14dcfbd1a0ff17aabc36593276341fe78e3cf4.camel@us.ibm.com>
 
+On Thu, Dec 03, 2026 at 12:09:49PM +0000, Mimi Zohar wrote:
+> On Wed, 2026-12-02 at 22:44 -0800, Eric Biggers wrote:
+> > [ +Cc linux-crypto@vger.kernel.org and linux-integrity@vger.kernel.org ]
+> > 
+> > On Thu, Dec 03, 2026 at 09:18:53AM +0300, Dan Carpenter wrote:
+> > > On Wed, Dec 02, 2026 at 12:57:16PM -0800, Andrew Morton wrote:
+> > > > On Wed, 02 Dec 2026 15:20:27 +0300 Dan Carpenter <dan@pereq.eu> wrote:
+> > > > 
+> > > > > Pereq is doing formal verification work.  These are some bugs we found.
+> > > > > 
+> > > > > * Dereferencing an error pointer on the error path
+> > > > > * Not implementing the RFC correctly
+> > > > > * Allowing garbage bytes after a signature
+> > > > > 
+> > > > > Fixing the last two bugs is just about correctness and they don't
+> > > > > actually affect real life.
+> > > > > 
+> > > > >  lib/digsig.c | 11 +++++++++++
+> > > > 
+> > > > Thanks.
+> > > > 
+> > > > hp2:/usr/src/mm> scripts/get_maintainer.pl -f lib/digsig.c 
+> > > > Andrew Morton <akpm@linux-foundation.org> (maintainer:LIBRARY CODE)
+> > > > linux-kernel@vger.kernel.org (open list:LIBRARY CODE)
+> > > > LIBRARY CODE status: Supported
+> > > > hp2:/usr/src/mm> 
+> > > > 
+> > > > Someone please change this!!
+> > > 
+> > > Someone needs to summon Greg.  Say his name three times.  :P
+> > > 
+> > > Realistically, it's probably going to fall to Mimi or maybe we could put
+> > > it under crypto?
+> > > 
+> > > regards,
+> > > dan carpenter
+> > 
+> > lib/crypto/ is for standalone cryptographic algorithm implementations.
+> > 
+> > lib/digsig.c is a high-level keyring consumer (using the keyrings
+> > subsystem, which lib/crypto/ has no dependency on) that implements
+> > support for the IMA/EVM-specific obsolete v1 IMA/EVM signature format,
+> > hardcodes SHA-1 hashing, and uses a bespoke implementation of RSA PKCS#1
+> > v1.5 on top of the MPI library.  Only that last part is a cryptographic
+> > algorithm implementation (of an obsolete algorithm, of course).
+> > 
+> > I think it should be moved to be alongside its only caller in
+> > security/integrity/ and renamed to digsig_v1.c.  That would make it be
+> > owned by "INTEGRITY MEASUREMENT ARCHITECTURE" in MAINTAINERS.  Likewise,
+> > include/linux/digsig.h should be a local header in security/integrity/.
+> > Documentation/security/digsig.rst should just be deleted, I think.
+> > 
+> > Mimi, Roberto, Dmitry: does that sound good to you?
+> > 
+> > Note: at some point I'd like to fix the kernel's RSA code, in which case
+> > digsig_v1.c would have something better to call than the MPI library.
+> > But security/integrity/ is still the right place for this file.
+> > 
+> 
+> Thanks, Dan, Eric.
+> 
+> Eric, that sounds fine. At some point, the original IMA v1 signature format
+> should be deprecated and removed. It played an important role at the time, but
+> was replaced relatively quickly with sigv2 to support other hash algorithms.
+> 
+> Would you be willing to review Dan's fixes?
+> 
 
-The patch titled
-     Subject: mm: kmemleak: do not hex dump objects once free tracking has stopped
-has been added to the -mm mm-new branch.  Its filename is
-     mm-kmemleak-do-not-hex-dump-objects-once-free-tracking-has-stopped.patch
+For the series:
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-kmemleak-do-not-hex-dump-objects-once-free-tracking-has-stopped.patch
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
 
-This patch will later appear in the mm-new branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
-
-The mm-new branch of mm.git is not included in linux-next
-
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: Catalin Marinas <catalin.marinas@arm.com>
-Subject: mm: kmemleak: do not hex dump objects once free tracking has stopped
-Date: Thu, 03 Dec 2026 15:25:13 +0000
-
-If kmemleak is disabled after reporting leaks, the metadata is kept so
-that the report can still be read, but kmemleak_free_enabled is cleared.
-kmemleak_free() then no longer clears OBJECT_ALLOCATED, which the report
-checks under object->lock before hex dumping an object. Reading the
-report can therefore hex dump memory that has been freed, or unmapped in
-the case of vmalloc and percpu areas.
-
-Skip the hex dump once kmemleak_free_enabled is cleared. The callers
-hold scan_mutex, under which kmemleak_do_cleanup() clears the flag.
-
-Link: https://patch.msgid.link/20261203152515.2270778-3-catalin.marinas@arm.com
-Fixes: 74341703edca ("kmemleak: Report previously found leaks even after an error")
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Weilin Tong <tongweilin@linux.alibaba.com>
-Cc: Breno Leitao <leitao@debian.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: <stable@vger.kernel.org>
-
- mm/kmemleak.c |    7 +++++++
- 1 file changed, 7 insertions(+)
-
---- a/mm/kmemleak.c~mm-kmemleak-do-not-hex-dump-objects-once-free-tracking-has-stopped
-+++ a/mm/kmemleak.c
-@@ -312,6 +312,13 @@ static void hex_dump_object(struct seq_f
- 	if (WARN_ON_ONCE(object->flags & OBJECT_PHYS))
- 		return;
- 
-+	/*
-+	 * Frees are no longer tracked, so the object may have been freed or
-+	 * unmapped. The callers hold scan_mutex, under which the flag is cleared.
-+	 */
-+	if (!kmemleak_free_enabled)
-+		return;
-+
- 	if (object->flags & OBJECT_PERCPU)
- 		ptr = (const u8 *)this_cpu_ptr((void __percpu *)object->pointer);
- 
-_
-
-Patches currently in -mm which might be from catalin.marinas@arm.com are
-
-mm-kmemleak-take-kmemleak_lock-in-the-disable-time-object-cleanup.patch
-mm-kmemleak-do-not-hex-dump-objects-once-free-tracking-has-stopped.patch
-mm-kmemleak-annotate-the-lockless-accesses-to-the-enable-flags.patch
-
+- Eric
