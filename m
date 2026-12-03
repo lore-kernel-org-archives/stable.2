@@ -1,78 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796338408;
-	b=e5NVe13GvGoyIGd+lAxJMo8HyJFemxHgQ64UCp2n6MmVaNnw1UHPaiIMiIW6V4m1omHJ
-	 pVM19RUQFIrhRx/M1r9ZgOySA9pL60ElsjxSlJ+JLWRtIExwvessAkcp9jqVDH9GW+vGo
-	 DJC4h2dAvTBnK7GOGxeB5dNlqvk/ZnAG5gEyDG1iNRsU57RH6dOm6dck+RXcrw6CGgLBk
-	 xbMkWTEMV+RUD9TmVcoiJVijwK5PyTkBXQk9mAKe5MAHjLebzvzBHeC/c61wG8sCDNtvK
-	 tLgDvk9RgoqDeyasGyZsa/vipeJUjyRs37NjKNAvAV6f2OrL37U/Evj+S0SDT7nH13A==
+	t=1796338733;
+	b=O4fc0ltprmGdZqY4gchhdnPDrd6PeI6RpPc9hjOgZpVx7EU0hw7M1wZadI2+ukDgSg8+
+	 Ijc85WPYa2E00WokfkWOFw3VcSDEu68yjwoOwEnDmmXRE7eXBxpR7evXNOKQ9k42upe0T
+	 gpejAUblt2o1moHmVEMYlumdhhUNfYc5K4VVvcZ8t0hM7VOMCwzNoLWkKBvA/PJ/H/Lp/
+	 o03zI0XPw8z2g72vO4FA3BAeIZasfMOXvrgc1ObFizfjfT9wNrhjGePc7laR7idYDgOqQ
+	 r1fxT/Mv3q4pyPVZpBQtTMaMZECLEk3z16uTEV+TQygFF9pRWjgG9PzWdq6qUKxA9Vw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796338408;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=o2FMrr0ZpvJR7K7rvArOB4pTDwoeQS5z3KpPbkon+Ag=;
-	b=uTndEvLogrZQGoRNPzH1qXEaJ9ZXPIVQ4aH+yQC/ob4zZDWmJ2eZtzSR2vvKsoI+W2TR
-	 75stdTAEtzBQ8cuj/gUF9O5wGhUbVABpfzbX3uOTJaF10CGfBGwtauaB4SS0TjMzkV//v
-	 rYTVb1vdRP9ewFkkTLrULZal5jzTEe1L4F3keTF3Wr0RPJkm2m3NOPp4fh3nyiMNu2bUt
-	 /IZyANEMZZC3qpIcW1lXoFPIA+pf7yeuDl1WxrCk3/e2Pw7+aoc/y57rfAETrL1tnmaKp
-	 X+XDAsB3a8AefJh7TC2EBa/SetKjrK+crbrDcZk5p0Czbk5XOBcROkLL81urfiVgPdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338733;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:CC:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=QwiGlKoXE9N9oXIiMZYLkmTzf2qPGO3+7eLdzfzO/eQ=;
+	b=Fa2Rnc8G594SbFkAqtVOPG8bWQN8P0irdg5isXtyazoct0H366S82XF3SrpIDlGTpmVB
+	 ut6IWoIaSRxV3obkmxpZtPPCQkYSLqbHQio67rVOjvisAfcDLrnz5k4ukLWG9LEniTIdm
+	 QSu4dpMSXiHET3/dWT4/UmyVgf3hx7KJMpKUsmt4LRcOS2WWpoyuGTWtnLxh8IZ37o3tf
+	 90HG5WOR6H687m60Cyvryw969+Wo0NLCzLPNefZhi4WFRO20hZ1YyF/+9iKMp/d7fFE1H
+	 7IrZTOF6Wb0cXGr0WanD00SOrdrOuTFCa688bAyWnBEPKuYdlf4FOwoK53N8ypCbmQA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XS739QpJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 508D5606A322;
-	Thu,  3 Dec 2026 22:53:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XS739QpJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796338407;
-	b=ps+iau1jvPUBdH+oDSMV4DFnjAJhWIxjgO8KSPdNxmzaOqxljxdpvI5JxG/iEdlQBWw3
-	 pT06oSH9IM3d7c5WcOtd5KMRhGr/5sSa5vu4G5h3O6TinHALyX9ruilVzUPSOfSx0pBmd
-	 j2mHMF85Kqs2UlD5u+I3HhDVKCEpDoSGZqDUI7o4hirSpDbMGc6ipF3IDbZSyjrWU1iU1
-	 lWZnIulA5nDDtTxKOTIVv7jEQ1eBzjJEiAqyFSuubh6knct95GbfSp32tmVh3sSLVFnmP
-	 XNRsqMYVMbyLHmvB3kXHlejdcn+yuSTECOH/yThUdsWGmfBDELc5lYi8n1Wimg1PaQw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796338407;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=o2FMrr0ZpvJR7K7rvArOB4pTDwoeQS5z3KpPbkon+Ag=;
-	b=vpAqsxUuh7tYXEye5c3D3weiZ43HP5cBJ1h34fubJPxaHSYfeHxh3z9p0R4cEQ3ornyf
-	 XQlJ6RtLGhM/EH6EjxQ4IcGhKE5LZHt/VvCUUF2nQCDCEnp4JerZdoFeKvvfpPsH5nny3
-	 1R8ErcjBzPt62sba2U9b0uczVxXyW2+3rFXGzOoTOOYrp7yXp6gurNcR2H0UaF+tEgl51
-	 4/5k5VhnNa/4UPx+1frAzDXop+y9uNR5dzaxBwvhuWP+LV7pvQ5mK8OJdMRgnzWP40cMT
-	 QY/bMWyn+GJR+SdGqpST6J0+Z6UYx3I7/SXG1sCCFN0W/YsFrj2yg+Hm2XBmsWVdS3w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=ti.com;
+	spf=pass smtp.mailfrom=ti.com;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=CceiAhcq;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=SQbEjM0j;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AF2BD1F0092B;
-	Thu,  3 Dec 2026 22:53:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796338407;
-	bh=o2FMrr0ZpvJR7K7rvArOB4pTDwoeQS5z3KpPbkon+Ag=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=XS739QpJbHs4gtsOHRV7fnqTdTSOdB5tM/6mrVOwA4COsxA5JbM4t7AEIlKzIGGfR
-	 vJj4vx6B8Ik3UVJbvPAEX+tYOyHWq2i3W5IZqGnNmy8uGzuVdxHMSl83NrRmdlBvq7
-	 v1cINDx4EsQRYWt7BHgOboYjH5cPAbZjRZ6jjFsZRibxHuvB5APSjd2YCpA0cqPM69
-	 KSlsc5+V3u6GW6AXEvcOYYtf36gVTpTv7KGreuc1FWAyO0mgGHjXYONZYxPS09RmwX
-	 +ZTErLkIo33tRW0bH2dNTbuY8S+zBctUdY9DqKREZpfIGexDUOHziDxtSOkzkOnywo
-	 3pHwSLVPXXW4Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 09C8F4FB4B;
-	Thu,  3 Dec 2026 22:53:26 +0000 (UTC)
-From: Matt Thompson via B4 Relay <devnull+matt.boondocker.io@kernel.org>
-Date: Thu, 03 Dec 2026 15:53:13 -0700
-Subject: [PATCH net v2] i40e: stop XSK queue pairs in VSI shutdown order
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C164B606A322;
+	Thu,  3 Dec 2026 22:58:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C164B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=CceiAhcq;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=SQbEjM0j
+Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
+	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B3LOvtQ2197079;
+	Thu, 3 Dec 2026 16:58:37 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=QwiGlKoXE9N9oXIiMZYLkmTzf2qPGO3+7eLdzfzO/
+	eQ=; b=CceiAhcqr+8mjBIPo1B9O5p2S7ox+cLu/FV6GzKNvLLdxsu5rWyCgPBZ0
+	bpC+5hqsSMqRCK7xNEdoZWz69QF9mhKv/7lNSFhZ9OxHYQauQLxY5v/00jom/YNz
+	OucxPEMzk0PQKdqBAUE/j1TIknRHUAFKAa+PNzozoOM4E2bi0y/VvtAXS7kUjsh2
+	fWMZavVPPpZEtg+cUSXMr2YyFApti80W1rUPsqeglChzACgQFpLToMvfk6LtWb/D
+	2hHuvVljFJsACazzEEegvtksayUU11bnCHRfyNLLp94jvYfx8/QjvdwQ9m8lyLoZ
+	dBQBh1s1a3Z2ZdRfKy4Zk1tusi0Rw==
+Received: from bl2pr02cu003.outbound.protection.outlook.com (mail-eastusazon11011034.outbound.protection.outlook.com [52.101.52.34])
+	by m0384305.ppops.net (PPS) with ESMTPS id 4jbg47rbgv-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 16:58:36 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=rTtCrjhHNJpNeWtdzGVKOfa46LN6uHQc1ijYc1hrBxYDJwvje53TzEWX1rbrYcPc/rY2w0C1ChMzXp7ClWVkL6edQbb6HZO9S5siKrYP4aqNYwS1qVkiTVP2n3LCeIqa2R86a5/h8yoALZ027vxxjgTbBLrAZqy0ys2W7Be0NIKVE5OLv6S4NeTPURly0FAetfHlkH2BXlMyJP5/fpEcCMacpWYFqgxEQp5iu4Ywc0EUIHyaFXjXBiCl8ufyXIuR9q2iN1TppYTDOJVoFFkJFMr7byUHQixhFMFG3eqTzOYhdRDXWQuL1/pBVITcGMXp1lCDzT5ZwHwM6lopXL/MWw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QwiGlKoXE9N9oXIiMZYLkmTzf2qPGO3+7eLdzfzO/eQ=;
+ b=chKAUO6E5ZYTimoYI39ZbBf6WZfx+TXG//t06Hp9Q3iAYcmIGTHIq7+ok/dCsJQQHCJ90UchURJvPlH/tJCFA+mgD6+0hJqgJ1VrQx+1uxqNvF/aTKu0kXoP1bVM32w40IzAKYx3na7k0C3H6eonMW++CHiZLbxnlhca76zBsHr1yC1QlmTrW/1/cUaKE2+pFc8VdcuMuBUvb+SWxsrliwO13b2cR4BgahxnSvyzP/qGHhWW+4mVQrk4jf3jjQZTuWTSEOuyCCIcqjoNhpwgDBHeW6Ir2fM1yf7B+LFhk/N5ch29GK3crEJfwzZMFciwvUqfRHkziCZiopVZF79IXQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.21.194) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=QwiGlKoXE9N9oXIiMZYLkmTzf2qPGO3+7eLdzfzO/eQ=;
+ b=SQbEjM0j3NtCr01ougHjtpU4qm5OWdUmyvu8bBMPasi76G3Lk2CVQMYz9+tow+OMeIlnfZASwt2jNA5cVmX7064cNBh7Il+dtGG2lITdKcyRRJXar2y4mQD6P8s+RM46ug8vu8PWqn2ar3SrnXWQMZ4QfcHinYNAo3dhASK2Meg=
+Received: from MW4PR04CA0249.namprd04.prod.outlook.com (2603:10b6:303:88::14)
+ by CH3PR10MB7308.namprd10.prod.outlook.com (2603:10b6:610:131::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 22:58:33 +0000
+Received: from MWH0EPF000C618F.namprd02.prod.outlook.com
+ (2603:10b6:303:88:cafe::a3) by MW4PR04CA0249.outlook.office365.com
+ (2603:10b6:303:88::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 22:58:33 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
+Received: from flwvzet200.ext.ti.com (198.47.21.194) by
+ MWH0EPF000C618F.mail.protection.outlook.com (10.167.249.103) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 22:58:31 +0000
+Received: from DFLE20.ent.ti.com (10.64.6.57) by flwvzet200.ext.ti.com
+ (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
+ 2026 16:57:34 -0600
+Received: from DFLE213.ent.ti.com (10.64.6.71) by DFLE20.ent.ti.com
+ (10.64.6.57) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
+ 2026 16:57:34 -0600
+Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE213.ent.ti.com
+ (10.64.6.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Thu, 3 Dec 2026 16:57:34 -0600
+Received: from [10.249.32.128] ([10.249.32.128])
+	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3MvXfG3524198;
+	Thu, 3 Dec 2026 16:57:33 -0600
+Message-ID: <bd4af234-b747-4b10-8cb8-616408d88024@ti.com>
+Date: Thu, 3 Dec 2026 16:57:33 -0600
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,312 +134,118 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-b4-i40e-xsk-queue-order-v2-1-e14b712d5fc2@boondocker.io>
-X-B4-Tracking: v=1; b=H4sIANjyEWsC/4WNwQ6CMBBEf4Xs2TVtQUg8+R+GAy2LrCRdbYFgC
- P9uwQ/wMslM3sysECkwRbhmKwSaObL4ZMwpA9c3/kHIbfJglCl1ErQFcqEIlzjge6KJUEJLAZV
- WuTK5UVVjILVfgTpejuU7eBqh/oVxsk9y4765Yz3HUcLn+J/1Af+9mjVqrPLKdfbSKF2UNyviW
- 3EDhTML1Nu2fQH1GWr92QAAAA==
-X-Change-ID: 20261202-b4-i40e-xsk-queue-order-0103023207a2
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
- Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- Jesper Dangaard Brouer <hawk@kernel.org>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Stanislav Fomichev <sdf@fomichev.me>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
- bpf@vger.kernel.org, stable@vger.kernel.org, 
- Matt Thompson <matt@boondocker.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796338404; l=9148;
- i=matt@boondocker.io; s=i40e-20261202; h=from:subject:message-id;
- bh=Kw+/QoClE4bHU6sxwMHlGgxkmotvUFCpP7uSDzXIpN8=;
- b=JMY3icTkYRjuI/ul2A6px6E2oxpaQEQvLeWvQo2lqBHsXnJd2h6DzOvwROBwtLqNYZxQXaZpX
- 79Sd/EotFELDOWrcbSMFLUSTTpL5/enI+dF8zjAKY/RkeMXq689sniX
-X-Developer-Key: i=matt@boondocker.io; a=ed25519;
- pk=l4B2XzLnJy69e+DD6+nU7pT3mKYQM4G28KIhAt5IOyA=
-X-Endpoint-Received: by B4 Relay for matt@boondocker.io/i40e-20261202 with
- auth_id=1723
-X-Original-From: Matt Thompson <matt@boondocker.io>
-Reply-To: matt@boondocker.io
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 09/10] clk: keystone: sci-clk: Check allocation failure
+ before copying clock array
+To: Jerome Brunet <jbrunet@baylibre.com>
+CC: Lee Jones <lee@kernel.org>, Nishanth Menon <nm@ti.com>,
+        Tero Kristo
+	<kristo@kernel.org>,
+        Santosh Shilimkar <ssantosh@kernel.org>,
+        Stephen Boyd
+	<sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet
+	<jbrunet+clk@baylibre.com>,
+        "Thomas Richard (TI)"
+	<thomas.richard@bootlin.com>,
+        <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+        <linux-clk@vger.kernel.org>, <stable@vger.kernel.org>
+References: <20261127192620.3443537-1-lee@kernel.org>
+ <20261127192620.3443537-10-lee@kernel.org>
+ <9cbfc4d1-e24f-435e-900d-42909e423665@ti.com>
+ <179632227333.3916230.7698020620975219390.b4-reply@b4>
+Content-Language: en-US
+From: Andrew Davis <afd@ti.com>
+In-Reply-To: <179632227333.3916230.7698020620975219390.b4-reply@b4>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MWH0EPF000C618F:EE_|CH3PR10MB7308:EE_
+X-MS-Office365-Filtering-Correlation-Id: de69f442-d91e-4f94-cec7-08df5190f397
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|36860700016|7416014|376014|82310400026|18002099003|22082099003|10067099003|56012099006|261026135527099003|261022105027099003|261021121427099003|261028144727099003|261102123227099003|261021123027099003|261022115727099003|261026140227099003|261021133027099003|261021135927099003|261026121527099003|261021130227099003|261026130827099003|261022113327099003|261022075727099003|261009223027099003|5023799004|4143699003|6133799003|13003099007;
+X-Microsoft-Antispam-Message-Info:
+	XOrxBMAzazWi+z7BStRNxwThUureIsm11xepPHEOXa7xOxfuq5lPZ56pz0LVSAelbRnnM3s9+CEJbVbG4Ov3R7r6bIe1qAv7MqGz5bD+xAtdnJYfsF19LGEayZJLKH+Ncly9O4nBjRsEvYvaM8DcZJtGGAFSQUw93fDYkhT3/RGC1gx9QH5KQFl5+f3jpmDOuts5G5IFZoorw4G/FWnphHFb5ncp9qnpR9rGI8GRt7/Q1dfmevdQ61fC4W9kBqinUMPQLzeOywZBfdSKmGfNA81rIuiMjKZYLcwmKbUdFpl9HZfqZ8mhfP3cmF4h/Hw5OleOKWkv8xbAODCbaA8d1xr1TsVYSaoXR2ANF3+WW8d2Cwd1MK5qMM0X7eVchxUtD0gHaZ4M9ycEmzjaBco7e2mKf/83LWz6xQnjwbSrDvpvvBEXT1IMRA9O4p9aRf/4/IODmJBqNrHora7Zo5goDPveI8MrTMLyhxRKad2bmfK2LPWzfMlyZINR8NHbXEAgwZxC7txmU90uWoaO8GoiZWuGFICuVJ7axO7X7LVe8W7ftnJY/7dvJDTAuWFeCkwzOdhx8q9yliI1OYkvxzI7s1vBGgAHsDf1e78CArSy8Wclpk5EIvWkWB0h/nRVTlzJlXr0Lc3FevZA7grilVZgXw==
+X-Forefront-Antispam-Report:
+	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(36860700016)(7416014)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(56012099006)(261026135527099003)(261022105027099003)(261021121427099003)(261028144727099003)(261102123227099003)(261021123027099003)(261022115727099003)(261026140227099003)(261021133027099003)(261021135927099003)(261026121527099003)(261021130227099003)(261026130827099003)(261022113327099003)(261022075727099003)(261009223027099003)(5023799004)(4143699003)(6133799003)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	jTpSsybaRXuH2M2dXlv0EM9yf2bhw47BaTORxYK2kEKtVA3La9akOe8OXZJ8OxR4UU+8jy4PJ7v3kKSEhEsF3SVvqGMzPtEAs7LAOlV1sDevzVu8/YJh5pBzhEpQseZDIlwDyV/5hsNzgXgRoMevsT2iel9hVY9Iat50kUzCoSO4m8fHK/EYx5i0IavsOQ9a8Vk4NUHAe/QlaZBSJNdbdsH8xjyBsX6DTtAKD4L4uD2vmzg2PmHkcbPiY9gQUflTmfux+fZAsfUTt9uD5WcwsyhJQRwdiY7445tlrdTGkiRZB16MEnnrY6WZSWIA43QHcbYspWX3WQSvjJgCpmcod6ZUAERj0YZP9o/vTJtruI5Jdg3BbGafQ81mQq3MMSU3OhPFjPDHhCOvmJku31DFiEL+51NcTPIa9VFsqFKV2+FSjUB6Ve13gmZZ8Nzwv8aR
+X-Exchange-RoutingPolicyChecked:
+	n48J0pN7V2DxknttcoMnRTVL/EM5NMSFhq+CAevGUE9TEsIHvwQJac3kv1mDM9199loLewUrl6Z7vFtL+5OwiJHrnEvORFaMtaYF/fqDSQ3aBF0Vhxz1oEl6owIUQTGzkuS9pKi/j5SdAArIWQPQEhkPtl8UVC35I/qXDRT83uDT5N3M0vlLcFRXjoGJ2FwpxRxsW5Tkn4SMHbTKEAhZ+0nkpJa1f6qP6CBFvCkgPWNOl9OMTZFc3VVU83AJm8743RH68xlPHGrci1shy0j7XOBrGnob077usRA/jOFX49V8t7J+OBF8KuNy+9IEt5mECh95lOaQ2/HaUke/pCVTgQ==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 22:58:31.2553
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: de69f442-d91e-4f94-cec7-08df5190f397
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MWH0EPF000C618F.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR10MB7308
+X-Authority-Analysis: v=2.4 cv=FNKOVOos c=1 sm=1 tr=0 ts=6b11f41d cx=c_pps
+ a=8o+REoaIO3XrXU6fRoneHA==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
+ a=taLDd7a_hP9WKsMzeGRc:22 a=c92rfblmAAAA:8 a=VwQbUJbxAAAA:8 a=sozttTNsAAAA:8
+ a=JwvsbLBV7wTpttK7_RUA:9 a=QEXdDO2ut3YA:10 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-ORIG-GUID: SFSpOd9HzEd-Kq_YSSeB6InVFho906Qy
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA5MSBTYWx0ZWRfX+gRLg18nhu6j
+ vlQA+lwRpHHDY899205XhMm1Q03LxBpilHcmljIq2OSsa0EFVgI0s4gmN+LeDfrr9M7VFZzkrL3
+ 7splXBfCKqythWsFOyGbdcQvGBq3G6ZmsRJPubW+4RacAhGOUZ43HDoeuv8lWp0Irr6j6gYUT3J
+ uAjIxZ7zZSVYZSBwnLbB8cwip3zyaXO4jhzAfZEJzkLsoXg2zDq8zCYuxsxsH94mzNWcgu4rT96
+ +0PIlLbcw1OMbtlXJ3CEKoJAcn2579XFz3h3I+C/Lz7tJYxB7Lf27dJhlXaa9vhzLUmhDPtyXi1
+ 89968V2ZqnIJ4NHyvRPutkTwolI6dWVvxjF3Ps2BhnRgwGFCuNa7GNWaGur/geX6BBz9zhvqdjz
+ Lj2j/f4WKt98uVSZRU/KW/3ZePTYqIjBP8rxchPibP3+WqLucQH+ASqaQm1m9qg1nwNwGgo8pkY
+ H+rvH7KAn24C659pZBg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA5MSBTYWx0ZWRfX4+EtNQEtSngy
+ YEIlYyjRXN7aZJdV2b95KGI8c45gCrd7SBPcgl1Ao2C6Zm3S4ux657zKFXbbEn/0ZvZEf8cNl31
+ 4B/epxGHdQ8I72c139Iec4cmPOo8M+g=
+X-Proofpoint-GUID: SFSpOd9HzEd-Kq_YSSeB6InVFho906Qy
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 bulkscore=0 adultscore=0 phishscore=0
+ clxscore=1011 spamscore=0 malwarescore=0 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612030091
 
-From: Matt Thompson <matt@boondocker.io>
+On 12/3/26 12:24 PM, Jerome Brunet wrote:
+> On 2026-12-03 10:21 -0600, Andrew Davis wrote:
+>> On 11/27/26 1:25 PM, Lee Jones wrote:
+>>> ti_sci_scan_clocks_from_fw() calls devm_kmalloc_objs() without checking
+>>> for NULL before passing tmp_clks into memcpy(), and invokes memcpy()
+>>> with a NULL source pointer on the initial iteration when max_clks is
+>>> zero.
+>>>
+>>> Return -ENOMEM if devm_kmalloc_objs() fails, and only copy and free the
+>>> previous array when max_clks is non-zero.
+>>>
+>>> Fixes: 3c13933c6033 ("clk: keystone: sci-clk: add support for dynamically probing clocks")
+>>> Closes: https://sashiko.dev/#/bug/linux-4e2ecf16-17f1-4188-880c-c714a1bf588c
+>>> Cc: stable@vger.kernel.org
+>>> Signed-off-by: Lee Jones <lee@kernel.org>
+>>> ---
+>>
+>> LGTM,
+>>
+>> Acked-by: Andrew Davis <afd@ti.com>
+>>
+>> Side note though, this function `ti_sci_scan_clocks_from_fw()` is an unused
+>> legacy function that was kept around for possible debugging. Now that AI
+>> is finding bugs in it and causing churn, might be time to just delete the
+>> whole function..
+> 
+> Please submit this change. This is something we can't figure out without your
+> help. Thanks
+> 
 
-An AF_XDP zero-copy pool transition on an active X710 can time out
-disabling the regular Tx ring. With 12 combined queues and simultaneous
-2048-frame bursts on queues 0 and 11, the original driver reported
-"VSI seid 390 Tx ring 11 disable timeout" and networking stopped
-responding.
+Sure thing, done: https://lore.kernel.org/all/20261203224910.861331-1-afd@ti.com/
 
-The queue-pair path disables Tx before Rx. The whole-VSI shutdown path
-first announces the Tx disable to firmware, disables Rx, waits for the
-Rx disable erratum, and then disables both regular and XDP Tx queues.
-Use that sequence for a single queue pair as well. Bring Rx up before
-Tx on enable, matching the whole-VSI start path.
-
-The Tx queue disable request is asynchronous. The X710 leaves QENA_STAT
-set until a disable marker has traversed the Tx pipe, including when
-the descriptor ring is empty. The original ten 10-20 us sleeps can
-report failure while QENA_REQ is clear and QENA_STAT is still set; in
-the test the status then cleared within milliseconds. Poll the status
-with an elapsed-time deadline before cleaning the rings and releasing
-the AF_XDP pool. The deadline covers the observed multi-millisecond
-transitions without using a fixed retry count.
-
-With this change, 1,000 AF_XDP setup/teardown cycles at 12 queues
-completed 2,048 Tx descriptors per cycle on each of queues 0 and 11.
-Another 310 cycles closed the sockets with 2,048 Tx descriptors per
-queue still uncompleted. Neither test produced a disable timeout or
-AF_XDP teardown warning.
-
-Fixes: 123cecd427b6 ("i40e: added queue pair disable/enable functions")
-Cc: stable@vger.kernel.org
-Signed-off-by: Matt Thompson <matt@boondocker.io>
----
-Changes in v2:
-- Share the per-queue disable wait with the full-VSI path, as requested by Maciej Fijalkowski.
-- Order the new local declarations in reverse Christmas tree style.
-- Wait for Tx QENA_STAT with a time-based deadline so the hardware disable marker can drain before AF_XDP buffers are released.
-- Retain the v1 queue shutdown and startup ordering changes.
-- Link to v1: https://patch.msgid.link/20261202-b4-i40e-xsk-queue-order-v1-1-737cfb5a0146@boondocker.io
-
-To: Tony Nguyen <anthony.l.nguyen@intel.com>
-To: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>
-To: "David S. Miller" <davem@davemloft.net>
-To: Eric Dumazet <edumazet@kernel.org>
-To: Jakub Kicinski <kuba@kernel.org>
-To: Paolo Abeni <pabeni@redhat.com>
-To: Alexei Starovoitov <ast@kernel.org>
-To: Daniel Borkmann <daniel@iogearbox.net>
-To: Jesper Dangaard Brouer <hawk@kernel.org>
-To: John Fastabend <john.fastabend@gmail.com>
-To: Stanislav Fomichev <sdf@fomichev.me>
-Cc: intel-wired-lan@lists.osuosl.org
-Cc: netdev@vger.kernel.org
-Cc: bpf@vger.kernel.org
----
- drivers/net/ethernet/intel/i40e/i40e_main.c | 148 ++++++++++++++--------------
- 1 file changed, 72 insertions(+), 76 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
-index abbc71e81..555eac07e 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_main.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
-@@ -7,6 +7,7 @@
- #include <linux/net/intel/libie/rx.h>
- #include <linux/if_bridge.h>
- #include <linux/if_macvlan.h>
-+#include <linux/iopoll.h>
- #include <linux/module.h>
- #include <net/pkt_cls.h>
- #include <net/xdp_sock_drv.h>
-@@ -4660,6 +4661,8 @@ static void i40e_netpoll(struct net_device *netdev)
- #endif
- 
- #define I40E_QTX_ENA_WAIT_COUNT 50
-+#define I40E_TXQ_ENABLE_TIMEOUT_US 1000
-+#define I40E_TXQ_DISABLE_TIMEOUT_US 20000
- 
- /**
-  * i40e_pf_txq_wait - Wait for a PF's Tx queue to be enabled or disabled
-@@ -4674,20 +4677,16 @@ static void i40e_netpoll(struct net_device *netdev)
-  **/
- static int i40e_pf_txq_wait(struct i40e_pf *pf, int pf_q, bool enable)
- {
--	int i;
- 	u32 tx_reg;
- 
--	for (i = 0; i < I40E_QUEUE_WAIT_RETRY_LIMIT; i++) {
--		tx_reg = rd32(&pf->hw, I40E_QTX_ENA(pf_q));
--		if (enable == !!(tx_reg & I40E_QTX_ENA_QENA_STAT_MASK))
--			break;
--
--		usleep_range(10, 20);
--	}
--	if (i >= I40E_QUEUE_WAIT_RETRY_LIMIT)
--		return -ETIMEDOUT;
--
--	return 0;
-+	/* QENA_STAT stays set until the disable marker leaves the Tx pipe.
-+	 * The pipe can take milliseconds to drain even when the ring is empty.
-+	 */
-+	return read_poll_timeout(rd32, tx_reg,
-+				 enable == !!(tx_reg & I40E_QTX_ENA_QENA_STAT_MASK),
-+				 200, enable ? I40E_TXQ_ENABLE_TIMEOUT_US :
-+				 I40E_TXQ_DISABLE_TIMEOUT_US, false, &pf->hw,
-+				 I40E_QTX_ENA(pf_q));
- }
- 
- /**
-@@ -5293,6 +5292,39 @@ static void i40e_pf_unquiesce_all_vsi(struct i40e_pf *pf)
- 		i40e_unquiesce_vsi(vsi);
- }
- 
-+static int i40e_queue_pair_wait_queues_disabled(struct i40e_vsi *vsi, int pf_q)
-+{
-+	struct i40e_pf *pf = vsi->back;
-+	int ret;
-+
-+	ret = i40e_pf_txq_wait(pf, pf_q, false);
-+	if (ret) {
-+		dev_info(&pf->pdev->dev,
-+			 "VSI seid %d Tx ring %d disable timeout\n",
-+			 vsi->seid, pf_q);
-+		return ret;
-+	}
-+
-+	if (i40e_enabled_xdp_vsi(vsi)) {
-+		int xdp_q = pf_q + vsi->alloc_queue_pairs;
-+
-+		ret = i40e_pf_txq_wait(pf, xdp_q, false);
-+		if (ret) {
-+			dev_info(&pf->pdev->dev,
-+				 "VSI seid %d XDP Tx ring %d disable timeout\n",
-+				 vsi->seid, xdp_q);
-+			return ret;
-+		}
-+	}
-+
-+	ret = i40e_pf_rxq_wait(pf, pf_q, false);
-+	if (ret)
-+		dev_info(&pf->pdev->dev,
-+			 "VSI seid %d Rx ring %d disable timeout\n",
-+			 vsi->seid, pf_q);
-+	return ret;
-+}
-+
- /**
-  * i40e_vsi_wait_queues_disabled - Wait for VSI's queues to be disabled
-  * @vsi: the VSI being configured
-@@ -5301,41 +5333,13 @@ static void i40e_pf_unquiesce_all_vsi(struct i40e_pf *pf)
-  **/
- int i40e_vsi_wait_queues_disabled(struct i40e_vsi *vsi)
- {
--	struct i40e_pf *pf = vsi->back;
- 	int i, pf_q, ret;
- 
- 	pf_q = vsi->base_queue;
- 	for (i = 0; i < vsi->num_queue_pairs; i++, pf_q++) {
--		/* Check and wait for the Tx queue */
--		ret = i40e_pf_txq_wait(pf, pf_q, false);
--		if (ret) {
--			dev_info(&pf->pdev->dev,
--				 "VSI seid %d Tx ring %d disable timeout\n",
--				 vsi->seid, pf_q);
--			return ret;
--		}
--
--		if (!i40e_enabled_xdp_vsi(vsi))
--			goto wait_rx;
--
--		/* Check and wait for the XDP Tx queue */
--		ret = i40e_pf_txq_wait(pf, pf_q + vsi->alloc_queue_pairs,
--				       false);
--		if (ret) {
--			dev_info(&pf->pdev->dev,
--				 "VSI seid %d XDP Tx ring %d disable timeout\n",
--				 vsi->seid, pf_q);
--			return ret;
--		}
--wait_rx:
--		/* Check and wait for the Rx queue */
--		ret = i40e_pf_rxq_wait(pf, pf_q, false);
--		if (ret) {
--			dev_info(&pf->pdev->dev,
--				 "VSI seid %d Rx ring %d disable timeout\n",
--				 vsi->seid, pf_q);
-+		ret = i40e_queue_pair_wait_queues_disabled(vsi, pf_q);
-+		if (ret)
- 			return ret;
--		}
- 	}
- 
- 	return 0;
-@@ -13408,46 +13412,38 @@ static int i40e_queue_pair_toggle_rings(struct i40e_vsi *vsi, int queue_pair,
- 					bool enable)
- {
- 	struct i40e_pf *pf = vsi->back;
--	int pf_q, ret = 0;
-+	int xdp_q, pf_q, ret;
-+	bool has_xdp;
- 
-+	has_xdp = i40e_enabled_xdp_vsi(vsi);
- 	pf_q = vsi->base_queue + queue_pair;
--	ret = i40e_control_wait_tx_q(vsi->seid, pf, pf_q,
--				     false /*is xdp*/, enable);
--	if (ret) {
--		dev_info(&pf->pdev->dev,
--			 "VSI seid %d Tx ring %d %sable timeout\n",
--			 vsi->seid, pf_q, (enable ? "en" : "dis"));
--		return ret;
--	}
-+	xdp_q = pf_q + vsi->alloc_queue_pairs;
- 
--	i40e_control_rx_q(pf, pf_q, enable);
--	ret = i40e_pf_rxq_wait(pf, pf_q, enable);
--	if (ret) {
--		dev_info(&pf->pdev->dev,
--			 "VSI seid %d Rx ring %d %sable timeout\n",
--			 vsi->seid, pf_q, (enable ? "en" : "dis"));
--		return ret;
--	}
--
--	/* Due to HW errata, on Rx disable only, the register can
--	 * indicate done before it really is. Needs 50ms to be sure
--	 */
--	if (!enable)
--		mdelay(50);
--
--	if (!i40e_enabled_xdp_vsi(vsi))
--		return ret;
-+	if (!enable) {
-+		/* Use the same firmware transition as i40e_vsi_stop_rings().
-+		 * Both TX queues must be announced before RX is stopped.
-+		 */
-+		i40e_pre_tx_queue_cfg(&pf->hw, pf_q, false);
-+		if (has_xdp)
-+			i40e_pre_tx_queue_cfg(&pf->hw, xdp_q, false);
-+		i40e_control_rx_q(pf, pf_q, false);
-+		msleep(I40E_DISABLE_TX_GAP_MSEC);
-+		wr32(&pf->hw, I40E_QTX_ENA(pf_q), 0);
-+		if (has_xdp)
-+			wr32(&pf->hw, I40E_QTX_ENA(xdp_q), 0);
- 
--	ret = i40e_control_wait_tx_q(vsi->seid, pf,
--				     pf_q + vsi->alloc_queue_pairs,
--				     true /*is xdp*/, enable);
--	if (ret) {
--		dev_info(&pf->pdev->dev,
--			 "VSI seid %d XDP Tx ring %d %sable timeout\n",
--			 vsi->seid, pf_q, (enable ? "en" : "dis"));
-+		return i40e_queue_pair_wait_queues_disabled(vsi, pf_q);
- 	}
- 
--	return ret;
-+	/* The whole-VSI enable path brings RX up before TX. */
-+	i40e_control_rx_q(pf, pf_q, true);
-+	ret = i40e_pf_rxq_wait(pf, pf_q, true);
-+	if (ret)
-+		return ret;
-+	ret = i40e_control_wait_tx_q(vsi->seid, pf, pf_q, false, true);
-+	if (ret || !has_xdp)
-+		return ret;
-+	return i40e_control_wait_tx_q(vsi->seid, pf, xdp_q, true, true);
- }
- 
- /**
-
----
-base-commit: c1c39137dcc3134010566ff29a81c93124efa539
-change-id: 20261202-b4-i40e-xsk-queue-order-0103023207a2
-
-Best regards,
---  
-Matt Thompson <matt@boondocker.io>
-
-
+Andrew
