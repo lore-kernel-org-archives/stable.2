@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315805;
-	b=UcPo+pnnDEC+0WHPHO3nSu2b4yFZUmRowgqnzSAKfHeiVQy5TdTw5Iz0vyO9enCIRkDJ
-	 1bgNtXcMJXuSMw6yrTLErR3Qms6yjobIusMtvatKz2oq+w27k/FbqhqDCk0fy6Yldcohq
-	 MI/srJF0ioyWAaRtFkNJZK3PQM8+YsqnVqVqWlpbwavh2sGlhvgXpO6AQr7+rBhyY5sTp
-	 NoulLiccqUnbSMKjr9yg+FkSB7khp1m4KdWHBGbpfC4v4acSocePaZQzKiZBokfRMTtZE
-	 IQYtRF+ruSj1JELbUFXXS8obOHE8eLWFzer9x38UImaAvjYFCC2fmHDUc8UTR4b8PxA==
+	t=1796315832;
+	b=A4UDmpl8VsusKhbcR6qAYhI8VtzPfyXa0RyWqaDtpI8aDqB0rrtL61+KKOODWVYPANqE
+	 NV89HT+0HYPmw24hZhHwDC5msccPAOl0VWzT60wDg1vSbkYgiblYDcxSgoiBXDdRrn2GE
+	 S22enVbvo2KqgOsXdso9OotT2SROJwy1L/ROIUUjyx9xAUbsZvmn0/3Hha+UFtexNn4DK
+	 3pAG6LzP9fWCjbV3hnGTRvCgwMup9tHFCe3CMhMBRGEcLFrjoVlDmvsTGE3tSWJTiEvXF
+	 H/6Z73sCRvZKblkAU/Rq4xCmthUB23IwL52c4gTwdJlhr+uhHERaRzgBe+HeVah0Mpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315805;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=ouVv+tAgryDJVyboqIKKoBnRc6d+NaBzvkPCLgs8NHw=;
-	b=rESjDhWE+WjS+EBvus3ymCO59CPxp1wLag2QLP5IHt0geedi+iiterqcEQyMDgqwzO87
-	 SAMZZURtFUlE/D4UNImKFHJNWB+54rC5xcH0vBAuc6Wc8zal3oqmNzkkhArT+ujNNmnd2
-	 s25P7ETNmo+3yp17z0UfRaR7cwiRVxkyHaARNsMo5nZLj3vitHGVwOEFsERdnVN1DBzUz
-	 sNH2baSexKEmhVvWaYrHTtsJitU+Tk7sqbVxbbfmCUI0i885vuPg7enOTlk7XcOumCVCB
-	 X16WQZFCRxaBSS5sxoTQ+MI4qfgtDLQkrwwZh88bZ1/i8Mw7BMgEjmIRSYvyaMcT/+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315832;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=DoqKgoJeurZzZX76kJQlTkVhG3ubkRIUsdsUnLFjGUE=;
+	b=tOHeWMexjEKit5bpuArjd662qhelKEHKQyJtLJaE/X2r9ysQx1N/fFlxqFxhW1ycucAJ
+	 EgkR2zRjq1YTszcDa7E4gKrVSgLysuF3TTN1Lw3qHsAwjyHsStdUT7vlZ4dsreLPX6sSj
+	 r1jQ5Rqe2INt0E/mNfsTNIXi6ZTsbuYqL3SA2WMpGGWW8uxAPvPOyfjFiqe86PqZQwK8e
+	 KhR3oRdZFoFKikOhC0XE1LTqoEspmsaltTPKuzqpFGixNuv3PI+bMUDYv2qBla9ExD54c
+	 02E2q2D4izvb/dDymFdJ0otQ9oDhTf03x72rCb26idIIb78DAQ4RE6iZ20ooqZjnxPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="I/KeMoJR";
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dmarc=fail header.from=illinois.edu;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.231.135
+Received: from mail-oo2-f7.google.com (mail-oo2-f7.google.com [74.125.231.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85FD1606A32F
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 16:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85FD1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=I/KeMoJR
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so133473555e9.1
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 08:36:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796315803; x=1796920603; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ouVv+tAgryDJVyboqIKKoBnRc6d+NaBzvkPCLgs8NHw=;
-        b=I/KeMoJRYEPbcyEUmPMSaQK5zyPeGrXy+IRka+8UCN3hw0E1FzP/cULOSpXGCejBK5
-         gttL5VtGvHVvbs69FNW1LDEOsLK9fvsuKLnYADFhQxFZ5xQ4QoOB7HC3eoG8M3kN40rI
-         +E/HOLUXMNJXStERo5AkJr45jqkBl0p2cqBf81MPsEGMHwi3kHdWgmEG3pgRE6Sw2X63
-         jWJ/O85nR5g12xAPuz9Hn4D3Auw1O1W2axub23lVuMa+gBt3s2uLACtGBkcKXTfbAUjk
-         hl6yjA87c3gEhS0KN03llzUuXf0zO8k3GXBUrwq2BxKLuQ+kuMET+Hg8SJOiLq6TkbHZ
-         F0bA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 269EC606A338
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 16:37:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 269EC606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=illinois.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-oo2-f7.google.com with SMTP id 46e09a7af769-861b66a5ac3so11318a34.0
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 08:37:11 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796315803; x=1796920603;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796315831; x=1796920631;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ouVv+tAgryDJVyboqIKKoBnRc6d+NaBzvkPCLgs8NHw=;
-        b=S9qMhbX7Ogb0Ff/R8cF+LwDZIpyyKx+JJfhxW7FnmAsra4FxvZ+ahM8LT9Hk36zjv3
-         zMEbE53DTmEWeU/IvoPGoCR98mKCbm4kTlJ745Ad6EwD+RlTCIcMg+wtnmkWMJ2Q168B
-         3oFUxe75iAykzDzSdzw4p4Clu/Xb0PQTw+hm3xe56nzitnpwfOWNS6Tw71Z5gaEIoLWo
-         hFzXY7Jw41tzGpsl2M7bTZXIYPD8b8lJVstnkU1ZCfQw08saRfHztGw2V0eriyuedKg4
-         yuwwkvQ2AIzvJP7GtBC+GdR/dvTSVCxTcqQKHMImtgadNhp5q2MOXLeBNYPo18cvH65+
-         TuzQ==
-X-Forwarded-Encrypted: i=1; AL+hErFknFDP1lg+qitCe+QnFWvQMFYe/psFPDyCJJZTVE/rkuyOshLGnE+4Yjvvouy9lLZRPkjo/X8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ipVCi776qOl5Ms9PqXpQQGVlpvGk+4pqPBjLSCLInfnM1Fjco
-	vgh8D+CzARJyYjh8LTgLxdHa4nfqQd7Y9nToqnxDUPGzPeWymBrsiS4zy905RrgbV2c=
-X-Gm-Gg: AZFdTZflmxPLHdRSHdH2SnsPsW/zgq6AKhl+VzKWxRg2q2DR/5O4dc375TZlGcmScna
-	Lb5FMSh4q4jW9LAqo+VJymDqau7cXBXMZqQ14ARMhGp6JLZ7i9559UG0mbhpACuuIiKYCbbJYN9
-	r4OhGy802espuGk3uYSAGEtDpXg60+uojsBBqvMgDnw113pYraC6Ns5cM6wNIVNH2mYrYoHkMCj
-	NB1TfavwQYNakJECXYHkRQAjlc9bz3GDza2kaShZcbp4jsWXphLRxlFynYpj1w2nizj6Jb2h196
-	MedZKSgS8SuG6CyqPk585awnwDr/cTRHc73KQDv7VWh5fs2XyTvW4wTvglfd3B/eNClHMSFk+H6
-	/ahbRxjPnerMkAPPRoIL5tRCgqb/DivpZabLGHD2ZNj6jXPKnvToKc5DDdwJW3sM32PrXeuF9Cg
-	fEv+wkeNpQR053MoRyzMwyK5jMLgCBt3mW/CSY3g11IxCF9EaoFv77cbydnUEg9FLdfHizMc/hB
-	Cvy7RDVnqKkAUzFh6Hj70e5LEQtOOoICvP9M00Qlqf3Q9M72hLBBvV+1nC9Esav0SlSqwjjnZGV
-	PRknOcuhlsx8sBIjbaALENSoQlu51jk7RA==
-X-Received: by 2002:a05:600c:4f42:b0:4bb:5c5c:8130 with SMTP id 5b1f17b1804b1-4bb8881c726mr1115336705e9.5.1796315802665;
-        Thu, 03 Dec 2026 08:36:42 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906cdcc1sm787713125e9.2.2026.12.03.08.36.42
+        bh=DoqKgoJeurZzZX76kJQlTkVhG3ubkRIUsdsUnLFjGUE=;
+        b=jD314nfZDuhB2NfiUdE2Xd7nsdeQ4rWyvHMAhPl1yPBwskbCR1509rZa9gZSfocI4H
+         8+QO1YpqymmCqL0mzX5tyn8B+LVYD+Z9KO1Z9zbFNavo/nD7cA/LDY7EyqsV8rvsQTnJ
+         7Wmb8bMAfyQ0Y/MGoPHsSslFfTrCwjXBVBNp5T6fxgTNQZcO91Lhl4DhCb7Xzhuj/Thr
+         HiHpn49cNnGiSPN0GJcgoZmZVcdpgjaCIqVWpxLrzxUzJQbAGsh9ctq8YNDuVBmstp8P
+         wUmNoAK8szeh2x1k9gQkifW1QD0q0dtgWtXFsF14fFOwR7m9bVDRbSP3g6Z3nENEbK2e
+         Z3gw==
+X-Forwarded-Encrypted: i=1; AL+hErHa3oqnGoRjv+g+7QYgJ4Bzzv3wdfR6iguglXWI+nNb0Uwxfa96XDEnJaMege2RDqd14WJ9p6Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+nl3s7U/e2Ei8Hi/vcoJ0kRaNi4VJuZFofPo1Usg+ozZl25J9Q
+	TRqdVqugL8N+7wfY59ESV+XtaUBzHQUTA/aVBxmKrC3MqjFyDmiOCFZS
+X-Gm-Gg: AZFdTZcNP13W7CNtNxKqQDwRdNahBy7+Ta/0TBpEdbuqTrxwjpy7B/iXi57tQF1QInP
+	zkI98/yQjGVrEaH6EAVOOerc0tEfJY2FBVoirHN1SwMAX9wxg2XEvIdjcbtSKPVGJpFjKyaaYad
+	ocrz/PPci4Hk3EwRoOkARg3K5hgeLTDOA6EnQlVSmoieGGdN0MEusVATnY2bqoNHaftcM/QMoVM
+	meFz51Z4rIL5GpD22RQ+lNcWVHm7EH1a3qjfTaW3em0NacJKj/UwJg8VyjdNSJQ95fZtODAHuf8
+	g0pnHbpeXbcbwuCZC6BKMNXakSEQ9gYt6ZQ0v9hC5/ZGyVr27zoaltJ8Ly2mhD7uEi+V5vGo05z
+	h4e8j0o1OQ15n60jvC2Ceaqjf0bL6llvl4mv914LvQ1BoucqWzi/pyhOl5vfsFbBpyV4LUVk8Ym
+	Y4vDH7ZDGZtD8spXPsRMA/oWrY9c25EzUMvoK8DjC+lQIb9iTGY2RhfS7QO6DKvk61pPkRX8Xg2
+	C16z2H7ddTfh1p0zne9zbZb+sHjyIEmsABjJ4MOnwsCqNPlGPL/+kBwMSAaqoDgSxA2lO206DyL
+	7H+ObNDRYBttoS0lhOgjYmnI9A==
+X-Received: by 2002:a05:6820:3394:10b0:71b:e3e7:82c8 with SMTP id 006d021491bc7-71be3e78bc4mr1278565eaf.46.1796315831017;
+        Thu, 03 Dec 2026 08:37:11 -0800 (PST)
+Received: from ise-boba ([2620:0:e00:550a:28a1:c896:3ba3:13a1])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef14b2b4sm46974eaf.13.2026.12.03.08.37.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 08:36:42 -0800 (PST)
+        Thu, 03 Dec 2026 08:37:10 -0800 (PST)
+From: Weidong Wang <weidongw@illinois.edu>
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
+	linux-ide@vger.kernel.org,
+	Philipp Stanner <pstanner@redhat.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	=?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Vaibhav Gupta <vaibhavgupta40@gmail.com>
+Subject: Re: [PATCH] ata: libata-core: Do not use pcim_enable_device() on PCI resume
+Date: Thu,  3 Dec 2026 10:36:55 -0600
+Message-ID: <20261203163655.312310-1-weidongw@illinois.edu>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261203161435.GA814283@bhelgaas>
+References: <20261203161435.GA814283@bhelgaas>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,69 +90,18 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 1/3] clk: allow a clk_hw to be registered again
- after unregistering it
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Joshua Covington <joshuacov@gmail.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <masneyb@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Andrea della Porta <andrea.porta@suse.com>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Sylwester Nawrocki <s.nawrocki@samsung.com>, linux-clk@vger.kernel.org, 
- linux-rpi-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261203151954.139565-1-joshuacov@gmail.com>
-References: <20261124231751.83938-1-joshuacov@gmail.com>
- <20261124231751.83938-2-joshuacov@gmail.com>
- <179629359981.3767986.8254684000680163977.b4-review@b4>
- <20261203151954.139565-1-joshuacov@gmail.com>
-Date: Thu, 03 Dec 2026 17:36:41 +0100
-Message-Id: <179631580115.3767986.8710364303949635390.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1649; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=ELCJjgP5INq6Zu3QPoeAmHjBPJOzIJP0LfpEoLwM53E=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmCs2a+/8Ief53pYvJ6FYnn7rOO3F0mvuBg7HvW72Vnf
- NI+ZTmmdZSyMIhxMciKKbLUcFeLv5PU+jJrus5tmDmsTCBDGLg4BWAi1usZGe4dNZkhtUzwx1cR
- swuyHf+OxgZrHthRJn9lUX7fpA8n2J0ZGd6cF779n++33ZmJKx5IWc7bzcf91z3b4E+DwISPtT2
- rPDgB
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-03 15:19 +0000, Joshua Covington wrote:
-> Hi Jerome,
-> 
-> Thanks for the review.
-> 
-> On Thu, Dec 03, 2026 at 11:26:39AM +0100, Jerome Brunet wrote:
-> > IMO, the short term solution to the problem explained in this series is to
-> > stop poisoning the init data in clk_hw. The framework did not allocate the
-> > data, arguably it should not be wrecking it on purpose or otherwise touch it.
-> > Just leave it be.
-> >
-> > We should however put clear comment/warning that provider driver should NOT
-> > be using that or count on it being valid.
-> 
-> That works for me, and it will remove the new clk_core member and the
-> object_is_on_stack() check. So far I have tried it on top of v3, with
-> __clk_register() no longer clearing hw->init. The tests for registering
-> again after unregistration and after a failed registration pass. In v4
-> I will also add to the clk_hw kernel-doc that providers must not use
-> @init after registration, as it may point to init data that is gone.
-> 
-> The other half of the patch still needs to stay, though. clk_unregister()
-> leaves hw->core and hw->clk pointing to the clk_core and clk it
-> releases. Without clearing them, a clk_parent_data.hw reference to an
-> unregistered clk_hw resolves to the freed clk_core, and KASAN reports a
-> slab-use-after-free in __clk_register() in the parent test. That part
-> costs no memory, so I would keep it.
+On Thu, Dec 03, 2026 at 10:14:35AM -0600, Bjorn Helgaas wrote:
+> I think a better fix would be to remove ata_pci_device_do_resume() and
+> a lot of the related PCI power management completely.  Most of that
+> should be done by the PCI core itself, without involving the drivers.
 
-I'm not too the sure the WARN() condition is needed though.
-It is very late for such a consistency check and what it is checking should
-be guaranteed by the registration code, no ? Can't we just skip the check ?
+Thanks Bjorn, and thanks Niklas for the offer to help. Moving libata
+to generic power management sounds like the better fix. It touches
+most of the PCI ATA drivers, and without PATA hardware to test on I
+don't think I can do it justice, so I'll leave it to someone who can
+test it rather than send a v2 of this one.
 
--- 
-Jerome
-
+Weidong
