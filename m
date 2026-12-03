@@ -1,57 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796304473;
-	b=o0i+kASCcUqMZ4ph/mp3JJq0CIHjNbHDdfh87IyydbrqdzklEQiHB3F2ppR9f8AQbwu7
-	 gamhaPb4L6nRBknVR2yQzKsl5ttmRWtAFk1I/lkKDKPhzdQU0hYkvvdFCzFWeLub+kMrD
-	 HJnaxaVJ44SdwKMcdd2vmYa76O8JIkQ1RUZYEbIOuI8+P8Rr6+cWPPhgW/QtMiXlW0VqQ
-	 ch4XHqPVGS2VVTVLWiyos8ibPrOpN19fNieEDQ/MbG4ZF84ZYsnLMYDB8oOz6M0+5HVnM
-	 NJjro5pS/RtmWmivsUh50ydhiE0XenmXoATWxWhGP6nqTn9dxk5I+otQgcUU2qiBYew==
+	t=1796304593;
+	b=Y7UBNEOS0aZ2h467q4bcnJgzWP6qdEXYG7vgxCBMx5V06puElbIZr+bzUvopz/IQCsoF
+	 sLzSGBzpxmPZdKsb5ZTZoNUQflz1IE990UIsAGxxzafE4+YCmhLFu+yW4QP+5yBLXL3Ws
+	 ZmGkQk0nd9cAPLBu5lFvPU0zjnzGrf/K6255Tspmn2APgQfIqCO/FuOMJaMvRB5yyrKyN
+	 gKq/S+wCf5YCXIm+vSvAx0U9hDOBe+5iwsouj/csRkC9Lrubwme7BKkyL9KRllllXrIF4
+	 /jW+pSVnyGn+xfDl89p5mOi/v38xLKht7CU7I69c+2maRC3lknXLCmFXTCKX10I7P1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796304473;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=V3rZ9xmOSsa6yLhanB5UTYHaBD/cF1qlGnKppDmAli4=;
-	b=4h/TghJDU2uEM4L/mBCy47Xrf/9N04+cWjUSyJrnlO08BIa2JAgj7j4jM/wgc/fEVKsZ
-	 XNpU/CQIp1tOMGKKrd/X7uvDUksouSW2ckPogpPPNNTWz8jkgbBA6nQRxPIdsmtonV+60
-	 Xvym5OJwSZagtOW93tg9u9cpRKJpUUkuaCudLHmK4SkOkg1DWaG1CsNraEdM4Tb9YHgiQ
-	 PBAz/nKVudMOCYYGqnxJvJEW/oncPlmjzs6y0QPWMRFNMTnuFGX0opHAli35bT00tZKbn
-	 52KsiVfWDaiuVFEsAkgcNXLKnw2GAAiUhVGJPdB+W8qYIgIqIec9eIpjjFveGb/f7Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304593;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=xrGDIgva5R63m8XK/fU4iSoA9nIC+U/h+vRmr8HgN9o=;
+	b=kvxU92FLwFyw0JETRKBQPEb8VQ/QYSlno5gkSpznxDrEHxwc3dBUqdgKMLU1T7oiNhoj
+	 tJTYc1OPmavz8vqaI9kyWYhnEzwc6ab38X68ONNmYfugwY0wxAQ34fKKr7dgU3BvSk4kd
+	 2EZBTd9afK2qdO8Notp4b0TkwFbJ4DAUTVG7EhT/JYwKgagX2k2v4sp4O1xNsbTP1vZvV
+	 383NieaDWSArz5i20IDWiQO1dFdp+i0AJHn4VOPn0bVbTSMSkXRiysbVo3gL+MHkDpgox
+	 rVIV4dIJ3qdH+ICjnpD4Iy3v0Rjfyk1LUjWJOVt50+PTGox14O4My//1fisJByZDtMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WStiv5Yr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=TLVbowXF;
+	arc=none smtp.remote-ip=52.26.1.71
+Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C47606A322;
-	Thu,  3 Dec 2026 13:27:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D70D1606A322;
+	Thu,  3 Dec 2026 13:29:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D70D1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WStiv5Yr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996AC1F000C1;
-	Thu,  3 Dec 2026 13:27:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796304473;
-	bh=V3rZ9xmOSsa6yLhanB5UTYHaBD/cF1qlGnKppDmAli4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WStiv5YrkPPyLyNpHB2zVI9SGfALFzmN+63GyMJG1l9Y05ISGT+Au6uTN6EqQlzSF
-	 8D/719Z67Q5WHCU++WTLw4Cub8el+PODKTVtrPDFcS5MA+ndgWJUvDySvKKXLZYFeF
-	 WPUB+LfHzlqstbWKSCfFVFJ/CY0jpQ/tDgzQk7I1SYEZLn5vnCEKma26oYXoxV6iVD
-	 lOdPyo0s06BYLTM4LfU6YO2551Xc1JM84BcCZKewc8KtlzegsqLadyTfdac//hy62C
-	 yF4KpmFFFmVvrTc4GSmvtneSyIX16QH6MVTb4WfEozoB2KAStsUCxk3XcMffPumico
-	 8SwaDLxn0mP8w==
-Date: Thu, 3 Dec 2026 14:27:48 +0100
-From: Niklas Cassel <cassel@kernel.org>
-To: Weidong Wang <weidongw@illinois.edu>
-Cc: "pstanner@redhat.com" <pstanner@redhat.com>,
-	Damien Le Moal <dlemoal@kernel.org>, linux-ide@vger.kernel.org,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] ata: libata-core: Do not use pcim_enable_device() on PCI
- resume
-Message-ID: <axFuVO4jACEk5HT3@ryzen>
-References: <022e98e0c153e1e306fd06bf9198c25f32645389.camel@redhat.com>
- <20261201201504.1308278-1-weidongw@illinois.edu>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=TLVbowXF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1796304589; x=1827840589;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=xrGDIgva5R63m8XK/fU4iSoA9nIC+U/h+vRmr8HgN9o=;
+  b=TLVbowXFd6AmJ86nCM4Qf4wVSq2jl+DsWj96ImEBcZyCxKhGJ2uuMVxZ
+   AGwnlMrsmDjemhzEDaKztUT7SRJV2jqlpiz0ixlQsk/ZrdoLxTxfXuDUO
+   o/8ZOYZ8YS4Q96MFzGMqJ0Qgai5nVbw9oMBQeb31WZU36tc8qXEhYSSxq
+   Mvgxtf/XHrToAVv1u7CYOwhfcUyozjdnTcbxF1te56hxemVHg7BAZ0a9g
+   bh3ufDVZkuYc1AD4T6jvbwWBO/wCxmF+RU1GvKwPBL/y2kSoQPDTjEdc7
+   rFDVIlIy0R2cIMCfjwHBDS1reeLq9uDF58dv2l3yHSuU7TtchIlqYIdXM
+   A==;
+X-CSE-ConnectionGUID: D5OTCfF1RL+F0+DwhgQ+0w==
+X-CSE-MsgGUID: xJeNoYAZSj6Ulsqcjw1N+g==
+X-IronPort-AV: E=Sophos;i="6.29,248,1794873600"; 
+   d="scan'208";a="35881134"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 13:29:45 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:21009]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.42.230:2525] with esmtp (Farcaster)
+ id eb43ba60-7dad-4d2c-a417-8c1af35116e8; Thu, 3 Dec 2026 13:29:44 +0000 (UTC)
+X-Farcaster-Flow-ID: eb43ba60-7dad-4d2c-a417-8c1af35116e8
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA001.ant.amazon.com (10.250.64.217) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 3 Dec 2026 13:29:44 +0000
+Received: from dev-dsk-araoof-1b-23e02486.eu-west-1.amazon.com (10.253.65.187)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 3 Dec 2026 13:29:42 +0000
+From: Ahmed Abdelraoof <araoof@amazon.de>
+To: Peter Zijlstra <peterz@infradead.org>
+CC: Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann
+	<dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, Ben Segall
+	<bsegall@google.com>, Mel Gorman <mgorman@suse.de>, Valentin Schneider
+	<vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, "Vineeth
+ Pillai (Microsoft)" <vineethrp@gmail.com>, Josh Don <joshdon@google.com>,
+	<stable@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] sched/core: keep offline cpus out of core-wide selections
+Date: Thu, 3 Dec 2026 13:29:35 +0000
+Message-ID: <20261203132936.146998-1-araoof@amazon.de>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261102130728.GI1813469@noisy.programming.kicks-ass.net>
+References: <20261102130728.GI1813469@noisy.programming.kicks-ass.net>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,49 +89,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201201504.1308278-1-weidongw@illinois.edu>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Hello Weidong,
-
-On Tue, Dec 01, 2026 at 02:15:04PM -0600, Weidong Wang wrote:
-> On Mon, 2026-11-30 at 14:00 +0100, Philipp Stanner wrote:
+On Mon, 2 Nov 2026 14:07:28 +0100, Peter Zijlstra wrote:
+> On Sun, Nov 01, 2026 at 10:12:18PM +0000, Ahmed Abdelraoof wrote:
 > 
-> Most of them suspend through ata_pci_device_suspend(), which disables
-> the device, so the enable on resume matches it. The exceptions are
-> drivers whose suspend leaves the device enabled: pata_cs5520,
-> pata_triflex, and the broken-suspend path of ata_piix. ata_piix already
-> skips ata_pci_device_do_resume() there and uses pci_reenable_device().
-> I missed pata_triflex (sashiko pointed it out); v2 will handle it the
-> same way as pata_cs5520.
+> >  kernel/sched/core.c       | 12 ++++++++++++
+> >  kernel/sched/core_sched.c |  2 +-
+> >  2 files changed, 13 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+> > index d7c3b43158de..f55f6a0befcc 100644
+> > --- a/kernel/sched/core.c
+> > +++ b/kernel/sched/core.c
+> > @@ -6413,6 +6413,9 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
+> >  	 */
+> >  	max = NULL;
+> >  	for_each_cpu_wrap(i, smt_mask, cpu) {
+> > +		if (!cpu_online(i))
+> > +			continue;
+> > +
+> >  		rq_i = cpu_rq(i);
+> >  
+> >  		/*
+> > @@ -6448,6 +6451,8 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
+> >  	for_each_cpu(i, smt_mask) {
+> >  		rq_i = cpu_rq(i);
+> >  		p = rq_i->core_pick;
+> > +		if (!p)
+> > +			continue;
 > 
-> > That change looks suspicious. I would expect it to be unnecessary if
-> > all that were changed in ATA were replacing the pcim_ functions with
-> > the pci_ ones.
+> Can't you do what you do in the last hunk for all 3 cases? It seems
+> unfortunate to have 3 different ways to iterate in one patch.
 > 
-> pata_cs5520 does not disable the device on suspend, so any resume path
-> that calls pci_enable_device() raises the enable count without a
-> matching disable, whether probe used pcim_ or pci_. That is why its
-> resume must not go through ata_pci_device_do_resume().
-> 
-> Moving all of libata to the unmanaged API would touch the probe and
-> remove paths of every PCI ATA driver, so I kept the fix to the resume
-> path. Damien, Niklas, let me know if you would prefer that instead.
 
-Philipp is the author of f748a07a0b64 ("PCI: Remove legacy pcim_release()"),
-so I trust his judgement.
+For the first case, I think we can but I am not sure it is a good idea.
+We do not have for_each_cpu_wrap_and(), so we would need to create it.
+At the same time, the patch targets stable@.
 
-But to me it makes sense to make libata consistent, either fully use the
-pci_* APIs or fully use the pcim_* APIs.
+For the second case, I do not think it will work. When onlining a new
+CPU, there is a short window where the CPU is online but its task
+pointer is still NULL leading to crash.
 
-Without looking at the patches, it is hard to know if it is more wise to
-convert everything to pci_* or to convert everything to pcim_*.
-
-(I assume that there was some weird corner case that caused someone to mix
-the APIs in the first place... So personally I would prefer the solution
-which untangles this mess with the most logical/beautiful end result.)
+Doing things in the opposite order (set task pointer first and then
+online) would lead to cases where the CPU can run tasks, but the group
+leader does not see it? At least that is my intuition.
 
 
-Kind regards,
-Niklas
+Let me know what you think.
+
+Cheers,
+Ahmed.
