@@ -1,98 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796279278;
-	b=QilRuGttP+FswFDlcstkDF/rwlCPBptROaypZx7s8Mkplmxq2ytYO7UARXCqqZQQqBtu
-	 0YYP9rqZ0N4RLCVXm13v15g90J59CGImTEjzojLyecJAmuBRJBy5HNSmYKoMlAxaNSrHB
-	 LdMoqaOqMn0a+xmFknn/OOLVu/eGuZ4i6RexE3vvVqxxSjVlge4BkRamZxXbXJQtoM3Td
-	 46wtx74Fz6w4lB9peArheMfHmSf6Fe2zawQfRnPDU4L7qFRyELH3zSwHXrQ/yOdwJQfOc
-	 8MBLLVGEiv15kiCU/7+QOzO7oXFAVkEumfZ9AuGeBzbIgXJyC1K3JlSSaR0DyCznlIw==
+	t=1796279287;
+	b=h11VNZvI0KOQvpopjblWgTuO9FDLP9Q5auI9rgy8FMfjmXO+4ok3BAPogQch7rq0MyiL
+	 DX5IAa7MjNItVCafy0UB7lE61wM3GN8a7wg3HkJP9a80gdNbiDP0TjpxSO3I7xZLfMjQR
+	 P0v3xyqydLcAeROPj9H0+PflCVrziMvvGiBFyet01tKnZpuxtZF1A8PIgyO+UnjX3WUzX
+	 sYdvlWM07Bvs40E8GcZlAHt2Uco56xET9asQV7EUNDyxGbDIiu4uk28qBFWElB4c26ckf
+	 9gXerDD375fq/fsfeangRfFyki7ZAHUglm/WF7cXgtOs5pMf7gcUPdJcrp+05oRXeGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796279278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796279287;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wgFTp+FihYG/BN4W3eEauQi7E5PqGHoPou4fRfDMiUE=;
-	b=2v3tH4nwcjOO7XukzPqvRqWoZ0sY63aJ1jG87aKzXhR7bq1UaoYJBDFpG6apKcYMhX8/
-	 YtqlgDUDLF+6AQ3S+WpIg/Evck3FL4kop0SddJlDqHrw9WBPr5dIVFFhruEcl49W9vk+9
-	 prjS2Ssl5fw+Rc/XwAIUZZIVqn6zUtCJUOdWZZ88hMHQ/MBCv3b3RIapHU+oeinhbg9vZ
-	 nRnPKKPd7V9S/CL9w+8hXIDqFf19mOsL+252Fvn89o0QN1MiB9AQW1e3zvR0ZoDf7bYH6
-	 R3dWIstlSn6iaMFfKuSaqlAc17rj2/xH5f8+FqgeuBFnwNKpwuQ1jJSjm9mk5iUPpxw==
+	bh=uajN4zGSrcawkIQSQ6c1QSgsKSPqPl+OJDaWl9IvJSY=;
+	b=Asmf06USwFl8jb9dDfzkwbxXSeT89Q0cXrQEp3HRGPwVodXmubmOmeRU/QoGZMp9Y6Bx
+	 XvIGkPd6Sj/Sd+ssKsF+H+2oYmrAzqO8okLON9a/UeCfJiBBcq4KII6UEahUNVHr/cZyP
+	 oc6eMZmx09O/b4/jwWYUfuC8dihnc9xVHvCgRV5ZA/6Qw5bZ7BtNj2yW/tYzlDxI0JaxQ
+	 7uhBCM83v9Bu8QBuXxbv6JwqLJchMfoM0uRT/s6FxvWi9A/jn8SkbeaOXuaVXr1hndOe/
+	 l711C4KNW9VmjQLQd+8XVnMHWIogj2ZoogIyPqcWckoYW14BPY3NFA/iDvnwK/U2lOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sHz3z9gB;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0OOIqa8L;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B13606A32F
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 06:27:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3B13606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6495606A32F
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 06:28:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6495606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sHz3z9gB
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cdb1199bfd8so6652451a12.1
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 22:27:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0OOIqa8L
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f052ae3c86so76939995ad.1
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 22:28:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796279277; x=1796884077; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796279286; x=1796884086; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wgFTp+FihYG/BN4W3eEauQi7E5PqGHoPou4fRfDMiUE=;
-        b=sHz3z9gBS2DWihtp6XgVmMYGOlH0LIHarUxWsWPrXDGHTot+GQIs53ptWVhWvnvoel
-         h5gmaTsphdW6SG2nOMx39IAvdjtidqFLed3Xa6hk+9O9oZpP57J5cjK0GMpAAathnyKo
-         CJXLmZpp0Q/1VTOEOjxcQFdQTScmQvBIwMnqkzzFPrD7OVcA023hN3WxZHtLyv5lfMXH
-         afHEfSwwFqcfndD/1DnBBq8rOolH/TYWEL2sgNKJpB2/zQxvz4P1lSwxhCc+dtayiEJu
-         IC6w2tZMQhrWD1K86gDpmfQMYAczgrpZz/U7uvf0fxscn7vvsBxqKuGsPC4X4S0lDtv0
-         q0KQ==
+        bh=uajN4zGSrcawkIQSQ6c1QSgsKSPqPl+OJDaWl9IvJSY=;
+        b=0OOIqa8LaS22nW1oiZEleAa5nA74WvkhoEZvO6GiZCacu1Gpwq6anmaCApatHhu9DH
+         qGDBKH5SP0T66q/Io1GBlJRWdorC0+d2tHvXaR5P6OUsI/7KbXuAQNcuROjctL821Wpa
+         bhe6RWSa9hMm1O5jknt97F/trGHvFTwtVY6IoaqJKCeW741THY/FCUNQ89xl1IcYm51c
+         Ex6Ei0HshLYX8uWT2b6DnXe0CuGtEbZkFlgn1zKC9wM7PrXFaa/r1pbPPM/Q2G23MU0P
+         Uqjb+cyhOgPj7TUa/wHOFvu9ekL3N2SV79dAyTv1ygCJwwrCp2xsBJh/6DWY75EpCEaQ
+         B+tA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796279277; x=1796884077;
+        d=1e100.net; s=20260707; t=1796279286; x=1796884086;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wgFTp+FihYG/BN4W3eEauQi7E5PqGHoPou4fRfDMiUE=;
-        b=Au2yr08gaX14MGHtu3EEI+evJ+XLY2s+X6gX6Oxgnag8MFrtodSRzygQYGpU16ADsh
-         QqPbd+LQ1ONxZePw4p8Y4S7UbUma7OCn7tOW4sPAP3WtwKO6y1ML78sJrWEUi6Y8wq3F
-         sAkc0WZcz3GERByzRZ/u2YA8yqaYGnYhrPxMV24skSujZnEgrpqjYoXqNP8/iO7jY+oa
-         O8LfDlgCE4cnqVh/moZ7JvR9GLj674yeVeWmcn8wIgZFIHa3aefsGrMOsQ2Mtpf808Rw
-         nA43YEtViLRvWRO4ARZHza1TMkBNWP0W45Ylr/qSdQxiVf0L9JejvFQ8g3O8YhstXXUG
-         8TvQ==
-X-Forwarded-Encrypted: i=1; AL+hErFOMkzjj3h3XGBYa/Wcv5eTLkuarlq58PMzYAojzBfkeTaar/D8mG6EBVN39/0jHyDSBHyz7js=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gddgPI3y7wGViCFTJkiyTTER98iqFfA4BOIKT40MMOQDaiRo8
-	+oSgC443CeD+DsZZi7zpkFznG+j3w4OCyVnIJKXV30kspVoTUDZjvc4=
-X-Gm-Gg: AZFdTZf2yUifhkIJqEsAlNFmbHYLD87ZmH5I9tyt6JnI0pwplEcmClpOd6jQhvfEYUN
-	jhTyTLlf4nHQycyUUZ0bTIDfY0M5EwRzQx3IeF/PyoaMDRnSnX8W9KJHYKq0UBjwgZsNMU1k+rE
-	R53X1tfEyIIN7ejVV2ylf9lAzHcnUthFZqYmzwHyrXJfLvVg8cqcBDFMCMrnFcH3qCRHwUHpegb
-	50A9SjOc8wto7CoNReOpoehK/CVX7eYjTE+NHd1YOhD1ScB/rWv7+ojE0zwySfim9Yzvb+MZGvC
-	r0g4Y8ed6+QJULg75OfXnIZT7bn56LLGw+yBPLbDM1Zt0e5BVqxMwn903atVTFc7Vm5eO3hKzub
-	gbRBTJvWSywJpjRw7UAdT8BGu4iw/HEzz+NK268NinRndzb2n6WBCUVIkVxbIuUC3NjubJil9eV
-	Duo4fpGOzTYNDwrTJC1YY4T8P9GseeonS0atiWaH+JDhwto4Sn0OK7bPEhE7EuKMngu1HVK17Ib
-	afdrlztz8Q44uhduytdsqZTmdJXy6CUVxGVEoGaOCE/TlEDtpZqaJ/2yN3IDgVY8Bc2t4420mLj
-	hxgBM557ND8joLY7TypbPlr0l1b8/q4QAZA1tcpVtoeF5nkhBf01wrJVMmM8eHXek4llIb6gFu6
-	TS2UN7lZrHYYntw==
-X-Received: by 2002:a17:90b:5109:b0:3b4:1621:ba5d with SMTP id 98e67ed59e1d1-3b41c95afa2mr44149109a91.38.1796279277119;
-        Wed, 02 Dec 2026 22:27:57 -0800 (PST)
+        bh=uajN4zGSrcawkIQSQ6c1QSgsKSPqPl+OJDaWl9IvJSY=;
+        b=qunn6xkEQVwiZZ0hjez2H3Khx/HWBRg0ZKYDYgrEnXOchY6Sfs2z5fCtV9CENfIYjB
+         w3XNwPdPpcd4Tyd/rTnnCdq045c2+WlBbDimqdW3v+RrI6og8LuQIdUv9GSghkUePOIB
+         yA0y4HuyLI/RDOIFh79TKlfMPtVqnESw9cDUWV11R44RTvjdUd5E6QHlTpWp7Kp1SgD0
+         f3SxzpmgjOD26/6GaVStBAaHB2dcpvWlP9BZiakyEXRPYqNUquWWBflNuTl1MLOYQryI
+         oooLP9gngFStea2M5QnOWzqqF629tBaWfL13lQUeoyZvrJmbAdb4dGAJHA8dAyE9Hs/1
+         g4QQ==
+X-Forwarded-Encrypted: i=1; AL+hErHlubMzXxL+dc+cXYOkhXZ3uHG9SXuvMe2si9FWONxt30fJIOmAMGetAuOYoDq0zXdLJv58g4o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9SVxVYRJabPzhrCJMZ97nnA+rr0xXdAlhwFD7sz4RaX604WXLB
+	PjC2uLMDFDWqhcck6sXnhWXjP8VSCtcsPGIKNFclID+9q+xxqmaWTTM=
+X-Gm-Gg: AZFdTZdIOkIhSjV6A5Qz9liQ/yoPOxW+VNx/DX/TBo4fBTTVhH2ZM1as7Svt6esHfT9
+	G7xSDI8dVaGHFU41Q/cBjzZYEf47FN9gHRphbCzUYBRvC/E8gcRY8cbCGSFMhYU19QvFiZ6kisi
+	A1crq1f1gghM2P9EEoOsDJBaBdxElIJqUL8ADbMXc8hvn6jeDG/M89AGHSQii4QbvG5Ky0qYCuQ
+	BrjLr/J02znLzIrhn7vaoCE4Rzh7LfUN+n05WtgaXLyqnF7A/sCMZgSMIgznlFJxxx7OMqJR5fc
+	GUXyT6RXzE7RHJnKGhxcS+lhcFpfIQAnA9t8I8rVZBVTRdCmSPukjCKigccW1DCGbhDeQHhN1Yk
+	H/HNwUqLkLkfyIM0lvmFpDDX/cbgS/OhwWJNQ4Z0edddi+k11ZLQr+3KAw2za25MjpMj+vxBaxY
+	eetzZHMYYk0DK8GLbM2dBEjduciwC4U1FPtqtsXJHce5EUJfKslFylhh/wvdMX+aeAqJRM8ieP6
+	ZXSN5sXJ5JmfzrtDXyiP4xyZ0lpolkw3u+F6mXOJ0u5WzP317Dk3KBD9xDndgkNxnhqzvZ4259F
+	lWU154ZIVvnscrtGm5HP0YAvQbf5z7uO3Ym/cjTqzxWHIHIdJRmC3RtmPzonUUiz3lLI
+X-Received: by 2002:a17:902:ce82:b0:2ef:ed4d:d694 with SMTP id d9443c01a7336-2f03ef3d33amr458734265ad.4.1796279285973;
+        Wed, 02 Dec 2026 22:28:05 -0800 (PST)
 Received: from localhost.localdomain ([2406:3003:2002:639c:f013:a857:4ef9:f8ab])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d05782asm22450002a12.24.2026.12.02.22.27.54
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1542d2db2sm56326785ad.36.2026.12.02.22.28.03
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 22:27:56 -0800 (PST)
+        Wed, 02 Dec 2026 22:28:05 -0800 (PST)
 From: Yige Jiang <yigejiang86@gmail.com>
-To: Harald Freudenberger <freude@linux.ibm.com>,
-	Holger Dengler <dengler@linux.ibm.com>
+To: Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>,
+	Vinod Koul <vkoul@kernel.org>
 Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	linux-s390@vger.kernel.org,
+	Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] s390/zcrypt: Put the opened zcdn device in zcrypt_release()
-Date: Thu,  3 Dec 2026 14:27:50 +0800
-Message-ID: <20261203032056.db46df7057fc.zcrypt-zcdn@gmail.com>
+Subject: [PATCH] dmaengine: dw-axi-dmac: Fix channel unregistration on remove
+Date: Thu,  3 Dec 2026 14:28:00 +0800
+Message-ID: <20261203032057.d20d61d8715f.dw-axi-dmac@gmail.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -105,63 +100,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-zcrypt_open() keeps the device reference returned by
-find_zcdndev_by_devt() and stores a pointer to that device's permissions
-in filp->private_data. zcrypt_release() instead looks the device up
-again by its devt and drops two references on the result.
+dw_remove() deletes every channel from dw->dma.channels. The managed
+dma_async_device_unregister() subsequently walks that list to unregister
+the channel devices. It finds none, leaving the dma<N>chan<M> devices
+registered and their chan_dev->chan pointers uncleared.
 
-If the original zcdn device is destroyed while the file is open, the
-lookup can find no device or a new device using the same minor. The
-original reference then leaks. In the latter case the replacement
-device also loses a reference it never handed out, which can cause
-use-after-free when it is subsequently destroyed.
+Devres then frees dw->chan[], which embeds each dma_chan. Reading the
+remaining channel devices' sysfs attributes can dereference freed
+memory. The channel devices and their per-CPU counters also leak. The
+list was already emptied too early before the conversion to managed
+DMA device registration.
 
-Recover the originally opened device from filp->private_data and put
-only that device. The global ap_perms pointer identifies files for
-which zcrypt_open() took no zcdn reference.
+Keep the channels on the list and only kill their tasklets in remove.
+The interrupts have already been freed, so they cannot schedule more
+tasklets. The managed unregister can then clear chan_dev->chan and
+unregister the channel devices before the channel array is freed.
 
-Fixes: 00fab2350e6b ("s390/zcrypt: multiple zcrypt device nodes support")
+Fixes: 1fe20f1b8454 ("dmaengine: Introduce DW AXI DMAC driver")
 Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/all/20260727211146.D154F1F00A3A@smtp.kernel.org/
 Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 ---
-Based on s390 fixes as merged in next-20261201.
-Compile-tested on next-20261104: s390x, GCC 14.2.0, W=1,
-CONFIG_AP=y and CONFIG_ZCRYPT=m.
+Based on dmaengine next as merged in next-20261201.
+Compile-tested on next-20261104: arm64, GCC 14.2.0, W=1,
+CONFIG_DW_AXI_DMAC=y and CONFIG_COMPILE_TEST=y.
 Baseline and patched objects built without warnings.
 The code changes are the same as in that build.
 No hardware or runtime test was performed.
 
- drivers/s390/crypto/zcrypt_api.c | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+ drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/s390/crypto/zcrypt_api.c b/drivers/s390/crypto/zcrypt_api.c
-index 80435fd8e6ad6107a4d47a811b223b35eed5a160..ae3b4b4babec8eaf8e996ccdc3c1babae3074d9f 100644
---- a/drivers/s390/crypto/zcrypt_api.c
-+++ b/drivers/s390/crypto/zcrypt_api.c
-@@ -528,17 +528,14 @@ static int zcrypt_open(struct inode *inode, struct file *filp)
-  */
- static int zcrypt_release(struct inode *inode, struct file *filp)
+diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+index 7520c78f55ccf69294fdbc055d683469cf8c3078..cf8c4403d7ddae3bd0f3028098346e9a0a526d33 100644
+--- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
++++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+@@ -1630,7 +1630,7 @@ static void dw_remove(struct platform_device *pdev)
  {
--	if (filp->f_inode->i_cdev == &zcrypt_cdev) {
--		struct zcdn_device *zcdndev;
-+	struct ap_perms *perms = filp->private_data;
+ 	struct axi_dma_chip *chip = platform_get_drvdata(pdev);
+ 	struct dw_axi_dma *dw = chip->dw;
+-	struct axi_dma_chan *chan, *_chan;
++	struct axi_dma_chan *chan;
+ 	u32 i;
+ 	int ret;
  
--		mutex_lock(&ap_attr_mutex);
--		zcdndev = find_zcdndev_by_devt(filp->f_inode->i_rdev);
--		mutex_unlock(&ap_attr_mutex);
--		if (zcdndev) {
--			/* 2 puts here: one for find, one for open */
--			put_device(&zcdndev->device);
--			put_device(&zcdndev->device);
--		}
-+	/* put the reference zcrypt_open() took on this zcdn device */
-+	if (perms != &ap_perms) {
-+		struct zcdn_device *zcdndev =
-+			container_of(perms, struct zcdn_device, perms);
-+
-+		put_device(&zcdndev->device);
- 	}
+@@ -1655,11 +1655,8 @@ static void dw_remove(struct platform_device *pdev)
  
- 	atomic_dec(&zcrypt_open_count);
+ 	of_dma_controller_free(chip->dev->of_node);
+ 
+-	list_for_each_entry_safe(chan, _chan, &dw->dma.channels,
+-				 vc.chan.device_node) {
+-		list_del(&chan->vc.chan.device_node);
++	list_for_each_entry(chan, &dw->dma.channels, vc.chan.device_node)
+ 		tasklet_kill(&chan->vc.task);
+-	}
+ }
+ 
+ static const struct dev_pm_ops dw_axi_dma_pm_ops = {
 
-base-commit: a07bc01bec2337151166442b15047b8861c4b23e
+base-commit: 2e02fb103be058cf8b2fb24112a74a2715e090f0
