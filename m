@@ -1,61 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280279;
-	b=HOjLFlcUQsKz8t9u9p8dfVFKLkkXqsyhET/AwoT9aU905bQ1mY8TuudLRo7N89coYjof
-	 AFXvcHkwqRbro+HyffNLT7YrmM121qfImVZI3iTGa4zKGaEv0vvcI1mesMCri0t1bucKQ
-	 YWVTJSs7wLmZnq1uWoj5s55Zzaf7FSiSp0qo2ji414EOxZWALYLDWYHQBkbQ/n60hzutW
-	 hMIR7Q357sj/t58tcaFEP2W6qjKINHLMhoXvsTrzlR98JigN9kBUedBOEm3ah2FvgvViS
-	 qTNYzIHy2ZSIwytwTH2/mYwPzCkdoSBx0ifDhP3rqz7+SKmQfLHcnjmOBS0uRaqJp0A==
+	t=1796280413;
+	b=fprLkV4KDcLBAiryJhuadbWykZwO10P5Hk+qt4PzrTmqf7XjC48wbdpHirO3qqDyIG9Q
+	 geP2DGBMgYJC+fFSc2sVPFtSHlg9eu4cX38TTxPxzcO0VhSIZCK+YTntTt3UB0Dmtusu8
+	 K6S7o6tkxh4yJHnf/D52Gwr8pCba6sxORkSzzt+wR86GhxeiCZWhgfAC6fceJvrP+1oen
+	 zWicXcRKLl675SVy2fuNz7fTd7UP+24AAXG+OiGXxGCFKUMoC3L0/ZvBigyNw8TxD37A0
+	 kZ/AlLlEZc75foePEeag9tV8/PC2DuQozoZD06ZJ1rr1vi6kzzCn2bNGPQ/kN6LhvUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280279;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DYqT1QPmFJEYloZjH761/2z/3T2tcDeZMm5/5cjZy4A=;
-	b=0XohyYg73BVBL4by0V06oHV88+mCs6W9ku3kilbLdh6b5Ssxyy9VQs+QwN+UTCw3JW75
-	 9/s+fCWZklWdONDVRUwT3jork681HHW1PHq4JeHpb11XdBlt0Gqg8mBWOm09j6Y3llh1v
-	 wEBfuKD1Og//ezkMi7FmSF+GRl39QeHFDLu8fgfBViIusdXcsRxd4fEN32cu6z/OlIc7h
-	 5YzSnywRnEabb47C5aIcMgJZVwbhh4kjKFlQXsbhWN1i03bdndd78ahno4MhuAKXIJqqL
-	 nZi1Jmaonr+suBIRPTSWk9PAU6qjs+pgjUC1LsU6F+2KfpZZyR/YuWU4HjV9v+8yjXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280413;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=HuTueccY3JHlyziIko0dMP4qs91lF1NRx+l4e7aSkuc=;
+	b=P1HJ84dKyx2lGQQ61+16T3v9xLZCfuVpXWZeFE72/UZ6We0YGmDFIcpOMl9JwePzO+kl
+	 yyHmIOzlsFaDHGHVQ1RB5KGDkzmbl63UNRxZfAtyuFMaHwxhH9KRpoDzAFwSx8fQCRZqj
+	 Mjl562LK7HI4l3kCF8FYPKZOU+vjzvteti8306zhyk+GwLBvBzFdSP81sQzrLDYGeNsb6
+	 JI1f7nYNWoKKcxiOMzhhtyXrXaFfz2smBcDvUo46FgdJlDeDs2xqBZ4Mprz8CBpaqhHXT
+	 Jwmxn4hxW0v5kna9U6WodH5oUwiAk0VN1W3LSeRuw5WqTw+FqgFPNz8jA+YivB5NFkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/yOa6rL";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uJ2m9Dw6;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC946606A322;
-	Thu,  3 Dec 2026 06:44:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C118606A333
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 06:46:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C118606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/yOa6rL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B4041F000C1;
-	Thu,  3 Dec 2026 06:44:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796280279;
-	bh=DYqT1QPmFJEYloZjH761/2z/3T2tcDeZMm5/5cjZy4A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=K/yOa6rLWyaZaFmC6N0lKnTi0Lo4vIjhVnMwiBTe4LkaTp5XpsBItgQuQj32Utuk4
-	 /nzFknYNg+JFQmfG47XRv22Z4P3p+JHoBCf1tmBVYgRylz6hg8NcR3dYyt6O6Ujtzf
-	 0Y1ahBBKkgoLTMestjh4vi3ZfnXy8sYDCG43Xdwq1SbS7GrVANn/BRtLzMJgZTOFBT
-	 H7evriVNTp2qYvHB+DLwXEejIg9uA7djTOcfUhDoi4DGJdp4bfaqCBIYJJnti8Q/9b
-	 sibgrWgKQ/aChDfzGTETrsk4ak5cwK+2vIQl6w/EqYwmaXmEJlVvqvdD+RYxuVQHM5
-	 E39WQWSLlQ3lQ==
-Date: Wed, 2 Dec 2026 22:44:37 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Nicolai Stange <nicstange@gmail.com>, Mimi Zohar <zohar@us.ibm.com>,
-	Karthik Bhargavan <karthik@pereq.eu>,
-	=?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-integrity@vger.kernel.org,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-Subject: Re: [PATCH 0/3] lib/digsig: fix some bugs in digsig
-Message-ID: <20261203064437.GA69004@sol>
-References: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
- <20261202125716.6d3b02ad55f627a480550617@linux-foundation.org>
- <axEJzXaPNmEYtgSG@stanley.mountain>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uJ2m9Dw6
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cde84cb8803so4384306a12.1
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 22:46:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796280413; x=1796885213; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HuTueccY3JHlyziIko0dMP4qs91lF1NRx+l4e7aSkuc=;
+        b=uJ2m9Dw6q1fmhwGcTIiw/O4CnPjHMebYzetMnxeF/Czgp3RKaEbXkO3O+ZJJoSgPkd
+         BwfzAzEqHKrQLnchppj8ILC3wVCR5CUykw+iJtdWtTjBnUCIQovQAi0Lw4lfiK7IABjr
+         E0l2fU8/t4O0cX24weqiPDDC3fDP/u0IYpLcNoUqSH/ky/gmCCPpfjgYSH2em4Oyu0AD
+         q66SNXSt26wVRcpLMZM3j81quqoqCUFdnMFsxyH7wmW971ycWx28AFr3+pxFpFbDicPU
+         kppBumUabHMAGFNJG939shR1vHNTPY8Z0XNC514Uq3OZFMYipckcxztm2wyuum67/Ebx
+         6Kzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796280413; x=1796885213;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HuTueccY3JHlyziIko0dMP4qs91lF1NRx+l4e7aSkuc=;
+        b=IZph1hmRdOd6S/mAr2mRodQRqbS+TGVrMCBvS/bE71tZ09yhdIceA5mJyIQrccfjB2
+         vGYjfLq3WhnJP9kTe0kKOB8az6b+D8dWkC3ZR/3/sJr6JbPPj6DmFKBsGPBfjALt3MfP
+         j35WxzJs9JELtWh0eL2cLY4R9Vud7BCXp8XIEkrTu0K7u9sJaSrww6hUSNGIZ49qVSde
+         lgepx/7zA2hxW/sDXMrGDkRTJKEozCQ/IcvfhPv2QI0JjJGrFAGg19LmNi720o673pXi
+         t11L6kzcVx1JlE3LfOlKS5W6B1B8bogqTQbPT+TLA5Ri+GUxNxO2RznWsB0s8xYaITBx
+         Qq1A==
+X-Forwarded-Encrypted: i=1; AL+hErGLRqX7HPAnpSmk8vaMFOOZ5xkXCMMjsApPG2I3n5sYgY08nYdDzG+EjW7F+eHVkjbjOTz6OsA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z99i76MzR3iMV0oQhf3nCThsEoGppOKOdol6g5QlCZpk5q8MxRY
+	Zi2om50ugVQTBY4XnTicbkPR/oSEXIBdAggylXc0IBHdQpu6mg25+n3y
+X-Gm-Gg: AZFdTZfeQc3HuxJR7f+Zcr2fUn8VZsID26fDtlI0XF9Wdoh32FLAPVmcEPDqdD/Ab4w
+	Pv3LHeHivIUM4nMDnBH8Wo/mibffggromLrmQbtYKeRkC4Ylqkbuj7MOGYIVhnXe09H0VbApl6f
+	9gjlr7V9Rk4aONr1nvvj9gNnif+5eDNs3CucBriOAun3PnlhMrvUpBeKfBSskbBtxI9YTm1bVkI
+	PPNTY5HhM3VExUONRp4g7zaD77wzZBSIImabjSBwdfUf7GV++isMILNlyyhLwFkCyEdkYHtGvPR
+	OYl6VKG71eN8ehSDYDWARSK4nIWaMpdiM5v8vZVw7WdsvbudXMUNd14lTcTTGJH0lUeK9/x1eQp
+	80m84i9Q1zYRf2vUasafYl1mZTVGiL73S+ap31VO8CDPK1ZMmWaKEOEfK9ijaLYQmXESvtSRvpK
+	2288aBSUr8syoCNCoDhw1FrpGwqpgfB8josVh2JRh52aZ9T6wwXa0en7hydSSVrZVz99Ixchf5h
+	7q8QXSRdrplpgnDLCl3klMaaOZ5NggVkC2mIDEexX+arSX4JrEktodNkH9rXWHWw0aeokvP4Xxo
+	imSkQHA79FMnABD62YVVkr07RGUmsXn9xzxb2QKIMr7VBVHBp6KFOzzGHxYAlpR2Pz5zEiCxL+S
+	0M6BoVFPdq3Crlw07
+X-Received: by 2002:a17:90b:5745:b0:3b5:35eb:5e89 with SMTP id 98e67ed59e1d1-3b535eb5fc5mr21892493a91.37.1796280412611;
+        Wed, 02 Dec 2026 22:46:52 -0800 (PST)
+Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:5b9e:6509:7a57:220])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c799ced0sm2761147a91.15.2026.12.02.22.46.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 22:46:51 -0800 (PST)
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Date: Wed, 02 Dec 2026 22:45:46 -0800
+Subject: [PATCH 1/6] gpio: arizona: Fix firmware node reference count
+ underflow
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,64 +93,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axEJzXaPNmEYtgSG@stanley.mountain>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-gpio-arizona-fwnode-fix-v1-1-3899179bf9d1@gmail.com>
+References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
+In-Reply-To: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
+To: Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>, 
+ Stephen Boyd <swboyd@chromium.org>
+Cc: patches@opensource.cirrus.com, linux-gpio@vger.kernel.org, 
+ chrome-platform@lists.linux.dev, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev
 
-[ +Cc linux-crypto@vger.kernel.org and linux-integrity@vger.kernel.org ]
+arizona_gpio_probe() attaches the parent MFD device's firmware node to
+the child platform device using device_set_node() without taking a
+reference. On teardown, platform_device_release() drops a firmware node
+reference and removes any attached software node, underflowing the
+parent's reference count and prematurely tearing down a parent software
+node.
 
-On Thu, Dec 03, 2026 at 09:18:53AM +0300, Dan Carpenter wrote:
-> On Wed, Dec 02, 2026 at 12:57:16PM -0800, Andrew Morton wrote:
-> > On Wed, 02 Dec 2026 15:20:27 +0300 Dan Carpenter <dan@pereq.eu> wrote:
-> > 
-> > > Pereq is doing formal verification work.  These are some bugs we found.
-> > > 
-> > > * Dereferencing an error pointer on the error path
-> > > * Not implementing the RFC correctly
-> > > * Allowing garbage bytes after a signature
-> > > 
-> > > Fixing the last two bugs is just about correctness and they don't
-> > > actually affect real life.
-> > > 
-> > >  lib/digsig.c | 11 +++++++++++
-> > 
-> > Thanks.
-> > 
-> > hp2:/usr/src/mm> scripts/get_maintainer.pl -f lib/digsig.c 
-> > Andrew Morton <akpm@linux-foundation.org> (maintainer:LIBRARY CODE)
-> > linux-kernel@vger.kernel.org (open list:LIBRARY CODE)
-> > LIBRARY CODE status: Supported
-> > hp2:/usr/src/mm> 
-> > 
-> > Someone please change this!!
-> 
-> Someone needs to summon Greg.  Say his name three times.  :P
-> 
-> Realistically, it's probably going to fall to Mimi or maybe we could put
-> it under crypto?
-> 
-> regards,
-> dan carpenter
+Pass the parent device's firmware node directly via gpio_chip.fwnode
+while keeping the platform device as the GPIO chip parent for runtime
+PM. This avoids mutating the registered platform device during probe,
+preventing re-probe reference leaks and platform_device_set_fwnode()
+warnings on software or secondary nodes while remaining backportable to
+older stable kernels.
 
-lib/crypto/ is for standalone cryptographic algorithm implementations.
+Fixes: 6dbe6c07f94f ("gpio: Propagate firmware node from a parent device")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+---
+ drivers/gpio/gpio-arizona.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-lib/digsig.c is a high-level keyring consumer (using the keyrings
-subsystem, which lib/crypto/ has no dependency on) that implements
-support for the IMA/EVM-specific obsolete v1 IMA/EVM signature format,
-hardcodes SHA-1 hashing, and uses a bespoke implementation of RSA PKCS#1
-v1.5 on top of the MPI library.  Only that last part is a cryptographic
-algorithm implementation (of an obsolete algorithm, of course).
+diff --git a/drivers/gpio/gpio-arizona.c b/drivers/gpio/gpio-arizona.c
+index 5a6182ad804b..a84360014a16 100644
+--- a/drivers/gpio/gpio-arizona.c
++++ b/drivers/gpio/gpio-arizona.c
+@@ -153,8 +153,6 @@ static int arizona_gpio_probe(struct platform_device *pdev)
+ 	struct arizona_gpio *arizona_gpio;
+ 	int ret;
+ 
+-	device_set_node(&pdev->dev, dev_fwnode(pdev->dev.parent));
+-
+ 	arizona_gpio = devm_kzalloc_obj(&pdev->dev, *arizona_gpio);
+ 	if (!arizona_gpio)
+ 		return -ENOMEM;
+@@ -162,6 +160,7 @@ static int arizona_gpio_probe(struct platform_device *pdev)
+ 	arizona_gpio->arizona = arizona;
+ 	arizona_gpio->gpio_chip = template_chip;
+ 	arizona_gpio->gpio_chip.parent = &pdev->dev;
++	arizona_gpio->gpio_chip.fwnode = dev_fwnode(pdev->dev.parent);
+ 
+ 	switch (arizona->type) {
+ 	case WM5102:
 
-I think it should be moved to be alongside its only caller in
-security/integrity/ and renamed to digsig_v1.c.  That would make it be
-owned by "INTEGRITY MEASUREMENT ARCHITECTURE" in MAINTAINERS.  Likewise,
-include/linux/digsig.h should be a local header in security/integrity/.
-Documentation/security/digsig.rst should just be deleted, I think.
+-- 
+2.56.1.915.g69d5ec7298-goog
 
-Mimi, Roberto, Dmitry: does that sound good to you?
-
-Note: at some point I'd like to fix the kernel's RSA code, in which case
-digsig_v1.c would have something better to call than the MPI library.
-But security/integrity/ is still the right place for this file.
-
-- Eric
