@@ -1,99 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.81
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796316088;
-	b=yR2I9NO/SqPF0Jq4AUM9//OLY7DHZUp/uSfCeViLaEXh5xLn0iX6eSFY4734oPh0U/1E
-	 uIUgYiqxnRqmxX09cMvCCpGbOWMuAF5HUAM/H0jotb/YTNnohUstPscY4o0CmhmQmukoq
-	 L9BlulHnG+u3kL12VzPQvIpzASnSd0xDXi+h4aiKZlnYLuBUj4ZRWsmrh5TU3vDpkV65f
-	 2hKT4KWex03TxuxC23aQr2ul+XNXjC6xP/thr3yqWzT0E8s/GREVvi+GlnIX/UILUkixa
-	 mmid+pq8YRRxFzpl0X4DPwuJDGpDFnQxtEyGueBEV2svU4LQhHgzbYue3Ddl2TBslvQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316088;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vYgfFwJl0cCMLRQ2S2FTwWVRSRY+IzsmoxKd+dibjlQ=;
-	b=P3GhwHFMkdXAlxVVGp0x8QXUOy36gR4X++pLtR959GRiFvjlrvQtzhcTC9N/38DJLQor
-	 XomUMUvG+XwVUg5Ah4C4zqXAyBc+Bc7SAeiBvCQVrtPwkGaOZcCIw+6yZWus5eLEbKOKe
-	 mEzVeY7+zsU33OT5x8CgFpZuY/MbzBRoETSjKmUKK+Lo9phIsQPuIpw0L2TS3O0QK1ZUZ
-	 cxkKY6zZ9hKrAslgzdVUsw5cPE9UCwCyk1QDbe4qY0p+tnGNakV4mp20SduiIzypfzMmC
-	 eVGVZsF23c2BF/Nv3ECjew5AqVlongU2WCteCO9TJpcOdd6KpeAdzVE5uwk6JIVbtnw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=ukZLonbJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.81
-Received: from YQZPR01CU011.outbound.protection.outlook.com (mail-canadaeastazon11020081.outbound.protection.outlook.com [52.101.191.81])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796316306;
+	b=j+fBwR0sVqGAOhUG9FCP6zCIlB3Lz5HCX6yosDSx2WQbR6rXWi4C9SzpgRpZyLYQJtMn
+	 HnZFzV8T8JhFwlizZcKFacifni3o8rARE+ZIhr1emmbwx3OiT14OzSwmMjliby/yQ+6IC
+	 YRSJ7Iiy3AcZZCePLLZ9XGxlGq3GH4AiQlk3wSE1cAlRUl67xas7FImJA/jYZGKmyhBMl
+	 gvZ33fYdyAlhbvulUFF92w7tUrxegFVFCi+SPJJBVmmiKEKKMFJf4RpAnFQ/G5BHxjr1y
+	 cWcti5IDhvNwheFHw7bsfbszv/lNjhT6W446VNNiS3GZbWFVwd1LtHxm6oZeOMNGoJg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316306;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=i0lASSWh+k4U18y98zNpSXMicgVvIxHaPdLXlyzocZc=;
+	b=yB81aDcw/H+AZDVoQHP1dfA0gPBsAJ6FJui8lDWaLi3UQUqhYG4WXxsc5dj842Uxv+pa
+	 vapoLrBT6Z+axoT9WKYKappG0HWFBPAgFPcEj+PmRJPzvByHgMy7uppxYQKlrUUO3NxpC
+	 +72mssU9NMdsgLnuTv72Hub7j8q4B3SeeXcZlr88d1QqKM7j0r5xsWe4VqiysJYV98UWz
+	 fgupG+TjF58eFXNYSvRyIzfhtsrnri3QTiUZr/4Qol9uXByTIYmYZX3c3BU5chE3xDMFR
+	 rOgU5BuBAXcQmBlOcdBbd+4VGAy5kKcSuyNtdtZxcR2D5r7CcaK9vMysrdNVhy0Kiow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tnxvhPfi;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04DD3606A32C;
-	Thu,  3 Dec 2026 16:41:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04DD3606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07961606A32F
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 16:45:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07961606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=ukZLonbJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GnsmInMKapQE1WJG2YiYcCeAXCkIJLoJ9yV2ScS7rhYfF6Qv1dzlIbFv2/tCqImyOmXjXN0RlbaYVDnJN4o4LhV/4DdelMDHnQGt5nWdsKMDlxngobmSeuIMDHYfc6aiXt4BU+z/uds29gOeTzpMAwscEFUGT/dBiG/4jEHxaVPRfuIVW7Ob8Y3FP8SjmuPSQuPZffmJy2yRQ4kedQpJ5xtEVJy7UaLst7I8NNSbla87L8TnQMyYMllxrqkpNph+aHFyn/BWepFEfPZ0uQlbEKYWa5HaFlFw7TNLeA0h/uMlkE0SnjDfemc7ljaKkeViCRPmA6pVBHqGK+3w9ft9Bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vYgfFwJl0cCMLRQ2S2FTwWVRSRY+IzsmoxKd+dibjlQ=;
- b=qSu5Mllwnzvrg3aa43FrUxbgUMsgRCyHIqj29CP21AZYAqvN/Rp97ydtAhX1E/DDAE8dLirlCdBlIJVrfJTFejtEt3jXXr9QXtRft/vC6SNekgd58YFwU2kehIJBHYdtqaxulAhA0i+a42pJ8mlCx+UU//8zLj6bqJdhDKMAjMJatEQ4W+Yt8T065s0znHUaAvb7fziJ6ELfxkExYBiFWwPU5e8PDVRd1+vLfY5YZgFsUXR0xH462hqZGy9xDkON+HQO4bSoBwb8zHuGL1i28SuwdqsVTPxPd6GWuiunh78lu+N3Tu+5XPWuIPVteuFFhRi78gj8duch1Kkfhz/KXA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vYgfFwJl0cCMLRQ2S2FTwWVRSRY+IzsmoxKd+dibjlQ=;
- b=ukZLonbJ8QOt9nsBXIpn4wlZxMYMuYOtAQVkjtG2EK5t++oOUxNEIrBzEN49ECF+eb6nZuVlCnhR7YHCk7FXM0DMKY9WsuCD51gQODzuvx0yL9jHRl5q0XPIpl649lf/mS1sRNtW6hcWjlzhDVbrWwTE81i4DTKzvZ22F+7xv0Eb+tFjj35OjKfHIzXyZvqd55/uojnQuMPGnZt77un3SIz0NPLIPaSShDs8YcRIkYLr9Jni87FagGdl4T+u3Apn9Dm1tlJcazxl5Ti9hIRfp7r0sS5W1J8Twyil9iMysQW1nnEw3dobmRMFjC7lAUWaiymekpd87cnYC2b65Ugdrw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10) by YT4PR01MB11625.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:152::6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Thu, 3 Dec
- 2026 16:41:23 +0000
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 16:41:23 +0000
-Message-ID: <ee333f31-f0c4-40a1-9a85-f58db3263818@efficios.com>
-Date: Thu, 3 Dec 2026 11:41:21 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 08/16] LoongArch: membarrier: Add full memory barrier
- in switch_mm()
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- WANG Xuerui <kernel@xen0n.name>, "Paul E. McKenney" <paulmck@kernel.org>,
- loongarch@lists.linux.dev, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261127185822.158216-1-mathieu.desnoyers@efficios.com>
- <20261127185822.158216-9-mathieu.desnoyers@efficios.com>
- <CAAhV-H7b5trXwZX6tUMz3DbMAS+vz9xKr0M5Hz0PQc1VsN9vLw@mail.gmail.com>
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Content-Language: en-US
-In-Reply-To: <CAAhV-H7b5trXwZX6tUMz3DbMAS+vz9xKr0M5Hz0PQc1VsN9vLw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YQZPR01CA0109.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:83::15) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tnxvhPfi
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38692f62b22so512413eec.0
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 08:45:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796316305; x=1796921105; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i0lASSWh+k4U18y98zNpSXMicgVvIxHaPdLXlyzocZc=;
+        b=tnxvhPfiGRhXuzkJaTTP69zhI7+Zv5H1xQ/sr4FVMjXfroX4ETDgW+Cb0QQBnCYcSN
+         Px4wzzWumUb7qA8bX5TFtVpoqjxOl4ndd3qQqLr+fHxOq8n6NAe0V/f1/5A1DdG3Z2Mg
+         BncWl3PKdd6WgNIJeoilJ2p+rkBFAg3rYNrDlBt0eLbhoFlWbtSM4R3wjpBvc7arw5vw
+         u9SbnoaECFbScdxf8x2oMcxpePUXWOjoiRWZuyzMh6N4RzoWNprJU/UhpBIjn25+QcCC
+         ETfdRwWm2CPw0tQMzMwv8Hd1TMLws9G/bjk7sxJ///vUuG8gEBY10nuaGyXpmYCDS4nV
+         gR9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796316305; x=1796921105;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=i0lASSWh+k4U18y98zNpSXMicgVvIxHaPdLXlyzocZc=;
+        b=maXeNLzAjZqRKhDnN15e4qkjnc2zFtYWAIzdRtx7Rg1QnJUYzjKIDJ+rWlj/EBL8vy
+         dhJdRfinQ6p4nJWvWw53hN4RlneNlB02Toe4yQd6cT4PJfKaO8w4mE+IwtNwnd71saXm
+         Bf6gmZ/Y2knFz/NcW3oTZHAgR4cfuyl+XM9DvWdbV56TfC4wBAIaWpBFrq7Mb0B8VkaU
+         LwvcmW6m/I3lw9An8fbQmFrOWUjgUcDdWWDM+aF+/S5I4MFfmfzDHpdTgath5j1uP7Mx
+         3M5QToneeKhUK9MjDfuJcYz72Vgnzz4Ea1l3r9wmr5SkVm8/OpkONZ7h5aciYUmoa1Eh
+         j0Ew==
+X-Forwarded-Encrypted: i=1; AL+hErEqFcMj7Ni8qlPKHOXEprUimBkouwxqYqOt53fnD4bR1fbYAB8KFYrhH2/rDGhzuLeZb4/0GFs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8XWpfmbqEipkmb0LowNhilDSveHoaU+AQNo94GM3xft5F7qlrU
+	/JE+WWhlwbE6UtHWgQ/gYHv3NXqhs+3tnIDFX/7Sbwd/pM974b/Fy+FO
+X-Gm-Gg: AZFdTZeWDXZlxfzsf5i8ZRtnSl2jhd8DulPe3mqKx+3aBjaA3zP+8H5U4HrUuMfvLAp
+	ANxQ+Bc986ePuQg8qkacQ0zhtKr+dOYwv4uTmHom8U8dK+tGDfJKlObh9k9U2B676phflJNPFQU
+	THGZAJoh/DZks0O9v/CDwiEKQcO6heIXNblYmle2fbpRCbZe2KPgy125nTmYx33WHL0C1ysG72Q
+	Ju3uhHMQ1df+t9Fv4UxqEvqGygylnS1Y0Vm0fWZPVMP25a38dkv0cH3tHggnJlgSlBLyCmSX1ln
+	N/ctSa6UWl/3bqE2kQ+76SVeNYKlZD+DHrunfW4hDvrEDOib0p/mM+9KvH/dl7Wdmx8k6Mfrj/1
+	HEfMx8IMbgT413PofVZr7KO5K5eW/KyE2hN/BdDhIFLj+es/f7NQiIqACS2TOC9nqQ83/EKNn3n
+	aIvtpBldbbYYwyMvQkxH3xnNGrrYt5MJdCViSbPAbBLhoCZI2mNrvdXaOw+lNCUnUs9TlIY5Cxj
+	quK6AC/3+ffp6fEv6TiWrmdPy5Jxm7MRfSr3T/xAIcl49qK7o/x8xgMU0minrmx6dyr0POOEm4Y
+	G5g9IzIjJjDEtbFU8lbh5+wm6Oly5Z01eGAKEX7JkuvxxIO58xLr/XsD+K0gB2nQ2WP/KdWur9G
+	6Rc0A+UaGKVmTevufQWu9wlA1hHvYywLvYt3ofuPqakzxP5jF/R54SMkXNICI
+X-Received: by 2002:a05:693c:8957:10b0:386:b089:3520 with SMTP id 5a478bee46e88-386b0893ad4mr35157786eec.19.1796316304958;
+        Thu, 03 Dec 2026 08:45:04 -0800 (PST)
+Received: from 0.0.4.7.1.0.4.2.ip6.arpa ([2401:7400:c804:b668:b272:9904:c32b:2ee5])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567cafec4sm143482891eec.26.2026.12.03.08.45.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 08:45:04 -0800 (PST)
+From: Ho Jie Feng <hjf3108@gmail.com>
+To: Ulf Hansson <ulfh@kernel.org>
+Cc: Maxim Levitsky <maximlevitsky@gmail.com>,
+	Alex Dubov <oakad@yahoo.com>,
+	linux-mmc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ho Jie Feng <hjf3108@gmail.com>,
+	stable@vger.kernel.org,
+	Thomas Fourier <fourier.thomas@gmail.com>,
+	Maoyi Xie <maoyixie.tju@gmail.com>,
+	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
+	Hemanth Selam <hemanth.selam@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>
+Subject: [PATCH v2 1/2] memstick: ms_block: keep the power off during a full msb_reset()
+Date: Fri,  4 Dec 2026 00:42:27 +0800
+Message-ID: <20261203164240.31581-2-hjf3108@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261203164240.31581-1-hjf3108@gmail.com>
+References: <20261203164240.31581-1-hjf3108@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,153 +107,64 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT4PR01MB11625:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9b44f11a-a613-4f65-791d-08df515c43f2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|23010399003|1800799024|366016|376014|4143699003|5023799004|261009223027099003|3023799007|22082099003|18002099003|10067099003|56012099006|261026140227099003|261022105027099003|261022075727099003|261028144727099003|261102123227099003|261021121427099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	CiLrhWIf2TjjlfU5pDqUFeK1OXoMjWutN9FqVj+xazC15z4dSLnfOVQ8HZp9Grln6Ztg8Y70cF7ILlkqXign37YsaBDKTSW7kaz2fn3EENUqlZu5PVjRzImKi3TDOjWpMZpdz/4fUlg5KQUDoTL1tVL1BHDz1fkODCLT2w4bKkLJzCabZmmimqltSZD1x1FoXNS8Fp5H85vWEFexRjoxZbTwEM5gy9AT2uXDVHam8h+mIXAnZ8wxI2C15+f19MrKJdk5Q+X3AFC3obkVOYm/0PWaHvYTT21SMp3whCLlBcgisB9bCO50htujPz8iYynWnbH9vi2FO7qseTNFrIsmVMUWtobFFYVFXEATsdkGJni2SZGKcyGdmgSkjz4HS9f5GcP/zFh7rMINW7RyN3pWQM4bMFHmZB2LJ102EXEg8tj66cbYUa8o612bk41PmMC1jN68kwdFBLKVpYokEjd0i7pOf0ut7jBEriT3sWJUHhwb+2BpVVonufOtLWEKOAq9sgQwNQJK/1sqTyZBXLCI+cuaGlI8wAFbpd8fhIHGjBR4rFjMeaMQBh+hSIp0r/QbfYM02SJx+z5kQC2EXy8tau51Sauf6UoBFgnHrl9Sz/k=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(1800799024)(366016)(376014)(4143699003)(5023799004)(261009223027099003)(3023799007)(22082099003)(18002099003)(10067099003)(56012099006)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261102123227099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?NUY1WWhSZXVWUWhvTjdBbnNMOU1HbS9BMUZLbHBQTU9vZkkyS01CM3NoZ0Z0?=
- =?utf-8?B?bGhaSDlPVmlFU0RXL0E2OEZJNW44VmNPVkxCNHRtUFNFdDFWUlVsaXZqZ3Z3?=
- =?utf-8?B?RlZRS0RxU2I1MUdFN05qWHFIV2VVMFZObENCUW50YVc0bTJaTCtZdTZvSGRo?=
- =?utf-8?B?M0pKU0lvUGtWb1ZYcWNIN00zQVZ0Z0ZNdUVBSXlqazNLeklEb3JpWGYybHpK?=
- =?utf-8?B?NXhyaG5qa1BDdEFOQXRHbWUrWUFCeWdJVWFwWVJNNHdQVE1EYzkva1lTaHB1?=
- =?utf-8?B?cE1DY3NWVzlWR0huZFYxNHh6a0VsODF2aFJHZUJFTkZTWDBGSTAvb0RPYlBV?=
- =?utf-8?B?UmtBd3g2QW1nOXRFZVBMNFJsS1RzRjR4ZlZOMFdzS2kxVDlhS0R1WHJSTXlG?=
- =?utf-8?B?WFNQUnNmSEJaSlBidjNoQlNkV0FrdVMyWnQ4cDZ4cTgyckt4K0ZHeXB1dUZY?=
- =?utf-8?B?SzVjdnd5TmEwWTJoQW56cjU4WTVlMnZNbElWY0tVYUh4RUdhYmxKOWRjRWxB?=
- =?utf-8?B?TTdsdEUzTzEzT3RaZWhJNFpUMWcrbndycE1IQW9NUXpiNU1adUtvanVXbDJ3?=
- =?utf-8?B?YWYxZVd0RENMeExCYVRFRnhOQjYwaytSZ056dGJDbm9yMHRacWcyRDcwUDR5?=
- =?utf-8?B?TWljK2dKalBOSHU4TzhmNW4zd3VkemF1dERCaUc0RlZwYmNlbHRBU1FEbk1n?=
- =?utf-8?B?Z3B3dTlpbGZQTUJNVng3T2VGQVNEbmFkVG9hZTIrSDNqMnQ4WEI0Ukloai8v?=
- =?utf-8?B?LzR0T1J6dHVtSkxNWWhhUW9LaFRRUllGNVdEME1hNCtRR0JSR1BkTlhZMmkx?=
- =?utf-8?B?VWR5dTB5eDF1WnhWRUpoVHJ3a0Jxa1YxVVhUV1lUVkVERkNoSG8vVXZzc2ND?=
- =?utf-8?B?SUExN2s0dm5welJtYVFXRmdGMUZVUjRYY1NzQ0dGT1lUNGwvZ0dYVWdCT3ox?=
- =?utf-8?B?Wk5nb0dOUkVuaTdXNXF5L1g2emcvMnZMZG9LTG1rUUE2bUcwWlBEQ0hKT3hT?=
- =?utf-8?B?M3pCOFhhR0pQZXl0b2hTQnNvS1E0UXd5cjJrL0l2N0dRUE5KRlBOYXo4M1FH?=
- =?utf-8?B?bUxEZE9nbjRFSVUwK2lBdWhydGdXVXZuS0lqc3N2cVdqalJmcERraDhVQVJC?=
- =?utf-8?B?M2VQTGNNdSs5Zmlkd0JRY0IyZi91TDJMWVVaYXEyQXgzcTZLaEtxS0xSMWtM?=
- =?utf-8?B?N2tja0VvQnRaMTZ2UFVDaXZ2aCthQWU0SHRjb2l4cnpQWXdBVFF2N25oRVY2?=
- =?utf-8?B?OTIxTnlkcGhWMXFIak1NdFZXc2lLUXJ4WVpQSEF6dmprcE9qM2hEbURPSHY3?=
- =?utf-8?B?QVNjZG50emltMWVhUkhock1IenpuUU9IVVQ0WWJSVUhWMW43REhuNHBYNXJm?=
- =?utf-8?B?NER0RlZFMUk2bS9xODFmVUwybG93cmJHUWdpOGlpZGtUb1BERjZpMkF2YXhN?=
- =?utf-8?B?Q1MrcWRhNkZUUm9iRU4vQWJCOW5yWTIyTlRCLzhCeXU1M2VKeVlNNzFjMjRt?=
- =?utf-8?B?dUg1YnJocElhNUxCcjJMQkdVNXhnTnlndDczcE5ocVFkY2RwSWRyWGFZd01Q?=
- =?utf-8?B?VmlUSVQwNkl0cUZXVWwyVXR3VVJSbEZ3RlozMUtLdVlvWDN0bGdFK0JjRkVX?=
- =?utf-8?B?UVdBeHBiWnl3a2FVQWt1Mkl1NXVEMklEMEJKNE1XbWs5eGFQNUZiMzhlM1Zr?=
- =?utf-8?B?RFl1ZXh5d0ZnR3RKOVZCQ0NiYXVic0VLVnVyWXVQRlN2R1FZUVExZ3dRRzRY?=
- =?utf-8?B?VDB5YS9lSG5CYlhVKzVBaHJvTitvWDkrU3RXbDMwMmlONmVXWE8zVzdNN0Er?=
- =?utf-8?B?eGQ3Q1dxdjFEL1BJK09lNUpOYnRjWGovSE1id01icGpqQ3JqbE4xODF0R0p0?=
- =?utf-8?B?U1Yyak5UcmtGb2xZZDFnc2FMV1VqV2wxOFEzZWxaeW1neVpwOUV2YTYxdEpr?=
- =?utf-8?B?TnlDOUI3YTQ2MlRuRGxYY1NWdnhIaVdSOU5pWERIc3lLZG04NWJQTGZ3R014?=
- =?utf-8?B?Q0o0OUxKWkF1eDlpTUNxcUUrUjBHRDZ2LzlvQnMvNXNyZ05jWFp5QVVLdUFH?=
- =?utf-8?B?enhwWXk2SFY4NWdpeFR5WktlZzNFSnFLeWJZK29wK2loYzhLaUdHTnp0YTdB?=
- =?utf-8?B?QnFHNnRIaDhLbDhRNHd5SmNlZkVmZVFNRVRlb09ZR1BNSnF5SHFNL01vRVdz?=
- =?utf-8?B?bHVqek5UWk9aWklVL0YrVll0QW8rSGQ3T2x0VWFtR0FMWWpyS3VLQ3Q4Y2Vz?=
- =?utf-8?B?eDBIMlNmVi92Z3EreDJpOWZ0c2FNRDB5UzBwZ0kwa3JVZEl3Zk9DUTAxZmJr?=
- =?utf-8?B?OWM4UVBOdlhmNlhnYXoyUG52Y2xWS1lkb0IwQ2lqUzhSTDlnRnZZVkJXUDcr?=
- =?utf-8?Q?HwSDQ5sfV7JOuEO0NNGLWPDTl9xN53Pe9jw+G5cL7jhT5?=
-X-MS-Exchange-AntiSpam-MessageData-1: liV7JY7w3lp6IjykM9NXeLW4B8G9rVApm7A=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9b44f11a-a613-4f65-791d-08df515c43f2
-X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 16:41:23.0108
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: KFPEge7PWnhuK8ofoHd7s/9UJtY2Syl/qJfGzCamsooUY3b3KtdzhK4nxtPvrWZglv7YWyvR3dVSyt3ge2F8FtFjjA1RN1i7NsbQXGg/PbA=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT4PR01MB11625
+Content-Transfer-Encoding: 8bit
 
-Hi Huacai,
+Keep the power off for long enough so that the card properly
+power cycles.
 
-On 2026-11-28 23:00, Huacai Chen wrote:
-> First of all, thank you for your patch. But after consulting with the
-> chip designer, I found this patch is unnecessary.
->
-> LoongArch doesn't ensure every CSR write imply a full memory barrier,
-> but it protects all hazards by hardware. This means part of CSR write
-> imply a "dbar 0", and CRMD, EUEN, EBASE, ASID, PGDH, PGDL are all
-> included.
+mspro_block already waits 10 ms when it power cycles the card to fall
+back to serial mode. Move that delay to a define in memstick.h and use
+it in both drivers.
 
-Thank you for asking the chip designer.
+Fixes: 0ab30494bc4f ("memstick: add support for legacy memorysticks")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+---
+ drivers/memstick/core/ms_block.c    | 3 +++
+ drivers/memstick/core/mspro_block.c | 2 +-
+ include/linux/memstick.h            | 2 ++
+ 3 files changed, 6 insertions(+), 1 deletion(-)
 
-If the write to PGDL or ASID implies a "dbar 0", this patch is not
-needed. switch_mm_irqs_off() writes both with atomic_update_pgd_asid()
-on every switch to a user task. This happens after the store to
-rq->curr and before the return to user-space.
-
-I could not find this barrier in the manual. Section 7.3 of Volume 1
-says that the hardware handles CSR conflicts. I read this as: later
-instructions see the new CSR value. It says nothing about memory
-ordering.
-
-membarrier needs the store to rq->curr to be visible to other CPUs
-before the next user-space load on this CPU. A few questions:
-
-1. Is it written down anywhere that a write to PGDL or ASID implies
-   "dbar 0"? If not, could it be added to the manual?
-
-2. Is it part of the architecture, so that it holds for all future
-   LoongArch processors, not only for the current Loongson cores?
-   A future core without it would break membarrier with no warning.
-
-3. Is it a full "dbar 0"? Protection against hazards may only stall
-   the pipeline. Does the write also order an earlier store before a
-   later load, as seen by other CPUs?
-
-4. Does it also hold in a KVM guest, when the guest writes PGDL and
-   ASID?
-
-If all four answers are yes, the planned next version drops this patch.
-It adds a comment in atomic_update_pgd_asid() instead. The comment says
-that membarrier relies on these CSR writes as a full barrier. Then a
-later change will not remove or skip them by accident. Patch 10
-("Documentation/membarrier: Update the per-architecture barrier list")
-would name these CSR writes as the LoongArch barrier. Would you ack
-such a comment?
-
-Otherwise, I would rather keep the smp_mb(). It runs only when the
-next mm is registered for an expedited membarrier command, so other
-processes do not pay for it.
-
-> Another question:
-> You said smp_store_release() is not enough, but smp_store_release() is
-> the same as smp_mb(), and this patch uses smp_mb(). Why?
-
-On older cores they are the same. Those cores run every dbar hint as
-"dbar 0". Loongson-3A6000 and newer cores implement the hints (commit
-e031a5f3f1ed). arch/loongarch/include/asm/barrier.h gives the two
-different hints:
-
-  smp_mb()             -> o_sync()   -> dbar 0b10000
-  smp_store_release()  -> strel_mb() -> dbar 0b10010
-
-The comment at the top of that file says: "Bit1: barrier for
-succeeding read (0: true, 1: false)". Bit 1 is set for
-smp_store_release(). So smp_store_release() does not order a store
-before a later load. membarrier needs that order. Does Loongson-3A6000
-run 0b10010 as a full barrier anyway?
-
-My commit message and the comment in asm/membarrier.h called
-smp_store_release() an "ordering barrier". This was confusing:
-smp_mb() is an ordering barrier too (bit 4 is set in both). The
-difference is bit 1. If the patch stays, the planned next version says
-that smp_store_release() does not order a store before a later load.
-
-Thanks,
-
-Mathieu
-
+diff --git a/drivers/memstick/core/ms_block.c b/drivers/memstick/core/ms_block.c
+index 151dffb636c1e..d3cae3a40dca2 100644
+--- a/drivers/memstick/core/ms_block.c
++++ b/drivers/memstick/core/ms_block.c
+@@ -740,6 +740,9 @@ static int msb_reset(struct msb_data *msb, bool full)
+ 
+ 		msb_invalidate_reg_window(msb);
+ 
++		/* Allow enough time for the card to fully power off */
++		msleep(MEMSTICK_POWER_OFF_DELAY_MS);
++
+ 		error = host->set_param(host,
+ 					MEMSTICK_POWER, MEMSTICK_POWER_ON);
+ 		if (error)
+diff --git a/drivers/memstick/core/mspro_block.c b/drivers/memstick/core/mspro_block.c
+index 215f4c3759c41..7da1ca4c2268f 100644
+--- a/drivers/memstick/core/mspro_block.c
++++ b/drivers/memstick/core/mspro_block.c
+@@ -867,7 +867,7 @@ static int mspro_block_switch_interface(struct memstick_dev *card)
+ 		       dev_name(&card->dev));
+ 		msb->system = MEMSTICK_SYS_SERIAL;
+ 		host->set_param(host, MEMSTICK_POWER, MEMSTICK_POWER_OFF);
+-		msleep(10);
++		msleep(MEMSTICK_POWER_OFF_DELAY_MS);
+ 		host->set_param(host, MEMSTICK_POWER, MEMSTICK_POWER_ON);
+ 		host->set_param(host, MEMSTICK_INTERFACE, MEMSTICK_SERIAL);
+ 
+diff --git a/include/linux/memstick.h b/include/linux/memstick.h
+index 107bdcbedf794..cec27e2372758 100644
+--- a/include/linux/memstick.h
++++ b/include/linux/memstick.h
+@@ -202,6 +202,8 @@ enum memstick_param { MEMSTICK_POWER = 1, MEMSTICK_INTERFACE };
+ #define MEMSTICK_POWER_OFF 0
+ #define MEMSTICK_POWER_ON  1
+ 
++#define MEMSTICK_POWER_OFF_DELAY_MS 10
++
+ #define MEMSTICK_SERIAL   0
+ #define MEMSTICK_PAR4     1
+ #define MEMSTICK_PAR8     2
 -- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+2.56.1
+
