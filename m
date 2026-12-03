@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286390;
-	b=ZqNyOIBjkOuYUST9MXIDhQktnZBAh20Q97RGMaqw5TFsuMNvyAj4KXtzazJPUInM/vmd
-	 p+XMrz7FZP90TgODrt8zroalalfpvAdBFgaP5/dXTgobf8tPUs0YBJCN264dIP/V8oHI4
-	 AdXacU/aeMxWngZ3TcnW7vah8rg/tu2IttlO8u6DVv3grFW0zI+8LB6vUohh7yO8JshvB
-	 jig3udalj0gLx0CrAPjTLSjP62L2DBJrp5JBgv3o41XsoECvL72LKT/a0gHKA19A1o1wp
-	 KfqmovfT+VGAuRstkKhaQ42V5u+AKFg5WQ5HAO1H+snyiZ9g0BYnFX+jtjR7gWok2og==
+	t=1796286392;
+	b=Y5StB1QPQiM0cLeKSrxlJUtza144zbNxVTXdBBmz37wV3eHLN8AkhskEX5r3Xheb94W9
+	 qRsoZOYwtm7q64d3XlUgqo+qMyHH6uLeKWjMq8mhOsx0jKQKyYdCpKogywU2O5FHMvtyT
+	 mIFK6P6drv23k+gJnu3FfOpLx7DNYvfmnW439ym7Rb1Zx0kPimrQlfHXs/q6LeB62sNWY
+	 Yda8tgjNyZIWOoHTZ/wUfqXPwuDz/wjlVwLTvEZyeYuZYSOOpc9iwP4rpvb8CxdCIfxyl
+	 DBo2AHWeGpzIPlu7NASdWuZbCYW1hEKKyaxediIQJYxenLVpO9VL2WJj58jTl0u37IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286390;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286392;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=vybGpgsEB/Kkk6UPIYkykfZg91ZTdUnWp363mc2R15k=;
-	b=T451f2VF9IttvRkL3UlyntNZ4kTYBvA62dS3OVEsKF0gDb7893BVl61S0vHR1bJnFY/4
-	 3XcHCsBrfFvyzvhS2r8/5q/RucN6DOSpZkjne4SVKqbhzHxfcvKyV6gQzF8Xk2leF1BUt
-	 MnuOoph1v57QQe2eBwdyLDR92CENIkN94V90Orh/QARhpBJF76pIdMHQZ76lb//7wsvLI
-	 4GB/at/y2+zP+y6a9/z2Uv97Fyt9HbwZ5skoKHUtdlggd5O/2EzAbsYABu6Xq04FbNosH
-	 348RwsvUXvi+yKd5DTlrFv1LZc6wY8s0kG7ewOiwKfoudgP1RxbvwUO4ujg9KbLqqvg==
+	bh=AsDlGZqsfLVrZ9ujnth+ELKK2I4YjPhD1ht8sMT8ve4=;
+	b=bUy5kwPoQpOLVALwOToAS6Pfu01mPbez4CfUYWV4qAFjuhkxa3rY/kymOusv5+uG4rDz
+	 WGnSlT3G0NA08CIGhKvxUQ1txfiYwRRGm1FIbe//hdwlc88YU5H21n8teFdoBQONqyL+U
+	 VQeVwRLe5X7m9THI7ifZLMpnqCV+7p/8USOGdPFt6zh1/HQb/aZI6pnRBpwV+jfzly/dh
+	 phoCJSOdGl6w6VhroJSB/vGSjw1MzfPHVSpZtlMfDT4Gxwb6cmYRo7uh/IoQjIhQEi0Mb
+	 b6IkKTFMJdLZ6EI9X7Pj5ANVLlHjcp206kEM8dZvonQGa920TsBN1SwqeKzDVWfQpeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iu+jbHqg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kk2MGXQZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9D9C606A6B5;
-	Thu,  3 Dec 2026 08:26:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39C33606A332;
+	Thu,  3 Dec 2026 08:26:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iu+jbHqg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BD151F0092F;
-	Thu,  3 Dec 2026 08:26:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kk2MGXQZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E23871F00893;
+	Thu,  3 Dec 2026 08:26:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286390;
-	bh=vybGpgsEB/Kkk6UPIYkykfZg91ZTdUnWp363mc2R15k=;
+	s=k20260515; t=1796286392;
+	bh=AsDlGZqsfLVrZ9ujnth+ELKK2I4YjPhD1ht8sMT8ve4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iu+jbHqgxipLOtKUClzBdhEyqD5bZ6S6ANPrC/gkUwtMdwexF2mfgWT+E836P5ELZ
-	 NPJtB3jSPyV704FZuXXBEZiiz1dBXhEEG96IjNQNicL98JsP4n9nAFsOMy4Iz+cY+S
-	 LUAFs4chSQnFIoCsFDv90NiBkFS6hAKSyih20zUOxcQqoqlfyBVbE1m/SvMlF27KFj
-	 4rQ8y3w5NljJTiz4KD1PIIwZV/lA1GS3eUrg4htD4f7+2/+X5iluiZ+F2ugkj3Sayz
-	 j8qg7iHtZdPr8CjTj6GOaFjwHrTj9OrlEkK7LQKyhdYE8aeOzMNrvrfHO1mTvOgNqn
-	 9CKEXhQnKOU3A==
+	b=Kk2MGXQZq9gE2I1g9uZKy5btTW94bsNJVnXDMhwS6yw7d0/nPWrw2xZi6kVn98N9U
+	 ri9GNN8V7SVooar1MeSGYQqOa5ZXATKGlEUmhyXVpbQUgiFn2+q6k6fFDmEbehgue3
+	 YHZ8813qgAsNkMV2rrn9ED08UqUIw5f3FO/RFLI7c3NjPMbvwQ1fZacUWFt+9BPHo/
+	 FBwaKUy/1ABFpnJzByPtEY+4l8fH+NrMg0Jtu9kfIP+6Z1lhjjHwNP2LEn+X4tZypV
+	 pQ/gFIMwRy3WhIncNtH8XG9mrFV0+QjB5ihjwFQrHX1Utef2A94rLTT4wgG+IoVcG9
+	 p1WslxeyONXrQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -48,9 +48,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 07/10] nvmem: eeprom_93xx46: Hold device lock across erase/write enable sequences
-Date: Thu,  3 Dec 2026 08:26:08 +0000
-Message-ID: <d4a7ec0e790b64ea6e2d3f40850cca30a0488457.1796286324.git.lee@kernel.org>
+Subject: [PATCH 08/10] nvmem: eeprom_93xx46: Use DMA-safe command buffer for SPI transfers
+Date: Thu,  3 Dec 2026 08:26:09 +0000
+Message-ID: <c518a5e2eb986d93f64c5f5161142043ba029155.1796286324.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796286324.git.lee@kernel.org>
 References: <cover.1796286324.git.lee@kernel.org>
@@ -66,22 +66,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-eeprom_93xx46_ew() and eeprom_93xx46_eral() each acquire and release
-edev->lock internally, leaving edev->lock unheld between enabling
-erase/write mode, issuing the write or erase commands, and disabling
-erase/write mode again.  A concurrent writer or eraser can therefore
-send EWDS before the first caller writes, causing the EEPROM to ignore
-writes silently while returning 0.  In addition, erase_store() returned
-early on an erase error without sending EWDS.
+eeprom_93xx46_read(), eeprom_93xx46_ew(), eeprom_93xx46_write_word(),
+and eeprom_93xx46_eral() all pass a stack-allocated u16 cmd_addr as
+tx_buf to spi_sync().  Stack memory is not DMA-safe under
+CONFIG_VMAP_STACK or DMA-capable SPI controllers.
 
-Move locking to the callers (eeprom_93xx46_write() and erase_store())
-so edev->lock is held across the entire EWEN, write/erase, and EWDS
-sequence, assert the lock in eeprom_93xx46_ew() and
-eeprom_93xx46_eral(), and always send EWDS after eeprom_93xx46_eral()
-in erase_store().
+Move cmd_addr into the heap-allocated struct eeprom_93xx46_dev with
+cacheline alignment, serialised under edev->lock across all four SPI
+operations.
 
 Fixes: 06b4501e88ad ("misc/eeprom: add driver for microwire 93xx46 EEPROMs")
-Closes: https://sashiko.dev/#/bug/linux-f81c5c58-cfcf-4b32-95d1-2f722f5dd347
+Closes: https://sashiko.dev/#/bug/linux-d67d0811-56d4-4dbc-a558-75418ab48ad0
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -91,108 +86,175 @@ Cc: Andrew Morton <akpm@linux-foundation.org>
 Cc: Randy Dunlap <rdunlap@infradead.org>
 Cc: Srinivas Kandagatla <srini@kernel.org>
 
- drivers/nvmem/eeprom_93xx46.c | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ drivers/nvmem/eeprom_93xx46.c | 58 ++++++++++++++++++-----------------
+ 1 file changed, 30 insertions(+), 28 deletions(-)
 
 diff --git a/drivers/nvmem/eeprom_93xx46.c b/drivers/nvmem/eeprom_93xx46.c
-index 6b159d5fa08e..35966552ddbd 100644
+index 35966552ddbd..e191ac2e3745 100644
 --- a/drivers/nvmem/eeprom_93xx46.c
 +++ b/drivers/nvmem/eeprom_93xx46.c
-@@ -7,10 +7,12 @@
+@@ -7,6 +7,7 @@
  
  #include <linux/array_size.h>
  #include <linux/bits.h>
-+#include <linux/cleanup.h>
++#include <linux/cache.h>
+ #include <linux/cleanup.h>
  #include <linux/delay.h>
  #include <linux/device.h>
- #include <linux/gpio/consumer.h>
- #include <linux/kstrtox.h>
-+#include <linux/lockdep.h>
- #include <linux/log2.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-@@ -207,7 +209,7 @@ static int eeprom_93xx46_ew(struct eeprom_93xx46_dev *edev, int is_on)
+@@ -87,6 +88,7 @@ struct eeprom_93xx46_dev {
+ 	struct nvmem_device *nvmem;
+ 	int addrlen;
+ 	int size;
++	u16 cmd_addr ____cacheline_aligned;
+ };
+ 
+ static inline bool has_quirk_single_word_read(struct eeprom_93xx46_dev *edev)
+@@ -129,28 +131,29 @@ static int eeprom_93xx46_read(void *priv, unsigned int off,
+ 	while (count) {
+ 		struct spi_message m;
+ 		struct spi_transfer t[2] = {};
+-		u16 cmd_addr = OP_READ << edev->addrlen;
+ 		size_t nbytes = count;
+ 
++		edev->cmd_addr = OP_READ << edev->addrlen;
++
+ 		if (edev->pdata->flags & EE_ADDR8) {
+-			cmd_addr |= off;
++			edev->cmd_addr |= off;
+ 			if (has_quirk_single_word_read(edev))
+ 				nbytes = 1;
+ 		} else {
+-			cmd_addr |= (off >> 1);
++			edev->cmd_addr |= (off >> 1);
+ 			if (has_quirk_single_word_read(edev))
+ 				nbytes = 2;
+ 		}
+ 
+ 		dev_dbg(&edev->spi->dev, "read cmd 0x%x, %d Hz\n",
+-			cmd_addr, edev->spi->max_speed_hz);
++			edev->cmd_addr, edev->spi->max_speed_hz);
+ 
+ 		if (has_quirk_extra_read_cycle(edev)) {
+-			cmd_addr <<= 1;
++			edev->cmd_addr <<= 1;
+ 			bits += 1;
+ 		}
+ 
+-		t[0].tx_buf = (char *)&cmd_addr;
++		t[0].tx_buf = &edev->cmd_addr;
+ 		t[0].len = 2;
+ 		t[0].bits_per_word = bits;
+ 
+@@ -187,30 +190,29 @@ static int eeprom_93xx46_ew(struct eeprom_93xx46_dev *edev, int is_on)
+ 	struct spi_message m;
+ 	struct spi_transfer t = {};
+ 	int bits, ret;
+-	u16 cmd_addr;
++
++	lockdep_assert_held(&edev->lock);
+ 
+ 	/* The opcode in front of the address is three bits. */
+ 	bits = edev->addrlen + 3;
+ 
+-	cmd_addr = OP_START << edev->addrlen;
+-	cmd_addr |= (is_on ? ADDR_EWEN : ADDR_EWDS) << (edev->addrlen - 6);
++	edev->cmd_addr = OP_START << edev->addrlen;
++	edev->cmd_addr |= (is_on ? ADDR_EWEN : ADDR_EWDS) << (edev->addrlen - 6);
+ 
+ 	if (has_quirk_instruction_length(edev)) {
+-		cmd_addr <<= 2;
++		edev->cmd_addr <<= 2;
+ 		bits += 2;
+ 	}
+ 
+ 	dev_dbg(&edev->spi->dev, "ew %s cmd 0x%04x, %d bits\n",
+-		str_enable_disable(is_on), cmd_addr, bits);
++		str_enable_disable(is_on), edev->cmd_addr, bits);
+ 
+-	t.tx_buf = &cmd_addr;
++	t.tx_buf = &edev->cmd_addr;
+ 	t.len = 2;
+ 	t.bits_per_word = bits;
  
  	spi_message_init_with_transfers(&m, &t, 1);
  
--	mutex_lock(&edev->lock);
+-	lockdep_assert_held(&edev->lock);
+-
+ 	gpiod_set_value_cansleep(edev->pdata->select, 1);
+ 
+ 	ret = spi_sync(edev->spi, &m);
+@@ -232,7 +234,8 @@ eeprom_93xx46_write_word(struct eeprom_93xx46_dev *edev,
+ 	struct spi_message m;
+ 	struct spi_transfer t[2] = {};
+ 	int bits, data_len, ret;
+-	u16 cmd_addr;
++
 +	lockdep_assert_held(&edev->lock);
  
- 	gpiod_set_value_cansleep(edev->pdata->select, 1);
+ 	if (unlikely(off >= edev->size))
+ 		return -EINVAL;
+@@ -240,19 +243,19 @@ eeprom_93xx46_write_word(struct eeprom_93xx46_dev *edev,
+ 	/* The opcode in front of the address is three bits. */
+ 	bits = edev->addrlen + 3;
  
-@@ -220,7 +222,6 @@ static int eeprom_93xx46_ew(struct eeprom_93xx46_dev *edev, int is_on)
+-	cmd_addr = OP_WRITE << edev->addrlen;
++	edev->cmd_addr = OP_WRITE << edev->addrlen;
  
- 	gpiod_set_value_cansleep(edev->pdata->select, 0);
- 
--	mutex_unlock(&edev->lock);
- 	return ret;
- }
- 
-@@ -289,13 +290,13 @@ static int eeprom_93xx46_write(void *priv, unsigned int off,
- 		step = 2;
+ 	if (edev->pdata->flags & EE_ADDR8) {
+-		cmd_addr |= off;
++		edev->cmd_addr |= off;
+ 		data_len = 1;
+ 	} else {
+-		cmd_addr |= (off >> 1);
++		edev->cmd_addr |= (off >> 1);
+ 		data_len = 2;
  	}
  
-+	guard(mutex)(&edev->lock);
+-	dev_dbg(&edev->spi->dev, "write cmd 0x%x\n", cmd_addr);
++	dev_dbg(&edev->spi->dev, "write cmd 0x%x\n", edev->cmd_addr);
+ 
+-	t[0].tx_buf = (char *)&cmd_addr;
++	t[0].tx_buf = &edev->cmd_addr;
+ 	t[0].len = 2;
+ 	t[0].bits_per_word = bits;
+ 
+@@ -319,29 +322,28 @@ static int eeprom_93xx46_eral(struct eeprom_93xx46_dev *edev)
+ 	struct spi_message m;
+ 	struct spi_transfer t = {};
+ 	int bits, ret;
+-	u16 cmd_addr;
 +
- 	/* erase/write enable */
- 	ret = eeprom_93xx46_ew(edev, 1);
- 	if (ret)
- 		return ret;
++	lockdep_assert_held(&edev->lock);
  
--	mutex_lock(&edev->lock);
--
- 	gpiod_set_value_cansleep(edev->pdata->select, 1);
+ 	/* The opcode in front of the address is three bits. */
+ 	bits = edev->addrlen + 3;
  
- 	for (i = 0; i < count; i += step) {
-@@ -308,8 +309,6 @@ static int eeprom_93xx46_write(void *priv, unsigned int off,
+-	cmd_addr = OP_START << edev->addrlen;
+-	cmd_addr |= ADDR_ERAL << (edev->addrlen - 6);
++	edev->cmd_addr = OP_START << edev->addrlen;
++	edev->cmd_addr |= ADDR_ERAL << (edev->addrlen - 6);
  
- 	gpiod_set_value_cansleep(edev->pdata->select, 0);
+ 	if (has_quirk_instruction_length(edev)) {
+-		cmd_addr <<= 2;
++		edev->cmd_addr <<= 2;
+ 		bits += 2;
+ 	}
  
--	mutex_unlock(&edev->lock);
--
- 	/* erase/write disable */
- 	eeprom_93xx46_ew(edev, 0);
- 	return ret;
-@@ -341,7 +340,7 @@ static int eeprom_93xx46_eral(struct eeprom_93xx46_dev *edev)
+-	dev_dbg(&edev->spi->dev, "eral cmd 0x%04x, %d bits\n", cmd_addr, bits);
++	dev_dbg(&edev->spi->dev, "eral cmd 0x%04x, %d bits\n", edev->cmd_addr, bits);
+ 
+-	t.tx_buf = &cmd_addr;
++	t.tx_buf = &edev->cmd_addr;
+ 	t.len = 2;
+ 	t.bits_per_word = bits;
  
  	spi_message_init_with_transfers(&m, &t, 1);
  
--	mutex_lock(&edev->lock);
-+	lockdep_assert_held(&edev->lock);
- 
+-	lockdep_assert_held(&edev->lock);
+-
  	gpiod_set_value_cansleep(edev->pdata->select, 1);
  
-@@ -353,7 +352,6 @@ static int eeprom_93xx46_eral(struct eeprom_93xx46_dev *edev)
- 
- 	gpiod_set_value_cansleep(edev->pdata->select, 0);
- 
--	mutex_unlock(&edev->lock);
- 	return ret;
- }
- 
-@@ -369,15 +367,19 @@ static ssize_t erase_store(struct device *dev, struct device_attribute *attr,
- 		return ret;
- 
- 	if (erase) {
-+		int ewds_ret;
-+
-+		guard(mutex)(&edev->lock);
-+
- 		ret = eeprom_93xx46_ew(edev, 1);
- 		if (ret)
- 			return ret;
- 		ret = eeprom_93xx46_eral(edev);
-+		ewds_ret = eeprom_93xx46_ew(edev, 0);
- 		if (ret)
- 			return ret;
--		ret = eeprom_93xx46_ew(edev, 0);
--		if (ret)
--			return ret;
-+		if (ewds_ret)
-+			return ewds_ret;
- 	}
- 	return count;
- }
+ 	ret = spi_sync(edev->spi, &m);
 -- 
 2.56.1.911.g883d8bcb20-goog
 
