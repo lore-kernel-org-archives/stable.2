@@ -1,49 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.126
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298003;
-	b=YrqSy79JahkHCC4iN24aP7/Wo5xSIdhiJnkLbZfKFSumu/GazvFywOcZUZucvcyD8d0d
-	 WCy7WcAef+8W30TX+wCs5SUqE1/0QU9h3CJ+wqW79GNbRQXI3lHN3nDZ0I8ohvGK1Ziwg
-	 6MgNijOow5/2bAmPkWwagRiwpgJn6irD4e1w/4nm10jfjx5jqp+VwaElJ/A8pT5MOtQ8G
-	 QgAHlK/vrb20O8d9HOJy1ZLTd6JTzCCYJYxmDz78nYZ92spvE31S37tJRrYyriWp3mHr9
-	 AZ3KCC8Y6Uat1ltvg8ueKzgdDASnpD182iCcsxMbS7kzMockKfrwliM5HXXPoMpjZUw==
+	t=1796298007;
+	b=tVILE9DpTIhIPD3eyiAuAdrd7ax9s03dMbz3OnvtCmmjJ7XBo7Lfh64JoWwI7aiYAeZr
+	 CTWEDEIWCKgHU2uVJFyXPjI2FhiTmsmyFskpAbDbEaGL1ixNKLq8GwpuUknA6pM9JaRbP
+	 qFMarA9KYQFHapgZI0sMpLHZtCLHCCFbDXZA84x3FBhZRWAF5xQkxnKqMJ4yJbbcgVP6r
+	 CECZD3JREvcelDV6ABDGEY2oivxFDXduxll9qNP/Wf1F9pverCzHuQoMLEX7rL1MJwpoH
+	 nwTmf7OBfpXl7Al3eI6S6qH9YDsOlFvTN4FzTWcFXEjY+5/BZLqvzNAvOl4f5QaClRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298003;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=bw+y7ZSvyox2jzHgS/6Lzrc5eZPyOaphgJ6T6xGeKxI=;
-	b=e0unmnp9P3DA3Lzve3NZ726UWw5eBTFfgdQ+/I+6NDY4QcTUXJddVdnYHzxzmEEEJyA9
-	 mVLW3jfmrnaLrGFCXYdmVu4lJd8cVMRdGYX9lSv/bUFUn5QMH2gosdbUeKWxqcKzArcyp
-	 etE+1l1zI5kjVgeuC9aS1uhjNQ+Skuwk/hOiRGbSYduwbKEFgMFC6fe9/5L9+X04pGkmk
-	 ewW7ksRwK3Dgs9898rvVNsuZzvShn9xuwm5Vzox9usFI4MN7dHFEJBcOrummDGaoXrtEe
-	 U1VXye8xrwYSmQeg57SLQbecGgJCWJqnxSt1bYkvaX63/rErerjurEbIIwDWgqHbwWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298007;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=NIaHN/raNe8gaHdkRaoMX3PIP3mFftt2N/75nvsCiBI=;
+	b=1sPRit5DbYAaTHN+U6JSPTue7GR5PWDy4teHdMftQK91yTfHsLoZ3nxiVaL4vkW16zPl
+	 IGWOrgPWnlFoTF6OFP5mieiSZk9otqmfUa3lvoVTMGFHY+Kh9nsHqkMtms/f8ZWY6wiwg
+	 FFzJ/3HJ93SjPcgTuB/8E3aEPHYRviKMMLSBuCAaD20NjU/DqP9Q9M4o9lCT8dB4PhBo1
+	 T9PtFf0IsrCiyc4tRY5fofDYRsmZIMS5vU5fVDgX13euiZTIQwtEG0fj3bNVQTyojJ+fv
+	 4xbrp1jTvRbPuujlU8eaAzrdn0uBM27LQ7fYmEpxGObTcQKSJZ3bjzzK3NDLeVorCbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=envci4No;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=M1pzcO3I;
+	arc=none smtp.remote-ip=91.218.175.126
+Received: from mta0.migadu.com (out-126.mta0.migadu.com [91.218.175.126])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D06606A32C;
-	Thu,  3 Dec 2026 11:40:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B2AC606A333
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 11:40:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B2AC606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=envci4No
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 124B31F00893;
-	Thu,  3 Dec 2026 11:39:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298003;
-	bh=bw+y7ZSvyox2jzHgS/6Lzrc5eZPyOaphgJ6T6xGeKxI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=envci4NohS4bEq0wM0Pitt1ONhivTuS+Vnbo9KLBHBSkEW5X2dl6ipXh6h11Zpim/
-	 QSylo6D18uvimFYduuQqFpwaFKUbLLGwoe8MGQRY3184RdQZFELHOfw0lkQyA1ku43
-	 fN+K72gZrxWJ7R3jxG6LiUDRXQVAsnCWChTddEBoCgGC/TPrdTDL7JYD9b1Z3fxPG0
-	 qe8wD/GRYQEo4h1l665ij6TaEUb6znTALh06NQjUXH3JDbBfWur1n4zj9aIdY6N+9A
-	 R5SYrExiKCfqDbbxGDlUvyvP8U5Sx/fs4Wu4LjvOULlu2m/iUrUUWAXsI6tmpZxXPo
-	 sNdhwwjdAh6AQ==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:32 +0100
-Subject: [PATCH v2 09/35] mm/hugetlb: free surplus folios of other nodes on
- free
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=M1pzcO3I
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Zm44x1fiMSwF3qzRVtIECe+IcN3V0rNCF5TUlAPAoMQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796298005; v=1; x=1796902805;
+ b=M1pzcO3ItopswceANW2lRSC9M7fqiSYrTAuhHvtpNXKPwDlcVxD/w8f0aTfpDDR9MB0tbugT
+ 2u7vGK88wxzUSnMS3do7/4DfMzo7TGPxdnOGZenYGlXQbPxBk7wPbHIZqvU0IgvANMKTtePpeNF
+ qHhMBZ83ebgQvzK6a5pBb0Hc=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0c950e4e4666c455;
+	Thu, 03 Dec 2026 11:40:02 +0000
+X-Mizu-Trace-ID: 0c950e4e4666c455
+X-Migadu-Flow: FLOW_OUT
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tejun Heo <tj@kernel.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	Chengming Zhou <zhouchengming@bytedance.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Reinette Chatre <reinette.chatre@intel.com>,
+	Babu Moger <babu.moger@amd.com>,
+	driver-core@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	kernel-team@meta.com,
+	stable@vger.kernel.org
+Subject: [PATCH] kernfs: check the active count only before a node's first activation
+Date: Thu,  3 Dec 2026 03:39:49 -0800
+Message-ID: <20261203113949.1415267-1-shakeel.butt@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,178 +74,92 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-9-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
- Jinmeng Zhou <jinmengzhou22@gmail.com>, 
- Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
- Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Andy Whitcroft <apw@canonical.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4794; i=david@kernel.org;
- h=from:subject:message-id; bh=3By+Dsdm8BrJOwdUuKf+LaNuecrVwUNv0VObea66Ot4=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6oYlHfZXE3Z916BW+lv3v0rhwze7jixPjnk43GTs
- 5Eie/kzO0pZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE9gQLk4BmIjjMkaGK5XS3fsS5/BYpZ3c
- KPT7p/Bq4UWlM9zt33UeELOs+OPoyPDPWEvWrePBbMFr2/pYFOf6HNCQf/5tXvu2xvkvlR7kafk
- yAgA=
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Transfer-Encoding: 8bit
 
-Surplus hugetlb folios are accounted per node, but reservations are
-global. When free_huge_folio() frees a hugetlb folio whose node doesn't
-have any surplus folios, we currently keep it as a free hugetlb folio.
+Writing 0 and then 1 to cgroup.pressure hides a cgroup's pressure files
+and shows them again with kernfs_show(). If a PSI trigger is written to
+one of these files at the same time, the show can hit this warning:
 
-However, we might then have surplus folios on other nodes that are no
-longer required for the global reservations.
+  WARNING: fs/kernfs/dir.c:1480 at kernfs_activate_one+0xe6/0xf0
+  Call Trace:
+   kernfs_show+0xa8/0xe0
+   cgroup_pressure_write+0x17c/0x220
+   cgroup_file_write+0x17f/0x440
+   kernfs_fop_write_iter+0x20c/0x2d0
 
-This can be reproduced with two NUMA nodes, nr_hugepages=1 on node 0 and
-nr_overcommit_hugepages=1:
+The trigger writer breaks its active protection in cgroup_kn_lock_live()
+and waits for cgroup_mutex. The hide cannot wait for the writer, because
+it holds cgroup_mutex. The writer then takes its reference back with
+kernfs_unbreak_active_protection(), so the hidden node has one active
+reference. If the show runs before the writer drops it,
+kernfs_activate_one() warns. The count is still correct: the writer
+drops the reference when it finishes.
 
- (1) Allocate the single hugetlb folio on node 0 from the pool.
- (2) With MPOL_BIND to node 1, mmap(MAP_SHARED) a hugetlb memfd that
-     needs a single folio. This will reserve + allocate a surplus folio
-     on node 1.
- (3) Free the folio from (1).
- (4) With MPOL_BIND to node 0, fault in the folio of the memfd, which
-     consumes the reservation and allocates node 0's free folio, and
-     immediately punch a hole, freeing the folio without restoring the
-     reservation. Node 0 has no surplus folios, so the folio is kept.
+Nothing can hold an active reference before a node's first activation,
+so check the count only then, before the early return, which also
+covers a node that is hidden at that point. resctrl can hit the same
+warning since commit 2d77f9768850 ("fs/resctrl: Prevent deadlock and
+use-after-free in info file handlers"): its info file handlers break
+active protection on files it hides and shows. Commit 071d8e4c2a3b
+("kernfs: Relax constraint in draining guard") relaxed the same check in
+kernfs_should_drain_open_files().
 
-The pool ends up with a free surplus folio on node 1 that nobody
-reserved:
+Tested in a VM with commit 8996b7c8174a ("kernfs: recheck of->released
+after acquiring the active reference") applied, which fixes a separate
+crash in the same test. Six threads write PSI triggers while another
+thread writes 0 and 1 to cgroup.pressure for 15 seconds. Without this
+change the warning fired in all 8 runs, also when an unprivileged user
+does all of it in a delegated cgroup. With it, there was no warning in
+11 runs, though a debug counter showed the show still found the extra
+reference. The kernfs and cgroup selftests pass.
 
-  HugePages_Total:       2
-  HugePages_Free:        2
-  HugePages_Rsvd:        0
-  HugePages_Surp:        1
-
-Let's fix it by freeing a surplus folio of another node when
-free_huge_folio() keeps a folio whose node has no surplus folios, using
-the same rule as for the folio's own node: the free folios cover all
-reservations without it.
-
-With this fix, the surplus folio is already freed in (3), as the two
-free folios then exceed the single reservation, and we correctly end up
-with a single free folio on node 0 and no surplus folios.
-
-Note that the freed surplus folio might have been required by a task
-that was bound to that node. But we don't care about that: reservations
-are inherently not NUMA aware, and anybody who needs guarantees on
-specific nodes has to preallocate, like QEMU does, for example.
-
-This has low urgency.
-
-Fixes: 7893d1d505d5 ("hugetlb: Try to grow hugetlb pool for MAP_PRIVATE mappings")
+Fixes: 783bd07d095b ("kernfs: Implement kernfs_show()")
 Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Tested-by: Hongfu Li <lihongfu@kylinos.cn>
-Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- mm/hugetlb.c | 31 +++++++++++++++++++++++++------
- 1 file changed, 25 insertions(+), 6 deletions(-)
+ fs/kernfs/dir.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 662cb87fe740a..5984377160d37 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -142,6 +142,8 @@ static void hugetlb_unmap_range(struct mmu_gather *tlb,
- 				unsigned long end, struct folio *folio,
- 				zap_flags_t zap_flags);
- static struct resv_map *vma_resv_map(struct vm_area_struct *vma);
-+static struct folio *remove_pool_hugetlb_folio(struct hstate *h,
-+		nodemask_t *nodes_allowed, bool acct_surplus);
- 
- static inline bool subpool_is_free(struct hugepage_subpool *spool)
+diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+index 4cb505242acb..970cc1cd58e4 100644
+--- a/fs/kernfs/dir.c
++++ b/fs/kernfs/dir.c
+@@ -1471,13 +1471,20 @@ static void kernfs_activate_one(struct kernfs_node *kn)
  {
-@@ -1767,6 +1769,7 @@ void free_huge_folio(struct folio *folio)
- 	struct hstate *h = folio_hstate(folio);
- 	int nid = folio_nid(folio);
- 	struct hugepage_subpool *spool = hugetlb_folio_subpool(folio);
-+	struct folio *surplus_folio = NULL;
- 	bool restore_reserve;
- 	unsigned long flags;
+ 	lockdep_assert_held_write(&kernfs_root(kn)->kernfs_rwsem);
  
-@@ -1815,19 +1818,35 @@ void free_huge_folio(struct folio *folio)
- 		folio_clear_hugetlb_temporary(folio);
- 		spin_unlock_irqrestore(&hugetlb_lock, flags);
- 		update_and_free_hugetlb_folio(h, folio, true);
-+		return;
- 	} else if (h->surplus_huge_pages_node[nid] &&
- 		   h->free_huge_pages >= h->resv_huge_pages) {
- 		/* Free this surplus folio that is not required globally. */
- 		remove_hugetlb_folio(h, folio, true);
- 		spin_unlock_irqrestore(&hugetlb_lock, flags);
- 		update_and_free_hugetlb_folio(h, folio, true);
--	} else {
--		mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
--				    -(long)pages_per_huge_page(h));
--		arch_clear_hugetlb_flags(folio);
--		enqueue_hugetlb_folio(h, folio);
--		spin_unlock_irqrestore(&hugetlb_lock, flags);
-+		return;
- 	}
-+
-+	mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
-+			    -(long)pages_per_huge_page(h));
-+	arch_clear_hugetlb_flags(folio);
-+	enqueue_hugetlb_folio(h, folio);
-+
+-	kn->flags |= KERNFS_ACTIVATED;
 +	/*
-+	 * This is not a surplus folio on this node, but we might have surplus
-+	 * folios on other nodes that are no longer required, as reservations
-+	 * are global and surplus folios are per node. So free another folio
-+	 * instead.
++	 * Before the first activation nothing can hold an active reference,
++	 * even on a hidden node.  A node that kernfs_show() shows again can
++	 * still hold one, taken back by kernfs_unbreak_active_protection().
 +	 */
-+	if (h->surplus_huge_pages &&
-+	    h->free_huge_pages > h->resv_huge_pages)
-+		surplus_folio = remove_pool_hugetlb_folio(h, &node_states[N_MEMORY],
-+							  /* acct_surplus= */ true);
-+	spin_unlock_irqrestore(&hugetlb_lock, flags);
-+	/* We might be in atomic context, but freeing might need vmemmap pages. */
-+	if (surplus_folio)
-+		update_and_free_hugetlb_folio(h, surplus_folio, true);
- }
++	if (!(kn->flags & KERNFS_ACTIVATED)) {
++		WARN_ON_ONCE(atomic_read(&kn->active) != KN_DEACTIVATED_BIAS);
++		kn->flags |= KERNFS_ACTIVATED;
++	}
  
- /*
-
+ 	if (kernfs_active(kn) || (kn->flags & (KERNFS_HIDDEN | KERNFS_REMOVING)))
+ 		return;
+ 
+ 	WARN_ON_ONCE(rcu_access_pointer(kn->__parent) && RB_EMPTY_NODE(&kn->rb));
+-	WARN_ON_ONCE(atomic_read(&kn->active) != KN_DEACTIVATED_BIAS);
+ 
+ 	atomic_sub(KN_DEACTIVATED_BIAS, &kn->active);
+ }
+@@ -1710,8 +1717,10 @@ void kernfs_unbreak_active_protection(struct kernfs_node *kn)
+ 	 * finishes and this temporary bump can't break anything.  If @kn
+ 	 * is alive, nothing changes.  If @kn is being deactivated, the
+ 	 * soon-to-follow put will either finish deactivation or restore
+-	 * deactivated state.  If @kn is already removed, the temporary
+-	 * bump is guaranteed to be gone before @kn is released.
++	 * deactivated state.  If kernfs_show() hides and shows @kn again
++	 * before the put, the put still drops the bump.  If @kn is already
++	 * removed, the temporary bump is guaranteed to be gone before @kn
++	 * is released.
+ 	 */
+ 	atomic_inc(&kn->active);
+ 	if (kernfs_lockdep(kn))
 -- 
-2.56.1
+2.53.1-Meta
 
