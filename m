@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326229;
-	b=x7RsXv+GNPNJ5j9FvfmOjmKu1drobzt7a3BIVGGYqwjL+BV+5tSNv46mYSYvjg0fmQWO
-	 n7bMaIwd0vqYpp5VqvAUqAPRDfcJvDsWTyAKdMmeRPHoYHZbHWnq+ROiNgn8CQl1FjnXv
-	 te+bE90nuf1nlaZIPSPUGRJZxdy/jlRpOiKt72onP+c1hpM8UqLac+/7dRZ+hvuwf2s82
-	 Yffvwtfp+ZDePxWXkDfVWP60lPsMLoH0AJ2XgLfLiaJuVz89hzu1ivPE/Z5ky5zuIKcou
-	 4ztBEVq6NGyo0A1cAz8i19iuw9qYH5PnLWXf3WxbjcI2pqwmEKnqEmLQRozQGmAELCA==
+	t=1796326230;
+	b=fWQbyT3xmB7W1+UeWA5m2wJmHKOBzJxUtQ6KZNkzY/mv9MJE9X8sk7VbjETLwHb+HnqC
+	 S+WCAxV+kjhuXMlAVyRMc4H5feW2pCged0DbvFRXM3469ooK8AKA0Osn5CrCT+DE+9Prg
+	 unebvaD3oSE2WTr3JWLbM28UFgnZzcJrgh4h4KhZ1ssQ2aDXAe4WsVP2M59zC3JlQO1o8
+	 BniV0Lbk/zQrXkcNj7gVV1pyv3jTgECgyGXtgthXaAm/33J8Mdp8gNcJt7cW+Hkp8FiAf
+	 I383ZxZnzB7cAcKLK+xNPFkuyNwHl6LYEGyJqAYUPJvS0SiHD/H/EOdV+Tejkz5tWYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326230;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5Mz75gyxs3a5rq1rwOlB7GUqMlX2RemfTwhFH1wNvO8=;
-	b=FZnvgYMOdrUG0zLtg/4g8/uwe9LlTCuwIagYA2bdjFP3lIkIAgMHFqYoM9g5L7A0GQn2
-	 AQhLVGL+fVeXq79Ets3qtWmtzK97fO1vTsKaihchJhDuRGt3jQWgy5gSKRlL8CJgtQuop
-	 KQOxdAm2a8vkwbKmQGJt+PSCAanulG1zWJpiY+bR6SaDn2P1qE9h12QHuCr2ji/E9Q9ZG
-	 tgngiM2ju2gTzjyAfsr+8GrLzwlFw5mrYB9kIQBV4tOJH9UCxCKFcmfoGMtJaQkXD8+SJ
-	 bOfMoMgCQJ/pq61ZtiAsYgsqUTmrv2SbrCDiHWnZEyGX3vGnh4tXkiSwb8OjQNGY/bA==
+	bh=o7CzZBaB29YB7mW81aQODomF80xhrLsgYWfUHOycxvc=;
+	b=JtGZpSm5iZ49+azbHqDYr2VF6s2DcOeAvjxL74AaPhfge9U9qX6lzQiigwaEVYmUTlPW
+	 L0FNvUAYLtArtxLSGgavh4wZZ7cYV9RGRiH0c3HETgZdxnGNVB5DmzwJm5FHKVrpYH/6/
+	 9Mk58zO66nI3aVhBvaz6bGj6sa7DxJIxhxuam2bEIu857rOKaWWD57rlJKL50aXn3X0mu
+	 HjGTnBeQHAZuM5cfZ6EFvQwGqAYZWnFAqjAUFbQp74HedLdVWy1SsXavYxdzqql1+GHSy
+	 FSIVssY/LQ9FA7lrPIdhviB4VSN4IMq5Wv7a/J+7Mk9GYnXQ7KWLRZ20kCxZLYH3nKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDcbR1rz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZoe0zjA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71976606A687
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 19:30:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D314606A685
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 19:30:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDcbR1rz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E6F71F000C2;
-	Thu,  3 Dec 2026 19:30:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZoe0zjA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 486B21F0092C;
+	Thu,  3 Dec 2026 19:30:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796326229;
-	bh=5Mz75gyxs3a5rq1rwOlB7GUqMlX2RemfTwhFH1wNvO8=;
+	s=k20260515; t=1796326230;
+	bh=o7CzZBaB29YB7mW81aQODomF80xhrLsgYWfUHOycxvc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jDcbR1rznygvyIe56Dj2idVT7kbez7PalVd7fQG+6wOQJ9DdqMhF3V50kE7Xwg0qB
-	 Nwi8zVVRQVNXcTLZKU/x8VNhIPtE5iEUIegWrJQ1z6W5kBHrmtB3ZqgaVVdZeJ5sGi
-	 1lUkghfr3qMlE+dpFWMOCM+TzIYw9yImvk3Copo0APgWv7H9adW6LXlcj8gfsvkgG7
-	 72b68tQEPOwM3lVn2fIiMMtXT/3oi2gkMtPnIP+LqqIvkWtR+oxEG4oUpaiu0zZkzp
-	 +77UakHzdCXYH/JdUYPFOj5pc+OkguoZjSwixoxB/S+3ELFl2HrAft1ZduBmaQd0SX
-	 bEt3uBScPnGMA==
+	b=KZoe0zjA+iY1SvIr38cauMaqN7386NABaeLeFjX6ujWzASISZ6J7bzaUvF33crr9j
+	 JJykucHgw3aIP/5eKOhBv2igosmO/MWxCrF7vI4WjSivEeWp14oN00pelkYCyfT0+Y
+	 JSm43rnPGA5Ak4lUOjhy1mWBvJbHtYzY1DjLCnlFNlsrJvm4rWVvhjh+8wKlcc4MEK
+	 /tIqHbY/w1611uxyGSN40RNFph8Gp1BX+DQhcOpVLyhZrtFWziueySA30kBVBwX2ti
+	 chSaEpNrNs5I8r8Oggx0l2YF1BMn72ZBz61hHGNjYesPqGhzZiUOaZyibnlVQam9PX
+	 ZhwQXBNfeWENA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
@@ -46,12 +46,13 @@ Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Mario Limonciello <mario.limonciello@amd.com>,
 	Sudeep Holla <sudeep.holla@arm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 1/4] cpufreq: Consolidate some code in cpufreq_online()
-Date: Thu,  3 Dec 2026 14:30:23 -0500
-Message-ID: <20261203193010.628401-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y 2/4] cpufreq: Split cpufreq_online()
+Date: Thu,  3 Dec 2026 14:30:24 -0500
+Message-ID: <20261203193010.628401-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120247-residency-drab-33a4@gregkh>
+In-Reply-To: <20261203193010.628401-1-sashal@kernel.org>
 References: <2026120247-residency-drab-33a4@gregkh>
+ <20261203193010.628401-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,16 +66,11 @@ Content-Transfer-Encoding: 8bit
 
 From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-[ Upstream commit 387b51709db546033cf9a940860b6614a5cda5b6 ]
+[ Upstream commit 68974e3a15b92639396f39d1cd09d5288ba687bc ]
 
-Notice that the policy->cpu update in cpufreq_policy_alloc() can be
-moved to cpufreq_online() and then it can be carried out under the
-policy rwsem, along with the clearing of policy->governor (unnecessary
-in the "new policy" code branch, but also not harmful).  If this is
-done, the bottom parts of the "if (policy)" branches become identical
-and they can be collapsed and moved below the conditional.
-
-Modify the code accordingly which makes it somewhat easier to follow.
+In preparation for the introduction of cpufreq policy locking guards,
+move the part of cpufreq_online() that is carried out under the policy
+rwsem into a separate function called cpufreq_policy_online().
 
 No intentional functional impact.
 
@@ -83,48 +79,145 @@ Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
 Reviewed-by: Mario Limonciello <mario.limonciello@amd.com>
 Acked-by: Sudeep Holla <sudeep.holla@arm.com>
 Tested-by: Sudeep Holla <sudeep.holla@arm.com>
-Link: https://patch.msgid.link/13741234.uLZWGnKmhe@rjwysocki.net
+Link: https://patch.msgid.link/3354747.aeNJFYEL58@rjwysocki.net
 Stable-dep-of: c5bdb8757372 ("cpufreq: Skip inactive policies in cpufreq_driver_target()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cpufreq/cpufreq.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/cpufreq/cpufreq.c | 91 ++++++++++++++++++++++-----------------
+ 1 file changed, 52 insertions(+), 39 deletions(-)
 
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 7c9e7d6556d38..6450bca6e3b74 100644
+index 6450bca6e3b74..fd30060927f32 100644
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
-@@ -1323,7 +1323,6 @@ static struct cpufreq_policy *cpufreq_policy_alloc(unsigned int cpu)
- 	init_waitqueue_head(&policy->transition_wait);
- 	INIT_WORK(&policy->update, handle_update);
+@@ -1391,32 +1391,13 @@ static void cpufreq_policy_free(struct cpufreq_policy *policy)
+ 	kfree(policy);
+ }
  
--	policy->cpu = cpu;
- 	return policy;
+-static int cpufreq_online(unsigned int cpu)
++static int cpufreq_policy_online(struct cpufreq_policy *policy,
++				 unsigned int cpu, bool new_policy)
+ {
+-	struct cpufreq_policy *policy;
+-	bool new_policy;
+ 	unsigned long flags;
+ 	unsigned int j;
+ 	int ret;
  
- err_min_qos_notifier:
-@@ -1411,17 +1410,18 @@ static int cpufreq_online(unsigned int cpu)
+-	pr_debug("%s: bringing CPU%u online\n", __func__, cpu);
+-
+-	/* Check if this CPU already has a policy to manage it */
+-	policy = per_cpu(cpufreq_cpu_data, cpu);
+-	if (policy) {
+-		WARN_ON(!cpumask_test_cpu(cpu, policy->related_cpus));
+-		if (!policy_is_inactive(policy))
+-			return cpufreq_add_policy_cpu(policy, cpu);
+-
+-		/* This is the only online CPU for the policy.  Start over. */
+-		new_policy = false;
+-	} else {
+-		new_policy = true;
+-		policy = cpufreq_policy_alloc(cpu);
+-		if (!policy)
+-			return -ENOMEM;
+-	}
+-
+ 	down_write(&policy->rwsem);
  
- 		/* This is the only online CPU for the policy.  Start over. */
- 		new_policy = false;
--		down_write(&policy->rwsem);
--		policy->cpu = cpu;
--		policy->governor = NULL;
- 	} else {
- 		new_policy = true;
- 		policy = cpufreq_policy_alloc(cpu);
- 		if (!policy)
- 			return -ENOMEM;
--		down_write(&policy->rwsem);
+ 	policy->cpu = cpu;
+@@ -1443,7 +1424,7 @@ static int cpufreq_online(unsigned int cpu)
+ 		if (ret) {
+ 			pr_debug("%s: %d: initialization failed\n", __func__,
+ 				 __LINE__);
+-			goto out_free_policy;
++			goto out_clear_policy;
+ 		}
+ 
+ 		/* Let the per-policy boost flag mirror the cpufreq_driver boost during init */
+@@ -1594,21 +1575,10 @@ static int cpufreq_online(unsigned int cpu)
+ 		goto out_destroy_policy;
  	}
  
-+	down_write(&policy->rwsem);
++out_unlock:
+ 	up_write(&policy->rwsem);
+ 
+-	kobject_uevent(&policy->kobj, KOBJ_ADD);
+-
+-	/* Callback for handling stuff after policy is ready */
+-	if (cpufreq_driver->ready)
+-		cpufreq_driver->ready(policy);
+-
+-	/* Register cpufreq cooling only for a new policy */
+-	if (new_policy && cpufreq_thermal_control_enabled(cpufreq_driver))
+-		policy->cdev = of_cpufreq_cooling_register(policy);
+-
+-	pr_debug("initialization complete\n");
+-
+-	return 0;
++	return ret;
+ 
+ out_destroy_policy:
+ 	for_each_cpu(j, policy->real_cpus)
+@@ -1622,12 +1592,55 @@ static int cpufreq_online(unsigned int cpu)
+ 	if (cpufreq_driver->exit)
+ 		cpufreq_driver->exit(policy);
+ 
+-out_free_policy:
++out_clear_policy:
+ 	cpumask_clear(policy->cpus);
+-	up_write(&policy->rwsem);
+ 
+-	cpufreq_policy_free(policy);
+-	return ret;
++	goto out_unlock;
++}
 +
-+	policy->cpu = cpu;
-+	policy->governor = NULL;
++static int cpufreq_online(unsigned int cpu)
++{
++	struct cpufreq_policy *policy;
++	bool new_policy;
++	int ret;
 +
- 	if (!new_policy && cpufreq_driver->online) {
- 		/* Recover policy->cpus using related_cpus */
- 		cpumask_copy(policy->cpus, policy->related_cpus);
++	pr_debug("%s: bringing CPU%u online\n", __func__, cpu);
++
++	/* Check if this CPU already has a policy to manage it */
++	policy = per_cpu(cpufreq_cpu_data, cpu);
++	if (policy) {
++		WARN_ON(!cpumask_test_cpu(cpu, policy->related_cpus));
++		if (!policy_is_inactive(policy))
++			return cpufreq_add_policy_cpu(policy, cpu);
++
++		/* This is the only online CPU for the policy.  Start over. */
++		new_policy = false;
++	} else {
++		new_policy = true;
++		policy = cpufreq_policy_alloc(cpu);
++		if (!policy)
++			return -ENOMEM;
++	}
++
++	ret = cpufreq_policy_online(policy, cpu, new_policy);
++	if (ret) {
++		cpufreq_policy_free(policy);
++		return ret;
++	}
++
++	kobject_uevent(&policy->kobj, KOBJ_ADD);
++
++	/* Callback for handling stuff after policy is ready */
++	if (cpufreq_driver->ready)
++		cpufreq_driver->ready(policy);
++
++	/* Register cpufreq cooling only for a new policy */
++	if (new_policy && cpufreq_thermal_control_enabled(cpufreq_driver))
++		policy->cdev = of_cpufreq_cooling_register(policy);
++
++	pr_debug("initialization complete\n");
++
++	return 0;
+ }
+ 
+ /**
 -- 
 2.53.0
 
