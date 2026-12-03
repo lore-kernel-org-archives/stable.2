@@ -1,96 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319223;
-	b=U8xDY9MahqzUIKPI0jTDlnsAvYXTteHF7FgShjI9946h0OAvvb1mmIIiO2U8upkTRq7x
-	 Hf7zJQ0yl+jaGaCw8dXN67ph2j8JK5fe8HfhBU2PhvuZmVwTROkIIEPRPOoNA9AUTQfKr
-	 bdYuOeWf8482LQyT3jr+5i8/pA5pDFmC6mNejZeGatC9sW2U7U6mFbq2Nt4vnmivkccW+
-	 xssRV2umPaSAcMbUhFM5DzAP/vBrY7rQzuKvW7x6OUPX5OyZKGX3DqjYUJc+VtceRRNPa
-	 iLup2LO1dWVb54trXxW/LhYeXk9CqujonaW8j0vrU5z1X4td2/Q/zqg+SGZzh99gUHg==
+	t=1796319711;
+	b=CF36JSX6HvsM1xreOsRe1EtkOfWjZpxYoJ2rllO4YZZw4ZEoWE1elAWLHWFo77tZ+rmQ
+	 2K3OwuzprwZpmmL1M/To4FvaQqTzGa5pDMOQ2vOgAyhbvCkRvM2z6B+gfZU/Ed6GYXfnL
+	 FmmzDTPs1SG3Crsi6IrQx3/TdqJxug2h6/u2vGGOnzaAC20enM9rOuHN0i5vx3XvdYwgC
+	 ZPWThUdQ0uXrrkqSI8l4qtgMMle0wo7emttAVRIlUpVlVD+32FxGx59yCI1JFBQPzD3TC
+	 v1JZCWlqTR48HZBqlusNNXCb+Q22lsDtrAmZ4AnF/05Hq70R/Fl4DEdvLv/YddR+UWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319711;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition:X-Mailer;
-	bh=id3qJNYUuQngjkT20A0KEvPO76xJ1Lk1AUpUICvIABw=;
-	b=NJBQECB7L3a7iy6lNGqamUub3Vya8TpPLFEgwHZKXFpq7qcR0ftC60DfANhcve/wan3Z
-	 oU7O2lZaM1BSwtncOqLe1fxRGjRoW47Ef8YmRRoMN5e8pptUDKbCGXRqpFbCRlGvf3urP
-	 iY3B7R9CTvNohGCgseJjAPyWLi1f2GBrd8n7hwnRUvgMdoJ6ko5o3SQZiOXTFl9TMP2LJ
-	 56n0+OoALFfBDV9gs2sy7ghV/rOzCHVHuMbedM6VlTnNlV2nyb8bfVSAKel+rvQWhg0Iw
-	 VE9sY9zOtvU/lULPP5IJjVkA5jtv3Cs/7a3ivLpv24teXaakJ9xvV7cM/mIMDa+cR1g==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2UXhwZiqZl6HcCmpPon+/G41xuXZplPBjeloRUHKQVs=;
+	b=JvwaZIe39x6mNWBKONnjbaX+m8TSxzI5fvWCd/RWAn+18tt9mLIDE0tIdRLMCzNpZoCK
+	 pTpzmZE+RHWu4iIzPvTpCelZNPc4qDaH22c+L+/0xxLzjhx5vB2K0eIwjRuBZnygRPahd
+	 3C5BNMG2wBEKGmzC4AqXUoYQeyNXGSSR9/k9BJCMB26rvJCB3JM7U26iNxNL7ArHHS7SM
+	 cdPRVyaUIPjVEmr5lmynI9eLSIq1l6P6EGdHUynzNkvhwPhdPZdx5WA4mGT27z9tQorsT
+	 5+MwetSa74snH50UNnmF/5xXic2o6qU32mNIErbu3aSHN+Sw8+xY1tGhNxH4dQar3gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="L/X5o8Hl";
-	arc=none smtp.remote-ip=74.125.227.131
-Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yXKrbxS+;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45256606A69B
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 17:33:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45256606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A9B606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 17:41:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17A9B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L/X5o8Hl
-Received: by mail-pj2-f3.google.com with SMTP id d9443c01a7336-2f0f18feff0so471905ad.1
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 09:33:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yXKrbxS+
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f06ff94acfso1096575ad.0
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 09:41:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796319223; x=1796924023; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=id3qJNYUuQngjkT20A0KEvPO76xJ1Lk1AUpUICvIABw=;
-        b=L/X5o8HlKxaSkYAlVNdHNEn81tggMozvtJpmkp2ekDLOoTkk42Z2rzBnJ1Ns1VCoiF
-         igBFPgCRoJFbq3cZnAyz5hLcEGtS/SFQsw7oV0zp5kwsbtzCV+jOAt27EXlaOazEbO2Y
-         RxdFgl98SNo51DKjKRWrrNY5Uj3cFk/MLmd3LwJO5mah3uVQ1vbR2EO2lhCtChkvbf5y
-         Yv8pk3p4O/upwaIvL3tmBU2QwF0Tm7W8nMLktNEMHMPI/Gn3XX92pjfDzJB8LyB7ACm4
-         ClcevuwLfSXG4Xns5RfXExaztj4DDajHSfewt8Q/U26fTFzepSZebMxhNRp0QnlsD/j9
-         HAtQ==
+        d=gmail.com; s=20260707; t=1796319709; x=1796924509; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2UXhwZiqZl6HcCmpPon+/G41xuXZplPBjeloRUHKQVs=;
+        b=yXKrbxS+pYJqS7UuFJj7E+JPS6m6+yGgr8UB1b/SSFG9c3MwyQLdcW6YvpNIE/fAL3
+         Q/osVDpqztAUyHJ/O8y4Hxb0WpTNF6zUzRUoauk+loJb+T0NJEqjcukD4TQAGNv+WVfV
+         W3wTz5FBHTIGux1/QphDtSk/aslfwy7oPqbRQCyRAf9ZlBFW1V4ouH6hM6RWiWD4j+3F
+         mS/IePfa2BzaHBVxj6VeyUUpxyIdGXbV/kUbg40nvp9lmRN70sIVD5P2g05r7UpMqurx
+         FktaXxYvJIMlngIk3IEJisAtvuZUItI4+1T/bJ0Ysjms2yiuD+GKUu2V+ngWiZiO9qKn
+         MgIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796319223; x=1796924023;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796319709; x=1796924509;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=id3qJNYUuQngjkT20A0KEvPO76xJ1Lk1AUpUICvIABw=;
-        b=eGwP+O4Jv4iYTH4l6L4BLshrU5LSwSxW07VjNMGG43/st/3LMNa+Ca12sSs+8pLEdR
-         TW8KVDWXx5EPFyd3AYaFWyze9iRY2xwptCoouSkmWpuErv9D3kiHkAtOCxgU2yQOgI2d
-         jZtvVRj01iIH/IsjWMas2PfUqC/BohcPxyxkDLHieXZkZ6PsLKyAlVlCEgVBfx0hG+lD
-         kxDRaQB4NflMP4hpyyz/ayvggHiHENlumTNVpzATr9RET//JElW7WZ63h5C4gC3pzD2k
-         0JbnWyQOwWgvFNPYHgUAb5zNgG/ZTjYzYYhm0dRt+R7GpvrUC+IlwsN/YsbLws7QSeEb
-         MKCw==
-X-Forwarded-Encrypted: i=1; AL+hErH/LPgO8Tdf34gKSkZJjFRkYERLdvOH4XYAy8n1El3pUN5TVLnHzWCJ09ACUWvriEZ/cTk1CAs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/spGF3sNtdDa97+wY5bMqxbOGwtb3K6peZ9sjpxOLo7PcAQkup
-	gxT4IcXwBUkjZJ2oOYePagnVRuwiO4In1jo3zBEPs1NWFs6NgrXJR2s2
-X-Gm-Gg: AZFdTZd0MZKsvlQisolb3fGwegQBVeO+VoLeveTAfgrYLVhk6K2TqpUAbf7wlqI+l3x
-	/NHplhq4X2BgMX0IUZPeIFQ+FaL1WetN5c5TNQ6U/Q304D6sr3GPt6pIKCrlOvLRA1HpUZ1wvKB
-	3r2ycOjSCLq92mpeq+cF8cwu6IAJati5Nwp37gAuauQUHGHIs4jxjFZnfPAQeFQ8+Ht3XNZ+dSD
-	9YH9yIB8kIRb6THxseJYIRWc7088pnrSWkVjPHPlUfYELAB8SUtSqFwJTSDiNWSQ2VWGeMmSpHM
-	GwJsNiNSOfNcbkLqKRuiJfcraiY3gsDEFOzHfwWdL00K93nxtw8EQC/11yic5QSNp861v4M0wFI
-	8SYfV6DplfBgaIeFd62FU8VbM//Ja+4iQFLOMJVQdbX3whrvcJsIb8u00CDWhSj504odLVyqdmC
-	gt1QwE0ag/LHsem8X2qJEMN7nhq70/6Fc5jBDQIpC027safE9ol7mGYstnc0Bbxh6TjJX25KvIT
-	xZcwRY274i8Ssf2qF0/SxyOwD7j5PhNREQOkVPew7NAqBIzIrmh2J6fJ1103W3lLHvbf3MKNIYP
-	HAHCBq5NFkGA0b2xtDbH9g==
-X-Received: by 2002:a17:902:e811:b0:2ed:3f47:96a3 with SMTP id d9443c01a7336-2f03f169628mr469165345ad.42.1796319222441;
-        Thu, 03 Dec 2026 09:33:42 -0800 (PST)
-Received: from hhost ([2409:8a55:3161:29f0:7f14:2cb3:33a0:f9a3])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f13aa98101sm88708305ad.28.2026.12.03.09.33.37
+        bh=2UXhwZiqZl6HcCmpPon+/G41xuXZplPBjeloRUHKQVs=;
+        b=YxMzJZhPF2VcAGL2Uf6Fh2WBu1uaNAax2lp59WXedukmHqCTMfgWguYu3FCjchp044
+         oORrII86hCTl/RPE8h05Ht6NTVrYa7yW4VZKHspdKVxdR7YysUxFEgNBpxaS1xXBZx04
+         VSrX2uSx4wrdlIy0ZAIwuabLTimk7URnk/cTLCQ2tHkIn2X7URu+1tOlU/1LMG+YNQf4
+         pRTiscK2TkS6nxgSVJMK+8ZkFCxdns4nVQqAMKoM0cntsyL8iCb16MqfJa+hzxaGj1Ch
+         mG13bqLiee6FAqkjKL39zOR5cnalpRmpRb7exqQhaPwgDnCuOFs9VtYrbJMasadrdrrS
+         l88Q==
+X-Forwarded-Encrypted: i=1; AL+hErHri+J8kJHKfy0dhkcHATGOTtUnuN1hW5zXfyen3dnisvf+6Er4UtXxaDeisprz2YzY5yHgzhU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+mQniLm90dGWjBqHJKY37pqOnqXEqSJusHzwCIIUX3LwQRyajC
+	yuBLmphfO4nZa3nbbIQXBR4WjqZ/YiH1ezNJpeyiOHGJ9lOxAtIGkh9h
+X-Gm-Gg: AZFdTZd3BDivGly7BDK9ggtDUSWDechxQ3LaI7feUo7bemn8OImLMdzpN01Nv9Zhylb
+	9Te/QyZncuQO5cwl/83GK1uvSPDl6GAOCS9mWefBK8kbP0gsV5cqCBsr5LiGSagJ25YZyofXFMu
+	9GvJTwDcZ96bDHiGNLDsybzKyceoMEKwUQ8S6x4NPuwKntLRadn1c4VcwuupeVtJ/BXsVvwsshV
+	xYaHQDiD4UGxHICkycNT5K1QKZwQCzQcRLrhTsrhpEMHOxofZG3ZOOplzU8p+Z6r71B04BkSxvQ
+	RjS3y7LQkoqridgF9sHvyAP1lQ4ZLdxhNx77w+lllIzRZFj7ySyF/nIMAPweMQpVIe6VecfsuMr
+	lkyU2uAx4WrHeEjgeM3XwWjvmsqFLtIxKzObWoqR5svtOTyQ9RzjI3zXUZHPV7n/e+2iNIQUz+6
+	EY8+bmy5QIdLRO/Vlbpx79qm427E9ngRlMHtgKI+Fn7OnZSdaH4wu8cDOXkRAzBKqqXDg2hI7+Z
+	DzZXi9N8ha1PnkRZR64XCqQZEtvuvfHfzf2hwfZsTKdkJ6j2Mt+XFp1Rxs07veXBcTtUoDNJ71T
+	tA8LOkCjfVfIlhvr2srm/MNVBvrHoMX3AAB2vn1VcpNf8H4m
+X-Received: by 2002:a17:902:e80b:b0:2e9:9a19:c43 with SMTP id d9443c01a7336-2f03f118277mr465226915ad.15.1796319709313;
+        Thu, 03 Dec 2026 09:41:49 -0800 (PST)
+Received: from localhost.localdomain ([115.73.20.187])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f07877d6afsm195753145ad.42.2026.12.03.09.41.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:33:41 -0800 (PST)
-Date: Fri, 4 Dec 2026 01:33:04 +0800
-From: Xingyuan Mo <hdthky0@gmail.com>
-To: Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>
-Cc: "open list:EXT4 FILE SYSTEM" <linux-ext4@vger.kernel.org>,
-	Xingyuan Mo <hdthky0@gmail.com>, stable@vger.kernel.org
-Subject: [PATCH] ext4: do not toggle DQUOT_NOLIST_DIRTY with quotas already
- loaded
-Message-ID: <20261203173240.2282734-1-hdthky0@gmail.com>
+        Thu, 03 Dec 2026 09:41:48 -0800 (PST)
+From: Nhat Tran <nhat.tranminhk2@gmail.com>
+To: nm@ti.com,
+	ssantosh@kernel.org
+Cc: afd@ti.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-omap@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Nhat Tran <nhat.tranminhk2@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] soc: ti: wkup_m3_ipc: Fix NULL dereference when the M3 fails to boot
+Date: Fri,  4 Dec 2026 00:41:39 +0700
+Message-Id: <20261203174139.55646-1-nhat.tranminhk2@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,187 +99,123 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 8bit
 
-ext4_quota_on() sets or clears the per-superblock DQUOT_NOLIST_DIRTY
-flag from s_qf_names[type] before dquot_quota_on() runs, so a Q_QUOTAON
-that fails afterwards (-EACCES for a directory, -EBUSY for a type that
-is already loaded) still flips the flag. With usrjquota= mounted and
-user quota active, root can therefore toggle the flag at will by
-alternating Q_QUOTAON(USRQUOTA) and Q_QUOTAON(GRPQUOTA).
+m3_ipc_state is set by the rproc boot thread only once rproc_boot()
+succeeds, while probe returns success regardless of the boot result.
+The pointer is used both to tell wkup_m3_ipc_get() that the M3 is
+available and as the only way remove() and the resume callback reach
+the driver state. If the wkup_m3 firmware cannot be loaded, for example
+because the driver is built in and probes before the root filesystem
+holding am335x-pm-firmware.elf is mounted, m3_ipc_state stays NULL and
+both resuming from system sleep and unbinding the driver dereference it.
 
-The quota core reads that flag without any locking in
-dquot_mark_dquot_dirty() and clear_dquot_dirty(). If the flag changes
-between a dquot's mark and its clear, which are separated by the
-sleeping ext4_journal_start() in ext4_write_dquot(), the clear takes
-the bit-only path and leaves the dquot linked on dqi_dirty_list with
-DQ_MOD_B clear. dquot_writeback_dquots() then spins forever on it, and
-once the dquot drops to refcount 0 and is moved to free_dquots,
-dqcache_shrink_scan() frees it while it is still linked. The next
-list_add() of any other dquot then reads and writes the freed object.
+On a BeagleBone Black (AM335x) with the firmware missing:
 
-Decide the flag only while no quota is loaded on the superblock, the
-one situation in which no dquot can be dirty or on the list.
+  wkup_m3_ipc 44e11324.wkup_m3_ipc: rproc_boot failed
+  # echo devices > /sys/power/pm_test
+  # echo freeze > /sys/power/state
+  Unable to handle kernel NULL pointer dereference at virtual address 00000060 when read
+  Internal error: Oops: 5 [#1] SMP ARM
+  PC is at wkup_m3_ipc_resume+0xc/0x44 [wkup_m3_ipc]
+  LR is at dpm_run_callback+0x4c/0x208
+  Call trace:
+   wkup_m3_ipc_resume [wkup_m3_ipc] from dpm_run_callback+0x4c/0x208
+   dpm_run_callback from device_resume+0xf0/0x298
+   device_resume from dpm_resume+0x178/0x2dc
+   dpm_resume from dpm_resume_end+0xc/0x1c
+   dpm_resume_end from suspend_devices_and_enter+0x25c/0x9d4
+   suspend_devices_and_enter from pm_suspend+0x2f8/0x340
+   pm_suspend from state_store+0x68/0xc8
 
-KASAN report:
+Unbinding the driver, directly or through the mailbox it depends on,
+oopses the same way in wkup_m3_ipc_remove().
 
-BUG: KASAN: slab-use-after-free in __list_add_valid_or_report+0x2f/0x110
-Read of size 8 at addr ffff88801c1dfdf8 by task poc-q1/343
+Split the two uses. Set m3_ipc_state at the end of probe so it is valid
+for as long as the driver is bound, and add an 'available' flag that the
+boot thread sets once the M3 is running and remove() clears.
+wkup_m3_ipc_get() checks the flag, so pm33xx still defers its probe
+until the M3 has booted. The boot thread sets the flag through its own
+pointer because it is started before probe assigns m3_ipc_state.
+wkup_m3_ipc_put() keeps checking only the pointer, as it has to drop
+the reference taken by wkup_m3_ipc_get() whether or not the M3 is still
+running.
 
-CPU: 0 UID: 0 PID: 343 Comm: poc-q1 Tainted: G W
-7.4.0-rc4-00571-g9437ee8b6cf6 #1 PREEMPT(lazy)
-Tainted: [W]=WARN
-Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS
-1.13.0-1ubuntu1.1 04/01/2014
-Call Trace:
-<TASK>
-dump_stack_lvl+0x74/0xb0
-print_report+0xce/0x5f0
-? __list_add_valid_or_report+0x2f/0x110
-? kasan_complete_mode_report_info+0x80/0x200
-? __list_add_valid_or_report+0x2f/0x110
-kasan_report+0xd6/0x110
-? __list_add_valid_or_report+0x2f/0x110
-__asan_load8+0x82/0xb0
-__list_add_valid_or_report+0x2f/0x110
-dquot_mark_dquot_dirty+0x15d/0x1a0
-ext4_mark_dquot_dirty+0x77/0xc0
-dquot_set_dqblk+0x306/0x830
-quota_setquota+0x305/0x390
-? __pfx_quota_setquota+0x10/0x10
-? avc_has_perm_noaudit+0xda/0x290
-? __pfx_avc_has_perm+0x10/0x10
-? selinux_quotactl+0xcf/0x190
-do_quotactl+0x750/0xb60
-? __pfx_do_quotactl+0x10/0x10
-? __kasan_slab_free+0x6d/0x80
-? kmem_cache_free+0x22a/0x530
-? putname+0x5b/0x90
-? putname+0x5b/0x90
-? quotactl_block+0x361/0x3f0
-? __pfx_quotactl_block+0x10/0x10
-? mntput_no_expire+0x92/0x130
-__x64_sys_quotactl+0x113/0x280
-? __pfx___x64_sys_quotactl+0x10/0x10
-? __pfx_fput_close_sync+0x10/0x10
-? do_raw_spin_unlock+0x9f/0x100
-? rcu_is_watching+0x25/0x60
-x64_sys_call+0x183a/0x21d0
-do_syscall_64+0x11a/0x620
-entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f1c6a63809a
-Code: 73 01 c3 48 8b 0d 66 8d 0c 00 f7 d8 64 89 01 48 83 c8 ff c3 66 2e 0f
-1f 84 00 00 00 00 00 66 90 49 89 ca b8 b3 00 00 00 0f 05 <48> 3d 01 f0 ff
-ff 73 01 c3 48 8b 0d 36 8d 0c 00 f7 d8 64 89 01 48
-RSP: 002b:00007ffeff832798 EFLAGS: 00000206 ORIG_RAX: 00000000000000b3
-RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 00007f1c6a63809a
-RDX: 0000000000001388 RSI: 00007ffeff833ebe RDI: 0000000080000800
-RBP: 00007ffeff8328c0 R08: 0000000000000007 R09: 00005583316653d0
-R10: 00007ffeff8327c0 R11: 0000000000000206 R12: 0000000000000001
-R13: 0000000000001388 R14: 0000000000000004 R15: 00007f1c6a52b6c0
-</TASK>
+Tested on a BeagleBone Black:
+ - firmware missing: s2idle with pm_test=devices resumes without an
+   oops, and repeated unbind/bind cycles no longer oops
+ - firmware present: the M3 boots, pm33xx probes, and s2idle still
+   suspends and resumes
 
-Allocated by task 348:
-kasan_save_stack+0x2c/0x60
-kasan_save_track+0x18/0x50
-kasan_save_alloc_info+0x3a/0x50
-__kasan_slab_alloc+0x62/0x80
-kmem_cache_alloc_noprof+0x1ed/0x5d0
-dquot_alloc+0x1e/0x30
-dqget+0x3db/0x6e0
-__dquot_initialize+0x24c/0x6d0
-dquot_initialize+0x17/0x20
-__ext4_new_inode+0x41d/0x28c0
-ext4_create+0x1f5/0x300
-lookup_open+0x708/0xba0
-path_openat+0x698/0xfb0
-do_file_open+0x188/0x2c0
-do_sys_openat2+0x110/0x170
-__x64_sys_openat+0xea/0x170
-x64_sys_call+0x1eac/0x21d0
-do_syscall_64+0x11a/0x620
-entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Freed by task 343:
-kasan_save_stack+0x2c/0x60
-kasan_save_track+0x18/0x50
-kasan_save_free_info+0x3e/0x60
-__kasan_slab_free+0x5c/0x80
-kmem_cache_free+0x22a/0x530
-dquot_destroy+0x1c/0x30
-dqcache_shrink_scan+0x17a/0x320
-shrink_slab+0x3fc/0xa70
-drop_slab+0x91/0x130
-drop_caches_sysctl_handler+0x8a/0xf0
-proc_sys_call_handler+0x27e/0x390
-proc_sys_write+0x17/0x20
-vfs_write+0x609/0x7f0
-ksys_write+0xd9/0x180
-__x64_sys_write+0x47/0x60
-x64_sys_call+0x16f5/0x21d0
-do_syscall_64+0x11a/0x620
-entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-The buggy address belongs to the object at ffff88801c1dfdc0
-which belongs to the cache dquot of size 376
-The buggy address is located 56 bytes inside of
-freed 376-byte region [ffff88801c1dfdc0, ffff88801c1dff38)
-
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x1c1de
-head: order:1 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-flags: 0x100000000000040(head|node=0|zone=1)
-page_type: f5(slab)
-raw: 0100000000000040 ffff888007f188c0 dead000000000122 0000000000000000
-raw: 0000000000000000 0000000000120012 00000000f5000000 0000000000000000
-head: 0100000000000040 ffff888007f188c0 dead000000000122 0000000000000000
-head: 0000000000000000 0000000000120012 00000000f5000000 0000000000000000
-head: 0100000000000001 ffffffffffffff81 00000000ffffffff 00000000ffffffff
-head: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000000
-page dumped because: kasan: bad access detected
-
-Memory state around the buggy address:
-ffff88801c1dfc80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-ffff88801c1dfd00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc
->ffff88801c1dfd80: fc fc fc fc fc fc fc fc fa fb fb fb fb fb fb fb
-^
-ffff88801c1dfe00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-ffff88801c1dfe80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-==================================================================
-
-Fixes: 91389240a252 ("ext4: Disable dirty list tracking of dquots when journalling quotas")
+Fixes: cdd5de500b2c ("soc: ti: Add wkup_m3_ipc driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Xingyuan Mo <hdthky0@gmail.com>
+Suggested-by: Andrew Davis <afd@ti.com>
+Signed-off-by: Nhat Tran <nhat.tranminhk2@gmail.com>
 ---
- fs/ext4/super.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+v1 -> v2:
+- Instead of passing the state to remove() as driver data, keep
+  m3_ipc_state set from probe and track whether the M3 is running in a
+  separate flag, as suggested by Andrew Davis. This also fixes
+  the same NULL dereference in the resume callback, which v1 missed.
+- Retitled from "Use the device's own state in remove()".
+v1: https://lore.kernel.org/r/20261120141139.55783-1-nhat.tranminhk2@gmail.com
+---
+ drivers/soc/ti/wkup_m3_ipc.c | 8 ++++++--
+ include/linux/wkup_m3_ipc.h  | 1 +
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 880f664d6c04b..22438d9f2bb3b 100644
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -7292,13 +7292,12 @@ static int ext4_quota_on(struct super_block *sb, int type, int format_id,
- 			ext4_msg(sb, KERN_WARNING,
- 				"Quota file not on filesystem root. "
- 				"Journaled quota will not work");
--		sb_dqopt(sb)->flags |= DQUOT_NOLIST_DIRTY;
--	} else {
--		/*
--		 * Clear the flag just in case mount options changed since
--		 * last time.
--		 */
--		sb_dqopt(sb)->flags &= ~DQUOT_NOLIST_DIRTY;
-+	}
-+	if (!sb_any_quota_loaded(sb)) {
-+		if (EXT4_SB(sb)->s_qf_names[type])
-+			sb_dqopt(sb)->flags |= DQUOT_NOLIST_DIRTY;
-+		else
-+			sb_dqopt(sb)->flags &= ~DQUOT_NOLIST_DIRTY;
+diff --git a/drivers/soc/ti/wkup_m3_ipc.c b/drivers/soc/ti/wkup_m3_ipc.c
+index eb6074a67ba3..7f9d67115ebf 100644
+--- a/drivers/soc/ti/wkup_m3_ipc.c
++++ b/drivers/soc/ti/wkup_m3_ipc.c
+@@ -569,7 +569,7 @@ static struct wkup_m3_ipc_ops ipc_ops = {
+  */
+ struct wkup_m3_ipc *wkup_m3_ipc_get(void)
+ {
+-	if (m3_ipc_state)
++	if (m3_ipc_state && m3_ipc_state->available)
+ 		get_device(m3_ipc_state->dev);
+ 	else
+ 		return NULL;
+@@ -601,7 +601,7 @@ static int wkup_m3_rproc_boot_thread(void *arg)
+ 	if (ret)
+ 		dev_err(dev, "rproc_boot failed\n");
+ 	else
+-		m3_ipc_state = m3_ipc;
++		m3_ipc->available = true;
+ 
+ 	return 0;
+ }
+@@ -695,6 +695,8 @@ static int wkup_m3_ipc_probe(struct platform_device *pdev)
+ 		goto err_put_rproc;
  	}
  
- 	lockdep_set_quota_inode(path->dentry->d_inode, I_DATA_SEM_QUOTA);
++	m3_ipc_state = m3_ipc;
++
+ 	wkup_m3_ipc_dbg_init(m3_ipc);
+ 
+ 	return 0;
+@@ -708,6 +710,8 @@ static int wkup_m3_ipc_probe(struct platform_device *pdev)
+ 
+ static void wkup_m3_ipc_remove(struct platform_device *pdev)
+ {
++	m3_ipc_state->available = false;
++
+ 	wkup_m3_ipc_dbg_destroy(m3_ipc_state);
+ 
+ 	mbox_free_channel(m3_ipc_state->mbox);
+diff --git a/include/linux/wkup_m3_ipc.h b/include/linux/wkup_m3_ipc.h
+index 5e1b26f988e2..f4a8ab45ee30 100644
+--- a/include/linux/wkup_m3_ipc.h
++++ b/include/linux/wkup_m3_ipc.h
+@@ -29,6 +29,7 @@ struct wkup_m3_ipc {
+ 	int isolation_conf;
+ 	int state;
+ 	u32 halt;
++	bool available;
+ 
+ 	unsigned long volt_scale_offsets;
+ 	const char *sd_fw_name;
 -- 
-2.43.0
+2.25.1
 
