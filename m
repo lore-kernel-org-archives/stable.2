@@ -1,59 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296174;
-	b=rIt0sPTpnRvE44sY6+WkkfDfFgxZ6U+kg0yujbJlyR9GZ3811oCgMz607gZfzYu6wjbo
-	 5tjBAMC/mIfp93oDyysXH3pxn1KhHex2dFgP89ZZMxPlDJjHMfG9lYzkAf/gUL7Fgehz9
-	 FGu/rOIdt1T5IKUlraWHVsEaXiM01ih/4wkcw2jQzVG84kz5VbuoQZUMlz0BtQYK4mhmV
-	 Kyfzei1E6R8hSZ0SqK9XIU7AeoILagZQn4ITfXFjO7OybRw9Nh0LNbXph11tN/u/g5IMb
-	 QyeQ54jWFmOiPLChNetdPghhESoGsPsmX1ys7m+1HQ//m300a8hYptz7qlAzc9cA/zQ==
+	t=1796296447;
+	b=nQpjBE0L8bhsI8TaGYxOSwZYaPD6bujXjCY6mo5FUvv1k+mc69kQuo5X2W7fs84gc9cT
+	 H+1/gnntAmnPznu563BszanqhZS6TZaFAHg0ilEEYcu2da6TLznJhasg/Nm9HRxHhsIxY
+	 72R1RmyXbMKn8tS329pvJWNPmXGp0MoTyDcUDaDAWvjyNiF4x8XiUVad90m9fPZckMUxD
+	 npFoq7xH8iZ8ptk24bTczComge4nj626MbVNwbV7pteM2pVMDG8dv37WxolPyu2ftNk0v
+	 Bf3Rs7RXQdi1AItPvcQiM8JTIWM+TrwE1hKo+dh+2yREMn4ApGw8AF/RoJFTajMgbZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296174;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=OR5+8jOdTTrX+LAU5UzkLsQ+mbTfuT8dudT2RsuH4EM=;
-	b=TJc62iP/S/acR9ZPIPplHOzsnDsE1OicTCuP7p8mEmx502Xx8DHHhtTfZmE5dfpGAHE8
-	 LWtIGOKURw9u6G8D8GYHZJGIi75SO/mRpOPJnN5BUno7vaC+prbT2hWte8t/1OiHIje4o
-	 lpeLwSmQSFOMgN4kgsaBrRz+dmplQ+vI9iIQCQOOkKIgr26UniXVwC1igceh0oLGUk4N+
-	 3EScejA0dOyntqy0R2s3Y9pYl5EjOlxpWnbjDsea7weaLdM7cPTplK8SiJ7GVmg1Uqua+
-	 GHlxheFXsZquyPjgSdFAh+WJKWDAwn/Sn+0FIHME4NA3lxifMBFX1ewJvmJaEMCDMjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296447;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zAeJQX2iEw5f7h2uf7/VwhuTDh2Ya624vYMM+fgp/zM=;
+	b=k5MqVepd2fnI1BhLl8xB5XpVHrTGjPe++V5kFDSfhX+tWaMe8o821wyf+qpEetHjShvr
+	 bo4/f6undEwYLxnN6lAe4i1LFTWPN7APbpPsFZZEp702awVPSMwL4+6mzQQh4YUkdxQQ8
+	 u8BWp8HHZwOT3pcgKbSywAwpucXApqLq7tUlktI9NzvC4y8gbhDQV+7xmdvzIXggy+nxQ
+	 tObqZtwHTGkN5ZlK58lcxOXYtxc9JVT5JkI+3JKTZiFSQTi2unN0hlGqmv9FI8r564FpH
+	 MWn1wVJvrEgFYU94rDt4dNrMShPr/0bL8FROB0JjOkQsdzqAUFaFKN4mF3CjnHh60AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AuWy0J23;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TOq5DqCo;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FBEC606A32F;
-	Thu,  3 Dec 2026 11:09:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 709FA606A32C
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 11:14:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 709FA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AuWy0J23
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B7BA1F000C1;
-	Thu,  3 Dec 2026 11:09:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796296173;
-	bh=OR5+8jOdTTrX+LAU5UzkLsQ+mbTfuT8dudT2RsuH4EM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AuWy0J230xWfAT5H2Fix7EyrMV5JV+z7GVpqUmXmmKzJPj/8ulewGXDSgTjdj/BVG
-	 QChiqWNsCmqN+p5SDEYEsDil0V8dm/RE06Gnopp0u+f2k1W98GWAktoGtEJasV9UGs
-	 LwibVgI5CDZh6k4aodtkjQa83YzFTrYIC0MCD8N46opfJNF9X7mLNrBHKBU53xJsNm
-	 1dhqjjTQfMX9nz/m7o5MWSbpNFu3g0Dn62kNEVVDpTjojNBXC1tckldGyCOfrAKWwi
-	 8pGrQ9T2hb8onmQ3Ik9iB+uqneaLrBhXBLfMG25aH4fxgN+A4yakzqq231gDmRrTc9
-	 kSlu/O8A48SRA==
-Subject: Re: [PATCH net v2] sctp: don't count pending-deleted addresses as
- survivors on bindx del
-From: netdev-bot+sashiko@kernel.org
-To: bsdhenrymartin@gmail.com
-Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com, davem@davemloft.net,
- kuba@kernel.org, pabeni@redhat.com, edumazet@kernel.org, horms@kernel.org,
- linux-sctp@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 03 Dec 2026 11:09:32 +0000
-Message-ID: <179629617259.3146.5656250467314221888@kernel.org>
-In-Reply-To: <20261202101355.540636-1-bsdhenrymartin@gmail.com>
-References: <20261202101355.540636-1-bsdhenrymartin@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TOq5DqCo
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-492690dd5daso10998384f8f.1
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 03:14:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796296446; x=1796901246; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zAeJQX2iEw5f7h2uf7/VwhuTDh2Ya624vYMM+fgp/zM=;
+        b=TOq5DqCo4ws1RaDunLC65QHgjnOKtqBUOa3IqrDg9VeEvJCI5f4qtsVFcUp95cWJIr
+         de/y230Srbbq6df1zHHT+uUAAG1j997NG1/fwJ9nTv/EWv5Q8HphbeT4cdwh9W7PWOdg
+         xmI61Hn1flxIdcPKcukcYPu68+thECd5DRZM2V4CQF2Z7ixz7s41JHSjoNPHBWTxY3U4
+         ONPxyOSXH4AcQBS6J298z8w2YgsNqa+yy3lnL9XmyMTbCJA3ZFV1ciMqv2aivBj+ucTs
+         c5zH3uL2tF6deJgIEoSRYdBPQeVb6DUbj1qtnt/24BbX3Q4L8kCiJKeqz0Il8QazG+Yj
+         Myzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796296446; x=1796901246;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zAeJQX2iEw5f7h2uf7/VwhuTDh2Ya624vYMM+fgp/zM=;
+        b=Ae5VK2HhRCFdk+IK9t7eNJP3GQkOoNKkcBojph552xqi9FMHLMpPq/rTvy15bvIKyx
+         wj09feHWCthqAtOHkYezhuq6ExyBkUCIJRAdBTlr6KyWI66YLK5naJhjeaG7eWsV6ggo
+         mhrabrH3qlLP2SIHT2gBkZFAwT1x+I59hvdgO8eyFMFJpBmlX9e89fSP1Rgc3PcWBcLc
+         bcCZBy3g2ss6e7d0Cd4i5bHtyaz+eFfZr+AcRTKScIkbB0YvjCjJLg/YQ8q2cLMruX6B
+         ItQmqwizqbUnzHEsMSR1gAXBeRjzjgdDJJbDJsvrRmfDPAsHQTxsAMuf/bdFGTzwEptG
+         agLQ==
+X-Forwarded-Encrypted: i=1; AL+hErFZmSFxO+3wANTmhR2+/mS++Cv58nNdV78wHn6b9UnG56wTPYrnvwwdK9/fYZDfoqfsCEWrdC4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z96f9LWnxR15RSQ8nj+/cvizqL+yeGDLDtiH7T+hltQzqywZ9Ts
+	mHXCuJi3yVpNi8N+f9dYIosPRYcovpZft0znt8mp7DHTfGXL8lFM1xmi
+X-Gm-Gg: AZFdTZeMAe3bYz7YpgTyl40zruKVBeuU0Hhv6f3YxmojipF8FHcdZwiWHjs23FLISNJ
+	SCP7ESnwDRv+nwdgHAtNn27Dyr3NJxby3MBEtNukz+52zjW/JJUBivAyATzC6BjZ9PXhsK5ZeGJ
+	ZIxAgm18Hf3/3GSAhzuA0am0MyvM6TCdo9UcHabGHzSBS41DrPQXK8RNrmbVJtbUabSz6wAniyL
+	tvdzE7O4U7P0qDsftx4OQ5xG2M71KQafFrSa3pshT3Hu/jmQlEpIuH/gvpAOespI9DfFNER/AcV
+	ho+kjpqyw1g7NzJ+29/dP9eDcwZlv9teMZ/3fpmQeub0BE4gqM3FFG4eUglKp777eKmi/l0yWTA
+	3vJ8RKVBwK9ojAj+xXn55Au5+HgsSWiYvkLfg5iBKajXZEvyy2TP3Tmh8ceimyCOqETwbv9Pc9Q
+	vlld8d3X/h/bYcm4M0Uejz2AHhfQySe9xX9VaCp/GF8J/eLqF9RgqrqTYvsV/tNJn5dFY2EDKlX
+	Y6pq24P3tcPa8W/YWHW9Z/+ovja0k6ly+RriYkoyAHWvEgOT+jsaUKgP2O+yJubVC0gDGn+WGj6
+	hKFa6Pm/qBvTj1qHF7wjJwxFQA0=
+X-Received: by 2002:a05:6000:4b19:b0:48e:3bc4:a367 with SMTP id ffacd0b85a97d-4abb3678d71mr78665861f8f.33.1796296445791;
+        Thu, 03 Dec 2026 03:14:05 -0800 (PST)
+Received: from federation.lan ([194.105.5.28])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c3csm80591955f8f.36.2026.12.03.03.14.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 03:14:05 -0800 (PST)
+From: Mahdi Yari <m.yary16@gmail.com>
+To: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: oneukum@suse.com,
+	netdev@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mahdi Yari <m.yary16@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] usbnet: don't lose rx mode updates that arrive during set_rx_mode()
+Date: Thu,  3 Dec 2026 14:43:59 +0330
+Message-ID: <20261203111359.36444-1-m.yary16@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,412 +102,110 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 (1) · Medium: 3 (2) · Low: 1 (2)
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] sctp: duplicate queued DEL_IP parameters can still empty
-  bind_addr list
-- [Medium] After the patch, sctp_process_asconf_ack() clears
-  src_out_of_asoc_ok only when asoc->asconf_addr_del_pending is NULL.
-- [Medium] The commit says 'the existing keep-last handling then holds
-  the final address back'.
-- [Medium] Because SCTP_ADDR_DEL entries are now skipped, the keep-last
-  branch in sctp_send_asconf_del_ip() can be reached for an address…
-- [Low] The commit message understates what it takes to trigger the bug
-  and where it can be reached from.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the
-  association address list can still become empty.
-- [Medium] This problem wasn't introduced by this patch, but
-  sctp_find_unmatch_addr() still counts SCTP_ADDR_NEW entries (ADD_IP…
-- [Medium] This problem wasn't introduced by this patch, but
-  SCTP_ADDR_DEL is never rolled back when the peer refuses a DEL_IP.
-- [Low] This problem wasn't introduced by this patch, but the comment in
-  sctp_send_asconf_add_ip() says 'Use the first valid address in bind…
-- [Low] This problem wasn't introduced by this patch, but two comments
-  still refer to the removed use_as_src field.
-
---
-
-sctp: don't count pending-deleted addresses as survivors on bindx del
-
-This commit makes sctp_find_unmatch_addr() skip SCTP_ADDR_DEL entries, so
-that sequential bindx deletes cannot mark every association address for
-deletion. It also keeps the SCTP_ADDR_DEL mark across an ADD_IP ack in
-sctp_asconf_param_success(). In addition, sctp_process_asconf_ack() now
-clears src_out_of_asoc_ok only after asconf_addr_del_pending is gone.
-
-Link: https://lore.kernel.org/netdev/20261127065017.2922776-1-bsdhenrymartin@gmail.com/
-
-> With a peer that holds back the ASCONF
-> acks, two sequential bindx deletes each pass the check while together
-> marking every address for deletion.  Once the peer acks both deletes,
-> the association's address list is empty.
-
-[Severity: Low]
-Is this the full picture of what is needed to trigger this? A compliant
-peer refuses the second delete in sctp_process_asconf_param():
-
-    if (asoc->peer.transport_count == 1)
-        return SCTP_ERROR_DEL_LAST_IP;
-
-A Linux peer that has already processed DEL A returns DEL_LAST_IP for the
-second delete. The local address then stays SCTP_ADDR_DEL and is never
-removed. To get the empty list, the peer has to ack the deletion of our
-last address, which means a non-compliant or malicious peer.
-
-sctp_send_asconf_del_ip() and sctp_send_asconf_add_ip() are also called
-from sctp_asconf_mgmt(), the auto_asconf addr_wq path, not only from
-sctp_setsockopt_bindx():
-
-    if (addrw->state == SCTP_ADDR_NEW)
-        return sctp_send_asconf_add_ip(sk, (struct sockaddr *)addr, 1);
-    else
-        return sctp_send_asconf_del_ip(sk, (struct sockaddr *)addr, 1);
-
-That means interface address events can reach the same empty list and the
-same NULL af dereference in sctp_make_asconf(), with no bindx call.
-
-The code fix is in the shared helper, so it covers both paths. Could the
-commit message mention the peer requirement and the auto_asconf path?
-
-> diff --git a/net/sctp/bind_addr.c b/net/sctp/bind_addr.c
-> index 31737f144c7f0..7a5890877ff0e 100644
-> --- a/net/sctp/bind_addr.c
-> +++ b/net/sctp/bind_addr.c
-
-[ ... ]
-
-> @@ -445,6 +445,12 @@ union sctp_addr *sctp_find_unmatch_addr(struct sctp_bind_addr	*bp,
->  	 * can't change.
->  	 */
->  	list_for_each_entry(laddr, &bp->address_list, list) {
-> +		/* An address already being deleted cannot serve as the
-> +		 * one remaining address.
-> +		 */
-> +		if (laddr->state == SCTP_ADDR_DEL)
-> +			continue;
-> +
-
-[Severity: High]
-Can the address list still be emptied through duplicate DEL_IP
-parameters for the same address? This check assumes an address has at
-most one DEL_IP in flight, but there seem to be two ways to queue a
-second one.
-
-First, the lookup loop in sctp_send_asconf_del_ip() only calls
-sctp_assoc_lookup_laddr(), which also matches entries that are already
-SCTP_ADDR_DEL. With ep/asoc {A,B}:
-
-  bindx rem A  -> DEL A sent, A marked SCTP_ADDR_DEL, ack outstanding
-  bindx add A  -> A back in the ep only, sctp_send_asconf_add_ip()
-                  skips the asoc because A is still in its list
-  bindx rem A  -> A is still found in the asoc and B is the survivor,
-                  so a second DEL A is queued on addip_chunk_list
-
-Second, asconf_addr_del_pending is only freed when its DEL_IP is acked.
-Until then, sctp_make_asconf_update_ip() piggybacks it on every ADD_IP
-it builds:
-
-    if (flags == SCTP_PARAM_ADD_IP && asoc->asconf_addr_del_pending) {
-
-With A held back by keep-last, bindx add B followed by bindx add C
-before the first ack queues ADD B + DEL A and then ADD C + DEL A.
-
-Either way, once the first DEL A is acked, sctp_asconf_param_success()
-removes A and the second DEL A goes out. If A is added back at this
-point, sctp_assoc_lookup_laddr() no longer finds it. A new SCTP_ADDR_NEW
-entry for A is inserted, and ADD A is queued behind the second DEL A.
-A following bindx rem of B (and C) then picks A as the survivor here,
-because its state is SCTP_ADDR_NEW, and queues DEL B.
-
-Suppose the peer acks everything. The second DEL A calls
-sctp_del_bind_addr() on the new A entry, and the ADD A ack finds nothing
-to promote. The DEL B ack then removes the last entry, which leaves
-asoc->base.bind_addr.address_list empty again. That gives the same
-idiag_src leak in inet_diag_msg_sctpasoc_fill(), and the same NULL af
-dereference in sctp_make_asconf() on the next ADD-IP.
-
-Like the original scenario, this needs a peer that acks the deletion of
-our last address. Should sctp_send_asconf_del_ip() skip addresses that
-are already SCTP_ADDR_DEL in the asoc? And should
-asconf_addr_del_pending stop being piggybacked once it has been placed
-in an ASCONF? Or is there a better way to stop a queued DEL_IP from
-removing a re-added entry for the same address?
-
-[Severity: Medium]
-The commit message says "The existing keep-last handling then holds the
-final address back". In sctp_send_asconf_del_ip(), that handling only
-exists for addrcnt == 1:
-
-    if ((laddr == NULL) && (addrcnt == 1)) {
-
-What happens to a multi-address delete when every other entry is
-SCTP_ADDR_DEL? sctp_find_unmatch_addr() now returns NULL, and the code
-falls through to this, inside the ep->asocs loop:
-
-    if (laddr == NULL)
-        return -EINVAL;
-
-For example, with ep {A,B,C} and asoc {A,B,C}:
-
-  bindx rem A    -> DEL A sent, A marked SCTP_ADDR_DEL, ack outstanding
-  bindx add A    -> A re-added to the ep only, because
-                    sctp_assoc_lookup_laddr() still finds A in the asoc
-  bindx rem B,C  -> sctp_bindx_rem() leaves ep {A}, then
-                    sctp_send_asconf_del_ip(B,C) finds no survivor and
-                    returns -EINVAL
-
-By this point sctp_setsockopt_bindx() has already removed B and C from the
-endpoint, and nothing puts them back:
-
-    err = sctp_bindx_rem(sk, addrs, addrcnt);
-    if (err)
-        return err;
-    return sctp_send_asconf_del_ip(sk, addrs, addrcnt);
-
-Doesn't this leave the asoc with B and C as SCTP_ADDR_SRC, with no way to
-delete them through bindx? It also looks like associations later in
-ep->asocs are never processed.
-
-The bare return and the missing rollback predate this patch. This patch
-is what sends the multi-address form of the target scenario down that
-path instead of into keep-last handling.
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but sctp_find_unmatch_addr()
-still counts SCTP_ADDR_NEW entries (ADD_IP not yet acked) as the surviving
-address. Source selection in sctp_v4_get_dst() does not accept them:
-
-    if (!laddr->valid || (laddr->state == SCTP_ADDR_DEL) ||
-        (laddr->state != SCTP_ADDR_SRC &&
-        !asoc->src_out_of_asoc_ok))
-        continue;
-
-sctp_v6_get_dst() applies the same rule.
-
-Take asoc {A(SRC)}, then bindx add C (C is NEW), then bindx del A. C is
-returned as the survivor, a normal DEL A is queued, and
-src_out_of_asoc_ok stays 0.
-
-Suppose the peer refuses ADD C and acks DEL A.
-sctp_process_asconf_ack() has no rollback for refusals, so the asoc ends
-up with {C(NEW)}. How would the association recover, when no code path
-will use C as a source?
-
-A compliant peer would refuse that DEL with DEL_LAST_IP, so this needs a
-non-compliant peer. The list is not empty, so the diag leak and the oops
-are not reached.
-
-[Severity: Medium]
-This is a pre-existing issue, but the new comment assumes SCTP_ADDR_DEL
-means a delete is in flight. Is that always true? When the peer refuses a
-DEL_IP, sctp_process_asconf_ack() just breaks:
-
-    case SCTP_ERROR_REQ_REFUSED:
-    case SCTP_ERROR_DEL_LAST_IP:
-    case SCTP_ERROR_DEL_SRC_IP:
-    default:
-         break;
-
-laddr->state is written in only two places: the SCTP_ADDR_DEL marking in
-sctp_send_asconf_del_ip(), and the SCTP_ADDR_SRC promotion on ADD_IP
-success in sctp_asconf_param_success(). So an address whose delete was
-refused stays SCTP_ADDR_DEL for good. It also cannot be re-added, because
-sctp_assoc_lookup_laddr() still finds it.
-
-With this patch, that address is excluded from the survivor lookup. A
-later single-address delete of the last SRC address then takes the
-keep-last path: src_out_of_asoc_ok = 1, no ASCONF is sent, and DATA is
-held back until the next bindx add.
-
-Before the patch, the same delete went ahead and left only the DEL entry,
-so the association was stuck either way.
-
->  		addr_buf = (union sctp_addr *)addrs;
->  		for (i = 0; i < addrcnt; i++) {
->  			addr = addr_buf;
-> diff --git a/net/sctp/sm_make_chunk.c b/net/sctp/sm_make_chunk.c
-> index 22207ac4de145..1536e52ccecc6 100644
-> --- a/net/sctp/sm_make_chunk.c
-> +++ b/net/sctp/sm_make_chunk.c
-
-[ ... ]
-
-> @@ -3562,7 +3563,8 @@ int sctp_process_asconf_ack(struct sctp_association *asoc,
->  		asconf_len -= length;
->  	}
->  
-> -	if (no_err && asoc->src_out_of_asoc_ok) {
-> +	if (no_err && asoc->src_out_of_asoc_ok &&
-> +	    !asoc->asconf_addr_del_pending) {
-
-[Severity: Medium]
-Can this stall the association indefinitely? src_out_of_asoc_ok does more
-than widen source selection. While it is set, sctp_outq_flush_ctrl()
-holds back every non-ASCONF control chunk:
-
-    if (ctx->asoc->src_out_of_asoc_ok &&
-        chunk->chunk_hdr->type != SCTP_CID_ASCONF)
-        continue;
-
-and sctp_outq_flush() skips DATA:
-
-    if (q->asoc->src_out_of_asoc_ok)
-        goto sctp_flush_out;
-
-asconf_addr_del_pending is freed only when the piggybacked DEL_IP
-succeeds. sctp_make_asconf_update_ip() appends that DEL_IP only to ADD_IP
-ASCONFs:
-
-    if (flags == SCTP_PARAM_ADD_IP && asoc->asconf_addr_del_pending) {
-
-Suppose the peer accepts ADD X but refuses the piggybacked DEL P with
-REQ_REFUSED, DEL_SRC_IP, RSRC_LOW or any other error. X becomes
-SCTP_ADDR_SRC, so a usable source exists, but pending stays set.
-
-Before this patch, a later error-free ack cleared the flag, for example
-SET_PRIMARY or a DEL of another address that has a normal survivor. With
-the new condition, only a successful DEL P can clear it.
-
-Wouldn't the association then send no DATA, SACK or HEARTBEAT until a
-later bindx add carries a DEL P that the peer accepts? A peer that keeps
-refusing DEL P would stall it indefinitely. The commit message describes
-the flag only as permission to use a new address as the source.
-
->  		asoc->src_out_of_asoc_ok = 0;
->  		sctp_transport_immediate_rtx(asoc->peer.primary_path);
->  	}
-> diff --git a/net/sctp/socket.c b/net/sctp/socket.c
-> index e97eb78e202f0..64e65d6b1a2af 100644
-> --- a/net/sctp/socket.c
-> +++ b/net/sctp/socket.c
-> @@ -858,9 +858,9 @@ static int sctp_send_asconf_del_ip(struct sock		*sk,
->  			continue;
->  
->  		/* Find one address in the association's bind address list
-> -		 * that is not in the packed array of addresses. This is to
-> -		 * make sure that we do not delete all the addresses in the
-> -		 * association.
-> +		 * that is not in the packed array of addresses and is not
-> +		 * being deleted. This is to make sure that we do not delete
-> +		 * all the addresses in the association.
->  		 */
->  		bp = &asoc->base.bind_addr;
->  		laddr = sctp_find_unmatch_addr(bp, (union sctp_addr *)addrs,
-
-[Severity: Medium]
-Now that SCTP_ADDR_DEL entries are skipped, can the keep-last branch just
-below this be reached for an address other than the one already stored in
-asconf_addr_del_pending? If so, the delete is silently dropped:
-
-    if ((laddr == NULL) && (addrcnt == 1)) {
-        if (asoc->asconf_addr_del_pending)
-            continue;
-
-For example, with a compliant peer and ep/asoc {A,B}:
-
-  bindx rem A  -> DEL A sent, ack outstanding
-  bindx add A  -> A back in the ep only
-  bindx rem B  -> no survivor (A is DEL), so keep-last sets pending = B,
-                  src_out_of_asoc_ok = 1, and marks B DEL
-  bindx add X  -> ADD X + DEL B queued, X inserted as SCTP_ADDR_NEW
-  bindx rem X  -> X removed from the ep; sctp_find_unmatch_addr() skips
-                  A and B, X is in addrs, so it returns NULL and the
-                  code hits the continue above
-
-X is not marked DEL, no ASCONF is queued, and retval is 0. When the acks
-arrive, sctp_asconf_param_success() promotes X to SCTP_ADDR_SRC, deletes
-B and frees pending.
-
-The asoc ends up as {X(SRC)} and the ep as {A}, and the removal of X
-returned success. Through sctp_asconf_mgmt(), X may be an address that
-has already been removed from the host.
-
-Before this patch, B counted as a survivor, so this branch was reached
-only when deleting the pending address itself.
-
-[Severity: High]
-This is a pre-existing issue, but can the association address list still
-become empty through sctp_send_asconf_add_ip()? The ASCONF is built
-before the new address is inserted. When asconf_addr_del_pending is set,
-it already carries the DEL_IP for the held-back address.
-
-If the GFP_ATOMIC insertion then fails, the -ENOMEM is overwritten and
-the ASCONF is sent anyway:
-
-    retval = sctp_add_bind_addr(bp, &saveaddr,
-                                sizeof(saveaddr),
-                                SCTP_ADDR_NEW, GFP_ATOMIC);
-    ...
-    retval = sctp_send_asconf(asoc, chunk);
-
-A compliant peer adds X first, so DEL_LAST_IP does not fire, and it acks
-both parameters. Locally, the ADD_IP success finds no entry to promote,
-and the DEL_IP success calls sctp_del_bind_addr() on the last address.
-That leaves the list empty.
-
-After that, inet_diag_msg_sctpasoc_fill() reads the list head as an
-entry:
-
-    laddr = list_entry(asoc->base.bind_addr.address_list.next,
-                       struct sctp_sockaddr_entry, list)->a;
-
-The next ADD-IP, from bindx add or auto_asconf, then hits the same NULL
-af dereference in sctp_make_asconf().
-
-The keep-last state this depends on is reachable both before this patch
-(single-address asoc) and after it (the two-delete scenario). Since this
-fix relies on the list never becoming empty, should this error be
-returned and the ASCONF not sent?
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but the comment in
-sctp_send_asconf_add_ip() does not match the code:
-
-    /* Use the first valid address in bind addr list of
-     * association as Address Parameter of ASCONF CHUNK.
-     */
-    bp = &asoc->base.bind_addr;
-    p = bp->address_list.next;
-    laddr = list_entry(p, struct sctp_sockaddr_entry, list);
-
-There is no emptiness, laddr->valid or state check here, and this is the
-crash site in the commit message.
-
-After this patch the first entry can still be SCTP_ADDR_DEL, either the
-held-back keep-last address or one with a DEL_IP in flight. Should the
-comment or the code be updated to match?
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but two comments still refer
-to the removed use_as_src field. The commit named in Fixes: replaced that
-field with the state enum.
-
-In sctp_send_asconf_del_ip():
-
-    /* Reset use_as_src flag for the addresses in the bind address
-     * list that are to be deleted.
-     */
-
-and in sctp_send_asconf_add_ip():
-
-    /* Add the new addresses to the bind address list with
-     * use_as_src set to 0.
-     */
-
-Since this patch updates the nearby survivor-lookup comment, could these
-two be updated as well?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202101355.540636-1-bsdhenrymartin%40gmail.com
+Content-Transfer-Encoding: 8bit
+
+usbnet_deferred_kevent() tests EVENT_SET_RX_MODE, calls the
+minidriver's set_rx_mode() and only then clears the bit. set_rx_mode()
+may sleep in a control transfer. If the rx mode changes meanwhile,
+usbnet_set_rx_mode() sets the bit and requeues the kevent, but the
+trailing clear_bit() wipes that request, so the rerun finds the bit
+clear and the new filter is never sent.
+
+This was observed on a machine in real use: an OpenWrt router whose LAN
+port, an ASIX AX88179A (0b95:1790) on cdc_ncm, is bridged with a WiFi
+AP. After boot or a USB replug, WiFi clients could not reach hosts
+behind the USB port. The bridge enables allmulti and promisc while the
+first SET_ETHERNET_PACKET_FILTER is in flight, and usbmon shows that
+request as the only one, without promisc:
+
+  S Co:1:009:0 s 21 43 000e 0000 0000 0
+
+so the adapter keeps dropping unicast for other MACs. Setting promisc
+by hand afterwards (ip link set eth1 promisc on) sends 000f and fixes
+it. The cause was found by reading usbmon traces and the code, with
+the help of an AI coding assistant (Claude), which also helped write
+and test this patch.
+
+Reproducing it needs no kernel changes: add the cdc_ncm port to a
+bridge, replug the adapter (or reload the usbnet modules) and watch
+usbmon for "s 21 43" requests. The race does not hit every time.
+
+Clear the bit with test_and_clear_bit() before calling set_rx_mode(),
+so a request made while it runs is handled by the requeued kevent.
+No retry is lost: the bit was already cleared whether or not
+set_rx_mode() succeeded.
+
+test_and_clear_bit() is fully ordered, but the set_bit() in
+usbnet_defer_kevent() is not. On weakly ordered CPUs a kevent that is
+already running could see the bit before the rx mode change behind it,
+such as a new multicast address, clear the bit and send the old
+filter, and the requeued kevent would then skip the update. Add
+smp_mb__before_atomic() in usbnet_set_rx_mode() to pair with
+test_and_clear_bit(). It goes there rather than in
+usbnet_defer_kevent() so the other events are unchanged.
+usbnet_defer_kevent() starts with the set_bit(), so no access sits
+between the barrier and the atomic.
+
+Tested with that reproducer on the same hardware (Intel Atom x5-Z8350,
+AX88179A on cdc_ncm) running OpenWrt 25.12.5, kernel 6.12.94, with
+this change backported. In runs where the race hit, the unpatched
+kernel never sent promisc (4 of 4 module reloads) and bridged traffic
+failed. With the fix the requeued kevent sent it (3 of 3 reloads, 2 of
+2 replugs) and bridged traffic worked. Those runs were without the
+barrier, which compiles to nothing on x86. Not tested on a
+weakly ordered CPU, not run-tested on net and not tested with kernel
+selftests. On net, usbnet.o builds with W=1 for allmodconfig and
+allyesconfig without new warnings.
+
+Fixes: 1efed2d06c70 ("usbnet: add a callback for set_rx_mode")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mahdi Yari <m.yary16@gmail.com>
+---
+v2:
+- Add smp_mb__before_atomic() in usbnet_set_rx_mode() so the fix also
+  holds on weakly ordered CPUs (Sashiko review). herd7 with the LKMM
+  allows the lost update without the barrier and forbids it with it.
+- Dropped Oliver's Acked-by because of that code change.
+v1: https://lore.kernel.org/netdev/20261202060513.660741-1-m.yary16@gmail.com/
+
+Note: in net-next, commit 7d573278f9a5 ("ax88179_178a: Add HW support
+for AX179A-based chips") moves the AX88179A off cdc_ncm. The race
+still affects every usbnet minidriver using set_rx_mode: cdc_ether,
+cdc_ncm and int51x1.
+
+ drivers/net/usb/usbnet.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
+index 97a30dd22..5f39e54cc 100644
+--- a/drivers/net/usb/usbnet.c
++++ b/drivers/net/usb/usbnet.c
+@@ -1176,6 +1176,10 @@ void usbnet_set_rx_mode(struct net_device *net)
+ {
+ 	struct usbnet		*dev = netdev_priv(net);
+ 
++	/* order the rx mode change before the bit, pairs with
++	 * test_and_clear_bit() in usbnet_deferred_kevent()
++	 */
++	smp_mb__before_atomic();
+ 	usbnet_defer_kevent(dev, EVENT_SET_RX_MODE);
+ }
+ EXPORT_SYMBOL_GPL(usbnet_set_rx_mode);
+@@ -1184,8 +1188,6 @@ static void __handle_set_rx_mode(struct usbnet *dev)
+ {
+ 	if (dev->driver_info->set_rx_mode)
+ 		(dev->driver_info->set_rx_mode)(dev);
+-
+-	clear_bit(EVENT_SET_RX_MODE, &dev->flags);
+ }
+ 
+ /* work that cannot be done in interrupt context uses keventd.
+@@ -1295,7 +1297,7 @@ usbnet_deferred_kevent(struct work_struct *work)
+ 	if (test_bit(EVENT_LINK_CHANGE, &dev->flags))
+ 		__handle_link_change(dev);
+ 
+-	if (test_bit(EVENT_SET_RX_MODE, &dev->flags))
++	if (test_and_clear_bit(EVENT_SET_RX_MODE, &dev->flags))
+ 		__handle_set_rx_mode(dev);
+ 
+ 
