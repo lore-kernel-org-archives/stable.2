@@ -1,66 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796335285;
-	b=DCJlUOSILzg9zqyGJ9JeZK3TP25/YhpM6WRq3IJ6ZIrsDkQu2sY0VvOIjujyc69+mUNK
-	 EJpoYMI43cY1tZ1grYZzrQ/ZF0FG4CRKJLmsF6/bTXGXH8uo593Pfy5KBE+AxlSi6GwNQ
-	 0WrzPFtEmY2yDkqFHCPYrzui11qL9lSYxeV2QZLJDbhPLrEzq0zIj0IZRr7316RRi8QK/
-	 TqnTZz/06agRRt8iJuUC7jpqKk1S8TLoCK01enRmco9XE/wYledLrkxWIzIMHA9NIACs/
-	 8zjhx91LotE93z4y4doD9zhWAC9+N7CmJKDIDdcsT6PVrF2ngIuD9jOPcqRDcHY5xoQ==
+	t=1796335380;
+	b=xAcItfMttr72oTLkMSHg+xiQaqZwVgD8mdqpgzcCW5lbJ0kh1J4dQz4kBWPHZBJ5koUy
+	 jrVapst0hxGiYlxl16a6l2S4fHU5wSJfm8+MvK8U9qk9zbJOf3uAEDJi0KcQXc7gyB67V
+	 RlIs2E0Bv1Kroa2wN0KBoTN3OuZB+Z7uGyg3YXoZpHomMgPawnQwhbslpcNnkJk7CQONh
+	 popcLjcURpxU7uVZXMLC0VkHBFLLB1lfY9nBDYWpwQr1JAVDeE/pVICEeFMFWDv+6tl5B
+	 gJNgGJvRg7AkGqc15VIxsXJ/W5rLsyPtYNCu81ywqNv7vcpRNCPkRQASBpI455uHDyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796335285;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=asOZ3Sv2a2uYMl1tBt1Rqz4bC/5gWiPoEzxCSgWIBgE=;
-	b=mgAWJQWdFFAW63ZWvP3t6Zm6rWoUgP+cwbbNKeKhsSkpvKC7+JY7Vy3fFbRRMvOL2x8y
-	 lMRDXV9x1G/p5HK1ze4o7kH/iKVQ8G7W1h5vSGxcFPUS/6HhzpCLqggnobr5sIq6Qd0n7
-	 ugrdmCqt3V1wGRsnOoceBOnCCrocikACQWL1vNgF8BUVVK/ZdBzbt20v7r8CO/PY4l49X
-	 zBHkzaeq4LTPkUAxBCxKa1AXOdvOuVgWofE5Ku6zXvkMky50aaZ7HuXlVu+gipsWsZXe+
-	 DJHYUs4iyvTy6+ehCdTHMfz8djrMXS70F75My1qpRJVDaInGs1H+HQWEHFltIdseOTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335380;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=o/+DnuITeVvTwgRYZ+a9BkLPfFJcUHeNB1xn5PiNG9w=;
+	b=duJH+dxwp+WT7jdI3AOE7LpI1OG3QVN0mqSVMhRLwwAEPFwGpiGow/XQTMa66RedQXl3
+	 UWqirLT0+GVHY0ShzoP1IsoEX9kuqxPrW2kgc1V6y/eCLFd6a+6FQmD6EnlI4rWRVn/ot
+	 U/vVs/Dzdr9trR/93s0OdIw9IlDiWTEgNKA6m6GhP114Or3qU8eZsYuLAo/T6hwBSYQQH
+	 MY7wMxjetFk5q20z+KdF9sFeoRhiMrWsPPOsgtskCoFF9nOocFY5yyrwDTXFTy3aT/W46
+	 8/45p/hhTj8piKjvS9zuufB/D/MDfBAnS8hLML2vg2DOAXBoClb06lESgo471LKpzRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ZlzDOtQo;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS0IF4sD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 190D6606A33A;
-	Thu,  3 Dec 2026 22:01:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 190D6606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F93606A32F
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 22:02:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ZlzDOtQo
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=asOZ3Sv2a2uYMl1tBt1Rqz4bC/5gWiPoEzxCSgWIBgE=; t=1796335284; x=1797544884; 
-	b=ZlzDOtQojEb4vXMoWEhZipfkS+OQ0hKLFQ3BAkWkPBeyG/AE4/44+7khpNOa5Q7wk/vPG+CeruH
-	ZoBk9d/HJlFLqd8QyG3EhriWJnVhiBSHtocQGxLEIB/WWW6JwsCYXI2J3/vKzwYVQRcSUE//ErI0Q
-	LnN9BQeta6m6Qahb3CjgZKGrrZjKKps/l19pHzaRJk4bw5avE2lqPhLgFF9vvNpR0PEs6WG9nFxnl
-	8qzP0L3KcRBu/2o7kHxcUQrz340bzuSyvZeSQ+iwrHreM8rmu7poVWzjGgMaGRcI71bxQmuB/dnLx
-	dTOJY0O+RTvRxKLPcb8EtYUqNhmnhTvC4kSg==;
-Date: Thu, 3 Dec 2026 23:00:21 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Lee Jones <lee@kernel.org>
-Cc: Vignesh R <vigneshr@ti.com>, Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin
- Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Tony
- Lindgren <tony@atomide.com>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, Andi
- Shyti <andi.shyti@kernel.org>, Imre Deak <imre.deak@nokia.com>, Juha Yrjola
- <juha.yrjola@solidboot.com>, Syed Khasim <x0khasim@ti.com>, Nishant Menon
- <nm@ti.com>, Wolfram Sang <wsa+renesas@sang-engineering.com>, Shubhrajyoti
- D <shubhrajyoti@ti.com>, Felipe Balbi <balbi@ti.com>,
- linux-omap@vger.kernel.org, linux-i2c@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 04/10] i2c: omap: Check buf_len before buffer accesses
- in data transfer helpers
-Message-ID: <20261203230021.17cbf5a7@kemnade.info>
-In-Reply-To: <20261203183214.1939736-5-lee@kernel.org>
-References: <20261203183214.1939736-1-lee@kernel.org>
-	<20261203183214.1939736-5-lee@kernel.org>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS0IF4sD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED21E1F000C2;
+	Thu,  3 Dec 2026 22:02:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796335379;
+	bh=o/+DnuITeVvTwgRYZ+a9BkLPfFJcUHeNB1xn5PiNG9w=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=CS0IF4sDDDavVIDgkiuAemodcV4wAXmIbmRUibxSM4B0nCGPYtY8ndWB/hHEeg34j
+	 /85zOYFkw6wg/3JG94kNlQDtdovgWPQoO0Mdo7r8oKoG/T9BtOCCClK13vMd3TEMHU
+	 U4yBK+dLQupiP/vyDwNuDRzf5g4KL/PayYz1Aqrn4oxTlt9NYu6a33Xx/EFFklJ87a
+	 Tf+jEaDt5j3QHzy9sM7K8YdTJN4XInLTZp7bWUvKUlhzDJE56ELp4SsUhkYxRvBdB+
+	 YMaZgMuiO/hnd0jWcTVFU1I5OUkhRLst+KMfwd+FiwhqlN1LQYHSnW2LXU/gTvjLbX
+	 nZXuh7o6n3C9Q==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Breno Leitao <leitao@debian.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y 2/2] fgraph: Do not mark index 0 in every shadow stack frame
+Date: Thu,  3 Dec 2026 17:02:54 -0500
+Message-ID: <20261203220245.782035-2-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261203220245.782035-1-sashal@kernel.org>
+References: <2026120236-tripping-outlast-4f1d@gregkh>
+ <20261203220245.782035-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,93 +60,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu,  3 Dec 2026 18:31:08 +0000
-Lee Jones <lee@kernel.org> wrote:
+From: Breno Leitao <leitao@debian.org>
 
-> omap_i2c_receive_data() and omap_i2c_transmit_data() dereference
-> omap->buf without checking omap->buf_len.  On controllers with
-> OMAP_I2C_FLAG_16BIT_DATA_REG, any odd-length message reads or writes
-> one byte past msg->buf and underflows omap->buf_len; FIFO counts
-> exceeding omap->buf_len also overflow the message buffer.
-> 
-The 16bit argument seems valid. But I do not get why
-FIFO count could exceed buf_len. 
+[ Upstream commit 65f42f1fa03829e0ab1473369461a7aabf525cb2 ]
 
-I would expect the line 
-omap->threshold = clamp(size, (u8) 1, omap->fifo_size);
+We are seeing this warning on an arm64 host:
 
-to guard against that. At least that seems to be the idea behind
-the offending patch, which removes the checks.
+  WARNING: kernel/trace/fprobe.c:676 at fprobe_return+0x260/0x2c8, CPU#16: FuncSched/3281330
+  Call trace:
+   fprobe_return+0x260/0x2c8 (P)
+   ftrace_return_to_handler+0x2bc/0x5a8
+   return_to_handler+0x20/0x48
+   futex_wait+0xa4/0x218
+   do_futex+0xb4/0x1d0
+   __arm64_sys_futex+0x15c/0x278
 
-If you can easily find any clear reasoning, it might
-be nice to have that in the commit message. 
+The theory is that function_graph_enter_regs() sets BIT(0) in the bitmap
+of every frame, a leftover of an old tail-call check, while the return
+path calls the retfunc of every set bit.
 
-But besides of that:
-Reviewed-by: Andreas Kemnade <andreas@kemnade.info>
+A reproducer on linux-next supports the theory. On a fresh boot, with no
+other fgraph user yet:
 
-> Guard all omap->buf accesses and omap->buf_len decrements against a
-> zero remaining length, matching omap_i2c_omap1_isr().
-> 
-Yes, better err on the side of caution here. At least it is not totally obvious
-that these checks are not needed.
+  cd /sys/kernel/tracing
+  echo 'f:fpexit vfs_read%return' >> dynamic_events
+  echo 1 > events/fprobes/fpexit/enable	# fprobe_graph_ops: index 0
+  echo vfs_write > set_ftrace_filter
+  echo function_graph > current_tracer	# function_graph: index 1
+  echo x > /dev/null			# WARN on vfs_write return
 
-> Fixes: dd74548ddece ("i2c: omap: resize fifos before each message")
-> Closes: https://sashiko.dev/#/bug/linux-288ca65a-55c7-4651-8d27-2629e158106e
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/i2c/busses/i2c-omap.c | 14 ++++++++++----
->  1 file changed, 10 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
-> index 6a577db3cb64..4684e0d64cff 100644
-> --- a/drivers/i2c/busses/i2c-omap.c
-> +++ b/drivers/i2c/busses/i2c-omap.c
-> @@ -1003,14 +1003,17 @@ static void omap_i2c_receive_data(struct omap_i2c_dev *omap, u8 num_bytes,
->  
->  	while (num_bytes--) {
->  		w = omap_i2c_read_reg(omap, OMAP_I2C_DATA_REG);
-> -		*omap->buf++ = w;
-> -		omap->buf_len--;
-> +		if (omap->buf_len) {
-> +			*omap->buf++ = w;
-> +			omap->buf_len--;
-> +		}
->  
->  		/*
->  		 * Data reg in 2430, omap3 and
->  		 * omap4 is 8 bit wide
->  		 */
-> -		if (omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) {
-> +		if ((omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) &&
-> +		    omap->buf_len) {
-BTW: Dead code in next, but not in stable, so your fix is of
-course needed. (of course taking the brush now is not needed)
+Removing the bit was agreed in the review of the series that added it
+[0], but the line stayed. Drop it now.
 
->  			*omap->buf++ = w >> 8;
->  			omap->buf_len--;
->  		}
-> @@ -1023,6 +1026,8 @@ static int omap_i2c_transmit_data(struct omap_i2c_dev *omap, u8 num_bytes,
->  	u16		w;
->  
->  	while (num_bytes--) {
-> +		if (!omap->buf_len)
-> +			break;
->  		w = *omap->buf++;
->  		omap->buf_len--;
->  
-> @@ -1030,7 +1035,8 @@ static int omap_i2c_transmit_data(struct omap_i2c_dev *omap, u8 num_bytes,
->  		 * Data reg in 2430, omap3 and
->  		 * omap4 is 8 bit wide
->  		 */
-> -		if (omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) {
-> +		if ((omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) &&
-> +		    omap->buf_len) {
-Same here.
->  			w |= *omap->buf++ << 8;
->  			omap->buf_len--;
->  		}
+[0] https://lore.kernel.org/all/20240527093436.7060d358a64cc2ea3213b07b@kernel.org/
+
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261112-fgraph-bit0-v1-1-695ad14f4b1e@debian.org
+Fixes: 7aa1eaef9f42 ("function_graph: Allow multiple users to attach to function graph")
+Signed-off-by: Breno Leitao <leitao@debian.org>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ kernel/trace/fgraph.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/kernel/trace/fgraph.c b/kernel/trace/fgraph.c
+index a58ec55a47f9b..b69a0248da3cb 100644
+--- a/kernel/trace/fgraph.c
++++ b/kernel/trace/fgraph.c
+@@ -669,11 +669,7 @@ int function_graph_enter(unsigned long ret, unsigned long func,
+ 	if (!bitmap)
+ 		goto out_ret;
+ 
+-	/*
+-	 * Since this function uses fgraph_idx = 0 as a tail-call checking
+-	 * flag, set that bit always.
+-	 */
+-	set_bitmap(current, offset, bitmap | BIT(0));
++	set_bitmap(current, offset, bitmap);
+ 	ftrace_test_recursion_unlock(bit);
+ 	return 0;
+  out_ret:
+-- 
+2.53.0
 
