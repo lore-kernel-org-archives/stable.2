@@ -1,63 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290370;
-	b=IopLRE+M5wp7fd2sztYH91hLXyM4QyN4fxhJuYE4DEaT0BjnzSMcc9pwRoeK9S4oMhzz
-	 RYbhibhsBha33Es6c04NcSee1Gl/w9eY/Gf6vB0SYUUABqCA39Kb+3w0BXYyhd4DNLYHo
-	 88TJZZMRmFxn7mRzo+QCBlBOqd9irI1nGwCmq65xRBaYZVBbkgoehzEyfaa5j1Vo2Y44T
-	 BZ11+DE+hoRBJhEZ+CVppX6D74UYU2LwvN5CPIm6WGXBrQP9gOEeolaJSyFD3noPZQEgC
-	 ChWBaErjRUqqk+8kpcA4RfrZvyDqSU3fwAEX3bkMfXL1PGO45rr4lWs7Sy0/6g89jcg==
+	t=1796290407;
+	b=OXGq9U6OKECfO3Bah+vzBr38eJT2zi4cFwM9UGjP6gO3vaIUhDdBtPgrh43TY5K+IJpn
+	 S7V+rSImgbY90c78Xq7UdE1W15+H8iIKw/d1vZMI78VgiZpSmJO/NoMEKIlgWgE/EsxWK
+	 lxQG4CtF25DwnPFg5vpJ1WkEpWJKyoXOwehAolm7jGPVgyBI9SkQKFTnp7JQaAUvx8Lav
+	 Nb62Px4pOStEFAqJbFHTE9PsTiiZDzp47tNPWnGkA/Elepu6vNhfEuSs8YLZ5Oqy+P6rG
+	 LfG2MkslMMyVODYx3UVUudQIz/f6K7hwI9o0M2XkEmRWEMPVIRM15EVtKcA8uqElLEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290370;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6i1nXkfj6QgaeDKI/dDuojpg1ebs2GlM98h6qMTW7hM=;
-	b=pJIPYUxV2uDpgfZt8tCikAshEkCnogHti9lqYGd7jUfZhDUimSXm90bZ731E4xgS3gRG
-	 ApBeQcwKPDHOSTL7oItO0gFx2rkeTfWTEnRFVvKmtqhD/I+GdeSWoDd7ostSs4XdPIld9
-	 NSmPms7J9M/DcKJIv6qm3jv69L8lpcAMopMgKCNPd6uB1AVeCMBlO36BJLURDvO/Vdq8+
-	 XlmpiZWmC7wTKzAFwxFILgt+9lFX6yHFIszF6Jyhila3VEb713SyyupMNoqVvJCeRD2kK
-	 RB/ZYgE8YrvYgP7NZWCRxcgLhoJPl3IWVb9A01UBYX/HcsL6FsiUkIv+qFJZouKeZPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290407;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=+KmuUFO9IJ2V/OjEVLFf9Bl+i7d8UaIW/3qKUX2YN1w=;
+	b=BIWhtjfLv9T6Ev3bO0aT3KULiwEVhBCPs3CQE0wAw2rMKdrZhs6I+E6zqBsiGIN1/REz
+	 9/qClQABTp7F8EeWriNeKMW+QqymYQERcfPBCVBf5CT7lczSSntt5d2hQf6Ip+Kv3Rh52
+	 Ncifbdla8qBhUqskIwQGt6IsDXJHEFE4zoLD3OBP2R4gy48CJBs1hS3n0lkVPqPaGllAv
+	 Yi69SsMG7wtUZEVkITB/2ElfLdrFMC8vxlpTPjg8l/wM2E9iuqc+lPlsBUicgf4ZHmzil
+	 jJlZGgEFLg4K+vHtNlkT/Y42gVluEqEVCOD4vt2YBeJHAeR+hItfpoZRLn8bcrdxaZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lrwsYOQ2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JVXVoTLl;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E72606A322;
-	Thu,  3 Dec 2026 09:32:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17D21606A32C
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 09:33:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17D21606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lrwsYOQ2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92BAF1F000C1;
-	Thu,  3 Dec 2026 09:32:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796290370;
-	bh=6i1nXkfj6QgaeDKI/dDuojpg1ebs2GlM98h6qMTW7hM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lrwsYOQ2QVAexx3w4TrE2tw0WBG7wxhaUDXyjjVbIOGebJSJXjqH8X2JG07Vy6MiR
-	 u/OmgIRVuYa/PEvqsunaKocus4Ah41Savj2e4B7JQ5JZd2STJqssCYbnLc6kZOOjUY
-	 qUrLaYWnQSkkaq2/2srHuxmygjrQLwzpI7lX3MaBLoRyVmYyOWTNiCIPhhSFNi8qtm
-	 H2dw9l9EGGO0+QTQ3QVsfFxpHb9wX1EweL9wqQTLC8fwD6nznSfx4h9w2YXwV1CDjy
-	 qUIa972Y/b6w4xBVfbQl/6cPDU9w3KKa2aw2j8t/VPcn7uB9KNI01yEc74A9kf7rg6
-	 m84t8H2GQGTHg==
-From: Claudiu Beznea <claudiu.beznea@kernel.org>
-To: lpieralisi@kernel.org,
-	kwilczynski@kernel.org,
-	mani@kernel.org,
-	robh@kernel.org,
-	bhelgaas@google.com,
-	p.zabel@pengutronix.de
-Cc: claudiu.beznea@tuxon.dev,
-	linux-pci@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
-	stable@vger.kernel.org,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>
-Subject: [PATCH 5/6] PCI: rzg3s-host: Drop read-modify-write approach for the R/W1C registers
-Date: Thu,  3 Dec 2026 11:32:23 +0200
-Message-ID: <20261203093224.247349-6-claudiu.beznea@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203093224.247349-1-claudiu.beznea@kernel.org>
-References: <20261203093224.247349-1-claudiu.beznea@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JVXVoTLl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796290406;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=+KmuUFO9IJ2V/OjEVLFf9Bl+i7d8UaIW/3qKUX2YN1w=;
+	b=JVXVoTLl3VopW+mxwPmkc2w1p6gpvj7RRDZzkkdwpHglXlgunlsNyuC0ZBZUgoMhTCiTZ7
+	i2td11xevhcjoYfvU6paV46nLvB67uAHxwGEh1GC24poTg4zpjk5iep2NBynXz/dpka7Y3
+	+gmO2oAiOrXxdMrhTjNVpS0TYzIDbbg=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-586-Z4fnGtQeOjK16j146mIo8g-1; Thu,
+ 3 Dec 2026 09:33:21 +0000
+X-MC-Unique: Z4fnGtQeOjK16j146mIo8g-1
+X-Mimecast-MFC-AGG-ID: Z4fnGtQeOjK16j146mIo8g_1796290400
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id F27C519056AB;
+	Thu,  3 Dec 2026 09:33:19 +0000 (UTC)
+Received: from thuth-p1g4.redhat.corp (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 92D88B8A;
+	Thu,  3 Dec 2026 09:33:17 +0000 (UTC)
+From: Thomas Huth <thuth@redhat.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-crypto@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Biggers <ebiggers@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 0/4] crypto: fips - Add back the lost key length checks to the hmac(sha*) algorithms
+Date: Thu,  3 Dec 2026 10:33:12 +0100
+Message-ID: <20261203093316.97847-1-thuth@redhat.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,70 +78,45 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+The generic code in hmac_setkey() in crypto/hmac.c correctly rejects
+keys with less than 112 bits in FIPS-compliance mode. However, this
+check got lost when the hmac(sha*) algorithms were implemented via
+the crypto library.
 
-The AXI registers PCI_PINTRCVIS and PCI_PINTRCVIS_MSI are R/W1C. According
-to the RZ/G3S HW manual, Rev. 1.30, R/W1C means "it can be cleared to 0b by
-writing 1b. Writing 0b does not change anything."
+We noticed this behavioral change after backporting the corresponding
+commits to an older kernel branch: One of our downstream tests checks
+whether setting key length with less than 112 bits works in fips_enabled
+mode, and this test started failing. Thus let's restore the same behavior
+from kernel v6.16 and earlier by adding the key length check to the
+crypto/sha*.c files, too.
 
-Drop the read-modify-write approach and make use of this hardware
-capability. This avoids clearing unwanted interrupts.
+Note: Please don't backport these patches to any kernel before 6.19, see:
+https://lore.kernel.org/linux-crypto/20261201202148.GA501764@google.com/
 
-Fixes: 7ef502fb35b2 ("PCI: Add Renesas RZ/G3S host controller driver")
-Cc: stable@vger.kernel.org
-Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
----
+v2:
+- Moved the helper in the first patch out of the #ifdef and removed
+  superfluous macro
+- Reworked patch descriptions and added notes to not backport this
+  to the 6.18 stable trees
 
-Changes since [1]:
-- collected tags
+Thomas Huth (4):
+  crypto: fips - Add a wrapper function for checking the HMAC key length
+  crypto: fips - Add back the lost key length check to the hmac(sha1)
+    algorithm
+  crypto: fips - Add back the lost key length check to the hmac(sha256)
+    algorithm
+  crypto: fips - Add back the lost key length check to the hmac(sha512)
+    algorithm
 
-[1] https://lore.kernel.org/all/20261019065025.2146539-1-claudiu.beznea@kernel.org
+ crypto/hmac.c        | 4 ++--
+ crypto/sha1.c        | 4 ++++
+ crypto/sha256.c      | 7 +++++++
+ crypto/sha512.c      | 7 +++++++
+ include/linux/fips.h | 7 +++++++
+ 5 files changed, 27 insertions(+), 2 deletions(-)
 
- drivers/pci/controller/pcie-rzg3s-host.c | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/pci/controller/pcie-rzg3s-host.c b/drivers/pci/controller/pcie-rzg3s-host.c
-index cbe25615eb96..ad75e6895259 100644
---- a/drivers/pci/controller/pcie-rzg3s-host.c
-+++ b/drivers/pci/controller/pcie-rzg3s-host.c
-@@ -82,6 +82,7 @@
- #define RZG3S_PCI_MSGRCVIE			0x120
- #define RZG3S_PCI_MSGRCVIE_MSG_RCV		BIT(24)
- 
-+/* Register is R/W1C, it doesn't require locking. */
- #define RZG3S_PCI_MSGRCVIS			0x124
- #define RZG3S_PCI_MSGRCVIS_MRI			BIT(24)
- 
-@@ -591,11 +592,10 @@ static irqreturn_t rzg3s_pcie_msi_irq(int irq, void *data)
- 		return IRQ_NONE;
- 
- 	/* Clear the MSI */
--	rzg3s_pcie_update_bits(host->axi, RZG3S_PCI_PINTRCVIS,
--			       RZG3S_PCI_PINTRCVIS_MSI,
--			       RZG3S_PCI_PINTRCVIS_MSI);
--	rzg3s_pcie_update_bits(host->axi, RZG3S_PCI_MSGRCVIS,
--			       RZG3S_PCI_MSGRCVIS_MRI, RZG3S_PCI_MSGRCVIS_MRI);
-+	writel_relaxed(RZG3S_PCI_PINTRCVIS_MSI,
-+		       host->axi + RZG3S_PCI_PINTRCVIS);
-+	writel_relaxed(RZG3S_PCI_MSGRCVIS_MRI,
-+		       host->axi + RZG3S_PCI_MSGRCVIS);
- 
- 	for (u8 reg_id = 0; reg_id < regs; reg_id++) {
- 		status = readl_relaxed(host->axi + RZG3S_PCI_MSIRS(reg_id));
-@@ -958,9 +958,8 @@ static void rzg3s_pcie_intx_irq_ack(struct irq_data *d)
- {
- 	struct rzg3s_pcie_host *host = irq_data_get_irq_chip_data(d);
- 
--	rzg3s_pcie_update_bits(host->axi, RZG3S_PCI_PINTRCVIS,
--			       RZG3S_PCI_PINTRCVIS_INTX(d->hwirq),
--			       RZG3S_PCI_PINTRCVIS_INTX(d->hwirq));
-+	writel_relaxed(RZG3S_PCI_PINTRCVIS_INTX(d->hwirq),
-+		       host->axi + RZG3S_PCI_PINTRCVIS);
- }
- 
- static void rzg3s_pcie_intx_irq_mask(struct irq_data *d)
 -- 
-2.43.0
+2.56.1
 
