@@ -1,92 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796279722;
-	b=ZgTl6XqQcYzLYMxhNJvIzqeII3SiPT8u6Vx3FBLhbbE3iwmmebsRB3/R7EcevBnH0qE+
-	 RWB0PxY7NZkSZ+wljkFQhGJ1SMB4W267O4t9lsljz6EYa2Afu08+pf9Gjfw4Z+uqbfhqm
-	 BI9SV8CUHuPoxKCBbYJG1exDleTnjOgNCh4A48VZBwmZdwZy74lZkYqz2FJ6Xd1dIrSnZ
-	 JafmLozNsAcVZjcwQW3Zv5b6bmuqC19dF0+iWs7Bk1ySL0MJvpV/bvMBAuuymxP6iPXAQ
-	 Z1SWbeLklYOHIqvXdS0Lo0nz+p8OJKd17D13QsVfzKP/IHIzMJ4LJV1qM01+HjxVQFA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796279722;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.196
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796279875;
+	b=lXUH/R0KVu9rNaQ+lQsmKDgEhQSzCPiRrk7c4uojD3jmVcY4S3Kd8q9DZ4CZvVuX/WYN
+	 68s9NFXAnMNWNNRMSntSi7hLBH5kTMgMB2J8BrygmoPsYLTro2QfiuwZr5GtLDOZe72/D
+	 YItqAUolArDXICVBzjpwt8T2oBTVwZF91sAGsMvlD8fY6iVzCTeyDr1gzb1rhdc26aBR3
+	 b1FCklYYqXowklX8B5K/1vjNvhBTNp6wiZgydKFv3dFNvi8I9q42qX30CAt1mspqGe1Nf
+	 TtVVgItmzgHr8XylN/7dqEp7iJn4oOCHNxkUvxdJPWwyledQciS5rOWmIbMJXHwFwCw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796279875;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=FXgv6wXFrX6QG8J0R2F/6lnPojYQGMg7utnrOHqLa1c=;
-	b=XJXApQm65beA3tBY7gAVFSNrEHQX8Z2KO2pPEdDFfGWYE676WjxE6zlLkNGRX+TxbSic
-	 S1Pn7glrgRe+xWRGTSWlYI/qc4uzF9ZI2/NMPYiMZTPUpLMiHd1NwlMqwppwAeDc5hGAw
-	 02MPKjhW0DtrcGYfX69MEsJKFCx1tZf11IvSjN52GCNokmKwsbahWBGUp8TcX8kJhgiFF
-	 rZKFE2lRkUunqWS9AUFbhdld3IqbV4g2qTEWzYKDWYp0rCvvDB4xAHX9AWOjPKUY7MRKz
-	 uupj0Igon19+CiR7J+xItEwhPBlOUZZ1X1fKcLyQ1koCQCLqPaIfZg8NzVFMgReGSSg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=LDl/kVBk1CEIgXdt1ZErYPpBDD/P6dpXhgc462v+Ll0=;
+	b=GupoiLJdsRIZgWU+hKc4hn597c1PWxCdLM6mXGB6inQKDz3dhG3g56yzifmL0mjak8Sb
+	 JNZT+R3UO4gJ8x5vuEs5arvmTDWv4L6E3YriYrtctx0/Q5XPiNF7rLu8UFV9ZefrwpgXv
+	 VuEA99hu2b5CByoC/Ri4J3NIcm/LvllwqPrThKqUlfH24J2W+OhtVvBw1LLjtJ3UZUZCR
+	 AtcOQ9kRS/Ew8sMvZ9cfkdfuDmYmQzGUKiZJQ+TDTa6E4yGaPB1l60d5lsC5OcI3PBoms
+	 lcc5Ps/COTMCW7iTGYPxrETJYn1YGxMHGuEblQZJi2iv0M3+PpMHzgMetGZNmLpx4bA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t3MurfwF;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nCfIBQD4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.196
+Received: from mail-lj1-f196.google.com (mail-lj1-f196.google.com [209.85.208.196])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B133606A32C
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 06:35:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B133606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC0A8606A337
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 06:37:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC0A8606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t3MurfwF
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2efe591a1f6so45820525ad.2
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 22:35:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nCfIBQD4
+Received: by mail-lj1-f196.google.com with SMTP id 38308e7fff4ca-3adf9b1f5aeso5811241fa.0
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 22:37:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796279873; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G73ErqBv+6HBljdNQDUBjVBfknOiYLI9ASAIFTtRZBSVbbehHfDZDGJxekXmqjv4um
+         heBFm0Ah/JNiFgueXxomahGwtSfZAaPROydh/9LfBf2E7GLadUazLB9BN6tKxm/mBSok
+         exXrmknFxfd+8gtmE4TofWrwClBDIzUPOjxQOZdTzp2iJTOwe4hhc39spOr34ykzALnR
+         LdoF8rFAPR6BBruVJ8oxTkaWrIQ3FjSO2EQlF8d6hRxI4w3YaKKfLptPIPGaE6RtGhxh
+         HTT/qHQYmgmqY7ZNL9j5LMv2u7tL0DDtp51k89QYg9j/wmg36rTRyZemFKWgnrTLcq8b
+         0jRA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=LDl/kVBk1CEIgXdt1ZErYPpBDD/P6dpXhgc462v+Ll0=;
+        fh=VYE4uLS2PrujicXFmTbvvF1LTsueCMiRRXvi2ISQW6Q=;
+        b=mLIzOqIVy1VDZOnqJrfnIZGdQkhswIMpxOaOBqJh2qc56N6+69aVRDfcWmdf7QQnWZ
+         nK5ChbHcyOa9KiJ9llx4osUb9oeYsE7qBp5e5Vmg3vSirCmfS5B4C2sRGsuGWG8ia6/h
+         85PaV7eJtt3qL3lPf51uY3+GdUqRFkLPh/6HWPoXzLV7jKjE/WBaP/UJIEM+A0CtCpK4
+         35FlFt8WwTmXA7zzARAh+DzMe/HSM70f1zGF+8iM7swdRC/xSpcFZZOZmMqoffwus96d
+         mQj4jERSBB0GwBfYtiVzjhyGwlyXn/xJqR2oZJcS9hLXNrVuFx3zG4Oovr2Ca+QeicYb
+         Kbnw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796279721; x=1796884521; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FXgv6wXFrX6QG8J0R2F/6lnPojYQGMg7utnrOHqLa1c=;
-        b=t3MurfwFrn0z/VJtd+T+JgcWRhhGscNcZSdggCOifZoMrXcDOylNU/KnxmO+6i+U2O
-         2/R5lAkQuiV1+6JuwqwkCvtV/XD7j0xfXBOUuXeLKtP6ZVYF4nVmSzeZuwDEMU5BEi/b
-         CkPt+Cv7ALbftaqfF4O+kBwQCRl8gsOB324wjhklfIeMTrX3xgXENRAuBRuTUMOYI2jo
-         rtVkiugoxzgs3B/eYlfujhMO5dxS2f7s6/KBOdW7aClzhI4dwlPqOWsRnLW3Tv8Yey9g
-         4gJaPKpgGjy1a8KvGs0UjU6uAhUZI1/T5rrU5IKDOX92Ub2x+wZ2INqAlMt1MKFzCBng
-         djew==
+        d=gmail.com; s=20260707; t=1796279873; x=1796884673; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LDl/kVBk1CEIgXdt1ZErYPpBDD/P6dpXhgc462v+Ll0=;
+        b=nCfIBQD4Ab7F0WbYchhqwt66TiURC8MELBpMm8e921naPqdMSRGP+7OM+pFsVsYAxf
+         2i6R+l1jcug8PHkRxkoYfpKJMWUp1kpaKWfqBOvVmFzoeG8FfqbG/J3u3Vx4mOoeAyGv
+         V35Jb725DrciFzGnYCeWnG7sdGLdkeE8uJDGcap27sw/iGh1zDvfXcpiducbe0cgmZc6
+         c+wS4h9qSNTqWJ8b48+YaZJ5HgkW7vhOC2mMewm9SuE+VfWSiIKs5cbwCAFGHLy4QRpq
+         ZO0zOB7aTyJHLId/2f6E5XpXB9gpro8Px/3xycdHg4nbYaaspyaSM41Vy8Q9artehjhi
+         tjaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796279721; x=1796884521;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FXgv6wXFrX6QG8J0R2F/6lnPojYQGMg7utnrOHqLa1c=;
-        b=C5MslYtx3/V5V5VZPL8i16Qc2vT64BQjoOoXrMpc3gXYqvH3oI2gN+GSJS+9hDmOES
-         qqowkxBi8JGvBrZXycIBPa8rqtOaCoPFB/vtLfJrrKw5BbdJr0YemLK1Mug6Z1KKA9i5
-         BJ+1RrFYKiPI/XFI0lxnLho9NBoFhtzC7A3vBYaL03ThnksOAHq+K8yikyB3cI5zosbF
-         uSW0gE6ltNvpHRTcKTr6C9BrpVPiGdt/TRhEUhw3s8eZBVDU2TAcm85w9nexsc8fgCLD
-         zQEQaSYYh3C5oJcafKUKg1KcAVWuHuS+GpPVzGURMXaJEr04YsUxGTlF2leK9uXFvBL0
-         iiXA==
-X-Forwarded-Encrypted: i=1; AL+hErHCHHZIFXvRIljO2aLo93JnSa2Gx2TTPAfy07nIjr6Kkny+lZ/Rnj9CwR80OnICcF8btfJjILo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8U6TFG4cEN61NuB+Za93vmGTb1xfJy5MinWdDbQZbuShrZ113O
-	jGNRxnYl+NhrIiG5yMZ/IMzTcJ5T77KSxqKoEhBXQmJBEB9H55f/36fN
-X-Gm-Gg: AZFdTZeMRNq320lEDWvs6Jj3mTVrrle+RPtBKupGc3Ly42e+bvfvUtafm7cFalB3Sam
-	8BxQ+nRxN+04nYTzqrBhkD3JwlFbUEGJrRYh7H5qAGITtBx90dmFHL7B79wm8GCtX8WtVd1elXu
-	UEAQcXf3yQFFQftSaIIRsy6JJtgJeyr5NZRaAh9vxdoK4NVaoJ1iwUxAZBv3cRhVzfw861mqVxl
-	DI/Sv5Zpsd+qHGhUfJdpkvtprgpoph7ObC4rS6j9ARDc0wkJ9fENeRwTcKKcF+MvZl5ePi3g+ZS
-	woAG6ZVxRKf3AIZa74QGxYtZ0InZwp6T2Dvquht98YV9B2Up4/KjlLVGI/i8dLo6bNGXn67pk37
-	Xa/s+VorXo4nA6SlOz8GtFXYk5kHVcS8hdmcwbR2AzaV4XnidDaKBsbAzJh5xybcO8lWBxuoSlM
-	ByyLQ6X8eSXBV8bs2CJBeTPmZXxX4X3JKrxYkqPkYFyUU+eKWWvH5OY5sn/xhuAdVimtIgRt/BX
-	ERE80MFHV18jWhCxHFXJNS7uDLJ3RuIxaNCvvEYsggFV887f2zjdi4doNkApqIj0fnN2e6qjmlR
-	U2Ddu26LjuHsg5ZeOoQ7x1yUYwUqkiz/n9nlzCny8WRi4Nl6ckSkFBbbP9U3ljx3GaOi4g==
-X-Received: by 2002:a17:903:19cb:b0:2ed:2afa:9221 with SMTP id d9443c01a7336-2f03f1707f5mr452558555ad.27.1796279720717;
-        Wed, 02 Dec 2026 22:35:20 -0800 (PST)
-Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f04ed9620esm210585335ad.26.2026.12.02.22.35.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:35:20 -0800 (PST)
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: Corey Minyard <corey@minyard.net>
-Cc: openipmi-developer@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ipmi: ipmb_dev_int: initialise event handler read bytes
-Date: Thu,  3 Dec 2026 14:34:40 +0800
-Message-ID: <20261203063440.3753378-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1796279873; x=1796884673;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LDl/kVBk1CEIgXdt1ZErYPpBDD/P6dpXhgc462v+Ll0=;
+        b=iP51/xkUdpIH24fpFUn/sRXEFD90+w6ozPyTSJZFnh/IS40gvQf2bcFfkRSGC7mPJH
+         8cpwr49f2GVlD0PWPfBX2JJcyjkpLabivrhkGL97zskSiemVzcU7Ev6JfRuQtw9F2rWq
+         U8bBWl86lxIOtaGEU4WTA5H7464JrXCmnZuBCggYQvk/P2tPscZ+3498Lng+Nroy4YAD
+         ZVymSCvEEVXROlSuXO8RK3cvLwmhOuycf3mUnf7lPzbCdRdRuDrZFNVJhy6qtcKKGHvw
+         1wejjoWcF/jbYWI/AKgxLGoGb1yLLNPluW8rjhJ8Iwua3C/i7pIiOlkvPsUjh3kONdVm
+         tynA==
+X-Forwarded-Encrypted: i=1; AL+hErEWpXrH6P2VYW+H7TRKmkzlVlJ9+AycV/mp0DLFZ5oR/3FEbpy7Ui1wJeYOMddMAUGz0uZdhWw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9kkefJ/spjOwFe1BnNO04bkxN6+gYXl+EazS84ziqDMxzmAkHi
+	dlBZ2z42lR3naej2EZ/2+ckkdh/wUS4ZGH40bi3Mj2CVzXOfxM9sgIeNswSrJroAnNNI9FtkTJe
+	gOELt9+GVfBYEp+UsA1BcAIerKIcgN6g=
+X-Gm-Gg: AZFdTZfS++jzulaURdbE3Py2HnILsltb6+WG783G1sshl5YWb7qlK0MMAGv3w3IpKZP
+	KWbHJlbbNx795FAmjGruF+nnRUiU/ZesQmVvlCLl9bI4Tna5tiZfh3EtwMdHkKdFZuWiUD9JvOU
+	pa+EW/bDANufDGbNTLUvRKwJuRzhgPe/xObld42kSlGtDCiEDySihdeyqH7JcKXq7Mpg5EyC+Z3
+	iZxh673iV2jHbkG5TVTl2GaDscLY3I1sk4M7pisyrIqsznVYWVgK5EeTixn3CF3uS0JTBz9sQXH
+	omhpSqrWkaY0id6YTZNS1n/rrt/+oyghW0M2XbKU2kdKVwnYy+nyHQMWzVRmiuKun08bnHYXIph
+	3OOvw8lphbc1VQjBrYV934qCunEq/sz4n/dD4atA=
+X-Received: by 2002:a05:6512:6c5:b0:5bf:a872:e73b with SMTP id
+ 2adb3069b0e04-5c3799f5f59mr192421e87.28.1796279872609; Wed, 02 Dec 2026
+ 22:37:52 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,53 +104,287 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261127065017.2922776-1-bsdhenrymartin@gmail.com>
+ <179585217768.3135.9630756221208198819@kernel.org> <CADvbK_eeeRC7ufjsXE6KaabW71DkomZR6vG_-pkde0B-ptjikA@mail.gmail.com>
+In-Reply-To: <CADvbK_eeeRC7ufjsXE6KaabW71DkomZR6vG_-pkde0B-ptjikA@mail.gmail.com>
+From: henry martin <bsdhenrymartin@gmail.com>
+Date: Thu, 3 Dec 2026 14:37:41 +0800
+X-Gm-Features: Aa3M54r7bqVQxuByf84PzGVDKBVEjTHUywL0lR34XHFYI7g81wPWxJ8I7d5oUx0
+Message-ID: <CAEnQdOp3VLfAU72vo5f+61e=gR8MP0U17nV8EhbGopV7j6TBcw@mail.gmail.com>
+Subject: Re: [PATCH net] sctp: don't count pending-deleted addresses as
+ survivors on bindx del
+To: Xin Long <lucien.xin@gmail.com>
+Cc: netdev-bot+sashiko@kernel.org, marcelo.leitner@gmail.com, 
+	vladislav.yasevich@hp.com, davem@davemloft.net, kuba@kernel.org, 
+	pabeni@redhat.com, edumazet@kernel.org, horms@kernel.org, 
+	linux-sctp@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-IPMB does not use i2c reads, but ipmb_slave_cb() still has to set *val
-on I2C_SLAVE_READ_REQUESTED and I2C_SLAVE_READ_PROCESSED. It leaves it
-untouched, so a master that reads from the slave address gets whatever
-the bus driver had there. On aspeed the first byte is the address byte
-that was just received and every following byte is an uninitialised
-stack variable.
+Hi Xin Long,
 
-Return 0xff, as ipmi_ipmb does since commit 9f235ccecd03 ("ipmi: ipmb:
-initialise event handler read bytes").
+Thanks for the review. v2 is posted:
 
-Fixes: 51bd6f291583 ("Add support for IPMB driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
----
-Notes (not for the changelog):
+https://lore.kernel.org/netdev/20261202101355.540636-1-bsdhenrymartin@gmail=
+.com/
 
-- Testing: a KUnit case on UML with KASAN, kept out of this patch and
-  available on request, calls ipmb_slave_cb() for both read events with
-  *val preset to 0xa5: before, it stays 0xa5; after, 0xff. A write of
-  two bytes is stored the same way before and after. Built for ARM
-  (aspeed_g5_defconfig plus IPMB_DEVICE_INTERFACE) with W=1, no new
-  warnings. Not run on hardware.
-- Tool use: found, and this change and its test drafted, with the help
-  of an AI coding assistant (Claude).
+It covers both points:
+- sctp_asconf_param_success() no longer sets an address back to
+  SCTP_ADDR_SRC when it is already SCTP_ADDR_DEL, so a queued delete
+  keeps its mark.
+- sctp_process_asconf_ack() clears src_out_of_asoc_ok only when
+  asconf_addr_del_pending is NULL, exactly as you suggested.
+- the two comments in sctp_find_unmatch_addr() and
+  sctp_send_asconf_del_ip() are updated as well.
 
- drivers/char/ipmi/ipmb_dev_int.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+Please take another look.
 
-diff --git a/drivers/char/ipmi/ipmb_dev_int.c b/drivers/char/ipmi/ipmb_dev_int.c
-index 5edc2be85..4ccc75321 100644
---- a/drivers/char/ipmi/ipmb_dev_int.c
-+++ b/drivers/char/ipmi/ipmb_dev_int.c
-@@ -292,6 +292,12 @@ static int ipmb_slave_cb(struct i2c_client *client,
- 			ipmb_handle_request(ipmb_dev);
- 		break;
- 
-+	case I2C_SLAVE_READ_REQUESTED:
-+	case I2C_SLAVE_READ_PROCESSED:
-+		/* IPMB does not use reads, but the bus driver sends *val */
-+		*val = 0xff;
-+		break;
-+
- 	default:
- 		break;
- 	}
--- 
-2.53.0
+Thanks,
+Henry
 
+Xin Long <lucien.xin@gmail.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=882=E6=97=A5=
+=E5=91=A8=E4=B8=89 06:28=E5=86=99=E9=81=93=EF=BC=9A
+>
+> On Sat, Nov 28, 2026 at 2:49=E2=80=AFAM <netdev-bot+sashiko@kernel.org> w=
+rote:
+> >
+> > Thank you for your contribution! Sashiko AI review found 3 potential
+> > issue(s) to consider.
+> >
+> > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 1 =C2=B7 Low: 1
+> >
+> > If you believe none of the issues are legitimate, please reply to each
+> > issue of Medium severity or higher and explain why the AI is wrong.
+> > If any of them are legitimate and you plan to respin, please let patchw=
+ork
+> > know by including "pw-bot: cr" as a separate line at the end of your re=
+ply
+> > (one such reply per series is enough).
+> >
+> > - [High] The patch only partly closes the bug class it claims to fix.
+> > - [Medium] The patch sends a second delete into the keep-last branch of
+> >   sctp_send_asconf_del_ip() (net/sctp/socket.c:863-896) while the first=
+=E2=80=A6
+> > - [Low] Two comments no longer match the patched code: - The header
+> >   comment of sctp_find_unmatch_addr() (net/sctp/bind_addr.c:429-431)=E2=
+=80=A6
+> >
+> > --
+> >
+> > sctp: don't count pending-deleted addresses as survivors on bindx del
+> >
+> > This patch makes sctp_find_unmatch_addr() skip entries that are already
+> > marked SCTP_ADDR_DEL. Two bindx deletes in a row, with unacknowledged
+> > ASCONFs, should then no longer be able to empty the association's bind
+> > address list. When no undeleted survivor is left, the keep-last handlin=
+g
+> > in sctp_send_asconf_del_ip() is used instead.
+> >
+> > > diff --git a/net/sctp/bind_addr.c b/net/sctp/bind_addr.c
+> > > index 31737f144c7f0..e20006b9f12e4 100644
+> > > --- a/net/sctp/bind_addr.c
+> > > +++ b/net/sctp/bind_addr.c
+> > > @@ -445,6 +445,12 @@ union sctp_addr *sctp_find_unmatch_addr(struct s=
+ctp_bind_addr    *bp,
+> > >        * can't change.
+> > >        */
+> > >       list_for_each_entry(laddr, &bp->address_list, list) {
+> > > +             /* An address already being deleted cannot serve as the
+> > > +              * one remaining address.
+> > > +              */
+> > > +             if (laddr->state =3D=3D SCTP_ADDR_DEL)
+> > > +                     continue;
+> >
+> > [Severity: High]
+> > Can the SCTP_ADDR_DEL mark be overwritten while its delete is still
+> > queued?
+> >
+> > The new check relies only on laddr->state. However,
+> > sctp_asconf_param_success() sets the state back to SRC on a successful
+> > ADD_IP ack, without checking the current state:
+> >
+> > net/sctp/sm_make_chunk.c:sctp_asconf_param_success() {
+> >     ...
+> >         case SCTP_PARAM_ADD_IP:
+> >                 ...
+> >                 list_for_each_entry(saddr, &bp->address_list, list) {
+> >                         if (sctp_cmp_addr_exact(&saddr->a, &addr))
+> >                                 saddr->state =3D SCTP_ADDR_SRC;
+> >                 }
+> >     ...
+> > }
+> >
+> > Take an association whose list is only A(SRC). The endpoint also holds =
+a
+> > third address D, which is needed to pass the endpoint-level check in
+> > sctp_bindx_rem(). The reproducer in the commit message needs the same
+> > thing.
+> >
+> >   bindx ADD B
+> >     B is SCTP_ADDR_NEW, ASCONF1 (ADD B) sent
+> >   bindx DEL B
+> >     sctp_find_unmatch_addr() returns A
+> >     ASCONF2 (DEL B) queued behind ASCONF1, B marked SCTP_ADDR_DEL
+> >   peer acks ASCONF1
+> >     sctp_asconf_param_success() sets B back to SCTP_ADDR_SRC
+> >     ASCONF2 sent, peer holds the ack
+> >   bindx DEL A
+> >     B is SRC, so the new check doesn't skip it; B returned as survivor
+> >     keep-last branch skipped, ASCONF3 (DEL A) queued, A marked DEL
+> >   peer acks ASCONF2 and ASCONF3
+> >     sctp_del_bind_addr() runs for B and A, asoc list is now empty
+> >
+> > sctp_sf_do_asconf_ack() matches acks by serial number only.
+> >
+> > The next bindx ADD then reaches sctp_send_asconf_add_ip(). It takes the
+> > first entry without checking whether the list is empty:
+> >
+> > net/sctp/socket.c:sctp_send_asconf_add_ip() {
+> >     ...
+> >                 bp =3D &asoc->base.bind_addr;
+> >                 p =3D bp->address_list.next;
+> >                 laddr =3D list_entry(p, struct sctp_sockaddr_entry, lis=
+t);
+> >                 chunk =3D sctp_make_asconf_update_ip(asoc, &laddr->a, a=
+ddrs,
+> >     ...
+> > }
+> >
+> > Wouldn't this hit the same NULL af dereference in sctp_make_asconf(), a=
+nd
+> > the same diag leak, that the commit message describes?
+> >
+> > Could pending deletes be tracked in a way the ADD-ack path can't reset?
+> > For example, sctp_asconf_param_success() could skip entries that are
+> > SCTP_ADDR_DEL. Or the survivor check could look at the queued and
+> > outstanding DEL params.
+> >
+>
+> This looks a legit one and makes your fix incomplete,
+> please confirm and maybe fix it by adding the check:
+>
+>                 list_for_each_entry(saddr, &bp->address_list, list) {
+> -                       if (sctp_cmp_addr_exact(&saddr->a, &addr))
+> +                       if (sctp_cmp_addr_exact(&saddr->a, &addr) &&
+> +                           saddr->state !=3D SCTP_ADDR_DEL)
+>                                 saddr->state =3D SCTP_ADDR_SRC;
+>                 }
+>
+> in sctp_asconf_param_success(), as suggested.
+>
+> > [Severity: Medium]
+> > Is the keep-last branch really the same as the single-address case here=
+?
+> >
+> > With this change, a second delete issued while the first DEL ASCONF is
+> > still outstanding goes into the keep-last branch of
+> > sctp_send_asconf_del_ip(), which does:
+> >
+> >                         asoc->src_out_of_asoc_ok =3D 1;
+> >                         stored =3D 1;
+> >                         goto skip_mkasconf;
+> >
+> > sctp_process_asconf_ack() clears that flag on any error-free ack, even =
+if
+> > asconf_addr_del_pending is still set:
+> >
+> > net/sctp/sm_make_chunk.c:sctp_process_asconf_ack() {
+> >     ...
+> >         if (no_err && asoc->src_out_of_asoc_ok) {
+> >                 asoc->src_out_of_asoc_ok =3D 0;
+> >                 sctp_transport_immediate_rtx(asoc->peer.primary_path);
+> >         }
+> >     ...
+> > }
+> >
+> > Take an association with [A(SRC), B(SRC)]:
+> >
+> >   bindx DEL A
+> >     ASCONF(DEL A) sent, A marked DEL
+> >   bindx DEL B
+> >     patched sctp_find_unmatch_addr() skips A, returns NULL
+> >     keep-last: pending =3D B, src_out_of_asoc_ok =3D 1, B marked DEL
+> >   peer acks DEL A, delayed only by normal RTT
+> >     A removed, pending B kept (no match), src_out_of_asoc_ok cleared
+> >
+> > That leaves the association with [B(DEL)] and src_out_of_asoc_ok =3D=3D=
+ 0.
+> >
+> > sctp_v4_get_dst() then rejects every candidate source address, and the
+> > IPv6 version does the same:
+> >
+> >                         if (!laddr->valid || (laddr->state =3D=3D SCTP_=
+ADDR_DEL) ||
+> >                             (laddr->state !=3D SCTP_ADDR_SRC &&
+> >                             !asoc->src_out_of_asoc_ok))
+> >                                 continue;
+> >
+> > sctp_packet_transmit() drops packets when tp->dst is NULL.
+> >
+> > Keep-last relies on a later bindx ADD C to recover, by sending
+> > ASCONF(ADD C, DEL B). That ASCONF doesn't look like it can be sent
+> > either:
+> >
+> >   - C is SCTP_ADDR_NEW, so it can't be a source address without
+> >     src_out_of_asoc_ok.
+> >   - The transport reset block in sctp_send_asconf_add_ip() runs only wh=
+en
+> >     asoc->src_out_of_asoc_ok is set, so it is skipped.
+> >
+> > Can the association do anything other than stall until the
+> > retransmission limits abort it?
+> >
+> > The clear-on-any-ack logic is older than this patch. Still, the commit
+> > message's "same as it already does for a single-address delete" relies =
+on
+> > it.
+>
+> asoc->src_out_of_asoc_ok must not be cleared if there's still a del-pendi=
+ng
+> address. As there's no available src address, sctp_v4_get_dst() must use
+> the new adding addr, clearing asoc->src_out_of_asoc_ok will cause that
+> src addr (f) not to be used due to the check:
+>
+>                         if (!laddr->valid || (laddr->state =3D=3D SCTP_AD=
+DR_DEL) ||
+>                             (laddr->state !=3D SCTP_ADDR_SRC &&
+>                             !asoc->src_out_of_asoc_ok))
+>                                 continue;
+>
+> Please fix it by clearing it only when asoc->asconf_addr_del_pending is N=
+ULL
+> in sctp_process_asconf_ack(), like:
+>
+> -       if (no_err && asoc->src_out_of_asoc_ok) {
+> +       if (no_err && asoc->src_out_of_asoc_ok &&
+> +           !asoc->asconf_addr_del_pending) {
+>                 asoc->src_out_of_asoc_ok =3D 0;
+>                 sctp_transport_immediate_rtx(asoc->peer.primary_path);
+>         }
+>
+> Thanks.
+>
+> pw-bot: cr
+>
+> > [Severity: Low]
+> > This isn't a bug, but the header comment of sctp_find_unmatch_addr() st=
+ill
+> > says:
+> >
+> > /* Find the first address in the bind address list that is not present =
+in
+> >  * the addrs packed array.
+> >  */
+> >
+> > With this change the function also skips SCTP_ADDR_DEL entries. It can
+> > return NULL even when an unmatched address exists.
+> >
+> > Should this comment be updated? The same applies to the "Find one addre=
+ss
+> > in the association's bind address list that is not in the packed array =
+of
+> > addresses" comment in sctp_send_asconf_del_ip().
+> >
+> > --
+> > Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/pat=
+chset/20261127065017.2922776-1-bsdhenrymartin%40gmail.com
