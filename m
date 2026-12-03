@@ -1,56 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796335380;
-	b=xAcItfMttr72oTLkMSHg+xiQaqZwVgD8mdqpgzcCW5lbJ0kh1J4dQz4kBWPHZBJ5koUy
-	 jrVapst0hxGiYlxl16a6l2S4fHU5wSJfm8+MvK8U9qk9zbJOf3uAEDJi0KcQXc7gyB67V
-	 RlIs2E0Bv1Kroa2wN0KBoTN3OuZB+Z7uGyg3YXoZpHomMgPawnQwhbslpcNnkJk7CQONh
-	 popcLjcURpxU7uVZXMLC0VkHBFLLB1lfY9nBDYWpwQr1JAVDeE/pVICEeFMFWDv+6tl5B
-	 gJNgGJvRg7AkGqc15VIxsXJ/W5rLsyPtYNCu81ywqNv7vcpRNCPkRQASBpI455uHDyg==
+	t=1796335379;
+	b=AS2V2fb0P92jnguiPUK7D1+wKPtezEKF8et2X6rO1B0Gq7HpY33dugR8orvNGI5sEez9
+	 A1MkNnd0jqRF070jy5Vb8Mb/B2uHt0ltJSPDSa1MrMe+56F0Ro+lFxw45awjNB/UeWCXv
+	 i258Maj44lG1uQ00KfQ7wgidXKUxvK1lOvx3I2wti3RvQO3Is7VnE7YhvrzzjXcy2rEca
+	 fxxx+rbmFq9es6FCzYndS7KhiEynhyaKFnldEaV5Bw38zV6tdXLVkHFqHdLZtrru7QQVR
+	 Pg4u49zQGRr9Cypzq+5br8lM6jfKe+ARKxanK77WQ9KBBa4WZz9JGMT1DuYLX3Cgj0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796335380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335379;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=o/+DnuITeVvTwgRYZ+a9BkLPfFJcUHeNB1xn5PiNG9w=;
-	b=duJH+dxwp+WT7jdI3AOE7LpI1OG3QVN0mqSVMhRLwwAEPFwGpiGow/XQTMa66RedQXl3
-	 UWqirLT0+GVHY0ShzoP1IsoEX9kuqxPrW2kgc1V6y/eCLFd6a+6FQmD6EnlI4rWRVn/ot
-	 U/vVs/Dzdr9trR/93s0OdIw9IlDiWTEgNKA6m6GhP114Or3qU8eZsYuLAo/T6hwBSYQQH
-	 MY7wMxjetFk5q20z+KdF9sFeoRhiMrWsPPOsgtskCoFF9nOocFY5yyrwDTXFTy3aT/W46
-	 8/45p/hhTj8piKjvS9zuufB/D/MDfBAnS8hLML2vg2DOAXBoClb06lESgo471LKpzRg==
+	bh=H6IqI1DjiJ+iWo6mNQ7XJrQ05JrjNhpNHbDYB7Ghw4U=;
+	b=Lpf/OcIyiH6JCn36MigHgaDSiuiyFEg2ZjExNY9whLdgz4anHmkfQlxtP4eFqnxqX5md
+	 /BuZ8RjfCh2E1Vhubp7K3W6M83OXGrslhdKZ1hxW9jLTKOw2UXUOVvo2wM9iXh4eQxgPT
+	 usYhAdwIkLuXDVI/NfcgSeudvE5V2rwqXa3ZOU3TsOHXiHX9U+X/oaaG1YmVVMP3CxqRu
+	 HBtm2QPkkcmSR8kb/rKaLznbM4uFu7T4f9s9TY3i2Tfv7+n/RE8iGxpjHCpbGzeNUVyrI
+	 FJENxr70dAVzq2KATW5xEoJJeCkvhsjjqJ9v/hebltF9uCd/Gs8fyNJTDGN+fVV+XNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS0IF4sD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdZpclgH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F93606A32F
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 22:02:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS0IF4sD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED21E1F000C2;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 220B8606A332;
 	Thu,  3 Dec 2026 22:02:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdZpclgH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41FF51F00934;
+	Thu,  3 Dec 2026 22:02:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796335379;
-	bh=o/+DnuITeVvTwgRYZ+a9BkLPfFJcUHeNB1xn5PiNG9w=;
+	s=k20260515; t=1796335378;
+	bh=H6IqI1DjiJ+iWo6mNQ7XJrQ05JrjNhpNHbDYB7Ghw4U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CS0IF4sDDDavVIDgkiuAemodcV4wAXmIbmRUibxSM4B0nCGPYtY8ndWB/hHEeg34j
-	 /85zOYFkw6wg/3JG94kNlQDtdovgWPQoO0Mdo7r8oKoG/T9BtOCCClK13vMd3TEMHU
-	 U4yBK+dLQupiP/vyDwNuDRzf5g4KL/PayYz1Aqrn4oxTlt9NYu6a33Xx/EFFklJ87a
-	 Tf+jEaDt5j3QHzy9sM7K8YdTJN4XInLTZp7bWUvKUlhzDJE56ELp4SsUhkYxRvBdB+
-	 YMaZgMuiO/hnd0jWcTVFU1I5OUkhRLst+KMfwd+FiwhqlN1LQYHSnW2LXU/gTvjLbX
-	 nZXuh7o6n3C9Q==
+	b=kdZpclgHGvpE6QXvs4KdcSmnoa2yYedpTwxHabJ6L6zcUPgxZu9Y/tZMvvEQCUVBu
+	 PS52EGI9TnCnEVQRh/d5n2VBfsv6y27IIBQqPJhxe8iZaK9GZZzP3yWiKqdO89QP2C
+	 +lVtAaRJlE3SCy8m1hVx+Osk55igZF7F7IOSCNnf9CxXo8Do+R1f3/AfUcifqcGift
+	 kLPK38pt+2W1lFblPiTBiC53w3QxSixQK9OS0Cqgdb2NCfTU9roNG6AlbUz3cy8gmf
+	 yrSiv+VVFyQ9hen8X9P0P43jugcoKgXG3hNNptQFJuvF7+MOjqJtCH40rrLSqZns4g
+	 zX0ylyyhuvMUQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Breno Leitao <leitao@debian.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
+Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Florent Revest <revest@chromium.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	bpf <bpf@vger.kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Alan Maguire <alan.maguire@oracle.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <christophe.leroy@csgroup.eu>,
+	Naveen N Rao <naveen@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 2/2] fgraph: Do not mark index 0 in every shadow stack frame
-Date: Thu,  3 Dec 2026 17:02:54 -0500
-Message-ID: <20261203220245.782035-2-sashal@kernel.org>
+Subject: [PATCH 6.12.y 1/2] fgraph: Get ftrace recursion lock in function_graph_enter
+Date: Thu,  3 Dec 2026 17:02:53 -0500
+Message-ID: <20261203220245.782035-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203220245.782035-1-sashal@kernel.org>
+In-Reply-To: <2026120236-tripping-outlast-4f1d@gregkh>
 References: <2026120236-tripping-outlast-4f1d@gregkh>
- <20261203220245.782035-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,67 +80,163 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Breno Leitao <leitao@debian.org>
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 
-[ Upstream commit 65f42f1fa03829e0ab1473369461a7aabf525cb2 ]
+[ Upstream commit d576aec24df9f58ed0ebe2ff854daafe837f0225 ]
 
-We are seeing this warning on an arm64 host:
+Get the ftrace recursion lock in the generic function_graph_enter()
+instead of each architecture code.
+This changes all function_graph tracer callbacks running in
+non-preemptive state. On x86 and powerpc, this is by default, but
+on the other architecutres, this will be new.
 
-  WARNING: kernel/trace/fprobe.c:676 at fprobe_return+0x260/0x2c8, CPU#16: FuncSched/3281330
-  Call trace:
-   fprobe_return+0x260/0x2c8 (P)
-   ftrace_return_to_handler+0x2bc/0x5a8
-   return_to_handler+0x20/0x48
-   futex_wait+0xa4/0x218
-   do_futex+0xb4/0x1d0
-   __arm64_sys_futex+0x15c/0x278
-
-The theory is that function_graph_enter_regs() sets BIT(0) in the bitmap
-of every frame, a leftover of an old tail-call check, while the return
-path calls the retfunc of every set bit.
-
-A reproducer on linux-next supports the theory. On a fresh boot, with no
-other fgraph user yet:
-
-  cd /sys/kernel/tracing
-  echo 'f:fpexit vfs_read%return' >> dynamic_events
-  echo 1 > events/fprobes/fpexit/enable	# fprobe_graph_ops: index 0
-  echo vfs_write > set_ftrace_filter
-  echo function_graph > current_tracer	# function_graph: index 1
-  echo x > /dev/null			# WARN on vfs_write return
-
-Removing the bit was agreed in the review of the series that added it
-[0], but the line stayed. Drop it now.
-
-[0] https://lore.kernel.org/all/20240527093436.7060d358a64cc2ea3213b07b@kernel.org/
-
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261112-fgraph-bit0-v1-1-695ad14f4b1e@debian.org
-Fixes: 7aa1eaef9f42 ("function_graph: Allow multiple users to attach to function graph")
-Signed-off-by: Breno Leitao <leitao@debian.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Florent Revest <revest@chromium.org>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>
+Cc: bpf <bpf@vger.kernel.org>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: Alan Maguire <alan.maguire@oracle.com>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Christophe Leroy <christophe.leroy@csgroup.eu>
+Cc: Naveen N Rao <naveen@kernel.org>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Thomas Gleixner <tglx@linutronix.de>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
+Cc: x86@kernel.org
+Cc: "H. Peter Anvin" <hpa@zytor.com>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Link: https://lore.kernel.org/173379653720.973433.18438622234884980494.stgit@devnote2
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Steven Rostedt (Google) <rostedt@goodmis.org>
+Stable-dep-of: 65f42f1fa038 ("fgraph: Do not mark index 0 in every shadow stack frame")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/fgraph.c | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ arch/powerpc/kernel/trace/ftrace.c       | 6 ------
+ arch/powerpc/kernel/trace/ftrace_64_pg.c | 6 ------
+ arch/x86/kernel/ftrace.c                 | 7 -------
+ kernel/trace/fgraph.c                    | 8 +++++++-
+ 4 files changed, 7 insertions(+), 20 deletions(-)
 
+diff --git a/arch/powerpc/kernel/trace/ftrace.c b/arch/powerpc/kernel/trace/ftrace.c
+index df41f4a7c738b..4e09d140c5625 100644
+--- a/arch/powerpc/kernel/trace/ftrace.c
++++ b/arch/powerpc/kernel/trace/ftrace.c
+@@ -422,7 +422,6 @@ void ftrace_graph_func(unsigned long ip, unsigned long parent_ip,
+ 		       struct ftrace_ops *op, struct ftrace_regs *fregs)
+ {
+ 	unsigned long sp = arch_ftrace_regs(fregs)->regs.gpr[1];
+-	int bit;
+ 
+ 	if (unlikely(ftrace_graph_is_dead()))
+ 		goto out;
+@@ -430,14 +429,9 @@ void ftrace_graph_func(unsigned long ip, unsigned long parent_ip,
+ 	if (unlikely(atomic_read(&current->tracing_graph_pause)))
+ 		goto out;
+ 
+-	bit = ftrace_test_recursion_trylock(ip, parent_ip);
+-	if (bit < 0)
+-		goto out;
+-
+ 	if (!function_graph_enter(parent_ip, ip, 0, (unsigned long *)sp))
+ 		parent_ip = ppc_function_entry(return_to_handler);
+ 
+-	ftrace_test_recursion_unlock(bit);
+ out:
+ 	arch_ftrace_regs(fregs)->regs.link = parent_ip;
+ }
+diff --git a/arch/powerpc/kernel/trace/ftrace_64_pg.c b/arch/powerpc/kernel/trace/ftrace_64_pg.c
+index d3c5552e4984d..9613717880de0 100644
+--- a/arch/powerpc/kernel/trace/ftrace_64_pg.c
++++ b/arch/powerpc/kernel/trace/ftrace_64_pg.c
+@@ -803,7 +803,6 @@ static unsigned long
+ __prepare_ftrace_return(unsigned long parent, unsigned long ip, unsigned long sp)
+ {
+ 	unsigned long return_hooker;
+-	int bit;
+ 
+ 	if (unlikely(ftrace_graph_is_dead()))
+ 		goto out;
+@@ -811,16 +810,11 @@ __prepare_ftrace_return(unsigned long parent, unsigned long ip, unsigned long sp
+ 	if (unlikely(atomic_read(&current->tracing_graph_pause)))
+ 		goto out;
+ 
+-	bit = ftrace_test_recursion_trylock(ip, parent);
+-	if (bit < 0)
+-		goto out;
+-
+ 	return_hooker = ppc_function_entry(return_to_handler);
+ 
+ 	if (!function_graph_enter(parent, ip, 0, (unsigned long *)sp))
+ 		parent = return_hooker;
+ 
+-	ftrace_test_recursion_unlock(bit);
+ out:
+ 	return parent;
+ }
+diff --git a/arch/x86/kernel/ftrace.c b/arch/x86/kernel/ftrace.c
+index 6bcc080f361e3..2653cae451928 100644
+--- a/arch/x86/kernel/ftrace.c
++++ b/arch/x86/kernel/ftrace.c
+@@ -620,7 +620,6 @@ void prepare_ftrace_return(unsigned long ip, unsigned long *parent,
+ 			   unsigned long frame_pointer)
+ {
+ 	unsigned long return_hooker = (unsigned long)&return_to_handler;
+-	int bit;
+ 
+ 	/*
+ 	 * When resuming from suspend-to-ram, this function can be indirectly
+@@ -640,14 +639,8 @@ void prepare_ftrace_return(unsigned long ip, unsigned long *parent,
+ 	if (unlikely(atomic_read(&current->tracing_graph_pause)))
+ 		return;
+ 
+-	bit = ftrace_test_recursion_trylock(ip, *parent);
+-	if (bit < 0)
+-		return;
+-
+ 	if (!function_graph_enter(*parent, ip, frame_pointer, parent))
+ 		*parent = return_hooker;
+-
+-	ftrace_test_recursion_unlock(bit);
+ }
+ 
+ #ifdef CONFIG_HAVE_DYNAMIC_FTRACE_WITH_ARGS
 diff --git a/kernel/trace/fgraph.c b/kernel/trace/fgraph.c
-index a58ec55a47f9b..b69a0248da3cb 100644
+index c2d9937158117..a58ec55a47f9b 100644
 --- a/kernel/trace/fgraph.c
 +++ b/kernel/trace/fgraph.c
-@@ -669,11 +669,7 @@ int function_graph_enter(unsigned long ret, unsigned long func,
- 	if (!bitmap)
- 		goto out_ret;
+@@ -622,8 +622,13 @@ int function_graph_enter(unsigned long ret, unsigned long func,
+ 	struct ftrace_graph_ent trace;
+ 	unsigned long bitmap = 0;
+ 	int offset;
++	int bit;
+ 	int i;
  
--	/*
--	 * Since this function uses fgraph_idx = 0 as a tail-call checking
--	 * flag, set that bit always.
--	 */
--	set_bitmap(current, offset, bitmap | BIT(0));
-+	set_bitmap(current, offset, bitmap);
- 	ftrace_test_recursion_unlock(bit);
++	bit = ftrace_test_recursion_trylock(func, ret);
++	if (bit < 0)
++		return -EBUSY;
++
+ 	trace.func = func;
+ 	trace.depth = ++current->curr_ret_depth;
+ 
+@@ -669,12 +674,13 @@ int function_graph_enter(unsigned long ret, unsigned long func,
+ 	 * flag, set that bit always.
+ 	 */
+ 	set_bitmap(current, offset, bitmap | BIT(0));
+-
++	ftrace_test_recursion_unlock(bit);
  	return 0;
   out_ret:
+ 	current->curr_ret_stack -= FGRAPH_FRAME_OFFSET + 1;
+  out:
+ 	current->curr_ret_depth--;
++	ftrace_test_recursion_unlock(bit);
+ 	return -EBUSY;
+ }
+ 
 -- 
 2.53.0
 
