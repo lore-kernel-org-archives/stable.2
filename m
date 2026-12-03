@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306179;
-	b=cZZ09+LjOqEN1K7xCPaBptvDM+mpCHTPk1w7/tQd1PC/RW95mwD6ce2R9vSaUN33N54w
-	 9pyYBBYENMNaiIr96mrgeS4ZiBZM1Htss5UHM6HUDt3ihIorFHJvp4sEQa23n2vu893IJ
-	 cPZXlcTfqkrInLarJSj+LvAeTWs6e7fPQPtBM3umtndEXTt0c9/MnPt42IJMnRiVeudy9
-	 z8E50ztODJODH3LFo463qnJHxN+fKzRwpFD8m0U08fcucTzjkQlWisq7Z3G6KY+GHeUkQ
-	 zhxo+oM12/nXBTzNL0xP98Ip5mWk0lthOi0mjiW7d1t+XOiPtr9swXhUhKVvqSXaEig==
+	t=1796306215;
+	b=flnGRfTJNMOt9V6Vte5OZPW5rFn1mY/agt+l073HPTuKGaFjiuueAQ0HFoCJ+mAfNDZR
+	 b5qa2RVui/bK60EJMko8Gou5z+aJKIy9SQcFtag3Hbfc7qe9isRVYHQ/5k6jmcTrV3e43
+	 eJoNZIBcJwtWOwYe5GW9zfTUlzvE5QCQ2ModBNXHms+NkZ+qpnSUrAWXlLk4oak+LvBrE
+	 fS6I6Gn3ixnVYa+UVV0QHY7xz7XJAoexxctBj/Da4/JQ63IooG4tQLmgnOLtyHx18cJn/
+	 A05lFG9+M1AuS3v1Qie3UTvQ0vL2hUccAxShCV2r1+S/eTbY7TpaNxPn7El5M4L9xzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306215;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=h2M6STGGrCZv6ACCVJ6hJ6OItDjWXmNqgQs+wv9TPQc=;
-	b=gya94joSSiPPBhCX24Pi+gBSt3rNJzTSi45U5z3+uDD48UqDuCK9i5G6eTdJdUGRJPrV
-	 O/J/9p9dlNWgw9+UHW5RjBJGWKqDtsPbg6poB5e4Mweqx65C8pnuxncxMERl/cMKj6A6g
-	 DI/hOn7AKdrpTXWPRIdVJb2+I0zKRRtmVPEyMOQvK0KoNbpKiCO4SOaVDnIhlQ6lEh2+k
-	 TQa00jMMQioHUfwQFTbJEzd23f65QyVUkpAFXG6WuBx6izP+zZHz9T0KCHOtT5socL4Qc
-	 x3Luiqer3FpU9B4P2YPOm0Mi+MTB5TMW2f0j4C9ubv2Exlmv97ZKmvmm9OMgQFTZeCQ==
+	bh=Tm0Ssnse39be+u5cE7DIltiXSAXUJZZv+z0tgt9i/nw=;
+	b=TER8Z2dfptrNr8LwTYLRfDiLkGuH/FE+tddrDsJF9PKTCGgVSUHu90k2CjCCXAvaH/23
+	 kIcYVzLJ0Q2DYbaWZuBUdwFJhJsdhK36EGZjs5LJr5GlNYA9JtJimsXj5S5pb8hufDXhQ
+	 3qoEG++mMQKfm14TYClMIHkgplMBZrcT9wF0eqTJA+ja/REvbKJgR3S0yjr9kpVMYvZGJ
+	 wenIEzhch+Y+sU7RkF4iFiqMKIsi8SaOEbmaSWYEVO0gxqKt8s6PeslQ3nAaC6C/tQC78
+	 qbpMlPv1DW23elyNK0PB9WjpklDck3fuLhVTMqB0HZ35O0R/9wTBS3uGPHx+aPimkuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aNycvsJL;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GPuMQZHy;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D569606A681
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 13:56:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D569606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4018606A32D
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 13:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4018606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aNycvsJL
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b589050416so8006993c88.0
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 05:56:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GPuMQZHy
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5b93bdc2dso6445699c88.0
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 05:56:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796306178; x=1796910978; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796306214; x=1796911014; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=h2M6STGGrCZv6ACCVJ6hJ6OItDjWXmNqgQs+wv9TPQc=;
-        b=aNycvsJLMLCivzUybuUOjjxaC9daKNtkn+kbLOLDIMTe9mbdzGzuF8h1IoQP1CSzVt
-         jTI0sK7w5hqGrGsjH6lsSOj7V9F8R76gwOvo2+1U15UkgjwIj4k5izi18+x4m7LEPsJF
-         LUtseVfnE28IQqG4LaElrWRwgWuvpUi9HAsX6OdQ/kWygShH5psxtZmna3JDScolNe/l
-         U7oz56XZNZwB2ld3v23Njnbp7Z+R/Nbv6Fl4lUBhZ0+VM9SAmXfJMPTUUJ2wpZwulOnu
-         YtzOrttJTuPtjVQ5CCSOkErqEuvwYuNUBrhDfLuJUC4nPr9FIs66Bd7ghhsziP5ik3Xc
-         QTUg==
+        bh=Tm0Ssnse39be+u5cE7DIltiXSAXUJZZv+z0tgt9i/nw=;
+        b=GPuMQZHy9mvmRFO1amkTx21PDp/NqDSCsgoVZ1LhwshBfBC2ltbxXYFvLrfVFCiTLR
+         at6n0BUyM3DVhN8tF5P4MfeBWBwkUEucw5/hAx0iV7UEv2r69N8K+VMaH9XTdTyAaW0w
+         yAowP5yJDnj8Rr85K0BAM+NLktY4iyHfU5KI3EcOK+GXh4W2o0fDJnZ+RzTHEj12o/h9
+         zBwv3HJsG1HgfIRDXbQ75dh3h8cC47nSlACNWH9oqX6fVe7jY7r2PCphZVER2OOFObow
+         yInMCfAVItWU7pXbRzq/UpWVmU2DbI2vNHh0ImLY6aK+PBHFAX7BbkcIss18I3OF6iqe
+         nVGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796306178; x=1796910978;
+        d=1e100.net; s=20260707; t=1796306214; x=1796911014;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h2M6STGGrCZv6ACCVJ6hJ6OItDjWXmNqgQs+wv9TPQc=;
-        b=DwIfTQio0vOPsU44WtIuM9AeERR7jEh1YilrTUtccP0pEeNtoDMPw9VCtEwG7azO/T
-         DHlGu6VOgOsm+jzF4S/yKLcdhdPvEbhcTEOYlk5WyNcNMmm/lPSWb8JbiQGz0e1mWAbr
-         5pkwAOewkFE1Abr5ousuZKhk+9IKq5jJrCQTLoWakODnPsiVkSfJoVR4KL/oucGuwxGD
-         MmuPKX6slAWh2HgmyWqlhOKXWJYvuIpf8OEZ2VLKKv5/rBL81Mj+KDhgK5DjB9+cAUF9
-         epqxxedTA247YGEC7b3aOqQHV+4LzuCkTcvJEM1c48y6WxGHMUpxl0jEZxQMvZsE+ceS
-         gq7w==
-X-Gm-Message-State: APuU4Z/CslZapLeCRnvLs1xbOst0K1f47ayV1ku8uqdK0IFCjlz9XlDD
-	SCJ5aWVb8l5AE2qHZoj55Dm1WGCJ8VFn+PM3xmsBzV3rZNt8/Zws1jTsPAADd2V4
-X-Gm-Gg: AZFdTZf5wjpf8YGRZ+wLoP56ttIcofvGGorLRZ+od5ZYbccTQmQfEIrTj4mcvCJNPZt
-	bGbu9eX4zd3FwZZN1bf2OF9ir2g2mQCvuKW0Ua1b89OuFWy64yeWJo8Aee+AYGxSlqp7D2M808h
-	/DWmCMikl8YMSFvFhxzid40XaneVuygmvfLnsRLkqYXvqa7gnVtz6uVkf8cpL/NfEjaOjOaLFzL
-	JM2Kb+jCS76rqquzyXdwbsIyjtvDC4C3J3M4r6+v3wVbBJww8L5AIF4UhRATRS9olycbkFt5gk8
-	5k75SxNl+wEBcvEGB+w968xPQVpKnE8VeXu0lNoPwTiOteRDRXrJZ402qkve5WSyVweBHxiSCuf
-	YSg6iGVYLwjUoT8KQZtr0iaoG3XKw2lbAVKE+1xJ+1g4CcfyDS6/NkgxulIuxCPwUUNbdp13GEv
-	PfioKq5f93bNChvDxyj1D4aiSL0YWz29FRQ12k6QZktI+TqcQu5eDm4Nhgl1mUT+TlvCNIkGfaJ
-	TvwKnbF4Ij2qGGJTy+7V6qxKKkrnD5OGG+7fa4QUZ2dcdYwvs4iaV4HDSoB67zHM2bldiw2qMo1
-	Itx3CuX/wa6OsiTafqKaiTS2z5JKjjk3/JMnDexxHTfd
-X-Received: by 2002:a05:693c:8947:20b0:386:9ef2:8e01 with SMTP id 5a478bee46e88-3869ef28fe2mr33723802eec.0.1796306178391;
-        Thu, 03 Dec 2026 05:56:18 -0800 (PST)
+        bh=Tm0Ssnse39be+u5cE7DIltiXSAXUJZZv+z0tgt9i/nw=;
+        b=V0qbQWMysGS0mnr/c54OJX0m9CM2wgISNyOwq8UOsmHQNiYi2YAs4kSMzfueaki0Ms
+         2o4BTav1LoeQv3ri2+zL4NgRqVaD+cQV5DBflDQ/IBfEyaiecRcmr38Z4da8a4gMzWHi
+         Cv45Gm8c4TTrphsN7h1jQc1Cnz8h5Y6+hOCdGTpZBtBNPQUKwyJC9QvdtP8o1W0AYbND
+         /v4/nELfhit55tqDi940VWqchRuD2mS1mfObid7UmWOmJQkrIeZD04OKtXWndgbVy7wv
+         u3b3OzYDLZvdg097Imw7lkz7OgXVJ92auvQ5r/NkUtJWkXpDA5gQ1RdIOp53iRpeMsUv
+         d+pg==
+X-Gm-Message-State: APuU4Z+ZbmqsU6WYLAWhA8zxUwN0zpmxGg2HaG4UfuIfREDyl3XHH3AY
+	Hj3BLOLupJJRdY8FEVm1++xJKqNxC7jF+wF7a0zMc9/wzcY1s/v1MBWQG7UjTEz+
+X-Gm-Gg: AZFdTZcqVG2Nb0Et1RphI4uP31HRSTeTfSNMAx+ANRWjg9CPeJEfxUMgQaBnMYEtsw8
+	ldz5eHkE9wUX7ZRwVZ864l0qA84f1f01KksN8oSsb9Ko7EVOBIwabuBMKBt0cbUzbDnpkI7I0Ej
+	VueRyxX9b5ignUJqVg/L0mejrsnEVmTwV7gKtfuSk3/fxhVfIpAa4ZbmyMgvhntC2k70mXJRBUs
+	j9ePavi29SR0JQ2PxBe5hUibgiFoSvdP5HdyYQFsdODCJJZWWiDfEZEEQRnklYiKdDXQTYSemZK
+	2K4Qts3Uohcn/kvv9zApR7rVgnR5mzouKVkKOy8rHcVEjL/4UOaUwSdZ+U8RW936Bb4tnFQ5eQ4
+	aFWaNi3KlkaqQLIo02Fb/FaUDY07+/lenn392f4Q+1CDdjY4Dj4MT35vwmbeoWdHed/dtCtefSP
+	FxfsGT4Y2ShCFuQJ6eRK5IvBSDp/YM8iuooUttTOkakF5929A7kn790PiUrx7/TJYLl4P6ao9rW
+	em/zCW2p8DVRne0Ja1f1dVL8XHTEfDQsigKNCYN1nOswfhu3EZw/Cgi6qVXys8p5l9zelTc4dEc
+	itSppI1IG3fYGjGjVaE3MDFFJ+AfQ3khRPAtxJ9QaGq+
+X-Received: by 2002:a05:7022:1587:b0:1b5:a243:198a with SMTP id a92af1059eb24-1b5a24319bamr21930273c88.18.1796306213776;
+        Thu, 03 Dec 2026 05:56:53 -0800 (PST)
 Received: from localhost.localdomain ([2406:7400:51:44ac:c2b6:f9ff:fe77:10a0])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm164200242eec.11.2026.12.03.05.56.14
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567e2bd1sm99968858c88.3.2026.12.03.05.56.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:56:18 -0800 (PST)
+        Thu, 03 Dec 2026 05:56:53 -0800 (PST)
 From: Amaan Cheval <amaan.cheval@gmail.com>
 To: stable@vger.kernel.org
 Cc: Amaan Cheval <amaan.cheval@gmail.com>,
 	Harshitha Ramamurthy <hramamurthy@google.com>,
 	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
 	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.6.y] gve: fix RX page refcount overflow from INT_MAX pagecnt_bias
-Date: Thu,  3 Dec 2026 19:26:10 +0530
-Message-ID: <20261203135610.637294-1-amaan.cheval@gmail.com>
+Subject: [PATCH 6.1.y] gve: fix RX page refcount overflow from INT_MAX pagecnt_bias
+Date: Thu,  3 Dec 2026 19:26:30 +0530
+Message-ID: <20261203135630.637450-1-amaan.cheval@gmail.com>
 X-Mailer: git-send-email 2.49.0
-In-Reply-To: <2026120249-dimple-marauding-f68a@gregkh>
-References: <2026120249-dimple-marauding-f68a@gregkh>
+In-Reply-To: <2026120250-sterility-identical-35f8@gregkh>
+References: <2026120250-sterility-identical-35f8@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -162,38 +162,40 @@ Signed-off-by: Amaan Cheval <amaan.cheval@gmail.com>
 Tested-by on v2:
 Link: https://patch.msgid.link/20261112091451.22969-3-amaan.cheval@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ Amaan: Backport to 6.6.y: the DQO page setup is gve_alloc_page_dqo() in
-  gve_rx_dqo.c rather than gve_buffer_mgmt_dqo.c, and there it serves
-  DQO-RDA as well as DQO-QPL. struct gve_rx_slot_page_info has no netmem
-  union or buf_size field. XDP is GQI-QPL only in this tree, so the XDP
-  prerequisite (upstream 92c569c28b63) is not needed. ]
+[ Amaan: Backport to 6.1.y: this tree predates the GQ QPL copy pool
+  (82fd151d38d9) and DQO-QPL, so only gve_setup_rx_buffer() in gve_rx.c
+  (used for both GQI raw addressing and GQI-QPL) and the DQO-RDA setup
+  in gve_rx_dqo.c take the initial bias.
+  struct gve_rx_slot_page_info has no netmem union or buf_size field.
+  This tree has no XDP support in gve, so the XDP prerequisite (upstream
+  92c569c28b63) is not needed. ]
 Signed-off-by: Amaan Cheval <amaan.cheval@gmail.com>
 ---
  drivers/net/ethernet/google/gve/gve.h        |  2 +-
- drivers/net/ethernet/google/gve/gve_rx.c     |  8 ++++----
+ drivers/net/ethernet/google/gve/gve_rx.c     |  4 ++--
  drivers/net/ethernet/google/gve/gve_rx_dqo.c |  4 ++--
  drivers/net/ethernet/google/gve/gve_utils.c  | 12 ++++--------
  drivers/net/ethernet/google/gve/gve_utils.h  |  2 +-
- 5 files changed, 12 insertions(+), 16 deletions(-)
+ 5 files changed, 10 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/net/ethernet/google/gve/gve.h b/drivers/net/ethernet/google/gve/gve.h
-index 84fb3deca21f..9d36e6f02e64 100644
+index 7de492b0d361..077f0fac7321 100644
 --- a/drivers/net/ethernet/google/gve/gve.h
 +++ b/drivers/net/ethernet/google/gve/gve.h
-@@ -86,7 +86,7 @@ struct gve_rx_slot_page_info {
+@@ -63,7 +63,7 @@ struct gve_rx_slot_page_info {
  	struct page *page;
  	void *page_address;
  	u32 page_offset; /* offset to write to in page */
 -	int pagecnt_bias; /* expected pagecnt if only the driver has a ref */
 +	u16 pagecnt_bias; /* expected pagecnt if only the driver has a ref */
- 	u16 pad; /* adjustment for rx padding */
- 	u8 can_flip; /* tracks if the networking stack is using the page */
+ 	u8 can_flip;
  };
+ 
 diff --git a/drivers/net/ethernet/google/gve/gve_rx.c b/drivers/net/ethernet/google/gve/gve_rx.c
-index 93ff7c8ec905..b750365bbe90 100644
+index 639eb6848c7d..447e8ccc5eba 100644
 --- a/drivers/net/ethernet/google/gve/gve_rx.c
 +++ b/drivers/net/ethernet/google/gve/gve_rx.c
-@@ -87,8 +87,8 @@ static void gve_setup_rx_buffer(struct gve_rx_slot_page_info *page_info,
+@@ -74,8 +74,8 @@ static void gve_setup_rx_buffer(struct gve_rx_slot_page_info *page_info,
  	page_info->page_address = page_address(page);
  	*slot_addr = cpu_to_be64(addr);
  	/* The page already has 1 ref */
@@ -204,22 +206,11 @@ index 93ff7c8ec905..b750365bbe90 100644
  }
  
  static int gve_rx_alloc_buffer(struct gve_priv *priv, struct device *dev,
-@@ -163,8 +163,8 @@ static int gve_prefill_rx_pages(struct gve_rx_ring *rx)
- 			rx->qpl_copy_pool[j].page_address = page_address(page);
- 
- 			/* The page already has 1 ref. */
--			page_ref_add(page, INT_MAX - 1);
--			rx->qpl_copy_pool[j].pagecnt_bias = INT_MAX;
-+			page_ref_add(page, USHRT_MAX - 1);
-+			rx->qpl_copy_pool[j].pagecnt_bias = USHRT_MAX;
- 		}
- 	}
- 
 diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-index 12520c9813ac..2fe6199196a8 100644
+index adae0f5181ea..8b88a775b977 100644
 --- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
 +++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-@@ -203,8 +203,8 @@ static int gve_alloc_page_dqo(struct gve_rx_ring *rx,
+@@ -177,8 +177,8 @@ static int gve_alloc_page_dqo(struct gve_priv *priv,
  	buf_state->last_single_ref_offset = 0;
  
  	/* The page already has 1 ref. */
@@ -231,10 +222,10 @@ index 12520c9813ac..2fe6199196a8 100644
  	return 0;
  }
 diff --git a/drivers/net/ethernet/google/gve/gve_utils.c b/drivers/net/ethernet/google/gve/gve_utils.c
-index 26e08d753270..ca68bc7efec2 100644
+index d57508bc4307..de116933973c 100644
 --- a/drivers/net/ethernet/google/gve/gve_utils.c
 +++ b/drivers/net/ethernet/google/gve/gve_utils.c
-@@ -70,14 +70,10 @@ void gve_dec_pagecnt_bias(struct gve_rx_slot_page_info *page_info)
+@@ -86,14 +86,10 @@ void gve_dec_pagecnt_bias(struct gve_rx_slot_page_info *page_info)
  {
  	page_info->pagecnt_bias--;
  	if (page_info->pagecnt_bias == 0) {
@@ -254,12 +245,12 @@ index 26e08d753270..ca68bc7efec2 100644
  	}
  }
 diff --git a/drivers/net/ethernet/google/gve/gve_utils.h b/drivers/net/ethernet/google/gve/gve_utils.h
-index 324fd98a6112..6fb01864009f 100644
+index 6d98e69fd3b8..8d77111e4a00 100644
 --- a/drivers/net/ethernet/google/gve/gve_utils.h
 +++ b/drivers/net/ethernet/google/gve/gve_utils.h
-@@ -20,7 +20,7 @@ void gve_rx_add_to_block(struct gve_priv *priv, int queue_idx);
- struct sk_buff *gve_rx_copy(struct net_device *dev, struct napi_struct *napi,
- 			    struct gve_rx_slot_page_info *page_info, u16 len);
+@@ -21,7 +21,7 @@ struct sk_buff *gve_rx_copy(struct net_device *dev, struct napi_struct *napi,
+ 			    struct gve_rx_slot_page_info *page_info, u16 len,
+ 			    u16 pad, struct gve_rx_ctx *ctx);
  
 -/* Decrement pagecnt_bias. Set it back to INT_MAX if it reached zero. */
 +/* Decrement pagecnt_bias. Top it up by USHRT_MAX if it reached zero. */
