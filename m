@@ -1,92 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796275833;
-	b=DkoBvyNRNL+r75tun4DOpSoiyLpBBiEJ/LRpFZv2R+x3Cgzc7Pk8t62vL+TBf+C4CPZC
-	 Hvuu2DdENxfBgjpP5zhoT65/yjT3JeLWj4ma4VtN79/2Kl9vwMNyP6StxlG239ibG11eL
-	 5CsAv2Z7GwR+aYODtvclW173WX8EfJ3sprRSTd0aWa50wHU+tvzfSXOcTgLHdaaAuMK7V
-	 kc36zVgP5Njpqd8N9SymTMu9PlMKi/sN4XDTJzKvkE5hjcxUop1dYCLo0kBfT2SSSqxiQ
-	 ncI8yUnfIigX13KZCmDvN83JEB3OlupswBKNaAi5JJoS76gUq4Fl72KtSUCTc7nbUMg==
+	t=1796275846;
+	b=c0FqU1wOtl1KT8foJU00B+YyVS36NjpZYNAOVFAGxbMjbB4uU3mbWBKwU8JmQxnI3jjH
+	 6ghQweVuUgMcJNbg12GcpOicoFexxxx409PDC/N4y+olA68ZJPRwYZ5IdCjF7D9OUzZbN
+	 urF+uuwJ0UNkqpaCQjmSqjgO7+wN8bJJ91vOnBOGiERkLnMB9ii5SSENqv3fqGaiyTw4N
+	 GBkGC+N4enG/aXd4q897ilhAS/IVEUAelnzLRwOKvgB4io5DtLwoOT5FkAMKuykSLzJWp
+	 PfrmYLVE5lC4lEhdljU68+DcNysYAZOBEOqvEqu9haFSpCo6fO3xJBQ0Q5/0te61IXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796275833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796275846;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3dcVMgOx/s0sJWW2kOo4szLNoVxTlxhskpC7TrGyYuY=;
-	b=Yg30PI+8/c1xYEIzP/ROTG8cW2CDidorUZsAf1XPVcYY3PuyFOyFLXKo+1oDcrUPgvAi
-	 7gH7P2o+hj8Ju6auR/zUtUa2bj5rXS1WTBxB9T651ivx3YQfuvrs84vdc7Rm5bppatJIe
-	 39s93Tvz7SUlmuX9zsmgPKQCNjbRC74KWyqLSekNkVFucJ8C9LJYko/uff+5xrQfU6rp1
-	 9Oo5lZ156rhr4kJKyROSwq5YpKXF++BUYIJXy/xlKfd/1UUAuQeWHzrstlYHu5WPzXbYn
-	 PvzBSXMevpkaKSi2s/DgYHwGhmpQh0nKcOTIMM62d6VbjFLO1F+wDWmp1cMj+Q2Uu0A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uqgm9kMd2r2H165jOta/DUXSepbp9/S7BhvdwbSrh9g=;
+	b=HLI3aIAPwvHudP8AFvgpO9DsFlpKhPXxpgsbn9cqzyEQFe/fvPhMhudCzIpRQdL+OHXd
+	 Dy3GMvZw+lGuuCRsEccG4wMrIYwjV6H3UsB4Nl/wDxpQco1o+rRqgC7A20Cu8ZES6nN/0
+	 GvNLZI1dwIq6CRf02F5o4dQP2wbl7dPQZ10rtzDTpxz/Z8T2GdZJ+nmL5aUHHA3z2QmAI
+	 dCs3OtvB5vJNJ7G7QU+M8gjkqQKaKA75l+Myc/eZ0noDxSh7Ik6MvwugBLWLgHdbK9riL
+	 saS+Gd8xBGeJ3EzVxUARU89EwNaaL6Hhv9pyobgSqUDMJNOxp5Mz/XVrberlDPErhtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUUdG4aH;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l1OodcvS;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A04606A32D
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 05:30:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69A04606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F911606A32C
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 05:30:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F911606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUUdG4aH
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f02ee04378so108129915ad.1
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 21:30:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l1OodcvS
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f06ff94acfso69291125ad.0
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 21:30:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796275832; x=1796880632; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3dcVMgOx/s0sJWW2kOo4szLNoVxTlxhskpC7TrGyYuY=;
-        b=fUUdG4aHP6hb1A7e4unW+clEaKabHuR3qiCAromLhLliSl42CrkmZCSztnp+y8WXbR
-         pp/gIGBX+7gioHoVTTZ0KgJsWQhPECVU+q3fS+JRYpjflV7y+wJ9YIbzc3tepbIctwFd
-         37ThkVo0CsMNbqwyCn5sBEQ9Y7XbT4rNtFACkgZWw0WmcZTe6lnpyDRkAN8Od/kJhK37
-         aVUyJ1MPE2Bn1JgmRBmvpfznF4i539t3B/Chsp/fEMs4/qXKtiGuLNfzV1vJKZVN/BE+
-         2x3teEc6x3xFwZ5tkFADblbFR32aJuuKrLKzrph+19yHsnbBtH4OGp8ivNLZMGEUAZFd
-         KP2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796275832; x=1796880632;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796275846; x=1796880646; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3dcVMgOx/s0sJWW2kOo4szLNoVxTlxhskpC7TrGyYuY=;
-        b=Pxx8Qq29eOkxohgjheXSojTEC5q+gULEjdB9vX2VjSr9f3TtOsIH/7gB/5G3ZTNf5R
-         jHCzgATkx8dAkPwHVEPvjHKiexKC+/WTIxI+4KUJmmbDZ7MaMH8Jkf2MFjuPrLGvmJB7
-         TzYEj2bzxcfh7Bkb6Z/F1MQHOn4v6BsTfR81/LG9xfRe1KfkMXlXwVXKSjZhwJyCxHPT
-         ux8TNjYfv4NJ5yqewpRVkj77Aw17s2pBNBC5ecf+fqmdHnDmR0PTEip6pWS43NV3EvGT
-         Z1l1RzTu+2gGrAFPQ9xNPRWdUFqKbfEaCrayqu16/PsnPuR4wKPJQG31KPyHIgO4/Viz
-         z0lg==
-X-Forwarded-Encrypted: i=1; AL+hErGMxiJoZGrOO6OpcRjHzc6K5Tu8xEflKuvYozVFdfVygBqjaEVTiV7qWlCQaTkSCKdFysDLM5o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+T6J9ySpOLeesW5Vlh6xaLw3k+2F3PQEPJJsB3HCFmAux8dTxj
-	BKU0RcGxYkQlrOa5NjkHKgoKcT6oLNAaCRkaeD9KO8eOHiZJ1sw7Mii9EBi1wQw5
-X-Gm-Gg: AZFdTZd3L3HjAzQkzLGSzs9WTAwFwUsUoSzggq/YV6jVx4OC8nhWjU7l8qo7OGyfNw6
-	KJnJkDPObT9ypb1Chze2FzYmsuf3b/l42mokSOGX6PAfkroBFWnFAqRVEXgZ8GFqTussKHy2UN7
-	WsyABc0YmHvLulW654Vz01XnWqksA47IyjdahOq6BJAKoGqi4KAZWUIwVsw1RsWnjVn2c+0bAqi
-	X5ULhEEoG1NU9368/GHuO0NVAGYZghS7b5WIDi+cImUoDVv6Se1+zl679pFWQ+mp+lW+bY37PV5
-	xvZxV+STohFIRM+MbsPye4ea5UAGfxb/7aM1wSKr9BdIAcOfRgXRuHRCkSnjZ+7UvVpKDadoXzb
-	1vAH4N3C8Dw11Ut1H/vcCxSCdYeUj0AOaIIcQrb5audVYgtwgi8zjmZBBQqLZkVA7gxaB/EAFjm
-	MLuS0ZFUPzkz8ihHO+dbxR0TZfBbwq9qL08gknXk/Q7BGnkhfrhC+rDxvkUymqH0zlLenGDOROY
-	VCoAmPrjD51R6rjaC6GRKFTwOYnToWaQwV6LeqpJaNyVhVOXJdoBxggNeRAv1aWWtHCL417gOE9
-	V8G95hn56Ca4snkmp/H1GBF01s52J7kMQf0=
-X-Received: by 2002:a17:902:ec8a:b0:2e7:4a2f:68e6 with SMTP id d9443c01a7336-2f03f2160bbmr498560335ad.39.1796275832537;
-        Wed, 02 Dec 2026 21:30:32 -0800 (PST)
+        bh=uqgm9kMd2r2H165jOta/DUXSepbp9/S7BhvdwbSrh9g=;
+        b=l1OodcvSI/c6kPPBHjXT0v0dEp1ipiCIoFIgGTKmwHMxDcUuXmPigNVKgs49CxfNfb
+         VGDP7PNm3nJ7oTp3MNs66NF1+WM6l5sXbeJ4oEUKt4sGMqJZZEaFVATr/FMeOVMqMX5i
+         eBMOLgLOwPfNJPBoPm2hb1mQY34YBfQr4c9u4L4oXf9R9IHdvx+FbZWv8YH3bS7MaSl+
+         VChrQeXLVD9k5f+gXO0myaWxcFZDZuZ21YUJHsz2bygGAsnjUYhfKLVWaummKlh4Yn5o
+         hkDgRq0Zr/e1adfnea2LVs1G4+NzAqqxOt/2gmASuhT3FeUFTBGdGrSCTarxMLQQ7RRz
+         ehsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796275846; x=1796880646;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uqgm9kMd2r2H165jOta/DUXSepbp9/S7BhvdwbSrh9g=;
+        b=zX9vPdMZAbva/XWSe4FptSrzrXwElY0NQT41Ye3xpGRvyAGZD4lwCrvUHfF+1E3QBS
+         l7xfKGq4/pMBOzB5b6MT/GJ30xbl1DQi9NiLWjRyUhOzpeD39MVZZ2lf/VexDMucln5K
+         b1VnsdBqN3QxMwjWYdsX0/g6srfkfF5kD3tFdxri0YhMOcpnOSeE8b3XSNYp2caKjEnU
+         uWRIlf753r7sxGII7Xhgajh7yNty9Q5aa8ODoR4LVVPDF7Zp4B6zwyEkzbAA/XJPboDP
+         0WKmmjYIMqm10SoqP9pT3tYkU5SUnq4lUkJI9mfe4TSNCWkNum+Y1QNaSq1ALDMtsRqp
+         zjqA==
+X-Forwarded-Encrypted: i=1; AL+hErGuxldgjertFEjEgHAwRo1CtqVnbyHnohqTksihJQXGNGJFs9aBmrCXNYhi7LUdbHY/t8KrXv8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+m+jWMOppPUhWOWHkWOmVSXS8W9sYZzHJpQJs7edsAx2UCT72J
+	P+M1gzhB3wVShMBwNeL1ivl5WOooEFR99j4HI2/ErRGps1c9gHJmNmjg
+X-Gm-Gg: AZFdTZfcN/4AamGnWk18h+8CYVGYeAAMWUt6yFXsa6bSL0qJBcRAh0UIu3ehUZsQQa8
+	C12HVM+QKWNTKv+21BAFaQKu2mHeZ5EBxJuu86EZCIeEv3FC/GzIOGjtCP6r3SDa14z4HG62zoZ
+	4EE0c01cPRTs1s3qN/m3+jx5Ak/+39kFTt2rq8pSH6HlXmG89daIS9r+Hyb0DeqbUM5Lsn9rtRb
+	PHrHqPhjhFNzpEDgVoIIvPurbh8DUPyS9O6C2JR32r3ekf0kshh3SE7X0781Os8McN3DuY+ZXOt
+	ZKHjzhz6/tnq9+vuJ0UUdgyxSH1XCwaCNMxHkB2TExPxqRJ0n8M4udChEyYA0LrHu6jpPsyY2it
+	6kUVRkOHzdYudgs3hj/jEiXuv6eDPU08w6x5mi1OY4yct76RnDe1T5Nr6fIN2a/7AMkn3HtQUM5
+	qWDCVH8MBaglaPN8/caQuH9JwhlhLnY3qbxpeYzyyoC1OGPB0A88f0i4m4EEIrsw2WdUlP75ATJ
+	O+XBafr63OEf3Qof6IjtPSoZ/8ZPc8SEOktNtBmaeyJEBb39TozfoSH31Ouohhq45t39uS3h9Y3
+	hzRJjBRtFvTBrv50eyRiEOfffAZolWp4wWY=
+X-Received: by 2002:a17:902:e74c:b0:2ea:778e:8652 with SMTP id d9443c01a7336-2f03f118b18mr427842215ad.14.1796275845640;
+        Wed, 02 Dec 2026 21:30:45 -0800 (PST)
 Received: from hyunchul-PC02.lge.net ([27.122.242.71])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f04913a77csm205731015ad.34.2026.12.02.21.30.27
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f04913a77csm205731015ad.34.2026.12.02.21.30.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 21:30:31 -0800 (PST)
+        Wed, 02 Dec 2026 21:30:44 -0800 (PST)
 From: Hyunchul Lee <hyc.lee@gmail.com>
 To: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Hyunchul Lee <hyc.lee@gmail.com>,
 	Baolin Liu <liubaolin@kylinos.cn>,
 	ntfs@lists.linux.dev,
 	stable@vger.kernel.org
-Subject: [PATCH 1/3] ntfs: bound LZNT1 input to the bytes actually filled
-Date: Thu,  3 Dec 2026 14:30:07 +0900
-Message-ID: <20261203053010.1836576-1-hyc.lee@gmail.com>
+Subject: [PATCH 2/3] ntfs: fix premature page completion for sub-page compression blocks
+Date: Thu,  3 Dec 2026 14:30:08 +0900
+Message-ID: <20261203053010.1836576-2-hyc.lee@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261203053010.1836576-1-hyc.lee@gmail.com>
+References: <20261203053010.1836576-1-hyc.lee@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,52 +101,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The decompressor is handed the full cb_size although only the filled
-data plus the two-byte terminator is valid, so a corrupted sub-block
-length can make it consume stale bytes from the shared compression
-buffer into the page cache. Bound the input to the bytes actually
-filled, including the terminator when present.
+With a compression block smaller than a page, cb_max_page is already
+zero when the sparse and uncompressed paths decrement it to exclude
+the partial end page, and the wrap makes the unsigned loop process
+the whole page: pages are completed early or stale buffer contents
+are copied into the page cache, so later blocks lose their output.
+Only decrement cb_max_page when a full page precedes the partial one.
 
 Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
 Cc: stable@vger.kernel.org
 Signed-off-by: Hyunchul Lee <hyc.lee@gmail.com>
 ---
- fs/ntfs/compress.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ fs/ntfs/compress.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
-index c7c520d31c53..d08abde85f58 100644
+index d08abde85f58..1ebe1fe478f2 100644
 --- a/fs/ntfs/compress.c
 +++ b/fs/ntfs/compress.c
-@@ -477,6 +477,7 @@ int ntfs_read_compressed_block(struct folio *folio)
- 	struct runlist_element *rl;
- 	unsigned long flags;
- 	u8 *cb, *cb_pos, *cb_end;
-+	u32 cb_filled;
- 	unsigned long offset, index = folio->index;
- 	u32 cb_size = ni->itype.compressed.block_size;
- 	u64 cb_size_mask = cb_size - 1UL;
-@@ -670,6 +671,11 @@ int ntfs_read_compressed_block(struct folio *folio)
- 	if (cb_pos + 2 <= cb + cb_size)
- 		*(u16 *)cb_pos = 0;
+@@ -696,7 +696,8 @@ int ntfs_read_compressed_block(struct folio *folio)
+ 		ntfs_debug("Found sparse compression block.");
+ 		/* We can sleep from now on, so we drop lock. */
+ 		mutex_unlock(&ntfs_cb_lock);
+-		if (cb_max_ofs)
++		/* cb_max_page can already be zero when the cb is smaller than a page. */
++		if (cb_max_ofs && cb_max_page)
+ 			cb_max_page--;
+ 		for (; cur_page < cb_max_page; cur_page++) {
+ 			page = pages[cur_page];
+@@ -734,7 +735,8 @@ int ntfs_read_compressed_block(struct folio *folio)
  
-+	/* Valid input is only the filled data plus the terminator, if any. */
-+	cb_filled = cb_pos - cb;
-+	if (cb_pos + 2 <= cb + cb_size)
-+		cb_filled += 2;
-+
- 	/* Reset cb_pos back to the beginning. */
- 	cb_pos = cb;
- 
-@@ -782,7 +788,7 @@ int ntfs_read_compressed_block(struct folio *folio)
- 		ntfs_debug("Found compressed compression block.");
- 		err = ntfs_lznt1_codec_ops.decompress_pages(pages, completed_pages, &cur_page,
- 				&cur_ofs, cb_max_page, cb_max_ofs, xpage,
--				&xpage_done, cb_pos, cb_size - (cb_pos - cb),
-+				&xpage_done, cb_pos, cb_filled,
- 				i_size, initialized_size);
- 		/*
- 		 * We can sleep from now on, lock already dropped by
+ 		ntfs_debug("Found uncompressed compression block.");
+ 		/* Uncompressed cb, copy it to the destination pages. */
+-		if (cb_max_ofs)
++		/* See the sparse cb case above for the cb_max_page guard. */
++		if (cb_max_ofs && cb_max_page)
+ 			cb_max_page--;
+ 		/* First stage: copy data into destination pages. */
+ 		for (; cur_page < cb_max_page; cur_page++) {
 -- 
 2.43.0
 
