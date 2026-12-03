@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290357;
-	b=nF8yOW8eBFPnThrQXEIlOtog1FhMAeDMNXdWE/xRDlbFqqHnUjRKSjWaemOu0Uvv8nTv
-	 mMMnuqrePT9IthZx40TTVbgn5em5vxPshzrVpwLe7OIlnHd5ghTXSt/Xh8Bhi282NaRqt
-	 Kbo1D0Lv2gE2icg23najZ5dN+ZpVtpqmz4Ilfcw8mg2GPH/iwbsYwnes0pb8luUiFqB+w
-	 YX1Jjptpx6neO2VBEOK78vmDwMdIGoXY/r6crNhEIYG4UDufSy8umWSLcUpYah9SbLclA
-	 5ZTT1e/G3FlFohKobbZ6y4KkwlI0l/By9dLTxKMgVF2lIV6Z8kkvsXSVIEkCPJUBuYA==
+	t=1796290364;
+	b=0+p+shoZrHbfJcRiK8D6PCQx4YihTU5yyrY1686svYI60m2B43Q5BRX+/WiRahSWCU9l
+	 Oki7gncT7HmkR9Wz/vHwMtfYV0fCSriSsZdIRDCep+8aMIZBEinP4O8WCUI7yPWFEpPr9
+	 w7bAKtShMWo+b/nRp7CTrnkleHAXSHNI3FBo16g8sFYpgp0AcVOFUGh0/1lnFX7itPvaH
+	 oVCXXmZXsiMUVIa70K5vqR0DUZD94KuVNMaRxoQ+pbEQ0rgH4RiMNn1V7J4rosOzTQpyd
+	 KsrhK6wjc50rnusBTbyRDF3kRSS/8txpgUfnQbv7eUUPYvnPTWcMLBOCyTYoP6stONg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290364;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tvYtMTGZL02WpUUi2tRDjbuO30lv3+huSXZwEKrDJRI=;
-	b=4oSuKN4162fM5Bc06LxoDiO4k1Zlv7i/krJl9CQB8t8/th2L5AzvpFM/mmbaIZUAIycb
-	 VslQHT1P/VIZfN9diTgT0wNPx3KDgXso3N17lX1GXxRkta63SOkCxEHzEr1zM4qS5iRBl
-	 sGBJOQncYKvBs+jpxdPBxXkmxJGcmZZRO8FMBt87ZdXuf0XTMmk6S0fVB7R1pFfSN5VvK
-	 YJCOAz5JLhuzX7CwdlE6zazdNuoXBZ3MEPdUn/pCb4CgsiRfPERpKsEhA8oM/bPR2zdNK
-	 wtmhPwbIcuK7Env1GbCYSjB4okqwscBhCbtuOjZIZptrMThThek0kSwo6lCEQx8m21Q==
+	bh=UJc0JWE204nZKYXEF+rPrTwEWG28TCfCmlgT2fGhOk8=;
+	b=eeZoR5hDqcBdaaCRzLFii1DrwQrvEk4AZVAyU7jFMSMcp6XaOJpRWfMS/9LLv28PCT4A
+	 Gt0KzH6a+PSxVW4Xj7HAxeWSFmOvT3d/JMZczh8u4Cgm2AJvhL5SUfZSpFQDVxGXXnsXW
+	 0m27Z1CJOl+DXxHb1mXpmYOZLBlGv+5WOzcwETS7J3iZyRVLSpo1DE97I0VnXjAl/0rNG
+	 LmNxrMzW0YlnPeh9bS298+x6qREpLIIJmm22ZgxZyjoBw5wllHQEPkOw51HGIQByty4eN
+	 CZiVhvPWReEi6C/Q3L1ExJNPZD7jI8NjikxhBJ5xvclIH4EkrtXnawMDpYllAUJG+Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J/BqK3zU";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlpLPj9t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B0BC606A330;
-	Thu,  3 Dec 2026 09:32:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F9D4606A685;
+	Thu,  3 Dec 2026 09:32:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/BqK3zU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34EC01F00898;
-	Thu,  3 Dec 2026 09:32:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlpLPj9t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEE081F00893;
+	Thu,  3 Dec 2026 09:32:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796290357;
-	bh=tvYtMTGZL02WpUUi2tRDjbuO30lv3+huSXZwEKrDJRI=;
+	s=k20260515; t=1796290363;
+	bh=UJc0JWE204nZKYXEF+rPrTwEWG28TCfCmlgT2fGhOk8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J/BqK3zUlKqq6kJtSaXUmK4T1EeDm0HSts8vGMtrgYuGkbhOBSOdusa/4t8qN9a/j
-	 Q/oc6ZV4fNhbaAg9Uuns+o6b4xOs1BZa8kiqFSwfbyol482mkSiPPn8fqLGKe4kU8r
-	 N5cdgVixgsAUZPC2q6qt/8Cjs0m9yABAiLhlt6Rcevwkacrc3hc6Wpbc+gJcshvrJx
-	 /F1K81gKCW+e2OV2cQr4ThPTzM8GjtWtA6tc5CcOEgOOrVWGwbrNrYwqXnwQ/K/30O
-	 FL5nwTpr3I8XghhL2LDzCbJ95FPfBq++918JLpZ5MeoY89kx0TOWvyemUUyj5ODn7T
-	 LZUowMu2Efi/g==
+	b=BlpLPj9twdm/PUM+vKn3M+E9IijRMGEZrfh7zWpunM/BN0iyr7UKts4wN4GsjkGea
+	 5LvsLiOBSopxCQDLD914OT7Fn1OiBklOVWofgHxyn6L82KDiiuKuS4FnYMWBENfHOG
+	 x09i/Bq4R2A6zq2XLfncF6CpaHOYTGpQlERMfySdMeuMXWsmhohMJhrscyOKE3+jx2
+	 MKegAZkuqnA4lHl0XdJnw+yJDULB+DbSLmAEFgqIp26ZO6eaFPOwWpGcrE64uag2De
+	 /cVXur0FCY9AtF0N1mk7IEBsjLDWSG5gaYfuw2FyHVwbRRILMXd7EmZnSfegrohEGx
+	 lTrZ+hPvZWpew==
 From: Claudiu Beznea <claudiu.beznea@kernel.org>
 To: lpieralisi@kernel.org,
 	kwilczynski@kernel.org,
@@ -51,11 +51,10 @@ Cc: claudiu.beznea@tuxon.dev,
 	linux-renesas-soc@vger.kernel.org,
 	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
 	stable@vger.kernel.org,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
 	Wolfram Sang <wsa+renesas@sang-engineering.com>
-Subject: [PATCH 1/6] PCI: rzg3s-host: Follow hardware manual clock/reset initialization order
-Date: Thu,  3 Dec 2026 11:32:19 +0200
-Message-ID: <20261203093224.247349-2-claudiu.beznea@kernel.org>
+Subject: [PATCH 3/6] PCI: rzg3s-host: Create the INTx IRQ domain before setting the chained handlers
+Date: Thu,  3 Dec 2026 11:32:21 +0200
+Message-ID: <20261203093224.247349-4-claudiu.beznea@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203093224.247349-1-claudiu.beznea@kernel.org>
 References: <20261203093224.247349-1-claudiu.beznea@kernel.org>
@@ -72,154 +71,71 @@ Content-Transfer-Encoding: 8bit
 
 From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 
-The RZ/G3S PCIe hardware manual specifies that the clocks must be enabled
-before the reset signals are deasserted during initialization.
+rzg3s_pcie_init_irqdomain() installs the chained INTx handlers before
+creating the INTx IRQ domain. Since irq_set_chained_handler_and_data()
+also enables the interrupt, an INTx interrupt arriving in between is
+handled by rzg3s_pcie_intx_irq_handler() while host->intx_domain is
+still NULL, which could lead to a NULL pointer dereference. This was
+identified by code inspection.
 
-Follow this sequence in the probe(), suspend(), and resume() paths to
-match the hardware requirements and avoid potential issues.
+Move the IRQ domain creation before the loop that installs the chained
+handlers.
 
 Fixes: 7ef502fb35b2 ("PCI: Add Renesas RZ/G3S host controller driver")
 Cc: stable@vger.kernel.org
-Reviewed-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Tested-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 ---
 
 Changes since [1]:
 - collected tags
+- adjusted the patch description as suggested in the review process
 
 [1] https://lore.kernel.org/all/20261019065025.2146539-1-claudiu.beznea@kernel.org
 
- drivers/pci/controller/pcie-rzg3s-host.c | 40 +++++++++++++-----------
- 1 file changed, 21 insertions(+), 19 deletions(-)
+ drivers/pci/controller/pcie-rzg3s-host.c | 22 ++++++++++------------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/pci/controller/pcie-rzg3s-host.c b/drivers/pci/controller/pcie-rzg3s-host.c
-index 2c2ee9d4d324..1dbe2a2a4bf1 100644
+index 66a5adf9db7e..201888f1f525 100644
 --- a/drivers/pci/controller/pcie-rzg3s-host.c
 +++ b/drivers/pci/controller/pcie-rzg3s-host.c
-@@ -1884,10 +1884,6 @@ static int rzg3s_pcie_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto sysc_signal_restore;
+@@ -1024,6 +1024,16 @@ static int rzg3s_pcie_init_irqdomain(struct rzg3s_pcie_host *host)
+ 	struct platform_device *pdev = to_platform_device(dev);
+ 	int i, ret;
  
--	ret = rzg3s_pcie_power_resets_deassert(host);
--	if (ret)
--		goto sysc_signal_restore;
--
- 	pm_runtime_enable(dev);
- 
- 	/*
-@@ -1898,12 +1894,16 @@ static int rzg3s_pcie_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto rpm_disable;
- 
-+	ret = rzg3s_pcie_power_resets_deassert(host);
-+	if (ret)
-+		goto rpm_put;
++	host->intx_domain = irq_domain_create_linear(dev_fwnode(dev),
++						     PCI_NUM_INTX,
++						     &rzg3s_pcie_intx_domain_ops,
++						     host);
++	if (!host->intx_domain) {
++		return dev_err_probe(dev, -EINVAL,
++				     "Failed to add irq domain for INTx IRQs\n");
++	}
++	irq_domain_update_bus_token(host->intx_domain, DOMAIN_BUS_WIRED);
 +
- 	raw_spin_lock_init(&host->hw_lock);
- 
- 	ret = rzg3s_pcie_host_setup(host, rzg3s_pcie_init_irqdomain,
- 				    rzg3s_pcie_teardown_irqdomain);
- 	if (ret)
--		goto rpm_put;
-+		goto power_resets_assert;
- 
- 	bridge->sysdata = host;
- 	bridge->ops = &rzg3s_pcie_root_ops;
-@@ -1918,12 +1918,13 @@ static int rzg3s_pcie_probe(struct platform_device *pdev)
- 	clk_disable_unprepare(host->port.refclk);
- 	rzg3s_pcie_teardown_irqdomain(host);
- 	host->data->config_deinit(host);
-+power_resets_assert:
-+	reset_control_bulk_assert(host->data->num_power_resets,
-+				  host->power_resets);
- rpm_put:
- 	pm_runtime_put_sync(dev);
- rpm_disable:
- 	pm_runtime_disable(dev);
--	reset_control_bulk_assert(host->data->num_power_resets,
--				  host->power_resets);
- sysc_signal_restore:
- 	/*
- 	 * SYSC RST_RSM_B signal need to be asserted before turning off the
-@@ -1944,10 +1945,6 @@ static int rzg3s_pcie_suspend_noirq(struct device *dev)
- 	struct rzg3s_sysc *sysc = host->sysc;
- 	int ret;
- 
--	ret = pm_runtime_put_sync(dev);
--	if (ret)
--		return ret;
--
- 	clk_disable_unprepare(port->refclk);
- 
- 	/* SoC-specific de-initialization */
-@@ -1960,13 +1957,19 @@ static int rzg3s_pcie_suspend_noirq(struct device *dev)
- 	if (ret)
- 		goto config_reinit;
- 
--	ret = rzg3s_sysc_config_func(sysc, RZG3S_SYSC_FUNC_ID_RST_RSM_B, 0);
-+	ret = pm_runtime_put_sync(dev);
- 	if (ret)
- 		goto power_resets_restore;
- 
-+	ret = rzg3s_sysc_config_func(sysc, RZG3S_SYSC_FUNC_ID_RST_RSM_B, 0);
-+	if (ret)
-+		goto rpm_resume;
-+
- 	return 0;
- 
- 	/* Restore the previous state if any error happens */
-+rpm_resume:
-+	pm_runtime_resume_and_get(dev);
- power_resets_restore:
- 	reset_control_bulk_deassert(data->num_power_resets,
- 				    host->power_resets);
-@@ -1976,7 +1979,6 @@ static int rzg3s_pcie_suspend_noirq(struct device *dev)
- 	data->config_post_init(host);
- refclk_restore:
- 	clk_prepare_enable(port->refclk);
--	pm_runtime_resume_and_get(dev);
- 	return ret;
- }
- 
-@@ -2005,18 +2007,18 @@ static int rzg3s_pcie_resume_noirq(struct device *dev)
- 			goto assert_rst_rsm_b;
+ 	for (i = 0; i < PCI_NUM_INTX; i++) {
+ 		char irq_name[5] = {0};
+ 		int irq;
+@@ -1045,18 +1055,6 @@ static int rzg3s_pcie_init_irqdomain(struct rzg3s_pcie_host *host)
+ 						 host);
  	}
  
--	ret = rzg3s_pcie_power_resets_deassert(host);
-+	ret = pm_runtime_resume_and_get(dev);
- 	if (ret)
- 		goto assert_rst_rsm_b;
+-	host->intx_domain = irq_domain_create_linear(dev_fwnode(dev),
+-						     PCI_NUM_INTX,
+-						     &rzg3s_pcie_intx_domain_ops,
+-						     host);
+-	if (!host->intx_domain) {
+-		ret = -EINVAL;
+-		dev_err_probe(dev, ret,
+-			      "Failed to add irq domain for INTx IRQs\n");
+-		goto teardown_intx;
+-	}
+-	irq_domain_update_bus_token(host->intx_domain, DOMAIN_BUS_WIRED);
+-
+ 	if (IS_ENABLED(CONFIG_PCI_MSI)) {
+ 		ret = rzg3s_pcie_init_msi(host);
  
--	ret = pm_runtime_resume_and_get(dev);
-+	ret = rzg3s_pcie_power_resets_deassert(host);
- 	if (ret)
--		goto assert_power_resets;
-+		goto rpm_put;
- 
- 	ret = rzg3s_pcie_host_setup(host, rzg3s_pcie_msi_hw_setup,
- 				    rzg3s_pcie_msi_hw_teardown);
- 	if (ret)
--		goto rpm_put;
-+		goto assert_power_resets;
- 
- 	return 0;
- 
-@@ -2024,11 +2026,11 @@ static int rzg3s_pcie_resume_noirq(struct device *dev)
- 	 * If any error happens there is no way to recover the IP. Put it in the
- 	 * lowest possible power state.
- 	 */
--rpm_put:
--	pm_runtime_put_sync(dev);
- assert_power_resets:
- 	reset_control_bulk_assert(data->num_power_resets,
- 				  host->power_resets);
-+rpm_put:
-+	pm_runtime_put_sync(dev);
- assert_rst_rsm_b:
- 	rzg3s_sysc_config_func(sysc, RZG3S_SYSC_FUNC_ID_RST_RSM_B, 0);
- 	return ret;
 -- 
 2.43.0
 
