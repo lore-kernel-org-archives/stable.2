@@ -1,49 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298317;
-	b=PnWQp2YhE10l6hDoQtm+7QpulXIOlMypf/uTJw/toLGQVUc/iF36l3dWcggEkgT4hiTN
-	 25MEGNJ+ZO1iAFAT4ey6+LBK84Roo61/vpEF/AAbVCXaMEhoX2k1jMtTKpnrPvgn3h31a
-	 VLPE3qQqI9QQvsEctDxc9EPl2C08LQiTJzVwve/EKRJ6svTdjM8JOgSwBG33BfKMBkyLb
-	 9QV9f+cCByMIVbnHQ7HBK3eoLrSWbNZqgYMzZayjcXAExTNqKkSZCvT/4MkZvWRHlzCe3
-	 UyoTHWAnQ52hBTqs9RsuyOv0bxCiaXPZLr1aIc1MJDsC8oBrxwHpTZqP3+YbwAkiBFQ==
+	t=1796298669;
+	b=lvhgIg3ll4CJeHXw+eRiQirVukzK4FjgiTnFw9Rg5UnpkLRXrmZzccwFc/obXpItno7Q
+	 mkDGNqjGN5U0G/PVfxJ3kfMCYuFhSi/Xq/ZIVTORjolEmpvIfe/VImBf2a7HgjQ5tLvP6
+	 T85SkyzUM1MdRiOwgrA1N1utQXXD8iSgVxO4Lzv1WGoZuoTr7XKypZ+N+OtjHCiSK4fJA
+	 eoWbf0nzajf3xexMhen64L8isBkmXeGXpxfxDQK56aSZTwC8QTLh2OqCxxMtwIf3umcpg
+	 a0qeJN8ZUBrXWOZrPM7r/zajW4UJ9wXrYwURYeRTZyKmvSYjadA1g/zqToPmCX6do+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298317;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=N38+IOUtU53rSQkPL04N2mVDq+msI/K6d6oI3YijaYc=;
-	b=VR8PqWqqzjTG9RlZ++krSl1zVqJIhWtCZWQx/etAgwlVGGbjgR8vPQwfTFVoefGs/cqN
-	 RUZSZa4/gADGftUYNOJOTE1i+ubjzWzrTNVYfu/yQrRTSTzvwPYEyARLIwaykETJUbBPv
-	 P7VT1Cwkemovsod+5YlglrzUhxxeBZkIJlnWvQpb30LRxFLb/NS0O7ZMQA/OFb/IHiwkc
-	 5saWG1ahQAP2MSZ58rjN149sBztq+goq9k7E2Xt3HHWCNApyEOTjPDD92GmHNb4VCcpA5
-	 Uqwx8bEx80xrVKYQwOeTT1KXtZYn3lliERfSRlAHIPHV+K2UOLBA9PUNzMAWhnlwPRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298669;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=TL50zZn50Md1YY/0aLT3lyUTuP6ZW1im4G2vaxqFhhI=;
+	b=Xx1cZZMB+Ww93hUHm0+PpxKVTUoWZRsCcaTsSX9qFfrHlegKHk5zsVbS/Lp14cn53Faj
+	 jc+UoREg1WG0QtCzA2UW34SHz0sVuEiR6Ai5Fad9L28HgJ9bGc4t4LkjSYF0aHeHeNUis
+	 ugk1apxb80l8w2Ku65faJ55bDXDrdRtYsSkXMgvKDHKmM75sPS9dClC2OtV2uwXLsUYXi
+	 B9A8990q2zlO92IOftW4NwIp7/jwt7CJu49Fyh7SnU+LVSzC1aamEAq73HpclELMilN2p
+	 5dDnQ3FlvP/GKgAXutP34x28XV9Ug8p0NRfWoyUfImgBC/GbfjTk/twzAJDV0lVLLXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N/hOmESd";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=H2z8jmFt;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h1yX+n5x;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6777C606A32C;
-	Thu,  3 Dec 2026 11:45:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D1F606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 11:51:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27D1F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/hOmESd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20E211F00896;
-	Thu,  3 Dec 2026 11:45:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298317;
-	bh=N38+IOUtU53rSQkPL04N2mVDq+msI/K6d6oI3YijaYc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=N/hOmESdQioDYQQD+XS9Hx+tZ88s8LTORa4lAMaYmKUBt/dAFsX1buIQoCAy1YtiG
-	 YHLYjY6ESCOiGNKF0G8JY9yEjIyUc0/hhdVGA4OYpi12d3x2RZLChrvr0QOOAwwJMf
-	 X9s7Wm+Cu7sYVGkcPxjNiRZhP8gpMOxU/xwZeM+VRWmVHxNZSiB7uFdrnIDoNBlBH5
-	 xrF0Ue2qdEhMsJzUl4AOpx8KshNR4ejDfHVV8LsMTFAp/ZpYN9RQio7R1rwjlLFato
-	 OoEfyApAvCi/xG0y1LQ5Q//auNh/FYQFK6olyyT6YD+43cRMuDTCDMeXJfX6SGHryP
-	 RllSFV0Uqwt2A==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:53 +0100
-Subject: [PATCH v2 30/35] mm/hugetlb: unshare PMDs of a split VMA if
- allocating its lock fails
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=H2z8jmFt;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h1yX+n5x
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AGRB22692216
+	for <stable@vger.kernel.org>; Thu, 3 Dec 2026 11:51:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=TL50zZn50Md1YY/0aLT3lyUTuP6ZW1im4G2
+	vaxqFhhI=; b=H2z8jmFtEpFlspx+wA1K/qqfbE+RwI7yCXkQd42lGj6ow3i0TG2
+	TqPsMQhwoMm12kGtIYCmumcqblP3eVIUAmMGaRaFFf4f+5fAIT7uXISkoph7bC8g
+	xyXip6yZ89Uu6obLCcsbPCPUUQ1UfCQTyQsFfL9nCIKHwP1KIYfIzAdMpJFBBLYB
+	RzABWWcH51tIpsSQAa8otT4EUPHWILpYMLC4l7xd+lMyavwFhYC5G/h3RlBiF5CR
+	P4qgYcL6aZ9Y1PUHODVDqyzWqs4vgUC0jo04H+5mtnNV6TWFYF3QKef46dFwGsiD
+	Qe8IM45so07plEKEQ6crlPIe7igHST719pA==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb28g9mms-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Thu, 03 Dec 2026 11:51:08 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f5844e383so2106483085a.1
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 03:51:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796298667; x=1796903467; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TL50zZn50Md1YY/0aLT3lyUTuP6ZW1im4G2vaxqFhhI=;
+        b=h1yX+n5xQ/+wWGhf1xAjS0h9SDFBM93Nzc1tJCfnONLvBa/NeyqAkzDbzpTSmOJDof
+         qLZ4/jliPqx+UuBO4RT882H5ooV28aar95F1dfwOoDKzGnGBe3naorptvtGrftrSghoU
+         bdX7kO/k/s1fGeEZqxPvJWkU3sSqpFHg2YVq02Q3TnT2So5e5isUHriiY9TTfyjvsIwI
+         4Be6p690Agei4HHFU9QI/EwoopAPj5aAeXTvRVbIKMGTjBs3xH0LO2xnJxQYfyoxi0pe
+         xErhKhuyzhIqXEYjvLJQieHaCHJIPxe1gBqySNif5U/LY9M3kMUNU8nX5ncH70Bo8YsQ
+         PPjg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796298667; x=1796903467;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TL50zZn50Md1YY/0aLT3lyUTuP6ZW1im4G2vaxqFhhI=;
+        b=jxCnk9WH5bL3hqrwxczt8QGsKvhRQX5F1+2s98WQKOJG3IlsgHt5dOv42WNtUEgZwR
+         x2rHTZu1HjfixOoWGhlc1X0MbYeqGeQFdQSCo5Qyn/hj8arlxyMaT6j4EObFaDaiMub3
+         pat3/ADleC0gY6AHkGFaQFACI9xGrHg6p2/9+lqQWaN4h6FLjeNNQfGwPVv2nIPw+8V8
+         CwxB/WPSCgJHLDmQdyKVEnrYOp8rfoQwHHzOn4m9enBvazZS+JxXEDLit2qXYpDXGkzF
+         0rPZnAok5fNnb8Iwdjqd7ZUOxYIUOAzEQl2W03Fq+YaNK+fqnhX2LnONISatJjS38rro
+         1Gug==
+X-Forwarded-Encrypted: i=1; AL+hErHAqY25E2HOdzWY8ct5rbW8aBWN7jxuMgBeugVh1VRhAcCkb5u1/MVHTF9ncDBtC2U26UbHxYg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/s0fc1GzZuiCuwt0nJ62Sn/lEVnDe9Dx7eUPhQMl0SmAE34U+t
+	VIQcjH4Fxdu7kDWH2Y4d8i+7UY4OS7wFHG2Fc1Oc7I7/1ikPqioj96kz0yGe6Na3Xb+P96O9OVz
+	Ejfrrak9w1AzSbwOWuHKykCPp5LxRA/weldeRcyFlDQnUwi4q2gEL0JCFqHY=
+X-Gm-Gg: AZFdTZeCZLmO+ut6leBMxPzRXH9jSI+XWokHZ8sGlunVODbDYUd+iagjDK1UpCrm6LW
+	pSir/kG9lroXZrop+KtczpY9ZmYs5m8xDV5w2kzRjQZRcurL3vLMam8+PYWjMHWAYm150UyU0ME
+	uT2Weq2pYppZxSPL5PCZjdaFxnv5Ma6dwbVK8FrSd3+lkip7qRuSakGrMFuw1Lmvtb6MshqNGN2
+	S3XKCHN3/7D2kvgDuT/lYPa4usQebrStkuLQuqANyimhTBoolOL8PyLodqWbbS43wbsemUpQxD0
+	nApsjmpVDDdDzsxW7DpZ5nM/m0ma/FKDz8JwOzJzm9KXbIOzVOwzop0AKJMaWI4wluZVK8cYZAM
+	Zdpb5sIQ27Vd+NZJuTtfZbn8bUmSevJ1+WVoZWJjgWEkyIQL+6lvF639sxOhDiLFVEstkQ/vnxU
+	IrIpkup9uIlLeVXGgtxkKOD7EFyqSC/ek=
+X-Received: by 2002:a05:620a:258b:b0:93f:633b:ee13 with SMTP id af79cd13be357-949ba965a39mr7831822485a.28.1796298667156;
+        Thu, 03 Dec 2026 03:51:07 -0800 (PST)
+X-Received: by 2002:a05:620a:258b:b0:93f:633b:ee13 with SMTP id af79cd13be357-949ba965a39mr7831819585a.28.1796298666654;
+        Thu, 03 Dec 2026 03:51:06 -0800 (PST)
+Received: from uffe-tuxpro14.. (h-178-174-189-39.A498.priv.bahnhof.se. [178.174.189.39])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfe25asm1447341366b.11.2026.12.03.03.51.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 03:51:05 -0800 (PST)
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+To: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+        Saravana Kannan <saravanak@kernel.org>,
+        "Rafael J . Wysocki" <rafael@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        driver-core@lists.linux.dev
+Cc: Ulf Hansson <ulf.hansson@oss.qualcomm.com>, linux-pm@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org
+Subject: [PATCH] driver core: Fix potential use-after-free for devs in deferred_sync list
+Date: Thu,  3 Dec 2026 12:50:53 +0100
+Message-ID: <20261203115053.300760-1-ulf.hansson@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,216 +122,162 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-30-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
- Jinmeng Zhou <jinmengzhou22@gmail.com>, 
- Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
- Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Andy Whitcroft <apw@canonical.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6125; i=david@kernel.org;
- h=from:subject:message-id; bh=eApEWLAZ1zdY6mEEFEZVs1AksN/fgAmg0CmZ+Z/enrc=;
- b=kA0DAAgWx+nLGEVVu3kByyZiAGsRVH2iZa1B5A1DSN2z19TWWufHK4IJlZ+BK3KAUDrpWTOUU
- Ih1BAAWCAAdFiEEUlPfMOnprn17Rg4Dx+nLGEVVu3kFAmsRVH0ACgkQx+nLGEVVu3mJEAEAu+h0
- QJ1u/eqE/KKsrbrAjd+R5yWi/2yJIa+2yCqq3UcBAIXhlSwSnzGiMCQ0292J8XEuZNkdlqPo4bj
- O4rHUUWAC
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: hoSi7dcrp1mVxWwqodX8MwwLwFfSHy3q
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0NyBTYWx0ZWRfX1NrhOZvy9CPy
+ chh0Wfjj9Y+Wbcb0NkgYvF+ifj6rZqgCoYoxd1puaJLMucDxLTNUSQ3QnFPt98hVkkiSg8q3Jko
+ SfqUWtojWYFkzQLXOSWcKI8FoeB+zx1vO3DQ37ige9kZ1BXiFTlTuDl/6zUzCs+PtJexGjf3JSb
+ SSg6+r5Xu7KvBf6YYFEz0QdVagyhU+mhymtKoY2rqEcbHghA6zGsrTE+E8tCdrURMzjjwhlx4tn
+ ZvetZpf7XJITuwmKblEtCV1IR0n81c4L/CjoOYSAetucUs+jaHQeTV5zgjGgehixNYLT2fMgmZL
+ uBhuYviExCkoIpGStpgCHiBO8UKa4VJXrjrC2i73JAgbDyB/6TOMZj3Lc/p/+e5OL98lDsLI9ct
+ 8j3X9nxw27ivhVWwos13j4iPuq6CEyUiBWQpYajdnwn3vKwfk6edci3GLQZ3HerlheEMcTQmPJ6
+ D+y2JNZn2Qb2YJtTVsw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0NyBTYWx0ZWRfX7Yu/9ANEjTI/
+ 4FT+4Yt0ATIkaW4pYcdjuHWSNieKcKXpARu9rAEdkoxPE1cfgyPO+Q3+9cQ9k72JM6QhaArSN3h
+ wRfgtA1SBvDTSzfc2ixQVZVtkJ0AWVc=
+X-Proofpoint-GUID: hoSi7dcrp1mVxWwqodX8MwwLwFfSHy3q
+X-Authority-Analysis: v=2.4 cv=Za+IpcVA c=1 sm=1 tr=0 ts=6b1157ac cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=h7aNHqOhPKB91FvYUefsSA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=suWpT-ggreXudhtGGVgA:9 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 spamscore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 priorityscore=1501 lowpriorityscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030047
 
-From: Chris Mason <mason@kernel.org>
+In case sync_state has been temporarily paused, a supplier device may be put
+on the deferred_sync list to be handled when sync_state is resumed. The
+device could be removed before that happens, which would lead to a
+use-after-free.
 
-If we split a VMA that has shared PMD page tables mapped, and allocating
-the hugetlb VMA lock for the new VMA fails, a fault in the new VMA can
-race with a hole punch and access page tables that were already freed.
+Fix this by holding a reference to the device while it's on deferred_sync
+list. Let's drop the reference when it's removed from the list in
+device_links_supplier_sync_state_resume() or from
+device_links_driver_cleanup().
 
-__split_vma() calls hugetlb_vm_op_open() for the new VMA, which
-allocates its hugetlb VMA lock in hugetlb_vma_lock_alloc(). If that
-allocation fails, the new VMA is left without a lock.
+Now as dev->links.defer_sync is shared between deferred_sync and the
+transient lists used to call sync_state, the two cases can't easily be
+distinguished when deciding who owns the reference for the device. Let's
+therefore add a separate list node, links.sync_list, for the transient
+lists, so each node and its reference have a single owner.
 
-A VMA that has shared PMD page tables needs the hugetlb VMA lock, since
-the lock synchronizes huge_pmd_unshare() with concurrent page table
-walks, including faults.
-
-want_pmd_share() and page_table_shareable() prevent new sharing without
-the lock, but a split leaves previously shared page tables in place for
-the new VMA, and hugetlb_vm_op_open() can't currently return an error if
-the allocation fails.
-
-This can, for example, happen for an OOM victim. Then, nothing prevents
-a hole punch from unsharing the page table of the new VMA while a fault
-in the new VMA is still using it, and the last other sharer from freeing
-it:
-
-    fault in the new VMA             hole punch, then munmap()
-    ====================             =========================
-    hugetlb_vma_lock_read()
-      no lock, does nothing
-    huge_pte_alloc()
-      pointer into shared table
-    folio_zero_user()
-                                     hugetlb_vma_trylock_write()
-                                       no lock, returns 1
-                                     huge_pmd_unshare(new VMA)
-                                       pud_clear()
-                                     last sharer frees the table
-    huge_pte_lock()
-    set_huge_pte_at()
-
-Let's fix it by unsharing the PMD page tables of a new VMA that has no
-lock. Also, exit hugetlb_split() early if the original VMA has no lock,
-as it cannot have shared PMD page tables then.
-
-This has low urgency, as it requires allocating the hugetlb VMA lock to
-fail during a split, which is practically only possible for OOM victims,
-and a race with a hole punch.
-
-Fixes: 131a79b474e9 ("hugetlb: fix vma lock handling during split vma and range unmapping")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: return early if the original VMA has no lock, adjust comment
-  and description ]
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
 ---
- include/linux/hugetlb.h           |  6 ++++--
- mm/hugetlb.c                      | 17 ++++++++++++++++-
- mm/vma.c                          |  2 +-
- tools/testing/vma/include/stubs.h |  3 ++-
- 4 files changed, 23 insertions(+), 5 deletions(-)
+ drivers/base/core.c    | 25 ++++++++++++++-----------
+ include/linux/device.h |  2 ++
+ 2 files changed, 16 insertions(+), 11 deletions(-)
 
-diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
-index 49dad5ae57512..aea18895e1459 100644
---- a/include/linux/hugetlb.h
-+++ b/include/linux/hugetlb.h
-@@ -274,7 +274,8 @@ long hugetlb_change_protection(struct vm_area_struct *vma,
- 		unsigned long cp_flags);
- void hugetlb_unshare_all_pmds(struct vm_area_struct *vma);
- void fixup_hugetlb_reservations(struct vm_area_struct *vma);
--void hugetlb_split(struct vm_area_struct *vma, unsigned long addr);
-+void hugetlb_split(struct vm_area_struct *vma, struct vm_area_struct *new,
-+		unsigned long addr);
+diff --git a/drivers/base/core.c b/drivers/base/core.c
+index 44f79f427b6b..693c5d645f83 100644
+--- a/drivers/base/core.c
++++ b/drivers/base/core.c
+@@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struct device *dev,
+ 	 */
+ 	dev_set_state_synced(dev);
  
- unsigned int arch_hugetlb_cma_order(void);
+-	if (WARN_ON(!list_empty(&dev->links.defer_sync)))
++	if (WARN_ON(!list_empty(&dev->links.sync_list)))
+ 		return;
  
-@@ -457,7 +458,8 @@ static inline void fixup_hugetlb_reservations(struct vm_area_struct *vma)
- {
+ 	get_device(dev);
+-	list_add_tail(&dev->links.defer_sync, list);
++	list_add_tail(&dev->links.sync_list, list);
  }
  
--static inline void hugetlb_split(struct vm_area_struct *vma, unsigned long addr) {}
-+static inline void hugetlb_split(struct vm_area_struct *vma,
-+		struct vm_area_struct *new, unsigned long addr) {}
+ /**
+@@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct list_head *list,
+ {
+ 	struct device *dev, *tmp;
  
- #endif /* !CONFIG_HUGETLB_PAGE */
+-	list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
+-		list_del_init(&dev->links.defer_sync);
++	list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
++		list_del_init(&dev->links.sync_list);
  
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index e529994ee9f73..1c7259d80615e 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -4909,7 +4909,8 @@ static int hugetlb_vm_op_split(struct vm_area_struct *vma, unsigned long addr)
+ 		if (dev != dont_lock_dev)
+ 			device_lock(dev);
+@@ -1278,12 +1278,9 @@ void device_links_supplier_sync_state_resume(void)
+ 		goto out;
+ 
+ 	list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sync) {
+-		/*
+-		 * Delete from deferred_sync list before queuing it to
+-		 * sync_list because defer_sync is used for both lists.
+-		 */
+ 		list_del_init(&dev->links.defer_sync);
+ 		__device_links_queue_sync_state(dev, &sync_list);
++		put_device(dev);
+ 	}
+ out:
+ 	device_links_write_unlock();
+@@ -1300,8 +1297,10 @@ late_initcall(sync_state_resume_initcall);
+ 
+ static void __device_links_supplier_defer_sync(struct device *sup)
+ {
+-	if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup))
++	if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)) {
++		get_device(sup);
+ 		list_add_tail(&sup->links.defer_sync, &deferred_sync);
++	}
+ }
+ 
+ static void device_link_drop_managed(struct device_link *link)
+@@ -1587,7 +1586,10 @@ void device_links_driver_cleanup(struct device *dev)
+ 		WRITE_ONCE(link->status, DL_STATE_DORMANT);
+ 	}
+ 
+-	list_del_init(&dev->links.defer_sync);
++	if (!list_empty(&dev->links.defer_sync)) {
++		list_del_init(&dev->links.defer_sync);
++		put_device(dev);
++	}
+ 	__device_links_no_driver(dev);
+ 
+ 	device_links_write_unlock();
+@@ -1867,7 +1869,7 @@ static int fw_devlink_dev_sync_state(struct device *dev, void *data)
+ 	dev_warn(sup, "Timed out. Forcing sync_state()\n");
+ 	dev_set_state_synced(sup);
+ 	get_device(sup);
+-	list_add_tail(&sup->links.defer_sync, data);
++	list_add_tail(&sup->links.sync_list, data);
+ 
  	return 0;
  }
+@@ -3249,6 +3251,7 @@ void device_initialize(struct device *dev)
+ 	INIT_LIST_HEAD(&dev->links.consumers);
+ 	INIT_LIST_HEAD(&dev->links.suppliers);
+ 	INIT_LIST_HEAD(&dev->links.defer_sync);
++	INIT_LIST_HEAD(&dev->links.sync_list);
+ 	dev->links.status = DL_DEV_NO_DRIVER;
+ 	dev_assign_dma_coherent(dev, dma_default_coherent);
+ 	swiotlb_dev_init(dev);
+diff --git a/include/linux/device.h b/include/linux/device.h
+index 6b082c638d45..ba6879502b60 100644
+--- a/include/linux/device.h
++++ b/include/linux/device.h
+@@ -485,12 +485,14 @@ enum device_removable {
+  * @suppliers: List of links to supplier devices.
+  * @consumers: List of links to consumer devices.
+  * @defer_sync: Hook to global list of devices that have deferred sync_state.
++ * @sync_list: Hook to a transient list of devices queued for sync_state.
+  * @status: Driver status information.
+  */
+ struct dev_links_info {
+ 	struct list_head suppliers;
+ 	struct list_head consumers;
+ 	struct list_head defer_sync;
++	struct list_head sync_list;
+ 	enum dl_dev_state status;
+ };
  
--void hugetlb_split(struct vm_area_struct *vma, unsigned long addr)
-+void hugetlb_split(struct vm_area_struct *vma, struct vm_area_struct *new,
-+		unsigned long addr)
- {
- 	/*
- 	 * PMD sharing is only possible for PUD_SIZE-aligned address ranges
-@@ -4920,8 +4921,13 @@ void hugetlb_split(struct vm_area_struct *vma, unsigned long addr)
- 	 * walks (except hardware and gup_fast()).
- 	 */
- 	vma_assert_write_locked(vma);
-+	vma_assert_write_locked(new);
- 	i_mmap_assert_write_locked(vma->vm_file->f_mapping);
- 
-+	/* Shared PMDs require a hugetlb VMA lock. */
-+	if (!__vma_shareable_lock(vma))
-+		return;
-+
- 	if (addr & ~PUD_MASK) {
- 		unsigned long floor = addr & PUD_MASK;
- 		unsigned long ceil = floor + PUD_SIZE;
-@@ -4940,6 +4946,15 @@ void hugetlb_split(struct vm_area_struct *vma, unsigned long addr)
- 			hugetlb_unshare_pmds(vma, floor, ceil, /* take_locks = */ false);
- 		}
- 	}
-+
-+	/*
-+	 * If we failed to allocate the hugetlb VMA lock, unshare everything
-+	 * that the new VMA covers.
-+	 */
-+	if (!__vma_shareable_lock(new))
-+		hugetlb_unshare_pmds(new, ALIGN(new->vm_start, PUD_SIZE),
-+				     ALIGN_DOWN(new->vm_end, PUD_SIZE),
-+				     /* take_locks = */ false);
- }
- 
- static unsigned long hugetlb_vm_op_pagesize(struct vm_area_struct *vma)
-diff --git a/mm/vma.c b/mm/vma.c
-index c82e9306b11ac..183bfb8ba4703 100644
---- a/mm/vma.c
-+++ b/mm/vma.c
-@@ -590,7 +590,7 @@ __split_vma(struct vma_iterator *vmi, struct vm_area_struct *vma,
- 	 */
- 	vma_adjust_trans_huge(vma, vma->vm_start, addr, NULL);
- 	if (vma_is_hugetlb(vma))
--		hugetlb_split(vma, addr);
-+		hugetlb_split(vma, new, addr);
- 
- 	if (new_below) {
- 		vma->vm_start = addr;
-diff --git a/tools/testing/vma/include/stubs.h b/tools/testing/vma/include/stubs.h
-index 9f5b8e996abf6..6ddecf587d9be 100644
---- a/tools/testing/vma/include/stubs.h
-+++ b/tools/testing/vma/include/stubs.h
-@@ -466,7 +466,8 @@ static inline void vma_adjust_trans_huge(struct vm_area_struct *vma,
- {
- }
- 
--static inline void hugetlb_split(struct vm_area_struct *, unsigned long) {}
-+static inline void hugetlb_split(struct vm_area_struct *,
-+		struct vm_area_struct *, unsigned long) {}
- 
- static inline bool vma_supports_mlock(const struct vm_area_struct *vma)
- {
-
 -- 
-2.56.1
+2.43.0
 
