@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270581;
-	b=JOU++JUcPLVmWpF1353EA2keEMHBFNhVB395Ocl1wZlLPNU3i5ZS8ZRbwstlyEXgzmIp
-	 qY580wdYInp0CN5Pujo+cNZbZWx+Pbtn5q6auGm0qIr65iDja3iVKK3nN6mYvE+1OeKhz
-	 kYmsTOD4EUAeSn0wGAXGMb0NX//58ZdzbOCNNI6NhkjdRg5isPDdIHYrjBi0Lhlj0cteJ
-	 vpIsFfaXAtAHAUuF0v0MLcJlOG8u9gFSAsooXRNDryh6tdmFUoZSbcqX6UCLvX/5soveK
-	 eE3SA7zDmXqj3kC903ReIObUc7b8eKL3kWJ8jCIev3qGpgvesNzo8vx/tLmxDaHxPwA==
+	t=1796270583;
+	b=GlQd4k5G/djQhkRBCMY6aRew41YjGMYqaRpq07cpve1eF/Dw1hlws1UUcseLPBzv8Kju
+	 qtjlXEv77xyOVl6dos4Ql0UkWVuHNrsX9Grc+D58GIOCKStyaiTD795vXHd6tQrwQScmp
+	 NIcWIZO8JhE+acylGFwjlOBTXb1zVHiWnwWA704cW6M7Opcc+aSQizNxlGjWAyUbFUZrr
+	 YteRJ9qz/hBI94eW6I+kb9i8cnrL00OAYwfS4hqD9JFGpKZdee51v2xVUqsw+XFMNCY6C
+	 ziG5UiJbLIppmUbgHQuAeANfK05pc5N+Sz5us/D1OY6ewQNjYb6ykQcABp9buAF3O7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270583;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=gp3H9GSEzRSoKtKF2sRJpc+yy1iApLBK9AWfFoQNonQ=;
-	b=d3GBi44FNFoqzazdo7BvcXOPW2vxBSuevLbQXpIawrybW3n9gFGZ+QBOwmOhusoKIcAS
-	 wKqnuXI9jwo/jzgnbNAeLncg9IgcMRo7qiWby94pNr6tbKoCLHZB78TVFteylq+4sebx0
-	 KOk7NiXM2AEW3mna7NRT/1p2Ti8MbldU4FZJw3H187B4rLyAvUnecoEPBsx6z4hWt6WJk
-	 51js1m/GJWNR8zGeANdmZB9EZjF0PE0Lalp0ustl9G0H6xvyd2XC9oixqSg/Oyd7n+pNK
-	 P6TJfRJH+KE+TxB9TRKT4/kDVo1/Q5TalSu7GW2EMpIhUyIwnyd+JtOELhldfu9Y2ag==
+	bh=eKBLlZgSqlzz0MeabYVPvlS34I9EmmNto6fAbDkBoGQ=;
+	b=snOpw+76G5bz0ZHxd2FQ+XqzD8ljpRhJxOxpa3r0xsA7p5uUAr2trS6aDVJCxftWAzZ9
+	 +Yr2KH2MKTp1ogjGVXAL+vTkLPgKhhLzpYwlkBIoJQihKgds5bCcLpsfB0pDYsd5tcnF/
+	 P+DS/Urhw+3DCjBtSIhS3/IOI2eeyJqs+TJxSjEh9OEiIpGlsrs1SZDcyI5LGWpfAxytJ
+	 9jLUYvQAYjbh1Gr7gzJAJpgZRBOsS7sTM1rs2Y4NNWCsEtE7Q03ZXL5Kq+UE3a51Ximbf
+	 ao/5QvGqrrTxqKMIvyVciM5L4atZHqvWQaFWipVYfyRlPJS7+5gtRBjWVJfTU2gOKcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=reVGRygq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nd2NB4ye;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E659E606A32F
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 04:03:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 456B2606A33B
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 04:03:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=reVGRygq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C04611F000C1;
-	Thu,  3 Dec 2026 04:02:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nd2NB4ye
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98F9F1F00896;
+	Thu,  3 Dec 2026 04:03:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796270580;
-	bh=gp3H9GSEzRSoKtKF2sRJpc+yy1iApLBK9AWfFoQNonQ=;
+	s=korg; t=1796270583;
+	bh=eKBLlZgSqlzz0MeabYVPvlS34I9EmmNto6fAbDkBoGQ=;
 	h=Subject:To:Cc:From:Date;
-	b=reVGRygqUMv/CRzrzgI3RijaVNCVTM7weWEM762kJEQg0b/fWwFCGtXtCytXlVoKm
-	 k5IMBbIbmR5EWxoM6g+r7adFMXPt7zlbii19undks1iYtvDXtcZmPd44lLJ6mAZmKx
-	 ah4pLXLimo9HT8ltgZMGotWwqB8XSih1hWZqZDF4=
-Subject: FAILED: patch "[PATCH] ALSA: timer: Protect the slave instance flags with the timer" failed to apply to 6.18-stable tree
+	b=Nd2NB4yeEiIPmofo3DeHggk147hFTYhVhz/yj/jTTWGb0oaGbtO259+OreQysjShw
+	 jEDLUqK7Ce+PK62OmsrdcfzJBM/K0ZBvYbjCnhPMqYWkveX+pwQInoE4GLKAt5c7Q4
+	 Llq+SZItcYyzw+yZsiZG/gHtpUUZsJ0RjwQsCcWA=
+Subject: FAILED: patch "[PATCH] ALSA: timer: Protect the slave instance flags with the timer" failed to apply to 6.1-stable tree
 To: security@nitrohex.com,tiwai@suse.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 03 Dec 2026 04:44:17 +0100
-Message-ID: <2026120317-follow-predict-4a97@gregkh>
+Date: Thu, 03 Dec 2026 04:44:18 +0100
+Message-ID: <2026120318-henchman-wriggly-3b8a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 8e324d767bdc5ab38b0e1e921e786ff9ea514188
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120317-follow-predict-4a97@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120318-henchman-wriggly-3b8a@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
