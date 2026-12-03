@@ -1,83 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292656;
-	b=jLVSaz44rhAjfXGFrx6VzcP7EZzYPgwtI5HZlr0i9AZQqkm5GHsY4ZbuPoMXyNzNE87b
-	 nWkqO8aIsVvgnW16glRlngmtFCbD4Q34bujmqwxvfZO+bGdzLAN2yEUMu6Pw6d0JD3L64
-	 lrOgMcNyaHsqkIvkZJedikRmof/7vnmNVjs86n8z1rq0NiTKooYD2CR6jspu8kQuD1Fgs
-	 509ngenGyEYZBREZwSHnqkpU2/3G2NlWBS2FZUVrCdBo0aAGxoQHX+hlw+qAJ7Tiu5kdv
-	 hqS21+idKl+pwypOVtZueJnuBhq/3Hijz9SwBm0bO1GYg/xHy4hrFi6Tu44XDTg5o7w==
+	t=1796292699;
+	b=Dg9EY7GFwVrapfNwz38V5Fqspg2aKjb095eY8J4Oae79pCDQespK3EbjDB3wmvm5uqDn
+	 t2a3Hk2MbE5ukUAO6dADv+01XNHXaZmfRw5lL5DcVDrWRxGYK+ikEfbDC9DqGk+QMZsLh
+	 yeAyELXykqiw1SEEZfJdVRFIhT9AfVEg/Hz0HTtlVNyVcM994er/VEZR1Z6IOeFDZ3N6M
+	 0KYtVBlDUiVV+VydArSe42mGYfV3hCp/6M41dsOxOHxEoO5RHgW/ptivT6mvmdhzAH1Vb
+	 uSj2MtuYUXLRThb1GnNx1dKnPcCYQdDFXQ/i5XyseAhFz59F6AZV7MWCU3Eq0Y5+lMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292656;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-MTK;
-	bh=b80gYLi18BbnLLrsPLWI9jqEU0Mx7qLlNc6+sIqfshY=;
-	b=2afDWswt0SSUVP7yS/al6D8ZI784kGIzr4AX53FdJx5VT6Fxo1sJU1H5bxRAHMMcISCk
-	 B/xVCn/GwirXMRKK9gxjWooGpU6oLrQm8cxLhxC5vO5ku4dvw62wUFdGB+6Xun7H2myaa
-	 nC+/8TiaGxAoPf1lNyw3PFb3AWzwzO7Vhek82/9OS2MObNBl9Lx3GwZGxfKqM8qZhPzxD
-	 Ro9assoAwnDx9ymbTY4nGljgzVOucoVMpBJ/PdC3bmbCHq5+DV479kGVz9nsioKJiBD31
-	 U5K+7U7bdnFzJBBiwalRl1xGE/7D/cXyr2AR2JVhdchHqpUdoKfZEqcoKLNwrAA4CzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292699;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=4bKVaYu74wXzSx1ewU/egUoKoB74DWbS0/ME3/UCHpg=;
+	b=BXIq1+3gzPoa/tHxbPVW4FTEbINLCUZP9HlVT7WEKZeT/XghKv+DcmC6vM6pU1yJIgDU
+	 1UPlYaNzSoOoergPe23GqiT6t5IRX5Zq5gzB6P5KbhfO9jpKqZoELUmzwLEtLDtoZ3hGH
+	 CAWLh0ceobjQO1EYuV3tJjv+TZ+TCaMpZLgrNvAJnn/BcDKI2kGaGNfMSPtRCiUE4+WyT
+	 WMAJERE72lh8xbYr8h348rf9UPQ6Uh9JcUvJYsvYUrYeCyMUnksh57O4UdEo/b8u1TPeW
+	 yKzz8z3w7DFlYmrPlT1rGhB5Gqrz6BmKmq89oE9ufzdoU/nzjBckZ37bukMQBpXK6XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=XSqcoJZH;
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Gmj0+kn/";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="FKjua/Qx";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C3F3606A32C;
-	Thu,  3 Dec 2026 10:10:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C3F3606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78BB1606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 10:11:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78BB1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=XSqcoJZH
-X-UUID: cf197de2ef0111f1b9cf3d4034dccee2-20261203
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=b80gYLi18BbnLLrsPLWI9jqEU0Mx7qLlNc6+sIqfshY=;
-	b=XSqcoJZHm0TgZJ780uToER81W+oZPljOpyiA2edPP3//VChY5iyGCnSUJFVygZ9nLAdjgsWIlRPPYFeTK/7RYW7c/P8GPoniRpsas3VWaFgmPsR+Lf13wMO9gMe9X2wafF5gyGyQk4+7A7nIn3hHgctrA5Emd0ogHiycRcQJT/4=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:184007fb-015b-45e2-831c-d9673668c46a,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:d534681a-ae4c-4a2b-b1c4-72e411efd0c9,B
-	ulkID:nil,BulkQuantity:0,SF:102|836|865|888|898,TC:-5,Content:0|15|50|99,E
-	DM:-3,IP:nil,URL:99|1,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OS
-	A:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: cf197de2ef0111f1b9cf3d4034dccee2-20261203
-Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw01.mediatek.com
-	(envelope-from <jason-jh.lin@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1442963807; Thu, 03 Dec 2026 18:10:47 +0800
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 3 Dec 2026 18:10:44 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Thu, 3 Dec 2026 18:10:44 +0800
-From: Jason-JH Lin <jason-jh.lin@mediatek.com>
-To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, Matthias Brugger
-	<matthias.bgg@gmail.com>, Roman Vivchar <rva333@protonmail.com>, Fei Shao
-	<fshao@chromium.org>
-CC: Jassi Brar <jassisinghbrar@gmail.com>, Jason-JH Lin
-	<jason-jh.lin@mediatek.com>, Paul-PL Chen <paul-pl.chen@mediatek.com>, Zi-Hao
- Huang <zi-hao.huang@mediatek.com>, Olivia Wen <olivia.wen@mediatek.com>,
-	Chen-yu Tsai <wenst@chromium.org>,
-	<Project_Global_Chrome_Upstream_Group@mediatek.com>,
-	<linux-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
-	<linux-arm-kernel@lists.infradead.org>, <stable@vger.kernel.org>
-Subject: [PATCH v3] soc: mediatek: mtk-cmdq: Keep the low address in client_reg->offset
-Date: Thu, 3 Dec 2026 18:09:41 +0800
-Message-ID: <20261203101043.2272100-1-jason-jh.lin@mediatek.com>
-X-Mailer: git-send-email 2.45.2
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Gmj0+kn/;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=FKjua/Qx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796292697;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4bKVaYu74wXzSx1ewU/egUoKoB74DWbS0/ME3/UCHpg=;
+	b=Gmj0+kn/KAigbDcywCeUcJ6otdNFAJu52+C68EKqEnAHjsL5KvHtDK6eBDI6P9quYubIwi
+	9RUIHpObPOcgXhoqEWZuUAvWFE2b+qs9nGYCFypGdN9y16eNFtmEAbX91mE8xlWSBkQWCv
+	sKP53cZ53LEs2S0tvT7aSrvF0q0Eiqk=
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
+ [74.125.82.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-113-hm6uFDTeO8uFVVwHM7ou2A-1; Thu, 3 Dec 2026 10:11:35 +0000
+X-MC-Unique: hm6uFDTeO8uFVVwHM7ou2A-1
+X-Mimecast-MFC-AGG-ID: hm6uFDTeO8uFVVwHM7ou2A_1796292695
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386a0f79047so16085953eec.1
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 02:11:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796292694; x=1796897494; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4bKVaYu74wXzSx1ewU/egUoKoB74DWbS0/ME3/UCHpg=;
+        b=FKjua/QxFkdFG6fX7PxHdUoDvuxVVl5zMbQZqWyFIWh9U5AySSfXRkPryGkEB2kB4B
+         mWPz9AE6iUE1w4D0bd4+MQDdwmI4ghmOrpTzgggiwCUQK/Kg6KaETMCaTpsi2wXLvuxz
+         Tpa3kOcsi1gDa8nE93lj9uDmH86qTiUxyLowrQsDODVc068AIpFSgmGQ+FZEsst4u+5f
+         hBUl/guilfIVPJkY8/OGj7L8pwT+Y4Ih/uCsfu55C1WlcfSqFI3ouUchfHV+WNjbBPn/
+         aRCI8pbOjAbMJX8CeE1JOSaH8I69I/ZgicNZx5CrNO4M4d/zgaEFOgDlGqBIvT9dD7Gk
+         oGTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796292694; x=1796897494;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4bKVaYu74wXzSx1ewU/egUoKoB74DWbS0/ME3/UCHpg=;
+        b=rgqMv9vBzmTWZ7BiEIWceyWNwc5RS47wxzn9wGvfQyLGIn9CsTND3Eup1DJUe9BjvE
+         /UQpBdxpNWwXXYC+h6Vteh+aujLkq4wte3UiLI6G0yXLkQQqZiv5GIHBBwFYp9V48LYZ
+         8I9wcqpEK9ueWuAiR1TL5VyePOHItJE4txmuYPqhrXoXSXrGpobdpTIkghO8k3FMqysf
+         eUckM/Ca1oQ0DOoW0YQBOoBziAuyZ64+HyK6avCNJ9Q9CdH+7I8/ShnC62ONTLkcfIyf
+         UXsfuZWqmyGtkVj4RtfGtrMtmqySh21X9H+xuW09TNtghXGaMlmvFqwjdP96oER9sXjf
+         zONQ==
+X-Forwarded-Encrypted: i=1; AL+hErER7C8c7LroCj51r3t1o8vxjrFvxNlTIS07E2ws9N82oHcOYTX9QZqMk7bEQkSVN0npC2MlruQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z98zw74cESF+FPmLxaJAi0lh/++phziT+0iMZlJLU6lK8XOavxa
+	phuXlZenNGUJ7uYEBo/DUIMPC7sBNAIV/1dtXZzNDU/vR9D1UXesKcYra7SVzcKOxUAXoDkp4LH
+	LBWr2O7T9M543fYHLOs6n2VEIGhTBvm7YBFwM3Uv9tvF0xk7PQLRR1oq7ZQ==
+X-Gm-Gg: AZFdTZcGxFhinKH97relCPQKxl60XAfb12Dpcsf/fiJhJlfWPTRuayMK/HRX694FteA
+	tYiysrB0o6AjiDxPJ8/vRBIKZPGIPiIvCqVPQUiVDnC4uuJAl8Tfm1/u0Wf8t8yZoci5BMXobUU
+	Fnirw0KWUAwE/fxNFBOjYh44xJICEb2pk4D9mdNL1eqMh4MHgAHXj5So5ZDmvAAhIL/wg+hPgV2
+	U4SJKk3ceZZNAYIMECkV1Q70wZ4YpBTK/H7Ie9K8kVVXn3NGB15H3DXpCqgTbRW75UPnErB1zIO
+	dI48lH26L2GdbWDXrHfzHQX9X814pkinEHv3+K4KTKSw7e6vLgmqoM79OMs75P5khAf4a6UWdPT
+	y64ATAda6/IrqgcYR8QFsFbN96A0mqgL4X6JiMjlr349/yHdKWjEjNcVwtfl4vU+zBKOSm+V2a/
+	SXusJFwlQ=
+X-Received: by 2002:a05:693c:8211:b0:36f:202c:48 with SMTP id 5a478bee46e88-3857045092emr44738753eec.14.1796292694174;
+        Thu, 03 Dec 2026 02:11:34 -0800 (PST)
+X-Received: by 2002:a05:693c:8211:b0:36f:202c:48 with SMTP id 5a478bee46e88-3857045092emr44738721eec.14.1796292693228;
+        Thu, 03 Dec 2026 02:11:33 -0800 (PST)
+Received: from localhost ([77.67.24.218])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672ce402sm120263043eec.16.2026.12.03.02.11.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 02:11:32 -0800 (PST)
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: =?utf-8?B?S3J5xaF0b2YgxIxlcm7DvQ==?= via B4 Relay
+ <devnull+cleverline1mc.gmail.com@kernel.org>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?utf-8?Q?S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko
+ <andy@kernel.org>, Angelo Compagnucci <angelo.compagnucci@gmail.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring <robh@kernel.org>,
+ Akinobu Mita <akinobu.mita@gmail.com>, Wolfram Sang <wsa@kernel.org>
+Cc: linux-iio@vger.kernel.org, stable@vger.kernel.org, =?utf-8?B?S3J5xaF0?=
+ =?utf-8?B?b2YgxIxlcm7DvQ==?=
+ <cleverline1mc@gmail.com>
+Subject: Re: [PATCH] iio: adc: mcp3422: Add the compatibles from the binding
+In-Reply-To: <20261202-mcp3422-compatibles-v1-1-dd8530aabc27@gmail.com>
+References: <20261202-mcp3422-compatibles-v1-1-dd8530aabc27@gmail.com>
+Date: Thu, 03 Dec 2026 11:11:27 +0100
+Message-ID: <xlv1o6b2ptbk.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,138 +125,49 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Jason-jh Lin <jason-jh.lin@mediatek.com>
+Kry=C5=A1tof =C4=8Cern=C3=BD via B4 Relay <devnull+cleverline1mc.gmail.com@=
+kernel.org>
+writes:
 
-The subsys ID of a GCE client stands for bits [31:16] of its register
-address, and the write instruction carries the low 16 bits as the
-offset. cmdq_dev_get_client_reg() parses both from the DT:
-the subsys ID, and the low 16 bits into client_reg->offset, which
-clients add their register offset to before they call pkt_write().
+Hello Kry=C5=A1tof,
 
-A client without a subsys ID in the DT falls back to
-cmdq_pkt_write_pa() and cmdq_pkt_write_mask_pa(), which need GCEv3.
-They split the address the same way: pa_base[31:16] is loaded into an
-SPR, which the WRITE_S instruction uses as the high address, and offset
-gives the low 16 bits.
+> From: Kry=C5=A1tof =C4=8Cern=C3=BD <cleverline1mc@gmail.com>
+>
+> The MCP342x binding, first iio/adc/mcp3422.txt and now
+> trivial-devices.yaml, documents the compatibles "microchip,mcp3421" to
+> "microchip,mcp3428", but the OF match table only has the undocumented
+> "mcp3422". A device described as the binding says still binds, because
+> the I2C core falls back to the I2C ID table, but its module is not
+> loaded automatically: since commit af503716ac14 ("i2c: core: report OF
+> style module alias for devices registered via OF"), the uevent of such
+> a device carries only the OF modalias, and none of the module aliases
+> match it.
+>
+> Add the documented compatibles. Keep "mcp3422" so that device trees
+> using it keep loading the module.
+>
+> Tested on a Raspberry Pi 4 B board with an MCP3422 described as
+> "microchip,mcp3422". Without this patch (on v6.12), the device's uevent
+> carries MODALIAS=3Dof:Nmcp3422T(null)Cmicrochip,mcp3422, modprobe finds no
+> module for it and the module is not loaded; loading it by hand probes
+> the device. With this patch, the module is loaded at boot and the ADC
+> reads.
+>
+> Fixes: af503716ac14 ("i2c: core: report OF style module alias for devices=
+ registered via OF")
+> Cc: stable@vger.kernel.org
+> ---
 
-But the no-subsys path of cmdq_dev_get_client_reg() leaves
-client_reg->offset at 0, so a client that passes
-client_reg->offset + reg_offset like it does with a subsys loses the low
-16 bits of its base. When the base isn't 64K aligned, as the OVLSYS
-display components of some SoCs, the packet writes to
-(base & ~0xffff) + reg_offset and still runs to EOC without error.
+Looks good to me.
 
-Set client_reg->offset to the low 16 bits of the base there, which is
-what the DT holds for a subsys, so that clients can use both paths the
-same way. Document pa_base and offset of the _pa helpers and of struct
-cmdq_client_reg accordingly.
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
 
-Fixes: 4bf783d8415c ("soc: mediatek: mtk-cmdq: Add pa_base parsing for hardware without subsys ID support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jason-jh Lin <jason-jh.lin@mediatek.com>
-Reviewed-by: Roman Vivchar <rva333@protonmail.com>
----
-Changes in v3:
-- Say in the commit message that pa_base[31:16] is loaded into an SPR,
-  which WRITE_S uses as the high address, instead of pa_base replacing
-  the subsys ID, and that the PA write helpers need GCEv3.
-- Note in the struct cmdq_client_reg kernel-doc that pa_base is only
-  used by the PA write helpers, for a client without a subsys ID.
-- Make the high/low 16-bit split explicit in the kernel-doc of
-  cmdq_pkt_write_pa() and cmdq_pkt_write_mask_pa().
-- Add Reviewed-by from Roman.
+--=20
+Best regards,
 
-v2: https://lore.kernel.org/all/20261202151352.1541964-1-jason-jh.lin@mediatek.com/
-
-Changes in v2:
-- Drop the fold of pa_base + offset in cmdq_pkt_write_pa() and
-  cmdq_pkt_write_mask_pa(), which would break callers that already pass
-  the low 16 bits of the address in offset. Fix the cause in
-  cmdq_dev_get_client_reg() instead, so the title changes as well.
-- Drop the Reviewed-by tags of v1, as the patch is different.
-
-v1: https://lore.kernel.org/all/20261201112523.643035-1-jason-jh.lin@mediatek.com/
-
- drivers/soc/mediatek/mtk-cmdq-helper.c |  7 +++++++
- include/linux/soc/mediatek/mtk-cmdq.h  | 22 ++++++++++++++++++----
- 2 files changed, 25 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/soc/mediatek/mtk-cmdq-helper.c b/drivers/soc/mediatek/mtk-cmdq-helper.c
-index fb82f2a85a21..22f179b37b6b 100644
---- a/drivers/soc/mediatek/mtk-cmdq-helper.c
-+++ b/drivers/soc/mediatek/mtk-cmdq-helper.c
-@@ -9,6 +9,7 @@
- #include <linux/mailbox_controller.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
-+#include <linux/wordpart.h>
- #include <linux/soc/mediatek/mtk-cmdq.h>
- 
- #define CMDQ_WRITE_ENABLE_MASK	BIT(0)
-@@ -104,6 +105,12 @@ int cmdq_dev_get_client_reg(struct device *dev,
- 		client_reg->pkt_write = cmdq_pkt_write_pa;
- 		client_reg->pkt_write_mask = cmdq_pkt_write_mask_pa;
- 
-+		/*
-+		 * Keep the low 16 bits of the base, as the DT does for a
-+		 * subsys, because the base isn't always 64K aligned.
-+		 */
-+		client_reg->offset = lower_16_bits(res.start);
-+
- 		return 0;
- 	}
- 
-diff --git a/include/linux/soc/mediatek/mtk-cmdq.h b/include/linux/soc/mediatek/mtk-cmdq.h
-index 03bb85462566..2271425541bb 100644
---- a/include/linux/soc/mediatek/mtk-cmdq.h
-+++ b/include/linux/soc/mediatek/mtk-cmdq.h
-@@ -52,6 +52,18 @@ struct cmdq_operand {
- 	};
- };
- 
-+/**
-+ * struct cmdq_client_reg - GCE client register information from the DT
-+ * @subsys:	the CMDQ sub system code, CMDQ_SUBSYS_INVALID if there is none
-+ * @pa_base:	the physical address of the client registers, only used by
-+ *		the PA write helpers for a client without a subsys ID. Only
-+ *		bits [31:16] are used, bits [15:0] are in @offset
-+ * @offset:	the low 16 bits of @pa_base. Add the register offset to it to
-+ *		get the offset argument of @pkt_write and @pkt_write_mask
-+ * @size:	the size of the client registers
-+ * @pkt_write:	cmdq_pkt_write_subsys() or cmdq_pkt_write_pa()
-+ * @pkt_write_mask: cmdq_pkt_write_mask_subsys() or cmdq_pkt_write_mask_pa()
-+ */
- struct cmdq_client_reg {
- 	u8 subsys;
- 	phys_addr_t pa_base;
-@@ -139,8 +151,9 @@ int cmdq_pkt_write(struct cmdq_pkt *pkt, u8 subsys, u16 offset, u32 value);
-  * cmdq_pkt_write_pa() - append write command to the CMDQ packet with pa_base
-  * @pkt:	the CMDQ packet
-  * @subsys:	unused parameter
-- * @pa_base:	the physical address base of the hardware register
-- * @offset:	register offset from CMDQ sub system
-+ * @pa_base:	the physical address of the hardware register, only bits [31:16]
-+ *		are used, while bits [15:0] must be supplied in @offset
-+ * @offset:	the low 16 bits of the register address
-  * @value:	the specified target register value
-  *
-  * Return: 0 for success; else the error code is returned
-@@ -178,8 +191,9 @@ int cmdq_pkt_write_mask(struct cmdq_pkt *pkt, u8 subsys,
-  * cmdq_pkt_write_mask_pa() - append write command with mask to the CMDQ packet with pa
-  * @pkt:	the CMDQ packet
-  * @subsys:	unused parameter
-- * @pa_base:	the physical address base of the hardware register
-- * @offset:	register offset from CMDQ sub system
-+ * @pa_base:	the physical address of the hardware register, only bits [31:16]
-+ *		are used, while bits [15:0] must be supplied in @offset
-+ * @offset:	the low 16 bits of the register address
-  * @value:	the specified target register value
-  * @mask:	the specified target register mask
-  *
--- 
-2.43.0
-
+Javier Martinez Canillas
+Core Platforms
+Red Hat
