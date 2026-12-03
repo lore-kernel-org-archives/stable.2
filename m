@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325191;
-	b=Z8pSx9oiwN5qYpeoMMZwHXc/+IJ1AskSrqv2TgCtkMpzKbhttFCfZr7brBKxUn23GR5r
-	 Anv50HmsbblcYydTGSxrP34/OuakzHp3EDpDkYF0mfUTjqi7EyvU2PNOlPlZmBxRQgw65
-	 nuiy/k+MYlHQ5KImSm1N49XDPhlhoKy2Sen1pU/6W8ojiE93nHI0n32M5eKBgTRM5CW+A
-	 QVPHtbNnOuy/N6EZY/j4W7pi7Uw8cY0w6HHXT8MWGttdS8uUsEy/U+EmDNdKhmXVtX6aw
-	 3q0ohzXyTu8CTqIBpVlcV5OZfEUaKAh2HgUa2Qd7VWOUTdoj3Qupd5yjbrnR1kFRM3w==
+	t=1796325238;
+	b=dGXu5VPXQC3pONcQb5tVnxO9DlHrLo2TtqM0O3bgGMtQ8qTn8Kq8UI7uh1geD785/8rU
+	 NNEjdsv6Su54FsPIy6qC77zvKo2RXQy23NHimp0x4+Nzt/sA8P24HvpA7UiaIv02Uhes7
+	 lidAXO3EvlCglmKnF7rM0HKl4nWU5debpq1TY5YdUcTsZJrWEdqE6d0EgcUo6k1aI5+cN
+	 3G8rTBNqVPgUTVJwT4MLkeNJQw6PK46+PPEDNMwGud2GrnELp2u3k3pJ79Eyy2ph7Pyhg
+	 i9X2/clFaUm9nPieG+BLH+f0vJkjDyZ6Zhl7ZrvXrnETHKmjklk0kkN39fDi4IcEu2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325191;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZVAEeoOHi3adur5ySG4eOSFi/bgwToaIZd5IEXOuWr0=;
-	b=XtXz31QQCPzq2iYVBGgWYABryQ8gzQmvsdCVkGui5MaNkCG9hDYWN7i94nTxRsymraTv
-	 rhNQXQKNU9GqgwNUf+KI3boM299qQThxjQy3biCvKyjJly1NyTmxRf96l5bxfMniYG+Mf
-	 7ZUP46GQoPyvY9pODGVR3IJYJn/s8pnNYdV0T1AcIGOTOnzOHE4Cz8bfnxzBrwvAwSQoC
-	 lqv+uQf53Rcfc5FoO57u/TY/gq4BEoetSXMGpw0h0MYL/+R8bIpKvscRPqW+hI7V2wpLp
-	 yZbYORnaIPlD4UwhUpm2qudCXmoWsMZAgwoNR7wfaBd2aEkw57KidRff/Ty3Z1ioETw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325238;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CKnK6yVpFdPnKEebpy7s8jbhAGoC6UFJWcOBkVAIQiY=;
+	b=xFpaCPLNFCqCgypNPCNMXYQKRcjrxK1hCprAMo9wkXFWUziFz6irXsHR9cz9SxNAXnzh
+	 28oOHD4daeSlKALdqKLGDUQDyAPgbwkQb7ZFv54khjLxlTe6jFYlFUHUj3cIYYF0yhrm/
+	 B72xi5kQwnHdmdSp7B5OZuwvvxRiPIk7kaOTps0ZSLWukFy3+TdI4DJPmjva4k80W8Zy6
+	 Bi7KXfT/oMxZk/6jY2cg6nRqnTnWiz4C0y26WjGvJJSX/5qp2wQveiroVTsrL3Vn58VI7
+	 4ghuObKqI/QADutCXbOKBsg0h7KKJJ+TlUiInDhm19+8BKYcG6b9l1Y71W9ujaysLQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jI04TZrK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ou3jI4TD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BED7606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 19:13:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5075606A33C;
+	Thu,  3 Dec 2026 19:13:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jI04TZrK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EDA31F00A1D;
-	Thu,  3 Dec 2026 19:13:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ou3jI4TD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 610D71F0092C;
+	Thu,  3 Dec 2026 19:13:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325190;
-	bh=ZVAEeoOHi3adur5ySG4eOSFi/bgwToaIZd5IEXOuWr0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jI04TZrKHRru0kQ5prOZ0eaL/oP+uj6QaWqezlBkvMDuuBvwTxuBd7uDzZRRozjID
-	 U/dFxGOp7F9KnvqDAJzaA9Yn5oJPOOOZnaZxaAaxvocmW8ge1cF2wu+EOJ31ws9x1W
-	 y/rqCAxvfdIId87R42dMXVCF2QVnNrWLyNSa1/yVNm798oyB/gwQRRu9IHfswCY3qI
-	 3k7PlVrSl2B65uxrD9t7oA4DhVuSif2K1SLjpbGuN4bvnQStDPsly23ob/3+2v0+S7
-	 e2e28nThN8n5FWDO3zCBTpSWI6OLrKNrkkhsd5UyzLPUbNbAjOybufLRgcavoLJSty
-	 vtyCoiuAbaywg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Marc Herrero <marcht@proton.me>,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	Mark Brown <broonie@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] ASoC: qcom: audioreach: use a 32-bit container for S24_LE PCM
-Date: Thu,  3 Dec 2026 14:13:08 -0500
-Message-ID: <20261203191234.613216-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120224-unmasking-obtuse-3dbb@gregkh>
-References: <2026120224-unmasking-obtuse-3dbb@gregkh>
+	s=k20260515; t=1796325238;
+	bh=CKnK6yVpFdPnKEebpy7s8jbhAGoC6UFJWcOBkVAIQiY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ou3jI4TDnl03d9m9wSW8jqLS3iHhVNJsf0yAWxslzH7V3hWP5sSkNTyfTFJLQ12Ky
+	 1LW36Ooj7BqtqAOg9gxGzrwzvSf4+qWyPzC+xt712Pwuw37TLz6d8j+ylPjbMMtT70
+	 Me3OFtipGSwa+4HpoXLiNON2Kd+vR+SzOg++DN2Q8SqlXy1D74nStfDNDHIJxlIHIy
+	 2XOP1ZwGKgctYHEW1QVlx+iIjEEvo8XMgT/rjnd9TUMltlqLiRLshH3N5uuzg6Dd6t
+	 BgJYylIY+cO1BCIHsl+4s09crxplZAOE60nvCDWOJBrEAK14Lectmxptw5NOikZzCK
+	 liLR1LmBH+waA==
+Date: Thu, 03 Dec 2026 09:13:57 -1000
+Message-ID: <2c277706a4a46a7540dbdfeef8a1d225@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Christian Brauner <brauner@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, Chengming Zhou <zhouchengming@bytedance.com>, Johannes Weiner <hannes@cmpxchg.org>, Reinette Chatre <reinette.chatre@intel.com>, Babu Moger <babu.moger@amd.com>, driver-core@lists.linux.dev, linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, stable@vger.kernel.org
+Subject: Re: [PATCH] kernfs: check the active count only before a node's first activation
+In-Reply-To: <20261203113949.1415267-1-shakeel.butt@linux.dev>
+References: <20261203113949.1415267-1-shakeel.butt@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,75 +57,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-From: Marc Herrero <marcht@proton.me>
+On Thu, Dec 03, 2026 at 03:39:49AM -0800, Shakeel Butt wrote:
+> Writing 0 and then 1 to cgroup.pressure hides a cgroup's pressure files
+> and shows them again with kernfs_show(). If a PSI trigger is written to
+> one of these files at the same time, the show can hit this warning:
+>
+>   WARNING: fs/kernfs/dir.c:1480 at kernfs_activate_one+0xe6/0xf0
+>   Call Trace:
+>    kernfs_show+0xa8/0xe0
+>    cgroup_pressure_write+0x17c/0x220
+>    cgroup_file_write+0x17f/0x440
+>    kernfs_fop_write_iter+0x20c/0x2d0
+>
+> The trigger writer breaks its active protection in cgroup_kn_lock_live()
+> and waits for cgroup_mutex. The hide cannot wait for the writer, because
+> it holds cgroup_mutex. The writer then takes its reference back with
+> kernfs_unbreak_active_protection(), so the hidden node has one active
+> reference. If the show runs before the writer drops it,
+> kernfs_activate_one() warns. The count is still correct: the writer
+> drops the reference when it finishes.
+>
+> Nothing can hold an active reference before a node's first activation,
+> so check the count only then, before the early return, which also
+> covers a node that is hidden at that point. resctrl can hit the same
+> warning since commit 2d77f9768850 ("fs/resctrl: Prevent deadlock and
+> use-after-free in info file handlers"): its info file handlers break
+> active protection on files it hides and shows. Commit 071d8e4c2a3b
+> ("kernfs: Relax constraint in draining guard") relaxed the same check in
+> kernfs_should_drain_open_files().
+>
+> Tested in a VM with commit 8996b7c8174a ("kernfs: recheck of->released
+> after acquiring the active reference") applied, which fixes a separate
+> crash in the same test. Six threads write PSI triggers while another
+> thread writes 0 and 1 to cgroup.pressure for 15 seconds. Without this
+> change the warning fired in all 8 runs, also when an unprivileged user
+> does all of it in a delegated cgroup. With it, there was no warning in
+> 11 runs, though a debug counter showed the show still found the extra
+> reference. The kernfs and cgroup selftests pass.
+>
+> Fixes: 783bd07d095b ("kernfs: Implement kernfs_show()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 
-[ Upstream commit feb416ba626e95b12fc238587f8fee93cae66c9c ]
+Acked-by: Tejun Heo <tj@kernel.org>
 
-SNDRV_PCM_FORMAT_S24_LE carries 24 valid bits in a 32-bit container, but
-audioreach_shmem_set_media_format() and audioreach_pcm_set_media_format()
-set bits_per_sample = bit_width = 24 in PARAM_ID_MEDIA_FORMAT and
-PARAM_ID_PCM_OUTPUT_FORMAT_CFG, which tells the DSP that the samples are
-packed 3-byte words.
+Thanks.
 
-q6apm-dai advertises S24_LE, so with a topology that allows it on a
-playback front end the DSP walks the buffer with the wrong stride. On
-QCS6490 (Radxa Dragon Q6A) this crashes the ADSP audio_process:
-
-  PDM: service 'audio_process' crash: 'EX:audio_process:0x2:...'
-  q6apm-lpass-dais ...: Failed to start APM port 113
-  remoteproc remoteproc0: crash detected in adsp: type fatal error
-
-Use the container size (32) for 24-bit data and keep bit_width = 24,
-alignment = PCM_LSB_ALIGNED and q_factor = 23. With this change S24_LE
-playback works on the headphone path (codec DMA RX -> LPASS RX macro ->
-WCD9385), tested with the back end at S16_LE, S24_LE and S32_LE and at
-48, 96 and 192 kHz.
-
-The DSP then reads each 32-bit word as Q23, so S24_LE samples must be
-sign-extended into the top byte, as alsa-lib's conversions do.
-
-Fixes: 25ab80db6b13 ("ASoC: qdsp6: audioreach: add module configuration command helpers")
-Cc: stable@vger.kernel.org
-Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Signed-off-by: Marc Herrero <marcht@proton.me>
-Link: https://patch.msgid.link/20261116-q6apm-fixes-v2-1-ea89fb43316a@proton.me
-Signed-off-by: Mark Brown <broonie@kernel.org>
-[ sashal: Adjusted the first hunk's context because this tree has an older num_channels == 1/2 channel-mapping block instead of the physical-to-logical channel map loop; the two bits_per_sample edits are identical. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- sound/soc/qcom/qdsp6/audioreach.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 3eab43e9efb32..3a61961191f2c 100644
---- a/sound/soc/qcom/qdsp6/audioreach.c
-+++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -1088,7 +1088,12 @@ static int audioreach_pcm_set_media_format(struct q6apm_graph *graph,
- 	media_cfg->interleaved = module->interleave_type;
- 	media_cfg->num_channels = mcfg->num_channels;
- 	media_cfg->q_factor = mcfg->bit_width - 1;
--	media_cfg->bits_per_sample = mcfg->bit_width;
-+	/*
-+	 * bit_width is the number of valid bits in a sample, bits_per_sample
-+	 * the size of the container it is stored in. S24_LE keeps 24 valid
-+	 * bits in a 32-bit container, so it is 24/32, not packed 24/24.
-+	 */
-+	media_cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
- 
- 	if (num_channels == 1) {
- 		media_cfg->channel_mapping[0] = PCM_CHANNEL_L;
-@@ -1149,7 +1154,8 @@ static int audioreach_shmem_set_media_format(struct q6apm_graph *graph,
- 		cfg->sample_rate = mcfg->sample_rate;
- 		cfg->bit_width = mcfg->bit_width;
- 		cfg->alignment = PCM_LSB_ALIGNED;
--		cfg->bits_per_sample = mcfg->bit_width;
-+		/* S24_LE: 24 valid bits in a 32-bit container, see above */
-+		cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
- 		cfg->q_factor = mcfg->bit_width - 1;
- 		cfg->endianness = PCM_LITTLE_ENDIAN;
- 		cfg->num_channels = mcfg->num_channels;
--- 
-2.53.0
-
+--
+tejun
