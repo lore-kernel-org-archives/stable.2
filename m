@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796340009;
-	b=GCCsNzBZcQoD7I3XAh2oqphNzzRBIMTlH6emXtSN99BxOUXdf9UIV+VtoDbCi3889D+x
-	 t2tiAizA0UiUL+NbT7QrTLuG8RxDNyIGP7aGnka0zdujxdcSM3GCth8UqPMJzdhtzfdji
-	 OWn5OIuAvd33J8xq8a3KDzA/eA001WTJjdLlBskHGVBtN22lruyB6yaQxejoXGR5MYCLl
-	 CJ+TlKoOFHBoNPPcaSrnI9kJQ4Wysfg30WLx1SzGNEoeq7VkMfgBo2ez6c+mqgehCz5Jp
-	 kKz2gdVN+PpU360HGoil2QzSzCi9Jh6hDM0UMvYD2zKzDKxz7ADuq9EUTxQeiSVweuw==
+	t=1796340010;
+	b=Kkmv2a+uzL1QGWmd416V/nUpGZEoxIpx7v5lYzybYSG1w9lAmRvMmgnCLTyLPKdhPEAn
+	 lPbQtdqY+b+R8pSmr2bktTP0znR9U7dvRPEsMYKgVGhyKt9xMSkh4TKwweOcPs86H7WzI
+	 0K2WwivHXIpmI1Fau9+Tz3wlPddGtwm+KjwTb15A98gAAfd3HDvISJ+S4/aktRqn9C1xw
+	 oCy//6vx3fK870AfbtNiQDQGQKNvY6q/DeOV6S0R5QSKmobIRDCsYTN0uRZQFexNPpfHh
+	 LzGSsQckZYZNgbpFXsnAJvc+gLZURNY+AeNKj9ag8rTDYMC/1XTa9As05ejyXQdEA4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796340009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796340010;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=Hqrsk/pOFe3RylwTTiQUMUxPXAm3ftsN7lB99Lv6Ne0=;
-	b=maPNpFA/VYl7I4UNL16z+TOwRkjPoUqOsAD6FQiiKCYdyaLY/owpbENHetdkjEtpLcxi
-	 FD59yyH82cYAb/3Ob6vJmP8OYJ1R/F7zroGyq96xCH43+SDeQ4kb+86Bnc+E7v6EHSB4g
-	 Q6WkszqhiOGHMugIfsSvi0BHlbXEbc5qrsLoLlXTsrt4wHt52Ya8bTQ8d++vjDGA4ihgu
-	 vawaob9dCPIM+Z/w44G5c7gUOfnKuMesdUzzwCfkRYbD5jVCAn55J/0NjsZJP6szMs+bf
-	 7UoGws/MNPt1g6solzgpbE6MEzkfu7QYT9c+euM5rrX6kqJMRxK87SF4WlLQOa/7fuw==
+	bh=KOtmEJHLazOIwgGr5mlxUUVNv46a1+byYsaBiOXrnU8=;
+	b=CfsF/agWHqXd6ZV51MWIU/LSeynm4VISDk4+iLu5HPRGOzugKbcDrrSF+BNWXhJEjBjU
+	 tuivv/xzx3LXps8QW/VB040Kkui1H/qUWSs3s2/wp/cvTWfaOBt9rWuoLY0n8P1w1Uz5m
+	 jxtp4pC/M7KdHcLCrmBjSGf8M23Rbzo0vrGi/BkZD1+s/Lwt/dMmHzskH+qRGmk7LNHLw
+	 kiDqFH37u0SM2RB+Sc4IWH12NioQDIxPyfCBhVEYaapinixAfTCiY05NwhVMQV0B5r2Es
+	 eDWqIXZzgzNiiB8r/svopH3fhVA8jjFMvCJ1uUMd/Z2yHFtPOC3VRXlCJuOjhnSCtKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHgrC2ZS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzoGQPzR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D14B606A32C;
-	Thu,  3 Dec 2026 23:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1FD2606A33A;
+	Thu,  3 Dec 2026 23:20:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHgrC2ZS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE2E51F000CE;
-	Thu,  3 Dec 2026 23:20:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzoGQPzR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48DE31F000CE;
+	Thu,  3 Dec 2026 23:20:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796340008;
-	bh=Hqrsk/pOFe3RylwTTiQUMUxPXAm3ftsN7lB99Lv6Ne0=;
+	s=k20260515; t=1796340010;
+	bh=KOtmEJHLazOIwgGr5mlxUUVNv46a1+byYsaBiOXrnU8=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=UHgrC2ZSwXBmIj9qs91xA4H9r+Wup+shdHSjR2jz1xV1ZgynOUoNMrB9rPiUlKI0l
-	 1RXwv8hZ/8Vvo3ZILdkd4tD7l3llYK3U4S+jIo8cd5YanzKdn/wVJj6xgavVO6UF+f
-	 5YQbHk5RRgmm/4bjk+OP8YzKVzbWI6DbbfdztKQsp4EnVTiX3kGnjFX/1K+cBfnEPv
-	 0pu59KsPRFJ25/Ygzv68YIpqrAPeEdge5HMQDhObsXdkRCTulaC0QM9DxJ/XErgBOh
-	 /UyhbLc2/qYr2O+J1hOUKSyUHk2v0PuouASb/GKLDbtevxHoS/R9KrtKz6Uedmn0H6
-	 EO6QesMswpzqA==
+	b=ZzoGQPzRK51krDjvU+ERymtjQswdVPc2Pify1/b0fZHywA67+BuphheqfAKUHr9EG
+	 GTXMKxbyCBx1EwprsDUrxVx97fg0WwqUIji2nW30l45hVq+UjO5KwRWJPu9QBNx5fr
+	 SgKdX4yqZi8Y8be7aqZU1jxnmqa+YDxugKww9LXTZrao9xyu2G/5104jw9mcDuePBz
+	 LqQXjJdpPWxHP6F6xIP4q5hZS+gLoalOGm4o2vbqXKH403TqpHz+Im1Ju8dXMMhXTK
+	 3Tl313R1zOdi2p3SxqDcoVO/1J5ei9hpFSmQn4zUxe9M3jojcl022ZsRPqBIcTqZCc
+	 yRadTSPaqA9yQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3CF3391B141;
-	Thu,  3 Dec 2026 23:20:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3DE59391B141;
+	Thu,  3 Dec 2026 23:20:10 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -54,37 +54,49 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [f2fs-dev] [PATCH v2] f2fs: don't run out of free sections in the
- dry run of resize_fs
+Subject: Re: [f2fs-dev] [PATCH v2 1/7] f2fs: fix to persist i_size extended
+ inside last block for fsync
 From: patchwork-bot+f2fs@kernel.org
 Message-Id: 
- <179634000765.710291.3354531576091728792.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 23:20:07 +0000
-References: <20261201183649.4162618-1-daeho43@gmail.com>
-In-Reply-To: <20261201183649.4162618-1-daeho43@gmail.com>
-To: Daeho Jeong <daeho43@gmail.com>
-Cc: linux-kernel@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
- kernel-team@android.com, daehojeong@google.com, stable@vger.kernel.org
+ <179634000889.710291.18168905853695659276.git-patchwork-notify@kernel.org>
+Date: Thu, 03 Dec 2026 23:20:08 +0000
+References: <20261127105608.537148-8-chao@kernel.org>
+In-Reply-To: <20261127105608.537148-8-chao@kernel.org>
+To: Chao Yu <chao@kernel.org>
+Cc: jaegeuk@kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net
 
 Hello:
 
-This patch was applied to jaegeuk/f2fs.git (dev)
+This series was applied to jaegeuk/f2fs.git (dev)
 by Jaegeuk Kim <jaegeuk@kernel.org>:
 
-On Tue,  1 Dec 2026 10:36:49 -0800 you wrote:
-> From: Daeho Jeong <daehojeong@google.com>
+On Fri, 27 Nov 2026 10:56:08 +0000 you wrote:
+> From: Chao Yu <chao@kernel.org>
 > 
-> f2fs_resize_fs() migrates the blocks in the range to be shrunk in a dry
-> run before freeze_super(). Checkpoint is blocked there to protect
-> MAIN_SECS, so the space freed in the meantime can't be reused, while GC
-> and other writers keep using free sections in the remaining area. On a
-> busy filesystem, free sections can run out and we hit the below.
+> generic/737 fails on 16k block size f2fs, after writing a 1M file w/
+> O_SYNC buffered or direct IO and shutdown, the file size is 0xff000
+> rather than 0x100000, i.e. the last fsynced 4k data is lost.
+> 
+> It can be reproduced as below w/ 16k block size:
 > 
 > [...]
 
 Here is the summary with links:
-  - [f2fs-dev,v2] f2fs: don't run out of free sections in the dry run of resize_fs
-    https://git.kernel.org/jaegeuk/f2fs/c/029b14ff22f2
+  - [f2fs-dev,v2,1/7] f2fs: fix to persist i_size extended inside last block for fsync
+    https://git.kernel.org/jaegeuk/f2fs/c/3ef37c421f2a
+  - [f2fs-dev,v2,2/7] f2fs: fix to return -EIO from f2fs_sync_fs() if cp_error is set
+    https://git.kernel.org/jaegeuk/f2fs/c/391f690b9167
+  - [f2fs-dev,v2,3/7] f2fs: fix to return -EIO from f2fs_write_checkpoint() once cp_error is set
+    https://git.kernel.org/jaegeuk/f2fs/c/4f9840ca68b0
+  - [f2fs-dev,v2,4/7] f2fs: fix to truncate stale meta cache entry on in-place update
+    (no matching commit)
+  - [f2fs-dev,v2,5/7] f2fs: fix to truncate meta cache entry in F2FS_IOC_SEC_TRIM_FILE
+    https://git.kernel.org/jaegeuk/f2fs/c/8bfdea283394
+  - [f2fs-dev,v2,6/7] f2fs: fix to serialize truncation of COW blocks w/ GC
+    (no matching commit)
+  - [f2fs-dev,v2,7/7] f2fs: cache: fix to initialize f2fs_writeback info at mount time
+    https://git.kernel.org/jaegeuk/f2fs/c/e011b4e707b8
 
 You are awesome, thank you!
 -- 
