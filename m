@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309344;
-	b=Y+js3kX/4sYuHIvEHvCUmCZOQBs8hWgBuXcxwFQ3qH3mlNg7WuQCWY/cLKz5fTS6lwi7
-	 PtFX44Ju3G3ZUUsYtxtB/Me7KiJgSyg5HdejOW/LYlRAGsDboB61CCG1k+FgsfdBVqpWa
-	 +CPqUCizwP2tq/2jpkK9uYQ9mebBIdDNn1h03eIjrnji9WTAz6zKK9JPkt5OiZxcHDD89
-	 uZT/NLQK0E6NdwIUAWtAd1JYS7WV5ivagGUhAopSA+mav9s10iMP6pErLG9XpjGg5yVB3
-	 ssHuaKz8YazHVSiE/16oxYC1wCzZdmMSuw+Vg1mB9xF4r1cMlCHRSmCIRoL62ujnC9Q==
+	t=1796309489;
+	b=Rp1tLSUtm/m9qYVAa7oK0qMoaIdgKu7lobghvXYBQ2MyKRSfBcUGV2m+FZdIbf7B6yGO
+	 jtncCJe4HOEEKJTAjmTMJ0RkhYTNj8KFCWWLHuDG3NefRyT1QP0Dp7brb4TgYVETRLSvS
+	 xJJjl0OPdsO8SCOSzp7ywaEzxCYOCE1kaCu2XOJjUGxFH/6tfIH9VoRW5riGJ7oopz5Da
+	 Y8GIYcPQXYAHRV+hfdOhhpcXNq6LpArPYXl3grAzQfTqgaVHsfhgg/WJ53idafaXjb6H2
+	 UzaPh5qjsUwoz0lExxZo9PNzWmsAQZOObIxqA1u070B3rQi327i76XhEggJvladB0Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309344;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type;
-	bh=h+aL1ZYUGtRk6rDsb6whTaHdrCVq/iA1M9gXVmYIKi0=;
-	b=rwjM0+y8cQ12VTv34bw2EcUp9H9IocFLEFJVwL0V3G1pqcMhKOyUmSwvdcrzTHf/CAiL
-	 9ecb7T3D80VL9DwYsJZUVAFrzV1iAVRtBXqviqFmuH2F8hWaXt8J16/ZGu3MApp/g622/
-	 XXhciIScdnWua+0VMil71vu7YIyTHgN+nak+lz2jiFb5VsXlOs37k7bvm96FlUsxGI9uv
-	 zfydugryjLM0E7Ovy0qgN+dqgM3KiLVjF5AWSGWhmtemWmkfW6aRg1B4C7yWss1rvy96N
-	 WDjv/U5yXxMIlB2kAzYSHLvvGI5K4IaPPfZXPaZeKbtoUiZxu0rvG+f3J4aJkugFGEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309489;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6X43hjraSQJsNTIAeZaJPdApkvxxSdmPVfI7Nt3dAsA=;
+	b=i5HmwPCKJl2N01j9qXGZWyMswt2BIlJYq1BFmc6z7IpSMHn0hSljoQDgqJGa1404D+g6
+	 2qSnbyCxcBy58TBzV8JZ8lyW+qWEavcv1tIsyJDmbkoCPW1+lXMBQWs8hLXqiNZmTuKxd
+	 /7yCckdkul9m/8BlcPfSn4rOBEkrS/4CZrhf/GwNRMSH55Kty6cPPk4URyScw+IiYtcP3
+	 EIeMbzR5oYFrdLdLHN1y8it7diHhk3/rTwHid6ZJzncX78A2msiWhG7JZ3JQ31alfyHdD
+	 i+DBcpC5fXD4EF7mb3licTvU4SbCsxulcAMw0pEYn2hB3yfak6+m4JnL2DmnU/dBdGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pm.me;
-	spf=pass smtp.mailfrom=pm.me;
-	arc=none smtp.remote-ip=79.135.106.29
-Received: from mail-10629.protonmail.ch (mail-10629.protonmail.ch [79.135.106.29])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jGZplFIX;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C3C4606A322;
-	Thu,  3 Dec 2026 14:48:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C3C4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1796309331; x=1796568531;
-	bh=h+aL1ZYUGtRk6rDsb6whTaHdrCVq/iA1M9gXVmYIKi0=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=CLKYfz8GktztP2qttUYkUMBTHR9NEB6+OrSLgH2wLt8Yb6qun1SntWKGcFjKAmIoc
-	 ZCDsVbAucWTZgsCUfdi/gyrL72leegVd7Ms7G/RjXn+fub95VDvwsy9IFBB97BdyhH
-	 55LDNRK7C7x/34dLPlPoOKzcLbVjaHmslgFgvkImj60qwpDEzKS2L+/w69o2A46rt7
-	 9uC0+IZtWiKCV1dxfNARnWXZGFfDEdIWNHSSKa2f3SVjmj8WciX5g9EpxXf7vD9Mh8
-	 QpRpVpV2UDUKMIwQK/4G1BKJuAHfn6HmzLuj/sHbNB9KnrkoQNm4opne2z+aB6enLS
-	 N99gZNISmsBAA==
-Date: Thu, 03 Dec 2026 14:48:46 +0000
-To: "Michael S. Tsirkin" <mst@redhat.com>
-From: fadouse <fadouse@pm.me>
-Cc: Jason Wang <jasowangio@gmail.com>, =?utf-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, Linfeng Sun <linfeng.sun.dev@gmail.com>, Fang Xieyan <fangxy@xiaopeng.com>, kvm@vger.kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] vhost: mask the in-order used-ring log cursor
-Message-ID: <nVad1Cchnch0RBDedyBSymZORD7WZRtLWYunjKzQmBl4qtPeQ93nkF9TNgSPpYKiVO9Y04t5Y8tDOuWfhv8TQxT1ZsrrhQJuTfVtU5uWCRM=@pm.me>
-In-Reply-To: <20261203035348-mutt-send-email-mst@kernel.org>
-References: <20261122-b4-06-vhost-in-order-log-oob-v1-35efdba8fbab-v1-1-fc1253d60351@pm.me> <20261203035348-mutt-send-email-mst@kernel.org>
-Feedback-ID: 173252840:user:proton
-X-Pm-Message-ID: 359a3d07f8f86210d6613d550a1b8cb4d61b8ebb
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA8E606A330
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 14:51:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BA8E606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jGZplFIX
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so8845900b3a.1
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 06:51:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796309488; x=1796914288; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6X43hjraSQJsNTIAeZaJPdApkvxxSdmPVfI7Nt3dAsA=;
+        b=jGZplFIXGZDL5JdS+uZoiSgoEIhC86lpCyk/zlDRk/kE/VJYUd9algMvIqZAiDiBX8
+         hJJLceBT7htLbZV17bsFNoO2zfHARmdUgLptpQttdEqVh1FBEj1BbbJ/iHdH+r9Q/yrO
+         KnOtuLVvJAvk5WAj+2LglXKjvhAD+KMRa9ECUPPMvZuYg3DEAoXIlfK6g+A0x2QcGEcf
+         qiJN2OrRQK2wgLc7aVc0o4KFnehbrV0m7cSzyow6332CehHhKS90ahnBJcWc8tTm7Mwr
+         oxgCYqLOW6IRFaclZFQUSfba8PrHJO6czOC9oFObWkWKDssHFIMbVQKZpY/u/SEN3bFD
+         RoEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796309488; x=1796914288;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6X43hjraSQJsNTIAeZaJPdApkvxxSdmPVfI7Nt3dAsA=;
+        b=s3/rK40erJKcLcGYAJVhYw/OF4gtjjF4VsaOmTWC2aBd08MpffUirwNsHveOu6dIbH
+         /7Nog8hBQX6Dall9mq3uUt0Cy+qxQIvpJP/5F7gDh/MewbkEApsGBaDmGpKsKLPO9grv
+         yhsEpiRMSJO+9gOYpvgAOKXog7XpmQE5pzWzOLUwNlEnv5FMwLQhsnJx5hd9BnnY0AZm
+         3Ly6yO86olBY+uM9J2QWcWAV9+q/LGHzf+x0xUQgnM/0KBRiVYI9P2+BRHqROLSp3eOF
+         J62bMnf1CAhKLpdfnuffFFoaMisz78RFbe6fPu/LCRGIadkoIbwsFiYVCXQh3kKo38X3
+         +TCA==
+X-Forwarded-Encrypted: i=1; AL+hErFncvuLpiCg8itGeh/2c4HNzF9wH91nDMp+zEv6q15N5jN7CQxBhLpvdgsboqV8ro1/pdnmA2E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+bcsB9YRGcDrHkWrPP6MPtMBZhW0N5/vuULmy0ewMhVYkVpbvM
+	j+CXjJ90OZNXRumc2pNO8WrJQ2Wk/ZS10YIEcwR3kLnEiO5+48B68l0=
+X-Gm-Gg: AZFdTZd6tirBvR770o2RYQCI8TunByCjLrNooJtnOpYAM6UWunXY97fNvqyxih9vILZ
+	nGSTrcZFi8rr9IUxkA7kmawQQ9KJltC4jX2gf6d1zAAisbwpt1bPCH1rdzPvLG0t+nIJVZsHjSU
+	71VE84jFfhXzCq9dTJ1UVxyhz0pcj9EFbKusNSKY1qL4W0jdQ8G18/rbuF5sicYfkPpZmVyjea8
+	nOp/udNqkWXc2DlJPjnTo01ka4zT6tCS94UcpPCzXkDsmj7PcjuCFrqLXQy4u6RBwLA59a5Laz9
+	CeonbAiIY0F6r5MCR58wzRiwE767lmGNoULxE5+07PG4l+G5nX7FhMr6jylx0gPbV6mbFe3BxmH
+	d6c5ypxhPbds24HB/mIB/L2KEFRfEvx7NMXdZRVNC6g5GFU083LOETQityTaE1ce4CvfW3OXYZm
+	iz2Kue2rHUYyX09qfr+9gs/VWO7Lo36lLhpyRIXFy6W6QlQhAmBSPC4rlZeEE3Q2MC0Y2zxnAcC
+	qD8eRZp/Sw3LqSc5hyjxyiHW2UfyKBJvqA/ZSXfxEmgO6/GPLDl0l9DfsTwyIWcgBMBx2lh4efU
+	X/FjBAXxFx+qSlmZWPZGVtf1wj1rggLWZcdEzi/hR5hxYndi9xAQ5Hi+adlPwWxtBfEg
+X-Received: by 2002:a05:6a00:8a09:b0:8dc:926f:26e8 with SMTP id d2e1a72fcca58-8dc926f339cmr2077633b3a.10.1796309487677;
+        Thu, 03 Dec 2026 06:51:27 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:f013:a857:4ef9:f8ab])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8cdfbe269b9sm18114545b3a.20.2026.12.03.06.51.23
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 06:51:27 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Sergio Paracuellos <sergio.paracuellos@gmail.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] PCI: mt7621: Release port reset controls on host registration failure
+Date: Thu,  3 Dec 2026 22:51:20 +0800
+Message-ID: <179630907465.68028.13430770028885227002.mt7621-v2@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,70 +106,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------2ab178c9f4ba19373ae9811412fa71337c09e751e32a917789e6c7ee2d354612"; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------2ab178c9f4ba19373ae9811412fa71337c09e751e32a917789e6c7ee2d354612
-Content-Type: multipart/mixed;boundary=---------------------d6b62a5246311e488d7114c5dc33034a
+mt7621_pcie_parse_port() takes an exclusive reset control for each
+root port. If pci_host_probe() fails, mt7621_pcie_probe() returns the
+error from mt7621_pcie_register_host() without releasing the reset
+controls for the ports on pcie->ports. A subsequent probe can then
+fail to acquire those controls.
 
------------------------d6b62a5246311e488d7114c5dc33034a
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;charset=utf-8
+Use the existing remove_resets path on host registration failure to
+release the controls and return the original error.
 
-On Thu, Dec 03, 2026 at 03:55:20AM -0500, Michael S. Tsirkin wrote:
-> vhost: reject used ring batches larger than the ring
->
-> is in stable now, and seems to be the most comprehensive way to address
-> this class of issues.
->
-> Could you pls confirm it addresses this problem?
+Fixes: 2bdd5238e756 ("PCI: mt7621: Add MediaTek MT7621 PCIe host controller driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Changes in v2:
+- Drop the change to the device tree parsing error path, as requested
+  by Sergio Paracuellos.
 
-Yes, confirmed. I tested 700737df3b82 against the RX reproducer: the
-oversized batch is now rejected (VHOST_SET_VRING_ERR signaled,
-used->idx =3D 0) and log_base[1] stays 0x00, while a legal wrapping batch
-of size vq->num still works normally.
+v1: https://lore.kernel.org/r/rc-b1-20261110-vc-184-61b6257957f3@gmail.com/
+Review: https://lore.kernel.org/r/CAMhs-H_Yd4L9jyYvH+BJy5BDSPO8AQy6X5vFFaR50eqS_UxAkw@mail.gmail.com/
 
-Thanks for the fix and the Reported-by!
+ drivers/pci/controller/pcie-mt7621.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Best regards,
-YanXin Li
------------------------d6b62a5246311e488d7114c5dc33034a
-Content-Type: application/pgp-keys; filename="publickey - fadouse@pm.me - 0x99485AA3.asc"; name="publickey - fadouse@pm.me - 0x99485AA3.asc"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="publickey - fadouse@pm.me - 0x99485AA3.asc"; name="publickey - fadouse@pm.me - 0x99485AA3.asc"
+diff --git a/drivers/pci/controller/pcie-mt7621.c b/drivers/pci/controller/pcie-mt7621.c
+index 79f973f8a605..9ee0961ef050 100644
+--- a/drivers/pci/controller/pcie-mt7621.c
++++ b/drivers/pci/controller/pcie-mt7621.c
+@@ -510,7 +510,11 @@ static int mt7621_pcie_probe(struct platform_device *pdev)
+ 		goto remove_resets;
+ 	}
+ 
+-	return mt7621_pcie_register_host(bridge);
++	err = mt7621_pcie_register_host(bridge);
++	if (err)
++		goto remove_resets;
++
++	return 0;
+ 
+ remove_resets:
+ 	list_for_each_entry(port, &pcie->ports, list)
 
-LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCgp4ak1FYVV1T01SWUpLd1lCQkFI
-YVJ3OEJBUWRBdG5ZbFN6SFRMSEEySXp1TkUxQXk4SnJLVUN4NmhQKy8KdGM0TERYQ25yZXpOSFda
-aFpHOTFjMlZBY0cwdWJXVWdQR1poWkc5MWMyVkFjRzB1YldVK3dzQVJCQk1XCkNnQ0RCWUpwUzQ0
-eEF3c0pCd2tRdVoxZ3QrWG0yWFJGRkFBQUFBQUFIQUFnYzJGc2RFQnViM1JoZEdsdgpibk11YjNC
-bGJuQm5jR3B6TG05eVp6bTBCcDNlRVhSV2tuSWdDbFd3dmR4Wm1vMVhuVmI2RmthalhUVk0KMUIv
-akF4VUtDQVFXQUFJQkFoa0JBcHNEQWg0QkZpRUVtVWhhbzNaL0FuQkk0TEJZdVoxZ3QrWG0yWFFB
-CkFMcTJBUUQ3OEs2cGVkU1gzbGROeXFkM09IMXVNak8zdjdMWU1oTytsN2NuU0xXckVBRCtPQ1Nx
-MTFTZQphS29ic1ZHckxlalRNc21Nc1BCOGpueGZpZDNoQ04rcGV3VE9PQVJwUzQ0eEVnb3JCZ0VF
-QVpkVkFRVUIKQVFkQXdYZHpWSXFFSC94OEhaalIvUE90MkFpRmJFbTZZcVhYMmoydjJpS0RzUU1E
-QVFnSHdyNEVHQllLCkFIQUZnbWxMampFSkVMbWRZTGZsNXRsMFJSUUFBQUFBQUJ3QUlITmhiSFJB
-Ym05MFlYUnBiMjV6TG05dwpaVzV3WjNCcWN5NXZjbWRkS05RWURGV2NFVmQzeE9IZVFwNnN5bjc5
-TkZwTnFrSHoraXpwSUxCblVnS2IKREJZaEJKbElXcU4yZndKd1NPQ3dXTG1kWUxmbDV0bDBBQUR6
-UWdEL2NJSjA4OUprbm9nVHM2dnZRWitKCjNMUklEYUk5K1FtK1Q1cU9tTms0eVhFQkFMUElsSkNT
-OGFoNWRCWVphOUwrSHFqYkRtZVNnRG81OHVTeAoraVd3KzZVTAo9TXVzVAotLS0tLUVORCBQR1Ag
-UFVCTElDIEtFWSBCTE9DSy0tLS0tCg==
------------------------d6b62a5246311e488d7114c5dc33034a--
-
---------2ab178c9f4ba19373ae9811412fa71337c09e751e32a917789e6c7ee2d354612
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wrsEARYKAG0FgmsRgT4JELmdYLfl5tl0RRQAAAAAABwAIHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcmejDVQgQV/8mS/HB2B0rgDYdgPm5YFAZo6qXm0y
-G+k7OhYhBJlIWqN2fwJwSOCwWLmdYLfl5tl0AADX5wEAktXd4USGyuSVHYqd
-HeumHl5vC+2pYK+DOIyBM0th5lIA/jCo/ZIuDtc9d7DFy5yRT4+kN//mYmun
-p1qkXZmW7BQH
-=J9To
------END PGP SIGNATURE-----
-
-
---------2ab178c9f4ba19373ae9811412fa71337c09e751e32a917789e6c7ee2d354612--
-
+base-commit: 630059a5a632377b9b7b487baccde92b7ae1dd47
