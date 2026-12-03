@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796329446;
-	b=pgMNYCU9Na2fZ/+cM+22IKt7/Tz0B64Odgh+Q2xWbkCRcnxGgArsfvqcn+s+eOeMk1Zx
-	 2JHY9Xi8XzbOIloW0waGc8ljlHu5W7VQDNLCS3kX8Q/Ad05ANmkBtIoVFekqSTvEc/TfA
-	 g0ytjX2g+yjduzbOnkgLqDNNIs4eC3eiOSOJH76rUomTMdp1pfVWAAZePPw47ZEB7mOU4
-	 ull3aGsx2ctyhPykDvZu8FyAkjBSRfCIPPbI9WDU2vuS53cGEuYwIUKoi0p/uDvgmlpAX
-	 qiDphKHJ9pD+vGzdEsSKpDAeLlzwRicnqJdT5hwe0BpJgsCpb91NpEe75YZYWtHJeAA==
+	t=1796329525;
+	b=iC2p/GKTCm/hpU/o4DJCf3W5zSreVFRQZPUtHy6H5+5cdw4/yd03W++8RBclT6e5ZFUk
+	 lADPVVBJab8Fyfu/OP610zH0i0+ACoMdEYgvDvCgLfxXX53X04jMe8Rszh701/EEVGrkH
+	 B8ZIGVCmsX6x9EWSjt+obJZ9rV3OnpVe68yJlFpJ5LT9yF33PTXT9npFRwwuD7mUjtZcG
+	 XkFPFsZEWM2GbNVPHy3zN7xrEHYMaeojgKVNUa7C2Xg9P8Z5v3zORXlAB/vVRAcA7F9bE
+	 bKjeH/9MDAewq55yjh1o4knXz4w6mCPp4570Iuge1Vhz8KPcIKAGKM/OVWO7axY87ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796329446;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=dpJw01qFPpmImQXy1d5BTb9pf2gFSqKfWhq5SXztvU8=;
-	b=CeKoOSW6F7mt6/ox/qEO+FobAzb52W6gvSo6VjEDFOCKH6EavRJy3zvoSN4lzKxA4DdB
-	 XeuWzstbwin9HR6wgUoiI3Ys+su+hVU9yYI/uJkTSayIlnHncMDr9WH2+90ybIqeMi53C
-	 l6jFMDwHTWOF4GRwO4mlPJ1qwTltY+dHxQ7kzf87m0OmwQ2A8Yzhn2S9K63Ir7l/ODvtl
-	 gDWBHBwrhDiu/e3WDE7+g3W2sQHRQf5HOZ9kcdN8sk73zIjN8vPn2jiXrlxc08s7G2+5k
-	 Jb09uDZi1u9f2FEnnjGug5Hfpi4kLi9wXr8Q19Soz1Sq45EMq11OHNlpz3LBaUjqFGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796329525;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4DtDBFdimBG+oObUfOubKgC6apfkZBJFzmw/56HwWIo=;
+	b=lLc7KcEsip0URaG+wo+l4l4eAr7/g6ViWv5H/MMl+aveBLg6F/ZXGXDyl3ZY3CdDplVt
+	 NL1r5ofJPIRRjr0qXkYkCB1igD8Nk4x3c54PYOewtB+47Hj0bBLeFbDxtzTFvV/cBIFZo
+	 G/TiSb3hDJEASxlqIlqe/Aw4VpqirHxh2uM/9yjv+uaSeqvVzFC0vuuC5J3rQ+IR51USE
+	 /mssYjhpAordxg+E2fJX5ozT7vEntdvSq+lTcQfqgUBC/6GLmGGnMtN6k/HP4lO+iNrpH
+	 LAh9usdhn/bjJMkdPFNw/Q13+SfrkcO4gdM/t+JxmkKpnx2WYYEgrnlBnYnp9HC1aig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MKuKVGVC;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FKoQe0Ux;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD3C60A6F63
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 20:24:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BD3C60A6F63
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D7F6606A322;
+	Thu,  3 Dec 2026 20:25:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MKuKVGVC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796329447; x=1827865447;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=dpJw01qFPpmImQXy1d5BTb9pf2gFSqKfWhq5SXztvU8=;
-  b=MKuKVGVCypKGcgOLIDP1FspUTkiQ+Co258ZOD9tORL87JLhuZlaCzZIk
-   nAfPI+rkkFj45SHTSkJjCJG8xC39OaH6PgBr/t4wPlD7+5yVm1VGiI4ZN
-   ZlHOD5OLiSE79+SH+TUegaqZ7/oz0LXE5mYopENljrtPMay8kVDXXTs1e
-   mcqfA38AOqWDRkF+4v+e+US6dHPDrQcQFftm6OVKhel/QSiCkwv3OLJAH
-   jOkjtFerzb+gi3o4CaISr6mIxkc4ea5ndiismZ0RSAZ/1L4dzjz3UxsbA
-   OQuPPxkKfS+khcYkCGD55m5I9Xzd75b4ryEC8voMG+AeY63HbJcrMqw4N
-   A==;
-X-CSE-ConnectionGUID: 6YNtrCigSFi/q6VYatdCgA==
-X-CSE-MsgGUID: 0Mu/rKe7Re60xfMXByRr8g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5351204"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5351204"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 12:24:06 -0800
-X-CSE-ConnectionGUID: 21Xpbel2Sw2QPFvgXqFxXQ==
-X-CSE-MsgGUID: l450TbOhTHiuigS2Hd2FqA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="15862515"
-Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 12:24:06 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Matthew Auld <matthew.auld@intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v6 27/35] drm/xe: Lock the bo in xe_bo_dma_unmap_pinned()
-Date: Thu,  3 Dec 2026 12:23:44 -0800
-Message-Id: <20261203202352.4153159-28-matthew.brost@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261203202352.4153159-1-matthew.brost@intel.com>
-References: <20261203202352.4153159-1-matthew.brost@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FKoQe0Ux
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDCD81F000CE;
+	Thu,  3 Dec 2026 20:25:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796329525;
+	bh=4DtDBFdimBG+oObUfOubKgC6apfkZBJFzmw/56HwWIo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FKoQe0UxAPDE7q3iA7MnuYqz3uxB5trS8CU0jmjHtXh4Xcbcxz/JziCtTvMVJMiRA
+	 +JbJrSJim0msz2QdzurRuNg/k4EXom9CGqN5mmUNkKVCqKn1QqaO3T6g8tNzl/5n9J
+	 tFVw7MwPAIuxA8o1TH5jA7nue0aUExjll8f1YmoLZsfpEfDexsFGQZikpPGrrN/6mK
+	 QAktihXH0iOGfO+Wy2r0ydveqo6VfsqsJR3xbUlxXyQC0FLViULZY+e8yAAj7IdIiK
+	 kJG++Npf+SD12j9szAIVRdHGYx7/LAcd2n1PEZBsTiqOn7tf2rCBWM0eFHiFKVMhlG
+	 JYYLrng9m8SWw==
+Date: Thu, 3 Dec 2026 12:25:23 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Thomas Huth <thuth@redhat.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/4] crypto: fips - Add back the lost key length
+ checks to the hmac(sha*) algorithms
+Message-ID: <20261203202523.GE2267@sol>
+References: <20261203093316.97847-1-thuth@redhat.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,59 +58,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203093316.97847-1-thuth@redhat.com>
 
-xe_bo_apply_to_pinned() drops xe->pinned.lock before invoking the
-callback with only a bo reference held. Unlike the other pinned
-callbacks, xe_bo_dma_unmap_pinned() does not take the bo's dma-resv lock,
-so on device removal it can race with an importer unpinning an exported
-bo (xe_bo_unpin_external()) followed by an eviction that unmaps the same
-tt, resulting in a double DMA unmap and sg table free. The imported-bo
-branch also calls dma_buf_unmap_sgt(), which asserts that the dma-resv
-lock is held.
+On Thu, Dec 03, 2026 at 10:33:12AM +0100, Thomas Huth wrote:
+> The generic code in hmac_setkey() in crypto/hmac.c correctly rejects
+> keys with less than 112 bits in FIPS-compliance mode. However, this
+> check got lost when the hmac(sha*) algorithms were implemented via
+> the crypto library.
+> 
+> We noticed this behavioral change after backporting the corresponding
+> commits to an older kernel branch: One of our downstream tests checks
+> whether setting key length with less than 112 bits works in fips_enabled
+> mode, and this test started failing. Thus let's restore the same behavior
+> from kernel v6.16 and earlier by adding the key length check to the
+> crypto/sha*.c files, too.
+> 
+> Note: Please don't backport these patches to any kernel before 6.19, see:
+> https://lore.kernel.org/linux-crypto/20261201202148.GA501764@google.com/
+> 
+> v2:
+> - Moved the helper in the first patch out of the #ifdef and removed
+>   superfluous macro
+> - Reworked patch descriptions and added notes to not backport this
+>   to the 6.18 stable trees
+> 
+> Thomas Huth (4):
+>   crypto: fips - Add a wrapper function for checking the HMAC key length
+>   crypto: fips - Add back the lost key length check to the hmac(sha1)
+>     algorithm
+>   crypto: fips - Add back the lost key length check to the hmac(sha256)
+>     algorithm
+>   crypto: fips - Add back the lost key length check to the hmac(sha512)
+>     algorithm
 
-Take the bo lock around the unmap.
+Acked-by: Eric Biggers <ebiggers@kernel.org>
 
-Fixes: 3cbb651117ff ("drm/xe/bo: Add a bo remove callback")
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: stable@vger.kernel.org # v6.16+
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Matthew Auld <matthew.auld@intel.com>
----
- drivers/gpu/drm/xe/xe_bo.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 855c3e62763f..8549a3157716 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -2629,8 +2629,15 @@ int xe_bo_restore_pinned(struct xe_bo *bo)
- int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
- {
- 	struct ttm_buffer_object *ttm_bo = &bo->ttm;
--	struct ttm_tt *tt = ttm_bo->ttm;
-+	struct ttm_tt *tt;
- 
-+	/*
-+	 * The caller only holds a reference: without the lock, a concurrent
-+	 * unpin followed by eviction or destruction may unmap, or free, the
-+	 * same tt.
-+	 */
-+	xe_bo_lock(bo, false);
-+	tt = ttm_bo->ttm;
- 	if (tt) {
- 		struct xe_ttm_tt *xe_tt = container_of(tt, typeof(*xe_tt), ttm);
- 
-@@ -2645,6 +2652,7 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
- 				       &xe_tt->ttm);
- 		}
- 	}
-+	xe_bo_unlock(bo);
- 
- 	return 0;
- }
--- 
-2.34.1
-
+- Eric
