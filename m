@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290078;
-	b=d1yVG2lidkLkUG2XmlKMp8f3k6v5fvtO48yYm2wC93Jwwy3Q3uq0vB7aPkkhxf31sRJ8
-	 j8CI9+aPIUw7yERTrke7GmBV7oD0GT75XP+ldqBBTzqmXtPedwoqFcBEqeRZQucOeD8yp
-	 E+prpaysu4V9d16U27dETPt73zg/XlMJfgoG8keZ3wz2Wc+InA6IXFJWRwtL199aLkxns
-	 kL/So89D0TePXTAuYyr0ZpFgg1xynTaHOalLfc/b3VbAQzlpbaNwT0qQjtoEOeO75VrQd
-	 CYZ9dFmx5iUkycRv0k9tUdP7jkVL0MOBOwVjWgkQfbStSq1AVaNNyzGjyOarsiqe+sA==
+	t=1796290088;
+	b=TaTwWyHnBTrxoYMm1ZOe9kGpVtLCdYNGMv5USQlR24alV8FDCbrthTCB9YjsUinr43gE
+	 EKlbl7oJMln14HshQ/Yd5rjna/GSBVSRYz7VqebdyF4TK8OiTvjY7R4tat4lSHu1ewCfo
+	 KiHJmELc2DVXD/siNK75dHQPH9axxHNTs5Lz3csINpstq0ZRxuocxgEtBriqx5xr1kQ9U
+	 s4+rCK0oPLcJ7r0AXCUEIbcD/V3gGbzbf7mI3T8Sn03no8WLmVbc7ghxH3/g8gp0XRvFu
+	 gPOpvLTO69yzytUqmzCNlvs3Ndh+DEaJ4zFTYgyDtBouXewuHdx81D1nMHBgRWchswA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290078;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290088;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IaWQ6UvMKlGtHYLxw4WhLwPdOZ2DpLOIKDNfJdPvSyg=;
-	b=PXQpYO/hMNCGx3MUTLCcRkMfnKbHI8oQib9VFzGIh4eHsH4JP0d6WZW7dqCJZ1UZDQFy
-	 SYt2P/6dzbVo1FaBwqHeA6RvQ/lhNX5hO0v5s+YZqJi1FT4Hreb2PItZM5Atj3kqllodz
-	 1j6f8XEEGHHpY/+oJnuLVG4EffEJNOg31tWiTY21uRF5b/rAuN8A3uk8uasorP6IZhSx7
-	 tPxK1bbuKoiD4etnl8Uxs+L7kzUq7Rod+PuDZVHIUSOiQNxfxxWyF0Kp6nujctQ5meKWA
-	 UC6/zm+fjyRH1sJ0QmxIirbMbSzOLjVCP8YjC5BYMIrHKSTW6ZUIop3N+JdYN2qyybA==
+	bh=QBE9tVogzCHY6Gnkecz3fAM8G85tlH+gMP8PI0ZbTxI=;
+	b=CX9+jhxEgNLke3hxmkn8dVFEQ0qY6XjEpN55Oyo9RAj213QSE+scg3pqBIpofuzGY24a
+	 04JlImMVcUaypZQJNrsnMhnLnW7GAyYzDG4/t5SOPPjZT2tKNlNL+vRaDu3ugreUF89lr
+	 TBfFZEIkARp5tRTqfms26hgPfelkwar9kvTm5xwmU9Tg16CiuzF0s6jgnDgBQTIAqDJuK
+	 jfTPD89WEGq0Q0ffykVycPo0aPr5BUSh+Jon5p5IadEqUHknNWos4NgZKNwqqDrISxlCJ
+	 8SwQS4Dgj8P1puUPJMn1WK2xx6aLgUT0DbZsgfBlF7t6vSpURb52RH3dLNjQyXMZC4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ctpUZunN;
-	arc=none smtp.remote-ip=95.215.58.26
-Received: from mta1.migadu.com (out-26.mta1.migadu.com [95.215.58.26])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Yb+G7mY1;
+	arc=none smtp.remote-ip=91.218.175.30
+Received: from mta0.migadu.com (out-30.mta0.migadu.com [91.218.175.30])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 693F3606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 09:27:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 693F3606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E94D0606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 09:28:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E94D0606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ctpUZunN
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Yb+G7mY1
 X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=hY+cpLNRROP83Gdlmw7cjlHDRXZFo9fka0OdZNa5PNQ=;
+DKIM-Signature: a=rsa-sha256; bh=xUnXIdFpVLe+8UNXXbmSiIFQ7IyBhOzyfrFH0dC+05c=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796290075; v=1; x=1796894875;
- b=ctpUZunNPmexpSI1VyDMUaSm8/5s2dQI01TCDfsa6pjXua2QZFwfuTlI47KcFixKkjPBMsnc
- 8cwCBl/GezBaFiZTgIj5cq0BxYFUkFGhs5MsJKPSYRU0KcJRtf9qmAl6vF8doMM2EcrRXrIDOfH
- ixulQEE2y99UfRW8svB4Inwo=
+ t=1796290085; v=1; x=1796894885;
+ b=Yb+G7mY1iAerEVWTqnwxR9po0Q+0yt6k2MXGVLoEWpmL+EiVQxhph80f3cV5wUxFefkm8TeK
+ SobSNnvVxYRSIc2x6HBV53xS43U3KaKZRbTs1I/N0LqGRb9F72CYPIlOtsRAi0czb+bBXIkAP0h
+ 5e9PXHppuejIhiW0KxibzyBw=
 X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 146f5cc8c8c1853c;
-	Thu, 03 Dec 2026 09:27:55 +0000
-X-Mizu-Trace-ID: 146f5cc8c8c1853c
+Received: by smtp.migadu.com with ESMTPS id 0fabaf45938aa5d0;
+	Thu, 03 Dec 2026 09:28:04 +0000
+X-Mizu-Trace-ID: 0fabaf45938aa5d0
 X-Migadu-Flow: FLOW_OUT
 From: Hao Ge <hao.ge@linux.dev>
 To: Suren Baghdasaryan <surenb@google.com>,
@@ -70,9 +70,9 @@ Cc: linuxppc-dev@lists.ozlabs.org,
 	linux-mm@kvack.org,
 	Hao Ge <hao.ge@linux.dev>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 02/10] mm/kmsan: undo the shadow mapping when the origin mapping fails
-Date: Thu,  3 Dec 2026 17:27:20 +0800
-Message-Id: <20261203092728.157806-3-hao.ge@linux.dev>
+Subject: [PATCH v6 03/10] mm/vmalloc: fix a typo in the __vunmap_range_noflush() comment
+Date: Thu,  3 Dec 2026 17:27:21 +0800
+Message-Id: <20261203092728.157806-4-hao.ge@linux.dev>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261203092728.157806-1-hao.ge@linux.dev>
 References: <20261203092728.157806-1-hao.ge@linux.dev>
@@ -87,44 +87,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-kmsan_vmap_pages_range_noflush() first maps the shadow pages and then
-the origin pages. If the second mapping fails, the first one is left
-mapped, and the callers do not roll it back. The next vmap of the
-same metadata range hits the stale PTEs again and fails with a
-WARN_ON() and -EBUSY in vmap_pages_pte_range().
+The comment asks the caller to call flush_cache_vmap() before calling
+this function. flush_cache_vunmap() is meant here, the old comment that
+commit 4ad0ae8c64ac ("mm/vmalloc: remove unmap_kernel_range") replaced
+said flush_cache_vunmap(), and Documentation/core-api/cachetlb.rst and
+vunmap_range() both use flush_cache_vunmap() before the page tables are
+torn down.
 
-Undo the shadow mapping on that error path and flush the cache and the
-TLB for the shadow range.  The mapping may still be cached even though
-nothing accessed it, and Documentation/core-api/cachetlb.rst requires
-the cache flush to happen before the page table change and the TLB
-flush after it.
-
-Fixes: 47ebd0310e89 ("mm: kmsan: handle alloc failures in kmsan_vmap_pages_range_noflush()")
+Fixes: 4ad0ae8c64ac ("mm/vmalloc: remove unmap_kernel_range")
 Cc: stable@vger.kernel.org
-Suggested-by: Suren Baghdasaryan <surenb@google.com>
 Signed-off-by: Hao Ge <hao.ge@linux.dev>
 ---
- mm/kmsan/shadow.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ mm/vmalloc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/mm/kmsan/shadow.c b/mm/kmsan/shadow.c
-index fa2a403d87c2..1af03f83d2ea 100644
---- a/mm/kmsan/shadow.c
-+++ b/mm/kmsan/shadow.c
-@@ -343,6 +343,13 @@ int kmsan_vmap_pages_range_noflush(unsigned long start, unsigned long end,
- 					    o_pages, page_shift);
- 	kmsan_leave_runtime();
- 	if (mapped) {
-+		/* Undo the shadow mapping set up above. */
-+		flush_cache_vunmap(shadow_start, shadow_end);
-+		kmsan_enter_runtime();
-+		__vunmap_range_noflush(shadow_start, shadow_end,
-+				       gfpflags_allow_blocking(gfp_mask));
-+		kmsan_leave_runtime();
-+		flush_tlb_kernel_range(shadow_start, shadow_end);
- 		err = mapped;
- 		goto ret;
- 	}
+diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+index 1fe81a7e617b..1580b2c72727 100644
+--- a/mm/vmalloc.c
++++ b/mm/vmalloc.c
+@@ -506,7 +506,7 @@ static void vunmap_p4d_range(pgd_t *pgd, unsigned long addr, unsigned long end,
+  * vunmap_range_noflush is similar to vunmap_range, but does not
+  * flush caches or TLBs.
+  *
+- * The caller is responsible for calling flush_cache_vmap() before calling
++ * The caller is responsible for calling flush_cache_vunmap() before calling
+  * this function, and flush_tlb_kernel_range after it has returned
+  * successfully (and before the addresses are expected to cause a page fault
+  * or be re-mapped for something else, if TLB flushes are being delayed or
 -- 
 2.25.1
 
