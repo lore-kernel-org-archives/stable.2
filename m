@@ -1,58 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355349;
-	b=wYeoGu7mY0wfilgL0rI7zFrjaauydJruGCrK4VMSIuLFCH7yUy+WCuMoLUNn8ncTsDFg
-	 iYgcSX8AM0gWpzEIH3RGqGX/KZXcEWTF/sTrRnJg732THSrkhcRQF8q1Ebu3qy3YryBDh
-	 FsKd55HWk14g+02DplopCxw156l/dR17ezouhUeM0hQP28RpaqYpxjrsL6qXT7RA65a7E
-	 xnoEQrA0myXWueKJ7XuZ7H49MRO1MhpmSxYGbql0hVhGbv+oDx/SBA4A4s6mWE0DAhZmH
-	 z+su1mBCG0Bpyzwg7jMZUNgU1g225wJIaycOxtd/i/tMcvQflL5Ryw3Ic2WYSFGGXDg==
+	t=1796355407;
+	b=LbgtTAnZqjG1rE8q76xVzaJeu4wTfitEh0VJ1f0ei/acGGIbzd9r/su937rswRHZa22g
+	 pp1mjzhec77lk1qxtwf8AFeBb3G14BRVDFODnVB3OfzhnSJV4uVIdUSGMpgkaxzUB2eHE
+	 F1xm0eSQg7yiT47c8vW0Zn4aK6DeoKDMia34L2N6WFV8cMq2nB2ikL/rqixe9cYpZKp8M
+	 nBSyct/ZM8nbu8PlVx0YixxKWhoaEuNGzrvYbDnvVFQTuOPXsssoJW9Orvv/H6xrwBvMU
+	 7V54kEIfVWkmQp8NrtVrnlHbZcv0JI9hlAsplVo4vwxUFOYHjLPwZ5VDjAPdJ1rzLAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355349;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SW/B65ylGWx2GcIuNs75nCLh65t9DzABVMpOTdtvt70=;
-	b=Ma+92eL/wQIx1WLumCvQLnE3lbiA5/vUue1pZCR2mdo2YDpjuqEvqTgPgwC+lq5K3hWt
-	 XM+d0zASPYYMS3EUo8pHQurnGFP9D85nJ6vS4oyEd17oqNAjyvbPTyxnFmKDxENDPfneK
-	 xYOlwn6PZw+9RLfnolVQ7PMZYpo6/POmJ92UZKm3hJpkrHjz1JjAFEge4jRy6+JJ4jhjF
-	 SI0RcI9Lrodwa2VD5J/b8Kg+62lbxuOODeH5egJjYECILehjDUr3KJWnVxGscGH1XiyRB
-	 Ng6XmtdfW1cFhlHU3D7XgoDnNmitE+b7xNY+iud0Cu8xJM6rrmtG6DdywV73QeyG3Ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355407;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ky1oPijr3MnhheKXMEO7YdyT1o+eyqrXQmeHwlOATEw=;
+	b=4JjzFvviXU9TcCC2p9rmkf85GcP5WycIzhlDfyVNo1HGhms9ce+PWvJxDKJZ2po7npj8
+	 vkH0qAobYLidGwaaJMvYcysWeRD4ljUJPFTl4onmMAfKNJ3CVgCbZSd4ByHPFVD7g6OsF
+	 HvkLhEEZ6BZJ5KFpefCugB+K9c2nWAYwd1kzrHLxXCaGLXET7STCAslI11+K/vY5IVtpc
+	 cLDJ/7uZD2h91VmaNH2aPiz/Eyly5AlwrewiY1B/E0NdSafen9FvdgU61o6ZsuRDsD3uV
+	 R0Zvw2sDinnOAaGK0K5q2ijtJwF7KKoEIuWfIeQEwNjO0SHwVJBLmXgY90hsZQWUcQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9dRWdja;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kXfCnOVk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C60DE606A333
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:35:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D888E606A33F;
+	Fri,  4 Dec 2026 03:36:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9dRWdja
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 926EE1F000C2;
-	Fri,  4 Dec 2026 03:35:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796355349;
-	bh=SW/B65ylGWx2GcIuNs75nCLh65t9DzABVMpOTdtvt70=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g9dRWdjaqgGSDP949o+ahj5veN2DeASH6xBtoD8JP/yKmLNuy53gDtsjvf+Es43Th
-	 1vleiSsuA6Jledhc5OhUjhJtm4Ye34C8homjT46CpAmuYuxWY1z7d+1kpcIhMqVff1
-	 qakgs+nDoyyGQoUVBsvg/e7RMnIJDdZkMdbFu9W6ypebRzFv0mtAJFWS1wSKzmY3PY
-	 ixZ8DHibAG9dYXzEjn7VinO3IcKRst3/YA6NQQ5hrIV1mlBKfyGu81HxMH53y2fIH2
-	 y8/LVkAyP0EQ5iq3t5UuuwpRyEDsMsKfismjUdinPG7bMy2zK56YaN4hNeIA7qManP
-	 eCI5lDd5D9smQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Alexander Nowlin <alexander.nowlin@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 2/2] i40e: avoid resetting BQL state when freeing temporary Tx rings in set_ringparam
-Date: Thu,  3 Dec 2026 22:35:46 -0500
-Message-ID: <20261204033538.2445340-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204033538.2445340-1-sashal@kernel.org>
-References: <2026120211-enunciate-peso-2d7f@gregkh>
- <20261204033538.2445340-1-sashal@kernel.org>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kXfCnOVk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABB31F00933;
+	Fri,  4 Dec 2026 03:36:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796355407;
+	bh=ky1oPijr3MnhheKXMEO7YdyT1o+eyqrXQmeHwlOATEw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kXfCnOVkgVnzUXHB3APz7zPMlhIaepUpglUB3Shsm+CGCl5vPeUs6jiF+WBsEtitQ
+	 zt7/Nm8eCj5sHjumx2x5rd820Vy0lzCRJhiUHq4TipzIiCMfVNE32LtQFNrhCXhpcr
+	 Q8qp0bhc6uPJHwZkEKJJiWzWQAWv75F3SfRCOiRo=
+Date: Thu, 3 Dec 2026 22:41:05 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Kyle Tso <kyletso@google.com>
+Cc: badhri@google.com, heikki.krogerus@linux.intel.com,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v1] usb: typec: tcpm: Fix out-of-bounds read of the pds
+ and pd_list arrays
+Message-ID: <2026120344-remission-sixth-d367@gregkh>
+References: <20261013081549.2375441-1-kyletso@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,99 +55,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261013081549.2375441-1-kyletso@google.com>
 
-From: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+On Tue, Oct 13, 2026 at 08:15:49AM +0000, Kyle Tso wrote:
+> select_usb_power_delivery_show() iterates through port->pds (via the
+> pd_get() callback) and tcpm_find_pd_data() iterates through
+> port->pd_list until they find a NULL entry. However, tcpm_fw_get_caps()
+> allocates only port->pd_count entries for each array, and
+> tcpm_port_register_pd() fills all of them. Without a NULL terminator,
+> both loops read and dereference one entry past the end:
+> 
+>   Unable to handle kernel paging request at virtual address
+>   adacafaea9a8ac1a
+>   Internal error: Oops: 0000000096000004 [#1] PREEMPT SMP
+>   pc : select_usb_power_delivery_show+0xa4/0x110
+>   lr : select_usb_power_delivery_show+0x90/0x110
+>   Call trace:
+>    select_usb_power_delivery_show+0xa4/0x110
+>    dev_attr_show+0x38/0x74
+>    sysfs_kf_seq_show+0xb4/0x130
+>    kernfs_seq_show+0x44/0x54
+>    seq_read_iter+0x158/0x4ec
+>    kernfs_fop_read_iter+0x68/0x1bc
+>    vfs_read+0x230/0x2c0
+>    ksys_read+0x78/0xe8
+>    __arm64_sys_read+0x1c/0x2c
+>    invoke_syscall+0x58/0x118
+>    el0_svc_common+0xb4/0xf4
+>    do_el0_svc+0x24/0x80
+>    el0_svc+0x2c/0x90
+>    el0t_64_sync_handler+0x68/0xb4
+>    el0t_64_sync+0x1a4/0x1a8
+> 
+> Allocate one extra, zeroed entry for both arrays so that they are
+> always NULL-terminated.
+> 
+> Fixes: cd099cde4ed2 ("usb: typec: tcpm: Support multiple capabilities")
+> Cc: stable@kernel.org
+> Reviewed-by: Badhri Jagan Sridharan <badhri@google.com>
+> Signed-off-by: Kyle Tso <kyletso@google.com>
+> Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+> ---
+>  drivers/usb/typec/tcpm/tcpm.c | 11 +++++++++--
+>  1 file changed, 9 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+> index d721baef5210..8f4e10ec6d66 100644
+> --- a/drivers/usb/typec/tcpm/tcpm.c
+> +++ b/drivers/usb/typec/tcpm/tcpm.c
+> @@ -8376,14 +8376,21 @@ static int tcpm_fw_get_caps(struct tcpm_port *port, struct fwnode_handle *fwnode
+>  		}
+>  	}
+>  
+> -	port->pds = devm_kcalloc(port->dev, port->pd_count, sizeof(struct usb_power_delivery *),
+> +	/*
+> +	 * Allocate one extra entry for each array to keep them NULL-terminated.
+> +	 * select_usb_power_delivery_show() iterates through port->pds (via the
+> +	 * pd_get callback) until it finds a NULL entry. Similarly,
+> +	 * tcpm_find_pd_data() iterates through port->pd_list until it finds a
+> +	 * NULL entry.
+> +	 */
+> +	port->pds = devm_kcalloc(port->dev, port->pd_count + 1, sizeof(struct usb_power_delivery *),
+>  				 GFP_KERNEL);
+>  	if (!port->pds) {
+>  		ret = -ENOMEM;
+>  		goto put_capabilities;
+>  	}
+>  
+> -	port->pd_list = devm_kcalloc(port->dev, port->pd_count, sizeof(struct pd_data *),
+> +	port->pd_list = devm_kcalloc(port->dev, port->pd_count + 1, sizeof(struct pd_data *),
+>  				     GFP_KERNEL);
+>  	if (!port->pd_list) {
+>  		ret = -ENOMEM;
+> -- 
+> 2.56.0.385.gd3acb90ef8-goog
+> 
 
-[ Upstream commit e3916fa03f4d300be91468a7b7a608d38b6b3277 ]
+Does not apply to my usb-testing branch, can you rebase and resend and
+keep the reviewed-by lines?
 
-Temporary Tx rings built by i40e_set_ringparam() while resizing
-descriptor counts are shallow struct copies of the live vsi->tx_rings[]
-entries, so they retain the same ring->netdev and ring->queue_index as
-the live ring they are staged to replace.
+thanks,
 
-If an error path frees one of these clones with
-i40e_free_tx_resources() before i40e_down() has run - either the
-i40e_setup_tx_descriptors() failure unwind loop, or the free_tx: error
-label - i40e_clean_tx_ring() will call netdev_tx_reset_queue() on
-txring_txq(tx_ring), which resolves to the *same* netdev_queue as the
-live ring because netdev/queue_index alias. That call resets the
-queue's BQL/dql state (dql_reset(): num_queued = num_completed = 0)
-while the live ring is still actively transmitting and completing
-Tx on that same queue.
-
-The next time the live ring reports completions for bytes that were
-queued before the reset, dql_completed() can underflow its own
-sanity check and hit:
-
-	BUG_ON(count > num_queued - dql->num_completed);
-
-i.e. a guaranteed kernel panic, not just a warning, given a queue with
-outstanding (queued but not yet completed) Tx traffic at the moment
-the clone is freed.
-
-Reproduced on real hardware by forcing i40e_setup_tx_descriptors() to
-fail partway through building tx_rings[] while flooding real Tx
-traffic on the affected queues:
-
-    kernel BUG at lib/dynamic_queue_limits.c:99!
-    RIP: 0010:dql_completed+0x285/0x2a0
-    Call Trace:
-     <IRQ>
-     i40e_napi_poll+0x74b/0x1700 [i40e]
-     __napi_poll+0x10a/0x200
-     net_rx_action+0x2f7/0x380
-     handle_softirqs+0xcc/0x270
-
-Confirmed the same trigger no longer panics with this fix applied,
-including repeated resize/traffic cycles.
-
-Clear the clone ring netdev before freeing it in both error paths, so
-i40e_clean_tx_ring()'s existing `if (!tx_ring->netdev) return;` guard
-skips the netdev_tx_reset_queue() call for the clone. This mirrors the
-same idiom i40e already uses for XDP Tx rings, which also have no
-netdev_queue of their own (ring->netdev = NULL in i40e_vsi_setup_tx()).
-Only the temporary, about-to-be-freed clone is touched; the live ring
-in vsi->tx_rings[] keeps its netdev.
-
-Fixes: 9f65e15b4f98 ("i40e: Move rings from pointer to array to array of pointers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
-Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-Link: https://patch.msgid.link/20261113004602.129864-4-anthony.l.nguyen@intel.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/net/ethernet/intel/i40e/i40e_ethtool.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
-index b1f8ee07ee2f3..618119130e95c 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
-@@ -2158,6 +2158,8 @@ static int i40e_set_ringparam(struct net_device *netdev,
- 					i--;
- 					if (!i40e_active_tx_ring_index(vsi, i))
- 						continue;
-+					/* not live yet, skip its BQL reset on free */
-+					tx_rings[i].netdev = NULL;
- 					i40e_free_tx_resources(&tx_rings[i]);
- 				}
- 				kfree(tx_rings);
-@@ -2263,8 +2265,11 @@ static int i40e_set_ringparam(struct net_device *netdev,
- 	/* error cleanup if the Rx allocations failed after getting Tx */
- 	if (tx_rings) {
- 		for (i = 0; i < tx_alloc_queue_pairs; i++) {
--			if (i40e_active_tx_ring_index(vsi, i))
-+			if (i40e_active_tx_ring_index(vsi, i)) {
-+				/* not live yet, skip its BQL reset on free */
-+				tx_rings[i].netdev = NULL;
- 				i40e_free_tx_resources(&tx_rings[i]);
-+			}
- 		}
- 		kfree(tx_rings);
- 		tx_rings = NULL;
--- 
-2.53.0
-
+greg k-h
