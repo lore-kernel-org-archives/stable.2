@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796336267;
-	b=OOGBhki+9fwO7j3F1OA94AvyCNnuPb23gIdgpzrAQTcwBT+5UDCw+kp7WVZN1ZA3CxfC
-	 oU6Mbv2ytMX79MxYRf28TdSWT4joYDCsZ2ibjdOIOSlmQIYqwCLHjz5zWmW4Vk/CzfQ1M
-	 iLOsYRLk6x0AkzZvoh7YFkHDDWUM1LC7tCL6pU+YCEbh2lvfMaLC88bIlXM6bE8useE+D
-	 a9z2eOtya2TJ+BWrjTGZpZqTpDo8ntHwsFm8V+mO8XaoTwWXVlWl9y3GoJZk/j4+M8rqi
-	 hfjwhcNVTSdv+4KF2Q0eFCBdo6VwcHzyUdqPX1zHNqGd6whmf9eZDxnmir3jtL/LSUg==
+	t=1796336484;
+	b=Xu9Oq6N+N4JEkuG+FijB603AcBH9qu0AIjLj38e33xwqrd7Y5H4LLoNdumRotC+wxRGg
+	 pxNcwykowAQGQHfMWscRqtRajk36xz86cskdUnKj6135qy02G/tmL3jSqEkO9GcvfIKOp
+	 yGNKuVjghf59gt/nLYAfYJmUwETY5SQheyIY89329HivL9YmJKMhJ1Q749ulybWPnu1fu
+	 OoPjeDUkg80bMmowLAt/AHT7cdDhiRqTzip87vGbDmgdyoaV3xvIam6grCZBGRvJHsI4n
+	 YLzNCf3CV6BoGUdZJiAht8epsmH1G6XN/FjtM7IDomw0SvP4Q9Q5aZAw9MOK8qSH+8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796336267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796336484;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vVnpp70pAbby1ok22jGe4PxLVQuLAXzgkEjQB9GWMyA=;
-	b=RMnx2NUJg9fCELFHlqFHt/mmOVfyTorQsk5eRlaPtXfdghCEmfl+j5x8lYukOLf0l/0U
-	 34admVXz7s9qmGk+U/pfnagX7Wp35dFKg14EAoU6Zb2F0+W9ITHSqbMlSa6RoUDMNWi+1
-	 i5wBQ3/EVI8fNayRvuRaPBv30CJUmkoFjbqiC7f8cL/TttH61exJRtMnlikHqUi+vx7Gt
-	 7n5i0JhjwrNjWNS1+6wNJxrbvxZ3G8pBJe8kqBQrjoP/dVmzZlxcFdXDtJg0P5U71HpLr
-	 D99gr3+952lNgK5b6AfVOHNx6Yt5ser2h4qoHffwzxrssc77pRfT6jxO/uryAzTmRsQ==
+	bh=0PkiHHC2nMipRnXawCs3U2ZmoLjdvYt4nDPR9qGvLSE=;
+	b=Md8J/2X5+Z0C0WFfoz9hL31ONpi/cTQBZmvH0r+NuLYURPEl69vTc+XDzfsYhU6ek/3Z
+	 op62rgMp2v4UoZx3hnmwuDq5PER0FK6tSwQ/kgbnRcjp2KiRlVwKoiDp/eHNfuqDiHtD9
+	 Uj47gBw5hhHKnkNUeml4KKCvyHWMqL0rBMoQ1Kj5vi79kI/UbNBPhpuUQD9w5DUChcOAm
+	 Wme+45T9xQhlUouWKoPUis1/pDqrytPv5mkUKoFVYDySLtZ+exdbgs+zgaukk1omPHmsg
+	 JmLbUazWr1Myf3hzaatQ/otMxmACNBcI8T7NIsFE0clSAZqt0y1cOMbyScCQ8uP9gbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k/RGI7DZ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZLrmb99;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8107D606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 22:17:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D81606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 22:21:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k/RGI7DZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B742D1F000C2;
-	Thu,  3 Dec 2026 22:17:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZLrmb99
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D07901F000C2;
+	Thu,  3 Dec 2026 22:21:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796336267;
-	bh=vVnpp70pAbby1ok22jGe4PxLVQuLAXzgkEjQB9GWMyA=;
+	s=k20260515; t=1796336484;
+	bh=0PkiHHC2nMipRnXawCs3U2ZmoLjdvYt4nDPR9qGvLSE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k/RGI7DZMH+NmO3T6uiJCnDA9X4ssM4fy/9vENf95gypv2O6zKh0T6cSOi0giIdaR
-	 XV1mBF/DpYO7euKWxBdU4VmTjZPVEhNZCsxXOGvqDlEDXWy8V/c4fhDN29rkwHUIo4
-	 dTJYvGe50/7KwqfGuIsEZ2Dbqz9IAHss9Cfx+yNY/LA1KPQOgrycgFqcrhNp/1AqcN
-	 sZpCAZcE4VedHxq8lpnUaa/RDbiDUdx1TAqhA0T/gJM52M5hi5bjx1TkLjwubo93xa
-	 f6pRjWPrRXamY1a0UCOL861V7ifGI9IIzQjpi2+TfQM/JzdPshyLprSnA7vDb8H/4a
-	 NKgmAq45izPlA==
+	b=RZLrmb997BoZMzBDvA1noY+ZZWDgvfFZy5uB+JefLPG0hLol9RUTgU8ysfn1TUFCT
+	 Fhz8P2cx6OwxB/OI6YwBJzl8wwQv+J0KdEie82xAk68jEqOI+BRnPWwt4JZZzvtkDz
+	 liYQDdU5QrljYNzf1TDvk7X1969YFazzZgG1YuuWQmJnimZ2c7y1emOMTyeGbPNYhD
+	 GnwcUg6rvv4HfdKQ65v7BYkw8aOS478mlaZC5NpFhMDNWkw5tyuQqqPLYE6W4PFczm
+	 9Bn8/i8eU7QyimeZ3mi7+Zb3tvoRxjWSVL0DGjkVZk2ZILCYhKtvrKojU/KYFdZDwW
+	 991IwUhdEysNA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: David Thompson <davthompson@nvidia.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] gpio: mlxbf2: Disable interrupts around the chip lock in direction ops
-Date: Thu,  3 Dec 2026 17:17:45 -0500
-Message-ID: <20261203221708.803083-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] gpio: mlxbf2: Disable interrupts around the chip lock in direction ops
+Date: Thu,  3 Dec 2026 17:21:22 -0500
+Message-ID: <20261203222047.823986-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120224-flashy-saddlebag-c8df@gregkh>
-References: <2026120224-flashy-saddlebag-c8df@gregkh>
+In-Reply-To: <2026120225-spending-hexagram-1489@gregkh>
+References: <2026120225-spending-hexagram-1489@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,7 +99,7 @@ Cc: stable@vger.kernel.org
 Signed-off-by: David Thompson <davthompson@nvidia.com>
 Link: https://patch.msgid.link/20261113184444.3431-1-davthompson@nvidia.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Replaced gpio_generic_chip_lock/unlock helper calls on &gs->chip with raw_spin_lock_irqsave/unlock_irqrestore on &gs->gc.bgpio_lock, since this tree lacks the helpers. ]
+[ sashal: Adapted the chip lock calls from gpio_generic_chip_lock*() helpers on gs->chip to raw_spin_lock_irqsave()/raw_spin_unlock_irqrestore() on gs->gc.bgpio_lock. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  drivers/gpio/gpio-mlxbf2.c | 29 ++++++++++++++++++++---------
