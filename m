@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313518;
-	b=ZEWbY4rox15DCVM/AsPVmp3q5cgV1UvJfxwvfJVbpCbyAcKuIeGYXJvsddQ5CiTb5CSO
-	 4bn9oMyT8yF2qOUhzmNpWD/wZygNKpJ8gLfVhH1m4BUewLO7Z1cDnhSmsWqdAfGfMaFWH
-	 PzA2XpftiJInWSq+zUGqZYx2l+PwFbGyhuw9ZuSUrcAMHYq7s/TIXnMePTJ+iBbXKGIZ6
-	 mNphNbz561/XQwpMU0HjetlSn83f1C558QdECaXgylktQPtKg6GRNS9pAQvgLmTmtzygW
-	 TGauJZYZt2BqDOMLXp/qHjBOUHWOzpMA036I016vC4qxgkpb0IlEeRKFPWRRJQY0MNw==
+	t=1796313526;
+	b=Z7b4qJqrwpy2DU7vHC9PKqYHRCvIwPUZEYKycJYJhb8GkR2tA1J4Ce6Vt46VHNSSAtmv
+	 ipr8Itz5PzMEjR+C3w8Fo4aEghAhuHNS1l3JgPBhQ/shCFS/45vYEdfrsAHYHDQm0i+dp
+	 sPRwxmOUfgJn7Zh5Id3faA7pvfUx9ta+BfmX0zZYQ5mkrQTd8Ao5DB39KTOZ2m/3/zBZh
+	 Tp66AbOjjcYdUQEIWU+DZZAYoh3uDKT1gsOOlWOKwKXDzD0cpfmatcDiWDw2IliXeGcb1
+	 rEFPYeo60Kwh5B0z9DExqLGeEr2m6CkZQAXy9uL0MANP+y6oA6xYIezvSiFSnVr84+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313526;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/r6d17NjtF0wHb6o/DoYmmBMzdTIzPR2f4cCEKddEKg=;
-	b=DqC24rtGUzYRSLvNgTGQM04i8r+raTizjb93EhQq7VuzXu3t5HZMT2B3bUwoXxZNj96Y
-	 f0JxUhlJZIdZuX1pkCU3TfRBAV0sBEirscEzq4tKodctnRJn6thc0TwUsp5dQ54c6tadE
-	 vv24ept4AEQpvdsQ7WmQUzW/fHHbxJlSuCHyJ3GBZ5sog+B6X1UL9Y+26ZpbB2GROA+1G
-	 p+mbHjKE6fKggeqjV/vRbowW353jrXKQbZVGmjHCfSkovmxIWPI3htKavihCBZBOWjEfS
-	 0yJo81JXTOn9XVTi1sKdBumJshWBonnvR8x8DLMPQtECZYYi5U5m2fZnrDn8cRKMNFA==
+	bh=cDcZrgrIbIR/bitTNBWv0nTJYswmFnibXAKLhOz7DBs=;
+	b=rG5b0iZ0U3sZSnvO/4iqVHF4nRHl6369ph/l03vD2zhIT7iFnK918GGMxjHlevGU0p6S
+	 Fb/ZbaLXppOVuua54m+J8AoQwvvLzmvW/1Ni+C0m1JoBq62kFidkb9RaVBgyGWpHyL7+I
+	 C+7yMNS8peK1M73eYEX7qmLmvNLJbHZagJHlUTTCVt/icubgO2i5Ruav0z9wdHK5JcJgo
+	 llPgW6AVOUM/DBa5laHwLDgWrKM0bAO1mibLNagz3jinrSuSminM9DW7LzwFq7r7CPyzT
+	 Kbh0vme/wMgbTXA9bixNjexy4ieaJCg+z8q+9CBP1bhJt0thUIL5m02zwzd0KNFWDPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,20 +24,20 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A13606A322;
-	Thu,  3 Dec 2026 15:58:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7A13606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63092606A32D;
+	Thu,  3 Dec 2026 15:58:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63092606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 5430A60538; Thu, 03 Dec 2026 16:58:36 +0100 (CET)
+	id CF91A60678; Thu, 03 Dec 2026 16:58:44 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>,
 	stable@vger.kernel.org
-Subject: [PATCH nf-next v4 3/9] netfilter: conntrack: refactor helper call logic in nf_confirm()
-Date: Thu,  3 Dec 2026 16:58:06 +0100
-Message-ID: <20261203155812.8873-4-fw@strlen.de>
+Subject: [PATCH nf-next v4 5/9] netfilter: conntrack: replace open-coded helper invocation
+Date: Thu,  3 Dec 2026 16:58:08 +0100
+Message-ID: <20261203155812.8873-6-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203155812.8873-1-fw@strlen.de>
 References: <20261203155812.8873-1-fw@strlen.de>
@@ -52,279 +52,237 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The current implementation of nf_confirm() handles several distinct
-tasks: retrieving the connection, calculating protocol offsets for
-different network families, and executing the associated helpers or
-sequence adjustments.
+Replace duplicated logic with the new nf_ct_call_helper() function.
 
-Move functionality to separate functions:
+The skip of sequence adjustment for packets received via loopback only
+makes sense for the netfilter hooks, where such packets were already
+adjusted on the output path.  OVS and act_ct do not run the netfilter
+hooks, so nf_ct_helper() always adjusted sequence numbers.  Add a
+'from_hook' argument to nf_ct_call_helper() so that nf_ct_helper()
+keeps doing so.
 
-1. nf_confirm_get_protoff(): Isolates the logic for determining the
-   protocol offset (protoff) for IPv4 and IPv6 packets.
-2. nf_ct_call_helper(): Encapsulates the decision-making process of
-   whether to call a connection tracking helper or perform sequence
-   adjustments, utilizing nf_confirm_get_protoff() to find the correct
-   offset.
+One behavior change is intentional: if the helper's ->help callback is
+NULL (helper is being unregistered), nf_ct_helper() used to return
+without adjusting sequence numbers.  Now it continues with sequence
+adjustment, like nf_confirm() always did.  The connection may already
+have been mangled, so later packets need the adjustment.
 
-NF_CT_STAT_INC_ATOMIC() is now called for any NF_DROP; earlier this was
-elided in some cases. IMO that was a bug all along.
+Check the helper's family against nf_ct_l3num(ct) instead of the
+caller-supplied protocol.  nf_ct_call_helper() parses the packet according
+to nf_ct_l3num(ct), so the helper selection and the header parsing now
+always use the same family, even if act_ct or OVS see a packet whose
+family differs from the attached conntrack's family.
 
-Follow-up patches will extend these new functions with stricter checks.
+The proto argument of nf_ct_helper() is therefore unused; remove it.
 
-It would have been good to add stricter validation for the "previously
-seen" case - pedit or BPF can be used to munge the skb to no longer
-reflect the nf_conn tuples.
+This bug is ancient and always existed ever since conntrack was added
+to the kernel.  Before unprivileged user and namespaces
+(5eaf563e5329, b33c77ef23dd) this required CAP_NET_ADMIN, so only
+privileged users could trigger it.
 
-But it cannot easily be done: fragmented traffic is a valid corner case,
-and such skbs cannot be validated.  Add a comment about this.
-
+Fixes: 9fb9cbb1082d ("[NETFILTER]: Add nf_conntrack subsystem.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- include/net/netfilter/nf_conntrack_helper.h |   6 +
- net/netfilter/nf_conntrack_core.c           |  38 +++----
- net/netfilter/nf_conntrack_proto.c          | 118 +++++++++++++++-----
- 3 files changed, 113 insertions(+), 49 deletions(-)
+ include/net/netfilter/nf_conntrack_helper.h |  4 +-
+ net/netfilter/nf_conntrack_ovs.c            | 57 ++-------------------
+ net/netfilter/nf_conntrack_proto.c          | 18 +++++--
+ net/openvswitch/conntrack.c                 |  4 +-
+ net/sched/act_ct.c                          |  2 +-
+ 5 files changed, 22 insertions(+), 63 deletions(-)
 
 diff --git a/include/net/netfilter/nf_conntrack_helper.h b/include/net/netfilter/nf_conntrack_helper.h
-index 335b8c43694f..676373fb1143 100644
+index 3279bef21014..191420feb9b9 100644
 --- a/include/net/netfilter/nf_conntrack_helper.h
 +++ b/include/net/netfilter/nf_conntrack_helper.h
-@@ -124,6 +124,12 @@ int __nf_ct_try_assign_helper(struct nf_conn *ct, struct nf_conn *tmpl,
+@@ -123,13 +123,13 @@ int __nf_ct_try_assign_helper(struct nf_conn *ct, struct nf_conn *tmpl,
+ 			      gfp_t flags);
  
  int nf_ct_helper(struct sk_buff *skb, struct nf_conn *ct,
- 		 enum ip_conntrack_info ctinfo, u16 proto);
-+bool nf_confirm_get_protoff(struct sk_buff *skb, struct net *net,
-+			    struct nf_conn *ct,
-+			    enum ip_conntrack_info ctinfo,
-+			    unsigned int *protoffp);
-+int nf_ct_call_helper(struct sk_buff *skb, struct nf_conn *ct,
-+		      enum ip_conntrack_info ctinfo);
+-		 enum ip_conntrack_info ctinfo, u16 proto);
++		 enum ip_conntrack_info ctinfo);
+ bool nf_confirm_get_protoff(struct sk_buff *skb, struct net *net,
+ 			    struct nf_conn *ct,
+ 			    enum ip_conntrack_info ctinfo,
+ 			    unsigned int *protoffp, u8 *pnum);
+ int nf_ct_call_helper(struct sk_buff *skb, struct nf_conn *ct,
+-		      enum ip_conntrack_info ctinfo);
++		      enum ip_conntrack_info ctinfo, bool from_hook);
  int nf_ct_add_helper(struct nf_conn *ct, const char *name, u8 family,
  		     u8 proto, bool nat, struct nf_conntrack_helper **hp);
  
-diff --git a/net/netfilter/nf_conntrack_core.c b/net/netfilter/nf_conntrack_core.c
-index 931b76aacd93..5506c4ab1f26 100644
---- a/net/netfilter/nf_conntrack_core.c
-+++ b/net/netfilter/nf_conntrack_core.c
-@@ -2008,7 +2008,21 @@ nf_conntrack_in(struct sk_buff *skb, const struct nf_hook_state *state)
+diff --git a/net/netfilter/nf_conntrack_ovs.c b/net/netfilter/nf_conntrack_ovs.c
+index fe525b324af4..5e7b72149fa5 100644
+--- a/net/netfilter/nf_conntrack_ovs.c
++++ b/net/netfilter/nf_conntrack_ovs.c
+@@ -10,18 +10,10 @@
  
- 	tmpl = nf_ct_get(skb, &ctinfo);
- 	if (tmpl || ctinfo == IP_CT_UNTRACKED) {
--		/* Previously seen (loopback or untracked)?  Ignore. */
-+		/* Previously seen (loopback or untracked)?  Ignore.
-+		 *
-+		 * The attached ct is deliberately not revalidated against the
-+		 * packet headers.  Non-first fragments (e.g. on loopback with a
-+		 * reduced MTU) carry the ct but have no L4 header to compare
-+		 * against.  Rejecting them breaks such setups (they become
-+		 * 'ct state invalid').  Accepting them makes revalidation moot,
-+		 * since whoever can mangle headers (pedit/BPF) can just set a
-+		 * fragment bit.
-+		 *
-+		 * Users of an attached ct that depend on skb contents (helpers,
-+		 * seqadj, NAT) must therefore validate protocol and offsets
-+		 * themselves and bounds-check all accesses, e.g. via
-+		 * skb_header_pointer()/skb_ensure_writable().
-+		 */
- 		if ((tmpl && !nf_ct_is_template(tmpl)) ||
- 		     ctinfo == IP_CT_UNTRACKED)
- 			return NF_ACCEPT;
-@@ -2204,7 +2218,7 @@ static int nf_confirm_cthelper(struct sk_buff *skb, struct nf_conn *ct,
- 	const struct nf_conntrack_helper *helper;
- 	const struct nf_conn_help *help;
- 	unsigned int helper_flags;
--	int protoff;
-+	unsigned int protoff;
- 
- 	help = nfct_help(ct);
- 	if (!help)
-@@ -2218,26 +2232,8 @@ static int nf_confirm_cthelper(struct sk_buff *skb, struct nf_conn *ct,
- 	if (!(helper_flags & NF_CT_HELPER_F_USERSPACE))
- 		return NF_ACCEPT;
- 
--	switch (nf_ct_l3num(ct)) {
--	case NFPROTO_IPV4:
--		protoff = skb_network_offset(skb) + ip_hdrlen(skb);
--		break;
--#if IS_ENABLED(CONFIG_IPV6)
--	case NFPROTO_IPV6: {
--		__be16 frag_off;
--		u8 pnum;
--
--		pnum = ipv6_hdr(skb)->nexthdr;
--		protoff = ipv6_skip_exthdr(skb, sizeof(struct ipv6hdr), &pnum,
--					   &frag_off);
--		if (protoff < 0 || (frag_off & htons(~0x7)) != 0)
--			return NF_ACCEPT;
--		break;
--	}
--#endif
--	default:
-+	if (!nf_confirm_get_protoff(skb, nf_ct_net(ct), ct, ctinfo, &protoff))
- 		return NF_ACCEPT;
--	}
- 
- 	if (test_bit(IPS_SEQ_ADJUST_BIT, &ct->status) &&
- 	    !nf_is_loopback_packet(skb)) {
-diff --git a/net/netfilter/nf_conntrack_proto.c b/net/netfilter/nf_conntrack_proto.c
-index 7a40e4e0e33e..9c74bce8bf25 100644
---- a/net/netfilter/nf_conntrack_proto.c
-+++ b/net/netfilter/nf_conntrack_proto.c
-@@ -131,36 +131,16 @@ static bool in_vrf_postrouting(const struct nf_hook_state *state)
- 	return false;
- }
- 
--unsigned int nf_confirm(void *priv,
--			struct sk_buff *skb,
--			const struct nf_hook_state *state)
-+bool nf_confirm_get_protoff(struct sk_buff *skb, struct net *net,
-+			    struct nf_conn *ct,
-+			    enum ip_conntrack_info ctinfo,
-+			    unsigned int *protoffp)
+ /* 'skb' should already be pulled to nh_ofs. */
+ int nf_ct_helper(struct sk_buff *skb, struct nf_conn *ct,
+-		 enum ip_conntrack_info ctinfo, u16 proto)
++		 enum ip_conntrack_info ctinfo)
  {
 -	int (*helper_cb)(struct sk_buff *skb, unsigned int protoff,
 -			 struct nf_conn *ct,
 -			 enum ip_conntrack_info conntrackinfo);
--	const struct nf_conn_help *help;
--	enum ip_conntrack_info ctinfo;
- 	unsigned int protoff;
--	struct nf_conn *ct;
--	bool seqadj_needed;
- 	__be16 frag_off;
- 	int start;
- 	u8 pnum;
+ 	const struct nf_conntrack_helper *helper;
+ 	const struct nf_conn_help *help;
+-	unsigned int protoff;
+-	int err;
+-
+-	if (ctinfo == IP_CT_RELATED_REPLY)
+-		return NF_ACCEPT;
  
--	ct = nf_ct_get(skb, &ctinfo);
--	if (!ct || in_vrf_postrouting(state))
+ 	help = nfct_help(ct);
+ 	if (!help)
+@@ -32,53 +24,10 @@ int nf_ct_helper(struct sk_buff *skb, struct nf_conn *ct,
+ 		return NF_ACCEPT;
+ 
+ 	if (helper->nfproto != NFPROTO_UNSPEC &&
+-	    helper->nfproto != proto)
 -		return NF_ACCEPT;
 -
--	help = nfct_help(ct);
+-	switch (proto) {
+-	case NFPROTO_IPV4:
+-		protoff = ip_hdrlen(skb);
+-		proto = ip_hdr(skb)->protocol;
+-		break;
+-	case NFPROTO_IPV6: {
+-		u8 nexthdr = ipv6_hdr(skb)->nexthdr;
+-		__be16 frag_off;
+-		int ofs;
 -
+-		ofs = ipv6_skip_exthdr(skb, sizeof(struct ipv6hdr), &nexthdr,
+-				       &frag_off);
+-		if (ofs < 0 || (frag_off & htons(~0x7)) != 0) {
+-			pr_debug("proto header not found\n");
+-			return NF_ACCEPT;
+-		}
+-		protoff = ofs;
+-		proto = nexthdr;
+-		break;
+-	}
+-	default:
+-		WARN_ONCE(1, "helper invoked on non-IP family!");
+-		return NF_DROP;
+-	}
+-
+-	if (helper->l4proto != proto)
+-		return NF_ACCEPT;
+-
+-	helper_cb = rcu_dereference(helper->help);
+-	if (!helper_cb)
++	    helper->nfproto != nf_ct_l3num(ct))
+ 		return NF_ACCEPT;
+ 
+-	err = helper_cb(skb, protoff, ct, ctinfo);
+-	if (err != NF_ACCEPT)
+-		return err;
+-
+-	/* Adjust seqs after helper.  This is needed due to some helpers (e.g.,
+-	 * FTP with NAT) adusting the TCP payload size when mangling IP
+-	 * addresses and/or port numbers in the text-based control connection.
+-	 */
+-	if (test_bit(IPS_SEQ_ADJUST_BIT, &ct->status) &&
+-	    !nf_ct_seq_adjust(skb, ct, ctinfo, protoff))
+-		return NF_DROP;
+-	return NF_ACCEPT;
++	return nf_ct_call_helper(skb, ct, ctinfo, false);
+ }
+ EXPORT_SYMBOL_GPL(nf_ct_helper);
+ 
+diff --git a/net/netfilter/nf_conntrack_proto.c b/net/netfilter/nf_conntrack_proto.c
+index bd93d9a1f2b3..40f08f846b33 100644
+--- a/net/netfilter/nf_conntrack_proto.c
++++ b/net/netfilter/nf_conntrack_proto.c
+@@ -169,6 +169,11 @@ bool nf_confirm_get_protoff(struct sk_buff *skb, struct net *net,
+  * @skb:    The socket buffer containing the packet to be processed.
+  * @ct:     The connection tracking entry associated with this packet.
+  * @ctinfo: The current connection track information (state) of the packet.
++ * @from_hook: True when called from a netfilter hook (nf_confirm), false for
++ *             act_ct and OVS, which do not run the netfilter hooks.
++ *
++ * The caller must hold rcu_read_lock(). The caller must have pulled
++ * @skb up to the network header (L3).
+  *
+  * This function calls the l4 connection tracking helper (e.g. ftp, sip...) if
+  * one was assigned to the connection.
+@@ -183,7 +188,7 @@ bool nf_confirm_get_protoff(struct sk_buff *skb, struct net *net,
+  * Return: verdict (NF_ACCEPT, NF_DROP, ...)
+  */
+ int nf_ct_call_helper(struct sk_buff *skb, struct nf_conn *ct,
+-		      enum ip_conntrack_info ctinfo)
++		      enum ip_conntrack_info ctinfo, bool from_hook)
+ {
+ 	struct net *net = nf_ct_net(ct);
+ 	const struct nf_conn_help *help;
+@@ -193,7 +198,13 @@ int nf_ct_call_helper(struct sk_buff *skb, struct nf_conn *ct,
+ 
+ 	help = nfct_help(ct);
+ 
 -	seqadj_needed = test_bit(IPS_SEQ_ADJUST_BIT, &ct->status) && !nf_is_loopback_packet(skb);
--	if (!help && !seqadj_needed)
--		return nf_conntrack_confirm(skb);
--
--	/* helper->help() do not expect ICMP packets */
--	if (ctinfo == IP_CT_RELATED_REPLY)
--		return nf_conntrack_confirm(skb);
--
- 	switch (nf_ct_l3num(ct)) {
- 	case NFPROTO_IPV4:
- 		protoff = skb_network_offset(skb) + ip_hdrlen(skb);
-@@ -169,16 +149,60 @@ unsigned int nf_confirm(void *priv,
- 		pnum = ipv6_hdr(skb)->nexthdr;
- 		start = ipv6_skip_exthdr(skb, sizeof(struct ipv6hdr), &pnum, &frag_off);
- 		if (start < 0 || (frag_off & htons(~0x7)) != 0)
--			return nf_conntrack_confirm(skb);
-+			return false;
++	seqadj_needed = test_bit(IPS_SEQ_ADJUST_BIT, &ct->status);
++	/* Packets looped back via lo already had their sequence numbers
++	 * adjusted in the netfilter hooks on the output path.  Callers outside
++	 * of the netfilter hooks (act_ct, OVS) have no such earlier pass.
++	 */
++	if (from_hook && nf_is_loopback_packet(skb))
++		seqadj_needed = false;
+ 	if (!help && !seqadj_needed)
+ 		return NF_ACCEPT;
  
- 		protoff = start;
- 		break;
- 	default:
--		return nf_conntrack_confirm(skb);
-+		DEBUG_NET_WARN_ONCE(1, "helper invoked on non-IP family!");
-+		return false;
- 	}
- 
-+	*protoffp = protoff;
-+	return true;
-+}
-+
-+/**
-+ * nf_ct_call_helper() - Invoke the connection tracking helper for a packet
-+ * @skb:    The socket buffer containing the packet to be processed.
-+ * @ct:     The connection tracking entry associated with this packet.
-+ * @ctinfo: The current connection track information (state) of the packet.
-+ *
-+ * This function calls the l4 connection tracking helper (e.g. ftp, sip...) if
-+ * one was assigned to the connection.
-+ *
-+ * It also performs TCP sequence number adjustment if the connection has
-+ * IPS_SEQ_ADJUST set (e.g. after a helper or NAT changed the payload length).
-+ * This may mangle the packet, or return NF_DROP if the adjustment fails.
-+ *
-+ * Return: verdict (NF_ACCEPT, NF_DROP, ...)
-+ */
-+int nf_ct_call_helper(struct sk_buff *skb, struct nf_conn *ct,
-+		      enum ip_conntrack_info ctinfo)
-+{
-+	struct net *net = nf_ct_net(ct);
-+	const struct nf_conn_help *help;
-+	bool seqadj_needed;
-+	unsigned int protoff;
-+
-+	help = nfct_help(ct);
-+
-+	seqadj_needed = test_bit(IPS_SEQ_ADJUST_BIT, &ct->status) && !nf_is_loopback_packet(skb);
-+	if (!help && !seqadj_needed)
-+		return NF_ACCEPT;
-+
-+	/* helper->help() do not expect ICMP packets */
-+	if (ctinfo == IP_CT_RELATED_REPLY)
-+		return NF_ACCEPT;
-+
-+	if (!nf_confirm_get_protoff(skb, net, ct, ctinfo, &protoff))
-+		return NF_ACCEPT;
-+
- 	if (help) {
- 		const struct nf_conntrack_helper *helper;
-+		int (*helper_cb)(struct sk_buff *skb, unsigned int protoff,
-+				 struct nf_conn *ct,
-+				 enum ip_conntrack_info conntrackinfo);
+@@ -211,7 +222,6 @@ int nf_ct_call_helper(struct sk_buff *skb, struct nf_conn *ct,
+ 				 enum ip_conntrack_info conntrackinfo);
  		int ret;
  
- 		/* rcu_read_lock()ed by nf_hook */
-@@ -195,9 +219,47 @@ unsigned int nf_confirm(void *priv,
- 	}
+-		/* rcu_read_lock()ed by nf_hook */
+ 		helper = rcu_dereference(help->helper);
+ 		if (helper) {
+ 			if (helper->l4proto && helper->l4proto != pnum)
+@@ -264,7 +274,7 @@ unsigned int nf_confirm(void *priv,
+ 	if (!ct || in_vrf_postrouting(state))
+ 		return NF_ACCEPT;
  
- 	if (seqadj_needed &&
--	    !nf_ct_seq_adjust(skb, ct, ctinfo, protoff)) {
--		NF_CT_STAT_INC_ATOMIC(nf_ct_net(ct), drop);
-+	    !nf_ct_seq_adjust(skb, ct, ctinfo, protoff))
- 		return NF_DROP;
-+
-+	return NF_ACCEPT;
-+}
-+
-+/**
-+ * nf_confirm - Confirm (commit) a connection tracking entry
-+ * @priv: Private data from the netfilter hook registration (unused)
-+ * @skb: Packet
-+ * @state: Netfilter hook state containing context (netns, hooknum, in/out devices)
-+ *
-+ * This function is invoked as the final step of the connection tracking
-+ * processing pipeline. It performs two main operations:
-+ *
-+ * 1. Invokes the associated conntrack helper (if registered) to allow
-+ *    layer 7 specific parsing and NAT mangling.  This includes TCP
-+ *    sequence number adjustment if the connection requires it.
-+ *
-+ * 2. Commits a new conntrack entry to the conntrack hash table, making it
-+ *    globally visible and enabling future packet lookups for stateful tracking.
-+ *
-+ * Returns: A netfilter verdict, e.g. NF_ACCEPT or NF_DROP.
-+ */
-+unsigned int nf_confirm(void *priv,
-+			struct sk_buff *skb,
-+			const struct nf_hook_state *state)
-+{
-+	enum ip_conntrack_info ctinfo;
-+	struct nf_conn *ct;
-+	int ret;
-+
-+	ct = nf_ct_get(skb, &ctinfo);
-+	if (!ct || in_vrf_postrouting(state))
-+		return NF_ACCEPT;
-+
-+	ret = nf_ct_call_helper(skb, ct, ctinfo);
-+	if (unlikely(ret != NF_ACCEPT)) {
-+		if (ret == NF_DROP)
-+			NF_CT_STAT_INC_ATOMIC(state->net, drop);
-+		return ret;
- 	}
+-	ret = nf_ct_call_helper(skb, ct, ctinfo);
++	ret = nf_ct_call_helper(skb, ct, ctinfo, true);
+ 	if (unlikely(ret != NF_ACCEPT)) {
+ 		if (ret == NF_DROP)
+ 			NF_CT_STAT_INC_ATOMIC(state->net, drop);
+diff --git a/net/openvswitch/conntrack.c b/net/openvswitch/conntrack.c
+index d3326edcabf7..5768cfe8f594 100644
+--- a/net/openvswitch/conntrack.c
++++ b/net/openvswitch/conntrack.c
+@@ -825,7 +825,7 @@ static int __ovs_ct_lookup(struct net *net, struct sw_flow_key *key,
+ 		 * before the call.
+ 		 */
+ 		if (nf_ct_is_confirmed(ct) && !cached) {
+-			int err = nf_ct_helper(skb, ct, ctinfo, info->family);
++			int err = nf_ct_helper(skb, ct, ctinfo);
  
- 	/* We've seen it coming out the other side: confirm it */
+ 			err = verdict_to_errno(err);
+ 			if (err)
+@@ -1032,7 +1032,7 @@ static int ovs_ct_commit(struct net *net, struct sw_flow_key *key,
+ 		/* Call the helpers now.  We couldn't do this before as
+ 		 * all the extensions must be allocated before the call.
+ 		 */
+-		err = nf_ct_helper(skb, ct, ctinfo, info->family);
++		err = nf_ct_helper(skb, ct, ctinfo);
+ 		err = verdict_to_errno(err);
+ 		if (err)
+ 			return err;
+diff --git a/net/sched/act_ct.c b/net/sched/act_ct.c
+index 7602733d7f6b..500aa2639a8c 100644
+--- a/net/sched/act_ct.c
++++ b/net/sched/act_ct.c
+@@ -1115,7 +1115,7 @@ TC_INDIRECT_SCOPE int tcf_ct_act(struct sk_buff *skb, const struct tc_action *a,
+ 	 * extensions are already added.
+ 	 */
+ 	if (nf_ct_is_confirmed(ct) ? (!cached && !skip_add) : commit) {
+-		err = nf_ct_helper(skb, ct, ctinfo, family);
++		err = nf_ct_helper(skb, ct, ctinfo);
+ 		if (err != NF_ACCEPT)
+ 			goto nf_error;
+ 	}
 -- 
 2.56.1
 
