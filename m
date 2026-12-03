@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328682;
-	b=sXcEQjXhUmAqEVBF/J7eAqRuJKQZcWA1G/JfyE27MlNZqg/Xn2s1FlpWSRGK6LUAG3uh
-	 6fp0eil7ZCT5EU7MLLUlebwyrbyWGSTSHmVc9ntRBFZt/W9a25bFOD8eLL4QB4duKQkDt
-	 0OpOhcDeyozH7DkkdHgUqc7PLQTi0isFo3IcpXucrt46Enj4DosXpjK+AFuKDrDLsUuBi
-	 Y7wpTFcwOu64UolS3eO/3AGarYlofDzBDIz1BlDyKMmJ/KrBVdO6TSJNx+p/agl+4cPgF
-	 tH437WWKAU9396qHHfWAH5JOLRcCoo/IUf4mBFkBEPPFTq4z36AVDfdqjVUcFi2IA8w==
+	t=1796329093;
+	b=Ehg3JTJDNTwGngWOA2eOeD7ATUNqhntdwOxj/NsWCBPfd+Dva7p6BjXkj+8TSQMydao9
+	 bU183OLmJOP6dS8KielbgGfNgHL5UCrrC8rLFm/jyB+SFwuDES/Ji7ilWkyJptJd85QjV
+	 4IaeXZ9QJC9L2anzh6FyK381N1gu+F1Hhq7zm7X2fPjnrGYxtBQzh70O4CDvEhqbrTE8c
+	 noinL1sUz3Sjmk7OatK7Fy1DFytrpx7PhzUxCO6tROdYjo+UzqQ2xSobAVSLwEb8Mg1/s
+	 1wRZ/MPwNxVDOY6cWa3VWapm7Mvz9CFdQDGBkHDteXufdpllj52L+0S7gHKa8mWAZUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328682;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=GmuhK5VICzMM4cABb7qPe2s40iqzkRk9d9Q/y8UuP8w=;
-	b=29kHXdmGeQ76B/aSX+yvJXMFS9Xa+fy0eK2+T0DbVgWqMAjjLK5afLm3sf6F27AhwWgW
-	 Yb/KO5GB9lqKNs3c12+u8svOJJ6EHME5QucgPZ7WYBW5DCn7KWzkh4uA5uRxcNeqA1/p9
-	 BFbAbayXevcr9YxZeZBWj6d8bvcCuKOEopyC2fIm187X9x6kIHo++YTVIh48flI/OTn5I
-	 En/to8lRpXf5Q3EWXS+5R70to1cKMllh10L3pCXu/NYhWWUWzd7Xsw+kx/zacQAIP8Qjl
-	 IVyPPDDbwDzVBjThs5ouBAr1NEbXf6JH5+nnk5fnaZ4ypOAZgHcstEhOsDdD3Wvp/hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796329093;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kHdOQZVz+Sb2H9f0nXCzcJKBpEy3BFShG64+qEjGuAU=;
+	b=lrfW+rNtHfF67VAzPWJ6gJCNlgZiznSHznQy1A2NnIkmzR+acB/PbUL8AA7Kd30U8HsI
+	 wniWptJwD8Pnui03MsBGU6/G7eElVopWaCesRCZAPzO6Hh2J1BzptBkm0lfvi7NDQMPw9
+	 zSUeWjDFdTuuJx1oJYv3PxfLapUbe6uawK+zkeKPjv3wRZiPpnRvYqY1VgCN+IJd0NwTU
+	 7c9KH/eaRVAnGvGv4JTBr41GPV1Q5A7vD2zTGKXQDdA1WDIRgM6c19b2CLMtaFIXGy1cQ
+	 peUq2dvISdsbeHTxDDOeJAPGLjK51px1HPev8BkPk4gzpPbB3TSt/uz+VM8PiFJpDjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iyk9Ukrs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rn5Lsjsv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB75606A322;
-	Thu,  3 Dec 2026 20:11:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1040606A322;
+	Thu,  3 Dec 2026 20:18:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iyk9Ukrs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FDCD1F0092B;
-	Thu,  3 Dec 2026 20:11:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rn5Lsjsv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 507631F000C2;
+	Thu,  3 Dec 2026 20:18:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328682;
-	bh=GmuhK5VICzMM4cABb7qPe2s40iqzkRk9d9Q/y8UuP8w=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Iyk9Ukrsz3rQjnVeGBEm3mKazaEPhpVpY50ahrKNijVvcGyyg3tCkbZxApHp6WyOe
-	 v4tejWqIx/RYDwh5RrrV4ewkIPIJXwYHZ0Bq4Fk7r0aW4MTuB+hkCqi6oWg+q6Liv7
-	 XKt5eOlVQtrbXiCHoKBF9YADMrPa/y6FDfSBMlSCkNmprGM7RYFJNpevh9v281QlXU
-	 S9rJLBTY4E2HeDTZTmYikWY54rKyofJmkyqkpnSOfCj8BQZTbReKkjJyhsWyVAH4Do
-	 Frx/R1WvYd5b0adT41iYmG5Qo/RvzAavoz60N3w2SvPHRUL/4I44rq+qf3jtHaZvGO
-	 kwggf++y/3e3A==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Elkin Cruz <elkin@google.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- llvm@lists.linux.dev, irogers@google.com, stable@vger.kernel.org
-In-Reply-To: <20261125222536.1447211-1-elkin@google.com>
-References: <20261125222536.1447211-1-elkin@google.com>
-Subject: Re: [PATCH] ASoC: zl38060: use bounce-buffered spi_write_then_read
- in bus write
-Message-Id: <179631288224.72655.9829586750890031143.b4-ty@b4>
-Date: Thu, 03 Dec 2026 15:48:02 +0000
+	s=k20260515; t=1796329093;
+	bh=kHdOQZVz+Sb2H9f0nXCzcJKBpEy3BFShG64+qEjGuAU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Rn5LsjsvuzNVZ8RR+wJW/fdHxM/+V+eSknHQC2kS4lOJ/Q4QK3Lr+mLzbMoE7IZ7v
+	 IrYHIYBFMMYVJkNL8eFjIQdW0YMU5o3pZWbdx+g6yFLty84wbsF+aIQJBZHZ5KOkyk
+	 tKxEl8hrpt6xaJ2z12/Qoew0labz2ypON88VbmvbMngkYmzjLjuOMkcs9WGTz9TqH4
+	 WHzAFl+JYKI4ulyai5JO08rF1oYJGgBbWRak1oTLb5QEHd0mG0fXTFw1xlASsr6Tgn
+	 XJUDtZP7zDH2kbVN8+me0urolnpq/oy6IcU3rEHRw5cOcJ7HV2fixYySEqDmijZWZY
+	 Z/BPK6y62x8+A==
+Date: Thu, 3 Dec 2026 14:18:09 -0600
+From: "Serge Hallyn (AMD)" <sergeh@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Jann Horn <jannh@google.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	linux-fsdevel@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org,
+	selinux@vger.kernel.org, Kees Cook <kees@kernel.org>,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	apparmor@lists.ubuntu.com, David Hildenbrand <david@kernel.org>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH RFC 01/19] proc: copy namespace link after dropping
+ exec_update_lock
+Message-ID: <axHOgQJTg7DwhmjU@shallyn-amd>
+References: <20261124-work-exec-update_lock-v1-0-e489035395b8@kernel.org>
+ <20261124-work-exec-update_lock-v1-1-e489035395b8@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,46 +65,92 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1150; i=broonie@kernel.org;
- h=from:subject:message-id; bh=QmxxpJD6MVdpHyTlahYAGR4x5HMx5UGXMoZGEC1XwPY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFzzxhzFyx5HGte/mubmfZhVNj/qQfLtB2/Cyh63GM+
- 8LRKQkyHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZhIuSzD/2L2/5tEdPbeePF4
- j1v5CpaMhFUlOvYdVxu/1D27dZH3TzjD/yAJ/82vZVnbHb7qP37zyyI595adHmu88IUJOo9vZiR
- VsAMA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124-work-exec-update_lock-v1-1-e489035395b8@kernel.org>
 
-On Wed, 25 Nov 2026 22:25:36 +0000, Elkin Cruz wrote:
-> ASoC: zl38060: use bounce-buffered spi_write_then_read in bus write
+On Tue, Nov 24, 2026 at 11:58:24PM +0100, Christian Brauner wrote:
+> proc_ns_readlink() copies the name of the namespace to userspace under
+> exec_update_lock. If that faults the lock is held for as long as the
+> fault takes. With a buffer in a mapping of a file on a FUSE filesystem
+> or in a range registered with userfaultfd it's the caller who decides
+> how long that is:
+> 
+>   locks held by ns-reader/230:
+>    #0: (&sig->exec_update_lock){++++}-{4:4}, at: proc_ns_readlink+0x180/0x340
+> 
+> In the meantime an exec of the task waits for exec_update_lock past the
+> point of no return. And everyone else who needs the exec_update_lock of
+> the task queues up behind the exec. So a read of /proc/<pid>/stat hangs
+> as well:
+> 
+>   task:exec-task       state:D pid:229
+>   Call Trace:
+>    __schedule+0x1691/0x4b00
+>    schedule+0xe0/0x2e0
+>    schedule_preempt_disabled+0x11/0x20
+>    rwsem_down_write_slowpath+0x472/0x1820
+>    down_write_killable+0x1ba/0x240
+>    begin_new_exec+0xa4b/0x2df0
+>    load_elf_binary+0x340/0x4af0
+>    bprm_execve+0x772/0x1400
+>    do_execveat_common.isra.0+0x3d9/0x540
+>    __x64_sys_execve+0x8c/0xc0
+>    do_syscall_64+0x110/0x600
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> 
+>   task:stat-reader     state:D pid:231
+>   Call Trace:
+>    __schedule+0x1691/0x4b00
+>    schedule+0xe0/0x2e0
+>    schedule_preempt_disabled+0x11/0x20
+>    rwsem_down_read_slowpath+0x5cc/0x10c0
+>    down_read_killable+0xf1/0x5f0
+>    do_task_stat+0x13b/0x2870
+>    proc_single_show+0x110/0x1d0
+>    seq_read_iter+0x2e4/0x1280
+>    seq_read+0x29b/0x550
+>    vfs_read+0x171/0xb20
+>    ksys_read+0x111/0x250
+>    do_syscall_64+0x110/0x600
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> 
+> All it takes is being allowed to read the namespace links of the task.
+> 
+> The name is formatted into a buffer on the stack anyway. So drop the
+> lock before it's copied out.
+> 
+> Fixes: 6650527444da ("proc: protect ptrace_may_access() with exec_update_lock (part 1)")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
-Applied to
+Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
-
-Thanks!
-
-[1/1] ASoC: zl38060: use bounce-buffered spi_write_then_read in bus write
-      https://git.kernel.org/broonie/sound/c/66bf63d2fbff
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+> ---
+>  fs/proc/namespaces.c | 7 +++----
+>  1 file changed, 3 insertions(+), 4 deletions(-)
+> 
+> diff --git a/fs/proc/namespaces.c b/fs/proc/namespaces.c
+> index ea6ec61a0430b..4c91ccbed21ef 100644
+> --- a/fs/proc/namespaces.c
+> +++ b/fs/proc/namespaces.c
+> @@ -92,12 +92,11 @@ static int proc_ns_readlink(struct dentry *dentry, char __user *buffer, int bufl
+>  		goto out_put_task;
+>  
+>  	res = -EACCES;
+> -	if (ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS)) {
+> +	if (ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS))
+>  		res = ns_get_name(name, sizeof(name), task, ns_ops);
+> -		if (res >= 0)
+> -			res = readlink_copy(buffer, buflen, name, strlen(name));
+> -	}
+>  	up_read(&task->signal->exec_update_lock);
+> +	if (res >= 0)
+> +		res = readlink_copy(buffer, buflen, name, strlen(name));
+>  out_put_task:
+>  	put_task_struct(task);
+>  	return res;
+> 
+> -- 
+> 2.53.0
+> 
