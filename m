@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323573;
-	b=bBMkoQZjg5s7MNAp4nqHUqzTeEy40mKEvdJhHYYz+3DMVtrm2RKVQrF16fvCA0jRNBOj
-	 82vAsNU5mFG4kjkbA/SlQ0kq/s36hz+BnApaJKReyr3XrBL13FzVudwXcYOE6Wme7o2ho
-	 lMEEOGOFQdBhZo48SOWAci9cxboyzy2/8S84zqzrOtzCybpqI7oVmIyMoZCWJrjAnsCIn
-	 ZN1h2jSJ1WaJfdJ9VNtbvMeAiU3pDKX2bhfKRnktA03pfAm2YjZuWOW4O0AZdv/tuEvEf
-	 coJodQTWr/aV0DBJ1jxjdpRGHlUGfLsG13obRuP8kYRtRUz9/sKVs+U36l/54Ahl86Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323573;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796324283;
+	b=kC7RXN1jkPhCzp/JDSsFsCrgdrqyy+Z24c9f/lhZpZ5RSZv282RhY0oAqrKCZvrwZK/T
+	 h4eD9cyixfSlZ1Pblt2j52ZxCOu+8jCL2BhsGPVya4iYfuYa+WX0Bi/fZ5J9gcHq4Y1PJ
+	 HhHkK7dk2LQK1eR34KHwRdmdVwueqRWFfilWLBLWimzSJc06a+Ciads3JE5RGUiKOZ3Dj
+	 ET1mPaJbJv0nAx6bQsrPFjUDAUgnnwJtLGwv62Oz231F3okOTHBuPpTvNlYfqSOkkleMf
+	 N6Pycv+KC10QGRuV7p0WwwhHG0HK8Tid98nAib7Pbmwk7auwW/tGoFbQm/nDkLK9+5Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324283;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sM0KvXi2EpTqxxS+zbYevIm1ETJLbxJtzme16oiWGNI=;
-	b=XGLe1TGnHZhZxF9QPCXohVW8DQxntilA4kA796twOFz+NkXOcv86cNpNDcWKwDq+C0+J
-	 fXsO7XMQpE9BeSsWkCcVxm3gYz1utdtDVBCAO15L/2VCVIXctUVY5KNrajIl6RbOUZQIX
-	 VTfTy7Cyw8i3yebKdiZmM/xsGEjDg4XpGkb2Qobyu8LrRAOXsh3JPKB/rR/KrXNUY8VhX
-	 CzrYL7T1jB5eqrV0IkHoi8Lg7OBZjvUr/RUI8E3S8Zg7YqNSmd4QgdJP8sqIJmFNpYujb
-	 m1xEKl0ip3mPY7OuJZNAwC3vqbkqIWpyp6rcc74nbrGDy0sYwMO8zVnDypfE4+RuUoQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=NONCdbdzvsY1jQyvZEvfik8ZCQ/2d5lmGaMMj1T4fzg=;
+	b=g2W8XeWWgmHqfJX7+ldJtnqqsGI0mm0n/q9k9i20AQkRGFs6YRFwiACEBsJmByCnqLj4
+	 Zu3JShcRdL9hYYVJM1KUo0UWzD/lDU3/olqSSiHUM1ueLshhi0z0+iQuZXeYnlCQ8KalL
+	 6KFJlAGMsxcjnCHtwsp7dUnmhXWv3heddpAdYdM1z1h9psE10MNmazWcyPdG3u+x34GGV
+	 n7k2mdBq3QonZASNlcNBXm9Ws1ZBsu09RRcYPGnbElYC+5eZt5UFS6iCMrFiTMI/wR084
+	 SiYb+8XRJeRtwGI7dfcRCZJdOzlj7t8UZqyrFNbIczl+ccd8qfRd8uVBW+fhri8UJ/A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UFzPaBlU;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="CugnYa/2";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.172
+Received: from mail-oi1-f172.google.com (mail-oi1-f172.google.com [209.85.167.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CDFA606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 18:46:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CDFA606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B314606A680
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 18:58:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B314606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UFzPaBlU
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso1066635e9.1
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 10:46:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CugnYa/2
+Received: by mail-oi1-f172.google.com with SMTP id 5614622812f47-57e49de1d8bso89781b6e.2
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 10:58:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796324282; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pcTg5JOpwzDw2RM+5uVNTAeQ5y9HSDU3gic+ptAFqskXDGOV5zOUPUs7+DlNsI/6mE
+         kDfMNnmyZ8eMZOyXf3hyjK9hz/4De3QzTul4mFFYg0r/pHz5waWjtn0iziWIY2KMkMIK
+         hB0OcroatFzpqdKWscS6t4wpJl1ZtVXMzsJCOzBh9XPF57MZi5T3A4Ps1UjvBQUFOaak
+         F8S2ujiZYTdw5fdE56XnVUcsUHlNBLC7OAPbNVpLbgVWMwu+5DbQVbNhpHa98iE9Q0kr
+         xMxqhBjfbMea0xLDbOTfIjfcTeRPnd0QxzmwxLMZeFRfj0u+VjL/yCwkodjE9AOFgGOp
+         lQxQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=NONCdbdzvsY1jQyvZEvfik8ZCQ/2d5lmGaMMj1T4fzg=;
+        fh=HfWMLCE0ru/ij55Qhizq23ISrHkQiIP/c+JQbfOZgR8=;
+        b=roc0MInh/hWnKm7ayAPZDSEnT2fHo4eMxi0roWQ/KZLQAPuNHuXT1kTC89Ryb/Ha7f
+         GpwpmWpaG8VDeU5kWT4uQ1V4FLIt1GnuMDQ+UatrX7S6gKJ0BS4I5CJ4azh5vrP2LVsa
+         lkaczMGAiPghSU4pQI0CA9WMEs06MgoKbIq3JyLUGLWt3ciptiJJ3lHpi5cYPDM/uLnk
+         ShhKdFiAqzGWb9E34xeTjdQvfU19uxYjFdyG7h2LcaDfvyx+XwNoEzVMGggAWbFNCqA4
+         M3EdEfYO4gnz28qbEhWyttHgDVIma1C/33YCb0S81aojDJUNErdTpyiqHr6mFQId7fva
+         Np/A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796323572; x=1796928372; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sM0KvXi2EpTqxxS+zbYevIm1ETJLbxJtzme16oiWGNI=;
-        b=UFzPaBlUeZKY68+8jcRfD29Ev3RFOtYy4X7GDTKUp8U41Y9HwwA/Sxr5+6rHw4vmXI
-         A03+uWS0I8mDv/KpKp29JCFy2Jh15xIhghZzUGFEjvK7qMHUa5yBUGy1A3bM21Uol8TQ
-         mhF9XvpE9AsxCtBHB/4GjOaUBdoAWr0S7mvZpzt5aGgBTvrjMf2VRWUQivtlhB+gDfOz
-         g81VBZT9zTpLJYbfFfRNS4fsDDXvII0LQNYXxxDIfy6IuXFpbqnDwsC6MnshDtSq0sAs
-         rC/eJKKj+pEhFsqspgUXeTQTv4v/36yo/TptzLY3orof/Ni/FDGbn2M4RTyJPNFeKOzE
-         07Cg==
+        d=gmail.com; s=20260707; t=1796324282; x=1796929082; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NONCdbdzvsY1jQyvZEvfik8ZCQ/2d5lmGaMMj1T4fzg=;
+        b=CugnYa/2XxNmG7D+P+thE0O07IA868pr4qp8mD/N3RL+zR73DX/gIERhe7JMQl9BI0
+         A+7rMDNn91Lb66j8uxodMvCX07NrZAA7iDv1hNn5d+wfJGiIQBvGL6nhTJQZohIQNP+f
+         USaG9c9rkqHJO1JvEdq5+RSQAbwL61aaxxFiSieSUYeRfkn/nZJ1eYhOynzOHEweDOrh
+         ydMK6k5pnkHXoHd1bstM6tRQjdLfpdysuhxgGc1XTa8PrSbbvWlhVC6z44QaFrswAUBb
+         FUPBBmMJhKP7Gxraw4sJnU7YPoyQy+GaodNWnrtdwRnYDUNqUc7En+02h9EYNSNpAo/4
+         ypsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796323572; x=1796928372;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sM0KvXi2EpTqxxS+zbYevIm1ETJLbxJtzme16oiWGNI=;
-        b=hQ/s/hoPuzVn/8bNfR2aGyuPWP9gZRePdqChsRNnEmf45RS3d2znvj1CXgBvQkTWun
-         aU0PbtW3rNLoghSjmJkaSGxWu6Gp+TrZ/S/9rHkel4VQ5sIGAgTS3/xUwluJ4TQoYT0V
-         RBptwzqg3Md8b6Kbt4KOc12WdJkIC7og+DL3qxldDAhuSHVAbFhnDGI2CFzmq3/ER7dB
-         aLeh3ng+4+fOtbcspwCv0q8oJb0GkcJtUeT1+7s2wy9xQVuoJrQFTgHXud6Yebna8n0i
-         9ar0x91qLlJsaDNfLrPWQwpmz3wXgP3gm25ZQQbbYC8jP5EmuXTiWkgvKQXgneuHW/yI
-         /kJA==
-X-Forwarded-Encrypted: i=1; AL+hErElmIawU9ZqRa8sFObx9tIGpNGjT5dIO147xw9JNhvkElGscvOesWARsoJylAQMA5qarO6IyPM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/UNfW1HNIY2iw+tFAFIiv4mYQ1aWSXA89KqZJakv+HZBpKYohz
-	LsT/WB6iZPKAe3J4Rz1NmjWapPP25mCyGnJxsEySQznHWM72sUHXeJO4
-X-Gm-Gg: AZFdTZfw25GjaA2qu+vDZ2FgA+Jlre2Dg4S1lFe9YUk+sJmZDpeWVjzq5i3UD5hDToH
-	hY6lz+ab04VzhreCP/N+rJzMjUD7VTWorLpJhI1klbYIMXn5O7W4HUSP0lewpFZ3fKcPRWyMjLZ
-	PPcISHDelVtR3H3c61Y7S0DrGqCUUSgL+sUnBPF1N/7V/IPnBFkRdsf6F4gQutYoLWdEnUl5SFc
-	iV1URn4c3RZ5mUSN5hzPcJZ94Kn//1W+eX40rzRPkj/A4BAe0RKavAXj7SjdaP49wSwBndPGTcW
-	IH8bqRvhH9Cn+UCXKpt0dzqEHGvQGjwMMiFMnZY1M/hc/xTtaAX9NxPpHHLCh1qjTBizTUGVXHg
-	TqhkZADlkWbmlh2jRNdvaFNeWcHXU2EhCHDXYHdU3gpCgVBAkVKjMe3n575Cdnp9aqGj2RIsDkm
-	NeWCy+4ATfwlB9utGD+qBPHLHE/1YD4efrUYRVAOPyxjhjJUAX6bR3CBFDlDpntnE9my9q1YWpZ
-	1WJhMf8xLnBcHtLsdksXooV4KptE5UjbpJCP1HM4XGf7ZyJNx+I/miFPbelUDEDqgB9uYpc276t
-	rDxdy/zIO62lgHuX8+grH/gOLMtWqaUbPY6dzpNc+Q==
-X-Received: by 2002:a05:600c:4fc7:b0:4bb:e8b5:7c8e with SMTP id 5b1f17b1804b1-4bbe8b57cbfmr9384685e9.35.1796323571221;
-        Thu, 03 Dec 2026 10:46:11 -0800 (PST)
-Received: from fedora.emu.edu.tr ([194.27.73.86])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906e4ce6sm798225025e9.4.2026.12.03.10.46.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 10:46:10 -0800 (PST)
-From: =?UTF-8?q?Alperen=20K=C4=B1l=C4=B1=C3=A7?= <sabri.alperen03@gmail.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Thomas Gleixner <tglx@kernel.org>
-Cc: linux-rtc@vger.kernel.org,
-	John Stultz <jstultz@google.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Miroslav Lichvar <mlichvar@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	Ivaylo Truhchev <ivo.htr@gmail.com>,
-	Florimond Husquinet <florimond@husquinet.net>,
-	=?UTF-8?q?Alperen=20K=C4=B1l=C4=B1=C3=A7?= <sabri.alperen03@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] rtc: class: Do not inject sleep time without a suspend snapshot
-Date: Thu,  3 Dec 2026 20:45:49 +0200
-Message-ID: <20261203184549.32164-1-sabri.alperen03@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1796324282; x=1796929082;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=NONCdbdzvsY1jQyvZEvfik8ZCQ/2d5lmGaMMj1T4fzg=;
+        b=oHK7ptqpstO+ecig9oyfA2GomPwo0rLRZZk6aO4nx3nz0Ck1QivXC9IDKRMV/ebsg9
+         jT28/NqeIXBi0CjvR+9H+ysfwDkHQ8yp2OBpXJtpgeDzcryP0F5fANX1UyT8YKQqzvCi
+         0z1OFwQ68e0A47qZQYTsXURHimUJfzZuqLx7KxVROueWR0hh+anR1CCWl9eTFAAFXb6p
+         zWt/hzi6AQXTkiWIU4r5zGIZ/5l4EFTenK/ZeCCxPm9WMKCTMNgvwgrLZljxINsrvSQl
+         eEJctWWohf7sgZukDu8+8tBx7krZADj5fG179pd5Q9LNfGsEDMMH08QoVgz2dj1/VCO9
+         qqvw==
+X-Forwarded-Encrypted: i=1; AL+hErEBWYfdi6b9Z/J6ZczlFy3RTkxRkECYb6Zsw1u4yU68TlVig+1ehRgJmpXxgLudO9Ukg/XsumE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8PIWyNok3J/YG5zqYK3yaZJqVbJWvX0MrDMJl6/ub/C4FbuY4B
+	mbQpZE7TXvdhEH9F96WAC41iARuqPECLRZCwNdlsGyr2a/lc2HGf0i/XoeEEwR8Lp5SVdoWUMNT
+	XT5Ghyy91jv+8LKUGhpVJcWkucHBY1RQ=
+X-Gm-Gg: AZFdTZcKWtd+9Iqxf/3NGBqspzpT4iLRC1gTTSJVnj1Dlke+0tDn/ArqWl0XN0R/Jq2
+	pV6dQD/g3MuP2W9dCtB1yVjsvkNWystjljWY3PT9uoojQ0KG1Qmcg/ho1P8IT5tPhsCKCkId+4+
+	P9YwnwbWkfGfoJktC1fL6dwgNYD//fk507T6qfwEIcVR1BWLzGUlnoYHB8fAM61hyq1MHDjoDa6
+	9lEl5Nt7hRMf8Nqc4CNLqmxAJ37TP0Lr/XzvcGVPB3XfGWtxKwxbVk9zSgdcfo19tHsxwAPz3s7
+	07iiWL4wBMmzEO1ji7hA6GF1gbGcSemoUlQXpxTbVkTACV4MgC673N/weNu1e5Q6Fa8aPRHk4sl
+	N7iJiUP5U3D1NTQPkLGTvfxEJo9U9fbEvoULU+zZNtjXja/y1KknRy3UQmLWwuE11+w==
+X-Received: by 2002:a05:6808:4fd3:b0:564:30ff:6cca with SMTP id
+ 5614622812f47-57a0c9c7e91mr53715425b6e.60.1796324282017; Thu, 03 Dec 2026
+ 10:58:02 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Thu, 3 Dec 2026 10:58:01 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,150 +103,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: getfeus@gmail.com
+Date: Thu, 3 Dec 2026 10:58:01 -0800
+X-Gm-Features: Aa3M54rFaCNeaNJ8zrXOCnsFXAmTnbwpSnc0rqHpMIp0K8DHSmNDzxFYMYPAxBE
+Message-ID: <CA+m4KrD==FhrmtZtu+U9bjRX2ySxCVu3C43eRbHQ2a=5RC0vTg@mail.gmail.com>
+Subject: [PATCH v4 0/2] usb: typec: ucsi: gaokun: Validate and defer port updates
+To: Pengyu Luo <mitltlatltl@gmail.com>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>, platform-driver-x86@vger.kernel.org, 
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-rtc_suspend() returns early when timekeeping_rtc_skipsuspend() is true,
-which is the case on every system with a persistent clock. old_rtc and
-old_system are then never written and stay zero.
+Hi,
 
-rtc_resume() is skipped under a different condition,
-timekeeping_rtc_skipresume(), which is only true once
-timekeeping_resume() has injected sleep time. timekeeping_resume() does
-that if a nonstop clocksource reports elapsed time or if the persistent
-clock is ahead of timekeeping_suspend_time. If neither holds, it injects
-nothing and rtc_resume() runs. With old_rtc and old_system being zero,
-rtc_resume() computes
+These patches distinguish a failed EC UCSI_REG_READ (0xd3) from a
+successful read with an empty update mask, and move the connector
+fallback out of the EC IRQ notifier so a later USB event can run.
 
-	sleep_time = new_rtc - new_system
+Changes since v3:
+- Remove redundant runtime count/mask checks and an unrelated rename.
+- Explain when an empty USB event requires a zero PAN acknowledgment.
+- Regenerate and apply both patches against the stated usb-next base.
 
-and injects it when it is not negative. For an RTC kept in UTC this is
-about zero. For an RTC kept in local time east of UTC it is the UTC
-offset, so CLOCK_REALTIME and CLOCK_BOOTTIME jump ahead by that amount.
+Patch 1 supersedes the PAN ACK patch (2/2) in the earlier platform
+series [1]; please do not apply that older patch. Its short I2C transfer
+patch (1/2) remains independent and applies with this series.
 
-This happens with suspend-to-idle on x86. The persistent clock is the
-CMOS RTC with a resolution of one second, and the TSC is only flagged
-CLOCK_SOURCE_SUSPEND_NONSTOP on CPUs with X86_FEATURE_NONSTOP_TSC_S3.
-timekeeping_suspend() and timekeeping_resume() are called for every pass
-through the s2idle loop, and when the last pass freezes timekeeping for
-less than a second, the persistent clock may not have advanced past
-timekeeping_suspend_time.
+Both commits cross-built as an arm64 Image and modules. Host tests cover
+EC read failures, empty and matching updates, per-port fallbacks and the
+PAN ACK bytes, also with the short-transfer fix. This revision has not
+been tested on hardware.
 
-Seen on a Lenovo ThinkBook 16p G5 (Core i9-14900HX, s2idle only) with the
-RTC in local time at UTC+3: on some resumes the system clock jumped
-three hours ahead and chronyd then slewed it back for more than a day.
-A kprobe on timekeeping_inject_sleeptime64() shows the call coming from
-rtc_resume() with a delta of 10798 seconds.
+OpenAI Codex assisted with source review, tests and drafting.
 
-The same jump has since been reported independently on a Lenovo ThinkPad
-T14s Gen 4 (UTC+1), a Samsung Galaxy Book4 (UTC+2) and an ASUS Vivobook
-K3402ZA (UTC+1), all of them s2idle only with the RTC in local time. The
-Samsung report includes pm_debug_messages output with a short last freeze
-followed by rtc_resume() injecting the two hour offset.
+[1] https://lore.kernel.org/r/CA+m4KrC4-oEkg2_+_B=kn5ObqAd1ZB+f+hpe53Cmqx47LHnGDQ@mail.gmail.com/
 
-Record in rtc_suspend() whether the snapshot was taken and return early
-from rtc_resume() when it was not. This also covers the case where
-rtc_suspend() failed to read the RTC. The device name check moves in
-front of timekeeping_rtc_skipsuspend() so that the flag is cleared on
-every suspend of the hctosys device.
+Thanks,
+Lee Youngjoon
 
-A freeze too short to be seen by the persistent clock is not accounted
-after this change. With the RTC in UTC the injected value used to be the
-sub-second difference between the RTC and the system time, not the time
-spent suspended.
+Lee Youngjoon (2):
+  usb: typec: ucsi: gaokun: Distinguish empty updates from EC errors
+  usb: typec: ucsi: gaokun: Defer missing USB events per connector
 
-Tested on v7.3-rc5 with a script that shifts the system clock by less
-than a second relative to the RTC and then suspends to idle with a wake
-alarm a few seconds ahead, 30 times. Unpatched, 4 cycles jumped by the
-UTC offset, each of them with timekeeping frozen for less than 0.9
-seconds. Patched, no cycle jumped although 6 of them met that condition.
+ drivers/platform/arm64/huawei-gaokun-ec.c     |  16 +--
+ drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c   | 135 +++++++++++-------
+ .../linux/platform_data/huawei-gaokun-ec.h    |   4 +-
+ 3 files changed, 89 insertions(+), 66 deletions(-)
 
-Fixes: 0fa88cb4b82b ("time, drivers/rtc: Don't bother with rtc_resume() for the nonstop clocksource")
-Link: https://bugzilla.redhat.com/show_bug.cgi?id=2543517
-Link: https://lore.kernel.org/all/CAKUb7EBUeY=2zHTu5g1ZOoo0JAFiE_MAvTDNQta+LitQnVELoA@mail.gmail.com/
-Tested-by: Florimond Husquinet <florimond@husquinet.net>
-Cc: stable@vger.kernel.org
-Signed-off-by: Alperen Kılıç <sabri.alperen03@gmail.com>
----
 
-Notes:
-    v2:
-    - Rebased onto v7.4-rc5, no code change.
-    - Changelog mentions the independent reports from other laptops and links
-      the Samsung one.
-    - Thomas Gleixner added to To, as the bug sits between the RTC class and
-      the timekeeping core.
-    - Added the Tested-by from Florimond, who tested v1 on Fedora's
-      7.3.6 sources (unpatched 7 of 27 cycles jumped, patched 0 of 27):
-      https://lore.kernel.org/all/20261203175428.7248-1-florimond@husquinet.net/
-    
-    v1: https://lore.kernel.org/all/20261003163138.14221-1-sabri.alperen03@gmail.com/
-    
-    The jump was found and measured on my own laptop. I used an LLM to help
-    me read through the RTC and timekeeping resume code and to write the
-    reproducer and this patch. I went through the change myself and ran all
-    of the tests on my own machine.
-
- drivers/rtc/class.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/rtc/class.c b/drivers/rtc/class.c
-index 18ea141ab..d4550bae9 100644
---- a/drivers/rtc/class.c
-+++ b/drivers/rtc/class.c
-@@ -98,6 +98,8 @@ static void rtc_hctosys(struct rtc_device *rtc)
-  */
- 
- static struct timespec64 old_rtc, old_system, old_delta;
-+/* Set when rtc_suspend() took the snapshot rtc_resume() relies on */
-+static bool old_rtc_valid;
- 
- static int rtc_suspend(struct device *dev)
- {
-@@ -106,10 +108,12 @@ static int rtc_suspend(struct device *dev)
- 	struct timespec64	delta, delta_delta;
- 	int err;
- 
--	if (timekeeping_rtc_skipsuspend())
-+	if (strcmp(dev_name(&rtc->dev), CONFIG_RTC_HCTOSYS_DEVICE) != 0)
- 		return 0;
- 
--	if (strcmp(dev_name(&rtc->dev), CONFIG_RTC_HCTOSYS_DEVICE) != 0)
-+	old_rtc_valid = false;
-+
-+	if (timekeeping_rtc_skipsuspend())
- 		return 0;
- 
- 	/* snapshot the current RTC and system time at suspend*/
-@@ -121,6 +125,7 @@ static int rtc_suspend(struct device *dev)
- 
- 	ktime_get_real_ts64(&old_system);
- 	old_rtc.tv_sec = rtc_tm_to_time64(&tm);
-+	old_rtc_valid = true;
- 
- 	/*
- 	 * To avoid drift caused by repeated suspend/resumes,
-@@ -155,6 +160,18 @@ static int rtc_resume(struct device *dev)
- 	if (timekeeping_rtc_skipresume())
- 		return 0;
- 
-+	/*
-+	 * rtc_suspend() takes no snapshot when the persistent clock is in
-+	 * charge of the sleep time or when the RTC could not be read. The
-+	 * timekeeping core still asks for sleep time if the persistent clock
-+	 * did not advance, which happens when the system was suspended for
-+	 * less than a second. Without a snapshot there is nothing to compute
-+	 * the sleep time from. Using the stale old_rtc and old_system would
-+	 * inject the offset between the RTC and system time.
-+	 */
-+	if (!old_rtc_valid)
-+		return 0;
-+
- 	rtc_hctosys_ret = -ENODEV;
- 	if (strcmp(dev_name(&rtc->dev), CONFIG_RTC_HCTOSYS_DEVICE) != 0)
- 		return 0;
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.56.1
-
+base-commit: 9357829ac604c28510b71b154cb6630af81226ff
