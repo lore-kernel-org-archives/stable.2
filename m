@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293132;
-	b=Jw/urkTLrD8maDYgB5JV4Sdac5+qY1GUqpCl36UfyTURuqKjqJ1RxyWa6MwyXowFSOE1
-	 j4SL170B06KDQbjZLVwHEvmvTIGhfSBmXkvYucHni7fOeZML0NT7HpvAkua1Tjuw/78B7
-	 dEkV2boeFuJgKroiqKAcKIA7qspgVnq9G1V4I+MIXi+rpdax+qS/IU45Bh5Ev30D2oQc2
-	 sDrgvmSDkmuiVvDD7/UEIGFDN1HpO8PPPzn1xkuq6HNMGZEwwLHV/NY6wAYqA9MtcSYTG
-	 NRghdSJyWWAu7xI7ovbxUvTbgRgtD6bbDVY7w3DIt/7IV1hB06ulPvPb39MKbCgLuEA==
+	t=1796293145;
+	b=Dc0GV5zxlpNYLNYbs54VcyNarZKtlCe/3LI7138LIuOlh3cq9IZiOwfd8MZYM4xM8kR4
+	 T8VZ1lnuURZeX265LvEH2l5OsuDgtrMH/r/KYfD4XOjIHN8KqIDgUhMWay9wDwAmdiPLh
+	 Zy2KVqFf50r5rYcOav9T062Vg55A5WLJFu+6SyHMBcOKapuDweQmYD3SOddoTzANz6qDy
+	 XRmERn2uM7o5VFZ00/re5KZ6VNTdgNMv2lam9xriLqd7yL5xgu07RVpcKf9krlROszYlj
+	 PAuWAUfOKSDMOraNk1/bsOiKlTwbp+jbdrN/8T7aCDejs9VLCf8uaNVyUqO+MtpKcVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293145;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
 	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=FZOF9P4Rwv6yU78CI3AEcI21pmdRGzsSKge2CH/Wby4=;
-	b=KJz81jt553oahGsr6909a6z9n187tMqc3yDLcg5nUt97O44jJyjS1ZfPc3xBDorzxiZ8
-	 qJ1o/sdus+/rZ7hSLhtvsgddub6pkLfjEyExjB+E6KILtepejhj/R2OGY1S9n2+Pm4szl
-	 EMbe8vWpW7RXkrVqTR16GWZzsQW8oABKQcFkneq8IHJveaoR/9WWkF7fdIjsmzhCj6E0m
-	 07TYIA6P6xnZyjWU+ri8jc9D9aiN27N1vlJ/tc0x+VuKOKz7NPp0LVB8+nw0Xp8I0w6IB
-	 Bau/+zRvXlBoEwTrKaxue0Ok1E8TDFbWlRpM8x0hbblRcywahv8mvS5bl+dZ9+WjwCg==
+	bh=r4zuR14JLMhW/qV9AVaWwvdtBXyx6XX/HuG5h/u1ba4=;
+	b=RnqXbs7Oci+Dz3vsWKZr8iUES4fKe5Ks1jpR0X0wpzEtDSGU638qax7vnbUym+sSgEVj
+	 ypwG3DxFSaCcigUb7kC0Ps+0TOw35EsKSfyOff5MWvsKHqYLtAic7DnM2CPk8Nk6bcXB2
+	 tAes+zZyMQs8SooSFEq3/zO6U0X5cT+ldKiO4Zb0PW1BsCcAyTR0/miEbs+O9K29TFy9z
+	 bKz9ouQYISSoXIeTldFyItTonYmpVnVneNVyuHfRw9ZQMLO79zB7YF+rb4qACXf6tEBnA
+	 sEG7155M6DCxPLTQP0RK0nnWKzmhEl2HzpsW28BebqeVzbDYvdHaDluyYY2vt2VfuIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XBeD38Z2;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aOstV0ZA;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73992606A32D
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 10:18:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73992606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3207E606A32D
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 10:19:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3207E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XBeD38Z2
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-492f0a1b685so10247729f8f.0
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 02:18:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aOstV0ZA
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so127933825e9.1
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 02:19:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796293130; x=1796897930; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796293143; x=1796897943; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FZOF9P4Rwv6yU78CI3AEcI21pmdRGzsSKge2CH/Wby4=;
-        b=XBeD38Z22+nD2R6vTK1vdh3VqInGFKeYpjp+V/nYjtYOTK7LruNTEo4Nn3vtq8H3zk
-         x/LrAbwG3Lvz70ESTX6EaxGrEzYeXZeT7eJK31VuHIJDgfGQdb7yaXBsebAF8sMpehx5
-         Om54tkAnMCUhy+zXh1A5WKeE3dovoAKT7zZ2rxy7/Xsb8funjpxoN1I396EkA2zjuyCe
-         S+VYg1WV6KFQko1J14bbsx9fVFfsSyuxJOrlrgMZXbHylIdid3AvmRDnNDmcLruA4yyi
-         IVf+X/67YyEaTbaXyDHBbg1k42ZbmoC+UkZx3sjCyLKuJnp0kpFG1U+mwDcOyJaa8ShR
-         8XUg==
+        bh=r4zuR14JLMhW/qV9AVaWwvdtBXyx6XX/HuG5h/u1ba4=;
+        b=aOstV0ZA+evHKMbotI2MybTOBL8hUb93R+iNC0JGVN0GRIAm8DWJ0vtU0sW7slMCb4
+         ragtBATx1hrSURZdux7ziWHczaxBXx7Nk6tcepTcVwN985DYy4loD6tndH+VzFPvNAo/
+         cqWt9Sw1GfQI0KLskTch/nWBkdjAg/UDbijkQtqVnRwi2RBDoNNjC7qdRbYP40TPtaGs
+         U+AY1sfrrSP6KWXHWqzyLR1YK+orHVHe3TYVaSSBvBZrLUHIUupDNWDPpqkLcjVHOCLR
+         xMJtx7YJmVeG3NveCrRuF34f8m2ZJdkUZCHVgjfN2cqs6ZHE6FebPZ7UY7MiALEUCHdV
+         SSIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796293130; x=1796897930;
+        d=1e100.net; s=20260707; t=1796293143; x=1796897943;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FZOF9P4Rwv6yU78CI3AEcI21pmdRGzsSKge2CH/Wby4=;
-        b=rHShex9Oqpp4p33Cl+uG6ke6PhPfhE3w35GnKi85HJ/BNwcoQlVfK26+M9auvx9/sY
-         8yTOyOJBRl2ZwOUccme8cw+1D/sMPHgbiYfjyCV3QAdX/85lCxywpNKboIld2RxaVSnp
-         Mut1s448/DsZpmYpxdDQhNHTclaxNzRf1grXXRREkUzVZxPTg8pBm7lU+8q7Qgd1HRR6
-         w0LTFriwoEY2fukVORkIRiY1Ey0U1Aqfma1hS2XJW/J8Kk2Ocp7FttUbaY/gx2WrYxs0
-         /I4E8wzCKaAMtbZImw7PTgcSuWyJ1M0Gn65FVW3mR7lP+n/W/VmMk0OqjB4sos0TgrYk
-         LYFQ==
-X-Forwarded-Encrypted: i=1; AL+hErFDtbMLVKF9LYE7JHKZ0xIyYsTcj5YHbbdClP3UaE34Am2euQHUKGleAg/HqFTAYLWLjpoMGi0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/9Xf9J77PvrFGOUz0v2e2r0hr7EEIsX48XKCUzgxzZglLXngYy
-	W597dcJPY9xNO0OgKs1YDtR68buo92KankMh0gPIPtFt9NMDKiwZbPTBT/H5rKiYJvw=
-X-Gm-Gg: AZFdTZecPljmzKwtG6cfGbB4CvEn3fNaksVnYZxbFNiPV8SW1WYEFNzkaSQufJACry0
-	N5EOcmRAx9xy+AbNGDBhDowJ6DVWsscSANVlQJPq+z2Nq2vmfxQRjO/tiPXWKwxMryZ4+q1txhe
-	YSAB3u+oHzTQ6MkDICf6eMWS8tVD6EJW3rlw/kOINIZfhrc3evEPTT3wXjlRcZLO287cvRK9jHm
-	JpXwZyrr7ZdXoD3sweYFtZ0WBsfbwxxkCyodv2ONqV1LdvnM18wJbof2gdklhkw4JsSS2Ya3orL
-	a0JJ2vLOghcYDC/4Ck5Gc7FUwCCgfslIS/8mLzplaiKLjU/4Si0YQBblvsdYGUE1CfoXOX6TODN
-	gQyUELcIrQbuOFCol0AGXm/v/NV+RClFvwWlHVJTGZSqB7BdN33/+AFnKpVLG3K16f5ofWiHsNW
-	l9TI04gkFjXb+bGqJTkK+aBfGomU/gaBD0LRYO70hKNlNVHAnvF9EdstwdHEtwdopdGzjO7NBQA
-	VRF++HrmLYJ3DdK540XoHAP6sK3kntwNyLC9GIwYm5Yb1fahh01wiqdH/isHrcFoPkxeSwVwcCq
-	6oOeDbtkcvrawWGUE/WmTP75LUTSfiMqXGYW0PVR/NNWqvwKJbSrp90R90U39DSsPBlU44ZxAgh
-	7jipA+pYoeGSXzuami1iEsIYgDuhB
-X-Received: by 2002:adf:e013:0:20b0:4aa:812f:4cc6 with SMTP id ffacd0b85a97d-4abb27274cfmr58442576f8f.22.1796293129626;
-        Thu, 03 Dec 2026 02:18:49 -0800 (PST)
+        bh=r4zuR14JLMhW/qV9AVaWwvdtBXyx6XX/HuG5h/u1ba4=;
+        b=gUG6Ifqw5fWzK5bIvWbrPmYa/eHuwdDSJkkFRRZowGBUFYR8M61GRCY4MWgbHox42W
+         jUzCXg+vOx9KJxAWOYJWBitc5cv2MVSjwQKjaDZNaYfOicxAsI2RTnx5BTJmCa9VrMIL
+         3hkjl6zQmOuAqMaE28j2EtGOaWDhkZxLdMPQ2BVI1pupQ18CsEid0ai9MNNjKgi5EEss
+         3GhzQYYIvhBbZ6eHeeYVeJmX2jyw7VH5b4SkKMZdOzbVhHkTWuztJBWl6/hr6DzjJK2n
+         L2eJvMvGhCytF3rClAKi0eHVFwgZAxU3kwhJBoDhoIE4OnP/VWr3yC3iA9fysfjNjL7v
+         qw+Q==
+X-Forwarded-Encrypted: i=1; AL+hErGaOOUZv0s6LUCTOD893Ha2IdY1swYYlFBJm65flPj9rg2216xkCTNP2Zb+fmfOZavwGVnfGtI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9e/Kp1RrGP6a+uVxYaeF+6ML1COyYlRQ6bWAJ27iwQ0hYUVvpN
+	suXC1imlAe2ELg2ooAnQQr7R/Ej+8K9POBETe/QT7XqB6ZhyLmZUv3CaZXLWKhj715U=
+X-Gm-Gg: AZFdTZfVox6ilzjFa2ZlHU9MCz3NS6u10TX1rbDT69pma7OPOisVv7yxmiuCEGKUxxA
+	eq0BARP+5StwxrCqRDjubFgD4mO9F1GcRIY3D5SrUoxzeVqULxVFDByFCxdlp+fEV3YfvQliVuX
+	5VU9WKqFC6NHWiBcF5ZvGSbXcdF1SeQMfVH7YbUwDKTd2P353/ruJ4tXbIkeIlib7KT4PGrJ0CO
+	H6GSBFXNbdJrxKD2H7ySAcylZoTlxO4xMU+oEuX/HHtelh22FvX//sYs2XjCEGWIMecrcJgiJvW
+	APpKBCh5hsJuzov4z5gZf5m35BYtVEIEcxcMQiP7wQ99V/BkSDuyAA9+ohBKAi5n4mzYgFjEM8v
+	i36qFKRuZ8ygnwFPG1H3U5Gvp2g4Elffd7IaWtoKJnBQSidTDhah5lApbeAIl5qSys8qhF/jmS2
+	Ni5NKXa2YXBiW5cRFKo88HW6TEtso8+g9Zm1DdeikrxEmR9DKp0M9kz0+I6T3NlOAvSmxAY8D7L
+	pn+mOlbTKpNikKxaoYSNPe3AEi+bJmVaL2v2mJx/9N0jjPKi9tfpiIiN25ewjDNEvazm200kiXX
+	PVAHOYqPsBL5hIcEBYNdqnfbAGwTZfI9CqMVNFAmFmBAqDluPYPJvA21cZeJFa6EpR+7pB4WtFQ
+	XxPI8U1xUTR6UTI9I/YUhk2NdylRfFw==
+X-Received: by 2002:a05:600c:674b:b0:4bb:6847:791f with SMTP id 5b1f17b1804b1-4bb8880f267mr774853405e9.7.1796293143425;
+        Thu, 03 Dec 2026 02:19:03 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cedd6e042asm4512814f8f.41.2026.12.03.02.18.48
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc184d8dcsm283153805e9.1.2026.12.03.02.19.02
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 02:18:49 -0800 (PST)
-Message-ID: <f3aebc5a-9834-4097-b87e-dc7cd16b0321@linaro.org>
-Date: Thu, 3 Dec 2026 11:18:48 +0100
+        Thu, 03 Dec 2026 02:19:03 -0800 (PST)
+Message-ID: <7b327751-9f4a-442d-a398-79c736f57461@linaro.org>
+Date: Thu, 3 Dec 2026 11:19:01 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,8 +96,8 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
 Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v3 2/4] drm/panel: novatek-nt36536: finish setup before
- attaching DSI devices
+Subject: Re: [PATCH v3 3/4] drm/panel: novatek-nt36536: power off on any
+ prepare failure
 To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>,
  Jessica Zhang <jesszhan0024@gmail.com>, dri-devel@lists.freedesktop.org
 Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -105,7 +105,7 @@ Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
 References: <20261202090911.3987891-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261202090911.3987891-3-xiaqinghuan@mail.ustc.edu.cn>
+ <20261202090911.3987891-4-xiaqinghuan@mail.ustc.edu.cn>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -132,75 +132,63 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261202090911.3987891-3-xiaqinghuan@mail.ustc.edu.cn>
+In-Reply-To: <20261202090911.3987891-4-xiaqinghuan@mail.ustc.edu.cn>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 12/2/26 10:09, Qianhui Xu wrote:
-> Attaching a DSI device can bind the DRM bridge and immediately prepare
-> the panel. Two things must be ready by then: the backlight device, which
-> prepare() enables, and the MIPI DSI format/mode flags of every DSI
-> device of a dual-DSI panel. Resolve the backlight before
-> drm_panel_add()/attach, and configure all DSI devices in a separate loop
-> before attaching any of them.
+> prepare() only undid the power-up when the initialisation sequence
+> failed. Failures of the picture parameter set, the compression mode
+> commands or the backlight enable were ignored, leaving the panel powered
+> with a wrong state and -- for the backlight -- with the error swallowed.
+> Use a single power_off label for all error paths and also check
+> dsi_ctx.accum_err after the batched MIPI writes, as those helpers only
+> record their error there.
 > 
 > Fixes: 75a5dbd1f4f7 ("drm/panel: Add Novatek NT36536 panel driver")
 > Cc: <stable@vger.kernel.org>
 > Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 > ---
->   drivers/gpu/drm/panel/panel-novatek-nt36536.c | 26 +++++++++++--------
->   1 file changed, 15 insertions(+), 11 deletions(-)
+>   drivers/gpu/drm/panel/panel-novatek-nt36536.c | 19 ++++++++++++++-----
+>   1 file changed, 14 insertions(+), 5 deletions(-)
 > 
 > diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36536.c b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-> index 003e8561dc45b..7aa26796e2a90 100644
+> index 7aa26796e2a90..e372e346d8b77 100644
 > --- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
 > +++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-> @@ -439,6 +439,18 @@ static int novatek_probe(struct mipi_dsi_device *dsi)
->   	ctx->dsi[0] = dsi;
->   	mipi_dsi_set_drvdata(dsi, ctx);
->   
-> +	/* Resolve suppliers before attachment can bind DRM and prepare the panel. */
-> +	if (desc->has_dcs_backlight) {
-> +		ctx->backlight = novatek_create_backlight(ctx);
-> +		if (IS_ERR(ctx->backlight))
-> +			return dev_err_probe(dev, PTR_ERR(ctx->backlight),
-> +					     "Failed to create backlight\n");
-> +	} else {
-> +		ret = drm_panel_of_backlight(&ctx->panel);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret, "Failed to get backlight\n");
-> +	}
-> +
->   	ctx->panel.prepare_prev_first = true;
->   
->   	ret = devm_drm_panel_add(dev, &ctx->panel);
-> @@ -450,23 +462,15 @@ static int novatek_probe(struct mipi_dsi_device *dsi)
->   		ctx->dsi[i]->format = desc->format;
->   		ctx->dsi[i]->mode_flags = desc->mode_flags;
->   		ctx->dsi[i]->dsc = &ctx->dsc;
-> +	}
-> +
-> +	for (i = 0; i < num_dsi; i++) {
->   		ret = devm_mipi_dsi_attach(dev, ctx->dsi[i]);
->   		if (ret < 0)
->   			return dev_err_probe(dev, ret,
->   					     "Failed to attach to DSI host\n");
+> @@ -100,18 +100,27 @@ static int novatek_prepare(struct drm_panel *panel)
+>   	ret = ctx->desc->init_sequence(&dsi_ctx);
+>   	if (ret < 0) {
+>   		dev_err(dev, "Failed to initialize panel: %d\n", ret);
+> -		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+> -		regulator_bulk_disable(ARRAY_SIZE(novatek_supplies),
+> -				       ctx->supplies);
+> -		return ret;
+> +		goto power_off;
 >   	}
 >   
-> -	if (desc->has_dcs_backlight) {
-> -		ctx->backlight = novatek_create_backlight(ctx);
-> -		if (IS_ERR(ctx->backlight))
-> -			return dev_err_probe(dev, PTR_ERR(ctx->backlight),
-> -					     "Failed to create backlight\n");
-> -	} else {
-> -		ret = drm_panel_of_backlight(&ctx->panel);
-> -		if (ret)
-> -			return dev_err_probe(dev, ret, "Failed to get backlight\n");
-> -	}
-> -
->   	return 0;
+>   	drm_dsc_pps_payload_pack(&pps, &ctx->dsc);
+>   	mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
+>   	mipi_dsi_compression_mode_multi(&dsi_ctx, true);
+>   	mipi_dsi_msleep(&dsi_ctx, 28);
+> +	ret = dsi_ctx.accum_err;
+> +	if (ret)
+> +		goto power_off;
+> +
+> +	ret = backlight_enable(ctx->backlight);
+> +	if (ret)
+> +		goto power_off;
+> +
+> +	return 0;
+>   
+> -	return backlight_enable(ctx->backlight);
+> +power_off:
+> +	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+> +	regulator_bulk_disable(ARRAY_SIZE(novatek_supplies), ctx->supplies);
+> +	return ret;
 >   }
 >   
+>   static int novatek_off(struct mipi_dsi_multi_context *dsi_ctx)
 
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
