@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270591;
-	b=K1mBvQGuSiHdNnIbrhYDBRHhEIlZQNvh84VLr66wrgAuxFidPLkzsAADTlfjgwi8it3H
-	 6bHPqsveUbbD7uWZejrsOx9YdWMAtA/SbgnHT5G7jJjQ2FytB/N9EcI5QrNbkMPqOPc/1
-	 rUUR+oVGjeETKFcapfQ5kwRyxgGHGehWO2TZwVKw6EPBCBQ8CskUmfgvJ2BQT9r8lZwmL
-	 kE2qxpZUEclGy8tUpYs1Voi2xByTZdyfqeyNVS0A1VwYEor/I1pDRGb+ISCe0LSmqxuuv
-	 4KbfntwQ0d3FtmOBc14ncNQxQjh3kYX4KswkfF6SMtaZiR9PRvGtBf+s7KtNEaD4Q9A==
+	t=1796270594;
+	b=wjuHzNUf3dGEUvdUI0HukXlZ/L2k4K4BljucASKpCSRiqCoCOt3J1a+eq2g0LH1ugLZa
+	 YtNOQ79xtdiPZIce/2GbxVIizhqgIYNq81lBveFJ6/bz73IXWeMy25Jushd4KcfKtLF/k
+	 WAQr2ala7BmSXDS63ikz77YMnCxzTaklSyS4Kp90xbw2WfIsEAQ847DhCpsgd+/Tf9BJo
+	 RPFBhosZ4RuhZ8UodI1QWI28t6MjHlgcCbmGiSg2uIOclN7fEGdhK8v6NjZSxcrDz5lGm
+	 st8+Wp3xiMRlDJkEVPY58OL3QgMl/jMJ2q7r2duFTU3YvIRV7Fmd97ae0Grc+eEwfkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270594;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=yuLjPP7+ulcz/3WyXm+MQP75KxznTrF+MQUis8YxKJk=;
-	b=d2gcCLNRabxs+kmqiZsd9Fhq4Ws5C6r6+oZFii5U/+PAdy522VljrGrEg9Up+X6iBDY8
-	 UBv24JG6n8CQ+1Huq6jD6Yh3pvJ6wvgkZCYOqFc1LtyFmOMk/uH2StELvGppUq9adkTQd
-	 YatUFUdRviR52Sjl3QasAevqaFCh6Pv5NvNMYtCMsfluyx6S/wb5Z8/z4bNYydsP6zk5r
-	 35Kj55QPu1AWAfe+bJre+/0BZK8bhkYao73optE2M0tyKoMYWR7gd3UTSUfQJIozN4Skc
-	 2WxCcc64TJtayuK3lOy4BW+NWFZuyiEPqF+jwk4/R5DHel2crbk3jVUudJymmiQzerg==
+	bh=LJJrz4cLjE5G2iaB9+HodcxwCg2Z+qvv+iBT0oFWml8=;
+	b=otY6u2EJLax/dYm84pIpS+ERr2AIeyx/Y9Tk1oDlpJ7KVmLYDO8d1FE9XpdtUDEEIAGl
+	 e+X74SZljFlG3vkLK/GKSKQfs0xRMJiEU5llyRQrR+leifPehB6eK4AeCiPVYDfYkkEJs
+	 20XrIhbm+bIM+WWqFaa390znpjPARdMXOBEaNgiWEQyyXI+hPWU1W2eupbvL1OBVK29xU
+	 O7xjBucD5ED47OUJu8yscoamQEheECg3r4eGtNmOPviSMI5MO4mSUMx8RybA5csZ308+J
+	 x0ZxTWs3yfVgf9ADrI3ZVxOd6BNg09snu+lVXeGdKc2ENTUU17z03plVJu1uvp8eeug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yS17jBcD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="t5BG/M2r";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE41606A32D
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 04:03:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D7A9606A689
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 04:03:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yS17jBcD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27B691F00893;
-	Thu,  3 Dec 2026 04:03:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t5BG/M2r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F20EF1F0089A;
+	Thu,  3 Dec 2026 04:03:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796270591;
-	bh=yuLjPP7+ulcz/3WyXm+MQP75KxznTrF+MQUis8YxKJk=;
+	s=korg; t=1796270594;
+	bh=LJJrz4cLjE5G2iaB9+HodcxwCg2Z+qvv+iBT0oFWml8=;
 	h=Subject:To:Cc:From:Date;
-	b=yS17jBcDdLK81iOGVnxmMqykXwG5iEtlDXyhC2xBY7Dx0bkkk0lWMVseHUVuNEQO8
-	 v7NyWjei6Pf05VPjLxCKD+8VU/jeHzrqs//DdqAD+2LVVkKRznLOuCt0ZnDXqYxPYd
-	 Q8k75iY1WhWS0ed3fkFRuxQBzcj6/Qw19s0uSXK0=
-Subject: FAILED: patch "[PATCH] ALSA: pcm: oss: Refine slave hw_params after setting format" failed to apply to 6.18-stable tree
-To: hengyul@cs.unc.edu,stable@vger.kernel.org,tiwai@suse.de
+	b=t5BG/M2rA/AmSUlng8nDp4xLi4j55Na0FJW1lzEqYk/WUG+1ZL/sAaaRAqBk3LCdF
+	 OT/c3WJhGKyd4lcZpvQLkZOiAU3vWCTZ9WNPQo8RonUZg5kN32M25rrcPh0rNUKNB5
+	 flqUSNo5MC5Kp6Gvzk4N1cY4zEmgGwjUmwu6Mv5I=
+Subject: FAILED: patch "[PATCH] ALSA: hda/realtek: Fix headset mic on ASUS Zenbook S 13" failed to apply to 6.12-stable tree
+To: oleg.b.antonyan@gmail.com,tiwai@suse.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 03 Dec 2026 04:44:27 +0100
-Message-ID: <2026120327-nectar-tux-33da@gregkh>
+Date: Thu, 03 Dec 2026 04:44:47 +0100
+Message-ID: <2026120347-endocrine-unstaffed-393e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x ddea524e437eae0d5581482a90565b4c1e6d4b24
+git cherry-pick -x 896ec6bbe7dd2f29aff1a12eb318a6828be1edd8
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120327-nectar-tux-33da@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120347-endocrine-unstaffed-393e@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,75 +79,39 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From ddea524e437eae0d5581482a90565b4c1e6d4b24 Mon Sep 17 00:00:00 2001
-From: Hengyu Liang <hengyul@cs.unc.edu>
-Date: Wed, 25 Nov 2026 13:10:05 -0500
-Subject: [PATCH] ALSA: pcm: oss: Refine slave hw_params after setting format
+From 896ec6bbe7dd2f29aff1a12eb318a6828be1edd8 Mon Sep 17 00:00:00 2001
+From: Oleg Antonyan <oleg.b.antonyan@gmail.com>
+Date: Sun, 22 Nov 2026 14:18:37 +0100
+Subject: [PATCH] ALSA: hda/realtek: Fix headset mic on ASUS Zenbook S 13
+ UX5304MA
 
-Commit 93d7d38fa61d ("ALSA: aloop: add DSD formats") added DSD_U8 to
-the formats of snd-aloop. Before that, its narrowest format had 16 bits.
+The ASUS Zenbook S 13 UX5304MA (1043:1c33) uses an ALC294 codec with
+CS35L41 amplifiers over SPI. Its BIOS leaves pin 0x19 unconfigured, so
+the headset mic on the combo jack does not work.
 
-However, snd_pcm_oss_change_params_locked() sets the slave format with
-_snd_pcm_hw_param_set(), which does not refine the parameters, while
-the access, rate and channels before it are set with refining helpers.
-snd_pcm_oss_period_size() then reads a buffer size maximum that is
-still computed for the narrowest format, now DSD_U8, so the OSS period
-doubles. With the default U8 client format, the doubled period no
-longer fits in the format plugin, and snd_pcm_plugin_alloc() returns
--ENOMEM. As of now, an OSS program that asks snd-aloop for 8 channels
-at 192 kHz gets ENOMEM from SNDCTL_DSP_SPEED and from every later
-ioctl on the same file.
+Use ALC294_FIXUP_ASUS_SPI_HEADSET_MIC like the UX3405MA and UX3402VA.
+It configures the headset mic pin and chains to
+ALC245_FIXUP_CS35L41_SPI_2 to keep the speakers working.
 
-The issue can be reproduced with this program, where card 1 is
-snd-aloop:
+Tested on a UX5304MA: headset mic, internal mic and speakers work.
 
-    #include <fcntl.h>
-    #include <stdio.h>
-    #include <sys/ioctl.h>
-    #include <sys/soundcard.h>
-
-    int main(void)
-    {
-            int fd = open("/dev/dsp1", O_WRONLY | O_NONBLOCK);
-            int ch = 8, rate = 192000, blk = 0;
-
-            ioctl(fd, SNDCTL_DSP_CHANNELS, &ch);
-            if (ioctl(fd, SNDCTL_DSP_SPEED, &rate) < 0)
-                    perror("SNDCTL_DSP_SPEED");
-            if (ioctl(fd, SNDCTL_DSP_GETBLKSIZE, &blk) < 0)
-                    perror("SNDCTL_DSP_GETBLKSIZE");
-            printf("block size %d\n", blk);
-            return 0;
-    }
-
-Before that commit, it prints "block size 65536". After that commit,
-the result is:
-
-    SNDCTL_DSP_SPEED: Cannot allocate memory
-    SNDCTL_DSP_GETBLKSIZE: Cannot allocate memory
-    block size 0
-
-This patch will set the format with snd_pcm_hw_param_set(), which
-refines the parameters, as is done for the channels just before.
-
-Fixes: 93d7d38fa61d ("ALSA: aloop: add DSD formats")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
-Link: https://patch.msgid.link/20261125181005.3683575-1-hengyul@cs.unc.edu
+Fixes: 61cbc08fdb04 ("ALSA: hda/realtek: Add quirks for ASUS 2024 Zenbooks")
+Cc: stable@vger.kernel.org
+Signed-off-by: Oleg Antonyan <oleg.b.antonyan@gmail.com>
+Link: https://patch.msgid.link/20261122-ux5304ma-headset-mic-v1-1-80589ae749a8@gmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 
-diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-index 66162caa45d4..3c2ac8966d5e 100644
---- a/sound/core/oss/pcm_oss.c
-+++ b/sound/core/oss/pcm_oss.c
-@@ -921,7 +921,8 @@ static int snd_pcm_oss_change_params_locked(struct snd_pcm_substream *substream)
- 		goto failure;
- 	}
-  format_found:
--	err = _snd_pcm_hw_param_set(sparams, SNDRV_PCM_HW_PARAM_FORMAT, sformat, 0);
-+	err = snd_pcm_hw_param_set(substream, sparams,
-+				   SNDRV_PCM_HW_PARAM_FORMAT, sformat, 0);
- 	if (err < 0)
- 		goto failure;
- 
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 508bcfd3afea..dfdcf8b98c9e 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8266,7 +8266,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1043, 0x1bbd, "ASUS Z550MA", ALC255_FIXUP_ASUS_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x1043, 0x1c03, "ASUS UM3406HA", ALC294_FIXUP_ASUS_I2C_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1043, 0x1c23, "Asus X55U", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
+-	SND_PCI_QUIRK(0x1043, 0x1c33, "ASUS UX5304MA", ALC245_FIXUP_CS35L41_SPI_2),
++	SND_PCI_QUIRK(0x1043, 0x1c33, "ASUS UX5304MA", ALC294_FIXUP_ASUS_SPI_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1043, 0x1c43, "ASUS UX8406MA", ALC245_FIXUP_CS35L41_SPI_2),
+ 	SND_PCI_QUIRK(0x1043, 0x1c62, "ASUS GU603", ALC289_FIXUP_ASUS_GA401),
+ 	SND_PCI_QUIRK(0x1043, 0x1c63, "ASUS GU605M", ALC285_FIXUP_ASUS_GU605_SPI_SPEAKER2_TO_DAC1),
 
