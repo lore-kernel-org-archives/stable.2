@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286386;
-	b=3ralGfAJw4g+JcQbf+ZAqRwqcxCw0r29O5UN7EIwEzLagrH6epI1e2ZQoXBhaU+65VnW
-	 UmY0f8PBAFBzuiXbT919Jk4Zr+R08Iz6KFZzkTYA8vHLOZIy4b+SXlulAi7tRckTEJDTr
-	 6v21IWPRUoYiuGVRwyPsOukYj4EodHih9uuJRIukydxOAYfkbd5FMcWVFyKm/K0Y9m0RB
-	 x1u4hzTAhaoBNewWzNmJoLRTuPIwhzish/oWJNFYQLn/0otCnm31ejJ92tN1IELu0onUf
-	 LQRwzME5hmLYDPr0jvf0kGKeoYFjkP9UiW98knH9Ql/OwPfhuHvtfJQpkleNKGPdEog==
+	t=1796286387;
+	b=xoPRQ8SpbBmejlIHodCruSfl4pnaSAd624cGLA6UQ17XkDplIgLjIk7EPbsEk6dVFXzX
+	 nGi0BYvaJ9PnIHnuH1PYmuSQmxQtlyQ4X8UJ5DlLsEpbipH16zJZm1bPPdWB/OE+LFRoP
+	 TMvAGjBJQ9Xfl6H9yP7r3wE8CKMEx/Jcn3eYfogBXCmhiw/NFHGiYJ4JVilrgAnTVYmCY
+	 rnhN8LzmljU7aBD7/n1Lbu1soZiFrggWrMa1a46foRmITImbMAIZpEqodnrfTY5TqZ8pQ
+	 I7Kvb4UDQTXGnIWPVhMVG6+M1y0o5iRq2Kms9NOUKAa6r+yFBKDuENFVqBbtewid//g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286387;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=lvK1QIx3cd4HiGCClwKe4o/9Er/ZtVVaFNkXx8SAU5c=;
-	b=OVeSZFFYghDGSJb6/45XB/t9ZmgVm/rKZxdxBQCnqi6UUCsBs9QGSC9fRdwAQZKi+Xco
-	 19I04tB1Ibp1wXdJRejefhGBm9VO55TCC9wEA1lAetq0w5qOZK7vuyaGxlFSkGuDeSOQM
-	 7QbRBcBrO7CFMGscq5BU0+ScwTVnev+WJctwv7cX/0SSv31SGZKjEIWjyYR567fqKkb9l
-	 73s+Y3q0fvUdw3+Kbq7F14unp7XRV4XdrAjN+JOoRUFI/c+uUoKIjEOwdNiz4Q4xqvLkM
-	 +LFeE6owT6gSLk2PpGuEldeCEEVDHBvtkhVFCuDHwydziwPIt2+FrBQnIHGj+is6w8A==
+	bh=Uynm+798LFpp2CrX4SMpj8cudLKGZwF1UcT5ZKRCr68=;
+	b=WExiRAV6uBnKv1KArBktbHaadUARDg99O18p0PBHxoc/cEWsK8U8n6oSz/ePaTzdKUO5
+	 wcpAU0TgkY9sjZtdtQUpPhaYT8KeO4lZ115RPmM5meYdM7na2jmUOtWhrsiLTkDWyTY/0
+	 r9Br6ydJ9RzbFAKvN+prO6KpZ2AhXGA5ui++f0cNQ48Zy3DGw0zb8yYYVuon0KVf70107
+	 9U8GaJRvWL3WV2KRkL2HoTlVeLqefkiTTcNyDqPfZrDor15sVlDd+NKaPBr5NvK4+xdht
+	 0fHtRqU3rW/CoC7q4J/eFOA685WQVZAYvWWFX4ALjBnt4Bomsz/9nkAo1fLnlLN2bKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VwdHZ9wN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cy3pIo+8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FCCF606A69A;
-	Thu,  3 Dec 2026 08:26:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B668C606A6B5;
+	Thu,  3 Dec 2026 08:26:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VwdHZ9wN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 931971F0089C;
-	Thu,  3 Dec 2026 08:26:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cy3pIo+8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25CF51F00893;
+	Thu,  3 Dec 2026 08:26:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286385;
-	bh=lvK1QIx3cd4HiGCClwKe4o/9Er/ZtVVaFNkXx8SAU5c=;
+	s=k20260515; t=1796286387;
+	bh=Uynm+798LFpp2CrX4SMpj8cudLKGZwF1UcT5ZKRCr68=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VwdHZ9wNPWaYx+gVCfbZNHQs7NvavSJRVQ3E9nnQTphbKZ42N4wnf+Uu/tPTWJsS3
-	 82TX6q1jcoxYMVddI6JmsZrhSDLxX5cMqMeNHOmP79WIkpaZDiLsO661aG9utEdqTZ
-	 6ooaJYftmGk/lurlikG4lai+7Cj7AhnqmD0OCNmB77rNyOZl9l2/oejeDlVIM5p1oL
-	 f6qKipggWMuISEik/Uh3TdZd9H7NECUbf0q//QFStv43W1/OnFSdH2m4+lNPr0wVeD
-	 OAHw7IHGz19DbiyKRVTHmugp9TVBTP4wKGU2CbpE8JWSm/V8XcJxXveY9dX1E8kN6/
-	 N761LHwKutyTg==
+	b=Cy3pIo+8TjVHwfzeL8CdEoAaZzXwUT+C7kfuv/hw6amHYCfl0JXj8xqitZ6PtcdE3
+	 RLWPbunDM4szhfRWx3Abdj69fjwrrvDS1JUutdFgKEEuJRBX1YElVKEMWAYyLH1c6G
+	 mZQO1RRmnuPfelFQn9hxNFXVfqnp8SEhgcODWfVyxBeBRsDBkoKOSEWDy9V4cr8I0u
+	 /Ag5FAN+x+QmTEQc5qwneAXvXvREdkjRWi+QgSnTKM4Q2y4HtwHiPzajXjY65WL5x6
+	 0McVBx+br3fooYIg4h5k7LLHpue67xtL+TghLLwwsK45nKtJ7AY4QpnGvkf8DtFSXz
+	 LfkUpl+bkOadw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	Dmitry Baryshkov <lumag@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Khouloud Touil <ktouil@baylibre.com>,
+	Linus Walleij <linusw@kernel.org>,
 	Maxime Ripard <mripard@kernel.org>,
 	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 04/10] nvmem: core: Handle multi-byte bit offsets in nvmem_cell_prepare_write_buffer()
-Date: Thu,  3 Dec 2026 08:26:05 +0000
-Message-ID: <86a3f253a3abda0064b739d546a8a05285aafc3f.1796286324.git.lee@kernel.org>
+Subject: [PATCH 05/10] nvmem: core: Serialise writes when toggling the write-protect GPIO
+Date: Thu,  3 Dec 2026 08:26:06 +0000
+Message-ID: <e5b42495cbacbac740476fa383a26f80eee7bac5.1796286324.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796286324.git.lee@kernel.org>
 References: <cover.1796286324.git.lee@kernel.org>
@@ -66,108 +68,85 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nvmem_cell_prepare_write_buffer() assumes cell->bit_offset is less than
-BITS_PER_BYTE.  When cell->bit_offset is 8 or greater, shifting by
-bit_offset and passing negative shift counts to GENMASK() or right
-shifts triggers undefined behaviour, leaves leading bytes overwritten
-with zero, and places the payload at byte 0 instead of
-bit_offset / BITS_PER_BYTE.  In addition, the carry shift used
-BITS_PER_BYTE - 1 - bit_offset instead of BITS_PER_BYTE - bit_offset,
-and the trailing-byte pointer p was left at byte 0 when bit_offset was
-zero.
+nvmem_access_chunk() deasserts nvmem->wp_gpio, calls ops->reg_write(),
+and re-asserts nvmem->wp_gpio while callers hold only the shared SRCU
+read lock.  Concurrent writers can therefore overlap, allowing one
+writer to re-assert write protection while another writer is still
+executing ops->reg_write().
 
-Split cell->bit_offset into bytes_offset and bit_offset modulo
-BITS_PER_BYTE, reject bytes_offset >= cell->bytes, preserve existing
-leading bytes via an aligned read from cell->offset, bound the payload
-copy to cell->bytes - bytes_offset, fix the carry shift and trailing
-byte pointer, and mask the trailing byte before preserving its upper
-bits.
+Add a per-device wp_lock mutex to struct nvmem_device and hold it
+across the WP GPIO deassert, ops->reg_write(), and WP GPIO re-assert
+sequence whenever nvmem->wp_gpio is present.
 
-Fixes: 7a06ef751077 ("nvmem: core: fix bit offsets of more than one byte")
-Closes: https://sashiko.dev/#/bug/linux-aad5e2e4-4b14-43ee-83a5-ed1a2760358e
+Fixes: 2a127da461a9 ("nvmem: add support for the write-protect pin")
+Closes: https://sashiko.dev/#/bug/linux-d7d845df-786a-40cf-b43c-f4ce2e295c82
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
-Cc: Dmitry Baryshkov <lumag@kernel.org>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Khouloud Touil <ktouil@baylibre.com>
+Cc: Linus Walleij <linusw@kernel.org>
 Cc: Maxime Ripard <mripard@kernel.org>
 Cc: Srinivas Kandagatla <srini@kernel.org>
 
- drivers/nvmem/core.c | 35 ++++++++++++++++++++++++-----------
- 1 file changed, 24 insertions(+), 11 deletions(-)
+ drivers/nvmem/core.c      | 7 +++++++
+ drivers/nvmem/internals.h | 2 ++
+ 2 files changed, 9 insertions(+)
 
 diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index 83ed6d4e3c5f..e7c687cb6ce6 100644
+index e7c687cb6ce6..2ba1ab037907 100644
 --- a/drivers/nvmem/core.c
 +++ b/drivers/nvmem/core.c
-@@ -1765,33 +1765,46 @@ static void *nvmem_cell_prepare_write_buffer(struct nvmem_cell_entry *cell,
- 					     u8 *_buf, int len)
- {
- 	struct nvmem_device *nvmem = cell->nvmem;
--	int i, rc, nbits, bit_offset = cell->bit_offset;
--	u8 v, *p, *buf, *b, pbyte, pbits;
-+	int i, rc, nbits, bytes_offset, bit_offset;
-+	u8 v = 0, *p, *buf, *b, pbyte, pbits;
-+	size_t copy_len, lead_bytes;
+@@ -70,6 +70,11 @@ static int nvmem_access_chunk(struct nvmem_device *nvmem,
+ 	if (!ops->reg_write)
+ 		return -EOPNOTSUPP;
  
- 	nbits = cell->nbits;
-+	bytes_offset = cell->bit_offset / BITS_PER_BYTE;
-+	bit_offset = cell->bit_offset % BITS_PER_BYTE;
-+	if (bytes_offset >= cell->bytes)
-+		return ERR_PTR(-EINVAL);
++	if (!nvmem->wp_gpio)
++		return ops->reg_write(nvmem->priv, offset, val, bytes);
 +
- 	buf = kzalloc(cell->bytes, GFP_KERNEL);
- 	if (!buf)
- 		return ERR_PTR(-ENOMEM);
- 
--	memcpy(buf, _buf, len);
--	p = b = buf;
-+	lead_bytes = bytes_offset + (bit_offset ? 1 : 0);
-+	if (lead_bytes) {
-+		rc = nvmem_access_locked(nvmem, ops, cell->offset, buf,
-+					 lead_bytes, false);
-+		if (rc)
-+			goto err;
-+		v = buf[bytes_offset];
-+	}
++	guard(mutex)(&nvmem->wp_lock);
 +
-+	copy_len = min_t(size_t, len, cell->bytes - bytes_offset);
-+	memcpy(buf + bytes_offset, _buf, copy_len);
-+	b = buf + bytes_offset;
-+	p = buf + cell->bytes - 1;
- 
- 	if (bit_offset) {
- 		pbyte = *b;
- 		*b <<= bit_offset;
- 
- 		/* setup the first byte with lsb bits from nvmem */
--		rc = nvmem_access_locked(nvmem, ops, cell->offset, &v, 1, false);
--		if (rc)
--			goto err;
- 		*b++ |= GENMASK(bit_offset - 1, 0) & v;
- 
- 		/* setup rest of the byte if any */
--		for (i = 1; i < cell->bytes; i++) {
-+		for (i = bytes_offset + 1; i < cell->bytes; i++) {
- 			/* Get last byte bits and shift them towards lsb */
--			pbits = pbyte >> (BITS_PER_BYTE - 1 - bit_offset);
-+			pbits = pbyte >> (BITS_PER_BYTE - bit_offset);
- 			pbyte = *b;
--			p = b;
- 			*b <<= bit_offset;
- 			*b++ |= pbits;
- 		}
-@@ -1804,8 +1817,8 @@ static void *nvmem_cell_prepare_write_buffer(struct nvmem_cell_entry *cell,
- 					 &v, 1, false);
- 		if (rc)
- 			goto err;
-+		*p &= GENMASK(((nbits + bit_offset) % BITS_PER_BYTE) - 1, 0);
- 		*p |= GENMASK(7, (nbits + bit_offset) % BITS_PER_BYTE) & v;
--
+ 	ret = gpiod_set_value_cansleep(nvmem->wp_gpio, 0);
+ 	if (ret)
+ 		return ret;
+@@ -574,6 +579,7 @@ static void nvmem_release(struct device *dev)
+ 	nvmem_device_remove_all_cells(nvmem);
+ 	ida_free(&nvmem_ida, nvmem->id);
+ 	of_node_put(nvmem->dev.of_node);
++	mutex_destroy(&nvmem->wp_lock);
+ 	cleanup_srcu_struct(&nvmem->srcu);
+ 	kfree(nvmem);
+ }
+@@ -983,6 +989,7 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
+ 		return ERR_PTR(rval);
  	}
  
- 	return buf;
++	mutex_init(&nvmem->wp_lock);
+ 	rcu_assign_pointer(nvmem->ops, ops);
+ 
+ 	device_initialize(&nvmem->dev);
+diff --git a/drivers/nvmem/internals.h b/drivers/nvmem/internals.h
+index bc7a99f5aefb..3d59ac799170 100644
+--- a/drivers/nvmem/internals.h
++++ b/drivers/nvmem/internals.h
+@@ -4,6 +4,7 @@
+ #define _LINUX_NVMEM_INTERNALS_H
+ 
+ #include <linux/device.h>
++#include <linux/mutex.h>
+ #include <linux/nvmem-consumer.h>
+ #include <linux/nvmem-provider.h>
+ #include <linux/srcu.h>
+@@ -34,6 +35,7 @@ struct nvmem_device {
+ 	const struct nvmem_keepout *keepout;
+ 	unsigned int		nkeepout;
+ 	struct gpio_desc	*wp_gpio;
++	struct mutex		wp_lock;	/* serialises WP GPIO writes */
+ 	struct nvmem_layout	*layout;
+ 	struct nvmem_operations __rcu *ops;
+ 	void *priv;
 -- 
 2.56.1.911.g883d8bcb20-goog
 
