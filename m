@@ -1,90 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319211;
-	b=LEWY65eedlvKhdHx0KkgtQcz8/AQhMMldbn6DrGkgUCXwFATLIiLvKSKML85COC3gzMZ
-	 rOW71SS5ECdZPrURMCt7IBJ0ZgfoFvFmCOrk7W2ZrPdE80LFL3+HJwzp5nKGa+2hlMgwZ
-	 MASSCzJN4odLdHUvcMo5kOTnm3LpfZEpxuugYl57TbhlCc/09HIwM724W3smZZPnAU4Hd
-	 yjOZy3VmoYwbwsQkZm8D9bjLP3LWvcRdlmrSaf8eG4fJX7h/xHTaxtlQPbIfvuKOetIqo
-	 RBNCF1xQxBlA+i11eIJYZsrn1RlZcuXGPwkYD6ijirwm0PFEatEIKbv5NB4V1ukR7Wg==
+	t=1796319223;
+	b=U8xDY9MahqzUIKPI0jTDlnsAvYXTteHF7FgShjI9946h0OAvvb1mmIIiO2U8upkTRq7x
+	 Hf7zJQ0yl+jaGaCw8dXN67ph2j8JK5fe8HfhBU2PhvuZmVwTROkIIEPRPOoNA9AUTQfKr
+	 bdYuOeWf8482LQyT3jr+5i8/pA5pDFmC6mNejZeGatC9sW2U7U6mFbq2Nt4vnmivkccW+
+	 xssRV2umPaSAcMbUhFM5DzAP/vBrY7rQzuKvW7x6OUPX5OyZKGX3DqjYUJc+VtceRRNPa
+	 iLup2LO1dWVb54trXxW/LhYeXk9CqujonaW8j0vrU5z1X4td2/Q/zqg+SGZzh99gUHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319223;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=e10Z48WF9KtvvbzwEP/96ZpzF1ZC1E7izlS/X2LPvKI=;
-	b=0MVfNik/gHRaVm/7NQCreKu03oyvWugQLTTYv7NcfVAgPUzhlWxr4sVRKavXwkucwy+s
-	 5Y07Yq9pHMz1uyhcHThXuv2/1BW+DPo4cw/dBlhrXoLKcGK9s0h4d1xQkiZeT6xWhcnsG
-	 KrHridvx9hAkDed7ll0gPX3ZNgqrFOY66fiZ37ZeGXoZCXU8iXH64fn2l/WcqsKlUWzue
-	 xCTpRu/Sx2DJheHyw9e+5zdeeFp3nRnaz2ULKhf6coF+GQLjUBuiIS3EIQ6KtOcReZT2R
-	 4XYySpHSkwg7zhB5yjRnaOWnrIvxw51bUOAD5ZJ/x5V82/IS23t0TI7RfsdLsu865iA==
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:X-Mailer;
+	bh=id3qJNYUuQngjkT20A0KEvPO76xJ1Lk1AUpUICvIABw=;
+	b=NJBQECB7L3a7iy6lNGqamUub3Vya8TpPLFEgwHZKXFpq7qcR0ftC60DfANhcve/wan3Z
+	 oU7O2lZaM1BSwtncOqLe1fxRGjRoW47Ef8YmRRoMN5e8pptUDKbCGXRqpFbCRlGvf3urP
+	 iY3B7R9CTvNohGCgseJjAPyWLi1f2GBrd8n7hwnRUvgMdoJ6ko5o3SQZiOXTFl9TMP2LJ
+	 56n0+OoALFfBDV9gs2sy7ghV/rOzCHVHuMbedM6VlTnNlV2nyb8bfVSAKel+rvQWhg0Iw
+	 VE9sY9zOtvU/lULPP5IJjVkA5jtv3Cs/7a3ivLpv24teXaakJ9xvV7cM/mIMDa+cR1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qLG137DS;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="L/X5o8Hl";
+	arc=none smtp.remote-ip=74.125.227.131
+Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 561FE606A33A
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 17:33:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 561FE606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45256606A69B
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 17:33:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45256606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qLG137DS
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso159995e9.0
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 09:33:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L/X5o8Hl
+Received: by mail-pj2-f3.google.com with SMTP id d9443c01a7336-2f0f18feff0so471905ad.1
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 09:33:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796319209; x=1796924009; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e10Z48WF9KtvvbzwEP/96ZpzF1ZC1E7izlS/X2LPvKI=;
-        b=qLG137DSfTq0JCqQpHyryb5zqpthYHyWPrsEFUYf5mCC2FZer5IJ7dc1l0Rw15LzaL
-         vR8VRwVWNxipPrzHMFqwrsCubM8C5S7sYXXf2KY0I4RvZkFkTsJc4gJSbCsY7D+kqLzU
-         WnKp1sxYw/iyPu+g+WKCAswP0a1w5wlRYX0j7x02UgCXk/QkwuUfnYpZnF4T6yniDdQC
-         2Ff0Ct1VnyhXFX4Ozf9mVM9IvPx/uGdvMV3QDv3SIFwwlgBqBO7srACTNfxLq60sJyUQ
-         HY/7vZfn6qbFBAFJ8Cra6tZBGtEMzX+Y1ZVvF0Of/vn4KksBxQ9oDPR9xq1ByM6sVivU
-         bshg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796319209; x=1796924009;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796319223; x=1796924023; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=e10Z48WF9KtvvbzwEP/96ZpzF1ZC1E7izlS/X2LPvKI=;
-        b=A47wv2N2s3y15+c6dyyWCOvaRguDGKxc5yTP4VkDWDtPnvNlICEQ5heqQAvTUxhMj/
-         lforxVdg57C9hzcGx/tdPd6YPujaDiJMrPMXnL0smfwfoDJvUDtZtUj8klLzncrRivYn
-         h7TAWOH5hRrHdrDb2sshBLfI9HaUQr9VhYoSMAeznjRLZQvRpTOWFTlYY2VrevSDvdmd
-         ce6d3hqpom7bdV/TPwAYsAt2fQo1KmdHF4e/QWmHpGvZkc2fi7jPU3P31Ni0vRLfyjbI
-         SDLRYWNSxX+P9GVZolmUEzSF4Ll2EjDA8TpOBOtiqfqQcqTcDKKcO8xLmkXwbwNlm7LH
-         7IhA==
-X-Forwarded-Encrypted: i=1; AL+hErFjFSFPCtEUzFkK28HRqamdDq+eIWPIZqtTpZiQkbypJHFBf2pyKG11yHiDihLo7bahQpcSBek=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8+q3cYUK+hdyGBJMYUJ22D08KXrmi8BGG9cy1SaCq9Po3eVO9J
-	5/OEYvnf9zB/aD5RlBF0uhik3gSa79ovHBTcZqqqPfQCR8eVxUR1HuOA
-X-Gm-Gg: AZFdTZeO19EUPFvb6dCwSj+ZK5Ug0av/ptQLSJT8MQJE25WwTsblZM1/U2/JP1ocBqy
-	EzelcugT0mAyZKT4gfPLnVHFJaV1DIjEmPITR4UEN4MPE1MiHxC9yDv2nlgr7k/xK1b7CQjidBW
-	LfLugqPLLrmR1sRLVRPi5EoEk70xg2RDFS7MJEXc7NPSweon2ZnntqL0fOQdmftHaBjlrwSYiXq
-	/HFXZL7wlR75wu4vM5wZEoOVE8aV8b499i68MzgN2rbD+PRJS+Ff2nz7OrEStTwRVpSUF/EsCR7
-	gUXxJnYC2NOz6sRckNjQS4UcHMBFzHmorM7LB97GwT1662XtWeCcGt+xeOfm/Y+lR1xNYB5aEn9
-	qMyfSv4owHVGQTMCN5MTZ9XV8D0KQE7qgMxnERZ/yL6UiTKsm4wm8Mu4irGyEHDuxTG0KlJEgsw
-	CFct6RDHCzRnfl12P9Zrt/e8YdkAu6wG7ih8JILl2FggyyEbJf83BfaMUbwFQIUD35Ri6ynNL9c
-	1UaA5dmsJn9JrYq0B4hnUwY1urDPaQYblDCUmgvWLWB9WEbjZsl9vmr1zu1ZXdUsg4wNCuwVTTQ
-	qDp/BD7uMkptYdVzbnzBLwCFeADOuYHGcoafLr1CNeEbDEyJmutarqS9ybpgyZzsdDLyMOJWLg=
-	=
-X-Received: by 2002:a05:600c:3b91:b0:4bb:7e4e:de53 with SMTP id 5b1f17b1804b1-4bb8881059bmr1041516295e9.12.1796319208829;
-        Thu, 03 Dec 2026 09:33:28 -0800 (PST)
-Received: from [192.168.100.235] ([154.182.95.194])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0066657sm74447655e9.11.2026.12.03.09.33.26
+        bh=id3qJNYUuQngjkT20A0KEvPO76xJ1Lk1AUpUICvIABw=;
+        b=L/X5o8HlKxaSkYAlVNdHNEn81tggMozvtJpmkp2ekDLOoTkk42Z2rzBnJ1Ns1VCoiF
+         igBFPgCRoJFbq3cZnAyz5hLcEGtS/SFQsw7oV0zp5kwsbtzCV+jOAt27EXlaOazEbO2Y
+         RxdFgl98SNo51DKjKRWrrNY5Uj3cFk/MLmd3LwJO5mah3uVQ1vbR2EO2lhCtChkvbf5y
+         Yv8pk3p4O/upwaIvL3tmBU2QwF0Tm7W8nMLktNEMHMPI/Gn3XX92pjfDzJB8LyB7ACm4
+         ClcevuwLfSXG4Xns5RfXExaztj4DDajHSfewt8Q/U26fTFzepSZebMxhNRp0QnlsD/j9
+         HAtQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796319223; x=1796924023;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=id3qJNYUuQngjkT20A0KEvPO76xJ1Lk1AUpUICvIABw=;
+        b=eGwP+O4Jv4iYTH4l6L4BLshrU5LSwSxW07VjNMGG43/st/3LMNa+Ca12sSs+8pLEdR
+         TW8KVDWXx5EPFyd3AYaFWyze9iRY2xwptCoouSkmWpuErv9D3kiHkAtOCxgU2yQOgI2d
+         jZtvVRj01iIH/IsjWMas2PfUqC/BohcPxyxkDLHieXZkZ6PsLKyAlVlCEgVBfx0hG+lD
+         kxDRaQB4NflMP4hpyyz/ayvggHiHENlumTNVpzATr9RET//JElW7WZ63h5C4gC3pzD2k
+         0JbnWyQOwWgvFNPYHgUAb5zNgG/ZTjYzYYhm0dRt+R7GpvrUC+IlwsN/YsbLws7QSeEb
+         MKCw==
+X-Forwarded-Encrypted: i=1; AL+hErH/LPgO8Tdf34gKSkZJjFRkYERLdvOH4XYAy8n1El3pUN5TVLnHzWCJ09ACUWvriEZ/cTk1CAs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/spGF3sNtdDa97+wY5bMqxbOGwtb3K6peZ9sjpxOLo7PcAQkup
+	gxT4IcXwBUkjZJ2oOYePagnVRuwiO4In1jo3zBEPs1NWFs6NgrXJR2s2
+X-Gm-Gg: AZFdTZd0MZKsvlQisolb3fGwegQBVeO+VoLeveTAfgrYLVhk6K2TqpUAbf7wlqI+l3x
+	/NHplhq4X2BgMX0IUZPeIFQ+FaL1WetN5c5TNQ6U/Q304D6sr3GPt6pIKCrlOvLRA1HpUZ1wvKB
+	3r2ycOjSCLq92mpeq+cF8cwu6IAJati5Nwp37gAuauQUHGHIs4jxjFZnfPAQeFQ8+Ht3XNZ+dSD
+	9YH9yIB8kIRb6THxseJYIRWc7088pnrSWkVjPHPlUfYELAB8SUtSqFwJTSDiNWSQ2VWGeMmSpHM
+	GwJsNiNSOfNcbkLqKRuiJfcraiY3gsDEFOzHfwWdL00K93nxtw8EQC/11yic5QSNp861v4M0wFI
+	8SYfV6DplfBgaIeFd62FU8VbM//Ja+4iQFLOMJVQdbX3whrvcJsIb8u00CDWhSj504odLVyqdmC
+	gt1QwE0ag/LHsem8X2qJEMN7nhq70/6Fc5jBDQIpC027safE9ol7mGYstnc0Bbxh6TjJX25KvIT
+	xZcwRY274i8Ssf2qF0/SxyOwD7j5PhNREQOkVPew7NAqBIzIrmh2J6fJ1103W3lLHvbf3MKNIYP
+	HAHCBq5NFkGA0b2xtDbH9g==
+X-Received: by 2002:a17:902:e811:b0:2ed:3f47:96a3 with SMTP id d9443c01a7336-2f03f169628mr469165345ad.42.1796319222441;
+        Thu, 03 Dec 2026 09:33:42 -0800 (PST)
+Received: from hhost ([2409:8a55:3161:29f0:7f14:2cb3:33a0:f9a3])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f13aa98101sm88708305ad.28.2026.12.03.09.33.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:33:28 -0800 (PST)
-From: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
-Date: Thu, 03 Dec 2026 19:30:05 +0200
-Subject: [PATCH v6 1/8] iio: adc: at91_adc: skip unpopulated triggers on
- teardown
+        Thu, 03 Dec 2026 09:33:41 -0800 (PST)
+Date: Fri, 4 Dec 2026 01:33:04 +0800
+From: Xingyuan Mo <hdthky0@gmail.com>
+To: Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>
+Cc: "open list:EXT4 FILE SYSTEM" <linux-ext4@vger.kernel.org>,
+	Xingyuan Mo <hdthky0@gmail.com>, stable@vger.kernel.org
+Subject: [PATCH] ext4: do not toggle DQUOT_NOLIST_DIRTY with quotas already
+ loaded
+Message-ID: <20261203173240.2282734-1-hdthky0@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,82 +100,187 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-at91-adc-v6-v6-1-bfa754299f54@gmail.com>
-References: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
-In-Reply-To: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Maxime Ripard <mripard@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- u.kleine-koenig@baylibre.com
-Cc: linux-iio@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, 
- Abdelnasser Hussein <abdelnasserhussein11@gmail.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796319202; l=1574;
- i=abdelnasserhussein11@gmail.com; s=20261130; h=from:subject:message-id;
- bh=BS0VtuiFpj1Uwdgp+X3wlICtTcH2yRDZh9XZislx2/w=;
- b=bfnvOOlfluHW7A05d0sU1MKI+oMaa7K/2LxTaaSCyEcTo3U0a7hr3pqOA985lWzytfAMt/rEM
- QOosYT9mSZcAuFF+qgL236++2trk4LphzJYhW/BoHCHyGXTP5BSiAR7
-X-Developer-Key: i=abdelnasserhussein11@gmail.com; a=ed25519;
- pk=Dmo6Edgd8J/+KWpQVKEL2K7SRVNAVmPL14Bhmt3tWrY=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Mailer: git-send-email 2.43.0
 
-at91_adc_trigger_init() and at91_adc_trigger_remove() iterate over all
-st->trig entries.  External trigger slots remain NULL when
-"atmel,adc-use-external-triggers" is absent, so skip them in both
-teardown loops.
+ext4_quota_on() sets or clears the per-superblock DQUOT_NOLIST_DIRTY
+flag from s_qf_names[type] before dquot_quota_on() runs, so a Q_QUOTAON
+that fails afterwards (-EACCES for a directory, -EBUSY for a type that
+is already loaded) still flips the flag. With usrjquota= mounted and
+user quota active, root can therefore toggle the flag at will by
+alternating Q_QUOTAON(USRQUOTA) and Q_QUOTAON(GRPQUOTA).
 
-Keep this as a minimal stable-backportable fix; the devm conversion later
-in the series removes this teardown code.
+The quota core reads that flag without any locking in
+dquot_mark_dquot_dirty() and clear_dquot_dirty(). If the flag changes
+between a dquot's mark and its clear, which are separated by the
+sleeping ext4_journal_start() in ext4_write_dquot(), the clear takes
+the bit-only path and leaves the dquot linked on dqi_dirty_list with
+DQ_MOD_B clear. dquot_writeback_dquots() then spins forever on it, and
+once the dquot drops to refcount 0 and is moved to free_dquots,
+dqcache_shrink_scan() frees it while it is still linked. The next
+list_add() of any other dquot then reads and writes the freed object.
 
-Fixes: 0e589d5fb317 ("ARM: AT91: IIO: Add AT91 ADC driver.")
+Decide the flag only while no quota is loaded on the superblock, the
+one situation in which no dquot can be dirty or on the list.
+
+KASAN report:
+
+BUG: KASAN: slab-use-after-free in __list_add_valid_or_report+0x2f/0x110
+Read of size 8 at addr ffff88801c1dfdf8 by task poc-q1/343
+
+CPU: 0 UID: 0 PID: 343 Comm: poc-q1 Tainted: G W
+7.4.0-rc4-00571-g9437ee8b6cf6 #1 PREEMPT(lazy)
+Tainted: [W]=WARN
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS
+1.13.0-1ubuntu1.1 04/01/2014
+Call Trace:
+<TASK>
+dump_stack_lvl+0x74/0xb0
+print_report+0xce/0x5f0
+? __list_add_valid_or_report+0x2f/0x110
+? kasan_complete_mode_report_info+0x80/0x200
+? __list_add_valid_or_report+0x2f/0x110
+kasan_report+0xd6/0x110
+? __list_add_valid_or_report+0x2f/0x110
+__asan_load8+0x82/0xb0
+__list_add_valid_or_report+0x2f/0x110
+dquot_mark_dquot_dirty+0x15d/0x1a0
+ext4_mark_dquot_dirty+0x77/0xc0
+dquot_set_dqblk+0x306/0x830
+quota_setquota+0x305/0x390
+? __pfx_quota_setquota+0x10/0x10
+? avc_has_perm_noaudit+0xda/0x290
+? __pfx_avc_has_perm+0x10/0x10
+? selinux_quotactl+0xcf/0x190
+do_quotactl+0x750/0xb60
+? __pfx_do_quotactl+0x10/0x10
+? __kasan_slab_free+0x6d/0x80
+? kmem_cache_free+0x22a/0x530
+? putname+0x5b/0x90
+? putname+0x5b/0x90
+? quotactl_block+0x361/0x3f0
+? __pfx_quotactl_block+0x10/0x10
+? mntput_no_expire+0x92/0x130
+__x64_sys_quotactl+0x113/0x280
+? __pfx___x64_sys_quotactl+0x10/0x10
+? __pfx_fput_close_sync+0x10/0x10
+? do_raw_spin_unlock+0x9f/0x100
+? rcu_is_watching+0x25/0x60
+x64_sys_call+0x183a/0x21d0
+do_syscall_64+0x11a/0x620
+entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f1c6a63809a
+Code: 73 01 c3 48 8b 0d 66 8d 0c 00 f7 d8 64 89 01 48 83 c8 ff c3 66 2e 0f
+1f 84 00 00 00 00 00 66 90 49 89 ca b8 b3 00 00 00 0f 05 <48> 3d 01 f0 ff
+ff 73 01 c3 48 8b 0d 36 8d 0c 00 f7 d8 64 89 01 48
+RSP: 002b:00007ffeff832798 EFLAGS: 00000206 ORIG_RAX: 00000000000000b3
+RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 00007f1c6a63809a
+RDX: 0000000000001388 RSI: 00007ffeff833ebe RDI: 0000000080000800
+RBP: 00007ffeff8328c0 R08: 0000000000000007 R09: 00005583316653d0
+R10: 00007ffeff8327c0 R11: 0000000000000206 R12: 0000000000000001
+R13: 0000000000001388 R14: 0000000000000004 R15: 00007f1c6a52b6c0
+</TASK>
+
+Allocated by task 348:
+kasan_save_stack+0x2c/0x60
+kasan_save_track+0x18/0x50
+kasan_save_alloc_info+0x3a/0x50
+__kasan_slab_alloc+0x62/0x80
+kmem_cache_alloc_noprof+0x1ed/0x5d0
+dquot_alloc+0x1e/0x30
+dqget+0x3db/0x6e0
+__dquot_initialize+0x24c/0x6d0
+dquot_initialize+0x17/0x20
+__ext4_new_inode+0x41d/0x28c0
+ext4_create+0x1f5/0x300
+lookup_open+0x708/0xba0
+path_openat+0x698/0xfb0
+do_file_open+0x188/0x2c0
+do_sys_openat2+0x110/0x170
+__x64_sys_openat+0xea/0x170
+x64_sys_call+0x1eac/0x21d0
+do_syscall_64+0x11a/0x620
+entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Freed by task 343:
+kasan_save_stack+0x2c/0x60
+kasan_save_track+0x18/0x50
+kasan_save_free_info+0x3e/0x60
+__kasan_slab_free+0x5c/0x80
+kmem_cache_free+0x22a/0x530
+dquot_destroy+0x1c/0x30
+dqcache_shrink_scan+0x17a/0x320
+shrink_slab+0x3fc/0xa70
+drop_slab+0x91/0x130
+drop_caches_sysctl_handler+0x8a/0xf0
+proc_sys_call_handler+0x27e/0x390
+proc_sys_write+0x17/0x20
+vfs_write+0x609/0x7f0
+ksys_write+0xd9/0x180
+__x64_sys_write+0x47/0x60
+x64_sys_call+0x16f5/0x21d0
+do_syscall_64+0x11a/0x620
+entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+The buggy address belongs to the object at ffff88801c1dfdc0
+which belongs to the cache dquot of size 376
+The buggy address is located 56 bytes inside of
+freed 376-byte region [ffff88801c1dfdc0, ffff88801c1dff38)
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x1c1de
+head: order:1 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+flags: 0x100000000000040(head|node=0|zone=1)
+page_type: f5(slab)
+raw: 0100000000000040 ffff888007f188c0 dead000000000122 0000000000000000
+raw: 0000000000000000 0000000000120012 00000000f5000000 0000000000000000
+head: 0100000000000040 ffff888007f188c0 dead000000000122 0000000000000000
+head: 0000000000000000 0000000000120012 00000000f5000000 0000000000000000
+head: 0100000000000001 ffffffffffffff81 00000000ffffffff 00000000ffffffff
+head: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000000
+page dumped because: kasan: bad access detected
+
+Memory state around the buggy address:
+ffff88801c1dfc80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ffff88801c1dfd00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc
+>ffff88801c1dfd80: fc fc fc fc fc fc fc fc fa fb fb fb fb fb fb fb
+^
+ffff88801c1dfe00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ffff88801c1dfe80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+==================================================================
+
+Fixes: 91389240a252 ("ext4: Disable dirty list tracking of dquots when journalling quotas")
 Cc: stable@vger.kernel.org
-Signed-off-by: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
+Signed-off-by: Xingyuan Mo <hdthky0@gmail.com>
 ---
- drivers/iio/adc/at91_adc.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ fs/ext4/super.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/iio/adc/at91_adc.c b/drivers/iio/adc/at91_adc.c
-index 0ac74ad92fca..a4b1d08e8081 100644
---- a/drivers/iio/adc/at91_adc.c
-+++ b/drivers/iio/adc/at91_adc.c
-@@ -660,6 +660,13 @@ static int at91_adc_trigger_init(struct iio_dev *idev)
- 
- error_trigger:
- 	for (i--; i >= 0; i--) {
-+		/*
-+		 * iio_trigger_unregister() is intentionally not NULL-aware so
-+		 * unregistering an unallocated trigger fails loudly.
-+		 */
-+		if (!st->trig[i])
-+			continue;
-+
- 		iio_trigger_unregister(st->trig[i]);
- 		iio_trigger_free(st->trig[i]);
+diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+index 880f664d6c04b..22438d9f2bb3b 100644
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -7292,13 +7292,12 @@ static int ext4_quota_on(struct super_block *sb, int type, int format_id,
+ 			ext4_msg(sb, KERN_WARNING,
+ 				"Quota file not on filesystem root. "
+ 				"Journaled quota will not work");
+-		sb_dqopt(sb)->flags |= DQUOT_NOLIST_DIRTY;
+-	} else {
+-		/*
+-		 * Clear the flag just in case mount options changed since
+-		 * last time.
+-		 */
+-		sb_dqopt(sb)->flags &= ~DQUOT_NOLIST_DIRTY;
++	}
++	if (!sb_any_quota_loaded(sb)) {
++		if (EXT4_SB(sb)->s_qf_names[type])
++			sb_dqopt(sb)->flags |= DQUOT_NOLIST_DIRTY;
++		else
++			sb_dqopt(sb)->flags &= ~DQUOT_NOLIST_DIRTY;
  	}
-@@ -673,6 +680,13 @@ static void at91_adc_trigger_remove(struct iio_dev *idev)
- 	int i;
  
- 	for (i = 0; i < st->caps->trigger_number; i++) {
-+		/*
-+		 * iio_trigger_unregister() is intentionally not NULL-aware so
-+		 * unregistering an unallocated trigger fails loudly.
-+		 */
-+		if (!st->trig[i])
-+			continue;
-+
- 		iio_trigger_unregister(st->trig[i]);
- 		iio_trigger_free(st->trig[i]);
- 	}
-
+ 	lockdep_set_quota_inode(path->dentry->d_inode, I_DATA_SEM_QUOTA);
 -- 
-2.56.0
+2.43.0
 
