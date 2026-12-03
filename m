@@ -1,60 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796331453;
-	b=1FThNC58XM22ci1wl/bCuOzAsDw4zIquONaAb+8VewICcsf0ghyHeiuzUdu9WzyPNyxd
-	 zfMId9Bt/xhWcEkuZKndY4sYmFeh7u0yGaZvdaPIh5SyRRvRkuu1Z7/LplbKKXUKl8tN4
-	 5MUnbK1YB5H8tiIAThTjZcGVe3CHy8AQtTA5boBha7oO827f1qc5oAF+Fp5cu17qBmSr5
-	 Dzq1obwygZM5qHSToseFDWy5sEgw/rTih6xTFWGrZblpbYdsfBLTl5FacVZ4oIdM0T2GD
-	 PINRYwi/CCj1B6K34qDx/TrWC6PSbtaCGbbU6AoWnDu/KMVMWl20PSzIDJu5sTabHfg==
+	t=1796331696;
+	b=i2lmx/gtXTUrsyYxjjprNbDMShRZtjeQpliuiWcX3paQR/q7uTDftX3uqNpAbhEqPI/o
+	 q8Tl2OHJfK63aNmJ/hn3RbqTOgv2FMisRa05vlpzchGLrd48ICIICN2Mtg3E8a9MEJf15
+	 H8Z3rca7tKO+vs+ekMoEhQ3WAkTgyXrkk5rg+fPuuLHqLQkZQfUN7ndAVMrJ7SkML8+to
+	 rTF4jlOFdgh5PyZPvc2zgrrlItOxVcL3rN+bBnFbMKGz9s4n7dACK3OPkyaj1SNQ0OZ60
+	 bp+CBc6v869F7F0ttssoxzaDAm6tG+7T8PZEilYLSuUUtxl2dT77ugEGP4C8WKbxisQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796331453;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=eff4CSf69jBS/7rfc9btHmCvDkxa9EVjrrC4stqwLC0=;
-	b=jw1v3U6RWa/TwJN4qgZ6gGkzwtc5uYPRWU9bFGisPP0hQyzEldJyOmSBhG44JqN9l+Ia
-	 RHEgdWIYodoUAXlpHjPc4prFz4QqXgdiePmJXtO1FmaYoK4y3eTC8Nc0dxhtv+aTGOY9y
-	 oxnTTE5r8c5Zt6yD9pok9EddqPYRqmZsDeijPYrlqJc8M56Xk/kxb+TrjWtHcmHQU4W+M
-	 e+3+pQ86X+fNF498EvwF8Otcn5jZwd/Q0W76IBtJfQ5j7eHAQtDgHIe8BiD2qloCQArgk
-	 GNqJRqjfC+4npBxlTpO52m+uPgfTKUU4l3xYWPBUsU/IDXDDyOVhBz/GV226VGja9cQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331696;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=T9P1ckWKSGS3m0MdBT3pbCq5fNrmoiHKQPzVEN5Q464=;
+	b=nLGqddi538dgvcETAbITIf1B7nq9WIQPOPTACjnIGU28iXuVXO64h+ynAADBGSGMTDIl
+	 GBMUawDQEp96hlKMx1goCU5h9afu1nL++wFX9kPCdg5G1hLtbUg/9q3LydzbbQtYglZ48
+	 70XHgWSesG3SidoWe1BHO/1bmCyWnTtgmViDpVbtj6zubmvKmCDKVickNL8cJ/ZkeVR76
+	 LowDee10W5D/EaEp3yXu1O6Ju2rBk0f/9M9cIdTG5OXKjFLx0RM58TzuFhg3A0K9IsU3/
+	 6QQZUdYWSY7r2St2wm4lw6pnDxUCT67TEDmZTX3IlF4MxNq+ETDB1q3csF3mztPMXGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIzD20yg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=B2H9i2Ju;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A67606A33C;
-	Thu,  3 Dec 2026 20:57:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C124606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 21:01:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C124606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIzD20yg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E16A1F000C2;
-	Thu,  3 Dec 2026 20:57:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796331452;
-	bh=eff4CSf69jBS/7rfc9btHmCvDkxa9EVjrrC4stqwLC0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DIzD20ygfDMQLS+qLL5YIwl4zGXmEroBEkES1EsplBMHwhFQz/fsBrqxcD8p5Jozh
-	 xFsMFJ0cVZSJxBbFMsUBz9zs3eChiLKChUWfeaeo300hE9JNYqw2ep7bIOYue3EG6R
-	 JAJKSdILpo65aXqw7/BTnkSQPeQqyJj/JXXpQ3vxqOZXW9eZxbqDq+UY7yxVbbXxfP
-	 tuNA9FoqSInR8T8CzXRfgRH//McqB8NnWYGwqkLU8b8DI7Zg7MbbGUAMx6LerDGciP
-	 pwoPbMqtieQAS61t5tkt+ZUCBMQIUqpMqHCLTVZNscn2JAVlg5Av7Ng5cABd5OWfb3
-	 2tVC7OaoDKpcw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	William Breathitt Gray <wbg@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Breathitt Gray <vilhelm.gray@gmail.com>,
-	Michael Walle <michael@walle.cc>,
-	linux-gpio@vger.kernel.org
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=B2H9i2Ju
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796331696;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=T9P1ckWKSGS3m0MdBT3pbCq5fNrmoiHKQPzVEN5Q464=;
+	b=B2H9i2Juo2F6mLfUoYTUOQ2DTgrjrLLcCyeC94Ai/e0EHcC3o+Y2x61n9OnQjwzBiXOY30
+	vr92iqsLqAp1aOkrpuTvCRqV1tY7owdqNg7rCmm3oMfCwWBkbHmlDsC0JHPVJheN11DfQX
+	mGF+un5IPOxRtEofiCVoIOOhpD5Xetk=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-395-68YGOMeTNR-YoAj8rJHnxQ-1; Thu,
+ 3 Dec 2026 21:01:31 +0000
+X-MC-Unique: 68YGOMeTNR-YoAj8rJHnxQ-1
+X-Mimecast-MFC-AGG-ID: 68YGOMeTNR-YoAj8rJHnxQ_1796331690
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id BF08C18A5D94;
+	Thu,  3 Dec 2026 21:01:29 +0000 (UTC)
+Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 6CA7E18088A5;
+	Thu,  3 Dec 2026 21:01:28 +0000 (UTC)
+From: Bruno Meneguele <bmeneg@redhat.com>
+To: linux-crypto@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
+	herbert@gondor.apana.org.au,
+	davem@davemloft.net,
+	ebiggers@google.com,
+	Bruno Meneguele <bmeneg@redhat.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 10/10] gpio: pcie-idio-24: Fix COS_ENABLE_RISING bit definition
-Date: Thu,  3 Dec 2026 20:55:08 +0000
-Message-ID: <20261203205606.3905705-11-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-In-Reply-To: <20261203205606.3905705-1-lee@kernel.org>
-References: <20261203205606.3905705-1-lee@kernel.org>
+Subject: [PATCH] crypto: cmac,xcbc,ccm - accept CRYPTO_ALG_REQ_VIRT in template type check
+Date: Thu,  3 Dec 2026 18:01:19 -0300
+Message-ID: <20261203210119.42352-1-bmeneg@redhat.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,36 +79,82 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-IDIO_24_COS_ENABLE uses bits 0 through 3 for rising-edge IRQ enable
-and bits 4 through 7 for falling-edge IRQ enable.  COS_ENABLE_RISING
-was mistakenly defined as BIT(1) instead of BIT(0), shifting rising
-masks onto bits 1 through 4 and colliding with bank 0's falling-edge
-enable bit.
+Since commit 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API"),
+crypto_ahash_init_tfm() allocates a fallback for every async driver by setting
+CRYPTO_ALG_REQ_VIRT flag in both type and mask.
 
-Define COS_ENABLE_RISING as BIT(0).
+However, the cmac, xcbc and cbcmac templates validate the request with:
 
-Fixes: 1a200a396617 ("gpio: pcie-idio-24: Migrate to the regmap API")
-Closes: https://sashiko.dev/#/bug/linux-edc9fc3f-4844-4c16-94ba-28edaaa120c9
+  crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask)
+
+which compares the whole flag word, including the previously set
+CRYPTO_ALG_REQ_VIRT flag, which is now missing during comparison, causing it to
+return -EINVAL.
+
+The error propagates to crypto_ahash_init_tfm(), even before a driver's own init
+runs, causing the driver to fail on its self-test.  For instance, on NVIDIA
+Tegra:
+
+  alg: hash: failed to allocate transform for tegra-se-cmac: -22
+  alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=-22)
+
+With this commit these templates pass CRYPTO_ALG_TYPE_SHASH|CRYPTO_ALG_REQ_VIRT
+instead, so requests that need REQ_VIRT set are accepted, and requests that need
+it clear, are still rejected.
+
+Fixes: 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
 ---
- drivers/gpio/gpio-pcie-idio-24.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ crypto/ccm.c  | 3 ++-
+ crypto/cmac.c | 3 ++-
+ crypto/xcbc.c | 3 ++-
+ 3 files changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpio/gpio-pcie-idio-24.c b/drivers/gpio/gpio-pcie-idio-24.c
-index 55a7f7653982..c9cc0b243fe7 100644
---- a/drivers/gpio/gpio-pcie-idio-24.c
-+++ b/drivers/gpio/gpio-pcie-idio-24.c
-@@ -71,7 +71,7 @@
+diff --git a/crypto/ccm.c b/crypto/ccm.c
+index 916441e4f2b8..250af56cfe1f 100644
+--- a/crypto/ccm.c
++++ b/crypto/ccm.c
+@@ -852,7 +852,8 @@ static int cbcmac_create(struct crypto_template *tmpl, struct rtattr **tb)
+ 	u32 mask;
+ 	int err;
  
- #define CONTROL_REG_OUT_MODE BIT(1)
+-	err = crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask);
++	err = crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH |
++				     CRYPTO_ALG_REQ_VIRT, &mask);
+ 	if (err)
+ 		return err;
  
--#define COS_ENABLE_RISING BIT(1)
-+#define COS_ENABLE_RISING BIT(0)
- #define COS_ENABLE_FALLING BIT(4)
- #define COS_ENABLE_BOTH (COS_ENABLE_RISING | COS_ENABLE_FALLING)
+diff --git a/crypto/cmac.c b/crypto/cmac.c
+index 83e58937f013..74786612a6f1 100644
+--- a/crypto/cmac.c
++++ b/crypto/cmac.c
+@@ -165,7 +165,8 @@ static int cmac_create(struct crypto_template *tmpl, struct rtattr **tb)
+ 	u32 mask;
+ 	int err;
+ 
+-	err = crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask);
++	err = crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH |
++				     CRYPTO_ALG_REQ_VIRT, &mask);
+ 	if (err)
+ 		return err;
+ 
+diff --git a/crypto/xcbc.c b/crypto/xcbc.c
+index 6c5f6766fdd6..50f14bd7d88d 100644
+--- a/crypto/xcbc.c
++++ b/crypto/xcbc.c
+@@ -132,7 +132,8 @@ static int xcbc_create(struct crypto_template *tmpl, struct rtattr **tb)
+ 	u32 mask;
+ 	int err;
+ 
+-	err = crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask);
++	err = crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH |
++				     CRYPTO_ALG_REQ_VIRT, &mask);
+ 	if (err)
+ 		return err;
  
 -- 
-2.56.1.911.g883d8bcb20-goog
+2.55.0
 
