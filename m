@@ -1,72 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322190;
-	b=VZQIdDeZSTjL1dGsdeja3QMJOqKcjqRzE8U5Cu1j2xOQ2JbEb2wgT40XdSusmeqNn1M0
-	 t2RqhxC2YC7pJB9jA/S8AAntrsapqjwaL1WVe18sDgHH8w0rkTVU/+ta1J1z6AWkLYbMv
-	 YgwPzjrLvdApwQGNjZBVNEiR4lnLQSaMX7Xud/KWC0SHYTKTqKtPsfpKejt+5JZ+RMOq9
-	 uoo6iU7A+MjxYfZDl6ul47KWXlaziWidu5RSzUpVH/5VLDh6NRR/bt2MaiZwiNKzmMtqm
-	 /PmdHEAWM3VHDZhFJQD1g5DvyyHbjtxQAkt6yBtpyoxnGXGgmTd/m6dySYgB1t0OT9g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322190;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=dmqTTL+KuiBrV8RmBMmqQfTqi/CnUwf6U/JSrUe1llc=;
-	b=H+blQJ907rVYxhl4sTWT3gHlxjZSHVCeeRJKq8FaQH52LYaQptnNJgla6bYqcFK4lyI7
-	 9UxIfz7WJIOLsVnoOPt/9v9XKckSzn0SxNiNHYmwd/MyV8LzdetAx8Ll1FBRd23U5hQYL
-	 jfUkgRCn/nFdSpIHVa5A7wkT9Ic2pm2KMnuXbYHlfnHOuJ1lfm6pwsFUDOFhwqexvLs0n
-	 pGUJXpiNLobiHiDDSK/aBRt/g/PSOE8hK5ziRJ5g1CsLIv5CYblDGaYijGGePJsNyUR5p
-	 6+DYRkCphcQWmotrFQIDfojAuQAdf7WjCyl9UxwTpIxJ2H8//JXSg8NSMqVNItffojA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--joshwash.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f7lrVYZq;
-	arc=none smtp.remote-ip=209.85.160.71
-Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796322194;
+	b=btLfgMANm2HKwwM88KRAOpCyqoq0EYfhOH9Rwp6Qwy1LJus8ggM0EtNvCtlJ1fULU6vz
+	 0X+iP7MFq2QmfP6qJAKpByUai0CC7Swcr/0nOHb3GLVlxK0eQSoMfKhTr3n3YtXvh1I4D
+	 8DtBHoAhi2LbMNeYvV6swn6tTT/PRfdv+tXLtN2tJVdYYhQkfb93HpDcR+5r9HlmJupq9
+	 UWuaNRje6zLTLHUP1UnMgoGsU1W7dUWXR/U2WgTBy1/ppPKrt9bMYCkgwSyDo0rDNm7Wy
+	 jfnrWiXMPqwhYIi+tSOAdqgNN5LMf9zgK2kaOJr1MEWeyxp4U5imtTiQOd2xhD1RY/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322194;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mzIQ8+NuC2Sx1VJWZSOg57AlJleG7qqO1By3Usg6bk0=;
+	b=VxpJDoddTj2ThLs7xlEhwqnjxsqbu0EvrICw+o0KNE1vIFHIdCiJ895gHq4MRdMvGkKh
+	 xuJyX9iTNnWH9266BFSjI841WTIM+jgxssQ7v81wq1odKvtUPoU3/6T5C1SgkKAPxup5S
+	 wD9Qi/uhOu8TMBskXoK5oIct/lNC/YChvMazxkQuVFILH5Pd+PMGlC+i90VjE4C48CbJi
+	 hPUGyGriOeDAHQi5wXriP/6W3cf7DNmlAUarhLEfP8BEuTyB+tk6HkzHF4qxNANCWkKKZ
+	 Hw/SqzcoQ+oTvm1u5/kqvK/fM2Vq4Tgis8f3ZMI2WXR4qHVY0GXFsRG/s1/m1aChmdw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuxveYu+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F87C606A322;
+	Thu,  3 Dec 2026 18:23:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuxveYu+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796322194;
+	b=QITfRhrHFDElzmRQ55O90kAropU56PcNL+UwAo0+G8yFES+8sBMtLfZrOK4PInWHSexj
+	 fw7+40SITGj2xrx2+QanXheSGwSYjhjBC8nmDxvmCpMt9EqD26ZH74ZJ/WskAzgcdxFiW
+	 iOa9bEzAGTWIA7tT3O+sJd3THf3yC2+yDYy3fNSFG32xVS6UEhxW5LDivmK1kEXJ2aRn2
+	 SmTx7zJGCFs2mQE556P6WaUnwcveOWNxg6inaGnvjeEuHtuX1dtnnstUyJ4PN5MQ+kjqf
+	 DZUrvqOnGEEPeBsnerOHNaYk9tJ413SRHfy4QMhY06VKjWxo/324gKhSTFo9PyqquVw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796322194;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mzIQ8+NuC2Sx1VJWZSOg57AlJleG7qqO1By3Usg6bk0=;
+	b=Quh1CkcIdeu2allxmZ4k1oEp6rBp0VVE8sJL0tLP17PASFim7vhxZLXxaET267+hZ/MX
+	 CC+bTH7w+yjvyZXLxEWDvJBAdxkCFXHnLNAKfLGxBjiu2c6yME2cR0efTbUT0C3rsiH7Y
+	 rAWuafsktnWnl2K1odRuvj96QHQxDG6SCBLbXBYSC9UtyaMFhYJa5SI+a6Sx9Q0jwBA0Z
+	 F9iJpgOsGS5ReqPreaGa9YT7F145sYFHEtSkaKT8juJQ30D7dJCFN6GUukeD9mGXWdRzD
+	 pGQdcKOy9CNmmvLF1TT8idpGeJ+SnHSae3CKNb89HXubG6nY8jvCCGhDDAmmPTa0Ylg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E589606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 18:23:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E589606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--joshwash.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f7lrVYZq
-Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-47cfa971c9eso1928872fac.0
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 10:23:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796322189; x=1796926989; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dmqTTL+KuiBrV8RmBMmqQfTqi/CnUwf6U/JSrUe1llc=;
-        b=f7lrVYZqWqMktdSsSForAMndQJ+Sqnr3L9eE+czNy21Mie3PMoesTI5O9jvzm2NxeZ
-         U8mXu5ssrMwesbWCsXGyPePG/bsGuXWte9HIkYw31pqr1Ma9PmhecfprvmBQkAWgYrcM
-         +zB42UMUenPw5MEFSzt8N14omGrhh0FEeDtJV0fWLWo/8cuNtoQML1umEBNsE1XI07pu
-         XvXJMhAIJSp9SrZe0QcvGAVcc5YFv5BoevVho3NIYWrVOxawvYB8W2pfNQ01/SW/+It5
-         wQK+kCujtRso2azistUVgV88a1bQqk/7NR43NnE3ihPDzmdgJDsjfP0lhn4k8KaLnqkR
-         bxRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796322189; x=1796926989;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dmqTTL+KuiBrV8RmBMmqQfTqi/CnUwf6U/JSrUe1llc=;
-        b=Da7Zaf5qRjx7w5KquQPd+BTsAoL7lA/XUUB//B79lsGTMpA0ZGEeUHAUqHMq2ZHRI7
-         zxNWwLvE25jospWm/xfZ+xqD4ajr9gGs1ECekIVU/3yqxCZdD3CRHAwBZaxGWbJ/ixyH
-         MPrbi0kEX+c0TRwlrq1Mb4zeC3hUWfMl2O70ItVJrbA5FhMYWSeSBKTFBIONsuAwyKP/
-         MMUov7lcic5tA9WS9jBC84/D1Aq/LtKFfL91+SZ2l6NcN4WYurf88bl7/aXanT8ZxSEc
-         hzT75zHFEnpjYI5N6Hu3gNCinr7Rf25tKU3LA9ZULHo4TNUqvScn8nww6dNGBLAWlXhC
-         uSRw==
-X-Forwarded-Encrypted: i=1; AL+hErELXURBy5NYpf0Q874Mw4QIEkiL7usN/J2UfA4KKT5EN30bseFlmHIXfRLjo0CchLon7ATv5rU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+uctfcCh4HwZD77OAeTLPSDpBMEHGXgSZMychw2sw+ZR35ug0g
-	m5EHGu+FS5qJDc8e/cJAdA18dB4N5bUT3eBl4HBOSa00P/fqbslwFN4pxEZGzHN8clidO4w2RLU
-	USlktmf5df2iLgQ==
-X-Received: from jarw16.prod.google.com ([2002:a02:cf90:0:b0:620:1989:fc1c])
- (user=joshwash job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:4df2:b0:71a:e0db:7131 with SMTP id 006d021491bc7-71bdf76f422mr2166668eaf.63.1796322189071;
- Thu, 03 Dec 2026 10:23:09 -0800 (PST)
-Date: Thu,  3 Dec 2026 10:23:05 -0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 6E5451F00893;
+	Thu,  3 Dec 2026 18:23:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796322194;
+	bh=mzIQ8+NuC2Sx1VJWZSOg57AlJleG7qqO1By3Usg6bk0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=iuxveYu+1XItSRd9DE2hK17N3v9G7FinrU+TLvR/KmA4qFAhV8fNcgWo3VWmrNANq
+	 2bkLXwpbfF3coW11EhG6YzBsaAAdLx31eWNY6pOYW0+9FdegQ8aoSrWXSQJM0/KHCO
+	 +TPa7tOzsNgCzDqUkVqiE9I3oKWGrbIve1GOf5ffuCKoYZ/GH6kemv8WfELSpvd7MX
+	 Xn9OzMkCZXHoy3QgTt/8nh3jckj+l+Tiw0C3mZtrD02GcTUvuTCfjeoCmLp1W8uNi6
+	 oV+91X/ZDeSz5C9IDO47wSI5/IOdfK7owXh6OttUq46Bmbv1kBiZS5LuqUVcdmJPhZ
+	 JGr9qrPaGjyUg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 00A754FAA3;
+	Thu,  3 Dec 2026 18:23:13 +0000 (UTC)
+From: Martin Oberleiter via B4 Relay <devnull+martin.oberleiter.netixx.it@kernel.org>
+Date: Thu, 03 Dec 2026 19:23:07 +0100
+Subject: [PATCH v2] HID: steelseries: Fix Arctis 7 battery reading 3% on
+ overlapping requests
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,183 +82,200 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203182305.3688004-1-joshwash@google.com>
-Subject: [PATCH net] gve: Move XPS configurations to preserve user settings
-From: Joshua Washington <joshwash@google.com>
-To: netdev@vger.kernel.org
-Cc: Joshua Washington <joshwash@google.com>, Harshitha Ramamurthy <hramamurthy@google.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Jordan Rhee <jordanrhee@google.com>, Willem de Bruijn <willemb@google.com>, 
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Matt Olson <maolson@google.com>, 
-	Ankit Garg <nktgrg@google.com>, Amaan Cheval <amaan.cheval@gmail.com>, 
-	David Awogbemila <awogbemila@google.com>, Catherine Sullivan <csully@google.com>, 
-	Eugene Lee <eugenehlee@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-arctis7-battery-v2-1-5ea29f516329@netixx.it>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQ6CMBBFr0JmbQ0trQZX3sOwKGUq4wJMZyQQw
+ t0tuHb5kvffX4ExETLcihUSTsQ0DhnMqYDQ++GJirrMYEpz0aWplU9BiK+q9SKYFqUrY6KtInY
+ BIa/eCSPNR/HR/Jg/7QuD7Jnd6IllTMtxOend+1+ftNLK1bW3zlkfq/I+oNA8n0mg2bbtC1jqI
+ 4zAAAAA
+X-Change-ID: 20261029-arctis7-battery-1322f43fedce
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: =?utf-8?q?Erik_H=C3=A5kansson?= <erikhakan@gmail.com>, 
+ Michal Pecio <michal.pecio@gmail.com>, linux-input@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Martin Oberleiter <martin.oberleiter@netixx.it>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796322192; l=6816;
+ i=martin.oberleiter@netixx.it; s=20261029; h=from:subject:message-id;
+ bh=Ce/HOqXV1mjzPLDl3MOxi8PMrWuvvoX+oUCzmUnwQjE=;
+ b=Mr5l7qiMBh2ePM4tQOvuoceE/O38IA92oOSQEBKNWp5PvKCxNxSZVUFQ8oHRv+DjtC4iYWKLD
+ kO61SyuHSkEC3r/sUztAE5VDQFJAMQb8JqXGW5smrPyjE6GmaIWJptQ
+X-Developer-Key: i=martin.oberleiter@netixx.it; a=ed25519;
+ pk=yZvkAuAsIiJ76LEGGTR3TI7+Xjw7lGN1dK6jcv72XZo=
+X-Endpoint-Received: by B4 Relay for martin.oberleiter@netixx.it/20261029
+ with auth_id=1358
+X-Original-From: Martin Oberleiter <martin.oberleiter@netixx.it>
+Reply-To: martin.oberleiter@netixx.it
+Content-Transfer-Encoding: 7bit
 
-From: Eugene Lee <eugenehlee@google.com>
+From: Martin Oberleiter <martin.oberleiter@netixx.it>
 
-User XPS settings are lost when the GVE driver performs a soft reset
-because the driver overrides the user XPS settings with the default
-mappings.
+The Arctis 7 (2018) status poll sends the connection (0x14) and battery
+(0x18) requests back to back. The transmitter answers the connection
+request within about a millisecond, but if the battery request arrives
+before that answer has gone out, it sends the connection reply relabeled
+with the 0x18 command byte. The "connected" status byte (0x03) is then
+parsed as a battery level of 3%, followed some 30 ms later by the real
+battery reply:
 
-Remove default XPS configuration when the driver performs a soft reset
-and configure default XPS mappings only during driver initialization and
-when the TX queue count is adjusted.
+  req 06 14
+  req 06 18
+  rx  06 18 03 19 01 ...   <- connection reply, relabeled
+  rx  06 18 4b 00 c8 ...   <- real battery reply (75%)
 
-Store the CPU affinity mask assigned to each notify block in
-gve_setup_notify_blocks() and reuse it when configuring XPS rather than
-duplicating the CPU affinity calculation logic.
+On a 1038:12ad transmitter this happened on roughly every third poll, so
+the reported capacity flipped between 3% and the real value every few
+seconds and the desktop kept raising low battery notifications.
 
-This issue was hit on GCE VMs when modifying queue counts or ring
-parameters with custom XPS mappings, and the fix was tested on GCE gVNIC
-VMs using both GQI and DQO queue formats.
+Since the same driver change, users have also reported the transmitter
+flooding the log with "input irq status -75 received", its port being
+"disabled by hub (EMI?)", and the transmitter disappearing when the
+headset is switched off, as tracked in the bug below. The -75 flood and
+the port disable were seen here too, shortly after plugging in the
+transmitter with the unpatched driver, and have not been seen with this
+patch applied. Users in the bug report confirm that the patch resolves
+the disconnects for them.
 
-Fixes: 4edf8249bcd1 ("gve: Add netif_set_xps_queue call")
+Wait for the connection reply before sending the battery request, and
+only send it if that reply says the headset is connected. The driver's
+battery request then no longer overlaps its connection request, and it
+is not sent once the transmitter has reported the headset as off (the
+transmitter answers it with 0 in that state). If no connection reply
+arrives within 100 ms, skip the battery request for this poll. Waiting
+for the reply rather than sleeping for a fixed time avoids guessing how
+long the transmitter takes to answer.
+
+Userspace talking to the transmitter through hidraw at the same time
+(e.g. HeadsetControl) can still overlap with the driver's requests;
+that is not addressed here.
+
+Tested on a 1038:12ad transmitter: the capacity stays stable while the
+headset is on, keeps its last value when it is switched off, and shows
+the real value right after it is switched back on.
+
+The issue was diagnosed and the fix and this changelog were written
+with the help of an AI coding assistant (Claude Code), from kernel logs
+and instrumented builds of the driver on the affected hardware.
+
+Fixes: 7e749a797282 ("HID: steelseries: Add support for Arctis 7 (2018)")
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222298
 Cc: stable@vger.kernel.org
-Reviewed-by: Jordan Rhee <jordanrhee@google.com>
-Signed-off-by: Eugene Lee <eugenehlee@google.com>
-Signed-off-by: Joshua Washington <joshwash@google.com>
+Signed-off-by: Martin Oberleiter <martin.oberleiter@netixx.it>
 ---
- drivers/net/ethernet/google/gve/gve.h       |  1 +
- drivers/net/ethernet/google/gve/gve_main.c  | 42 +++++++++++++++++++--
- drivers/net/ethernet/google/gve/gve_utils.c |  4 --
- 3 files changed, 39 insertions(+), 8 deletions(-)
+Changes in v2:
+- Rebased onto hid.git for-7.4/upstream-fixes. No code changes.
+- Changelog now also covers the -75 floods, port disables and
+  disconnects tracked in bugzilla 222298, which users there report
+  this patch fixes; added Closes: and Cc: stable.
 
-diff --git a/drivers/net/ethernet/google/gve/gve.h b/drivers/net/ethernet/google/gve/gve.h
-index 143d8cd595aa..6180434d5776 100644
---- a/drivers/net/ethernet/google/gve/gve.h
-+++ b/drivers/net/ethernet/google/gve/gve.h
-@@ -673,6 +673,7 @@ struct gve_notify_block {
- 	struct gve_priv *priv;
- 	struct gve_tx_ring *tx; /* tx rings on this block */
- 	struct gve_rx_ring *rx; /* rx rings on this block */
-+	const struct cpumask *affinity_mask;
- 	u32 irq;
- 	bool irq_requested;
+Erik, I missed your "[PATCH] HID: steelseries: space Arctis 7 status
+requests" from 24 October when I sent v1, sorry about that. Both patches
+target the same overlap. Yours spaces the two requests by 10 ms; this one
+waits for the connection reply and does not ask for the battery while
+the headset is off. I'm happy to go with whichever you and the
+maintainers prefer. The testers in bug 222298 ran this one.
+
+Michal, thanks for raising the -75 reports on the list. The transmitter
+here showed both the -75 flood and "disabled by hub (EMI?)" with the
+unpatched driver, on a root port and not behind a hub, and neither
+again since running this patch.
+
+On for-next, the patch has a trivial context conflict with the Arctis
+Pro Wireless support patch, as both add an include next to
+linux/device.h.
+---
+ drivers/hid/hid-steelseries-arctis.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+
+diff --git a/drivers/hid/hid-steelseries-arctis.c b/drivers/hid/hid-steelseries-arctis.c
+index df61fa33d..7b83ff8a3 100644
+--- a/drivers/hid/hid-steelseries-arctis.c
++++ b/drivers/hid/hid-steelseries-arctis.c
+@@ -6,6 +6,7 @@
+  *  Copyright (c) 2026 Sriman Achanta
+  */
+ 
++#include <linux/completion.h>
+ #include <linux/device.h>
+ #include <linux/hid.h>
+ #include <linux/kref.h>
+@@ -47,6 +48,7 @@ struct steelseries_device {
+ 	bool battery_charging;
+ 
+ 	spinlock_t lock;
++	struct completion connection_reply;
+ 	bool removed;
  };
-diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
-index 35cf0f06a0f2..074ccbbf449c 100644
---- a/drivers/net/ethernet/google/gve/gve_main.c
-+++ b/drivers/net/ethernet/google/gve/gve_main.c
-@@ -624,8 +624,8 @@ static int gve_setup_notify_blocks(struct gve_priv *priv)
- 		}
- 		block->irq = priv->msix_vectors[msix_idx].vector;
- 		block->irq_requested = true;
--		irq_set_affinity_and_hint(block->irq,
--					  cpumask_of(cur_cpu));
-+		block->affinity_mask = cpumask_of(cur_cpu);
-+		irq_set_affinity_and_hint(block->irq, block->affinity_mask);
  
- 		cur_cpu = cpumask_next(cur_cpu, node_mask);
- 		/* Wrap once CPUs in the node have been exhausted, or when
-@@ -1935,6 +1935,27 @@ int gve_adjust_config(struct gve_priv *priv,
- 	return 0;
+@@ -101,16 +103,44 @@ static int steelseries_arctis_1_request_status(struct hid_device *hdev)
+ 	return steelseries_send_output_report(hdev, data, sizeof(data));
  }
  
-+static void gve_set_xps_mapping(struct gve_priv *priv, int old_num_tx,
-+				int new_num_tx)
-+{
-+	struct gve_notify_block *block;
-+	int ntfy_idx;
-+	int i;
++#define STEELSERIES_ARCTIS_7_REPLY_TIMEOUT_MS	100
 +
-+	/* Clear XPS mappings for removed queues in case the queue count was
-+	 * reduced while the interface is down.
+ static int steelseries_arctis_7_2018_request_status(struct hid_device *hdev)
+ {
++	struct steelseries_device *sd = hid_get_drvdata(hdev);
+ 	const u8 connection[] = { 0x06, 0x14 };
+ 	const u8 battery[] = { 0x06, 0x18 };
++	unsigned long flags;
++	bool connected;
+ 	int ret;
+ 
++	reinit_completion(&sd->connection_reply);
++
+ 	ret = steelseries_send_output_report(hdev, connection, sizeof(connection));
+ 	if (ret)
+ 		return ret;
+ 
++	/*
++	 * A request that reaches the transmitter before it has answered the
++	 * previous one is answered with that stale reply relabeled with the
++	 * new command byte, so a "connected" (0x03) reply to 0x14 would read
++	 * as 3% battery. With the headset off, the battery reply is 0. Only
++	 * ask for the battery once the connection reply is in and says the
++	 * headset is connected.
 +	 */
-+	for (i = new_num_tx; i < old_num_tx; i++)
-+		netif_set_xps_queue(priv->dev, cpu_none_mask, i);
-+
-+	for (i = old_num_tx; i < new_num_tx; i++) {
-+		ntfy_idx = gve_tx_idx_to_ntfy(priv, i);
-+		block = &priv->ntfy_blocks[ntfy_idx];
-+
-+		netif_set_xps_queue(priv->dev, block->affinity_mask, i);
++	if (!wait_for_completion_timeout(&sd->connection_reply,
++					 msecs_to_jiffies(STEELSERIES_ARCTIS_7_REPLY_TIMEOUT_MS))) {
++		hid_dbg(hdev, "No connection status reply, skipping battery request\n");
++		return -ETIMEDOUT;
 +	}
-+}
 +
- int gve_adjust_queues(struct gve_priv *priv,
- 		      struct gve_rx_queue_config new_rx_config,
- 		      struct gve_tx_queue_config new_tx_config,
-@@ -1942,6 +1963,7 @@ int gve_adjust_queues(struct gve_priv *priv,
- {
- 	struct gve_tx_alloc_rings_cfg tx_alloc_cfg = {0};
- 	struct gve_rx_alloc_rings_cfg rx_alloc_cfg = {0};
-+	u16 old_num_tx = priv->tx_cfg.num_queues;
- 	int err;
- 
- 	gve_get_curr_alloc_cfgs(priv, &tx_alloc_cfg, &rx_alloc_cfg);
-@@ -1954,7 +1976,10 @@ int gve_adjust_queues(struct gve_priv *priv,
- 
- 	if (netif_running(priv->dev)) {
- 		err = gve_adjust_config(priv, &tx_alloc_cfg, &rx_alloc_cfg);
--		return err;
-+		if (err)
-+			return err;
++	spin_lock_irqsave(&sd->lock, flags);
++	connected = sd->headset_connected;
++	spin_unlock_irqrestore(&sd->lock, flags);
 +
-+		goto config_xps;
- 	}
- 	/* Set the config for the next up. */
- 	if (reset_rss) {
-@@ -1965,6 +1990,11 @@ int gve_adjust_queues(struct gve_priv *priv,
- 	priv->tx_cfg = new_tx_config;
- 	priv->rx_cfg = new_rx_config;
- 
-+config_xps:
-+	/* Update default XPS mappings for added or removed TX queues
-+	 * while preserving custom XPS mappings of existing TX queues.
-+	 */
-+	gve_set_xps_mapping(priv, old_num_tx, priv->tx_cfg.num_queues);
- 	return 0;
++	if (!connected)
++		return 0;
++
+ 	return steelseries_send_output_report(hdev, battery, sizeof(battery));
  }
  
-@@ -3085,9 +3115,10 @@ static int gve_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	if (!gve_is_gqi(priv) && !gve_is_qpl(priv))
- 		dev->netmem_tx = NETMEM_TX_DMA;
+@@ -175,6 +205,7 @@ static void steelseries_arctis_7_2018_parse_status(struct steelseries_device *sd
+ 	case 0x14:
+ 		/* 0x03 means that the headset is connected to the transmitter. */
+ 		sd->headset_connected = data[2] == 0x03;
++		complete(&sd->connection_reply);
+ 		break;
+ 	case 0x18:
+ 		if (!sd->headset_connected)
+@@ -518,6 +549,7 @@ static int steelseries_arctis_probe(struct hid_device *hdev,
+ 		sd->hdev = hdev;
+ 		sd->info = info;
+ 		spin_lock_init(&sd->lock);
++		init_completion(&sd->connection_reply);
+ 		INIT_DELAYED_WORK(&sd->status_work, steelseries_status_timer_work_handler);
  
-+	gve_set_xps_mapping(priv, 0, priv->tx_cfg.num_queues);
- 	err = register_netdev(dev);
- 	if (err)
--		goto abort_teardown_device;
-+		goto abort_clear_xps;
- 
- 	dev_info(&pdev->dev, "GVE version %s\n", gve_version_str);
- 	dev_info(&pdev->dev, "GVE queue format %d\n", (int)priv->queue_format);
-@@ -3095,6 +3126,9 @@ static int gve_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	queue_work(priv->gve_wq, &priv->service_task);
- 	return 0;
- 
-+abort_clear_xps:
-+	gve_set_xps_mapping(priv, priv->tx_cfg.num_queues, 0);
-+
- abort_teardown_device:
- 	disable_work_sync(&priv->service_task);
- 	gve_teardown_device(priv);
-diff --git a/drivers/net/ethernet/google/gve/gve_utils.c b/drivers/net/ethernet/google/gve/gve_utils.c
-index 930555ac8fe9..2750c8c18fbe 100644
---- a/drivers/net/ethernet/google/gve/gve_utils.c
-+++ b/drivers/net/ethernet/google/gve/gve_utils.c
-@@ -26,16 +26,12 @@ void gve_tx_remove_from_block(struct gve_priv *priv, int queue_idx)
- 
- void gve_tx_add_to_block(struct gve_priv *priv, int queue_idx)
- {
--	unsigned int active_cpus = min_t(int, priv->num_ntfy_blks / 2,
--					 num_online_cpus());
- 	int ntfy_idx = gve_tx_idx_to_ntfy(priv, queue_idx);
- 	struct gve_notify_block *block = &priv->ntfy_blocks[ntfy_idx];
- 	struct gve_tx_ring *tx = &priv->tx[queue_idx];
- 
- 	block->tx = tx;
- 	tx->ntfy_id = ntfy_idx;
--	netif_set_xps_queue(priv->dev, get_cpu_mask(ntfy_idx % active_cpus),
--			    queue_idx);
- }
- 
- bool gve_rx_was_added_to_block(struct gve_priv *priv, int queue_idx)
+ 		ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
 
-base-commit: c1c39137dcc3134010566ff29a81c93124efa539
--- 
-2.56.1.915.g69d5ec7298-goog
+---
+base-commit: b8d126a64d8e5f5f3b81ac3f5d89fb69d8954df7
+change-id: 20261029-arctis7-battery-1322f43fedce
+
+Best regards,
+--  
+Martin Oberleiter <martin.oberleiter@netixx.it>
+
 
