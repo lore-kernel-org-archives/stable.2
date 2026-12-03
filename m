@@ -1,108 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.39
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796271066;
-	b=NsBdIWsn/A8iYVog8tolnZ9qOjmvsbKMoaP/OkDhuHQtFmwNJqz84PucauRVmTQ6iBny
-	 eMnCMZycYIDnZNDhVzNUASlTMKSxs9WJiCVdbL006ihgUnb8U/Bg0JhI40pjFpLV8HOmA
-	 HJXFBJcktOBM60ucZulN8rlBszVd3Hpl9LCR0+JGZQXlm1tKhgXJcAtAACqF+lw32F5xy
-	 A0Ze6CdhzU537OYJ5/XFwXA+AN6BeDdG3pnz3ngGX6RdqMR3E4eTvlyVbVgop3uMC6IIQ
-	 szyXwg2808fJZ3TEyv3k0AvwDQPcHZ2YGzeBjaziy4wHmg56mzhQ6TCYhkjzlCxgNvA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796271066;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=I+3bVyOmiWxQhG4ZNFXShBUile03XnuYdFwVmvpvaig=;
-	b=b9SbbqFpRJXzVFvfCYFyOvwxzyt+nXN7HIfiGFP6lCMajnoRTtFGcfSlqXasH76WkNa6
-	 ypwvg4L3y2WyyWs7JlY/Vps5z/x5gFT9uGw1R10/eUD31v8t5czcNBl5iWobRldZ4HFMX
-	 a+pLPxXngny6vjhrJW5Vkt9iIhJSiIyCxVuodjhwnQNeSynlZ+BnWjOwzQgIGdFt2RW9g
-	 Zr3BG3gqTcRopzinIlZgOOirq3Z+jTIPNuPRpQdAfCEvEizMe9WxVKJBHS+EP8tYW7yJ4
-	 6/drJaoYnZG7Orz4ZVqi9zfFRoNNa5r3xoKAtc5OE7Yi7H/9zIyiwMW7ulKQYPouSbw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ccKCl2st;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.39
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012039.outbound.protection.outlook.com [52.101.66.39])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796271628;
+	b=3oaRbIRB5BAXV9CodOvmz8nzAJd5yqF0l1Ny0q7Fkbyf6CgAk/Md56UR3pUIo30uMl5J
+	 QIKqI5MMOmhrncwMdN/K9MoFq6GASLguL0jlaPGVzPm6lMVGWvzWMwXGaQLEG+H+rxDjY
+	 oQbbsmzwQUBrWThRQqiFcgPZVLNgC10SovDuYruabdew0vNvoTfX80ybNx3wfh1pcdayz
+	 uyRyFvVDQQ/YOPqMgPSmx9hee16svW/6OAvMn91IQluLl0Q0LQe2NKX7b48Gt1qHdV1y1
+	 W3MxCpH1KixtsVNa+Q9qEt0vtm/PcKTf42dNoBA6Q5ZYfmnuvxXFKYMO18aMO7sz11g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796271628;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding;
+	bh=iQOzfUxo2DWMoOtLvxBZE8UrLAjw7onkZwnvVSopvqw=;
+	b=rmWJBl7QZfKwsLhif09T1jSLZ4RmCPKdD1ylZ3Tln5gX4pfLsqBwO0NajKpGJ+PXIq5t
+	 ElGVjzZaVkVD5n+3tF8d4F9UppUsEFO3vEF/fS3wS8k/KQ1Xw+pA5ssaBYxuAyZ47Q4yp
+	 oN1nCgtzLIer9SlNzXkqaNxcWFQVOBsu6VIdNV1RjHJ26x3aPl6DYgVNUDu+7rhhrR7NP
+	 7jnEf1tiyXLrIrIStsErZCByCjBwUP3hwh9WU54xJshyUK9cdTN5OU4oQJT/7r7IY1seP
+	 9Dw2y3dIVA59AkRwHmtgfjc0IVXVuGwRjpYC6tc+icJA/SHKkprXPHh5ImRHY92Q6ag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=flapping.org;
+	spf=pass smtp.mailfrom=flapping.org;
+	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=YnJywA0Z;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=QgP0y99X;
+	arc=none smtp.remote-ip=103.168.172.155
+Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F468606A32C;
-	Thu,  3 Dec 2026 04:11:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F468606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61A1A606A32C
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 04:20:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61A1A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ccKCl2st
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WYrTmFYiTGAdosVrwFiy8SVfsAGa6dhjobUkGd9muqVVqFdYhRxbrAqcPEB79ecB8oA0cD4gXwEkmH2QwBCgOCIjaaDQHmMvhh7vhaFYkY+qdmyr2Hh/PrKT/AFxu08xKZivc0bl6NBA3AuzENEy13+C0ajHCz+1zY3LZ8MxzTQ7j5uJlFFxneFeDVtPHSfnUTr3UxvB9y6lJV++CZfGVKDQf8li7sQI/ixs0jPfVqPNDGFLIB7hpDql3AJQSKg93hCnQ2l6BBsIkvy70r/hHeb1detTd9FCwmZ+029pZsYGQQRbfUc0VIX752jCm+9ExIGyOcwLIDSoJi9/SI4TAQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=I+3bVyOmiWxQhG4ZNFXShBUile03XnuYdFwVmvpvaig=;
- b=KvsMjbhvA1IqWZ043M4fhEDqRodE1yUXV+I3VKVcW29J5VL4pecmYafiocrigNuxCM80CMe+NSMjY+EE+eBjWXvIcINPDjz1pt0BQ1R8BvGlDrpdYtLwXRqKoNlVkIK+bk8M4vdJZjtUIMkl+qNFDRasqEKidaeMUTf48c3pem3UHePhN970+Yq1h2aeGMUZw0Ji+AWA6uE0HqvxL6BiECETboxcSgZ2/Y5P/3wk1+GcxjcDCsdE5A4rTbPmRMl5NJGoDgSo0DJtzYW5fK1Y6sT6pBI6x7Un+8I4T3SaKGhAxzXqPvKQeu6tqJRMIJN8c6tfLVaPIMqkXLDSnhk6pQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=I+3bVyOmiWxQhG4ZNFXShBUile03XnuYdFwVmvpvaig=;
- b=ccKCl2st4E0or/aE4hdpx/rSTU2c1I5J/+d2IWOWimD1raRJ2fsiKFHt0hv7FiNBlV1+jZfGF0/aCALqMpsKKLTsrytEwYkjxcEthlxiYx7sRBn/wPEgn776Ftp+ujp9VjeWEnflB8f9c4Z2uoZO0PI5/b3lWgL5s79GUrJ1mZQ8a0NdXvJ2Tc9nRx1WvAB7+3HXNMn+EMKH5X3NhhXFCOKyDlKXi1SEY6AjzQy45KEGDKQgJjQ388EkGS6042Ohd3UDLohfn8NEafqBUs4puo9wz1y4xNEL64fGUToPSYnqjChQQfbXiVY5uug4T81BLobSzzu8ZTY/YyltlFCVug==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI0PR04MB11820.eurprd04.prod.outlook.com (2603:10a6:800:2ed::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 04:10:58 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 04:10:58 +0000
-Date: Wed, 2 Dec 2026 22:10:47 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Dong Aisheng <aisheng.dong@nxp.com>, Fabio Estevam <festevam@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>, Jacky Bai <ping.bai@nxp.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	NXP S32 Linux Team <s32@nxp.com>, Linus Walleij <linusw@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Mehmet Fide <mehmet.fide@screeningeagle.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Haibo Chen <haibo.chen@nxp.com>,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Shawn Guo <shawn.guo@linaro.org>, linux-gpio@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 06/12] pinctrl: imx: Serialise MMIO register updates with
- a spinlock
-Message-ID: <axDrx00MEcz7eHLT@SMW015318>
-References: <cover.1796203691.git.lee@kernel.org>
- <a73c02be436c1c088b4bf24ee6f9aa15f9ddd55b.1796203691.git.lee@kernel.org>
- <axBTywUUsbwbDrem@SMW015318>
- <20261202200844.GE98551@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202200844.GE98551@kernel.org>
-X-ClientProxiedBy: CPBP307CA0009.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:1::12) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=YnJywA0Z;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=QgP0y99X
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 74D121400187
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 23:20:26 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Wed, 02 Dec 2026 23:20:26 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796271625;
+	 x=1796358025; bh=iQOzfUxo2DWMoOtLvxBZE8UrLAjw7onkZwnvVSopvqw=; b=
+	YnJywA0ZFJLnB/+ld4NEXObNFFRWUcKp0ir0T7bofelOKbKImsFJ4ZuZtiZjcFOw
+	wubikVEp3ZK5fUGgkFJZvUkxIDlNY8BsunZmY2TTRlEuDxmFxbN6HOH7Sqbq4CQ1
+	ns3Q394W7OQxZkqvkX2XgTHLqCCeaxxAUSZ3iqG/J7CWqdyxymoo8r/YYHhmsNqX
+	AmfU9TgpCgAxM6bl5KV5HrbocpqyfrEeBqEFI8OExlUIHBfXkTaxAQ07QpcedmfM
+	EPNrY6RWSHpTZKGyqRZejWf32p8Bor09t/MVEaF3embzTGEMnbxIQLx3MnOUmdYZ
+	TOi+k1dPv6iGMRNc/bsGzQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796271625; x=
+	1796358025; bh=iQOzfUxo2DWMoOtLvxBZE8UrLAjw7onkZwnvVSopvqw=; b=Q
+	gP0y99XcY0uE51r0NHq6velDmNulSvtTku/iWCIrwSLZ3My83tWS2W4VRW/X2bkK
+	a+9nGWqjGn+vDNDR91tjVXsNwV/I/wgRSIQnfkA88QGOFMuai3jlVGGq5CKGjfWe
+	nAz/a4vZIXrJRGrkDcqxK+dryHW7v93AXJraOg6hBFIlG0LND/6gHLDVFKN1WLN4
+	H58UtreMXp7TBFdCKqcrmsgLjL+CDqa7zlnZLHem/DP4vKr1cazDq5Bdtc2w/raZ
+	BA9Jg1rHk23FXfKYXqDtjWHYht/8MfRP/0VC9BPp6WJuUHEEPawHT7sexbwS7R0J
+	2KE4Q3U7P4WE+gE3RJ6Xw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=flapping.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796271625; d=flapping.org;
+	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:Ww9J0z3e4LAlgkmqpKjZWQXZMfHhDv7Clrtr+ZCN0bP8GgL
+	fnS3CqXmjSvJfSO/WuO5onev33lPB9NVbtmdWR+gPj5Tk1gB2E4cvezDOxAZ8j0J
+	xJyNohU0tb5n+EVsgxyhZj6kQA43/unKBCMTnu0YpKApdvd+6pq9ZDdOjIRfrqv9
+	MauWqLoEAq60tr4KZPByt/qgD9q8ippZVKIU6OIU9roruBfobUF+ckPvms+Pnqb4
+	y6HolXo+vPa4ec80yroNTvKfBKamXG8DhAxj6Pg9mKUeWBW+asI6gqYLJlypahRK
+	7xKLMRtlaQxMip+fG5ZBEsJBiPlgoHIHTmqwGDQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:TGg2VQv3UD233tDSI6a2+ij48r+UhMlXHiDu8LYknmc=:eb+YEnlDGv4U6j99P05HhAgdTOmgUKDTVyjt45wYTw8=;
+X-ME-Sender: <xms:CO4Qa8fRlh2lE3RHlm9QJPwAQdwLp62OJsG3-smnVVpVUwIKHqGrPA>
+    <xme:CO4Qa7ph_mFhyYnfrQvsmAMwAokBGcdG7ETv2o-ru62_XWrHQJICQ7KbVGhyo5CWC
+    jgEUblYdhg9tta4L37Q6tA2s2YpCmrlUikGem8wTPWYP2N_ldGlIjXe>
+X-ME-Received: <xmr:CO4Qa9dz5cbsYcMx27Lhdtbrm_uFCyoXN-FsGWSeIyN8HDs57JINSX4TvCkZq8-Y9Qzrt2x5EbyZwbCFGgDj32xL>
+X-ME-Proxy-Cause: dmFkZTEb/FKcBhNqa7TtoWHXeXenzF9A9j0z9SXtjgGnimwGRWMon61KK4Jgppm7Zg8HNr
+    VB9AeEqeRMOT18rbVGNeoSyCN240eFXh4IIyZjDcOijdiKxKCjDSDOGTRnUIvP+OvFtoMP
+    Cgk3JBsTS4jzw/cu9BzM4wJAXIuD8lYMzUSYyAPM/9/q/rr/AfuqjHQ2uhYwsbNcLL0yDi
+    Z4Z63uziClhwws9xRhe2DGtiwc1F42GwXIVfQOX52MEcSAoGfQGdZOqqjT6WKHyj07C+/R
+    lfaU6YFI4CKmsCIqZDEzCl/x7DSiTFiExRJIQNz/NG2zQnprfEBWkX1zrIDCt+BWFPshfN
+    9XMlo4ceopwcPYlFIymgIPoH4bS/+Jlj5Ga8MAvKZPD9iEnS6fE3tD9C1ECDKKlY5lqKGh
+    ktl/HeNWLHwzf5lPUfA9OgNstekcWtD92bbg4uvq9RQ3DWZX+I0/HYMthHMI7xShITXFyi
+    h+DKxkFA4NJ7sOIt2viSI+G6HPh+My8HH/2KkA4tNhhHzEARFypFgn27u9vuCvGYPviYT5
+    bp4dyf7eLqIEJ02XeOoanUN0od3S+umwsAd/qPZl66JZpXtbAZZMggBskVVGhxBIuwd+qy
+    ZCsYwk/CSxi9dWv6n25Z++modyg4VfafnGW1Cs4yd9wvicl8Yk9bc8eg+KHA
+X-ME-Proxy: <xmx:CO4QazkVPny77sfkhWmiMTJEO-1b65n-tnXTxy7PgFJmLZG5qm-N7g>
+    <xmx:CO4Qa4uX0Nbri7qfGjQfwyGpbKBIASGqMczIo_RTIk7XGi4njmPo6Q>
+    <xmx:CO4Qa-yZeQ7QCoLuXWBDI4Ux-PT8qxVJUvDpDHX6wUSuQszSABHc8Q>
+    <xmx:CO4Qa7z6cUHia2KetlmUUhEcB5_FWETmCHAehXiCOqNjY6gPXljV5w>
+    <xmx:Ce4Qazk0dLat3_uBEr9hOwIw0x5I1yCPPX2_8qJR9I1XHSnZmB0M_uff>
+Feedback-ID: i51fe4b43:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 2 Dec 2026 23:20:18 -0500 (EST)
+Date: Thu, 03 Dec 2026 13:20:14 +0900 (JST)
+Message-Id: <20261203.132014.1268595266056350975.tomo@flapping.org>
+To: mkchauras@gmail.com
+Cc: tomo@flapping.org, ojeda@kernel.org, a.hindborg@kernel.org,
+ acourbot@nvidia.com, aliceryhl@google.com, bjorn3_gh@protonmail.com,
+ boqun@kernel.org, chleroy@kernel.org, dakr@kernel.org,
+ daniel.almeida@collabora.com, gary@garyguo.net, linkmauve@linkmauve.fr,
+ linuxppc-dev@lists.ozlabs.org, lossin@kernel.org, maddy@linux.ibm.com,
+ mpe@ellerman.id.au, npiggin@gmail.com, ritesh.list@gmail.com,
+ sshegde@linux.ibm.com, tamird@kernel.org, tmgross@umich.edu,
+ work@onurozkan.dev, rust-for-linux@vger.kernel.org,
+ fujita.tomonori@gmail.com, stable@vger.kernel.org
+Subject: Re: [PATCH v1] rust: bug: use the WARN_ON() helper on powerpc
+From: FUJITA Tomonori <tomo@flapping.org>
+In-Reply-To: <axDlwxgajnVZkk3X@li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com>
+References: <20261202044915.1463133-1-tomo@flapping.org>
+	<axDlwxgajnVZkk3X@li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,98 +131,26 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB11820:EE_
-X-MS-Office365-Filtering-Correlation-Id: d611ecc3-a0c5-4aba-92ce-08df50f36f45
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|19092799006|10067099003|56012099006|261028144727099003|261022075727099003|261026140227099003|261022105027099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|5023799004|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	qZX7SpTnEJPd46XQPHpd1GEga8GUFzi4IzUzUalLTPmiYRRmAmmbgWv+GxxkusDgxol99Wbkcp4sYdT0mPvaDUf9vPIGG7hralq8M4EOG17BTkr3+/FzXd84EZCamN84JeX7Zt1rPbQPGKmXMfqNRG3trKc3TemWZWws75pXZ1DxSnYTS1p3leT0TN+Xbps69Dwu5QywUriyHcr8gfTuoxwSNjNKqiRpnh4ZEo0hGQxnqbTap/r3VZJlnNPnSq6ChRKalk5vIKnwpwPXYp3h3kmm6mMYzO9qfYug0mcCnJcMJVXIje4szTXYcrP9rMB7fvNFaAGJpEdWL/kKglwVRDXziZdHMpernxuE0b/J8Zm3rnIx3VfW/moJiE2au+2AJo5TCAtFn02i+DwdCp4Q1I3jnXCj3lPwheaE5yR6Tl9QQDatvuQKKs8dGcCWYx4uKuBtDM0D9GXRI6izugftg9nkpYjPhzMLhybIdT5kKezkVJvxY7yUrNT2I7uip6Unfqe9li3u8Kg+NjCa3a7IRNLwCD4i1EEZCTcaHYh4gHzf9XvXDfftvfRVUDkyqNVzwk/vinQMnyUyNFqyKu7uq8ipG0fIskEo6r2PA9kP5Pec1hCnVdvQunzRTWLZGR3FoddGs3Fn4lHivihEJwZki44hUOtOe1y0PycylpeGqdM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(19092799006)(10067099003)(56012099006)(261028144727099003)(261022075727099003)(261026140227099003)(261022105027099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(5023799004)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?6gg3hnlNwHnJ2SQ6PbB0MX6gyc9b57ICG/rlpP7DIXRQUOkqSYjiUN5MqGAL?=
- =?us-ascii?Q?yC0CBkJjawayLUbFXNKOhl3RU82F3DjSpIAnMPeqz3b5lA2yJyTk+5TRM2WE?=
- =?us-ascii?Q?62W/AYLaC7RDxwRI04RAk2zC91QxCHoI0oXHSqGm1zBTRlcmrmD0SPXg2yIj?=
- =?us-ascii?Q?Y1edt3Qp5Jye4P7TMAtv7ONwQyWYc/b5b3t+LVmAySL6LfT+CV87huNepEYZ?=
- =?us-ascii?Q?otbpAKNYYynenSh7DQyiC7VRMpdCUL5MUq2IQLT74FTro4rMEVFI20CGxfPo?=
- =?us-ascii?Q?LMEAW3JEV7KIwEnv1xfRjAkV/XeyN2NXjqitUzpTAtTFHudUR1FFxp4+hLrf?=
- =?us-ascii?Q?ZSoRxKSyH8r8gZuDKLL4BvGS53hsBKPYOa2vJucXaymtcFvgKH8XDdnhT0ag?=
- =?us-ascii?Q?GDU/o2lB9kisHqbCoZElPEZZzcZdXOqqsHh8ZO7V4SyfQqZgOpwEFec4u7oG?=
- =?us-ascii?Q?QmwaW5qM4GRC0yjrbQoU+LCddroUnPtfZ7QGUl1dbiYHtiUSUOqRuc/qb3fR?=
- =?us-ascii?Q?MhpiAaqnT46VSo+/Rfnk0Rqi0PZB4MwN5jXpMh93lCVeEE8Kgprjm1+z+oyA?=
- =?us-ascii?Q?fwSU0luGLkNXOZsGU0GxJQANdvRgdxj/91BqsBnSeYOjS3VhKgluz8w1+9MR?=
- =?us-ascii?Q?FrW6n2m8EBf/LAVDgSAtwXcZn2VgfEKdbATdv3xKeLdtR0RJU+g5nvYt3Sbm?=
- =?us-ascii?Q?qruIvffQsBTIPDH6PRbZde8m5hud9BezuOdQ6amPwjgLq63AU4wjDtwJgN+c?=
- =?us-ascii?Q?AJon26fsWJVXxPY3MtUEBycgF7f5uskvX0l2kV6b0ZCywzvDwXlUAQaDaoNK?=
- =?us-ascii?Q?xsbWF419r9EeqiAJ7GtOc8rfqXEJNqCO1J2ydDul7HYTcq6gAbTGRsL8alRm?=
- =?us-ascii?Q?qwunHNi086py4lhekKcUbyQIzb5b+cth0ZoFL8+dwvV94TWaGbFuwS9+sSV1?=
- =?us-ascii?Q?YVwliRVcIk00Po0+LY2ao0adxBjBHUmF6Wl3s1c5Xw0eSYUUpKxLF7pj33yP?=
- =?us-ascii?Q?NYSigi6/neuSWEq74nw5dA4IcNf1kkUYOJcs/BWukjgdqZEOgDPdke5bCSoO?=
- =?us-ascii?Q?gc1qc9J61VgK8L+UVHF5o2720ioG5+36seux6oS1uUp/VAAYnzclAMzoPSDf?=
- =?us-ascii?Q?j+vvK56QZjSqkpt7EQZaWwINScNgujKf45LFlmkJmZqJxb7LplidlI2ihtQv?=
- =?us-ascii?Q?fEAMzEe1D2kwaSEaxkJDLyUZ3+Zz82Drq6+x10KtUdg1OFpnYzjvx/Hiquci?=
- =?us-ascii?Q?UWUl7r5JfFbQnjtZt2SlQ9eFfCxRyUu9YjPRMvFNWw7q4mBVWUbDtd+jl2TI?=
- =?us-ascii?Q?roP/hnCY2+Ik0OkhE3w1JjNxdk4BbNAAjmNeNKF/5sPlG0nzn1njRLAXNwnu?=
- =?us-ascii?Q?la8BQKK8DeIQMD3TBexAhjcDdbjgsBzHzUO2Qmk+XRnW/yyavjUK/CFmjhXS?=
- =?us-ascii?Q?0ghZbP+HGZsEZItS661S4C+gKhRfd7NcduroyyQOeNp56pzurZRCTigj724N?=
- =?us-ascii?Q?pUEk41LdAUNMRcD6TYtYyYF2RPVZt0Y0rgwvNIi5CMLerXUHdDVLkim9aSki?=
- =?us-ascii?Q?m6Ny0ckys7teVbTEx0g11AvSuPvBOSNcekGdSo+cl2nGKBzLbW80QjEFw+9T?=
- =?us-ascii?Q?LtFnD0f+pSiGwE+ENCj1bQynBSlBe0je8h1oZ4yPCioSN4r5IStUSF0lnIEE?=
- =?us-ascii?Q?qOUKWf+gINF74HjMIVh2R08KGXDOjcNFCqmDkXsV+CVzL5fwdirI6nwrLcPA?=
- =?us-ascii?Q?QDstptcFmUV5n2tws/StXksQa8sMBZH9ag/Zl4vEFh5yarXqAiO/?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d611ecc3-a0c5-4aba-92ce-08df50f36f45
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 04:10:58.6278
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: iayDuiyhVzn7biRp6ZyybLX9keWcYcalT5EppcvLPCn5sEOBR8q1VGycAw4FwNVvc3/ZIVx9IgREaAYc8/Z0hgLsrdmExfL8hI6i+8KoDoOvjyfO4867eY4sOv3iCx5U
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB11820
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 08:08:44PM +0000, Lee Jones wrote:
-> > On Wed, Dec 02, 2026 at 09:30:00AM +0000, Lee Jones wrote:
-> > > The pinctrl core does not serialise .set_mux() and .pin_config_set()
-> > > callbacks against one another or against concurrent .set_mux() calls.
-> > > On i.MX platforms that share mux and configuration registers via
-> > > SHARE_MUX_CONF_REG or share general-purpose select-input registers,
-> > > concurrent read-modify-write sequences in imx_pmx_set_one_pin_mmio(),
-> > > imx_pinconf_set_mmio(), and the GPIO direction callbacks can race and
-> > > overwrite each other's updates.
-> > >
-> > > Add a raw_spinlock_t to struct imx_pinctrl and hold it across MMIO
-> >
-> > why choose raw_spinlock_t instead of spinlock_t?
->
-> Thanks for the interest and the question, Frank.
->
-> A regular 'spinlock_t' becomes a sleeping rt_mutex under PREEMPT_RT.
->
-> Whilst standard pinctrl state transitions like pinctrl_select_state()
-> occur in process context, the '.gpio_set_direction' callback is also
-> wired into the pinctrl ops and shares this lock.
->
-> Moreover, pinctrl state switches can be invoked from low-level PM and
-> idle paths where sleeping is not allowed and 'raw_spinlock_t' is the
-> standard choice across pinctrl drivers for short MMIO register
-> read-modify-write.
->
-> If someone can confirm that none of the i.MX call paths can ever be
-> reached from atomic or non-sleepable contexts (even under PREEMPT_RT),
-> we could downgrade this to 'spinlock_t', otherwise 'raw_spinlock_t' is
-> the safer option for a few-instruction MMIO critical section.
+On Thu, 3 Dec 2026 09:18:05 +0530
+Mukesh Kumar Chaurasiya <mkchauras@gmail.com> wrote:
 
-Thanks!
+> On Wed, Dec 02, 2026 at 01:49:15PM +0900, FUJITA Tomonori wrote:
+>> From: FUJITA Tomonori <fujita.tomonori@gmail.com>
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+[...]
 
->
-> --
-> Lee Jones
+>> A patch that adds ARCH_WARN_ASM for powerpc was posted [1], but
+>> it has not been merged yet. This patch makes the build work until then.
+>> 
+>> [1] https://lore.kernel.org/all/20260922054311.906816-1-mkchauras@gmail.com/
+>> 
+> This has been picked up for next release. 
+
+Great, then I'll drop this patch.
+
+I couldn't find it in linux-next, so I thought it would not be merged
+in the next merge window either.
