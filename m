@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280420;
-	b=JoXkHhu3Ju5qrQFZW1WOrGVpjXPY+WrLytJS1FNHIXGKtGgUaYFkZJFA5bPLyD7rer8s
-	 LBtTNODjU6w4361UKQYTshlniGHv7yag2zKf6dioIGKqkDENUQhNAk14Fr6HJakLD+8WL
-	 cs+iBRdmn9038wkud8HKeLtTlz2wC9jjVSm7JpefxvVVnLcGDlgCYST7uOS/L4OCTX1lZ
-	 T+XYHUAtYcF+NkYZRN5UaeS4O8BiI62CUyC8Px9AOwdNNjm3Vr8/1ZtvUjygVkzQMW1MT
-	 t3GIhYVwNAxcNopvTNyeMn+Px1RvaI2t1AXXe5umL8ZsFqojRPY1DVPcVngrz4fSHxA==
+	t=1796280421;
+	b=SjWAOYi7lVRIxRXlA/L1n7Ss/k4m2ssDbv2lb4RiMc0F5jQ37aSURHn2HgIXeYj25RzG
+	 6LQZ+Lia6QnmMPLWHFwQw/elCYApYJPNCmwcI9EnS1OQ6rHjVARCKN8wVN5IVerrJu3fg
+	 s00D8RBq8gRfoZPJgh4JDokPeu3tbfJhpBGj3UFZnV+90L915T5kDPz7kJ8SA27w1GAnh
+	 s6rJVmMkqObNKEYlYz7IFE42xotv9CpiAorUCJndp0vBFN9mF0yRgQuItKZU1nqZOsIMX
+	 gv1wt+Jz9whU++V6ZJh/kcEfv7UAtEGOgFwGX3R9t41bq6W2plrAA4XIRvNfWvRHQzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280421;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=FqRiRS7IiOfs//4EoXsgh2DNdhOSvxsjxexPH0c/Z74=;
-	b=bmIivqo0KlrG9adbydLHcPD7fLNdkj7sehYArbcWvgMGEYAc9/KCg5JotA/rgiSM8jzN
-	 /TJZhp268cw/ghyw4A0bejKh7rVNHO002GiWYNnefrZTwyAtOojYbCc0njrrGNYwkjcfG
-	 50sxSkMlCHSDbYE+L8xZx0q0Snl39kkzUB+n3eKv0/hP3OYXciHoD2qkLb/U6yfrqJ2MS
-	 Lng+rODko2XIzOvgQDmmvmcOagU5icDhD5yHPahyEK7aazCPC/FNEiBjWTBQa1puG/1tU
-	 5+WJxUzcYuQedK+rO/QEmiTARbfDwPYfozTFJUhn4u0vb5PkMxF3gsHk7kmRXzjzkVA==
+	bh=uPQkCEoQach04X8eCuJ55L5ZP/JMfjnJDD4ekxkwAj0=;
+	b=xPJdC+Dr6dV8pbzS+14e73Qox+Jzv0qtpqrAp4Kn87i/XaoSsUl7r+VPu9b/RAwy5WZ+
+	 Z9TaUWoiijvfmLv9kYeXWWYg7a7gyQ4lAqIYKo72/lQGuh6giycgMRgbUq0s1JlQ2anR9
+	 K18KZkjNAqiDDjYEAHxfWxtFMUUAHKziXMOcM44aQdC3A+fjE2JUvewvRqWvBsGkw16LJ
+	 4b63c/3k5vmdlsLNEkZk4WfGqz09kO6nFSxbepqoOV2uBiza/GeB8kannOg8BQrrd/ETn
+	 D/Blp9OVTI5SIZQD2x+kSsDMzr/FEr09RKP8OLyRzMZefA2ogmpOSO878oBbb87biBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="D/weiiWx";
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pw3I2H5g;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0AD5606A330
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 06:46:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0AD5606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 358B4606A32D
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 06:47:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 358B4606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D/weiiWx
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce104b9bc90so1253055a12.2
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 22:46:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pw3I2H5g
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cdb2dfcca94so6027748a12.1
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 22:47:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796280419; x=1796885219; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796280420; x=1796885220; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FqRiRS7IiOfs//4EoXsgh2DNdhOSvxsjxexPH0c/Z74=;
-        b=D/weiiWxjMvlascatZWaZfzWaLfOwTKBiEErowmraXwgv2Dk6vKbqeRS/2hoOAe+ON
-         L9ym/oHUhUZ/h/erFUrfsn47WgLPXLVgVk4ZgxWFrhfLnqvI3eVfEv1Kuwsw36+0HKXs
-         d3UH9ES8AwTKlfAoFJ7TDG0oDcE2y3RIwniuiuoA1Dy2i1plw58VjEb7JFQ1Kx6mWpP7
-         W0fMnRKU21hgG2A5SqrHlkcbvXiRnx+/anO5A070PNk1haSSOi+VBUZMAA4wMMK6N3Xc
-         AS8OZBYssST0WJ1XnEUjxF7/GaGh0K58rBZDe0WpfDIhHVPZiZjN5Hr4Et0Rn2thD3rc
-         X/rw==
+        bh=uPQkCEoQach04X8eCuJ55L5ZP/JMfjnJDD4ekxkwAj0=;
+        b=Pw3I2H5gBae/P930BesY2GDeTJ091DVv/E+medR8u+FIlCZ8VTySYIlh+JMaYQcoP7
+         767+qf3W+fvppCrHKWA4CIsxSlfEtN/+MYW/jZyse0mpJJuRzgpOl4f6hhnRJGwWQg2K
+         F/Koyq8Iuyhs2wr2Y7PYC2KiSGWuIDaBD0GPdyiaOz66x1eK4saqcME5imaZkxAOu+3F
+         a7jbh8kJmLyaWRhT8gX6CYE4wwjPFAmid1NbQg6SWRkp/rf4hq2Gx+EyXNlVBVzqCCfx
+         jxdid7oGe7iQOaIion8JyQZs7I8lxkkMs/xS/VaOKbh03lqgW476ASnRVR+Fx6Y/rBvg
+         wT6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796280419; x=1796885219;
+        d=1e100.net; s=20260707; t=1796280420; x=1796885220;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FqRiRS7IiOfs//4EoXsgh2DNdhOSvxsjxexPH0c/Z74=;
-        b=MiYONaLHHzGv9yHDIcD7jDlpRnlBCtbnvPy+/OF8HJNjWOnfNT6ZEgQHHXXn++H5Uz
-         8yBbBxqFD2yQ5g0b1Dl4JmM0wvkxxB+bTOnwARMyAN1eec8j3KIe9iqJtXewpal3S4by
-         fSAvNeN3qLSWxCKiB/hn9URxUlz1XVYTG9ip2WJ4MYCoAweW6hNoxqyx1VliTJlsEQGq
-         VEvJSUnEgbKm9Q0158e4FHXvTb+evqj1853MMnFpOwP42W7KzPCT2ClH9+H+NJDr1tY/
-         PWieuoS+hw74G2rl6tdcI80valwn29jZv1bSn18EjtAcZKFs/VvClDOYBFCD7cf4VDDh
-         SVPg==
-X-Forwarded-Encrypted: i=1; AL+hErFy5Q8vs0Iz9sw+gDtK+BPZrY5KMJhi8HYjZrYazfg8Xtx+R/0GY5DQ4WCgHcgtwzpSScN4JPI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8v+r/mSnoVxUD3VeVFSA7e6U1kjsPPJa7IWYzOgo1q5eSmeA/Z
-	3S9zgPZ5og3hSkFhLAfWFHMIOxxP7G8ppUJlIMDm4fJLl/nCH48Dbq8H
-X-Gm-Gg: AZFdTZecE8WTz9t5bpBcbSV18P+9oG2/qR2axpfHhpnSpetLX6pRWA4dSKQcGa2i2Gz
-	1+YXKrwGX5PhdoWtk3ROzCj9aE/7whGfzOwyEmDuWSFmzm/UXAGETsE8zWLFqQLfHc8YIwIEDPu
-	0prv0mlIBNWGcJmQ2eCcOazPe3zbVdB4x82iHF5+/8TfVMEI6YI46ZS/u+5dJaXimX+Y+LLqByQ
-	Ru1Pxhv2D5ox846HAWRAsh2PNQfjbsS8pgrz0IC64CDFivmpOHoJDBMyHmLyaPLZy877+Qr8Enc
-	99ZtL+oNw56TSw42+tJI5wt92TWwm1EAKszoIN9FS93emkTY7LY9de5yyR4bVcnMaBPrcoLRIPc
-	canPd9qLQXNb9aojppH8fbhNqcfffxhte4Z326fLy1fz9SzCrOyXHd5VPvZx9aX1vckGVfG+YXI
-	2iOubffYXPMjc56KRvoKhVTJTOxeyAKzbtcD3yteHciuyKZ6Tre3s4FY3UMETAiGszsEW6MfRvK
-	u41blr/VM+u+2bBCqlysztz1BAR04VwAaLHNC0+WH1IiJwoDMSh18YL57jdx5XokuLoY0RnM4GE
-	EKjKjqcJPL1yz+wO3nmI3L86aaT04nOE7Lr9QdLT7+TCy6AV+yhH16byIVKG9ICoY87gepSrEaF
-	BrJjgkqIqXrzbzPZv
-X-Received: by 2002:a17:90b:3c11:b0:3b4:1336:4f6b with SMTP id 98e67ed59e1d1-3b41c905a49mr43640783a91.33.1796280418824;
-        Wed, 02 Dec 2026 22:46:58 -0800 (PST)
+        bh=uPQkCEoQach04X8eCuJ55L5ZP/JMfjnJDD4ekxkwAj0=;
+        b=BWHbKVMxMvf/O6+ciGDgukxJBZQSXqQhB/pObP88CwS8OrLl45QbeaZi6sEM86bFe6
+         k1gWKNz9Za+iiiNyfhMfRH0W3kjn3AQQAVN7W4fz/ExrrIL5fw5EQRl5+jzS1C2LaEEt
+         eDL2+0BaTnv97W07cvQaEYfSO+U/QYPalIGhetCbAFYDdrzKX43WEEuv1S6K5r6CxfLa
+         PlIXarGd+6a/yJaZOzEJMzuh/HB4gXMA6r5NNQbEF/CNluUCm7/wBce5ou2xkbIICcIt
+         GXOaapp219lztPhVVvxXkSTYTxaCj7RsoT1GAkTxOrk9088OOZgYN3ZJU0EfjaxBf3eB
+         quag==
+X-Forwarded-Encrypted: i=1; AL+hErFYcMQsUlJmzSWS+oIJi9XJsK6wX77BTqx0h/bZmEAv3diXapzxia+EzHC4jtXaBi0WmKCWx94=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9QrxW3fOGDvJtBhIvswv/hW19SXYVh4F4f+ZXwxkWY6qjg6g5r
+	sFvRbWY5qAN4ZNZ3MjEPJUgZdCkxj3zs04fBmmwsdjwXc0PUpOzfa8Ow
+X-Gm-Gg: AZFdTZegrpRpWxnQp1XgaTuLqstlj8xHEMixfLQ/tPTOqAMWJyBUxoMk7UGzR6q4cDO
+	m0OJd/q6X8jxPCBZyzhBfaJEyIrWx4vaEz/o1JNbvBk7OfzL3SmmVtL5iz2pwXrX3nCtkA7yClB
+	VjmIDux5LwtAmr/wE5NFgbfdABlg3pB5eZ6g3NYy4oe2iioy5KOSnPU9aFkGywgH/iPsmkHbHdj
+	fmL/VeFRmR1O+2hTeSzrCr/vTkYfl23O2KzZ88YnwE7odxSrgYUEmJRZokCrSCFV5ZgeR/6VjFv
+	YJhQGJuPAOxx7mBgpwHalOupubDlCOrzxNd8enqRnlMTWW8WNgHHqMSaezSV5u/qH/NAtrjPE86
+	gYKQkZwqHeKhIZG8XszIAMBqOzWjS36x59uIU26Y92L6N4JAVSQ69r1TC3NMGmbc0QA1aqdmsZ/
+	vCLxiKrFxzxwhxEilgyItc0NnbWnp5icLh6YzTTiWqbUDNXpkT/AyB1KRrP9TDWUtkvwUKTOPxH
+	2X6B4ViL2IJEZSY7Y9s39qEW+Jcwk+0/8THLt+CBsEGjW4OLo+U1sPiuMc0sLs8AJz8lHvgWpAl
+	4G2uICYay+46REsvjmgBrCT3c1sJB2ArprsKdOXP8qCDa8CMma5fM+ak5kZdjxLT77tuzkt2wof
+	QDWwFAj78zT6ETd4v
+X-Received: by 2002:a17:90b:578f:b0:3b5:175:5aa8 with SMTP id 98e67ed59e1d1-3b501755ac9mr28660485a91.11.1796280420372;
+        Wed, 02 Dec 2026 22:47:00 -0800 (PST)
 Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:5b9e:6509:7a57:220])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c799ced0sm2761147a91.15.2026.12.02.22.46.57
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c799ced0sm2761147a91.15.2026.12.02.22.46.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:46:57 -0800 (PST)
+        Wed, 02 Dec 2026 22:46:59 -0800 (PST)
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Date: Wed, 02 Dec 2026 22:45:50 -0800
-Subject: [PATCH 5/6] gpio: wm831x: Fix firmware node reference count
+Date: Wed, 02 Dec 2026 22:45:51 -0800
+Subject: [PATCH 6/6] gpio: cros-ec: Fix firmware node reference count
  underflow
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-gpio-arizona-fwnode-fix-v1-5-3899179bf9d1@gmail.com>
+Message-Id: <20261202-gpio-arizona-fwnode-fix-v1-6-3899179bf9d1@gmail.com>
 References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
 In-Reply-To: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
 To: Linus Walleij <linusw@kernel.org>, 
@@ -107,48 +107,87 @@ Cc: patches@opensource.cirrus.com, linux-gpio@vger.kernel.org,
  chrome-platform@lists.linux.dev, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
 
-wm831x_gpio_probe() attaches the parent MFD device's firmware node to
-the child platform device using device_set_node() without taking a
-reference. On teardown, platform_device_release() drops a firmware node
-reference and removes any attached software node, underflowing the
-parent's reference count and prematurely tearing down a parent software
-node.
+cros_ec_gpio_probe() attaches the underlying EC protocol device's
+firmware node to the child platform device using device_set_node()
+without taking a reference. On teardown, platform_device_release() drops
+a firmware node reference and removes any attached software node,
+underflowing the protocol device's reference count and prematurely
+tearing down an attached software node.
 
-Pass the parent device's firmware node directly via gpio_chip.fwnode
-while keeping the platform device as the GPIO chip parent. This avoids
-mutating the registered platform device during probe, preventing
-re-probe reference leaks and platform_device_set_fwnode() warnings on
-software or secondary nodes while remaining backportable to older stable
-kernels.
+Take a reference with fwnode_handle_get() when attaching the protocol
+device's firmware node if the platform device does not already have one,
+and register cros_ec_gpio_put_fwnode() via devm_add_action_or_reset()
+before devm_gpiochip_add_data() to clear the platform device's node and
+drop the reference. Because devres runs in LIFO order, the GPIO chip and
+acpi_gpiochip_remove() on the parent device finish before the node is
+cleared, and device_del() unbinds the driver before
+device_platform_notify_remove() and platform_device_release().
 
-Fixes: 6dbe6c07f94f ("gpio: Propagate firmware node from a parent device")
+This preserves ACPI companion attachment for acpi_gpiochip_add(), which
+inspects the parent device while cros-ec-dev does not propagate it,
+while gpio_chip.fwnode is also assigned explicitly.
+
+Fixes: f837fe1bffe6 ("gpio: Add ChromeOS EC GPIO driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 ---
- drivers/gpio/gpio-wm831x.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/gpio/gpio-cros-ec.c | 26 ++++++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpio/gpio-wm831x.c b/drivers/gpio/gpio-wm831x.c
-index 8bc406510a0a..730a2c05f301 100644
---- a/drivers/gpio/gpio-wm831x.c
-+++ b/drivers/gpio/gpio-wm831x.c
-@@ -265,8 +265,6 @@ static int wm831x_gpio_probe(struct platform_device *pdev)
- 	struct wm831x_pdata *pdata = &wm831x->pdata;
- 	struct wm831x_gpio *wm831x_gpio;
+diff --git a/drivers/gpio/gpio-cros-ec.c b/drivers/gpio/gpio-cros-ec.c
+index d06d74bd86d8..4a77ff3acd54 100644
+--- a/drivers/gpio/gpio-cros-ec.c
++++ b/drivers/gpio/gpio-cros-ec.c
+@@ -155,18 +155,39 @@ static int cros_ec_gpio_ngpios(struct cros_ec_device *cros_ec)
+ 	return response.get_count.val;
+ }
  
--	device_set_node(&pdev->dev, dev_fwnode(pdev->dev.parent));
--
- 	wm831x_gpio = devm_kzalloc_obj(&pdev->dev, *wm831x_gpio);
- 	if (wm831x_gpio == NULL)
- 		return -ENOMEM;
-@@ -275,6 +273,7 @@ static int wm831x_gpio_probe(struct platform_device *pdev)
- 	wm831x_gpio->gpio_chip = template_chip;
- 	wm831x_gpio->gpio_chip.ngpio = wm831x->num_gpio;
- 	wm831x_gpio->gpio_chip.parent = &pdev->dev;
-+	wm831x_gpio->gpio_chip.fwnode = dev_fwnode(pdev->dev.parent);
- 	if (pdata && pdata->gpio_base)
- 		wm831x_gpio->gpio_chip.base = pdata->gpio_base;
- 	else
++static void cros_ec_gpio_put_fwnode(void *data)
++{
++	struct device *dev = data;
++	struct fwnode_handle *fwnode = dev_fwnode(dev);
++
++	device_set_node(dev, NULL);
++	fwnode_handle_put(fwnode);
++}
++
+ static int cros_ec_gpio_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+ 	struct device *parent = dev->parent;
+ 	struct cros_ec_dev *ec_dev = dev_get_drvdata(parent);
+ 	struct cros_ec_device *cros_ec = ec_dev->ec_dev;
++	struct fwnode_handle *fwnode = dev_fwnode(cros_ec->dev);
+ 	struct gpio_chip *gc;
+ 	int ngpios;
+ 	int ret;
+ 
+-	/* Use the fwnode from the protocol device, e.g. cros-ec-spi */
+-	device_set_node(dev, dev_fwnode(cros_ec->dev));
++	if (!dev_fwnode(dev) && fwnode) {
++		/*
++		 * Use the fwnode from the protocol device, e.g. cros-ec-spi,
++		 * so acpi_gpiochip_add() sees its ACPI companion. Clear it on
++		 * unbind so platform_device_release() does not drop a parent
++		 * reference or tear down a shared software node.
++		 */
++		device_set_node(dev, fwnode_handle_get(fwnode));
++		ret = devm_add_action_or_reset(dev, cros_ec_gpio_put_fwnode,
++					       dev);
++		if (ret)
++			return ret;
++	}
+ 
+ 	ngpios = cros_ec_gpio_ngpios(cros_ec);
+ 	if (ngpios < 0) {
+@@ -180,6 +201,7 @@ static int cros_ec_gpio_probe(struct platform_device *pdev)
+ 
+ 	gc->ngpio = ngpios;
+ 	gc->parent = dev;
++	gc->fwnode = fwnode;
+ 	ret = cros_ec_gpio_init_names(cros_ec, gc);
+ 	if (ret)
+ 		return ret;
 
 -- 
 2.56.1.915.g69d5ec7298-goog
