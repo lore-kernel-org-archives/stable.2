@@ -1,79 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796301181;
-	b=KJ80dLlwncKYg4ja6ywcmJRVo1qm5GdoBVCZu9bFUT4eQV5MDbsojDrdIZZdz5aFgEJr
-	 Afwmxe6QTRQWkgSGI7v/4lisjS+iSVcE/8RdaQkSLYM9WaQGViXw7kX81PrPwBnm5ZkYR
-	 exMrJHjgPEyqFRbGdWfmwFl9FMAhZeJ0mtJLodb5NQUNAZYVUrtuLvFynj+O5W8Wlgoa5
-	 ld9ytA3BMgbpKxbxCPIfQfQT/WnB12JoRX93MrytFSikBMplrHGBEBZ8lcTJe2G5FPYsr
-	 cfcCHBaHp6znumyNWIJ6VJx/Pgm8KO+W/VHSrnyxt1jIjBN8f48pxX98kxexRRbJRPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301181;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=kI/wRQVT/fzoNb0wYRW/+wXO09VmrWKf5ftkdBLXP90=;
-	b=AtwXRQLWzkjr+GEb0V9XLLDrR4b0hMdRFD1bix4uoPqRZ1NGjkKYFfBIxT6037E7SNgb
-	 8zMtmf3wOJ01hk7ZadjSrK2GZ0KiOGOHjc3ccsEhq5mNaYK5+rv4SjZrm7MsFZnYUi1qg
-	 ZkGSxjHmdaAow+LpyIaanoxFfJvHZ4HzXpCFmUbUnrncfnoeoKRJgMAAYtu+kFK7KFgTX
-	 Qi9bMKkx2AfPDieAcml2IT/0+JH2wTxqM4yDGn85mCnoZKhVLd5y+AkR0Y3oNMWWJvmaz
-	 JhRDgUGMqNbqELd6tvXcunONxlaaApEg6M3GzFYeY87cqOTgGYpyGjC21YaEJQhx1Og==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iVNbXZ3l;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796301295;
+	b=X9zbNsMVPqYKuUoIcuUAno6sUPloWQxIRc9DBuSpTQHsV64p+zfT9Jom5SqyGDroIsda
+	 okpEBxGBLOzGtCBzyRGDvzNp6TaWHrp9Aqr1LuzRjxgg7YtlNTkCuM3sqB5bup/NpSd6V
+	 Ecynxsv5+yk+pZQZ9Ci+ykS8WO05jErq5tb1ZGlpqAuW/1to9mHjlULQLoSfmJybf814i
+	 JPOoiNaC87zccO0rdny6ici9rfOmhESC2MHVj5dA4Qo1V26MF8j0yHawZl4n7XNn19l3S
+	 yClI6MrmXG99oJ9N79ujuVXesnDnu0+gtDGIj+PXvaLC383vNo7dTcnDVQDnml+7tTQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301295;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=jT7PZznG9MYUNkVvHeiNsQ6jLdKyvjbFfI+rQxDU9oQ=;
+	b=OdefQMnSTF9w3th1hAWAYeQ2sSXwDtJbtdCYM3HidLcGgiTuW3hG+MMZiGP9tEI945W+
+	 xR39pJ9Nzq2Y+d4en0dTAk7m+qopwn2+RvHBK9+i4vnLiZVa/vf1UGoto7mJhKmha5MPa
+	 2H+sVJFmmGVODY/0dMUrzUV7pG6wJOfUeGm0VF1vU907LOYYTvvw4SjeBeh8TIsJiAcxx
+	 /aDl+p9Q5t96nwkNyUm3mC/PpNz8zs2ZKcPyn8sMDUDL/xF8/z/WGuuAbUo0yBP1XLUgs
+	 AUrxg8OfeyoPCmFwhthK8fq+apZ2FO4qYhC3bf7MXP1WkveibkPl1xFH6RDtpc7QBIA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fpvgizdk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
+Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5298B606A32F;
-	Thu,  3 Dec 2026 12:33:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5298B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98CFC606A33E
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 12:34:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98CFC606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iVNbXZ3l
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fpvgizdk
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c3596f18a8so390639e87.3
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 04:34:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796301293; cv=none;
+        d=google.com; s=arc-20260327;
+        b=k5409P9KZUwbJb91lvEcXkE9a6qw8q5t4m/Kbvq8cGArs+1aQapAHSi6SHjQxI2pIa
+         jwPMuLgUYvxmpSmwbrdhtiwn7/dXkabgU399DDYIebz8RPvAnCYBufufOHUkp6i5dRo0
+         BLzRdiieAoM9YnkXsNHHyL+WMUst1UR413l+i3EnGhkuLwLi58RHytnbjv7pVmSs+J7+
+         1UPKv1JYFlEw4bhqW0vv53uyC50atVLSbQSSYUYhPNT3iNxcepaq75KjbTc4vbDL3Vcc
+         rHzUvyE9idzqyRQY6CXOqBLBTNQrERoPpvOwxOWiJLMvcxfd+BqHz9dtD3W3NZfdj0KO
+         9cKQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=jT7PZznG9MYUNkVvHeiNsQ6jLdKyvjbFfI+rQxDU9oQ=;
+        fh=EONkpT6Pkeb23gLgtWOOmcqB9QHqb/7c6vWp40cSXt0=;
+        b=M/JeD8umBkeJ5Bd915EyWIMBOV0UzRX9AzN6Ba71JRtTF4fVrhHQRIUt3X7YGQ0hcM
+         NUk87jEq8YIo3FK/c1XkDA1RWw/6sw9RHQpA1/4awyXWPAqfmohNg3GtoUm+c8AlegVg
+         Vczk8SeeU4+tt8Vew+JckRT9uyi8he1C3rSevN7I52bu3PzGbcnDboOs4JKRUaFFdJ3i
+         VEggnDygoZf6b9EdF9C2NFtWJSEa+877UBO85km91gfErSlBNeGJJngT19RV2uZIgl4m
+         L+wZRfKANAHpVLk4e5b+0kJloQSrqAeLoBQDWqndR4SHVjze3U82EGooo1c4NdZoBOXy
+         7FYQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796301182; x=1827837182;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=kI/wRQVT/fzoNb0wYRW/+wXO09VmrWKf5ftkdBLXP90=;
-  b=iVNbXZ3l6hgmG5xGsD8g1D2UIxGANzfT+RRz4H7GwMwuYmnRbULE/jlc
-   O36hIgz6wLGFgEAllSLXij5ZPkNQO9C9NJM5RlRYfdK31GKvM4ZCzaLIV
-   RXyr/z63QrA72gD/iFOMMdP0lbkdq2XL5EherAQTVdeVkNh9hgWoi/c8i
-   bgXXnY0iW6nuY1IGL60oEB8qLZsi/RtgYh8DkdfHsAEydqKFrebJviOBd
-   oSXd9KbXciamE9obDxScr3bemo3kY+WOViww4YTy2bOA+g28G1+ViPgDK
-   7iOiCtLQb63cFQ6IrPyD6BH6KS0fI56UR26VaoSP+VAJ1JHZ0V5KbAtbL
-   Q==;
-X-CSE-ConnectionGUID: BCl8zECqTE2EvFnpr6djdg==
-X-CSE-MsgGUID: FT4JF9h6RGenY9yPcv+NqA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5267603"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5267603"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:09:48 -0800
-X-CSE-ConnectionGUID: kmtw26CyTluoLoXGs+Fa5A==
-X-CSE-MsgGUID: uIWZIpFjT1ydM7xWRU1BnQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13728167"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:09:45 -0800
-Date: Thu, 3 Dec 2026 14:09:43 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Benson Leung <bleung@chromium.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Stephen Boyd <swboyd@chromium.org>, patches@opensource.cirrus.com,
-	linux-gpio@vger.kernel.org, chrome-platform@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 0/6] gpio: fix firmware node reference count underflows
-Message-ID: <axFcB-FEomsVgqOe@ashevche-desk.local>
-References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
+        d=gmail.com; s=20260707; t=1796301293; x=1796906093; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jT7PZznG9MYUNkVvHeiNsQ6jLdKyvjbFfI+rQxDU9oQ=;
+        b=fpvgizdkArW1IaadTZZ34k6zs1/njLu7vpAPHooTGrGqHZ6gaIQvTnN3cp1kOLI3m0
+         qhG/ib6QkqLrxmHEyojEPejf82Lk/av5jdEN5wj/Uk16bS6cVHacRTGrXN96Adu6cZoa
+         A5btrZuNk5KVq82htKz5n6CDNNscZF8JMFO55tX5xBoVc9Oe0HerZ5mM4ArD2jhKLCU+
+         9fEkH8pIx5GdXXSR/Yg5wmgI9DPOKt5BUz0YBO3jj/qcHMgnWzKSXdLB08KFZoXNDgW9
+         45NIwu9ttTT/PVbW5waIF9Nc27PRtQxwtl/jd6qx52/jkz4nqhQ/YJE8P4zW/TOK0y/f
+         xSfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796301293; x=1796906093;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jT7PZznG9MYUNkVvHeiNsQ6jLdKyvjbFfI+rQxDU9oQ=;
+        b=LqbnxVbfrBy7vtC2vtkrssSUGMhcUcBqskLORZulJAFjIjjP4JXA/Vb2aKg4dwM30T
+         zgZ6MzcLlvN/XTk2BPdyUtwFrd2l+s24I5uvgX/Oh00U7T4L/c1+8aImZo9xww4hWDt4
+         ALdhd+2eHXkhn3viAoQknWUcA0IMh1DyeLvw8DBh4qVdrRXmbty8Efs2exny81jlizdV
+         YB34sI6F5ea88qelmXSy613+gsglC227VVEViVglNMtnhIM4UkmFfWUn7J0pnko3/cQ/
+         r1zkRZGlcrXfSICkXc6X2ed+i0CyVHWDiLn9h7CE6+oQdRlLVCKFtBKm9TCW78eCeqxI
+         TodQ==
+X-Forwarded-Encrypted: i=1; AL+hErEK+bB9i951UgngF6dsgURHnHnj7cJvTIrxUTa95PVV9oMzWfgSG+4gTJZudnNbkFiExS5UMS4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z869Kk39WOX5D9hgiVSu+DEUzEiNrjMWutfAgyYXog5vp7UYQx1
+	mqjXx3/+j+vjP6VZvV+bzzYyuU1OysH4o9Bi/Pg6QPZjNr7MO7rywHU83sG88Q1gYA7sX3/ANDE
+	9W5MakuwdtcoKt50t5rtUGtqxyZ+zZpk=
+X-Gm-Gg: AZFdTZeQ+XlkoQCXENG/ki7KfbEdud0eIXd7Qeq1MvPbWR0T4h2ufQSHdxZCkQOlxFN
+	E/TNKEyiy/PSXamH/2yekN/xklJutZfcg8OkyyOud90BTFl8j2u6wRjGyFv5qSEepfv8e/7GsEf
+	uNJE+l7bQOgBa+cXZSn60DmuaAaarEDMSOe3KZHMXIXt5a3goWIXvs2c83A/KrALHz3ae0CbD7L
+	PuhEYYF09XKY+rXMT7lNA6Nki9P9QkUG793jsQ+2xkO8TaB+xqqicQ18ROsg7LNd0wYCES8CKHL
+	nlkIoMrIl6dyn+00/Zl1sM2VgXsieP1biHOdTfxYtzklJqBufBh7yIEtA+2lbynmspsSNf/Y3X8
+	FIfQSWDkV7jKWm2ek0bTZR4+rvr6ZJItT4jsvyFshuHLNFSIdLb2uRoSIA7RGBzSPiEKznGRRU6
+	pztAR9m2PQcBuGoRdfkpOj7aFK5vYc1JtgVBKa0+yUwNeymLIXGrsnAvVqKw+OhFQ99JbY46GEu
+	k/x1DTR8J4fcvljyQE0Fl9FqRH8uguJAKRfZGfrHzo3bSXuEohBTuFh6JyBXhvaW5PVIZnk
+X-Received: by 2002:a05:6512:118d:b0:5c0:ca1:46d3 with SMTP id
+ 2adb3069b0e04-5c37b6899b7mr522629e87.5.1796301292564; Thu, 03 Dec 2026
+ 04:34:52 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,63 +106,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <20261202080227.898512-1-yusq77@gmail.com> <20261203092101.63850-1-yusq77@gmail.com>
+ <20261203092101.63850-3-yusq77@gmail.com>
+In-Reply-To: <20261203092101.63850-3-yusq77@gmail.com>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Thu, 3 Dec 2026 13:34:40 +0100
+X-Gm-Features: Aa3M54qBTbYEVWTmzctWGok2P1BvBkMomBBALSPa2Z_zn-c_p0isnDLcStFHTxU
+Message-ID: <CANiq72kVm6BS0XHfmExVWgqsKxRaXvQzTAhGraVCWQ=TEEG=hA@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] rust: time: add KUnit tests for Instant Delta clamping
+To: Franklin-Qi <yusq77@gmail.com>
+Cc: Andreas Hindborg <a.hindborg@kernel.org>, Lyude Paul <lyude@redhat.com>, 
+	Miguel Ojeda <ojeda@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+	FUJITA Tomonori <fujita.tomonori@gmail.com>, FUJITA Tomonori <tomo@flapping.org>, 
+	Boqun Feng <boqun@kernel.org>, Danilo Krummrich <dakr@kernel.org>, rust-for-linux@vger.kernel.org, 
+	Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Frederic Weisbecker <frederic@kernel.org>, Anna-Maria Behnsen <anna-maria@linutronix.de>, 
+	Georgios Androutsopoulos <georgeandrout13@gmail.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 10:45:45PM -0800, Dmitry Torokhov wrote:
-> Several GPIO platform drivers attach a parent MFD or underlying protocol
-> device's firmware node to their own platform device using
-> device_set_node() without taking a reference. On platform device
-> teardown, platform_device_release() drops a firmware node reference and
-> removes any attached software node, underflowing the parent or protocol
-> device's reference count and prematurely tearing down an attached
-> software node.
-> 
-> Assigning gpio_chip.fwnode avoids mutating a registered platform device
-> during probe. Calling device_set_node() with fwnode_handle_get() leaks a
-> reference on re-probe (unbind/rebind, module reload, or deferred or
-> failed probe). Using platform_device_set_fwnode() (introduced in commit
-> 8877c06885ce) triggers a WARN_ON() when a secondary or software firmware
-> node is already attached (such as an ACPI MFD parent with a secondary
-> software node, or any re-probe on a software-node parent) and does not
-> exist in older stable kernels. Taking a reference on a shared primary
-> node alone also does not prevent device_remove_software_node() during
-> platform_device_release() from detaching and putting a shared secondary
-> software node on kernels lacking a shared-primary driver core fix.
+On Thu, Dec 3, 2026 at 10:21=E2=80=AFAM Franklin-Qi <yusq77@gmail.com> wrot=
+e:
+>
+> +    /// Build an [`Instant`] with a chosen nanosecond value for boundary=
+ tests.
+> +    ///
+> +    /// `ns` must be in `0..=3DKTIME_MAX` (`i64::MAX`).
+> +    fn instant_at(ns: i64) -> Instant<Monotonic> {
+> +        Instant {
+> +            inner: ns,
+> +            _c: PhantomData,
+> +        }
+> +    }
 
-> Commit 6dbe6c07f94f replaced gpio_chip.of_node one week before
-> gpio_chip.fwnode was added in commit 990f6756bb64, making
-> gpio_chip.fwnode the direct mechanism for passing a firmware node to
-> gpiolib. Leaving the platform device's of_node unset also keeps its
-> uevent MODALIAS as platform:<name> and avoids pinctrl_bind_pins()
-> conflicts on rebind.
+Can we use the public constructors instead? That would solve what
+Sashiko points out and would give you a `debug_assert!`.
 
-I'm not sure how it's possible. If you look at the Git history you can
-see that 990f6756bb64 was the first one followed by 6dbe6c07f94f.
+By the way, unrelated to this patch, the `from_ktime` constructor
+doesn't check the upper bound because it would always be true, but we
+could add a `static_assert!` to guarantee it:
 
-> Update arizona, tps6586x, tps65910, twl6040, and wm831x GPIO drivers to
-> pass the firmware node directly via gpio_chip.fwnode while keeping the
-> platform device as gpio_chip.parent, since MFD core already propagates
-> any parent ACPI companion to those direct children. Because cros-ec
-> sits behind an intermediate cros-ec-dev device that does not propagate
-> an ACPI companion, set gpio_chip.fwnode explicitly in cros-ec and keep
-> attaching the protocol device's firmware node with a devres-managed
-> reference cleared on unbind to preserve acpi_gpiochip_add() behavior.
+    static_assert!(bindings::KTIME_MAX =3D=3D bindings::ktime_t::MAX);
 
-As for the series, 5 out of 6 are the culprit of my single commit (sorry
-for the troubles), would it make sense to combine? Otherwise it's easy
-to have one in some (custom) kernel and not others.
-
-Nevertheless, I am okay with this approach for backporting, but I think
-the problem should be solved in MFD core or platform driver core.
-
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Cheers,
+Miguel
