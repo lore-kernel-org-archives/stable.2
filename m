@@ -1,55 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267402;
-	b=UG8VYnbcpPaMWGQKS2kmLsNwwcX0mKiUoldNtAZbXUDZKVix/N/B4n5SYihJ5OSu1bI+
-	 ouUhldOdZ5CS/rlP8jliszRYXVTRs4fIs71nFaAGnn/eq1h5y8wcd1BkLWPk99tyWQFVs
-	 /O5EaPxeza056w+gbN0ZXH405mi93dptw2tzdT+p7rGjaDkUE3+iUzQeV4OJWPzS5Nn05
-	 T1EYI9MS/pLxAOHcVVgS62DtWOFOykKuumk2w+aBlIB0hca4QwqCLzDOA8sLcz458TddF
-	 VodVY1KEGcX/Kj05GwYsQEdmYG69RrIDAp5pXbZ3kTM+52pvD3jnsuo6wnMzzXT1c3A==
+	t=1796268594;
+	b=uKG7ob5fjZ0L36Wynw45yZbuFJdzJLHLQhyMRRVnKjP8bY5sOfJaMW0NyN7eONGq2qtA
+	 5S2f09gkYZWrLsyfziF1K0qKGjX4tTBAmVyQjT2p4FV4tVfMXbSkph49fhHa1Jr+lEf+5
+	 Odm42JPKEH/y5EVssYCrRXg5cArYFgWQs3YT9DModdzDQjGuhfqNd2wyy/0F+NjvMufqY
+	 frzW1PXnE2o7IDteFCWfUAeYyBfvlwGi50K/EtM9qmKOr74mQLgCUO9prnNK5lxKBb8nZ
+	 Btnh82wYybYIno/p1a7q0w1pw7sX0tCZfGePGfpTWrfvof3U5AOFgpGvHeHHp1NUoMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267402;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rBjKJ7ex+iRFSbzrOPfvPE3PmYmB9WoLhbxIUF0nzd8=;
-	b=dD5WOvmWHruA02qRXmDT0FRqi1bXUpLCfGcm/CfgiNFEH9r5kRsJNUywVQ6+PQKXVqD+
-	 +e4pc5k9+VAAuVF5Su88MtOzNysd8rujlLtPoB8TTgoXEPrR3rRrd9vGFxPz8HBcjrMv3
-	 bj3JYdrCutseMNss+ijYJsawIb34k5WiezF2KGmQb78xYqEnCYvq5SnAlRAwsoDKOpTBH
-	 dvGJKxlf2VwZ/eFnBJqJV+U4sn15WOtM8pXCN1+Zvo1P1kcnlNRms3VpxVFl3hiMAhOJK
-	 eyT7ocp7Thiufra+lsJiU5v+ei+wA/j6PZuITjea65sojem7ZV3SAJ+mpUT4XkH0NAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796268594;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=CLdg7x3B/2C6i6pM159gZWVWvAx11KOoJGgy8HjT1P8=;
+	b=eZGAtC6QNYm9i8HVdtxiv1/HjeOqUgxfMIAVNcGlPnzNqtTQmJ013fr1tRyM/dJQz2z2
+	 Ih9++J4apv8/ZThqvCM8tSrHl+YRBP01X8nSSukZZpXA/Tbi+pqLegQ/sg2/xetiEp2U2
+	 8Kj9X1VrPvslfS+72EJEN9XORl2ZC0s7LoPB905SrSEZFWozwkkxLtjB7gcpcRlb1AiUx
+	 5d9J4cWmVTE1I9iiPlDIBWh7+PzH+EmBk/vv2tUTVg/SKohZWQsvYl+vePCTTkWIr5tBK
+	 FI/QO5tQ6f/ZjJY2Pdy9AIDL79nT3aqj2cA6sg2oWDvywjRsUygm6oQEn0xWEsYKlAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fU0oxoq0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bGT1y0mQ;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2E59606A32D
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 03:10:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C5BD606A322;
+	Thu,  3 Dec 2026 03:29:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C5BD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fU0oxoq0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A1B01F0089B
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 03:10:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267401;
-	bh=rBjKJ7ex+iRFSbzrOPfvPE3PmYmB9WoLhbxIUF0nzd8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=fU0oxoq07+FhYKcKOqea7i7SgPj3PeHxDKFD8CmipDPNTfELzzmxv3vor5+Kegbfo
-	 a7gcmJ7qGqeKRu9iQiBNtI3ucMrn0+l5wAdf9BzU8kFpLi1R3z4blsh8MMshp3CdC+
-	 2LjvxAc7rzZRDB7snSHI/SZjgvDsmKcLk7ItTlaupgYAUpxtnNDXE7bOf/us2qQVBt
-	 Gq4rQspjLytO0vvddqX4NJhiEKXoyezQElgBVVuDa2mvXg0kLKWs3whf0ly8z4xN2p
-	 QheZPIVMwtWwiq3al5Fl/rvQjCwuoyWcs1UFxaGunA1cbox4TZOsMpcQAfgSvTjkeo
-	 pLZr57topPBMw==
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so20680991a12.2
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 19:10:01 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG6Pxxyce3TU9baoylMtSOtKu5F/Uoyv+/wpS/7MlFH/fwtKtWTiGRWPkTRLMEN81iMTGLPO0Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Uft050fX5231mS8tcbCxh+ht1TVXd5BUKajjqftzOEBjvqcuG
-	C3+pBf3I/1dMLxiMU2wB5vSLgl7DlcbpsuFTr+H9WZHGImWi1d06mvlgqZNTKesFI8e3t40RJZJ
-	XO5PPcpvv7G4pg7GbuwCXYo5JCv+zW4k=
-X-Received: by 2002:a05:6402:4593:b0:6bc:786e:7cfb with SMTP id
- 4fb4d7f45d1cf-6bc786e8af5mr2293052a12.33.1796267400064; Wed, 02 Dec 2026
- 19:10:00 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bGT1y0mQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=CLdg7x3B/2C6i6pM159gZWVWvAx11KOoJGgy8HjT1P8=;
+	b=bGT1y0mQqF/5NAJHXHjRIvCJagKUZdAmhZKcT8JieZ0wp/D6+75DKQGA00WPrw
+	4cGwG4hTbWeFoU9ZGhuM8DqhQnpU4xOT7KvKLoAFdk2Pu/l9bQuSwvhgM3yHaqpH
+	hfpF9pew2FVxEwvj7H+AAk7gcAQlISf5zFu5IXMWmm8FQ=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3XzIJ4hBr21e5Mw--.61753S2;
+	Thu, 03 Dec 2026 11:29:14 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: vkoul@kernel.org
+Cc: Pengpeng Hou <hppiscas@163.com>,
+	neil.armstrong@linaro.org,
+	mani@kernel.org,
+	heiko@sntech.de,
+	linux-phy@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Michael Riesch <michael.riesch@collabora.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] phy: rockchip: samsung-dcphy: select REGMAP_MMIO
+Date: Thu,  3 Dec 2026 11:29:11 +0800
+Message-ID: <20261203032911.55819-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,38 +69,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203025641.2002830-1-chenhuacai@loongson.cn> <77279163261f17aff1ced93152c4ca5d68102c85.camel@xry111.site>
-In-Reply-To: <77279163261f17aff1ced93152c4ca5d68102c85.camel@xry111.site>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Thu, 3 Dec 2026 11:09:49 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H6=h-7bi=t9AqOyVK0xbuOY66qXYazWiPqWLpnc-S_6Eg@mail.gmail.com>
-X-Gm-Features: Aa3M54pnRdilJkpy1xFQNx38zyQR4kXYJj0672Qbr2UWb48Fhk0QWwaY55DQADw
-Message-ID: <CAAhV-H6=h-7bi=t9AqOyVK0xbuOY66qXYazWiPqWLpnc-S_6Eg@mail.gmail.com>
-Subject: Re: [PATCH] LoongArch: Detect WriteCombine (WUC) instead of config
-To: Xi Ruoyao <xry111@xry111.site>
-Cc: Huacai Chen <chenhuacai@loongson.cn>, loongarch@lists.linux.dev, 
-	Xuefeng Li <lixuefeng@loongson.cn>, Guo Ren <guoren@kernel.org>, 
-	Xuerui Wang <kernel@xen0n.name>, Jiaxun Yang <jiaxun.yang@flygoat.com>, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Tianyang Zhang <zhangtianyang@loongson.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3XzIJ4hBr21e5Mw--.61753S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uFWxCw4fAF1xtw48Jw17trb_yoW8Xry8pF
+	Z0ka4UGr1fGF48Aw47CFyruFWFqwsxJrW7Jr4UJ3Wa9rnrZryxC3ZY9Fyjqr90yr4kAF42
+	yF9xKa4xAayUArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUU8n5UUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QqZYmsQ4gpBuAAA32
 
-On Thu, Dec 3, 2026 at 11:08=E2=80=AFAM Xi Ruoyao <xry111@xry111.site> wrot=
-e:
->
-> On Thu, 2026-12-03 at 10:56 +0800, Huacai Chen wrote:
-> > PCIe host controller from Loongson-3B6000/3C6000 and newer revisions
-> > of LS7A2000 supports WriteCombine (WUC) now.
->
-> We've accidentally enabled WriteCombine in AOSC OS kernel configuration
-> and we still observed display artifacts with AMD GPUs and crashes with
-> Intel GPUs on 3B6000/3C6000.  I don't think this is real.
-Cc + Tianyang.
+The DCPHY driver calls devm_regmap_init_mmio() but its Kconfig entry
+does not select the MMIO regmap backend. Select REGMAP_MMIO so that the
+backend is available whenever the driver is enabled.
 
-Huacai
+The issue was found by our static-analysis tool and manually reviewed.
 
->
-> --
-> Xi Ruoyao <xry111@xry111.site>
->
+Fixes: b2a1a2ae7818 ("phy: rockchip: Add Samsung MIPI D-/C-PHY driver")
+Cc: stable@vger.kernel.org
+Reviewed-by: Michael Riesch <michael.riesch@collabora.com>
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+Changes since v1:
+Add the stable Cc and Michael's Reviewed-by.
+Previous version: https://lore.kernel.org/r/20261130131402.81012-1-hppiscas@163.com
+
+Codex assisted with patch preparation and the changelog.
+Current review: Codex (Assisted-by: gpt 5).
+Static review only; this revision was not built.
+
+ drivers/phy/rockchip/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/phy/rockchip/Kconfig b/drivers/phy/rockchip/Kconfig
+index 39759bb2fa1d10ca275fa9e449199f0a43d3e82f..0b9be5a2b81529ab218f9a229976c5cddf240202 100644
+--- a/drivers/phy/rockchip/Kconfig
++++ b/drivers/phy/rockchip/Kconfig
+@@ -88,6 +88,7 @@ config PHY_ROCKCHIP_SAMSUNG_DCPHY
+ 	depends on (ARCH_ROCKCHIP || COMPILE_TEST)
+ 	select GENERIC_PHY
+ 	select GENERIC_PHY_MIPI_DPHY
++	select REGMAP_MMIO
+ 	help
+ 	  Enable this to support the Rockchip MIPI DCPHY with
+ 	  Samsung IP block.
+
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+
