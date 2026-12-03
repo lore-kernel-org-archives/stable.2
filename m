@@ -1,55 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298131;
-	b=HX6RWu9Acgkm1S4dAXt1Y6akiGjGf986PtpyN5nxgr+vzZNYVDypwRsikoJJMqcyuejH
-	 21+l1oRaKk+KzbfFo5mSbAXDyhqFjcGKoYQn7+SWl4OLuiULXNASayyTcYdomjh+uWUxv
-	 nFMCNYXkLurR5sjgkORjklyXF3QwV0lpYDMt3LFmPB4E+erRZepDgvMq70swTsb5FH/ld
-	 RodLfd8Aq+F8NNcREh2n4bg+gzWczT6ueJvMQmYMYWACPsB+H242MxifJUBkaPqPA7SVu
-	 BFLOUJ9tdtl3uML/m8v4TG+yOWnD1HZs094vIDlrY/VCtT9K20FCjcNRZaSGGg6hurw==
+	t=1796298155;
+	b=rM/nzqR/76hqc6oOdxYKla7A1Qj6Op7q/YYGjkuaFpEhMUt6njjUtfOmj04U5oV4//KI
+	 S0HEB3oH2naQK0E4bQ7S4TGZL3JildWAh5u4PrQ5XtK0TjQ/cv1KZLpyLsNPWhSDgo1cN
+	 0PWuFWnomDN5BnTlYx2cON4Lyfd9dbvZxzQRruoJlsEl1n2hAM5O10PAjSnN2W+3YvSRv
+	 ovlR/1vmIvdWZozUd/uUMnkZdsYdDl8sbNEVehzSqMO7uJqkkPYMojVNkH8B9/riAlY9g
+	 Jzc3g3b/UBx+v9BG+UoqXRgoJnoppXSP+DU7/8pIvhxMbuxhSJsM2tMZwHfhJVwqQDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298131;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nNw86f0FHiEE0bONuwJtub5+RVXBPgsNLoUpW2ERZ70=;
-	b=jYsN+XcnYjnjL2wWn0x5TsDNIj1+BusDi3Rrj+3FF4zgJCGPrQW/sS7euHTiDopPqX/u
-	 WZEu3ZMyYtVemsIToOCevWWTPMzIrBoVF8wh0J+rT1i6lkcol8dfUgbkg2nC3T7481DDY
-	 lxKIWPDz/Ay9TGnzmPp2cv0LImCMDM70zr37RmXG1rx6/qsHEeW3j1L2Bv60VIvCIw8HE
-	 bUghUIvoo9kSbmWDppchmR00KAogsFVq527rGqUSgQ4Rm9fJgbJWMIn8txr10mEucftUO
-	 uJS/SoMoROeoTW2WAaWcu82NM+elSk1XJx50wETw5XAArNIse4KMOfthRs1iOFplErQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298155;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=vHwjfvsYxO6LrG+p1d+nc0iDGYiqFBQEcu685eufZ4E=;
+	b=FBt3c6ekEIc72ZidmrG9NbeLspuBLSn91nzUcI00CZ1aukpj0znDd7E51CW/mjjPO5Xh
+	 xy3UO3Ynui9ZlYyk6HWV67eHwmmAoNcQlYNWWzyABqvfkJ69q8wi38BH+PEKOL//gRV93
+	 zMZ6WSF76gsM+vrEEwya0QKYfqZwV42rB9ATfz8Icm0dD+VZjOqs5HjK5t/XkE6RmuoMH
+	 09bsc/LS/V85Q3bA+GVQ8uArrj/Su8T6N1y44QIs1sjNAtPO5vnm8veFDSAkAl0KEtGfx
+	 KntFzlDB1WxMz45JrO4N5x5C54U5VF4rVQHBpuJD8omV1lYSDUdubT7vZLJ8v77MiEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSkQD5R+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBPsd+Vv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3188B606A33C
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 11:42:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEEA606A322;
+	Thu,  3 Dec 2026 11:42:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSkQD5R+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2CFB1F0089B
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 11:42:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBPsd+Vv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDE6E1F00896;
+	Thu,  3 Dec 2026 11:42:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298130;
-	bh=nNw86f0FHiEE0bONuwJtub5+RVXBPgsNLoUpW2ERZ70=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=jSkQD5R+4bQMUlNpQ0pJshIqxCQpQkyLV9xkAgTJAPvtUcizztT0lRXvTfrJxqagz
-	 vji7H+OrC+1Mxb7jUtOEAWpiDq7AmvATgecvitnn3sZqjVMQ3QVpW1hFGdgFFcKY0y
-	 k/okVnEX03sCsYStnR/tAnCMStiL1xn5vTPYCgz81RraN5xZX0XIIoHTUEd9ySaYpp
-	 qsGIbZu/JXDGK0AnEVsDYfxqVAui3VHfLSzo95gZUwpMQ7l2pN/mQbM/ARgrY/hdLM
-	 SR4NlhyXrrYDXwV4eTQSy+dOHtCLlgtWv8IZ4uIQ3GnwpVE3/rgvGtzmCtLpD8IgpG
-	 ETpNQgnrAlKuw==
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3afeb9b1549so12228941fa.3
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 03:42:10 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHMpL3WxxDXq5yvIoSBKI7mJB39oQNNEIPNpjeSW2WgdyFtJTsYRS84NOlJ8DfhXwqDGFmOOmQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ycidBTaGMpFgDhQj1XtSYMjPVHaERFt0vKKv93179L0H+dB4s
-	boGyPRAqreN1Kd0IsL/S4MLGQ2qdVPp1xxNuUNLQK4vhNr5Gz9bz9TVFgD52Md1pmnLFpSM1RLI
-	QAQzVSpGNIBrxzPjgfrfue2FLOpwEILg=
-X-Received: by 2002:a05:6512:2313:b0:5c1:a403:60f with SMTP id
- 2adb3069b0e04-5c1bc802107mr14362204e87.39.1796298129182; Thu, 03 Dec 2026
- 03:42:09 -0800 (PST)
+	s=k20260515; t=1796298154;
+	bh=vHwjfvsYxO6LrG+p1d+nc0iDGYiqFBQEcu685eufZ4E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=TBPsd+Vva24jZg31rMcos/gjAFidNbQy4hgfAbzqG1Is4j9N7FBw17bC8rtgmyL/G
+	 Jm5EXumU8w6ZJBK1ankA3Nx/vkpbFxBF3zClvBjgIn2IUqkRFSi6Qz8BSiNtsst63n
+	 +MkWKz5V0NeJFORKAuBTZrzkCGvWR33RzCcljSLAhaUr1VpO5eLf6acRQlTe4VOfLT
+	 955iy7g8qK+Me1DPOsMpm0ZLT0xuKe6WEmTZdIi/BfhmmxTvYsJL4HCfs2p72SnUpb
+	 iVb8ZxJv4sXsx3KR4sqSZpdjobikI16jDwVhqFEl/Ai2769GTywR5BOSg2u4aAsu2+
+	 c6TK3ph8rozOw==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Thu, 03 Dec 2026 12:37:42 +0100
+Subject: [PATCH v2 19/35] hugetlbfs: recheck the vma range after the lock
+ wait
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,65 +53,143 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAGyO31sRCoq3LXVAM2fMbQR5HUv5X0_g+NMW3poOEVqc2h9=4g@mail.gmail.com>
- <2026-12-01-1-daily-reply-0028@kernel.org> <CAGyO31viq_3Eh1hq_4EEOL24WHZNomH8P=9HojzSoJbVdpBZGA@mail.gmail.com>
- <CAGyO31s6PVLZsAKZZVnAGEO43bYY9T6phmVizAz3_t3uiwK6fw@mail.gmail.com>
-In-Reply-To: <CAGyO31s6PVLZsAKZZVnAGEO43bYY9T6phmVizAz3_t3uiwK6fw@mail.gmail.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 3 Dec 2026 12:41:56 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gTmDTNnRTaqH_v=KQQwHZB7AP6scRCA2HTA=5CCZGgMw@mail.gmail.com>
-X-Gm-Features: Aa3M54pG3fP4NmW7vpJvgDEmBZGmSVTzoPNL1uS5PcIk71l_IzdH9K1MnhF3Fxc
-Message-ID: <CAJZ5v0gTmDTNnRTaqH_v=KQQwHZB7AP6scRCA2HTA=5CCZGgMw@mail.gmail.com>
-Subject: Re: [REGRESSION] linux 7.3.6 adds +8.03s stall before start_kernel()
- / first printk on MSI Modern 15 H AI C1MG (worked in 7.3.5)
-To: V SS KARTHIK <vsskartheek@gmail.com>
-Cc: Sasha Levin <sashal@kernel.org>, Greg KH <gregkh@linuxfoundation.org>, 
-	linux-efi@vger.kernel.org, stable@vger.kernel.org, x86@kernel.org, 
-	regressions@lists.linux.dev, rafael@kernel.org, linux-acpi@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-hugetlb_fixes_2-v2-19-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+To: Muchun Song <muchun.song@linux.dev>, 
+ Oscar Salvador <osalvador@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, 
+ Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
+ Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Andy Whitcroft <apw@canonical.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
+ Christian Brauner <brauner@kernel.org>, 
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
+ stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3507; i=david@kernel.org;
+ h=from:subject:message-id; bh=fsby/Jlwf4Bn8yO3DsIbp7+ZSMAF0X2gp8pZgwcjTEY=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6plYz9osC35mPHrfINufzpzaVeq0CQlKztuntuNO
+ ZGcnakdpSwMYhwMsmKKLEHB9w1evlxXW+3Gxwwzh5UJZAgDF6cATERwCcMvZhahM3VNV71FDyh+
+ 93qXIqS1csnLE9L7ROV5JkZ+YK7bwMhw6tPifeG2fqUi7xe5vfDbwzgl7Lv37AdBe/LN4ye12rs
+ zAQA=
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-On Thu, Dec 3, 2026 at 5:27=E2=80=AFAM V SS KARTHIK <vsskartheek@gmail.com>=
- wrote:
->
-> Hi all,
-> The full dmesg report is attached below.
+From: Chris Mason <mason@kernel.org>
 
-Did you apply b91ad39f29ce on top of 7.3.6 as Sasha asked?
+A hole punch or a truncation of a hugetlb file that races with a split
+of a shared vma can lead to a use-after-free read of a page table, and
+to an MMU notifier range with end <= start, which trips a WARN_ON_ONCE()
+in KVM.
 
-If so, please send a boot log from the same kernel with dyndbg=3D"file
-device_pm.c +p" in the command line.
+hugetlb_unmap_file_folio() computes the address of the folio in a vma
+and walks the page tables to unmap the folio. As free_pgtables() unlinks
+a vma from the rmap tree before it frees its page tables, i_mmap_rwsem
+does not protect page tables outside of the vma, so walking them can
+result in a use-after-free read.
 
-> On Wed, Dec 2, 2026 at 9:03=E2=80=AFPM V SS KARTHIK <vsskartheek@gmail.co=
-m> wrote:
-> >
-> > Hi Sasha,
-> > I will look into it
-> >
-> > Thanks
-> > Karthik
-> >
-> > On Wed, Dec 2, 2026 at 7:19=E2=80=AFPM Sasha Levin <sashal@kernel.org> =
-wrote:
-> > >
-> > > > git bisect between v7.3.5 and v7.3.6 points to:
-> > > >
-> > > >   d201427d0319 ("ACPI: scan: Stop calling acpi_bus_init_power() ear=
-ly")
-> > > >   (upstream 2f4ddf2bd1ba)
-> > >
-> > > b91ad39f29ce ("ACPI: PM: Avoid initializing power management for abse=
-nt
-> > > devices") is a fix for the commit you bisected to, and it is queued f=
-or
-> > > the next 7.3.y release. Could you test it on top of 7.3.6?
-> > >
-> > > If the delay is still there with it, please send the full dmesg of a
-> > > boot with initcall_debug (the journal log doesn't show where the 8
-> > > seconds go), and try mainline as well.
-> > >
-> > > Adding Rafael and linux-acpi.
-> > >
-> > > --
-> > > Thanks,
-> > > Sasha
+The rmap tree walk guarantees that a found vma spans our folio. However,
+when we have to fall back to locking the vma lock first and drop the
+i_mmap_rwsem, we don't check whether that is still the case after we
+acquired the vma lock and the i_mmap_rwsem. The following is then
+possible:
+
+    hugetlb_unmap_file_folio()          __split_vma(), new_below == 0
+    ==========================          =============================
+    hugetlb_vma_trylock_write() fails
+    i_mmap_unlock_write()
+    down_write(&vma_lock->rw_sema)
+                                        vma_prepare()
+                                          i_mmap_lock_write()
+                                        vma->vm_end = addr
+                                        vma_complete()
+                                          i_mmap_unlock_write()
+    i_mmap_lock_write()
+    vma_lock->vma is not NULL
+    vma_offset_start() >= vma->vm_end
+    vma_offset_end() == vma->vm_end
+    hugetlb_vma_maps_pfn(vma, v_start)
+    unmap_hugepage_range(vma, v_start, v_end)
+
+Similarly, a split with new_below == 1, where the vma keeps the upper
+part and vm_start and vm_pgoff move up, or shrinking the vma with
+mremap() can leave the vma not covering our folio.
+
+Let's fix it by checking whether the possibly split vma still spans our
+folio. Add a VM_WARN_ON_ONCE() to highlight the problem that was
+previously missed.
+
+This has medium urgency, as this is triggerable by unprivileged users.
+
+Fixes: 40549ba8f8e0 ("hugetlb: use new vma_lock for pmd sharing synchronization")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: adjust comment and description ]
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+ fs/hugetlbfs/inode.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+index 9b2c61339f830..db2af960ee7dc 100644
+--- a/fs/hugetlbfs/inode.c
++++ b/fs/hugetlbfs/inode.c
+@@ -439,10 +439,11 @@ static void hugetlb_unmap_file_folio(struct hstate *h,
+ 		i_mmap_lock_write(mapping);
+ 
+ 		vma = vma_lock->vma;
+-		if (!vma) {
++		if (!vma || vma_start_pgoff(vma) >= end || vma_end_pgoff(vma) <= start) {
+ 			/*
+-			 * If lock is no longer attached to vma, then just
+-			 * unlock, drop our reference and retry looking for
++			 * If the lock is no longer attached to this vma, or if
++			 * the vma changed and no longer covers the folio, then
++			 * just unlock, drop our reference and retry looking for
+ 			 * other vmas.
+ 			 */
+ 			up_write(&vma_lock->rw_sema);
+@@ -456,6 +457,7 @@ static void hugetlb_unmap_file_folio(struct hstate *h,
+ 		 */
+ 		v_start = vma_offset_start(vma, start);
+ 		v_end = vma_offset_end(vma, end);
++		VM_WARN_ON_ONCE(v_start >= v_end);
+ 		if (hugetlb_vma_maps_pfn(vma, v_start, pfn))
+ 			unmap_hugepage_range(vma, v_start, v_end, NULL,
+ 					     ZAP_FLAG_DROP_MARKER);
+
+-- 
+2.56.1
+
