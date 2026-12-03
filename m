@@ -1,49 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323533;
-	b=MwRYCqbcgMf7dTVAjUz/4y/1OY4r0e/nL6mqinElu7sFNugXtZOyPT7/qTqWwPNlFwXh
-	 pVI8U4Pksg8ZDDzOnV7AaOaoXcT3UOOKy2jYFwPkMsl1cz5FNrs9bXq/kY/CAzpuaeBXY
-	 qb3xr/v/ytheUBNInRsBANWXR+PvLEIwSXSpXH1N1kjjIVyVkdPunycZiK8qCsWk2eWo9
-	 ipXBWMqGXEZJf044jqDKRESHGxr5evqX95ytrLm7vSoZC+QLGLjxh7I7rR80DaRkZkIoz
-	 UCOXLA3eO+a6JGKrqt5MTCIqH5MYbf+qwSjhpcB0DEb070whJoFgvsua/UffDf1c8pw==
+	t=1796323573;
+	b=bBMkoQZjg5s7MNAp4nqHUqzTeEy40mKEvdJhHYYz+3DMVtrm2RKVQrF16fvCA0jRNBOj
+	 82vAsNU5mFG4kjkbA/SlQ0kq/s36hz+BnApaJKReyr3XrBL13FzVudwXcYOE6Wme7o2ho
+	 lMEEOGOFQdBhZo48SOWAci9cxboyzy2/8S84zqzrOtzCybpqI7oVmIyMoZCWJrjAnsCIn
+	 ZN1h2jSJ1WaJfdJ9VNtbvMeAiU3pDKX2bhfKRnktA03pfAm2YjZuWOW4O0AZdv/tuEvEf
+	 coJodQTWr/aV0DBJ1jxjdpRGHlUGfLsG13obRuP8kYRtRUz9/sKVs+U36l/54Ahl86Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323533;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=9fN1imcPNMA9sa7LQ5xbkmQgu0GosUB8v3s58QPXWTw=;
-	b=DMep8MTHU49pyH7Dr8scbBp1Q13Gzz2JRNGiDL0pI0juWnSAen3/NJHB8UvyGDpE4eUu
-	 /+8q/Oaxj5uleD/2ekk8ZBGjUGn6Ya9lfcnSnz+UhCLPug/+9KSu2T9NAlJh9D3r5WAxU
-	 PidsfwelyxIAjdM4OWc9y4MB4vEZuF2vPXFgPnWu1ZWSDvM1n5q7VPI3YTsighV1z1VG2
-	 mTNEk6E3YuNQ7t17azf8jyke2xewrmm4afnVsA15nDhptbgUYxdoW3DChNWEWt3NzkeiM
-	 yv6afjUm7s3JvX/W2Y882ko1nAokF87sWFBB6EMY7P7pXkv1zBwSWvrMnsQ93uZPSeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323573;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=sM0KvXi2EpTqxxS+zbYevIm1ETJLbxJtzme16oiWGNI=;
+	b=XGLe1TGnHZhZxF9QPCXohVW8DQxntilA4kA796twOFz+NkXOcv86cNpNDcWKwDq+C0+J
+	 fXsO7XMQpE9BeSsWkCcVxm3gYz1utdtDVBCAO15L/2VCVIXctUVY5KNrajIl6RbOUZQIX
+	 VTfTy7Cyw8i3yebKdiZmM/xsGEjDg4XpGkb2Qobyu8LrRAOXsh3JPKB/rR/KrXNUY8VhX
+	 CzrYL7T1jB5eqrV0IkHoi8Lg7OBZjvUr/RUI8E3S8Zg7YqNSmd4QgdJP8sqIJmFNpYujb
+	 m1xEKl0ip3mPY7OuJZNAwC3vqbkqIWpyp6rcc74nbrGDy0sYwMO8zVnDypfE4+RuUoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm3Ir11R;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UFzPaBlU;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 993A3606A32D;
-	Thu,  3 Dec 2026 18:45:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CDFA606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 18:46:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CDFA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm3Ir11R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9A201F00893;
-	Thu,  3 Dec 2026 18:45:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796323533;
-	bh=9fN1imcPNMA9sa7LQ5xbkmQgu0GosUB8v3s58QPXWTw=;
-	h=From:Date:Subject:To:Cc;
-	b=Hm3Ir11R511GOeDsSkhj73xI0ovGFzDw3fJZFOK2VrOqjJgA4tM4b8qR5w5qnCu4S
-	 CeVkzmAZn9A/ICOZscvUL2ofFM6paB6Zo1zA5MEnAZPQJSpPmm7M/djT3R0aMoGw7x
-	 nKwWlZ2vOMUcfwrkfXt2av8GJ7otKC733yRAB4V7yoJ3nrFSZrhOLUqAPVYyZkNCbC
-	 v+wEQohKr4BK+J9kSLbFRtN6CKJL0J9tFbvngfN5BFQ2F2RkE0yeyeFkL8TTzkiKT0
-	 ibv53pVurQFqEmaOknAB5DUH57DgsPEyqjs5jEHXH8WMRY/xo5B7iAUg1feQSo7THf
-	 cqAGVpjpAw2uw==
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Thu, 03 Dec 2026 18:45:24 +0000
-Subject: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on
- user fault
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UFzPaBlU
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso1066635e9.1
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 10:46:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796323572; x=1796928372; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sM0KvXi2EpTqxxS+zbYevIm1ETJLbxJtzme16oiWGNI=;
+        b=UFzPaBlUeZKY68+8jcRfD29Ev3RFOtYy4X7GDTKUp8U41Y9HwwA/Sxr5+6rHw4vmXI
+         A03+uWS0I8mDv/KpKp29JCFy2Jh15xIhghZzUGFEjvK7qMHUa5yBUGy1A3bM21Uol8TQ
+         mhF9XvpE9AsxCtBHB/4GjOaUBdoAWr0S7mvZpzt5aGgBTvrjMf2VRWUQivtlhB+gDfOz
+         g81VBZT9zTpLJYbfFfRNS4fsDDXvII0LQNYXxxDIfy6IuXFpbqnDwsC6MnshDtSq0sAs
+         rC/eJKKj+pEhFsqspgUXeTQTv4v/36yo/TptzLY3orof/Ni/FDGbn2M4RTyJPNFeKOzE
+         07Cg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796323572; x=1796928372;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sM0KvXi2EpTqxxS+zbYevIm1ETJLbxJtzme16oiWGNI=;
+        b=hQ/s/hoPuzVn/8bNfR2aGyuPWP9gZRePdqChsRNnEmf45RS3d2znvj1CXgBvQkTWun
+         aU0PbtW3rNLoghSjmJkaSGxWu6Gp+TrZ/S/9rHkel4VQ5sIGAgTS3/xUwluJ4TQoYT0V
+         RBptwzqg3Md8b6Kbt4KOc12WdJkIC7og+DL3qxldDAhuSHVAbFhnDGI2CFzmq3/ER7dB
+         aLeh3ng+4+fOtbcspwCv0q8oJb0GkcJtUeT1+7s2wy9xQVuoJrQFTgHXud6Yebna8n0i
+         9ar0x91qLlJsaDNfLrPWQwpmz3wXgP3gm25ZQQbbYC8jP5EmuXTiWkgvKQXgneuHW/yI
+         /kJA==
+X-Forwarded-Encrypted: i=1; AL+hErElmIawU9ZqRa8sFObx9tIGpNGjT5dIO147xw9JNhvkElGscvOesWARsoJylAQMA5qarO6IyPM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/UNfW1HNIY2iw+tFAFIiv4mYQ1aWSXA89KqZJakv+HZBpKYohz
+	LsT/WB6iZPKAe3J4Rz1NmjWapPP25mCyGnJxsEySQznHWM72sUHXeJO4
+X-Gm-Gg: AZFdTZfw25GjaA2qu+vDZ2FgA+Jlre2Dg4S1lFe9YUk+sJmZDpeWVjzq5i3UD5hDToH
+	hY6lz+ab04VzhreCP/N+rJzMjUD7VTWorLpJhI1klbYIMXn5O7W4HUSP0lewpFZ3fKcPRWyMjLZ
+	PPcISHDelVtR3H3c61Y7S0DrGqCUUSgL+sUnBPF1N/7V/IPnBFkRdsf6F4gQutYoLWdEnUl5SFc
+	iV1URn4c3RZ5mUSN5hzPcJZ94Kn//1W+eX40rzRPkj/A4BAe0RKavAXj7SjdaP49wSwBndPGTcW
+	IH8bqRvhH9Cn+UCXKpt0dzqEHGvQGjwMMiFMnZY1M/hc/xTtaAX9NxPpHHLCh1qjTBizTUGVXHg
+	TqhkZADlkWbmlh2jRNdvaFNeWcHXU2EhCHDXYHdU3gpCgVBAkVKjMe3n575Cdnp9aqGj2RIsDkm
+	NeWCy+4ATfwlB9utGD+qBPHLHE/1YD4efrUYRVAOPyxjhjJUAX6bR3CBFDlDpntnE9my9q1YWpZ
+	1WJhMf8xLnBcHtLsdksXooV4KptE5UjbpJCP1HM4XGf7ZyJNx+I/miFPbelUDEDqgB9uYpc276t
+	rDxdy/zIO62lgHuX8+grH/gOLMtWqaUbPY6dzpNc+Q==
+X-Received: by 2002:a05:600c:4fc7:b0:4bb:e8b5:7c8e with SMTP id 5b1f17b1804b1-4bbe8b57cbfmr9384685e9.35.1796323571221;
+        Thu, 03 Dec 2026 10:46:11 -0800 (PST)
+Received: from fedora.emu.edu.tr ([194.27.73.86])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906e4ce6sm798225025e9.4.2026.12.03.10.46.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 10:46:10 -0800 (PST)
+From: =?UTF-8?q?Alperen=20K=C4=B1l=C4=B1=C3=A7?= <sabri.alperen03@gmail.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Thomas Gleixner <tglx@kernel.org>
+Cc: linux-rtc@vger.kernel.org,
+	John Stultz <jstultz@google.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Miroslav Lichvar <mlichvar@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	Ivaylo Truhchev <ivo.htr@gmail.com>,
+	Florimond Husquinet <florimond@husquinet.net>,
+	=?UTF-8?q?Alperen=20K=C4=B1l=C4=B1=C3=A7?= <sabri.alperen03@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] rtc: class: Do not inject sleep time without a suspend snapshot
+Date: Thu,  3 Dec 2026 20:45:49 +0200
+Message-ID: <20261203184549.32164-1-sabri.alperen03@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,145 +103,150 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0Jm7RhmNBVccQ/DopYpNJqWtNhoC
- He3cgCX7+f/91dIEp0kuFYrRMkuueAL8KECM2k/CrqhMHDNiogVWvdGn9FoMwkuYX7N2Oo72aH
- htqYzlOEcpbR26a0vPLm0hPjZPzL90r+6TEiomU17Us2FrXQPiV6exxBH6Ldt+wJTduu8tQAAA
- A==
-X-Change-ID: 20261126-fix-nv-cache-topup-9ab1fd829014
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, 
- Christoffer Dall <christoffer.dall@linaro.org>, 
- Jintack Lim <jintack.lim@linaro.org>, Leonardo Bras <leo.bras@arm.com>, 
- Wei-Lin Chang <weilin.chang@arm.com>, Yanan Wang <wangyanan55@huawei.com>
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
- linux-kernel@vger.kernel.org, Usama Arif <usama.arif@linux.dev>, 
- ljs@kernel.org, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4336; i=ljs@kernel.org;
- h=from:subject:message-id; bh=JX4vhZgYY/8ESPnWKBO7wfMj+B4G9plTxEuMqJe5Vuk=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIFd5zwjw1/XxqWc+nbu5Z2fw39BWJinPc7BI/x9mgEc
- x7ofqHfUcrCIMbFICumyPL8i/j+IJGweZ0X/N1g5rAygQxh4OIUgInIOTEybEr9zmgrmjrZdp3e
- AyOrl4cMP9atNbtzj73g6R1ZzfCck4wMPep7H+up/ju8ryXgTY8El8rxHadSBU4dD1mudI292fA
- GLwA=
-X-Developer-Key: i=ljs@kernel.org; a=openpgp;
- fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-The S2 user fault path tops up the MMU memcache (used for page table
-pre-allocation as the point at which page tables are installed may not
-allocate) except when:
+rtc_suspend() returns early when timekeeping_rtc_skipsuspend() is true,
+which is the case on every system with a persistent clock. old_rtc and
+old_system are then never written and stay zero.
 
-* It's a permission fault AND
-* dirty page logging is disabled AND
-* pKVM is disabled
+rtc_resume() is skipped under a different condition,
+timekeeping_rtc_skipresume(), which is only true once
+timekeeping_resume() has injected sleep time. timekeeping_resume() does
+that if a nonstop clocksource reports elapsed time or if the persistent
+clock is ahead of timekeeping_suspend_time. If neither holds, it injects
+nothing and rtc_resume() runs. With old_rtc and old_system being zero,
+rtc_resume() computes
 
-At which point it is assumed no page table will be allocated.
+	sleep_time = new_rtc - new_system
 
-However this is not safe - if the mapping size differs from that at which
-the permission fault was taken, we must install a new mapping, which may
-require a page table. This can happen when:
+and injects it when it is not negative. For an RTC kept in UTC this is
+about zero. For an RTC kept in local time east of UTC it is the UTC
+offset, so CLOCK_REALTIME and CLOCK_BOOTTIME jump ahead by that amount.
 
-* A guest hypervisor replaces a block in its own S2 with a table without
-  issuing a TLBI (likely due to a bug) - the shadow S2 mapping size is
-  clamped to that of the guest's S2, so the shadow block has to be
-  collapsed.
+This happens with suspend-to-idle on x86. The persistent clock is the
+CMOS RTC with a resolution of one second, and the TSC is only flagged
+CLOCK_SOURCE_SUSPEND_NONSTOP on CPUs with X86_FEATURE_NONSTOP_TSC_S3.
+timekeeping_suspend() and timekeeping_resume() are called for every pass
+through the s2idle loop, and when the last pass freezes timekeeping for
+less than a second, the persistent clock may not have advanced past
+timekeeping_suspend_time.
 
-* A guest hypervisor does issue the TLBI, but races with another vCPU
-  which has already taken a permission fault on the shadow block.
+Seen on a Lenovo ThinkBook 16p G5 (Core i9-14900HX, s2idle only) with the
+RTC in local time at UTC+3: on some resumes the system clock jumped
+three hours ahead and chronyd then slewed it back for more than a day.
+A kprobe on timekeeping_inject_sleeptime64() shows the call coming from
+rtc_resume() with a delta of 10798 seconds.
 
-* Nested virtualisation isn't in use at all, but the VMM replaces a THP
-  with 64K hugetlb pages while a permission fault on it is in flight.
+The same jump has since been reported independently on a Lenovo ThinkPad
+T14s Gen 4 (UTC+1), a Samsung Galaxy Book4 (UTC+2) and an ASUS Vivobook
+K3402ZA (UTC+1), all of them s2idle only with the RTC in local time. The
+Samsung report includes pm_debug_messages output with a short last freeze
+followed by rtc_resume() injecting the two hour offset.
 
-With the memcache empty, kvm_mmu_memory_cache_alloc() hits its
-guest-triggerable WARN_ON(!nobjs) and falls back to a GFP_ATOMIC allocation
-under mmu_lock, with a BUG_ON() if that fails.
+Record in rtc_suspend() whether the snapshot was taken and return early
+from rtc_resume() when it was not. This also covers the case where
+rtc_suspend() failed to read the RTC. The device name check moves in
+front of timekeeping_rtc_skipsuspend() so that the flag is cleared on
+every suspend of the hctosys device.
 
-Therefore, top up the memcache unconditionally. This is cheap, as the top
-up does nothing if the cache already holds enough objects.
+A freeze too short to be seen by the persistent clock is not accounted
+after this change. With the RTC in UTC the injected value used to be the
+sub-second difference between the RTC and the system time, not the time
+spent suspended.
 
-Note that dirty logging had a similar issue, addressed in
-commit 56fd1fc526e6 ("KVM: arm64: Top up stage-2 memcache for dirty
-logging faults").
+Tested on v7.3-rc5 with a script that shifts the system clock by less
+than a second relative to the RTC and then suspends to idle with a wake
+alarm a few seconds ahead, 30 times. Unpatched, 4 cycles jumped by the
+UTC offset, each of them with timekeeping frozen for less than 0.9
+seconds. Patched, no cycle jumped although 6 of them met that condition.
 
-Local testing with dirty logging disabled indicated no performance
-impact.
-
-kvm_page_table_test was modified to take 65,536 permission faults with
-dirty logging disabled, and run on an Apple M2 with the kernel under test
-running as an NV guest. The median time across ~70 runs was 1.059s without
-this patch and 1.062s with it.
-
-A control stage in the same runs, whose code this patch does not touch,
-showed a similar level of variation so this is clearly within noise levels.
-
-Fixes: 7d894834a305 ("KVM: arm64: Add usage of stage 2 fault lookup level in user_mem_abort()")
-Fixes: fd276e71d1e7 ("KVM: arm64: nv: Handle shadow stage 2 page faults")
+Fixes: 0fa88cb4b82b ("time, drivers/rtc: Don't bother with rtc_resume() for the nonstop clocksource")
+Link: https://bugzilla.redhat.com/show_bug.cgi?id=2543517
+Link: https://lore.kernel.org/all/CAKUb7EBUeY=2zHTu5g1ZOoo0JAFiE_MAvTDNQta+LitQnVELoA@mail.gmail.com/
+Tested-by: Florimond Husquinet <florimond@husquinet.net>
 Cc: stable@vger.kernel.org
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Leonardo Bras <leo.bras@arm.com>
+Signed-off-by: Alperen Kılıç <sabri.alperen03@gmail.com>
 ---
-v2:
-* Switched to always topping up as per Usama.
-* Got performance numbers as per Leo.
-* Tweaked commit message to be more succinct.
-* Retitled the patch as it is no longer NV-specific.
-* Added a Fixes tag for the non-NV case, which predates NV support.
 
-v1:
-https://lore.kernel.org/r/20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org
----
- arch/arm64/kvm/mmu.c | 19 +++----------------
- 1 file changed, 3 insertions(+), 16 deletions(-)
+Notes:
+    v2:
+    - Rebased onto v7.4-rc5, no code change.
+    - Changelog mentions the independent reports from other laptops and links
+      the Samsung one.
+    - Thomas Gleixner added to To, as the bug sits between the RTC class and
+      the timekeeping core.
+    - Added the Tested-by from Florimond, who tested v1 on Fedora's
+      7.3.6 sources (unpatched 7 of 27 cycles jumped, patched 0 of 27):
+      https://lore.kernel.org/all/20261203175428.7248-1-florimond@husquinet.net/
+    
+    v1: https://lore.kernel.org/all/20261003163138.14221-1-sabri.alperen03@gmail.com/
+    
+    The jump was found and measured on my own laptop. I used an LLM to help
+    me read through the RTC and timekeeping resume code and to write the
+    reproducer and this patch. I went through the change myself and ran all
+    of the tests on my own machine.
 
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index a0d4981ebb99..4ef32bedb327 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -2248,28 +2248,15 @@ static int kvm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
- static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
- 			  struct kvm_s2_fault_result *result)
+ drivers/rtc/class.c | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/rtc/class.c b/drivers/rtc/class.c
+index 18ea141ab..d4550bae9 100644
+--- a/drivers/rtc/class.c
++++ b/drivers/rtc/class.c
+@@ -98,6 +98,8 @@ static void rtc_hctosys(struct rtc_device *rtc)
+  */
+ 
+ static struct timespec64 old_rtc, old_system, old_delta;
++/* Set when rtc_suspend() took the snapshot rtc_resume() relies on */
++static bool old_rtc_valid;
+ 
+ static int rtc_suspend(struct device *dev)
  {
--	bool perm_fault = kvm_s2_fault_is_perm(s2fd);
- 	struct kvm_s2_fault_vma_info s2vi = {};
- 	enum kvm_pgtable_prot prot;
- 	void *memcache;
- 	int ret;
+@@ -106,10 +108,12 @@ static int rtc_suspend(struct device *dev)
+ 	struct timespec64	delta, delta_delta;
+ 	int err;
  
--	/*
--	 * Permission faults just need to update the existing leaf entry,
--	 * and so normally don't require allocations from the memcache. The
--	 * only exception to this is when dirty logging is enabled at runtime
--	 * and a fault needs to collapse a block entry into a table.
--	 * Under pKVM a permission fault can also collapse pages into a block,
--	 * which needs a fresh mapping object, and the hypervisor requires the
--	 * min-pages memcache even when the install allocates nothing.
--	 */
- 	memcache = get_mmu_memcache(s2fd->vcpu);
--	if (!perm_fault || memslot_is_logging(s2fd->memslot) ||
--	    is_protected_kvm_enabled()) {
--		ret = topup_mmu_memcache(s2fd->mmu, memcache);
--		if (ret)
--			return ret;
--	}
-+	ret = topup_mmu_memcache(s2fd->mmu, memcache);
-+	if (ret)
-+		return ret;
+-	if (timekeeping_rtc_skipsuspend())
++	if (strcmp(dev_name(&rtc->dev), CONFIG_RTC_HCTOSYS_DEVICE) != 0)
+ 		return 0;
  
- 	ret = kvm_s2_fault_pin_pfn(s2fd, &s2vi);
- 	if (ret == -EHWPOISON) {
+-	if (strcmp(dev_name(&rtc->dev), CONFIG_RTC_HCTOSYS_DEVICE) != 0)
++	old_rtc_valid = false;
++
++	if (timekeeping_rtc_skipsuspend())
+ 		return 0;
+ 
+ 	/* snapshot the current RTC and system time at suspend*/
+@@ -121,6 +125,7 @@ static int rtc_suspend(struct device *dev)
+ 
+ 	ktime_get_real_ts64(&old_system);
+ 	old_rtc.tv_sec = rtc_tm_to_time64(&tm);
++	old_rtc_valid = true;
+ 
+ 	/*
+ 	 * To avoid drift caused by repeated suspend/resumes,
+@@ -155,6 +160,18 @@ static int rtc_resume(struct device *dev)
+ 	if (timekeeping_rtc_skipresume())
+ 		return 0;
+ 
++	/*
++	 * rtc_suspend() takes no snapshot when the persistent clock is in
++	 * charge of the sleep time or when the RTC could not be read. The
++	 * timekeeping core still asks for sleep time if the persistent clock
++	 * did not advance, which happens when the system was suspended for
++	 * less than a second. Without a snapshot there is nothing to compute
++	 * the sleep time from. Using the stale old_rtc and old_system would
++	 * inject the offset between the RTC and system time.
++	 */
++	if (!old_rtc_valid)
++		return 0;
++
+ 	rtc_hctosys_ret = -ENODEV;
+ 	if (strcmp(dev_name(&rtc->dev), CONFIG_RTC_HCTOSYS_DEVICE) != 0)
+ 		return 0;
 
----
-base-commit: 012e4bc01e339a65dc7c59181b5efb33b171d12c
-change-id: 20261126-fix-nv-cache-topup-9ab1fd829014
-
-Cheers,
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-Lorenzo Stoakes (ARM) <ljs@kernel.org>
+2.56.1
 
