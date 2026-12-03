@@ -1,81 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297995;
-	b=RCul0N6hWjUyTmST4ckqruojjm+wGI6BDGpt87DC/ppq9zDXZYfFFpGn0CJ6N2SRwYZ9
-	 url/lryknNzIMrG7ZIJO0jX2NZ4BzMe1VHTnllIytY2IRD14/WwE08uMXUas/+6RxILGr
-	 fJXvR/Mfq9WSEqHUKyc6rFaLnCRFl9ntb13Lob5FfPhizpJnhp8zLKrajynvqDecBOZ3B
-	 pD3h9079GPHpHzSNAZpO1t5+v1PURexC5QCpOauml+OBs3hLlwwu9o2Eoideu64ctWclS
-	 wsIb9vAEW55Gjwd8So8K9gerrTINFvLVNhiyP9gtiHw0gh7HW5Tvs2jXNXojDOz5GdQ==
+	t=1796298003;
+	b=YrqSy79JahkHCC4iN24aP7/Wo5xSIdhiJnkLbZfKFSumu/GazvFywOcZUZucvcyD8d0d
+	 WCy7WcAef+8W30TX+wCs5SUqE1/0QU9h3CJ+wqW79GNbRQXI3lHN3nDZ0I8ohvGK1Ziwg
+	 6MgNijOow5/2bAmPkWwagRiwpgJn6irD4e1w/4nm10jfjx5jqp+VwaElJ/A8pT5MOtQ8G
+	 QgAHlK/vrb20O8d9HOJy1ZLTd6JTzCCYJYxmDz78nYZ92spvE31S37tJRrYyriWp3mHr9
+	 AZ3KCC8Y6Uat1ltvg8ueKzgdDASnpD182iCcsxMbS7kzMockKfrwliM5HXXPoMpjZUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297995;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=xKY6jLNI33M6TxGEBy5DjbkMQ3GksfDJXMFRtepgHCk=;
-	b=CJrhwDq5JPK/OZiRLY9zABcj3bkN4MbNHLUcvbW/WyhQ6bZfuNiY2P7QHEZUyuCkf8WW
-	 MljyOjbiBymLscEOgKpxGPs/kFHb7wrUwDV6LB67LPvGMhX3OLmj5MxQNlTz9O2NZLUsb
-	 KrudD42U4K1RO/LuyJYLXAoiW7KLpC2LA6jNm8dwmd8+LoMAADzwG1RZn/GMWr4Mi2Vki
-	 WfJRZRlES3LglupMo6ANNDZ9rAqcNkRLXTIk3c8cb6AZtcNS1bpMd1THMwrx6lnr5rJRV
-	 ih4nvcFBi5fDSTp6AAEsHfK4jiZg6tWSdDxOMOa0qJEbS8Pzl69NPqy/4FMwUT1Q6XA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298003;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=bw+y7ZSvyox2jzHgS/6Lzrc5eZPyOaphgJ6T6xGeKxI=;
+	b=e0unmnp9P3DA3Lzve3NZ726UWw5eBTFfgdQ+/I+6NDY4QcTUXJddVdnYHzxzmEEEJyA9
+	 mVLW3jfmrnaLrGFCXYdmVu4lJd8cVMRdGYX9lSv/bUFUn5QMH2gosdbUeKWxqcKzArcyp
+	 etE+1l1zI5kjVgeuC9aS1uhjNQ+Skuwk/hOiRGbSYduwbKEFgMFC6fe9/5L9+X04pGkmk
+	 ewW7ksRwK3Dgs9898rvVNsuZzvShn9xuwm5Vzox9usFI4MN7dHFEJBcOrummDGaoXrtEe
+	 U1VXye8xrwYSmQeg57SLQbecGgJCWJqnxSt1bYkvaX63/rErerjurEbIIwDWgqHbwWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=a79Ilxnq;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=envci4No;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B5F6606A322;
-	Thu,  3 Dec 2026 11:39:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B5F6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D06606A32C;
+	Thu,  3 Dec 2026 11:40:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=a79Ilxnq
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AYclq3301691;
-	Thu, 3 Dec 2026 11:39:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=xKY6jL
-	NI33M6TxGEBy5DjbkMQ3GksfDJXMFRtepgHCk=; b=a79Ilxnq5o7l1qSLpBIPBX
-	iNLk97MfkidYAyor773bXSZFKoMzpwLNNjGNH/XteLJRg5WtXUkfTLIDNqnY0fU5
-	Nv9f4jl5RVxEspHs5Y9pFTBQ5GLDXDgpHCwmjOd1XgtWCG3d7GUGdbyO7p/TjLKH
-	TxxolUu8TbpSqq4kAidKf2mUzXg30pMcdfjaslbPtlLwPfWtgA/vIuB+3sV5t6V1
-	qCRtjwY1G/9DzTYCeDRWtDHv/DGRdO7/TsvIOS7Z4DBcVuBVyQIav90ZsxrYNEIW
-	0FpsS8MdeRDCyYn3j4VTBuqTBvXclKsiZ9MIpYG/WsmvZMBGtMqvcUj3G8Xnn+rA
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf46q2b-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 11:39:46 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJImA3433194;
-	Thu, 3 Dec 2026 11:39:46 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq87kg-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 11:39:46 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (smtpav05.fra02v.mail.ibm.com [10.20.54.104])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3BdgYR52167128
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 11:39:42 GMT
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3BE2920043;
-	Thu,  3 Dec 2026 11:39:42 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E7F6C20040;
-	Thu,  3 Dec 2026 11:39:41 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav05.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Thu,  3 Dec 2026 11:39:41 +0000 (GMT)
-Message-ID: <5fea9fa3-d440-4a24-b322-2488b9c58d8a@linux.ibm.com>
-Date: Thu, 3 Dec 2026 12:39:41 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=envci4No
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 124B31F00893;
+	Thu,  3 Dec 2026 11:39:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796298003;
+	bh=bw+y7ZSvyox2jzHgS/6Lzrc5eZPyOaphgJ6T6xGeKxI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=envci4NohS4bEq0wM0Pitt1ONhivTuS+Vnbo9KLBHBSkEW5X2dl6ipXh6h11Zpim/
+	 QSylo6D18uvimFYduuQqFpwaFKUbLLGwoe8MGQRY3184RdQZFELHOfw0lkQyA1ku43
+	 fN+K72gZrxWJ7R3jxG6LiUDRXQVAsnCWChTddEBoCgGC/TPrdTDL7JYD9b1Z3fxPG0
+	 qe8wD/GRYQEo4h1l665ij6TaEUb6znTALh06NQjUXH3JDbBfWur1n4zj9aIdY6N+9A
+	 R5SYrExiKCfqDbbxGDlUvyvP8U5Sx/fs4Wu4LjvOULlu2m/iUrUUWAXsI6tmpZxXPo
+	 sNdhwwjdAh6AQ==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Thu, 03 Dec 2026 12:37:32 +0100
+Subject: [PATCH v2 09/35] mm/hugetlb: free surplus folios of other nodes on
+ free
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,71 +53,178 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] s390/uvdevice: Fix typos
-To: Timo Keller <tkeller@linux.ibm.com>,
-        Janosch Frank
- <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev
- <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Steffen Eiden <seiden@linux.ibm.com>,
-        Christoph Schlameuss <schlameuss@linux.ibm.com>
-Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org, stable@vger.kernel.org
-References: <20261203-uv-fixes-v1-0-3c605396591e@linux.ibm.com>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <20261203-uv-fixes-v1-0-3c605396591e@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0NiBTYWx0ZWRfXzq4rszpkOTsf
- Roi28hP4Pq8wkMa9u9bkVFTPYfARwd9EczsgGpIbWXMnrtCpWq2fHHpLjbdQe9yErgCNQ68iarx
- eWsCWOLtKGNM0DP64yuQiueuY9Vp7bc=
-X-Proofpoint-ORIG-GUID: leyvUGEuwthhRKc-PUXa_Hx20STejPR8
-X-Proofpoint-GUID: leyvUGEuwthhRKc-PUXa_Hx20STejPR8
-X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b115502 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
- a=_qLU6l25BG9bupwblJYA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0NiBTYWx0ZWRfX8bAAFSTWXgLo
- HHWxnB1hrazDaH6nu32CX9wFHnToPomOeQ0GU2IlOuij0SJwuavTwJ10f6rBw2AhZhIrWDxaovG
- Ir3QqB51GNPnf/vOjorLjagH8ib4WznnEc7rlgA/jGyQbcJjvn1qyCM7hwibcjM+l7j9NwrviE1
- 8jcokQI2ZM2S9WWHEx3LSnQpWnQoPz3rrKDrSIMWLCqcBL8z4dDV4ZFgl5LcUyK5LCFS/KbVcSf
- KNEYjBEGed6cZGtsbKPPJg8Du22NsPKAbFErJkcmY8qITXWVsd2vT8IeiagG7vdSQvK3qbLRNU/
- NmjkcBIunWuqwZvQpJiB05PFfD0EiYzEWkrBFhelThfqpHtWw292REqsqTHGCCMjDe6+xI1QPUQ
- r2IMg/Qz3MFEMcR16pp6cZdioTLoikQTmFRAJUKcC6eWBo+Q4ahwGxp6Nn/VmMjyudBO4dN4wh7
- Z40Kyz3FUzbBzwpzSpw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030046
+Message-Id: <20261203-hugetlb_fixes_2-v2-9-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+To: Muchun Song <muchun.song@linux.dev>, 
+ Oscar Salvador <osalvador@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, 
+ Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
+ Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Andy Whitcroft <apw@canonical.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
+ Christian Brauner <brauner@kernel.org>, 
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
+ stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4794; i=david@kernel.org;
+ h=from:subject:message-id; bh=3By+Dsdm8BrJOwdUuKf+LaNuecrVwUNv0VObea66Ot4=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6oYlHfZXE3Z916BW+lv3v0rhwze7jixPjnk43GTs
+ 5Eie/kzO0pZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE9gQLk4BmIjjMkaGK5XS3fsS5/BYpZ3c
+ KPT7p/Bq4UWlM9zt33UeELOs+OPoyPDPWEvWrePBbMFr2/pYFOf6HNCQf/5tXvu2xvkvlR7kafk
+ yAgA=
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-Am 03.12.26 um 10:02 schrieb Timo Keller:
-> UVIO_SUPP_UDEV_INFO referred to UVIO_IOCTL_UDEV_INFO_NR, which does not
-> exist. Rename it to the existing UVIO_IOCTL_UVDEV_INFO_NR.
-> 
-> UVIO_IOCTL_RETR_SECRET_NR wrongly referred to BIT_UVC_CMD_RETR_ATTEST.
-> Rename it to BIT_UVC_CMD_RETR_SECRET.
-> 
-> Signed-off-by: Timo Keller <tkeller@linux.ibm.com>
-> ---
-> Timo Keller (2):
->        s390/uvdevice: Fix UVC bit for retrieve secret ioctl
->        s390/uvdevice: Fix UVIO_SUPP_UDEV_INFO definition
-> 
->   arch/s390/include/uapi/asm/uvdevice.h | 2 +-
->   drivers/s390/char/uvdevice.c          | 2 +-
->   2 files changed, 2 insertions(+), 2 deletions(-)
-> ---
-> base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-> change-id: 20261203-uv-fixes-401cfd30f3a0
-Thanks, applied.
+Surplus hugetlb folios are accounted per node, but reservations are
+global. When free_huge_folio() frees a hugetlb folio whose node doesn't
+have any surplus folios, we currently keep it as a free hugetlb folio.
+
+However, we might then have surplus folios on other nodes that are no
+longer required for the global reservations.
+
+This can be reproduced with two NUMA nodes, nr_hugepages=1 on node 0 and
+nr_overcommit_hugepages=1:
+
+ (1) Allocate the single hugetlb folio on node 0 from the pool.
+ (2) With MPOL_BIND to node 1, mmap(MAP_SHARED) a hugetlb memfd that
+     needs a single folio. This will reserve + allocate a surplus folio
+     on node 1.
+ (3) Free the folio from (1).
+ (4) With MPOL_BIND to node 0, fault in the folio of the memfd, which
+     consumes the reservation and allocates node 0's free folio, and
+     immediately punch a hole, freeing the folio without restoring the
+     reservation. Node 0 has no surplus folios, so the folio is kept.
+
+The pool ends up with a free surplus folio on node 1 that nobody
+reserved:
+
+  HugePages_Total:       2
+  HugePages_Free:        2
+  HugePages_Rsvd:        0
+  HugePages_Surp:        1
+
+Let's fix it by freeing a surplus folio of another node when
+free_huge_folio() keeps a folio whose node has no surplus folios, using
+the same rule as for the folio's own node: the free folios cover all
+reservations without it.
+
+With this fix, the surplus folio is already freed in (3), as the two
+free folios then exceed the single reservation, and we correctly end up
+with a single free folio on node 0 and no surplus folios.
+
+Note that the freed surplus folio might have been required by a task
+that was bound to that node. But we don't care about that: reservations
+are inherently not NUMA aware, and anybody who needs guarantees on
+specific nodes has to preallocate, like QEMU does, for example.
+
+This has low urgency.
+
+Fixes: 7893d1d505d5 ("hugetlb: Try to grow hugetlb pool for MAP_PRIVATE mappings")
+Cc: stable@vger.kernel.org
+Reported-by: Chris Mason <mason@kernel.org>
+Tested-by: Hongfu Li <lihongfu@kylinos.cn>
+Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+ mm/hugetlb.c | 31 +++++++++++++++++++++++++------
+ 1 file changed, 25 insertions(+), 6 deletions(-)
+
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index 662cb87fe740a..5984377160d37 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -142,6 +142,8 @@ static void hugetlb_unmap_range(struct mmu_gather *tlb,
+ 				unsigned long end, struct folio *folio,
+ 				zap_flags_t zap_flags);
+ static struct resv_map *vma_resv_map(struct vm_area_struct *vma);
++static struct folio *remove_pool_hugetlb_folio(struct hstate *h,
++		nodemask_t *nodes_allowed, bool acct_surplus);
+ 
+ static inline bool subpool_is_free(struct hugepage_subpool *spool)
+ {
+@@ -1767,6 +1769,7 @@ void free_huge_folio(struct folio *folio)
+ 	struct hstate *h = folio_hstate(folio);
+ 	int nid = folio_nid(folio);
+ 	struct hugepage_subpool *spool = hugetlb_folio_subpool(folio);
++	struct folio *surplus_folio = NULL;
+ 	bool restore_reserve;
+ 	unsigned long flags;
+ 
+@@ -1815,19 +1818,35 @@ void free_huge_folio(struct folio *folio)
+ 		folio_clear_hugetlb_temporary(folio);
+ 		spin_unlock_irqrestore(&hugetlb_lock, flags);
+ 		update_and_free_hugetlb_folio(h, folio, true);
++		return;
+ 	} else if (h->surplus_huge_pages_node[nid] &&
+ 		   h->free_huge_pages >= h->resv_huge_pages) {
+ 		/* Free this surplus folio that is not required globally. */
+ 		remove_hugetlb_folio(h, folio, true);
+ 		spin_unlock_irqrestore(&hugetlb_lock, flags);
+ 		update_and_free_hugetlb_folio(h, folio, true);
+-	} else {
+-		mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
+-				    -(long)pages_per_huge_page(h));
+-		arch_clear_hugetlb_flags(folio);
+-		enqueue_hugetlb_folio(h, folio);
+-		spin_unlock_irqrestore(&hugetlb_lock, flags);
++		return;
+ 	}
++
++	mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
++			    -(long)pages_per_huge_page(h));
++	arch_clear_hugetlb_flags(folio);
++	enqueue_hugetlb_folio(h, folio);
++
++	/*
++	 * This is not a surplus folio on this node, but we might have surplus
++	 * folios on other nodes that are no longer required, as reservations
++	 * are global and surplus folios are per node. So free another folio
++	 * instead.
++	 */
++	if (h->surplus_huge_pages &&
++	    h->free_huge_pages > h->resv_huge_pages)
++		surplus_folio = remove_pool_hugetlb_folio(h, &node_states[N_MEMORY],
++							  /* acct_surplus= */ true);
++	spin_unlock_irqrestore(&hugetlb_lock, flags);
++	/* We might be in atomic context, but freeing might need vmemmap pages. */
++	if (surplus_folio)
++		update_and_free_hugetlb_folio(h, surplus_folio, true);
+ }
+ 
+ /*
+
+-- 
+2.56.1
+
