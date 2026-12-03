@@ -1,69 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307430;
-	b=tN1A6XgfNu0qV2KV/Bf3vcuCrMgB9eumMjJMTBrmaIHYHHFTgXUNIN327B2IclOeF4Ch
-	 PDt7MP2ST6SQ8By6fhcMEuVLTeoi3moiZiooItjLFKbAeGPMuqZcJGFqPq+TkCnOtC1T7
-	 QLQxwyNYAEbPj3k+iScB51Tl0H1mO6gVfDRRB1iyrllv2qvtIsybj2styLeE/fCYDlxtD
-	 j/jBlcGDKdRyE3XQP5e5I4stg4E1l1MAIkO7v9Ddbvn6mE5a0q6OmrOjhVxhb3vsWtOqb
-	 ns3a2qwEV8s9vkPB80VmegcMYRhmQ4zx6ikCEa5c0KxKBYM/JS9t7dBf3lu2rrUMnig==
+	t=1796307477;
+	b=xlDj76eVYCDtO2CLfmx4Mf53fd3fDaU3khFIRBj0TmLzyYbAfEVV+IRthdauxGTzG7Gc
+	 kthLMHmQTy64svHjp6Ty01zRtsgQ/OH83dX2UTrvD2nW8Pi11DqMb2pM3CsVLDW57P9RC
+	 dG3U3hb+yFjQjDJDfbvK2L7yZGE6sW46o2+iAj5WE3iG15LLOoHfjlB/x3YB0hKF9eAKJ
+	 Gb7Cw3NEz5fz/cEbBtg7dqIhcyR2WxVZ2MGYhiLAayRtE7UuYdn48U9YW8CL/0IBEmCJw
+	 SXYRNwq/X0uyoJtPkLWts2gkvE1lDP+I6Hz1OuowEoYqPqfND+p72gi2COUaIg+peXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307430;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=dSH7JB+ygAwEiAR93v/WJGMy2+tMhHOFUYRXn0Lqwbk=;
-	b=tueJGVRzZOttpJOXA0Xf57Ms9lHPNwSBHzYmI/sltfTmkCrLs8ITSA6vv8SSH1RYTdBh
-	 DafDRG3wt1xeQ57VZJFp5Exg/rwjC03G63rQSaS9wM3iiRWjaA90aSUi7BnsgyQMMXVB7
-	 qPk55hIeoNRdmAqqxBS41PrUGkQKcfnalLv2aTqkiJb0TQVz7aN+vTYSxyHK0/c72A1YY
-	 dWb0ntkNUDYKk3yjbeZpIQmBq6YAizzxniFT2YMRT1duNitfKVsnkGYiHCUBeDOagcZVB
-	 nf1gxTOjExSICWRm9S4wMcdPxjU5RwVz/yQ+IajVxKm80j2Jy2WdYEfuM+WB3U2Hvag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307477;
+	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
+	 Cc:Subject:References:MIME-Version:Content-Type;
+	bh=H+18jKoxRxU/qbE2KiQ7zNu8zBYgXQWWDqoLAlEd5Cw=;
+	b=xm94gpnAST2BHDmjxwoHXSemwtjAGnFq6au1iXe95M9itieb3fGFtplXUoFBF8dwZhe1
+	 AHAlASGgh7lN0JU/CA2CtPq0bnxEMxOs8ABMV5i3hI+xftXhsTWGmEMzj0W38h1Xq0SI4
+	 ZYaBBdkuPZy7MmRLpUwSOQM+3yCW7gDSEb5CYtNiUWUXvalPIeW6bqWwfYS4TfrjcQHm8
+	 HdiNYriqAfs55SOLLSs4Uioz0pr+oqeBUIHrD3GENFxQWFHzRt1/LkLUao2jHGwA36ZkR
+	 nBkmlvSe+s3sywzjHbYWtJHtDixsk1Sd8xpI6G5w4Hkkut1ipgK6gByPD3Ph8WDEPeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=H3JLV9Rs;
-	arc=none smtp.remote-ip=160.30.148.34
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8dZvilV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D846606A33A;
-	Thu,  3 Dec 2026 14:17:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D846606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BCE606A322;
+	Thu,  3 Dec 2026 14:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=H3JLV9Rs
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jgGsc35d8z530jG;
-	Thu, 03 Dec 2026 22:17:08 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796307428;
-	bh=hdNvubJ0Kqau1JQd5+ryUgQPFqMcgD4UWqPK+m/Zbys=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=H3JLV9RsylMCwJG27sboRs8gnuU8szhLrAnAOHNEV76kWdgOJJcHreMDNLaEQtKff
-	 QEuJO/xwhzZqzphzqXhLfuj+QX1mloSdLNyFvvNVFgu56bQDSYOFyvplBp6k8QgmCV
-	 b3X9Azbp0E4vUIseWDNPnxBeqTqSBg/m5bMgookSaEuOpfcf0WDPxk1kQiZCwiOG2f
-	 +gNmKSvraBC+U098iaL61Q6yYDKR4s+14du2ZA5otISuEl14J0Ol7TdN2MmTFYWiZ6
-	 zY4HWPoNud7GDWRVVVsTup4ovS77uQcmMrpbkS+y2yQE8vXW6vheqkdeg5ujDWT+Li
-	 HHNSdYJZ78gWA==
-Received: from xaxapp04.zte.com.cn ([10.99.98.157])
-	by mse-fl2.zte.com.cn with SMTP id 6B3EGvuS031461;
-	Thu, 3 Dec 2026 22:16:57 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp05[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Thu, 3 Dec 2026 22:17:00 +0800 (CST)
-X-Zmail-TransId: 2afc6b1179dcab2-cb636
-X-Mailer: Zmail v1.0
-Message-ID: <20261203221700848CUOGyfFYi73vQomOaI429@zte.com.cn>
-In-Reply-To: <20261203221653261x0AJFl6sJzpbEVtvd_-sh@zte.com.cn>
-References: 20261203221653261x0AJFl6sJzpbEVtvd_-sh@zte.com.cn
-Date: Thu, 3 Dec 2026 22:17:00 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8dZvilV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1C551F00896;
+	Thu,  3 Dec 2026 14:17:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796307477;
+	bh=H+18jKoxRxU/qbE2KiQ7zNu8zBYgXQWWDqoLAlEd5Cw=;
+	h=Date:From:To:Cc:Subject:References;
+	b=L8dZvilVi8QmKFMZWwaU5rftsOGf8aUDjKlBN/wOMTtmtypD+Zgdt46e69GswcvIk
+	 o/OUJbkRq3mcBjQWfY5b7NlblMmI4aHi6+ymsQ8wUivB16GyLjhrL3vUX4rIscJ5nJ
+	 OtkX6guY7Q+PMyRLDgv12BNSJJfnW5KmVBVSqe3RNOf4bLhDqC1CtS8RJ0JtERfH+Y
+	 an5uhTpBmju3yeAo+NGf6zDdB+L/piLOZiJ0k8WX/utET6V1kopGJw8is0sDx4dffD
+	 y0SxS5XjUjvsH+0Hqe/x2Fklhs1GgbWPg3n1mr8lsV8Iy/PE62JVrDmfEyBxX5iQiY
+	 XgrAoHHktqwxg==
+Received: from rostedt by gandalf with local (Exim 4.100.1)
+	(envelope-from <rostedt@kernel.org>)
+	id 1xZ7dE-0000000C21v-1LrB;
+	Thu, 03 Dec 2026 09:17:56 -0500
+Message-ID: <20261203141756.126494816@kernel.org>
+User-Agent: quilt/0.69
+Date: Thu, 03 Dec 2026 09:17:26 -0500
+From: Steven Rostedt <rostedt@kernel.org>
+To: linux-kernel@vger.kernel.org
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ stable@vger.kernel.org,
+ sashiko-bot@kernel.org
+Subject: [for-linus][PATCH 1/8] tracing: Fix crash on lseek of recursed_functions file in WRONLY mode
+References: <20261203141725.845506016@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,57 +64,79 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <axboe@kernel.dk>, <linux-block@vger.kernel.org>
-Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIDQvNV0gYmxvY2s6IGJsay1zeXNmczogcmVqZWN0IGludmFsaWQgcnFfYWZmaW5pdHkgdmFsdWVz?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6B3EGvuS031461
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Thu, 03 Dec 2026 22:17:08 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B1179E4.000/4jgGsc35d8z530jG
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Steven Rostedt <rostedt@goodmis.org>
 
-On SMP, queue_rq_affinity_store() accepts any value: 0, 1 and 2 update
-QUEUE_FLAG_SAME_COMP and QUEUE_FLAG_SAME_FORCE, and every other value
-is silently ignored while the write reports success.  The attribute
-documents only 0, 1 and 2.
+The lseek method for the "recursed_functions" file only handles
+seq_lseek() which is for when the file is opened for reading. If the file
+is opened for WRONLY, it will cause a NULL pointer dereferenced:
 
-Return -EINVAL for other values so that a wrong setting is not silently
-dropped.
+Oops: general protection fault, probably for non-canonical address 0xdffffc0000000012: 0000 [#1] SMP KASAN PTI
+ KASAN: null-ptr-deref in range [0x0000000000000090-0x0000000000000097]
+ CPU: 5 UID: 0 PID: 1100 Comm: lseek Not tainted 7.4.0-rc4-test-00006-g4dca8a8ee893 #36 PREEMPT(lazy)
+ Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+ RIP: 0010:__mutex_lock+0x162/0x2550
+ Code: 08 84 d2 0f 85 a1 1c 00 00 44 8b 0d 38 cb df 03 45 85 c9 75 29 48 b8 00 00 00 00 00 fc ff df 48 8d 7b 58 48 89 fa 48 c1 ea 03 <80> 3c 02 00 0f 85 a6 1c 00 00 48 3b 5b 58 0f 85 3f 0e 00 00 bf 01
+ RSP: 0018:ffff8881211afd10 EFLAGS: 00010206
+ RAX: dffffc0000000000 RBX: 0000000000000038 RCX: 8000000000000000
+ RDX: 0000000000000012 RSI: ffffffff8588bdfb RDI: 0000000000000090
+ RBP: ffff8881211afe70 R08: 0000000000000001 R09: 0000000000000000
+ R10: ffff8881083f8000 R11: ffffed10247ebc54 R12: 0000000000000000
+ R13: 0000000000000000 R14: dffffc0000000000 R15: 1ffff11024235fac
+ FS:  00007fb27d236780(0000) GS:ffff8882b4581000(0000) knlGS:0000000000000000
+ CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+ CR2: 000055fb6eb6e008 CR3: 000000011d26e006 CR4: 0000000000172ef0
+ Call Trace:
+  <TASK>
+  ? seq_lseek+0x60/0x3d0
+  ? kmem_cache_free+0x14b/0x610
+  ? __pfx___mutex_lock+0x10/0x10
+  ? do_sys_openat2+0xd8/0x180
+  ? seq_lseek+0x60/0x3d0
+  seq_lseek+0x60/0x3d0
+  ? __pfx___x64_sys_openat+0x10/0x10
+  ksys_lseek+0x3c/0xb0
+  do_syscall_64+0xcd/0x6f0
+  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+ RIP: 0033:0x7fb27d33fa17
+ Code: 8b 05 fd 03 0e 00 64 c7 00 0d 00 00 00 eb b2 e8 ef 98 01 00 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 b8 08 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 8b 15 c9 03 0e 00 f7 d8 64 89 02 48
+ RSP: 002b:00007ffd486d0258 EFLAGS: 00000202 ORIG_RAX: 0000000000000008
+ RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007fb27d33fa17
+ RDX: 0000000000000002 RSI: 0000000000000000 RDI: 0000000000000003
+ RBP: 00007ffd486d0280 R08: 0000000000000000 R09: 0000000000000000
+ R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000002
+ R13: 00007fb27d482000 R14: 00007ffd486d03b0 R15: 000055fb6eb6cdd8
+  </TASK>
+ Modules linked in:
+ ---[ end trace 0000000000000000 ]---
 
-Fixes: e8037d498354 ("block: Fix queue_flag update when rq_affinity goes from 2 to 1")
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+A helper function "tracing_lseek()" already exists for this use case. Have
+the file_operations for the recursed_functions file use that.
+
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261125162834.2df4c684@gandalf.local.home
+Fixes: 773c16705058e ("ftrace: Add recording of functions that caused recursion")
+Reported-by: sashiko-bot@kernel.org
+Closes: https://sashiko.dev/?list=org.kernel.vger.linux-trace-kernel#/patchset/20260502174741.39636-1-yashsuthar983%40gmail.com
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 ---
-Tested on 7.4.0-rc5-next-20261130 (QEMU/TCG guest) with a null_blk
-device created through configfs.
+ kernel/trace/trace_recursion_record.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Writing 3 was accepted without changing the flags:
-
-  unpatched                            patched
-  write of 3 accepted, reads back 1    write of 3 rejected (-EINVAL)
-
- block/blk-sysfs.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/block/blk-sysfs.c b/block/blk-sysfs.c
-index a66e572a489b..22a536c9c77e 100644
---- a/block/blk-sysfs.c
-+++ b/block/blk-sysfs.c
-@@ -507,6 +507,8 @@ queue_rq_affinity_store(struct gendisk *disk, const char *page, size_t count)
- 	} else if (val == 0) {
- 		blk_queue_flag_clear(QUEUE_FLAG_SAME_COMP, q);
- 		blk_queue_flag_clear(QUEUE_FLAG_SAME_FORCE, q);
-+	} else {
-+		return -EINVAL;
- 	}
- #endif
- 	return ret;
+diff --git a/kernel/trace/trace_recursion_record.c b/kernel/trace/trace_recursion_record.c
+index 4f63bec052fc..0452c9c4c558 100644
+--- a/kernel/trace/trace_recursion_record.c
++++ b/kernel/trace/trace_recursion_record.c
+@@ -217,7 +217,7 @@ static const struct file_operations recursed_functions_fops = {
+ 	.open           = recursed_function_open,
+ 	.write		= recursed_function_write,
+ 	.read           = seq_read,
+-	.llseek         = seq_lseek,
++	.llseek         = tracing_lseek,
+ 	.release        = recursed_function_release,
+ };
+ 
 -- 
-2.34.1
+2.53.0
