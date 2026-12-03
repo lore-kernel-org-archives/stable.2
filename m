@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796336182;
-	b=GfFGExa8/tNE66WVyBYi0t9M7F+5lk1FqyzC+UH836S4Pv2UXGXiXMbRKtu2OmOsW0N/
-	 ZXk1yJAYZU+vdaS2vp+n9T2QE17uayMfOdHQt4U0XxhlTOy0xIMu6pnNu5rs9cw5VdX9o
-	 BCebrG27F7McR1cTH7rI8BItRL0dLXzXbkcV0oAVfCpNAbi1E0bchDtFmfqY9iP98Ljn7
-	 BVuCB9+tkju6pQCvlI4crGguQ1MO0rOrlUaxZPPYS/GVanAEFJhhFzNhN0ASeHjV9T4DY
-	 4TXiBzZhX4KhNJCsXQr7xuoYpklIBTsJ7QZ/DPDYoTz4d23pXsdYmhVjznL+m2AHn9g==
+	t=1796336243;
+	b=WuUCzzltdnjkHalsNJW9EI9CKztQ+BDhGyFEiFPszaomOPXatTiG/vQ/yLnlgPhTokFT
+	 WxzWxE2O22ZmNiXXZe7qfZdDBbeOE1X0AFcUUKrMNZz40aGeBQFA/dZFAF5umiQ5SmCvV
+	 +NMSGkAVIay+OwrOc8r7YvbYga8BB79Saa5+Gun0suo0uOAPxW9gOAmWIsPlAYCemk7yE
+	 urBCANmu+jW8hsw5ZgJqx/Sz2OefoKg47o4Om7fGoHryTxnUkVlrdbLU3apN8IF9aqfC0
+	 SowLsT0LkGz8Q7NNStCu9RlzDaI0S0M8SQ1afaD1zhZYWF2tsfTgGQF8wkvtHQSNvSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796336182;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796336243;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=k1KHECoEjN2dGvAUK59m4EhBvZOLgEqTfqT/IElRNTU=;
-	b=sRj/W+2iAo1xxZBws/0sFFAv+MLbrfGL+OSZ+O281VSS+1f1B+8QB9ItKDixSexIBIH4
-	 nsJh/RhBDpGChy0yWtDRX2oqLH+MN1wS+RxP1os4t7qPG5rSlk3Y1OJPpQWF9CsJZQmgn
-	 cl3lULwFYB7Upzedn3683P5A05L0AUo0LrfXiVULZTbgzr/naiHrpMRFNGszd655rUkm0
-	 /rXoFyKIFbcihB0sOmS3TRdCs60idyNnNmC3iwZuTT/1i6UTnenSPNMx6NfK1GZD4F0E4
-	 P7wI6+9CRa8uwEblAu0ykU96vA/8l3arR12sd+ck0B2f/CUUyPw0JFiVML0kluTcpmQ==
+	bh=OSUVq0+ZYumKb6uROepdOsNThaWI6vGYqoXwKKDWgPo=;
+	b=vZhfFRQRS+qH9tnpNVig1tLfl1eAnX0XyaHjMHh0BF0Cci9P2yOxIJirB3OqwtwrVMFt
+	 qqeVHXWj7PrpKMkR3JyxVOC9GK6+ydIcQdeaGGuCFZfw+XjXXF/IwswVMrS47laHIIzp1
+	 02KVQ2B3hnSBYDSThZk85jhXK4LQ8kzgs04duVg4bpA82+7h4YWDy3Z4+Y+w+SPudo0dy
+	 I+AtZNEbuhzKWNK7l6dssB8Co+NWPEQgD45MLs1l3H41HQP5mBadC7ooLLzUbNjDCbnq4
+	 ls0Fwg20WdkTfy5cEVOE5AKJiVzvYXH9T5fQGL8WG8AibrwXXPrbnqZEI2/WjsT2ISQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvjLShWn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aH9cUPVE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01609606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 22:16:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42719606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 22:17:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvjLShWn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 071FD1F000C2;
-	Thu,  3 Dec 2026 22:16:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aH9cUPVE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E96A1F000C2;
+	Thu,  3 Dec 2026 22:17:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796336181;
-	bh=k1KHECoEjN2dGvAUK59m4EhBvZOLgEqTfqT/IElRNTU=;
+	s=k20260515; t=1796336242;
+	bh=OSUVq0+ZYumKb6uROepdOsNThaWI6vGYqoXwKKDWgPo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BvjLShWnwLvn7bTPNgevfKizfqGiwrzsEIKL/VgJ3TDC3ZIQ0Rc9DGfB3BOeQ0KOs
-	 /gumPsG/iQKqcqyGWLAuHg4gxa9QADCBBdmUxfhPqNI3d6nDoXY7oefNVvIW3TIubp
-	 Ps7HSzAGZJcAkbhlWDkbjj7fY82nMG1c38T1vMPGsXknEvQTZkjqnFaZHAW9z9CfZ/
-	 c4Yb+GWunSXcGIF5DTyFIOksyQ6RrHkFli9yBaESSY9RfBg58PL5oI2RIiDJ+Q26Gv
-	 ELkLQ5ufH8Wp4gfwNknbs8dH4qSMqEQan57N6uqetgn9HXk7xvgFLrc7/bSZt6kOHJ
-	 dFgOBNkGa22cg==
+	b=aH9cUPVEztDo6J1Snoj7J8exAputdgKz8f0Cxq/4rBj9qZpygjvv9Han8r9FStIKu
+	 P0e1IE0jWncQzTXupPKHQsFPSfnAZGWuPU0gkOwFOl/JPBsgu2aHkRuCPfks4+Cw4T
+	 B/yT7wYIUuYxXn6tl3xsF0R3blOh+gyNILALq/Ob6C4sEx8LjznhtXAYmPWTQWcnK7
+	 faXhb3GJucywK1VXhg83iEBz1oeHOm49fU8lKGG8ppclKKTqxlktvLUpDsE1u297Jn
+	 Ws41JOu7dteGR5hWx6rOfiKXLgliXQS6E8lCrUMjpNTzjaaPjMPugthGzku8CxKqVz
+	 +cHtBMhk4qKmA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Leon Ming <leonming@meta.com>,
+Cc: Hengyu Liang <hengyul@cs.unc.edu>,
 	Miklos Szeredi <mszeredi@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] fuse: set dentry epoch before making the dentry visible
-Date: Thu,  3 Dec 2026 17:16:19 -0500
-Message-ID: <20261203221604.802461-1-sashal@kernel.org>
+Subject: [PATCH 7.3.y] fuse: preserve ENOTCONN after failed initialization and disconnect
+Date: Thu,  3 Dec 2026 17:17:21 -0500
+Message-ID: <20261203221709.802707-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120239-hypnotic-spectacle-6177@gregkh>
-References: <2026120239-hypnotic-spectacle-6177@gregkh>
+In-Reply-To: <2026120254-uplifting-daughter-6d2b@gregkh>
+References: <2026120254-uplifting-daughter-6d2b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,130 +61,122 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Leon Ming <leonming@meta.com>
+From: Hengyu Liang <hengyul@cs.unc.edu>
 
-[ Upstream commit fea42fae07822cd717ba4b3082834bb5908bf911 ]
+[ Upstream commit 2eb2329f9ce7f29f227656cc2686fe6f1879d11c ]
 
-fuse_lookup(), create_new_entry(), fuse_create_open() and
-fuse_direntplus_link() set the dentry epoch only after d_splice_alias()
-or d_instantiate() has made the dentry visible.  A new dentry starts at
-epoch 0 and the connection at epoch 1, so in that window a concurrent
-lookup can find the dentry, fail fuse_dentry_revalidate() and
-d_invalidate() it.  The original lookup then returns an unhashed dentry,
-and readlink() of /proc/self/fd/N on an O_PATH fd for it says
-"<path> (deleted)" for a file that exists.
+Commit 794e811d1443 ("fuse: split out filesystem part of request
+sending") moved the INIT failure check into fuse_req_prep(), before
+the channel checks whether it is still connected.
 
-Anything that resolves real paths with open(O_PATH) + readlink() can
-pick up the bogus path; TypeScript's native compiler (tsgo)
-intermittently fails to find installed packages this way.  It got much
-more common after commit 5a6baf204610 ("fuse: fix uninit-value in
-fuse_dentry_revalidate()") zeroed the initial epoch; before that, slab
-garbage usually passed the check.
+If a daemon closes /dev/fuse before replying to INIT, aborting the
+channel completes INIT with an error. stat() and open() on the mount
+then return ECONNREFUSED instead of the previous ENOTCONN. The same
+change occurs when INIT is rejected before the daemon closes the fd.
 
-Set the epoch before the dentry is published, and keep setting it on
-any alias that d_splice_alias() returns; the dentry that loses to an
-alias is dropped without ever being visible, so setting it too is
-harmless.
+Record INIT failure in the channel before publishing initialized, and
+check it in fuse_get_req() after waiting for initialization and checking
+for disconnection. This preserves ECONNREFUSED for failed INIT while
+the device remains open, and restores ENOTCONN after disconnection.
 
-With 32 processes making concurrent first lookups of 6000 files on a
-fresh squashfuse_ll mount (UML, 16 CPUs), 1652 of 10.75M lookups came
-back "(deleted)" before this patch and none after.
+Set the failure flag only while the channel is connected, since abort
+also marks it initialized to wake waiters after a successful INIT.
 
-Fixes: 2396356a945b ("fuse: add more control over cache invalidation behaviour")
+Fixes: 794e811d1443 ("fuse: split out filesystem part of request sending")
 Cc: stable@vger.kernel.org
-Signed-off-by: Leon Ming <leonming@meta.com>
+Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
-[ sashal: Replaced the missing fuse_dentry_set_epoch() helper with direct d_time = epoch assignments in each hunk, and kept the surrounding older-API context lines. ]
+[ sashal: adapted the context for the non-const struct mnt_idmap *idmap parameter type in fs/fuse/req.c when removing fuse_req_prep(); the rest matches upstream. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/fuse/dir.c     | 12 ++++++++----
- fs/fuse/readdir.c |  5 ++++-
- 2 files changed, 12 insertions(+), 5 deletions(-)
+ fs/fuse/dev.c        |  8 ++++++++
+ fs/fuse/fuse_dev_i.h |  3 +++
+ fs/fuse/req.c        | 14 +++-----------
+ 3 files changed, 14 insertions(+), 11 deletions(-)
 
-diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
-index 9e20bc9dbdac4..757848eea6784 100644
---- a/fs/fuse/dir.c
-+++ b/fs/fuse/dir.c
-@@ -449,13 +449,17 @@ static struct dentry *fuse_lookup(struct inode *dir, struct dentry *entry,
- 	if (inode && get_node_id(inode) == FUSE_ROOT_ID)
- 		goto out_iput;
- 
-+	/* Set before the dentry is visible, or a racing lookup invalidates it */
-+	entry->d_time = epoch;
- 	newent = d_splice_alias(inode, entry);
- 	err = PTR_ERR(newent);
- 	if (IS_ERR(newent))
- 		goto out_err;
- 
--	entry = newent ? newent : entry;
--	entry->d_time = epoch;
-+	if (newent) {
-+		entry = newent;
-+		entry->d_time = epoch;
-+	}
- 	if (outarg_valid)
- 		fuse_change_entry_timeout(entry, &outarg);
- 	else
-@@ -712,8 +716,8 @@ static int fuse_create_open(struct mnt_idmap *idmap, struct inode *dir,
- 		goto out_err;
+diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
+index 60d6e93ed1640..115841edb11f1 100644
+--- a/fs/fuse/dev.c
++++ b/fs/fuse/dev.c
+@@ -80,6 +80,10 @@ void fuse_chan_set_initialized(struct fuse_chan *fch, struct fuse_chan_param *pa
+ 			fuse_uring_conn_init(fch);
  	}
- 	kfree(forget);
--	d_instantiate(entry, inode);
- 	entry->d_time = epoch;
-+	d_instantiate(entry, inode);
- 	fuse_change_entry_timeout(entry, &outentry);
- 	fuse_dir_changed(dir);
- 	err = generic_file_open(inode, file);
-@@ -835,6 +839,7 @@ static struct dentry *create_new_entry(struct mnt_idmap *idmap, struct fuse_moun
- 		fuse_queue_forget(fm->fc, forget, outarg.nodeid, 1);
- 		return ERR_PTR(-ENOMEM);
- 	}
-+	entry->d_time = epoch;
- 	kfree(forget);
  
- 	d_drop(entry);
-@@ -846,7 +851,6 @@ static struct dentry *create_new_entry(struct mnt_idmap *idmap, struct fuse_moun
- 		d->d_time = epoch;
- 		fuse_change_entry_timeout(d, &outarg);
- 	} else {
--		entry->d_time = epoch;
- 		fuse_change_entry_timeout(entry, &outarg);
- 	}
- 	fuse_dir_changed(dir);
-diff --git a/fs/fuse/readdir.c b/fs/fuse/readdir.c
-index 8833352965a41..8981bbcf2500a 100644
---- a/fs/fuse/readdir.c
-+++ b/fs/fuse/readdir.c
-@@ -235,6 +235,7 @@ static int fuse_direntplus_link(struct file *file,
- 		fuse_change_attributes(inode, &o->attr, NULL,
- 				       ATTR_TIMEOUT(o),
- 				       attr_version);
-+		dentry->d_time = epoch;
- 		/*
- 		 * The other branch comes via fuse_iget()
- 		 * which bumps nlookup inside
-@@ -249,6 +250,7 @@ static int fuse_direntplus_link(struct file *file,
- 			return -ENOMEM;
- 		}
++	/* An aborted channel is also marked initialized to wake waiters. */
++	if (!param && fch->connected)
++		fch->conn_refused = true;
++
+ 	/* Pairs with smp_load_acquire() readers of fch->initialized */
+ 	smp_store_release(&fch->initialized, 1);
+ 	wake_up_all(&fch->blocked_waitq);
+@@ -130,6 +134,10 @@ static struct fuse_req *fuse_get_req(struct fuse_chan *fch, bool for_background)
+ 	if (!fch->connected)
+ 		goto out;
  
-+		dentry->d_time = epoch;
- 		ihold(inode); /* d_splice_alias() eats a reference */
- 		alias = d_splice_alias(inode, dentry);
- 		d_lookup_done(dentry);
-@@ -265,11 +267,12 @@ static int fuse_direntplus_link(struct file *file,
- 			iput(inode);
- 			return PTR_ERR(dentry);
- 		}
-+		if (alias)
-+			dentry->d_time = epoch;
- 		iput(inode);
- 	}
- 	if (fc->readdirplus_auto)
- 		set_bit(FUSE_I_INIT_RDPLUS, &get_fuse_inode(inode)->state);
--	dentry->d_time = epoch;
- 	fuse_change_entry_timeout(dentry, o);
++	err = -ECONNREFUSED;
++	if (fch->conn_refused)
++		goto out;
++
+ 	req = fuse_request_alloc(fch, GFP_KERNEL);
+ 	err = -ENOMEM;
+ 	if (!req) {
+diff --git a/fs/fuse/fuse_dev_i.h b/fs/fuse/fuse_dev_i.h
+index 4b412a76225f8..0c078bdc270c5 100644
+--- a/fs/fuse/fuse_dev_i.h
++++ b/fs/fuse/fuse_dev_i.h
+@@ -245,6 +245,9 @@ struct fuse_chan {
+ 	/** Is interrupt not implemented by fs? */
+ 	bool no_interrupt;
  
- 	dput(dentry);
++	/** @conn_refused: INIT failed while the channel was still connected. */
++	bool conn_refused;
++
+ 	/* Use io_uring for communication */
+ 	unsigned int io_uring;
+ 
+diff --git a/fs/fuse/req.c b/fs/fuse/req.c
+index 51cfd64ea1bad..baaffa78af8aa 100644
+--- a/fs/fuse/req.c
++++ b/fs/fuse/req.c
+@@ -48,19 +48,11 @@ static int fuse_fill_creds(struct fuse_mount *fm, struct fuse_args *args, struct
+ 	return 0;
+ }
+ 
+-static int fuse_req_prep(struct fuse_mount *fm, struct fuse_args *args, struct mnt_idmap *idmap)
+-{
+-	if (!args->force && fm->fc->conn_error)
+-		return -ECONNREFUSED;
+-
+-	return fuse_fill_creds(fm, args, idmap);
+-}
+-
+ ssize_t __fuse_simple_request(struct mnt_idmap *idmap, struct fuse_mount *fm,
+ 			      struct fuse_args *args)
+ {
+ 	struct fuse_conn *fc = fm->fc;
+-	int err = fuse_req_prep(fm, args, idmap);
++	int err = fuse_fill_creds(fm, args, idmap);
+ 
+ 	if (err)
+ 		return err;
+@@ -75,7 +67,7 @@ int fuse_simple_background(struct fuse_mount *fm, struct fuse_args *args, gfp_t
+ 
+ 	WARN_ON(args->force && !args->nocreds);
+ 
+-	err = fuse_req_prep(fm, args, &invalid_mnt_idmap);
++	err = fuse_fill_creds(fm, args, &invalid_mnt_idmap);
+ 	if (err)
+ 		return err;
+ 
+@@ -90,7 +82,7 @@ int fuse_simple_notify_reply(struct fuse_mount *fm, struct fuse_args *args, u64
+ 
+ 	WARN_ON(args->force && !args->nocreds);
+ 
+-	err = fuse_req_prep(fm, args, &invalid_mnt_idmap);
++	err = fuse_fill_creds(fm, args, &invalid_mnt_idmap);
+ 	if (err)
+ 		return err;
+ 
 -- 
 2.53.0
 
