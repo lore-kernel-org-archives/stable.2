@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796307477;
-	b=C8RFzuVQjIqqAJWDDlIuViYtRHXXd96ESZzroWoiAqfJ9xG3d4ZN5TmhosZhk89ihnLx
-	 n1zqAxdKeQDRQdoJXwmYagYz4wO8VHFcyVGZKIQJCUhyOcth/h2tfseGPGwvdSQLygAbg
-	 6E+2YPXCZIRpEea1T4sZPMrjagVJHlNEYYexNDoDEQrM0ljz/wMErLq8BNxIbDcR82AhQ
-	 6P6KMhaMheYB8IZ+6vEkt0ORVERO9odMMfFMWVk3/ykRPGNjnnRNwaMv29LunBpZ6Si0a
-	 Xx9pqJsQK+LtzGDMJUdLJu8RERE52yvo9O4Go+DxEEWXernhrnqlS1QS7tv7cRpsKsQ==
+	b=PIY123sJTRiKkBItdZ26RguXRH0yyI5J2HfQZ6wTDsqz8Jcgk09IW2mLkgpKT2CSQ0Rw
+	 DHZdxYAXcFuowlZqpT5nxY5hxqqsQiC/C39ooND5XcDt+0ShMqwywhlrJIz+9Bs1E9Xxw
+	 /gxlYZo1NNuKMeYfh2r1DUmqBI9U6oG67HvRop91BxmuhDgEmIydHG0YY3zjlOA7J/lo5
+	 oRhR3gxa1G3Uafup6EDplFYY1yIy6vgm4R9Nf4+soZYl91QdIsUKu2GSdpqIlpPSF3NqF
+	 621V+X7MTmnlAeTwVC9+OuiQhxaBYAUhP81jX0c6/R8v2MrCim8TmQwnjs1NVXfnIjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796307477;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=FG6kYXItxAT6l0JXFxtnZV3adAUc9qCGBWGHVXaVZvk=;
-	b=XfdLoXAO3vspckUhiyzz5LDNAA+kP9cAbScDxMQ26lXtijemT5Oy0Cwv0dyAIl0DcV0f
-	 /jdJiX8VaAV70FgqOXcprJCqLqmHLrxX/++4uPDzOGBJY1OM5QNWjrX6vhoGDe2bC13oV
-	 QoEyLUuTcR8eVv3FeDv+Tut5ICFDxNs+y+ZhZkxhsDxLN6PB3w775PMNs8VOP/+lkQnjY
-	 NeeqTTHnq8eiIS1ktUggNFrP4katwSntW3d8aqP/S1NdCRBJnmKz9Uw6qqc6T7mRMr4Ld
-	 aqg+g1S1BaUd8peENMA1ofWtLUisest4sh5XXgg9RwPDMwPTDesJlAv0ECPGQbN4rJQ==
+	bh=nbNijDOkn87aZ7vk0+8b0o8zwwF43/dvcieGQGGJCKU=;
+	b=bc/GhYc0CYgKRq2G2zPGxqbDKp0ZmYAw8scAIfAuxX4dZieXMwlB4NAW+uyhbKw+LG5L
+	 MGagytoEmQSQxfEicLMeAIDwzhcoPYW31miRxdlxYFxF+2xhjzOM+2+ChexiZTySaX1PA
+	 HeYJ3xrMhhoBSiHAKjQ6jgPN69BcUiHUhWz+hxm45O8qEN4uElXXvzzISK8kpNwME9K7L
+	 6d3Z+lSmECIuoy9QA1+j2MyH0cnBM7y7q8pZXVImIoFyjxl1dCDdWwG1c4r+ryDEAPLk3
+	 BklNDlEosrlSOzU8bz4hrifuKVGJP95evW97yOCTIEsbqflOKgUYp/pvrOQMyV0AlpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVKR470r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7CU1whf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 724FC606A333;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 972AE606A338;
 	Thu,  3 Dec 2026 14:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVKR470r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 330D81F000C1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7CU1whf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CE501F00896;
 	Thu,  3 Dec 2026 14:17:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796307477;
-	bh=FG6kYXItxAT6l0JXFxtnZV3adAUc9qCGBWGHVXaVZvk=;
+	bh=nbNijDOkn87aZ7vk0+8b0o8zwwF43/dvcieGQGGJCKU=;
 	h=Date:From:To:Cc:Subject:References;
-	b=hVKR470rT+7rk+Wtg5ihENRrauEleacJ1Ul+RBeF9BBogwYXUtZ6BEvgUeL9RRUK8
-	 N8RDOl+KxhvSfZqZwPR6AYkYGAUdWadcGhgJ3iZUXZeOLHuxJAV/RBscljpbGZuoAr
-	 vmyi1wyeACmPRE5/nJSVi2xFxDKL83EbF6pw65N58Id316e1lwjW7p930eOj01bWXp
-	 PqfTcDPu2jzAGftaMngS+OJdXjMfa5fODH31EB25RIuDB37ytPr7BYMISF5k6TpAFs
-	 3ZjREUmt555V54O0Hi+lWbv3NdY6N6OadUuicTXezqEdIeuBkTGC+UHer9zs/JzGbV
-	 o/tQkotHh/lSg==
+	b=L7CU1whfNPcFQwqwN2TtQesoYDDboS8qOTgITqHjXCHSduyQv+oj60iIZ00lqc3Ka
+	 PwED/lab3cz+ybY7tntRLvAnch8kllfbJpfxrUa0w8hIq+5fy1zc1Kepkpu0xLY6/m
+	 b/WpCde2aNXcsH06xR8U/pZkusDZk6BMmUdkUnF9yIXRPgys3E4IKkyiFSXkKnN6Jn
+	 wx6Qitn6HobK+Hv5gts7eCxa+FMjjqUfwcqBkd+Fy9kGkkzEjAUZV3sSFSnWTam1yz
+	 PK/CyegrjKRKEi0hFfQdg8KmkXtgchh1h1XRxKAoGi7T6NlS6y4b5Jcquunx7TYYK1
+	 mWM6T1YnZgZEg==
 Received: from rostedt by gandalf with local (Exim 4.100.1)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xZ7dE-0000000C22T-2HKH;
+	id 1xZ7dE-0000000C231-3B5y;
 	Thu, 03 Dec 2026 09:17:56 -0500
-Message-ID: <20261203141756.342520819@kernel.org>
+Message-ID: <20261203141756.561700460@kernel.org>
 User-Agent: quilt/0.69
-Date: Thu, 03 Dec 2026 09:17:27 -0500
+Date: Thu, 03 Dec 2026 09:17:28 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: Masami Hiramatsu <mhiramat@kernel.org>,
@@ -53,8 +53,10 @@ Cc: Masami Hiramatsu <mhiramat@kernel.org>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
  Andrew Morton <akpm@linux-foundation.org>,
  stable@vger.kernel.org,
- David Carlier <devnexen@gmail.com>
-Subject: [for-linus][PATCH 2/8] tracing/filters: Fix glob matching on zero size string fields
+ Sashiko <sashiko-bot@kernel.org>,
+ Vincent Donnefort <vdonnefort@google.com>
+Subject: [for-linus][PATCH 3/8] ring-buffer: Use irqsave for the reader lock in
+ ring_buffer_poll_remote
 References: <20261203141725.845506016@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -67,42 +69,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 
-From: David Carlier <devnexen@gmail.com>
+From: Vincent Donnefort <vdonnefort@google.com>
 
-The "buf" field of the ftrace print event is a char[] of size zero,
-and filter_pred_string() passes that size as the length. The regex
-callbacks take a zero length as a NUL-terminated string of unknown
-length, but since regex_match_glob() was switched to glob_match_len()
-it treats it as an empty string, so a glob never matches:
+Calling rb_wakeups with the reader lock held but interrupts enabled can
+lead to a deadlock: the irq_work might run on the same CPU, but will
+block when acquiring that very same reader spinlock.
 
-  # echo 'snapshot if buf ~ "st*r*"' > events/ftrace/print/trigger
-  # echo start > trace_marker
+First, rb_wakeups does not even need to be called under the reader lock.
+Move the function outside of the reader lock scope.
 
-Use glob_match() when the length is zero.
+Second, the reader lock must be acquired with IRQs disabled anyway. Use
+the irqsave variant of the spinlock.
 
 Cc: stable@vger.kernel.org
-Fixes: 0a6070839b1e ("tracing: Prevent out-of-bounds read in glob matching")
-Link: https://patch.msgid.link/20261126215220.1205315-1-devnexen@gmail.com
-Signed-off-by: David Carlier <devnexen@gmail.com>
+Link: https://patch.msgid.link/20261130152335.2304881-2-vdonnefort@google.com
+Fixes: 2e67fabd8b77 ("ring-buffer: Introduce ring-buffer remotes")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260602171146.2238998-1-vdonnefort%40google.com # patch 8
+Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 ---
- kernel/trace/trace_events_filter.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ kernel/trace/ring_buffer.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-index b3ac2519a62d..8023c83e0414 100644
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -1118,6 +1118,10 @@ static int regex_match_end_dynstr(char *str, struct regex *r, int len)
+diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
+index 65dddfac5e04..ffc1d0f08f17 100644
+--- a/kernel/trace/ring_buffer.c
++++ b/kernel/trace/ring_buffer.c
+@@ -6929,14 +6929,19 @@ int ring_buffer_poll_remote(struct trace_buffer *buffer, int cpu)
+ 	struct ring_buffer_per_cpu *cpu_buffer;
  
- static int regex_match_glob(char *str, struct regex *r, int len)
- {
-+	/* Zero is reserved for a NUL-terminated string of unknown length. */
-+	if (!len)
-+		return glob_match(r->pattern, str);
+ 	if (cpu != RING_BUFFER_ALL_CPUS) {
++		bool wakeup;
 +
- 	return glob_match_len(r->pattern, str, len) ? 1 : 0;
- }
+ 		if (!cpumask_test_cpu(cpu, buffer->cpumask))
+ 			return -EINVAL;
+ 
+ 		cpu_buffer = buffer->buffers[cpu];
+ 
+-		guard(raw_spinlock)(&cpu_buffer->reader_lock);
+-		rb_read_remote_meta_page(cpu_buffer);
+-		if (rb_num_of_entries(cpu_buffer))
++		scoped_guard(raw_spinlock_irqsave, &cpu_buffer->reader_lock) {
++			rb_read_remote_meta_page(cpu_buffer);
++			wakeup = rb_num_of_entries(cpu_buffer);
++		}
++
++		if (wakeup)
+ 			rb_wakeups(buffer, cpu_buffer);
+ 
+ 		return 0;
+@@ -6951,7 +6956,7 @@ int ring_buffer_poll_remote(struct trace_buffer *buffer, int cpu)
+ 	for_each_buffer_cpu(buffer, cpu) {
+ 		cpu_buffer = buffer->buffers[cpu];
+ 
+-		guard(raw_spinlock)(&cpu_buffer->reader_lock);
++		guard(raw_spinlock_irqsave)(&cpu_buffer->reader_lock);
+ 		rb_read_remote_meta_page(cpu_buffer);
+ 	}
  
 -- 
 2.53.0
