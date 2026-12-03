@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322790;
-	b=1LRJqGSMa6ag34WdNbMD9UuCVaBq8XmTgvEGtnn8lSnyXZQ1FtqeW8Unxv17Z13Um0+H
-	 ioGZPPa0zhvsRm2zdrx2CZqLzFJ8touM1MTOVpCzl2msEQzixis211EkAi5LR8W0YuRES
-	 Tm6Xf07J4uIoia2Qa/TWM9UvDF974X4OaVfgr3gSyesQeLcdqmLyOh6cfzg+A7CSEc3G4
-	 Bsnb1cTmSa65egvRqG9SXUZhKPC8mscmHLYi/R8Ki8om9Eswr3tYSDh3zlk9abRYJ17f+
-	 saw54tWsa8MoRmm3e2KcQg4zPLQSzV+y3MEi4+OPzZ+Cx85k9N1BfLBlCNT0CPsO6Xw==
+	t=1796322797;
+	b=F/C2Lpb8DMlkcIK6HKpU0+z+5Uhbg9vV0UDcYVQ+4ezAZNel850AIS8BBHMIfBXaSfA8
+	 CGnQ1eDowUTooANsBpaAdC0Pn7jxSHinGsnoKFoPo3Ov0gGlULglYdqCMWrm3ylfuDB6F
+	 5AJR5doXMOUa44mkRfqWvMUw0H57Z6uuteBnZfb/wHxvtMcJRqGFFx8yufDGdInI7Jf+G
+	 BHIY4EorLxxAerSIjq/JnktEnASwILecgjwwz9yg4L2WsdKOWC/Aafvkj+XoeTKPE+LiY
+	 RUHu4lXINmPe3HNYEphZ3YcDspJRRZW5cF4yFFzR3Qj64Byf6k+qUih/NrvicSlO2vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322790;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322797;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=IATnfvRP1kbXBTulzTx8k3+sjeXA4dEw6CUqXxTgG30=;
-	b=HcjdoWv4rLMN5hupeGqaOwsOFPpNMDbCFBtM+MsKTSuz0+e5Wqfz+MH1Gb6jRh5hyT9h
-	 W63+JmetjuhvtOsrVJR/eNlvElggbr4BmaBvr3y4/AqkMtx1okuFzSXJ0kdzu78M/qe3N
-	 JWeqNk6elwVb6wPmUY+5xht2/4CN7Sp8U3eW1w45z3QCdaQ1IcBH9/2S++poxaQ7km49f
-	 PvRETNQqf59uWM2sGsLStaXdSzueAaZMgOjMN+SgoPJDaQ31SFQJjf7/tTADcSIBHd+4V
-	 Q7GLXXc9QVEjiSOEIJhnTgfxzs0ZUkTx4fe8mgEiepxo7ZI6Lqd7OfeZQsLH3lQ8RsQ==
+	bh=/vhdkRdrqhK25zjVXvgu0IDzHMGli8Ks23JNUL09Sxc=;
+	b=wK6jyyk0BA0BXOcCNAandJ6sCzdQ8GrefaW6KrpSiSdfbDKi+XQYvwzWB9R3Hy+FMfJC
+	 9QzSx24JuvlA1p53OHm3Xzcw4lk3h+HuASljIXlMqFbnnrkvtbXqfoDH+vUqyBfzGITQ+
+	 LwvOhTfWywtZPUdkseRasGM7uyME8Yq/oEkUEKDbozB29TYuBq/JoqR8o5MWoLjR+R//F
+	 iFIKOAXTXI7FbIPpmFH91m/WuZBbDl4J989C3SbTbIjSS4NmRhGsmIWcoxwyR/WomBGiF
+	 ctTGySB1OFQ5OKho3jErVb6katJZTqINIwfvDQUbu981aGPPXG9R0TqlC86Lt9tluNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aV2+do8B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFdptkZI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9F93606A322;
-	Thu,  3 Dec 2026 18:33:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB10606A33C;
+	Thu,  3 Dec 2026 18:33:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aV2+do8B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E55B1F00898;
-	Thu,  3 Dec 2026 18:33:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFdptkZI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83F631F0089F;
+	Thu,  3 Dec 2026 18:33:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796322790;
-	bh=IATnfvRP1kbXBTulzTx8k3+sjeXA4dEw6CUqXxTgG30=;
+	s=k20260515; t=1796322797;
+	bh=/vhdkRdrqhK25zjVXvgu0IDzHMGli8Ks23JNUL09Sxc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aV2+do8B7JIofNP/VzwZFF+AAyUUbFd7XswoHVEk713QaI1gkdSTPjmm3/NVspXMt
-	 0BEQdDeQ0z8+Bs0OkzFAYNRdJDE4B4sQaMNyW4fKHhPxpthZVbXazPKYBUu90fx1C4
-	 OZQTZxu6zT6qKsyXK1+vJG1cKPJcGj7XBMh6A94MyRB0aqzF3r++afTN5JFI8qTjjg
-	 NNxoHIKJYd5TQOh9v+//J+zMhLqpN+ejqB3sXrQNWdNk6bIk/N4rykT7+gfunyme61
-	 Jauhj61uOHSlB624CKcclyyjg50BDaqolFgRbWWc+fjUBfvESyMS7qQKrqa/5GMYhQ
-	 dRBanq0GES2Jg==
+	b=eFdptkZIbcmmrZDpmAXRB5biTlBTiM/IoOfBjbLEOzGhJH81JBgv0v+bvsw7+HVBw
+	 ++tu1tIqyxpJmZsQG3tumpbeq2RORdYIVog5H3/NvS2qsE7Q3ViVT1s4LkSVArdkqg
+	 nJSwC2kJPdFCLZ1En60KVgrt1GHWgKdn9I+0rnx2kv8HiMpYH8I/xQBsCpkYf+S25e
+	 fCvBgcB8tqfHSHm0Rr1uTDU+9VYdVPkaNKOPrSpVthPjAnuwLMYpxs6zmHh87nbIO0
+	 /a1bQrDje/cJs6hScl+HeI8x+mTa2TmVOCzpOOjDlXry+Fom2w4aEqRUjmJ3amKsCW
+	 WvD0yl54LVy6Q==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
-	Alain Volmat <alain.volmat@foss.st.com>,
+	Israel Cepeda <israel.a.cepeda.lopez@intel.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Andi Shyti <andi.shyti@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Cedric Madianga <cedric.madianga@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	linux-i2c@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
+	linux-i2c@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 06/10] i2c: stm32f7: Allocate smbus_buf separately for DMA safety
-Date: Thu,  3 Dec 2026 18:31:10 +0000
-Message-ID: <20261203183214.1939736-7-lee@kernel.org>
+Subject: [PATCH 07/10] i2c: usbio: Validate full reply length in split-read loop
+Date: Thu,  3 Dec 2026 18:31:11 +0000
+Message-ID: <20261203183214.1939736-8-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261203183214.1939736-1-lee@kernel.org>
 References: <20261203183214.1939736-1-lee@kernel.org>
@@ -70,49 +67,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-smbus_buf is embedded directly inside struct stm32f7_i2c_msg (and thus
-struct stm32f7_i2c_dev), sharing a CPU cacheline with adjacent driver
-state.  Passing it to dma_map_single() on non-coherent ARM/ARM64 SoCs
-can corrupt adjacent fields during cache invalidation or corrupt DMA
-data via concurrent CPU writes.
+In usbio_i2c_read(), the split-read loop checks only whether
+usbio_bulk_msg() returned a negative error code before copying rxchunk
+bytes from rbuf->data into msg->buf.  On a short USB bulk reply, stale
+bytes remaining in the reused i2c->rwbuf buffer are copied into
+msg->buf and leaked to callers.
 
-Allocate smbus_buf separately with devm_kzalloc() during probe so it is
-isolated in its own DMA-safe allocation.
+Validate that usbio_bulk_msg() returns exactly sizeof(*rbuf) + rxchunk,
+matching the non-split path.
 
-Fixes: 7ecc8cfde553 ("i2c: i2c-stm32f7: Add DMA support")
-Closes: https://sashiko.dev/#/bug/linux-0de0fdd3-8e61-4777-a456-ad4761a2207c
+Fixes: daf161343a39 ("i2c: Add Intel USBIO I2C driver")
+Closes: https://sashiko.dev/#/bug/linux-68c6624e-612b-4fc9-94f7-ecb3df8ff838
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/i2c/busses/i2c-stm32f7.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/i2c/busses/i2c-usbio.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/i2c/busses/i2c-stm32f7.c b/drivers/i2c/busses/i2c-stm32f7.c
-index 1ebb2e0bc1b0..720e1d46da09 100644
---- a/drivers/i2c/busses/i2c-stm32f7.c
-+++ b/drivers/i2c/busses/i2c-stm32f7.c
-@@ -285,7 +285,7 @@ struct stm32f7_i2c_msg {
- 	bool smbus;
- 	int size;
- 	char read_write;
--	u8 smbus_buf[I2C_SMBUS_BLOCK_MAX + 3] __aligned(4);
-+	u8 *smbus_buf;
- };
+diff --git a/drivers/i2c/busses/i2c-usbio.c b/drivers/i2c/busses/i2c-usbio.c
+index 12a4154860a4..063577cc0ddf 100644
+--- a/drivers/i2c/busses/i2c-usbio.c
++++ b/drivers/i2c/busses/i2c-usbio.c
+@@ -103,8 +103,8 @@ static int usbio_i2c_read(struct i2c_adapter *adap, struct i2c_msg *msg)
+ 					     USBIO_I2CCMD_READ, true,
+ 					     rbuf, len == 0 ? sizeof(*rbuf) : 0,
+ 					     rbuf, sizeof(*rbuf) + rxchunk);
+-			if (ret < 0)
+-				return ret;
++			if (ret != sizeof(*rbuf) + rxchunk)
++				return (ret < 0) ? ret : -EIO;
  
- /**
-@@ -2186,6 +2186,12 @@ static int stm32f7_i2c_probe(struct platform_device *pdev)
- 	if (!i2c_dev)
- 		return -ENOMEM;
- 
-+	i2c_dev->f7_msg.smbus_buf = devm_kzalloc(&pdev->dev,
-+						 I2C_SMBUS_BLOCK_MAX + 3,
-+						 GFP_KERNEL);
-+	if (!i2c_dev->f7_msg.smbus_buf)
-+		return -ENOMEM;
-+
- 	setup = of_device_get_match_data(&pdev->dev);
- 	if (!setup)
- 		return dev_err_probe(&pdev->dev, -ENODEV, "Can't get device data\n");
+ 			memcpy(&msg->buf[len], rbuf->data, rxchunk);
+ 			len += rxchunk;
 -- 
 2.56.1.911.g883d8bcb20-goog
 
