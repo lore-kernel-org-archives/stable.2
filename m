@@ -1,90 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796335537;
-	b=Vn6iJIG76nGgd7WzD+rUoy7mBBe3vi6xjEs2POuT8LJ5AefWr6jV0ajkSUYhezbCoMh1
-	 12ChtfjLgIkC7WZ9T1UGUN7TpinAJs9QX/DTZu4hhMUAISfz06anhaQe+8UsgRsYVXlUy
-	 nUy3qalcpraLb7+RF+gUSnIm5MReV8drt652/G20ZR93ztvTg6LwxeR5HXmpSomIcvwZg
-	 th2MLMnLJBvGXbkTu4q+O6guE57MGJPMfIkJwmiL6J+Ld0IjzHCyWLgA28CgDCeSlGnli
-	 DOc3s7enQ2w+uWDxlZZlFNcATa/qtfzNEg9XcLlBMgD7ljOWHQ0ACMsUa/teF61GhhQ==
+	t=1796335844;
+	b=x6fyfGiWTlFh5Zk3lpldtMCQyR56LsXUYQqHGnWfrsZHQiAj9HJrD4Mj++HYqrMSDb2U
+	 lVcJvEsC7Hy0EY2sTwu4I7P/FWSIdQaM+LkM1h+xCE60afewriLffdKfBmXKBefh2pcvf
+	 GSkmfIa5Sm3MzQQi/NT+Bm+ArW309veBHWdwshZIwNHUUIsAULeO0v7YA/whZB6uCNVFd
+	 0Knay/qzviKQx9kXb49cTAK4bekmcu+txZ32yZRcyhwcRRyD2sLpq+eSqoJNj8Fqoku75
+	 tXhOXbV9vPvS9ZiRyWeS5CSyOj3tRPLhtBeDoS/c30KZonu/cejcUNavmMQ0IiFrOvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796335537;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=CYJosfxzXS/bTPACOb0C7yTpfogRtFIVlC/1sGE/t4Y=;
-	b=autVIQ9aNAXBmKeuPvlDF93xIAu7wtNhw+k8uzgJv6FkpamHTfUndjqvWiDdABUxqj0k
-	 B0MgEb3RtSepdym4en5uixYKnyOlvuwpQxc72PDD0nyYeRPRR1ezJVGNVgHphypgp7pIz
-	 U6F4gxKuNYJkWSbWnwqlQtN0sUp7QLT/s8o5RDy28QBJ66k/HgW9+10UbiYkqndQX/KGt
-	 fEw3If3aAojRhX6q8drGSAA6dOX3/6LGURg78ET2Lr6PWn/5L2NYLtGeaBt+mtEG4l+lN
-	 Um5HI8kIp4pQTqQqeiPIk/JLanew/ISV5T5O1bUYZmyhCYY3QtADzSDRSu6KGQ3zAfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335844;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=VMZKtAOzb3ZSCUX5smrScP/kVkK+UYRNd8qvFoYbXdA=;
+	b=oVWh7yc9oZHP6lmTqG1mhJ4CmbW8S9srLMB+EHvIMe4w9OuywDaZGumFROkv/2hmE1aN
+	 430cmTA2kbCCFLjLUAYgob5+4zNcPREnwpciRVMG8WZu/b76Ie+SFGy4rJOx7+YXLVu15
+	 KpI1cdxzHbM0GvBgcwIF+HG7fs1JQLPV/ks/Hlt52Rm2yH0qgxoKCE9JGNRV4b8OqXw11
+	 9xIPDqew3FUw7EH095R4HCK3J1JMK1cY3SWH0VzHUVo6WZ5R0E0+anEEN1O4FYgSjHLON
+	 Bj56R9E4Bc/PnlCD4Qb2mSF76XLpfmzbp7gYhzf3iWGT9VN/NueMwKx4uvUwWi/AB4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCbR86So;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YPiYUP/Y";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79F38606A33A;
-	Thu,  3 Dec 2026 22:05:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F4AE606A32C
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 22:10:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCbR86So
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0AE21F000C2;
-	Thu,  3 Dec 2026 22:05:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YPiYUP/Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 918071F000C2;
+	Thu,  3 Dec 2026 22:10:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796335537;
-	bh=CYJosfxzXS/bTPACOb0C7yTpfogRtFIVlC/1sGE/t4Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CCbR86So/mj0orBn7vnEMCPUZy3D4VkDLmiKOXEjjMJrCAoo0Jz/WLNmNFnX9idlA
-	 mgWBtfMvjf9BNyj6K4gvk5WU+XeYBFHBXOXyLxF1YORuvJxxzS+uc6p2aTtFifGLCE
-	 yhrB4cZQLDZBd8xXY4GBwmMgVLosDMYe40hgnlffmWLvXYAg9LQiznm+E/xamlHs3E
-	 g1UFlcli3AhQXCPXbTaxShftYy7hrbortKpe/m9HX0IdV92pFqBCUXMH/AxHr7T4g9
-	 YhdUWxCGBWRaR5asaWW7Ic4IZBXbP8jxCmTcMIBVKzSbokHK8Hjxns31hw57t5zXJv
-	 oHwSsEE7bWOGA==
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 77441198003A;
-	Thu,  3 Dec 2026 17:05:28 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Thu, 03 Dec 2026 17:05:33 -0500
-X-ME-Sender: <xms:p-cRa76DK51MAWKqUG9N_qHJz8uPMcKx3EE0VUtY7EP7YDNKcgL8_A>
-    <xme:p-cRa2HODxfkI4T_rrMbhD5MaDCkiP0_kh9UJYjf1Vs2PyEVM_Vw7HLKNpyKW6kA_
-    7HVnXUc6kmRwiB0xPqaGjJFN1ZYSutGfL2OXJMrfa6wEF7rbaePYPzogA>
-X-ME-Received: <xmr:p-cRay2QWadDJlFZ2H7rmcoMjNGlfY3MU9McU73HdrLSu4ovmRZG0qK3qjI>
-X-ME-Proxy-Cause: dmFkZTEE6/L/FrJvnTQI+lqdmizkAo2UYmsbMOPa9Cd5DeGohrQbjq//md289iGoU4lc8b
-    eHuJtnbwee5oztI3eTvnpJpOvYxUf79+8y/23BQQOY6X6R40jopygnK3Lyol3NDUVXVTXU
-    Z+Td9wtipZgO8VnxFU1FrblnZyzQy/5Nwrp5WjYnkDTBmDBk/4freRPKtaCJz+f0K8QEcp
-    t4TAcLd+SxxGTCzzbIh5/7J/DoQcYJk/GQRQJJnxLMOPZ9jFGCwKfRr7pcIWzNt+k6V7Jt
-    PPf3G9neV89cr0HaiyfP5Guf3fUnKTDXkJwv4xOlMDKMpgqd7kicwJzquO0738Y8e+pGSA
-    n/s4WecRcYMBbqGuGV6VvxRwYpljkqQnzxIFQCwQd5rfjV1Cwi4xOd1v/sHKan9wHgAio3
-    2Pc+IY2vNC7RMJ+iH6nfXd2tfM+XGB6gi1GEVHs/WzS8EVFsAbZqUEtjAOCV/WiO+d11hL
-    O2uHb73K1hbx9Pomc88c8b4gxPnbfk138F0fRLxSz86lwbDSidH4wIMUJfGVsWSJpBgUZn
-    xCUxZYQiLgfvxHAIXQKGjJCBhdnqXqxp8G3axtuCUVWCiiN5ZIGOR1FJ3mXpNxBPArwvMS
-    +95E5LMMViSA9YetQ8Qyo2Wkgx9+kv1J3j3ikBJvXqp945uP9iCfdI5RZDrA
-X-ME-Proxy: <xmx:p-cRa1MgSQsTaEce062aiaK5Y2PMCdh5MfMRrosyVNypUt8i5wH9oQ>
-    <xmx:p-cRa_AhQ8lTB6_X89YyBFIK8TAsEYGvPoMZ1PVg78JA1jdpf_H_-g>
-    <xmx:p-cRa8RbiLrwu8Kz-kBxSctmvgKW8Sw1Rkspk7Gm5xXUFbWo7Jp-Zg>
-    <xmx:p-cRazY3kf8p3GDEI5cPvJMjbyR7Io3NKesGtRoCcV32VAcfxKQN2Q>
-    <xmx:qOcRa2czuGXUccBQoov2lkbt7eSXHOnh_C9L43WiV-VP1qwQ3WQ4Ye3l>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 17:05:25 -0500 (EST)
-Date: Thu, 3 Dec 2026 14:05:24 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: Harry Yoo <harry@kernel.org>
-Cc: Salvatore Dipietro <dipiets@amazon.it>, linux-kernel@vger.kernel.org, 
-	hch@infradead.org, abuehaze@amazon.com, akpm@linux-foundation.org, 
-	alisaidi@amazon.com, blakgeof@amazon.com, brauner@kernel.org, dgc@kernel.org, 
-	dipietro.salvatore@gmail.com, djwong@kernel.org, hannes@cmpxchg.org, jackmanb@google.com, 
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, linux-xfs@vger.kernel.org, mhocko@suse.com, 
-	ritesh.list@gmail.com, rvvandan@amazon.com, stable@vger.kernel.org, surenb@google.com, 
-	vbabka@kernel.org, willy@infradead.org, ziy@nvidia.com, 
-	David Hildenbrand <david@redhat.com>, Christoph Hellwig <hch@lst.de>, Dmitry Ilvokhin <d@ilvokhin.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, usama.arif@linux.dev
-Subject: Re: [PATCH v6] mm/page_alloc: avoid direct reclaim and compaction
- for costly __GFP_NORETRY allocations
-Message-ID: <axHjfsDZpq0Oj3-W@shutemov.name>
-References: <20261001082152.2879289-1-dipiets@amazon.it>
- <aw12ZA6QugnWNSnX@thinkstation>
+	s=k20260515; t=1796335843;
+	bh=VMZKtAOzb3ZSCUX5smrScP/kVkK+UYRNd8qvFoYbXdA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YPiYUP/Y/Fjm4FhGBpq92ihz1WvdXAfdF7hAnlSQ5DBFVsAWWzsPDBUWqSME+EFww
+	 L6+GP9O+oQtxB2KM3RDgSVMndMFno7e0SLnUD9xPUCYcPX5QnpbA5waU6LMrIeh3aY
+	 aqf67RLSddnjJTTqfj4qYzDUM3vjPRa9gp9KVY06XxSvpAENtIhwq5QvDZnycUabeT
+	 +fs0CsiduCzdcRAM2L4MNLy3CBlV2O7XYh0rLnGmGkBGaq43v1ZLwYOkAqEDaqlWJp
+	 0iNk4taFO5FofZVJcoWqWYue2aeD5fxyFljSrEQn3aKb0NAkrlv6Y1jTUTCNf+SYQ+
+	 0HbTv+cKw2CmQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Vineet Gupta <vineet.gupta@linux.dev>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] fgraph: Allocate shadow stacks inline with GFP_NOWAIT
+Date: Thu,  3 Dec 2026 17:10:41 -0500
+Message-ID: <20261203221001.791316-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120219-varsity-dispense-b420@gregkh>
+References: <2026120219-varsity-dispense-b420@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,41 +62,177 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw12ZA6QugnWNSnX@thinkstation>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 01:27:02PM +0000, Harry Yoo wrote:
-> > @@ -4802,6 +4802,18 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
-> >  	bool can_retry_reserves = true;
-> >  	unsigned long alloc_start_time = jiffies;
-> >  
-> > +	/*
-> > +	 * Costly __GFP_NORETRY callers have a cheap fallback, so don't stall
-> > +	 * them in reclaim or compaction. __GFP_THISNODE callers are exempt.
-> > +	 */
-> > +	if (costly_order && (gfp_mask & __GFP_NORETRY) &&
-> > +	    !(gfp_mask & __GFP_THISNODE))
-> > +		gfp_mask &= ~__GFP_DIRECT_RECLAIM;
-> 
-> Does this apply when the order is not costly but reclaim_compact_order
-> is promoted to a costly order by defrag_mode?
+From: Vineet Gupta <vineet.gupta@linux.dev>
 
-No, the check uses the request order and the promotion happens later.
+[ Upstream commit 700e5c063fd765fd09c1007ec8a927bddd82798b ]
 
-I think the question is whether, under defrag_mode, a __GFP_NORETRY
-request whose reclaim and compaction get promoted to pageblock_order
-should skip direct reclaim like a costly one does.
+When ftrace graphing is turned on, all tasks in the system missing
+return stack page are assigned one. This is done in a simplistic
+multi-sweep loop of FTRACE_RETSTACK_ALLOC_SIZE (currently 32) tasks
+at a time as follows:
 
-Such a request of order 1-3 currently compacts at pageblock_order,
-reclaims at pageblock_order and compacts again, then fails without
-dropping ALLOC_NOFRAGMENT.
+   start_graph_tracing()
+	do {
+		alloc_retstack_tasklist
+	} while (-EAGAIN);
 
-Buffered writes to a block device look like they hit this: the bdev
-mapping is GFP_USER, so its large folios are unmovable, and
-__filemap_get_folio_mpol() steps down through orders 3, 2 and 1 with
-__GFP_NORETRY. With this patch the costly orders fail fast, but each of
-the three small ones still pays for a pageblock_order pass.
+   alloc_retstack_tasklist()
+	alloc x32           # GFP_KERNEL, may sleep
+	rcu_read_lock()     # preempt off
+		for_each_process_thread    walk N_total, no cond_resched
+                     t->ret_stack = new_page
+	rcu_read_unlock()   # preempt enable but no explicit yield
 
+Each successive iteration of loop invokes for_each_process_thread()
+which doesn't support cursor based resume and always restarts from the
+init_task. Thus each successive loop needs to skip the tasks assigned
+ret_stack in prior sweeps and thus take longer and longer to find the
+candidate 32 tasks. And while the loop end calls rcu unlock,
+and re-enables preemption briefly, there is no explicit yield.
+
+The total number of iterations turn out to be
+
+	N_total * N_null / (2 * FTRACE_RETSTACK_ALLOC_SIZE)
+
+where N_total is the number of threads on the system and N_null the number
+of those whose ret_stack is still NULL. After boot with no fgraph user that
+is every thread.
+
+This is not a tracing-only path. Since commit 4346ba160409 ("fprobe:
+Rewrite fprobe on function-graph tracer") fprobe is built on fgraph,
+so an ordinary kprobe_multi BPF attach that flips ftrace_graph_active
+from 0 to 1 pays the whole cost inside one bpf() syscall. Commit
+2c67dc457bc6 ("tracing: fprobe: optimization for entry only case")
+narrows that to return and session probes but does not remove it.
+
+A host running hundreds of thousands of threads, with the current batch
+size of 32, turns the ftrace_graph_active 0 -> 1 transition into a
+multi-second, and eventually multi-minute, operation which showed up as
+RCU stall and softlockup_panic on heavily loaded Meta Fleet machines
+with preemption disabled.
+
+    rcu: INFO: rcu_sched self-detected stall on CPU
+    rcu: 0-....: (20718 ticks this GP) (t=21000 jiffies g=913 q=8 ncpus=8)
+    CPU: 0 UID: 0 PID: 160141 Comm: bpftrace
+     ___slab_alloc+0x549/0xa20
+     kmem_cache_alloc_noprof+0x16c/0x340
+     register_ftrace_graph+0x3d7/0x6c0
+     register_fprobe_ips+0x2d5/0x310
+     bpf_kprobe_multi_link_attach+0x218/0x7e0
+     __sys_bpf+0x267a/0x27a0
+
+Fix this by allocating inline with GFP_NOWAIT instead of pre-allocating
+a fixed batch. GFP_NOWAIT does not sleep, so it is legal inside the RCU
+read-side critical section.
+
+A single sweep now serves every task, so the walk becomes O(N) rather
+than O(N_total * N_null), and the retry loop is no longer the normal
+path.
+
+The pre-allocated array remains as the fallback when GFP_NOWAIT fails.
+The runs below never needed it, so it was exercised with failslab
+injection: at a 100% failure rate every task falls back and -EAGAIN
+retries ~1560 times for 50000 threads, with no stall or splat.
+
+smp_store_release() is a drop-in replacement for the smp_wmb() and
+plain store it replaces.
+
+Measured on a 60-core Sapphire Rapids machine running a PREEMPT_LAZY
+kernel (CONFIG_PREEMPT_DYNAMIC=y, mode lazy), timing the write that
+drives the ftrace_graph_active 0 -> 1 transition. Threads are spawned
+while fgraph is inactive so every one of them has ret_stack == NULL,
+and the loop was instrumented to count sweeps:
+
+	threads   before              after
+	          sweeps   time       sweeps   time
+	100000     3126     15.3 s      1       0.019 s
+	200000     6253     59.1 s      1       0.047 s
+	400000    12503    227.8 s      1       0.092 s
+
+The sweep count is 1 throughout. Time now scales linearly with the
+thread count at roughly 230 ns per task, which is the allocation and
+initialisation of one shadow stack.
+
+Fixes: f201ae2356c7 ("tracing/function-return-tracer: store return stack into task_struct and allocate it dynamically")
+Suggested-by: Peter Zijlstra <peterz@infradead.org>
+Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
+Tested-by: Vineet Gupta <vineet.gupta@linux.dev>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261021174406.2891598-2-vineet.gupta@linux.dev
+Acked-by: Andrii Nakryiko <andrii@kernel.org>
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+[ sashal: Replaced upstream's kmem_cache_alloc(fgraph_stack_cachep) with kmalloc_array(), used the older ret_stack type, dropped the missing init helper, and set curr_ret_stack to -1 instead of 0. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ kernel/trace/fgraph.c | 39 +++++++++++++++++++++++++--------------
+ 1 file changed, 25 insertions(+), 14 deletions(-)
+
+diff --git a/kernel/trace/fgraph.c b/kernel/trace/fgraph.c
+index f7e0ade90500c..7fe89b7dff195 100644
+--- a/kernel/trace/fgraph.c
++++ b/kernel/trace/fgraph.c
+@@ -401,13 +401,16 @@ trace_func_graph_ret_t ftrace_graph_return = ftrace_stub_graph;
+ trace_func_graph_ent_t ftrace_graph_entry = ftrace_graph_entry_stub;
+ static trace_func_graph_ent_t __ftrace_graph_entry = ftrace_graph_entry_stub;
+ 
+-/* Try to assign a return stack array on FTRACE_RETSTACK_ALLOC_SIZE tasks. */
++/*
++ * Loop thru all the tasks in the system and assign ret_stack.
++ * The @ret_stack_list is a small pre-allocated fallback, in case
++ * the GFP_NOWAIT allocations here fail.
++ */
+ static int alloc_retstack_tasklist(struct ftrace_ret_stack **ret_stack_list)
+ {
+-	int i;
+-	int ret = 0;
+ 	int start = 0, end = FTRACE_RETSTACK_ALLOC_SIZE;
+ 	struct task_struct *g, *t;
++	int i, ret = 0;
+ 
+ 	for (i = 0; i < FTRACE_RETSTACK_ALLOC_SIZE; i++) {
+ 		ret_stack_list[i] =
+@@ -424,19 +427,27 @@ static int alloc_retstack_tasklist(struct ftrace_ret_stack **ret_stack_list)
+ 
+ 	rcu_read_lock();
+ 	for_each_process_thread(g, t) {
+-		if (start == end) {
+-			ret = -EAGAIN;
+-			goto unlock;
++		struct ftrace_ret_stack *rs;
++
++		if (t->ret_stack)
++			continue;
++
++		rs = kmalloc_array(FTRACE_RETFUNC_DEPTH,
++				   sizeof(struct ftrace_ret_stack),
++				   GFP_NOWAIT);
++		if (!rs) {
++			if (start == end) {
++				ret = -EAGAIN;
++				goto unlock;
++			}
++			rs = ret_stack_list[start++];
+ 		}
+ 
+-		if (t->ret_stack == NULL) {
+-			atomic_set(&t->trace_overrun, 0);
+-			t->curr_ret_stack = -1;
+-			t->curr_ret_depth = -1;
+-			/* Make sure the tasks see the -1 first: */
+-			smp_wmb();
+-			t->ret_stack = ret_stack_list[start++];
+-		}
++		atomic_set(&t->trace_overrun, 0);
++		t->curr_ret_stack = -1;
++		t->curr_ret_depth = -1;
++		/* Make sure the tasks see the -1 first: */
++		smp_store_release(&t->ret_stack, rs);
+ 	}
+ 
+ unlock:
 -- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+2.53.0
+
