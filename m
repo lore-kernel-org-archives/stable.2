@@ -1,107 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297776;
-	b=rJJLgKBfKyMVaNgVftFMcF6BYROU1DqGLj0A0sv7S8m5yRs1ui+TFwJzm04f2ZDzkTuB
-	 BwYWfI+AmAU8pjgCidyxwU0JKDQNbz2G4mPbX6VXzzf8a4XVQjwzpUDtlvcL7ssGOVFZb
-	 3nw7B4pPDstGqwCm31XJhQcjQ+V4aW/e/VkpFJmaMwwkHEqha8N998JOpVULf2hVq2Od3
-	 GeGsOmnvxASw696k8ZcGZaotBXnZ9ERCylZ3+Z8d+o2jWzX08vUyPvDf2F8GGTEBdgkPP
-	 DpCOGDua/0XvT528R/tzt6UaxNpSJbXBEI01S73lanTLLRw9KrMgfvLdZnxmK3etSaQ==
+	t=1796297830;
+	b=Dr2CNd5J01rCUgOHO269bKZ/oy97Jcr6FDqngAH/t+vb+SYGem8N9QlA8GGUovPMC3EW
+	 e6L2gjMg3waLe3hVjyc7snRgg92wdG1L6Jnd/dSylpybFlU/gHBPTwFbEmI8bjAoUmHxR
+	 TkJ77831bp1pmkWH3ngD6etql3m0mE/j1hR1v8Klzvbe4zf1AAz3koAp5VPxmoJv34ydS
+	 Eh2+PuAwgU+aSjLvhFXoQ/cJNaee7oGkX0lFDy6ce9fWSL6J+ru5W8F2y+JcYl7lJmlKC
+	 y8DWRyuOPL+TSH5nyuYzL+jyY/lyzQJO0+tjxZu6YYBaZT3ux8xHCzKV9OQNY+N6JTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297776;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=E/1fq8b3ju4NpIH1JCwVEVzCzxAImkmtS6bqEfadC9M=;
-	b=LZJUDgubcjRIDd5MhLZLc82OCYqG5/FRCQv5QMN846DERMw/sNcO3lUNpuPDIZLZgUTF
-	 IHVvyvl+8LQH7FHpHe9lX+z29yV5DW3UOjPqf8vv30yT0f98xnPQM92r5VvpWyqXw+D4C
-	 oKQSmivL1a+tiHetMvw9E5pTWNoBjY3pfBRQFFk8iez4llIm0H0LjO6OfR499+AL6Cyze
-	 ge1MazLs8rgIB3bvMU3DFINshAwrs/mTWALrq6qqWbGRZxoQS8sp3MSYqftl+D3gO+4gX
-	 X3W+s/6Cgv9BrHxbfu8Jv780FSMu+H0n9r53bAjwaxT8AY4knegOLVnK/YdaDIlVp1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297830;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
+	b=0WFfoyWzDS+AJ/x2Z3ASSrjEsDBgxVM22oyRy5qZuel776QHP1Pu6KrLaSQQemKGz/4v
+	 opKdhGwoa+8Qmxq3E4GvbfLAviqfAVSEj6IGNrpZ1CYX20OQcNi6r9rOd3h6/vfGoyzVA
+	 JmsAGXyvYL0vJliH07ZJ+7pFyrlkCqfJUMD/0ebjkiPOTFDB088NgD7jx/6baxUbuoo3W
+	 tM0M7arW8mXjq390MNJwzBZ2DFCf7Yfm0f7Mub+UAghZvMohLll4Xhj9JOs6SQh3ywWt4
+	 6brN3Quig4ePQT8THciw9/L/1hnUgRzL1YVU3L4YqjS84kawYwY4WOmVj0CSWyYIdfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="S3Zna/6g";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ys101pwd;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=XAuuWCMF;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8TIbsVDu;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZVqgrhpo;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SZHW0gMF;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E31606A338;
-	Thu,  3 Dec 2026 11:36:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22E31606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11091606A333
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 11:37:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11091606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=S3Zna/6g;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ys101pwd;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=XAuuWCMF;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8TIbsVDu
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 280FC34FCE;
-	Thu,  3 Dec 2026 11:36:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796297773; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZVqgrhpo;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SZHW0gMF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796297829;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=E/1fq8b3ju4NpIH1JCwVEVzCzxAImkmtS6bqEfadC9M=;
-	b=S3Zna/6g4IkOjhqjBJwXudOrMx/OAf3W5BTAlsIybkUxf6K3VF6mZ+DjxrU3yYridUxG0i
-	l0wc/8WjCgjl2FpZAUdHRr9g5aaO0x15brdfR00z4r7do6I6S8Ns6OCswPa3sTU6hH65bl
-	id/9WhN4GVAbENGhsKjtt78UWOpRrXM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796297773;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=E/1fq8b3ju4NpIH1JCwVEVzCzxAImkmtS6bqEfadC9M=;
-	b=ys101pwdYZqy8jUMoSzqcsAklRHfmNe0RXxhIXvxbeh/rSVDAQnFWWBc0sFfXlh8Op+w8s
-	SBGuOTrfyntf3VCA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796297772; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=E/1fq8b3ju4NpIH1JCwVEVzCzxAImkmtS6bqEfadC9M=;
-	b=XAuuWCMFg5Vzx654A1I1jb8Fa6acbwPS4CVtRWHN/6FHddU79ux+6xiH2m6G3W5aRhgt0o
-	V4kPpU5oVQS/O3tpxKV5PY29E/xuAaRPf5w0OSd1iPnUNXdpvCnAMEnimfT3QLJllJ2tT6
-	RIt9+iN4qehGR4H1VRfxNtHQpYSYqdI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796297772;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=E/1fq8b3ju4NpIH1JCwVEVzCzxAImkmtS6bqEfadC9M=;
-	b=8TIbsVDuwGwbeoNgkcjlBAmfCCb4zCpwH+Y2jvNsmwCXwILzbzTL60Wa6WwmGu8Rh7iRfk
-	dKkT/lCMdPHRF8Dw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C7F1D1348F;
-	Thu,  3 Dec 2026 11:36:11 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id K0QFJitUEWugZgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Thu, 03 Dec 2026 11:36:11 +0000
-Date: Thu, 03 Dec 2026 12:36:11 +0100
-Message-ID: <87ecbyvbo4.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Hao Ge <hao.ge@linux.dev>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] ALSA: pcm: derive the audio timestamp for the DEFAULT type
-In-Reply-To: <20261203100109.170640-1-hao.ge@linux.dev>
-References: <20261203100109.170640-1-hao.ge@linux.dev>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
+	b=ZVqgrhpomeeyO63jxA3JWja9uMqT6pGDn2ZR01SgJzYQKfkGlqbreacJma8Mdpe3Pvwnym
+	YG4g7hnE0uuFgezl2NUvGPXgFzdzN/F9UHPOs9wBVzh+gdaWChuQgKtmxD5whHnpLWGKDs
+	z7TnLsLHQtlAPuvcFAMOFvpgZUn+yKk=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-681-T00fsgfQM4KKGWJjscZ6oA-1; Thu, 3 Dec 2026 11:37:05 +0000
+X-MC-Unique: T00fsgfQM4KKGWJjscZ6oA-1
+X-Mimecast-MFC-AGG-ID: T00fsgfQM4KKGWJjscZ6oA_1796297824
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4c6ed3aad4cso2319938f8f.1
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 03:37:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796297824; x=1796902624; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
+        b=SZHW0gMFSgw7TrjR/jbUALryKGNFuLcH1gafVqChzsRoS032GTr6qaTzlLkbhSQQDZ
+         5Ed7m1lYWd6EzrMo2kQcoA2od3+45vhsA2OeyfYjl6wFknv6w1OLbMhRvjuI4xrmNfSD
+         wrkl/U7/JZvH4jbO3h6BQ9Yq8ueHNR+rb42BLOAFiORf0ckUdJweY//rFbNYxjBa0Mtd
+         aggt5oCz21RrraUxz4Vu1s7qFk0CjW9jMfN0ndjb7v8dgx5CFKr/xefbR5xFcVOXflCc
+         K5yypjwxcEj3A4ACqceMPBK4AgzZEbyWHQQVEzVAvVNmsHq7OUbAmgZ6FIxXZ0vvfc1j
+         OQ7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796297824; x=1796902624;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
+        b=m4CPVm5lxHxGlyqwaeLwEBh4v8s4icXfU8rEgTl2I87nzQqUZRYJ9FqMqPF9Pph7sC
+         U64+0zCtwWO9lXQXk/hboJu48OsHwQ5WOsRAY/GjhX4Yf6MUPctr3g5Lf3ovUhumzK7L
+         SWQD+PeeO9D5ky5Es+xt9+2KHXLtUv2HRFyTv/jIrFgvZx3ScczrSGnBSRb5eeuCN3cn
+         TBz+RxmlQafS1djDtGcGAWKY7uyQO26q/1NQLRPeC7GINZHwUQvnef60/NXhCuUsJlDY
+         KDyZyx1fdnn+u+7NnQky5vDoJnncnXGXJofAIKEEbnhSrt8YlA/DWKcX1vsNb3Igt8q3
+         k7KQ==
+X-Forwarded-Encrypted: i=1; AL+hErFkPveL4rNCPFahK9PEj0sE3tKAe1ncYXTp6N1PmEslop7a9CUA8a5wfstF7JtkvqdUUaRLQnQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8N0gSaFAYlpUaCErjkWz2Xa/lQoZkRCNV9GcC31Hjf/PAzub0U
+	Z1yCPRaBmgjmHhlFWnhwhpXUqlX+k2iJY2i5zuQreeBXP3wraDV6L+SGl+yY1dSSB0QUGne9cNO
+	SUc4Cz15HwR2VdvSLum4qhweEQFyaO/HUZms0eGw5ahxQeI08Pv6JSpjTQw==
+X-Gm-Gg: AZFdTZdF5j4I+tWrJbThb63+Tg/6DKrvdJOYw1n0FsOCjS/3UHM14L1ppc1WOc+JaDS
+	MLi1wVDARhG6XLuC88pS3igjWeg6ZhaheLPxAf1Jfc2Dg/ZKYfp61XPhTsMIrcnt2hMPgBBLrm8
+	xia3kPWFo7xQbukOmuHCBLfZM4WjxNPtfoCJ1kbC/UF3fa57rDJV/FJW2VbTQm0HMvNJpXIHja5
+	Ykjdn9Mtol4uAPuZHBqmvQ/+7rVsU16dU9UzqolIntusXxOl3Nrc54qLuL4vrGPRvuBrVw7JfFv
+	xmdy2bq3rdV0+HorTeNAZlYOcA1BekvgQjcqnprw4eYjkRfR1E3peHRJ9ScM9XffM7FT9cFC/WD
+	68qmRcZlZstXhs6jFYgbvVRrENIOQHRFUJoAA/A51vw==
+X-Received: by 2002:adf:ee47:0:b0:4aa:5396:a792 with SMTP id ffacd0b85a97d-4abb514608bmr65859520f8f.23.1796297824070;
+        Thu, 03 Dec 2026 03:37:04 -0800 (PST)
+X-Received: by 2002:adf:ee47:0:b0:4aa:5396:a792 with SMTP id ffacd0b85a97d-4abb514608bmr65859464f8f.23.1796297823555;
+        Thu, 03 Dec 2026 03:37:03 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b33a596f9csm49534321f8f.12.2026.12.03.03.37.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 03:37:02 -0800 (PST)
+Date: Thu, 3 Dec 2026 06:37:00 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Dongli Zhang <dongli.zhang@oracle.com>
+Cc: fadouse@pm.me, Jason Wang <jasowangio@gmail.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	Linfeng Sun <linfeng.sun.dev@gmail.com>,
+	Fang Xieyan <fangxy@xiaopeng.com>, kvm@vger.kernel.org,
+	virtualization@lists.linux.dev, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] vhost: mask the in-order used-ring log cursor
+Message-ID: <20261203063642-mutt-send-email-mst@kernel.org>
+References: <20261122-b4-06-vhost-in-order-log-oob-v1-35efdba8fbab-v1-1-fc1253d60351@pm.me>
+ <20261203035348-mutt-send-email-mst@kernel.org>
+ <7b0f7feb-75d0-4041-9660-3b53b6c177ec@oracle.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -110,71 +119,25 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[linux.dev:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <7b0f7feb-75d0-4041-9660-3b53b6c177ec@oracle.com>
 
-On Thu, 03 Dec 2026 11:01:09 +0100,
-Hao Ge wrote:
+On Thu, Dec 03, 2026 at 12:59:58AM -0800, Dongli Zhang wrote:
+> > vhost: reject used ring batches larger than the ring
+> > 
+> > 
+> > is in stable now, and seems to be the most comprehensive way to address
+> > this class of issues.
+> > 
+> You meant mainline tree instead of stable?
 > 
-> snd_pcm_update_hw_ptr0() calls ->get_time_info() only when
-> audio_tstamp_config.type_requested is not DEFAULT, while
-> update_audio_tstamp() derives the timestamp from the buffer position
-> only when audio_tstamp_report.actual_type is DEFAULT. The two
-> conditions do not line up for a stream that requests the DEFAULT
-> type. The callback is never called for such a stream, so actual_type
-> stays at SNDRV_PCM_AUDIO_TSTAMP_TYPE_COMPAT, the zero value a
-> kzalloc'ed runtime starts with, and update_audio_tstamp() reads the
-> local audio_tstamp that was never written. This path never reaches a
-> driver, so it cannot be fixed driver-side.
+> Thank you very much!
 > 
->   BUG: KMSAN: uninit-value in update_audio_tstamp+0x728/0x880 [snd_pcm]
->    update_audio_tstamp+0x728/0x880 [snd_pcm]
->    snd_pcm_update_hw_ptr0+0x189c/0x1c50 [snd_pcm]
->    snd_pcm_delay+0x258/0x890 [snd_pcm]
->    snd_pcm_common_ioctl+0x2ef/0xbc0 [snd_pcm]
->    snd_pcm_ioctl+0x72/0xd0 [snd_pcm]
->    __se_sys_ioctl+0x1be/0x340
->    do_syscall_64+0x138/0x4b0
->    entry_SYSCALL_64_after_hwframe+0x76/0x7e
->   Local variable audio_tstamp created at:
->    snd_pcm_update_hw_ptr0+0x9f/0x1c50 [snd_pcm]
-> 
-> The reports come from a PipeWire stream querying
-> SNDRV_PCM_IOCTL_DELAY and SNDRV_PCM_IOCTL_STATUS64, and from the
-> period elapsed interrupt.
-> 
-> Also take the requested type into account in
-> update_audio_tstamp(), and derive the timestamp from the buffer
-> position when the caller asked for DEFAULT, which is what the type
-> means.
-> 
-> Fixes: 3179f6200188 ("ALSA: core: add .get_time_info")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hao Ge <hao.ge@linux.dev>
+> Dongli Zhang
 
-Applied now.  Thanks.
+No, I mean stable.
 
-
-Takashi
+-- 
+MST
