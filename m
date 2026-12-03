@@ -1,70 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.16.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313101;
-	b=USpjwhzFNJVYX4OSoIxqttNuc7fbmpqBJCj/jZ8h4YEs3GOHHEY/A7Su1xuLRkClzcmi
-	 SYSt2byDhdUFtgyaECypF2BqA5P23Y+e9oaIUYpfah0SpFFr16VGtvvSIK21WNfWvMma1
-	 /EXhEOJ+73nqvoC91lGVN0hCyfo24/NgV/ZHuWnUSTOW3OpDO0PF54CiJv1WZ7hsdNTww
-	 xw/h/pCzU4DbTDD3SM94sBaJB5s15+lrYP9AZgRdBfmzdljjd1Q4qwKUa7Fa9PCb5TzUK
-	 TmpU7+jAwfJClEAqDDq80Q9aYCk8xjIsN1ucS5ivSWuGMzXG7pPu0+Vvch/q+Cm+ZIA==
+	t=1796313514;
+	b=0j5S861hduQEht5Vj4LuvrKHxXhD0e/ZTpupRTHvxljwCs/K+MG1vVjILfkYVllFqVka
+	 76HpCSLhYObHfU+ySQcANn+udpGRad1RgaMVjyref3yJh7DYlpzfAGMjTNoD5rynANh0t
+	 rvOF8daEkhK51Yipai7KK8WbFXlsxFHKE5TCNwnPI4did+y8DHaarQGQSb8fJbfLN6Zwr
+	 U4PgCw9ZshU73ZGqYNU0+nvdODgfnpNH1u5WfjFKP3AqA5duBRVsm1ApPjKJE3a9LU8D6
+	 lcEsASq6d9m8LmpYL0jiPXuPF5eMtDah9OjblDHcWNTA/HMaCJ0vIa6kcwYEEn0AxFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313101;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=Lg6iN+7uYoh4xetgOIPDAX/W7ctYfJ3DEVocADsD5sc=;
-	b=whfiSrcW2z2PDJC3AzYvPx/SsnYqBCoWNN4BvnsjoMtKgvdf1o9m54nGo7gmTZc0yG9R
-	 RZSK52bJI+X5HdOugN+Zcwk7dVCHi5LeVL4+qSWxU1LFAArwSiykv9s1PPAMF7BtBDkBV
-	 4eKtzK/ESuwssuOlYtYpHNDuoU/auFrqe/V0zyq68GqT9oMFDTGhWPMoPMkmIZYeAQENa
-	 c2gbjVlpPQtf6EDxWVCfpnABmsz9PUrDK9xdtpAx/EuNSZbq3xzoVVwBzCbNLUJDZUACf
-	 Bx7ONtfGijGDcNRNC3gLO3qfY3W1be62D4wphvmfwoeTK1tBCxAb50g+eaVzuvTI2Ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313514;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Ajk8EPrjzuCJn89MCC1IWtVqRNhxEBpXo6kq0HnEdWY=;
+	b=LKm/5GzSyvOeJb01XD4Z0XIu6aQCMuesmMPxMVjPL5LtS88MAeSU+Zkaa8/Pcn6FR1Zu
+	 +MENFv/E1Bmwjuktgjh6+zHzJvD/nKsTuR5NhNobKUJD2K4ZmzkM1iXUudj5qvTHBJqjj
+	 lBUB98OlMOSHtWFAhfQ+58b4GLX/SOq8wNGT6XOxAA7oycSWPxt+QVw2va2XEIj7qaQ7M
+	 sM53+bfe1/BVXwkgDr4TS1IctQANmythgVkmAwaStt3akEpW4XQItDgpsAoE+VF9ewAFv
+	 lRyakZF1LhtfW51UuZQRqjlUh5JTavyHNvd4ZT0aqVEGt4MRgHgVQuTqYCehmpQzS8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=CapyPdLx;
-	arc=none smtp.remote-ip=54.206.16.166
-Received: from smtpbgau1.qq.com (smtpbgau1.qq.com [54.206.16.166])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=strlen.de;
+	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
+	arc=none smtp.remote-ip=91.216.245.30
+Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 493F7606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 15:51:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 493F7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=CapyPdLx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1796313029;
-	bh=Lg6iN+7uYoh4xetgOIPDAX/W7ctYfJ3DEVocADsD5sc=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=CapyPdLx2QXP9O8m/HOfAClNGkjYErhUyouaNrUGS6+zv7LGR11eaJIiyMbqJGY9v
-	 PLeMcSToTRap9UzZRKtpRsNQQvWSB6dvndfK2+HyvGcsJcFQljnQ2KmHT6WpZh5jeH
-	 oaswkjgYNJDaVI+cHKETUSIdi+rzIxMYZVeViICQ=
-X-QQ-mid: esmtpgz14t1796313024tec73bd73
-X-QQ-Originating-IP: lxC9h6OfADqLCo5k5vfqriYZieBwM9M4lS8Ge5AcDoU=
-Received: from localhost.localdomain ( [61.183.83.60])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 03 Dec 2026 23:50:13 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 11364237394344965287
-EX-QQ-RecipientCnt: 8
-From: Wentao Guan <guanwentao@uniontech.com>
-To: sashal@kernel.org
-Cc: gregkh@linuxfoundation.org,
-	stable@vger.kernel.org,
-	davydov-max@yandex-team.ru,
-	wutengda2@huawei.com,
-	Tyrone Wu <wudevelops@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Wentao Guan <guanwentao@uniontech.com>
-Subject: [PATCH 6.6.y 2/2] bpf: Fix unpopulated path_size when uprobe_multi fields unset
-Date: Thu,  3 Dec 2026 23:49:48 +0800
-Message-ID: <C6914B5786ACBC14+20261203154947.2425177-4-guanwentao@uniontech.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203154947.2425177-2-guanwentao@uniontech.com>
-References: <20261203154947.2425177-2-guanwentao@uniontech.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B143B606A684;
+	Thu,  3 Dec 2026 15:58:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B143B606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
+Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
+	id 11EDC60538; Thu, 03 Dec 2026 16:58:32 +0100 (CET)
+From: Florian Westphal <fw@strlen.de>
+To: <netfilter-devel@vger.kernel.org>
+Cc: Florian Westphal <fw@strlen.de>,
+	stable@vger.kernel.org
+Subject: [PATCH nf-next v4 2/9] netfilter: nf_conntrack_h323: register H.245 helper as TCP
+Date: Thu,  3 Dec 2026 16:58:05 +0100
+Message-ID: <20261203155812.8873-3-fw@strlen.de>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261203155812.8873-1-fw@strlen.de>
+References: <20261203155812.8873-1-fw@strlen.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,107 +51,40 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: NZFu5VmDLfewC/ltX/GloMaZqCImsWqEBZA+f07dKzdiRriHWrJ0PmT+
-	nipix06d2Kxseeb4NFODKnkVbR6ZIItvBm2ulXmlnhT26OJDPtww3WSkhVb3yvhdPHwxFMs
-	efN2uxmWOzwWsN4Kj1nFIl7NVgbjdGrQQrDRKtKTQDl+4ltBw2A30yg2JxCIjScci55/U8f
-	RK2eZmMMKB7D26F6ZLG5dlCK5Q2GftBvYgEo3C8HQYLQ8cRHcHcI6o5+dyuIH1F11Ey6cfD
-	Bk7Rh3pBn9dhXudEr3Bvox/Dlp++R6JW7jJOzEgkxnKnJ6iqJksr/lyDWcFt+Pn2JLPi+kc
-	iqhWK5ET9DnfcMBjBswGO/O/8Wln8d3JyR4/xu4YeKzV6zP24gvmjVv6SDQLlHGiCieNDQJ
-	O2ZaD2r27eeqYdUA5TrQf2WNn1K8dGVnHlpUwZRQua20uV3Jnczun6WK0yusIABLAlVxaIU
-	yc+c705sV71g8mzxS+5sk5PobDVfD6uFzZtjABRQRvGt1/yk/MfBNBz1m+dcn45vNsXXdMN
-	qQyHeB9DO3ghWxG3Xnyco259gNuqp0frIf0ADge/Mt+V41a6b26KQyACiifC3s32YCv9Qf6
-	n4ik9jBXk4Ay78VH2oVdkbH4sUdTJFglWE8hNJXjtiKzBZhHdwx7tW3bX0CN3Lnh7+D+tsM
-	Tgob9yiRVRKcGHZT63P8x/jBJ1I67JbkPpgMEiuY6u6dK9RSAJ4SHE7MvLO1BknzZ6zflyk
-	rCgM3rNaQ8nDOl5Wa2wp940WoXONhzbGPP6hPyy7sfOXp0lLN1KjTrPiPIANbUNZq0FSQuH
-	DjDLaAadOgu5zcWITVr0jXMOEu1z8XiyHv2A2jvIaAnPuXiccPRRBDb5riJNrWNABbKFL8O
-	SgsGhExDuDqOlb548tYH/GP372C/L0QkbaRP3pqpSDCN8aPpjwBFsfAV75E7iUo6BKFAfu/
-	w8iOQXC3UIdEslPKtLJk5fWuWrq2+NWbpp1J2H8kojb3rxYQWUqtwOAry3uGdb9ZPzMrPgn
-	d8HpTfyfyD8HmIetOxhb6yU0++ZycD8aM49MTVlBb1xapPCzPSPKJMp7b7AfYLoFWwJ3SGT
-	IfTHwJYhRmW1bWasrb95R4=
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-X-QQ-RECHKSPAM: 0
 
-From: Tyrone Wu <wudevelops@gmail.com>
+The H.245 helper is only ever assigned to the TCP child connection that
+expect_h245() creates, and h245_help() parses a TCP header via
+get_tpkt_data().  Yet it is registered with IPPROTO_UDP.
 
-Previously when retrieving `bpf_link_info.uprobe_multi` with `path` and
-`path_size` fields unset, the `path_size` field is not populated
-(remains 0). This behavior was inconsistent with how other input/output
-string buffer fields work, as the field should be populated in cases
-when:
-- both buffer and length are set (currently works as expected)
-- both buffer and length are unset (not working as expected)
+This has been harmless for the conntrack core path, which invokes
+helpers without comparing helper->l4proto to the protocol of the
+connection the helper is attached to.  The OVS/act_ct path
+(nf_ct_helper() in nf_conntrack_ovs.c) does compare, so the H.245
+helper was skipped for the TCP child connections there; after this
+change h245_help() also runs on that path.
 
-This patch now fills the `path_size` field when `path` and `path_size`
-are unset.
+LLM finding, no bug report.
 
-Fixes: e56fdbfb06e2 ("bpf: Add link_info support for uprobe multi link")
-Signed-off-by: Tyrone Wu <wudevelops@gmail.com>
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-Link: https://lore.kernel.org/bpf/20241011000803.681190-1-wudevelops@gmail.com
-(cherry picked from commit ad6b5b6ea9b764018249285a4fe0a2226bef4caa)
-Signed-off-by: Wentao Guan <guanwentao@uniontech.com>
+Fixes: f587de0e2feb ("[NETFILTER]: nf_conntrack/nf_nat: add H.323 helper port")
+Cc: stable@vger.kernel.org
+Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- kernel/trace/bpf_trace.c | 36 +++++++++++++++++-------------------
- 1 file changed, 17 insertions(+), 19 deletions(-)
+ net/netfilter/nf_conntrack_h323_main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 7f2a67698c95b..299d45bd5df2f 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -3129,7 +3129,8 @@ static int bpf_uprobe_multi_link_fill_link_info(const struct bpf_link *link,
- 	struct bpf_uprobe_multi_link *umulti_link;
- 	u32 ucount = info->uprobe_multi.count;
- 	int err = 0, i;
--	long left;
-+	char *p, *buf;
-+	long left = 0;
- 
- 	if (!upath ^ !upath_size)
- 		return -EINVAL;
-@@ -3143,26 +3144,23 @@ static int bpf_uprobe_multi_link_fill_link_info(const struct bpf_link *link,
- 	info->uprobe_multi.pid = umulti_link->task ?
- 				 task_pid_nr_ns(umulti_link->task, task_active_pid_ns(current)) : 0;
- 
--	if (upath) {
--		char *p, *buf;
--
--		upath_size = min_t(u32, upath_size, PATH_MAX);
--
--		buf = kmalloc(upath_size, GFP_KERNEL);
--		if (!buf)
--			return -ENOMEM;
--		p = d_path(&umulti_link->path, buf, upath_size);
--		if (IS_ERR(p)) {
--			kfree(buf);
--			return PTR_ERR(p);
--		}
--		upath_size = buf + upath_size - p;
--		left = copy_to_user(upath, p, upath_size);
-+	upath_size = upath_size ? min_t(u32, upath_size, PATH_MAX) : PATH_MAX;
-+	buf = kmalloc(upath_size, GFP_KERNEL);
-+	if (!buf)
-+		return -ENOMEM;
-+	p = d_path(&umulti_link->path, buf, upath_size);
-+	if (IS_ERR(p)) {
- 		kfree(buf);
--		if (left)
--			return -EFAULT;
--		info->uprobe_multi.path_size = upath_size;
-+		return PTR_ERR(p);
- 	}
-+	upath_size = buf + upath_size - p;
-+
-+	if (upath)
-+		left = copy_to_user(upath, p, upath_size);
-+	kfree(buf);
-+	if (left)
-+		return -EFAULT;
-+	info->uprobe_multi.path_size = upath_size;
- 
- 	if (!uoffsets && !ucookies && !uref_ctr_offsets)
- 		return 0;
+diff --git a/net/netfilter/nf_conntrack_h323_main.c b/net/netfilter/nf_conntrack_h323_main.c
+index 4cb1665bba02..a259319e7b1f 100644
+--- a/net/netfilter/nf_conntrack_h323_main.c
++++ b/net/netfilter/nf_conntrack_h323_main.c
+@@ -1718,7 +1718,7 @@ static int __init h323_helper_init(void)
+ 	nf_ct_helper_init(&nf_conntrack_helper_ras[1], AF_INET6, IPPROTO_UDP,
+ 			  "RAS",
+ 			  &ras_exp_policy, 0, ras_help, NULL, THIS_MODULE);
+-	nf_ct_helper_init(&nf_conntrack_helper_h245, AF_UNSPEC, IPPROTO_UDP,
++	nf_ct_helper_init(&nf_conntrack_helper_h245, AF_UNSPEC, IPPROTO_TCP,
+ 			  "H.245",
+ 			  &h245_exp_policy, 0, h245_help, NULL, THIS_MODULE);
+ 	nf_ct_helper_init(&nf_conntrack_helper_q931[0], AF_INET, IPPROTO_TCP,
 -- 
-2.47.3
+2.56.1
 
