@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326701;
-	b=dDguE9RgQDQ+SH8L/kF0Uit/c9SM+Wlg+U08RHK00+xp9x5L1r+xs2r4T1seYWpf1XuN
-	 IYfzWEXZSaJHFfukldTnEjrCKnVRd0c8gDMiIv7sB0o5OGX11kw1NCJbw37HBh7/i7Azr
-	 JDdJKdYDQq9o7xs0FHrMXtCcXZN8MyfnmrqVFXEm05css115GcYQIFbAdkYCGnbAZf9MN
-	 1RuwoXiHNrGaww0mf1MgnscgUOvec4vrDMkfx6WriAcKZs9U/IQ4bEZvo2Ygpi/AyLZe/
-	 mfPvFvtJ1q4qG2tAP6wJDLCmHWlD/y4dosOkv4QRRmnLDWrkKi14wlhjZgP0YNflKGA==
+	t=1796326714;
+	b=5KETzmYBfmeO9ncydbeTY4U2hHD7ka70vHG6Sy40k5ymVKpilFchNskHFl0BAGxkWIAt
+	 Ozx4xxt7CqBcIxZStgXKwifI1eTfpUeyrQlw6+1ozA2hBO4BAB6xxlNPtQzu4bUyIFb9P
+	 hgw/pP0YEb3ysiQZyIWXsrOayHt7L/Sh5HdKliyRc+Hryig1UIBYJdF3lFplF/Ec1x3RU
+	 pVnkt1a+whY+DCZ5rVCpskw+cqRIKIxLQSaAAR0njGr76CS6nkir2yiUluLH+/jJma2go
+	 Flg8vVAyMDROgBstuBniVKaY+w5+5mWx2D7N8PxpVDNPqoS6MAnByolr+rom3FuV3bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326701;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=blrB5/2vcEeiHTBI6PHYdAx0vlNI2yWMb9ZSytorhZc=;
-	b=UDdQTHO+A7bmNvyFq+RGSjerXOnknLjzny4CUJrB4uZObw/vItpQVwhuw8mllq/JMt12
-	 LOxhb3Ephq9OqjD1qnUGHmhU2cIB+CN5VTsEvxv+8syDAC/logECzB0wXsAuR1+80gQw0
-	 cZKQbrF2Y9opEQywLqQleRG5Uv8ygNGxOUN+doUnJ4sMMYy1aWYuBcOgpUrlCNacfym6x
-	 1zd6oLl6NbAnAtCjebMiWGmS7+rzPAJ19u+zQGF0TSdR8xjzoMzZUJ2LZgXIN5HCsqCew
-	 /R//jHeFUqFoXZfK48eTcY6DPUXoJubxgADcc7T36mxDd9R3EyHLLW7Nbi/Z3NXDPRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326714;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=etmkE5SfsjDALVgXRXdsM96NucfUcST0ngJAbHmxqqM=;
+	b=Dt+kE5AJZ2obYY+84CZFKhOGFDEI6myM42ZgF/L41d5IHQwn+YCwZsJABBaKSFly/Ncd
+	 yeNp4ui/nwsgYmV71nnJSRGuF6dOJoEi85Ra+qSE8l1+4v4pXZxLGL9L8lgTRnJ5JoYhD
+	 M5cKmAQd9DFa9ZuDaR9MD9JXFBXza7fGh3zo1ORgkzZKfWTyLGYtQSBBdFZUU5l+CU7AN
+	 h2sOd8PqzDxgiKfczf5NbS0ecmz1FTZdkpfe1xuILjo8unLRC9y/jXLiqdHw7mdnqhliF
+	 SOcX4ZgiJc6ENDvRoMic0/gh2zTfeW1wg6ufttszJ7d8KtTf0X6fUcdzofbvohlbOuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCjMJ5NW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P9IOFGyz;
+	arc=none smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F0460A3808
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 19:38:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D7860A3808
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 19:38:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70D7860A3808
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCjMJ5NW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C74CF1F000C2;
-	Thu,  3 Dec 2026 19:38:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796326701;
-	bh=blrB5/2vcEeiHTBI6PHYdAx0vlNI2yWMb9ZSytorhZc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hCjMJ5NW4SLYxjsJqixhKfu4u99mrrbygZsIFDXG9KgQuajDInwLQ/Vq3fgaYYxdW
-	 kK+A8u2zyKmA11dZ+LXUyAGiduZMNmroLhB4WeG2obIWh4eKvZjRuQ3GPvPHLPzQYw
-	 BiAMcacIA5o1u15zZLTIx8PyitZGXq36XJSAoAB5fhZrvi3GN8LPDaBdzouqJDu2Pw
-	 eFiJCz7vR/CQjgQ3zaX/kQTse5sP+ke3xo2VnZ8TF2B/xkTseC16/FUUbiXA9PA7il
-	 tMTjZkzlJ0BuhNunJGs+sVgs/K6X6kXnkBJyiZR8tW6Tdp6FhBwe3DcvBSBv1qNu1j
-	 1YNWo3uZv0rQw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
-	Giorgi Kobakhia <gkobakhi@asu.edu>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] dma: swiotlb: Round restricted DMA pool size down to IO_TLB_SEGSIZE
-Date: Thu,  3 Dec 2026 14:38:19 -0500
-Message-ID: <20261203193743.667075-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120224-send-each-3f44@gregkh>
-References: <2026120224-send-each-3f44@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P9IOFGyz
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-92130d3ee15so2302376d6.3
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 11:38:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796326713; x=1796931513; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=etmkE5SfsjDALVgXRXdsM96NucfUcST0ngJAbHmxqqM=;
+        b=P9IOFGyz8myheLyD89uwKElX1ppExGegsa+67QzVH5KXtY4fst9wBwp2giH+A/ofUQ
+         FbjFAI5uFsTfq1h0cbWrwqL7CVqEG1jOTbGKdhcv/kWdMpEKIRAg+D6uPLqF5r4z+yPC
+         Tib75FzvELcl38aTExzMUmeeRRWwcdCZiX5+frgex9cVnkgoddHSNsgqvyU6w7dw69Wt
+         yVXaoEJ33iIy4NqXwTY8/0eF2nwE0tQmOcVUme/F3Dkg7J3HR+PvR/LfcUwHzbVz/K9x
+         QnqqzFY4u63SNLeqVabSxinH8wUorG11K4Y3mbOUC+6WEVV+JBfZLPLAhSzUIJBbsUeD
+         BfxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796326713; x=1796931513;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=etmkE5SfsjDALVgXRXdsM96NucfUcST0ngJAbHmxqqM=;
+        b=tIMdfbmzYdzYi2+PVm2VRPn4oZjoBJ01sTC9Z7usLcTrTA4x3YCF/njipGCdrsFipD
+         4zQara/l1kECeYt+Z7kOxisAIEm0Q5nAjhoyZehlreV1U9SsV7xOpc0IBtMWIf9mRZ3w
+         zQRRpQydtE78OcSN0jPuDvK9AwyK+Ab2rpe61NRQgOj+ru+U2zDrxJQxRA0qADbsBn0s
+         BAK1OWWSD+98yloLLRCvYBg2GyHrgY4MAf+IbnCdf5V6mstB3G44GGUzNUkVq4qV7RpV
+         njynBEuJ87c2KOlP2Q1rnsHCE4n5crIffRpoudXzpc1eH7oabaO9KiwkL47uJjtZ8E1/
+         Etxg==
+X-Forwarded-Encrypted: i=1; AL+hErHzZ7PjV6G5yC5MCFHryTxnkHLgBejsWfQ1uK78YEgeFwOAGcQjywNs6KzFGWnjBuRbJvnZsGE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8HR+jPRovSZD5Levft5M8mVfqzh09/c4i6/eK//wLD3yE30rQs
+	VCS0z0MYZ3l8geP94DsgWIGGLt07pJsr+6sNjpJnP+Moi3ucKrl68dkdPcU00skQ
+X-Gm-Gg: AZFdTZfz+b7KsZkaJDlNK0LAc1m/gdnJfwwQF32ecYNy65+hHfigkDj8fWAcPotO6bK
+	IAlq53gddx/GMy8w+feu6LD6/Uj36g4gHW5I9oT3FgXG6iROQGkpXFf40wdSOZdEIytuhRsXUY6
+	jztsfBx35SAhSNy7a88PjxV6R6TBvVse2n7as9Tz2P9NfJ6xlE33ibgz9WpKl+e31QH1XW6EByn
+	iQpI952vD2zXdUsHI22DqVBjnvnuDM/PpOaOYfOIis4gE15Zu+QC9KMFeDZXMgDrl2YLkqXki2q
+	oj8ZDcv/HDlW/xxBbqgq9rnEluhPtkX98chlNmIAcBr+pQXnyqSAlRshbUaAUINLP568JxcSM2O
+	EYSuZfWbgYzW7HR2nhWcwA1BalnVkEWQjNNo9PKV6+qCqwAmaiV6AxCo9o5BlQoQTS4QDosoOju
+	YYrckVSj/Bns6qOcbpkF6zgJGepGQG+187GCD+QFK3re8ugWbio3C9gxOaC6GN2rOiyfPGAv2Ly
+	bCvDLaqWt+J/oydzFZvGK4gtOdymncE71oUi+O2Iae/AAmIz+7P6zIjwRqcZ0GMhoaNaFaDnfAL
+	Z9qRsAJHzMrYe7gsY+3BX/14HBOUMZxymnKHOooS
+X-Received: by 2002:a05:7300:d212:b0:387:46bf:8df4 with SMTP id 5a478bee46e88-38746bfa172mr1903776eec.28.1796326373745;
+        Thu, 03 Dec 2026 11:32:53 -0800 (PST)
+Received: from vineet-kernel.. ([106.51.245.14])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672ce402sm124002972eec.16.2026.12.03.11.32.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 11:32:53 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>
+Cc: Ruslan Bilovol <ruslan.bilovol@gmail.com>,
+	Pavel Hofman <pavel.hofman@ivitera.com>,
+	linux-usb@vger.kernel.org,
+	Vineet Thakran <vineet789thakran@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/4] usb: gadget: f_uac2: use per-instance feature unit IDs in control requests
+Date: Thu,  3 Dec 2026 19:32:14 +0000
+Message-ID: <20261203193217.465889-2-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261203193217.465889-1-vineet789thakran@gmail.com>
+References: <20261203193217.465889-1-vineet789thakran@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,73 +103,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Marek Szyprowski <m.szyprowski@samsung.com>
+The class-specific control request handlers look up the feature unit
+IDs through the file-scope in_feature_unit_desc/out_feature_unit_desc
+pointers. These pointers are shared by every f_uac2 instance, but each
+instance allocates its own descriptors in afunc_bind() and
+afunc_unbind() frees them and sets the pointers to NULL.
 
-[ Upstream commit 5b4b87935bf9c6c81b603558c2e167fc27c22a1b ]
+So once one instance unbinds, every other instance that is still bound
+dereferences a NULL pointer on the next feature unit control request
+from the host. With two gadgets, each with a uac2 function on its own
+UDC, unbinding the first gadget and connecting the second to a host
+gives:
 
-All other paths creating a swiotlb pool ensure that nslabs is a multiple
-of IO_TLB_SEGSIZE, and the swiotlb code relies on that. Since commit
-0b84e4f8b793 ("swiotlb: Add restricted DMA pool initialization") a
-restricted pool can have an arbitrary size taken from the device tree.
+  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000003
+  pc : afunc_setup+0x2f8/0x568
 
-If the pool size is not a multiple of IO_TLB_SEGSIZE, the last segment is
-partial and swiotlb_release_slots() reads mem->slots[index + nslabs],
-which is one past the end of the slots array when the freed buffer ends
-at the end of the pool:
+afunc_bind() already stores each unit ID in agdev->params.p_fu.id and
+agdev->params.c_fu.id, which live as long as the instance. Make the
+USB_IN_FU_ID()/USB_OUT_FU_ID() macros read those per-instance values
+instead, and fill them directly from the descriptors in afunc_bind().
 
- BUG: KASAN: slab-out-of-bounds in swiotlb_release_slots
- Read of size 2
+This also means nothing uses the feature unit descriptors after bind,
+which the following patch relies on.
 
-Round the pool size down to a multiple of IO_TLB_SEGSIZE, wasting a bit
-of memory, and warn about it.
-
-Reported-by: Giorgi Kobakhia <gkobakhi@asu.edu>
-Closes: https://lore.kernel.org/all/20261026032007.1957949-1-gkobakhi@asu.edu/
-Fixes: 0b84e4f8b793 ("swiotlb: Add restricted DMA pool initialization")
-CC: stable@vger.kernel.org
-Reviewed-by: Michael Kelley <mhklinux@outlook.com>
-Link: https://lore.kernel.org/r/20261103155016.1107958-1-m.szyprowski@samsung.com
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-[ sashal: Backported by rounding the pool to whole segments in the first-init branch, adapted to the older code that has no separate pool struct and a plain set_memory_decrypted() call without a return check. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: eaf6cbe09920 ("usb: gadget: f_uac2: add volume and mute support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
- kernel/dma/swiotlb.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ drivers/usb/gadget/function/f_uac2.c | 30 ++++++++++++++--------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
 
-diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index 6df331909a3b5..28542069edf79 100644
---- a/kernel/dma/swiotlb.c
-+++ b/kernel/dma/swiotlb.c
-@@ -1069,6 +1069,20 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
- 	guard(mutex)(&rmem_swiotlb_mutex);
- 	mem = rmem->priv;
- 	if (!mem) {
-+		unsigned long aligned_nslabs = ALIGN_DOWN(nslabs, IO_TLB_SEGSIZE);
-+
-+		if (aligned_nslabs != nslabs) {
-+			dev_warn(dev, "Restricted DMA pool size %zu is not a multiple of %lu, rounding down to %lu bytes\n",
-+				 (size_t)rmem->size,
-+				 (unsigned long)IO_TLB_SEGSIZE << IO_TLB_SHIFT,
-+				 aligned_nslabs << IO_TLB_SHIFT);
-+			nslabs = aligned_nslabs;
-+		}
-+		if (!nslabs) {
-+			dev_err(dev, "Restricted DMA pool is too small\n");
-+			return -EINVAL;
-+		}
-+
- 		mem = kzalloc(sizeof(*mem), GFP_KERNEL);
- 		if (!mem)
- 			return -ENOMEM;
-@@ -1088,7 +1102,7 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
- 		}
+diff --git a/drivers/usb/gadget/function/f_uac2.c b/drivers/usb/gadget/function/f_uac2.c
+index a5f3d4d6c34b..dca8c6d7640c 100644
+--- a/drivers/usb/gadget/function/f_uac2.c
++++ b/drivers/usb/gadget/function/f_uac2.c
+@@ -31,8 +31,8 @@
+  */
+ #define USB_OUT_CLK_ID	(out_clk_src_desc.bClockID)
+ #define USB_IN_CLK_ID	(in_clk_src_desc.bClockID)
+-#define USB_OUT_FU_ID	(out_feature_unit_desc->bUnitID)
+-#define USB_IN_FU_ID	(in_feature_unit_desc->bUnitID)
++#define USB_OUT_FU_ID(_agdev)	((_agdev)->params.c_fu.id)
++#define USB_IN_FU_ID(_agdev)	((_agdev)->params.p_fu.id)
  
- 		set_memory_decrypted((unsigned long)phys_to_virt(rmem->base),
--				     rmem->size >> PAGE_SHIFT);
-+				     (nslabs << IO_TLB_SHIFT) >> PAGE_SHIFT);
- 		swiotlb_init_io_tlb_mem(mem, rmem->base, nslabs, SWIOTLB_FORCE,
- 					false, nareas);
- 		mem->for_alloc = true;
+ #define CONTROL_ABSENT	0
+ #define CONTROL_RDONLY	1
+@@ -1340,7 +1340,7 @@ afunc_bind(struct usb_configuration *cfg, struct usb_function *fn)
+ 			sizeof(agdev->params.p_srates));
+ 	agdev->params.p_ssize = uac2_opts->p_ssize;
+ 	if (FUIN_EN(uac2_opts)) {
+-		agdev->params.p_fu.id = USB_IN_FU_ID;
++		agdev->params.p_fu.id = in_feature_unit_desc->bUnitID;
+ 		agdev->params.p_fu.mute_present = uac2_opts->p_mute_present;
+ 		agdev->params.p_fu.volume_present = uac2_opts->p_volume_present;
+ 		agdev->params.p_fu.volume_min = uac2_opts->p_volume_min;
+@@ -1352,7 +1352,7 @@ afunc_bind(struct usb_configuration *cfg, struct usb_function *fn)
+ 			sizeof(agdev->params.c_srates));
+ 	agdev->params.c_ssize = uac2_opts->c_ssize;
+ 	if (FUOUT_EN(uac2_opts)) {
+-		agdev->params.c_fu.id = USB_OUT_FU_ID;
++		agdev->params.c_fu.id = out_feature_unit_desc->bUnitID;
+ 		agdev->params.c_fu.mute_present = uac2_opts->c_mute_present;
+ 		agdev->params.c_fu.volume_present = uac2_opts->c_volume_present;
+ 		agdev->params.c_fu.volume_min = uac2_opts->c_volume_min;
+@@ -1586,11 +1586,11 @@ in_rq_cur(struct usb_function *fn, const struct usb_ctrlrequest *cr)
+ 				"%s:%d control_selector=%d TODO!\n",
+ 				__func__, __LINE__, control_selector);
+ 		}
+-	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID)) ||
+-			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID))) {
++	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev))) ||
++			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(agdev)))) {
+ 		unsigned int is_playback = 0;
+ 
+-		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID))
++		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev)))
+ 			is_playback = 1;
+ 
+ 		if (control_selector == UAC_FU_MUTE) {
+@@ -1675,11 +1675,11 @@ in_rq_range(struct usb_function *fn, const struct usb_ctrlrequest *cr)
+ 				"%s:%d control_selector=%d TODO!\n",
+ 				__func__, __LINE__, control_selector);
+ 		}
+-	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID)) ||
+-			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID))) {
++	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev))) ||
++			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(agdev)))) {
+ 		unsigned int is_playback = 0;
+ 
+-		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID))
++		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev)))
+ 			is_playback = 1;
+ 
+ 		if (control_selector == UAC_FU_VOLUME) {
+@@ -1765,11 +1765,11 @@ out_rq_cur_complete(struct usb_ep *ep, struct usb_request *req)
+ 		return;
+ 	}
+ 
+-	if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID)) ||
+-		(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID))) {
++	if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev))) ||
++		(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(agdev)))) {
+ 		unsigned int is_playback = 0;
+ 
+-		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID))
++		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev)))
+ 			is_playback = 1;
+ 
+ 		if (control_selector == UAC_FU_MUTE) {
+@@ -1819,8 +1819,8 @@ out_rq_cur(struct usb_function *fn, const struct usb_ctrlrequest *cr)
+ 			req->complete = uac2_cs_control_sam_freq;
+ 			return w_length;
+ 		}
+-	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID)) ||
+-			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID))) {
++	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev))) ||
++			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(agdev)))) {
+ 		memcpy(&uac2->setup_cr, cr, sizeof(*cr));
+ 		req->context = agdev;
+ 		req->complete = out_rq_cur_complete;
 -- 
-2.53.0
+2.43.0
 
