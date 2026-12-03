@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305698;
-	b=xUa3uMXowhYF97x3N5Nuvhxr/GqWCk7M6ifB+Ox54tUY/Drl3G9cyj4r/lZE/jsFIBpV
-	 SkUXx3IRVatVIquwMbawa+xbiwTrN5V/cfEe3ruPex/aKziyqiFL+hjSNc+fVMwEAmRZy
-	 9iAvaD2rLBesnr43deR0r9CuFIqTd7r0iMHez72L6857bpQW4CwQoEEC/SGC8zpDuVkbz
-	 anjBbfRhZ+lXuhVUyHfbadyWaQ+R+BrD81elCcEMmVzsUA0WpwZgrO2DGwKEwYjTD5YVe
-	 j3CRUWkToz4Va3rRFfe+gH7RQuhtqQJs3I41T2Vf0dU7OsUJSkh83o64HXlEvw82DDA==
+	t=1796305701;
+	b=dfM0bsQalXtGNJ9o1t59ES/e7oYvCYVhrZe0KRpyZZil/272btZjn3wby+5pJsgzSaF4
+	 Bz4vplQihJmHNLzNCGRUEW+V8TW2ko9xTBphKEiWX8VLVrsW4Y5DIIMKFFzxyTNIx+dO/
+	 naVXoVXYWNk3bu1LDHYSXarB48J5Dp9ZBihgulWlD6Firz885J1RIy1TJcXzZcoRdPCa8
+	 SljqS48jc80ixoyfmq07jCd1GlyV9QZRvu8ipDJbS9/LKxnlxAYdF6XCZe6DKrTiI/IWb
+	 m1jNbULOL7xRb5lsSDRlsqix0UzZYwxs6UTjiOJvEjLdDKYfzGnOXGdGQNtVADVIckw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305701;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UsYjUaRoerZdm70T/nA7KH/cYOVGhtbQYd6SdrRMxDI=;
-	b=bEMuvhHLs6tSWhynyuRLHu51mR5CGIoloqST0bRHmN1mQ5FJcQYQl67effYIa9PZR+WX
-	 8VuA/x2jW4g5UWsA9PcDx4pIBqnT80xEApc/U3xZDRImc7m55d7d2OuPV9oHaQAjto7iC
-	 cK1CoLHiyJ29Byc6yxTf/H+hoXU6AEzvdrNFT01E2dAUud15TaiDheXE5TBD9KyhSRpCs
-	 9B618wmAd6vPNpQoUBKGME8iQ49mI2bv0XGBSqkfdR+bEeCMAmFc0rplrwUQFHSPJ8VA+
-	 AVE1NVRi3t91+DSexb9Oq5LvSB+dP1PwtYBmoifwxJ+Geqr6Nw6xBf7K3j+ef1Iuh+Q==
+	bh=GpaL7+12ugERvoWGwa5ARTdEkShbjSXxp5Kprjc0SsU=;
+	b=UnahTmydMLa1Xgb+cKfOKTXaN2jvXRwq12eJShsHMfECwb2FtTL8MujQoyccpT5/wWp7
+	 4eRyWXYFg0gYCKV2nyFwW0DuCakNRnoO7/W/gsMN9OXo8i/vhX10b4NeuAV08/sjVZQJ8
+	 Kc6FXywpjhQSyi8C2RN8+alz1xudqNQrrJ40OiEl9IKIw469m20RqQD4LgB9MA7n88DLi
+	 l2HpIfiEUMxyJrgV/nnev/YRpvcSt4tqxHb53724uLAA8wSnMzyOPGBlgpRdQZj9aEs0n
+	 RagVO9tAXZDIMWlq2Id9qRM3jFirzM59a1AA8nQIFkOzotZZA8N1IHQkY6DlgSjIvbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EeS5t/ZG";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUM3lPZO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A63606A688;
-	Thu,  3 Dec 2026 13:48:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 660AC606A322;
+	Thu,  3 Dec 2026 13:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeS5t/ZG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 597CC1F00925;
-	Thu,  3 Dec 2026 13:48:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUM3lPZO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F35471F00896;
+	Thu,  3 Dec 2026 13:48:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305698;
-	bh=UsYjUaRoerZdm70T/nA7KH/cYOVGhtbQYd6SdrRMxDI=;
+	s=k20260515; t=1796305701;
+	bh=GpaL7+12ugERvoWGwa5ARTdEkShbjSXxp5Kprjc0SsU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EeS5t/ZGWD3bQrRGx5z8vK2Na/tdfdMggxYbRZWVF94acvKmKYJgaRz4Zgvpp1V5H
-	 CBygDxMlzFzSgS3ysU8fYur4IN/vdBRf5LyWsrIaUrQ9xQ6Uk1wJd8NCRcqZ3as3I0
-	 deLtoWjQmsIWYRTeEdJdsEn/it0HRzA6D17kDfoz/Mj+8I38vW+06XtAzUR+MGS1Ds
-	 i/0Ywo0eCueSgnf2s8T01+3XPmA0/sTKRvOUfTwtnIMeZ75kWBjslpM8hUcNvHxIjO
-	 Pjy6o7lLaXywg3niho7xa3uJuR7kJjpLOoT/xA/JeUq7gGCqafFor2cXg+F0v97Eo/
-	 dPn1RQiQ5jLbQ==
+	b=nUM3lPZOhcw8Pv3/388Ojn20wbzOH6GOi5ZMBKbs7/lkxfx4LEpBQyM3dTUfPFb6K
+	 dwPLFIDH/Cx6sp7qgFH6HNdTj1ZDKkmHu2LKLMpr69XpfzOZ/iuunvnMOdzRSBPngC
+	 Qbjh6623FvLh2avrL03qG8GQH8yYCAAholY7VyAb7CasGQAUFxesJSVlw8cwzLVoKb
+	 EQRp60hLCcJ9XksFhWjPUMVb5ep4dDrmsgStUvhrTOo0/0QjcthYKMMCsrSPSXDR3N
+	 KuOtQE8ObotWP0ZcdChlBV1Mbq4N9fl4cBIag3F/nSWHN5lC2781XqLZSKs/OW6ZoP
+	 A647L4Hdl5WpA==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
+To: Greg KH <gregkh@linuxfoundation.org>,
+	linux-efi@vger.kernel.org,
+	stable@vger.kernel.org,
+	x86@kernel.org,
+	regressions@lists.linux.dev,
+	rafael@kernel.org,
+	linux-acpi@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Nilay Shroff <nilay@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Ming Lei <ming.lei@redhat.com>,
-	linux-block@vger.kernel.org,
-	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Subject: Re: [PATCH 6.12.y v3] block: Remove queue freezing from several sysfs store callbacks
-Date: Thu,  3 Dec 2026 08:47:47 -0500
-Message-ID: <2026-12-03-1-daily-reply-0019@kernel.org>
+	V SS KARTHIK <vsskartheek@gmail.com>
+Subject: Re: [REGRESSION] linux 7.3.6 adds +8.03s stall before start_kernel() / first printk on MSI Modern 15 H AI C1MG (worked in 7.3.5)
+Date: Thu,  3 Dec 2026 08:47:49 -0500
+Message-ID: <2026-12-03-1-daily-reply-0021@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202-blk-612v3-v3-1-ac10f766d1b5@certik.com>
-References: <20261202-blk-612v3-v3-1-ac10f766d1b5@certik.com>
+In-Reply-To: <CAGyO31s6PVLZsAKZZVnAGEO43bYY9T6phmVizAz3_t3uiwK6fw@mail.gmail.com>
+References: <CAGyO31s6PVLZsAKZZVnAGEO43bYY9T6phmVizAz3_t3uiwK6fw@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,10 +66,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Changes in v3:
->  - Drop q->limits_lock from queue_ra_store() per Sasha Levin's review.
+> The full dmesg report is attached below.
 
-Queued for 6.12, thanks.
+The 8 seconds are here:
+
+> [    0.347130] acpi PNP0A08:00: OS native features: SHPCHotplug+ PCIeHotplug+ PME+ AER- DPC+ LTR+
+> [    8.352457] pci 0000:00:00.0: [8086:7d01] type 00 class 0x060000 conventional PCI endpoint
+
+That is acpi_dev_power_up_children_with_adr() calling
+acpi_bus_init_power(), the path that 2f4ddf2bd1ba ("ACPI: scan: Stop
+calling acpi_bus_init_power() early") changed and that b91ad39f29ce
+("ACPI: PM: Avoid initializing power management for absent devices")
+fixes. This dmesg is from a plain 7.3.6, without that fix.
+
+That fix isn't in 7.3.7; it is queued for the next 7.3.y release.
+Could you test 7.3.6 or 7.3.7 with it applied (or the next 7.3.y -rc)
+and report back?
 
 -- 
 Thanks,
