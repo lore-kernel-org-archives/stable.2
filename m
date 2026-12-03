@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286396;
-	b=ZRxnlF0I3cRG/ufjeZ94SHYRc+P/ED5Mxhj4KwQncbHXf/U7UDvG8n4zY6pfaF2dqf0N
-	 +GIG/nebO1YbZxzNsiTum7/WIV74DnBHOnUqWHSZoVV+vtUEPeHy8qRTnva8t1+5u8FjU
-	 FBrDfP1fKxEvEcrpqBIuGC5BL3Qtlsu6scMKrK5TbNkJtVOYoKHJ9+j1RyEuo3q/fVv7h
-	 sSBXhEg6GG7t0d5SUGTGok8rPJVMF8C0fwU2uFB5q5pNRBWza7Of65iQgvSYhZxf860LU
-	 hkloGoPP5uMPpv0eQ7GGA3ax82wiBze0ITsOoF3cWj/+hyZQBgndb1B6+RBaKFf6NdA==
+	t=1796286498;
+	b=i/uMuZkESwvyfSkv3MmP6TEM+fQF/4jWZIbU0fw0/AseSK9AQDo3y7IcvqwB34ERVDPV
+	 QFEdtQsQYsLOcMNq9uV7qje2sJild9SV83dq2VlEbZMxKYj9UpnnEOrZWN18xr+wqizPB
+	 vDCN1sgVpKyQMmoNL3w0Y55ZMijjApzphAjxfz/TyTcA66chMKqc1rEE1x+mYRZPAYpED
+	 p818kQy09EZ8O6x+hM2p+ZQ1hVyNY4PAWM7XP6Yf1sVxGqSNeVjprmQleXGDtX03IseLa
+	 xlwG+OCQL0288279x0gJ9I1T5a63QYg82BETzfANLJTl/48Vw7OQ2ep9KNKA7KUxYlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286498;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=oxCjKHPknQxJ0lBdEseis/WgFRsnDlZEueXp+r2PMrU=;
-	b=03E8ajiyuJjWTs5Ia8urvrlB1vrM1hyhPtgqx0frwPAV3Ru/bk3sr7PJ8MVEfqpphOHI
-	 Xna3cmPcPiR07xgYbVF0DWB4T2uRWc619iq1A/hk5AyrNBgqxLG+cfcosluSwMg1i1xDn
-	 d2NoJC21Qha19kAOazwtp8z0ObmwQHHwhAHvveAxMPN/W3DfpD3hM90oxcrpjg0Lx/1fv
-	 gwUjDR8HlyR3SyT7C6+n26MegxOvMmzhT6RCH9nEvMvA9hzWQ5NpRQt47r6quaDbI2JA5
-	 WMRWW9LFmHwpL7n+l1ZcMpxnz7srwz36cuUT2lGInWcXd+7cKkjcsFPJ7w1hyUnMh+w==
+	bh=AO10cJocNSMspVPaLeqZLJgQ8irTVJRwH7XrAQ73QAw=;
+	b=oiLgNXIGYJPofaUxo4JIUoDryj6npXKY1rj21BCAcgFA3t/7cCwSjWOUuJujCoEb11UA
+	 qTZWDgg7d/UpkppfSH4cfqygwtNjBGAA2Hi7KOemYso4IZELzRi4SaAZ2em8zXlja7Thp
+	 5L7cJ/gd8D5i6VD2eKjgYgfSf9PFtyy+LzaDDZ4FKb0d7QOaqIbwevDJFMAaRTrmki3MV
+	 Dd31i8ygXv49GjltrvvWBUTXV+17p8aEH7T1WBl8XY33RhwL+XhaNJAcQol69y5Kbhhxa
+	 Y6iO9PqJAJmgu17j84F2EPmlP24XfBxzhKknn8swzQcDEZpkV8BYeZwLAQst5WMKkqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YelwwY2b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tekzc97p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F8E606A6B0;
-	Thu,  3 Dec 2026 08:26:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6DC7606A32D;
+	Thu,  3 Dec 2026 08:28:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YelwwY2b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E77A71F00926;
-	Thu,  3 Dec 2026 08:26:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tekzc97p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25EC41F00896;
+	Thu,  3 Dec 2026 08:28:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286396;
-	bh=oxCjKHPknQxJ0lBdEseis/WgFRsnDlZEueXp+r2PMrU=;
+	s=k20260515; t=1796286498;
+	bh=AO10cJocNSMspVPaLeqZLJgQ8irTVJRwH7XrAQ73QAw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YelwwY2b11NKLiecX1Z7dvzME6YSzyGuI88s8kP7v5qVw5w6BU9974LoOQSv+PFJa
-	 rs105xrp6Mb7tPUS5av5z3z9YFtfTJIwi0vc/gslvb9J2YSZCtfdT8FSDAuOZG/FDs
-	 SSiyTBCkLOq2d+vWbeHQd89pzRkDF4T+yXyeiwPRG1/J+XbcKtSvPIqhbhwsuoos1g
-	 VVBv9jbcB5bLgCWQKV7d6L4I86M+dXJAvaBqJ2gClkUlNLQ9Jr0LghD2Mn6jw6X7Su
-	 rcdK2xnXV9RRuvCYpP05HRnsPjzNP2m4fKO1n0WKD3MXuam6p8bIV6mmuuE1z5P6Bm
-	 FtGVskeVtcjbg==
+	b=Tekzc97peXtTLXpolopDgAo9ygg8pLXgsXGR7tkFE9Wyn//Tcp0UeE0avZM1kK1kL
+	 2CXMOFWlKLSa8FRHMuQ1GXOvo/OGUigz7IhPAupwOLmWBs55qPCzd40eY9uap+0tKd
+	 2QgNR1pWCCwRGXEG/1v1jnpFLBs5J4bHxKq4P6HkVFCkAobvLygoJ0bvmFPhskLSX6
+	 o0iJ+puwlIvlCL9da0GT6XuN+/T/d0uVAotX54aWWfWTuIPYFx/id8kAQ6BxIhQQXr
+	 W2foXpXmXVlTpwMdWVgQzcnY2tnZE0ogsu2IURNToP1ro1YbgXLHLYU2nKVbo6G/s9
+	 3cpuna9348/3g==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Etienne Carriere <etienne.carriere@linaro.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Patrick Delaunay <patrick.delaunay@foss.st.com>,
-	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 10/10] nvmem: stm32: Avoid OP-TEE session leak on unaligned writes
-Date: Thu,  3 Dec 2026 08:26:11 +0000
-Message-ID: <f53e9d28b35c2d6d6564d651a87074e602aa7223.1796286324.git.lee@kernel.org>
+	Huang Yiwei <quic_hyiwei@quicinc.com>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Kumar Gutta <vnkgutta@codeaurora.org>,
+	linux-arm-msm@vger.kernel.org,
+	Manivannan Sadhasivam <mani@kernel.org>
+Subject: [PATCH 01/10] mailbox: qcom-ipcc: Skip of_node_put() on phandle parse failure
+Date: Thu,  3 Dec 2026 08:28:01 +0000
+Message-ID: <07e8f9f574705f164bcbe11e6842c8aec50242b9.1796286447.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <cover.1796286324.git.lee@kernel.org>
-References: <cover.1796286324.git.lee@kernel.org>
+In-Reply-To: <cover.1796286447.git.lee@kernel.org>
+References: <cover.1796286447.git.lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,54 +67,51 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-stm32_bsec_optee_ta_write() opens a TEE session via
-stm32_bsec_ta_open_session() before validating that offset and bytes
-are 4-byte aligned.  Because the parent NVMEM device registers with
-word_size and stride set to 1, an unaligned write reaches this function
-and returns -EINVAL directly without closing the opened TEE session.
+qcom_ipcc_setup_mbox() declares curr_ph on the stack without
+initialising it and unconditionally calls of_node_put(curr_ph.np)
+immediately after of_parse_phandle_with_args(), before checking whether
+the call succeeded.  If of_parse_phandle_with_args() fails on the first
+iteration, of_node_put() dereferences an uninitialised stack pointer;
+on subsequent iterations it drops the reference to the previous node a
+second time.
 
-Validate offset and bytes alignment before opening the OP-TEE session.
+Skip the remainder of the loop iteration when
+of_parse_phandle_with_args() returns an error, and only release
+curr_ph.np on success.
 
-Fixes: 6a0bc3522e74 ("nvmem: stm32: add OP-TEE support for STM32MP13x")
-Closes: https://sashiko.dev/#/bug/linux-b95e4408-6d2d-4b55-a422-f96cba011647
+Fixes: e9d50e4b4d04 ("mailbox: qcom-ipcc: Dynamic alloc for channel arrangement")
+Closes: https://sashiko.dev/#/bug/linux-2052db5b-c6e1-4da3-aab4-7612dc67c78b
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
-Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: Etienne Carriere <etienne.carriere@linaro.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-stm32@st-md-mailman.stormreply.com
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
-Cc: Patrick Delaunay <patrick.delaunay@foss.st.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>
+Cc: Huang Yiwei <quic_hyiwei@quicinc.com>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Kumar Gutta <vnkgutta@codeaurora.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: Manivannan Sadhasivam <mani@kernel.org>
 
- drivers/nvmem/stm32-bsec-optee-ta.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/mailbox/qcom-ipcc.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/nvmem/stm32-bsec-optee-ta.c b/drivers/nvmem/stm32-bsec-optee-ta.c
-index f89ce791dd12..7ffeaa4258a1 100644
---- a/drivers/nvmem/stm32-bsec-optee-ta.c
-+++ b/drivers/nvmem/stm32-bsec-optee-ta.c
-@@ -211,14 +211,14 @@ int stm32_bsec_optee_ta_write(struct tee_context *ctx, unsigned int lower,
- 	int ret;
- 	u32 session_id;
- 
--	ret = stm32_bsec_ta_open_session(ctx, &session_id);
--	if (ret)
--		return ret;
--
- 	/* Allow only writing complete 32-bits aligned words */
- 	if ((bytes % 4) || (offset % 4))
- 		return -EINVAL;
- 
-+	ret = stm32_bsec_ta_open_session(ctx, &session_id);
-+	if (ret)
-+		return ret;
+diff --git a/drivers/mailbox/qcom-ipcc.c b/drivers/mailbox/qcom-ipcc.c
+index bb54295e03ce..19fea341bd12 100644
+--- a/drivers/mailbox/qcom-ipcc.c
++++ b/drivers/mailbox/qcom-ipcc.c
+@@ -239,9 +239,12 @@ static int qcom_ipcc_setup_mbox(struct qcom_ipcc *ipcc,
+ 		for (j = 0; j < i; j++) {
+ 			ret = of_parse_phandle_with_args(client_dn, "mboxes",
+ 						"#mbox-cells", j, &curr_ph);
+-			of_node_put(curr_ph.np);
+-			if (!ret && curr_ph.np == controller_dn)
++			if (ret)
++				continue;
 +
- 	memset(&arg, 0, sizeof(arg));
- 	memset(&param, 0, sizeof(param));
++			if (curr_ph.np == controller_dn)
+ 				ipcc->num_chans++;
++			of_node_put(curr_ph.np);
+ 		}
+ 	}
  
 -- 
 2.56.1.911.g883d8bcb20-goog
