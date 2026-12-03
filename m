@@ -1,62 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.47.171.185
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285658;
-	b=s0QLVdhzFYE+YysUJ6Gcr11iUJDD5lAn8WCO4fS2YH5xgQEzPtEzbAXws6q8P3rgRCNh
-	 uWmfFrau/zC3Rq5x89k9yIYzkyaqoOFSuS0sXDju9lU4GX6skrWDNaVHt/t5HR01pbysP
-	 7HtTxUKl06chZqojjxFOdGOcuzKmfxQAEnXo8tT6z7MR+UcBwuTOsqJntFWUgve7qPgxK
-	 repQgzWMTFPO3hV3Y1VyIuNjs0nO7XUbCquuxiIxBZ1qWJ3lnEt8QMvYwrxruwMaikihW
-	 RkDyNDEF0pXD15A/kQz+fD92koBlx5DJrZryG6Onl0WNweJDDAZ6r3VTeTokfJocfWw==
+	t=1796285917;
+	b=zpP36SU1tUcfF8MlywA7E4RXTxGTSf8nqgJ0sBFh5AyuQw0QNt/AKi9KohYIv1QoejvZ
+	 rXHgzaFzNXsB/gcKbsdlNPd7sx0mwSkp+VD3t6i5h1Cg/Rlm5gtEQpX6kBjR2ytWe3sS0
+	 Nrwi66FSF/DBdWCxotiSh5o8y1MKUxlkwvqaC2doGfr/tlPa6noYgkG2mlmRpxgeoiGMF
+	 Ek2cxffZz8YYwb4myMhB4MHrNeWZbbGX8ksYePucD/ChXfkoZYEw/FUFgWZskUV1ZA0qO
+	 FHKY4iRQpamPXbkpcimaA7sr8E6XbSWkgXx2rvzlR5Hus3UlHgtzmmrSmI4FOhu5FkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285658;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5/Gpmt2cSPgM0lcha6qw7gHyZ+uMWAUaAesgD2i1PaE=;
-	b=p0Zgrev9i2uwUg8qAHphVVbTibP0fxsDliSQQyRsz9D4pFh+JyKBjnP6efPKVME9DB1I
-	 9sFzCjPcwENZpMuHIZWNJ3MK0ZbdazZshgkQiAz1WqIEavn/VE7JVxrhOuinUSmZoTGRS
-	 x0Fm1e0Ib6IdwNRE9MKWSYcHnt71LEQKUbt8D/dxgTsyfkuFgu7C6wkupK7L6IoyVukQq
-	 c++nlXl2YrbzIJJjoTh8e7o8RQBnyB928uYR9lb0w4E7MDNgTv5PPp+Er+xKyXCuNco4w
-	 5nrn61kG3Sg96Ryz6Hb6caJR6gNhdebCo0wqTXoaKkIcK6GHBQI2DE9nhpHcEcrqbcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285917;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=djE4ykDsDNOasjhIgqtkBJRctLQ8q+uhJvxjl+T3ZcM=;
+	b=1AQ7m7TAJ+5vQqpFJ82itcFoIKvre8OgnoNKJNrYpvjAErmakafqQr5egVjb1wEmCFyT
+	 NtDYZClL5f9aM1tOmJs66OGBrmBgZrnVNT8v9UJY5rwTLzLZu/pQ67qsli3Cz1KRkp/AK
+	 BeAV4X+dwbXJwsRxzP9+xgs+NLoq7Rsrq9nvVaosaJ48P3glvfwQb7XX0UwR4rxqpTc5s
+	 AbC+kb3AD7Bva/tMm6Kln+xuhL9yypSkb/kvg39xA4+F65+UnJ+tv1VlJS1bMjPzlNCP6
+	 Gb4kqKI54dNoPy/8mnThyiY+xyrctdR2FAv4LRoY3HcdlYMnkT+3iNHyOeMc/ErzEew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=datenfreihafen.org;
-	spf=pass smtp.mailfrom=datenfreihafen.org;
-	arc=none smtp.remote-ip=78.47.171.185
-Received: from proxima.lasnet.de (proxima.lasnet.de [78.47.171.185])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fu0leyP+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4498D606A322;
-	Thu,  3 Dec 2026 08:14:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4498D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=datenfreihafen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=datenfreihafen.org
-Received: from work.datenfreihafen.local (unknown [46.253.254.165])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: stefan@sostec.de)
-	by proxima.lasnet.de (Postfix) with ESMTPSA id 2070FC07F4;
-	Thu,  3 Dec 2026 09:14:15 +0100 (CET)
-From: Stefan Schmidt <stefan@datenfreihafen.org>
-To: alex.aring@gmail.com,
-	miquel.raynal@bootlin.com,
-	Joas Antonio dos Santos <joasantonio108@gmail.com>
-Cc: Stefan Schmidt <stefan@datenfreihafen.org>,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wpan@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D54C0606A322;
+	Thu,  3 Dec 2026 08:18:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fu0leyP+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 380531F00893;
+	Thu,  3 Dec 2026 08:18:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796285917;
+	bh=djE4ykDsDNOasjhIgqtkBJRctLQ8q+uhJvxjl+T3ZcM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Fu0leyP+wxsG3ucQQ53qDnpyji0xCw31XY2HH0GQew0M66KBRy66QcPVOnhKWDnnP
+	 NR/v8SX8cpOkv1T7wTCC8EqYE+AVtYfnqc5O1Hwn4hC1QyvOx6PjeDJTQaQDnrkKIE
+	 d1sh/+3lGQTvEmbKujqwzMHewst35jmnv1TuqglM/Uwsfvk/qDiaGAbkGLpoYGcMIL
+	 rkUcFxcALW+ykFtLmMipHucJsNTOdSrr40n9yoFyzo+X3BkLnWXGrqlV9yMPvGKLux
+	 F6xPsHeWZYqW4nmhiuRAoPvJjj9RPG8BKmr9Z8M8Mt33MGVgeLb4RUGFwpsCW2To+A
+	 pNMhS9bWgIdCQ==
+Date: Thu, 3 Dec 2026 08:18:32 +0000
+From: Lee Jones <lee@kernel.org>
+To: Ju Nan <junan76@163.com>
+Cc: Antonio Borneo <antonio.borneo@foss.st.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	linux-gpio@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH wpan] ieee802154: atusb: complete each transmitted frame only once
-Date: Thu,  3 Dec 2026 09:14:10 +0100
-Message-ID: <179628563627.233542.12025786720116701404.b4-ty@datenfreihafen.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261110-atusb-tx-once-v1-1-43e2b92f2072@gmail.com>
-References: <20261110-atusb-tx-once-v1-1-43e2b92f2072@gmail.com>
+Subject: Re: [PATCH 11/12] pinctrl: stm32: Protect irqmux restore with
+ hwspinlock during resume
+Message-ID: <20261203081832.GI98551@kernel.org>
+References: <cover.1796203691.git.lee@kernel.org>
+ <f5e091f326df21947e11a6c41b4f7544a461a16f.1796203691.git.lee@kernel.org>
+ <5b7dec9d.16c0.1a23994d4ed.Coremail.junan76@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,31 +65,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <5b7dec9d.16c0.1a23994d4ed.Coremail.junan76@163.com>
 
-Hello Joas Antonio dos Santos.
-
-On Tue, 10 Nov 2026 09:03:25 +0000, Joas Antonio dos Santos wrote:
-> atusb_xmit() stores the frame being transmitted in atusb->tx_skb and
-> atusb_tx_done() hands it to ieee802154_xmit_complete() or
-> ieee802154_xmit_error(), both of which free it.  tx_skb is never
-> cleared, and atusb_in_good() calls atusb_tx_done() for every one or two
-> byte bulk-in transfer it receives from the device.
+> At 2026-12-02 17:30:05, "Lee Jones" <lee@kernel.org> wrote:
+> >Four IRQ lines share each 32-bit EXTI mux register in SYSCFG, and on
+> >heterogeneous multi-core SoCs (such as STM32MP1) those registers are
+> >shared with a remote coprocessor.  While stm32_gpio_domain_alloc()
+> >serialises regmap_field_write(pctl->irqmux[...]) with both
+> >pctl->irqmux_lock and pctl->hwlock, stm32_pinctrl_restore_gpio_regs()
+> >updates pctl->irqmux[offset] during resume without acquiring either
+> >lock, risking a read-modify-write race with the coprocessor.
+> >
+> >Acquire pctl->irqmux_lock and pctl->hwlock around the irqmux register
+> >restore in stm32_pinctrl_restore_gpio_regs().
+> >
+> >Fixes: e2f3cf18c3e2 ("pinctrl: stm32: add suspend/resume management")
+> >Closes: https://sashiko.dev/#/bug/linux-f428a25e-342d-4e81-bdba-0948cff6c22d
+> >Cc: stable@vger.kernel.org
+> >Signed-off-by: Lee Jones <lee@kernel.org>
+> >---
+> > drivers/pinctrl/stm32/pinctrl-stm32.c | 20 +++++++++++++++++++-
+> > 1 file changed, 19 insertions(+), 1 deletion(-)
+> >
+> >diff --git a/drivers/pinctrl/stm32/pinctrl-stm32.c b/drivers/pinctrl/stm32/pinctrl-stm32.c
+> >index 01c8a646d9a0..897da5fafaf4 100644
+> >--- a/drivers/pinctrl/stm32/pinctrl-stm32.c
+> >+++ b/drivers/pinctrl/stm32/pinctrl-stm32.c
+> >@@ -2094,9 +2094,27 @@ static int __maybe_unused stm32_pinctrl_restore_gpio_regs(
+> > 			return ret;
+> > 	}
+> > 
+> >-	if (pin_is_irq)
+> >+	if (pin_is_irq) {
+> >+		unsigned long flags;
+> >+
+> >+		spin_lock_irqsave(&pctl->irqmux_lock, flags);
+> >+		if (pctl->hwlock) {
+> >+			ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
+> >+							    HWSPNLCK_TIMEOUT_MS);
+> >+			if (ret) {
+> >+				dev_err(pctl->dev, "Can't get hwspinlock\n");
+> >+				spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
+> >+				return ret;
+> >+			}
+> >+		}
+> >+
+> > 		regmap_field_write(pctl->irqmux[offset], bank->bank_ioport_nr);
+> > 
+> >+		if (pctl->hwlock)
+> >+			hwspin_unlock_in_atomic(pctl->hwlock);
+> >+		spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
+> >+	}
+> >+
+> > 	return 0;
+> > }
+> > 
+> >-- 
 > 
-> A device that sends a second tx completion report after a transmit
-> therefore makes the driver free the same skb again, and drop
-> phy->ongoing_txs once more.  A report sent before the first transmit
-> calls the completion helpers with a NULL skb, which frees nothing but
-> still drops phy->ongoing_txs.  The stale pointer is also left behind when
-> usb_submit_urb() fails in atusb_xmit() and mac802154 frees the skb.
+> Hi Lee,
 > 
-> [...]
+> Can we do this without holding `&pctl->irqmux_lock` ? since `pctl->irqmux_map` is not touched.
 
-Applied to wpan/wpan.git, thanks!
+No, I don't think so.  For two reasons.
 
-[1/1] ieee802154: atusb: complete each transmitted frame only once
-      https://git.kernel.org/wpan/wpan/c/bc10f5da3e77
+1. hwspin_lock_timeout_in_atomic() and hwspin_unlock_in_atomic() do not
+acquire the 'hwlock->lock' and do not disable preemption or interrupts
+themselves.  As their name implies, they require the caller to already
+be in an atomic context so that the CPU cannot be preempted or
+interrupted whilst holding the hardware spinlock (which could otherwise
+stall the remote coprocessor past timeout).
 
-regards,
-Stefan Schmidt
+2. In stm32_gpio_domain_alloc(), 'pctl->irqmux_lock' is the local lock
+used to serialise CPUs on the Linux side before acquiring 'pctl->hwlock'
+and calling regmap_field_write().  Acquiring 'pctl->irqmux_lock' here
+maintains the exact same locking strategy and prevents two local CPUs
+from racing on the same 'pctl->hwlock' without its internal spinlock.
+
+> Reviewed-by: Ju Nan <junan76@163.com>
+
+Thank you.
+
+-- 
+Lee Jones
