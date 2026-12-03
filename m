@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270558;
-	b=TLSG7LL/yKl6tpbAKE6mCAFr1oM5DmuxeRx2CfzbSqYuee603imxVq8tf1+E0xcKYGtI
-	 0FqzwsMVP9yYOcQo0Ws3lppyKJUrf8O9m4pGWkAWGQ/bUrY5w+ZKYcb+O/oqakSkPZcr6
-	 3L+b5Ml8+rFrpQ76qtEjYYnYvTIH7uTYZniUUih2ErdsdQM+yR8Vb6WrPBwd6ESsevM7H
-	 A9DfPSUk/V+5LpUKofAFOHu1rUPXc6+1/4X5UT9wrUBDh/ql3Pfm3mKxHoZzviHNjRdUh
-	 bdwpD40f2yx4PttuUtdUyIZqNE7VTXSsQkLq4zuzGH4M7Nqg0HNyobxrrzps7ZJJwyQ==
+	t=1796270561;
+	b=FU8YiDeSC7wpbnT5EJaTjdO9SHvLiNKehHzUiagOBWpkm5LGH/kxSkjVTkhfjdm0SCGc
+	 ojP4ixHz4cqUVlrTaeWHqxvWiiZv7l8cdvhCfv38rhz02FNAOor09nUI/EN+CwKyeXBO+
+	 IJpQ5l5q0gncNF3DBN8tjebJAz2bz5cCYgJkT/PvkP4bVfHTH8kMl3GXNw3X1pWypQXA4
+	 e+T/VYaK2spTSJS5nT4iSYeN1qjkUmqFrw61YOaFpNC3RKxXvZmSDmAHqzfmaA7cZVlhX
+	 hQI0yJnLrg5lLYiUEyOOc+b8qmliNGlX6XnouR3abZ36EOtngqXF5YS6zZhLfHC7v8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270561;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=L8VUiSQurpj03ngasxI+wfVqH1NEwe8XyWsvY7bwA9o=;
-	b=AQMn+Fv8j60W+YKRgUyxI/+0uk/XYom4hhCUVDKUejYY5PTWP619+2lETq8YZHK3ulmi
-	 wxQSVjoscJCPoLvuJBObooNbBQFupsnrkNIVg9XLqQrv7/X2u83K5ro+Od0HbG+Gq0V3k
-	 sPnqcOL18RsHcNVWp9rsatxuY0G5aGu6h5IhtEO9tSFifN9mFUGcFrcm916c2EJdkv84y
-	 RFm1Qto44jrJ/zzhjH+PgSIx5SiGUhsbIZafEbgisFVrGs3lTjbGmFS0FJOuqlAD/32ai
-	 kzlY+bzaprXPlszIvSAzxp3AXInrqlKPelpHwUayh8n36WDE7WCjincQSMRYBsyPcOw==
+	bh=XOOJWFE/Fm/8yKdJRGoJtyEWeg9+siJNUWsPlLSXJs4=;
+	b=yHKo0PPK4whOg65SWSF2II01V5GWFDVhdK3lMdU5IhcoGBrachlTytc46X7qdRVcDTvu
+	 cFlAxpsYfID3jEl9KmJfKbndevPfBRe0VRBuOh85DlKpqDznXi1rii4y7ygJRYaRR7Iuy
+	 3qjh6d8FlMmDc3epO5dwhaSLBXf6QQEV0Mt40SxFuy+FWq/vuThhNtfkf5XbjUqzmki6C
+	 3+Y3yE9JYhvH+PVO6MThAZDMV5r783sajTYEEFTlwuxgSbsqoLMLWmwjraKdBaM1DEL1o
+	 Gn0zZjFlf7XA7TpsrWgNxTuy9ZCYGk/idq3f30KSblsbPNm3WpUJWlgWyPJQR61x4uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VwTgJvWF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="I3/rb7NV";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D67606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 04:02:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5AEE606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 04:02:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VwTgJvWF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 630011F00899;
-	Thu,  3 Dec 2026 04:02:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I3/rb7NV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4145E1F000C1;
+	Thu,  3 Dec 2026 04:02:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796270557;
-	bh=L8VUiSQurpj03ngasxI+wfVqH1NEwe8XyWsvY7bwA9o=;
+	s=korg; t=1796270560;
+	bh=XOOJWFE/Fm/8yKdJRGoJtyEWeg9+siJNUWsPlLSXJs4=;
 	h=Subject:To:Cc:From:Date;
-	b=VwTgJvWFOCURmnRisAl+Kk35nyd96hGlALi1Od8dJ5ppVC+W1Z7thsV21ReDoR/Ek
-	 uK+j8QgrBez8HiUl7/vWuDotp7s6RIj/sGZtZMd+9sD28H0xAevdSn0AobZx+qQbQ8
-	 hPvcr3K+pbfP6tw6fixreTmkIamU6EUjm7HV72no=
-Subject: FAILED: patch "[PATCH] drm/vmwgfx: Erase the detached resource entry on resource" failed to apply to 6.6-stable tree
+	b=I3/rb7NVTVoJGRvtLnEdTO4NVK/RsaDuvXL7OGYsGNSP02PRYnJnLgBqs4Xf13oQx
+	 skLVYEFV8FpyAadhFcHj91/65HA37ZK2R8EV5K51WDR6fsdkicwF1wlMMi8RdARj3C
+	 +vOjW/2U1FiwFXglWlorBULx9eg4IEg6q9h2gT2Y=
+Subject: FAILED: patch "[PATCH] drm/vmwgfx: Erase the detached resource entry on resource" failed to apply to 6.1-stable tree
 To: finpiler@protonmail.com,zack.rusin@broadcom.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 03 Dec 2026 04:37:50 +0100
-Message-ID: <2026120350-sincerity-litmus-0727@gregkh>
+Date: Thu, 03 Dec 2026 04:37:51 +0100
+Message-ID: <2026120351-kiln-cozy-7e48@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x c4b134969ce350cdd4e726b5102b85b8a2d6fad5
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120350-sincerity-litmus-0727@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120351-kiln-cozy-7e48@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
