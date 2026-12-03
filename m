@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796339540;
-	b=yhCFSIFngzx71d0O+PpgMZTH+1zINo7+9pWzjCVr2qN/hsulXpFbyq3Rx+604ob3xKE8
-	 4PbP4txgmRuZgruP7hBSGte7Lz50kRnnKTV4fjA9T94zY8mCNW1FXBC057aIxqRGV5nAo
-	 HLe+uqCultesG2h4kKYHyR/y6gsKcp9tnCTK29VAtztwDtULacnUyco/x4Hg5rah8EjJO
-	 m/UYTDAOJW/QQTgO/WBQ0lpQVJpUsjyC4QnX2qzconr1yYX5xar/IY9JubpaOnSZ6EpHo
-	 7A1qB/rDDmXsKAXEpCkan9Qd6QCWVOAx8je1FODkmHSLDVnAUfyQLdAkj8LD67M7pcQ==
+	t=1796339537;
+	b=EBqCa4R/+fJAle/DAKI6DpTwDOcjcqoFdKOnFGlZkt05xZofWH/L0ZhTcoAVa8g0BAAd
+	 259pNQHvr2APXBLY3goYbGDUm9eE0NfgxVUw5EtXCTuZIc5J0UCwcgFzvC0inqWR6Bwt2
+	 Kvit2zgIzE/waA9fRS936v+lGkWInzTB2mI21uQK7J0lgd3oFyyDpsCpDWXA3k+Iq9VPT
+	 txcWAepiqsbZTQTk0N9Fwi20caXJePzasCN4adNqKz2vF98LgduedPEB0Lt/eu/B7XAm9
+	 9P4buuxCx+MTc5Zgx+qDgp2qR+wKofcwhSCX+P6Mx7r/osPfYOoHFTIFOxgP7/wW5VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796339540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796339537;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=OU3Zv4B8HCwON0PegQ2rU9N59Bem9krPnapK5OnOLcM=;
-	b=mPmRFh61xu+kJXWgwSOF69DFvOn4YjnCOMM3eth8vM8t0I/MT3BlOp99F55sUv+IBMJT
-	 S8Ty6GJsx+XtWBkmpnIQ+v2TMV0HVAeHGoDmhWSl7pUSwphUgGCxQmUYJQHqP2AXpSdKv
-	 dJ/V+j7hNl8zSVnHWrC0n4qBAON0g8ehe6YiHsNjwpd+jV0gR64PJlNRbhOMNjrl+M6iK
-	 fBPPZ6ciwgKn9DJIR2gsTVvNMZ1mXp95e1bMdQ0dtvI0u5PXjPi68FIpes8MXeJ2KisDU
-	 +ndupjL/qdmGmzUNVWyxNpu1HYuwCZ5w+l/EyUsE8khuxPAz1CFCW3mO5wAC/YgKadw==
+	bh=DRL5Gq5cf7j2cjIGHMeyIRhbV9uJ8NnHLyk4GvCsC+M=;
+	b=uCOZaB0GYBruAnSuKFUJ8DpBzdK1G0ZOtvW69/dZByBdUxDvFmnwgbqbKFV7eZTdZ6X/
+	 5GbiHpZeiZgPs7ok7RiuoymtvivQAZWTlGFFUizAQHF8uw9bNzNdNapwqXgP/H2OkLda4
+	 fdEnDq11vHnnTRJEp7tza1vPiyMTYWqsJyKiN3YKh/nKnL6SoKLh9K5LT3k8Rq5JAwtc3
+	 DgytIanzRuEet3xjhLC8ffeM60ivf41vquE/p9fmre0siWBNzSWJllXTjp77Q/sl3idg0
+	 ZyK+DiqZWtEwfRsZJkeggZb/q6oKX9XZAZ5hm5OxQvWUeAecTJN2oK040YbSL8qNZIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MxxJTB/B";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuECTKF1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4583606A335;
-	Thu,  3 Dec 2026 23:12:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4BB606A322;
+	Thu,  3 Dec 2026 23:12:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MxxJTB/B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 504C81F0092B;
-	Thu,  3 Dec 2026 23:12:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuECTKF1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36AFD1F000C2;
+	Thu,  3 Dec 2026 23:12:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796339540;
-	bh=OU3Zv4B8HCwON0PegQ2rU9N59Bem9krPnapK5OnOLcM=;
+	s=k20260515; t=1796339536;
+	bh=DRL5Gq5cf7j2cjIGHMeyIRhbV9uJ8NnHLyk4GvCsC+M=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MxxJTB/BSEz5NGToX+iRoTx0IcRNfUwxezIaNirVP6b1BgR/TDfD6jAgA4T+Vene7
-	 L4yTPTn4OliAj8CUNWJt3dtDIqptDx+hAPYiZO+ku4Oc7EK8XtzClExyR+SiZXK2xZ
-	 m9rnO1eantWstvtWCB/XUlSLJFiLtXZSL2i2d8UhUTdChOOjfu6X8IwoZ6JLEdeo1o
-	 Tg1wb4PQOUMXsbIaYwydqu2X6LYWe5C+dWpejYEn29fjVt6op0v5g98ip0AI3iX/At
-	 bh+CaiWe0hcsrhY4QHNv+/kLIhlE9GS/x0GLfuHVsDoWmdU3md6TGts/fv12h77UgX
-	 QCC00xwWvx8IQ==
-Subject: Re: [PATCH net-next 20/23] can: peak_usb: don't return an
- uninitialized PCAN-USB CAN channel ID
+	b=QuECTKF1RugZ49Sg7vAdRcGtMVzmN8PlUZTohOduBCuEiYrrhHhhxZrWHzRgp9SIw
+	 V6rlMpC33m+YFybHbmkS+zyigkoI2cAXGrfOT1npBRW207Ge58ivhgMaHzo9Z/8KZL
+	 4sFO1JtwXO9HvHAlNsw66ZN2i8x6jEIN3pFVqhIg9M7Niw9ghddpwHP95U2GWurxHs
+	 sk6HYinb391dTq57S1KzB+BV0v5jEuJSEqO5wLV7xKNnwruNHxn5LOFQr2R4HYWWbo
+	 QTmzvfTsaGGhph6zvtR7Wj5SDcvD6VYQfUROdGkipgdEwIHyXPeV3oY1XjlSZyWlRi
+	 zjEducSNCxi+w==
+Subject: Re: [PATCH net-next 02/23] selftests: can: add J1939 test helper
+ header and library
 From: netdev-bot+sashiko@kernel.org
 To: mkl@pengutronix.de
 Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
  linux-can@vger.kernel.org, kernel@pengutronix.de, s.grosjean@peak-system.fr,
  stable@vger.kernel.org
-Date: Thu, 03 Dec 2026 23:12:19 +0000
-Message-ID: <179633953988.3146.5292238485083319887@kernel.org>
-In-Reply-To: <20261202230853.2665144-21-mkl@pengutronix.de>
-References: <20261202230853.2665144-21-mkl@pengutronix.de>
-X-sashiko-severity: Low
+Date: Thu, 03 Dec 2026 23:12:15 +0000
+Message-ID: <179633953573.3146.8765255233108616500@kernel.org>
+In-Reply-To: <20261202230853.2665144-3-mkl@pengutronix.de>
+References: <20261202230853.2665144-3-mkl@pengutronix.de>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -64,136 +64,105 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] With args[] zero-initialized, pcan_usb_get_can_channel_id()
-  (drivers/net/can/usb/peak_usb/pcan_usb.c) returns success with…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Pre-existing issues:
-- [Medium] PCAN-USB Pro has the same disconnect-window leak, in
-  pcan_usb_pro_get_can_channel_id()…
-- [Medium] At this commit, pcan_usb_set_can_channel_id() and
-  pcan_usb_set_bittiming() (drivers/net/can/usb/peak_usb/pcan_usb.c)…
+- [Medium] j1939_gw.c can fail to build because nothing it includes
+  defines static_assert().
 
 --
 
-can: peak_usb: don't return an uninitialized PCAN-USB CAN channel ID
+selftests: can: add J1939 test helper header and library
 
-This patch zero-initializes the args[] array in
-pcan_usb_get_can_channel_id(). When pcan_usb_wait_rsp() returns success
-without talking to a disconnected device, a null channel ID is now
-returned instead of an uninitialized stack byte.
+This commit adds shared code for the upcoming J1939 selftests: C helpers
+in j1939_helpers.c/h, kselftest harness glue in j1939_tests.h, and a
+j1939_lib.sh runner that sets up vcan interfaces. It also adds a small
+j1939_gw tool that installs CAN gateway rules between the J1939 vcan and
+the CAN_RAW peer's vcan.
 
-Link: https://patch.msgid.link/20261126-canfd_check_channel_idx-v9-11-abe0099b4585@peak-system.fr
+Link: https://patch.msgid.link/20261130-j1939-selftests-v7-2-2491693ccb8d@pengutronix.de
 
-> diff --git a/drivers/net/can/usb/peak_usb/pcan_usb.c b/drivers/net/can/usb/peak_usb/pcan_usb.c
-> index ff19217790656..83cf6fe7d258b 100644
-> --- a/drivers/net/can/usb/peak_usb/pcan_usb.c
-> +++ b/drivers/net/can/usb/peak_usb/pcan_usb.c
-> @@ -386,7 +386,7 @@ static int pcan_usb_get_serial(struct peak_usb_device *dev, u32 *serial_number)
->   */
->  static int pcan_usb_get_can_channel_id(struct peak_usb_device *dev, u32 *can_ch_id)
->  {
-> -	u8 args[PCAN_USB_CMD_ARGS_LEN];
-> +	u8 args[PCAN_USB_CMD_ARGS_LEN] = {};
-
-[Severity: Low]
-With args[] zeroed, pcan_usb_get_can_channel_id() now reports success with
-*can_ch_id = 0 whenever pcan_usb_wait_rsp() skips the USB exchange:
-
-pcan_usb_wait_rsp() {
-	/* usb device unregistered? */
-	if (!test_bit(PCAN_USB_STATE_CONNECTED, &dev->state))
-		return 0;
-	...
-}
-
-peak_usb_stop_rx() clears PCAN_USB_STATE_CONNECTED before
-peak_usb_disconnect() calls unregister_candev(). In that window,
-peak_usb_get_eeprom() would return 0 to userspace and write 0 over
-dev->can_channel_id.
-
-In the same window, peak_usb_set_eeprom() would merge the user bytes into
-this made-up 0 and cache the result. Meanwhile pcan_usb_send_cmd() skips
-the flash write without reporting it.
-
-The commit message says the null ID is intentional. Returning 0 for an
-unplugged device is also a long-standing convention in this driver, and
-the cached value is freed with the device shortly afterwards.
-
-Would returning -ENODEV for a disconnected device be cleaner here than
-reporting a successful read of ID 0?
-
->  	int err;
+> diff --git a/tools/testing/selftests/net/can/Makefile b/tools/testing/selftests/net/can/Makefile
+> index 3adaa13dcbfa3..cf0b06974d546 100644
+> --- a/tools/testing/selftests/net/can/Makefile
+> +++ b/tools/testing/selftests/net/can/Makefile
+> @@ -2,12 +2,16 @@
 >  
->  	err = pcan_usb_wait_rsp(dev, PCAN_USB_CMD_DEVID, PCAN_USB_GET, args);
+>  top_srcdir = ../../../../..
+>  
+> -CFLAGS += -Wall -Wl,--no-as-needed -O2 -g -I$(top_srcdir)/usr/include $(KHDR_INCLUDES)
+> +CFLAGS += -Wall -Wl,--no-as-needed -O2 -g -I$(top_srcdir)/usr/include -I$(top_srcdir)/tools/include $(KHDR_INCLUDES)
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/net/can/j1939_gw.c b/tools/testing/selftests/net/can/j1939_gw.c
+> new file mode 100644
+> index 0000000000000..4018432add9a2
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/can/j1939_gw.c
+
+[ ... ]
+
+> +#include <linux/can.h>
+> +#include <linux/can/gw.h>
+> +#include <linux/kernel.h>
+> +#include <linux/netlink.h>
+> +#include <linux/rtnetlink.h>
+> +
+> +/* an RTM_NEWROUTE request for a CAN->CAN rule, see net/can/gw.c */
+> +struct cgw_req {
+
+[ ... ]
+
+> +static_assert(offsetof(struct cgw_req, src_attr) ==
+> +	      NLMSG_SPACE(sizeof(struct rtcanmsg)),
+> +	      "the attributes must follow the aligned rtcanmsg");
+> +static_assert(offsetof(struct cgw_req, dst_attr) ==
+> +	      offsetof(struct cgw_req, src_attr) + RTA_SPACE(sizeof(__u32)),
+> +	      "the attributes must be packed as netlink aligns them");
 
 [Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch. Does
-PCAN-USB Pro have the same disconnect-window leak in
-pcan_usb_pro_get_can_channel_id() in pcan_usb_pro.c?
+Which header defines static_assert for j1939_gw.c?
 
-The request is built without the u32 dev_num argument:
+The only candidate is <linux/kernel.h>, which is presumably meant to
+resolve to tools/include/linux/kernel.h. That file pulls in <assert.h>
+and <linux/build_bug.h>.
 
-pcan_usb_pro_get_can_channel_id() {
-	...
-	pcan_msg_add_rec(&um, PCAN_USBPRO_GETDEVID, dev->ctrl_idx);
-	...
-}
+The Makefile puts -I$(top_srcdir)/usr/include ahead of
+-I$(top_srcdir)/tools/include. After make headers, which is the usual
+step before an in-tree selftest build, usr/include/linux/kernel.h
+exists. It is the installed include/uapi/linux/kernel.h, and it only
+includes <linux/sysinfo.h> and <linux/const.h>. That means the uAPI
+header shadows the tools one.
 
-However, the GETDEVID case in pcan_msg_add_rec() still reads that
-argument:
+None of the other headers included here pulls in <assert.h>. GCC 14 and
+earlier default to gnu17, where static_assert is not a keyword, so
+these two file-scope static_assert() lines fail to compile.
 
-	case PCAN_USBPRO_GETDEVID:
-	case PCAN_USBPRO_SETDEVID:
-		*pc++ = va_arg(ap, int);
-		pc += 2;
-		*(__le32 *)pc = cpu_to_le32(va_arg(ap, u32));
+j1939_helpers.h is not affected because it includes <linux/build_bug.h>
+directly, and that header has no uAPI counterpart.
 
-Once PCAN_USB_STATE_CONNECTED is cleared, pcan_usb_pro_send_cmd() and
-pcan_usb_pro_wait_rsp() both return 0 without any transfer. pdn->dev_num
-still holds the indeterminate value written into the request in
-dev->cmd_buf, and it is returned as the channel ID.
+j1939_gw is in TEST_GEN_FILES, so a compile failure here also stops the
+existing test_raw_filter target from building in net/can. Later patches
+in the series do not change this include list or the Makefile include
+order.
 
-peak_usb_get_eeprom() then copies that value to userspace and caches it
-in dev->can_channel_id.
+Could j1939_gw.c include <linux/build_bug.h> or <assert.h> directly?
+Moving tools/include ahead of usr/include would also fix it.
 
-Reaching this needs CAP_NET_ADMIN for ETHTOOL_GEEPROM, and the window is
-narrow. A later commit in the series fixes it: "can: peak_usb: pass the
-dev_num argument of PCAN-USB Pro GETDEVID" changes the call to pass 0 as
-dev_num.
+> +
+> +/* Add a rule from src to dst; return 0 or a negative errno. */
+> +static int cgw_add(int nl, unsigned int src, unsigned int dst)
 
-[Severity: Medium]
-This isn't a bug introduced by this patch, but pcan_usb_set_can_channel_id()
-and pcan_usb_set_bittiming() in the same file still declare args[] without
-an initializer:
-
-pcan_usb_set_can_channel_id() {
-	u8 args[PCAN_USB_CMD_ARGS_LEN];
-	...
-	args[0] = can_ch_id;
-	return pcan_usb_send_cmd(dev, PCAN_USB_CMD_DEVID, PCAN_USB_SET, args);
-}
-
-pcan_usb_set_bittiming() {
-	u8 args[PCAN_USB_CMD_ARGS_LEN];
-	...
-	args[0] = btr1;
-	args[1] = btr0;
-	...
-}
-
-pcan_usb_send_cmd() copies all PCAN_USB_CMD_ARGS_LEN bytes into
-dev->cmd_buf before usb_bulk_msg(). Doesn't that send 12 or 13
-uninitialized kernel stack bytes to the device?
-
-A later commit in the series fixes this: "can: peak_usb: don't send
-uninitialized stack bytes to PCAN-USB devices" changes both declarations
-to = {}.
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202230853.2665144-2-mkl%40pengutronix.de
