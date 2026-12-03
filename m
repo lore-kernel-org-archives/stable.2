@@ -1,69 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796261093;
-	b=F+RQSFyiPTHZOVSuLdnk2UD+rwwQFq8RFjF2An6M2AtjLspaZTIY2sBEKCnthsnn+MnW
-	 Bn/W4TeSV2m+PyL3Um9c3s0+nYzmGo5QipWqTipV12jBsP33w7Xhtr0eNMM0xMvQ72Hm/
-	 zTzna3DHr0RxoFTd54wFlT50nucbmtDKXmL9S9wJB3ikUwcXT+bUNore7InA1GfrYrWaN
-	 W5jhH1Jqa1hICYceRZuM+9u385/tnRBX2kCPvcr1fbLry1xJh6L4ZIpPJ3W++5WGO9c/M
-	 ArzGS4doCgDasBm3T6iTVgC4TyO/8CAIcYQ6T9DGqNOVqoPS7uFu2JDdEztE5iu23kQ==
+	t=1796261129;
+	b=EY0cwNuG0LnDLqTC4YEdZD6q2tdeJ6F1k8+oARjdtYzvrwMhdYtDE9quYWmhsWOkWib1
+	 iu1aPg/lFTxwsfZAQhYx/iJvVny1YbZwvU6AQ8csvjCVmZZxpRz6nJcIjGKC4nhLWo/Xq
+	 yY3YHWf3ChT384ks3sEFQxNVVhCPGFWKk3klbUAdPNU47d7GpuM+MkMO44gRxRcytc33r
+	 6IiCUjeCP4LsPbhhs2PUy6Oftfz4PbuhxKqfFuCoif7jz/PdkwqncN9ZcuFf5n2A8HBIX
+	 OTSK1kkh9fHFKx2hK+JNq5oc+9eOgHEWngSf8d7tkSTf/CAziXfC2NTVTnlVlhkKPBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796261093;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/DQGDNlp+EhW4A/TA+F5/lR0e4sktyl+f8yN0wksleg=;
-	b=O9gjpasx88w3WrWz4iS/Hhp4EOb8Pa8b5QLhlSjebeaTBZBEJKY6/dZAHQy9D+nDWvoR
-	 zYItgKSzEfSJqDdl3mxRCHoT93i/uO4voq+Ff7Qk3XDpn/vuKGDyKz3Op0XeBYLfdthmr
-	 ns3WIMhX2yj0DJ5iv3Agkm3Tyl697FAfH9CDwy7Rj78LDN9bwLaOXmGEZffTAcS9MofT7
-	 x7Gvs2YKpL5dnrQMbr1rj+RVBJB1EXCehgECRXNO6nkBvWAX/2os5re0P4paE2IWDR5jb
-	 HbsPL9xioqNrPjdvPhFnqsnsz9r6Q8uY3zuYKCqE2+0MnvVaH2jtSZIVHqq7ZlJ5UPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796261129;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=8b78VdK4Bnuupr/NU8LIyb8kfcj3W3wApevE8xVNPy8=;
+	b=wibDg/KUfov5ZoUtu1LyrMGqR/NrY9nbfacdJceI31kDcmhsKGbAbYdEP3x0VpuMDesi
+	 45ABoosolbF32h02CwUh3p+MS7reeYEzi8JsZ0p81XuK0Q/9g3jrkTKXaDn5co7MTIdTS
+	 lwjtIVbK6qTCiFVI3wc7aWlDvnNcle/8BVYobxq/SmoKrVFXi32Qd1RsrH/KEvOVVf9IH
+	 72/mwSHXkBr3elG76VCK9D6sVbiY1wpdWfr1gk7g4lGWmMcJjoGUJcXcNVElWo3Vyt4AK
+	 OuqyFwIG+lZ65FZh1cP2Xfz3gQHGf2/TFzYCUT9qjln7zlKw81wAMyO/6N4iTDaMRfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=nmkjxEbp;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE193606A32D;
-	Thu,  3 Dec 2026 01:24:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE193606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wz319NpZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330F7606A322;
+	Thu,  3 Dec 2026 01:25:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=nmkjxEbp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=nmkjxEbpyBaLRyK1b2Il9p34st6jVABE3/AfqAjvEyJl01iqmqJx3+aNCAJHmCEtFbNVfjMgWi61a
-	 EiKtKONtzbljX+YYRu+v3T1fa7sFNO3WUPXe4/7D8l8vCMm+yN/aiu7JxGJAsKp9p8sNmf+ykeNd15
-	 4U+zmSdlHDZ1RI2s=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b10c4e0d39-90fef;
-	Thu, 03 Dec 2026 09:24:48 +0800 (CST)
-X-RM-TRANSID:2ee56b10c4e0d39-90fef
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from desktop-c950f82eaac8410e-20260515094303939 (unknown[10.55.1.71])
-	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b10c4dd88d-5780c;
-	Thu, 03 Dec 2026 09:24:48 +0800 (CST)
-X-RM-TRANSID:2ee56b10c4dd88d-5780c
-From: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-To: kraxel@redhat.com
-Cc: mst@redhat.com,
-	jasowangio@gmail.com,
-	eperezma@redhat.com,
-	xuanzhuo@linux.alibaba.com,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-Subject: [PATCH] virtio_input: clear the virtqueue pointers on freeze
-Date: Thu,  3 Dec 2026 09:24:45 +0800
-Message-ID: <20261203012445.1202-1-zhaimingbing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.53.0.windows.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wz319NpZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B834F1F00893;
+	Thu,  3 Dec 2026 01:25:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796261128;
+	bh=8b78VdK4Bnuupr/NU8LIyb8kfcj3W3wApevE8xVNPy8=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=Wz319NpZ94NRxSBZwZ5QYnc+MeKwLUlsumJQvdzgqw3mMllWcga3i5tklYP2ymdB6
+	 e4Tn9Cqt8p8BvEbsyxRwNrIe2GjU6+bpNNEvsqXU4GKdXOd2v/EQ40FP/nfzSZOtfV
+	 Jsn1gbnMah2Z3M2DCQSGpZtQbRsM82gYhaDzCZfeaCxaTbKXZzv7zXx/j183krD0s6
+	 v/DiMrF+sd9N3VHr1IuEzkB3wBtrMmRS6Gmh+lXhY7NmqyqaUYyJJ9WvRZoJNhBnz4
+	 l+y1qUcAZ7BPrXnZ04OXw2WgoKDloiz7e0S1Sl90IW88F56q9VD/gBmlf4VIItE4eb
+	 r6YpFNh9fzYWg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE9BD3808236;
+	Thu,  3 Dec 2026 01:25:28 +0000 (UTC)
+Subject: Re: [GIT PULL] vhost: bugfix
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261202195035-mutt-send-email-mst@kernel.org>
+References: <20261202195035-mutt-send-email-mst@kernel.org>
+X-PR-Tracked-List-Id: <kvm.vger.kernel.org>
+X-PR-Tracked-Message-Id: <20261202195035-mutt-send-email-mst@kernel.org>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
+X-PR-Tracked-Commit-Id: 700737df3b825a1b9d0724acfc62b177f1e723df
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+Message-Id: <179626112733.2281765.456190996727071486.pr-tracker-bot@kernel.org>
+Date: Thu, 03 Dec 2026 01:25:27 +0000
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, kvm@vger.kernel.org, virtualization@lists.linux-foundation.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, bioloidgp@gmail.com, eperezma@redhat.com, fadouse@pm.me, jasowangio@gmail.com, minki@morningstarsec.dev, mst@redhat.com, stable@vger.kernel.org
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,94 +67,16 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-virtinput_freeze() tears down the virtqueues with del_vqs() but
-leaves vi->evt and vi->sts pointing at the freed memory.  If the
-resume then fails (virtio_find_vqs() in virtinput_restore() fails),
-the driver stays bound and the next freeze or remove uses the freed
-queues in virtqueue_detach_unused_buf() and calls del_vqs() a second
-time -- on virtio-mmio that also frees the same IRQs again.
+The pull request you sent on Wed, 2 Dec 2026 19:50:35 -0500:
 
-Factor the detach and del_vqs() into virtinput_del_vqs(), clear the
-pointers after the queues are gone, and make it a no-op once they
-are.  This mirrors the hwrng (0f7bf47f5a0c) and vsock (2a24ba1694f1)
-fixes for a failed restore.
+> https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
 
-Fixes: 271c865161c5 ("Add virtio-input driver.")
-Fixes: 528d92bfc093 ("virtio_input: Improve freeze handling")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
----
- drivers/virtio/virtio_input.c | 29 +++++++++++++++++++++--------
- 1 file changed, 21 insertions(+), 8 deletions(-)
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
-diff --git a/drivers/virtio/virtio_input.c b/drivers/virtio/virtio_input.c
-index e3bd0b9616f94..9cb1cd51f77bb 100644
---- a/drivers/virtio/virtio_input.c
-+++ b/drivers/virtio/virtio_input.c
-@@ -344,10 +344,27 @@ static int virtinput_probe(struct virtio_device *vdev)
- 	return err;
- }
- 
--static void virtinput_remove(struct virtio_device *vdev)
-+static void virtinput_del_vqs(struct virtio_device *vdev)
- {
- 	struct virtio_input *vi = vdev->priv;
- 	void *buf;
-+
-+	/*
-+	 * After a failed restore the virtqueues are gone while the driver
-+	 * stays bound, so a later freeze or remove must not touch them.
-+	 */
-+	if (!vi->sts)
-+		return;
-+
-+	while ((buf = virtqueue_detach_unused_buf(vi->sts)) != NULL)
-+		kfree(buf);
-+	vdev->config->del_vqs(vdev);
-+	vi->evt = vi->sts = NULL;
-+}
-+
-+static void virtinput_remove(struct virtio_device *vdev)
-+{
-+	struct virtio_input *vi = vdev->priv;
- 	unsigned long flags;
- 
- 	spin_lock_irqsave(&vi->lock, flags);
-@@ -357,9 +374,8 @@ static void virtinput_remove(struct virtio_device *vdev)
- 	/* Callbacks use vi->idev. */
- 	virtio_reset_device(vdev);
- 	input_unregister_device(vi->idev);
--	while ((buf = virtqueue_detach_unused_buf(vi->sts)) != NULL)
--		kfree(buf);
--	vdev->config->del_vqs(vdev);
-+
-+	virtinput_del_vqs(vdev);
- 	kfree(vi);
- }
- 
-@@ -368,16 +384,13 @@ static int virtinput_freeze(struct virtio_device *vdev)
- {
- 	struct virtio_input *vi = vdev->priv;
- 	unsigned long flags;
--	void *buf;
- 
- 	spin_lock_irqsave(&vi->lock, flags);
- 	vi->ready = false;
- 	spin_unlock_irqrestore(&vi->lock, flags);
- 
- 	virtio_reset_device(vdev);
--	while ((buf = virtqueue_detach_unused_buf(vi->sts)) != NULL)
--		kfree(buf);
--	vdev->config->del_vqs(vdev);
-+	virtinput_del_vqs(vdev);
- 	return 0;
- }
- 
+Thank you!
+
 -- 
-2.43.0
-
-
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
