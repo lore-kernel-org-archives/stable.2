@@ -1,69 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305696;
-	b=bO9WVEM3mUaDXlZcZELeFc/ggeifroND3B/Lf5FqBskNGsBGotO7vz11SlnsMdyGNm/O
-	 tdmR3rVGdA6AFAl8cHCX0uadFYyhyJQ5zkGCcQRUROYxm0DBUw+NrCG6uvGeoaWa+ZjzM
-	 hFjgCs6UmoBAWhjTg6tT7wgI84lmn8iRyiEtQ4QRoImr45d3+eOEQPnV1KwGAJhmwcU9l
-	 cInFmuR7xxmVfpQlgqOPeZQKWDtkx/O351UzUtz3FywnJBoQlP1awcLd6CiNDTqfrPVNZ
-	 kuHpYjwOSS41KDMHTQ//+sXhYyOFJmittjseyKOQcKA7gvenz0runcL7OM5h2MMcS8w==
+	t=1796305697;
+	b=2o4ZfHPFggiB86TGtGsGOK4ZHAPOmsBNrpiraiGwsidXpln6HcJBbxTozs2e0M6/asN1
+	 rbCtIyn1SeqXdhaQCxDwLq2aHRBLFgB9Ecq5TKHk2R03Sra29vkPjdmtiQaDgxkOHp9y8
+	 6nYP52p78i9PB1cdbZw4vQoHU6EdQUxtGsLm1ORxuaDShyw4lpnkcLzMl4hpx6iDEYAfM
+	 JdJJa6ZoSyUwngN7vgw/fliZFA9uWzH++j27M9KXm7lthjQoe0yt0/1l88KKahIAFcDyY
+	 x6EkafhWalCMSDmZ3Pj1gsV9Vu7XiVJNIiFgnFijP1vjVvVjljPo2nS4o39DNNvytCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305697;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ggGTWE2G/QEbvwWEBMuvxBxdbUhYTFAS2zFYnP2+JR8=;
-	b=sMhUfk9c3vc9mlbhbt1T9wzj2hcfBZJPUSA+c/8M+hKHpm38+gITkdIML/X1HdAoVlcL
-	 0eLJoFZZTSMuZZ/Qiz7XqyWY7WIJb5o4Gp0KhQNZYkNS7mxEmKI6jSU6qRlx/vGF3or+n
-	 edXQ5bPbMHX57cpnSytpck1LBzHt+zlv0CDbtmuIOeYWyob5kcpG3BFvNbW7pdjf0+k89
-	 c/5RF9tF+5gbrBCUX0oRrR3StFrkge1ySMs2aR5dLEM4BUjX5/xurc1aLlxvCDLhJcxPK
-	 B6bdyY2Kb3gK+yiGs6JIVKcqzGyLV884O9Ol3WQ6BoorzZaCHEJIVT2K/bdlMb23S7g==
+	bh=f+PsAFwe/LV7WSw9+PWzHyV2IBOgDoQQ13WAgNs+WUc=;
+	b=CwNQfFTc+5lFk/NFefSb8jbVWwc+Jn9Ihada9nN0EH+ifHb5LvdAeFd5hDQtdIXK0pMV
+	 3jURD4/IoPKW1BeujBYF05YX/Nb0leYx1nTPJEXjx8ZFKZenLGcYEpcswJn06AbaxvMt3
+	 RrI4N/G40S+NV50nhQwcqm8jyeeUI5pN31ntI3qdlBopdis7w2TftgqFaXATSTPkmLN9L
+	 NpI6xU9BiEH9av6pU78yq2YNkiuu1UBDilgCvGbfAkoBGUT+m7GTf48DJ99UwTRzYNhnu
+	 +WxV1LIXhV9zT2vQFw31CL2TRuVwtTwY2GEnsGbFJB8OYBNtfDPdjHcffMdVChA/grw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGLoD99r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DOLnV0JS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C5A8606A32F;
-	Thu,  3 Dec 2026 13:48:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDEB606A681
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 13:48:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGLoD99r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D957F1F00896;
-	Thu,  3 Dec 2026 13:48:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DOLnV0JS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F74F1F00896;
+	Thu,  3 Dec 2026 13:48:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305696;
-	bh=ggGTWE2G/QEbvwWEBMuvxBxdbUhYTFAS2zFYnP2+JR8=;
+	s=k20260515; t=1796305697;
+	bh=f+PsAFwe/LV7WSw9+PWzHyV2IBOgDoQQ13WAgNs+WUc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fGLoD99rZVW0z9hIafXbpsy2PefuaW3mROnhCJmXXYMyGDG7D/QbNHrTOuTq5RlvM
-	 P4fSoM49mdtKkGA8NrW0XcTn9LrFEs/MhLMNBHA0gcYM7HUAWS5o8PI6/cvR6tqe17
-	 OoE5Fytr7hU6w7cafBSgAm4VLWdJnJImF3Np4uVgj1kH+Z7t6Cv/I+1yDkykXG6vYG
-	 ObHDT5QTtL7JYuDbW1K3cCCLIn8bjOxtwY0DHaahDxQb7Ax2KCNoEH/7xXZIxNbVyb
-	 xDLbeAwFBAa2QfLh3UlqnNIDFeKIMy1Ms1tvqTzlsZiqgMqMDD2n7x2VL6/AmAUYCa
-	 V94yPo2hx1Vug==
+	b=DOLnV0JSCDbh0kQGw9wIXUxzJSAWgkvOJaq/8M5SHpNJXqQxCTDdAg0jw+/qeNoa1
+	 br3fSHYaJK+Q/JuyhaZ+UxwqUo7XwoI3lKSpQ4a8nChsH7C2PGtAZ/iYiWRInGINmy
+	 4gKpyhhajLIQG82Y4XNsF0d9P1fojaIscLJfDuN3SA6c0cSNDiRLYuEJ1bHagiNzvI
+	 krH1de6Qyg3TtZJ+j6v6ShF4GACq22wiGpzPBO1mDvySIpxSY9Of+J7qH8HRmwwoUb
+	 vnpxNy67V0mBJBvqs94GyhxfwoHBCcGFEZ7BAZhWDOauCpoCC9IsBrC2WpliVC7xMX
+	 gSLZJOMyt49/A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Andy Yan <andy.yan@rock-chips.com>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	Sandy Huang <hjc@rock-chips.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Samuel Holland <samuel@sholland.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 6.18] Revert "drm/rockchip: dw_hdmi_qp: remove now-redundant call to drm_connector_attach_encoder()"
-Date: Thu,  3 Dec 2026 08:47:45 -0500
-Message-ID: <2026-12-03-1-daily-reply-0017@kernel.org>
+	Harry Wentland <harry.wentland@amd.com>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Cooper Morgan <ext-github@cwooper.dev>
+Subject: Re: [PATCH 7.3.y] drm/amd/display: Saturate refresh rates in v1/v2 FreeSync infopackets
+Date: Thu,  3 Dec 2026 08:47:46 -0500
+Message-ID: <2026-12-03-1-daily-reply-0018@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <DNAJJ36A1DGA.1NG018837Z919@bootlin.com>
-References: <DNAJJ36A1DGA.1NG018837Z919@bootlin.com>
+In-Reply-To: <20261202221148.1120643-1-ext-github@cwooper.dev>
+References: <20261202221148.1120643-1-ext-github@cwooper.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,12 +63,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> So an alternative option would be instead taking patch 1, aka commit
-> dcad6dd16e87 ("drm/display: bridge-connector: attach the encoder to the
-> created connector"), so that any of patches 2-41 won't regress, if applied
-> to sable branches.
+> Saturate the fields at 255 Hz instead of wrapping.
 
-Queued patch 1 for 6.18 as well, and kept the revert, thanks.
+Queued for 7.3, 6.18, 6.12, 6.6 and 6.1, thanks.
 
 -- 
 Thanks,
