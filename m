@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796336484;
-	b=Xu9Oq6N+N4JEkuG+FijB603AcBH9qu0AIjLj38e33xwqrd7Y5H4LLoNdumRotC+wxRGg
-	 pxNcwykowAQGQHfMWscRqtRajk36xz86cskdUnKj6135qy02G/tmL3jSqEkO9GcvfIKOp
-	 yGNKuVjghf59gt/nLYAfYJmUwETY5SQheyIY89329HivL9YmJKMhJ1Q749ulybWPnu1fu
-	 OoPjeDUkg80bMmowLAt/AHT7cdDhiRqTzip87vGbDmgdyoaV3xvIam6grCZBGRvJHsI4n
-	 YLzNCf3CV6BoGUdZJiAht8epsmH1G6XN/FjtM7IDomw0SvP4Q9Q5aZAw9MOK8qSH+8g==
+	t=1796336683;
+	b=Xwsk4WoRr8/BdflPX9pxkUrnXCrTCFTVrWnciz1ostj77/Fkc5+9dilS0yYLpSDRy2iI
+	 VZaZ5mSxnH4bf8IM27B3fRG5NLLWfgJX/NQWC+sS7ovePLY+oxieLg31CNx0YTsVCk+i0
+	 Bz3lcxSMoDwc9CgKsRXjnz3MPtkU4X7Ip1EQv0JNOWMNChUeekLaXsBrhTOXTi0XvOYjo
+	 u+zkrLLm26TaxaErScCqplItQzfyyZZDpMEMk/xh5Mf4ciU0TL7MPoSuIlTa/oJJJXxK1
+	 mE/SnqnIZOEDst1DyG947pwJUP89OqYqaXtmTkRuV4Mm7Z3h4gYe0vlw8VdwyJ0sM4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796336484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796336683;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0PkiHHC2nMipRnXawCs3U2ZmoLjdvYt4nDPR9qGvLSE=;
-	b=Md8J/2X5+Z0C0WFfoz9hL31ONpi/cTQBZmvH0r+NuLYURPEl69vTc+XDzfsYhU6ek/3Z
-	 op62rgMp2v4UoZx3hnmwuDq5PER0FK6tSwQ/kgbnRcjp2KiRlVwKoiDp/eHNfuqDiHtD9
-	 Uj47gBw5hhHKnkNUeml4KKCvyHWMqL0rBMoQ1Kj5vi79kI/UbNBPhpuUQD9w5DUChcOAm
-	 Wme+45T9xQhlUouWKoPUis1/pDqrytPv5mkUKoFVYDySLtZ+exdbgs+zgaukk1omPHmsg
-	 JmLbUazWr1Myf3hzaatQ/otMxmACNBcI8T7NIsFE0clSAZqt0y1cOMbyScCQ8uP9gbA==
+	bh=O2ja/OVmLJ0OqQmZTpwk9+qcj8vvNg/p8EmJfRqOoyE=;
+	b=L/rOAQXc+fvPu+LEFPqH8kv007yVdD/Ej/FrPxWTZZ5ZZM8J4wDDiEdqqMpYZRlEcimB
+	 tzwlGCK4TSVb6+bgqT1QWFzUoamZrSW5TxenULpVTOl7Z5uQPqhGsbMddinmXrd0r/O1O
+	 /be/yodab/kR7kNlds6MIxC1m+oMjJV9lNQHOH0QBkSKbRdXLAf3+1g3xyDvOU/dpbPgu
+	 WmTdwLqU/b/MZtw5uc9Sy4gktRI/UJkioJZrJSQVNmi/4KjNZw4Bp6BLLg6D5hlyfS4Gx
+	 qI8aXT3YYJSmY0KcJc+borQBbHXNuqDc4tQR4jNVgADM1ZYIQOGXQlJS/xD2K/BPDHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZLrmb99;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igqRPdTG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D81606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 22:21:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E15FC606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 22:24:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZLrmb99
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D07901F000C2;
-	Thu,  3 Dec 2026 22:21:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igqRPdTG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EE1B1F000C2;
+	Thu,  3 Dec 2026 22:24:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796336484;
-	bh=0PkiHHC2nMipRnXawCs3U2ZmoLjdvYt4nDPR9qGvLSE=;
+	s=k20260515; t=1796336682;
+	bh=O2ja/OVmLJ0OqQmZTpwk9+qcj8vvNg/p8EmJfRqOoyE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RZLrmb997BoZMzBDvA1noY+ZZWDgvfFZy5uB+JefLPG0hLol9RUTgU8ysfn1TUFCT
-	 Fhz8P2cx6OwxB/OI6YwBJzl8wwQv+J0KdEie82xAk68jEqOI+BRnPWwt4JZZzvtkDz
-	 liYQDdU5QrljYNzf1TDvk7X1969YFazzZgG1YuuWQmJnimZ2c7y1emOMTyeGbPNYhD
-	 GnwcUg6rvv4HfdKQ65v7BYkw8aOS478mlaZC5NpFhMDNWkw5tyuQqqPLYE6W4PFczm
-	 9Bn8/i8eU7QyimeZ3mi7+Zb3tvoRxjWSVL0DGjkVZk2ZILCYhKtvrKojU/KYFdZDwW
-	 991IwUhdEysNA==
+	b=igqRPdTGqbGgAp6kSqmfW8ghmN3E076oGKMI1G7u9A+hqpfJEe4PqkXsfYhywp7Jw
+	 0Lz4utnQhA2USKzLkKA9eYK1l+2BhT8jeKSIVxY5SI7O3qz68E9RGmA6NeTy18P1sS
+	 t/DmHCxg3G819G13LmUysaLbzhAbQYbEtKYeQez7PBl1Y//INEDgPCpIYAt5sdsUEq
+	 nVK3p9mfsO3sJeSCdfqVmRQeM3wYBgURIa4GsMTi0jOZ9794DtnAyNn/kIftTYfQVq
+	 7duAN2NuCHqZq7Htw14t//klGcE1hl/fpjszTTaVj36zoeHVxvJynqey7z0hI3meWh
+	 LlzJmzs3cFqQw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: David Thompson <davthompson@nvidia.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] gpio: mlxbf2: Disable interrupts around the chip lock in direction ops
-Date: Thu,  3 Dec 2026 17:21:22 -0500
-Message-ID: <20261203222047.823986-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] gpio: mlxbf2: Disable interrupts around the chip lock in direction ops
+Date: Thu,  3 Dec 2026 17:24:40 -0500
+Message-ID: <20261203222402.827405-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120225-spending-hexagram-1489@gregkh>
-References: <2026120225-spending-hexagram-1489@gregkh>
+In-Reply-To: <2026120226-emblaze-unhearing-33bb@gregkh>
+References: <2026120226-emblaze-unhearing-33bb@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,17 +99,17 @@ Cc: stable@vger.kernel.org
 Signed-off-by: David Thompson <davthompson@nvidia.com>
 Link: https://patch.msgid.link/20261113184444.3431-1-davthompson@nvidia.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Adapted the chip lock calls from gpio_generic_chip_lock*() helpers on gs->chip to raw_spin_lock_irqsave()/raw_spin_unlock_irqrestore() on gs->gc.bgpio_lock. ]
+[ sashal: Backport uses the older raw_spin_lock_irqsave()/raw_spin_unlock_irqrestore() calls on gs->gc.bgpio_lock instead of the generic chip lock helpers on gs->chip. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  drivers/gpio/gpio-mlxbf2.c | 29 ++++++++++++++++++++---------
  1 file changed, 20 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/gpio/gpio-mlxbf2.c b/drivers/gpio/gpio-mlxbf2.c
-index c03945af8538e..7c7678296767b 100644
+index b306722ee8b28..5d3a912bbde67 100644
 --- a/drivers/gpio/gpio-mlxbf2.c
 +++ b/drivers/gpio/gpio-mlxbf2.c
-@@ -127,12 +127,20 @@ static int mlxbf2_gpio_get_lock_res(struct platform_device *pdev)
+@@ -126,12 +126,20 @@ static int mlxbf2_gpio_get_lock_res(struct platform_device *pdev)
   * Acquire the YU arm_gpio_lock to be able to change the direction
   * mode. If the lock_active bit is already set, return an error.
   */
@@ -132,7 +132,7 @@ index c03945af8538e..7c7678296767b 100644
  
  	arm_gpio_lock_val = readl(yu_arm_gpio_lock_param.io);
  
-@@ -140,7 +148,7 @@ static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
+@@ -139,7 +147,7 @@ static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
  	 * When lock active bit[31] is set, ModeX is write enabled
  	 */
  	if (YU_LOCK_ACTIVE_BIT(arm_gpio_lock_val)) {
@@ -141,7 +141,7 @@ index c03945af8538e..7c7678296767b 100644
  		mutex_unlock(yu_arm_gpio_lock_param.lock);
  		return -EINVAL;
  	}
-@@ -153,12 +161,13 @@ static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
+@@ -152,12 +160,13 @@ static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
  /*
   * Release the YU arm_gpio_lock after changing the direction mode.
   */
@@ -157,7 +157,7 @@ index c03945af8538e..7c7678296767b 100644
  	mutex_unlock(yu_arm_gpio_lock_param.lock);
  }
  
-@@ -184,20 +193,21 @@ static int mlxbf2_gpio_direction_input(struct gpio_chip *chip,
+@@ -183,20 +192,21 @@ static int mlxbf2_gpio_direction_input(struct gpio_chip *chip,
  				       unsigned int offset)
  {
  	struct mlxbf2_gpio_context *gs = gpiochip_get_data(chip);
@@ -181,7 +181,7 @@ index c03945af8538e..7c7678296767b 100644
  
  	return ret;
  }
-@@ -211,6 +221,7 @@ static int mlxbf2_gpio_direction_output(struct gpio_chip *chip,
+@@ -210,6 +220,7 @@ static int mlxbf2_gpio_direction_output(struct gpio_chip *chip,
  					int value)
  {
  	struct mlxbf2_gpio_context *gs = gpiochip_get_data(chip);
@@ -189,7 +189,7 @@ index c03945af8538e..7c7678296767b 100644
  	int ret = 0;
  
  	/*
-@@ -218,14 +229,14 @@ static int mlxbf2_gpio_direction_output(struct gpio_chip *chip,
+@@ -217,14 +228,14 @@ static int mlxbf2_gpio_direction_output(struct gpio_chip *chip,
  	 * check again it is still enabled to be able to write to the
  	 * ModeX registers.
  	 */
