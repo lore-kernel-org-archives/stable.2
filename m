@@ -1,56 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326249;
-	b=tMnoWExqJ1fXsR8ZUvPuNeuFwxfZbnWHZu4h0VjLFxfqREiaqPicoY/cf2RFZnCecHOR
-	 RV9C3A1VvrxbVusNSaPPZGc0nGgwpQha/gkdx8HiD31TuksmQPtb7EDrPhhigvx90UVuf
-	 Rkl3NBlBx5hBHFOdR8UHxOfF72CVGUejdZbU6E9x2qarvR6I/Dz4K4MiZE0B2orG5rCVs
-	 12vH34js3Es6/BLZyrbTRnOmzPe17nMCKSphlEFi0Vw/kNcFS2KmNgpgi467+yNM412bD
-	 ngV5A1LUjc7TkbDumxIl9yrrzLn1CFgApxQOHpbZP5pJFXmGYm4i0NZjF5t8pDqsahA==
+	t=1796326331;
+	b=OGqOkDWWUKnCqtiI4PY0ohN1ctzsKnxr4brzwKyNp0QeWlVEnyW3lU7/2+loGYj4sadr
+	 u00LYIpxmSOC9I/+CQOhRkaswkcGp+AS/+P7wjSZBG1t1U+HWeePFiZlj4xNz5+MoJ53v
+	 PlHsnqduTlYlS3l1N8x3I+x1A8wvAbI9nInCkrRbwNkbDv9Xbm4yBfkfAQrZjDDW21iN8
+	 nT4+J8jNY8aiC6CtLq556YsEZm7rzUURJyhWoQnnvo+ZJ283fQICz9+96mkkKi3puXBb1
+	 E4NuvKqkg/jkYLKXVIqGKs3BHgdUXrNRqeso7QGk2PyGALPZruR3uOSxwdWckVnKT0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326249;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=eRmyOoAqrTuu3HddL6ToZBf803RUC26NZ7FHeYBc+k8=;
-	b=iVGYMl2AzKSrlEh9P4GJJjJnVMSQiNHiNWv6CITTWJWAN4Yk/MVVrV0kLGKNl4L2QBC8
-	 9b4VPh2UshvoHw9v9Um/ctorLbUIKCpG6yv+iWPU258VsYlve1Hw3DUzeCez6O4cxH3pL
-	 uzkXCJ+1jEVkWGRvK5UmcLRgocJxMQA7smI9yj34RRsX5GKd++8UK3mYIY42hJktE8coZ
-	 2EhNQ9gvTx78WAxigLOpAN5l96WY4yupgeGIoh38HXqPKJM3fPaUcYJMw3xDi2TQBXxG0
-	 EgLanornzrdw1DVFtPxN/hhqU+UVhzKIDMao07oP7/bJgoFoyNUBz8VHTKswLWWJ1Wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326331;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9f+y7aMTyZ6OFzyB9HxD6e83R2XEUFsUTO1dD+oUbdQ=;
+	b=gdzUH6bLXTIlu4CHdlF6c+cM0rWYbWZydxCHhrfSVXLCt73czniLr7ARLFQ27o7hcJWR
+	 3bCdbOnsfI+QjlxpFZZeKuvEgzRTZtgy/In76nL79gbP2R1T0b1QuLdIQU8NA2NZAr7K8
+	 oB0zwlSn4tQwKiQQnu9H6r+B2DbygODkM+MqWMIaPDhSTz/VErxTrHcJD3eQRlEgPOV8j
+	 7xgMGkS0q0SWSNbuxNWvO+LFr/803Ye927a4gkN8NDA1sr5C3CPU80cfq9xPn867rogbW
+	 +f/cYDHzWrS0JOBMd3OH5a2NnmxtBWgedca37wRV7ooIVmf7MQtKZKTzvlUDlJsp1fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGXwX8il;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=izIGZWrD;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 004B9606A685
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 19:30:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B67A606A330
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 19:32:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B67A606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGXwX8il
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D5BB1F000CE;
-	Thu,  3 Dec 2026 19:30:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796326248;
-	bh=eRmyOoAqrTuu3HddL6ToZBf803RUC26NZ7FHeYBc+k8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OGXwX8ilaleWgR1B46eGgS1eOMR7C1BOx1313IdJHgWsCauJXjgkgjbsfuOVISy6D
-	 rvSwyqkZ/yT3IEsf7GSpqZInDJ4G6amEpQ/IhnUh3o3kCejPGnkSH6oNkeV0+eC9Rg
-	 5LkavzGWRkkwwjMrorUxliFt0NWTeGGD554jtu9sbhrb3uIxRjKXgqdy7uQE6X5k9K
-	 Z9bZUSNvrZ7Fr5sRqPnEtVhNggKyu9eBEXXs/64dgLcdI4cEtwkpRG6ZkE4ES9CFay
-	 F6C6H8dpsa52zhpZV7jnMUrdV5EEmkpAH/iuJtA1Tnew5LwS8UykGuc5qBHu6sRvLj
-	 5ZGqtlx6yh6aw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
-	Giorgi Kobakhia <gkobakhi@asu.edu>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] dma: swiotlb: Round restricted DMA pool size down to IO_TLB_SEGSIZE
-Date: Thu,  3 Dec 2026 14:30:46 -0500
-Message-ID: <20261203193010.650502-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=izIGZWrD
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce103a1cf0eso143228a12.0
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 11:32:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796326329; x=1796931129; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9f+y7aMTyZ6OFzyB9HxD6e83R2XEUFsUTO1dD+oUbdQ=;
+        b=izIGZWrD6uI9vDT9bCoxrOYyRk+RdhON9/bd4ydEQekuDe1UM3rdFSmsrJs9ylFEif
+         /3yI1yJwhrNYiSEI3gJnbk/DFx+Te4+1fgmVmalsxPyAmVAaxAIF7+ee+uvlU/v65WVB
+         WYdpC6YITgiW13NQvKuOzRhsWHC2mUg0U4GNg7W4uLc/zjZ+bmrRYbLF/PkkhR6zMdxh
+         ON66yEoEgWPPXzQgtstlcXxM9hSVJP8oXB1e9ZsrNBcd9I2SitR/iql2qJnJHX0WYIY5
+         z2ov4zqHrgnPIFp375/Q+h9oaueGobnAvajdiXjcaqEtGT5/pWbl27sfssHBj+d1B+Mi
+         6foQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796326329; x=1796931129;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9f+y7aMTyZ6OFzyB9HxD6e83R2XEUFsUTO1dD+oUbdQ=;
+        b=ZScqLGc+C0lI1gHXJ1KfdzC0MXPQvUwwKw24Q7ISn/q6eJMKKMZ7u7hWoOzO7Cim3Z
+         Cxp3p12uvGl75yVXRS1KkCZnLzUJRkpn2WjFZB6YACFpZkXH+FVyIdWkPtLvWfY5cX1u
+         yMik7DKWuqBcwY38pTT1YAyj785diBtsUR4yIFMO3sq/osz6d9lOP+Q5M5ae8Zb22rZ0
+         HFvVQdnjLsLP3uHdzHULkqsVg4AUcy2/bvWUEBgA0Vu92xwul9zXKWaWukS7lbXon95w
+         FYQWMH+0/f3OMSF3c6EBtsIWltp1IISgqooGWIW6DlsBiFxLrrE1Y+O5ZxDcUR2G92Ic
+         nLYg==
+X-Forwarded-Encrypted: i=1; AL+hErFtfLhtW9FUKuc5MUoaHksN6Vlb8INwy6sdhb43apMDnIuwLOb2CLzAmzw4KocrCJNecFHxaNA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8AohLHLSoGmEeAscbbowKeLUQo8c8aSPxHFSLeRwBN39RGEFfI
+	i0ZuL+yDx8joCwHNZKXzt9py/0mC2ANjEqnKiwua91PxrYTATz6QrmIQ
+X-Gm-Gg: AZFdTZcbkVLxye10ua+kIEGQ8ZssVwlg53T0tt6B5CMCTe8H+ORNyLg9XDv5M8tLMVl
+	SMngzyUOXVpNZxsdR4VK9hd03HL9AAG5pciQPxaIUlKtW24zSBpto1/+pYXoJiw47aQWXdjZ+Qf
+	HLdRRRVV3z3IgNVRjyGqB/5lOOc7fy4+Z21EQ20+J/Zp+1X9miluNSeLTSh1Da1xX4pwInDDmyC
+	5KIe9nqkCWDFJq1tRzRnQa6ftcudw51Kgqqtcc+DV+ptRtki/7HmtwB9wlg/W45EosW0SRO2fHz
+	DurVZApe+Pt792FDCdXmpYhIogXhUUJ/aZUk5MzJv6GswtibNMSBoGQz6HQ2yLnVc/0Eh6jmA9j
+	NR4F+sMmpCdKs64o9bVl6UEphwsoY8Me8wORb6yIAIAvYkIxRZYc8zMW/mLW4dQE6y7jUW90fMn
+	CKxVFfshF4uHyg92NK7kQ+vNbBCh+ygOxMn7hK5TApwbGX4T79xe+VMr46JSys8ckxtCqK5cI3c
+	NaI6aVpuVw7IjH+5oUX7dWRpQEvJihPmcdauJzI6VLetSkSr03rvRB7BqpLBjG02KYPaNCsGp1i
+	dTiQyGpIzHqeB7QesQdW0YTcszU9aLFGKQ6fHzsC1c6P
+X-Received: by 2002:a17:90b:388c:b0:3b4:1c0c:6863 with SMTP id 98e67ed59e1d1-3b41c557600mr45733827a91.0.1796326329499;
+        Thu, 03 Dec 2026 11:32:09 -0800 (PST)
+Received: from dell (ai097146.d.east.v6connect.net. [138.64.97.146])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc55a47sm182189a91.13.2026.12.03.11.32.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 11:32:09 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] iio: trigger: loop: fix use-after-free on configfs removal
+Date: Fri,  4 Dec 2026 03:32:02 +0800
+Message-ID: <20261203193202.550807-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120223-underline-scoff-4a47@gregkh>
-References: <2026120223-underline-scoff-4a47@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,72 +100,137 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Marek Szyprowski <m.szyprowski@samsung.com>
+Removing a loop trigger via configfs frees struct iio_loop_info in
+iio_loop_release() while the trigger is still referenced by an IIO
+device, and leaves any running loop kthread behind. Later disabling or
+re-enabling the buffer calls iio_loop_trigger_set_state(), dereferencing
+the freed iio_loop_info via iio_trigger_get_drvdata():
 
-[ Upstream commit 5b4b87935bf9c6c81b603558c2e167fc27c22a1b ]
+  BUG: KASAN: slab-use-after-free in iio_loop_trigger_set_state
+  Call Trace:
+   iio_loop_trigger_set_state
+   iio_trigger_detach_poll_func
+   iio_disable_buffers
+   __iio_update_buffers
+   enable_store
 
-All other paths creating a swiotlb pool ensure that nslabs is a multiple
-of IO_TLB_SEGSIZE, and the swiotlb code relies on that. Since commit
-0b84e4f8b793 ("swiotlb: Add restricted DMA pool initialization") a
-restricted pool can have an arbitrary size taken from the device tree.
+Serialize iio_loop_trigger_set_state() and iio_trig_loop_remove() with
+a mutex. In iio_trig_loop_remove(), stop any running kthread and clear
+the trigger's drvdata to NULL before calling iio_trigger_free(). In
+iio_loop_trigger_set_state(), return 0 on disable or -ENODEV on enable
+when drvdata is NULL, and avoid storing an ERR_PTR() in loop_trig->task
+if kthread_run() fails.
 
-If the pool size is not a multiple of IO_TLB_SEGSIZE, the last segment is
-partial and swiotlb_release_slots() reads mem->slots[index + nslabs],
-which is one past the end of the slots array when the freed buffer ends
-at the end of the pool:
+Gemini was used to assist with code path verification, QEMU KASAN
+reproduction, and drafting the initial patch; the final code and this
+changelog were reviewed and edited by me.
 
- BUG: KASAN: slab-out-of-bounds in swiotlb_release_slots
- Read of size 2
-
-Round the pool size down to a multiple of IO_TLB_SEGSIZE, wasting a bit
-of memory, and warn about it.
-
-Reported-by: Giorgi Kobakhia <gkobakhi@asu.edu>
-Closes: https://lore.kernel.org/all/20261026032007.1957949-1-gkobakhi@asu.edu/
-Fixes: 0b84e4f8b793 ("swiotlb: Add restricted DMA pool initialization")
-CC: stable@vger.kernel.org
-Reviewed-by: Michael Kelley <mhklinux@outlook.com>
-Link: https://lore.kernel.org/r/20261103155016.1107958-1-m.szyprowski@samsung.com
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-[ sashal: Replaced kzalloc_obj(*mem) with kzalloc(sizeof(*mem), GFP_KERNEL) and adapted the set_memory_decrypted size change to the older call without the cc_shared/error handling. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: bc2e1126eccb ("iio:trigger: Experimental kthread tight loop trigger (thread only)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- kernel/dma/swiotlb.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+Changes in v2:
+- Rewrite the commit message to be concise (also document the existing
+  ERR_PTR() handling in iio_loop_trigger_set_state(); no code changes).
+- Trim the KASAN backtrace per Documentation/process/submitting-patches.rst
+  (drop hex offsets, addresses, PIDs, and redundant alloc/free traces).
 
-diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index c52ffa66eacd8..590032cf21e74 100644
---- a/kernel/dma/swiotlb.c
-+++ b/kernel/dma/swiotlb.c
-@@ -1746,6 +1746,19 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
- 	mem = rmem->priv;
- 	if (!mem) {
- 		struct io_tlb_pool *pool;
-+		unsigned long aligned_nslabs = ALIGN_DOWN(nslabs, IO_TLB_SEGSIZE);
+v1: https://lore.kernel.org/r/20261202034718.2917551-1-0xbeac@gmail.com
+
+Base: mainline 666539eecdf4 ("Merge tag 'assoc-array-fixes-v2'") with
+commit 8fb20cdf9c86 ("iio: trigger: free hrtimer and loop triggers on
+configfs release") applied.
+
+Related hrtimer trigger UAF report:
+  https://lore.kernel.org/lkml/20261201154946.904264-1-rongh7426@gmail.com/
+
+ drivers/iio/trigger/iio-trig-loop.c | 43 +++++++++++++++++++++++++----
+ 1 file changed, 37 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/iio/trigger/iio-trig-loop.c b/drivers/iio/trigger/iio-trig-loop.c
+index e6bea96cc56..661901ac95e 100644
+--- a/drivers/iio/trigger/iio-trig-loop.c
++++ b/drivers/iio/trigger/iio-trig-loop.c
+@@ -18,8 +18,10 @@
+  * element kfifo buffer.
+  */
+ 
++#include <linux/cleanup.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/platform_device.h>
+ #include <linux/slab.h>
+ #include <linux/irq_work.h>
+@@ -35,6 +37,12 @@ struct iio_loop_info {
+ 	struct task_struct *task;
+ };
+ 
++/*
++ * Serializes set_trigger_state() and remove(): iio_loop_info may be freed on
++ * configfs release while a consumer still holds a reference to iio_trigger.
++ */
++static DEFINE_MUTEX(iio_loop_lock);
 +
-+		if (aligned_nslabs != nslabs) {
-+			dev_warn(dev, "Restricted DMA pool size %zu is not a multiple of %lu, rounding down to %lu bytes\n",
-+				 (size_t)rmem->size,
-+				 (unsigned long)IO_TLB_SEGSIZE << IO_TLB_SHIFT,
-+				 aligned_nslabs << IO_TLB_SHIFT);
-+			nslabs = aligned_nslabs;
-+		}
-+		if (!nslabs) {
-+			dev_err(dev, "Restricted DMA pool is too small\n");
-+			return -EINVAL;
-+		}
+ static void iio_loop_release(struct config_item *item)
+ {
+ 	struct iio_sw_trigger *swt = to_iio_sw_trigger(item);
+@@ -66,18 +74,29 @@ static int iio_loop_thread(void *data)
  
- 		mem = kzalloc(sizeof(*mem), GFP_KERNEL);
- 		if (!mem)
-@@ -1767,7 +1780,7 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
+ static int iio_loop_trigger_set_state(struct iio_trigger *trig, bool state)
+ {
+-	struct iio_loop_info *loop_trig = iio_trigger_get_drvdata(trig);
++	struct iio_loop_info *loop_trig;
++	struct task_struct *task;
++
++	guard(mutex)(&iio_loop_lock);
++
++	loop_trig = iio_trigger_get_drvdata(trig);
++	if (!loop_trig)
++		return state ? -ENODEV : 0;
+ 
+ 	if (state) {
+-		loop_trig->task = kthread_run(iio_loop_thread,
+-					      trig, trig->name);
+-		if (IS_ERR(loop_trig->task)) {
++		if (loop_trig->task)
++			return -EBUSY;
++
++		task = kthread_run(iio_loop_thread, trig, trig->name);
++		if (IS_ERR(task)) {
+ 			dev_err(&trig->dev,
+ 				"failed to create trigger loop thread\n");
+-			return PTR_ERR(loop_trig->task);
++			return PTR_ERR(task);
  		}
+-	} else {
++		loop_trig->task = task;
++	} else if (loop_trig->task) {
+ 		kthread_stop(loop_trig->task);
++		loop_trig->task = NULL;
+ 	}
  
- 		set_memory_decrypted((unsigned long)phys_to_virt(rmem->base),
--				     rmem->size >> PAGE_SHIFT);
-+				     (nslabs << IO_TLB_SHIFT) >> PAGE_SHIFT);
- 		swiotlb_init_io_tlb_pool(pool, rmem->base, phys_to_virt(rmem->base),
- 					 nslabs,
- 					 false, nareas);
+ 	return 0;
+@@ -123,7 +142,19 @@ static struct iio_sw_trigger *iio_trig_loop_probe(const char *name)
+ 
+ static int iio_trig_loop_remove(struct iio_sw_trigger *swt)
+ {
++	struct iio_loop_info *trig_info;
++
+ 	iio_trigger_unregister(swt->trigger);
++
++	scoped_guard(mutex, &iio_loop_lock) {
++		trig_info = iio_trigger_get_drvdata(swt->trigger);
++		if (trig_info && trig_info->task) {
++			kthread_stop(trig_info->task);
++			trig_info->task = NULL;
++		}
++		iio_trigger_set_drvdata(swt->trigger, NULL);
++	}
++
+ 	iio_trigger_free(swt->trigger);
+ 
+ 	return 0;
 -- 
 2.53.0
 
