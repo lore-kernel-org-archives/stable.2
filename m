@@ -1,118 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287696;
-	b=vBsilCPoQ9esOI76hm1YcLyZrCYRkP5H0DMMaih3gvx1xCaIeDBOGb2UlPLfQk5/BMIr
-	 gymcbMKz6vipzg1wW9ThWCi1Zm6ArwosUpc4BYhlrek1/o/szgsyyIvMXtcb42TsE7WED
-	 S/r1diTQzwYkwkN8g5TNteKv+SMp/zInOJWtyhhdCTUN9RRdicwabm2KopemPXEzKAaFx
-	 Y5sRfmgZP/x5yr8Jw45vDHaajmxsI1KTU5aDAxk3pPWPZoBLDWxRCy90leAe8lcQPUW86
-	 d4xiIBbyeoR9fvVm7ne0NdYi91ZBJ8rbHBAyHAOj4eStr/cg256yoc17vUPX7lSbxrA==
+	t=1796287943;
+	b=ImfTAZue+iFi1i1jCI2WIyoV6gga32zu1gadmplysRrn5R9A9g1rwFRO/Fvo5m3V0V7b
+	 nVdPx3bFRxZDtOTZKuthaoeKA3mTrwYuKrs2+LXROyfaUgKHNpsqlNJ4zZUC/aVVr+DhJ
+	 hXdvK/6puieK+7Hhnb1jBSKCSCHm3qkEbT4dKGcgu5lGptFJHSihie7gum0Fr12aFDF/Z
+	 UV0SWzLTpYyY7xVdvb3G3iXfMUthd2gvbULUsx7Xk9S1QXKcHdiKugwTFfwGJk4NyYOjA
+	 q4oJnH5xenT8rZFsJe/q1mIjVlxvTr3S1cRvjVyVtKN6tBln3iV9TLD9JCKS98/p4oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287696;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=z/3I5BzNlMe6DfT3rFBIADki47Re3waPREVo+9CV0ek=;
-	b=0M5JTQXIZoxVp6pJNnGcPsei2kJOPpe2l2RR3TCYw0d3TVo7H5CVTZ8odh6fkwDlvULV
-	 eVU3W+GEH4jROgwC6PUWVl9uTAy8H5nkXDLEsmOapBba91H5YppwlkRBJF7RxY2d+HZCD
-	 qnjXeHCALje7RmJBnHqfQN0sV7QCtyTnquPOqs+CnOGHa/tHbytmqFioKoOpBYb/f9ced
-	 gjaCTmSdXqQ2OCZe/t990eCWzjH6UX+sG3y+53Y8vHlxJ7lfvdIZyXJ1Ap55+Ia1L1ma5
-	 u++PuUKzHYMPiKhIER4Kp6apsu75mUz8RpDsLQiLpuUY5Uf1Xo91ppt07OGzVyfZ5hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287943;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=afSaqYRKpQpL/y4dJQvHbDav+qzCUaNjpzfyweArD0g=;
+	b=aqPT0qNasPuB4ZfZCrgEv/bKa+R0rzTZTEijQKhvbPJOW9wBX2Hwde9SI34HM0Q7qXf/
+	 9bTumbhTviYnlzuEoEj4sBBaQnt0qF62V9sdZYBEzIBMn0vObvWg5IMVpEYAlFdPMuhlq
+	 n297pVj9kfI5p9GQh750wyGipaznwc1uAga279SBRBbX7BqsANl6GtHwiVcMTeMjmKbqq
+	 3WhFdMZYnzcOTPjLMWd5r2fza5pvOEZ4iQ3jCh4IFbcMu+Mn7oyhjt4cGMv9ux8TzR+wm
+	 zRVHBYiQBXD5zTlQt1hTVpttUTGMVQ4KEmeoTYisLjA7yB7vuATAyWbQeqQzJOG7NnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="c/jgd/wZ";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=BVev8Wex;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sK9D91IR;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC49C606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 08:48:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC49C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECE94606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 08:52:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECE94606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=c/jgd/wZ;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=BVev8Wex
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796287694;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=z/3I5BzNlMe6DfT3rFBIADki47Re3waPREVo+9CV0ek=;
-	b=c/jgd/wZqZXe4HY/bD3CHU9ixxAuwSNNBQEdF9W+Si4VIn59airkaPcGs10nBePEjbOoQv
-	PY9o1qWM2eY5r3SbIAdVvLNP0orAtFL8VgQOFEeskEe7md/9tfDqRu5xDTcmjVzV3h3Aty
-	tDscUnIWUO7Pu4z3JxjZ6TM0OMM3Kr4=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-311-4_9TeSgHPL2oA15f7YGGGw-1; Thu, 3 Dec 2026 08:48:13 +0000
-X-MC-Unique: 4_9TeSgHPL2oA15f7YGGGw-1
-X-Mimecast-MFC-AGG-ID: 4_9TeSgHPL2oA15f7YGGGw_1796287692
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4994d67d0e3so88487435e9.2
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 00:48:13 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sK9D91IR
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8a06e79e152so6830852b3a.0
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 00:52:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796287692; x=1796892492; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=z/3I5BzNlMe6DfT3rFBIADki47Re3waPREVo+9CV0ek=;
-        b=BVev8Wex/w4xQ2bz5Fg7S2hdR0qNuYHdjOJtmvKhWoEB1xekFm+eIBj/AarPlQ24Du
-         Anedtad9rKXNntLOQt9UBg1WbL5HlMW0HkqI587OCE3wuUR+L7fMjYtLKsiQqS+xtH9p
-         CMLjnLxfwoH6d6wUuD0ERU1IJ1lAYIMnwdVawTdcauv3N7yUGxwb79Y883kWwk0N+cvc
-         15FkIHZ1HCnM0r7Z9PfsnpxM+82WAqKF1RAL468FJivix+PhIjx88lgiVm4bXFG+UzHq
-         8kZiDBPSvIioBp6Lc+udNUePJJKDBKH/Tu4E9LoEAsLx359dO+CW9UNYMA+Pv7DCQFb/
-         /mHQ==
+        d=gmail.com; s=20260707; t=1796287942; x=1796892742; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=afSaqYRKpQpL/y4dJQvHbDav+qzCUaNjpzfyweArD0g=;
+        b=sK9D91IR4vO7gBdQQ0NILYYBlnEZePEIOXs2pZ1AISx5iApjFEE9eBf+mgiITTOGU1
+         KvMtpd1mjoQBTHdlNo69+Ex+8zytfIsAC680SZms9l9OlAusy28RYQ5NN04ePOMyw6Wa
+         +fhuaHWV3wkW3OBcxgb2nZjYvHQPq4wiQpH87gn7zojlYaEo/8re/imDQosABZK1vxrQ
+         vOTwK4b0UvZP556jjkIz1jeiXNP/x/muc7QXTCiRlBFZebGxTn+UwHkA2jsjFMHg+G6E
+         ITSNqhAohyhq9exGFb0lmJGeGDdbDx0kd6Gm5lc8brhTDDxQfzjrlhtqvJYPN+gsfTPm
+         gwUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796287692; x=1796892492;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z/3I5BzNlMe6DfT3rFBIADki47Re3waPREVo+9CV0ek=;
-        b=RKbKmNF/8U43RezMKz1vngWQeVghS1b0tLJpEsfZGWpuGLLhu78dp2lwoXh1hDp3XN
-         SISMvEEbJhBOc8GkopS6deH4Q+EkDroSxJjpsSGCbBLWULLnkFuf1N97GwgQ79CbaswX
-         BdMxb1jTv+JhPWGCf2ClS472D3suwtt+Opne8Zb7glDwSVpUq3oAMDsouX7fa1EYd00B
-         EkmYf5KSUWX5h+UHG/+2RRcw56NMkSUc7ml0ZOastwZkzN/rV4x3bKc8nrAGPtOPhxNw
-         CFoYH9cgc98ak1B30lpxRE6WOAjNeLDv5gwNqthfhbfb68fC1T8VyHzoZaI94cpxZfSe
-         JdyA==
-X-Forwarded-Encrypted: i=1; AL+hErGWE5JLyAuY3ZTxQ892XFVKPMksGmzGMH0uU2PbH3wl7Mh5tcNBhpD0Gdeo8+sQFnq16sIg7EM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/GqPXZlkdl+UN02kVqHE58giU01F35xGe+ynS4hPxt0TCDwmCi
-	7V8bTfPABL7SdeRnnJH4I9mFQEvDdQqsuyamwuqLmXMNNC4djK31YaBgi+Q1ZYKVTbKDo8rdZcZ
-	4zJ+gntZLRPx16WDb5NAF9xBeqtv3/guS2okTN3PxoKKUYz82Ip4cbCLkHg==
-X-Gm-Gg: AZFdTZczgB43xkUSyFOjLup1ug9kZ7vMEBTzzB5NXsHblCB8+T+AonfhESzzSjVJjDj
-	Fc2GTKx7xI0aPd6bUAECuFhv0W8FTXeikqb4ewEjREvTT+iDfgLVvwHUdjTqx+vq7R6eVFiBV+d
-	5ooMa3TNxoNdiZ+pCE0871yNLrMhQRyD1s8VNxJ2uZmTfNLLgzJSqX7Fy8v3BPvpRHXi8Z3oIAW
-	wJFhgKMxsGAzPYvknJqOhZwlhwstZfMhVzMZwYVtnReEi04G+qWYAkuwJuTn95GeZTfWdaxgMCg
-	flOf2X6Jq5opoiF76Z/N91luTUejD4v2+MZpIdkrv7FXeRFriIlMMRHrJbqsqSCAZHcziK+CAtz
-	vrlgu9TBU5O30o6af3DPw3VfsqU1YikKLkmYIxcXlpw==
-X-Received: by 2002:a05:600c:8b83:b0:4a3:59c9:a747 with SMTP id 5b1f17b1804b1-4bb8880642cmr804708865e9.17.1796287692163;
-        Thu, 03 Dec 2026 00:48:12 -0800 (PST)
-X-Received: by 2002:a05:600c:8b83:b0:4a3:59c9:a747 with SMTP id 5b1f17b1804b1-4bb8880642cmr804708225e9.17.1796287691613;
-        Thu, 03 Dec 2026 00:48:11 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906635c7sm805296885e9.2.2026.12.03.00.48.09
+        d=1e100.net; s=20260707; t=1796287942; x=1796892742;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=afSaqYRKpQpL/y4dJQvHbDav+qzCUaNjpzfyweArD0g=;
+        b=xl7Vh8K4InprFLABLYZAaRZUWWLvTbv1QDeg+Ld5QR0R4gfCulRUwCJHJb0LdX4oP2
+         Kbi+OFhbIKgSDwIKVdJSgGHsYQD0jWj7p8hLgBiKgyqoZzlgppVrpBZAdZ+GIc91/Haj
+         tFXaOO7IJSyDX77bkaXihCMKwn0vPWKPVJclJC7KVk0+RS2DSes43gZS2hp+IC0E8aPF
+         L2LlHNxCLJXQZCP5xBc+e23NgezEVk4hC3bqxdT8FEeoz6pAPopA2dPITrpVQ4Q3q9XC
+         AHqWm87LsjxQbidtJWm+yUYVfBvY00sRvdwKTkVBRMaLZcwUAwW7nPgG8BeYsvzGoJPE
+         qb4g==
+X-Gm-Message-State: APuU4Z+Z4RMWYa6SnCID3k3z+MwXUgPS5oZCpXLbEKGift6dX22B9xuO
+	wUzIwr4Sw06yeHOxmVZ8Hukk9tQ33eyfb/rvUb387eSs7PGi7ulDcTrV/GAmn6IADZwR2w==
+X-Gm-Gg: AZFdTZcgRsH+5vu7FDtPrZ0utBfdgGq4tuDTigipY3+cem/OdGl8VetCrCHGb+kDh7X
+	ch/1VK59U5l2TeQoZ3SOWUZRLCVdYVXh73nTj/tslvXN5oHUmn2ihRXuoKOXHPDaUFk2dclg5Kf
+	StgCPdb3pHrLnY639c0l/7Lzhe09QkaeLDSgd3ZXhLJwpJD09DWN2rICRtFkpewXv0TOx5HektU
+	1+gDgImXRMd7/dx5hI3f5wNwzcxrAzZJMqZq6z+5dA821Zl53DyNYB8lH//pMjwiYBlfNSdRVbZ
+	BKZKyMcJEQSvSSBfMrTyIoIWLprgqIBVkjPxnwDLulXwBLIUTwgbzhGSmu9+i0VPek6znGvlTv4
+	PFEBp1tZFQBOylbN3Z3MZ2sXpqgcA2R/poA4iU3IHpYERl3UHhkoq7xSti5rnOmVBEzA0nCxCNj
+	xfdIx+r8/CHDs7XPVeepLAV7bihdcCqBXvmD+jwsQu+7jnn0dFKIjnvst53E0mTubBx2JgoiQSR
+	vGcQ2b4FB5TfOyBizswsReAYA4KU42kYQMQ5313mWSU7BL8DAf8xi/5CIlx2Cui7H1HILElvm+c
+	LdM4h8YO+pWTQ6hwd0s5DKTUR4RdKw0RlwS+Dy6bcRTXuoTqS6Ns1dXJ3oENKkAli8cfeK2A3W7
+	QrwqN1tFJtA71Lnd8U6Y1iJBEebmfi/CAMkWmOuVOFiH8s0ZQ30PRufuHvUPicVC5aI99CPPEAy
+	1j2Iyy6X3N7ynSRU/E8LJ8NONE7DC6cfIp0wCvQAGlhUp6
+X-Received: by 2002:a05:6a20:ce49:b0:3f9:9897:4ac with SMTP id adf61e73a8af0-4014d964b2amr41085960637.60.1796287942089;
+        Thu, 03 Dec 2026 00:52:22 -0800 (PST)
+Received: from lwq-server.tail118c18.ts.net (ec2-52-12-158-62.us-west-2.compute.amazonaws.com. [52.12.158.62])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4d7basm22744688b3a.21.2026.12.03.00.52.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 00:48:10 -0800 (PST)
-Date: Thu, 3 Dec 2026 03:48:07 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: forfortuna@naver.com
-Cc: Harald Mommer <harald.mommer@oss.qualcomm.com>,
-	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Mikhail Golubev-Ciuchea <mikhail.golubev-ciuchea@oss.qualcomm.com>,
-	Francesco Valla <francesco@valla.it>,
-	virtualization@lists.linux.dev, linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Jason Wang <jasowangio@gmail.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] can: virtio: fix virtqueue use before DRIVER_OK
-Message-ID: <20261203033538-mutt-send-email-mst@kernel.org>
-References: <20261120-virtio-can-ready-v2-0-0defda2af8cb@naver.com>
- <20261120-virtio-can-ready-v2-2-0defda2af8cb@naver.com>
+        Thu, 03 Dec 2026 00:52:21 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
+	linux-nvme@lists.infradead.org
+Subject: [PATCH 6.6.y] nvme: stop asynchronous event work before ANA teardown
+Date: Thu,  3 Dec 2026 16:52:16 +0800
+Message-Id: <20261203085216.2391532-1-shunsheng1218@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <2026120251-gaming-frenzied-7095@gregkh>
+References: <2026120251-gaming-frenzied-7095@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -122,81 +101,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261120-virtio-can-ready-v2-2-0defda2af8cb@naver.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 20, 2026 at 03:56:04PM +0900, Seonghyeon Lim via B4 Relay wrote:
-> From: Seonghyeon Lim <forfortuna@naver.com>
-> 
-> virtio_can_probe() and virtio_can_restore() fill the RX virtqueue and
-> kick it before the device is set DRIVER_OK. The virtio specification
-> does not allow the driver to notify the device before DRIVER_OK.
-> 
-> In restore, if the interface was up, virtio_can_open() then sends a
-> START control message and waits for the reply. DRIVER_OK is only set
-> by the virtio core after restore returns, so the device may never
-> handle the request and the wait never completes, which hangs system
-> resume:
-> 
->   task:kworker/u4:5 state:D
->   Workqueue: async async_run_entry_fn
->   Call Trace:
->    __wait_for_common
->    virtio_can_send_ctrl_msg
->    virtio_can_open
->    virtio_can_restore
->    virtio_device_restore_priv
->    dpm_run_callback
->    device_resume
-> 
-> In probe, an ndo_open() right after register_candev() can likewise
-> send the START message before DRIVER_OK.
-> 
-> Call virtio_device_ready() before the first virtqueue use in both
-> probe and restore, as virtio-net does. Config change callbacks are
-> still deferred by the virtio core until probe or restore returns, and
-> virtqueue callbacks that arrive before NAPI is enabled are handled in
-> virtio_can_napi_enable().
-> 
-> Fixes: 083082a4e6d8 ("can: virtio: Add virtio CAN driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Seonghyeon Lim <forfortuna@naver.com>
-> ---
->  drivers/net/can/virtio_can.c | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/drivers/net/can/virtio_can.c b/drivers/net/can/virtio_can.c
-> index 9055d7e43235..549e8d789d74 100644
-> --- a/drivers/net/can/virtio_can.c
-> +++ b/drivers/net/can/virtio_can.c
-> @@ -925,6 +925,9 @@ static int virtio_can_probe(struct virtio_device *vdev)
->  		err = -ENOMEM;
->  		goto on_failure;
->  	}
-> +
-> +	virtio_device_ready(vdev);
-> +
->  	virtio_can_populate_rx_vq(vdev);
->  
->  	err = register_virtio_can_dev(dev);
+commit 9b657c565984f28976b1e471e3ce2f81cc269238 upstream.
 
+NVMe ANA work has several producers, including ANA AER completion,
+namespace scanning and failover processing.
 
-But this means device is now enabled on register failure.
-You have to reset it on failure then.
+An AER completion can queue ana_work for an ANA notice and can
+separately queue async_event_work, which sends the AEN uevent and
+submits the next asynchronous event request.  These work items access
+controller-owned state during asynchronous processing.
 
+This issue was investigated and the fix was developed with AI
+assistance (ZCode/GLM-4).
 
-> @@ -979,6 +982,9 @@ static int __maybe_unused virtio_can_restore(struct virtio_device *vdev)
->  		virtio_can_del_vq(vdev);
->  		return -ENOMEM;
->  	}
-> +
-> +	virtio_device_ready(vdev);
-> +
->  	virtio_can_populate_rx_vq(vdev);
->  
->  	if (netif_running(ndev)) {
-> 
-> -- 
-> 2.43.0
-> 
+Fixes: 0d0b660f214dc ("nvme: add ANA support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+[Yaohan: resolved context conflict in nvme_uninit_ctrl() because commit
+ a54a93d0e359 ("nvme: move stopping keep-alive into nvme_uninit_ctrl()")
+ is not present in 6.6.y; nvme_stop_keep_alive() still runs earlier in
+ nvme_stop_ctrl().]
+Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+---
+Hi Greg, Sasha,
+
+Here is the manual backport for linux-6.6.y.  The only conflict was in
+nvme_uninit_ctrl() because 6.6.y does not have commit a54a93d0e359
+("nvme: move stopping keep-alive into nvme_uninit_ctrl()").
+
+Build-tested and stress-tested on 6.6.163 (KASAN + PROVE_LOCKING) over
+25 nvme-loop connect/disconnect rounds with concurrent ANA state
+transitions (4,649 successful transitions, 0 KASAN/lockdep warnings).
+
+ drivers/nvme/host/core.c      | 8 ++++++++
+ drivers/nvme/host/multipath.c | 7 +++++++
+ 2 files changed, 15 insertions(+)
+
+diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+index 17f511362..730476b37 100644
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -4484,6 +4484,14 @@ EXPORT_SYMBOL_GPL(nvme_start_ctrl);
+ 
+ void nvme_uninit_ctrl(struct nvme_ctrl *ctrl)
+ {
++	/*
++	 * An AER completion can queue async_event_work; drain it before the
++	 * controller's final release.  Note that ana_work has additional
++	 * producers (namespace scanning via nvme_scan_work, and the failover
++	 * path in nvme_failover_req), which is why nvme_mpath_uninit()
++	 * separately cancels ana_work after this point.
++	 */
++	cancel_work_sync(&ctrl->async_event_work);
+ 	nvme_hwmon_exit(ctrl);
+ 	nvme_fault_inject_fini(&ctrl->fault_inject);
+ 	dev_pm_qos_hide_latency_tolerance(ctrl->device);
+diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
+index 923c00c04..26af8a75b 100644
+--- a/drivers/nvme/host/multipath.c
++++ b/drivers/nvme/host/multipath.c
+@@ -1107,6 +1107,13 @@ int nvme_mpath_init_identify(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
+ 
+ void nvme_mpath_uninit(struct nvme_ctrl *ctrl)
+ {
++	/*
++	 * ANA work can be queued by nvme_handle_aen_notice, nvme_scan_work,
++	 * and nvme_failover_req. Drain remaining work before releasing the ANA
++	 * resources.
++	 */
++	cancel_work_sync(&ctrl->ana_work);
++
+ 	kvfree(ctrl->ana_log_buf);
+ 	ctrl->ana_log_buf = NULL;
+ 	ctrl->ana_log_size = 0;
+-- 
+2.34.1
+
