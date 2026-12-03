@@ -1,96 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280120;
-	b=R241VCGy18nw6+8gXkaZdHdDjPnXgxdXAeAWMkBtermk5srFcxiUpNDQxl+yuycL+Ei6
-	 oCOU/m9QmNSNDCMfkE1Feg0pv1tnqwMfY4yMunMHO5NxSYZyG2BmMKlpJ7wMG+gmlxod1
-	 QfaTR2NUP80bC9H5uYvPaD74fFgoj8xe/k5pRH9GPqnBU2XjKRID+ZOSCdj7pICJEJQR7
-	 nmrb/FgsQubyTDcaatbBMFMfzpCyB9ZnfJzYlrz1ZOdBjt7bKcJO2UJrSwXv4xjwFjf58
-	 BA+OfQYcoMS+Y/T+hkhtO7KcKukB2Ua1Fm8GMDy6XWIGX3Ce427LL/m8PTaeEXWhilA==
+	t=1796280134;
+	b=w31l7Y93Mt6DWNvon58Rz5mdVCABEiO5qmkAzM3y6Wah80y3jfikDbtSJLz4iV2/H1Je
+	 uBDSLkslv2t43eqbi0qs3GjqDZy7Y6yypnPvhfKPr4bqy2I3PgL12AuYWA7A5kqLKcvnb
+	 qCc+FXsGmcgWNpONf9YP/Ua1nJAe7MiK8J/LfRQIEoTTEP/I2KTXX3rxhmMdRaE0sXrK0
+	 RpgogeFE6+toSlnXR0qiQBCeu1mtq6awqrXGXD0zNreqYJygz+hUUOs6Sdtx5CIN0XVMy
+	 dvbbpjp5pavkAlyz1JDBWJwRWkEoQZhSD5p4MnqKLoLDGnned1/Vh6JnmDj/SpfGwYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280120;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XNE9xA/uajLaMT3TigstbRUdgUIUj79L5Zd2VhkyjZA=;
-	b=D3Ny/8PvOD5VJm6qU5DqMe1OC9HlxMhNIkfdBOt3WZlYu5LLp6M39+ErwD2iWUBaSqe2
-	 903IfT2tVK1zhiCOn1vCsYGxeHNR8jzSDNHuD/rCuOZxIv+l1XLFwV/bMoS5X9Qt5MlOY
-	 GcSWeIvzJ9J8X4l3Jj4q5vH8M+5Rs6Bz+7+szFuBCfVJo9CqUDg3gbViiWxaeqRsPL+68
-	 Wl6dF5DSf+EhyVk95vx29QcG4zd5YH+1psuYrMCsVQ9tfgoWKfmIrBSy+TnAtmG3grd4R
-	 FB6x86NL2/xGoFY9IMR+qqMUDmMYrihzw1kJ6z8/wio1/Mv46uxgeO1TM4nu6H2GdIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280134;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=7oEZtfxbnd69cFdmn4aHfpxqdJttsPACfch5UNYvdbQ=;
+	b=3MyeoOd4bVcaqWErHdjAlkUf3wqBu8SyotSOc7izIKsTguj6cFee4kWzdOeSRYtuqzi2
+	 9nKTrJfn5Z/WaLlhmi0rj9Jf7PjW6uZ7WU+LVYl23nLuqP8qEcty2m/6lCgxwS8Lv8CMt
+	 RV23JOisbOuGKY61NIcU2xOr82y3/3DCEA0gypGH3UUT7KS22biYduT+QFkV2c72MzJp3
+	 C7gIm+TZa0ZzRCDqAxhzLTlgNj/xc/uer+pUsrbetD3V3ebviSNjhB1lg+Wiuzhw841cj
+	 uIbW61UFOdQlAZpl9dzkPzfTO5Yq0eqJaDSvSSuF1QtyhAl1QdVoPs6pA/6co4IsPeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fbE9qgA2;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Gqf5yJ/x";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D73D606A339
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 06:41:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D73D606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02C0F606A322;
+	Thu,  3 Dec 2026 06:42:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fbE9qgA2
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cddac941ed1so6309118a12.2
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 22:41:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796280119; x=1796884919; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XNE9xA/uajLaMT3TigstbRUdgUIUj79L5Zd2VhkyjZA=;
-        b=fbE9qgA2e/9Ji0523i91/s9wKxotXFCtcHtloQOLMKeQAcL+J3kqiNd/r/CI5meeaA
-         S9d+fQkYttguFjHSeKGdGuX1G8xYADhkA6eIB7Ssq7wWuEJaVKJq4yc7ddpE3edtYZKt
-         ps9aGOmofzil/ps7pbC9cY5bGvchhQh9PKT9u7GaODSErfOTAJE+xPXq5P0ExuBWnFca
-         /Qjs/xWCOw+DE6YqvWxdSgwL8ShTEp5/mZ/Prgmb5d9L9scj55c31Q3mO3tOwt0YsMY0
-         XJmPOOjxuDjKWN7PkK2niunvrAATX72RpEHTXXwbFX+ojsrcIPMT1ccWrAVO3JtvWpsw
-         e1CA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796280119; x=1796884919;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XNE9xA/uajLaMT3TigstbRUdgUIUj79L5Zd2VhkyjZA=;
-        b=sDc0Nh5sjPtDulGtxmmGjY5UnoLZ3Ub9J7r4FWeTGNstjQpt9zAQWy3J1s1Sa8fcbo
-         5fS1VcKty1kY+IaZo3gEVfS8Ia5yGe1ywxn8f7EpAMG1yjsKZhNAxVTEBTCQsvgMKJ6a
-         oTaHqQFccIC9xfLDfn2nXDYLzQVuKc9CSlnr4Fi2zu8/p6PozUhIwHX8hB5Ej/Lfq4S7
-         JmDLZLLGNqKPlrRzQo5MihkReYO/emqjw8W8vOOS3Xui5plVQI5R46FzXXwFlFGM9TFT
-         cLuvqqUi0b2W+i1CLQ9SXq0A5qblxRnDwj/lCH/iVslUrSyaszzR5HWGDmkcz2eMyMgg
-         gqnw==
-X-Forwarded-Encrypted: i=1; AL+hErErQ9IjGI5icgfxs6sWbtTq7oxKsQzsf4/XKcuJ5yf5zv0IIuqseJPoWjw2k5h+3CWm5FqHNCo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+LrWWikbxL3bOmsWoGnxwgNafKn/ZAmXLZyFOld4PP++f66dFa
-	ghToeUMByTIhrYNbwhOAUAKftHYXEWXBxSO9wCc8LIWAcXp3oQkUGC+T
-X-Gm-Gg: AZFdTZcC7NYo9xFbZul8by2pOe2f6hD/Xqy0Zkqud7W5VAtSH22dX1lqlv6oY0fVF1w
-	CGf8evv9raFgRTGvo5zBp8Or0evzuGxm+Psgq9Urf34OUF0Nxivug9jkUYRU0Y4gXcZ52XIZq8O
-	F9Y5YMlZQ2xMeZncW6HBpOuty3xhvcthP9Q/GxdRKlejLOq29ZTFNrvvpEYSPAzFm27QCS1RRPW
-	xkK20nxS1dUkAQB4b1Uf1MxdKq1nU7/3YTWqjSctbXWaVDmjOqLceQj2goVwTp4REn6C8UmTi6e
-	yk3Ek2Lfv7k+a73Ziy/9ByWKVf2SSW7XKyYtX5WXrKwXQWubUB8ehuN1UwUMfz5hvQ2uWpVSYio
-	CFG4RoBGKWdZC7yF5VgDIYoudLpS+YlVdr8t6+OT99W/aMWsWP8LA+rQ6xX7jfPoz9CmJ8qU3sY
-	NizyE5bD9KyAuthunLQheHGNkPtzf6YQZy07xEJGrUqTjO6A18V7iLPt3cW4z/Jym4J0hfMLKyC
-	LuGGM3MV7jEBjlS/CDwU6rs1mzz7T3sB8HaSB0atFnkGrfBLg43zR2XboleRcR1YGpt7XZ3bGpC
-	7k45VaHMPwJzRGnzuqOQUvfXQpWdVRDhKj1fnR9KA6/vXE/eyEzFPg==
-X-Received: by 2002:a17:90b:4b05:b0:3a0:516d:9f88 with SMTP id 98e67ed59e1d1-3b41c911c9emr39774439a91.26.1796280119210;
-        Wed, 02 Dec 2026 22:41:59 -0800 (PST)
-Received: from localhost.localdomain ([123.215.20.15])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c79a37b1sm2770629a91.16.2026.12.02.22.41.57
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 22:41:58 -0800 (PST)
-From: Jiwoong Wi <dwdnlzj@gmail.com>
-To: Bernard Metzler <bernard.metzler@linux.dev>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>,
-	linux-rdma@vger.kernel.org,
-	bobtobabz@gmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] RDMA/siw: avoid exposing kernel addresses in Read requests
-Date: Thu,  3 Dec 2026 15:41:52 +0900
-Message-ID: <20261203064152.16095-1-dwdnlzj@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <e1109575-2e20-41db-9984-2bb01af29aab@linux.dev>
-References: <20261130061347.50309-1-dwdnlzj@gmail.com> <e1109575-2e20-41db-9984-2bb01af29aab@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gqf5yJ/x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AC1E1F00893;
+	Thu,  3 Dec 2026 06:42:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796280133;
+	bh=7oEZtfxbnd69cFdmn4aHfpxqdJttsPACfch5UNYvdbQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Gqf5yJ/xSAMeOJre6eRigPxA6R9uNBs1tWM/LnRfxrh1OUibyeyKOnqYE3Lg7YcQk
+	 MhRu9XxpMYfv4K4aJ2eechFJhbD0RxIiVG/ZYBjPpqpOsXONA0j2ZrCH5g/uNcnkkt
+	 sNWOY9dCdgx1S86GBXpRxEgHCE+bod4qettV7MjMTyKwmi3tsFxXEYjKxFumvbVA2k
+	 1ntt6RMK2yW8AFhgUMH94CPO6IMqvfRQnnbk7ZplSnYmaaZu5DT45ESBMfrwsUEban
+	 82avdwOTtni8otYmV9YEBLLn3lYzLqoPujlPcR8sM0zCDh1YOjuhnbV4NJdK5jNsGB
+	 SLN4iZJAOB8Sw==
+Message-ID: <a3495d62-7bee-4e8a-8b7c-dc1e4f46538c@kernel.org>
+Date: Thu, 3 Dec 2026 15:42:09 +0900
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,34 +51,64 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] dm zoned: handle labels that are not NUL-terminated
+To: Yingjie Wang <x-professor@outlook.com>, Alasdair Kergon <agk@redhat.com>,
+ Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
+ Benjamin Marzinski <bmarzins@redhat.com>
+Cc: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ Hannes Reinecke <hare@suse.de>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>
+References: <20261201105558.117053-1-x-professor@outlook.com>
+ <20261201105625.117301-1-x-professor@outlook.com>
+ <3f39a119-bbb2-40ed-8107-a20f8ea87fd9@kernel.org>
+ <20261201121502.229596-1-x-professor@outlook.com>
+ <bd0bb336-a8f8-42dc-863e-1432e1107572@kernel.org>
+ <20261202163137.843291-1-x-professor@outlook.com>
+From: Damien Le Moal <dlemoal@kernel.org>
+Content-Language: en-US
+Organization: Western Digital Research
+In-Reply-To: <20261202163137.843291-1-x-professor@outlook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Resending as plain text; the previous copy was rejected by the mailing
-lists because it contained an HTML part.
+On 2026/12/03 1:31, Yingjie Wang wrote:
+> Hi Damien,
+> 
+> On 12/2/26 14:53, Damien Le Moal wrote:
+>> No, I think the extra byte is still needed to be able to honor a device name up
+>> to BDEVNAME_SIZE with a NUL terminating character. That needs to stay.
+> 
+> OK, but then I'm not sure the check is still wanted.  With the extra
+> byte, a label that uses all 32 bytes is NUL-terminated in zmd->label,
+> so it can be supported.  If labels without a NUL in the 32 bytes on
+> disk are rejected, a label has at most 31 characters, and the extra
+> byte is never used.
 
-Hi Bernard,
+Yeah, good point. With the extra byte added, the last byte is always NUL and so
+the check can go away. That is better than the alternative as we can honor the
+max name size of BDEVNAME_SIZE, that is, 32 characters.
 
-No validation is bypassed. In this case, the RPC-over-RDMA server
-initiates the RDMA Read, and the client supplies the data. To
-reconstruct an RPC Call containing a Read chunk, svc_rdma_recvfrom()
-invokes svc_rdma_process_read_list(), which posts the RDMA Read before
-the complete RPC Call can reach svc_authenticate().
+> 
+> So which do you prefer?
+> 
+> 1) Accept such labels: keep the extra byte, and print at most 32
+>    characters of the label read from disk, as in v1.  Volumes created
+>    by dmzadm 2.0.0 to 2.1.3 with long device names can still be loaded.
+> 
+> 2) Reject them: add the check.  These volumes then have to be
+>    relabeled with dmzadm 2.2.0 or later.  The extra byte doesn't hurt,
+>    but it isn't needed.
+> 
+> I'm fine with either, and will do v2 accordingly.
+> 
+> 1/3 and 2/3 don't depend on this patch, in case they can go in first.
+> 
+> Thanks,
+> Yingjie
 
-Without this patch, SIW constructs the RREQUEST with the local sink SGE
-address in SinkTO, so the peer sees that address in the request. The
-peer returns the same SinkTO in the RRESPONSE, and
-siw_rresp_check_ntoh() accepts it normally. The address is therefore
-visible in the RREQUEST itself; no validation needs to be bypassed.
 
-By "unauthenticated", I meant only that RPC authentication had not yet
-run. I agree with Leon that SIW is used for controlled testing, so this
-does not establish a practical untrusted-peer threat. My original
-description overstated the security impact.
-
-The patch was intended only as hardening to avoid placing a kernel
-virtual address on the wire, not as a fix for a practical
-untrusted-peer attack. If this is not considered useful for SIW, I am
-happy to withdraw it.
-
-Thanks,
-Jiwoong
+-- 
+Damien Le Moal
+Western Digital Research
