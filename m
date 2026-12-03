@@ -1,102 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284883;
-	b=fO3SehV24cNS/NZt53+NbIjRmz0nKmZiQfgcFTAc0CadZ8HdHVQqZQPFV7GPboLmKAJT
-	 sxqb6pETb14LZP6w4ECVXfscm27ncPE8ufSA8ygz50CrOoaQB7Sx2H/Pc4K7zq5Pmte3U
-	 v+QvLTBzx4Qtuxz09CGsvpbAF25eG7IW64eY30Dcy4MogFyncuGnRABWBo8PrukzVDQP1
-	 EIjsFcsqC5ZYECPIPkBF4KP92zPmXOCtTfFnqbkwoCZkdU8/jbMB/8hHFj9IS0F6CuSwS
-	 UZ3RiSdd/U6EA6u8VhH8ye5U2IVDAKJf1a4aSodaH0t6UqjqA8kawM4H6RlGqt5nSIQ==
+	t=1796284975;
+	b=crn+3fZ0bOa6Nd7QepKj6ldRoFr10mmV39Wno/q+lXTLF3GKXOX2lA3N9J93ed9y9KN4
+	 XZO1QZECEdQYGy8+joTS7PoyI2cvb/8qxIZYAznu6POzMKzBBQsb9cpHu/qJlh0OCL388
+	 jf2nOuVsn62DGrNzLGYtS4J6Uc2j49h17hc3zOTpHvSLobAKh7o0pto1rKHh9tnj4m7DG
+	 xqmYN6QUsVY2E7DYqJMx8ZNFkJpJc6ReBEiSHSb8X/5wOCPdPg8rlvEUuQMjNV+x3N38+
+	 Y9FBHZmkG2WkQ/XvNarhxla65uOC0fWuLymLERo2AGSAQD3ikNdpMzY3hpWv4c4DJzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284883;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Level:
-	 X-Spamd-Result:X-Spam-Score;
-	bh=CiYGLEeSKR7UmQxQdQdY6HQVoO+uYqkR33diqPeSwWQ=;
-	b=j2IFOTzj8Z2KvwsrKcXKi+oTvK4SLDApLfw+Zo09hdOjeCBaubba5LuG8x4N4LIhqsR0
-	 D7tkszYma7FNSqe8Nb3oy/b1GNp8ppzOKeWI4KuHsfG4sB99hQmOOTazrESBlfhU3x4a+
-	 Fl4Yuk7CP3r2GoSbo+LHqJSASRFzUIQyVbx5zXdLZqc2EcsqfdnNkdfs3akOFoiz+Mip3
-	 8fnsZw/tJMrHYc5z7uO+FWXkTz3iYNtYbuNzip6ySlWev8rLn4PB+gSRLMBHDxGJX21gR
-	 lB4xbHBkTAnnIDLNpbC46600ONzf1S34UJmjFxneGGnxJb1gyvwh0PsIqCvzHYw+bRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284975;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
+	bh=c0gRm6LVxqd7CCiBAOiEUUfptiOj/aK0i6W9OgVdTAo=;
+	b=AQYb1EmhPplxON6q1v2vTECDTmpuJucHSlqLMFM9FZnQHsv4Kq3qnQMPxL+pviEatChg
+	 iimyUkBfceZj27JuW2BwY0QTeO1EET0Uu8E6ovR143QSnmx752WVf8ZZ0e8t8AIkExATL
+	 HmZ8PhOVT3douClZ7fhpymAfcfYELC9oP4lgAmSkX3wrzTydKSO45fCeXrtok4SsFNhh4
+	 fyWrkN3lKzUSoeM3P4mAD8u4msJkGHeOt4aOGr1QEwfwk0aEX1xUAg1QXOhgOE4eaOQHG
+	 /3KidXxfaH3x+QiaSREHQ9/NtTuDwrLeggxar+z7hNcEjU2ymb9NSCHCjEzrLrm6Kyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zqAYtpQa;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RkgcOrUS;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zqAYtpQa;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RkgcOrUS;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=siemens.com;
+	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
+	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=UrRiH8ug;
+	arc=none smtp.remote-ip=185.136.64.226
+Received: from mta-64-226.siemens.flowmailer.net (mta-64-226.siemens.flowmailer.net [185.136.64.226])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EF48606A32C;
-	Thu,  3 Dec 2026 08:01:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EF48606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38C77606A332
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 08:02:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38C77606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zqAYtpQa;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RkgcOrUS;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zqAYtpQa;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RkgcOrUS
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 9B37D5C781;
-	Thu,  3 Dec 2026 08:01:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796284880; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CiYGLEeSKR7UmQxQdQdY6HQVoO+uYqkR33diqPeSwWQ=;
-	b=zqAYtpQayufskrFUs5UXmjjLrE5zwXai1v/+0dfmiu5Fcx6YfurDy/8pwK2Tz1Bih8ZujC
-	f58A4yt0D3tFfTpuQ3QMJSgax4roZRbCen5vxPna90QL5/p2Fz62WkiBxK1hY500tezKH4
-	FbTcssEI5hbhewcbwqSYbAYeC3Gk6OY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796284880;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CiYGLEeSKR7UmQxQdQdY6HQVoO+uYqkR33diqPeSwWQ=;
-	b=RkgcOrUSzCUTeBxKIx5tjOvXkCvREX3F1rJC7A6DYLizKFVsVDnGCI4IhfbXPsxztT6ZJH
-	sLbqBcj7sYfvGcCg==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796284880; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CiYGLEeSKR7UmQxQdQdY6HQVoO+uYqkR33diqPeSwWQ=;
-	b=zqAYtpQayufskrFUs5UXmjjLrE5zwXai1v/+0dfmiu5Fcx6YfurDy/8pwK2Tz1Bih8ZujC
-	f58A4yt0D3tFfTpuQ3QMJSgax4roZRbCen5vxPna90QL5/p2Fz62WkiBxK1hY500tezKH4
-	FbTcssEI5hbhewcbwqSYbAYeC3Gk6OY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796284880;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CiYGLEeSKR7UmQxQdQdY6HQVoO+uYqkR33diqPeSwWQ=;
-	b=RkgcOrUSzCUTeBxKIx5tjOvXkCvREX3F1rJC7A6DYLizKFVsVDnGCI4IhfbXPsxztT6ZJH
-	sLbqBcj7sYfvGcCg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 239C2134F6;
-	Thu,  3 Dec 2026 08:01:20 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 6ayCOc8hEWv5BQAAD6G6ig
-	(envelope-from <hare@suse.de>); Thu, 03 Dec 2026 08:01:20 +0000
-Message-ID: <900973fd-f91a-4645-817e-b9f7b308c3cf@suse.de>
-Date: Thu, 3 Dec 2026 09:01:19 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=UrRiH8ug
+Received: by mta-64-226.siemens.flowmailer.net with ESMTPSA id 20261203080251265c0ec7880002071f
+        for <stable@vger.kernel.org>;
+        Thu, 03 Dec 2026 09:02:52 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
+ d=siemens.com; i=alexander.sverdlin@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
+ bh=c0gRm6LVxqd7CCiBAOiEUUfptiOj/aK0i6W9OgVdTAo=;
+ b=UrRiH8ugZzJw7sroNH/X0bpzfyf8H0Op4Gj9IidLVglfy0bcjSK4hNt365eD9+zlbFUXyH
+ pDtHP4SzLhGjhnLJT427G59iBIUvGYzcd9z3FHYQ3WoWtVG7v+GR/7bLbJC4HIT7biR5qF47
+ UTIy+t67TxdDR0Po8qfCXObXyvgzt48InceF+QxCuAQqjAiiCQghZyPpwBGn9E3biGy/8jYS
+ ydL4p9zb977TUASgNy0sgu2d8OJYcUtJFhpkffKydwSvbGUSy9Reb5rkBGh4w0qO+jXQJ9gC
+ yghuu0aspyqafeTfcGjwOvCB6h13o1AZImX4Mzrvv1d/uk3xUhljLtsA==;
+From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
+To: linux-i2c@vger.kernel.org
+Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	Vignesh R <vigneshr@ti.com>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Shubhrajyoti D <shubhrajyoti@ti.com>,
+	Felipe Balbi <balbi@ti.com>,
+	Wolfram Sang <wsa@kernel.org>,
+	Alexander Kochetkov <al.kochet@gmail.com>,
+	linux-omap@vger.kernel.org,
+	Lukas Stockmann <lukas.stockmann@siemens.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 4/4] i2c: omap: Reset the controller after arbitration loss
+Date: Thu,  3 Dec 2026 09:02:40 +0100
+Message-ID: <20261203080245.572992-5-alexander.sverdlin@siemens.com>
+In-Reply-To: <20261203080245.572992-1-alexander.sverdlin@siemens.com>
+References: <20261203080245.572992-1-alexander.sverdlin@siemens.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,150 +76,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] dm zoned: check the metadata zones before recovering
- a metadata set
-To: Yingjie Wang <x-professor@outlook.com>, Alasdair Kergon <agk@redhat.com>,
- Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
- Benjamin Marzinski <bmarzins@redhat.com>
-Cc: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Damien Le Moal <dlemoal@kernel.org>, Dan Carpenter <error27@gmail.com>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261130161425.3535695-1-x-professor@outlook.com>
- <20261130161707.3536733-1-x-professor@outlook.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261130161707.3536733-1-x-professor@outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-13.29 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,outlook.com:email,suse.de:email];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FREEMAIL_TO(0.00)[outlook.com,redhat.com,kernel.org];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_EQ_ADDR_SOME(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com,outlook.com];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[lists.linux.dev,vger.kernel.org,kernel.org,gmail.com];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCPT_COUNT_SEVEN(0.00)[10];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[outlook.com:email,imap1.dmz-prg2.suse.org:helo,suse.de:email]
-X-Spam-Score: -13.29
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-456497:519-21489:flowmailer
 
-On 11/30/26 5:17 PM, Yingjie Wang wrote:
-> dmz_ctr_metadata() verifies that the zones of both metadata sets exist
-> and are random or cache zones, but only after dmz_load_sb() has
-> returned.  By then, dmz_recover_mblocks() may already have written to
-> these zones.
-> 
-> The position of the secondary superblock is not checked against the
-> number of metadata zones it describes either.  If
-> dmz_lookup_secondary_sb() finds it in the first zone searched and it
-> describes two metadata zones per set, for example, recovering the
-> primary set overwrites the secondary superblock that it is recovering
-> from, and the table is loaded.
-> 
-> Move the zone checks to dmz_check_sb(), and also check there that the
-> zones are on the device that holds the metadata and that the secondary
-> superblock is where it is expected to be.  Volumes formatted with dmzadm
-> are not affected, because it places the secondary set right after the
-> primary one and requires both to fit on that device.
-> 
-> This is needed before fixing dmz_lookup_secondary_sb().  Otherwise, more
-> superblocks would be found and used for recovery without these checks.
-> 
-> Fixes: 3b1a94c88b79 ("dm zoned: drive-managed zoned block device target")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yingjie Wang <x-professor@outlook.com>
-> ---
->   drivers/md/dm-zoned-metadata.c | 35 +++++++++++++++++++++-------------
->   1 file changed, 22 insertions(+), 13 deletions(-)
-> 
-> diff --git a/drivers/md/dm-zoned-metadata.c b/drivers/md/dm-zoned-metadata.c
-> index 1168537bb70d..91cc8d28e524 100644
-> --- a/drivers/md/dm-zoned-metadata.c
-> +++ b/drivers/md/dm-zoned-metadata.c
-> @@ -974,7 +974,7 @@ static int dmz_check_sb(struct dmz_metadata *zmd, struct dmz_sb *dsb,
->   {
->   	struct dmz_super *sb = dsb->sb;
->   	struct dmz_dev *dev = dsb->dev;
-> -	unsigned int nr_meta_zones, nr_data_zones;
-> +	unsigned int nr_meta_zones, nr_data_zones, i;
->   	u32 crc, stored_crc;
->   	u64 gen, sb_block;
->   
-> @@ -1059,6 +1059,27 @@ static int dmz_check_sb(struct dmz_metadata *zmd, struct dmz_sb *dsb,
->   		return -ENXIO;
->   	}
->   
-> +	/* The secondary set immediately follows the primary set */
-> +	if (dsb == &zmd->sb[1] &&
-> +	    dsb->zone->id != zmd->sb[0].zone->id + nr_meta_zones) {
-> +		dmz_dev_err(dev, "Invalid secondary superblock zone %u",
-> +			    dsb->zone->id);
-> +		return -ENXIO;
-> +	}
-> +
-> +	for (i = 0; i < nr_meta_zones << 1; i++) {
-> +		struct dm_zone *zone = dmz_get(zmd, zmd->sb[0].zone->id + i);
-> +
-> +		if (!zone || zone->dev != dev) {
-> +			dmz_dev_err(dev, "metadata zone %u not present", i);
-> +			return -ENXIO;
-> +		}
-> +		if (!dmz_is_rnd(zone) && !dmz_is_cache(zone)) {
-> +			dmz_dev_err(dev, "metadata zone %u is not random", i);
-> +			return -ENXIO;
-> +		}
-> +	}
-> +
->   	if (!le32_to_cpu(sb->nr_reserved_seq) ||
->   	    le32_to_cpu(sb->nr_reserved_seq) >= (zmd->nr_useable_zones - nr_meta_zones)) {
->   		dmz_dev_err(dev, "Invalid number of reserved sequential zones");
-> @@ -2900,18 +2921,6 @@ int dmz_ctr_metadata(struct dmz_dev *dev, int num_dev,
->   	/* Set metadata zones starting from sb_zone */
->   	for (i = 0; i < zmd->nr_meta_zones << 1; i++) {
->   		zone = dmz_get(zmd, zmd->sb[0].zone->id + i);
-> -		if (!zone) {
-> -			dmz_zmd_err(zmd,
-> -				    "metadata zone %u not present", i);
-> -			ret = -ENXIO;
-> -			goto err;
-> -		}
-> -		if (!dmz_is_rnd(zone) && !dmz_is_cache(zone)) {
-> -			dmz_zmd_err(zmd,
-> -				    "metadata zone %d is not random", i);
-> -			ret = -ENXIO;
-> -			goto err;
-> -		}
->   		set_bit(DMZ_META, &zone->flags);
->   	}
->   	/* Load mapping table */
+From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-But now the second iteration looks odd. Surely dmz_get() can fail here, 
-no? But can't we move the 'set_bit' call in the first iteration?
+On arbitration loss the controller clears CON.MST and drops off the
+bus, but the driver only reports -EAGAIN and leaves the controller as
+it is. After every other bus error the controller is reset and
+reinitialized.
 
-Cheers,
+The reset was dropped by commit b76911d2fe14 ("i2c: omap: don't reset
+controller if Arbitration Lost detected"), arguing that AL is reported
+correctly and that the driver never creates the condition of advisory
+1.94 (OMAP3) / erratum i595 (OMAP4), "After an Arbitration is Lost the
+Module Incorrectly Starts the Next Transfer", as it always sets MST and
+STT together. This only considers losing arbitration to another master,
+which finishes its transfer with a STOP. Losing it to a glitch is
+different. On AM335x, with SCL briefly pulled low during a read, the
+controller reports AL and is left with
 
-Hannes
+  CON=8000 STAT=1000 (BB) IE=601f BUFSTAT=8003 CNT=0003
+
+i.e. no longer master, the bus considered busy as no STOP follows, and
+the interrupts of the aborted read still enabled. Without a reset, BB
+stays set:
+
+- omap_i2c_wait_for_bb() after the failed transfer and again before the
+  next one waits the full second each time, until it gives up in
+  omap_i2c_recover_bus().
+- About a second after the AL, with no message in progress, the
+  controller raises XRDY, which can't be acked. With the stale receiver
+  flag this was ignored, resulting in an endless interrupt storm, until
+  "i2c: omap: Abort the transfer on persistent wrong-direction status".
+  Now the interrupts are disabled, and the next message times out after
+  another second.
+
+Only that timeout resets the controller. The bus is unusable for more
+than three seconds:
+
+  [  214.816380] omap_i2c 44e0b000.i2c: Arbitration lost
+  [  215.891106] omap_i2c 44e0b000.i2c: Unexpected status 0x0010, bus lost
+
+and the next read times out at 218.0 s.
+
+Reset and reinitialize the controller before returning -EAGAIN. This
+clears BB, and the bus-free detection of the BB-bit workaround runs on
+the next transfer.
+
+Fixes: b76911d2fe14 ("i2c: omap: don't reset controller if Arbitration Lost detected")
+Cc: stable@vger.kernel.org
+Cc: Alexander Kochetkov <al.kochet@gmail.com>
+Reported-by: Lukas Stockmann <lukas.stockmann@siemens.com>
+Tested-by: Lukas Stockmann <lukas.stockmann@siemens.com>
+Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+---
+ drivers/i2c/busses/i2c-omap.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
+index af8364df32582..c9c70e9b3f3be 100644
+--- a/drivers/i2c/busses/i2c-omap.c
++++ b/drivers/i2c/busses/i2c-omap.c
+@@ -782,8 +782,12 @@ static int omap_i2c_xfer_msg(struct i2c_adapter *adap,
+ 		return -EIO;
+ 	}
+ 
+-	if (omap->cmd_err & OMAP_I2C_STAT_AL)
++	if (omap->cmd_err & OMAP_I2C_STAT_AL) {
++		/* No longer master, start over from a known state */
++		omap_i2c_reset(omap);
++		__omap_i2c_init(omap);
+ 		return -EAGAIN;
++	}
+ 
+ 	if (omap->cmd_err & OMAP_I2C_STAT_NACK) {
+ 		if (msg->flags & I2C_M_IGNORE_NAK)
 -- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+2.56.1
+
