@@ -1,80 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796276103;
-	b=Z1RrGzzWD1BM8rXv9J4LhfpILdKjHilTbZSV7dVZG7TbhsU0KtaXdiluJc7wx2fCSg4R
-	 rosJkyYW/FjHClEzOltg4koJV2D+XqB2JQr9dksbzKXwM10ZYM8qzZSzRajMrmFCFD14u
-	 stidb4RRkSpUEeD4+lxr4+bgUsKx+bVgat7f4M0VcaeKUWsIpsQfaLjPDfzp3jNXnRifV
-	 VcnaKEtcHcwaeR5uJKSLUHgSFSoiqcV2krj9QpYmNYFdGEqlo+mOIWv9SH3E18Ol7V1v3
-	 3MmYa3gre6AuFyn7KySNaGklMbHiYeBmb4VCfVXroBkn7vWesjfNV1+NgMWNPdgjyYg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796276103;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=qSFYSChcSZ7gS1L3NXcpLUeioW/LmTmWOLALr9Cj8O0=;
-	b=L8RJUCY7ckD9F+QNs0/mECwQ0lfbJ1ZGAcguEMP2Iqxb4AMNZTZBTvrNOsgEs8F6Jqx2
-	 492fREfRvlxdIhz0Kb23RpGJa5Ta9D17IPXfGS/SKo9YBIsgPgKiDz2IIuHB5rjTuWTD4
-	 Tv6w06ApPTDgA7g47q2f3lQt/ellRUMgHhFBsmt1kYTSUKgSDCwEZHy2A6GMvudMBMFYR
-	 dFHKWEpbQ8h5ZomO7JepEuGl6Z4F/oNpHyhVtBJtN7Nn00Jy/cLI/w3V6yl9bGCvpTSlt
-	 1Zvyh+wHmmXwKO0OdHIGxFqIBHdhjD5w50b+2Rrn77C2M6eClpAce+y5Qyg4PS+2IRw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gT3K1JG5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796276226;
+	b=eAsPaYmufqfVLZhyWqlDWiVT3wC4ktXYmD8BUFc/u2NabkP3EA9HmcJDf1nBYFQ42w8r
+	 Ijob9wx3FyQeXx7AnBzU+kDn/HbX8wq46qSu/5+ufW+E/h8m6BXo0bdCbB/2KtPadmszC
+	 My59v7F5X1MC9qzxXt6bVIhLdwKAV5Ooyef4Sivz+c0hxokUCRhMAq8byCrJzmw8XJlW5
+	 Q+qna6cI1e83uI7uQGKjKIPpMPq4dYORgHO6dIAezHwNDWui9pqOnCq5LADrObvDDCzAF
+	 C0yNiDdq7148a+Jp+vfWxBddmzIvVvqj1uhwwErKHSj2HxovDWN7LjKo7K/WkXiBz5g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796276226;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=TXHzx+BlMzpfngbQZBKKbQvA4lPMyK/msKqZhd80AT8=;
+	b=wqNF0qlsIHifkkoleWguxq8WG5fDCR7h7swZfeeUCaN1q7sFFCcwK5+3+6Bcdt221uVL
+	 alxjjeZyMX314Ci7tM3eAIyfjtclECJdlQKKNcQMDtXKCcxXmCoyRenW2d+Xmfn87Xu1/
+	 PyteHN+EO9KUyh6yF+thB2Q3PbC0LksufV8QC7y2SV+9znwPwJF2NEJ6NWvDALq71xbSc
+	 2cehJV4NzE58kocjfw6l9M6+rwAyoWI8rIZqECuoMg+XwXrguUKLezaIwtVrdZbSyRbbU
+	 +b27tHWj83Vp1iFkgvd8IThK0I1nVVJtVNkxNzl6xlVEAHIUiJx7vfZhydYwa1Tq96Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zEh2UL62;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95103606A32C;
-	Thu,  3 Dec 2026 05:35:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEC27606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 05:37:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gT3K1JG5
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796276103;
-	b=rKZXYjNKQ5SaMWFWne9An0HHXqW7mSlawF4YTXPaoDW01jfcc4oTN7LXuQPz+dwfLciZ
-	 t5H8+jRVwv6Io45eY+8DqAaUuz/kusIvfdedqEJL8Imom7IJPErvuGiZgY6YqSAZpEGKT
-	 GTj+vmscW61QD1HlIBdu6XP8ilM9bBp0duKPdtgoyOfkie8EACPLiWoiVB86VuiYGV9ah
-	 CZ8VXRau5FHflwn+r0yhMzUwozCTxw7n5qeenZrwAo/ZlkKQwPHnDS/mqx1463e6jxxdk
-	 4mJaWv6JGaGfWAlOle5VqaRudnxVi0F5rsUj8J4ZrJ/2PeY3JJk6nzJYzRnXjoNc2Gw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796276103;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=qSFYSChcSZ7gS1L3NXcpLUeioW/LmTmWOLALr9Cj8O0=;
-	b=wrkRHEDiTvKFZOmV8gR3lxfpyNBtbYwgbSHpdMoi0sMBZwzUFNe32XoKypbBsi3fmirv
-	 CQ/udyZpM9MMt9AxD2up502hbQ1y3r6OVzyGpIh0dHiHuF8wvz1CpaKpXY/FL4nk9h5te
-	 a8b4095ix1oVNWY7FAmsgnSV3xUKILVAqJzJ2iH6963UMYSimHKoYWf7bighn3SR4dHV/
-	 AAeQjkgWUwI3D0bKtLd8qY70+vpNshZg4ERfJvpYWwKB9tMIV8xvW7OYSO7J3QknDKNnR
-	 bMSIfZ02/Wjo5Vm017E+nylrcADQAyVyQvjclCqw6w9ymS3OOwHG0bREWtn3MwGHuvg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4676D1F00893;
-	Thu,  3 Dec 2026 05:35:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796276103;
-	bh=qSFYSChcSZ7gS1L3NXcpLUeioW/LmTmWOLALr9Cj8O0=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=gT3K1JG50R+CiJrUJCTOp77cj4gB5xEWL9Wp6OWqL+p8UFFJHLlRwDS2AIz9eNwlO
-	 5A3IjOQ1eW7fHnJl+S8+swcZz7veeEa+fsHyQ1HOr/hq7RxOiPE27AqS4uRSZlLVXa
-	 Fpeb5KhquxZKHvtbQFN690nkvKII8flNnNn3cIafUCpq3bs1dKmpOst1L8bcEUnRcO
-	 7hIoMO79Tl3NS8JKoMlVc9u9WOryumUcob/0acEWB+l/JBU3moe/ftuGnuGq3IQqQI
-	 X5SS5lKV2e1NcKwnyS3CBuTxpEOCkzqzIYBZgD/iX6etwDFfsBjXo/Nbcvmk0IsVFL
-	 b52RF8wPfNB1Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9C39D4F7FB;
-	Thu,  3 Dec 2026 05:35:00 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Subject: [PATCH v2 0/4] media: verisilicon: Check the CAPTURE buffer size
- when a decode job starts
-Date: Thu, 03 Dec 2026 05:34:58 +0000
-Message-Id: <20261203-hantro-dec-size-check-v2-0-94b63c6251a4@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zEh2UL62
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 947431F00896;
+	Thu,  3 Dec 2026 05:37:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796276226;
+	bh=TXHzx+BlMzpfngbQZBKKbQvA4lPMyK/msKqZhd80AT8=;
+	h=Subject:To:Cc:From:Date;
+	b=zEh2UL62CIzdcMZhWBtx5uNYYInl7k56XlgheGxiGH8yUgDBSJrh+jhBWv0smxXyT
+	 1yBTzqnzdlDzkaKRWTAtW74AmqI2kHOQmEtn+CTZrZayX/ioJGdZ9x1VK+xTy5V2RE
+	 gtXUs6fAHKdBe7gHBfRt8imIQV2uf6o589+CjRow=
+Subject: FAILED: patch "[PATCH] hwmon: (dell-smm) Reject a fan_max that the BIOS cannot take" failed to apply to 6.6-stable tree
+To: rosenp@gmail.com,linux@roeck-us.net
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Thu, 03 Dec 2026 06:36:38 +0100
+Message-ID: <2026120338-primal-sublevel-2691@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,103 +51,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WPQQ6CMBBFr0K6dgzTSCWuvIdhAWUKo0K1LUQl3
- N0C7l2+yf//ZSbhyTF5cUom4Whkz7aPIHeJ0G3ZNwRcRxYylQoRJcRjcBZq0uD5Q6Bb0jcweXm
- oZH6UKlMidh+ODL/W3UuxsR+qK+mwjC2Jln2w7r2KR1xy/xwjAgJlBjFPKyUzc266ku97bTtRz
- JvE0XOIP4SfeZ6/+71bWeEAAAA=
-X-Change-ID: 20261112-hantro-dec-size-check-f8a4b2872656
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Hans Verkuil <hverkuil@kernel.org>, 
- Andrzej Pietrasiewicz <andrzej.p@collabora.com>
-Cc: Sascha Hauer <s.hauer@pengutronix.de>, 
- Tharit Tangkijwanichakul <tharitt97@gmail.com>, linux-media@vger.kernel.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Arun Iyengar <aiyengar1990@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796276100; l=3386;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=veC4qO1VOswTNm3OAs2QhX7EItMLs1n/Cgxw8LxVfCU=;
- b=YZZ9+CaLfZJdoPIlC3PlxQLLL61e+KsFL+5UTYXtXyCiNr/xNusuU+UTF44ZIkXegS5YArqtv
- JUy2h5QwdH/AIEaM3KG4VKlWipJlFKsWLSWamY2eXjT7UcWDGUXZPsv
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
+Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: 8bit
 
-The CAPTURE format of a Hantro decoder can grow while CAPTURE buffers
-are queued. Patch 1 refuses a job whose CAPTURE buffer is now too small,
-patch 2 a reference that is. Patch 3 makes the G1 VP8 missing-reference
-fallback use the decoder buffer, and patch 4 fails a job whose decoder
-buffer could not be allocated instead of programming address 0.
 
-AV1 reads the primary reference's segmentation map at the current
-format's offset; "media: verisilicon: av1: Fix two reference reads"
-fixes that [1]. HEVC (G2) references are not checked: I have no G2
-hardware.
+The patch below does not apply to the 6.6-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-device_run() does not hold the queue lock, so S_FMT can still change the
-format after the check.
+To reproduce the conflict and resubmit, you may use the following commands:
 
-Tested on an Orange Pi 5 (RK3588S) with the series ported to a 7.3-based
-tree, where patches 1 and 4 check in device_run() as that tree lacks
-Sascha's ->run() rework. A picture decoded into a 640x368 buffer, the
-format grown to 1920x1088, then a request naming it as reference: H.264,
-VP8 and MPEG-2 refuse the reference and complete the request, H.264 and
-VP8 with no IOMMU fault. The zero-filled MPEG-2 test stream also hangs
-VPU121 (buffer empty) in its first request, which has no reference and
-does not reach the code patch 2 changes. A forced decoder buffer
-allocation failure fails the job. fluster H.264, VP8 and AV1 results are
-unchanged. Patch 3 is untested: no RK3588 path uses the G1 post-
-processor.
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git checkout FETCH_HEAD
+git cherry-pick -x 69624d7d821ec7d3f9801e86acf555a8edc82f99
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120338-primal-sublevel-2691@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
-[1] https://lore.kernel.org/r/20261119-b4-vpu981-av1-refs-v2-0-7c270158b20e@gmail.com
+Possible dependencies:
 
-Developed with Claude (Anthropic), which wrote the code and the commit
-messages. I reviewed every change.
 
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
-Changes in v2:
-- New patch 2: refuse references smaller than the CAPTURE format
-  (Sashiko).
-- Check in hantro_start_prepare_run() and use the ->run() error paths
-  of Sascha Hauer's series, now in media next.
-- New patch 3: G1 VP8 missing references use the decoder buffer.
-- New patch 4: fail the job when the decoder buffer can't be allocated.
-- Shorter commit message and notes.
-- Link to v1: https://patch.msgid.link/20261112-hantro-dec-size-check-v1-1-e5f1180b625f@gmail.com
 
----
-Arun Iyengar (4):
-      media: verisilicon: Check the CAPTURE buffer size when a decode job starts
-      media: verisilicon: Don't use a reference smaller than the CAPTURE format
-      media: verisilicon: g1: vp8: Use the decoder buffer for missing references
-      media: verisilicon: Fail the job if the decoder buffer can't be allocated
+thanks,
 
- drivers/media/platform/verisilicon/hantro_drv.c    | 35 ++++++++++++++++++++--
- .../platform/verisilicon/hantro_g1_mpeg2_dec.c     |  7 ++++-
- .../media/platform/verisilicon/hantro_g1_vp8_dec.c | 13 +++++---
- .../media/platform/verisilicon/hantro_g2_vp9_dec.c |  5 +++-
- drivers/media/platform/verisilicon/hantro_h264.c   |  5 +++-
- drivers/media/platform/verisilicon/hantro_hevc.c   |  4 ++-
- drivers/media/platform/verisilicon/hantro_hw.h     |  2 +-
- .../verisilicon/rockchip_vpu2_hw_mpeg2_dec.c       |  7 ++++-
- .../verisilicon/rockchip_vpu2_hw_vp8_dec.c         |  7 ++++-
- .../verisilicon/rockchip_vpu981_hw_av1_dec.c       |  4 ++-
- 10 files changed, 75 insertions(+), 14 deletions(-)
----
-base-commit: d99d0a5a82f54a169b45b81a5da8a0985008a205
-change-id: 20261112-hantro-dec-size-check-f8a4b2872656
+greg k-h
 
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
+------------------ original commit in Linus's tree ------------------
 
+From 69624d7d821ec7d3f9801e86acf555a8edc82f99 Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Fri, 13 Nov 2026 22:20:23 -0800
+Subject: [PATCH] hwmon: (dell-smm) Reject a fan_max that the BIOS cannot take
+
+The fan_max module parameter is used without any range check, unlike
+fan_mult. dell_smm_init_hwmon() allocates the nominal speed table with
+
+	devm_kmalloc_array(dev, data->i8k_fan_max + 1, ...)
+
+and fan_max=4294967295 wraps the count to 0. devm_kmalloc() then
+returns ZERO_SIZE_PTR, which the first successful nominal speed call
+writes through.
+
+Values above 255 are also meaningless: the fan state is passed to the
+BIOS as fan | (speed << 8), so the higher bits end up in other parts of
+the request. Large values that do not wrap still cost one SMM call per
+state and fan while probing.
+
+Fail probing if the maximum fan state does not fit in a byte, like the
+existing check for fan_mult.
+
+Fixes: 81474fc2fae9 ("i8k: Add support for configurable maximum fan speed value")
+cc: stable@vger.kernel.org
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://patch.msgid.link/6d3b86acf6713e9286e60ecf788582e840946238.1794633179.git.rosenp@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+
+diff --git a/drivers/hwmon/dell-smm-hwmon.c b/drivers/hwmon/dell-smm-hwmon.c
+index 5ec487843faa..47c06376aa52 100644
+--- a/drivers/hwmon/dell-smm-hwmon.c
++++ b/drivers/hwmon/dell-smm-hwmon.c
+@@ -1248,6 +1248,12 @@ static int dell_smm_init_data(struct device *dev, const struct dell_smm_ops *ops
+ 		return -EINVAL;
+ 	}
+ 	data->i8k_fan_max = fan_max ? : I8K_FAN_HIGH;
++	/* The BIOS takes the fan state in a single byte */
++	if (data->i8k_fan_max > U8_MAX) {
++		dev_err(dev, "maximum fan state %u is too large (max %u)\n",
++			data->i8k_fan_max, U8_MAX);
++		return -EINVAL;
++	}
+ 	data->i8k_pwm_mult = DIV_ROUND_UP(255, data->i8k_fan_max);
+ 
+ 	return 0;
 
