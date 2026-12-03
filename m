@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796268630;
-	b=t4WQka3N7tdcB/5S/FeiqVDoLXWDXPn/sFJozUW6soZVqIRWrFT0hPoUQmOKtZaZJtqC
-	 BbCcXuW+ifndjJZppBX6Ux/KUXmnxfIH5ivLAKKnlW1WKVAp+Tt64+fcXL3ufPIpt2Mo/
-	 NvmD9Sg+ylWZznmxDrlqse89NfMS8hFrimMNdXgG65Xy2evk6sJhffhqeXysIZvwn+5tj
-	 sEFnYpmqBrdUaMt2GrKBvVdbduZmt3BfQTzr3hCRf/hjeoOBrZEqDUeM3234vxIqjLRCK
-	 huo/BbFkXwYnVQqpD65FlOxS8i5WfLUeqkY3rB6imVqAjqG4bNwPHQmUMRxghY4RKtw==
+	t=1796268683;
+	b=XIpFDs9VmApmgAFMUIiQlRBA9fT/4QEX+jNVf4BIRhL4xnaLYb54AkfHGjEQdRdmqyfP
+	 I1ydDGPApyr9pFtcf4mwaS99QZvM/Qf7CUwQh3kzbV8cDmFfB6TdcFFZ8avsTWjxsrV50
+	 Usc16naMIjHwx7V9omZ6j5jt7ggl0KCVe2DDbfIEheGdVYLNRMb2r17ceQhn4yy4vw6Q9
+	 Ju65t4QfoYsjKPpqOXDUEu9dHDne3/yiB3k8FnS3+HndfiRaREESkyhAfGhybJFB4Uxqu
+	 yLB5a3XhC8biURru1g88KpoJOUYTRb27zbBQoNzBec+7n2kdjbG+QrK+HDTONYJCrww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796268630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796268683;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:Content-Type:MIME-Version:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=7nC97t0EHcyGfNz+iChyv03WymEXHB+wkYl7I7cEmHw=;
-	b=H4XdvtRaCOWfz4he3ZtxKsHh6OsdZvnFLwyr8/wJCrKJv+mCKPz31N1356sJVrbWczKG
-	 ovAoE7+HycUjSpLBfzqVCKO+o4MWZXpgjF3cmjtxRNbDmyVsKBQk9jKtRIARpOMrJl9DF
-	 0al/rtekTJQue6Q203/H+pkVc7K8ker/Ct8gIg/qRoCA6qcrZy7GhiJPTN83YgXtCFrsw
-	 2BRy2o4bUNekwrl+dLIK6yqQXvz9QitxyWgbDDYqRnkuojmFqWFXnDbpm8HA1E9n8OHRH
-	 bIPlmAyWg6/54oNxQlENaYaLQOx8XPBxAsBlEdlL/9z4sIPQaZhFVSs6aCmUSs9+vkA==
+	bh=0JglDHvtM9jHRmerv3rD7cchCYT4wjUYwiu/PSklthI=;
+	b=zmopvJXmW1ikOqa0PsNzcpWy1RloyQXUFInTpWitVTB0T9xiCyPndUCiEmHghj60r1Tb
+	 yG7lCGZX0B4NqvS8XKxHpJrTI95rOMvIAf8KiuxkKlyVjteQ9StVWxa9cDNiyAQL2szga
+	 3sixx+PIvHqrZ0KV7mQoU4YAJmTFYhr6G5H05xiEE//Y2+PC/lv+fVPC8FdoQK3T32eve
+	 05626cvgWizazWWb8z8KFabKNxJR/MNf6t0CVsczu3UItacLdkm4MKWTRtq1GtUrcunk0
+	 +4XzuOw7GOk1hSBQbh0pHY6vPxrXk6RVe1Voc0m0MwoQROnUxunaxrpZZFIEcZNGCpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YPRxdksS;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UoN0YpCR;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C858606A32C;
-	Thu,  3 Dec 2026 03:30:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C858606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 995BD606A32C;
+	Thu,  3 Dec 2026 03:31:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 995BD606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YPRxdksS
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UoN0YpCR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=7nC97t0EHcyGfNz+iChyv03WymEXHB+wkYl7I7cEmHw=;
-	b=YPRxdksSm+yNdIwHh8jriMh6Ijex8MUD1Xj+noEsa9qbsvMD7vEBRUadRwP4EM
-	8gDEUKcMBlar50o8Z6ts/Q3J1vLlGo16DexytVqAVC1YgJsJ3PJ5V9Y5FNp12yJX
-	V+gtqMgYgoOEozs+Vkky39dYDv34Ws6I+tqlqhjiYmNZA=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgD38SlG4hBrm3LRJg--.50215S2;
-	Thu, 03 Dec 2026 11:30:14 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: heikki.krogerus@linux.intel.com
-Cc: Pengpeng Hou <hppiscas@163.com>,
-	gregkh@linuxfoundation.org,
-	linux-usb@vger.kernel.org,
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=0J
+	glDHvtM9jHRmerv3rD7cchCYT4wjUYwiu/PSklthI=; b=UoN0YpCR5+NsxeQOkn
+	/PTzMZNKJMsqIZcuOdGBGeebJBtvC/jWOoSS1jhcJljrZiQUz99O0E41pnujuk7m
+	1tlBuAgZOLukCxCwXCMDm3npGNxmto7kZmluF/5rLMKJfi6vMTyfSJnbkQTo8xlR
+	oY8jVCsD6Y7R+g1aOdJNCwGvw=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgA3mpVn4hBr2jJ7Jg--.42308S2;
+	Thu, 03 Dec 2026 11:30:48 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Chuck Lever <cel@kernel.org>
+Cc: Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>,
+	linux-nfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2] usb: typec: hd3ss3220: select REGMAP_I2C
-Date: Thu,  3 Dec 2026 11:30:12 +0800
-Message-ID: <20261203033012.56278-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
-Content-Type: text/plain; charset="utf-8"
+Subject: Re: [PATCH v3] lockd: serialize server host->h_rpcclnt across rebind, async submit, and shutdown
+Date: Thu,  3 Dec 2026 11:30:45 +0800
+Message-ID: <20261203033045.1669017-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <25a33878-e383-4117-8c74-75218ab57e67@slotpi15m67>
+References: <20261201030024.1523501-1-zihengw03@163.com> <25a33878-e383-4117-8c74-75218ab57e67@slotpi15m67>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,46 +71,64 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgD38SlG4hBrm3LRJg--.50215S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw48ZF18WFykur47Kr1rJFb_yoW8GrWrpF
-	ZrKa17ury3Ja1fAa1UKr1S9a4rGws7Wry7WFy2qw10qF12vFy7C398t3yFgr9Fyr48CrWU
-	tFW2qFyrGr4xArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRgBMJUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QeocWsQ4kdQ7AAA3R
+X-CM-TRANSID:PygvCgA3mpVn4hBr2jJ7Jg--.42308S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uFy3Kw4UuryDXryDGF4fAFb_yoW8KFy7pr
+	Zag3y3Kr1DAr1xZ3W7GF48ua4Y9wnxJFWUJ3WkW3sxZFs8Gr1Sqr1q93Wa93WUZF4xK3Z0
+	gF4jg3WYk3WUA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j1PfQUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QixAmsQ4mhaMAAA3N
 
-HD3SS3220 initializes an I2C regmap in probe. Select REGMAP_I2C so that
-enabling the driver also builds the transport that provides that
-initialization.
+On Wed, Dec 02, 2026, Chuck Lever wrote:
+> Nit: the kernel-doc comment above nlmsvc_lookup_host() still describes it
+> as returning a matching host or creating a new one. Could that comment
+> mention the NULL returns? Something like:
+>
+>  * Returns NULL if lockd is shutting down in this network namespace,
+>  * or if a new nlm_host cannot be allocated.
 
-The issue was found by our static-analysis tool and manually reviewed.
+Added in v4.
 
-Fixes: 1c48c759ef4b ("usb: typec: driver for TI HD3SS3220 USB Type-C DRP port controller")
-Cc: stable@vger.kernel.org
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-Changes since v1:
-Mark the fix for stable, as Heikki requested.
-Previous version: https://lore.kernel.org/r/20261130125841.77570-1-hppiscas@163.com
+> After the split, the "Create the NLM RPC client" comment sits on
+> nlm_bind_host_locked(), and the nlm_bind_host() wrapper has no comment at
+> all. Neither one records that the caller holds h_mutex across a bind that
+> can sleep in rpc_create(), or that a server host gets NULL once
+> nlm_shutdown_hosts_net() has started on its net. Can both functions get a
+> comment that covers the h_mutex requirement and the new NULL return?
 
-Codex assisted with patch preparation and the changelog.
-Current review: Codex (Assisted-by: gpt 5).
-Static review only; this revision was not built.
+Added kernel-doc comments on both nlm_bind_host_locked() and
+nlm_bind_host() in v4 covering the h_mutex requirement, sleeping in
+rpc_create(), and the NULL return once nlm_shutdown_hosts_net() has
+started (or when rpc_create() fails).
 
- drivers/usb/typec/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+> nlm_rebind_host() picks up a similar unstated rule. For a server host it
+> now runs only under h_mutex, while the client-side callers still call it
+> without the lock. Would a Context: line in its kernel-doc, or a
+> lockdep_assert_held() conditioned on host->h_server, capture the rule?
 
-diff --git a/drivers/usb/typec/Kconfig b/drivers/usb/typec/Kconfig
-index 2f80c2792dbdaf8bc7e161924326eb9230569a76..98c7aa25545b69157f86e21f5aea14f6ae2b1a6d 100644
---- a/drivers/usb/typec/Kconfig
-+++ b/drivers/usb/typec/Kconfig
-@@ -81,6 +81,7 @@ config TYPEC_HD3SS3220
- 	tristate "TI HD3SS3220 Type-C DRP Port controller driver"
- 	depends on I2C
- 	depends on USB_ROLE_SWITCH
-+	select REGMAP_I2C
- 	help
- 	  Say Y or M here if your system has TI HD3SS3220 Type-C DRP Port
- 	  controller driver.
+Added both in v4: a Context: line in nlm_rebind_host()'s kernel-doc and
+`if (host->h_server) lockdep_assert_held(&host->h_mutex);`.
 
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+> Is this rebind still needed? The callback label leads to
+>
+>   nlm_async_call()
+>     -> __nlm_async_call()
+>       -> nlm_bind_host_locked()
+>
+> and nlm_bind_host_locked() calls nlm_rebind_host() under the same h_mutex
+> whenever h_rpcclnt is set. h_nextrebind turns whichever call runs second
+> into a no-op. Dropping the explicit call and its lock and unlock would
+> leave nlm_bind_host_locked() as the one place a server host rebinds. The
+> "possibly refreshing the RPC binding" comment could then point at the
+> bind path instead.
+
+Agreed. Since block->b_call->a_host is block->b_host, the callback path
+always reaches nlm_bind_host_locked() under h_mutex and rebinds there
+when h_rpcclnt is already set. v4 drops the explicit nlm_rebind_host()
+call in nlmsvc_grant_blocked() and updates the comment to point to
+nlm_bind_host_locked().
+
+I'll post v4 shortly.
+
+Thanks,
+Ziheng
 
