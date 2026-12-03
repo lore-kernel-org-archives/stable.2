@@ -1,63 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322769;
-	b=pwzwi0MTk//z9bjxLljuyXtduYIUc6xkXVwYs0il0GchJerIOKSwv7tGj60vZSR9Uwi4
-	 m/NRemwggUmrzCRl6+lYaxrnjscDD/0udSbQuKXxlrqhILgGfbkGMgFvsVtU8dvc8pwXH
-	 WuiFocbP+MyWUd0IcA7pRZUChVR32piigDJCfSI9C4zab+sFEzPJPRepxGQyA6WNqhBId
-	 6iMYDbOqZHHQUjZHwuGw27SyFGcLRfiimX5hNVVfSBuaBA4JcrtIae7TZEZHOsvff89v1
-	 dfQZfq4cSvXddiSadrc52YQZaYEXqO0FQX3uunlwibPdmNSH8n8uCgvrKGOKi1rZsoA==
+	t=1796322777;
+	b=u9LYNewS179nWoJW8MDZ+o9PRWUPiw8PZsmXSJxG9c32lvfauZWTi5otRa3tCuvQRVlX
+	 Clfz2aKWtgKcPYfQjPEBSfYi5aY3YA6Oscp1zL57eWxq2OsFYxzlHLsmoaGY3LhcnrlYi
+	 oLbbxfPkicF6QXLQbb7W6LNSKoxi+U73Y8h1okxR/wJr5AG/a4OljGlgdNEeJmFD4DFGm
+	 dOsb33Xy17Xgzw/TqkricyGJQjR8f8/DzseXGN6hpx3jbRFpUs+tfSG9u9fTxmXZIojU7
+	 2NKaF5/WPSXFXL9EqS3c/ZKLXPH1jWfXWuPblSgT2EKz3bdPKehXF0ajdFrG3WakyQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322777;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mEm9P6s4g+XsCQTSAP730sDh2l6vCK3tmuWBBGdSh+U=;
-	b=KivTFoxL335JhipumsRdUKHWfqTWccYH4neBXX2sp7BE/If2ysJ67MP6n/FRv/lXIlEN
-	 QmCTWkI7GTloE/AjfnTe2wmjt+mctqi/ljGn+a/RW6qyO9jalBm7FVqpROYNcZkSxgJ6T
-	 4ANFOzkaZgfyZdzbjqz33ODdXyKOeGcJ8UAk+htPNE4mJLnS+wa9EZ12rezEJi+N3cl7s
-	 IUWMiBbeoxZSQ3lshiu7NGxhNT3/jp/FEEgmC1ZeAfXo/aCwKpPGXWGJlF06BduMoHjq4
-	 W/oAUudWk1QktyY8NDZ38iQENVpRkUGy2/s2k+kVv/Kus09xB6oMsKJ8V8bO4jBwKEQ==
+	bh=HaStpqMCUdFsuZWX2gBU1Waa7uHWehqBqNJWDFRJfBg=;
+	b=qPN7+xNJNPW7BMPkG4FJfaU08HJWNns9uhqjTeH5Lx6DyKfhsTNybzxvGrPYh332HOxR
+	 FzT5PXZ040Ie5FpXecNOiUF1QQr55H+AkD3WERVYdKLdRcdT11GrKjkYrw53OzmRZN5cY
+	 6X06payBJP/YpfRU2WYeryA80VGg8IRuFzwL6BbdT14f0qyKnB5Z6yQNQ6MpWA7Hjv5vQ
+	 NL9JhpFiUA+7yecPyeoG9jYriQMZY7EQtvCZVyeYbX4hbQ+GUqKMaiYz9B269PcS+o/aT
+	 ihdhKcVZXLP9s9Wn28MtyGOP+wKKASnncT1ebZ9kXrn5ea4FOZcFy7004HVCGpR5OtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GPudxakQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jkq+jErP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DE8C606A332;
-	Thu,  3 Dec 2026 18:32:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3DC6606A322;
+	Thu,  3 Dec 2026 18:32:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GPudxakQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B9401F0089B;
-	Thu,  3 Dec 2026 18:32:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jkq+jErP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9C9D1F00898;
+	Thu,  3 Dec 2026 18:32:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796322769;
-	bh=mEm9P6s4g+XsCQTSAP730sDh2l6vCK3tmuWBBGdSh+U=;
+	s=k20260515; t=1796322776;
+	bh=HaStpqMCUdFsuZWX2gBU1Waa7uHWehqBqNJWDFRJfBg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GPudxakQXmHVyMEmvtdXZ4HJhu2z45OtQM+q2uPa0WZS6KKWdDE6gTRmkONfW8luo
-	 gRV0iuyK7vFFhZKs5J4Y5jXTOjhZFdI56q45mDf4/iWF3ag2FZFxtuMnd8sxdbBcDT
-	 4OM2mxjWIfLdozokEhxFSHrzxsFuKLRGlixnofrFy8GHSx4V8wuJ+UhSKODrDDB/SW
-	 zbs1aTqYxTdqQt0zrzEyYssClVG7jyhdF9phBB5W9bUowzv9wprN0JP+PFGXgEIQVl
-	 Q/M74c/sJfGb79pkiZETTEGrMuvj1EXRh2wUJVHVh51N6qp14pRSNYNbNiyL/rTeA/
-	 uV7AUdvU8XguA==
+	b=Jkq+jErPzpWdGUH3FBxiBJBKbhxxLusy08Vq9DPdJApZkzfXdZzxe7twNiDSVv5zs
+	 iKo+2Uxx7iwJlkxZ6lZ+jUdOTAXr2Q/lmwyWVMCkuum/tWCwcx9gDRHW0lQdwGk/0O
+	 JdSwHDtdfyif2jvJhwET8HsC0iDQK3oBsfPS77WJ+8ENGOH7UzUR6vqoEh9VnpsiVR
+	 EGksKd5IwbPcmX5Ub1oXofP3Bi9AGiLCTa2TMhbAqHz2g/SP2eQbELZbanYLcfi0dX
+	 XVVVBqGwoWBma6CJKeklRY+VO0815sX6vu4FdPYPiC96eOwcpIdVr/UYgh9+ozzzc9
+	 1aiN52ZSLkNeg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Vignesh R <vigneshr@ti.com>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Tony Lindgren <tony@atomide.com>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
 	Andi Shyti <andi.shyti@kernel.org>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Carlos Munoz <carlos@kenati.com>,
-	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
-	linux-renesas-soc@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linaro-mm-sig@lists.linaro.org
+	Imre Deak <imre.deak@nokia.com>,
+	Juha Yrjola <juha.yrjola@solidboot.com>,
+	Syed Khasim <x0khasim@ti.com>,
+	Nishant Menon <nm@ti.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Shubhrajyoti D <shubhrajyoti@ti.com>,
+	Felipe Balbi <balbi@ti.com>,
+	linux-omap@vger.kernel.org,
+	linux-i2c@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 03/10] i2c: sh_mobile: Terminate DMA before freeing bounce buffer in sh_mobile_xfer()
-Date: Thu,  3 Dec 2026 18:31:07 +0000
-Message-ID: <20261203183214.1939736-4-lee@kernel.org>
+Subject: [PATCH 04/10] i2c: omap: Check buf_len before buffer accesses in data transfer helpers
+Date: Thu,  3 Dec 2026 18:31:08 +0000
+Message-ID: <20261203183214.1939736-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261203183214.1939736-1-lee@kernel.org>
 References: <20261203183214.1939736-1-lee@kernel.org>
@@ -72,82 +77,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In sh_mobile_xfer(), i2c_put_dma_safe_msg_buf() is called immediately
-after wait_event_timeout(), before checking for a timeout or an active
-DMA transfer and calling sh_mobile_i2c_cleanup_dma().  On a timeout or
-early NACK wakeup while DMA is still running, the bounce buffer is
-freed while still mapped for DMA.
+omap_i2c_receive_data() and omap_i2c_transmit_data() dereference
+omap->buf without checking omap->buf_len.  On controllers with
+OMAP_I2C_FLAG_16BIT_DATA_REG, any odd-length message reads or writes
+one byte past msg->buf and underflows omap->buf_len; FIFO counts
+exceeding omap->buf_len also overflow the message buffer.
 
-Select the DMA channel from the immutable message direction flag rather
-than mutable pd->dma_direction, always synchronise and terminate the
-channel in sh_mobile_xfer() before calling i2c_put_dma_safe_msg_buf(),
-re-check pd->dma_direction after dmaengine_terminate_sync() to avoid
-double unmapping, and update pd->pos, pd->stop_after_dma, and ICIC
-before clearing pd->dma_direction in sh_mobile_i2c_dma_callback().
+Guard all omap->buf accesses and omap->buf_len decrements against a
+zero remaining length, matching omap_i2c_omap1_isr().
 
-Fixes: cebc07d84ad7 ("i2c: sh_mobile: fix leak when using DMA bounce buffer")
-Closes: https://sashiko.dev/#/bug/linux-af86edab-c752-40c1-9d09-2abb42f140f3
+Fixes: dd74548ddece ("i2c: omap: resize fifos before each message")
+Closes: https://sashiko.dev/#/bug/linux-288ca65a-55c7-4651-8d27-2629e158106e
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/i2c/busses/i2c-sh_mobile.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ drivers/i2c/busses/i2c-omap.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
-index 0d10742a8ec0..d7aa710767c7 100644
---- a/drivers/i2c/busses/i2c-sh_mobile.c
-+++ b/drivers/i2c/busses/i2c-sh_mobile.c
-@@ -445,12 +445,17 @@ static irqreturn_t sh_mobile_i2c_isr(int irq, void *dev_id)
+diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
+index 6a577db3cb64..4684e0d64cff 100644
+--- a/drivers/i2c/busses/i2c-omap.c
++++ b/drivers/i2c/busses/i2c-omap.c
+@@ -1003,14 +1003,17 @@ static void omap_i2c_receive_data(struct omap_i2c_dev *omap, u8 num_bytes,
  
- static void sh_mobile_i2c_cleanup_dma(struct sh_mobile_i2c_data *pd, bool terminate)
- {
--	struct dma_chan *chan = pd->dma_direction == DMA_FROM_DEVICE
-+	struct dma_chan *chan = (pd->msg->flags & I2C_M_RD)
- 				? pd->dma_rx : pd->dma_tx;
+ 	while (num_bytes--) {
+ 		w = omap_i2c_read_reg(omap, OMAP_I2C_DATA_REG);
+-		*omap->buf++ = w;
+-		omap->buf_len--;
++		if (omap->buf_len) {
++			*omap->buf++ = w;
++			omap->buf_len--;
++		}
  
- 	/* only allowed from thread context! */
--	if (terminate)
-+	if (terminate) {
-+		if (IS_ERR_OR_NULL(chan))
-+			return;
- 		dmaengine_terminate_sync(chan);
-+		if (pd->dma_direction == DMA_NONE)
-+			return;
-+	}
- 
- 	dma_unmap_single(chan->device->dev, sg_dma_address(&pd->sg),
- 			 pd->msg->len, pd->dma_direction);
-@@ -462,11 +467,10 @@ static void sh_mobile_i2c_dma_callback(void *data)
- {
- 	struct sh_mobile_i2c_data *pd = data;
- 
--	sh_mobile_i2c_cleanup_dma(pd, false);
- 	pd->pos = pd->msg->len;
- 	pd->stop_after_dma = true;
--
- 	iic_set_clr(pd, ICIC, 0, ICIC_TDMAE | ICIC_RDMAE);
-+	sh_mobile_i2c_cleanup_dma(pd, false);
- }
- 
- static struct dma_chan *sh_mobile_i2c_request_dma_chan(struct device *dev,
-@@ -682,15 +686,15 @@ static int sh_mobile_xfer(struct sh_mobile_i2c_data *pd,
- 					pd->sr & (ICSR_TACK | SW_DONE),
- 					pd->adap.timeout);
- 
-+			if (pd->dma_buf)
-+				sh_mobile_i2c_cleanup_dma(pd, true);
-+
- 			/* 'stop_after_dma' tells if DMA xfer was complete */
- 			i2c_put_dma_safe_msg_buf(pd->dma_buf, pd->msg,
- 						 pd->stop_after_dma);
+ 		/*
+ 		 * Data reg in 2430, omap3 and
+ 		 * omap4 is 8 bit wide
+ 		 */
+-		if (omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) {
++		if ((omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) &&
++		    omap->buf_len) {
+ 			*omap->buf++ = w >> 8;
+ 			omap->buf_len--;
  		}
+@@ -1023,6 +1026,8 @@ static int omap_i2c_transmit_data(struct omap_i2c_dev *omap, u8 num_bytes,
+ 	u16		w;
  
- 		if (!time_left) {
--			if (pd->dma_direction != DMA_NONE)
--				sh_mobile_i2c_cleanup_dma(pd, true);
--
- 			err = -ETIMEDOUT;
- 			break;
+ 	while (num_bytes--) {
++		if (!omap->buf_len)
++			break;
+ 		w = *omap->buf++;
+ 		omap->buf_len--;
+ 
+@@ -1030,7 +1035,8 @@ static int omap_i2c_transmit_data(struct omap_i2c_dev *omap, u8 num_bytes,
+ 		 * Data reg in 2430, omap3 and
+ 		 * omap4 is 8 bit wide
+ 		 */
+-		if (omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) {
++		if ((omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) &&
++		    omap->buf_len) {
+ 			w |= *omap->buf++ << 8;
+ 			omap->buf_len--;
  		}
 -- 
 2.56.1.911.g883d8bcb20-goog
