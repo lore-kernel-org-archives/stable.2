@@ -1,84 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299018;
-	b=eo1yDPwpIt5FTYhiyEAKqAvjC04+M3pBBJGGUVAxxdTjLPbXOHYSSQRoULiK+mfay+eU
-	 sMQwBhJ/jV4m1rFbDb850Dd2pIzSL5iKL6IId9CzLp/dWk2VhZ1u0fMzS4xT/6r2k/Tgi
-	 t9F3LNjh87N8SyP9p48Z2MYZ2+yKWRlJ95rpO9z+uhsHt2uEUH7r4CuunY+JLkJuJgAwM
-	 K5jaUvVMmKU8A3Elo8CoprwP/8Y6PhWV6k7AVqEcqarbASHQx6hfgktJK8JEkaS7Z38Ah
-	 wT0GbEZQiWK+42X6Hnag0khOwrOJygznDQM9PT3RNKS0ZQwZrc8JlB1m9TRe9LHe04Q==
+	t=1796299181;
+	b=KfmCvrtyKNVFXsQeOOLxv1Pd7XmiFLoRm+IXgsDztq7yheCVwUW4KghVkEOOVEOcuNd8
+	 wTW4oIo1FfNqyrcvjh3JbS8+AIQagtuB/qX6zUZM51ItTHByEBn9NtmcxbQPdU78hXe3I
+	 4n0SHx82AZIKmUHkeUZGqCr3Gdsxj0fnVm3ZZ5WiwkYkiqbg9d+JnZWRWtF3ggmNg4YKt
+	 In1wMoNReq1bI92Uk9GqykYs3u0HAf53R03FThF+f9emeFWa4IDk/dBw/1TxzSehQ6Q/X
+	 U6MrYIC1tD9Zp32kIpDRjksoWGz4ZCbB0Swhl+tYYIavdQU2KMy+YMb+G4VG08sA2Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299018;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=hzPasc2rXiM9MSLBDLV3A9voHfmNxEuO6FbCi6+yYOg=;
-	b=cRBDqrH8LnvSI18g9M3FeE8U2yZxsqhF/h3i2hCq4yMdgmVHBVsU+gaojRpPgGoLgok2
-	 XsO2PyW8kGjwSkxKMS9/TT8/oyAwT2FaBIL+WHjgwnEVoiBFMGnJhMavrKP84lmUPEWkI
-	 Meh8dmBZcrgPZeutSkyGc0XaEkgGQ6FG1CUmZN+oP4QrQ/k1wge/vb52MSLgkSOTfPKok
-	 msSKLCocqKNZTAthYHi4yk+hCoLInFVF1gdmDCvn0TxLTXYfdWUW10/50T3iax9pePPCe
-	 EGU9wqNd3RntwTogQlTQRAyvekJuwOPz//AXYUHi/avQOEpm/GuPT9cJDRCO4StIv8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299181;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=k43GzZMyc52pjtG7jkv+wTKKaVci2xy+DwP2XPsBYI8=;
+	b=fwADtFQl1ctkHU6mTzw/LPmIq4ZSpI2h0TlvgghaAlexgAKI90py3MnskmL7AHmVNElg
+	 wJpQhWSunOy+lVD4wp0xYdsi5xCw7Px/Z5WArqPlG2+E3a0UUj0YEfiDhxRJ+/ex4EXuU
+	 oVbc6oNvK73kxmoq8ACfleO4hep8s0FWszfQMWaGwp43Ibpu6bmndwkLtPmzlSsdWA4m3
+	 2o6NrFTKE2o6PIVrckXA/loR6aEGlZwk7bC6zVhnpEAzD0XnDVohYL9qOUHhkC92PyPny
+	 DtLaNHKVmHDpKXS6IHDMNCRgt+doKtaedG6FgJsC20aEHshoU7opBeywrrZGrCrm5Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M7ia9oaQ;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PEOJdvhQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C607606A322;
-	Thu,  3 Dec 2026 11:56:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C607606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29D3F606A32C
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 11:59:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M7ia9oaQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796299018; x=1827835018;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=hzPasc2rXiM9MSLBDLV3A9voHfmNxEuO6FbCi6+yYOg=;
-  b=M7ia9oaQLPySFTKIRvMXwabs0TUXCL7DQXK6usIG4ZUOKyA69kAhaS+f
-   uu/TK0gywPZXYfyrBS1T8w58VI69Hr1AR5DWkARA3E3zmn1UC2mP8Bd/G
-   reQKBTbY6DL/J/dReFaS3Lhyn/JajoIzGovK3QEMTW5Z9Cx0nTC9chunh
-   U0p5UAlEhxAsN1OFJfRYWw6IXD5Jlj69d8YM39EJgqKlLXSpAW2n/eyRS
-   4sMg0RoawwRk+0gbGB/nL0VVWTBZeSactW6V9G8z3jN++G9ExGK7+XFex
-   BGe6lJEOaHbBA7z5voypNxcX6at9KuXZdBDYBh/P10AzSrLHMzi0zoSvy
-   w==;
-X-CSE-ConnectionGUID: lPjXqb2UTGu1Gdw1YSAnOQ==
-X-CSE-MsgGUID: +H71n+jzQNWaUlxp7L/1rg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5158142"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5158142"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:54:42 -0800
-X-CSE-ConnectionGUID: qUHK/4YoQRK3eiJlAxGFdw==
-X-CSE-MsgGUID: NFnTOQ/LREuKJz4f97gH+Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13928375"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:54:39 -0800
-Date: Thu, 3 Dec 2026 13:54:36 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux@analog.com,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	stable@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
-Subject: Re: [PATCH v2 01/11] iio: adc: ad7887: fix on-chip reference enable
- logic
-Message-ID: <axFYfMshjPriI7iT@ashevche-desk.local>
-References: <20261202-iio-adi-legacy-platdata-v2-0-0fd64abe73f4@analog.com>
- <20261202-iio-adi-legacy-platdata-v2-1-0fd64abe73f4@analog.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PEOJdvhQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBB591F0089F
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 11:59:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796299180;
+	bh=k43GzZMyc52pjtG7jkv+wTKKaVci2xy+DwP2XPsBYI8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=PEOJdvhQuudWpuirbkktdKpu/YT7XOKuqCudoM2NJuoz6JaMnZww3WNlMpClClnn7
+	 I9oap5in/zpsXAjeIwipkjds6QGXJRh+2d8XTaXVsoSk6xJSbzLUH0C6HPDkcPpsAi
+	 NHXrWc/XqNRkxarjpDwRM74clEo2PbG28m/h1Lkf51jRjr7xp1n/Q/y1LMZOHu8prm
+	 MlP9AKcpVAGjEznsLPAMGOja3hhRA+IHjMvk2uWz6BfcMnCvm5EC8E+5gMd0gI2h86
+	 VYQfPupFp1TWSmNFIdxnBunRE4f1EiR8CCyf5LWGqQ8XsbakzPVzp7bgjTXcME9JAq
+	 m+5e+fNdBcR2w==
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67db0791748so16169146d50.1
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 03:59:40 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGa0rGkrPXh+QF/ZOduv6aKhJyBPdEu4a5B0mhumHITWqItp/D0m3sxmhvl536pBMYHjkE+6g4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9RiuktoJHEh7OS1XPJtnMSY6j9eVAZZVXMcQMPSFR1TO/R85VE
+	tfDxqq+RU6LfJ9/DgTG53NkNl0ZdezfYbApm6YlF6GKFzz+Jev1z5kHf4V/NKrCaDmvVz91oor2
+	UsbRWq3viZRv6Ljo4bZnaqSw68x7eTw4=
+X-Received: by 2002:a05:690e:169f:b0:67c:1da0:6bd5 with SMTP id
+ 956f58d0204a3-67df42bcd33mr22831416d50.13.1796299180119; Thu, 03 Dec 2026
+ 03:59:40 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -88,30 +59,124 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202-iio-adi-legacy-platdata-v2-1-0fd64abe73f4@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <20261201125126.1651071-1-zhanxusheng1024@gmail.com>
+In-Reply-To: <20261201125126.1651071-1-zhanxusheng1024@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Thu, 3 Dec 2026 20:59:25 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd_dMqW4_E3-NjeRgQKVZVn46=WRhYL=EGQjPWijyD3S_Q@mail.gmail.com>
+X-Gm-Features: Aa3M54r0l-Gleds-hhNCBEjsA3S7C7UBwpcZma6bKAy2vG8saOUqhqudX2yCSq8
+Message-ID: <CAKYAXd_dMqW4_E3-NjeRgQKVZVn46=WRhYL=EGQjPWijyD3S_Q@mail.gmail.com>
+Subject: Re: [PATCH v2] ntfs: zero up to a page that a shared mapping makes writable
+To: Zhan Xusheng <zhanxusheng1024@gmail.com>
+Cc: hyc.lee@gmail.com, liubaolin12138@163.com, ernest.borowski.git@proton.me, 
+	ntfs@lists.linux.dev, linux-kernel@vger.kernel.org, zhanxusheng@xiaomi.com, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 05:05:33PM +0000, Nuno Sá wrote:
-> The REF bit in the control register disables the on-chip 2.5 V
-> reference when set. Before commit 5483b8d5015b ("iio: adc: ad7887:
-> invert/rework external ref logic"), the driver set it when an external
-> reference was used. That commit replaced the use_onchip_ref platform
-> data flag with the presence of the vref regulator, but kept the
-> condition as is. As a result, the bit is now set when there is no
-> external reference, so the on-chip reference gets disabled exactly
-> when the driver relies on it, and is left enabled when an external
-> reference is supplied.
-> 
-> Only disable the on-chip reference when a vref regulator is present.
+On Tue, Dec 1, 2026 at 9:51=E2=80=AFPM Zhan Xusheng <zhanxusheng1024@gmail.=
+com> wrote:
+>
+> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+>
+> A page fault that makes a page of a shared mapping writable moves the
+> initialized size to the end of that page.  If the page starts past the
+> initialized size, nothing zeroes the range in between, and the
+> allocated tail of the cluster holding the old initialized size becomes
+> readable with whatever the disk held before.  This needs clusters larger
+> than a page.
+>
+> For example, with 64K clusters, write 4K to a new file, map it 4M
+> MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M
+> through the mapping.  After msync() and a remount, [4K, 64K) reads back
+> the old contents of the cluster.
+>
+> Zero the gap with ntfs_extend_initialized_size() before the fault takes
+> the invalidate lock, as a write past the initialized size does.  A
+> truncate can shrink the file between the fault and the zeroing, so have
+> ntfs_extend_initialized_size() check the file size under that lock, or
+> the initialized size ends up past the end of the file.
+>
+> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+> Cc: stable@vger.kernel.org
+> ---
+> v2: check the file size under the invalidate lock, as a truncate
+> between the fault and the zeroing left the initialized size past the
+> end of the file (Baolin).  The check is in
+> ntfs_extend_initialized_size(), so it also covers
+> ntfs_file_mmap_prepare(), which reads the file size without the lock as
+> well; that path is not tested.
+>
+> v1: https://lore.kernel.org/all/20261130030220.1100209-1-zhanxusheng1024@=
+gmail.com/
+>
+> Tested in a VM on ntfs-next 329758f9d73b, with all free space filled
+> with a known pattern first.  The example above, bytes of old data in
+> [0, 64K) after remount:
+>
+>                    ntfs-next  v2
+>   4K clusters      0          0
+>   64K clusters     61440      0
+>
+> With a test-only msleep() before the zeroing, the store at 2M waiting
+> there and the file shrunk to 64K meanwhile, the store gets SIGBUS in
+> both versions.  After remount, v1 leaves "initialized size 2097152,
+> data size 65536" and the inode cannot be read; v2 leaves 65536 for
+> both.
+>
+> Shared mappings made writable with mprotect(), the killed and stalled
+> writer cases, fsx (buffered and O_DIRECT), insert/collapse range and
+> the partial O_DIRECT cases give the same results with and without the
+> patch.  No lockdep or KASAN reports.
+>
+>  fs/ntfs/file.c  | 15 +++++++++++++++
+>  fs/ntfs/inode.c |  9 +++++++--
+>  2 files changed, 22 insertions(+), 2 deletions(-)
+>
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 31ff35176e05..213a867dd2a4 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -1177,6 +1177,7 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct =
+vm_fault *vmf)
+>         struct inode *inode =3D file_inode(vmf->vma->vm_file);
+>         struct address_space *mapping =3D inode->i_mapping;
+>         bool stream =3D ntfs_inode_is_named_stream(NTFS_I(inode));
+> +       loff_t pos;
+>         int err;
+>         vm_fault_t ret;
+>
+> @@ -1195,6 +1196,20 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct=
+ vm_fault *vmf)
+>                 file_update_time(vmf->vma->vm_file);
+>         }
+>
+> +       /*
+> +        * Making the page writable moves the initialized size up to its =
+end.
+> +        * If the page starts past the initialized size, zero what lies b=
+etween
+> +        * first, as a write there would, or the tail of the last initial=
+ized
+> +        * cluster becomes readable with whatever the disk held.
+> +        */
+> +       pos =3D (loff_t)vmf->pgoff << PAGE_SHIFT;
+> +       if (NInoNonResident(NTFS_I(inode)) &&
+> +           pos > NTFS_I(inode)->initialized_size) {
+> +               err =3D ntfs_extend_initialized_size(inode, pos, pos);
+> +               if (err)
+> +                       goto out_error;
+> +       }
+Can this race with an O_DIRECT read? iomap_zero_range() zeroes the gap
+in the page cache. __ntfs_extend_initialized_size() then advances
+initialized_size before those zeroes have been written back. The
+direct read holds i_rwsem shared, and this fault uses invalidate_lock.
+The read can therefore complete its kiocb_write_and_wait() check
+before the gap is dirtied, then see the new initialized_size at iomap
+lookup time. That can map the still unwritten gap as IOMAP_MAPPED and
+return stale disk contents.
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+And please check Sashiko's review comments:
+https://sashiko.dev/#/patchset/20261201125126.1651071-1-zhanxusheng1024%40g=
+mail.com
+Thanks.
