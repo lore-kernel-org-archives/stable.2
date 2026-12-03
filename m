@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796331398;
-	b=ZurpCMS+6r1fWY0C8iZx4BY6Nh0HsMAag0/dKxJE6CNf1X3B67z8prDx0j2RgrxjisCL
-	 1gEeuT9qoYF9rEOgm8sgZQYLCosBcAl6gtlXgxQZOl/okskXTv5DRUxASOtSZeKMaX1EM
-	 MR31G7nebO+8Jk4+jx9/v7k9cghod/9TpzT2UmReScNq0NFc+JwpSWq5q4kAkD2G9rIzJ
-	 T6pAd1RANSLib8TbyUtGDMSe/GXBgn+3BHfw/R+UdoKCLbpjco68HzLRa14WB2xkX4hDL
-	 jLBFKUj4hqCiqiszRqmk3vpK0xye07Z1a+0LsQVwD4Y1XTcDQj3RVeKGjSgsfeXAQgw==
+	t=1796331406;
+	b=EDcjmmfYyKyrMF44wVKvxVfzAgloy9m5Khwg/nAFTduRQjc1NTB7J/+b6LS0DQCzpE1B
+	 2zsef+VGGCTp3Q0fa4Q7LHBGNYGaSD943E+Hu3/jY61o8b4KgZT+VY8QyjBkt8g5lX1oh
+	 u3SY7wvHTzSOGjz5Pj3mGmA8xebvaodGEcqNErDJKw7kk7BWE+1BY95gC0obyxSNSTZD4
+	 Og0uRcyjcBGGNbN3vSD29sXOHikVkVaMigvsbY9QrxNmottq7oiZZdLTyO3bnml+FxXRg
+	 2gTu3MwKjjcgmAReHQcma2N4FW/ii9MY+gO7g6XcT0PjTAqjVfu6pq4BkZ1M/KcKUDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796331398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331406;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=e9QScd1kZQmbRfQSz/UPfmjRuf/+TntCLvF/KFT/GOI=;
-	b=x7h49whSe6qJjP6G721epbqEibehrUBdpivMmcErWbJeEEWI64PQwEs84539AHsb8VR+
-	 8x22DBqCTvkSVrS/T9cypoRDOzOXzJRy8B9kTXW1DqHxve3UodBEo2mSz8ZSb8rRNJzoF
-	 WXDL7obBC0tEW0EM3asXyVq25mAlFq5/dDj2ubLEiOpfeO8fv4VEtZIsCHOafxv1KuDVA
-	 Q0TEyHuGANABKA0canhXQYNUiUwad/MJSAYX4OOJLX7A0OkFFzfdLWF7iXV6Sl6cqoPdR
-	 lh4uc3fUb2GO4K2GcKvZR7guFX0fcTuUKbjtbPL1GJVvkVMUgzdH+sMDGG8iWuTZozA==
+	bh=Dv7MoYd2av95bX2yATZmzEDm5hzGxE94Dj9TJWNT0mM=;
+	b=LQLjLt222rGaJwQWIcWEJwTysvRpwKq1YKS1pniHWJltf/fy06bVkLCHO9J90Ir1kc1b
+	 LeP9/yb/xV7EbQAE8N/uet86sEz5KXV3fb+4MmUQxmMgGOpI0YMrgHPi2vQwRV6ZSsSXG
+	 AnPGbgup6HMCj6B6i5jkOp1/nJYO3MwF+kGq+xG+TkqubejnDeMvbFS8zeZooYcT1VovA
+	 p9FJs/Tt/s3AUhK0kHwAIjjhcISDqd8mNUMuXHUTgVy+tuwvnjzbt4mvN5/kR3j2r434N
+	 jqUTh5fio6C5AKA2VXEHPziVLEF6KeD4sOO93JIVD9Wf7fLgFVONJAOPDJR/iZHBiWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjADTS3O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jahS3jNN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9487C606A322;
-	Thu,  3 Dec 2026 20:56:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0C6606A322;
+	Thu,  3 Dec 2026 20:56:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjADTS3O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C49C01F000C2;
-	Thu,  3 Dec 2026 20:56:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jahS3jNN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 965A01F000CE;
+	Thu,  3 Dec 2026 20:56:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796331398;
-	bh=e9QScd1kZQmbRfQSz/UPfmjRuf/+TntCLvF/KFT/GOI=;
+	s=k20260515; t=1796331405;
+	bh=Dv7MoYd2av95bX2yATZmzEDm5hzGxE94Dj9TJWNT0mM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WjADTS3OA6pzBOsDIPPGUc+1Tct3cpzGjD2ONIwxXX/AVnSfpTg3nvceTAOGEPg7H
-	 8EzmuNXb0/JSU0DEFIoJeWYvaJ9E0v3gME5CWArhkOtZWHaQYp8ZiHkSY/iuEG/R3B
-	 2T4WogDunVB+Gz8oLwHRPtZqogVGfUfns1mlJ0pSRDluCU9ubSmwInlIBIpU/OSa8d
-	 mDgCDgBHVMD7qr+CuWR1VnaEFAFLgXB7DRpAvWASVEyx4sIARgice47tEMGxRoB+ZQ
-	 KZ1qbQKNTuu8Y4pvF7xwW9ia7FXh71QmyOKrIfy8f6aNhuAmpK9/OTkHY26UxKHqws
-	 uTM2tgGVGUPHw==
+	b=jahS3jNNeoAOlzvjk5fC8SW14muHq8v4vY0XHTRoLbxywgQrT7UlyYUt7u4fRJgf4
+	 WE9+WICRGYSavPCO45e7OhbIE2lv9b7J3jhnLHY7daGepgJ3LPuaRe0MJX+qgVgMfo
+	 dDOCSot9MTmFx9nSZdnJ/Wi+x+obUXyIzOViZLKTIbbzRE+5c21jVqG9JgKZf/GJxz
+	 DQ2e+SlTtgbV1uLi5yH9R8VXplkgpARsvuWO4GBN9gg7wapE3mig7DjBr09w5PqwFt
+	 yFQfkxQDJT1NO43+I0Sidxrt75gbX/P4eGDrDzAd6gPa6sYnMmL9IiCKw6gNi7oF9I
+	 nVoK6D2zYrsxg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Mika Westerberg <westeri@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	linux-gpio@vger.kernel.org,
-	linux-acpi@vger.kernel.org
+	Rosen Penev <rosenp@gmail.com>,
+	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Jason Cooper <jason@lakedaemon.net>,
+	linux-gpio@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 02/10] gpiolib: acpi: Hold gpio_device reference in acpi_dev_gpio_irq_wake_get_by()
-Date: Thu,  3 Dec 2026 20:55:00 +0000
-Message-ID: <20261203205606.3905705-3-lee@kernel.org>
+Subject: [PATCH 03/10] gpio: mvebu: Clear chained IRQ handlers on unbind
+Date: Thu,  3 Dec 2026 20:55:01 +0000
+Message-ID: <20261203205606.3905705-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261203205606.3905705-1-lee@kernel.org>
 References: <20261203205606.3905705-1-lee@kernel.org>
@@ -67,76 +69,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
-__acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
-reference to desc->gdev.  Because acpi_get_gpiod() releases its
-gpio_device reference before returning, a concurrent GPIO controller
-unbind can free gdev and gdev->descs before gpiod_to_irq() and the
-subsequent descriptor configuration helpers run.
+mvebu_gpio_probe() installs chained IRQ handlers pointing to the
+devm-allocated mvchip structure, but neither sets suppress_bind_attrs
+nor removes the chained handlers on unbind.  Unbinding the device tears
+down mvchip->domain and frees mvchip while mvebu_gpio_irq_handler()
+remains registered.
 
-Expose gpio_devices_srcu internally within gpiolib, guard the
-__acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
-gpio_device reference via gpio_device_get() before leaving the SRCU
-read-side critical section.
+Register a devm cleanup action after installing the chained handlers to
+clear each bank IRQ handler before the IRQ domain, GPIO chip, and
+mvchip are torn down.
 
-Fixes: e348544f7994 ("gpio: protect the list of GPIO devices with SRCU")
-Closes: https://sashiko.dev/#/bug/linux-97d822c4-1532-47ad-ab8d-717448607bc1
+Fixes: fefe7b092345 ("gpio: introduce gpio-mvebu driver for Marvell SoCs")
+Closes: https://sashiko.dev/#/bug/linux-de993bd0-1753-40e6-bd77-aa0fb133120b
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/gpio/gpiolib-acpi-core.c | 9 +++++++--
- drivers/gpio/gpiolib.c           | 2 +-
- drivers/gpio/gpiolib.h           | 2 ++
- 3 files changed, 10 insertions(+), 3 deletions(-)
+ drivers/gpio/gpio-mvebu.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpiolib-acpi-core.c b/drivers/gpio/gpiolib-acpi-core.c
-index f94f456dbe5f..fccb4fe71e80 100644
---- a/drivers/gpio/gpiolib-acpi-core.c
-+++ b/drivers/gpio/gpiolib-acpi-core.c
-@@ -1027,10 +1027,15 @@ int acpi_dev_gpio_irq_wake_get_by(struct acpi_device *adev, const char *con_id,
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index 6c2bcc5d749c..2f0a6cecd52a 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -1181,6 +1181,17 @@ static void mvebu_gpio_remove_irq_domain(void *data)
+ 	irq_domain_remove(domain);
+ }
  
- 	for (i = 0, idx = 0; idx <= index; i++) {
- 		struct acpi_gpio_info info = {};
-+		struct gpio_device *gdev __free(gpio_device_put) = NULL;
- 		struct gpio_desc *desc;
- 
--		/* Ignore -EPROBE_DEFER, it only matters if idx matches */
--		desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-+		scoped_guard(srcu, &gpio_devices_srcu) {
-+			/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-+			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-+			if (!IS_ERR(desc))
-+				gdev = gpio_device_get(desc->gdev);
-+		}
- 		if (IS_ERR(desc) && PTR_ERR(desc) != -EPROBE_DEFER)
- 			return PTR_ERR(desc);
- 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index 22c9288fea10..8843b2175caf 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -102,7 +102,7 @@ static LIST_HEAD(gpio_devices);
- /* Protects the GPIO device list against concurrent modifications. */
- static DEFINE_MUTEX(gpio_devices_lock);
- /* Ensures coherence during read-only accesses to the list of GPIO devices. */
--DEFINE_STATIC_SRCU(gpio_devices_srcu);
-+DEFINE_SRCU(gpio_devices_srcu);
- 
- const char *const gpio_suffixes[] = { "gpios", "gpio", NULL };
- 
-diff --git a/drivers/gpio/gpiolib.h b/drivers/gpio/gpiolib.h
-index 8dd8ea747f8a..c4a390231086 100644
---- a/drivers/gpio/gpiolib.h
-+++ b/drivers/gpio/gpiolib.h
-@@ -283,6 +283,8 @@ int gpiochip_get_ngpios(struct gpio_chip *gc, struct device *dev);
- struct gpio_desc *gpiochip_get_desc(struct gpio_chip *gc, unsigned int hwnum);
- const char *gpiod_get_label(struct gpio_desc *desc);
- 
-+extern struct srcu_struct gpio_devices_srcu;
++static void mvebu_gpio_remove_chained_handlers(void *data)
++{
++	struct mvebu_gpio_chip *mvchip = data;
 +
- /* With descriptor prefix */
++	for (unsigned int i = 0; i < ARRAY_SIZE(mvchip->bank_irq); i++) {
++		if (mvchip->bank_irq[i] > 0)
++			irq_set_chained_handler_and_data(mvchip->bank_irq[i],
++							 NULL, NULL);
++	}
++}
++
+ static int mvebu_gpio_probe(struct platform_device *pdev)
+ {
+ 	struct mvebu_gpio_chip *mvchip;
+@@ -1370,7 +1381,9 @@ static int mvebu_gpio_probe(struct platform_device *pdev)
+ 		mvchip->bank_irq[i] = irq;
+ 	}
  
- #define __gpiod_pr(level, desc, fmt, ...) \
+-	return 0;
++	return devm_add_action_or_reset(&pdev->dev,
++					mvebu_gpio_remove_chained_handlers,
++					mvchip);
+ }
+ 
+ static struct platform_driver mvebu_gpio_driver = {
 -- 
 2.56.1.911.g883d8bcb20-goog
 
