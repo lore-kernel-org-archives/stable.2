@@ -1,72 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306497;
-	b=ocFVRUnRXLXK6EN+n2+QxtjokvFfwofnC53tqivsfyif7F7+zhg17zVmk1nU75ba+IPW
-	 dGLdNaHWKI4C6IXTf4bGLLEfkWfurNSJn5XPzLAgrTZQ26SaM8IDAaSIM5wPMZ3kWneZR
-	 TXPGjaztuTc5FOg+eiU/mgCnNsfuM3MqmjBylz6XR6rySOdxHihI6wc1F4ratOd9MsU+1
-	 9Z/r7Zp22UlijhFjoegxyYV+2gPVwqUWHTYCm7gmmM+NUZa6Ztm1RzHtNo7ilAg22lMEb
-	 lwmpP682agwlht0ud2xMSTdKus3LKUaudy1b0SCCU9h+umS6DzHb5bedbDfbvJtj0Ug==
+	t=1796307111;
+	b=tAUq3nfdWilaQkOS1Eg2cTwS8fB/qXh3jImtF6bcYT4Xqbs/aeeqgOPfszPDTWkpGipK
+	 pr+x130AvdVPUhzgPL9pjwKf+BmpR3EPLC9PjjMWkR97daZm+nAxKVpC/hFYRTlKM6MFh
+	 Tj6oCq+V4RzcGsQ/IGTdoQAhVgN869QAueAuDz+KeuDPxcgbM4YBsJpR8T42mTQc0YhOp
+	 CRf2wDI+Q8rzT8o9P6zgWq+1Op+fpD6pODu3zXtarLiKGcLgORUGbc640UvRgYxeIxdVM
+	 b0Wih/F8gtze15FFwsGx9BN/lsmssbBtPw0gDpWuN3ktWy3/JT50E2DXV2v9bL25bVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306497;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307111;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:X-Developer-Signature:X-Developer-Key:
 	 Content-Transfer-Encoding;
-	bh=v8Bl5Iqcb6C4QPSbdAYfIGWOtIriCHIdVreS4TDRAFI=;
-	b=fgE6p4dAhRb3kp1uigh6nxfrXGsVvFGEQApdlUzyywpgqxplndmNxLaebpV07FvBzn4/
-	 AlBGdIXMiA5Afdlr57Z28+EE0p2e6aTaeFDqiQVZ/Q0W4RyDWUTeglmbujU57XKbsf+d5
-	 VbkIjbXW7sNqngJ1DblafNAmjHsUG7B/ObYaDZyLARNEju2m15EYVe8c1ZVhppSS/HfEq
-	 gRyI8Zx7LGYjZlJNa52eJj4Sd2kaYPiHhjRM4IzlRimRW/f6OMK8DOIPMzzgvEaZgKSbb
-	 +6M6lgYfMPy/wXRcad/xgUb6Vt/VB1un0qhmMw9d8UjFLIcsDoHA6wtzY2jlcdDJCkQ==
+	bh=tE6Ccg9DdwjF0d9q6FBnvWL5eJ0uB9diUvS2zfPrMpc=;
+	b=fmZP1xKmoaaWecA4vqONYvyEFsxoOf3Dwmc7Mr7nTD9AWpH3syDyiLARXiyB8rCEbMvW
+	 lWGh47O46Ht8t7I72HbI6DNNvbEzOPQYRwZEkC71PPUs4UeK/yBIYkiI7iNg0bMYz+KU9
+	 UVgLtokW4ioNsDsq/RXHR6WE5XRVdrBXI9xwv8lY/lmH0dzTenshZlNPxDlblx0UWjSFb
+	 iQGkMLpDVVYvwMG0TBp3zJmIm/CGzwgqLly4Q7HH03G9bWw+vPPJ2JPLP0/LIp+6xfNg6
+	 I+pyHaRJaXUkMqXxcPOJtvTa/Vm3th57tMAvz4XWcbsxuIeo0No1wDXxRv41YXy8xVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=d5GsekhX;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSYdJMkI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3027D606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 14:01:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3027D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 861F8606A322;
+	Thu,  3 Dec 2026 14:11:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=d5GsekhX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
-	Date:Subject:Cc:To:From:From:Reply-To;
-	bh=v8Bl5Iqcb6C4QPSbdAYfIGWOtIriCHIdVreS4TDRAFI=; t=1796306495; x=2111666495; 
-	b=d5GsekhXV8cVL4yuefFDDNFwZvKPEp7qo6JXssRRF7NE5BzsjzjGyh5NgtbkB0BiWl5VUt+mOrL
-	DpBgPuMP4TVcoDO7kTBPWyN3pPWHaNQJxSlEBkUn4VkwhXZDw2Y69u0nS+GildiHMbBGQdjt4pIK5
-	rahx8DpL3zXuKEV4LHoLXKRloQlvlCtvKg2C8Ch50tvnvdlw4QEcvZzaHSh+OvLXKc087RZrhMOda
-	CVksxrf5aaNwGJCuq8fpjEvYJpg6emxdBV48hGqhtaSCOCK5WNqZ3KZ2LAw8v99tr6iC6L8KJpmPw
-	C0jFTheGAODsZg6Q5n3ZQ59o/I/2E9bhgnNQ==;
-Received: from [81.79.79.1] (helo=localhost)
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <tvrtko.ursulin@igalia.com>)
-	id 1xZ7NM-00000001fWa-3B0q;
-	Thu, 03 Dec 2026 15:01:32 +0100
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-To: dri-devel@lists.freedesktop.org
-Cc: kernel-dev@igalia.com,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
-	Peng Ju Zhou <PengJu.Zhou@amd.com>,
-	Monk Liu <monk.liu@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Ruijing Dong <ruijing.dong@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Benjamin Cheng <benjamin.cheng@amd.com>,
-	Yinjie Yao <yinjie.yao@amd.com>,
-	Philip Yang <Philip.Yang@amd.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 01/10] drm/amdgpu/vcn3: Fail job submission if VCN0 decode is disabled under SR-IOV
-Date: Thu,  3 Dec 2026 14:01:19 +0000
-Message-ID: <20261203140128.6813-2-tvrtko.ursulin@igalia.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261203140128.6813-1-tvrtko.ursulin@igalia.com>
-References: <20261203140128.6813-1-tvrtko.ursulin@igalia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSYdJMkI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13CC51F00898;
+	Thu,  3 Dec 2026 14:11:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796307111;
+	bh=tE6Ccg9DdwjF0d9q6FBnvWL5eJ0uB9diUvS2zfPrMpc=;
+	h=From:To:Cc:Subject:Date;
+	b=VSYdJMkI/mDgdxO+18pbiyyrxlhP5Q/TjCNL0rTJPYfDuU1jYwmhqvSHRE/V1+G89
+	 AltXHUeDzWZqIiNv+/DOWY5dg0cV/R2VLTBxr+PG2Et/WfxFjxu1MhUpz/BYWwaumV
+	 u1pcNcKEB+H2oaGQhgBYqS4+S/7ZGR8qB7PrAYIR9m4EJY5lGYXvE08yXZ6PPAW25N
+	 dyyPg/1wF+9C3WjWzKK0fH9uBW6ee5+25iCNgODF4iUhisNgc83qZ+IdYaCWqWGLxW
+	 fknVVYQnaOD07ZLyUaBWOaetlPzwSjHGSr3yCauTi+5vzgBmxREqVM0qux3w8l9kGf
+	 cC6XCTeuwRFjw==
+From: Niklas Cassel <cassel@kernel.org>
+To: Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
+	John Garry <john.garry@linux.dev>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Hannes Reinecke <hare@suse.de>
+Cc: keyborad hero <xiaoshifeng521@gmail.com>,
+	stable@vger.kernel.org,
+	Jens Axboe <axboe@kernel.dk>,
+	linux-ide@vger.kernel.org
+Subject: [PATCH] ata: libata-core: Quirk INTEL SSDSC2KB480G8 max_sectors
+Date: Thu,  3 Dec 2026 15:11:41 +0100
+Message-ID: <20261203141140.1480089-2-cassel@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,59 +64,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2266; i=cassel@kernel.org; h=from:subject; bh=XtLBWQWpUDk3FmHswRSN8147nymWL6LRAdOHZbnsJXM=; b=owGbwMvMwCV2MsVw8cxjvkWMp9WSGLIFK+b8uKtuLXna/CjzniNuCy6ylZmskYpL3Za0vV6+8 vLLmZIcHaUsDGJcDLJiiiy+P1z2F3e7TzmueMcGZg4rE8gQBi5OAZiIyjNGhk0XhAOVtkS2/rl/ eEbYvEPRFX2nGpnsDUru5HAc3td/exYjw+/nxqKe7LHdSX8Z56zdKL9t9e3VibeOPZ3WuOEmR0T Dd24A
+X-Developer-Key: i=cassel@kernel.org; a=openpgp; fpr=5ADE635C0E631CBBD5BE065A352FE6582ED9B5DA
 Content-Transfer-Encoding: 8bit
 
-So far vcn_v3_0_limit_sched() handles the harvested config and fails AV1
-decoding job submissions when ring is not available, but under SR-IOV ring
-and it's scheduler can also be disabled in vcn_v3_0_hw_init() via the
-amdgpu_vcn_is_disabled_vcn() check.
+Commit 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP") increased
+the default max_sectors_kb from 1280 KiB to 4096 KiB.
 
-In this case sched.ready is set to false, and vcn_v3_0_limit_sched()
-calls drm_sched_entity_modify_sched() with an un-ready scheduler, which
-makes drm_sched_entity_select_rq() null-ify entity->rq and the following
-job submission would trigger a null pointer dereference.
+INTEL SSDSC2KB480G8 with FW rev XCV10120 times out when sending I/Os of
+size 4096 KiB:
 
-Fix it by repeating the same amdgpu_vcn_is_disabled_vcn() check inside
-vcn_v3_0_limit_sched().
+  ata1.00: exception Emask 0x0 SAct 0x7fdcf806 SErr 0x0 action 0x6 frozen
+  ata1.00: failed command: READ FPDMA QUEUED
+  ata1.00: cmd 60/00:08:00:70:5c/20:00:01:00:00/40 tag 1 ncq dma 4194304 in
+           res ... Emask 0x4 (timeout)
+  ata1: hard resetting link
 
-Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Fixes: 564e3dcf7962 ("drm/amd/amdgpu: Recovery vcn instance iterate.")
-Cc: Peng Ju Zhou <PengJu.Zhou@amd.com>
-Cc: Monk Liu <monk.liu@amd.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>
-Cc: Ruijing Dong <ruijing.dong@amd.com>
-Cc: "Christian König" <christian.koenig@amd.com>
-Cc: Benjamin Cheng <benjamin.cheng@amd.com>
-Cc: Yinjie Yao <yinjie.yao@amd.com>
-Cc: Philip Yang <Philip.Yang@amd.com>
-Cc: <stable@vger.kernel.org> # v5.15+
+INTEL SSDSC2KG480G8 with the same FW rev has the same problem, and is
+already quirked with ATA_QUIRK_MAX_SEC, with value 8191 (sectors).
+
+Instead of adding new entries, extend the existing SSDSC2KG480G8 entries
+to also match the SSDSC2KB480G8. The SSDSC2KB480G8 keeps
+ATA_QUIRK_ZERO_AFTER_TRIM, which it previously got from the "INTEL*SSD*"
+entry.
+
+Reported-by: keyborad hero <xiaoshifeng521@gmail.com>
+Closes: https://lore.kernel.org/linux-ide/CA+Yw5V+C-Ok0OHWV-9AfbSf+EejH54Z=0aSQgmmcGKjie5KM6w@mail.gmail.com/
+Fixes: 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP")
+Cc: stable@vger.kernel.org
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
 ---
-I am not entirely sure whether this is the right Fixes: target, but it
-appears to have added sched->ready = false for the decode ring so I
-*think* it may just as well be first time NULL pointer deref became
-possible.
+ drivers/ata/libata-core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Compile tested only.
----
- drivers/gpu/drm/amd/amdgpu/vcn_v3_0.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/vcn_v3_0.c b/drivers/gpu/drm/amd/amdgpu/vcn_v3_0.c
-index 2f7d5d562cb4..4f2cb70cb55e 100644
---- a/drivers/gpu/drm/amd/amdgpu/vcn_v3_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/vcn_v3_0.c
-@@ -1902,6 +1902,10 @@ static int vcn_v3_0_limit_sched(struct amdgpu_cs_parser *p,
- 	if (p->adev->vcn.harvest_config & AMDGPU_VCN_HARVEST_VCN0)
- 		return -EINVAL;
+diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
+index d234c83e0463..cf574da88c7d 100644
+--- a/drivers/ata/libata-core.c
++++ b/drivers/ata/libata-core.c
+@@ -4203,7 +4203,7 @@ static const struct ata_dev_quirk_value __ata_dev_max_sec_quirks[] = {
+ 	{ "LITEON CX1-JB*-HP",		NULL,		1024 },
+ 	{ "LITEON EP1-*",		NULL,		1024 },
+ 	{ "DELLBOSS VD",		"MV.R00-0",	8191 },
+-	{ "INTEL SSDSC2KG480G8",	"XCV10120",	8191 },
++	{ "INTEL SSDSC2K[BG]480G8",	"XCV10120",	8191 },
+ 	{ "INTEL SSDSCKKB240G8",	"XC311102",	8191 },
+ 	{ },
+ };
+@@ -4472,7 +4472,7 @@ static const struct ata_dev_quirks_entry __ata_dev_quirks[] = {
  
-+	/* likewise if VCN0 decode is disabled (e.g. SR-IOV) */
-+	if (amdgpu_vcn_is_disabled_vcn(p->adev, VCN_DECODE_RING, 0))
-+		return -EINVAL;
-+
- 	/* wait for all jobs to finish before switching to instance 0 */
- 	fence = amdgpu_ctx_get_fence(p->ctx, job->base.entity, ~0ull);
- 	if (fence) {
+ 	{ "Micron*",			NULL,	ATA_QUIRK_ZERO_AFTER_TRIM },
+ 	{ "Crucial*",			NULL,	ATA_QUIRK_ZERO_AFTER_TRIM },
+-	{ "INTEL SSDSC2KG480G8", "XCV10120",	ATA_QUIRK_ZERO_AFTER_TRIM |
++	{ "INTEL SSDSC2K[BG]480G8", "XCV10120",	ATA_QUIRK_ZERO_AFTER_TRIM |
+ 						ATA_QUIRK_MAX_SEC },
+ 	{ "INTEL*SSDSC2CT*",		NULL,	ATA_QUIRK_ZERO_AFTER_TRIM |
+ 						ATA_QUIRK_NO_FUA },
 -- 
-2.56.0
+2.56.1
 
