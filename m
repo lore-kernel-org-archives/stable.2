@@ -1,95 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796258717;
-	b=pujrdop7/f5cPV/kNR6QKko02tAHvS74BELJNwg3LPN/J5PI0tnBVX92oiQiUU7Tg7ri
-	 jGpPXF/kAlNhPvac3qLUw60oCYWZBTS9ElTNut/PjCLcUQOpLqkpNm7F1Vrx/JM/NQWMn
-	 eXN6QhCsaYxqhDudOuUWvFxJSA7R4CGSor56s+f6HTDEWlyuIOA66X2ZTO8zahbgQgwIO
-	 up0ZveNJ+MuOaYtTzu2p7vJBZvMaBJJMSpZW69knYdqckXpAl1fVRGiQAQ1rKiUvj20Iv
-	 tDhlwneOMXpRc7s4IuX7zWuYMo+qI+0uJEM8OdcFpvnrv4UZba7jRuh3WCq6UW+EnTA==
+	t=1796259043;
+	b=VGbojjUIsm+Gk5QVYpYyFynFEzF+UcvIyCLebfhWilPkhflprmQOFvccW9SWmyMIcN3w
+	 cn5jwX+kliLj9LHfU6sw0n1Yt1k2yzoYdyoFnPkljQE/irPul7kMqbBQoscLWshraE8ed
+	 EQ8ddhGL/pOwTN4YRAy/IChJmRLKrw1Z1W3VLe6iWpugvuK7k1uip1eb777wSZ4v7axGu
+	 1QvXMxBJ/Aqsp0/tsyQJp9sflm/1mttpU1+/mmLMkUZTyRiPLuLcAz1/LJYfwMf6PeiSB
+	 PbL4XQiP59Nx5fu1SMk8RfYRY6wyZZai6nX4PjuqDg0DDtZ7FisDzcOfyvfO7dhwyuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258717;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=in0JeUcFFl/exisfhhIDXSkaR490yc9HkW0S1pX6RlU=;
-	b=wmZ8Zuz0z6tQSkWc+EpCRNy541qj69IB1bN3kbQqjjuCgpRaS7Wy0Hi+mdQKuovxnlz4
-	 jGJtKfdeSvSArQXHDT2xg6eQhRvD4EeC2bByPZ2C2LwPahBTXlrXVWs8pAv+1hkRWEVR9
-	 EozsmdPGCvpeMWJ1V8TR9T25MBL4yd/mzouvmY9IaJBbWe1aOxjqhsH1vvRXvzHHOeOX0
-	 7SZcAX/ucbnjJES/PeuhLY6C1saBgd7Xgq6bCTPFxQMoYUdn3xHN272o0+DrytHihZOP6
-	 St6EsvWGARseH1n3qzufvfEGkx34hWsGtC1S6J4fyECy00yiXLeyMA8wROr6d/lWujQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796259043;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition:X-Mutt-Fcc;
+	bh=3mhNUgxjAe7Esm704oYBRS4OaFnhCQ6tLUbU7QjqDPU=;
+	b=YsJ6zCyyAlG+z0HvQnQgfoDS2fbus2DW76zcJd8Y/neGxYgA3TglXV1ZhVnkwiMh9JBY
+	 fOlR/Ewm8VyXGcW6tmte6Cg8ZMHNpGim/0QPbRNGLFyM39OC9LW61DqLwp6//1d+noNEj
+	 qv6RzH9NN7G8C/EoCtTdYYvDEqjBGspIywIdHXhunOgjrNpmDx5CPi/oD2X/f0vy+AOyV
+	 ucDDa3cNKfrCThmTxwaambyLIv5lC8gv26CZbCgDXV5IOiO2oHu6VfKRERIyByhSTL9GB
+	 vb65yj+xgSkF0TFIAHgYMRIV9PMgVmE/Nn6OrF8rxCYoDErSoOIAa9u85/xzVx4UFVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HLmMj073;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Pn1+NP2K;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=gUIZ0mb8;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E35606A32D
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 00:45:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0E35606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B877A606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 00:50:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B877A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HLmMj073
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so9374187c88.1
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 16:45:16 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Pn1+NP2K;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=gUIZ0mb8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796259041;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=3mhNUgxjAe7Esm704oYBRS4OaFnhCQ6tLUbU7QjqDPU=;
+	b=Pn1+NP2KLLmthacon8d+IeZnvZBFE+V4smrylD8wk0zqKyo0n43P6qkeWPMF2izmH9bQ99
+	VbPhkDuknlxuRRh8VKbsouWz9RCkkKdlREU6+8KrjTqH8y9XIS7lqdoLY82p5ACBdGCoZZ
+	cxqWJjWxFnIeBYWvlqByN89GTvRt7N4=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-447-7ZYMsUc9OcGYpiMefjO0kQ-1; Thu, 3 Dec 2026 00:50:40 +0000
+X-MC-Unique: 7ZYMsUc9OcGYpiMefjO0kQ-1
+X-Mimecast-MFC-AGG-ID: 7ZYMsUc9OcGYpiMefjO0kQ_1796259039
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4ba078abd78so95570655e9.1
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 16:50:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796258716; x=1796863516; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=in0JeUcFFl/exisfhhIDXSkaR490yc9HkW0S1pX6RlU=;
-        b=HLmMj073BjKJS7oiweXH95r6nmX9G3SA9Bwxbmz9E4aVPn8GG6F6Mim8z574FJjdbo
-         LKyzWohu4NGgz+z5dsRSjZxfFWVHmLWw//wPo6s/g+7yoQ2MA49qFfBHeuH4kspHdxzo
-         BUC4fMsfFYkcAoqBUy3HqrD3uj7HQolANDQRYNQ0u0qeoSATSXJSuY1p+9qClqjqu+ES
-         U0rykqf12d36GkmrJ9nSI0MovMKAJNr844YPPf7bCLbRS+gcvqMTE3ZYeisPj+dAVFxt
-         1fdF6WGKyfs4PAXdeueVjFcYyQadbH3YBIYvw7QZ1FE2B0kAdDK4qUIj0vhxkcA5wxuN
-         xcZQ==
+        d=redhat.com; s=google; t=1796259039; x=1796863839; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3mhNUgxjAe7Esm704oYBRS4OaFnhCQ6tLUbU7QjqDPU=;
+        b=gUIZ0mb8F0YJcZBkD3jQ8pu7YISsK7FYcq1nYNKzuWnXe3FJw0JOV+P6V4MigxkEyI
+         hbSol5YV2LM60pgr1ilbSTOUlQHLAsHS2Nm+TI06lzyqI8Q4qJoURjGmXUakKP927DP9
+         26HDnR/xZ0jvrXALlt6UeaBC8n7OUZUlepBSX3nMxaHx+MoBSb8kcWePXQqFjPpufLyF
+         lamNlUgDAuS/RMlRSt4FBnESKJfo4Gi9eK+pQeXwm3OWf0U1vV/q3OJNjko+a62i0t4V
+         fFaPTqUXylR3yaTDYIK0g+BTrf+Ta3zcpRPrZI+ZVdVFzTQWgF1Sc/Z4mXvyEA+8oGH6
+         mIuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796258716; x=1796863516;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796259039; x=1796863839;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=in0JeUcFFl/exisfhhIDXSkaR490yc9HkW0S1pX6RlU=;
-        b=QWnRLm32vsdVNJzcJhECCRRWof+GnD133rsSEYg2RCBZUwWOGK55qpQyjIYiYHEQmB
-         ePyU4BOatXuQe8Hg/uK+PULOeTG8g1nqbvVYxJB0KgrwEVNWSx15YElsubGlE+ekdDUI
-         zc1QsmoQVabm4rEepcSzEWJIaCMeExypMJw21WN2oNUMRK8DYe4F8oq+7r7+81zJ1WBi
-         uZmMrFDeWy4EAjDhQqh3K0yJocLyUX71BVn1jibN2RdK5jYwuCvlxBjtkW4v94bcy6Rr
-         mCt9hwMXEhAR8+9CpDtY9WsnTfmJz7spSSpXQW9yGvqg1zGi0rA/VYXadrveTc90Jjqg
-         Em5w==
-X-Forwarded-Encrypted: i=1; AL+hErG92wwvwA9n8d7w/30xU4GLFai0eU7OutblM4i3iWtmtKzMEyLsisOjhteBEo1efkLQm978g3Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/fyGCSO9rc1lxiR8hRZySK0MPTSWQG7ZQ4x+WguiNjQBsuZytz
-	/bjMU0gl8TG2qL8qRXb4aKhHmkmVr46SC4oUq7gs/eRMIPwzR3me7O2w
-X-Gm-Gg: AZFdTZfkZTW1aVJaGDkSCmr649UY40UWILVAxbyIGNZCBPNHRN8ljofXbDaotx1+67H
-	RdFwIzFpTOyzJVSxEkhJSjYDSaIBFSjN9INel8Gu4uLvaxw2wgKdw7Ki250hNpOuxB9u3Qi8TNI
-	40Kwf3NyBE9dDofXf3/lP16ogf44OoDdgzbR4yceiTFlDe++fzNenOMMo5d4hLvMGzjVTFTFkjb
-	gsgaTORYKMTFhZl30j5pFYxOMQmYNsuPP0tAC7ZOkllj2pFOLbcZmPwXtTzU2P4USPzazAmPO8b
-	ZObwPkqFoQuMTiWL4DS8KqDQsf/7pO57/OCrSoB0mnABFs6pQ35ycNyYXGp224f6DGIe4PY/5u/
-	0fykyx7ZLTKZUADlBYh1QndeERxf6AP1y8K9Kz9XdWHdA9qlaqlS5qnQGkENOPLRjTLRLuNL+ra
-	or3uwreh7p9nZD3r/SCZXLGkcxH6SbjtCYF1jIl2Z4U/tPD/I4L0FW3LhhFqU7v8Y4nMR0F4iaR
-	RsHU0l6bPLwCsKtoMCq/a/orcblCFRMFpn9DCXhjeFLUX8NafkF464Af49qKegILpD12s56EhYt
-	Tj5jwYWG+SobRvVnzCqvROG0uG17rWvgehIWnJNtQVVp4oPO7yjYMEl2E85DRu+ew1IwjHiJRBV
-	vlcwocDGFto7NUUA+ldF8GYldLA74tqoGh17l8rYmudSf0l/gsFjd7znntGO47rAggxzP4zfNTE
-	VJ1+iOF1cm7unhUadJYneXiKM=
-X-Received: by 2002:a05:7022:5f18:b0:1a7:7160:ffc8 with SMTP id a92af1059eb24-1b55687ea53mr34533602c88.10.1796258715635;
-        Wed, 02 Dec 2026 16:45:15 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385c6830815sm110860772eec.20.2026.12.02.16.45.14
+        bh=3mhNUgxjAe7Esm704oYBRS4OaFnhCQ6tLUbU7QjqDPU=;
+        b=hsihDSGr8MY6PnF3snJdlUgZy1bLDaaHTm7d74950LR73lHasF0RFlBINrjyNZeKCz
+         Fr+Yfvf1vX5RYbgs3TcP7Tput4k88P+XmJr5JRHNkPruhBZThxRWs6kW9JR/V6aEmWxs
+         FfI+U7CJi+Tz0MtIMvOpQ0c/XxY620FbllQgAxm5WLRGoIuwmpvtfbBMt+lW7+bilIsl
+         SSilqjOTfdkkAT7LLDV9+YiL2NWVDVqBJvpeLrvkEEJ5BWc2zSym87Qx5ZmHhrqWEoMP
+         SyiLaxMXz5w0UcDIfnOHO4CjPC07QB2dtU5BUBSeAa67xd1LkfS//wmaaiKxlvaroIvH
+         UFvw==
+X-Forwarded-Encrypted: i=1; AL+hErFXwdfF1jLdBjsXI+ffs34wwKFDMspJ6psuwz6OKv5tPxR/HHtbscg3yb+8zM9XtoRRroiEXaQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8dJaexd9XxWSgDL8JGFMAu0s0NG/6SBFpwMwBOyIIBR4ZIUfpx
+	lQ2TFU4KwQP5N28Fp4vUqLOq59Umc1u5POpD+82JQHyPOwexRLGLFCxTSVLsjduPN72uKoDpswY
+	bcevy63uwU/0ehNlsyVCCvEZ/YUSCVZPmiRWu1U9Nfi+Rn9N4H5Fr+V3L/A==
+X-Gm-Gg: AZFdTZd1Qz0ZAihDg8RFOgmAbhfqneXJKQxf/1d/hcvD1AUP4sQbAOZrrr66Ddy8MA0
+	JZaFsc2nsta8F+iIT3l4WaLvoxtdhjpx18NPapbd2X7mLXpR/8Un+JEcv6WQL+WDo4DyK6MOUQP
+	eYYxSroH/Z5JWu2qlMhHOcAFUZz+/O7YVTUiMYXhjuB8393lBtJzvZMpab1ygevxHroia6k4++Y
+	d+Ua9o+x/joEmXXIyyd21IowRwwgmtB06naIIqHsNt+HoTPorStF9sUh+m35VdBYSE0xxlRMX7R
+	+q+S6t8KeDXRS9OpMkGwLWMXjOzCD5xci0aLcrnmXKh0rQKnX2yXabXd9nHP4BjWJONJzL8sKnI
+	8TPZAZcIWD6GPb8HYzLZzAmbvMdgSResztZphkKiBFA==
+X-Received: by 2002:a05:600c:6749:b0:4bb:8508:7fb3 with SMTP id 5b1f17b1804b1-4bb8881c3b3mr756265715e9.11.1796259039108;
+        Wed, 02 Dec 2026 16:50:39 -0800 (PST)
+X-Received: by 2002:a05:600c:6749:b0:4bb:8508:7fb3 with SMTP id 5b1f17b1804b1-4bb8881c3b3mr756265525e9.11.1796259038581;
+        Wed, 02 Dec 2026 16:50:38 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe008d0c8sm29315715e9.6.2026.12.02.16.50.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 16:45:15 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: linux-kernel@vger.kernel.org
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-	egc112@msn.com,
-	Rosen Penev <rosenp@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Wed, 02 Dec 2026 16:50:37 -0800 (PST)
+Date: Wed, 2 Dec 2026 19:50:35 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux-foundation.org,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	bioloidgp@gmail.com, eperezma@redhat.com, fadouse@pm.me,
+	jasowangio@gmail.com, minki@morningstarsec.dev, mst@redhat.com,
 	stable@vger.kernel.org
-Subject: [PATCH v3] nvmem: brcm_nvram: don't cut NVRAM data shorter than its header length
-Date: Wed,  2 Dec 2026 16:45:13 -0800
-Message-ID: <20261203004513.109717-1-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
+Subject: [GIT PULL] vhost: bugfix
+Message-ID: <20261202195035-mutt-send-email-mst@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,63 +114,33 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Mutt-Fcc: =sent
 
-brcm_nvram_copy_data() sizes the data by stripping trailing bytes that
-equal the last byte of the region. NVRAM content itself ends with NUL
-bytes, so when the region is padded with 0x00 instead of erased 0xff,
-the loop also strips the end of the content. Since
-commit a67e2c323a47 ("nvmem: brcm_nvram: fix out-of-bounds access on malformed flash data")
-the header length is checked against that size, and such NVRAM is now
-rejected. On an ASUS RT-N16, whose CFE pads NVRAM with zeros:
+The following changes since commit b31ad78b6fc87209556621f615020fc02390f005:
 
-  brcm_nvram 1dff8000.nvram: NVRAM length (2600) exceeds data size (2596)
+  virtio: Release the OF node when unregistering the device (2026-11-30 10:39:43 -0500)
 
-Extend the data to the length in the header when that fits in the
-mapped region. The buffer still covers every byte the parser reads,
-so the out-of-bounds protection is kept.
+are available in the Git repository at:
 
-Fixes: a67e2c323a47 ("nvmem: brcm_nvram: fix out-of-bounds access on malformed flash data")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- v3: add Cc: stable@vger.kernel.org
- v2: remove Assisted-By tag
- drivers/nvmem/brcm_nvram.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+  https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
 
-diff --git a/drivers/nvmem/brcm_nvram.c b/drivers/nvmem/brcm_nvram.c
-index 1935fe64e7ae..e0ed18890f83 100644
---- a/drivers/nvmem/brcm_nvram.c
-+++ b/drivers/nvmem/brcm_nvram.c
-@@ -66,8 +66,10 @@ static int brcm_nvram_read(void *context, unsigned int offset, void *val,
- 
- static int brcm_nvram_copy_data(struct brcm_nvram *priv, struct platform_device *pdev)
- {
-+	struct brcm_nvram_header header;
- 	struct resource *res;
- 	void __iomem *base;
-+	size_t len;
- 
- 	base = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
- 	if (IS_ERR(base))
-@@ -89,6 +91,16 @@ static int brcm_nvram_copy_data(struct brcm_nvram *priv, struct platform_device
- 		return -EINVAL;
- 	}
- 
-+	/*
-+	 * NVRAM content ends with NUL bytes, so when the padding is 0x00 (as
-+	 * written by CFE) the loop above also strips the end of the content.
-+	 * Don't cut the data shorter than the length in its header.
-+	 */
-+	memcpy_fromio(&header, base, sizeof(header));
-+	len = le32_to_cpu(header.len);
-+	if (len > priv->data_len && len <= priv->nvmem_size)
-+		priv->data_len = len;
-+
- 	priv->data = devm_kzalloc(priv->dev, priv->data_len, GFP_KERNEL);
- 	if (!priv->data)
- 		return -ENOMEM;
--- 
-2.56.1
+for you to fetch changes up to 700737df3b825a1b9d0724acfc62b177f1e723df:
 
+  vhost: reject used ring batches larger than the ring (2026-12-02 19:48:05 -0500)
+
+----------------------------------------------------------------
+vhost: bugfix
+
+Another high priority bugfix. Working on more.
+
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+
+----------------------------------------------------------------
+Michael S. Tsirkin (2):
+      Revert "vhost: split out-of-order used ring batches at every wrap"
+      vhost: reject used ring batches larger than the ring
+
+ drivers/vhost/vhost.c | 27 ++++++++++++++++++---------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
