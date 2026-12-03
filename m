@@ -1,59 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.124.96
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295314;
-	b=uBB2R773uqbSK55kZKW+k0CRbiBA3SlvmBnVyfNdOt6IGRIfBXZEB2CSHgGJ+xXZ70YN
-	 FEKHaCZs/lArlcskw7Q7WeXvuYTr82rWwoGUkUqnHUhHqATLYReT9DBCxJVukOfFCb5mS
-	 W8zhUf+qoXLPjPo7eW9UJ3qGuBbRT/XwEbUfb+fmK2I82TuGtajQ2h9M0hcIsLqzy1bBJ
-	 QZsw34p1AqsR35Skmn1gm6Mz8tjpcEpeoEo4SlqLbF6uA49FN1+i8kj+BLDeoT/2BfcfI
-	 5FqEeRaipdzge9AMMZwhm1Kc6rkQXXNkBZoT309hcqQQpUZkYsySiNpnnA1+UzQOAYQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295314;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=k2vofVI08nYuxo+x2JOoVA2efw+uSSZ7fbRnmPhAmbI=;
-	b=XSZRndIGLh+lMGXl4KwMCMU3mF0713T0+CO61+OsWNtQIARzqoco5NulNuUlEif1QZGu
-	 QAJuVVxvC7DmZq6ajpRTM9+dnrrLJSJL7KKpJeBHCg3FUW48TLp/YdhiNizUiS4cCK2ZJ
-	 0XfNGM+SjLFYbVg7cj+X6KuKPWGClkX9L0fmBLZwlrS+3qNpCuF56FzEPHDwKiAQv+/Q6
-	 y/SQit4DW3glcuUayD+kLJGojljDTCqredRL6uRhURfs/xaxvYfkuHKM66UOh+QMdDqut
-	 Kx7lrU5hflF7y2cExKH1mn8LaimHfU/kGD3OBzH/B54LvNXKICUvxTk2xoRBDZoIpdQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex.ru;
-	spf=pass smtp.mailfrom=yandex.ru;
-	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=v3eUxDu7;
-	arc=none smtp.remote-ip=51.250.124.96
-Received: from forward100a.mail.yandex.net (forward100a.mail.yandex.net [51.250.124.96])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796295325;
+	b=3zoIL5SM8QrPGZxNKnUhK62FjmSf7pNnnav4JpcD0WFHj8UQnws2JP5h2I4WreNWALCB
+	 OpcvhG1bnWGOHuEW37PdK9DHYsjycZL/pw5gMEblLbQ+4plk2Mj18OpElLXaPhnuXxOHh
+	 AtHhfDvbqq9TvHYQsj4+HIxbijB6ydIk7ksyUuPvW+VOwqcPmhbF5BmjhDJu56H3NBeGM
+	 Zp3FhYC8Lvak+e/ojndHIh8i9ic8Sufh4/hozw5rwiLtYFL+pV5bmd4cd44YWdC2AOALM
+	 Vm4n2y2xBJVGO18TJkNlcjsAhawOE5aPDWn8v+0IaDmWr1axM7vLVhAHpbr0qd/+UZw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295325;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ru4w0MvEwgf2ly10K8e5spwOaASW+ewFboWfRcTLjBE=;
+	b=p9e8Z0RnUdNO77arpH/1U31L2a1eO0binBKAW/4HUbmpYaHydQBdkaVUk5AE/SsET/Nu
+	 RzCF8qj0aAwkqQKeZlVCEEELifNSBmFAR4zTnYyDX0BsfxySJyFxD8qfqml1dGoR7kkZY
+	 sLoGENavu79/OxXcrWy45WKYm/6Zhl4IzhxfptsfX3dzde58uzAZSqBWL6yRvYok14VEo
+	 8S7ampcaboKHirjhDeJSkWEaT3umo06f/7NWSBAcWR01HoaDOjrQ+HjprNEJeDbaVNHHu
+	 fdus9MDQ+SkXYA3VAob4f9bdjiKR/5OsLXqNcp1K+iyFQC+Bd4F71trCISrpNo1f3gQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=renesas.com;
+	spf=pass smtp.mailfrom=renesas.com;
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=FGRiVcBD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.68
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011068.outbound.protection.outlook.com [40.107.74.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B517606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 10:55:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B517606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32A9E606A322;
+	Thu,  3 Dec 2026 10:55:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32A9E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=v3eUxDu7
-Received: from mail-nwsmtp-smtp-production-main-67 (mail-nwsmtp-smtp-production-main-67.yp-c.yandex.net)
-	by forward100a.mail.yandex.net (postfix) with ESMTPS id 81A7DC042F;
-	Thu, 03 Dec 2026 13:55:03 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-67 with ESMTPSA id 0tJZUJ8W6Ko0-FQQZ3Ex9;
-	Thu, 03 Dec 2026 13:55:03 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
-	t=1796295303; bh=k2vofVI08nYuxo+x2JOoVA2efw+uSSZ7fbRnmPhAmbI=;
-	h=Message-ID:Date:Cc:Subject:To:From;
-	b=v3eUxDu74iUp4lB3LeK6k4jUhAMtT1YdE7bUaNWNb6XtfgZmZ2zlkZJ/clMdcANkU
-	 es1l5dX/u1gOQm+W4gh2N9/t/E0CdbaCekSmV0wBtiyhmhcjHdlZOjXLQ2+xJOEcFP
-	 HA2UJFKFnuP06L+yjRFbG2VQMR2RgxNXYAHlKqmU=
-Authentication-Results: mail-nwsmtp-smtp-production-main-67; dkim=pass header.i=@yandex.ru
-From: Dmitry Antipov <dmantipov@yandex.ru>
-To: stable@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: lvc-project@linuxtesting.org
-Subject: [PATCH 6.12] mm/slab: Allow cache creation to proceed even if sysfs registration fails
-Date: Thu,  3 Dec 2026 13:55:00 +0300
-Message-ID: <20261203105500.1097034-1-dmantipov@yandex.ru>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=FGRiVcBD
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NwOiCRgrVZqSAG6iz0dMCJTj7W1U/4KHk5Kz+hrORJvu/hI3GtVqVSzCwoyKPweGeGVHIJy9Cgs3n4Jdaxcfd9uMXZbaeCsJ7p/uJTC7A7U9muZeITH7k0kXIpVEj7RQopYlRT/9daMPDB3xR8FXDCZlf4t5MRhqdb9m+Dq5qZbxsL4QTv+a8An1e+EX6SHi2GrpJfWLU3wo+XBvXoxWYsW6SRtHxzGvAoAU5kvKNzbUeYpBmQwWYGkUOtrRpx0Mf+xB8BLwzK6sPfjTkWS3BUZ9JNUtCSHaVTBLpBTZFmcwngDs3dgpJWK+ZSsrASgbH3XdGIQ3ndhU35WlrIYvmA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ru4w0MvEwgf2ly10K8e5spwOaASW+ewFboWfRcTLjBE=;
+ b=iNFMfreG9zCYtQKzbeygm4H9EqsToDlDclTzFtriF8GU0Bjuq1UKXPMJbD+10er5Km7igdIh6rG+1P3yxH9iMvpqPfrdcB4/9SH+xAU/6a13BpUZ2zZ7OWiir14UewV0L5xcSNqV36IgY2HNSbdnkzvthZPBjJbyvPEVh96xlNLNPXGcnDAdVYC4MbzEuOXXFmOG0nsV50uj+HAFtQ9Y3jEfnzWIBbhUr3WOgWVLvhgMBPD/RADtVDBQDPqP7WQrsfGZ6wK3KHrrMMLtfyyUVj0q9XPUSYRu1O2y+F7KhxuWIGbfp5fQwfqj6nTl3WLfRdnVrCTwN5zV+0O9iXTJaA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 8.62.32.50) smtp.rcpttodomain=bootlin.com smtp.mailfrom=renesas.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ru4w0MvEwgf2ly10K8e5spwOaASW+ewFboWfRcTLjBE=;
+ b=FGRiVcBDwZXnqzqfilrTyqipRf0IlXglVEl7Ip5fsQDLa1nCPYVJnptVtWrk28NwH6FgexnGKbOzznXz3yrmxIo3WlVfTvFQTjIIh/4xwmpyOl1kMiU60Usxc3GGh4uNeLVxte9bwSmGrVWWqQxCeLkDaWgd4PrXaOkQnT3bcfg=
+Received: from OS7PR01CA0213.jpnprd01.prod.outlook.com (2603:1096:604:252::14)
+ by OSZPR01MB9548.jpnprd01.prod.outlook.com (2603:1096:604:1d5::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 10:55:16 +0000
+Received: from OS1PEPF0000D20F.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:604:252:cafe::44) by OS7PR01CA0213.outlook.office365.com
+ (2603:1096:604:252::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 10:55:16 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=renesas.com;
+Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
+ 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
+ client-ip=8.62.32.50; helo=ejcrelay005p.adwin.renesas.com; pr=E
+Received: from ejcrelay005p.adwin.renesas.com (8.62.32.50) by
+ OS1PEPF0000D20F.mail.protection.outlook.com (10.167.240.38) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Thu, 3 Dec 2026 10:55:15 +0000
+Received: from [192.168.1.82] (DEU-5CG4161SZR.adwin.renesas.com [10.226.92.194])
+	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id F0222300064F;
+	Thu,  3 Dec 2026 19:55:10 +0900 (JST)
+From: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Date: Thu, 03 Dec 2026 10:54:36 +0000
+Subject: [PATCH v2] i3c: renesas: Fix MDYAD(x) field length
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,128 +100,96 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-divo-ssgrlpcsrc-2966-i3c_mdyad-v2-1-04fc63ce9863@renesas.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OQQ6CMBBFr0K6dkxbYw2uvAchprQjjBFKOthIC
+ He34AVc/MVLft7/i2CMhCyuxSIiJmIKQwZ9KITr7NAikM8stNRGSanAUwrA3MbX6Dg60KUxQCd
+ 37/1sPcjGXqRypfW+FFkyRnzQZx+o6h/zu3mimzbr1uiIpxDn/UFSW+/vsaRAgdZnmYPGa3mLO
+ CBbPrrQi3pd1y9Zk6pu4AAAAA==
+X-Change-ID: 20261001-divo-ssgrlpcsrc-2966-i3c_mdyad-0ba701c9add9
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+ Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Frank Li <Frank.Li@nxp.com>
+Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, 
+ Diogo Ivo <diogo.ivo.sx@renesas.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796295309; l=1580;
+ i=diogo.ivo.sx@renesas.com; s=20240529; h=from:subject:message-id;
+ bh=CGijNipb909LLi4NlgqRmDT6bNJazj8bG902oYPc4J4=;
+ b=Kd+k85UL+LGM6uXGXjcjsHR1PYudnPQt53l+EYjEK1g6jjr3qAjNWuQwClh6jZLjm5bRUDJWD
+ 6NpNOQqLx/wBT73X+91Ho3S/z+K5UwLm75T7CemSDD7xzgODl34zwQO
+X-Developer-Key: i=diogo.ivo.sx@renesas.com; a=ed25519;
+ pk=BRGXhMh1q5KDlZ9y2B8SodFFY8FGupal+NMtJPwRpUQ=
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS1PEPF0000D20F:EE_|OSZPR01MB9548:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5be05169-3ce5-490a-e57d-08df512be9b6
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|10067099003|56012099006|261021121427099003|261102123227099003|261026121527099003|261021123027099003|261009223027099003|261009221227099003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	SUJZpHjdnJjJ3SJ03yRraLEvk40CgQ0rg/e4hk34nA7tj9abL7OiniZDrZRew4xhBEThHS9HLsYX5wt9LbzeO0/hyO1v1DAYfbf//JaHubLBhdkK13YwK2ZiHpyZSqriE173JsEtrvcte4XETfvZY5DDnqxrODKAT3X0pgKCajW5DxroaTWl46ZukXvzpK5I21Zp6wVROVV5+fD5RIp00IWMsx+adkKqG6IeBz+sPu+ptnRsEHxUJwH5y3J1mxL6A9KeJtItt8UoWG5m8oiG7iE95QXxIwnmE1XkgcJUPJ4rD7R8KmBabUo9EY/mg8upGEpVxMHoSUIpv67LVXgRmGAoEmws+hqvOnhRIB09UEmsfoZIYUmMbbdSZg5awWfYg2oJe/t6Y6kPrGkJONVqojth8sQytsODVkNEjj3xtabV4pBMHP3inYssZT610Bhhm11OQ3pk55EdQ3Ll0eLPUazHuPzGbelofKtD94Ut9Gi8qYlKiH1UILrHuL3wMf9TSCl+v6EdnUqEMWbWHxPMNmqWLh2PgJxy6SKQbYe33qG7OFTwyK7S9+EuPmleEvatx7L9hBzKrRX9aDlNp+WsZRB2Ll8gSWhe4oXFB86vCy7UHoaJn8vDfMLrLqidAx+Tc0seDn0Ses88x/cW5uDNBw==
+X-Forefront-Antispam-Report:
+	CIP:8.62.32.50;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(261026121527099003)(261021123027099003)(261009223027099003)(261009221227099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	AWKT4kah7sk2ST0ZgK7czvdAKzJRG/SMY1k2cJDId8SD7MLpH49x8totedN8imtWSWcs5wIZWT0pWl0PCKGSEuEmEoH4dIQbDv1mGKmaJSOdDUNq1VLBy8P4fqGZJmvKNCrWa/ifYt8gu1wKYZZCtBG+U8zQ8U3vi5kN+NXMUb8/ZCnzw648D+aiMra7kqC5aXUb66nRxE4ASxEwZOt6qpDhfyoYxlYeVyY5O/xeH1i7VgUGYIzavKNIOfEZ6o1FCT6LgBHEGcdtce4HRELSDYEKxa63jFP+vOu5DIaYv6/GUEgY11PSOi49idypSJ61RV5U9SbCQ9CC5nhDtL9O8cLE86211HXkuhmZtUTXs0uV/6CgiT2i01UKFB/AiMuX8pZFOerxK+5uhoJ0AiCa0h+WHzT9HtLZGV1PqMSnqiG6DUxLvlpIClf1w284/Ew/
+X-OriginatorOrg: renesas.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 10:55:15.5779
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5be05169-3ce5-490a-e57d-08df512be9b6
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay005p.adwin.renesas.com]
+X-MS-Exchange-CrossTenant-AuthSource: OS1PEPF0000D20F.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSZPR01MB9548
 
-commit 2420baa8e0460b1c35008d6bf21b4e6bff023867 upstream.
+Fix the length of the MDYAD(x) macro to be 7 bits as it represents an
+I3C address, which is 7 bits. The length of this field was confirmed on
+the documentation of the RZ/G3{E,L,S} SoCs.
 
-When kobject_init_and_add() fails during cache creation,
-kobj->name can be leaked because SLUB does not call kobject_put(),
-which should be invoked per the kobject API documentation.
-This has a bit of historical context, though; SLUB does not call
-kobject_put() to avoid double-free for struct kmem_cache because
-1) simply calling it would free all resources related to the cache, and
-2) struct kmem_cache descriptor is always freed by cache_cache()'s
-error handling path, causing struct kmem_cache to be freed twice.
-
-This issue can be reproduced by creating new slab caches while applying
-failslab for kernfs_node_cache. This makes kobject_add_varg() succeed,
-but causes kobject_add_internal() to fail in kobject_init_and_add()
-during cache creation.
-
-Historically, this issue has attracted developers' attention several times.
-Each time a fix addressed either the leak or the double-free,
-it caused the other issue. Let's summarize a bit of history here:
-
-  The leak has existed since the early days of SLUB.
-
-  Commit 54b6a731025f ("slub: fix leak of 'name' in sysfs_slab_add")
-  introduced a double-free bug while fixing the leak.
-
-  Commit 80da026a8e5d ("mm/slub: fix slab double-free in case of duplicate
-  sysfs filename") re-introduced the leak while fixing the double-free
-  error.
-
-  Commit dde3c6b72a16 ("mm/slub: fix a memory leak in sysfs_slab_add()")
-  fixed the memory leak, but it was later reverted by commit 757fed1d0898
-  ("Revert "mm/slub: fix a memory leak in sysfs_slab_add()"") to avoid
-  the double-free error.
-
-  This is where we are now: we've chosen a memory leak over a double-free.
-
-To resolve this memory leak, skip creating sysfs files if it fails
-and continue with cache creation regardless (as suggested by Christoph).
-This resolves the memory leak because both the cache and the kobject
-remain alive on kobject_init_and_add() failure.
-
-If SLUB tries to create an alias for a cache without sysfs files,
-its symbolic link will not be generated.
-
-Since a slab cache might not have associated sysfs files, call kobject_del()
-only if such files exist.
-
-Signed-off-by: Hyeonggon Yoo <42.hyeyoo@gmail.com>
-Signed-off-by: Vlastimil Babka <vbabka@suse.cz>
-Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
+Fixes: d028219a9f148 ("i3c: master: Add basic driver for the Renesas I3C controller")
+Cc: stable@vger.kernel.org
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
 ---
- mm/slab_common.c |  3 ++-
- mm/slub.c        | 23 ++++++++++++++++-------
- 2 files changed, 18 insertions(+), 8 deletions(-)
+Changes in v2:
+- Rebased on top of i3c/fixes
+- Collected R-b from Wolfram Sang, Claudiu Beznea and Frank Li,
+  T-b from Wolfram Sang
+- Link to v1: https://patch.msgid.link/20261001-divo-ssgrlpcsrc-2966-i3c_mdyad-v1-1-2250225e6d20@renesas.com
+---
+ drivers/i3c/master/renesas-i3c.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/mm/slab_common.c b/mm/slab_common.c
-index 12d0f5a2b9ff..a0e1634777fa 100644
---- a/mm/slab_common.c
-+++ b/mm/slab_common.c
-@@ -264,7 +264,8 @@ __kmem_cache_alias(const char *name, unsigned int size, slab_flags_t flags,
- 	s = find_mergeable(size, flags, name, args);
- 	if (s) {
- 		if (sysfs_slab_alias(s, name))
--			return NULL;
-+			pr_err("SLUB: Unable to add cache alias %s to sysfs\n",
-+			       name);
+diff --git a/drivers/i3c/master/renesas-i3c.c b/drivers/i3c/master/renesas-i3c.c
+index 28c0927a0179..8b264f72e55c 100644
+--- a/drivers/i3c/master/renesas-i3c.c
++++ b/drivers/i3c/master/renesas-i3c.c
+@@ -37,7 +37,7 @@
+ #define  BCTL_BUSE		BIT(31)
  
- 		s->refcount++;
+ #define MSDVAD			0x18
+-#define  MSDVAD_MDYAD(x)	FIELD_PREP(GENMASK(21, 16), x)
++#define  MSDVAD_MDYAD(x)	FIELD_PREP(GENMASK(22, 16), x)
+ #define  MSDVAD_MDYADV		BIT(31)
  
-diff --git a/mm/slub.c b/mm/slub.c
-index aeb9fdd76ef9..d0112638df7c 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -6131,15 +6131,18 @@ int do_kmem_cache_create(struct kmem_cache *s, const char *name,
- 	if (!alloc_kmem_cache_cpus(s))
- 		goto out;
- 
-+	err = 0;
-+
- 	/* Mutex is not taken during early boot */
--	if (slab_state <= UP) {
--		err = 0;
-+	if (slab_state <= UP)
- 		goto out;
--	}
- 
--	err = sysfs_slab_add(s);
--	if (err)
--		goto out;
-+	/*
-+	 * Failing to create sysfs files is not critical to SLUB functionality.
-+	 * If it fails, proceed with cache creation without these files.
-+	 */
-+	if (sysfs_slab_add(s))
-+		pr_err("SLUB: Unable to add cache %s to sysfs\n", s->name);
- 
- 	if (s->flags & SLAB_STORE_USER)
- 		debugfs_slab_add(s);
-@@ -7209,7 +7212,8 @@ static int sysfs_slab_add(struct kmem_cache *s)
- 
- void sysfs_slab_unlink(struct kmem_cache *s)
- {
--	kobject_del(&s->kobj);
-+	if (s->kobj.state_in_sysfs)
-+		kobject_del(&s->kobj);
- }
- 
- void sysfs_slab_release(struct kmem_cache *s)
-@@ -7238,6 +7242,11 @@ int sysfs_slab_alias(struct kmem_cache *s, const char *name)
- 		 * If we have a leftover link then remove it.
- 		 */
- 		sysfs_remove_link(&slab_kset->kobj, name);
-+		/*
-+		 * The original cache may have failed to generate sysfs file.
-+		 * In that case, sysfs_create_link() returns -ENOENT and
-+		 * symbolic link creation is skipped.
-+		 */
- 		return sysfs_create_link(&slab_kset->kobj, &s->kobj, name);
- 	}
- 
--- 
-2.56.1
+ #define RSTCTL			0x20
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261001-divo-ssgrlpcsrc-2966-i3c_mdyad-0ba701c9add9
+
+Best regards,
+--  
+Diogo Ivo <diogo.ivo.sx@renesas.com>
 
