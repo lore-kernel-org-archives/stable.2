@@ -1,47 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796331005;
-	b=P0q02kfDJWItMnTbcBtuIBPKApOLkwy1PYFENwMmXOC2ajSylKcm92BP+L98CntkU7oS
-	 7xxlzZy1FM+UEdeen3UFwXlwjdl4eQw1KHrj0XnEKiLjBjSitzLrMYXXoPHmHIJ1TQknH
-	 4bU6tCeCLGr50j9U49O57o98oRW0A9YXpMEuAEMZ/wYR6R4kooSC+N7OUseALzBPI0wcQ
-	 sWFc3YT4AGAlgitIV5euGjRlTtl59JG+UkfKvSlc1DrvKSBuVsDNscFaGAKNhvMYumVZb
-	 hut9wEcbvhZ4yCgeTQoqa0kHRBGAkXQlMz6HSVu6WKEto6I2DcJiX0yNFCslirAA3PA==
+	t=1796331197;
+	b=ht6MZ2xgrVxP8K3KiSLjJ/7pdL1MkhgFB6PVf5F/1zLV2F6hoqt/zlF/ddPrZMKMniDp
+	 lI9yE7sXty/iUAsMsQjCZUaVsK0STS2rM15jNarvOCn8wC81rS4b4FfAU+G+sb1p3O1bh
+	 Oko0tOuOxiQSBqVgz/JCK0oOLqMH1WEG/gDEOyqEB+hIhVDUu+70Who9DlcxhwCLnBGtf
+	 0b8Py5IN7IJKdaoILm8vCLe5JtVZHnGaoW2BuhkkjHjt8NpNQ43cue0ND+yPW+4euLnEK
+	 MfE3A0UCec5KHQ0PLms8Qc8vDgaVZaMjxkOgdQFEngOJRsTY3NFre+X0TbIOCqivmcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796331005;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=lQDmShcoBFxEm0SimBxtrIrN58eoL4JI1Mh3muWhzr0=;
-	b=RS8Tq1aouiZtJAijLMT1Qh+RplZ+quF4nI2Ns+cIp0yH5YSeA4xW50JiqjCJl/fz8bNP
-	 OT3nx+O6I6hEZLJ+qNcUJ/+zHMidPc89A4yvi1qdL8ISh0o8gptV70h+xf0QYL9YcMOsh
-	 sj6aJYRI56aOoqJ09AlQkLp/8KYVQzyOAzTibdkbSkup6wYgMixVZZPOxX6O0abPRilr/
-	 flhPJhv2qmiGYiH6+3B6TN7aHgewUXus+0IGv1rIFkTRnHZbfEp7VRAgwy1k966R6IIcR
-	 nWsYf57fQ2YqZrkwwm/vi1ZWs9Oz390bBTjlWTduF7zbGI0FPci0PuP1/TNO7tNEYEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331197;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=klqKLZblWbAehUXqmiPJ359VVKgGXjHeFNkWsZ/+b0k=;
+	b=DNo/vyj3nkVFP6gZk3rXc+F2N78U18P5YBGHaa7DfdoxwchE5X9mR+shk8UkaJojPk+b
+	 ye4OkBfBkmzV2MLCzubHrmEx6sYuxFhhggwMdnB+YrAEZrmXwurS2kd3l9s3RIzlo1ucJ
+	 YImQzycTz+uhMkgt9vFKgC9PJjMj0ZXK/ABO8e92pzWU0iShvrSUVKtQnZkfEOUS/+X4M
+	 g9Dq3Qo2wo/o4CctwimbprrpxZUEkC2Nb3jzVsvpZoWu95SmG7vAP/aP+dwUqGB48IYsU
+	 Ek9ew4AuAig3fx+tuAjervkIawXWTjpkCW+9Q0gTScSgNH+m/4MvGkNRO5BmfiIE8pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5n3UADV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=hmf80CBf;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB7DB606A322;
-	Thu,  3 Dec 2026 20:50:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21DB3606A322;
+	Thu,  3 Dec 2026 20:53:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21DB3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5n3UADV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 025DD1F000C2;
-	Thu,  3 Dec 2026 20:50:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796331004;
-	bh=lQDmShcoBFxEm0SimBxtrIrN58eoL4JI1Mh3muWhzr0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=X5n3UADVA3xyMP0/IgHcIQp2UcSSjzYJnLowHVZEPeWQCM9u/H7dvRHJrpOyIvOBP
-	 Kq7N3Z1srr8NKWVGExHujn7awIdi35MtGCNmVasyC4BLphir+9RkNHqQMqRn8fmaiu
-	 ZKrlQMLlte51I+CP9Qns+vviLMu/ZNQDiqpuFKoRTPlxtYUSVKHkwoDQ5fd4XRDGT/
-	 LV4mxtxpMQhiGFi52zUavoPcW4Laqpn5U5GfXlTdQ6c+5+JFypfWVpFk5ifi5ahjtJ
-	 Jvxj/X1AL48aaHpJ/feJuF1fgLbLDrdo0CFSApuXM1IGzELRr7XMtvnQtSI5wcdDIS
-	 IYBFKI7iuRV2Q==
-Message-ID: <f626a956-8ca4-4ae3-b27a-f0e8a36213d8@kernel.org>
-Date: Thu, 3 Dec 2026 14:50:02 -0600
+	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=hmf80CBf
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id C1B6E40E023A;
+	Thu,  3 Dec 2026 20:53:07 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id U0hIhrSg66bQ; Thu,  3 Dec 2026 20:53:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796331184; bh=klqKLZblWbAehUXqmiPJ359VVKgGXjHeFNkWsZ/+b0k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=hmf80CBfOh3mYUyymPLs7yT5KOOQQpCE44wFkQL19lwWHvMkPgUQTI9hAyXmw+Fqx
+	 iM1WnOQpKORYXL3QCzsB8eJoazYcyXgYff00wvZrFlx8RTMGqs8a1RKMMATC+H5Dkk
+	 mC043Oo+slnFR1XBynXlktsjzvbeQsaDB+Nt5HIevJGmKp4p4dXFNr6+LCARX9hpd0
+	 4Ia9XDndd6jyauimSivQiAOa4Fj21uK396nJflkv94rJBuOc3jZ7I2Iz/3W4JnKhwS
+	 kN0vekGHatg6OqqZBeE/SwYt/PFrz2CjR+KTBobKrNZ7oK5Ls9+sdlSQ/Pk6b4LjwZ
+	 AidG74N0IITMJvwNJDtIzzQimX3BU5ODC2iXB7o9qkaRauAeNzn/nNm7B4JUJATujR
+	 S51TDk5bTjCu1IHjpJ992/b+pX6LnptMTcJw8IFt7fcigG3ucNeh6fDxwqLtpzt6NK
+	 eck8yTDIeObuV0fz3+6BRoi+tsPG67F0mrPYNfTHUU1wFFdF6yBnpymRgiiP0Hiq+t
+	 ndeHGrpPX7YDmvinZug9yVpSW7ywvn+fEIosw0RynMrwZZb4lG9vmRCm4dhucs4DMB
+	 qlydqfXXTwwAftGxzRS4olyn6Ffy+j4NPPEaqVSZFqd8NyYaPK39NRsBbyNyGHJjDZ
+	 yL0vJfKHOYnvlKUz18HzMjc8=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 33E4A40E01E1;
+	Thu,  3 Dec 2026 20:52:55 +0000 (UTC)
+Date: Thu, 3 Dec 2026 12:52:53 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Dinh Nguyen <dinguyen@kernel.org>
+Cc: Yazen Ghannam <yazen.ghannam@amd.com>, tony.luck@intel.com,
+	rounakdas2025@gmail.com, linux-edac@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Niravkumar L Rabara <niravkumarlaxmidas.rabara@altera.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] EDAC/altera: Fix Port B error injection in
+ altr_edac_a10_device_trig
+Message-ID: <20261203205253.GGaxHWpaaMXpxuXsg9@fat_crate.local>
+References: <20261116131641.3064859-1-dinguyen@kernel.org>
+ <20261125212622.GR2156781@yaz-khff2.amd.com>
+ <f626a956-8ca4-4ae3-b27a-f0e8a36213d8@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,110 +85,21 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] EDAC/altera: Fix Port B error injection in
- altr_edac_a10_device_trig
-Content-Language: en-US
-To: Yazen Ghannam <yazen.ghannam@amd.com>
-Cc: bp@alien8.de, tony.luck@intel.com, rounakdas2025@gmail.com,
- linux-edac@vger.kernel.org, linux-kernel@vger.kernel.org,
- Niravkumar L Rabara <niravkumarlaxmidas.rabara@altera.com>,
- stable@vger.kernel.org
-References: <20261116131641.3064859-1-dinguyen@kernel.org>
- <20261125212622.GR2156781@yaz-khff2.amd.com>
-From: Dinh Nguyen <dinguyen@kernel.org>
-In-Reply-To: <20261125212622.GR2156781@yaz-khff2.amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <f626a956-8ca4-4ae3-b27a-f0e8a36213d8@kernel.org>
 
-Hi Boris and Tony,
+On Thu, Dec 03, 2026 at 02:50:02PM -0600, Dinh Nguyen wrote:
+> Hi Boris and Tony,
+> 
+> Ping on this patch?
 
-Ping on this patch?
+And error injection patch with CC:stable that cannot wait?
 
-Thanks,
-Dinh
+Srsly?
 
-On 11/25/26 15:26, Yazen Ghannam wrote:
-> On Mon, Nov 16, 2026 at 07:16:41AM -0600, Dinh Nguyen wrote:
->> From: Niravkumar L Rabara <niravkumarlaxmidas.rabara@altera.com>
->>
->> The INTTEST register on SoCFPGA only supports 16-bit writes; a 32-bit
->> write triggers an SError to the CPU.  altr_edac_a10_device_trig() was
->> already using writew() correctly, but Port B test bits (TSERRB at
->> BIT(16), TDERRB at BIT(24)) live in the upper half of the 32-bit
->> register.  Writing them to the base address silently truncates the
->> value to zero, so no test interrupt is ever asserted.
->>
->> Write only the 16-bit half that holds the trigger bits, and leave the
->> zero half untouched.
->>
->> Fixes: e5ef4cd2a47f ("EDAC/altera: Use correct write width with the INTTEST register")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Niravkumar L Rabara <niravkumarlaxmidas.rabara@altera.com>
->> Signed-off-by: Dinh Nguyen <dinguyen@kernel.org>
->> ---
->>   drivers/edac/altera_edac.c | 16 +++++++++++++---
->>   drivers/edac/altera_edac.h |  3 +++
->>   2 files changed, 16 insertions(+), 3 deletions(-)
->>
->> diff --git a/drivers/edac/altera_edac.c b/drivers/edac/altera_edac.c
->> index bb95dab847b3c..37ce2a87443e2 100644
->> --- a/drivers/edac/altera_edac.c
->> +++ b/drivers/edac/altera_edac.c
->> @@ -1741,16 +1741,26 @@ altr_edac_a10_device_trig(struct file *file, const char __user *user_buf,
->>   	const struct edac_device_prv_data *priv = drvdata->data;
->>   	void __iomem *set_addr = (drvdata->base + priv->set_err_ofst);
->>   	unsigned long flags;
->> +	u32 mask;
->> +	u16 half;
->>   	u8 trig_type;
-> 
-> When adding or modifying variable declarations, consider ordering the
-> lines from longest to shortest.
-> 
->>   
->>   	if (!user_buf || get_user(trig_type, user_buf))
->>   		return -EFAULT;
->>   
->> -	local_irq_save(flags);
->>   	if (trig_type == ALTR_UE_TRIGGER_CHAR)
->> -		writew(priv->ue_set_mask, set_addr);
->> +		mask = priv->ue_set_mask;
->>   	else
->> -		writew(priv->ce_set_mask, set_addr);
->> +		mask = priv->ce_set_mask;
->> +
->> +	local_irq_save(flags);
->> +	half = lower_16_bits(mask);
->> +	if (half)
->> +		writew(half, set_addr);
->> +
->> +	half = upper_16_bits(mask);
->> +	if (half)
->> +		writew(half, set_addr + ALTR_A10_ECC_INTTEST_PORTB_OFST);
->>   
->>   	/* Ensure the interrupt test bits are set */
->>   	wmb();
->> diff --git a/drivers/edac/altera_edac.h b/drivers/edac/altera_edac.h
->> index 9387056fd65e3..fe6d0289f5c35 100644
->> --- a/drivers/edac/altera_edac.h
->> +++ b/drivers/edac/altera_edac.h
->> @@ -244,6 +244,9 @@ struct altr_sdram_mc_data {
->>   #define ALTR_A10_ECC_TSERRB             BIT(16)
->>   #define ALTR_A10_ECC_TDERRB             BIT(24)
->>   
->> +/* Byte offset of bits[31:16] of INTTEST for a 16-bit write */
->> +#define ALTR_A10_ECC_INTTEST_PORTB_OFST  2
->> +
->>   /* ECC Manager Defines */
->>   #define A10_SYSMGR_ECC_INTMASK_SET_OFST   0x94
->>   #define A10_SYSMGR_ECC_INTMASK_CLR_OFST   0x98
->> -- 
-> 
-> Overall, looks good to me.
-> 
-> Reviewed-by: Yazen Ghannam <yazen.ghannam@amd.com>
-> 
-> Thanks,
-> Yazen
+-- 
+Regards/Gruss,
+    Boris.
 
+https://people.kernel.org/tglx/notes-about-netiquette
