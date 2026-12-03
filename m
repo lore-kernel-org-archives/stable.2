@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298303;
-	b=3jrUEOfcGbVA9cZ4lKMv5oTBaCXfDTawfg0YeR++q/XYviRNFpDfb/2utJXDg93KJ3L4
-	 naB19/Gz9W7kxt/O6DPRRZoh/Ck1b7inXQ7b1egDX1txX2umwSXYv5WS/6QrViEWltoXN
-	 92mSfe2Pe1j6tJ0RNovuesAvCXUONWel2PrM+ZtEDZcosh7kvH2Iu9jbOfay4s0J0pg9l
-	 ndYi5/E7Yh77jbU+KB4LF1NTCVNfw/HzX5pTk0810hkjzYKHs4TJSk4rXrS5qfQWyzkmw
-	 wGXAklU3Zwq/jl152EQQNF4IWlFlNDsTuaVMkZdTSXJpb1SIzt+xV3T1cDRgVrgiepg==
+	t=1796298317;
+	b=PnWQp2YhE10l6hDoQtm+7QpulXIOlMypf/uTJw/toLGQVUc/iF36l3dWcggEkgT4hiTN
+	 25MEGNJ+ZO1iAFAT4ey6+LBK84Roo61/vpEF/AAbVCXaMEhoX2k1jMtTKpnrPvgn3h31a
+	 VLPE3qQqI9QQvsEctDxc9EPl2C08LQiTJzVwve/EKRJ6svTdjM8JOgSwBG33BfKMBkyLb
+	 9QV9f+cCByMIVbnHQ7HBK3eoLrSWbNZqgYMzZayjcXAExTNqKkSZCvT/4MkZvWRHlzCe3
+	 UyoTHWAnQ52hBTqs9RsuyOv0bxCiaXPZLr1aIc1MJDsC8oBrxwHpTZqP3+YbwAkiBFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298317;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=e2DwnaCz+epFXMv2TNx00GH3acRZ3P7h9U4/JLd74EI=;
-	b=pm3LmgCxxlWY1MGcofrWycFwI4YYcO97ad9kXRahTyYLGyJ0/i1ThGTpCiik6IUQPgiC
-	 ydz/fvQ0fsRSzmm9SDmLrDxdE5GWT3ffH2YBfOfXAnw4pb90/XAwO/3X4Avp6wO+ilRyC
-	 Ms9sxq5bDEEjRoPZx8lNYl21M0AVPZu6pENC8/sLAvOXO4RefKWEifTsbbcZUHCeVzJEg
-	 totU/ztW0hqU4I9omomHSBjy8/AGspP9lhAylpBHLpvL7dMIMrDn7eEW+Pbv1l4F/9fk5
-	 iL0wQrp3LXME0I2/j1/fN4e5smZbJqJwOSAucA/ZjvytfAbg8EPsYrbWP8EEB5F11Rg==
+	bh=N38+IOUtU53rSQkPL04N2mVDq+msI/K6d6oI3YijaYc=;
+	b=VR8PqWqqzjTG9RlZ++krSl1zVqJIhWtCZWQx/etAgwlVGGbjgR8vPQwfTFVoefGs/cqN
+	 RUZSZa4/gADGftUYNOJOTE1i+ubjzWzrTNVYfu/yQrRTSTzvwPYEyARLIwaykETJUbBPv
+	 P7VT1Cwkemovsod+5YlglrzUhxxeBZkIJlnWvQpb30LRxFLb/NS0O7ZMQA/OFb/IHiwkc
+	 5saWG1ahQAP2MSZ58rjN149sBztq+goq9k7E2Xt3HHWCNApyEOTjPDD92GmHNb4VCcpA5
+	 Uqwx8bEx80xrVKYQwOeTT1KXtZYn3lliERfSRlAHIPHV+K2UOLBA9PUNzMAWhnlwPRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pi6f1bSq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N/hOmESd";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 040E2606A334;
-	Thu,  3 Dec 2026 11:45:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6777C606A32C;
+	Thu,  3 Dec 2026 11:45:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pi6f1bSq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7FB31F000C1;
-	Thu,  3 Dec 2026 11:44:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/hOmESd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20E211F00896;
+	Thu,  3 Dec 2026 11:45:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298302;
-	bh=e2DwnaCz+epFXMv2TNx00GH3acRZ3P7h9U4/JLd74EI=;
+	s=k20260515; t=1796298317;
+	bh=N38+IOUtU53rSQkPL04N2mVDq+msI/K6d6oI3YijaYc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Pi6f1bSqpW+0i5eCn73WLc3kDBvwW3iAcS5MCU4x1fURZVdUb5hJENglWHbqLP4V2
-	 xuGZhbwAj5enrCiMbvZ6aGDoI2lEi/4xzchZ0+rMsx0wiFFAZ8sM+UhdQWXTO7rU+Z
-	 bbGsKqR2GV148b4E2zpRPr5k19gD7EbRGwdQXqCfmO9mb3ElIqLNVQ2qc5177qfr35
-	 3K4b7tzRPpfpjII0YoDHr2ezKxonXGvrgXDa1LzLKi2HTlGa6tkTMZT1omQBjaa/wW
-	 V93T95pHGfP1TunZHKLkJrebnzYVbTlM+0dq9NI1f7VzTH4rHMyMMPM8LK1Upg9LK9
-	 6vUISNcwJfuzw==
+	b=N/hOmESdQioDYQQD+XS9Hx+tZ88s8LTORa4lAMaYmKUBt/dAFsX1buIQoCAy1YtiG
+	 YHLYjY6ESCOiGNKF0G8JY9yEjIyUc0/hhdVGA4OYpi12d3x2RZLChrvr0QOOAwwJMf
+	 X9s7Wm+Cu7sYVGkcPxjNiRZhP8gpMOxU/xwZeM+VRWmVHxNZSiB7uFdrnIDoNBlBH5
+	 xrF0Ue2qdEhMsJzUl4AOpx8KshNR4ejDfHVV8LsMTFAp/ZpYN9RQio7R1rwjlLFato
+	 OoEfyApAvCi/xG0y1LQ5Q//auNh/FYQFK6olyyT6YD+43cRMuDTCDMeXJfX6SGHryP
+	 RllSFV0Uqwt2A==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:52 +0100
-Subject: [PATCH v2 29/35] mm/hugetlb: don't share page tables of a VMA
- during mprotect()
+Date: Thu, 03 Dec 2026 12:37:53 +0100
+Subject: [PATCH v2 30/35] mm/hugetlb: unshare PMDs of a split VMA if
+ allocating its lock fails
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-29-9bbeabb555d2@kernel.org>
+Message-Id: <20261203-hugetlb_fixes_2-v2-30-9bbeabb555d2@kernel.org>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -98,100 +98,170 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
  stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3165; i=david@kernel.org;
- h=from:subject:message-id; bh=e5RjHj2Uorf72WxvFP7lL1xp2BkZ4zA41gIgZKaktqc=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ2rLJlj0Hrl23/7ffs3JClMl3Q/Gvnz5boeXi/qEZ
- /3HDt761lHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBEAtMYGXbEOO08tb5QzDAy
- p2CT12zzkpthAnrX5L7o3Xy139FUTJfhf4hRzDrrz6lPs+KvX5Bw1zw4YVVa/GXJygUMSYtSlr4
- 1YAIA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6125; i=david@kernel.org;
+ h=from:subject:message-id; bh=eApEWLAZ1zdY6mEEFEZVs1AksN/fgAmg0CmZ+Z/enrc=;
+ b=kA0DAAgWx+nLGEVVu3kByyZiAGsRVH2iZa1B5A1DSN2z19TWWufHK4IJlZ+BK3KAUDrpWTOUU
+ Ih1BAAWCAAdFiEEUlPfMOnprn17Rg4Dx+nLGEVVu3kFAmsRVH0ACgkQx+nLGEVVu3mJEAEAu+h0
+ QJ1u/eqE/KKsrbrAjd+R5yWi/2yJIa+2yCqq3UcBAIXhlSwSnzGiMCQ0292J8XEuZNkdlqPo4bj
+ O4rHUUWAC
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-When mprotect() of a shared hugetlb mapping races with a hugetlb fault
-in another process that can share the same PMD table, we can end up with
-page table entries that don't match the VMA flags, such as writable ones
-in a PROT_READ mapping or PROT_NONE ones in accessible VMAs.
+From: Chris Mason <mason@kernel.org>
 
-huge_pmd_share() takes i_mmap_rwsem and shares a PMD table if the flags
-of the two VMAs match, so while that lock is held the entries in a
-table have to match the flags of its VMA.
+If we split a VMA that has shared PMD page tables mapped, and allocating
+the hugetlb VMA lock for the new VMA fails, a fault in the new VMA can
+race with a hole punch and access page tables that were already freed.
 
-However, mprotect_fixup() stores the new flags without i_mmap_rwsem, and
-only hugetlb_change_protection() takes it. A fault in between shares a
-table that still has the old entries, and the walk then unshares the
-table instead of changing them:
+__split_vma() calls hugetlb_vm_op_open() for the new VMA, which
+allocates its hugetlb VMA lock in hugetlb_vma_lock_alloc(). If that
+allocation fails, the new VMA is left without a lock.
 
-    process A                        process C
-    VMA is RW, entries are RW        VMA is R, PUD is empty
-    =========================        ======================
-    mprotect_fixup()
-      VMA flags = R
-                                     huge_pmd_share()
-                                       i_mmap_lock_read()
-                                       flags match, take A's table
-                                       i_mmap_unlock_read()
-      hugetlb_change_protection()
-        i_mmap_lock_write()
-        huge_pmd_unshare()
-          clear A's PUD, return 1
-        skip the entries
-                                     VMA is R, entries are RW
+A VMA that has shared PMD page tables needs the hugetlb VMA lock, since
+the lock synchronizes huge_pmd_unshare() with concurrent page table
+walks, including faults.
 
-mprotect() changes both the flags and the entries while holding the
-mmap lock in write mode.
+want_pmd_share() and page_table_shareable() prevent new sharing without
+the lock, but a split leaves previously shared page tables in place for
+the new VMA, and hugetlb_vm_op_open() can't currently return an error if
+the allocation fails.
 
-Let's fix it by only sharing the page tables of another VMA if we can
-try-read-lock the mmap lock of its mm. If the trylock fails, we simply
-try the next VMA, or allocate our own page table.
+This can, for example, happen for an OOM victim. Then, nothing prevents
+a hole punch from unsharing the page table of the new VMA while a fault
+in the new VMA is still using it, and the last other sharer from freeing
+it:
 
-A trylock is fine, as we hold i_mmap_rwsem, which is usually taken under
-the mmap lock.
+    fault in the new VMA             hole punch, then munmap()
+    ====================             =========================
+    hugetlb_vma_lock_read()
+      no lock, does nothing
+    huge_pte_alloc()
+      pointer into shared table
+    folio_zero_user()
+                                     hugetlb_vma_trylock_write()
+                                       no lock, returns 1
+                                     huge_pmd_unshare(new VMA)
+                                       pud_clear()
+                                     last sharer frees the table
+    huge_pte_lock()
+    set_huge_pte_at()
 
-This has medium urgency, as it can result in endless page fault loops if
-mprotect() races with PMD table sharing and we end up with PROT_NONE
-entries in accessible VMAs. If the kernel accesses such memory, for
-example in copy_to_user(), the loop happens in the kernel and the task
-cannot be killed.
+Let's fix it by unsharing the PMD page tables of a new VMA that has no
+lock. Also, exit hugetlb_split() early if the original VMA has no lock,
+as it cannot have shared PMD page tables then.
 
-Fixes: 39dde65c9940 ("[PATCH] shared page table for hugetlb page")
+This has low urgency, as it requires allocating the hugetlb VMA lock to
+fail during a split, which is practically only possible for OOM victims,
+and a race with a hole punch.
+
+Fixes: 131a79b474e9 ("hugetlb: fix vma lock handling during split vma and range unmapping")
 Cc: <stable@vger.kernel.org>
-Reported-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: return early if the original VMA has no lock, adjust comment
+  and description ]
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/hugetlb.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ include/linux/hugetlb.h           |  6 ++++--
+ mm/hugetlb.c                      | 17 ++++++++++++++++-
+ mm/vma.c                          |  2 +-
+ tools/testing/vma/include/stubs.h |  3 ++-
+ 4 files changed, 23 insertions(+), 5 deletions(-)
 
+diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
+index 49dad5ae57512..aea18895e1459 100644
+--- a/include/linux/hugetlb.h
++++ b/include/linux/hugetlb.h
+@@ -274,7 +274,8 @@ long hugetlb_change_protection(struct vm_area_struct *vma,
+ 		unsigned long cp_flags);
+ void hugetlb_unshare_all_pmds(struct vm_area_struct *vma);
+ void fixup_hugetlb_reservations(struct vm_area_struct *vma);
+-void hugetlb_split(struct vm_area_struct *vma, unsigned long addr);
++void hugetlb_split(struct vm_area_struct *vma, struct vm_area_struct *new,
++		unsigned long addr);
+ 
+ unsigned int arch_hugetlb_cma_order(void);
+ 
+@@ -457,7 +458,8 @@ static inline void fixup_hugetlb_reservations(struct vm_area_struct *vma)
+ {
+ }
+ 
+-static inline void hugetlb_split(struct vm_area_struct *vma, unsigned long addr) {}
++static inline void hugetlb_split(struct vm_area_struct *vma,
++		struct vm_area_struct *new, unsigned long addr) {}
+ 
+ #endif /* !CONFIG_HUGETLB_PAGE */
+ 
 diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index a23d36e7b8e93..e529994ee9f73 100644
+index e529994ee9f73..1c7259d80615e 100644
 --- a/mm/hugetlb.c
 +++ b/mm/hugetlb.c
-@@ -7303,15 +7303,23 @@ pte_t *huge_pmd_share(struct mm_struct *mm, struct vm_area_struct *vma,
- 		if (svma == vma)
- 			continue;
+@@ -4909,7 +4909,8 @@ static int hugetlb_vm_op_split(struct vm_area_struct *vma, unsigned long addr)
+ 	return 0;
+ }
  
-+		/*
-+		 * Stabilize the svma flags, as mprotect() changes flags
-+		 * before adjusting page tables.
-+		 */
-+		if (!mmap_read_trylock(svma->vm_mm))
-+			continue;
+-void hugetlb_split(struct vm_area_struct *vma, unsigned long addr)
++void hugetlb_split(struct vm_area_struct *vma, struct vm_area_struct *new,
++		unsigned long addr)
+ {
+ 	/*
+ 	 * PMD sharing is only possible for PUD_SIZE-aligned address ranges
+@@ -4920,8 +4921,13 @@ void hugetlb_split(struct vm_area_struct *vma, unsigned long addr)
+ 	 * walks (except hardware and gup_fast()).
+ 	 */
+ 	vma_assert_write_locked(vma);
++	vma_assert_write_locked(new);
+ 	i_mmap_assert_write_locked(vma->vm_file->f_mapping);
+ 
++	/* Shared PMDs require a hugetlb VMA lock. */
++	if (!__vma_shareable_lock(vma))
++		return;
 +
- 		saddr = page_table_shareable(svma, vma, addr, idx);
- 		if (saddr) {
- 			spte = hugetlb_walk(svma, saddr,
- 					    vma_mmu_pagesize(svma));
--			if (spte) {
-+			if (spte)
- 				ptdesc_pmd_pts_inc(virt_to_ptdesc(spte));
--				break;
--			}
+ 	if (addr & ~PUD_MASK) {
+ 		unsigned long floor = addr & PUD_MASK;
+ 		unsigned long ceil = floor + PUD_SIZE;
+@@ -4940,6 +4946,15 @@ void hugetlb_split(struct vm_area_struct *vma, unsigned long addr)
+ 			hugetlb_unshare_pmds(vma, floor, ceil, /* take_locks = */ false);
  		}
-+		mmap_read_unlock(svma->vm_mm);
-+		if (spte)
-+			break;
  	}
++
++	/*
++	 * If we failed to allocate the hugetlb VMA lock, unshare everything
++	 * that the new VMA covers.
++	 */
++	if (!__vma_shareable_lock(new))
++		hugetlb_unshare_pmds(new, ALIGN(new->vm_start, PUD_SIZE),
++				     ALIGN_DOWN(new->vm_end, PUD_SIZE),
++				     /* take_locks = */ false);
+ }
  
- 	if (!spte)
+ static unsigned long hugetlb_vm_op_pagesize(struct vm_area_struct *vma)
+diff --git a/mm/vma.c b/mm/vma.c
+index c82e9306b11ac..183bfb8ba4703 100644
+--- a/mm/vma.c
++++ b/mm/vma.c
+@@ -590,7 +590,7 @@ __split_vma(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 	 */
+ 	vma_adjust_trans_huge(vma, vma->vm_start, addr, NULL);
+ 	if (vma_is_hugetlb(vma))
+-		hugetlb_split(vma, addr);
++		hugetlb_split(vma, new, addr);
+ 
+ 	if (new_below) {
+ 		vma->vm_start = addr;
+diff --git a/tools/testing/vma/include/stubs.h b/tools/testing/vma/include/stubs.h
+index 9f5b8e996abf6..6ddecf587d9be 100644
+--- a/tools/testing/vma/include/stubs.h
++++ b/tools/testing/vma/include/stubs.h
+@@ -466,7 +466,8 @@ static inline void vma_adjust_trans_huge(struct vm_area_struct *vma,
+ {
+ }
+ 
+-static inline void hugetlb_split(struct vm_area_struct *, unsigned long) {}
++static inline void hugetlb_split(struct vm_area_struct *,
++		struct vm_area_struct *, unsigned long) {}
+ 
+ static inline bool vma_supports_mlock(const struct vm_area_struct *vma)
+ {
 
 -- 
 2.56.1
