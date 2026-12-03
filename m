@@ -1,61 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292081;
-	b=Kn2w3XNjOcYlRP8qJ6lsu+JnNsspLFhGRGYYQ331TyRNTay5yeP5BAj67WHx1Q/FYoCF
-	 dLwBviVrESCdfW4hszI2Z46v0Q43MUIxZ/k65GAoSds1gfXNHwmZVqrSz0J3k0yOl2Y3e
-	 Fbs1+WSu8rqei3JvZxHasdjvJ8XCsdQf3IlUdk1DgD6jITgzwwXoZe+mic8kwEO9n7R8a
-	 tyGd98CWn1M8CdIHdNYkCSzYL8CiTUBziK58Q7pJhIr6+4dNku3ZgW51/z6cizZlMo8yq
-	 ef+6NMXjauS0CVIkmAs9u3OR7FUsiJaCgw7yExmbc3+IWkrAy1xjDil71CV+NQc1/Fg==
+	t=1796292157;
+	b=xTWVpbJWgoQmM+X8aQSxihQz8opQMM8AT6V0rx6+sWiSUY8Ox1TtCQu+ujqRef1xXboa
+	 ogOXNI7yo+7TeHDIeST3Z81YAozGQV7bX1dOLJzH/wMDUXU5WHemzpV9tBn/Mg8o3FJ5y
+	 9I3HeF0U55AXMcVdwY71FzrsRnAyJio6PX3n/19HvTrmBLVFlv738PJPcWCnIHbSCoktV
+	 G+89q/+QAhHDMgE2ehQW6mjLdUS/3ZCnDu7PSn77oSGUU0evKtMy/kqKB/IkKOfE7CSI5
+	 cpebcGcdJRkl6hWBTuyGSUwDyiKHAFqrK05mZlZ2oMXo8DrDbFA3/jy4xfuviIeG3/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292081;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=XuJ8phoAQUJ6pn55NGj11uvXVjy7MbbSkHQuoRHkB/w=;
-	b=WR/ISmh6cFQAL8BkDdNs3Ka5Pd58mET4wbCR7m6RyH/89XFWxSRHalostf2oT+m0j1Tr
-	 KsCkWZSvSH41Ko3Jkr9akP8Q0KXS9wYlxWiEsxmXEIRBujVm/pBXkH9uwh2aieWs/kzrg
-	 cUB8gDZzAv7HS5IshklMtslk6LETvOIqQWoowjgyCAjk1+nsaqJUXRoxC6SgmZm1Oetge
-	 59m7I5cEyowwMHxVPzHCUA2ptohnHKgcwYuM4khEJJZpPMMKzloTglbUP1scDkr3Jt9il
-	 I8piEhmkEuOdinQIpRWtsHsHtGzEZcLNJ83EgpKkGcTSweLgCUYhhc0xtKXDdxOy6Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292157;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=zHRmyFcDs0xR5YAZKIGp5n56MB5BY4OSEoESCFFJpjk=;
+	b=v02T4dT98+BQ3G/ts5uE8F1XV4HOsLuZrD1QJBJhj+KBMWRpD0AlFvbpVxlCLkMTPMus
+	 0FUo8t0xOlXxkAs8OHPFSQh24yG4ofpK90CmfKiXKXHU8CpQvkNwRtc8TUOG3WSh2JQ1x
+	 V//au73CLNPq0SdMMcqbIRw1ygAgE4Di3eHHZzG638epSCPpowEIi9y8MT9hFHDqU/Ply
+	 t9JGibwQ/gQjB9RRa4YcGXBXwxowWIVqLc2d0RnAla/Af6ytUMwix6PKMAFq7BOU7GHMX
+	 JkinT4AlUO+wwCgdJZr2mzFcy1HyFltNf7mlJ5CwOi6Qcfp10POpRmvewDV8Tf83+qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hNWFpZ1h;
-	arc=none smtp.remote-ip=91.218.175.12
-Received: from mta0.migadu.com (out-12.mta0.migadu.com [91.218.175.12])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QBaO3hIC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E391606A32C
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 10:01:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E391606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7898606A322;
+	Thu,  3 Dec 2026 10:02:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hNWFpZ1h
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BipaerLrJ27CN7wZUb9XVrrZqINnjrrPM6Rp8HVZ+4U=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796292079; v=1; x=1796896879;
- b=hNWFpZ1hbBbUhgj5Td5HhYK1+1Nz3adxuUBZ6Nwh1VCgbXPZ4YjSJ3QpocwIZ/2kDiYkJyFH
- P7cD9TzxIneKffaZcKuz+MDr5tDH3N1SR9XBX0d1tAfUYWVpMJ+WYyyOBcDqFaXOI2idAT371hT
- SjU2wzHW67Vgqbv2BAe4zks0=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6b5a9dc5e5e06411;
-	Thu, 03 Dec 2026 10:01:18 +0000
-X-Mizu-Trace-ID: 6b5a9dc5e5e06411
-X-Migadu-Flow: FLOW_OUT
-From: Hao Ge <hao.ge@linux.dev>
-To: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org,
-	Hao Ge <hao.ge@linux.dev>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] ALSA: pcm: derive the audio timestamp for the DEFAULT type
-Date: Thu,  3 Dec 2026 18:01:09 +0800
-Message-Id: <20261203100109.170640-1-hao.ge@linux.dev>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QBaO3hIC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5FB51F000C1;
+	Thu,  3 Dec 2026 10:02:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796292156;
+	bh=zHRmyFcDs0xR5YAZKIGp5n56MB5BY4OSEoESCFFJpjk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=QBaO3hICwpFPigPnntB6vY7BR6gsaepSBSO/LCo7Yu3buZFHNofZ+4M6hkuaaz2Mq
+	 aFI0pqASQLIMTcXgIn+xSzg4BhOgFRMGd0JaHDn9Mn0aE/CMphsV7VO1DyL+9eoQJ+
+	 TdyTBexZNm+j9Y9Bq/gYEan25nwb660VWyaSWqu8k7FZCNjQDTlMGotydjNrPVthjI
+	 BAPpQbFSNBEJ+sqyqaRslzU3Zm0xhGcpLTn7JC9OA/4fcSP77d+353ithbCktOerSS
+	 VXWM5BOVD3k6ihrzYepI4tAD9bu6+W7hiZ5YlZSYPhmPJEJKue2DzxNnLIA9iGUGOw
+	 C0y9y2TuaGVrw==
+Message-ID: <9755d72b-d081-44a0-9de6-0f9deda1e339@kernel.org>
+Date: Thu, 3 Dec 2026 11:02:29 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,60 +51,122 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec
+ extraction
+To: Naman Jain <namjain@linux.microsoft.com>, hch@lst.de, axboe@kernel.dk,
+ akpm@linux-foundation.org, viro@zeniv.linux.org.uk
+Cc: osalvador@suse.de, logang@deltatee.com, leon@kernel.org,
+ kbusch@kernel.org, ssengar@linux.microsoft.com, linux-block@vger.kernel.org,
+ linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+References: <20261203084315.3776182-1-namjain@linux.microsoft.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261203084315.3776182-1-namjain@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-snd_pcm_update_hw_ptr0() calls ->get_time_info() only when
-audio_tstamp_config.type_requested is not DEFAULT, while
-update_audio_tstamp() derives the timestamp from the buffer position
-only when audio_tstamp_report.actual_type is DEFAULT. The two
-conditions do not line up for a stream that requests the DEFAULT
-type. The callback is never called for such a stream, so actual_type
-stays at SNDRV_PCM_AUDIO_TSTAMP_TYPE_COMPAT, the zero value a
-kzalloc'ed runtime starts with, and update_audio_tstamp() reads the
-local audio_tstamp that was never written. This path never reaches a
-driver, so it cannot be fixed driver-side.
+On 12/3/26 09:43, Naman Jain wrote:
+> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+> in a single bio") made bio_add_page() reject pages from different
+> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
+> with compatible DMA mapping requirements.
+> 
+> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
+> compatible zone device pages") allows these pages in separate bvecs.
+> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
+> prevents physically contiguous bvecs from different pgmaps from being
+> merged into one segment.
+> 
+> But iov_iter_extract_bvecs() still rejects pages from different pgmaps
+> without checking their DMA compatibility. Direct I/O uses this helper,
+> so a non-atomic request submitted as a single bio transfers only the
+> data before the pgmap boundary and returns fewer bytes than requested.
+> 
+> Fix this by moving zone_device_pages_compatible() from blk.h to
+> memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
+> zone_device_pages_dma_compatible() to make its purpose clear.
+> 
+> Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+> ---
 
-  BUG: KMSAN: uninit-value in update_audio_tstamp+0x728/0x880 [snd_pcm]
-   update_audio_tstamp+0x728/0x880 [snd_pcm]
-   snd_pcm_update_hw_ptr0+0x189c/0x1c50 [snd_pcm]
-   snd_pcm_delay+0x258/0x890 [snd_pcm]
-   snd_pcm_common_ioctl+0x2ef/0xbc0 [snd_pcm]
-   snd_pcm_ioctl+0x72/0xd0 [snd_pcm]
-   __se_sys_ioctl+0x1be/0x340
-   do_syscall_64+0x138/0x4b0
-   entry_SYSCALL_64_after_hwframe+0x76/0x7e
-  Local variable audio_tstamp created at:
-   snd_pcm_update_hw_ptr0+0x9f/0x1c50 [snd_pcm]
+[...]
 
-The reports come from a PipeWire stream querying
-SNDRV_PCM_IOCTL_DELAY and SNDRV_PCM_IOCTL_STATUS64, and from the
-period elapsed interrupt.
+>  static inline bool folio_is_device_coherent(const struct folio *folio)
+>  {
+>  	return folio_is_zone_device(folio) &&
+> diff --git a/lib/iov_iter.c b/lib/iov_iter.c
+> index 56c59a2b589d3..32b57f5747782 100644
+> --- a/lib/iov_iter.c
+> +++ b/lib/iov_iter.c
+> @@ -4,6 +4,7 @@
+>  #include <linux/fault-inject-usercopy.h>
+>  #include <linux/uio.h>
+>  #include <linux/pagemap.h>
+> +#include <linux/memremap.h>
+>  #include <linux/highmem.h>
+>  #include <linux/slab.h>
+>  #include <linux/vmalloc.h>
+> @@ -1968,7 +1969,7 @@ ssize_t iov_iter_extract_bvecs(struct iov_iter *iter, struct bio_vec *bv,
+>  		unsigned int nr_to_add;
+>  
+>  		if (*nr_vecs > 0 &&
+> -		    !zone_device_pages_have_same_pgmap(bv[*nr_vecs - 1].bv_page,
+> +		    !zone_device_pages_dma_compatible(bv[*nr_vecs - 1].bv_page,
+>  				pages[i]))
 
-Also take the requested type into account in
-update_audio_tstamp(), and derive the timestamp from the buffer
-position when the caller asked for DEFAULT, which is what the type
-means.
+Nit: ^ I'd just fit that into a single line to de-uglify.
 
-Fixes: 3179f6200188 ("ALSA: core: add .get_time_info")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hao Ge <hao.ge@linux.dev>
----
- sound/core/pcm_lib.c | 2 ++
- 1 file changed, 2 insertions(+)
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 
-diff --git a/sound/core/pcm_lib.c b/sound/core/pcm_lib.c
-index bb16738bb591..a243a91f9489 100644
---- a/sound/core/pcm_lib.c
-+++ b/sound/core/pcm_lib.c
-@@ -245,6 +245,8 @@ static void update_audio_tstamp(struct snd_pcm_substream *substream,
- 		return;
- 
- 	if (!(substream->ops->get_time_info) ||
-+		(runtime->audio_tstamp_config.type_requested ==
-+			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT) ||
- 		(runtime->audio_tstamp_report.actual_type ==
- 			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT)) {
- 
 -- 
-2.25.1
+Cheers,
 
+David
