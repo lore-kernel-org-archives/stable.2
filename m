@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307478;
-	b=VvNwiYXHwJpmSj9ShgR6AtGtVCI3roT7DZ954gTJBARW2t+nrHZp/HANXYrQetVROsq7
-	 iD3bSm3xd2wbUradzko4m3MKWwF2MrGqWsVVx290XrllLkLmkcm9KIaFzK8UKWa3yY8C8
-	 w7gQd6pQz5dXqAg77KctJzHD76BxYLuEma3stzDmpZGEKg61QDopEYnp8RjmCc53FDw9S
-	 SnQLvPS7sxvD6qwmrb18QEqpXb5lXOiluOem7hyzvRyEUwf77GWJTY3W8p6h1xoHHKMBN
-	 EAIqXKCaQIo3DbkeUC2nemfYpCa6yM24XNW+mUJxWzXD0SirCDdyhrxoYweoRnyBTeQ==
+	t=1796307477;
+	b=C8RFzuVQjIqqAJWDDlIuViYtRHXXd96ESZzroWoiAqfJ9xG3d4ZN5TmhosZhk89ihnLx
+	 n1zqAxdKeQDRQdoJXwmYagYz4wO8VHFcyVGZKIQJCUhyOcth/h2tfseGPGwvdSQLygAbg
+	 6E+2YPXCZIRpEea1T4sZPMrjagVJHlNEYYexNDoDEQrM0ljz/wMErLq8BNxIbDcR82AhQ
+	 6P6KMhaMheYB8IZ+6vEkt0ORVERO9odMMfFMWVk3/ykRPGNjnnRNwaMv29LunBpZ6Si0a
+	 Xx9pqJsQK+LtzGDMJUdLJu8RERE52yvo9O4Go+DxEEWXernhrnqlS1QS7tv7cRpsKsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307477;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=0ODB2kru858XQqZoVz9DdmRS+iunOiQ5BAi2eAb0Pz0=;
-	b=1LFOKZpIvtZGeJMqmFOy+FgGLExn5iRFRWXrEoBMZUQUe1VHTYG8fj8Z+0QCboYGQwyi
-	 JDowi7VDShyZd+p3P3FqXdZcKmvOt3lHWG0YeSjPQlc256/8H77yH9LmmBFo1UbaUnqws
-	 u8ywm7WFdQHbuCD5YA4DJlZa3jDeZUrS0llDz6w0dNsk46CFU+iVRKty0TAAoA72yNAMm
-	 YlwRAqbqHfrPypJ1OxbI63pYRfRyjvTaA+b09OLfPyi+KycqLsCEFeUuCgxk1HMJ49Y+M
-	 FupxQiA1UNZtLSWom0bhNzvUmAZENITdNy+OaHTYRwhYL8CfeI2KzX70ro3V+HGNiOQ==
+	bh=FG6kYXItxAT6l0JXFxtnZV3adAUc9qCGBWGHVXaVZvk=;
+	b=XfdLoXAO3vspckUhiyzz5LDNAA+kP9cAbScDxMQ26lXtijemT5Oy0Cwv0dyAIl0DcV0f
+	 /jdJiX8VaAV70FgqOXcprJCqLqmHLrxX/++4uPDzOGBJY1OM5QNWjrX6vhoGDe2bC13oV
+	 QoEyLUuTcR8eVv3FeDv+Tut5ICFDxNs+y+ZhZkxhsDxLN6PB3w775PMNs8VOP/+lkQnjY
+	 NeeqTTHnq8eiIS1ktUggNFrP4katwSntW3d8aqP/S1NdCRBJnmKz9Uw6qqc6T7mRMr4Ld
+	 aqg+g1S1BaUd8peENMA1ofWtLUisest4sh5XXgg9RwPDMwPTDesJlAv0ECPGQbN4rJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=noO866yx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVKR470r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88C22606A69B;
-	Thu,  3 Dec 2026 14:17:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 724FC606A333;
+	Thu,  3 Dec 2026 14:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=noO866yx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65CF11F0089A;
-	Thu,  3 Dec 2026 14:17:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVKR470r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 330D81F000C1;
+	Thu,  3 Dec 2026 14:17:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307478;
-	bh=0ODB2kru858XQqZoVz9DdmRS+iunOiQ5BAi2eAb0Pz0=;
+	s=k20260515; t=1796307477;
+	bh=FG6kYXItxAT6l0JXFxtnZV3adAUc9qCGBWGHVXaVZvk=;
 	h=Date:From:To:Cc:Subject:References;
-	b=noO866yxctr5wg9kNdnXQb2vmRjL6GNzEjpDn6OINr3mDjVV3ayRJIIfARUXLHzuY
-	 JRvMTzH9rCt1ec9lFZKiIobNs9LOb4R0iYd7CDsI0ukQ3ur7aCO7C0IfOepFVUDLzo
-	 wIzZXw4XzXa0VWj+9QdcXrQKkZd8mFwvjcZd89GNUiT2ePTOfdydSL6gpYDNquWHT9
-	 DnNZMPGPyVQqGrpdsWW3WVwKju9o1pWVeeCt4uq0eLok4NMutrSKTfGzdsPHsF7H39
-	 M89JlGu6vuU4jVk90nsEZWNeg+pPCwOucx8cAi++LIMqUgfB5qiCiNuJOJIa9RAJvJ
-	 cIy5u1vG8CFYg==
+	b=hVKR470rT+7rk+Wtg5ihENRrauEleacJ1Ul+RBeF9BBogwYXUtZ6BEvgUeL9RRUK8
+	 N8RDOl+KxhvSfZqZwPR6AYkYGAUdWadcGhgJ3iZUXZeOLHuxJAV/RBscljpbGZuoAr
+	 vmyi1wyeACmPRE5/nJSVi2xFxDKL83EbF6pw65N58Id316e1lwjW7p930eOj01bWXp
+	 PqfTcDPu2jzAGftaMngS+OJdXjMfa5fODH31EB25RIuDB37ytPr7BYMISF5k6TpAFs
+	 3ZjREUmt555V54O0Hi+lWbv3NdY6N6OadUuicTXezqEdIeuBkTGC+UHer9zs/JzGbV
+	 o/tQkotHh/lSg==
 Received: from rostedt by gandalf with local (Exim 4.100.1)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xZ7dF-0000000C25q-3F4H;
-	Thu, 03 Dec 2026 09:17:57 -0500
-Message-ID: <20261203141757.594416625@kernel.org>
+	id 1xZ7dE-0000000C22T-2HKH;
+	Thu, 03 Dec 2026 09:17:56 -0500
+Message-ID: <20261203141756.342520819@kernel.org>
 User-Agent: quilt/0.69
-Date: Thu, 03 Dec 2026 09:17:33 -0500
+Date: Thu, 03 Dec 2026 09:17:27 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: Masami Hiramatsu <mhiramat@kernel.org>,
  Mark Rutland <mark.rutland@arm.com>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
  Andrew Morton <akpm@linux-foundation.org>,
- stable@vger.kernel.org
-Subject: [for-linus][PATCH 8/8] tracing: Reject backup instance opens only after autoremove is queued
+ stable@vger.kernel.org,
+ David Carlier <devnexen@gmail.com>
+Subject: [for-linus][PATCH 2/8] tracing/filters: Fix glob matching on zero size string fields
 References: <20261203141725.845506016@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -66,88 +67,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+From: David Carlier <devnexen@gmail.com>
 
-Commit eca33fdab47b ("tracing: Remove the backup instance automatically
-after read") sets tr->free_on_close in update_last_data() once all
-previous-boot data has been read out or cleared, and queues
-autoremove_work in __trace_array_put() when the last user reference is
-dropped (tr->ref == 1). However, __trace_array_get() rejects new
-references with -ENODEV as soon as tr->free_on_close is set, even while
-existing file descriptors still hold tr->ref > 1 and autoremove has not
-yet been queued.
+The "buf" field of the ftrace print event is a char[] of size zero,
+and filter_pred_string() passes that size as the length. The regex
+callbacks take a zero length as a NUL-terminated string of unknown
+length, but since regex_match_glob() was switched to glob_match_len()
+it treats it as an empty string, so a glob never matches:
 
-This breaks userspace consumers that keep multiple file descriptors open
-on the backup instance while finishing a dump. For example, a reader
-that keeps per_cpu/cpu*/trace_pipe_raw open across CPUs and drains them
-via read() triggers update_last_data_if_empty() on the final empty read,
-setting tr->free_on_close while those pipe file descriptors are still
-open. Any subsequent open of another file in the same instance before
-closing the pipes -- such as reading per_cpu/cpu*/stats or opening trace
-with O_WRONLY | O_TRUNC to clear the buffer -- then fails with -ENODEV.
+  # echo 'snapshot if buf ~ "st*r*"' > events/ftrace/print/trigger
+  # echo start > trace_marker
 
-Introduce a tr->autoremove_queued flag set when autoremove_work is
-queued, and check it in __trace_array_get() instead of tr->free_on_close.
-This allows opening files while existing references remain, while still
-blocking new opens once autoremove is queued.
+Use glob_match() when the length is zero.
 
 Cc: stable@vger.kernel.org
-Fixes: eca33fdab47b ("tracing: Remove the backup instance automatically after read")
-Link: https://patch.msgid.link/179622393332.9100.10906884385392450114.stgit@mhiramat.c.googlers.com
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Fixes: 0a6070839b1e ("tracing: Prevent out-of-bounds read in glob matching")
+Link: https://patch.msgid.link/20261126215220.1205315-1-devnexen@gmail.com
+Signed-off-by: David Carlier <devnexen@gmail.com>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 ---
- kernel/trace/trace.c | 12 +++++++++---
- kernel/trace/trace.h |  4 ++++
- 2 files changed, 13 insertions(+), 3 deletions(-)
+ kernel/trace/trace_events_filter.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index fa65ef8d7fbe..f153ffedb9d2 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -585,8 +585,12 @@ static struct workqueue_struct *autoremove_wq;
+diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
+index b3ac2519a62d..8023c83e0414 100644
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -1118,6 +1118,10 @@ static int regex_match_end_dynstr(char *str, struct regex *r, int len)
  
- static void trace_array_kick_autoremove(struct trace_array *tr)
+ static int regex_match_glob(char *str, struct regex *r, int len)
  {
--	if (autoremove_wq)
-+	lockdep_assert_held(&trace_types_lock);
++	/* Zero is reserved for a NUL-terminated string of unknown length. */
++	if (!len)
++		return glob_match(r->pattern, str);
 +
-+	if (autoremove_wq && !tr->autoremove_queued) {
-+		tr->autoremove_queued = true;
- 		queue_work(autoremove_wq, &tr->autoremove_work);
-+	}
+ 	return glob_match_len(r->pattern, str, len) ? 1 : 0;
  }
- 
- static void trace_array_cancel_autoremove(struct trace_array *tr)
-@@ -619,8 +623,10 @@ LIST_HEAD(ftrace_trace_arrays);
- 
- static int __trace_array_get(struct trace_array *this_tr)
- {
--	/* When free_on_close is set, this is not available anymore. */
--	if (autoremove_wq && this_tr->free_on_close)
-+	lockdep_assert_held(&trace_types_lock);
-+
-+	/* Once autoremove is queued, this is not available anymore. */
-+	if (this_tr->autoremove_queued)
- 		return -ENODEV;
- 
- 	this_tr->ref++;
-diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-index 45971e4be77e..0211db62d6a1 100644
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -462,8 +462,12 @@ struct trace_array {
- 	/*
- 	 * If the ring buffer is a read only backup instance, it will be
- 	 * removed after dumping all data via pipe, because no readable data.
-+	 * @free_on_close is set once the buffer is drained or cleared, and
-+	 * @autoremove_queued is set when the last reference is released and
-+	 * @autoremove_work is queued.
- 	 */
- 	bool free_on_close;
-+	bool autoremove_queued;
- 	struct work_struct	autoremove_work;
- };
  
 -- 
 2.53.0
