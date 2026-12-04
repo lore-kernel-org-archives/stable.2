@@ -1,59 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.25.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383087;
-	b=FdqzkJM2na1SMeRrtQhl1wvSlpAVnxj5tjrj/QAcefPCZ3ZcDiYTAbysq7LjjfKqiWyg
-	 iVZBj6CpFemCm92AUO/ojAJV006rxQYIajwrdtqNpXJEACB8Vz8coU0G5R6J/+4ewztCS
-	 6cyC7cWZhcKM+HJ1WDAS8Z2DzSaZZcPwqi/i6aGG8noUnVBfYnggK/obkk5pDxiAXxE9+
-	 EIuo4TbOkxjax5dgucfhaPNftoK/IvDGiUOxvK4ZaVB6dN1NmLYhbYdx323Ee3JdZPISg
-	 ePwvD0eWqefa/QKQcEJu5rSbp2YfjuULpwd1xYMaTrs6fZeXft20xarZ2eAb3aPImpg==
+	t=1796383088;
+	b=YgH+WyshpOOdA4v/7Cw7atnn52rfD8lRBVEszN9RIg+YgPk+6bKndPnc0VREm5PxKAVz
+	 NisSGqacG/0VpRU4tYN5fpQ177raD7mKRAIKuwLxYrkEmH18a44NgPwREEyM7XKYjwHMg
+	 NAaCOVnXNJDRFGpl/xxKL22A2RQf2D5NLbUa3mF5JOuswrb11OGV2kj7iVfAupO5blb8O
+	 jGa9MRaeCUyStBEMFeACUs6pam1RRpJ8k2MQbq9dj2ZgiKSHNdsv6JVkFKkFWGBVpY9YO
+	 qiQ72JyCUZUwZAqRZratk2c4pqVNdNxGvoftCpSIgjkYeRjLpsZwJyoNdge4okA/vwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383087;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UioGN78YCNZnETHoNSlEu5Sb3t0D+jzIhcPVmwjr434=;
-	b=QfHYXf9DsnRvE8WXpuzjg8cv9edsheM+UvP2QwiOGpgNgDNXrd3jeAQEE+xue48j+OFc
-	 GOe+jXlw+Cvd1544Jss5cbjoSy9qKvIB0+8Q9cYcSKr2DbSZn/DykZta+NOqKAyIGBCLJ
-	 CYfkzWn8BhzYQJdR1Ou29ELGzIR5041nQ5BKVibayAR8RdczCnWhBx5ZG7OYs8hKFN4bd
-	 QKsornS1ZlcLSFB9XJUp3oAu+115jLpud0rowvW4r6c5ZIybnNJ7FK5hBr2aNcdiJlr++
-	 E8CW5KtFvVHHftEZ/DeGploj/S9fUfbEXaUX/y7dGjrqaEXQODp2hhKwUN0TEPASTaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383088;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Infomaniak-Routing;
+	bh=Ag4YlMcJxJTOXowx2phYuDUTt/E6YkKBIXg0QYiBlhU=;
+	b=KEpy34ODL4tjmCsM9ERwThBkgRWxXixesuFNndWPcP/I144y62U/LftZcPMNwOEUE+dp
+	 gXNEiPBJRu99UvXy7FXA93WhwgQPIRsWRgYoCaZ2apHN8zFZ0tgeDxgSOSiY+Gxgc4CSP
+	 Fo9vu4+E8/FUR12GHBwJP4CrrtK4PfThiLZ1c4KnKuLFs02O2n+P5GLTUzRQVkP6R8lyA
+	 t5yNFbcsh5DgWrCEJN9O4lttmhqQfCzgTdTj0ud8vARTgZyXiFA2WtdAG7R4/8g63ELFc
+	 T9Wh3balQUlUBMwCoomLVe8oxOlCSBCgHjkIIpIrSKP/XR/ib/9V6kUkw+qk5SLfpdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x5N0r04C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=mECUjQAd;
+	arc=none smtp.remote-ip=185.125.25.10
+Received: from smtp-190a.mail.infomaniak.ch (smtp-190a.mail.infomaniak.ch [185.125.25.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57CB2606A334;
-	Fri,  4 Dec 2026 11:18:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B64606A33C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 11:18:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33B64606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x5N0r04C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EBA41F000CE;
-	Fri,  4 Dec 2026 11:18:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383087;
-	bh=UioGN78YCNZnETHoNSlEu5Sb3t0D+jzIhcPVmwjr434=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=x5N0r04CnDWt1KgaL7kwIIZaTdAcPWdYcn1c4XTjKD77EUI/OV9T/0btoUgdT5ANf
-	 hePtCqinVFyrAKa6wRVoNct6MVZmWHycZYFfXDZ9GCOCqVDSUfTCjpHI9kRupe3MW3
-	 R8EkWMwN9ivwqA0YSf8DdGdpN3WionELHURRYe84=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Zi Yan <ziy@nvidia.com>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 082/555] mm/page_alloc: dont undo another isolation in alloc_contig_range
-Date: Fri,  4 Dec 2026 19:02:05 +0900
-Message-ID: <20261204100610.305342525@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
-References: <20261204100603.988357525@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (1024-bit key, unprotected) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=mECUjQAd
+Received: from smtp-4-0000.mail.infomaniak.ch (unknown [IPv6:2001:1600:7:10::a6b])
+	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jgprV65q6zpfL;
+	Fri,  4 Dec 2026 12:18:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1796383082;
+	bh=Ag4YlMcJxJTOXowx2phYuDUTt/E6YkKBIXg0QYiBlhU=;
+	h=From:To:Cc:Subject:Date:From;
+	b=mECUjQAdJvFRq23Mh8Y7PF55MKi4QZfwTnd9t2Ih+20SQlbxg2c20S7DmqcEi4sAA
+	 qyaXTU8DMLwrj57tCmTxHimcFbGukMV/jxyZUwUwB+ZFnj2fKR1X61BnHRAQ1CXdVY
+	 dx9VfetiSYo7fkHmEs7okF6zxK0JDswnawfEx2To=
+Received: from unknown by smtp-4-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jgprS3nmbzvZ5;
+	Fri,  4 Dec 2026 12:18:00 +0100 (CET)
+From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
+To: Christian Brauner <brauner@kernel.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Tejun Heo <tj@kernel.org>
+Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Cen Zhang <blbllhy@gmail.com>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>,
+	James Morris <jmorris@namei.org>,
+	Jann Horn <jannh@google.com>,
+	kernel test robot <lkp@intel.com>,
+	Lee Seong Hyeon <ihopenre@gmail.com>,
+	Marco Elver <elver@google.com>,
+	NeilBrown <neil@brown.name>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>,
+	Paul Moore <paul@paul-moore.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	"Serge E . Hallyn" <serge@hallyn.com>,
+	Yihan Ding <dingyihan@uniontech.com>,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] landlock: Do not hold exec_update_lock across the TSYNC wait
+Date: Fri,  4 Dec 2026 12:17:53 +0100
+Message-ID: <20261204111754.1452982-1-mic@digikod.net>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,80 +81,329 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Infomaniak-Routing: alpha
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+landlock_restrict_sibling_threads() write-locks
+current->signal->exec_update_lock to serialize TSYNC callers and holds
+it until every sibling has run its task work. That wait is unbounded.
+Readers of the lock, including procfs and process inspection tools, can
+therefore stall on an unrelated task's Landlock operation.
 
-------------------
+Reserve the thread group for a cross-thread credential update instead.
+A bit in signal_struct.flags has the right sharing and lifetime without
+growing the structure or allocating memory. A separate table would need
+per-operation storage and synchronization. The signal code takes
+sighand->siglock only to check or update the reservation, preserves IRQ
+state, and rejects acquisition during group exit or exec teardown.
 
-From: Gregory Price (Meta) <gourry@gourry.net>
+Unlike seccomp, which updates sibling filter state directly, Landlock
+waits for siblings to update their own credentials. A competing caller
+must restart rather than block so it can run the winner's task work.
+Landlock keeps that restart protocol and the guard releases only a
+successful reservation. No other credential path changes.
 
-[ Upstream commit 7d9c29ed8feec8bfbe5e5f673ba2b5926da11375 ]
+Exercise the guard in KUnit, including release on success, preserving a
+held reservation when Landlock restarts, and IRQ-state preservation.
 
-An alloc_contig_range() that overlaps a block going offline can leave
-the offline spinning until it gets a signal, holding the device hotplug
-lock.  When isolation fails, alloc_contig_frozen_range() undoes it over
-the whole range, clearing the offline's MIGRATE_ISOLATE too:
-
-  CPU 1 (offline_pages)               CPU 2 (alloc_contig_range)
-  start_isolate_page_range()
-    blocks are MIGRATE_ISOLATE
-                                      start_isolate_page_range()
-                                        -EBUSY on CPU 1's blocks
-                                      undo_isolate_page_range()
-                                        blocks are MIGRATE_MOVABLE
-  test_pages_isolated()
-    never succeeds again
-
-start_isolate_page_range() fails only on a block someone else isolated,
-after undoing its own, so this undo only ever clears another caller's.
-Return directly, as before alloc_contig_range() went pageblock granular.
-
-With offline_pages() parked after isolating a DIMM block and a 1G
-hugetlb allocation made over it, the offline on base still loops 30s
-later in 4 of 4 runs:
-
-  offline_pages+0x5b2/0x1570
-  memory_subsys_offline+0x17e/0x470
-  device_offline+0x250/0x340
-  state_store+0x88/0x110
-
-With this patch the allocation still fails, and the offline completes in
-3 of 3 runs.
-
-Fixes: b2c9e2fbba32 ("mm: make alloc_contig_range work at pageblock granularity")
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Günther Noack <gnoack@google.com>
+Cc: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Cc: Oleg Nesterov <oleg@redhat.com>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Yihan Ding <dingyihan@uniontech.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
-Link: https://patch.msgid.link/20261027042204.3741307-5-gourry@gourry.net
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-[ sashal: Adjusted the context to match the existing five-argument start_isolate_page_range() call in alloc_contig_range_noprof(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Reported-by: Lee Seong Hyeon <ihopenre@gmail.com>
+Fixes: ff88df67dbf7 ("landlock: Serialize TSYNC thread restriction")
+Signed-off-by: Mickaël Salaün <mic@digikod.net>
 ---
- mm/page_alloc.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 6aada2df1a1c0..9615e2b3def5b 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -6817,9 +6817,13 @@ int alloc_contig_range_noprof(unsigned long start, unsigned long end,
- 	 * put back to page allocator so that buddy can use them.
- 	 */
+Changes since v2:
+https://patch.msgid.link/20261130143603.512171-1-mic@digikod.net
+- Move ownership of the reservation to the signal core after the pull
+  request discussion. Use a scoped SIGNAL_CRED_SYNC guard and keep the
+  Landlock restart protocol unchanged:
+  https://patch.msgid.link/CAHk-%3Dwg23T4sgfm0EjH%3DTKBmfjJfJ-pLp6-fySwFRxNmPzZNhA%40mail.gmail.com
+- Use spinlock_irqsave to preserve the caller's IRQ state on acquisition
+  and release. Test preservation with IRQs initially disabled and use
+  the guard rather than reading the bit directly.
+- Convert the v2 Acked-by and Reviewed-by tags to Cc for fresh review of
+  the core interface.
+
+Changes since v1:
+https://patch.msgid.link/20261120151554.2651743-1-mic@digikod.net
+- Resolve current->sighand in current_siglock() before passing the lock
+  to the guards, including the KUnit guard. This fixes the Sparse
+  address-space warnings reported by the kernel test robot:
+  https://lore.kernel.org/oe-kbuild-all/20261123155122.GQ2URc4f-lkp@intel.com/
+- Carry forward the Acked-by and Reviewed-by tags from v1.
+
+Changes since the initial report from Lee Seong Hyeon:
+- Rewrite the fix, storing the marker in an unused signal_struct.flags
+  bit protected by sighand->siglock instead of adding a signal_struct
+  field.
+- Treat group exit and ongoing exec as a held marker, because group exit
+  may overwrite the flags.
+- Release the marker with a cleanup class.
+- Clarify that not all readers wait in D state: perf_event_open() waits
+  interruptibly.
+- Add KUnit tests.
+- Credit Lee Seong Hyeon with Reported-by instead of authorship, because
+  the implementation was rewritten.
+---
+ include/linux/sched/signal.h |  11 ++++
+ kernel/signal.c              |  47 ++++++++++++++
+ security/landlock/tsync.c    | 120 +++++++++++++++++++++++++++++++----
+ 3 files changed, 165 insertions(+), 13 deletions(-)
+
+diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
+index 0adb51ab1542..28d1ae73dcf6 100644
+--- a/include/linux/sched/signal.h
++++ b/include/linux/sched/signal.h
+@@ -262,6 +262,7 @@ struct signal_struct {
+ #define SIGNAL_STOP_STOPPED	0x00000001 /* job control stop in effect */
+ #define SIGNAL_STOP_CONTINUED	0x00000002 /* SIGCONT since WCONTINUED reap */
+ #define SIGNAL_GROUP_EXIT	0x00000004 /* group exit in progress */
++#define SIGNAL_CRED_SYNC	0x00000008 /* group credential sync in progress */
+ /*
+  * Pending notifications to parent.
+  */
+@@ -281,6 +282,16 @@ static inline void signal_set_stop_flags(struct signal_struct *sig,
+ 	sig->flags = (sig->flags & ~SIGNAL_STOP_MASK) | flags;
+ }
+ 
++/*
++ * Use ACQUIRE(task_cred_sync, ...) and check ACQUIRE_ERR() before proceeding.
++ * Do not copy or transfer the guard: acquire and release in the same task's
++ * scope, and do not hold it across a non-returning path such as do_exit().
++ */
++typedef bool class_task_cred_sync_t;
++__must_check class_task_cred_sync_t class_task_cred_sync_constructor(void);
++void class_task_cred_sync_destructor(class_task_cred_sync_t *acquired);
++DEFINE_CLASS_IS_COND_GUARD(task_cred_sync);
++
+ extern void flush_signals(struct task_struct *);
+ extern void ignore_signals(struct task_struct *);
+ extern void flush_signal_handlers(struct task_struct *, int force_default);
+diff --git a/kernel/signal.c b/kernel/signal.c
+index dd770e68faee..ae93766a74cb 100644
+--- a/kernel/signal.c
++++ b/kernel/signal.c
+@@ -3196,6 +3196,53 @@ static void retarget_shared_pending(struct task_struct *tsk, sigset_t *which)
+ 	}
+ }
+ 
++static spinlock_t *current_siglock(void)
++{
++	/* Only the current task can replace its own sighand. */
++	return &rcu_dereference_protected(current->sighand, true)->siglock;
++}
++
++/**
++ * class_task_cred_sync_constructor - Reserve the current thread group
++ *
++ * The reservation serializes only users of this guard. The caller must
++ * allow siblings to make progress if acquisition fails. No lock is held
++ * on return, and the caller's IRQ state is preserved.
++ *
++ * Context: Task context, subject to the usual spinlock_t rules.
++ * Return: true on success, false if a reservation, group exit, or exec
++ * teardown is in progress.
++ */
++class_task_cred_sync_t class_task_cred_sync_constructor(void)
++{
++	struct signal_struct *sig = current->signal;
++
++	guard(spinlock_irqsave)(current_siglock());
++
++	/*
++	 * Group exit may replace the whole flags word. Both group exit and
++	 * exec teardown kill siblings under siglock; do not start a new
++	 * credential sync in either case.
++	 */
++	if ((sig->flags & (SIGNAL_GROUP_EXIT | SIGNAL_CRED_SYNC)) ||
++	    sig->group_exec_task)
++		return false;
++
++	sig->flags |= SIGNAL_CRED_SYNC;
++	return true;
++}
++
++void class_task_cred_sync_destructor(class_task_cred_sync_t *acquired)
++{
++	if (!*acquired)
++		return;
++	*acquired = false;
++
++	guard(spinlock_irqsave)(current_siglock());
++
++	current->signal->flags &= ~SIGNAL_CRED_SYNC;
++}
++
+ void exit_signals(struct task_struct *tsk)
+ {
+ 	LIST_HEAD(sigq_list);
+diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
+index cfa73a2a67ca..75b0fda81c8a 100644
+--- a/security/landlock/tsync.c
++++ b/security/landlock/tsync.c
+@@ -5,6 +5,7 @@
+  * Copyright © 2025 Google LLC
+  */
+ 
++#include <kunit/test.h>
+ #include <linux/atomic.h>
+ #include <linux/cleanup.h>
+ #include <linux/completion.h>
+@@ -492,6 +493,19 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 	size_t newly_discovered_threads;
+ 	bool found_more_threads;
  
 +	/*
-+	 * On failure this has undone its own isolation, and any other
-+	 * isolated blocks in the range belong to someone else, e.g. offline.
++	 * Serialize concurrent TSYNC operations to prevent deadlocks when
++	 * multiple threads call landlock_restrict_self() simultaneously.  If
++	 * another operation got there first, gracefully yield by restarting the
++	 * syscall.  This allows the current thread to process pending
++	 * task_works before retrying.
++	 *
++	 * The core reservation does not hold a lock across the wait below.
 +	 */
- 	ret = start_isolate_page_range(start, end, migratetype, 0, gfp_mask);
- 	if (ret)
--		goto done;
-+		return ret;
++	ACQUIRE(task_cred_sync, reservation)();
++	if (ACQUIRE_ERR(task_cred_sync, &reservation))
++		return restart_syscall();
++
+ 	atomic_set(&shared_ctx.preparation_error, 0);
+ 	init_completion(&shared_ctx.all_prepared);
+ 	init_completion(&shared_ctx.ready_to_commit);
+@@ -503,16 +517,6 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 		(restrict_flags & LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS) ||
+ 		task_no_new_privs(current);
  
- 	drain_all_pages(cc.zone);
+-	/*
+-	 * Serialize concurrent TSYNC operations to prevent deadlocks when
+-	 * multiple threads call landlock_restrict_self() simultaneously.
+-	 * If the lock is already held, we gracefully yield by restarting the
+-	 * syscall. This allows the current thread to process pending
+-	 * task_works before retrying.
+-	 */
+-	if (!down_write_trylock(&current->signal->exec_update_lock))
+-		return restart_syscall();
+-
+ 	/*
+ 	 * We schedule a pseudo-signal task_work for each of the calling task's
+ 	 * sibling threads.  In the task work, each thread:
+@@ -536,8 +540,9 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 	 * 5) signals that it's done altogether (barrier synchronization
+ 	 *    "all_finished")
+ 	 *
+-	 * Unlike seccomp, which modifies sibling tasks directly, we do not
+-	 * need to acquire the cred_guard_mutex and sighand->siglock:
++	 * Unlike seccomp, which modifies sibling tasks directly, we do not need
++	 * to hold the cred_guard_mutex or sighand->siglock around the thread
++	 * walk:
+ 	 *
+ 	 * - As in our case, all threads are themselves exchanging their own
+ 	 *   struct cred through the credentials API, no locks are needed for
+@@ -634,6 +639,95 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 		wait_for_completion(&shared_ctx.all_finished);
  
+ 	tsync_works_release(&works);
+-	up_write(&current->signal->exec_update_lock);
+ 	return atomic_read(&shared_ctx.preparation_error);
+ }
++
++#ifdef CONFIG_SECURITY_LANDLOCK_KUNIT_TEST
++
++static int try_test_cred_sync(void)
++{
++	ACQUIRE(task_cred_sync, reservation)();
++	return ACQUIRE_ERR(task_cred_sync, &reservation);
++}
++
++static void test_tsync_marker_free(struct kunit *const test)
++{
++	const struct cred *const cred = current_cred();
++
++	KUNIT_ASSERT_TRUE(test, thread_group_empty(current));
++	KUNIT_ASSERT_EQ(test, 0, try_test_cred_sync());
++
++	/* Takes and releases the reservation. */
++	KUNIT_EXPECT_EQ(test, 0,
++			landlock_restrict_sibling_threads(cred, cred, 0));
++	KUNIT_EXPECT_EQ(test, 0, try_test_cred_sync());
++}
++
++static void test_tsync_marker_held(struct kunit *const test)
++{
++	const struct cred *const cred = current_cred();
++	/* Only current can replace its own sighand. */
++	struct sighand_struct *const sighand =
++		rcu_dereference_protected(current->sighand, true);
++
++	KUNIT_ASSERT_TRUE(test, thread_group_empty(current));
++	ACQUIRE(task_cred_sync, reservation)();
++	KUNIT_ASSERT_EQ(test, 0, ACQUIRE_ERR(task_cred_sync, &reservation));
++	KUNIT_EXPECT_EQ(test, -EBUSY, try_test_cred_sync());
++
++	/* Restarts without releasing the reservation held by another caller. */
++	KUNIT_EXPECT_EQ(test, -ERESTARTNOINTR,
++			landlock_restrict_sibling_threads(cred, cred, 0));
++	KUNIT_EXPECT_EQ(test, -EBUSY, try_test_cred_sync());
++
++	/* Clears TIF_SIGPENDING set by restart_syscall(). */
++	scoped_guard(spinlock_irq, &sighand->siglock)
++		recalc_sigpending();
++}
++
++static void test_cred_sync_irqsave(struct kunit *const test)
++{
++	bool irq_off_acquire, irq_off_busy, irq_off_release;
++	int acquired, busy;
++
++	if (IS_ENABLED(CONFIG_PREEMPT_RT))
++		kunit_skip(test, "RT spinlocks require IRQs enabled");
++	KUNIT_ASSERT_TRUE(test, thread_group_empty(current));
++	KUNIT_ASSERT_FALSE(test, irqs_disabled());
++
++	scoped_guard(irqsave) {
++		{
++			ACQUIRE(task_cred_sync, reservation)();
++			acquired = ACQUIRE_ERR(task_cred_sync, &reservation);
++			irq_off_acquire = irqs_disabled();
++			busy = try_test_cred_sync();
++			irq_off_busy = irqs_disabled();
++		}
++		irq_off_release = irqs_disabled();
++	}
++
++	KUNIT_EXPECT_EQ(test, 0, acquired);
++	KUNIT_EXPECT_EQ(test, -EBUSY, busy);
++	KUNIT_EXPECT_TRUE(test, irq_off_acquire);
++	KUNIT_EXPECT_TRUE(test, irq_off_busy);
++	KUNIT_EXPECT_TRUE(test, irq_off_release);
++	KUNIT_EXPECT_FALSE(test, irqs_disabled());
++}
++
++static struct kunit_case test_cases[] = {
++	/* clang-format off */
++	KUNIT_CASE(test_tsync_marker_free),
++	KUNIT_CASE(test_tsync_marker_held),
++	KUNIT_CASE(test_cred_sync_irqsave),
++	{}
++	/* clang-format on */
++};
++
++static struct kunit_suite test_suite = {
++	.name = "landlock_tsync",
++	.test_cases = test_cases,
++};
++
++kunit_test_suite(test_suite);
++
++#endif /* CONFIG_SECURITY_LANDLOCK_KUNIT_TEST */
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.53.0
-
-
+2.56.1
 
