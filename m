@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796385804;
-	b=1CJ99NHT1Yx2x90vwcENKhnQL0lhtSKKyvlnfHCPIx6sM9cGUGxpN9tlSTRiIJ1Zy1gX
-	 Xa9pd3mPz1hihyh7s0bkAv1ogaGkdpNz+DDVwNJpdi2aNTNeRX1Y4qsZ378yEKvNdcnzP
-	 ElydFfAcYXkGv+LaN0TnFl26q53VTTiMrTghl4IyZsQ4y9jtacV6JiYWyGFQGkZ5Oh9JF
-	 L19aTrrkTH57C3z1ZYDL9UCwnogYHjYwvxwYq0q7XfqQPdcU5pD0E3TTW9NCEM/vI24c9
-	 MIxP8MSAmuf2E1YPMtnzKSV6Wmx2RZqr0dyMJQ13nhsy48Ga1t8atDP3ffkbAXTcyVQ==
+	b=n0I+ymk5Z5501nYHvWE9BALQSHIsjjyrU6HsboChLhWd33yqn/JxYbdq9Z906MXaM8HF
+	 KFhKg7A/HW+oYQkiLaqJC5TiSkfBJGbT/Bo/sRtCH6PdkRxi8S+lhhleFDQYnjpw4T3Tn
+	 W8wJjUK7JSyTE9vBB5/5RrrVyGJ5xcVGDNOjaNKBLhNi6cEZQqgIslH/fW6ez2FwCzQPh
+	 66libpVKgAUIbXgAXgvpNZ/aFy/sVp+WtrKS3PX5QAr6uDGAowlDMkCgaDHxo4ix0zfKQ
+	 hpCkJers2HDxNU1s2R0zVVYE5tO6udSS+q97ReFnVLXKThUftt4zrZHK7XgfKC+Mlxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796385804;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hEgYh8qrdgEiJpp9Y/kjvc10rdxkrGR+qF07HUeCUAo=;
-	b=0y0aC1o2BHTvdsYWnZFMp4xOPBrv9w7qeqLYsU2Sb1oPNX1YdipK/Tx28XCRMi62EleU
-	 u9H+6w8wEEgDIJog6feqtm5iRKbAt9/YFGE1lGePNMS6uG5S00+OX83XfZjErhomFFr5X
-	 WO5pOyHMDFo/yAkeuXU17Lm83rftIS8ptGB899rYwTevnd9L7OUNRiUqtIefaDnCyqFgv
-	 p4nXm3HsjgsfElBLZaGmQJA1Yw9uh5A23yL0ebFzL3SqsSi17GlqvYNpzLgc+immY9z1D
-	 SE2rmQ3co4wcKGxWhFcsL+VfSl9ze8gsEg8Q5YmAeXfaHVO39vUGYudAjVW31y+s+WQ==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Lr3vjnmZc1dn5uHCAI9maKzY8l3aSnY3ZRVNNYLlxiU=;
+	b=Lnbgr4AcATyJGJXS1OVLtrTB67jXcLIuW6+ci8gyV4J0uCHkUzNA8VtOqaCwdVQaxeK4
+	 VTiZXfe7+Zmnrj1Eftcbun5iC2CCin+nnwbqzdMPDUsJ6otWZCqeYGScL2ea21h/qbYt5
+	 dCpuO7YTCCXAI3epEmhDYtbhfUvBo1UIw3bEiHXKeGYuDocT/hZCeFLa5RrKU6Ff5aL9N
+	 1WCh4vLRXamBhPEmBr78ebtvLKx99QUh9Mlzg0yuVio/pnFt3KYvd4dUS+CKL+qSYR7+e
+	 4oiw6Robgf3ASC4aGydhUD520+It+4dDjyiN+jkUMaTA8S1FwVomebiOmjEHXukyFvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJKNxMbm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wbVIeaG0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 921EE606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:03:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7880606A32D;
+	Fri,  4 Dec 2026 12:03:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJKNxMbm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E6AB1F00936;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wbVIeaG0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086211F00931;
 	Fri,  4 Dec 2026 12:03:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385804;
-	bh=hEgYh8qrdgEiJpp9Y/kjvc10rdxkrGR+qF07HUeCUAo=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796385804;
+	bh=Lr3vjnmZc1dn5uHCAI9maKzY8l3aSnY3ZRVNNYLlxiU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kJKNxMbmLLBw3RdyXHAgLLQwwO9VXgG699vwoAuAU1VI9/9ZqrO99juMsWTIOlWgS
-	 +sl5wR0O4hq+AVk1srouASkIABZ+BLk/6kxnEcD3aoljFaNXWYPGPc/HWHP2wiHN7O
-	 /iTGFsoqyIuTzG6wM5DYbhB3k99hEf0FBvSxAbzpsdXWvGCPuoCEHWypmLmgqMPtWt
-	 9ewqqeLjZ6FWX7ShrlZin3BuxWgSBn1KNWP7wVEetlxrvcgF+OK6LypP/2tma0SAvD
-	 W80Watd4cjqxvdUqmWNKo5HAfDlbrKV7Tgu/Y2BKaVplXZ7aDYww/mo3tbD+M1ZoSv
-	 roPphHmOmUVFg==
-From: Sasha Levin <sashal@kernel.org>
+	b=wbVIeaG0zw4lR4s+VICTro8Q8oUqfhpHqcQ4ZMILtspvbVZQ8F3heHcmSfklboUMX
+	 afJxbGuWyZxm12zC+tO75jxUuvRbP3BRDZ1Xi2vgPKA+26vgRxRSgP1CsH0+GcNoet
+	 HYABqVFXq9H8dbXdaUZbiZTtAa8FAmdQEi1twnHw=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Steven Rostedt <rostedt@goodmis.org>,
-	Beau Belgrave <beaub@linux.microsoft.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] tracing: Do not allow user events to add a system name
-Date: Fri,  4 Dec 2026 07:03:22 -0500
-Message-ID: <20261204120302.2908551-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120251-derby-ogle-0d28@gregkh>
-References: <2026120251-derby-ogle-0d28@gregkh>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Mani Tofigh <mt4022@columbia.edu>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>
+Subject: [PATCH 6.6 0700/1167] nvme: fix deadlock on nvme_subsystems_lock in nvme_init_subsystem()
+Date: Fri,  4 Dec 2026 19:02:07 +0900
+Message-ID: <20261204100720.304632555@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+References: <20261204100702.047403948@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,59 +64,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Steven Rostedt <rostedt@goodmis.org>
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 761a77e09577bc7e5fdaff1d11bbff3486a87bf9 ]
+------------------
 
-User events currently do not support the addition of a system name, but
-the parsing does not check to see if one is specified.
+From: Mani Tofigh <mt4022@columbia.edu>
 
-A kprobe can add its own system name with the following command:
+commit ba1213be15c613a1c03db69ea6480ca140a6ca00 upstream.
 
- ~# echo 'p:mysystem/kprobe_event schedule a=%ax' >> dynamic_events
- ~# ls events/mysystem
- enable  filter  kprobe_event
+Connecting a controller to a new subsystem deadlocks when
+sysfs_create_link() fails in nvme_init_subsystem(), e.g., on an
+allocation failure.  The error path drops the last subsystem reference
+with nvme_subsystems_lock held and nvme_destroy_subsystem() takes the
+same lock again:
 
-But if one tries to do the same with user events:
+  nvme nvme0: failed to create sysfs link from subsystem.
+  ============================================
+  WARNING: possible recursive locking detected
+  ...
+  nvmesubsys/95 is trying to acquire lock:
+  (nvme_subsystems_lock){+.+.}-{4:4}, at: nvme_destroy_subsystem+0x1b/0x1e0
 
- ~# echo 'u:user_events/test u32 a' >> dynamic_events
- ~# ls events/user_events
- ls: reading directory 'events/user_events/': Invalid argument
- enable  filter
+  but task is already holding lock:
+  (nvme_subsystems_lock){+.+.}-{4:4}, at: nvme_init_identify+0x81e/0x34b0
+  ...
+  Call Trace:
+   __mutex_lock+0x1a2/0x26e0
+   nvme_destroy_subsystem+0x1b/0x1e0
+   nvme_init_identify.cold+0x3bc/0x56f
+   nvme_init_ctrl_finish+0x1bc/0x7a0
+   nvme_loop_configure_admin_queue+0x205/0x2b0
+   nvme_loop_create_ctrl+0x480/0xd10
+   nvmf_dev_write+0x365/0x650
+   vfs_write+0x1e3/0x1250
+   ksys_write+0xfa/0x200
+   do_syscall_64+0xfb/0x590
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  ...
+  INFO: task nvmesubsys:95 blocked for more than 20 seconds.
+  INFO: task nvmesubsys:95 is blocked on a mutex likely owned by task nvmesubsys:95.
 
-It corrupts the file system as the event added had a '/' in the name.
+Every later controller setup or removal then waits for the lock too.
+The nvme_validate_cntlid() error path for an existing subsystem does the
+same put, and deadlocks the same way if the other references go away in
+between.
 
-Until user events support specifying system names, just return -EINVAL to
-prevent the corrupted file system from happening:
+Drop the lock before the put.  For a new subsystem, take it off the list
+first so another controller can't find it in between.  With the fix,
+the connect fails and the next connect works.
 
- ~# echo 'u:user_events/test u32 a' >> dynamic_events
- -bash: echo: write error: Invalid argument
+This bug was identified and confirmed with the help of a deterministic
+hypervisor currently under development.  The C reproducer below however
+hits it within about 30s.
 
+Fixes: 32fd90c40768 ("nvme: change locking for the per-subsystem controller list")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261118122520.4a689710@gandalf.local.home
-Acked-by: Beau Belgrave <beaub@linux.microsoft.com>
-Fixes: 7f5a08c79df35 ("user_events: Add minimal support for trace_event into ftrace")
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-[ sashal: Adjusted the final user_event_parse() call context to the local five-argument form, since reg_flags isn't present in this tree. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_events_user.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/nvme/host/core.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/kernel/trace/trace_events_user.c b/kernel/trace/trace_events_user.c
-index 6186474c027fa..d259a0e3d9d32 100644
---- a/kernel/trace/trace_events_user.c
-+++ b/kernel/trace/trace_events_user.c
-@@ -343,6 +343,9 @@ static int user_event_parse_cmd(struct user_event_group *group,
- 	if (flags)
- 		*flags++ = '\0';
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -2836,7 +2836,11 @@ static int nvme_init_subsystem(struct nv
+ 	return 0;
  
-+	if (strstr(name, "/") != NULL)
-+		return -EINVAL;
-+
- 	return user_event_parse(group, name, args, flags, newuser);
- }
- 
--- 
-2.53.0
+ out_put_subsystem:
++	if (!found)
++		list_del_init(&subsys->entry);
++	mutex_unlock(&nvme_subsystems_lock);
+ 	nvme_put_subsystem(subsys);
++	return ret;
+ out_unlock:
+ 	mutex_unlock(&nvme_subsystems_lock);
+ 	return ret;
+
 
