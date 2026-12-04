@@ -1,56 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356853;
-	b=1cCRvgpLkkvEc1SVQ8Yfa1iKAh0WTc1MM1XRQedVpeQA6TLciuYM0ZfHmmW99kG30uRB
-	 QyoJUpEzdequbI2tiSsjMHZBfY13kT3lklOGtNXd0weKbRq8HXxUNbo8Jt2dwNCGvMA1g
-	 4Uzio54axA4TLcWA45ufS9S9dM1p0wAnGaE0/T+EgYkNlcp/HYetmniD4GEUGBUmKtrMS
-	 j20UyUfNYVz7tIGBYGI5asT0zv247AZ8vb8xl7G4y8pDvrwpQ+WkMDjBRCCTEbNIdlYVw
-	 X70OGptMzpjJDxyec+rAoVe1o+SBTnJGIGQDfyR5CgTySG8GGMTmgu8yPg6tZjhbmUg==
+	t=1796357111;
+	b=17ulvkKM0p1MNcY45IId8JYGfg03JkWmejoRaW6KmNMKWcPEpSvMNYiFzVfgKyZMvOMx
+	 Wy9pysErYOJ/JcQ+nJxKJEoUMSl6os+7KWoM4xEWKVnjA83M21HuJWvpuMfe0+oIKzelM
+	 DZ+aSkuwwaIDiCjvORIp1iGairsIVY96Fz01eyqgcre/ExJgdH2ramECShJ+Q/ok6qjiE
+	 ZPaO9hajSP0OJZxCpXXs8W/CPKrufzMW4UA53y3tburssw9hasx1mDeqfs+PRK17oTFkT
+	 0jgyhb4jGnIFjeP5wiTYivVgbABg8pcg+Uge5aaRwdJzVnZM1yC5h9d2g4TUdvjfvbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796357111;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=rI+jRnJ1i3i0YjyQj3CWl4Q7oHvPRfWXIgk94ajNq5M=;
-	b=eo+ymia1WTUJA16BhtsuPFrJJvd+gc7lqDYDcKZ74879l+aLZNmL0tPSN24PTZKKKIl8
-	 Slb6ir/BVJJvjQG9U9fI/1ro1fZRJA7aaFo8v+l71i5jnuU5bsL86XkQk0aCrX1ihsqVP
-	 RKZPESKseTjVB5bI8JDQFJwWXcdEISrx8cesTHQ4n/tt5QPd+WJpuqJUDvBbUbvladzBW
-	 OGcOKLooiE7KkmT/Q0m2W52b/QPLspC1XAc+y32xTHzjr5nH0d3DrASAEPGOs0MbyPFwz
-	 8e+/rnr754/yAlB6g/ZGrIWTHw5d92BC07CWYCVi5VMoXRB1yzL1nRSVVEbm+05rFXg==
+	bh=dRft+EyLP5LxCcOofcsodrlahcakkMCQRR4lBPueLpU=;
+	b=Da2eXencfaPioiYLXj/jN6R/Cgd4k3xjarQYgpCiIdP9JCryxa+yQoCLBcsgRSBB92Sf
+	 aZXmDzMhPyxMJ/3+U8N1IwUzk7UIJ27ttQRB/1LEf5H8C13DdP9Eo8c4N7xO34UEx8G7X
+	 vV0xegagqu2RQOwdGq95d+kmRZQY9BUbp3zlwz/dT2WYuXqPOXrKVN8kvhxJVROEef/cJ
+	 xgHy5XxzHxiurR0oYcIggMWGl9z48ESetKFZQ6/GdN7sifixnyteOOqf7WiTQyzDoEqQI
+	 JGsUZ6xFAC2vJeZY+I26efG9d1hDD3DHn1e3sZJc0BfhkVbbN3l3pPCLeJZWqH0KeIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FS0dzzL4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B65g0aNX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F12606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:00:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADFB3606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:05:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FS0dzzL4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 550C91F000C2;
-	Fri,  4 Dec 2026 04:00:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B65g0aNX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEAB71F000C2;
+	Fri,  4 Dec 2026 04:05:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796356853;
-	bh=rI+jRnJ1i3i0YjyQj3CWl4Q7oHvPRfWXIgk94ajNq5M=;
+	s=k20260515; t=1796357111;
+	bh=dRft+EyLP5LxCcOofcsodrlahcakkMCQRR4lBPueLpU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FS0dzzL4dWHaAwqx/KuY3GH658AEaY2D6aPheFHmPZQHKhZwVgZaGnT7clKrEs0t9
-	 rXYaIEPB4xusZoj3J+G1piGc9LosHd7fzYRNoCavHdJmBCx/V5o9CVW9gKM1n7mkDR
-	 gMuU/eAIUzjAIo5X2aIX4QU/Lm5EqKycY/7S7UX/r/G+7h2P8D/iGOH6waHCx02LNd
-	 mCxylt6USWrDc5MV7gabM4K7qsZSg7OOQLNjzIsvpDPNP7m9n+3FhShPLE63GlCmcP
-	 Lq/GxBsw/ul4LXCPKfZMu26ILyhvyeA2TwpbY87gE5SOfLlX5T+1FgTxbxcZFa/0xw
-	 1ovICQK2xbiCA==
+	b=B65g0aNXfPHel15PTRnu4qIl36PuKlwycokmq7VvPrLv7uptW1SWu9AfTpw7F01gg
+	 1Cvq+ZEIvAmFiW66nkEVFsN+pEeIKV9OV4UQzDHNAD9ocXWejF1kV13dHCin7oNB0I
+	 OnnGrC/BnD/vsWgUT0Vj+vb2i3ecIvjbEv7YOXfAo0l606yHjnKZ6q4ttS7Qzg968D
+	 yCeH//7oKSy+7M4ffsb9YLAJ0lJookQh5oeDtgdEZjCl+vm6tuDifkqvBKc+qk8O1v
+	 s4WPowrFnnl6Cy597XiWWxe8qzyW4+PeR9rbMi6IVDqukXXfx7V3oFFtQsexRROaB2
+	 UrUrOONM1/UOw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Axel Mierczuk <axel.mierczuk@1password.com>,
-	Julian Anastasov <ja@ssi.bg>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+Cc: Kuniyuki Iwashima <kuniyu@google.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Alexander Potapenko <glider@google.com>,
+	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
+	Harry Yoo <harry@kernel.org>,
+	Andrey Konovalov <andreyknvl@gmail.com>,
+	Dmitry Vyukov <dvyukov@google.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Hao Li <hao.li@linux.dev>,
+	Christoph Lameter <cl@gentwo.org>,
+	David Rientjes <rientjes@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] ipvs: skip cport 0 connections in ip_vs_conn_out_get()
-Date: Thu,  3 Dec 2026 23:00:51 -0500
-Message-ID: <20261204040025.2535442-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y] mm/kasan: detect double-free involving kfree_rcu_sheaf()
+Date: Thu,  3 Dec 2026 23:05:08 -0500
+Message-ID: <20261204040446.2503982-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120223-wimp-gazing-e0a5@gregkh>
-References: <2026120223-wimp-gazing-e0a5@gregkh>
+In-Reply-To: <2026120231-fool-hunchback-0e68@gregkh>
+References: <2026120231-fool-hunchback-0e68@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,52 +72,379 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Axel Mierczuk <axel.mierczuk@1password.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit 5c8d6e2596e0935e2ace0b94e86ffb99e8434cd9 ]
+[ Upstream commit e212c463eee96b2568d8c85ca4ee63049dbb18f2 ]
 
-ip_vs_conn_out_get() does not filter templates. A template with
-cport 0 is matched by a packet sent to client port 0 that traverses
-the out hook, and handle_response() then runs ip_vs_set_state() and
-the timeout update on a connection that must never see packets. A
-backup server receives such templates over the unauthenticated sync
-protocol. An ordinary connection scheduled for a client that uses
-source port 0 has cport 0 as well and is matched the same way.
+Patch series "mm/kasan: Detect double-free involving kfree_rcu_sheaf().",
+v3.
 
-Apply the rule used by __ip_vs_conn_in_get(): a lookup for client
-port 0 matches only connections flagged IP_VS_CONN_F_NO_CPORT, which
-still wait for their cport, and a lookup for a nonzero client port
-matches only connections without this flag. Test p->vport, which was
-already compared with cp->cport, instead of reading cp->cport again.
+Recently, syzbot has reported several weird use-after-free splats.
 
-ip_vs_ftp_out() relies on the first case: it looks up the data
-connection with client port 0 to find the IP_VS_CONN_F_NO_CPORT entry
-created for an earlier PASV or EPSV reply. That lookup keeps working.
+What they have in common is that "Freed by" points to rcu_free_sheaf(),
+whereas the object shown in "Call Trace:" and "Allocated by" is never
+supposed to be freed via kfree_rcu().
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Suggested-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Axel Mierczuk <axel.mierczuk@1password.com>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-[ sashal: adapted the new check to the older loop structure, with different surrounding context lines and indentation in ip_vs_conn_out_get(). ]
+This means the object was a victim of a double-free somewhere else and
+was silently poisoned by rcu_free_sheaf() after being reallocated.
+
+This happens because kfree_rcu_sheaf() queues an object into the RCU
+sheaf without invoking any KASAN hooks.
+
+This series enables KASAN to detect double-free involving
+kfree_rcu_sheaf() immediately and adds KUnit tests for it.
+
+This patch (of 2):
+
+syzbot reported a weird use-after-free splat. [0]
+
+In the report, an object in the kmalloc-64 cache was freed via
+rcu_free_sheaf() while it was still in use, even though the
+object should always be freed with kfree() (in xfrm_hash_free()),
+implying that the object was a victim of a double-free involving
+kfree_rcu() somewhere else.
+
+When kvfree_call_rcu() frees an object via kfree_rcu_sheaf() and
+queues it into pcs->rcu_free, debug facilities are skipped, e.g.,
+kasan_slab_pre_free(), kasan_record_aux_stack(),
+debug_rcu_head_queue(), etc.
+
+As a result, KASAN cannot detect the double-free at the call site.
+
+If the object is still in the KASAN quarantine when the sheaf is
+flushed, KASAN can detect the double-free in rcu_free_sheaf(), but
+with no trace of the suspect.
+
+Worse yet, once the object is evicted from the quarantine and
+reallocated before the sheaf is flushed, rcu_free_sheaf() silently
+poisons the live object, resulting in a false-positive use-after-free
+report on the new user.
+
+If __kfree_rcu_sheaf() simply calls kasan_slab_pre_free(), we
+can detect the second kfree_rcu(), but only while the object is
+poisoned in the KASAN quarantine after the first free:
+
+  kfree()     --(poisoned)--------------------> kfree_rcu()
+  kfree_rcu() -> rcu_free_sheaf() -(poisoned)-> kfree_rcu()
+
+An object queued in pcs->rcu_free remains unpoisoned until the
+sheaf becomes full and rcu_free_sheaf() runs after the RCU
+grace period, so a subsequent kfree_rcu() or kfree() before
+rcu_free_sheaf() cannot be detected by shadow bytes alone:
+
+  kfree_rcu() -(unpoisoned)-> kfree_rcu() -> rcu_free_sheaf() (too late!)
+  kfree_rcu() -(unpoisoned)-> kfree()     -> rcu_free_sheaf() (too late!)
+
+These cases can be detected if we call debug_rcu_head_queue()
+before kfree_rcu_sheaf(), but ODEBUG splat only shows the second
+free.
+
+To detect these cases with KASAN, we just need a 1-bit flag
+to indicate the state, which can reuse an unused bit in struct
+kasan_track.pid. (PID_MAX_LIMIT is 1<<22)
+
+The bit is marked along with recording the stack trace when
+deferring slab frees in kfree_rcu_sheaf() and checked in
+check_slab_allocation() so that any double-free pattern above
+can be detected immediately.
+
+Link: https://lore.kernel.org/20261028194014.3671161-1-kuniyu@google.com
+Link: https://lore.kernel.org/20261028194014.3671161-2-kuniyu@google.com
+Link: https://lore.kernel.org/all/6ac959ee.70ed5d86.2ac85.007d.GAE@google.com/ #[0]
+Fixes: ec66e0d59952 ("slab: add sheaf support for batching kfree_rcu() operations")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Tested-by: Alexander Potapenko <glider@google.com>
+Reviewed-by: Alexander Potapenko <glider@google.com>
+Reviewed-by: Andrey Ryabinin <ryabinin.a.a@gmail.com>
+Cc: Harry Yoo <harry@kernel.org>
+Cc: Andrey Konovalov <andreyknvl@gmail.com>
+Cc: Dmitry Vyukov <dvyukov@google.com>
+Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>
+Cc: Hao Li <hao.li@linux.dev>
+Cc: Christoph Lameter <cl@gentwo.org>
+Cc: David Rientjes <rientjes@google.com>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: <stable@vger.kernel.org>
+[ sashal: Kept the tree's unconditional lock_map_release() and added the out: label before it, since upstream's context assumes a PREEMPT_RT-conditional release this tree lacks. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/ipvs/ip_vs_conn.c | 2 ++
- 1 file changed, 2 insertions(+)
+ include/linux/kasan.h | 15 +++++++++++----
+ mm/kasan/common.c     | 13 ++++++++-----
+ mm/kasan/generic.c    | 17 ++++++++++++++++-
+ mm/kasan/kasan.h      | 34 +++++++++++++++++++++++++++++++++-
+ mm/slub.c             | 13 ++++++++++---
+ 5 files changed, 78 insertions(+), 14 deletions(-)
 
-diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
-index 1208153ad6dd3..31651dbb0a05b 100644
---- a/net/netfilter/ipvs/ip_vs_conn.c
-+++ b/net/netfilter/ipvs/ip_vs_conn.c
-@@ -427,6 +427,8 @@ struct ip_vs_conn *ip_vs_conn_out_get(const struct ip_vs_conn_param *p)
- 		if (p->cport == sport && cp->af == p->af &&
- 		    ip_vs_addr_equal(p->af, p->vaddr, &cp->caddr) &&
- 		    ip_vs_addr_equal(p->af, p->caddr, saddr) &&
-+		    (!p->vport ^
-+		     (!(cp->flags & IP_VS_CONN_F_NO_CPORT))) &&
- 		    p->protocol == cp->protocol &&
- 		    cp->ipvs == p->ipvs) {
- 			if (!__ip_vs_conn_get(cp))
+diff --git a/include/linux/kasan.h b/include/linux/kasan.h
+index 864472c9bfc97..0b64191c120df 100644
+--- a/include/linux/kasan.h
++++ b/include/linux/kasan.h
+@@ -180,10 +180,12 @@ static __always_inline void * __must_check kasan_init_slab_obj(
+ }
+ 
+ bool __kasan_slab_pre_free(struct kmem_cache *s, void *object,
+-			unsigned long ip);
++			   unsigned long ip, bool after_rcu_delay);
+ /**
+  * kasan_slab_pre_free - Check whether freeing a slab object is safe.
++ * @s: Cache the object belongs to.
+  * @object: Object to be freed.
++ * @after_rcu_delay: Whether the free follows an RCU grace period.
+  *
+  * This function checks whether freeing the given object is safe. It may
+  * check for double-free and invalid-free bugs and report them.
+@@ -193,10 +195,12 @@ bool __kasan_slab_pre_free(struct kmem_cache *s, void *object,
+  * @Return true if freeing the object is unsafe; false otherwise.
+  */
+ static __always_inline bool kasan_slab_pre_free(struct kmem_cache *s,
+-						void *object)
++						void *object,
++						bool after_rcu_delay)
+ {
+ 	if (kasan_enabled())
+-		return __kasan_slab_pre_free(s, object, _RET_IP_);
++		return __kasan_slab_pre_free(s, object, _RET_IP_,
++					     after_rcu_delay);
+ 	return false;
+ }
+ 
+@@ -424,7 +428,8 @@ static inline void *kasan_init_slab_obj(struct kmem_cache *cache,
+ 	return (void *)object;
+ }
+ 
+-static inline bool kasan_slab_pre_free(struct kmem_cache *s, void *object)
++static inline bool kasan_slab_pre_free(struct kmem_cache *s, void *object,
++				       bool after_rcu_delay)
+ {
+ 	return false;
+ }
+@@ -495,6 +500,7 @@ void kasan_cache_create(struct kmem_cache *cache, unsigned int *size,
+ void kasan_cache_shrink(struct kmem_cache *cache);
+ void kasan_cache_shutdown(struct kmem_cache *cache);
+ void kasan_record_aux_stack(void *ptr);
++void kasan_mark_rcu_free_pending(void *ptr);
+ 
+ #else /* CONFIG_KASAN_GENERIC */
+ 
+@@ -512,6 +518,7 @@ static inline void kasan_cache_create(struct kmem_cache *cache,
+ static inline void kasan_cache_shrink(struct kmem_cache *cache) {}
+ static inline void kasan_cache_shutdown(struct kmem_cache *cache) {}
+ static inline void kasan_record_aux_stack(void *ptr) {}
++static inline void kasan_mark_rcu_free_pending(void *ptr) {}
+ 
+ #endif /* CONFIG_KASAN_GENERIC */
+ 
+diff --git a/mm/kasan/common.c b/mm/kasan/common.c
+index 9510b235ed807..f2a65c384adeb 100644
+--- a/mm/kasan/common.c
++++ b/mm/kasan/common.c
+@@ -68,6 +68,7 @@ void kasan_set_track(struct kasan_track *track, depot_stack_handle_t stack)
+ 	track->timestamp = ts_nsec >> 9;
+ #endif /* CONFIG_KASAN_EXTRA_INFO */
+ 	track->pid = current->pid;
++	track->rcu_free = 0;
+ 	track->stack = stack;
+ }
+ 
+@@ -231,7 +232,7 @@ void * __must_check __kasan_init_slab_obj(struct kmem_cache *cache,
+ 
+ /* Returns true when freeing the object is not safe. */
+ static bool check_slab_allocation(struct kmem_cache *cache, void *object,
+-				  unsigned long ip)
++				  unsigned long ip, bool after_rcu_delay)
+ {
+ 	void *tagged_object = object;
+ 
+@@ -242,7 +243,8 @@ static bool check_slab_allocation(struct kmem_cache *cache, void *object,
+ 		return true;
+ 	}
+ 
+-	if (!kasan_byte_accessible(tagged_object)) {
++	if (!kasan_byte_accessible(tagged_object) ||
++	    kasan_check_rcu_free(cache, object, after_rcu_delay)) {
+ 		kasan_report_invalid_free(tagged_object, ip, KASAN_REPORT_DOUBLE_FREE);
+ 		return true;
+ 	}
+@@ -259,17 +261,18 @@ static inline void poison_slab_object(struct kmem_cache *cache, void *object,
+ 
+ 	kasan_poison(object, round_up(cache->object_size, KASAN_GRANULE_SIZE),
+ 			KASAN_SLAB_FREE, init);
++	kasan_clear_rcu_free(cache, object);
+ 
+ 	if (kasan_stack_collection_enabled())
+ 		kasan_save_free_info(cache, tagged_object);
+ }
+ 
+ bool __kasan_slab_pre_free(struct kmem_cache *cache, void *object,
+-				unsigned long ip)
++			   unsigned long ip, bool after_rcu_delay)
+ {
+ 	if (is_kfence_address(object))
+ 		return false;
+-	return check_slab_allocation(cache, object, ip);
++	return check_slab_allocation(cache, object, ip, after_rcu_delay);
+ }
+ 
+ bool __kasan_slab_free(struct kmem_cache *cache, void *object, bool init,
+@@ -551,7 +554,7 @@ bool __kasan_mempool_poison_object(void *ptr, unsigned long ip)
+ 
+ 	slab = folio_slab(folio);
+ 
+-	if (check_slab_allocation(slab->slab_cache, ptr, ip))
++	if (check_slab_allocation(slab->slab_cache, ptr, ip, false))
+ 		return false;
+ 
+ 	poison_slab_object(slab->slab_cache, ptr, false);
+diff --git a/mm/kasan/generic.c b/mm/kasan/generic.c
+index b413c46b3e04a..e8a45ebecb337 100644
+--- a/mm/kasan/generic.c
++++ b/mm/kasan/generic.c
+@@ -536,10 +536,13 @@ size_t kasan_metadata_size(struct kmem_cache *cache, bool in_object)
+ }
+ 
+ /*
++ * Records an auxiliary stack trace for the object at @addr and, if @rcu_free
++ * is set, marks the object as pending an RCU-delayed free.
++ *
+  * This function avoids dynamic memory allocations and thus can be called from
+  * contexts that do not allow allocating memory.
+  */
+-void kasan_record_aux_stack(void *addr)
++static void __kasan_record_aux_stack(void *addr, bool rcu_free)
+ {
+ 	struct slab *slab = kasan_addr_to_slab(addr);
+ 	struct kmem_cache *cache;
+@@ -555,10 +558,22 @@ void kasan_record_aux_stack(void *addr)
+ 	if (!alloc_meta)
+ 		return;
+ 
++	if (rcu_free)
++		alloc_meta->alloc_track.rcu_free = 1;
+ 	alloc_meta->aux_stack[1] = alloc_meta->aux_stack[0];
+ 	alloc_meta->aux_stack[0] = kasan_save_stack(0, 0);
+ }
+ 
++void kasan_record_aux_stack(void *addr)
++{
++	__kasan_record_aux_stack(addr, false);
++}
++
++void kasan_mark_rcu_free_pending(void *addr)
++{
++	__kasan_record_aux_stack(addr, true);
++}
++
+ void kasan_save_alloc_info(struct kmem_cache *cache, void *object, gfp_t flags)
+ {
+ 	struct kasan_alloc_meta *alloc_meta;
+diff --git a/mm/kasan/kasan.h b/mm/kasan/kasan.h
+index 07fa7375a848a..c690f7a3e91aa 100644
+--- a/mm/kasan/kasan.h
++++ b/mm/kasan/kasan.h
+@@ -191,7 +191,10 @@ static inline bool kasan_requires_meta(void)
+ #define KASAN_STACK_DEPTH 64
+ 
+ struct kasan_track {
+-	u32 pid;
++#define KASAN_PID_BITS const_ilog2(PID_MAX_LIMIT)
++	u32 pid:KASAN_PID_BITS;
++	u32 rcu_free:1;
++	u32 unused:32 - (KASAN_PID_BITS + 1);
+ 	depot_stack_handle_t stack;
+ #ifdef CONFIG_KASAN_EXTRA_INFO
+ 	u64 cpu:20;
+@@ -390,8 +393,37 @@ struct kasan_alloc_meta *kasan_get_alloc_meta(struct kmem_cache *cache,
+ struct kasan_free_meta *kasan_get_free_meta(struct kmem_cache *cache,
+ 						const void *object);
+ void kasan_init_object_meta(struct kmem_cache *cache, const void *object);
++
++static inline bool kasan_check_rcu_free(struct kmem_cache *cache,
++					const void *object,
++					bool after_rcu_delay)
++{
++	struct kasan_alloc_meta *alloc_meta;
++
++	alloc_meta = kasan_get_alloc_meta(cache, object);
++	if (!alloc_meta)
++		return false;
++
++	return alloc_meta->alloc_track.rcu_free != after_rcu_delay;
++}
++
++static inline void kasan_clear_rcu_free(struct kmem_cache *cache,
++					const void *object)
++{
++	struct kasan_alloc_meta *alloc_meta;
++
++	alloc_meta = kasan_get_alloc_meta(cache, object);
++	if (alloc_meta)
++		alloc_meta->alloc_track.rcu_free = 0;
++}
+ #else
+ static inline void kasan_init_object_meta(struct kmem_cache *cache, const void *object) { }
++static inline bool kasan_check_rcu_free(struct kmem_cache *cache, const void *object,
++					bool after_rcu_delay)
++{
++	return false;
++}
++static inline void kasan_clear_rcu_free(struct kmem_cache *cache, const void *object) { }
+ #endif
+ 
+ depot_stack_handle_t kasan_save_stack(gfp_t flags, depot_flags_t depot_flags);
+diff --git a/mm/slub.c b/mm/slub.c
+index d49b6f69136c5..6cf4be5f9a69f 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -2497,7 +2497,7 @@ bool slab_free_hook(struct kmem_cache *s, void *x, bool init,
+ 	 * Give KASAN a chance to notice an invalid free operation before we
+ 	 * modify the object.
+ 	 */
+-	if (kasan_slab_pre_free(s, x))
++	if (kasan_slab_pre_free(s, x, after_rcu_delay))
+ 		return false;
+ 
+ #ifdef CONFIG_SLUB_RCU_DEBUG
+@@ -2513,7 +2513,7 @@ bool slab_free_hook(struct kmem_cache *s, void *x, bool init,
+ 			 * We have to do this manually because the rcu_head is
+ 			 * not located inside the object.
+ 			 */
+-			kasan_record_aux_stack(x);
++			kasan_mark_rcu_free_pending(x);
+ 
+ 			delayed_free->object = x;
+ 			call_rcu(&delayed_free->head, slab_free_after_rcu_debug);
+@@ -6421,6 +6421,12 @@ bool __kfree_rcu_sheaf(struct kmem_cache *s, void *obj)
+ 	}
+ 
+ do_free:
++	if (unlikely(kasan_slab_pre_free(s, obj, false))) {
++		local_unlock(&s->cpu_sheaves->lock);
++		goto out;
++	}
++
++	kasan_mark_rcu_free_pending(obj);
+ 
+ 	rcu_sheaf = pcs->rcu_free;
+ 
+@@ -6447,6 +6453,7 @@ bool __kfree_rcu_sheaf(struct kmem_cache *s, void *obj)
+ 	local_unlock(&s->cpu_sheaves->lock);
+ 
+ 	stat(s, FREE_RCU_SHEAF);
++out:
+ 	lock_map_release(&kfree_rcu_sheaf_map);
+ 	return true;
+ 
+@@ -7037,7 +7044,7 @@ void kfree_nolock(const void *object)
+ 	 *  -> kfree_nolock() -> kasan_report_invalid_free() on the same CPU
+ 	 * is double buggy and deserves to deadlock.
+ 	 */
+-	if (kasan_slab_pre_free(s, x))
++	if (kasan_slab_pre_free(s, x, false))
+ 		return;
+ 	/*
+ 	 * memcg, kasan_slab_pre_free are done for 'x'.
 -- 
 2.53.0
 
