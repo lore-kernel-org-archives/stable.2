@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.101.131.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400534;
-	b=T3opldWM7UWQnEUUWGDYt5H8v2CpgFIXBzQA80bcCAvmYZI70WeAU0NTvU1zyw3tnauQ
-	 7xtfqQlcmS6t1QDy9ZQs/qvkmgrOfKqIv20FWOkz507NPngwJc6CpNk3Ku123igTSqlFy
-	 3aS/UEV0G4AAiwBaQHbYPDzvi2DWv+xh5QCvXP2uRg1gL/LBTYWPIO/2MoeT4OsDOwXob
-	 0eFS1xeM/mkiywebJ+9OWC4Xd3bYQcFl75Vd9k8DeSMJnDqMGPR+0ZCuKrF7joV+CsfKw
-	 Ttu82Bq2QbvBtFAY02NetoVrdcgcLE6p6CCpRDTO5hUVVtIzaBfq6yHDBN+VVVGU7Nw==
+	t=1796400535;
+	b=M9VZ/smgJJg528WnbldmSSmh6eCoIHqFPPSoY7A3g7vxvdVCKGrrXPt5JF/oc0Z8kiMn
+	 6yJ0VncfqWTwpi4d+tG078qzmApScpPzVc/E03cHoazYLvRUqJLzGfQ31YGqpgsFUpPtS
+	 FcZSAf3n3LxlA2pKWpSRKG0s1BpTo+G3rnBl0fBp9gmwMVUbcEQWQPXmLD5pxu+NT3b9j
+	 v4HF5Kq+lkUiC9XLGP5u36wEFFg5AZvKFJMmIHnBrXlAzcXeNvGwfenAdjIMipVAs33dP
+	 n2AgRDQQ2pF7ujt1yf3W+djd0cqlouthRj7cmh5lWapOIpYIHmK4QkGEI8WOmViFUFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400534;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=SKBrTq8yeuJ9rbf8wWwnsWTEuEdL9cjXYuurOVp8U/U=;
-	b=ETbjOP50D/Ky4oxY7u2u3Y+5o29GvmzDoxIYT+qCAleI3slDHP+h6Iy5WrvYjozUn7Uu
-	 FxjIEHa1pX5EKPGBd0JmUt0cMLWD+Ce8kJikRt7zDsmrKRNMZFo4KW1JLue7fCN9v8zxi
-	 Ef/ILZ8+jRy1Fi8HXLQ2OGv7bqy4ulIA8LML9jcAP3VFjTI7Fcuf00GK7lmU7/d1enFR4
-	 2b9u/bV7mH+Ia/Gmguv5b06T/OdrkXKc7mW0gQFuPZEuuyMhvg/gcLWqHthUa8OZqibAq
-	 KqipQNMroNRuWB8wDwo4G8ssk9F/WA/wjuENxR7kjzdLRGYA/W11tSmZaLHL9eLfeRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400535;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=SbdWCyAirjTWUSGelmzd8SD9twDhy/DnlTl41EPUPVQ=;
+	b=Hd2s8Ks3RZMGURb+KiGnm4SeHGOrY+iSGtpgyx3EFq5PS2hnCklr5wN9Gu82eAuTuT4k
+	 /P9ZdfnvjtJ+nv4UcKPnfkpisizN6YVBO/Wb5p/RZkG/+vKcoVlp16YjHY69k9m3fV2bE
+	 T4fvp0+QnwOs5iVvqqjEzbXI+ebpgKfAWoBN42/I7xeXRAlLDQ7vbqEP995LYmvOdKVIA
+	 ye/P/mbRJM5XNTmzIES6WCR1n8cBQDoK8Vazprhq1E9ajHKPBjgdpKrNR+QFtxaaUhTft
+	 eWUjnzRy+8D4vzB8JKHi0UBDs5vzYlTYmvPyGfYQHtXcGePa/p3QpLyLVzuzLFrVmXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A9C4606A33E;
-	Fri,  4 Dec 2026 16:08:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A9C4606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=SKBrTq8yeuJ9rbf8wWwnsWTEuEdL9cjXYu
-	urOVp8U/U=; b=S+15RegEZmBAcCOX1exhjlR5TGJqpH8bDzlNy6UOUpNrmrZFjU
-	2fCyeidqCC6VGC3lDvXFfkOSia2Pmcrd/SQUMmjQ7YaeBSg5BRt1uMfRt35NtRuA
-	1lJm24Iv2u3Z6DOTTFc0D7hVzKVf7TKas7bkG8IDuK1ZyyimuHNLkprtU=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkBWnQKE5RJrRt2NAg--.49773S2;
-	Sat, 05 Dec 2026 00:08:36 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Bernie Thompson <bernie@plugable.com>,
-	Simona Vetter <simona.vetter@ffwll.com>
-Cc: Helge Deller <deller@gmx.de>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
+	dmarc=pass header.from=citrix.com;
+	spf=pass smtp.mailfrom=citrix.com;
+	arc=none smtp.remote-ip=160.101.131.9
+Received: from na1pdmzitismtp02.tibco.com (na1pdmzitismtp02.tibco.com [160.101.131.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB387606A335
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 16:08:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB387606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
+Received: from mewpvdipd1070.citrite.net (unknown [10.113.40.46])
+	by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id 1F2CA8600170;
+	Fri,  4 Dec 2026 11:07:02 -0500 (EST)
+From: Mark Syms <mark.syms@citrix.com>
+To: Andreas Gruenbacher <agruenba@redhat.com>
+Cc: gfs2@lists.linux.dev,
+	Christoph Hellwig <hch@lst.de>,
 	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v2 1/2] fbdev: udlfb: fix shadow buffer handling when the framebuffer grows
-Date: Sat,  5 Dec 2026 00:08:34 +0800
-Message-Id: <20261204160835.16470-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204093601.9900-1-25031212351@stu.xidian.edu.cn>
-References: <20261204093601.9900-1-25031212351@stu.xidian.edu.cn>
+	Mark Syms <mark.syms@citrix.com>
+Subject: [PATCH v3 1/2] gfs2: minor punch_hole error path cleanup
+Date: Fri,  4 Dec 2026 16:08:51 +0000
+Message-ID: <1432c57e0294741f0b71dce7b2e563f317f10c48.1796393524.git.mark.syms@citrix.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <cover.1796393524.git.mark.syms@citrix.com>
+References: <20261202155751.690482-1-mark.syms@citrix.com> <cover.1796393524.git.mark.syms@citrix.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,137 +54,62 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkBWnQKE5RJrRt2NAg--.49773S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxJFWUJF1DXw4kWw18XFWrZrb_yoWrZF17pF
-	WFgFW3trn8trWIgF4DCa1FqFyYyan7WFyrCFW7K34xAw15JF1a9r95Cry09w18ArZ3ZF1j
-	vrWYkF18C3W5XaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBmb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15Mc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r1l42
-	xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWU
-	GwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI4
-	8JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4U
-	MIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I
-	8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUxZ2aDUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgURD2sS2c0ISAAAs0
 
-dlfb_realloc_framebuffer() grows the virtual framebuffer when a larger
-video mode is set. The shadow buffer that mirrors the data sent to the
-device is only reallocated when shadowing is enabled and the allocation
-succeeds. If shadowing is disabled at runtime or the allocation fails,
-the driver keeps the previous, smaller shadow buffer, and
-dlfb_render_hline() later compares lines of the larger framebuffer
-against it, reading beyond the end of the smaller allocation.
+From: Andreas Gruenbacher <agruenba@redhat.com>
 
-Allocate the new shadow buffer before publishing the new geometry and
-replace both buffers under dlfb->render_mutex, which serializes damage
-rendering. Free the old shadow buffer directly afterwards; it is only
-used by damage rendering, which no longer references it.
+When an error is encountered after deallocating some blocks, do not skip
+the statfs and quota update.
 
-info->var can already describe the new mode before dlfb_ops_set_par()
-installs the matching framebuffer. Reject damage requests that do not
-fit into the installed framebuffer, so that concurrent rendering cannot
-walk past the buffers of the previous mode either.
+The cleanup code already ends any pending transaction; there is no need
+to duplicate that code.
 
-Fixes: 7433914efd58 ("udlfb: allow reallocating the framebuffer")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Cc: stable@vger.kernel.org # prerequisite for "gfs2: Revalidate the cached writeback mapping after a punch"
+Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
+Signed-off-by: Mark Syms <mark.syms@citrix.com>
 ---
-Changes in v2:
-  - Publish the new buffers and geometry under dlfb->render_mutex and
-    free the stale shadow buffer directly instead of deferring it.
-  - Validate damage requests against the installed framebuffer so that
-    concurrent rendering cannot walk past the previous mode's buffers.
+ fs/gfs2/bmap.c | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
- drivers/video/fbdev/udlfb.c | 45 +++++++++++++++++++++++++++++--------
- 1 file changed, 36 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/video/fbdev/udlfb.c b/drivers/video/fbdev/udlfb.c
-index 8b7b4bdac4fb..66d30cdfbe60 100644
---- a/drivers/video/fbdev/udlfb.c
-+++ b/drivers/video/fbdev/udlfb.c
-@@ -646,6 +646,18 @@ static int dlfb_handle_damage(struct dlfb_data *dlfb, int x, int y, int width, i
- 		goto unlock_ret;
- 	}
- 
-+	/*
-+	 * info->var can describe the new mode before dlfb_ops_set_par()
-+	 * installs the matching framebuffer. Reject damage that does not
-+	 * fit into the framebuffer that is currently installed.
-+	 */
-+	if (height > 0 &&
-+	    ((u64)y + height - 1) * dlfb->info->fix.line_length +
-+	    (u64)(x + width) * BPP > dlfb->info->fix.smem_len) {
-+		ret = -EINVAL;
-+		goto unlock_ret;
-+	}
-+
- 	if (!atomic_read(&dlfb->usb_active)) {
- 		ret = 0;
- 		goto unlock_ret;
-@@ -1209,6 +1221,7 @@ static int dlfb_realloc_framebuffer(struct dlfb_data *dlfb, struct fb_info *info
- 	const void *old_fb = info->screen_buffer;
- 	unsigned char *new_fb;
- 	unsigned char *new_back = NULL;
-+	unsigned char *old_back;
- 
- 	new_len = PAGE_ALIGN(new_len);
- 
-@@ -1235,11 +1248,6 @@ static int dlfb_realloc_framebuffer(struct dlfb_data *dlfb, struct fb_info *info
- 			dlfb_deferred_vfree(dlfb, info->screen_buffer);
+diff --git a/fs/gfs2/bmap.c b/fs/gfs2/bmap.c
+index 35b0d8d41b98..bb9cd9ef8329 100644
+--- a/fs/gfs2/bmap.c
++++ b/fs/gfs2/bmap.c
+@@ -1981,12 +1981,18 @@ static int punch_hole(struct gfs2_inode *ip, u64 offset, u64 length)
  		}
- 
--		info->screen_buffer = new_fb;
--		info->fix.smem_len = new_len;
--		info->fix.smem_start = (unsigned long) new_fb;
--		info->flags = udlfb_info_flags;
--
- 		/*
- 		 * Second framebuffer copy to mirror the framebuffer state
- 		 * on the physical USB device. We can function without this.
-@@ -1251,10 +1259,29 @@ static int dlfb_realloc_framebuffer(struct dlfb_data *dlfb, struct fb_info *info
- 		if (!new_back)
- 			dev_info(info->dev,
- 				 "No shadow/backing buffer allocated\n");
--		else {
--			dlfb_deferred_vfree(dlfb, dlfb->backing_buffer);
--			dlfb->backing_buffer = new_back;
--		}
-+
-+		/*
-+		 * Damage rendering reads the buffers and the geometry under
-+		 * dlfb->render_mutex. Publish the new state under the same
-+		 * lock so that it never pairs the new framebuffer with the
-+		 * old shadow buffer.
-+		 */
-+		mutex_lock(&dlfb->render_mutex);
-+		old_back = dlfb->backing_buffer;
-+		dlfb->backing_buffer = new_back;
-+		info->screen_buffer = new_fb;
-+		info->fix.smem_len = new_len;
-+		info->fix.smem_start = (unsigned long) new_fb;
-+		info->flags = udlfb_info_flags;
-+		mutex_unlock(&dlfb->render_mutex);
-+
-+		/*
-+		 * The shadow buffer is only used by damage rendering, which
-+		 * no longer references the old one; it can be freed directly.
-+		 * The old framebuffer may still be touched by fbcon, so it
-+		 * stays on the deferred list.
-+		 */
-+		vfree(old_back);
  	}
- 	return 0;
- }
+ 
++out:
+ 	if (btotal) {
+ 		if (current->journal_info == NULL) {
+-			ret = gfs2_trans_begin(sdp, RES_DINODE + RES_STATFS +
+-					       RES_QUOTA, 0);
+-			if (ret)
+-				goto out;
++			int ret2;
++
++			ret2 = gfs2_trans_begin(sdp, RES_DINODE + RES_STATFS +
++						RES_QUOTA, 0);
++			if (ret2) {
++				if (!ret)
++					ret = ret2;
++				goto out2;
++			}
+ 			down_write(&ip->i_rw_mutex);
+ 		}
+ 		gfs2_statfs_change(sdp, 0, +btotal, 0);
+@@ -1994,11 +2000,9 @@ static int punch_hole(struct gfs2_inode *ip, u64 offset, u64 length)
+ 		inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
+ 		gfs2_trans_add_meta(gl, dibh);
+ 		gfs2_dinode_out(ip, dibh->b_data);
+-		up_write(&ip->i_rw_mutex);
+-		gfs2_trans_end(sdp);
+ 	}
+ 
+-out:
++out2:
+ 	if (gfs2_holder_initialized(&rd_gh))
+ 		gfs2_glock_dq_uninit(&rd_gh);
+ 	if (current->journal_info) {
 -- 
-2.34.1
+2.56.0
 
