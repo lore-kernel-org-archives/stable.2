@@ -1,61 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420411;
-	b=EXAJ1BnmiSAK4Fk9f8mYG5xsIdc1vyjxQvmXtVuenysE2XpCnBP2VlsZ75pokaaIGe1D
-	 WqJNvJ4r3Q0aCOLLYRz2k7t/6Xpwh5xojPHKUb4U9f57s6dFVFdDPwevisytW9HGr8Cw3
-	 lqgykNPbl5wsougek0QhRJuP43tnxYiKQcWA1IL0uCTbkQFJPKDB8+wvFXd4lhMvo7bsm
-	 DDKCUVUP+1gKpUWbvuCtHpF2de8pduXTMfw/PAZzEBtRHnNZXHloCjknIrzmXQe89obPK
-	 t1V7QCExNkKKFG+FZz1AqaJuD18ljUbear2cYRhsg46onib2/egOZBQLLt4dJjULX2Q==
+	t=1796420419;
+	b=VG2UMJ7sjgKsXnYHkM+RhJw78M/wtP3OUg32macydZOKMBXxgr/w+0uVtapljGCU1EGF
+	 ZkxxxGcyodvLQOm4KzwokeYyYIIOuYqNWcGnwTrA/F16rWgnf1ooQJXEvx5aB1fqGXJJS
+	 Yf1ona2tz/hZGgPOBo9x9dY+6conpkqpud1tgXcJziMs50TkglHizdfcHm/iPEb59CLkE
+	 sinrGoXOR13QFo0hAfzUsCJofBiOi3G9/QciFeIPUxi4fdoQSk60pPmv94CulrNKifZUD
+	 oa9i8gRS6kFBzBStWnGCF41gnSu22ShSiDp81llH+hwf0fvBlKDHytcKcwUnlt1kzaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420419;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=wl5Aew3te0zF9SYnoaIhVe7FsDizyOXSulemmkOdYLM=;
-	b=V/Tx/NqOl/TBmEgTEi1asGJGs79HQ7wVi+sqtcDILcMyGnJwPvg1xHWSYod5dHtRzLLf
-	 ewRaG1cil8mlfS3HxJrJm9d85FrWYaYPRSYyfy2lIRCBcf3iBReU+x7e4iZ6YvnJDsNwO
-	 1IK/m6GtRh0+Fpc8Lfu/9CYizF5oa8YYy32X7QgQux5gHT4iDYcpgINoJ66XPPyja6s5T
-	 aPtnjHxzxpp38rNJUtv362iCZHSoCRL6k1ZErlv3btTkA/Mgu9lbDDrFr4+9D6qBrYNFQ
-	 44R/dqHhNOm8vqu22ViNdFt1h8YouwfHYv8k2dWSczF6trQkHw0dKYzvJa+Pwm0djnA==
+	bh=xTWUJuPazs6Sl+RONsjSJ1L7tb4rosidps3aD7lz0F0=;
+	b=Fq6LCx3pxgKadrFtGhuBNT3fwK+hpkN3jPWSBPk9iCE1gJebPFqI2bxwbSyV4J8/gL9k
+	 wMpck9ISP/0FMITRkU1mRkjMzloHP83JJ2A3a20YDJBV+xP8xbD1p5NXURRw9mvndR38g
+	 CLVxnHYuZvpibeUqFfOkhs2qNvA6sTuK8p20xiTysSEMrcdrTlpBe3BQGI2alG4MwP1az
+	 UxesRZO6kdHG4dUM0raKvxR+Ndv+ID5TUkwpwlQFuEpmqjQpTdD9uLXGxKCjjSeIo5TU9
+	 Pw1OL6NF3ByBwUvmoeqIpqtUTk12SMv0yBy+YuBiQbCYbfzoSJPmf4yXzIrZQeF7VMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZXv6+rX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8mf0v7G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 300C3606A697;
-	Fri,  4 Dec 2026 21:40:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FDD3606A332;
+	Fri,  4 Dec 2026 21:40:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZXv6+rX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A4641F00A13;
-	Fri,  4 Dec 2026 21:40:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8mf0v7G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 830FC1F0182A;
+	Fri,  4 Dec 2026 21:40:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420410;
-	bh=wl5Aew3te0zF9SYnoaIhVe7FsDizyOXSulemmkOdYLM=;
+	s=k20260515; t=1796420418;
+	bh=xTWUJuPazs6Sl+RONsjSJ1L7tb4rosidps3aD7lz0F0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fZXv6+rXweM7knbXu82Nt8QjVG4zE4v65HgODqnQOL6Mmbz0uqIsYBZXeXIP2DbZG
-	 85xMtiQc+QOQCOH41G3HrVDXOLxsDbkdewHx6BSRJFxRNV2wcAElhh5k1VvTsrO4i2
-	 q+nr+0hszosHfSyJr/XEWSiPxO7vrtPvz0zxoekys8vd7k5eOqEaWogBh7MjDK/HXh
-	 MA+DXEFRBknqYyEUjlWJ/trOMD8I2Ow6SvzLCEO1oWOttBGyRqJ9R+QgTmjJJ6NH5R
-	 w5d1G/z10GqvB5MBT1FX6UZaOi35WDrbIoPAsEan7m1IsuK4Rx3IGEAjLYu2+FHIa4
-	 HiVZaqDUz0OIw==
+	b=b8mf0v7GlbbFu1Y7EnRj7KjCfThLgeJbJIq18+LTKeh/jA9VNf4ghmjmGBlLJk1RS
+	 HhKfWLr/NWZrNKFRn8Eit/iHjZYKG1t+vyshjN3XBnBSdz8MLW09DheIujcPbBY44+
+	 XykhW6HGSoyM46syIhEoQGpl+uymf/XZ9WFPU0Ig4nmHQRXveqoUdO/f6xau/LsHEc
+	 VqYliimkD83hzLsT3+C10koUPxoHbrbf1m8xTfEHYwpDcIT3PPPNw5udl7XNzYqx4Q
+	 nKpjxclDbMkEUA2hlHGN/PVUYYlK8g0UZ2rwa2383qD4uVQmGmUxzh2yqaU0k3qivD
+	 Ukmsemj8QB7jA==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
-	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
-	Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Dang Huynh <danct12@riseup.net>,
+	=?UTF-8?q?Barnab=C3=A1s=20Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Bhupesh Sharma <bhupesh.sharma@linaro.org>,
 	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Cc: Sashiko <sashiko-bot@kernel.org>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] soc: qcom: geni-se: skip the program RAM on minicore engines
-Date: Fri,  4 Dec 2026 15:39:37 -0600
-Message-ID: <179642032054.1328189.6753806770127266071.b4-ty@b4>
+Subject: Re: (subset) [PATCH v2 1/2] arm64: dts: qcom: msm8937: Fix CPU4 thermal trip point type
+Date: Fri,  4 Dec 2026 15:39:44 -0600
+Message-ID: <179642032035.1328189.2093958836989967970.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261114-geni-minicore-v1-1-a825dd549664@oss.qualcomm.com>
-References: <20261114-geni-minicore-v1-1-a825dd549664@oss.qualcomm.com>
+In-Reply-To: <20261112120030.99510-3-krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261112120030.99510-3-krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,20 +75,16 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sat, 14 Nov 2026 14:33:33 +0100, Igor Opaniuk wrote:
-> Four of the six serial engines of the QCM2290 QUPv3 (SE2 to SE5) are
-> minicores: they implement SPI, UART and I2C in hardware state machines
-> and have no program RAM. Their SE_HW_PARAM_2 reads 0xf000, i.e.
-> GEN_USE_MINICORES and the GEN_HW_FSM_* bits set and a PROG_RAM_DEPTH of
-> 0 (SE0 and SE1 report 0x3fc and 0x1c8 and do have one). The loader
-> refuses every protocol firmware on them:
-> 
-> [...]
+On Thu, 12 Nov 2026 13:00:31 +0100, Krzysztof Kozlowski wrote:
+> CPU4 thermal zone, unlike the rest CPU5-7, has reversed types for
+> 75 and 85 *C trips: the "passive", not "hot" should be used for alert
+> triggering cooling device.  Wrong types could cause missing thermal
+> throttling of CPU4.
 
 Applied, thanks!
 
-[1/1] soc: qcom: geni-se: skip the program RAM on minicore engines
-      commit: 0a8d0f1df197050df6652410b30cf8ad8634e9e0
+[2/2] arm64: dts: qcom: sm8150: Fix missing wake-gpios in PCI
+      commit: 40ba49ce7387d5090f1db11be4d83dd23788b5d4
 
 Best regards,
 -- 
