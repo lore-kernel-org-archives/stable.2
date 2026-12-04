@@ -1,56 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390802;
-	b=CC8zHk+ZIG1WbBGSphHI8pyH29bTN44HkSmPo25n6CbX7E3QG0m65GQ2h/l3F5g67aAP
-	 UdvBepvM/oNPG9Cwlps5QHB+CSeqC0ZQlSQDk3VjzY6oBz9JpOlfB6i+guUHNEVBk0rtL
-	 L56y9VZqmjNQmXcbv97HtcJMJFirxVcR1g68eoEa87gL7BM+wfUT0LPEdn237yfRLZv03
-	 BTgG7aiFSRlXNsVh4BS+9Xh64QckM7IFGvlKYP3RRDEC+b7Enbh9QxIY54tHiaB9mrRfK
-	 IPk/vDYEQXFQMAQR+b0M1RWqdCsEtVZZ3E8/1EjXDK4g4f8l+Ulw+G/0Ihm51jmbGIQ==
+	t=1796391230;
+	b=xQndi3dyvPD5avlkzrGdqRpFXBGQaD6nr6hrxNtMONtbK+m+Nex/XACM4iN93/cVzntY
+	 JT744R8faS2C2bi5Tk/V45Yem8IqNQT+1KUHHsuHbB3mboOSGCJLrB3p245Mbn1XLLa1Y
+	 +UB7n5908tcNYQDyQUsozT8sM8kv4hQFJ6nZnbHG4JCOmyjTtENGla82ehuqdkhI6aAhT
+	 wFxIx3kyGYvo2WHmf8IBNxLwujcZLBClt8otQ4nnrUubWTMhbdDrsLSnF888LgLdYjk3Z
+	 LvwHe1IEyQa8KSChfYOujCnkehFtQIWCkYpCr0lQYON0yrByLsYgxh+IEHI2cpt0BVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390802;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=BKRMsurdZLx2siy9QTlfZWw9jZ/ajEM+VoNcAID8AiY=;
-	b=QT7yV1HrPa2encX+5zIolCoBo30dJUcy4ja2a6AEPybrkKbe+c64DkDK/GMw67gy4ZWA
-	 Uo8ApCrz1DDxeYOX74oP2dy+qs0KE5a50ILe/5BGefNCEWtYDUIQMEeCdNxekpTcbbHtk
-	 fsrGOvMbUKaoYQyC46BkJ7IjSAhWc7icE0f5ct8VMh/OEre1leaVxqCmKNFlJFHxZK9wm
-	 O34VkB5301GF4dZmpMfg1+2TsizfUzFvmapj0/HvlcU0TvQDDDhBmyUVqFDOB/EmZg0Ql
-	 +KMBWCxhJe2avcBlxyawfRN3mAaQMVBK9UcjWCKAq7ztKT56a+IU8JkZVXwIwPXJw8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391230;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HkaIbfx7ZVSzG6WjU0AcbVaNbcWWn0VfEvPX/zfPFLE=;
+	b=ocsSwUhbLFH1uLyPNaVQFO+x26pn5wGi5+aCW551J3tr4XIeHn/a5a5LjETtpzE2WFk/
+	 HA2Agw4th3e4/coqjXWwofHcpfQq/EjOLTeuNkENXjBxWWoRsNyIXOHwfDWGNXUEFoDbc
+	 hD+hA12PIS6eZQ8OfMgMB9NaVUuXAoxsrF71TjQLME3YOM/Al6w7xG0Zo9JEZFohI6xiU
+	 xRlwXgVWBkKKGcHxtSVLap5oEe7gWi9D4IwoeEKdC0y9CJ4/5Ye7gjS3snw6WgD+JZ/fp
+	 x86gMAM0ks4VjgN1C+YqdEoxw8Q3mLgput3QQxihgETQMaCwwh7WAXF6SutUx/efZLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a2J0BSu/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=hYN50QDA;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 968E3606A685
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 13:26:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF2CD606A335;
+	Fri,  4 Dec 2026 13:33:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF2CD606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2J0BSu/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7D451F000C2;
-	Fri,  4 Dec 2026 13:26:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796390802;
-	bh=BKRMsurdZLx2siy9QTlfZWw9jZ/ajEM+VoNcAID8AiY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a2J0BSu/FI2+b5jgrBuX/1Nh2c+ybnvZiV8BrZCLEOfLCFpplpC/voaBV0A7SC8Cc
-	 wE313I8NS0mBHkgbL93D6y4GVwiTUmthjYA621atsZTasqfFeecQca6Y3R4SSaXzPp
-	 +p3x6blYff8KdgfOt3RrCtn5iB8hlTKP8p8G/I53Tw2Tv7h/DNjNXm/rcRCbDTy3uH
-	 o8vyf84KWKq8gy1ylRqGQLL4QSD58CvCFkprxeDOcmhFhxes3/wBLUEOv4RA+L/Xun
-	 fDDsdqd68fvMwJ+nacx5zp+h62VNQb4wiNOaCI3RJD93noagj0Ij4jHkc0qAboF51E
-	 kMkuOsbJFvKsw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	Sumit Garg <sumit.garg@oss.qualcomm.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 6/6] KEYS: trusted: TEE: Synchronize session lifetime
-Date: Fri,  4 Dec 2026 08:26:33 -0500
-Message-ID: <20261204132625.3155943-6-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204132625.3155943-1-sashal@kernel.org>
-References: <2026120350-catnip-lumpish-9043@gregkh>
- <20261204132625.3155943-1-sashal@kernel.org>
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=hYN50QDA
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=HkaIbfx7ZVSzG6WjU0AcbVaNbcWWn0VfEvPX/zfPFLE=; b=hYN50QDARyhEbFtneWxnynQo8u
+	KCHlfbGv+L7Gsys04f5KcW/YIPU+8ceAU6MXBeiZVvnte9EdPlPZjZFoJXKGPsyppqMYKY4kt0AJF
+	Lcsq6/nJS+mQ8zq7qSF+yIQkdCeVFtf9jJpvigCP90LhU3PsaREH9cDEgPcsE86Lh+HqNEp+gyqW+
+	UkDnLLSALkdIc8QATlKsa4AmvVYFbTEEXdzv8/aBbOWgdyT0fBqAamcWjKmom5lbG3psv//5UNaNe
+	1DCxs4rOKJrFbjbGez4F8RQj1CdJ2EpJYhaG+XPIJhaDyBtT0RWsESZXOsvlay594KVvxNeEv3vxq
+	RIBHFXJ1eVNcNkcO5+9Smx8HLGA4lmgKy9tXjq4JOt+1yEeg/r025JqcEmoH8RPCyHXgju+Zwmd+C
+	il6wF4HL2J8HZdKtjZSnGd+xFe6ALZC4BJbRRc01uHJZFAVevDw8VSc01NZ0Pkt+5fwi5iQmRxsfg
+	zxhDBIdwnCUQ2n2BKy1VPYSg;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xZTQ3-00000000I8E-1cwo;
+	Fri, 04 Dec 2026 13:33:47 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
+	stable@vger.kernel.org,
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 01/12] smb: client: don't add a decrypted mid back to an exiting server
+Date: Fri,  4 Dec 2026 14:33:26 +0100
+Message-ID: <aa8f1fdcf20d7420de9c3ad7a9f54d611f98afb2.1796391093.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796391093.git.metze@samba.org>
+References: <cover.1796391093.git.metze@samba.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,231 +77,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Jarkko Sakkinen <jarkko@kernel.org>
+If handle_read_data() fails in smb2_decrypt_offload(), e.g. for a
+STATUS_PENDING interim response, the mid is added back to
+pending_mid_q, unless the server needs a reconnect. The decrypt
+offload work runs on decrypt_wq, so this can happen after
+clean_demultiplex_info() completed all pending mids with
+MID_SHUTDOWN. Nobody completes the mid added back then, so the
+request waits forever, and the mid keeps pointing to the server,
+which clean_demultiplex_info() frees after its 46 second wait.
 
-[ Upstream commit b8d381d5ed7980db0bcdccdb61bb65f10f08f907 ]
+While the server is exiting, complete the mid with MID_SHUTDOWN, as
+clean_demultiplex_info() does, instead of adding it back. The status
+is checked under srv_lock, and cifs_put_tcp_session() sets
+CifsExiting under srv_lock before cifsd exits, so a mid added back
+before that is still completed by clean_demultiplex_info().
 
-The parent TEE device can remove the client device while live instances
-keep trusted.ko loaded.
-
-Guard session context state with a mutex, publish pvt_data.dev before
-registering key_type_trusted and sanitize pvt_data on probe failure and
-removal.
-
-When an active TEE has not been bound, reject seal, unseal and get_random
-with -ENODEV.
-
-Cc: stable@vger.kernel.org # v5.15+
-Fixes: 0a95ebc91305 ("KEYS: trusted: Introduce TEE based Trusted Keys")
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 1254100030b3 ("smb3: Handle error case during offload read path")
+Cc: stable@vger.kernel.org
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- security/keys/trusted-keys/trusted_tee.c | 86 ++++++++++++++++++------
- 1 file changed, 65 insertions(+), 21 deletions(-)
+ fs/smb/client/smb2ops.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
-index 6e465c8bef5e5..ad9c7baddcef4 100644
---- a/security/keys/trusted-keys/trusted_tee.c
-+++ b/security/keys/trusted-keys/trusted_tee.c
-@@ -9,6 +9,7 @@
- #include <linux/err.h>
- #include <linux/key-type.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/slab.h>
- #include <linux/string.h>
- #include <linux/tee_drv.h>
-@@ -56,6 +57,8 @@ struct trusted_key_tee_private {
- };
- 
- static struct trusted_key_tee_private pvt_data;
-+/* Do not hold this mutex across key type registration or unregistration. */
-+static DEFINE_MUTEX(trusted_key_tee_mutex);
- 
- /*
-  * Have the TEE seal(encrypt) the symmetric key
-@@ -67,6 +70,12 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
- 	struct tee_param param[4];
- 	struct tee_shm *reg_shm = NULL;
- 
-+	mutex_lock(&trusted_key_tee_mutex);
-+	if (!pvt_data.ctx) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
-+
- 	memset(&inv_arg, 0, sizeof(inv_arg));
- 	memset(&param, 0, sizeof(param));
- 
-@@ -74,7 +83,8 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
- 					      sizeof(p->key) + sizeof(p->blob));
- 	if (IS_ERR(reg_shm)) {
- 		dev_err(pvt_data.dev, "shm register failed\n");
--		return PTR_ERR(reg_shm);
-+		ret = PTR_ERR(reg_shm);
-+		goto out_unlock;
- 	}
- 
- 	inv_arg.func = TA_CMD_SEAL;
-@@ -100,7 +110,8 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
- 	}
- 
- 	tee_shm_free(reg_shm);
--
-+out_unlock:
-+	mutex_unlock(&trusted_key_tee_mutex);
- 	return ret;
- }
- 
-@@ -114,6 +125,12 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
- 	struct tee_param param[4];
- 	struct tee_shm *reg_shm = NULL;
- 
-+	mutex_lock(&trusted_key_tee_mutex);
-+	if (!pvt_data.ctx) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
-+
- 	memset(&inv_arg, 0, sizeof(inv_arg));
- 	memset(&param, 0, sizeof(param));
- 
-@@ -121,7 +138,8 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
- 					      sizeof(p->key) + sizeof(p->blob));
- 	if (IS_ERR(reg_shm)) {
- 		dev_err(pvt_data.dev, "shm register failed\n");
--		return PTR_ERR(reg_shm);
-+		ret = PTR_ERR(reg_shm);
-+		goto out_unlock;
- 	}
- 
- 	inv_arg.func = TA_CMD_UNSEAL;
-@@ -147,7 +165,8 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
- 	}
- 
- 	tee_shm_free(reg_shm);
--
-+out_unlock:
-+	mutex_unlock(&trusted_key_tee_mutex);
- 	return ret;
- }
- 
-@@ -161,13 +180,20 @@ static int trusted_tee_get_random(unsigned char *key, size_t key_len)
- 	struct tee_param param[4];
- 	struct tee_shm *reg_shm = NULL;
- 
-+	mutex_lock(&trusted_key_tee_mutex);
-+	if (!pvt_data.ctx) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
-+
- 	memset(&inv_arg, 0, sizeof(inv_arg));
- 	memset(&param, 0, sizeof(param));
- 
- 	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, key, key_len);
- 	if (IS_ERR(reg_shm)) {
- 		dev_err(pvt_data.dev, "key shm register failed\n");
--		return PTR_ERR(reg_shm);
-+		ret = PTR_ERR(reg_shm);
-+		goto out_unlock;
- 	}
- 
- 	inv_arg.func = TA_CMD_GET_RANDOM;
-@@ -189,7 +215,8 @@ static int trusted_tee_get_random(unsigned char *key, size_t key_len)
- 	}
- 
- 	tee_shm_free(reg_shm);
--
-+out_unlock:
-+	mutex_unlock(&trusted_key_tee_mutex);
- 	return ret;
- }
- 
-@@ -205,50 +232,67 @@ static int optee_ctx_match(struct tee_ioctl_version_data *ver, const void *data)
- static int trusted_key_probe(struct tee_client_device *rng_device)
- {
- 	struct device *dev = &rng_device->dev;
-+	struct tee_context *ctx;
- 	int ret;
- 	struct tee_ioctl_open_session_arg sess_arg;
- 
-+	mutex_lock(&trusted_key_tee_mutex);
-+	if (pvt_data.ctx) {
-+		ret = -EBUSY;
-+		goto out_unlock;
-+	}
-+
- 	memset(&sess_arg, 0, sizeof(sess_arg));
- 
--	pvt_data.ctx = tee_client_open_context(NULL, optee_ctx_match, NULL,
--					       NULL);
--	if (IS_ERR(pvt_data.ctx))
--		return -ENODEV;
-+	ctx = tee_client_open_context(NULL, optee_ctx_match, NULL, NULL);
-+	if (IS_ERR(ctx)) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
- 
- 	memcpy(sess_arg.uuid, rng_device->id.uuid.b, TEE_IOCTL_UUID_LEN);
- 	sess_arg.clnt_login = TEE_IOCTL_LOGIN_REE_KERNEL;
- 	sess_arg.num_params = 0;
- 
--	ret = tee_client_open_session(pvt_data.ctx, &sess_arg, NULL);
-+	ret = tee_client_open_session(ctx, &sess_arg, NULL);
- 	if ((ret < 0) || (sess_arg.ret != 0)) {
- 		dev_err(dev, "tee_client_open_session failed, err: %x\n",
- 			sess_arg.ret);
- 		ret = -EINVAL;
- 		goto out_ctx;
- 	}
-+	pvt_data.ctx = ctx;
- 	pvt_data.session_id = sess_arg.session;
--
--	ret = register_key_type(&key_type_trusted);
--	if (ret < 0)
--		goto out_sess;
--
- 	pvt_data.dev = dev;
-+	mutex_unlock(&trusted_key_tee_mutex);
- 
--	return 0;
-+	ret = register_key_type(&key_type_trusted);
-+	if (!ret)
-+		return 0;
- 
--out_sess:
--	tee_client_close_session(pvt_data.ctx, pvt_data.session_id);
-+	mutex_lock(&trusted_key_tee_mutex);
-+	tee_client_close_session(ctx, pvt_data.session_id);
- out_ctx:
--	tee_client_close_context(pvt_data.ctx);
--
-+	tee_client_close_context(ctx);
-+	pvt_data.ctx = NULL;
-+	pvt_data.dev = NULL;
-+	pvt_data.session_id = 0;
-+out_unlock:
-+	mutex_unlock(&trusted_key_tee_mutex);
- 	return ret;
- }
- 
- static void trusted_key_remove(struct tee_client_device *dev)
- {
- 	unregister_key_type(&key_type_trusted);
-+
-+	mutex_lock(&trusted_key_tee_mutex);
- 	tee_client_close_session(pvt_data.ctx, pvt_data.session_id);
- 	tee_client_close_context(pvt_data.ctx);
-+	pvt_data.ctx = NULL;
-+	pvt_data.dev = NULL;
-+	pvt_data.session_id = 0;
-+	mutex_unlock(&trusted_key_tee_mutex);
- }
- 
- static const struct tee_client_device_id trusted_key_id_table[] = {
+diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+index 8783738a31ad..91a32920aeab 100644
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -5384,6 +5384,18 @@ static void smb2_decrypt_offload(struct work_struct *work)
+ 				spin_unlock(&dw->server->mid_queue_lock);
+ 				spin_unlock(&dw->server->srv_lock);
+ 				mid_execute_callback(dw->server, mid);
++			} else if (dw->server->tcpStatus == CifsExiting) {
++				/*
++				 * clean_demultiplex_info() may already have
++				 * completed the pending mids, so a mid added
++				 * back now would never complete, finish it
++				 * like clean_demultiplex_info() does.
++				 */
++				spin_lock(&dw->server->mid_queue_lock);
++				mid->mid_state = MID_SHUTDOWN;
++				spin_unlock(&dw->server->mid_queue_lock);
++				spin_unlock(&dw->server->srv_lock);
++				mid_execute_callback(dw->server, mid);
+ 			} else {
+ 				spin_lock(&dw->server->mid_queue_lock);
+ 				mid->mid_state = MID_REQUEST_SUBMITTED;
 -- 
-2.53.0
+2.43.0
 
