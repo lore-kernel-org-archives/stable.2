@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350325;
-	b=hWpdo7+zPl1EpopIucwOc6dN9sXnPZzP8AJY1MKh/SZWGJjxvUWgh47MQbFmql3Ls7t3
-	 rbrJJZvz8MVExK336uAf5lETojpZGHLIThaSjlt1hCf7EY8lDgQM8KYdqzxYS9GDAFNL8
-	 TXYWbIb1v+NripD/KiFK4J5Gquvhiy/AgPeiLuz2bFjNjhtZMF9OJ0X8Zpf62UMOW7k4g
-	 mm4OIyeAXrYKGacNux2T2ghL0LxUSfDq9DkNqSrT0uSBeZ/9lv332+9v30FQ2w0S5ojks
-	 uvpqhR4rpa9GinTjAryQ9hir3+iFgkIPxpdKxN8ZTUIv+jTDdZ3VyZ8CvczwnGKH5sg==
+	t=1796350459;
+	b=NV6YtdaUxq3kew/eTVuaqcBkkw3Vyfb483picg229e6yj08GTFXetx7k8kOxvUIXVhVX
+	 ml+F7s4MhzYJfJsCdlmR9QJuv1/9RX5yXurulis1BICsCKQUsMKhjgGPpTqoe/cs80XPP
+	 8xZlbYI892+iVlnhy2cY/3A/knDcKAWgYqNitWdBZoINJ5u2JSQHoqkbsXlhyTpYj4J22
+	 GsTAFMWa0vSuRacKGuvgHI4Ygzi3lbgFjlcReQPJo+zEg5d48IlSY5ATo9FZTPOvpa3ye
+	 pnvGjv6rlJcrsXuwW7A23M63VtwIo+rKmgJhf+Qw97dy4ECNG46lQqbGhJU3UuZ+D5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350325;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=eYQ4UY8XsmufNGLq6rBOyLPYAJ2OZUkz83+01HatIVs=;
-	b=gN9zydl7r/EoprQ/777w0+ALrkkfPN2i7777S9DGi7A/F4QSzHEeCzeFIKp3FOox9WcB
-	 wgkeiM64IKNKDh+5XIKYh2t65rvH1jqM2SJductcxEuPLMG3wWUGWKIG1I1BqW+3qciMm
-	 LOwJvbRYhfWMDNvKEiZdN4IRabM5e4KFpgqDn8RNfRHSqJkB36oqS6ulfHkYPmW0JAOxy
-	 oAGQR9bcpQ6ymJHcSFJHXBUyCvLF/giPaRg4M/V5MgCcr9JVKFubbtkZNhCxcd+pb6/Cy
-	 Sa8vH6OsgGcHHHEmcc9NaNzrW1quVZXUH2SKaaDXEllDOMgnIc2uqdX2JAP4IvLvyMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350459;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2MyD+s8pxg38EE3mOvgmtLojnSnij2Gc2ZYBWWkxZ5I=;
+	b=sSBxQtPiy48ESqDGmfhOXyQZItKHb27B0URCsZvBp2LRBMnu+yhJ2+7hD5uzoHaq3WUv
+	 nMnIlqUd4nYv4+00H1HchRMPebMSWdD7gW8n0YZyvRqx9IeeMSoRaU8AP6TRNDmTwE1o7
+	 uKVCKQUs9iZXF1ZVbTEizE60slfTgK1Z+x8FcmVWVNHf49Rw8JEerbG+0sIe4CsFNNSpA
+	 PBJ4BHfWtTIctNXdVjj6NqPn4SCZc3yK4JTNFF5QWpfZvsalVKnBpBxEQ2pRRtP9esr3X
+	 Mc94h+uxFxMbOSKz+6TK31o2ykRP6sxHFHz5ZAxDrylHxVOmjn6nm/sJs12oC/9REPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqydCdNx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b="fuh/cgvY";
+	arc=none smtp.remote-ip=203.205.221.221
+Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D34EB606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 02:12:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED0E606A333;
+	Fri,  4 Dec 2026 02:14:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED0E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqydCdNx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C0501F000CE;
-	Fri,  4 Dec 2026 02:12:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796350325;
-	bh=eYQ4UY8XsmufNGLq6rBOyLPYAJ2OZUkz83+01HatIVs=;
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=fuh/cgvY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1796350449;
+	bh=2MyD+s8pxg38EE3mOvgmtLojnSnij2Gc2ZYBWWkxZ5I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NqydCdNxLLa/uEwXr/+1LqP53vvV2ElmUhKpCl5Veq0QCsJn/8eKCo9qJDzD/RyBj
-	 MQ/VtAzoY87Ixb63zkEhR0kpwvQepSd8ZWyGfKpP4ErIw5R+6Cg+jS4cN3Gjm8lUGG
-	 mj0uGlOSxn1zneMb8WSF7m1/zdButnaeWyVg+Be/vzLYkyGnpHkW/jEEEnk0e74+8z
-	 aIAlRCXZtS4/T3v++u3ebsYxngLHfDwCdVxybMJHK6Z2UYIdz+WgeAu2msQRaSvG3u
-	 d8Y+JIwmF1mhwUV+FjnDdQZ89FOZHiih8iFOvWQyHGAFHGerIm/N0QsNISPl5z6mW7
-	 VmA20YC+54PAQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Zack Rusin <zack.rusin@broadcom.com>,
-	Maaz Mombasawala <maaz.mombasawala@broadcom.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 2/2] drm/vmwgfx: bound MKSSTAT lengths before rounding to pages
-Date: Thu,  3 Dec 2026 21:12:02 -0500
-Message-ID: <20261204021120.1903244-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204021120.1903244-1-sashal@kernel.org>
-References: <2026120236-drool-cupbearer-6389@gregkh>
- <20261204021120.1903244-1-sashal@kernel.org>
+	b=fuh/cgvYt3WRU6za4IlzixuX7jNXiVhohLV9sXGIlSepK77snYwpRAM4/VOBn1Dur
+	 3jjgubgAlqG3NtlPz5fgGXait8CdbUIGAge4C5V0KeHbIT4FQAfMuRTClF/UjM99fu
+	 kEEqOzyQ42iaCBHR7pU1LcHLkL9ua/iSEXfeVXlI=
+Received: from localhost.localdomain ([107.173.101.132])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 3831C655; Fri, 04 Dec 2026 10:14:03 +0800
+X-QQ-mid: xmsmtpt1796350443tipq869h9
+Message-ID: <tencent_244240C50457B73D6BD4DCD9C2269E33A808@qq.com>
+X-QQ-XMAILINFO: Mi+38GKm5OhVyhcLIydVEE/a1JkMYgMYpXSomW5Jqe9+NXtHOJyKugTwSBXxZr
+	 VMOoY2P6EdxMu95xzty5wAIEXMFBfaZL8K2oQTqX7YEQKGHejjbJ6EXGEMg+OH6tiuQks+H9dCy+
+	 VRD00K9iPJb0AEomeEdo4DXV74QQXA7ZL5YfK2/gUYxuOL9ytfAcRdqW9A7sd+GhJJ0H5d4iTtX4
+	 g29CM0bfWI4fiDqeUxECAZCQrYIDCTJRGHhWz/T86295nhnaKIoXbeExaMqTeJA33zjYDO2CBIND
+	 zgdXeaa1HB/0/5O3eHa2aqgclrK5tB3AGege+XqgAh+2CuovpiAaGQ6pyY02Hty1wzmpiT8lJLgW
+	 CYBbIA0KjMm8sdZayePB0EgqVLEONyPpxaMtWf5atDujp1Q6dJvA3Did/C5fjm6WQjvq5gkx0dMx
+	 oAgtMvW5rtlZ+BzvNnAWrdXBaEgaQmO87yTNzSDDfFHx5S1OI97BjhG1QSqXsAqgb8I5pA6xcxIx
+	 OfNs8bF9igXoXQFjHMtMDm5j1fDcjz5ZmWHwyVQnO63iNV2FX6zBsfSkpgzUwCcnuS9mGyNEMUvb
+	 VDqPZwavkc+PR3WzT+ixYzOnrupzv+FU2+71mGd0Q0zSowcrCyJeTgADOHunbdm9wHOSxrg/MloE
+	 vTCXTy+bAJPXwLPc2kw9wUaiDMriZtQx3hViknAKKu8WvZhs2uUGLNJ0DJh98SIQZhpUuuJ/ZzC0
+	 2tsAo/tjQSc03vd8AOI9KP2RjDv5pMsh4XQavUxgNBQC4NkOAX/TV2+zCkp4UItI4N7vTqSGJR9B
+	 aitNCBR85kegnRXQVH1jr33Z+0HPipmEm9VfGpro3XVK7rySmM5YOKjGEdEbeoWzVUG+r4Ge0J/h
+	 ITE1pBO86KSKp+bKHwK+6jvaUitNO0sVeKKDxjdSXfbW5uILjl/SD/Sgwo+apSFYaVLfiaVybIoN
+	 QbC8Nac2paSEoRQoJ8vgWW6Cl7nie79IDFhN4eQ9kr5LsgpYE6J311NpkXw7+8
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: "Ziyou Wang (Lenovo)" <ziyou.dev@foxmail.com>
+To: lukas@wunner.de
+Cc: helgaas@kernel.org,
+	bhelgaas@google.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] PCI/DPC: Increase recovery timeout to 60 seconds
+Date: Fri,  4 Dec 2026 10:14:02 +0800
+X-OQ-MSGID: <20261204021402.2360805-1-ziyou.dev@foxmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <tencent_BA4D887B4358C473171507488D60E3F66205@qq.com>
+References: <tencent_BA4D887B4358C473171507488D60E3F66205@qq.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,75 +85,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Zack Rusin <zack.rusin@broadcom.com>
+Hi Bjorn, Lukas,
 
-[ Upstream commit 9725b0454e65f15ae76788f2004a7ba8b493362a ]
+Gentle ping on this patch.  It's been two weeks since I replied to
+Lukas' question about the ACS Violation in the log.  Happy to provide
+more details or rework the patch if needed.
 
-vmw_mksstat_add_ioctl rounds the user-supplied 64bit lengths to page
-counts before comparing them with the descriptors page arrays. PFN_UP
-can wrap for lengths near U64_MAX. On 32bit kernels, storing a large page
-count in size_t can also truncate it to a value that passes the checks.
+This fixes a DPC recovery failure on devices that need a few seconds
+to become config-ready again, and is marked for stable.
 
-A render-node client can therefore register a descriptor with lengths
-that exceed its pinned page arrays, including nonzero lengths with no
-backing pages.
-
-Compare each byte length with its page array's capacity before rounding
-or narrowing it. Compute those capacities in 64 bits and calculate the
-page counts only after all three lengths have passed validation.
-
-Sashiko reported this while reviewing the i386 hypercall changes.
-
-Fixes: 7a7a933edd6c ("drm/vmwgfx: Introduce VMware mks-guest-stats")
-Cc: stable@vger.kernel.org
-Closes: https://sashiko.dev/#/patchset/4ab10678a8f50053934b62b56af81f881c1d3798.1788414669.git.zack.rusin%40broadcom.com
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
-Link: https://patch.msgid.link/20261029215738.3010276-2-zack.rusin@broadcom.com
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/gpu/drm/vmwgfx/vmwgfx_msg.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c b/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
-index c3c9a36dfddd2..1fe03705ad6b4 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
-@@ -1014,9 +1014,12 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
- 
- 	struct vmw_private *const dev_priv = vmw_priv(dev);
- 
--	const size_t num_pages_stat = PFN_UP(arg->stat_len);
--	const size_t num_pages_info = PFN_UP(arg->info_len);
--	const size_t num_pages_strs = PFN_UP(arg->strs_len);
-+	const u64 max_stat_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_STAT_PPNS * PAGE_SIZE;
-+	const u64 max_info_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_INFO_PPNS * PAGE_SIZE;
-+	const u64 max_strs_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_STRS_PPNS * PAGE_SIZE;
-+	size_t num_pages_stat;
-+	size_t num_pages_info;
-+	size_t num_pages_strs;
- 	long desc_len;
- 	long nr_pinned_stat;
- 	long nr_pinned_info;
-@@ -1040,11 +1043,15 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
- 	if (!arg->description)
- 		return -EINVAL;
- 
--	if (num_pages_stat > ARRAY_SIZE(pdesc->statPPNs) ||
--		num_pages_info > ARRAY_SIZE(pdesc->infoPPNs) ||
--		num_pages_strs > ARRAY_SIZE(pdesc->strsPPNs))
-+	if (arg->stat_len > max_stat_len ||
-+	    arg->info_len > max_info_len ||
-+	    arg->strs_len > max_strs_len)
- 		return -EINVAL;
- 
-+	num_pages_stat = PFN_UP(arg->stat_len);
-+	num_pages_info = PFN_UP(arg->info_len);
-+	num_pages_strs = PFN_UP(arg->strs_len);
-+
- 	/* Find an available slot in the mksGuestStats user array and reserve it */
- 	for (slot = 0; slot < ARRAY_SIZE(dev_priv->mksstat_user_pids); ++slot)
- 		if (!atomic_cmpxchg(&dev_priv->mksstat_user_pids[slot], 0, MKSSTAT_PID_RESERVED))
--- 
-2.53.0
+Thanks,
+Ziyou
 
