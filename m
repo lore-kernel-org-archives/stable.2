@@ -1,55 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351198;
-	b=QFVFTSrXW0Rp/LCu+bWuWXMWBABekpS2FwkJ85uAD1tqPNE7U6WF72WkTYtf/malKIzp
-	 Bga0k2Wig0bXLtb0m9l/uz+VGJH/RyNlgKbgB/y0jj4fi5KAD4DDWB97ZNYkAyr/DQsP1
-	 6A5cQfSMXwsZLF7gFWSRFAhgva4tl2R9QIelWtLxXY16hQUE0wQp+Q6JTydtoVqdusSJ5
-	 oPD6jsPblFVGHt3/2LT4yZxnAyDvIQ+cbUB8gpFh+mRupk2j9bREAfbIFq83CtlP/6YOG
-	 sdH7X5nzI8C44LGbEVFLwHWdvbM3ZgpyoR3n/TnNeezLyDUKc4E4832iPUHKdwBVMOQ==
+	t=1796351201;
+	b=loB9TU/qYIbZBEEplg++mjvb1ZdbQowSisSUyUuCWoS/H/7yFnpcymRe0/r/yZTXfEOP
+	 yGXvd6+68IneUVp/Mw0n/dBElV7wYohcAOvBIAQ8pVAAqKf4h8n2kgGtfle77c2l2O/Ni
+	 SmgNBDiniPegL3LEpbIV+tpxZOSgI0hDNxqkILIgzQvCmZfqiXhShYWddfuJD4rcv7R8A
+	 rURvmQ0MBz5W/KC+KojgmBAdBNI4HyuepRm2asDsayijOOS5IGTDyc8DDE7Qop6FQHeOf
+	 CAi6IUNcghw+NXRcfJ/XUjV//SYDu8wwuovX2DSW17rKAtHTxUL85B+ygWP2SDCuxDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351198;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ajWBJny4cog9mj6uMNzIEsg6RcWz5MhbTCAzEz8SZ3k=;
-	b=ZXwhHkAfYfG1aqFZZu12N2XRIZngKJ4z5j+0WFF5qUOCPx0IB0ERPyW/DBoLLagRl1LF
-	 25CLH6jVsgcHsbTHU7GUBVTltvg9tx88lNz+uPcrkqLU+fB5AB+b/pnQCbmphQTvOVaXK
-	 NrqrgBSjdHWPq1m5QfphQ7a4sqhwDgVUMezoudS+eUxnijj1UO0zWVdEszzaPQg6XZoqc
-	 plpI14VdRFK9XgVVI1SoxNfRiuLC0AuA1Im5uFKNnGnPGQQOuTKJPzdDfMfXoJPBJPlBd
-	 rVBU8Gtdb1tfpXlhrf8czqxD8JeU7CBjiABcxccPC0f2Zt5WRWE6F/fnBiC90OXclRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351201;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=bA0Zl0KBaOZ1zXAjMbIMjecrVW4JAwqbgiCF+5XIGeA=;
+	b=rryKz7Udzq/ZBD9sSQyzO7bGkpreCbnc241kW4BshPXf2wrQmrbLHCnjwFTYZ6tFeitE
+	 a2xS549S/nR41bv8myRvHB42/nVkBxYSOukye/eJ/aGMow5pH0/5ef/XwAHfJ/hB9E8zG
+	 JTpiIANsiHPQdq8r3gEK772NQD7YHHK5hADmQ6IoBbVH3gHyrdzc8auCA1CbXUYsxcLA2
+	 ooZK6ky1YUopPRt77YLaNSOJUpxO3X5i0qD4wkK0tF93PwFKx+FuZjv1K9PWc7AsKZ8v5
+	 H5XS8nQkjZKxNefwOjw7i3lIFAukGVH4421JoC+4xf0XU1PesP2wZkwzKinpb1H8I+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEO1xHTM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aUOV+ZkE;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFAAA606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 02:26:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0648E606A32D
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 02:26:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0648E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEO1xHTM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11BF31F000C2;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aUOV+ZkE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796351201;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=bA0Zl0KBaOZ1zXAjMbIMjecrVW4JAwqbgiCF+5XIGeA=;
+	b=aUOV+ZkE5fPf4aIT/a1jGK3Vk9UGldm/iX4LzKgJDlovntb5K7b5w/mLllPiQ+0dxlT2ST
+	udqxFe10o9t73IL2SJZO/+cXQY+0ry90cmdb3vINiqC27BatI5xOck+Ujgs1yp5B/o3R5X
+	RyMuIiOsA1F730aF6fAUgTonY2cPzT0=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-604-UlZvSKHqNEK2tLCccL_Dqg-1; Fri,
+ 4 Dec 2026 02:26:38 +0000
+X-MC-Unique: UlZvSKHqNEK2tLCccL_Dqg-1
+X-Mimecast-MFC-AGG-ID: UlZvSKHqNEK2tLCccL_Dqg_1796351196
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2D1A5191BF1B;
 	Fri,  4 Dec 2026 02:26:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796351197;
-	bh=ajWBJny4cog9mj6uMNzIEsg6RcWz5MhbTCAzEz8SZ3k=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OEO1xHTMJU1LORh8EydzbUg3MYGYD9+p90jdSuQC/Lh7/nogQH8mC7NfPtNwgyvjh
-	 msDyZ+bYVa6fRy4MTXlrsuxnIJu82TWo1rq3LDjj+DNhmeU+zDQYhlZVycgIcqGt/C
-	 SSFARsmaAH8xmziH3aSG/K5Oeiwi0e02UdRWRtnTzN5As7gvQMDUu5H5G5DejYZ5Fq
-	 paxlMWkxSmvmUfPAxehjCBrCtJvPcZlsuVdNPuXG0JoSksR0Wlme1fDtI5rKFqsG7a
-	 MJUNIneV9zMsrDBbyxaBzGwE+vkFx+n+XlUahE3eadm9aga0SXY09zS5rKJe7ogHAT
-	 mnwq/6lKqgBow==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Zack Rusin <zack.rusin@broadcom.com>,
-	Maaz Mombasawala <maaz.mombasawala@broadcom.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] drm/vmwgfx: log MOB limits outside the manager spinlock
-Date: Thu,  3 Dec 2026 21:26:35 -0500
-Message-ID: <20261204022539.2056964-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120201-renewal-trapping-7826@gregkh>
-References: <2026120201-renewal-trapping-7826@gregkh>
+Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 319D1180A1D9;
+	Fri,  4 Dec 2026 02:26:34 +0000 (UTC)
+From: Bruno Meneguele <bmeneg@redhat.com>
+To: linux-crypto@vger.kernel.org,
+	linux-tegra@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	herbert@gondor.apana.org.au,
+	akhilrajeev@nvidia.com,
+	thierry.reding@kernel.org,
+	jonathanh@nvidia.com,
+	thuth@redhat.com,
+	Bruno Meneguele <bmeneg@redhat.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: tegra - Fix empty message check on cmac final()
+Date: Thu,  3 Dec 2026 23:26:32 -0300
+Message-ID: <20261204022632.462133-1-bmeneg@redhat.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,129 +82,59 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-From: Zack Rusin <zack.rusin@broadcom.com>
+The fallback tfm is being called on tegra_cmac_do_final() with the assumption
+that the message with nbytes == 0 is empty, however tegra_cmac_do_update()
+always keeps the last block of the message, full or partial, in the residue
+buffer for tegra_cmac_do_final(), while req->nbytes is always set to 0 by
+crypto_ahash_final(), meaning we have a request with nbytes == 0 but
+residue.size > 0.
 
-[ Upstream commit eee4285a8c3c918bbd21791e17f2bb261a709792 ]
+Checked on a NVIDIA Orin IGX system during its self-test:
 
-vmw_gmrid_man_get_node reports MOB limit expansion and allocation
-failures through vmw_host_printf while holding gman->lock. The helper
-formats its messages with GFP_KERNEL allocations, which may sleep.
+  alg: ahash: tegra-se-cmac test failed (wrong result) on test vector 1,
+       cfg="init+update+final aligned buffer"
+  alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=-22)
 
-KDE startup and desktop mode changes can reach this path, producing
-"BUG: sleeping function called from invalid context" from kvasprintf()
-while the manager spinlock is held. That's likely a separate bug
-because KDE shouldn't be using that much memory but to debug
-that properly stop filling kernel logs with warnings.
+And no self-tests failures after the patch applied. From /proc/crypto:
 
-Defer both host messages until after dropping the spinlock. Capture the
-failed allocation's page limit and roll back its accounting while locked,
-then report the error and free the resource after unlocking. Use
-drm_warn for the guest messages so they identify the device.
+  driver       : tegra-se-cmac
+  module       : tegra_se
+  ...
+  selftest     : passed
 
-Fixes: cfdc3458db8a ("drm/vmwgfx: Be a lot more flexible with MOB limits")
+This commit changes the check to use the residue size instead of req->nbytes and
+also free the residue buffer on the fallback path, which was being skipped,
+leaking it on every CMAC of an empty message.
+
+Fixes: 0880bb3b00c8 ("crypto: tegra - Add Tegra Security Engine driver")
 Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
-Link: https://patch.msgid.link/20261029215700.3009996-1-zack.rusin@broadcom.com
-[ sashal: Replaced the missing vmw_priv_from_ttm() helper with container_of() on bo->bdev, and kept the older kmalloc(sizeof(**res)), num_pages accounting and "kB" log strings. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Suggested-by: Thomas Huth <thuth@redhat.com>
+Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c | 55 ++++++++++++-------
- 1 file changed, 34 insertions(+), 21 deletions(-)
+ drivers/crypto/tegra/tegra-se-aes.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c b/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c
-index b9e5c8cd31001..5b16985e22c63 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c
-@@ -55,8 +55,11 @@ static int vmw_gmrid_man_get_node(struct ttm_resource_manager *man,
- 				  const struct ttm_place *place,
- 				  struct ttm_resource **res)
- {
-+	struct vmw_private *vmw = container_of(bo->bdev, struct vmw_private, bdev);
- 	struct vmwgfx_gmrid_man *gman = to_gmrid_manager(man);
--	int id;
-+	u32 max_gmr_pages = 0;
-+	bool mob_overflow = false;
-+	int id, ret = 0;
- 
- 	*res = kmalloc(sizeof(**res), GFP_KERNEL);
- 	if (!*res)
-@@ -86,43 +89,53 @@ static int vmw_gmrid_man_get_node(struct ttm_resource_manager *man,
- 			const unsigned long max_graphics_pages = totalram_pages() / 2;
- 			uint32_t new_max_pages = 0;
- 
--			DRM_WARN("vmwgfx: mob memory overflow. Consider increasing guest RAM and graphicsMemory.\n");
--			vmw_host_printf("vmwgfx, warning: mob memory overflow. Consider increasing guest RAM and graphicsMemory.\n");
-+			mob_overflow = true;
-+			drm_warn(&vmw->drm,
-+				 "vmwgfx: mob memory overflow. Consider increasing guest RAM and graphicsMemory.\n");
- 
- 			if (gman->max_gmr_pages > (max_graphics_pages / 2)) {
--				DRM_WARN("vmwgfx: guest requires more than half of RAM for graphics.\n");
-+				drm_warn(&vmw->drm,
-+					 "vmwgfx: guest requires more than half of RAM for graphics.\n");
- 				new_max_pages = max_graphics_pages;
- 			} else
- 				new_max_pages = gman->max_gmr_pages * 2;
- 			if (new_max_pages > gman->max_gmr_pages && new_max_pages >= gman->used_gmr_pages) {
--				DRM_WARN("vmwgfx: increasing guest mob limits to %u kB.\n",
--					 ((new_max_pages) << (PAGE_SHIFT - 10)));
-+				drm_warn(&vmw->drm,
-+					 "vmwgfx: increasing guest mob limits to %u kB.\n",
-+					 new_max_pages << (PAGE_SHIFT - 10));
- 
- 				gman->max_gmr_pages = new_max_pages;
- 			} else {
--				char buf[256];
--				snprintf(buf, sizeof(buf),
--					 "vmwgfx, error: guest graphics is out of memory (mob limit at: %ukB).\n",
--					 ((gman->max_gmr_pages) << (PAGE_SHIFT - 10)));
--				vmw_host_printf(buf);
--				DRM_WARN("%s", buf);
--				goto nospace;
-+				max_gmr_pages = gman->max_gmr_pages;
-+				gman->used_gmr_pages -= (*res)->num_pages;
-+				ret = -ENOSPC;
-+				goto out_unlock;
- 			}
- 		}
+diff --git a/drivers/crypto/tegra/tegra-se-aes.c b/drivers/crypto/tegra/tegra-se-aes.c
+index 0fd1d7035899..122c3345b7e7 100644
+--- a/drivers/crypto/tegra/tegra-se-aes.c
++++ b/drivers/crypto/tegra/tegra-se-aes.c
+@@ -1647,9 +1647,11 @@ static int tegra_cmac_do_final(struct ahash_request *req)
+ 	u32 *result = (u32 *)req->result;
+ 	int ret = 0, i, cmdlen;
+
+-	if (!req->nbytes && !rctx->total_len && ctx->fallback_tfm) {
+-		return crypto_shash_tfm_digest(ctx->fallback_tfm,
+-					NULL, 0, req->result);
++	/* After update, leftover data is kept in the residue buffer. */
++	if (!rctx->residue.size && !rctx->total_len && ctx->fallback_tfm) {
++		ret = crypto_shash_tfm_digest(ctx->fallback_tfm, NULL, 0,
++					      req->result);
++		goto out_free;
  	}
- 
- 	(*res)->start = id;
- 
-+out_unlock:
- 	spin_unlock(&gman->lock);
--	return 0;
- 
--nospace:
--	gman->used_gmr_pages -= (*res)->num_pages;
--	spin_unlock(&gman->lock);
--	ida_free(&gman->gmr_ida, id);
--	ttm_resource_fini(man, *res);
--	kfree(*res);
--	return -ENOSPC;
-+	/* Host logging allocates with GFP_KERNEL and must run unlocked. */
-+	if (mob_overflow)
-+		vmw_host_printf("%s",
-+				"vmwgfx, warning: mob memory overflow. Consider increasing guest RAM and graphicsMemory.\n");
-+	if (ret) {
-+		char buf[256];
-+
-+		snprintf(buf, sizeof(buf),
-+			 "vmwgfx, error: guest graphics is out of memory (mob limit at: %ukB).\n",
-+			 max_gmr_pages << (PAGE_SHIFT - 10));
-+		vmw_host_printf("%s", buf);
-+		drm_warn(&vmw->drm, "%s", buf);
-+		ida_free(&gman->gmr_ida, id);
-+		ttm_resource_fini(man, *res);
-+		kfree(*res);
-+	}
-+	return ret;
- }
- 
- static void vmw_gmrid_man_put_node(struct ttm_resource_manager *man,
--- 
-2.53.0
+
+ 	if (rctx->residue.size) {
+--
+2.52.0
 
