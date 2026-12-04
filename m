@@ -1,79 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407407;
-	b=QMGkX2/k8nzzfpZ3K/It2OF1zp4ImpAdhaU9kdshU7YNIANvdjqlkCuBtoixwS7wL0NQ
-	 v5ITJLJhlXOZbO/UmQT7HteFz2znbN4pML24aDWOJJVG/XnXdueY59K1sHycUS71TdIuS
-	 yks4Qz8brR/V3u2WRIJAAKZPBr/DV18wBbC6zWNWKkLO6xwRHa+r1vBr4LvONHGUvvaNo
-	 tEJm8gb+l0UxUaBj/SSevEtqXvOcS1N9fqCE0nE+ySkB1iGoji5vKUuv3OmC7A1bzLkjb
-	 E+0IOHwpcUhmTZPKJMtQ7FrV1yqkbs9uq5HbGnoE1GDAt/AWwsKRhgQUSjQPqa5L1dw==
+	t=1796407409;
+	b=e+VTbT+X6/9ZgEq178Y7TsPIjA1AW9m4yvorY0VhWA+STxlZmaVpaNG6qMfWfZCHz4Je
+	 ZO6zf6wU63WspEmw/li0YCKa+QqsTwJkR04h8QdFxyp6o4J/4mRRlOBP8wr21jkUDx8g/
+	 gXdmG2DxIxe9AbGs4Ln0N79JBXKmt3GC8mu0AUJENJH78QP9i6hENViirQJOhOda0EJqd
+	 WHD5Fc4g2F/io0zi6eOf1Be7GDvnUmk/BX68milPV6+CwurW9UjnXJ9p6nyn/QnztXUyo
+	 JPNp6mspd1KVQKrHGogpl7CuSmGFBRpw95ErjSFyaOTJY+aciSUocEliAnIqnbrEL1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407409;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=putChLAb/vK24uLTdmvdAmdTKLYy8TqmpoFH6Bz8qU8=;
-	b=VqH0Z3aSKachSRoIOtc4FI/o4vhwA5VhyhcgdbeT8b6+PFzgiBgaNM01UVU9R85GHhbH
-	 0hMm8UuoMbf/VSJjm8c/ThJ1qncvEWGAgAyMvmKee9WAWd4sbg5LtyDIz6TSKkkl2HOxe
-	 G+0RbLPRn7QGLqk5oa+nEMh7f7drCJUZ9IChRPu5u6IQItAWvLiue7l4OU8xvnWeuE2rk
-	 FhxgLsMe/0atCOavJUedi4yLmYMISSkPHkI15oOb+mXGY0FypFjWx7ygMddcy2eMvQpk3
-	 AqnlWMRmyXxM9t6MDOtDHBTSzoo2JLsVqCucv79HyemR2PsaBoE0rmMWdVdOVCvvZzQ==
+	bh=+PsyTrMYiFvBSIiqkmjPxxmWS6dxSg+N2xV0ElHJ5EA=;
+	b=DVyIaNxel3MOYCumTRffCuz9O2qJvS6+NcH7Pv6sRMXKL2uiA12gMsU6M9sFMWJpQw8i
+	 EC75JV85semcAktkSB4kSL40eXBRHJpL4IrMN5Y5Mi6LyVmjk/b44IJcX3i0f/rQwIyZt
+	 zNTR6KgKqMYdEFJ1SFH0DE3HJFKJEBicqQfO+gFD6wHkwD4CFbMuNkgCzZ8BmKpmB3LhK
+	 jQ02h86YBWLJpLnGSK/yZ76UzhM4zOiuKmZIPVQFeYqF17h0OIha8CDvQ1ASQin3VCS1G
+	 XWL9Swcfq5xAWpAEMwZ65Ai5xLIzFpITW+jKQkHJTsD4xUmAd2gLnL4EYMr+EOO/dig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YhLZ1FTR;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dXIWX13s;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE94606A333
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:03:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABE94606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8795606BB74
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:03:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8795606BB74
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YhLZ1FTR
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dXIWX13s
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407406;
+	s=mimecast20190719; t=1796407409;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=putChLAb/vK24uLTdmvdAmdTKLYy8TqmpoFH6Bz8qU8=;
-	b=YhLZ1FTRl6KBMyfnq01axOZlb7hRP+o+mQB5OoXXlnD5NwWSGvKLlTeDBzPsokn7VYbRdk
-	Sr1YIvIdlOU1WQUrQeDMkmikce2a0MTWtWq38ZPjBodiUirPCYsXrNtcJvKqhqdZ6jJEEI
-	BwQrl2Nd9uEqX4GTDSyDem1pCU+XkEE=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+	bh=+PsyTrMYiFvBSIiqkmjPxxmWS6dxSg+N2xV0ElHJ5EA=;
+	b=dXIWX13s59Byc7Bv2l8X9h1xcGQI4H3I1M/NvoRJUKMxT1/CLrR0bNA5hwaDzyWpL6WWA1
+	3T3l+eGG/dTilX1lVl9kyJu7COV+e80ET19GyBcRazXfJgANTJp1J8Qq+rPK3DEz9c95F6
+	snAa8AzG9F3PvBY23pwM63Go6TZAn08=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-436-em6aQnyJNTynfyrRCMS9uA-1; Fri,
- 4 Dec 2026 18:03:22 +0000
-X-MC-Unique: em6aQnyJNTynfyrRCMS9uA-1
-X-Mimecast-MFC-AGG-ID: em6aQnyJNTynfyrRCMS9uA_1796407400
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-136-BKXYqJlEMFCOlq2k0KrJUg-1; Fri,
+ 4 Dec 2026 18:03:24 +0000
+X-MC-Unique: BKXYqJlEMFCOlq2k0KrJUg-1
+X-Mimecast-MFC-AGG-ID: BKXYqJlEMFCOlq2k0KrJUg_1796407402
 Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 3A54A19670C3;
-	Fri,  4 Dec 2026 18:03:20 +0000 (UTC)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 500C618F6559;
+	Fri,  4 Dec 2026 18:03:22 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id A1505BB9;
-	Fri,  4 Dec 2026 18:03:17 +0000 (UTC)
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9BB06BAC;
+	Fri,  4 Dec 2026 18:03:20 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
 Cc: Sean Christopherson <seanjc@google.com>,
 	stable@vger.kernel.org,
 	Stefan Teodorescu <fane@google.com>,
-	Chris Mason <mason@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Jim Mattson <jmattson@google.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>
-Subject: [PATCH 6.12.y 16/17] x86/fpu: Ensure guest FPU is resident in hardware when updating actual XFD MSR
-Date: Fri,  4 Dec 2026 19:02:44 +0100
-Message-ID: <20261204180245.2166967-17-pbonzini@redhat.com>
+	Sagi Shahar <sagis@google.com>
+Subject: [PATCH 6.12.y 17/17] KVM: VMX: Ensure pCPU is valid before sending IPI to deliver posted IRQ
+Date: Fri,  4 Dec 2026 19:02:45 +0100
+Message-ID: <20261204180245.2166967-18-pbonzini@redhat.com>
 In-Reply-To: <20261204180245.2166967-1-pbonzini@redhat.com>
 References: <20261204180245.2166967-1-pbonzini@redhat.com>
 X-Mailing-List: stable@vger.kernel.org
@@ -90,115 +86,113 @@ X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
 From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit 98d7c3da6a83babc4b209656411adde144ba9ece ]
+[ Upstream commit 55abfb5917d39e9511ca89d37f86cdc3a1d1797b ]
 
-When updating a guest FPU's XFD, ensure the guest FPU state is resident in
-hardware.  Failure to do so means updating XFD may effectively clobber XFD,
-and in the worst case scenario can lead to an #NM due to failing to update
-XFD.  Specifically, if the guest FPU is in-use (associated with the current
-task) and the current task has TIF_NEED_FPU_LOAD, then lock and load the
-task's FPU regs.
+Verify the target pCPU is valid before sending an IPI to trigger CPU=>CPU
+posted IRQ processing, as TDX invalidates vcpu->cpu when disassociating a
+pCPU from a vCPU.  Ensure the relevant reads and writes are performed once,
+to prevent vcpu->cpu from being re-read after it's been validated.
 
-The underlying issue is that TIF_NEED_FPU_LOAD doesn't actually mean the
-FPU isn't resident in hardware, it only says the FPU *might* not be resident
-in hardware and *may* need a reload.  E.g. if the current task was tagged
-with TIF_NEED_FPU_LOAD by switch_fpu(), but never evicted from hardware,
-then KVM's call to switch_fpu_return() will elide the xfd_update_state()
-call (and the XRSTOR) due to the FPU being valid, and run the vCPU with a
-stale XFD.
+If a TDX vCPU's task is migrated immediately after a VM-Exit, and the CPU
+sending the IPI is sufficiently delayed, KVM will attempt to send an IPI to
+pCPU '-1', generate an out-of-bounds read, and ultimately crash.
 
-E.g. on a single pCPU 'A', timeshared by two vCPUs:
+  BUG: unable to handle page fault for address: ffffffff88021be8
+  #PF: supervisor read access in kernel mode
+  #PF: error_code(0x0000) - not-present page
+  PGD 10a0815067 P4D 10a0815067 PUD 0
+  Oops: 0000 [#1] SMP NOPTI
+  CPU: 0 PID: 173535 Comm: repro Tainted: G           O       6.6.103-smp-1301.106.448.13 #1
+  Hardware name: Google Izumi/Izumi, BIOS 0.20260728.0-16 07/28/2026
+  RIP: 0010:memcpy+0xc/0x20
+  Call Trace:
+   <TASK>
+   ? __x2apic_send_IPI_mask+0x71/0x160
+   tdx_deliver_interrupt+0x75/0xe0 [kvm_intel]
+   __apic_accept_irq+0xdf/0x240 [kvm]
+   kvm_irq_delivery_to_apic+0x1df/0x2e0 [kvm]
+   kvm_apic_send_ipi+0xa3/0x100 [kvm]
+   kvm_x2apic_icr_write+0x47/0xc0 [kvm]
+   __kvm_set_msr+0xa0/0x1c0 [kvm]
+   kvm_set_msr_ignored_check+0x18/0xf0 [kvm]
+   kvm_emulate_wrmsr+0x74/0x180 [kvm]
+   tdx_handle_exit+0x238/0x13a0 [kvm_intel]
 
-  vcpu0 / fpu0                          vcpu1 / fpu1
-                                        TIF_NEED_FPU_LOAD = 1
-                                        <schedules out>
-  dirty TMM0 (XINUSE[18] == 1)
-  wrmsr(MSR_IA32_XFD, 0x40000)
-  fpu_sync_guest_vmexit_xfd_state()
-  <schedules out>
-  TIF_NEED_FPU_LOAD = 1 (switch_fpu())
-  fpu_fpregs_owner_ctx = fpu0
-  fpu0->last_cpu = A
-                                        <schedules in>
-                                        fpu_update_guest_xfd(fpu1, 0)
-                                        wrmsrq(MSR_IA32_XFD, 0)
-  fpregs_state_valid() == true
-  |
-  -> switch_fpu_return() skips
-     restore_fpregs_from_fpstate() and
-     xfd_update_state()
+Note, using the "mask" variant to send the IPI is stupid and inefficient,
+and actively contributed to making the bug worse.  Because TDX requires
+x2APIC, if KVM had used the more obvious send_IPI(), then attempting to
+send an IPI to '-1' would have morphed into a broadcast the IRQ to all CPUs
+instead of an out-of-bounds read.  That wart will be fixed shortly.
 
-  fpu_swap_kvm_fpstate() (exit to user)
-  |
-  -> fpu0->regs.xsave.header.xfeatures
-     is saved with XSTATE_BV[18] = 1
+Note #2, the flaw has existed since commit 705699a13994 ("KVM: nVMX: Enable
+nested posted interrupt processing"), but was unreachable until TDX came
+along and invalidated the CPU of a live vCPU.
 
-  fpu_swap_kvm_fpstate() (entry from user)
-  |
-  -> restore_fpregs_from_fpstate() => #NM
+Note #3, __kvm_vcpu_kick() and kvm_make_vcpu_request() already guard
+against an invalid pCPU.
 
-Alternatively, fpu_update_guest_xfd() could skip xfd_update_state() *and*
-force an invalidation of the current FPU (set last_cpu = -1) to ensure the
-correct XFD is loaded when doing switch_fpu_return().  However, that gets
-all kinds of convoluted, and emulating an XFD write with TIF_NEED_FPU_LOAD=1
-is very uncommon, and in all likelihood the guest FPU is going to be loaded
-into hardware in the near future anyways, i.e. avoiding (maybe) loading the
-guest FPU buys nothing but complexity.
+Note #4, tdx_vcpu_free() checks vcpu->cpu without using READ_ONCE(), but
+that's a-ok since the vCPU is unreachable, i.e. vcpu->cpu can't change.
 
-Fixes: b45f72177594 ("x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state whenever XFD[i]=1")
+Note #5, invalidating vcpu->cpu probably means TDX is triggering a VM-wide
+blast of IPIs to do KVM_REQ_GLOBAL_CLOCK_UPDATE => KVM_REQ_CLOCK_UPDATE,
+because kvm_arch_vcpu_load() thinks the vCPU has never been loaded on any
+CPU.  That too will be fixed in the near future.
+
+Note #6, related to note #5, invoking kvm_x86_call(vcpu_load)(vcpu, cpu) in
+the middle of kvm_arch_vcpu_load() changes vcpu->cpu to -1 for TDX vCPUs,
+i.e. fixing that would fix #5 as well (although it's simpler to just make
+the request during vCPU creation).
+
+Note #7, the only reason reading vcpu->cpu multiple times when loading a
+vCPU isn't completely broken is because loading a vCPU is mutually
+exclusive with disassociating a vCPU from a pCPU, outside of the
+aforementioned self-induced pain with .vcpu_load(), thanks to commit
+15945e9ec195 ("KVM: TDX: Guard VM state transitions with "all" the locks").
+
+Fixes: d789fa6efac9 ("KVM: TDX: Handle vCPU dissociation")
 Cc: stable@vger.kernel.org
 Reported-by: Stefan Teodorescu <fane@google.com>
-Suggested-by: Stefan Teodorescu <fane@google.com>
-Reported-by: Chris Mason <mason@kernel.org>
-Suggested-by: Chris Mason <mason@kernel.org>
-Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>
-Cc: David Woodhouse <dwmw2@infradead.org>
-Cc: Jim Mattson <jmattson@google.com>
-Acked-by: Dave Hansen <dave.hansen@linux.intel.com>
+Cc: Sagi Shahar <sagis@google.com>
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261119001506.64568-4-seanjc@google.com
+Link: https://patch.msgid.link/20261119173451.67434-1-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 ---
- arch/x86/kernel/fpu/core.c | 21 ++++++++++-----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ arch/x86/kvm/vmx/vmx.c | 5 +++--
+ arch/x86/kvm/x86.c     | 2 +-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/arch/x86/kernel/fpu/core.c b/arch/x86/kernel/fpu/core.c
-index 6b1f7be24ea0..55065f7fea29 100644
---- a/arch/x86/kernel/fpu/core.c
-+++ b/arch/x86/kernel/fpu/core.c
-@@ -319,19 +319,18 @@ void fpu_update_guest_xfd(struct fpu_guest *guest_fpu, u64 xfd)
+diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
+index 8e23e901a759..f2c8618c6a9c 100644
+--- a/arch/x86/kvm/vmx/vmx.c
++++ b/arch/x86/kvm/vmx/vmx.c
+@@ -4224,9 +4224,10 @@ static inline void kvm_vcpu_trigger_posted_interrupt(struct kvm_vcpu *vcpu,
+ 		 * not wait for any requested interrupts in PIR, and sending a
+ 		 * notification event also results in a benign, spurious event.
+ 		 */
++		int cpu = READ_ONCE(vcpu->cpu);
+ 
+-		if (vcpu != kvm_get_running_vcpu())
+-			__apic_send_IPI_mask(get_cpu_mask(vcpu->cpu), pi_vec);
++		if (cpu >= 0 && vcpu != kvm_get_running_vcpu())
++			__apic_send_IPI_mask(get_cpu_mask(cpu), pi_vec);
+ 		return;
+ 	}
+ #endif
+diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
+index 5068282e2070..dc8cb949400d 100644
+--- a/arch/x86/kvm/x86.c
++++ b/arch/x86/kvm/x86.c
+@@ -4616,7 +4616,7 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
+ 			kvm_make_request(KVM_REQ_GLOBAL_CLOCK_UPDATE, vcpu);
+ 		if (vcpu->cpu != cpu)
+ 			kvm_make_request(KVM_REQ_MIGRATE_TIMER, vcpu);
+-		vcpu->cpu = cpu;
++		WRITE_ONCE(vcpu->cpu, cpu);
  	}
  
- 	/*
--	 * If the guest's FPU state is in hardware, just update XFD: the XSAVE
--	 * in fpu_swap_kvm_fpstate will clear XSTATE_BV[i] whenever XFD[i]=1.
--	 *
--	 * If however the guest's FPU state is NOT resident in hardware, clear
--	 * disabled components in XSTATE_BV now, or a subsequent XRSTOR will
--	 * attempt to load disabled components and generate #NM _in the host_.
-+	 * If the guest's FPU state is in-use, then ensure the state is resident
-+	 * in hardware and simply update XFD.  The guest is responsible for
-+	 * clearing disabled components when doing its own XRSTOR operations,
-+	 * and the XSAVE in fpu_swap_kvm_fpstate() when putting the guest FPU
-+	 * will clear XSTATE_BV[i] whenever XFD[i]=1.
-+	 */
-+	fpregs_lock_and_load();
-+	/*
-+	 * Update XFD *after* loading FPU state, otherwise XRSTOR would try to
-+	 * load XSTATE saved with the old XFD, but using the new XFD.
- 	 */
--	fpregs_lock();
- 	fpstate->xfd = xfd;
--
--	if (xfd && test_thread_flag(TIF_NEED_FPU_LOAD))
--		fpstate->regs.xsave.header.xfeatures &= ~xfd;
--
- 	xfd_update_state(fpstate);
- 	fpregs_unlock();
- }
+ 	kvm_make_request(KVM_REQ_STEAL_UPDATE, vcpu);
 -- 
 2.56.1
-
 
