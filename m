@@ -1,60 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409943;
-	b=4B/vOPzD2mLpo6DhaoWV9+N60HJPJDUh95wZClGZH3aRopzX2BwOAPSQkwcYL1SVXl/b
-	 3feesNIN2hPwgyKMqHa9Iu7A9pDR+Zn9ihrP4zHcyRHxdP+x7dNUuH6hzFL0EqBVVfdok
-	 2+GVx6AdygB64FiiJnT6ViM0sQrxtvUyiz9j8NbzZSWxQ03w6CO9qvELi8nxqogOUS7kl
-	 BdudprP0BZ/Pim+qOuggBpmPO4JecKmjqjcfFIfvlicwCGdG7fx6NH04muoAC8aTgDLr1
-	 z0cZT88JzeL0gobs+MQDI4YucyumPhCC3h6Y5a5yNGqG+vnpOnXXJ5ckQq0UMetAhag==
+	t=1796410116;
+	b=tYUfd2/GHD1iZ9ABizXWNjDzi+SuPtfW/ZULCWDBJtZZV5tw02tsHw9TExokyVOrDmLf
+	 0QyggyT0pOnWU2OdyGqKUT/3elvsFcWU5TN3S4py5Ryl1HeBgv1/idrWZalY8E+alRJzc
+	 FKZlv8ltWgYGFtjD+0MM75coJTmzIFGBvnkmGwp0KZd2Vdf1US5Zd/UI3acJx5+CUBgIL
+	 pFbUNlHgd4gnjzkSrUTc2M/PIQW/2MGsYqToTJ+zVHTJZFySU0Pq3ttiJbRBfTnVM71pn
+	 YdYqF3SH0ZDjbx3NFTzQwuxiOK4WGA80UQCaMspn8Qig09gOB2QXpn9uTvEZEsA9/OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409943;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=HbZEHUWg0KbLSzTgGYhcswf4+scpaBrURrB8n7UxJcQ=;
-	b=FhVnw0Ff2wvvUq2btDLPVf1WvMv+TuMESzZrqrMJrs+ENJppnI7kqRdVpOFp+dqS9ll4
-	 yEUvpoQBX2xaEMnfS0H8ZPN1q7e/sROsrKjvcHwMWovA2eYWuvIA4/8MHalmkY3wx5IMN
-	 9bf7Q5JATG8lrvbEb91hU2D+miWA/wmbdKAjv/Y1ug+dGvmlj+M3RJUd1WqLOSbHSvd8Z
-	 dZPqgyenJWVPFj91pTMgIYuO3KDmg3F8M0qq3tEhdwbXLM+xDwDQZGBQ+Be0SKypFPNY5
-	 gZDpVOi4rX4wXYxHleq0Tsh5wdi4TroN6tOJRZQ/Q9AGf9ewrS85j9VQBxk6O03O/sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410116;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+nHUqN1mKsxEjRxg9p0xZBPBEXPTFPoca6qT8Uuh/UY=;
+	b=FxtxEvl4Qtg5b2h/OPZUzXxLV51Rgtl9mxnaJ7Tnei1SY+bJJ2AvXVFqesdDrJFEAwRn
+	 NGFnjnXH1cnxl5WmxJZpIafFYrAKASz2MilF/zSLlIhIwQvGqbs6glYquHxaLoiCgt+Tm
+	 AdYJ2BFzPD23mKvVQAHaRRNhPRYzqfPyXbFzQf8krhMcOJnotKqcwpKXshj+0zuIz9K/m
+	 E6SiHX9wsFBGSqtIZRsgDW9QopQn1lphoP0hvdz3QVNrqemAgpgFEVlv4YbQwfHA8gIK2
+	 0JGJIZoEGJT1s+fyOSSfic0FGl4KZpBZ15C9kShoS8R2Giez/CNJr1dCea6jM/8SPwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="y7tVoJP/";
-	arc=none smtp.remote-ip=185.70.43.25
-Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J5sKbry8;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8EC3606A32D;
-	Fri,  4 Dec 2026 18:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8EC3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305CF606A32D
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:48:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 305CF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=y7tVoJP/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796409939; x=1796669139;
-	bh=HbZEHUWg0KbLSzTgGYhcswf4+scpaBrURrB8n7UxJcQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=y7tVoJP/yHewPb+HTigANXRXNii+Q7dWLU8ACEbuA/MCn2us8QIZx04LnyuqpIsUu
-	 4y3pK7Hpx3JFFGLndbdBOeQEZbRe6N+1b16WUybszKZNCC9r3PTZtF4ZMG8bn7YYOM
-	 DXQzKLcR98fmlqd8XDYtuBYrJI8OkuPhca34scOJlhM88z+UnJ+nBOYtvbaC9p+efV
-	 LhEgB4xDSekY8szHT2Gc2zfa9PhAtCM7M6QCy1GtqWuSenzd8tx/StEW6E+RRYN5Sz
-	 ++Md7mLcX96FK23mfS3RO8+MG3IEwpTWPAKOjFyV8uzhAHsgiK1aowxS6W8CVzgBFV
-	 eMKn7B977VAYw==
-Date: Fri, 04 Dec 2026 18:45:34 +0000
-To: Hyunchul Lee <hyc.lee@gmail.com>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>, Baolin Liu <liubaolin12138@163.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v4 10/11] ntfs: zero the rest of a new cluster after a short buffered write
-Message-ID: <179640993156.153832.13990347933545472276.b4-reply@b4>
-In-Reply-To: <axIR80g42pw0ZB7C@hyunchul-PC02>
-References: <20261201-b4-ntfs-delalloc-fixes-v4-0-e5dd6f77016a@proton.me> <20261201-b4-ntfs-delalloc-fixes-v4-10-e5dd6f77016a@proton.me> <axIR80g42pw0ZB7C@hyunchul-PC02>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: 406bfe7d5d530cfbe43d157c29c930ddc3e28b03
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J5sKbry8
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-15ea896ddc8so1688601c88.0
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 10:48:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796410115; x=1797014915; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+nHUqN1mKsxEjRxg9p0xZBPBEXPTFPoca6qT8Uuh/UY=;
+        b=J5sKbry8CjYTot3xCvSCB2mhJkMAYUrFMuWW4US6ZIhaYDxYhx0R5eIYB7WaebjYvI
+         iBH0NgkYJrImbpp/Lx9IO6tWCGAN4bzlwveNoGX+PhrMnrC/D4Q1d61G43ylzf7+t6Hi
+         srCjYvHlAtGdcF/PCXuuF7xC4VpzyFQFmneR2Z+BTtMiahlN3FUFFkfTJM8LB+JYE6mM
+         MLFFdece/kpNrbwRZzb50a/NaAtEJJlNvOcE6lf43nw8Co2jn0TjMs+lNzFZvRaHV/my
+         kH250rng5oby66g2gEysgNQueftkveqrlRvOVhUXRG2q8N2E/ibiH+o5VfhpO4gFfbdB
+         F2TA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796410115; x=1797014915;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+nHUqN1mKsxEjRxg9p0xZBPBEXPTFPoca6qT8Uuh/UY=;
+        b=QFksPQuDSGg9lVkIamJfvc/7VsP3GIXjU1ECXPlSBnnzjbo0irRK+JjfLfWEIoboLp
+         0OQfQp9UwKiNc3tE6Q5hrZDaDUjjNLTePN7gdlXSqyOIEhAiQ7720kGbH/R53a48CB7n
+         gtW9ZJr+i8n39VSWTUuFT+cYQrHmTUhIQUckThOnZT5JqwMVL2X7G9eRmc6sghCXGlKo
+         8X6FoOI1Wll00tB04tPBK0eOQnYkmv2sOtSBZ3uKfp1ecRrrGO86KRRv9JPgODvJyLpi
+         We6VkrR5Ii99n5H1H/JeXz4abLtVzRuzXAH7h7OgMexZWOx9BKLoL3yEb98ErrBm4gNz
+         ltrA==
+X-Forwarded-Encrypted: i=1; AL+hErERuyAIlVJGPluNJdyxOJATBCspquG/lQHMtVj3DjzKEz0Jy8kYmi1h/ZPPQgf9hkgLCLF71JI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/b6FZger0ZBKA5T+voKSA89fS+OOW/o3GFBHFWrTIo+nTDL2up
+	Zo3NoQuhNDKNFWHdPDUovwKP9xd2E7XJs0QaEsCLehImrtdmhyyxtbC6
+X-Gm-Gg: AZFdTZdItN8hi1KD8/SJ+KM1A8h/psttMnT3mBbGnG8O74SuoeX4xjweXrFTP70nhEE
+	XXt1F5gTQ5gDi87rAgREG8fm04IESv4syHlUHhmUGAx1Gujk35vg8G5/j5TpFhB+1scYsV9ElbB
+	9rn9CPiWVnSz8Et3XC7tfHqJvTagJRrrfivN/o0sriUnTQnSExkuTNbMxqvsvqu5vBPds440/aI
+	5eI+7l3kyt4CYyXJ8c7gJAv02wKpTBvM9/DzmsStprUJPN468ykZ8A7ciU6uIYeXkxnkmHgZ5fm
+	VhYHsKKXbh25cEMgDggv/Smk6Qtp+TSOUfDNZbbSzZPtcsWAY7U73VC17IR4HIczftDpYHeUAgJ
+	owegeDkI3xmNyEswiev/7nPmTh56XI1Uqz+YTueuviVW/hNaqw89Q9AvqXeodXfNySroq387+kV
+	Sy/OF4wRBOLSLbmdAxqHtQcNYbZCOUHWmudfaqG8aPSjspPeL9vEziXe1PyDECCgQnGcGWLTdxd
+	Gu2eD/HEgxeohQDOrMJYhU7CL29mnGLoKDktpRjC0o0U4ZA0UwWnnOzaerX5AbDtBPZwaaNSX1r
+	/VHvYIWlrCH7/QxWbDhQcqOpq073vp1QP1vRzb3TTDBnmnWSfP8nhDVeevLQ9HNeMP4=
+X-Received: by 2002:a05:7022:b191:10b0:19a:20d3:a3d6 with SMTP id a92af1059eb24-1b5d70640fbmr2321429c88.1.1796410115117;
+        Fri, 04 Dec 2026 10:48:35 -0800 (PST)
+Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d04e7sm9090811c88.1.2026.12.04.10.48.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 10:48:34 -0800 (PST)
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Frank Seidel <frank@f-seidel.de>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Praneeth Balasubramanian <praneethb2002@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] platform/x86: hdaps: Hold hdaps_mtx when changing the axis inversion
+Date: Fri,  4 Dec 2026 10:48:25 -0800
+Message-Id: <20261204184825.1686301-1-praneethb2002@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,56 +98,64 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Hyunchul,
+hdaps_invert_store() sets hdaps_invert and calls hdaps_calibrate()
+without hdaps_mtx. The comment above hdaps_calibrate() says that callers
+must hold the mutex, and hdaps_calibrate_store() and
+hdaps_mousedev_poll() do. hdaps_calibrate() reads the axes with
+__hdaps_read_pair(), which runs a refresh/read/complete sequence on the
+embedded controller's I/O ports and then applies hdaps_invert.
 
-On Fri, Dec 04, 2026 at 10:05:55AM +0900, Hyunchul Lee wrote:
-> Instead of marking this range dirty directly, how about zeroing it with
-> iomap_zero_range()? __iomap_write_end() marks exactly the zeroed range
-> dirty.
->
->     if (ntfs_pos_is_delalloc(inode, start)) {
->         ntfs_zero_range_unkillable(...)
-> =09continue;
->     }
->
->     folio =3D filemap_lock_folio(...)
->     if (IS_ERR(folio))
->         continue;
->     if (folio_test_uptodate(folio))
->         folio_mark_dirty(folio);
->     ...
+A write to the invert attribute can therefore interleave its port
+accesses with those of the input poller. The poller can also use
+rest_x/rest_y while they are being recalibrated, or together with an
+hdaps_invert value they were not measured with. Both lead to wrong
+position reports.
 
-Thanks, the first half is simpler, and patch 10 of v5 [1] now does it.
-While the cluster is still delalloc, only this write and its zeroing of
-the cluster's edges can have put data there: a write fault allocates
-the cluster.  So zeroing the whole rest of the cluster loses nothing,
-and since [start, end) never leaves one cluster, one check and one
-ntfs_zero_range_unkillable() call cover it.
+Take hdaps_mtx around the update, as hdaps_calibrate_store() does.
 
-I would keep iomap_dirty_folio_range() for the second half, though.
-That branch runs when a write fault or writeback allocated the cluster
-during the copy.  With 1 KiB or 2 KiB clusters a folio holds several
-clusters, and folio_mark_dirty() dirties all of its blocks.  The blocks
-of the clusters after this one, which the write reserved but did not
-reach, then look dirty to iomap_write_delalloc_release(), so they are
-not punched out: writeback allocates them for zeroes, or past EOF they
-stay reserved.  That case is from reading the code.  Our reproducers
-give the same results with your version as with mine, as none of them
-has a write fault allocate the cluster during the copy with clusters
-smaller than a page.
+The missing lock was found by a static check that turns the locking rule
+in a function's comment into a Clang context-analysis requirement on its
+callers.
 
-With your change to the delalloc case, the reproducers of this series
-(short_copy_stale, delalloc_tail_zero_failure, killed_short_write and
-the others) still pass on Ubuntu and Arch:
+Fixes: 860e1d6b46bd ("[PATCH] updated hdaps driver.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+---
 
-  https://github.com/xerrni/linux-ntfs/actions/runs/47382064876
+Notes:
+    This was found by a compiler-based check, part of research at UCSB SecLab.
+    The locking rule stated in the kernel-doc comment of the called function
+    was turned into a Clang context-analysis requirement (__must_hold) on that
+    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
+    caller. An LLM was used only to turn the comment into a machine-readable
+    rule; the report itself comes from the compiler. The patch and changelog
+    were drafted with Claude Opus 5.5. I reviewed the patch and take
+    responsibility for it.
+    
+    Testing: builds without new warnings with W=1 (x86_64, clang 23,
+    allmodconfig). Not runtime-tested; I do not have this hardware, and I
+    have not observed the race myself.
 
-[1] https://lore.kernel.org/all/20261204-b4-ntfs-delalloc-fixes-v5-10-1cd02=
-67df2cd@proton.me/
+ drivers/platform/x86/hdaps.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Thanks,
-Ernest
+diff --git a/drivers/platform/x86/hdaps.c b/drivers/platform/x86/hdaps.c
+index f11f726d2062..993d9889fbf9 100644
+--- a/drivers/platform/x86/hdaps.c
++++ b/drivers/platform/x86/hdaps.c
+@@ -435,8 +435,10 @@ static ssize_t hdaps_invert_store(struct device *dev,
+ 	    invert < 0 || invert > HDAPS_BOTH_AXES)
+ 		return -EINVAL;
+ 
++	mutex_lock(&hdaps_mtx);
+ 	hdaps_invert = invert;
+ 	hdaps_calibrate();
++	mutex_unlock(&hdaps_mtx);
+ 
+ 	return count;
+ }
+-- 
+2.25.1
 
