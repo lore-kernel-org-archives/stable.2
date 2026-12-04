@@ -1,90 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796364421;
-	b=TcKCipLovsDxO+JTKNV+KSwlCZjvso+GSD0tFBvglFmayLmPU8dDLqBS0f/rOvbGL7Fk
-	 xnFrWQSEjxUOJBIyBCYGPabAWHsxPpQkJChGzZjVrwM+HHwx/qlzdaEJ4V0FOVc01WwT4
-	 8monbuwtAUTnNwEkIMhwyjD/yIe9mw9++IMXdk0nNNfhsQCGhwGPqONJumfZMlo+e9W68
-	 BhTaebWeNczF4AlgiMD8CRpQbeOFkmRfehNvsrPhuHUU99cSzWsw/cH61I51WGGmXqpXW
-	 asYiZRqf17QGhVlS8Cow6uihUHQyZOYE43BERnm6NfHdB7nYhNlh+S+hXpF17W9l6Rg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364421;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9v/kwFFU+69yfzEBtob9LCDgHyGJMZjOysKt1sEXXN0=;
-	b=fY5ElUDE+Pt2frMGJuYWxtgtY7z1dtchBIE4j7v/8nmZCbkWgpcHM7by/xj4n6Pqpl7j
-	 AfO1hm/RlKQuEk1iHIAfstEfzZabWDkw2Wl7yeag2tDcK5ZAxrouB6tlGQGFgCgZ+iSn9
-	 n5T8AFGpU/4vqVyQjEyWRsiLK7xZTRIGOoIBfPc2TticBznl74sXcfdpSSctBimXi+3Bu
-	 NxDwTlRbTvgQbXXnUAaoRcvlIw8AgFPB9jfJE4SqwM52UPW3WfY1fq1lPaPemvlHUuGZR
-	 Sdd1NC+bzgzeCPmaTOF6IWtWNsrqRY7J8d4eU1llNdxDClDCwMk2cLw75Ozh0FsaKyA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yk2uJBh4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451E3606A69B;
-	Fri,  4 Dec 2026 06:07:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yk2uJBh4
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796364420;
-	b=JRjir/634cAHEO67ma8dhocC3GdePXzowx3/pGEuZ+F2uZBYKPeYZzbPpPveXbcbVPgj
-	 dYKsS2x9RmgQrHciI1rI+nM5AyoswCIGjjL9OLwJPrVV+pzZkJJpv/62MoH64Ca5zDHAf
-	 L1D4aMX7MrGQBzr5IoaOVggFLB2A9KYu0xP3x8u4qMG3/x8uuzP+VT+phoGIconj99ZGJ
-	 9T1iKlIc9SZjKiONQyhfXDHemnYP/qizstQPiEBU6CV3lSNhw3fvuVB+tsQCXCmvbh9KP
-	 QsTRoXzCG8GUXLVbGeFcQVNvVIjH+3BwA/r9nLW0fP5l1IHIItOIxQ3iBYmOswmcdjQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796364420;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9v/kwFFU+69yfzEBtob9LCDgHyGJMZjOysKt1sEXXN0=;
-	b=pvIIKw3BtP+toH4I5KQa00kWKPf+GLFdYrWXYUXL7HNIHI4y3QuehbkPVlTL7JWlDzUP
-	 cKbXc4mVhCiggv1oO3GRjslwbkq2cQ/Kia+MAY8EmDvU3TPuLHtyrhlTJRMak8NSj3JZg
-	 eMYDIeuj4iQjlIxuP7EVIlxnHlNVaGnW46HRRW573d/unXrAk6xnID6wN+aIWdoEMg19V
-	 I98f4wzZKAPHnEr01rs7h2dJvmG3m2GsWPHhn7154ScrdGlg/47eRESjm87rJ8NT2NkP7
-	 D+rF3LlYB0Xg86dnmSLmGwA8peEnWU3FeXB+Ij1Ebti0jEwWt6/T3JGT0wt0xF5WhMg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.196
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796364476;
+	b=2N2BSAPFaYUUeKzstvlYt24IODRWW9WZ7mQb4atSf1SGsZdd7Zi7+ocF4a7AytBfNpzV
+	 IywIVpJwe6/VpEDEGTHWqQSKVDc5+j8tMm5u/SEl+Uzdgfe2czj8c/500dhSBFTnWApOi
+	 GK56qQ6Vd268Dwnkcrj73rmrUMMO1O8sRQmjVBJ91GKfZVoxDZyQOrDPl2R4eLfUeE96m
+	 eDzWuqwWI0ofeSLHK5NEGbAPEytVQV5rOGFXvGmljxOTfYFCRqY91RpwoQ6gEM9aFLciI
+	 hgxS5bBIlOfEBENtFu2IhFJLHFj6Lqk1JTIiWgjFdl86HPNR5tLeLp8ZCBlAlElWSVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364476;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=oj7ttRfr76Nva7TAkaGYKcQ1y2/49N5c7qpVNFIACOE=;
+	b=FSnToAkKlyfwgUaosku8SLS3zdoGf23ELNVNgHyudlwfniyhQVG4yF/0xQP1FGFfqiW7
+	 CCNDh/+TbH+jaXOQTzCG3tgeS/f7+cFgzAuld/Qsg7YM0bY0fk3SwRg3pLEJ7x83aoC4Q
+	 i0KYeJdnus/dY5uoRGEqjy7gjXyIcxeEKhYr5Pzs4kbtD7Rlu1J6BNFBWA51dS50lLqlP
+	 zbb8mjWlc1/KmDoaYZhY3sSlUAAvCF4FrY/m7PIHo6VVBilFPfTmz2SjHYa6+C3dV7LYV
+	 WnTvjafWJjQtYynKULXoYzZLabjBicq92BjwddqTRGT9R0zotQMb9q7UQwvFvc0WrlQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gRkDn+eh;
+	arc=none smtp.remote-ip=91.218.175.196
+Received: from mta0.migadu.com (out-196.mta0.migadu.com [91.218.175.196])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 006571F00A08;
-	Fri,  4 Dec 2026 06:07:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796364420;
-	bh=9v/kwFFU+69yfzEBtob9LCDgHyGJMZjOysKt1sEXXN0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=Yk2uJBh4riWsd1aNXE0ECHSbCFvth/h5UHWhQePQaz+2T5PSu8oC0llu+BTpO79DI
-	 JX6EWQ2ujW99y8qJJnCwpmGqF2D1YgptbXTqVbAuqwLQcrwSw4b+lak8avA0Nilh73
-	 ugYuIU6XiDKcbKdptGDzf9lCZlyOyB3XpPFbm/i9EJVm/tCz4dsoMG/MbUsg3o/kwv
-	 Qj1f7pYOFt6pMXC4+/0y79uFkDLpRWHQEb0ycfkyqvqKTGNqZu6MMJkyD4i+Zll2a6
-	 YqtvGVqrBZTU41NyD1Pbj0T15tilTWNoXn1bK1t1dTObUpJjO+uDv1XZH2bWYh2LR2
-	 I7LKsbcCMgyRA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 833624D94E;
-	Fri,  4 Dec 2026 06:06:59 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: David Heidelberg <david@ixit.cz>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, oe-linux-nfc@lists.linux.dev, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH net v2 3/3] nfc: digital: stop works and drain commands
- before nfc_remove_device()
-Date: Fri, 04 Dec 2026 14:06:59 +0800
-Message-ID: <20261204060656.503-4-luob87709@gmail.com>
-In-Reply-To: <20261204060656.503-1-luob87709@gmail.com>
-References: <20261204060656.503-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87DAF606A334
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 06:07:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87DAF606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gRkDn+eh
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=oj7ttRfr76Nva7TAkaGYKcQ1y2/49N5c7qpVNFIACOE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796364473; v=1; x=1796969273;
+ b=gRkDn+ehic6C+/MGaIdga1iFdRJfxzAiBoJLzBtaCk8N5u1qq7Rlxh+GjHqKHmnli6E0Slh1
+ k6BRyIrXIxQxZed9CwjHhmUZLEQxv73tWnv0KfuQhHgMfVaha4v9SCOofaHtSCHDFFjCKVAnO8r
+ foW8V4Unj/xteCmDlizIEeGk=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 344330138389be0e;
+	Fri, 04 Dec 2026 06:07:52 +0000
+X-Mizu-Trace-ID: 344330138389be0e
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,96 +57,133 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796364416; l=3011;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=v5KfW0UNSQFRZ8yi8UuJ0xJZO/7+hqO1jJC3C4bTMuU=;
- b=b4VUI8BX+BDF4fMai5kYpq44rkZF5jYGxOVS5G6iGpQ14yuDWbOD+Z3ft6j/lEWTV1xW1qaLe
- PtJO+AI0harD6yXl3fZc4uJquZZ8AvEWpzkgvwShm+w3csgO0dQYmt8
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
-
-From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
-
-nfc_digital_unregister_device() currently calls nfc_unregister_device()
-before cancelling poll_work, cmd_work, and cmd_complete_work and before
-draining ddev->cmd_queue.
-
-nfc_unregister_device() calls nfc_llcp_unregister_device(), which
-tears down and releases struct nfc_llcp_local (dropping its reference
-and scheduling local_release_work() to kfree(local)).  Afterwards,
-still-running cmd_complete_work or the cmd_queue drain loop invokes
-cmd->cmd_cb(ddev, cmd->cb_context, ...) -> nfc_llcp_recv(local, ...),
-passing a struct nfc_llcp_local pointer that has already been
-unregistered and may already be freed.  In addition,
-digital_wq_cmd_complete() can re-schedule cmd_work after
-cancel_work_sync(&ddev->cmd_work) returns.
-
-Mirror nci_unregister_device(): call nfc_unregister_rfkill() first to
-set dev->shutting_down and prevent new core operations, permanently
-stop poll_work, cmd_work, and cmd_complete_work with
-disable_delayed_work_sync()/disable_work_sync(), drain cmd_queue while
-LLCP is still registered, and finally call nfc_remove_device().
-
-Discovered by AI-assisted code review after observing nfc_llcp_recv()
-callbacks running after nfc_llcp_unregister_device() during nfcsim
-module unload; regression-tested in QEMU KVM (KASAN, LOCKDEP,
-DEBUG_OBJECTS) across 200 nfcsim load/unload cycles and against
-tools/testing/selftests/nci/nci_dev (8/8 passed).
-
-Fixes: 4b10884eb428 ("NFC: Digital Protocol stack implementation")
-Fixes: 82e57952869f ("NFC: digital: Call pending command callbacks at device unregister")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
----
-Changes in v2:
-- Resend cleanly via b4 web relay (v1 patch was line-wrapped by Gmail)
-  and include all three NFC teardown fixes as a threaded series.
-
- net/nfc/digital_core.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/net/nfc/digital_core.c b/net/nfc/digital_core.c
-index 1823622..7b8d72f 100644
---- a/net/nfc/digital_core.c
-+++ b/net/nfc/digital_core.c
-@@ -836,15 +836,15 @@ void nfc_digital_unregister_device(struct nfc_digital_dev *ddev)
- {
- 	struct digital_cmd *cmd, *n;
- 
--	nfc_unregister_device(ddev->nfc_dev);
-+	nfc_unregister_rfkill(ddev->nfc_dev);
- 
- 	mutex_lock(&ddev->poll_lock);
- 	ddev->poll_tech_count = 0;
- 	mutex_unlock(&ddev->poll_lock);
- 
--	cancel_delayed_work_sync(&ddev->poll_work);
--	cancel_work_sync(&ddev->cmd_work);
--	cancel_work_sync(&ddev->cmd_complete_work);
-+	disable_delayed_work_sync(&ddev->poll_work);
-+	disable_work_sync(&ddev->cmd_work);
-+	disable_work_sync(&ddev->cmd_complete_work);
- 
- 	list_for_each_entry_safe(cmd, n, &ddev->cmd_queue, queue) {
- 		list_del(&cmd->queue);
-@@ -859,6 +859,8 @@ void nfc_digital_unregister_device(struct nfc_digital_dev *ddev)
- 		kfree(cmd->mdaa_params);
- 		kfree(cmd);
- 	}
-+
-+	nfc_remove_device(ddev->nfc_dev);
- }
- EXPORT_SYMBOL(nfc_digital_unregister_device);
- 
--- 
-2.43.0
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 03/35] mm/hugetlb: restore the reservation when racing
+ with another reservation
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-3-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:07:28 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Mina Almasry <almasrymina@google.com>,
+ Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>,
+ Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>,
+ James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>,
+ Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>,
+ Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ linux-mm@kvack.org,
+ linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>,
+ Jiaqi Yan <jiaqiyan@google.com>,
+ Sashiko <sashiko-bot@kernel.org>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <0A765535-0FF3-4E75-9DBB-A2F5EF95D586@linux.dev>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-3-9bbeabb555d2@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
 
 
+> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
+wrote:
+>=20
+> When we fault in a folio in a shared hugetlb mapping at an index that =
+is
+> not reserved yet, alloc_hugetlb_folio() can race with
+> hugetlb_reserve_pages() reserving that index, for example, because
+> another process mmap()s the same file without MAP_NORESERVE.
+>=20
+> vma_commit_reservation() will then find the racing reservation in the
+> reserve map after allocating the folio, and we consume that =
+reservation
+> instead: we return our subpool charge, drop a global reservation and
+> uncharge the cgroup reservation of the folio. However, we don't set
+> HPG_restore_reserve on the folio.
+>=20
+> If we then hit an error before the folio gets added to the page cache,
+> restore_reserve_on_error() assumes that alloc_hugetlb_folio() =
+performed
+> the reservation in the reserve map and removes it, and =
+free_huge_folio()
+> doesn't restore the global reservation. The reservation of the racing
+> mmap() is then gone, and a later fault at that index can fail with
+> SIGBUS.
+>=20
+> Reproduced by artificially delaying alloc_hugetlb_folio() right before
+> vma_commit_reservation() during a failing UFFDIO_COPY, while another
+> process mmap()s the same file: once all unreserved huge pages are in
+> use, that process gets SIGBUS when touching its page.
+>=20
+> Let's fix it by setting HPG_restore_reserve, so the error path keeps =
+the
+> reservation in the reserve map and free_huge_folio() restores the =
+global
+> reservation. On success, adding the folio to the page cache clears the
+> flag.
+>=20
+> This has low urgency, as it requires an error after racing with =
+another
+> mapping reserving the same index.
+>=20
+> Fixes: 33039678c8da ("mm/hugetlb: handle races in alloc_huge_page and =
+hugetlb_reserve_pages")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+
+Thanks.=
