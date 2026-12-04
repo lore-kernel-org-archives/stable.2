@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410249;
-	b=ehk+ga0nKOXcNeGRzKfzT4o2ker+tDPLxtGBnxzF8b9E8nrskHhEjTxoPBGnS+ycbKHJ
-	 kTroWzr7nvoPIPEAedOV3Km/gPTuYQOTrkn/gIzSPEyz2gb7/v5aawULcLsv9f7IKjZmV
-	 oi8eu8+u6LAu89kKaNDqdDxjlhOQvVCRbLd4vkMCeW9npp8cFpvJ2FmUVvfrX2FP7BaX0
-	 P7gJSHaXzPLCZK4RuFp54DgoQrgOGhqKq6Nc1FCWHO4+dkuJaY6sqNJZo0A4N40RP+sua
-	 nvopLvy5UHa9om04/BEWxy89N8WImGp+gEbBNtt/UKwTWwgiypawyaxNFVhEC1K7LTQ==
+	t=1796410259;
+	b=Z9EVAEeAhtjIKspLC98onzt19WCHzMHwgZPEHpOWjI4/3i8+maszaFuNjgIeBssL2dR7
+	 e4eKvvf1FAQFvZd7BoZUpfh6XrbQhBIyF7uVqZUbKRW6O64zpyPPCHAxoS+pC8xK3ou2E
+	 qXdHFH51MJ3Y95Ype/lPvWb6uc6K3XGTxi+7kS+dMwBic4WVmq8d6atsSz43e6uCY9uzN
+	 CPkPcwOQZHdYMkpf3eaRc3sMMTgOIFcg+m0iFlLSJgljePh07Jg5OskyDgqcrx9FMXWYF
+	 PScw65R53jOFaBCU4KDDD+fWnztoUBwLa7V6oqsw+fkvBbHhcFslALZwasPH72u/WTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410249;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410259;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=mgHi6BxutEWZ+vXRKNTDwnv2Rgn3qIXZvhYqRTFbqD0=;
-	b=Bq+TMBsxqYxfu30sKzkC39xqwYVDnQ/wLR0k+7feHA8Vskc/S88fTJk1NmmwxzTg2hTC
-	 GgAw3p0BITA4uX6Sv/5q9uwh4L07ZQ9YQsid+QdDbkGyHWWKqmnA85turyEz1h6/rfEE8
-	 5F5b1UpA3wQIQELzSzKEYpZLb3GVlIrbLAEe+cFnWhxP7/ELv2NK9tWCSc1PH4pPJVNGE
-	 3iXb3l9Ljjr8hqtEw8oWT6PxiPlrk58ltyaeIc+HPoi1d8pXG5W9CUMr8FUicCnuBeuYA
-	 +KDG9q98e5pT49xjc3UrUvoLFDYplw9ZPqEk0zn2XalzpBI0lEbdje9TxbVOGhFfVNQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ZXhjr0LQhmbS8C57jvn9nST5Y85ZMjv8jG1ocXT2M/Y=;
+	b=w5RJUUykiRguBd2rNgBqVZBR93F++ewXdG8IY+naW1TRbWTAc6iJ977o9MsmgQ6BQNA0
+	 yTQJyxUJc+NhPYdmRbJfQkcIEynIh5F2PDEx8XXOmbJUbZTMIyZtFQiJ98KXYVcvkGHn0
+	 1NmSGv7gdWAeTYuy37d8oYkWvoklD8d31otLdohcSsiKBkr+/isbKER9zvHyQ09a4xds3
+	 t+OrV1cJCbYMiFlqMHLnHA3XRMz2TdvzsW8CE+jwGESFOhs7Nhy+S8y2R42bj0Mj9uTHU
+	 Tl+gMX4IQ4yxcpVZeEGdt4CewQpri6A/Ug8D+FFfabclH+5dmnj6RllA3iogwppJzTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q3IUGMji;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q19YsFwe;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1661B606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:50:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1661B606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 372AA606A32F
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:50:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 372AA606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q3IUGMji
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-170135e43c7so2610457c88.0
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 10:50:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q19YsFwe
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38431138772so1817834eec.1
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 10:50:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410247; x=1797015047; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mgHi6BxutEWZ+vXRKNTDwnv2Rgn3qIXZvhYqRTFbqD0=;
-        b=q3IUGMji/JU4w6W05dc5N+JdQhpJZMjGFp4m2t4o768eDHHoNta1NWI7vFxmwXO2Du
-         IgVw1XGXQRisC9w06ypTEMoyXc05zjL7ZQugn7sC9l8F4B6aPIXCFoE6TUatYYKeEn+X
-         bTOx9+Rdc956C+GKBvmtqfgca0SH88DD45EuSpsj/xydOR8Vrbc/ThW5DSwxOEtBEwO4
-         unrDXWaZmKbL1u4RjPKGS0k0jZwDyMJgG141sVzEwuBV4PbRVSmLH2UZ0gYT3luCPkxR
-         bNjOU3boD6cMhj2/7XqyXZv8LyKw4NKpOUbFzY2Wad0HxLjOJhHHURnHFlYOUfVqogZx
-         gB9Q==
+        d=gmail.com; s=20260707; t=1796410258; x=1797015058; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZXhjr0LQhmbS8C57jvn9nST5Y85ZMjv8jG1ocXT2M/Y=;
+        b=Q19YsFwei6/ko6siFnY5u7LG8B8bx1y4J4DtAh+YqHjn0RMZzvBJypj0BP8IOchkQa
+         /k2jw8U618jgMS327rYbpZ9JbWNNkEY4sm5ve2muv/jFwbuf/Op7Dmhua+oj3OXjGUWL
+         BVg8SMuiT94zbSMdeg3LStsw4cz9wogyUgWxWpcQrFCP2B4Zzg+7AiMgihxAO1CWdO7R
+         cNX8Eo2ZL763hzQmKaN0+Hw2wTpLSnQelqkMXPJcWeNrXypnwccW4bMc6CcmdYY/7BfC
+         YQZor4MBFNRDRNon5LibYvoCkqka9jFbBeFZXtYsXQVtx5sWjSBwy3Cha0Zzazgq33og
+         AEJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410247; x=1797015047;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mgHi6BxutEWZ+vXRKNTDwnv2Rgn3qIXZvhYqRTFbqD0=;
-        b=QcRsgVk9QOsxjp0/dAthztMPRE6Vpuj1qBJYBKNjTxX9NtEF7NivnL1ROGkt7x6XuM
-         gkcHL2qPOJ50AJT76IXJiatHeJPY7wRlsdlb0MZ8TvlUYS04BGBkMDE8H5zf+5cv4K6y
-         /ypMl/II/ooV/xdmROCPfcxEYJ7ysYiZf4G5HqDxjdo5vCN5MDxcjhNJr1lzYBS0C3XP
-         mbnJS3jxIBzRzirDqELin6TEIIRIFspaiRCTBjWLXOmCBDNOOaKnXzvkVJAPW5UcjHSg
-         ZXHT7yq9uY+Nuh0bczDRAdQm1NLHGj6CMeWGrWkWnl+rIon6GY84MSY/fR6xMs45I0Ab
-         x8IQ==
-X-Forwarded-Encrypted: i=1; AL+hErGscG1vDDkCGAfJo5V/4oV1XR2EInVzoaNQjB5c8gJs7y2WYlVLEDFMYf7XIvaz+PfwxEy8ong=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/iNsDU+gTqX2SP0kbQ/zaGqU69Ld5PQA2Fr3ZqOwDF5TqRGo9t
-	80ge5yB61P4F5A/m6Z+mIVORXPMnsGFwfZEa/YnpAiVZjJzo3DABMtem
-X-Gm-Gg: AZFdTZegZBo7OGh0vLHZ5oRaiCWhQWT9vlGPext1dF+T+TZ99FxqL/1kvp8s2HQT+Ea
-	f53zxFmHfWKkcpkSEthrkt6AbEeynFA1meO6zv1/tXKZxgguU5VE3lPNm12oTf2VhQ2jlF0zUyc
-	/ofDWQ7733zJ4OCviLRFGOxUXMxTdRcjB6b8qdMQ+LGMNKsLeiMpbmnWakgOIL0BpB4zWbrJ+Xb
-	GwVjZcK8IIYeXlpgHHjzA5ycHYk6sSxOJrlVx9REtLkzSo7VS/K2Q6xt2rQzgEB/RfkcVohViq0
-	2dGs+a7quKio8Gpn8gR7pGJxmkaUEeZl2bn9oDZN6jdwSuESMlt/lA/9HeuaRNDLSrOZ7WWYSg9
-	PUBu7bQECJNhGu2XXVewX7+iAh9TpiRHMzyemXp8CRL6oDRD8EXbOYXupn7WDM5PvtH8r/F8mic
-	1VHeayFlBDlbEFbnN++igaC6+9lS5Vi4wyg0W3k1X6dbXEEoHObsuC3TYi2JJ9Kgg1tdT3rgUv1
-	xUnjiETnGbfcLRQUrNwrg0R/cGyeabd+hxkRmE/cjBhzzEDDcQ2UnTBWLW8u0uLFjEWGYzaJpg8
-	8mtCeZxy2HUU109u+U+z+cV0CXoKCF5qwLQFF32IzcQkbn3gA7YcVIIfPdm1N5/smnB2xBQia+l
-	lAOZLEXSFXO79Kg==
-X-Received: by 2002:a05:701a:ccdc:20b0:1b5:b1a2:9873 with SMTP id a92af1059eb24-1b5d7103e17mr2493863c88.25.1796410247220;
-        Fri, 04 Dec 2026 10:50:47 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796410258; x=1797015058;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZXhjr0LQhmbS8C57jvn9nST5Y85ZMjv8jG1ocXT2M/Y=;
+        b=0m6D5cLgNARkefzRjudBmxYS/27x33rDqN23Lp4aIdeM1HCcjLlecnUkwHr/PiMKc7
+         2AMcspyH7UsXAL14VQCNU4defaiTdt6R8aHSsl+EFG3Xu+WVYYh/NeP1Xa5silYXVHCY
+         qW8Z3OLHgAqf/n2NKG3zAJemz6YJOXqrYD5FQik0bViRF04ojUKYLrYjCnb7qG9Ft3IM
+         0Ho3mRNAjL3KzWnMr1ks5fUdVtCNdfkWJzlRFdFr0Z+jeO8UEpoffhrILYDJYPTZqId4
+         k0lyIHIJ48wVsjM2kt6y2i2TuBErM0MCN3/dD0GFtgKkM3jj3/Cbec6ErEE+zA5qp5jz
+         6MhQ==
+X-Forwarded-Encrypted: i=1; AL+hErGE+ssubTmaWP4dIPNGUoRd0/+dIJQmi/0VtnqvvzfFaJkjpiOYrGoQps1Au8fT60Nym+FBf18=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFePEx1YT3Ul/P5+cJkOMy4H2K3WDljFnaCco0rOj+2aoElFgS9
+	VqA7Z5MQxTrEwCAqj2WpnW/YOXDVtewafjEu2rodqNjybTwzCpTh3ETf
+X-Gm-Gg: AZFdTZe6qD42XgaX4ZJZ8ZYx+/vsz5QcaVoTasyU/KDJSnGOgJXaLF3yVLLCOBt+yQ5
+	iyw7fncW6blQjSNzaodYJxbMERTQ1WEHmQQJ3/1JEcQFekl6nPYDGCtqivNOyWCW/NG1eP5PstZ
+	St5I9CQVMkZv2QtnOUe2hHxoFtNhgXNV1PdveujcY4RsqT8uHm7nirUhcWXqvlUy/hdVIb+ydlj
+	MFxT4rH+livXVqfgJRREuGXYVsxG3Nia3blEG5dJ5rFlHVjWEK4EEwt26CIkI0ahMynGhR2kYv0
+	GL5XMzQWqtBEO7d8U1O/kz3y7NoWi1LkCZGjOfOvXTQ8njo0qkD/TejuTbFPf+9gbFiiZYUC2M+
+	GirkmUZUmsqRBtJyxrj7taINnpkhuSHIW0zIRx5nEmGsXd6Ybd1JwL1BUabPFz4M0AxfubX1uWs
+	GTxILiY9LeasR6f+tryt8VdLa4ZfwabJTrZeZsRJFUTf44YDxhstf40N2H1rfxUT3tbsLZQjgR9
+	QtBEB/Qyqw0uRwvkFs2IgcI/tTWfzKIfqpsJlGjXYc3gbUOZM/WQ1enCm1KIEqrAtY1H+doRbgT
+	77o7d3XG7YkJaruhL7XEHr3MJTeBIVZfu64iii5dgDYnCt/aAcjXTFG9Z/YtMN/NjNE=
+X-Received: by 2002:a05:7301:3f0a:b0:387:4f69:3c1a with SMTP id 5a478bee46e88-38752018ef9mr3669963eec.1.1796410258280;
+        Fri, 04 Dec 2026 10:50:58 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm9944981c88.8.2026.12.04.10.50.46
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm10328311eec.5.2026.12.04.10.50.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:50:46 -0800 (PST)
+        Fri, 04 Dec 2026 10:50:57 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
+To: Sean Young <sean@mess.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 2/2] Bluetooth: btusb: mediatek: Use a PM reference when the firmware dumps
-Date: Fri,  4 Dec 2026 10:50:17 -0800
-Message-Id: <20261204185017.1687516-2-praneethb2002@gmail.com>
+Subject: [PATCH] media: imon: Always take ictx->lock when changing the IR protocol
+Date: Fri,  4 Dec 2026 10:50:55 -0800
+Message-Id: <20261204185055.1687759-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261204185017.1687516-1-praneethb2002@gmail.com>
-References: <20261204185017.1687516-1-praneethb2002@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,26 +101,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-btmtk_usb_recv_acl() calls usb_disable_autosuspend() for every firmware
-dump packet (handle 0xfc6f), because a hung firmware can no longer
-suspend. usb_disable_autosuspend() changes the autosuspend policy that
-user space sets through power/control, and its kernel-doc says that the
-caller must hold the udev device lock. btmtk_usb_recv_acl() runs in the
-receive path, from URB completion, where that lock cannot be taken.
+imon_ir_change_protocol() is called from rc_register_device() during
+probe, with ictx->lock held by imon_init_intf0(), and from
+store_protocols() without it. It tells the two apart with
+mutex_trylock(): if the lock is already taken, it assumes that its
+caller holds it. But another task may hold it instead, for example
+lcd_write() while send_packet() waits up to 10 seconds for a packet to
+complete. The protocol change then runs send_packet() without the lock.
+On devices that send with control URBs it refills ictx->tx_urb while
+that URB is in flight, pointing its setup packet at a new control
+request, and frees the request when usb_submit_urb() fails with -EBUSY,
+while the host controller may still use it. The lockdep_assert_held()
+added to send_packet() by commit 7019553ab850 ("media: imon: grab lock
+earlier in imon_ir_change_protocol()") reports this case, but nothing
+prevents it.
 
-Keep the device awake with a runtime PM reference on the interface
-instead, using the BTUSB_DUMP_AWAKE flag from the previous patch. btusb
-now takes the reference on the first dump packet, in a small wrapper
-around btmtk_usb_recv_acl(), and btusb_disconnect() drops it when the
-device is unbound, for example after a USB reset. As before, the device
-stays awake until then, but the user's autosuspend setting is left
-alone. btusb is the only user of btmtk_usb_recv_acl().
+The trylock cannot simply become mutex_lock(). While probe holds
+ictx->lock, rc_register_device() can open the new device, which takes
+rdev->lock, and store_protocols() holds rdev->lock when it calls
+imon_ir_change_protocol().
 
-The missing lock was found by a static check that turns the locking rule
-in a function's comment into a Clang context-analysis requirement on its
-callers.
+Drop ictx->lock around rc_register_device() in imon_init_rdev(), so that
+neither caller holds it, and take it unconditionally in
+imon_ir_change_protocol(). The lock order is then always rdev->lock
+before ictx->lock. imon_init_rdev() takes the lock again before it
+returns, so the rest of the probe is unchanged.
 
-Fixes: 0b10c8c84c0c ("Bluetooth: btusb: Record debug log for Mediatek Chip.")
+The unlocked call was found by a static check that turns the locking
+rule in a function's comment into a Clang context-analysis requirement
+on its callers.
+
+Fixes: 23ef710e1a6c ("[media] imon: add conditional locking in change_protocol")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
@@ -144,71 +150,66 @@ Notes:
     allmodconfig). Not runtime-tested; I do not have this hardware, and I
     have not observed the race myself.
 
- drivers/bluetooth/btmtk.c      |  6 +-----
- drivers/bluetooth/btusb_main.c | 19 ++++++++++++++++++-
- 2 files changed, 19 insertions(+), 6 deletions(-)
+ drivers/media/rc/imon.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/bluetooth/btmtk.c b/drivers/bluetooth/btmtk.c
-index 1b3dab0d10bb..d868e7ba4745 100644
---- a/drivers/bluetooth/btmtk.c
-+++ b/drivers/bluetooth/btmtk.c
-@@ -1439,7 +1439,6 @@ EXPORT_SYMBOL_GPL(btmtk_usb_subsys_reset);
- 
- int btmtk_usb_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
+diff --git a/drivers/media/rc/imon.c b/drivers/media/rc/imon.c
+index 56958576a13f..f1f0bd336f21 100644
+--- a/drivers/media/rc/imon.c
++++ b/drivers/media/rc/imon.c
+@@ -1102,20 +1102,21 @@ static void imon_touch_display_timeout(struct timer_list *t)
+  * This function gets called two different ways, one way is from
+  * rc_register_device, for initial protocol selection/setup, and the other is
+  * via a userspace-initiated protocol change request, either by direct sysfs
+- * prodding or by something like ir-keytable. In the rc_register_device case,
+- * the imon context lock is already held, but when initiated from userspace,
+- * it is not, so we must acquire it prior to calling send_packet, which
+- * requires that the lock is held.
++ * prodding or by something like ir-keytable. In neither case is the imon
++ * context lock held (imon_init_rdev() drops it around rc_register_device),
++ * so we must acquire it prior to calling send_packet, which requires that
++ * the lock is held.
+  */
+ static int imon_ir_change_protocol(struct rc_dev *rc, u64 *rc_proto)
  {
--	struct btmtk_data *data = hci_get_priv(hdev);
- 	u16 handle = le16_to_cpu(hci_acl_hdr(skb)->handle);
+ 	int retval;
+ 	struct imon_context *ictx = rc->priv;
+ 	struct device *dev = ictx->dev;
+-	const bool unlock = mutex_trylock(&ictx->lock);
+ 	unsigned char ir_proto_packet[] = {
+ 		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x86 };
  
- 	/* The handles below are vendor-reserved values MTK firmware uses to
-@@ -1451,10 +1450,7 @@ int btmtk_usb_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
- 	 */
- 	switch (handle) {
- 	case 0xfc6f:		/* Firmware dump from device */
--		/* When the firmware hangs, the device can no longer
--		 * suspend and thus disable auto-suspend.
--		 */
--		usb_disable_autosuspend(data->udev);
-+		/* btusb keeps the device awake, see btusb_recv_acl_mtk() */
++	mutex_lock(&ictx->lock);
++
+ 	if (*rc_proto && !(*rc_proto & rc->allowed_protocols))
+ 		dev_warn(dev, "Looks like you're trying to use an IR protocol this device does not support\n");
  
- 		/* We need to forward the diagnostic packet to userspace daemon
- 		 * for backward compatibility, so we have to clone the packet
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 468415530e3e..088bea4bb594 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -3063,6 +3063,23 @@ static void btusb_mtk_release_iso_intf(struct hci_dev *hdev)
- 	clear_bit(BTMTK_ISOPKT_OVER_INTR, &btmtk_data->flags);
+@@ -1147,8 +1148,7 @@ static int imon_ir_change_protocol(struct rc_dev *rc, u64 *rc_proto)
+ 	ictx->pad_mouse = false;
+ 
+ out:
+-	if (unlock)
+-		mutex_unlock(&ictx->lock);
++	mutex_unlock(&ictx->lock);
+ 
+ 	return retval;
  }
+@@ -1999,7 +1999,15 @@ static struct rc_dev *imon_init_rdev(struct imon_context *ictx)
+ 	else
+ 		rdev->map_name = RC_MAP_IMON_PAD;
  
-+static int btusb_recv_acl_mtk(struct hci_dev *hdev, struct sk_buff *skb)
-+{
-+	struct btusb_data *data = hci_get_drvdata(hdev);
-+
-+	/* When the firmware hangs, it sends a dump on handle 0xfc6f and the
-+	 * device can no longer suspend. Keep it awake until it is reset and
-+	 * rebound; btusb_disconnect() drops the reference. This runs in URB
-+	 * completion context, so hold a PM reference rather than change the
-+	 * autosuspend policy, which needs the device lock.
++	/*
++	 * rc_register_device() calls imon_ir_change_protocol(), which takes
++	 * ictx->lock, and may open the device, which takes rdev->lock. Since
++	 * store_protocols() calls imon_ir_change_protocol() with rdev->lock
++	 * held, ictx->lock must not be held here.
 +	 */
-+	if (le16_to_cpu(hci_acl_hdr(skb)->handle) == 0xfc6f &&
-+	    !test_and_set_bit(BTUSB_DUMP_AWAKE, &data->flags))
-+		usb_autopm_get_interface_no_resume(data->intf);
-+
-+	return btmtk_usb_recv_acl(hdev, skb);
-+}
-+
- static int btusb_mtk_disconnect(struct hci_dev *hdev)
- {
- 	/* This function describes the specific additional steps taken by MediaTek
-@@ -4628,7 +4645,7 @@ static int btusb_probe(struct usb_interface *intf,
- 		hdev->send = btusb_send_frame_mtk;
- 		hci_set_quirk(hdev, HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN);
- 		hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
--		data->recv_acl = btmtk_usb_recv_acl;
-+		data->recv_acl = btusb_recv_acl_mtk;
- 		data->recv_event = btmtk_recv_event;
- 		data->suspend = btmtk_usb_suspend;
- 		data->resume = btmtk_usb_resume;
++	mutex_unlock(&ictx->lock);
+ 	ret = rc_register_device(rdev);
++	mutex_lock(&ictx->lock);
+ 	if (ret < 0) {
+ 		dev_err(ictx->dev, "remote input dev register failed\n");
+ 		goto out;
 -- 
 2.25.1
 
