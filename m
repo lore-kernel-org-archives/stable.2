@@ -1,54 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796426035;
-	b=PisgtKTbIxC+M//FCM7Wi/BxHmOWaPPfz15XalVAR7llC8l7bJTRtXDZkedXYWC8F04/
-	 XpczmNsfP5PdbiUo9NhdW9R4s1+HR25AnGdphc0i4BZdnBAFeI5CV/uYrt9XhBbAL3EXK
-	 4lER7yvUNtzscjwJ9Ov7s1NsdTUcrYhRBjT7zYbIlA73ahea+PjXqPzGt2aWW8+JrELpR
-	 /DI7O3cr2SEHFzlaY+OF/QFhnB7s3/pexzUzNWcKWT3eElNpwhfGdE6dt2s0xYHvLb2Kb
-	 Xfqua80MY6gQDRBvFl5nyNIuHmoU2/+kv4itkLJ4bb82tFUy4Xsw5IKidAheFKBmnYA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796426035;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eW9cQOkv6tdDS0Jj/VYXbBR5PDv+IbNXu8Hck/HyZDY=;
-	b=I6mMIWQYh4ja3m8R6Z3icLbY5wc/Nzoh//+Qu1sBu8RaECo+byUsn9YvoOgJIzYEl7F4
-	 VsMIMNJhMVQkb2kpzHBDV+QUE4nMWf8lg8hKZrZuV5uw4YrB0kEhfXkm7DlHUMRyd1J6D
-	 1sSjuvTFVAdAjP2O1q/RuNANGIv6o1ZhC5+VgfBRRrUAUF7oEE40KnWmGyisIEfWVWyhR
-	 Wo6jSwzMHzLZ4CZ2zsYnKObDI7dsbbSWXYWS08N4g82lFF0MHzQQ4mosiAHJS5HUus126
-	 A5qRfaN/GUz8jAW4vwuAhjXsdyQmw0aqHA0Gh16TRDeD2dUQCChbnZt5KhHluH2SLLw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5RwJ74S;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796426070;
+	b=18ysbq8vcxpbY08PRScbxqLwJgqYx4EZ+IriL5PjzuKJsiYX2bk8hObtK9v8Rp27GYnB
+	 3ABAelQE/w8e/XM8irE23+wg8egNODfDcsTQLDMItXxi+OkrbQqKscWWn/nXKSKGeOO+W
+	 iU+9UvENq/7zj/kcRQLmrl77mYjQ+DmxkDrt46mwoRl9n+1/UqXaYUYyHbWM8oNSYv0M/
+	 BsxwxUp9fPeC/Mw9fEye5SMPql2PBdSGRpPx1ZDzEiSzHpAOCgtmQVcwZLqbmglQ+YVDY
+	 HBM9wORxnB5/Q9VvDYroPNskq2R9FY6D565iTDY6tTZEBzDYT/DXcvQqFSP4u6s+Rqg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796426070;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=laeChyiFgHJ7TDzKPHr2496UtTgEL20Bq1IL7RuZN4o=;
+	b=gPRoJx0N1PB84LBUN5XuCb1Xf2Eqt8aQejhCFsvQVCsdqnu3X4oqdw2avVaLs0SEQ2RS
+	 n8O7VzDuanw/CyPE6oEEYBx0WKuOVeB8nEumE9rCD1BzHymmKVXDGhcApIQWw18y8TKkm
+	 7kyzkoAOuiecfrRXFCu51tc3B9MIk3LwqIeZeDIbJ7Ol1IGpP3J9Jp/2CjwHl/RxDK4cr
+	 7BcOrEWEFnpNj+jl04gkf3vkeKyk0vNdwhc8p0UcmjFxyB8Pk1InTTNoRK4vArkumwEAS
+	 AVkTr0tw3ynvYlmUAhZcG2oU88cEbpyylST41oZWHT54Ph9+k2brIjJlDO7U+DMO2jg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDziOjbS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D87606A32C;
-	Fri,  4 Dec 2026 23:13:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6089606A333;
+	Fri,  4 Dec 2026 23:14:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5RwJ74S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06BB1F00936;
-	Fri,  4 Dec 2026 23:13:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDziOjbS
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796426069;
+	b=yDUaxjprdaBS/YXLlzHlu8RITTy2Bwti3O4WCR3OwJJz8nl0I2BayspRIwijhwABBBDf
+	 MLB6KNdhNI6jvwDh9kzaklpAqVeAk1EGGcrMsluq10qlEJIdI29t4Rjss93coYh8vEnLw
+	 4hH0WplkqrqTN89zJkcNJguGxc8Jqrg5VVFoFcZr0YRHT38gf0XlUgaWB6jAfbdQPOI7J
+	 Y41pyUobAmi3lB5N1EAEMYp2o/2pn79yzIAJ19o49rBBC7EMZfDHZybGriHW5kPlE1pqi
+	 JlUss+5pNuu+wT0wKylPWIp+4fMCkH0REm4BHLRBdZgzftyXIMUcPd7wYm4s1Q8IrSA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796426069;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=laeChyiFgHJ7TDzKPHr2496UtTgEL20Bq1IL7RuZN4o=;
+	b=LCbbIz34rz7Lr86ZqMUYamVQ9xnTxV2nVfPaOveyanTFjasyseADKEEHfCWaHyEp+8WS
+	 EbtJRr3LPbdZi7StcBBMiQ8+9T4VbUf6Txr3W8QVpShVCs/9t/q9enR1jeBclROyYEWQe
+	 h3Dpa3Sl1ZdsFkeQ+6fauGns2oMQR1JoeP6mr5t+dENxs4TrsqNGjci1FlcS4E7z9Y189
+	 N0pQ73xyYSxwQhft2w7E6cYYpu2EpHML3i2TxsAMIVjbWs6ynfjlEeRCFRVXM1LvE3nou
+	 XcSOIjEmi/gWb2FHtHNM/Bc7326n2h4kl6pYK42/HazeSctCCLWL3c5ciBNLgGeIGeA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E00371F00A10;
+	Fri,  4 Dec 2026 23:14:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796426035;
-	bh=eW9cQOkv6tdDS0Jj/VYXbBR5PDv+IbNXu8Hck/HyZDY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=O5RwJ74S0i/+vLf2h3sLMYGIKrEVo42/FQEyEl21pWr79m1WO12067Do8dFeihqom
-	 NCfTNVkhnQRG4iwDiEqNsmvJOKb7RHdgFdjLT01VbnSHbiJH/VTipGECfy5PvQzEFI
-	 n3Z0yGin6N3FB5sRAixmob3mPzPjR1zN2bLRerJdHcFp+GJXjvHwD4SnhjQs5v+1OS
-	 pBtTLR8UbBILrg8cEv7ehjFc/JgIH6uPHRHnSztfXEk23kox5j+tKc0gU+PMtMtU8i
-	 2UAZb8HzA6Y2T6BIdTKb4XjW8R/vw8CFc4gDlvz68ulkc0yFHRzDXMILkYALuE4c+7
-	 HTv4mje4UlKLg==
-Date: Fri, 4 Dec 2026 23:13:53 +0000
-From: Harry Yoo <harry@kernel.org>
-To: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
-	Nick Terrell <terrelln@fb.com>, Qu Wenruo <wqu@suse.com>
-Cc: linux-btrfs@vger.kernel.org, Boris Burkov <boris@bur.io>, 
-	Leo Martins <loemra.dev@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH] btrfs: subpage: do not end writeback of blocks owned by
- async submission
-Message-ID: <axNIwlzzwmQye-QE@thinkstation>
-References: <20261204-btrfs-subpage-writeback-fix-v1-1-89e375d29668@kernel.org>
+	s=k20260515; t=1796426069;
+	bh=laeChyiFgHJ7TDzKPHr2496UtTgEL20Bq1IL7RuZN4o=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=oDziOjbSUE60ghB+nks2rZ91qfsiPTTiKLao2xI3T56Vhm3R3s9PGm4eFe4chedlj
+	 StakBqCGE4cquN4aQb1fLeosPl/FSJYetEXx7aLn155YfcNMHA4K7YdtnrRjugcy9L
+	 Ip1kvvL2QhK5Yx67p7sGvfGgrA9nmi4+vh0tDEkbTAXtXwGMoNp1A994JpHai0E+an
+	 kOcVvJiWhtxUF2N+Qs5FWtYYrOB1BDEw1IF4YZb29jVyHmE252AgZIKEIvuhHHF1nS
+	 tIDnibvZfrDEEI1apT5G77iiPW3ohuatFq5HCsJ3ZOo5bNOfwaXUzIR50/UnDEuvgT
+	 UG25SkiT5+FzA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4528F4DB4C;
+	Fri,  4 Dec 2026 23:14:28 +0000 (UTC)
+From: Song Yan via B4 Relay <devnull+imeoer.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 07:14:28 +0800
+Subject: [PATCH v2] ovl: do not revalidate disconnected real dentries
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,209 +82,107 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-btrfs-subpage-writeback-fix-v1-1-89e375d29668@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-b4-ovl-disconnected-revalidate-v2-1-29c6dbd484c6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAFNJE2sC/42OTQ6CMBSEr0K69hlaKqgr72FY9OcBz0BrWmw0h
+ Ltb8AIuv2Tmm1lYxEAY2bVYWMBEkbzLIA4FM4NyPQLZzEyUouailKAl+DSCpWi8c2hmtJCLaiS
+ rZoTTuZIVal1zgyxLngE7eu8D9/bH8aUfubdZt8RAcfbhsz9IfMv9PZY4cOguuhNNY7mS1a2fF
+ I1H4yfWruv6BeJQ8dDeAAAA
+X-Change-ID: 20261204-b4-ovl-disconnected-revalidate-58343ebb61ce
+To: Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>
+Cc: linux-unionfs@vger.kernel.org, fuse-devel@lists.linux.dev, 
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Song Yan <imeoer@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796426067; l=3204;
+ i=imeoer@gmail.com; s=20261204; h=from:subject:message-id;
+ bh=OS4g8VE5HDtb7I5DyI/KG6LXlcQ3drFbZ2361SJ5ZhA=;
+ b=Fa4OMiMZ68S8d3gIood+a1p5lxvbHiBv1Yz1mQEqaRsRuAK3hcwrX9x/nyVB+7ZdNwWsbmJm1
+ 6h0fR3b8zwkAMxzHow4ngml1VLT9/5XTCqJmAtIqd/3tQD9frG42hXr
+X-Developer-Key: i=imeoer@gmail.com; a=ed25519;
+ pk=5RgsvI1vnl2kzcLzb8lP5SsJnzoa+D6+3MfSpqRukEY=
+X-Endpoint-Received: by B4 Relay for imeoer@gmail.com/20261204 with
+ auth_id=1736
+X-Original-From: Song Yan <imeoer@gmail.com>
+Reply-To: imeoer@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi, I wrote this patch with LLM assistance while debugging a problem
-in production. I should add that I have a limited background on btrfs
-(I am an MM developer!).
+From: Song Yan <imeoer@gmail.com>
 
-However, I invested quite a lot of time to review and refine the patch
-and make sure it is readable by human.
+When looking up a copied-up non-directory file with a lower origin
+after dcache eviction (e.g. drop_caches=2), ovl_lookup() decodes
+trusted.overlay.origin via exportfs_decode_fh() -> d_obtain_alias() and
+stores the resulting disconnected dentry (d_parent == d, d_name == "/")
+in oe->lowerstack[0].dentry.
 
-Huge thanks to Leo Martins for providing a second eye and invested time
-to investigate and discuss the problem.
+On the next cached lookup, ovl_revalidate_real() invokes
+d->d_op->d_revalidate(dir, &n.name, d, flags) on that disconnected
+dentry, passing d's own non-directory inode as dir and "/" as name.
+VFS never calls ->d_revalidate() on IS_ROOT() dentries, and on a FUSE
+lowerdir this fails persistently with -ESTALE: since v7.1 (commits
+2396356a945b and 5a6baf204610) the d_obtain_alias() dentry has epoch 0
+while fc->epoch starts at 1, so fuse_dentry_revalidate() returns 0
+immediately; on older kernels fuse_get_dentry() invalidates the entry
+timeout and fuse_dentry_revalidate() sends FUSE_LOOKUP(file_ino, "/"),
+which fails with -ENOTDIR.  Because ovl_revalidate_real() turns 0 into
+-ESTALE without dropping the overlay dentry, subsequent accesses keep
+failing until the overlay dentry is evicted.
 
-How to reproduce on x86
-=======================
+Reproducer with a FUSE lowerdir (index=on ensures origin decoding is
+enabled for FUSE's null s_uuid even when redirect_dir/xino are off):
 
-It reproduces on an x86 VM when data folios are large, which needs
-CONFIG_TRANSPARENT_HUGEPAGE=y and either v7.2 or later or
-CONFIG_BTRFS_EXPERIMENTAL=y. With CONFIG_BTRFS_ASSERT=y the assertion in
-the changelog fires within seconds. Without it, the truncating task
-hangs in folio_wait_writeback().
+  mount -t overlay ovl \
+    -o lowerdir=lower,upperdir=upper,workdir=work,index=on merged
+  echo copied >> merged/f
+  sync && echo 2 > /proc/sys/vm/drop_caches
+  stat merged/f   # ok
+  cat merged/f    # ESTALE
 
-Kernel config:
+Check IS_ROOT(d) before fetching the parent in ovl_revalidate_real()
+and return 1, matching VFS behavior.  The upper dentry is still
+revalidated as usual, and a root or disconnected lower origin dentry
+has no parent-child name binding to revalidate.
 
-  CONFIG_BTRFS_FS=y
-  CONFIG_BTRFS_ASSERT=y
-  CONFIG_TRANSPARENT_HUGEPAGE=y
-  CONFIG_DETECT_HUNG_TASK=y
-  CONFIG_DEFAULT_HUNG_TASK_TIMEOUT=30
+Fixes: a9d019573e88 ("ovl: lookup non-dir copy-up-origin by file handle")
+Cc: stable@vger.kernel.org
+Signed-off-by: Song Yan <imeoer@gmail.com>
+---
+Changes in v2:
+- Check IS_ROOT(d) before fetching the parent in ovl_revalidate_real()
+  as suggested by Amir Goldstein.
+- Update Fixes tag to a9d019573e88 ("ovl: lookup non-dir copy-up-origin
+  by file handle").
+- Update the FUSE epoch regression version from 6.16 to v7.1.
+- Keep index=on in the reproducer (FUSE leaves sb->s_uuid null, so
+  ovl_lower_uuid_ok() disables origin decoding when
+  ovl_allow_offline_changes() is true).
+- Link to v1: https://patch.msgid.link/20261204-b4-ovl-disconnected-revalidate-v1-1-f9bf277d1a43@gmail.com
+---
+ fs/overlayfs/super.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-With virtme-ng, from a directory that has repro.c and run-repro.sh:
+diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+index e61aab199..94e1d00ce 100644
+--- a/fs/overlayfs/super.c
++++ b/fs/overlayfs/super.c
+@@ -95,6 +95,10 @@ static int ovl_revalidate_real(struct dentry *d, unsigned int flags, bool weak)
+ 		struct inode *dir;
+ 		struct name_snapshot n;
+ 
++		/* Like the VFS, do not revalidate a root or disconnected dentry */
++		if (IS_ROOT(d))
++			return 1;
++
+ 		if (flags & LOOKUP_RCU) {
+ 			parent = READ_ONCE(d->d_parent);
+ 			dir = d_inode_rcu(parent);
 
-  $ gcc -O2 -pthread -o repro repro.c
-  $ truncate -s 10G disk.img
-  $ vng -r <linux>/arch/x86/boot/bzImage --cpus 16 --memory 8G \
-        --disk disk.img --user root --exec "./run-repro.sh /dev/vda 120"
+---
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+change-id: 20261204-b4-ovl-disconnected-revalidate-58343ebb61ce
 
-On another VM, run "./run-repro.sh <scratch device>" as root. It
-prints "REPRODUCED after N s" and the splat.
+Best regards,
+--  
+Song Yan <imeoer@gmail.com>
 
-run-repro.sh:
 
-  #!/bin/sh
-  # Run inside the VM as root: ./run-repro.sh <scratch-dev> [seconds]
-  # Expects ./repro (gcc -O2 -pthread -o repro repro.c) in the current directory.
-  dev=${1:?usage: $0 <scratch-dev> [seconds]}
-  secs=${2:-60}
-  mnt=$(mktemp -d)
-
-  mkfs.btrfs -q -f -s 4k "$dev" || exit 1
-  mount -o compress-force=zstd:3 "$dev" $mnt || exit 1
-  dmesg -C
-
-  ./repro $mnt 1 "$secs" 0 16 2 &
-  pid=$!
-  start=$(date +%s)
-  while kill -0 $pid 2>/dev/null; do
-  	sleep 1
-  	if dmesg | grep -q -E 'assertion failed: folio_test_writeback|INFO: task repro'; then
-  		echo "REPRODUCED after $(($(date +%s) - start)) s"
-  		dmesg | grep -A 24 -E 'assertion failed|INFO: task'
-  		exit 1
-  	fi
-  done
-  echo "not reproduced in $secs s"
-  umount $mnt
-
-repro.c:
-
-  // SPDX-License-Identifier: GPL-2.0
-  /*
-   * repro: aim writeback at one large folio holding a clean block 0, an async
-   * (compressed) delalloc range and single-block sync delalloc ranges, right
-   * after a truncate-down made all of them >= i_size.
-   *
-   * Usage: repro <dir> <files> <secs> <tail_folios> <nsync_blocks>
-   *              <syncers_per_file> [bblocks=5] [folio_kb=64]
-   */
-  #define _GNU_SOURCE
-  #include <fcntl.h>
-  #include <pthread.h>
-  #include <sched.h>
-  #include <stdatomic.h>
-  #include <stdio.h>
-  #include <stdlib.h>
-  #include <string.h>
-  #include <sys/stat.h>
-  #include <time.h>
-  #include <unistd.h>
-
-  #define BS 4096
-
-  static int nfiles, tail, ns, nsy;
-  static int bblocks = 5;
-  static int folio_kb = 64;
-  static atomic_int stop;
-
-  static struct fstate {
-  	int fd;
-  	atomic_int trunc;
-  	atomic_long cycles;
-  } *fs;
-
-  static char *mkbuf(void)
-  {
-  	char *b = malloc(1 << 20);
-
-  	for (int i = 0; i < (1 << 20); i++)
-  		b[i] = (i / 64) & 1 ? 'a' + i % 13 : (char)rand();
-  	return b;
-  }
-
-  static void *cyc(void *arg)
-  {
-  	struct fstate *f = arg;
-  	char *buf = mkbuf();
-  	int fd = f->fd;
-  	int fb = folio_kb * 1024;
-
-  	while (!stop) {
-  		ftruncate(fd, 0);
-  		/* One large folio, all dirty. */
-  		pwrite(fd, buf, fb, 0);
-  		sync_file_range(fd, 0, fb, SYNC_FILE_RANGE_WAIT_BEFORE |
-  				SYNC_FILE_RANGE_WRITE | SYNC_FILE_RANGE_WAIT_AFTER);
-  		/*
-  		 * Re-dirty: block 0 stays clean, [1, bblocks] is the async
-  		 * range, then a gap, then ns single blocks separated by gaps.
-  		 */
-  		pwrite(fd, buf, bblocks * BS, BS);
-  		for (int i = 0; i < ns; i++)
-  			pwrite(fd, buf, BS, (long)(bblocks + 2 + 2 * i) * BS);
-  		for (int i = 0; i < tail; i++)
-  			pwrite(fd, buf, BS, fb + (long)i * 2 * BS);
-  		atomic_store(&f->trunc, 1);
-  		ftruncate(fd, BS);
-  		atomic_store(&f->trunc, 0);
-  		atomic_fetch_add(&f->cycles, 1);
-  	}
-  	return NULL;
-  }
-
-  static void *syncer(void *arg)
-  {
-  	struct fstate *f = arg;
-  	struct stat st;
-  	int fb = folio_kb * 1024;
-
-  	while (!stop) {
-  		if (!atomic_load(&f->trunc)) {
-  			sched_yield();
-  			continue;
-  		}
-  		fstat(f->fd, &st);
-  		if (st.st_size > BS)
-  			continue;
-  		while (atomic_load(&f->trunc))
-  			sync_file_range(f->fd, 0, fb, SYNC_FILE_RANGE_WRITE);
-  	}
-  	return NULL;
-  }
-
-  int main(int argc, char **argv)
-  {
-  	char path[4096];
-  	pthread_t t;
-  	int secs;
-
-  	if (argc < 7)
-  		return 1;
-  	nfiles = atoi(argv[2]);
-  	secs = atoi(argv[3]);
-  	tail = atoi(argv[4]);
-  	ns = atoi(argv[5]);
-  	nsy = atoi(argv[6]);
-  	if (argc > 7)
-  		bblocks = atoi(argv[7]);
-  	if (argc > 8)
-  		folio_kb = atoi(argv[8]);
-
-  	fs = calloc(nfiles, sizeof(*fs));
-  	for (int i = 0; i < nfiles; i++) {
-  		snprintf(path, sizeof(path), "%s/n%d", argv[1], i);
-  		fs[i].fd = open(path, O_RDWR | O_CREAT | O_TRUNC, 0600);
-  		pthread_create(&t, NULL, cyc, &fs[i]);
-  		for (int j = 0; j < nsy; j++)
-  			pthread_create(&t, NULL, syncer, &fs[i]);
-  	}
-
-  	for (int s = 0; s < secs; s += 10) {
-  		long c = 0;
-
-  		sleep(10);
-  		for (int i = 0; i < nfiles; i++)
-  			c += atomic_load(&fs[i].cycles);
-  		printf("t=%ds cycles=%ld\n", s + 10, c);
-  		fflush(stdout);
-  	}
-  	stop = 1;
-  	return 0;
-  }
-
--- 
-Cheers,
-Harry / Hyeonggon
