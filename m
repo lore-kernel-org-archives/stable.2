@@ -1,51 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355407;
-	b=LbgtTAnZqjG1rE8q76xVzaJeu4wTfitEh0VJ1f0ei/acGGIbzd9r/su937rswRHZa22g
-	 pp1mjzhec77lk1qxtwf8AFeBb3G14BRVDFODnVB3OfzhnSJV4uVIdUSGMpgkaxzUB2eHE
-	 F1xm0eSQg7yiT47c8vW0Zn4aK6DeoKDMia34L2N6WFV8cMq2nB2ikL/rqixe9cYpZKp8M
-	 nBSyct/ZM8nbu8PlVx0YixxKWhoaEuNGzrvYbDnvVFQTuOPXsssoJW9Orvv/H6xrwBvMU
-	 7V54kEIfVWkmQp8NrtVrnlHbZcv0JI9hlAsplVo4vwxUFOYHjLPwZ5VDjAPdJ1rzLAQ==
+	t=1796355593;
+	b=NfuBVroc3dNOj9G2q8IDtUYV3JtMpKvXXpavg993s1XMYnow1UPwYmtJNhJWZPx1c3+x
+	 u67GgSUvAr7RI76XZAkUTSkePgLsHSeeATJ8yCdktdukBGCtrQpJFPdf0LnRuoBWMsMsC
+	 SM9lowGLV+nhfjs201Hnf9O/sCFOZBODYbFPFPmXsPqrOr51N7jcgJkz2AmzMI4+Hwyuj
+	 ctJjimYBYIUqUimq8JqR5gcwdDbbI4QRgt9YoCNentHG2FAuTZwMuaDfcSmKrzFlZvqA0
+	 spGg5Zo/1c8oAgqvUhV408KzPj/FPdMsu0EeB+8mOzDTpwrtmIfgLC11N/Ytj2E8mOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355407;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ky1oPijr3MnhheKXMEO7YdyT1o+eyqrXQmeHwlOATEw=;
-	b=4JjzFvviXU9TcCC2p9rmkf85GcP5WycIzhlDfyVNo1HGhms9ce+PWvJxDKJZ2po7npj8
-	 vkH0qAobYLidGwaaJMvYcysWeRD4ljUJPFTl4onmMAfKNJ3CVgCbZSd4ByHPFVD7g6OsF
-	 HvkLhEEZ6BZJ5KFpefCugB+K9c2nWAYwd1kzrHLxXCaGLXET7STCAslI11+K/vY5IVtpc
-	 cLDJ/7uZD2h91VmaNH2aPiz/Eyly5AlwrewiY1B/E0NdSafen9FvdgU61o6ZsuRDsD3uV
-	 R0Zvw2sDinnOAaGK0K5q2ijtJwF7KKoEIuWfIeQEwNjO0SHwVJBLmXgY90hsZQWUcQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355593;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=aVJWOq1NTtehmt/m8Qvhy8XIxV4VpJwI3VHkapc2A7k=;
+	b=xQR56tZpUXSL3twwyQx7i9wkbq7zt7G6SPU3Fkh8hFkQQJZridv7fNJ+WY8eBmM52DCN
+	 uRB1Vwb60L4tkmmhDwD7nsN6IsUgCE5t7Zh3rpdGZBWB5siNlCDisckHaoT00ePrtAK7J
+	 rwmjjV6b6W6fihKikkfayYZW8/q7gsY9FZaKDbmvCmiCZYvdX3buJWnWCWI7GlC2pjlO6
+	 eq9jn0ArKE3Rl5zFqyRFYVlC8kAQYogSizD5dRtD0Er0lkwpKT/1n7kegCxcKnc/yDuvt
+	 dArbTKxfZqGIIQNULf3wmnTgLPEYGzX3iJZNE7UTIdHon1U0tics8L59LTnps7DVykQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kXfCnOVk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bix+Kt+a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D888E606A33F;
-	Fri,  4 Dec 2026 03:36:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0C5606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:39:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kXfCnOVk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABB31F00933;
-	Fri,  4 Dec 2026 03:36:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796355407;
-	bh=ky1oPijr3MnhheKXMEO7YdyT1o+eyqrXQmeHwlOATEw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kXfCnOVkgVnzUXHB3APz7zPMlhIaepUpglUB3Shsm+CGCl5vPeUs6jiF+WBsEtitQ
-	 zt7/Nm8eCj5sHjumx2x5rd820Vy0lzCRJhiUHq4TipzIiCMfVNE32LtQFNrhCXhpcr
-	 Q8qp0bhc6uPJHwZkEKJJiWzWQAWv75F3SfRCOiRo=
-Date: Thu, 3 Dec 2026 22:41:05 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Kyle Tso <kyletso@google.com>
-Cc: badhri@google.com, heikki.krogerus@linux.intel.com,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v1] usb: typec: tcpm: Fix out-of-bounds read of the pds
- and pd_list arrays
-Message-ID: <2026120344-remission-sixth-d367@gregkh>
-References: <20261013081549.2375441-1-kyletso@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bix+Kt+a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1E481F00897;
+	Fri,  4 Dec 2026 03:39:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796355593;
+	bh=aVJWOq1NTtehmt/m8Qvhy8XIxV4VpJwI3VHkapc2A7k=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bix+Kt+afjoElx9kXCxmcxwCPAjsQli79cpmm+5XhTqJ1JEPjAgBnMZJ7YYWkUFOp
+	 lpKKpNj5qZa9rILrvXgTCMhgdSMTTIMNVBr69TVXa36PfAtW2ZLdEVorKgIzZRt+o5
+	 irHvu7lWASSh792waThl3Fej4E9HDyU3MSoSrESfuAkIOOREDyQg5Qw/+SVqTgJ8z2
+	 IRyWRnxARssxxOWYd243v3LYaE9qEUQqfMo6tsweV8lKS6ONYVnYmZPxeFc6GoC800
+	 3/HpvuYQke/707XuTQfmAGp9xEDi0lcf+vA6Ya4u+tjpq7oERo5M+3ubC9bXDY2jbp
+	 RudkWlRkmlooA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>,
+	Dwi Siswanto <me@dw1.io>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] landlock: Fix layer composition of LANDLOCK_ACCESS_FS_REFER
+Date: Thu,  3 Dec 2026 22:39:51 -0500
+Message-ID: <20261204033945.2454373-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120247-washcloth-paprika-566b@gregkh>
+References: <2026120247-washcloth-paprika-566b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,87 +61,97 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261013081549.2375441-1-kyletso@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Oct 13, 2026 at 08:15:49AM +0000, Kyle Tso wrote:
-> select_usb_power_delivery_show() iterates through port->pds (via the
-> pd_get() callback) and tcpm_find_pd_data() iterates through
-> port->pd_list until they find a NULL entry. However, tcpm_fw_get_caps()
-> allocates only port->pd_count entries for each array, and
-> tcpm_port_register_pd() fills all of them. Without a NULL terminator,
-> both loops read and dereference one entry past the end:
-> 
->   Unable to handle kernel paging request at virtual address
->   adacafaea9a8ac1a
->   Internal error: Oops: 0000000096000004 [#1] PREEMPT SMP
->   pc : select_usb_power_delivery_show+0xa4/0x110
->   lr : select_usb_power_delivery_show+0x90/0x110
->   Call trace:
->    select_usb_power_delivery_show+0xa4/0x110
->    dev_attr_show+0x38/0x74
->    sysfs_kf_seq_show+0xb4/0x130
->    kernfs_seq_show+0x44/0x54
->    seq_read_iter+0x158/0x4ec
->    kernfs_fop_read_iter+0x68/0x1bc
->    vfs_read+0x230/0x2c0
->    ksys_read+0x78/0xe8
->    __arm64_sys_read+0x1c/0x2c
->    invoke_syscall+0x58/0x118
->    el0_svc_common+0xb4/0xf4
->    do_el0_svc+0x24/0x80
->    el0_svc+0x2c/0x90
->    el0t_64_sync_handler+0x68/0xb4
->    el0t_64_sync+0x1a4/0x1a8
-> 
-> Allocate one extra, zeroed entry for both arrays so that they are
-> always NULL-terminated.
-> 
-> Fixes: cd099cde4ed2 ("usb: typec: tcpm: Support multiple capabilities")
-> Cc: stable@kernel.org
-> Reviewed-by: Badhri Jagan Sridharan <badhri@google.com>
-> Signed-off-by: Kyle Tso <kyletso@google.com>
-> Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-> ---
->  drivers/usb/typec/tcpm/tcpm.c | 11 +++++++++--
->  1 file changed, 9 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
-> index d721baef5210..8f4e10ec6d66 100644
-> --- a/drivers/usb/typec/tcpm/tcpm.c
-> +++ b/drivers/usb/typec/tcpm/tcpm.c
-> @@ -8376,14 +8376,21 @@ static int tcpm_fw_get_caps(struct tcpm_port *port, struct fwnode_handle *fwnode
->  		}
->  	}
->  
-> -	port->pds = devm_kcalloc(port->dev, port->pd_count, sizeof(struct usb_power_delivery *),
-> +	/*
-> +	 * Allocate one extra entry for each array to keep them NULL-terminated.
-> +	 * select_usb_power_delivery_show() iterates through port->pds (via the
-> +	 * pd_get callback) until it finds a NULL entry. Similarly,
-> +	 * tcpm_find_pd_data() iterates through port->pd_list until it finds a
-> +	 * NULL entry.
-> +	 */
-> +	port->pds = devm_kcalloc(port->dev, port->pd_count + 1, sizeof(struct usb_power_delivery *),
->  				 GFP_KERNEL);
->  	if (!port->pds) {
->  		ret = -ENOMEM;
->  		goto put_capabilities;
->  	}
->  
-> -	port->pd_list = devm_kcalloc(port->dev, port->pd_count, sizeof(struct pd_data *),
-> +	port->pd_list = devm_kcalloc(port->dev, port->pd_count + 1, sizeof(struct pd_data *),
->  				     GFP_KERNEL);
->  	if (!port->pd_list) {
->  		ret = -ENOMEM;
-> -- 
-> 2.56.0.385.gd3acb90ef8-goog
-> 
+From: Günther Noack <gnoack3000@gmail.com>
 
-Does not apply to my usb-testing branch, can you rebase and resend and
-keep the reviewed-by lines?
+[ Upstream commit 0ad8ea7fa7dc0f0d0e45f7ed4933d5433dac4291 ]
 
-thanks,
+In landlock_get_fs_access_mask(), only add the
+LANDLOCK_ACCESS_FS_REFER right if any filesystem access rights are
+handled at all.  This prevents us from accidentally treating
+non-filesystem layers as if they handled LANDLOCK_ACCESS_FS_REFER.
 
-greg k-h
+landlock_get_fs_access_mask() is used when initializing the layer
+masks for doing access right checks, so this bug meant that we
+unintentionally denied "refer" (e.g., link, rename) operations in
+layered cases, where the same operation would have been accepted if
+only either one of the two layers had been enforced.  If the rulesets
+individually allow an operation, the composition of these rulesets
+should also allow it.
+
+The bug only manifests as soon as one other layer handles filesystem
+access rights.  Otherwise, Landlock filesystem path walk is guarded by
+an early exit for the case that no filesystem-enforcing layer exists.
+
+Reported-by: Dwi Siswanto <me@dw1.io>
+Closes: https://github.com/landlock-lsm/linux/issues/67
+Closes: https://github.com/landlock-lsm/go-landlock/issues/66
+Fixes: fff69fb03dde ("landlock: Support network rules with TCP bind and connect")
+Cc: stable@vger.kernel.org
+Signed-off-by: Günther Noack <gnoack3000@gmail.com>
+Link: https://patch.msgid.link/20261113-b4-landlock-refer-nonfs-layer-v3-1-02d7e42bcdfd@gmail.com
+Signed-off-by: Mickaël Salaün <mic@digikod.net>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ security/landlock/errata/abi-4.h | 21 +++++++++++++++++++++
+ security/landlock/ruleset.h      | 13 ++++++++++---
+ 2 files changed, 31 insertions(+), 3 deletions(-)
+
+diff --git a/security/landlock/errata/abi-4.h b/security/landlock/errata/abi-4.h
+index c052ee54f89f6..e678a4d79d535 100644
+--- a/security/landlock/errata/abi-4.h
++++ b/security/landlock/errata/abi-4.h
+@@ -13,3 +13,24 @@
+  * protocols to operate without unnecessary restrictions.
+  */
+ LANDLOCK_ERRATUM(1)
++
++/**
++ * DOC: erratum_5
++ *
++ * Erratum 5: Denial of ``LANDLOCK_ACCESS_FS_REFER`` in layered domains
++ * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++ *
++ * This fix addresses an issue where ``LANDLOCK_ACCESS_FS_REFER`` was implicitly
++ * handled in domain layers that handle no filesystem access rights.
++ *
++ * With this fix, a reparenting operation is allowed in a layered Landlock
++ * domain if and only if each layer, enforced on its own, would allow it.
++ *
++ * Impact:
++ *
++ * In kernels without this fix, if a domain combined a layer that handles
++ * filesystem access rights with a layer that doesn't, the resulting layered
++ * domain would deny all ``LANDLOCK_ACCESS_FS_REFER`` operations, even when the
++ * filesystem layer granted these operations with a rule.
++ */
++LANDLOCK_ERRATUM(5)
+diff --git a/security/landlock/ruleset.h b/security/landlock/ruleset.h
+index e8bd30df56af1..235a31b2f685a 100644
+--- a/security/landlock/ruleset.h
++++ b/security/landlock/ruleset.h
+@@ -282,9 +282,16 @@ static inline access_mask_t
+ landlock_get_fs_access_mask(const struct landlock_ruleset *const ruleset,
+ 			    const u16 layer_level)
+ {
+-	/* Handles all initially denied by default access rights. */
+-	return ruleset->access_masks[layer_level].fs |
+-	       _LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
++	access_mask_t handled = ruleset->access_masks[layer_level].fs;
++
++	/*
++	 * Handles all initially denied by default access rights, but only for
++	 * layers handling filesystem accesses.
++	 */
++	if (handled)
++		handled |= _LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
++
++	return handled;
+ }
+ 
+ static inline access_mask_t
+-- 
+2.53.0
+
