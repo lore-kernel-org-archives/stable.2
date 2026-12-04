@@ -1,76 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407442;
-	b=NgGo8qPmVHm3TOVLyoqSAWOhu5uCJlJnAUFZEjI8C0eiLMDwziPEWt+EnqnqT+l6Lj9b
-	 jroyZhK4HyfmgDZNpEuysdYBPms5soMJkgCqRqqdBMkhc5gplOrL19EKNpl4Vw9EBSOZQ
-	 3bBfiwEDVAf5cFhqeLmt9NCh+fy9sW50Udw5caqF/DKBOshb9VCHllwjY8szB2g5hhad0
-	 xttmL0RtEYg1Ur+zC3b5FZOvABMm4y59imtOss/cjgAu2REWW7F0mXs8iHuy6KrWjvLW0
-	 mLMSzCM3NEWsciudxkVKxVr55IyySPHcjquDx+Ix3MlftBw2KbJ6rZjj6dpdH1pHRNQ==
+	t=1796407444;
+	b=5bxMzd80MrCDhnlHxT4iHohVKdo/2IidL3455YcSDsFSSO0NquoVA4S5xUBildkMNWUI
+	 M/MDxVHSbgKJiNk/pxxoJ87zAb/iZsA72Ydy1IjsFj0aSVm+Md1kwu2HJ9sz+MSz/igiC
+	 NNFECoA4JnFJAEjkvwdqlTIyeM4Ash1ybI3alx6UzyxnT9yIo8PUWm/OGctC67PveajdU
+	 Cf5q0ScF2Y4nnBDcvmE4Pvp0/RUrjTL6qQlW9O2WPRW537UOwDRvrDSFzofp17IIniN6x
+	 Oy3vMNXFr13c0PN45cv0CkS8hlc0WZ/i+DgUnRZvvazlKLX0rhKXm4dztPZDXFwi4cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407444;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=3I6SSqnNGzbhUahMl3dHyw5e0p1jjCYsz7lsg4nt4uE=;
-	b=srCG2MppHk6oNajGYeBFckGfk7REQk9YfAmDVK+cZOnl40v+ISzugrqYBC3tVIUrjiH1
-	 q0PStgDmrQKGS9z2CfGlQ+DPhcHpOHJn8MHN4DlstjFu0NPvTJsCLJQ4piVYyXUIVZQ/l
-	 jcX0yloz2MNXetXowI3FNJUN7eePPbZ4dE8k3lrxRc1FuUvVeFkQUJYU2aeTFdR0A188z
-	 g3nVNgEngdUsHQPZvEW8QR4GSga0J0c4zmb0rS4ScB/HdRSBO4SW6eB0V9+cX23uMSHtL
-	 xIsJL1kvhg6prxHkaaywMJfJhsdYDqS4JMAXuf3i2IDiUK7Iz3jpaEba2w8larKRxoQ==
+	bh=d3f7fyozSBmBDOA1ap0snW+QtbF4a5wzwAQ6AFnBMb8=;
+	b=XFSz+xpYnWxSc+a1MmTGVwwQ6zMZDNFKHhpdeXNfVNeT1y91DrA1QxcMWw0Z9bmURD/o
+	 3xlWhDUjYYGJ+GsvrPyZZG77TyDJscAD1RLi2JBaAmoYgNtQebROx4MY/Qa1O9EnGQJq4
+	 nFCF8MrTsBW+4Q9DHND9hcyn/UrQMkCwGNY6rBg20xm92lOAOCFJzT6s8r4DAafD44cCv
+	 ga5L3nB1T7ocPHotsAlfrfvKnx1UOpmZs4FdM8qJ4kh+uRVt5CthdwG4NXgwhV+I1mIWy
+	 8Z4Wj9gcjyfk2OlFLWdg/l/cK5FUAkakwRkJi1nX1yHNkhlkIAgjuMMU+UnDKGGQQyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="AyT+OKH/";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M5IfVgym;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D446606CBF7
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:04:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D446606CBF7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF0B606D809
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:04:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEF0B606D809
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AyT+OKH/
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M5IfVgym
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407441;
+	s=mimecast20190719; t=1796407444;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3I6SSqnNGzbhUahMl3dHyw5e0p1jjCYsz7lsg4nt4uE=;
-	b=AyT+OKH/uoVEuWujkIhbaGCTqZ/B1kDsGw5TO/E1dc3Jk4cHKntb+mbdqtZ0ArMPcJN25q
-	XptAeALzwbORdzY0BjweCCnOdUCZaydGw4mVTU7K9wIGLUoCcdLTxnYTml6ngPDl+sVy60
-	3bwAdXI/7QzvYYAoXle90XwQKmppEZ8=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	bh=d3f7fyozSBmBDOA1ap0snW+QtbF4a5wzwAQ6AFnBMb8=;
+	b=M5IfVgym8oXpaogmHpA/3P7HEPA1zvn3BWHBXd5+3EmVJK9blMRP5yYLeHM4msklth0Gdr
+	aO9IY0WnHA3Y4HYThneSPZdK59Qfl8L/8FCj1Qyaq2LlyqxhKiQQ76vYNCPyFV/UoIPyAB
+	1RW19NXtbfhwfGn7+bB25pshEjqjIHQ=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-440-0XPo6YoAMDSkzAFiKXlKpA-1; Fri,
- 4 Dec 2026 18:03:55 +0000
-X-MC-Unique: 0XPo6YoAMDSkzAFiKXlKpA-1
-X-Mimecast-MFC-AGG-ID: 0XPo6YoAMDSkzAFiKXlKpA_1796407434
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-256-6Vbc2qf9NEKdn3MMkRooLQ-1; Fri,
+ 4 Dec 2026 18:03:58 +0000
+X-MC-Unique: 6Vbc2qf9NEKdn3MMkRooLQ-1
+X-Mimecast-MFC-AGG-ID: 6Vbc2qf9NEKdn3MMkRooLQ_1796407436
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 332991909047;
-	Fri,  4 Dec 2026 18:03:54 +0000 (UTC)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id EEA3718B95C8;
+	Fri,  4 Dec 2026 18:03:55 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 36B7C18019CC;
-	Fri,  4 Dec 2026 18:03:52 +0000 (UTC)
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7A2A818019CB;
+	Fri,  4 Dec 2026 18:03:54 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
 Cc: Sean Christopherson <seanjc@google.com>,
 	stable@vger.kernel.org,
-	Kevin Liu <kevin.liu@openai.com>,
-	Chris Mason <mason@kernel.org>,
-	Kyle Zeng <kylebot@openai.com>
-Subject: [PATCH 6.6.y 07/17] KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if the unmap may block/yield
-Date: Fri,  4 Dec 2026 19:03:27 +0100
-Message-ID: <20261204180337.2168031-8-pbonzini@redhat.com>
+	Sashiko Bot <sashiko-bot@kernel.org>
+Subject: [PATCH 6.6.y 08/17] KVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event channel
+Date: Fri,  4 Dec 2026 19:03:28 +0100
+Message-ID: <20261204180337.2168031-9-pbonzini@redhat.com>
 In-Reply-To: <20261204180337.2168031-1-pbonzini@redhat.com>
 References: <20261204180337.2168031-1-pbonzini@redhat.com>
 X-Mailing-List: stable@vger.kernel.org
@@ -87,65 +85,54 @@ X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
 From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit 27e2443f180a769a6e58a8f3821cacd01325bfc4 ]
+[ Upstream commit d6d94b952ac457d3c34aad172cacf00ef01eef8c ]
 
-Immediately flush TLBs if a flush is pending after unmapping a GFN range,
-*before* returning to the caller, if the overall unmap operation may block,
-i.e. if a *future* call to kvm_unmap_gfn_range() may yield and drop
-mmu_lock.  Because kvm_unmap_gfn_range() starts with "flush = false", KVM
-incorrectly loses track of the pending flush if an overall unmap operation
-straddles multiple memslots.  KVM will still service the TLB flush before
-the *caller* completes, but KVM relies on its mappings being completely
-unreachable prior to dropping mmu_lock.
+When setting a Xen event channel from a kthread, get a reference to the
+VM's mm prior to borrowing the mm, and bail with -EFAULT if the mm is dead
+or dying.  The VM's irqfds are deactivated only when the VM itself is dying,
+i.e. the worker can trigger event channel writes if the VM's process exits
+before the VM itself is destroyed.
 
-E.g. if a MMU notifier invalidation event runs after mmu_lock is dropped,
-but before TLBs are flushed, then the MMU notifier task can observe the
-missing PTE and return without issuing its own TLB flush, resulting in a
-use-after-free (if the to-be-invalidated page was freed or moved).
+Note, there's no need to use mmput_async(), as kvm_xen_set_evtchn() borrows
+an mm if and only if it's already running in a workqueue.
 
-Hack a fix into x86, but leave a TODO behind to undo the hack, or at least
-make it less awful.  By dumb luck, x86 is the only arch that conditionally
-yields *and* utilizes the common TLB flushing mechanism.
-
-Fixes: e1eed5847b09 ("KVM: x86/mmu: Allow yielding during MMU notifier unmap/zap, if possible")
+Fixes: 14243b387137 ("KVM: x86/xen: Add KVM_IRQ_ROUTING_XEN_EVTCHN and event channel delivery")
 Cc: stable@vger.kernel.org
-Reported-by: Kevin Liu <kevin.liu@openai.com>
-Reported-by: Chris Mason <mason@kernel.org>
-Cc: Kyle Zeng <kylebot@openai.com>
+Reported-by: Sashiko Bot <sashiko-bot@kernel.org>
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261119172647.64295-5-seanjc@google.com
+Link: https://patch.msgid.link/20261120195742.55768-2-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 ---
- arch/x86/kvm/mmu/mmu.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ arch/x86/kvm/xen.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index b0ed5c2f1086..5a012d758c1e 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -1576,6 +1576,21 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
- 	    range->slot->id == APIC_ACCESS_PAGE_PRIVATE_MEMSLOT)
- 		kvm_make_all_cpus_request(kvm, KVM_REQ_APIC_PAGE_RELOAD);
+diff --git a/arch/x86/kvm/xen.c b/arch/x86/kvm/xen.c
+index 335e046c6836..97cb4261d781 100644
+--- a/arch/x86/kvm/xen.c
++++ b/arch/x86/kvm/xen.c
+@@ -1685,6 +1685,9 @@ static int kvm_xen_set_evtchn(struct kvm_xen_evtchn *xe, struct kvm *kvm)
+ 		if (WARN_ON_ONCE(current->mm))
+ 			return -EINVAL;
  
-+	/*
-+	 * Immediately flush TLBs if a *future* invocation of the current unmap
-+	 * operation may block, in which case the pending flush will be dropped
-+	 * due to starting with "flush = false" above.
-+	 *
-+	 * TODO: Plumb @flush around common KVM so that pending flushes can be
-+	 *       processed if and only if KVM actually yields, and so that this
-+	 *       code doesn't rely on may_block being constant for the entirety
-+	 *       of an unmap operation.
-+	 */
-+	if (flush && range->may_block) {
-+		kvm_flush_remote_tlbs(kvm);
-+		return false;
-+	}
++		if (!mmget_not_zero(kvm->mm))
++			return -EFAULT;
 +
- 	return flush;
- }
+ 		kthread_use_mm(kvm->mm);
+ 		mm_borrowed = true;
+ 	}
+@@ -1720,8 +1723,10 @@ static int kvm_xen_set_evtchn(struct kvm_xen_evtchn *xe, struct kvm *kvm)
  
+ 	mutex_unlock(&kvm->arch.xen.xen_lock);
+ 
+-	if (mm_borrowed)
++	if (mm_borrowed) {
+ 		kthread_unuse_mm(kvm->mm);
++		mmput(kvm->mm);
++	}
+ 
+ 	return rc;
+ }
 -- 
 2.56.1
 
