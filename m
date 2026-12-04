@@ -1,96 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.2
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796401448;
-	b=1HcgXcYf+8Wuv9+V3sAp5TO++qFv3oFnjr9OfVLOfp5U2u63+qGLHnuzMNN7IxQMNyNv
-	 aVThJwkUgfLXabLhIIpCewG7HFtVE+viNHtWiwOPEIilxQnArG6Wq4KZH5pkChnCGhTap
-	 QUXlMWyHW49nYXVyjPP2vgSpCvf1n99rpTfdq6a1nebtAFg5Q5FIJLhUuSqDRZa/xuYPy
-	 QrwvMoEUIPX4Bu4kspIuMbzBaZEHWghFHqhlr09Xfi/L+f7onPpcOni7mDaBSidGtaXQD
-	 fKfL3yviAV35ExPCK21vgvrhpM+eLEiVF324MonU1+8YmZy5dmNBR/2kVIsoR3LSuZA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401448;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-MS-Reactions:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=UCcCmLAT+6miixqhOd4MHtLWbYd2Anev0WyKODLri6g=;
-	b=x0qVyUZHWXroYqjMg0DZnqSdOsH43SqBhgvhvVt0F1S1uvpPVeeJAFG6ZMfMkptft8Iy
-	 ZePcXgLVloaoqejhF2IvTDuw9nWqGD2IzowY0N9Z7ttMrfODNSJ2w80X62eBSrL5Vsjwz
-	 5Emv6HY6F7kHpJ64Mgw6tfI9CYfvXQ8BoZeSIi+jH9YwaxsP0b1PwXt0StEROfY6R4sLl
-	 iW8KkY5rnONRwFUGDWko7nE7tvYxl8LIU3fg/kobspKgU4we7Nq75VB07tImv3AUv5rKb
-	 t/GYuIS5MkNs6Mmr595hMSpES4hqx0hWj4O5mYiSNbKMP3v04j6S/EeXV9agNCPdrBw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cDAjk8cd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.2
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010002.outbound.protection.outlook.com [52.101.56.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796401473;
+	b=JCBCIGNfQnyPfn7HYxgumRvVIFotoEQNLOCBmVyCsl0vHVEjKCErUoNDTPZcPTCnmJXA
+	 Z2KMgiu0fKoiq9Jj/dhEmsoCsWfMCL6cogkPILGsx/Tr/8JwB3PXdkLGYmIyIcIXdFryW
+	 xjzR8HXN1HpfmtDp52U9TeGs/4apPcHcN9OoopFm3kebpShTlvWsrLypWP/IgY9XjfI5A
+	 lffk8c3LvbFkL+HsiNMltVke48z5BKgJCdeGPUuBn/VyykLDfvYLOe21XDKqLtvq1j1o3
+	 MPJxsrMkKvsMe7ezfex2pHRg7/DOKAY266Uyf/Nh9tLb6WvBpp1OHjeaGpS/cHSxyDQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401473;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=L5j3W5BHujR7e1FEyM14+SWs+wYnIgDy4H21Zd5hPW0=;
+	b=B79a799X60zK2EifuuEAPxKEpg1CGZPI+OrD14k+bT+1d0bfRxshf0AIydGMNo7FjUqu
+	 Fmwxc4JjJqA4PLRotWXQziTwSu5+34hqmMaVzDDnXnSFGnQaGuWwpTmV5GX1pz4uaUWee
+	 L8Z89HP9eYICe6/rPCaXsvKyoq+CsX9iNBoWpruAu+GrpsnztBjWN7Ak4DH/zNOhF1/tB
+	 LKd7xz9buhnwy+AxWQzTkS4D+t2ppQVaMWymVeN/AOuTlwOsDaEWrk9eobm8IpgF0b7pj
+	 gj0GNOkYPKqKNFUBkvCpaLhgtnzq20nmJKsXzJM53mruGlACHHgG1PA7Ilpyz1Erirg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=IWXVKeaz;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78BB0606A32F
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 16:24:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78BB0606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88419606A322;
+	Fri,  4 Dec 2026 16:24:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88419606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cDAjk8cd
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iWKenjdIL7kCz0DOWWgBeqxm9XrAD3vCTYD20DFj9ckDFboka1rpz4QljtTFwnsrlkDh4ToFekLrhnvFb2qY8tKn2zNWj4jBFZEqXaN7sjexSpnxLEsrrKcRxbboA/hCF80F0HhVq5xZ0t3ux03Tu+k7kXA9XB99ILUzuRBcSAdlCOYvMqkNjL0BmT74gkSEKvYz10cFvbaL55r1iGDPt45Kw6XY9przYYkOFJxjk/AEucAzDd3afSnybp0HssNnyJaOGuZ1S9xTG6u4A0a/kcpSww6IgqO3LH1QpvwXOrMzB2qTwbXsMxNJR8ViAgtMK/zQbYmM2v3PYT/CPQEK0Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=UCcCmLAT+6miixqhOd4MHtLWbYd2Anev0WyKODLri6g=;
- b=Mk6vjDwfeIDe4mGFUSnyszTwjUHq6DNa11z7a3XM04D+ua/nxyebcXiVMMCSMu1XWRVW0fgobCvt0Qka0z3NOdzVWy4FiGDHvpiHYWH/FF2JruQw3MrBG3MPShrap5EvuWYKkmIRguWOFWO12VxWCg/IE8k5uPUHGBP1VMFN0XQpAeL2Uj8p3vW7Se+tSunEM2j8myf7uKBYmp1RdLliyfXBwpiZgBt5ffPjVjCi2Fvk4e5K+cPQaqhl2DIZi+mXCT0TG7HXd/eFt/fKRxxnrr+OWUR/C4pFkXB3OZ78Tr2LiozoE2tnPN+VF5emOUOQGMDbm7NnZy+DY94KD5oKZg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=UCcCmLAT+6miixqhOd4MHtLWbYd2Anev0WyKODLri6g=;
- b=cDAjk8cd5v3Is3/nP9Fob+PlV4mP9qpqQxS37f6mW/seGuW9+aG6wPaz8uKQTmXPw7JYSYJxplVBwHQ9ZzpBqAtVb6+KOahe5C/0v1QZyUdD2RU1WShm0YfrEaX6p8QioLE/IVs8WAU5LJjytGp86tVYnpLsu0YbJ+U+gXbAwiBWNzaSMjJkyaly+PEHV4lDF33DYYLiWTapDxjWwD7lv2c0veqI5TTtG8qKwJr1OWF6+7lVqQ+hKpz/OEMRvNL6g4GOXqtmiPELOw/cmcJX+QdEcaH31h6F3VRuF80GtcdNC2tv+WEVLe/yr33F28Q8pnYVpHwuBPOx2YXEFU/NTQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
- by PH0PR12MB999114.namprd12.prod.outlook.com (2603:10b6:510:390::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 16:24:04 +0000
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 16:24:03 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: stable@vger.kernel.org, Kiryl Shutsemau <kas@kernel.org>,
- David Hildenbrand <david@kernel.org>, Ye Liu <ye.liu@linux.dev>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Ye Liu <liuye@kylinos.cn>
-Subject: Re: [PATCH 6.18.y] mm/huge_memory: prevent losing PG_waiters in
- __split_folio_to_order()
-Date: Fri, 04 Dec 2026 11:24:01 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <9178920D-18C1-4B96-93DD-E097495CCA65@nvidia.com>
-In-Reply-To: <20261204034828.2496862-1-sashal@kernel.org>
-References: <2026120214-jolt-buffalo-cdb4@gregkh>
- <20261204034828.2496862-1-sashal@kernel.org>
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
-X-MS-Reactions: disallow
-X-ClientProxiedBy: BN9PR03CA0761.namprd03.prod.outlook.com
- (2603:10b6:408:13a::16) To IA0PR12MB8374.namprd12.prod.outlook.com
- (2603:10b6:208:40e::7)
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=IWXVKeaz
+Received: from ideasonboard.com (93-46-82-201.ip106.fastwebnet.it [93.46.82.201])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 2AAA6BA;
+	Fri,  4 Dec 2026 17:21:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796401310;
+	bh=fxdkjPDnixOfGDKVkTJGL+a5JNwb2zvys8CPDVhBQMk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=IWXVKeazwF7eTA93t9tGKw75uRyM/qRpsRHnAC/UYTj9TatrLU6s4o2txROuUPV6U
+	 bjO32RRMZudhPQo8+GkVjgFBDMJHONAiOvtHBHDAL20FOOaVdWbcBsqkpnuJfLzgiA
+	 U9hy5mQf3GX3yYyYYGIWKcZ++09+KJu3t99kljYA=
+Date: Fri, 4 Dec 2026 17:24:27 +0100
+From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Li Youhong <dayou5941@163.com>, 
+	Daniel Scally <dan.scally@ideasonboard.com>, Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil+cisco@kernel.org>, 
+	Nayden Kanchev <nayden.kanchev@arm.com>, linux-media@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v4] media: mali-c55: Keep IRQ requested during suspend
+Message-ID: <axLpFTIh3D7dkYwb@zed>
+References: <20261202-mali-c55-irq-supend-resume-v4-1-74cbed02e1c4@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,164 +62,172 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|PH0PR12MB999114:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5ef3cc75-81ef-463f-a3a9-08df522302ba
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|4143699003|5023799004|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021121427099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	dPDf/GGZRyRM8K2kwQiWeO2W0cg9oOCmCEbdfSt+a40iXeNc/tf6Dwdruvzjnb0HTPkpCkPIWV3I6t2zHtIwNPX8lefca/h2CJw3bnlz4RQxim1Isw1eObuud8jVxpr8Ihv8gUnfcYpyPr6L3ybRrrZ+NCb7nFN661ixm+Li++RWFLa+ZG5Ov4cJpdMj+dT5o3V2ubf4hBVbbXVRx9C8DYegZDoPxMcXsEl4+5sLkVN4k6jjUZyu4MGRH7boAMJ2B4AK/9bdrNEk4CuCZJ0f3SiiS6XCsnEIEC4dOYbEwJ01KSE1y4KsoWVNK0OvT0xUDwm+6FVgRTZ1/2XaM6xWJeKje8CvLVElKD5j+eq5LWLBxkQ3l4FUVtCZDTeIwG+vey33X+YhQvT/WgIcy81UZyj7ZHuZTQXp3a8x5n42HPBI/MXFvs1L2ulkEHwUWx7+86KgAQaij8srMZ6ckdhMH70osBS4K36avKrXlB/Rv2Wr1PZZL6eTKSJkaoGbn9BpKVpJrErxhkZ1mbMkUh3LRZ0AxpUcmgfAcQfugf85TQsMfm4fOfbXgBXSwJDfWbvXHsMAJwYZDuFBkXpyYWxSsWHvqxkmMC1TKsbRyY59A2cHSybnRnt+5D/lXO6ANAMpy81oftbGHiph8S5C+vDt2QPqsCfodiV+e0mBVMM8E9k=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(4143699003)(5023799004)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?v4Lypjkt4EvXGo8ByQ+TciRQ7pCB4P0vQJDia8o/rs+jDrXApDPpsU0YwDTH?=
- =?us-ascii?Q?MRhg5cFC5lBHIBfcuourMge8EDbhykw0kZU/sFldcLuTXZWVOfRtmGWqchAw?=
- =?us-ascii?Q?J0iLDfQST4jHiaIlRK+MNTO1uSyZleTo5hkFL1VIhDX1VLDQFjcGYUC4azR9?=
- =?us-ascii?Q?9kdotxFNRapJMb3tOi5JEfMmUwK1SsFiYgBQuxHxsAFf3kWiUHbOR7+8lj8C?=
- =?us-ascii?Q?kcAA7ZhMpwi2ZaFxJdV/KsVWgmkYMg0jvPgMX3YfDUxsEE6eUjmKqGhumrVk?=
- =?us-ascii?Q?aeJ/faU1bSltqZW/I+c05FmmnwOXkumEYNJGj5pl+4G22+vUBXYZzK/rqTiv?=
- =?us-ascii?Q?0eJNOhZ7Y8Jdz4U0kBPcnDK4wyEI5nPZ15oXjFzDeOWMiI53Pwgdy12uhuxG?=
- =?us-ascii?Q?e9P+U1wN7x13Noxn0GT/KlQ96Uggd05i80hEkK3xZyruSSgCDnh9eXgs1DKp?=
- =?us-ascii?Q?VOZc5dmQAdrKoMyM7wwAiPpo/Z/rQzLNz/B4mDdDkGfLcat2QuvZsnKi2WE7?=
- =?us-ascii?Q?vmr2H1DtUEVZbpUFmtQPeXiDbhXPc1RN2EbKghdDlYLBMB3py3jSX9L8YzpC?=
- =?us-ascii?Q?NXsLb/JQTBggiZwatR0BWemu6aUBlcob9wmxvInUuZ8nCAPO5m1W3zIprwI6?=
- =?us-ascii?Q?Jl/IcIui0Rgyh+PK3JPecBG2bNsW7uT//B1VniYHEIjGzBYp57Kkt0fr9hib?=
- =?us-ascii?Q?0YTXVxtyBm3kKvh3Qw2NkjhV/XamCpQxruNDEfgFGbHdWCNrXLhkl3p8tCnz?=
- =?us-ascii?Q?uJTLvE1RQ9Lkb0Z4kt6tJW5KECGGJ2/VzvZZ6q1kPprMcRTzxIHdWkUIO23/?=
- =?us-ascii?Q?02KCi+FfZ5W5de4JIVnMynkXrCsCbDvPcimijVy4v626N27YfnvpB8JDkB1f?=
- =?us-ascii?Q?ytVrloMH1xbNFs4CKNMEw3GBDivdIeweHX8WUbyV6m3HUk6NaPfe0WkfiGjk?=
- =?us-ascii?Q?H+a1RBKQw6AgTaEyEyRDC7k6nEGEEVvv98lZUwuVj3qhJH6OIGK1WTEGi9kI?=
- =?us-ascii?Q?tFHmEtXGKuLMZRzxkTPVFkmLKrj05otYLWE7JDkS/uVMcBRLCs5SroSj44CR?=
- =?us-ascii?Q?GYDgNMtWba5x3fF45WsXvatwHnjpYsCJktPp/+4mdah9+bAdwU823JWJU03e?=
- =?us-ascii?Q?ml3mAkRXq1m/GxIf7htrkuJ4zbLPmm3f0g4OSr/rUVakvQ9DKa8JxnQyrSbf?=
- =?us-ascii?Q?4WQbbA9/+YMPDCX4/qP9QGihfArZ7mEeTJMVFJcf/4R1Rlz7QRJ8wuOx+l06?=
- =?us-ascii?Q?0rqXVe/TCpWEazpzSBt5faNGMR1Kf99pYPCUsXf3a3enrd6J9tjVLF8IZp+A?=
- =?us-ascii?Q?L3nImnTwoNRdDn9ks3MwnEEvJeC2u2OQKS6amEP9B7ZX4oBwceSwOzOCziMc?=
- =?us-ascii?Q?5HEWsmwrTn1yVOyPJnnpg4eVhIZ2pwGrpWZtdxyLH8qzoSXpfZu0bbpGbua2?=
- =?us-ascii?Q?XA4PEX29k/Lbw6wr3hQChqB7Q7PyCmuuY6a1WuwHSNY+zkqgzlnI4Ny4R9u7?=
- =?us-ascii?Q?M+31f14Hqf1qpOLdljdINbiOnd3dkSw2r6XP9Bpm/OJeCZNX4+32b1f/EgYK?=
- =?us-ascii?Q?3ylegSMygh2/GvC0jwDTpX6wo8FAh4z6b/3wXIaKLdOcOfynRnA1I38OrOOO?=
- =?us-ascii?Q?dOe4GD36SM4gNuY2A76ml8y6d2mhFC5QHxBB/eqM+VM6Q6sjNATiNJVaLdce?=
- =?us-ascii?Q?Q3Jz+2ocAwbQlrIoeCvD92A/6S11/9isiFd5LPQFGvfVgBcyr7Yv6hD3cSDT?=
- =?us-ascii?Q?W3xkrB01fA=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5ef3cc75-81ef-463f-a3a9-08df522302ba
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 16:24:03.6529
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jYnSuJd92tm2Ewk1Ft9pSmAPgaxeqb6YV9QUJg8lE2iV5sEzdnmzvrxPht2luZrL
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB999114
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261202-mali-c55-irq-supend-resume-v4-1-74cbed02e1c4@kernel.org>
 
-On 3 Dec 2026, at 22:48, Sasha Levin wrote:
-
-> From: Zi Yan <ziy@nvidia.com>
+On Wed, Dec 02, 2026 at 12:51:59PM +0100, Linus Walleij wrote:
+> The interrupt is currently freed on every runtime suspend and requested
+> again on runtime resume. Apart from tying interrupt ownership to the
+> power state rather than to the driver lifetime, this leaves remove to
+> guess whether an action is installed for the IRQ.
 >
-> [ Upstream commit 7183af7f01c839ecef87840a90c0d8c5843f37d7 ]
+> Request the interrupt once during probe and free it during remove.
 >
-> __split_folio_to_order() calls prep_compound_page() on each new head pa=
-ge
-> to create a compound page after clear_compound_head(). prep_compound_pa=
-ge()
-> uses non atomic __SetPageHead(). It is mostly OK, since the folio is lo=
-cked
-> and frozen and no one else is supposed to modify the folio's flags.
+> Disable and synchronize the IRQ before powering the ISP off, and enable
+> it only after a successful power-on.
 >
-> However, code calling migration_entry_wait() can reach the folio by PFN=
-,
-> then access its flags. It is because softleaf_entry_wait_on_locked() us=
-ed
-> by migration_entry_wait() sets PG_waiters concurrently without taking a=
-
-> reference and the frozen refcount during split cannot block it. Meanwhi=
-le,
-> __SetPageHead() does a plain read and write, so PG_waiters atomically s=
-et
-> by softleaf_entry_wait_on_locked() will be lost if the set happens afte=
-r
-> __SetPageHead()'s read and before its write.
+> Hold a runtime PM reference during probe until the IRQ is installed,
+> and stop runtime PM and drain the IRQ before unregistering the media
+> entities during remove.
 >
-> One example code interleaving:
->
-> CPU0: __split_folio_to_order(new_order>0)  CPU1: do_swap_page()
->
-> 1. clear_compound_head(new_head)
->    new_head->compound_info =3D 0
->    (page_folio(new_head) =3D=3D new_head now)
->
->                                            2. migration_entry_wait()
->                                              softleaf_to_folio(entry)
->                                              page_folio() -> new_head
->                                              (not the old head any more=
-)
->
-> 3. prep_compound_page(new_head, new_order)
->      __SetPageHead(new_head)
->        tmp =3D new_head->flags.f  <-- load; PG_waiters =3D=3D 0 in tmp
->
->                                            4. folio_set_waiters(new_hea=
-d)
->                                              set_bit(PG_waiters, &flags=
-=2Ef)
->                                              enqueue on waitqueue, slee=
-p
->
-> 5.     new_head->flags.f =3D tmp | (1UL << PG_head)
->        <-- store; overwrites step 4, PG_waiters =3D=3D 0 again
->
-> Later, folio_unlock(new_folio) sees no PG_waiters, skips folio_wake_bit=
-(),
-> and CPU1 can remain blocked indefinitely.
->
-> Fix it by setting PG_head along with other flags in new_folio->flags be=
-fore
-> smp_wmb() and clear_compound_head(). The remaining compound page metada=
-ta
-> is set after clear_compound_head(). In that way, after
-> clear_compound_head() makes new_folio visible, nothing overwrites the
-> PG_waiters from softleaf_entry_wait_on_locked() by modifying
-> new_folio->flags non-atomically.
->
-> While at it, use data_race() to suppress the KCSAN issue reported by Ye=
-
-> Liu's patch (the second Closes) on reading folio->flags in
-> __split_folio_to_order().
->
-> Suggested-by: Kiryl Shutsemau <kas@kernel.org>
-> Reported-by: David Hildenbrand <david@kernel.org>
-> Closes: https://lore.kernel.org/all/DMHE8BEEER1H.2BIY52NXATPIA@nvidia.c=
-om/
-> Reported-by: Ye Liu <ye.liu@linux.dev>
-> Closes: https://lore.kernel.org/all/20261029-data_race_huge_mem-v1-1-11=
-2e331291c1@linux.dev/
-> Fixes: c010d47f107f6 ("mm: thp: split huge page to any lower order page=
-s")
+> Fixes: d5f281f3dd29 ("media: mali-c55: Add Mali-C55 ISP driver")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Zi Yan <ziy@nvidia.com>
-> Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-> Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-> Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-> Reviewed-by: Ye Liu <liuye@kylinos.cn>
-> Link: https://patch.msgid.link/20261110-fix-split_folio_to_order-race-v=
-4-1-cc5042f33408@nvidia.com
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> [ sashal: Dropped the PG_dropbehind mask line absent from this tree and=
- adapted prep_compound_tail() to its two-argument form, with the __prep_c=
-ompound_page() declaration placed at a different spot in mm/internal.h. ]=
+> Signed-off-by: Linus Walleij <linusw@kernel.org>
 
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+And, for extra safety, I tested with an imx708 camera as well.
 
-The changes look good to me. Thank you for doing this.
+Tested-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 
-Acked-by: Zi Yan <ziy@nvidia.com>
-
-
-
-Best Regards,
-Yan, Zi
+> ---
+> This is essentially my reply with the "proper fix" for:
+> https://lore.kernel.org/linux-media/20260903025526.2657105-1-dayou5941@163.com/
+>
+> Keep the Mali-C55 interrupt requested for the driver's lifetime instead
+> of changing interrupt ownership along with the runtime power state.
+> Synchronize and disable the IRQ before power-off, and enable it after
+> power-on. Hold a PM reference until probe installs the IRQ, and stop
+> runtime PM and drain the IRQ before removing the media entities.
+>
+> Tested on the Renesas RZ/V2H board with the other in-flight patches
+> (DTS changes and the TPG enablement) doing full suspend/resume cycles
+> with wakeup from RTC and NMI and capturing images before and after
+> the test.
+>
+> This patch was authored with the assistance of an LLM.
+> ---
+> Changes in v4:
+> - Clarify the probe PM reference and why power-off follows media teardown.
+> - Link to v3: https://patch.msgid.link/20261123-mali-c55-irq-supend-resume-v3-1-8a933864e7aa@kernel.org
+>
+> Changes in v3:
+> - Explain the probe PM reference and drop the threaded IRQ comment.
+> - Link to v2: https://patch.msgid.link/20261027-mali-c55-irq-supend-resume-v2-1-759b3f5b2cfd@kernel.org
+>
+> Changes in v2:
+> - Drop the wakeup-source binding patch and all ISP wakeup handling.
+> - Drop the patch retaining ISP power for wakeup; keep the IRQ lifetime fix.
+> - Link to v1: https://patch.msgid.link/20260929-mali-c55-irq-supend-resume-v1-0-e3af34afff12@kernel.org
+> ---
+>  .../media/platform/arm/mali-c55/mali-c55-core.c    | 45 ++++++++++++----------
+>  1 file changed, 25 insertions(+), 20 deletions(-)
+>
+> diff --git a/drivers/media/platform/arm/mali-c55/mali-c55-core.c b/drivers/media/platform/arm/mali-c55/mali-c55-core.c
+> index f28e9f4354ac..5e270d37fbe9 100644
+> --- a/drivers/media/platform/arm/mali-c55/mali-c55-core.c
+> +++ b/drivers/media/platform/arm/mali-c55/mali-c55-core.c
+> @@ -675,8 +675,7 @@ static int __maybe_unused mali_c55_runtime_suspend(struct device *dev)
+>  {
+>  	struct mali_c55 *mali_c55 = dev_get_drvdata(dev);
+>
+> -	if (irq_has_action(mali_c55->irqnum))
+> -		free_irq(mali_c55->irqnum, dev);
+> +	disable_irq(mali_c55->irqnum);
+>  	__mali_c55_power_off(mali_c55);
+>
+>  	return 0;
+> @@ -745,20 +744,9 @@ static int __maybe_unused mali_c55_runtime_resume(struct device *dev)
+>  	if (ret)
+>  		return ret;
+>
+> -	/*
+> -	 * The driver needs to transfer large amounts of register settings to
+> -	 * the ISP each frame, using either a DMA transfer or memcpy. We use a
+> -	 * threaded IRQ to avoid disabling interrupts the entire time that's
+> -	 * happening.
+> -	 */
+> -	ret = request_threaded_irq(mali_c55->irqnum, NULL, mali_c55_isr,
+> -				   IRQF_ONESHOT, dev_driver_string(dev), dev);
+> -	if (ret) {
+> -		__mali_c55_power_off(mali_c55);
+> -		dev_err(dev, "failed to request irq\n");
+> -	}
+> +	enable_irq(mali_c55->irqnum);
+>
+> -	return ret;
+> +	return 0;
+>  }
+>
+>  static const struct dev_pm_ops mali_c55_pm_ops = {
+> @@ -825,27 +813,41 @@ static int mali_c55_probe(struct platform_device *pdev)
+>  	pm_runtime_set_autosuspend_delay(&pdev->dev, 2000);
+>  	pm_runtime_use_autosuspend(&pdev->dev);
+>  	pm_runtime_set_active(&pdev->dev);
+> +
+> +	/*
+> +	 * Media registration exposes video nodes before the IRQ is installed.
+> +	 * Keep the ISP active so runtime PM cannot touch the IRQ yet.
+> +	 */
+> +	pm_runtime_get_noresume(dev);
+>  	pm_runtime_enable(&pdev->dev);
+>
+>  	ret = mali_c55_media_frameworks_init(mali_c55);
+>  	if (ret)
+>  		goto err_pm_runtime_disable;
+>
+> -	pm_runtime_idle(&pdev->dev);
+> -
+>  	mali_c55->irqnum = platform_get_irq(pdev, 0);
+>  	if (mali_c55->irqnum < 0) {
+>  		ret = mali_c55->irqnum;
+>  		goto err_deinit_media_frameworks;
+>  	}
+>
+> +	ret = request_threaded_irq(mali_c55->irqnum, NULL, mali_c55_isr,
+> +				   IRQF_ONESHOT, dev_driver_string(dev), dev);
+> +	if (ret) {
+> +		dev_err(dev, "failed to request irq\n");
+> +		goto err_deinit_media_frameworks;
+> +	}
+> +
+> +	pm_runtime_put_autosuspend(dev);
+> +
+>  	return 0;
+>
+>  err_deinit_media_frameworks:
+>  	mali_c55_media_frameworks_deinit(mali_c55);
+>  err_pm_runtime_disable:
+> -	pm_runtime_set_suspended(&pdev->dev);
+>  	pm_runtime_disable(&pdev->dev);
+> +	pm_runtime_put_noidle(dev);
+> +	pm_runtime_set_suspended(&pdev->dev);
+>  	kfree(mali_c55->context.registers);
+>  err_power_off:
+>  	__mali_c55_power_off(mali_c55);
+> @@ -859,12 +861,15 @@ static void mali_c55_remove(struct platform_device *pdev)
+>  {
+>  	struct mali_c55 *mali_c55 = platform_get_drvdata(pdev);
+>
+> +	pm_runtime_disable(&pdev->dev);
+> +	free_irq(mali_c55->irqnum, &pdev->dev);
+> +
+> +	/* Unregistering an active capture queue can still access the ISP. */
+>  	mali_c55_media_frameworks_deinit(mali_c55);
+> -	if (!pm_runtime_suspended(&pdev->dev)) {
+> +	if (!pm_runtime_status_suspended(&pdev->dev)) {
+>  		__mali_c55_power_off(mali_c55);
+>  		pm_runtime_set_suspended(&pdev->dev);
+>  	}
+> -	pm_runtime_disable(&pdev->dev);
+>  	kfree(mali_c55->context.registers);
+>  	of_reserved_mem_device_release(&pdev->dev);
+>  }
+>
+> ---
+> base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
+> change-id: 20260918-mali-c55-irq-supend-resume-30b507a20011
+>
+> Best regards,
+> --
+> Linus Walleij <linusw@kernel.org>
+>
