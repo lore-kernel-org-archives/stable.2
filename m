@@ -1,54 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354931;
-	b=B9p97JnyvqQuTDiKfX6s+TWeifo+EByPWHx7HhVcCxx+Fk0bOpGV+P9U23DbyodX/RJm
-	 sdJaFSk/DAMHvh7/NYwhcKwC8ULans+sVbIaMYC2484QqpVNCvoH6ahOznKU7DLKjRBgY
-	 D/2zn1QhbD7SWqTK9eRPBwqyI2S2wVl/IGYqMHASF93k5qjjoucaZPGmjKtMmJ9SU47V8
-	 zHkrbr9tNQwUkH0zEaWO11MPqNwBzCXzweFwzfptG5tOMce8Y/xZZpgJzuq3yaBVsY8vW
-	 AvpTH3q9MO4tt74zZknJ4whcypJxDd0I36jGClJqyU+DdGZI8/8jV2D0BE7e8YZgdAQ==
+	t=1796355019;
+	b=qQS5aC6NE6NikNszxDuLZJtFhWF6rctChQFtJwPAj3c01RB9FGzxvI7kVauPhf5IdRF9
+	 F/p+79if1bpeO1FQ9Pz7kl3DEu21B4OYxCPqadJ7coeDZSNxZsdwp33NX/mLPI1cCBJyy
+	 g9Fn+xE6Cm6byOHwcsoHHnY7tYorIx35qce5BId0aESzb+TfXMjOeMlzTq6uinbQU3tt/
+	 l5NSqL9BX+W5ilwRe+pCq9+Mj6A/e4uRyvzzd+4Ko6uLF9thHOD11InTRI2xkCPRwxrqN
+	 97l1xMVbAaeXuCxM8FWuvBv60OuXNUGdE2Zi0mRv1lDpZ+GCtnylf1Em5UTozDUqRrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354931;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZqLdAsNbrnXRDpopsSNgNOPJVVyCcHSkkduwZPR/hwI=;
-	b=W54Kt594+U7AC4leCdEb3d7g3RFqRSns6keCo5mpI7bhXHwxiRS+fUT+ZQugAlqSEFC9
-	 tcp/CnJ3r4mWCyJYsOB1KeQakzPpWewbpCAgON6g19A8yAsPp6nMlEQOwLCRviq4M6/Se
-	 b/iSTgZj34H5w/HzC+7q0fBIUR5IlBrvL9pOeKpTg/6HYYiGzfD1elVHtoXYSmvPeiwhE
-	 4ffFC7rz4JZsMPKm+AXqTbU/XN9bbssyVW2nodykTPNF11fKFHKdWn2PXW45A1nlQcyOr
-	 nWs0V/OAlkQQuQMmGYJTt9xhwBfkkhxt9w0VsbQeuQ3pl9YzCKjxThDPSVmkMp1b6YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355019;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=3hFHlO8UT8u9OGe4GjJ9vHi1OUP3sc2WA/zBtEgvo04=;
+	b=Xu17QctRz/FDg/dreMy0lVJdN9amBFtSjOugakcgz4AzWKPYWV5SjNkfcSmQvC8bwFVk
+	 MUJM4rsFZN/gA1+0OH4nr1wCX+7tQp7hSQ1hja3Vdq28Mb+ZsySPrPjNa1r0gWJdvnFQn
+	 KAP9TcDo2gWfQ5UX7L8CIAemBKybU9+MwcjhPxoo9GMEmcWPpUYhaNlI7jmvYkMd4wbxj
+	 J1Xzz8ANj9qK8hL8PKlnzJXWDAkSJO1x2pPAuxj9RIlKEWtIfAzajRCgfgQod+uhxpXLv
+	 7HhbANA9/HqBH8gZUq4tY7YRfzYa8cGd1L9DnyC06l+qtKAqlnZcEIo9S0NrahGzb/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fTiDkG6X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZtfw7AV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4DA9606A322;
-	Fri,  4 Dec 2026 03:28:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E16ED606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:30:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fTiDkG6X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 468CD1F0092C;
-	Fri,  4 Dec 2026 03:28:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796354931;
-	bh=ZqLdAsNbrnXRDpopsSNgNOPJVVyCcHSkkduwZPR/hwI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fTiDkG6XF6tJ71d6c/3gT89NuKikZGFElx0PgSO1mKxMAiiOCuJbNidj+yT9w3ImC
-	 7aFjRVM4LW0BJCuCNyroZxkuho4QJJ7ObyrvlIyDOAScDrySy8t7r36/An5VdNMRFH
-	 alVnee2iAMlpXNy8hrOGPI1BGE7TD2OOOKDt7Vx4=
-Date: Thu, 3 Dec 2026 22:00:24 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Slawomir Stepien <sst@poczta.fm>
-Cc: jiashengjiangcool@gmail.com, yun.zhou@windriver.com,
-	zzzccc427@gmail.com, bigeasy@linutronix.de, nab@linux-iscsi.org,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+2799146a53c356f8017d@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] usb: gadget: f_tcm: take the TPG in tcm_bind()
- instead of tcm_alloc()
-Message-ID: <2026120307-debatable-unburned-a562@gregkh>
-References: <20261123142513.204652-1-sst@poczta.fm>
- <20261123142513.204652-4-sst@poczta.fm>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZtfw7AV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF4821F000C2;
+	Fri,  4 Dec 2026 03:30:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796355018;
+	bh=3hFHlO8UT8u9OGe4GjJ9vHi1OUP3sc2WA/zBtEgvo04=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=PZtfw7AVwX42Dm/6V41eLpg0YeiuRuO9moe/tEGqEvWg4GkkNKS1SE/JPPaV1lEno
+	 4c7RypGz3xQotipbTSK45Zr7FhaVtzDa80plzrSdNMOJlYkyIwoLuYEYRqJ+THtwvp
+	 ES8AD2XVsh82+xKn7kw80ID1dCb86Y+/MUS7ho0eXD2vLJGvzAZtelHVAGVDtiG3NM
+	 DvMfJ2acItrPbYtyrhnAoM0lU+59oQ4VkELJCSHYaDN3KmmRr+U1DOjCjJjJ9zWRfY
+	 gLI6dwLiNZ9diWWwryssI6OVq80AQ6ilVeYIAXhmuq5LfQHBxD491nvcEkTu3UXKOY
+	 98T4KapqyF7UQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Filip Balluch <fballuch@redhat.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Alexander Nowlin <alexander.nowlin@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y 1/2] i40e: fix freeing of TX rings on RX allocation failure
+Date: Thu,  3 Dec 2026 22:30:15 -0500
+Message-ID: <20261204033007.2426837-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120210-antennae-agnostic-530f@gregkh>
+References: <2026120210-antennae-agnostic-530f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,72 +62,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123142513.204652-4-sst@poczta.fm>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 23, 2026 at 03:25:13PM +0100, Slawomir Stepien wrote:
-> tcm_alloc() runs when a TCM function is symlinked into a gadget
-> configuration. It searches tpg_instances[] for the function instance
-> and copies the TPG pointer into fu->tpg at that point, under
-> tpg_instances_lock, and fu->tpg is never updated afterwards.
-> 
-> The function and the TPG can be set up in either order. If the
-> function is linked into a configuration before the TPG directory is
-> created, fu->tpg stays NULL. Creating and enabling the TPG afterwards
-> lets tcm_bind() succeed, and the first USB request that reaches the
-> target code dereferences the NULL fu->tpg. Likewise, if the TPG is
-> removed (the previous patch detaches the gadget first) and a new one
-> is created and enabled, the next bind keeps using the freed TPG.
-> 
-> Store the TPG in struct f_tcm_opts instead: set it in usbg_make_tpg(),
-> clear it in usbg_drop_tpg() and copy it into fu->tpg in tcm_bind().
-> opts->tpg cannot change while the function is bound: tcm_bind() only
-> runs for an enabled TPG, and usbg_drop_tpg() detaches the gadget before
-> clearing it. No extra locking or reference counting is needed.
-> 
-> With fu->tpg no longer set in tcm_alloc(), the tpg_instances[] lookup
-> there serves no purpose: f->fi already identifies the instance for the
-> item's whole lifetime. Drop it, and with it the tpg_instances_lock
-> acquisition. config_usb_cfg_link() calls tcm_alloc() with gi->lock
-> held, so this also removes the gi->lock -> tpg_instances_lock edge
-> from the following lockdep report:
-> 
->   WARNING: possible circular locking dependency detected
->   task is trying to acquire lock:
->    (tpg_instances_lock){+.+.}-{4:4}, at: tcm_alloc
->   but task is already holding lock:
->    (&gi->lock){+.+.}-{4:4}, at: config_usb_cfg_link
-> 
->   the existing dependency chain (in reverse order) is:
->   -> #2 (&gi->lock):
->          config_usb_cfg_link
->          configfs_symlink
->   -> #1 (&sb->s_type->i_mutex_key#24):
->          configfs_depend_item_unlocked
->          usbg_make_tpg
->          target_fabric_make_tpg
->          configfs_mkdir
->   -> #0 (tpg_instances_lock):
->          tcm_alloc
->          usb_get_function
->          config_usb_cfg_link
->          configfs_symlink
-> 
-> Fixes: 4bb8548df632 ("usb: gadget: f_tcm: add configfs support")
-> Cc: stable@vger.kernel.org
-> Reported-by: syzbot+2799146a53c356f8017d@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=2799146a53c356f8017d
-> Link: https://syzkaller.appspot.com/ai_job?id=51e1f189-6d91-4321-a6ba-07d4eb3cd8cd
-> Signed-off-by: Slawomir Stepien <sst@poczta.fm>
-> ---
->  drivers/usb/gadget/function/f_tcm.c | 23 ++++++++---------------
->  drivers/usb/gadget/function/u_tcm.h |  6 ++++++
->  2 files changed, 14 insertions(+), 15 deletions(-)
+From: Filip Balluch <fballuch@redhat.com>
 
-This no longer applies to my usb-testing branch.  Can you rebase and
-resend?
+[ Upstream commit 4957f668681a2e1e2dab4731d75a2c53c6017319 ]
 
-thanks,
+When ethtool -G is used to change ring buffer sizes while the interface is
+up, i40e_set_ringparam() allocates temporary TX and RX rings. If the RX
+ring allocation fails, the error path at the free_tx label incorrectly
+calls i40e_free_tx_resources(vsi->tx_rings[i]), freeing the live TX rings
+instead of the temporary tx_rings[i].
 
-greg k-h
+Since the interface is still up, the next TX completion interrupt causes
+i40e_clean_tx_irq() to dereference the freed ring descriptors, resulting in
+a NULL pointer dereference in IRQ context and a kernel panic.
+
+This can be reproduced on systems with Intel X710 NICs under memory
+pressure, where the second port's DMA allocation fails after the first port
+succeeds.
+
+Fix by freeing the temporary tx_rings[i] in the error path instead of
+the live vsi->tx_rings[i].
+
+Fixes: 74608d17fe29 ("i40e: add support for XDP_TX action")
+Signed-off-by: Filip Balluch <fballuch@redhat.com>
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Link: https://patch.msgid.link/20261113004602.129864-3-anthony.l.nguyen@intel.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: e3916fa03f4d ("i40e: avoid resetting BQL state when freeing temporary Tx rings in set_ringparam")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/net/ethernet/intel/i40e/i40e_ethtool.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
+index 9a96f67fb648f..66f46d045badb 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
+@@ -2247,7 +2247,7 @@ static int i40e_set_ringparam(struct net_device *netdev,
+ 	if (tx_rings) {
+ 		for (i = 0; i < tx_alloc_queue_pairs; i++) {
+ 			if (i40e_active_tx_ring_index(vsi, i))
+-				i40e_free_tx_resources(vsi->tx_rings[i]);
++				i40e_free_tx_resources(&tx_rings[i]);
+ 		}
+ 		kfree(tx_rings);
+ 		tx_rings = NULL;
+-- 
+2.53.0
+
