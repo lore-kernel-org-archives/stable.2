@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385977;
-	b=H133K+VaI2G+RU3/ZwnFkmeSifaPtU8TcI1j/V70gU5RXdIDNz++TluXzoF4bjluWYFu
-	 +XnKEEU6DmcxMZ0YLnh5mf8JmJAHy2QkecN8LyuqKv+5ffSJFv543Cq14XVa9hOq9N/i1
-	 2Su7/rJXNU4Shesw+uE65BvrAdZqvP68HYA6uSPN2gVSxMHbVa0CrtabR7ufYfe2bxhnH
-	 aB/U9TZGbcmO4rU3t4rMA62TN+bfSyAIWlLGCE1n/EtO1KE2XBCN/trTxLTBBwQvHFi5G
-	 I+uu3Jxa++wdU0OHiIDYQ6/yE9HAuEnbyNUMbZKAfFVPL/+lkTCg8kwTfFc8TZlvadA==
+	t=1796385979;
+	b=YBXkJGdX0Nzc6oLfL2CDm7Uam2eiCmswo7Fh6StXCUGjAnYN8K8wxTC1IlYlnDCcawir
+	 o8BCyH3m8AWCTSX6QGrUXw+MK58PSje0ri/L73u4S7/05KtCzUIVi8vjJmHjEI28lV5id
+	 bxFzTljGJVmFJTJU0IhjzivUZwhTCFwpesx5yglu0f+7X2zq9cq365FJCMwqYGAlzzZcE
+	 PrIKQkfMK+Y3GOvbPHbpQNF8gmxHnNDMpPScq9dFR+Dj/RXejGnHDDai1bd/3kHpFJjBr
+	 m5kEUauC8O/uBFfbh91kCAXD7P6eW+w40WIXD6TgBBM3F04iK4iuMppw+syjIVxE9Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385979;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CIiBdl+6EC19tzW3BhC67n/kMrQ48xkEOLlOFXJZYsk=;
-	b=BMqI1POsdONuVBj8kesxcqkrSzTfaZMn+oZfl+NNf9+wiF4fRtV2f2RdwK/Z6UZvPXrA
-	 TNrN339NdkvDSft+1oEyau7+TAAFZ+aXwGdwqh4XVenthrGyKA9ycgZtHO88Q5A+8kN35
-	 Cnydo5G/Qg9F7bSbXD9ccXnW0Uvq5ITiQIYVtIAPXzGbqbKThyzkV4xB4lmsZOlidSc5F
-	 sxd4crr4wkz3o683ryH73kEEMawUNweEmA4WQahZpTHNwnY0pJq0mG9W9bM1mFLkXJ9E2
-	 P/+Fq+LRcN26sETHW8Uqi7g7aX5ONevBD1nfuJQqCikjCl0O9ENd4NYvgnPF840jLpA==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=2NrlG3lcnoo/MKbMrHxgydvl9fOem+dHxNStPvufjuU=;
+	b=psO9nlC3LTCiZsmTijZ8aFKQL8TasnT06TwT7NoLm8Qn0hKvO3D3zxjvQRtGb4J4FqTq
+	 Jj+gEUnnVtEKX+ugW3tub/M4NVU0uixgrsGUei4A3QIiS12FzzohIdSo67Tjxz95MMUSA
+	 pVQdVeGguAMEr+DNXrpyYoU8VZzc59Bg/+EXG/VPF4zQqU7iKxidDjlOyEaobkoR4AZEA
+	 iFGhdLqnWXi0YRrYZX9g7iFgrF3MgexgKUaE+mma/RgcqiEXFhiY3NwuXClYaSaeHKB0k
+	 IWfYYzX4eNgXvOYM+rdJXLpgffgOO7isOJN+bKv5mDNV05wR5iVV0+aRV0Fa1cNUL0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VsyDHGRx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jhs+N8Q1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C3A606A332
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:06:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816B6606A32F;
+	Fri,  4 Dec 2026 12:06:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VsyDHGRx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9F8F1F00897;
-	Fri,  4 Dec 2026 12:06:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385977;
-	bh=CIiBdl+6EC19tzW3BhC67n/kMrQ48xkEOLlOFXJZYsk=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jhs+N8Q1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F24071F000C2;
+	Fri,  4 Dec 2026 12:06:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796385979;
+	bh=2NrlG3lcnoo/MKbMrHxgydvl9fOem+dHxNStPvufjuU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VsyDHGRxGrwp5uZRnMzsNHzGWviq0I+aC9SQMefrBXnUiBmHEraEmB/ZBVEfPMxf6
-	 ZSJuAPVUAvlomBwwAfjEZVFaRv3RSnhIiCANSpQy9AM3gzkU95qfVtSJP0LLPuv42i
-	 2m3xjfloPlyRHTFc9YcYNlqxLXIV2AuRZiIoLNB/B23zFTGIft8RxD5IzTHk+OOZPc
-	 j6Uzp6uW9rofkdua9PasXxnoJPsra2QMRe6PXOV4IEqvFqAXfQzNZK0479bTHPq8fp
-	 /GNVGughCcZt340iKFWyjY7fQnRzQUV3h3mPbZY1NbOvOnJoSZ01fthLmxc2fUmY7v
-	 KYChrAaouu9Yg==
-From: Sasha Levin <sashal@kernel.org>
+	b=jhs+N8Q1J8Yk/xbs3Gv16RGN1Bs8/YS9evRaqO/idmEns3Kcc3ZIunX6VTcv87woB
+	 P3obkXGFH9F9PrfqtkIQ2NqmNLQ0xjn2wv2bWJ7SmbdR2i8t9B1EntC4pPbtqQtjOi
+	 pah2Ea7uiYB90vt90/5AXJ9lA/BP399vZ2Uo8NPI=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	=?UTF-8?q?Jan=20H=C3=B6ppner?= <hoeppner@linux.ibm.com>,
+	Stefan Haberland <sth@linux.ibm.com>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 2/2] tracing/filters: Fix MATCH_END_ONLY regex matching for fixed-size strings
-Date: Fri,  4 Dec 2026 07:06:14 -0500
-Message-ID: <20261204120330.2881738-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204120330.2881738-1-sashal@kernel.org>
-References: <2026120211-rising-candy-cf98@gregkh>
- <20261204120330.2881738-1-sashal@kernel.org>
+Subject: [PATCH 6.6 0775/1167] s390/dasd: Re-initialize RCD buffer with "V1.0" before every start
+Date: Fri,  4 Dec 2026 19:03:22 +0900
+Message-ID: <20261204100722.300902296@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+References: <20261204100702.047403948@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,108 +63,205 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit b82178ad9e282e20c3f3636bde5c52143ed5b933 ]
+------------------
 
-regex_match_end() calculates string length as "len - 1", assuming @len
-is the string length including trailing '\0'. For dynamic strings
-(filter_pred_strloc) and pointer strings (filter_pchar), this assumption
-holds and allows O(1) constant-time suffix matching.
+From: Stefan Haberland <sth@linux.ibm.com>
 
-However, for fixed-size string fields (FILTER_STATIC_STRING) and "comm"
-(FILTER_COMM), the callers pass the buffer capacity rather than the
-actual string length (field->size for filter_pred_string, and
-TASK_COMM_LEN for filter_pred_comm). Because these buffers hold
-null-terminated strings (e.g. prev_comm in sched_switch holding "bash"
-in a 16-byte buffer), regex_match_end() tests against the tail of the
-buffer capacity (typically trailing '\0' padding at offset 13) rather
-than the actual string end. Consequently, suffix matching like
-comm ~ "*sh" or prev_comm ~ "*sh" fails for all strings shorter than
-the buffer capacity.
+[ Upstream commit 25cdc1f63227a1ea69a1ec823a8a860e33299169 ]
 
-Furthermore, for trace events like ftrace/print (trace_marker), the
-"buf" field is defined with size 0, denoting an unbounded NUL-terminated
-string. regex_match_end() and regex_match_end_str() return 0 when len
-is 0, causing suffix matching to fail on ftrace/print events as well.
+Under z/VM the Read Configuration Data (RCD) buffer has to start with
+EBCDIC "V1.0" to request the virtual device SNEQ that carries the
+minidisk UIT. The request and the response share the same buffer:
+CP evaluates the magic on the way out and the RCD data is written into
+the same buffer on the way back.
 
-To fix this without penalizing dynamic and pointer strings with an
-unnecessary scan on every event:
-- Introduce regex_match_end_str() using strnlen(str, len) for fixed-size
-  buffers (FILTER_COMM and FILTER_STATIC_STRING with field->size > 0).
-- Introduce regex_match_end_dynstr() using strlen(str) for unbounded
-  strings (FILTER_STATIC_STRING with field->size == 0).
+The magic is only written when the request is built and again in
+read_conf_cb() when the original request fails.
 
-Assign these match callbacks in parse_pred() when MATCH_END_ONLY is
-requested.
+Several restart paths do not run that callback:
+ - ERP use the same buffer and if the same error occurs again,
+   the ERP restarts the existing ERP request;
+   if a different error occurs, it adds another ERP request.
+   Neither re-initializes the magic.
+ - Terminated (timed out) ERP requests, killed requests and requests
+   requeued after the last path was gone are restarted without it.
+ - dasd_sleep_on_immediately() overwrites cqr->callback, so read_conf_cb()
+   never ran for dasd_eckd_read_conf_immediately(), and its fastpath
+   retries in dasd_int_handler() do not call a callback either.
 
+If such a restart succeeds, z/VM omits the virtual device SNEQ, the UID
+of that path is built without the UIT and the paths are reported as
+"Not all channel paths lead to the same device" although they lead to
+the same minidisk.
+
+Every start of a request, whatever path led to it, goes through
+dasd_start_IO(). Add an optional prepare_io function to the request
+that dasd_start_IO() calls before every start of the request and of
+its ERP requests, and use it to write the magic for RCD requests.
+
+The ERP handling stays unchanged. read_conf_cb() is no longer needed
+and is removed, which also gets rid of its memset() that only cleared
+a single byte.
+
+Fixes: 5915a873fcb1 ("[S390] dasd: re-initialize read_conf buffer for retries")
 Cc: stable@vger.kernel.org
-Fixes: a3291c14ecf0 ("tracing/filters: Fix MATCH_END_ONLY filter matching")
-Fixes: 10f20e9f9da9 ("tracing: Have zero size length in filter logic be full string")
-Link: https://patch.msgid.link/179323785497.740114.7643531772387726730.stgit@devnote2
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Reviewed-by: Jan Höppner <hoeppner@linux.ibm.com>
+Signed-off-by: Stefan Haberland <sth@linux.ibm.com>
+Link: https://patch.msgid.link/20261112102608.1057852-3-sth@linux.ibm.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ sashal: used phys_to_virt(ccw->cda), as read_conf_cb() does on this tree, instead of dma32_to_virt(), and kept the old misspelled dasd_sleep_on_immediatly() name in context. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_events_filter.c | 32 ++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ drivers/s390/block/dasd.c      |  1 +
+ drivers/s390/block/dasd_eckd.c | 52 ++++++++++++----------------------
+ drivers/s390/block/dasd_int.h  | 15 ++++++++++
+ 3 files changed, 34 insertions(+), 34 deletions(-)
 
-diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-index 194116bf0c1ed..22b2bbc80eb7c 100644
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -940,6 +940,30 @@ static int regex_match_end(char *str, struct regex *r, int len)
- 	return 0;
+diff --git a/drivers/s390/block/dasd.c b/drivers/s390/block/dasd.c
+index 7ec6e9f5d815a..b27a1bdc759b8 100644
+--- a/drivers/s390/block/dasd.c
++++ b/drivers/s390/block/dasd.c
+@@ -1390,6 +1390,7 @@ int dasd_start_IO(struct dasd_ccw_req *cqr)
+ 		cqr->status = DASD_CQR_ERROR;
+ 		return -EIO;
+ 	}
++	dasd_start_IO_prepare(cqr);
+ 	cqr->startclk = get_tod_clock();
+ 	cqr->starttime = jiffies;
+ 	cqr->retries--;
+diff --git a/drivers/s390/block/dasd_eckd.c b/drivers/s390/block/dasd_eckd.c
+index 1203ff733a107..6d5bd4ec4c761 100644
+--- a/drivers/s390/block/dasd_eckd.c
++++ b/drivers/s390/block/dasd_eckd.c
+@@ -815,20 +815,29 @@ static int dasd_eckd_compare_path_uid(struct dasd_device *device,
+ 	return memcmp(&device_uid, &path_uid, sizeof(struct dasd_uid));
  }
  
-+static int regex_match_end_str(char *str, struct regex *r, int len)
++/*
++ * The RCD buffer has to start with EBCDIC "V1.0" to show support for
++ * virtual device SNEQ. The RCD data is written into the same buffer, so
++ * a failed attempt may already have overwritten the magic. Re-initialize
++ * it before every start, including restarts by ERP requests.
++ */
++static void dasd_eckd_rcd_prepare_io(struct dasd_ccw_req *cqr)
 +{
-+	int slen;
++	struct ccw1 *ccw = cqr->cpaddr;
++	__u8 *rcd_buffer = phys_to_virt(ccw->cda);
 +
-+	if (len < r->len)
-+		return 0;
-+
-+	slen = strnlen(str, len);
-+	if (slen >= r->len &&
-+	    memcmp(str + slen - r->len, r->pattern, r->len) == 0)
-+		return 1;
-+	return 0;
++	rcd_buffer[0] = 0xE5;
++	rcd_buffer[1] = 0xF1;
++	rcd_buffer[2] = 0x4B;
++	rcd_buffer[3] = 0xF0;
 +}
 +
-+static int regex_match_end_dynstr(char *str, struct regex *r, int len)
-+{
-+	int slen = strlen(str);
-+
-+	if (slen >= r->len &&
-+	    memcmp(str + slen - r->len, r->pattern, r->len) == 0)
-+		return 1;
-+	return 0;
-+}
-+
- static int regex_match_glob(char *str, struct regex *r, int len)
+ static void dasd_eckd_fill_rcd_cqr(struct dasd_device *device,
+ 				   struct dasd_ccw_req *cqr,
+ 				   __u8 *rcd_buffer,
+ 				   __u8 lpm)
  {
- 	return glob_match_len(r->pattern, str, len) ? 1 : 0;
-@@ -1540,10 +1564,18 @@ static int parse_pred(const char *str, void *data,
+ 	struct ccw1 *ccw;
+-	/*
+-	 * buffer has to start with EBCDIC "V1.0" to show
+-	 * support for virtual device SNEQ
+-	 */
+-	rcd_buffer[0] = 0xE5;
+-	rcd_buffer[1] = 0xF1;
+-	rcd_buffer[2] = 0x4B;
+-	rcd_buffer[3] = 0xF0;
  
- 		if (field->filter_type == FILTER_COMM) {
- 			pred->fn_num = FILTER_PRED_FN_COMM;
-+			if (pred->regex->match == regex_match_end)
-+				pred->regex->match = regex_match_end_str;
+ 	ccw = cqr->cpaddr;
+ 	ccw->cmd_code = DASD_ECKD_CCW_RCD;
+@@ -845,33 +854,10 @@ static void dasd_eckd_fill_rcd_cqr(struct dasd_device *device,
+ 	cqr->retries = 256;
+ 	cqr->buildclk = get_tod_clock();
+ 	cqr->status = DASD_CQR_FILLED;
++	cqr->prepare_io = dasd_eckd_rcd_prepare_io;
+ 	set_bit(DASD_CQR_VERIFY_PATH, &cqr->flags);
+ }
  
- 		} else if (field->filter_type == FILTER_STATIC_STRING) {
- 			pred->fn_num = FILTER_PRED_FN_STRING;
- 			pred->regex->field_len = field->size;
-+			if (pred->regex->match == regex_match_end) {
-+				if (!field->size)
-+					pred->regex->match = regex_match_end_dynstr;
-+				else
-+					pred->regex->match = regex_match_end_str;
-+			}
+-/*
+- * Wakeup helper for read_conf
+- * if the cqr is not done and needs some error recovery
+- * the buffer has to be re-initialized with the EBCDIC "V1.0"
+- * to show support for virtual device SNEQ
+- */
+-static void read_conf_cb(struct dasd_ccw_req *cqr, void *data)
+-{
+-	struct ccw1 *ccw;
+-	__u8 *rcd_buffer;
+-
+-	if (cqr->status !=  DASD_CQR_DONE) {
+-		ccw = cqr->cpaddr;
+-		rcd_buffer = phys_to_virt(ccw->cda);
+-		memset(rcd_buffer, 0, sizeof(*rcd_buffer));
+-
+-		rcd_buffer[0] = 0xE5;
+-		rcd_buffer[1] = 0xF1;
+-		rcd_buffer[2] = 0x4B;
+-		rcd_buffer[3] = 0xF0;
+-	}
+-	dasd_wakeup_cb(cqr, data);
+-}
+-
+ static int dasd_eckd_read_conf_immediately(struct dasd_device *device,
+ 					   struct dasd_ccw_req *cqr,
+ 					   __u8 *rcd_buffer,
+@@ -891,7 +877,6 @@ static int dasd_eckd_read_conf_immediately(struct dasd_device *device,
+ 	clear_bit(DASD_CQR_FLAGS_USE_ERP, &cqr->flags);
+ 	set_bit(DASD_CQR_ALLOW_SLOCK, &cqr->flags);
+ 	cqr->retries = 5;
+-	cqr->callback = read_conf_cb;
+ 	rc = dasd_sleep_on_immediatly(cqr);
+ 	return rc;
+ }
+@@ -929,7 +914,6 @@ static int dasd_eckd_read_conf_lpm(struct dasd_device *device,
+ 		goto out_error;
+ 	}
+ 	dasd_eckd_fill_rcd_cqr(device, cqr, rcd_buf, lpm);
+-	cqr->callback = read_conf_cb;
+ 	ret = dasd_sleep_on(cqr);
+ 	/*
+ 	 * on success we update the user input parms
+diff --git a/drivers/s390/block/dasd_int.h b/drivers/s390/block/dasd_int.h
+index fa5e070fd0c1c..739e696f82262 100644
+--- a/drivers/s390/block/dasd_int.h
++++ b/drivers/s390/block/dasd_int.h
+@@ -176,6 +176,8 @@ struct dasd_ccw_req {
+ 	void *data;			/* pointer to data area */
+ 	struct irb irb;			/* device status in case of an error */
+ 	struct dasd_ccw_req *refers;	/* ERP-chain queueing. */
++	/* optional prepare function called before every start_io, must not sleep */
++	void (*prepare_io)(struct dasd_ccw_req *cqr);
+ 	void *function; 		/* originating ERP action */
+ 	void *mem_chunk;
  
- 		} else if (field->filter_type == FILTER_DYN_STRING) {
- 			pred->fn_num = FILTER_PRED_FN_STRLOC;
+@@ -846,6 +848,19 @@ static inline void *dasd_get_callback_data(struct dasd_ccw_req *cqr)
+ 	return cqr->callback_data;
+ }
+ 
++/*
++ * Walk down the ERP chain to the original CQR and call its
++ * prepare_io function if set.
++ */
++static inline void dasd_start_IO_prepare(struct dasd_ccw_req *cqr)
++{
++	/* ERP requests use the prepare function of the original request */
++	while (cqr->refers)
++		cqr = cqr->refers;
++	if (cqr->prepare_io)
++		cqr->prepare_io(cqr);
++}
++
+ /* externals in dasd.c */
+ #define DASD_PROFILE_OFF	 0
+ #define DASD_PROFILE_ON 	 1
 -- 
 2.53.0
+
+
 
