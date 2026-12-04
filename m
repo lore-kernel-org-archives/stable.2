@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796345973;
-	b=f9PKKIczklw1ctd+86dAa3OEJjPEH044nh10WoQdpoZ4a49rcvi+4o8NQLUrgbRwCGtu
-	 JK7T2sYDnPPBP+VQu/uIT1iW73sQ5TKR0t2KaT0kHlOrGG73yL8FAgPEvoIjPGMYcD0BD
-	 2o4vYjx1NxJAVvNYfIBw/mFq5+WlkHTXd+t5XfmJG09on454iVHBdiBNXo/8DXeg9CC+B
-	 i4ALQWlhjOMsO+KB1NOPTLULw/mG3Ms7OkbXUGN5ARt0YFQzG5KmUTHdS3lEYMsUbNszh
-	 gMn7nTGju/obXv5tHs4ssdT2JC/DPW7GeCA1JrFIrRLQSCl0pp+3lL91R3S5zTLaUzQ==
+	t=1796346068;
+	b=wPrnS7hjKe6tdUAL3B3tBXfBtYVm7oDFrydISeTRqMshRcUirkz+6IL3ZF4cp/Q6pSbw
+	 wELqSIZ6d7JLuQ79A07EViFnR8nhPlO2/Ad/9sFQmYk1Qf4K6Ua46l5ZeNJI0cG0a5ZWA
+	 pzi4G537weyp6rqWKHcxlNhzSsJSRl2v4K/1NOXlMY+iObbhOzBSsDIcBgsy+79bnCpum
+	 N2dfBxMu594YRGG506lUm6bz8hhRAuawE47MeRmoszpDn0B1DI0QJ4CujvIzzySDQZMV2
+	 K2235q8WTe7cvWyLYNdYVdgUIWnDNQelZepPo+5X+fVxB8GIP+/4D4+k8w+23REs1LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796345973;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=QeaULdi+XUP3AI7NzpJpd5n6FMCkNtYe8vKpsMsMhQs=;
-	b=eKoSC0Anx+/BwZ8Yn8lajx9s56HqyrBL6GjLT0mjqx5WUABJrW1IDDolzszow/SRNUhM
-	 mHwG9G9pxgpTu8/vbnlY4IfbLKR6wM8z1Hh5PSzE9x9Gas5w+27ulPHGS7FTFxIbe95BV
-	 wPvAQMAYf5KQt5d13VT8RZriPvv+lvL2uMpmS8tSJkK114x1HQPKlSrPZiVhtsgwx8ijM
-	 RLo3uNbqEnxvL73SP3w+0AWQJMz6l/E8I1lXD1cjEZy7amcxhC2dFgrqDKjA5TpwfH26i
-	 dh1sjgXZn9c5ZCWDUL2maB/62AmvVQJ9IARsyjFIzn+IPKs3UrRJGR8SzX7fdUngM7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796346068;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=pYGQ5raQeY4Lxqblukwe0X83TbqRCZaggWvfu25R89I=;
+	b=RvfKmClcKtH6fGxbL5JKFhs63mcPGuM0I0roA8vrIqjuP9UhuNcoYE3FWOcMSWuUqX7u
+	 2f3TSV/jHOU4cVkgbilxiI2raaKxZE4GELiuetO9KXr3gfwVM79O7NQoU7CkILvp7Yu4k
+	 wlFeyZc6+n6+oxGc0epxQfBzmgiWln+inEHhllQ690irXZ/DrMGpzoOdx5LaRDFJ9pAWT
+	 RtRqVIKQJeK1SCfZ3BOE+3Ao4Gh315jdd5xDWzWxie3Y/nJ74/0Pktil2NL2l7QvEDxkw
+	 XooAchRuGAIwrNsBG6PUvFyZolwzgGjQLnAPfxDf8B6KTS0RFGVD91+fje8ixdWLM9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBpGXQh0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vm98WT3u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55521606A322;
-	Fri,  4 Dec 2026 00:59:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A0EA606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:01:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBpGXQh0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519DB1F000CE;
-	Fri,  4 Dec 2026 00:59:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vm98WT3u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8E8D1F000C2;
+	Fri,  4 Dec 2026 01:01:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796345972;
-	bh=QeaULdi+XUP3AI7NzpJpd5n6FMCkNtYe8vKpsMsMhQs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TBpGXQh0CZ+wocqPHC2qBrMZiDn5XZzws22eJZwlKf188zivOmnSI1eKzpt8P+7zc
-	 y9kaKtG3rofRGi+Z+jVTwoIQEMwiGzfU2keCqDE9kiq0hv+dPFPFfivJ3mvEKmfbBE
-	 yMwSnRCSSYf+3BDZaTCyBqSKkzFJCW79aJRJTtVZCanJyC5Wz+wuTR3NflbFq5KRIs
-	 tUJMoV4b1Pek1sq3qJhCYVi090CauR0pecnrCMXxjtroJCA77WBCzWXLCXkNnOjWaW
-	 NDTfZScEz7PDwjrmdL8x2bcom7TPwS0yMN1FBvh1i9I+M3EZKEUzyovoC5EVhlxKor
-	 956mzt2SCAiqg==
-Message-ID: <5acbd3b6c34460f180cd793d0d27d64f330a55a4.camel@kernel.org>
-Subject: Re: [PATCH net v3] net/rds: tcp: bound the memory held for an
- incoming message
-From: Allison Henderson <achender@kernel.org>
-To: weidongw@illinois.edu, Andy Grover <andy.grover@oracle.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org, 
- rds-devel@oss.oracle.com, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org,  Zijie Zhao <zijie4@illinois.edu>
-Date: Thu, 03 Dec 2026 17:59:31 -0700
-In-Reply-To: <20261201-h047-send-v3-1-a70043d448b1@illinois.edu>
-References: <20261201-h047-send-v3-1-a70043d448b1@illinois.edu>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	s=k20260515; t=1796346067;
+	bh=pYGQ5raQeY4Lxqblukwe0X83TbqRCZaggWvfu25R89I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Vm98WT3u2P0SPHZG54TDsz7CGgmkMsfPGq3P4tLxwSK1JiPcRgptrxdyiR54vGeHx
+	 F37bIiZLDg5KhRttxRHem7kckxNt9S60QzjkwtyZ+DJZnVnjtyvsVjDhkx0ILWZTip
+	 pfblf5ruu4ZQLqOuhR/FZmP04ABafKwtZuGoivf3bTwugt5ZhLwkTyIpzYBe9gFzTP
+	 S8yuGCymMJ1ueL59riyluHp7KMS4e0hB9B7aQS+97BYZHva6HuRGt0/uV9JSIpnUlg
+	 NKhQaq3Y85X5efmtHN9L8rq8YWdAv0aR1JifqzTG2CNT4BnIlR5G7ePI21WWOVFOkw
+	 LqQdP0rp6oNsQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Davey Hughes <davidralphhughes@gmail.com>,
+	Harry Wentland <harry.wentland@amd.com>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] drm/amd/display: Keep FreeSync flip timing across plane resets
+Date: Thu,  3 Dec 2026 20:01:05 -0500
+Message-ID: <20261204005954.1567510-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120212-breeder-morse-452c@gregkh>
+References: <2026120212-breeder-morse-452c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,184 +61,97 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue, 2026-12-01 at 23:23 -0600, Weidong Wang via B4 Relay wrote:
-> From: Weidong Wang <weidongw@illinois.edu>
->=20
-> rds_tcp_data_recv() queues pskb_extract() clones on the incoming
-> message until h_len bytes, taken from the peer's header, have arrived.
-> The clones are not charged to the socket, so a peer can make the
-> receiver hold up to 4 GiB by announcing a large h_len, or over 1 GiB
-> for a 1 MiB message sent one byte per segment, as each clone keeps the
-> truesize of the skb it was cut from.
->=20
-> Drop the connection when h_len exceeds RDS_MAX_MSG_SIZE, the limit
-> rds_sendmsg() enforces since v4.11, and discard the rest of the stream
-> until shutdown. Copy, rather than clone, pieces smaller than a quarter
-> of their skb's truesize, appending to a linear skb until it is full, so
-> that a message holds at most about four times its size.
->=20
-> Found by an AI code review agent and reproduced under QEMU. The fix and
-> changelog were drafted with AI assistance (Claude), then reviewed and
-> tested by the submitter.
->=20
-> Fixes: 70041088e3b9 ("RDS: Add TCP transport to RDS")
-> Cc: stable@vger.kernel.org
-> Cc: Zijie Zhao <zijie4@illinois.edu>
-> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+From: Davey Hughes <davidralphhughes@gmail.com>
 
-I think this version looks good.  Thanks Weidong!
-Reviewed-by: Allison Henderson <achender@kernel.org>
+[ Upstream commit fff46a322847a54cf11d5af3d7fc7fa07bc71b29 ]
 
-> ---
-> Tested under QEMU with KASAN: a 1 MiB message sent one byte per segment
-> held 1239 MiB with v2; with v3 it is delivered intact at normal memory
-> use. The RDS selftests (-T tcp) pass. The reproducer can be shared on
-> request (AI-found issue).
->=20
-> Changes in v3:
-> - Also copy small pieces instead of cloning them (reported by Sashiko).
->   A truesize limit that drops the connection would also drop valid
->   messages, e.g. with a small MSS or 64 KiB pages. New subject.
-> - Link to v2: https://patch.msgid.link/20261125-h047-send-v2-1-b29031cf6b=
-93@illinois.edu
->=20
-> Changes in v2:
-> - Drop the connection once, then discard the rest of the stream, so
->   that the shutdown is not held up (reported by Sashiko). Allison's
->   Reviewed-by is not carried over.
-> - Link to v1: https://patch.msgid.link/20261111-h047-send-v1-1-2727a38dbf=
-cd@illinois.edu
-> ---
->  net/rds/tcp.h      |  1 +
->  net/rds/tcp_recv.c | 66 ++++++++++++++++++++++++++++++++++++++++++++++++=
-+-----
->  2 files changed, 61 insertions(+), 6 deletions(-)
->=20
-> diff --git a/net/rds/tcp.h b/net/rds/tcp.h
-> index 39c86347188c..2bdff97c815b 100644
-> --- a/net/rds/tcp.h
-> +++ b/net/rds/tcp.h
-> @@ -22,6 +22,7 @@ struct rds_tcp_net {
->  struct rds_tcp_incoming {
->  	struct rds_incoming	ti_inc;
->  	struct sk_buff_head	ti_skb_list;
-> +	bool			ti_tail_copy;	/* last skb is a copy, can be appended to */
->  };
-> =20
->  struct rds_tcp_connection {
-> diff --git a/net/rds/tcp_recv.c b/net/rds/tcp_recv.c
-> index ffe843ca219c..372218e5ab76 100644
-> --- a/net/rds/tcp_recv.c
-> +++ b/net/rds/tcp_recv.c
-> @@ -147,6 +147,15 @@ static void rds_tcp_cong_recv(struct rds_connection =
-*conn,
->  	rds_cong_map_updated(map, ~(u64) 0);
->  }
-> =20
-> +/*
-> + * A clone made by pskb_extract() keeps the truesize of the skb it is cu=
-t
-> + * from, however few bytes it holds, and none of it is charged to a sock=
-et.
-> + * Pieces smaller than a quarter of that are copied instead, and once a
-> + * copy has started, data is appended to it until it is full. A message
-> + * then holds at most about four times its size.
-> + */
-> +#define RDS_TCP_MAX_CLONE_RATIO	4
-> +
->  struct rds_tcp_desc_arg {
->  	struct rds_conn_path *conn_path;
->  	gfp_t gfp;
-> @@ -189,6 +198,7 @@ static int rds_tcp_data_recv(read_descriptor_t *desc,=
- struct sk_buff *skb,
->  			 * we've already serialized at a higher level.
->  			 */
->  			skb_queue_head_init(&tinc->ti_skb_list);
-> +			tinc->ti_tail_copy =3D false;
->  		}
-> =20
->  		if (left && tc->t_tinc_hdr_rem) {
-> @@ -210,20 +220,64 @@ static int rds_tcp_data_recv(read_descriptor_t *des=
-c, struct sk_buff *skb,
->  					be32_to_cpu(tinc->ti_inc.i_hdr.h_len);
->  				tinc->ti_inc.i_rx_lat_trace[RDS_MSG_RX_START] =3D
->  					local_clock();
-> +				/*
-> +				 * The payload is queued on tinc until the
-> +				 * whole message has arrived, so a peer must
-> +				 * not announce more than a sender is allowed
-> +				 * to send.
-> +				 */
-> +				if (tc->t_tinc_data_rem > RDS_MAX_MSG_SIZE)
-> +					rds_conn_path_drop(cp, false);
->  			}
->  		}
-> =20
-> +		/*
-> +		 * After an oversized header the connection is being dropped:
-> +		 * consume and discard the rest of the stream until it is shut
-> +		 * down, so that the receive queue drains and the shutdown is
-> +		 * not held up.
-> +		 */
-> +		if (!tc->t_tinc_hdr_rem &&
-> +		    tc->t_tinc_data_rem > RDS_MAX_MSG_SIZE) {
-> +			left =3D 0;
-> +			break;
-> +		}
-> +
->  		if (left && tc->t_tinc_data_rem) {
->  			to_copy =3D min(tc->t_tinc_data_rem, left);
-> =20
-> -			clone =3D pskb_extract(skb, offset, to_copy, arg->gfp);
-> -			if (!clone) {
-> -				desc->error =3D -ENOMEM;
-> -				goto out;
-> +			/* unreadable (devmem) frags can only be cloned */
-> +			clone =3D skb_peek_tail(&tinc->ti_skb_list);
-> +			if (skb_frags_readable(skb) &&
-> +			    ((tinc->ti_tail_copy && skb_tailroom(clone)) ||
-> +			     skb->truesize > RDS_TCP_MAX_CLONE_RATIO * to_copy)) {
-> +				if (!tinc->ti_tail_copy || !skb_tailroom(clone)) {
-> +					clone =3D alloc_skb(min_t(size_t,
-> +								tc->t_tinc_data_rem,
-> +								SKB_MAX_ORDER(0, 0)),
-> +							  arg->gfp);
-> +					if (!clone) {
-> +						desc->error =3D -ENOMEM;
-> +						goto out;
-> +					}
-> +					skb_queue_tail(&tinc->ti_skb_list, clone);
-> +					tinc->ti_tail_copy =3D true;
-> +				}
-> +				to_copy =3D min_t(size_t, to_copy,
-> +						skb_tailroom(clone));
-> +				skb_copy_bits(skb, offset,
-> +					      skb_put(clone, to_copy), to_copy);
-> +			} else {
-> +				clone =3D pskb_extract(skb, offset, to_copy,
-> +						     arg->gfp);
-> +				if (!clone) {
-> +					desc->error =3D -ENOMEM;
-> +					goto out;
-> +				}
-> +				skb_queue_tail(&tinc->ti_skb_list, clone);
-> +				tinc->ti_tail_copy =3D false;
->  			}
-> =20
-> -			skb_queue_tail(&tinc->ti_skb_list, clone);
-> -
->  			rdsdebug("skb %p data %p len %d off %u to_copy %zu -> "
->  				 "clone %p data %p len %d\n",
->  				 skb, skb->data, skb->len, offset, to_copy,
->=20
-> ---
-> base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
-> change-id: 20261110-h047-send-52025d442823
->=20
-> Best regards,
-> -- =20
-> Weidong Wang <weidongw@illinois.edu>
->=20
->=20
+dm_update_plane_state() replaces the DC plane with a newly allocated one
+whenever the plane is reset. The new plane's flip timing is zero, and
+mod_freesync_handle_preflip() runs before DC stores the new plane's
+first flip timestamp, so FreeSync takes the 32-bit microsecond timestamp
+itself as the last render time: the monotonic clock modulo about 71.6
+minutes.
+
+On a panel with below-the-range compensation (BTR), that engages BTR and
+pins the frame time at the BTR mid-point (13.447 ms on a 48-165 Hz
+panel). A panel without BTR (max refresh below twice the min) goes
+through the fixed refresh path instead and locks to its max refresh
+after six frames.
+
+It takes a reset on every flip to keep the panel there, and color
+management changes reset the plane. DRM sets color_mgmt_changed whenever
+a color property is given a different blob, even one with the same
+contents, and KWin 6.8.1 with HDR enabled and its color accuracy setting
+at "Prefer efficiency" sets a new GAMMA_LUT blob on every commit
+(current KWin master no longer does). Plane resets for CRTC color
+changes, added by
+commit 7316c4ad2996 ("drm/amd/display: Reset planes for color management
+changes"), and later for plane color properties and colorops, made this
+reachable on every flip.
+
+Copy the flip timing from the old DC plane into the new one when the
+plane stays on the same CRTC. Do it in amdgpu_dm_commit_planes() before
+the preflip, after drm_atomic_helper_wait_for_dependencies() has waited
+for the previous commit, so the copy holds that commit's flip and does
+not race with DC writing it. This covers both the BTR and the fixed
+refresh path. A plane that is newly enabled or moved to another CRTC
+still starts without history.
+
+Fixes: 180db303ff46 ("drm/amd/display: Add below the range support for FreeSync")
+Reviewed-by: Harry Wentland <harry.wentland@amd.com>
+Signed-off-by: Davey Hughes <davidralphhughes@gmail.com>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 4acf82d2a2dcca2d7df8649ecafb3da6c1245003)
+Cc: stable@vger.kernel.org
+[ sashal: Kept this tree's struct drm_atomic_state signature instead of struct drm_atomic_commit, and adjusted the helper's neighbouring context lines to match the older function declarations and color-management check. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+index 8124d554431f6..789211b66b5d5 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -9837,6 +9837,25 @@ static void dm_arm_vblank_event_pre_programming(struct amdgpu_crtc *acrtc,
+ 		drm_crtc_vblank_get(&acrtc->base);
+ }
+ 
++/*
++ * FreeSync times each frame from the plane's previous flip, and a plane
++ * reset gives the new DC plane zeroed flip timing, so copy it over. Do
++ * this at commit time, not in atomic check: by then the previous commit
++ * has finished writing it.
++ */
++static void
++dm_plane_inherit_flip_time(struct dc_plane_state *dc_plane_state,
++			   struct drm_plane_state *old_plane_state,
++			   struct drm_plane_state *new_plane_state)
++{
++	struct dc_plane_state *old_dc_plane_state =
++		to_dm_plane_state(old_plane_state)->dc_state;
++
++	if (old_dc_plane_state && old_dc_plane_state != dc_plane_state &&
++	    old_plane_state->crtc == new_plane_state->crtc)
++		dc_plane_state->time = old_dc_plane_state->time;
++}
++
+ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
+ 				    struct drm_device *dev,
+ 				    struct amdgpu_display_manager *dm,
+@@ -9936,6 +9955,9 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
+ 		if (!dc_plane)
+ 			continue;
+ 
++		dm_plane_inherit_flip_time(dc_plane, old_plane_state,
++					   new_plane_state);
++
+ 		bundle->surface_updates[planes_count].surface = dc_plane;
+ 		if (new_pcrtc_state->color_mgmt_changed) {
+ 			bundle->surface_updates[planes_count].gamma = &dc_plane->gamma_correction;
+-- 
+2.53.0
 
