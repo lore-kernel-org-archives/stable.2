@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796352509;
-	b=2kFswErvaqtSQZtVonhT3y6IF1MILbVc5VUghjZjRg82YTUNDXZijB/AlJMlYbTN+ILO
-	 eEByhNZu+LL1rWf3Yq6dGlCo6viGT6vf/bfa5V0J/8EVThvcQ6ERWwEG+PWi9zc4Xc8T7
-	 mWygyS6u7QDXqQTIdLxe5b2AgKBovbi5MuxMHe7O2UflGl0EXQaXwFBft372/KAZKn0KR
-	 TJVexcz41wjqHzRMNABjErZPL4YjNjSfAKhkIvfAXbq6ZIaT/p4vKP/u8Vg5+HnGzzydW
-	 u1pQZ4VYLm6Tu7ON1d1zipvP/P4T9Y5ek6nwiTnY2GQ1Bhf70T7Y41Llp88HgIu/a/Q==
+	t=1796352752;
+	b=5tOyPkYA0q3ZSdyqUcDvVeXiJOPZIqvVe7iWsjQt9hgPajA0b9W6x3QSsUCqv55VLYMw
+	 GbPDVkxacWqQ3x6aaFHS4OUOSVsEyRmnsoflqZseu5AzsBgWxpHM+x8zJeWN8jpIbRhst
+	 3UfiMzuRG7HDQEXMu6y/UB/1+hiVeYIshpltYL+ENR+mMu+YaenCKGtPVgebhjqyE1jAx
+	 s1kX5V2OBUZaEq9u7JssaKWbwtYlsaw+sP/a3NWtwUSTE5JEo6MLhugEPsbFhZ1X9DqK6
+	 Q+vYZ47Ey3wjvlnFhZjpy9TFBXkIr7p6KaSjDUEt9kHv1O5vjP3qZ6zREDSAOoTqnHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796352509;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352752;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=s9GdOT1KGYx3X2NrITQXGtzG8D1AHxS0bXZXH7JrQXs=;
-	b=iieOQ2Ri+ZJVXf2KNNTlFxg7ybKLoVPZ4HcDaIebNq8qvfswZ/3LneNnZNyRywmj8Fov
-	 5KdcHljl/1LukVupUq0z2FZaYwBu3KaUGwZ/0FT/a9dCRRU4A5KL88E1fw007GiqiL7VR
-	 Vkcp1HImrYRFdcq0iQ9WAOvvsov9qn5K05u2qCTu3ee5q2wrgZ0baVc4vKOH26V80hpKa
-	 LrueDO1rRdsNqjp4lBOA4IRbuydBVDEmDM8nWtNzCQbcbOBhA72z4BGzBEWMoGIfTueik
-	 NqFEQe4/7sT5Q3VrkrLJeLR6YgsXBAm0KPlwGeK5BOgjilaaXqmgx1dJGXyiWMwMqTA==
+	bh=FNuh0DQSiMqtPS1rckckqETT5Pgg50LAmdwW5mbw088=;
+	b=SyfRQN0N+uA2OUORW1Jw8LGhQEMPbcbx77tGeLSFbJZ6rO124sixDUJuoxKHWup+rld1
+	 3uFia3sgFdWBy09vJp7LyEmebsYgpeKIm1IRfnRuVDmL2900tR1LfvoZS3aUyqJ+Gypc6
+	 sezOGneYagsNKhcuLnWwQly6v0gOg8fMkzyR3TudHqlooAy4ihYIwvNxiJIP18IvnVIJM
+	 0Snenh6v4drCu/6dUEtcnfeK4XqOk89jzOvU2ttLsKYzfuP2FuFRnPb5rF/W2vwv2edQJ
+	 R7Y+AA9vvup01o6xJmEbE7y4QRL254a8Q3dYt3ep5NE5avZdrVwKCyGlX14QLL0/1rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiO5atta;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDCEOrYo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9183606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 02:48:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8049606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 02:52:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiO5atta
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE8981F000C2;
-	Fri,  4 Dec 2026 02:48:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDCEOrYo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6F281F000C2;
+	Fri,  4 Dec 2026 02:52:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796352508;
-	bh=s9GdOT1KGYx3X2NrITQXGtzG8D1AHxS0bXZXH7JrQXs=;
+	s=k20260515; t=1796352752;
+	bh=FNuh0DQSiMqtPS1rckckqETT5Pgg50LAmdwW5mbw088=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eiO5attag0FRgYDLv0Us/FsOO8S4ACm+OVVzRdA49l8PY6ujvtM+jCAHSxaeHW8rL
-	 XA8Ad3FVderHrN/W3myXJYIjJexamgUoOs+FhQnbHoLrfMN38Foyh8MeSizXh26Dv2
-	 3vjgepvJrn2zaQU7bdSf34nLjR+X8gzdW2JmLhgAftAD8u7k50VO2KGPabrfNgCjGb
-	 LZtFlJCHO1AhN53HVs74s02Iol79tV0Hf1WrAFM3Mx9mbSToiGOTQNoMU90dgJ3Em3
-	 OeHZqHuV4HezEvmM+fC1ZoB5EnbE9rLh+1aZLIBvWrnk+XTxuhb3lO76UvCy07B0Za
-	 isrstAxw5y6aw==
+	b=kDCEOrYoYElk/hLCz1eVun2SUMuO5kYA0ng7QfZM1re9wAgs9dqAzNnKCi/W6yo3u
+	 JxcHeim6md5ao4yxPXqeynUc5REpBp89h/D+ijL23VoH0v4/7nYYXmY7sbSnBiTTej
+	 ZpHaksPeubBfgT/pR9SSezkHeeahTr6C5wnznM5SwVpEUF2Pq4EOb3cOpOuPhNwPT7
+	 JUTnKNQh2wJNJtEK6ePYkqFpv8hul1q1Bl9xhZ/a+DMhkimnK9Y0K8SjF4jQ7egQDY
+	 RqSimRTgcDOZqJMz0rjqHGH/U3c6dKBs4Xt7P68Epm1RBkzQXctSgvDRE+HWrSXjHE
+	 aVOSyZFkEzXSA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Zack Rusin <zack.rusin@broadcom.com>,
 	Zero Day Initiative <zdi-disclosures@trendmicro.com>,
 	Ian Forbes <ian.forbes@broadcom.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] drm/vmwgfx: validate backup buffer size in command buffer processing
-Date: Thu,  3 Dec 2026 21:48:26 -0500
-Message-ID: <20261204024741.2285811-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] drm/vmwgfx: validate backup buffer size in command buffer processing
+Date: Thu,  3 Dec 2026 21:52:30 -0500
+Message-ID: <20261204025148.2291898-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120255-copy-dayroom-addd@gregkh>
-References: <2026120255-copy-dayroom-addd@gregkh>
+In-Reply-To: <2026120256-pants-schnapps-89b4@gregkh>
+References: <2026120256-pants-schnapps-89b4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -88,7 +88,7 @@ Closes: https://lore.kernel.org/all/BYAPR01MB38301CFC012E873340F77E3D80662@BYAPR
 Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
 Reviewed-by: Ian Forbes <ian.forbes@broadcom.com>
 Link: https://patch.msgid.link/20261027031533.2241918-1-zack.rusin@broadcom.com
-[ sashal: Replaced kmalloc_obj/kzalloc_obj with kzalloc(sizeof(*x), GFP_KERNEL) in the DX shader and streamoutput allocations, since this tree lacks the *_obj helpers. ]
+[ sashal: adapted kmalloc_obj()/kzalloc_obj() allocation helpers to the older kmalloc()/kzalloc() with sizeof and GFP_KERNEL in the shader and streamoutput hunks. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c      | 8 ++++++++
@@ -97,10 +97,10 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
  3 files changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-index 7b943e99061e6..435425f1adfa6 100644
+index 139efb1a3d898..5a462f52cd659 100644
 --- a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
 +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-@@ -1794,6 +1794,7 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
+@@ -1812,6 +1812,7 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
  {
  	struct vmw_bo *vbo;
  	void *info;
@@ -108,7 +108,7 @@ index 7b943e99061e6..435425f1adfa6 100644
  	int ret;
  
  	info = vmw_execbuf_info_from_res(sw_context, res);
-@@ -1804,6 +1805,13 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
+@@ -1822,6 +1823,13 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
  	if (ret)
  		return ret;
  
