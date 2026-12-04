@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385078;
-	b=SyUanbvjKBbqQ7vgtbsbvYpIrJ71CmVTd/3ObWjy2EtMJGgYm8ysUtNfiEQlHbXYfq7l
-	 LsO9REm1RY3Pi4OTZr6CjjNdHntp5uTI659llY7nPawJqZgC4dQuyhpXSLB8pX9oBEfY4
-	 Gsce5//2zW/yR4W+mfqzYHl2PgZgHVlWByI6o/lcE+ED1xPKecvMsXWbhJRFtmVWtwzAl
-	 JpL7ySTkhjgtOXpZu874oSwhDPuyQCP3PGVLn8MdcCmuakILdg/bd+Wc1eRtyQRhnI/nZ
-	 5HMOgJQrY325d/bHVMPsSELb7YanPqBlkNOYxWmRcICpSFf2DCWckcSPO7SIropITtw==
+	t=1796385080;
+	b=ZnojTsQ1iZ7E+ZsoT12615rTgCEfObFcu6ZC9acHbaEFbKh9hI8mskp9kDCAZGhZoYc6
+	 T1Ymv3MITjeIHj//M889eSoKyNH2Z0endCZcdhPPi9AO/5qmrmKIvvr1eGbbUQKPD4o8V
+	 VSdzcuBOBz0nJEblUNyuCwBr9hqCkSC9436OHJtQXxml36byKA/xGETN/GGE3Y9/Rkx3E
+	 M5z/HGYn+/6Bx1A/9d/UoZ3Kzac2jt1NK1UcrnrBm3ldZt5O0nOX78L7tHaQdZHS7TpFI
+	 CIeN2fcnjAbn1cziXMyPUCTNetpX+GXwYWuMC71cJ4ukHuCWn+ereDq/HN4NLcFdAFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385078;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385080;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oRHiS8hg+3Z927pfJnAV7ERsm/tqqPILYs0eOLHNpvE=;
-	b=ZqG8lD/839Iz7XoC9Xjb7mjd5UfBa+jufsr/nT5OjjkjWrkrRYJXw1GHAM4O95DAH//l
-	 uZUnUNckSvTVuF9mm1+Dk9FEqwidZcDvFe0ukrJG/7ye8+nkaBj1KPUA84PpUx4YrDuO9
-	 ErlOYTQRlHDtMANC/rJLJq51e3tjHbgSrbPoHq7JPGipQL0AAb7ru2w6BZ07i48I7dcPX
-	 eXo/8bnoam/yI38cMH2zajeNJ549OKo09uDQrZGSkJkol2GfmSqSH431UsmIpa6CpC8at
-	 YJanxlxZxAAO4AsjQY+9JAderkqT+017Ou9ICw64cglw+yEgUdgk93SCfJOoFcfIanA==
+	bh=r0YRiYQXFAYbMfkOr41QOLToOzanYWr5feBSdGdoJHs=;
+	b=wdu1uUhHgXzU4fr42PKnopGkEB0THnmH0qdcvczXF54z9kFW3Z5j/91LCqMlLosYDnPJ
+	 n2fP/g7Ua2ykVIHJ+oKw86WEy3pW+MAxysq2+Ow4ldsVEcErKTjmWnStD//i6eLH9FWWH
+	 aO4w7t1Y+EUuujseW1GL9K7aZV51HI3v+v1osyMeHdYXZSbFSIGbCcPmLefp4u+DgPd7d
+	 QCSh1OfYrY2jyB+3erVAC87fabo0wIjIVX6R7zkz8rwZyoH6mQ9f/bu+xD6J6qoQtb7xV
+	 5rBbzP6u6DAaIZCPeaviz6OWVW4gmFfSXDi/6egoC+rfB3ggxwHVl3o3v0+GFO9pRPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kzH4v5Ec;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KjaX0uwo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70E19606A322;
-	Fri,  4 Dec 2026 11:51:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C069D606A339;
+	Fri,  4 Dec 2026 11:51:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kzH4v5Ec
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD6D51F000C2;
-	Fri,  4 Dec 2026 11:51:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KjaX0uwo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 387B01F000C2;
+	Fri,  4 Dec 2026 11:51:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385078;
-	bh=oRHiS8hg+3Z927pfJnAV7ERsm/tqqPILYs0eOLHNpvE=;
+	s=korg; t=1796385080;
+	bh=r0YRiYQXFAYbMfkOr41QOLToOzanYWr5feBSdGdoJHs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kzH4v5EcUDEJGw0cYXFeIw7rYP5qcTs0JLEF1+37H7z/AnX9aaV7RWLdIZxOi6nmp
-	 AA+jaoYltimupbPcNWgYWxyrgjyq5O4cLVN6vUi072DNqkGY7gs9VIoVEL8hXAITxG
-	 6F6MSkqxSj3tXGfg/4XaqDu7zsMNjHh1YSgo3npA=
+	b=KjaX0uwobbJH6enfX1KptJigXxGMSsJvGwWxspK0LAfwOvAxDgHnv7Euj5T/nWZ3x
+	 B/LQH0WPBjfLuUztiaZLiwhRu6Bs6hwAf0OVsWtKqPewrC8DbZ4C4UZKIS7fyQWCdd
+	 RvrYq7JYnXT+OpgD4xJKnWFR2j7G3C5ZmGSpzu5U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Sashiko <sashiko-bot@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Remi Bernon <rbernon@codeweavers.com>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0408/1167] perf symbol: Add missing symsrc__destroy() for libbfd
-Date: Fri,  4 Dec 2026 18:57:15 +0900
-Message-ID: <20261204100712.651093798@linuxfoundation.org>
+Subject: [PATCH 6.6 0409/1167] ALSA: pcm: Protect delay DMA sync in forward and rewind, too
+Date: Fri,  4 Dec 2026 18:57:16 +0900
+Message-ID: <20261204100712.677317927@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,47 +68,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Namhyung Kim <namhyung@kernel.org>
+From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit 35477b351e6a697c85dc7d37e5081621889f8e40 ]
+[ Upstream commit d5096bb9beacb448091c1c9541432021dd5c1fcd ]
 
-When libbfd loaded symbols and there's a pending syms_ss, it'd be lost
-or overwrite existing symbols.  Let's destroy it before breaking the
-loop so that it can safely return from the function.
+Like the previous fix for snd_pcm_delay() (in the commit 50f413b83b31
+"ALSA: pcm: Protect delay DMA sync against concurrent HW_FREE"), the
+snd_pcm_dma_buffer_sync() call in snd_pcm_forward() and
+snd_pcm_rewind() needs the similar protection against the concurrent
+hw_free action for avoiding potential UAFs.
 
-Closes: https://lore.kernel.org/r/sashiko-outbox-162540@kernel.org
-Fixes: eac9a4342e5447ca ("perf symbols: Try reading the symbol table with libbfd")
+Fixes: a25684a95646 ("ALSA: memalloc: Support for non-contiguous page allocation")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Reviewed-by: Ian Rogers <irogers@google.com>
-Signed-off-by: Namhyung Kim <namhyung@kernel.org>
-Cc: Remi Bernon <rbernon@codeweavers.com>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Link: https://patch.msgid.link/20261013120528.52586-4-tiwai@suse.de
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+[ sashal: Kept the existing explicit snd_pcm_stream_lock_irq()/unlock_irq() calls instead of upstream's scoped_guard form, adding the buffer_accessing check and atomic_dec() around them. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/util/symbol.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ sound/core/pcm_native.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
-index 11afce318f89e..bf13da811df2a 100644
---- a/tools/perf/util/symbol.c
-+++ b/tools/perf/util/symbol.c
-@@ -1868,7 +1868,7 @@ int dso__load(struct dso *dso, struct map *map)
+diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+index 0d0f5af95faa8..2a3e17fb208d1 100644
+--- a/sound/core/pcm_native.c
++++ b/sound/core/pcm_native.c
+@@ -3058,11 +3058,15 @@ static snd_pcm_sframes_t rewind_appl_ptr(struct snd_pcm_substream *substream,
+ static snd_pcm_sframes_t snd_pcm_rewind(struct snd_pcm_substream *substream,
+ 					snd_pcm_uframes_t frames)
+ {
++	struct snd_pcm_runtime *runtime = substream->runtime;
+ 	snd_pcm_sframes_t ret;
  
- 		if (bfdrc > 0) {
- 			ret = 1;
--			break;
-+			goto out_destroy;
- 		}
+ 	if (frames == 0)
+ 		return 0;
  
- 		if (!is_reg || sirc < 0)
-@@ -1921,6 +1921,7 @@ int dso__load(struct dso *dso, struct map *map)
- 			ret += nr_plt;
- 	}
++	/* Keep the DMA buffer alive through the sync below. */
++	if (!atomic_inc_unless_negative(&runtime->buffer_accessing))
++		return -EBUSY;
+ 	snd_pcm_stream_lock_irq(substream);
+ 	ret = do_pcm_hwsync(substream);
+ 	if (!ret)
+@@ -3071,17 +3075,22 @@ static snd_pcm_sframes_t snd_pcm_rewind(struct snd_pcm_substream *substream,
+ 	snd_pcm_stream_unlock_irq(substream);
+ 	if (ret >= 0)
+ 		snd_pcm_dma_buffer_sync(substream, SNDRV_DMA_SYNC_DEVICE);
++	atomic_dec(&runtime->buffer_accessing);
+ 	return ret;
+ }
  
-+out_destroy:
- 	for (; ss_pos > 0; ss_pos--)
- 		symsrc__destroy(&ss_[ss_pos - 1]);
- out_free:
+ static snd_pcm_sframes_t snd_pcm_forward(struct snd_pcm_substream *substream,
+ 					 snd_pcm_uframes_t frames)
+ {
++	struct snd_pcm_runtime *runtime = substream->runtime;
+ 	snd_pcm_sframes_t ret;
+ 
+ 	if (frames == 0)
+ 		return 0;
+ 
++	/* Keep the DMA buffer alive through the sync below. */
++	if (!atomic_inc_unless_negative(&runtime->buffer_accessing))
++		return -EBUSY;
+ 	snd_pcm_stream_lock_irq(substream);
+ 	ret = do_pcm_hwsync(substream);
+ 	if (!ret)
+@@ -3090,6 +3099,7 @@ static snd_pcm_sframes_t snd_pcm_forward(struct snd_pcm_substream *substream,
+ 	snd_pcm_stream_unlock_irq(substream);
+ 	if (ret >= 0)
+ 		snd_pcm_dma_buffer_sync(substream, SNDRV_DMA_SYNC_DEVICE);
++	atomic_dec(&runtime->buffer_accessing);
+ 	return ret;
+ }
+ 
 -- 
 2.53.0
 
