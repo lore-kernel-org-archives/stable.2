@@ -1,85 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385547;
-	b=TgQmz5RsJgn/O4vEF7DExi64KuG0q/hL6iVRsoRYbtD8RnS8I8AdsMxgJJKfELGyoDyB
-	 AhZU229KhfYhcxDCECvtj2Mhl7RZupR+fAANcY81KvVTEGihSq044c3/yDkHe9rIqbF0D
-	 DDOBh9BRATdmJ8dpr1Vo+5h5kn3RPSX/YfBxRDGfASb8bxjHbUZV3ZKQUYyNgMP64il2D
-	 bfaSCBSyLIHrNATdrQ0WH+P0zHXgvifsEc/CC6gqrML6KHb0Jm9RMjf4sDp921z0nnIS+
-	 vj5Xk0sCm2LMYqIhADSC09UZK2D1zy3D6WYkeeH9WYmZZI9XXaJsOp3NIw5llzSfSxw==
+	t=1796385550;
+	b=JxKsEOawTCV4h1qIAPUz3AcnbRPQ2xrbfW4MobcwpDa3Sh43zObwgB3hq/xN5NfREMeC
+	 chHIHvJIwxwkGayQ/XsfokHdNp0iqYuS3Dqz3ZrTZoilwI3JNfI8nXNSIjj9bbGcbBJ5g
+	 gDHQOz6YSoRD0nUY0lMqj9pBX9w/X2JMEkP5WZVteYWTOEOFZXKwfQhWakRXoAfOlrgCi
+	 TapOqjNET7HlsmxRhiyy5et+6iis0rW6SMcD8SOE6jO69RLotlaTZcSC2meqPKJR3duzS
+	 XMa67CtzBGhi6LRzq9XSwCblXmDgWfvNT9jPz8YrHvr8cXeMe1hb/DGriJiTy7DUDDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385547;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
-	 Date:Message-ID;
-	bh=vHcDV9aBfen0D8STG8I34xaZBDNy0gVSaIrQNd4pYyA=;
-	b=N1viCFhhh0J3WosqQ8jLGjaSMQKL/q1sZLEOLCRsvtLp0yksyRYrShRJovGGNkZ1IY3C
-	 Z6OhSzfygYay9Qe7/EI/KD88OkbFLPtdauLQnBV+xfCWTVRCJNlkrUXzcw6FeLl23USie
-	 g8Pp20kiLNDcYaDIu0yzzk0K6kQEchvKz4XZpf/+Y1Ie42TgTVEVR1J1cxcHWzZNy5YGD
-	 tUJevoSjJ4w9QSMIsE26hXofMtpW9ybJMofIiGuNrsFwKsmas8o2t+ZzzxWv53yb4caOw
-	 Az2s8Hc0xHZ2mCMnrHN8xpbfsPpjAxI+DjmPjmd7IBJQAAxHL6djXDOhV5Y42OpoIsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385550;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=a8Yf1J+GVIaf0nK5/uNSXNIZKLMVEOI7pq4M+CuW1fU=;
+	b=hwDTBE/iYbIqNhsKZrw45owVzS3S59qUsqnZcF6k4DjPqRlnxB9aGlOOW/t0UGAPPeGm
+	 qVgybvqc7oJLREZxjHaYTAszsO28Dn2uvt6CaTihm8Y6+QXujQ5I55K48Fq4zV8uuZYsM
+	 IhGyMG6mc8+EnRAeB/rODLUbV19EObymUzNZQPvFtxSg6XJrB4Qin6XSNSg57T88/whOX
+	 fr9IW0Xrm3xH/6VX5gMXd3IYVtnsSmzTvq0G+7Fvam097g1JMw8Y+ayhIQ76rawT/2NgP
+	 vAqW1tDV96e62zPrcuHnWBaFbyyGv44jleYHT3OWvYea8q0tGlM3zwx//4NcKd5q4DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelci.org;
-	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=BwOF2qhH;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Bh4i/WNr";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E5D606A32D
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 11:59:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42E5D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C43606A322;
+	Fri,  4 Dec 2026 11:59:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=BwOF2qhH
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38747f42472so1368410eec.0
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 03:59:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1796385546; x=1796990346; darn=vger.kernel.org;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vHcDV9aBfen0D8STG8I34xaZBDNy0gVSaIrQNd4pYyA=;
-        b=BwOF2qhHCuJlcO5djmw6D22xDoSc9jEPXqxfhQomcJlNfHQXhMMjPuSI5JG3D7u0yS
-         3zN0DQESjXTT90hqtNB9Ge/jkpqtzSl9p9HvXEOxnkanIkFiFZGLt2NLSdukOZRPMxbl
-         80N22QFaIKgTYtA+8bOg1BDjPdCnIHH/lsaB0ZZ57CSGxDVX3apPzza0VPVjRdPJW4R4
-         POLS0lePA1er6/tB7Bo5WfRnU5Y5fiCeDmxT2qzY52gMER4wJTAccQVtNmkqRJ1ah1qm
-         zhdAOvgtB4a4mV7Xov7HbqzNDrzTfMJVZxPkqJehAZS+Fc90S8vIdhd9JpuA1KvJg5JN
-         dU5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796385546; x=1796990346;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vHcDV9aBfen0D8STG8I34xaZBDNy0gVSaIrQNd4pYyA=;
-        b=FjRhL5p2RVrI7NIjXChTRrrJZMClsnv3xKCwFi1fRg23LfWnF2vmbDnngICi41Wijl
-         IHCU7ZpSXCoxhTXrUQC3VcIR8x81vK9IZTSHjGOGxBAE4+0yRcQ+Ax+4UhAhr2KC3BUx
-         6dOhXKeKdWVwZturz7V37lWdt1k4j75WTw9NR7E+zIS2gUngmi6iUkhWZoDlO4BiBBN2
-         BYHn7NAPowgbC+9hMLs0/iIRRdIo1xKpMcojPjcyZabGVKQ4hlY52zf73soa1/yABeSM
-         7lmV/ZkVeIkLdes57elEtuwehDSsB76XYAm/bXybBnYyqG88JFLrR1m/DDiywsluqLk+
-         Q+8A==
-X-Gm-Message-State: APuU4Z/7i4gl+8t8V2TEcUnl/2NxJOYVr85g53jhi1I1ko6G40IsY/MT
-	v554umD3wVBXyeHq0LzPAccIOhszBn3Z+Ceaqmv6WC+1KgUdD1+NzKk9yi0NmFDsFOmE7xsBlvh
-	aqjZe
-X-Gm-Gg: AZFdTZe+/Zm3VOcOVIc9H4nkVCdVfYVX1TSjCXSPjIBdIW1S5qWyx12OYgiG2E/xCQY
-	cTGZoGNIzQKp5g+CwlJ0/ZbaMJOZx9xJJy+2XzHhtEqWm+hmu9MEKZyYSQtSZx8ub/tefC7qyfk
-	J6hTJbR8QZ+YOn+n4LuNLdDlDg9P/LL1tuEDaDmGkwGw7NM1OUW/LHXhxLPpifnQEHNbvYNjuQ9
-	vlYlqP7sW44DB3oCk0fEDrIsbg836Oi+Qk60ACySrS2jqSa+3U7eY3vpQOw0wg3k4QPcRaGIe9Z
-	INPxADNQmEQZpF1kywul5PWHN0glcsp1qnCzsx/ewmbAyoP7EhheCmnPBHcsVtkeERK8xn28EFm
-	zO7/uw9ZCXbMUJkFM/bmH5xVQlaqB6PheiMnOfOt0AnlCRfsbup/Bh2qzijRvQt3lBI6NX5a3qn
-	KXi7IJQaIKWft517xzd4uJtBdGk1DlnBEssHEjAf6STZvclmoKEeK8AWPuHshjvJch0djpmBA14
-	aT0ASz5ITkJLQZkcb4Q45+G/CBtBsMchr9T9UVXq5qCtEkXd7ym2yv0emVHnONzxdfGN6CkGlg7
-	qEHE4eQH96i2NQhCb1XhVQ==
-X-Received: by 2002:a05:693c:65d9:b0:387:4455:b38b with SMTP id 5a478bee46e88-38752194207mr1593171eec.24.1796385546219;
-        Fri, 04 Dec 2026 03:59:06 -0800 (PST)
-Received: from 52d83ede7c60 ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c102esm7507239eec.13.2026.12.04.03.59.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 03:59:05 -0800 (PST)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bh4i/WNr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D4A11F000CE;
+	Fri,  4 Dec 2026 11:59:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796385549;
+	bh=a8Yf1J+GVIaf0nK5/uNSXNIZKLMVEOI7pq4M+CuW1fU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Bh4i/WNrDpFzwo5/3YTqj4uW85lYK3oIVEjiCw/O2SRiv9DniZLJQKzLvJujGMJ9T
+	 EoGkXfpKriTy/CgOKOy4pILLPAWNqTNHGgbHv1e0cuFmoJQk57v40Z1sxWia7Tm4+3
+	 LQcA5GOb0yviQAhACZUB9+vwbZS/1g55b3AT5oYo=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Fredric Cover <fredric.cover.lkernel@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 6.6 0597/1167] smb: client: fix out-of-bounds read in dfs_parse_target_referral()
+Date: Fri,  4 Dec 2026 19:00:24 +0900
+Message-ID: <20261204100717.604798819@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+References: <20261204100702.047403948@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,62 +62,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Subject: 
- =?utf-8?b?W1JFR1JFU1NJT05dIHN0YWJsZS1yYy9saW51eC02LjEueTogKGJ1aWxkKS90bXAv?=
- =?utf-8?b?a2NpL2xpbnV4L2FyY2gvcG93ZXJwYy9ib290L3R5cGVzLmg6NDM6MTM6IGVycm9y?=
- =?utf-8?b?OiDigJhib29s4oCZIGNhbm5vLi4u?=
-From: KernelCI bot <bot@kernelci.org>
-To: kernelci-results@groups.io
+
+6.6-stable review patch.  If anyone has any objections, please let me know.
+
+------------------
+
+From: Fredric Cover <fredric.cover.lkernel@gmail.com>
+
+commit 86aacc2f3f6ba18e1d87feee24f37c94b3ce863a upstream.
+
+dfs_parse_target_referral() decides whether a prefix path remains after
+the consumed part of full_path with:
+
+	if (strlen(full_path) - ref->path_consumed)
+
+strlen() returns size_t, so if path_consumed is larger than the length
+of full_path, the subtraction wraps around to a huge non-zero value.
+The branch is then taken, prepath is set to a pointer past the
+terminating NUL of full_path, and *prepath reads out of bounds.
+
+path_consumed can exceed strlen(full_path) when the mount charset is
+not utf8.  The referral code derives path_consumed from the canonical
+path, which is in the DFS cache charset (utf8), but it is applied here
+to full_path, which is in the mount charset.  Each non-ASCII character
+in the consumed part of the path that is longer in utf8 than in the
+mount charset makes the count too large by the difference.
+
+This was reproduced with iocharset=iso8859-1 against a Samba DFS root
+containing a link named "café", mounting with the single Latin-1 byte
+0xe9 in the path.  On an unmodified tree such a mount fails earlier
+with -ENOENT because the path is converted to utf8 twice in
+setup_dfs_ref(); with that fixed ("smb: client: fix double conversion
+of DFS path in setup_dfs_ref()"), the mount reaches this code.
+full_path was 29 bytes while path_consumed was 30:
+
+  BUG: KASAN: slab-out-of-bounds in dfs_parse_target_referral+0x26a/0x270
+  Read of size 1 at addr ffff88810db89d5f by task mount/1743
+  ...
+  The buggy address is located 0 bytes to the right of
+   allocated 31-byte region [ffff88810db89d40, ffff88810db89d5f)
+
+Compare path_consumed against the string length instead of subtracting,
+so that no prefix path is used when the consumed count covers the whole
+string.  With the bounds check in place the same mount succeeds and no
+KASAN report is produced.
+
+This only prevents the out-of-bounds access.  path_consumed is still in
+the wrong units, so a non-ASCII link followed by a path component can
+still produce a wrong prefix path.  That needs a separate fix.
+
+Signed-off-by: Fredric Cover <fredric.cover.lkernel@gmail.com>
 Cc: stable@vger.kernel.org
-Reply-To: kernelci@lists.linux.dev
-Date: Fri, 04 Dec 2026 11:59:05 -0000
-Message-ID: <179638554512.581550.998347835954554146@kernelci.org>
-
-Cc from: regression/stable-rc.yaml
-
-New build issue found on stable-rc/linux-6.1.y:
-
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
-/tmp/kci/linux/arch/powerpc/boot/types.h:43:13: error: ‘bool’ cannot be defined via ‘typedef’ in arch/powerpc/boot/cuboot.o (arch/powerpc/boot/cuboot.c) [logspec:kbuild,kbuild.compiler.error]
----
+ fs/smb/client/dfs.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Log excerpt:
-=====================================================
-                 from /tmp/kci/linux/arch/powerpc/boot/cuboot.c:12:
-/tmp/kci/linux/arch/powerpc/boot/types.h:43:13: error: ‘bool’ cannot be defined via ‘typedef’
-   43 | typedef int bool;
-      |             ^~~~
-/tmp/kci/linux/arch/powerpc/boot/types.h:43:13: note: ‘bool’ is a keyword with ‘-std=c23’ onwards
-/tmp/kci/linux/arch/powerpc/boot/types.h:43:1: warning: useless type name in empty declaration
-   43 | typedef int bool;
-      | ^~~~~~~
+--- a/fs/smb/client/dfs.c
++++ b/fs/smb/client/dfs.c
+@@ -31,7 +31,7 @@ int dfs_parse_target_referral(const char
+ 	if (WARN_ON_ONCE(!ref->node_name || ref->path_consumed < 0))
+ 		return -EINVAL;
+ 
+-	if (strlen(full_path) - ref->path_consumed) {
++	if ((size_t)ref->path_consumed < strlen(full_path)) {
+ 		prepath = full_path + ref->path_consumed;
+ 		/* skip initial delimiter */
+ 		if (*prepath == '/' || *prepath == '\\')
 
-=====================================================
 
-When fixing this issue, please attribute this report according to the
-patch submission rules:
-
-Reported-by: kernelci.org bot <bot@kernelci.org>
-
-For complete logs and details about the environment used, see the issue
-on the KernelCI dashboard:
-
-- dashboard: https://d.kernelci.org/i/maestro:1e5cf90c249febbec6d85480425303d393553b56
-- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
-- commit HEAD:  e9a2d946c91ceef741bedc393f538967dc1caea3
-
-# Builds where the incident occurred:
-
-## ppc64le_defconfig on (powerpc):
-- compiler: gcc-15
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b129fa91849c4b872a16b75
-
-#kernelci issue maestro:1e5cf90c249febbec6d85480425303d393553b56
-
---
-This is an experimental report format. Please send feedback in!
-Talk to us at kernelci@lists.linux.dev
-
-Made with love by the KernelCI team - https://kernelci.org
