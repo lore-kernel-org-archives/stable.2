@@ -1,68 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358058;
-	b=HcvaEuh+t+lCWUtAzIYC4SQodKkXt9Z+NyJys1F6AmgoOt1SaML5amKxXA9QI8PnJFyd
-	 ufOKV0CO8KZonnIO6GzPebvYcqBnjca93OOyfMqkOnW0qpzHP4x5kwoSf5B9/5kubayuq
-	 9aE5+6Sisfath3bbaBuPA93DFJhaG5HmoDHGPHckEXb9L18w5u0Uv2a9T56g0POkLARmC
-	 ZB4z15xiCEiZcgh9/3R8lxhqQFF27Qhmxs9n8KXMNY35lMCrWAvoREdYfs+gHmlpsPD2E
-	 nHw+9mnSbewEKq424IXVe1nSX5lqsRSfS6MPe9AHZomX3orTcLl73yRrWz1wTcZMriQ==
+	t=1796358060;
+	b=LMftbdhpEYDJnouPkBK0Vt7r0JN+8+WL8UiFqR5f7KAoQVbMi4+Um7Gp5aY4ssQ0RLJx
+	 zBDCV8lmgaIwsGzaV7GbwsFa+Ha6JcA2Lm42bOftIZQ2SBun0ouZREw45Pwidnqb6tC+F
+	 smMQAgoinNuzj9SIoYKBrCL0iJQH+vXg4mHycaISMskSU/5SAxazerYH9RNwfidN6TCk7
+	 rO9ZI0vPnjCWKwVMPuwyRIuZCDNpaI8th1YZrRh7J3v51QRMlzD49jYElkkyBOIKL2D2H
+	 zmrEPjRzoeNZfMQEe+l6lAmVCnWLJ5zOZ6ajTJtq42UibdVtekqPdPEqfFKpyxU+6nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358058;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358060;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=L1oal53WBgWHODSLqWCjnzwApq4uPQoJuHkNHjFSPDI=;
-	b=I1nTTPHA/IJ1vk+kXVDAPrFmrpN+k3rBLS7gde0GOWVSiB1FAXzgYKSDslQ0zbS2EuCD
-	 HZ3reIR8TekMro7vuHO+xM3XdD161Q5q5J9Fmc0U7q6vrT8X1dOJ7sbKACwgmGRa6K/gk
-	 d6HYisegqYX7Ebs+47QwbdzXh8a0QIKJejvH5Fod4clG0EZofKbCNKB3lKgOjhnxrgujq
-	 MHC0mZU1XDMVb2VXafvsnT2wEnjpcy66wEKdvCLPeVBimi29uYmh9gWCtOV3Ht/WN4SRO
-	 /X2LyIq15OiaCMeQKrPxz7/4Mh8YD7oFsZ8WvOtNmizW82EDVBMSsC/jVgxJgezMuHg==
+	bh=GbR+BydeClVn3CzVisKklgpbuglB8Wp10kr9CPB/noE=;
+	b=Wj0Jf9pDx4S9XEdvq+/g/415jqTEOhT8VEi+RFEYVhSs0Y0fiq1dJZ9iHvD449eVoUOz
+	 QsQ21f/H4W8XZivctg5SPr+au2aD4kZyLSbXwsFOPGgdPWL1GRJ+Kirxy31SRhBBonTmj
+	 B3Em37SKWWSi+jZpQe5eNs/kaISEABQ6rKfS4p+t7HuBOHoH9pi+hrXOehGMs9HeOzR5S
+	 ACQUYMKHIPeh8uzUhrA+HWeQu+UTnFnQ1PsF5lGJ3nYZ2nguV1VrTuHIBH2yh5ojRBbgp
+	 jQ0N95fTVjM7T5skget6l9Qc18SA1VQiKBT/cGbcqGl2IkPxxoNfiuaNwYZomZokAaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOM+fHA8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSNSbKsA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16CBE606A687
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:20:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EBF7606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:21:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOM+fHA8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F0591F00931;
-	Fri,  4 Dec 2026 04:20:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSNSbKsA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 015231F000C2;
+	Fri,  4 Dec 2026 04:20:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796358057;
-	bh=L1oal53WBgWHODSLqWCjnzwApq4uPQoJuHkNHjFSPDI=;
+	s=k20260515; t=1796358060;
+	bh=GbR+BydeClVn3CzVisKklgpbuglB8Wp10kr9CPB/noE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LOM+fHA8m1gNBmtAHWGfbjawxHrnQ07PVsZ34xx4NshpZQUgzoXRqMfCNHwsYzNgU
-	 MSE5Gs8osCe5EXPO2Jf30y/r4oLCCRzhPW8kt0q5KK0io50dn0q/E7H3ZHbGFjX58a
-	 tJkC3HB/y01JccVpHSN4Et315KRJSVtl6N+AHO6h5oj7ktfBeHgHvsJZ+Bc3BSPLnk
-	 cLhdswFaDGw54lMOIjhQqz00A1SBRjF7HiKlpXyNYbzWVkX8CAlbnQtjIJDQRgvqB5
-	 sN6XPMWDOVaOpnXuWOU6u+2SdVGS5/beadDKqXdEoJHtCed40mYUxfvut97gVkLQPv
-	 /cuMv4zyfyiIg==
+	b=PSNSbKsAxevn+c1MUwZ6ERCkV5TzPY4lyOeU43qSLjYrrwTuFEfyf0b8B+Bj3al18
+	 7qamkYt0ukNIZhbMseAoLLaujB93m2RMz4H/MOnzKNkoMEGOLIKp5t/EThiGq8HpIh
+	 PjLZSZsCZ8YA9J8qQho1Cg66CsAQEmedGDjfNro7Rle14K99/NLZCY3R+KX4uaCsw3
+	 SHiEXECOxW89yKWBWiXgO1wQEo20yUaT+/PFC/Sp7uQFBbtDwY9T9gQwjUdPMMVAj7
+	 0lwVRDVLTyeIvmO3p2qymQSjdrsgRh07adXvzuosGBS5cgi9ARNqi17tIKMjWpAgUS
+	 x1uBcmQIlWLJQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: David Hildenbrand <david@redhat.com>,
-	Oleg Nesterov <oleg@redhat.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+Cc: Shivank Garg <shivankg@amd.com>,
+	David Hildenbrand <david@redhat.com>,
+	Oscar Salvador <osalvador@suse.de>,
 	Adrian Hunter <adrian.hunter@intel.com>,
 	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Andrii Nakryiko <andrii.nakryiko@gmail.com>,
+	Alistair Popple <apopple@nvidia.com>,
 	Arnaldo Carvalho de Melo <acme@kernel.org>,
 	Ian Rogers <irogers@google.com>,
 	Ingo Molnar <mingo@redhat.com>,
-	Jiri Olsa <olsajiri@gmail.com>,
+	Jiri Olsa <jolsa@kernel.org>,
 	Kan Liang <kan.liang@linux.intel.com>,
-	Mark Rutland <mark.rutland@arm.com>,
+	Marc Rutland <mark.rutland@arm.com>,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
 	Namhyung kim <namhyung@kernel.org>,
-	Russel King <linux@armlinux.org.uk>,
-	tongtiangen <tongtiangen@huawei.com>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 3/5] kernel/events/uprobes: uprobe_write_opcode() rewrite
-Date: Thu,  3 Dec 2026 23:20:47 -0500
-Message-ID: <20261204041943.2537281-3-sashal@kernel.org>
+Subject: [PATCH 6.12.y 4/5] mm: use folio_expected_ref_count() helper for reference counting
+Date: Thu,  3 Dec 2026 23:20:48 -0500
+Message-ID: <20261204041943.2537281-4-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204041943.2537281-1-sashal@kernel.org>
 References: <2026120239-shank-trekker-0b72@gregkh>
@@ -78,447 +79,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: David Hildenbrand <david@redhat.com>
+From: Shivank Garg <shivankg@amd.com>
 
-[ Upstream commit 6e3092d788be1de0aac56b81fc17551c76645cdf ]
+[ Upstream commit a984f16fba2cbadfd8f3310cf506a484dc5bdeb6 ]
 
-uprobe_write_opcode() does some pretty low-level things that really, it
-shouldn't be doing: for example, manually breaking COW by allocating
-anonymous folios and replacing mapped pages.
+Replace open-coded folio reference count calculations with the
+folio_expected_ref_count().
 
-Further, it does seem to do some shaky things: for example, writing to
-possible COW-shared anonymous pages or zapping anonymous pages that might
-be pinned.  We're also not taking care of uffd, uffd-wp, softdirty ...
-although rather corner cases here.  Let's just get it right like ordinary
-ptrace writes would.
+No functional changes intended.
 
-Let's rewrite the code, leaving COW-breaking to core-MM, triggered by
-FOLL_FORCE|FOLL_WRITE (note that the code was already using FOLL_FORCE).
-
-We'll use GUP to lookup/faultin the page and break COW if required.  Then,
-we'll walk the page tables using a folio_walk to perform our page
-modification atomically by temporarily unmap the PTE + flushing the TLB.
-
-Likely, we could avoid the temporary unmap in case we can just atomically
-write the instruction, but that will be a separate project.
-
-Unfortunately, we still have to implement the zapping logic manually,
-because we only want to zap in specific circumstances (e.g., page content
-identical).
-
-Note that we can now handle large folios (compound pages) and the shared
-zeropage just fine, so drop these checks.
-
-Link: https://lkml.kernel.org/r/20250321113713.204682-4-david@redhat.com
-Signed-off-by: David Hildenbrand <david@redhat.com>
-Acked-by: Oleg Nesterov <oleg@redhat.com>
-Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://lkml.kernel.org/r/20250611052706.515408-2-shivankg@amd.com
+Signed-off-by: Shivank Garg <shivankg@amd.com>
+Acked-by: David Hildenbrand <david@redhat.com>
+Reviewed-by: Oscar Salvador <osalvador@suse.de>
 Cc: Adrian Hunter <adrian.hunter@intel.com>
 Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Cc: Alistair Popple <apopple@nvidia.com>
 Cc: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>
 Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Jiri Olsa <olsajiri@gmail.com>
+Cc: Jiri Olsa <jolsa@kernel.org>
 Cc: Kan Liang <kan.liang@linux.intel.com>
-Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Marc Rutland <mark.rutland@arm.com>
 Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
 Cc: Namhyung kim <namhyung@kernel.org>
-Cc: Russel King <linux@armlinux.org.uk>
-Cc: tongtiangen <tongtiangen@huawei.com>
+Cc: Oleg Nesterov <oleg@redhat.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Stable-dep-of: d369ba5a46c6 ("mm/memfd: handle GUP pins more reliably when write-sealing")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/events/uprobes.c | 312 ++++++++++++++++++++--------------------
- 1 file changed, 158 insertions(+), 154 deletions(-)
+ kernel/events/uprobes.c | 3 +--
+ mm/memfd.c              | 3 +--
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-index f1ebde9d7f6a4..126be12dc9b0f 100644
+index 126be12dc9b0f..80aa6c9150d34 100644
 --- a/kernel/events/uprobes.c
 +++ b/kernel/events/uprobes.c
-@@ -28,6 +28,7 @@
- #include <linux/khugepaged.h>
- #include <linux/rcupdate_trace.h>
- #include <linux/oom.h>          /* check_stable_address_space */
-+#include <linux/pagewalk.h>
+@@ -430,8 +430,7 @@ static int __uprobe_write_opcode(struct vm_area_struct *vma,
+ 	 * there are no unexpected folio references ...
+ 	 */
+ 	if (is_register || userfaultfd_missing(vma) ||
+-	    (folio_ref_count(folio) != folio_mapcount(folio) + 1 +
+-	     folio_test_swapcache(folio) * folio_nr_pages(folio)))
++	    (folio_ref_count(folio) != folio_expected_ref_count(folio) + 1))
+ 		goto remap;
  
- #include <linux/uprobes.h>
+ 	/*
+diff --git a/mm/memfd.c b/mm/memfd.c
+index e41dd806ac502..5ca501e505ea7 100644
+--- a/mm/memfd.c
++++ b/mm/memfd.c
+@@ -31,8 +31,7 @@
  
-@@ -145,91 +146,6 @@ static loff_t vaddr_to_offset(struct vm_area_struct *vma, unsigned long vaddr)
- 	return ((loff_t)vma->vm_pgoff << PAGE_SHIFT) + (vaddr - vma->vm_start);
- }
- 
--/**
-- * __replace_page - replace page in vma by new page.
-- * based on replace_page in mm/ksm.c
-- *
-- * @vma:      vma that holds the pte pointing to page
-- * @addr:     address the old @page is mapped at
-- * @old_page: the page we are replacing by new_page
-- * @new_page: the modified page we replace page by
-- *
-- * If @new_page is NULL, only unmap @old_page.
-- *
-- * Returns 0 on success, negative error code otherwise.
-- */
--static int __replace_page(struct vm_area_struct *vma, unsigned long addr,
--				struct page *old_page, struct page *new_page)
--{
--	struct folio *old_folio = page_folio(old_page);
--	struct folio *new_folio;
--	struct mm_struct *mm = vma->vm_mm;
--	DEFINE_FOLIO_VMA_WALK(pvmw, old_folio, vma, addr, 0);
--	int err;
--	struct mmu_notifier_range range;
--	pte_t pte;
--
--	mmu_notifier_range_init(&range, MMU_NOTIFY_CLEAR, 0, mm, addr,
--				addr + PAGE_SIZE);
--
--	if (new_page) {
--		new_folio = page_folio(new_page);
--		err = mem_cgroup_charge(new_folio, vma->vm_mm, GFP_KERNEL);
--		if (err)
--			return err;
--	}
--
--	/* For folio_free_swap() below */
--	folio_lock(old_folio);
--
--	mmu_notifier_invalidate_range_start(&range);
--	err = -EAGAIN;
--	if (!page_vma_mapped_walk(&pvmw))
--		goto unlock;
--	VM_BUG_ON_PAGE(addr != pvmw.address, old_page);
--	pte = ptep_get(pvmw.pte);
--
--	/*
--	 * Handle PFN swap PTES, such as device-exclusive ones, that actually
--	 * map pages: simply trigger GUP again to fix it up.
--	 */
--	if (unlikely(!pte_present(pte))) {
--		page_vma_mapped_walk_done(&pvmw);
--		goto unlock;
--	}
--
--	if (new_page) {
--		folio_get(new_folio);
--		folio_add_new_anon_rmap(new_folio, vma, addr, RMAP_EXCLUSIVE);
--		folio_add_lru_vma(new_folio, vma);
--	} else
--		/* no new page, just dec_mm_counter for old_page */
--		dec_mm_counter(mm, MM_ANONPAGES);
--
--	if (!folio_test_anon(old_folio)) {
--		dec_mm_counter(mm, mm_counter_file(old_folio));
--		inc_mm_counter(mm, MM_ANONPAGES);
--	}
--
--	flush_cache_page(vma, addr, pte_pfn(pte));
--	ptep_clear_flush(vma, addr, pvmw.pte);
--	if (new_page)
--		set_pte_at(mm, addr, pvmw.pte,
--			   mk_pte(new_page, vma->vm_page_prot));
--
--	folio_remove_rmap_pte(old_folio, old_page, vma);
--	if (!folio_mapped(old_folio))
--		folio_free_swap(old_folio);
--	page_vma_mapped_walk_done(&pvmw);
--	folio_put(old_folio);
--
--	err = 0;
-- unlock:
--	mmu_notifier_invalidate_range_end(&range);
--	folio_unlock(old_folio);
--	return err;
--}
--
- /**
-  * is_swbp_insn - check if instruction is breakpoint instruction.
-  * @insn: instruction to be checked.
-@@ -457,6 +373,95 @@ static int update_ref_ctr(struct uprobe *uprobe, struct mm_struct *mm,
- 	return ret;
- }
- 
-+static bool orig_page_is_identical(struct vm_area_struct *vma,
-+		unsigned long vaddr, struct page *page, bool *pmd_mappable)
-+{
-+	const pgoff_t index = vaddr_to_offset(vma, vaddr) >> PAGE_SHIFT;
-+	struct folio *orig_folio = filemap_get_folio(vma->vm_file->f_mapping,
-+						    index);
-+	struct page *orig_page;
-+	bool identical;
-+
-+	if (IS_ERR(orig_folio))
-+		return false;
-+	orig_page = folio_file_page(orig_folio, index);
-+
-+	*pmd_mappable = folio_test_pmd_mappable(orig_folio);
-+	identical = folio_test_uptodate(orig_folio) &&
-+		    pages_identical(page, orig_page);
-+	folio_put(orig_folio);
-+	return identical;
-+}
-+
-+static int __uprobe_write_opcode(struct vm_area_struct *vma,
-+		struct folio_walk *fw, struct folio *folio,
-+		unsigned long opcode_vaddr, uprobe_opcode_t opcode)
-+{
-+	const unsigned long vaddr = opcode_vaddr & PAGE_MASK;
-+	const bool is_register = !!is_swbp_insn(&opcode);
-+	bool pmd_mappable;
-+
-+	/* For now, we'll only handle PTE-mapped folios. */
-+	if (fw->level != FW_LEVEL_PTE)
-+		return -EFAULT;
-+
-+	/*
-+	 * See can_follow_write_pte(): we'd actually prefer a writable PTE here,
-+	 * but the VMA might not be writable.
-+	 */
-+	if (!pte_write(fw->pte)) {
-+		if (!PageAnonExclusive(fw->page))
-+			return -EFAULT;
-+		if (unlikely(userfaultfd_pte_wp(vma, fw->pte)))
-+			return -EFAULT;
-+		/* SOFTDIRTY is handled via pte_mkdirty() below. */
-+	}
-+
-+	/*
-+	 * We'll temporarily unmap the page and flush the TLB, such that we can
-+	 * modify the page atomically.
-+	 */
-+	flush_cache_page(vma, vaddr, pte_pfn(fw->pte));
-+	fw->pte = ptep_clear_flush(vma, vaddr, fw->ptep);
-+	copy_to_page(fw->page, opcode_vaddr, &opcode, UPROBE_SWBP_INSN_SIZE);
-+
-+	/*
-+	 * When unregistering, we may only zap a PTE if uffd is disabled and
-+	 * there are no unexpected folio references ...
-+	 */
-+	if (is_register || userfaultfd_missing(vma) ||
-+	    (folio_ref_count(folio) != folio_mapcount(folio) + 1 +
-+	     folio_test_swapcache(folio) * folio_nr_pages(folio)))
-+		goto remap;
-+
-+	/*
-+	 * ... and the mapped page is identical to the original page that
-+	 * would get faulted in on next access.
-+	 */
-+	if (!orig_page_is_identical(vma, vaddr, fw->page, &pmd_mappable))
-+		goto remap;
-+
-+	dec_mm_counter(vma->vm_mm, MM_ANONPAGES);
-+	folio_remove_rmap_pte(folio, fw->page, vma);
-+	if (!folio_mapped(folio) && folio_test_swapcache(folio) &&
-+	     folio_trylock(folio)) {
-+		folio_free_swap(folio);
-+		folio_unlock(folio);
-+	}
-+	folio_put(folio);
-+
-+	return pmd_mappable;
-+remap:
-+	/*
-+	 * Make sure that our copy_to_page() changes become visible before the
-+	 * set_pte_at() write.
-+	 */
-+	smp_wmb();
-+	/* We modified the page. Make sure to mark the PTE dirty. */
-+	set_pte_at(vma->vm_mm, vaddr, fw->ptep, pte_mkdirty(fw->pte));
-+	return 0;
-+}
-+
- /*
-  * NOTE:
-  * Expect the breakpoint instruction to be the smallest size instruction for
-@@ -469,116 +474,115 @@ static int update_ref_ctr(struct uprobe *uprobe, struct mm_struct *mm,
-  * uprobe_write_opcode - write the opcode at a given virtual address.
-  * @auprobe: arch specific probepoint information.
-  * @vma: the probed virtual memory area.
-- * @vaddr: the virtual address to store the opcode.
-- * @opcode: opcode to be written at @vaddr.
-+ * @opcode_vaddr: the virtual address to store the opcode.
-+ * @opcode: opcode to be written at @opcode_vaddr.
-  *
-  * Called with mm->mmap_lock held for read or write.
-  * Return 0 (success) or a negative errno.
-  */
- int uprobe_write_opcode(struct arch_uprobe *auprobe, struct vm_area_struct *vma,
--		unsigned long vaddr, uprobe_opcode_t opcode)
-+		const unsigned long opcode_vaddr, uprobe_opcode_t opcode)
+ static bool memfd_folio_has_extra_refs(struct folio *folio)
  {
-+	const unsigned long vaddr = opcode_vaddr & PAGE_MASK;
- 	struct mm_struct *mm = vma->vm_mm;
- 	struct uprobe *uprobe;
--	struct page *old_page, *new_page;
- 	int ret, is_register, ref_ctr_updated = 0;
--	bool orig_page_huge = false;
- 	unsigned int gup_flags = FOLL_FORCE;
-+	struct mmu_notifier_range range;
-+	struct folio_walk fw;
-+	struct folio *folio;
-+	struct page *page;
- 
- 	is_register = is_swbp_insn(&opcode);
- 	uprobe = container_of(auprobe, struct uprobe, arch);
- 
--retry:
-+	if (WARN_ON_ONCE(!is_cow_mapping(vma->vm_flags)))
-+		return -EINVAL;
-+
-+	/*
-+	 * When registering, we have to break COW to get an exclusive anonymous
-+	 * page that we can safely modify. Use FOLL_WRITE to trigger a write
-+	 * fault if required. When unregistering, we might be lucky and the
-+	 * anon page is already gone. So defer write faults until really
-+	 * required. Use FOLL_SPLIT_PMD, because __uprobe_write_opcode()
-+	 * cannot deal with PMDs yet.
-+	 */
- 	if (is_register)
--		gup_flags |= FOLL_SPLIT_PMD;
--	/* Read the page with vaddr into memory */
--	ret = get_user_pages_remote(mm, vaddr, 1, gup_flags, &old_page, NULL);
--	if (ret != 1)
--		return ret;
-+		gup_flags |= FOLL_WRITE | FOLL_SPLIT_PMD;
- 
--	ret = verify_opcode(old_page, vaddr, &opcode);
-+retry:
-+	ret = get_user_pages_remote(mm, vaddr, 1, gup_flags, &page, NULL);
- 	if (ret <= 0)
--		goto put_old;
--
--	if (is_zero_page(old_page)) {
--		ret = -EINVAL;
--		goto put_old;
--	}
-+		goto out;
-+	folio = page_folio(page);
- 
--	if (WARN(!is_register && PageCompound(old_page),
--		 "uprobe unregister should never work on compound page\n")) {
--		ret = -EINVAL;
--		goto put_old;
-+	ret = verify_opcode(page, opcode_vaddr, &opcode);
-+	if (ret <= 0) {
-+		folio_put(folio);
-+		goto out;
- 	}
- 
- 	/* We are going to replace instruction, update ref_ctr. */
- 	if (!ref_ctr_updated && uprobe->ref_ctr_offset) {
- 		ret = update_ref_ctr(uprobe, mm, is_register ? 1 : -1);
--		if (ret)
--			goto put_old;
-+		if (ret) {
-+			folio_put(folio);
-+			goto out;
-+		}
- 
- 		ref_ctr_updated = 1;
- 	}
- 
- 	ret = 0;
--	if (!is_register && !PageAnon(old_page))
--		goto put_old;
--
--	ret = anon_vma_prepare(vma);
--	if (ret)
--		goto put_old;
--
--	ret = -ENOMEM;
--	new_page = alloc_page_vma(GFP_HIGHUSER_MOVABLE, vma, vaddr);
--	if (!new_page)
--		goto put_old;
--
--	__SetPageUptodate(new_page);
--	copy_highpage(new_page, old_page);
--	copy_to_page(new_page, vaddr, &opcode, UPROBE_SWBP_INSN_SIZE);
-+	if (unlikely(!folio_test_anon(folio))) {
-+		VM_WARN_ON_ONCE(is_register);
-+		folio_put(folio);
-+		goto out;
-+	}
- 
- 	if (!is_register) {
--		struct page *orig_page;
--		pgoff_t index;
--
--		VM_BUG_ON_PAGE(!PageAnon(old_page), old_page);
--
--		index = vaddr_to_offset(vma, vaddr & PAGE_MASK) >> PAGE_SHIFT;
--		orig_page = find_get_page(vma->vm_file->f_inode->i_mapping,
--					  index);
--
--		if (orig_page) {
--			if (PageUptodate(orig_page) &&
--			    pages_identical(new_page, orig_page)) {
--				/* let go new_page */
--				put_page(new_page);
--				new_page = NULL;
--
--				if (PageCompound(orig_page))
--					orig_page_huge = true;
--			}
--			put_page(orig_page);
--		}
-+		/*
-+		 * In the common case, we'll be able to zap the page when
-+		 * unregistering. So trigger MMU notifiers now, as we won't
-+		 * be able to do it under PTL.
-+		 */
-+		mmu_notifier_range_init(&range, MMU_NOTIFY_CLEAR, 0, mm,
-+					vaddr, vaddr + PAGE_SIZE);
-+		mmu_notifier_invalidate_range_start(&range);
- 	}
- 
--	ret = __replace_page(vma, vaddr & PAGE_MASK, old_page, new_page);
--	if (new_page)
--		put_page(new_page);
--put_old:
--	put_page(old_page);
-+	ret = -EAGAIN;
-+	/* Walk the page tables again, to perform the actual update. */
-+	if (folio_walk_start(&fw, vma, vaddr, 0)) {
-+		if (fw.page == page)
-+			ret = __uprobe_write_opcode(vma, &fw, folio, opcode_vaddr, opcode);
-+		folio_walk_end(&fw, vma);
-+	}
-+
-+	if (!is_register)
-+		mmu_notifier_invalidate_range_end(&range);
- 
--	if (unlikely(ret == -EAGAIN))
-+	folio_put(folio);
-+	switch (ret) {
-+	case -EFAULT:
-+		gup_flags |= FOLL_WRITE | FOLL_SPLIT_PMD;
-+		fallthrough;
-+	case -EAGAIN:
- 		goto retry;
-+	default:
-+		break;
-+	}
- 
-+out:
- 	/* Revert back reference counter if instruction update failed. */
--	if (ret && is_register && ref_ctr_updated)
-+	if (ret < 0 && is_register && ref_ctr_updated)
- 		update_ref_ctr(uprobe, mm, -1);
- 
- 	/* try collapse pmd for compound page */
--	if (!ret && orig_page_huge)
-+	if (ret > 0)
- 		collapse_pte_mapped_thp(mm, vaddr, false);
- 
--	return ret;
-+	return ret < 0 ? ret : 0;
+-	return folio_ref_count(folio) - folio_mapcount(folio) !=
+-	       folio_nr_pages(folio);
++	return folio_ref_count(folio) != folio_expected_ref_count(folio);
  }
  
- /**
+ static void memfd_tag_pins(struct xa_state *xas)
 -- 
 2.53.0
 
