@@ -1,95 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410263;
-	b=fqQbgEiepoY2rPI3Q3BRmw19bwKWNwLSCt70HHnlM1iAtzTtEeleuStz7ExsNvFJ1Rc+
-	 ZXaAWGJ02E1pJysdvZrFlqnk31ftxN4qwFiPV8BoQbA+r/b6aGSMuim3SX3kZtnhadVtI
-	 nmoUrFg9hF76Xnk6GIjf1XfiTYe1dXLoacU5yZGwFlnjQpyTRYuKIoQzPnqDdxh27U5oc
-	 Nn4SrCl6J+zA6x8O6vDQtUvMZaMxKTWe51wQPm70dQ2oGNjn1kAA/EMk8ICODsuqDebB3
-	 eUQivctmlEvF/46UxViSW1ol/0qHDuXGNnqda8BjGloEHzpQ8PEIqablzZNTQHfvH8g==
+	t=1796410267;
+	b=elwdoiuqjBMzbB25lvWb07CDZGXeR+voXL2k1sBQZcQyDoZZOw8RKf7z5LGi16EuEbmt
+	 ec/c0l/+s7Kdpp7z4l8E9+hnWh65sby+XQ5xJNfAmyPrtagsR7a/IUnkf9y0BbItulXJA
+	 yvGEyHQh3r6L92W/tNbmMsbJqLwHKk7DIjlTHVLN/JfagD7jnln4asusQH90QetyPGil8
+	 mCbFggJQurMgt9sXdSeazR4Mfn7Vl9VQB3KzZaBunxpxz90M3poyEQW9eUDH7zgNB93At
+	 aLaVXLNHj+wRAODcUOdfL3VkiWyk7nsNjottBrnD6bdvmoCxA0GPphLEgx+stIQZW8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410263;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410267;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Ao7+B4MyxdEzowbTo4+hCIpn7A03WMARYM2Oj5b7mMU=;
-	b=ANSuFsB5FYnv+1D3uLJZKTFeilkQ88ljGOBCedw/qTf6a9qJNOdI/W8ItPfjQNQbby/q
-	 n2E4kl+jVlHPvy+p62aMjRXT0m2YkOER3uyk7OWrovZ5HF59lfBCuA6MU/qcmywRv570/
-	 Pj8IQ9LZLMSy58INO/0YWPTh8xpOyAwvmStM+6zdzkTTgNUymBm5CPCLrNrBqiCPDezd7
-	 jMf7q2MtWUtzHZ8oEvoWuyiyCB1DDD3CqMdsIHsXGiYBTiO/OaHySkKHO4TDQKmSXdrV5
-	 VISPZorW0kbctQeoE1Ec32j9yRe1ZsqFF4019bG7uEOHGI150WqQ/TN6mWbwXKtrRkw==
+	bh=DZjVHYX0kMmwqGFpjnfMApfDMaxQk161/JOLKQ/NDas=;
+	b=Kzv3+qZylVQKdss85kbGxi0BLjCVQ6P2z2R+1VXRhwz52OT+ZzIaDhJJ1S7Dn0PKxlAZ
+	 O5wK2ArZjwBy5ItThTiuqACp40FUvDjV6S6VLzfrmRtzGrk/aBHTba5mOP9M6o7h0T0/9
+	 M6VXD91QD1PS/YEDX0o4yH7FxoYYc2qAq0/Cm1nPo++ENpJl73CMFd6/ETY9cqupvC/eW
+	 lHKp4sLi/sNQsoCKqARPt7drXKfcdDEPCSSwRWmGYX2Fwunt97TVQQHLqgXcWvpeI3E2S
+	 9uJkjFxgIw2Lf7Sh2K0p/nEd8Gy0fsDJrHF67fD4Y1dVq6GNZCboWTFbva7EgeaYTMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YNWoc9WY;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZpUisxk+;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0048606A32D
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:51:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0048606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B048606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:51:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B048606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YNWoc9WY
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-48dee593f18so1303703f8f.3
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 10:51:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZpUisxk+
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b589050416so1524025c88.0
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 10:51:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410261; x=1797015061; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796410266; x=1797015066; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ao7+B4MyxdEzowbTo4+hCIpn7A03WMARYM2Oj5b7mMU=;
-        b=YNWoc9WYNkJZBjSbdWjhFxBIlpQj5SCq5pmv83c1w2LWEOGugoqJT/MZ+X8P2Tue8Y
-         /UVczUcMDfJ4xgbwLr2kJRX1ZBGC4DwbOSkwX8nOrFdjderiu9ELXVI2vD1vc5V3mqX8
-         PrUkWfCM+/tA1xCbxVXCCVpwS77nHsYOugaVouPYa/KPeWu91BW87x3ipDghQb17AToG
-         PgWOGhnYO0Zy8ba2gVlpp+s9B81C7+S6L5OcuO3zZq0mXJEzzUjHDazBeGkTX1lIhhA/
-         UwRoqMAMnRhJQLffRBshWrLLyNyMf3aDfSUBiXVm+qgufofKtDBeqVsdh/l9xws7uNqY
-         gJug==
+        bh=DZjVHYX0kMmwqGFpjnfMApfDMaxQk161/JOLKQ/NDas=;
+        b=ZpUisxk+mmV0qkymqR88j6aT9pwV0WsoV9sECOi1lfsylgP8MxH6sUe685azH1R6qG
+         5fCG3OVZEVG1G68vZix5dt92BR9KXwPSmi+lFHEdLFaLX69+mnYOoRWirCZMzx71kZWy
+         128tPHSwbetz6X5r+lRpgogj/E/9+Gi2uhF3oCds1EsKpe9tB5x845qQQHtpbewj4b3P
+         4ppJ+4X6Jr7Yci+V2us3czeu7bEko+pO/KTMvO4SSjxdD/tLIiKCmKW9ExIYFt6DYnSE
+         qESmyKKb3Z250xI8EKeYEJLk8ElofB25IlLs3YF/N6CS7Opwy+6hgGuj8toXeqWdXNSd
+         XDVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410261; x=1797015061;
+        d=1e100.net; s=20260707; t=1796410266; x=1797015066;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ao7+B4MyxdEzowbTo4+hCIpn7A03WMARYM2Oj5b7mMU=;
-        b=VFoWXydxud4JvmMwXEva37pInYyVpr3+4l4DJP1l7p/YRFXP96o1h42KQhzYidOUVN
-         vpgMpBklpUZvZSjEGBW9VpF9g/Orpo7G8JHZmpE/EWnIpV3Minm7d+khqD5eMAi07Vb8
-         /38oDfYLZusN3yCGHoSKaniC9cgl/JRh/06n9VVI6bZyamOMxvaJ4teYWrmdqUKekChX
-         cx8glk1/hk832/qq1wACqrG2Xfrcl8dGLx2hu5HLWodSbz+yYURUWJEwtfqKm/Xg94cN
-         DHlPELWa38VrBJmFMQYinjpV2nb2tyxIjnji1+zDfb8ncV2+WjC2TOhWfhDC0u+zdKtI
-         iNBg==
-X-Forwarded-Encrypted: i=1; AL+hErFItAZpb59JN0aS3Skv4Cd0tuVwFY8ZTzXdN39uEX74of0hWtKgq99b9SbDr9TU1pJSoOTSHaY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuew3NOr8aFfMOUYjtP1g6TplH5Wz4nPCi9gtR1FfJRvI/pNZn
-	KQde8b3PbS7oZYFKblNnWqeGO31n6xXAj02U1pzRJJsKqSDYKYykG7FX
-X-Gm-Gg: AZFdTZfFcuxi+kAOLnuMUhAskzVUIRTIp112LFRCP75uqedw6PgySYNYt7Whu9MPwnA
-	fpTU686nxv4UIcZUD25ijvWX0NuLgx81/8qshrcQje2/apS15JlUB5xD9LIFl2tbJjG+aPyWB0g
-	xeTXii+UiYwu9jQwMyjV5ZPOeGX5YTihAlmK3O3ZL+dEy6cVQ/qNAm7RwVUp9TO7J4nDi6pQCbm
-	QYON1aQYckTeG4WNOGnILD7Kg/zjGDybhzEIDZdo9tCBm6Ts+hBwNHIuGOHoFMcF9Y7EaSoLOiL
-	kOWqi40njg8MaKSI5RYPrtjyiMuhpGOeaz9L5LJ/CYdk6kUZEfk38e3a7QaefjBuFICQkkbC9JH
-	ItO+baMag01wE4BQIHZaqZPL+k5WSwnJIQr6ZcpofIhxShoSooxE9Bj2JhrNxY5ErSoR5/ua/0z
-	MWMse2Z6gLsix4mPKZe4k6loCqfWM85WXT/Hggu9XTrZg7m1YxzZ7v3Mu2GfOg85/a2Ne/IsFta
-	/2rUXpOT2RBWqz6TgzU9EfoLZmIs4ebOx9cd4rwY4h2QgyzPCIplAUIrRXVV4/vXs6QwgFWQY6X
-	k+y/M3qztr60szFlssLPi5XTSN+Mk/TkidyJFWBhwngnw6LMgNA1utfxP4JT0qJNd1ICPtrI3d2
-	Yxyzoypn7w566qg==
-X-Received: by 2002:a05:6000:4616:b0:4bc:bd14:2fb6 with SMTP id ffacd0b85a97d-4d1e9b1f33bmr5490062f8f.21.1796410260859;
-        Fri, 04 Dec 2026 10:51:00 -0800 (PST)
-Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174ef2372sm7109497f8f.59.2026.12.04.10.50.58
+        bh=DZjVHYX0kMmwqGFpjnfMApfDMaxQk161/JOLKQ/NDas=;
+        b=Eg+8EEFKuhPMwpNFLOvzyhNptyABU+JwZlauuwp6JKSeMOYSpr6oST8lfbespfJtqZ
+         leq8a3CvpCgxqLFgXzrMvAt71XfhOlrzBsHGb2Dt3qD3pPhTH4J6Mn9hNsncdvEQBIJL
+         qDWlUxTe2tRuAT/QZuAvf3l4NsnAU0epUkMnlPxzgUGb37LKjEWwbeF4cK1afXTfox6K
+         FIpRPpsgBLLf2+HVBZDDjEE7ok/K5u1XztQwhqPi+meCFWzwXxFuP2SkOCjWMZ4vJilU
+         8+ekcSQRTMfWw5fj2d/O4z8eFEqlWwKz/5lBHJ3DNHxrpgOAaBLwSj+XTUPC/vzyypPZ
+         57ig==
+X-Forwarded-Encrypted: i=1; AL+hErGvhxi89if2nJUfV7cKo9RS0P1MKQqeB/FiecCrSSw4N3+0A5redaQT9bo2tIT4h4UH/5RZpME=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8gTItjoMStM8alVE+dDeQr0F8509YT1dPUUmRTFPlH1sj9A69S
+	VtZiBlYNm7UI1iZsvsZ98pPvJEfHxkY9gXQp311EJv7N00kfrgRZ1+hwKNVKe8lm
+X-Gm-Gg: AZFdTZcVkPJg5o89elwP0t+YImuVsnZSTUw4ILPiBT5QGkW+W31fd+EZc7BtT8Mrq7S
+	EmjDwrmUJc+dtEfdY4UyzBOiTe07Ia21KhE9cvceqnxT6DaEwOUIb4ImJJiE7DeY6aQTkoDeCir
+	vGNNNMMj19kMGaUhwIM56E9orpUvzu5kJzbMFvUqh/bdyN5O/yXVA8q/SpKS8BChXZ/+vgiWHDa
+	FHhgAEYB9oUfpnFmEqvpcUcBcY9WfTQ3cCr/Ab+nswGGCFiJdpQxjfjar8vqTN3SA5SgQEPs8Kx
+	Tcbxr0eHh0lLd3Ox9JT7rzKu3ztglwRJX3JWNTyt4rcmM2iB8EKXSOeLrR5WI9ucsH5hy79qice
+	Xk1GYH5/ywv1nkJY+sNgv8jxPUP1BKGb7fAwsyfa0R6Ox7SbZuhi8DoK2/r+B/RKWkBzaOCBEYL
+	buHRR2MmntZo2zq6PBr771AXiJSxj/WsjeeXCH994QcqyluDDTJmBU92Z76dg98x7RfLMPeS7p0
+	3YCdhU0CmcX6yV6vjlEV7JKr902At7aQ45M5S8n/prhrlMh+MLVjlgaTMEa2GzXBJbWYf2jOM6b
+	Hz8UB8+TdbF5VgyLeLdHc5Q22rakHhstObxn6ys014bUZZBwvc5s8TBGgIXGwhD6FX8MI/smsE9
+	l89V/QGFbK7kr
+X-Received: by 2002:a05:7023:a5b:10b0:1b5:d269:285e with SMTP id a92af1059eb24-1b5d70e6a11mr2247084c88.19.1796410266349;
+        Fri, 04 Dec 2026 10:51:06 -0800 (PST)
+Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646ce0fsm8463583c88.12.2026.12.04.10.51.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:50:59 -0800 (PST)
-From: David Carlier <devnexen@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-trace-kernel@vger.kernel.org,
+        Fri, 04 Dec 2026 10:51:06 -0800 (PST)
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Arnd Bergmann <arnd@arndb.de>
+Cc: Jiale Yao <yaojiale02@163.com>,
 	linux-kernel@vger.kernel.org,
-	David Carlier <devnexen@gmail.com>,
+	Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] tracing: Do not cache the event across trace_pipe splice calls
-Date: Fri,  4 Dec 2026 18:50:56 +0000
-Message-ID: <20261204185056.207092-1-devnexen@gmail.com>
-X-Mailer: git-send-email 2.55.0
+Subject: [PATCH] misc: bh1770glc: Hold chip->mutex while reconfiguring the chip on resume
+Date: Fri,  4 Dec 2026 10:51:03 -0800
+Message-Id: <20261204185103.1687865-1-praneethb2002@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,59 +100,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tracing_fill_pipe_page() leaves iter->ent set when an event does not
-fit, and the next splice prints it without looking it up again. The
-reader page it points into can be freed in between, for instance by a
-write to buffer_subbuf_size_kb.
+bh1770_resume() reprograms the ALS rate, the ALS thresholds and the
+proximity mode with bh1770_lux_rate(), bh1770_lux_update_thresholds()
+and bh1770_prox_mode_control(), and sets chip->lux_wait_result, all
+without chip->mutex. The comments above these helpers say that the mutex
+is held when they are called, and bh1770_power_state_store(), which runs
+the same sequence, holds it.
 
-Look the event up on every call under the reader locks and clear
-iter->ent before dropping them.
+The threaded interrupt handler takes chip->mutex and also updates the
+thresholds and lux_wait_result, and device interrupts are enabled again
+before ->resume() runs. Without the mutex the two can interleave and
+leave the programmed thresholds or proximity mode out of step with
+chip->lux_wait_result and chip->prox_force_update.
 
-Fixes: 3c56819b14b0 ("tracing: splice support for tracing_pipe")
+Take chip->mutex around the resume sequence, as
+bh1770_power_state_store() does.
+
+This is independent of the pending "misc: bh1770glc: queue proximity
+work on freezable workqueue", which keeps the proximity work from
+running across suspend but does not serialize resume with the interrupt
+thread.
+
+The missing lock was found by a static check that turns the locking rule
+in a function's comment into a Clang context-analysis requirement on its
+callers.
+
+Fixes: 190420ab34ab ("drivers/misc: driver for bh1770glc / sfh7770 ALS and proximity sensor")
 Cc: stable@vger.kernel.org
-Signed-off-by: David Carlier <devnexen@gmail.com>
+Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
- kernel/trace/trace.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index 181b565786a9..a399707b62c7 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -5626,14 +5626,20 @@ static ssize_t tracing_splice_read_pipe(struct file *filp,
- 	if (ret <= 0)
- 		goto out_err;
+Notes:
+    This was found by a compiler-based check, part of research at UCSB SecLab.
+    The locking rule stated in the kernel-doc comment of the called function
+    was turned into a Clang context-analysis requirement (__must_hold) on that
+    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
+    caller. An LLM was used only to turn the comment into a machine-readable
+    rule; the report itself comes from the compiler. The patch and changelog
+    were drafted with Claude Opus 5.5. I reviewed the patch and take
+    responsibility for it.
+    
+    Testing: builds without new warnings with W=1 (x86_64, clang 23,
+    allmodconfig). Not runtime-tested; I do not have this hardware, and I
+    have not observed the race myself.
+
+ drivers/misc/bh1770glc.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/misc/bh1770glc.c b/drivers/misc/bh1770glc.c
+index 26bae1aec423..1d5197f54aa6 100644
+--- a/drivers/misc/bh1770glc.c
++++ b/drivers/misc/bh1770glc.c
+@@ -1319,6 +1319,7 @@ static int bh1770_resume(struct device *dev)
+ 	struct bh1770_chip *chip = i2c_get_clientdata(client);
+ 	int ret = 0;
  
--	if (!iter->ent && !trace_find_next_entry_inc(iter)) {
-+	trace_event_read_lock();
-+	trace_access_lock(iter->cpu_file);
-+
-+	/*
-+	 * An event that did not fit in the previous call was not consumed
-+	 * so we look it up again in case the buffer changed in the meantime.
-+	 */
-+	if (!trace_find_next_entry_inc(iter)) {
-+		trace_access_unlock(iter->cpu_file);
-+		trace_event_read_unlock();
- 		ret = -EFAULT;
- 		goto out_err;
++	mutex_lock(&chip->mutex);
+ 	bh1770_chip_on(chip);
+ 
+ 	if (!pm_runtime_suspended(dev)) {
+@@ -1336,6 +1337,7 @@ static int bh1770_resume(struct device *dev)
+ 		chip->lux_wait_result = true;
+ 		bh1770_prox_mode_control(chip);
  	}
- 
--	trace_event_read_lock();
--	trace_access_lock(iter->cpu_file);
--
- 	/* Fill as many pages as possible. */
- 	for (i = 0, rem = len; i < spd.nr_pages_max && rem; i++) {
- 		spd.pages[i] = alloc_page(GFP_KERNEL);
-@@ -5657,6 +5663,8 @@ static ssize_t tracing_splice_read_pipe(struct file *filp,
- 		trace_seq_init(&iter->seq);
- 	}
- 
-+	/* Do not keep a pointer into the ring buffer */
-+	iter->ent = NULL;
- 	trace_access_unlock(iter->cpu_file);
- 	trace_event_read_unlock();
- 	mutex_unlock(&iter->mutex);
++	mutex_unlock(&chip->mutex);
+ 	return ret;
+ }
+ #endif
 -- 
-2.55.0
+2.25.1
 
