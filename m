@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386999;
-	b=fEyaSklYPuHjGYpHxJ5DVCnzGv0tzrLdB/STZBLnywSZR5BwQgKqRG7cBOSI8tn4ZbsF
-	 WcPZ8rk9yMic0QJoYGF5GFGjXa5O3z+ELYQih7gnzk/Rg2nkEWM1RWgCuU5SUuvL4pxgV
-	 1/Bv0I9moFPw8gp0vBSO+ektNjJdC5dhlRvhDASuEwZnGU1EqjGWHOS+HgR1/N4tv1ZkG
-	 byFwh7FXrwg/m9XguVKu8lvRBS1oNkHgEEOzmYC/fr1k3WLGs9pqnTNPzAgUdUvZaaOXP
-	 /e36QTf0aoylZ2D3nw35F31g0Db38EUiM/RbTKpvZKcg5ChahFo3KoVacg1P1l+t1IA==
+	t=1796387001;
+	b=C80LfFxL0xKskxiLiScycSagAcWu0yoT+Gs4JA5f4IyO3C7jI79zeYR89anuW6T5DiJ/
+	 Ia3nvVVX/KoWb02EZNzyJGuKLhygD3WVgiXLvkNtNCk4gZ6pmqUaYj4oB5MIHxyZ1SMrW
+	 w2xuaPWXBYFzRttKA0KxCjnORvphw4P9MreWgv0p6aVbkyKaBFxZK66W0u0eLz0hIugYx
+	 o7inIgxtB6nXVRjJsaBSKFy6h19QpepmYUhyU9GLFFV8F12sOlsIfEpPGLRLORV1ozV+b
+	 Oamqp96/md4kwxq6YjNSJx8xH0LXwJfuSoOcWVSZQOshPpBTy3aeR6KHIpWpTpg2lvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387001;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=exAORw9LtgPJqcv1E5orSmotuxvGUhSJEfxiq6tXmP8=;
-	b=EU3ecXbi1naUW+wp0jcxLkzRJoyxeX2OR0eo8OXYJn1ovrkgFc1YpU36qvtUbbisDVi+
-	 Ai10UhSsHyYNwvuqlqyMAnqxRXs4h7BROhwJ2tmSRyh8000mIOAMCW8YXC6MvXcCSOA6/
-	 CwHZGgInVfkA+J673E/6RG43Z9qKKkvBXfN+EPDraLIy7uhhprTDYaRDAh22gTag8+8Am
-	 YUH7Kef4X5nMvv1424MPDmb7Fd0lU8a6Qq7lq4WJk+ZWOKcSUluxxwG/o76YS4e3P4YPK
-	 oPGABzhc0PVUzU7YZOJXb4TIxPuRndftPnQqaGO4fv/EGF79RKN+Hcqzkd70yyMAqAQ==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=XMxoZ4VjRDG7Yih+NN5ueiwN9HKaivF9s6a6Mr/ZuPA=;
+	b=2EbkhagY6iMzNe5gsILguJZSiRMlyaq9pyaES/5lkfM2VdbfwebtHSviHt5pK23ojJ/q
+	 fu9Cp/lKlbSIbT4pNVYpnlcc9x9cbt4PlZO24hlxWR7ouaaetq1wobQkv6BRj7+IxHH+j
+	 Bji6EniBuLd3DnPWu+ajTQQOsBbT1AaAhevyZI9n5UpOoJ1LZUR6m/1dCdf7wwgKjlGNE
+	 enfLfcbSxBu8RKY+rTbbZy+b9rwuq3QUpbj/eyHsqgQ/Kj9IUMdE5Hg3UZXqNTioEHqEl
+	 vrgsz7Dtnzrhq14pvsOS63z9njKSV7UUYIqQQHLf65mIsxA/8lFkTVR/4mSPOyrsvSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gYv0d/Hs";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gU+bMOs8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D09606A330
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:23:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CCD5606A322;
+	Fri,  4 Dec 2026 12:23:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYv0d/Hs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAA861F000C2;
-	Fri,  4 Dec 2026 12:23:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386999;
-	bh=exAORw9LtgPJqcv1E5orSmotuxvGUhSJEfxiq6tXmP8=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gU+bMOs8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FE9C1F000C2;
+	Fri,  4 Dec 2026 12:23:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796387000;
+	bh=XMxoZ4VjRDG7Yih+NN5ueiwN9HKaivF9s6a6Mr/ZuPA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gYv0d/HswPrvLtA9owfyzrF9APmY8L6/RwCo3QSrnqVaeI8q8QjO0YEkFQXvo4bjI
-	 Xcwoyp9SWULsZmYygHngG8ytQC2wucTi+M1AtOmQ50pkHHpbj0aAq9KmZWX/xpvkQK
-	 kwvRXQmHKMrqWWuE/6zWK3Ub0E5IHqznYrHHFiCijWLrv5tpQvo88+vzPsRCE/TSq1
-	 6ZlSzfbrQ9ChJwkbKW4X6u0nue9yWWuzKDuCYZ+B0y7Q3bZNmPHbfvRclSLuXSIpZN
-	 pOQQGdeQRExgFKyXUkCGx/Ht+xIPl2X69Wdtb6WGxuDfQhtS/0/x18bNTVzLnCD56T
-	 OHJ3bbKJKiNWA==
-From: Sasha Levin <sashal@kernel.org>
+	b=gU+bMOs84sZW3OjMpXaSz12m+9SeXmFpifIhFk6rLBbvglyMpxhrbZO/dN5LHyKrt
+	 wy3S65JYpxxR1LDODv6Ek7bKOubSnfI327eJzo84fBAh8rs1BPTFPtowAaaX5XfyEv
+	 CilgXyK0TqhKIdcAtvSQIQ5A1rWeOAd3Ek1fIWwA=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Nick Spooner <nicholas.spooner@seagate.com>,
-	Niklas Cassel <cassel@kernel.org>,
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Cen Zhang <zzzccc427@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y] ata: libata-scsi: fix REQUESTED MAX LBA field for REMOVE ELEMENT AND TRUNCATE
-Date: Fri,  4 Dec 2026 07:23:17 -0500
-Message-ID: <20261204122311.3019689-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120244-gooey-bunkmate-07d7@gregkh>
-References: <2026120244-gooey-bunkmate-07d7@gregkh>
+Subject: [PATCH 6.1 0090/1059] Bluetooth: hci_sync: Copy the resolving-list IRK under RCU
+Date: Fri,  4 Dec 2026 18:53:41 +0900
+Message-ID: <20261204100646.446932647@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,52 +64,193 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Nick Spooner <nicholas.spooner@seagate.com>
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 9016b8b9e80d3d340b4ad83d457501e944834538 ]
+------------------
 
-ata_scsi_remove_element_and_truncate_xlat() copies the REQUESTED CAPACITY
-field, req_capacity, to REQUESTED MAX LBA for every block count except 1.
+From: Cen Zhang <zzzccc427@gmail.com>
 
-However, SAT-6 specifies that if REQUESTED CAPACITY is greater than one,
-the REQUESTED MAX LBA shall be set to REQUESTED CAPACITY minus one, since
-the max LBA = count - 1 (see SAT-6 rev2, 9.16.1, Table 74). For example, if
-a capacity C > 1 is requested, the capacity ends up one block larger if the
-drive can provide C + 1. If the drive can provide C but not C + 1, a
-request that should be valid is instead rejected with INVALID FIELD IN CDB
-(see ACS-5 rev10, 7.33.3.3).
+[ Upstream commit 9ff737119177a6c1ce6083ef8c0fc06355f11869 ]
 
-Modify ata_scsi_remove_element_and_truncate_xlat() to decrement
-req_capacity, except when equal to 1 or 0 (rejected if 1, let the device
-choose if 0).
+hci_le_add_resolve_list_sync() copies the peer IRK into the LE Add
+Device To Resolving List command after hci_find_irk_by_addr() has
+returned. The finder ends its RCU read-side section before returning
+the borrowed entry, and neither the request worker nor
+interleave_scan_work() holds hdev->lock here. The resolving-list
+membership check between the lookup and the copy takes hdev->lock and
+may sleep on it, which widens the window.
 
-Tested by issuing sg_rem_rest_elem on a Seagate drive ST32000NM001F,
-firmware db02 and checking the taskfile.
+When LL privacy programs a peer with address resolution enabled,
+MGMT_OP_LOAD_IRKS can free its IRK before the copy:
 
-Fixes: db496721cb0d ("ata: libata-scsi: add support for the REMOVE ELEMENT AND TRUNCATE command")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nick Spooner <nicholas.spooner@seagate.com>
-Link: https://lore.kernel.org/r/20261113151929.9586-1-nicholas.spooner@seagate.com
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
+  Request worker                   Management / RCU reclamation
+  hci_le_add_resolve_list_sync()
+    irk = hci_find_irk_by_addr()
+                                   load_irks()
+                                     hci_dev_lock(hdev)
+                                     hci_smp_irks_clear(hdev)
+                                       list_del_rcu(), kfree_rcu()
+                                     hci_dev_unlock(hdev)
+                                   grace period ends, irk is freed
+    resolving-list membership check
+    memcpy(cp.peer_irk, irk->val, 16)
+
+Copy the IRK value in an RCU read-side section right after the lookup,
+as hci_le_set_privacy_mode_sync() does for the identity address. The
+section ends before hdev->lock is taken and before the synchronous HCI
+command is sent.
+
+KASAN reported this on a test kernel with scheduling hooks, whose
+frames appear in the trace. The report predates the hdev->lock taken
+by the membership check.
+
+KASAN report as below:
+
+    ==================================================================
+    BUG: KASAN: slab-use-after-free in hci_le_add_resolve_list_sync+0x8d9/0x910
+    Read of size 16 at addr ffff88810d21452d by task kworker/u17:0/504
+
+    CPU: 2 UID: 0 PID: 504 Comm: kworker/u17:0 Not tainted 7.2.0-rc6-pmb-bt-functional-v1+ #2 PREEMPT(lazy)
+    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+    Workqueue: hci0 interleave_scan_work
+    Call Trace:
+     <TASK>
+     dump_stack_lvl+0x93/0xd0
+     print_report+0xce/0x630
+     ? hci_le_add_resolve_list_sync+0x8d9/0x910
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __virt_addr_valid+0x20d/0x410
+     ? hci_le_add_resolve_list_sync+0x8d9/0x910
+     kasan_report+0xe0/0x110
+     ? hci_le_add_resolve_list_sync+0x8d9/0x910
+     hci_le_add_resolve_list_sync+0x8d9/0x910
+     ? __pfx_hci_le_add_resolve_list_sync+0x10/0x10
+     ? pmbd_probe_hit_cookie+0xe7/0x1c0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? pmbd_probe_hit_cookie+0xee/0x1c0
+     ? __pfx_pmbd_probe_hit_cookie+0x10/0x10
+     hci_le_add_accept_list_sync+0x18e/0x820
+     ? conn_params_copy+0x36e/0x650
+     ? __pfx_hci_le_add_accept_list_sync+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? conn_params_copy+0x3a0/0x650
+     hci_passive_scan_sync+0x95f/0x1f10
+     ? __pfx_hci_passive_scan_sync+0x10/0x10
+     ? debug_object_deactivate+0x2f8/0x3c0
+     ? pwq_dec_nr_in_flight+0x880/0xdf0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? lock_acquire+0x17b/0x2f0
+     ? process_one_work+0x895/0x19c0
+     interleave_scan_work+0x11b/0x470
+     process_one_work+0x908/0x19c0
+     ? __pfx_process_one_work+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? lock_is_held_type+0x8f/0x100
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     worker_thread+0x65c/0xe40
+     ? __pfx_worker_thread+0x10/0x10
+     kthread+0x34f/0x460
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __pfx_kthread+0x10/0x10
+     ret_from_fork+0x659/0x940
+     ? __pfx_ret_from_fork+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __switch_to+0x74f/0xf80
+     ? __pfx_kthread+0x10/0x10
+     ret_from_fork_asm+0x1a/0x30
+     </TASK>
+
+    Allocated by task 535:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     __kasan_kmalloc+0xaa/0xb0
+     __kmalloc_cache_noprof+0x251/0x610
+     hci_add_irk+0xb6/0x220
+     load_irks+0x5f9/0x840
+     hci_sock_sendmsg+0x128b/0x22e0
+     __sys_sendto+0x425/0x470
+     __x64_sys_sendto+0xe5/0x1c0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+    Freed by task 0:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     kasan_save_free_info+0x3b/0x60
+     __kasan_slab_free+0x5f/0x80
+     __rcu_free_sheaf_prepare+0x65/0x2a0
+     rcu_free_sheaf+0x1f/0xe0
+     rcu_core+0x661/0x1d10
+     handle_softirqs+0x201/0x930
+     __irq_exit_rcu+0x110/0x1e0
+     irq_exit_rcu+0xe/0x20
+     sysvec_apic_timer_interrupt+0x6c/0x80
+     asm_sysvec_apic_timer_interrupt+0x1a/0x20
+
+    The buggy address belongs to the object at ffff88810d214500
+     which belongs to the cache kmalloc-64 of size 64
+    The buggy address is located 45 bytes inside of
+     freed 64-byte region [ffff88810d214500, ffff88810d214540)
+
+    The buggy address belongs to the physical page:
+    page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x10d214
+    flags: 0x200000000000000(node=0|zone=2)
+    page_type: f5(slab)
+    raw: 0200000000000000 ffff8881000428c0 dead000000000100 dead000000000122
+    raw: 0000000000000000 0000000000200020 00000000f5000000 0000000000000000
+    page dumped because: kasan: bad access detected
+
+    Memory state around the buggy address:
+     ffff88810d214400: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+     ffff88810d214480: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+    >ffff88810d214500: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+                                      ^
+     ffff88810d214580: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+     ffff88810d214600: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+    ==================================================================
+
+Fixes: e8907f76544f ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 3")
+Assisted-by: LLM
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ata/libata-scsi.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/bluetooth/hci_sync.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/ata/libata-scsi.c b/drivers/ata/libata-scsi.c
-index 449dd5f1c9ccd..041ed76094cd9 100644
---- a/drivers/ata/libata-scsi.c
-+++ b/drivers/ata/libata-scsi.c
-@@ -4920,6 +4920,9 @@ ata_scsi_remove_element_and_truncate_xlat(struct ata_queued_cmd *qc)
- 		return 1;
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 71526e35a219d..2884ca241b526 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -2577,9 +2577,17 @@ static int hci_le_add_resolve_list_sync(struct hci_dev *hdev,
+ 		goto done;
  	}
  
-+	if (req_capacity > 1)
-+		req_capacity--;
++	rcu_read_lock();
 +
- 	id = get_unaligned_be32(&cdb[10]);
+ 	irk = hci_find_irk_by_addr(hdev, &params->addr, params->addr_type);
+-	if (!irk)
++	if (!irk) {
++		rcu_read_unlock();
+ 		return 0;
++	}
++
++	memcpy(cp.peer_irk, irk->val, 16);
++
++	rcu_read_unlock();
  
- 	tf->protocol = ATA_PROT_NODATA;
+ 	/* Check if the IK has _not_ been programmed yet. */
+ 	hci_dev_lock(hdev);
+@@ -2591,7 +2599,6 @@ static int hci_le_add_resolve_list_sync(struct hci_dev *hdev,
+ 
+ 	cp.bdaddr_type = params->addr_type;
+ 	bacpy(&cp.bdaddr, &params->addr);
+-	memcpy(cp.peer_irk, irk->val, 16);
+ 
+ 	/* Default privacy mode is always Network */
+ 	params->privacy_mode = HCI_NETWORK_PRIVACY;
 -- 
 2.53.0
+
+
 
