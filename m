@@ -1,64 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360231;
-	b=BfxCMLGVX+PiVPykbIt+PK7iT+2nR0YrH79oXEHIqoErfK80eT+VvMjiRzhQ/DAkWTLF
-	 cuT7ach39ojMlOIp2Va0skLVuaAWcKMQVXGqXZthhX9oBR2CDGWvbrmpAdW4OHsDVulm+
-	 /LKXB8Z4eXACFdYOs4316vMh4Q3u91xuVvphtMNK6DPpBrAjP8FjRg6c/E+p97PZI4kzU
-	 Vu20SeMrT/G7s0Xv1PO3/qFDBbD41owpywAxPBFRhFAbtQBgQDsNzyas+C6U4wb4fW8qh
-	 mYztO2CoT9DKZuJJP87i9BIglPZUMwHergz/841DWXEtzyXKpHCZ1dgZCNHfBMmGNxQ==
+	t=1796360238;
+	b=MlbU9hbkmjtFaCmvgBySod+R2C7gf1BxFpSh1oDY0jbrLwHnL8d0J1jo8O5KXoUKuay7
+	 KJ/7pwwI327OFAoABSGLm0oO0/wNumvnPtPjbZEGWx5GGO76fe0HjaFA7ABMGTSVSvvl+
+	 86HjGgQUzaL+z/yKeOi7jw+gjEGLXwstJQPThF5c16IpRB/j0d9IZ1Bia3efWq6O6ejek
+	 pqu9IzDijmJ3tUd9oX1eahuHiZa1c2Mjb0Is3BBLeEbsPuOVPPpBVYEQXN3EJQg7PTSxh
+	 JS+4Jh4ykLmYjQAHSJhSaWhbrrn4OrBTk8Ljr2z05YY2Y+FJ1nzVpfsiFdg0x5yQ7Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360231;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796360238;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5djg98k6J2L5YzafGgoQC4+QahXh7w1U73heUy5DavI=;
-	b=MR1sXTrxyozvaazIbyfYYIpfisN09Bnri5JRmUaCl+iUQ8i60SPV65iIj7PGzJm4aotw
-	 yvJzjsx+sAwSanUU9mr/f8LvsqhVv7cgFJv13OHme1g62QBblIwyCxnZssL+F8zsKiZED
-	 +4NpCOuuyPhrRfuPavkkUgjWQq7pYKQZ5eaEARyc7QcaVjJdx9fz8lAJjaF6nKFUli30N
-	 dUNuqppk+FbLyjCcZOemweZ4wPPhUWvhJJEivqr3IteBHik/uVp1shs8xUcf7hBLJ7rJZ
-	 BXM6A40r1Pw5BYXPH/AWG2MZFmPIf0dUMlAwsUM730x11D+6EwzCyj08yTxEvMjxrxQ==
+	bh=MZqZK8LpR4deoXTi3mbRozlBfdF00SIZWM+/p8V+e6E=;
+	b=2MjkkUBl0HRyMfiNktGKF/6gjUiNFrIMzNADz5p8/Ok9cwZccWTL5o72hZ2Xktr2zUpP
+	 b9KS1+vR8iLYC9Cf7K5fyEjwMIRoot5QqHiVyYdhlJvEB6n62/fsB4aSpPkdSCVGVvuOm
+	 HnmaMEOyykhIWpq3+orjLAthV9+SamJUaN9Jb0vmG6ZkwQgm4AT1AjlIYB0LovvfLPfEY
+	 TiF/vB7CF6uc+aqFN0nqUScpY+PVgyMC2mISvjx/eAoDNJ44szWELLKYkd3w30d8Dx10u
+	 z/byKW5okB749Yg2Xs5pml+gfrlkVbsASkgqSoF2CG8WYittG9I9w2umZAl8SixmQEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvcgDo9C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZOd6mN4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ABEA606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:57:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F7A4606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:57:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvcgDo9C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1EF81F000C2;
-	Fri,  4 Dec 2026 04:57:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZOd6mN4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C83F61F000C2;
+	Fri,  4 Dec 2026 04:57:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796360231;
-	bh=5djg98k6J2L5YzafGgoQC4+QahXh7w1U73heUy5DavI=;
+	s=k20260515; t=1796360237;
+	bh=MZqZK8LpR4deoXTi3mbRozlBfdF00SIZWM+/p8V+e6E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gvcgDo9Ckii3unWKABphlRsBi6Tpwwkk9tK6gHb3IyLoiFJPiFI5PYcDLqsQHbYCG
-	 riiJRz1NZnbyVjpkRVflSyt5VZ3T/c7wmipnqZ/USMV+haR9YZiht0LQ3e1abvFtPk
-	 DZiY1GobwdlwbZBccVX9e/ogr5q5BB6s2C6yAl8iUuk5mqgYZp5i+W9eOEfqULaz7X
-	 J+zxTpHjH5AfwOW3LDjIcZpTco7N4XDE+dCfKzIXiQzY+ztwqqr9O0fhhEDshJ5Qwp
-	 V5fmkr03LQuiP9K9TaDf1qvG8H8zqcf6SnNrCTB9AOftpT0JDEgy3zObk5y3kZVuKn
-	 5R7JPn+7+Jh6A==
+	b=RZOd6mN4bQgwhm2KL1pH01R/0qIZnNtmVPSOKuJL6Ezsuw2Al9dpXVwGZ3EE14iOL
+	 K7rIUGNOmq2a+sE0rzDlIgIwVNrNKMr0rWZa622wUXru8uPDI2cWb+l4xubvCOywPp
+	 pOePd+f8SYQ0kGLS8AX6wDosnKETU/E1P28LvmcUSCTCN3ukwdhO01RXo4pV60SXUO
+	 Wfli11w5pEUEzrKZo+pvKTtlQfV0j+Wp/QT720Zo9Roy6JKaZw3rl90UtaFVwm+plf
+	 bPiSf3EVhx1cjvsyFdtkYsWYm1b+mB0QV+kM2Dzv21hr6k7N7mgjIstoFcCHXSMesO
+	 PN5lBX1ALzK5A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Noah Weinberger <NoahWeinberger2003@proton.me>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
 	Tal Zussman <tz2294@columbia.edu>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
 	Peter Xu <peterx@redhat.com>,
-	Vlastimil Babka <vbabka@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] mm/vma: undo userfaultfd unmap preparation when unmapping fails
-Date: Thu,  3 Dec 2026 23:57:08 -0500
-Message-ID: <20261204044656.2606352-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] userfaultfd: clear uffd state in child PTEs if uffd is released during fork
+Date: Thu,  3 Dec 2026 23:57:15 -0500
+Message-ID: <20261204045648.2693679-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120246-headed-thirsty-da7d@gregkh>
-References: <2026120246-headed-thirsty-da7d@gregkh>
+In-Reply-To: <2026120249-emblaze-hatbox-baf0@gregkh>
+References: <2026120249-emblaze-hatbox-baf0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,182 +66,90 @@ Content-Transfer-Encoding: 8bit
 
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
 
-[ Upstream commit f987d9f38a46216d45326b7a61c619c574b45837 ]
+[ Upstream commit 111894c595a078d8481db34f3355e8531990668e ]
 
-vms_gather_munmap_vmas() collects VMAs to unmap and calls
-userfaultfd_unmap_prep() for each of these VMAs. This takes a reference
-to the userfaultfd context, raises ctx->mmap_changing and queues an
-UFFD_EVENT_UNMAP on the caller's list.
+With UFFD_FEATURE_EVENT_FORK the userfaultfd context is duplicated for the
+child process, the child VMAs are registered with the new context, and
+uffd protection state from the parent PTEs is copied into the child.
 
-If gathering fails half way, e.g. because one of the VMAs is sealed, or
-the operation fails after the VMAs were gathered, the original mappings
-stay intact but the queued events remain on the list.
+If the parent's userfaultfd is released before the fork event is read,
+userfaultfd_release_new() resets the VMA flags but keeps uffd state in the
+child PTEs.
 
-Depending on the caller they are either delivered although nothing was
-unmapped (munmap(), mremap(), mmap(MAP_FIXED)), or silently dropped
-(brk()). In the latter case the userfaultfd context and the mm_struct it
-pins are leaked and mmap_changing is never lowered, so UFFDIO_COPY,
-UFFDIO_ZEROPAGE and all other ioctls that check mmap_changing fail with
--EAGAIN forever.
+This leaves the child's VMAs in an inconsistent state: they are not
+registered with userfaultfd but their mappings carry uffd protection
+state.
 
-With mseal() this is trivially triggered by an unprivileged process.
+If the child registers the range with userfaultfd again, the stale state
+turns into protection the child never asked for.
 
-Collect the events in do_vmi_align_munmap() on a local list and splice
-it to the caller's list only when the unmap completes, because mremap()
-may already have events for earlier unmaps on that list.
+When a write fault makes such a PTE writable without copying the page, the
+uffd bit remains set and page_table_check_pte_flags() warns about it.
 
-Drop the pending events with a new userfaultfd_unmap_abort() helper when
-do_vmi_align_munmap() or __mmap_setup() fail.
+Split resolving of the uffd PTE state out of userfaultfd_clear_vma() and
+call it from userfaultfd_release_new() before resetting the VMA.
 
-Link: https://lore.kernel.org/20261101-uffd-unmap-abort-v1-1-1588d7a7c61a@kernel.org
-Fixes: 65ac132027a8 ("userfaultfd: fix regression in userfaultfd_unmap_prep()")
+Link: https://lore.kernel.org/20261031-uffd-prot-bits-fork-event-v2-1-c448e57df417@kernel.org
+Fixes: f369b07c8614 ("mm/uffd: reset write protection when unregister with wp-mode")
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Noah Weinberger <NoahWeinberger2003@proton.me>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Tested-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Reviewed-by: Tal Zussman <tz2294@columbia.edu>
 Tested-by: Tal Zussman <tz2294@columbia.edu>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
 Cc: Peter Xu <peterx@redhat.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: <stable@vger.kernel.org>
-[ sashal: Moved the UFFD unmap-abort calls from upstream's __mmap_setup() failure paths into __mmap_region(), calling abort only when clear_ptes is still set, plus a return error; to avoid fallthrough. ]
+[ sashal: Replaced the change_protection() based clearing, which also handles RWP, with a userfaultfd_clear_ptes() helper that calls uffd_wp_range() for WP-only VMAs, and the flags use vm_flags instead of new_vma_flags. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/userfaultfd.c                 | 19 +++++++++++++++++++
- include/linux/userfaultfd_k.h    |  5 +++++
- mm/mmap.c                        |  4 ++++
- mm/vma.c                         | 14 +++++++++++++-
- tools/testing/vma/vma_internal.h |  4 ++++
- 5 files changed, 45 insertions(+), 1 deletion(-)
+ mm/userfaultfd.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/fs/userfaultfd.c b/fs/userfaultfd.c
-index 77b295cb39906..3f836108047a8 100644
---- a/fs/userfaultfd.c
-+++ b/fs/userfaultfd.c
-@@ -857,6 +857,25 @@ void userfaultfd_unmap_complete(struct mm_struct *mm, struct list_head *uf)
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index f592f92c74079..f6be2a4134b96 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -1918,6 +1918,18 @@ void userfaultfd_reset_ctx(struct vm_area_struct *vma)
+ 	userfaultfd_set_ctx(vma, NULL, 0);
+ }
+ 
++/*
++ * Clear uffd state from a WP range. Call this before dropping the
++ * registration, as it needs the VMA flags to know what to resolve.
++ */
++static void userfaultfd_clear_ptes(struct vm_area_struct *vma,
++		unsigned long start, unsigned long end)
++{
++	/* Reset ptes for the whole vma range if wr-protected */
++	if (userfaultfd_wp(vma))
++		uffd_wp_range(vma, start, end - start, false);
++}
++
+ struct vm_area_struct *userfaultfd_clear_vma(struct vma_iterator *vmi,
+ 					     struct vm_area_struct *prev,
+ 					     struct vm_area_struct *vma,
+@@ -1934,9 +1946,7 @@ struct vm_area_struct *userfaultfd_clear_vma(struct vma_iterator *vmi,
+ 	if (start == vma->vm_start && end == vma->vm_end)
+ 		give_up_on_oom = true;
+ 
+-	/* Reset ptes for the whole vma range if wr-protected */
+-	if (userfaultfd_wp(vma))
+-		uffd_wp_range(vma, start, end - start, false);
++	userfaultfd_clear_ptes(vma, start, end);
+ 
+ 	ret = vma_modify_flags_uffd(vmi, prev, vma, start, end,
+ 				    vma->vm_flags & ~__VM_UFFD_FLAGS,
+@@ -2035,8 +2045,10 @@ void userfaultfd_release_new(struct userfaultfd_ctx *ctx)
+ 	/* the various vma->vm_userfaultfd_ctx still points to it */
+ 	mmap_write_lock(mm);
+ 	for_each_vma(vmi, vma) {
+-		if (vma->vm_userfaultfd_ctx.ctx == ctx)
++		if (vma->vm_userfaultfd_ctx.ctx == ctx) {
++			userfaultfd_clear_ptes(vma, vma->vm_start, vma->vm_end);
+ 			userfaultfd_reset_ctx(vma);
++		}
  	}
- }
- 
-+void userfaultfd_unmap_abort(struct list_head *uf)
-+{
-+	struct userfaultfd_unmap_ctx *unmap_ctx, *n;
-+
-+	if (!uf)
-+		return;
-+
-+	list_for_each_entry_safe(unmap_ctx, n, uf, list) {
-+		struct userfaultfd_ctx *ctx = unmap_ctx->ctx;
-+
-+		atomic_dec(&ctx->mmap_changing);
-+		VM_WARN_ON_ONCE(atomic_read(&ctx->mmap_changing) < 0);
-+		userfaultfd_ctx_put(ctx);
-+
-+		list_del(&unmap_ctx->list);
-+		kfree(unmap_ctx);
-+	}
-+}
-+
- static int userfaultfd_release(struct inode *inode, struct file *file)
- {
- 	struct userfaultfd_ctx *ctx = file->private_data;
-diff --git a/include/linux/userfaultfd_k.h b/include/linux/userfaultfd_k.h
-index 630a46b62dd81..a8b42e03b09ec 100644
---- a/include/linux/userfaultfd_k.h
-+++ b/include/linux/userfaultfd_k.h
-@@ -279,6 +279,7 @@ extern int userfaultfd_unmap_prep(struct vm_area_struct *vma,
- 		unsigned long start, unsigned long end, struct list_head *uf);
- extern void userfaultfd_unmap_complete(struct mm_struct *mm,
- 				       struct list_head *uf);
-+void userfaultfd_unmap_abort(struct list_head *uf);
- extern bool userfaultfd_wp_unpopulated(struct vm_area_struct *vma);
- extern bool userfaultfd_wp_async(struct vm_area_struct *vma);
- 
-@@ -401,6 +402,10 @@ static inline void userfaultfd_unmap_complete(struct mm_struct *mm,
- {
- }
- 
-+static inline void userfaultfd_unmap_abort(struct list_head *uf)
-+{
-+}
-+
- static inline bool uffd_disable_fault_around(struct vm_area_struct *vma)
- {
- 	return false;
-diff --git a/mm/mmap.c b/mm/mmap.c
-index e2c51c6ed83d2..388d0ab2c4907 100644
---- a/mm/mmap.c
-+++ b/mm/mmap.c
-@@ -1595,8 +1595,12 @@ static unsigned long __mmap_region(struct file *file, unsigned long addr,
- 		vm_unacct_memory(charged);
- 
- abort_munmap:
-+	if (vms.clear_ptes)
-+		userfaultfd_unmap_abort(uf);
- 	vms_abort_munmap_vmas(&vms, &mas_detach);
-+	return error;
- gather_failed:
-+	userfaultfd_unmap_abort(uf);
- 	return error;
- }
- 
-diff --git a/mm/vma.c b/mm/vma.c
-index 6f50712eb9b6d..4d2854cebef57 100644
---- a/mm/vma.c
-+++ b/mm/vma.c
-@@ -1364,9 +1364,18 @@ int do_vmi_align_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
- 	mt_init_flags(&mt_detach, vmi->mas.tree->ma_flags & MT_FLAGS_LOCK_MASK);
- 	mt_on_stack(mt_detach);
- 	struct vma_munmap_struct vms;
-+	struct list_head *uf_unmaps;
-+	LIST_HEAD(uf_new_unmaps);
- 	int error;
- 
--	init_vma_munmap(&vms, vmi, vma, start, end, uf, unlock);
-+	/*
-+	 * @uf may already hold events of earlier successful unmaps, e.g. in
-+	 * mremap().
-+	 * Collect new events on a separate list so they can be dropped if this
-+	 * unmap fails, and splice them into @uf on success.
-+	 */
-+	uf_unmaps = uf ? &uf_new_unmaps : NULL;
-+	init_vma_munmap(&vms, vmi, vma, start, end, uf_unmaps, unlock);
- 	error = vms_gather_munmap_vmas(&vms, &mas_detach);
- 	if (error)
- 		goto gather_failed;
-@@ -1376,12 +1385,15 @@ int do_vmi_align_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
- 		goto clear_tree_failed;
- 
- 	/* Point of no return */
-+	if (uf)
-+		list_splice_tail(&uf_new_unmaps, uf);
- 	vms_complete_munmap_vmas(&vms, &mas_detach);
- 	return 0;
- 
- clear_tree_failed:
- 	reattach_vmas(&mas_detach);
- gather_failed:
-+	userfaultfd_unmap_abort(&uf_new_unmaps);
- 	validate_mm(mm);
- 	return error;
- }
-diff --git a/tools/testing/vma/vma_internal.h b/tools/testing/vma/vma_internal.h
-index 213e40afa8ee3..a472f1b1c4fb2 100644
---- a/tools/testing/vma/vma_internal.h
-+++ b/tools/testing/vma/vma_internal.h
-@@ -834,6 +834,10 @@ static inline int userfaultfd_unmap_prep(struct vm_area_struct *vma,
- 	return 0;
- }
- 
-+static inline void userfaultfd_unmap_abort(struct list_head *)
-+{
-+}
-+
- static inline void mmap_write_downgrade(struct mm_struct *)
- {
+ 	mmap_write_unlock(mm);
  }
 -- 
 2.53.0
