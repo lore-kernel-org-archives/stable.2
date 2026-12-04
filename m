@@ -1,58 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384404;
-	b=38rUrJLxcT2yhAaiMUmYe05vSY7WVlcWehj2v/MQ/fO/P2svmU23vmeSsjZE7o1VUwtX
-	 oBALrqsxIdb4tkrPxf4YXNbIaUkKikngtJpRTL5XeqtpDd13pdK+jkQlmLjqE06L9Ymcn
-	 Qamu1AmhaPU9tRa98GTqJcpRNe1C+XI9f9WuVo0Yugcww9neAvBibkKne8uvsyz7e78hv
-	 p/KIXGqZMzvvu85l8dMuZX+e427bt1hAGs2Hi7uROwJCpa3tbUs+VGHdJxO79dKxT7T09
-	 NXEI/GuAsE48ZulqBVVckZsQPiAJSZy1bLStzA8rlbISVgzBWEnRkMYBTsJsmctjaxg==
+	t=1796384406;
+	b=Um97Phn3rTs0nVLSLtogqYv7wLeoe9cAEYtetY82q/M+45YUTVdH+Et264RhIxoSeib3
+	 8G6G+J9N/cAGuvsUiX0CrNcgOr7M/j1QbNg5dBVtC50A9qptDSI3GKa2pAHWSbcSaUF1E
+	 SlrqrKNgqPZzaJ1UMEHTxuBK37KRz6FVOvVF96LQfNrEVs5h5JSkw810+UDzSS7clLGst
+	 JgO8avO/mqWGVq4hE6NRa3OS8by+S1IBnFtnljpWseT0ASDJYBmFXQkC7oO4a3Nff+7lc
+	 fT3h7Ctqv99B52AFN0Re/bipsM5VILn3SO0fJ9Lx9BLzQ42Fi/s0onzZAtxt9gyL0AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384404;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Y08durELhEGdXg3s954dOvPIcDk/n0MorNjD/zY6lCI=;
-	b=qRvAh7BGOxQDloY8qAAxgG1Vp94FDMv/ZSVQnz/YjNvDD8M+gPEuGkDHjrgOVRt45wwj
-	 TreIf89sD/ElevV53c6F6ziRkeIxYSXSk6WwYyac3aBWkfsKwsBZn7tnPZceY+3F1EoiZ
-	 JvCXeHMYNOB15Mcs1fB0tLVxb4XzYYuDweXDxcR1GBh1jMfo/LIrkhvhwq0YqfsZkFZVm
-	 JZWxwvsdAclE8AicIrOljHiFy9Yhn8mLl8l3jCjXffp3WcvJ6EYhTC+16xaCN9H0kqY7C
-	 /dv0RM1k8lD9sLVbtZPXlSWcZ/6N7NI1h+C/FLl76N2ViXiTYKBv+lhjohTNoPSL80A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384406;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=7eX8ZyPU+qN89rPoN4NoqqQm80Wdvrm4F9bGhN3tdj4=;
+	b=5rXJk12OpmTDIW+59943llZ9I5ijjVGiuApcKZyK68cGbdfoNhVJUur9M7u1Rrmxk4Fh
+	 euV3ysEdYU/sfTSbp9RiFqMu8Ii7ZCspIMeKjauGsbpI6P55ca0VYybkSLFlPocgjU5vI
+	 RUngYYHM+FDRaEEcZ6tmD19BF4rNUhlPYvVKPBEBzO7WwVxpUQaPQfeXTzTpaEWQhOo0d
+	 6R679WXd2Uk3aT+QKTXxfrxskz8zA3XcoUCd/x87uS1hSayUmqRdvSo92yv8lah+AkYVS
+	 0sLq3x1DEPf+0xoLvrk/YsaiXZx906wR0xNur5ShVPXSiCRNt87ZccwuCDK7jTfSpHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G56VRJ3a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IN0HxyLB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B900A606A322;
-	Fri,  4 Dec 2026 11:40:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C69606A322;
+	Fri,  4 Dec 2026 11:40:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G56VRJ3a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBDAC1F000C2;
-	Fri,  4 Dec 2026 11:40:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384404;
-	bh=Y08durELhEGdXg3s954dOvPIcDk/n0MorNjD/zY6lCI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G56VRJ3a+4NsebevAQmY8cwKBSkxQ6pEGQUKNpthApa/qg4E4LGnnD3XANnIHXNHL
-	 3UF4J5Rss+FxW/PV6Wfg84c6BZGyfZpoQDUNhF/hoQt9vDgiXs6sX4E24Xll9mvOaY
-	 5bi43vt1JsEMCK0lnGNAizeBEAdV3EdWWl41k99M=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Linfeng Sun <linfeng.sun.dev@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0134/1167] vhost-vdpa: initialize state before publishing cdev
-Date: Fri,  4 Dec 2026 18:52:41 +0900
-Message-ID: <20261204100705.576799953@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IN0HxyLB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0FC51F000C2;
+	Fri,  4 Dec 2026 11:40:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796384405;
+	bh=7eX8ZyPU+qN89rPoN4NoqqQm80Wdvrm4F9bGhN3tdj4=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=IN0HxyLB3z9F5HHucXbx03gKwHyPsJY3KXPEFzAOAN9r3EbAISYmIwRQiST6mu+tF
+	 COWMjnqNnA5WNl+vEKk2We7O+CLj6baLCSd9lxKcZ5NKI3FZL4qp/pZX6CcdaZcDZf
+	 ZEvOXPvXoX3gWpUoJ9z+k6uiKM6SO6E72bVf5jmk+A/gc/3hnQr/sNG5A74ZpajEXH
+	 7P1dVgBnDCcMYIony9KZhqs8fcdjl6KrlJ1/5uQWeLAP84lv9+qowtFeXYzyUnD05E
+	 v+Ur7Cx8K9VuntWRaKUHWBpl/IJ0qXnWYXuBIKb7ZxbKVnUQMaPI/Z5aSYt+CeyKWU
+	 nF3+WoYH8Zuyw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BA63808236;
+	Fri,  4 Dec 2026 11:40:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,64 +54,44 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] bonding: check slave xdp_features in bond_xdp_xmit
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179638440440.1041218.14282130265526782404.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 11:40:04 +0000
+References: <20261127-bond_xdp_xmit-v1-1-c2a7b622b95d@kylinos.cn>
+In-Reply-To: <20261127-bond_xdp_xmit-v1-1-c2a7b622b95d@kylinos.cn>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, joamaki@gmail.com, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, stable@vger.kernel.org
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+Hello:
 
-------------------
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-From: Linfeng Sun <linfeng.sun.dev@gmail.com>
+On Fri, 27 Nov 2026 11:08:54 +0800 you wrote:
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
+> 
+> bond_xdp_xmit() may select a slave that bond_enslave() made visible
+> before bond_xdp_set_features() republished the bond's xdp_features.
+> Frames enqueued in that window pass __xdp_enqueue()'s bond-level
+> checks, and the bulk-queue flush later calls bond_xdp_xmit() without
+> rechecking anything. The selected slave may be unable to transmit
+> XDP frames:
+> 
+> [...]
 
-[ Upstream commit 4b03d1e7f13613af708441a061556de99891a516 ]
+Here is the summary with links:
+  - [net] bonding: check slave xdp_features in bond_xdp_xmit
+    https://git.kernel.org/netdev/net-next/c/79bdbf36c64d
 
-Initialize the completion and as hash buckets before cdev_device_add()
-makes the device accessible.
-
-Fixes: 4c8cf31885f6 ("vhost: introduce vDPA-based backend")
-Assisted-by: OpenAI-Codex:GPT-5.6
-Signed-off-by: Linfeng Sun <linfeng.sun.dev@gmail.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261011-fix-null-pointer-in-vhost_vdpa_release-v2-1-66ba929971ce@gmail.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/vhost/vdpa.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
-index ac0da85b6df81..36e0c8b314593 100644
---- a/drivers/vhost/vdpa.c
-+++ b/drivers/vhost/vdpa.c
-@@ -1622,7 +1622,7 @@ static int vhost_vdpa_probe(struct vdpa_device *vdpa)
- 		return minor;
- 	}
- 
--	atomic_set(&v->opened, 0);
-+	atomic_set(&v->opened, 1);
- 	spin_lock_init(&v->config_lock);
- 	v->minor = minor;
- 	v->vdpa = vdpa;
-@@ -1646,16 +1646,17 @@ static int vhost_vdpa_probe(struct vdpa_device *vdpa)
- 
- 	cdev_init(&v->cdev, &vhost_vdpa_fops);
- 	v->cdev.owner = THIS_MODULE;
-+	init_completion(&v->completion);
-+	for (i = 0; i < VHOST_VDPA_IOTLB_BUCKETS; i++)
-+		INIT_HLIST_HEAD(&v->as[i]);
- 
- 	r = cdev_device_add(&v->cdev, &v->dev);
- 	if (r)
- 		goto err;
- 
--	init_completion(&v->completion);
- 	vdpa_set_drvdata(vdpa, v);
- 
--	for (i = 0; i < VHOST_VDPA_IOTLB_BUCKETS; i++)
--		INIT_HLIST_HEAD(&v->as[i]);
-+	atomic_set_release(&v->opened, 0);
- 
- 	return 0;
- 
+You are awesome, thank you!
 -- 
-2.53.0
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
