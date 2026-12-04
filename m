@@ -1,74 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407510;
-	b=MCF2mDND2YltJUEz6Pro1AMr0+pLlHot5WfP+kj04z+HRqCLj7m/zhHCknkhZq2iN3F2
-	 J1M7w1aIAnsKNmsvP6LlDbg78TCvaruw0Oxc1rBVZM/oKiCrOqCGUjt2RB5fLPx6oFiy8
-	 JZe0G51plIt2fLfnuevU4Gyf+49J5XRMJZdn/e4/j/PsG0q5M4PUXODcy8MWTEUQfkpps
-	 GBCvFQVrm8ppASKV35p84et9ROW7g1Luea2nUSeNUDyK+cIeAUBJu4l73PED2XRjWO2aL
-	 v7xgPkxvT8tD2hBLVSz1MVkR2ZtaeltvBoSGYOzNVGUOJPs9PzUS/IUhaaQRVBI8cpQ==
+	t=1796407520;
+	b=fe0VgGvRpcZXUZWopHcSGJsT+xRnrLwvecyu0Ge8+XAFVHWTvC1a8iL6AV/fw2KbxG+J
+	 l57D8m/DTDBQePLkqIy0HPi+SqWHAStznAnlht45BypRMMCqNTaLbgws7ZZRGNMI+BX7w
+	 VQJCQn70k1t5749TyJfxQMHobQc0LJuqTLMn78WL0d9wZ8i+Pvl0nQufJXSgm0SMP9Huf
+	 JL57npeKxa1NK4/5nXwzEVuMnJ9EWJeYGqq50PBtSf45rCfOZRY54/1z5BtWVgT69qzZo
+	 TS6/POHo9LqY8K51gFrZqZXWXYcqJHX5IesHLiL5mqn+gO6heXLvjtHK+Ath0hoV/nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407520;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=eirynamGGN3NYtjuXZnzk/pEecn1BBKOFAg3IYiryyA=;
-	b=SZkbGfw8gYQxM4JB/yX6PpfBv9+BiKJQPpjtTiS8sv8fKXmIahh9TrfW1XuOgTzeEWPR
-	 YIcla0dJNmBpTcZoK1gsayQLfxPkpcbvuxwiCYtEZNJo4+UsEt9xPCN9nWWmLZ8P2lHaX
-	 PPGc6zpIIFMeYD8fhOWoqgtdsl4FuKADiwCjU7AS+oJWgC19DyZqS7juxdMQZP/PqUQ57
-	 5n6LQXeICZrId7W/e4OrWcB1KjGs2e7pjTd0qK788zwm3m2qQPTiVDJmPYtESzKIrV/gA
-	 z3UUf8pYRr14Whi/Ggf4eT6sTxmHahxZelGYJ4q1rPglr9j7ORZMLQ9IIvy3Np0fAew==
+	bh=3ccSV0WSZepQNB6RuPVs+IeQtHbStvlWjMWE/yuqMSA=;
+	b=0jLDkumaiQoIHBfoPaFhKR1PdlzK7rMdcTb5OUjfOQOzuJw9eFsjEhlxMi81hlKvqGeY
+	 nOc84HGFnHGVqjgal6m+laydzic2CFLaO182i2Yb3MrIcIUST4lMmQYjLrPWPFYffpnB7
+	 +EFt537ZkvNyau8H9tQDRpn3sqdFZfBw9cxZ/eEDkSwhgDWeMX7qvq00wpSHjdIJ02O3t
+	 kl85MkWEr++ccD266S/vSb87EJZgZxOrnIRd5dC07ffmWgvBldZhSaI0iZ1PdIKhMPbbx
+	 mUCUcabiQsU6wkGhe2Th2Pikps02TUH2WMlyvaYF+rFvwyyNZzm68/KkxCpSyLZPcZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L4Xoh+yC;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fRZIr++e;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE7660A3826
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:05:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBE7660A3826
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4AA96074835
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:05:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4AA96074835
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L4Xoh+yC
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fRZIr++e
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407510;
+	s=mimecast20190719; t=1796407519;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=eirynamGGN3NYtjuXZnzk/pEecn1BBKOFAg3IYiryyA=;
-	b=L4Xoh+yCROGF87DfEiWkq0lOUpD34Fq+KW7ior8tKWY/C36xRlTng0Q4Gk8+fuOWkGKNYt
-	VUQSguz18H1P5s6mRUSKy1q/xcpbq3CHPIE3vyFnEP+GhHaL3rDor8ZDrIHumRDSBxGpnr
-	0TJuYvjnb5EX5rynvqWBCaeE07kNeV4=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+	bh=3ccSV0WSZepQNB6RuPVs+IeQtHbStvlWjMWE/yuqMSA=;
+	b=fRZIr++enjKT+LnoFxbDLaxSLKaCwjHm8dJVBUUD1WHEykPORjboTnw6WX7W3Pbq7T2TaE
+	FuPgYzGPKDCkM794ivu1gFRHEeoJElqY4TdEltiop9B9rqipbazWdIUeR1D0jjS2cBl3AP
+	EoLfWSL/fmE0SmsQt6Q0auiTqqrGzZM=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-104-8cXSCWygPOSCiaXkJpeM1g-1; Fri,
- 4 Dec 2026 18:05:06 +0000
-X-MC-Unique: 8cXSCWygPOSCiaXkJpeM1g-1
-X-Mimecast-MFC-AGG-ID: 8cXSCWygPOSCiaXkJpeM1g_1796407505
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-696-loDI9f6AN0y-Z2uVPB9KKQ-1; Fri,
+ 4 Dec 2026 18:05:14 +0000
+X-MC-Unique: loDI9f6AN0y-Z2uVPB9KKQ-1
+X-Mimecast-MFC-AGG-ID: loDI9f6AN0y-Z2uVPB9KKQ_1796407513
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 67CD6196B7B0;
-	Fri,  4 Dec 2026 18:05:05 +0000 (UTC)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5665418FC173;
+	Fri,  4 Dec 2026 18:05:13 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id E86863003EA7;
-	Fri,  4 Dec 2026 18:05:03 +0000 (UTC)
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9AA583003EAB;
+	Fri,  4 Dec 2026 18:05:11 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
 Cc: Sean Christopherson <seanjc@google.com>,
 	stable@vger.kernel.org,
-	Jim Mattson <jmattson@google.com>
-Subject: [PATCH 6.1.y 21/24] x86/fpu: Bail early from guest XFD update if XFD isn't supported
-Date: Fri,  4 Dec 2026 19:04:20 +0100
-Message-ID: <20261204180423.2168641-22-pbonzini@redhat.com>
+	Stefan Teodorescu <fane@google.com>,
+	Sagi Shahar <sagis@google.com>
+Subject: [PATCH 6.1.y 24/24] KVM: VMX: Ensure pCPU is valid before sending IPI to deliver posted IRQ
+Date: Fri,  4 Dec 2026 19:04:23 +0100
+Message-ID: <20261204180423.2168641-25-pbonzini@redhat.com>
 In-Reply-To: <20261204180423.2168641-1-pbonzini@redhat.com>
 References: <20261204180423.2168641-1-pbonzini@redhat.com>
 X-Mailing-List: stable@vger.kernel.org
@@ -85,46 +86,112 @@ X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
 From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit 389bafa29e91827ee95127c40893e64295e4499f ]
+[ Upstream commit 55abfb5917d39e9511ca89d37f86cdc3a1d1797b ]
 
-As is, KVM allows userspace to set guest XFD to 0 even if XFD isn't
-supported; KVM unarguably shouldn't try to update guest XFD when the
-kernel doesn't support XFD/XSAVE, but fixing that flaw could potentially
-impact KVM's uABI.  Thus, ignore KVM-requested guest XFD updates if the
-kernel doesn't support XFD.
+Verify the target pCPU is valid before sending an IPI to trigger CPU=>CPU
+posted IRQ processing, as TDX invalidates vcpu->cpu when disassociating a
+pCPU from a vCPU.  Ensure the relevant reads and writes are performed once,
+to prevent vcpu->cpu from being re-read after it's been validated.
 
-The current code is subtly fine and does not corrupt guest_fpu->fpstate
-by interpreting it as an xstate structure; xsave.header.xfeatures is
-modified if and only if xfd != 0, which KVM does reject.  Still, it's
-more defensive to return early and WARN if XFD is not set to 0.
+If a TDX vCPU's task is migrated immediately after a VM-Exit, and the CPU
+sending the IPI is sufficiently delayed, KVM will attempt to send an IPI to
+pCPU '-1', generate an out-of-bounds read, and ultimately crash.
 
+  BUG: unable to handle page fault for address: ffffffff88021be8
+  #PF: supervisor read access in kernel mode
+  #PF: error_code(0x0000) - not-present page
+  PGD 10a0815067 P4D 10a0815067 PUD 0
+  Oops: 0000 [#1] SMP NOPTI
+  CPU: 0 PID: 173535 Comm: repro Tainted: G           O       6.6.103-smp-1301.106.448.13 #1
+  Hardware name: Google Izumi/Izumi, BIOS 0.20260728.0-16 07/28/2026
+  RIP: 0010:memcpy+0xc/0x20
+  Call Trace:
+   <TASK>
+   ? __x2apic_send_IPI_mask+0x71/0x160
+   tdx_deliver_interrupt+0x75/0xe0 [kvm_intel]
+   __apic_accept_irq+0xdf/0x240 [kvm]
+   kvm_irq_delivery_to_apic+0x1df/0x2e0 [kvm]
+   kvm_apic_send_ipi+0xa3/0x100 [kvm]
+   kvm_x2apic_icr_write+0x47/0xc0 [kvm]
+   __kvm_set_msr+0xa0/0x1c0 [kvm]
+   kvm_set_msr_ignored_check+0x18/0xf0 [kvm]
+   kvm_emulate_wrmsr+0x74/0x180 [kvm]
+   tdx_handle_exit+0x238/0x13a0 [kvm_intel]
+
+Note, using the "mask" variant to send the IPI is stupid and inefficient,
+and actively contributed to making the bug worse.  Because TDX requires
+x2APIC, if KVM had used the more obvious send_IPI(), then attempting to
+send an IPI to '-1' would have morphed into a broadcast the IRQ to all CPUs
+instead of an out-of-bounds read.  That wart will be fixed shortly.
+
+Note #2, the flaw has existed since commit 705699a13994 ("KVM: nVMX: Enable
+nested posted interrupt processing"), but was unreachable until TDX came
+along and invalidated the CPU of a live vCPU.
+
+Note #3, __kvm_vcpu_kick() and kvm_make_vcpu_request() already guard
+against an invalid pCPU.
+
+Note #4, tdx_vcpu_free() checks vcpu->cpu without using READ_ONCE(), but
+that's a-ok since the vCPU is unreachable, i.e. vcpu->cpu can't change.
+
+Note #5, invalidating vcpu->cpu probably means TDX is triggering a VM-wide
+blast of IPIs to do KVM_REQ_GLOBAL_CLOCK_UPDATE => KVM_REQ_CLOCK_UPDATE,
+because kvm_arch_vcpu_load() thinks the vCPU has never been loaded on any
+CPU.  That too will be fixed in the near future.
+
+Note #6, related to note #5, invoking kvm_x86_call(vcpu_load)(vcpu, cpu) in
+the middle of kvm_arch_vcpu_load() changes vcpu->cpu to -1 for TDX vCPUs,
+i.e. fixing that would fix #5 as well (although it's simpler to just make
+the request during vCPU creation).
+
+Note #7, the only reason reading vcpu->cpu multiple times when loading a
+vCPU isn't completely broken is because loading a vCPU is mutually
+exclusive with disassociating a vCPU from a pCPU, outside of the
+aforementioned self-induced pain with .vcpu_load(), thanks to commit
+15945e9ec195 ("KVM: TDX: Guard VM state transitions with "all" the locks").
+
+Fixes: d789fa6efac9 ("KVM: TDX: Handle vCPU dissociation")
 Cc: stable@vger.kernel.org
-Reported-by: Jim Mattson <jmattson@google.com>
+Reported-by: Stefan Teodorescu <fane@google.com>
+Cc: Sagi Shahar <sagis@google.com>
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261119001506.64568-2-seanjc@google.com
+Link: https://patch.msgid.link/20261119173451.67434-1-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 ---
- arch/x86/kernel/fpu/core.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ arch/x86/kvm/vmx/vmx.c | 3 ++-
+ arch/x86/kvm/x86.c     | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/arch/x86/kernel/fpu/core.c b/arch/x86/kernel/fpu/core.c
-index 2805ce8f0259..17cb1f5e7c3c 100644
---- a/arch/x86/kernel/fpu/core.c
-+++ b/arch/x86/kernel/fpu/core.c
-@@ -296,6 +296,11 @@ void fpu_update_guest_xfd(struct fpu_guest *guest_fpu, u64 xfd)
- {
- 	struct fpstate *fpstate = guest_fpu->fpstate;
+diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
+index 28e0198c2024..516c4e083c50 100644
+--- a/arch/x86/kvm/vmx/vmx.c
++++ b/arch/x86/kvm/vmx/vmx.c
+@@ -4139,9 +4139,10 @@ static inline void kvm_vcpu_trigger_posted_interrupt(struct kvm_vcpu *vcpu,
+ 		 * not wait for any requested interrupts in PIR, and sending a
+ 		 * notification event also results in a benign, spurious event.
+ 		 */
++		int cpu = READ_ONCE(vcpu->cpu);
  
-+	if (!cpu_feature_enabled(X86_FEATURE_XFD)) {
-+		WARN_ON_ONCE(xfd);
-+		return;
-+	}
-+
- 	fpregs_lock();
+ 		if (vcpu != kvm_get_running_vcpu())
+-			apic->send_IPI_mask(get_cpu_mask(vcpu->cpu), pi_vec);
++			apic->send_IPI_mask(get_cpu_mask(cpu), pi_vec);
+ 		return;
+ 	}
+ #endif
+diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
+index 972d0ed30d1d..b667af4fa2a7 100644
+--- a/arch/x86/kvm/x86.c
++++ b/arch/x86/kvm/x86.c
+@@ -4783,7 +4783,7 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
+ 			kvm_make_request(KVM_REQ_GLOBAL_CLOCK_UPDATE, vcpu);
+ 		if (vcpu->cpu != cpu)
+ 			kvm_make_request(KVM_REQ_MIGRATE_TIMER, vcpu);
+-		vcpu->cpu = cpu;
++		WRITE_ONCE(vcpu->cpu, cpu);
+ 	}
  
- 	/*
+ 	kvm_make_request(KVM_REQ_STEAL_UPDATE, vcpu);
 -- 
 2.56.1
-
 
