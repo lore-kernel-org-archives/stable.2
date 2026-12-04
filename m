@@ -1,60 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406469;
-	b=sx/Jm4XvyW05+9akxhllsuu/9k/jDchgCtH5o7Oc3y9DBlz76hbgpFqRpNRN4WJkNRew
-	 +HzUEp+UgXIcoe4cSg0x0SbJHqkClEG+0DO8Sf7skZybULG4ZFC9tCIxkXm6TNJQMJL4x
-	 YYJ+gHcUHWl4YWC5WhZWIPo//RoP/smunkB0iZaOGRpGZTf2UgeoAjKHgspEhbPWKKmjm
-	 OYW29NQ0SWVYU4Vatvj/Y7T+PPPmNZNgklO3fjsAMPk7PYrzedVdrJFVS82r5jf6FB2i5
-	 pGw1FcJrB9zMj1Hud5wzOd8TNuM3cDxSA54k5A0295xzrAbcZNbdttU22szHCSV2HKA==
+	t=1796407001;
+	b=oetve216sUiLqJzI9DGNjEMUwY0h+u5PbtGVXvHoJoZI9xKb4S4te2N73Xre7VZELnkt
+	 JAcVZrt00IPc8tzFrMcddowQaxCj96bBpYcl9wWIgBJl7rfsYzf1Wu0Owc6ePZmJF2Oi/
+	 WWkJ/RmwSJNsLa4LyUu2lqepGygFdDwlUUl9T3RbS+jgGTXA1jtfFGmF1YVHjem8d1Mn4
+	 3gjQlCMMtqCKLZYE5AqKzUipJSwRXs1DfySSGv0gYtUxbTJcqQh1i9eflpztUfksoGPBj
+	 /HipCusIBOfEtt/ozikPKtLeYve0HAQ82xyFfrk5dEZcgbD1aPQxOUQt3oH7neLT0NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406469;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3o1QbxD3nRbt6hI3s0FxLkaO4e4BAL0FRGd6aJHwPEA=;
-	b=gm5SUfvpLefqaHCzZ8B5FRX7bMG4Liz2cdoj/jX3vWki5AXR0em4Nc9/cg2IUwVdK5U+
-	 8QKRAKIQZGoGypq9FAsEnn8nSL/n20WqEWXxRGo/UtFLGQ5OWC1plL73rGppJ9VzS50rG
-	 RSLiOlb1ahPBB40KUvglZ4NScjcQPy4CxV43bQq6+kTD9feat7J3R+KzI64vNbu1naXRJ
-	 lh2W0V/37I38bArOVirr+/2y0KeK5C6dtgDVSZt7o3qIKlN9/0oMJ25CkREkfbF1GSQof
-	 jsG6XudgCA0k++oJ5Umzv0Plb63DLBRSF5vkL+YETgEaXcrUHlbt9nzYV0wHZZb+Kgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407001;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=4ShSUKhHn4Us/epsSFE7dt6ddP2SvaRZLhkJ1KiGe6A=;
+	b=fvZQm78TWHKx3gVrVGeR79WMFoEetwnjYwQMz1aHEkvxn/AN1tXqbA0mU5iXDkIeMyDV
+	 FuhPe2ZX1MOo0Uoo2C0SN0IhFPZiVkKtR84ivUmy1Um/qcx1SKYqYdk8mKpumcm+x+SAb
+	 g55wyXkv+qOEpxhxMakC6ba5ZhNaBLBfK2MiSRH8kMTkhif+DdxRkPVNSvOqHGAJe99AD
+	 yEDc60EZU0cgwlefFX1oLwgiPPiPoOZpL6Lcd6d3jjCjms3sX1Hvx96wqV8MSV6mtyPmH
+	 ybkZ4vU+bOqn0wSSmqEtprMFFfkgSQfE3Ca+5KNp8V4a32fKOkKWz0M7mf7TU5RUhjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linuxtx.org;
-	spf=pass smtp.mailfrom=linuxtx.org;
-	dkim=pass header.d=linuxtx.org header.i=@linuxtx.org header.a=rsa-sha256 header.s=protonmail header.b=wBeg9IN3;
-	arc=none smtp.remote-ip=185.70.43.23
-Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=joqAEybT;
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2EF606A332;
-	Fri,  4 Dec 2026 17:47:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE2EF606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxtx.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxtx.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24EA8606A32C;
+	Fri,  4 Dec 2026 17:56:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24EA8606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linuxtx.org header.i=@linuxtx.org header.a=rsa-sha256 header.s=protonmail header.b=wBeg9IN3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxtx.org;
-	s=protonmail; t=1796406462; x=1796665662;
-	bh=3o1QbxD3nRbt6hI3s0FxLkaO4e4BAL0FRGd6aJHwPEA=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=wBeg9IN3QACe/d+uY8Pal95qWgrDTdg6RGLWgM6IQZjLGCAzMwgZKfnek4O2QSh2Q
-	 YyPRi8sDiWkwrzAszjq9LJbsBUK8xkmfupHIzOK+59MlMiWLP98bzSihE+CNQnrzyG
-	 jtxdc/kFcxn+i78Kmo2mkBhuz7Lj4FPGAFWMUJklVdTlU/pr/k3NrGS5cTlTvcUBQT
-	 yVJ3fSh99zxnbrGItbp8kjVkeucjM/Gh6fLEYClC9zZyPUzt3nSZ4ED/2B+TLvudHw
-	 ZAFtvFbPAyWqqnPVmtAtUCUNRjjjQhBEQMeiOo6i8iuCdnEg6R+immz1qlTDv/JpWZ
-	 7H2fl9ZcpV52Q==
-Date: Fri, 04 Dec 2026 17:47:37 +0000
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-From: Justin Forbes <jmforbes@linuxtx.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev, linux-kernel@vger.kernel.org, torvalds@linux-foundation.org, akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org, lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org, hargar@microsoft.com, broonie@kernel.org, achill@achill.org, sr@sladewatkins.com
-Subject: Re: [PATCH 7.3 000/742] 7.3.8-rc1 review
-Message-ID: <axL8s8nVzChIDCGc@fedora64.linuxtx.org>
-In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
-References: <20261204100635.034361255@linuxfoundation.org>
-Feedback-ID: 225434474:user:proton
-X-Pm-Message-ID: f5f7387fc5fee572ac00e39d3f438e73ddd67cb3
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=joqAEybT
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=4ShSUKhHn4Us/epsSFE7dt6ddP2SvaRZLhkJ1KiGe6A=; b=joqAEy
+	bTfIceTkbE+SNtrNJzazA1acHk4yRCbWk5ZBQroJZe7vckr7lYgsddJ+pJ+ZJzFsktjczhiElIz4m
+	oErzhBQ+O7mtZ37IBMgbBg0APIFrxrK0rn46967BPH4cr8ZFBEPS6ifZaUOqFxVMXAhv4SaK4JRjT
+	d9uodX58ZsHexxXgUwDm/bSWLPrQOsNluWJrUUuH1ZVQTVKxsQullEHf7cjIEmTtEUi0WGM+sO1GQ
+	0CyAuEST6glpKw5CEFM14bc0ooFtVA1em1dtTMXN1m11riqM1R14u6Y8lI8Kghzlk4ohZBkAXMlIz
+	blu47nKrdEP5SlYJg6zhDaSi8mHg==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xZXTr-00000002Vf8-0qvT;
+	Fri, 04 Dec 2026 17:53:59 +0000
+Message-ID: <b9d38af9de8c0e72c44024bde9934e6af9b81a40.camel@surriel.com>
+Subject: Re: [PATCH v2 22/31] mm: taint device sections before setting
+ subsections valid
+From: Rik van Riel <riel@surriel.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins	
+ <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew
+ Morton	 <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter
+ Xu	 <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau	
+ <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, Davidlohr
+ Bueso	 <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan
+ <ziy@nvidia.com>,  "Liam R. Howlett"	 <liam@infradead.org>, Nico Pache
+ <nico.pache@linux.dev>, Ryan Roberts	 <ryan.roberts@arm.com>, Dev Jain
+ <dev.jain@arm.com>, Barry Song	 <baohua@kernel.org>, Lance Yang
+ <lance.yang@linux.dev>, Usama Arif	 <usama.arif@linux.dev>, Lorenzo Stoakes
+ <ljs@kernel.org>, Vlastimil Babka	 <vbabka@kernel.org>, Harry Yoo
+ <harry@kernel.org>, Jann Horn <jannh@google.com>,  Yang Shi
+ <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu
+ <song@kernel.org>,  David Stevens <stevensd@chromium.org>, Kefeng Wang
+ <wangkefeng.wang@huawei.com>, Alex Williamson	 <alex@shazbot.org>, Suren
+ Baghdasaryan <surenb@google.com>, Dave Jiang	 <dave.jiang@intel.com>,
+ Matthew Wilcox <willy@infradead.org>, Miaohe Lin	 <linmiaohe@huawei.com>,
+ David Rientjes <rientjes@google.com>, Shakeel Butt	
+ <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman
+ <mgorman@suse.de>,  Jason Gunthorpe	 <jgg@ziepe.ca>, John Hubbard
+ <jhubbard@nvidia.com>, Gerd Hoffmann	 <kraxel@redhat.com>, Vivek Kasireddy
+ <vivek.kasireddy@intel.com>, Dave Airlie	 <airlied@redhat.com>, Matthew
+ Brost <matthew.brost@intel.com>, Joshua Hahn	 <joshua.hahnjy@gmail.com>,
+ Byungchul Park <byungchul@sk.com>, Gregory Price	 <gourry@gourry.net>, Ying
+ Huang <ying.huang@linux.alibaba.com>, Alistair Popple	
+ <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley	
+ <James.Bottomley@HansenPartnership.com>, Felix Kuehling
+ <Felix.Kuehling@amd.com>,  Alex Sierra <alex.sierra@amd.com>, Balbir Singh
+ <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,  Qi Zheng
+ <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu
+ Xie	 <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He	
+ <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, Muchun Song	
+ <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim	
+ <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, Christoph Lameter
+ <cl@gentwo.org>,  Roman Gushchin <roman.gushchin@linux.dev>, Sebastian
+ Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams	
+ <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Alexei
+ Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, Chengming Zhou
+ <chengming.zhou@linux.dev>,  Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org,  Chris Mason <mason@kernel.org>
+Date: Fri, 04 Dec 2026 12:53:59 -0500
+In-Reply-To: <20261204-fixes_core_3-v2-22-9aad65727632@kernel.org>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+	 <20261204-fixes_core_3-v2-22-9aad65727632@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,32 +136,32 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 04, 2026 at 06:57:44PM +0900, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 7.3.8 release.
-> There are 742 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+On Fri, 2026-12-04 at 13:50 +0100, David Hildenbrand (Arm) wrote:
+> Adding ZONE_DEVICE memory to an online section can make the new
+> subsections valid before the section is tainted.
 >=20
-> Responses should be made by Sun, 06 Dec 2026 10:05:01 +0000.
-> Anything received after that time might be too late.
+> Consequently, a concurrent pfn_to_online_page() can return an
+> uninitialized device page, triggering a BUG with CONFIG_DEBUG_VM.
 >=20
-> The whole patch series can be found in one patch at:
-> =09https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.8=
--rc1.gz
-> or in the git tree and branch at:
-> =09git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.g=
-it linux-7.3.y
-> and the diffstat can be found below.
+> Let's fix it by tainting the section in fill_subsection_map() before
+> setting the validity bits. Pair the write barrier with
+> test_bit_acquire()
+> in pfn_to_online_page() by introducing a new
+> pfn_section_valid_acquire().
 >=20
-> thanks,
+> This has low urgency, as it requires racing with hotplug of
+> ZONE_DEVICE
+> memory, which is privileged.
 >=20
-> greg k-h
+> Fixes: 1f90a3477df3 ("mm: teach pfn_to_online_page() about
+> ZONE_DEVICE section collisions")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>=20
 
-Tested rc1 against the Fedora build system (aarch64, ppc64le, s390x,
-x86_64), and boot tested x86_64. No regressions noted.
+Reviewed-by: Rik van Riel <riel@surriel.com>
 
-Tested-by: Justin M. Forbes <jforbes@fedoraproject.org>
-
+--=20
+All Rights Reversed.
