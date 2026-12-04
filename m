@@ -1,48 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389172;
-	b=ofppef9+qgNZmBbO4uqQmx+2JdWUAbtXgG3kG4robF6Ivc9Mshxskj/fbzb1B+fOwHVD
-	 1cSBsk0ogSrYbhxtPmn6Ufyy2gdtBxjWmiU+A3wsB5+4ddFwKm7XVH9UvE4qG+39MsBiD
-	 PY4xen3v1o/KDr+/v4iBBnxEsMXwogNAdJ5O0diX35K3XuKA4FbvXtMi/u5hoX99W0uTY
-	 DiDRGPbmzMLiCkCpfKauPYNaXIPV5txVBc4rfzPT+CNTOiltuAV1xcxMaR1kz5hSehpmT
-	 dEPK66IvjB13hLPcp+KoyMmaBYTZQ6a/jjpx3ZBVZfjORwLxs1a5ma/DR9vKzGRdmgQ==
+	t=1796389178;
+	b=0s1tydSy3wUdY/LpDm4KX+ctN27pw02qZ1dEz/AaVaVl5HUjdjwIrhzoLWbDvCqY8d6M
+	 K+OWME+R0w/VK7bjdnazXPuSEVCN/xdP02rKy9a1fIH5BteC2xtaLjQwLox0Mq2ENAik6
+	 F0YbhIthq2eLSCRCDYBxIbSXgCwPbKISyseA8uJaWiWV/ahUuG9CgSDZxix8yqwdvj+cy
+	 WrpW6jo+7bzzxavkE2kr2tISPw4sr1a5U7fxLuv8+rRSUzNacQBu2de0TlaG01HdqsrAS
+	 aVKmGcoexdmTgSecPBgoWe1OfkGoO3q81BOQG+vJHwM89uLmEWQRnVxarMHjd7UGgtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389172;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=fUTFvM/cgClcyS9vZr3s3oKInowWtxQf5dzlwbRAkRg=;
-	b=cTm8MpVrB6SoYQx5QovmvucN67vuOUFLINAxQ9s8L0ABQ/KROoKyXZmR9RL3j6zXzefU
-	 68+BuiXfDlCbyp2GyGxjDZophpN2/fruc+q90/qeSGQ2mwDl53dfboJig6YitDEJN84ua
-	 EzhQqc5CpHCy+CU16fsaiNYWsW4wFJVctGwRTPyyNquapkJKieR7SXGXVrwa5LmzPaj1k
-	 hxmRzAltGj4rIQDQX1S9g771lrUnO0p/t9pH6Dodb8ukXBiM8BBNsUsb3TERhPixl37AV
-	 OXC5gO2hK3ceKpgiXzNVK1v9MFrzgndIZDpd377wdKuS3XnEbvESWvsKSr6+e7PGxOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389178;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/9isLbaKd65/NyOfLG64RwkeuM21khDx70onX2p00Ok=;
+	b=wPG/unbFBu0zFLsk6ejlUX4/AVSbkXvw+rq6/h/XthqSX1LnqJT0XQWczX4v52RV1+gq
+	 +RSxtvSoCfEqKL/+FSn6AzutVq9FctwMFNGFhJHW9WlaKF+mlOvlkdX+HpzJ0Q8LJP2hn
+	 t1oXQrRe8ppY6ifok5dHWhX+GDY7ZTMgmC00urRToko9Jh86O6CYTgrgqrGXocCIWcHeV
+	 lVMpty6mBTY0MfG6dMXuVlneNquy6THVEf2+wK8FsjgT+MVJki5pemqVzbE/7DbNrm5Ay
+	 qjTYz63MZcedZSszdgGEJgab3PTH9liGDZOMwAPoZw9nF9l4JBB9WURlFMZJbmfgQcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk4FVoj1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FYm5xDNr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93E5606A32D;
-	Fri,  4 Dec 2026 12:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31AF3606A32C;
+	Fri,  4 Dec 2026 12:59:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk4FVoj1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DD221F0093A;
-	Fri,  4 Dec 2026 12:59:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389171;
-	bh=fUTFvM/cgClcyS9vZr3s3oKInowWtxQf5dzlwbRAkRg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Uk4FVoj1ee7v+vBSweprYkXulIDJoKWULVvUGFNg0330WJNhvaz48Ju9PvrdkNnCm
-	 3ZSdTQQAbDPbXHepAH23RJANepiJQArSZKDZQRTCLgiANbgddDtbkqzqNDWAjaO1cT
-	 2JjMsmKuuCkerg1zygGOywY44I2ezSwZ3ej6niAhnohtkFUAYK1fmy+v+TWwvxZqId
-	 dy73X+uGVu2PyN6rxI+NI86OT8dRm9ki/pB9cc8KA2KybgIkk3eHQL+yLfLgOB085Z
-	 /8WgxReQdFTwFYWMf+nbKvhI+vZFr5gEmRgBlVuwdCk+ZURkpc5dJI31ohRGRJYFbO
-	 DKVrsWM8rZA0A==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:50:21 +0100
-Subject: [PATCH v2 30/31] mm/migrate_device: don't collect KSM folios
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FYm5xDNr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43D971F00931;
+	Fri,  4 Dec 2026 12:59:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796389177;
+	bh=/9isLbaKd65/NyOfLG64RwkeuM21khDx70onX2p00Ok=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FYm5xDNrYojfqB3E1YjOo2NoG7ghm1qnAqbDMIloWuvCq5DLiXWI/req/ZrBO3T7I
+	 0fbTNLrLwjPHMgZ6Y/K1/R7jF4wSbpis5PTFK5PBR/Cf4bNCBWZtzwaOXZK4pvfGPB
+	 yFGhZcFOu4O1FoC/B7K8+ShNvbTinK0B3g4eX2SI=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Peter Wang <peter.wang@mediatek.com>,
+	Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0842/1059] scsi: ufs-mediatek: Restore the M-PHY power state when va09 disable fails
+Date: Fri,  4 Dec 2026 19:06:13 +0900
+Message-ID: <20261204100705.836238120@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,141 +63,80 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-30-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-To: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2832; i=david@kernel.org;
- h=from:subject:message-id; bh=CvwW4G9xrZ2EqloLfBbEJ6aFTPNt7Qz32/wO0eFCyec=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtjO+a8tIT7pydc3/GWF5sae/WVzz+1acHs0yX+r9j
- 3kGErf4OkpZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZhIRggjQ2uKW/qyfeb1W/lf
- Wv9gaRX+Vf/v/ckNLO9Zdd/qzlrP7M7I8GJ+UPLKr65ujAx31rnLXjz131u26liYw9OnvHNvbl9
- xhh8A
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Transfer-Encoding: 8bit
 
-From: Chris Mason <mason@kernel.org>
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-KSM can add page table mappings to a KSM folio without holding the folio
-lock, and only makes them visible to rmap walks afterwards, when adding
-the rmap_item to the stable node in stable_tree_append().
+------------------
 
-migrate_vma_collect_pmd() finds such a fresh mapping through its page
-table walk, locks the folio and replaces the PTE by a migration entry.
+From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
 
-But when restoring the migration entries, remove_migration_ptes() relies
-on an rmap walk, and rmap_walk_ksm() might not yet find that PTE:
+[ Upstream commit 71b5da0b45fb83b590f1ec3df5361c7754b0e113 ]
 
-    ksmd                            migrate_vma_setup()
-    ====                            ===================
-    try_to_merge_with_ksm_page()
-      replace_page()
-        PTE maps kfolio
-                                    migrate_vma_collect_pmd()
-                                      folio_trylock(kfolio)
-                                      PTE = migration entry
-                                    migrate_device_unmap()
-                                      remove_migration_ptes()
-                                        rmap_walk_ksm() misses it
-                                      folio_unlock(kfolio)
-    folio_lock(kfolio)
-    stable_tree_append()
+In ufs_mtk_mphy_power_on(), the power-off path tears the M-PHY down in two
+steps before regulator_disable() is called: phy_power_off() puts the PHY
+PLL and its clocks down, and ufs_mtk_va09_pwr_ctrl() asks the firmware to
+drop the VA09 supply.  If regulator_disable() then fails, the M-PHY stays
+physically off while host->mphy_powered_on is left set, so the next
+power-on attempt bails out through the !(on ^ host->mphy_powered_on) check
+and never powers the M-PHY back up, leaving the UFS host with an unpowered
+PHY (I/O timeouts, controller lockups).
 
-Consequently, we can leave a stale migration entry behind. If migration
-succeeded, the migration entry will refer to the freed source folio, and
-waiting on that migration entry will trigger a use-after-free.
+Simply forcing mphy_powered_on to false would trade this for two more
+problems.  First, the regulator core drops the consumer enable count only
+after a successful disable, so the count stays at 1, the next power-on
+raises it to 2 and it never returns to zero: va09 is then never physically
+disabled and the devm-acquired regulator would hit WARN_ON(enable_count)
+again on release.  Second, when the power-off fails during
+ufs_mtk_suspend(), the error recovery in __ufshcd_wl_suspend() runs
+ufshcd_host_reset_and_restore() without powering the M-PHY back on, which
+would run against an unpowered PHY.  (Both points were raised by the
+Sashiko AI review of v2.)
 
-Let's fix it by not collecting KSM folios in migrate_vma_collect_pmd().
+Since the va09 regulator stays enabled when its disable fails, restore the
+M-PHY power state instead: power the PHY back on through
+ufs_mtk_va09_pwr_ctrl() and phy_power_on() and leave mphy_powered_on set.
+The next power-off attempt then retries the full sequence and the enable
+count stays balanced.
 
-This has medium urgency, as it can result in a use-after-free, but might
-be hard to trigger in practice.
+Found by code inspection while reviewing the va09 error paths of the
+driver; the failure has not been observed on real hardware.
 
-Fixes: 8c3328f1f36a ("mm/migrate: migrate_vma() unmap page from vma while collecting pages")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: clarify comment; simplify and clarify description ]
-Acked-by: Balbir Singh <balbirs@nvidia.com>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Alistair Popple <apopple@nvidia.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Suggested-by: Peter Wang <peter.wang@mediatek.com>
+Link: https://lore.kernel.org/r/sashiko-outbox-220026@kernel.org
+Fixes: cf137b3ea49a ("scsi: ufs-mediatek: Support VA09 regulator operations")
+Signed-off-by: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+Link: https://patch.msgid.link/20261119071611.117-3-laixiangwu@cmss.chinamobile.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/migrate_device.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/ufs/host/ufs-mediatek.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-index 964549222ed7c..40deb7722e8ac 100644
---- a/mm/migrate_device.c
-+++ b/mm/migrate_device.c
-@@ -411,6 +411,18 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
- 			bool anon_exclusive;
- 			pte_t swp_pte;
- 
-+			/*
-+			 * rmap_walk_ksm() may not find this PTE to restore
-+			 * the migration entry later.
-+			 */
-+			if (folio_test_ksm(folio)) {
-+				if (fault_folio != folio)
-+					folio_unlock(folio);
-+				folio_put(folio);
-+				mpfn = 0;
-+				goto next;
+diff --git a/drivers/ufs/host/ufs-mediatek.c b/drivers/ufs/host/ufs-mediatek.c
+index e4fc86ed537ec..9a02a42342f93 100644
+--- a/drivers/ufs/host/ufs-mediatek.c
++++ b/drivers/ufs/host/ufs-mediatek.c
+@@ -441,6 +441,16 @@ static int ufs_mtk_mphy_power_on(struct ufs_hba *hba, bool on)
+ 		if (ufs_mtk_is_va09_supported(hba)) {
+ 			ufs_mtk_va09_pwr_ctrl(res, 0);
+ 			ret = regulator_disable(host->reg_va09);
++			if (ret) {
++				/*
++				 * The va09 regulator stays enabled, so
++				 * bring the M-PHY back up to keep the
++				 * software state in sync with the
++				 * hardware.
++				 */
++				ufs_mtk_va09_pwr_ctrl(res, 1);
++				phy_power_on(mphy);
 +			}
-+
- 			if (pte_present(pte))
- 				flush_cache_page(vma, addr, pte_pfn(pte));
- 			anon_exclusive = folio_test_anon(folio) &&
-
+ 		}
+ 	}
+ out:
 -- 
-2.56.1
+2.53.0
+
+
 
