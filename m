@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384172;
-	b=QcUsBtT9dgpU/5YcxAwiHoB0AFn/rutVW8h7OTnD6lrS5MJoCeiEfFRHglyosnZSH3oe
-	 Fem+6m9TxS/WGW8Q3wQbqpaKMovCVURo8/zQCyFv3xkelHhEv5tMMc0bHhqUTmAwpbVnJ
-	 xItpZw/QOcfFtVN+WcSOhSaD3JuN9teNX7RuQh2kINN7iaPprEFuY29QVbVHZL/Q3E69M
-	 wMrOQMvSM1yT8+f685Y+XprC9b4LsheJIWEAVKXgDqXoqw+BmcJQQ4XTbG5TkMg0X3ddy
-	 wjBb3mlpTk9OREqzpnR6FyD/Y+a2kfCeGChbohjWef6/7pS6UVCXTLUCvlBXzDG0YyQ==
+	t=1796384175;
+	b=q3E7cH6xjQgFVk0Wduz055RyaxVRlOEpr3AfuFl2hScHFRfy7pcjx3VL078w1uYOvjYo
+	 JdJu/mU7dLTcJJ3d8wubTq7uJWeW3kaC8RQiiG4qr2GUzwShlI/xIIwkDVXjvje8iMpxg
+	 cCsNCrGVtiG8NI6VMwMbk1jPuEZn6NdSPZ/4poUcrxXXchrpzIj56br7DS5GYd6UyTg63
+	 4IvCEVMsG8YjA6KHWQNrZfRX1quz/j38P3Ln7nycDyln4tQwqDVKevfTmqfaIcG/k0Rzj
+	 D/dg9/+X2Ze2bVphxGjG60QBbrpfi/rstZnJTnh89F4s/67hft1WmM6G4423o0iFZQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384175;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=I74+VANWpMDf4qpwZDgUtajSO5fwr+RWWqFt7l4RMRE=;
-	b=1nfohPOYc9QyEpGV55Fp2VhfuGajavuGQ5dsitZfzChv6piLJ7NGiXkTBhAEj+++GWG3
-	 hTDz9Kh0HK8rjbJ24N/eZphu+2Pa47sk+HDrj6jo1/cV+w2r1Twr/9WFqVeTvqB+QAj9Q
-	 qItKy7fCPPrIeSdv8tulhuEvB4FtGVx5UGiPluG/yvMKui0Kkt+spljMdr1AMIKLsEqZG
-	 CcNygkfgKSCIRMG8m45Hyu0r2Zm223VMdlBm8d2+mPY8mxRZMmLl6u6wh50PPSskEo1K8
-	 v2qbfvIEF8ss7KVelG0FcO0xSXhYf4YD324/qDhTYVGrHUulzGWyvgQDomPbOWksZZg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0tG+zXzT8Zj7ZC0wzfAUNyBXWD+7WPCDzrqcw2eiS2o=;
+	b=ZlbkJCRLz89/5T75ukB4iO15CVVsvh2MIoK/UodtQXZ21yBlyeTfs9JDx3Y2GsWssEza
+	 xt4pZWASgaxrfSfranLLBecFC+TjhRVx5VVXF8OIpmE1Lko76IGQXozG3nFOGWpqini/B
+	 RWlRt9XSJ2d4HeFNajCmxoXDOc/JD7rthBon8QO53UKXtC5EOpSGDJ6jvrBVBPIsJa45o
+	 PBax3z20w4044IY7X/jgRIIMRI0llEkOvb65XPZgi2FiGBABTWl1NJ1/xnvw7n9knnjYK
+	 69j2CFIN8WrWGPb1ITyQIg7pix9qseqM/M6X820QwvNWQi/fRO5Gojy9JsxHq+CuVPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W6gqe5Y+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hjIKG+gR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B87606A322;
-	Fri,  4 Dec 2026 11:36:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E327E606A682;
+	Fri,  4 Dec 2026 11:36:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W6gqe5Y+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B73CF1F00935;
-	Fri,  4 Dec 2026 11:36:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hjIKG+gR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0738F1F000CE;
+	Fri,  4 Dec 2026 11:36:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384172;
-	bh=I74+VANWpMDf4qpwZDgUtajSO5fwr+RWWqFt7l4RMRE=;
+	s=korg; t=1796384174;
+	bh=0tG+zXzT8Zj7ZC0wzfAUNyBXWD+7WPCDzrqcw2eiS2o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W6gqe5Y+q/32SHUEKu5gyCtJijfA3qgJ8iI/djnUEGT5erSkrrwKu4t5/yv/FRb+0
-	 FNfaTO35crQCek+fh9yFm2zOl7lkSy2Y4kBGUIWHdbhrS8GZ1PRkmfN5ujA8j/kvqj
-	 UA1YjhntPZZv6Otu2ESRyPtOygqO+W94GSvrmf6Y=
+	b=hjIKG+gREQDn7fauWT2HxYfRY2Pn42n4m9KfkbaWTE4oC2BpWFMEWd8OZ3XKSUN23
+	 PcvyYnwW5wl8y1688SyscNulZf4oSanHgr927Outqw4sGmCc35tBkiQi/v6BQO4yqs
+	 wzlJ7/gfbdmj8Sz3aGPE14nLuPdSRwuXqRnjsiDQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xu Rao <raoxu@uniontech.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.12 527/555] vhost/net: Fix receive queue test in busy poll
-Date: Fri,  4 Dec 2026 19:09:30 +0900
-Message-ID: <20261204100628.813417094@linuxfoundation.org>
+	Dave Airlie <airlied@redhat.com>
+Subject: [PATCH 6.12 528/555] i915/vma: use kfree_rcu to make sure vma are freed after a rcu grace period
+Date: Fri,  4 Dec 2026 19:09:31 +0900
+Message-ID: <20261204100628.843397324@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -62,68 +60,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Xu Rao <raoxu@uniontech.com>
+From: Dave Airlie <airlied@redhat.com>
 
-commit cdf84b850584574fc81bd80990d3bf1cf81b6a00 upstream.
+commit 4cd3c5bdf16789fc8c8736ed1a1a645b8cecb3b6 upstream.
 
-sock_has_rx_data() returns a positive value when receive data is
-available. For sockets without a peek_len() callback, however, its
-fallback returns skb_queue_empty(), which has the opposite meaning.
+There is a race in the vma lookup and the vma freeing that can race
+object close against object execbuffer vma lookups.
 
-An AF_PACKET SOCK_RAW socket is accepted by get_raw_socket() as a
-vhost-net backend, and its socket operations do not provide peek_len().
-With busy polling enabled for this backend, an empty receive queue is
-treated as ready and a nonempty queue as not ready. This can make
-vhost_net_busy_poll() stop polling prematurely or fail to stop for
-queued receive data, and invert its receive-side scheduling decision.
-TUN and TAP backends provide peek_len() and are unaffected.
+execbuffer2 and close on two threads can be raced, so the radix tree
+lookup and tryget in eb_lookup_vma can be raced against a freed vma.
 
-Negate skb_queue_empty() so the fallback matches the callback and the
-readiness checks in vhost_net_busy_poll().
+The rcu protection in the eb lookup doesn't help because we don't
+use rcu around the free path.
 
-The issue was found during AI-assisted code review. The helper's
-incorrect result was confirmed on x86_64 running 6.6.0-amd64-desktop
-using a temporary diagnostic module containing the original and fixed
-helpers. An AF_PACKET SOCK_RAW socket, without PACKET_RX_RING, was
-bound to loopback in a private network namespace. Across three cycles
-of sending and receiving a 60-byte frame, the original helper returned
-1 for an empty queue and 0 for a queued frame. The fixed helper returned
-0 and 1 respectively, matching socket readability in all nine checks.
-This tests helper copies on real sockets, not the running vhost-net
-busy-poll path; the vhost-net module was not replaced.
+This patch adds rcu protection around the vma destruction path.
 
-The patched drivers/vhost/net.o was also build-tested on the net tree
-with x86_64 GCC 12.3 and W=1 under allmodconfig and allyesconfig.
-No end-to-end vhost tests or kernel selftests were run.
+We could also probably use SLAB_TYPESAFE_BY_RCU but there may be
+other submarined vma races in other code that this might not fix,
+so let's just force the rcu on free.
 
-Fixes: 1576d9860599 ("tun: switch to use skb array for tx")
 Cc: stable@vger.kernel.org
-Signed-off-by: Xu Rao <raoxu@uniontech.com>
-Acked-by: Eugenio Pérez <eperezma@redhat.com>
-Link: https://patch.msgid.link/1B3A1B72438119BC+20261120033824.681219-1-raoxu@uniontech.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Dave Airlie <airlied@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/vhost/net.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/i915/i915_vma.c       |    2 +-
+ drivers/gpu/drm/i915/i915_vma_types.h |    3 +++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
---- a/drivers/vhost/net.c
-+++ b/drivers/vhost/net.c
-@@ -518,7 +518,7 @@ static int sock_has_rx_data(struct socke
- 	if (sock->ops->peek_len)
- 		return sock->ops->peek_len(sock);
+--- a/drivers/gpu/drm/i915/i915_vma.c
++++ b/drivers/gpu/drm/i915/i915_vma.c
+@@ -65,7 +65,7 @@ static struct i915_vma *i915_vma_alloc(v
  
--	return skb_queue_empty(&sock->sk->sk_receive_queue);
-+	return !skb_queue_empty(&sock->sk->sk_receive_queue);
+ static void i915_vma_free(struct i915_vma *vma)
+ {
+-	return kmem_cache_free(slab_vmas, vma);
++	kfree_rcu(vma, rcu);
  }
  
- static void vhost_net_busy_poll_try_queue(struct vhost_net *net,
+ #if IS_ENABLED(CONFIG_DRM_I915_ERRLOG_GEM) && IS_ENABLED(CONFIG_DRM_DEBUG_MM)
+--- a/drivers/gpu/drm/i915/i915_vma_types.h
++++ b/drivers/gpu/drm/i915/i915_vma_types.h
+@@ -296,6 +296,9 @@ struct i915_vma {
+ 
+ 	struct list_head closed_link;
+ 
++	/** rcu head for kfree_rcu */
++	struct rcu_head rcu;
++
+ 	/** The async vma resource. Protected by the vm_mutex */
+ 	struct i915_vma_resource *resource;
+ };
 
 
