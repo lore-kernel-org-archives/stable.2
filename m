@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.85
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796352403;
-	b=WLO8EQ5nRjIsc9siXL6Zze2i58qIurHseH2VSqg+Fw5D9GXNeLX0ypKye5JOwj/Bx5jJ
-	 SuBwIKQMUXwMoFBMe3w8ZjjRIczsq0IOcmPijzN3OSLL9mcPX9lhzeTmWlxdQFLn6LmKC
-	 MuooODvIV2M+4jcbgwM9TbqjPiDmPqg66/9BjezPdCTLj1rzuVQSeWd4jn8ZuCiJ3ZxmA
-	 o33IfmHC6snAvaqSfBI4hMbB8KrWfcwL9/38taTaHga1gvzBDYeAlbp14jtWfBYlB2yTy
-	 n3rsK9dVaD9TV4NZi18v4xg3Gaw6ruI9nEVUswTDnOHqtwxW6xj74sJRSs4w2hWEGyg==
+	t=1796352509;
+	b=2kFswErvaqtSQZtVonhT3y6IF1MILbVc5VUghjZjRg82YTUNDXZijB/AlJMlYbTN+ILO
+	 eEByhNZu+LL1rWf3Yq6dGlCo6viGT6vf/bfa5V0J/8EVThvcQ6ERWwEG+PWi9zc4Xc8T7
+	 mWygyS6u7QDXqQTIdLxe5b2AgKBovbi5MuxMHe7O2UflGl0EXQaXwFBft372/KAZKn0KR
+	 TJVexcz41wjqHzRMNABjErZPL4YjNjSfAKhkIvfAXbq6ZIaT/p4vKP/u8Vg5+HnGzzydW
+	 u1pQZ4VYLm6Tu7ON1d1zipvP/P4T9Y5ek6nwiTnY2GQ1Bhf70T7Y41Llp88HgIu/a/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796352403;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=ABuLmkjKD2Rukccnsn/NeuHSUjr+9Gz3RWqeXIzXZ3E=;
-	b=J+UQSDnsF6URuwlNU0OHFWwC5WMFrIVmYp0PMImRo92yxGOlZcjDpepWA/4+erB6v//S
-	 Rmf/Lp6kBjAjLjjqZQBYViYiGr5ms7iM6hWg+BcZsMTIcxG43OYhqDsfPejzjvkeMB9tT
-	 daA3uQztL1sh6O9GBqRRLSOUPUq7CuptLUn4MVK+hYvHGVBgRQf1IfvyTVbj2DVjE/efH
-	 3snbjnFEY0fM33anv0BRCjOGOW+fTojWSw1LsdPYqjVmrgr1KAwAD3atA/N2wf9ko71Z9
-	 fj/TSkhtBI7GW5lVHP7jPYHHOKQc4hC5zOpC9lXtOsqqmRbxlltXww7BAIO/OBuhFTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352509;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=s9GdOT1KGYx3X2NrITQXGtzG8D1AHxS0bXZXH7JrQXs=;
+	b=iieOQ2Ri+ZJVXf2KNNTlFxg7ybKLoVPZ4HcDaIebNq8qvfswZ/3LneNnZNyRywmj8Fov
+	 5KdcHljl/1LukVupUq0z2FZaYwBu3KaUGwZ/0FT/a9dCRRU4A5KL88E1fw007GiqiL7VR
+	 Vkcp1HImrYRFdcq0iQ9WAOvvsov9qn5K05u2qCTu3ee5q2wrgZ0baVc4vKOH26V80hpKa
+	 LrueDO1rRdsNqjp4lBOA4IRbuydBVDEmDM8nWtNzCQbcbOBhA72z4BGzBEWMoGIfTueik
+	 NqFEQe4/7sT5Q3VrkrLJeLR6YgsXBAm0KPlwGeK5BOgjilaaXqmgx1dJGXyiWMwMqTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=c6vVChX8;
-	arc=none smtp.remote-ip=91.218.175.85
-Received: from mta0.migadu.com (out-85.mta0.migadu.com [91.218.175.85])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiO5atta;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 834AD606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 02:46:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 834AD606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9183606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 02:48:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=c6vVChX8
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=cZ9icYB7v070N1nmfMpSItEkdow+Wl16uSZF/U8v+f8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796352400; v=1; x=1796957200;
- b=c6vVChX81R6+9EOmJ0B/3jjbbQiTB1rQNpn7o/TatRWEzggjlIO9epUdeaNRObtn4vGrfbQg
- GhNTTwtycvuv7XSnPdt7EDcBL6muqu2jBv+gMdy7deZdGSAbcmwYK5aqpMbm5ELNz1Jp26vXNKt
- wf+Hcty6VUWFl1EWBJRE4OI0=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a49a3887af3df35d;
-	Fri, 04 Dec 2026 02:46:40 +0000
-X-Mizu-Trace-ID: a49a3887af3df35d
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiO5atta
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE8981F000C2;
+	Fri,  4 Dec 2026 02:48:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796352508;
+	bh=s9GdOT1KGYx3X2NrITQXGtzG8D1AHxS0bXZXH7JrQXs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=eiO5attag0FRgYDLv0Us/FsOO8S4ACm+OVVzRdA49l8PY6ujvtM+jCAHSxaeHW8rL
+	 XA8Ad3FVderHrN/W3myXJYIjJexamgUoOs+FhQnbHoLrfMN38Foyh8MeSizXh26Dv2
+	 3vjgepvJrn2zaQU7bdSf34nLjR+X8gzdW2JmLhgAftAD8u7k50VO2KGPabrfNgCjGb
+	 LZtFlJCHO1AhN53HVs74s02Iol79tV0Hf1WrAFM3Mx9mbSToiGOTQNoMU90dgJ3Em3
+	 OeHZqHuV4HezEvmM+fC1ZoB5EnbE9rLh+1aZLIBvWrnk+XTxuhb3lO76UvCy07B0Za
+	 isrstAxw5y6aw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Zack Rusin <zack.rusin@broadcom.com>,
+	Zero Day Initiative <zdi-disclosures@trendmicro.com>,
+	Ian Forbes <ian.forbes@broadcom.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] drm/vmwgfx: validate backup buffer size in command buffer processing
+Date: Thu,  3 Dec 2026 21:48:26 -0500
+Message-ID: <20261204024741.2285811-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120255-copy-dayroom-addd@gregkh>
+References: <2026120255-copy-dayroom-addd@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,73 +59,95 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 RESEND] mm/hugetlb_cgroup: prevent use-after-free
- during cgroup offlining
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261106060347.637480-1-4ncienth@gmail.com>
-Date: Fri, 4 Dec 2026 10:46:25 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- osalvador@suse.de,
- akpm@linux-foundation.org,
- david@kernel.org,
- tj@kernel.org,
- hongfu.li@linux.dev,
- linux-mm@kvack.org,
- cgroups@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Content-Transfer-Encoding: 7bit
-Message-Id: <0E846EB7-13E2-4F99-B1F7-77DAF4ACDCA9@linux.dev>
-References: <20261106060347.637480-1-4ncienth@gmail.com>
-To: Daehyeon Ko <4ncienth@gmail.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+From: Zack Rusin <zack.rusin@broadcom.com>
 
+[ Upstream commit c1e6267b9dd3e04f9dc29e500414cc4fc237dec1 ]
 
-> On Nov 6, 2026, at 14:03, Daehyeon Ko <4ncienth@gmail.com> wrote:
-> 
-> A normal hugetlb charge obtains the current task's hugetlb cgroup with
-> css_tryget(), charges its page counter, and drops the CSS reference before
-> the folio is committed under hugetlb_lock.
-> 
-> The task can be migrated while the allocation is in progress.  If the old
-> CSS is then offlined, its final active-folio scan can finish before the
-> charge becomes visible.  The allocation can subsequently charge that dying
-> CSS and commit its pointer to the folio.  Once the CSS is freed, uncharging
-> the folio accesses the freed hugetlb_cgroup, including its page counter and
-> per-node usage.
-> 
-> Keep the reference acquired by the charge until commit or cancellation.  At
-> commit time, while holding hugetlb_lock, move an uncommitted charge out of
-> each dying CSS to the first live ancestor.  The hierarchical charge already
-> includes every ancestor, so moving it only requires canceling each dying
-> CSS's local count.
-> 
-> This orders commit against the offline active-folio scan: either the scan
-> runs after commit and reparents the folio, or commit observes the dying CSS
-> after the scan and selects a live ancestor.  The retained reference also
-> keeps the originally selected hugetlb_cgroup alive through this decision.
-> Reservation charges retain their existing CSS lifetime and are not
-> reparented.
-> 
-> On an unmodified v7.3 kernel with a 128-page 2 MiB pool, a
-> capability-free uid 1000 allocator racing administrator rmdir reproduced
-> KASAN writes to a freed hugetlb_cgroup in three of three boots.  Controller
-> disable reproduced the same fault.  With this change, 5,000 rmdir rounds
-> with over 1 million successful faults and 2,000 controller-disable rounds
-> with over 1.6 million successful faults completed without KASAN, LOCKDEP,
-> page-counter, or refcount reports.
-> 
-> AI-assisted source review was used to identify the race and to help draft
-> the reproducer and fix.  The interleaving and the resulting allocation,
-> free, and use-after-free stacks were verified with tracefs and KASAN.
-> 
-> Fixes: da1def55919f ("hugetlb/cgroup: add support for cgroup removal")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Daehyeon Ko <4ncienth@gmail.com>
+vmw_cmd_res_switch_backup lets userspace bind an arbitrary MOB to a
+resource without checking that the MOB is large enough for the resource's
+guest_memory_size. The dirty-tracking bitmap is allocated based on the
+MOB size, but later accessed using the (larger) surface size, causing an
+out-of-bounds write in the bitmap that corrupts adjacent slab memory.
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Add a check that backup_offset + res->guest_memory_size does not exceed
+the buffer size before allowing the backup switch.
 
-Thanks.
+DX shaders and stream outputs never set guest_memory_size, and both were
+allocated with kmalloc(), so the check would read uninitialized memory for
+SVGA_3D_CMD_DX_BIND_SHADER and SVGA_3D_CMD_DX_BIND_STREAMOUTPUT and could
+reject valid binds. Allocate both with kzalloc() so their
+guest_memory_size is 0 and the check only bounds the offset.
+
+Fixes: a97e21923b42 ("drm/vmwgfx: Hook up guest-backed surfaces")
+Cc: stable@vger.kernel.org
+Reported-by: Zero Day Initiative <zdi-disclosures@trendmicro.com> # ZDI-CAN-34068
+Closes: https://lore.kernel.org/all/BYAPR01MB38301CFC012E873340F77E3D80662@BYAPR01MB3830.prod.exchangelabs.com/
+Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+Reviewed-by: Ian Forbes <ian.forbes@broadcom.com>
+Link: https://patch.msgid.link/20261027031533.2241918-1-zack.rusin@broadcom.com
+[ sashal: Replaced kmalloc_obj/kzalloc_obj with kzalloc(sizeof(*x), GFP_KERNEL) in the DX shader and streamoutput allocations, since this tree lacks the *_obj helpers. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c      | 8 ++++++++
+ drivers/gpu/drm/vmwgfx/vmwgfx_shader.c       | 2 +-
+ drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c | 2 +-
+ 3 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
+index 7b943e99061e6..435425f1adfa6 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
+@@ -1794,6 +1794,7 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
+ {
+ 	struct vmw_bo *vbo;
+ 	void *info;
++	u64 end;
+ 	int ret;
+ 
+ 	info = vmw_execbuf_info_from_res(sw_context, res);
+@@ -1804,6 +1805,13 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
+ 	if (ret)
+ 		return ret;
+ 
++	if (check_add_overflow((u64)backup_offset,
++			       (u64)res->guest_memory_size, &end) ||
++	    end > vbo->tbo.base.size) {
++		VMW_DEBUG_USER("Backup buffer too small for resource.\n");
++		return -EINVAL;
++	}
++
+ 	vmw_validation_res_switch_backup(sw_context->ctx, info, vbo,
+ 					 backup_offset);
+ 	return 0;
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c b/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
+index bc89a137ab6d9..b53b8e43fa6de 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
+@@ -597,7 +597,7 @@ int vmw_dx_shader_add(struct vmw_cmdbuf_res_manager *man,
+ 	if (!vmw_shader_id_ok(user_key, shader_type))
+ 		return -EINVAL;
+ 
+-	shader = kmalloc(sizeof(*shader), GFP_KERNEL);
++	shader = kzalloc(sizeof(*shader), GFP_KERNEL);
+ 	if (!shader) {
+ 		return -ENOMEM;
+ 	}
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c b/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
+index edcc406590385..7a4bd668ff0d8 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
+@@ -284,7 +284,7 @@ int vmw_dx_streamoutput_add(struct vmw_cmdbuf_res_manager *man,
+ 	struct vmw_private *dev_priv = ctx->dev_priv;
+ 	int ret;
+ 
+-	so = kmalloc(sizeof(*so), GFP_KERNEL);
++	so = kzalloc(sizeof(*so), GFP_KERNEL);
+ 	if (!so) {
+ 		return -ENOMEM;
+ 	}
+-- 
+2.53.0
 
