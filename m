@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387851;
-	b=aeCRm2fGrSLk62aXFJz0OXA+tqpw9UQ3jdiZeoIMejeSXvesjwDjW7DC8QY6dCS6+nbX
-	 tAkm1WKXdG/lomzwqWqWiELCJDLvQ8C8qFQ80W5zf3ehImqrmpRVDo2r/xMEg0LWpasFj
-	 jCHVBx0ggEDbyVIZaWLkBKOrpWRMTDuWv+8UvIHMqZGSyeLMPD+ccacMpz4rhpDIQxmw6
-	 j5oPUnmBoClRKpCcccPHf5ECJuedqywxvzrts4CG18rqCDLxEqniQ3epMbRtlHGnWwgSy
-	 EqfP7MPT1FzGdBiwT/ltfOQVtPJYA35AVuDxVmjP4YmLNLAXyR/AFJhJhWNpUULZ8JA==
+	t=1796387847;
+	b=cTbMi11B2gzXXY/C4wlB7zUsZYnZgXfluw4aYypVLuWNFXa4OS523Gdmj8byvK9SGndK
+	 UEookJz0arMkxPXW38PH5TAQMBQkZfk6PYQYo4B/p9HLboazArpg3xz3QpkgC3VWiedGY
+	 yJQR99C9N4KCUnLy087hqOK8/o6NvCJo+KCQ1iyEnLRXfRHue/SAKzfbT1XK71BFpnmQO
+	 hdI6UWMd10ZZPwbdGStGXPj3VwBHft5OnP6rkxc+z7tQAI8wR+M5CbwSoe+wDjbc2R4Ci
+	 OT2HMNQf1P78ybKifnZmL7Nv2N6f2TLGtg0eFlww4DJYzaKHv3SEeJ0vbGUfjF23tWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387851;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=YexHBHsDblN55lmUHmba/TntpIYuTlyDVlvY0vROuNw=;
-	b=bCtXXWExw73nZncbgtSeklkSZIDATnkNusGwwm59rbvELDriQit2+4rPQTDdh29Zna5O
-	 7mYZDvaw5KszLqdscU9et+FDGu2mWJsjv/d6CMJmHjcVzs01a61FLOkolqKqYu+6gfod9
-	 SIOf3grQdgZuY1AdxTltUNZkxWAoAgkIw7Xyo43BQYygW9N2IaS8NNX9Kf41/u9HKT3SB
-	 MLpgAw6+BFYSyM78Fbejnx1tj+gADfBIarEk3j5Hse8PNQr6bqWhiIv+NLJ2/bivzFJXN
-	 HfX4jb1a1/QXSKasB/Bk8YRXZDi2T2ONXS0Ac7ann68RDwKFZuq6JMmk04Xx3u3TJrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387847;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=cQtu6y/3dqQ93T8SmVe3nIWTG4UvxRsoFtb9qV3KnTU=;
+	b=C2bWPbbFCn1DjhLwjSa2dI7FMjhDEiT6PK4/XHsNmmtiFrM4Q5tuwSXkIhDZheS/5CwX
+	 3tD6ky4Uq+9VgMjU5Zm5efHoOEalRGLshj30gcUlM3mImy89lQ38F8363zXmBsxHbJOk3
+	 5ux0FQm8dd31hOyL+/5RTIvVb4ioRisZTkZRwVWRXljFmpKsnVhHPscmkEGYHXK3BTygN
+	 d12mZbMLT6eOzrTRDSUWVnWSXXGKH+16oDuBLBjV7Ysu1NPYN4LIev9VlCKvxt1m2bw2T
+	 sKJ/Q8FVTsTDmDOLJai+E1Dh2PfKO3KTvLr8Ifqz2znbaVwwTjLEcPeBuR5qFiWZpzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hznKYS1T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FahILbsi;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1445606A32C;
-	Fri,  4 Dec 2026 12:37:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FF2A606A322;
+	Fri,  4 Dec 2026 12:37:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FF2A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hznKYS1T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45D471F000C2;
-	Fri,  4 Dec 2026 12:37:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387851;
-	bh=YexHBHsDblN55lmUHmba/TntpIYuTlyDVlvY0vROuNw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hznKYS1TUvakUTgqetzzIygI7lgIVS037yt4JUWpVjfe8xmaPCPuZ5Z+4MsSUmCzL
-	 nfb/DU8NkJf6HVBoE65eDdadyhY6366mtdR/3K4Uaqhp7Yhn2HJY+r5ZZfXg/Kb6Ki
-	 GmLcsWYWhhMywNufrQsPrNmDiRz3O3JUZAs9F00E=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Michael Margolin <mrgolin@amazon.com>,
-	Tom Sela <tomsela@amazon.com>,
-	Yonatan Nachum <ynachum@amazon.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0384/1059] RDMA/efa: Fix race between admin command timeout and completion
-Date: Fri,  4 Dec 2026 18:58:35 +0900
-Message-ID: <20261204100654.248620821@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
-References: <20261204100643.980430235@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FahILbsi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796387846; x=1827923846;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=cQtu6y/3dqQ93T8SmVe3nIWTG4UvxRsoFtb9qV3KnTU=;
+  b=FahILbsi20MHjU90D0986+PWY/98VvqNBLDX7+OOue8e54YvbHctMPXZ
+   SzXSVAMCrX9Jvq94E8sz4CRlktB9erQSUlnT5f4xw5I14UHF099O2OMM3
+   TTSKPsHpSM+C44SO8B92pbNtsmlhzZIUnjdKW2jRMuYyfZCpgjUIw4t86
+   LsoDcQhtAege9Ib94XpnAIG86chX66vKELyqW2zJl1HimTCeWapDlykoZ
+   hu5+8jE8Ul5xZiusH/2WG0i42pBtDaxPyaqfzTVa0LVZNYhyh1QGActmF
+   NrV+zpLPkOhHyyTPRWvaYcvU3Cee26ufr9Sg852kqKi26NzsVNuGt8ST7
+   Q==;
+X-CSE-ConnectionGUID: 0ok+qpn3QaS2XXCb4gEQKA==
+X-CSE-MsgGUID: yAaFezllS8GZdLtZMLewFQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5251253"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5251253"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:13:50 -0800
+X-CSE-ConnectionGUID: x0u22qdsQAihvxI7EqppBQ==
+X-CSE-MsgGUID: sZ0KAonsRUeaJeRDZVxRhQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="15821944"
+Received: from ygaur-x299-aorus-gaming-3-pro.iind.intel.com ([10.223.75.72])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:13:48 -0800
+From: Yogesh Gaur <yogesh.gaur@intel.com>
+To: Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] ALSA: hda/hdmi: intelhdmi: Skip ELD notification during hibernation freeze
+Date: Fri,  4 Dec 2026 17:43:29 +0530
+Message-ID: <20261204121330.785676-1-yogesh.gaur@intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,130 +81,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+intel_pin_eld_notify() skips ELD notifications in PM_EVENT_SUSPEND but
+not in PM_EVENT_FREEZE. On hibernation restore, i915 resumes before the
+codec, so the notification enables the silent stream on a codec whose
+controller is not restored yet. The verbs time out and resume takes
+about 35 seconds longer on Meteor Lake.
 
-------------------
+Skip the notification in FREEZE too, as is done for SUSPEND.
 
-From: Yonatan Nachum <ynachum@amazon.com>
-
-[ Upstream commit 466612f8a8020c6b3af6377c730775a4c630f12c ]
-
-An admin command that times out can race with the interrupt handler
-processing its completion, in two ways.
-
-The timeout path releases the completion context without synchronizing
-against the handler. A handler that has already seen the command as
-submitted then copies the CQE into the caller's response buffer after
-the waiter returned and that buffer went out of scope.
-
-The waiter can also observe the command as completed before the CQE was
-copied, since the status is published first. It decodes its own
-uninitialized response buffer, returns success with garbage contents and
-leaks stack data to the caller. Both wait paths read the status without
-the CQ lock.
-
-Add a timed-out state and publish it under the CQ lock in both wait
-paths before returning, so the handler, which only completes commands in
-submitted state, cannot act on an abandoned context. In the interrupt
-wait path test the return value of the wait instead of the status: the
-handler signals the completion after copying the CQE, so a successful
-wait implies a valid response. Read the status in the polling wait path
-inside the critical section that drains the CQ, which also lets a
-completion arriving on the last iteration be honored instead of reported
-as a timeout.
-
-Fixes: 0420e542569b ("RDMA/efa: Implement functions that submit and complete admin commands")
-Reviewed-by: Michael Margolin <mrgolin@amazon.com>
-Reviewed-by: Tom Sela <tomsela@amazon.com>
-Signed-off-by: Yonatan Nachum <ynachum@amazon.com>
-Link: https://patch.msgid.link/20261012165113.576899-1-ynachum@amazon.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
-[ sashal: Context lines differ from upstream (no EFA_CMD_ALLOCATED state, an older log format string, and int err declared at function scope), but the changed lines match upstream. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 0c37e2eb6b83 ("ALSA: hda/hdmi: fix race in handling acomp ELD notification at resume")
+Cc: stable@vger.kernel.org
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222335
+Assisted-by: LLM
+Signed-off-by: Yogesh Gaur <yogesh.gaur@intel.com>
 ---
- drivers/infiniband/hw/efa/efa_com.c | 28 ++++++++++++++++++++--------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+ sound/hda/codecs/hdmi/intelhdmi.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/infiniband/hw/efa/efa_com.c b/drivers/infiniband/hw/efa/efa_com.c
-index 00e339abc2c13..fab32b1da93fb 100644
---- a/drivers/infiniband/hw/efa/efa_com.c
-+++ b/drivers/infiniband/hw/efa/efa_com.c
-@@ -23,6 +23,7 @@
- enum efa_cmd_status {
- 	EFA_CMD_SUBMITTED,
- 	EFA_CMD_COMPLETED,
-+	EFA_CMD_TIMED_OUT,
- };
- 
- struct efa_comp_ctx {
-@@ -497,6 +498,7 @@ static int efa_com_comp_status_to_errno(u8 comp_status)
- static int efa_com_wait_and_process_admin_cq_polling(struct efa_comp_ctx *comp_ctx,
- 						     struct efa_com_admin_queue *aq)
- {
-+	bool comp_timeout = false;
- 	unsigned long timeout;
- 	unsigned long flags;
- 	int err;
-@@ -506,12 +508,19 @@ static int efa_com_wait_and_process_admin_cq_polling(struct efa_comp_ctx *comp_c
- 	while (1) {
- 		spin_lock_irqsave(&aq->cq.lock, flags);
- 		efa_com_handle_admin_completion(aq);
--		spin_unlock_irqrestore(&aq->cq.lock, flags);
--
--		if (comp_ctx->status != EFA_CMD_SUBMITTED)
-+		if (comp_ctx->status != EFA_CMD_SUBMITTED) {
-+			spin_unlock_irqrestore(&aq->cq.lock, flags);
- 			break;
-+		}
- 
- 		if (time_is_before_jiffies(timeout)) {
-+			comp_ctx->status = EFA_CMD_TIMED_OUT;
-+			comp_timeout = true;
-+		}
-+
-+		spin_unlock_irqrestore(&aq->cq.lock, flags);
-+
-+		if (comp_timeout) {
- 			ibdev_err_ratelimited(
- 				aq->efa_dev,
- 				"Wait for completion (polling) timeout\n");
-@@ -535,11 +544,12 @@ static int efa_com_wait_and_process_admin_cq_polling(struct efa_comp_ctx *comp_c
- static int efa_com_wait_and_process_admin_cq_interrupts(struct efa_comp_ctx *comp_ctx,
- 							struct efa_com_admin_queue *aq)
- {
--	unsigned long flags;
-+	unsigned long flags, remaining_jiffies;
-+	bool completed;
- 	int err;
- 
--	wait_for_completion_timeout(&comp_ctx->wait_event,
--				    usecs_to_jiffies(aq->completion_timeout));
-+	remaining_jiffies = wait_for_completion_timeout(
-+		&comp_ctx->wait_event, usecs_to_jiffies(aq->completion_timeout));
- 
- 	/*
- 	 * In case the command wasn't completed find out the root cause.
-@@ -547,14 +557,16 @@ static int efa_com_wait_and_process_admin_cq_interrupts(struct efa_comp_ctx *com
- 	 * 1) No completion (timeout reached)
- 	 * 2) There is completion but the device didn't get any msi-x interrupt.
+diff --git a/sound/hda/codecs/hdmi/intelhdmi.c b/sound/hda/codecs/hdmi/intelhdmi.c
+index 73141046d502..46dcc3e50fb3 100644
+--- a/sound/hda/codecs/hdmi/intelhdmi.c
++++ b/sound/hda/codecs/hdmi/intelhdmi.c
+@@ -166,7 +166,8 @@ static void intel_pin_eld_notify(void *audio_ptr, int port, int pipe)
+ 	/* skip notification during system suspend (but not in runtime PM);
+ 	 * the state will be updated at resume
  	 */
--	if (comp_ctx->status == EFA_CMD_SUBMITTED) {
-+	if (remaining_jiffies == 0) {
- 		spin_lock_irqsave(&aq->cq.lock, flags);
- 		efa_com_handle_admin_completion(aq);
-+		completed = (comp_ctx->status == EFA_CMD_COMPLETED);
-+		comp_ctx->status = EFA_CMD_TIMED_OUT;
- 		spin_unlock_irqrestore(&aq->cq.lock, flags);
+-	if (codec->core.dev.power.power_state.event == PM_EVENT_SUSPEND)
++	if (codec->core.dev.power.power_state.event == PM_EVENT_SUSPEND ||
++	    codec->core.dev.power.power_state.event == PM_EVENT_FREEZE)
+ 		return;
  
- 		atomic64_inc(&aq->stats.no_completion);
- 
--		if (comp_ctx->status == EFA_CMD_COMPLETED)
-+		if (completed)
- 			ibdev_err_ratelimited(
- 				aq->efa_dev,
- 				"The device sent a completion but the driver didn't receive any MSI-X interrupt for admin cmd %s(%d) status %d (ctx: 0x%p, sq producer: %d, sq consumer: %d, cq consumer: %d)\n",
+ 	snd_hdac_i915_set_bclk(&codec->bus->core);
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
 2.53.0
-
-
 
