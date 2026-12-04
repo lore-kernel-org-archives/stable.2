@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390477;
-	b=bizwCiPFbtF6B77PGBVVep0QpocjdWOrvCCFio9MzFKIl45MVM5L44z4AOchvk9SotLv
-	 c3CTQXZBBO4A2j+uTIDaB1dH+pRFWmGV3QRghWG78tuud2eWV6o6uhiewN5CZVu/UioNo
-	 PeameMO+rJ26/2AvR91vKr7yIbC1R2xHjOVGwWyhhEMRvdexK+ARr6BzVIDAI6u/8SueR
-	 n/pjilkJR5a8SshJZazC+qBzZAWtCwu02dQXy3Rs4/hdyiNaB7D1kZxWsZMr7tzCuRbRV
-	 ygwYCqnOe/L6fErfEkEjW0oQc5jWbACIJnxElzhBKpEzh23rev5qlpVT8bjYHkzHgyw==
+	t=1796390479;
+	b=s1fReEyRwI3K7j1U+TWzzMF+WIHG2V40STjwuAjb6MyTw0zuXsrp1Avc+T7pS3+yEPvk
+	 umEwMHR1rlLYMbM1IppluKO5pq4SuUqFKE0MZac5uFQcUU24jxJyFG6k20eh0EdB25vS5
+	 VIOAhKmQZl3bK2vYQEy7cAHRWa3k0RfZbqsa5TT2HGF2A3RQnU2GiNb2bJBMsZlxyC2YK
+	 89JK/voVnn66xqY+hNnVG5BPRG2x01PPcpBF2RwjnqTygKLuJsgTO3wEF00L9D3TtbgMx
+	 8+fslWvGwEd99yRbwxvOOJPnNrSJ/aS1mOYWP7K6Vtyli6i5eFt1HgBIwJ09wSrRxaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390479;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ifo3S/+P6SDY3riCNuP2kt9o39kIcwkfYyPOFWt47z8=;
-	b=K7XzLwrQZSS4WDU5arC/oy9mOqivYwX64oh7IysX9bOLzAMjOisRD4c+36vzJ5Km6tAh
-	 GnhHmacpQ9qWFeNjF9FrqdSLE1yO3XVErbxpGqQ7lpm/72w7K5ZCDfmqngixBjT1DJWG0
-	 BXX1BvuZ+XZ8G0sFVe+gGMy04b5xo6l2opu5PQ/xDZ87cOWcMSh4o1sbueyNsYvDtAvvX
-	 bWlw30yyoFBhIPgzP8JMerVsbTyBQaPyCNSVkVBxcYAjwmJQmnB/PDoSlvMy3JHlm9ct1
-	 VMbBJAYIEke6kXU7q/DbzEZ/YPGAgSQJr8Xxkq08q1nV2oLkm8RJfkoUJUTzc0kKKag==
+	bh=c9fKaf6GP2fd7ead3mF41zHJeebo90HTLn1KTIOf20g=;
+	b=SF/LIlcg3coFE+0QlstcN87N6bGfrND+jEezWSHzl/cgskxketG0ex6jooAhTT7JE1Ts
+	 ZkCju2IBhliLVw7z34ti4fONVblpPDHjm/2Hv0i9H1QAeAmIPlZna2LBgg3I+j9RZbSMD
+	 RGQXA7A0PIparHmzYCjYHn39R439NfrvJWboZtYoSTQh5cBlu2lk5V8BB0AtypcgPfJsO
+	 4jTYat09IfScAN6DoVOQkqUqAq9uEON6ea2hA7WAm+rgHYWQLL21TmLt4xi2uTbxXipnW
+	 ncbiAB+kZloj+Xhf1FUcqnQvwjCO6XxWgnyJtEnAZH0i173CgaHkXnB37pUiEUZdbnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WerJiyHB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AubMEixC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84249606A336
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 13:21:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F82D606A339
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 13:21:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WerJiyHB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F3A11F000CE;
-	Fri,  4 Dec 2026 13:21:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AubMEixC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FB621F000C2;
+	Fri,  4 Dec 2026 13:21:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796390477;
-	bh=ifo3S/+P6SDY3riCNuP2kt9o39kIcwkfYyPOFWt47z8=;
+	s=k20260515; t=1796390478;
+	bh=c9fKaf6GP2fd7ead3mF41zHJeebo90HTLn1KTIOf20g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WerJiyHBYCQmi4Wutm1XkCM4Hyc9m1cM5df2+7nF8RaOdUzAHERtl6Lv4C0rSkTOw
-	 uVTNs3BoJ+ChX7wX8WS7cQyS5gVN6f4AAimqvFT+/CFiDFjfqUJCspfFPbbg/vL1BG
-	 gIW+bArEBOGkrLyZPPZAVySMIHvk06CQyuvB/CX3jP0+bznZm3BdYNca5TxXEHneJs
-	 zrFoTE3l3jcc+vTfVSB/k5N5TBPAg361KUqZ82l6U17UtmvEToeS1JlxUMAVCts2mK
-	 5MvuzydDTPw4cXTevqjKq4IGQB6eQervgfToLfUCzIeu7+UvXkuYMtIRjujUacVAi0
-	 yDYFzDvy/VLzQ==
+	b=AubMEixC9zPJ8055ytknPvD2IwezVVCsxoGa3pFI5sO56zUqybVOzkCqQVm6YG2yR
+	 jm3TxuTRsJbAY5B16uzpv8rTatH64olUNvdZfA7C7rs2WpPAeTvTKZW5Ey8cj3eR4I
+	 NvLpD+j9cgu+YrP8UWkS730AvHIWqV46JuzkRqlKt6e9YvnDVOWbKBxXvi0N77Odi6
+	 z36299dDkIKFXusJKpioESbWSr+ShbZW+greVS/Ejd3z0upIxNNoNq3jRcuYf2DqEQ
+	 3txVRfJIzv3osDNQKhKUmK/tvG7gI3xIGO+6xdP4KfaBzDEW8OVnNVBeEb0y0UhuXG
+	 vUvxjeE/Cns9w==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
@@ -47,9 +47,9 @@ Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
 	Jarkko Sakkinen <jarkko@kernel.org>,
 	Jens Wiklander <jens.wiklander@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 3/5] KEYS: trusted: Migrate to use tee specific driver registration function
-Date: Fri,  4 Dec 2026 08:21:10 -0500
-Message-ID: <20261204132104.3150260-3-sashal@kernel.org>
+Subject: [PATCH 6.12.y 4/5] KEYS: trusted: Make use of tee bus methods
+Date: Fri,  4 Dec 2026 08:21:11 -0500
+Message-ID: <20261204132104.3150260-4-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204132104.3150260-1-sashal@kernel.org>
 References: <2026120350-nape-five-95c1@gregkh>
@@ -68,12 +68,11 @@ Content-Transfer-Encoding: 8bit
 
 From: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 
-[ Upstream commit 7b7e532b58e89b3318242bfcb57f3f2b3b384855 ]
+[ Upstream commit c6ef3e90575b727bf711c93a3e3168d88a6c9479 ]
 
-The tee subsystem recently got a set of dedicated functions to register
-(and unregister) a tee driver. Make use of them. These care for setting the
-driver's bus (so the explicit assignment can be dropped) and the driver
-owner (which is an improvement this driver benefits from).
+The tee bus got dedicated callbacks for probe and remove.
+Make use of these. This fixes a runtime warning about the driver needing
+to be converted to the bus methods.
 
 Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
 Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
@@ -82,36 +81,54 @@ Signed-off-by: Jens Wiklander <jens.wiklander@linaro.org>
 Stable-dep-of: b8d381d5ed79 ("KEYS: trusted: TEE: Synchronize session lifetime")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- security/keys/trusted-keys/trusted_tee.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ security/keys/trusted-keys/trusted_tee.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
-index aa3d477de6db5..3cea9a3779558 100644
+index 3cea9a3779558..6e465c8bef5e5 100644
 --- a/security/keys/trusted-keys/trusted_tee.c
 +++ b/security/keys/trusted-keys/trusted_tee.c
-@@ -264,7 +264,6 @@ static struct tee_client_driver trusted_key_driver = {
+@@ -202,9 +202,9 @@ static int optee_ctx_match(struct tee_ioctl_version_data *ver, const void *data)
+ 		return 0;
+ }
+ 
+-static int trusted_key_probe(struct device *dev)
++static int trusted_key_probe(struct tee_client_device *rng_device)
+ {
+-	struct tee_client_device *rng_device = to_tee_client_device(dev);
++	struct device *dev = &rng_device->dev;
+ 	int ret;
+ 	struct tee_ioctl_open_session_arg sess_arg;
+ 
+@@ -244,13 +244,11 @@ static int trusted_key_probe(struct device *dev)
+ 	return ret;
+ }
+ 
+-static int trusted_key_remove(struct device *dev)
++static void trusted_key_remove(struct tee_client_device *dev)
+ {
+ 	unregister_key_type(&key_type_trusted);
+ 	tee_client_close_session(pvt_data.ctx, pvt_data.session_id);
+ 	tee_client_close_context(pvt_data.ctx);
+-
+-	return 0;
+ }
+ 
+ static const struct tee_client_device_id trusted_key_id_table[] = {
+@@ -261,11 +259,11 @@ static const struct tee_client_device_id trusted_key_id_table[] = {
+ MODULE_DEVICE_TABLE(tee, trusted_key_id_table);
+ 
+ static struct tee_client_driver trusted_key_driver = {
++	.probe		= trusted_key_probe,
++	.remove		= trusted_key_remove,
  	.id_table	= trusted_key_id_table,
  	.driver		= {
  		.name		= DRIVER_NAME,
--		.bus		= &tee_bus_type,
- 		.probe		= trusted_key_probe,
- 		.remove		= trusted_key_remove,
+-		.probe		= trusted_key_probe,
+-		.remove		= trusted_key_remove,
  	},
-@@ -272,12 +271,12 @@ static struct tee_client_driver trusted_key_driver = {
+ };
  
- static int trusted_tee_init(void)
- {
--	return driver_register(&trusted_key_driver.driver);
-+	return tee_client_driver_register(&trusted_key_driver);
- }
- 
- static void trusted_tee_exit(void)
- {
--	driver_unregister(&trusted_key_driver.driver);
-+	tee_client_driver_unregister(&trusted_key_driver);
- }
- 
- struct trusted_key_ops trusted_key_tee_ops = {
 -- 
 2.53.0
 
