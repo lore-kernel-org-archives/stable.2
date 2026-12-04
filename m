@@ -1,92 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796421181;
-	b=TZyy9RwRZAAF5XZ3O/SR/EzyOPuXv91aU5gcRBd+O09PKkoRQ/hEgGlcUFoFBDE4sP64
-	 ReRIL7TvqMKuv1VkMStXfAQIcPHUgyTCdPSnfrnphqqrv6Xf/VBfq+EDGVGonnPDZyN/M
-	 hvDZjn1goqeD9939DEeYmFxntnkcjSuad3top/3VgFGc77R2iwCVyd7o9yarbRVnxRztI
-	 gmC2ppCLKFtEGwbImqpKLXH4ED6jI2hILdpuBJaHih+e2Pj3lmMN6+ucGB7WFwVLLEXxe
-	 4xYrE2QKuNkfxJhWDi/yfyjzb3C8EYXk5V5Ixt0gy1RoNWxaJIbHMz2AyEuPP2YT33Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796421181;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796421737;
+	b=PiED5LvZp+QnhHuxkXr+efWhOxrdl4yq24f2YRNWIzlW7ltYLR8LfaX4sJp/ehFBoS1t
+	 GvKSzqPPr4MZcpyAgAIbShLp6po4eGJ4a/zcrOCGfq1BntXTABAjEgIdbbM+ni7AnglAn
+	 sqKozqJIxzRIlRXIP274PMAy+pl6HxSzMfBiE2bTyLhQsbaUYJG8facYSxuhN9Ct2/x6i
+	 qI459VAo3iYbZ/Gzrrq7y5Lfz5TrfkG4sRxfVrhNR0i8tA5jIQUsdSctJp/5Zrp6IkxoK
+	 pQodDtZwR9JbcPjWxisTj8ShSdyyHKlDjn6+xsiY56R+YJDa8ak2H/3ruLi3OZ56U2g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796421737;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4u2YScFkUzmebYt0NCMgLaHOCa5Qn70LqFtpaOd+ZVo=;
-	b=Bp0tLOfe8NVAiZh8Tqjafb89YHY0yx4sAzx6PGkyH+MbojSSitQ4I2o2GPcqFXyDplKx
-	 VAAKb+H8bPgfRuGl5QRuHtoDRU4BbbUtD2F9wdIleGF2gL8tr4Mp7irAcwrbo9g/XoF5g
-	 bmw6kDDES0S5amep9JbqO0OUIIksjDnJpFjYdeWep+90iPY80ZMS9p35nzoYmSMqGcIwq
-	 3Il/yS5hDlLLHYkbUDkx/98mw/TaBH/BRfnnkgpXMnyPnKx6XONO+SB20Eer9gdzdbImR
-	 QvXbxIFUag/tSR1xltMkk2wpDDGH+Z12jzgpVI3Ntrb4hNwAw/XLkBibFG7Q5BMp7xw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t3ItSwYa;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=V6G0R6sGjwpOZU6DnkQCPrhCQ9V2HLFCRYPM5+1bqTE=;
+	b=ddRkiBOb74bt4gFDKeengYRp4Gq1dh+HWluQMWNFatKsC6Mo1UrHAcUp6aFSW4U5tooi
+	 Bt+f9WSv8NwVOMR5iG3HoqQe27jgfaTWSeMoCFkUevYfe2jY9xo3aCCn3HUfpjOByuCYq
+	 sRn8ODkG5gbEStag7DV3KyXc2/9GGE+jVsICD9m6kLbqwWgD7uhdlFQVWkyJ7M6uZgpV1
+	 o1IlxvVyui6FJjhuTz8er6pSvFmDJ5fEN17DFX78U60uV4QWEsKXfuOqIq4i8jegMl8h0
+	 MR1EPN53Xn5vMjOc1w9i+ziWqs33Hd2rMgFihr/6btgDRs0QRwxjRCEdoSlexlebI6Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=CEPkfQn2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1912606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 21:53:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1912606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F3AE606A32D
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 22:02:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F3AE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t3ItSwYa
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b546061d58so3252718c88.1
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 13:53:00 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=CEPkfQn2
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8c6c06b3321so837145b3a.3
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 14:02:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796421736; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TGmeadU6+Mv31IszoxIwOJi63N1JhGNtZAhh8F0TwnGKFDxc8tx9mJbUvERTLnYvU7
+         i+61/2fDUldDROqXQ33YXmCji5R6lRQQOPRY2lgxnBZyMX6VivwEaaVpOef3smuptvgB
+         x9FAOQT2Yof/v/mUyqwFwn/pytOuUbjuCDoWYoLKtQI+NFsARkFCC7DcwLUPIBEh/U30
+         Fa8wI52JEhcVn7Ea8qDhkFmySFzvFtbY3mifpps5QDiHO8o5Yvf1c9NKkZ3BpeZ6Vpvw
+         zfhLJX6ABAMBAegY3/1MefA4GtZugN4z+NBtm+33wFk6p8rbV8dLoow+2LRtRkqgYJPg
+         xvNA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=V6G0R6sGjwpOZU6DnkQCPrhCQ9V2HLFCRYPM5+1bqTE=;
+        fh=j9Da733Mwx5Id8pjcbKXKB/R6IxRGcxX2/Qfpqu+dFk=;
+        b=QjAUxe76TAVuTKC2DXA/ddWym1tWcvgtqd6SmkixoxBuNTpOsp8rwIs0d7HQ18AxSy
+         ArEWMZ5kqornqEb0hsZKmmR7Gp2a+9ZyimOAVAJdnL4dfyszH5jpd72V1Ui70lic0MmA
+         l1aARVydecCWG0e7EvkHYWuaqx08zSF8qpzkwEtzrOrxeiO332XYwKhG4Ie/ll8kxzh+
+         6FnfZ6QlxhVp2Ffiu12PZWD/AyORRK+qp/4g/8Q7/4jMz44v1YB2qRX3gPhsKt3hF7vf
+         NgMs6B1iI1TokOZdIDh/xCPGml1785FtrpplhxTN66HAChdB9M031u76mAI0RoVYGv6p
+         1qcw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796421180; x=1797025980; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4u2YScFkUzmebYt0NCMgLaHOCa5Qn70LqFtpaOd+ZVo=;
-        b=t3ItSwYa+Qxo9fcJhdOIRF3fEpG70tPie9z9tUQzUzWcYuo0PP/64ISr3gT8jUhst3
-         9HiDMf1mCQg2I1elz7D2ae9DXYVDmKYfkU4uV2gE/M4V0Y4CNnJeHyjVPqUaxAJza7o4
-         mfOfpw7VE4sXgDZrie8FSAZ8fEd9DXEyeFJWGJ76ZVrOlBlHsGDIZEsWB+Tr2KfoB3oc
-         NLkgeel34T7qoy7fRolGae73lyz08tdyxo+Oz/eeeDxjuhDkalqrYxAGqs44tZHA0mG8
-         vqwL9UBmpkcnmRdU1JXoZGSeWMzoL4ygxBinpV/5d4Tt9eriNMGEoTVGAp3DQ0WWoseq
-         JRZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796421180; x=1797025980;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=asu.edu; s=google; t=1796421736; x=1797026536; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=4u2YScFkUzmebYt0NCMgLaHOCa5Qn70LqFtpaOd+ZVo=;
-        b=ycLtjKEmcC3gnDM7mo/5KYkZUGnRKr1fEXk+k7s1sl/i1fxjsqnGBoLw+ZvcUDJeEt
-         xJbhJWnnh6kNRobcYZW5ClHhdmdQlYcm9gAKFp7oRsrosWdnzJ70IrhkiP65RmiHxItX
-         the7rtATogdIFh/VbMfxCGRX/3rd1RDSm6Amboa6Yo2j0FvvFEGd98F4HQ756mlSwk/i
-         K1YxiIkOMn8tYTjjWJRdcZ7vvN0Kdnr8Ua3kGTCftRJp/OJn8pxe8qQDUdDDPmB5/dwz
-         SusP/eqI9E7zn6C5japWJKtT1NsHkVjcLr7GakrjdYCsZRbx7e+L8csoBMrkI0ko16CS
-         0oPw==
-X-Forwarded-Encrypted: i=1; AL+hErERFJCTAbQCV9+fPvJWguIghqlED/9D4ata6OplnsomAB0GxSg62dJVTsYiwsi5q8LWYqMXzlg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9vfAV2OP6xC7Yx5x4IlK2fqWUCQGjl9AIdFk4dijQ07AqiHERH
-	AwsCpmd6Jpb6HVwN743eFyMmJXsghF5ydiQv8BDRIf/lHv1FRHYVZwIR
-X-Gm-Gg: AZFdTZdnyZXtzCy2wmudeij+wR1DB0WCzBqeeU5qlFDkQGO9ksv+jlbP/OSmb90o+B8
-	ahCV3qbZqjquII4fj5j8SraaYqTytwTiNzWpGK1Gw5bgyx7An5/YHAeZd0w/xPUQOt00uE58Z3C
-	7R94+ku7oMGKS1uCI7eghIY4AVh3bXeWHSXycCqqbe0Nk8+mhjgYEUkohuquTwNziL/S8R1Ytgi
-	KQ+LqkW6tpWckwtXjpIxehSSPGnt1HrOmZ+aiXLLWRusnY5nebqCKaLlInUlg2e59BsHlKQ2ckm
-	2Gkr8jrKquqb301l5lN1AK0GPYCFWw3KJQZkCMDj+w5ArZCnpPxk1I8wYXIJBbZgxmMII0DxTgK
-	PeJl/GkGz6I27HtgPiJUi/fmH/Ol48iqaPCsU+HuUsMg0bRlA/CS5FgywyYTiRSAoolOOyChiMW
-	Iw6P5q4jmKvvqQswd9LPpk1MoXHPAmjCW4kKQ9Jke3utKAXZjHXLs52ZTz2neQKXP1Wwt9XYRGK
-	Lykywis9dtUtXWktEviponZ9N57q+HO0sn1T1R8AvRcwuimDlDmFkqcagTh7XkkDaiRyjB6jmik
-	RWQ9QTgGB0TORl+heYybmFYqMLAsQWmabKsfVHaRAoTd3pSVaA==
-X-Received: by 2002:a05:7301:a28:b0:386:9d4b:9403 with SMTP id 5a478bee46e88-38752126cb5mr2949770eec.19.1796421179892;
-        Fri, 04 Dec 2026 13:52:59 -0800 (PST)
-Received: from Mac.lan ([2409:40d2:2011:872e:d932:abda:ce50:ff50])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm16688282eec.18.2026.12.04.13.52.57
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 13:52:59 -0800 (PST)
-From: Tanuj Sharma <ertanuj96@gmail.com>
-To: security@kernel.org
-Cc: david@ixit.cz,
-	Tanuj Sharma <ertanuj96@gmail.com>,
-	stable@vger.kernel.org
-Subject: [SECURITY] nfc: llcp: slab-out-of-bounds read in nfc_llcp_recv_dm()
-Date: Sat,  5 Dec 2026 03:22:52 +0530
-Message-ID: <20261204215253.33907-1-ertanuj96@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        bh=V6G0R6sGjwpOZU6DnkQCPrhCQ9V2HLFCRYPM5+1bqTE=;
+        b=CEPkfQn2I2loK03IaKjjEQNUp08zRBMjwEHaDxoyJP2TVulQ89nmdwJtzHTQCLjBmy
+         2v/t36j35W7eP9H4grGZEgzEsC2CL7pT8FUvDMe+rL9VfpE8CepVsCQwDHPww6RecqZj
+         swiGtV7JJOy0SB/hDxi2dazxZ2opQypRvra1/aJQCPzXJrANPm0lGvLBBQrKi6c9MKqK
+         SfMkLvWfcTO08sdl7XYVdOxbCfLhz+k6cTIz3Df3etHJwkWy02j45rQ0586b1FIQTgHh
+         3MKyDpI0GO8SZUyFLu37vcl7YBPVcjlT0cMnjR+H5L414GFWtV4QBu6dPcCrxB+TM1Vh
+         I2Dw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796421736; x=1797026536;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V6G0R6sGjwpOZU6DnkQCPrhCQ9V2HLFCRYPM5+1bqTE=;
+        b=VYXPCeAM/T2iWEmQvHp8aCWzqwlDhIKaZN68x8su56g+j8WKUX1/RUnGiYFY2B5Q/I
+         sPBMTiVVYenj9NAeec8JxtLnVMWHoX88/cQKDBsDV5AocPTukC+DLDQc6ZdYPevIwT4L
+         fcXnR0cz7FNWebxkpP17sESk1Wvb/mlLpiAd3n9hOrlXfz1PqV6dQJD7k4MWW51/MG8A
+         Ct9PC6C201Tt+TAM9C9z9I1jE05nyeAT9Whmq27/+nOkHpFGFtXTT5pTbpmFNY/arc/Q
+         2mB5ShwSq8sU5JerZaOUqDbpf47F/iycNS1qpXLcwf/7Cd09tOaGKuAbQopYDZ3MOLQE
+         1XzQ==
+X-Forwarded-Encrypted: i=1; AL+hErENjOA0Mu8G1Xj/tcXqefOK9bkn4NvECz5PAJ1xAdTSpNe6sahw9ZK3IKRL8NkpnnBJmylcNp4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4IGC8owr9EI+LQc2OcWa8KHoO4Gl0n4kBjuqt6Bez23HgGrmO
+	4iQgVOWLWUV5sraQ2THHLD4Tv2iqLb1Xj1r09JL4qG8SVuvaFfvVK3bgUAxCy4KltwhMLo0yZll
+	TvL1rYs2AwCM3FS4m0iksRpI7j9rAsUuUlkxXjHiA
+X-Gm-Gg: AZFdTZcTXKsdZoRMl9Rke2kbT+dAUy7FUqPmbZGax1+7KAxUsm7BTZtS4Z285IVDmI7
+	sCcaz2YdD4HSm5gz894YsSp/O9LfAtFskC/pTqPqc3rtMZNDD4t1Te2aOOpzfX0B6rOm4cuBdR3
+	XO5ZOTkwWQyq1YGjmZk5BWbzKxV1kkNBMptip6hb99IZlapJJDnLfEVecskzbF6+a2VpbrNeZY7
+	rVLpgrtj8j8NMLIUV72iP2dxhzaZfKqNMuoxPsf6U1o0ry9ZgulySQubWIUamgFsFDksL0SvTJ2
+	A7r2NKEwUNEc8dqNW1PxVs/JS47Lw89U1wy11E1Vzc5Y+Il4VSiQv2DePJCmpstOnNR78tUROdS
+	9d12HBvzZ2dhS1mee9hiSKuMnb1vkZEpUNjQOS2VPnyyM7SRF1+JPXztOplJy2jJiMEcV1olSJF
+	FX3ewd3igPYPnmtw==
+X-Received: by 2002:a17:90b:184d:b0:3ab:4f1:4f76 with SMTP id
+ 98e67ed59e1d1-3b5e06628dcmr3150368a91.24.1796421736081; Fri, 04 Dec 2026
+ 14:02:16 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,97 +105,117 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261130230215.673652-1-xmei5@asu.edu> <axDkCNuqvEWC0uHH@yilunxu-OptiPlex-7050>
+In-Reply-To: <axDkCNuqvEWC0uHH@yilunxu-OptiPlex-7050>
+From: Xiang Mei <xmei5@asu.edu>
+Date: Fri, 4 Dec 2026 15:02:05 -0700
+X-Gm-Features: Aa3M54rEK-ccX4V0ecTUdnoBqYzxcF5JrQifRVrfYhDQTrIhzVqMwmbuTxWxj_U
+Message-ID: <CAPpSM+QxxVeSp3jAb=uHZNdp-2-Ddb3Es=4n1=VZn_jAWfRhoA@mail.gmail.com>
+Subject: Re: [PATCH v2] fpga: dfl: Fix NULL pointer dereference in dfl_fpga_feature_devs_enumerate()
+To: Xu Yilun <yilun.xu@linux.intel.com>
+Cc: Xu Yilun <yilun.xu@intel.com>, Tom Rix <trix@redhat.com>, Moritz Fischer <mdf@kernel.org>, 
+	linux-fpga@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Yang Zi <2959243019@qq.com>, co+9f3b5ea84e1e6799@bugs.sh, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On Wed, Dec 2, 2026 at 8:48=E2=80=AFPM Xu Yilun <yilun.xu@linux.intel.com> =
+wrote:
+>
+> On Mon, Nov 30, 2026 at 04:02:15PM -0700, Xiang Mei wrote:
+> > From: Yang Zi <2959243019@qq.com>
+> >
+> > The build_info struct (binfo) is zeroed by devm_kzalloc(), but its
+> > sub_features list head is not initialized there; INIT_LIST_HEAD() is on=
+ly
+> > called later inside parse_feature_fiu().  If parsing ends without ever
+> > reaching parse_feature_fiu() (for example, when every feature header in
+> > the list is an unsupported type), binfo->sub_features is still all-zero
+>
+> Have you hit the issue on any real device, or do you know which device
+> has the all-unsupported feature header?
+>
+Thanks for your review!
 
-I'm reporting a slab-out-of-bounds read in the NFC LLCP stack,
-triggerable over NFC contactless without authentication.
+I don't have DFL hardware, so no real device. I reproduced it in QEMU
+with a stock -device ivshmem-plain bound to dfl-pci via
+/sys/bus/pci/drivers/dfl-pci/new_id.
 
-## Bug
+The all-unsupported header was a bad example - it's not the case I hit.
+The real issue is that build_info_free() runs on both exits of
+dfl_fpga_feature_devs_enumerate(), but the only INIT_LIST_HEAD() for
+binfo->sub_features is inside parse_feature_fiu(). Any return from
+parse_feature_list() before that point leaves build_info_free() walking
+a {NULL, NULL} head.
 
-In net/nfc/llcp_core.c, nfc_llcp_recv_dm() reads the DM reason code
-from skb->data[2]:
+What I hit is just a DFL region too small to contain a feature:
+parse_feature_list() returns -EINVAL, then build_info_free() at
+dfl.c:1608 dereferences NULL.
 
-    reason = skb->data[2];
+  RIP: 0010:build_info_free (drivers/fpga/dfl.c:950)
+  RBX: 0000000000000000   <- binfo->sub_features.next
+   dfl_fpga_feature_devs_enumerate (drivers/fpga/dfl.c:1608)
+   cci_pci_probe (drivers/fpga/dfl-pci.c:337)
+   new_id_store / vfs_write / do_syscall_64
 
-However, the entry point __nfc_llcp_recv() only guarantees
-LLCP_HEADER_SIZE (2) bytes via pskb_may_pull(skb, LLCP_HEADER_SIZE).
-When a 2-byte LLCP PDU arrives with DM ptype, the read at offset 2
-is 1 byte past the guaranteed length, causing a slab-out-of-bounds
-read.
+I left Yang Zi's wording as he wrote it. I'll send a v3 with the
+confirmed case instead if you prefer.
 
-The same bug is also reachable through the AGF (Aggregated Frame)
-code path at line 1499: a 2-byte sub-PDU within an AGF frame passes
-the `pdu_len >= LLCP_HEADER_SIZE` check and is dispatched to
-nfc_llcp_recv_dm(), triggering the same OOB read.
+Xiang
 
-## Remote trigger
-
-An attacker with an NFC-capable device within contactless range
-(~10 cm) can send a 2-byte LLCP PDU with DM ptype (or embed a
-2-byte DM sub-PDU inside an AGF frame). No authentication or
-pairing is required — this is reachable during the NFC-DEP/LLCP
-link activation phase.
-
-## Impact
-
-- 1-byte kernel heap information leak (slab-out-of-bounds read)
-- Reachable over NFC contactless, pre-authentication
-- The leaked reason byte influences socket state machine decisions
-  (LLCP_DM_NOBOUND/LLCP_DM_REJ path selection), potentially
-  causing unexpected socket state transitions
-
-## Affected versions
-
-All kernels since commit 5c0560b7a5c6 ("NFC: Handle LLCP
-Disconnected Mode frames"), 2012-06-26 — approximately 14 years.
-Confirmed still vulnerable in mainline v7.4-rc5.
-
-## KASAN proof
-
-Tested on both x86_64 (kernel 7.3.6) and aarch64 (kernel 7.4-rc5)
-with CONFIG_KASAN_GENERIC=y, CONFIG_KASAN_INLINE=y:
-
-  BUG: KASAN: slab-out-of-bounds in trigger_llcp_dm_oob+0x1bc/0x220 [nfc_llcp_dm_oob_poc]
-  Read of size 1 at addr ffff0000ce959442 by task insmod/1814
-
-  Allocated by task 1814:
-  [stack trace showing 2-byte allocation (kmalloc-8)]
-
-The PoC allocates a 2-byte buffer simulating a DM PDU with only the
-LLCP header (ptype=DM, no reason byte), then reads buf[2]. KASAN
-reports a 1-byte read past the allocation.
-
-## Fix
-
-Add a length check requiring LLCP_HEADER_SIZE + 1 (3) bytes at the
-top of nfc_llcp_recv_dm(), before accessing the reason field:
-
----
- net/nfc/llcp_core.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/net/nfc/llcp_core.c b/net/nfc/llcp_core.c
-index XXXXXXX..XXXXXXX 100644
---- a/net/nfc/llcp_core.c
-+++ b/net/nfc/llcp_core.c
-@@ -1283,6 +1283,9 @@ static void nfc_llcp_recv_dm(struct nfc_llcp_local *local,
- 	u8 dsap, ssap, reason;
- 	bool connecting = false;
-
-+	if (skb->len < LLCP_HEADER_SIZE + 1)
-+		return;
-+
- 	dsap = nfc_llcp_dsap(skb);
- 	ssap = nfc_llcp_ssap(skb);
- 	reason = skb->data[2];
---
-2.43.0
-
-Fixes: 5c0560b7a5c6 ("NFC: Handle LLCP Disconnected Mode frames")
-Cc: stable@vger.kernel.org
-
-Regards,
-Tanuj Sharma
+> > instead of a valid empty list head.
+> >
+> > build_info_free() then runs list_for_each_entry_safe() over that list,
+> > which reads head->next =3D=3D NULL and dereferences a NULL pointer.
+> >
+> > KASAN report:
+> >
+> >     BUG: KASAN: null-ptr-deref in build_info_free drivers/fpga/dfl.c:95=
+0 [inline]
+> >     BUG: KASAN: null-ptr-deref in dfl_fpga_feature_devs_enumerate+0x59b=
+a/0x60d0 drivers/fpga/dfl.c:1611
+> >     Read of size 8 at addr 0000000000000000 by task syz.0.2/1096
+> >
+> > Initialize binfo->sub_features right after allocating binfo so that
+> > build_info_free() and the other sub_features consumers always see a val=
+id
+> > list head.
+> >
+> > Fixes: 59c265babab6 ("fpga: dfl: store platform device id in feature de=
+vice data")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Yang Zi <2959243019@qq.com>
+> > Reported-by: co+9f3b5ea84e1e6799@bugs.sh
+> > Tested-by: Xiang Mei <xmei5@asu.edu>
+> > Signed-off-by: Xiang Mei <xmei5@asu.edu>
+> > ---
+> > v2 (resent by Xiang Mei on Yang Zi's behalf):
+> >  - Fix the whitespace-damaged diff of v1 so it applies; code unchanged.
+> >  - Add Fixes: and Cc: stable.
+> >  I hit the same bug independently and reproduced it in QEMU (ivshmem-pl=
+ain
+> >  bound to dfl-pci via new_id); this patch fixes it.
+> > v1: https://lore.kernel.org/all/tencent_EFA15EDE0B67CF3347A9EFD9A05E6A6=
+20D08@qq.com/
+> >
+> >  drivers/fpga/dfl.c | 2 ++
+> >  1 file changed, 2 insertions(+)
+> >
+> > diff --git a/drivers/fpga/dfl.c b/drivers/fpga/dfl.c
+> > index 6f5fa7b2fc54..700540ffd31e 100644
+> > --- a/drivers/fpga/dfl.c
+> > +++ b/drivers/fpga/dfl.c
+> > @@ -1589,6 +1589,8 @@ dfl_fpga_feature_devs_enumerate(struct dfl_fpga_e=
+num_info *info)
+> >               goto unregister_region_exit;
+> >       }
+> >
+> > +     INIT_LIST_HEAD(&binfo->sub_features);
+> > +
+> >       binfo->type =3D DFL_ID_MAX;
+> >       binfo->dev =3D info->dev;
+> >       binfo->cdev =3D cdev;
+> > --
+> > 2.43.0
+> >
+> >
