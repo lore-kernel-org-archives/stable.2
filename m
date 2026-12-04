@@ -1,75 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408488;
-	b=XEXjKTAmXbO3l+rU7YpfwCOB9uX2wau2CmKJpoJJVtZ4+YZ52zEFDoWwvtnloeg83sRx
-	 BDtoN/y90H7KtbqPVDacTDRcyWd2otCSQ+oi677tw+QOmnZ93/qdC+MVV8w1nJzc44/mT
-	 Uyv4qGvKo6oWGIhSiev5uZinp8A8qq4f06pQeZuyU1aH69W+O2X2W2F4a4sHnHc7xWZCg
-	 bHzH206bXq9XFP4D1Su4WcMYVA7qB+AvRbKGiAz8yy1ADbdx67pyPy/nvbBiRc9AlfcgM
-	 KQanK4c+ZVd0U0u6gJ0gNQdO3ESKoY7ktUFb8zXKpb0nH+smf1plD8G4Hujojp669tA==
+	t=1796408590;
+	b=39NnzbaMA4V01D2E69PZFpz5llNoTZRRiCepd45GFAAWhsdRe2NR4m/TSVurPHDODIdZ
+	 cuGpNmJdm2u4TO4sPVFY2k86u8/XEvYfrAHXzNIgNOBSzfHUfd/9W9i4fAqHaMDh0w5XQ
+	 cSknefXPVTEBlv4ZM7Wn63OULoUb30VNms6QuNvtuy3pV+ia189in+JQkCXTMENfGEuD+
+	 VZflKkgtwdO8fbBnJTcY88IUdsjyI8d3LxnyERI/d1/Vqvj4ITqPFkDMv7w1yWOqZBDcq
+	 pQyv/6dVe22zybyTfDN4somoEf2QtVOZjoOteamWqkcrutky0oyKK/caFc0QbPMdFNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408488;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=99bMO03GtasZyLXyTPQvzrhILrxOFqtDTanSJXYa9sY=;
-	b=FiSIe55bIcXtLGGkfbqedfCdd0rNXfKayCN0K3vWUS4nWGFs7xImd5gWxLUG+oXco2I2
-	 Zjv7Iobi6u8bYmWJOkCxkjxFexv1dRQYEmcWaz0W1ZX+XRJ0QrYxx1sH187UU5jGC/CLp
-	 skYFEHkNshYAhUBlJ3kb91goSKJgxjlsC2Az5yb5EnmMNSBNVLDPAADG7iIwJaiX4KeBX
-	 Yhzph0ZHCCnwgdKkLPjuNSI5ulYYzBtTMwx5PUi34iSYHt3Joi3/C9fka0wEE6PksE8ub
-	 tBjE3ZKOLHgSe/8w4oTg0nCWs9WdVdhIYhsdg/Q7pPfjELMfZwfYTPDQ776W8EHTDoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408590;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=lkvLquyqzfisl+Bn9mfolN+9URUY1kXzjN/r+CLzy7M=;
+	b=OqKZP67Keydh5T7F1cxdj9m/fybA+SmzQdj0Psnyay/S+3pH6tpPrcPMocg/El1fMuBq
+	 B/guG+/1B/B1KTXH53MkUauTxM3LaoM8wQzelQnps1rZiwgxdVGD0KQPXE0yn+H56NSjS
+	 +h6RpmKYfe9BhbKLYzZegnWYpe/Cm8tiXmPNd3TIwg3IQxwPG/2rGzPZKggnv7eQoozLM
+	 gRYnpNds2tjysP1m8lXDgsNLhhJfyB4GrTj8z+dFmv/+igmwH6thP9Ixzh1VjdHuWOcWv
+	 IIYHnM4ubWTYdGaheXl5fYV3rWHM1a64QhigZD4jHZvIRR4QCECjDc3dPauid2mjmmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S+4mzqzg;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=nYvvm1dc;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=k88TaVv5;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12E34606A688
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:21:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12E34606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A332606A32C;
+	Fri,  4 Dec 2026 18:23:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A332606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S+4mzqzg
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386c3309469so2208515eec.0
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 10:21:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796408487; x=1797013287; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=99bMO03GtasZyLXyTPQvzrhILrxOFqtDTanSJXYa9sY=;
-        b=S+4mzqzgh0hJ25XYlGltYLpk3XsuxWjyZVDFie2ERqS4zumJJcns8g3Qm6WYIRFCfH
-         52Hq0qqL1fzTkCkmV7tCZrTeMnpEg4To5xJ3Hf0Lx68rZhSQ5e26lN8yv5bkQkngdwsU
-         C9NkoZG58GSAZ7US/aqacYe811XxL1ofGUMCM2N0dkW0ahRisZmpl3Ctccholj5+Xafj
-         6AftDkU1BXiaxP+Cx+TxOlqSSDfK0xpmFsNscNtJirJmO/bRmaRT7t4x36JNVHMlrnJO
-         HJm4MmGmuo8B/bSHCxat/YfiO5UGMtAZDAUXsXEvrYo7c3IgVf8S8b+gsFisxl2F0O7g
-         h1Ig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796408487; x=1797013287;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=99bMO03GtasZyLXyTPQvzrhILrxOFqtDTanSJXYa9sY=;
-        b=PXcJrAjY4gMnBELxeJssTZQPwfE8c6Dj2BqNVMQwrXDDur5tQInIM3LV0HY05uRPOt
-         dNUgoIMOds3Xurv5AllO13yN0iJ1Lobz75VOoZMpeBsZeaUN4HjAA8X2+CVDcLUY2su7
-         MfbLyMxaLJyqGp47GKWvsqavxliOERf0GUndh1zK0hmlUtUW1+2NwgbAL2kfetMfQLwT
-         E1ytCU794amBthPKBtdo0XY+66fxH3b/s1ESnxA4IQNEDSeVTmlVKvlO0MY1C0P+zv6V
-         vDIniUL72fBnX8n/G9n5087OKDC6Brgy3ioqbd+u/CyZD28ZRnMcs7Atr4hBwf96tqus
-         AwrQ==
-X-Forwarded-Encrypted: i=1; AL+hErFlJB60yxM/0uVBCabhsZVhwagI42d2WYqKK3ngHSu+nsmnorr3hv9SImdKYDDTah9yWozv/6E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUvuY80POxTKJ46tpO+mtLFmhB0bUFKbIz7q/801Y+t3Toszj4
-	1eD8VzPhtePjdDlUyoP+TTshktCGeRDDvONvcE4+b+EczBMETkP6UddhhMSnkKtpiJOdYPupJsW
-	ZRg==
-X-Received: from dycrt20.prod.google.com ([2002:a05:693c:2d94:b0:387:4e93:f418])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:106:b0:384:d59d:199c
- with SMTP id 5a478bee46e88-38751fc30d4mr2559300eec.1.1796408486922; Fri, 04
- Dec 2026 10:21:26 -0800 (PST)
-Date: Fri,  4 Dec 2026 18:20:35 +0000
-In-Reply-To: <20261204182035.364657-1-elkin@google.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=nYvvm1dc;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=k88TaVv5
+Date: Fri, 4 Dec 2026 19:23:05 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796408587;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lkvLquyqzfisl+Bn9mfolN+9URUY1kXzjN/r+CLzy7M=;
+	b=nYvvm1dckIZ+I3k6iJ6lCDoHWqCemmVJwVWrzkApiz7saTkk+aAfoYWQFCitLipa2KMl0T
+	1oUD0KeQHPPutbK3IRHPCQs46pxnwRkEqDn1fzi8LHD3zcCqlF8A1RvaDjYV+fkNZluvfT
+	Nsxx3RqzUS2ELHk40lHXKsFVcP3zfXY6NxyBhi7iy+rDQhBtHOUCOarWRLblkAqONCZPjt
+	pBiM/83lvGNfP9Ms4wIAu7Xjs+ePNEcHBwm9wC9FgEh40mgTlaDQQzCUMInRw2pzRf94JD
+	IAM0+T7eGBRWJbGEuMDgxx3rHTN0RUIBtiRzf5YLW+XjKNrk9ioHAOTbMhna6w==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796408587;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lkvLquyqzfisl+Bn9mfolN+9URUY1kXzjN/r+CLzy7M=;
+	b=k88TaVv5C7mvd8Kgy2VL174q9Xu3IA/YW7x82NL9IfcU86s8wDB1A0DcQ/3AcJCB7qGDRE
+	5KOJYav9INqYsuBw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, juri.lelli@redhat.com,
+	mingo@redhat.com, vincent.guittot@linaro.org, tglx@kernel.org,
+	anna-maria@linutronix.de, frederic@kernel.org, will@kernel.org,
+	boqun@kernel.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+	kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
+	tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org,
+	longman@redhat.com, ridong.chen@linux.dev, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v14 01/39] sched/deadline: Hold a reference on the
+ deadline donor of a boosted task
+Message-ID: <20261204182305.mcwMVU1F@linutronix.de>
+References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
+ <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
+ <20261204172648.GY2668804@noisy.programming.kicks-ass.net>
+ <3de69426-43c6-4fd0-9f21-d87df7463e2e@efficios.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,58 +87,19 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261204182035.364657-1-elkin@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261204182035.364657-3-elkin@google.com>
-Subject: [PATCH net v2 2/2] nfp: fix use-after-free in nfp_ccm_mbox_skb_return()
-From: Elkin Cruz <elkin@google.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Nathan Chancellor <nathan@kernel.org>
-Cc: Simon Horman <horms@kernel.org>, oss-drivers@corigine.com, netdev@vger.kernel.org, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	irogers@google.com, Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <3de69426-43c6-4fd0-9f21-d87df7463e2e@efficios.com>
 
-nfp_ccm_mbox_skb_return() casts skb->cb to struct nfp_ccm_mbox_cmsg_cb,
-frees skb via dev_kfree_skb_any() when cb->err is non-zero, and then
-reads cb->err from the freed skb to return it.
+On 2026-12-04 13:03:35 [-0500], Mathieu Desnoyers wrote:
+> The planned next version will drop the WARN_ON_ONCE() and keep the
 
-Read cb->err into a local variable before freeing skb.
+be aware that all printks with the RQ held can be deadly if the console
+is not nbcon.
 
-This issue was found while trying out new Clang static analysis checks for
-kernel bug classes. The finding was triaged and fixed, and this commit
-description was drafted with the help of AI, then verified by code
-inspection and compile-tested against linux-next (not reproduced and not
-runtime-tested on hardware).
+> Thanks,
+> 
+> Mathieu
 
-Fixes: d3e4dfe060cc ("nfp: add support for sending control messages via mailbox")
-Cc: stable@vger.kernel.org
-Signed-off-by: Elkin Cruz <elkin@google.com>
----
- drivers/net/ethernet/netronome/nfp/ccm_mbox.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/netronome/nfp/ccm_mbox.c b/drivers/net/ethernet/netronome/nfp/ccm_mbox.c
-index 86d2569ff176..a6e20606b1b1 100644
---- a/drivers/net/ethernet/netronome/nfp/ccm_mbox.c
-+++ b/drivers/net/ethernet/netronome/nfp/ccm_mbox.c
-@@ -420,10 +420,11 @@ static void nfp_ccm_mbox_run_queue_unlock(struct nfp_net *nn)
- static int nfp_ccm_mbox_skb_return(struct sk_buff *skb)
- {
- 	struct nfp_ccm_mbox_cmsg_cb *cb = (void *)skb->cb;
-+	int err = cb->err;
- 
--	if (cb->err)
-+	if (err)
- 		dev_kfree_skb_any(skb);
--	return cb->err;
-+	return err;
- }
- 
- /* If wait timed out but the command is already in progress we have
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Sebastian
