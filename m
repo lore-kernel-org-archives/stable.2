@@ -1,60 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375120;
-	b=5AycuhWEr/WPI4rZ6mbPkjlOB4RRdQAjoSp9mSaVToSF85W1BEkk1M4PT12Ur9bUuR/5
-	 ZgXY3Z7qOSHRvn4p0v7rrDgzTyb2I2EDBUYWK2D030mYB9wz58BPx8MKswP0G/SG8K+EA
-	 4QvAHfV1yZAgPRRky/UKPySQoMHZG45eCVE3TCldYnK9jTssIQjuOS9y3rLrfbkEi4+vX
-	 5JISe8Hu7bwI18P4Kq9NxzDvPJ6fwNd715GiMK75iaa/rcPIUdsBD3GG+KpeqaT06KkDI
-	 h2g0vALLRmMDirj7rmSrHBJA0lbEDWKNfKc6sjNsMs3hDC44bf8XLQlDvy0/48d4G/w==
+	t=1796375418;
+	b=uMSz+hpsm27XtoO/UEDupCaReCBQdjpBf2ZkTW9TxSGxhk2UfNsq/sPoy7LdOnam6gcM
+	 1V+sp/8+VbVW2JFoHoLjF2SDJFuUZEraFJFyrsTHUB3rFGFXdUK+8PmaXvXhfB/HH0QqQ
+	 vWRVXIhnLsT7IVg398Yl/0gHgfoBxC0pc+wkRBXrM7csy1KvQ8QhtC5J8dY6FEhFCFTqT
+	 1/tjyeS5qKuptNmUOJDkQBqu2WU07Kdxhikr1fid4IrZ46SzBEiR7Ft2uTH13cSTZzSvc
+	 unJ9n1WrODW50ZE8ro0TJRoTxTRePAZKYi/RWMX6iEB9GC+ikOGY3ttZhmbD/E1dufg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375120;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=c5a9bQeksTAImqcKosSQJ3eLrJoJFJnGzgeyr5eWRjI=;
-	b=NOdC0yiFlhMK+5c92lI58pq0ILrPNAV3ZvzPF5BdUrIk2U4CMaUiqYHckpGT8uICZ1Py
-	 755oHSMNkfiGHesXnYysIC77xPC3gZ0+7aI3Hbo3Z3MRB24v9Hk+7YhE+XBNqkWvLzAV4
-	 Fy2nB5aM73loJJ6/MU4KGPDAhfFgMS3dbFD3PmQWs1BRsHLglkB20pU/wqdByRiM144tv
-	 5rXbqXrU8BWJkQNYImpxebkwxyaMRnFTXXUEETuy5OjV88aWeQGU3tTQA3wdCJVBoAPQT
-	 QtXG38UraQBdHkoFWBPF/Q7IiFnmajAO8xDI9sGYX7nJYJsQnftwQmMUNBeiO4wRaQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375418;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=duxmOE5m7PuuNwTNmfd1r9rOTvONLPSUJBY1z/5oeVM=;
+	b=uZfmgyWNAwDE/5k/ie4U5ml9BcagjlCNRL9do32chpwJuTEun+QmuZ/168RH5LKRLpM9
+	 2AVKygfiyoyiPTfbdt7CF6K7lpWj64lHxNuIhOFNuS4FOoJQOI8CneA2kjL1/SZjhgvO8
+	 g6DLyDu48YPBh4zVOw5qE7kA4a9sx4vNLWJvEkx1dS9/96kKZJGmtLtfukHxgQYdwbyUS
+	 x/Zp2g5a2gAude0H3m1oa2l7NLCFHsYdFi+ovpy+UdiQeA8KoN8xYYAaiiUxSDvmNrc7r
+	 8g6OKYWJNyje2j4Id1o3cNVvWuAUxlNfjzCWc12EkyOsvdhORDn5RJ7GpLycYUCkaQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5485606A681;
-	Fri,  4 Dec 2026 09:05:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5485606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=c5a9bQeksTAImqcKosSQJ3eLrJoJFJnGzg
-	eyr5eWRjI=; b=ZR6jczv2Ksy/4pH5ZUdDYJWk+ju3EP+1oFE/jbKmjUiKOLq6mC
-	Chy26IX2s1pglruv4vobdOBVAO8Py/xB+Xkg622NzyPSh+U/yiwN68/Dwe6ltIAj
-	v8PAuvjD/5lgivM/wJ1G1SCMf0DKs36d7HAUZzlCSiE6yo6neWr3ter5s=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkC22gA6ghJrL9OKAg--.4871S4;
-	Fri, 04 Dec 2026 17:05:02 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Bernie Thompson <bernie@plugable.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>
-Cc: Helge Deller <deller@gmx.de>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH 2/2] fbdev: fbmem: don't fail registration when fbcon cannot take over
-Date: Fri,  4 Dec 2026 17:04:57 +0800
-Message-Id: <20261204090457.7130-3-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204090457.7130-1-25031212351@stu.xidian.edu.cn>
-References: <20261204090457.7130-1-25031212351@stu.xidian.edu.cn>
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=yr7Z9cED;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=1AOR5RTJ;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54645606A332;
+	Fri,  4 Dec 2026 09:10:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54645606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=yr7Z9cED;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=1AOR5RTJ
+Date: Fri, 04 Dec 2026 09:10:14 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796375416;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=duxmOE5m7PuuNwTNmfd1r9rOTvONLPSUJBY1z/5oeVM=;
+	b=yr7Z9cED9UF7WUs24+KmhhpMzNLIfHRLHnplJH4GSJs0fmWH4j7VVS8cW/gCNaSDYxqlIT
+	WZxHsNAmCpX1C6vtBaFXu8jltV98b76N2I4U6cGErYXGrNDo+t4G/z/93jen4vMUwYGZn+
+	UPQLvHIVcgHEwmJ2OZWWiP/D4agu0jiFWAvzTlXnGMUyE9/QjbVA5Z7Abe4kf30RWjm+R8
+	jmCFLo41HD8n3ZMAoxTk8CHTfgpPfX+lwDDZ6qlxVnm98h5uFbJsUdeSVLG8SfqjT5nC5M
+	9PPpj/a0Up/I+YIT5KeQheEgTcp9fw/SfehW++DLINdSPXRtm5dQ83gQ/7oTNQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796375416;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=duxmOE5m7PuuNwTNmfd1r9rOTvONLPSUJBY1z/5oeVM=;
+	b=1AOR5RTJYa/Idqx+ceuw4MquQssbUrP3nxwCYOvCsH29b2z7A+LwY6+V8rVyRDeiXkx/T6
+	eVXZBW1Af1ekEvCQ==
+From: "tip-bot2 for Dominik Maier" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: perf/urgent] perf/core: Check perf_allow_kernel() in
+ PERF_EVENT_IOC_SET_FILTER
+Cc: Steven Rostedt <rostedt@goodmis.org>, Dominik Maier <dmnk@google.com>,
+ "Peter Zijlstra (Intel)" <peterz@infradead.org>,
+ Ingo Molnar <mingo@kernel.org>,  <stable@vger.kernel.org>, x86@kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261124180611.75836-1-dmnk@google.com>
+References: <20261124180611.75836-1-dmnk@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,71 +80,94 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkC22gA6ghJrL9OKAg--.4871S4
-X-Coremail-Antispam: 1UD129KBjvJXoW7KFy8Xw1UXFWfXF4kGr45KFg_yoW8Cw1fpF
-	s8Ka45KrZ8tr4Uuw4Uua1I9F95C3Z7WrWF9FW7t3W5Zrs8XrW09rWUJa4UGa45Ar1xAry0
-	qF4UJw48uFW5ur7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUQCb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv
-	6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
-	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0E
-	x4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI4
-	02YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GFWl42xK
-	82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGw
-	C20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48J
-	MIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMI
-	IF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E
-	87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUVjjgUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgURD2sRiE2DaAAAsN
+Message-ID: <179637541464.2082270.4610066339439684146.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-do_register_framebuffer() installs the framebuffer in registered_fb[],
-sets its reference count and registers it with fbcon. It then returns
-the result of fbcon_fb_registered() to the caller, so a failed console
-takeover is reported as a registration failure even though the
-framebuffer itself is fully registered.
+The following commit has been merged into the perf/urgent branch of tip:
 
-A driver can reject fbcon's internal fb_open() call, which makes the
-takeover fail. The driver then frees the fb_info because it was told
-that registration failed, leaving a dangling entry in registered_fb[]
-and triggering the reference-count warning in framebuffer_release().
+Commit-ID:     037a68742191108e996c6138051032c0182a10b4
+Gitweb:        https://git.kernel.org/tip/037a68742191108e996c6138051032c0182=
+a10b4
+Author:        Dominik Maier <dmnk@google.com>
+AuthorDate:    Tue, 24 Nov 2026 18:06:11=20
+Committer:     Ingo Molnar <mingo@kernel.org>
+CommitterDate: Fri, 04 Dec 2026 09:58:48 +01:00
 
-Console takeover is auxiliary. Report success once the framebuffer is
-registered and leave the console unbound if the takeover failed.
+perf/core: Check perf_allow_kernel() in PERF_EVENT_IOC_SET_FILTER
 
-Fixes: 97b67986f145 ("fbcon: call fbcon_fb_(un)registered directly")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Under perf_event_paranoid =3D 2, an unprivileged caller can open a
+task-scoped counting trace event (including tracepoints and tracefs
+uprobes) with attr.exclude_kernel =3D 1 and attach trace event filters via
+PERF_EVENT_IOC_SET_FILTER without passing perf_allow_kernel(). Trace
+event filter predicates are parsed by create_filter() and support kernel
+symbol and address matching (such as the .function modifier), exposing
+kernel address information to callers that are not allowed kernel
+profiling.
+
+Require perf_allow_kernel() before applying trace event filters in
+perf_event_set_filter().
+
+Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Dominik Maier <dmnk@google.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: <stable@vger.kernel.org>
+Link: https://patch.msgid.link/20261124180611.75836-1-dmnk@google.com
 ---
- drivers/video/fbdev/core/fbmem.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ kernel/events/core.c | 36 +++++++++++++++++++++---------------
+ 1 file changed, 21 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/video/fbdev/core/fbmem.c b/drivers/video/fbdev/core/fbmem.c
-index c8aa163b0ecf..2f6d6be673b4 100644
---- a/drivers/video/fbdev/core/fbmem.c
-+++ b/drivers/video/fbdev/core/fbmem.c
-@@ -535,7 +535,13 @@ static int do_register_framebuffer(struct fb_info *fb_info)
- 	}
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index f8bf014..365fe0e 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -12404,22 +12404,28 @@ static int perf_event_set_filter(struct perf_event =
+*event, void __user *arg)
+=20
+ #ifdef CONFIG_EVENT_TRACING
+ 	if (perf_event_is_tracing(event)) {
+-		struct perf_event_context *ctx =3D event->ctx;
++		ret =3D perf_allow_kernel();
++		if (!ret) {
++			struct perf_event_context *ctx =3D event->ctx;
+=20
+-		/*
+-		 * Beware, here be dragons!!
+-		 *
+-		 * the tracepoint muck will deadlock against ctx->mutex, but
+-		 * the tracepoint stuff does not actually need it. So
+-		 * temporarily drop ctx->mutex. As per perf_event_ctx_lock() we
+-		 * already have a reference on ctx.
+-		 *
+-		 * This can result in event getting moved to a different ctx,
+-		 * but that does not affect the tracepoint state.
+-		 */
+-		mutex_unlock(&ctx->mutex);
+-		ret =3D ftrace_profile_set_filter(event, event->attr.config, filter_str);
+-		mutex_lock(&ctx->mutex);
++			/*
++			 * Beware, here be dragons!!
++			 *
++			 * the tracepoint muck will deadlock against ctx->mutex,
++			 * but the tracepoint stuff does not actually need it.
++			 * So temporarily drop ctx->mutex. As per
++			 * perf_event_ctx_lock() we already have a reference on
++			 * ctx.
++			 *
++			 * This can result in event getting moved to a different
++			 * ctx, but that does not affect the tracepoint state.
++			 */
++			mutex_unlock(&ctx->mutex);
++			ret =3D ftrace_profile_set_filter(event,
++							event->attr.config,
++							filter_str);
++			mutex_lock(&ctx->mutex);
++		}
+ 	} else
  #endif
- 
--	return fbcon_fb_registered(fb_info);
-+	/*
-+	 * The framebuffer is registered now. A failed console takeover
-+	 * is not a registration failure; reporting it would make drivers
-+	 * free a live fb_info and leave registered_fb[] dangling.
-+	 */
-+	fbcon_fb_registered(fb_info);
-+	return 0;
- }
- 
- static void unbind_console(struct fb_info *fb_info)
--- 
-2.34.1
-
+ 	if (has_addr_filter(event))
