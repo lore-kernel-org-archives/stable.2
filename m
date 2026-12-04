@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796410216;
-	b=k5oshXi0O1YeesVg1tQ+bduvLM/X7f8NY/NVlYta+lyFxsqvIfG5TDAOpu3ti4Tj5QRn
-	 lQiR68II/QUUPaVJSTAnO6ejBaRAnuLa7YLbIUZbacBFNIFsFL8eP7e5utvR3tPvtEwtD
-	 JW18Wyy5BseCMQkNYyJiEzapmnmw7iQRRGYdXF4XjWF7ngxNYLKKHAFwak7o56WIGxwwq
-	 busYGeDVtSyxQzC5SKugBD49JUF+T2F/WWU3LkVd8VbFa6NfXSVK/dTQb4g9bKkyBXkLb
-	 vodRonoP0JmWvNXV8AkhSZdCBspsL+MFYLVPxg0GINUmQ0Bz0Kz3aUvbVbvkLe0pFlQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410216;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=FfRI3pEfXkPYHhxJC74B68Ulvx6r+ZLGvKpMMJ6hODM=;
-	b=l7CREFpeEmLOqOuMJ7WZYFDrsFoWemjZFlM2CJiu6IIccRH4z1R/qPyE2z2SKQQrfbFe
-	 3IlVae92zHkzp7r8GVeTYrWWE9ZSwxlYqL8SJezMWkdtb2DfXZU16nEie4/0ZRkTm0ns2
-	 YNh6LeJdIgIVPxiTpbXyTWqYUAHg11bkuNfo5DGCrN9byDvaeeaXH2NwzI9dSThBuQs7Z
-	 CN4O871C5ehLQbpXgwOGs4w9MU5AyA025oy1eAtSnteAVsTM/4ft9gZU+UIVQ2zO5uxiv
-	 nz0pem89L4erHrZG/hmNhdVdqe7CH4uDwxJ7qpgnK52UFzBXrJ7OjHPUZ1Jiipl+oDw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHNeYEXZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17BC2606A335;
-	Fri,  4 Dec 2026 18:50:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHNeYEXZ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796410215;
-	b=doJBhvkF3pcrUzWC3okxlf6dVyGHqNri2+rZdEldGFr3eb5lYwHe5dCB0THF8rdTACLi
-	 TMnmTirdU9wEvEMyT+6W2u8VjBFWWO7ftT3o8/eoiQ514rY2jTg89oaknpR3VqGwsc8Al
-	 IXNC7L2pn0YneQQe3zvKHJ8JX3UqdRuJWuSOisnItjPRGfAecv91f0FkniMVRqNnzyH2c
-	 WRxMEacnLQ1NfwA0xhQdvlSHilQMaoeSVMnZKhpC4Mf0eYWqQKFsmovfJwRca4EShkarC
-	 4Y34MnH17rmfXIo9K2wlyQtlajUD5H4hYz004IKFQ+6Lx/DGy9mJ5S7wKpzfdUbKcog==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796410215;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=FfRI3pEfXkPYHhxJC74B68Ulvx6r+ZLGvKpMMJ6hODM=;
-	b=z3jm01qinCKOUS2WSDFzv3kroQVvJE5IzmkIaUtm9g19xoPTTQffeLHFu1mGf3KVYICk
-	 /pXscUTIjCxSoIGTmgzcOzUv53gmYSyMl4s/OqvyD4pPKpwyRtGM9mv+4k8WjbW9RtSCv
-	 choAYlxeZr9CtCu9LCrpw0cNL5ZuJ2dF3UjZzxWUdeuFXECG5fVcLqBEtLq4JKz+rTQpZ
-	 hwVh1djYVvT2VtUklpqeNqHsDx4e8gWLWaAYMwZreciSAW0+bSpIW2m+2ZzH/4+KUTNjs
-	 Q5pJONftqWbg0atgEYBaQN3Uebwyi1wleIbNxzR0j2EM27gAknnvjHhP7ExQ25Kb1zQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796410221;
+	b=zKrI9fS6P68MfCXYM/7aMmrr+FddkT7iQANgZTHoO827PhhBt5aymku8qM4jHmABJONK
+	 m21ASJDPZQPVLOABej4pS9/GSsuYfei9T0cdVekZyepMPS7ugXlV7K3dbcdMjkXsdU9Qc
+	 f0CrWsmmMwOktTzGJm1xrj9XHpgkXmMGPTq+0gXe2/uArmkj9Pn5Zq02ZN1zS+0MahWm2
+	 xCvvJIKLVRIXveQZgqHGTs218TVRqdsFTR10vL31WtsL7TONS5f/ApzQ0HeJQTsPv4yqj
+	 L5xlBvWe17QznbR0L0iv5GWHBtBO8H0Q8xqpNWY/GAFv4EEBeqB9vRCzAgW3wswuGIg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410221;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sAQXs2JQrS47cSww86dtKsAvLzW4EGx+plSbMGsrAlY=;
+	b=5CAP480Ps2ihHaNLxKlgdogY/CWRAZ/FAV0SE9xoTKJJsYmwRMzd2cYiFAXXeaVuUUlD
+	 Y9GUvk7s12MPr3yJm36X1cWjwo1uLmo4RZhx0MjQSp0UvuyI0P3OOLQ/hkGQWjLXCLBPH
+	 YPAIGu2bRj1fm4SHUh/zA1DVDFg2MlmfyDcxAi9jab5hhHyOVayX14ZZgbaKckAIJnuaE
+	 49qlspteFFN2Im2T13iXCROPXw244o1HggBtpCxdDYbvmkcjaLthXBPT0rsRso9qJ2dFJ
+	 jZmJLCitdwyXGtTho8KKXv/xRN+JFgVMNclsW2MUcTEIO0wyaOkO+O9jY4nO44E6hMA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F3nf6qEn;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1B1301F00936;
-	Fri,  4 Dec 2026 18:50:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796410215;
-	bh=FfRI3pEfXkPYHhxJC74B68Ulvx6r+ZLGvKpMMJ6hODM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dHNeYEXZFVrqiLs83bbznIukFKmiz/j8kMFTETX64CkNGXF3wCELqhugQeVoGdTJ9
-	 lthqgteBuo1vHXyxDDjZUXcp2VVS64re4l1etTR4CQ6kIVOMELcUjwboPOeg7Tsrzi
-	 90regzH5K2qrL1jSwSVWmB7BJAUO1gE3LyR8Mw67LddW0wi9+7wyoecoct7SmypvW+
-	 cA6bzFSwo5v3jAe2N3mTsXMeZrqKEsrDKE1DGsk4u+QKM5ANZiAe6HGdLLdBjD3sjX
-	 hxlHUKVs5l3q/+4vvsKwQQ0ZiYE0aJHblhI9o65gy+2Ptc9P4HuGqYVKhj/iagKUTq
-	 WwzA04J/QExgA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9ECD44DC26;
-	Fri,  4 Dec 2026 18:50:14 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Fri, 04 Dec 2026 18:48:08 +0000
-Subject: [PATCH 6.6.y] wireguard: device: use exit_rtnl callback instead of
- manual rtnl_lock in pre_exit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21C68606A32F
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:50:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21C68606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F3nf6qEn
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b546061d58so2932878c88.1
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 10:50:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796410220; x=1797015020; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sAQXs2JQrS47cSww86dtKsAvLzW4EGx+plSbMGsrAlY=;
+        b=F3nf6qEnI0dNiCJnnbz2H0Ob450pTnwh1GW9Wv2gM/Yr1qA/WZT90I3sWya5jji7Oy
+         LgG4MMLW/C9Ymc6xhko62iuyowYJVCyjbhaj56/64awS3wKDF+SR7KMr2wwFCDG44fOW
+         w1hHKgVG3yy42BpIcYdJvJXyPjiZjjFdRpfTKd0CQwph0dyhWxuqgj62/Y8D/SK2p//L
+         JNQ2FARFPFzvRWtfA6cuuOfa78G4Mr2WUb/bAaNdpCDMq7vbWG826p6rIFx09vRd0QRF
+         UY5Yfv6wu4y7RWf8DZR2aXxzCOdytx2Bl6QcwPobeqaxOcf1qB7FC+RUp9YtBCtHTPxF
+         JgsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796410220; x=1797015020;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sAQXs2JQrS47cSww86dtKsAvLzW4EGx+plSbMGsrAlY=;
+        b=H2BBlyMkzBu/OYfXTB6yUuuxH4+j7M+1eOwEYO3Ma1lWfpct40awlHmo9D8CnVpwEC
+         t8Mw5+Wuysc7ElbAQUx3Cbc1w5FGP6UCgfriCeGqYYyv1/0E2Fw3cNrp9Hd80NIOPHP1
+         3W5YWBMBUp6tTtxgpVXvEkG+8cyfPwoK4JzJlHU3sTJnYrgv/nCmT4KMTQGMjn6D1Tl0
+         8r2PtUmObZy0k8ozEsKWh+Pzyj99aqTffQ54JQ0yly+2v3ArUid1tfRIR8JZILMU/fAD
+         RP9al0jKvB++xmfHpfgEJ1LAaQ5x6Si61giZfUc1xDmpK/bhGTEr/r6StTDFGMQXb3LG
+         Fr9g==
+X-Forwarded-Encrypted: i=1; AL+hErGfn+2rHchACQoaMQUNaW8ZIPn2WcVtHplDPw8FS8ELoIKu/dc/PBLBrdisTzoYkTBr8jrnsfQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2VuCjC9BOJPZNoFnk3Xu2Fi6AZ8F+jkz/5/s4SRyg7pIB/7El
+	GC1y4q3vRvRPvuVFphmvXlvdYuh8fmBgUX9KGMGtahEDcWUXrGpisE5U
+X-Gm-Gg: AZFdTZevCTnYPiVZ37MwoozN+abFqZwL2rIhaFrtcFRn1NyJqVh0I5SOiMjZUiMOZx6
+	mukSpFu0dPd0vsiU4MLCTcJ5pd+LgWXCyjT16r0LNYd7KFMe+WVJkysQukPdCBM4LYs8ofJbjYy
+	+ADZL7YsyO+I6y1vJ1Gt2TSj9uJKz9M8iFiR4gB997jJbhO5zI1Yrqkr3x1uq3X9bidA2+lJDAb
+	ouSsjCyovKjx/+tJJoQu2iXqa2uvS4YMhrQ1QPkxcPyaHz6IyABfbz9PQ9TUx6GOmZI/EsajA9d
+	IxVuDfjnFD2tHDKdP4DZN67Whs7/kooxppgqfAUG+uxb7pRmAE7iQHfuudyVxSbmYRKjkBKs7jq
+	pxs8cl4+g5qieqWJomVcVUC8Q98/1buZKpEZeRSG0F6UnoNfBIYZoKN39cDtd2DKq4rg5jInJ3W
+	RwV2Bh/wJG5Q6Tl3buzqAzxLFTGA2vXEO16r+CFGKJd5nLJALx0QG6YNPk6VjCv6FNKKsGz6l40
+	nze7vRcA/muMF/s5qhRYy9NNOAnGRK/VNeJkejWY2Ia3z/TPzF38MegXX4TSfweeCfWmRR1xPss
+	d9BKiTE6/bCPL3pNS1UV3ZG9OsRuwo05IxWf2iZxX644L7PQV5XqQiURlvjCnC/p1gw8
+X-Received: by 2002:a05:701b:424e:20b0:1b2:6cba:7f48 with SMTP id a92af1059eb24-1b5d710d5c2mr3082777c88.31.1796410220172;
+        Fri, 04 Dec 2026 10:50:20 -0800 (PST)
+Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm9944981c88.8.2026.12.04.10.50.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 10:50:19 -0800 (PST)
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-bluetooth@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Praneeth Balasubramanian <praneethb2002@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] Bluetooth: btusb: Use a PM reference during QCA memory dumps
+Date: Fri,  4 Dec 2026 10:50:16 -0800
+Message-Id: <20261204185017.1687516-1-praneethb2002@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,134 +100,108 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-wg-exitrtnl-66-v1-1-3cd293142574@certik.com>
-X-B4-Tracking: v=1; b=H4sIAOcKE2sC/1WNwQ6CMBBEf4Xs2cXSkD34K8ZDWxZYQ1rTFsUQ/
- t1WTx7nZebNDomjcIJLs0PkpyQJvoTu1ICbjZ8YZSgZtNLUadXja0LeJMfsFyRCYqOVsqPtrYY
- yekQeZfsKr0AttW+4/XBa7Z1drrJatCYx2mi8mytK7IccwoKVn/9P4Dg+td5/sagAAAA=
-X-Change-ID: 20261204-wg-exitrtnl-66-6ea200bfb4b2
-To: stable@vger.kernel.org
-Cc: Shardul Bankar <shardul.b@mpiricsoftware.com>, Jason@zx2c4.com, 
- Jakub Kicinski <kuba@kernel.org>, wireguard@lists.zx2c4.com, 
- netdev@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796410087; l=4092;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=QuEYMQyrlf7ecL6+AwtfoUAU6uP6sRPGKKodzgG3ei8=;
- b=NBXMcezb3viW4d/shV2FU8B9Mz3gKjK8a/2DI46Gf3wqHn2MgKmw7XzUa0/b1TZycJ+/W00j9
- G1uwA3l+qJ9AKrT/8UqFyAXJiXbUIysG89KzgXY4iRPkWmE3FzIsRWN
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 8bit
 
-From: Shardul Bankar <shardul.b@mpiricsoftware.com>
+handle_dump_pkt_qca() calls usb_disable_autosuspend() when a QCA memory
+dump starts and usb_enable_autosuspend() when it ends. Both change the
+autosuspend policy that user space sets through power/control, and
+their kernel-doc says that the caller must hold the udev device lock.
+handle_dump_pkt_qca() runs in the receive path, from URB completion,
+where that lock cannot be taken. The enable at the end is also
+unconditional: after a dump, autosuspend is on even if the user set
+power/control to "on" or loaded btusb with enable_autosuspend=0.
 
-commit 60a25ef8dacb3566b1a8c4de00572a498e2a3bf9 upstream.
+Keep the device awake with a runtime PM reference on the interface
+instead, as the reset path does with BTUSB_RESET: take it with
+usb_autopm_get_interface_no_resume() when the dump starts and drop it
+with usb_autopm_put_interface_no_suspend() when it ends. Both may be
+called in atomic context. A new BTUSB_DUMP_AWAKE flag makes sure that
+the reference is taken only once, and btusb_disconnect() drops it if a
+dump never completed, since the USB core does not reset the usage count
+of an unbound interface.
 
-wg_netns_pre_exit() manually acquires rtnl_lock() inside the
-pernet .pre_exit callback.  This causes a hung task when another
-thread holds rtnl_mutex - the cleanup_net workqueue (or the
-setup_net failure rollback path) blocks indefinitely in
-wg_netns_pre_exit() waiting to acquire the lock.
+The missing lock was found by a static check that turns the locking rule
+in a function's comment into a Clang context-analysis requirement on its
+callers.
 
-Convert to .exit_rtnl, introduced in commit 7a60d91c690b ("net:
-Add ->exit_rtnl() hook to struct pernet_operations."), where the
-framework already holds RTNL and batches all callbacks under a
-single rtnl_lock()/rtnl_unlock() pair, eliminating the contention
-window.
-
-The rcu_assign_pointer(wg->creating_net, NULL) is safe to move
-from .pre_exit to .exit_rtnl (which runs after synchronize_rcu())
-because all RCU readers of creating_net either use maybe_get_net()
-- which returns NULL for a dying namespace with zero refcount - or
-access net->user_ns which remains valid throughout the entire
-ops_undo_list sequence.
-
-Reported-by: syzbot+f2fbf7478a35a94c8b7c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?id=cb64c22a492202ca929e18262fdb8cb89e635c70
-Signed-off-by: Shardul Bankar <shardul.b@mpiricsoftware.com>
-[ Jason: added __net_exit and __read_mostly annotations that were missing. ]
-Fixes: 900575aa33a3 ("wireguard: device: avoid circular netns references")
+Fixes: 20981ce2d5a5 ("Bluetooth: btusb: Add WCN6855 devcoredump support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
-Link: https://patch.msgid.link/20260414153944.2742252-5-Jason@zx2c4.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ adapted to 6.6.y: use the existing exit_batch_rtnl hook ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
-6.12.y and 6.18.y already have this fix. 6.6.y has no exit_rtnl
-pernet hook, so the cleanup runs from the existing exit_batch_rtnl
-hook, which also runs after synchronize_rcu() with RTNL held, once
-per namespace in the batch.
 
-Tested on v6.6.163:
-- x86_64 W=1 build of drivers/net/wireguard/device.o, base vs
-  patched, no new warnings
-- booted base and patched kernels under QEMU/KVM: the WireGuard
-  built-in self-tests pass, and tracing shows the new hook running
-  from cleanup_net() when a namespace that created a WireGuard
-  device exits. I didn't run tools/testing/selftests/wireguard/
-  netns.sh, and I don't have a reproducer for the RTNL hang itself.
+Notes:
+    This was found by a compiler-based check, part of research at UCSB SecLab.
+    The locking rule stated in the kernel-doc comment of the called function
+    was turned into a Clang context-analysis requirement (__must_hold) on that
+    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
+    caller. An LLM was used only to turn the comment into a machine-readable
+    rule; the report itself comes from the compiler. The patch and changelog
+    were drafted with Claude Opus 5.5. I reviewed the patch and take
+    responsibility for it.
+    
+    Testing: builds without new warnings with W=1 (x86_64, clang 23,
+    allmodconfig). Not runtime-tested; I do not have this hardware, and I
+    have not observed the race myself.
 
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
----
- drivers/net/wireguard/device.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ drivers/bluetooth/btusb_main.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireguard/device.c b/drivers/net/wireguard/device.c
-index deb9636b0ecf..8e259385258d 100644
---- a/drivers/net/wireguard/device.c
-+++ b/drivers/net/wireguard/device.c
-@@ -413,12 +413,11 @@ static struct rtnl_link_ops link_ops __read_mostly = {
- 	.newlink		= wg_newlink,
- };
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index 95398e2ca098..468415530e3e 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -1016,6 +1016,7 @@ struct btqca_data {
+ #define BTUSB_HW_SSR_ACTIVE	17
+ #define BTUSB_WAKEUP_BROKEN	18
+ #define BTUSB_RESET		19
++#define BTUSB_DUMP_AWAKE	20
  
--static void wg_netns_pre_exit(struct net *net)
-+static void __net_exit wg_netns_exit_rtnl(struct net *net)
- {
- 	struct wg_device *wg;
- 	struct wg_peer *peer;
+ #define BTUSB_PROTO_LEGACY	0x00
+ #define BTUSB_PROTO_H4		0x01
+@@ -3412,7 +3413,6 @@ static int handle_dump_pkt_qca(struct hci_dev *hdev, struct sk_buff *skb)
+ 	struct btusb_data *btdata = hci_get_drvdata(hdev);
+ 	struct btqca_data *btqca_data = hci_get_priv(hdev);
+ 	struct qca_dump_info *qca_dump_ptr = &btqca_data->qca_dump;
+-	struct usb_device *udev = btdata->udev;
  
--	rtnl_lock();
- 	list_for_each_entry(wg, &device_list, device_list) {
- 		if (rcu_access_pointer(wg->creating_net) == net) {
- 			pr_debug("%s: Creating namespace exiting\n", wg->dev->name);
-@@ -431,11 +430,19 @@ static void wg_netns_pre_exit(struct net *net)
- 			mutex_unlock(&wg->device_update_lock);
- 		}
- 	}
--	rtnl_unlock();
- }
+ 	pkt_type = hci_skb_pkt_type(skb);
+ 	skip = sizeof(struct hci_event_hdr);
+@@ -3444,7 +3444,12 @@ static int handle_dump_pkt_qca(struct hci_dev *hdev, struct sk_buff *skb)
  
--static struct pernet_operations pernet_ops = {
--	.pre_exit = wg_netns_pre_exit
-+static void __net_exit wg_netns_exit_batch_rtnl(struct list_head *net_exit_list,
-+						struct list_head *dev_kill_list)
-+{
-+	struct net *net;
+ 		skb_pull(skb, offsetof(struct qca_dump_hdr, data0));
+ 
+-		usb_disable_autosuspend(udev);
++		/* Keep the device awake until the dump is done. This runs in
++		 * URB completion context, so hold a PM reference rather than
++		 * change the autosuspend policy, which needs the device lock.
++		 */
++		if (!test_and_set_bit(BTUSB_DUMP_AWAKE, &btdata->flags))
++			usb_autopm_get_interface_no_resume(btdata->intf);
+ 		bt_dev_info(hdev, "%s memdump size(%u)\n",
+ 			    (pkt_type == HCI_ACLDATA_PKT) ? "ACL" : "event",
+ 			    dump_size);
+@@ -3482,8 +3487,8 @@ static int handle_dump_pkt_qca(struct hci_dev *hdev, struct sk_buff *skb)
+ 	return ret;
+ 
+ out:
+-	if (qca_dump_ptr->ram_dump_size)
+-		usb_enable_autosuspend(udev);
++	if (test_and_clear_bit(BTUSB_DUMP_AWAKE, &btdata->flags))
++		usb_autopm_put_interface_no_suspend(btdata->intf);
+ 	qca_dump_ptr->ram_dump_size = 0;
+ 	qca_dump_ptr->ram_dump_seqno = 0;
+ 	clear_bit(BTUSB_HW_SSR_ACTIVE, &btdata->flags);
+@@ -4893,6 +4898,10 @@ static void btusb_disconnect(struct usb_interface *intf)
+ 	if (test_and_clear_bit(BTUSB_RESET, &data->flags))
+ 		usb_autopm_put_interface_no_suspend(data->intf);
+ 
++	/* Drop the reference of a firmware dump that did not complete */
++	if (test_and_clear_bit(BTUSB_DUMP_AWAKE, &data->flags))
++		usb_autopm_put_interface_no_suspend(data->intf);
 +
-+	list_for_each_entry(net, net_exit_list, exit_list)
-+		wg_netns_exit_rtnl(net);
-+}
-+
-+static struct pernet_operations pernet_ops __read_mostly = {
-+	.exit_batch_rtnl = wg_netns_exit_batch_rtnl
- };
- 
- int __init wg_device_init(void)
-
----
-base-commit: e2bb30811e063ce0db964484357973b855b06572
-change-id: 20261204-wg-exitrtnl-66-6ea200bfb4b2
-
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
-
+ 	if (intf == data->intf) {
+ 		if (data->isoc)
+ 			usb_driver_release_interface(&btusb_driver, data->isoc);
+-- 
+2.25.1
 
