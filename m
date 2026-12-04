@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380706;
-	b=rrpm+3yrYcop5Zz1rSG9COA1IXy7VIqzrN8v/4wwCoWP2xhdIbMRql0Jac8orM9DJgDQ
-	 n2iIdfHZ9zc1V8Ezq0F/7NZV29esyAS/T8owgDQ1ze1E7J3CNY35i2Wj8CEkbd+jCkUOH
-	 v+hLr6gU/l6eGGEEQewypl+DpDNvzu72PFGREgXYbtMLNpnAL6KRy0mv2Ud9W+ToN2Nmo
-	 O5Ug+2M84IN/zSu+pf/odI3KQ8W+rtfhw7A6c11Y04Gawu5nARJ5Qt9+B+vBVQTESOuaB
-	 9Xt21dstUePuJyWzwRFsDNJWE/ggTXr5i4ro6DXh091RJudKKtwZ6d1dTCqXCF2pLRg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380706;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QNfDQBi6ZJxiXMCCz8mXSOTHU1CQ00+Zv4k2DAYq59g=;
-	b=silO3dsBartNpxbYDo/vS7ZmZ2GJ47tHCJfrF+orRI9nXkmi0Pq5mcMhhyHNsQasDq+c
-	 mRtS+n/9pV8+MCM9uHPU+tH/SZW26MhZboAyzLYmz5qI7VejvxTJtH3pEdDOY/9zoMfV5
-	 E05cUITOXEWIfYLfsx0biWBXQjSmL8IpM8q+ePECoD+w87V1HBrheXk6zTXVkBMKCbuu+
-	 HYjhZFV8QDKmMTBa8SxXtu9dXxtI/u2Z6tT5QmTZPYPEfEqJULmbyFcBWZAn2vDIPhQiM
-	 1pQIjnOORQsiNOJzLApaLtBLKaD3fOX9iR/9uukp+QdTX+1pqxOOMFOed1Hv31/dNUQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CX1zeg0c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796380701;
+	b=HuWQw6Rl0j2e64ks8pRGOw+JzLTn3xkabunrFkg9K02xJuPsNs4M4mKXpR8bZMJGQDCn
+	 Rc6MmtnfxO2Q+8haQYOuiBbK17/UUiGauFApEKIfJczv5Yf374OSMJZN9EUgTi+Gj3/BF
+	 u+xinUNRrqTz9H6f7qoCz9lBbL8mbCtOmHmYuLIET1LvVOvhJzHJ2EjIvJiQ9bcpm8Lmq
+	 i8hujsAwqj6Kle9yMknK95J6f9cTV+SBUbUT7ACSjK4ZzWRprSdAqp/yE6ZIKFT8Rv30o
+	 XUDZCyJX8tI9x2yrM3g7e/b0aHltvp1JdQ/f0f2Bwm9eKsFePZENarKDvb0vgse4h6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380701;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ZTj4wI2rjOQW7Y0wTla9TKkFajtWrUMAB+6shnKyQbI=;
+	b=TSO1EUCTh3swlixHiBgqsmm33DfyInqTmlotN2M8AAiNyJOxJjdWyqMXEjylxcJvKpr0
+	 hy8npQ4YG0sjPFB3VFA5HeC4mxJtcrHMdSA4f8D+2LfAVLWxZA0Ojh7SZIxzJ8dJMldOW
+	 5tN0qnuFzW3MJDBTBsI0rhTRMNBMF1n4Plr58UBi0iwu93r0sPIw6obx3CTYRcBMMcOad
+	 Oq6nDp/r3UD9Yeg1sdLkRkHOWa/oagW5QzWmjgI1uE4RCSDLt962aPjFuHAmsqO0EYoIa
+	 P6AYIXiffaVe10WMau10x1jjjwiqly4kYgDVy/qM0zURKZy7xpNzf35jPxRm+xwhZ7w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVf1Cp8Y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB441606A322;
-	Fri,  4 Dec 2026 10:38:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93C23606A332
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 10:38:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93C23606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CX1zeg0c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 641DC1F000C2;
-	Fri,  4 Dec 2026 10:38:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380705;
-	bh=QNfDQBi6ZJxiXMCCz8mXSOTHU1CQ00+Zv4k2DAYq59g=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CX1zeg0cYnXQtgKSBUqDrvSt/xdiI/AqUyIqb0zapfPFUgKd2u2Q7gpbGvY2siIy4
-	 9Sp2ptvAeHjjjFta99YjQLwd+5Bo42A/Py0bJFvB5LWu/smo2/1i8f3Ky9harNd+me
-	 JxwOxeaf0rubsiCgSYoC/nJwgY1kbrAOp2ENq6lo=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Jesse Zhang <Jesse.Zhang@amd.com>
-Subject: [PATCH 7.3 388/742] drm/amdgpu: release the IMU firmware with the other GFX microcode
-Date: Fri,  4 Dec 2026 19:04:12 +0900
-Message-ID: <20261204100645.394888449@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
-References: <20261204100635.034361255@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVf1Cp8Y
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b439e37813so584887a91.3
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 02:38:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796380701; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OcwiNvrgbIL4QXz+JG/118wIwhhK3P3mLqdCkHC4I40qNCOP4/6VjsPRsoaW4GPdCu
+         IQ4Q/FZVfC3Y/LGDc/9DnCK7d02n74iZcjytXhO3ZvuFE7At38taM8uKpg/VGjvURIk4
+         ZDexJ2R7bns6oHJ2AXTh0LtDo2KSDw+b9S+doKnGfPkMuVq2dx6t8JaWCyQGUoGdZmPq
+         PXJXwTt+E/9RAcn/HXfFCKjVnKoJSZiCE1GivbWrjtD0LJcWW7wP5DYfO6dvGNYunWlk
+         1/LTuCu7HVu7d9aEDsfOg1IOJ8k6yEc4gssv3HH9fll3JAiLjuVSy9XoJ066tHUa6HNL
+         qh7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ZTj4wI2rjOQW7Y0wTla9TKkFajtWrUMAB+6shnKyQbI=;
+        fh=i8wZ5WzsJ9TfKKSQvIvLw7ez0KrqcqXa7ems81RigMc=;
+        b=irXX/ViFR98LGGz9AOLUt9oL/BHy0UezbTenuZHcaTX7PeNsARp0YwBcfs+Dwudj9f
+         jtEGKWG5/jnvCGIav+g9W4of9qS9LSQjMQ85x+6K9L8ZAG4olkGdGLc3ToPnmx1PnKJQ
+         gCOAUCW1PGbhTQKhGL5MRPYl2pKUFJrz7BXnEkgqsed4q1E23W7L68XNR2lQhw3R5wMY
+         EnN1siRXq/jOMZGrUvanVMEcL43dLXbgsxFUfsTVzLstkAEKqgWIQOljxks87iE6hICT
+         bqx2AaykXsLCG7wm+nKLgl5BmP7zXbUGq6Frh2AAeqLhxRf9vm7mXL7j3PiLEH08V5k8
+         J05w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796380701; x=1796985501; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZTj4wI2rjOQW7Y0wTla9TKkFajtWrUMAB+6shnKyQbI=;
+        b=zVf1Cp8YYe1zjb0lV6c+S9XUtJHubityfKeqmb9Ekxt6vTP3STtXaHC0kf7V40nC0o
+         Uqvsd7hFPDmSwaXrvelFZWfoUCe/SYEssdWNYBX3UXRORII2Yvx4zjPh+Z7sfk6kNdnZ
+         2cZyIVoX5PSAT7M8zr7p0PFxidXx/Ne+x6q2quiV2LWZ1/OeYTNK0rm7OfFOouSMG2Vx
+         NMZG1WfmeoPyHwpzjJ+v8NpkOP+BHgS4Th84QPiPQPIF3tKs7uPD3GU7O5/acyus9nZD
+         2twAKLZnOKk3FkhyMH3jEnflP2tabObX68YqUiPR6XaazC5FpSFyqwOqNhTMDYWSCYGQ
+         l/+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796380701; x=1796985501;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZTj4wI2rjOQW7Y0wTla9TKkFajtWrUMAB+6shnKyQbI=;
+        b=kD0FOHMHS29ymJAUZr0NxnZyfThRbzfMJUcuknAR66lLLveIcr1PBnlKK0eKASRsaI
+         FgSavPEaI3lgY+cQ1vWjDTYSkHQemaYLaY9ZJ3qD1iVgGPGhSJPf1GrRIHqlXPXQ9BYj
+         1TI6JJzx9213D6Ewec3/bbIfKSOBvb73RkZEDIhU75rDlUSQtf19yaX3Q02t8KuifEO4
+         XTObQsPYvWxAy9P6XEEQGw3LhcQ4vogfZ8GHB0VFLrmtBPIejeA4hjCgiY4KJrgT5eR3
+         AGr3c8yjPWpm6VvoEMpGHyYaaHirvRSBbNOQg09E1IG8QJT8nTNapoUGoYP+uNAZc9Yj
+         Yb0Q==
+X-Forwarded-Encrypted: i=1; AL+hErEXkg9iU4bPIHmYeJBoYmYKH2J2dMhafdYYk5Z9wrS8fBGvAbHByvcxlUbo+d1AScGM5DWntk8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8P8ddCqCmGtom1BfVU7jGU1vVsmZIOUrwI2AI9bRdwO+VEJWpX
+	zF8FtnJ2CsQiRnrsrbfcoNCF+DKoqfvsC74fY2VMVrb3wt+loqZRkGrbalLerbD8z2/2tfPmwq5
+	pRrIYu2fzCpXod7uagUXrE3puVw0uFgE=
+X-Gm-Gg: AZFdTZf7Awg6mVi6jMLY00mbBUQyN3nblnw20ewYw+rEvC30yZCXDOHD1LCc33+QS0/
+	DpzbcZWNSeGEJEnoHsNUGoqsYcyZ5FCQufp3G+vXDPZbDciURRY3Yx1j8a3L75ziB/YuFF1DplS
+	c+9t+j08Rz8chfd0Cv+pYnZ4g2AUwIUUE2et4nBcluwZ3Cd2k5m8OUtR5+gZOrR2udll7FMpPO/
+	ftmZcVFa30m84elHAwb1sX3WunZ1wxoUuXxNYPFIruGTFhuSbi8twUmcmdTtYDdGrLxLcep/gUQ
+	mnKqhj6hBcwa/lKw3oxfb0KTMn3VeOL50PC1uZkkG2x6by7XxOmcDBF1736FOwTpDtxGpO7D2mj
+	YiWQyaKPVuqCYmuCfPTl5YOTgEKNV+wPX1Xm3PDJbx0MV/+QANjFuNSFNbwSo3mHEMiQ=
+X-Received: by 2002:a17:90b:17cd:b0:3ac:ea3b:f28b with SMTP id
+ 98e67ed59e1d1-3b5e0622a29mr1264450a91.24.1796380700655; Fri, 04 Dec 2026
+ 02:38:20 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,76 +104,162 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com> <20261204092007.CKM9zFQP@linutronix.de>
+In-Reply-To: <20261204092007.CKM9zFQP@linutronix.de>
+From: Florent Carli <fcarli@gmail.com>
+Date: Fri, 4 Dec 2026 11:38:09 +0100
+X-Gm-Features: Aa3M54oPSJAEBxUuONxlHcsfqF8J9SCcOQCjByIl3TzbW1RjDVQNrRfnuMFhvjk
+Message-ID: <CAJuRqcAyCDyxi3ijhPvpJQth85BnEzD7PWRcnOtV5FRcxp3L1A@mail.gmail.com>
+Subject: Re: [PATCH net] veth: disable preemption between the NAPI mark and
+ its wake-up
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+	bpf@vger.kernel.org, Toshiaki Makita <toshiaki.makita1@gmail.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+> Right but if you schedule NAPI at low priority in a BH disabled section,
+> then the NAPI callback is invoked once BH is enabled again. So there is
+> no gain.
 
-------------------
+Agreed for non-threaded NAPI: the poll then runs in the low priority
+task at local_bh_enable(), and the patch changes nothing there. It
+matters with threaded NAPI, where __napi_schedule() only wakes the NAPI
+thread. On PREEMPT_RT, threaded NAPI is how the receive path gets a
+priority and a CPU of its own; without it, the poll runs at the
+priority of whichever task scheduled it, which is your point. The
+backlog follows the same logic on PREEMPT_RT, where its NAPI always
+runs in the backlog_napi threads. I will state this scope in the
+commit message.
 
-From: Jesse Zhang <Jesse.Zhang@amd.com>
+> I *think* if you have critical sender in your environment then it should
+> not run at low priority.
+[...]
+> I would argue that you shouldn't have a nice-19 task sending packets.
 
-commit 85bea8c788852be6fd262381006dabd90946bda4 upstream.
+The nice 19 sender is in the reproducer on purpose: it stands for the
+traffic we cannot control. Our critical sender runs SCHED_FIFO, but the
+same host also runs ordinary tasks, and any of them can send ARP, ND or
+MLD frames that reach the reader's veth. No configuration can make all
+of them RT.
 
-The IMU firmware of GFX11 and GFX12 is only released when loading the
-microcode fails. Every unload or unbind of such a device leaks it. On
-navi31, binding and unbinding the device leaves:
+On PREEMPT_RT, these ordinary tasks also carry frames that are not
+theirs. Without PREEMPT_RT_NEEDS_BH_LOCK, a task that leaves its
+outermost BH section runs the pending softirqs of its CPU. In our setup
+the frames reach the reader's veth from a veth without NAPI, so they go
+through the per-CPU backlog, and whichever task runs NET_RX next on
+that CPU forwards them and calls veth_xmit() on the reader's veth. With
+ftrace histograms we counted a SCHED_OTHER thread of the publishing
+process, which sends nothing on that link, doing about 200 such calls
+per reader in two hours. The set of tasks that call veth_xmit() on a
+given veth follows from who runs the softirq on each CPU, and the
+application cannot keep it to RT tasks.
 
-  unreferenced object 0xffff88810dd6cd80 (size 32):
-    comm "modprobe", pid 2891, jiffies 4294943088
-    backtrace:
-      _request_firmware+0x207/0xad0
-      request_firmware+0x3b/0x60
-      amdgpu_ucode_request+0x150/0x330 [amdgpu]
-      amdgpu_device_init+0x2d70/0xa650 [amdgpu]
-      amdgpu_driver_load_kms+0x1e/0x140 [amdgpu]
+To show the inversion without the widened window of the reproducer, I
+ran it on the unmodified net tree (90ae4042bd9f) and on the same tree
+with this patch only, same config, both guests at once on separate
+host cores. The FIFO 10 task on the nice 19 sender's CPU ran bursts of
+1, 4 and 10 ms, 15 min each. Worst delay of the SCHED_FIFO periodic
+stream, and in brackets the episodes of 0.5 ms or more:
 
-a struct firmware of 132352 bytes, the size of gc_11_0_0_imu.bin.
-Release it in the free_microcode() functions; with that it's gone.
+  FIFO 10 bursts       unpatched          patched
+  1 ms every 1.2 ms    1.6 ms (14)        0.28 ms (0)
+  4 ms every 5 ms      3.9 ms (1)         1.1 ms (1)
+  10 ms every 12 ms    9.8 ms (4)         1.0 ms (4)
 
-Fixes: 289bcffb9d76 ("drm/amdgpu: support imu for gfx11")
-Fixes: 32d163768989 ("drm/amd/amdgpu: imu fw loading support")
-Fixes: a0f8297068cf ("drm/amdgpu: add imu support for gc 12_1")
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit ae8aff53de906d98982e3dc3c691a72eb81c844b)
-Cc: stable@vger.kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c |    1 +
- drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c |    1 +
- drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c |    1 +
- 3 files changed, 3 insertions(+)
+Without the patch, the worst delay follows the length of the bursts of
+a task that has nothing to do with networking: the FIFO 50 stream
+waits for the FIFO 10 task, through the nice 19 sender that holds the
+wake-up. With the patch, it stays within the noise of the guests,
+which reached 1.5 ms (patched) and 4.7 ms (unpatched) in a first phase
+without any load. On the system described in the notes (Debian 7.3.4
+PREEMPT_RT, no test change), the patch took the reader from 6 late
+(3 over 3 ms) and 2 lost frames in 30 min to none in 60 min.
 
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-@@ -687,6 +687,7 @@ static void gfx_v11_0_free_microcode(str
- 	amdgpu_ucode_release(&adev->gfx.me_fw);
- 	amdgpu_ucode_release(&adev->gfx.rlc_fw);
- 	amdgpu_ucode_release(&adev->gfx.mec_fw);
-+	amdgpu_ucode_release(&adev->gfx.imu_fw);
- 
- 	kfree(adev->gfx.rlc.register_list_format);
- }
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
-@@ -559,6 +559,7 @@ static void gfx_v12_0_free_microcode(str
- 	amdgpu_ucode_release(&adev->gfx.me_fw);
- 	amdgpu_ucode_release(&adev->gfx.rlc_fw);
- 	amdgpu_ucode_release(&adev->gfx.mec_fw);
-+	amdgpu_ucode_release(&adev->gfx.imu_fw);
- 
- 	kfree(adev->gfx.rlc.register_list_format);
- }
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-@@ -494,6 +494,7 @@ static void gfx_v12_1_free_microcode(str
- {
- 	amdgpu_ucode_release(&adev->gfx.rlc_fw);
- 	amdgpu_ucode_release(&adev->gfx.mec_fw);
-+	amdgpu_ucode_release(&adev->gfx.imu_fw);
- 
- 	kfree(adev->gfx.rlc.register_list_format);
- }
+> With real hardware, the traffic is usually split into high and low
+> priority. For that NICs provide queues and you can configure them.
 
+veth has queues as well, and steering the periodic frames to an rx
+queue of their own would keep the ordinary traffic away from that
+queue's NAPI. Its producers would still be the tasks that happen to
+carry these frames, as above. Our setup also has event frames, just as
+critical, that RT threads send from housekeeping CPUs: there, any
+ordinary task that leaves a BH section can carry them to veth_xmit().
+On a real NIC, the NAPI of an rx queue is scheduled by that queue's
+interrupt, from hardirq or from its RT irq thread. On veth, every
+sender schedules the peer's NAPI at its own priority, and nothing
+boosts the one that set NAPI_STATE_SCHED.
 
+Without PREEMPT_RT the patch changes nothing, since BH disabled already
+implies preemption disabled. With PREEMPT_RT the non-preemptible
+section covers napi_schedule_prep() and the wakeup of the NAPI thread.
+For v2 I would use preempt_disable_nested(), as
+Documentation/core-api/real-time/differences.rst suggests for code that
+relies on BH disabling preemption; it is a no-op without PREEMPT_RT.
+Would a v2 with the commit message limited to the threaded NAPI case
+work for you?
+
+Thanks,
+Florent
+
+On Fri, Dec 4, 2026 at 10:20=E2=80=AFAM Sebastian Andrzej Siewior
+<bigeasy@linutronix.de> wrote:
+>
+> On 2026-12-04 08:51:52 [+0100], Florent Carli via B4 Relay wrote:
+> > From: Florent Carli <fcarli@gmail.com>
+> >
+> > On PREEMPT_RT the callers of __veth_xdp_flush() are preemptible: the
+> > BH-disabled sections of the transmit path do not disable preemption
+> > there. A producer can be preempted after napi_schedule_prep() has
+> > marked the peer's NAPI as scheduled, before __napi_schedule() wakes it
+> > up. Every later producer then sees rx_notify_masked or
+> > NAPI_STATE_SCHED set, queues its packet in the ptr_ring and returns,
+> > and the NAPI sleeps until the preempted producer runs again. No lock is
+> > held across that window, so priority inheritance cannot shorten it.
+>
+> Right but if you schedule NAPI at low priority in a BH disabled section,
+> then the NAPI callback is invoked once BH is enabled again. So there is
+> no gain.
+>
+> > A low priority sender can thus hold the packets of every higher
+> > priority sender of the same veth for as long as it stays preempted. We
+> > hit this with IEC 61850 sampled values delivered through a veth whose
+> > peer runs threaded NAPI, to a real-time reader on an isolated CPU: a
+> > nice 19 sender was preempted for 4.33 ms between the two calls, the
+> > peer's NAPI thread was not woken during that time, then was woken 4 us
+> > after the sender ran again and polled 23 packets at once.
+>
+> I *think* if you have critical sender in your environment then it should
+> not run at low priority.
+> =E2=80=A6
+> > Reproducer, in a PREEMPT_RT guest of this tree (4 vCPUs, each on its
+> > own host CPU): a veth pair, the peer with GRO on and threaded NAPI,
+> > its thread SCHED_FIFO 50 on CPU 2; a SCHED_FIFO 50 task sends a
+>
+> so this needed, threaded NAPI. Otherwise the NAPI task would remain in
+> your context and you gain nothing. With this change you push it to
+> another thread.
+>
+> > timestamped packet every 250 us from CPU 1; a nice 19 task sends
+> > 100k packets/s on the same veth from CPU 3, where a SCHED_FIFO 10 task
+> > runs 1 ms out of every 1.2 ms; a SCHED_FIFO 60 packet socket reader on
+> > the peer measures the delay of each periodic packet, 480000 per run.
+> > To make the race frequent, the test kernels also delay 50 us between
+> > napi_schedule_prep() and __napi_schedule() (not part of this patch):
+>
+> You have low priority sender and high prio sender and when the low
+> priority one owns NAPI and the high priority one stuffs packets into
+> queue without processing.
+> I would argue that you shouldn't have a nice-19 task sending packets.
+>
+> With real hardware, the traffic is usually split into high and low
+> priority. For that NICs provide queues and you can configure them.
+>
+> This is something I would expect one to do.
+>
+> Sebastian
