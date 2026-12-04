@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417522;
-	b=2y15n8fz8KL83UYkviJQO5E9t2DKaT5lGZpSL925j6xa0dMgJpa4OWCHL3Tw01X/Ov6b
-	 EdCVlEsLd7V0c+VayCRk8zDqZyFQgQ7eN2KeXERchiFKaQjGBkqk3D5QiK6PqCmw1whxq
-	 Vc/zLPokt3R/yviX74ZXzqqtbSeASjsuYOTiWpx1cWyOGfgMojbS2E5e7bOCLXJw8dx4D
-	 LeBfRcGAmIQWCwqUQXMBz7gWQVS65a5AFlvc2N0DuPMyuHH5L46FjHvW9AUZ0Gn4bEuDU
-	 j4GNn8zTbcJiGOhUJml30486gUJ17SfzcChIMYhs3fOQ51NYfOUvqQznc7sSmpzFBNw==
+	t=1796417746;
+	b=CCIxG9qITEbswKc904bEpETv5wGV/pmDdxTdtHv/NIdwgbkPqhGoGgxLKaKX5ILmcvML
+	 uoKrpkILCVt42HzF4dTxXD4IKjB2gSE7YeYcXnEldF7AD1LLQBZNlVOzA92E/MX/9v8GX
+	 mHE4I/YTQaCRUcTy1MiIqeFqcoLxmiIbcU1qzlECDho93fVKi3YfAmCEpqD3L+oLzw3PY
+	 ijnWpeb3gStJMHgfU4aP1wEbxk8/AhcgoUc9XAqelZsY+HhUUo6SQ7/OjLSU9qEjjNvEB
+	 Tq60R9JO/skbmr1IsIUgUAupfe5EAeZCLjNwbo/o12c5JWT4LD1ZocXA8WkU98Y9ocQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417522;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=CKqdSK1ma0cssLxo7AC15Q7SA0E+531Y27eEQYI+kK4=;
-	b=SYSPVYJ9wrgdhe81zAJtQc/r0VfrbJK/yBVpGDaLsbrkulZSB3+QfhXqK4N/LuahtSkm
-	 tMLMTpEAJvu7wrgSfqVtEurZQHDG1BjFGUCZGP1Z5r8dfhrYBz7bIDc5Ze79y/z28Q1D6
-	 zxrHfnlwdx042POpX8hTgkAUgJ20EGTKdwoSTdA0IW74CMptuyF2n1oSjwQ8qNcDrEaFh
-	 opk6JC9hmZ4bjOmMnE7GKZCd37Z5pZqqrEsf3VcptxxjsI9gQ0X9vl5iRWii+Z9X+B4NG
-	 LPfA6NDCaLCd6Ftn0KVnJUToHJpD0ndmydzPeLwHFItuzsC2ErES8ICyU5LHpc9pyew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417746;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
+	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=x4uW8Ogj2zWKRM0omRiAIkvV08ZTIBlurYkO9E/lbCg=;
+	b=Je2HzW6EfkGi2iamqPg0nax0LJ9jtLLwbnk8yW/gw5ILOGZ880rMnrFFW5Nl7TD02SUs
+	 0IepH1Je0FYV6MXjOZifGpLFdZ76tBnH+iQf9Dh6kWkpmfSH6d6soYcB442F2aEeyb1vH
+	 EEAs2jqeKoLTaR1gX7VNJhjpw6no6xc2JzgXmcdUfvUpfJcpIOnNzL079YeA22fXrdxBN
+	 9nyRRYSGMOByx0d8Dicq8Zzsyw1FnkyERnfBBfibH8ZLZ1h+/oCJ3eS+IZimX3zrx0m6J
+	 TvROw40w/2ItWrxDCXnICLzuwDre4h8dFCniLa3PmsEAhu34FjuKPp03XC7LphNEVPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=G3rZbbby;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AY+XesSo;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2111D606A691
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 20:52:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2111D606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7309C606A322;
+	Fri,  4 Dec 2026 20:55:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7309C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=G3rZbbby
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386a0f79047so2353336eec.1
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 12:52:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796417521; x=1797022321; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CKqdSK1ma0cssLxo7AC15Q7SA0E+531Y27eEQYI+kK4=;
-        b=G3rZbbbyoEc29JHbNSLsmPdrgGFzGRExRbLKNopTIFL7KT7UEB0kzN0mDdCGzltayN
-         /v5hGOzwbcrIXOKGgqVqVE5n1tvE9UvTrDB0WWM7NIHL7s00YbbkxsynWmRpGFglTbDc
-         eG2xW/6A/krBxlYkKq1Yb3JS7ojRiTlTm9LWroyL+dqSqFM7dpTXW+YFNQSnz8CFZMUQ
-         faZewudtyD3yoHKG/A7imAkVou7oiatCfRwJQlFvcvxFm4BaQvFtjbOcrVj2eUJJRthu
-         IG4Q3vLq80fAqytgN5ZRn8e1dYIDWL2rBEEAD++/Ij4YcOrOG5bwwvEfTDPIQO93N0ek
-         cBmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417521; x=1797022321;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CKqdSK1ma0cssLxo7AC15Q7SA0E+531Y27eEQYI+kK4=;
-        b=x8FbtNi7OiaBHTbp8VG+f428P5XtiNOTob0u640qKbgnSz/VfCCJlbOVVBDmZCOBZN
-         DScy44VhC1AtWQ876/wV7gQ4kWYRyQJacAzn+1SE8yszPPvp5gJ6/xRUZo8nLBOqC5tA
-         9sTZKrAISI9yq3T0bbVBmgmhlTfR1WTGfNvMS2/cUP4IrMuL57wT8oaQy9xTb98KT6I/
-         ca9T/FpVY/Ox/Vq4iiq9WSk7k2RnlXf3N+b0kf4a19ZlsmREdsV6nJViyLCEUnRMIsC0
-         1aH92VsbVDAiiHyE5oFzUYwf3+ART/CReTkERUtns6P7r13Q9qgXeZWAa6EJ9yqsgbPg
-         PrFA==
-X-Forwarded-Encrypted: i=1; AL+hErH3Dqra0XLL3dNT7M3l6vrYHt0M2uE+rpu88WY+GtnkSHAfI+kWDSn/iR1AuJ1pYAxgqqLpCr4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGfjhO3vbEL1nO7tIpdSE3jAAnqafe5cgADKk82MY6Gp5S+qKF
-	sQJaNki59aK23vECUw82nbHvYggD+IcK2hgvzM97NeDYG3Lf2Cu8ddDgf+qeoBEk04EWIb/g2y8
-	5LQ==
-X-Received: from dybnj2.prod.google.com ([2002:a05:7300:d082:b0:386:a9a2:8073])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:f797:b0:386:636f:c25e
- with SMTP id 5a478bee46e88-3875215507bmr2909874eec.12.1796417520791; Fri, 04
- Dec 2026 12:52:00 -0800 (PST)
-Date: Fri,  4 Dec 2026 20:51:38 +0000
-In-Reply-To: <20261204205138.874599-1-elkin@google.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AY+XesSo
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 045EF4E418A0;
+	Fri,  4 Dec 2026 20:55:44 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CC85C603C4;
+	Fri,  4 Dec 2026 20:55:43 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7B59911EA1779;
+	Fri, 04 Dec 2026 21:55:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796417742; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=x4uW8Ogj2zWKRM0omRiAIkvV08ZTIBlurYkO9E/lbCg=;
+	b=AY+XesSoTQVQfopPsxTfnbTnBf2gW4vS8MFK+kHoquVe2VrFHUW9XFKnxrpKfr2mbADIsI
+	sfY7HZ4MZ/cd/Zn+jeF43kZGGA7ra3EJmz9pG5Ccd+bid811pzlWqgBTbXrandigMW10j/
+	xAdOLpDA7eEW5cMz+ZG3MvFXs5HW3uYjxRSCIMDFuPAeirzOlHNBSgcBVPQw5MgMQRaYin
+	v+l7KAyyYutTy+IW9d4QB6H3euxwADZ6OwE5yYJn66O4DQTx48qd1hOpqTKtudYG2ZeaA7
+	e4tuCIMVBpqPqBEFFodmK1oztFV3pJ4MrsQGCkIldjbn6q/r54EvcofgQUnQug==
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,66 +59,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261204205138.874599-1-elkin@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261204205138.874599-3-elkin@google.com>
-Subject: [PATCH v2 2/2] usb: misc: usbio: validate endpoint maxpacket sizes in usbio_probe()
-From: Elkin Cruz <elkin@google.com>
-To: Hans de Goede <hansg@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Antti Laakso <antti.laakso@linux.intel.com>, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
-	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 21:55:35 +0100
+Message-Id: <DNC8XUY06H32.1FVCWPSZ55X40@bootlin.com>
+Cc: "Francesco Dolcini" <francesco@dolcini.it>, "Marek Vasut"
+ <marex@nabladev.com>, "Alexander Stein" <alexander.stein@ew.tq-group.com>,
+ <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
+ <regressions@lists.linux.dev>, "Ernest Van Hoecke"
+ <ernest.vanhoecke@toradex.com>, <stable@vger.kernel.org>
+To: "Ernest Van Hoecke" <ernestvanhoecke@gmail.com>, "Neil Armstrong"
+ <neil.armstrong@linaro.org>, "Dmitry Baryshkov" <lumag@kernel.org>, "Luca
+ Ceresoli" <luca.ceresoli@bootlin.com>, "Robert Foss" <rfoss@kernel.org>,
+ "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
+ <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Sudarshan Shetty"
+ <tessolveupstream@gmail.com>, "Andrej Picej" <andrej.picej@norik.com>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+Subject: Re: [PATCH] Revert "drm: bridge: ti-sn65dsi83: Remove NO_HFP and
+ NO_HBP mode flags for LVDS stability"
+X-Mailer: aerc 0.22.0
+References: <20261204-sn65dsi83-revert-v1-1-8c20f86fa254@toradex.com>
+In-Reply-To: <20261204-sn65dsi83-revert-v1-1-8c20f86fa254@toradex.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-usbio_probe() allocates ctrlbuf, txbuf, and rxbuf directly from the
-USB descriptor maxpacket sizes without verifying that each buffer can
-hold its packet header. A malformed USB descriptor with a smaller
-maxpacket size causes unsigned underflow in length checks and buffer
-overflows in usbio_ctrl_msg() and usbio_bulk_msg().
+On Fri Dec 4, 2026 at 4:24 PM CET, Ernest Van Hoecke wrote:
+> From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+>
+> This reverts commit 4af021a97773 ("drm: bridge: ti-sn65dsi83: Remove
+> NO_HFP and NO_HBP mode flags for LVDS stability").
+>
+> Since that commit, the DSI host sends HFP and HBP blanking packets (mode
+> flags 0x2e3 become 0x283). On a Toradex Verdin iMX8M Plus (LCDIF ->
+> samsung-dsim, 4 lanes, burst -> SN65DSI83 -> Riverdi RVT101HVLNWC00
+> 1280x800 LVDS panel) this makes the image unstable. Andrej Picej sees
+> the same on a PHYTEC phyBOARD-Polis i.MX8MM with another panel [1].
+>
+> Results on drm-misc-fixes (4d6d0a4639a3 ("gpio: tc358762: fix reset gpio
+> handling")):
+>
+>   pixel clock  hfp/hsync/hbp  vfp/vsync/vbp  before  reverted
+>   71.1 MHz     36/24/64       8/8/24         broken  OK
+>   69.3 MHz     72/32/64       15/8/15        broken  OK
+>
+> Pixel and DSI clocks are exact, with DSI at 6 x the pixel clock, as read
+> from the registers. For 71.1 MHz, the video PLL is preset to 1066.5 MHz.
+> Without that, clk-pll14xx picks a 4.55 GHz VCO, which adds occasional
+> glitches of its own. The SN65DSI83 reports no errors (0xe5 stays 0). A
+> longer HSYNC hides the problem. Dropping NO_HSA or zeroing HFP in
+> samsung-dsim does not fix it, and dropping BURST does not fix Andrej's
+> board [1].
+>
+> The root cause is unknown. Andrej found that a faster DSI link works
+> with the commit applied [1]. Luca noted that the commit did not fix his
+> or the author's panel either [2]. Restore the previous mode flags until
+> then.
+>
+> Fixes: 4af021a97773 ("drm: bridge: ti-sn65dsi83: Remove NO_HFP and NO_HBP=
+ mode flags for LVDS stability")
+> Closes: https://lore.kernel.org/all/3hfae2i2i2toxbo7hg2if6pztaswgnfj65xfm=
+2c4ofljc6jhua@slaqoewn4mxq/
+> Reported-by: Andrej Picej <andrej.picej@norik.com>
+> Closes: https://lore.kernel.org/all/20261127124012.3664549-1-andrej.picej=
+@norik.com/ [1]
+> Link: https://lore.kernel.org/all/DINH3J2SM26P.3KE6GE9VPB1OC@bootlin.com/=
+ [2]
+> Cc: stable@vger.kernel.org # v7.3+
+> Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
 
-Reject devices with -EIO when control or bulk endpoint maxpacket sizes
-are smaller than sizeof(struct usbio_ctrl_packet) or
-sizeof(struct usbio_bulk_packet), respectively.
+Thanks for all the analysis, and for the links to previous discussion, they
+will be useful when someone will try to tackle this issue again.
 
-Fixes: 121a0f839dbb ("usb: misc: Add Intel USBIO bridge driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Elkin Cruz <elkin@google.com>
----
- drivers/usb/misc/usbio.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+I still don't see any obvious way to have code that works for every case,
+not at the moment at least, so I'm afraid we'll have to revert.
 
-diff --git a/drivers/usb/misc/usbio.c b/drivers/usb/misc/usbio.c
-index 6142a32c18a9..0d08d75139de 100644
---- a/drivers/usb/misc/usbio.c
-+++ b/drivers/usb/misc/usbio.c
-@@ -591,6 +591,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
- 
- 	usbio->ctrl_pipe = usb_endpoint_num(&udev->ep0.desc);
- 	usbio->ctrlbuf_len = usb_maxpacket(udev, usbio->ctrl_pipe);
-+	if (usbio->ctrlbuf_len < sizeof(struct usbio_ctrl_packet))
-+		return -EIO;
- 	usbio->ctrlbuf = devm_kzalloc(dev, usbio->ctrlbuf_len, GFP_KERNEL);
- 	if (!usbio->ctrlbuf)
- 		return -ENOMEM;
-@@ -609,6 +611,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
- 		usbio->txbuf_len = 63;
- 	else
- 		usbio->txbuf_len = usb_endpoint_maxp(ep_out);
-+	if (usbio->txbuf_len < sizeof(struct usbio_bulk_packet))
-+		return -EIO;
- 
- 	usbio->txbuf = devm_kzalloc(dev, usbio->txbuf_len, GFP_KERNEL);
- 	if (!usbio->txbuf)
-@@ -620,6 +624,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
- 		usbio->rxbuf_len = 63;
- 	else
- 		usbio->rxbuf_len = usb_endpoint_maxp(ep_in);
-+	if (usbio->rxbuf_len < sizeof(struct usbio_bulk_packet))
-+		return -EIO;
- 
- 	usbio->rxbuf = devm_kzalloc(dev, usbio->rxbuf_len, GFP_KERNEL);
- 	if (!usbio->rxbuf)
--- 
-2.56.1.987.g2ec0ab4260-goog
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
