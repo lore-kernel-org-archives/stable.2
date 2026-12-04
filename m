@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385802;
-	b=tdIU1fRKmRpK/iPDBuD8vhT8TlAbrkTONMoLnUhIrsh98zON53nGicvW29xO3nVhv9fK
-	 Hpu57SB+b/xZmd/abj8C/+RMZh30WeqUW3tKRXhFxd2NoXN5SwxpLl51sGEyiRmJhSd4Y
-	 ombKRKuRkJYZJO6ExuCKLMwOCfFhaEMI2Ecqcy7va4zP+rIdQNemgRO05RAeNIyUAkmxM
-	 AG5fmEreTzmS5ei347fOHi4NcS7dAVNUF/Ilc40yNtt/LWVzBra6ef7cN3khSTUZ6H4C7
-	 88diUQZw3cEJ52zcRux4t7ZbouMLzsL0ATyFsWzfJqzN/S2q97KDdcoK+uOiF/6FWDg==
+	t=1796385804;
+	b=1CJ99NHT1Yx2x90vwcENKhnQL0lhtSKKyvlnfHCPIx6sM9cGUGxpN9tlSTRiIJ1Zy1gX
+	 Xa9pd3mPz1hihyh7s0bkAv1ogaGkdpNz+DDVwNJpdi2aNTNeRX1Y4qsZ378yEKvNdcnzP
+	 ElydFfAcYXkGv+LaN0TnFl26q53VTTiMrTghl4IyZsQ4y9jtacV6JiYWyGFQGkZ5Oh9JF
+	 L19aTrrkTH57C3z1ZYDL9UCwnogYHjYwvxwYq0q7XfqQPdcU5pD0E3TTW9NCEM/vI24c9
+	 MIxP8MSAmuf2E1YPMtnzKSV6Wmx2RZqr0dyMJQ13nhsy48Ga1t8atDP3ffkbAXTcyVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385804;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yQpBP5wcsy98iUhzxJAE0HaeS3nEC7eXXYIRaM6yhYE=;
-	b=SNfPrtuov2BjWjNcIZUe0OmGf81Ohp/rypkZPlJ6xyskraRQFCGxjP0Wn+VO0rJA9M7f
-	 T5YnExdwQIdGsJ+kec2HUqPK669YM6mHQqmK9esWFDZ97T/TPPOTKQtNeQrsdc5pA33Ri
-	 j22TEJ0H8uRjkG2qalDa/ORcgV0mcWCyUCmAOmUCtMmkeRVVfxozKqXQ+8OhNYdezKyXR
-	 R8HKhRtH15J0bmRjmdpsr5C7e/cui+DZHrUd+NR+2yzMbdm7zP9dCwO3QDzXlVmdJBLPd
-	 dB64RFqgwDqUlEw+jRpaf3exxyJ6cDcjuGQEbRdmdRpB35G5HCHFwYmBG540zCXkxBg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=hEgYh8qrdgEiJpp9Y/kjvc10rdxkrGR+qF07HUeCUAo=;
+	b=0y0aC1o2BHTvdsYWnZFMp4xOPBrv9w7qeqLYsU2Sb1oPNX1YdipK/Tx28XCRMi62EleU
+	 u9H+6w8wEEgDIJog6feqtm5iRKbAt9/YFGE1lGePNMS6uG5S00+OX83XfZjErhomFFr5X
+	 WO5pOyHMDFo/yAkeuXU17Lm83rftIS8ptGB899rYwTevnd9L7OUNRiUqtIefaDnCyqFgv
+	 p4nXm3HsjgsfElBLZaGmQJA1Yw9uh5A23yL0ebFzL3SqsSi17GlqvYNpzLgc+immY9z1D
+	 SE2rmQ3co4wcKGxWhFcsL+VfSl9ze8gsEg8Q5YmAeXfaHVO39vUGYudAjVW31y+s+WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=01xOADV9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJKNxMbm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 523B8606A32C;
-	Fri,  4 Dec 2026 12:03:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 921EE606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:03:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=01xOADV9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51AFE1F000CE;
-	Fri,  4 Dec 2026 12:03:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385801;
-	bh=yQpBP5wcsy98iUhzxJAE0HaeS3nEC7eXXYIRaM6yhYE=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJKNxMbm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E6AB1F00936;
+	Fri,  4 Dec 2026 12:03:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796385804;
+	bh=hEgYh8qrdgEiJpp9Y/kjvc10rdxkrGR+qF07HUeCUAo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=01xOADV9yBb+lxxaQ2W5K3D1ZAgozgVqOqfUFNRr/qxlqJSkb7ahhLySkf8woNlV9
-	 KjHD2XfizBPr5VBiVD1kySnxQYgq4fDfaGBcHn2SUaFyKO5jNUtjpDmzXK6zncrw33
-	 bWmZNopMenVHjgu9rv3ZxYjGbCJnSDI0pKjcTG8I=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=kJKNxMbmLLBw3RdyXHAgLLQwwO9VXgG699vwoAuAU1VI9/9ZqrO99juMsWTIOlWgS
+	 +sl5wR0O4hq+AVk1srouASkIABZ+BLk/6kxnEcD3aoljFaNXWYPGPc/HWHP2wiHN7O
+	 /iTGFsoqyIuTzG6wM5DYbhB3k99hEf0FBvSxAbzpsdXWvGCPuoCEHWypmLmgqMPtWt
+	 9ewqqeLjZ6FWX7ShrlZin3BuxWgSBn1KNWP7wVEetlxrvcgF+OK6LypP/2tma0SAvD
+	 W80Watd4cjqxvdUqmWNKo5HAfDlbrKV7Tgu/Y2BKaVplXZ7aDYww/mo3tbD+M1ZoSv
+	 roPphHmOmUVFg==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.6 0699/1167] sctp: fix skb_over_panic when adding addresses with a pending delete of another family
-Date: Fri,  4 Dec 2026 19:02:06 +0900
-Message-ID: <20261204100720.278516202@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Beau Belgrave <beaub@linux.microsoft.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] tracing: Do not allow user events to add a system name
+Date: Fri,  4 Dec 2026 07:03:22 -0500
+Message-ID: <20261204120302.2908551-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120251-derby-ogle-0d28@gregkh>
+References: <2026120251-derby-ogle-0d28@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,103 +61,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+From: Steven Rostedt <rostedt@goodmis.org>
 
-------------------
+[ Upstream commit 761a77e09577bc7e5fdaff1d11bbff3486a87bf9 ]
 
-From: Henry Martin <bsdhenrymartin@gmail.com>
+User events currently do not support the addition of a system name, but
+the parsing does not check to see if one is specified.
 
-commit ce09d8c13a15fe881d0a04c91979dcdf45ed9543 upstream.
+A kprobe can add its own system name with the following command:
 
-sctp_make_asconf_update_ip() accounts for a pending DEL_IP
-parameter by reusing the length of the address being added. The
-write-back side instead serializes the pending address itself,
-with its own address family. If the pending delete is IPv6
-(20-byte parameter) while the added addresses are IPv4 (8-byte),
-the chunk is allocated 12 bytes short and sctp_addto_chunk()
-writes past the end of the skb. E.g. on mainline (05441d697f7f):
+ ~# echo 'p:mysystem/kprobe_event schedule a=%ax' >> dynamic_events
+ ~# ls events/mysystem
+ enable  filter  kprobe_event
 
-    skbuff: skb_over_panic: text:ffffffff84859c77 len:392 put:20
-        tail:0x188 end:0x180 dev:<NULL>
-    kernel BUG at net/core/skbuff.c:215!
-    CPU: 0 UID: 1000 PID: 379 Comm: poc_sctp
-    Call Trace:
-     skb_panic
-     skb_put
-     sctp_addto_chunk
-     sctp_make_asconf_update_ip
-     sctp_send_asconf_add_ip
-     sctp_setsockopt_bindx
-     __x64_sys_setsockopt
+But if one tries to do the same with user events:
 
-Requires addip enabled on the endpoint (net.sctp.addip_enable=1).
+ ~# echo 'u:user_events/test u32 a' >> dynamic_events
+ ~# ls events/user_events
+ ls: reading directory 'events/user_events/': Invalid argument
+ enable  filter
 
-Account for the pending delete with its own address family, as the
-write-back side already does.
+It corrupts the file system as the event added had a '/' in the name.
 
-This issue was discovered by an LLM code scanner.
+Until user events support specifying system names, just return -EINVAL to
+prevent the corrupted file system from happening:
+
+ ~# echo 'u:user_events/test u32 a' >> dynamic_events
+ -bash: echo: write error: Invalid argument
 
 Cc: stable@vger.kernel.org
-Fixes: 8a07eb0a50ae ("sctp: Add ASCONF operation on the single-homed host")
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
-Acked-by: Xin Long <lucien.xin@gmail.com>
-Link: https://patch.msgid.link/20261111082313.1606366-1-bsdhenrymartin@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Link: https://patch.msgid.link/20261118122520.4a689710@gandalf.local.home
+Acked-by: Beau Belgrave <beaub@linux.microsoft.com>
+Fixes: 7f5a08c79df35 ("user_events: Add minimal support for trace_event into ftrace")
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+[ sashal: Adjusted the final user_event_parse() call context to the local five-argument form, since reg_flags isn't present in this tree. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sctp/sm_make_chunk.c |   28 ++++++++++++++++------------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+ kernel/trace/trace_events_user.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/net/sctp/sm_make_chunk.c
-+++ b/net/sctp/sm_make_chunk.c
-@@ -2901,7 +2901,6 @@ struct sctp_chunk *sctp_make_asconf_upda
- 	int addr_param_len = 0;
- 	union sctp_addr *addr;
- 	int totallen = 0, i;
--	int del_pickup = 0;
- 	struct sctp_af *af;
- 	void *addr_buf;
+diff --git a/kernel/trace/trace_events_user.c b/kernel/trace/trace_events_user.c
+index 6186474c027fa..d259a0e3d9d32 100644
+--- a/kernel/trace/trace_events_user.c
++++ b/kernel/trace/trace_events_user.c
+@@ -343,6 +343,9 @@ static int user_event_parse_cmd(struct user_event_group *group,
+ 	if (flags)
+ 		*flags++ = '\0';
  
-@@ -2916,16 +2915,21 @@ struct sctp_chunk *sctp_make_asconf_upda
- 		totallen += addr_param_len;
- 
- 		addr_buf += af->sockaddr_len;
--		if (asoc->asconf_addr_del_pending && !del_pickup) {
--			/* reuse the parameter length from the same scope one */
--			totallen += paramlen;
--			totallen += addr_param_len;
--			del_pickup = 1;
--
--			pr_debug("%s: picked same-scope del_pending addr, "
--				 "totallen for all addresses is %d\n",
--				 __func__, totallen);
--		}
-+	}
++	if (strstr(name, "/") != NULL)
++		return -EINVAL;
 +
-+	if (asoc->asconf_addr_del_pending) {
-+		/* The DEL_IP parameter is serialized from the pending address
-+		 * itself below; account for its own address family, which may
-+		 * differ from the added ones.
-+		 */
-+		addr = asoc->asconf_addr_del_pending;
-+		af = sctp_get_af_specific(addr->v4.sin_family);
-+		totallen += paramlen;
-+		totallen += af->to_addr_param(addr, &addr_param);
-+
-+		pr_debug("%s: picked del_pending addr, "
-+			 "totallen for all addresses is %d\n",
-+			 __func__, totallen);
- 	}
+ 	return user_event_parse(group, name, args, flags, newuser);
+ }
  
- 	/* Create an asconf chunk with the required length. */
-@@ -2948,7 +2952,7 @@ struct sctp_chunk *sctp_make_asconf_upda
- 
- 		addr_buf += af->sockaddr_len;
- 	}
--	if (flags == SCTP_PARAM_ADD_IP && del_pickup) {
-+	if (flags == SCTP_PARAM_ADD_IP && asoc->asconf_addr_del_pending) {
- 		addr = asoc->asconf_addr_del_pending;
- 		af = sctp_get_af_specific(addr->v4.sin_family);
- 		addr_param_len = af->to_addr_param(addr, &addr_param);
-
+-- 
+2.53.0
 
