@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355348;
-	b=QtZMGtRgen5MDzlRi2Kj+6E8RV9hK1GLzArQmQeXduFnYUjvnKRLftmIjfTOpiPgss8d
-	 Hd2SvAr5esuB2sD5wbS1MWyf1xV9YG1Nk3G0t2SbMZCRYG0//yeG/NHYCZ66ZbuvNg+ys
-	 50rwyiUVy/Jy/QvkxXWEm13C3Xym+es/mkZnbM+swjkcI22yWKvCBl9zUVH1CBpt/avJ2
-	 bka3Qtu/ydWrAZWEtEmgdF4XRWsMCNGaQ2gKi646Q51C0IBiKQI0suc45EaWJR9CfxGcv
-	 xQUhMevoxDUhTA54ZMaF3HBHNyck5NErKADdaN8ypLssrGdoMybxzvlkIp/kH1wHdmQ==
+	t=1796355349;
+	b=wYeoGu7mY0wfilgL0rI7zFrjaauydJruGCrK4VMSIuLFCH7yUy+WCuMoLUNn8ncTsDFg
+	 iYgcSX8AM0gWpzEIH3RGqGX/KZXcEWTF/sTrRnJg732THSrkhcRQF8q1Ebu3qy3YryBDh
+	 FsKd55HWk14g+02DplopCxw156l/dR17ezouhUeM0hQP28RpaqYpxjrsL6qXT7RA65a7E
+	 xnoEQrA0myXWueKJ7XuZ7H49MRO1MhpmSxYGbql0hVhGbv+oDx/SBA4A4s6mWE0DAhZmH
+	 z+su1mBCG0Bpyzwg7jMZUNgU1g225wJIaycOxtd/i/tMcvQflL5Ryw3Ic2WYSFGGXDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355349;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CsI66t6BryQ5834o/n/p8zK4SKEnwWXGJm6E9WEz52s=;
-	b=MtHQ4tx6VPoGPRUsTS2UXLOcBnoqLhP1abRPbyW+xbneYekiw2iA4jCpPhv3ch0BNzrp
-	 LeHUICvEqs0diUvN1dh3uF8BmmGUdyt/yUofFybVMMhRf9PRx8zZxbx1IvHwIwYK6aGDY
-	 l708tGtfg7iqONlb2aQ0UyfeyK/HXVVO5zkLjUaF+vkVIjIQXnFqB3Jt4G0E6ITKn2T0v
-	 fRIO2Iw9f6ve7r3eSjlEsShFuHxs7Nd0wAcYK6QQ2OhtgyBSqgMaI7F7HtJ/G3R3rW0V3
-	 CEjUALQbunDAg+b9qEj9Aa31kObr/RhvLWh08rWcJw4046HJESIq0VqTC7kgQ06Anmg==
+	bh=SW/B65ylGWx2GcIuNs75nCLh65t9DzABVMpOTdtvt70=;
+	b=Ma+92eL/wQIx1WLumCvQLnE3lbiA5/vUue1pZCR2mdo2YDpjuqEvqTgPgwC+lq5K3hWt
+	 XM+d0zASPYYMS3EUo8pHQurnGFP9D85nJ6vS4oyEd17oqNAjyvbPTyxnFmKDxENDPfneK
+	 xYOlwn6PZw+9RLfnolVQ7PMZYpo6/POmJ92UZKm3hJpkrHjz1JjAFEge4jRy6+JJ4jhjF
+	 SI0RcI9Lrodwa2VD5J/b8Kg+62lbxuOODeH5egJjYECILehjDUr3KJWnVxGscGH1XiyRB
+	 Ng6XmtdfW1cFhlHU3D7XgoDnNmitE+b7xNY+iud0Cu8xJM6rrmtG6DdywV73QeyG3Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QEjyS7MW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9dRWdja;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70201606A333
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:35:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C60DE606A333
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:35:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QEjyS7MW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75A471F000C2;
-	Fri,  4 Dec 2026 03:35:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9dRWdja
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 926EE1F000C2;
+	Fri,  4 Dec 2026 03:35:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796355348;
-	bh=CsI66t6BryQ5834o/n/p8zK4SKEnwWXGJm6E9WEz52s=;
+	s=k20260515; t=1796355349;
+	bh=SW/B65ylGWx2GcIuNs75nCLh65t9DzABVMpOTdtvt70=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QEjyS7MW5Z0pbWyy2KGdTwNx0SxrGYvnUJEtdPpw+yYKVR0Hyvj0tjjmMhFQZC0Mt
-	 WMV4uqM/nu+WWzvSNUFAugceRi9OTTWE0x1PN9KWg/UiXVrq5pKl+sE/Oj7Xc5aOOx
-	 lWe39M77YlErdMWI3glhl50PNiGCRUiWbHBICSYzo4/KAPwPwAkNnKs9GXnXXxXckC
-	 goUmeGE9mZbyYQDD1KZEA9lfp94KrADXZkhppAHZM8yIozjV6dDlrSxar2YvME0ztn
-	 3RBr5DJ4SDUDqAURLQg3I4jpi05WJzVHOifoH0AdJNnUIqJJpGmFFSSlRv+3TFACdr
-	 S8HUR9HpktBYA==
+	b=g9dRWdjaqgGSDP949o+ahj5veN2DeASH6xBtoD8JP/yKmLNuy53gDtsjvf+Es43Th
+	 1vleiSsuA6Jledhc5OhUjhJtm4Ye34C8homjT46CpAmuYuxWY1z7d+1kpcIhMqVff1
+	 qakgs+nDoyyGQoUVBsvg/e7RMnIJDdZkMdbFu9W6ypebRzFv0mtAJFWS1wSKzmY3PY
+	 ixZ8DHibAG9dYXzEjn7VinO3IcKRst3/YA6NQQ5hrIV1mlBKfyGu81HxMH53y2fIH2
+	 y8/LVkAyP0EQ5iq3t5UuuwpRyEDsMsKfismjUdinPG7bMy2zK56YaN4hNeIA7qManP
+	 eCI5lDd5D9smQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Filip Balluch <fballuch@redhat.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+Cc: Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
 	Alexander Nowlin <alexander.nowlin@intel.com>,
 	Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 1/2] i40e: fix freeing of TX rings on RX allocation failure
-Date: Thu,  3 Dec 2026 22:35:45 -0500
-Message-ID: <20261204033538.2445340-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y 2/2] i40e: avoid resetting BQL state when freeing temporary Tx rings in set_ringparam
+Date: Thu,  3 Dec 2026 22:35:46 -0500
+Message-ID: <20261204033538.2445340-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120211-enunciate-peso-2d7f@gregkh>
+In-Reply-To: <20261204033538.2445340-1-sashal@kernel.org>
 References: <2026120211-enunciate-peso-2d7f@gregkh>
+ <20261204033538.2445340-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,50 +64,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Filip Balluch <fballuch@redhat.com>
+From: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
 
-[ Upstream commit 4957f668681a2e1e2dab4731d75a2c53c6017319 ]
+[ Upstream commit e3916fa03f4d300be91468a7b7a608d38b6b3277 ]
 
-When ethtool -G is used to change ring buffer sizes while the interface is
-up, i40e_set_ringparam() allocates temporary TX and RX rings. If the RX
-ring allocation fails, the error path at the free_tx label incorrectly
-calls i40e_free_tx_resources(vsi->tx_rings[i]), freeing the live TX rings
-instead of the temporary tx_rings[i].
+Temporary Tx rings built by i40e_set_ringparam() while resizing
+descriptor counts are shallow struct copies of the live vsi->tx_rings[]
+entries, so they retain the same ring->netdev and ring->queue_index as
+the live ring they are staged to replace.
 
-Since the interface is still up, the next TX completion interrupt causes
-i40e_clean_tx_irq() to dereference the freed ring descriptors, resulting in
-a NULL pointer dereference in IRQ context and a kernel panic.
+If an error path frees one of these clones with
+i40e_free_tx_resources() before i40e_down() has run - either the
+i40e_setup_tx_descriptors() failure unwind loop, or the free_tx: error
+label - i40e_clean_tx_ring() will call netdev_tx_reset_queue() on
+txring_txq(tx_ring), which resolves to the *same* netdev_queue as the
+live ring because netdev/queue_index alias. That call resets the
+queue's BQL/dql state (dql_reset(): num_queued = num_completed = 0)
+while the live ring is still actively transmitting and completing
+Tx on that same queue.
 
-This can be reproduced on systems with Intel X710 NICs under memory
-pressure, where the second port's DMA allocation fails after the first port
-succeeds.
+The next time the live ring reports completions for bytes that were
+queued before the reset, dql_completed() can underflow its own
+sanity check and hit:
 
-Fix by freeing the temporary tx_rings[i] in the error path instead of
-the live vsi->tx_rings[i].
+	BUG_ON(count > num_queued - dql->num_completed);
 
-Fixes: 74608d17fe29 ("i40e: add support for XDP_TX action")
-Signed-off-by: Filip Balluch <fballuch@redhat.com>
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+i.e. a guaranteed kernel panic, not just a warning, given a queue with
+outstanding (queued but not yet completed) Tx traffic at the moment
+the clone is freed.
+
+Reproduced on real hardware by forcing i40e_setup_tx_descriptors() to
+fail partway through building tx_rings[] while flooding real Tx
+traffic on the affected queues:
+
+    kernel BUG at lib/dynamic_queue_limits.c:99!
+    RIP: 0010:dql_completed+0x285/0x2a0
+    Call Trace:
+     <IRQ>
+     i40e_napi_poll+0x74b/0x1700 [i40e]
+     __napi_poll+0x10a/0x200
+     net_rx_action+0x2f7/0x380
+     handle_softirqs+0xcc/0x270
+
+Confirmed the same trigger no longer panics with this fix applied,
+including repeated resize/traffic cycles.
+
+Clear the clone ring netdev before freeing it in both error paths, so
+i40e_clean_tx_ring()'s existing `if (!tx_ring->netdev) return;` guard
+skips the netdev_tx_reset_queue() call for the clone. This mirrors the
+same idiom i40e already uses for XDP Tx rings, which also have no
+netdev_queue of their own (ring->netdev = NULL in i40e_vsi_setup_tx()).
+Only the temporary, about-to-be-freed clone is touched; the live ring
+in vsi->tx_rings[] keeps its netdev.
+
+Fixes: 9f65e15b4f98 ("i40e: Move rings from pointer to array to array of pointers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
 Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
 Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-Link: https://patch.msgid.link/20261113004602.129864-3-anthony.l.nguyen@intel.com
+Link: https://patch.msgid.link/20261113004602.129864-4-anthony.l.nguyen@intel.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: e3916fa03f4d ("i40e: avoid resetting BQL state when freeing temporary Tx rings in set_ringparam")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/i40e/i40e_ethtool.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/intel/i40e/i40e_ethtool.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
-index 077d5daaedcca..b1f8ee07ee2f3 100644
+index b1f8ee07ee2f3..618119130e95c 100644
 --- a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
 +++ b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
-@@ -2264,7 +2264,7 @@ static int i40e_set_ringparam(struct net_device *netdev,
+@@ -2158,6 +2158,8 @@ static int i40e_set_ringparam(struct net_device *netdev,
+ 					i--;
+ 					if (!i40e_active_tx_ring_index(vsi, i))
+ 						continue;
++					/* not live yet, skip its BQL reset on free */
++					tx_rings[i].netdev = NULL;
+ 					i40e_free_tx_resources(&tx_rings[i]);
+ 				}
+ 				kfree(tx_rings);
+@@ -2263,8 +2265,11 @@ static int i40e_set_ringparam(struct net_device *netdev,
+ 	/* error cleanup if the Rx allocations failed after getting Tx */
  	if (tx_rings) {
  		for (i = 0; i < tx_alloc_queue_pairs; i++) {
- 			if (i40e_active_tx_ring_index(vsi, i))
--				i40e_free_tx_resources(vsi->tx_rings[i]);
-+				i40e_free_tx_resources(&tx_rings[i]);
+-			if (i40e_active_tx_ring_index(vsi, i))
++			if (i40e_active_tx_ring_index(vsi, i)) {
++				/* not live yet, skip its BQL reset on free */
++				tx_rings[i].netdev = NULL;
+ 				i40e_free_tx_resources(&tx_rings[i]);
++			}
  		}
  		kfree(tx_rings);
  		tx_rings = NULL;
