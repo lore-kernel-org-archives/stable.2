@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356237;
-	b=CyNicPri7xFMhmMfng7Z9UV7s1+pTM/vDvPJRjN8tLsNQOj+1Ux+M43tOJKZKihEuC14
-	 zRneIlW28EgdYnUqqMvB4U1q1jPpM2N6jZfixLM/xO0NtnfmDaSvO9aXM1b3zdVTdqZ3j
-	 3hjC/7LK63JJZ/pQJJrjGo39FRo+zW1p9yHQW0CmQJDA6wI3fsQ880PmF9pilR2K7kXwu
-	 foSa2w4077DdMHFjLFxl/SyE5UFdVu7pathjvsIn4DsuJpfXBM08m+QLkF9J+xcRFzFm5
-	 A7+xxgwJw7SJ9F2Z1thsmvX58At6XVpOgbuVr5NPGFwFfxQkPufzF7DAfMDa0ptNzAw==
+	t=1796356304;
+	b=atvSKHdiO+aO6fSxiNSoEBJqVl/bRhVaK8mJ/bnbiBoslcJWJMh8LQAgJZsKsTWsSW8J
+	 gVpRax8Au7DBxcpM8jAWqt2dPJ/oPmOanHokHm/Xob1vM//7At+h77h19C6Z3Ia70dEBj
+	 pKPlCXxApvb7qUsILoZ5Hrq0Z7ljGZ4g69Xe3nC4rYUwCujIdo68Gko2jy5Mr9mO/p0No
+	 lhMI5OwYPMhrO01rG/r7awzLFdHFdL3xNB3D7xebFNOl7vDOGdMbsnYsA5IOlWJ/Yxhe4
+	 IKNULmjLShLsLgBp70/Tbp2h2saYYKKRoqnPymzYZENexjLb3NgJQTAeHJXu34bTY1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356237;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Ijp8+Wb3ZycTRH9+eIWg1FEJEwsXYzy/uV4+b4K7B/I=;
-	b=NshbKWxL+vA6iRzRg4/eCfydu0r3hU+iZEI6VXoevQqGuxurI7g+eFGgegySWhC2gogC
-	 fQwte3QEA4AU7ozOHSYuGOjDlIokFwdFml/Oe1rHI9mVZuhdLFNaOhDot0lp3MqB/wH+j
-	 gO+qoIziQHcEDDv04Ht88CS3vc90Y2jWBFK3Sk0C0ywMGtdrLd6krkRgkqqv10PRJ41Zo
-	 885tVtHl6a6SEw/7ExAckBAO+V9cdFHVIBTXPxa5IehOJbHouDLvgoByWFrD/XnF9yZz2
-	 mxoizx1Gy16VHlDBXxg/w/sHUBdrsZM4V2gDkmm1yKnM4KIEX2rYzoJkf//QidN9rVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356304;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=zqnuteVey356G3Tn4dMGAmydg1oMYSJfkrA+V3zwNFQ=;
+	b=kssfWh2nLaqskKrWMVD0K4REKK1YCdHRHWY1NTrAqu623+ASjpVVk6VJl1BAbaPWBFCr
+	 4c3SLZA1K5UpWx86LuHROKTzArBUkgyafVoY8a6chf29esGcjgeiY3AostBmOWaFAfhku
+	 ierY2Di5u/jL0ovCboORFdDTpvrIcYsCGimLJaEofAreAhMw5OZONEd/cGNo/IdTtvwza
+	 po3S3JVTNzYaCt+KaNEZtyQ/cPh0KjsfWlbhyA01T5POArIGGyphdEWVvgZ7QpIFfvom8
+	 tmq4e/yKgBjfR1iXDI0pev9MbFeVcdcu3/0Ml9ScLkgtbrjUInUzzpK9pjsBHhKFbdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBGNZAkO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b6WQzoth;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA1FD606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:50:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 591CB606A322;
+	Fri,  4 Dec 2026 03:51:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBGNZAkO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6EFB1F000C2;
-	Fri,  4 Dec 2026 03:50:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b6WQzoth
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AA001F0092C;
+	Fri,  4 Dec 2026 03:51:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796356237;
-	bh=Ijp8+Wb3ZycTRH9+eIWg1FEJEwsXYzy/uV4+b4K7B/I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dBGNZAkO1QiHkn44vYzeqhTQr3dit2aqthScvnCscDwmlhiob92gXTvuMCcmO4ZJS
-	 JHwKYr7307SroDAYc/dIikjWI6b3ai9VatsIHktJiXQqbHoTqhKXXN8P5fq4WnRLZs
-	 NHYXxNTZ7Mf79wVQzIxQAUtLEXphuaGOtqMvefdO1o2p8xF9ICxzjJbOiN8QG2mc6/
-	 e3xUU3joNxyV01zUsFtbQ5ur1vYuVJ5w/p1w9s1CEKB4KqxtveZsS0ApK5THORJMrz
-	 RyAQ4v7X6xS5PB8O/ant9QCBJxs01IfGfYBkE5JI8ehQxBPp1Ne6FCDSZ8jnuP67ON
-	 arRvJwTA/Y4kA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Axel Mierczuk <axel.mierczuk@1password.com>,
-	Julian Anastasov <ja@ssi.bg>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] ipvs: skip cport 0 connections in ip_vs_conn_out_get()
-Date: Thu,  3 Dec 2026 22:50:35 -0500
-Message-ID: <20261204035009.2514529-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120222-onstage-thinness-4a55@gregkh>
-References: <2026120222-onstage-thinness-4a55@gregkh>
+	s=k20260515; t=1796356304;
+	bh=zqnuteVey356G3Tn4dMGAmydg1oMYSJfkrA+V3zwNFQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=b6WQzoth7+vSwL7FZ2ItAFHQmya4j9A5TazxIIgKJHK5Gz+i/A4rXYBvHLJvdPavQ
+	 lKzzyWP4PoGQ4q+hXZioI5RUKBEW/wegkLLHN5R4MoF1GMhhl82EDdceweVZAE2+pW
+	 jY6oY8jYH0Vhj8SCXJ5NC0EBowm1NCxX7UGVT9+R7RqQ3wYS1l+HeznFME9rai3/0o
+	 b2hSATAOPhn85s6OFIqhyuN12XAGi9gNcpQbf/WphnApHXfSY/AU5JASIJBySMEaSx
+	 4YT5gE/JhEf/0sakmjdZli/xbyt7w2kwnYYxQwzRzaoTSYbv6/bV37YaAg7FzdPWMA
+	 1T4gdlC5/yigQ==
+Subject: Re: [PATCH can-next v4 2/6] can: bittiming: can_calc_bittiming():
+ catch brp * tsegall overflow
+From: netdev-bot+sashiko@kernel.org
+To: mkl@pengutronix.de
+Cc: mailhol@kernel.org, socketcan@hartkopp.net, wg@grandegger.com,
+ davem@davemloft.net, kernel@pengutronix.de, linux-can@vger.kernel.org,
+ 25031212351@stu.xidian.edu.cn, stable@vger.kernel.org, byu@xidian.edu.cn,
+ wencheng@xidian.edu.cn, kuba@kernel.org
+Date: Fri, 04 Dec 2026 03:51:43 +0000
+Message-ID: <179635630301.3142.7923136246459818126@kernel.org>
+In-Reply-To: <20261202-bittiming-fix-conversion-v4-2-fae7aaaf3191@pengutronix.de>
+References: <20261202-bittiming-fix-conversion-v4-2-fae7aaaf3191@pengutronix.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,54 +64,123 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Axel Mierczuk <axel.mierczuk@1password.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-[ Upstream commit 5c8d6e2596e0935e2ace0b94e86ffb99e8434cd9 ]
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-ip_vs_conn_out_get() does not filter templates. A template with
-cport 0 is matched by a packet sent to client port 0 that traverses
-the out hook, and handle_response() then runs ip_vs_set_state() and
-the timeout update on a connection that must never see packets. A
-backup server receives such templates over the unauthenticated sync
-protocol. An ordinary connection scheduled for a client that uses
-source port 0 has cport 0 as well and is matched the same way.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Apply the rule used by __ip_vs_conn_in_get(): a lookup for client
-port 0 matches only connections flagged IP_VS_CONN_F_NO_CPORT, which
-still wait for their cport, and a lookup for a nonzero client port
-matches only connections without this flag. Test p->vport, which was
-already compared with cp->cport, instead of reading cp->cport again.
+- [Medium] In can_calc_bittiming()
+  (drivers/net/can/dev/calc_bittiming.c), the new…
+- [Medium] can_fixup_bittiming() (drivers/net/can/dev/bittiming.c:106 at
+  this commit) computes 'priv->clock.freq / (bt->brp *…
 
-ip_vs_ftp_out() relies on the first case: it looks up the data
-connection with client port 0 to find the IP_VS_CONN_F_NO_CPORT entry
-created for an earlier PASV or EPSV reply. That lookup keeps working.
+--
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Suggested-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Axel Mierczuk <axel.mierczuk@1password.com>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-[ sashal: Adapted the cport-0 check to the older flat loop layout in ip_vs_conn_out_get(), with context lacking the cp->ipvs == p->ipvs namespace check. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- net/netfilter/ipvs/ip_vs_conn.c | 2 ++
- 1 file changed, 2 insertions(+)
+can: bittiming: can_calc_bittiming(): catch brp * tsegall overflow
 
-diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
-index f88c99a1ca5b7..e509755c00f37 100644
---- a/net/netfilter/ipvs/ip_vs_conn.c
-+++ b/net/netfilter/ipvs/ip_vs_conn.c
-@@ -427,6 +427,8 @@ struct ip_vs_conn *ip_vs_conn_out_get(const struct ip_vs_conn_param *p)
- 		if (p->cport == sport && cp->af == p->af &&
- 		    ip_vs_addr_equal(p->af, p->vaddr, &cp->caddr) &&
- 		    ip_vs_addr_equal(p->af, p->caddr, saddr) &&
-+		    (!p->vport ^
-+		     (!(cp->flags & IP_VS_CONN_F_NO_CPORT))) &&
- 		    p->protocol == cp->protocol &&
- 		    cp->ipvs == p->ipvs) {
- 			if (!__ip_vs_conn_get(cp))
+This patch replaces the unchecked brp * tsegall multiplication in
+can_calc_bittiming() with check_mul_overflow(). Any time segment
+combination whose product does not fit in an unsigned int is now
+skipped. The brp and tsegall limits come from the CAN controller, and some
+devices report them over USB.
+
+> diff --git a/drivers/net/can/dev/calc_bittiming.c b/drivers/net/can/dev/calc_bittiming.c
+> index 8889d55fea652..cf8310537df23 100644
+> --- a/drivers/net/can/dev/calc_bittiming.c
+> +++ b/drivers/net/can/dev/calc_bittiming.c
+> @@ -133,7 +133,10 @@ int can_calc_bittiming(const struct net_device *dev, struct can_bittiming *bt,
+>  		if (brp < btc->brp_min || brp > btc->brp_max)
+>  			continue;
+>  
+> -		bitrate = priv->clock.freq / (brp * tsegall);
+> +		if (check_mul_overflow(brp, tsegall, &div))
+> +			continue;
+> +
+> +		bitrate = priv->clock.freq / div;
+
+[Severity: Medium]
+Can div still be zero at this division?
+
+check_mul_overflow() only catches products that wrap. A product of zero
+that does not overflow still passes.
+
+Take an even tseg where tsegall * bt->bitrate is larger than
+priv->clock.freq. Earlier in the loop, brp then comes out as zero:
+
+	brp = priv->clock.freq / div + tseg % 2;
+
+If the device reports brp_min == 0, the range check above does not reject
+brp == 0:
+
+	if (brp < btc->brp_min || brp > btc->brp_max)
+		continue;
+
+In that case check_mul_overflow(0, tsegall, &div) returns false with
+div == 0, and priv->clock.freq / div divides by zero.
+
+gs_usb and ucan copy brp_min from the device without validating it. For
+example, gs_make_candev() does:
+
+	dev->bt_const.brp_min = le32_to_cpu(bt_const.brp_min);
+
+A CAP_NET_ADMIN user who sets a high enough bitrate reaches this path
+through can_changelink()->can_get_bittiming()->can_calc_bittiming() with
+RTNL held.
+
+The last commit in this series, "can: bittiming: register_candev(): reject
+unusable bit-timing constants", appears to fix this. Its
+can_bittiming_const_valid() rejects !btc->brp_min at registration, so the
+division can only fault at commits before that one.
+
+This patch is marked for stable. Would it be worth also skipping div == 0
+here, or moving the registration check ahead of this patch in the series?
+
+>  		bitrate_error = abs(bt->bitrate - bitrate);
+>  
+>  		/* tseg brp biterror */
+
+[Severity: Medium]
+This guards the brp * tsegall product in can_calc_bittiming(). Does
+can_fixup_bittiming() in drivers/net/can/dev/bittiming.c have the same
+unchecked 32-bit multiplication?
+
+drivers/net/can/dev/bittiming.c:can_fixup_bittiming() {
+    ...
+	bt->bitrate = priv->clock.freq / (bt->brp * can_bit_time(bt));
+    ...
+}
+
+bt->brp comes from the user-supplied tq and is bounded only by the
+device's brp_min and brp_max. can_bit_time() is bounded only by the
+device's tseg1_max and tseg2_max.
+
+Suppose a gs_usb or ucan device reports a large brp_max, for example 2^28
+or more. With a bit time of 16 the product wraps to exactly 2^32, which
+makes the divisor 0. A device brp_min of 0 would also allow bt->brp == 0.
+
+can_get_bittiming() reaches this function when the user sets tq and
+leaves bitrate at 0:
+
+	if (bt->tq && !bt->bitrate && btc)
+		return can_fixup_bittiming(dev, bt, btc, extack);
+
+Later commits in the series seem to fix this. "can: bittiming:
+register_candev(): reject unusable bit-timing constants" requires
+brp_min >= 1, brp_max <= 65536 and tseg1_max + tseg2_max + 1 <= 1024.
+
+"can: bittiming: can_fixup_bittiming(): reject too high values for
+prop-seg/phase-seg1" also stops the prop_seg + phase_seg1 sum from
+wrapping. Together they keep the product between 1 and 2^26.
+
+Should this patch also guard the division in can_fixup_bittiming(), so
+the stable backport covers both places?
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-bittiming-fix-conversion-v4-0-fae7aaaf3191%40pengutronix.de
