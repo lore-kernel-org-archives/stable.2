@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387431;
-	b=4HkWJgAG2xEivUNaPFF9BjmzDQC4Yl5jL0Nyf1jFRsScyHZs1SYX93j23KGKwyqCkTCc
-	 7H1xPZ8pxYXwAdlfL0aDSyLVe+VMxTBvi0RMxokUCn/OgYBHevxN89mOKs1RRG56+2Ayl
-	 IcQhqQqHkYwcvyqRhR243zJLSVAZLinLmGnMiHPP2vPjt6CqBaEghyimWQOfo8JQTY944
-	 aNTjN4K3u+XhGGDasIXCbnENVmcgfw8TI91AuIv1F9wa0zSfN6IrDXX0+ntmSrGa8GzfJ
-	 pvI9kzqOzqZFyVGbOrLOuUsHvz37aSuj9YkJOVMAXfWS4+/t8nCxeF2oD9tXUxebkXg==
+	t=1796387433;
+	b=WOBjjFknReJRYfgZpBHiNo23I9XffmH5OAVSYLgySTCGTQ/AdMHTEVETnclnS9VwdDCt
+	 sWDmuqJEV7NWKsg6s6k7thyBGaqUZa+cdrl6ZVKDml1XbCSIMH9/I+PU5dzppbSr1mmte
+	 9wSgK8lceIPDIKRaBLHnMe05v26LsCWp+Res6gOQd0Tq6vQdwZALY5gHV/+wTt8lZZVjd
+	 UX3r7zgbOUkAgCA82PAoOjT/QevhsstvGK9RY1LyDSzUEjKP+B8R/z7VSLUAgClAnfJoG
+	 9tK9H9lKPk1HPHlMudB++vpaoekXvYUHHCIIPSnDc8PNfBkOWJghDMztvFOVT5YC5Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387433;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=byxj1QL6qQVXaZ0PkR5dGd7kF8DkSFDcbbdMoDNaMp0=;
-	b=NxbQxIoQQoNJXq7c+eAqBj1Z59Ceyv1e9rEw2+PEhKJvLlzf91sK6644kE+oOvPcppYa
-	 90ylrxak0xHMNSD3AwwBUXxhuCmhBCGGC0le9/MPT8sqzD++vk44HsRhKjkNco5hQUrLt
-	 DpR7Ls5zNjPTjlyEQGmWiJarGt8WgImW3JVve8HPzzttskKtzKhN3Dee2LDGQZo5G+MZZ
-	 y4shxqryIOlnGdGRtfQAFiFNIm4oA4mFVI79kTnvSJXgNZIap0eD6xzYATtZiBTIxgYz/
-	 J3dLuOUjZNye/riAwxTzUdLY/a4JghYQnL6UCdTeW08cA9Y/Gj4YoWu7RW+QfjnnyJQ==
+	bh=iRUZlrtF0BQkdCuk5+7LfbUkCueW8Voh/hmKPFBOppY=;
+	b=wdDCERWozPaEd2BI4npjN9PZIErRo1VpEI8bmxQvK2eT7KOB62JnZ/rLxvFwBq5k0tIm
+	 roYKvx1Fa1riXkUiPR5crMoaq1o85myJT5qqOsZtrErFJAqy/ISFP+n50mqrAiu4lkP+/
+	 NtnRA/CYa7TYR9KYdgyZI3VRM9DDZcoHaW89/tkvuexK0MJI1mMb9P7JYxLXa9A4PzeY8
+	 GOTDyBB72gitfCyB4R83MAOdCO1n/l9E8YZ/CUr8ErBUUYCu1+i3p56LAgxCuUWB9i+8t
+	 j6djJ+VdzzM6kzM9fPXs6OdAumT8EL9J9wBIC1dtMsM81U4XLmau4lYb0aq9TRekhzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FkLBNYe+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LY7FrNx9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52EB2606A32C;
-	Fri,  4 Dec 2026 12:30:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C345606A33B;
+	Fri,  4 Dec 2026 12:30:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FkLBNYe+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C57061F000C2;
-	Fri,  4 Dec 2026 12:30:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LY7FrNx9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EDB1F000CE;
+	Fri,  4 Dec 2026 12:30:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387431;
-	bh=byxj1QL6qQVXaZ0PkR5dGd7kF8DkSFDcbbdMoDNaMp0=;
+	s=korg; t=1796387433;
+	bh=iRUZlrtF0BQkdCuk5+7LfbUkCueW8Voh/hmKPFBOppY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FkLBNYe+nBLFXd8RT52xoIfP/zliTqEoQmWD2S67aLVXWz9YAcJdnMxipmbdgNhXs
-	 k8ITH52K2XJD2Qd1MLdAnFSUoowlVD+wNKnNRmTj7bktKSjZYTLZ1tRvpwR9MHeiLG
-	 ZBUghIDhj8ShX/+bHdKk0zgKfFrfHayOCcRQF+Ls=
+	b=LY7FrNx9HVm79efq7R7vsATy5+5pfSL9JyHOG3eLup4Z4oFwEB+LtpbKEm1LHUO4X
+	 Dhlmzezk1A2m0uzAeDkfitq8a+GR4xXA3jfnrc1KrAIETcaCEP+Xggil0oSWHxQuiH
+	 lKpF9JU/3jNDdPkdmSu7avEqixade+wIBu+BirBQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Muhammad Usama Anjum <usama.anjum@arm.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Kimi Security Team <bug-report@moonshot.ai>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Yilin Zhang <yilinzhang@moonshot.ai>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0241/1059] mm/userfaultfd: wake all waiters on unregister
-Date: Fri,  4 Dec 2026 18:56:12 +0900
-Message-ID: <20261204100650.516180922@linuxfoundation.org>
+Subject: [PATCH 6.1 0242/1059] mptcp: do not use Fast Open on MP_JOIN subflows
+Date: Fri,  4 Dec 2026 18:56:13 +0900
+Message-ID: <20261204100650.543336326@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,76 +71,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Yilin Zhang <yilinzhang@moonshot.ai>
 
-[ Upstream commit 3afb19d68cc5e7851fdb1069c8094af97bd80417 ]
+[ Upstream commit 6d2cf411aba2aa0bd641b49be5b1964ac5097a50 ]
 
-UFFDIO_UNREGISTER only wakes pending faults if VM_UFFD_MISSING is set.
-Threads waiting on write-protect, minor or RWP faults can therefore remain
-asleep after unregistering a range that does not track missing faults.
+tcp_fastopen_create_child() hands the SYN packet itself to
+subflow_syn_recv_sock(). For an MP_JOIN request this takes the
+fatal fallback: the cloned child is destroyed and handed back with
+drop_req flagged, but tcp_fastopen_create_child() does not check
+the flag and queues it, so accept() can expose the freed child.
 
-Wake pending faults regardless of the registration mode so they can retry
-without an explicit UFFDIO_WAKE or closing the userfaultfd. This matches
-the existing behavior for missing faults, including removing unread fault
-messages for the woken waiters.
+MP_JOIN cannot use Fast Open: data on a subflow requires the
+completed HMAC exchange (RFC 8684, sec. 3.2). Refuse it (only the
+TFO path passes a SYN skb here) and let tcp_conn_request() fall
+back to the regular MP_JOIN handshake; also strip the Fast Open
+cookie from MP_JOIN SYN/ACKs.
 
-Fix generated by an LLM and sent by Josef Bacik in private.
-
-Fixes: 63b2d4174c4a ("userfaultfd: wp: add the writeprotect API to userfaultfd ioctl")
+Fixes: 90bf45134d55 ("mptcp: add new sock flag to deal with join subflows")
 Cc: stable@vger.kernel.org
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-[ david: rebase; simplify description ]
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
-Link: https://patch.msgid.link/20261031-fixes_core-v3-24-d6437171ecc3@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Dropped the userfaultfd_missing() guard in fs/userfaultfd.c (the function isn't in mm/userfaultfd.c here), and kept wake_userfault(vma->vm_userfaultfd_ctx.ctx, &range) instead of upstream's ctx. ]
+Reported-by: Kimi Security Team <bug-report@moonshot.ai>
+Suggested-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Suggested-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Yilin Zhang <yilinzhang@moonshot.ai>
+[ Moving code to avoid clearing TS and consolidating checks. ]
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261030-mptcp-tfo-mpj-v4-1-e6eff2027342@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: omitted the upstream hunk in subflow_prep_synack() that clears the Fast Open cookie for MP_JOIN, since that function doesn't exist here; only the subflow_syn_recv_sock() check was applied. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/userfaultfd.c | 22 ++++++++++------------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+ net/mptcp/subflow.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/fs/userfaultfd.c b/fs/userfaultfd.c
-index 00690ada9c7b0..3b75d42338846 100644
---- a/fs/userfaultfd.c
-+++ b/fs/userfaultfd.c
-@@ -1642,6 +1642,8 @@ static int userfaultfd_unregister(struct userfaultfd_ctx *ctx,
+diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+index b192a4d8b707c..034bc4186dc8d 100644
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -782,6 +782,13 @@ static struct sock *subflow_syn_recv_sock(const struct sock *sk,
+ 			fallback = true;
  
- 	ret = 0;
- 	do {
-+		struct userfaultfd_wake_range range;
-+
- 		cond_resched();
- 
- 		BUG_ON(!vma_can_userfault(vma, vma->vm_flags));
-@@ -1659,18 +1661,14 @@ static int userfaultfd_unregister(struct userfaultfd_ctx *ctx,
- 			start = vma->vm_start;
- 		vma_end = min(end, vma->vm_end);
- 
--		if (userfaultfd_missing(vma)) {
--			/*
--			 * Wake any concurrent pending userfault while
--			 * we unregister, so they will not hang
--			 * permanently and it avoids userland to call
--			 * UFFDIO_WAKE explicitly.
--			 */
--			struct userfaultfd_wake_range range;
--			range.start = start;
--			range.len = vma_end - start;
--			wake_userfault(vma->vm_userfaultfd_ctx.ctx, &range);
--		}
-+		/*
-+		 * Wake any concurrent pending userfault while we unregister,
-+		 * so they will not hang permanently and it avoids userland to
-+		 * call UFFDIO_WAKE explicitly.
+ 	} else if (subflow_req->mp_join) {
++		/* a SYN skb here comes from TFO, which MP_JOIN cannot use: just
++		 * fall back to the regular path.
 +		 */
-+		range.start = start;
-+		range.len = vma_end - start;
-+		wake_userfault(vma->vm_userfaultfd_ctx.ctx, &range);
- 
- 		/* Reset ptes for the whole vma range if wr-protected */
- 		if (userfaultfd_wp(vma))
++		if ((TCP_SKB_CB(skb)->tcp_flags & (TCPHDR_SYN | TCPHDR_ACK)) ==
++		    TCPHDR_SYN)
++			return NULL;
++
+ 		mptcp_get_options(skb, &mp_opt);
+ 		if (!(mp_opt.suboptions & OPTION_MPTCP_MPJ_ACK))
+ 			fallback = true;
 -- 
 2.53.0
 
