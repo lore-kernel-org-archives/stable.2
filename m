@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366447;
-	b=HecTJov7nACOULx1+Ij2reVbyS5cLp1s5uN/Q9lpkNu6gVnIHjKejZStdFsdvKUGSh81
-	 ZGk0eCF2kr/tp1++uEEfwecChPTRBwwkEzbu6GMvsO6vZEHQGKwR1V2jXt/coO7VXdq2A
-	 KKY0XHT/npItAdikbt4wz4FZ7IWbsSloZF68yCMS9ZMYrNN5Be8Danfyty66Pv3evytMy
-	 O0FQjRobBEhEqV4j7gdMtmxrN2QnUmAG/33+mY+hAtClWWXbjliOkukj5HCaiI2AVzVv5
-	 GtzhndrhJaLGegzMm9Uy4rqabr0IzeXDQgktWwfEUOqSra761rTjVA7qNW4tnqjKq8g==
+	t=1796366571;
+	b=VFAFUz6fYeX6cFFwGrrjEO6/PTqwyAwifFTcftebvenvJINPAl+xGqJbKxw3un4aJao8
+	 4UhHx8eoIqlNx/H3AxGnSvNa+sQdTdds0uI8uAhXAwQvxG3BR7YUsmcc6sfvG+RvE/AxC
+	 2uz/uPRkT9FSr4ZNcdIYsZGdModuqsTiS4GmTyfPfxx1gaNMEi4JZbsq+zhd48r/U69gO
+	 NGD1096tNla0YHAkDnQsd9/IhM39oTurZ79ohdza1r0ZsUVHcxWmQ/DfR49+vjr11hRVC
+	 FsffGmyRN4em8nGAiAsuZC/En9H2qdrM4Fa8lb/eEfG/XZKLzT3B2S4oex7RCLXuUQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366447;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=wSkCZ9ZzOSPsW/VcTHD3+dANl64QHLisB++o0dg9p24=;
-	b=LomS/JPuok4qk5OXxGaihm2t3Zhbld0mv2ouJ4YwJGqFTVMOH/3/+cKpcNtIbD3DJgQv
-	 CK1Cmm8Szwbq4U8FYoSCmRnlaCHxA+PtVSpyWfi9/cyk4P/p83fQSKuoe4wBRYEW9AzJr
-	 B4s1gJK5bV4iExvVy9C2WAoFay24x1mnhVCGsfNKFv8pLKBLDUnibWw2ziDb1OgjUwqxy
-	 UePuO9ql5aIt8xPgok83Ou20tXE9H9iYrZo0Nzwm6Wmff6Wf5ji0lZ/IGaLggTPKWPYQu
-	 hb0/JP7Ks/dSUK5Ux1QCajCwtMfTIKoN49cq8Tuz8fckRxDIgREqG0Er1Tb1GL+gPOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366571;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=h4TtnMRSuSW2100iG/oPBFMoOokBy2Ty8RUUfCQ2tB3HLVuKAaf2KKv0yThpMQZvGJiw
+	 PgkThIioNeHOPVRAPlsJthu3y5FHEXBHZJO/1OFPH5wdnTjOhllGLGh2QXwEjhlGfIoZR
+	 BzB5b1BJRtIZc0BSOLszfjmvG8W3vQ9OcE1ApW8kcCIRw30HcHEJhGgHLXO3pfET8reU1
+	 f700g/Ly38ffkyVZHfxizQjsnvsZZX/JFLiYz1rVNtXwCd/dDU8dwCqGX/z3oWoqq+Npz
+	 xJwy0H2grsSVIp0Tc16iWaXaQE7gLIDC9V3s47uuAMcV4zHi2Vcl2DP4BOu6S4K0BBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T0Ft6Hl0;
-	arc=none smtp.remote-ip=91.218.175.7
-Received: from mta0.migadu.com (out-7.mta0.migadu.com [91.218.175.7])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vh1YP6eq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A0F6606A32F
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 06:40:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A0F6606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49DB1606A322;
+	Fri,  4 Dec 2026 06:42:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T0Ft6Hl0
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=0TjfBM4eSq6WHc2m3ZDDr2kzaIBFNyAVWZwOqAFOInM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796366444; v=1; x=1796971244;
- b=T0Ft6Hl0kLIKKBinhryyi3lcNtKj/fzy+bRIRUEPJ62WDKvi5uauonRsZL1+BOXP/lap163W
- gd2e0+LkviD/6jwEEYBr0QqKxQ/U09Ce2gbL8J67Y/ZWJ1XK8SAUZyayQXobIWmZ214N2PHlst+
- PcQAEI2G0Pcp7H3NALz8qrMs=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 15280984329fc7a8;
-	Fri, 04 Dec 2026 06:40:42 +0000
-X-Mizu-Trace-ID: 15280984329fc7a8
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vh1YP6eq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DB331F000C2;
+	Fri,  4 Dec 2026 06:42:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796366570;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Vh1YP6eqXU/8HISqKWpY7/N4ssSEAxgB5TMkFDPPGFKsjJ75HjQ/MsSuSURANlHE0
+	 r0lwDbV83YwNX+zeYfBIkXCB1UXHylFs+GDNczHPIVzcBRnPlodxnkeXSC0+jywM0y
+	 JVU/ZsYc8mojWINMXU58fcWvcwLKXRvd8O29ukPPs+I2YAT8IyzEzKVv7WfKChYyq4
+	 73EGY+9/cA/0BVR2ExPyJngKJC4WwmxrBID5hz3PxFpBJj3RxNiSaVHpBY4sLekF6T
+	 JAX078KDA56T5h0fETQWAPDi6D4BfzkBj8+qGVKBMIMmvsVJrtKLVoloaUK4I2dLeW
+	 xS2mAwsFBoMDQ==
+From: netdev-bot+sinfo@kernel.org
+To: Hongyu Guo <guohongyu@cmss.chinamobile.com>
+Cc: netdev@vger.kernel.org, Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+ Wen Gu <guwen@linux.alibaba.com>, Philo Lu <lulie@linux.alibaba.com>,
+ stable@vger.kernel.org, 13057616121@163.com
+Subject: 
+ Re: [PATCH] eea: do not credit TX completions without a matching descriptor
+Date: Fri, 04 Dec 2026 06:42:50 +0000
+Message-ID: <179636657003.3305.15898421567218826693@kernel.org>
+In-Reply-To: <20261204062855.344139-1-guohongyu@cmss.chinamobile.com>
+References: <20261204062855.344139-1-guohongyu@cmss.chinamobile.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,153 +62,31 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 16/35] hugetlbfs: fix deadlock between hole punching
- and memory failure
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-16-9bbeabb555d2@kernel.org>
-Date: Fri, 4 Dec 2026 14:17:51 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>,
- Mina Almasry <almasrymina@google.com>,
- Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>,
- Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>,
- Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>,
- Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>,
- James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>,
- Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>,
- Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>,
- Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>,
- Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>,
- Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- linux-mm@kvack.org,
- linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>,
- linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org,
- Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>,
- Jiaqi Yan <jiaqiyan@google.com>,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <6055BAF3-0936-4442-95DC-C93F83DF98C9@linux.dev>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-16-9bbeabb555d2@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
 
+Hi!
 
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
-wrote:
->=20
-> From: Chris Mason <mason@kernel.org>
->=20
-> Punching a hole that isn't aligned to the huge page size can deadlock
-> against memory_failure() on a mapped folio at the edge of the hole.
->=20
-> hugetlbfs_punch_hole() locks and zeroes the partial folios with
-> i_mmap_rwsem held for write, following the hugetlbfs locking order
-> documented in mm/rmap.c: i_mmap_rwsem before the folio lock.
->=20
-> However, try_memory_failure_hugetlb() locks the folio first, and then
-> collects the processes to kill under i_mmap_rwsem:
->=20
->    hugetlbfs_punch_hole()              try_memory_failure_hugetlb()
->    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =
-            =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D
->    i_mmap_lock_write()
->                                        folio_lock()
->    hugetlbfs_zero_partial_page()       hwpoison_user_mappings()
->      filemap_lock_hugetlb_folio()        collect_procs_file()
->        waits for the folio lock            i_mmap_lock_read()
->                                              waits for the writer
->=20
-> In fact, the documentation is outdated: hugetlbfs_punch_hole() is the
-> *only* one that still takes i_mmap_rwsem before the folio lock. All
-> other scenarios always take the folio lock before the i_mmap_rwsem.
->=20
-> Only memory failure can deadlock with the hole punch:
->=20
-> * truncation and hole punching of full folios are serialized against =
-it
->  through the inode lock
-> * unmap_ref_private() holds the lock of an anon folio, not of a page
->  cache folio that the hole punch zeroes
-> * migration only tries to take the i_mmap_rwsem.
->=20
-> There is no need to zero the partial folios under i_mmap_rwsem. The =
-lock
-> only protects the VMA tree and PMD table sharing, nothing about =
-zeroing;
-> the inode lock and the folio lock are sufficient.
->=20
-> Let's fix it by only holding i_mmap_rwsem while unmapping the full
-> folios of the hole.
->=20
-> Update the documented locking order in mm/rmap.c and the function
-> comment above hugetlb_folio_mapping_lock_write().
-> hugetlb_folio_mapping_lock_write() could now take the lock
-> unconditionally, but we leave that for a separate change.
->=20
-> The order of the folio lock and i_mmap_rwsem now matches the one for
-> other folios, which is nice.
->=20
-> This has low urgency, as the race shouldn't really happen all that =
-often
-> in practice (never seen).
->=20
-> Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate =
-hole punch")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: adjust comment and description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-THanks.
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
