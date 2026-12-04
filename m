@@ -1,50 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.101.131.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796380727;
-	b=Vobu3hAn5TajhKwtdZluXXG/RFPa1KZ7mrTfjDa/1tn1rZd0F8H8rb+PuOXYWwfStweU
-	 pHgcK+vzmRZEl2U02E8+maKpa0scXuqys3P5JoqM4xsQi2zR5lRw9Hj+CNqffcQS2Qwnq
-	 aiwOjUPIC9fhnifDjpnxj/tSPhv7T9NAzQpjNcS0sc75dvm8h2zfxB14WyOMGVCmmNPDS
-	 gBUjlyqPzcwgvGM/g5fMSqm620AAMCgGRCbcQBLCt3cdmWofFu17ZYT9SqTzgVkykxnNG
-	 U4uZElyhsX8A2FICAY8b22Ogz35XkpaK7OQkUzjTl3c0hHd5CGBhchfnAhp4yZ/5XBg==
+	b=P2MPB/awu7iWSNf7McTSLuoNeeQO3IoFzshIx/+cLMGfmyi/cbURORLtxj/GUgCm8qw2
+	 T/R34ryl39ldiLePoM8jh9HbNioME1ySUMRjkVro77hNmaeih9Z1cN0KNYwrM++mG8HKb
+	 RoMkMR+I6wbvVWN2nTU6FPquHAIbs3ZJSoku3c/VsSGQf6Gj0YeWK9mhfEQ0AbU6U2boq
+	 A7uWGMPnJeJCLQw3t4XijY8J5Y7xwgJ/qlD2ccq/Y/Q4S2UC67CHAA+HDDI5VBW4N4OUi
+	 wvAHL7qw1KmkEu0VfAS/4ZjGrqlJaH2v+NVoeJwANoqEq3X4e2mONSylJ4ShQB2FlMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796380727;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QyHoO49ljTlz6HALn7hEHlqG7+pljFTJ/G4RqMbx6H0=;
-	b=Bp5Dt9TTzxSE3zESXH9ObLuiEelU78rQb3qN4wU+eEgVaJcMxXzKECKzKGGU77ClpQTB
-	 QLuSmWMvN86vq3JOxtAlV8rrnusGRNSAClOLWxH/VQDTnU0pbz17Vsv0zqG/f/NRY5p2D
-	 5hkmRwIDvW8/63WPsVCiJwIw1GP3KGTtd2tOZbnMHQh9PLl0BECz0aG7wGMgM85uaxJ7G
-	 pCdsASANG8nvVoutHwwk4ar9Tdk81EATGpJJ7TXSgZzmPPrYfPgRPyeEUE+8gSHuG7+DY
-	 Pqdl1Q2Ik7HOed3im7ukkVvRIfxBSuKLQOcTlOI6WlAry763EDXBkjmqCgGuNP8nzDQ==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=qcyjO+re38fugyWVkeT0fwpos+spiEIYTXtYG33sGfo=;
+	b=PPLqgjCX/LN9p8Kgzl+FgVIk0pe12S6JeV3BVqorU1xOp1Cy9CyhrLpV9z8rn/tNnQp3
+	 wn3UbuQ6Jgwweb/WUNyQpovUhDjk1Zwk2qNIAOUQFtrzYzTf32Y5A4SPdXcKLJ7W4Erlk
+	 GbzBlSQtRoPW/8iGwWYjx9bnIykNvcnFKL3ccXocMhFJLz3vyUwHulvwtHUbzyTBeO+/n
+	 mp9npnsapcXxCb71rHctnGwCcIBqZ4gXvICwzCSC73CqQrtYnIf0HKuMie6n0JQUrAmYy
+	 rmTVlsV0JxOHi3j4QBbNvRSfR6itXM8iFnNUGrKxR4g6PxwMXmY3LRQoBk7wF8X2JBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=citrix.com;
-	spf=pass smtp.mailfrom=citrix.com;
-	arc=none smtp.remote-ip=160.101.131.9
-Received: from na1pdmzitismtp02.tibco.com (na1pdmzitismtp02.tibco.com [160.101.131.9])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GW9El4z0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB0EE606A322;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DAF2606A32C;
+	Fri,  4 Dec 2026 10:38:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GW9El4z0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B58E31F000C2;
 	Fri,  4 Dec 2026 10:38:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB0EE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
-Received: from mewpvdipd1070.citrite.net (unknown [10.113.40.46])
-	by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id B28C185E47F1;
-	Fri,  4 Dec 2026 05:36:47 -0500 (EST)
-From: Mark Syms <mark.syms@citrix.com>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796380727;
+	bh=qcyjO+re38fugyWVkeT0fwpos+spiEIYTXtYG33sGfo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=GW9El4z0bsuAMBPHV+7hdRtsTgfIwLeY1jxEK7PJvb1iY0kpzXQCYBr9qgEo0Cj88
+	 6FTgjNvoRoBzbbfJZgb1kbClyR+HTc5ADOD7VIZnwcPXcCEbPynp1j/WuKYDCB4KF3
+	 TudlY2gXwVnWLmmCqOlSHWxqyLMahsEQpa/FatCM=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Mark Syms <mark.syms@citrix.com>,
-	linux-cifs@vger.kernel.org,
-	Steve French <sfrench@samba.org>,
-	Paulo Alcantara <pc@manguebit.com>,
-	David Howells <dhowells@redhat.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] smb: client: don't truncate the file when punching a hole
-Date: Fri,  4 Dec 2026 10:38:38 +0000
-Message-ID: <20261204103838.830548-1-mark.syms@citrix.com>
-X-Mailer: git-send-email 2.56.0
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	syzbot+95416f957d84e858b377@syzkaller.appspotmail.com,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Fei Yu <fei.yu@intel.com>
+Subject: [PATCH 7.3 358/742] drm/syncobj: Limit the number of handles and use kvmalloc for user-sized arrays
+Date: Fri,  4 Dec 2026 19:03:42 +0900
+Message-ID: <20261204100644.588221196@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
+References: <20261204100635.034361255@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,76 +62,215 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-smb3_punch_hole() moves the server's EOF out to cover dirty data whose
-size update the local hole punch dropped, and decides whether to from the
-netfs remote_i_size. This tree's cifs does not maintain remote_i_size: it
-is set at inode init and on copy/clone only, so for any file that has
-grown since, the "extension" truncates the file to the end of the hole:
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-	truncate -s 64M f; fallocate -p -o 1M -l 512k f	-> 1572864 bytes
+------------------
 
-qemu passes guest discards through as punch holes, so a guest's first
-discard cuts its image short and every block allocated above the hole is
-lost.
+From: Fei Yu <fei.yu@intel.com>
 
-Ask the server for its EOF instead, so the call can only grow the file.
+commit 6ca87397aeebcfae3057653c3e7c008ccb0bb926 upstream.
 
-Fixes: 288d398df80c ("cifs: Fix FALLOC_FL_PUNCH_HOLE support")
-Assisted-by: Claude:claude-opus-5-5 checkpatch
-Signed-off-by: Mark Syms <mark.syms@citrix.com>
+The syncobj ioctls allocate several temporary arrays whose size is taken
+directly from the u32 count_handles provided by userspace:
+
+ - handles and syncobjs in drm_syncobj_array_find()
+ - points and entries in drm_syncobj_array_wait_timeout()
+ - points and chains in drm_syncobj_timeline_signal_ioctl()
+
+These are kmalloc() allocations, so a count above KMALLOC_MAX_SIZE /
+element size trips the WARN_ON_ONCE_GFP() in ___kmalloc_large_node():
+
+  WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x10c/0x170 mm/slub.c:5459
+  Call Trace:
+   __kmalloc_large_node_noprof+0x18/0x90 mm/slub.c:5502
+   __do_kmalloc_node mm/slub.c:5519 [inline]
+   __kmalloc_noprof+0x3f6/0x710 mm/slub.c:5556
+   _kmalloc_noprof include/linux/slab.h:995 [inline]
+   _kmalloc_array_noprof include/linux/slab.h:1211 [inline]
+   drm_syncobj_array_find+0x3a/0x440 drivers/gpu/drm/drm_syncobj.c:1241
+   drm_syncobj_timeline_wait_ioctl+0x18a/0x640 drivers/gpu/drm/drm_syncobj.c:1356
+   drm_ioctl_kernel+0x2df/0x3b0 drivers/gpu/drm/drm_ioctl.c:817
+   drm_ioctl+0x70e/0xba0 drivers/gpu/drm/drm_ioctl.c:914
+
+The wait entries are 64 bytes each on 64-bit, so with a 4 MiB
+KMALLOC_MAX_SIZE a wait on more than about 64K handles already fails
+today, with a warning.
+
+Fix this in two parts:
+
+ - Reject more than DRM_SYNCOBJ_MAX_HANDLES (1M) handles with -EINVAL in
+   drm_syncobj_array_find(), which every ioctl taking a handle array goes
+   through. The limit is a fixed number, so it is the same on all
+   architectures. It is above what these ioctls can handle today: with a
+   4 MiB KMALLOC_MAX_SIZE the 8-byte arrays already fail above 512K
+   handles on 64-bit, so no request that succeeds now is rejected. A
+   static_assert() makes sure that the largest per-handle allocation, the
+   wait entries, stays below the INT_MAX size limit of kvmalloc().
+
+ - Switch the six allocations to kvmalloc(), so that handle counts up to
+   the limit (64 MiB of wait entries for 1M handles) no longer depend on
+   physically contiguous memory.
+
+Using kvmalloc() alone is not enough: the reproducer asks for more than
+INT_MAX bytes, which hits the WARN_ON_ONCE() in __kvmalloc_node_noprof()
+instead.
+
+Fixes: 3e6fb72d6cef ("drm/syncobj: Add a syncobj_array_find helper")
+Reported-by: syzbot+95416f957d84e858b377@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=95416f957d84e858b377
+Suggested-by: Christian König <christian.koenig@amd.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Fei Yu <fei.yu@intel.com>
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Christian König <christian.koenig@amd.com>
+Link: https://lore.kernel.org/r/20261109014852.2127723-1-fei.yu@intel.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
-This is a fix for 6.6.y only. Mainline is not affected: since the netfs
-write conversion, remote_i_size is maintained on every write, so the
-check in smb3_punch_hole() is correct there. 6.6 got the check from the
-backport of 416871f4fb84 (6.6.49) without that maintenance, and every
-6.6.y release since (checked through 6.6.163) truncates a file that has
-grown since its inode was loaded when a hole is punched below its EOF.
+ drivers/gpu/drm/drm_syncobj.c |   44 +++++++++++++++++++++++++++---------------
+ 1 file changed, 29 insertions(+), 15 deletions(-)
 
-It depends on query_server_eof() from 74f39fa28286 ("smb: client: only
-require read lease for size extending ops"), which is in 6.6.163.
-
-Found as qcow2 images on an SMB share being cut short by guest discards
-passed through by qemu. Tested on 6.6.138 with the 6.6.158-163 smb
-client fixes applied: the reproducer above keeps 67108864 bytes, and a
-qemu-io discard/zero-range pattern test verifies clean.
-
- fs/smb/client/smb2ops.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
-
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 84acf669f88a..20b4072314bd 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -3414,15 +3414,25 @@ static long smb3_punch_hole(struct file *file, struct cifs_tcon *tcon,
- 	 * of the high end of the hole and the proposed EOF.  The problem is
- 	 * that we locally hole-punch the tail of the dirty data, the proposed
- 	 * EOF update will end up in the wrong place.
-+	 *
-+	 * Ask the server where its EOF is: this tree does not maintain the
-+	 * netfs remote_i_size, and a stale one turns this into a truncation
-+	 * of everything beyond the hole.
- 	 */
-+	rc = query_server_eof(xid, tcon, cfile, &remote_i_size);
-+	if (rc)
-+		goto unlock;
- 	i_size = i_size_read(inode);
--	remote_i_size = netfs_inode(inode)->remote_i_size;
- 	if (end > remote_i_size && i_size > remote_i_size) {
- 		unsigned long long extend_to = umin(end, i_size);
- 		rc = SMB2_set_eof(xid, tcon, cfile->fid.persistent_fid,
- 				  cfile->fid.volatile_fid, cfile->pid, extend_to);
--		if (rc >= 0)
-+		if (rc >= 0) {
- 			netfs_inode(inode)->remote_i_size = extend_to;
-+			spin_lock(&inode->i_lock);
-+			CIFS_I(inode)->server_eof = extend_to;
-+			spin_unlock(&inode->i_lock);
-+		}
+--- a/drivers/gpu/drm/drm_syncobj.c
++++ b/drivers/gpu/drm/drm_syncobj.c
+@@ -199,6 +199,7 @@
+ #include <linux/file.h>
+ #include <linux/fs.h>
+ #include <linux/sched/signal.h>
++#include <linux/sizes.h>
+ #include <linux/sync_file.h>
+ #include <linux/uaccess.h>
+ 
+@@ -220,6 +221,16 @@ struct syncobj_wait_entry {
+ 	u64    point;
+ };
+ 
++/*
++ * Upper limit for the number of handles passed to a single ioctl. This is a
++ * fixed number so that the limit is the same on all architectures. The
++ * largest per-handle allocation is the wait entry array, which must stay
++ * below the INT_MAX size limit of kvmalloc().
++ */
++#define DRM_SYNCOBJ_MAX_HANDLES	SZ_1M
++static_assert(DRM_SYNCOBJ_MAX_HANDLES <=
++	      INT_MAX / sizeof(struct syncobj_wait_entry));
++
+ static void syncobj_wait_syncobj_func(struct drm_syncobj *syncobj,
+ 				      struct syncobj_wait_entry *wait);
+ 
+@@ -1051,7 +1062,7 @@ static signed long drm_syncobj_array_wai
+ 		lockdep_assert_none_held_once();
  	}
  
- unlock:
--- 
-2.56.0
+-	points = kmalloc_array(count, sizeof(*points), GFP_KERNEL);
++	points = kvmalloc_array(count, sizeof(*points), GFP_KERNEL);
+ 	if (points == NULL)
+ 		return -ENOMEM;
+ 
+@@ -1064,7 +1075,7 @@ static signed long drm_syncobj_array_wai
+ 		goto err_free_points;
+ 	}
+ 
+-	entries = kzalloc_objs(*entries, count);
++	entries = kvzalloc_objs(*entries, count);
+ 	if (!entries) {
+ 		timeout = -ENOMEM;
+ 		goto err_free_points;
+@@ -1185,10 +1196,10 @@ cleanup_entries:
+ 						  &entries[i].fence_cb);
+ 		dma_fence_put(entries[i].fence);
+ 	}
+-	kfree(entries);
++	kvfree(entries);
+ 
+ err_free_points:
+-	kfree(points);
++	kvfree(points);
+ 
+ 	return timeout;
+ }
+@@ -1238,7 +1249,10 @@ static int drm_syncobj_array_find(struct
+ 	struct drm_syncobj **syncobjs;
+ 	int ret;
+ 
+-	handles = kmalloc_array(count_handles, sizeof(*handles), GFP_KERNEL);
++	if (count_handles > DRM_SYNCOBJ_MAX_HANDLES)
++		return -EINVAL;
++
++	handles = kvmalloc_array(count_handles, sizeof(*handles), GFP_KERNEL);
+ 	if (handles == NULL)
+ 		return -ENOMEM;
+ 
+@@ -1248,7 +1262,7 @@ static int drm_syncobj_array_find(struct
+ 		goto err_free_handles;
+ 	}
+ 
+-	syncobjs = kmalloc_objs(*syncobjs, count_handles);
++	syncobjs = kvmalloc_objs(*syncobjs, count_handles);
+ 	if (syncobjs == NULL) {
+ 		ret = -ENOMEM;
+ 		goto err_free_handles;
+@@ -1262,16 +1276,16 @@ static int drm_syncobj_array_find(struct
+ 		}
+ 	}
+ 
+-	kfree(handles);
++	kvfree(handles);
+ 	*syncobjs_out = syncobjs;
+ 	return 0;
+ 
+ err_put_syncobjs:
+ 	while (i-- > 0)
+ 		drm_syncobj_put(syncobjs[i]);
+-	kfree(syncobjs);
++	kvfree(syncobjs);
+ err_free_handles:
+-	kfree(handles);
++	kvfree(handles);
+ 
+ 	return ret;
+ }
+@@ -1283,7 +1297,7 @@ static void drm_syncobj_array_free(struc
+ 
+ 	for (i = 0; i < count; i++)
+ 		drm_syncobj_put(syncobjs[i]);
+-	kfree(syncobjs);
++	kvfree(syncobjs);
+ }
+ 
+ int
+@@ -1572,8 +1586,8 @@ drm_syncobj_timeline_signal_ioctl(struct
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	points = kmalloc_array(args->count_handles, sizeof(*points),
+-			       GFP_KERNEL);
++	points = kvmalloc_array(args->count_handles, sizeof(*points),
++				GFP_KERNEL);
+ 	if (!points) {
+ 		ret = -ENOMEM;
+ 		goto out;
+@@ -1586,7 +1600,7 @@ drm_syncobj_timeline_signal_ioctl(struct
+ 		goto err_points;
+ 	}
+ 
+-	chains = kmalloc_objs(*chains, args->count_handles);
++	chains = kvmalloc_objs(*chains, args->count_handles);
+ 	if (!chains) {
+ 		ret = -ENOMEM;
+ 		goto err_points;
+@@ -1609,9 +1623,9 @@ drm_syncobj_timeline_signal_ioctl(struct
+ 		dma_fence_put(fence);
+ 	}
+ err_chains:
+-	kfree(chains);
++	kvfree(chains);
+ err_points:
+-	kfree(points);
++	kvfree(points);
+ out:
+ 	drm_syncobj_array_free(syncobjs, args->count_handles);
+ 
+
 
