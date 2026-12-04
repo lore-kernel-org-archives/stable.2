@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387251;
-	b=L4N6GBB0EapfnHkF7XQM28XwxdptY+OqUjJDKjuc4seE0YMyrFF80QZdWMfVbgUyqq7O
-	 wlm/X0jvq+70oJaGj9Bl0b67loRXo+9lpbcU6z1w3vHNqxlWcfaQ6mWikEBAx6P25umjQ
-	 N8j6TyCdr47ED23ebvuQ3Z2frcpfIpLnZbD+YoB9tpaccrRQ0vnU9E3g66e8yFt/U58M6
-	 ptJEe99oQUvnVkoCAgcLpP4Hmh+1qiWfCBmfBgSdaYJOrykZTNopuDRFSnNjN133ZXdik
-	 nBN3+/o/fWNUQelTsnomJqnKOzuo8OtC+lHbKQKlLJpb+ODgVZ0BHDKA1UpRQp5hGYA==
+	t=1796387253;
+	b=i2WdVeiaEw6ZB4Dus/CiQ5eb+xQjFhfTA3yzTO1VGx5wQYNyHUryvDrkZ7W83RIv9fiK
+	 w6jCQHyMivOQ0MV2ClV8X07OIGfwd8hBkDSy6XOoLEG+MogjiTgJyE4Hw3XG3v9Xq8R8O
+	 /LNUdqDhg5SsxoHpFjjEyrfUIs2G+9nud4yfy+3xbwp8NjRYt1WitI/b+YqpIHXvJRHTY
+	 ZoKKo+XaaKZSpvJfQbSXYMAJktaCSOtVclY4mO5xEOo3QYn59KLaMtKaUBYx824D0TebO
+	 Tq2XYcAh/xRteuq5BsfFcFFU4irs5P8vQQ1WvIyYJVog5ecF6uOtBBS69wB4UPttH8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387253;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=JPqpwaMVgi6GgrYOrNr+qAXCxlH/tFiwplqGgOXspdA=;
-	b=ixsWPinFxP9pI58DlTM/xV3r4jMchN7MEifk0o1M1ZirlFasRWQxhxFKb5P8ib7b0o8y
-	 GaZ2WViRSUkLUSyPHb9GNPfHf+dSDoKhqQRo0L4ehCbzCsYQSv1Yy8atb3IYEiWWaLSh5
-	 3u/ehrfdP5XESb3/jivVqs2U6CYem8f8kXhINiNno42pWy0HjwzNss8OfLGjTF0vYEqDW
-	 M+4BH7hYmtqGF/3CTAt80K2Wdu5jho9YbtqK1dWrs9pM/7AeCae9dMGwZCB+W/YvXbJmN
-	 PQHUlYnGBhAEZK/B8yW5dSgfNH+hh8znBs39oMiwNrtoXgZGb3/NiMSRry5gIbPHlNg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=juC680n92nr41mbJW6J4td2zvBh1K7p2AoP+83cHh84=;
+	b=tt6aGfpEGA/M40yiSf+XgE8OdacN5b7fgtaaW8VFW0EDxcyjVkees4pbLap8H84xbWAD
+	 fHBd/80N7pdCjQolE3v9uuSumRp6ovWtWJv/lCarrtgXVD7kF3aGap0q6bI5NXoAEq3U4
+	 GjTBquraJYUzj+ILJl/gx0+HCLlyf4CF7bo8ukwih5kUl8raxzrE3ESwq4vlM43b/D+CI
+	 dzAz+Zn9vgkipzrtfOELAycAqryo2VNbOj6XnbITs63vgL8oyVsG7yGQ0eEmiyK76sIKC
+	 1edGUcoluYKpsUX5JGD8vqCGhF/0EcKJvhrVWnnT4gYAru7bqrZmqsXhNrn/M2xMNeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MP9IgQ6n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=myOyukQs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01988606A32C;
-	Fri,  4 Dec 2026 12:27:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03CB606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:27:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MP9IgQ6n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35B1B1F000CE;
-	Fri,  4 Dec 2026 12:27:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387250;
-	bh=JPqpwaMVgi6GgrYOrNr+qAXCxlH/tFiwplqGgOXspdA=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=myOyukQs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E6D21F000C2;
+	Fri,  4 Dec 2026 12:27:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796387252;
+	bh=juC680n92nr41mbJW6J4td2zvBh1K7p2AoP+83cHh84=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MP9IgQ6nl2r0/ixKZZ+jm4RPHjy1M45TUsajPUWwJjq3h7kZItlcuONIlVbKBd0IQ
-	 S6u8C6rm+rRp5vgdDbFZmEooF08L50v2WFFSecdpPDQ882DU1kJOIEInOkPmzzjtKM
-	 iaEege2MasxoUhYZ2x4K9UoBJtsgMHKyd5GZT+1U=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=myOyukQsF+ipN4CTcHz1y3lK+nl/ggIXd/SiQLiOQ9Hd0NfXVtAyzBsCtE7IEAYyF
+	 srT2ccNz+ni5KWH5aQCR+x5DFV112B+xqVnd2MFxw1XkOUw8sCA0ogbFq5IGgYriYi
+	 u1tQgaH9miX3uC8wbiltGVG11IAoz+qBUB1lDIib36SJJOEA8fMfTXerRwDGeUM9H9
+	 K4CcbHuNKTyUEFIVf26ktWmBgZg0BRTnwg17Y6RfVuY1lfpM3+S5FFfK4Oy+drSWUa
+	 1CHAmGA+OAL1El7ESuUXzyzLa0V85F6sWZ49mhoxAaESXDIvXABqaNw8vgN2cxv81h
+	 IJKxbd2UstawQ==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Anna Schumaker <Anna.Schumaker@Netapp.com>,
+Cc: Paulo Alcantara <pc@manguebit.com>,
+	Steve French <stfrench@microsoft.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0166/1059] NFS: Convert the readdir array-of-pages into an array-of-folios
-Date: Fri,  4 Dec 2026 18:54:57 +0900
-Message-ID: <20261204100648.534798117@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
-References: <20261204100643.980430235@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Subject: [PATCH 6.12.y 1/2] smb: client: optimize referral walk on failed link targets
+Date: Fri,  4 Dec 2026 07:27:29 -0500
+Message-ID: <20261204122650.3025946-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120224-sensuous-enunciate-2483@gregkh>
+References: <2026120224-sensuous-enunciate-2483@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,385 +61,289 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+From: Paulo Alcantara <pc@manguebit.com>
 
-------------------
+[ Upstream commit 5433c629e8d4eee77233a2bc88075886dc6e37ef ]
 
-From: Anna Schumaker <Anna.Schumaker@Netapp.com>
+If a link referral request sent to root server was successful but
+client failed to connect to all link targets, there is no need to
+retry same link referral on a different root server.  Set an end
+marker for the DFS root referral so the client will not attempt to
+re-send link referrals to different root servers on failures.
 
-[ Upstream commit 61f02e0ab81e7c9415dc32e36fe45fc380dce2f0 ]
-
-This patch only converts the actual array, but doesn't touch the
-individual nfs_cache_array pages and related functions (that will be
-done in the next patch).
-
-I also adjust the names of the fields in the nfs_readdir_descriptor to
-say "folio" instead of "page".
-
-Signed-off-by: Anna Schumaker <Anna.Schumaker@Netapp.com>
-Stable-dep-of: 89b91409b234 ("NFS: restore directory index when resuming readdir")
+Signed-off-by: Paulo Alcantara (Red Hat) <pc@manguebit.com>
+Signed-off-by: Steve French <stfrench@microsoft.com>
+Stable-dep-of: 3a191eec3627 ("smb: client: convert path_consumed to mount charset units")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/nfs/dir.c | 129 ++++++++++++++++++++++++++-------------------------
- 1 file changed, 65 insertions(+), 64 deletions(-)
+ fs/smb/client/dfs.c | 69 +++++++++++++++++----------------------------
+ fs/smb/client/dfs.h | 44 ++++++++++++++++++++---------
+ 2 files changed, 56 insertions(+), 57 deletions(-)
 
-diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
-index 261031ef7895e..8b6215e88515f 100644
---- a/fs/nfs/dir.c
-+++ b/fs/nfs/dir.c
-@@ -154,10 +154,10 @@ struct nfs_cache_array {
- 
- struct nfs_readdir_descriptor {
- 	struct file	*file;
--	struct page	*page;
-+	struct folio	*folio;
- 	struct dir_context *ctx;
--	pgoff_t		page_index;
--	pgoff_t		page_index_max;
-+	pgoff_t		folio_index;
-+	pgoff_t		folio_index_max;
- 	u64		dir_cookie;
- 	u64		last_cookie;
- 	loff_t		current_index;
-@@ -312,8 +312,8 @@ static int nfs_readdir_array_can_expand(struct nfs_cache_array *array)
+diff --git a/fs/smb/client/dfs.c b/fs/smb/client/dfs.c
+index 9526fdd9a5707..06d9cac3c686e 100644
+--- a/fs/smb/client/dfs.c
++++ b/fs/smb/client/dfs.c
+@@ -95,15 +95,16 @@ static inline int parse_dfs_target(struct smb3_fs_context *ctx,
+ 	return rc;
  }
  
- static int nfs_readdir_page_array_append(struct page *page,
--					 const struct nfs_entry *entry,
--					 u64 *cookie)
-+					  const struct nfs_entry *entry,
-+					  u64 *cookie)
+-static int setup_dfs_ref(struct cifs_mount_ctx *mnt_ctx,
+-			 struct dfs_info3_param *tgt,
+-			 struct dfs_ref_walk *rw)
++static int setup_dfs_ref(struct dfs_info3_param *tgt, struct dfs_ref_walk *rw)
  {
- 	struct nfs_cache_array *array;
- 	struct nfs_cache_array_entry *cache_entry;
-@@ -485,7 +485,7 @@ static void nfs_readdir_seek_next_array(struct nfs_cache_array *array,
- 		desc->last_cookie = array->last_cookie;
- 		desc->current_index += array->size;
- 		desc->cache_entry_index = 0;
--		desc->page_index++;
-+		desc->folio_index++;
- 	} else
- 		desc->last_cookie = nfs_readdir_array_index_cookie(array);
+-	struct smb3_fs_context *ctx = mnt_ctx->fs_ctx;
+-	struct cifs_sb_info *cifs_sb = mnt_ctx->cifs_sb;
++	struct cifs_sb_info *cifs_sb = rw->mnt_ctx->cifs_sb;
++	struct smb3_fs_context *ctx = rw->mnt_ctx->fs_ctx;
+ 	char *ref_path, *full_path;
+ 	int rc;
+ 
++	set_root_smb_session(rw->mnt_ctx);
++	ref_walk_ses(rw) = ctx->dfs_root_ses;
++
+ 	full_path = smb3_fs_context_fullpath(ctx, CIFS_DIR_SEP(cifs_sb));
+ 	if (IS_ERR(full_path))
+ 		return PTR_ERR(full_path);
+@@ -120,35 +121,22 @@ static int setup_dfs_ref(struct cifs_mount_ctx *mnt_ctx,
+ 	}
+ 	ref_walk_path(rw) = ref_path;
+ 	ref_walk_fpath(rw) = full_path;
+-	ref_walk_ses(rw) = ctx->dfs_root_ses;
+-	return 0;
++
++	return dfs_get_referral(rw->mnt_ctx,
++				ref_walk_path(rw) + 1,
++				ref_walk_tl(rw));
  }
-@@ -494,7 +494,7 @@ static void nfs_readdir_rewind_search(struct nfs_readdir_descriptor *desc)
+ 
+-static int __dfs_referral_walk(struct cifs_mount_ctx *mnt_ctx,
+-			       struct dfs_ref_walk *rw)
++static int __dfs_referral_walk(struct dfs_ref_walk *rw)
  {
- 	desc->current_index = 0;
- 	desc->last_cookie = 0;
--	desc->page_index = 0;
-+	desc->folio_index = 0;
- }
+-	struct smb3_fs_context *ctx = mnt_ctx->fs_ctx;
++	struct smb3_fs_context *ctx = rw->mnt_ctx->fs_ctx;
++	struct cifs_mount_ctx *mnt_ctx = rw->mnt_ctx;
+ 	struct dfs_info3_param tgt = {};
+ 	int rc = -ENOENT;
  
- static int nfs_readdir_search_for_pos(struct nfs_cache_array *array,
-@@ -568,7 +568,7 @@ static int nfs_readdir_search_array(struct nfs_readdir_descriptor *desc)
- 	struct nfs_cache_array *array;
- 	int status;
+ again:
+ 	do {
+ 		ctx->dfs_root_ses = ref_walk_ses(rw);
+-		if (ref_walk_empty(rw)) {
+-			rc = dfs_get_referral(mnt_ctx, ref_walk_path(rw) + 1,
+-					      NULL, ref_walk_tl(rw));
+-			if (rc) {
+-				rc = cifs_mount_get_tcon(mnt_ctx);
+-				if (!rc)
+-					rc = cifs_is_path_remote(mnt_ctx);
+-				continue;
+-			}
+-			if (!ref_walk_num_tgts(rw)) {
+-				rc = -ENOENT;
+-				continue;
+-			}
+-		}
+-
+ 		while (ref_walk_next_tgt(rw)) {
+ 			rc = parse_dfs_target(ctx, rw, &tgt);
+ 			if (rc)
+@@ -159,32 +147,29 @@ static int __dfs_referral_walk(struct cifs_mount_ctx *mnt_ctx,
+ 			if (rc)
+ 				continue;
  
--	array = kmap_local_page(desc->page);
-+	array = kmap_local_folio(desc->folio, 0);
+-			ref_walk_set_tgt_hint(rw);
+ 			if (tgt.flags & DFSREF_STORAGE_SERVER) {
+ 				rc = cifs_mount_get_tcon(mnt_ctx);
+ 				if (!rc)
+ 					rc = cifs_is_path_remote(mnt_ctx);
+-				if (!rc)
++				if (!rc) {
++					ref_walk_set_tgt_hint(rw);
+ 					break;
++				}
+ 				if (rc != -EREMOTE)
+ 					continue;
+ 			}
  
- 	if (desc->dir_cookie == 0)
- 		status = nfs_readdir_search_for_pos(array, desc);
-@@ -820,16 +820,17 @@ static int nfs_readdir_entry_decode(struct nfs_readdir_descriptor *desc,
- }
- 
- /* Perform conversion from xdr to cache array */
--static int nfs_readdir_page_filler(struct nfs_readdir_descriptor *desc,
--				   struct nfs_entry *entry,
--				   struct page **xdr_pages, unsigned int buflen,
--				   struct page **arrays, size_t narrays,
--				   u64 change_attr)
-+static int nfs_readdir_folio_filler(struct nfs_readdir_descriptor *desc,
-+				    struct nfs_entry *entry,
-+				    struct page **xdr_pages, unsigned int buflen,
-+				    struct folio **arrays, size_t narrays,
-+				    u64 change_attr)
- {
- 	struct address_space *mapping = desc->file->f_mapping;
-+	struct folio *folio = *arrays;
- 	struct xdr_stream stream;
-+	struct page *scratch, *new;
- 	struct xdr_buf buf;
--	struct page *scratch, *new, *page = *arrays;
- 	u64 cookie;
- 	int status;
- 
-@@ -845,36 +846,36 @@ static int nfs_readdir_page_filler(struct nfs_readdir_descriptor *desc,
- 		if (status != 0)
- 			break;
- 
--		status = nfs_readdir_page_array_append(page, entry, &cookie);
-+		status = nfs_readdir_page_array_append(folio_page(folio, 0), entry, &cookie);
- 		if (status != -ENOSPC)
- 			continue;
- 
--		if (page->mapping != mapping) {
-+		if (folio->mapping != mapping) {
- 			if (!--narrays)
- 				break;
- 			new = nfs_readdir_page_array_alloc(cookie, GFP_KERNEL);
- 			if (!new)
- 				break;
- 			arrays++;
--			*arrays = page = new;
-+			*arrays = folio = page_folio(new);
- 		} else {
- 			new = nfs_readdir_page_get_next(mapping, cookie,
- 							change_attr);
- 			if (!new)
- 				break;
--			if (page != *arrays)
--				nfs_readdir_page_unlock_and_put(page);
--			page = new;
-+			if (folio != *arrays)
-+				nfs_readdir_page_unlock_and_put(folio_page(folio, 0));
-+			folio = page_folio(new);
+-			set_root_smb_session(mnt_ctx);
+ 			rc = ref_walk_advance(rw);
+ 			if (!rc) {
+-				rc = setup_dfs_ref(mnt_ctx, &tgt, rw);
+-				if (!rc) {
+-					rc = -EREMOTE;
+-					goto again;
+-				}
++				rc = setup_dfs_ref(&tgt, rw);
++				if (rc)
++					break;
++				ref_walk_mark_end(rw);
++				goto again;
+ 			}
+-			if (rc != -ELOOP)
+-				goto out;
  		}
--		desc->page_index_max++;
--		status = nfs_readdir_page_array_append(page, entry, &cookie);
-+		desc->folio_index_max++;
-+		status = nfs_readdir_page_array_append(folio_page(folio, 0), entry, &cookie);
- 	} while (!status && !entry->eof);
+ 	} while (rc && ref_walk_descend(rw));
  
- 	switch (status) {
- 	case -EBADCOOKIE:
- 		if (!entry->eof)
- 			break;
--		nfs_readdir_page_set_eof(page);
-+		nfs_readdir_page_set_eof(folio_page(folio, 0));
- 		fallthrough;
- 	case -EAGAIN:
- 		status = 0;
-@@ -887,8 +888,8 @@ static int nfs_readdir_page_filler(struct nfs_readdir_descriptor *desc,
- 			;
+-out:
+ 	free_dfs_info_param(&tgt);
+ 	return rc;
+ }
+@@ -201,10 +186,10 @@ static int dfs_referral_walk(struct cifs_mount_ctx *mnt_ctx,
+ 		return rc;
  	}
  
--	if (page != *arrays)
--		nfs_readdir_page_unlock_and_put(page);
-+	if (folio != *arrays)
-+		nfs_readdir_page_unlock_and_put(folio_page(folio, 0));
+-	ref_walk_init(*rw);
+-	rc = setup_dfs_ref(mnt_ctx, NULL, *rw);
++	ref_walk_init(*rw, mnt_ctx);
++	rc = setup_dfs_ref(NULL, *rw);
+ 	if (!rc)
+-		rc = __dfs_referral_walk(mnt_ctx, *rw);
++		rc = __dfs_referral_walk(*rw);
+ 	return rc;
+ }
  
- 	put_page(scratch);
- 	return status;
-@@ -928,11 +929,11 @@ static struct page **nfs_readdir_alloc_pages(size_t npages)
+@@ -294,7 +279,7 @@ int dfs_mount_share(struct cifs_mount_ctx *mnt_ctx)
+ 	 * to respond with PATH_NOT_COVERED to requests that include the prefix.
+ 	 */
+ 	if (!nodfs) {
+-		rc = dfs_get_referral(mnt_ctx, ctx->UNC + 1, NULL, NULL);
++		rc = dfs_get_referral(mnt_ctx, ctx->UNC + 1, NULL);
+ 		if (rc) {
+ 			cifs_dbg(FYI, "%s: no dfs referral for %s: %d\n",
+ 				 __func__, ctx->UNC + 1, rc);
+@@ -314,10 +299,8 @@ int dfs_mount_share(struct cifs_mount_ctx *mnt_ctx)
+ 		cifs_mount_put_conns(mnt_ctx);
+ 		rc = get_session(mnt_ctx, NULL);
+ 	}
+-	if (!rc) {
+-		set_root_smb_session(mnt_ctx);
++	if (!rc)
+ 		rc = __dfs_mount_share(mnt_ctx);
+-	}
+ 	return rc;
+ }
  
- static int nfs_readdir_xdr_to_array(struct nfs_readdir_descriptor *desc,
- 				    __be32 *verf_arg, __be32 *verf_res,
--				    struct page **arrays, size_t narrays)
-+				    struct folio **arrays, size_t narrays)
+diff --git a/fs/smb/client/dfs.h b/fs/smb/client/dfs.h
+index 1aa2bc65b3bc2..ed4cd7cf1ec64 100644
+--- a/fs/smb/client/dfs.h
++++ b/fs/smb/client/dfs.h
+@@ -12,6 +12,7 @@
+ #include "dfs_cache.h"
+ #include "cifs_unicode.h"
+ #include <linux/namei.h>
++#include <linux/errno.h>
+ 
+ #define DFS_INTERLINK(v) \
+ 	(((v) & DFSREF_REFERRAL_SERVER) && !((v) & DFSREF_STORAGE_SERVER))
+@@ -25,8 +26,9 @@ struct dfs_ref {
+ };
+ 
+ struct dfs_ref_walk {
+-	struct dfs_ref *ref;
+-	struct dfs_ref refs[MAX_NESTED_LINKS];
++	struct cifs_mount_ctx	*mnt_ctx;
++	struct dfs_ref		*ref;
++	struct dfs_ref		refs[MAX_NESTED_LINKS];
+ };
+ 
+ #define ref_walk_start(w)	((w)->refs)
+@@ -35,7 +37,6 @@ struct dfs_ref_walk {
+ #define ref_walk_descend(w)	(--ref_walk_cur(w) >= ref_walk_start(w))
+ 
+ #define ref_walk_tit(w)	(ref_walk_cur(w)->tit)
+-#define ref_walk_empty(w)	(!ref_walk_tit(w))
+ #define ref_walk_path(w)	(ref_walk_cur(w)->path)
+ #define ref_walk_fpath(w)	(ref_walk_cur(w)->full_path)
+ #define ref_walk_tl(w)		(&ref_walk_cur(w)->tl)
+@@ -51,9 +52,11 @@ static inline struct dfs_ref_walk *ref_walk_alloc(void)
+ 	return rw;
+ }
+ 
+-static inline void ref_walk_init(struct dfs_ref_walk *rw)
++static inline void ref_walk_init(struct dfs_ref_walk *rw,
++				 struct cifs_mount_ctx *mnt_ctx)
  {
- 	u64 change_attr;
- 	struct page **pages;
--	struct page *page = *arrays;
-+	struct folio *folio = *arrays;
- 	struct nfs_entry *entry;
- 	size_t array_size;
- 	struct inode *inode = file_inode(desc->file);
-@@ -943,7 +944,7 @@ static int nfs_readdir_xdr_to_array(struct nfs_readdir_descriptor *desc,
- 	entry = kzalloc(sizeof(*entry), GFP_KERNEL);
- 	if (!entry)
- 		return -ENOMEM;
--	entry->cookie = nfs_readdir_page_last_cookie(page);
-+	entry->cookie = nfs_readdir_page_last_cookie(folio_page(folio, 0));
- 	entry->fh = nfs_alloc_fhandle();
- 	entry->fattr = nfs_alloc_fattr_with_label(NFS_SERVER(inode));
- 	entry->server = NFS_SERVER(inode);
-@@ -963,10 +964,10 @@ static int nfs_readdir_xdr_to_array(struct nfs_readdir_descriptor *desc,
+ 	memset(rw, 0, sizeof(*rw));
++	rw->mnt_ctx = mnt_ctx;
+ 	ref_walk_cur(rw) = ref_walk_start(rw);
+ }
  
- 	pglen = status;
- 	if (pglen != 0)
--		status = nfs_readdir_page_filler(desc, entry, pages, pglen,
--						 arrays, narrays, change_attr);
-+		status = nfs_readdir_folio_filler(desc, entry, pages, pglen,
-+						  arrays, narrays, change_attr);
+@@ -93,15 +96,23 @@ static inline int ref_walk_advance(struct dfs_ref_walk *rw)
+ static inline struct dfs_cache_tgt_iterator *
+ ref_walk_next_tgt(struct dfs_ref_walk *rw)
+ {
+-	struct dfs_cache_tgt_iterator *tit;
+ 	struct dfs_ref *ref = ref_walk_cur(rw);
++	struct dfs_cache_tgt_iterator *tit;
++
++	if (IS_ERR(ref->tit))
++		return NULL;
+ 
+ 	if (!ref->tit)
+ 		tit = dfs_cache_get_tgt_iterator(&ref->tl);
  	else
--		nfs_readdir_page_set_eof(page);
-+		nfs_readdir_page_set_eof(folio_page(folio, 0));
- 	desc->buffer_fills++;
- 
- free_pages:
-@@ -978,21 +979,21 @@ static int nfs_readdir_xdr_to_array(struct nfs_readdir_descriptor *desc,
- 	return status;
+ 		tit = dfs_cache_get_next_tgt(&ref->tl, ref->tit);
++
++	if (!tit) {
++		ref->tit = ERR_PTR(-ENOENT);
++		return NULL;
++	}
+ 	ref->tit = tit;
+-	return tit;
++	return ref->tit;
  }
  
--static void nfs_readdir_page_put(struct nfs_readdir_descriptor *desc)
-+static void nfs_readdir_folio_put(struct nfs_readdir_descriptor *desc)
- {
--	put_page(desc->page);
--	desc->page = NULL;
-+	folio_put(desc->folio);
-+	desc->folio = NULL;
+ static inline int ref_walk_get_tgt(struct dfs_ref_walk *rw,
+@@ -112,11 +123,6 @@ static inline int ref_walk_get_tgt(struct dfs_ref_walk *rw,
+ 					  ref_walk_tit(rw), tgt);
  }
  
- static void
--nfs_readdir_page_unlock_and_put_cached(struct nfs_readdir_descriptor *desc)
-+nfs_readdir_folio_unlock_and_put_cached(struct nfs_readdir_descriptor *desc)
+-static inline int ref_walk_num_tgts(struct dfs_ref_walk *rw)
+-{
+-	return dfs_cache_get_nr_tgts(ref_walk_tl(rw));
+-}
+-
+ static inline void ref_walk_set_tgt_hint(struct dfs_ref_walk *rw)
  {
--	unlock_page(desc->page);
--	nfs_readdir_page_put(desc);
-+	folio_unlock(desc->folio);
-+	nfs_readdir_folio_put(desc);
+ 	dfs_cache_noreq_update_tgthint(ref_walk_path(rw) + 1,
+@@ -136,6 +142,15 @@ static inline void ref_walk_set_tcon(struct dfs_ref_walk *rw,
+ 	}
  }
  
--static struct page *
--nfs_readdir_page_get_cached(struct nfs_readdir_descriptor *desc)
-+static struct folio *
-+nfs_readdir_folio_get_cached(struct nfs_readdir_descriptor *desc)
++static inline void ref_walk_mark_end(struct dfs_ref_walk *rw)
++{
++	struct dfs_ref *ref = ref_walk_cur(rw) - 1;
++
++	WARN_ON_ONCE(ref < ref_walk_start(rw));
++	dfs_cache_noreq_update_tgthint(ref->path + 1, ref->tit);
++	ref->tit = ERR_PTR(-ENOENT); /* end marker */
++}
++
+ int dfs_parse_target_referral(const char *full_path, const struct dfs_info3_param *ref,
+ 			      struct smb3_fs_context *ctx);
+ int dfs_mount_share(struct cifs_mount_ctx *mnt_ctx);
+@@ -145,15 +160,16 @@ static inline char *dfs_get_path(struct cifs_sb_info *cifs_sb, const char *path)
+ 	return dfs_cache_canonical_path(path, cifs_sb->local_nls, cifs_remap(cifs_sb));
+ }
+ 
+-static inline int dfs_get_referral(struct cifs_mount_ctx *mnt_ctx, const char *path,
+-				   struct dfs_info3_param *ref, struct dfs_cache_tgt_list *tl)
++static inline int dfs_get_referral(struct cifs_mount_ctx *mnt_ctx,
++				   const char *path,
++				   struct dfs_cache_tgt_list *tl)
  {
- 	struct address_space *mapping = desc->file->f_mapping;
- 	u64 change_attr = inode_peek_iversion_raw(mapping->host);
-@@ -1004,7 +1005,7 @@ nfs_readdir_page_get_cached(struct nfs_readdir_descriptor *desc)
- 		return NULL;
- 	if (desc->clear_cache && !nfs_readdir_page_needs_filling(page))
- 		nfs_readdir_page_reinit_array(page, cookie, change_attr);
--	return page;
-+	return page_folio(page);
+ 	struct smb3_fs_context *ctx = mnt_ctx->fs_ctx;
+ 	struct cifs_sb_info *cifs_sb = mnt_ctx->cifs_sb;
+ 	struct cifs_ses *rses = ctx->dfs_root_ses ?: mnt_ctx->ses;
+ 
+ 	return dfs_cache_find(mnt_ctx->xid, rses, cifs_sb->local_nls,
+-			      cifs_remap(cifs_sb), path, ref, tl);
++			      cifs_remap(cifs_sb), path, NULL, tl);
  }
  
  /*
-@@ -1018,21 +1019,21 @@ static int find_and_lock_cache_page(struct nfs_readdir_descriptor *desc)
- 	__be32 verf[NFS_DIR_VERIFIER_SIZE];
- 	int res;
- 
--	desc->page = nfs_readdir_page_get_cached(desc);
--	if (!desc->page)
-+	desc->folio = nfs_readdir_folio_get_cached(desc);
-+	if (!desc->folio)
- 		return -ENOMEM;
--	if (nfs_readdir_page_needs_filling(desc->page)) {
-+	if (nfs_readdir_page_needs_filling(folio_page(desc->folio, 0))) {
- 		/* Grow the dtsize if we had to go back for more pages */
--		if (desc->page_index == desc->page_index_max)
-+		if (desc->folio_index == desc->folio_index_max)
- 			nfs_grow_dtsize(desc);
--		desc->page_index_max = desc->page_index;
-+		desc->folio_index_max = desc->folio_index;
- 		trace_nfs_readdir_cache_fill(desc->file, nfsi->cookieverf,
- 					     desc->last_cookie,
--					     desc->page->index, desc->dtsize);
-+					     desc->folio->index, desc->dtsize);
- 		res = nfs_readdir_xdr_to_array(desc, nfsi->cookieverf, verf,
--					       &desc->page, 1);
-+					       &desc->folio, 1);
- 		if (res < 0) {
--			nfs_readdir_page_unlock_and_put_cached(desc);
-+			nfs_readdir_folio_unlock_and_put_cached(desc);
- 			trace_nfs_readdir_cache_fill_done(inode, res);
- 			if (res == -EBADCOOKIE || res == -ENOTSYNC) {
- 				invalidate_inode_pages2(desc->file->f_mapping);
-@@ -1060,7 +1061,7 @@ static int find_and_lock_cache_page(struct nfs_readdir_descriptor *desc)
- 	res = nfs_readdir_search_array(desc);
- 	if (res == 0)
- 		return 0;
--	nfs_readdir_page_unlock_and_put_cached(desc);
-+	nfs_readdir_folio_unlock_and_put_cached(desc);
- 	return res;
- }
- 
-@@ -1085,7 +1086,7 @@ static void nfs_do_filldir(struct nfs_readdir_descriptor *desc,
- 	struct nfs_cache_array *array;
- 	unsigned int i;
- 
--	array = kmap_local_page(desc->page);
-+	array = kmap_local_folio(desc->folio, 0);
- 	for (i = desc->cache_entry_index; i < array->size; i++) {
- 		struct nfs_cache_array_entry *ent;
- 
-@@ -1130,7 +1131,7 @@ static void nfs_do_filldir(struct nfs_readdir_descriptor *desc,
-  */
- static int uncached_readdir(struct nfs_readdir_descriptor *desc)
- {
--	struct page	**arrays;
-+	struct folio	**arrays;
- 	size_t		i, sz = 512;
- 	__be32		verf[NFS_DIR_VERIFIER_SIZE];
- 	int		status = -ENOMEM;
-@@ -1141,14 +1142,14 @@ static int uncached_readdir(struct nfs_readdir_descriptor *desc)
- 	arrays = kcalloc(sz, sizeof(*arrays), GFP_KERNEL);
- 	if (!arrays)
- 		goto out;
--	arrays[0] = nfs_readdir_page_array_alloc(desc->dir_cookie, GFP_KERNEL);
-+	arrays[0] = page_folio(nfs_readdir_page_array_alloc(desc->dir_cookie, GFP_KERNEL));
- 	if (!arrays[0])
- 		goto out;
- 
--	desc->page_index = 0;
-+	desc->folio_index = 0;
- 	desc->cache_entry_index = 0;
- 	desc->last_cookie = desc->dir_cookie;
--	desc->page_index_max = 0;
-+	desc->folio_index_max = 0;
- 
- 	trace_nfs_readdir_uncached(desc->file, desc->verf, desc->last_cookie,
- 				   -1, desc->dtsize);
-@@ -1160,10 +1161,10 @@ static int uncached_readdir(struct nfs_readdir_descriptor *desc)
- 	}
- 
- 	for (i = 0; !desc->eob && i < sz && arrays[i]; i++) {
--		desc->page = arrays[i];
-+		desc->folio = arrays[i];
- 		nfs_do_filldir(desc, verf);
- 	}
--	desc->page = NULL;
-+	desc->folio = NULL;
- 
- 	/*
- 	 * Grow the dtsize if we have to go back for more pages,
-@@ -1173,16 +1174,16 @@ static int uncached_readdir(struct nfs_readdir_descriptor *desc)
- 		if (!desc->eob)
- 			nfs_grow_dtsize(desc);
- 		else if (desc->buffer_fills == 1 &&
--			 i < (desc->page_index_max >> 1))
-+			 i < (desc->folio_index_max >> 1))
- 			nfs_shrink_dtsize(desc);
- 	}
- out_free:
- 	for (i = 0; i < sz && arrays[i]; i++)
--		nfs_readdir_page_array_free(arrays[i]);
-+		nfs_readdir_page_array_free(folio_page(arrays[i], 0));
- out:
- 	if (!nfs_readdir_use_cookie(desc->file))
- 		nfs_readdir_rewind_search(desc);
--	desc->page_index_max = -1;
-+	desc->folio_index_max = -1;
- 	kfree(arrays);
- 	dfprintk(DIRCACHE, "NFS: %s: returns %d\n", __func__, status);
- 	return status;
-@@ -1236,11 +1237,11 @@ static int nfs_readdir(struct file *file, struct dir_context *ctx)
- 		goto out;
- 	desc->file = file;
- 	desc->ctx = ctx;
--	desc->page_index_max = -1;
-+	desc->folio_index_max = -1;
- 
- 	spin_lock(&file->f_lock);
- 	desc->dir_cookie = dir_ctx->dir_cookie;
--	desc->page_index = dir_ctx->page_index;
-+	desc->folio_index = dir_ctx->page_index;
- 	desc->last_cookie = dir_ctx->last_cookie;
- 	desc->attr_gencount = dir_ctx->attr_gencount;
- 	desc->eof = dir_ctx->eof;
-@@ -1287,8 +1288,8 @@ static int nfs_readdir(struct file *file, struct dir_context *ctx)
- 			break;
- 
- 		nfs_do_filldir(desc, nfsi->cookieverf);
--		nfs_readdir_page_unlock_and_put_cached(desc);
--		if (desc->page_index == desc->page_index_max)
-+		nfs_readdir_folio_unlock_and_put_cached(desc);
-+		if (desc->folio_index == desc->folio_index_max)
- 			desc->clear_cache = force_clear;
- 	} while (!desc->eob && !desc->eof);
- 
-@@ -1296,7 +1297,7 @@ static int nfs_readdir(struct file *file, struct dir_context *ctx)
- 	dir_ctx->dir_cookie = desc->dir_cookie;
- 	dir_ctx->last_cookie = desc->last_cookie;
- 	dir_ctx->attr_gencount = desc->attr_gencount;
--	dir_ctx->page_index = desc->page_index;
-+	dir_ctx->page_index = desc->folio_index;
- 	dir_ctx->force_clear = force_clear;
- 	dir_ctx->eof = desc->eof;
- 	dir_ctx->dtsize = desc->dtsize;
 -- 
 2.53.0
-
-
 
