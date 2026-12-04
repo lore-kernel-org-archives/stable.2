@@ -1,99 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796420780;
-	b=MBMGekjju5K6JfPsNuOvvj4dBUycMc5VO5RemGjplwTFndHDXX+f02j/vT9xW4y/7+84
-	 /3Vlbz+TCkESIbd+zuA5ROFGdVu5nae7wwj0s/KRUQMyxwBFtXYK2M+l/D2ycIk5q7HKo
-	 VGojeCD7+Bz5mWls+BUF7JzMtZi+RDREGQXzArexlnn9hnp+J5QIVPWrn6Zzby3/lru1G
-	 iDWl+FPe++ilfNEY/qk6yLILvcVfjyl+YfpPDsQGgogKRh9GUlesEZ2YSfqqWGDEYuEQ/
-	 vWV5PXXRB/EzlMAt8GWxQ2MRcxpruKZNKPTzcoZEMaJwpxQAMMv13iTDeUkCIPOffjQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420780;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Im7ej45rTAk774ZNK+lXv97uLXQHH1xTs+bFTgN1QWY=;
-	b=Da3dv50+gC7X3zUGADVYrpVV+2WA4LFO+oLOCadJUTJ2zrER+pXygZKeZHsnF9v/axWG
-	 3bgk5H94Sz5A6NHvGja9k1C0bCbzETGXY1ish0QiE1LqAWvb4JIoDejwDmrrW338DnlJN
-	 URkWnFKqK2GfR7y8BIOj3zzpmcB2c6OFmd4CmFJTuVF4s7sQQGqAmomZnPPa+/6vtEcgw
-	 VVuVwmLzXavu0QmLPOtRBweHB2VoCrv5WDpnKN89IoTctg8US0+LshMWtvhMQ1r69oRXu
-	 +XcKp1nfaZ89iCSpjN4fZDfl/miMk2t9nAZQnAiKpzD91LVacn9WOHSgvR1djjZOYhQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fAz/GfHG";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.171
-Received: from mail-oi1-f171.google.com (mail-oi1-f171.google.com [209.85.167.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.66
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796420850;
+	b=0SE1gFpsF8p00uxYykJaNxlmwHHclqSzRI0gbaQ7+I63mvrOr9YDWhHhGY1egNO4ffN8
+	 VqfQDJEQAuReCUAS3qJPIF+o8YROjsrlXwx292HbnRtoUgjdLOoO0sxCqp2UZom0m0Ag6
+	 8YcC4Ax4AKLs48PBUZtge/I9wxZ/T7a6Xux6S0VAyJtUGqUMrlsx9gyq6kgS64YVH3E1g
+	 Oab3LhumijIF/Kz5ZsxE9NviZ2jLx9Z4ktfMuV8oWBDjFlqt1YqW35GcSJXuDhAVIbXYg
+	 reg8sVP8EgTAnagLkRSGYISYPeinhCqOLHRbdcY3EjiorpRI5BykhY5ZBqMw3e8IJ6g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420850;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=ns4sWk0hPqUG2jwLYtiNe9N2E4dyudyG67ZYj8L1ltQ=;
+	b=kTk53m3ebhFo7SqCPiaCFayYZ/EyONGqTnowdr3x0kecoHRTbvnPKYCkEhKQIqi5r/K2
+	 QnDCclyt+FTh0O33zaNhIIYYQ6gWf/dE+l1wkJVF5ecDQw9sAx/Q86PMi8UsNfITjYHml
+	 u22nU5O3I83KPW2bokEtNSnznyaX6Rez2AT0bQ7zdqDhSwbrwnqKXA4ddUPhIHm5UuI6a
+	 lnOqQvClT6BHHQRiBdwIjUHz7epmMQH7DsFMfQr1qtMxkJQk1lyzxDpaAvgtqCpYPN+Gx
+	 wANnxH1odr0qEpjCpQmfBzl20mO2DzWeq7LJYtfbi73dh/0P/RhkByFCeALLIiACfrw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=maintainer.cc;
+	spf=pass smtp.mailfrom=fe-bounces.maintainer.cc;
+	dkim=pass header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=aIZAcps2;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=G73MR0UP;
+	arc=none smtp.remote-ip=121.127.44.66
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB43C606A32D
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 21:46:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB43C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D05606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 21:47:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70D05606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maintainer.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.maintainer.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fAz/GfHG
-Received: by mail-oi1-f171.google.com with SMTP id 5614622812f47-55650fe1f0dso859559b6e.2
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 13:46:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796420779; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MblzCNnl1y5l0AyPhRznPU2JBfAp2mVfjhlLbFV1FT5oaKR+C763pGxmx0dYl8mSvc
-         KTs3Sj4gB6Yl0i1QDHKDgd6SETTdTz1G4pAP8uNvQYe4UL57Swsdjapj6mHbkd4wBaOn
-         hhcHsioz7K7bVdTzvckpYKWbHr8pBWHXjPPm+PrSkGCyVvQLWAGIkKJTvX8gBFNo+mLD
-         SyKLR7tLZbBaHgnOnG25gHhl2peDtHe3/tD7QW9zyBfmhmCfnSTUItI2Bls7UMvNWdWl
-         MM61pALCmUJbvwm7bg1Kz46Da6MDwACKC3N7wBeDBHv/lTOg5StRldSIVqS5mHZ/Luf5
-         gcXw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Im7ej45rTAk774ZNK+lXv97uLXQHH1xTs+bFTgN1QWY=;
-        fh=fyXsfs2y9PHdZOVbx6YOEhCMbydH2HJA1pfwJz6Y7c8=;
-        b=DDDfLF58I9DkgkLjd5UyxW4YA4teuDPNJewHe0i7om3RPwRg26toKtX8Nbz6ygQ744
-         QfKi6bTGQ6iNi3sHN/r2fIWkiYORXDHwxeWbKRMB6bhEMxpCFp0QUUSjqBpLvJQNkUje
-         2EDH9b2p3D7kYfp3n7x4Tx/0WEvxMRgAigiroiEnPKMJVqsNu/VXRMHEnRRSxnhiJ1id
-         vF0XjQ0k/2ZE6QjgpK30kiAeQc8HGq4inYh+VU2SDSV5VeFs7/iBNMUR13e3Gv7lnvK1
-         XB7dJlPp/eCNQNPymWPgy9ou85V3h+8QYRbApTtcvh7smJ4654eiupQp1LIPLUw21/wv
-         DRhw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796420779; x=1797025579; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Im7ej45rTAk774ZNK+lXv97uLXQHH1xTs+bFTgN1QWY=;
-        b=fAz/GfHG/ejDxAXKFwE47TXSuntPBNr+VfftyNlVmMIHv2+89QZR0uNzKW7sVbMxC+
-         h/JbsKRlWKl/uGJYrTNPmlLRTN88z2VIUDnHNlTMw34xrBbw85apbebQLIpDmnpWKHyL
-         4KufWmDCfTVcCzkkUhZALckjyhgmMtTwfdVboCm5X2arwGyqsoCkW2EAXudJo1HPdAx0
-         TxUb0AyUiR5Tc8t53j5qT7f4Zq98JPj9L+CJ6OcdHfXoHKYI7RU6g/QfSF+KEbXVknz7
-         TjFmtnxuQ/xr5cfh+e9BgBd6cly8zr+G9+W/+P+1aJatIJbffBcJHohAemllHlgNCnCv
-         69Iw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796420779; x=1797025579;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Im7ej45rTAk774ZNK+lXv97uLXQHH1xTs+bFTgN1QWY=;
-        b=BNIGDbYv3GA4V8jzt88nX2NDUWE7iF6p5qUvvLK/K4c941p+gr11Zpec4visD8JyPp
-         Ql2j1pDOAaE9u7mqQ5luH2Prk7ODrVU/GvMOpo7VuCnvxh5DG5BFCN/7K1Dtx62EUCoR
-         JA5c1DlMMPWZgmDC8b8r5c5LC2paJcALpDVk/8+vZklD4YlMLi2fsgxrqK/isP9DEJYA
-         iZVme6+hV2t0VnInSj21AsDWjnCgqGyhJUIz4GJPqVTnNLCDOXctEMR93T2h4URTGHER
-         pTLU2q7htzgkFYHdvUmOJb7uaSEhcV/Sv+09mixNZs7SPjuad4j90LDoYGqftDZx1KYI
-         GvSA==
-X-Forwarded-Encrypted: i=1; AL+hErEZoj9czDy2VdDiBHMtft874oXI5QUfAMRFmkgN3zG+da4ZmNq+GS4Foz2Pwg962TT1I/ZVHtg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8S0LjCqoH66oP8532PgrCTNhnRrza7tngbtNRcMz0qQwbxeCjk
-	KkPSajkw3wJXvoidcPLfi9GHuKD9Wi1iK0IvqtKy+eY0oHYv1s53bcvP/GW4p+tWx3hEedT4UE8
-	7/h4CCKeFBmZnzTjD2vAi/C7hLppKCug=
-X-Gm-Gg: AZFdTZe/ksj6gIrRr/DkW6+m1ovoqYwXOkR8hCmoMCSnCg3yt2FkoNcwHMJC0Zo5Iq6
-	n4M6W7w4tF4cKin8Qxaf+G+vddb1XCsgZYVYjE0ZaiUfCH7Vxl1XBhsTsg+Po4KDI5PZQH30LkI
-	wg6ElVH3Z52sGLPKUuEC6yIeKNDA8Jn2595LEqTmifAaI7UNdPaGwU3Z4gVyMufuAKR6SH1vEaz
-	SlVI51vP0/6Q1Zxuu8yNSLfWsjtd+Rx0YX65KMpqsnbT/9JUXAXLh2KRnSQuLCRe6Ofs2t7XKRi
-	nE0Z1+KS/77m7YVNmq6GjZq4BEpicVzWp+uKdM0fvlus6mWChXD/qIGIPXrEsAT+SCmPw2owbza
-	SKrl4J9U4iIgQKawj1ZD7sEKZitUhETR54cbP
-X-Received: by 2002:a05:6808:6508:b0:567:dc3a:c63e with SMTP id
- 5614622812f47-57f20751812mr3198545b6e.10.1796420778955; Fri, 04 Dec 2026
- 13:46:18 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=aIZAcps2;
+	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=G73MR0UP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796420850;
+ bh=ns4sWk0hPqUG2jwLYtiNe9N2E4dyudyG67ZYj8L1ltQ=;
+ b=aIZAcps2qyPekMvUWhOSu2gP6EzZge/xqRHHloOUc72bwpYExXieqRvRvHoMvVpqlJ+5QAnya
+ +1SRG8DbTQwb4POROwl1NMolAY4YVIXBlER6LI/x9EX5bsVYsLi9nyrLtm91xoLGyXP2RjtNBag
+ evj+ZzP1PHbSIqkNc9nu6yI=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=default; t=1796420850;
+ bh=ns4sWk0hPqUG2jwLYtiNe9N2E4dyudyG67ZYj8L1ltQ=;
+ b=G73MR0UPPH3HenFm9U1qAqGRNyF7Zsc/lKQTAXbJVxKcYyraPB1M5R6/Je/ailUwY/jkSzVvy
+ bDVlRnOAqPeLszFX1oKLssZ28JrZKqzfrq3CS0grz9ho0fYJGPs2f0DEG+UXaf94WtEdP+QgCkf
+ 7F5e/HVO9wgbH8/SvbELcy0=
+CFBL-Feedback-ID: 6b1334edb6ab394d097fd9b0:aad22b34ef6d5c547ec309b5e42ac829
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b1334edb6ab394d097fd9b0
+X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
+ smtp.forwardemail.net, 121.127.44.66
+X-Forward-Email-Version: 2.19.47
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+Message-ID: <b891300fa908c4729840c65d413e3802193d32a0.camel@maintainer.cc>
+Subject: Re: [PATCH] drm/nouveau: fix PCI device reference leaks in dispnv04
+From: Lyude Paul <lyude.paul@maintainer.cc>
+To: Jaeyeong Lee <lee@jaeyeong.cc>, Danilo Krummrich <dakr@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+	 <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+	stable@vger.kernel.org
+Date: Fri, 04 Dec 2026 16:47:24 -0500
+In-Reply-To: <20261129060000.274231-1-lee@jaeyeong.cc>
+References: <20261129060000.274231-1-lee@jaeyeong.cc>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,94 +88,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125151108.423-1-akshatrawat095@gmail.com> <20261202100759.2f329920e2a76ed312baad7e@hugovil.com>
-In-Reply-To: <20261202100759.2f329920e2a76ed312baad7e@hugovil.com>
-From: Bruno Thomsen <bruno.thomsen@gmail.com>
-Date: Fri, 4 Dec 2026 22:46:03 +0100
-X-Gm-Features: Aa3M54pq0Si2dUtW3xt_z6vRkzhweq4E-J20D_0aPfEfJy7VF9nrPl-UStU6Vyw
-Message-ID: <CAH+2xPDWN7S1i3HzxONvYMUSKk7F8NXE3hRot1s=4P-p+LMJww@mail.gmail.com>
-Subject: Re: [PATCH v2] rtc: pcf2127: fix regmap_config corruption across probes
-To: Hugo Villeneuve <hugo@hugovil.com>
-Cc: Akshat Rawat <akshatrawat095@gmail.com>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, Elena Popa <elena.popa@nxp.com>, 
-	linux-rtc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-Den ons. 2. dec. 2026 kl. 16.09 skrev Hugo Villeneuve <hugo@hugovil.com>:
->
-> On Wed, 25 Nov 2026 15:11:08 +0000
-> Akshat Rawat <akshatrawat095@gmail.com> wrote:
->
-> > Both pcf2127_i2c_probe() and pcf2127_spi_probe() declare config as a
-> > static struct regmap_config and update it in place based on the chip
-> > variant.
-> >
-> > In pcf2127_spi_probe(), if a PCF2131 probes first, read_flag_mask and
-> > write_flag_mask are overwritten to 0 and never restored. Any PCF2127 or
-> > PCF2129 probed later reuses those zeroed masks instead of 0xa0/0x20,
-> > breaking SPI register access. Modifying static max_register and flag
-> > masks also races if multiple instances probe concurrently.
-> >
-> > Remove the static qualifier from config in both probe functions so each
-> > device gets its own initialized copy on the stack.
-> >
-> > Fixes: fd28ceb4603f ("rtc: pcf2127: add variant-specific configuration structure")
-> > Fixes: fa78e9b606a4 ("rtc: pcf2127: fix SPI command byte for PCF2131")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Akshat Rawat <akshatrawat095@gmail.com>
->
-> Reviewed-by: Hugo Villeneuve <hugo@hugovil.com>
->
+NAK unfortunately - Yuho Choi actually sent out an identical patch to
+this one hour before this, sorry about that!
 
-Reviewed-by: Bruno Thomsen <bruno.thomsen@gmail.com>
-
->
-> > ---
-> > Changes in v2:
-> > - Reword commit title to state the bug fixed rather than the implementation
-> > - Simplify to dropping static from config in pcf2127_i2c_probe() and
-> >   pcf2127_spi_probe(), as suggested by Hugo Villeneuve (note: checkpatch.pl
-> >   warns that struct regmap_config should normally be const)
->
-> Not a problem since regmap copies the struct.
->
->
-> >
-> > Compile-tested (x86_64 gcc 15.2.0, W=1, CONFIG_WERROR=y) with
-> > I2C+SPI, I2C-only, and SPI-only configs; not tested on hardware.
-> >
-> >  drivers/rtc/rtc-pcf2127.c | 4 ++--
-> >  1 file changed, 2 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/drivers/rtc/rtc-pcf2127.c b/drivers/rtc/rtc-pcf2127.c
-> > index 27c5fb9b2aaa..d9ac2dbb4023 100644
-> > --- a/drivers/rtc/rtc-pcf2127.c
-> > +++ b/drivers/rtc/rtc-pcf2127.c
-> > @@ -1455,7 +1455,7 @@ MODULE_DEVICE_TABLE(i2c, pcf2127_i2c_id);
-> >  static int pcf2127_i2c_probe(struct i2c_client *client)
-> >  {
-> >       struct regmap *regmap;
-> > -     static struct regmap_config config = {
-> > +     struct regmap_config config = {
-> >               .reg_bits = 8,
-> >               .val_bits = 8,
-> >       };
-> > @@ -1520,7 +1520,7 @@ static const struct spi_device_id pcf2127_spi_id[];
-> >
-> >  static int pcf2127_spi_probe(struct spi_device *spi)
-> >  {
-> > -     static struct regmap_config config = {
-> > +     struct regmap_config config = {
-> >               .reg_bits = 8,
-> >               .val_bits = 8,
-> >               .read_flag_mask = 0xa0,
-> > --
-> > 2.56.1.windows.1
-> >
-> >
->
->
-> --
-> Hugo Villeneuve
->
+On Sun, 2026-11-29 at 06:00 +0000, Jaeyeong Lee wrote:
+> pci_get_domain_bus_and_slot() returns a referenced PCI device. The
+> nForce arbitration and clock paths pass that device directly to
+> pci_read_config_dword(), losing the pointer and leaking one reference
+> on every invocation.
+>=20
+> Keep the bridge pointer and drop the temporary reference after each
+> configuration-space read.
+>=20
+> Fixes: 2fa6d6cdaf283c05 ("drm/nouveau: deprecate
+> pci_get_bus_and_slot()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+> ---
+> =C2=A0drivers/gpu/drm/nouveau/dispnv04/arb.c |=C2=A0 6 ++++--
+> =C2=A0drivers/gpu/drm/nouveau/dispnv04/hw.c=C2=A0 | 13 +++++++++----
+> =C2=A02 files changed, 13 insertions(+), 6 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/nouveau/dispnv04/arb.c
+> b/drivers/gpu/drm/nouveau/dispnv04/arb.c
+> index 1d3542d60..15859ec5a 100644
+> --- a/drivers/gpu/drm/nouveau/dispnv04/arb.c
+> +++ b/drivers/gpu/drm/nouveau/dispnv04/arb.c
+> @@ -209,11 +209,13 @@ nv04_update_arb(struct drm_device *dev, int
+> VClk, int bpp,
+> =C2=A0	sim_data.two_heads =3D nv_two_heads(dev);
+> =C2=A0	if ((pdev->device & 0xffff) =3D=3D 0x01a0 /*CHIPSET_NFORCE*/ ||
+> =C2=A0	=C2=A0=C2=A0=C2=A0 (pdev->device & 0xffff) =3D=3D 0x01f0 /*CHIPSET=
+_NFORCE2*/) {
+> +		struct pci_dev *bridge;
+> =C2=A0		uint32_t type;
+> =C2=A0		int domain =3D pci_domain_nr(pdev->bus);
+> =C2=A0
+> -
+> 		pci_read_config_dword(pci_get_domain_bus_and_slot(domain, 0, 1),
+> -				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0x7c, &type);
+> +		bridge =3D pci_get_domain_bus_and_slot(domain, 0, 1);
+> +		pci_read_config_dword(bridge, 0x7c, &type);
+> +		pci_dev_put(bridge);
+> =C2=A0
+> =C2=A0		sim_data.memory_type =3D (type >> 12) & 1;
+> =C2=A0		sim_data.memory_width =3D 64;
+> diff --git a/drivers/gpu/drm/nouveau/dispnv04/hw.c
+> b/drivers/gpu/drm/nouveau/dispnv04/hw.c
+> index 8b376f9c8..4b29b77ba 100644
+> --- a/drivers/gpu/drm/nouveau/dispnv04/hw.c
+> +++ b/drivers/gpu/drm/nouveau/dispnv04/hw.c
+> @@ -223,9 +223,12 @@ nouveau_hw_get_clock(struct drm_device *dev,
+> enum nvbios_pll_type plltype)
+> =C2=A0
+> =C2=A0	if (plltype =3D=3D PLL_MEMORY &&
+> =C2=A0	=C2=A0=C2=A0=C2=A0 (pdev->device & 0x0ff0) =3D=3D CHIPSET_NFORCE) =
+{
+> +		struct pci_dev *bridge;
+> =C2=A0		uint32_t mpllP;
+> -
+> 		pci_read_config_dword(pci_get_domain_bus_and_slot(domain, 0, 3),
+> -				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0x6c, &mpllP);
+> +
+> +		bridge =3D pci_get_domain_bus_and_slot(domain, 0, 3);
+> +		pci_read_config_dword(bridge, 0x6c, &mpllP);
+> +		pci_dev_put(bridge);
+> =C2=A0		mpllP =3D (mpllP >> 8) & 0xf;
+> =C2=A0		if (!mpllP)
+> =C2=A0			mpllP =3D 4;
+> @@ -234,10 +237,12 @@ nouveau_hw_get_clock(struct drm_device *dev,
+> enum nvbios_pll_type plltype)
+> =C2=A0	} else
+> =C2=A0	if (plltype =3D=3D PLL_MEMORY &&
+> =C2=A0	=C2=A0=C2=A0=C2=A0 (pdev->device & 0xff0) =3D=3D CHIPSET_NFORCE2) =
+{
+> +		struct pci_dev *bridge;
+> =C2=A0		uint32_t clock;
+> =C2=A0
+> -
+> 		pci_read_config_dword(pci_get_domain_bus_and_slot(domain, 0, 5),
+> -				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0x4c, &clock);
+> +		bridge =3D pci_get_domain_bus_and_slot(domain, 0, 5);
+> +		pci_read_config_dword(bridge, 0x4c, &clock);
+> +		pci_dev_put(bridge);
+> =C2=A0		return clock / 1000;
+> =C2=A0	}
+> =C2=A0
