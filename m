@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413808;
-	b=vXQZXXibh6nN4yfXIFw4A8GxpmS4EQa96KiOQrBL5EY563d3tC0w3jBUzTrbqHOlwg0L
-	 M8MciurZj2NHDNk7saAFj0LaO+B4L/qL2qZjVX95oVtx2EV5oHIfM+JukUg8Mn50ua505
-	 qw+bx0HsB6N+OXuPiAxdiDb9seXfnqisBK7XOfvt54tSMUfIk2eSVmvYmb0cGBMn58Nz8
-	 oHSQujATi0q4EeaacfqebHP7YROQF92xzFl9AY71OJ3mzh4kTjkgYCYUAWK4XjZkAQEAa
-	 RYm9u+BbYa9kbEC8wVcvQ1IUjzRCeDeoQdwFdSI1Y62y2NlOaqkmYAH5lcKW2LujYIw==
+	t=1796413810;
+	b=aQX8eQScSb5i9/aPo6pKzNwVKG3109+Q2sGwHZzzCjrnWNeKY5ZfCRxElW7cD3/aov6m
+	 IUeZp3a33m5A0vEkdGBYCCcxZOAyLyPg864iHpj5uKxaD4U/CLvkz66QPEilWMzRziEUq
+	 wr3cL+tUkreCDpn7Rj4t6pdVd+GmkkJK++lE+RjHd4Y5I305DL0WB5g/yOos4vs9GqNlT
+	 VF4icSQU9VijxdwEJ8wAismmCj4tSH4lr3b+K6ZOd5spFv3MzmMUqal+xpMHu+52pn9Rt
+	 7bI1hdP2PEJM9p/i/Phl0WwDGDYhEt1XbW6uplACTUAflpEYBCpcMppV2dZAM85gOiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413810;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MkQRuX/FP5Ur6Ql33J5oR4Q57U1V6LEDH84KxcXATdw=;
-	b=pMcX+K8vD3YOpUyH8y3RERskV3e+d5oCSHXLC+3jMTQdrQU8jdpaD4GJM2mnvHsSHiRB
-	 nvP0xT33x84832m3VzLKxywyi9yOKFrzmNqmErfNT4XFCgxskOKmpXhB4tcN3g5tfXhdb
-	 EZ+d8dffsZ7ccAWcD35FX6ST+4WB2f+gKqGm25pNk0P2dvEcU3RbNscbw99V2rEfwbBSx
-	 sSSrhPHCz1e62H+rLDxaOG07ps+R+lkpi0qWe1ZIV8S7KmRpGhFKXIpUKMzP8HiYun7NB
-	 ls2W4G9rwuKP0HET7NbBSFqRKE80y5KPBc+acEdHvVxevP+EYaZlFFb3rxsE0SVq/Bg==
+	bh=CHZeRyUqS2m4fqIfSHSGaH8KcLiavcQJbKNj0zWcZi4=;
+	b=A9+GdWq0bxnoZatVupasXkxD66FRiEa5toTwbMrcFKs6vhq2iILo7mMH7gjdr9BOds0U
+	 ct8u7mNO4RR5+VBqxTnptIpIE8KNYPs1QvxXDh8oSLnSC4rmgnRRaxW5IQSyCM9POIz1K
+	 V3O/FsYIuNsY5JksOZfyMm9dNu5cjkOGTMpbQB3IyOxzdm5W4FdP3IjEKcbLXboWr2oR/
+	 WZ9WxlTQ4LobVVGOBH4XpZ8mZj+NQFRnTvRUC/ZuXctAJGA/arXdLj9BWRkOCCa1J8aFG
+	 xv9/3jfinNTft6ljotiV3P2IyganN1FffXidC7WtWFyJrUXSMcjkRcEk4wFACnHzavA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fmp8g1Bf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ek5zWnQ6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F43606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 19:50:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B8C606A322;
+	Fri,  4 Dec 2026 19:50:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fmp8g1Bf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65EAD1F0093B;
-	Fri,  4 Dec 2026 19:50:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ek5zWnQ6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49A631F0093B;
+	Fri,  4 Dec 2026 19:50:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413808;
-	bh=MkQRuX/FP5Ur6Ql33J5oR4Q57U1V6LEDH84KxcXATdw=;
+	s=k20260515; t=1796413810;
+	bh=CHZeRyUqS2m4fqIfSHSGaH8KcLiavcQJbKNj0zWcZi4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fmp8g1BfALg4+7zuh3u+s/G6tB1kL6O17n1RuuPbsBWFeXuSIKiDlINOwE/4OAbkm
-	 xWdpwaCX5iBjs0BmUvnaFKJwmChtmZkegUQDicY6vsTX7PrQPldD/VwP+LQeBtcdFU
-	 ksleW62sxqrwKwYEMer+ZL5Vv85olDFzBz7+rS9sC8M7ssWsbf3jrSXP4T+UvMMAOl
-	 IXPeNdlStmR7qpLLsKFkIa9zOXhxLqEf4MRdl9w7Yc+QYj3bZAk9FhiPdJyZbuBeEL
-	 hQsrFikbr2deiAlfFiN9W8cq7vz/F+nmORqSpIETJ6D3Fm/5CVV4w6xNOkKsLFujDP
-	 eys1e62A3hs6A==
+	b=Ek5zWnQ67i7LjaxEIRcJyTGsCXaS2n/V8SMMRlmTATKkd0hDZ792Ox+sOif224AfD
+	 LsOQ5GyU2CiuOy/gtF3y4sp9K03tt3EOrZEV5ymAwAm6UozR8j/UtkMWwqmKZOEz0f
+	 uo9B6i3tigqR0Ioew6/gC4nUUEkjtf+Q4Jbw3/WbUFsztM6ORtkIHKZKVRJoh4r0ps
+	 ialu3GsvSypmdkyeYs+xlJGMMSivManCNEbY/qymM+w9N7uXaq6Jl/KpbQnxzBS5Ry
+	 aDLNscpmt30DpjMADGfn/6OzWtNMLtGzFlR7DDbmQP+yhb/6LDYC3Q9SuUIaXu8FXP
+	 2zjnPfv+qxP2w==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
+To: Julien Leclerc <julien.leclerc@saatchi.fr>,
+	Jeff Layton <jlayton@kernel.org>
 Cc: Sasha Levin <sashal@kernel.org>,
-	Alexander Sverdlin <alexander.sverdlin@siemens.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Li Zhe <lizhe.67@bytedance.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org
-Subject: Re: [PATCH 6.1.y] mm/mmu_notifier: convert !CONFIG_MMU_NOTIFIER range_init stubs to inline
-Date: Fri,  4 Dec 2026 14:49:48 -0500
-Message-ID: <2026-12-04-1-daily-reply-0008@kernel.org>
+	linux-nfs@vger.kernel.org,
+	1153524@bugs.debian.org,
+	Chuck Lever <chuck.lever@oracle.com>,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org,
+	Salvatore Bonaccorso <carnil@debian.org>
+Subject: Re: [PATCH 6.12.y 0/4] Backport for "NLM/NFSD: Fix lock notifications for async-capable"
+Date: Fri,  4 Dec 2026 14:49:49 -0500
+Message-ID: <2026-12-04-1-daily-reply-0009@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204131908.1140787-1-alexander.sverdlin@siemens.com>
-References: <20261204131908.1140787-1-alexander.sverdlin@siemens.com>
+In-Reply-To: <20261204142703.1100372-1-carnil@debian.org>
+References: <20261204142703.1100372-1-carnil@debian.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,10 +66,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> This is a stable-only fix for a 6.1.y build failure, mainline is not
-> affected.
+> In Debian we will be in need to apply those ideally with the next round
+> of updates we are going to push.
 
-Queued for 6.1, thanks.
+Queued the series for 6.12, thanks.
 
 -- 
 Thanks,
