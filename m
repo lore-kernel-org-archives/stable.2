@@ -1,57 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796372326;
-	b=Yn1t+4gUzpcwnWGYK4TeBPDuFYJgTGlA/fZj+CtOfBQ7L6t1O3VvoGoVG9E0sCV26HFl
-	 UQIH6XNzAupelfZfXMaSkfjuMbvns3F/+XNiynbfZoDvbIeBmNOniYmcHKuWpBeppWBEx
-	 nrxCy7Z2IIiQif2OeHzn5suUzb5CzluOzpvEiyXmT7QWisH0Xz0IlRBEnzSM4uWAekhU3
-	 klCgLRLp5VVf+ZhF0nl5kOFn2IFlNVCv8qqkCjVNJmPXOS2U1w9UvW5H97IerTWAAhuhF
-	 1MvXNEdOzbFRTb9k4d/mRRvVseTyeiVCIvT7eDGWEiE2jLKvG/BjauhJcMtapraHo/A==
+	t=1796372485;
+	b=vc1/PJm8aeYPY4zMtFuGo9oltsSVflBadnVPtoXOJtXwvOpxSLcxCRSirJUn4Zo+aA8l
+	 YKaeGcWgykEUe2RFrYYp9XxmH6U3qbW5abVzHdwvpdN2j9pvv1aP0dhhbBeNVXBqwpQpV
+	 QnqW8UN73PisRfzpDU1/rElJ8yncrW0gVqc/29E9B6rgT6Wt5uKmzu1NqjlqCN4TIAka2
+	 j4ipUFjTqCO3v6RfdYrTtdohklC0F0q6xGd/VkFRRy13idD1Ket5eO5rGBBVRs4CU2kmB
+	 FoT/MKIJlcEujHjp/lRYC1u5noUxdIRkqnENSir6f+IDyIFuNM0mzL/NtaG4qooaUNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372326;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372485;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=i7UKTjueftqCzFHGMfkz4/UFwWk02ZRF74IPKNLvrRM=;
-	b=PQb4z0wTgZjj5t+cpsgeuye2kYlMt6i8SSqWaopBY/IFZeFL7XfGI5zwmKXmCpWT5otH
-	 Rf64cwHTuJZtwISgQFfCmc2E5SsbiDXuFYSUD3xEOkNnjksgKFhs/wFtFSg2u06y9A49I
-	 Q0IPlTEk7fdh35JTIzUAHucSJQJy872nTQWyuwSVb4taBXAWtiH60PxpAEMc/C1VG5+eg
-	 4Zfv9OjbTV7l1YWmETitHMc8dRbzzMDMSIoTivlNmNexMbNZgA/36RZhlBC2VqL9FEnj+
-	 c6cboD8GzakkSa+G07tLoETEjLl0ByGxvSwFEHrg3hnqf+y+uD6cBk/Xp/EWprlM0XQ==
+	bh=i3o2iTF7pzlejWh/C7+HBYVZtGE/L3cCveCC4oJXOk8=;
+	b=Qn4icGhloNpmPVkfflFaKGAk5ngdjYQLxZbHDWRqBEsxQkGJvZe57jBdjSXB1XBVQxWc
+	 mkGdK6dJEPeN59Dscium8QLMw1UQeruSWUv41cnhawEbYvfDimvwF257+U+2F5Rr/odUZ
+	 B1OEwf2ZkG1OA2dQvYJI0SlN1OoCqgBAVJTO690oxOUXgZ2eODkEaI35wnkX/sJGgM0wi
+	 JQO0+3Oa5RpDHzuvBziCW9Zf+b3iQjUbr/kmb/6BXYBVu3nv1x1WKDn9sABthLNHqTMe9
+	 WTYp4rjLWN45Zjeu7DvwImjOoJ15xjrlhivvgbBVmOJaB72mbXdQ6wjMSBcr5Ij9HwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=AZiCy7bg;
-	arc=none smtp.remote-ip=115.124.28.195
-Received: from out28-195.mail.aliyun.com (out28-195.mail.aliyun.com [115.124.28.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dSl7Shno;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F38606A322;
-	Fri,  4 Dec 2026 08:18:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17F38606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3853F606A336
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 08:21:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3853F606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=AZiCy7bg
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796372314; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=i7UKTjueftqCzFHGMfkz4/UFwWk02ZRF74IPKNLvrRM=;
-	b=AZiCy7bgPX9+zaCT42jyDgxhONGw7KwAY1KG2wUOz7wRK9xP7XAOqpudM7xnzlMTk5KYuNQw+wfmwXON4epZF4t1OeX1jjmXG3H+sC9klA8mmGYZP3S7AKqGgiQDQFMwUvd4nBVPtE5iVegSgwyS1J907HDF2lor8CHpecyJSTo=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.0458374|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0320322-0.00244579-0.965522;FP=12648481286662608244|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kGQk-fs_1796372313;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kGQk-fs_1796372313 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 04 Dec 2026 16:18:34 +0800
-From: Fang Xieyan <fangxy@xiaopeng.com>
-To: herbert@gondor.apana.org.au,
-	davem@davemloft.net
-Cc: linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dSl7Shno
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8b2f59de176so549322b3a.2
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 00:21:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796372484; x=1796977284; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=i3o2iTF7pzlejWh/C7+HBYVZtGE/L3cCveCC4oJXOk8=;
+        b=dSl7ShnoDKO9jPqWVtYll0v7uyMc+0pjxd3ajfu9fqNoRanE9iZtrKLigBo+AWVv+s
+         uvOEc3QfdR36t7xKkIi95IJ93Vlq2dWEIBM1A1Fdtmdpskw5CWWsl94QgRJ+JtH+0CWP
+         L9Dx7LeV4264eRKPp7JpZSzQP8XcRuiMLUJcyOQ5vErvVg1kcW44fM2EYKaE9mtItCkl
+         Du09/mW1lh1qCyDg9f6dLZNfGIkUKLIqjC7Ak3jvYluk8kVwEvdWJ35tbWNPG56zTc1a
+         7o8ExNgPemwLwCkZa8NYSCwmXbi4Gzs6kUdZjWjBDQL71Ptaox4W6Pu6A4oNBovyb5tf
+         nITQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796372484; x=1796977284;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i3o2iTF7pzlejWh/C7+HBYVZtGE/L3cCveCC4oJXOk8=;
+        b=EJoCLeU4/l8VRtN/ahuHGbjed8oxjTjlOSbsgcbNEBigfZpJAG0Enr7QC9CMuJvv3X
+         J39hOGzNHS2clryH5oVcqnB9sb94osic7Axd1fGP6Jas9/g3gv/fM1e3VUSIG7CG8w1L
+         OGIjab/hvP/uPTbdHcz/F6lzYuJGhLmTq68hXuDha42qDkU0MG+p6QtWAcnjOmGyNw37
+         aDtBvXZTfjMEm5MJfHkjv4aShG6p+dYWkxW0hX/rSEC6Muzqxt0jzAhCKmeuB06raYj5
+         fI5gBqJRc54HH/gxaNEGmwVXtf/tNKV4rAQDYAMYF3WFJKv1tkPPktJI5KWprhmFQXMT
+         Hgew==
+X-Forwarded-Encrypted: i=1; AL+hErHqs6dyjcAWVwomGSF8hCI6z1AMQ9WtXM4hKgp4z4gpUTpvftKY8o/eWyGKrIRE8+iNncNncT0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+TfKu1emR2VzYbhs+Uh+X23tzliC1rdwU2dLHyQDykD5v0B5o9
+	vU9OFde3mZ2GdqOpzGFNfT2ie3x7DJBrKscZ9XakVzKeJcIc7V1NvhPN
+X-Gm-Gg: AZFdTZc8YBFtnL1Gg7NboM42BiGRyNJivdbAaJtOBdLJ+94bb+9JUYnSjd9AzkoO7ge
+	dH7PchRIeJ+z1BdYev0F5gbbnJEhDVk1aa2JvM/KWa1QeXX7/nXsSO88NrL+TwpSzup2jtalTT3
+	IHh/UNDLNwUOOCWbxZBgFhrGbmZPAV7o1uRE0IkWRCPvQFd77iZLQQbZIKgjlphQge2+jIARzPd
+	m5LQM9BpfE25HB7uFUF71Fv8EHhJxz5JzlXvNc5JkBiVTdlLHWcMdTfzYmPVeUSqPYlBK3ZSRea
+	XDp7iz6gCR+Yd6JuLbAdLa8Knk8IQt3AjKmvjhJD4cQCb58S/VkIVt8RJRA5dfbSO17XJepdSRe
+	uL78gR1g9FTc4VtSTzmUqNCnX6kiigHuRnmMZgSpcHCrAaA6WalMdRQgbqU+Ctf/dCXOXvMlq8E
+	4jV4V75/GjzwCVnuhVkxd8L2dItsfy6t47uvCrrNPERw/qX24cNb9hA33BF3Ge3j0Y9xSFTtgPz
+	YmCcg54I2lRL0spneLKZAx43tmi+YHxeCA5AzvTewJ4T4Jfg22zaAOR+LLwKU27BC2m68AWKASq
+	dlUmyYE5GOsofXKLNOL/6Ih5diBYLnHuMVHaMefPIlAZBr8BlsR8iw==
+X-Received: by 2002:a17:90b:4b8f:b0:3b4:1714:5bfc with SMTP id 98e67ed59e1d1-3b5e06aae54mr1133036a91.61.1796372484526;
+        Fri, 04 Dec 2026 00:21:24 -0800 (PST)
+Received: from csl-conti-dell7858.ntu.edu.sg ([155.69.195.57])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5dfd3c477sm1098624a91.4.2026.12.04.00.21.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 00:21:24 -0800 (PST)
+From: Maoyi Xie <maoyixie.tju@gmail.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	Jeremy Kerr <jk@codeconstruct.com.au>,
+	Louis Sautier <louis.sautier@ovhcloud.com>,
+	linux-i3c@lists.infradead.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2] crypto: scomp - Bound the single-page source scratch buffer
-Date: Fri,  4 Dec 2026 16:18:33 +0800
-Message-ID: <20261204081833.32720-1-fangxy@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+Subject: [PATCH] i3c: dw: limit the DAT depth to DW_I3C_MAX_DEVS
+Date: Fri,  4 Dec 2026 16:21:19 +0800
+Message-Id: <20261204082119.2977813-1-maoyixie.tju@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,75 +99,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a non-virtual source scatterlist cannot be mapped directly,
-scomp_acomp_comp_decomp() copies it into a per-CPU scratch buffer that
-is exactly one page (alloc_pages_node(..., 0)) yet passes slen straight
-to memcpy_from_sglist() without checking that size, so a multi-entry
-source totalling more than a page overruns the scratch and corrupts
-adjacent kernel memory.
+dw_i3c_common_probe() takes maxdevs from the upper 16 bits of
+DEVICE_ADDR_TABLE_POINTER, so it can be up to 65535. devs[] has
+DW_I3C_MAX_DEVS (32) entries. The DAA writes devs[pos].addr for each
+free position below maxdevs. dw_i3c_master_restore_addrs() and
+dw_i3c_master_get_addr_pos() read devs[pos] up to maxdevs. With a depth
+above 32, these accesses go past devs[].
 
-Restore the source limit dropped when the scratch was shrunk to a
-single page: at the top of the function, reject a non-virtual source
-longer than a page with -ENOSYS, mirroring the destination side.
+A controller whose registers read as all ones reports a depth of
+65535. GENMASK() in probe then shifts out of bounds, as reported on an
+AMD server.
 
-Link: https://lore.kernel.org/all/20261128145056.78807-1-fangxy@xiaopeng.com/
-Fixes: 2d3553ecb4e3 ("crypto: scomp - Remove support for some non-trivial SG lists")
+Limit maxdevs to DW_I3C_MAX_DEVS.
+
+Found with a CodeQL-based static analysis tool and compile-tested only
+with W=1.
+
+Fixes: 1dd728f5d4d4 ("i3c: master: Add driver for Synopsys DesignWare IP")
+Reported-by: Louis Sautier <louis.sautier@ovhcloud.com>
+Link: https://lore.kernel.org/r/55935d9e-a647-4cd0-86a0-915c4aebc302@ovhcloud.com/
 Cc: stable@vger.kernel.org
-Suggested-by: Herbert Xu <herbert@gondor.apana.org.au>
-Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
 ---
-Changes since v1:
-  - Moved the bound to the top of the function as a single explicit
-    contract, dropped the mid-function bail (and the added out: label
-    and goto), and used -ENOSYS to match the destination-side limit.
+I used an LLM to help write the harness and this patch.
 
-Boundary analysis:
-  - src_isvirt is true for DMA/non-DMA virtual sources; those take
-    src = req->svirt and never enter the "!src_isvirt && !src" scratch
-    branch, so bounding only the non-virtual path cannot reject them.
-    req->src and req->svirt share a union, so the existing
-    "!req->src" null check still passes for them.
-  - Hibernation (kernel/power/swap.c) is the concrete caller that must
-    stay served: non-DMA virtual sources of up to
-    bytes_worst_compress(UNC_SIZE) (139333 bytes on 4 KiB pages) run
-    through req->svirt, so !src_isvirt leaves them untouched.  zswap, an
-    SG decompression user, stays within entry->length <= PAGE_SIZE.
+ drivers/i3c/master/dw-i3c-master.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Testing:
-  - QEMU/KVM, KASAN probe build on d998a300b881 (7.3-rc7) with a
-    built-in lzo trigger and WARN_ON_ONCE(slen > PAGE_SIZE) at the
-    scratch copy.  Baseline: a 2-entry SG source with len0=2048 and
-    slen=8192 warns at crypto/scompress.c:239 and still returns 0, i.e.
-    the one-page scratch is overrun silently.
-  - This patch: slen=4096 -> ret=0; slen=8192 -> ret=-38 (-ENOSYS) and
-    the probe no longer fires, so the copy is refused before it happens.
-    A single-entry SG that is directly mappable at slen=8192 goes from
-    ret=0 to ret=-38, pinning the SG contract where there is no
-    overflow.  No new WARN/BUG/KASAN in dmesg.
-  - Hibernation shape, unaffected: non-DMA virtual source, compress
-    slen=131072 -> ret=0 (cmp_len=131590), decompress that back with
-    slen=131590 -> ret=0.  Herbert's unconditional check turns the same
-    compress call into -ENOSYS, which is why the bound is scoped to
-    !src_isvirt.  This is the acomp call shape, not a full
-    suspend/resume cycle.
-
- crypto/scompress.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/crypto/scompress.c b/crypto/scompress.c
-index de54227203ce..1c36141fcd40 100644
---- a/crypto/scompress.c
-+++ b/crypto/scompress.c
-@@ -186,6 +186,9 @@ static int scomp_acomp_comp_decomp(struct acomp_req *req, int dir)
- 	if (!req->dst || !dlen)
- 		return -EINVAL;
+diff --git a/drivers/i3c/master/dw-i3c-master.c b/drivers/i3c/master/dw-i3c-master.c
+index 76875301b5ce..fd0b7be34e7f 100644
+--- a/drivers/i3c/master/dw-i3c-master.c
++++ b/drivers/i3c/master/dw-i3c-master.c
+@@ -1772,7 +1772,7 @@ int dw_i3c_common_probe(struct dw_i3c_master *master,
  
-+	if (!src_isvirt && slen > PAGE_SIZE)
-+		return -ENOSYS;
-+
- 	if (dst_isvirt)
- 		dst = req->dvirt;
- 	else {
+ 	ret = readl(master->regs + DEVICE_ADDR_TABLE_POINTER);
+ 	master->datstartaddr = ret;
+-	master->maxdevs = ret >> 16;
++	master->maxdevs = min_t(u16, ret >> 16, DW_I3C_MAX_DEVS);
+ 	master->free_pos = GENMASK(master->maxdevs - 1, 0);
+ 
+ 	/*
 -- 
-2.50.1
+2.34.1
 
