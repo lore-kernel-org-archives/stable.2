@@ -1,78 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796366106;
-	b=BxiDNi5EaueWImCmXabNrs+8xB2pEaFcHxcvUNcfFYiekDCyuKxkzt5Ut2d7gPz+o5Iw
-	 n3GoDsD5RnN4/PWeE6naYw0VBJ6/6beGeA9B9mwaLBVtjMHKMdVGUuslsKZmmscY0Omvv
-	 EQiPC1ZNskc9FW3VoJhHuyD++cvPPJGigykrhS18s9k88xnF/cnIVbO19Er1Xb5LRxoxb
-	 d7Nar2KEmcdSjzgACeHkCXKFugQYCHX4EnAIK/NO2aNHmn4rKs48U479C8dw5UC7KBzFI
-	 FhClYnmag1sRtV42B9Oy6B2zXGvfnXl3CPm1UGs900Cb2l5u/sSR+lTr4iF5B6gOSfw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366106;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=AmKgPy6YwzPf2JHGLSikVd01x69uqd26rLigtXf6RDY=;
-	b=f4wn70uzaFQWsbXWPg/D3oxeFvmWLWrjJlBfeeEcM5pL2UcH88nb+BG+AqYG8FBakhkl
-	 vfQ6axp3SqeagA4KSezbpcAR/Su0e950znLSdaBgEuL98sN3w6I7Rh4F/EfkBbQjjgXOE
-	 tGhjooiqiyd7+BpbhsyKVgkRGmeNI9GVcHTtMsz2au3Ws98CFmpc4RXQfb2bJuLPgVMYV
-	 Z/Mf5le7+I6HKfjMI3wMXGr6IlKAx5GGMyuAo/aPqSfqVtDzIgiE5bAilqu41naPrY42n
-	 4cmVMbnRo13SvlZfjjnrDak9bmFWFPRvg9uFLM34As4Q//Or8hRnAq5zn9QIg1ozdmg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fy9g4ZjC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FBBF606A684;
-	Fri,  4 Dec 2026 06:35:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796366189;
+	b=q+v48Ik92u9SoBfuBEaPsWSorAV8e+X/El85gvRq1IDpB4pSUyoXTOzCIZlIlh/YMGRb
+	 T9C2gILsiqLd2WTeRJ5N8GJxDlA3iXgneT3UzDiF2jHVgbcQV1Jk9D3WOdcs986wi0CcZ
+	 F6Rx9NWltc7yGvKTuv3kbbex9el0UZpBqrud96Bdpi3+YN0vLM+RAoAVMCT7D0lpmVCYq
+	 1ZmMe9WaGsnCMzFFCEAbCuyY1LV7YjZp+TptGAykkaJ8pRer9zN4+ZEDTQfIHWBG49nsZ
+	 o+3PO2LWpWTgx6pxABuVF5T1+v/ONsBGChqOZqSZzB7SLUCSCaykKUqhqeiaAMi6oig==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366189;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Q6Z3bNKqyEbrmAhoNetziFQgXrnUMBua6F+USmbDb80=;
+	b=yQyOcSyHNsVxOPjtiwrMMHFRwWqAAUkb6PYNVhVMeSiHluuKARn34uDON2R30pMTvwJm
+	 4Ze9fKD4JJE6VMP6JvJ1ASGB1hv8RgylLMZ4dD0rFBLyzWOC3kF/45aOa5A76qiW8ByHf
+	 5H6mKUWAzuw841nI67UyXR/rKWj1V6o+svf8JMIoVG3lv1bza2E3mbzImv7qDzkGpl87D
+	 dgFkvpy1Ou59k3eIWxCGfPqyBkTkqK/pPT6vDnFZhdix75F4Hex2g3iqhwTw1SRc2RPUT
+	 WLxiff5shd4hmvAQD84m64eM5z7M2Xe5MM2vquzCMp3HLto8POsPnYEmWExIbhLQgNg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=vHaFGHgy;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2D748606A322;
+	Fri,  4 Dec 2026 06:36:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D748606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fy9g4ZjC
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796366106;
-	b=j8XcU31lXZaglOQf7Bl2zu3AkYdQqcJZlZcfu/utD7P2eeuhqSuHOaqhEliUkUNDHud/
-	 pmiICwN6Rb5qW88nVT9p0vmXgIUGs7pyLb62mwyHNe5OzN1LbBdKH/Xdz4n4CMwuR2PJ3
-	 vgul76vDU2VWKtamExo4O4U/N5+CxHIllGSAgaYEuDqhO+Y+mTiPo24d5WYUrA3jl8SKm
-	 8e3Hz8TA025fa2wPV1XTQoErQEhdJuPMHMZPZjlJ0gtVKkUgQ7Yc4ukzs5D3KbkhEyA6z
-	 +HqGjTFPbv08+EYaUrwoI0djGhtDkQG5ATqyBTg+7zFHnUbTjbssAtSFeWQci5QlPqQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796366106;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=AmKgPy6YwzPf2JHGLSikVd01x69uqd26rLigtXf6RDY=;
-	b=jyJ7s8UrR0K1MQ7eDyP2ZmU3BCRcNTEhe+x47EEc8+sK6v6RGtvZHwLdo+SdSGU8AEp+
-	 QVInXu7kvWOyAq1umLcSy9jdq8Kbgyf/MQqqlvO+Ric7mQRURJhiPTswxbM1MP05fB3zE
-	 QvVmkHNHUfs4jNxWXM1+4XgIuGXf8EYtth5i7vPzvvXARzDAomw7GzyiB10Wn5YKLe/2N
-	 1WY0uiql2RDQU+u+F5h9UER+ypR3yKfGe9T8ML0PyGtzzVJo5y79O367ByYB9QsxjHkyN
-	 mHfJRBebq+pNxJEbXwlqwXOG7zSfnaa05VCC0PbgIhCj2YT2ihhxOMkkigkPnpxk60A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 929B51F00935;
-	Fri,  4 Dec 2026 06:35:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796366106;
-	bh=AmKgPy6YwzPf2JHGLSikVd01x69uqd26rLigtXf6RDY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fy9g4ZjCT1YBRKyvqzTsSJVrEu+cRxCoMkQJ/XPKrhbqtgbmzKANKcnRvh6pL0dXl
-	 HxUqEej68+pLBlSxxbZkPuJdKVmQEZPW9o5uA5OPzrEiLUskgrglc9MxJnt9gVJCQY
-	 C0DOunk4wGIKOZaz8geth5uLpwXIokMtrHiY/o3zVm/mqlWY3gcKkNXDgAZEUI7mKn
-	 z78YD7j4KhzKFw0EwtdmWxDLIj8r6HNNM9vqLAYwsVP/tK99ShjfQxohjEuukzPBI2
-	 2CVx5CV8pzJ8nd7IVklp614Os/Z3HQCzYckux7OSchuDdveaLMGKzBoS8Yisnj19d+
-	 7jg1i5ZTZdKSg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1DC984D973;
-	Fri,  4 Dec 2026 06:35:05 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 06:35:07 +0000
-Subject: [PATCH v2 4/4] accel/rocket: Reset the core at unbind
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=vHaFGHgy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=vHaFGHgymdx81XyQ5J4cZ+Ev9T/i9RGX9gK0N1APeqAt2az453eEL+2H8VGJ+bs3cqN8vetXJiyjW
+	 0VncoSqNYHAaJE6tmlvRKo9hcfofRrzEmt2a20vyNUwsvQr/8GSEWfVD2ObKU5h8WpyLV/Si/be7NC
+	 RvuwBBOUL+iDNNC0=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b125f69445-6dd67;
+	Fri, 04 Dec 2026 14:36:25 +0800 (CST)
+X-RM-TRANSID:2ee36b125f69445-6dd67
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[223.112.32.189])
+	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b125f67060-8d1f7;
+	Fri, 04 Dec 2026 14:36:25 +0800 (CST)
+X-RM-TRANSID:2ee76b125f67060-8d1f7
+From: Hongyu Guo <guohongyu@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Wen Gu <guwen@linux.alibaba.com>,
+	Philo Lu <lulie@linux.alibaba.com>,
+	stable@vger.kernel.org,
+	13057616121@163.com
+Subject: [PATCH] eea: do not credit TX completions without a matching descriptor
+Date: Fri,  4 Dec 2026 14:28:55 +0800
+Message-ID: <20261204062855.344139-1-guohongyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,105 +70,190 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-rocket-fixes-v2-4-e9f9bb6f1304@gmail.com>
-References: <20261204-rocket-fixes-v2-0-e9f9bb6f1304@gmail.com>
-In-Reply-To: <20261204-rocket-fixes-v2-0-e9f9bb6f1304@gmail.com>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Midgy BALON <midgy971@gmail.com>, 
- Jiaxing Hu <gahing@gahingwoo.com>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796366104; l=2340;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=Llwnpz7lemGq3AKXsu1LSt8XvlhCvCFXNmpRcx0n730=;
- b=o6T14GfuL8zDdfZEm/UbHL74hTRfxyGwxhDSCvjTpOqbVznb4JL2VcLVTSDSWnDt6Lhu2B8Uz
- RyLZA5V2+jlD/2uxOyHMwmsd7Cm9AXyzYsSBZbq6BUbSCGIQRgFRZxZ
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+eea_clean_tx() credits num_free for every completion it takes off the
+CQ, even when it maps to no in-flight descriptor: an id outside the
+ring, or a meta whose data is NULL. num_free is the only transmit
+throttle, so a device that emits or replays TX completions inflates
+the credit count past the free descriptors: the queue never stops,
+the free-meta list runs dry, and __eea_tx_desc_fill() dereferences
+the NULL returned by eea_tx_meta_get().
 
-drm_sched_fini() leaves the job on the NPU running. If it completes
-before devres frees the interrupt, rocket_job_handle_irq() detaches
-a NULL IOMMU group. If it hangs, its fence never signals and a file
-close waiting for it blocks forever.
+Advance the CQ without crediting the ring for such completions, and
+fail eea_tx_desc_fill() when no free meta is available, as the RX
+path already does.
 
-Reset the core before stopping the scheduler, as on a timeout, and
-do not start jobs after that.
-
-Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+Fixes: aef5055e9764 ("eea: implement packet transmit logic")
 Cc: stable@vger.kernel.org
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
+Cc: Wen Gu <guwen@linux.alibaba.com>
+Cc: Philo Lu <lulie@linux.alibaba.com>
+Signed-off-by: Hongyu Guo <guohongyu@cmss.chinamobile.com>
 ---
- drivers/accel/rocket/rocket_core.h |  2 ++
- drivers/accel/rocket/rocket_job.c  | 13 +++++++++++++
- 2 files changed, 15 insertions(+)
+ drivers/net/ethernet/alibaba/eea/eea_ring.c | 16 +++++++
+ drivers/net/ethernet/alibaba/eea/eea_ring.h |  1 +
+ drivers/net/ethernet/alibaba/eea/eea_tx.c   | 51 ++++++++++++++++++---
+ 3 files changed, 61 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
-index 0b7e82ae7ef2..6bbdba221e9e 100644
---- a/drivers/accel/rocket/rocket_core.h
-+++ b/drivers/accel/rocket/rocket_core.h
-@@ -64,6 +64,8 @@ struct rocket_core {
- 		atomic_t pending;
- 	} reset;
+diff --git a/drivers/net/ethernet/alibaba/eea/eea_ring.c b/drivers/net/ethernet/alibaba/eea/eea_ring.c
+index fac7d4647ecb..d084c21b5408 100644
+--- a/drivers/net/ethernet/alibaba/eea/eea_ring.c
++++ b/drivers/net/ethernet/alibaba/eea/eea_ring.c
+@@ -123,6 +123,22 @@ void eea_ering_cq_ack_desc(struct eea_ring *ering, u32 num)
+ 	ering->num_free += num;
+ }
  
-+	bool removing;
++/* Advance the CQ for num completions that map to no in-flight
++ * descriptor, without returning those descriptor credits.
++ */
++void eea_ering_cq_skip_desc(struct eea_ring *ering, u32 num)
++{
++	struct eea_ring_cq *cq = &ering->cq;
 +
- 	struct drm_gpu_scheduler sched;
- 	u64 fence_context;
- 	u64 emit_seqno;
-diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index 8bc0b80d9190..2d636f983ced 100644
---- a/drivers/accel/rocket/rocket_job.c
-+++ b/drivers/accel/rocket/rocket_job.c
-@@ -334,6 +334,9 @@ static struct dma_fence *rocket_job_run(struct drm_sched_job *sched_job)
- 	if (unlikely(job->base.s_fence->finished.error))
- 		return NULL;
- 
-+	if (READ_ONCE(core->removing))
-+		return ERR_PTR(-ENODEV);
++	cq->head += num;
++	cq->hw_idx += num;
 +
- 	/*
- 	 * Nothing to execute: can happen if the job has finished while
- 	 * we were resetting the NPU.
-@@ -515,6 +518,7 @@ int rocket_job_init(struct rocket_core *core)
- 	int ret;
- 
- 	INIT_WORK(&core->reset.work, rocket_reset_work);
-+	core->removing = false;
- 	spin_lock_init(&core->fence_lock);
- 	mutex_init(&core->job_lock);
- 
-@@ -554,6 +558,15 @@ int rocket_job_init(struct rocket_core *core)
- 
- void rocket_job_fini(struct rocket_core *core)
++	if (unlikely(cq->head >= ering->num)) {
++		cq->head -= ering->num;
++		cq->phase ^= EEA_RING_DESC_F_CQ_PHASE;
++	}
++}
++
+ /* notify */
+ void eea_ering_kick(struct eea_ring *ering)
  {
-+	/*
-+	 * drm_sched_fini() leaves the job on the NPU. Reset the core on the
-+	 * timeout queue, serialised with timeouts; that cancels pending jobs.
-+	 */
-+	WRITE_ONCE(core->removing, true);
-+	atomic_set(&core->reset.pending, 1);
-+	queue_work(core->reset.wq, &core->reset.work);
-+	flush_work(&core->reset.work);
-+
- 	drm_sched_fini(&core->sched);
+diff --git a/drivers/net/ethernet/alibaba/eea/eea_ring.h b/drivers/net/ethernet/alibaba/eea/eea_ring.h
+index a7ce465943a5..6e43d0179f6d 100644
+--- a/drivers/net/ethernet/alibaba/eea/eea_ring.h
++++ b/drivers/net/ethernet/alibaba/eea/eea_ring.h
+@@ -93,6 +93,7 @@ void eea_ering_sq_commit_desc(struct eea_ring *ering);
+ void eea_ering_sq_cancel(struct eea_ring *ering);
  
- 	cancel_work_sync(&core->reset.work);
-
+ void eea_ering_cq_ack_desc(struct eea_ring *ering, u32 num);
++void eea_ering_cq_skip_desc(struct eea_ring *ering, u32 num);
+ 
+ void eea_ering_irq_active(struct eea_ring *ering, struct eea_ring *tx_ering);
+ void *eea_ering_cq_get_desc(const struct eea_ring *ering);
+diff --git a/drivers/net/ethernet/alibaba/eea/eea_tx.c b/drivers/net/ethernet/alibaba/eea/eea_tx.c
+index c9292bca1a8b..cd48f852a94c 100644
+--- a/drivers/net/ethernet/alibaba/eea/eea_tx.c
++++ b/drivers/net/ethernet/alibaba/eea/eea_tx.c
+@@ -117,7 +117,7 @@ static int eea_clean_tx(struct eea_net_tx *tx, int budget)
+ 			if (net_ratelimit())
+ 				netdev_err(tx->enet->netdev, "tx invalid id %d\n",
+ 					   id);
+-			eea_ering_cq_ack_desc(tx->ering, 1);
++			eea_ering_cq_skip_desc(tx->ering, 1);
+ 			continue;
+ 		}
+ 
+@@ -127,15 +127,19 @@ static int eea_clean_tx(struct eea_net_tx *tx, int budget)
+ 			eea_tx_meta_put_and_unmap(tx, meta);
+ 			eea_meta_free_xmit(tx, meta, budget, desc, &stats);
+ 			desc_n = meta->num;
++			eea_ering_cq_ack_desc(tx->ering, desc_n);
+ 		} else {
+ 			if (net_ratelimit())
+ 				netdev_err(tx->enet->netdev,
+ 					   "tx meta->data is null. id %d num: %d\n",
+ 					   meta->id, meta->num);
+-			desc_n = 1;
++			/* Completion without a matching in-flight descriptor.
++			 * Drop it: do not return descriptor credits to the
++			 * ring, otherwise num_free grows past the number of
++			 * free descriptors and the queue never stops.
++			 */
++			eea_ering_cq_skip_desc(tx->ering, 1);
+ 		}
+-
+-		eea_ering_cq_ack_desc(tx->ering, desc_n);
+ 	}
+ 
+ 	if (stats.packets) {
+@@ -214,6 +218,8 @@ static struct eea_tx_meta *__eea_tx_desc_fill(struct eea_net_tx *tx,
+ 	struct eea_tx_desc *desc;
+ 
+ 	meta = eea_tx_meta_get(tx);
++	if (!meta)
++		return NULL;
+ 
+ 	desc = eea_ering_sq_alloc_desc(tx->ering, meta->id, last, flags);
+ 	desc->addr = cpu_to_le64(addr);
+@@ -261,6 +267,8 @@ static struct eea_tx_meta *eea_tx_desc_fill(struct eea_net_tx *tx,
+ 
+ 	meta = __eea_tx_desc_fill(tx, head_meta, addr, len, length,
+ 				  last, data, flags, true);
++	if (!meta)
++		return NULL;
+ 
+ 	if (length > USHRT_MAX) {
+ 		if (!head_meta)
+@@ -269,8 +277,24 @@ static struct eea_tx_meta *eea_tx_desc_fill(struct eea_net_tx *tx,
+ 		addr += USHRT_MAX;
+ 		len = length - USHRT_MAX;
+ 
+-		__eea_tx_desc_fill(tx, head_meta, addr, len, 0, is_last,
+-				   NULL, 0, false);
++		if (!__eea_tx_desc_fill(tx, head_meta, addr, len, 0, is_last,
++					NULL, 0, false)) {
++			/* Drop the descriptor taken for the first half of
++			 * the buffer. For a chained fragment unmap its
++			 * mapping here; for a head buffer the caller
++			 * unmaps addr on its error path.
++			 */
++			if (head_meta != meta) {
++				head_meta->next = meta->next;
++				--head_meta->num;
++				dma_unmap_page(tx->dma_dev, meta->dma_addr,
++					       meta->dma_len, DMA_TO_DEVICE);
++			}
++			meta->data = NULL;
++			meta->next = tx->free;
++			tx->free = meta;
++			return NULL;
++		}
+ 	}
+ 
+ 	return meta;
+@@ -287,7 +311,8 @@ static int eea_tx_add_skb_frag(struct eea_net_tx *tx,
+ 	if (unlikely(dma_mapping_error(tx->dma_dev, addr)))
+ 		return -ENOMEM;
+ 
+-	eea_tx_desc_fill(tx, head_meta, addr, len, is_last, NULL, 0);
++	if (!eea_tx_desc_fill(tx, head_meta, addr, len, is_last, NULL, 0))
++		return -ENOMEM;
+ 
+ 	return 0;
+ }
+@@ -332,6 +357,10 @@ static int eea_tx_post_skb(struct eea_net_tx *tx, struct sk_buff *skb)
+ 	flags = skb->ip_summed == CHECKSUM_PARTIAL ? EEA_DESC_F_DO_CSUM : 0;
+ 
+ 	meta = eea_tx_desc_fill(tx, NULL, addr, len, last, skb, flags);
++	if (!meta) {
++		err = -ENOMEM;
++		goto err_unmap;
++	}
+ 	meta->unmap_single = !!hlen;
+ 
+ 	err = eea_fill_desc_from_skb(skb, meta->desc);
+@@ -360,6 +389,14 @@ static int eea_tx_post_skb(struct eea_net_tx *tx, struct sk_buff *skb)
+ 	eea_tx_meta_put_and_unmap(tx, meta);
+ 	meta->data = NULL;
+ 	return err;
++
++err_unmap:
++	eea_ering_sq_cancel(tx->ering);
++	if (hlen)
++		dma_unmap_single(tx->dma_dev, addr, len, DMA_TO_DEVICE);
++	else
++		dma_unmap_page(tx->dma_dev, addr, len, DMA_TO_DEVICE);
++	return err;
+ }
+ 
+ static void eea_tx_kick(struct eea_net_tx *tx)
 -- 
-2.55.0
+2.43.0
+
 
 
