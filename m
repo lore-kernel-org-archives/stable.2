@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408487;
-	b=PGbCKhYRciGukoMPvD+fw3imNKGsoiDs92X8z0bhTYC6t/KOSISISH3Un5Htv1ULlpsg
-	 j6b8vRjzrhAVMSsLdbmvn5pEEClz4FlJ2A+Gzkhj2/W3tJRqNDKRLK7l9PLKqroyRk/Bf
-	 BCa7APMT1RGFNeVJOj5qoYYg4zK5kcg/y7uyU0yGdSQ+15k4vBmFIpFZXOijHVY40BC23
-	 pyyxB4XT6njfSK4SVSw54A22IbV5DqCq3iPRUWT20MUGKhZbizDctb8xyjct6cvD75kWH
-	 Dmv0k0c1IyPDX+yReVJBQZduH2iL60MneTTJ8cNDnHHUcpcbMQXeQfoRTyu68U+8dXA==
+	t=1796408488;
+	b=XEXjKTAmXbO3l+rU7YpfwCOB9uX2wau2CmKJpoJJVtZ4+YZ52zEFDoWwvtnloeg83sRx
+	 BDtoN/y90H7KtbqPVDacTDRcyWd2otCSQ+oi677tw+QOmnZ93/qdC+MVV8w1nJzc44/mT
+	 Uyv4qGvKo6oWGIhSiev5uZinp8A8qq4f06pQeZuyU1aH69W+O2X2W2F4a4sHnHc7xWZCg
+	 bHzH206bXq9XFP4D1Su4WcMYVA7qB+AvRbKGiAz8yy1ADbdx67pyPy/nvbBiRc9AlfcgM
+	 KQanK4c+ZVd0U0u6gJ0gNQdO3ESKoY7ktUFb8zXKpb0nH+smf1plD8G4Hujojp669tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408488;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=J27wTgb5fgoizI3nZ3PisaICN/mRya18fH/Jz/zA2TQ=;
-	b=E9NkSF50PPjYD+JrUe8nr4ENDrORh+hXqsxIEI6cyYlVAx+/lxay+t5pxetHHgzKy0pV
-	 s5NyYj4ke7hKihAdFzwSYYMT3+Dtj0OBt1GolXmfaRZ9z7GvgnTqA+0drIvZGBUxJ3Jui
-	 hzOgopfBnEhGcwPTWPr3YvzPDcf9dBeN9n6XSIHaOOD5hEAWtbL2OTxp4m3OZvv3kgdge
-	 19N+/rzbQT4AloZRe8Yi2y8aBsiIt9eGHAT+UgUx7mbjPAWCuN/bsxrne7A5DmnemP8S4
-	 TzzqBoOfRGSRVPDVrcyUa7HAOQEZDJrQ5QSxU/1kDpw/K9uue4sfCDkmwyZrN2fx+nw==
+	bh=99bMO03GtasZyLXyTPQvzrhILrxOFqtDTanSJXYa9sY=;
+	b=FiSIe55bIcXtLGGkfbqedfCdd0rNXfKayCN0K3vWUS4nWGFs7xImd5gWxLUG+oXco2I2
+	 Zjv7Iobi6u8bYmWJOkCxkjxFexv1dRQYEmcWaz0W1ZX+XRJ0QrYxx1sH187UU5jGC/CLp
+	 skYFEHkNshYAhUBlJ3kb91goSKJgxjlsC2Az5yb5EnmMNSBNVLDPAADG7iIwJaiX4KeBX
+	 Yhzph0ZHCCnwgdKkLPjuNSI5ulYYzBtTMwx5PUi34iSYHt3Joi3/C9fka0wEE6PksE8ub
+	 tBjE3ZKOLHgSe/8w4oTg0nCWs9WdVdhIYhsdg/Q7pPfjELMfZwfYTPDQ776W8EHTDoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kztanJjk;
-	arc=none smtp.remote-ip=209.85.161.70
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S+4mzqzg;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACFA5606A682
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:21:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACFA5606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12E34606A688
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:21:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12E34606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kztanJjk
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-6dd1142710fso1138623eaf.3
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 10:21:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S+4mzqzg
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386c3309469so2208515eec.0
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 10:21:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796408486; x=1797013286; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796408487; x=1797013287; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=J27wTgb5fgoizI3nZ3PisaICN/mRya18fH/Jz/zA2TQ=;
-        b=kztanJjkZgb+UrsTlzCLA4DPQxgXE3f79BYMyhKBO+83dcpkm+6+7pPgHt8FTxNRl4
-         gvA+suXeVwzwHI3HPXJEKLoxciB2VONPChnVWejazn7MDqUDr0Tp7TU/I8PQW/0YMHQE
-         eVq2m0osDtxgJVO18/URvHV+B4RWH4f5ZTNWXsK8+Nj6SOi5uXv+rabHuhyyeuHitVJz
-         ljRYNbcdbg0wce5h58LEuZKAQ1zZSUVM15UU4J/4uyuorFhjOdkdDdEjEleXRGZMG2YB
-         bFmTcXxbI2Z6MZwyR2k2aUiuyevdkPgjI/PQG02T8YoqjHmkfG0TD/Saanwe0spR9DOd
-         TjJg==
+        bh=99bMO03GtasZyLXyTPQvzrhILrxOFqtDTanSJXYa9sY=;
+        b=S+4mzqzgh0hJ25XYlGltYLpk3XsuxWjyZVDFie2ERqS4zumJJcns8g3Qm6WYIRFCfH
+         52Hq0qqL1fzTkCkmV7tCZrTeMnpEg4To5xJ3Hf0Lx68rZhSQ5e26lN8yv5bkQkngdwsU
+         C9NkoZG58GSAZ7US/aqacYe811XxL1ofGUMCM2N0dkW0ahRisZmpl3Ctccholj5+Xafj
+         6AftDkU1BXiaxP+Cx+TxOlqSSDfK0xpmFsNscNtJirJmO/bRmaRT7t4x36JNVHMlrnJO
+         HJm4MmGmuo8B/bSHCxat/YfiO5UGMtAZDAUXsXEvrYo7c3IgVf8S8b+gsFisxl2F0O7g
+         h1Ig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796408486; x=1797013286;
+        d=1e100.net; s=20260707; t=1796408487; x=1797013287;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J27wTgb5fgoizI3nZ3PisaICN/mRya18fH/Jz/zA2TQ=;
-        b=yCRYg0M/PjUYfkK81uWlNPlPa3A2B3GVRRXniNie7PwNTJ0846IhBcGxk4iOLLrCVF
-         cfLWJgX7j6HG2a5h79SgT4tIdVuP+nuJCaWAtojJJEGn3g4sICqgLNuqaHnIPJ4mD+p5
-         5cMjMvFK+m5ZJjmQeYuZvdUUx2YGko8J0qCZ/S4GbHWODS/rqkfNn2n3ynVAvzRKDJ0m
-         c5zKRKy4jrcguqC+pKvylJV69j1i31UTqjqaGufeCDwbBa9AhIjvS9P/Roe/EU8nG5Ze
-         vtlA1Fd5JsNXqgk1odzYMC5IqK2pkP4bfm9i+YrzB2r3YuBRS1y+fwyivlLC9lPpn822
-         Fg0A==
-X-Forwarded-Encrypted: i=1; AL+hErHw5zYBNW0PGgvgX2pl5RECzKZidiMXjG3eqiWAEouZorh1sgs4N/azcP8piHSnUPyWXiAZ+io=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8lYI7gK+q7STyVwjFyw5595rd0MIxfpeIdDOds20Dorls+LG1x
-	ukz6O2K9b3K1FkBiNEG/eHqic8TWD/23ZMicMHYSfTAHxi57zqPN9QNm7OpFK9h0iCH21Sl8sC8
-	9xQ==
-X-Received: from oats15.prod.google.com ([2002:a05:6871:ec8f:b0:45e:e833:abd7])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:f001:b0:71a:ecfc:4434
- with SMTP id 006d021491bc7-71bf207e470mr2400104eaf.61.1796408485458; Fri, 04
- Dec 2026 10:21:25 -0800 (PST)
-Date: Fri,  4 Dec 2026 18:20:34 +0000
+        bh=99bMO03GtasZyLXyTPQvzrhILrxOFqtDTanSJXYa9sY=;
+        b=PXcJrAjY4gMnBELxeJssTZQPwfE8c6Dj2BqNVMQwrXDDur5tQInIM3LV0HY05uRPOt
+         dNUgoIMOds3Xurv5AllO13yN0iJ1Lobz75VOoZMpeBsZeaUN4HjAA8X2+CVDcLUY2su7
+         MfbLyMxaLJyqGp47GKWvsqavxliOERf0GUndh1zK0hmlUtUW1+2NwgbAL2kfetMfQLwT
+         E1ytCU794amBthPKBtdo0XY+66fxH3b/s1ESnxA4IQNEDSeVTmlVKvlO0MY1C0P+zv6V
+         vDIniUL72fBnX8n/G9n5087OKDC6Brgy3ioqbd+u/CyZD28ZRnMcs7Atr4hBwf96tqus
+         AwrQ==
+X-Forwarded-Encrypted: i=1; AL+hErFlJB60yxM/0uVBCabhsZVhwagI42d2WYqKK3ngHSu+nsmnorr3hv9SImdKYDDTah9yWozv/6E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUvuY80POxTKJ46tpO+mtLFmhB0bUFKbIz7q/801Y+t3Toszj4
+	1eD8VzPhtePjdDlUyoP+TTshktCGeRDDvONvcE4+b+EczBMETkP6UddhhMSnkKtpiJOdYPupJsW
+	ZRg==
+X-Received: from dycrt20.prod.google.com ([2002:a05:693c:2d94:b0:387:4e93:f418])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:106:b0:384:d59d:199c
+ with SMTP id 5a478bee46e88-38751fc30d4mr2559300eec.1.1796408486922; Fri, 04
+ Dec 2026 10:21:26 -0800 (PST)
+Date: Fri,  4 Dec 2026 18:20:35 +0000
 In-Reply-To: <20261204182035.364657-1-elkin@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261204182035.364657-1-elkin@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261204182035.364657-2-elkin@google.com>
-Subject: [PATCH net v2 1/2] nfp: fix double-free on timeout in __nfp_ccm_mbox_communicate()
+Message-ID: <20261204182035.364657-3-elkin@google.com>
+Subject: [PATCH net v2 2/2] nfp: fix use-after-free in nfp_ccm_mbox_skb_return()
 From: Elkin Cruz <elkin@google.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
 	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -93,58 +93,43 @@ Cc: Simon Horman <horms@kernel.org>, oss-drivers@corigine.com, netdev@vger.kerne
 	irogers@google.com, Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-When wait_event_timeout() expires in __nfp_ccm_mbox_communicate() and
-the message is not first in the queue, nfp_ccm_mbox_unlink_unlock() is
-called to handle timeout cleanup. If another runner has already picked
-up skb (nfp_ccm_mbox_in_progress(skb) is true), it waits for completion
-and calls nfp_ccm_mbox_skb_return(skb), which frees skb when cb->err is
-non-zero.
+nfp_ccm_mbox_skb_return() casts skb->cb to struct nfp_ccm_mbox_cmsg_cb,
+frees skb via dev_kfree_skb_any() when cb->err is non-zero, and then
+reads cb->err from the freed skb to return it.
 
-__nfp_ccm_mbox_communicate() then checks the returned error and jumps to
-err_free_skb, freeing skb a second time.
+Read cb->err into a local variable before freeing skb.
 
-Give nfp_ccm_mbox_unlink_unlock() the same ownership contract as
-nfp_ccm_mbox_skb_return() (free skb on any error, keep it on success) by
-freeing skb before returning -ETIMEDOUT, and return its result directly
-from __nfp_ccm_mbox_communicate().
-
-This issue was flagged during the netdev Sashiko AI review of v1 of this
-series. The finding was triaged and fixed, and this commit description
-was drafted with the help of AI, then verified by code inspection and
-compile-tested against linux-next (not reproduced and not runtime-tested
-on hardware).
+This issue was found while trying out new Clang static analysis checks for
+kernel bug classes. The finding was triaged and fixed, and this commit
+description was drafted with the help of AI, then verified by code
+inspection and compile-tested against linux-next (not reproduced and not
+runtime-tested on hardware).
 
 Fixes: d3e4dfe060cc ("nfp: add support for sending control messages via mailbox")
 Cc: stable@vger.kernel.org
 Signed-off-by: Elkin Cruz <elkin@google.com>
 ---
- drivers/net/ethernet/netronome/nfp/ccm_mbox.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/netronome/nfp/ccm_mbox.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/ethernet/netronome/nfp/ccm_mbox.c b/drivers/net/ethernet/netronome/nfp/ccm_mbox.c
-index aa8aba4ff7aa..86d2569ff176 100644
+index 86d2569ff176..a6e20606b1b1 100644
 --- a/drivers/net/ethernet/netronome/nfp/ccm_mbox.c
 +++ b/drivers/net/ethernet/netronome/nfp/ccm_mbox.c
-@@ -457,6 +457,7 @@ nfp_ccm_mbox_unlink_unlock(struct nfp_net *nn, struct sk_buff *skb,
+@@ -420,10 +420,11 @@ static void nfp_ccm_mbox_run_queue_unlock(struct nfp_net *nn)
+ static int nfp_ccm_mbox_skb_return(struct sk_buff *skb)
+ {
+ 	struct nfp_ccm_mbox_cmsg_cb *cb = (void *)skb->cb;
++	int err = cb->err;
  
- 	nn_dp_warn(&nn->dp, "time out waiting for mbox response to 0x%02x\n",
- 		   type);
-+	dev_kfree_skb_any(skb);
- 	return -ETIMEDOUT;
+-	if (cb->err)
++	if (err)
+ 		dev_kfree_skb_any(skb);
+-	return cb->err;
++	return err;
  }
  
-@@ -576,10 +577,7 @@ int __nfp_ccm_mbox_communicate(struct nfp_net *nn, struct sk_buff *skb,
- 		if (!nfp_ccm_mbox_is_first(nn, skb)) {
- 			WARN_ON(!to);
- 
--			err = nfp_ccm_mbox_unlink_unlock(nn, skb, type);
--			if (err)
--				goto err_free_skb;
--			return 0;
-+			return nfp_ccm_mbox_unlink_unlock(nn, skb, type);
- 		}
- 	}
- 
+ /* If wait timed out but the command is already in progress we have
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
