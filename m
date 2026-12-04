@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386384;
-	b=tEbNo6OqmYZOyJ/hhzn5I31IsEtdCj/jbOXKboMawIGHIkjN1z3C2QF6zjNnzfloQTLB
-	 OeHCv47PxYKYUqqaKLFlZLN6rDj35eb45seUSkyoUW59JvBCbRCrOgutClcHukxe2rpfG
-	 j3+jNbntcycjuK8dO2yuZ9iuFuDf23bDIDPde+/7IglsBzn5OoQ5kI7jX8UQ+aGs9kHOf
-	 jWoK7DjqUJCIfn/ziCx2roa+HHbkwcDn0/Tnd6CeOfZ8/8YMsUeQunmRCI45vyW37+Ley
-	 0/NDG4F7X6eWsO61bPbwuvXeMq69OPMlhR2/2dDi0pOlwwuqI2KtO3B2M2J19lzb7Mg==
+	t=1796386387;
+	b=EkJuBlNqpabYeEox41WOf3s3ZWGM4k7jtwPhhf052WiAVglcT/QYmct4RXJTbuPpOPrw
+	 zO52xdQrFuRfFf23ylYeK/dfTWTbfWCFyP3UwKt4ztB2IN9xzn+wE5Oh0TnvRk0vJvnPE
+	 97YwVRnmAx/IXIwbutV3iBSuqLzreAvOphUFDxgbN11QCXjKKImyc6j3YEjAYZmoOccyl
+	 rZaQ+2qDvvWySWEKsEcK4ObwdFJ4qwdxC70UqpwLTaeynxKeH6AVmRXl5n4ru17xONrbi
+	 ntWLP1/vHhsFZ2EgpdJpteV93RO1Nm+UGs/1Q6Q20K9WoI4eHT7h5DZ8qLwxlBi9RIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386384;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386387;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DuAwIYJmwWvAK9ZG/cbAP8bpnUWItFfFXqTsFgoiHcs=;
-	b=FCrhTHrHj9FknFCAcYE3yNWd2OMGKMjRBqcV7EKLvaLpCLmQUrUDtXNUA53VAxDXP158
-	 N7ug3yRcFowg1mEeXMquiVduEX4lvp9TvO9idAOyvf6rwzjB+5DjtltV2kxRIwTYwJyVy
-	 HX3vkx1BJxUsJbJUbgKmXZuG4o6LsssOKZkTOW3VN73E3DwCTtIhmh2dF0wMUjZSA3K6c
-	 tUTW5SmX4YnjQFS26ZRuET/yfVFOPyUPpyV+Jv7kMXMA9zWsf9J3nPLkLPdfWIn4z26CT
-	 ohIjpDLvyVFJA29mnYCjp/xH1bog7Nu3PmZjIaUya1WMKXKcOFjoSVymZHsn4Nrr/8w==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ZlRzpqMOn6bvYCcxktutZdn3irrUqaJXI35EMt+Tzy8=;
+	b=BQ3Y49TlqV/LNnjGfEM9JWzmCkvu7vmmRsawyHOoWTdkEbmriIjRI2ErS1M5+lqTA9NM
+	 Q9rV1otcXhSDJuhYTyvzBNUs8MH0rmfsWOs271Y7RBAUp9CEXdP8L6IGaDjk3l6AaNtJs
+	 nHwkiRZNNNEwS4uI1ZuPF2C29bkTTYcZihSWmx/jc86RW4xcqS/9DjYOIDnEPeEXkCwiG
+	 3RuhPEe93JaClLXCAcuu9g4IsBY0qRK+s7cmZ8EBOfSrYNQ6BAHEToO4K+dsZpIYvCr7O
+	 N41O2V2I2nii4R1knnCxphOyBkVsNtc+T+5/bC536OB7fkvmPaEZyrE7aZ1Ds6E+8rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dEZShWNd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rriJ8LIZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D55AC606A332
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:13:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927A5606A322;
+	Fri,  4 Dec 2026 12:13:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dEZShWNd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FD511F00933;
-	Fri,  4 Dec 2026 12:13:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386384;
-	bh=DuAwIYJmwWvAK9ZG/cbAP8bpnUWItFfFXqTsFgoiHcs=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rriJ8LIZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD53B1F00931;
+	Fri,  4 Dec 2026 12:13:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796386387;
+	bh=ZlRzpqMOn6bvYCcxktutZdn3irrUqaJXI35EMt+Tzy8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dEZShWNdj6xA4cjCX3zkVE8h0GU97cERKkY9KNkHpNZppOjdO5rOZnrSnF3BRe5zM
-	 ZdBgpql4RWHxQqxjIRIN6YyEHb+2g6KRsKwG5o/ljWBV0Ztlp1bCwHQxVdj+DE11o9
-	 SorNe9yGJidg+p54KtLxVPAA/WFU0/liY6Om1bTJsQr1ls2FKtfDwyrgaRznme/q0f
-	 ei9h6AgMe7lJgBE2EUkElS8i5Wn36sU0Efwd23+hGXG/SBIEQBfb7csirIPbWFSw9X
-	 7iPfTJ7Sb/nm2sCbOANncTTaejjB7VKCl7NbjqGTXPHv3w1p+wkuzkWeCRRYzOpt2p
-	 yR3tM6T+Rnasw==
-From: Sasha Levin <sashal@kernel.org>
+	b=rriJ8LIZfXKbjwtoWH4GvaKHWLefo7OPxsmy5OgX3sVaJoX4IKoZWMDNmzg43VJue
+	 AO85qfeWUrup//BskSkAepc+mr4oDl5eNwfTX0lW5HthCPulcLxlhDuSXwWu/Zeflh
+	 CuJX8Ivurg0xPUHRnwOWpIOlezxjrWcztmvQ6ki0=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Justin Iurman <justin.iurman@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Kordian Chmielewski <kudzo51@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 2/2] sctp: use skb_set_transport_header_careful() in sctp_v6_err()
-Date: Fri,  4 Dec 2026 07:13:00 -0500
-Message-ID: <20261204121247.2991699-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204121247.2991699-1-sashal@kernel.org>
-References: <2026120255-scrawny-canola-7dcb@gregkh>
- <20261204121247.2991699-1-sashal@kernel.org>
+Subject: [PATCH 6.6 0900/1167] net: bcm4908_enet: order the TX ring index accesses
+Date: Fri,  4 Dec 2026 19:05:27 +0900
+Message-ID: <20261204100725.646438781@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+References: <20261204100702.047403948@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,59 +64,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Eric Dumazet <edumazet@kernel.org>
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 13391f1a8c584e7c1addaea3fd47105d92cc724c ]
+------------------
 
-skb->transport_header is a 16-bit offset from skb->head, and U16_MAX is
-reserved as the "not set" value. skb_set_transport_header() silently
-truncates an offset that does not fit.
+From: Kordian Chmielewski <kudzo51@gmail.com>
 
-sctp_v6_err() stores @offset, computed by icmpv6_notify() from the
-extension headers of the packet embedded in an ICMPv6 error. Should
-the value be truncated, sctp_err_lookup() would read the SCTP header
-at the wrong place.
+[ Upstream commit ebe31472ad0a08e19a31a6647b99c6b51f90026c ]
 
-Since commit 3744b0964d52 ("ipv6: Implement limits on extension header
-parsing") a single chain is bounded to IP6_MAX_EXT_HDRS_CNT headers
-(24576 bytes), so this needs a large skb->data - skb->head on top of it,
-for instance after several nested decapsulations, each of them possibly
-pulling its own extension header chain, since @offset is relative to
-the IPv6 header embedded in the ICMPv6 error. No reproducer was written,
-this is hardening.
+Since the TX interrupt was added, poll_tx() runs in its own NAPI and
+does not take the TX queue lock, so it and start_xmit() share the TX
+ring with only the two indexes between them. Nothing orders the
+accesses around those indexes:
 
-Use skb_set_transport_header_careful() and ignore the ICMPv6 error if
-the offset can not be stored. Do this before changing the network
-header, so that nothing has to be restored on failure.
+- poll_tx() reads write_idx, then the descriptor and the slot. On arm64
+  the later loads may be satisfied first, so poll_tx() may see the new
+  write_idx together with the previous lap's descriptor, which has no
+  OWN, and the previous lap's slot. It would then unmap and free a
+  frame the DMA has not sent yet, or free the old skb a second time.
+- poll_tx() publishes read_idx once it is done with the slots it
+  freed, but that store is not ordered after its loads from those
+  slots, so start_xmit() may refill a slot before poll_tx() has read
+  it.
 
-Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct skbuff")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261113124625.4010206-5-edumazet@kernel.org
-Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Publish each index with smp_store_release() and read the other side's
+index with smp_load_acquire() before touching the slots. start_xmit()
+now publishes write_idx right after the descriptor, before the MMIO
+write that kicks the DMA rather than after it, which narrows the window
+in which the DMA can complete a frame that poll_tx() cannot see yet.
+
+Sashiko's review of the previous version of this series pointed this
+out; I have not seen it on the hardware.
+
+Fixes: 12bb508bfe5a ("net: broadcom: bcm4908_enet: support TX interrupt")
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+Link: https://patch.msgid.link/20261113235847.517308-8-kudzo51@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sctp/ipv6.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/broadcom/bcm4908_enet.c | 26 ++++++++++++++------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/net/sctp/ipv6.c b/net/sctp/ipv6.c
-index 819930cc4207c..7f0081ec62f66 100644
---- a/net/sctp/ipv6.c
-+++ b/net/sctp/ipv6.c
-@@ -172,8 +172,11 @@ static int sctp_v6_err(struct sk_buff *skb, struct inet6_skb_parm *opt,
- 	/* Fix up skb to look at the embedded net header. */
- 	saveip	 = skb->network_header;
- 	savesctp = skb->transport_header;
-+	if (unlikely(!skb_set_transport_header_careful(skb, offset))) {
-+		__ICMP6_INC_STATS(net, __in6_dev_get(skb->dev), ICMP6_MIB_INERRORS);
-+		return -EINVAL;
-+	}
- 	skb_reset_network_header(skb);
--	skb_set_transport_header(skb, offset);
- 	sk = sctp_err_lookup(net, AF_INET6, skb, sctp_hdr(skb), &asoc, &transport);
- 	/* Put back, the original pointers. */
- 	skb->network_header   = saveip;
+diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+index e419de9e1b958..9a0ebc525e6ab 100644
+--- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
++++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+@@ -566,7 +566,9 @@ static int bcm4908_enet_stop(struct net_device *netdev)
+  */
+ static int bcm4908_enet_tx_free_descs(struct bcm4908_enet_dma_ring *ring)
+ {
+-	int free = READ_ONCE(ring->read_idx) - READ_ONCE(ring->write_idx) - 1;
++	/* Pairs with smp_store_release() in bcm4908_enet_poll_tx() */
++	int free = smp_load_acquire(&ring->read_idx) -
++		   READ_ONCE(ring->write_idx) - 1;
+ 
+ 	return free < 0 ? free + ring->length : free;
+ }
+@@ -619,12 +621,14 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
+ 	dma_wmb();
+ 	buf_desc->ctl = cpu_to_le32(tmp);
+ 
+-	bcm4908_enet_dma_tx_ring_enable(enet, &enet->tx_ring);
++	/* Publish the slot and the descriptor before the index; pairs with
++	 * smp_load_acquire() in bcm4908_enet_poll_tx()
++	 */
++	smp_store_release(&ring->write_idx,
++			  ring->write_idx < ring->length - 1 ?
++			  ring->write_idx + 1 : 0);
+ 
+-	if (ring->write_idx == ring->length - 1)
+-		WRITE_ONCE(ring->write_idx, 0);
+-	else
+-		WRITE_ONCE(ring->write_idx, ring->write_idx + 1);
++	bcm4908_enet_dma_tx_ring_enable(enet, &enet->tx_ring);
+ 
+ 	/* poll_tx() wakes the queue once there is room again */
+ 	netif_txq_maybe_stop(txq, bcm4908_enet_tx_free_descs(ring), 1, 1);
+@@ -718,7 +722,10 @@ static int bcm4908_enet_poll_tx(struct napi_struct *napi, int weight)
+ 	unsigned int bytes = 0;
+ 	int handled = 0;
+ 
+-	while (handled < weight && read_idx != READ_ONCE(tx_ring->write_idx)) {
++	while (handled < weight) {
++		/* Pairs with the release in bcm4908_enet_start_xmit() */
++		if (read_idx == smp_load_acquire(&tx_ring->write_idx))
++			break;
+ 		buf_desc = &tx_ring->buf_desc[read_idx];
+ 		if (le32_to_cpu(buf_desc->ctl) & DMA_CTL_STATUS_OWN)
+ 			break;
+@@ -733,7 +740,10 @@ static int bcm4908_enet_poll_tx(struct napi_struct *napi, int weight)
+ 		if (++read_idx == tx_ring->length)
+ 			read_idx = 0;
+ 	}
+-	WRITE_ONCE(tx_ring->read_idx, read_idx);
++	/* Be done with the slots before start_xmit() may reuse them; pairs
++	 * with smp_load_acquire() in bcm4908_enet_tx_free_descs()
++	 */
++	smp_store_release(&tx_ring->read_idx, read_idx);
+ 
+ 	enet->netdev->stats.tx_packets += handled;
+ 	enet->netdev->stats.tx_bytes += bytes;
 -- 
 2.53.0
+
+
 
