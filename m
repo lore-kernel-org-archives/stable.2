@@ -1,72 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358493;
-	b=UQJQFLVnFmky3958HFN4jMMJ5+7CXAuoiELzABy8XObvvtbU7gBJVUVd+4S+fSggsSBZ
-	 PUx5ZJ5SfUGWll9rRYTXoY3c22sUtDr++dG3Vb1i9H4VOWlsmCOJXpQk+m4Gtu99kl7Qb
-	 kKWbrxJkl/9eKomGmPj9Md1HDGbbctIz8IQ/x5SBnS0yT4KtNke5Ktbe9k55EswkWatVd
-	 tayNeqnAOtJyxrUqxD7s4NyAsKvzTqDt5jeYusWztkeQahhFiGM1pMlWVmm5l4vOL56U9
-	 USVQXsTAo+2LawodwKd+/sNTRwI9ZpNZefzjf21IYf5Y5qOg+i36HMkdoDMHeAO01FQ==
+	t=1796358600;
+	b=rhT1vqP4Jusf4KCjZYvHKC9lfLAeaweyDQmqUZawYN/plNJxBPrqcGDmmKNEUljLaKbY
+	 z/T4E6zCICaOmgtbmyW/dDvSTHhdmALDIncac1ztAr5gbtT7kWn3iuEu4tNwmQbGjvCmR
+	 qxMq6/09dzlon6OWIlLQhcdh8G+Zkom1X8RZPMecWdbcuIaHZOA+3kiRwlFpZ7GZRG2zq
+	 BL4spE6LmmsneHjSy/IdLDcmUUcBPqW96NFSqhOD3bgi3kcP9M+oFjl5sgGNI3fhwjB3Y
+	 vL5+Obs3XwBCK3Q+tIRec9afgw6OXTafuKLXj6uQ8vq9zXyc19Q+nwW6i1ECYYESr5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358600;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=auq/IPd/GCsF71j1DzKFbiL+DX+MNKW2+4pOgUjFdgo=;
-	b=yC2e4jOP/YQm56etaxnHzT6HcWgizkwc3EPT/0IAB/rwCPk5/SiDJn6u//dIIFvfR5j4
-	 4Irt0FR5KHXitMQlivyQKTQej6+g8YOQFJT3/jo6NlR25xSRRZpV15RcMHzwm8fNXq0MA
-	 I/tvp+lUP2lXdizGhIZoNDkHMUOLnpOVrvJOzo4mbXJQM5vt9Y3dt8XSTFYwIKwkHdxEy
-	 b8R0aUlFdY6NePJmBSxTghlPruU3psW+pow+d1pBkCaWWcU2kHb+iilUBIXd/2QYL9xD3
-	 rVNGadG8QROTBFzqR+YTt5xdoelhEww6PukFHn/0Az7hNyFMaSdL6fOZKgpQKW4T/4w==
+	bh=pjkE1W67wmdmN2COpsS9R+4UpYiIH7OpvxZI79ZhxPU=;
+	b=2BD4epwbzhOkXL64RI+CMkqRQ2aSgT3JjnyaAr3j8K7u+KYFQzr6B+DOShQOag6QdSbL
+	 eSl9DGXuYihue5koWnRZ8wTr9G7IVQ9BN9uyd7TvMOGN4Fav1LaqTJfSTVznckOJHlxPA
+	 rg6+sQIBqlKOSfYrLQ8Jo9YahtuWrYkUAlkE70Fsr8+xAY0LZ1/LSZnEqXnSjvhww53GT
+	 ZREYPzE/b8vo/82SwntREnQIs7D48RZU0o7X62mfvD38Gqq07XS7NrXU/R4xpFvLDwljv
+	 orp6z2Z85eFKJQepnSRHgAf0TVrfyRZhk7b1OMpCF1ofRcGR5GDt1ksOZi2jCzYsEOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3+GqNsK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kuoKB4pr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9C8B606A334
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:28:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD863606A33B
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:30:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3+GqNsK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F9401F00897;
-	Fri,  4 Dec 2026 04:28:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kuoKB4pr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC7721F000C2;
+	Fri,  4 Dec 2026 04:29:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796358493;
-	bh=auq/IPd/GCsF71j1DzKFbiL+DX+MNKW2+4pOgUjFdgo=;
+	s=k20260515; t=1796358600;
+	bh=pjkE1W67wmdmN2COpsS9R+4UpYiIH7OpvxZI79ZhxPU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e3+GqNsKniV7jECOqZbzm8s7nvIEP8bGdeopzkTZ4W4FnJcg4F7QtifzbseHRNKKo
-	 LlaQgobB+GSqXY85sGjfJVFtlVha/VEp7sfJfmrfITOQRtryynl65oXACGYzQlio8Z
-	 OxRZ2QrYYqO5RdyTZcyy4SN2RJeT7hB907lh6QR/bAaKUDGMfJjB2Gg7EtJmGn9JQP
-	 a3xNDt6wYhn04JdqpyRui5IBplrCI5uS4dl6fRdD61LCAuiFzurXqYeOebdomaXBUe
-	 erEvqpVB+ZrCAHhu0SSf+wDe2nwiW6p65ERDoJF7CKvOHq7zUE6UHLTnD4NnojvJw9
-	 Ng9a5JQ0dWgmg==
+	b=kuoKB4prMGBld0wtRVoidgx0hIO/bs7A2AZSlvOKxVECcfYxVqzT+xmc10/iZDHr9
+	 fJg1lPtW2y0PMYBIHOJFkg5/en4jEhirunQboH702GF8Sc/2DwsvDKLpD8adnmtZBu
+	 vZs0i0/zENZEIKVVBLP/Y2sxnUCdsAWEUlC9YGVDdsprA6Gb33ha0pPyPCdI54vTjO
+	 9Cq6tN7zJPR2cUqgded4Tg0BLqK9DALCqT+BYNvzonXO7+zDGyuByge1VDwqV2A75d
+	 7Om3mkpYpBbHxsiQCK0BOfl3gXfFX9irT2367xSrEc608y6M+4WBsqVI47KwvFSdRv
+	 Vx6DDxa+WiXtw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Oscar Salvador <osalvador@suse.de>,
-	Dave Hansen <dave.hansen@intel.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@rivosinc.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Alistair Popple <apopple@nvidia.com>,
+Cc: Amit Machhiwal <amachhiw@linux.ibm.com>,
+	=?UTF-8?q?Michal=20Such=C3=A1nek?= <msuchanek@suse.de>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 2/2] riscv/mm: fix hotplug page-table destructor handling
-Date: Thu,  3 Dec 2026 23:28:08 -0500
-Message-ID: <20261204042803.2596821-2-sashal@kernel.org>
+Subject: [PATCH 6.12.y] ring-buffer: Do not check si_mem_available() before deferred init completes
+Date: Thu,  3 Dec 2026 23:29:58 -0500
+Message-ID: <20261204042930.2611616-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204042803.2596821-1-sashal@kernel.org>
-References: <2026120258-neuron-reverend-4d85@gregkh>
- <20261204042803.2596821-1-sashal@kernel.org>
+In-Reply-To: <2026120216-washbowl-lunchbox-031a@gregkh>
+References: <2026120216-washbowl-lunchbox-031a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,116 +65,74 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Muchun Song <muchun.song@linux.dev>
+From: Amit Machhiwal <amachhiw@linux.ibm.com>
 
-[ Upstream commit 352fca06aa692848a9b95f43740b4939f495ca4b ]
+[ Upstream commit abf7185109d3986c1f945641d2fb20e44527f7c6 ]
 
-RISC-V uses the same memory-hotplug teardown code for linear-map and
-vmemmap page tables. Late linear-map allocations run page-table
-constructors, while vmemmap and early allocations may not.
+With CONFIG_DEFERRED_STRUCT_PAGE_INIT=y, only about one memory section
+per node is initialized early in boot (16 MiB on powerpc).  The rest is
+initialized on demand by deferred_grow_zone() when an allocation would
+otherwise fail, or later by page_alloc_init_late().
 
-free_pte_table() unconditionally calls pagetable_dtor(), corrupting
-NR_PAGETABLE accounting for constructor-free tables. free_pmd_table()
-avoids that for vmemmap using is_vmemmap, but mapping type is not a
-reliable proxy for constructor state. In particular, it becomes invalid
-once runtime vmemmap tables use the normal pgalloc helpers.
+Until then NR_FREE_PAGES can be close to zero, because early allocations
+(SLUB, vmalloc, ftrace records) use up the first section.
+si_mem_available() is derived from NR_FREE_PAGES, so it under-reports.
 
-Introduce free_pgtable_page() to select free_reserved_page() for reserved
-pages and pagetable_free() otherwise. The latter runs the destructor only
-when PageTable() is set, handling both constructor-backed and
-constructor-free tables.
+__rb_allocate_pages() returns -ENOMEM when si_mem_available() is below
+the requested size.  This check wrongly fails the buffers allocated for
+the boot CPU in early_trace_init() and for secondary CPUs in smp_init(),
+both of which run before page_alloc_init_late().  The resulting boot log
+shows:
 
-Link: https://lore.kernel.org/20261023063428.3658761-3-songmuchun@bytedance.com
-Fixes: c75a74f4ba19 ("riscv: mm: Add memory hotplugging support")
-Signed-off-by: Muchun Song <muchun.song@linux.dev>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Björn Töpel <bjorn@kernel.org>
-Reviewed-by: Kevin Brodsky <kevin.brodsky@arm.com>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Dave Hansen <dave.hansen@intel.com>
-Cc: Paul Walmsley <pjw@kernel.org>
-Cc: Palmer Dabbelt <palmer@dabbelt.com>
-Cc: Albert Ou <aou@eecs.berkeley.edu>
-Cc: Alexandre Ghiti <alex@ghiti.fr>
-Cc: Björn Töpel <bjorn@rivosinc.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Will Deacon <will@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: <stable@vger.kernel.org>
+  ERROR: Failed to allocate trace buffer
+  ERROR: tracer: failed to allocate ring buffer!
+
+Skip the check until SYSTEM_FREEING_INITMEM on
+CONFIG_DEFERRED_STRUCT_PAGE_INIT kernels.  The allocation itself still
+fails if memory really is short.
+
+This is the second half of the fix for the early boot crash reported on
+ppc64le KVM guests.  Commit b3b974008388 ("tracing: Do not initialize
+tracefs work if tracing is disabled") stopped the NULL pointer
+dereference in __find_event_file() that followed the failed allocation.
+This patch fixes the allocation failure itself.
+
+Cc: stable@vger.kernel.org
+Fixes: 2a872fa4e9c8 ("ring-buffer: Check if memory is available before allocation")
+Link: https://patch.msgid.link/20261118183235.63310-1-amachhiw@linux.ibm.com
+Reported-by: Michal Suchánek <msuchanek@suse.de>
+Closes: https://lore.kernel.org/all/arYskzbiaNzBR9MD@kunlun.suse.cz/
+Reviewed-by: Vincent Donnefort <vdonnefort@google.com>
+Signed-off-by: Amit Machhiwal <amachhiw@linux.ibm.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+[ sashal: adjusted context for an older __rb_allocate_pages() layout, where the si_mem_available() check compares against nr_pages with less indentation instead of nr_pages << subbuf_order. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/riscv/mm/init.c | 27 ++++++++++++---------------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+ kernel/trace/ring_buffer.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/arch/riscv/mm/init.c b/arch/riscv/mm/init.c
-index 32a6cf4f5f7c8..72e8ef4bee7b6 100644
---- a/arch/riscv/mm/init.c
-+++ b/arch/riscv/mm/init.c
-@@ -1485,10 +1485,17 @@ struct execmem_info __init *execmem_arch_setup(void)
- #endif /* CONFIG_EXECMEM */
- 
- #ifdef CONFIG_MEMORY_HOTPLUG
-+static void __meminit free_pgtable_page(struct page *page)
-+{
-+	if (PageReserved(page))
-+		free_reserved_page(page);
+diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
+index a203c19cebce2..1d2580f923cf9 100644
+--- a/kernel/trace/ring_buffer.c
++++ b/kernel/trace/ring_buffer.c
+@@ -2150,8 +2150,17 @@ static int __rb_allocate_pages(struct ring_buffer_per_cpu *cpu_buffer,
+ 	 * memory. It may not be accurate. But we don't care, we just want
+ 	 * to prevent doing any allocation when it is obvious that it is
+ 	 * not going to succeed.
++	 *
++	 * With CONFIG_DEFERRED_STRUCT_PAGE_INIT, si_mem_available()
++	 * will reflect the actual available memory only after
++	 * SYSTEM_FREEING_INITMEM.
+ 	 */
+-	i = si_mem_available();
++	if (IS_ENABLED(CONFIG_DEFERRED_STRUCT_PAGE_INIT) &&
++	    unlikely(system_state < SYSTEM_FREEING_INITMEM))
++		i = LONG_MAX;
 +	else
-+		pagetable_free(page_ptdesc(page));
-+}
++		i = si_mem_available();
 +
- static void __meminit free_pte_table(pte_t *pte_start, pmd_t *pmd)
- {
- 	struct page *page = pmd_page(*pmd);
--	struct ptdesc *ptdesc = page_ptdesc(page);
- 	pte_t *pte;
- 	int i;
- 
-@@ -1498,18 +1505,13 @@ static void __meminit free_pte_table(pte_t *pte_start, pmd_t *pmd)
- 			return;
- 	}
- 
--	pagetable_dtor(ptdesc);
--	if (PageReserved(page))
--		free_reserved_page(page);
--	else
--		pagetable_free(ptdesc);
-+	free_pgtable_page(page);
- 	pmd_clear(pmd);
- }
- 
--static void __meminit free_pmd_table(pmd_t *pmd_start, pud_t *pud, bool is_vmemmap)
-+static void __meminit free_pmd_table(pmd_t *pmd_start, pud_t *pud)
- {
- 	struct page *page = pud_page(*pud);
--	struct ptdesc *ptdesc = page_ptdesc(page);
- 	pmd_t *pmd;
- 	int i;
- 
-@@ -1519,12 +1521,7 @@ static void __meminit free_pmd_table(pmd_t *pmd_start, pud_t *pud, bool is_vmemm
- 			return;
- 	}
- 
--	if (!is_vmemmap)
--		pagetable_dtor(ptdesc);
--	if (PageReserved(page))
--		free_reserved_page(page);
--	else
--		pagetable_free(ptdesc);
-+	free_pgtable_page(page);
- 	pud_clear(pud);
- }
- 
-@@ -1644,7 +1641,7 @@ static void __meminit remove_pud_mapping(pud_t *pud_base, unsigned long addr, un
- 		remove_pmd_mapping(pmd_base, addr, next, is_vmemmap, altmap);
- 
- 		if (pgtable_l4_enabled())
--			free_pmd_table(pmd_base, pudp, is_vmemmap);
-+			free_pmd_table(pmd_base, pudp);
- 	}
- }
+ 	if (i < nr_pages)
+ 		return -ENOMEM;
  
 -- 
 2.53.0
