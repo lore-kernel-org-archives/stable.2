@@ -1,115 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796411537;
-	b=2QbTbRCAJPTfByNh7O+4UYenZFLXKNefDsKN8LzYgiqmRfLKsECwPaK2ci4nSQPsiPml
-	 1Je7USx6hXmnw0POGbC1Y8UOHrX9Vz+REnoBmnBZ2X9R4+SQKysFdzypRx1CFv6XUp6Zn
-	 2KHQpuC5suX9JVNCwEIcBgNvFpvEtwgqIWmde9ZAfHvGdo+IP4HuB+V69Qos77gJ7PF/A
-	 RVBL8d2H7kO0iG2k+8qLtlY5FLsCyzbgmUGBcwHRBMHoS9GiMBlHWhE6TH4ahBXaapl5+
-	 MEcvo5rdy0DYtAuxnaN6FrsmYxmnYIJT8s3/HZuK5KwVheLFwRPsVNR32mjkBBbFQvA==
+	t=1796412097;
+	b=y8WudnVcYiswBzgzQhKHlNM+AD3exqysDuiOoyMp9xxi7DLDSwjXxAO/ZF3poWytyDLB
+	 7HcdGXSKTz1gqp2GjJ9LH7NK5rFGDM+mV/YeJyEhkjNmDPZ/rqxDJA0do7aiHawABx4JK
+	 8VKmmdebsl7HkNeT/YQkjqqajzCnT3pbDB4TrGx4b8rl2YCAtmMuC5z7VBcDDgdAPSpL9
+	 d8TmkzgNK6COWk//ohDByh4zE9K7p72bKfms8aDKHEddNpbzAVeEMmVXmb48kTqEVa1Or
+	 3fLNS3Sb/Y8ZqPomETielFykTOdP9H365YN/kVq5H1J9UN6ZzLgQPc0ucNnkJFJl+og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411537;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sl+GjOr74mNDrB1zHGhYC2gijJOeXUtE8WyvE091uQA=;
-	b=Ek2uOnFDoLQWPEYHMRRMfvqzD1c1rvb1Ie8BGmoSdoQO1ppvQyvk5opEzir7eKDxesIf
-	 2a7Nil5ssYkcFAUn0ZBXhYLtfHcsy6Auvwq1JLekETNSnTzJZKqzfsk+umWVQBPKuhTs/
-	 BFFTHzvFqovme4VOakcA4VC+VKdAqqlRQHoAoWNqh+Dmid1fDbFAkn2LkxsxLwl86lFpD
-	 nupNW6lt9MVLDvWDcm7JHsfIu8CSTP0GEzhBGeQ0ErE3qS3SB8xHKgqxYreIj8qrQDelI
-	 GrnrEucNv1KBYlSQxjzp+8+8kEnRDICKEnHPndrsjVzaeTAz+Xjw16End4zbMfhwuyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796412097;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Je9oU/uw4pGqyoOhCZw2Ijq0xv0z6GNppcJuU0DrjNo=;
+	b=GoOkN9oZ0A2oblbzFjjFARubbLTvXXH6uUzG+Hts07iAG6Ddik8uTwiKpCnTgi8e1SiB
+	 UQXGzCcsLt7mV/IwSlUJ4cn5AltI3TjCfIZMbTOWbw8NEdIM7ZPE2XTqWJMObssqRbTjS
+	 H+9ifuG5TjUpraQwDUyG/lGfYaxm70keHwWjKh9yKDQYog36zPEpAADehAFsBib9pvkRV
+	 BFUEtJcy9FmL1CD8171Qrtyct4dsInwzIZpRC+Eg86fVnCTJwiPW9WKeZKFFo4NDNrvrm
+	 kifA1EZBt9Gjd7bGKqjj9cfLJDpus4+CQxvLOVCBzsUVsh2tOosnr67Ce/W43zbxH7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=MTgy6OI1;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=jwcUysZs;
-	arc=none smtp.remote-ip=103.168.172.155
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--justinstitt.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="EUU/gMsn";
+	arc=none smtp.remote-ip=209.85.161.69
+Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 958E2606A32D
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 19:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 958E2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58958606A32F
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 19:21:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58958606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--justinstitt.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=MTgy6OI1;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=jwcUysZs
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 7DBC614000E8
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 14:12:15 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-02.internal (MEProxy); Fri, 04 Dec 2026 14:12:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796411535;
-	 x=1796497935; bh=sl+GjOr74mNDrB1zHGhYC2gijJOeXUtE8WyvE091uQA=; b=
-	MTgy6OI17x6ttcJkVPGSw7AinO7b8yAT9IPWujfc7j41Pd9pqZZuRItlQNeINfVV
-	zH+hW64NCnZ/pgh6cH+sz7yYNGYHvdhQpp/w9rxCe/trnu8KkscVc+c2517tQftD
-	whUR4ECBUdRRa902t98MXPirNXQYkSatb16XIFpO7//GX0xwS/N47RgfWZNQVytr
-	tRp8ZJDXZtpbVop77Y9RnsNHcFLD6JuG9GvkjVK37a4qaF8Sr454GdEptYDFD6mt
-	akGUOZsPnEJpMj7jJQhzUDG/hQC+c1pKF1v5f8L+zcSTIq0vhratuXo25FLe23EI
-	+hWj9RS7tMkNQ2HDWie12Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796411535; x=
-	1796497935; bh=sl+GjOr74mNDrB1zHGhYC2gijJOeXUtE8WyvE091uQA=; b=j
-	wcUysZslYSGp6yx6HvRHYC+xpb+XgIIY5oWBScqG3wZ8RCETkrv8z6L+kekCif7M
-	LsaCxCxU27zkUrZ3KtHYAVF2gRCyutgG97a8yMmTBt2dbw5UtvlP43R1+v30ssIY
-	hVPBnkY9yuoZ0f6s4Ry76fMCkNaYsIhFCeRvil2R5TvSuNc4olSErnYg9svsaFey
-	uXzprW3Ea8N1PMgJnl/SSz5sYO17xLVycJKwJKtbmRoNySVZjvGjoauVpy08VE2d
-	woZBIwxr+MPfl/lqH1XPBpTQFgIueTdBZQm+3515LiTobgpXaACmGhE2aLCIdInv
-	Tj6nBIvz3xC5fvsqOFNrw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796411535; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:jZwbrpULQwI3g9PHZ4sfgy+NYcEmNSKeyliLJG1eMPcVHHF
-	lwyvSF9G4lNh9N5NxkX0YN8Sco+O/uGDrPzKTkV0i/fuHdcuNNfRTEjlx/2mYm+w
-	NT5abRIjMpNO1+Rs/kfTG1xbulH4AmEpHz9bpoPS69zctk4dEniI8POmsK0usTq3
-	2sS8eZUuKx4P3D2qrK/U48EaSZtG5OtW90OAdLd/wApFP5XkHTyA2+pkvS5TBSr/
-	4ou0MnjlXJ23yAUpwNdMUOlqk1FSFL8gMsDkRdOQ71scQdEW5pehos+cTKgJhE5r
-	36KEMZfrq6dQWM9E1cIyWkvB3ZDqFdoNyKuCVcg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:oE0H+6HwCIVnwmEyHYJ83/4UVuiYAdHslZp1xOXh/co=:+wtpen+Y99pbFENJ/90sqmnF1gE9yd3rqRvoy5p4h7Q=;
-X-ME-Sender: <xms:jhATaygpj_XaU6QAIm-rJQcvcath0-BDbrOLVaMGYvNG32EYO4P6bQ>
-    <xme:jhATaxZgQSH0QCjVKz17nedQhS8u9-rHfi1D9npVKy7rY_hF_CIyb58ds89bBKvMN
-    Z6sajoFDwb-ZkvGmp82QFWeegz6VBsfWiVwa4W6WA-w6ke9UujR>
-X-ME-Received: <xmr:jhATa2Fm3Qgo8vNjnFR4yXhvWMtLyWzYg2qY3QfAtOL7ZJhv-zjrUTSj3mIQoYrnmq7w-m4q6v8PJ_VOpFOd_za2uQBIMQaQ>
-X-ME-Proxy-Cause: dmFkZTESNwm0ZvHvh5DJ965bJXdkxLTc670il18QyNSDFUuixKuOfql9oh3HCcBoIlyGaQ
-    7A/s6msHeF57qfI3FRq+uUm0vilUjoFEzsrWxB2V1h97NIkZTJB3wlrrcbjjq4YZlhUIPq
-    qXc2flzwjfBz/rPHW81PqzTH6P8UzI0Vx1X2lA+lfk0pC9pvjuehiTIkt2mVAX3EnUtrcL
-    A1L8yKscPfqv4/aOHzWc8f0xoNYmWA4mE0iow+UnaQMXhIqlz2F+ic2sZAB5CUtZnkmnfI
-    36tVSL8HR6maxIvrNcQrVcqkHy2UyLpwQ71fhCH/rsQ+CbZNCsQt2JrJjutsz9S1In5ioU
-    YfYwb+Nr/HpEAvCH2ASjqBLohILKeNcRMSlcTUPv1ptPtXefx8TlRXotkLjD1/772PMK5l
-    uTtIThLkAQKjAqmSHgEKcJpkTy+MaNNIn9InjqLW2i73CB6ovyEUhTeDVwFJn1SJ7MYnxS
-    MR83HtDO4wzT6r+rOQ2SENYI90i4nN2fV1DO7hBDytq8Sehh8XkgCqfmbTw0J3EdjsyU+/
-    j4R3Y590vm9oaW5Tkt4ALifgcIoaSktv3PPE6/HpKfKiuzHu23phYyOHZZDJpJbgGlNE9x
-    UShTRWLsdZxgwnMKr2eOSdoYn44ubQY6XFGQrU2HyzxMhXu/mmEnhyjv2ngw
-X-ME-Proxy: <xmx:jhATa-ZTB_B78J0Z2aSMJSvbBPwj6YXwxeB1dPZMvt_K4IbWPP27uw>
-    <xmx:jhATa31-UZ7CBVvKnVjrI9px1E1XsgbwznmL7WRXzfRGt0rHOy9FZQ>
-    <xmx:jhATa2fdoWtNGN23bi4DzwPhLTeGqRV0LTvowNvfHxJPCpMeDWh3iw>
-    <xmx:jhATa5DcgyyPBVnVPcBeegOGmBW2hKlh205JN-yT5elJxpPSAqeNiw>
-    <xmx:jxATa_cRu9FSHjEGv4Ww594cihE0h8WxRZY9JKv-L528NcIE_i12IR_R>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 14:12:12 -0500 (EST)
-Message-ID: <96711338-452f-4d8e-abdd-58af8fa47558@pobox.com>
-Date: Fri, 4 Dec 2026 11:12:11 -0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EUU/gMsn
+Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-71be335b7b9so1367425eaf.0
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 11:21:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796412096; x=1797016896; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Je9oU/uw4pGqyoOhCZw2Ijq0xv0z6GNppcJuU0DrjNo=;
+        b=EUU/gMsnD1hIsCfPgyt4jXyZgKhbTP/BrGrdilyQfZOe2J42Bow3aGAr+H/6ODSTCm
+         1ESocz5cuINxdO5X5Dsuw02eGBIbsvMsnRLOgR1nryaoCtMULcn2X/ZPaAapAu+5EQ7+
+         FW6vaeK9a0yoZdenNMj2dsuizVdPFzuoWN6EoFFUsHFgjf1n2ZrVdZeZ5TDQpaa/frqN
+         gRT4BBbcUtLkeuO2RzCRWiENE6b3Z+4R/yVUYfVZ4HtTapLSXQrweMqWA8DDGsqsVYPY
+         6q9mEMrLLfZ69wigUMYVMmP6X12KvumcNn+cBeheBXQvKKjY3FXWOzK+BPx6jUvIxdvF
+         Ipvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796412096; x=1797016896;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Je9oU/uw4pGqyoOhCZw2Ijq0xv0z6GNppcJuU0DrjNo=;
+        b=RRzo3gAYd8o52BxaQk11HD6c844h48/AQ90GLEZ17s9PvSKYxfYilh4SCvRnoDGso/
+         TCXtUKq4pfyvzdEHsKFXt9kONf1KbZI7gzY8j9jR2QJw5LwfpGMFuyYFQrYDxYeeZ+4I
+         +gyluZFU0VYznlkEuuoxYxk2RSaVT7XT+SSTNwrQ7KkchwX5hPz+xjzQEAyBQC+dQZDX
+         XOVWXijKBozuxIEBYHXasGPwet8BBWcfnP34YU5oV0cUayJiELYMftuq1YCobVzOHfEx
+         w3wJjI8XB3wS9IJltW0rXPmvIXD5qCgDTguwQz3LXfd8dNbdzn2qfcIaW1WHX12X8QQA
+         yo/w==
+X-Forwarded-Encrypted: i=1; AL+hErE/dWuEyD3eupquvVCcc/Z+TosEhXP/7qzcV7tVjC1+HINMA0PLk6A4utKJqJ6rYGm/Z3xq974=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+QYYqUZ/YpWyoSRyzs1+Yt7yIp0gAy3V743bX849lawUKD005k
+	VBcHw1HmZMLn0tdr17xQpISU5s4EPHvxI3TrxaUzaBPvw62PoRkxxV3qk2J30A8R4Ur+Kecm4wH
+	VgE+WdmRMWwlH0oenHqZ2QcC8iw==
+X-Received: from ioi21-n2.prod.google.com ([2002:a05:6602:c655:20b0:9ea:45c1:e7a2])
+ (user=justinstitt job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:a288:20b0:71b:7bb4:bb70 with SMTP id 006d021491bc7-71bf21b04b3mr1949610eaf.68.1796412095992;
+ Fri, 04 Dec 2026 11:21:35 -0800 (PST)
+Date: Fri, 4 Dec 2026 11:21:35 -0800
+In-Reply-To: <20261203-clk-onecell-count-order-v1-2-2b0e4e8d9ea6@cressey.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -118,47 +77,73 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.12 000/555] 6.12.121-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261204100603.988357525@linuxfoundation.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev> <20261203-clk-onecell-count-order-v1-2-2b0e4e8d9ea6@cressey.dev>
+Message-ID: <axMSso1I_5TrXvpe@google.com>
+Subject: Re: [PATCH 02/11] clk: lmk04832: Assign .num before accessing .hws
+From: Justin Stitt <justinstitt@google.com>
+To: Ben Cressey <ben@cressey.dev>
+Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, Michal Simek <michal.simek@amd.com>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Paul Walmsley <pjw@kernel.org>, 
+	Samuel Holland <samuel.holland@sifive.com>, Emil Renner Berthing <kernel@esmil.dk>, 
+	Hal Feng <hal.feng@starfivetech.com>, Nathan Chancellor <nathan@kernel.org>, 
+	Kees Cook <kees@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
+	linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, 
+	Changhuang Liang <changhuang.liang@starfivetech.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-On 12/4/26 2:00 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.12.121 release.
-> There are 555 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Sun, 06 Dec 2026 10:04:57 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.12.121-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.12.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+Hi, 
 
-Tested on my Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
-Working well, no regressions observed.
+On Thu, Dec 03, 2026 at 04:15:40PM -0800, Ben Cressey wrote:
+> hws[] is annotated with __counted_by(num), but
+> lmk04832_register_clkout() fills it before lmk04832_probe() sets num.
+> The count is still zero with Clang 20 and 21, where devm_kzalloc_flex()
+> does not set it, and on v6.6 to v7.3, which use devm_kzalloc(). With
+> __counted_by enabled, CONFIG_UBSAN_BOUNDS reports the accesses and
+> CONFIG_UBSAN_TRAP makes the first one trap during probe.
+> 
+> Set num right after the allocation.
+> 
+> Found by an LLM-assisted check of __counted_by users.
+> 
+> Fixes: f316cdff8d67 ("clk: Annotate struct clk_hw_onecell_data with __counted_by")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ben Cressey <ben@cressey.dev>
+> ---
+>  drivers/clk/clk-lmk04832.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/clk/clk-lmk04832.c b/drivers/clk/clk-lmk04832.c
+> index e6e771e8eb145..ad66cf097b9ba 100644
+> --- a/drivers/clk/clk-lmk04832.c
+> +++ b/drivers/clk/clk-lmk04832.c
+> @@ -1435,6 +1435,8 @@ static int lmk04832_probe(struct spi_device *spi)
+>  		return ret;
+>  	}
+>  
+> +	lmk->clk_data->num = info->num_channels;
+> +
+>  	device_property_read_u32(lmk->dev, "ti,vco-hz", &lmk->vco_rate);
+>  
+>  	lmk->sysref_ddly = 8;
+> @@ -1530,7 +1532,6 @@ static int lmk04832_probe(struct spi_device *spi)
+>  		}
+>  	}
+>  
+> -	lmk->clk_data->num = info->num_channels;
+>  	ret = devm_of_clk_add_hw_provider(lmk->dev, of_clk_hw_onecell_get,
+>  					  lmk->clk_data);
+>  	if (ret) {
+> 
+> -- 
+> 2.56.0
+> 
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+Reviewed-by: Justin Stitt <justinstitt@google.com>
 
--- 
--Barry K. Nathan  <barryn@pobox.com>
+Justin
