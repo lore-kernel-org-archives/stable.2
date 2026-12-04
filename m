@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.63
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369532;
-	b=1gPPn4DIZF2huHjvWm2DL/gvNdWAawWVKBsN0PSKj0znvCgzlfu/3lXI5M0Xu5AW3Fzc
-	 jAXsMkuhEdfu77gP5a/QPTRSFBH2pOzf/KgvgCU/rwE8Lpcl1dA1MT7b0eaS+InNPJggr
-	 wcunvsqcViwbHxEJVGqdM7dQr//cVWubV/PfA4Ic7vRK6idGVkX70bEQ4G7ZS4hbPlv7A
-	 tjDpEll4eKyAA+Jhmz/Gbqfrmfbx3ZhFCIYF7PxlieNyjrxe+e/XaW5Xb6nuQxXQEPPAX
-	 YxSocnLtUyF08TiYVDsNRMB2k9BTi4/Znp/W0QW9QaI9cEgpRBFOhBAIxO9CctABs+A==
+	t=1796369622;
+	b=pgfbKXKbEuflMwBHSTDk2VTlD/EAo4nRkl1o/83eZpWSCVXXTqCBRFeAjeqbEVL09gzd
+	 SYC1RywNhCEtGxQemWYjSnqJCGBeiCdTyCI6OLRJL3NxqOXTPvLh9W3SdvjPulzSmcSRu
+	 9ROeCfPo+bEsXJcApGySSd9y+COvFPd9ndlbxTgmTDb7T1jKNR7Hs+hhlhjdrBYnxPrGG
+	 kF4ggjxSUXU1W2UutSFLIrcP4sitINM/7934MDLZ8E3GSI7JegwPBkDII2mE/mdyovgjW
+	 9MK+uP8vzTzvoQG0w4N2evzVHFKEhUZOaWGNUSvQOz0Lk9IhIjHW1kEVtr+QOigFj7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369532;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=a1XxYR55aNWijzOlmJ11S2QhJH8xvaOZiVie55n5aAA=;
-	b=iUrEOyAq8/pfsA0/Rjd1jsxfaJkdcTjvd602+49SjX3pSskicTt+IGArKtJQqp1+D4I3
-	 9bxYywdJe4Di32VdNzBDuHqAhJ3QFFHxOucdL+hPJedFq94Z5ZSyGGtL2OkfikOW/M+Qr
-	 IdRFbSeHcXVsiIn+eAv4rK7bhKZq7wVe9Z1BqSSen8CQVUeQwJkB8qMSigqCXGQMpZwRY
-	 X7VxWiMZKaX3nOx5bu77QHD51ERs0GAVcS1UcH+NhnVGY5RRGeUiSOHaqSeloIg+8Owoc
-	 NehGYGMy2Fv62FM+fZEPj27QS26mlnvTs2v4SEvXFDcNle4BwPL4I8K1xsETZFf3WkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369622;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=2bT0o0oK7Vwq0GHJsSxjpxZjRbIBQhYsGcP7MOpDWZ0=;
+	b=riinCZ3+bMzngm3adtcLmSwU+M6NMDZzb1k7Kq8iaSDUIfZrbptdA0B5W4/fywFfO9c2
+	 wiONGrJatqU+1vraf5Q8EwZ9oXvZO4dCAfq7jlLzprNHs5DzWJVgKMZYjYGcqpfu0qVdA
+	 mzIuUdW3nD5LuoWHeXXcNn4jCJd2GHqUXY4NE5DgBFOWMrO+Z88bnV4MbEX9shtSfUU7u
+	 Wn3rxBFsvoy7VyyDbGFxnLxvr71RZ1xvigzq0mxoG5OTU0KkWQ9Ji+ufVKz6cTmlYZCNw
+	 J6RRrk1prSODSnsZnoKlJHAvngoLq2QDNa14xZ/xUtK6CrDhpvHc/0JX3CJLepCjgzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4D9E6606A322;
-	Fri,  4 Dec 2026 07:32:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D9E6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=a1XxYR55aNWijzOlmJ11S2QhJH8xvaOZiV
-	ie55n5aAA=; b=1tKuplSLHG2wq1eh+sec92QxywR95XeFNwlMHrf/lWrDW2PO2T
-	yAz0oz5UKeJzCwKXU+D0bOrp9lC78ncmjFeVBGS78AGM4B/FLY0dMKi9gKgSSTKy
-	SZ+hgrRxTheKYUyAtFaObyPG5gyFx/hQfeY2f0pYg8CPFFtLDuUuTCYIY=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkCGzQJobBJr82SKAg--.25214S3;
-	Fri, 04 Dec 2026 15:32:02 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Bradford Love <brad@nextdimension.cc>,
-	linux-media@vger.kernel.org,
+	dmarc=pass header.from=poczta.fm;
+	spf=pass smtp.mailfrom=poczta.fm;
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=ibejntxH;
+	arc=none smtp.remote-ip=217.74.67.63
+Received: from smtpo63.interia.pl (smtpo63.interia.pl [217.74.67.63])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D956606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 07:33:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D956606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=ibejntxH
+Received: from localhost (unknown [80.68.231.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
+	Fri,  4 Dec 2026 08:33:36 +0100 (CET)
+From: Slawomir Stepien <sst@poczta.fm>
+To: gregkh@linuxfoundation.org,
+	jiashengjiangcool@gmail.com,
+	yun.zhou@windriver.com,
+	zzzccc427@gmail.com,
+	bigeasy@linutronix.de,
+	nab@linux-iscsi.org
+Cc: Slawomir Stepien <sst@poczta.fm>,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH 1/2] media: dvbsky: fix frontend attach error paths
-Date: Fri,  4 Dec 2026 15:31:50 +0800
-Message-Id: <20261204073151.9330-2-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204073151.9330-1-25031212351@stu.xidian.edu.cn>
-References: <20261204073151.9330-1-25031212351@stu.xidian.edu.cn>
+	syzbot+2799146a53c356f8017d@syzkaller.appspotmail.com,
+	stable@vger.kernel.org
+Subject: [PATCH v3] usb: gadget: f_tcm: take the TPG in tcm_bind() instead of tcm_alloc()
+Date: Fri,  4 Dec 2026 08:33:32 +0100
+Message-ID: <20261204073332.1657586-1-sst@poczta.fm>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,125 +63,171 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkCGzQJobBJr82SKAg--.25214S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxZF4DKrWfGryDuryktw18Zrb_yoWrJrW5pF
-	4DGrWrKFWUX3sF9anrAas5XF4vk3ZrCr9Ikw4Ikw15uF1DXrW5AFyDK34Y9FsxCFWrJ3yx
-	Xw4qyFWYyFWUCF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPlb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_JFI_Gr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv
-	6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
-	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0E
-	x4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY1x
-	0262kKe7AKxVWUAVWUtwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC2
-	0s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI
-	0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv2
-	0xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2js
-	IE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZF
-	pf9x07jr8n5UUUUU=
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQURD2sRhdp2DwAAsG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
+	t=1796369618; bh=2bT0o0oK7Vwq0GHJsSxjpxZjRbIBQhYsGcP7MOpDWZ0=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=ibejntxH5gXmvfo7ZplmfwnAWFZVzHx++Q/JKNyDc/jbr4KzoWzWYwgqvCo0+FJ3h
+	 u9KbvWpnhTyua4O7YvH+fZh+zC3KKYzpy2OMj1gOmI5UT546DNfd0FDIQ9JLoEMF2C
+	 KvMA0CqQvRyi7WmVNj6LmJfoRLR7H8w2nE/2zLKI=
 
-dvbsky_s960_attach() releases the m88ds3103 i2c client when the ts2020
-attach fails, but leaves adap->fe[0] and state->i2c_client_demod pointing
-to the released client. The frontend is embedded in the client's private
-data, so dvb_usbv2_adapter_frontend_init() calls dvb_frontend_detach() on
-freed memory when the frontend attach callback reports an error:
+tcm_alloc() runs when a TCM function is symlinked into a gadget
+configuration. It searches tpg_instances[] for the function instance
+and copies the TPG pointer into fu->tpg at that point, under
+tpg_instances_lock, and fu->tpg is never updated afterwards.
 
-  BUG: KASAN: slab-use-after-free in dvb_frontend_detach
-  dvb_frontend_detach
-  dvb_usbv2_adapter_frontend_init
-  dvb_usbv2_probe
+The function and the TPG can be set up in either order. If the
+function is linked into a configuration before the TPG directory is
+created, fu->tpg stays NULL. Creating and enabling the TPG afterwards
+lets tcm_bind() succeed, and the first USB request that reaches the
+target code dereferences the NULL fu->tpg. Likewise, if the TPG is
+removed (usbg_drop_tpg() detaches the gadget first) and a new one
+is created and enabled, the next bind keeps using the freed TPG.
 
-The probe error path then runs dvb_usbv2_exit(), and
-dvbsky_frontend_detach() releases the same client again;
-dvb_module_release() dereferences the freed client->dev.driver.
+Store the TPG in struct f_tcm_opts instead: set it in usbg_make_tpg(),
+clear it in usbg_drop_tpg() and copy it into fu->tpg in tcm_bind().
+opts->tpg cannot change while the function is bound: tcm_bind() only
+runs for an enabled TPG, and usbg_drop_tpg() detaches the gadget before
+clearing it. No extra locking or reference counting is needed.
 
-Clear the released client pointers and adap->fe[0] in all attach error
-paths, so neither the dvb-usb-v2 core nor dvbsky_frontend_detach() can
-touch released memory.
+With fu->tpg no longer set in tcm_alloc(), the tpg_instances[] lookup
+there serves no purpose: f->fi already identifies the instance for the
+item's whole lifetime. Drop it, and with it the tpg_instances_lock
+acquisition. config_usb_cfg_link() calls tcm_alloc() with gi->lock
+held, so this also removes the gi->lock -> tpg_instances_lock edge
+from the following lockdep report:
 
-Fixes: 2c7e3ca8fb1b ("media: dvbsky: use the new dvb_module_probe() API")
+  WARNING: possible circular locking dependency detected
+  task is trying to acquire lock:
+   (tpg_instances_lock){+.+.}-{4:4}, at: tcm_alloc
+  but task is already holding lock:
+   (&gi->lock){+.+.}-{4:4}, at: config_usb_cfg_link
+
+  the existing dependency chain (in reverse order) is:
+  -> #2 (&gi->lock):
+         config_usb_cfg_link
+         configfs_symlink
+  -> #1 (&sb->s_type->i_mutex_key#24):
+         configfs_depend_item_unlocked
+         usbg_make_tpg
+         target_fabric_make_tpg
+         configfs_mkdir
+  -> #0 (tpg_instances_lock):
+         tcm_alloc
+         usb_get_function
+         config_usb_cfg_link
+         configfs_symlink
+
+Fixes: 4bb8548df632 ("usb: gadget: f_tcm: add configfs support")
 Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Reported-by: syzbot+2799146a53c356f8017d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=2799146a53c356f8017d
+Link: https://syzkaller.appspot.com/ai_job?id=51e1f189-6d91-4321-a6ba-07d4eb3cd8cd
+Signed-off-by: Slawomir Stepien <sst@poczta.fm>
 ---
- drivers/media/usb/dvb-usb-v2/dvbsky.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+v3: rebased on usb-testing, where patches 1 and 2 of v2 and the g_target
+removal are already applied. No functional change.
+v2: https://lore.kernel.org/all/20261123142513.204652-4-sst@poczta.fm/
 
-diff --git a/drivers/media/usb/dvb-usb-v2/dvbsky.c b/drivers/media/usb/dvb-usb-v2/dvbsky.c
-index ceac0ea21dab..b3e8f3b2fafd 100644
---- a/drivers/media/usb/dvb-usb-v2/dvbsky.c
-+++ b/drivers/media/usb/dvb-usb-v2/dvbsky.c
-@@ -308,6 +308,8 @@ static int dvbsky_s960_attach(struct dvb_usb_adapter *adap)
- 						   0x60, &ts2020_config);
- 	if (!state->i2c_client_tuner) {
- 		dvb_module_release(state->i2c_client_demod);
-+		state->i2c_client_demod = NULL;
-+		adap->fe[0] = NULL;
+ drivers/usb/gadget/function/f_tcm.c | 23 ++++++++---------------
+ drivers/usb/gadget/function/u_tcm.h |  6 ++++++
+ 2 files changed, 14 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
+index a3c4b62b3ad0..72acd2d998ec 100644
+--- a/drivers/usb/gadget/function/f_tcm.c
++++ b/drivers/usb/gadget/function/f_tcm.c
+@@ -1730,6 +1730,7 @@ static struct se_portal_group *usbg_make_tpg(struct se_wwn *wwn,
+ 
+ 	tpg_instances[i].tpg = tpg;
+ 	tpg->fi = tpg_instances[i].func_inst;
++	opts->tpg = tpg;
+ 	mutex_unlock(&tpg_instances_lock);
+ 	return &tpg->se_tpg;
+ 
+@@ -1770,6 +1771,7 @@ static void usbg_drop_tpg(struct se_portal_group *se_tpg)
+ 		tpg_instances[i].tpg = NULL;
+ 		opts = container_of(tpg_instances[i].func_inst,
+ 			struct f_tcm_opts, func_inst);
++		opts->tpg = NULL;
+ 		configfs_undepend_item_unlocked(&opts->func_inst.group.cg_item);
+ 	}
+ 	mutex_unlock(&tpg_instances_lock);
+@@ -2306,6 +2308,11 @@ static int tcm_bind(struct usb_configuration *c, struct usb_function *f)
+ 		mutex_unlock(&opts->dep_lock);
  		return -ENODEV;
  	}
++	/*
++	 * tcm_bind() only runs for an enabled TPG, and usbg_drop_tpg()
++	 * detaches the gadget before clearing opts->tpg.
++	 */
++	fu->tpg = opts->tpg;
+ 	mutex_unlock(&opts->dep_lock);
+ 	us = usb_gstrings_attach(c->cdev, tcm_strings,
+ 		ARRAY_SIZE(tcm_us_strings));
+@@ -2710,22 +2717,10 @@ static void tcm_unbind(struct usb_configuration *c, struct usb_function *f)
+ static struct usb_function *tcm_alloc(struct usb_function_instance *fi)
+ {
+ 	struct f_uas *fu;
+-	unsigned i;
+-
+-	mutex_lock(&tpg_instances_lock);
+-	for (i = 0; i < TPG_INSTANCES; ++i)
+-		if (tpg_instances[i].func_inst == fi)
+-			break;
+-	if (i == TPG_INSTANCES) {
+-		mutex_unlock(&tpg_instances_lock);
+-		return ERR_PTR(-ENODEV);
+-	}
  
-@@ -411,6 +413,8 @@ static int dvbsky_s960c_attach(struct dvb_usb_adapter *adap)
- 						   0x60, &ts2020_config);
- 	if (!state->i2c_client_tuner) {
- 		dvb_module_release(state->i2c_client_demod);
-+		state->i2c_client_demod = NULL;
-+		adap->fe[0] = NULL;
- 		return -ENODEV;
- 	}
+ 	fu = kzalloc_obj(*fu);
+-	if (!fu) {
+-		mutex_unlock(&tpg_instances_lock);
++	if (!fu)
+ 		return ERR_PTR(-ENOMEM);
+-	}
  
-@@ -426,6 +430,9 @@ static int dvbsky_s960c_attach(struct dvb_usb_adapter *adap)
- 	if (!state->i2c_client_ci) {
- 		dvb_module_release(state->i2c_client_tuner);
- 		dvb_module_release(state->i2c_client_demod);
-+		state->i2c_client_tuner = NULL;
-+		state->i2c_client_demod = NULL;
-+		adap->fe[0] = NULL;
- 		return -ENODEV;
- 	}
+ 	fu->function.name = "Target Function";
+ 	fu->function.bind = tcm_bind;
+@@ -2735,12 +2730,10 @@ static struct usb_function *tcm_alloc(struct usb_function_instance *fi)
+ 	fu->function.setup = tcm_setup;
+ 	fu->function.disable = tcm_disable;
+ 	fu->function.free_func = tcm_free;
+-	fu->tpg = tpg_instances[i].tpg;
+ 	INIT_WORK(&fu->delayed_set_alt, tcm_delayed_set_alt);
+ 	spin_lock_init(&fu->delayed_set_alt_lock);
  
-@@ -473,6 +480,8 @@ static int dvbsky_t680c_attach(struct dvb_usb_adapter *adap)
- 						   0x60, &si2157_config);
- 	if (!state->i2c_client_tuner) {
- 		dvb_module_release(state->i2c_client_demod);
-+		state->i2c_client_demod = NULL;
-+		adap->fe[0] = NULL;
- 		return -ENODEV;
- 	}
+ 	hash_init(fu->stream_hash);
+-	mutex_unlock(&tpg_instances_lock);
  
-@@ -488,6 +497,9 @@ static int dvbsky_t680c_attach(struct dvb_usb_adapter *adap)
- 	if (!state->i2c_client_ci) {
- 		dvb_module_release(state->i2c_client_tuner);
- 		dvb_module_release(state->i2c_client_demod);
-+		state->i2c_client_tuner = NULL;
-+		state->i2c_client_demod = NULL;
-+		adap->fe[0] = NULL;
- 		return -ENODEV;
- 	}
+ 	return &fu->function;
+ }
+diff --git a/drivers/usb/gadget/function/u_tcm.h b/drivers/usb/gadget/function/u_tcm.h
+index cb3b99f76aa0..c882acba8d3d 100644
+--- a/drivers/usb/gadget/function/u_tcm.h
++++ b/drivers/usb/gadget/function/u_tcm.h
+@@ -15,14 +15,20 @@
  
-@@ -523,6 +535,8 @@ static int dvbsky_t330_attach(struct dvb_usb_adapter *adap)
- 						   0x60, &si2157_config);
- 	if (!state->i2c_client_tuner) {
- 		dvb_module_release(state->i2c_client_demod);
-+		state->i2c_client_demod = NULL;
-+		adap->fe[0] = NULL;
- 		return -ENODEV;
- 	}
+ #include <linux/usb/composite.h>
  
-@@ -570,6 +584,8 @@ static int dvbsky_mygica_t230c_attach(struct dvb_usb_adapter *adap)
- 	}
- 	if (!state->i2c_client_tuner) {
- 		dvb_module_release(state->i2c_client_demod);
-+		state->i2c_client_demod = NULL;
-+		adap->fe[0] = NULL;
- 		return -ENODEV;
- 	}
- 
++struct usbg_tpg;
++
+ /**
+  * @dep_lock: protects @can_attach.
+  * @ready: true once the function instance has been given a name.
+  * @can_attach: true a function can be bound to gadget
++ * @tpg: target portal group associated with this function instance. Set
++ * when the TPG is created, before it can be enabled, and cleared after it
++ * has been detached, so it never changes while the function is bound.
+  *
+  */
+ struct f_tcm_opts {
+ 	struct usb_function_instance	func_inst;
++	struct usbg_tpg			*tpg;
+ 	struct mutex			dep_lock;
+ 	bool				ready;
+ 	bool				can_attach;
+
+base-commit: 7018748a0ac67b08688dee4b26d226952346d38e
 -- 
-2.34.1
+2.56.1
 
