@@ -1,47 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385897;
-	b=SdDnw+wkTJYwvKeRaePYCXV29UF6NKbCkXJ/kRLYsT14/PhzcE04jh5Xm92Nlb8aYRzM
-	 6D3m3CSGBiRMgH9Sn1hq1SNiXNq0/dw129dxu37gim7C2nVvS7yZ8IR9mHH1BxacsKPZo
-	 qCjTyplSKMgkdJd6rvFpV6WN/tQN5NdzZFz3xQetFI9ia/mc9M2rZTZDdUu9S+0WnhT8x
-	 krC3amaon8Z+QqFwF9wr4NG9a+n7B2GuO8fbk4QUP95nx1SWikBie96TZTGgSXtpRLfNq
-	 4IXsSTweetXXlybax95WB+eVdb4sHxuwgWIrTEDTkEqj+924bmUIc18Qs0Z5aFKCG1g==
+	t=1796385898;
+	b=gM7umsTx7jeKoviF5sZjs3VcXaT9kJEXJEbiAZ3g3159crb4SX3Xzua/ekaz0vkIEUfa
+	 Guf42qVh0DDNEkJCQs21wgbL7WSdmGBepbsx2skfMGEBdT1GMNC9L+DeBkZzhjdWNuZBo
+	 L4IEoxEL3tpcjBaFXJEdRv+RGEopcHLt348jHpjx2iGnAuTXlfO4ywwJFZnBcB5doNv4T
+	 dRaawJv3Zjrh+iSvUqgtMTwBF0R4zUwD/gXKa4x60wLbJQAV2viGmDPd54cMeICzZ/0Bm
+	 HIhSoyzExypyNkGb2135Qcgpe1C17nAgnB3UYSByEQ0XeCR5I5Lg/MPnw1u+wRtlW9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385897;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ADIs1rW3/UJoorjni5bIpZbI6tbwJ+hUm5vmAKery5M=;
-	b=CyhfLwK2hmnDNH4wiwNyP97eK0qVhqu45GqM5/6opNozPlZsigXDgW1dRIuQm1XlnHm7
-	 YIcX1bfxOQinNlMIjzKgYkyPW5EKNemQqpBmcLuUYHAsnLPQCIg0/XZyR9VRIxpF2/inp
-	 hVxv4SHXHvAdGtPvrINR+e498Yzr22H1hCRDy8M+bqoTTnKjGx2RjBgpmcgRx2ryL7CDu
-	 9NIlEr1qUpSiI5GCMeERc6IslyXj6ipeoWy8K/kog1FpT94V+lIkHC4w24YtxLHvSDHIt
-	 4H6/QkCvpZZ7gz3CaQGkD+Oi2BFuVR6JJeDJUMdpzdh3ASd1R8P2AQDadvxrBod5HDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385898;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Q9lSh+Z/J8nr6soBS4dTjky4iulhCfXZyNJmz+vN0ZY=;
+	b=SGs8WGN+c38bsgbi1AgnX/ywsfmA5tu+QKBEcuFE6SAmQVYvOsxyATZRlcfefyn3msxn
+	 ZHvaTBB1D7teswgPFUgSQlj1i7S2EGafOF9z6TGfosdcJkXjTr9M1deXnxIKIuMSPHhj2
+	 VpKn0K1naQM3qNhQWG7unOSpc3udenL4OSo1KWma7VmoKD8XLMPx4fXYPHa/l32qQ2NA2
+	 tQR7Qv6hLYJOobeqZc22f3ifNUH/9tc4vs7DfZh0jEd4O0GDuDNYh27uYSXrjlf0I3dkD
+	 ivwsvtU8SXL9uYgmpXPnS7peRh3xBWeHHMAeJyx7YvBiz4H+Ix5j/bTvqlT/S/RDUNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FXLYyarg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gJ4RV18B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ABC6606A322;
-	Fri,  4 Dec 2026 12:04:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3912E606A32C;
+	Fri,  4 Dec 2026 12:04:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FXLYyarg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EAD31F000CE;
-	Fri,  4 Dec 2026 12:04:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385896;
-	bh=ADIs1rW3/UJoorjni5bIpZbI6tbwJ+hUm5vmAKery5M=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FXLYyargHbHgKp4latEPlHfBRMqArFWRy14aNNRfTx09K4W9f5aeNRXTvy2tuH8Of
-	 Y3GzylVWWR+5UrEDn2D/WaQpto5NwAD2yW4nSp+GL4pXGf/j9xqLdIv/I5eXWaboNR
-	 rjD8SSrUDBiVp7gmLINCNdkZj+qgGfpk2DFmaXCD0zKrQWcizOcz4KU1D192Cz2W6T
-	 NygWlNOcjivsHBOcQDQA9odiXdLNTHF9xBjb83Pxpa5ODBC5dxNwYjJJYw/1jIwEi7
-	 7KkeBGGZuiMbZ6XAUYuhDzWue3vB5bi3lF4YcMaCTqHTYJnx97KmRAmvbPKDCX1LLY
-	 ogkzRdrIB8cXA==
-Message-ID: <9742bf09-13dd-46be-81c5-468e13d2cb33@kernel.org>
-Date: Fri, 4 Dec 2026 13:04:43 +0100
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gJ4RV18B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A81E01F00937;
+	Fri,  4 Dec 2026 12:04:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796385898;
+	bh=Q9lSh+Z/J8nr6soBS4dTjky4iulhCfXZyNJmz+vN0ZY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=gJ4RV18BruDIZWILnwiBZgkIleyxzwwP6PPisWRzD8tkeceKt0rf4cxOHUaVUzK1v
+	 qoWrC+av0qqb99QF6uNTKh89jgWMPfPk2U9i3rleQyILgQaY1ARCeO2n1DtdZGUyt3
+	 hEun+Vw6daE6n95iMraX19ftzMGbMs3xtqnhJxng=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Anfernee Cao <anferneemelokc5@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 0738/1167] mmc: sunxi: fix clock and runtime PM leaks on probe failure
+Date: Fri,  4 Dec 2026 19:02:45 +0900
+Message-ID: <20261204100721.292412671@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+References: <20261204100702.047403948@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,94 +62,111 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 4/9] mptcp: count orphans as TCP does
-Content-Language: fr
-To: netdev-bot+sashiko@kernel.org
-Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, dcaratti@redhat.com, netdev@vger.kernel.org,
- mptcp@lists.linux.dev, mason@kernel.org, stable@vger.kernel.org
-References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-4-9f03efcb1a17@kernel.org>
- <179633471192.3146.8810228234232955911@kernel.org>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <179633471192.3146.8810228234232955911@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hello,
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-On 03/12/2026 22:51, netdev-bot+sashiko@kernel.org wrote:
+------------------
 
-(...)
+From: Anfernee Cao <anferneemelokc5@gmail.com>
 
-> [Severity: Low]
-> Should the reset sent for this abort use SK_RST_REASON_TCP_ABORT_ON_MEMORY?
+[ Upstream commit e35e360bd66898a977c296ab71fe4bae17ddceb7 ]
 
-Good point, but this can be done in net-next.
+sunxi_mmc_resource_request() enables the bus, card, output and sample
+clocks before returning. Several failure paths later in
+sunxi_mmc_probe() leave them running:
 
-> [Severity: Medium]
-> Does this branch reset the connection when the msk has fallen back to
-> TCP?
+ - If devm_request_threaded_irq() fails, the clocks enabled by
+   sunxi_mmc_enable() are never disabled.
+ - If dma_alloc_coherent(), mmc_of_parse() or sunxi_mmc_init_host()
+   fails, probe only frees the DMA buffer and the mmc_host.
+ - If mmc_add_host() fails, runtime PM has already been enabled, but
+   pm_runtime_disable() is never called.
 
-(...)
+Besides leaking the clocks, this leaves the clock enable counts
+unbalanced, so a reprobe (for example after -EPROBE_DEFER) calls
+clk_prepare_enable() on the same clocks again.
 
-> Should the fallback case get an explicit reset here, with
-> TCPAbortOnMemory counted only once?
+Disable the IRQ and the clocks in the probe error path, and disable
+runtime PM on the mmc_add_host() failure path. Also handle a failure of
+devm_request_threaded_irq() in sunxi_mmc_resource_request().
 
-Yes. This is a separate issue, so a different commit: after a fallback,
-mptcp_do_fastclose() didn't send any reset, e.g. when closing with
-unread data. It is fixed by a patch already in the MPTCP tree:
+Tested with QEMU's orangepi-pc machine: with forced sunxi_mmc_init_host()
+and mmc_add_host() failures the MMC clocks stay disabled in clk_summary,
+and a normal probe with an emulated SD card still works.
 
+This issue was found by manual code inspection.
 
-https://lore.kernel.org/20261124-mptcp-cmason-fixes-v3-6-416c0920c73f@kernel.org
+Fixes: 3cbcb16095f9 ("mmc: sunxi: Add driver for SD/MMC hosts found on Allwinner sunxi SoCs")
+Fixes: 9a8e1e8cc2c0 ("mmc: sunxi: Add runtime_pm support")
+Cc: stable@vger.kernel.org # v4.18+
+Signed-off-by: Anfernee Cao <anferneemelokc5@gmail.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/mmc/host/sunxi-mmc.c | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-Cheers,
-Matt
+diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
+index cc7c8594a6cac..785899eb9f868 100644
+--- a/drivers/mmc/host/sunxi-mmc.c
++++ b/drivers/mmc/host/sunxi-mmc.c
+@@ -1355,8 +1355,13 @@ static int sunxi_mmc_resource_request(struct sunxi_mmc_host *host,
+ 		goto error_disable_mmc;
+ 	}
+ 
+-	return devm_request_threaded_irq(&pdev->dev, host->irq, sunxi_mmc_irq,
+-			sunxi_mmc_handle_manual_stop, 0, "sunxi-mmc", host);
++	ret = devm_request_threaded_irq(&pdev->dev, host->irq, sunxi_mmc_irq,
++					sunxi_mmc_handle_manual_stop, 0,
++					"sunxi-mmc", host);
++	if (ret)
++		goto error_disable_mmc;
++
++	return 0;
+ 
+ error_disable_mmc:
+ 	sunxi_mmc_disable(host);
+@@ -1386,9 +1391,11 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+ 
+ 	host->sg_cpu = dma_alloc_coherent(&pdev->dev, PAGE_SIZE,
+ 					  &host->sg_dma, GFP_KERNEL);
+-	if (!host->sg_cpu)
+-		return dev_err_probe(&pdev->dev, -ENOMEM,
+-				     "Failed to allocate DMA descriptor mem\n");
++	if (!host->sg_cpu) {
++		ret = dev_err_probe(&pdev->dev, -ENOMEM,
++				    "Failed to allocate DMA descriptor mem\n");
++		goto error_disable_mmc;
++	}
+ 
+ 	if (host->cfg->ccu_has_timings_switch) {
+ 		/*
+@@ -1468,7 +1475,7 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+ 
+ 	ret = mmc_add_host(mmc);
+ 	if (ret)
+-		goto error_free_dma;
++		goto error_disable_rpm;
+ 
+ 	dev_info(&pdev->dev, "initialized, max. request size: %u KB%s\n",
+ 		 mmc->max_req_size >> 10,
+@@ -1476,8 +1483,13 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+ 
+ 	return 0;
+ 
++error_disable_rpm:
++	pm_runtime_disable(&pdev->dev);
+ error_free_dma:
+ 	dma_free_coherent(&pdev->dev, PAGE_SIZE, host->sg_cpu, host->sg_dma);
++error_disable_mmc:
++	disable_irq(host->irq);
++	sunxi_mmc_disable(host);
+ 	return ret;
+ }
+ 
 -- 
-Sponsored by the NGI0 Core fund.
+2.53.0
+
+
 
