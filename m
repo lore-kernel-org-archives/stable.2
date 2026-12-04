@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413810;
-	b=aQX8eQScSb5i9/aPo6pKzNwVKG3109+Q2sGwHZzzCjrnWNeKY5ZfCRxElW7cD3/aov6m
-	 IUeZp3a33m5A0vEkdGBYCCcxZOAyLyPg864iHpj5uKxaD4U/CLvkz66QPEilWMzRziEUq
-	 wr3cL+tUkreCDpn7Rj4t6pdVd+GmkkJK++lE+RjHd4Y5I305DL0WB5g/yOos4vs9GqNlT
-	 VF4icSQU9VijxdwEJ8wAismmCj4tSH4lr3b+K6ZOd5spFv3MzmMUqal+xpMHu+52pn9Rt
-	 7bI1hdP2PEJM9p/i/Phl0WwDGDYhEt1XbW6uplACTUAflpEYBCpcMppV2dZAM85gOiA==
+	t=1796413812;
+	b=zr0lnp39zLrQs5dpFh7Yd/87G2ogPc+uHbfYbuW0xMLsyFoF9bfOb1MmZ0wkLPM93635
+	 QolFOZ9TRVaRYvgOLsd5aliBkurP4XZFLPQHlMUOIw/bjLv7HOU/Xa3TW8m7cj0Mj/xx2
+	 zMTHyilIS2weyF8d8QvebwSTQ+paU4QyuumUMK00L6S3FxpdSFEAukbnyvf3Qdx8InPYH
+	 mKbOQQSzXPSsaeuvOOsBYBhpW8vUU+GRRz98FcN+8zj+gAOVoGt8KzqAmpkct4q4i/LRI
+	 0SMcdXD0THrFQdQdGorXLc+6hQaSBmHNFp4IquRaL02hsgM3CNoQg+KtQZVAT8Nmutg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413812;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CHZeRyUqS2m4fqIfSHSGaH8KcLiavcQJbKNj0zWcZi4=;
-	b=A9+GdWq0bxnoZatVupasXkxD66FRiEa5toTwbMrcFKs6vhq2iILo7mMH7gjdr9BOds0U
-	 ct8u7mNO4RR5+VBqxTnptIpIE8KNYPs1QvxXDh8oSLnSC4rmgnRRaxW5IQSyCM9POIz1K
-	 V3O/FsYIuNsY5JksOZfyMm9dNu5cjkOGTMpbQB3IyOxzdm5W4FdP3IjEKcbLXboWr2oR/
-	 WZ9WxlTQ4LobVVGOBH4XpZ8mZj+NQFRnTvRUC/ZuXctAJGA/arXdLj9BWRkOCCa1J8aFG
-	 xv9/3jfinNTft6ljotiV3P2IyganN1FffXidC7WtWFyJrUXSMcjkRcEk4wFACnHzavA==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mUYpsO+rYUgoKxVGvXwxF99XyIHnHi8o/GirM8kkfWM=;
+	b=Cd7zK3xITZvG+PXFWaH6DqKL0WU22As0LZJBYzg1WKPLkOo4JFnaXpQNuC7r9V8eOjUx
+	 2TC0yDFMYE2+A8UwxwiC6r7zS5kfp4cJ0k9/dk0/Xhx7me4cExiRTcPHG7OEofIDazIh2
+	 hUgeebwWqzC7d3BTxGJH+2xkag7LXXMiPzwzzV+VS/6MZ8EOkJFV5txFOBgPZZk5Ab6sk
+	 AMjZ+h88CS7p4uTgDAwslIA6UP5Jyc72sLdnJWoe+1oAm/YFfAMGK7PtnR3fYjehF21vH
+	 TLBk/uxQPKuvm1aF02ro39A846NCLHOF9Gq9++oGbWYJUzo6H4kN6JaQBRtmjQGZ5oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ek5zWnQ6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1TL5JDK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B8C606A322;
-	Fri,  4 Dec 2026 19:50:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5017D606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 19:50:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ek5zWnQ6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49A631F0093B;
-	Fri,  4 Dec 2026 19:50:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1TL5JDK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3941C1F00A13;
+	Fri,  4 Dec 2026 19:50:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413810;
-	bh=CHZeRyUqS2m4fqIfSHSGaH8KcLiavcQJbKNj0zWcZi4=;
+	s=k20260515; t=1796413811;
+	bh=mUYpsO+rYUgoKxVGvXwxF99XyIHnHi8o/GirM8kkfWM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ek5zWnQ67i7LjaxEIRcJyTGsCXaS2n/V8SMMRlmTATKkd0hDZ792Ox+sOif224AfD
-	 LsOQ5GyU2CiuOy/gtF3y4sp9K03tt3EOrZEV5ymAwAm6UozR8j/UtkMWwqmKZOEz0f
-	 uo9B6i3tigqR0Ioew6/gC4nUUEkjtf+Q4Jbw3/WbUFsztM6ORtkIHKZKVRJoh4r0ps
-	 ialu3GsvSypmdkyeYs+xlJGMMSivManCNEbY/qymM+w9N7uXaq6Jl/KpbQnxzBS5Ry
-	 aDLNscpmt30DpjMADGfn/6OzWtNMLtGzFlR7DDbmQP+yhb/6LDYC3Q9SuUIaXu8FXP
-	 2zjnPfv+qxP2w==
+	b=Q1TL5JDKl4+aRfnOuxTNbotKzmfnsmzZ559Mm7v8iS2VBpOFsAfUEIT0UMi05d5xt
+	 ZAnqNaJxxvGpOl5Pue5gkdtHNH8EkGepS5l9bAGX/nvv4CwGIBk8CB+Llk68klHT8o
+	 LzokTPW6+gCwOd5bfk4Ww7jJJjGV6CB827mRtg7NgjQUaj3xqzbM3X5neBBI11LEt2
+	 lrNSmoQ8Pdex7hxchp2I7DGN655bv5r6apeF6dSdqu/FEQL0RsUzYNwOjvj4A145+3
+	 sF35tv9OsNU6UL4weLwy1RMxzF0mjRZQC5pjwpdN5pYLh6oeLMZBbGjnvoq5jGkmse
+	 QMpqW6z0NH5Qg==
 From: Sasha Levin <sashal@kernel.org>
-To: Julien Leclerc <julien.leclerc@saatchi.fr>,
-	Jeff Layton <jlayton@kernel.org>
+To: kernelci-results@groups.io
 Cc: Sasha Levin <sashal@kernel.org>,
-	linux-nfs@vger.kernel.org,
-	1153524@bugs.debian.org,
-	Chuck Lever <chuck.lever@oracle.com>,
-	regressions@lists.linux.dev,
 	stable@vger.kernel.org,
-	Salvatore Bonaccorso <carnil@debian.org>
-Subject: Re: [PATCH 6.12.y 0/4] Backport for "NLM/NFSD: Fix lock notifications for async-capable"
-Date: Fri,  4 Dec 2026 14:49:49 -0500
-Message-ID: <2026-12-04-1-daily-reply-0009@kernel.org>
+	KernelCI bot <bot@kernelci.org>
+Subject: =?UTF-8?q?Re=3A=20=5BREGRESSION=5D=20stable-rc/linux-6=2E1=2Ey=3A=20=28build=29/tmp/kci/linux/arch/powerpc/boot/types=2Eh=3A43=3A13=3A=20error=3A=20=E2=80=98bool=E2=80=99=20canno=2E=2E=2E?=
+Date: Fri,  4 Dec 2026 14:49:50 -0500
+Message-ID: <2026-12-04-1-daily-reply-0010@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204142703.1100372-1-carnil@debian.org>
-References: <20261204142703.1100372-1-carnil@debian.org>
+In-Reply-To: <179638554512.581550.998347835954554146@kernelci.org>
+References: <179638554512.581550.998347835954554146@kernelci.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,12 +60,14 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In Debian we will be in need to apply those ideally with the next round
-> of updates we are going to push.
+> /tmp/kci/linux/arch/powerpc/boot/types.h:43:13: error: ‘bool’ cannot be defined via ‘typedef’
+>    43 | typedef int bool;
 
-Queued the series for 6.12, thanks.
+Queued the mainline fix, "powerpc/boot: Fix build with gcc 15", for
+6.1, thanks.
 
 -- 
 Thanks,
