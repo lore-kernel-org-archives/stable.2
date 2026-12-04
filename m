@@ -1,42 +1,43 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369532;
-	b=LJlwT7xR8wEo4DZLilDRVQG1g6CZBZjzGOkERDJr1Br+nhFAJ/4Xy8XY6hQvXMlZqfgQ
-	 6ixfVNl3ei4qM8goOMsgtUYyuvJ7MrKV7ghzwzyJzXW95VvIBESau9bkhx7UnSdjsyP7J
-	 kdCDHbJx7VpDrIiU21NdD/PNQimONVMIVPHKpwgaa/5Esgm4nE4adKg5Tro+tWUfYXh4H
-	 kcbpxfw8NC/Qtawr5+NpRg9DPAnwE2MAo5rI/Td8gzh49xMYMkT73QVG+Q8aeuHm35cVA
-	 r3LDd8ZQ/uiXsFBGusyy4nxBUlLOdBjgpGvL9JxjG1ERhY7Ir1irXq6gXvM6l/kXBtA==
+	t=1796369535;
+	b=WfmED4FBxBMYCFgEi+Dx2sU2zWmax9NJIJ2Ncnt3lrOYC5dOO7UNYkIV6JKT7L2Lakmj
+	 TKA7Iu3HeKpdjR1CwXjler9aimvmGBSVdgxcXkTl3jxOzDA3A6dAj6mNVuEh/nSw0yoeq
+	 YBNcrdoxF+jyIpDALnOZPDU59x/Wc/ppZnl4kz+xvsBI4LLfkZvOWhABIHpZc2kQMpRoY
+	 ZM1OpG8YDjJcVBeoWZi5ywyrvJZYF7QmQHicysO2+YGtJhLv3ha0rZwS3hi1UBISGqRks
+	 peak4BkXJcKaree5+UiTU+1WdlPer9E8+dq8Nb7UoEpmX3WNn2mwr29zgveVpf+Xggw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369535;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=jA2xb5p4Wg7bgMjLSDxbs2GtQRmyq/iXyGLfoixr8l0=;
-	b=wrGZNMfbCnUrNJLkd7b3C4KFiOaU/Ik0C/SRi1NXOHlgxhfPFMhpMnfjCuVrlOh7g3u3
-	 608XN+X9vqZEHUDgtUVNVHFWH02ahoXAMz+VmiDUOFMH2TOLcka+Wi6ww3uDEfNL0Yiy8
-	 tmhxY5Co2w3zo6W3nqzFJlnEXllhCUY8G704nSyq3M2H/F1RKFDA4vhxzi4fRB294ljm9
-	 tGe6ZU/bYv0hiat6w1PbC8JRlWNlF+kpCKXs48VUe/EJ+Fqz36erGj0L3bb7aHn/YVi4N
-	 JfTtnEPyxJkDRcPf1V9PMYZrcJvk/1D37ri2ZZKH47VbDEp7YETXmIKdQosBckvU61A==
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=0bOBiLxXKtiOLBZZAIRqK5GOwhNwSjGk9Oab8m8wGVM=;
+	b=MpnGqHBG0nm2SiCjyVYd7PpWZi5braxfg18Z92QLrbAGrR8iYNrzSoagMzcniYiHUUrm
+	 1/Fvi5pnNfIfChofG3LOxCKyD6ZKigNwgIKPlwwYklYxq/2B+dAPi/g3J//d9h5BJLW/i
+	 NMAIKTp/ObFI3fNzuKK9Bm38WaoEO+9EJLF1MTdp3uQ9imeoyWSeWSKCLfATYVvMh8jMf
+	 LW8WrUUTLwY5MJwlI/EQHRElbWNi+i5xWCHMZs5xOQKrT6bwnvsCWJXXGOHqqbo9E8zE3
+	 WLSjGaxwXngrpH8dynn6yWxy8gT8PSTVp+jhsf3XYR1/xw3bu+CI/tUmlTUoHybI0Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.xidian.edu.cn;
 	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
 	arc=none smtp.remote-ip=162.243.164.118
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 779B9606A32C;
-	Fri,  4 Dec 2026 07:32:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 779B9606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 440DB606A338;
+	Fri,  4 Dec 2026 07:32:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 440DB606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=jA2xb5p4Wg
-	7bgMjLSDxbs2GtQRmyq/iXyGLfoixr8l0=; b=ySoqGNjFa5wV7DxgHBPdDU16m9
-	oyBEPVhmdCxk1Jisq34wY/7v1LxRC6D/kEETGiNUY4RUdH3hzh2SfUzAMNDXKhi7
-	Dz47gqr/nFylw7p0e4kQ+NPX1w5dHCI0WS4mhY1vHzJqRZzZ4VH8d8S8np3flNgY
-	masy5cXZO4F9mH6Xc=
+	Message-Id:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=0bOBiLxXKtiOLBZZAIRqK5GOwhNwSjGk9O
+	ab8m8wGVM=; b=v1FBIcQpsAmutSOT+qUYakHxBp5A06qlOWhnUXjnX4jktZPIzV
+	MbPHsqIrKHphkGH5ZhiNrtIa9OdGCbQowkuVYEUooMEH9HPiWZshoTrukwJrWbp5
+	Fy4A7V6pHKWkOH/YfPsr35VdwOgYwuLAZWRE2tvOKaYerh6g23ab9Xcro=
 Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkCGzQJobBJr82SKAg--.25214S2;
-	Fri, 04 Dec 2026 15:31:53 +0800 (CST)
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkCGzQJobBJr82SKAg--.25214S4;
+	Fri, 04 Dec 2026 15:32:11 +0800 (CST)
 From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
 Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
@@ -46,10 +47,12 @@ Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
 	stable@vger.kernel.org,
 	Bin Yu <byu@xidian.edu.cn>,
 	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH 0/2] media: fix two DVBSky frontend teardown crashes
-Date: Fri,  4 Dec 2026 15:31:49 +0800
-Message-Id: <20261204073151.9330-1-25031212351@stu.xidian.edu.cn>
+Subject: [PATCH 2/2] media: m88ds3103: reject 3103C chip id for other bindings
+Date: Fri,  4 Dec 2026 15:31:51 +0800
+Message-Id: <20261204073151.9330-3-25031212351@stu.xidian.edu.cn>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204073151.9330-1-25031212351@stu.xidian.edu.cn>
+References: <20261204073151.9330-1-25031212351@stu.xidian.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,47 +63,75 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkCGzQJobBJr82SKAg--.25214S2
-X-Coremail-Antispam: 1UD129KBjvdXoW7Xr4DJF4fCFW8Cw4ruw13twb_yoWDWwb_u3
-	95Jw1DZw4vqa1aka9FyF4jk3yUJFWDX34ktF1DtF1UArW8XFn8Zr1vvr1rGa4xGFWjkF98
-	K3Z5Xr1ru3W2kjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbV8YjsxI4VWDJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
-	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
-	4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
-	rwCY1x0262kKe7AKxVWUAVWUtwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJV
-	W8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF
-	1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6x
-	IIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvE
-	x4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvj
-	DU0xZFpf9x07j5ID7UUUUU=
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgURD2sRiE1fzQACs2
+X-CM-TRANSID:BLQMCkCGzQJobBJr82SKAg--.25214S4
+X-Coremail-Antispam: 1UD129KBjvJXoW7Kw47Zw15WFy3Cr18XFWDurg_yoW8ZFyxpF
+	WDGry8AFykXanFka12gw47Ar95Ww1Utryru39rGwnrJ3WfJF4v9r1jqayUXF13AFWxAFWf
+	X3WqqFy29rWrAaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPlb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv
+	6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
+	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0E
+	x4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY1x
+	0262kKe7AKxVWUAVWUtwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC2
+	0s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI
+	0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv2
+	0xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2js
+	IE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZF
+	pf9x07j4LvtUUUUU=
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQURD2sRhdp2DwABsH
 
-This series fixes two independent crashes that show up on DVBSky S960
-hardware when the frontend is torn down.
+m88ds3103_probe() accepts the 3103C chip id for every i2c device id, but
+only the "m88ds3103b" and "m88ds3103c" bindings create the auxiliary i2c
+client for the internal tuner (dt_client). A 3103C chip probed through
+the plain "m88ds3103" id therefore ends up with dt_client == NULL, while
+m88ds3103_sleep() selects the internal tuner path by chip id and calls
+m88ds3103b_dt_write():
 
-Patch 1 fixes the dvbsky frontend attach error paths. When the tuner or
-CI attach fails, the driver releases the demodulator i2c client but
-leaves adap->fe[0] and the client pointer in the private data. The
-dvb-usb-v2 core then calls dvb_frontend_detach() on the released
-frontend, and the probe error path releases the same client again from
-dvbsky_frontend_detach().
+  general protection fault in m88ds3103b_dt_write
+  m88ds3103_sleep
+  dvb_usb_fe_sleep
+  dvb_frontend_thread
 
-Patch 2 rejects the 3103C chip id unless the device was bound through
-the m88ds3103c id. Other bindings do not create the auxiliary dt i2c
-client that m88ds3103_sleep() uses when it stops the frontend thread.
+The 3103C chip id is unique to that part, and the 3103C initialization
+is only performed for the 3103C binding. Accept it only there; other
+bindings get -ENODEV instead of running a partially initialized
+frontend.
 
-YuanZhe Liu (2):
-  media: dvbsky: fix frontend attach error paths
-  media: m88ds3103: reject 3103C chip id for other bindings
+Fixes: a05d61fe0a9b ("media: m88ds3103: Implement 3103c chip support")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+ drivers/media/dvb-frontends/m88ds3103.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
- drivers/media/dvb-frontends/m88ds3103.c |  9 ++++++++-
- drivers/media/usb/dvb-usb-v2/dvbsky.c   | 16 ++++++++++++++++
- 2 files changed, 24 insertions(+), 1 deletion(-)
-
+diff --git a/drivers/media/dvb-frontends/m88ds3103.c b/drivers/media/dvb-frontends/m88ds3103.c
+index d79b88848a8c..40757549fd67 100644
+--- a/drivers/media/dvb-frontends/m88ds3103.c
++++ b/drivers/media/dvb-frontends/m88ds3103.c
+@@ -2089,8 +2089,15 @@ static int m88ds3103_probe(struct i2c_client *client)
+ 	switch (dev->chip_id) {
+ 	case M88RS6000_CHIP_ID:
+ 	case M88DS3103_CHIP_ID:
+-	case M88DS3103C_CHIP_ID:
+ 		break;
++	case M88DS3103C_CHIP_ID:
++		if (dev->chiptype == M88DS3103_CHIPTYPE_3103C)
++			break;
++		ret = -ENODEV;
++		dev_err(&client->dev,
++			"Chip id 0x%02x requires the m88ds3103c device\n",
++			dev->chip_id);
++		goto err_kfree;
+ 	default:
+ 		ret = -ENODEV;
+ 		dev_err(&client->dev, "Unknown device. Chip_id=%02x\n", dev->chip_id);
 -- 
 2.34.1
 
