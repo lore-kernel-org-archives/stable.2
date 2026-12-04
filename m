@@ -1,115 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796424969;
-	b=U9rM7QuYSSr0FQMbjIGqdXXrC5YrTiwfT5Na+tI1TqoO22/Vb/H0hgilPErAbzRTVCgD
-	 zciN8o+m9iwuweqR+HTw8zCgnGnW8bBFz7OOqxcXbljX2ad90Q1jGN93JyEqK6J4tXXw+
-	 8avTymkG2dnmU0+z9HAKbHhhtNXOVJT65qk/w5k8WowXBGCKI37WjyRjtkenXZyl5zY8z
-	 M5oWDT4tGsdpfasc76PlM0FBWjyX0mknfe7Qi2nTKuMFZUI83/+pj/qQh2Jiqyh4DpJzo
-	 C8B3NVNaJtesR1mrYpyr49N+eaX+XcjKeFlPBUIeNoXxQ4FgaVqiFcSuGWLN7yHhJSw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424969;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=DFW0cOFGYn+O5mwJrguvKHK5h/M0BQogxcFDmd99hrY=;
-	b=LCFfRIE8/PygjcHzeG/GDizxjyH7L7z7nuHmUOQhaXzIP2b8WWe8fiOjW1R+5ibEEtTc
-	 NEt6DOcixAC3iTclhmfwJhA4NRCUGXovPYYXpBuR8KgG6Ni15EXFOJ6MgncDu1K7YhoUh
-	 tXwms5Le5KoFSH8c21iM76IOg7b4iipEciq6SsO5jyYDFJp8Z5YRDOOo5c0arnBdQFRTd
-	 tAOKPEf3Gu7Eeb5t0tiIVmEHAosZmKPfwC0ZyH869V8neVszIlgmMUXBsVYd4xgIv/aTJ
-	 EeEKnDOuU510ZTrJBQgQ5PhBZlsz01LH2MpxNWnndCiJp1+x4JpGFXNbE2WurjougYQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=crHUWgUo;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=B4OaPL7z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796425331;
+	b=Sf2/NICY6zz2SUR22EFpmyUmUawWipV+OfdcXj0qytTigQWyML+6jYhcxcT0nncsTIL4
+	 HkF+ul5Yv0lOskRaf+P2QrIFB6ebxBXWdnok/0deGbPk0VHQszo6RcypTH/owix+AyUH4
+	 MbNgqHM6jWwuzGNnXa94IelPD2tIBAiNp3G+EqnWgvfl3QEvOig2hhl7SgrWR08mVEkaR
+	 Cyae06rUU9BjF6WP7ibWAks/yOBxIt0jbVugYyt+vjEfhz8T/le4yuZqXP6GCEjXYNhle
+	 KoC1QEwCBi02CwsETssTM4Xh20SD/TC2xSGgaHbQBqX754A4/S4+mBU4vLiYvqBT+Qg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425331;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=dJUbH/CuX6r4zjSu+zv9ma8buUxxxB+verXRwGHtehc=;
+	b=YlBMJ4beWmWrVHx+aT55x+jTDh/Xx7O5ldvzBhEBsfd2kgK7VNnL6eIzOEcc4O67RWKu
+	 kyssXpjK31h6xmxFbO91vh7qUHxgNf+EtenwxfFjQGCorGIVkMbUdgkImzmxNZdWoK5rh
+	 CdBaYwkvavmyCl2ZHJp5UtRkXKv2Ph2UggVVufqPOL3518PWrDAggZBWdY9z0wBSQThAq
+	 ZF6BT4hFsqERAfJ3R2OV1xkqiO3xPHlCY8Vnb25ZaIhDYyK+OA4Krjd9H0/7wMGFSalge
+	 eTOk6Gd3ONH1A66vRYkV5bWL0nukkIPRm2U8RMuappwYTJ7KROBaPQmW/Bp8txNhZEA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQR0f1sh;
+	arc=none smtp.remote-ip=209.85.161.48
+Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2FC9606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 22:56:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2FC9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 591A6606A332
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 23:02:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 591A6606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=crHUWgUo;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=B4OaPL7z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796424967;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
-	bh=DFW0cOFGYn+O5mwJrguvKHK5h/M0BQogxcFDmd99hrY=;
-	b=crHUWgUoz3iEUsVrr20YbwdAkqfhM05SRN5N9wh/LhJFlYkIlOoqbUvFcvoetqGDlVmsVi
-	c+KUUxQHGM1tPvo8QXhuCSAyhlxS79xcP87EXBlN22LaJioWCQ9B1951QzWocDZVQo16jV
-	tlnb6SF3wQzueo15bf46CyJn9tXOgqU=
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
- [74.125.82.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-321-d1ogq368OPi4bnTYNxpBCQ-1; Fri, 4 Dec 2026 22:56:06 +0000
-X-MC-Unique: d1ogq368OPi4bnTYNxpBCQ-1
-X-Mimecast-MFC-AGG-ID: d1ogq368OPi4bnTYNxpBCQ_1796424965
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-387568f8f14so1389557eec.1
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 14:56:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796424965; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Xcm6zKOx8b64GoZqZXkex/+tdYn7hodgL83nRIaVtuG2CIXAKqLcntr2viNqu9HfST
-         a/aAS0PyxXQYw0R2FbBgHxg4cTF50Jx4G5LphzAuwwrjvxKiALyPFdWbAELnFZP12FUc
-         wxOtqx9NE/pcsxEuR5RW2QwjdmdIuhq3G31NbI37/wtsbfpGR385reJnsOUKAWRw8j5x
-         9PqiO/sjy8Mb/WkpcHsX+iuhVLpe9VMA/zq8+SJ24GMqCkY0mi8Dp9Yraid02P4dZw6R
-         KHmuOAk56fPpLw/fmXBhbSq3gu7BBXX/R1z09cM6+p91SvFftR5bM23zGPG4WOcklYoU
-         +fGg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=DFW0cOFGYn+O5mwJrguvKHK5h/M0BQogxcFDmd99hrY=;
-        fh=rWOBFEWnp6bL7p9+2BFEflIkx3DtFhp/05u7NK7SNnA=;
-        b=aLUQEu0/KrmYsfKWRHGKRAHotri9ogpybZhspubVESXh7q+pwES9ekxa+g6ktxQ02f
-         ZIsnNlOrZoBE1YrtDjaLr0gx62EYE/zLYisMq7nFttCztq0mrH5OLNpQbbCXXZiqatvu
-         AB5s+D8Y7mPS/T578AwE/YfR4ifhVR63IZP8i9+aNQsFIJmYzNvjNCFRslWyjqkpxGIP
-         Myk2pNS0aTOuOoKpJc+F4oiE2U6jAshVtR7/rnq7/gqeBeANLb+OAL+GLbsRXs4rVKf0
-         JcX+iYTwbpw3FFHfxdxocHzTYF3aC+km7wvdvHXD+G1yU40aEzw5SCwXj0J9iDJqa0ad
-         1Amg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQR0f1sh
+Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-716c0217635so1411593eaf.0
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 15:02:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796424965; x=1797029765; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DFW0cOFGYn+O5mwJrguvKHK5h/M0BQogxcFDmd99hrY=;
-        b=B4OaPL7zLIq0RtiwjbtzM6tQNLm52+GwsVqZQWEIkvzjwQWEinlzzcDQhvBQQw24u4
-         NF8QinemSyeZLh+DKEEpzMTsovDNo2LLAcTLeM9gjRutVTn2aPdwMfurjKMD/eHl7Qon
-         nE5cf5tTdXsM7a8n7sScUnRTPWscMxgbzxdJ+KwSOxSZNFUCUIQ+A1ui9SHFRxM5lJ6+
-         ZzUeamqLN6BoUUwiW0iy4rlxtXXjSkOf78Cpf663IfL6/1XhbkWtOlAMfOpMeD935x2A
-         lFxSsT0GIzI5q9v9MGUyFdn+spa/t1H8hCtDglvKSNlQSBilvLmPWtR6RTHfd/gXS5cB
-         SdLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796424965; x=1797029765;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1796425326; x=1797030126; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=DFW0cOFGYn+O5mwJrguvKHK5h/M0BQogxcFDmd99hrY=;
-        b=Ue0+Iy3Y/8SEyte1Nfe0P4HI0A+3TB84Gajaxu0Aj2WD37FsT17G8Pkd5L0e91ZL76
-         nXZQ0bWqIn1kiuG5J5xaSnXDBf2ZZNX1RU1p59ghiXFTaWpsU6aKXwDZUrz4Y6yrTbfy
-         3c6FpbqcOEIdo3ZPPqGr1mpVhAMMnmKnbtEZq2gyTP+/FwODuYbHmJnrQZ00pHDXmrdZ
-         23ib5YWg5DAeQ1Q+kAbl/r0yw+Fzbm4r1bo/s3b8DqKU/ReJSnmN6ySk0+CbeueppGyB
-         85vx6MYuN4eee9oPkGNL6vjOY9jpFei+exXFMmVQgn/3MX3Zezj6dj2AH7IKAnpeouWF
-         yKew==
-X-Forwarded-Encrypted: i=1; AL+hErF+chQda+vkao+Y2ES3SCsOvwNBVOvIJWrKY67wEZKSYt1ZCaSJJ1YSB1yCELHOmDNjqcsaUsc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4qaBhqWDC1uRS5ZfHPqIU6b8vcJxtMZ5We0G+W8xGj4vrTIJ7
-	QAvE5KBFyPs3l4ecaIl4WAnX2tIsL++ZV5NiXmyUn1Fh6PSZJY8lNkJOYBGwgUINNcPQfNYHqsm
-	CUOuqwFXGH6ifBd2njMvy9kauZ4xbs7VKyGoo+ZM6LMWCOQPkuRyQg4q+zj+OvHVbQ4sA1HF4El
-	301cc3Wifep67QX9r7Bilc7buW+r179HVH
-X-Gm-Gg: AZFdTZfR1wCqxaQNSHtBXYSZ+eMEA8WDMFpHKVuWoOi8riwpnP2zUWtYIj3T/PGPr9v
-	jLN6Xv7mYWHDU2Mc3Lw8WJ4RziLpY9c+Kb8LDB4nytmZ9RKOE8GqHhtlgPsWyKGeGuO1cVaI6Ah
-	xm+ZU86kl/mH9rixDXrLrfTySrVbgLQRMzyT7aC1CHaiPTrswisGGpYjgZuWZ4AFGsxN+jjmS1K
-	QU7HIufAWOPL7gGV2Q=
-X-Received: by 2002:a05:693c:42dc:b0:386:d2a2:135b with SMTP id 5a478bee46e88-387521c81c3mr2956459eec.39.1796424964882;
-        Fri, 04 Dec 2026 14:56:04 -0800 (PST)
-X-Received: by 2002:a05:693c:42dc:b0:386:d2a2:135b with SMTP id
- 5a478bee46e88-387521c81c3mr2956426eec.39.1796424964392; Fri, 04 Dec 2026
- 14:56:04 -0800 (PST)
+        bh=dJUbH/CuX6r4zjSu+zv9ma8buUxxxB+verXRwGHtehc=;
+        b=DQR0f1shJUDmt7yZvMGOZv8WgSZtJlDFseOK35KZdBJnz+rxGtH8l8066dq10CdHBy
+         zZjj1RCpUeMWgNfz+zzeblRury7aooSxUBsvcm/MajZQSNDUN2KCd6vYwiIC4s9nJmcm
+         JfrtqeFablVA6cGbJ4flLQEm+/EcgbNkXoeZTXVPoB+RSIL5dVnpS63YFGXvwPcDBRlJ
+         ntd1e6p6Vc7uUlirLEOx859cGsV/jZUCLMf41DETJSEUrX6eIC1r3UaRS96DTMO81yBz
+         5V07xYgwtldWsMKyAF9h4pHs9w0utVPUQW3CHNvJeEdcpiZoTi4272IEg8CvB6CmrM0X
+         e+Rg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796425326; x=1797030126;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=dJUbH/CuX6r4zjSu+zv9ma8buUxxxB+verXRwGHtehc=;
+        b=cRiWmBj24IpGpLtxR3csP5sTHEFI/9HrSmZnzr8VI+4R3iuhOhC7hLZlkJkJMP7TzO
+         FqMVVuJCOwYN/mHd97cT+DKLPfjYE1pVYzZDgGEDxVZSRuJEJjg5SBRxZLLotwHay2h1
+         KaUjrDLql+mTJvutbcWX0m81QL4UYDWTSxrneqmwoUnQBUyG98dtTWDB6zaRgzj6kreQ
+         3xN+C29NpLrUvdAHnRvCwBnsnwlvtX8H9gEHPcPdhsDt8PNWq6RHkoErLQoq+Z/pNwth
+         XExjPZJlThj1zCyOl/m0IcAkceUd9awg/FgfUctkLNdzPETmvzIZPlHvMmiQMxOwuLlH
+         7RKw==
+X-Forwarded-Encrypted: i=1; AL+hErFHm4CMp9z1hmNYPGRy+dZp91REsio7t5c/ZR0qA41lP3A5unCHusLNtQ1LIQilSA3xA03NnMQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Bp4AMVP2VS4ED/lJV352pwLcWntf5qDRkOYPaqtJVzQUhiV/d
+	YkR7eh2pyykGxNtL3cNsRT99C83MstxHXbObyuZaE0+9XGLwoHbtB2e9
+X-Gm-Gg: AZFdTZepkirHtqkiuzhPx07O07PlJJOJKX/0gAWnIIC06+F+xCqBqEa1aseOxxw04fn
+	8h5n1duZxCQyB/gKnsGQ249N57AONq0n5BoO2L2Bt1mz5Y7s06WpRblyvArtkJopFYQGdaiP3Kx
+	TajqTXlQOxCiC8kVTMyerLE2dRqXslt7rbyu2UeMj3DCQ2dZ6mxHktVjeIujFTRYHzZOVwFmF5g
+	q4mCbX1uy2igK+FvjtS3+qALqtOh3gdphXuwWnqPfCzoxftW+f8k+ZtGeXe+IRsJHQxJiy/cW6u
+	jbFMme15chgHZA2JWdT067V4VST6BVkfWzUeWlQ6xmO0cIoIXe6jdBm4zmRm/8HXX6I8c5gOsFU
+	PZA+J2+9+WWFg2hD3Y6NNCfnqnbEI0hOOA2ZBcAazAiyxrAsUF6G3JFJvkIumt5RQdUtEdtBGbw
+	w5pn5eJ5esaWhMwhJ79iG3VneTWHqDWr04VI7K0wSIsFraCi1cqwsvMBLZ3PrPFEhV0zm9bs2Ci
+	f1kgzxsAOSX6JySdlIc4G+etxLqBuomjF8VVdO1PBNFuxVYJSw2ORZFTAHRebqjT6YvDd5cVI08
+	60RO8gJLcdNOAOq3a17/rEiriqBY7hjbFBEh2SLS4ncY4cmNTonrPAti03aZLzXcgE8HMK1w60I
+	6JIk4I9NS7vQCxxLkdBvsep7Ltx7uFPU3nRGz6odJhzeCHEUfo28zljPZUICjvjVt46r3VnmXCv
+	VEh8LZMdp10uog30Un9VptRXl2rzjrmxqZfhQlRiuKf5ysssNBllmMfg==
+X-Received: by 2002:a05:6820:61e:b0:71b:8112:ff69 with SMTP id 006d021491bc7-71bf20875a8mr2249261eaf.37.1796425326146;
+        Fri, 04 Dec 2026 15:02:06 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef0cd34asm3651726eaf.3.2026.12.04.15.02.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 15:02:05 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v3 0/4] mtdchar: keep data and OOB aligned across ioctl
+ chunks
+Date: Fri, 04 Dec 2026 16:01:57 -0700
+Message-Id: <20261204-submit-mtdchar-page-chunking-v1-v3-0-2f36958a6e8d@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -119,39 +94,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Thomas Walsh <thwalsh@redhat.com>
-Date: Fri, 4 Dec 2026 17:55:52 -0500
-X-Gm-Features: Aa3M54pdyc_2x0uSmKQVh_2jM5IbgbmJFmQxu-AkKLo7kZntcgljs0c9DhmBlQM
-Message-ID: <CAD+aA83UT-jXQ+hS1VjrCd2-VLtfVt8iY8gQ2ZKewqmce2Nq+Q@mail.gmail.com>
-Subject: Re: [PATCH nf v2 2/2] netfilter: br_netfilter: clear stale VLAN tag
- on refragmented packets
-To: parri.andrea@gmail.com
-Cc: bernhard.thaler@wvnet.at, bridge@lists.linux.dev, coreteam@netfilter.org, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, fw@strlen.de, 
-	horms@kernel.org, idosch@nvidia.com, Jakub Kicinski <kuba@kernel.org>, 
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
-	netfilter-devel@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, pablo@netfilter.org, 
-	phil@nwl.cc, razor@blackwall.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43OTW7DIBAF4KtYrEvCT0pIV71H1QXgsT1pwREQK
+ 1Xku2dINtk1EiweM/p4V1YgIxT20V1ZhgULzomCfutYmFwagWNPmSmhjJTC8HL2ESuPtad55id
+ HK2E6px9MI18kN8YabbzwEHpGyinDgJf7D1/fj0zEEUJtbNvwrgD32aUwtSeSt+0muNQ2nrDUO
+ f/dGy6yMa+XoSO4Ouy1E/pdSx8+x+jwdxPmyFqZRT179n9PkWe1DYM96J135tlb1/UGjSlgXE8
+ BAAA=
+X-Change-ID: 20261106-submit-mtdchar-page-chunking-v1-668636b0becd
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ =?utf-8?q?Micha=C5=82_K=C4=99pie=C5=84?= <kernel@kempniu.pl>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev
 
-Hey all,
+MEMREAD and MEMWRITE split requests into bounded data and OOB buffers.
+Their chunk lengths and flash-address updates must keep both streams
+associated with the same pages.
 
-I wanted to provide further justification and testing feedback for this
-patch.
+An intermediate read can consume OOB from pages beyond its data chunk.
+OOB-only requests do not advance the flash address between chunks, while
+a buffer ending within a page's OOB can leave the next operation starting
+at the wrong page. When the OOB buffer is the limiting factor, the data
+chunk must stop at the same page boundary.
 
-This has been tested in an environment facing issues with packets > 1473
-bytes.
+The OOB-limited case was found while testing a proposed BootROM-format
+MTD view with 1024 data bytes and 1152 OOB bytes per page. A 64-page
+request has 65536 data bytes and 73728 OOB bytes, but the original
+65536-byte buffer limit lets the first operation consume all the data
+while transferring only part of the OOB.
 
-Prior to this potential commit, when bridge-nf-call-iptables=1 and
-net.bridge.bridge-nf-filter-vlan-tagged=1 are set, the first returning
-fragment was untagged, while subsequent fragments contained an 802.1Q
-tag.
+First simplify the page-capacity calculation, then bound OOB in
+intermediate reads to their data pages. Keep non-final OOB chunks
+page-aligned and limit their accompanying data. Finish any remaining OOB
+as OOB-only operations once the data is exhausted, including when the
+last data fragment ends partway through a page. Advance by the pages
+consumed by either stream and limit OOB-only writes to one page per call
+for raw NAND.
 
-Since the IPv4 fragments are forwarded through an untagged bridge port,
-they must be transmitted without 802.1Q tags so the destination
-namespace can successfully reassemble the packets.
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 
-This proposed commit solves that issue and we observed no issues during
-testing with this change.
+---
+Changes in v3:
+- Rebase on mtd/next and preserve the per-chunk MEMREAD statistics
+  initialization in patch 4.
+- Link to v2: https://patch.msgid.link/20261108-submit-mtdchar-page-chunking-v1-v2-0-838cf8934ba6@gmail.com
 
-Tested-by: Thomas Walsh <thwalsh@redhat.com>
+Changes in v2:
+- Add a fourth patch to finish requests whose OOB extends past the data,
+  following Sashiko's review of patch 3.
+- Switch to OOB-only operations once the data runs out, including when
+  the original non-NULL data buffer has zero remaining length.
+- Advance beyond the final data page when OOB was consumed there, and
+  keep raw-NAND OOB-only writes to one page per backend operation.
+- Link to v1: https://patch.msgid.link/20261106-submit-mtdchar-page-chunking-v1-v1-0-2973a03531bc@gmail.com
+
+---
+James Hilliard (4):
+      mtdchar: calculate OOB capacity from the starting column
+      mtdchar: bound OOB reads to the data in intermediate chunks
+      mtdchar: keep OOB chunks aligned with their data pages
+      mtdchar: finish OOB transfers after the data runs out
+
+ drivers/mtd/mtdchar.c | 82 +++++++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 67 insertions(+), 15 deletions(-)
+---
+base-commit: 4e5457fcbc14d21e7c004c3159e78fc63838029e
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git mtd/next
+change-id: 20261106-submit-mtdchar-page-chunking-v1-668636b0becd
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
+
