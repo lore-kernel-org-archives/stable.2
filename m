@@ -1,66 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379273;
-	b=X1jhq164Y0gStcZ0Fjjt+GmG1mgH+3UyVFJXbs2JgYMZFOpkJEAXp/rzhqDfdMR7m9b0
-	 7itky8U9vFTxH+VbUCQwgvQzSoedtFKrBjiLxdePATghSEYHJSJj1AJBS0YuPNE7gwZ+o
-	 52yilZU5M+ho1Ocx5eaT9zwU2le7aSldGcTSTKkwAJouS3DFjh4aBnmG/Qsa/NsbwtrZs
-	 zgkAikOiCBGue3/u4rpVmoObi7OKykdjPuzOLav7eVXOoqpQnpm8bAwwBjp3MY4IRtUO2
-	 pUt70A4sSuEWtQamsvaS+wn7Gc17cr3WYUndDFjFKIQAMgFDK/squrlQO+kR30cUkbw==
+	t=1796379275;
+	b=kz5BwNlm0+xyHnC+qbmAbyeTLdiH5fNFMZfIHtCBgiHd+rnoUbDzu5NMfxBQAFzxq1sn
+	 U+6PxrpPciKI7OwN71pISGz6NmUh5xEMTMdO+Uvkjx0G801Pxfu3xLpDFctp4rqpA+mMA
+	 A/X0ysQpYqzmzMgj/mT97jG3mCfF02NWL5wLIy5C08HY0cafs06Lhi3F/v1t8TMHD4rfb
+	 rRNvPim82BLERtLTBOCr7/G2e4gioyr60+nar/5KmpDnlhuq04n53Y5+Lgx37jXRaAc3w
+	 XF8AaW59gfRafSuGdyHrR8hs9sYAZYR9F6X+avlHxQY0XtcT7E6pyqKEFSXQdXeDlDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379273;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=eKzf+r9zPwFfm/hNdAAfADxKBFoPZPEqlFdF7apl4PQ=;
-	b=k9skUTrnJllvZM7nu2GKSP0Y1x8oRO6zh/5VlieXlBPDyClKPO4E6Zyq9s2/SWR/aeuH
-	 Zyh+5ZVBX5YCnY0ho0rZPcv+oV4f8ZnzP0jwR3akGAvaqO/KHKPlPId6Ow/TkAtYu0aNJ
-	 9iGBS695f055SAn63wgOO/M+D+uWU5fMA6x6VUMrcIh9h2g86YUBXvhXwM063J0acDk2B
-	 NbqaJzaSwW4PYFllJxmHNnGi5y5a4nmFEXgXqsiCPv/ByLfzzOel6fnJoDf1RxrSPCMVz
-	 sdLoWDrKPSxnuStXD2VDdZY667z1KEWv9KIsqcsj12tei5vU71KywKGmEAOFnYJpHZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379275;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=EVhf1sL/yfLNF8Z8WLMyOptxvE7LUqzN/70Ahyk+1NU=;
+	b=yR1fTm/hzSItpvuURmuVqYqoVWCPj6vqRbzH3rAeLcUqrk4zqVYfRRC5w5Uq23BDejcE
+	 e0tg7PBw9kq1DSYVpvtu8mMfieiEOTEEKVmDe4kaTlSGFX+ja2UyXSbiPHZfZFSCtnIza
+	 PNkTbsxJYsdqjHbxQzLDQyjPHDstT4NAFTGgV/BVikSuaSjb6YTiKpHjWsLtee5IDmhKO
+	 cH2VPbrIQQpVtK5A0tuMxddJUN/B2xZbKwNR0hpxOYz3JwjbQf80UfpqR1WQM4cBRcL9k
+	 7Bryv1UxcEplmEhb62jp26KTFm4ilaL5xZVJi2rGc2mxTh6cqJ0lqY9P8t2LUB54zoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b="qa5gm/63";
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbKqmHHv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF242606A322;
-	Fri,  4 Dec 2026 10:14:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF242606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69EF4606A32D;
+	Fri,  4 Dec 2026 10:14:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=qa5gm/63
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=eKzf+r9zPwFfm/hNdAAfADxKBFoPZPEqlFdF7apl4PQ=; b=qa5gm/63mhXoByWMNEEq/jpEqN
-	N0RpcpiQdqzYTVTCRjfzgMd/Fn8Wv9n7awAmIW+R296HqrIXhBlBHlkGYeAEXH1l5+2cvM+rG7RqO
-	knCfMG5tdnC8zfpgyWfz4funa7OQzolJOrzfqh0smu9lan+mTXp613i5Kq65jJPFceV7eclChZ2fq
-	nnnZzP+eFANUbRACTAPVYTw4w829s8xZrrTa9uI9o44bv/ybiWBXs3bFx0cmdNBRQpeZ0AkU/4KK1
-	JEmHaYL+nQ56+cnpaU72RMyf1WG5jHE2+wq7zNW3DLGu4AAjK3hWjdKQnXgNDdiLgfxommjI6iglR
-	9jkTBrYg==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Lee Jones <lee@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Thomas Abraham <thomas.ab@samsung.com>,
- Doug Anderson <dianders@chromium.org>, linux-clk@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Jerome Brunet <jbrunet@baylibre.com>
-Subject:
- Re: [PATCH 05/10] clk: rockchip: cpu: Allocate rate_table before registering
- notifier
-Date: Fri, 04 Dec 2026 11:14:10 +0100
-Message-ID: <010ICbrATgGeRZaQVEZmbA@sntech.de>
-In-Reply-To: <179623822878.3767986.14190863098513127419.b4-reply@b4>
-References:
- <20261127192620.3443537-1-lee@kernel.org>
- <20261130145138.GB90630@joneslee-mac.roam.internal>
- <179623822878.3767986.14190863098513127419.b4-reply@b4>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbKqmHHv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9871F000C2;
+	Fri,  4 Dec 2026 10:14:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796379275;
+	bh=EVhf1sL/yfLNF8Z8WLMyOptxvE7LUqzN/70Ahyk+1NU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=nbKqmHHvdyHHe93juTvF3DsHOBGz/oeTmJl4WOx2R5cCH8/O7QV8OWiZcxqHU4lw4
+	 QFRhOqXWSXBcVDXlNIROMArh2w6NqGOwf9xFJMICmuINSJOPgiV7PZc2CFKyUYO9yZ
+	 4KSfJfTgqftu4jpYZDII6sZlIs/Fk0k23luMWQi4=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Pin-yen Lin <treapking@google.com>,
+	Joshua Washington <joshwash@google.com>,
+	Jordan Rhee <jordanrhee@google.com>,
+	Harshitha Ramamurthy <hramamurthy@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 007/742] gve: Block invalid ring sizes when device options are 0
+Date: Fri,  4 Dec 2026 18:57:51 +0900
+Message-ID: <20261204100635.238925515@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
+References: <20261204100635.034361255@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,36 +65,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Jerome,
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-Am Mittwoch, 2. Dezember 2026, 20:03:48 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Jerome Brunet:
-> On 2026-11-30 14:51:38+00:00, Lee Jones wrote:
-> > On Sun, 29 Nov 2026, Heiko Stuebner wrote:
-> >=20
-> > > Am Freitag, 27. November 2026, 20:25:29 Mitteleurop=C3=A4ische Normal=
-zeit schrieb Lee Jones:
-> > >=20
-> > > nothing against this patch, but it's interesting that sashiko did not
-> > > notice that rockchip_clk_register_cpuclk_multi_pll() has a similar
-> > > pattern?
->=20
-> Those and the other pre-existing issues can addressed with followups.
-> The rockchip changes are the only one that would normally go through a su=
-btree.
->=20
-> Heiko do you prefer to handle these 2 changes yourself ? it might be best=
- if you
-> have other changes for us in this cycle. Otherwise I can pick this up dir=
-ectly.
+------------------
 
-Yeah, I agree with that (follow up patches) and do plan to apply this
-patch myself, as there are more clock changes pending too.
+From: Pin-yen Lin <treapking@google.com>
 
+[ Upstream commit edc9a730ad3c98662047a76db2d7f26ea4350b2e ]
 
-Heiko
+On older device versions, minimum ring sizes in the device option are
+reported as 0. The driver imports these 0 values, allowing userspace
+(`ethtool -G`) to request invalidly small ring sizes.
+
+This issue was discovered and actually triggered by the
+drivers/net/ring_reconfig.py selftest (ringparam test case). Halving the
+ring size down to 1 triggered a kernel NULL pointer dereference in
+gve_tx_alloc_rings_dqo():
+
+  BUG: kernel NULL pointer dereference, address: 0000000000000002
+  RIP: 0010:gve_tx_alloc_rings_dqo+0x1c4/0x510 [gve]
+  Call Trace:
+   <TASK>
+   gve_queues_mem_alloc+0x29/0xa0 [gve]
+   gve_adjust_config+0x1b/0x140 [gve]
+   gve_set_ringparam+0x1f4/0x250 [gve]
+   ethnl_set_rings+0x260/0x440
+   ...
+
+Fix this by falling back to the driver's default minimum ring sizes
+(GVE_DEFAULT_MIN_RX_RING_SIZE and GVE_DEFAULT_MIN_TX_RING_SIZE) whenever
+the device option reports minimum ring sizes as 0.
+The device reports either both minimum ring sizes or neither, so a
+single fallback for both is sufficient.
+
+This change was tested using the DQO RDA queue format.
+
+Cc: stable@vger.kernel.org
+Fixes: ed4fb326947d ("gve: add support to read ring size ranges from the device")
+Signed-off-by: Pin-yen Lin <treapking@google.com>
+Reviewed-by: Joshua Washington <joshwash@google.com>
+Reviewed-by: Jordan Rhee <jordanrhee@google.com>
+Signed-off-by: Harshitha Ramamurthy <hramamurthy@google.com>
+Link: https://patch.msgid.link/20261109182036.2910559-4-hramamurthy@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/net/ethernet/google/gve/gve_adminq.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/google/gve/gve_adminq.c b/drivers/net/ethernet/google/gve/gve_adminq.c
+index f05f4895f4c74..5e2f91b633350 100644
+--- a/drivers/net/ethernet/google/gve/gve_adminq.c
++++ b/drivers/net/ethernet/google/gve/gve_adminq.c
+@@ -189,7 +189,9 @@ void gve_parse_device_option(struct gve_priv *priv,
+ 		*dev_op_modify_ring = (void *)(option + 1);
+ 
+ 		/* device has not provided min ring size */
+-		if (option_length == GVE_DEVICE_OPTION_NO_MIN_RING_SIZE)
++		if (option_length == GVE_DEVICE_OPTION_NO_MIN_RING_SIZE ||
++		    be16_to_cpu((*dev_op_modify_ring)->min_rx_ring_size) == 0 ||
++		    be16_to_cpu((*dev_op_modify_ring)->min_tx_ring_size) == 0)
+ 			priv->default_min_ring_size = true;
+ 		break;
+ 	case GVE_DEV_OPT_ID_FLOW_STEERING:
+-- 
+2.53.0
+
 
 
