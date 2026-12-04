@@ -1,55 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381084;
-	b=ob2yEFVtwhT1sfk26y0Q89ARfI2EIeyr3MG49RQy5WQYYMuGkJlvDAjWCXfqmz229BFw
-	 wNGg5/74f5u7PjqCgMSeK/QZFSfl+MzaOlpMxk7dC1WXFYrx6eoIFP5hE1piPDpIZFGox
-	 nQeLmEXLn99S16RnYDjSKW1PSV7bqUtdidIgfBCegtDUbJJRnS2ogzvIGu99MDZUxci+1
-	 yeC6EsqFieyGDNuVb8kYEu24CxB5K6UjsXgVKOjzYjLBmPqzbR4GNP1NEjBvSJA5G89jP
-	 sl0Z9cRmdfZjYo6g0Zq4VMkildgolQ/Jx/Sz2roma6zGMsdFPEA+fJ/YAiE9SA2bEXA==
+	t=1796381085;
+	b=j2hZG5oIh+34JKOxLfVkeTLD7tVHXMOdeEq6RC+fxngSqTEYUNWwjruDMr2vpaSGC8Qr
+	 sL1FEOhUg+6srtgbedu8MTb/7axjHHNWW6ftcCRLdlguT4uQd0Yij+DIlLhFILSCGxK1d
+	 FYkQZWlo42FlL2Ht1oqojieqcJyh8uLJ06Z8FP6drW7PoAVH/2nU8+636tOR5JZrSbHyt
+	 E461Q1aQHSSuo0i9r44OHDIMMc+A0XKB+gihQzf051xNicSD+M54rlKJr+6/jQpFzOVrM
+	 7gR6FdQek8zyJaxRPHxcNHE7xW8cvh9dmziWEgXFrYslIwYzD+BAu22B1ojBNM3FEGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381084;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Wb4/bDe9xHxKXFQnePwYlbezFKQ8OAN0aT4uH4zNGGU=;
-	b=H+aR84MY8GDfEhNebqjA3IR7fATocOl/H63SPt7/ULdJS/4nr4+oA6hcHf++QJ3q5qvY
-	 poVSfKg0OEewgcJxmcH5BRxR04gEGGcqleWMSu3/IOkDXPtLhvqzch7W3VO1y9Eqnsc4Q
-	 ftt0BL+omNUGziNzzNDVjNxMisKSAhQ24WcuN4ktJtX6d4pdV+mz3Mfn4uGTJy14+D2G7
-	 CHU5i7ONKlyIfK5BmjNtEmzRXBI1u1xFfvS6aUrRo5Y8GMnO7qATq8AnfSsiuiFEvusU0
-	 tla+z2EJZXKqvuLGPXcXpMwNc4gLvYyVauR5Z2S3iyblGz6mbbSYdcJH8QZCnX1lOMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381085;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=mGFSqGsbJO8hl08JyvrV0D8h/CvY87ZZt6MP5f/wfJA=;
+	b=XL2rBrBNdVEeelEZAwvVQx1XeGC0JerX6GxGMXhZnTIV3N6alGc6XM8lJd3q+udFrdOS
+	 iSTmtCqbrrAXeYF8IAOeTDzSSzlBicPm+7PAXoShq/JYrSLMkm4QXG3TxOznchj/CPw4C
+	 oiccay4QoC7U257aDKIu/E+X1VYeOgIsq1TNVDYsWDoO2wPx3z+7BT7QhTlP0jZr09KCm
+	 UvJNU05bpBLuf+S3b1kpSkUJ/uvier7X44s/C4/Yl8r4mk5ZlJhZQx/kCKeAUiNKt0Umu
+	 bdnLKMnKwc9ECNac0P3RDWtngiow47pU8y1v/F7DK93eqhKpd7Fvu/ljwu0jCaW3LCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.95.204
-Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jCo9f0Is;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D06606A322;
-	Fri,  4 Dec 2026 10:44:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4D06606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout1.hostsharing.net (Postfix) with ESMTPS id 82DD13B8;
-	Fri, 04 Dec 2026 11:44:35 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 70A5B600E47F; Fri,  4 Dec 2026 11:44:35 +0100 (CET)
-Date: Fri, 4 Dec 2026 11:44:35 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: "Ziyou Wang (Lenovo)" <ziyou.dev@foxmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, Brett Creeley <brett.creeley@amd.com>
-Subject: Re: [PATCH v2] PCI/DPC: Increase recovery timeout to 60 seconds
-Message-ID: <axKZk6YJzi-gvlIR@wunner.de>
-References: <20261106082612.1840817-1-ziyou.dev@foxmail.com>
- <tencent_BB887B4DB8D2131AF5026893E0FE567D6D05@qq.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99ABA606A33C;
+	Fri,  4 Dec 2026 10:44:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jCo9f0Is
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E656A1F000C2;
+	Fri,  4 Dec 2026 10:44:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796381085;
+	bh=mGFSqGsbJO8hl08JyvrV0D8h/CvY87ZZt6MP5f/wfJA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jCo9f0IsaBRTbSR4n8K6lU/ul2f7w2aNJpxWN1ikPQfx8hVTrMHhARn855atqixmO
+	 6qr0JUsVPnG3jbkIci5J2e2F2Du7KWQgzdOd7zdlGmGD/8j+7VGQeOryKui98i9VNS
+	 +mwhWkrrdNs1FPfNSMDv8GJJjBcqUOghyCcz7Afk=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Muchun Song <muchun.song@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Dave Hansen <dave.hansen@intel.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@rivosinc.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Alistair Popple <apopple@nvidia.com>
+Subject: [PATCH 7.3 552/742] mm: fix missing page-table destructor in pagetable_free()
+Date: Fri,  4 Dec 2026 19:06:56 +0900
+Message-ID: <20261204100649.818400546@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
+References: <20261204100635.034361255@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,51 +77,133 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <tencent_BB887B4DB8D2131AF5026893E0FE567D6D05@qq.com>
 
-[cc += Brett]
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-On Fri, Nov 06, 2026 at 04:56:55PM +0800, Ziyou Wang (Lenovo) wrote:
-> +++ b/drivers/pci/pci.c
-> @@ -80,7 +80,6 @@ struct pci_pme_device {
->   * limit, but 60 sec ought to be enough for any device to become
->   * responsive.
->   */
-> -#define PCIE_RESET_READY_POLL_MS 60000 /* msec */
+------------------
 
-Please delete the code comment above the #define (since you're
-moving it to drivers/pci/pci.h).
+From: Muchun Song <muchun.song@linux.dev>
 
-> +++ b/drivers/pci/pcie/dpc.c
-> @@ -116,12 +116,13 @@ bool pci_dpc_recovered(struct pci_dev *pdev)
->  		return false;
->  
->  	/*
-> -	 * Need a timeout in case DPC never completes due to failure of
-> -	 * dpc_wait_rp_inactive().  The spec doesn't mandate a time limit,
-> -	 * but reports indicate that DPC completes within 4 seconds.
-> +	 * Wait for DPC recovery completion.  Use PCIE_RESET_READY_POLL_MS
-> +	 * (60s) to match pci_dev_wait() timeout.  Some devices need >5 seconds
-> +	 * to recover after DPC containment.  The 4 second timeout is too short.
->  	 */
+commit 2a700ab992286e1d3893289909ec46569a725257 upstream.
 
-After this patch is applied, nobody will understand "The 4 second
-timeout is too short" unless they dig around in the git history.
+Patch series "mm: Fix page-table teardown during memory hot-remove", v3.
 
-The "(60s)" is problematic because it needs to be updated whenever
-PCIE_RESET_READY_POLL_MS changes.
+Memory hot-remove can free page-table pages allocated through paths with
+different constructor state. Some paths run the page-table constructor,
+while generic sparse-vmemmap population may not. The x86, RISC-V, and
+arm64 teardown paths did not handle that distinction consistently,
+leaving constructor/destructor accounting unbalanced.
 
-pci_dev_wait() doesn't use PCIE_RESET_READY_POLL_MS.
-pci_bridge_wait_for_secondary_bus() does.
+Make pagetable_free() handle any remaining constructor state before
+freeing a page-table page. Callers that already ran pagetable_dtor()
+have cleared that state, so the destructor is not run twice. The RISC-V
+and arm64 fixes then use this common helper for their memory-hot-remove
+paths.
 
-How about a one line change � la:
+The architecture fixes depend on the common MM change in patch 1, so
+this remains a single series. I expect it to go through the MM tree,
+with review or acks from the relevant architecture maintainers.
 
-> -	 * but reports indicate that DPC completes within 4 seconds.
-> +	 * so use the same timeout as pci_bridge_wait_for_secondary_bus().
 
-Thanks,
+This patch (of 4):
 
-Lukas
+Since commit 49f599666420 ("mm: call ctor/dtor for kernel PTEs"),
+pte_alloc_one_kernel() runs the page-table constructor for kernel PTE
+tables.
+
+HVO (HugeTLB Vmemmap Optimization) uses pte_alloc_one_kernel() when
+splitting a PMD. Restoring the vmemmap backing pages does not collapse
+the PTE table, so a later memory hot-remove eventually frees it through
+pagetable_free() on x86-64. That releases the page without running the
+matching destructor and leaves NR_PAGETABLE elevated.
+
+Make pagetable_free() the common free-side primitive for page-table
+pages. It checks PageTable() and runs the destructor only when the
+constructor state is still present. Callers that explicitly ran
+pagetable_dtor() have already cleared PageTable(), so they are not
+destructed twice; pages that never ran a constructor are freed directly.
+
+Link: https://lore.kernel.org/20261023063428.3658761-1-songmuchun@bytedance.com
+Link: https://lore.kernel.org/20261023063428.3658761-2-songmuchun@bytedance.com
+Fixes: 49f599666420 ("mm: call ctor/dtor for kernel PTEs")
+Signed-off-by: Muchun Song <muchun.song@linux.dev>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Kevin Brodsky <kevin.brodsky@arm.com>
+Acked-by: Dave Hansen <dave.hansen@intel.com>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Anshuman Khandual <anshuman.khandual@arm.com>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Paul Walmsley <pjw@kernel.org>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>
+Cc: Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>
+Cc: Björn Töpel <bjorn@rivosinc.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: <stable@vger.kernel.org> # bf9e4e30f353: x86/mm: use pagetable_free()
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ include/linux/mm.h |   37 ++++++++++++++++++++-----------------
+ 1 file changed, 20 insertions(+), 17 deletions(-)
+
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -3816,23 +3816,6 @@ static inline void pagetable_free_kernel
+ 	__pagetable_free(pt);
+ }
+ #endif
+-/**
+- * pagetable_free - Free pagetables
+- * @pt:	The page table descriptor
+- *
+- * pagetable_free frees the memory of all page tables described by a page
+- * table descriptor and the memory for the descriptor itself.
+- */
+-static inline void pagetable_free(struct ptdesc *pt)
+-{
+-	if (ptdesc_test_kernel(pt)) {
+-		ptdesc_clear_kernel(pt);
+-		pagetable_free_kernel(pt);
+-	} else {
+-		__pagetable_free(pt);
+-	}
+-}
+-
+ #if defined(CONFIG_SPLIT_PTE_PTLOCKS)
+ #if ALLOC_SPLIT_PTLOCKS
+ void __init ptlock_cache_init(void);
+@@ -3925,6 +3908,26 @@ static inline void pagetable_dtor(struct
+ 	lruvec_stat_sub_folio(folio, NR_PAGETABLE);
+ }
+ 
++/**
++ * pagetable_free - Free pagetables
++ * @pt:	The page table descriptor
++ *
++ * pagetable_free frees the memory of all page tables described by a page
++ * table descriptor and the memory for the descriptor itself.
++ */
++static inline void pagetable_free(struct ptdesc *pt)
++{
++	if (PageTable(ptdesc_page(pt)))
++		pagetable_dtor(pt);
++
++	if (ptdesc_test_kernel(pt)) {
++		ptdesc_clear_kernel(pt);
++		pagetable_free_kernel(pt);
++	} else {
++		__pagetable_free(pt);
++	}
++}
++
+ static inline void pagetable_dtor_free(struct ptdesc *ptdesc)
+ {
+ 	pagetable_dtor(ptdesc);
+
+
