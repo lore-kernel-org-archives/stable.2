@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385085;
-	b=gAdid6FYvmCHsuI4vcsDG7bU6k3gP3nwjFKH6vSQ3wXIeTb3k9vx3Nzdcl41XJf8OzxG
-	 I300jKlGqgePjOCpplIK7nm7/aEuZDsDEJuf8nnjCkqsQ7BBx9lN3vcD9mqGkI2vUF6K3
-	 T6pMw3NbCe8kTHnXbnP3vzjD/xUhNCNXLf+6hy/Er6qYs2Pt+LFak3l2j/OCGdrzfKl1q
-	 SqmXKpJVjY7rFQ1Eq2t4gyBvN2oOsw9+aPYJnFxOwD1+50MgG7kHxZIfeAeNFeF5e8nRj
-	 W7Cf9DH+RRDmWfr3+IyU7sINL3crvSzTmqV2cKKcUD6E0CqTZekENIh3pX6NeTjaLig==
+	t=1796385088;
+	b=RzP2I5nJlGNJEHUl982IhmDCwrdtNdr+rxIiVmumT7DXhZ4aUD7PQ1ys6OiWWiOqlGOa
+	 pnaoqr4pTuvqkvHPPBQ0EvCRCdBvSuOayJ6m1eBOYyuFVn/h6dcVVOdT8Y69OcFh6WLz/
+	 hkMBBltSgPiWGHQrtcMMmlIrjOtaWHQv9/VHNd0zDN9kSwS84S/oQ5TzAVjtBTa3ShYkg
+	 cf0z9ZfZr4udaRAo9aClxj2HF4lXa98ufqpg/uH64f86FNFpCOGUPS4qmdrr9HNkKVtGI
+	 l5BIsj2AacPpOUuRhtM8ZiNxs+xFYiYx/uWP7dP5exNU1u4QIlaNMEWFNECOBJLj1hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385088;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=o/g+jDReekdDwB9+1ZNoyMAWSovCRHCkN1iXj5zBo78=;
-	b=wwPowW+kusHtjnJsFni2adj2hsjMDwYHyc6rL/2SSJlk0RLQFoXQBc7OMVEAjQWipsgR
-	 Sxa5KhXUgkzBvkNSUdTgDga8AFCNBg4wRkmnjp0lCP3IwDxT1jZ9NxS2DDqe3UWAp8LOu
-	 ZJvPBoPqAw/nPHM4/vjQhuW0YWTgZID67C3lPL5pz0JyEGgJvYN95UmsR69bcpS5rufw2
-	 AvhQ9UaYWjFYHn4ntbsBGyqcJe6Si3C/6lY50gbkM4SC0zs5ZnS4+3mCABJlSIaoR+o0x
-	 t2h8V5E+hJikEVjk1q9y47/DUYgBc6EOm33RykegrE09bBvXQNB8v0CgkCUUZHtt9Eg==
+	bh=lE3HONDI/g0rzJg4lyDVRR9jFeFC36Xoe15kDcIWsDI=;
+	b=hhIKIP6dQy0oTAJCKMyabJxzOPgspPXwisbpKmqjKrSovQF6uk8SGQWWnEDsLqiVWFMR
+	 qXEc7bPedgRSdAY/Dr7LnMY45gcZ10WQRbDaeQ1Cc6yXF2WsZPb+jAMi8q3AV791iYURH
+	 ftNAmILWcBp1usk9tpJV4ov8uFQjXZLQM/4SsGw53qPeJzyf8Eb/NGr2RbL6V8MmiM5DG
+	 VcdRqiKSGOhSAj8KHFvrOXS3GBc2bU7Faj8Pj77Igk9zGL7vJyQ72CNW7kjHUsEbPYi20
+	 XzW1wE52/roWLaoBHauZoP4RKUVWxm2JhQ1cwwl8L724iTqOqYbpRX1Rna22LfGOpeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OELbXQqN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rpL7I9Hv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C5CA606A32D;
-	Fri,  4 Dec 2026 11:51:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20712606A322;
+	Fri,  4 Dec 2026 11:51:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OELbXQqN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53461F0093A;
-	Fri,  4 Dec 2026 11:51:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rpL7I9Hv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B7C71F000CE;
+	Fri,  4 Dec 2026 11:51:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385085;
-	bh=o/g+jDReekdDwB9+1ZNoyMAWSovCRHCkN1iXj5zBo78=;
+	s=korg; t=1796385088;
+	bh=lE3HONDI/g0rzJg4lyDVRR9jFeFC36Xoe15kDcIWsDI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OELbXQqNPq2DrrOJU8fPSNHJBhnDP4jGnz2WGLhV1xbe3NvC196cJ1GP4Z3iuWddo
-	 V2BLJq9JZtzQng2gVM1rV0N1+x2vE6xdBlr1ldzw2AXBEbiREvwpHJvUms2n2313TF
-	 sCB1FSxqfq5eJd4m1BFpnLuW5YebPGVtv/7SGH1k=
+	b=rpL7I9HvcCV4l7oGc6s2EWFMiRPvQHjYgbx3QMT4nvJE4lsz3TCl4czzo2F/W9LCB
+	 oHizbrD3iea/qVc+GcNu254U+DxU2O9jGjcElQfCbOdR9f2eFEdM5SlmNdVDQ9Zloz
+	 folqFicOXxyqxHFPOT2RO+L1H94VzLxDXW4/zDGA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Frank Li <Frank.li@oss.nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
 	Linus Walleij <linusw@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0372/1167] dmaengine: ste_dma40: Fix cyclic transfer residue
-Date: Fri,  4 Dec 2026 18:56:39 +0900
-Message-ID: <20261204100711.685897717@linuxfoundation.org>
+Subject: [PATCH 6.6 0373/1167] dmaengine: ste_dma40: Recover coalesced cyclic callbacks
+Date: Fri,  4 Dec 2026 18:56:40 +0900
+Message-ID: <20261204100711.713651730@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -72,236 +71,172 @@ Content-Transfer-Encoding: 8bit
 
 From: Linus Walleij <linusw@kernel.org>
 
-[ Upstream commit c80edceff29ee212987c2d2c851b2cb2eb4b477a ]
+[ Upstream commit db28400d92cd97005065dad230b8a5d72ab121cb ]
 
-DMA40 reads residue from the element count of the currently active LLI.
-For a cyclic transfer this reports at most one period, not the bytes
-remaining until the cyclic buffer wraps.
+DMA40 has one terminal-count status bit per channel, so cyclic period
+interrupts can coalesce.
 
-Once DMA40 advertises burst granularity, DMAengine PCM uses this residue
-directly. For a four-period PCM buffer it consequently reports the
-hardware pointer near three periods after every period interrupt. ALSA
-eventually stops playback with -EIO although DMA period callbacks
-continue.
+Use the memory-side pointer displacement to queue the minimum observable
+number of callbacks. If sampling fails, queue one callback and invalidate
+the saved position; the next successful sample resynchronizes without
+recounting it.
 
-Calculate cyclic residue from the current memory-side hardware pointer
-instead. Read the destination pointer for capture and the source pointer
-for playback. Sample the split logical channel pointer coherently and
-retain the last valid residue during relink transitions.
+The pointer is modulo the cyclic buffer: a displacement of d periods can
+mean d plus n complete iterations of the buffer. Report d, so the driver
+could have missed n iterations of the buffer; DMA40 has no counter to
+recover them. For an unchanged pointer, report one callback rather than
+risk a spurious full-buffer burst.
 
-Make at most three residue sampling attempts: one initial read plus two
-retries. The retries let transient split-register updates or LLI relink
-windows settle, while the limit prevents unbounded polling if hardware does
-not yield a valid pointer.
+This condition has not been seen in practice and is only a product of
+review comments that the buffer can miss interrupts.
 
-This avoids counting terminal-count interrupts, which races with hardware
-advancing to the next LLI and cannot account for coalesced interrupt
-status. Also reject cyclic periods that expand into multiple LLIs because
-logical cyclic LLIs each request a terminal-count interrupt and would
-generate more than one callback per period.
+The preceding cyclic-residue fix ensures that every cyclic period fits in
+one LLI, so each boundary corresponds to one client callback.
 
-Reject invalid cyclic geometries before dividing or constructing the
-scatterlist as well.
-
-Reported-by: Frank Li <Frank.li@oss.nxp.com>
-Closes: https://lore.kernel.org/dmaengine/aq2wIPJW6viUxyy9@SMW015318/
-Fixes: 15c606686541 ("dmaengine: ste_dma40: indicate granularity on channels")
+Fixes: 0c842b551063 ("dma40: cyclic xfer support")
 Assisted-by: LLM
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20260927-dma40-fixes-v7-2-89f595e8851d@kernel.org
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260927-dma40-fixes-v7-3-89f595e8851d@kernel.org
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
-[ sashal: Replaced kzalloc_objs() with kcalloc() in dma40_prep_dma_cyclic() because kzalloc_objs() doesn't exist in this tree; the rest matches upstream apart from line offsets. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/dma/ste_dma40.c | 106 ++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 101 insertions(+), 5 deletions(-)
+ drivers/dma/ste_dma40.c | 69 ++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 68 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/dma/ste_dma40.c b/drivers/dma/ste_dma40.c
-index 49d1e907b3437..9e13b97fbc86e 100644
+index 9e13b97fbc86e..b645d83d0306b 100644
 --- a/drivers/dma/ste_dma40.c
 +++ b/drivers/dma/ste_dma40.c
-@@ -71,6 +71,9 @@ struct stedma40_platform_data {
- /* Maximum iterations taken before giving up suspending a channel */
- #define D40_SUSPEND_MAX_IT 500
- 
-+/* Maximum attempts to sample a stable cyclic residue position */
-+#define D40_RESIDUE_MAX_ATTEMPTS 3
-+
- /* Milliseconds */
- #define DMA40_AUTOSUSPEND_DELAY	100
- 
-@@ -370,6 +373,9 @@ struct d40_lli_pool {
-  * @lli_len: Number of llis of current descriptor.
-  * @lli_current: Number of transferred llis.
-  * @lcla_alloc: Number of LCLA entries allocated.
-+ * @cyclic_dma_addr: Start address of the cyclic buffer.
-+ * @cyclic_buf_len: Length of the cyclic buffer.
-+ * @cyclic_residue: Last valid cyclic residue sample.
+@@ -376,11 +376,14 @@ struct d40_lli_pool {
+  * @cyclic_dma_addr: Start address of the cyclic buffer.
+  * @cyclic_buf_len: Length of the cyclic buffer.
+  * @cyclic_residue: Last valid cyclic residue sample.
++ * @cyclic_period_len: Length of one cyclic period.
++ * @cyclic_callback_pos: Position after the callbacks already queued.
   * @txd: DMA engine struct. Used for among other things for communication
   * during a transfer.
   * @node: List entry.
-@@ -388,6 +394,9 @@ struct d40_desc {
- 	int				 lli_len;
- 	int				 lli_current;
- 	int				 lcla_alloc;
-+	dma_addr_t			 cyclic_dma_addr;
-+	size_t				 cyclic_buf_len;
-+	size_t				 cyclic_residue;
+  * @is_in_client_list: true if the client owns this descriptor.
+  * @cyclic: true if this is a cyclic job
++ * @cyclic_callback_pos_valid: Whether cyclic_callback_pos is reliable.
+  *
+  * This descriptor is used for both logical and physical transfers.
+  */
+@@ -397,12 +400,15 @@ struct d40_desc {
+ 	dma_addr_t			 cyclic_dma_addr;
+ 	size_t				 cyclic_buf_len;
+ 	size_t				 cyclic_residue;
++	size_t				 cyclic_period_len;
++	size_t				 cyclic_callback_pos;
  
  	struct dma_async_tx_descriptor	 txd;
  	struct list_head		 node;
-@@ -1414,6 +1423,64 @@ static u32 d40_residue(struct d40_chan *d40c)
- 	return num_elt * d40c->dma_cfg.dst_info.data_width;
+ 
+ 	bool				 is_in_client_list;
+ 	bool				 cyclic;
++	bool				 cyclic_callback_pos_valid;
+ };
+ 
+ /**
+@@ -1481,6 +1487,61 @@ static bool d40_cyclic_offset(struct d40_chan *d40c, struct d40_desc *d40d,
+ 	return false;
  }
  
-+static bool d40_current_addr(struct d40_chan *d40c, dma_addr_t *addr)
++static unsigned int d40_cyclic_periods_elapsed(struct d40_chan *d40c,
++					       struct d40_desc *d40d)
 +{
-+	bool dst = d40c->dma_cfg.dir == DMA_DEV_TO_MEM;
-+	void __iomem *high_reg;
-+	void __iomem *low_reg;
-+	u32 low;
-+	u32 high;
-+	u32 check;
-+	int i;
++	size_t current_pos;
++	size_t delta;
++	size_t offset;
++	unsigned int periods;
 +
-+	if (chan_is_physical(d40c)) {
-+		*addr = readl(chan_base(d40c) +
-+			      (dst ? D40_CHAN_REG_SDPTR : D40_CHAN_REG_SSPTR));
-+		return true;
++	if (!d40d->cyclic_period_len)
++		return 1;
++
++	if (!d40_cyclic_offset(d40c, d40d, &offset)) {
++		d40d->cyclic_callback_pos_valid = false;
++		return 1;
 +	}
 +
-+	if (dst) {
-+		low_reg = &d40c->lcpa->lcsp2;
-+		high_reg = &d40c->lcpa->lcsp3;
-+	} else {
-+		low_reg = &d40c->lcpa->lcsp0;
-+		high_reg = &d40c->lcpa->lcsp1;
++	current_pos = rounddown(offset, d40d->cyclic_period_len);
++	if (!d40_residue(d40c) && current_pos != offset)
++		current_pos += d40d->cyclic_period_len;
++	if (current_pos == d40d->cyclic_buf_len)
++		current_pos = 0;
++
++	if (!d40d->cyclic_callback_pos_valid) {
++		/*
++		 * The previous interrupt was reported without a pointer
++		 * sample. Resynchronize without using the stale position,
++		 * which would count that callback again.
++		 */
++		d40d->cyclic_callback_pos = current_pos;
++		d40d->cyclic_callback_pos_valid = true;
++		return 1;
 +	}
 +
-+	for (i = 0; i < D40_RESIDUE_MAX_ATTEMPTS; i++) {
-+		high = readl(high_reg) & D40_MEM_LCSP1_SPTR_MASK;
-+		low = readl(low_reg) & D40_MEM_LCSP0_SPTR_MASK;
-+		check = readl(high_reg) & D40_MEM_LCSP1_SPTR_MASK;
-+		if (high == check) {
-+			*addr = low | high;
-+			return true;
-+		}
++	/*
++	 * The pointer wraps with the cyclic buffer, so its displacement is
++	 * only the minimum number of elapsed periods. Complete buffer laps
++	 * are not observable.
++	 */
++	delta = (current_pos + d40d->cyclic_buf_len -
++		 d40d->cyclic_callback_pos) % d40d->cyclic_buf_len;
++	periods = delta / d40d->cyclic_period_len;
++	if (!periods) {
++		/*
++		 * The TC status is a single latched bit. An unchanged pointer
++		 * cannot distinguish a complete lap from a repeated interrupt,
++		 * so do not amplify it into a buffer's worth of callbacks.
++		 */
++		periods = 1;
 +	}
 +
-+	return false;
-+}
++	d40d->cyclic_callback_pos = current_pos;
 +
-+static bool d40_cyclic_offset(struct d40_chan *d40c, struct d40_desc *d40d,
-+			      size_t *offset)
-+{
-+	dma_addr_t current_addr;
-+	dma_addr_t current_offset;
-+	int i;
-+
-+	for (i = 0; i < D40_RESIDUE_MAX_ATTEMPTS; i++) {
-+		if (!d40_current_addr(d40c, &current_addr))
-+			continue;
-+
-+		current_offset = current_addr - d40d->cyclic_dma_addr;
-+		if (current_offset <= d40d->cyclic_buf_len) {
-+			*offset = current_offset;
-+			return true;
-+		}
-+	}
-+
-+	return false;
++	return periods;
 +}
 +
  static bool d40_tx_is_linked(struct d40_chan *d40c)
  {
  	bool is_link;
-@@ -2204,15 +2271,26 @@ static bool d40_is_paused(struct d40_chan *d40c)
+@@ -1628,6 +1689,7 @@ static struct d40_desc *d40_queue_start(struct d40_chan *d40c)
+ static void dma_tc_handle(struct d40_chan *d40c)
+ {
+ 	struct d40_desc *d40d;
++	unsigned int callbacks = 1;
+ 
+ 	/* Get first active entry from list */
+ 	d40d = d40_first_active_get(d40c);
+@@ -1652,6 +1714,8 @@ static void dma_tc_handle(struct d40_chan *d40c)
+ 			if (d40d->lli_current == d40d->lli_len)
+ 				d40d->lli_current = 0;
+ 		}
++
++		callbacks = d40_cyclic_periods_elapsed(d40c, d40d);
+ 	} else {
+ 		d40_lcla_free_all(d40c, d40d);
+ 
+@@ -1672,7 +1736,7 @@ static void dma_tc_handle(struct d40_chan *d40c)
+ 		}
+ 	}
+ 
+-	d40c->pending_tx++;
++	d40c->pending_tx += callbacks;
+ 	tasklet_schedule(&d40c->tasklet);
  
  }
- 
--static u32 stedma40_residue(struct dma_chan *chan)
-+static u32 stedma40_residue(struct dma_chan *chan, dma_cookie_t cookie)
- {
- 	struct d40_chan *d40c =
- 		container_of(chan, struct d40_chan, chan);
-+	struct d40_desc *d40d;
-+	size_t offset;
- 	u32 bytes_left;
- 	unsigned long flags;
- 
- 	spin_lock_irqsave(&d40c->lock, flags);
--	bytes_left = d40_residue(d40c);
-+	d40d = d40_first_active_get(d40c);
-+	if (d40d && d40d->txd.cookie == cookie && d40d->cyclic &&
-+	    d40d->cyclic_buf_len) {
-+		if (d40_cyclic_offset(d40c, d40d, &offset))
-+			d40d->cyclic_residue = d40d->cyclic_buf_len - offset;
-+		bytes_left = d40d->cyclic_residue;
-+	} else {
-+		bytes_left = d40_residue(d40c);
-+	}
-+
- 	spin_unlock_irqrestore(&d40c->lock, flags);
- 
- 	return bytes_left;
-@@ -2348,8 +2426,13 @@ d40_prep_sg(struct dma_chan *dchan, struct scatterlist *sg_src,
- 	if (desc == NULL)
- 		goto unlock;
- 
--	if (sg_next(&sg_src[sg_len - 1]) == sg_src)
-+	if (sg_next(&sg_src[sg_len - 1]) == sg_src) {
- 		desc->cyclic = true;
-+		if (desc->lli_len != sg_len) {
-+			chan_err(chan, "Cyclic periods must fit in one LLI\n");
-+			goto free_desc;
-+		}
-+	}
- 
- 	src_dev_addr = 0;
- 	dst_dev_addr = 0;
-@@ -2632,11 +2715,18 @@ dma40_prep_dma_cyclic(struct dma_chan *chan, dma_addr_t dma_addr,
- 		     size_t buf_len, size_t period_len,
- 		     enum dma_transfer_direction direction, unsigned long flags)
- {
--	unsigned int periods = buf_len / period_len;
-+	unsigned int periods;
- 	struct dma_async_tx_descriptor *txd;
-+	struct d40_desc *desc;
- 	struct scatterlist *sg;
-+	dma_addr_t buf_addr = dma_addr;
- 	int i;
- 
-+	if (!buf_len || !period_len || buf_len % period_len)
-+		return NULL;
-+
-+	periods = buf_len / period_len;
-+
- 	sg = kcalloc(periods + 1, sizeof(struct scatterlist), GFP_NOWAIT);
- 	if (!sg)
- 		return NULL;
-@@ -2651,6 +2741,12 @@ dma40_prep_dma_cyclic(struct dma_chan *chan, dma_addr_t dma_addr,
- 
- 	txd = d40_prep_sg(chan, sg, sg, periods, direction,
- 			  DMA_PREP_INTERRUPT);
-+	if (txd) {
-+		desc = container_of(txd, struct d40_desc, txd);
-+		desc->cyclic_dma_addr = buf_addr;
-+		desc->cyclic_buf_len = buf_len;
-+		desc->cyclic_residue = buf_len;
-+	}
+@@ -2746,6 +2810,9 @@ dma40_prep_dma_cyclic(struct dma_chan *chan, dma_addr_t dma_addr,
+ 		desc->cyclic_dma_addr = buf_addr;
+ 		desc->cyclic_buf_len = buf_len;
+ 		desc->cyclic_residue = buf_len;
++		desc->cyclic_period_len = period_len;
++		desc->cyclic_callback_pos = 0;
++		desc->cyclic_callback_pos_valid = true;
+ 	}
  
  	kfree(sg);
- 
-@@ -2671,7 +2767,7 @@ static enum dma_status d40_tx_status(struct dma_chan *chan,
- 
- 	ret = dma_cookie_status(chan, cookie, txstate);
- 	if (ret != DMA_COMPLETE && txstate)
--		dma_set_residue(txstate, stedma40_residue(chan));
-+		dma_set_residue(txstate, stedma40_residue(chan, cookie));
- 
- 	if (d40_is_paused(d40c))
- 		ret = DMA_PAUSED;
 -- 
 2.53.0
 
