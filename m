@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413799;
-	b=eCJN/dglaJLN7Sy64ew85NRDJlxkPFWUqI043PmUo3K2PNMgwMVYHjaCX9/Wf66GeTk/
-	 6S7SBHa7c+feArYsjbQUIeEu9V65GQ984B2zkeQX9ELKga7syZWcSyyvAdN/J8kCBi9zh
-	 33j+n31/jlTnxFjWQTHxbYYZeYcDpyqeWYqP8EWOiDhHzoLN20ghfukmfHBRSOBfqs0eq
-	 v9ZRN0pV+0zqICmrEbmSuQUOu02Fjn3p1pXsBB0ux9/6J6oxzcOwjXOy3VrOhVoRoGs57
-	 wLrZPSgIbHPvJ0smv3ZFpO2vXP7ywFtszZxvi0sZJ5Ffm1klhb0rkvK7IsZhWxxPu8Q==
+	t=1796413800;
+	b=OrQ+T4qF3BDJlWe5yEbYlXT+sgcx9c44G7bKQmeZ+QMfDHJ6dLoAjCjQ96Ne89odeA1M
+	 p/QdLkSysAYDqdq+TtCavF+HsbJX3X98flRfZcYRyD/7AhGwiZXAWTPpU1Bnea4Wp13Nc
+	 GttMRCnRmefpvhLdLsgQiAYAEcss0p8xw3MwdcTgLKTxDesLMd1qMnsoHepI09HujZEHQ
+	 iD9P7TReX5hP2v3EdT9CgBPAI3ByRgSA1uOWobs3qM+BA1O6pCNvz5ti8nO5NDQMRR/oR
+	 rmJrsayZbD468YJ+Us8yGfi8u8m4Qtn/tM1TAYJCUg8UuxLNPdjEIbFQce5xjMhgG2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413799;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413800;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QFkdA9u6+RSeAhBE18AWE0I9uNv1ZHDQqULm6ytwsCU=;
-	b=iyRoMpYeicOqM3e0y2FbT+nEsN6L7mNE1LdrzDfkoAvde9C8lJA97q4G788tE4IFpBUR
-	 tJT1aTjKOX9fdzDi7dQ93kGqYu3s2QRKevR3k2h+ni87p+EY2odvx+S1Vrwr2f2QnNA4a
-	 ClmPNzyOJmGZNCftoh/h0CknHiFwHQbh7HRUdOtZuJdcnSOW4SvzclSVqsoWxLGTnsvcR
-	 ruHgEibIfsQT+Cba10zQv8yGC5r8RWkax2NLuGjzMS/D5Taq/cg703G3xRW6uzRwW3Gxz
-	 ovEIBYl6PE1MrVQwc2g6QCRjviDULAHdC4eBE6Hnn++T8c4lsdCrl4Usx38jidatEfQ==
+	bh=zFPeGBgAiexV/3/wWqhlJrbTdImoimHwKQ80Id7/2RQ=;
+	b=kwCxAFP4QiuLClofySNsAAFOHVv7DbHG949JKAEL52dasff9F19pOqgvMA8+OLPwJmWl
+	 B+v1kA6Zu+KiU2Xp9LtQ3pceG36VmaM5iSoHGHBgS3HbXHLhyOhYGk4GuRJ3u9o1c8ztM
+	 BKkzxWmv8IrhfB8LujpsOnsguq2xp4TBBjqNxnpKMtqZ5gkEH6XK5Nic2Q+pubtxDzTQk
+	 mKY+TV5n3GeCVnjOTk6lpwbdOVSdS7RXE1KdNtYqKYbBTsa1eOJgsSy2GVutOIs1nGfwQ
+	 IyglRmtYG+x0+rbfjKUmenbv3xCGHipoiGZzyie9hK252dRwl4Erat0Yw3cyht5IgBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgG3gpUH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8vPh0Nh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 146E4606A322;
-	Fri,  4 Dec 2026 19:49:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27418606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 19:50:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgG3gpUH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7436E1F00A06;
-	Fri,  4 Dec 2026 19:49:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8vPh0Nh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 310551F0093B;
+	Fri,  4 Dec 2026 19:49:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413798;
-	bh=QFkdA9u6+RSeAhBE18AWE0I9uNv1ZHDQqULm6ytwsCU=;
+	s=k20260515; t=1796413800;
+	bh=zFPeGBgAiexV/3/wWqhlJrbTdImoimHwKQ80Id7/2RQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KgG3gpUH3cmeUSdQTkJjBLpgxCyWAaJc66pn3hgNYzVBIqw6bIOt3j0K5wBrNQHoQ
-	 kgtKyVgit8/JDZCgVt3VFOjZEKsqvhQjJKcj+aDzf08n6tfExi7t4AgJEAirUtEUzj
-	 EW5WTtixb6ghND1xfiXLAlkMiKilHkrSRX8DLsi41MldJRiij2FlA/892hP/BfAKjX
-	 rYANHOdhz92WWvIfHK8uldFOpBZeN6TMRwISO0aQhBiJBQtTx63KkB6pyHmEndhVzN
-	 9EUOFzUE0s7/efgZZmZU9buGVvArj3x/Doja3Fbb+U8Z4GClfsbNGrEAvtO9H64ndL
-	 7Shi+jO700V6w==
+	b=B8vPh0NhmPXD/kN+byVx9IxFdu7eilRVqmG66zJ3ZBMpeHOOiCqchG3pd2QnS7PS0
+	 d799ZzF5JtXVTB2gNoyeBvJucGNYouHu3GJK0y7PUNGCPbL0otJuDgI0eMuLVUmDb3
+	 O8a/3xvVbjptj1itPEZlMT+I7rWtU570sMBA7KWGwpZPD4EBIsrOA/CJgdFMk1Q+FD
+	 UlMZZs6qL+NEFC7u5zWDxYLgzYtlkSw5icki4c0s8YGQUJ86CvxTBh58mamOuNUnN8
+	 qMYOU1Snv1PMSVzLTmYD3BEQ6hT2pRQtbtjaS9Mki5ua1SkLZ8DxHVWD3vCk8t6o/V
+	 ZSIgGwDhGAF8Q==
 From: Sasha Levin <sashal@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Muchun Song <songmuchun@bytedance.com>,
-	Oscar Salvador <osalvador@suse.de>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org,
-	Jason Baron <jbaron@akamai.com>
-Subject: Re: [REGRESSION] 6.18.y: HugeTLB vmemmap restore leaves stale struct pages since v6.18.51
-Date: Fri,  4 Dec 2026 14:49:41 -0500
-Message-ID: <2026-12-04-1-daily-reply-0001@kernel.org>
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	amd-gfx@lists.freedesktop.org,
+	Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+Subject: Re: [PATCH 7.3,6.18,6.12,6.6,6.1] drm/amdgpu: clear the entire mapping when partially unmapping
+Date: Fri,  4 Dec 2026 14:49:42 -0500
+Message-ID: <2026-12-04-1-daily-reply-0002@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <9F38E45B-A549-43CE-9A17-092603573F87@linux.dev>
-References: <9F38E45B-A549-43CE-9A17-092603573F87@linux.dev>
+In-Reply-To: <20261203210330.1038116-1-cascardo@igalia.com>
+References: <20261203210330.1038116-1-cascardo@igalia.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,12 +63,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Therefore, we do not need c0b495b91a47 or its fix, c7bde43f6daf ("mm/hugetlb_vmemmap:
-> fix incorrect vmemmap restore in rollback"). Commit b1b7c045e808 does not need any
-> additional adaptation after the reverts. Thus, all we need to do is revert the
-> latter two commits.
+> commit 8b899b15cb3f210f476e044760f0208f3182f9a5 upstream.
+>
+> When we partially clear a BO mapping, we only add the partially unmapped
+> region to the freed list.
 
-Queued the reverts for 6.18 and 6.12, thanks.
+Queued for 7.3, 6.18, 6.12, 6.6 and 6.1, thanks.
 
 -- 
 Thanks,
