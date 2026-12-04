@@ -1,49 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400611;
-	b=ZdHAMJ885/kDV4dFPMcggvLDI2ArS+Vnj4MPAtU4X7VRvb4kGWObKy/VU3Nqk8EhpSCc
-	 DOantYtYvNMxIdV7bse1Un8mImLfLgL6ZjXJaVhl9JOeBqJgOgwOdy5qbH4la1wqPGVFO
-	 5I9OL3hFt1myZiw66SN7YES4MjFUdLq508BBcYqWxh3qpTYuOxE4/mdOXjEDnqmrT70yP
-	 Gne1t1JPohEKEkRbhbc/VUamceA0BEbGs2NLEGPSNEC6P9XbwPdddZEG8skdGDux/edsF
-	 MtPfomq/myBC3+liYuFA3Xm+EpGdRODp1+jsdim0rb3i4Vb8NmLV4/Nnr8GmeVnVG/Q==
+	t=1796400656;
+	b=cib7+MN89rx1IpT3dgEnD8BQinm3aqbzgGx+FJkJ9V3/kvBqVHdLGv954GKhvrb4poiP
+	 hRpEF2W9Mn4CBv10JpwyOOHNQCbP7v+GEaZoDANX0G6gkKFO9OnwDzZzdETbxLdvSgIJz
+	 fQhj9/JK85cwNwKy/coJEKkfGcR/e9WcWk8ce3SLTVoUmaBgijuHzclryUquSbI7A+rXp
+	 HbJyTW0YteIUawLClDHOSmpvKQxQ1UMJ+9APrxbXGdJlW7kZhcyGZ9FtCmCGv5FJUmyXG
+	 IYLTpGsTUU18zwPANJM+k+WDvsDHisxQCGPLmNuVpEOYn2p8oU3wqphM6Ew29BLHh4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400611;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=LjLgWzdTflbCjOjoXTy+db1eWvSXZVpnvyj1FZ7XVm0=;
-	b=GvPNlrwilOk1NA3VZskmrihVI+h82Gn9lm9TjK8T9Cr9Y8HCagzlJze2EcH7qvtKB/+G
-	 cqvS3KnkCCVz5V/RnO/qFyiq6rDX8RxbdfKT86k2kSuiiehvgYO77WgvEChbr7Qrw7pDZ
-	 1PS2QS5Vd8NxEzpj6WYkCwwRgfF0mWGwrss8K3f0aHYEkN44yOOtP5FP+ghhVbeVezioi
-	 JnkSPFXZBMhw1PtERtrABIqWISvA0Y56akk7slqBO4deypWnkn6/Lo6mJbi+V+Rca97Zv
-	 HEFQGsGIQwf8t+iHBUTeJd41f8bfWXWNp8ZW8NHZxrWgrH4GfR/ZGSqVo2yXz1KqUwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400656;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=CYNRNCONFwPu+oxDFo1+qhgoLS5s3eJTWl6OueZMVZo=;
+	b=ELw7KGUGPo2bQEaa/xMuXvGJ3trjljgqcCTD+xDqPyOSG4M+5j89+0OVPS10xsBfCkwl
+	 dSw+jXMPC6NvKTM7u7GFnwKqgeCWhB+SqYoeOEzfpvB2f8Hsr/hxNQq6aVHbolgZuTgeR
+	 ktmIlNOFNa0cg5IlmkDmIrdJVD3v5p0X0WBtqoyRBwJrW40uPj7tWv2ZHDr3x1N2CQNuM
+	 bNXro7HMUvdELOkFXgjGYLb7FkcroM9kJJQlDJ/adH3gyK+eJoLCYbO50hlTXzzCGKRZD
+	 axELLAy4W05VwNPk6ZyABkNoXUfjmcZ/05/vZ9A7+lnP+g7NVgyDZlzQAZ4pW4jhvUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjASYIP8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eqfh+kI9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF40606A338;
-	Fri,  4 Dec 2026 16:10:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40DDB606A322;
+	Fri,  4 Dec 2026 16:10:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjASYIP8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A60441F00937;
-	Fri,  4 Dec 2026 16:10:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eqfh+kI9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 318DC1F000C2;
+	Fri,  4 Dec 2026 16:10:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796400611;
-	bh=LjLgWzdTflbCjOjoXTy+db1eWvSXZVpnvyj1FZ7XVm0=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=PjASYIP8g4mjNEQ1pfTTlZflZgeBaEo7Q5DEzlukm7eunhLRGbE7ch35iu2pZ/t0G
-	 fMFggU2lKBAXSAjMiSK9fox8f2wrzKs5P3Y1hF16eeN/55ciaq1WoL6yXjihIC634N
-	 jZZKrEY5/aMd0TNUZs+RsujTuZl2I/siFXNNvRJcZW049+3ButZa2BFoD7/6/GkB21
-	 Zl1D+1trR9hTUjHiTm3S7DsRFGvhbxV7N4mibs2qkdIGBT/MJGb3sNGUzVh1BklwIf
-	 5PBEsz4T+sK//aahjWyySrVxQmKPwfoxxFDIz4nWqkA4EDZB/eogNJX8uECtv1L/ed
-	 gK0BBeBdk8llw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96A863808236;
-	Fri,  4 Dec 2026 16:10:11 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796400655;
+	bh=CYNRNCONFwPu+oxDFo1+qhgoLS5s3eJTWl6OueZMVZo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=eqfh+kI9ZQ9O/mpSnmIcgetlxxJv3BERCHyG0r8CFh2foLl6ptfiIyjtghrORLckM
+	 lVMb2Hn9DCOHtFIxYQMTQatZLne+cNcVpvGEdTQTzPI6DdLRp24XpaqGvmQDm56xAR
+	 T5N7H82uzxUAbKxy77beEMfu3GzEpf3ttKZY3iNw8qpvNp3DB5LaaxXxxZOyMC3kuH
+	 zFl2kujEDe9RGedPYIBOPjVjJA72wRSEZZbPnNbVpofz4HlOes8SD6JNDAgH0CbndQ
+	 ZgK6XGEYHWkRXWATtxIYli8icbx76uSyi7OeBpApeDRm56ctrhH3A4HVKphtPFK/84
+	 6k69XOJYXqMlw==
+From: Miguel Ojeda <ojeda@kernel.org>
+To: gregkh@linuxfoundation.org
+Cc: achill@achill.org,
+	akpm@linux-foundation.org,
+	broonie@kernel.org,
+	conor@kernel.org,
+	f.fainelli@gmail.com,
+	hargar@microsoft.com,
+	jonathanh@nvidia.com,
+	linux-kernel@vger.kernel.org,
+	linux@roeck-us.net,
+	lkft-triage@lists.linaro.org,
+	patches@kernelci.org,
+	patches@lists.linux.dev,
+	pavel@nabladev.com,
+	rwarsow@gmx.de,
+	shuah@kernel.org,
+	sr@sladewatkins.com,
+	stable@vger.kernel.org,
+	sudipm.mukherjee@gmail.com,
+	torvalds@linux-foundation.org,
+	Miguel Ojeda <ojeda@kernel.org>
+Subject: Re: [PATCH 6.12 000/555] 6.12.121-rc1 review
+Date: Fri,  4 Dec 2026 17:10:38 +0100
+Message-ID: <20261204161038.107021-1-ojeda@kernel.org>
+In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
+References: <20261204100603.988357525@linuxfoundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,43 +76,23 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v3] Bluetooth: hci_qca: Reset the in-band sleep state on
- power off
-From: patchwork-bot+bluetooth@kernel.org
-Message-Id: 
- <179640061015.1250723.18422103884077012703.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 16:10:10 +0000
-References: <20261201-bluetooth-hci-qca-ibs-reset-v3-1-87a25a8dc998@pm.me>
-In-Reply-To: <20261201-bluetooth-hci-qca-ibs-reset-v3-1-87a25a8dc998@pm.me>
-To: Birk Skyum <birk.skyum@pm.me>
-Cc: brgl@kernel.org, marcel@holtmann.org, luiz.dentz@gmail.com,
- tvlad744@gmail.com, linux-bluetooth@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
-Hello:
-
-This patch was applied to bluetooth/bluetooth-next.git (master)
-by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
-
-On Tue, 01 Dec 2026 18:29:37 +0100 you wrote:
-> From: Birk Skyum <birk.skyum@pm.me>
+On Fri, 04 Dec 2026 19:00:43 +0900 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
+>
+> This is the start of the stable review cycle for the 6.12.121 release.
+> There are 555 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 > 
-> qca_power_off() cuts the power of the controller but leaves the host
-> side of the in-band sleep (IBS) protocol as it was. tx_ibs_state and
-> rx_ibs_state are initialised in qca_open() only, so a controller that
-> qca_setup() powers on again meets whatever state the last session ended
-> in.
-> 
-> [...]
+> Responses should be made by Sun, 06 Dec 2026 10:04:57 +0000.
+> Anything received after that time might be too late.
 
-Here is the summary with links:
-  - [v3] Bluetooth: hci_qca: Reset the in-band sleep state on power off
-    https://git.kernel.org/bluetooth/bluetooth-next/c/580b036260fe
+Boot-tested under QEMU for Rust x86_64, arm64 and riscv64; built-tested
+for loongarch64:
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Tested-by: Miguel Ojeda <ojeda@kernel.org>
 
+Thanks!
 
+Cheers,
+Miguel
