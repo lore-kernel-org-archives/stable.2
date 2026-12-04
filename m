@@ -1,55 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400899;
-	b=BmC6R9UKu7c6XTcZYGEoAikK3cLAy1kRZqdPC+VAGMi2C1OWSfqGwtJWGbCgrk2rTwMP
-	 E84kj+3MpshPnB8Ty9PapFaFn//hAERoIBqLiOkw2d3XYkE/ROXHWPYTK7XNcldYN9GSM
-	 PNdin1AFBjpry3Ow4JZ74+iL0siIx85d973iU9JMQHZ7PUWjjHhjbMz8gQvg7E2/XsY6D
-	 RM7Ss1vt/ERcV6dNdhHZg5CdJnXUzicauTO+UI54ZA5tJc2/N/6w1REGE0M9JvYCawM+Y
-	 vC9iyQIraSI0qvgYOQbMpiq4VfpGjSdW+0GBIuk61AeHnQgY3aWZ3qdfsp9WamkcTWg==
+	t=1796400930;
+	b=ovuJ+9LKWPtbO/34KDLks0T0jh2UZ2Pbx1x44cSshh6m/fQ6+7CAaaO1cvJsonjvVOKS
+	 Nog8JG3OMmgmrb7LvzokPslNNmcYk8YU46FFtyVCP3Aup4Bn1y7tTvzvS/LeCwi/4u1VS
+	 292kDk9X0+m/EZdWIA6F87NjQ95CkvmKn7aPxkHa3YDgGnsm5X4z/80QQUoLF4el0hui6
+	 cxTOqLqbL2wpoAS31hmdVnyjbwCCZkdBCTVwgusEUxwXvY0zS0pVJhI6FmLf/kwM0a6ae
+	 KlEV+2jjIIvcxvPc+Vv6dVMK8MxwaweXng/wiYR57ewXmA7SnXOe6l8JMPlzheGXJnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400899;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=nolsxlp+VAzurb+5siPUTiReaLnLGqIJjnB0v6BwAqM=;
-	b=UCO+UDKGJdo52HlGhq5dc+ibbkBzzhRiKpPk+AnyyG5Tz9Y8Jn++lrCFU9hJaMkVfaGl
-	 uh/6Z5Xkut7a9yRb+uEnqZ6kKn0mx8i2drBoenPEFovpLqZN/cfB9+xw/bwXa0w9vq4nf
-	 zs6J8IBgIdiuelAX+YuqvCcuhsUQTSs2FKqoI9Cf//HiOo1rfALSq+hSEhlVkDpkFbZiE
-	 N4P9ktMIMZlla8RyIqBvWCd3AFvDzwyVYdc2zfPj/art971B1CQ8lvH4pMEM/BwJqDnJU
-	 n6swDY3Y8b6wAeg7i2H094tEeKqxPt4WwGWADew8lm/aMlDuDtm5z5LrgmJxk3+tDdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400930;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=cr7xXrWXNqEzmd1Mm0JyJmP8g5tO290fb8iFMkiFMQw=;
+	b=YTXBo5G35EupTU6qR/8aknEKrozZa/8xrqRlRFqi/zX9puC32+2LGik3ajZ4y64dwbDB
+	 6Jf5F4VUThX2JbJPr8Wu41viDH+Fb57tRGMZGED/8GAQUstgJ+NgWCYLvIsGKZ0EUGpO1
+	 S6h982NeEVp3yPb9GvpH1gWPL68sYk+KEYJj9qPC88bpiGeBB+iAy3xvVM7Yl2bRoiHYF
+	 ler+RlZ9nYmXNoc0X9vsthNmg5IKjIXWg3VH5jTmFwtbKgnf5wtLCq+o9syr6MggC6Zz3
+	 0OR+XNYa44ZtHT9U9YiDFJSDwdcB6InIhTaOITfdkp3uufk2kk6Bdryzz1pgUqI9IIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9BB64606A322;
-	Fri,  4 Dec 2026 16:14:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BB64606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=nolsxlp+VA
-	zurb+5siPUTiReaLnLGqIJjnB0v6BwAqM=; b=edEw8ewTJ5Pid7+sUahZ7ONK95
-	A7XgYBXqrUay8ii+Dpa9PyBf8ro/PlU/H7SBFvh4XxgytBPpTpVWRxkXyrEV9Smx
-	WGwaO6EbETR6tI49fPduelM6PjlqIHxk/Ik0O/OOwuSOrYeQjuYmnEl6zz82Q6FC
-	gznXzIx7coMm8W7R4=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkCmrgH45hJrazmNAg--.44825S2;
-	Sat, 05 Dec 2026 00:14:49 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-Cc: Sean Young <sean@mess.org>,
-	Antti Palosaari <crope@iki.fi>,
-	linux-media@vger.kernel.org,
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngApcXHz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC6E5606A32C;
+	Fri,  4 Dec 2026 16:15:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngApcXHz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F047F1F000C2;
+	Fri,  4 Dec 2026 16:15:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796400930;
+	bh=cr7xXrWXNqEzmd1Mm0JyJmP8g5tO290fb8iFMkiFMQw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ngApcXHztHuEuBHS70UpNJ/pMyryk4q03PRZZ+zmUC8RfP4CvfZFX7ZuczvcRnAN1
+	 imkIhbgw47H9QV2JIL4RKqSd9yDvEDT35dZG+iS1553r4agQ7hc8w9FBQDD8zUxqO/
+	 oBSxwzHtcsMT8EKXzWSRjcpFoyy2OTScSmwz5BZHICLRysSrO1egDtxyKGFkosj8Xg
+	 gMIi3H4Mpc5g9pvnjFJKb9ieBQHdRm9m188zWRJAIaaH8bGCFWZ3ABTHaVEIx7Elpt
+	 cZKjQklih7obf8EKGqIghQ6B0j7Xx2ihlPxXc/fLQtYi7C66RV4vFPQciAR5HK54P0
+	 sLbPSNUHBqhiA==
+From: Miguel Ojeda <ojeda@kernel.org>
+To: gregkh@linuxfoundation.org
+Cc: achill@achill.org,
+	akpm@linux-foundation.org,
+	broonie@kernel.org,
+	conor@kernel.org,
+	f.fainelli@gmail.com,
+	hargar@microsoft.com,
+	jonathanh@nvidia.com,
 	linux-kernel@vger.kernel.org,
+	linux@roeck-us.net,
+	lkft-triage@lists.linaro.org,
+	patches@kernelci.org,
+	patches@lists.linux.dev,
+	pavel@nabladev.com,
+	rwarsow@gmx.de,
+	shuah@kernel.org,
+	sr@sladewatkins.com,
 	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH] media: dvb-usb-v2: only cancel rc_query_work if polling was started
-Date: Sat,  5 Dec 2026 00:14:47 +0800
-Message-Id: <20261204161447.17000-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	sudipm.mukherjee@gmail.com,
+	torvalds@linux-foundation.org,
+	Miguel Ojeda <ojeda@kernel.org>
+Subject: Re: [PATCH 6.18 000/703] 6.18.67-rc1 review
+Date: Fri,  4 Dec 2026 17:15:15 +0100
+Message-ID: <20261204161515.107317-1-ojeda@kernel.org>
+In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
+References: <20261204100627.522266145@linuxfoundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,74 +76,23 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkCmrgH45hJrazmNAg--.44825S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7CryxWF48Aryftw1DAry5Arb_yoW8uF48pa
-	9xGFWYkFWUJrWDGws8J3W7uFZ5G3Z7Ja45Cry7WwnrWr4rCa1UCry0kFy5KF1kJr95Zrya
-	vrZ8XryDCrn8Cw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JF
-	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxUV1CJUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQURD2sS11oKJwAAsD
 
-dvb_usbv2_remote_init() initializes d->rc_query_work only when the
-driver asks for IR polling, that is, when rc.query is set and bulk
-mode is not used. dvb_usbv2_remote_exit() however cancels that work
-whenever an rc device was registered.
+On Fri, 04 Dec 2026 18:58:19 +0900 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
+>
+> This is the start of the stable review cycle for the 6.18.67 release.
+> There are 703 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Sun, 06 Dec 2026 10:04:59 +0000.
+> Anything received after that time might be too late.
 
-Drivers which register an rc device but decode IR in their own
-interrupt handler, for example lmedm04, never set rc.query, so the
-delayed work stays zeroed and cancel_delayed_work_sync() trips the
-flush_work() sanity check every time the device is disconnected:
+Boot-tested under QEMU for Rust x86_64, arm64 and riscv64; built-tested
+for loongarch64 and arm32:
 
-  WARNING: kernel/workqueue.c:4409 at __flush_work+0x8ed/0xaf0
-  ...
-  cancel_delayed_work_sync
-  dvb_usbv2_remote_exit
-  dvb_usbv2_exit
-  dvb_usbv2_disconnect
-  usb_unbind_interface
-  ...
+Tested-by: Miguel Ojeda <ojeda@kernel.org>
 
-The same condition, d->rc_polling_active, is set when the work is
-initialized and scheduled and is already used by dvb_usbv2_suspend()
-and dvb_usbv2_resume_common() to stop and restart polling. Use it to
-guard the cancellation as well.
+Thanks!
 
-Fixes: 05752890411c ("[media] dvb_usb_v2: remote controller changes")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
- drivers/media/usb/dvb-usb-v2/dvb_usb_core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-index bd86d250433d..c714b37169d6 100644
---- a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-+++ b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-@@ -185,7 +185,8 @@ static int dvb_usbv2_remote_exit(struct dvb_usb_device *d)
- 	dev_dbg(&d->udev->dev, "%s:\n", __func__);
- 
- 	if (d->rc_dev) {
--		cancel_delayed_work_sync(&d->rc_query_work);
-+		if (d->rc_polling_active)
-+			cancel_delayed_work_sync(&d->rc_query_work);
- 		rc_unregister_device(d->rc_dev);
- 		rc_free_device(d->rc_dev);
- 		d->rc_dev = NULL;
--- 
-2.34.1
-
+Cheers,
+Miguel
