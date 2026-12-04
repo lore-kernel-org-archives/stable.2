@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390799;
-	b=ZHU42DSQCp7tzf5+Iq/lMEsGYdKQqAjsEYRqVyvyTloSj0dqCA6nJAyQbovAb8tZrVKd
-	 SJJYpeBcvb6Ke2A7NTMCNqnOVI4nSr6uHneFeCodQwD8gRNrinh991MD6gClvs+CaiKyD
-	 bSqA7d4ipFZVtDi7QY1F9DE6XiGbQUlUl87+QCt2GX6vd0TkG4RsUCtQHB4Djz5lnry/H
-	 a6fHH0xQgZCRfYeWVtw4c7DQDiXJySWzVi3jG3ukoZULyDZEyx9q5lLYAiBeZZekYXehL
-	 c9Hsow0vQrlJ67ArOrPPNC+W2TK1z/QME+q0/Efifu1NsedM5UUZa+Ir16JbcG5xL5A==
+	t=1796390800;
+	b=A8lZ9UYIYIjD4z/KtvM9KG1N3Gs4S5GDyWT48HHmg4ZRspwA0JRFw3M25vTLI+BJ08QI
+	 +f4O400XIIDkKPcUTPaWlZSQ/orz7Us5/uDhj6jaUc7qjqcoCVFNZ+tuZYGZ41cUvFE3P
+	 zYGKVY157+Fzptzvismj0k935vlIkPEa9OCYUjhcmRfFZMQw4bAWKzwhP56S5lftxNL+6
+	 nxi4LI8RY+lmpcbIw2+cHLJu0oVEG7r1WgZ1xSbM7nlxwz4ZAL0Pz8el1v1bx5449+vxn
+	 y4mlnmd0cgcFw8f8h25SYqI3XLh9e1xLtvsA8T5j7ITH/xnYhM5uBkDmI+s/swzkmvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390799;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390800;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=lMky8qgqfC+0FpQPTRylwJ3cRcW7A4SkRnjZRKjzG+8=;
-	b=oeczbz/8YVHvt+PQBiUzOD9teyoIQ8MBpnFX9imG1NkCI7GudFdHMJIjKA2UWx0uuRMm
-	 7mvuZkiy6xrrb812LpkTD++xBh40PN5nZd7HticV17CIsv8N2C9NDzbiSBwbpPuBgx89K
-	 04umC9xt1MoBDK1l9WsjBy6KKHjseGRvJM03TWmCiWdX7ErzAedeGGmcW4ayn9mXBGUux
-	 RhNsvFykn2eWQW3Sm7TulNYjMla0XX1zp7EdUP60J2izOMcfS3mRpPqmA9olWeiKsTe6B
-	 7FToC8OtJqWz0qcuCgiZzoiEry1X4jiesAVH/IojzKS6RpjV9K96VqegVe/Ja5npgTQ==
+	bh=ifo3S/+P6SDY3riCNuP2kt9o39kIcwkfYyPOFWt47z8=;
+	b=uPX4R+TxGjLfbjlPnT76zPd/Ii2SsKs53ORUgXTHo/Yp8j2wV/5yy3VDLh1WJXBAK/WF
+	 r8k4qTqJwIyhu43Z4JsV8Rw7VsZNSY6PTny41FwW5Cp5S+qabpCGKwNZfdO7BudSvGGXi
+	 pZFihAOyblawEVs/wqrJhnTFFPsg0UssUSWngQS0w5/UtoAlEipVSdH4D+eBvBYkvlG2J
+	 OEMP5YaRwMOJJGIxGnm/ywt1gULMgNK+hd9hudLJne49ZMaj8On2En0+ObI4LTuLyQir4
+	 bpdpHn4weG4bl+CAnUCN2dp1d10PGSifDxPS69kyH/lKNMCiqXP01mz9j1vxrx88dGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSobft02;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UR2n1Acs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D32E606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 13:26:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2D2606A332
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 13:26:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSobft02
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 170591F00939;
-	Fri,  4 Dec 2026 13:26:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UR2n1Acs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C0011F000C2;
+	Fri,  4 Dec 2026 13:26:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796390798;
-	bh=lMky8qgqfC+0FpQPTRylwJ3cRcW7A4SkRnjZRKjzG+8=;
+	s=k20260515; t=1796390800;
+	bh=ifo3S/+P6SDY3riCNuP2kt9o39kIcwkfYyPOFWt47z8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hSobft02VxjeHtU/opcvWZ/ym/kl6L6QrkxWS9iOpE7z+gKUtysinUANSUHxJQhTl
-	 ulzXnk2bXoKXkH1raXbh1SX51DUZDXN/o3NTose6P1gL2n4e1E9CW4XsDxXLzbo4RJ
-	 gz5Vf0qAXHwnDu4+os95lQC0gu/dd4g67oK0ambaN50q5BQ7FbDRnU2KFAh80mqTsx
-	 cC2iMUP4gzsE2LuF1RZoNDHMuoIV9+w+9nLWjPHuQQVCdxZxfLZiYLh/zBdrWroKaK
-	 gkVnZocz5/SZzdEN2k2LE09acJ1yt/wfcMwUYwvyvS90BQzKD/IcXo3mnFi/kO9KWq
-	 kj13NGaRaltIQ==
+	b=UR2n1Acstb3kxYbZ8nN0PBxXECtEvt5hyUcP8EBRa3Q9Yi+8X7TMVB30Q8J9N73xJ
+	 W9SJ6QsOwek4XZpr0m0dypHbMQI4B0rc2pqM+lv/y+UwJFFrEcDwED6Qkl0ZYEE9Dk
+	 kRKhS/TL+4e4ZVCEEsvRmXBxsBWTlyTPuyxOHbzNJw607RP6W271fpuZA49Twmw9QW
+	 IYmqKibGZLVNDABePgZpZ6cv6JhzKstru1OjZzR7bjeOwmpKd72CYYokrt2VBplssf
+	 qz6jIvyoWZwzCtRwr90cdlblSap1qh9a16I7G63D95u+/0f+yvGFJJbJpsYM/Roxf7
+	 +kSyknW8L0gHQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
 	Sumit Garg <sumit.garg@oss.qualcomm.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
 	Jens Wiklander <jens.wiklander@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 3/6] tee: Add probe, remove and shutdown bus callbacks to tee_client_driver
-Date: Fri,  4 Dec 2026 08:26:30 -0500
-Message-ID: <20261204132625.3155943-3-sashal@kernel.org>
+Subject: [PATCH 6.6.y 4/6] KEYS: trusted: Migrate to use tee specific driver registration function
+Date: Fri,  4 Dec 2026 08:26:31 -0500
+Message-ID: <20261204132625.3155943-4-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204132625.3155943-1-sashal@kernel.org>
 References: <2026120350-catnip-lumpish-9043@gregkh>
@@ -67,135 +68,50 @@ Content-Transfer-Encoding: 8bit
 
 From: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 
-[ Upstream commit 71a33465726e4125f5ef33705ce5bc7ec1bf5b1f ]
+[ Upstream commit 7b7e532b58e89b3318242bfcb57f3f2b3b384855 ]
 
-Introduce a bus specific probe, remove and shutdown function. For now
-this only allows to get rid of a cast of the generic device to a
-tee_client device in the drivers and changes the remove prototype to
-return void---a non-zero return value is ignored anyhow.
+The tee subsystem recently got a set of dedicated functions to register
+(and unregister) a tee driver. Make use of them. These care for setting the
+driver's bus (so the explicit assignment can be dropped) and the driver
+owner (which is an improvement this driver benefits from).
 
-The objective is to get rid of users of struct device_driver callbacks
-.probe(), .remove() and .shutdown() to eventually remove these. Until
-all tee_client drivers are converted this results in a runtime warning
-about the drivers needing an update because there is a bus probe
-function and a driver probe function.
-
-Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Jens Wiklander <jens.wiklander@linaro.org>
 Stable-dep-of: b8d381d5ed79 ("KEYS: trusted: TEE: Synchronize session lifetime")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/tee/tee_core.c  | 68 +++++++++++++++++++++++++++++++++++++++++
- include/linux/tee_drv.h |  3 ++
- 2 files changed, 71 insertions(+)
+ security/keys/trusted-keys/trusted_tee.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/tee/tee_core.c b/drivers/tee/tee_core.c
-index e4794ee57c254..00591ff9d96b0 100644
---- a/drivers/tee/tee_core.c
-+++ b/drivers/tee/tee_core.c
-@@ -1216,19 +1216,87 @@ static int tee_client_device_uevent(const struct device *dev,
- 	return add_uevent_var(env, "MODALIAS=tee:%pUb", dev_id);
- }
+diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
+index aa3d477de6db5..3cea9a3779558 100644
+--- a/security/keys/trusted-keys/trusted_tee.c
++++ b/security/keys/trusted-keys/trusted_tee.c
+@@ -264,7 +264,6 @@ static struct tee_client_driver trusted_key_driver = {
+ 	.id_table	= trusted_key_id_table,
+ 	.driver		= {
+ 		.name		= DRIVER_NAME,
+-		.bus		= &tee_bus_type,
+ 		.probe		= trusted_key_probe,
+ 		.remove		= trusted_key_remove,
+ 	},
+@@ -272,12 +271,12 @@ static struct tee_client_driver trusted_key_driver = {
  
-+static int tee_client_device_probe(struct device *dev)
-+{
-+	struct tee_client_device *tcdev = to_tee_client_device(dev);
-+	struct tee_client_driver *drv = to_tee_client_driver(dev->driver);
-+
-+	if (drv->probe)
-+		return drv->probe(tcdev);
-+	else
-+		return 0;
-+}
-+
-+static void tee_client_device_remove(struct device *dev)
-+{
-+	struct tee_client_device *tcdev = to_tee_client_device(dev);
-+	struct tee_client_driver *drv = to_tee_client_driver(dev->driver);
-+
-+	if (drv->remove)
-+		drv->remove(tcdev);
-+}
-+
-+static void tee_client_device_shutdown(struct device *dev)
-+{
-+	struct tee_client_device *tcdev = to_tee_client_device(dev);
-+	struct tee_client_driver *drv = to_tee_client_driver(dev->driver);
-+
-+	if (dev->driver && drv->shutdown)
-+		drv->shutdown(tcdev);
-+}
-+
- const struct bus_type tee_bus_type = {
- 	.name		= "tee",
- 	.match		= tee_client_device_match,
- 	.uevent		= tee_client_device_uevent,
-+	.probe		= tee_client_device_probe,
-+	.remove		= tee_client_device_remove,
-+	.shutdown	= tee_client_device_shutdown,
- };
- EXPORT_SYMBOL_GPL(tee_bus_type);
- 
-+static int tee_client_device_probe_legacy(struct tee_client_device *tcdev)
-+{
-+	struct device *dev = &tcdev->dev;
-+	struct device_driver *driver = dev->driver;
-+
-+	return driver->probe(dev);
-+}
-+
-+static void tee_client_device_remove_legacy(struct tee_client_device *tcdev)
-+{
-+	struct device *dev = &tcdev->dev;
-+	struct device_driver *driver = dev->driver;
-+
-+	driver->remove(dev);
-+}
-+
-+static void tee_client_device_shutdown_legacy(struct tee_client_device *tcdev)
-+{
-+	struct device *dev = &tcdev->dev;
-+	struct device_driver *driver = dev->driver;
-+
-+	driver->shutdown(dev);
-+}
-+
- int __tee_client_driver_register(struct tee_client_driver *tee_driver,
- 				 struct module *owner)
+ static int trusted_tee_init(void)
  {
- 	tee_driver->driver.owner = owner;
- 	tee_driver->driver.bus = &tee_bus_type;
- 
-+	/*
-+	 * Drivers that have callbacks set for tee_driver->driver need updating
-+	 * to use the callbacks in tee_driver instead. driver_register() warns
-+	 * about that, so no need to warn here, too.
-+	 */
-+	if (!tee_driver->probe && tee_driver->driver.probe)
-+		tee_driver->probe = tee_client_device_probe_legacy;
-+	if (!tee_driver->remove && tee_driver->driver.remove)
-+		tee_driver->remove = tee_client_device_remove_legacy;
-+	if (!tee_driver->shutdown && tee_driver->driver.probe)
-+		tee_driver->shutdown = tee_client_device_shutdown_legacy;
-+
- 	return driver_register(&tee_driver->driver);
+-	return driver_register(&trusted_key_driver.driver);
++	return tee_client_driver_register(&trusted_key_driver);
  }
- EXPORT_SYMBOL_GPL(__tee_client_driver_register);
-diff --git a/include/linux/tee_drv.h b/include/linux/tee_drv.h
-index 8346f0e4b92d5..6da6422082053 100644
---- a/include/linux/tee_drv.h
-+++ b/include/linux/tee_drv.h
-@@ -486,6 +486,9 @@ struct tee_client_device {
-  * @driver:		driver structure
-  */
- struct tee_client_driver {
-+	int (*probe)(struct tee_client_device *);
-+	void (*remove)(struct tee_client_device *);
-+	void (*shutdown)(struct tee_client_device *);
- 	const struct tee_client_device_id *id_table;
- 	struct device_driver driver;
- };
+ 
+ static void trusted_tee_exit(void)
+ {
+-	driver_unregister(&trusted_key_driver.driver);
++	tee_client_driver_unregister(&trusted_key_driver);
+ }
+ 
+ struct trusted_key_ops trusted_key_tee_ops = {
 -- 
 2.53.0
 
