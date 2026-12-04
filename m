@@ -1,132 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407001;
-	b=oetve216sUiLqJzI9DGNjEMUwY0h+u5PbtGVXvHoJoZI9xKb4S4te2N73Xre7VZELnkt
-	 JAcVZrt00IPc8tzFrMcddowQaxCj96bBpYcl9wWIgBJl7rfsYzf1Wu0Owc6ePZmJF2Oi/
-	 WWkJ/RmwSJNsLa4LyUu2lqepGygFdDwlUUl9T3RbS+jgGTXA1jtfFGmF1YVHjem8d1Mn4
-	 3gjQlCMMtqCKLZYE5AqKzUipJSwRXs1DfySSGv0gYtUxbTJcqQh1i9eflpztUfksoGPBj
-	 /HipCusIBOfEtt/ozikPKtLeYve0HAQ82xyFfrk5dEZcgbD1aPQxOUQt3oH7neLT0NA==
+	t=1796407075;
+	b=MOwxQFz6X4g0YNjRer3momLcVZWyAIj9eVijNkNSYEFsih1wa9jR25Wpw7YHZARDaVRV
+	 W1rHx8+/mP8VSlyHpnKQjtp/l1pqyx8jN0aifZWAYMstDxiOE7x8srUG25Pmeh7MHw/fS
+	 077SApuDoCHjhR6YiyHVDVlWbWC9PLzq6pb/bWUc5UKI2vAQZ0Z6Qe9HzAoYp+IeHqDa9
+	 gsVbIMASvDvx4uB8qm5fHNWkbKnPsIPL0CfH3TfT9rdFt6/XAlNh4z54A9u1/BWwLVc4I
+	 Yl9rjQSPYAO60gKLGPXBOk8atc0yhRdP8u5JqXIvCjP4tasZTO61pNkxaG1rMUWX2yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407001;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=4ShSUKhHn4Us/epsSFE7dt6ddP2SvaRZLhkJ1KiGe6A=;
-	b=fvZQm78TWHKx3gVrVGeR79WMFoEetwnjYwQMz1aHEkvxn/AN1tXqbA0mU5iXDkIeMyDV
-	 FuhPe2ZX1MOo0Uoo2C0SN0IhFPZiVkKtR84ivUmy1Um/qcx1SKYqYdk8mKpumcm+x+SAb
-	 g55wyXkv+qOEpxhxMakC6ba5ZhNaBLBfK2MiSRH8kMTkhif+DdxRkPVNSvOqHGAJe99AD
-	 yEDc60EZU0cgwlefFX1oLwgiPPiPoOZpL6Lcd6d3jjCjms3sX1Hvx96wqV8MSV6mtyPmH
-	 ybkZ4vU+bOqn0wSSmqEtprMFFfkgSQfE3Ca+5KNp8V4a32fKOkKWz0M7mf7TU5RUhjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407075;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=kodkBmQ+i5oNFBDPqxdPH5UHLkN4U+BMg2YHYudhaIY=;
+	b=3AA9GHtRRJUxd7ysFxvH1u3LwR1e26+OkJcR2Hj36ZjbhWIgCpyykKGBa86Jabfus4OK
+	 htkx3GSn4C+KFvKTVyfcwCzOiUi3qGG6Tcmzt5xWOycokK04AS8yFXezzCu23Y3YOjsoY
+	 gXHk/vi/omQOcJdPssMnNR3EpOLQiRKi6AGmHpUl3gZJ1pbFgon33iHgfyg+ysCLIYvmY
+	 w+APMB7jVC6YiCAOmMWRllD+bH2ejhq+ZDGO3zPT7vt5W/dv5ImoZF+rONoqSS+npDVqV
+	 xGVfSJwuE5AFI+tde3lnT4u2k9vPvdtSTuMrgbsS74WhpdLIPwSaekULtlHvUyp0WJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=joqAEybT;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="ew/8pJIW";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24EA8606A32C;
-	Fri,  4 Dec 2026 17:56:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24EA8606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7494E606A681
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 17:57:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7494E606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=joqAEybT
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=4ShSUKhHn4Us/epsSFE7dt6ddP2SvaRZLhkJ1KiGe6A=; b=joqAEy
-	bTfIceTkbE+SNtrNJzazA1acHk4yRCbWk5ZBQroJZe7vckr7lYgsddJ+pJ+ZJzFsktjczhiElIz4m
-	oErzhBQ+O7mtZ37IBMgbBg0APIFrxrK0rn46967BPH4cr8ZFBEPS6ifZaUOqFxVMXAhv4SaK4JRjT
-	d9uodX58ZsHexxXgUwDm/bSWLPrQOsNluWJrUUuH1ZVQTVKxsQullEHf7cjIEmTtEUi0WGM+sO1GQ
-	0CyAuEST6glpKw5CEFM14bc0ooFtVA1em1dtTMXN1m11riqM1R14u6Y8lI8Kghzlk4ohZBkAXMlIz
-	blu47nKrdEP5SlYJg6zhDaSi8mHg==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xZXTr-00000002Vf8-0qvT;
-	Fri, 04 Dec 2026 17:53:59 +0000
-Message-ID: <b9d38af9de8c0e72c44024bde9934e6af9b81a40.camel@surriel.com>
-Subject: Re: [PATCH v2 22/31] mm: taint device sections before setting
- subsections valid
-From: Rik van Riel <riel@surriel.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins	
- <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew
- Morton	 <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter
- Xu	 <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau	
- <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, Davidlohr
- Bueso	 <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan
- <ziy@nvidia.com>,  "Liam R. Howlett"	 <liam@infradead.org>, Nico Pache
- <nico.pache@linux.dev>, Ryan Roberts	 <ryan.roberts@arm.com>, Dev Jain
- <dev.jain@arm.com>, Barry Song	 <baohua@kernel.org>, Lance Yang
- <lance.yang@linux.dev>, Usama Arif	 <usama.arif@linux.dev>, Lorenzo Stoakes
- <ljs@kernel.org>, Vlastimil Babka	 <vbabka@kernel.org>, Harry Yoo
- <harry@kernel.org>, Jann Horn <jannh@google.com>,  Yang Shi
- <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu
- <song@kernel.org>,  David Stevens <stevensd@chromium.org>, Kefeng Wang
- <wangkefeng.wang@huawei.com>, Alex Williamson	 <alex@shazbot.org>, Suren
- Baghdasaryan <surenb@google.com>, Dave Jiang	 <dave.jiang@intel.com>,
- Matthew Wilcox <willy@infradead.org>, Miaohe Lin	 <linmiaohe@huawei.com>,
- David Rientjes <rientjes@google.com>, Shakeel Butt	
- <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman
- <mgorman@suse.de>,  Jason Gunthorpe	 <jgg@ziepe.ca>, John Hubbard
- <jhubbard@nvidia.com>, Gerd Hoffmann	 <kraxel@redhat.com>, Vivek Kasireddy
- <vivek.kasireddy@intel.com>, Dave Airlie	 <airlied@redhat.com>, Matthew
- Brost <matthew.brost@intel.com>, Joshua Hahn	 <joshua.hahnjy@gmail.com>,
- Byungchul Park <byungchul@sk.com>, Gregory Price	 <gourry@gourry.net>, Ying
- Huang <ying.huang@linux.alibaba.com>, Alistair Popple	
- <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley	
- <James.Bottomley@HansenPartnership.com>, Felix Kuehling
- <Felix.Kuehling@amd.com>,  Alex Sierra <alex.sierra@amd.com>, Balbir Singh
- <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,  Qi Zheng
- <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu
- Xie	 <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He	
- <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, Muchun Song	
- <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim	
- <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, Christoph Lameter
- <cl@gentwo.org>,  Roman Gushchin <roman.gushchin@linux.dev>, Sebastian
- Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams	
- <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Alexei
- Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, Chengming Zhou
- <chengming.zhou@linux.dev>,  Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org,  Chris Mason <mason@kernel.org>
-Date: Fri, 04 Dec 2026 12:53:59 -0500
-In-Reply-To: <20261204-fixes_core_3-v2-22-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-	 <20261204-fixes_core_3-v2-22-9aad65727632@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ew/8pJIW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796407074;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kodkBmQ+i5oNFBDPqxdPH5UHLkN4U+BMg2YHYudhaIY=;
+	b=ew/8pJIWqTLySXaEc7deaxuFYrBnYdqREkYjReFo/RAor789tjHJ88k8ru6KlQwJvt736K
+	nJLi51E/s6rJGOEZe2+kO1am4KHrkJ1YWeoxgHNt9SVh4pDI/SchA4VNSn7X7Sr1PbyWt7
+	JncnI/vLq9MSzVevnQCNOg2PtgVThFU=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-711-Rl-mxGYnP_y5ZweKHJK-xA-1; Fri,
+ 4 Dec 2026 17:57:47 +0000
+X-MC-Unique: Rl-mxGYnP_y5ZweKHJK-xA-1
+X-Mimecast-MFC-AGG-ID: Rl-mxGYnP_y5ZweKHJK-xA_1796407066
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E9C9018C0D98;
+	Fri,  4 Dec 2026 17:57:45 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7E70618019EC;
+	Fri,  4 Dec 2026 17:57:43 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org
+Cc: maz@kernel.org,
+	oupton@kernel.org,
+	kvmarm@lists.linux.dev,
+	Raghavendra Rao Ananta <rananta@google.com>,
+	Stefan Teodorescu <fane@google.com>,
+	stable@vger.kernel.org,
+	Damiano Melotti <melotti@google.com>
+Subject: [PATCH 1/4] KVM: arm64: vgic-its: Bound PINTID during ITE table restore
+Date: Fri,  4 Dec 2026 18:57:37 +0100
+Message-ID: <20261204175740.2153746-2-pbonzini@redhat.com>
+In-Reply-To: <20261204175740.2153746-1-pbonzini@redhat.com>
+References: <20261204175740.2153746-1-pbonzini@redhat.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -136,32 +84,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-On Fri, 2026-12-04 at 13:50 +0100, David Hildenbrand (Arm) wrote:
-> Adding ZONE_DEVICE memory to an online section can make the new
-> subsections valid before the section is tainted.
->=20
-> Consequently, a concurrent pfn_to_online_page() can return an
-> uninitialized device page, triggering a BUG with CONFIG_DEBUG_VM.
->=20
-> Let's fix it by tainting the section in fill_subsection_map() before
-> setting the validity bits. Pair the write barrier with
-> test_bit_acquire()
-> in pfn_to_online_page() by introducing a new
-> pfn_section_valid_acquire().
->=20
-> This has low urgency, as it requires racing with hotplug of
-> ZONE_DEVICE
-> memory, which is privileged.
->=20
-> Fixes: 1f90a3477df3 ("mm: teach pfn_to_online_page() about
-> ZONE_DEVICE section collisions")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
->=20
+From: Raghavendra Rao Ananta <rananta@google.com>
 
-Reviewed-by: Rik van Riel <riel@surriel.com>
+During ITS table restore (KVM_DEV_ARM_ITS_RESTORE_TABLES), vgic_its_restore_ite()
+validates only that the restored interrupt ID satisfies `lpi_id >= VGIC_MIN_LPI`
+(8192) and fails to validate the upper bound against max_lpis_propbaser(propbaser).
 
---=20
-All Rights Reversed.
+Since the ITE PINTID field is 32-bit (bits 47:16), a guest can plant an
+out-of-range LPI INTID in its own in-memory ITS tables prior to restore.
+When direct MSI forwarding attaches (via kvm_vgic_v4_set_forwarding()), this
+unchecked intid causes two severe consequences:
+
+1. Out-of-Bounds Memory Write:
+   In its_vlpi_map(), lpi_write_config() calculates the configuration byte
+   target address as `page_address(map->vm->vprop_page) + hwirq - 8192`.
+   Since vprop_page is a 64KB page-granular host allocation and hwirq is
+   unbounded, this causes a 1-byte read-modify-write up to 4GB past the
+   allocation into neighboring memory, with both the offset and written value
+   controlled by the guest.
+
+2. Hardware Command Queue Wedge (Host MSI/IRQ DoS):
+   Immediately following the write, its_vlpi_map() issues a physical VMAPTI
+   command with `virt_id = map->vintid`. Because virt_id exceeds the hardware's
+   architected ID limits, the physical GICv4.1 ITS command queue halts on the
+   malformed descriptor. The hardware read pointer becomes stuck, causing all
+   subsequent ITS commands to time out and permanently breaking host-wide MSI
+   handling until reboot:
+
+     ITS cmd its_build_discard_cmd failed
+     ITS queue timeout (24768 24481)
+     ITS cmd its_build_mapd_cmd failed
+     ITS queue timeout (24800 24481)
+     ITS cmd its_build_vmapp_cmd failed
+
+Fix this by validating the upper bound of lpi_id against max_lpis_propbaser()
+in vgic_its_restore_ite(), mirroring the check in vgic_its_cmd_handle_mapi().
+
+Fixes: eff484e0298d ("KVM: arm64: vgic-its: ITT save and restore")
+Reported-by: Stefan Teodorescu <fane@google.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Raghavendra Rao Ananta <rananta@google.com>
+Signed-off-by: Damiano Melotti <melotti@google.com>
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+---
+ arch/arm64/kvm/vgic/vgic-its.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-its.c
+index 7e9b265b1f52..82f7d052efcb 100644
+--- a/arch/arm64/kvm/vgic/vgic-its.c
++++ b/arch/arm64/kvm/vgic/vgic-its.c
+@@ -2248,7 +2248,8 @@ static int vgic_its_restore_ite(struct vgic_its *its, u32 event_id,
+ 	if (!lpi_id)
+ 		return 1; /* invalid entry, no choice but to scan next entry */
+ 
+-	if (lpi_id < VGIC_MIN_LPI)
++	if (lpi_id < VGIC_MIN_LPI ||
++	    lpi_id >= max_lpis_propbaser(kvm->arch.vgic.propbaser))
+ 		return -EINVAL;
+ 
+ 	offset = val >> KVM_ITS_ITE_NEXT_SHIFT;
+-- 
+2.56.1
+
+
