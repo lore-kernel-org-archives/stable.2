@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390368;
-	b=zHqIhgPhf2m4iTEIjGJYlhaavexb7rFud/lJ+eEOMmD2hKxpbd94zUQMumvM6ZkxWsCK
-	 +CqwDfp0IeCyCAfpSaz5y6klz/5U6Sp6f44ox6Ud3taoYX+uZmRs+3LGFfyCgaWmpsybN
-	 mUdQQ8DzvlgQT4oheU6IhpYdTRKl+JFJjK9aoToJk9Lon2eBgBUsGYPRnXTdCf7VvLRZg
-	 1zaNiSauCTCk8558BohROgLYtHYE2pMRY2MprWam3mVORzwtg8wCt12a2ShPWN+7Fchy6
-	 /8unkgyXcFwHK//h7KhCePfFs/nY84ahZpIdzahZKTfWewqdPA3i8OhY39I4khXwJGg==
+	t=1796390475;
+	b=GQ/t/rDbhgFnPBpXfZJb7ROD3a0FcomhnFhmXqlqH0LC2EkaGR6Hsb1ltKS9yf4JKiCh
+	 MRWNLKf/D82oF6s96jMxz2GGXAzD3ePgDKp+8qTey0o8X9jR/GU+ukVJkiIdXr7JUQ0K/
+	 AejJR/63GhcszaO9oaJpfKF8BUDXTX8/qpFw43CfuA9TxPTZG+OJxo8VckL5yN/o3MdO0
+	 stAkIvLIPj3sVjRKUlLuRGbpIbXPETviKySsiYYgeGvQJHDu+6GFY9FIjkatigpKo/vb2
+	 FeSlizlZ8AR9hkbqy5NU1VpXe8VrzAQPKYAja6Tsk4aY4idfFlK51jYRdbveu4p2Lqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390368;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:
-	 X-Flowmailer-Platform:Feedback-ID;
-	bh=WziirEfr0yiy5L1h9KYJSO1TYieoX36/mQO7qmwA+I0=;
-	b=MlX+2dVCWuC40gPM9NKq8mZtA1NGzopBbdJbLUiMrDU3H+WAXtYU9Cw3YjcCasBaIxB1
-	 zigPge/SkbJgiPeEUtgeU4GS4+ybmBAwJXwMModqQDM9ggO8vTk1Yd9e3QfckX9kXu1PC
-	 tJCv1LBm4j25TZdA9GhPlkadf5a8jRdeYKBr8hPf+aGV+8c/6XDdgS+lz3UY+cLuEtJTX
-	 ueo+noqECUgqfA66NqU4gLeMPFFltFUhF3jjXFsgUJ7sxNAShj5WkcuTJ3jF4Cxj/qlkQ
-	 JXmsNqOZ5AV5kkBARGdpcghLBDtf+rpU4wO9IKBObyxitF3n311pQA28d4KS+BNHkcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390475;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/EqJiNlL5YJ2ArmFGZGOo3UR67/AZp7Ue5H45XGf5qo=;
+	b=VBOmzWMHIVszJzoX9Aa9etQCEdQDV9m4p9RUq6PsSyPNeMHnfT9R33tsO0/D5EUaQdX2
+	 Q6bag+TKXvY/kiY2pT5hUrZvoEjNgmPvX9cCq4dVu3sIo4AvD34MSURTuMIOUrxXZyke9
+	 MSLbgkc8dPRDhuxtDj8HpzwypomtPJyHbm7FysN3kjP2Ik23af2YDjlPAd7tFSMycUg5b
+	 S3EZBQ3z0w5mghaDICOm/2HOSbkuAZWZ4nBIQMrdjWIxELLHm/v3UE+eE6Xulfn2kPFw5
+	 LDN8VgBoqgNnVqAjWZhAj5w4EIv/XpQUa+T8pRyAzehw/0JkNjKfJsSJnH2lv0VW+HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=siemens.com;
-	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=HY9QAS1i;
-	arc=none smtp.remote-ip=185.136.65.226
-Received: from mta-65-226.siemens.flowmailer.net (mta-65-226.siemens.flowmailer.net [185.136.65.226])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICqmDCC4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 498CF606A32F
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 13:19:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 498CF606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2B84606A338
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 13:21:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=HY9QAS1i
-Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id 2026120413191854056ce75200020788
-        for <stable@vger.kernel.org>;
-        Fri, 04 Dec 2026 14:19:18 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
- d=siemens.com; i=alexander.sverdlin@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=WziirEfr0yiy5L1h9KYJSO1TYieoX36/mQO7qmwA+I0=;
- b=HY9QAS1iYJcaFyG+SzUoZSnXQEVhxaM18aaBh4uKH9Yz77FmGLGKQrLa+fPffz5fzNJvyT
- 3ooV7H2M3k4vkho6P6e9LC5CBZrCVMN88GU0CVAHieoiTLSDOJg4TXCOqrp74UtrYp+s3Bcp
- KHRGZl+IMfdgH6lp1XPxPWeK8CoN0E7RZq+HhQXLrNdvy20ZZnodvXWsmhfU+RzSmGbCatpu
- c2g0scIj6DrUvTpr9Rmkr2JbiqaIQGNG+q7QVd2tTrxf2VzMeb8ruA5aTl7Mg9qRpPGWnaI4
- xjz9Nrn0jN7lhcXRHFVBJlqdeQovbGBKSYfZCmUE4rVKOlqJF5HNoEGg==;
-From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICqmDCC4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A5EB1F00937;
+	Fri,  4 Dec 2026 13:21:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796390474;
+	bh=/EqJiNlL5YJ2ArmFGZGOo3UR67/AZp7Ue5H45XGf5qo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ICqmDCC4ZLXAgAGDGlpq/CxW6ia6Ro5khwH9Qf6R1HhI8xdxUkinY6by9k9e7YLZ8
+	 zovLCQFXAUbkF4r4PavG43TYldOCg5XmJweJGci6rgaujgXBuwuQJ4BKpOS0YsG8FM
+	 IvyHIBNMgJMks3RcC0iJyI5hysBNTRROFjdXEUZO4KDlp+sLZxe1Bli02X8DaUNbMW
+	 ZNod4TbxL8rB0zNKuo8LHBqvUDbXms5lj1sy770OPmqOMpjWG4wSKMr3NyXp9gPio7
+	 +OpeXOhS0M63JoMEICIdHb4p5jC7kaqwdYZtokDkeTQ89f1nhZ7UPT7YcXI10S3DRt
+	 YHeiWkifEFBeg==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Li Zhe <lizhe.67@bytedance.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org
-Subject: [PATCH 6.1.y] mm/mmu_notifier: convert !CONFIG_MMU_NOTIFIER range_init stubs to inline
-Date: Fri,  4 Dec 2026 14:19:06 +0100
-Message-ID: <20261204131908.1140787-1-alexander.sverdlin@siemens.com>
+Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	Sumit Garg <sumit.garg@oss.qualcomm.com>,
+	Jens Wiklander <jens.wiklander@linaro.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y 1/5] tee: Add some helpers to reduce boilerplate for tee client drivers
+Date: Fri,  4 Dec 2026 08:21:08 -0500
+Message-ID: <20261204132104.3150260-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120350-nape-five-95c1@gregkh>
+References: <2026120350-nape-five-95c1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,86 +61,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-456497:519-21489:flowmailer
 
-From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+From: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 
-This is a stable-only fix for a 6.1.y build failure, mainline is not
-affected.
+[ Upstream commit a707eda330b932bcf698be9460e54e2f389e24b7 ]
 
-When backporting upstream commit 92daa8652f88 ("mm/hugetlb: fix mremap
-deadlock when PMD sharing is possible") to 6.1.y as 02e932981359, the
-MMU notifier calls were moved into the __unmap_hugepage_range() wrapper.
-The wrapper's local 'mm' is only passed to mmu_notifier_range_init(),
-which without CONFIG_MMU_NOTIFIER is a macro discarding all arguments
-except range, start and end. This breaks -Werror builds:
+Similar to platform drivers (and others) create dedicated register and
+unregister functions and a macro to simplify modules that only need to
+handle driver registration in their init and exit handlers.
 
-  mm/hugetlb.c: In function '__unmap_hugepage_range':
-  mm/hugetlb.c:5509:27: error: unused variable 'mm' [-Werror=unused-variable]
-         struct mm_struct *mm = vma->vm_mm;
-                           ^~
-
-Turn the !CONFIG_MMU_NOTIFIER mmu_notifier_range_init() and
-mmu_notifier_range_init_owner() into static inline functions with the
-same prototypes as in the CONFIG_MMU_NOTIFIER=y case, so that all
-arguments are consumed and type-checked. No change in generated code.
-
-Fixes: 02e932981359 ("mm/hugetlb: fix mremap deadlock when PMD sharing is possible")
-Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+Signed-off-by: Jens Wiklander <jens.wiklander@linaro.org>
+Stable-dep-of: b8d381d5ed79 ("KEYS: trusted: TEE: Synchronize session lifetime")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
+ drivers/tee/tee_core.c  | 16 ++++++++++++++++
+ include/linux/tee_drv.h |  9 +++++++++
+ 2 files changed, 25 insertions(+)
 
-Upstream 92daa8652f88 has no such variable, so there is nothing to
-backport; the same conversion has been proposed for mainline as a
-cleanup [1]. As mainline builds are not affected, it will carry neither
-Fixes: nor Cc: stable there [2], and it would not apply to 6.1.y anyway,
-because 6.1.y still has the vma argument removed upstream by commit
-7d4a8be0c4b2 ("mm/mmu_notifier: remove unused
-mmu_notifier_range_update_to_read_only export").
-
-Build-tested on top of v6.1.193 with x86_64 defconfig,
-CONFIG_MMU_NOTIFIER=n and -Werror, compiling all callers of
-mmu_notifier_range_init{,_owner}(); the disassembly of these objects is
-identical to v6.1.193. Build-tested for aarch64 as well.
-
-[1] https://lore.kernel.org/all/20261203154538.1660381-1-alexander.sverdlin@siemens.com/
-[2] https://lore.kernel.org/all/e088d36a-c052-4c8b-8070-8e7d938c3e79@kernel.org/
-
- include/linux/mmu_notifier.h | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
-
-diff --git a/include/linux/mmu_notifier.h b/include/linux/mmu_notifier.h
-index e4ca5dd63bdd0..5e939b293b359 100644
---- a/include/linux/mmu_notifier.h
-+++ b/include/linux/mmu_notifier.h
-@@ -667,11 +667,21 @@ static inline void _mmu_notifier_range_init(struct mmu_notifier_range *range,
- 	range->end = end;
- }
+diff --git a/drivers/tee/tee_core.c b/drivers/tee/tee_core.c
+index 133447f250657..1483931900b39 100644
+--- a/drivers/tee/tee_core.c
++++ b/drivers/tee/tee_core.c
+@@ -1241,6 +1241,22 @@ const struct bus_type tee_bus_type = {
+ };
+ EXPORT_SYMBOL_GPL(tee_bus_type);
  
--#define mmu_notifier_range_init(range,event,flags,vma,mm,start,end)  \
--	_mmu_notifier_range_init(range, start, end)
--#define mmu_notifier_range_init_owner(range, event, flags, vma, mm, start, \
--					end, owner) \
--	_mmu_notifier_range_init(range, start, end)
-+static inline void mmu_notifier_range_init(struct mmu_notifier_range *range,
-+		enum mmu_notifier_event event, unsigned int flags,
-+		struct vm_area_struct *vma, struct mm_struct *mm,
-+		unsigned long start, unsigned long end)
++int __tee_client_driver_register(struct tee_client_driver *tee_driver,
++				 struct module *owner)
 +{
-+	_mmu_notifier_range_init(range, start, end);
-+}
++	tee_driver->driver.owner = owner;
++	tee_driver->driver.bus = &tee_bus_type;
 +
-+static inline void mmu_notifier_range_init_owner(struct mmu_notifier_range *range,
-+		enum mmu_notifier_event event, unsigned int flags,
-+		struct vm_area_struct *vma, struct mm_struct *mm,
-+		unsigned long start, unsigned long end, void *owner)
-+{
-+	_mmu_notifier_range_init(range, start, end);
++	return driver_register(&tee_driver->driver);
 +}
++EXPORT_SYMBOL_GPL(__tee_client_driver_register);
++
++void tee_client_driver_unregister(struct tee_client_driver *tee_driver)
++{
++	driver_unregister(&tee_driver->driver);
++}
++EXPORT_SYMBOL_GPL(tee_client_driver_unregister);
++
+ static int __init tee_init(void)
+ {
+ 	int rc;
+diff --git a/include/linux/tee_drv.h b/include/linux/tee_drv.h
+index a54c203000ed7..0ca142e827bc9 100644
+--- a/include/linux/tee_drv.h
++++ b/include/linux/tee_drv.h
+@@ -300,4 +300,13 @@ struct tee_client_driver {
+ #define to_tee_client_driver(d) \
+ 		container_of_const(d, struct tee_client_driver, driver)
  
- static inline bool
- mmu_notifier_range_blockable(const struct mmu_notifier_range *range)
++#define tee_client_driver_register(drv) \
++        __tee_client_driver_register(drv, THIS_MODULE)
++int __tee_client_driver_register(struct tee_client_driver *, struct module *);
++void tee_client_driver_unregister(struct tee_client_driver *);
++
++#define module_tee_client_driver(__tee_client_driver) \
++	module_driver(__tee_client_driver, tee_client_driver_register, \
++		      tee_client_driver_unregister)
++
+ #endif /*__TEE_DRV_H*/
 -- 
-2.56.1
+2.53.0
 
