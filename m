@@ -1,57 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385280;
-	b=QT9ZoxSnBc3nGPRfDDsc+5Kwy6bC/7GTxUKALgBxmW5zIzCpSSgKUo+iuYy7pIU1iETo
-	 wsqp32E70CEFtFYWs4Hwn1sRr3J+KfLEuHH5xKGaDkzzaqcCZl29poly+ak6ygtEYekGC
-	 GaP8zYBeXFDlCQo4knImBhmDxE+wLGRtdobHJ5pYe3/M4YqilPZwXgbMz3lt/4HkHTRhd
-	 wd+fbndFuMicyl+cw6kZf5b1Z80xk87my3cyYA+VLLUNOjcg2IAegg77nYnDQXN3IKNBy
-	 HOEtAecymf4YbVL1CUdQ/vb8pttkE9KVynOoThd8q8GH0CLnoYUyDS2utBiC7rq4dEw==
+	t=1796385277;
+	b=laj6BtRr7Ie+tZv19n1ilIezMqis1dZBZTqZ3ZRTgdCSG+EmmVqlavsRJgu5oc7iBNyI
+	 BimffpkvgrDTth9BKrO3/+ashqx4BGtTvUwBw/+VKtm0tPnlY8+c95a6w+wRjUFRiOS6a
+	 emg3IMQNu73jhCieXQTvNYxSpg4ib9t93OB6wB/HoHAP3/VsejtsD3nLhPRUx9YhAXufW
+	 hVx+2kLKvCgP7cgODEZN9GdG+YIPMhpDnLHg1tgL+kEDoWDQONjcdLQvh8DNwLoErcQN+
+	 vfvEeGjID0QTMZifpGI6F2QeAqHUSA9sAQ4fo37nE+kyDJtarGFbl3EDZW4uHFWsvfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385280;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2fmF2sGoSCKL0+mhuA0pOvPW3u+yxMS5qCxR8wLJF7Q=;
-	b=NKTliDrPB2KeyFNIxfBJLi/sFdcznfRecoLZZTtTa3sMD9XxqngxOApowAVqn+Y091aT
-	 5atAMt2FN8vx/koh2thSIR1iquMyqw/qck7TPAuAdxxPJKXoHiwswQgAUJyzulk/FjEnK
-	 gYKeC35bjA3Y6Mqy2LejgoFA9ZYJkbgBQK3Av9gyNtqHm5+D43f5fkoK6MzZAivGnzSk7
-	 0Uuui8SO0mxmZCsbJpV57puZpELGsIZqX41Pnu1FLdE3dKHS+Z6FpLHAjZNMvg4gdmucA
-	 lGa3c5nBVMGA2QFmlceug1nrrJHgkcwV1ZgJILn5/NQwUr67zbYsyQG63LvzLQmDn+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385277;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=nvxWEYPgo1pZ3qhhzxTOrISOWTDamUtyFgIQ/pmRtIY=;
+	b=eF/jwJ5UrU/jHWRe4qPa5YMTMrl6kpSdyfBP3+AQZ+F05Lz9ygKS9nuC36DLlgKsOe6G
+	 ucItJ8rfQ5zAB6IT/UIEVwQRgGjTF4vQN+zAbvQVn8MfYdoJPUa9W7iBZY2J9oPIU7KA+
+	 proJoGKc/n6fD5erRBYmT5Cfxeg8yQQgltx1znlHtrWnfxwQVw9FBzXHZ4dDTXLYpZyCC
+	 LfuYRZ9LCyv0Xje3v86xN8FMnbZTPdZyu5nN9OBBZFXUYNn3iwvzon+6s6BaykmM3p67k
+	 HlM+OHj9EOpSA5N5VIP3nWdEojLBYWGwLiT7Ki2bl6Av90GE14n4CTHmTOd4aPyo3iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T8Xxf6bc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fx3VvDc/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C75606A335;
-	Fri,  4 Dec 2026 11:54:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC49606A322;
+	Fri,  4 Dec 2026 11:54:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T8Xxf6bc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B31131F00931;
-	Fri,  4 Dec 2026 11:54:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385280;
-	bh=2fmF2sGoSCKL0+mhuA0pOvPW3u+yxMS5qCxR8wLJF7Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T8Xxf6bcp2msLtI/sRZimymEZhHnoPBWnmjQo0VsHawGRyaQn4i3mnk0d+9tnhsIk
-	 /Tu4rgI9ngE4hG5xX103MFguyuFa1qGAi6yPXgXMVYpL1iVTaTsbB9cixqChoEYFia
-	 3AEV4ZyZ/SsEXTcfR6/+o1Fqx0jx8K2S3W5JOBXQ=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Gichoon Han <gichoon.han@samsung.com>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.6 0489/1167] ALSA: usb-audio: Drop capture packets with bogus actual_length
-Date: Fri,  4 Dec 2026 18:58:36 +0900
-Message-ID: <20261204100714.799737536@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fx3VvDc/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F5D1F000C2;
+	Fri,  4 Dec 2026 11:54:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796385277;
+	bh=nvxWEYPgo1pZ3qhhzxTOrISOWTDamUtyFgIQ/pmRtIY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fx3VvDc/8zeDqVepmWs0WsPUx/J5Qnmqxz2+Wb4h8klHLnGFpSZ0v++G7N5EzCNoB
+	 dL1bpBN23QhDUtmsdUqkB9hRKU1Ku1OAWeeJXC8AhASSkRTl9RRxxLq0dU2pck70my
+	 0zOaiK7MXWEAHeVooMCFl11zmo4M7SomWfsZizwPAyGyCp/Mq1XhJyAF8/yeodRNp7
+	 N3LCmSs3IEDXXHyzVYMBJXwBoQlJ4DiFOd7oZhaOOw4EsPAlpEaGEYZCBC8EiCTWgZ
+	 JiLBpvkSQs5AHJO7P7yMfZVOf8k2Y7fEQAPNWWvfRiNPC/m7bq93lUXL8UP6UxdwvN
+	 +jFs5sbWNffYA==
+Subject:
+ Re: [PATCH net] bpf: udp: Do not call kvmalloc while holding BH spin lock
+From: netdev-bot+sashiko@kernel.org
+To: herbert@gondor.apana.org.au
+Cc: urezki@gmail.com, netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com,
+ torvalds@linux-foundation.org, liam@infradead.org, dave@stgolabs.net,
+ mhocko@suse.com, bhe@redhat.com, glider@google.com, ryabinin.a.a@gmail.com,
+ elver@google.com, mhocko@kernel.org, linux-crypto@vger.kernel.org,
+ akpm@linux-foundation.org, tgraf@suug.ch, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, maple-tree@lists.infradead.org, ljs@kernel.org,
+ mason@kernel.org, aliceryhl@google.com, andrewjballance@gmail.com,
+ stable@vger.kernel.org, david@kernel.org, jordan@jrife.io,
+ martin.lau@kernel.org, kuba@kernel.org
+Date: Fri, 04 Dec 2026 11:54:35 +0000
+Message-ID: <179638527524.3146.15958336218339553970@kernel.org>
+In-Reply-To: <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
+References: <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,67 +69,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-------------------
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-From: Gichoon Han <gichoon.han@samsung.com>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-commit eed0e9583a290e6adbe3a8480bdae911f31e1ed9 upstream.
+- [High] Incomplete fix: the TCP BPF iterator keeps the same
+  kvmalloc(GFP_NOWAIT)-under-BH-spinlock deadlock that this patch…
 
-retire_capture_urb() copies urb->iso_frame_desc[i].actual_length bytes
-out of urb->transfer_buffer at the packet's offset, but never checks
-that value against the requested packet length.  A host controller
-reporting more data than requested makes memcpy() read past the end
-of the URB transfer buffer.
+--
 
-Commit 06be918062ad ("ALSA: usb-audio: Bound packet copies by the PCM
-buffer size") clamps the count to the PCM ring buffer size, which
-protects the destination.  The source slot is only ep->curpacksize
-bytes per packet, though, so the over-read remains.
+bpf: udp: Do not call kvmalloc while holding BH spin lock
 
-This was hit on an ARM32 system (vendor 5.4 kernel; the code path is
-unchanged in mainline) with a full-speed UAC1 microphone behind a
-high-speed hub, i.e. the EHCI siTD path.  sitd_complete() computes
-actual_length as desc->length - SITD_LENGTH(t); the controller
-reported a remaining length larger than the programmed one, the value
-wrapped to ~4G, and the capture copy faulted on the first unmapped
-page after the URB buffer:
+With this patch, bpf_iter_udp_realloc_batch() uses kmalloc instead of
+kvmalloc when it is called with GFP_NOWAIT. That call happens while the
+UDP bucket lock is held with BH disabled. The vmalloc fallback in kvmalloc
+takes plain spinlocks, so it can deadlock against softirq users of the
+same bucket lock.
 
-  Unable to handle kernel paging request at virtual address e8756000
-  Internal error: Oops: 7 [#1] PREEMPT SMP ARM
-  r3 : 00000000  r2 : 0001e700  r1 : e8756000  r0 : e878fc80
-  Code: ba000002 f5d1f03c f5d1f05c f5d1f07c (e8b151f8)
+> diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+> index d784faf939c3b..613ea92e95b18 100644
+> --- a/net/ipv4/udp.c
+> +++ b/net/ipv4/udp.c
+> @@ -3886,8 +3886,12 @@ static int bpf_iter_udp_realloc_batch(struct bpf_udp_iter_state *iter,
+>  {
+>  	union bpf_udp_iter_batch_item *new_batch;
+>  
+> -	new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
+> -				  flags | __GFP_NOWARN);
+> +	if (flags != GFP_NOWAIT)
+> +		new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
+> +					  flags | __GFP_NOWARN);
+> +	else
+> +		new_batch = kmalloc_objs(*new_batch, new_batch_sz,
+> +					 flags | __GFP_NOWARN);
 
-A packet can never legitimately carry more than its requested length,
-so warn and skip it instead of copying.
+[Severity: High]
+Does the TCP BPF iterator need the same change? The TCP twin of this
+helper in net/ipv4/tcp_ipv4.c still calls kvmalloc unconditionally:
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gichoon Han <gichoon.han@samsung.com>
-Link: https://patch.msgid.link/20261110060021.2146383-1-gichoon.han@samsung.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- sound/usb/pcm.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+net/ipv4/tcp_ipv4.c:bpf_iter_tcp_realloc_batch() {
+    ...
+	new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
+				  flags | __GFP_NOWARN);
+    ...
+}
 
---- a/sound/usb/pcm.c
-+++ b/sound/usb/pcm.c
-@@ -1286,6 +1286,12 @@ static void retire_capture_urb(struct sn
- 			// continue;
- 		}
- 		bytes = urb->iso_frame_desc[i].actual_length;
-+		if (unlikely(bytes > urb->iso_frame_desc[i].length)) {
-+			dev_warn_ratelimited(&subs->dev->dev,
-+					     "packet %d: actual_length %u exceeds length %u, dropping\n",
-+					     i, bytes, urb->iso_frame_desc[i].length);
-+			continue;
-+		}
- 		if (subs->stream_offset_adj > 0) {
- 			unsigned int adj = min(subs->stream_offset_adj, bytes);
- 			cp += adj;
+bpf_iter_tcp_batch() calls it with GFP_NOWAIT while it still holds the
+bucket lock:
 
+net/ipv4/tcp_ipv4.c:bpf_iter_tcp_batch() {
+    ...
+	/* Batch size was still too small. Hold onto the lock while we try
+	 * again with a larger batch to make sure the current bucket's size
+	 * does not change in the meantime.
+	 */
+	err = bpf_iter_tcp_realloc_batch(iter, expected, GFP_NOWAIT);
+    ...
+}
 
+For established and request sockets, that lock is the ehash bucket lock.
+It is taken with BH disabled, as bpf_iter_tcp_unlock_bucket() shows:
+
+	spin_unlock_bh(inet_ehash_lockp(hinfo, st->bucket));
+
+The softirq path takes the same ehash lock with a plain spin_lock(). One
+example is inet_ehash_insert(), which runs from tcp_v4_syn_recv_sock() and
+from request socket hashing.
+
+Suppose the batch is larger than PAGE_SIZE (more than 512 items) and the
+GFP_NOWAIT kmalloc fails. Then __kvmalloc_node_noprof() falls back to
+__vmalloc_node_range_noprof() with the same flags. vmalloc takes plain
+spinlocks such as free_vmap_area_lock without disabling BH.
+
+Could this deadlock the same way as the UDP case described in the commit
+message?
+
+CPU0
+  bpf_iter_tcp_batch()
+    spin_lock_bh(ehash bucket lock)
+    bpf_iter_tcp_realloc_batch(iter, expected, GFP_NOWAIT)
+      kvmalloc -> __vmalloc_node_range_noprof()
+        spin_lock(&free_vmap_area_lock)      <- spins
+
+CPU1
+  holds free_vmap_area_lock with BH enabled
+  <irq, softirq runs on irq_exit>
+    tcp_v4_syn_recv_sock()
+      inet_ehash_insert()
+        spin_lock(same ehash bucket lock)    <- spins
+
+As far as I can tell, TCP is the only other caller under net/ that passes
+GFP_NOWAIT to a realloc_batch helper. The Fixes tag points at
+c6307674ed82, which made both iterators reach this path.
+
+Would it make sense to fix bpf_iter_tcp_realloc_batch() in the same patch?
+If not, could the commit message mention TCP, so that backports don't
+treat the regression as fully closed?
+
+> 	if (!new_batch)
+> 		return -ENOMEM;
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/aw6KwbtmeFFSf_MS%40gondor.apana.org.au
