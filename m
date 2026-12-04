@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796346684;
-	b=iMGA1e68MG/LrHc0VaC9cqRTgRuP0MjT9JtVP+59BS0s3nAYnsksPB99UbtuzptZW2ek
-	 RambiUpv8YKmudoDT8M303np2FC/DSZPsGJLMdmGT4FquC4k4r7Nb+GhDQUM+EXvVyd3V
-	 8JNXHJ+9Fmm3Npw3iSvGoUHHY8tv/fegRpef/FccQ1RUFinCVk8tcYPPv+CPWZxTqiyPd
-	 9AG1dBAVjnfOq4N9yD+QhiS5kNeL98N3OFvJBKIVRKX7UvoWXQnmYc0JF9X7A0qkwT2wi
-	 MtcYE3rnozLt7cLTHeAxupwJ4BiXF5WxFuYsQsuDG9yJf+VOHCcB/PdD7YK/CBzH/Lw==
+	t=1796347076;
+	b=sciL5mWvo2stfORxWRgq4yvGPMUZlJFJa1l0XI22wQOHjUVIg86TZloQJ+plaPgGld8j
+	 IKheHnY9IRfbmsbVHbdscjC/PZIBNM3rvBTNI8jQJhl8q5hZYXDhGaf5U7GotO/WfJumg
+	 GO+87Ns9EHYm4uca0/7rciEjI9oPn3QizzGiUR6c4W5BEuLSSXc4f4m84shf4XdCddmjF
+	 y8n6hnwcM/i3nXMFrQQZNtgi8c0Ond9/F+4K/cv1U8WYA6kdXCSDNElo6en6ig1wYwr5c
+	 TGYLZhk6ouY3Lq+W3cBYslgu00hOvJ8/PLk6s0cw5/+3x7NNezZFLBvxRbULsp53Zdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796346684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796347076;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zSrr0LgtmZwOSLXOkPrV3CqZM06luzAJWzYx6Y1M/TY=;
-	b=kF2bgAFIX2okHqZx2XLA/9ylOTFM+e0igU5Sn25c8zWv2ycNPij46hY72oHNUFsbDUXk
-	 WhzTvL+oJ6+25Rd6mxMVcBMrLHeJS3CKlHqEQQ+134jbKySGHGlulhhDJcq8VGrFqb6qk
-	 YAlXLNNBLYm+aiw9C6JophTTpTau1YBaNMg3z6Ec5yEiT/DjVOdm1fBZHvmarnPknK3kx
-	 KrNwSQsd29B9wuX8/fqXGX4d7IhHw76iMzttqCFKanaYneuxs4OkXeUrohBDal59qZhag
-	 s1y3LH/R1u90kIgBHEf0786sNCoV6xDzdB7FndoPDXUksowjQH3ziGNu8pZ+glCr2JQ==
+	bh=zZv+vlZAH6CbHGId01e/PKld3a888DR0v8VbLrop6Cw=;
+	b=zBxCTx4gCBYFuMrvYbbxHrCgK+UUtKNQYYMZS2EV4k95bfr3/z620IvluoPkZhx/JymZ
+	 xgnfA3qJx9a0goV7aZ6iCVExCAK/JWtIRd8nWGQCDCf8Ljc4DAgvBVfn397GkQthPUIF1
+	 kaIrU7wdUjfwIcT8klaAEyB99jtRHd1JCNycJ3dX4vg5q9MluD29IUpXt3+PfysyhCAZy
+	 3cEZ5T4/5fStYydxs5uEMtvlIv5FrIC039q+UcQ5rayXTq66vKYBc+ApWh2TlpAKiAhjG
+	 KeCGOqovZPmYbYH8HdAfkWrxmeXWSiqcf/w3FD2z2UyTbn/KUUkx0CutVlI51yMnBZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+3qDhRu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dn74G3A1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40DA9606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:11:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C63D9606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:17:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+3qDhRu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DF6C1F000CE;
-	Fri,  4 Dec 2026 01:11:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dn74G3A1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 930581F000C2;
+	Fri,  4 Dec 2026 01:17:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796346683;
-	bh=zSrr0LgtmZwOSLXOkPrV3CqZM06luzAJWzYx6Y1M/TY=;
+	s=k20260515; t=1796347076;
+	bh=zZv+vlZAH6CbHGId01e/PKld3a888DR0v8VbLrop6Cw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I+3qDhRuKy44XYMxFIF4yWfcGWUpMIm5O9/XBNbnVpWFJazM04lEmk2MCVbBscsrX
-	 O97QT5b7hwQqvtPMDADkQfYEdtLdafKl5D0FIBc8pqW+C4UsVqATAZZs87d+V3ra5N
-	 22WZZwdoYvIfmAvLSe0SBapIfVvg0udjCf0ChyAm0zK1RNR77R6tBvD818gRxCgDUP
-	 cGqMDaHyrcQ4TM4eWS0eusOYttZX4XuIyTMRTKViiRVOjmM8tgXr/7VdVugFoG0hpr
-	 SjwT/inVszooAYPpHVC7TI8gmAoCtItEKkYDQC3j3/4EbbATxqcg36qk4/OkwYoNeb
-	 BrqTTUsShs5HQ==
+	b=Dn74G3A1KR/kzBvoHZLsCIj/YnX97uentF/kYVbP48cWOeWmkl6zLdE/M+0Q8eM/x
+	 WFMHmh6uKAEHhpnXfIoIkclzrSd2mzwp0+9IDfxaOS3j2yK3hWtzdTOXiAdLywPH/6
+	 95tO4aKTewNN0IetlS3SdfZgCA/BN8V7gNboFlCIrqWtjjwTvwYVhnwZrfbwLx7Kf2
+	 zPuU67KMj4Z9f17xsj27uefZjVzZW6nx2I8zJW2vXcOmlekv7ZcHIe7neYqwz1VKeu
+	 1E1+3x50qpJ2uFbMs6I/5NfmYV/X1bgJT1QNV6oLtYrhkSmJg/MSklXyejvt2opJKs
+	 mcJ7Ehjz5MHTA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Davey Hughes <davidralphhughes@gmail.com>,
@@ -46,12 +46,12 @@ Cc: Davey Hughes <davidralphhughes@gmail.com>,
 	Wayne Lin <Wayne.Lin@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] drm/amd/display: Keep FreeSync flip timing across plane resets
-Date: Thu,  3 Dec 2026 20:11:21 -0500
-Message-ID: <20261204010950.1585757-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] drm/amd/display: Keep FreeSync flip timing across plane resets
+Date: Thu,  3 Dec 2026 20:17:54 -0500
+Message-ID: <20261204011700.1606802-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120213-opal-dreamboat-48aa@gregkh>
-References: <2026120213-opal-dreamboat-48aa@gregkh>
+In-Reply-To: <2026120215-protector-guts-cb53@gregkh>
+References: <2026120215-protector-guts-cb53@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,18 +106,18 @@ Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 (cherry picked from commit 4acf82d2a2dcca2d7df8649ecafb3da6c1245003)
 Cc: stable@vger.kernel.org
-[ sashal: Moved the helper to sit before amdgpu_dm_commit_planes() because the KUnit helpers used as upstream context are missing, with no change to the helper body or call site. ]
+[ sashal: Placed the new flip-time helper directly above amdgpu_dm_commit_planes() because the KUnit helpers it follows upstream are missing, and adjusted the context for the older atomic-state type and color-management condition. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 22 +++++++++++++++++++
  1 file changed, 22 insertions(+)
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 0302109de6baa..3a257bc482cbd 100644
+index de16398e0ca07..5eb7d2afe4aa1 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -9157,6 +9157,25 @@ static void amdgpu_dm_enable_self_refresh(struct amdgpu_crtc *acrtc_attach,
- 	}
+@@ -8109,6 +8109,25 @@ static inline uint32_t get_mem_type(struct drm_framebuffer *fb)
+ 	return abo->tbo.resource ? abo->tbo.resource->mem_type : 0;
  }
  
 +/*
@@ -142,7 +142,7 @@ index 0302109de6baa..3a257bc482cbd 100644
  static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
  				    struct drm_device *dev,
  				    struct amdgpu_display_manager *dm,
-@@ -9254,6 +9273,9 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
+@@ -8185,6 +8204,9 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
  		if (!dc_plane)
  			continue;
  
@@ -151,7 +151,7 @@ index 0302109de6baa..3a257bc482cbd 100644
 +
  		bundle->surface_updates[planes_count].surface = dc_plane;
  		if (new_pcrtc_state->color_mgmt_changed) {
- 			bundle->surface_updates[planes_count].gamma = &dc_plane->gamma_correction;
+ 			bundle->surface_updates[planes_count].gamma = dc_plane->gamma_correction;
 -- 
 2.53.0
 
