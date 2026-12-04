@@ -1,56 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796352752;
-	b=5tOyPkYA0q3ZSdyqUcDvVeXiJOPZIqvVe7iWsjQt9hgPajA0b9W6x3QSsUCqv55VLYMw
-	 GbPDVkxacWqQ3x6aaFHS4OUOSVsEyRmnsoflqZseu5AzsBgWxpHM+x8zJeWN8jpIbRhst
-	 3UfiMzuRG7HDQEXMu6y/UB/1+hiVeYIshpltYL+ENR+mMu+YaenCKGtPVgebhjqyE1jAx
-	 s1kX5V2OBUZaEq9u7JssaKWbwtYlsaw+sP/a3NWtwUSTE5JEo6MLhugEPsbFhZ1X9DqK6
-	 Q+vYZ47Ey3wjvlnFhZjpy9TFBXkIr7p6KaSjDUEt9kHv1O5vjP3qZ6zREDSAOoTqnHg==
+	t=1796352798;
+	b=nZ59jTb+e+vFrOQ9VArQZO9+dkRpH/b9PorfQqOT7fwmoDhD5nxOme1CsFdV8Hrpntws
+	 B8PibXbu8wcQymLpCWObezEXPa8EIrXk08E/k4tFaRevoERfy4S3DX52oAFMoxnLUNEuu
+	 fbdQ2DB0s/XGMB3dvOpZsRCwRIiAzrhyUDAKTHomPstn519iZFDcxXUpQBqml27VvuUWM
+	 1l3UKJlQ9nqbmD2dzBmDuh3Jb6WzHQ6TXk0URiDaiDVMCq98byCukDY14qvqsaDJnCrHj
+	 ZdKoEWXnzoumrA4U1uPbIhdrOynFOuZKVHhQnaDO50Rv8HisfxLlxS+23HIND56JQCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796352752;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FNuh0DQSiMqtPS1rckckqETT5Pgg50LAmdwW5mbw088=;
-	b=SyfRQN0N+uA2OUORW1Jw8LGhQEMPbcbx77tGeLSFbJZ6rO124sixDUJuoxKHWup+rld1
-	 3uFia3sgFdWBy09vJp7LyEmebsYgpeKIm1IRfnRuVDmL2900tR1LfvoZS3aUyqJ+Gypc6
-	 sezOGneYagsNKhcuLnWwQly6v0gOg8fMkzyR3TudHqlooAy4ihYIwvNxiJIP18IvnVIJM
-	 0Snenh6v4drCu/6dUEtcnfeK4XqOk89jzOvU2ttLsKYzfuP2FuFRnPb5rF/W2vwv2edQJ
-	 R7Y+AA9vvup01o6xJmEbE7y4QRL254a8Q3dYt3ep5NE5avZdrVwKCyGlX14QLL0/1rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352798;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=aXOxEtEgmOMjiQFkRBFbiWf6gGBzYO1Y+o3o35tYRfU=;
+	b=tbHWSVQZd0IOcunUdabpxZSeWAAk9IfX1RYWNcvdqC/v1saxpuYn6sgYGVcS9ijRO7Yx
+	 RqR8TfDBRLB0l1b0AKVa6iL1cPahhRDlT3eIxM5NDv+SkxzEnrlrWNEtM5PMglcn477Di
+	 R1WF8RXRZkSy66CgsebtBVDXpuIb1oIzeDmGYlURX48Rbv+CHA9VVhmj7moWMRqvpLWmf
+	 ioTr9t1PbJFlYQ8TTdaEFOkUmj1mXoMWWV2p88VMk/jXnobGUPsdZ3yTZNomedrvA/jVl
+	 rBnNFYtl0JJk1HTfR+8dZv8KOtCmttkHANxpRWYCUAo8y9YEjbOY/MTMKvMhAbAAzyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDCEOrYo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=JhMWqjbU;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8049606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 02:52:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C678F606A330
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 02:53:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C678F606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDCEOrYo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6F281F000C2;
-	Fri,  4 Dec 2026 02:52:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796352752;
-	bh=FNuh0DQSiMqtPS1rckckqETT5Pgg50LAmdwW5mbw088=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kDCEOrYoYElk/hLCz1eVun2SUMuO5kYA0ng7QfZM1re9wAgs9dqAzNnKCi/W6yo3u
-	 JxcHeim6md5ao4yxPXqeynUc5REpBp89h/D+ijL23VoH0v4/7nYYXmY7sbSnBiTTej
-	 ZpHaksPeubBfgT/pR9SSezkHeeahTr6C5wnznM5SwVpEUF2Pq4EOb3cOpOuPhNwPT7
-	 JUTnKNQh2wJNJtEK6ePYkqFpv8hul1q1Bl9xhZ/a+DMhkimnK9Y0K8SjF4jQ7egQDY
-	 RqSimRTgcDOZqJMz0rjqHGH/U3c6dKBs4Xt7P68Epm1RBkzQXctSgvDRE+HWrSXjHE
-	 aVOSyZFkEzXSA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Zack Rusin <zack.rusin@broadcom.com>,
-	Zero Day Initiative <zdi-disclosures@trendmicro.com>,
-	Ian Forbes <ian.forbes@broadcom.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] drm/vmwgfx: validate backup buffer size in command buffer processing
-Date: Thu,  3 Dec 2026 21:52:30 -0500
-Message-ID: <20261204025148.2291898-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120256-pants-schnapps-89b4@gregkh>
-References: <2026120256-pants-schnapps-89b4@gregkh>
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=JhMWqjbU
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8a052aff9e9so119054b3a.0
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 18:53:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796352797; x=1796957597; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aXOxEtEgmOMjiQFkRBFbiWf6gGBzYO1Y+o3o35tYRfU=;
+        b=JhMWqjbUfSKPfxY6RENwpbF9FxJEDh6wvtxJ7FolLuSuJm+S4und6bZY3Ohp8GiiAa
+         LINOUxRnwMgLkIQzpE/5BXh1h+cfrZZTCqr/cbBCoCnNiA8M8QZSHGNF2w2IaEAVDz5I
+         YIwKOZyIutpvbui9ak4RTvbAKjAzT00xOjMN0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796352797; x=1796957597;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aXOxEtEgmOMjiQFkRBFbiWf6gGBzYO1Y+o3o35tYRfU=;
+        b=imB1koKK+aRzp8Apx34QsKMousu6hjNalbF6qH6Nz5VLYbKjEsRS+b8W1MTELZSNqV
+         xLqbgj1DfaKXgeZ36Ta//w9Pj4J3wQou4gFOL/R+1aO8Bs0+ERozPKbbVJFDLhOz38D2
+         Mz3YHjS1WiCt9nf9ExjVwZsCWjFQTRar4bCkmKW1GEVeHiNr105hFtv5A0k9R32eqoZn
+         MgH9E7TAjbAMl7Ue/gnqVUiHOaby+Z/H7DIRQq7Sb7xlE0OBugffSgvhDFdzlmwDEGeF
+         /bhRuccJ2d3QduKJwMPeOnEbLyGSsLTskUfSG1I1q4PdYhWC5o9do5dIobwft+21zViM
+         VEmQ==
+X-Forwarded-Encrypted: i=1; AL+hErFUea64JmcGkKC1oBfstHpDJXX5joesvj7Emjxg0J3CGn+TqOCjG6U//1vYo67H7RgED8PtqMQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9jCKCxRksqVpowe4eI3hbk2LBnRpBzMrKzVnuR2Isgcaw+729J
+	rk48WQIlkTxbHjX2JUvXOiLdzse6NqelI+W9RPYy3Wlv6DyV6f05CBgyaHbhRPBbFA==
+X-Gm-Gg: AZFdTZfD2yB7aSTZkNFxfSJ/DZzV502Aa6ztA+PT6Wbz5HGBBQWRgruBHkY+oHqbabB
+	bu1B6hYXh9lNtkpKNxfp874EZo2izMIoEjvjdiCk1kti6BNLm1Vif263MZp5f4yDWbHYngdF/UJ
+	iZT+K6OAo1Ttk7nerzyyM0cwNeUrWTRQ5Owlfq6QjJDnBodwszTbyL5LEGMYSeXPAFEo+2RjWh7
+	HSg7DcaHFRzzU8N+yBve0cf7ZWeZxluBUWgS/PzAAOlSx6ZOezjrd+qnebg2NjWs7/FoLuZJ/lY
+	FvEKa2MLyuFn8EZSrTUM2f11BEtWVRtKFzOO01DZD4Ts1do1a2t1IR0hNmX2SI/DRGRkPK0NYyz
+	QQVoMXP46FzXXtORV7RkIwn0RPQjT2KF0LguAglOflsEdkYYqrMiU2b5IDEI3my7Dl8CMSn9T7O
+	8ceFnNZR/36dlpMOHur/7IqYRwgKQ6HyNMMBqwz0dvl3/kDYejtcl1OlOCBx7izVGL8gExztMzv
+	5TiiF1fHd/1cmv2ZlkwhhVFRRrD3dhv6zxjKvrhdRfX9Gzhxd/IC+DSRSb7bI7WKmg3ZTKuWrFS
+	XLp+orcoaeXG/VPngJrtfIXdShbWVLljLZqTswSxIasnmAGC0kwEaFF1lrs=
+X-Received: by 2002:a17:90b:4a49:b0:3ab:1e1c:837f with SMTP id 98e67ed59e1d1-3b5e06859eamr522596a91.47.1796352796967;
+        Thu, 03 Dec 2026 18:53:16 -0800 (PST)
+Received: from localhost ([2a00:79e0:203d:7:baaf:2341:c22:c17a])
+        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b5c7d7a6b5sm6777669a91.14.2026.12.03.18.53.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 18:53:16 -0800 (PST)
+From: Chen-Yu Tsai <wenst@chromium.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Chen-Yu Tsai <wenst@chromium.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	linux-usb@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Stephen Boyd <swboyd@chromium.org>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
+	Johan Hovold <johan@kernel.org>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/4] usb: of: Ignore 0-based or unnumbered OF graphs in usb_of_get_connect_type()
+Date: Fri,  4 Dec 2026 10:52:39 +0800
+Message-ID: <20261204025243.807657-2-wenst@chromium.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+In-Reply-To: <20261204025243.807657-1-wenst@chromium.org>
+References: <20261204025243.807657-1-wenst@chromium.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,92 +109,156 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Zack Rusin <zack.rusin@broadcom.com>
+USB downstream port numbering in both the USB specifications and the USB
+device tree bindings (usb-device.yaml, usb-hub.yaml) starts at 1; valid
+USB port graphs never define port@0 or an unnumbered "port" node.
+usb-hcd.yaml will also gain a "ports" child node following this 1-based
+numbering for attaching USB connectors to downstream ports via OF graphs.
 
-[ Upstream commit c1e6267b9dd3e04f9dc29e500414cc4fc237dec1 ]
+However, existing dual-role USB controller bindings (as well as the
+legacy unnumbered "port" in mediatek,mtk-xhci.yaml) use OF graph
+connections that do not follow 1-based USB port numbering:
 
-vmw_cmd_res_switch_backup lets userspace bind an arbitrary MOB to a
-resource without checking that the MOB is large enough for the resource's
-guest_memory_size. The dirty-tracking bitmap is allocated based on the
-MOB size, but later accessed using the (larger) surface size, causing an
-out-of-bounds write in the bitmap that corrupts adjacent slab memory.
+- An unnumbered "port" child node for usb-role-switch (e.g. dwc2,
+  chipidea, cdns3, and single-port snps,dwc3) or a Type-C SuperSpeed
+  endpoint (mediatek,mtk-xhci).
+- 0-based port@0 (HS) and port@1 (SS) numbering (existing snps,dwc3
+  bindings).
 
-Add a check that backup_offset + res->guest_memory_size does not exceed
-the buffer size before allowing the backup switch.
+Currently usb_of_get_connect_type() checks of_graph_is_present() without
+verifying that the graph uses 1-based numbering. As a result:
 
-DX shaders and stream outputs never set guest_memory_size, and both were
-allocated with kmalloc(), so the check would read uninitialized memory for
-SVGA_3D_CMD_DX_BIND_SHADER and SVGA_3D_CMD_DX_BIND_STREAMOUTPUT and could
-reject valid binds. Allocate both with kzalloc() so their
-guest_memory_size is 0 and the check only bounds the offset.
+- Controllers with an unnumbered "port" node never match a 1-based port
+  number and return USB_PORT_NOT_USED, causing external hot-plug devices
+  to be marked DEVICE_FIXED.
+- Controllers with 0-based port@0/port@1 nodes match the wrong port on
+  port 1, and once root-hub raw port lookup is used, SuperSpeed port 2
+  finds no port@2 and returns USB_PORT_NOT_USED (DEVICE_FIXED).
 
-Fixes: a97e21923b42 ("drm/vmwgfx: Hook up guest-backed surfaces")
-Cc: stable@vger.kernel.org
-Reported-by: Zero Day Initiative <zdi-disclosures@trendmicro.com> # ZDI-CAN-34068
-Closes: https://lore.kernel.org/all/BYAPR01MB38301CFC012E873340F77E3D80662@BYAPR01MB3830.prod.exchangelabs.com/
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Reviewed-by: Ian Forbes <ian.forbes@broadcom.com>
-Link: https://patch.msgid.link/20261027031533.2241918-1-zack.rusin@broadcom.com
-[ sashal: adapted kmalloc_obj()/kzalloc_obj() allocation helpers to the older kmalloc()/kzalloc() with sizeof and GFP_KERNEL in the shader and streamoutput hunks. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Since port@0 indicates a 0-based scheme where port@1 is also shifted,
+ignore the entire OF graph whenever port 0 is present (via
+of_graph_get_port_by_id(np, 0), which treats a missing "reg" property on
+an unnumbered "port" node as 0 as well). Such controllers fall back to
+USB_PORT_CONNECT_TYPE_UNKNOWN unless hard-wired child USB device nodes
+(which already use 1-based port numbers, e.g. onboard hubs under
+snps,dwc3) are present.
+
+Note two behavioral details on existing 0-based snps,dwc3 device trees:
+
+- On controllers with port@0/port@1 nodes (around 174 in-tree nodes,
+  such as Qualcomm sc8280xp and Apple t600x boards), the sysfs
+  "removable" attribute changes from "removable" (previously matched
+  by accident via 0-based port@1 on logical port 1) to "unknown".
+- A 0-based snps,dwc3 node defining only port@1 without port@0
+  (currently only rk3576-lckfb-tspi-3m.dts, which has hub@1 plus
+  ports/port@1 for its SuperSpeed Type-A port) cannot be distinguished
+  from a 1-based graph here; once raw-port graph lookup is used, its
+  SuperSpeed port's connect_type changes from "hardwired" to "not used"
+  (while "removable" remains "fixed").
+
+This issue was flagged during a review by an AI coding agent
+(Antigravity). The code change and commit message were drafted by the
+agent and reviewed by me. The port0 != NULL ignore path is
+compile-tested only (not exercised on MT8195 Cherry Dojo).
+
+Fixes: 82e82130a78b ("usb: core: Set connect_type of ports based on DT node")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c      | 8 ++++++++
- drivers/gpu/drm/vmwgfx/vmwgfx_shader.c       | 2 +-
- drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c | 2 +-
- 3 files changed, 10 insertions(+), 2 deletions(-)
+ drivers/usb/core/of.c | 49 ++++++++++++++++++++++++++++++-------------
+ 1 file changed, 34 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-index 139efb1a3d898..5a462f52cd659 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-@@ -1812,6 +1812,7 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
+diff --git a/drivers/usb/core/of.c b/drivers/usb/core/of.c
+index a6ee20d8774e..a040fae5710b 100644
+--- a/drivers/usb/core/of.c
++++ b/drivers/usb/core/of.c
+@@ -76,13 +76,8 @@ bool usb_of_has_combined_node(struct usb_device *udev)
+ }
+ EXPORT_SYMBOL_GPL(usb_of_has_combined_node);
+ 
+-static bool usb_of_has_devices_or_graph(const struct usb_device *hub)
++static bool usb_of_has_devices(const struct device_node *np)
  {
- 	struct vmw_bo *vbo;
- 	void *info;
-+	u64 end;
- 	int ret;
+-	const struct device_node *np = hub->dev.of_node;
+-
+-	if (of_graph_is_present(np))
+-		return true;
+-
+ 	for_each_child_of_node_scoped(np, child)
+ 		if (of_property_present(child, "reg"))
+ 			return true;
+@@ -90,38 +85,62 @@ static bool usb_of_has_devices_or_graph(const struct usb_device *hub)
+ 	return false;
+ }
  
- 	info = vmw_execbuf_info_from_res(sw_context, res);
-@@ -1822,6 +1823,13 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
- 	if (ret)
- 		return ret;
- 
-+	if (check_add_overflow((u64)backup_offset,
-+			       (u64)res->guest_memory_size, &end) ||
-+	    end > vbo->tbo.base.size) {
-+		VMW_DEBUG_USER("Backup buffer too small for resource.\n");
-+		return -EINVAL;
++/*
++ * USB downstream port numbering starts at 1. An OF graph containing port@0
++ * or an unnumbered "port" node (such as legacy usb-role-switch or 0-based
++ * snps,dwc3 bindings) does not follow the USB port numbering scheme.
++ */
++static bool usb_of_has_graph(struct device_node *np)
++{
++	struct device_node *port0;
++
++	if (!of_graph_is_present(np))
++		return false;
++
++	port0 = of_graph_get_port_by_id(np, 0);
++	if (port0) {
++		of_node_put(port0);
++		return false;
 +	}
 +
- 	vmw_validation_res_switch_backup(sw_context->ctx, info, vbo,
- 					 backup_offset);
- 	return 0;
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c b/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
-index bc89a137ab6d9..b53b8e43fa6de 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
-@@ -597,7 +597,7 @@ int vmw_dx_shader_add(struct vmw_cmdbuf_res_manager *man,
- 	if (!vmw_shader_id_ok(user_key, shader_type))
- 		return -EINVAL;
++	return true;
++}
++
+ /**
+  * usb_of_get_connect_type() - get a USB hub's port connect_type
+  * @hub: hub to which port is for @port1
+  * @port1: one-based index of port
+  *
+  * Get the connect_type of @port1 based on the device node for @hub. If the
+- * port is described in the OF graph, the connect_type is "hotplug". If the
+- * @hub has a child device has with a 'reg' property equal to @port1 the
+- * connect_type is "hard-wired". If there isn't an OF graph or child node at
+- * all then the connect_type is "unknown". Otherwise, the port is considered
+- * "unused" because it isn't described at all.
++ * port is described in a valid 1-based OF graph, the connect_type is
++ * "hotplug". OF graphs containing port@0 or an unnumbered "port" node are
++ * ignored. If the @hub has a child device with a 'reg' property equal to
++ * @port1 the connect_type is "hard-wired". If there isn't a valid 1-based OF
++ * graph or any child node with a 'reg' property then the connect_type is
++ * "unknown". Otherwise, the port is considered "unused" because it isn't
++ * described at all.
+  *
+  * Return: A connect_type for @port1 based on the device node for @hub.
+  */
+ enum usb_port_connect_type usb_of_get_connect_type(struct usb_device *hub, int port1)
+ {
+-	struct device_node *np, *child, *ep, *remote_np;
++	struct device_node *np = hub->dev.of_node;
++	struct device_node *child, *ep, *remote_np;
+ 	enum usb_port_connect_type connect_type;
++	bool has_graph = usb_of_has_graph(np);
  
--	shader = kmalloc(sizeof(*shader), GFP_KERNEL);
-+	shader = kzalloc(sizeof(*shader), GFP_KERNEL);
- 	if (!shader) {
- 		return -ENOMEM;
- 	}
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c b/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
-index edcc406590385..7a4bd668ff0d8 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
-@@ -284,7 +284,7 @@ int vmw_dx_streamoutput_add(struct vmw_cmdbuf_res_manager *man,
- 	struct vmw_private *dev_priv = ctx->dev_priv;
- 	int ret;
+ 	/* Only set connect_type if binding has ports/hardwired devices. */
+-	if (!usb_of_has_devices_or_graph(hub))
++	if (!has_graph && !usb_of_has_devices(np))
+ 		return USB_PORT_CONNECT_TYPE_UNKNOWN;
  
--	so = kmalloc(sizeof(*so), GFP_KERNEL);
-+	so = kzalloc(sizeof(*so), GFP_KERNEL);
- 	if (!so) {
- 		return -ENOMEM;
- 	}
+ 	/* Assume port is unused if there's a graph or a child node. */
+ 	connect_type = USB_PORT_NOT_USED;
+ 
+-	np = hub->dev.of_node;
+ 	/*
+ 	 * Hotplug ports are connected to an available remote node, e.g.
+ 	 * usb-a-connector compatible node, in the OF graph.
+ 	 */
+-	if (of_graph_is_present(np)) {
++	if (has_graph) {
+ 		ep = of_graph_get_endpoint_by_regs(np, port1, -1);
+ 		if (ep) {
+ 			remote_np = of_graph_get_remote_port_parent(ep);
 -- 
-2.53.0
+2.56.1.915.g69d5ec7298-goog
 
