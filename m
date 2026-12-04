@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796384470;
-	b=JmsVGMfnIQRpL+m9uhF2HkNMQ5tD5RH93JLEam0y1KCMkvzkxtLd7XOLMlqfvzsYd/dB
-	 2UqF2ClVCWCjvVm413JEqQ5HsdJDQeZNKBuvIslnj0OINy2xpWR3dBQT/6au0ple61j7R
-	 05hBpVvWQ9HgIABbrZNUgpk+7Ji9YxUZGssHZ+8zxJmJQK6yq1ORB5CDZz51qHuvE/h4u
-	 JcUQrJt9aK7wnI2DEA+J9cpIF8zlVM8gf9DEsJM+0erIF7VCsRcdCrydCqEz73Nr4zbx3
-	 pcAOPzSg/QSjW/eD+JMMIf/x/vaomuIpwg2RKkc3SsKaNuD9AVRx5ak96MP1R+Xv4yA==
+	b=tv7/4cBFlkq1fMcb6fzT3DDpy6IQNpD8K83yRWnPFdxl+qMfwCDfXrbXXoNgt0GHCnqj
+	 Y8E912U5T126l7FuBd5RUfqGKhuH4sOtgdmxI39VdqgEshVkG/Q3UXxewosicD4riv/TP
+	 maG15ueXyo5++U/NwjCj3XJGRCFryhWxsnOa3ZkOoLj/l/hCI0KgKnjH94py+C5hNWeTm
+	 Ex93mAjfbt8BQA4VH7SHbHwioZpDwBTLVL4OZAuHLobIgmJyzQSNL6qL8RygkOr+GoySD
+	 lplyIxwgRc/zAkFIq79GoRFPdF91qkIAom2UAEy/ynalvmOqc4H46cwNAvY1iwVltUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796384470;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=RUlGxhyBC1jGCBj9mMM2VdEmVZBe6Cm7s0z5FFjHTFY=;
-	b=Li/D7VSQXdCnylAUlCycuQg7l9lLNdfHpn0rS1dzGwkkzpW/yFk+6mFoh+2qwN7+rsAf
-	 9ukgVSV6W2yfeWSd4Wyfa8ZtGLdEMTDOYwNZREKv8mHbhBQYLZhvjQpmX1MhVcoURSvA3
-	 etcyuW2BDDpEBUCi5x6dgVFk8scP1CFovX6HyGCOJwMLtOMSlxBCTjklB7fgBc/RZs17h
-	 JngWkDFFeCFCvT5A59L7bXMyyB1DbfKpxaBegTebi/9+Um2Hd5QxzHVkvKnFBfXgoDEiZ
-	 CIqO7OPKmpD1h6iveSr4coy//ysSFJU8IK8bsHbrgP6CI0O6Xuwo74AehptE6SdULQg==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=hNLBJhp8o/m3dUKts4p9OvFI19NmtVc78TKZK0mEorA=;
+	b=P08DyDGdn7nYtVqxU5e+u8OAPJ40X2Rl6TgfL3/ysZYcldp1CLR5IoK0B8fqVFH4UWQd
+	 U8acsOt9eYflPr3ny4bSBIwPEWZGeSd3n+Q398XjBee9QWP7VN4pPv5DOLJNIbBAQ4rMt
+	 UGLiPirIjRrFQJ2oIdOSrzJ1caCBvYmfWbSmlAgIuqcI59vgk88wrDztPVWv+6nElKtq2
+	 3/mZFfDbsshI9GAN0C9Jjbzw5uw+oYEJ9Awfu0+U6rwNV6H4Njwun3g7F2beQ15kSwhop
+	 SJrvxoWGneTb1EvVcpDVYtYPoGVTbqqpSvkTgw0Fe3zZ+YcRZjgSEG6fRWRLIJVaqrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OhWftNkU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CdAQhQ4i;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5FA606A332;
-	Fri,  4 Dec 2026 11:41:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93AA4606A32F
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 11:41:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93AA4606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OhWftNkU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2724E1F000CE;
-	Fri,  4 Dec 2026 11:41:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384470;
-	bh=RUlGxhyBC1jGCBj9mMM2VdEmVZBe6Cm7s0z5FFjHTFY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OhWftNkUHYCHEz/VmBICllmoyuPcfHQh0y2XHz6yN6c+FOoTDf1hiI5FceNhGZPeM
-	 XWHxAGtEcygGrVmRGiq0STtbCAgsPvtG5Whha4n923BcgUt4oLdL4IfVlD4jIIyxco
-	 o+UaCp8zs0JE486/Bq1juNuDjSQ2IbaGg/5kWkmk=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0165/1167] Bluetooth: Fix not updating of hdev->commands[] after reset
-Date: Fri,  4 Dec 2026 18:53:12 +0900
-Message-ID: <20261204100706.376969475@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CdAQhQ4i
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so5517495e9.3
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 03:41:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796384469; x=1796989269; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hNLBJhp8o/m3dUKts4p9OvFI19NmtVc78TKZK0mEorA=;
+        b=CdAQhQ4i3TlxKbQTS6QdqRVMKf68XqSGRzku8Hss7HxtOMRqADsTSuyiOC85Pvaujf
+         b3jEteWXICCDzHJ2TqEhAUD0pPCXKLLsygGOcZjP4MeIdr+0zr0tJ0I9FyDKwBlgFeI3
+         uTxylclwrBLl5uqBcux33uXcJwvvCCa74lRGFhy4DDXpioQRtO8AWof9Bfv3Fqqmmtk2
+         NIYpsn2E3NV+3kDQYDbeqVQBEGkSRvNvFJw0XMUNRoyFJ7nGvBlDPTNXr62elSjjFble
+         y02OyMWBGrU2wRYXqOC1Et7QDfRTlxqvY+H+zJ3qD3DXOFNGMxs5tQg4n+XMpqE8IOC9
+         2gbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796384469; x=1796989269;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hNLBJhp8o/m3dUKts4p9OvFI19NmtVc78TKZK0mEorA=;
+        b=r/mmvloXf3FmpUIQEH8OJTU+sGia5k97keyt1ZYf9Dy80HpQ83WuRSUgI5Sp3GdstT
+         ss+6EzTFvT1Bslu9UeRygDAIjR85Pm0ghqMYY/C05f6g7eFY9o70retfJ8OJzQ6+F8dS
+         sx5qLrV1wBLqr7ywEP18v85AV+BlYgGnOiZxvgI6Zn42pOcFeexFoRL/Fa09ADTQtWNS
+         D6JyNH/pLg9w2C2DVTcnd6tuo66fng+AWsElFlLh+C7vZNIGIEvka+zri/apQoh7bVs2
+         Noc0Kg8/uan61nZy9HnCGgja3TtH2YJErpoGCI9gX6B6pMFV1eRQ5dch6vDWLcf2cWTM
+         XqAQ==
+X-Forwarded-Encrypted: i=1; AL+hErGgxeby/Ii4OUnxeg+0HCYZ8rgvR6Z/cD7e+QqRCbnaGj49IOnsikDncvBeYKCmIVX6ilHBMsI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z93dsfZSmCs+nTenWzxQ+S4WTO2nzqDMtieU2le7UtoFuCdv6ls
+	GGWseknl7lWHVkhoPqjCAq0NU6dj/Ei6VZ0wxH9qG697SzWTTk0tLW3+
+X-Gm-Gg: AZFdTZfP8J7VUvZ9VsZy09gvwJ6lQPyHnWzHBCquKFxYt9GuRrg/A7iqB45pDNmlyMM
+	RylW8C4lLvFOo+Ua+xSxBxzY5kuLKK7Vz+VMAXMiBoqPAPVAmQIO2rUndovvXSuUffetMkWS+YS
+	Hmjv12tQxjzoiVmQUoBgZorZfVgPruMS8OgA3KMPrrhtAM88MPk/b6kU89tuDlKe/Rr2yykuhYc
+	ATrxK9dc9ciGnuXn+y33FBkkj4wN7/qvkHnbkrV2cOQ4evDW8CuCN+Pek+TZOc9ZakM4lXJTWkO
+	+gX0abvCUWbl0UL1R9T4judJsHrtVhcpIjeQqkcOcE7/Zb10fTmccfCC9UbJbB2uvCfpwf8w0pr
+	Izp8QaMo9ONeMU+p1akEhsyiAg4iMej1EtSz9aG4m/JDoFTIXf/DZhrZkfnO2hEf6cpf3jG8Nlp
+	LXg0TsUzR5ZGXh7eOse+2PH/znVmZK5VDEE3WdI8MJFbR6p9UoGuk5rRGWbxcdKJDhmQDPxBgC1
+	IG2dOtaqdWOn+u1WHOIrzDQSW/0UnHk5s0UGQvSaSfRibGRe26qbyErosqQ61pbSBnZ312w0RQn
+	Itb8rgPMXHPWUB4CKG4jq4oJFZAzYlsNkrPoZLcf3xEmfR98/p8t7rJwO/pU7Za5kMFLWDknUqF
+	1
+X-Received: by 2002:a05:600d:82e4:b0:4a7:76fa:87e9 with SMTP id 5b1f17b1804b1-4bbeb8eb938mr32488795e9.21.1796384468867;
+        Fri, 04 Dec 2026 03:41:08 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2acc6esm52439305e9.14.2026.12.04.03.41.05
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 03:41:08 -0800 (PST)
+Message-ID: <7fee97df-8ea7-4044-a3b8-bda2a59a3b52@gmail.com>
+Date: Fri, 4 Dec 2026 12:41:05 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,45 +93,111 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 29/35] mm/hugetlb: don't share page tables of a VMA
+ during mprotect()
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+ stable@vger.kernel.org
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-29-9bbeabb555d2@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-29-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
+> When mprotect() of a shared hugetlb mapping races with a hugetlb fault
+> in another process that can share the same PMD table, we can end up with
+> page table entries that don't match the VMA flags, such as writable ones
+> in a PROT_READ mapping or PROT_NONE ones in accessible VMAs.
+> 
+> huge_pmd_share() takes i_mmap_rwsem and shares a PMD table if the flags
+> of the two VMAs match, so while that lock is held the entries in a
+> table have to match the flags of its VMA.
+> 
+> However, mprotect_fixup() stores the new flags without i_mmap_rwsem, and
+> only hugetlb_change_protection() takes it. A fault in between shares a
+> table that still has the old entries, and the walk then unshares the
+> table instead of changing them:
+> 
+>     process A                        process C
+>     VMA is RW, entries are RW        VMA is R, PUD is empty
+>     =========================        ======================
+>     mprotect_fixup()
+>       VMA flags = R
+>                                      huge_pmd_share()
+>                                        i_mmap_lock_read()
+>                                        flags match, take A's table
+>                                        i_mmap_unlock_read()
+>       hugetlb_change_protection()
+>         i_mmap_lock_write()
+>         huge_pmd_unshare()
+>           clear A's PUD, return 1
+>         skip the entries
+>                                      VMA is R, entries are RW
+> 
+> mprotect() changes both the flags and the entries while holding the
+> mmap lock in write mode.
+> 
+> Let's fix it by only sharing the page tables of another VMA if we can
+> try-read-lock the mmap lock of its mm. If the trylock fails, we simply
+> try the next VMA, or allocate our own page table.
+> 
+> A trylock is fine, as we hold i_mmap_rwsem, which is usually taken under
+> the mmap lock.
+> 
+> This has medium urgency, as it can result in endless page fault loops if
+> mprotect() races with PMD table sharing and we end up with PROT_NONE
+> entries in accessible VMAs. If the kernel accesses such memory, for
+> example in copy_to_user(), the loop happens in the kernel and the task
+> cannot be killed.
+> 
+> Fixes: 39dde65c9940 ("[PATCH] shared page table for hugetlb page")
+> Cc: <stable@vger.kernel.org>
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-------------------
+LGTM:
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-[ Upstream commit e00aa1a33f81a5e25b510f569ab9cb9f97eb41b9 ]
-
-Read Local Supported Commands was only read once during the INIT/SETUP
-flow, but the supported commands bits may change at runtime, for
-example after a firmware change applied with vendor commands, so update
-hdev->commands[] every time the response is received.
-
-Fixes: 6a070e6e81ad ("Bluetooth: Store supported commands only during setup procedure")
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- net/bluetooth/hci_event.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 2407ff299f8e9..af1592b82d299 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -782,9 +782,7 @@ static u8 hci_cc_read_local_commands(struct hci_dev *hdev, void *data,
- 	if (rp->status)
- 		return rp->status;
- 
--	if (hci_dev_test_flag(hdev, HCI_SETUP) ||
--	    hci_dev_test_flag(hdev, HCI_CONFIG))
--		memcpy(hdev->commands, rp->commands, sizeof(hdev->commands));
-+	memcpy(hdev->commands, rp->commands, sizeof(hdev->commands));
- 
- 	return rp->status;
- }
 -- 
-2.53.0
-
-
-
+cheers,
+jose a. p-a
