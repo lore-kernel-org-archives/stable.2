@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407080;
-	b=Bgzb03x9g5y/sixlnjqkHx557gnogN6wSpsvxuf2cmoSE9Y6V4XiqvzZ8sqNT1IC4Xjo
-	 1A9DXXejdJoZ3Bx1YhcmvvL0QHZSA2Bxa3wvtGIIu0c1dn9KUMRvObbsluEY1KldnEM+X
-	 xhL4vLakuVByQxwBnHmKArsszMDoHYYFpMJw8jwsEm53vH+25vNv3JpYbnvrZ3AfPBjxB
-	 pyHPE33G7lU6l9W4h5Y//84Di5IwsVlRl6rZ/KAqVSMA1g/tb+rYvv0dFrxCyFcKobwvm
-	 0/52e7VxvG1MI9wJjOw6pdAVBO8kprdHCqQjY0iIRo6G8mfDg33F8qhlizPE6vtZ5Kw==
+	t=1796407182;
+	b=SNhaeDVp9vweWC4XQerUaff3AiDwHymE73uwYqjhG8F4/opgfHbCgfaL8c/IebPgs20+
+	 iR6oTVDVWzds3TUyO/AgF3/aYaLcp49AlWXw/5m502c9pK8Ulqjauupr/kZzQ+WhB6zDu
+	 cCCVLNlX3tnVBb0AmiXrg5YCm7dqaahIPxo3iSruDN8Yv0HgGL/Yz8IOGSGxvH33cav0u
+	 rmR0+oWZFer2R4eaUdCV8BtMSxCVN5pNzgU1CDOtqtzz2i2Pu91k+gxOZw4WjzBnH5/P+
+	 4h2JPCFAsn/QffqoHhRkPuXK0p9ll3j6IxK8l95T2h8ZBfqacSK6EZXd8m3kn+Xjx6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407182;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=tpCDLXD/O3EwEXqDFVdsklW4pz1SJs2KbPATwGGrUOM=;
-	b=3eDiRFmw/AV5owi9mpk05uc8naVd594PohYpTn+rYNJtzWxIa66VSU7p75RuaEH5PM7z
-	 yos6OhyBTztYfFBM33Rt+PB3OhBGON58krrqOBsSCO87vyVWQqwCbHqK4NbKVSknULJK8
-	 FCV+GJawrv5qmoSpvnRuVvmT9s3Kqj+bJuL1sGsU9PQDU4++GuatEPtESpnAnm1LdLYy0
-	 gD0FVRkYgHtUT9Ek+2XPJ4FzePqMEO0NxzEMukea/RtARNlv4Du3uqXSEQKQ1lAW/stH+
-	 ufc/YdpdHM4PKe7PI8NuIsu7572C60Pij/DDYyynhdSQhZeo2gk+aWHG9HGHBSTXZuA==
+	bh=PlC74ktF8iO2gWkKM2FnYeWAkOU2donVcPXqUJFf3EE=;
+	b=1V0V2KYJrAeVZ4rI/Jib+7uktz1uHDy6EiziyOYXwO7X7y9UGN250UTkW8fqhNccaNIX
+	 DRZeG/b5hxI/Uqdbcwu0+0acPdoFmLpAXfW42FAVw4NOD917+9WMqIVeruvaZZBA0Hjek
+	 XJ4xJOiyfDnch3JVd7niLZRywcGp65DyIqtWozlkTMOzlw36vXKFdGC8wXzsZS8pyeNWQ
+	 idpUtP7FJIa5pkH6nmX3o4AO02qD+IrjrtAPFk6n/XKKodrOnq5UPJw06tRyyXoD6jWTi
+	 RuE8+lviifeKNfmzMOuBPGxiYo2rgMG1A6cLlVNx5Vyz64TBG6Y7l1g4QVemgm+2F9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GmVc+AJ8;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PAVESEUO;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8DFD606A33A
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 17:57:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8DFD606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D333F606A68F
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 17:59:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D333F606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GmVc+AJ8
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PAVESEUO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407079;
+	s=mimecast20190719; t=1796407181;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=tpCDLXD/O3EwEXqDFVdsklW4pz1SJs2KbPATwGGrUOM=;
-	b=GmVc+AJ8FZosyRqm0qHw5lJoOQik8Y/VzITBp1YwQ4LJYU7Rfht75llCuYn6c6WOglIoqF
-	TaFuGENlO4Q68UeuXhXPqlrcZm2HT/Y4U+sdkN6pD+ySvd0hMuTam2CKfptNbEjfNE3efB
-	jPo3C/itHRZkb10WqNyQ8wo67hUlbYA=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=PlC74ktF8iO2gWkKM2FnYeWAkOU2donVcPXqUJFf3EE=;
+	b=PAVESEUO9+HANeZiKrOOGwaKkWy37vHf8+d3b7n4f2aQHBpmpUhkob+CDFrkNikVEeZwC/
+	hDslCdvSey2wMBPuA5XdHpC44muEYVlZylowDRpXTNGDO/8iLcbxYGhKDn18hcF8Fz1eOX
+	tTQtoznHCJJdarpr6L8R8gXjiPFSJwE=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-22-Zpoov0mSPuqlkOA0wdtciA-1; Fri,
- 4 Dec 2026 17:57:54 +0000
-X-MC-Unique: Zpoov0mSPuqlkOA0wdtciA-1
-X-Mimecast-MFC-AGG-ID: Zpoov0mSPuqlkOA0wdtciA_1796407073
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-139-yGB6AAOPPBOqrvubjv7B5g-1; Fri,
+ 4 Dec 2026 17:59:36 +0000
+X-MC-Unique: yGB6AAOPPBOqrvubjv7B5g-1
+X-Mimecast-MFC-AGG-ID: yGB6AAOPPBOqrvubjv7B5g_1796407175
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6726D18AE6E7;
-	Fri,  4 Dec 2026 17:57:53 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 63D0119670CD;
+	Fri,  4 Dec 2026 17:59:35 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 8F1F718019CB;
-	Fri,  4 Dec 2026 17:57:51 +0000 (UTC)
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id B52F8BB9;
+	Fri,  4 Dec 2026 17:59:33 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
-Cc: maz@kernel.org,
-	oupton@kernel.org,
-	kvmarm@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH 4/4] KVM: arm64: vgic: Linearise AP list pruning process
-Date: Fri,  4 Dec 2026 18:57:40 +0100
-Message-ID: <20261204175740.2153746-5-pbonzini@redhat.com>
-In-Reply-To: <20261204175740.2153746-1-pbonzini@redhat.com>
-References: <20261204175740.2153746-1-pbonzini@redhat.com>
+Cc: Sean Christopherson <seanjc@google.com>,
+	stable@vger.kernel.org,
+	Chris Mason <mason@kernel.org>,
+	Stefan Teodorescu <fane@google.com>
+Subject: [PATCH 01/17] KVM: x86/mmu: Flush TLBs if child SPTE is zapped when splitting a huge SPTE
+Date: Fri,  4 Dec 2026 18:59:14 +0100
+Message-ID: <20261204175930.2154542-2-pbonzini@redhat.com>
+In-Reply-To: <20261204175930.2154542-1-pbonzini@redhat.com>
+References: <20261204175930.2154542-1-pbonzini@redhat.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,250 +82,96 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-From: Marc Zyngier <maz@kernel.org>
+From: Sean Christopherson <seanjc@google.com>
 
-The algorithm used to prune IRQs sitting in the AP list has a quadratic
-complexity, as any concurrent change in the list results in a restart of
-the processing. The locking is also rather complicated, as we have to
-take the locks for both source and target vcpus, plus the per-irq lock.
+Queue a TLB flush when eagerly splitting a huge SPTE and adding a child
+SPTE to the rmap fails due to hitting the recycle threshold.  If adding to
+the rmap fails, __rmap_add() zaps the entire list of rmaps, including the
+recently-added child SPTE.  Eliding the flush in that case is unsafe as the
+huge SPTE is still PRESENT, after the TLB flush  performed by __rmap_add(),
+i.e. can be (re)cached by running vCPUs.
 
-While this has served us well so far, people are finding new and amusing
-ways to abuse the locking and perform a DoS on the host. Not fun.
+Push the TLB flush out from __rmap_add() to its two callers by returning a
+bool to indicate that a TLB flush is needed.  Return "TLB flush needed"
+instead of success/failuire so that a feature cleanup can simply return the
+result of kvm_zap_all_rmap_sptes() (which *should* always be true; if there
+isn't at least one rmap entry, then things have really gone sideways).
 
-Instead, switch to a linear approach where potentially moved IRQs are
-taken off the AP list and then dispatched onto their new targets. This
-simplifies the locking (only one vcpu lock at any given time), and only
-the interrupts that have been changed during that process are evaluated
-again. This allows the pruning process to converge much quicker.
-
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-Reviewed-by: Oliver Upton <oupton@kernel.org>
+Fixes: 0378739401cf ("KVM: x86/mmu: Avoid unnecessary flush on eager page split")
 Cc: stable@vger.kernel.org
+Reported-by: Chris Mason <mason@kernel.org>
+Reported-by: Stefan Teodorescu <fane@google.com>
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261113155010.442816-2-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 ---
- arch/arm64/kvm/vgic/vgic.c | 175 ++++++++++++++++++-------------------
- 1 file changed, 87 insertions(+), 88 deletions(-)
+ arch/x86/kvm/mmu/mmu.c | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
-index bea848c93a99..a7e3e1a8a64f 100644
---- a/arch/arm64/kvm/vgic/vgic.c
-+++ b/arch/arm64/kvm/vgic/vgic.c
-@@ -754,6 +754,29 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsigned int intid, void *owner)
- 	return ret;
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index b122061b1fab..1fae6743aacd 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -1736,7 +1736,7 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+ 
+ #define RMAP_RECYCLE_THRESHOLD 1000
+ 
+-static void __rmap_add(struct kvm *kvm,
++static bool __rmap_add(struct kvm *kvm,
+ 		       struct kvm_mmu_memory_cache *cache,
+ 		       const struct kvm_memory_slot *slot,
+ 		       u64 *spte, gfn_t gfn, unsigned int access)
+@@ -1756,8 +1756,9 @@ static void __rmap_add(struct kvm *kvm,
+ 		kvm->stat.max_mmu_rmap_size = rmap_count;
+ 	if (rmap_count > RMAP_RECYCLE_THRESHOLD) {
+ 		kvm_zap_all_rmap_sptes(kvm, rmap_head);
+-		kvm_flush_remote_tlbs_gfn(kvm, gfn, sp->role.level);
++		return true;
+ 	}
++	return false;
  }
  
-+/*
-+ * This helper checks the target *and* does the laundry, nuking the irq off
-+ * the ap_list when necessary, and doing the refcount drop on LPIs. -ENOENT
-+ * is returned when LPI release is warranted.
-+ */
-+static struct kvm_vcpu *vgic_predict_target(struct kvm *kvm, struct vgic_irq *irq)
-+{
-+	struct kvm_vcpu *target;
-+
-+	lockdep_assert_held(&irq->irq_lock);
-+
-+	target = vgic_target_oracle(irq);
-+	if (!target) {
-+		list_del(&irq->ap_list);
-+		irq->vcpu = NULL;
-+
-+		if (vgic_put_irq_norelease(kvm, irq))
-+			target = ERR_PTR(-ENOENT);
-+	}
-+
-+	return target;
-+}
-+
- /**
-  * vgic_prune_ap_list - Remove non-relevant interrupts from the list
-  *
-@@ -765,109 +788,83 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsigned int intid, void *owner)
- static void vgic_prune_ap_list(struct kvm_vcpu *vcpu)
+ static void rmap_add(struct kvm_vcpu *vcpu, const struct kvm_memory_slot *slot,
+@@ -1765,7 +1766,9 @@ static void rmap_add(struct kvm_vcpu *vcpu, const struct kvm_memory_slot *slot,
  {
- 	struct vgic_cpu *vgic_cpu = &vcpu->arch.vgic_cpu;
-+	DECLARE_BITMAP(pend_map, VGIC_V3_MAX_CPUS) = {};
-+	DECLARE_BITMAP(kick_map, VGIC_V3_MAX_CPUS) = {};
-+	struct kvm_vcpu *irq_target;
- 	struct vgic_irq *irq, *tmp;
- 	bool deleted_lpis = false;
-+	LIST_HEAD(culling_list);
-+	int i;
+ 	struct kvm_mmu_memory_cache *cache = &vcpu->arch.mmu_pte_list_desc_cache;
  
- 	DEBUG_SPINLOCK_BUG_ON(!irqs_disabled());
- 
--retry:
- 	raw_spin_lock(&vgic_cpu->ap_list_lock);
- 
- 	list_for_each_entry_safe(irq, tmp, &vgic_cpu->ap_list_head, ap_list) {
--		struct kvm_vcpu *target_vcpu, *vcpuA, *vcpuB;
--		bool target_vcpu_needs_kick = false;
--
--		raw_spin_lock(&irq->irq_lock);
--
-+		guard(raw_spinlock)(&irq->irq_lock);
- 		BUG_ON(vcpu != irq->vcpu);
- 
--		target_vcpu = vgic_target_oracle(irq);
--
--		if (!target_vcpu) {
--			/*
--			 * We don't need to process this interrupt any
--			 * further, move it off the list.
--			 */
--			list_del(&irq->ap_list);
--			irq->vcpu = NULL;
--			raw_spin_unlock(&irq->irq_lock);
--
--			/*
--			 * This vgic_put_irq call matches the
--			 * vgic_get_irq_ref in vgic_queue_irq_unlock,
--			 * where we added the LPI to the ap_list. As
--			 * we remove the irq from the list, we drop
--			 * also drop the refcount.
--			 */
--			deleted_lpis |= vgic_put_irq_norelease(vcpu->kvm, irq);
--			continue;
--		}
--
--		if (target_vcpu == vcpu) {
--			/* We're on the right CPU */
--			raw_spin_unlock(&irq->irq_lock);
-+		/*
-+		 * We skip the processing of an irq in a few cases:
-+		 * - the irq is on the correct target: nothing to do.
-+		 * - the target is NULL: vgic_predict_target() will have
-+		 *   culled the irq from the ap_list.
-+		 * - we get an error back: the LPI has been deleted.
-+		 */
-+		irq_target = vgic_predict_target(vcpu->kvm, irq);
-+		if (irq_target == vcpu || IS_ERR_OR_NULL(irq_target)) {
-+			deleted_lpis |= IS_ERR(irq_target);
- 			continue;
- 		}
- 
- 		/*
--		 * This interrupt looks like it has to be migrated,
--		 * make sure it is kept alive while locks are dropped.
-+		 * Snapshot the vcpus to visit (more may be added later),
-+		 * and move the IRQ onto the culling list.
- 		 */
--		vgic_get_irq_ref(irq);
--
--		raw_spin_unlock(&irq->irq_lock);
--		raw_spin_unlock(&vgic_cpu->ap_list_lock);
--
--		/*
--		 * Ensure locking order by always locking the smallest
--		 * ID first.
--		 */
--		if (vcpu->vcpu_id < target_vcpu->vcpu_id) {
--			vcpuA = vcpu;
--			vcpuB = target_vcpu;
--		} else {
--			vcpuA = target_vcpu;
--			vcpuB = vcpu;
--		}
--
--		raw_spin_lock(&vcpuA->arch.vgic_cpu.ap_list_lock);
--		raw_spin_lock_nested(&vcpuB->arch.vgic_cpu.ap_list_lock,
--				      SINGLE_DEPTH_NESTING);
--		raw_spin_lock(&irq->irq_lock);
--
--		/*
--		 * If the interrupt is still ours and its affinity has
--		 * been preserved, move it around. Otherwise, it means
--		 * things have changed while the interrupt was unlocked
--		 * (it may even have been taken off the list with its
--		 * affinity left untouched), and we need to replay this.
--		 *
--		 * In all cases, we cannot trust the list not to have
--		 * changed, so we restart from the beginning.
--		 */
--		if (irq->vcpu == vcpu && target_vcpu == vgic_target_oracle(irq)) {
--			struct vgic_cpu *new_cpu = &target_vcpu->arch.vgic_cpu;
--
--			list_del(&irq->ap_list);
--			irq->vcpu = target_vcpu;
--			list_add_tail(&irq->ap_list, &new_cpu->ap_list_head);
--			target_vcpu_needs_kick = true;
--		}
--
--		raw_spin_unlock(&irq->irq_lock);
--		raw_spin_unlock(&vcpuB->arch.vgic_cpu.ap_list_lock);
--		raw_spin_unlock(&vcpuA->arch.vgic_cpu.ap_list_lock);
--
--		deleted_lpis |= vgic_put_irq_norelease(vcpu->kvm, irq);
--
--		if (target_vcpu_needs_kick) {
--			kvm_make_request(KVM_REQ_IRQ_PENDING, target_vcpu);
--			kvm_vcpu_kick(target_vcpu);
--		}
--
--		goto retry;
-+		__set_bit(irq_target->vcpu_id, pend_map);
-+		list_move_tail(&irq->ap_list, &culling_list);
- 	}
- 
-+	raw_spin_unlock(&vgic_cpu->ap_list_lock);
-+
-+retry:
-+	BUG_ON(bitmap_empty(pend_map, VGIC_V3_MAX_CPUS) != list_empty(&culling_list));
-+
-+	for_each_set_bit(i, pend_map, VGIC_V3_MAX_CPUS) {
-+		struct kvm_vcpu *target = kvm_get_vcpu_by_id(vcpu->kvm, i);
-+
-+		guard(raw_spinlock)(&target->arch.vgic_cpu.ap_list_lock);
-+
-+		list_for_each_entry_safe(irq, tmp, &culling_list, ap_list) {
-+			guard(raw_spinlock)(&irq->irq_lock);
-+
-+			/*
-+			 * Check again, now that we hold all the locks.  If
-+			 * the irq has been moved again, leave it for later.
-+			 */
-+			irq_target = vgic_predict_target(vcpu->kvm, irq);
-+			if (IS_ERR_OR_NULL(irq_target)) {
-+				deleted_lpis |= IS_ERR(irq_target);
-+				continue;
-+			}
-+			/* Catch a potential affinity change */
-+			if (irq_target != target) {
-+				__set_bit(irq_target->vcpu_id, pend_map);
-+				continue;
-+			}
-+
-+			irq->vcpu = target;
-+			list_move_tail(&irq->ap_list, &target->arch.vgic_cpu.ap_list_head);
-+			__set_bit(target->vcpu_id, kick_map);
-+		}
-+
-+		__clear_bit(i, pend_map);
-+	}
-+
-+	/* Leftovers? Same player shoot again! */
-+	if (unlikely(!list_empty(&culling_list)))
-+		goto retry;
-+
- 	/*
- 	 * Fix the last_lr_irq refcount which was obtained while
- 	 * populating the LRs. This can also result in the LPI being
-@@ -879,10 +876,12 @@ static void vgic_prune_ap_list(struct kvm_vcpu *vcpu)
- 		*host_data_ptr(last_lr_irq) = NULL;
- 	}
- 
--	raw_spin_unlock(&vgic_cpu->ap_list_lock);
--
- 	if (unlikely(deleted_lpis))
- 		vgic_release_deleted_lpis(vcpu->kvm);
-+
-+	for_each_set_bit(i, kick_map, VGIC_V3_MAX_CPUS)
-+		kvm_make_request_and_kick(KVM_REQ_IRQ_PENDING,
-+					  kvm_get_vcpu_by_id(vcpu->kvm, i));
+-	__rmap_add(vcpu->kvm, cache, slot, spte, gfn, access);
++	if (__rmap_add(vcpu->kvm, cache, slot, spte, gfn, access))
++		kvm_flush_remote_tlbs_gfn(vcpu->kvm, gfn,
++					  sptep_to_sp(spte)->role.level);
  }
  
- static void vgic_fold_state(struct kvm_vcpu *vcpu)
+ static bool kvm_rmap_age_gfn_range(struct kvm *kvm,
+@@ -7372,7 +7375,7 @@ static void shadow_mmu_split_huge_page(struct kvm *kvm,
+ 		 *
+ 		 * However, if a given SPTE points to a lower level page table,
+ 		 * that lower level page table may only be partially populated.
+-		 * Installing such SPTEs would effectively unmap a potion of the
++		 * Installing such SPTEs would effectively unmap a portion of the
+ 		 * huge page. Unmapping guest memory always requires a TLB flush
+ 		 * since a subsequent operation on the unmapped regions would
+ 		 * fail to detect the need to flush.
+@@ -7384,7 +7387,15 @@ static void shadow_mmu_split_huge_page(struct kvm *kvm,
+ 
+ 		spte = make_small_spte(kvm, huge_spte, sp->role, index);
+ 		mmu_spte_set(sptep, spte);
+-		__rmap_add(kvm, cache, slot, sptep, gfn, sp->role.access);
++
++		/*
++		 * Queue a TLB flush if adding the SPTE to the rmap zapped the
++		 * child SPTE that was just added.  In that case, replacing the
++		 * huge SPTE with a shadow page will effectively unmap guest
++		 * memory (see above), as the huge SPTE is still PRESENT and
++		 * can be (re)cached in the TLB before it is replaced.
++		 */
++		flush |= __rmap_add(kvm, cache, slot, sptep, gfn, sp->role.access);
+ 	}
+ 
+ 	__link_shadow_page(kvm, cache, huge_sptep, sp, flush);
 -- 
 2.56.1
+
 
