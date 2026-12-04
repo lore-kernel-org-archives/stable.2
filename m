@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796353438;
-	b=WHzCxjcC+HdFkdPY7WH6sGnUOs3iAVbS8jQy/aPwvf9ZaSdPKy5PCw/hibG6NQjFSMlW
-	 xvVuNDdXi5O7Ca4wI3RJE6jFmzpAlnehemWr2zRqh07adM+xb/hG69kEoYJt4Er5MkpV/
-	 Wu/KSH7Yp+TOXIYCzgyT4Fbr5Zo4PKRU7OQK5EwRHd4WLO9AFJlXMbBNu0Qy0KtJAdzFZ
-	 cmDrbT6yPAI0+6Nj1RrYpvkq8/bMv2Sf2POixWzOKqdlM5s5ffGUYJH8p+lIFn1AY/VE8
-	 GdwAjADO64uoq0MtP82StyyspDVehT3Rx0aq0Ywc/2b+Av58ufffmfcN19agL3IYcpA==
+	t=1796353607;
+	b=hsA+vyldTpytMy2Mqh0LDTZEtmzvf4rZojd+fyK2AnvZ5y95snBXeqtxOkBKVrJpQ2Uz
+	 A1tmz5tW+rgXl65G2NaWn6/w1TKwUuJWak5LON6MQoZQgTPYsnIHOhK7z/rFOtEs/ypVq
+	 mRSVvX5FY3K95fXfSlCSpKTB2cyba6gjNaGarG66o9BVXN0X3NKKfORNOm+LKsal9VBcX
+	 xIIjR/GXJCXpEYFEFn1c5Q8yRV53sABpGkohCGfdqfMZ7MyU8+Q73hVWXmJ1UV3dxqoXD
+	 zDHakEWdjqRarxYmXtlVsuv1Hl6StrBPZT+S2Xj7JAN9nmoEo5edwB0vKyhApEgqS5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796353438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796353607;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Y/tdyXgv/pTsEzIWo1XGrToDSWRkJJvdhnCqYOf/UJg=;
-	b=aQr+sTA+3EOrKEWbtiiwT59aRqvZCUDCCIKs3mpghzGF2GDSV1rmWyJlayS0xph+IV2q
-	 xDgs8XOmFZbP6fO4qqIzXH+1F60BJMw6s55DLy/4/nGphKo/BEWbHkxLsReueCZXb593F
-	 qYZRBcHjLY/BefJkCcXfaefIFxr4415+NYYbvDTT+mHqZGLeh+O3Is12O2tbfZe1YhPP2
-	 k3xQniTNBhJ56XiFCIJUa6rK4KvkgY1rZvNgcdwyvsp0x8n8ci+ZKiWG5N8E7fu3q6M0N
-	 OlMhCX37ewoHJckCDl+tI4yve6Tq2i184Ykwj/aElqUcod8LKHlzbRkN+uUpwQl170w==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=um5nlXQAWwgTyfyxjnT1sXheZvz2UCeFy0o7T4R4IIc=;
+	b=O+E0+7x9df3Hk/p3Jf/rVxrLW7sWV6mgMTH0UZAmowQp3Ip2OUDnpD3KTskXxlyc97Bt
+	 Mbpz59kVwkVPBblpCw9Nad7AJ0zFYBhprO2CGB9S09F0YlPMn40e5Rqvp94X71YdJBU48
+	 CYGBQaOs2xeU+WwV1x8dio1vF2ArkB7RF8FuB/vdldeRXQbSWwFk3kc4WMkIUBPcD/8QZ
+	 cmtgjdnYBfIqgKaIQviSJl6HKFcoS97FdOVVH5j+YvDaA5dS6MT1gb1ZKrVnWIcVJpA4/
+	 OTnCGLXEkxzIYgAtM7WatcJcKf6TXzX93m1g30TNGApzdArCtahF1C9ZxDMrZy6kQdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INRxpwmU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQgHj6Ts;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C99F8606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:03:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 697BC606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:06:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INRxpwmU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0007B1F000C2;
-	Fri,  4 Dec 2026 03:03:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQgHj6Ts
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7782D1F000C2;
+	Fri,  4 Dec 2026 03:06:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796353438;
-	bh=Y/tdyXgv/pTsEzIWo1XGrToDSWRkJJvdhnCqYOf/UJg=;
+	s=k20260515; t=1796353607;
+	bh=um5nlXQAWwgTyfyxjnT1sXheZvz2UCeFy0o7T4R4IIc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=INRxpwmUkSdGz87DUAKM5T8WdFitqAmEPYCT6Uri+OAGe/A0OUNpCM+/VZznQAOfs
-	 V3NBZfE6NCpweqj8MJk9sHO8vu3L0fqub0jbanzSCalaXXVBlo/0O1FUJhyr2ZtA+G
-	 34e48HrzEzirG5ChJjeZYRAq2IuLVkPV4t5Df6nwP5Nsintp5d4fhzVcCwqZQthe5p
-	 d5Nt5/0vvBn3Mc9YwcM/bTGYBDVQG4YZzncatiNouNk0MC+8BOIkEF1XH6j7Lk9WdY
-	 A0WC1CvUhUjBmFpeISr6C89O0xu2HKjN75nS1QCyCxTlcnYJwGwTXI3wu4JMClsOQo
-	 h+QdigZm/2Tng==
+	b=lQgHj6TsWDshBg17QbMNvyiPxwr7esMxnQSlNThrDtRcMVoZcnsg339hmJ1LcNoYM
+	 gdgrInrCB4AxgY9kLlc1hAqI8ejBCIYvIoQXOjTFP3KEauIcaHwrSjtvfExdCa/BkU
+	 ncMU02e87KLPDqGrrvi5zeZDiewCKEZX6abxs88BgIrexzCz9GBxSANyVd116u0xNO
+	 zsATLNDBJPf9kUie6AhX7XQDwftV/4JK7XdydQ34GKnAwv12SlMkrJ1Nov6HhRhn/D
+	 WbjgWXz8UWUansYVDNaCNs+/T/iSfoJGUGPJ8upPMZi/gGVNbqceQSho/AuGLLK+ds
+	 BfLBhDWPMF+ug==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Zack Rusin <zack.rusin@broadcom.com>,
-	Zero Day Initiative <zdi-disclosures@trendmicro.com>,
-	Ian Forbes <ian.forbes@broadcom.com>,
+Cc: Petr Pavlu <petr.pavlu@suse.com>,
+	Francois Dugast <francois.dugast@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] drm/vmwgfx: validate backup buffer size in command buffer processing
-Date: Thu,  3 Dec 2026 22:03:56 -0500
-Message-ID: <20261204030315.2298433-1-sashal@kernel.org>
+Subject: [PATCH 7.3.y 1/2] drm/xe: Include error-injection.h for ALLOW_ERROR_INJECTION()
+Date: Thu,  3 Dec 2026 22:06:44 -0500
+Message-ID: <20261204030546.2305577-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120257-preamble-aside-db81@gregkh>
-References: <2026120257-preamble-aside-db81@gregkh>
+In-Reply-To: <2026120232-dragonfly-active-f474@gregkh>
+References: <2026120232-dragonfly-active-f474@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,94 +60,347 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zack Rusin <zack.rusin@broadcom.com>
+From: Petr Pavlu <petr.pavlu@suse.com>
 
-[ Upstream commit c1e6267b9dd3e04f9dc29e500414cc4fc237dec1 ]
+[ Upstream commit 291a8fe5d999c3937b9403c70badf847ec336b3a ]
 
-vmw_cmd_res_switch_backup lets userspace bind an arbitrary MOB to a
-resource without checking that the MOB is large enough for the resource's
-guest_memory_size. The dirty-tracking bitmap is allocated based on the
-MOB size, but later accessed using the (larger) surface size, causing an
-out-of-bounds write in the bitmap that corrupts adjacent slab memory.
+Several drivers/gpu/drm/xe/*.c files use ALLOW_ERROR_INJECTION(), which is
+defined in asm-generic/error-injection.h. They currently rely on this
+header being included indirectly through linux/module.h ->
+linux/error-injection.h.
 
-Add a check that backup_offset + res->guest_memory_size does not exceed
-the buffer size before allowing the backup switch.
+Add the missing includes in preparation for removing the
+linux/error-injection.h include from linux/module.h.
 
-DX shaders and stream outputs never set guest_memory_size, and both were
-allocated with kmalloc(), so the check would read uninitialized memory for
-SVGA_3D_CMD_DX_BIND_SHADER and SVGA_3D_CMD_DX_BIND_STREAMOUTPUT and could
-reject valid binds. Allocate both with kzalloc() so their
-guest_memory_size is 0 and the check only bounds the offset.
+Remove also the linux/fault-injection.h include, which commit 91b2c42c214f
+("drm/xe: Use fault injection infrastructure to find issues at probe time")
+mistakenly used to provide the definition of ALLOW_ERROR_INJECTION().
 
-Fixes: a97e21923b42 ("drm/vmwgfx: Hook up guest-backed surfaces")
-Cc: stable@vger.kernel.org
-Reported-by: Zero Day Initiative <zdi-disclosures@trendmicro.com> # ZDI-CAN-34068
-Closes: https://lore.kernel.org/all/BYAPR01MB38301CFC012E873340F77E3D80662@BYAPR01MB3830.prod.exchangelabs.com/
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Reviewed-by: Ian Forbes <ian.forbes@broadcom.com>
-Link: https://patch.msgid.link/20261027031533.2241918-1-zack.rusin@broadcom.com
-[ sashal: Adapted the bounds check to older names (vmw_buffer_object, backup_size, base.base.size) and used kzalloc in place of the missing kmalloc_obj/kzalloc_obj helpers. ]
+Reviewed-by: Francois Dugast <francois.dugast@intel.com>
+Signed-off-by: Petr Pavlu <petr.pavlu@suse.com>
+Stable-dep-of: e2cdad51ec53 ("drm/xe: Unwrap sync fences before adding them as job dependencies")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c      | 8 ++++++++
- drivers/gpu/drm/vmwgfx/vmwgfx_shader.c       | 2 +-
- drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c | 2 +-
- 3 files changed, 10 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/xe/xe_device.c                | 2 +-
+ drivers/gpu/drm/xe/xe_exec_queue.c            | 1 +
+ drivers/gpu/drm/xe/xe_ggtt.c                  | 2 +-
+ drivers/gpu/drm/xe/xe_guc.c                   | 1 +
+ drivers/gpu/drm/xe/xe_guc_ads.c               | 2 +-
+ drivers/gpu/drm/xe/xe_guc_ct.c                | 2 +-
+ drivers/gpu/drm/xe/xe_guc_log.c               | 2 +-
+ drivers/gpu/drm/xe/xe_guc_relay.c             | 2 +-
+ drivers/gpu/drm/xe/xe_hw_engine_class_sysfs.c | 1 +
+ drivers/gpu/drm/xe/xe_hw_engine_group.c       | 2 ++
+ drivers/gpu/drm/xe/xe_mmio.c                  | 1 +
+ drivers/gpu/drm/xe/xe_oa.c                    | 1 +
+ drivers/gpu/drm/xe/xe_pm.c                    | 2 +-
+ drivers/gpu/drm/xe/xe_pt.c                    | 2 ++
+ drivers/gpu/drm/xe/xe_pxp.c                   | 2 ++
+ drivers/gpu/drm/xe/xe_sriov.c                 | 2 +-
+ drivers/gpu/drm/xe/xe_sync.c                  | 1 +
+ drivers/gpu/drm/xe/xe_tile.c                  | 2 +-
+ drivers/gpu/drm/xe/xe_tuning.c                | 2 ++
+ drivers/gpu/drm/xe/xe_uc_fw.c                 | 2 +-
+ drivers/gpu/drm/xe/xe_vm.c                    | 1 +
+ drivers/gpu/drm/xe/xe_wa.c                    | 2 +-
+ drivers/gpu/drm/xe/xe_wopcm.c                 | 2 +-
+ 23 files changed, 27 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-index e0d162d95ea44..bcd3603cbef52 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-@@ -1804,6 +1804,7 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
- {
- 	struct vmw_buffer_object *vbo;
- 	void *info;
-+	u64 end;
- 	int ret;
+diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+index 4e661fbf54228..1a10656355419 100644
+--- a/drivers/gpu/drm/xe/xe_device.c
++++ b/drivers/gpu/drm/xe/xe_device.c
+@@ -7,7 +7,7 @@
  
- 	info = vmw_execbuf_info_from_res(sw_context, res);
-@@ -1814,6 +1815,13 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
- 	if (ret)
- 		return ret;
+ #include <linux/aperture.h>
+ #include <linux/delay.h>
+-#include <linux/fault-inject.h>
++#include <linux/error-injection.h>
+ #include <linux/units.h>
  
-+	if (check_add_overflow((u64)backup_offset,
-+			       (u64)res->backup_size, &end) ||
-+	    end > vbo->base.base.size) {
-+		VMW_DEBUG_USER("Backup buffer too small for resource.\n");
-+		return -EINVAL;
-+	}
+ #include <drm/drm_client.h>
+diff --git a/drivers/gpu/drm/xe/xe_exec_queue.c b/drivers/gpu/drm/xe/xe_exec_queue.c
+index cd053de3c6b56..3e46c14584c42 100644
+--- a/drivers/gpu/drm/xe/xe_exec_queue.c
++++ b/drivers/gpu/drm/xe/xe_exec_queue.c
+@@ -5,6 +5,7 @@
+ 
+ #include "xe_exec_queue.h"
+ 
++#include <linux/error-injection.h>
+ #include <linux/nospec.h>
+ 
+ #include <drm/drm_device.h>
+diff --git a/drivers/gpu/drm/xe/xe_ggtt.c b/drivers/gpu/drm/xe/xe_ggtt.c
+index 8ec23862477fc..e05582ad098a6 100644
+--- a/drivers/gpu/drm/xe/xe_ggtt.c
++++ b/drivers/gpu/drm/xe/xe_ggtt.c
+@@ -6,7 +6,7 @@
+ #include "xe_ggtt.h"
+ 
+ #include <kunit/visibility.h>
+-#include <linux/fault-inject.h>
++#include <linux/error-injection.h>
+ #include <linux/io-64-nonatomic-lo-hi.h>
+ #include <linux/sizes.h>
+ 
+diff --git a/drivers/gpu/drm/xe/xe_guc.c b/drivers/gpu/drm/xe/xe_guc.c
+index 944f88ee40a0b..7e25f493b905a 100644
+--- a/drivers/gpu/drm/xe/xe_guc.c
++++ b/drivers/gpu/drm/xe/xe_guc.c
+@@ -5,6 +5,7 @@
+ 
+ #include "xe_guc.h"
+ 
++#include <linux/error-injection.h>
+ #include <linux/iopoll.h>
+ #include <drm/drm_managed.h>
+ 
+diff --git a/drivers/gpu/drm/xe/xe_guc_ads.c b/drivers/gpu/drm/xe/xe_guc_ads.c
+index 9ceb662ca40e4..a638b1821166f 100644
+--- a/drivers/gpu/drm/xe/xe_guc_ads.c
++++ b/drivers/gpu/drm/xe/xe_guc_ads.c
+@@ -5,7 +5,7 @@
+ 
+ #include "xe_guc_ads.h"
+ 
+-#include <linux/fault-inject.h>
++#include <linux/error-injection.h>
+ 
+ #include <drm/drm_managed.h>
+ 
+diff --git a/drivers/gpu/drm/xe/xe_guc_ct.c b/drivers/gpu/drm/xe/xe_guc_ct.c
+index 1ad96e4b4f893..5adc5bbe7afbf 100644
+--- a/drivers/gpu/drm/xe/xe_guc_ct.c
++++ b/drivers/gpu/drm/xe/xe_guc_ct.c
+@@ -8,7 +8,7 @@
+ #include <linux/bitfield.h>
+ #include <linux/circ_buf.h>
+ #include <linux/delay.h>
+-#include <linux/fault-inject.h>
++#include <linux/error-injection.h>
+ 
+ #include <kunit/static_stub.h>
+ 
+diff --git a/drivers/gpu/drm/xe/xe_guc_log.c b/drivers/gpu/drm/xe/xe_guc_log.c
+index 7d006268ce916..d713c7de846b0 100644
+--- a/drivers/gpu/drm/xe/xe_guc_log.c
++++ b/drivers/gpu/drm/xe/xe_guc_log.c
+@@ -5,7 +5,7 @@
+ 
+ #include "xe_guc_log.h"
+ 
+-#include <linux/fault-inject.h>
++#include <linux/error-injection.h>
+ 
+ #include <linux/utsname.h>
+ #include <drm/drm_managed.h>
+diff --git a/drivers/gpu/drm/xe/xe_guc_relay.c b/drivers/gpu/drm/xe/xe_guc_relay.c
+index eed0a750d2eb2..e528d95ba7fee 100644
+--- a/drivers/gpu/drm/xe/xe_guc_relay.c
++++ b/drivers/gpu/drm/xe/xe_guc_relay.c
+@@ -5,7 +5,7 @@
+ 
+ #include <linux/bitfield.h>
+ #include <linux/delay.h>
+-#include <linux/fault-inject.h>
++#include <linux/error-injection.h>
+ 
+ #include <drm/drm_managed.h>
+ 
+diff --git a/drivers/gpu/drm/xe/xe_hw_engine_class_sysfs.c b/drivers/gpu/drm/xe/xe_hw_engine_class_sysfs.c
+index d42e263e0611e..ac81f382e7dc0 100644
+--- a/drivers/gpu/drm/xe/xe_hw_engine_class_sysfs.c
++++ b/drivers/gpu/drm/xe/xe_hw_engine_class_sysfs.c
+@@ -4,6 +4,7 @@
+  */
+ 
+ #include <drm/drm_managed.h>
++#include <linux/error-injection.h>
+ #include <linux/kobject.h>
+ #include <linux/sysfs.h>
+ 
+diff --git a/drivers/gpu/drm/xe/xe_hw_engine_group.c b/drivers/gpu/drm/xe/xe_hw_engine_group.c
+index 0804b426b6f9e..418ff427ae308 100644
+--- a/drivers/gpu/drm/xe/xe_hw_engine_group.c
++++ b/drivers/gpu/drm/xe/xe_hw_engine_group.c
+@@ -3,6 +3,8 @@
+  * Copyright © 2024 Intel Corporation
+  */
+ 
++#include <linux/error-injection.h>
 +
- 	vmw_validation_res_switch_backup(sw_context->ctx, info, vbo,
- 					 backup_offset);
- 	return 0;
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c b/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
-index 8325feda175d3..901eb431baf68 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
-@@ -592,7 +592,7 @@ int vmw_dx_shader_add(struct vmw_cmdbuf_res_manager *man,
- 	if (!vmw_shader_id_ok(user_key, shader_type))
- 		return -EINVAL;
+ #include <drm/drm_managed.h>
  
--	shader = kmalloc(sizeof(*shader), GFP_KERNEL);
-+	shader = kzalloc(sizeof(*shader), GFP_KERNEL);
- 	if (!shader) {
- 		return -ENOMEM;
- 	}
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c b/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
-index 2de97419d5c9a..6ce5c4e66e23a 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
-@@ -282,7 +282,7 @@ int vmw_dx_streamoutput_add(struct vmw_cmdbuf_res_manager *man,
- 	struct vmw_private *dev_priv = ctx->dev_priv;
- 	int ret;
+ #include "xe_assert.h"
+diff --git a/drivers/gpu/drm/xe/xe_mmio.c b/drivers/gpu/drm/xe/xe_mmio.c
+index 455a07d79cd99..e4a4c04f1eef4 100644
+--- a/drivers/gpu/drm/xe/xe_mmio.c
++++ b/drivers/gpu/drm/xe/xe_mmio.c
+@@ -6,6 +6,7 @@
+ #include "xe_mmio.h"
  
--	so = kmalloc(sizeof(*so), GFP_KERNEL);
-+	so = kzalloc(sizeof(*so), GFP_KERNEL);
- 	if (!so) {
- 		return -ENOMEM;
- 	}
+ #include <linux/delay.h>
++#include <linux/error-injection.h>
+ #include <linux/io-64-nonatomic-lo-hi.h>
+ #include <linux/minmax.h>
+ #include <linux/pci.h>
+diff --git a/drivers/gpu/drm/xe/xe_oa.c b/drivers/gpu/drm/xe/xe_oa.c
+index 64f01d9988a7b..68a9119b83753 100644
+--- a/drivers/gpu/drm/xe/xe_oa.c
++++ b/drivers/gpu/drm/xe/xe_oa.c
+@@ -5,6 +5,7 @@
+ 
+ #include <linux/anon_inodes.h>
+ #include <linux/delay.h>
++#include <linux/error-injection.h>
+ #include <linux/nospec.h>
+ #include <linux/poll.h>
+ 
+diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
+index 45a953c0a48f5..914ecf6e3d1de 100644
+--- a/drivers/gpu/drm/xe/xe_pm.c
++++ b/drivers/gpu/drm/xe/xe_pm.c
+@@ -5,7 +5,7 @@
+ 
+ #include "xe_pm.h"
+ 
+-#include <linux/fault-inject.h>
++#include <linux/error-injection.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/suspend.h>
+ #include <linux/dmi.h>
+diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+index a07316a45d79b..6c6d9be2717ef 100644
+--- a/drivers/gpu/drm/xe/xe_pt.c
++++ b/drivers/gpu/drm/xe/xe_pt.c
+@@ -5,6 +5,8 @@
+ 
+ #include "xe_pt.h"
+ 
++#include <linux/error-injection.h>
++
+ #include "regs/xe_gtt_defs.h"
+ #include "xe_bo.h"
+ #include "xe_device.h"
+diff --git a/drivers/gpu/drm/xe/xe_pxp.c b/drivers/gpu/drm/xe/xe_pxp.c
+index 2fef274a585e8..2f3632ac201ab 100644
+--- a/drivers/gpu/drm/xe/xe_pxp.c
++++ b/drivers/gpu/drm/xe/xe_pxp.c
+@@ -5,6 +5,8 @@
+ 
+ #include "xe_pxp.h"
+ 
++#include <linux/error-injection.h>
++
+ #include <drm/drm_managed.h>
+ #include <uapi/drm/xe_drm.h>
+ 
+diff --git a/drivers/gpu/drm/xe/xe_sriov.c b/drivers/gpu/drm/xe/xe_sriov.c
+index f3835867fce5d..ec254b950daf4 100644
+--- a/drivers/gpu/drm/xe/xe_sriov.c
++++ b/drivers/gpu/drm/xe/xe_sriov.c
+@@ -3,7 +3,7 @@
+  * Copyright © 2023 Intel Corporation
+  */
+ 
+-#include <linux/fault-inject.h>
++#include <linux/error-injection.h>
+ 
+ #include <drm/drm_managed.h>
+ 
+diff --git a/drivers/gpu/drm/xe/xe_sync.c b/drivers/gpu/drm/xe/xe_sync.c
+index 37866768d64c2..711de22f49864 100644
+--- a/drivers/gpu/drm/xe/xe_sync.c
++++ b/drivers/gpu/drm/xe/xe_sync.c
+@@ -6,6 +6,7 @@
+ #include "xe_sync.h"
+ 
+ #include <linux/dma-fence-array.h>
++#include <linux/error-injection.h>
+ #include <linux/kthread.h>
+ #include <linux/sched/mm.h>
+ #include <linux/uaccess.h>
+diff --git a/drivers/gpu/drm/xe/xe_tile.c b/drivers/gpu/drm/xe/xe_tile.c
+index 74d925a337b76..810dfd98d8300 100644
+--- a/drivers/gpu/drm/xe/xe_tile.c
++++ b/drivers/gpu/drm/xe/xe_tile.c
+@@ -3,7 +3,7 @@
+  * Copyright © 2023 Intel Corporation
+  */
+ 
+-#include <linux/fault-inject.h>
++#include <linux/error-injection.h>
+ 
+ #include <drm/drm_managed.h>
+ #include <drm/drm_pagemap_util.h>
+diff --git a/drivers/gpu/drm/xe/xe_tuning.c b/drivers/gpu/drm/xe/xe_tuning.c
+index 315221bcccb12..5936b7fa478e8 100644
+--- a/drivers/gpu/drm/xe/xe_tuning.c
++++ b/drivers/gpu/drm/xe/xe_tuning.c
+@@ -5,6 +5,8 @@
+ 
+ #include "xe_tuning.h"
+ 
++#include <linux/error-injection.h>
++
+ #include <kunit/visibility.h>
+ 
+ #include <drm/drm_managed.h>
+diff --git a/drivers/gpu/drm/xe/xe_uc_fw.c b/drivers/gpu/drm/xe/xe_uc_fw.c
+index 78b8f104e5772..df1a697b6f274 100644
+--- a/drivers/gpu/drm/xe/xe_uc_fw.c
++++ b/drivers/gpu/drm/xe/xe_uc_fw.c
+@@ -4,7 +4,7 @@
+  */
+ 
+ #include <linux/bitfield.h>
+-#include <linux/fault-inject.h>
++#include <linux/error-injection.h>
+ #include <linux/firmware.h>
+ 
+ #include <drm/drm_managed.h>
+diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+index 90820f5fff283..0ddae7b4a538d 100644
+--- a/drivers/gpu/drm/xe/xe_vm.c
++++ b/drivers/gpu/drm/xe/xe_vm.c
+@@ -6,6 +6,7 @@
+ #include "xe_vm.h"
+ 
+ #include <linux/dma-fence-array.h>
++#include <linux/error-injection.h>
+ #include <linux/nospec.h>
+ 
+ #include <drm/drm_drv.h>
+diff --git a/drivers/gpu/drm/xe/xe_wa.c b/drivers/gpu/drm/xe/xe_wa.c
+index 0c847029437c5..99f755449bb8f 100644
+--- a/drivers/gpu/drm/xe/xe_wa.c
++++ b/drivers/gpu/drm/xe/xe_wa.c
+@@ -8,7 +8,7 @@
+ #include <drm/drm_managed.h>
+ #include <kunit/visibility.h>
+ #include <linux/compiler_types.h>
+-#include <linux/fault-inject.h>
++#include <linux/error-injection.h>
+ 
+ #include <generated/xe_device_wa_oob.h>
+ #include <generated/xe_wa_oob.h>
+diff --git a/drivers/gpu/drm/xe/xe_wopcm.c b/drivers/gpu/drm/xe/xe_wopcm.c
+index fe65ed246775d..7da1e3ebc8391 100644
+--- a/drivers/gpu/drm/xe/xe_wopcm.c
++++ b/drivers/gpu/drm/xe/xe_wopcm.c
+@@ -5,7 +5,7 @@
+ 
+ #include "xe_wopcm.h"
+ 
+-#include <linux/fault-inject.h>
++#include <linux/error-injection.h>
+ 
+ #include "regs/xe_guc_regs.h"
+ #include "xe_device.h"
 -- 
 2.53.0
 
