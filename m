@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416455;
-	b=BE8Yrya6fL3Rqz6v3phoamaCFWHr8/RqK1VMFsCWeA2ZrlW0+Xb0jALukdnV0Vq0/2rA
-	 TWGVqh530OlGXcGMoQcf4JPZndliN81OQY0DK5t3LihOk3fC3yoEVX6tH2ObXM7sVwxfG
-	 0653Qs09oT6I8GA7egTIwIsMx9/d72GcumsBlbzjtBuspDbxw03JmAppjr/MAO4dd3AIO
-	 e5YopwVBxJp6Tnb2MHo3aLvJHAlv7VfjtPPce56FLvG3qhdMTl+eQTTBk99GWLY11XwP+
-	 hG15Hc8VBo6UZqSEQZucw/9PvCyIUImh0AvZ7n5Guqq2iHYytpT0N9PA2FpaaFwwL6w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416455;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=X843sz6rJqFQJ8SVst8ZKbswVnUAU2mF7LnqGsAEQNk=;
-	b=lzoPi+FGlDbJjCsXrwOS1aXqcWg0uwrm86P/W5siCFOIDsJkvsIIPJK6aKM7dd5+Fwk+
-	 WGtJ8z9CaQwE47FXvmvPPcKaET7+UW1W3gr5Poh8HuCd2piwYgpZ34GTHit7pOao6+DgR
-	 1PR/yhHlIU+uE8QeWJeqMthmIfPkdnhz1zdNz8wTX50zN9FLVhO2Rwdm+1HKbCQyl00IZ
-	 MXwnGqeK5sCDCEZMprSS7kM8Y9nq5NhgAO3doHJtrv4U3N0YQQAw6GS5/c16u5Er2vmU+
-	 H3xj+CRt76kyQQ/q1zfmn2LtxqHn9DIJbB+inL4bEm/F9U1Q/lksrnt2eFMhTATSExg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsszatWU;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796416667;
+	b=JjudLq4ZsspIx5AgLy2SGnTnGFlKD3ZSZOqCXy5nyrrPAww9Fx8FDajT0NN2HItprLNo
+	 I2cXXw6LkfsA0nq01fgZX0PI+NtGr14bUrYEdbN4KuNLJvHE57gBocJEWvogjEf+84jUd
+	 NIwgVuOLyqVbAE7/Qd1SvZf2L05QCP0GX/rG2A3ZuhHEpy78fsize3or/+FPXobrovDYn
+	 wTKzsr8Il7lA3TO63XnCI/jyAclCfvXhLrYqe+Dqx6H7LVws9z3UuM9gglMsd3iCdv97O
+	 UjKNLwfDVLpH3a+W950QEiVMmDgSr7uGGTE2DfbTVQEPLPRQbVb0hHlHxM1GdA+tbCw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416667;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aK1BZl0TPBmu99OgE1F8CajRtQYFJTib9f0LIOJtB70=;
+	b=iMEas5aUG6DlWyOn/oLwheE+l+sDaxZ5WzoqA3auwm9ypKwd8YT2+MGgQk6gVLImAAlL
+	 VfXGYE56W0mEbWVOWjiBEj1859/sVHIFGu++m1bnp52hqhuiOSvscdRz40xOFeQRpJWoM
+	 DnI83aflC1seoeyR+hGlickP1KXlauf2bMjkoAFN3ZbwuFxeyq8huZZwL6SJ0EhSp02iD
+	 6sM86HfxpZKGHxrkJLQa63beBqI71UEwbKXEusmwcFA0wDj6sY96V/d7X3ZKVCrv7E40c
+	 WP3nmXORlht6waPehxWVwXQwOPFusnQRgfgx4fycCAghhIbiZ+Im/jFfwi0TX1sRbkA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1P+5K9Q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80BD7606A32F
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 20:34:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4CAA606A32C;
+	Fri,  4 Dec 2026 20:37:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsszatWU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 206351F00A11
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 20:34:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1P+5K9Q
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796416667;
+	b=KgrNfIFCLndVvHLj3PaC+T3WjHzql4x53hhhXEpedL+dT/cmEv5sJ+ytbGv8y4PzW1cd
+	 Z3uoUWY5Pa5KTqw+nQSeimQWpBkVxq9CKxOQ+6qatTx8rk5bnAzcUqI/Qy6q76r/4hvLT
+	 kpAcn3+nw5PNH2broIqQknNY7VdTqhGsoVhdIpq+L3HxAy+6m6QK8QaOLsQ5Vrw1gFNnX
+	 MgK+roCrXddie7SAmkKwH/rmhWeeEtUR9shrqFp+kIOQva6py/+/J9r1FAQCJO6ozVWa+
+	 +Y80bNVYhxoydzk52lmKpirytjbXsLY2070ra6HPSa2yo9Gn6oQDU3BVWJouFrXy2xA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796416667;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aK1BZl0TPBmu99OgE1F8CajRtQYFJTib9f0LIOJtB70=;
+	b=qN541hKNA9QCnFod+oq8z/WwwsPXc2EN8vQcjVm3p63dP15czTUrV9/DM0u2oMN0asK6
+	 n6IfkJw61Y83YOgOIR/0pdi8f32ewiVU3GOHHFnAt3+RbG1tSZiE7uB21NCV8QdsyghDQ
+	 rylzqEZ2QZy4r3eLCcuPlCh9GUlObLjNf5s/g8nZ5/k14OtznS51jbhSc/qDF+5iTPUaa
+	 1WKqrgOqwHp4dJl2G8TDdj//mj4JFCgKm3IFB/ZpavvxS/S0PbSYNpxjSQN1ue1hb9RAP
+	 fhhoDbSdHLE8lruSqssrDMEL/EIipzlrUpavm0qiXSBKNR1QdV4JUl/2Z5AKnKMTE6g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 155B81F00A06;
+	Fri,  4 Dec 2026 20:37:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796416455;
-	bh=X843sz6rJqFQJ8SVst8ZKbswVnUAU2mF7LnqGsAEQNk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=UsszatWU00q46qPazA2UYWEosDInMPov3e96JziDE8TIeUu1dX4E7mx0wq5jm+kae
-	 G2fScj4iP5vBu0zLtT3uUElub/KIHu8fzdEZ82ej9keimGZ8hNSqpP6Thbqr6UzM1l
-	 sNuxdlZRgodp23CRpSkX9yooBCBuLYOXBwcRhEOUR9UufGtKNkI41G/LYkBGJ+R9TW
-	 ifaO5qMspcCR/olYeeFK/gsGXRSqgoOLWbLh0UpRXQMkAHf5JBN8DYQ8a3MBZEgSA5
-	 cboaqS7qB1oTyM6qlaLaVPraSa+9m0SXIpOrCfz4JXtLk2lWXyGazXcvAuWJLPWPEG
-	 pxRfHcyMJfyfA==
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5be4b61fd3dso1360397e87.3
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 12:34:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG+gRAbiILENGlmwDUKtDnYNtT+8fP32bfWb4MrtQGFKBkEY2BE5TwBISIJeTLc8CvUSZwzPa0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+FQDpIlNCxpootajXNqZuJs7gWX4VX87SpaQafz2VrfDOChZHr
-	EwXy4V7mpBXJ/EcEsy0QbEySlfQoxrwKcGUtAMTGgBETdLN5ZTQRXtDJ1p/rfR0pXn1svXj5VJV
-	efdUI+KlmgCXlfex/KkW91hQKd+1Wx5I=
-X-Received: by 2002:a05:6512:1589:b0:5bf:f40e:b54 with SMTP id
- 2adb3069b0e04-5c3861994d8mr765434e87.56.1796416453628; Fri, 04 Dec 2026
- 12:34:13 -0800 (PST)
+	s=k20260515; t=1796416667;
+	bh=aK1BZl0TPBmu99OgE1F8CajRtQYFJTib9f0LIOJtB70=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=G1P+5K9QBRyf3VJgFOLoKyrpyYADD5CRZaxVgLwNC9tcfxv9eEjjveKUnreGyL3pl
+	 6NMqx/uK+ctZKU6Y3wEcXVKB+6yCIgqL5so1yhT1KOqx650ANsy22CaF+I37jesC4s
+	 9sobvTPylXr6E51xQ0RJVnjYJkD+2SLx+8k9sQvfumlU7zJQMSyOQfn9c5wReuqeLJ
+	 6ml4Z0EcJS95HVD9TjPPR3XhiwWQQcur+T+Ze2aTU6GTaQifxpDM9JH1/2co7WtWSU
+	 rO3z3iSH8K0MFDMS/H1hntqJ05LNVihzzXF2k2WlaIrbBrVO6CACmCqoLBTb1w/jVG
+	 KPo+zeXHZbI9g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9D7385002E;
+	Fri,  4 Dec 2026 20:37:46 +0000 (UTC)
+From: Yassine Ouamer via B4 Relay <devnull+yassine.ouamer.proton.me@kernel.org>
+Date: Fri, 04 Dec 2026 21:36:55 +0100
+Subject: [PATCH v2 1/4] HID: bpf: don't allocate an empty device event
+ buffer
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,126 +83,94 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203195529.3063246-1-lee@kernel.org> <20261203195529.3063246-9-lee@kernel.org>
-In-Reply-To: <20261203195529.3063246-9-lee@kernel.org>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 21:34:01 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0jz9ZehW9n6=x+7bY5bMuYU6iKa4uk5AwjBcqL0Q-odPg@mail.gmail.com>
-X-Gm-Features: Aa3M54pcG3iBmgjDV1MDryF1v6UuuY-QurgnTJhddsv0fud8vsmcTApyNkbJizk
-Message-ID: <CAJZ5v0jz9ZehW9n6=x+7bY5bMuYU6iKa4uk5AwjBcqL0Q-odPg@mail.gmail.com>
-Subject: Re: [PATCH 08/10] tools/thermal/tmon: Open log file with O_NOFOLLOW
- before validating and truncating
-To: Lee Jones <lee@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, 
-	Jacob Pan <jacob.jun.pan@linux.intel.com>, Neil Horman <nhorman@tuxdriver.com>, 
-	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-hid-bpf-event-buffer-v2-1-188e8e960231@proton.me>
+References: <20261204-hid-bpf-event-buffer-v2-0-188e8e960231@proton.me>
+In-Reply-To: <20261204-hid-bpf-event-buffer-v2-0-188e8e960231@proton.me>
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-input@vger.kernel.org, bpf@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Yassine Ouamer <yassine.ouamer@proton.me>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796416619; l=2662;
+ i=yassine.ouamer@proton.me; s=20261202; h=from:subject:message-id;
+ bh=2LA3Hed/OqXgXRR0pnvSAHT9Wv44SV+rWO0SseNBSdk=;
+ b=i5iSs1HdyVNyL8QfT2BK6WwPa6Qy1Knr2n7CNN8X016IG19bIf7A26KHQLhwTv76lvuxSyedZ
+ T4o+xznxgPNDWtG6npO3X5o51XvVykLIc0p2IliidMa47D3IeMdSMcj
+X-Developer-Key: i=yassine.ouamer@proton.me; a=ed25519;
+ pk=gkJ91ZESe2vybH06g6rhwkRKLj/Uh2p1mvCXczI4azU=
+X-Endpoint-Received: by B4 Relay for yassine.ouamer@proton.me/20261202 with
+ auth_id=1727
+X-Original-From: Yassine Ouamer <yassine.ouamer@proton.me>
+Reply-To: yassine.ouamer@proton.me
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 3, 2026 at 8:56=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
->
-> prepare_logging() opens /var/tmp/tmon.log with fopen(..., "w+") before
-> checking lstat() for symlinks or ownership.  Because tmon runs as root
-> and fopen("w+") follows symlinks and immediately truncates the target,
-> a local attacker can clobber arbitrary files via a symlink in /var/tmp.
->
-> Open the log file with open(..., O_RDWR | O_CREAT | O_NOFOLLOW |
-> O_CLOEXEC, 0600) without O_TRUNC, validate that the opened descriptor
-> refers to a regular file owned by the current user via fstat(), and
-> only then call ftruncate() and fdopen().
->
-> Fixes: 951fda3d8c64 ("tmon: Check log file for common secuirty issues")
-> Closes: https://sashiko.dev/#/bug/linux-d4578ca3-42ad-4e17-b59d-fc6d213bd=
-412
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  tools/thermal/tmon/tmon.c | 36 ++++++++++++++++++++++++------------
->  1 file changed, 24 insertions(+), 12 deletions(-)
->
-> diff --git a/tools/thermal/tmon/tmon.c b/tools/thermal/tmon/tmon.c
-> index 70a2ec50a461..701163b4a08a 100644
-> --- a/tools/thermal/tmon/tmon.c
-> +++ b/tools/thermal/tmon/tmon.c
-> @@ -8,6 +8,7 @@
->   */
->
->  #include <getopt.h>
-> +#include <fcntl.h>
->  #include <unistd.h>
->  #include <stdio.h>
->  #include <stdlib.h>
-> @@ -130,37 +131,48 @@ static void start_syslog(void)
->
->  static void prepare_logging(void)
->  {
-> -       int i;
-> +       int i, fd;
->         struct stat logstat;
->
->         if (!logging)
->                 return;
->         /* open local data log file */
-> -       tmon_log =3D fopen(TMON_LOG_FILE, "w+");
-> -       if (!tmon_log) {
-> +       fd =3D open(TMON_LOG_FILE, O_RDWR | O_CREAT | O_NOFOLLOW | O_CLOE=
-XEC,
-> +                 0600);
-> +       if (fd < 0) {
->                 syslog(LOG_ERR, "failed to open log file %s\n", TMON_LOG_=
-FILE);
->                 return;
->         }
->
-> -       if (lstat(TMON_LOG_FILE, &logstat) < 0) {
-> +       if (fstat(fd, &logstat) < 0) {
->                 syslog(LOG_ERR, "Unable to stat log file %s\n", TMON_LOG_=
-FILE);
-> -               fclose(tmon_log);
-> -               tmon_log =3D NULL;
-> +               close(fd);
->                 return;
->         }
->
->         /* The log file must be a regular file owned by us */
-> -       if (S_ISLNK(logstat.st_mode)) {
-> -               syslog(LOG_ERR, "Log file is a symlink.  Will not log\n")=
-;
-> -               fclose(tmon_log);
-> -               tmon_log =3D NULL;
-> +       if (!S_ISREG(logstat.st_mode)) {
-> +               syslog(LOG_ERR, "Log file is not a regular file.  Will no=
-t log\n");
-> +               close(fd);
->                 return;
->         }
->
->         if (logstat.st_uid !=3D getuid()) {
->                 syslog(LOG_ERR, "We don't own the log file.  Not logging\=
-n");
-> -               fclose(tmon_log);
-> -               tmon_log =3D NULL;
-> +               close(fd);
-> +               return;
-> +       }
-> +
-> +       if (ftruncate(fd, 0) < 0) {
-> +               syslog(LOG_ERR, "Unable to truncate log file %s\n", TMON_=
-LOG_FILE);
-> +               close(fd);
-> +               return;
-> +       }
-> +
-> +       tmon_log =3D fdopen(fd, "w+");
-> +       if (!tmon_log) {
-> +               syslog(LOG_ERR, "failed to open log file %s\n", TMON_LOG_=
-FILE);
-> +               close(fd);
->                 return;
->         }
->
-> --
+From: Yassine Ouamer <yassine.ouamer@proton.me>
 
-Applied as 7.4-rc material, thanks!
+A device whose own report descriptor the HID core refuses (for instance
+one with a report size over 256 bits) has no reports until a HID-BPF
+report descriptor fixup is attached and the device is probed again. If
+the struct_ops carrying the fixup also has a hid_device_event hook,
+hid_bpf_allocate_event_data() runs when it is attached, before that
+probe, finds no report, and kzalloc(0) returns ZERO_SIZE_PTR. When the
+probe then connects the device, hid_bpf_connect_device() sees a
+non-NULL device_data, takes it as already allocated and keeps it, so
+the first input report is copied to ZERO_SIZE_PTR:
+
+  BUG: kernel NULL pointer dereference, address: 0000000000000010
+  #PF: supervisor write access in kernel mode
+  RIP: 0010:memcpy_orig+0xcd/0x140
+  Call Trace:
+   dispatch_hid_bpf_device_event
+   __hid_input_report
+   hid_safe_input_report
+   uhid_char_write
+
+Seen with the Apple Siri Remote (4th generation, 004C:0316) over
+Bluetooth LE, whose report descriptor declares a single 1664-bit
+report, and a HID-BPF program replacing it: the machine had to be
+rebooted, bluetoothd being stuck in D state.
+
+Allocate nothing while the device has no reports: device_data stays
+NULL, which dispatch_hid_bpf_device_event() already takes as no buffer
+yet, and hid_bpf_connect_device() allocates it once the fixed report
+descriptor has been parsed.
+
+The bug was found while writing a HID-BPF program for that device; the
+analysis, this change and its commit message were written with an AI
+coding assistant (Claude, by Anthropic).
+
+Fixes: 658ee5a64fcf ("HID: bpf: allocate data memory for device_event BPF programs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yassine Ouamer <yassine.ouamer@proton.me>
+---
+ drivers/hid/bpf/hid_bpf_dispatch.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/drivers/hid/bpf/hid_bpf_dispatch.c b/drivers/hid/bpf/hid_bpf_dispatch.c
+index 6b467c74601c..714014560fb8 100644
+--- a/drivers/hid/bpf/hid_bpf_dispatch.c
++++ b/drivers/hid/bpf/hid_bpf_dispatch.c
+@@ -243,6 +243,15 @@ static int __hid_bpf_allocate_data(struct hid_device *hdev, u8 **data, u32 *size
+ 		}
+ 	}
+ 
++	/*
++	 * A device whose own report descriptor was refused has no reports
++	 * until a report descriptor fixup makes them and the device is probed
++	 * again: nothing to allocate before, hid_bpf_connect_device() does it
++	 * then. kzalloc(0) would give ZERO_SIZE_PTR, which looks allocated.
++	 */
++	if (!max_report_len)
++		return 0;
++
+ 	/*
+ 	 * Give us a little bit of extra space and some predictability in the
+ 	 * buffer length we create. This way, we can tell users that they can
+
+-- 
+2.53.0
+
+
