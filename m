@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380781;
-	b=upbY3YEsTZ83j1vxReTQOxyNmTy2Am4trynvFiF0HBq02qj8theeJxj/BhQk7UP2jkD7
-	 4UEgBwtj7qcMsJwoEOxg2m24CnexE0Jmz4mEq2frcj2h/Y3rF6D/F6yZ8b8jZtM+rXRd5
-	 LeNz6AB0Pnna2YDdDCibYpk8Uko0iBDCG+yV69y/WRo1Fa5KEAG7+FrmqAMBaJbPhfCIO
-	 ndVxn5kZTBVEICi/JyrlOo0jDhQXoMY3TzZ7pfs/8NP7pj35YHox1MtjCQzDlBLFNx8EU
-	 ujgTXRvV//imSKAcMEyTe1AL+ZoGg+HOC1xB4p9i3J9oZrZs47co89HZQ4qoDDjEn/A==
+	t=1796380776;
+	b=AtD3s8mCgjcgREQ3dNJvaM+8p2LLn2PB5nJjw9s8iwPwh2mwz4yXD5+EsZnZqNEeP9I1
+	 MkfBZSwThvxpBBVzYgKppNd6B0JoQGk4JiC446BETHyDFPIVA1mv1NfZEk2xVZAZM0rEo
+	 uC03vcF9N69aCjSSpUmfqEl8joQDtTz0QNFyb7VK1cvgPuLSqQt4jSfYD2OyuktAGtF8n
+	 8rKX6RFWEwFX9v0N4EMawP3DCqkKFS21rWP3BiTZwPZPO25kAqb1zx574jDqYrKn+eYsR
+	 AoMwloGNU97rBJIfWLpo9N6HgC4ecUJbcgGn73TdY49SoSClwU4sLWzVZr2FOKab+9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380781;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380776;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EvjZ2yElx6jb2XoJNvwOR7x+bUL41ITN+v9fzTUtFjM=;
-	b=Y8AdYF3N7gQQB05CMRZRX2wIR4dZocoaEFlB3M15rdxUeEchEVmTwe9JeXJ0puSkLtMR
-	 E+W86BQgnMLoUwJ5Xsu+7I50tDGNMw0he1jdzW/BzCxKuvGZhFItPbz1ba6a9voyfeNRq
-	 0p5VTfjohxL+3Dr4RVjIaSyS2278nMWs0Dlq0D5j6tM3yViNI4aT7cPgBCPBoev3JOvUj
-	 SvGMuP1gkNy7+UTAsAHqhpEtsWPpVrPLA55mqS+4qUQJwto9Fp9n82Dn7ImAGPDaiTtMg
-	 b6VMaqten11Al67cu3fU6gsZBsUdYhs9/w1y596dF+u0L2UwExXYuuQ0bZVwnE9bEKA==
+	bh=fD51LM+orGoO4sxr2ZakRfvBeMfsHlOKwylrLbQqw3Q=;
+	b=xwzOhOpqgE2fUU2RkzcH+c8QgY+SjEmtz4S1Xvd8Wao8PCRzBmDzYCUInyeCzM30WD/v
+	 9ATnfFcDEzhljAcuuZ6cX7XlawJI3cSZ2VXw9uDjg+UfKrdMUqmFJb51Hq9hLxuHDj0AF
+	 j3vKD0p4xrCh760QcIEjtd1hDbrZMAUjb0M1Kky4RvD7gNx2Ovds8YSYjHtH720+AYY1X
+	 kX0Ze6NOPst86/y94mYF8iM2i62CgPk+UNEl+Qqhw9NirKN24DA7G65UVHAAFFRm0fY3t
+	 hR2HKX1qBGptLR77WBBaALrwjlDmmyQsrkYYg4Vmn0pBjfsArTWR2QBPk29zZBRrIyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="fRBEA/a6";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wS/dLzjd";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E9F4606A32F;
-	Fri,  4 Dec 2026 10:39:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCCD0606A322;
+	Fri,  4 Dec 2026 10:39:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fRBEA/a6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E99FC1F000C2;
-	Fri,  4 Dec 2026 10:39:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wS/dLzjd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52CCE1F00897;
+	Fri,  4 Dec 2026 10:39:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380781;
-	bh=EvjZ2yElx6jb2XoJNvwOR7x+bUL41ITN+v9fzTUtFjM=;
+	s=korg; t=1796380776;
+	bh=fD51LM+orGoO4sxr2ZakRfvBeMfsHlOKwylrLbQqw3Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fRBEA/a6+2dc9VYQmMOHVH0rOmLtWZwIqd0qTAH9J2MNThkODzFNq1KL4acydVXQP
-	 B1lENie5YEH0MADMNYSfLR9OWU6VAGmEWQOiR4K+KO/s635X29C5vyiCBAnRLtrkaq
-	 OBJUktwizT2ES9K10orT4loVFxR6F3HraTvxIyBM=
+	b=wS/dLzjdexFYrREdnhvEok9AEOhGog92hw+PNQPQU45qJd6G2pxREqr7z41jdIPFp
+	 PbQw8GXz/SfYpR3kRKm0t9aB2ZAV5Lfhr7t+jR1Ap7cT4vx6huyVNB/H4b4GYGMxgy
+	 K4wxgYAevY2L6ioJ5mc22sC6SKFpFteJBjiPH5YA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yunfeng Li <yunfeng.li.nb@gmail.com>,
 	Zack Rusin <zack.rusin@broadcom.com>,
-	Maaz Mombasawala <maaz.mombasawala@broadcom.com>
-Subject: [PATCH 7.3 422/742] drm/vmwgfx: validate GB-only cursor command limits
-Date: Fri,  4 Dec 2026 19:04:46 +0900
-Message-ID: <20261204100646.314297562@linuxfoundation.org>
+	Ian Forbes <ian.forbes@broadcom.com>,
+	Zero Day Initiative <zdi-disclosures@trendmicro.com>
+Subject: [PATCH 7.3 420/742] drm/vmwgfx: validate backup buffer size in command buffer processing
+Date: Fri,  4 Dec 2026 19:04:44 +0900
+Message-ID: <20261204100646.262827336@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,70 +70,82 @@ Content-Transfer-Encoding: 8bit
 
 From: Zack Rusin <zack.rusin@broadcom.com>
 
-commit 6baeb251d709d5f31f2a0ae89ca5ca054d0e04e7 upstream.
+commit c1e6267b9dd3e04f9dc29e500414cc4fc237dec1 upstream.
 
-Guest-backed devices without cursor MOB support define cursor images with
-SVGA_CMD_DEFINE_ALPHA_CURSOR. SVGA_REG_CURSOR_MAX_DIMENSION belongs to the
-cursor MOB register class and reads as zero on devices that do not expose
-that class. Applying this register to GB-only cursors rejects every
-nonempty image submitted by KMS clients, leaving Xorg without a hardware
-cursor.
+vmw_cmd_res_switch_backup lets userspace bind an arbitrary MOB to a
+resource without checking that the MOB is large enough for the resource's
+guest_memory_size. The dirty-tracking bitmap is allocated based on the
+MOB size, but later accessed using the (larger) surface size, causing an
+out-of-bounds write in the bitmap that corrupts adjacent slab memory.
 
-The submission transport also limits the command size. A 96x96 image fits
-the 40 KiB FIFO image limit, but exceeds the 32 KiB command-buffer limit
-and causes a device command error when submitted through that transport.
+Add a check that backup_offset + res->guest_memory_size does not exceed
+the buffer size before allowing the backup switch.
 
-Validate GB-only images against SVGA_MAX_CURSOR_CMD_DIMENSION and
-SVGA_MAX_CURSOR_CMD_BYTES. For command-buffer submission, also bound the
-whole command by SVGA_CB_MAX_COMMAND_SIZE, including its header. Calculate
-the image byte count in 64 bits and keep the register-based dimension and
-MOB size checks for MOB cursors.
+DX shaders and stream outputs never set guest_memory_size, and both were
+allocated with kmalloc(), so the check would read uninitialized memory for
+SVGA_3D_CMD_DX_BIND_SHADER and SVGA_3D_CMD_DX_BIND_STREAMOUTPUT and could
+reject valid binds. Allocate both with kzalloc() so their
+guest_memory_size is 0 and the check only bounds the offset.
 
-Fixes: d5ed8749168a ("drm/vmwgfx: enforce cursor size limits for MOB cursors")
+Fixes: a97e21923b42 ("drm/vmwgfx: Hook up guest-backed surfaces")
 Cc: stable@vger.kernel.org
-Reported-by: Yunfeng Li <yunfeng.li.nb@gmail.com>
-Closes: https://patch.msgid.link/20260830151619.2452307-1-yunfeng.li.nb@gmail.com
-Assisted-by: LLM
+Reported-by: Zero Day Initiative <zdi-disclosures@trendmicro.com> # ZDI-CAN-34068
+Closes: https://lore.kernel.org/all/BYAPR01MB38301CFC012E873340F77E3D80662@BYAPR01MB3830.prod.exchangelabs.com/
 Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
-Tested-by: fausten <yunfeng.li.nb@gmail.com>
-Link: https://patch.msgid.link/20261027211729.646988-3-zack.rusin@broadcom.com
+Reviewed-by: Ian Forbes <ian.forbes@broadcom.com>
+Link: https://patch.msgid.link/20261027031533.2241918-1-zack.rusin@broadcom.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c |   23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c      |    8 ++++++++
+ drivers/gpu/drm/vmwgfx/vmwgfx_shader.c       |    2 +-
+ drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c |    2 +-
+ 3 files changed, 10 insertions(+), 2 deletions(-)
 
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c
-@@ -785,8 +785,27 @@ int vmw_cursor_plane_atomic_check(struct
- 				 "surface not suitable for cursor\n");
- 			return -EINVAL;
- 		}
--	} else if (update_type == VMW_CURSOR_UPDATE_GB_ONLY ||
--		   update_type == VMW_CURSOR_UPDATE_MOB) {
-+	} else if (update_type == VMW_CURSOR_UPDATE_GB_ONLY) {
-+		u64 image_size = (u64)new_state->crtc_w *
-+				 new_state->crtc_h * sizeof(u32);
-+		u32 max_size = SVGA_MAX_CURSOR_CMD_BYTES;
-+
-+		/* The command-buffer limit includes the define-cursor header. */
-+		if (vmw->cman)
-+			max_size = min_t(u32, max_size,
-+					 SVGA_CB_MAX_COMMAND_SIZE -
-+					 sizeof(struct vmw_svga_fifo_cmd_define_cursor));
-+
-+		if (!new_state->crtc_w || !new_state->crtc_h ||
-+		    new_state->crtc_w > SVGA_MAX_CURSOR_CMD_DIMENSION ||
-+		    new_state->crtc_h > SVGA_MAX_CURSOR_CMD_DIMENSION ||
-+		    image_size > max_size) {
-+			drm_dbg_kms(&vmw->drm,
-+				    "Cursor dimensions (%u, %u) violate command limits\n",
-+				    new_state->crtc_w, new_state->crtc_h);
-+			return -EINVAL;
-+		}
-+	} else if (update_type == VMW_CURSOR_UPDATE_MOB) {
- 		u32 cursor_max_dim =
- 			vmw_read(vmw, SVGA_REG_CURSOR_MAX_DIMENSION);
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
+@@ -1718,6 +1718,7 @@ static int vmw_cmd_res_switch_backup(str
+ {
+ 	struct vmw_bo *vbo;
+ 	void *info;
++	u64 end;
+ 	int ret;
  
+ 	info = vmw_execbuf_info_from_res(sw_context, res);
+@@ -1728,6 +1729,13 @@ static int vmw_cmd_res_switch_backup(str
+ 	if (ret)
+ 		return ret;
+ 
++	if (check_add_overflow((u64)backup_offset,
++			       (u64)res->guest_memory_size, &end) ||
++	    end > vbo->tbo.base.size) {
++		VMW_DEBUG_USER("Backup buffer too small for resource.\n");
++		return -EINVAL;
++	}
++
+ 	vmw_validation_res_switch_backup(sw_context->ctx, info, vbo,
+ 					 backup_offset);
+ 	return 0;
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
+@@ -597,7 +597,7 @@ int vmw_dx_shader_add(struct vmw_cmdbuf_
+ 	if (!vmw_shader_id_ok(user_key, shader_type))
+ 		return -EINVAL;
+ 
+-	shader = kmalloc_obj(*shader);
++	shader = kzalloc_obj(*shader);
+ 	if (!shader) {
+ 		return -ENOMEM;
+ 	}
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
+@@ -284,7 +284,7 @@ int vmw_dx_streamoutput_add(struct vmw_c
+ 	struct vmw_private *dev_priv = ctx->dev_priv;
+ 	int ret;
+ 
+-	so = kmalloc_obj(*so);
++	so = kzalloc_obj(*so);
+ 	if (!so) {
+ 		return -ENOMEM;
+ 	}
 
 
