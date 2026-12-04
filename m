@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385132;
-	b=EYUsGDgPLE8jRWe6cvPKVhECBlZbEwMy37F3oqIKGumygmtKI7BqxlDHwXu6xrebYiXJ
-	 9xhpR+eYtAULtq8fdFTz4zv91UoBY9rT+Jx9iPe6qh+PC/jPDErADNtkXv5FJcvLvcpZ0
-	 198Y3WqZ+t4CMEwT+cGAgJ3slponp7l6YgppxByDpA9J2uTg+6mX4P3yYYrzDQbXA6VYl
-	 HhlVPDTAGffKXT5fIplXVUNK0If2Ing33wujI/QIUUTeoQFf6lTL8HVzabqJS9Wk7y2+H
-	 CWrQwfPVLEnr0DrVYckDwYhFLxmOOxkHxuZ2EMc6Nw13jNqvCp+QcMcvysoI8uFMYIQ==
+	t=1796385133;
+	b=u4uanx4HYdL0WxIo5d+LYdPuZodg4Ke0zVWDdAKs1jWcbYVehGAQGzOuV2iwYHeHkT1u
+	 8wAGpcd5h0PaBIw4PUf3QaNo1dSY3q54URBDusO6x17pOk9t3sTFeG5vy48gYeevhj69c
+	 AcZN3z0RNNZAc1Wm5ef4VTjrXxMro1n1r6Z8e0rEho39BZ4K6mnoCcFAQvkYg9ndsUaNS
+	 JXCwQzhqj6BfPtsUsTLkEDBxdRkHsJ/DOzUSxB7q74dyxzX8G5u4RSLdF1hqgjaKre6A9
+	 89fPfBdPuCJXL7hS6c9Y2VkQVeioGIN6STVfAWv8L/mPK9ZJCob+QZjpraWXkCvUkww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385133;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MPX/DgWgzOA0cNLckRNm7Gc5LoZC0ibmRqpwbtbVD1o=;
-	b=ctA/xFVf6KP6C8n9swI2G76MMYMLrLz9hufNP/OTrTf/1f8FU8imVOR8Y0dOMtbq/tw5
-	 ZHFNWJCKMNgYiOZJuKapZGrNEQv4MFDPJCouegcnDgEG+/whTeNBAV9Lh1dj4XCwVKGQO
-	 0uCmmnaQTLFuKRnGEjQF3La5k8CAPkhB9OxZZkTffhNf40ok6DU5fNacR5qWJPDftixg0
-	 3RjnvxKwBBW14g/YkB/z5yxmITxbj1n7eNYVLYQUjNyiZF8ckdBqqGxA4v3x3N+1c9Cc8
-	 tf7lz3cbS5fWectqIHxqKmSpRlxqb03Eed+1RBH/rjNF7YjbtRV2WGEOV1a9qksHTyg==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=FkPyQSWKzPoPF/Ew6Wh5H/yd8QlyHBNL6z29Gt1p0Uk=;
+	b=uCTTZZJjG5UkdygzGhKvd1ibUfufJfeVu78HbTQAL4Art8a8qLm4+Jlrc92wi0nNPA1v
+	 xuoi1dhscHWVP2Fdz9w+6LvOLQR7jHaXehOfW8rJALPSCFThOPm6KPfJ0dVVIVQdBYynM
+	 sAJ+CHsDQrIalwxsxgu+X5ghDdH+O4b52ZdAXafqfldn7KWYen++kpBw6il5CMn2Ix8Jn
+	 Du23ErxUj3gcsGY6BvdDTeFHApp4Tk2lV8tR2gnjOEVK4qY288AWdAB8VFqvRFYaHqBZb
+	 mjOsfg4yAYDN1ZzUXmOaOhZ1WocsKa0de4XtWuUmtTv5pJHGHy6xho7kAnb7ROGnE+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=im5QgFuw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BQeSzs3j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCB76606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 11:52:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5EED606A322;
+	Fri,  4 Dec 2026 11:52:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=im5QgFuw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FD861F000C2;
-	Fri,  4 Dec 2026 11:52:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385132;
-	bh=MPX/DgWgzOA0cNLckRNm7Gc5LoZC0ibmRqpwbtbVD1o=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BQeSzs3j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4FF1F00897;
+	Fri,  4 Dec 2026 11:52:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796385133;
+	bh=FkPyQSWKzPoPF/Ew6Wh5H/yd8QlyHBNL6z29Gt1p0Uk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=im5QgFuwur+huMRYEK57+6paoxScvS6OgieXE66KOOcnNtQAD6l2MwByKn4Yc0jD4
-	 pIa4t5JJDPdnO4ZjDkjhkLivF7gjUI0t4DzAIeZHjCxamAR8uuziwmoMksW83clGgA
-	 sXu0AZ1NlyBfYo9LHzGunxeu1jwrYNnDST6rnsY3xAfNJnO2k0i6IZseCi3pXN3NlM
-	 kQ0Qt7IxhdcO15C1gIMUHc05b51zidNnagOpLYR4WJEbcfSxZTc++QebbKzyzeS6Fg
-	 yINEerVAjlELamZSdXzGNVOtMxXw3bfqjYA98hAeyDOwQEsavAWyJqbWjQ7EBJ1X5X
-	 YDBQSx26z0hbg==
-From: Sasha Levin <sashal@kernel.org>
+	b=BQeSzs3jBILwKap4LOiirNEFyFF44CpuFhCM6/21DU95Wzq/Xsiz38FzTHYupzKDb
+	 GxZB6C2afyf7w3xJtOZb2dDAv2cBrOrhg3u8gN+zvZwBQrFTSPnZvdzHMxJ5U6QVWt
+	 RiwPCH0MFFO025p9MlNbOiiHtCbXfeKQ4NIZCFXA=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 4/4] tracing/filters: Fix false success return in process_system_preds()
-Date: Fri,  4 Dec 2026 06:52:07 -0500
-Message-ID: <20261204115159.2856087-4-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204115159.2856087-1-sashal@kernel.org>
-References: <2026120258-absence-failing-c4f3@gregkh>
- <20261204115159.2856087-1-sashal@kernel.org>
+Subject: [PATCH 6.6 0432/1167] bpf: Dont let an extension reach further into the context than its target
+Date: Fri,  4 Dec 2026 18:57:39 +0900
+Message-ID: <20261204100713.268888149@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+References: <20261204100702.047403948@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,97 +63,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 5d4eeee1697e63cc0010cf34910a72c0f4776e42 ]
+------------------
 
-In process_system_preds(), "fail" was initialized to true to indicate
-whether any event in the subsystem successfully applied the filter.
-However, "fail = false;" was placed at the end of the event loop outside
-the error check, unconditionally clearing "fail" on every iteration even
-when process_preds() returned an error.
+From: Alexei Starovoitov <ast@kernel.org>
 
-As a result, if every event in the subsystem fails to match the filter
-(e.g., an invalid field), process_system_preds() returns 0 (success)
-instead of -EINVAL. Consequently, create_system_filter() considers the
-operation successful and silently resets the subsystem filter display to
-the default global filter message instead of reporting the parse error.
+[ Upstream commit fcbfa99aa657627528b75e7dc1023bcb0b84e558 ]
 
-Fix this by clearing "fail" only when at least one event filter succeeds.
-Consolidate the cleanup logic in fail and fail_mem by using ret
-initialized to -ENOMEM, setting ret to -EINVAL in fail, and falling
-through to fail_mem, freeing any replaced filters via delay_free_filter()
-if !list_empty(&filter_list->list).
+How large the context of a raw tracepoint, tracepoint or syscall program
+is depends on what the program is attached to, or is run with.
+bpf_probe_register(), perf_event_set_bpf_prog() and the test runs compare
+that with max_ctx_offset of the program.
 
-Cc: stable@vger.kernel.org
-Fixes: 80765597bc58 ("tracing: Rewrite filter logic to be simpler and faster")
-Link: https://patch.msgid.link/179324101176.752804.17624386967710135045.stgit@devnote2
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+An extension of the program, or of one of its global functions, gets the
+same context.  How far it reaches is noted in its own max_ctx_offset, which
+nobody looks at.  On a tracepoint with one argument it reads the stack
+behind the arguments, in a test run the memory behind the context, or
+from NULL if there is none:
+
+  BUG: KASAN: stack-out-of-bounds in bpf_prog_954b5d2051843629_ts28_ext_far+0x7e/0x113
+  Read of size 8 at addr ffffc90000def7b8 by task ts28/104
+
+  BUG: KASAN: slab-out-of-bounds in bpf_prog_954b5d2051843629_ts28_ext_far+0x7e/0x113
+  Read of size 8 at addr ffff88810712c3e8 by task ts28/104
+
+Refuse to attach an extension that reaches further than the program which
+it extends.  A program that leaves the context to its extensions has to
+touch as much of it as they do.
+
+Fixes: be8704ff07d2 ("bpf: Introduce dynamic program extensions")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261017230950.802052-3-alexei.starovoitov@gmail.com
+[ sashal: Dropped the unrelated kprobe_write_ctx context block from the conflict and kept only the patch's own hunk, since that block's feature isn't present in this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_events_filter.c | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ kernel/bpf/syscall.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-index 9eda4cf7223e6..108c21b7612a7 100644
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -2314,6 +2314,7 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
- 	struct event_filter *filter = NULL;
- 	struct filter_head *filter_list;
- 	bool fail = true;
-+	int ret = -ENOMEM;
- 	int err;
- 
- 	filter_list = kmalloc(sizeof(*filter_list), GFP_KERNEL);
-@@ -2340,9 +2341,10 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
- 			filter_disable(file);
- 			parse_error(pe, FILT_ERR_BAD_SUBSYS_FILTER, 0);
- 			append_filter_err(tr, pe, filter);
--		} else
-+		} else {
- 			event_set_filtered_flag(file);
--
-+			fail = false;
-+		}
- 
- 		filter_item = kzalloc(sizeof(*filter_item), GFP_KERNEL);
- 		if (!filter_item)
-@@ -2356,8 +2358,6 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
- 		filter_item->filter = event_filter(file);
- 		event_set_filter(file, filter);
- 		filter = NULL;
--
--		fail = false;
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 5c530940d212b..9cf95263a0213 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -3331,6 +3331,19 @@ static int bpf_tracing_prog_attach(struct bpf_prog *prog,
+ 		tr = prog->aux->dst_trampoline;
+ 		tgt_prog = prog->aux->dst_prog;
  	}
++	/*
++	 * The size of these contexts depends on what the program is attached
++	 * to, or run with. That is compared with max_ctx_offset of the program,
++	 * and nobody looks at the one of its extensions.
++	 */
++	if (prog->type == BPF_PROG_TYPE_EXT &&
++	    (tgt_prog->type == BPF_PROG_TYPE_RAW_TRACEPOINT ||
++	     tgt_prog->type == BPF_PROG_TYPE_TRACEPOINT ||
++	     tgt_prog->type == BPF_PROG_TYPE_SYSCALL) &&
++	    prog->aux->max_ctx_offset > tgt_prog->aux->max_ctx_offset) {
++		err = -EINVAL;
++		goto out_unlock;
++	}
  
- 	if (fail)
-@@ -2372,19 +2372,18 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
- 	return 0;
-  fail:
- 	/* No call succeeded */
--	free_filter_list(filter_list);
- 	parse_error(pe, FILT_ERR_BAD_SUBSYS_FILTER, 0);
--	return -EINVAL;
-+	ret = -EINVAL;
-  fail_mem:
- 	__free_filter(filter);
- 
--	/* If any call succeeded, we still need to sync */
--	if (!fail)
-+	/* If any filter was replaced, we still need to sync */
-+	if (!list_empty(&filter_list->list))
- 		delay_free_filter(filter_list);
- 	else
- 		free_filter_list(filter_list);
- 
--	return -ENOMEM;
-+	return ret;
- }
- 
- static int create_filter_start(char *filter_string, bool set_str,
+ 	err = bpf_link_prime(&link->link.link, &link_primer);
+ 	if (err)
 -- 
 2.53.0
+
+
 
