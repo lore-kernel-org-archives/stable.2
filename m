@@ -1,72 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=167.99.218.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796426496;
-	b=A09C40JZcXeO6KAHhlyWhC+JTMx/HqMIscjf4fdNZOjUHsLOHRcIafvhBVOhyVaR+uD6
-	 f/ibIpkxsbbTx435yopRFuNhOQhQRIOlj40G+kB750T8YpexATZO5/pt1HOk3MjRqLedj
-	 1uVbNuTkvDRhsGmSkquryFBeLQffgzpPjZTEtEGj6orQhQCIlfPxctEmYX/urSUmHPOkJ
-	 z5KBIbAfuxf+JUFPNM+Qw260r78ycYPWLxjqfGm41kJMzir7sAfHih336CQweqJiOTxbZ
-	 L2KVyJoTBadVT+Dq4jZBiLevJCsQY/2Z4EkrawYhHovrKr0MK+1Ai9p7soPkwRj/1Yg==
+	t=1796426775;
+	b=Cxp0FKZn+vuAYbGhN7A/r5vTzwvK1teSbmdVE9DfNb9ZB3qV+DO90GM52mxZur+f60SD
+	 EJkvgMnoftr0Viii3JxnebmKCX6kEb8sZiHJxF5DyGv9NbIF+z05cgEK//ZCOBhaKU5E6
+	 csYNqeJJeaq/yonMFMfZTKlvnPxKAe7/MUJcDX50cIWfUfwqTqCtRPegchoMmM2TiK/5+
+	 fWgG3kpTvl1yiLi/EwzBYbOQXBGMWBSbE/a260gw3wX7xVD9HVWCPczJvzshAplKJzb9c
+	 +a094TQQjqFLRzcOc1Xktm1ywi3269rYB1H3jnJ6Woe5WUWx58/Fr3AVjwEpgFVaBWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796426496;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=+yTJDoJOqp8jdkghb9+wvZsjQmWWGR5VbSfCCIFtAbc=;
-	b=abr8h5vLrmOJz5863TnJgeJ2C88D+pxWu5C3Cz5LE/Pqcrp+7S/mGhlIj1hVjf7mvVBB
-	 pcZ60k5rV0QDNXFS2aKXSMWsK8nXnneTW0mYF8wjUiq/Lcbv9L2SacUUXB8N0ey9uLcIV
-	 8E9gifR0pl0uTCqFkblvlrxb+EFIxvKRMp0bl444ac0eHNi/8vHWJgKbvY+hRvjenwiKB
-	 yUeaWZ5Dt7K1JuYbjbI4nd3Ov40fkpbQBTNcf1ls8RqmtygeXORl1YSLY5OkyPom2BOeS
-	 0LIx6n1UVtVRd5E3KhsFOrCUFBNra6hGZ55p0h+2C+WwN6P12F0BsWLRQj4EPbmG5lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796426775;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3ZyNugyzzdHF8w5b3GhLHF1TYHIWsceAVUw8pZACsNk=;
+	b=XulD9gHEgB9KVDS8IYk+CBNxG7p5c3kTfpObwZN9fGiJE+Cut63kU4C/iSetpcLoQOTu
+	 mYNC5AWQ9P3TK1iW1D3o+VCwB3k+9ZZZ5MaLiitZetYEpc8M3kJNvZ7XkM7/QXUijpnB5
+	 XN2IXHskQ1dWsh3nc7tPlTmZJTmmmsc3vHRfwYAJ/pSOqTkoOhCBFvW/44d8njSLL54yg
+	 EyRchjljihoES+30p4D2Dbxb6jaz7aDX/iZFJwBbr1twv0W5pg77Wtc7x8NvN4lqp1Orn
+	 HsE6aN8SyJAN1jIogNp5yw6Oar41EaMGFm79bNZSLO4Uq/HUkg4/3b4KbjJjJ35HCIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elsk.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pcAfnoOu;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=lunar-linux.org;
+	spf=pass smtp.mailfrom=lunar-linux.org;
+	dkim=pass header.d=lunar-linux.org header.i=@lunar-linux.org header.a=rsa-sha256 header.s=liberica header.b=Execx0oN;
+	arc=none smtp.remote-ip=167.99.218.202
+Received: from liberica.lunar-linux.org (liberica.lunar-linux.org [167.99.218.202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0FF606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 23:21:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C0FF606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elsk.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B739B606A322;
+	Fri,  4 Dec 2026 23:26:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B739B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunar-linux.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunar-linux.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pcAfnoOu
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b58410c467so1752907a91.1
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 15:21:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796426495; x=1797031295; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+yTJDoJOqp8jdkghb9+wvZsjQmWWGR5VbSfCCIFtAbc=;
-        b=pcAfnoOuRPkqiYtwdVmtAeqGyCSrusA0xvLu1qn0UQmC4IfivLNTb9523K9zA0CxXx
-         nZwczOw+dmR+b9xixgmtBcFE4lVTfUFqccoLlH9OSvS8fdNIu/sjn/VMhnWSwLEneunt
-         PvJC8L18FnewHzHFME/Ag7KTCGvYlCit62BkGo0+ak+RH0Kub1Zo6KqhggyZRJ18J7Li
-         HEr9XPzFwG9WbWX4BRk0u4ixH9qKLYUvfzY0A5gzqYzmzk1OuArQl42K0ghZx9+Tbd+8
-         hxb/vA5mPVn/C/Y4DMHXtFh2d46TqAv3ZsHcXP1OPITQucUc6stySoXUz1i2vdrtia7n
-         wKMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796426495; x=1797031295;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+yTJDoJOqp8jdkghb9+wvZsjQmWWGR5VbSfCCIFtAbc=;
-        b=IUSPu/WGjXu7kYHSokJR17B7U070iiJ2DTjqJIzAod+ErJ12Iyxt9Q+a8nVlyb6+5j
-         WFy0HhabGx9ZIyiQ+o68RDbz0mYOcj+0kElmzMaGCWGCcS+Wm3kNk/bWMjfm0ROCknne
-         HMtwyl5lYyvMO/hxPzsSK2pRPwZDA7xzFC0Nuyk1Qi78KSjcSq5CBZ3MiwKKsTrisZtb
-         6NAqIoAFig6TPW+Zk86jyBjHk6fhy5R/aZkxv/3EXFjuXmz2LMJ1+9Gaji2XX7ojUjOH
-         ET2bqLy0kmRzQ8q9JMdxwqklsGQ6NFTCsoFPG+s+FItn8jDsA0wmQTZiiYuPIuAKVLFA
-         6PFA==
-X-Forwarded-Encrypted: i=1; AL+hErHBsFFqpH3LD2lU+xd2CIxgkdeF71YyFyJ8bmbyWr66Qlgxu29D/eN0IpgEfqFubdhkZ8AOkyE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF85NXXFvfcyQwlZ6LcwkqDO7gWTxDrmMhFi0BU/J7P1+sHhiZ9
-	DDFJi8+0raUYKWuexFcAXFo0RZ0pfhRPTlEezh8wyJpST3vgElueinadXvwluzSJh5q3v2F6pw=
-	=
-X-Received: from pjsc6.prod.google.com ([2002:a17:90a:bf06:b0:3b0:944b:61fc])
- (user=elsk job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4d8c:b0:3b4:9a2:9a2f
- with SMTP id 98e67ed59e1d1-3b5e0653970mr3210582a91.14.1796426495358; Fri, 04
- Dec 2026 15:21:35 -0800 (PST)
-Date: Fri,  4 Dec 2026 23:21:02 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=lunar-linux.org header.i=@lunar-linux.org header.a=rsa-sha256 header.s=liberica header.b=Execx0oN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lunar-linux.org;
+	s=liberica; t=1796426766;
+	bh=3VS54vnUpq+oalj3YrZTh1UoVokrodHOH03JsICJ0JA=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Execx0oN8mMx94dZ4UA54uF6g40sNklZJzv1UVL5oWJZHffyYua9FlauoB/SgnYs4
+	 eyLmKL6K1301si93u1VKRHOntWptBGgo7snpHI2+UeRSBzf/SCEuP1dCnWOBSM9McG
+	 bhtfnvXoeuKzx2LefkKAEKgZ7mLJoT3Pi1J0hnqq/x1meD6g/XxNO/U/p9w3iF0yME
+	 c1b7A0ClSJYoNPvKXVM5DenOf3IDIZFMXzZuZc2lK1towAZBn71qXpHeWXQ77Psqwt
+	 iYuWj2uqsqwpWNld4inHJFTdN3cknFjBbXw2+VkO34BaUPW2A29GNFklXrYrIVOgmD
+	 orfCFtHNmUV3w==
+Received: by liberica.lunar-linux.org (Postfix, from userid 0)
+	id C2812C193D; Fri, 04 Dec 2026 23:26:06 +0000 (UTC)
+From: Stefan Wold <ratler@lunar-linux.org>
+To: Phillip Lougher <phillip@squashfs.org.uk>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Hsin-Yi Wang <hsinyi@chromium.org>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] squashfs: fix readahead start on 32-bit for files larger than 4 GiB
+Date: Fri,  4 Dec 2026 23:26:06 +0000
+Message-ID: <20261204232606.1078776-1-ratler@lunar-linux.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,70 +62,113 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204232102.1380500-1-elsk@google.com>
-Subject: [PATCH] kbuild: avoid recursive make headers when HEADER_ARCH is set
-From: HONG Yifan <elsk@google.com>
-To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
-Cc: "=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?=" <thomas.weissschuh@linutronix.de>, Masahiro Yamada <masahiroy@kernel.org>, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, linux-kbuild@vger.kernel.org, 
-	linux-um@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, HONG Yifan <elsk@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-When HEADER_ARCH is set (ARCH=um), the headers target spawns a recursive
-$(MAKE) -f $(srctree)/Makefile HEADER_ARCH= SRCARCH=$(HEADER_ARCH) headers.
-This re-runs $(version_h), scripts_unifdef, uapi-asm-generic, and
-archheaders a second time.
+In squashfs_readahead() the block mask is a size_t:
 
-Because headers is in no-dot-config-targets, the recursive sub-make skips
-include/config/auto.conf and drops CONFIG_WERROR flags (-Werror and
--Wl,--fatal-warnings) from KBUILD_HOSTCFLAGS and KBUILD_HOSTLDFLAGS,
-causing scripts/unifdef to be recompiled on every prepare build with
-CONFIG_HEADERS_INSTALL=y and CONFIG_WERROR=y. During parallel builds, the
-recursive $(build)=scripts scripts/unifdef also races with the scripts
-target even when scripts depends on the outer scripts_unifdef.
+	size_t mask = (1UL << msblk->block_log) - 1;
+	loff_t start = readahead_pos(ractl) & ~mask;
 
-arch/um/Makefile's archheaders target already invokes
-ARCH=$(HEADER_ARCH) asm-generic archheaders, generating the required
-arch/$(HEADER_ARCH)/include/generated/uapi/ headers. Invoke $(hdr-inst)
-directly for include/uapi (passing SRCARCH for include/uapi/Kbuild) and
-arch/$(or $(HEADER_ARCH),$(SRCARCH))/include/uapi instead of recursing
-into top-level headers.
+On 32-bit architectures size_t is 32 bits wide, so ~mask is a 32-bit
+value (e.g. 0xfffe0000 for 128 KiB blocks). It is zero-extended when
+promoted to loff_t, which clears the upper 32 bits of the readahead
+position. For a read at or beyond 4 GiB, start then points into the
+first 4 GiB of the file, a multiple of 4 GiB below the block being
+read. readahead_expand() extends the request downwards towards start,
+adding locked pages to the page cache for everything in between. It
+stops early only if it finds a page that is already cached or an
+allocation fails.
 
-Investigation, verification, and patch drafting were assisted by Gemini.
+Reproducer, on a 32-bit kernel:
 
-Fixes: 268d191abc57 ("kbuild: implement CONFIG_HEADERS_INSTALL for Usermode Linux")
+	truncate -s 16G big
+	mksquashfs big test.sqsh
+	mount -t squashfs -o loop test.sqsh /mnt
+	dd if=/mnt/big of=/dev/null bs=64k count=1 skip=81920
+
+On i686 with 2 GiB of RAM this 64 KiB read at offset 5 GiB takes 3 to
+4 seconds and uses more than 1.6 GiB of memory while it runs (most of
+what was free). The same read below 4 GiB (skip=49152) takes less than
+a millisecond and uses well under 1 MiB.
+
+A live ISO that stores its root filesystem as a 16 GiB sparse ext4
+image inside squashfs (dracut dmsquash-live layout) runs out of memory
+during boot as soon as udev probes the end of the loop device, and
+panics with "System is deadlocked on memory".
+
+Widen the mask to loff_t before inverting it.
+
+With this change the read at 5 GiB behaves like the one below 4 GiB,
+and that live ISO boots to its installer. Tested on i686 (PAE) under
+QEMU with 7.4-rc5 and 7.3.6.
+
+The bug was found with the help of an AI coding assistant (Claude
+Code), which also drafted the patch and this changelog.
+
+Fixes: 8fc78b6fe24c ("squashfs: implement readahead")
 Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/CAABy=s2iGODbNUdjYFd3MHLsTWsoN3_L5=v4aTX_wW4C3n1_Rg@mail.gmail.com
-Signed-off-by: HONG Yifan <elsk@google.com>
+Signed-off-by: Stefan Wold <ratler@lunar-linux.org>
 ---
- Makefile | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/Makefile b/Makefile
-index 5aac6f1b011e..d990a19e7839 100644
---- a/Makefile
-+++ b/Makefile
-@@ -1509,12 +1509,8 @@ hdr-inst := -f $(srctree)/scripts/Makefile.headersinst obj
- 
- PHONY += headers
- headers: $(version_h) scripts_unifdef uapi-asm-generic archheaders
--ifdef HEADER_ARCH
--	$(Q)$(MAKE) -f $(srctree)/Makefile HEADER_ARCH= SRCARCH=$(HEADER_ARCH) headers
--else
--	$(Q)$(MAKE) $(hdr-inst)=include/uapi
--	$(Q)$(MAKE) $(hdr-inst)=arch/$(SRCARCH)/include/uapi
--endif
-+	$(Q)$(MAKE) $(hdr-inst)=include/uapi SRCARCH=$(or $(HEADER_ARCH),$(SRCARCH))
-+	$(Q)$(MAKE) $(hdr-inst)=arch/$(or $(HEADER_ARCH),$(SRCARCH))/include/uapi
- 
- ifdef CONFIG_HEADERS_INSTALL
- prepare: headers
+Notes:
+    "Squashfs: very large files can exceed an int or size_t" [1], currently
+    in mm-nonmm-unstable, changes mask to s64 and with that also fixes this
+    bug. That patch is a larger change and carries no Fixes: or stable tag,
+    so this one-liner is intended as the fix that can be backported. It
+    applies to mainline, mm-hotfixes-unstable and linux-6.1.y through
+    linux-7.3.y.
+    
+    The two patches conflict in one place: the line changed here is a
+    context line in the squashfs_readahead() hunk of [1]. With both applied
+    the cast is redundant and can be dropped.
+    
+    Tool use: I noticed that the i686 live ISO I build panicked in the
+    initrd during boot, and directed the debugging in a Claude Code
+    session. The session narrowed the failure down by experiment (RAM size,
+    THP, SMP, an x86_64 comparison, reads at offsets around 4 GiB) and then
+    found the cause by reading squashfs_readahead(). It wrote the one-line
+    change and drafted the changelog. A second session reviewed both, and I
+    reviewed the result. The kernel builds and test runs below were also
+    carried out in those sessions.
+    
+    Testing: i686 PAE kernels built from 7.4-rc5 and 7.3.6, with and
+    without the change, run in QEMU (qemu32). Both patched kernels boot the
+    live ISO. The reproducer above was run on 7.4-rc5 with 2 GiB of RAM;
+    the image was made with squashfs-tools 4.7.2 on an x86_64 host. 64 KiB
+    reads, with MemFree sampled while dd runs:
+    
+      offset            unpatched            patched
+      3 GiB             0 kB,     0.0004 s   456 kB, 0.0005 s
+      4 GiB - 64 KiB    0 kB,     0.0002 s   224 kB, 0.0004 s
+      5 GiB             1.62 GiB, 3.88 s     252 kB, 0.0002 s
+      16 GiB - 64 KiB   1.73 GiB, 1.02 s     456 kB, 0.0009 s
+    
+    With this fully sparse file the memory is released when the read
+    returns and nothing panics. Equivalent reads from the live ISO's image,
+    which contains data, ended in the OOM panic at 16 GiB - 64 KiB on the
+    unpatched kernel. Not tested: other 32-bit architectures.
+    
+    [1] https://patch.msgid.link/20261125014737.347231-15-phillip@squashfs.org.uk
 
-base-commit: 63fdb511c27afcebce797e3db580b3534ddfa639
+ fs/squashfs/file.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/squashfs/file.c b/fs/squashfs/file.c
+index d83594ce9..6fa04f988 100644
+--- a/fs/squashfs/file.c
++++ b/fs/squashfs/file.c
+@@ -577,7 +577,7 @@ static void squashfs_readahead(struct readahead_control *ractl)
+ 	struct squashfs_sb_info *msblk = inode->i_sb->s_fs_info;
+ 	size_t mask = (1UL << msblk->block_log) - 1;
+ 	unsigned short shift = msblk->block_log - PAGE_SHIFT;
+-	loff_t start = readahead_pos(ractl) & ~mask;
++	loff_t start = readahead_pos(ractl) & ~(loff_t)mask;
+ 	size_t len = readahead_length(ractl) + readahead_pos(ractl) - start;
+ 	struct squashfs_page_actor *actor;
+ 	unsigned int nr_pages = 0;
+
+base-commit: 5dff0c81e94cd72d52bdfbb6044462c1be10f8d0
 -- 
-2.56.1.915.g69d5ec7298-goog
+2.51.1
 
