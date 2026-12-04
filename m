@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796363028;
-	b=m6eUfNTTI0KkVb2L+oqaXGVdbqPu/BaxyjhxlObvQGFy2AxKjCljkwnXksPzSsbJb63V
-	 oOysxmA5ZBgakcKgH1YdXHRHuAaq1kbzcr7ZsPOXVo9kVt1mFSrcTwNiA23B1Orlgu1vg
-	 YAJBzi1OF0WJZbywYe6YC82qd/cd9kgj1FcwFo84MLvGSzy4rFQczxqtIzgAX0RUDeJga
-	 +jo/5BvP3BOBcHWQx+RyiCEabrnxKGOc+3fdxD4eHlJ1hu3khmil7UI9Ysu6qmZYJsRME
-	 lnjEedMka6paCnoaqSD3qTEyRWDgQ0SxkB+yVcwD5FCZI1bcjXsYD+DVKAfqOgh9wvA==
+	t=1796363023;
+	b=SLIzCQfUoyOdaUAyO9rWuDs/8Qqzb9AfBhWDXnFBYIJK7y3djKKh7UUIX7+6vxERQFpr
+	 0gTykLCsUa36Qk4nDacE6iPOphSvI42WObxXTMqjWPDvColu92KmLtucPDrHZCdgzjNPh
+	 YusAHsiihrJsuYkKqLefJ3NPWdivmMK9ByeC8iq4VglRt81i6iBRklejE2TrZvxaKcO0q
+	 y50CzFSLh1Orx3udDrE2M/t3FY8hOYAqgZXHYyE2/dVfxMHa3tM35BQJDRBjipLtcxEbz
+	 SRhl6nEI8rP6/AGIHXdTsV41nYnz+QCzc9auIAaiy/DqzMJ+niUJYo5yRwjwlDiwArQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796363028;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ajCJPmm1Uh5AcYoCwIL/+TFErJUm0RYNseUhRGyF4OI=;
-	b=qYzp0iIdrt66hQvKCNNtIAq7R58DzSy8ehd/9O9oPGnzjlAhpBz6Am4Szmud1kErNEHL
-	 JRf6AE6GjpMq/cbQWYf9g1Fsu6zN+o3atnxhwcJgjs27q974nq6mefuN4IcQSJLK8EYA1
-	 d5VbE2E8oYW3bFgxe/EPVXTLbxS7KxQtw2cB/+l0vxc6QcseRkRjWpHMvLw7oNdDV1BJx
-	 T4TslvverNs56c6wsnXJTRO3vRGiSmuWN7dArPMrPa+Z6Ld87DSHG9KBss9pZ0SLOao9w
-	 DsV8kLE0p1uVRAKjuufeTMOItx4VYrorJ5iolThs8riES3W8cj04rGKaYWsS9hmasbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363023;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Newsgroups;
+	bh=Isg2VKWDbJbc8B08RGHujTXKhqFDOJcuvVdt9mVz2OI=;
+	b=Xd19rxp1wEQiQSboYiD0uOao1hhDFL26GMPvQ4SaVrK4iosY7faIxf5t9hX7cwTo/La3
+	 D1YrphcTuGIt0jd+ruuZjfOwcRVO7EtLYjzBM7VZrZaFd/7iSEEMZUHRTBrnCzOYdNX+p
+	 BzKfnkPAdMswOUDnwqv35kKFaWoKNTMY2gZTeuRSnxL7lWpldMvEwtox2PYVmj2/ibW+e
+	 Yf2+xL1ZLpSaLQ5H5CoTIo6b74c9DvpApNuMc909f2dXX/W1+SROveD8mF6tbCEleaoav
+	 ocGNxfcHCWFnWFvMi2U3C9Pv1LpQiLNJqvqtkdbuyNIZSFA4aH8p2l5aATcz3FYu1yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXEEAjde;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=UJur25Bq;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B90606A332
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 05:43:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44AD6606A330;
+	Fri,  4 Dec 2026 05:43:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44AD6606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXEEAjde
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D03341F0092C;
-	Fri,  4 Dec 2026 05:43:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796363027;
-	bh=ajCJPmm1Uh5AcYoCwIL/+TFErJUm0RYNseUhRGyF4OI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XXEEAjdezfxhqGummkEFV/4n3z1U5t/dtgv0UnrGKuZpswDiRtzBte2Z7qtUjI7OU
-	 yoYFkEU7Gd/ImOCW23czc97KwiEUmuDs+sjaUIS39jeFvY/SiTW/1FRzoRcC40W7cW
-	 KcVpXfeOtSfgXOq8Z0UP+yBHqlz5Si0DLKpVYRVZiQ2hszsJZUrsf2uAwsqhR123EJ
-	 YZEO1PG39jt87JuQkjVO7NVx1j00jYf4CmD+blmdFreG3jbyfg+kcXeVyZ21mK1Wff
-	 1A448z+GwRPm3hGALavMOisyZ+1eUq4zfZ1Nzcz7TnRjTEWWLkASHWPqXDTqr0mZ+b
-	 H1hyoWmHBjjHQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
-	Adam Kim <adamkim@microsoft.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] smb: client: fix busy dentry on unmount from persistent handle reopen
-Date: Fri,  4 Dec 2026 00:43:45 -0500
-Message-ID: <20261204054323.2818012-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120201-worry-unopposed-16b7@gregkh>
-References: <2026120201-worry-unopposed-16b7@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=UJur25Bq
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:from:
+	content-type:references:reply-to;
+	bh=Isg2VKWDbJbc8B08RGHujTXKhqFDOJcuvVdt9mVz2OI=; b=UJur25Bq2AxSOH1ssU4UZqZzkq
+	F7EOp4Hp87aCDewUfEh2rTXU3HqnaF3xrMtVNY+uq4AmGLlxpQDD3RCJ+EiEYyMIqEjuMANfmiWOE
+	sGG3bV5H76qmMAHxVtl6tdRmqA9N7lAXxC7aRFnmPazrPxe1HMaIqvX0N4zS0rqy9loGQ2tI9d8Ed
+	QBl+dMmF15f4u04/iafy3qWVSNWCpwbMcWYrZoXTZAIBltxUlc69QefOF0jMBIUeSBuTAMQXrHPgR
+	DbpzsSWMkgWDG8D5ULkLAOWU7xbKm43tUEdFGqDAttvo/qX0pDV+0xQusSqZlCOk3iwIdY00LVjvF
+	17h+1HWA==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
+	id 1xZM53-00000005Eke-34kF;
+	Fri, 04 Dec 2026 13:43:38 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 13:43:37 +0800
+Date: Fri, 4 Dec 2026 13:43:37 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Fang Xieyan <fangxy@xiaopeng.com>
+Cc: davem@davemloft.net, linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] crypto: scomp - Bound the single-page source scratch
+ buffer
+Message-ID: <axJTCfxGcivTc4m2@gondor.apana.org.au>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,98 +65,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128145056.78807-1-fangxy@xiaopeng.com>
+X-Newsgroups: apana.lists.os.linux.cryptoapi,apana.lists.os.linux.kernel
 
-From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Fang Xieyan <fangxy@xiaopeng.com> wrote:
+>
+> diff --git a/crypto/scompress.c b/crypto/scompress.c
+> index de54227203ce..02438d8f1751 100644
+> --- a/crypto/scompress.c
+> +++ b/crypto/scompress.c
+> @@ -232,8 +232,16 @@ static int scomp_acomp_comp_decomp(struct acomp_req *req, int dir)
+>        struct crypto_acomp_stream *stream = crypto_acomp_lock_stream_bh(&crypto_scomp_alg(scomp)->streams);
+> 
+>        if (!src_isvirt && !src) {
+> -               struct scomp_scratch *scratch = scomp_lock_scratch();
+> -               const u8 *src = scratch->src;
+> +               struct scomp_scratch *scratch;
+> +               const u8 *src;
+> +
+> +               if (slen > PAGE_SIZE) {
+> +                       ret = -EINVAL;
+> +                       goto out;
+> +               }
+> +
+> +               scratch = scomp_lock_scratch();
+> +               src = scratch->src;
+> 
+>                memcpy_from_sglist(scratch->src, req->src, 0, slen);
 
-[ Upstream commit 340ca61e9d31c31403013dc9190550d615844828 ]
+Good catch!
 
-During unmount, cifs_kill_sb() waits on cifs_sb->outstanding_rreq for
-in-flight netfs I/O requests and oplock breaks to complete before
-flushing serverclose_wq and fileinfo_put_wq.
+But the contract is that all callers should have slen <= PAGE_SIZE.
 
-While cifs_kill_sb() is waiting on outstanding_rreq, any cifsFileInfo
-referenced by an in-flight request (req->cfile) remains on
-tcon->openFileList. On a mount using persistent handles, if a reconnect
-runs on cifsiod_wq during this window, smb2_reconnect_server() calls
-cifs_reopen_persistent_handles(), which walks tcon->openFileList and
-takes a new reference on open_file via cifsFileInfo_get() to reopen the
-handle over the network:
+So please express that at the top of the function:
 
-  Thread 1 (umount)      Thread 2 (cifsiod_wq)    Thread 3 (workers)
-  -----------------      ---------------------    ------------------
-  cifs_kill_sb()
-  wait(outstanding_rreq)
-    [blocks: rreq == 1]
-                         smb2_reconnect_server()
-                         cifs_reopen_persistent_handles()
-                           finds open_file on list
-                           cifsFileInfo_get(open_file)
-                           [cfile->count: 1 -> 2]
-                           cifs_reopen_file()
-                                                  cifs_free_request()
-                                                    cifsFileInfo_put()
-                                                    [cfile->count: 2 -> 1]
-                                                    dec(outstanding_rreq)
-    [wakes: rreq == 0]
-  flush(serverclose_wq)
-  flush(fileinfo_put_wq)
-  kill_anon_super(sb)
-    -> generic_shutdown_super()
-       BUG: Dentry still in use (1)
-       VFS: Busy inodes after unmount!
+	if (!req->src || !slen)
+		return -EINVAL;
 
-Fix this by incrementing cifs_sb->outstanding_rreq when
-cifs_reopen_persistent_handles() takes a reference on open_file and
-decrementing it after cifsFileInfo_put(open_file), so wait_var_event()
-in cifs_kill_sb() waits for any in-progress persistent handle reopen to
-finish and queue its final put before draining fileinfo_put_wq.
+	if (slen > PAGE_SIZE)
+		return -ENOSYS;
 
-Fixes: 340cea84f691 ("cifs: open files should not hold ref on superblock")
-Cc: stable@vger.kernel.org
-Reported-by: Adam Kim <adamkim@microsoft.com>
-Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ sashal: Replaced the 6.6 outstanding_aio counter and CIFS_SB(dentry->d_sb) for upstream's outstanding_rreq and CIFS_SB(dentry), and kept the older void-returning cifs_reopen_file() without the bound/nowait flags. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- fs/smb/client/file.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+BTW, did you identify any callers with either virt or SG sources
+greater than PAGE_SIZE when performing decompression?
 
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 6fb4578eb0e0b..0653b852d6580 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -1303,6 +1303,7 @@ void
- cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
- {
- 	struct cifsFileInfo *open_file, *tmp;
-+	struct cifs_sb_info *cifs_sb;
- 	struct list_head tmp_list;
- 
- 	if (!tcon->use_persistent || !tcon->need_reopen_files)
-@@ -1318,16 +1319,21 @@ cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
- 	list_for_each_entry(open_file, &tcon->openFileList, tlist) {
- 		if (!open_file->invalidHandle)
- 			continue;
-+		cifs_sb = CIFS_SB(open_file->dentry->d_sb);
- 		cifsFileInfo_get(open_file);
-+		atomic_inc(&cifs_sb->outstanding_aio);
- 		list_add_tail(&open_file->rlist, &tmp_list);
- 	}
- 	spin_unlock(&tcon->open_file_lock);
- 
- 	list_for_each_entry_safe(open_file, tmp, &tmp_list, rlist) {
-+		cifs_sb = CIFS_SB(open_file->dentry->d_sb);
- 		if (cifs_reopen_file(open_file, false /* do not flush */))
- 			tcon->need_reopen_files = true;
- 		list_del_init(&open_file->rlist);
- 		cifsFileInfo_put(open_file);
-+		if (atomic_dec_and_test(&cifs_sb->outstanding_aio))
-+			wake_up_var(&cifs_sb->outstanding_aio);
- 	}
- }
- 
+Thanks,
 -- 
-2.53.0
-
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
