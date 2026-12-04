@@ -1,115 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404308;
-	b=mW2b51EYaky1mOdfv2PPLTYCaiD1XyMtCowqNSkV3sGnZYxlfvK2unEh4Iu+Y3gRFDln
-	 AR2U+3tv70uEK5kq625cPsjba0P8XKMb4ApftF+PTgj4LNb5UMKGZbh4rNuFrjT0jIAIJ
-	 7UBEfwl7QREwRubkkzz+7BALzC89pyR9gTOQCR0pcRJI/6g87qmcImxwExWpnntMg49LF
-	 K/GwCdCUl7Nw2KGLOTjMbttQIo15CSDNa4NEYH0YcWZldqGmPTDLdc+invXiD5YJ2oxST
-	 hmlT5gcurKtalcqw4/lQq+qGF60w0Yv9xAb9ITAig/CrdxkmAO/PsNVhEb1JbsMqnng==
+	t=1796404457;
+	b=K7kFhncRCVt9kTjiHmbm579ftiucsOLgbiahTLTvpiBoq4aDP5gfBNrQZT2UGl+UfGi8
+	 DydmMI07yhTvcYmyjf76b33ReHHWOB0GlP+NOGLhWYjqGe6V4r7rZAVrnJoN3qJZ/KY97
+	 EaTlGG1BNBQWSRSxiuzHwYV4vvEVm45hL+x2yafxPirwL7brk8SPv8ZkA68r7k6+iNArE
+	 nbD9XYKfU6yePh9zLQFLLELfqUkUI75a8AWYEoBZxSsPPaVCuNJOZEeED8kaTpGXOv9Je
+	 ETh+E8jtlYkS9hK6P+pbKz1AMxZa6gKcDysM3iyngEq9v1MutTzFLMU695NdyRNM/mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404308;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=iJnDCYidpeLfVsFbZlZ0+yQ4ZYWUNGQp7Nc5+3zjTeE=;
-	b=CXml0mjYn26C9s34Jwt1Duiwox2Q4IoX0v3G8ztwhN1jQDRddqFSrKYmwFCU5hT4+ku6
-	 j39hekAIZChDA0NOj+OsJcM6wdbT7eqKGI04u/s+W26GkbILPGMHkdABGRk+ps6y+aQvD
-	 1Xjp8sl24nBeHzEMIlgwTn81LfnIRYgleUnojdqXZmFNm7yA/Syw8OU4EKGF+0m1hhUdl
-	 dQh9fcCWMqSnMTn9LBOM0xielRhePthCbkp4/N7nypP2wXaDmganirzjbuovBS0N6xv+J
-	 9ntvBLIUJJ+7jAqWeXF8Scv0P6TH3DIkfEa4Pmaw9yB3KhpSveWdkSi5tYVR3O5BBXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404457;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:References:In-Reply-To:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 Thread-Index:Content-Language;
+	bh=9jW+aFUSPFJSYKX1lGXc3Ajg8lj+IB+8L9jdipijTw8=;
+	b=pO9a/Wz0v+D3KKGsKgurhv5cDHNJuVs8DEBMI8txGQ8naVSHTzJSWdo4GSn4yXAtm10G
+	 UbDIF7t30z2+XrzWLU/OGUTJWszwZSjmulVGetVawQBvbxBJh+g46LxAG1btSdnUcog9t
+	 qoAaWtUkx8ZoWdJ916qbBfNt2het766gybThwAi8HQNwXJoeAVyEtA7fnPJg6rHigh+CM
+	 ogXglPIONU84ZJSS9+fvq3/pUt1qNOnNFloda8AK+E/YgERtYYy9u7sKabFxkp+ybH1z2
+	 P7dVK58CDosJHYl7R3hgr/Bnoy9Ly1S47Ya9YgUD7sHZ5ZJrOWvaHH/8h0cdCcieC6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=QPrHZCSt;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="hcB/YKR+";
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nw3cEJQZ;
+	arc=none smtp.remote-ip=209.85.128.177
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91C2606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 17:11:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E91C2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3332B606A32F
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 17:14:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3332B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=QPrHZCSt;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hcB/YKR+
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.stl.internal (Postfix) with ESMTP id 3FFF61D000D1
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:11:47 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-10.internal (MEProxy); Fri, 04 Dec 2026 12:11:47 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796404306;
-	 x=1796490706; bh=iJnDCYidpeLfVsFbZlZ0+yQ4ZYWUNGQp7Nc5+3zjTeE=; b=
-	QPrHZCStjj/5QVydE2+IvRNaDssXW+DXy6l1iIXKcIq9GbOsXGVYB9yiA5sIIYsP
-	Ehzl4cI3ZweEXWLcXcWERzlbfDH+zCvUAh6+2Hf6j8I75FFozAeeda4d/nGWyiv+
-	GzMArYMk1Gtj5RWPErWX5N0u3Z8+rT6w02EX61aRM6iOy/sLSLXPFFQD0B2Dc7ZT
-	1D6YEEGD59uzH7kTwcXRudBuyqVRzBAJH/wypgxpvvH4nj3nISd7WFrCicybX5q6
-	GwIIc09WflGbn5uDNWGZbcOndLMjVGxnY8iuJFcoJjZOMZ+VSEOSTgwNMD3FcO/l
-	8ORFSj/Khn/GUGXptxDvqQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796404306; x=
-	1796490706; bh=iJnDCYidpeLfVsFbZlZ0+yQ4ZYWUNGQp7Nc5+3zjTeE=; b=h
-	cB/YKR+0oR7TCxBVqmD+tY2KHTQXg4dP5HJJNngLRCypt7E1UMbjJEpATbJY326k
-	I4/DYHnCffFDQPso3ToiDqTrHBDQICg+646j5N99BtF19RPS2Y91B1/TT4nXLgYB
-	EIvg6Z+Yr+gvPDNZsPyFBIkCKDKKF8wTepivdq9V9Ea/UnpqPkcq7B2YIiZPWIF9
-	XpjYik8FszQpUYPj3d+XmlBNqhgxvigvHGg/42NUXWaDmHUjcsKsg4bI2eXWSToe
-	NvhPevrLm06H/w0B24kzEUsGUWuDjAm/WekXAAUJsk7q7/UefYJJ1vSqIIGuhyUX
-	egxACXwj9bCgL6ftd+SdQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796404306; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:np4Yba5OFFmZSSmfGxUmwFBnCBOeAf/NNfPVcvbuwhQEjSF
-	eb48sevkVYXLLVDjIaoIDSzjeGIeSpRPDKm5yFOYYwWNb/COKr1DpC0W7YD6mEVF
-	MNbnPU2N5uJ1GTVMEYvX+UHpwxOz8XtsMST8E6OKhijKmjFGNWismuz9wfVPGFbg
-	2o+t3r3cp6uJkeT6Ro5f4+gh9dtUKZ4R7D9QNrTPLWJwxWdZHhI/EK+LwC2DcYI8
-	VTnuDENjEBI7e0LMc8MKM/57cdiQvUlOGhYLxpE8GUX1JoO/OFprnebgo4MPjafS
-	aWCaRNR38Hdfx0T055QSnU4wlNFg+UCZXuZrVPQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:o39pzvmgoeNBHc9M9HxrfMCE6cnj38DbL38neds4LBM=:/iAvW74XEMJJmHcoxiM4g6a3DWVGZUQ6WCxt+g7N6SY=;
-X-ME-Sender: <xms:UvQSa5mmTP6b42W_Ab5RdJRnpDdPundwZT5S1k7LRZz_qtx1-nvgzA>
-    <xme:UvQSawu0X0PKYqv_J37j9NjkpdI3U5pNO_ju2OAuHXkjMbkjSsHIMuv_hWUkqNDa9
-    sXDwb3mDFgFldAA010wnyYSBE-0YdqT3GLKPPcOwLfj3CukspqKg9vG>
-X-ME-Received: <xmr:UvQSa7JxuTjaGo6AKSzRlQPI1FUQ9GvA3Q3Fu4JFcvZ-2tnJ_OlJhsnBmAxQcwa9nlR-_lAUAv4P2cHfX4KOIEBsgQl4fNp7>
-X-ME-Proxy-Cause: dmFkZTFyN0f+pBSycltHjOkZ446XUO9OVN/xOp4td6/duup5Tk0fwJNVNE6IJNb1R9rakS
-    MEuWloO18H/wHDFhYjpFaBqVfrG0CmQBaL2X/5mj2fbb6gqxgZsux8lGxW3h9edQKHqfmW
-    hyM5uGuhHGyN+ql/nL2LOXlWjNi0CkxPlXX8VIVMxR0tX6pFFoSVCjWC16p1SHvHU1tzJM
-    lYCt3sCzMh6ygT77+0umdAhkhPf8AO7RZS5cnyrl8zsHyT46oIZhp3l3iZN2gJxdoDPS8t
-    gA0fNPF4WqL+hNGGysz1dDzKzYigdTzSudsrRgXqc31icbQhqxx4ly6Ms8aVTd7Mt26CK2
-    cQF0EQ9Ut0/MEK4ZGbBNCiQvzAGozISY1JyslINpC0cnc8FpjbK3kebOZfPKW/TI+H6std
-    Gd+/3kWH0lISVGyoT+aXKi8Up82hX8sBdCg6/2msSoL4qY4MG2rDTGj1VVNfctAY0qoQYH
-    bDa3yRQ0I1XM6g1sBT2MJGOna4xghA9bkcef92afsHpUDCTVtk2quR72LpnH/mlfi8Dic8
-    2T34UOfzK2wq4E6SnHQO98hEefsUn5hE7xZ5Lj3Z2/lzUZE5/5GIvj0CRPa4ThoDPkAszC
-    lTgnrEjPFhTHKwCW/CMrmO0NzYNF3i8op4Jd1GBDsqPZp8lN2u9fGBfFO5gQ
-X-ME-Proxy: <xmx:UvQSa9g-pkKynAOFFuj5myRl1htEet3eE0vAy_xxkTDaSfmr_k1oQA>
-    <xmx:UvQSa_uKynf9NE9oCv1mJ1yX8cRdXQ-cRLeAhEpt8Nb7_iCPYezaWg>
-    <xmx:UvQSa3hF2oMC3fj2bvXjtauATYPaXMXpCq3cvN3nfiBdOSVhWc9tTg>
-    <xmx:UvQSa6eFw2Kp0-XiEbvbdX5Kfk4ZdjO-NDrX7LpW1lFV3bgy9qP-_A>
-    <xmx:UvQSax7f7TT55r67Uz__-WxUyC9s5jpjGtARaZMwGeaG2X2klJWDcb1Y>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 12:11:43 -0500 (EST)
-Message-ID: <461d7c03-8419-4fb6-973e-a591452197dd@pobox.com>
-Date: Fri, 4 Dec 2026 09:11:41 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nw3cEJQZ
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b30cbfa628so8028827b3.0
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 09:14:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796404456; x=1797009256; darn=vger.kernel.org;
+        h=content-language:thread-index:content-transfer-encoding
+         :content-type:mime-version:message-id:date:subject:in-reply-to
+         :references:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9jW+aFUSPFJSYKX1lGXc3Ajg8lj+IB+8L9jdipijTw8=;
+        b=Nw3cEJQZ8h8bYKaZTtNAogRq0wG1pJQcnCKgDNwaTswLYAMnMqi6/Z6NEXjL1z01ji
+         UpIPmVVgtmwwwaVGmdWcztl9mdIow215NBmkWAsdatJnsjO/g/yoMFt4UNFXihuO7dy5
+         JKsaxSkIjCs/S7OVzQFsQqPbmnoekAluByoxiL+0b+qQly2gYPbtp1VQY75wfLzG0K+i
+         cX5OV+jvR8OQ0ELssK4DEwE4yWVut/i+ffYig5l2Yd+5fCKg3LxMh4hdH9LDlAnEnGmv
+         QDnw1LXxC97F37At9wq+53eGxdB9I/EyGHxaaswecBD+I+IClbJg7CIVuCbvOSrxIb6/
+         Ue8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796404456; x=1797009256;
+        h=content-language:thread-index:content-transfer-encoding
+         :content-type:mime-version:message-id:date:subject:in-reply-to
+         :references:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9jW+aFUSPFJSYKX1lGXc3Ajg8lj+IB+8L9jdipijTw8=;
+        b=nyYAE2glQMhXxZZJ0wnzsTvQlJiNBGrMSnw2vxlIQSCgGn2tXFVCTduF+yiggCw2Rf
+         zAJivwj87RHf08H/vghnQy/VZK3LLdH0f9CDL4coesrXa4B4Zu0ukmew8qBCVteI92Vm
+         cPt3jqr9LlHEWpHAEFrZVI1Bw7yvV82X01KkgIzOy9NZDDPB8ldKuoxNUu9MLEsN7OZa
+         thWgcw5wSLSF8qIu32/hDnHCEpOKgIhl06vPfsKwLD34A8riH5ntAFSx9zKfTz4+6Ls7
+         vuMswCCrzab7QbAQ0SwKZVetfi8OqI5xFXvUG6gbmQM4XMoR8vNSjtr4wFFfEurUIS8v
+         WGTw==
+X-Forwarded-Encrypted: i=1; AL+hErG62bC/ExpHXcTmTzNTTUSCNpXityUYuaKEalgcQgdPnEL41gCzHuaRTTc0aejFzqg7IFUUq6w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFv//6i37a8gGoU3ZqgQJ0oSdNBK1X1IyginCZPOSrMId+X3DyL
+	JLTRmOj6nwce/x5h6QhUTSZcUwa263PT0q8E52UpfV0cTVCwfcPp3rOi
+X-Gm-Gg: AZFdTZdtR+CuIFWb6cFNtJEIqF+b9FHcXqsCYnYh1UGL/Zl3rqM3st5/EsXgGM9iomI
+	eKHPsQmdLlsAigG+ozmVQt5cIhY/Ni3j5qaM+W0mPIc8Q8ApXYjgaaHXSjaisrtCyjzRPD1x/nz
+	DUzPNclfbXqbqKKyoCt+BFGGnblCi9BuHyFJQ4h21Y08eEiox+C4OXSNjFdLbTXNAumkmtwXf0R
+	aLtU1b/Pp5p2RJOvnkw8X+IKHe6i3uvB8bvf5lareJFLkWXwnFuAqLDoS2hfcZfw9tUq6C56vd6
+	UFQZJ+uHTgkSqvk5dx+DCSW8HSbjNf9fyYyriDNj3msmIhwaa6yzqPa/HtRb5MW/k6j4PVWaREG
+	JLO0reSDSWf40JM5VE1eUndLxckMC5eC53hFNodTL5GzDnKZQh4IFG3LmGV0GFHy+ocTkpNz5Oj
+	4N0EsSCRxW7cRrBklRwq/wepsN0+IVvDIDuIGdgPzI9jASS62rdK2L/93T395+4WFhh+NX22YEv
+	l9CK69kE+Rkj+VD5ROwJ0BJ4+SAlA+SllT/kSKz3Gc5ffRRCkknZHw2UdKYAusTjEKYCY1V1Ogi
+	5wo+h4lBML9EQV8izrInA+7O9Z3uITamUP6Kb5pi+7w8kSDgWyFj26V6xWdCtavH21/OL7CNvTF
+	ErMpZro8oDgFzH9vcf7SOd4Lf90WKf8DXsTT1RYfx
+X-Received: by 2002:a05:690c:692:b0:8b5:341:a113 with SMTP id 00721157ae682-8b660e0da81mr13078017b3.64.1796404455882;
+        Fri, 04 Dec 2026 09:14:15 -0800 (PST)
+Received: from WIN6DK41G9CSL2 (c-73-46-105-104.hsd1.fl.comcast.net. [73.46.105.104])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6604050e5sm12434417b3.1.2026.12.04.09.14.15
+        (version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 04 Dec 2026 09:14:15 -0800 (PST)
+From: "Brien Oberstein" <brienpub@gmail.com>
+To: "'Arnau Valls'" <vallsfustearnau@gmail.com>,
+	<netfilter-devel@vger.kernel.org>
+Cc: <pablo@netfilter.org>,
+	<fw@strlen.de>,
+	<phil@nwl.cc>,
+	<coreteam@netfilter.org>,
+	<netdev@vger.kernel.org>,
+	<stable@vger.kernel.org>
+References: <20261103222243.445644-1-vallsfustearnau@gmail.com>
+In-Reply-To: <20261103222243.445644-1-vallsfustearnau@gmail.com>
+Subject: RE: [PATCH nf] netfilter: flowtable: remove hw flows before unbinding the flow block
+Date: Fri, 4 Dec 2026 12:14:14 -0500
+Message-ID: <151801dd8412$e3a96470$aafc2d50$@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -119,46 +105,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.6 0000/1167] 6.6.164-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261204100702.047403948@linuxfoundation.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain;
+	charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+X-Mailer: Microsoft Outlook 16.0
+Thread-Index: AQG21iL+zJQTO7IKYslaHJYnX0HiX7eaeBXQ
+Content-Language: en-us
 
-On 12/4/26 1:50 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.6.164 release.
-> There are 1167 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Sun, 06 Dec 2026 10:04:56 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.6.164-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.6.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+On Tue, 3 Nov 2026 23:22:43 +0100, Arnau Valls wrote:
+> +     if (cmd == FLOW_BLOCK_UNBIND) {
+> +             nf_flow_table_gc_cleanup(flowtable, dev);
+> +             nf_flow_table_gc_run(flowtable);
+> +             nf_flow_table_offload_flush(flowtable);
+> +     }
 
-Tested on my Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
-Working well, no regressions observed.
+nf_flow_table_gc_run() here can run concurrently with the flowtable's
+gc worker running the same pass. Nothing serializes the two walks, and
+nf_flow_offload_gc_step() frees a torn-down flow (a hardware one once
+NF_FLOW_HW_DEAD is set) with flow_offload_del(), which has no guard
+against the other walk doing the same to the same flow: call_rcu()
+twice on its rcu_head, and its route released twice. Outside the
+worker, the pass runs only on the nf_flow_table_free() path, after
+cancel_delayed_work_sync() has stopped the worker, and
+nf_flow_table_gc_cleanup() runs its own pass by flushing the worker.
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+Running the second pass on the worker avoids it:
 
--- 
--Barry K. Nathan  <barryn@pobox.com>
+        if (cmd == FLOW_BLOCK_UNBIND) {
+                nf_flow_table_gc_cleanup(flowtable, dev);
+                mod_delayed_work(system_power_efficient_wq,
+                                 &flowtable->gc_work, 0);
+                flush_delayed_work(&flowtable->gc_work);
+                nf_flow_table_offload_flush(flowtable);
+        }
+
+Requeueing first makes the flush wait for a pass that starts after the
+teardown and offload flush in nf_flow_table_gc_cleanup(), rather than
+for one that may already be under way.
+
+This is from reading the code in the nf tree; I haven't seen the double
+free happen. Your patch has run on a MediaTek router here for several
+weeks, and the change above for a short time so far: in a firewall
+reload test with a flow offloaded, both directions are still
+invalidated and bound again.
+
