@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389056;
-	b=q5D12q/9k0tGuUpAvgHeicC+7VYyTyfdihsNRyJMyNHgUSiLRic87Ib82rePMtuEZXLM
-	 GJ3c/PcCTbDP3dFAmk63GS6MyN9UkaSg5Bw0Kg/t8aKLZ5kcJBALLHhQk+KFn109mtcBi
-	 QuRvuWmvMQtryEchjNaeWStXI1Ea1R9wtmsaw8AV4rdSvyXWVS6zueeOudIFk+wVjXO7/
-	 bF/B4mpJ4vWcV/JVOX9kKscY85FN6MhytgZeje21s6WdiZXodN74h6H/VV53liOKjHIuA
-	 Dabt1wu6FPqoN8NzLsYhcCnDd2e1fgaClG6++9Ubo/ObHLFPnFsr7oSOWv4nO4SL4vA==
+	t=1796389059;
+	b=N5b9JQJ1BPZZRd5GOqi0PFlVGV+U8j3fNjkTUTnHpqhT+fT7wABPRitcx7hkbT2pZ+yo
+	 vEYP/aQN5ZQdolYcYxmReorb5ckLefs3KLYa89rV2fzoHaPDcQ21oZDGxwhFk6F396FLo
+	 oenTDCknlTjp6WVBDmPIzF4z0+mzoI8+LbrWw0R6EYMzj9gLm/PpQUwPX6a/73y/PjZLf
+	 kAOP3fGfQpfkOPQpU47Jz3DEjHbHbXcWVa6X+5owVcinzcew44U+NFq1PNtQuN9DZZnYb
+	 24ea+IGfSUrXWGc8wGnrlFWrGTxNY9jLpcq47WkMlqazLO/bzIH9Gwo0gn80W+peJ+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389059;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AJ4/E3KNHWKCswX/3w3MXg1fsbhoR/u3pWArlG/PYh0=;
-	b=vxjI2aJPBlOHN79OB07Eowlv/Js2R4YdT4eHeur5HDWd9Jw1W4Yh5iwYn7QQpE4upbDV
-	 dPYe5IOMmC1MuHawYugR4RD45Q/zQv0SYL2hvZG8FIzADBm8gUhKvxn3pvi8xBg7RD47o
-	 r+ezxx6oPxOTloqLdB53ADChkMrUHdRc7yunHQ0Q1IwvczhAzkXYbn469WyIaiLw8KCbx
-	 wPthwb3n2aFRfvmPCzZaOtwQi3FA4DdyVTBvoaSVja42Jsxm7uYOHyK/cojG988WVdIgl
-	 YHl5vhFVJBJkAxeAWgwCclzav1eCmnaz+feyGZwRx6Wyb7L3RVeFCdYR/l2juzfdoGg==
+	bh=kSVPOPMbmgB+r898LO21pbwIfJ7/mUMg3QTzTEuRvWQ=;
+	b=gMdsfuwpkepgFkIr5D8taldssUJZHdEQ+FmgLXj7TcjQ1l6oyBIXsW+VUgJd/FM2hGo+
+	 KL/Sdmp6gmd+y3288xm6Ae5vCJnvHp8SOfa1QCmDUZ+6nsOLKb4APMq9ebTTwUC7xGHm8
+	 4LwEnhyp2sBhNwPW5N+38il6Mpbp7mrLj7xLv5t61qZormw0MfSkBlQJ5S80akrlk9oDQ
+	 c2KY+VqBZlH+J/vi2/oL7JtwjqW6dp4LBynBbTr+C5O9pnAB1ktOAwjCacND9nD7+5XXD
+	 481BxpTudLjtSc/wKlM8uBuP9a8m9kYyjFggCWWe1+dbNbpNgM55UG+3DDAPzIOZePA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TyfRjtOR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="H/8FSQLO";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 579E4606A322;
-	Fri,  4 Dec 2026 12:57:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B67A606A332;
+	Fri,  4 Dec 2026 12:57:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TyfRjtOR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC12B1F00934;
-	Fri,  4 Dec 2026 12:57:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H/8FSQLO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 352591F00A0A;
+	Fri,  4 Dec 2026 12:57:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389056;
-	bh=AJ4/E3KNHWKCswX/3w3MXg1fsbhoR/u3pWArlG/PYh0=;
+	s=korg; t=1796389058;
+	bh=kSVPOPMbmgB+r898LO21pbwIfJ7/mUMg3QTzTEuRvWQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TyfRjtORYXEp0BwVStnoLdTPfm91J7qy35yQYLvh5IpPA7CQUSMhpv0pws69XNjwa
-	 ykmzwzECXUajL03WBWT/PpV8LXaAuJ0bXGz+rYG6DprcWdSMXhMUomXY4e4tjWGICe
-	 nes/ZWxRbQK5lHC7YlxJonXPF7CM4x5cGBiM0DCw=
+	b=H/8FSQLOdUfPe35vlRcviyVcKB8sCB+JQClGWZxeCC20F0BEGwqKd16/3kFFOwO/B
+	 PY0D4hJbMN4E6FxEhiHUy6h7KKNULlrwZL98bFzHYaO530ZiYhYlM3C/2zz2WWxnyB
+	 bq7vlfsbE8TkAtNuskaWkXYFWF/2PH6WEplb9DMI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Lew <quic_clew@quicinc.com>,
-	Sarannya Sasikumar <quic_sarannya@quicinc.com>,
-	Simon Horman <horms@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Jim Cromie <jim.cromie@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0843/1059] net: qrtr: ns: Ignore ENODEV failures in ns
-Date: Fri,  4 Dec 2026 19:06:14 +0900
-Message-ID: <20261204100705.871581451@linuxfoundation.org>
+Subject: [PATCH 6.1 0852/1059] chardev: GPIO common access methods: repair non-kernel-doc comment
+Date: Fri,  4 Dec 2026 19:06:23 +0900
+Message-ID: <20261204100706.096124561@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,91 +70,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Lew <quic_clew@quicinc.com>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit 404dbd26322f50c8123bf5bff9a409356889035f ]
+[ Upstream commit d4dc896fa2bdfd7d1a78911598a0fa3e3c831d92 ]
 
-Ignore the ENODEV failures returned by kernel_sendmsg(). These errors
-indicate that either the local port has been closed or the remote has
-gone down. Neither of these scenarios are fatal and will eventually be
-handled through packets that are later queued on the control port.
+Change a "/**" non-kernel-doc comment to a plain C comment "/*"
+to avoid 21 warnings like these:
 
-Signed-off-by: Chris Lew <quic_clew@quicinc.com>
-Signed-off-by: Sarannya Sasikumar <quic_sarannya@quicinc.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://lore.kernel.org/r/20240612063156.1377210-1-quic_sarannya@quicinc.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Stable-dep-of: d5b89d55a322 ("net: qrtr: ns: keep notifying local servers after a failed send")
+Warning: ./include/linux/nsc_gpio.h:2 Cannot find identifier on line:
+   nsc_gpio.c
+Warning: ./include/linux/nsc_gpio.h:4 Cannot find identifier on line:
+   National Semiconductor GPIO common access methods.
+Warning: ./include/linux/nsc_gpio.h:6 Cannot find identifier on line:
+   struct nsc_gpio_ops abstracts the low-level access
+
+Fixes: fe3a168a2ce1 ("[PATCH] chardev: GPIO for SCx200 & PC-8736x: add gpio-ops vtable")
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Acked-by: Jim Cromie <jim.cromie@gmail.com>
+Acked-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20261123004501.1771603-1-rdunlap@infradead.org
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/qrtr/ns.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ include/linux/nsc_gpio.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/qrtr/ns.c b/net/qrtr/ns.c
-index 4df5f0a9b7419..60d2f6da24010 100644
---- a/net/qrtr/ns.c
-+++ b/net/qrtr/ns.c
-@@ -151,8 +151,8 @@ static int service_announce_new(struct sockaddr_qrtr *dest,
- 	return kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
- }
+diff --git a/include/linux/nsc_gpio.h b/include/linux/nsc_gpio.h
+index d7a04a6e3783a..342ce97975e8a 100644
+--- a/include/linux/nsc_gpio.h
++++ b/include/linux/nsc_gpio.h
+@@ -1,5 +1,5 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+-/**
++/*
+    nsc_gpio.c
  
--static int service_announce_del(struct sockaddr_qrtr *dest,
--				struct qrtr_server *srv)
-+static void service_announce_del(struct sockaddr_qrtr *dest,
-+				 struct qrtr_server *srv)
- {
- 	struct qrtr_ctrl_pkt pkt;
- 	struct msghdr msg = { };
-@@ -176,10 +176,10 @@ static int service_announce_del(struct sockaddr_qrtr *dest,
- 	msg.msg_namelen = sizeof(*dest);
- 
- 	ret = kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
--	if (ret < 0)
-+	if (ret < 0 && ret != -ENODEV)
- 		pr_err("failed to announce del service\n");
- 
--	return ret;
-+	return;
- }
- 
- static void lookup_notify(struct sockaddr_qrtr *to, struct qrtr_server *srv,
-@@ -207,7 +207,7 @@ static void lookup_notify(struct sockaddr_qrtr *to, struct qrtr_server *srv,
- 	msg.msg_namelen = sizeof(*to);
- 
- 	ret = kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
--	if (ret < 0)
-+	if (ret < 0 && ret != -ENODEV)
- 		pr_err("failed to send lookup notification\n");
- }
- 
-@@ -226,6 +226,9 @@ static int announce_servers(struct sockaddr_qrtr *sq)
- 	xa_for_each(&node->servers, index, srv) {
- 		ret = service_announce_new(sq, srv);
- 		if (ret < 0) {
-+			if (ret == -ENODEV)
-+				continue;
-+
- 			pr_err("failed to announce new service\n");
- 			return ret;
- 		}
-@@ -400,7 +403,7 @@ static int ctrl_cmd_bye(struct sockaddr_qrtr *from)
- 		msg.msg_namelen = sizeof(sq);
- 
- 		ret = kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
--		if (ret < 0) {
-+		if (ret < 0 && ret != -ENODEV) {
- 			pr_err("failed to send bye cmd\n");
- 			goto delete_node;
- 		}
-@@ -484,7 +487,7 @@ static int ctrl_cmd_del_client(struct sockaddr_qrtr *from,
- 		msg.msg_namelen = sizeof(sq);
- 
- 		ret = kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
--		if (ret < 0) {
-+		if (ret < 0 && ret != -ENODEV) {
- 			pr_err("failed to send del client cmd\n");
- 			return ret;
- 		}
+    National Semiconductor GPIO common access methods.
 -- 
 2.53.0
 
