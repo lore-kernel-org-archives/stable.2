@@ -1,87 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386148;
-	b=NbVk0C3LkHJqpI+TgtbSEHLiOf0CM4x/7x3ws/7LBSmn19+iYGMkY0j31xMzx+MOWF9k
-	 6fQpzWNtoUeVpMo2L/HorrZAjjXABnNa/2vTVvUHl9HF5Zk8Z6gVduAk95nsJ1T0YEMYA
-	 MEw9WL8zaaxIVkSH4RCEhp2A9n6NxBkyt+FTVgaGOQoyYllvbkYTIpy5uMvvT+DVc7003
-	 RRC5aU00L1WrEl7L9l9LQK4aOX6H0qX+meg1xo+7q7CfL0tEI4iR5q8H28Y/APwpPxuWy
-	 7vGrulmpzjjdEUpfNvGb1SjGiJkPF24Ad5s97b2Lbg207EkmPa6P1ATC2yg1gNVI9Yw==
+	t=1796386149;
+	b=uBcwmkwPCktVW4dcGSQYUWhVCfqNDucAJgVVW+AqynAgwKZT5DrQkjP8BBRRccTMrrUH
+	 qEpRxQz/DL1XffqSm77H/aR+4pALE9keLDkuCwhtEedCGKGhb/eNUS98Mc9x5R5sLN2Fb
+	 ikdl0QX5FCOeyudarBor9auHQn0gEDhcJ/rb0GC7ePWa16lehCrmW1bguaV8gT8S7iPC/
+	 SFYODqKq0YYcTR8+J33g04RqIyOA8lJyoRkwOubpvyV3gDBN/VapuuyA0zGwXyy+Si+AG
+	 OSzNSB7HR5Wexl80aRKVA87r2gOssDRNpprBHwLPQlt9V8QMIjWtYbdp4/Sanobs0wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386148;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=5OeDhiEDZQSsAxry1UGlbTsbt8f56qL0tsP1aN7Cb1o=;
-	b=X7fXludg5kloLQhIBVTfmMlSbzF0q80YuuNjttlkxiP+iX1NAKmkqso3E8Tb6XR0VkaJ
-	 fnvc48RDDeeQjLU8/I49+o+IsILgumXiihMtJZq9w5ioyYOwj0yptkd1qa2A1RS6yLHps
-	 1aCWfcK3eA3YqvEJ9ITjV5huA1N0IH3fCLn8oXsGTLVS32PcXHTr8Z/gdfOPSXUskQOxo
-	 jU1WFCNVcrgaeYmPDe1w7/8jHK6iMZEhQ7nb/zrePCejmKmRRR+KUzz27UP1FnD2dAtJT
-	 mat3WUCoBzOtU7fGxicHKWDpPgZeMGkmTQWSAAMTb39Nkl+HSpmYQIh3v9wklL+Raog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386149;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=XZxjZyyDQLnJIYcLg4PJ/UnW8iKh363IEJY5GTxeS6c=;
+	b=ldBUlfKEhdcSdN+Ll08D1t//roDoiGfmwksya1yOFm47XVAYeOc0xK1CEcnsWrFLp6sP
+	 kEhazN6c5Hd3zRA3SSCWr2klKgqH+0X4fsCMIzoRHOGbxaVd9Fh83rolwiipAlwofi2Ym
+	 49gM35lH8CER1z6ztiJ7T3URAHIyXCJ8shgNoiGdVi5uNpFE5cjaugMCDRleY8fdtoM69
+	 66/g7AIdYIQO3JjFasx9ordt31jUDv59SxzHkNgwUMOh4FWEvA1Vyzu9LzZ//pU1o/3Vp
+	 9vB4ATzMs1JWzhOeIi7OGjO0k4kgDDikYbMovQ1uYuLxncN4bJTrx7woctTqxC/CoJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LDrsXTYM;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lsp2gtgc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8D0606A32C;
-	Fri,  4 Dec 2026 12:09:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE8D0606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4958D606A32C;
+	Fri,  4 Dec 2026 12:09:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LDrsXTYM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796386147; x=1827922147;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=5OeDhiEDZQSsAxry1UGlbTsbt8f56qL0tsP1aN7Cb1o=;
-  b=LDrsXTYM8k9F/mNNvbkg+dK2xnwagoZXE+oLBNS+45uADMPa7PBxCSgT
-   aEQqac1kbIe1tkgrzuPp3Ma6vMbkQeNWZdf0tXpkvjipZYSD8CdIzA39Y
-   tTtgx34VzFTfwbe+6otiJ+dWULLkfjhztyuBIImlM0DN9nglRGeQIkiyL
-   88PNbd7TuWGZfH/wWt9rl0J3RNTnuVvMcZRSnXudx0TPZcnbma/uQ+ZqA
-   I+mn3Qy1yPii0ZrZ4A8LN6jT8Pa6wl4P5LDaOMh0IezRJMLnv+KYTBTKc
-   aMqu8MyaVr4tfUPK8LmtYZ9P9t46J/xuLuskbibHp9LlZxC6zY49f95xG
-   g==;
-X-CSE-ConnectionGUID: XuGZDgIHS9ycWEUvr5H96g==
-X-CSE-MsgGUID: JoMjjBMUShO//Qg6rUB/bg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5366712"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5366712"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:09:07 -0800
-X-CSE-ConnectionGUID: tjDvusOfQU6mnsffEjzTlw==
-X-CSE-MsgGUID: o24XsEI6TH++ZablxIQ9KQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14354922"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa007.fm.intel.com with ESMTP; 04 Dec 2026 04:09:03 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 7AC2A98; Fri, 04 Dec 2026 13:09:02 +0100 (CET)
-Date: Fri, 4 Dec 2026 13:09:02 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lsp2gtgc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7785C1F00935;
+	Fri,  4 Dec 2026 12:09:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796386148;
+	bh=XZxjZyyDQLnJIYcLg4PJ/UnW8iKh363IEJY5GTxeS6c=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Lsp2gtgcihovc4V01/TVMoyw80EOdNFGGczJFVLasqiAi47wCAa9VLxQmDBuTnBAb
+	 WZPZE3zwAwQKzH8aFxxlLsZkg870fDicORv6g6FVlynw9BfyZ3Agj6bKA4E8ZlkGk4
+	 9hTotUP+FWjjvOEb0Aih8y9Q5Nnoq4Xp06xm1rmU=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Badhri Jagan Sridharan <badhri@google.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Juan Yescas <jyescas@google.com>,
-	Amit Sunil Dhamne <amitsd@google.com>, kernel-team@android.com,
-	linux-usb@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 4/4] usb: typec: tcpm/tcpci_maxim: only complain about
- vbus when sourcing
-Message-ID: <axKtXpv8D7fpi1S-@black.igk.intel.com>
-References: <20261130-max77759-wait-v3-0-1ee9034dd228@linaro.org>
- <20261130-max77759-wait-v3-4-1ee9034dd228@linaro.org>
+	patches@lists.linux.dev,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Tzung-Bi Shih <tzungbi@chromium.org>,
+	Sean OBrien <seobrien@chromium.org>,
+	Shashikirana H K <shashikiranah@chromium.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 0845/1167] HID: vivaldi: Extract feature report value directly in vivaldi_feature_mapping()
+Date: Fri,  4 Dec 2026 19:04:32 +0900
+Message-ID: <20261204100724.128665855@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+References: <20261204100702.047403948@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -91,93 +65,152 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261130-max77759-wait-v3-4-1ee9034dd228@linaro.org>
 
-On Mon, Nov 30, 2026 at 04:04:02PM +0000, André Draszik wrote:
-> get_vbus_regulator_handle() logs a spurious "Failed to get vbus
-> regulator handle" error during probe and stores the ERR_PTR in
-> chip->vbus_reg even when sourcing VBUS is not requested.
-> 
-> During tcpci_register_port(), tcpm_init_vbus() calls set_vbus(false,
-> false) before the PMIC charger providing the vbus regulator has probed
-> (the charger's power supply waits for the TCPM power supply), or on
-> sink-only boards without a vbus regulator. Sink-only operation does not
-> need the vbus regulator, and max_tcpci_set_vbus() already ignores
-> regulator lookup failures when source is false.
-> 
-> Leave chip->vbus_reg untouched when regulator_get_exclusive() fails,
-> return the error from get_vbus_regulator_handle() silently, and log an
-> error in max_tcpci_set_vbus() only when sourcing is requested.
-> 
-> Fixes: 0c8935642cb0 ("usb: typec: tcpm/tcpci_maxim: deprecate WAR for setting charger mode")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: André Draszik <andre.draszik@linaro.org>
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+------------------
 
-> ---
->  drivers/usb/typec/tcpm/tcpci_maxim_core.c | 26 ++++++++++++++++----------
->  1 file changed, 16 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/tcpm/tcpci_maxim_core.c b/drivers/usb/typec/tcpm/tcpci_maxim_core.c
-> index 2e6a8906fb32..736d01694745 100644
-> --- a/drivers/usb/typec/tcpm/tcpci_maxim_core.c
-> +++ b/drivers/usb/typec/tcpm/tcpci_maxim_core.c
-> @@ -208,15 +208,16 @@ static void process_rx(struct max_tcpci_chip *chip, u16 status)
->  
->  static int get_vbus_regulator_handle(struct max_tcpci_chip *chip)
->  {
-> -	if (IS_ERR_OR_NULL(chip->vbus_reg)) {
-> -		chip->vbus_reg = regulator_get_exclusive(chip->dev, "vbus");
-> -		if (IS_ERR_OR_NULL(chip->vbus_reg)) {
-> -			dev_err(chip->dev,
-> -				"Failed to get vbus regulator handle\n");
-> -			return -ENODEV;
-> -		}
-> -	}
-> +	struct regulator *reg;
-> +
-> +	if (chip->vbus_reg)
-> +		return 0;
->  
-> +	reg = regulator_get_exclusive(chip->dev, "vbus");
-> +	if (IS_ERR(reg))
-> +		return PTR_ERR(reg);
-> +
-> +	chip->vbus_reg = reg;
->  	return 0;
->  }
->  
-> @@ -224,7 +225,7 @@ static void max_tcpci_put_vbus_regulator(void *data)
->  {
->  	struct max_tcpci_chip *chip = data;
->  
-> -	if (!IS_ERR_OR_NULL(chip->vbus_reg))
-> +	if (chip->vbus_reg)
->  		regulator_put(chip->vbus_reg);
->  }
->  
-> @@ -244,7 +245,12 @@ static int max_tcpci_set_vbus(struct tcpci *tcpci, struct tcpci_data *tdata, boo
->  		 * Regulator is not necessary for sink only applications. Return
->  		 * success in cases where sink mode is being modified.
->  		 */
-> -		return source ? ret : 1;
-> +		if (!source)
-> +			return 1;
-> +
-> +		dev_err(chip->dev, "Failed to get vbus regulator: %pe\n",
-> +			ERR_PTR(ret));
-> +		return ret;
->  	}
->  
->  	if (source) {
-> 
-> -- 
-> 2.56.1.839.g22a8290db9-goog
-> 
+From: Shashikirana H K <shashikiranah@chromium.org>
 
+[ Upstream commit 8dbf66b011135422a28ee32da1d6aacbe08ddd7a ]
+
+Currently vivaldi_feature_mapping() passes the raw buffer returned by
+hid_hw_raw_request() to hid_report_raw_event() with the descriptor-declared
+report_len just to populate field->value[usage->usage_index].
+
+Since vivaldi_feature_mapping() already has the target report, field, and
+usage in hand, and nothing else consumes field->value[] for this report,
+verify that hid_hw_raw_request() returns the expected report_len, ensure
+usage->usage_index is within field->report_count, and extract the value
+directly using hid_field_extract(). Also use __free(kfree) to simplify
+buffer cleanup.
+
+Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Fixes: 33bbe04a15f2 ("HID: google: extract Vivaldi hid feature mapping for use in hid-hammer")
+Cc: Tzung-Bi Shih <tzungbi@chromium.org>
+Cc: Sean O'Brien <seobrien@chromium.org>
+Signed-off-by: Shashikirana H K <shashikiranah@chromium.org>
+Link: https://patch.msgid.link/20261013-upstream-vivaldi-fix-v2-1-ecc20329d24c@chromium.org
+Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/hid/hid-vivaldi-common.c | 72 ++++++++++++--------------------
+ 1 file changed, 26 insertions(+), 46 deletions(-)
+
+diff --git a/drivers/hid/hid-vivaldi-common.c b/drivers/hid/hid-vivaldi-common.c
+index 7fb986615768f..1ae2b55166dcf 100644
+--- a/drivers/hid/hid-vivaldi-common.c
++++ b/drivers/hid/hid-vivaldi-common.c
+@@ -5,11 +5,13 @@
+  * Copyright (C) 2022 Google, Inc
+  */
+ 
++#include <linux/cleanup.h>
+ #include <linux/export.h>
+ #include <linux/hid.h>
+ #include <linux/input/vivaldi-fmap.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/slab.h>
+ #include <linux/types.h>
+ 
+ #include "hid-vivaldi-common.h"
+@@ -33,13 +35,14 @@ void vivaldi_feature_mapping(struct hid_device *hdev,
+ {
+ 	struct vivaldi_data *data = hid_get_drvdata(hdev);
+ 	struct hid_report *report = field->report;
+-	u8 *report_data, *buf;
+-	u32 report_len;
+ 	unsigned int fn_key;
++	unsigned int offset;
++	u32 report_len;
+ 	int ret;
+ 
+ 	if (field->logical != HID_USAGE_FN_ROW_PHYSMAP ||
+-	    (usage->hid & HID_USAGE_PAGE) != HID_UP_ORDINAL)
++	    (usage->hid & HID_USAGE_PAGE) != HID_UP_ORDINAL ||
++	    usage->usage_index >= field->report_count)
+ 		return;
+ 
+ 	fn_key = usage->hid & HID_USAGE;
+@@ -49,54 +52,31 @@ void vivaldi_feature_mapping(struct hid_device *hdev,
+ 	if (fn_key > data->num_function_row_keys)
+ 		data->num_function_row_keys = fn_key;
+ 
+-	report_data = buf = hid_alloc_report_buf(report, GFP_KERNEL);
+-	if (!report_data)
++	u8 *buf __free(kfree) = hid_alloc_report_buf(report, GFP_KERNEL);
++	if (!buf)
+ 		return;
+ 
+-	report_len = hid_report_len(report);
+-	if (!report->id) {
+-		/*
+-		 * hid_hw_raw_request() will stuff report ID (which will be 0)
+-		 * into the first byte of the buffer even for unnumbered
+-		 * reports, so we need to account for this to avoid getting
+-		 * -EOVERFLOW in return.
+-		 * Note that hid_alloc_report_buf() adds 7 bytes to the size
+-		 * so we can safely say that we have space for an extra byte.
+-		 */
+-		report_len++;
+-	}
+-
+-	ret = hid_hw_raw_request(hdev, report->id, report_data,
+-				 report_len, HID_FEATURE_REPORT,
+-				 HID_REQ_GET_REPORT);
+-	if (ret < 0) {
+-		dev_warn(&hdev->dev, "failed to fetch feature %d\n",
+-			 field->report->id);
+-		goto out;
+-	}
+-
+-	if (!report->id) {
+-		/*
+-		 * Undo the damage from hid_hw_raw_request() for unnumbered
+-		 * reports.
+-		 */
+-		report_data++;
+-		report_len--;
+-	}
+-
+-	ret = hid_report_raw_event(hdev, HID_FEATURE_REPORT, report_data,
+-				   report_len, report_len, 0);
+-	if (ret) {
+-		dev_warn(&hdev->dev, "failed to report feature %d\n",
+-			 field->report->id);
+-		goto out;
++	/*
++	 * hid_hw_raw_request() will stuff report ID (which will be 0)
++	 * into the first byte of the buffer even for unnumbered
++	 * reports, so we need to account for this to avoid getting
++	 * -EOVERFLOW in return.
++	 * Note that hid_alloc_report_buf() adds 7 bytes to the size
++	 * so we can safely say that we have space for an extra byte.
++	 */
++	report_len = hid_report_len(report) + !report->id;
++
++	ret = hid_hw_raw_request(hdev, report->id, buf, report_len,
++				 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
++	if (ret != report_len) {
++		dev_warn(&hdev->dev, "failed to fetch feature %d: %d\n",
++			 report->id, ret);
++		return;
+ 	}
+ 
++	offset = field->report_offset + usage->usage_index * field->report_size;
+ 	data->function_row_physmap[fn_key - MIN_FN_ROW_KEY] =
+-		field->value[usage->usage_index];
+-
+-out:
+-	kfree(buf);
++		hid_field_extract(hdev, buf + 1, offset, field->report_size);
+ }
+ EXPORT_SYMBOL_GPL(vivaldi_feature_mapping);
+ 
 -- 
-heikki
+2.53.0
+
+
+
