@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358053;
-	b=AUCjMe0XMFxVQ7Bju+NIn3ahTVLfmje+s3ytwB2bgTomx1ZbTRO42tDf4h0/Z+ABRhOB
-	 acPuecxxeNqDVAIDFSEcJ4lSivYQ6insQSiN+hXyw3m66AQlMNJgsM1mhgvy+kSA/zYxX
-	 Gzj94gy8YWosDsgSdRN4Qxk+i9oWH459fIM875i9C2XRJ84y0/qZlG39zXkb6OwXCLhDT
-	 8kw9X5ah9FdJVyk4MVzpSDMCX7YUVJOZil5HTzl/cUbpbRp8V0Hi/0mtsLRVawbuyXq+0
-	 OEXd/xhMEXFI9xFwIqek3YpljMqrkdqnXSsdmxGPAa6ik+dUS+00qM7jMiK7/DtSkEg==
+	t=1796358055;
+	b=tqLzYfwDd1y/eQAB1HLHuo6HyBeZWuZ9jiD6MVL9oosKK3JHSAAQtUvroexAjkm48YF/
+	 rBvqCneJ+8eGsLBExTe8uqIm7WSORe3yUAljjt3dPm3GwxK1Ej7+0VkihjJsMP/7DkjNO
+	 tCC0YhCblcaxvoojzgMpazAKxKl9TBurvnt2UGe/Z5N/paCKLihayh0+5Zm/nsEvGmKXN
+	 QR2EAYYkc9vM6YwXkxUDZthP5UKumluuT43LTvB+DfZyrakZG7ywVsDK3Lm6E5hlZvKsL
+	 HXweAf1ktMjZFaqq/nV2zTmQalNYrGG6B1GDvKQQOFnDljPDfy7BKusZJo5y9erpO3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358053;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358055;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=J/EzKtQ6YS81vcNaMo5BkacfjZCyxaM+3jcYkCnC96w=;
-	b=JjcJJ3kLvBeTzqL3y6Tk5pIHBPcviyyZKFT2UnJuUZlp9n7jYj/+nemhYAy7tP8t/40V
-	 fascbfy4h97c2tKupPjafZLWuQiUwi4gMW4AvLv5+KSwopVfJfKk2WlFp54QSTYdVPoQO
-	 Dr8B9NF3WP2cssUVqWXbUfVq2qj9Yldq/Q1bkN1ZDW20eEm1EF1LJ14sJcH6J/KjGDpLn
-	 1maHgXodCXGCheh+xfvRjFdP4yHtNSU2fPpFwM941gPxO33tHG2Dpnr1aEYeINibadxOs
-	 bFqhXavd33Oaqh3Uqe3ZJa5PSchvCLDVWGjZEVAIh4POWC2E3Pi0v3j+A+k4+28qYkA==
+	bh=Gy7taLH37DRx37oyJ/kC2XQTjPTdGWTohQGFN2t4fiY=;
+	b=KbSHtNvAVIXhHu4+HV2PkI+xQhafUNZZ1o+lfYIUMZG97rY+sW/n8eB3zjLKDPCrsyo4
+	 iYRYvxYc+P2RqpgtJsFOHUoLBcsPYZiWcioGknxnRrYpH1WQ3JxvgEI7FANx/uxIltAdm
+	 7Q0FJcIbLVBb0Vfglr1hS19/IM02m5xZrZLF6Ndr7XEYP4i/4/VnonFPBeE06PGXVYYO7
+	 qlGHfFebegzWsukCplwAxL+EeNKu+HCh3hp9h9kBVdWma1e8OFrjz5vCunz7hNTEg3S9k
+	 ys6pusf+R0A1BAl6OZ4SU8T2QwUMEyF7e1Fdur9cv09mB3zgeptKWMM9jGh0dc08q7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3RKKakI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOwLG+RH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 461F6606A682
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:20:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEAD8606A32F
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:20:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3RKKakI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF2581F000CE;
-	Fri,  4 Dec 2026 04:20:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOwLG+RH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28FE71F0092C;
+	Fri,  4 Dec 2026 04:20:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796358052;
-	bh=J/EzKtQ6YS81vcNaMo5BkacfjZCyxaM+3jcYkCnC96w=;
+	s=k20260515; t=1796358055;
+	bh=Gy7taLH37DRx37oyJ/kC2XQTjPTdGWTohQGFN2t4fiY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b3RKKakIf/IXNi5AUhUPiLosJ80zeuR04cZlDw2ISAHnMawDK3VYw5pHSuT6UetSe
-	 zQ1ih9Aojx/fECDP7mMJwfqbiCH1HQDpjYRw4w0mlNJOJIdy8jAdMFP/CoDBRFAOSj
-	 uQDTZslTabOItfEvkbkIGSRSFdKla8qfpELvv/ocDG3DLYTF7OTFvUIx0KqGUXARIU
-	 zIs+ErIZUPL44AIz+PUIpgFvxO0TFAW1qOEETPMoZdJ2hBOJzhIrfuKkczTs+vTQ6m
-	 o15Ji2bloeQXMKg1s7k/c1psGdPcmwfke6vnu6Akw4Qd3DrwHIKQjL1IyPLYYpxr4d
-	 +SF3QR8T2ZK6A==
+	b=NOwLG+RHrrgVcEF8P1hBZMYeTJat5K1Hg4gk6Cflck8gD8rWLjtSRrmu9svvJq/DC
+	 h7RFNp9ipdw5RXO80xeWJeAdEc59eVrkQ7ZUIAhITOjZfAP/FM5CxLasCT9sBe3CGD
+	 8SGIOI4a5ekzxqva8oaYPMDCEc+KH9HvCmKoAhaqPLt0jz5CMhpixKzud55+Nypg4g
+	 w5pGekqvQna3oK6tChinn1W6MJdGfAwsz3aEBDm2fB7LpeamC//irDMJyoLSqyQ+MU
+	 vVrgvpyPclGCbfDahi2iLeL7ydlTDMbQ5kHCV31SXVlB78qZkpVOFDbuDzigXQC7AM
+	 neV/KU1BfmfKA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: David Hildenbrand <david@redhat.com>,
 	Oleg Nesterov <oleg@redhat.com>,
 	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Jiri Olsa <olsajiri@gmail.com>,
 	Adrian Hunter <adrian.hunter@intel.com>,
 	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
 	Andrii Nakryiko <andrii.nakryiko@gmail.com>,
 	Arnaldo Carvalho de Melo <acme@kernel.org>,
 	Ian Rogers <irogers@google.com>,
 	Ingo Molnar <mingo@redhat.com>,
+	Jiri Olsa <olsajiri@gmail.com>,
 	Kan Liang <kan.liang@linux.intel.com>,
 	Mark Rutland <mark.rutland@arm.com>,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
@@ -60,12 +60,13 @@ Cc: David Hildenbrand <david@redhat.com>,
 	tongtiangen <tongtiangen@huawei.com>,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 1/5] kernel/events/uprobes: pass VMA instead of MM to remove_breakpoint()
-Date: Thu,  3 Dec 2026 23:20:45 -0500
-Message-ID: <20261204041943.2537281-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y 2/5] kernel/events/uprobes: pass VMA to set_swbp(), set_orig_insn() and uprobe_write_opcode()
+Date: Thu,  3 Dec 2026 23:20:46 -0500
+Message-ID: <20261204041943.2537281-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120239-shank-trekker-0b72@gregkh>
+In-Reply-To: <20261204041943.2537281-1-sashal@kernel.org>
 References: <2026120239-shank-trekker-0b72@gregkh>
+ <20261204041943.2537281-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,53 +80,22 @@ Content-Transfer-Encoding: 8bit
 
 From: David Hildenbrand <david@redhat.com>
 
-[ Upstream commit b56e64466554dfd39a7695f5025f583d8a20288d ]
+[ Upstream commit 8a5577428e8e586a107ee5f39eb4c86d32c971cd ]
 
-Patch series "kernel/events/uprobes: uprobe_write_opcode() rewrite", v3.
+We already have the VMA, no need to look it up using
+get_user_page_vma_remote().  We can now switch to get_user_pages_remote().
 
-Currently, uprobe_write_opcode() implements COW-breaking manually, which
-is really far from ideal.  Further, there is interest in supporting
-uprobes on hugetlb pages [1], and leaving at least the COW-breaking to the
-core will make this much easier.
-
-Also, I think the current code doesn't really handle some things properly
-(see patch #3) when replacing/zapping pages.
-
-Let's rewrite it, to leave COW-breaking to the fault handler, and handle
-registration/unregistration by temporarily unmapping the anonymous page,
-modifying it, and mapping it again.  We still have to implement zapping of
-anonymous pages ourselves, unfortunately.
-
-We could look into not performing the temporary unmapping if we can
-perform the write atomically, which would likely also make adding hugetlb
-support a lot easier.  But, limited (e.g., only PMD/PUD) hugetlb support
-could be added on top of this with some tweaking.
-
-Note that we now won't have to allocate another anonymous folio when
-unregistering (which will be beneficial for hugetlb as well), we can
-simply modify the already-mapped one from the registration (if any).  When
-registering a uprobe, we'll first trigger a ptrace-like write fault to
-break COW, to then modify the already-mapped page.
-
-Briefly sanity tested with perf probes and with the bpf uprobes selftest.
-
-This patch (of 3):
-
-Pass VMA instead of MM to remove_breakpoint() and remove the "MM" argument
-from install_breakpoint(), because it can easily be derived from the VMA.
-
-Link: https://lkml.kernel.org/r/20250321113713.204682-1-david@redhat.com
-Link: https://lkml.kernel.org/r/20250321113713.204682-2-david@redhat.com
+Link: https://lkml.kernel.org/r/20250321113713.204682-3-david@redhat.com
 Signed-off-by: David Hildenbrand <david@redhat.com>
 Acked-by: Oleg Nesterov <oleg@redhat.com>
 Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Cc: Jiri Olsa <olsajiri@gmail.com>
 Cc: Adrian Hunter <adrian.hunter@intel.com>
 Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
 Cc: Andrii Nakryiko <andrii.nakryiko@gmail.com>
 Cc: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>
 Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Jiri Olsa <olsajiri@gmail.com>
 Cc: Kan Liang <kan.liang@linux.intel.com>
 Cc: Mark Rutland <mark.rutland@arm.com>
 Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
@@ -137,72 +107,147 @@ Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Stable-dep-of: d369ba5a46c6 ("mm/memfd: handle GUP pins more reliably when write-sealing")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/events/uprobes.c | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ arch/arm/probes/uprobes/core.c |  4 ++--
+ include/linux/uprobes.h        |  6 +++---
+ kernel/events/uprobes.c        | 33 +++++++++++++++++----------------
+ 3 files changed, 22 insertions(+), 21 deletions(-)
 
+diff --git a/arch/arm/probes/uprobes/core.c b/arch/arm/probes/uprobes/core.c
+index f5f790c6e5f89..885e0c5e8c20d 100644
+--- a/arch/arm/probes/uprobes/core.c
++++ b/arch/arm/probes/uprobes/core.c
+@@ -26,10 +26,10 @@ bool is_swbp_insn(uprobe_opcode_t *insn)
+ 		(UPROBE_SWBP_ARM_INSN & 0x0fffffff);
+ }
+ 
+-int set_swbp(struct arch_uprobe *auprobe, struct mm_struct *mm,
++int set_swbp(struct arch_uprobe *auprobe, struct vm_area_struct *vma,
+ 	     unsigned long vaddr)
+ {
+-	return uprobe_write_opcode(auprobe, mm, vaddr,
++	return uprobe_write_opcode(auprobe, vma, vaddr,
+ 		   __opcode_to_mem_arm(auprobe->bpinsn));
+ }
+ 
+diff --git a/include/linux/uprobes.h b/include/linux/uprobes.h
+index 34be2d579045a..5f2df22d5541b 100644
+--- a/include/linux/uprobes.h
++++ b/include/linux/uprobes.h
+@@ -108,13 +108,13 @@ struct uprobes_state {
+ };
+ 
+ extern void __init uprobes_init(void);
+-extern int set_swbp(struct arch_uprobe *aup, struct mm_struct *mm, unsigned long vaddr);
+-extern int set_orig_insn(struct arch_uprobe *aup, struct mm_struct *mm, unsigned long vaddr);
++extern int set_swbp(struct arch_uprobe *aup, struct vm_area_struct *vma, unsigned long vaddr);
++extern int set_orig_insn(struct arch_uprobe *aup, struct vm_area_struct *vma, unsigned long vaddr);
+ extern bool is_swbp_insn(uprobe_opcode_t *insn);
+ extern bool is_trap_insn(uprobe_opcode_t *insn);
+ extern unsigned long uprobe_get_swbp_addr(struct pt_regs *regs);
+ extern unsigned long uprobe_get_trap_addr(struct pt_regs *regs);
+-extern int uprobe_write_opcode(struct arch_uprobe *auprobe, struct mm_struct *mm, unsigned long vaddr, uprobe_opcode_t);
++extern int uprobe_write_opcode(struct arch_uprobe *auprobe, struct vm_area_struct *vma, unsigned long vaddr, uprobe_opcode_t);
+ extern struct uprobe *uprobe_register(struct inode *inode, loff_t offset, loff_t ref_ctr_offset, struct uprobe_consumer *uc);
+ extern int uprobe_apply(struct uprobe *uprobe, struct uprobe_consumer *uc, bool);
+ extern void uprobe_unregister_nosync(struct uprobe *uprobe, struct uprobe_consumer *uc);
 diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-index 5059de5fcc230..51b64f1ae34a0 100644
+index 51b64f1ae34a0..f1ebde9d7f6a4 100644
 --- a/kernel/events/uprobes.c
 +++ b/kernel/events/uprobes.c
-@@ -960,10 +960,10 @@ static bool filter_chain(struct uprobe *uprobe, struct mm_struct *mm)
- 	return ret;
- }
- 
--static int
--install_breakpoint(struct uprobe *uprobe, struct mm_struct *mm,
--			struct vm_area_struct *vma, unsigned long vaddr)
-+static int install_breakpoint(struct uprobe *uprobe, struct vm_area_struct *vma,
-+		unsigned long vaddr)
+@@ -468,19 +468,19 @@ static int update_ref_ctr(struct uprobe *uprobe, struct mm_struct *mm,
+  *
+  * uprobe_write_opcode - write the opcode at a given virtual address.
+  * @auprobe: arch specific probepoint information.
+- * @mm: the probed process address space.
++ * @vma: the probed virtual memory area.
+  * @vaddr: the virtual address to store the opcode.
+  * @opcode: opcode to be written at @vaddr.
+  *
+  * Called with mm->mmap_lock held for read or write.
+  * Return 0 (success) or a negative errno.
+  */
+-int uprobe_write_opcode(struct arch_uprobe *auprobe, struct mm_struct *mm,
+-			unsigned long vaddr, uprobe_opcode_t opcode)
++int uprobe_write_opcode(struct arch_uprobe *auprobe, struct vm_area_struct *vma,
++		unsigned long vaddr, uprobe_opcode_t opcode)
  {
 +	struct mm_struct *mm = vma->vm_mm;
- 	bool first_uprobe;
- 	int ret;
+ 	struct uprobe *uprobe;
+ 	struct page *old_page, *new_page;
+-	struct vm_area_struct *vma;
+ 	int ret, is_register, ref_ctr_updated = 0;
+ 	bool orig_page_huge = false;
+ 	unsigned int gup_flags = FOLL_FORCE;
+@@ -492,9 +492,9 @@ int uprobe_write_opcode(struct arch_uprobe *auprobe, struct mm_struct *mm,
+ 	if (is_register)
+ 		gup_flags |= FOLL_SPLIT_PMD;
+ 	/* Read the page with vaddr into memory */
+-	old_page = get_user_page_vma_remote(mm, vaddr, gup_flags, &vma);
+-	if (IS_ERR(old_page))
+-		return PTR_ERR(old_page);
++	ret = get_user_pages_remote(mm, vaddr, 1, gup_flags, &old_page, NULL);
++	if (ret != 1)
++		return ret;
  
-@@ -988,9 +988,11 @@ install_breakpoint(struct uprobe *uprobe, struct mm_struct *mm,
- 	return ret;
- }
- 
--static int
--remove_breakpoint(struct uprobe *uprobe, struct mm_struct *mm, unsigned long vaddr)
-+static int remove_breakpoint(struct uprobe *uprobe, struct vm_area_struct *vma,
+ 	ret = verify_opcode(old_page, vaddr, &opcode);
+ 	if (ret <= 0)
+@@ -584,30 +584,31 @@ int uprobe_write_opcode(struct arch_uprobe *auprobe, struct mm_struct *mm,
+ /**
+  * set_swbp - store breakpoint at a given address.
+  * @auprobe: arch specific probepoint information.
+- * @mm: the probed process address space.
++ * @vma: the probed virtual memory area.
+  * @vaddr: the virtual address to insert the opcode.
+  *
+  * For mm @mm, store the breakpoint instruction at @vaddr.
+  * Return 0 (success) or a negative errno.
+  */
+-int __weak set_swbp(struct arch_uprobe *auprobe, struct mm_struct *mm, unsigned long vaddr)
++int __weak set_swbp(struct arch_uprobe *auprobe, struct vm_area_struct *vma,
 +		unsigned long vaddr)
  {
-+	struct mm_struct *mm = vma->vm_mm;
-+
+-	return uprobe_write_opcode(auprobe, mm, vaddr, UPROBE_SWBP_INSN);
++	return uprobe_write_opcode(auprobe, vma, vaddr, UPROBE_SWBP_INSN);
+ }
+ 
+ /**
+  * set_orig_insn - Restore the original instruction.
+- * @mm: the probed process address space.
++ * @vma: the probed virtual memory area.
+  * @auprobe: arch specific probepoint information.
+  * @vaddr: the virtual address to insert the opcode.
+  *
+  * For mm @mm, restore the original opcode (opcode) at @vaddr.
+  * Return 0 (success) or a negative errno.
+  */
+-int __weak
+-set_orig_insn(struct arch_uprobe *auprobe, struct mm_struct *mm, unsigned long vaddr)
++int __weak set_orig_insn(struct arch_uprobe *auprobe,
++		struct vm_area_struct *vma, unsigned long vaddr)
+ {
+-	return uprobe_write_opcode(auprobe, mm, vaddr,
++	return uprobe_write_opcode(auprobe, vma, vaddr,
+ 			*(uprobe_opcode_t *)&auprobe->insn);
+ }
+ 
+@@ -979,7 +980,7 @@ static int install_breakpoint(struct uprobe *uprobe, struct vm_area_struct *vma,
+ 	if (first_uprobe)
+ 		set_bit(MMF_HAS_UPROBES, &mm->flags);
+ 
+-	ret = set_swbp(&uprobe->arch, mm, vaddr);
++	ret = set_swbp(&uprobe->arch, vma, vaddr);
+ 	if (!ret)
+ 		clear_bit(MMF_RECALC_UPROBES, &mm->flags);
+ 	else if (first_uprobe)
+@@ -994,7 +995,7 @@ static int remove_breakpoint(struct uprobe *uprobe, struct vm_area_struct *vma,
+ 	struct mm_struct *mm = vma->vm_mm;
+ 
  	set_bit(MMF_RECALC_UPROBES, &mm->flags);
- 	return set_orig_insn(&uprobe->arch, mm, vaddr);
+-	return set_orig_insn(&uprobe->arch, mm, vaddr);
++	return set_orig_insn(&uprobe->arch, vma, vaddr);
  }
-@@ -1122,10 +1124,10 @@ register_for_each_vma(struct uprobe *uprobe, struct uprobe_consumer *new)
- 		if (is_register) {
- 			/* consult only the "caller", new consumer. */
- 			if (consumer_filter(new, mm))
--				err = install_breakpoint(uprobe, mm, vma, info->vaddr);
-+				err = install_breakpoint(uprobe, vma, info->vaddr);
- 		} else if (test_bit(MMF_HAS_UPROBES, &mm->flags)) {
- 			if (!filter_chain(uprobe, mm))
--				err |= remove_breakpoint(uprobe, mm, info->vaddr);
-+				err |= remove_breakpoint(uprobe, vma, info->vaddr);
- 		}
  
-  unlock:
-@@ -1297,7 +1299,7 @@ static int unapply_uprobe(struct uprobe *uprobe, struct mm_struct *mm)
- 			continue;
- 
- 		vaddr = offset_to_vaddr(vma, uprobe->offset);
--		err |= remove_breakpoint(uprobe, mm, vaddr);
-+		err |= remove_breakpoint(uprobe, vma, vaddr);
- 	}
- 	mmap_read_unlock(mm);
- 
-@@ -1435,7 +1437,7 @@ int uprobe_mmap(struct vm_area_struct *vma)
- 		if (!fatal_signal_pending(current) &&
- 		    filter_chain(uprobe, vma->vm_mm)) {
- 			unsigned long vaddr = offset_to_vaddr(vma, uprobe->offset);
--			install_breakpoint(uprobe, vma->vm_mm, vma, vaddr);
-+			install_breakpoint(uprobe, vma, vaddr);
- 		}
- 		put_uprobe(uprobe);
- 	}
+ struct map_info {
 -- 
 2.53.0
 
