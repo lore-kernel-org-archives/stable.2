@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796343519;
-	b=5aJtiAAsD4C+nsnq3sBz2pqG6b3VByTYOQ467HXExhX6uZ4yp9qz1iUyXI4L+fxP3qMt
-	 XTytKA+jNdkOoG48Vk0ZEP0guwRYv5Gqw1zwyij74RLp9SIeE0F/lZx7SUaIzTCq3eNjt
-	 Bc2XUNLt5dGmeX5bacgFz3cQc5tZNT9NKXEWkO8TwGnc9KJgfyWG+130hdpZWfSduldwj
-	 HAXe92B8EGuJ0TfMRgN2Ldv4aDcW0FMr90lXGaK5fyhXOzQo3pvR8D/RS7HichhEnlc04
-	 p0uUFQcSmv9+HT5sjv5naYugQrh+Ty0fhjLWCv/mr7dqUjBo+WJaqbaBJIFmCTrpSwQ==
+	t=1796343532;
+	b=HIkIexJD2wp8DDZqUvdc2oXu0UfaRrah8oKB299UqV5kGrh4EBkZYEjBsWSr2v1d4Eqo
+	 q0FmaAKKDRB4Z5f4Y18YZ/NuM+Rl9mFglfEEeCInkDGb22rSSmX+aENWOkVEhieKfla6T
+	 zkDxpHoGj/PIivue/Z5AlIoH4IAxf1ciXiqGRnjEuX8g/NCqUx5v/sgMrptr2edmXSft9
+	 yv7e9OAH7qynqypycGzpkhfvjH5xldu465wB1KrgamS+YGGmhlX/b12UpEtB2ygilpq4t
+	 JoBYxGGx0pZnU/ILZzfUS3TxA6EN+pXcVSPAWKJ2JS5VnQ4NAVwZAlEv0ecnloG0liA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796343519;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=oXOpaM0uD+Fnww4uR0N+orwMmrvABXaPwBrh4iloO9E=;
-	b=I09IuZEiB8JlNlgf3BdYimD9cLYfO4BJjTR4GyYDaCTHAYpTIsUHLkhGwFusL3vkiMr9
-	 X9WqFGsWNJ6SQY65Pd0ePGtBMDuS0H+064kz2vmgTpo1ddbdL6f1NWY4Xme/49qLwE/kB
-	 3Vkd/AHqmbVtbPaFIXKiPsKRiE0ADRISXFk+sBcS/M9arY+YQB83oax8CmGiBT9H2iCTJ
-	 98XS/FqaBObPoItCstS3/Z1ApxsQRppegd/IRBsfQ2h7rDB+5Okq8JWtRTwZjDTsm2Usq
-	 21Uj73N8bSaWo6PrslfU/7f4syHADe2967Y3IVyS/pAr4XFKu/zo/s3NrPVcUcFo9Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796343532;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0XzMe0UdOP60nNziUF3lncUC5iHy5O0gydFgyd8WRJI=;
+	b=X2BiB1b5F32rpkAFAla47mxZL+5+y45L3bqEdyUonnajHzcmkY3CfTtNC8P64jTRIK+4
+	 n0zc9rk1rYXUImXYjM2PKoK+L1Nuqluvj56CTAoiLUkOevdbpCd4L8ZNXFXBizvBGZyI/
+	 4UpoU/aClU3C8zvKlkPalexMVrna4M+qRKXxEh/jE31LGb+FFi0QKeQOZjlWfam2Rno8A
+	 yRCnxY1KUWuODBOrADoceZ+Ubnd3VGj0lCFIIU1+KrZNCnVlXIOjsvp8vcEi96cf/PsB2
+	 taF+62Sf7lPiZOMSBHkCcx6vWuyC6nLAoiQ/tzhDFuEweESA+zMAM86AtTvXjJ89WsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atp17Mhj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mOBaxEwM;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D84B606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 00:18:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E86606A680
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 00:18:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54E86606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atp17Mhj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AD051F000CE
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 00:18:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796343519;
-	bh=oXOpaM0uD+Fnww4uR0N+orwMmrvABXaPwBrh4iloO9E=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=atp17Mhj4Ef3WzOSYEZ3a1TDicZ6+3B8a9UKSYxy+mmhw7bBuU39kjcXcVnB5Q0r7
-	 MX6BcxfFFiTrVpIPS8ng9qG0CicnZ/z3jwWq+F1udo23AuJRZIRIBuG8may8FX9wDp
-	 dHtW8DylAlr19bj+enU3ABWroC09XQvbf5gs6kLcyvB1VjKQ1Wr69B7M5aMwBfcP6R
-	 d77lZ3TcULJuH6oB8aSXGBguASra5liSuYNJoI6dRKZYvXbOejKJX9l2RsyPFi86xF
-	 q8JGuSSLh0pywfcOov3BlcbMeGM66QZjFaxo3iFPERoM9YXGdDRHLRW4hX/RAK8TVQ
-	 PdtrkHiXBYMaw==
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5118deebcfso72971366b.1
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 16:18:39 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH7EY7eKZi0z9COam+uwdV3nww0kRZT5dM2l8J4LBz1DP/CjtOdzVLmW0/so8uVQ0SoyXBCaiA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/KPAPUSRiIjxsaD2mgtkgVM53r4W6O3fcUg3B2LdUQgWW0KyfE
-	8U6dobdi38UEFOmvW1cWcr+nkuCun/NNdWoQPMqxTVSl5XmVBWaNOFykp0xfX+Psd6aw3YgoMPR
-	aVK66npNKr1zSua80ROw+9Ft1EGJ6U2A=
-X-Received: by 2002:a17:906:ef07:b0:c40:4965:72bd with SMTP id
- a640c23a62f3a-c52621f952bmr14355566b.19.1796343518200; Thu, 03 Dec 2026
- 16:18:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mOBaxEwM
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d60183f9so442234c88.1
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 16:18:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796343531; x=1796948331; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0XzMe0UdOP60nNziUF3lncUC5iHy5O0gydFgyd8WRJI=;
+        b=mOBaxEwMjK7G0Wh9WglqfIo/7BM1hf+3Tx06v8rV5AIHHXsUWeHuu+W7zVeUze4xy/
+         l7sWvsH6J8Ej+30Ebsyu+lK2Cze8I8gfc+fRn+LKOQYxJe/a7dS0rQFW3eOUeOUSTsvh
+         9RFajpDqXT+AxSexRbPbbIvg1Y6nzISnKYEz446ls2b0nk+0PAgGWAmfH3AHnUd7p9cK
+         ed4RB1zgOHlaWwYfWux2Xupxpt3xQVHE1k+BW8XSL4/kEng0vjM8u01vwXAcA6W641i/
+         qx1acQRe0GkguNYraLZ7THasIIOo5BiCmS3fIU3NvOWvocbiFsh4ZiWAoIx7a5WjyEoG
+         H57A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796343531; x=1796948331;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0XzMe0UdOP60nNziUF3lncUC5iHy5O0gydFgyd8WRJI=;
+        b=vq2Du015xHgS2Kb21FZpiRh3I1JveoX94pnUBZRlP+P19aShmeyz0aV8MCLaEfN9kF
+         vh4VLUJlT4xU72dRpRYB8a9RTU6c0ov2xsY34XykjGxEWWoiWetCxlG2uTcTOVSQ1M64
+         udNSbannWjYL4hG7ksBh6DIi08M+z4IyzcaD9EH6jm+b8bARW7QL7lc+7vFixZa3LpPU
+         3cyIw04bC20DfzwlWgrdCEMeTAdcRmBh4T4nNnorf6GfyHBqAU3T/nG1VfCcht4pcUEu
+         D2WGa35OYpj/hBszcsplWaRxShREat1QNfbkK1P+pOE7IxpGIakOxXLrva2uqcHhBjsb
+         vuBA==
+X-Forwarded-Encrypted: i=1; AL+hErFkhvKJ+Zu94dhXcqPJXGoztOVC9s7f7VxSSkCdnJGTodMDlsdjhuCZNM3jSyjIh19tIhSHM5Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z96UaaBEHGi3edcWB2qfYnBMvmiqwBufMWVfJX5fzu/uJ59vUBT
+	1yUWa9p4oWi063JaTxvqq9B5JvC27Rz3EZO9yKSuccY6nJxbvhXMPqr4
+X-Gm-Gg: AZFdTZdDG2ByPRtiCEe9B0dhG2tOo8deFnnNj6mm4KxyZlSIgW4+q7xTnXXRXU/Qd5u
+	yQ3Rz3g/EfH2eKuYJ8wx0WFzwFI7mwTtjvfvwl+zF9J6sNRlBT5kI+G+sMbz5ofzvrdytSpS0EE
+	y8zzkh+NkfXMIaG7nhjAH+L3bRCnmT1PWyy02KMq1LWTj2zw/6ORnAuUlawXsNaoyGcDz42dLs2
+	fXF15kcPpokcw8d/xt60/khdt1TaSbnT8Ow2QB5uBmyWry0u201tvBX3L2eUwX7xJIuY8kyVexW
+	mA7ZvpXFyKvPV93v+qjlizpcBtXaXH43BP/5n/WX9drbIy7eDFTzcs3cmQdwHXnLJq75umwSjTv
+	/oOcoALfs+ToTcrnlugMnrdFd3+z0VMAlXCyUE0ynqPoxeBcFRIHE1STQbG80wLFLjjGZh+XeIn
+	QI0lEtv6l5euPa4VKshuALGuLxfeXLqTfnPaJHfS3sNOzQxW78tK3l8/+h9DcXnrgbUhPpRBcIV
+	NYAI+H8w8tUC2coZYPGIVvm9XlGRSpeRbbewKrUrVSD/FLnV70HoVS3xj5IVWBouWd5uUdB7ft6
+	8eAvGG6v0M/ydDUm3oX7IKHgmHPKGss7KscvgE1MksBXJfgM0p/du3V3KhQPTGqgYvdQYQ+i2Qg
+	2CWM3He9g7uyDlDSKOAZqaVd7D93gWA==
+X-Received: by 2002:a05:7300:4f24:b0:386:240c:19dd with SMTP id 5a478bee46e88-387520b0356mr396256eec.9.1796343531243;
+        Thu, 03 Dec 2026 16:18:51 -0800 (PST)
+Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm1130836eec.12.2026.12.03.16.18.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 16:18:50 -0800 (PST)
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+To: jikos@kernel.org,
+	bentiss@kernel.org
+Cc: linux-input@vger.kernel.org,
+	kernel@lists.opengamingcollective.org,
+	gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org,
+	pgriffais@valvesoftware.com,
+	derekjohn.clark@gmail.com,
+	stable@vger.kernel.org
+Subject: [PATCH 2/8] HID: hid-msi: Move the ROM commit to an explicit apply attribute
+Date: Thu,  3 Dec 2026 16:18:40 -0800
+Message-ID: <20261204001846.3801336-3-derekjohn.clark@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261204001846.3801336-1-derekjohn.clark@gmail.com>
+References: <20261204001846.3801336-1-derekjohn.clark@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,44 +104,166 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203141229.3570996-1-icb@fastmail.org>
-In-Reply-To: <20261203141229.3570996-1-icb@fastmail.org>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Fri, 4 Dec 2026 09:18:25 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd8EE=yR8y9pLYjDfLNXUgrkj2FNvU-qFNt+rNu59TORjw@mail.gmail.com>
-X-Gm-Features: Aa3M54rbgEGnyAXi28gZqAFHhr2zzV7zGYxAHQWzjLQ8T0bJ3Oc847fEpk0qct0
-Message-ID: <CAKYAXd8EE=yR8y9pLYjDfLNXUgrkj2FNvU-qFNt+rNu59TORjw@mail.gmail.com>
-Subject: Re: [PATCH v2] ksmbd: use wrap-safe durable handle deadlines
-To: Ian Bridges <icb@fastmail.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-> diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
-> index bc1955b87855..26e10093b2ae 100644
-> --- a/fs/smb/server/vfs_cache.h
-> +++ b/fs/smb/server/vfs_cache.h
-> @@ -152,7 +152,7 @@ struct ksmbd_file {
->         bool                            stream_del_pending;
->
->         unsigned int                    durable_timeout;
-> -       unsigned int                    durable_scavenger_timeout;
-> +       unsigned long                   durable_scavenger_timeout;
-Could an expired durable handle become reconnectable again on 32-bit
-systems? The scavenger skips handles with refcount > 1 and can exit
-when none are eligible, leaving the handle in global_ft. After more
-than 2^31 ticks, time_after() can treat its deadline as not expired.
-Could we store the deadline as u64 and use get_jiffies_64() with
-time_after64() and time_after_eq64() for the lookup and scavenger
-comparisons?
+Four write paths end with SYNC_TO_ROM, the command that copies the MCU
+working copy to its internal flash. They are the M-key store behind
+button_m1 and button_m2, rumble_intensity_left/right and the RGB state
+write behind effect, speed and enabled.
 
->         /* CREATE action returned when this durable handle was established. */
->         __le32                          create_action;
->
->
-> base-commit: 030c481c019bec1fcb3fd66287ad80dfbdc1b62f
-> --
-> 2.47.3
->
->
+Changes to settings without SYNC_TO_ROM survive until the MCU is power
+cycled, so a write on every change adds unnecessary wear on the internal
+flash. Add a write-only attribute, apply, that issues SYNC_TO_ROM on
+demand and drop it from those four paths.
+
+This changes how userspace interacts, though it isn't a critical
+difference. Users who want the changes to persist will need to do an
+additional step, but most users are using userspace tools that set the
+last configured state on startup already. Every store currently reaches
+the flash, causing excess wear, and the life of the chip outweighs
+userspace ABI stability in this case.
+
+Fixes: 93ff13ed1c4b ("HID: hid-msi: Add M-key mapping attributes")
+Fixes: 95547c53f1c6 ("HID: hid-msi: Add Rumble Intensity Attributes")
+Fixes: f27e2e3c80ed ("HID: hid-msi: Add RGB control interface")
+Cc: stable@vger.kernel.org
+Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+---
+ drivers/hid/hid-msi.c | 72 +++++++++++++++++++++++--------------------
+ 1 file changed, 38 insertions(+), 34 deletions(-)
+
+diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
+index d4128955e463..0e1e5e6f664d 100644
+--- a/drivers/hid/hid-msi.c
++++ b/drivers/hid/hid-msi.c
+@@ -340,7 +340,7 @@ struct claw_drvdata {
+ 	struct hid_device *hdev;
+ 	bool orphan_ack_pending;
+ 	struct mutex cfg_mutex; /* mutex for synchronous data */
+-	struct mutex rom_mutex; /* mutex for SYNC_TO_ROM calls */
++	struct mutex rom_mutex; /* Serialises profile writes and the ROM commit */
+ 	spinlock_t cmd_lock; /* Lock for cmd data read/write */
+ 	u8 waiting_cmd;
+ 	int cmd_status;
+@@ -852,6 +852,39 @@ static ssize_t reset_store(struct device *dev, struct device_attribute *attr,
+ }
+ static DEVICE_ATTR_WO(reset);
+ 
++static ssize_t apply_store(struct device *dev, struct device_attribute *attr,
++			   const char *buf, size_t count)
++{
++	struct hid_device *hdev = to_hid_device(dev);
++	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
++	bool val;
++	int ret;
++
++	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
++		if (!smp_load_acquire(&drvdata->gp_registered))
++			return -ENODEV;
++	}
++
++	ret = kstrtobool(buf, &val);
++	if (ret)
++		return ret;
++
++	if (!val)
++		return -EINVAL;
++
++	flush_delayed_work(&drvdata->rgb_queue);
++
++	guard(mutex)(&drvdata->rom_mutex);
++
++	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
++	if (ret)
++		return ret;
++
++	return count;
++}
++static DEVICE_ATTR_WO(apply);
++
+ static int mkey_mapping_name_to_code(const char *name)
+ {
+ 	int i;
+@@ -918,12 +951,6 @@ static int claw_mkey_store(struct device *dev, const char *buf, u8 mkey)
+ 					    (u8 *)&report, sizeof(report), 25);
+ 		if (ret)
+ 			return ret;
+-		/* MCU will not send ACK until the USB transaction completes. ACK is sent
+-		 * immediately after and will hit the stale state machine, before the next
+-		 * command re-arms the state machine. Timeout 0 ensures no deadlock waiting
+-		 * for ACK that ill never come.
+-		 */
+-		ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
+ 	}
+ 
+ 	return ret;
+@@ -1054,15 +1081,6 @@ static ssize_t rumble_intensity_left_store(struct device *dev,
+ 	if (ret)
+ 		return ret;
+ 
+-	/* MCU will not send ACK until the USB transaction completes. ACK is sent
+-	 * immediately after and will hit the stale state machine, before the next
+-	 * command re-arms the state machine. Timeout 0 ensures no deadlock waiting
+-	 * for ACK that ill never come.
+-	 */
+-	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
+-	if (ret)
+-		return ret;
+-
+ 	return count;
+ }
+ 
+@@ -1128,15 +1146,6 @@ static ssize_t rumble_intensity_right_store(struct device *dev,
+ 	if (ret)
+ 		return ret;
+ 
+-	/* MCU will not send ACK until the USB transaction completes. ACK is sent
+-	 * immediately after and will hit the stale state machine, before the next
+-	 * command re-arms the state machine. Timeout 0 ensures no deadlock waiting
+-	 * for ACK that ill never come.
+-	 */
+-	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
+-	if (ret)
+-		return ret;
+-
+ 	return count;
+ }
+ 
+@@ -1196,7 +1205,8 @@ static umode_t claw_gamepad_attr_is_visible(struct kobject *kobj, struct attribu
+ 	    attr == &dev_attr_gamepad_mode_index.attr ||
+ 	    attr == &dev_attr_mkeys_function.attr ||
+ 	    attr == &dev_attr_mkeys_function_index.attr ||
+-	    attr == &dev_attr_reset.attr)
++	    attr == &dev_attr_reset.attr ||
++	    attr == &dev_attr_apply.attr)
+ 		return attr->mode;
+ 
+ 	/* Hide rumble attrs if not supported */
+@@ -1218,6 +1228,7 @@ static struct attribute *claw_gamepad_attrs[] = {
+ 	&dev_attr_mkeys_function.attr,
+ 	&dev_attr_mkeys_function_index.attr,
+ 	&dev_attr_reset.attr,
++	&dev_attr_apply.attr,
+ 	&dev_attr_rumble_intensity_left.attr,
+ 	&dev_attr_rumble_intensity_right.attr,
+ 	&dev_attr_rumble_intensity_range.attr,
+@@ -1292,14 +1303,7 @@ static int claw_write_rgb_state(struct claw_drvdata *drvdata)
+ 		write_addr += CLAW_RGB_FRAME_OFFSET;
+ 	}
+ 
+-	/* MCU will not send ACK until the USB transaction completes. ACK is sent
+-	 * immediately after and will hit the stale state machine, before the next
+-	 * command re-arms the state machine. Timeout 0 ensures no deadlock waiting
+-	 * for ACK that ill never come.
+-	 */
+-	ret = claw_hw_output_report(drvdata->hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
+-
+-	return ret;
++	return 0;
+ }
+ 
+ /* Fill all zones with the same color */
+-- 
+2.56.0
+
