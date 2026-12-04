@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385025;
-	b=2cbfQruqE4hN75jZCpQV1Kwk4ve1W2tY9cJ7fKo61O63O2N5A7GlRIN5JYrm/7W67Xlh
-	 661yjFaXG5B30PhyJ1PL18t0nYM35miokdu2D76UqgU79qVBlxb/VZKkv0ELoX4YEayiy
-	 EBx3wxyFYjdX4LUbhonEOtlSCJ2ptpDXJrlID019GuIZMmm5ikdOYzm842KOtFLoZU/Mi
-	 khdIxDlnbakyg0UUqyg2H6CRsuaKXcdxrbWjR05qUi76C2mOBAf2o1lb0pqry3tQAy4SB
-	 yx807QDY7i0ZnEwK0IJXO6b+yuqop23YdDrnrpMOkNOzqANAdJSaYeOmUWUkTR/5CsQ==
+	t=1796385027;
+	b=UBQwRcAmEeKF3iMU7PLYwZ8zHXZRe/xxhLXYTE+N7UktThD/zutNbYc8aRUbQifiHxXj
+	 KdAGtPqNgLTdeYsym013pabydfnKveoLaIsQxNuBeMHDGtUyvv7BGNhIZ4CfsLCW6wEe7
+	 kgWHDS1ZtB/zhb3qgqQvnoZqF/QQzHwQ7WTc9ziKc0M4f2f6Ay484FzIHubBNX1JqLmbG
+	 p9Gvt3ANX81bwommO0d3UjQMwIbwILZNvcVeJtSmYGrxIBRdL29tCtbYxiP0x0PZVfJG+
+	 lXdWwRZva1zlBtsFcmZ8g0rzTthxDEdMUtAUuwQRdOe7StehYYjErZaYynXKRRDCgPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385027;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tlUMDZ8rqhXpSBqw3GzIgWesBJlyqEW3qM40JrAQAN0=;
-	b=wbsN+he+jKa3QWpW7rE4vx9qmNPywIvT+sG8nNPX/XOaLtgYHALpODvHVthHN8yzIZnl
-	 9s5rWHr/yVsJfAQr6uHnaJ4a7WUKFHx3NXuzhtaueKXKNH1k4lVmeKL0zoonJSDrNAn0E
-	 rN7uGOIA89NNBBlWst11LpTckXe7bXUmzsKRVI8Ly20jRjlYa4MjqCXW9GoyySoMLwux2
-	 hGcRAf0ma+99Iqlp+vV2xDNExZXpQG1wpab/F10DwQBsvcDF/AIvo/OTaaUlG6bNBGIL1
-	 dpoknxhAl4cOOpOgZtJ4cwS6J457U/kDTWO+99V7pB8ahPLx/SQV+4l2zZsQlcsr7dw==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=KKaIaaLN+i9JSGnrjHtI6x4iF2bNAOJyhCTonPwTV/k=;
+	b=5rQuKNkAi5lVGi+U/GHhjmWJHoLoUX+H/gwA0SO1VOCU3rxlP3vkgl5SLiuhe9c0xxDx
+	 T7GebUGVPJHFC/oaUzaS8GhulHPrDs/yU4dlYG1SayiDxYUzMKhSYi8zXyGGLHs9GlA3V
+	 A+xf1Jn3Gqq7NBr1+fMaa4MvlJkTPEzP0gpe5FGbUXPvA5f3kSlEBw0q/13dHC2xSumen
+	 qvhAx+VMMBFGJNUgbA2eh3D3unnCKiSR1pb5kZyzijMVtY+m+0rVq6PyTY7udGXjgcxmi
+	 Y1RDmx+BAh6CB5GdxWtbsk08bToXVHHAa2a0AjhhTVyhbI0gwm51muyXcTwmaVFKRHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HI9zHpYj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ruw1cFKm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B44606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 11:50:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A07C606A322;
+	Fri,  4 Dec 2026 11:50:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HI9zHpYj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 919D71F00937;
-	Fri,  4 Dec 2026 11:50:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385025;
-	bh=tlUMDZ8rqhXpSBqw3GzIgWesBJlyqEW3qM40JrAQAN0=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ruw1cFKm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB35F1F00A02;
+	Fri,  4 Dec 2026 11:50:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796385027;
+	bh=KKaIaaLN+i9JSGnrjHtI6x4iF2bNAOJyhCTonPwTV/k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HI9zHpYj/WNt8gq1Idsk2qTJQ+BA4PBYvVnND70DiQ1eQtSFivNFDvh7uy4rwKCSx
-	 2px518XCddoLxX8+pX+PzFmGaDv+BYNUUU+5wj2lybmT/E735LbAMd08fGDUYShS6U
-	 N+4NOGZE1Z2M5+hf9tWBe2uWBc3I9/EMdvFW3a8a34LSA6vtvn3A2PcpgX589Bt0Bp
-	 sORY0ilerZTVuelf6nx72QzXuXxr4iobi6KY/kY0/A+wCvOganfcyT0YGWGvOhWjq9
-	 iQG3ljxSQ/+SbUuHCKW2AxAZYGFTs1vxA50HWmZJeGFVwYan8JVQggxGjNLbnQyipt
-	 BxMT34eitUcag==
-From: Sasha Levin <sashal@kernel.org>
+	b=ruw1cFKm7gUoXtCMeBoLN2iiqyVGE0LAOPgrILaH6yyHxKP5PNaDDL6uux2xOt7Z/
+	 e3WCqQ6GDrXNHGzK7Y+vTNsnfbJOw4hNnxBztpNSH0xpdBzwHtugeVYBpRyiO8lEjl
+	 +i/Fr1knHmYy3useumHKd2xOKgWSOwNMivRAFQP0=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Suyuan Wang <stevewong@hust.edu.cn>,
-	Daniel Birtwhistle <daniel.birtwhistle@gehealthcare.com>,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Paulo Alcantara <pc@manguebit.org>,
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] smb: client: fail SMB2 responses with a bad signature
-Date: Fri,  4 Dec 2026 06:50:23 -0500
-Message-ID: <20261204114957.2855089-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120233-yearning-glare-104e@gregkh>
-References: <2026120233-yearning-glare-104e@gregkh>
+Subject: [PATCH 6.6 0389/1167] wifi: mac80211: limit injected HT/VHT MCSes
+Date: Fri,  4 Dec 2026 18:56:56 +0900
+Message-ID: <20261204100712.157686526@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+References: <20261204100702.047403948@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,98 +63,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 2a5bd7a2bbb787483cd69ecf099e2b591e3633b2 ]
+------------------
 
-smb2_check_receive() checks the response signature when signing is on,
-but a failed check is only logged:
+From: Johannes Berg <johannes.berg@intel.com>
 
-    rc = smb2_verify_signature(&rqst, server);
-    if (rc)
-            cifs_server_dbg(VFS, "SMB signature verification returned ...",
-                            rc);
-    ...
-    return map_smb2_to_linux_error(mid->resp_buf, log_error);
+[ Upstream commit 22d8e38161c722fe6e7ffb2a4c7fadab0f111271 ]
 
-The status from the response is returned as usual, and the caller goes
-on to use a response whose signature is wrong. This is the path for
-synchronous and compound requests and for smb2_writev_callback(). On a
-signed but unencrypted connection, anyone who can modify the traffic
-can change e.g. a directory listing or file attributes, and the client
-accepts it.
+With radiotap injection the HT/VHT MCSes can be just
+about anything, but that can later get problematic.
 
-Return the verification error instead. That alone is not enough for
-compound_send_recv(), which still hands the response buffer to the
-caller after check_receive() fails. smb2_compound_op() then maps the
-status from that buffer again and copies the payload out, and other
-callers look at the buffer on error too, e.g. smb2_open_file() parses
-a symlink target out of a STATUS_STOPPED_ON_SYMLINK response. So also
-mark the mid MID_RESPONSE_MALFORMED, and have compound_send_recv() handle
-it like a mid in a bad state: mark the earlier mids cancelled, so that a
-CREATE which did succeed gets its handle closed, and don't pass any
-response on.
+Limit them to the rates the device reports, which is
+presumably going to be a subset of what mac80211 can
+do, except for HT MCS 32 which some devices report as
+supported, but then TX status can't deal with it.
 
-Unlike the SMB1 fix in commit dc96f01d54cc ("smb: client: terminate
-session upon failed client required signing"), don't reconnect: this
-runs in the thread that sent the request, and only cifsd should call
-cifs_reconnect(). And fail the request whichever side required signing,
-since a response with a bad signature can't be trusted either way.
+If it's not supported just ignore the config.
 
-Found with a static analysis tool and checked by hand.
-
-Reported-by: Daniel Birtwhistle <daniel.birtwhistle@gehealthcare.com>
-Closes: https://lore.kernel.org/linux-cifs/SN4PR22MB28883DAF57E0B4D4BFB1C22AEEC42@SN4PR22MB2888.namprd22.prod.outlook.com/
-Fixes: 3c1bf7e48e9e ("CIFS: Enable signing in SMB2")
-Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Assisted-by: LLM
+Fixes: dfdfc2beb0dd ("mac80211: Parse legacy and HT rate in injected frames")
+Fixes: 646e76bb5daf ("mac80211: parse VHT info in injected frames")
+Link: https://patch.msgid.link/20261005224950.68e210b8487a.I2ee0e4664c54cf31002eb9e4f5190fd05ff4130f@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+[ sashal: Dropped the antenna-reset and chandef/bandwidth context the tree lacks, and placed the new VHT helper before ieee80211_parse_tx_radiotap() instead of after ieee80211_rate_bw_usable(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/smb2transport.c | 7 +++++--
- fs/smb/client/transport.c     | 8 ++++++++
- 2 files changed, 13 insertions(+), 2 deletions(-)
+ net/mac80211/tx.c | 33 ++++++++++++++++++++++++++++++---
+ 1 file changed, 30 insertions(+), 3 deletions(-)
 
-diff --git a/fs/smb/client/smb2transport.c b/fs/smb/client/smb2transport.c
-index e90d934e1460f..49f4bbf1b72d6 100644
---- a/fs/smb/client/smb2transport.c
-+++ b/fs/smb/client/smb2transport.c
-@@ -887,9 +887,12 @@ smb2_check_receive(struct mid_q_entry *mid, struct TCP_Server_Info *server,
- 		int rc;
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index 9e9b5ad93be18..96ee7798a6b49 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -2144,6 +2144,27 @@ static bool ieee80211_validate_radiotap_len(struct sk_buff *skb)
+ 	return true;
+ }
  
- 		rc = smb2_verify_signature(&rqst, server);
--		if (rc)
-+		if (rc) {
- 			cifs_server_dbg(VFS, "SMB signature verification returned error = %d\n",
--				 rc);
-+					rc);
-+			mid->mid_state = MID_RESPONSE_MALFORMED;
-+			return rc;
-+		}
- 	}
++static bool
++ieee80211_vht_tx_rate_supported(const struct ieee80211_sta_vht_cap *vht_cap,
++				u8 mcs, u8 nss)
++{
++	u16 map = le16_to_cpu(vht_cap->vht_mcs.tx_mcs_map);
++
++	if (!vht_cap->vht_supported)
++		return false;
++
++	switch ((map >> (2 * (nss - 1))) & 3) {
++	case IEEE80211_VHT_MCS_SUPPORT_0_7:
++		return mcs <= 7;
++	case IEEE80211_VHT_MCS_SUPPORT_0_8:
++		return mcs <= 8;
++	case IEEE80211_VHT_MCS_SUPPORT_0_9:
++		return mcs <= 9;
++	default:
++		return false;
++	}
++}
++
+ bool ieee80211_parse_tx_radiotap(struct sk_buff *skb,
+ 				 struct net_device *dev)
+ {
+@@ -2322,10 +2343,16 @@ bool ieee80211_parse_tx_radiotap(struct sk_buff *skb,
+ 		}
  
- 	return map_smb2_to_linux_error(mid->resp_buf, log_error);
-diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-index bba259cebc4ca..c5156c1796aec 100644
---- a/fs/smb/client/transport.c
-+++ b/fs/smb/client/transport.c
-@@ -1290,6 +1290,14 @@ compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
- 
- 		rc = server->ops->check_receive(midQ[i], server,
- 						     flags & CIFS_LOG_ERROR);
-+		if (midQ[i]->mid_state != MID_RESPONSE_READY) {
-+			spin_lock(&server->mid_lock);
-+			for (j = 0; j < i; j++)
-+				midQ[j]->mid_flags |= MID_WAIT_CANCELLED;
-+			spin_unlock(&server->mid_lock);
-+			num_processed = 0;
-+			goto out;
-+		}
- 		num_processed = i + 1;
- 	}
- 
+ 		if (rate_flags & IEEE80211_TX_RC_MCS) {
+-			info->control.rates[0].idx = rate;
++			/* MCS 32 and up aren't handled, e.g. by TX status */
++			if (sband && sband->ht_cap.ht_supported && rate < 32 &&
++			    sband->ht_cap.mcs.rx_mask[rate / 8] & BIT(rate % 8))
++				info->control.rates[0].idx = rate;
+ 		} else if (rate_flags & IEEE80211_TX_RC_VHT_MCS) {
+-			ieee80211_rate_set_vht(info->control.rates, vht_mcs,
+-					       vht_nss);
++			if (sband &&
++			    ieee80211_vht_tx_rate_supported(&sband->vht_cap,
++							    vht_mcs, vht_nss))
++				ieee80211_rate_set_vht(info->control.rates,
++						       vht_mcs, vht_nss);
+ 		} else if (sband) {
+ 			for (i = 0; i < sband->n_bitrates; i++) {
+ 				if (rate * 5 != sband->bitrates[i].bitrate)
 -- 
 2.53.0
+
+
 
