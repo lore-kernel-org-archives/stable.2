@@ -1,54 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796412459;
-	b=Da4jkJ7PQjr+sn+S+chQnLBr14CkAfucrszZb/dr00sLvZK3nYaB+wuzalceqnMNAahb
-	 zCWzfh18VZKvZrS+9WC8O+DG0kdH7QCMIDUxWQ00DsH/AQ33FlaxDKEU/bEs+Vm0Y/Aoy
-	 ZJ0qr4PmyuZfIqfr3F02wvvX34ZDzPPKRyNANm6LDHtnZnQasoJK4bczkqlSyiE63GpU3
-	 941N3qUZNFdtqOO9VjkX9WnYFbSmeSYn0Y2TpqWnjSEwo8lQMUVlQDhqwn5f8Z6B4SWMA
-	 SHZ0rqwOzFc5YVCUh6+2AflbMyIBRyVpwh3PMhxOFi4HuJu1C2GY9Yv6NdwyBqx6wGA==
+	t=1796412552;
+	b=moCo7aHsvB58Yb0fwR7CpNKWTO1wqVbxpgBasrNHwDqfL02t3lMSmyaI1RM1/SLb6z23
+	 3asaNBAAGf4Gyd2MQvBV/kjcMK6DHvLNEbJv7mIdWBXzU3k62Tj0iecazeY6+6WZKCqtJ
+	 0u2gOrLP4w0UVeZxtCrKYr+ZvjKWjPIqrYFipQdqde+InBPscxFKA5OR3ywzzz5VeHwOn
+	 k/Cv/ox2x8Eb5GaMnIz7Jp2cMnpnBKKOLTUmEraIlSRFB6FUf4/k7w5caiKLitKmy0cig
+	 RBaxfH9j8NQpHTd81x7ItZj9qThG69CW/KsMaKP3qzIwAJEsOfx6XK2RGB4ZX2NUckQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796412459;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=G5Dr77alHupzr5LGit7sNmbcBnMJlw3SdHcMNEsktBs=;
-	b=vF8+ieiLSRvKgVfZXo/HrT5+JK4wDXr+5CjZs3nWeukAGG75JQT8enM96ZU/9FWNFPfH
-	 10m0L5KkOGB7cBwR+iup15A1m9k0V2uLExXEDnLDWPpDnfulp9GTx7OQt6ZPCn8HKfYsv
-	 EZKCiAnxSSf/QO7ZtWO20boL1BI6ItQUB/SFGazeWn11XIcorMlg4aXZF7odRi4BHr2jS
-	 xyekAhL2mTXZyFaW0MYUMHdCfGv1X+UWZG9VP1/XVycaVzkTOzNWgd5kYTj8DvLUDaF7G
-	 uLaU7Y+uslpwZ61RWT5vqQAA5Fq9MaH7ft8yCBBi5ENXnPDA1GmCSzIXMHoL3Nirp6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796412552;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=i0p0p2uCeHnJCZP1bF4nsgy1JMncUB/5KkPcrMOQQlk=;
+	b=Zq+eMYdHtyuxAM5A19covKeQswQd0gnpW6VXut2XnyJuMVTWgv/XiEn6Df5bBNt7y48/
+	 rL4CVYHuKO91DCMJFR71iCzNhuH0pjwYk5NMcR0ggr+jBN+0h6hw70uWedt8ZIfNpiu18
+	 MIB5YzvSAdVm30SCZUA9jWmFt7dzFDMzcXGM23Fc0FGflM3OHapEb+AoRtY5nXyj75gch
+	 rRZbKBreNfzPkruc7BWSM84EfRIPYo5uj8j76rgJX1Lsefiyo341Eptam5rOLde4sBHiQ
+	 W/yTtlhX95fb3z9x7RJfLqJUfGQy0mPPQOxPxqk/Kfh0mH0pRl0qjkt8BJd+rxVbBbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ekRyBidC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--justinstitt.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hzfTFEb4;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB92606A322;
-	Fri,  4 Dec 2026 19:27:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B4AF606A32D
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 19:29:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B4AF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--justinstitt.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ekRyBidC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A1801F00936;
-	Fri,  4 Dec 2026 19:27:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796412459;
-	bh=G5Dr77alHupzr5LGit7sNmbcBnMJlw3SdHcMNEsktBs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ekRyBidC1GCyktlrWMaK+Dkb0geSNopxbmGMRxd9Euq4w6aPSZXEHXo4rRJIyy7we
-	 GvFmwdlbu8DVkKVCEXmcdDqVExI20eky6UKJfdS30oe7kSg2Jqv2dxtf0OHUH4dS6Z
-	 QtcaUnxLSksO90VGVnAMB2LVqFhExHcsZW+P/vEXENbpIFbXBjlRlqQfCZiBjGGC4L
-	 O1bgVoUDMdpCH8H+ZFUbS+irMKZ1JMb2m+Q1XRXCSeXHaivsRi6oD3bvO7xhLyU74B
-	 emlc91hWKi3MCeVW3LqtvRd9Zsffc1X1ugJEhiHBFliy0Gd2G5GDzSEt9BUSSrK7Nk
-	 lJXvItWUHGxTQ==
-Date: Fri, 4 Dec 2026 19:27:34 +0000
-From: Simon Horman <horms@kernel.org>
-To: Henry Martin <bsdhenrymartin@gmail.com>
-Cc: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com, oe-linux-nfc@lists.linux.dev,
-	netdev@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH nfc v3] nfc: llcp: reject bind and connect while the
- socket is still linked
-Message-ID: <20261204192734.GC192805@horms.kernel.org>
-References: <20261125080706.648722-1-bsdhenrymartin@gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hzfTFEb4
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-5384e381fbbso928115b6e.2
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 11:29:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796412551; x=1797017351; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i0p0p2uCeHnJCZP1bF4nsgy1JMncUB/5KkPcrMOQQlk=;
+        b=hzfTFEb4vbPxygHmihKGGAB5wZGdQVJMELwXndeNdeRLBVndC+gzFeHe+LP7i4/iKl
+         Cx6L9Ghz2aEnjT+3Fe630wL/lQOxx6b1h8LxkvVu7YpFCGZYD4oeQ+LwfDhyfEQqPG+5
+         Q3ImFJASc72XoAx4p1/9Y1dI96xoY+3i6UzUNoA7I4pqCIRx379RgQxKiskRYzZXDhbm
+         zI5bE5mPoJh7BU8AwBb0Br1+yE8ADaY/FYN68kz/Zg2KAd9AwjTdJhZfm+NBZ1JiS6A1
+         KxO1etZY6u8kXIyp8HTKa9CBfuOJ6JcMmjYIXk72CYzJQ0yRnafTWSQ/nP0CNRAnSlib
+         UegA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796412551; x=1797017351;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i0p0p2uCeHnJCZP1bF4nsgy1JMncUB/5KkPcrMOQQlk=;
+        b=xNHYRtGqwr4bDYCE/m6R6BCsqcrYdv6Dx4IPzKltFWURBPAggHlUC+31qmOGUVr3PV
+         Dx/b05zL+9LaBYTofNJYLdgi/Cpio0PbidJdPCvieqh/3UCWa/R5cpZEQkyRdfYFOBTv
+         QPw6+9YYq/cd/JTMtKF3/1Ge9W11rvD+fmSkfGkAmBeJJl9MmmmstuzygG2RXKLlHMI+
+         w1OXY509v6NKiGvbIkKsXbmiuXXhV0Fgm172PQWkNGCOwHm5or+ECVpclrUepYbjV5i9
+         hhHGualCrq6pjTAPGrZnb4nuzLDxvXsCZxoXaW/BpJS2kdUrGzmGPe1uBCC7Z6rVgpbp
+         kqSA==
+X-Forwarded-Encrypted: i=1; AL+hErH6OezjCPj+J1g6RnohGgw9K8Iqx6XJOQ7qkQa+99L1JQ5V4hdew512Ta1qLy5eGNUCX3u4R3c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9D+qs/vfL0DwI8FZvMMB1JfbA3QddpxvWWyvv4zjxuuEzobtD7
+	ID82k9OvuI/VQmM47Z9C7O89KRLD7D3m12s9jQGagwBDLRoS0YiM4ITjQm7MvLavYZi94bqrfIu
+	bW7swOYakJQVAFSZVovq+Jf0zBA==
+X-Received: from jabge8.prod.google.com ([2002:a05:6638:6808:b0:621:d390:8d01])
+ (user=justinstitt job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:1692:b0:71b:7bd3:8a77 with SMTP id 006d021491bc7-71bf1ad52aemr2665572eaf.6.1796412550766;
+ Fri, 04 Dec 2026 11:29:10 -0800 (PST)
+Date: Fri, 4 Dec 2026 11:29:10 -0800
+In-Reply-To: <20261203-clk-onecell-count-order-v1-5-2b0e4e8d9ea6@cressey.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,50 +77,67 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125080706.648722-1-bsdhenrymartin@gmail.com>
+Mime-Version: 1.0
+References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev> <20261203-clk-onecell-count-order-v1-5-2b0e4e8d9ea6@cressey.dev>
+Message-ID: <axMUfFaVWhrzzann@google.com>
+Subject: Re: [PATCH 05/11] clk: visconti: Assign .num before accessing .hws
+From: Justin Stitt <justinstitt@google.com>
+To: Ben Cressey <ben@cressey.dev>
+Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, Michal Simek <michal.simek@amd.com>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Paul Walmsley <pjw@kernel.org>, 
+	Samuel Holland <samuel.holland@sifive.com>, Emil Renner Berthing <kernel@esmil.dk>, 
+	Hal Feng <hal.feng@starfivetech.com>, Nathan Chancellor <nathan@kernel.org>, 
+	Kees Cook <kees@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
+	linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, 
+	Changhuang Liang <changhuang.liang@starfivetech.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-On Wed, Nov 25, 2026 at 04:07:06PM +0800, Henry Martin wrote:
-> llcp_sock_connect() only rejects LLCP_CONNECTED and LLCP_CONNECTING, so a
-> socket that is still linked in local->sockets can be linked a second time
-> into local->connecting_sockets.  That covers bound and listening sockets,
-> and sockets that a peer moved to LLCP_CLOSED with DISC or DM.
+Hi,
+
+On Thu, Dec 03, 2026 at 04:15:43PM -0800, Ben Cressey wrote:
+> hws[] is annotated with __counted_by(num), but visconti_init_clk() fills
+> it before it sets num. The count is still zero with Clang 20 and 21,
+> where devm_kzalloc_flex() does not set it, and on v6.6 to v7.3, which
+> use devm_kzalloc(). With __counted_by enabled, CONFIG_UBSAN_BOUNDS
+> reports the accesses and CONFIG_UBSAN_TRAP makes the first one trap
+> during probe.
 > 
-> Both lists use sk->sk_node.  When the peer answers with CC,
-> nfc_llcp_recv_cc() removes the node from the connecting list and links it
-> back into local->sockets, where the stale bind-time entry makes the node
-> point to itself.  Every later sk_for_each() over local->sockets then spins
-> forever with the read lock held, which pins the CPU and stalls RCU, and
-> the socket is never freed.
+> Set num right after the allocation.
 > 
-> The same stale-link case reaches llcp_sock_bind(): nfc_llcp_recv_disc()
-> and the non-connecting branch of nfc_llcp_recv_dm() move a socket to
-> LLCP_CLOSED without unlinking it, and bind() only checked sk_state, so
-> it would link sk_node into local->sockets a second time.
+> Found by an LLM-assisted check of __counted_by users.
 > 
-> Reject connect() and bind() while sk_node is still linked.  A socket
-> has to be closed before it can be connected or bound again.
-> 
-> Reproduced on v7.4-rc3 as uid 1000: a soft lockup / RCU stall in
-> nfc_llcp_sock_from_sn() while walking local->sockets.
-> 
-> This issue was discovered by Tencent CodeBuddy Security.
-> 
-> Link: https://lore.kernel.org/all/20261009092338.3146149-1-bsdhenrymartin@gmail.com/
-> Fixes: a69f32af86e3 ("NFC: Socket linked list")
+> Fixes: f316cdff8d67 ("clk: Annotate struct clk_hw_onecell_data with __counted_by")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
+> Signed-off-by: Ben Cressey <ben@cressey.dev>
 > ---
-> v2 -> v3: apply the same sk_hashed() guard to llcp_sock_bind(): a socket
->           that a peer moved to LLCP_CLOSED with DISC or DM stays linked
->           in local->sockets, and bind() only checked sk_state, so it
->           could link sk_node a second time (reported by sashiko's
->           review of v2).
-> v1 -> v2: reject any socket that is still hashed (sk_hashed) instead of only
->           LLCP_BOUND, covering bind()+listen()+connect() and sockets left
->           linked after DISC/DM.
+>  drivers/clk/visconti/clkc.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/clk/visconti/clkc.c b/drivers/clk/visconti/clkc.c
+> index a75163b69751e..f8bb93d7027bc 100644
+> --- a/drivers/clk/visconti/clkc.c
+> +++ b/drivers/clk/visconti/clkc.c
+> @@ -195,9 +195,9 @@ struct visconti_clk_provider *visconti_init_clk(struct device *dev,
+>  	if (!ctx)
+>  		return ERR_PTR(-ENOMEM);
+>  
+> +	ctx->clk_data.num = nr_clks;
+>  	for (i = 0; i < nr_clks; ++i)
+>  		ctx->clk_data.hws[i] = ERR_PTR(-ENOENT);
+> -	ctx->clk_data.num = nr_clks;
+>  
+>  	ctx->dev = dev;
+>  	ctx->regmap = regmap;
+> 
+> -- 
+> 2.56.0
+> 
 
-Reviewed-by: Simon Horman <horms@kernel.org>
+Reviewed-by: Justin Stitt <justinstitt@google.com>
 
+Justin
