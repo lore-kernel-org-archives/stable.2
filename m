@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796346682;
-	b=wz3d9iARSkWF9Tek07sC0UyWa7A/u6bMS8N1RQrgiIOvZsFMebm4Do9QfWrG8RVux+W8
-	 ceHLeDSv8Uzw9El6dmYu6DiCWT9AGDmwzqrr2A2U95uU4xIRfZo4mBE+AXzifENJbRKqj
-	 bfF8AV6xX746amRN1sut7xcCC2qfQLKBuP2PMrJIs2Ua33RT+z8ZPsCQdz3SVQZIXcLtw
-	 ZOSb1Kskuj7i4+27rqR3KSpFGwID3RFq6DNX2Izb1XD72M88dWyjk8jh67y8yfYnkSw53
-	 6zRbqgEnsgm+omn+bqyJUgqavzLSxm9pDTduOjYwQae3XqTZlDXD068dWTWnOta+10w==
+	t=1796346684;
+	b=iMGA1e68MG/LrHc0VaC9cqRTgRuP0MjT9JtVP+59BS0s3nAYnsksPB99UbtuzptZW2ek
+	 RambiUpv8YKmudoDT8M303np2FC/DSZPsGJLMdmGT4FquC4k4r7Nb+GhDQUM+EXvVyd3V
+	 8JNXHJ+9Fmm3Npw3iSvGoUHHY8tv/fegRpef/FccQ1RUFinCVk8tcYPPv+CPWZxTqiyPd
+	 9AG1dBAVjnfOq4N9yD+QhiS5kNeL98N3OFvJBKIVRKX7UvoWXQnmYc0JF9X7A0qkwT2wi
+	 MtcYE3rnozLt7cLTHeAxupwJ4BiXF5WxFuYsQsuDG9yJf+VOHCcB/PdD7YK/CBzH/Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796346682;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796346684;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=iYtNk5sJgXP/H5h+PCkbTYEjR4U7n3SIWXeLhArncrQ=;
-	b=mAmacr+9e5ayA60+qhBlqJlAq4qVIfUYli6RrXiqcz6UERG5OJbnTbuARvcxc0hjd4dJ
-	 NliP2c5fR0AuRtBd3PR/e12843QJhWQS1jheoKRLI2tanXKm6CYXIksS4xaoo5WH9uj2t
-	 GAO6b3MupaFqpy0v/nyEgLm67z6Ze6/eGR8LCWBPTHISzHMf32mRyRV3wNolCPglTvLjU
-	 qV10+Q4GxhAXQTgB2J+hR+W1zLdtWcPLbJbC8AAT1BW3f3G2z0TQ/slzQHCxfV4K+3GHc
-	 ZEn4lA3IVWoOaARNmZrU3lr3f8ygYSNXUUgb2xtoDqES2XNtlSMLqZgfobi+Qs5xrUw==
+	bh=zSrr0LgtmZwOSLXOkPrV3CqZM06luzAJWzYx6Y1M/TY=;
+	b=kF2bgAFIX2okHqZx2XLA/9ylOTFM+e0igU5Sn25c8zWv2ycNPij46hY72oHNUFsbDUXk
+	 WhzTvL+oJ6+25Rd6mxMVcBMrLHeJS3CKlHqEQQ+134jbKySGHGlulhhDJcq8VGrFqb6qk
+	 YAlXLNNBLYm+aiw9C6JophTTpTau1YBaNMg3z6Ec5yEiT/DjVOdm1fBZHvmarnPknK3kx
+	 KrNwSQsd29B9wuX8/fqXGX4d7IhHw76iMzttqCFKanaYneuxs4OkXeUrohBDal59qZhag
+	 s1y3LH/R1u90kIgBHEf0786sNCoV6xDzdB7FndoPDXUksowjQH3ziGNu8pZ+glCr2JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laF8XYgo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+3qDhRu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E7B606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:11:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40DA9606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:11:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laF8XYgo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 256171F000C2;
-	Fri,  4 Dec 2026 01:11:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+3qDhRu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DF6C1F000CE;
+	Fri,  4 Dec 2026 01:11:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796346682;
-	bh=iYtNk5sJgXP/H5h+PCkbTYEjR4U7n3SIWXeLhArncrQ=;
+	s=k20260515; t=1796346683;
+	bh=zSrr0LgtmZwOSLXOkPrV3CqZM06luzAJWzYx6Y1M/TY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=laF8XYgoJMrRrK5zPtyq6nP6BKyQ6NPcJeKxU2kqtE7n6f6FKshht7TIk1tXMx3W1
-	 S8Mbz5hRxAjWDT439or1yLS0sftsOIG+dJ3iA1/SWJfj/I0HigpidT+oSiG1L5YUp3
-	 HJST11AwAGpHKIs5zcC9ejGkPWOPRvUzPYGK3uraJBdayekkHxUG2ggUl0Ly5KvHYt
-	 W/rYVOrEy+ycVUf4WdSiYAw3MsXllYuz8n6m5VOw475yxwho6aoFF2+UBqqyLkBFY3
-	 AA1FZ8iHJ/8oURpJBTQvX9ZjpGybtHic5y+gdID1kpzft5Q6X6nEQguD44m+AKdqx2
-	 h5E8cJnTjPDBw==
+	b=I+3qDhRuKy44XYMxFIF4yWfcGWUpMIm5O9/XBNbnVpWFJazM04lEmk2MCVbBscsrX
+	 O97QT5b7hwQqvtPMDADkQfYEdtLdafKl5D0FIBc8pqW+C4UsVqATAZZs87d+V3ra5N
+	 22WZZwdoYvIfmAvLSe0SBapIfVvg0udjCf0ChyAm0zK1RNR77R6tBvD818gRxCgDUP
+	 cGqMDaHyrcQ4TM4eWS0eusOYttZX4XuIyTMRTKViiRVOjmM8tgXr/7VdVugFoG0hpr
+	 SjwT/inVszooAYPpHVC7TI8gmAoCtItEKkYDQC3j3/4EbbATxqcg36qk4/OkwYoNeb
+	 BrqTTUsShs5HQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Jing Zhou <Jing.Zhou@amd.com>,
-	Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>,
-	Charlene Liu <charlene.liu@amd.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	ChiaHsuan Chung <chiahsuan.chung@amd.com>,
+Cc: Davey Hughes <davidralphhughes@gmail.com>,
+	Harry Wentland <harry.wentland@amd.com>,
 	Wayne Lin <Wayne.Lin@amd.com>,
-	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y] drm/amd/display: Seed boot clocks to avoid lowering pre-OS display clocks
-Date: Thu,  3 Dec 2026 20:11:19 -0500
-Message-ID: <20261204010951.1593055-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] drm/amd/display: Keep FreeSync flip timing across plane resets
+Date: Thu,  3 Dec 2026 20:11:21 -0500
+Message-ID: <20261204010950.1585757-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120251-strength-outrank-ea4c@gregkh>
-References: <2026120251-strength-outrank-ea4c@gregkh>
+In-Reply-To: <2026120213-opal-dreamboat-48aa@gregkh>
+References: <2026120213-opal-dreamboat-48aa@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,120 +63,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Jing Zhou <Jing.Zhou@amd.com>
+From: Davey Hughes <davidralphhughes@gmail.com>
 
-[ Upstream commit eaf4ff850d97eb608482fa3497f1b89b2e628781 ]
+[ Upstream commit fff46a322847a54cf11d5af3d7fc7fa07bc71b29 ]
 
-[WHY]
-USB4 DPIA HPD can arrive early in boot, before the first stream commit.
-Its link detection runs prepare_phy_clocks(), which goes through
-clk_mgr_exit_optimized_pwr_state() and clk_mgr_optimize_pwr_state()
-and calls update_clocks(dc->current_state).
+dm_update_plane_state() replaces the DC plane with a newly allocated one
+whenever the plane is reset. The new plane's flip timing is zero, and
+mod_freesync_handle_preflip() runs before DC stores the new plane's
+first flip timestamp, so FreeSync takes the 32-bit microsecond timestamp
+itself as the last render time: the monotonic clock modulo about 71.6
+minutes.
 
-At that point both dc->current_state->bw_ctx.bw.dcn.clk and
-clk_mgr->clks are still zero, because init_clocks() memsets them. On the
-safe_to_lower path, dcn42_update_clocks() clamps the requested DPPCLK to
-the 100MHz floor and programs it. This drops DPPCLK below what the
-GOP-lit eDP pipe needs, and the panel flashes white.
+On a panel with below-the-range compensation (BTR), that engages BTR and
+pins the frame time at the BTR mid-point (13.447 ms on a 48-165 Hz
+panel). A panel without BTR (max refresh below twice the min) goes
+through the fixed refresh path instead and locks to its max refresh
+after six frames.
 
-[HOW]
-1. In dcn42_init_clocks() and dcn42b_init_clocks(), seed clk_mgr->clks
-   dispclk/dppclk from the boot snapshot(10kHz units, x10).
-2. Add a DC core helper, sync_current_state_clocks_from_clk_mgr().
-   After every hwss.init_hw() call (legacy_hardware_init, D0 entry in
-   dc_set_power_state, and dc_reinitialize_hardware), it copies
-   clk_mgr->clks into dc->current_state->bw_ctx.bw.dcn.clk for DCN.
-   A later update_clocks() before the first commit then sees the real
-   pre-OS clocks and does not lower them. Raising clocks is still
-   allowed and does not cause a flash.
+It takes a reset on every flip to keep the panel there, and color
+management changes reset the plane. DRM sets color_mgmt_changed whenever
+a color property is given a different blob, even one with the same
+contents, and KWin 6.8.1 with HDR enabled and its color accuracy setting
+at "Prefer efficiency" sets a new GAMMA_LUT blob on every commit
+(current KWin master no longer does). Plane resets for CRTC color
+changes, added by
+commit 7316c4ad2996 ("drm/amd/display: Reset planes for color management
+changes"), and later for plane color properties and colorops, made this
+reachable on every flip.
 
-Cc: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
-Cc: Charlene Liu <charlene.liu@amd.com>
-Cc: Mario Limonciello <mario.limonciello@amd.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>
-Reviewed-by: ChiaHsuan Chung <chiahsuan.chung@amd.com>
-Signed-off-by: Jing Zhou <Jing.Zhou@amd.com>
+Copy the flip timing from the old DC plane into the new one when the
+plane stays on the same CRTC. Do it in amdgpu_dm_commit_planes() before
+the preflip, after drm_atomic_helper_wait_for_dependencies() has waited
+for the previous commit, so the copy holds that commit's flip and does
+not race with DC writing it. This covers both the BTR and the fixed
+refresh path. A plane that is newly enabled or moved to another CRTC
+still starts without history.
+
+Fixes: 180db303ff46 ("drm/amd/display: Add below the range support for FreeSync")
+Reviewed-by: Harry Wentland <harry.wentland@amd.com>
+Signed-off-by: Davey Hughes <davidralphhughes@gmail.com>
 Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 2f289740a04f08a5ce4b5e3c69af6e32ab4a540e)
+(cherry picked from commit 4acf82d2a2dcca2d7df8649ecafb3da6c1245003)
 Cc: stable@vger.kernel.org
-[ sashal: Renamed legacy_hardware_init() to dc_hardware_init() in the dc.c hunk context and function header, since this tree already uses the new name. ]
+[ sashal: Moved the helper to sit before amdgpu_dm_commit_planes() because the KUnit helpers used as upstream context are missing, with no change to the helper body or call site. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../amd/display/dc/clk_mgr/dcn42/dcn42_clk_mgr.c |  3 +++
- .../display/dc/clk_mgr/dcn42b/dcn42b_clk_mgr.c   |  4 ++++
- drivers/gpu/drm/amd/display/dc/core/dc.c         | 16 +++++++++++++++-
- 3 files changed, 22 insertions(+), 1 deletion(-)
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_clk_mgr.c b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_clk_mgr.c
-index 19ef0b92e8e60..bb44501a9ed2e 100644
---- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_clk_mgr.c
-+++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_clk_mgr.c
-@@ -632,6 +632,9 @@ void dcn42_init_clocks(struct clk_mgr *clk_mgr_base)
- 	DC_LOG_SMU("dp_dto_source_clock %d, dprefclk %d\n", clk_mgr_base->dp_dto_source_clock_in_khz, clk_mgr_base->dprefclk_khz);
- 	dcn42_dump_clk_registers(&clk_mgr_base->boot_snapshot, clk_mgr);
- 
-+	/* Snapshot is in 10kHz units; seed clks so update_clocks() does not lower the pre-OS clocks */
-+	clk_mgr_base->clks.dispclk_khz = clk_mgr_base->boot_snapshot.dispclk * 10;
-+	clk_mgr_base->clks.dppclk_khz = clk_mgr_base->boot_snapshot.dppclk * 10;
- 	clk_mgr_base->clks.ref_dtbclk_khz =  clk_mgr_base->boot_snapshot.dtbclk * 10;
- 	clk_mgr_base->clks.dtbclk_en = clk_mgr_base->boot_snapshot.dtbclk > 59000;
- }
-diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42b/dcn42b_clk_mgr.c b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42b/dcn42b_clk_mgr.c
-index 2c2ba09221e4d..5b391cea12f02 100644
---- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42b/dcn42b_clk_mgr.c
-+++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42b/dcn42b_clk_mgr.c
-@@ -240,6 +240,10 @@ void dcn42b_init_clocks(struct clk_mgr *clk_mgr_base)
- 
- 	DC_LOG_SMU("dp_dto_source_clock %d, dprefclk %d\n", clk_mgr_base->dp_dto_source_clock_in_khz, clk_mgr_base->dprefclk_khz);
- 	dcn42b_dump_clk_registers(&clk_mgr_base->boot_snapshot, clk_mgr);
-+
-+	/* Snapshot is in 10kHz units; seed clks so update_clocks() does not lower the pre-OS clocks */
-+	clk_mgr_base->clks.dispclk_khz = clk_mgr_base->boot_snapshot.dispclk * 10;
-+	clk_mgr_base->clks.dppclk_khz = clk_mgr_base->boot_snapshot.dppclk * 10;
- }
- 
- static struct clk_bw_params dcn42b_bw_params = {
-diff --git a/drivers/gpu/drm/amd/display/dc/core/dc.c b/drivers/gpu/drm/amd/display/dc/core/dc.c
-index 58d9a4378dbf0..95110dd65ae32 100644
---- a/drivers/gpu/drm/amd/display/dc/core/dc.c
-+++ b/drivers/gpu/drm/amd/display/dc/core/dc.c
-@@ -1640,12 +1640,25 @@ static void detect_edp_presence(struct dc *dc)
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+index 0302109de6baa..3a257bc482cbd 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -9157,6 +9157,25 @@ static void amdgpu_dm_enable_self_refresh(struct amdgpu_crtc *acrtc_attach,
  	}
  }
  
-+static void sync_current_state_clocks_from_clk_mgr(struct dc *dc)
++/*
++ * FreeSync times each frame from the plane's previous flip, and a plane
++ * reset gives the new DC plane zeroed flip timing, so copy it over. Do
++ * this at commit time, not in atomic check: by then the previous commit
++ * has finished writing it.
++ */
++static void
++dm_plane_inherit_flip_time(struct dc_plane_state *dc_plane_state,
++			   struct drm_plane_state *old_plane_state,
++			   struct drm_plane_state *new_plane_state)
 +{
-+	if (!dc->current_state || !dc->clk_mgr)
-+		return;
++	struct dc_plane_state *old_dc_plane_state =
++		to_dm_plane_state(old_plane_state)->dc_state;
 +
-+	if (!(dc->ctx->dce_version == DCN_VERSION_4_2 || dc->ctx->dce_version == DCN_VERSION_4_2B))
-+		return;
-+
-+	dc->current_state->bw_ctx.bw.dcn.clk = dc->clk_mgr->clks;
++	if (old_dc_plane_state && old_dc_plane_state != dc_plane_state &&
++	    old_plane_state->crtc == new_plane_state->crtc)
++		dc_plane_state->time = old_dc_plane_state->time;
 +}
 +
- void dc_hardware_init(struct dc *dc)
- {
+ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
+ 				    struct drm_device *dev,
+ 				    struct amdgpu_display_manager *dm,
+@@ -9254,6 +9273,9 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
+ 		if (!dc_plane)
+ 			continue;
  
- 	detect_edp_presence(dc);
--	if (dc->ctx->dce_environment != DCE_ENV_VIRTUAL_HW)
-+	if (dc->ctx->dce_environment != DCE_ENV_VIRTUAL_HW) {
- 		dc->hwss.init_hw(dc);
-+		sync_current_state_clocks_from_clk_mgr(dc);
-+	}
- 	dc_dmub_srv_notify_fw_dc_power_state(dc->ctx->dmub_srv, DC_ACPI_CM_POWER_STATE_D0);
- }
- 
-@@ -6521,6 +6534,7 @@ void dc_set_power_state(struct dc *dc, enum dc_acpi_cm_power_state power_state)
- 		dc_dmub_srv_notify_fw_dc_power_state(dc->ctx->dmub_srv, power_state);
- 
- 		dc->hwss.init_hw(dc);
-+		sync_current_state_clocks_from_clk_mgr(dc);
- 
- 		if (dc->hwss.init_sys_ctx != NULL &&
- 			dc->vm_pa_config.valid) {
++		dm_plane_inherit_flip_time(dc_plane, old_plane_state,
++					   new_plane_state);
++
+ 		bundle->surface_updates[planes_count].surface = dc_plane;
+ 		if (new_pcrtc_state->color_mgmt_changed) {
+ 			bundle->surface_updates[planes_count].gamma = &dc_plane->gamma_correction;
 -- 
 2.53.0
 
