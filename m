@@ -1,54 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364547;
-	b=gYchRT6OrY+LHqDlhOx46voBOPJ3UB2dhRpHtf1WLD3AsXE9UKLtJEuua65TUQlm35nU
-	 W9w78oU2XyeaAf+6DVa0PW8kentt5zP65VcTHSHbx498KHad5BHjkz8QY0X42lt0Lnqhu
-	 sOeoZZiTGCToeb22ivgtsV4q2N9g1yycJozt7hL43X9N91DG0XgncWp/B5kq5z1BUGoeJ
-	 Hg8bqTqgD49CKhfHVnhCamUnMbu5Iy16odWaFSNNazt2JgCyEQHNTEnr9Evy9khGHb/OP
-	 GhdRRWIlQJjGJ7qHbPOFGPobk2Yqc4IRLaCrP90YenunAi39egBUKiA8JTP2eBp8kqA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364547;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=IaOzCnKCkzv3IMjGZye/03ZRfdKziSQwqPI4hTHuG5o=;
-	b=pyFliT8SdSrufsx+ETUll9vYZZNNvezJAtSdsqUI3kOfZjz8pHPX2yX39/SxflTtzgY+
-	 MynY5wS0+wD4VE0KODJXxb6UU8YqFlesUUXZYF+LjuGJt+5iQ3/vUFVZ3ODeN5dmMO6QZ
-	 N2j2qdhfuojXYcxohd/oWhWJi+P7jH9/Du9rG8xA6W8kylbiifuHMSTM33TbS9h5ax9RF
-	 wAJ45vR9IvZORP9hxHyggizWj7qiKrcR2VfiGrPG7NQdmv0NfchsX3OyOT58AFshOlDA6
-	 6QCVr01GXsXzkMCEcuUHcocFhHO0KZLualyDwxosiYVbojngHkxOsZDU3Rnd3Ef1dvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WsGT0ouy;
-	arc=none smtp.remote-ip=95.215.58.169
-Received: from mta1.migadu.com (out-169.mta1.migadu.com [95.215.58.169])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796365763;
+	b=zNMkoh/O61TzlPDouBFgF0U2PvYb1flGmmGbu3KXrfNIc9rusyYXQazk9B8rxgYD57PD
+	 GJLY4U4qd0e+AhjP63mYaMz0izf+rds6hEUobS0EFOpGjn96wXVLN5vagLj59ig7BkQyt
+	 FHLcH3m4or0h1mIa57ck1HKlrIw6q6I1rTYisYAqrSLjqKQSnlt0aHBTmiZl2hC7BkEtS
+	 Zq1GdEsosqFQI7YGezaXfqeSWIGdztl3J8y04XeC1Lu9ouQpzeF73GMWVpJH1WSXwM/9B
+	 kKsdoO5BNWTfB6LZEbZnjIHYzbJ+p2b0CYTg2ORLacgPdxyFJHIolg7OF9dXqZhXPXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365763;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=PHNMehjig/rcg5XxZSizjejR0jXJh+llzZU37bfjt9k=;
+	b=qlrBR6mycJ9CQ+UCH2zg5bW7lQDViMiMwy5lyERCetAtTX2F/fZTcOE4U85yo9BexMmJ
+	 TgeBOSPUQgwSQY6Ft9J6lLfkbClClE6FGAReyYS4tjhXrIT5vxt6aFF255M8s/4UR2PMl
+	 P6d250luNQd8Fio/mQUebTgivXxgBYZJcfBnYzqo/uc+W+jKghy34mxnIGR+RBG5MG8G2
+	 vmJwNitk9GOaLc/d6FK7LUSLO8EKEoEW+ajh4QQ1/GZowKLUBxaGtjsuo4HmWX7dXDhza
+	 1qL6lye0Iy8aMrjnS0VbWTgQbU3V2ZxZ115FBiCxJGXqxsSYH1IaPVqRekaPHzSsuWg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ZC5kiFiY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 786C1606A334
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 06:09:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 786C1606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E9EC606A332
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 06:29:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E9EC606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WsGT0ouy
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=HSS15Gom3XJ9Q9BwxFm9HJkkF6nlYEMC74kmeekzf2I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796364544; v=1; x=1796969344;
- b=WsGT0ouyBfRLZn0/nEhreKJjP/bVwBTTHnk3NNuFbghI/UZoj3JfBiFQ/NmLAJPv0IUmG7t2
- BKsDW1kWE2xKeA+rDnXR4RRaUsuhYHzE/1BO7+2/br3KPmsJrNRyx3XkcLZM5vcxoX0RJ86udWE
- Rq4IFvUUE9Rd3ZDgFVDDGFXg=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 77fc720296ff5aa5;
-	Fri, 04 Dec 2026 06:09:03 +0000
-X-Mizu-Trace-ID: 77fc720296ff5aa5
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ZC5kiFiY
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-675617e81f9so564658d50.3
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 22:29:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796365762; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UETs+S+TdpEF3fKyKmpLWSA6p3YjPMQ0X/P/QF40uKT4nZ+fk+deIodYI+PtQ3DAo9
+         79K5XMYR9tPxyWw3MmIH7LnO0ivL92M9A9EZV7B0aDpSO8hNmPVsTczn4Hgl/fZ5colO
+         +W6hWC+56MyrTOTicEOrBlonIgTKshRj6ficDjTkD6Q2kd80kUGfJz+adBClmbKXgZ7Q
+         gBd8bAvgtZOm1weOfv3/2kFHRpWvdsECsk59ZOPfA2wg3OEaKHEsumFAPEDrj+G7bFWy
+         UoO7KFL5tyEorpugBQXicgIqkJRJdNN3mHyEpLbYTdarSXr//XZZcfqJrr94R9Tuo2xW
+         d8oA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=PHNMehjig/rcg5XxZSizjejR0jXJh+llzZU37bfjt9k=;
+        fh=oZum2K7U1B5BjPaQG1st295bsKQfFOcotPTkmzoHcug=;
+        b=G60rt8aF3DH/kwi6Hb+KmofyYnaeDhpRCq3/zQghS3dQ5hgl/YalMMTOY8pX9nPKVg
+         vWBlELiElI3JWTY8NM6qZ6NT8FFvj+vr7XsqJqbd5d0S7m3CFfpkcSbKs3OhnnET6B7x
+         la3nDXeWGj1jx2RNEV5KcxIqepgbrvdZl1Q3pbOUgnLxcsbwWf+5pqLkB0i7W8W3EHq0
+         TnJawAWFDuQmmXQH63YGw9pVmtMy1Zz0+qh1iVDm72uRh8ZuVzhzX3FdVZvAh3pUyUkv
+         FFRGKUXWpyeSwBgpEOoqpOhDCMcq65ENzYjB/x6agXDK4vmmcAcXYgJufTl6AszGVW25
+         ic7Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796365762; x=1796970562; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PHNMehjig/rcg5XxZSizjejR0jXJh+llzZU37bfjt9k=;
+        b=ZC5kiFiYTuYdxFShr2/NnEo0DSKVNsrtbTgVVjabtWuZLjPR3guHIC1UNq5iuTzYzK
+         KduE/XbQExrJ238K6DUINXsmgyUZGXPPjaNOdO9InbipC/M1Z4JEd7oXdYqfa/9/oNFr
+         0Z7zxvC4P9hEtGpIHtSp0A1cHUJwwdqFvmM5I=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796365762; x=1796970562;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PHNMehjig/rcg5XxZSizjejR0jXJh+llzZU37bfjt9k=;
+        b=BI2zhInJ6EDrKf4qCAs6gfx3zy8o+sC/9Ot92zbMKwQtKOQ3y5pMGl9cX0IwD7rV3G
+         d37jVu/wVW/lO2idrS0Aes5bT7xYL+cARMBf7jxAUqdjo5bdkiVe5Da9itE5UiFxPBIf
+         LBqqU01WKFvwKUMYsPJY42Lq48cmSyb5nyWWv0jaUYtnqFdq4sLeXzNWwcKTK2H1iMJ/
+         aXnT3KE62KT+Cus+XnU3Dc2CcfzVwCvlxL6qkwn1LqkL/Y7bpOQTEDKufvyFsskwJ3ud
+         VoWWYzH1TfuMDam9OdrpXradCRWI4TQnzO0JUo0k9aX8BGC561ZRP14GEA4ETcKjEIs7
+         y6Qw==
+X-Forwarded-Encrypted: i=1; AL+hErEg3/+H1nMFWXQ3CErOPKRFpS0xFCkGicMH4VAo5ikxWQD2ovMCgJSoCetB5q487avUrun/JE0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbn8amydW5rTcmTV7Ii4EkXQZa6Ch82K3Q1s5UOOtPVSPlqoG2
+	F+Z6IkHQtvKC07gUPlATrKZ8hBDWwChfeuTN2xrZZioZlMHIBAyLXAU2UQGEQZKyQt9KWPP3R8M
+	q8dKfmGw2eCBEKLcHL1wB98Dcx+lO9viZwvGaP1lv
+X-Gm-Gg: AZFdTZc8p1EzD2r/4hoZde+BKQcJHe428vIRncBxy/4Vr2pgSbpNuOhma0w20o19dcu
+	CdzuOdo3j75zcUASoC8O+TQSL125cKTl353W7qUQBL/ZSXSq2gcgkFbS5plyEWVgPWrrJ/IF63Q
+	68Z+TFkAq4Lf7xvde5OGker5enNdzzbJanI3JUcrfiCwD98pr7GRvsCiQUS0I2ucp5itda0X3c1
+	Z8LQzlFLJuMD40k8M3fXnU1KSp6x3M9ai3/N6vYgY91I3YqTAz7SfAL1TvDWOOOAfF7lDlrcZJY
+	Vd5RWid5WrS5GvL/REKQeHCsuZwb2jTYPo4k4mLx4dnrfSixvqsZ5CwxhRHkHqiOFlrZ6Vos/ti
+	bk2+JB0l6hMahS4gg0CBst2fRfWFG6cdqmnm1EA3SW0gOtNC4m7phPO549jA1QYvkWrC8QWE=
+X-Received: by 2002:a05:690e:169e:b0:675:617e:6c2d with SMTP id
+ 956f58d0204a3-67f6ec4b405mr729255d50.25.1796365762542; Thu, 03 Dec 2026
+ 22:29:22 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,125 +100,60 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 05/35] mm/hugetlb: report reservations that we actually
- added from hugetlb_reserve_pages()
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-5-9bbeabb555d2@kernel.org>
-Date: Fri, 4 Dec 2026 14:08:36 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>,
- Mina Almasry <almasrymina@google.com>,
- Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>,
- Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>,
- Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>,
- Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>,
- James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>,
- Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>,
- Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>,
- Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>,
- Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>,
- Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- linux-mm@kvack.org,
- linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>,
- linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org,
- Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>,
- Jiaqi Yan <jiaqiyan@google.com>,
- Sashiko <sashiko-bot@kernel.org>,
- stable@vger.kernel.org
-Content-Transfer-Encoding: 7bit
-Message-Id: <A554CD6E-22FE-4938-BCEB-9634DE5B5A7B@linux.dev>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-5-9bbeabb555d2@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+References: <20261201-gl9763e-lpm-ordering-v2-1-85e6bfac7f62@chromium.org> <TYZPR01MB42608E41EAF3CEFF8C611B7FD74B2@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
+In-Reply-To: <TYZPR01MB42608E41EAF3CEFF8C611B7FD74B2@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
+From: Athira Palliprath <palliprath@chromium.org>
+Date: Fri, 4 Dec 2026 11:59:10 +0530
+X-Gm-Features: Aa3M54oYR0zDJqS4qimbFB64crWtIsabFY4gWJf0zUth8WVrL2j10A3xMUwmbow
+Message-ID: <CAMdUbCNRWm6RTmAF3Hj319ri1Sg_pnoHku_BTzEZwiz9SBr6qA@mail.gmail.com>
+Subject: Re: [PATCH v2] mmc: sdhci-pci-gli: GL9763E: Fix LPM ordering and
+ restore hw settings on resume
+To: =?UTF-8?B?QmVuQ2h1YW5nW+iOiuaZuumHj10=?= <Ben.Chuang@genesyslogic.com.tw>
+Cc: Adrian Hunter <adrian.hunter@intel.com>, 
+	=?UTF-8?B?U2VhbkhZQ2hlblvpmbPlrqPku7Bd?= <SeanHY.Chen@genesyslogic.com.tw>, 
+	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>, Sven van Ashbrook <svenva@chromium.org>, 
+	Tomasz Figa <tfiga@chromium.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"stable@vger.kernel.org" <stable@vger.kernel.org>, Seth Coulter <seth.coulter5@gmail.com>, 
+	Ulf Hansson <ulfh@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+(Resending in plain text for the mailing lists.)
 
+Hi Ben,
 
-> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> wrote:
-> 
-> memfd_alloc_folio() uses hugetlb_reserve_pages() to reserve the index
-> of the folio it is about to allocate. If allocating the folio or adding
-> it to the page cache fails, it undoes that reservation, but only if
-> hugetlb_reserve_pages() reported that it actually performed the
-> reservation.
-> 
-> If the index was already reserved, for example through an mmap() of the
-> same file, memfd_alloc_folio() must not undo that reservation.
-> 
-> However, if hugetlb_reserve_pages() races with another reservation for
-> the same index, region_add_limited() can reserve fewer pages than
-> region_chg() counted. hugetlb_reserve_pages() will then hand back the
-> surplus charges, but still report the number of pages that region_chg()
-> counted.
-> 
-> Consequently, after racing with hugetlbfs_file_mmap() reserving the same
-> index, memfd_alloc_folio() will undo the reservation of the mmap() caller
-> on error, and a later fault at that index can fail with SIGBUS.
-> 
-> Reproduced by artificially delaying hugetlb_reserve_pages() after
-> region_chg() during IOMMU_IOAS_MAP_FILE of a hugetlb memfd, while another
-> process mmap()s the memfd, and failing the page cache insertion with
-> fault injection. Once all unreserved huge pages are in use, the mmap()
-> caller gets SIGBUS on fault.
-> 
-> Let's fix it by only reporting the reservations that we actually added.
-> Other callers are not affected, as they only care about error vs.
-> success, not the actual number of reserved pages.
-> 
-> This has low urgency, as it requires an allocation failure after racing
-> with an mmap() of the same file.
-> 
-> Fixes: 717cf9357325 ("mm/memfd: reserve hugetlb folios before allocation")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Thank you for reviewing v2 and confirming the LPM ordering on both the
+runtime and system suspend/resume paths, as well as sharing the earlier
+thread context.
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+On Thu, Dec 3, 2026 at 7:22 AM BenChuang[=E8=8E=8A=E6=99=BA=E9=87=8F]
+<Ben.Chuang@genesyslogic.com.tw> wrote:
+> In gl9763e_runtime_suspend()/resume(), this appears consistent with the
+> intended LPM ordering.
+>
+> The only difference I see is that runtime resume now restores the HW sett=
+ings
+> as well. This may slightly increase the D3hot resume time.
 
-Thanks.
+The reason for calling gl9763e_hw_setting() in gl9763e_runtime_resume()
+as well is that PCI runtime PM can also transition the device into D3cold
+(not only D3hot) on platforms where runtime D3cold is enabled. When
+waking from runtime D3cold, pci_restore_state() restores standard PCI
+config space but not the GL9763E vendor registers (AXI_REQ, L1DLY,
+HS400_RXDLY) or the AER replay-timer-timeout mask, and gl9763e_resume()
+is not called on the runtime-PM path.
+
+Since gl9763e_hw_setting() only performs a small number of PCI config
+accesses with no delays or sleeps, the added overhead on D3hot runtime
+resume should be minimal (microseconds compared to D3hot -> D0 and SDHCI
+clock/PLL stabilization).
+
+If you or Adrian would prefer avoiding those config writes on D3hot
+resumes (for example, checking whether the settings are already intact
+before reprogramming), I'm happy to adjust that; otherwise keeping it
+unconditional is simpler and ensures runtime D3cold is always covered.
+
+Best regards,
+Athira
