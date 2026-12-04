@@ -1,136 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796397759;
-	b=JdIk1A5rhLoR3lfJJQ50Ucv3tiPHN8UdYLtZTCBwsvvnUShCKrTYJUJsEX0jbRvK5JD1
-	 HgE9PXHgktUH6NXXLf/KdXl5z5lpoF09wo+gnLBCPEwGFM8DqnIF/vZi6BZlTLq4foF9I
-	 RaH6Bfzyhk+Q01ZHzTgJPho5YuE2vBdMwdBACuWMgqhib1yoeGB2YaYPNpl1Ud75mGwA/
-	 81CfTwpuDhNWg2YssV2/2dTmGBU62/WifqDSHEstc4ZyyqnCoSOGaE4bvhMPsAGcNBg09
-	 4aqBzyi/FSCis9qVblW9IljqkV60dbhE+IYHe8wzTzj0abW7nHPRoLXVxB/CsntYh0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397759;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=SRyj6Byqyumi0LESxmfsSQcIao/R32kwS9SP/eXwFzo=;
-	b=Zny4XIWUBJMFTJNUnctRZ/G3G7CZ7e8V9AsVjbAAF94GO5AXBmUWagnoF4RQrqAd5mq+
-	 hVNebYsJObsOyn09NUAaGD9BegRFkHtcfVJqDkQJRkNJc6APnAsvgWXt9IV+lQCTveXWf
-	 tSEZipEDAsEJoSv1VzKzr8dXt38DX6/MmjesFe9usgjzBn9OjT2HmMaI43MA/CsJV8z2U
-	 CLr/ZoFe/CMxtzaCQspVMBaveVXiZOeK3QTkUZAI70XozIv95DbSOs9Lr9Q0NjFqA0ZsA
-	 UhJHUVGs/zJvg0bBLjXFQ0oKTldCV1m6scrY9h27RhBviXUkxvYRNM2iplzRoioKW8A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mjh18Akc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796397816;
+	b=eWxgXjANNq9eS11Pa0zesEs/qogC0E+k1KJvq+hglv74GvladRON6jWDbfLI5S5Sy2iy
+	 hKAyCFdOOzCb9+yIk3yDNa/sepsZ+u8UnbT+/axPeODCmHDSpMpnFJPwxj7+UDjG8Zv7j
+	 ckXm3TxgEB/TY6VBTlWhtLsqbAEAJfI0VqJVAMEq9Od8EiYGwlhqRyOAdNAO/53vM5W6i
+	 KLoMVkXa1KPLRJuRnGtN8FkHpIxeX5s67PDU1Z8/IlsUkrwlgszVfHPCVTJ6ejpYBRCNx
+	 HaCOEvPGKKmQuAMFtxJT2s7tDwXsA8B9KMWojDdX1VShdiNKOoO1g3xlRB/4taY/8Kg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397816;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OvlUr4AhKwHgwT6Ijd/JesOpIUMY7btuqZfWYwGLoNc=;
+	b=K25H6wCGvV+OQaNfMVjZeT7KlFSv1Pu2c6INb0hA/q71rQ5iPBrZucBFkTBk1d7eQmdm
+	 /JN+tmaqS5Z+wtqkc8BUzTLPG3Miaphq29stik2Dcd0ypPt3G02LCTNtiKolfDU3wrw1w
+	 ZGmmwDXUAvUko6qZaymXuyFG608uAIBtmykvtrCcSc+dd3x6l+2kS08yFFhKlC1gmqFKF
+	 +EXHeJluaV3YGEuRd1i44LGuqOajDOR5TsKz6m6UET5ZG9M9VRc0XjxU4EXR9xxouy3PO
+	 NAQjYWyLmb9hSrmG8zD+z+ioASbBMkWMWmBLlcgiw3jSmFdmY7l90EJbuZVq6MrUgOA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L5c6Rs19;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7632D606A322;
-	Fri,  4 Dec 2026 15:22:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7632D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42818606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 15:23:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42818606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mjh18Akc
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L5c6Rs19
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so11692725e9.1
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 07:23:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796397757; x=1827933757;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=SRyj6Byqyumi0LESxmfsSQcIao/R32kwS9SP/eXwFzo=;
-  b=mjh18Akcwd+MEGPUMjLw01tJDuCBvfwFkJa/7tgnweAbmlNN2OomYhLZ
-   7+cXA3y3pWgoCW6HLwEjQsd1CGMc7vL3R3Q9mwsMm7THWXtcu+rT5ithe
-   obeiIBv+ui2FWie5Bkk3Khe4QsWBhhE4gqhGMZG/6bsn9V8hgTpppIRl7
-   cvCY82dALeYbo3++dWdnaLarii9Ba8zNRj/FDkAuac/Yd8T1W2GbqMWQz
-   glzi3OUdFDFomDjACXOXBGEXn3vI3ggEXRcu4gMDQTLG8gTdBtFI0/g/L
-   noYaoTBEDHSRqlPBt2OQRjX8Or8ODFqg9HbWfi5NyMjxBGqLzMfUly7HI
-   g==;
-X-CSE-ConnectionGUID: PY/Kbhv0TxKcCocU6ttVtA==
-X-CSE-MsgGUID: tDhnn86mRTyLW3acuBtNEw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5246334"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5246334"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 07:22:36 -0800
-X-CSE-ConnectionGUID: aHN5B4WfTS2FAS4fqFH4/w==
-X-CSE-MsgGUID: 0uORO9AbTIid3hNDjfOHNg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14010231"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 07:22:35 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 07:22:34 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 07:22:34 -0800
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.40) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 07:22:34 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DWI7mOfgfywaOiVFoYC05wRhxl+eO2pfFOmz7r9Bzb/ud+ycAUdPH8urqWQVfczFQo9N8SND7LZUqFRnAls4w6+0CkMD7v0D6ddw7lOepDU1Du4kouo3uohQjGxygac8GbjwLJBvPNOqQePPaNXUpdJrgkQMr/z8aAHi/qcgi2wrGg3WjcE6aZhGFTdgPrEwhP9bDmrXn2lFHi4j2LdYN0OQWCLKUhghWWSZFuu+fgHeVFByQr1fdg3uqVyU5AHVRbb42OCeYIpad+QIUaSS0gfJOLTP/lna/WB0es3SWOH8WS4O8fWe5v7P8qzukVCkCSa1ADDlbuwMtX6jWOxD6w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SRyj6Byqyumi0LESxmfsSQcIao/R32kwS9SP/eXwFzo=;
- b=dtkBXyc+d/LhbLpN0osRj9tUdFg4uNiWjAuck5NF4vJUjcR0yLaYTAWVd+JFykKUjdE37g4jrKVK4aXlMZeq66tVnnPOK8e182L6bC3qZhqNkqyT7udD/p1u8Ylp4uK/lkXJGbcxkxtd6g+tt2LlTJWbg7uQzjAJA2POz2qwl8kP+zw1MHkwzhMw6f+S85FEKSDUplzTfrNSPTPx0ujlrZ73H5XGKZynj6Lf+p8ajg8XIlAot4wt+1GS46YfpaVuiSK9CecANABW0dtnBSjnHFi8d85eWmZvhNgoe3Rq3mExfTV8whUYDEDyaX9PbvBtiX4TV2BCkIVZATNPWe2rjw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from LV2PR11MB868673.namprd11.prod.outlook.com
- (2603:10b6:408:422::13) by PH7PR11MB8550.namprd11.prod.outlook.com
- (2603:10b6:510:30c::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 15:22:30 +0000
-Received: from LV2PR11MB868673.namprd11.prod.outlook.com
- ([fe80::5bfd:6afe:a9db:b7de]) by LV2PR11MB868673.namprd11.prod.outlook.com
- ([fe80::5bfd:6afe:a9db:b7de%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 15:22:29 +0000
-Date: Fri, 4 Dec 2026 16:22:12 +0100
-From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-To: Frederick Lawler <fred@cloudflare.com>
-CC: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel
-	<przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
- S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Alexander
- Lobakin" <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer
-	<hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, "Stanislav
- Fomichev" <sdf@fomichev.me>, Michal Kubiak <michal.kubiak@intel.com>, "Jacob
- Keller" <jacob.e.keller@intel.com>, <intel-wired-lan@lists.osuosl.org>,
-	<netdev@vger.kernel.org>, <bpf@vger.kernel.org>,
-	<kernel-team@cloudflare.com>, <stable@vger.kernel.org>
-Subject: Re: [PATCH net] ice: Fix page fault on XDP_PASS skb allocation
- failure
-Message-ID: <axLapClCVubkBxg4@boxer>
-References: <20261202-ice-xdp-fix-upstream-v1-1-31a1d5d26e87@cloudflare.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-ice-xdp-fix-upstream-v1-1-31a1d5d26e87@cloudflare.com>
-X-ClientProxiedBy: TL0P290CA0009.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:5::6)
- To LV2PR11MB868673.namprd11.prod.outlook.com (2603:10b6:408:422::13)
+        d=gmail.com; s=20260707; t=1796397815; x=1797002615; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OvlUr4AhKwHgwT6Ijd/JesOpIUMY7btuqZfWYwGLoNc=;
+        b=L5c6Rs19JGUn+39TDyTbpb7tsGReioYyJF08lAGWg+6nKkvAu0jrfbLD1HWp3YVAdQ
+         DGb6NIV7pMLWuSTutWOU0UpuLbZtCUKh4IYapuj8IBMvtUxl5x8QRBkVYn3UGD0tjQqK
+         VLOUtwZ0S0DXZfUayJiAIberwG8q1n2+pD9noXenx1TsaeW8QHJx41NoPFR+9rNTa47T
+         ypC3MhjkYvXm4NX10RtGZmovEv0YDNFyHqM5gXwM9sGsm2ZHFjcNmAPgb/6bgnoHmYQx
+         oqCex/RDEKYz6LgJnsPoqVB57+VhbBuvACW782a8Hxh4kLo8/PDp9eRXRt2M84ER9cAl
+         exUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796397815; x=1797002615;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OvlUr4AhKwHgwT6Ijd/JesOpIUMY7btuqZfWYwGLoNc=;
+        b=ezgVeSHygxmZxXQUHYUuSYnXjTEaTixqv2K0C+6dxBzbYhZJEQ4+pkHmKj/eYV1XVL
+         9Cxrfs/oR+hXMoM2U/z+oS8lydzYluyTF7toCvaW/4RX9bi8H+OeIUFPBSl86LpHpim1
+         3UQUED23pzpjq9Uq/KFaKpX19C9MvcuKbebfqiD9EIb7t1Gj0zL9FZJq0BAENSV34m3L
+         /mQ9a6cdkVXAl+TGHTS61UcicqFrhaYo+4IzoSJEixo9z5qSXYgPiNCxJqQyPkLRhY29
+         QpIU5T7ci6DnAPOfXZQNzuxVtpooJOcKOUKTusFazAbp8L8iOGb/R0gsLfsJtPy0185x
+         fEeg==
+X-Forwarded-Encrypted: i=1; AL+hErFqdTQdsSAcELgQGh0CBR0l/MCFDZNRfwiFiM87JvevoX9RnKwcqQxPoIvTIX9+RxyJB51I7Kc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8tcYNsYUxVODUItY0QOtZQ6gQ7wwRmr1nTJtPinraYfoFTT5Jb
+	7nv5u5NJewpAJ0SLwugjt9/F+eS5jxDCZCHCawEzwayZSphkToZ+DMMn
+X-Gm-Gg: AZFdTZe7Pt6xqZh1gzW1hVTfqkmAoE5Ib5yQgnJAi1HZInKPP3SVIxKT1y/t1sVwbGs
+	ltY80zrWK9E2n8mzHZ+URU8kpCl+hXYYCQO5at8ijsoEXBJkMSFAi1gHQmPjw50HmFyRYWWJGhT
+	UP61Bg/Qs4gdI4XRqAdyRHW2gKRTwQBDTBOtjKmR1jEZzMeOB9jE2Sy4BVfu/DnTGqPcpSPknbJ
+	Jq4g6rmC8WzPJ2QuJ4cb/N76Ydega2OWj5tDF1nrPbpKmunVeqgbOinvSDtXsRl55brG27dYbqe
+	ipq9a3kkB++XIuRVOVHzFIhuTkO+9FMiND4W2KlFjwzRbVdmI+Ou1/7MpUOSbEBPEeWrLEh7wfI
+	lqfBvMYz+LxgrXgXWHR0/KEM4G92XGL4fHMjtTlhEMqhVwMje4M63PSjeclgqdkbJ56POmMSR23
+	sybvMFO1k2nAHnogKhoLof2XXmucbIaAV03NCf663dCdMJXKdTM7ihPdmHZk4e3TZbWin0r88DR
+	5EZkMZudBhidduHkh39wgGox0B9MjVcR595RAomq+oIrHllAS5EHrfTs9KKXIjBIfaQE+79c6aZ
+	xsmD27uIWeStKTeSoHMtD7dr8dPeuizWjyANSQPyN4GmP4lTkVkNNciTlcMIY/dkwQKERu/FFIg
+	kM0wTv2XxK3G1KlyR+01RrZ0fwtQTxliYtVw=
+X-Received: by 2002:a05:600c:1da5:b0:4bb:9457:3c93 with SMTP id 5b1f17b1804b1-4bbeb6edf23mr52847865e9.2.1796397814449;
+        Fri, 04 Dec 2026 07:23:34 -0800 (PST)
+Received: from pc.tail250202.ts.net ([87.110.86.243])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6fb7casm38234085e9.4.2026.12.04.07.23.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 07:23:33 -0800 (PST)
+From: Janis Edvarts Lacis <janislacis06@gmail.com>
+To: netdev@vger.kernel.org
+Cc: willemdebruijn.kernel@gmail.com,
+	jasowangio@gmail.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	peterpenkov96@gmail.com,
+	maheshb@google.com,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] tun: reject iterators that are not user backed in NAPI frags mode
+Date: Fri,  4 Dec 2026 17:23:03 +0200
+Message-ID: <20261204152303.1731917-1-janislacis06@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -140,144 +104,288 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR11MB868673:EE_|PH7PR11MB8550:EE_
-X-MS-Office365-Filtering-Correlation-Id: febefd38-6d2a-4d90-33f1-08df521a6901
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|18002099003|11063799006|261009223027099003|22082099003|260925021311599003|260925022911599003|260925021911599003|56012099006|10067099003|261026140227099003|261102123227099003|261021121427099003|261022105027099003|261021135927099003|261028144727099003|261021123027099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info: CcgAujOdm+JmOv9HJlTxSTg4Pqp8VSK474/SfSwSUiIOiFIoLKYXs3O72W5IEm7iQQl+cPIBRdT2NiJjdKzWZy/IeNpwwsRLZ6esBEqSH8Nkd1OjEe7hU7tu/z3yOKKJz57WPBA/0Dw8Pern2wHB9HjlLugsB7Ml0vFpwEsqG3UdUDLuIueEZl28Yz+26aI8FBIhl22MM9asHTeVJhVAm+fngxc3nJows3lr3U3p6L5bXYHAut8n9DG+oLoMwdptFQ/zpBHcZkbkuXrHpsfQ7zi/3+arARwFtvmpdS4kB7ttahnn3AYzes3roBHlOx8Oow12wUjpK+W+7zXiWj3Ri0Njq23uWa3py4QpZmsyDIKMg+Yp/8fD7JJIWiKJyuI7jDv60n2vjjvcfL8sabbjiluufyFi93K7lkmv8GGH4V0Ey/M0cLjKY4vwEXL5Zq4VKcV0eGJbKBBnd3beoOlxtlsodhETPecLRIo5GEGcJ7/XijNRPrEdSkf59lrFY7uzLGa9JaTfeJW86wUdRRG1XuHBe5cU7Gicglh1kKfVQSjXSb4ud7dR7FKFYsYCL50MMgiWw5n0wSRqY7UVmXMRVAS39XCkWv1oxnQAcr4w9c8hFuQQG56WQenNpzXXgODpVDM+fol9mVP4jxpScyC0ipKH/Lgcc49oiksN6yGFLDA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR11MB868673.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(18002099003)(11063799006)(261009223027099003)(22082099003)(260925021311599003)(260925022911599003)(260925021911599003)(56012099006)(10067099003)(261026140227099003)(261102123227099003)(261021121427099003)(261022105027099003)(261021135927099003)(261028144727099003)(261021123027099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?OjxPnnB15JU0SVPJtKvxIE3HJgOdH2l4ylfLcsSkFVqdo1Zp9CKENQAmGOXs?=
- =?us-ascii?Q?pbXeJDu4r65md+tKEwZvxWobipLnQ0osQQCYlMRxUxwpZV59ahpeT2kD6CtD?=
- =?us-ascii?Q?n5olrSmnUSIdITCH+Sznidguc9/4F8dCF976nsITiz6neqvYyia79vE8tnd/?=
- =?us-ascii?Q?07gCsL7uG/fE8Y1ZPsBNNgjkzJho51BKsdcyOCgPRx9eYDYFpWZPzKoAAHuP?=
- =?us-ascii?Q?dsivpBT2S9gMnIkZnsOsOcV3lUAM4x5MowSn7uiZgt3aqfAMRrzdn/dTor73?=
- =?us-ascii?Q?7Kwsr7UTyt+I7O6tQNc8T7b+1bVGJKd2nRLx8O4kfpSXJ0sevhbmWuHDquia?=
- =?us-ascii?Q?jypEqT2DxHEU+8ph+TQIN02xMa7tiMjVdmy0iV+2HhSvKG8Puz4yLoC3VbKI?=
- =?us-ascii?Q?U9yXdCuyASsD7c15OIz9VamrXWjHUyF7T7LXFqa5U9D7Fr0Aboj+gsOMJjbd?=
- =?us-ascii?Q?2tUwHX4/j5sum3gannTBmHDDOQaDWsLP2fu3dhCMj+o9lpy8ShH48G0oxx+V?=
- =?us-ascii?Q?su2eh5tTWlGY3qBfBGTzP+3JywsxOsYbJLTHtgQPPU/vv+6qKSZb4Nm/vZ8X?=
- =?us-ascii?Q?nz/RyB32H/hJgDh4zOkUQeri/YujwDqq5UvYPaXnbF5mo6io9z59leFXnUJ4?=
- =?us-ascii?Q?IuR9aJ8BumY2/rXJykGdW5jLWoJfIAIX4atzw4UtkLiGiyvMId6g3mcPdl/D?=
- =?us-ascii?Q?qD/qt70JVBG57+egaliK8h0yc5NG/4ajSmHdoUbwToXPqntWxMoOGzNGtqOu?=
- =?us-ascii?Q?VSi4WM6S7iLWraoWU4Gb5LtFGdG2tzYSpCt7HJued5ygpEx1mNFZGW0/8fYj?=
- =?us-ascii?Q?Q3G1FYl7SLqltT/JX/US1bsZeOptMgQqOBPWAwmPz81F/v5yF+oCzoR1kb2E?=
- =?us-ascii?Q?pWjxASW3uR06cAyJGM1XFtskIDxC3YmPXySTO3hb9a5cvHLCSuwxPbCpV46x?=
- =?us-ascii?Q?j74SGONAQR2KHZH2aLj6jFqAK4tBaASWc+Vc/3g2InHYZWLvKa5jlMXsPkJ2?=
- =?us-ascii?Q?byWd9IBM5+SXuOiXjb3PAMVOVgmKb0QE3QNU2xWkpzTLiskgsfPv/4vJ1jNF?=
- =?us-ascii?Q?RdD7ZICCJxnQ6ctDNYAgagfIk9j+IkOMrP99I1dLWKjAJv0vdUB3Yt86lNIt?=
- =?us-ascii?Q?Rl4ce/592UcE/PMU0+7O2tJZCw0bJ+eJ9LZeXOBTvt3vnrIL48OAN0LFZJKY?=
- =?us-ascii?Q?bhVMeRBh78AtCcVProbTijIyIDi9in957fwE7Wlph01ZF5KskN7Uzl6x4DZI?=
- =?us-ascii?Q?zWeu5YP7jmd53mjUZZNg6FVr/p7TLbFfWkkJhB7FWMMFF1RU0aFJn4vEDyug?=
- =?us-ascii?Q?8WzBqgUSMrMRHYHvJO7lja/pQSzJ9aYC64U9BPk18jDZic0SD/vBiYL4Eky/?=
- =?us-ascii?Q?R844BLFjWzU5xNGItz5adQL1rcxXCARbCLU28YTAf7LvepFPeYgynDf85S0H?=
- =?us-ascii?Q?ud7lf2x29NxzVvzVayxHCKrlTo0Abs0YhvTAKtt7yidNSLoMzeD1gjaPqYlK?=
- =?us-ascii?Q?+10D66VRlaSNZhuD9VNxinkZ/kN2+x7jGKtzx2Yyr+a/saRJORf1sV8VqzSr?=
- =?us-ascii?Q?GQ8WRgF4blFMXp6qnqkTf+TpGa6+4W/7SwNXbu69B6KZKJld1t1HDjBATmzl?=
- =?us-ascii?Q?xcNKeYUbgZJjooGKwfpFImg4GCtxVv4Fxak5bb13FGwh19w5XGOTve7NgcPd?=
- =?us-ascii?Q?x/ot5kjUd5zjM7LudkzJMRU0ob0yIx/88jV2qD/9VXFNcKx/iSXijgDYrayj?=
- =?us-ascii?Q?F8yrnr2h5sXZi/F/C1hgjSHEovUtVUU=3D?=
-X-Exchange-RoutingPolicyChecked: JArYjEpkMX0KbntiS27R/SITLqro0PDyTwxYe2eNDqsuQlb3LJtJNvQuiw+BUlZcJmBpMx8xCbq1w+J+DXJSMvGtAUyprfIWuJvg2MPzatm7VQwlcrWA1S+/hDto4qX0eV8jjtBoQBQXp76DWI61jaCUfKQKrXEs/mczLo74Z9O2cmc0NfzZmD5GEpLEdrql+74ffaH4X1Dtf8w34NgbDzF7c6QIYu8TXurxtYTWqUlM/cN1yCSk+EJWh3otoeD+s3/NmFbMPWkgF1NEUdYUNkge7/T6d+smLmtZsRWi+CsWvCra1M3Q50LxNn7FHwsTdEeFNtLylr3eoAFcuH+QUQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: febefd38-6d2a-4d90-33f1-08df521a6901
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB868673.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 15:22:29.5415
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: o7fNKebAzzjxcR9zK09wz1NE8zOAxnVW+Blz96xrsVFFegKPzj+ErzKxu2JWVYUAs5BjsLRKBk83gtgGgeUr+7gbpxiCHxjWQnOuo6dsowE=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB8550
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 05:01:46PM -0600, Frederick Lawler wrote:
-> In the XDP_PASS receive path, xdp_build_skb_from_buff() can return
-> NULL when it cannot allocate an skb head. ICE currently clears
-> xdp->data before checking for that failure, then passes the buffer to
-> libeth_xdp_return_buff_slow(). The return helper needs xdp->data to
-> find and recycle the page-pool buffer, so the NULL pointer can cause
-> a page fault instead.
-> 
-> Leave xdp->data intact on the failure path so the helper can recycle
-> the buffer; it clears the pointer afterward. On success, clear the
-> pointer only after the skb has taken ownership of the buffer.
-> 
-> Observed on a real machine. Patch not yet tested on a real machine.
+The fragment allocation loop in tun_napi_alloc_frags() assumes that
+the underlying iterator is of type ITER_IOVEC. However, an io_uring
+fixed-buffer write to /dev/net/tun uses an ITER_BVEC iterator, causing
+the loop to interpret bio_vec entries as iovec entries.
 
-Hi Frederick,
-what stopped you from testing?
+This can result in an SKB where the sum of the fragment sizes does
+not match skb->data_len. Consumers relying on skb_frag_size() may
+access uninitialized fragment data, potentially leading to kernel
+memory disclosure. The length mismatch was reproduced using an io_uring
+fixed-buffer write to a TAP device, see the reproducer code below.
 
-Besides, nice finding!
-Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Reject non-user-backed iterators in tun_napi_alloc_frags() with
+-EOPNOTSUPP. Route both early rejection paths through the existing free
+label to release any skb cached in napi->skb.
 
-> 
-> BUG: unable to handle page fault for address: ffc0e085fa000010
-> PGD 0
-> Oops: Oops: 0000 [#1] SMP NOPTI
-> RIP: 0010:libeth_xdp_return_buff_slow+0x33/0x50 [libeth_xdp]
-> Code: 53 48 89 fb f6 47 34 01 74 16 8b 47 30 48 8b 57 18 31 f6 48 8d bc 02 c0 fe ff ff e8 d7 fd ff ff 48 8b 3b e8 bf ed ff ff 31 d2 <48> 8b 78 10 48 89 c6 e8 61 fd ff ff 31 c0 48 89 03 5b e9 a1 3e 5b
-> RSP: 0018:ff80ef514ccb7ba0 EFLAGS: 00010246
-> RAX: ffc0e085fa000000 RBX: ff80ef514ccb7c20 RCX: 0000000000000000
-> RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000080000000
-> RBP: ff80ef514ccb7ca0 R08: 0000000000000246 R09: 0000000000000000
-> R10: ffbe1c5fb6497e01 R11: 0000000000000003 R12: ff4ef6240d34a6a0
-> R13: 0000000000000000 R14: ff4ef62bd9abe400 R15: 0000000000000536
-> FS:  0000000000000000(0000) GS:ff4ef629f203f000(0000) knlGS:0000000000000000
-> CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-> CR2: ffc0e085fa000010 CR3: 00000034082dd004 CR4: 0000000000771ef0
-> PKRU: 55555554
-> Call Trace:
->  <TASK>
->  ice_napi_poll+0xd6f/0xf10 [ice]
->  __napi_poll+0xbf/0x200
->  bpf_trampoline_6442499332+0x79/0x123
->  __napi_poll+0x5/0x200
->  net_rx_action+0x325/0x7c0
->  handle_softirqs+0xd3/0x270
->  run_ksoftirqd+0x25/0x30
->  smpboot_thread_fn+0xf3/0x220
->  kthread+0xfd/0x240
->  ret_from_fork+0x12e/0x190
->  ret_from_fork_asm+0x1a/0x30
->  </TASK>
-> 
-> Fixes: 93f53db9f9dc ("ice: switch to Page Pool")
-> Cc: stable@vger.kernel.org # 6.18+
-> Signed-off-by: Frederick Lawler <fred@cloudflare.com>
-> ---
->  drivers/net/ethernet/intel/ice/ice_txrx.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_txrx.c b/drivers/net/ethernet/intel/ice/ice_txrx.c
-> index 35a480a1e172..a4b7d772e21e 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_txrx.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_txrx.c
-> @@ -1041,7 +1041,6 @@ static int ice_clean_rx_irq(struct ice_rx_ring *rx_ring, int budget)
->  
->  construct_skb:
->  		skb = xdp_build_skb_from_buff(&xdp->base);
-> -		xdp->data = NULL;
->  
->  		/* exit if we failed to retrieve a buffer */
->  		if (!skb) {
-> @@ -1050,6 +1049,8 @@ static int ice_clean_rx_irq(struct ice_rx_ring *rx_ring, int budget)
->  			continue;
->  		}
->  
-> +		xdp->data = NULL;
-> +
->  		vlan_tci = ice_get_vlan_tci(rx_desc);
->  
->  		/* probably a little skewed due to removing CRC */
-> 
-> ---
-> base-commit: c1c39137dcc3134010566ff29a81c93124efa539
-> change-id: 20261202-ice-xdp-fix-upstream-c1c25b0547bd
-> 
-> Best regards,
-> -- 
-> Frederick Lawler <fred@cloudflare.com>
-> 
-> 
+The bug was discovered by looking through patchwork and seeing Willem's
+response to Sashiko's review. Tested on an x86-64 QEMU guest with 4 KiB
+pages.
+
+Fixes: 90e33d459407 ("tun: enable napi_gro_frags() for TUN/TAP driver")
+Cc: stable@vger.kernel.org
+Suggested-by: Willem de Bruijn <willemdebruijn.kernel@gmail.com>
+Link: https://lore.kernel.org/netdev/willemdebruijn.kernel.3587ccd7685e2@gmail.com/
+Signed-off-by: Janis Edvarts Lacis <janislacis06@gmail.com>
+---
+
+v2:
+- Route both early rejection paths through the existing free label
+  to avoid leaking a cached skb.
+- Mention potential kernel memory disclosure in the commit message.
+- Add Cc: stable.
+
+v1: https://lore.kernel.org/netdev/20261129171337.815175-1-janislacis06@gmail.com/
+
+For the reproduction, the following code was added right before the
+tun_napi_alloc_frags() successful return:
+{
+	size_t frag_bytes = 0;
+	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
+    		frag_bytes += skb_frag_size(&skb_shinfo(skb)->frags[i]);
+	printk("bvec=%d len=%u data_len=%u frag_bytes=%zu\n",
+        	iov_iter_is_bvec(it), skb->len, skb->data_len,
+        	frag_bytes);
+}
+
+The output in dmesg was:
+[   31.723287] bvec=1 len=5042 data_len=946 frag_bytes=4096
+
+The reproducer program prints 'written: 5042'
+
+Compile the reproducer with :
+    cc poc.c -o poc -luring
+
+======BEGIN poc.c======
+#define _GNU_SOURCE
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <netinet/udp.h>
+#include <arpa/inet.h>
+#include <unistd.h>
+#include <net/if.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <sys/mman.h>
+#include <sys/socket.h>
+#include <sys/syscall.h>
+#include <sys/uio.h>
+
+#include <liburing.h>
+#include <linux/if.h>
+#include <linux/if_tun.h>
+
+// assumes that one page is 4kb
+#define PACKET_PAYLOAD_SIZE 5000
+#define UDP_HDR_SIZE 8
+
+struct packet_iphdr {
+    uint32_t source_addr;
+    uint32_t dest_addr;
+    uint8_t zeros;
+    uint8_t prot;
+    uint16_t length;
+};
+
+static void die(const char *s)
+{
+	perror(s);
+	exit(EXIT_FAILURE);
+}
+
+int setup_tap(char *dev)
+{
+        int fd = open("/dev/net/tun", O_RDWR);
+        if (fd < 0)
+            return -1;
+
+        struct ifreq ifr = {0};
+        ifr.ifr_flags = IFF_TAP | IFF_NAPI | IFF_NAPI_FRAGS | IFF_NO_PI;
+
+        if (*dev)
+            strcpy(ifr.ifr_name, dev);
+
+        int err = ioctl(fd, TUNSETIFF, (void *) &ifr);
+        if (err < 0) {
+            close(fd);
+            return err;
+        }
+
+        strcpy(dev, ifr.ifr_name);
+
+        int s = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
+        if (s < 0)
+	        die("socket");
+
+        memset(&ifr, 0, sizeof(ifr));
+        strcpy(ifr.ifr_name, dev);
+	ifr.ifr_mtu = 9000;
+
+	if (ioctl(s, SIOCSIFMTU, &ifr) < 0)
+		die("SIOCSIFMTU");
+
+	if (ioctl(s, SIOCGIFFLAGS, &ifr) < 0)
+		die("SIOCGIFFLAGS");
+
+	ifr.ifr_flags |= IFF_UP;
+
+	if (ioctl(s, SIOCSIFFLAGS, &ifr) < 0)
+		die("SIOCSIFFLAGS");
+
+	close(s);
+
+    return fd;
+}
+
+static void put_be16(uint8_t *p, uint16_t value)
+{
+	p[0] = value >> 8;
+	p[1] = value & 0xff;
+}
+
+static uint16_t ipv4_checksum(const uint8_t *ip)
+{
+	uint32_t sum = 0;
+
+	for (size_t i = 0; i < 20; i += 2)
+		sum += ((uint16_t)ip[i] << 8) | ip[i + 1];
+
+	while (sum >> 16)
+		sum = (sum & 0xffff) + (sum >> 16);
+
+	return (uint16_t)~sum;
+}
+
+static ssize_t build_udp_packet(uint8_t *frame)
+{
+	enum { ETH_LEN = 14, IP_LEN = 20, UDP_LEN = 8, ETH_MIN = 60 };
+	const uint8_t src_mac[6] = {0}, dst_mac[6] = {0};
+	size_t udp_len, ip_len, frame_len;
+	struct sockaddr_in src_ip, dst_ip;
+	uint16_t src_port = 12345;
+	uint16_t dst_port = 12345;
+	uint8_t *ip, *udp;
+
+        if (inet_pton(AF_INET, "192.0.2.1", &src_ip.sin_addr) != 1) {
+            perror("inet_pton(src)");
+            return -1;
+        }
+
+        if (inet_pton(AF_INET, "192.0.2.2", &dst_ip.sin_addr) != 1) {
+            perror("inet_pton(dst)");
+            return -1;
+        }
+
+	udp_len = UDP_LEN + PACKET_PAYLOAD_SIZE ;
+	ip_len = IP_LEN + udp_len;
+	frame_len = ETH_LEN + ip_len;
+	if (frame_len < ETH_MIN)
+		frame_len = ETH_MIN;
+
+	memset(frame, 0, frame_len);
+	memcpy(frame, dst_mac, 6);
+	memcpy(frame + 6, src_mac, 6);
+	put_be16(frame + 12, 0x0800);
+
+	ip = frame + ETH_LEN;
+	ip[0] = 0x45;
+	put_be16(ip + 2, ip_len);
+	ip[8] = 64;
+	ip[9] = IPPROTO_UDP;
+	memcpy(ip + 12, &src_ip.sin_addr, 4);
+	memcpy(ip + 16, &dst_ip.sin_addr, 4);
+	put_be16(ip + 10, ipv4_checksum(ip));
+
+	udp = ip + IP_LEN;
+	put_be16(udp, src_port);
+	put_be16(udp + 2, dst_port);
+	put_be16(udp + 4, udp_len);
+
+	return (ssize_t)frame_len;
+}
+
+int main()
+{
+    char dev_name[IFNAMSIZ] = "tun0";
+    struct io_uring_sqe *sqe;
+    struct io_uring_cqe *cqe;
+    struct io_uring ring;
+    uint8_t *packet;
+    struct iovec iov;
+    int packet_size;
+    int tap_fd;
+
+    tap_fd = setup_tap(dev_name);
+    if (tap_fd < 0)
+        die("setup_tap");
+
+    if (posix_memalign((void **)&packet, 4096, 8192)) {
+		fprintf(stderr, "posix_memalign failed\n");
+		return EXIT_FAILURE;
+	}
+
+    packet_size = build_udp_packet(packet);
+    if (packet_size < 0)
+        die("build_udp_packet");
+
+    io_uring_queue_init(1, &ring, 0);
+    sqe = io_uring_get_sqe(&ring);
+
+	iov = (struct iovec){
+		.iov_base = packet,
+		.iov_len = 8192,
+	};
+    io_uring_register_buffers(&ring, &iov, 1);
+    io_uring_prep_write_fixed(sqe, tap_fd, packet, packet_size, 0, 0);
+    io_uring_sqe_set_data(sqe, dev_name);  // use dev_name, does not matter
+    io_uring_submit(&ring);
+
+    // get response
+    if (io_uring_wait_cqe(&ring, &cqe) < 0)
+        die("io_uring_wait_cqe");
+    if (cqe->res < 0) {
+        errno = -cqe->res;
+        perror("io_uring_wait_cqe()->res");
+        die("");
+    }
+
+    printf("written: %d\n", cqe->res);
+
+    io_uring_cqe_seen(&ring, cqe);
+    return 0;
+}
+======END poc.c========
+---
+ drivers/net/tun.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index ae05b1e58aba..f0e254a194c8 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -1502,9 +1502,16 @@ static struct sk_buff *tun_napi_alloc_frags(struct tun_file *tfile,
+ 	int err;
+ 	int i;
+ 
++	if (unlikely(!user_backed_iter(it))) {
++		err = -EOPNOTSUPP;
++		goto free;
++	}
++
+ 	if (it->nr_segs > MAX_SKB_FRAGS + 1 ||
+-	    len > (ETH_MAX_MTU - NET_SKB_PAD - NET_IP_ALIGN))
+-		return ERR_PTR(-EMSGSIZE);
++	    len > (ETH_MAX_MTU - NET_SKB_PAD - NET_IP_ALIGN)) {
++		err = -EMSGSIZE;
++		goto free;
++	}
+ 
+ 	local_bh_disable();
+ 	skb = napi_get_frags(&tfile->napi);
+-- 
+2.43.0
+
