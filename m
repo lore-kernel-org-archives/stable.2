@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380776;
-	b=AtD3s8mCgjcgREQ3dNJvaM+8p2LLn2PB5nJjw9s8iwPwh2mwz4yXD5+EsZnZqNEeP9I1
-	 MkfBZSwThvxpBBVzYgKppNd6B0JoQGk4JiC446BETHyDFPIVA1mv1NfZEk2xVZAZM0rEo
-	 uC03vcF9N69aCjSSpUmfqEl8joQDtTz0QNFyb7VK1cvgPuLSqQt4jSfYD2OyuktAGtF8n
-	 8rKX6RFWEwFX9v0N4EMawP3DCqkKFS21rWP3BiTZwPZPO25kAqb1zx574jDqYrKn+eYsR
-	 AoMwloGNU97rBJIfWLpo9N6HgC4ecUJbcgGn73TdY49SoSClwU4sLWzVZr2FOKab+9A==
+	t=1796380783;
+	b=m2WbQUbCBYaPlvEoVMNn4YlKS44m7QuSnBQYuDgEFc/Xk0s0fXczLnFXxbABK8sRe0OG
+	 AXCxVI7GAsUzjVN4GWpnlAbpw5iTPFLHiHaFZxQHE7SbH1rAk30r8vgvOijlPr32JW27N
+	 uPscYFURLIe3piZ/Cyao3mxcDAS9IBcboLi1wXdoPTI3Olc7OXvS0/HDOZsKN0eBRGvb5
+	 MzPJym+RbXGUM+4y9KDkJ+fsjnPgwmZryWb+skxwCH59jnf/99dritnUDiLKHgApqA1HE
+	 U0fI+mHr+Kn01X8s7QwlAhxPfsDbhFv/7KeRzFcnRteRgqpHj6A7NQ/eubVV8A9TioQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380776;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380783;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fD51LM+orGoO4sxr2ZakRfvBeMfsHlOKwylrLbQqw3Q=;
-	b=xwzOhOpqgE2fUU2RkzcH+c8QgY+SjEmtz4S1Xvd8Wao8PCRzBmDzYCUInyeCzM30WD/v
-	 9ATnfFcDEzhljAcuuZ6cX7XlawJI3cSZ2VXw9uDjg+UfKrdMUqmFJb51Hq9hLxuHDj0AF
-	 j3vKD0p4xrCh760QcIEjtd1hDbrZMAUjb0M1Kky4RvD7gNx2Ovds8YSYjHtH720+AYY1X
-	 kX0Ze6NOPst86/y94mYF8iM2i62CgPk+UNEl+Qqhw9NirKN24DA7G65UVHAAFFRm0fY3t
-	 hR2HKX1qBGptLR77WBBaALrwjlDmmyQsrkYYg4Vmn0pBjfsArTWR2QBPk29zZBRrIyA==
+	bh=zvjXyBDsDBihG0m9S2a0PvKgF2/C+U3Pq6cxI8gkWys=;
+	b=g5a9GHndgvlSyNWRW3CBnCUEwpcRXyNbxU79Twcz/2CAy2RnP/IkuvaoFlN2XW7Xp/AT
+	 LrPOzJrgb1dubLpR7soZIdc5TargpJEdhysblCVrwBTWQ1xy5cJ5rcqgR0gfjtV3Xwvf/
+	 vlMxtBgA/TFdAtZ6j1QpPawXO9Wy79e1Th/Mc3vXaWvTOHXKIZNlDamWhB7h6pXItiVwF
+	 495C1q5IokD1cPfUcgainf/gk+5HICWgwVlSP1kHL1wWPvXmyjfjjBE6PrFxd1y9ze6oL
+	 VJ5gITJJlC5UCvnDTcNLTUtfVNUI/yq96B6/508DgfgZSmaWREETOADKIQRVfDqckKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wS/dLzjd";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=esSKsjFw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCCD0606A322;
-	Fri,  4 Dec 2026 10:39:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACBAC606A68C;
+	Fri,  4 Dec 2026 10:39:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wS/dLzjd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52CCE1F00897;
-	Fri,  4 Dec 2026 10:39:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=esSKsjFw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29A8D1F0092C;
+	Fri,  4 Dec 2026 10:39:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380776;
-	bh=fD51LM+orGoO4sxr2ZakRfvBeMfsHlOKwylrLbQqw3Q=;
+	s=korg; t=1796380783;
+	bh=zvjXyBDsDBihG0m9S2a0PvKgF2/C+U3Pq6cxI8gkWys=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wS/dLzjdexFYrREdnhvEok9AEOhGog92hw+PNQPQU45qJd6G2pxREqr7z41jdIPFp
-	 PbQw8GXz/SfYpR3kRKm0t9aB2ZAV5Lfhr7t+jR1Ap7cT4vx6huyVNB/H4b4GYGMxgy
-	 K4wxgYAevY2L6ioJ5mc22sC6SKFpFteJBjiPH5YA=
+	b=esSKsjFwxw8NbNuNXtjyqIf2Pp3LWKbbtrJXB24QO/NxWgrbeuDVNLO+2fmpthphU
+	 9tCVLTd5IiYxDjvk3oLfqeWDi5m6gv6UbxRhMdO+o6LJq/ucXnhc8BJZvffCyPmG99
+	 chiZjXnsmFlXbLIhI4GTrKxKvmb0hJAxvSTEmnLs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Zack Rusin <zack.rusin@broadcom.com>,
-	Ian Forbes <ian.forbes@broadcom.com>,
-	Zero Day Initiative <zdi-disclosures@trendmicro.com>
-Subject: [PATCH 7.3 420/742] drm/vmwgfx: validate backup buffer size in command buffer processing
-Date: Fri,  4 Dec 2026 19:04:44 +0900
-Message-ID: <20261204100646.262827336@linuxfoundation.org>
+	Maaz Mombasawala <maaz.mombasawala@broadcom.com>,
+	fausten <yunfeng.li.nb@gmail.com>
+Subject: [PATCH 7.3 423/742] drm/vmwgfx: validate the framebuffer selected for cursor updates
+Date: Fri,  4 Dec 2026 19:04:47 +0900
+Message-ID: <20261204100646.338809344@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,82 +70,149 @@ Content-Transfer-Encoding: 8bit
 
 From: Zack Rusin <zack.rusin@broadcom.com>
 
-commit c1e6267b9dd3e04f9dc29e500414cc4fc237dec1 upstream.
+commit d6263d9bfa931dfc7e0dd922a6ee52b5535caa74 upstream.
 
-vmw_cmd_res_switch_backup lets userspace bind an arbitrary MOB to a
-resource without checking that the MOB is large enough for the resource's
-guest_memory_size. The dirty-tracking bitmap is allocated based on the
-MOB size, but later accessed using the (larger) surface size, causing an
-out-of-bounds write in the bitmap that corrupts adjacent slab memory.
+Cursor atomic checks select an update path and look up surfaces through
+vps->uo. That object is copied from the previous plane state and is only
+replaced with the new framebuffer's object in prepare_fb(). Switching
+between snooped surfaces and buffer objects therefore applies the old
+framebuffer's cursor limits to the new image.
 
-Add a check that backup_offset + res->guest_memory_size does not exceed
-the buffer size before allowing the backup switch.
+KMS clients can also submit a guest-backed surface without a backing BO.
+The check accepts it, but the MOB update later copies from a NULL source.
+Zero-sized MOB images pass the check as well, then fail preparation when
+mapping zero pages, so TEST_ONLY accepts a commit that cannot succeed.
 
-DX shaders and stream outputs never set guest_memory_size, and both were
-allocated with kmalloc(), so the check would read uninitialized memory for
-SVGA_3D_CMD_DX_BIND_SHADER and SVGA_3D_CMD_DX_BIND_STREAMOUTPUT and could
-reject valid binds. Allocate both with kzalloc() so their
-guest_memory_size is 0 and the check only bounds the offset.
+Resolve the user object directly from the selected framebuffer in both
+validation and preparation. Apply the matching cursor limits, reject
+zero dimensions and require a backing BO for GB-only and MOB images.
+Recheck the backing BO in preparation before mapping it, while keeping
+snooped surfaces independent of a BO mapping.
 
-Fixes: a97e21923b42 ("drm/vmwgfx: Hook up guest-backed surfaces")
+Fixes: 965544150d1c ("drm/vmwgfx: Refactor cursor handling")
 Cc: stable@vger.kernel.org
-Reported-by: Zero Day Initiative <zdi-disclosures@trendmicro.com> # ZDI-CAN-34068
-Closes: https://lore.kernel.org/all/BYAPR01MB38301CFC012E873340F77E3D80662@BYAPR01MB3830.prod.exchangelabs.com/
+Assisted-by: LLM
 Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Reviewed-by: Ian Forbes <ian.forbes@broadcom.com>
-Link: https://patch.msgid.link/20261027031533.2241918-1-zack.rusin@broadcom.com
+Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
+Tested-by: fausten <yunfeng.li.nb@gmail.com>
+Link: https://patch.msgid.link/20261027211729.646988-6-zack.rusin@broadcom.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c      |    8 ++++++++
- drivers/gpu/drm/vmwgfx/vmwgfx_shader.c       |    2 +-
- drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c |    2 +-
- 3 files changed, 10 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c |   59 +++++++++++++++++++--------
+ 1 file changed, 42 insertions(+), 17 deletions(-)
 
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-@@ -1718,6 +1718,7 @@ static int vmw_cmd_res_switch_backup(str
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c
+@@ -89,10 +89,26 @@ vmw_cursor_plane_update_legacy(struct vm
+ 	}
+ }
+ 
++static struct vmw_user_object
++vmw_cursor_plane_user_object(struct drm_framebuffer *fb)
++{
++	struct vmw_user_object uo = { 0 };
++
++	if (!fb)
++		return uo;
++
++	if (vmw_framebuffer_to_vfb(fb)->bo)
++		uo.buffer = vmw_framebuffer_to_vfbd(fb)->buffer;
++	else
++		uo = vmw_framebuffer_to_vfbs(fb)->uo;
++
++	return uo;
++}
++
+ static enum vmw_cursor_update_type
+-vmw_cursor_update_type(struct vmw_private *vmw, struct vmw_plane_state *vps)
++vmw_cursor_update_type(struct vmw_private *vmw, struct vmw_user_object *uo)
  {
- 	struct vmw_bo *vbo;
- 	void *info;
-+	u64 end;
- 	int ret;
+-	struct vmw_surface *surface = vmw_user_object_surface(&vps->uo);
++	struct vmw_surface *surface = vmw_user_object_surface(uo);
  
- 	info = vmw_execbuf_info_from_res(sw_context, res);
-@@ -1728,6 +1729,13 @@ static int vmw_cmd_res_switch_backup(str
- 	if (ret)
- 		return ret;
+ 	if (surface && surface->snooper.image)
+ 		return VMW_CURSOR_UPDATE_LEGACY;
+@@ -649,17 +665,10 @@ int vmw_cursor_plane_prepare_fb(struct d
+ 	if (!vmw_user_object_is_null(&vps->uo))
+ 		vmw_user_object_unref(&vps->uo);
  
-+	if (check_add_overflow((u64)backup_offset,
-+			       (u64)res->guest_memory_size, &end) ||
-+	    end > vbo->tbo.base.size) {
-+		VMW_DEBUG_USER("Backup buffer too small for resource.\n");
+-	if (fb) {
+-		if (vmw_framebuffer_to_vfb(fb)->bo) {
+-			vps->uo.buffer = vmw_framebuffer_to_vfbd(fb)->buffer;
+-			vps->uo.surface = NULL;
+-		} else {
+-			memcpy(&vps->uo, &vmw_framebuffer_to_vfbs(fb)->uo, sizeof(vps->uo));
+-		}
+-		vmw_user_object_ref(&vps->uo);
+-	}
++	vps->uo = vmw_cursor_plane_user_object(fb);
++	vmw_user_object_ref(&vps->uo);
+ 
+-	vps->cursor.update_type = vmw_cursor_update_type(vmw, vps);
++	vps->cursor.update_type = vmw_cursor_update_type(vmw, &vps->uo);
+ 	switch (vps->cursor.update_type) {
+ 	case VMW_CURSOR_UPDATE_LEGACY:
+ 		surface = vmw_user_object_surface(&vps->uo);
+@@ -669,6 +678,9 @@ int vmw_cursor_plane_prepare_fb(struct d
+ 	case VMW_CURSOR_UPDATE_GB_ONLY:
+ 	case VMW_CURSOR_UPDATE_MOB: {
+ 		bo = vmw_user_object_buffer(&vps->uo);
++		if (fb && !bo)
++			return -EINVAL;
++
+ 		if (bo) {
+ 			struct ttm_operation_ctx ctx = { false, false };
+ 			size_t size = (size_t)new_state->crtc_w *
+@@ -751,7 +763,7 @@ int vmw_cursor_plane_atomic_check(struct
+ 	int ret = 0;
+ 	struct drm_crtc_state *crtc_state = NULL;
+ 	struct vmw_surface *surface = NULL;
+-	struct vmw_plane_state *vps = vmw_plane_state_to_vps(new_state);
++	struct vmw_user_object uo;
+ 	enum vmw_cursor_update_type update_type;
+ 	struct drm_framebuffer *fb = new_state->fb;
+ 
+@@ -770,7 +782,21 @@ int vmw_cursor_plane_atomic_check(struct
+ 	if (!fb)
+ 		return 0;
+ 
+-	update_type = vmw_cursor_update_type(vmw, vps);
++	if (!new_state->crtc_w || !new_state->crtc_h) {
++		drm_dbg_kms(&vmw->drm,
++			    "Cursor dimensions (%u, %u) must be nonzero\n",
++			    new_state->crtc_w, new_state->crtc_h);
 +		return -EINVAL;
 +	}
 +
- 	vmw_validation_res_switch_backup(sw_context->ctx, info, vbo,
- 					 backup_offset);
- 	return 0;
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
-@@ -597,7 +597,7 @@ int vmw_dx_shader_add(struct vmw_cmdbuf_
- 	if (!vmw_shader_id_ok(user_key, shader_type))
- 		return -EINVAL;
++	/* The duplicated plane state's user object still belongs to the old FB. */
++	uo = vmw_cursor_plane_user_object(fb);
++	update_type = vmw_cursor_update_type(vmw, &uo);
++	if ((update_type == VMW_CURSOR_UPDATE_GB_ONLY ||
++	     update_type == VMW_CURSOR_UPDATE_MOB) &&
++	    !vmw_user_object_buffer(&uo))
++		return -EINVAL;
++
+ 	if (update_type == VMW_CURSOR_UPDATE_LEGACY) {
+ 		if (new_state->crtc_w != VMW_CURSOR_SNOOP_WIDTH ||
+ 		    new_state->crtc_h != VMW_CURSOR_SNOOP_HEIGHT) {
+@@ -779,7 +805,7 @@ int vmw_cursor_plane_atomic_check(struct
+ 				 new_state->crtc_w, new_state->crtc_h);
+ 			return -EINVAL;
+ 		}
+-		surface = vmw_user_object_surface(&vps->uo);
++		surface = vmw_user_object_surface(&uo);
+ 		if (!surface || !surface->snooper.image) {
+ 			drm_warn(&vmw->drm,
+ 				 "surface not suitable for cursor\n");
+@@ -796,8 +822,7 @@ int vmw_cursor_plane_atomic_check(struct
+ 					 SVGA_CB_MAX_COMMAND_SIZE -
+ 					 sizeof(struct vmw_svga_fifo_cmd_define_cursor));
  
--	shader = kmalloc_obj(*shader);
-+	shader = kzalloc_obj(*shader);
- 	if (!shader) {
- 		return -ENOMEM;
- 	}
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
-@@ -284,7 +284,7 @@ int vmw_dx_streamoutput_add(struct vmw_c
- 	struct vmw_private *dev_priv = ctx->dev_priv;
- 	int ret;
- 
--	so = kmalloc_obj(*so);
-+	so = kzalloc_obj(*so);
- 	if (!so) {
- 		return -ENOMEM;
- 	}
+-		if (!new_state->crtc_w || !new_state->crtc_h ||
+-		    new_state->crtc_w > SVGA_MAX_CURSOR_CMD_DIMENSION ||
++		if (new_state->crtc_w > SVGA_MAX_CURSOR_CMD_DIMENSION ||
+ 		    new_state->crtc_h > SVGA_MAX_CURSOR_CMD_DIMENSION ||
+ 		    image_size > max_size) {
+ 			drm_dbg_kms(&vmw->drm,
 
 
