@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796359172;
-	b=f613zFWO7OxQtns1k0WptiW+xAQN2QxZhL0Mva8avHZZQFARcmPqx2dt2Caj6nrdWepA
-	 y/gelnnOXm3IHhKw0mgEuW5xxltmSnjLQNJxlQyi7YSENBdWjRZMS0Cm+LUmEgm2sBuq6
-	 qsGTWU1MOsZgRJN25Nn7QuhKHpa5MPYmedMrOU85DXB0wSbP74IgyLQ3UwfOXiESffr7t
-	 +SrvPxaZYYI+y/EW6AN8gXhS126vdwBc9dE6ad6OQSryh/ZPVkmlOBXqdMHzq+iYWdixK
-	 GbkOLvkTwopOqmfgrvqjOU59zy3PG1zZEOJFkhAcCiL8numejCAYeYwSWUvmK/34YRQ==
+	t=1796359385;
+	b=hXFhlUPJT/lJqetaA+9iMSoFaQ9rbMo7WBnHaguAPdhQDLZJHxQsD9BzIcUp2TqQJy0U
+	 U+NAjAjURBA4Fc36N+0/hCSZ3TL5BaGhmQV6VXB4DZCBeHHiWxXgPNDOuzntbrbBxElNs
+	 /5216PTZ6P37eq9by1VnYa6vdiHZwUWfZ54Pdl2jBs9tq/zwvZwagn3J/Eklxvx5WcQ+O
+	 Dipi3k4K7fnfEpMLzoi6xwqk2HSY5s46MR6myEJyDiwvGyuS3H/aWnZxaRWjlaChQEJYi
+	 H6BeaPgJ8LJOVrKRJMYIERDfhqH2i4SOUhcMYEFrAnLDbxJ/NRllqepurAf1vFEC4bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359385;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6QvX8UzMdSL4QbYi/gKMRJvS16eYPWwdbYC71n0SMvE=;
-	b=Oah7pnugnGY6QTN0U7Jv7kF5MP3UvOYbst60ww6GYzY2tTvgPw1UCMqoD+fB3TPRysMo
-	 dXxXAhsAKfag2ysP2aVx+tDmX7neJG3IrxjT5/lgCGjfvvuUFqJC2s9ApQUKqJMrfG2wj
-	 TB3SHDPrBL1GtaNaMrurA6sJwgHMOfaH4I19jsx7HlVfH/W57+QIWbiASmc+aBJiVMjGH
-	 hlYmloleoKMDL27WCzDWIgOCHE1+3zj7mYgz5cG88yW9el0gGVjqML7SKeqe6z5UHjou8
-	 FiQ/TpSV8lMsehsk07B+kmR5QX8CytiKtKZZFppFy8TaG8SqRj5d0W4jF74o7F41tHw==
+	bh=Zeeyjxy1LLUBVCu52CxeRT5JHXNjGXRFvcK869ZVRok=;
+	b=hNEeelTkyOhKC9eT9Mz5J3Sqkvx/cePRzRHrCtdbDoRzh881DH+1K/PTQWFcbSBF6QIh
+	 VbKy7xAk0zt5maT5dyfexT5sv+CoRL2Jo99jjchCABWCnm9BqAgKhGYRO0DGocAWzo3YW
+	 PkukIVG3z+iMSNorPasL+dfuJd7VoWo0FtjvZTiTzNtojUPRK+7xKh9HLSbozhrmzN/ch
+	 3Iuf5ZSrDRxWqG/43vzMUVQIm8nAzbk+JXuIA6s+lsw5ImkzevA0uBKgijHhTexalzhWH
+	 C8VldSL/RjG8Lt8yxr7Tw1SLLeu8HYDoX4YfPJ7bDPp7qhFWLXlfrMBiLXCdXe8+z4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrT4nC+D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n5EF72NA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BECF606A682
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:39:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B121F606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:43:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrT4nC+D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 515451F000C2;
-	Fri,  4 Dec 2026 04:39:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n5EF72NA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B761E1F000CE;
+	Fri,  4 Dec 2026 04:43:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796359171;
-	bh=6QvX8UzMdSL4QbYi/gKMRJvS16eYPWwdbYC71n0SMvE=;
+	s=k20260515; t=1796359385;
+	bh=Zeeyjxy1LLUBVCu52CxeRT5JHXNjGXRFvcK869ZVRok=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jrT4nC+DrEgdQ4JCJQ4xX9qlN6dgf3vwxd8bk1J1j4AiHdMKWlmUGS1R19GUON+23
-	 7gJUE3UTtUoPOwyAhpKRVcfEMitf2qsppVwlGceB365M1hY50BBeUQGqEz9S0Le8s+
-	 Nlimd3woQTMfes3LOAwYaTOHQ04OGTsfXHuNNPyiAJ72/Zg8obm+TNx5wuDPIGQHu/
-	 PLrkSKRUVrenAT2OwPC8lD4IO8ifRKXXzI+fH4XlOLwyZXtzcK3tSHc7D5HyLHQr1z
-	 URnwNSrokqK8Jjn2Ihf+FL8J07/nMb7sMKC72JC8SAmz/Jj9JwYOHrUvWX4/rLSg1Q
-	 dr+eanPjXrSzw==
+	b=n5EF72NAmwTWSdZjvzjo0DQ7lIFuiiWr2J/PcPrbi8+SOLL8Rdhb0li7l++5SjMLp
+	 BIomtUJ9bWdB1ZO7eoEXMyxfbUVzGDD36VR/rd94N+An+/JOyqczSxNTWagVMij/vv
+	 SkL2JADSuP6wUKKisAjiLFjDL9B7GOyc5PrUF1BUp6WXenoztbXGF4LOieo4PeLwZv
+	 0ijTYlnISWOLFq+7c7LyVzwDlzr8BUPnoyC8j029IdL7slTdX3wvsKdNmkPNDlzU27
+	 rD5q0eNWboTAap3vKUTH64I9cjTT+PDTL5OtU5U8t3tnehVCPWes6JS0pwkgk+O3lI
+	 lIam1J+DHGA8A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
 	Paul Walmsley <pjw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] riscv: mm: reserve the DTB before scanning reserved memory
-Date: Thu,  3 Dec 2026 23:39:30 -0500
-Message-ID: <20261204043903.2642319-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] riscv: mm: reserve the DTB before scanning reserved memory
+Date: Thu,  3 Dec 2026 23:43:03 -0500
+Message-ID: <20261204044252.2650959-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120230-stroller-atypical-3eb0@gregkh>
-References: <2026120230-stroller-atypical-3eb0@gregkh>
+In-Reply-To: <2026120231-unchain-virus-1036@gregkh>
+References: <2026120231-unchain-virus-1036@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,17 +80,17 @@ Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Link: https://patch.msgid.link/20261104104604.3370384-1-m.szyprowski@samsung.com
 Cc: stable@vger.kernel.org
 Signed-off-by: Paul Walmsley <pjw@kernel.org>
-[ sashal: adjusted context in setup_bootmem(): the call is placed after the DTB memblock_reserve and before dma_contiguous_reserve(), since the surrounding code differs here. ]
+[ sashal: adjusted context: the early_init_fdt_scan_reserved_mem() call is placed after the DTB memblock_reserve, directly before dma_contiguous_reserve(), since the backport lacks the upstream trailing context. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  arch/riscv/mm/init.c | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/arch/riscv/mm/init.c b/arch/riscv/mm/init.c
-index e52f7dabb370c..b19df2a592c9e 100644
+index 70d06dfa2a868..64750fb2f091d 100644
 --- a/arch/riscv/mm/init.c
 +++ b/arch/riscv/mm/init.c
-@@ -298,13 +298,6 @@ static void __init setup_bootmem(void)
+@@ -281,13 +281,6 @@ static void __init setup_bootmem(void)
  
  	reserve_initrd_mem();
  
@@ -104,7 +104,7 @@ index e52f7dabb370c..b19df2a592c9e 100644
  	/*
  	 * If DTB is built in, no need to reserve its memblock.
  	 * Otherwise, do reserve it but avoid using
-@@ -314,6 +307,13 @@ static void __init setup_bootmem(void)
+@@ -297,6 +290,13 @@ static void __init setup_bootmem(void)
  	if (!IS_ENABLED(CONFIG_BUILTIN_DTB))
  		memblock_reserve(dtb_early_pa, fdt_totalsize(dtb_early_va));
  
