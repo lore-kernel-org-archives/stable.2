@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796362495;
-	b=kWvggkIpU6qnnJ9GJjLTZCt87L82pvoR4YHo2C39oLV9HXfkDDhLCecuLYtxO23bYNDc
-	 LTwDcwShvRvXZK0EvePZzXeXGqfy7r5ynbI3jAWBOlF6GhavMdlexpBkpWlYek28kwssH
-	 AalmZfgk38WPuC6nHsBc+4JDplCQg9qu9W8nssXRwo/JXdBhTteTLP6HpjKJJk7C3tmCp
-	 e0Y/fZGKeDZBV/o6+wavAI/gAp5vFiLsGedwh0c4J0zP3ux5ZBzrvJS7l0pcOkIpp+HVd
-	 LB+5WDwxtyuv/4B6xxPYYMaayOcQK4lOnqdqqXGUAjd4eG+LLHZAgwG2IwnSPmQiQNA==
+	t=1796362665;
+	b=m8hNum54dxryEN30X1B54bzKy+eDNqmegc46kmLJ8lP2bhbQFf/LbZSogDPziLG8814B
+	 BabONMKIqSyNuXnmBp5C3PKYwRgisqGER4yBe1YKEfL99BrFOVq+26/OUbqncAaD0DO/r
+	 3AF3kowzeqsXjCsiJAJOIlCqyA2RPRkVh+KgXZkGtCkLN+eKyTB2y4h8S85fxFVNxZ8aF
+	 iVOV+38SBuQa9WuTFXwMXmE2bIBwJHWP3ciXrcx6E3cH5+idsg7a2Kyxj7pjBlkRd59vi
+	 QCJbMG4avNcWy15SEb9ocqK0obpzfo4ZlanuWgqX10bSW4eqR8eJlIRj4Jr01u3mdBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796362495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796362665;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=OVkcdJRqwnkC2orWmtzB2kyJy0GTxpzOCWQESlGzI3I=;
-	b=AjscTFD0mk6LFfEvw8PPRbVrGdf0OhhiGAnx5uSyqblN07ePAECRK9DxAsgzrLqtItvF
-	 fJ7ArrAxql67zr0U7p6mno9QY+WnxR88quh+37oW0uCrFS60uD1OkEu0HV7nJ4rQZBUWu
-	 KJvAF2gcjBNUGev0FQ0bf6lF0TCluD/Xf2jhmmL4+YPTUyD7b61yGp4qJdpalWAvkXvNq
-	 qsiXgMM7h7N3xdWcMrNE4gsDi1i80/xGPWTzf1t5RcZXjpJhczIUToggBa+d0faMbmwkW
-	 s8lMsQVPYTK5iW3ReCRo5yGZ9YEACnRXw0wRzdXmenfWsAUDVjWdt7zFWPdfxYKjH7w==
+	bh=lBtfI5SOX+V3HbgudkD5RADA0jBkjXcissQHM/73An8=;
+	b=Lno5JRofzUr/GBdwETMwdabFP4f79fYT6TrkocrGJBC3hjivd5jl9wJvJYY+40/kne0E
+	 BDFBehNSHq9bGY3t9OXjbDRezXXd6tUzu6HCeJ4jyB0l3/j60lAVUWo6rDmsB6LuoD+LT
+	 RA/atdRyhG9UJ29Oy4NHmf+hbGlhDtGHDiS5X8qTWOmiHa1AQ+fqYsyPpSbU//pIdUqOZ
+	 fJNduxIIhvsBpzt2johDoxBbimpgP+TMZ9GwGA5pElSNRwHqARuAtuHFh2CQQBGD/NEOi
+	 WYXfukb9EZdFOGTl9NT8kvhl/tYlec1sHJYmegLeFNYtTt0/e4RbsNeFGBGG9HcWt9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5YsoI89;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqONUG1X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1193B606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 05:34:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 213BF606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 05:37:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5YsoI89
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E34CB1F000CE;
-	Fri,  4 Dec 2026 05:34:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqONUG1X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D7B81F000CE;
+	Fri,  4 Dec 2026 05:37:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796362494;
-	bh=OVkcdJRqwnkC2orWmtzB2kyJy0GTxpzOCWQESlGzI3I=;
+	s=k20260515; t=1796362664;
+	bh=lBtfI5SOX+V3HbgudkD5RADA0jBkjXcissQHM/73An8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L5YsoI89whCOxQBpgNWt0nnexeIJqGxgiJAihvVH0eSWJ4pl/SnDDf7RCeFFHN0B1
-	 CnRcv2K/KZx5A6mZEwg5xPEDWSIp09E0bwhM/nxTS6hooJLMf8FFwbfMA7bPZFl/F2
-	 J/yvvjHLbnmkqfV6WKelKBFXSvQO7+83kfiYKfAUCgyrON5gJwOFJ31OiyCWLyEoBr
-	 UuQZwexN45jzHt8AinSoUhjITMKzBI38D5rlPrbg97mbFzNBoOT6gfPVhHYAFxwX0t
-	 YSJntLaluHWias/yCggR7FanUUIaCbEjk5SGnZimcSkYGMTgFisFHTc+kK14rF7EhV
-	 fsQTMR8RRYBag==
+	b=ZqONUG1X3vYIt8NWUtx5toYOwlucXufurgTREUqsC+bgq4so3CBYTijfu4kzAQvdv
+	 7wkbFs3R4AXmdLWAOhw9YWHS14p5Sk9oP3I+JMcvWAHwNdn4IQnAnu5kf0en2p+j9f
+	 QuN9qpOMf3YZsFYi0/9ZNoXGfiw632lCRK3UPundn0LBVD2ZLlX3hAS+0CLrnBP/vr
+	 zL9Gyy/eGlvXxHwjAt+wlIwFIEQ+uKaKyvGDv4yYwXEQ6JdxP7GosznXBBl1HaxnvC
+	 tA7Ya5M/flsbzVDUp3MAAk5S72d0gGrFnly6U3oCwp7rHB+hmxGSctQhEElbEJc12o
+	 T4xYoJ4MkjPoQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
 	Adam Kim <adamkim@microsoft.com>,
 	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] smb: client: fix busy dentry on unmount from persistent handle reopen
-Date: Fri,  4 Dec 2026 00:34:52 -0500
-Message-ID: <20261204053424.2799569-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] smb: client: fix busy dentry on unmount from persistent handle reopen
+Date: Fri,  4 Dec 2026 00:37:42 -0500
+Message-ID: <20261204053722.2814757-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120259-bullpen-chain-046c@gregkh>
-References: <2026120259-bullpen-chain-046c@gregkh>
+In-Reply-To: <2026120200-frantic-defective-e379@gregkh>
+References: <2026120200-frantic-defective-e379@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -112,17 +112,17 @@ Cc: stable@vger.kernel.org
 Reported-by: Adam Kim <adamkim@microsoft.com>
 Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ sashal: Replaced the upstream CIFS_SB(open_file->dentry) with CIFS_SB(open_file->dentry->d_sb) and kept this tree's older void reopen function, without the bounded-reopen flags. ]
+[ sashal: Adapted to the older cifs_reopen_persistent_handles() (void return, no retry/rc handling) and used CIFS_SB(open_file->dentry->d_sb) instead of CIFS_SB(open_file->dentry). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  fs/smb/client/file.c | 6 ++++++
  1 file changed, 6 insertions(+)
 
 diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 0ede5a94d93cf..268a349a6feec 100644
+index 5c24f05d53fd0..732553cfdce39 100644
 --- a/fs/smb/client/file.c
 +++ b/fs/smb/client/file.c
-@@ -1583,6 +1583,7 @@ void
+@@ -1470,6 +1470,7 @@ void
  cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
  {
  	struct cifsFileInfo *open_file, *tmp;
@@ -130,7 +130,7 @@ index 0ede5a94d93cf..268a349a6feec 100644
  	LIST_HEAD(tmp_list);
  
  	if (!tcon->use_persistent || !tcon->need_reopen_files)
-@@ -1597,16 +1598,21 @@ cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
+@@ -1484,16 +1485,21 @@ cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
  	list_for_each_entry(open_file, &tcon->openFileList, tlist) {
  		if (!open_file->invalidHandle)
  			continue;
