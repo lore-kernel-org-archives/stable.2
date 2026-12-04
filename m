@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796348682;
-	b=n8Ul8Yjw0wbjy+UjVnfePWh1/fSsR5bKz4rptns3NRKHYM9I9ymm9qPDl6H+7qJ0McDG
-	 /du7f/m7LX/NLZknl+cyQZo4354+SusZy0t7p9vLvKjP4O3nh3QJphhM4lsd8UWwpLcDD
-	 gcsCWHonxMwf7ppu0KD4YT3vwCmit2eTwJLfkXIJT2S2ISl+UKWp7NDxDMSmZ3JRFTwCu
-	 hjouRghDZ7ycPfSKvFOw0AP80CTQ4Bhe/cp02iOzUDaJzBqz2dC7VttAsFR4VTFbueb0t
-	 ti9leKNIdU2Ol1yXgwDwjx+0e9eG1Sa96T3FjKp7BbV8diTRYEsdMLgKq5+1+58PGhA==
+	t=1796348866;
+	b=454F37bSNMiiL1IVBczOhi/wVVxJsuMVJLYOu9XftkwaheKIri4EF2RbHGcmog/EQV3H
+	 9J/tT242WI6RxUtLSmlJyvmsrGgSRHPqBbjGNv7KqG2FHGrOzWddFbiVY0jv9W/Uvm3lm
+	 aY7F0FhIK9XzRzufPgpE8n61kl/YYH9+Te+34fJqm9SvnHvYqNcJCVJ9oeTDxJhwAprwR
+	 q2l0SlaqKKvpvKZKJKVvmK/7YJmQ+ellC+AnkBcLiKDknsyEpRgbINYHJGIdPpKsOV2AO
+	 gxpcG+4ZKB3aB08wyoyf8iqhPqW1auSdC3KhOxGlb+Pusd5H93iXOx+IZ4rOkDS81ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796348682;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=Zx1TwbMFX1cBjbO6JMZe+5cYxCmRsevxT6p7nuMZJjE=;
-	b=aBlzjJ5V5E2rSr4Txdzv3FsUjnjlDzHrbcICuUHE+SnUsGKp4UP32LESsBD4SWRNIlvP
-	 l8jIYisnt/4cl5YhWN0xN4wV3J4pVjXUNVJGAeAjLXBTwvDJBnUbLGJKuNUQtLVJ9jrDL
-	 W95MerPOk1UfWvpMoh4R28ge5FiaReF7+kAIRPDyrcVN1TN8jOKcP7Wsr3pPVB6BRbQph
-	 hes7Sot/nLKvWWIZ7BlyP/ZEztBDXXD08+ElUMieebaj9+cl6oa54xAS8L6swYdc58u9X
-	 9EF94krQlhy+/MY5T+2NoB6z6vk12Y5d1plAYPsPduY5Yvt/v6KvWVtX2+Miv55hcUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796348866;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=iw34GnGGBvipPzLzP0cJrUyXkVSz5wFsU0SvfTC5OAA=;
+	b=fiz+bIH0uTxEwuIoS3KgGStnH7syOW/pq3nFTz/dhoMLJWSyVbLa0VAoR2jtdwrs6sc5
+	 JeAhtp9smHRu8KjWWmpbWxA2EfVlApQ04K7YlAbP3B5SOZCIahRY4pXtRuoCP21Mjg3hb
+	 qRoVGsqIzEEONRunzxoO1fMSadMIE/Gk/rby8Ow9SO5WEXHPP9SOTsbpcuaCLKKx4EChB
+	 fNiMkg/BLdKsHWgC6T8xSo0K5BMK5JOlucPPi1M64gqnH11SGEQ6vD9DAfHwmyCm7liKW
+	 7sHfY2Ggv8pvgaOPaeCO51ruivQ3Te8B7bpBWSaMNyORsTIQBVMqHYI3RYDYcLQmxig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="eZH2U/4x";
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsafoOKv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DA14606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:44:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DA14606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0075606A680
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:47:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eZH2U/4x
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-341eff9e381so893537eec.1
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 17:44:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796348681; x=1796953481; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Zx1TwbMFX1cBjbO6JMZe+5cYxCmRsevxT6p7nuMZJjE=;
-        b=eZH2U/4xpxpBrVkj8GbnRTwR8YlIb0Mc+ZZUcIvt09uU8/RnHgdsPWSFM5jAIQk3Jx
-         nGfsz/v4JjOo8Nh7l21WGMHUKGgd6otlfLtzZqoY9e9JeUrVxqv9kx6iZt0oPAdfSZss
-         X3LcZzyqqOGXymM9JhijQ0ZKLwVFjAp49oGMLFQTEteh8uh/P1eGCnhud7YBjE4bdnHK
-         915SWwYd90sY6F35bYEnNyspFMG3oQALpWLkQzCUgulwtoW6Sj1Z+6m98eP5Ohur3xbJ
-         PR6Pn78eYSu1VhHmYvLhcbCoQkFEU8oih+UZ4Ild7yffJ5boHh2zKZlZydPF8kZqVq+J
-         bnfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796348681; x=1796953481;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Zx1TwbMFX1cBjbO6JMZe+5cYxCmRsevxT6p7nuMZJjE=;
-        b=afQOrI04NUzy9KPdz+vKsepqfOWZaCZV7K83Zz5ny0xljZmPSE/4hEMBC2HHnb0L2t
-         zFSjqaZJKF/71c6ZRxi888yqJ4xVIIQxDNhdM6sa7dN19E9zNEaz5VfSA19YnzxXUMHt
-         L1nPqJbCn70eUqn/7PXuhNGA1wIXS3c84Y4MHbvFaG8QCQc+3smRqUsmUbuYy9htuW7m
-         Fn1hNMlE/EpnR0obxvFjslqAVgNAL9WtdZNcSk2Mi+DM/t9Y4KrUBdO+6jPWQlH71BqL
-         qtNktA7W75e9Jv12U5luexq+Fd67tVumJvzroUFYcVGOBtsVRpGTcacCGx7jQW33SZPO
-         biYg==
-X-Forwarded-Encrypted: i=1; AL+hErEOfmSBZ3XNq44oPt8dWGScAz3oI8jVN2IPFC4gdOb9hHbNp/9YcF52RO2bYOusNFxeLNDarPM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8S9Fx62BeuJFsmjcJ9W6pfBe/GR7mFKFlHDvihAPTaIg0xBwvi
-	w5Qo04MP4OhoBUIekdOD9QOyMFXu4ysHa05rOK5yzMlFy9YUYTHOjkTS2XbKU2IJ6efMl5W1/u0
-	NsA==
-X-Received: from dyckg8.prod.google.com ([2002:a05:7301:d188:b0:383:15bf:9a20])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:8a:b0:386:c724:cc68
- with SMTP id 5a478bee46e88-38751fc4e22mr678780eec.2.1796348680742; Thu, 03
- Dec 2026 17:44:40 -0800 (PST)
-Date: Fri,  4 Dec 2026 01:44:14 +0000
-In-Reply-To: <179573157826.3135.7446124224703168884@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsafoOKv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E04001F00933;
+	Fri,  4 Dec 2026 01:47:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796348866;
+	bh=iw34GnGGBvipPzLzP0cJrUyXkVSz5wFsU0SvfTC5OAA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jsafoOKv99PIJVHoTGnmtoVrR2U7kDgJXx9bkutjXZ695e4awQtXHF49/pl3VVdNX
+	 W6/v8rC2ArOwy+Z5Ww9irQXEBRnuXRDNepzjIcNAj+OEATRdwRnGubc2uRZV4EgzuJ
+	 9vzg6VAOTX+AMxQSUaWHm9yu4fm0cRDOAaseYTJr2cjZZHTi2UfhlKPdTRAsn8Mw1Q
+	 X1mAQFzTxYUEh6rRr+oOrna/uG78NtTfRVTzqo70ORAUz9A+iLyw9rs3M8/B15ixbM
+	 ZYQQDyJ488AycQiezOKLINFQUhtPswTGOdHHDApXYqEkc+ZiCDokeCZmsn+dU5dNTa
+	 ZVVoqF4oqEgdA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: =?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+	Iago Toral Quiroga <itoral@igalia.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3.y] drm/vc4: Rebuild the V3D interrupt mask on every power transition
+Date: Thu,  3 Dec 2026 20:47:44 -0500
+Message-ID: <20261204014658.1695529-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120208-dry-extent-e4c2@gregkh>
+References: <2026120208-dry-extent-e4c2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,33 +59,128 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <179573157826.3135.7446124224703168884@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261204014414.938480-1-elkin@google.com>
-Subject: Re: [PATCH net] nfp: fix use-after-free in nfp_ccm_mbox_skb_return()
-From: Elkin Cruz <elkin@google.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Nathan Chancellor <nathan@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, oss-drivers@corigine.com, netdev@vger.kernel.org, 
-	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, irogers@google.com, 
-	stable@vger.kernel.org, Elkin Cruz <elkin@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 2026-11-26, netdev-bot+sashiko@kernel.org wrote:
-> - [Critical] The patch is incomplete.
+From: Maíra Canal <mcanal@igalia.com>
 
-Yes Claude (sashiko), you are correct. Gemini confirms this is as a real
-pre-existing double-free (since d3e4dfe060cc).
+[ Upstream commit 83dd19480c105c8bf96c93fb18b2ea554b44445d ]
 
-I will respin as a 2-patch [PATCH net v2 0/2] series fixing both the
-use-after-free in nfp_ccm_mbox_skb_return() and the double-free in the
-timeout path. That way we get rid off two bugs in one hit :).
+The out-of-memory interrupt is armed once, by bin_bo_alloc(), when the
+binner BO is allocated. vc4_irq_disable() masks it on the way down,
+vc4_irq_enable() brings back only the render bits, and bin_bo_alloc() does
+not run again for a binner BO that is still referenced. An overflow after
+an autosuspend therefore raises nothing and the binner stalls, until the
+hangcheck resets the GPU and arms the interrupt again.
 
-Thanks,
-Elkin
+Therefore, derive the out-of-memory bit in vc4_irq_enable() from whether a
+binner BO exists, which is the condition bin_bo_alloc() was standing in
+for.
 
-pw-bot: cr
+While here, clear the complement of the wanted mask while enabling.
+V3D_INTENA and V3D_INTDIS are set/clear registers and the driver only ever
+set bits, so a source left enabled will stay enabled and can reach
+vc4_irq(), which returns IRQ_NONE for anything outside the three bits it
+handles.
+
+Cc: stable@vger.kernel.org
+Fixes: 35c8b4b2c0fe ("drm/vc4: Allocate binner bo when starting to use the V3D")
+Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
+Link: https://patch.msgid.link/20261111-vc4-irq-cleanup-v2-2-aa757bb742f2@igalia.com
+Signed-off-by: Maíra Canal <mcanal@igalia.com>
+[ sashal: Adjusted context for a differently worded comment above the V3D_INTENA write in vc4_irq_reset(); the resulting code is identical to upstream. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/gpu/drm/vc4/vc4_irq.c | 41 ++++++++++++++++++-----------------
+ 1 file changed, 21 insertions(+), 20 deletions(-)
+
+diff --git a/drivers/gpu/drm/vc4/vc4_irq.c b/drivers/gpu/drm/vc4/vc4_irq.c
+index dc10d3a4d90f2..d7aa698526dcc 100644
+--- a/drivers/gpu/drm/vc4/vc4_irq.c
++++ b/drivers/gpu/drm/vc4/vc4_irq.c
+@@ -53,10 +53,6 @@
+ #include "vc4_regs.h"
+ #include "vc4_trace.h"
+ 
+-#define V3D_DRIVER_IRQS (V3D_INT_OUTOMEM | \
+-			 V3D_INT_FLDONE | \
+-			 V3D_INT_FRDONE)
+-
+ static void
+ vc4_overflow_mem_work(struct work_struct *work)
+ {
+@@ -249,6 +245,7 @@ void
+ vc4_irq_enable(struct drm_device *dev)
+ {
+ 	struct vc4_dev *vc4 = to_vc4_dev(dev);
++	u32 mask = V3D_INT_FLDONE | V3D_INT_FRDONE;
+ 
+ 	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
+ 		return;
+@@ -256,10 +253,18 @@ vc4_irq_enable(struct drm_device *dev)
+ 	if (!vc4->v3d)
+ 		return;
+ 
+-	/* Enable the render done interrupts. The out-of-memory interrupt is
+-	 * enabled as soon as we have a binner BO allocated.
++	/* Arming the OOM interrupt before there is a binner BO would raise an
++	 * interrupt nothing can clear.
+ 	 */
+-	V3D_WRITE(V3D_INTENA, V3D_INT_FLDONE | V3D_INT_FRDONE);
++	if (vc4->bin_bo)
++		mask |= V3D_INT_OUTOMEM;
++
++	/* Clear any pending interrupts someone might have left around for us. */
++	V3D_WRITE(V3D_INTCTL, mask);
++
++	/* Enable our set of interrupts, masking out any others. */
++	V3D_WRITE(V3D_INTDIS, ~mask);
++	V3D_WRITE(V3D_INTENA, mask);
+ }
+ 
+ void
+@@ -274,14 +279,14 @@ vc4_irq_disable(struct drm_device *dev)
+ 		return;
+ 
+ 	/* Disable sending interrupts for our driver's IRQs. */
+-	V3D_WRITE(V3D_INTDIS, V3D_DRIVER_IRQS);
+-
+-	/* Clear any pending interrupts we might have left. */
+-	V3D_WRITE(V3D_INTCTL, V3D_DRIVER_IRQS);
++	V3D_WRITE(V3D_INTDIS, ~0);
+ 
+ 	/* Finish any interrupt handler still in flight. */
+ 	disable_irq(vc4->irq);
+ 
++	/* Clear any pending interrupts we might have left. */
++	V3D_WRITE(V3D_INTCTL, ~0);
++
+ 	cancel_work_sync(&vc4->overflow_mem_work);
+ }
+ 
+@@ -324,16 +329,12 @@ void vc4_irq_reset(struct drm_device *dev)
+ 	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
+ 		return;
+ 
+-	/* Acknowledge any stale IRQs. */
+-	V3D_WRITE(V3D_INTCTL, V3D_DRIVER_IRQS);
+-
+-	/*
+-	 * Turn all our interrupts on.  Binner out of memory is the
+-	 * only one we expect to trigger at this point, since we've
+-	 * just come from poweron and haven't supplied any overflow
+-	 * memory yet.
++	/* bin_bo_alloc() may arm OUTOMEM between the bin_bo check and the
++	 * INTDIS write in vc4_irq_enable(), which would then mask it again.
+ 	 */
+-	V3D_WRITE(V3D_INTENA, V3D_DRIVER_IRQS);
++	scoped_guard(mutex, &vc4->bin_bo_lock) {
++		vc4_irq_enable(dev);
++	}
+ 
+ 	spin_lock_irqsave(&vc4->job_lock, irqflags);
+ 	vc4_cancel_bin_job(dev);
+-- 
+2.53.0
+
