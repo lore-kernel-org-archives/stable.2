@@ -1,92 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422953;
-	b=DdYmiV1oI4ZyvPtn6zSJoSE18HgVext1ZPGM+27SzteB9y0vEKzUuHzHTK26cWdtw8hl
-	 DOq/m5ZV7a/TycQwIt2LP1sKXHJAcOqxDTRuwFhFFFbbNLL2FH1CNIWlFzxB9Jj/S+UYH
-	 hB0yWraZ5kvcZV2n09D4iHfPHMSfNwoZG0zwei2QuMhAzPMVrmDP97VNnnlLSeE6fKnsP
-	 zJe+29QE99je7DhzF7/I1lin+uLL2ZXLgp5ybLrJhNSfw6RvFj3K7kmJKPLOl6fFNJsTP
-	 NP/JZRpVRTMEd1ui1k9eYU2THNws0ZrFoDTO6EQIQtFmGZmGVIfopgR9I4vLi+DQTgQ==
+	t=1796423041;
+	b=NUfRisRFIl+uAsAVFkoUS6ezW5O1J4Jfubobsa50011mYhB44E6bram1WcNcdHGpIazi
+	 /vlQ/uq4PbFxaojjnvGN/4PBfHEewb7H6kfjU67qFPNMYj6ARnkTfcMInG4YSeTD3/hfY
+	 aWOdNR6B6KSucqqPalt3dcwTVRg4TEffr1j/dTs5iq4cqlJPNDrRT8abN+PxgOrHVsq6+
+	 3u0oTBNFXp98UrxBY/qXjMykwsarz70zrAOKDL5GMuKQCVy73flZgZOFcL2uMnHxeMPqm
+	 gDw0PbPaJ/bBHCuhQi7fFXrfuQ3VEUXNMkZL+OBzJmK7g4eS/YD+uVQErr45P4C/Azg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423041;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=mHnb8e0zz37Cci3Npxg329BGvnOOEGPMACqobfpMKpQ=;
-	b=Nl36gXoiq21sxYq7xzrCCz10g7bP+4GQsXzuPQduV1yzYuAzToDPQmrCxXCp0R8VJbAI
-	 P8izEBhFV1vlR7Q1ZsT4qMEyprg70Nb1O4ZF0vJM8eno6Frd1X64ao5O4Q2P3uGAfl7EO
-	 dLmEzAHhslMIQbgllnyy+8Vyz2YOLYlFYDSH246JXcrbVL3amkrm0xVDcsQvsGoTyLZXU
-	 VaNMpTxVyteApe2P9GWBBBGAwQvLcFNTnUSdqPE+yhkQ+a/B+JFKToFUv1EPOvApPFlgm
-	 iSCmN6w+FL+jIGfEUPhrQ8SYGfE4tzztJwDuABEfmVWewhq/+w127g+37aRNJX6INrQ==
+	bh=07fVaHHTSaX4a17OiCGDdGUAZbkGxMYox0rTtWEMspI=;
+	b=sf3WDC6aoZXIjoPGsADoPv1aoQJuEzS+E+71F5nScgFj9hhwfHGboLxOgA6sNGvldffj
+	 61bSz0hKdcEhp67yYJQOscmGWDPzBKS3KTkaRjhVRi4Lf8PdYffYdpBJSHvx6cQ9lI70q
+	 2wbxCGRdK5N5VNj8WRFAGAa7J4QlEaGsBV3Bu+6bAu+jMm+681i0fitoOlMj/A1mCtn1H
+	 pmv7uNsYv9q0Xw1odnbNi88twhxvsUCgk7/W3dnh4O4NGzwi8nUzaI7zaLClhAJi+bFyv
+	 coDq/8zLvZ2beZY77twqtnUh9hmNip+TQJYDXtyxhcnjbzgBDH11tIBP8/HLoYY6DSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QoNHIKLX;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SKhZhttI;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A781606A32D
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 22:22:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A781606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D06606A6BE
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 22:24:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6D06606A6BE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QoNHIKLX
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d5f9938cso1588797c88.1
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 14:22:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SKhZhttI
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38431138772so2102863eec.1
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 14:24:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796422952; x=1797027752; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796423040; x=1797027840; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mHnb8e0zz37Cci3Npxg329BGvnOOEGPMACqobfpMKpQ=;
-        b=QoNHIKLXS8y/55XS7fDjRi4HeJWIiRjclMQGXtkCWKpSZ5eSY1LZBzPdWjx+L10pfY
-         R3JS1wyMG80TblwWrDTSoeyLndHjxvCcl4m1hDnvZScJV46pBwhyc0xBt0OHbzn26j6g
-         wL3dB8/9FbLBSY+Fl+cYQrpFRzpDHnE9ao+SaO/9Gk4Z4XpDfEurdA/SVxiu/IWD2/i7
-         Iv5T9WizREHV9ec44IQgrcyBCEx60+AyL78P1Lly1POf3iN2VrpsSHtTawFRUG/XBu0F
-         3Cp0pbfU+f8XbLFzfixppo/6mVnl0fqeiTV8nc+6ofRt+Qf2ocZi8J+m9iC/UumDTicO
-         rY+Q==
+        bh=07fVaHHTSaX4a17OiCGDdGUAZbkGxMYox0rTtWEMspI=;
+        b=SKhZhttIsEZQul4NO1SAai6mAg/E32Fn+NRUyKPIvO9I76RyBV4J1L5vUQ2vVI9cPC
+         NsG/OwY2cxdO3no2k2uuFZu0Zw6fIQpTfoKyhPmlvmWBtn8FAdEcNZI8RTjS9XWrnxb8
+         4tEVUS0pDxfgtroe1f14Ex49M8geFKk3+pf01Vv4zeA5J7MNJMa646irgXKpHBg1hY5V
+         YBshVPK4/Z5Oq8s+aJuztpI2NGWTrkzAiQyxFO3Sn0QzD1OfXHzNN9Ld8UZ/WxLGByvM
+         6+FrfXoRQ5U7MTLE4iXzM8xqLmkCZsfPLr6st99K1NjYJkBjxq3vXaOoB90xvc6Quwew
+         cR5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796422952; x=1797027752;
+        d=1e100.net; s=20260707; t=1796423040; x=1797027840;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mHnb8e0zz37Cci3Npxg329BGvnOOEGPMACqobfpMKpQ=;
-        b=M40d8LjK0Ak36zAIx5+LadDp7RoRP1vx/q721+/q6E2cgMqM9ARALGmXCMox6DYEOr
-         KSIamZkVVifXv30cKsuHqE2OtOgkDO5rEOCVfNo42f/j3EMwMGY6PiRaEnDOqAbo/fXs
-         Z8EneeLS/Xw+p8CgP5hUS50Ztn8Q3Y74IRoUsBTlZ5/qwyWKdMuHzAJJTdPu1IRgI4Xj
-         lqQbt8OD36QnOhejSYOSqgKs6ut6njpUkKuJTOM4U7FrcTPCXCUk3qpEwRIfP4fE8UBG
-         32IckP8Bu5A97Dnzh02uUOM3vDt8NGysKcKuOfMaUyZZ4J8XZq6OJR8MB7RgGEPJYgUI
-         0eXA==
-X-Forwarded-Encrypted: i=1; AL+hErGwkeBw04D04f58j+RzQhIRJmpT4GPLaeNokP7qhfloN2331CPaxdNZ2DJY5U8fNPHoV1OCbZQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/sry05EDnbNcrBbHEo70pitsS7+P1jHD4izHoWkQvrflLIPeCc
-	EvNUT5NKpin+3IagkNPMltXtOW8XdaaA05+dJ8ICo+WwMytU/HsmBAEJvPjJbxZq
-X-Gm-Gg: AZFdTZd0NaYyCNVkKZ/sY7cAHjLVOVHZXGKQ+crKi8MJSH5eagWF+UToGJieDYdQrdK
-	oSVOLF3d9ZiNIvzY6jOIshk18OZv4apcL3kBF3R1RoEEDnczeodql7ePvi9HvuojEIfpJfByPr3
-	CNEGv6m1RIwewXLi90ZYztHJLLvRQU12eBCkeSM88WjH4lLJnmntT3THvfJm2Y18FIFvZpwcTGl
-	DG0lMh+bv0kEbANpcpSmzfEBUwumXd0wDdEnS4tq1liYJglSOhOwN9xtj8ynm3stNxb0gs04M9q
-	nE4LMc4tynxmXhSt8wNJci+bajq9nD+CHA+sdubBGM/BoWe27b2rVAq1u2XRZjvhM05GmYwLj85
-	dtIwv0ik35ZXy0tuP1Yt1k+jWPWqX+96MzRFfEmmUQlXfAxlMf4GDi7/bVPiYnHoCKmdthnunhQ
-	mUNTHG18IW1Imh+FtSTgI4VT5vRjMGFLHpguj8y/bopaQe03uahLSs/dkLQKrTTuGNitk2thZk7
-	gODLN+m2oiZm86afTFLd/HU5mE+jcg2uI4WHEBYTblnS70xA2N3vgRviBkrkoBX2fi7ibu7+8u+
-	GU+J8JCICRhMcwsIomC5gOsZP5sHQX4I0ZSyB3OhHcXdSIfSyU3h1mIPE9BCqTyc5w1A
-X-Received: by 2002:a05:693c:69d3:b0:387:cb1:2214 with SMTP id 5a478bee46e88-387521ade38mr2918840eec.22.1796422952171;
-        Fri, 04 Dec 2026 14:22:32 -0800 (PST)
+        bh=07fVaHHTSaX4a17OiCGDdGUAZbkGxMYox0rTtWEMspI=;
+        b=hQu2E0Si84CxSgs4zoeBW0rfbJgG/hgtg8D8L/scjgl/Sm1+gajfu++dAkKqQMBZ5O
+         PKMeE/4+6tUJhPRSVWUn/9AryTSFJnqB5clIBLWeeSiE99WIjfhZaZOnbSmNugmIP5k1
+         Pjil/CTN06UTeeGXaL9UIYMF21v2vkppav6gJkgZP6yO/kpTFNn0dfzsCZ+CP1BnLiF4
+         FGEXbMOwNyvZKAPxhByh+3lsZXDdBN1hAa/lOYQSQPSsx2oCYgDMPaw4XxFc75ojxKkZ
+         vtpMb5FyU0NkWAbNavYnJGx3as8NcAbtSOhdFE3Fm2SuxdgpEhQJdPgrsc7RFVKG+GJv
+         nU2w==
+X-Forwarded-Encrypted: i=1; AL+hErHKVHJaRLSb8B09RUOZgywC7ziEBTbPOAcpeU/PMuBYsTdolTpYbT2V+/v/pwXKqWISw+ya138=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFaBt0AXqvUYqE6Rbpg6AfdUJ9aJ9Ksoh7i+nf8pwlA69WOc5Gd
+	1ZISogbZHWQ+KD0b+UQ0oc4Nb9knsHrwgQ6HoZrruygEZBYeYnb4a9DwJJTekQd8
+X-Gm-Gg: AZFdTZcSzudTzctlr9DXtoZ7qj4FAhAlg6qFKGJteBmXNlYg4m1PKqJVly7AY5FcAhN
+	C0ecAwxMRNuz11xREit864kWOIM/IgzRVE3m11St5UAdYRLZ3evmdPMNmypYhUV/EW+E2s3mIdE
+	1vCjzBgr4+3C+bmgSXPFhHvn4Bdt57XzLL0syJN5Bev/DAKxRkVsilkjFD/CtrZsEtuFGVwlPyx
+	MEmAk1Zy1bwWvcRvg6ERFbaquKIgeyjLp1AcUHRu2GTkFdy9LvYCEmrVlqX1vzazFf4qAjRVs/4
+	BMlJa0gsUq0oToUPp7BtHuCgcz1gfIUDu2omSTMmN+ugqs8UnW6+k/dCSdamwWAcTLWi6tZWV7l
+	qe7cRO+7p0NB58gC2b5sICvyXbJhMfmY1FufajjVDPIyDEBxahftlzt2zgl/R+4YzHG+Xi+aCMT
+	r63PvxWOd1PGIGr6rk/6T/vbjHeZSjSgRjDp/asYngtMLwhg0glo4gL4X2YWT+x0PCi9nNvkOyr
+	onUAHhbJGQfejs5tER8CV5ZVZj6CimK1wo1Gu1w4EClUjUidh9pGMJlWKy2JFWNC99wGHEccjTM
+	8QJpuRcURVtutufZvyzVruLIlvnLRDUXSqX8YTlS+NC0XihwVtiJJcAG6l/fcKCwloqY
+X-Received: by 2002:a05:7301:180c:b0:386:cffd:bda6 with SMTP id 5a478bee46e88-387520190a6mr3186824eec.5.1796423039755;
+        Fri, 04 Dec 2026 14:23:59 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5626sm10068596eec.17.2026.12.04.14.22.31
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5626sm10075368eec.17.2026.12.04.14.23.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 14:22:31 -0800 (PST)
+        Fri, 04 Dec 2026 14:23:59 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Arnd Bergmann <arnd@arndb.de>
-Cc: Jiale Yao <yaojiale02@163.com>,
+To: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>
+Cc: David Hildenbrand <david@kernel.org>,
+	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2] misc: bh1770glc: Hold chip->mutex while reconfiguring the chip on resume
-Date: Fri,  4 Dec 2026 14:22:23 -0800
-Message-Id: <20261204222223.1868666-1-praneethb2002@gmail.com>
+Subject: [PATCH] KVM: guest_memfd: Hold the inode lock when calling file_modified()
+Date: Fri,  4 Dec 2026 14:23:52 -0800
+Message-Id: <20261204222352.1869330-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -99,71 +100,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-bh1770_resume() reprograms the ALS rate, the ALS thresholds and the
-proximity mode with bh1770_lux_rate(), bh1770_lux_update_thresholds()
-and bh1770_prox_mode_control(), and sets chip->lux_wait_result, all
-without chip->mutex. The comments above these helpers say that the mutex
-is held when they are called, and bh1770_power_state_store(), which runs
-the same sequence, holds it.
+kvm_gmem_fallocate() calls file_modified() after a successful
+allocation or hole punch, but it does not hold the inode lock.
+file_modified() says that the caller must hold the file's inode lock,
+and shmem_fallocate() does. The lock serializes the ctime and mtime
+updates. inode_update_cmtime() reads the clock, stores ctime and then
+stores mtime, all with plain stores.
 
-The threaded interrupt handler takes chip->mutex and also updates the
-thresholds and lux_wait_result, and device interrupts are enabled again
-before ->resume() runs. Without the mutex the two can interleave and
-leave the programmed thresholds or proximity mode out of step with
-chip->lux_wait_result and chip->prox_force_update.
+Two fallocate() calls on the same guest_memfd can therefore interleave
+their updates. If the call that read the clock first stores last, the
+timestamps go back to a time before a fallocate() that has already
+returned, and ctime and mtime can end up different.
 
-Hold chip->mutex for the rest of bh1770_resume() with guard(mutex), as
-bh1770_power_state_store() holds it around the same sequence.
+Take the inode lock around file_modified() only. The mapping's
+invalidate lock already serializes the page cache changes, so
+allocations still run in parallel, and the new lock is never held
+together with another guest_memfd lock.
 
-This is independent of the pending "misc: bh1770glc: queue proximity
-work on freezable workqueue", which keeps the proximity work from
-running across suspend but does not serialize resume with the interrupt
-thread.
+The missing lock was found by a runtime check that turns the locking
+rule in a function's comment into an assertion, while fuzzing with
+syzkaller.
 
-The missing lock was found by a static check that turns the locking rule
-in a function's comment into a Clang context-analysis requirement on its
-callers.
-
-Fixes: 190420ab34ab ("drivers/misc: driver for bh1770glc / sfh7770 ALS and proximity sensor")
+Fixes: a7800aa80ea4 ("KVM: Add KVM_CREATE_GUEST_MEMFD ioctl() for guest-specific backing memory")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
 
 Notes:
-    Changes in v2:
-    - Use guard(mutex) instead of mutex_lock()/mutex_unlock()
-      (Greg Kroah-Hartman).
+    This was found by a runtime check, part of research at UCSB SecLab. The
+    locking rule in the kernel-doc comment of file_modified_flags() ("Caller
+    must hold the file's inode lock") was turned into an assertion at the
+    function's entry, and syzkaller reached it through fallocate() on a
+    guest_memfd. An LLM was used to turn the comment into the assertion.
+    The patch and changelog were drafted with Claude Opus 5.5. I reviewed
+    the patch and take responsibility for it.
     
-    This was found by a compiler-based check, part of research at UCSB SecLab.
-    The locking rule stated in the kernel-doc comment of the called function
-    was turned into a Clang context-analysis requirement (__must_hold) on that
-    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
-    caller. An LLM was used only to turn the comment into a machine-readable
-    rule; the report itself comes from the compiler. The patch and changelog
-    were drafted with Claude Opus 5.5. I reviewed the patch and take
-    responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64, clang 23,
-    allmodconfig). With __must_hold(&chip->mutex) on the three helpers and
-    context analysis enabled, the three calls in bh1770_resume() warn before
-    this patch and not after it. Not runtime-tested; I do not have this
-    hardware, and I have not observed the race myself.
+    Testing on next-20261204, x86_64, in QEMU with nested KVM and
+    PROVE_LOCKING. Two test-only changes were made in fs/inode.c. One is a
+    lockdep check in file_modified_flags() for guest_memfd inodes. The other
+    is an optional 1000 ms sleep between the ctime and mtime stores in
+    inode_update_cmtime().
+    - Without the patch, the check warns on the first fallocate() of a
+      guest_memfd. With the patch, it stays quiet.
+    - With the sleep, two hole punches 100 ms apart left mtime older than
+      the mtime seen after the second punch returned, and older than ctime,
+      in 5 of 5 runs. With the patch, the second punch waited for the first
+      one and the timestamps stayed in order, in 5 of 5 runs. Without the
+      sleep I did not see the race. The window is a few stores long.
+    - 8 threads mixed allocate, punch hole, fstat(), and page touches plus
+      MADV_REMOVE on an mmap()ed guest_memfd for 2 x 20 s, about 1.2M
+      calls. No call failed and lockdep reported nothing.
+    - Builds without warnings with W=1 (x86_64 allmodconfig, clang 23).
 
- drivers/misc/bh1770glc.c | 1 +
- 1 file changed, 1 insertion(+)
+ virt/kvm/guest_memfd.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/misc/bh1770glc.c b/drivers/misc/bh1770glc.c
-index 26bae1aec423..8da357a413d0 100644
---- a/drivers/misc/bh1770glc.c
-+++ b/drivers/misc/bh1770glc.c
-@@ -1319,6 +1319,7 @@ static int bh1770_resume(struct device *dev)
- 	struct bh1770_chip *chip = i2c_get_clientdata(client);
- 	int ret = 0;
+diff --git a/virt/kvm/guest_memfd.c b/virt/kvm/guest_memfd.c
+index 3e02acf88939..327e167e3d1a 100644
+--- a/virt/kvm/guest_memfd.c
++++ b/virt/kvm/guest_memfd.c
+@@ -330,8 +330,11 @@ static long kvm_gmem_fallocate(struct file *file, int mode, loff_t offset,
+ 	else
+ 		ret = kvm_gmem_allocate(file_inode(file), offset, len);
  
-+	guard(mutex)(&chip->mutex);
- 	bh1770_chip_on(chip);
+-	if (!ret)
++	if (!ret) {
++		inode_lock(file_inode(file));
+ 		file_modified(file);
++		inode_unlock(file_inode(file));
++	}
+ 	return ret;
+ }
  
- 	if (!pm_runtime_suspended(dev)) {
 -- 
 2.25.1
 
