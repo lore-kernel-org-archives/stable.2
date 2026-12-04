@@ -1,66 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366249;
-	b=tMajIoCYPAZfDztHvW/MpOTnKjRTVbIA1KxwEhfm+ZKQFlxxk/IH9NWgIEt5i0hHcqoz
-	 tqqhNCcrrXkKlCzDSScoAvV8Wk3sxWqVn60n7CiQxVGzA7x0Ab//bgqbGDkaBSwbbtQT5
-	 4A1JyJMnxAYSxVhm4WRcOsypElfIkTv9WMWj1RLTNYkza+KREI5Hb3mjhVMjWGsqaksA8
-	 atoOcuJGlWhP6ATbZpE2gMcBhfUrl53TPQSt50FoEQb4/o4QLNXGnj54Cat8cW80Sb0UA
-	 TUurDrMsh7DTwXxXKXRtNA/SzA8d50HjsWLyYzcM2bTxnJmYbyJb7tGT5x+mlROZVOw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366249;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Wr1A4EMehe9rA9kVPlzds5rgepBNPEyFf36JChuiJVg=;
-	b=YIx6JnFaLYnDVehGy6teNpChHGhtmzcRmBvKh4hmQnAzULr7rQn7QOHod0JCCumRnw44
-	 +th2jhd6AylcuKUZ0X4BZf4n/mZQf2YCYPVxRi6tnshaeM9jyEva7hn8VF2edSIZmtWtG
-	 Mwdza8KgYFfEoFuJuCuCcoMFwphwRTGoKGfjlQ2JAk5eNSN5HegI05hN1ndwzkK7jLY27
-	 hJ7FxIifLOxoU1Gdezns8jihx4hDhe5UYz17cyrp6c5ghxTUhtHsD5mrqcvwFBMzBbOPe
-	 HydIMnsyTFTL7JNnMn7kcqB3IQCl0gxY3sr0Z4o+BOBERvRKeFMMoMc/e6zHGuBRxMA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="seNMJp/p";
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 42F4D606A322;
-	Fri,  4 Dec 2026 06:37:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42F4D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796366264;
+	b=rrUG0fY4R7YBhrqVlhq7u3M9ALhRLlmoa4q1PBnvVq7sJl4uqYW0d5DT5hJFlYwhd4gZ
+	 PdMu1prvBWCcu+zAwqamALGwUqt6g6vRpMXTj23EbVLBS9BPsPNwN0WcIPxE5yacQo0Fi
+	 snMboCE0JwNguO+IZMZdrhMIDqFlxDYfGcAt+crwPJc2IRLgMpQtVxaLhEpfXpZ4fqPuW
+	 Lj7qfRMDTMOvTcZsCx/HVzk9oW106DaAXGILTd4I8BIPLG00Z2JwAcVs/LbDrowznsgtv
+	 ZGpaLthswsyNZYOsIs4ghIdgC5xRK9PQoDlxMeoLHrui0y53/DrlaOMRFBKNN3s3V4g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366264;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=miqAOtYt7nUsLKfuyouQIA3YqZJ6ncQRnH9sOjPLJTU=;
+	b=WA9FAdO5r3lY+hQT2vFEyYix28JZCsW6e2iCF9+yWxf6XCYH6bCxtegLD547EKI7+YY1
+	 BFgj2Uz1M2husdusVJ8gwS3YisbMyaU7IYyIAoM7fBtniMBOTClE8dZc3eTUZeyQo+Jzi
+	 caoMT+3eg7dsj7A8GGHDLe8BLiM/+RiMxw2HbBA7vHrMLUmKPZgUnlXRdJH5Hl+4Imbfe
+	 43ML4tMLY9ObExkDN1V617vYoMpD0yUez2LmAIoR+u/0yQKZX7TSPJqNoirBNLNpba961
+	 VcxTHlqFIiD2VJxZbdFEZLzpMAjzb6PwTzwC04FD/fHcsdqK6Ke3j0rZWnRuv7Y96/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foBGc45w;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C4E606A339;
+	Fri,  4 Dec 2026 06:37:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=seNMJp/p
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=seNMJp/pTZh2oIqejGJus6A0P2nrFH7I7xsTk6y1x3BjXvQuAMoCu5grxTAXnJcnWeL59uLJc8XvT
-	 wmiHA5TZLm5ssR6HFFn1wBKP2Z8vJG3OzitOQKvI1yPmli0whoTJeuPev68xBafBgbVIFeLT0W8lEm
-	 I2BXJVU0AiCL4858=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b125f87568-de46f;
-	Fri, 04 Dec 2026 14:36:55 +0800 (CST)
-X-RM-TRANSID:2ee26b125f87568-de46f
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from localhost.localdomain (unknown[223.112.32.189])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b125f86e8e-8d104;
-	Fri, 04 Dec 2026 14:36:55 +0800 (CST)
-X-RM-TRANSID:2ee96b125f86e8e-8d104
-From: Hongyu Guo <guohongyu@cmss.chinamobile.com>
-To: linux-scsi@vger.kernel.org
-Cc: Dongdong Hao <doubled@leap-io-kernel.com>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	stable@vger.kernel.org,
-	13057616121@163.com
-Subject: [PATCH] scsi: leapraid: bound the phy index used to update card links
-Date: Fri,  4 Dec 2026 14:29:38 +0800
-Message-ID: <20261204062938.344219-1-guohongyu@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foBGc45w
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796366264;
+	b=eGpcc4iiIFo6YC5ggX2SxS2oXJQvfIWalZhsu7Mnazz0+cWTjFQhsmYGwQXmxvykllKK
+	 aiRBQioGv8SmE2fsoBQE55My4DaLbYieQL33CpdVbGhHMLAy/o6H/vghaYUrWmFIQuknS
+	 uM3lnpeXOsEzFR/5p4ENWKgyulmu9ofzPuHxPeLt92yF0+Wb1jaLJNSjVUiOKEvo9C62b
+	 kYp6gH7vhmwzQ4j6ZkKZdp9fZkrjHK4W+cgfywbf6Y68O4HarfNAUGdHBSrSJxo+rZ3Tn
+	 6VC/Zh4xV2Mgd9+Hn1EtOO6hVg7tYzIDEL2bhjPYOGhZdswe7LVlx1Xu32v3SM7Zw9w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796366264;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=miqAOtYt7nUsLKfuyouQIA3YqZJ6ncQRnH9sOjPLJTU=;
+	b=W1Vw2vxFvI3uIU7NpsKFr2hAIvrY8/6LSJ+u5K5PD1uHI82TJtWs26HZdjWOc8mZtmFW
+	 IgJrnBw0xbB6epNTJ+SJAFYd9O/Blr+CnmUnMbKVBAXAb7N7Gu+EQ+ANZU5Dp2bCDMviz
+	 3NYW772qzNV2Wws5J3Rdn86nTql9ZNNsK8YqQVAtEmus9KXfaMs79QKNoxfy92NyTcCGQ
+	 9Idd5ug8LM3E/4Wo2eASbD6Fmmwh6ivCrKfbmRtG5Ac0qo2u6P0JI1yOHMF6jEqzIHU+c
+	 qSuL/bsolWDU6xAPbgB0rBHbv67uGa2zW0lA6MkK2SsvuPgMDTz1VGvwCZEaEZQYYcw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id AD6BB1F00931;
+	Fri,  4 Dec 2026 06:37:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796366264;
+	bh=miqAOtYt7nUsLKfuyouQIA3YqZJ6ncQRnH9sOjPLJTU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=foBGc45wmDZCjHaKFguQg3GuXRTmttKkbZNpLNaIT44XbNblAR21XLPn/GHEXXpDM
+	 mwMaJrJE/Jnuq2IHS1H0YJCobhH3z6aXXv0qHqrIX5wM2h4j7nVD0jcAuZPiw+4Yuc
+	 aZxqnhN0py796Lo2HajvTzGefQq7HPlmgWkOJfmbbGjrvRNZ6tmvxMCDPa5rtuHp2+
+	 aMYi4pjbrkBWkm4qU8PdNcLMEtjJL4aDTws5fNEGIOG0s8DZNAlnTBQVg2Sxnu8Gul
+	 V5CzImG2puVkRjo/6y52PaZSYiNTSpolE0g/aq5+v1WHZ8KBkzwtfvl1ybAPQ+8OHe
+	 QnTVEhMXsCJbw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3A3564D980;
+	Fri,  4 Dec 2026 06:37:42 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Fri, 04 Dec 2026 06:37:43 +0000
+Subject: [PATCH v3 3/4] media: verisilicon: g1: vp8: Use the decoder buffer
+ for missing references
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,50 +83,82 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-hantro-dec-size-check-v3-3-06a758c784e7@gmail.com>
+References: <20261204-hantro-dec-size-check-v3-0-06a758c784e7@gmail.com>
+In-Reply-To: <20261204-hantro-dec-size-check-v3-0-06a758c784e7@gmail.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Andrzej Pietrasiewicz <andrzej.p@collabora.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>, 
+ Tharit Tangkijwanichakul <tharitt97@gmail.com>, linux-media@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796366261; l=2026;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=XQbjPN9CsXXUA9ljz8c1AJSRq79mG7waPJnIxkq+o64=;
+ b=V6QtWBR6DoGb1hcOZDDeHdu1HZlQVk/Gqp279Z/T31KuBgdiejteelB5qNyLYpytBprz9x7nn
+ Of/SRbDM7fzBktGoi5TmAr1DNcyEVQNok5D8XD3QYxWLGSXF4BTAdBu
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-SAS device page 0 provides phy_num, which leapraid passes straight
-into leapraid_transport_update_links() as the index into
-topo_node->card_phy[]. That array holds phys_num entries from the
-IO-unit or expander page, and nothing compares the two. A controller
-that reports a larger phy_num in the device page than the parent
-topology node has makes the driver write past the card_phy[] array:
-attached_hdl and the fields filled by
-leapraid_transport_set_identify() land in unrelated slab memory.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Reject the update when the index does not fit the target topology
-node.
+A missing reference falls back to the CAPTURE buffer. With the
+post-processor on, that is the post-processor output, not a decoded
+picture in the decoder's layout.
 
-Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
+Use the decoder buffer, as the output setup does.
+
+Fixes: 8c2d66b036c7 ("media: hantro: Support color conversion via post-processing")
 Cc: stable@vger.kernel.org
-Cc: Dongdong Hao <doubled@leap-io-kernel.com>
-Signed-off-by: Hongyu Guo <guohongyu@cmss.chinamobile.com>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/scsi/leapraid/leapraid_transport.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/media/platform/verisilicon/hantro_g1_vp8_dec.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/scsi/leapraid/leapraid_transport.c b/drivers/scsi/leapraid/leapraid_transport.c
-index 77ffbd6ddce4..7468276b4a10 100644
---- a/drivers/scsi/leapraid/leapraid_transport.c
-+++ b/drivers/scsi/leapraid/leapraid_transport.c
-@@ -1146,6 +1146,15 @@ void leapraid_transport_update_links(
- 		return;
+diff --git a/drivers/media/platform/verisilicon/hantro_g1_vp8_dec.c b/drivers/media/platform/verisilicon/hantro_g1_vp8_dec.c
+index 6db06aca4511..4e50ec804397 100644
+--- a/drivers/media/platform/verisilicon/hantro_g1_vp8_dec.c
++++ b/drivers/media/platform/verisilicon/hantro_g1_vp8_dec.c
+@@ -378,7 +378,7 @@ static void cfg_ref(struct hantro_ctx *ctx,
+ 	if (!ref) {
+ 		vpu_debug(0, "failed to find last frame ts=%llu\n",
+ 			  hdr->last_frame_ts);
+-		ref = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
++		ref = hantro_get_dec_buf_addr(ctx, &vb2_dst->vb2_buf);
  	}
+ 	vdpu_write_relaxed(vpu, ref, G1_REG_ADDR_REF(0));
  
-+	if (phy_index >= topo_node->phys_num) {
-+		spin_unlock_irqrestore(&adapter->dev_topo.topo_node_lock,
-+				       flags);
-+		dev_warn(&adapter->pdev->dev,
-+			 "%s: phy index %u out of range, max %u\n",
-+			 __func__, phy_index, topo_node->phys_num);
-+		return;
-+	}
-+
- 	card_phy = &topo_node->card_phy[phy_index];
- 	card_phy->attached_hdl = hdl;
- 	spin_unlock_irqrestore(&adapter->dev_topo.topo_node_lock, flags);
--- 
-2.43.0
+@@ -387,7 +387,7 @@ static void cfg_ref(struct hantro_ctx *ctx,
+ 		vpu_debug(0, "failed to find golden frame ts=%llu\n",
+ 			  hdr->golden_frame_ts);
+ 	if (!ref)
+-		ref = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
++		ref = hantro_get_dec_buf_addr(ctx, &vb2_dst->vb2_buf);
+ 	if (hdr->flags & V4L2_VP8_FRAME_FLAG_SIGN_BIAS_GOLDEN)
+ 		ref |= G1_REG_ADDR_REF_TOPC_E;
+ 	vdpu_write_relaxed(vpu, ref, G1_REG_ADDR_REF(4));
+@@ -397,7 +397,7 @@ static void cfg_ref(struct hantro_ctx *ctx,
+ 		vpu_debug(0, "failed to find alt frame ts=%llu\n",
+ 			  hdr->alt_frame_ts);
+ 	if (!ref)
+-		ref = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
++		ref = hantro_get_dec_buf_addr(ctx, &vb2_dst->vb2_buf);
+ 	if (hdr->flags & V4L2_VP8_FRAME_FLAG_SIGN_BIAS_ALT)
+ 		ref |= G1_REG_ADDR_REF_TOPC_E;
+ 	vdpu_write_relaxed(vpu, ref, G1_REG_ADDR_REF(5));
 
+-- 
+2.55.0
 
 
