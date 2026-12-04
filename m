@@ -1,58 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382304;
-	b=JcK1tjS+1DT1eULKMrghTSdYqLvMoTVG8dNY2CHPiX4+Hc/RgfPHICqUEMXn7gpRQU/1
-	 xNpUaKzGs9jHrfoWB+NHMOd9m6E26NYaBTEQlDpTyoaMFh6NSH1LIbzw5WgWfhJWHaRfc
-	 JFPuu8DXtuVb4Gmgyodf1OCIRMvN0ADVtwtWQmdA+9VKbU3oJMgp/uoaj0n//e8nIxKsj
-	 jIgiGr6EcAV+KSEc+/NMONKvGtqdVQ2CoeOl6ZinLaTpUqe1UIWBOV/x9qYwC/gZXMWZu
-	 r0Ldh3ElWrd76tgR15DAEyf1t5KSTL3wuaYYQh7Gv/Zsi08OyQKB+3DLPb9eXAhxr7g==
+	t=1796382306;
+	b=PVLb7wEK3mVMskTuNiUINXmx0fokVugYPZp3qoZ6JSVMVrFV/G0wam57jHemZXxkEW7I
+	 qsSQxtUkidDFjZkIjwDYdMisKO014Xa3wMN2M8aYbytldW5BWXuxvzt5gXMTzflLC9C9J
+	 E8HgM+5J5Tdqy9lkpwvRCQDYOgPgdIOlC66TUKCksCRA+iXGG6F2voTcrsYh10+x0ki+9
+	 b1vaWz1RGsPga/ztDd9SBPXhNHnZh4zB1BSki7HvG93cEmTfx9hr/v96+sO/3dpVcI4Dy
+	 RbUy2zN422OKuJwFGcrLt9PkYbnl4XPT2oDOhSizKT1ivwkJrg/9uy+gr7rjIdRCh9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382304;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZALiKVCmFstJzobVksEMY9S4lH+w2RiiQPlrDhJ/jIE=;
-	b=HZzFtain3Ce1hamkyDQOBxXZrVWhFT0xHDhVefXcnxYBgs5S5/5DO3Zic0mHOMcNmQeU
-	 9BvOGobBZCadrTTiCdzvDFLjCZXFHNfSUzPk4tLDUB25Rg6baRXPIWtS4jZLzMgnaDPtY
-	 L2xECJd0AHXlLE1Mw39YpsE21d++JvfPMLDokOwaN/ujpdUF7xf7AoRGn0rU/fPIon5Fj
-	 CGhhRwtu3Kl66BHYEFJgd62XFWP7eQgj2rnpyadpB5VgpoGuLyMcxCO1DGo7Z8AG4bQ8V
-	 KMBMVwEjAdu/6BkLlmF+Eh36uJKdh5tXkCCyn2g52MQOnyY3Y5QVcrtIXIF20kPiDXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382306;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FU6xSL+XUAbO79Yd3kUyNp0XYiPDoEGuvohe/48ZAw4=;
+	b=L2Y9GkBoHhg1iU5TDbs8u2MMMes22YBxzBp+NDnT9REyCGNCWKuh2e48lQDGvKfzmJvP
+	 MqnP5i5j/W8BtKqBFOBcl7IO0Tj10H5votFRaWihmD0X2eM/8ES2zVukBcsWrxspDcsGg
+	 9MI+EtZolD3rnDZX8QOXePe1735nRHowrgJpz01MWF4vufYoWxu3IWt+qpxZ2KiIyezwI
+	 1n+q6PdPpKxhV4W1bnIgpZIAxKXY3tErjpTUgWM26MkHyftVsFGUTjyvJ9nwN7oMfAQfy
+	 YjFbgqOsizPgjUfo7WcmjKPvCzAxseJL7g9dmI5lLKLUfJHIB3uTB2k3L68p2XhtuTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zk08tFEp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VgViS4AB;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F8C1606A339;
-	Fri,  4 Dec 2026 11:05:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2578606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 11:05:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2578606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zk08tFEp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEA011F000C2;
-	Fri,  4 Dec 2026 11:05:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382304;
-	bh=ZALiKVCmFstJzobVksEMY9S4lH+w2RiiQPlrDhJ/jIE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zk08tFEpa6BxXm740aDQCQqR1weGLfbAaEP+D+QknWudMX8kk5Fj7/TTgO9+SoR5y
-	 9acsJ44hG69MsrCYNgMdnpxwQuuc9Re1pWpCqWDOe+IYFzvI4Zh0BV4Diux7T8ALHG
-	 P4/YzfkJO8TKzeQZdGfOXa5kgy0zrECKyFQKC4OU=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Kees Cook <kees@kernel.org>,
-	Ben Cressey <ben@cressey.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>
-Subject: [PATCH 6.18 395/703] arm64: kexec: use a typed entry to fix kCFI oops
-Date: Fri,  4 Dec 2026 19:04:54 +0900
-Message-ID: <20261204100638.340702722@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
-References: <20261204100627.522266145@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VgViS4AB
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso6093805e9.1
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 03:05:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796382304; x=1796987104; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FU6xSL+XUAbO79Yd3kUyNp0XYiPDoEGuvohe/48ZAw4=;
+        b=VgViS4ABuyFVdtwx7qddpt6Uf8zdG/E4ru9dtpxtarjfm98/alP3nrEAob0L6GlZhz
+         CkvCVWZ7O/ayFbVZrZqMSqDPglBwoRVajSFBxnvrbZu9LURoebuG+Ipzv9ZYVzOfJ7v4
+         q3MFZjApGyRgWYNLnve/OXFv2NVi9uSpturi4oagf80X5obSEmmH/IBajeBYnta7T6P+
+         k/kbMGTcg3Dl9lZAtSWFgmJlnNjysZ0JCkqy526wEtXac+s4CnyzSyynYQqlq2Q11yj5
+         dSFe0L74lASmsTdjO3ov9xpG/4LL1SZamPezTpQd2y01qaQn7bpjR7mtowbM/tyzUT+R
+         4/1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796382304; x=1796987104;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FU6xSL+XUAbO79Yd3kUyNp0XYiPDoEGuvohe/48ZAw4=;
+        b=TzGXupfNiUS0E/5OEaD2BdtVq/5QXWTbF8KFYwUTfLltsRXYQIXDlnD0pQdA3QuaBy
+         4XmmuUwHtg7iTxmkf1l61KaFEgfK+I4im6/xtQKDCwUZxJ50i3BeEYQS4DJrBco4u0Rh
+         kSOMlLYnBTvWlE5zpCEb3aQPqhy/IVeZ7reW/PdE7T0r6pLgpyZYRKpxrBp3IgSMDUTm
+         Z849apttYXJ27hio5WvbSdMsq8kJjm3Aoqt6XvAtE2Onb0/xxZ9BD59Fvu35GydyIQqJ
+         Fs2vXyruEumNNd+Vip6gl5uUUddseVux6j8ULukfLFLzIoFXjgGL5zKgZgF+7ctJMhgs
+         WLig==
+X-Forwarded-Encrypted: i=1; AL+hErHj2b1iFPvduc3C/hgM6ySmcC/mAf7QZWOqeSyj7BscFb9ZAdJdP1/Nw67/nOaE+AR/wxufzSI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8eRkpk/UGizTZxbEFY6k2YyCYu5yf5bhCsL05k8W+8sKccvoYP
+	f5D6te6SdOVpGUaBy4xCd+4hAZP5LC8nbGuxNF45k07pDuhFRBrSFVxD
+X-Gm-Gg: AZFdTZe+EYpEHy+7q7v9HTg2tsjII5//ceAniCWQlvbaz3rjcQDoW88auuAwH22mR+h
+	pb743X9MK07qqiO3y7xxoeCWSDuU1g4GUbcuhv4qS2CVxSBvyAUK02CTtE2CIs+BMHsxf6NxnyZ
+	167GljhEBqMA+RrGyPi4KGvUA91WXD9URrZXFc1ex8Kg11H9CmW8PHuymTs5+sqflPKinWv2BbM
+	1NUjrTSRgGFTasvmyvKCv3JLLaEY01H3VbZ7Y2ep3An4kWTktCgnU8ejG7Npp7sOvECybZOB8fr
+	stJnoEW+O0kl/Or2Zpp5bR5FJCnewhfDUwHAbW0JJzbrwu8Bbb1P0KJlzmbx9wtp+z9GbNNQpJ/
+	ilwZspQ3xD/At/y80vhGCZdFQl1pFrZvBeYOJ0oDhUG3b0I8G8xJPy6mneg6YCeggp0wxPxhVw+
+	R2qVNLtdm7UgsGjnLPADyY/6VAzHAS+dTEnUotj2zzYmgsufZ9yP4CgTEEAd+1sCRCcnxzN8gVw
+	6Ijz9uU8g3CguC9OCL47KpB2GmFXKvu5Fr433izDUUV2fue6wxoPF3V79vQrSTXWqSPOCijFohY
+	fn6mB6jei9MCSCSdp3FPW5uoIlik7rOAG5B2EuUJ0v2vv9cCHysgI48=
+X-Received: by 2002:a05:600c:8b67:b0:4bb:e1f0:1fd6 with SMTP id 5b1f17b1804b1-4bbeb6fbfa9mr31402305e9.4.1796382304289;
+        Fri, 04 Dec 2026 03:05:04 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea297f3fsm42914465e9.1.2026.12.04.03.05.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 03:05:03 -0800 (PST)
+Message-ID: <adfca234-d8d6-48f1-9604-7b3ed69c258c@gmail.com>
+Date: Fri, 4 Dec 2026 12:05:00 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,143 +92,117 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 16/35] hugetlbfs: fix deadlock between hole punching
+ and memory failure
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+ stable@vger.kernel.org
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-16-9bbeabb555d2@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-16-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> Punching a hole that isn't aligned to the huge page size can deadlock
+> against memory_failure() on a mapped folio at the edge of the hole.
+> 
+> hugetlbfs_punch_hole() locks and zeroes the partial folios with
+> i_mmap_rwsem held for write, following the hugetlbfs locking order
+> documented in mm/rmap.c: i_mmap_rwsem before the folio lock.
+> 
+> However, try_memory_failure_hugetlb() locks the folio first, and then
+> collects the processes to kill under i_mmap_rwsem:
+> 
+>     hugetlbfs_punch_hole()              try_memory_failure_hugetlb()
+>     ======================              ============================
+>     i_mmap_lock_write()
+>                                         folio_lock()
+>     hugetlbfs_zero_partial_page()       hwpoison_user_mappings()
+>       filemap_lock_hugetlb_folio()        collect_procs_file()
+>         waits for the folio lock            i_mmap_lock_read()
+>                                               waits for the writer
+> 
+> In fact, the documentation is outdated: hugetlbfs_punch_hole() is the
+> *only* one that still takes i_mmap_rwsem before the folio lock. All
+> other scenarios always take the folio lock before the i_mmap_rwsem.
+> 
+> Only memory failure can deadlock with the hole punch:
+> 
+> * truncation and hole punching of full folios are serialized against it
+>   through the inode lock
+> * unmap_ref_private() holds the lock of an anon folio, not of a page
+>   cache folio that the hole punch zeroes
+> * migration only tries to take the i_mmap_rwsem.
+> 
+> There is no need to zero the partial folios under i_mmap_rwsem. The lock
+> only protects the VMA tree and PMD table sharing, nothing about zeroing;
+> the inode lock and the folio lock are sufficient.
+> 
+> Let's fix it by only holding i_mmap_rwsem while unmapping the full
+> folios of the hole.
+> 
+> Update the documented locking order in mm/rmap.c and the function
+> comment above hugetlb_folio_mapping_lock_write().
+> hugetlb_folio_mapping_lock_write() could now take the lock
+> unconditionally, but we leave that for a separate change.
+> 
+> The order of the folio lock and i_mmap_rwsem now matches the one for
+> other folios, which is nice.
+> 
+> This has low urgency, as the race shouldn't really happen all that often
+> in practice (never seen).
+> 
+> Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate hole punch")
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: adjust comment and description ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-------------------
+LGTM:
 
-From: Ben Cressey <ben@cressey.dev>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-commit b059e957d07b3cab92eef4656988244043f5769a upstream.
-
-An arm64 Linux kernel built with CONFIG_CFI=y oopses after "Bye!" on
-every kexec that relocates the image. Crash images load in place and are
-not affected. The oops reproduces under QEMU:
-
- Unable to handle kernel paging request at virtual address 00000000544bfffc
- pc : machine_kexec+0x104/0x274
- Code: d5182008 d5033fdf aa1303e0 f9418a68 (b85fc110)
-
-b85fc110 is "ldur w16, [x8, #-4]", the kCFI check's load of the type
-hash in front of the callee. Commit efc2d0f20a9d ("arm64: kexec: keep
-MMU enabled during kexec relocation") made machine_kexec() call the
-control page's copy of arm64_relocate_new_kernel() indirectly, while
-TTBR0 maps only that page. The copy starts at the page's first byte, so
-the load faults. SYM_CODE_START() also gives the routine no hash.
-
-SYM_TYPED_FUNC_START() emits the hash inside .kexec_relocate.text, and
-machine_kexec_post_load() already copies that whole section, at most
-4 KiB, to the page's start, so the mapped page holds both hash and
-entry.
-
-The ASSERT from commit dc4824faa265 ("arm64: avoid executing padding
-bytes during kexec / hibernation") kept the entry first, since C
-branched to the page's start. Relax it, so the entry need only be in the
-section.
-
-Fix by typing the routine with SYM_TYPED_FUNC_START() and a C prototype,
-and entering the copy at the symbol's offset in the section.
-
-The code is Kees Cook's, as posted in review, with two comments and the
-ASSERT message reworded.
-
-An LLM diagnosed the oops.
-
-Fixes: efc2d0f20a9d ("arm64: kexec: keep MMU enabled during kexec relocation")
-Cc: stable@vger.kernel.org
-Suggested-by: Kees Cook <kees@kernel.org>
-Link: https://lore.kernel.org/linux-arm-kernel/202609241804.BB23BF10@keescook/
-Signed-off-by: Ben Cressey <ben@cressey.dev>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- arch/arm64/include/asm/kexec.h      |    2 ++
- arch/arm64/kernel/machine_kexec.c   |    7 +++++--
- arch/arm64/kernel/relocate_kernel.S |   11 +++++++----
- arch/arm64/kernel/vmlinux.lds.S     |    5 +++--
- 4 files changed, 17 insertions(+), 8 deletions(-)
-
---- a/arch/arm64/include/asm/kexec.h
-+++ b/arch/arm64/include/asm/kexec.h
-@@ -100,6 +100,8 @@ void cpu_soft_restart(unsigned long el2_
- 		      unsigned long arg0, unsigned long arg1,
- 		      unsigned long arg2);
- 
-+void arm64_relocate_new_kernel(struct kimage *kimage);
-+
- int machine_kexec_post_load(struct kimage *image);
- #define machine_kexec_post_load machine_kexec_post_load
- #endif
---- a/arch/arm64/kernel/machine_kexec.c
-+++ b/arch/arm64/kernel/machine_kexec.c
-@@ -136,9 +136,12 @@ int machine_kexec_post_load(struct kimag
- 	kimage->arch.ttbr1 = __pa(trans_pgd);
- 	kimage->arch.zero_page = __pa_symbol(empty_zero_page);
- 
-+	/* Copy the whole section: a kCFI hash may precede the entry point */
- 	reloc_size = __relocate_new_kernel_end - __relocate_new_kernel_start;
- 	memcpy(reloc_code, __relocate_new_kernel_start, reloc_size);
--	kimage->arch.kern_reloc = __pa(reloc_code);
-+	kimage->arch.kern_reloc = __pa(reloc_code) +
-+		((unsigned long)arm64_relocate_new_kernel -
-+		 (unsigned long)__relocate_new_kernel_start);
- 	rc = trans_pgd_idmap_page(&info, &kimage->arch.ttbr0,
- 				  &kimage->arch.t0sz, reloc_code);
- 	if (rc)
-@@ -193,7 +196,7 @@ void machine_kexec(struct kimage *kimage
- 		restart(is_hyp_nvhe(), kimage->start, kimage->arch.dtb_mem,
- 			0, 0);
- 	} else {
--		void (*kernel_reloc)(struct kimage *kimage);
-+		typeof(arm64_relocate_new_kernel) *kernel_reloc;
- 
- 		if (is_hyp_nvhe())
- 			__hyp_set_vectors(kimage->arch.el2_vectors);
---- a/arch/arm64/kernel/relocate_kernel.S
-+++ b/arch/arm64/kernel/relocate_kernel.S
-@@ -8,6 +8,7 @@
-  * Pasha Tatashin <pasha.tatashin@soleen.com>
-  */
- 
-+#include <linux/cfi_types.h>
- #include <linux/kexec.h>
- #include <linux/linkage.h>
- 
-@@ -32,11 +33,13 @@
-  * new image to its final location.  To assure that the
-  * arm64_relocate_new_kernel routine which does that copy is not overwritten,
-  * all code and data needed by arm64_relocate_new_kernel must be between the
-- * symbols arm64_relocate_new_kernel and arm64_relocate_new_kernel_end.  The
-- * machine_kexec() routine will copy arm64_relocate_new_kernel to the kexec
-+ * symbols __relocate_new_kernel_start and __relocate_new_kernel_end.  The
-+ * machine_kexec_post_load() routine will copy that whole region to the kexec
-  * safe memory that has been set up to be preserved during the copy operation.
-+ *
-+ * Called indirectly by machine_kexec(), this routine needs a kCFI type hash.
-  */
--SYM_CODE_START(arm64_relocate_new_kernel)
-+SYM_TYPED_FUNC_START(arm64_relocate_new_kernel)
- 	/*
- 	 * The kimage structure isn't allocated specially and may be clobbered
- 	 * during relocation. We must load any values we need from it prior to
-@@ -97,4 +100,4 @@ SYM_CODE_START(arm64_relocate_new_kernel
- 	mov	x2, xzr
- 	mov	x3, xzr
- 	br	x28				/* Jumps from el1 */
--SYM_CODE_END(arm64_relocate_new_kernel)
-+SYM_FUNC_END(arm64_relocate_new_kernel)
---- a/arch/arm64/kernel/vmlinux.lds.S
-+++ b/arch/arm64/kernel/vmlinux.lds.S
-@@ -406,6 +406,7 @@ ASSERT(swapper_pg_dir - tramp_pg_dir ==
- ASSERT(__relocate_new_kernel_end - __relocate_new_kernel_start <= SZ_4K,
-        "kexec relocation code is bigger than 4 KiB")
- ASSERT(KEXEC_CONTROL_PAGE_SIZE >= SZ_4K, "KEXEC_CONTROL_PAGE_SIZE is broken")
--ASSERT(__relocate_new_kernel_start == arm64_relocate_new_kernel,
--       "kexec control page does not start with arm64_relocate_new_kernel")
-+ASSERT(arm64_relocate_new_kernel >= __relocate_new_kernel_start &&
-+       arm64_relocate_new_kernel < __relocate_new_kernel_end,
-+       "kexec relocation code does not contain arm64_relocate_new_kernel")
- #endif
-
-
+-- 
+cheers,
+jose a. p-a
