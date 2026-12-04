@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380347;
-	b=rIEtcvziKzciWeNVvjm6JQXHXcF3IDTVGP5JjM0Xx95vaXEIre1rUATY4lWdHobSy3IS
-	 po51bpMfs9/hBYe3tFZwW0Gi9hSnsoYD3JoRekvBzpK1FHN/QfOfLqRXV0QcYTHFusRRs
-	 Uxy4JevXQAAtdTnj+IqjgK1GuKMP7Y69oETbJ4Pps+YV0gvzeen8gJLv9FcvbuLWRRGxP
-	 10M+FnU45hVXlqxsnEyHLBCPRbOLhvexN49sO5ntmOi55jrdx4vNNgVLStZGWQlN3qrrE
-	 xbtdN7hz4DNtzLvyYA0xPetnwMZTBxgKeiDQ8EjnRjUekxEkCnqAx2agcAy5JgkRGXA==
+	t=1796380349;
+	b=eSeukTt4wOJ2/m+YeZb5iByzVpJU4WOhEW9N5XXHk5dO/HejwofIA5XzM/fsAnfEehDv
+	 0FOsiOklEnAvBSowMh+7Fl/17K+6PyAUwAOBQ3+UqGFaTGn0Knox+pYQkiMrTU7n2BRLO
+	 EOib9xMlNmyl0GNhSuR+dceeikPf3zL/LOOHWxeAfPYqOed1xJrdA+mXXEpvBPSzjO37a
+	 uYOxnAyvwf4ywhDQ8pxXOkz7mOoR078GBqpPBZHka4yOHoyB5z0ispznWkpxweWZ46gd6
+	 ClUU+KKNDfDyRzwJ3FziyKu/30wvsLftYe4Lixufh4+RUfba7qq6yp29ketF5pZB6EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380347;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380349;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CHYRV/mHrpGVpcGqjXOcfUt1fUhreliIgRUgITEdZpU=;
-	b=yJAfr8Iz2WGOtRRjfe7X5JHvx5eK5YXPg22hwJVB37MhIBDsDAqQJLNHUwpAWj391B04
-	 /mfx+MfWnlRYOepFgrPAleBntIE0bh29skB7xNCR1Ak3xsImiD9aNP/xm1FpJYy3gbjdu
-	 T0d/mBxXUdw5LMnA+Wq5ChBGIH/PDfnMNap1qEGVJh/k3buxacjtXOXifEFQq1k+lpbFF
-	 vbRn7pV+RbV18N0VC0/vpzfTxjxER4Q3WcpArI2+V9FdgC9QZDtvsNCBc949lTdZxrWVl
-	 dZxDjgCyyJfHrAg5gLk4YhRjs16JxozrO0wHvw64O9/fXr6RFcxz3EN09embXcFTHbQ==
+	bh=gWs+1SnBWXYUSyFBKSagQSjdPjq5wW7xnTcR4+oN6BU=;
+	b=ZxOapv+2WxO1/dcA8d4MpFv9jPyhLCSFIUhKVGiKUKPoDXqSkZzV4p8hLcI+h580iNHO
+	 j/5s446OAm3qVXcunnqVDxK9sxlz+OyZ1mhFCMUfTJ/vkMv+/tCu6CRD3K2dK2S6JRAb/
+	 bNfYMivELViY54uc6R52mN4q+HmcCqFY/Kn99RnQ6NwpUI6FactKcG5h8HlnFTLq3K7+h
+	 rt5Drog3pi7S5WhIzTbryiRWoxgIz0AfcWN73xIX/pGGqwRmPo4McTv0sycE4BRlEb3DL
+	 5M8Zs+R1dqB22QK8swHATI62ik8sEOB61sfCgWodRyoJ+esY8QgqLqS9RKPWVZGH3Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lyu4roWl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DRYL7uzw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E92EC606A337;
-	Fri,  4 Dec 2026 10:32:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E75B606A338;
+	Fri,  4 Dec 2026 10:32:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lyu4roWl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E8DC1F00A17;
-	Fri,  4 Dec 2026 10:32:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DRYL7uzw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EDA21F00A17;
+	Fri,  4 Dec 2026 10:32:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380346;
-	bh=CHYRV/mHrpGVpcGqjXOcfUt1fUhreliIgRUgITEdZpU=;
+	s=korg; t=1796380349;
+	bh=gWs+1SnBWXYUSyFBKSagQSjdPjq5wW7xnTcR4+oN6BU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lyu4roWlHyXVS3uDEoTViNQ/+3706K7z/PnVYBn7VtBsnjzPce0FBDSQpD0SBFdv5
-	 17Gd23/+djU2OpS1wlBxsKjICyC/cCecpvypNDiXnqOh2c2wnl38rFpx5k3x+0x2BU
-	 gUpLaFLnKDMeuBNRRHx+JUGvnP22NWxD2+FM++f0=
+	b=DRYL7uzw2qtAGP84ct0D42ZuNQ4m90NqPgG7FAiBk6ziK0mstFjoHYocZbXbBE1k1
+	 UuOI3Mx7rkunFcPG+DkfkMsn3CGvO5YgLMn4JhYiPu3KRQ9Jo1WAq1w2YZxnXqCnH6
+	 u03AYatD8uhtgXBJoHcJx76+nv8rc4YvZZi7ASpw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Borah, Chaitanya Kumar" <chaitanya.kumar.borah@intel.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Karthik Poosa <karthik.poosa@intel.com>,
+	"Michael J. Ruhl" <michael.j.ruhl@intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 235/742] cpufreq: intel_pstate: Use dedicated lock in set_power_ctl_ee_state()
-Date: Fri,  4 Dec 2026 19:01:39 +0900
-Message-ID: <20261204100641.311553455@linuxfoundation.org>
+Subject: [PATCH 7.3 236/742] drm/xe/hwmon: Unregister hwmon before the device is unplugged
+Date: Fri,  4 Dec 2026 19:01:40 +0900
+Message-ID: <20261204100641.339699091@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,92 +70,131 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+From: Rodrigo Vivi <rodrigo.vivi@intel.com>
 
-[ Upstream commit 569e1eb36b033f42a9c363ffe4bfbf50bdadae51 ]
+[ Upstream commit 72296e02b46a34e52c8b97c5ebf95c2a970373fd ]
 
-Commit eee2a44e4e2b ("cpufreq: Improve suspend-resume synchronization")
-caused lockdep to complain about a possible circular locking dependency
-because intel_pstate_resume() is now called under cpus_read_lock, and it
-calls set_power_ctl_ee_state() that acquires intel_pstate_driver_lock
-which can be held around CPU hotplug locking.
+hwmon was registered with devm, so its sysfs attributes stayed
+reachable after drm_dev_unplug() until devres teardown. A reader in
+that window accesses an unplugged device, e.g. the PMT energy read
+on BMG.
 
-Fortunately, this cannot lead to a real deadlock because
-intel_pstate_resume() does not run in parallel with the other holders
-of intel_pstate_driver_lock, but in fact set_power_ctl_ee_state() need
-not use that particular lock either.  Moreover, the original purpose of
-that lock is different, so using it in set_power_ctl_ee_state() is
-questionable.
+Unregister it explicitly in xe_device_remove() and in the probe error
+path, before the device is unplugged. Removing the attributes waits
+for in-flight reads, so none can run afterwards.
 
-Accordingly, introduce a dedicated mutex for protecting MSR_IA32_POWER_CTL
-updates and power_ctl_ee_state accesses and make set_power_ctl_ee_state()
-use it instead of intel_pstate_driver_lock.  Also take it directly in
-intel_pstate_resume() around the EE state restore.
-
-Fixes: eee2a44e4e2b ("cpufreq: Improve suspend-resume synchronization")
-Reported-by: "Borah, Chaitanya Kumar" <chaitanya.kumar.borah@intel.com>
-Closes: https://lore.kernel.org/linux-pm/efcb1647-46fd-442a-bbda-283560d9df53@intel.com/
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Link: https://patch.msgid.link/2862244.mvXUDI8C0e@rafael.j.wysocki
+Cc: Karthik Poosa <karthik.poosa@intel.com>
+Cc: Michael J. Ruhl <michael.j.ruhl@intel.com>
+Reviewed-by: Michael J. Ruhl <michael.j.ruhl@intel.com>
+Fixes: fb1b70607f73 ("drm/xe/hwmon: Expose power attributes")
+Link: https://patch.msgid.link/20261120152753.1346010-2-rodrigo.vivi@intel.com
+Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+(cherry picked from commit 6bae3d8f569445db5e3385b61efa5f9ba9eed3d3)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cpufreq/intel_pstate.c | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/xe/xe_device.c |  9 ++++++---
+ drivers/gpu/drm/xe/xe_hwmon.c  | 22 +++++++++++++++++++---
+ drivers/gpu/drm/xe/xe_hwmon.h  |  2 ++
+ 3 files changed, 27 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/cpufreq/intel_pstate.c b/drivers/cpufreq/intel_pstate.c
-index d3650a6e37b54..05c0ba06e1e31 100644
---- a/drivers/cpufreq/intel_pstate.c
-+++ b/drivers/cpufreq/intel_pstate.c
-@@ -1351,13 +1351,14 @@ static void intel_pstate_hwp_offline(struct cpudata *cpu)
- /* Enable bit for Dynamic Efficiency Control (DEC) */
- #define POWER_CTL_DEC_ENABLE	27
+diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+index 7ec5d301f9995..4e661fbf54228 100644
+--- a/drivers/gpu/drm/xe/xe_device.c
++++ b/drivers/gpu/drm/xe/xe_device.c
+@@ -1141,7 +1141,7 @@ int xe_device_probe(struct xe_device *xe)
  
-+static DEFINE_MUTEX(power_ctl_update_lock);
- static int power_ctl_ee_state;
+ 	err = xe_i2c_probe(xe);
+ 	if (err)
+-		goto err_unregister_display;
++		goto err_unregister_hwmon;
  
--static void set_power_ctl_ee_state(bool input)
-+static void __set_power_ctl_ee_state(bool input)
+ 	for_each_gt(gt, xe, id)
+ 		xe_gt_sanitize_freq(gt);
+@@ -1150,7 +1150,7 @@ int xe_device_probe(struct xe_device *xe)
+ 
+ 	err = xe_sriov_init_late(xe);
+ 	if (err)
+-		goto err_unregister_display;
++		goto err_unregister_hwmon;
+ 
+ 	detect_preproduction_hw(xe);
+ 
+@@ -1163,10 +1163,12 @@ int xe_device_probe(struct xe_device *xe)
+ 
+ 	err = devm_add_action_or_reset(xe->drm.dev, xe_device_sanitize, xe);
+ 	if (err)
+-		goto err_unregister_display;
++		goto err_unregister_hwmon;
+ 
+ 	return 0;
+ 
++err_unregister_hwmon:
++	xe_hwmon_unregister(xe);
+ err_unregister_display:
+ 	xe_display_unregister(xe);
+ 	drm_dev_unregister(&xe->drm);
+@@ -1176,6 +1178,7 @@ int xe_device_probe(struct xe_device *xe)
+ 
+ void xe_device_remove(struct xe_device *xe)
  {
- 	u64 power_ctl;
++	xe_hwmon_unregister(xe);
+ 	xe_display_unregister(xe);
  
--	guard(mutex)(&intel_pstate_driver_lock);
-+	lockdep_assert_held(&power_ctl_update_lock);
+ 	drm_dev_unplug(&xe->drm);
+diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
+index b47c083e52b6c..1997fd6be1746 100644
+--- a/drivers/gpu/drm/xe/xe_hwmon.c
++++ b/drivers/gpu/drm/xe/xe_hwmon.c
+@@ -1652,9 +1652,9 @@ int xe_hwmon_register(struct xe_device *xe)
+ 	drm_dbg(&xe->drm, "Register xe hwmon interface\n");
  
- 	rdmsrq(MSR_IA32_POWER_CTL, power_ctl);
- 	if (input) {
-@@ -1370,6 +1371,13 @@ static void set_power_ctl_ee_state(bool input)
- 	wrmsrq(MSR_IA32_POWER_CTL, power_ctl);
+ 	/*  hwmon_dev points to device hwmon<i> */
+-	hwmon->hwmon_dev = devm_hwmon_device_register_with_info(dev, "xe", hwmon,
+-								&hwmon_chip_info,
+-								hwmon_groups);
++	hwmon->hwmon_dev = hwmon_device_register_with_info(dev, "xe", hwmon,
++							   &hwmon_chip_info,
++							   hwmon_groups);
+ 	if (IS_ERR(hwmon->hwmon_dev)) {
+ 		drm_err(&xe->drm, "Failed to register xe hwmon (%pe)\n", hwmon->hwmon_dev);
+ 		xe->hwmon = NULL;
+@@ -1663,4 +1663,20 @@ int xe_hwmon_register(struct xe_device *xe)
+ 
+ 	return 0;
  }
- 
-+static void set_power_ctl_ee_state(bool input)
++
++/**
++ * xe_hwmon_unregister - Remove the hwmon interface
++ * @xe: xe device
++ *
++ * Called before the device is unplugged, so that no hwmon attribute can
++ * be accessed afterwards.
++ */
++void xe_hwmon_unregister(struct xe_device *xe)
 +{
-+	guard(mutex)(&power_ctl_update_lock);
++	if (!xe->hwmon)
++		return;
 +
-+	__set_power_ctl_ee_state(input);
++	hwmon_device_unregister(xe->hwmon->hwmon_dev);
++	xe->hwmon = NULL;
 +}
-+
- static void intel_pstate_hwp_enable(struct cpudata *cpudata);
+ MODULE_IMPORT_NS("INTEL_PMT_TELEMETRY");
+diff --git a/drivers/gpu/drm/xe/xe_hwmon.h b/drivers/gpu/drm/xe/xe_hwmon.h
+index d02c1bfe8c0a0..e67e0134f02a5 100644
+--- a/drivers/gpu/drm/xe/xe_hwmon.h
++++ b/drivers/gpu/drm/xe/xe_hwmon.h
+@@ -12,8 +12,10 @@ struct xe_device;
  
- static void intel_pstate_hwp_reenable(struct cpudata *cpu)
-@@ -1398,11 +1406,13 @@ static int intel_pstate_resume(struct cpufreq_policy *policy)
+ #if IS_REACHABLE(CONFIG_HWMON)
+ int xe_hwmon_register(struct xe_device *xe);
++void xe_hwmon_unregister(struct xe_device *xe);
+ #else
+ static inline int xe_hwmon_register(struct xe_device *xe) { return 0; };
++static inline void xe_hwmon_unregister(struct xe_device *xe) { }
+ #endif
  
- 	pr_debug("CPU %d resuming\n", cpu->cpu);
- 
--	/* Only restore if the system default is changed */
--	if (power_ctl_ee_state == POWER_CTL_EE_ENABLE)
--		set_power_ctl_ee_state(true);
--	else if (power_ctl_ee_state == POWER_CTL_EE_DISABLE)
--		set_power_ctl_ee_state(false);
-+	scoped_guard(mutex, &power_ctl_update_lock) {
-+		/* Only restore if the system default has changed */
-+		if (power_ctl_ee_state == POWER_CTL_EE_ENABLE)
-+			__set_power_ctl_ee_state(true);
-+		else if (power_ctl_ee_state == POWER_CTL_EE_DISABLE)
-+			__set_power_ctl_ee_state(false);
-+	}
- 
- 	if (cpu->suspended && hwp_active) {
- 		mutex_lock(&intel_pstate_limits_lock);
+ #endif /* _XE_HWMON_H_ */
 -- 
 2.53.0
 
