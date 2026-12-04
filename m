@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408076;
-	b=1VQCeTLJnGIDOmm3FkRUGoIES9AMA0xcxvEQMOPu8L0ziHBIHaSj8oryfkuvqXx5r7uJ
-	 pfhBqNd+h4q6TEGfatXiE/0radB/FmLSgO75Oea0BgBQ6OG400806iLpAwINOmTCaHGcw
-	 cql/8Qb1ngXTbk3epQKgJlAnVSe4pDXuZY7WXt4jZ/LYCiAdtwdtU3OaUsjNRlhmZxTDB
-	 dnkCy7sABObBtFDc+Ru6Kn67o9Lqi0cAbxxLiZNXbAtwtVKNg7nHips6DPpmPM2jsDXWv
-	 djyADIZDYfFmp0GdGcw1a1vnTD70MD72iNcgjCXhln3Dyw/7JU/eEwPnBPFqWptjWlA==
+	t=1796408487;
+	b=PGbCKhYRciGukoMPvD+fw3imNKGsoiDs92X8z0bhTYC6t/KOSISISH3Un5Htv1ULlpsg
+	 j6b8vRjzrhAVMSsLdbmvn5pEEClz4FlJ2A+Gzkhj2/W3tJRqNDKRLK7l9PLKqroyRk/Bf
+	 BCa7APMT1RGFNeVJOj5qoYYg4zK5kcg/y7uyU0yGdSQ+15k4vBmFIpFZXOijHVY40BC23
+	 pyyxB4XT6njfSK4SVSw54A22IbV5DqCq3iPRUWT20MUGKhZbizDctb8xyjct6cvD75kWH
+	 Dmv0k0c1IyPDX+yReVJBQZduH2iL60MneTTJ8cNDnHHUcpcbMQXeQfoRTyu68U+8dXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408076;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=XLIBCgvnVtRUgHFbY9f6IpaP4e2QNuqs+r5CngnRwo0=;
-	b=qETqmCgtEOSh+wY11p427ZE93XhfSK1Nzfk5RBWIsVWDTCHzti08mUWn4uHU3L5goyzG
-	 6fxjeIGMU7tKCshYJ5PoDG3PDp8jz9HuQxFM38fYrPl//L/nYFaEzFPGVIFWTlh6YX6p6
-	 QzL6i1+BlkYiOQ3GUzlfrpLTRq4mLLVuEUA+TmgvzioA0T9rgu8MLRlmV6qYXjl0ygDri
-	 9nLSHXF9pG7pzwT9GV91QOostGERwi5aVRWLA9Sh02aAZpJDDcdL9xcXsaiIfNeD2X0L0
-	 woWeZq5HsZk9lJg3Cu9v4Nv4L8AtUKxdGfo9fn2wUz7cbXEMF7wkJkMsjpurxBbcTWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408487;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=J27wTgb5fgoizI3nZ3PisaICN/mRya18fH/Jz/zA2TQ=;
+	b=E9NkSF50PPjYD+JrUe8nr4ENDrORh+hXqsxIEI6cyYlVAx+/lxay+t5pxetHHgzKy0pV
+	 s5NyYj4ke7hKihAdFzwSYYMT3+Dtj0OBt1GolXmfaRZ9z7GvgnTqA+0drIvZGBUxJ3Jui
+	 hzOgopfBnEhGcwPTWPr3YvzPDcf9dBeN9n6XSIHaOOD5hEAWtbL2OTxp4m3OZvv3kgdge
+	 19N+/rzbQT4AloZRe8Yi2y8aBsiIt9eGHAT+UgUx7mbjPAWCuN/bsxrne7A5DmnemP8S4
+	 TzzqBoOfRGSRVPDVrcyUa7HAOQEZDJrQ5QSxU/1kDpw/K9uue4sfCDkmwyZrN2fx+nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=g1r0Unzh;
-	arc=none smtp.remote-ip=109.224.244.28
-Received: from mail-24428.protonmail.ch (mail-24428.protonmail.ch [109.224.244.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kztanJjk;
+	arc=none smtp.remote-ip=209.85.161.70
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9699E606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:14:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9699E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACFA5606A682
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:21:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACFA5606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=g1r0Unzh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796408073; x=1796667273;
-	bh=XLIBCgvnVtRUgHFbY9f6IpaP4e2QNuqs+r5CngnRwo0=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=g1r0UnzhNwQNFjo8nxb51mObUasoHtZPvpbH9x7+ALlC9dAnifn2AF695GTbBF9IW
-	 g/PfZAsD78SvEU3tejL1YdmqhPmfc9ZrEdCNm97RRCK3c4k5EIh0CZze5wyxhmwuo+
-	 Ny1dNGwn4ZQ9cyRu9LDUYhawNgD34Hrs0dAHpSbOuggBQB1UwksN5YpuR3VvWYic3K
-	 Pv8k3CH0TawJjbgdFUV8zvmmPEyFbn20VnMYApLCFQNb/LI1iIl8qWAxp216xMHWH5
-	 l3gE3bqe22oyEgb6mIL+fNztjnl7UYDSHBGHEMKs9zuybkb0bZ4gzmKyDb6/7sr+so
-	 T6T0KFpQcEsMw==
-Date: Fri, 04 Dec 2026 18:14:26 +0000
-To: Christoph Hellwig <hch@lst.de>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, Christian Brauner <brauner@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v3 00/11] ntfs: delayed allocation accounting and stale data fixes, part 1
-Message-ID: <179640806075.66783.14674036985251620724.b4-reply@b4>
-In-Reply-To: <20261204093514.GA22717@lst.de>
-References: <20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me> <20261204093514.GA22717@lst.de>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: ad054b55cfc9d7f35a393bcb61cf64a964ca2bf7
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kztanJjk
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-6dd1142710fso1138623eaf.3
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 10:21:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796408486; x=1797013286; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=J27wTgb5fgoizI3nZ3PisaICN/mRya18fH/Jz/zA2TQ=;
+        b=kztanJjkZgb+UrsTlzCLA4DPQxgXE3f79BYMyhKBO+83dcpkm+6+7pPgHt8FTxNRl4
+         gvA+suXeVwzwHI3HPXJEKLoxciB2VONPChnVWejazn7MDqUDr0Tp7TU/I8PQW/0YMHQE
+         eVq2m0osDtxgJVO18/URvHV+B4RWH4f5ZTNWXsK8+Nj6SOi5uXv+rabHuhyyeuHitVJz
+         ljRYNbcdbg0wce5h58LEuZKAQ1zZSUVM15UU4J/4uyuorFhjOdkdDdEjEleXRGZMG2YB
+         bFmTcXxbI2Z6MZwyR2k2aUiuyevdkPgjI/PQG02T8YoqjHmkfG0TD/Saanwe0spR9DOd
+         TjJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796408486; x=1797013286;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=J27wTgb5fgoizI3nZ3PisaICN/mRya18fH/Jz/zA2TQ=;
+        b=yCRYg0M/PjUYfkK81uWlNPlPa3A2B3GVRRXniNie7PwNTJ0846IhBcGxk4iOLLrCVF
+         cfLWJgX7j6HG2a5h79SgT4tIdVuP+nuJCaWAtojJJEGn3g4sICqgLNuqaHnIPJ4mD+p5
+         5cMjMvFK+m5ZJjmQeYuZvdUUx2YGko8J0qCZ/S4GbHWODS/rqkfNn2n3ynVAvzRKDJ0m
+         c5zKRKy4jrcguqC+pKvylJV69j1i31UTqjqaGufeCDwbBa9AhIjvS9P/Roe/EU8nG5Ze
+         vtlA1Fd5JsNXqgk1odzYMC5IqK2pkP4bfm9i+YrzB2r3YuBRS1y+fwyivlLC9lPpn822
+         Fg0A==
+X-Forwarded-Encrypted: i=1; AL+hErHw5zYBNW0PGgvgX2pl5RECzKZidiMXjG3eqiWAEouZorh1sgs4N/azcP8piHSnUPyWXiAZ+io=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8lYI7gK+q7STyVwjFyw5595rd0MIxfpeIdDOds20Dorls+LG1x
+	ukz6O2K9b3K1FkBiNEG/eHqic8TWD/23ZMicMHYSfTAHxi57zqPN9QNm7OpFK9h0iCH21Sl8sC8
+	9xQ==
+X-Received: from oats15.prod.google.com ([2002:a05:6871:ec8f:b0:45e:e833:abd7])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:f001:b0:71a:ecfc:4434
+ with SMTP id 006d021491bc7-71bf207e470mr2400104eaf.61.1796408485458; Fri, 04
+ Dec 2026 10:21:25 -0800 (PST)
+Date: Fri,  4 Dec 2026 18:20:34 +0000
+In-Reply-To: <20261204182035.364657-1-elkin@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,25 +78,73 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <20261204182035.364657-1-elkin@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261204182035.364657-2-elkin@google.com>
+Subject: [PATCH net v2 1/2] nfp: fix double-free on timeout in __nfp_ccm_mbox_communicate()
+From: Elkin Cruz <elkin@google.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Nathan Chancellor <nathan@kernel.org>
+Cc: Simon Horman <horms@kernel.org>, oss-drivers@corigine.com, netdev@vger.kernel.org, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	irogers@google.com, Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 04, 2026 at 10:35:14AM +0100, Christoph Hellwig wrote:
-> Can you please point tot a git tree for review?  I can't get this
-> applied against either master or linux-next.
+When wait_event_timeout() expires in __nfp_ccm_mbox_communicate() and
+the message is not first in the queue, nfp_ccm_mbox_unlink_unlock() is
+called to handle timeout cleanup. If another runner has already picked
+up skb (nfp_ccm_mbox_in_progress(skb) is true), it waits for completion
+and calls nfp_ccm_mbox_skb_return(skb), which frees skb when cb->err is
+non-zero.
 
-Sorry, I should have said where it applies.  The series is based on the
-ntfs-next branch of
+__nfp_ccm_mbox_communicate() then checks the returned error and jumps to
+err_free_skb, freeing skb a second time.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/ntfs.git
+Give nfp_ccm_mbox_unlink_unlock() the same ownership contract as
+nfp_ccm_mbox_skb_return() (free skb on any error, keep it on success) by
+freeing skb before returning -ETIMEDOUT, and return its result directly
+from __nfp_ccm_mbox_communicate().
 
-at 329758f9d73b ("ntfs: trim the sizes after a short write").  ntfs-next
-has been rebased since, so that commit is no longer on the branch.  v4
-with its base is here:
+This issue was flagged during the netdev Sashiko AI review of v1 of this
+series. The finding was triaged and fixed, and this commit description
+was drafted with the help of AI, then verified by code inspection and
+compile-tested against linux-next (not reproduced and not runtime-tested
+on hardware).
 
-  https://github.com/xerrni/linux.git ntfs-delalloc-fixes-v4
+Fixes: d3e4dfe060cc ("nfp: add support for sending control messages via mailbox")
+Cc: stable@vger.kernel.org
+Signed-off-by: Elkin Cruz <elkin@google.com>
+---
+ drivers/net/ethernet/netronome/nfp/ccm_mbox.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-v5 will be based on the current ntfs-next, 94ebffe9b5d7, and its cover
-letter will name the tree and a branch.
+diff --git a/drivers/net/ethernet/netronome/nfp/ccm_mbox.c b/drivers/net/ethernet/netronome/nfp/ccm_mbox.c
+index aa8aba4ff7aa..86d2569ff176 100644
+--- a/drivers/net/ethernet/netronome/nfp/ccm_mbox.c
++++ b/drivers/net/ethernet/netronome/nfp/ccm_mbox.c
+@@ -457,6 +457,7 @@ nfp_ccm_mbox_unlink_unlock(struct nfp_net *nn, struct sk_buff *skb,
+ 
+ 	nn_dp_warn(&nn->dp, "time out waiting for mbox response to 0x%02x\n",
+ 		   type);
++	dev_kfree_skb_any(skb);
+ 	return -ETIMEDOUT;
+ }
+ 
+@@ -576,10 +577,7 @@ int __nfp_ccm_mbox_communicate(struct nfp_net *nn, struct sk_buff *skb,
+ 		if (!nfp_ccm_mbox_is_first(nn, skb)) {
+ 			WARN_ON(!to);
+ 
+-			err = nfp_ccm_mbox_unlink_unlock(nn, skb, type);
+-			if (err)
+-				goto err_free_skb;
+-			return 0;
++			return nfp_ccm_mbox_unlink_unlock(nn, skb, type);
+ 		}
+ 	}
+ 
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
