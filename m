@@ -1,54 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394151;
-	b=rLnu4KJfDeKkM5KQTC3xS0PvqxbR+L6r/3VnvF2Cpi9Z2w87k0SGT+fXumgfi+tOl/Kl
-	 346nFdJ5Y8TNCsrmiPTB0I69rr3FCSEYfowI6o1MQoT4DjIc9Ae/7xBlGlCkfLkFBbufM
-	 3Qi99LC8Mq3qKsjMOoOXnc86GQo01dImZG8+XO5lz9t2XnkEYGvq7FIm7ZfstuEOjMjB4
-	 flM9J3YGxFY/Xg3hVlKChjnZjOSHTqWD/8zpnIh+otaEdd8b6YM0nj+lZUMqbX+y7gl49
-	 Lnunt0P44jR+LpdmDn+c70JD2LKH2P+t1f3ujhAkUG4/+50B1cUjcIUejf6RFaB2NvQ==
+	t=1796394438;
+	b=mOuCkCpVdpykRYH6kkwNjplzTup1ZAc6kKJQrCp9nYT/EzrZkHqqv2oCNx1PGJ0u7Hq7
+	 8sVGPNzq41oB+50iT/2UR018rCGnYimsDme1NNigPbl+SJsm80AS+p1KaChTTkyaHazID
+	 HfC2lkNtVLKihdaP+e8JE6nbB0fzNhwjZkDyDvzp1cwk7Dr4jx65n4Xzc9ThksTdl8Yx0
+	 E8s2CbRDAlniDh6nBmdlYcilKzAnxZNdZUIQJJaGk2/JZALd8FAM5EtlQ4x6A9y1H0xD9
+	 /wyE0aCxNxZ4ZoAfTz3zmmb415fBmhYsLe5hozXJJtDI/8X/RTt8gR4u5/c03r0/mRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394151;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=j83ZGRoy6iPo/AZUhvOjdubpa6DbQ2Yolbow0/Z3Xlk=;
-	b=VM1Zil/UvWuvsLd4YwCSUlFpm3mhG4sf+2kAutahfSd1OJbn3g5gbZUk18/KeFiHovPh
-	 3S/amvjwUw5hi58ASP4EadUABcdLPsGAQQ5sdozkax1+RWeWVjqJN3TtqwwLzDySeHm7x
-	 DRAnDXTKRrZ1RZeDxDUhMqGWU23BeWDyz3Sgvi0l/urIpTulRvNc7cIeCw+dGZsvc9QyY
-	 uq+yAxKIfU8NKlTULzXGUnqNS+/xv/FRtoMv0yg06hIdJOoxAfl6esDSxg1uPVZ/H7yFV
-	 E4swtbjmQjJMnoTgRhHVpZRmA1rFw1rgZ5Z0XQFiUGv7GopnO/I+/fx3X3GnUIGKTmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394438;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=kJfYay8pBmPreLzhwLbn4KB4txZmFi27/B2bX0SsZPA=;
+	b=gvjr43/85gKzmb3B8+Nq66VyLr+tK3/+cF0BZcpyGQ3z9/YUMrFyf+Gs3m5Z8ax7ZSy4
+	 MCSztK6+s+oMg6X0F2Sgv/ZKK+FlCbTqlYcWEmlua0hBhytJ7gC3DQhRzX/g8yBlr5S/J
+	 6iFY/BiClKJ+swH5qaFtOyzPYleppP9WqOvusPXfhMYrWZqQzDw6582cfa+bmNJuzb0nP
+	 KVNPWh52O7rrBRZb7cBTJhpG99BYhPd0rrSO4PWbDYegEtbq8d5us3rryRTUhAiDbUuuE
+	 M85SxAeQEGIUtOkWlBO07S+tFisaoC67vNRqrtpGnQTyQovFqx44nwfboiJvK3hjkkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l4T+9LdB;
-	arc=none smtp.remote-ip=91.218.175.200
-Received: from mta0.migadu.com (out-200.mta0.migadu.com [91.218.175.200])
+	dmarc=fail header.from=debian.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W0OhEGdD;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74CD606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 14:22:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D74CD606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C4D606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 14:27:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1C4D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l4T+9LdB
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=GdI3nz+eBJ9DBw3y9zOS+Rr9vMMPnVU07iAbOplCsZ0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796394147; v=1; x=1796998947;
- b=l4T+9LdBkLimz6/n81DjbIorJ2dvjQnbDD0rOIpEFaur7ciDtCP64GxmYUYnyoSG70xLax8d
- bHqpzJCmdP5tyh84KfiS+mcJD+3XJvhHeCGIeqnJS0XWnS0v05drtZjqtYJ/HUUgoal06ih6Ipi
- qMoly/u5O2kt9V4yJzPHxseE=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f4488cb974964e83;
-	Fri, 04 Dec 2026 14:22:27 +0000
-X-Mizu-Trace-ID: f4488cb974964e83
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <0220d594-041c-41f7-b8ba-84cfaffda1af@linux.dev>
-Date: Fri, 4 Dec 2026 14:22:26 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W0OhEGdD
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so5429365e9.1
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 06:27:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796394436; x=1796999236; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kJfYay8pBmPreLzhwLbn4KB4txZmFi27/B2bX0SsZPA=;
+        b=W0OhEGdDC+dsTBEQa5+dg6QN6vJ/EcdxFPig67iSEMXTTLNRkKtYTzfi6lmuqvyAod
+         sUmo7LeZNvUgnAgrYv+0arAyTOBsO3ZSdWBglCk/gnU1nn1Q3457Dj35WkdBNB89D1W9
+         cRIUC9mIF2UQPA2oE5YBv/dsa/kLzf3y/jxy46AaH2ja5Vfs+FV+gV+wmSGWP3IR/XoO
+         cFCwLkq0M8w8zIHyWvSpCziCw/8uGWsP1dKEsbFoJ0zINfELAE2G+uOWm5NM+IMzsXNh
+         IVDBtssrV9cHw1xt6fv2+7ljHeTgajd+6e6kpnxM3pRqRcPdBl3D47CcvpJxBm/JwKGc
+         ZV6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796394436; x=1796999236;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kJfYay8pBmPreLzhwLbn4KB4txZmFi27/B2bX0SsZPA=;
+        b=Ie/XM+uDUFQ0pRpkvrFp79cWo/djJYQDzaKfE1+NFvec2UTAUNIzORgUtQYkKudHvj
+         p6GnjdYvAMqRmLBH3DMrbWvEK4J69ehrWTiSebn1P5bR2Sf8CoDP638RljhS5u0TtIx/
+         ev+WwKrScOe+nZ+9PYX9XJeXwUmDhOmLMYLFm1OW0Ynkwi2LJXScthWLTNJtQyypxKIT
+         BPAbk8WWc/6G5eb3Su36n0HW4GRhTSHE4fXNqSXqu2viG13gtNYX+nc98adbyAOa3vCx
+         Xv4rEZFkr4VKtkjNgdFfIZztPTFcJRoJerCg4+xBZjwWGjTwJo5D1228m5x0NjcaE+hK
+         KVHg==
+X-Forwarded-Encrypted: i=1; AL+hErEnvW7DFD43c5aC5k9d0AbNGSF6MLQ6PqZsu9FDszJ71sqLwisKNPoy8Ui22u1orLHIN5ObC9s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/W7p5KMLIkWXiVugTp6ldyppZFXVLdOiVdjt+C7EmwTvGudVxW
+	fVIY2tL3dThvS+byANMt0SsgiEscGNAeRpPwrl0OhMG4GkxkszDpVfzaob6ochPZ
+X-Gm-Gg: AZFdTZf664jmMUhEAxfOREPH7OQ5Y2lA0p7WuHNxcYZCv094LTBz1mtBDQNxccOgYxF
+	hqVDVz0hWaIeBCM2cxd5Y+EN0B8Jmg0XsYIMcjf4l3dhr4nEt3I3tizfKpNO801D7DuRqrliDac
+	mYuZU+ho/ffN4KxlBjpw1iJ5dOaDK+mzlSrjQAKGl2G+UJi8XdITwKy7VWsXGL8l/uCn7DdQvQ/
+	fga3t3zAC14cX+Pi+LsAOpJWEfGTjGT3WlKkJcNGIbnmDO0jv764zBJPVCuhPnbIPZm4vTkS0w2
+	q6hLSWV99hXJsiDPhwPT5BH8Ds1A5DcJDJJwPKqHRZNYzDGSXOGEFjCjH0JHg37mZwAaAaH9IPM
+	YFWw4j9N5nfJLPvXdrxmpPdf7mPc4A5bJ3ddf2NI1sgj37uS+Ihn8fREfCi9OReOfXXJzTOj1o8
+	nEgkGLB2PAVbiBgYpl76W0Ik0GRT9Vnr7rx1qCicszZnX1WWYBGwOA61ZNT0gqULw0s0eTn4YyW
+	FH+aAGS1sP+27NxontKiYbRQUy2ztR4EF41diiQGCEWwGssGv8aRu3OBjar6XO3KYeH6EvDShaq
+	OCqYqSsSYBYbqrX3RXjesXvtJwgeUfgTDxxcboNJAo5MQdD6kfMPWpGdQwVe6M4vs5V/AZWgYJK
+	UvEQK3YcVMw==
+X-Received: by 2002:a05:600c:46c9:b0:4bb:5f07:10d7 with SMTP id 5b1f17b1804b1-4bbeb8eb672mr44706735e9.26.1796394436051;
+        Fri, 04 Dec 2026 06:27:16 -0800 (PST)
+Received: from eldamar.lan (c-82-192-247-196.customer.ggaweb.ch. [82.192.247.196])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm166960305e9.3.2026.12.04.06.27.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 06:27:15 -0800 (PST)
+Sender: Salvatore Bonaccorso <salvatore.bonaccorso@gmail.com>
+Received: by eldamar.lan (Postfix, from userid 1000)
+	id 32170DC04A2; Fri, 04 Dec 2026 15:27:14 +0100 (CET)
+From: Salvatore Bonaccorso <carnil@debian.org>
+To: Julien Leclerc <julien.leclerc@saatchi.fr>,
+	Jeff Layton <jlayton@kernel.org>
+Cc: linux-nfs@vger.kernel.org,
+	1153524@bugs.debian.org,
+	Chuck Lever <chuck.lever@oracle.com>,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH 6.12.y 0/4] Backport for "NLM/NFSD: Fix lock notifications for async-capable" 
+Date: Fri,  4 Dec 2026 15:20:28 +0100
+Message-ID: <20261204142703.1100372-1-carnil@debian.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,142 +103,89 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on
- user fault
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Marc Zyngier <maz@kernel.org>,
- Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
- Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Christoffer Dall <christoffer.dall@linaro.org>,
- Jintack Lim <jintack.lim@linaro.org>, Leonardo Bras <leo.bras@arm.com>,
- Wei-Lin Chang <weilin.chang@arm.com>, Yanan Wang <wangyanan55@huawei.com>
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
-Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Hi
 
+In Debian bug https://bugs.debian.org/1153524 reported a regression
+after updating from 6.1.y to the 6.12.y series, explained as follows:
 
-On 03/12/2026 10:45, Lorenzo Stoakes (ARM) wrote:
-> The S2 user fault path tops up the MMU memcache (used for page table
-> pre-allocation as the point at which page tables are installed may not
-> allocate) except when:
+> After upgrading an NFS server from the bookworm 6.1 kernel to the
+> trixie 6.12 kernel, blocking locks taken on an NFSv4.2 export by two
+> different clients are no longer woken up when the holder releases
+> them. The waiting client stalls for about 30 seconds (the client-side
+> NFS4_LOCK_MAXTIMEOUT back-off) instead of getting the lock as soon as
+> it is released. Setup
 > 
-> * It's a permission fault AND
-> * dirty page logging is disabled AND
-> * pKVM is disabled
+>   *   Server: Debian 13.7, linux-image-6.12.116+deb13-amd64 6.12.116-
+>       1, nfs-kernel-server 1:2.8.3-1. The export is on ext4 (md RAID),
+>       options sync,wdelay,hide,no_subtree_check,sec=sys,rw,secure,roo-
+>       t_squash,no_all_squash.
+>   *   Clients: two Debian 13 hosts running 6.12.116+deb13-amd64,
+>       mounted with vers=4.2.
+>   *   The clients have run 6.12 since August 2026, and cross-client
+>       locking worked while the server ran 6.1.0-54-amd64. The stalls
+>       started on 2026-11-05, when the server moved to 6.12.115-1.
+>       Nothing changed on the clients that day, so the regression is on
+>       the server side.
 > 
-> At which point it is assumed no page table will be allocated.
+> Reproducer
 > 
-> However this is not safe - if the mapping size differs from that at which
-> the permission fault was taken, we must install a new mapping, which may
-> require a page table. This can happen when:
+> client A:  flock -x /mnt/share/testfile sleep 5
+> client B (1.5 s later):  time flock -x -w 60 /mnt/share/testfile true
 > 
-> * A guest hypervisor replaces a block in its own S2 with a table without
->   issuing a TLBI (likely due to a bug) - the shadow S2 mapping size is
->   clamped to that of the guest's S2, so the shadow block has to be
->   collapsed.
+> Expected: B gets the lock after about 3.5 s. Observed on 2026-11-09
+> with 6.12.116-1: 31.61 s. With both processes on client A, the wait is
+> 3.51 s. Server-side traces (6.12.115-1, 2026-11-06, kernel tracepoints
+> during the same test)
 > 
-> * A guest hypervisor does issue the TLBI, but races with another vCPU
->   which has already taken a permission fault on the shadow block.
+>   *   The blocking LOCK from client B (WRITEW_LT) reaches nfsd, but
+>       nfsd sets the lock without FL_SLEEP: posix_lock_inode shows
+>       fl_flags=FL_POSIX only. The server therefore treats it as non-
+>       blocking: it returns NFS4ERR_DENIED and records no blocked lock.
+>   *   When client A releases the lock (OP_LOCKU), no nfsd_cb_queue or
+>       nfsd_cb_notify_lock event appears. CB_NOTIFY_LOCK is never sent.
+>   *   The client behaves as designed. It waits for the notification up
+>       to the 30 s cap, then retries: two LOCK attempts in total, at t0
+>       and at t0+31 s.
+>   *   I found a recent nfsd series that fixes the FL_SLEEP test in
+>       nfsd4_lock (introduced by 7e64c5bc497c), but for the opposite
+>       case: FL_SLEEP wrongly set on non-blocking locks. This report
+>       may be the mirror case, but I have not confirmed the root cause.
 > 
-> * Nested virtualisation isn't in use at all, but the VMM replaces a THP
->   with 64K hugetlb pages while a permission fault on it is in flight.
-> 
-> With the memcache empty, kvm_mmu_memory_cache_alloc() hits its
-> guest-triggerable WARN_ON(!nobjs) and falls back to a GFP_ATOMIC allocation
-> under mmu_lock, with a BUG_ON() if that fails.
-> 
-> Therefore, top up the memcache unconditionally. This is cheap, as the top
-> up does nothing if the cache already holds enough objects.
-> 
-> Note that dirty logging had a similar issue, addressed in
-> commit 56fd1fc526e6 ("KVM: arm64: Top up stage-2 memcache for dirty
-> logging faults").
-> 
-> Local testing with dirty logging disabled indicated no performance
-> impact.
-> 
-> kvm_page_table_test was modified to take 65,536 permission faults with
-> dirty logging disabled, and run on an Apple M2 with the kernel under test
-> running as an NV guest. The median time across ~70 runs was 1.059s without
-> this patch and 1.062s with it.
-> 
-> A control stage in the same runs, whose code this patch does not touch,
-> showed a similar level of variation so this is clearly within noise levels.
-> 
-> Fixes: 7d894834a305 ("KVM: arm64: Add usage of stage 2 fault lookup level in user_mem_abort()")
-> Fixes: fd276e71d1e7 ("KVM: arm64: nv: Handle shadow stage 2 page faults")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Reviewed-by: Leonardo Bras <leo.bras@arm.com>
-> ---
-> v2:
-> * Switched to always topping up as per Usama.
-> * Got performance numbers as per Leo.
-> * Tweaked commit message to be more succinct.
-> * Retitled the patch as it is no longer NV-specific.
-> * Added a Fixes tag for the non-NV case, which predates NV support.
-> 
-> v1:
-> https://lore.kernel.org/r/20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org
-> ---
->  arch/arm64/kvm/mmu.c | 19 +++----------------
->  1 file changed, 3 insertions(+), 16 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index a0d4981ebb99..4ef32bedb327 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -2248,28 +2248,15 @@ static int kvm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
->  static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
->  			  struct kvm_s2_fault_result *result)
->  {
-> -	bool perm_fault = kvm_s2_fault_is_perm(s2fd);
->  	struct kvm_s2_fault_vma_info s2vi = {};
->  	enum kvm_pgtable_prot prot;
->  	void *memcache;
->  	int ret;
->  
-> -	/*
-> -	 * Permission faults just need to update the existing leaf entry,
-> -	 * and so normally don't require allocations from the memcache. The
-> -	 * only exception to this is when dirty logging is enabled at runtime
-> -	 * and a fault needs to collapse a block entry into a table.
-> -	 * Under pKVM a permission fault can also collapse pages into a block,
-> -	 * which needs a fresh mapping object, and the hypervisor requires the
-> -	 * min-pages memcache even when the install allocates nothing.
-> -	 */
->  	memcache = get_mmu_memcache(s2fd->vcpu);
-> -	if (!perm_fault || memslot_is_logging(s2fd->memslot) ||
-> -	    is_protected_kvm_enabled()) {
-> -		ret = topup_mmu_memcache(s2fd->mmu, memcache);
-> -		if (ret)
-> -			return ret;
-> -	}
-> +	ret = topup_mmu_memcache(s2fd->mmu, memcache);
-> +	if (ret)
-> +		return ret;
->  
+> Impact
+> Any application that serialises on files shared across NFS clients
+> stalls for 30 s per contended lock. In our case, PHP file sessions on
+> a two-node web front caused gateway timeouts. We have worked around it
+> (sessions moved to a database, load-balancer session affinity), but
+> the bug still affects other shared directories.
 
-LGTM! Thanks for the fix!
+It was forwarded to th NFS list:
 
-Acked-by: Usama Arif <usama.arif@linux.dev>
+https://lore.kernel.org/linux-nfs/SADPR02MB574770B2C27CA5277D9878958CE84D2@SADPR02MB574770.namprd02.prod.outlook.com/T/#mf090eb57d7770d471224ec0cb6a564ae2010d75f
 
+Jeff Layton determined:
 
->  	ret = kvm_s2_fault_pin_pfn(s2fd, &s2vi);
->  	if (ret == -EHWPOISON) {
+> Ben Coddington's series fixed the check in v6.13. None of it went to
+> 6.12.y:
 > 
-> ---
-> base-commit: 012e4bc01e339a65dc7c59181b5efb33b171d12c
-> change-id: 20261126-fix-nv-cache-topup-9ab1fd829014
+>   8cf9a01edc21 ("fs: Introduce FOP_ASYNC_LOCK")
+>   2253ab99f2e9 ("gfs2/ocfs2: set FOP_ASYNC_LOCK")
+>   7e64c5bc497c ("NLM/NFSD: Fix lock notifications for async-capable
+> filesystems")
 > 
-> Cheers,
+> The recent patch you noticed is 246a90a5109b ("nfsd: fix FL_SLEEP
+> being set unconditionally for all LOCK types"). It fixes a bug that
+> 7e64c5bc497c introduced, so it needs to be backported along with the
+> other three.
 
+The 4 patches following are matching the above.
+
+*Though* I defintively prefer if those will come directly from Jeff or
+will get an ack from him here.
+
+In Debian we will be in need to apply those ideally with the next round
+of updates we are going to push.
+
+Regards,
+Salvatore
