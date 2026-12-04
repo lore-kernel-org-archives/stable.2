@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.251
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796343463;
-	b=wKxaaVbgT04SQjDlKRxnvcK2pErKekYSciiBgqGLSj7akTaW3mO+y2sqFZK2VEchjAEk
-	 wn3ecMlCasclf6r+44aA4GzzeexBcsEksKB3UBnTrkOT1j/8p6vESAo9BGgFlljXi/FqW
-	 MGCKoUA8GJNkgN6eqrtCP/aYYKh4Qgu/ZkYuNBlf6KYFJ5H2WvBjnXsu3p2IO6y9XljCP
-	 lU5NTFTAJcwgBtwYI9TjYCaEZT1KogaaFTGxTxyMOwjTc6+RA6QJS7Uzoy0V+bL4/8AED
-	 EqYaNSm3yLMMDFlbFxL/0WTjfoyKiAK8jDMNsyju+5KmTfbt4P8TbsD9f/ZwJXgBz9g==
+	t=1796343467;
+	b=kcLzpoC5Uy/3Uq/zxRgvNcDYIFL2Vp5tmAHVoHtxzEAj+tztD8l8t5HJEfsmXz5ULuFC
+	 RoALDWdCksNXH2i3z+d32Bmb2bw10oSfqjJXBuiwIIKEEfzgpTJDJ4sZuVQYgjTupqY15
+	 XS9UHQS1N0MGVycd8OhEUCUFGyh5Naeh9yJwGo1/ufSXbTFJaipXlqWPBUrRv0DSb66Qk
+	 31LOzMtC/z3a3fjC4yHIriroyT5fCGP5sbdAyoFUceo27y2lDRddJ6BvwEoNfyD7R8FZs
+	 v4ObA5z0ObgRw9tdWkTIG6r39C5w2BfXKRcoUf2Rh89EXwvS3qQsb/3oPTvk3IFoVwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796343463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796343467;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:To:Cc:X-Mailer:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date:Message-Id:
 	 In-Reply-To:References;
-	bh=au+n+/YsqqjXM9RH5oxhe/9z0bvoIcND9LmxWsKfd38=;
-	b=c8Snedcsd4B8T8mF6xJVnj3D6EOeRrP3Q1dbnyP0oh4Sv3q50pI4TiXEcNh+l0GczpYa
-	 lH6fSTsHPUmUMYI1qy8pUNPyY4GXiQDoB1XsAGpq7EWIXIhMu0MjyX+nU+ZrpPgG10R5s
-	 5CyZyUWKY5nvLJVB8O9jYQnjMDD/GTKAqzmHJmZqdwdlHwJzSIrRGd/inWGFrQFE7TDR8
-	 QNYZYT2TcmBNhsbwMLpJzlahGLsNUJ9R5WVFBI14G3Z2bfbLtk8geI70wrk1TUTjhxvh9
-	 iYW4l0UVBSdT/a3MME7kJ8ypsEzub2+njElc4NKR3z+TH8JD3wP7B/7cMkHheOGAnfA==
+	bh=9UFWeAKRx4/gnJQmPei9RWS7t6vaDuHcaYJmIs+UTEE=;
+	b=qjgMy2vmC0zJd+77D9U5chkVgNQgWVMnHaPvmqqk7Dv6SuCVIR3KeqSW93sh0hxUO82J
+	 GKJ05SDW93t+/+2rfThEaGIB5fkmF3oqavFw/W1p0AyUHIEEK+8GHayplgNPoYPyON9C3
+	 N/dAU6CpMnh6ZlS0zE17IfoxD/parBXza06GvMEZCF2kd6gWJXP3c73hHvHpKO2VILrSv
+	 hwSYob4iKYEluybTfqAUvnoA5HZ/36TQYImIiSZ4uuG8Ls81admCfpTu0ISwOAenK/b5B
+	 MVwusM43f1LLKK4xuxXO1Bw2nDduGbI+npNBVSqPLnyEipVD3pADsV/eKaJy+E+2DHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cressey.dev;
 	spf=pass smtp.mailfrom=cressey.dev;
-	dkim=pass header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=qmeAdf1I;
-	arc=none smtp.remote-ip=95.215.58.19
-Received: from mta1.migadu.com (out-19.mta1.migadu.com [95.215.58.19])
+	dkim=pass header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=bJcu4OIw;
+	arc=none smtp.remote-ip=91.218.175.251
+Received: from mta0.migadu.com (out-251.mta0.migadu.com [91.218.175.251])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 567C7606A32F
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 00:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 567C7606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29ECD606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 00:17:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29ECD606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cressey.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cressey.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=qmeAdf1I
+	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=bJcu4OIw
 X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zyuby3buE3YpVUuVZzkZac0YYLmQp9ovXqqhH857DLI=;
+DKIM-Signature: a=rsa-sha256; bh=LfSV0qQNija+3fqtwhEPvv8ZI6hksmeMy+jN+qOHhPc=;
  c=simple/simple; d=cressey.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796343460; v=1; x=1796948260;
- b=qmeAdf1Ix8ZhnqPYK1UFru2xRChQCoz1Qq0HZwKBbyjhgkaAp/UU7z6XAik4lGRooqBFaMTB
- cO4TYiOW08SSyd5npG1emDiV01cuvbjxiKwHxZmOpeYfg92/pStEZH47PCg2JcOwhVMuARPeHaq
- HklfdS0CVXpIHLPVvwjNWqy4VUMPtplZmpypwkYmCJ592zKWZMyfLH+lSIdQkkwJzz+QqzX8lFC
- 1Fc2Mq9M/5u5R/ADqmGMpX+qZlzPTnvoNQjOZW4DxW4BfDOJ8ivEtI4P4eqtA2V1qn0IMaLUOiQ
- KijXPClsBwolE1gaabyatrOKe/Xo0cHnfXmkK0rwyWTOA==
+ t=1796343465; v=1; x=1796948265;
+ b=bJcu4OIwSqD1DvXwu3/+dVpvvaSEF8/609/3IvYKGd9GMW5nvWAgNl7rEXY9a50P1Z1k5HW8
+ 5FLPBWYt50wzocyKQ2hsU00pvSSQA+Tm/VU3VLovNN8INNlLyldeOyxUTl+sBBt6lQCp0I1cHdD
+ 1i9rWFMoggveglamn63fc6C6Z37vFu1K65htynZCkquow2sA2fv6+dxjWJNcp/XKHVJ3/B/3Hnx
+ sRFDCGLmIx0m6aan+MdUaChUfBQbgiLbW2sXr8lvhsuw1zTah+aqrVS04acrmUwc8wkiQzr1U7t
+ MbCXuWmGGwPcYvG1owJ1b21MUZhJO3R1jjRLqPofuAX+g==
 X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a02a8daa7a84db39;
-	Fri, 04 Dec 2026 00:17:40 +0000
-X-Mizu-Trace-ID: a02a8daa7a84db39
+Received: by smtp.migadu.com with ESMTPS id 63d03206d27dac6b;
+	Fri, 04 Dec 2026 00:17:45 +0000
+X-Mizu-Trace-ID: 63d03206d27dac6b
 X-Migadu-Flow: FLOW_OUT
 From: Ben Cressey <ben@cressey.dev>
-Subject: [PATCH 07/11] clk: clps711x: Assign .num before accessing .hws
+Subject: [PATCH 08/11] clk: starfive: jh7100: Assign .num_reg before
+ accessing .reg
 To: Junhui Liu <junhui.liu@pigmoral.tech>, 
  Manivannan Sadhasivam <mani@kernel.org>, 
  Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
@@ -81,48 +82,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Date: Thu, 03 Dec 2026 16:15:45 -0800
-Message-Id: <20261203-clk-onecell-count-order-v1-7-2b0e4e8d9ea6@cressey.dev>
+Date: Thu, 03 Dec 2026 16:15:46 -0800
+Message-Id: <20261203-clk-onecell-count-order-v1-8-2b0e4e8d9ea6@cressey.dev>
 In-Reply-To: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
 References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
 
-hws[] is annotated with __counted_by(num), but clps711x_clk_init_dt()
-fills it before it sets num. The count is still zero with Clang 20 and
-21, where kzalloc_flex() does not set it, and on v6.6 to v6.19, which
-use kzalloc(). With __counted_by enabled, CONFIG_UBSAN_BOUNDS reports
-the accesses and CONFIG_UBSAN_TRAP makes the first one trap during boot.
+reg[] is annotated with __counted_by(num_reg), but
+clk_starfive_jh7100_probe() does not set num_reg. The count stays zero
+with Clang 20 and 21, where devm_kzalloc_flex() does not set it, and on
+v6.14 to v7.3, which use devm_kzalloc(). With __counted_by enabled,
+CONFIG_UBSAN_BOUNDS reports the accesses and CONFIG_UBSAN_TRAP makes the
+probe trap.
 
-Set num right after the allocation.
+Set num_reg as the other jh71x0 drivers do.
 
 Found by an LLM-assisted check of __counted_by users.
 
-Fixes: f316cdff8d67 ("clk: Annotate struct clk_hw_onecell_data with __counted_by")
-Cc: stable@vger.kernel.org
+Fixes: 838c0a41d7ed ("clk: starfive: Make _clk_get become a common helper function")
+Cc: <stable@vger.kernel.org> # 6.14.x
 Signed-off-by: Ben Cressey <ben@cressey.dev>
 ---
- drivers/clk/clk-clps711x.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/clk/starfive/clk-starfive-jh7100.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/clk/clk-clps711x.c b/drivers/clk/clk-clps711x.c
-index 27a57a9b3cb34..e2185b3daac99 100644
---- a/drivers/clk/clk-clps711x.c
-+++ b/drivers/clk/clk-clps711x.c
-@@ -57,6 +57,7 @@ static void __init clps711x_clk_init_dt(struct device_node *np)
- 				    CLPS711X_CLK_MAX);
- 	BUG_ON(!clps711x_clk);
+diff --git a/drivers/clk/starfive/clk-starfive-jh7100.c b/drivers/clk/starfive/clk-starfive-jh7100.c
+index 079da88ec66cf..c16343a41b21c 100644
+--- a/drivers/clk/starfive/clk-starfive-jh7100.c
++++ b/drivers/clk/starfive/clk-starfive-jh7100.c
+@@ -291,6 +291,7 @@ static int __init clk_starfive_jh7100_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
  
-+	clps711x_clk->clk_data.num = CLPS711X_CLK_MAX;
- 	spin_lock_init(&clps711x_clk->lock);
- 
- 	/* Read PLL multiplier value and sanity check */
-@@ -139,7 +140,6 @@ static void __init clps711x_clk_init_dt(struct device_node *np)
- 			pr_err("clk %i: register failed with %ld\n",
- 			       tmp, PTR_ERR(clps711x_clk->clk_data.hws[tmp]));
- 
--	clps711x_clk->clk_data.num = CLPS711X_CLK_MAX;
- 	of_clk_add_hw_provider(np, of_clk_hw_onecell_get,
- 			       &clps711x_clk->clk_data);
- }
+ 	spin_lock_init(&priv->rmw_lock);
++	priv->num_reg = JH7100_CLK_PLL0_OUT;
+ 	priv->dev = &pdev->dev;
+ 	priv->base = devm_platform_ioremap_resource(pdev, 0);
+ 	if (IS_ERR(priv->base))
 
 -- 
 2.56.0
