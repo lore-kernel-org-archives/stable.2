@@ -1,95 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796357758;
-	b=N4Ce8+zoNq+/JY2JpQTFLtXQud9YwRVgN82W6H/Ki3zf9D4AFT0ipd1KTccpzlvVkvT1
-	 kvfbseKyM9w4z1Sw8QuXEx1ZySy4SSjUoiyOU0QNssQmzL83Y+CWwube0n47FCHqzGrEb
-	 mILElOZmMP7XFDxG1umNkv1PWdyxLUr/LrHL2CEVM5rfHrM98lMKZATVxAIWoyzyzt4P6
-	 4Y17pujMY4b2JHshfFtNafOQPqQUgnmMlVNMhMvcwUJLpM6QMJQbXETbvsUiBqkxnNtay
-	 lH3OoqNUBNC97Rr2/jM6UjE/jp8z/HR5WkDQd72AYyHu7mvLwhN+gatKRZckxbQXE4g==
+	t=1796357765;
+	b=bso/ZNNYcwSduN0crUA31i4laGq1jVmduW4mz3mJJxI6oIJusp61UPAkKWpzfOipH3RE
+	 ZPOYNgV8zvohWXmbzTNdF1ZShaQZJKIwR4PxpjvJD8eVl6hQv8vQYXpT9tyxzEcM4wGzo
+	 mFF7stn3WhUsn4XPb4oPjuo5mv5ctOHUnSFPPjrEUJloFCr8TiYsXHoRGObV645uGE2K8
+	 ZWPTPyFjGS1iOwSIJxRXo2oX0HbyQjDI1qkl2N8YSxAaj5ilq/SZnW6uYKAe9chfsaV6Y
+	 RKSBRnNACnA7aSFeaGXMIVPa/nxI24Ys1ca007q3hxAQKVoj3Wk6f0ATkcFfWgzVjzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796357765;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=nH1fYq9KOpv+/NRLdV1/jzct92LNZx3GKk3gLWnTb6Y=;
-	b=BwNw2jzF8AfLFmLGz5iE4xLZ/Lz3J+3UNlYv+ClBv8IAtPs/1bWY8KEEToUxht4il0d4
-	 qVGXZIZxvRiccTecdmkNhwlfmL3Gs9pO3DGZb1/vLARmclGqRVYnteCh5ehPuBJmUh2J5
-	 Wqb8lq+dWyTdxTMKQOXpKFnZImudMbi/I4mo3C+K/yxsTmfbc70jPcuGasGfMebJce4My
-	 ECMjkXDhZaC6Lri370nBSfEu2BRq4epVCrp+eD86my48QNROLhB7vRDU/r4SYHq2PGCp/
-	 Iqw/VMlsh6A6wYW1pid/bF3jlPP44d2o+1fs7RXKkBaF6taCesnrXijD0RQcdDVUtYA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=oIFQbzQW9ABtxVt+JND/n6/GgFxSCrcJi6qJxK5qA0o=;
+	b=jcs+SaUL14bJ0M2YWVL6e0oa1AcXiKxIRfx/zAXhFMIKSovXMMlV4TX3vGoZbMMYez9N
+	 fUeLOiFyA4ccHwcnqkmQJ2tMYaEpvA/Ra5vhx8BvEXTPbti0xSwgUJnKHl+HM/RDQ++uC
+	 sLxrVCtWrgvyWTX/8E67pCERHjH7dEjD9Sut5nsOZvKawV40rAs68BhJN80BS+3f8Igki
+	 62HrUguaUAwMldLin2SOyTiSPqgZ0VeYV5sXZo5AZBPXEBsTS8DuN6O5MtuLKpzsc2d2i
+	 Wj2bx/XGXSKyT52wHQUZjsWAfVPtjpkKvnKc15x6N/eJ7j5Pr163mFOHwAgN5M4nmJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lm2QWp1k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cv9QbfSw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2EA6606A32C;
-	Fri,  4 Dec 2026 04:15:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4344C606A32D
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:16:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lm2QWp1k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1808D1F000C2;
-	Fri,  4 Dec 2026 04:15:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cv9QbfSw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 203291F00897;
+	Fri,  4 Dec 2026 04:16:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796357757;
-	bh=nH1fYq9KOpv+/NRLdV1/jzct92LNZx3GKk3gLWnTb6Y=;
+	s=k20260515; t=1796357764;
+	bh=oIFQbzQW9ABtxVt+JND/n6/GgFxSCrcJi6qJxK5qA0o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lm2QWp1ke/qxV9ct1umQ0YVbA2krv84l3FKwziixLiuFz4kZUVEz7Uq2VzJkResz2
-	 wIMXODthi6C1+854xHJ0bkeK0AsHWPQIEwA50R59wRKBI/K7MJRK2h1OjcI55UZR07
-	 sRRgBSmMhtRE3EqHYjp77f/fFyBGvfhjBttRsK1S8sfairyRJvW6Y1AuiGmw+eXgjb
-	 RO8zJL1eOzMXOUP6v4HwhJUv3qCf9JYTEEfAe54CiqY3OLOlZRzrnaCExRkgOe2tly
-	 +5feA+Jbf4vIAfb/03+Q8brC8y9PFZ2fSuNBTWCveZjc5dPozuoNcjduwOnmbiQ1VN
-	 rZQi9fieASUrQ==
+	b=cv9QbfSwjhUhAclVbZmbOHnvBwKMw6Zbfk0FJHlcpjTFSDQ1Cdw/XlyMmUc9mJMMd
+	 mM32dptPqpc4JNSxmuB8/E/q4gBBc4pR0Vu68K+LlXIMtmiC21R7jH+YSYs4uq5JI5
+	 dPxu3oy4DxDh2i82Ci3xOIZIV1smfKUCueSBDQ5q/9Ri3P2QeJbgWaTKjN8ag04Ejr
+	 yHDn8H/q5/zP9U0MppD5Ox7B6PULKElowSu5UTbF3DyixegCzO0U90l4qzZEQPIJzb
+	 IgBMV1PapFsXqCqMg/fMKKuuMbaxraxkGJADDT99jGhfxr+th6vUnD0zoytyRw3AmQ
+	 ZzwB4WirAmVXg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Ian Rogers <irogers@google.com>,
-	James Clark <james.clark@arm.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Alexandre Ghiti <alexghiti@rivosinc.com>,
-	Andrew Jones <ajones@ventanamicro.com>,
-	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
-	Athira Jajeev <atrajeev@linux.vnet.ibm.com>,
-	Atish Patra <atishp@rivosinc.com>,
-	Changbin Du <changbin.du@huawei.com>,
-	Darren Hart <dvhart@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	John Garry <john.g.garry@oracle.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Kajol Jain <kjain@linux.ibm.com>,
-	Kan Liang <kan.liang@linux.intel.com>,
-	Leo Yan <leo.yan@linaro.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mike Leach <mike.leach@linaro.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Paran Lee <p4ranlee@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ravi Bangoria <ravi.bangoria@amd.com>,
-	Sandipan Das <sandipan.das@amd.com>,
-	Sean Christopherson <seanjc@google.com>,
-	"Steinar H. Gunderson" <sesse@google.com>,
-	Suzuki Poulouse <suzuki.poulose@arm.com>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Will Deacon <will@kernel.org>,
-	Yang Jihong <yangjihong1@huawei.com>,
-	Yang Li <yang.lee@linux.alibaba.com>,
-	Yanteng Si <siyanteng@loongson.cn>,
-	bpf@vger.kernel.org,
-	coresight@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
+Cc: Moshe Shemesh <moshe@nvidia.com>,
+	Tony Battersby <tonyb@cybernetics.com>,
+	Edward Srouji <edwards@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 1/2] libperf cpumap: Add for_each_cpu() that skips the "any CPU" case
-Date: Thu,  3 Dec 2026 23:15:50 -0500
-Message-ID: <20261204041543.2574571-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] RDMA/mlx5: Skip vport context query on FW without ib_virt support
+Date: Thu,  3 Dec 2026 23:16:02 -0500
+Message-ID: <20261204041538.2573451-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120242-finite-impure-8f05@gregkh>
-References: <2026120242-finite-impure-8f05@gregkh>
+In-Reply-To: <2026120251-distrust-daytime-9fba@gregkh>
+References: <2026120251-distrust-daytime-9fba@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,97 +61,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ian Rogers <irogers@google.com>
+From: Moshe Shemesh <moshe@nvidia.com>
 
-[ Upstream commit 5805c82513c444333efb086017be8d666336858a ]
+[ Upstream commit e7732ec135b501e87ab060d992b3b5f2ec4396c9 ]
 
-When iterating CPUs in a CPU map it is often desirable to skip the "any
-CPU" (aka dummy) case. Add a helper for this and use in builtin-record.
+Since commit b02289b3d60f ("RDMA: Validate grh_required when handling
+AVs"), mlx5_port_immutable() unconditionally issues
+QUERY_HCA_VPORT_CONTEXT on InfiniBand ports to read grh_required.
+Devices that do not support the InfiniBand virtualization interface
+(ib_virt cleared) are not guaranteed to implement this command. For
+example, Connect-IB with FW 10.10.5020 rejects it and mlx5_ib fails to
+probe:
 
-Reviewed-by: James Clark <james.clark@arm.com>
-Signed-off-by: Ian Rogers <irogers@google.com>
-Cc: Adrian Hunter <adrian.hunter@intel.com>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Alexandre Ghiti <alexghiti@rivosinc.com>
-Cc: Andrew Jones <ajones@ventanamicro.com>
-Cc: André Almeida <andrealmeid@igalia.com>
-Cc: Athira Jajeev <atrajeev@linux.vnet.ibm.com>
-Cc: Atish Patra <atishp@rivosinc.com>
-Cc: Changbin Du <changbin.du@huawei.com>
-Cc: Darren Hart <dvhart@infradead.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Cc: Huacai Chen <chenhuacai@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: John Garry <john.g.garry@oracle.com>
-Cc: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Kajol Jain <kjain@linux.ibm.com>
-Cc: Kan Liang <kan.liang@linux.intel.com>
-Cc: Leo Yan <leo.yan@linaro.org>
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Mike Leach <mike.leach@linaro.org>
-Cc: Namhyung Kim <namhyung@kernel.org>
-Cc: Nick Desaulniers <ndesaulniers@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>
-Cc: Paran Lee <p4ranlee@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Ravi Bangoria <ravi.bangoria@amd.com>
-Cc: Sandipan Das <sandipan.das@amd.com>
-Cc: Sean Christopherson <seanjc@google.com>
-Cc: Steinar H. Gunderson <sesse@google.com>
-Cc: Suzuki Poulouse <suzuki.poulose@arm.com>
-Cc: Thomas Gleixner <tglx@linutronix.de>
-Cc: Will Deacon <will@kernel.org>
-Cc: Yang Jihong <yangjihong1@huawei.com>
-Cc: Yang Li <yang.lee@linux.alibaba.com>
-Cc: Yanteng Si <siyanteng@loongson.cn>
-Cc: bpf@vger.kernel.org
-Cc: coresight@lists.linaro.org
-Cc: linux-arm-kernel@lists.infradead.org
-Link: https://lore.kernel.org/r/20231129060211.1890454-6-irogers@google.com
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-Stable-dep-of: 82b4a28e7588 ("perf record: Reject CPU indices equal to the mask size")
+  mlx5_core 0000:01:00.0: mlx5_cmd_out_err:810:(pid 731): QUERY_HCA_VPORT_CONTEXT(0x762) op_mod(0x0) failed, status bad operation(0x2), syndrome (0x3590f5), err(-22)
+  infiniband mlx5_0: Couldn't create per-port data
+  mlx5_ib.rdma: probe of mlx5_core.rdma.0 failed with error -12
+
+All other HCA vport context users in mlx5_ib are already gated on
+ib_virt, either directly, as in set_has_smi_cap(),
+mlx5_ib_get_plane_num() and mlx5_ib_modify_port(), or via
+mlx5_use_mad_ifc(), which selects MAD_IFC for port queries when
+ib_virt is not supported.
+
+Skipping the query loses nothing. grh_required indicates a GID-based
+vport, which only exists with InfiniBand virtualization. Without
+ib_virt the port is always LID-based and the field is zero, even on
+firmware that accepts the command. This also matches the behavior
+before b02289b3d60f, when grh_required was filled in only by
+mlx5_query_hca_port() and was never set on the MAD_IFC path.
+
+Fixes: b02289b3d60f ("RDMA: Validate grh_required when handling AVs")
+Cc: stable@vger.kernel.org
+Reported-by: Tony Battersby <tonyb@cybernetics.com>
+Closes: https://lore.kernel.org/all/064dfa67-8fd4-40f0-b925-6d1e0cd42e6a@cybernetics.com/
+Tested-by: Tony Battersby <tonyb@cybernetics.com>
+Signed-off-by: Moshe Shemesh <moshe@nvidia.com>
+Signed-off-by: Edward Srouji <edwards@nvidia.com>
+Link: https://patch.msgid.link/20261112-moshe-ib-virt-guard-v1-1-6d2caf8bdb1b@nvidia.com
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
+[ sashal: Dropped the SMI device-type lines (smi_to_native_portnum) from the hunk context because this tree lacks them; the ib_virt gating change itself is identical to upstream. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/lib/perf/include/perf/cpumap.h | 6 ++++++
- tools/perf/builtin-record.c          | 4 +---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ drivers/infiniband/hw/mlx5/main.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/tools/lib/perf/include/perf/cpumap.h b/tools/lib/perf/include/perf/cpumap.h
-index e38d859a384d2..4e0e4c3533973 100644
---- a/tools/lib/perf/include/perf/cpumap.h
-+++ b/tools/lib/perf/include/perf/cpumap.h
-@@ -51,6 +51,12 @@ LIBPERF_API bool perf_cpu_map__has_any_cpu(const struct perf_cpu_map *map);
- 	     (idx) < perf_cpu_map__nr(cpus);			\
- 	     (idx)++, (cpu) = perf_cpu_map__cpu(cpus, idx))
+diff --git a/drivers/infiniband/hw/mlx5/main.c b/drivers/infiniband/hw/mlx5/main.c
+index 86512e9627045..599f441e41a17 100644
+--- a/drivers/infiniband/hw/mlx5/main.c
++++ b/drivers/infiniband/hw/mlx5/main.c
+@@ -3104,7 +3104,8 @@ static int mlx5_port_immutable(struct ib_device *ibdev, u32 port_num,
+ 	if (err)
+ 		return err;
  
-+#define perf_cpu_map__for_each_cpu_skip_any(_cpu, idx, cpus)	\
-+	for ((idx) = 0, (_cpu) = perf_cpu_map__cpu(cpus, idx);	\
-+	     (idx) < perf_cpu_map__nr(cpus);			\
-+	     (idx)++, (_cpu) = perf_cpu_map__cpu(cpus, idx))	\
-+		if ((_cpu).cpu != -1)
-+
- #define perf_cpu_map__for_each_idx(idx, cpus)				\
- 	for ((idx) = 0; (idx) < perf_cpu_map__nr(cpus); (idx)++)
- 
-diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
-index ddaf38f92898f..30e57aae7f252 100644
---- a/tools/perf/builtin-record.c
-+++ b/tools/perf/builtin-record.c
-@@ -3531,9 +3531,7 @@ static int record__mmap_cpu_mask_init(struct mmap_cpu_mask *mask, struct perf_cp
- 	if (cpu_map__is_dummy(cpus))
- 		return 0;
- 
--	perf_cpu_map__for_each_cpu(cpu, idx, cpus) {
--		if (cpu.cpu == -1)
--			continue;
-+	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpus) {
- 		/* Return ENODEV is input cpu is greater than max cpu */
- 		if ((unsigned long)cpu.cpu > mask->nbits)
- 			return -ENODEV;
+-	if (ll == IB_LINK_LAYER_INFINIBAND) {
++	if (ll == IB_LINK_LAYER_INFINIBAND &&
++	    MLX5_CAP_GEN(dev->mdev, ib_virt)) {
+ 		err = mlx5_query_hca_vport_context(dev->mdev, 0, port_num, 0,
+ 						   &rep);
+ 		if (err)
 -- 
 2.53.0
 
