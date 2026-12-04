@@ -1,75 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407280;
-	b=KlDuI5IpdyNST0ivH6VKHVufRqp6MKQyJVf659J3U2zJ+8trCQuNkoWWTXam/QRsaZj4
-	 o272gBYrc4zFzCfIcQcFrDIRJPgls5HKkGuaKVhSwCFW6zBhoVT6BKvAxfPRg6mj1q29/
-	 MSRVR49mPgvzzGVqFnE5N6yAWGb/Lme77L7MSw4BUTfZqH+9YL9ByzkknRzxj8hmen0A8
-	 stkYvL7ee7CxcnRnAo3YcnEFGOjt4rWatD90XaiX6LQh4+gqFdq8NcMENGBOkXGJ52T9L
-	 RwlRXsllY8Ut1y6WRLmUBysRrP3LCKK7FiXgIPlz0GwH+8Uf/hJxEmkw3sNN+Etf0Xw==
+	t=1796407281;
+	b=StxB72km6joHzXLBwd41X3+Yks76RSH5Xpy+o5xifi/Y6Gav+CugyHlpZe15FNEmAj0I
+	 WHokUm6f/+Duopq5nCwHOTCaPqPnhlhGJIzibWp7wmj/vCx/w07htDWTuRh03OenA0Ab0
+	 DMx2Ze5hXo7hoErHH5qOCcsXt2IUo82XtVy+APvRXNEmeIG7JPFOTOnoeL6Qwg0zdfs7z
+	 zuHmn2wmhHjdiKaE7owc3TecOYAUoqGz/1fUepqDgt5j4dHWSuGP2uiZjZvDoZH6XWUeW
+	 9x/bkOpFuC05KtO4cRkQrb8fEMYklIZNvf+gAR6DZcsFR+02+xQs5NiV/nuUNh1MHoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407281;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=zucdn2DrFLe+KxxdqHv5LJqL4zxWVmBP+X+ZHAbx0mk=;
-	b=B7AMivwnwujx2mpiP3d5T5dDnz/LR5tFLUCdd3Y/XkTI2DL8XSoC/vMAWUOZOTnHkVOP
-	 bw72XnTVt2BwTWMTosDgU2qkgarFrbQYAz2LhJ9rYYnurnCEAGtVC+XPa4onGw12OsBp2
-	 T88FwOWhrkL54914XoKjDrPbMRPgIk/L/5IA6YBejbvlhz+0p316+WI4FQatq8j/5tlTZ
-	 lT9c6nChHNH+a5579dLB8C2Yl+L+iBsJLJysD1FQMGQKSn98le/WRz5QrBBBN0wnWszky
-	 wnAuA+egRpt5ArZ6MONj0Bx5SaVtpAtUfSXDwGTmZujfnl+txGMz4jZPrj6YRLn2Hag==
+	bh=nLR6FXB/58wfsTUFpPpZjBP1lfej/nLNv5fQum944x8=;
+	b=zH37dAr8h4RoX1tK3SUJCY45gfy5revtZ8up9VOjIuXYtrlfj1SUpE54V1WFF4I0fVJE
+	 CDCBYdTpihZcyy+n0KlNaBdbMGH0/gNdwQxD3lstlX2o1UJNJmVwQ19XznwVMQjBwLOON
+	 L0ncf11RbKIuPegBQqcoc6rGmckCxsEPmsQTQKS5QhwPw+aVsHfPeCx4adcpXj7QONHIB
+	 g9viTj3sNkmYMEBmlajJmQ8gLIMbQVtr1B7YePAbkB4QkwuvBR/ai4Uq4YHxf92bC6A2C
+	 Ibf7GMz6KXH9rzOh5CMskDO2gQdyOcmKpUpzdYGlWTopz4jFb5E7hxuEkJGsfE5d7GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jOc+5oeu;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HVr0swXx;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A6C606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:01:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3A6C606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE356606A68B
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:01:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE356606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jOc+5oeu
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HVr0swXx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407279;
+	s=mimecast20190719; t=1796407280;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=zucdn2DrFLe+KxxdqHv5LJqL4zxWVmBP+X+ZHAbx0mk=;
-	b=jOc+5oeus7EWl6F7BMQW300fKCh3/NwSK96/srvIPGnEyfIDZSDgNl7IrCvzPAVbx5uF7b
-	s/cqiYUtAP3C7YZ4GEUTXazZQM3zJMC+Tbahvo3WsyxXt7HjFVaz7DPAeOtWCgmf7m750b
-	OWdcWPIwQi0kHCm2oH4C6EAwTnp0b20=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+	bh=nLR6FXB/58wfsTUFpPpZjBP1lfej/nLNv5fQum944x8=;
+	b=HVr0swXx7ctqazXPMSM8E5C/va5xTk4WcJSMhi5DF0EYWub5S3Pn6xxnn7q3FTMk0r2Yai
+	WI7CBCpadSQaqcTxNR4yjT0lcX3JDRPlktIBTjojL8f8mao311JNjX2+JL5FYBbq8RZ3y/
+	BOugsDCVZyVLKON0sZkbh6saDTIVklY=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-438-uTqVa5kUMLu42r4QS3lqaA-1; Fri,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-279-x20inVdhPdSBt9IggSebgg-1; Fri,
  4 Dec 2026 18:01:15 +0000
-X-MC-Unique: uTqVa5kUMLu42r4QS3lqaA-1
-X-Mimecast-MFC-AGG-ID: uTqVa5kUMLu42r4QS3lqaA_1796407273
+X-MC-Unique: x20inVdhPdSBt9IggSebgg-1
+X-Mimecast-MFC-AGG-ID: x20inVdhPdSBt9IggSebgg_1796407273
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1468418BE37F;
-	Fri,  4 Dec 2026 18:01:09 +0000 (UTC)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1CEC118C0D97;
+	Fri,  4 Dec 2026 18:01:13 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 61A001955E85;
-	Fri,  4 Dec 2026 18:01:07 +0000 (UTC)
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 82C031955E80;
+	Fri,  4 Dec 2026 18:01:11 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
-Cc: Sean Christopherson <seanjc@google.com>,
-	Stefan Teodorescu <fane@google.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	stable@vger.kernel.org
-Subject: [PATCH 6.18.y 04/17] KVM: x86: Disable hypervisor (VMX Preemption) timer if TSC deadline wraps
-Date: Fri,  4 Dec 2026 19:00:46 +0100
-Message-ID: <20261204180059.2165490-5-pbonzini@redhat.com>
+Cc: Kyle Zeng <kylebot@openai.com>,
+	stable@vger.kernel.org,
+	Sean Christopherson <seanjc@google.com>
+Subject: [PATCH 6.18.y 06/17] LoongArch: KVM: Flush TLBs *before* dropping mmu_lock
+Date: Fri,  4 Dec 2026 19:00:48 +0100
+Message-ID: <20261204180059.2165490-7-pbonzini@redhat.com>
 In-Reply-To: <20261204180059.2165490-1-pbonzini@redhat.com>
 References: <20261204180059.2165490-1-pbonzini@redhat.com>
 X-Mailing-List: stable@vger.kernel.org
@@ -84,152 +83,60 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-From: Sean Christopherson <seanjc@google.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit 0b135caf3230bc4030c32bb7da5b8d4af64c379c ]
+[ Upstream commit 42c613825bf235a07d112e50255c14f479814c98 ]
 
-Disable the VMX Preemption Timer, by configuring the deadline to be '0',
-if converting from a one-shot/periodic expiry to a deadline would wrap the
-TSC, i.e. would result in a deadline that's far in the past, even though
-the expiry is firmly in the future.  Architecturally, delivering the APIC
-timer IRQ way too early is obviously wrong, but the bigger problem is what
-can happen if the APIC timer is in periodic mode.
+When flushing/unmapping stage-2 mappings in response to a memslot updates
+(including the "flush everything" when a VM is being destroyed), flush TLBs
+*before* dropping mmu_lock, as KVM relies on the stage-2 mappings being
+completely unreachable prior to dropping mmu_lock.
 
-If the guest sets its TSC to a large value, but not _too_ large, puts it
-APIC timer into periodic mode, and then programs the maximal period, then
-KVM will compute a TSC deadline that is far "earlier" than the current TSC,
-but with plenty of headroom for guest TSC to continue counting without the
-TSC itself wrapping.  Even though the VMX side of things detects that the
-timer has already expired, KVM leaves the hypervisor timer armed so that it
-can compute the new deadline/expiry from the VM-Exit handler.  On the VMX
-side of things, KVM handles the "deadline in the past" by forcing the VMX
-Preemption Timer to '0', which generates an immediate VM-Exit.
+E.g. if a MMU notifier invalidation event runs after mmu_lock is dropped,
+but before TLBs are flushed, then the MMU notifier task can observe the
+missing PTE and return without issuing its own TLB flush, resulting in a
+use-after-free (if the to-be-invalidated page was freed or moved).
 
-All of that would be "fine", except that KVM handles VMX Preemption Timer
-exits in its fastpath, will recompute the same in-the-past deadline, and
-constantly re-enter the guest with a timer value of '0'.  Architecturally,
-the SDM states that such behavior can trigger a VM-Exit *without* fetching
-any instructions in the guest.
-
-  It is possible for the VMX-preemption timer to expire during VM entry
-  (e.g., if the value in the VMX-preemption timer-value field is zero). If
-  this happens (and if the VM entry was not to the wait-for-SIPI state), a
-  VM exit occurs with its normal priority after any event injection and
-  before execution of any instruction following VM entry.
-
-Empirically, on bare metal, if the timer expires "during" VM-Entry, the CPU
-may or may not recognize IRQs (it's not clear exactly what conditions lead
-to IRQs being recognized or not).  In the worst case scenario, the host can
-experience hard lockups if the tight entry<=>exit loop never opens a window
-for host IRQs to be recognized.
-
-The problem is especially noticeable when running as a KVM guest, as KVM
-*never* opens a window for host (L1) IRQs, even with non-zero (but small)
-VMX Preemption Timer values, as KVM-as-L0 starts the timer fairly early in
-the nested VM-Enter flow and so the timer always expires before the nested
-VM-Enter gets to the point where it checks for L1 IRQs.
-
-Opportunistically read TSC and ktime in close succession when computing the
-target expiration and the TSC deadline, to minimize the divergence between
-the two (though in practice, reading the values even a few hundred cycles
-apart is a complete non-issue.
-
-Fixes: 26efe2fd92e5 ("KVM: VMX: Handle preemption timer fastpath")
-Fixes: 8003c9ae204e ("KVM: LAPIC: add APIC Timer periodic/oneshot mode VMX preemption timer support")
-Reported-by: Stefan Teodorescu <fane@google.com>
-Cc: David Woodhouse <dwmw2@infradead.org>
+Fixes: 752e2cd7b4fb ("LoongArch: KVM: Implement kvm mmu operations")
 Cc: stable@vger.kernel.org
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+[sean: rewrite changelog]
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261028183358.1798566-2-seanjc@google.com
+Link: https://patch.msgid.link/20261119172647.64295-3-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 ---
- arch/x86/kvm/lapic.c | 37 ++++++++++++++++++++++++-------------
- 1 file changed, 24 insertions(+), 13 deletions(-)
+ arch/loongarch/kvm/mmu.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
-index 70b493dc5582..e469d870dd0c 100644
---- a/arch/x86/kvm/lapic.c
-+++ b/arch/x86/kvm/lapic.c
-@@ -2131,6 +2131,26 @@ static inline u64 tmict_to_ns(struct kvm_lapic *apic, u32 tmict)
- 		(u64)apic->divide_count;
- }
+diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
+index 4ca7c6ea8f08..d2af576802a4 100644
+--- a/arch/loongarch/kvm/mmu.c
++++ b/arch/loongarch/kvm/mmu.c
+@@ -300,18 +300,16 @@ static void kvm_flush_range(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn, int
+ 	kvm_ptw_prepare(kvm, &ctx);
+ 	INIT_LIST_HEAD(&ctx.list);
  
-+static u64 ns_to_tsc_deadline(struct kvm_lapic *apic, s64 delta)
-+{
-+	u64 tsc_now = rdtsc();
-+	u64 deadline;
-+
-+	/*
-+	 * Disable the hypervisor timer, which is deadline-based, if converting
-+	 * the one-shot/periodic expiry to a TSC deadline wraps the TSC, i.e.
-+	 * results in a deadline far in the past, even though the expiry itself
-+	 * is in the future.  Alternatively, KVM could track the deadline as a
-+	 * 128 bit value, but in practice the deadline will only wrap if the
-+	 * guest is doing weird things with TSC (which is writable via MSR).
-+	 */
-+	if (check_add_overflow(kvm_read_l1_tsc(apic->vcpu, tsc_now),
-+			       nsec_to_cycles(apic->vcpu, delta), &deadline))
-+		return 0;
-+
-+	return deadline;
-+}
-+
- static void update_target_expiration(struct kvm_lapic *apic, uint32_t old_divisor)
- {
- 	ktime_t now, remaining;
-@@ -2149,19 +2169,14 @@ static void update_target_expiration(struct kvm_lapic *apic, uint32_t old_diviso
- 	ns_remaining_new = mul_u64_u32_div(ns_remaining_old,
- 	                                   apic->divide_count, old_divisor);
+-	if (lock) {
++	if (lock)
+ 		spin_lock(&kvm->mmu_lock);
+-		ret = kvm_ptw_top(kvm->arch.pgd, start_gfn << PAGE_SHIFT,
+-					end_gfn << PAGE_SHIFT, &ctx);
+-		spin_unlock(&kvm->mmu_lock);
+-	} else
+-		ret = kvm_ptw_top(kvm->arch.pgd, start_gfn << PAGE_SHIFT,
+-					end_gfn << PAGE_SHIFT, &ctx);
++	ret = kvm_ptw_top(kvm->arch.pgd, start_gfn << PAGE_SHIFT,
++			  end_gfn << PAGE_SHIFT, &ctx);
  
--	apic->lapic_timer.tscdeadline +=
--		nsec_to_cycles(apic->vcpu, ns_remaining_new) -
--		nsec_to_cycles(apic->vcpu, ns_remaining_old);
- 	apic->lapic_timer.target_expiration = ktime_add_ns(now, ns_remaining_new);
-+	apic->lapic_timer.tscdeadline = ns_to_tsc_deadline(apic, ns_remaining_new);
- }
- 
- static bool set_target_expiration(struct kvm_lapic *apic, u32 count_reg)
- {
--	ktime_t now;
--	u64 tscl = rdtsc();
- 	s64 deadline;
- 
--	now = ktime_get();
- 	apic->lapic_timer.period =
- 			tmict_to_ns(apic, kvm_lapic_get_reg(apic, APIC_TMICT));
- 
-@@ -2198,10 +2213,8 @@ static bool set_target_expiration(struct kvm_lapic *apic, u32 count_reg)
- 		}
- 	}
- 
--	apic->lapic_timer.tscdeadline = kvm_read_l1_tsc(apic->vcpu, tscl) +
--		nsec_to_cycles(apic->vcpu, deadline);
--	apic->lapic_timer.target_expiration = ktime_add_ns(now, deadline);
--
-+	apic->lapic_timer.target_expiration = ktime_add_ns(ktime_get(), deadline);
-+	apic->lapic_timer.tscdeadline = ns_to_tsc_deadline(apic, deadline);
- 	return true;
- }
- 
-@@ -2209,7 +2222,6 @@ static void advance_periodic_target_expiration(struct kvm_lapic *apic)
- {
- 	struct kvm_timer *ktimer = &apic->lapic_timer;
- 	ktime_t now = ktime_get();
--	u64 tscl = rdtsc();
- 	ktime_t delta;
+ 	/* Flush vpid for each vCPU individually */
+ 	if (ret)
+ 		kvm_flush_remote_tlbs(kvm);
++	if (lock)
++		spin_unlock(&kvm->mmu_lock);
  
  	/*
-@@ -2240,8 +2252,7 @@ static void advance_periodic_target_expiration(struct kvm_lapic *apic)
- 	 * excessively large due to it an unsigned value.
- 	 */
- 	delta = ktime_sub(ktimer->target_expiration, now);
--	ktimer->tscdeadline = kvm_read_l1_tsc(apic->vcpu, tscl) +
--			      nsec_to_cycles(apic->vcpu, delta);
-+	ktimer->tscdeadline = ns_to_tsc_deadline(apic, ktime_to_ns(delta));
- }
- 
- static void start_sw_period(struct kvm_lapic *apic)
+ 	 * free pte table page after mmu_lock
 -- 
 2.56.1
 
