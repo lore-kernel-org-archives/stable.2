@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384696;
-	b=l0RyFyuZCuI/j46FPGIq7fRUFdUIoOvcBNdvraCviU0/E5KfCSFg1TsR8TYK3PShbslr
-	 /UQLpBiICiDpS7zK82OacKrUtgBkKbNZdRiH59ET8U1SShHVZBum3e/OW1PwxgnRhjQBd
-	 f/J5Z94oNMN9nSqcomoue27D+AHu4lgYBzsFZXjPOtCSRSxmty2BxcINLyr2D6XqIvmL3
-	 w6z16YzarPHfV26Jgw7YdiDjn+0wuOWK3JQQ8xZ93E4pSV8I3CCmL6RnKKEOB23XSuLlw
-	 hEamozmr+nz01wAgGwQfQif05trvlgeHrcGm+cEJE0UkW6lb9j3LMVM/iCZSU9Udt5w==
+	t=1796384698;
+	b=fcdby8zbzVH55zE0jyi/iI5t4O5mUCDvPgDip26PauN0gqnb7nGlRO7xD898/6sdBedD
+	 mT13fEDzeuI0JpesawC1Y/R5Xlurf/5b34X56vRhjjmtyJ11FztCNmhprmggDtYzpk5as
+	 P/4Ve2UpYLJmZUG8uSeZi+atLEynySObdXyH96nlm1OQW1NIxnEPpuSdXKk3MP9Y03mSn
+	 BNT8WP5I4UVc7pf2dzppx4jv8GmxXKJUhaHLJCOtwHjXagxPw9tFBxrtnHCybtk4cQ7/I
+	 bGI21aC7DYRZoRANVXR3NhTWZX6gygxICmmg2jfwaj3FvOecD5v6fvuy6j1MnKzB3Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384698;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iN5JOhTx94YufceoDbR6dEK9YUyQTJoQMJ9VIzlrYSU=;
-	b=slLKmSuyLTGVkBAmARMEM7biOAdRANtSQys2jhCfFkepBwxTvL8gbaEJrmJiPDlfi1EG
-	 y1DMFmEFKbfb4fHikTkcgL1pCYqFuWaig5l7tNtVvV/sFcEfpu00mXtsWZWYahqD6rAyp
-	 FWxes3lil1wRihAGqrJRrYGRNk17yB32m6atm0byPtiPyJU4rCQtsBNZXlLCtAkHENbey
-	 sW4j/DtBkIv+2hXFRrdZ4xKbZI8BzqBKkbHa3oZhig/+tvY0wf6sKYyIfmPZfQAJ+LyQv
-	 aWNE73LJKrIsba1QLdq5YAV6QNJouuzp7tQScQZTle5OLDxltFrdmJJGzOtVzZ7Y00Q==
+	bh=Mdzcf5u/EGTjTFETCV3Z6kYx7QnuZiO3ZtXyQlzPxQs=;
+	b=jqbAOHWBnReaAeQ4ynK0/uEtqbeSV9uz+x1c0HuWqkzeymaC3ZrkXT+GD1HaqJeoL8W9
+	 hmJpyFJ+xLqiF0BQj5GJSXiMyc+/QG9W4mrEVC9kXjnykCW5ac3JkSjPEugDNTkb2/JqQ
+	 NiwqAdjWMXq5JcQ/cG2i0bCGynsMmL78eYClhX9vPPtIdyoJhsVoeP3oCnw0GsyTs+CvK
+	 9BDRUMFjO5jUgBfzHDCMuJZnlcf0WEOXYehOEn9upjECFc6yyeGD7R9HqzESN0UgydJCY
+	 AE45TRGO7kI66gPAwvjlJnrO/ke888V0xPHXcHzK0VnSJuddmZEX7neSFB0v0Qr+SGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LxNayDKN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YmTBIc9R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5413606A32C;
-	Fri,  4 Dec 2026 11:44:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7468606A681;
+	Fri,  4 Dec 2026 11:44:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LxNayDKN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D89B11F00931;
-	Fri,  4 Dec 2026 11:44:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YmTBIc9R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21EF41F000C2;
+	Fri,  4 Dec 2026 11:44:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384696;
-	bh=iN5JOhTx94YufceoDbR6dEK9YUyQTJoQMJ9VIzlrYSU=;
+	s=korg; t=1796384698;
+	bh=Mdzcf5u/EGTjTFETCV3Z6kYx7QnuZiO3ZtXyQlzPxQs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LxNayDKNpVnFGwujJIcvEmTk3RLyLkFLeVI4FL3ycuo/kCQNg1rdDyxK3ayHdavV6
-	 sJUPzM5CT4/yV7rNQN4d3Tz9mLwYQgGnZkYv34ZRqT/mYOos1U21gqCbTY5SoDzmbe
-	 Doaq5LT05iMe1xY8uZLBnj8DIo4K+xpkhW0MXNHo=
+	b=YmTBIc9RksGZ03FeKcTgTWWVgKX8jQmaai2NiHew8mgdUlfPYTw4KuXEEghPKAFsx
+	 gM+0zezphFV/N4muzIbJxSbIZCP60oq3ROayW6sHT72YzEB+pejNX/2hQD0OVcdfn3
+	 GH8HqyQfVesl61/CKfo2+eBwB7CJHUwoVrJ5A0dc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
+	syzbot+9ea34da5ca6100593c90@syzkaller.appspotmail.com,
+	Kalpesh Solanki <skalpesh942@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0237/1167] bonding: fix slave_cnt leak on XDP enslave failure
-Date: Fri,  4 Dec 2026 18:54:24 +0900
-Message-ID: <20261204100708.243948311@linuxfoundation.org>
+Subject: [PATCH 6.6 0255/1167] tun: disallow setting IEEE 802.15.4 and 6LoWPAN link types via TUNSETLINK
+Date: Fri,  4 Dec 2026 18:54:42 +0900
+Message-ID: <20261204100708.706767898@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,85 +70,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Kalpesh Solanki <skalpesh942@gmail.com>
 
-[ Upstream commit a978095699641d4f83a32b499a981c419c94abca ]
+[ Upstream commit 968f2b94a5964b75d9c0da84523e42530c1891f0 ]
 
-bond_enslave() increments bond->slave_cnt before setting up XDP on the
-new slave. If that setup fails (slave has no XDP support, already has
-an XDP program, or dev_xdp_propagate() fails), the error path jumps to
-err_sysfs_del, which never decrements slave_cnt.
+A userspace application can set the link type of a TUN/TAP interface
+to ARPHRD_IEEE802154, ARPHRD_IEEE802154_MONITOR, or ARPHRD_6LOWPAN
+via ioctl(fd, TUNSETLINK, arg) because tun_get_addr_len() explicitly
+recognized these types.
 
-Each failed enslave therefore leaves slave_cnt one too high:
-- SIOCBONDINFOQUERY reports a wrong num_slaves,
-- balance-rr picks slave ids beyond the end of the slave list, so
-  bond_get_slave_by_id() falls back to the first usable slave and
-  transmit is skewed toward it.
+However, TUN devices cannot function as genuine IEEE 802.15.4 or 6LoWPAN
+interfaces:
 
-Reproducer:
+1. They lack wpan_phy, channels, PAN IDs, and MLME operations, and tun
+   never initializes dev->ieee802154_ptr or dev->ml_priv. When an
+   unprivileged user creates a TUN interface in a user+net namespace,
+   changes its link type to ARPHRD_IEEE802154, and issues a netlink dump
+   request (such as IEEE802154_LLSEC_LIST_KEY),
+   ieee802154_llsec_dump_table() unconditionally dereferences
+   dev->ieee802154_ptr / ieee802154_mlme_ops(dev), triggering a supervisor
+   null-pointer dereference / general protection fault. Similar
+   dereferences occur across net/ieee802154/nl-phy.c (ieee802154_del_iface)
+   and net/ieee802154/socket.c.
 
-  ip link add bond0 type bond mode balance-rr
-  ip link set bond0 xdpdrv obj xdp_dummy.bpf.o sec xdp
-  for i in 0 1 2; do
-    ip link add d$i type dummy
-    ip link set d$i master bond0   # fails: Slave does not support XDP
-  done
+2. Similarly, the 6LoWPAN subsystem assumes via lowpan_dev(dev) that
+   netdev_priv(dev) is struct lowpan_dev. On a TUN device, netdev_priv(dev)
+   is struct tun_struct. On netdev events (such as NETDEV_DOWN in
+   net/6lowpan/core.c:lowpan_device_event), it clears bits in
+   lowpan_dev(dev)->ctx.table flags, which corrupts private memory inside
+   tun_struct.
 
-num_slaves read via SIOCBONDINFOQUERY is 3 before this patch, 0 after.
+Rather than scattering checks across subsystems, fix the issue at the
+source: disallow setting ARPHRD_IEEE802154, ARPHRD_IEEE802154_MONITOR, and
+ARPHRD_6LOWPAN via TUNSETLINK by returning -EINVAL. Cast arg to unsigned
+short in the comparison to prevent upper-bit truncation bypasses (e.g.
+arg = ARPHRD_IEEE802154 | 0x10000).
 
-Add an err_dec_slave_cnt label ahead of err_sysfs_del and use it from
-the three XDP failure paths, which are the only failures after the
-increment.
-
-Fixes: 9e2ee5c7e7c3 ("net, bonding: Add XDP support to the bonding driver")
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261104092851.688361-1-edumazet@kernel.org
+Fixes: ff4cc3ac93e1 ("[TUNTAP]: Allow setting the linktype of the tap device from userspace")
+Reported-by: syzbot+9ea34da5ca6100593c90@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=9ea34da5ca6100593c90
+Signed-off-by: Kalpesh Solanki <skalpesh942@gmail.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261109083037.22337-1-skalpesh942@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/bonding/bond_main.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ drivers/net/tun.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index e3b10368b149c..32b3de334ec27 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -2287,7 +2287,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 			SLAVE_NL_ERR(bond_dev, slave_dev, extack,
- 				     "Slave does not support XDP");
- 			res = -EOPNOTSUPP;
--			goto err_sysfs_del;
-+			goto err_dec_slave_cnt;
- 		}
- 	} else if (bond->xdp_prog) {
- 		struct netdev_bpf xdp = {
-@@ -2301,14 +2301,14 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 			SLAVE_NL_ERR(bond_dev, slave_dev, extack,
- 				     "Slave has XDP program loaded, please unload before enslaving");
- 			res = -EOPNOTSUPP;
--			goto err_sysfs_del;
-+			goto err_dec_slave_cnt;
- 		}
- 
- 		res = slave_dev->netdev_ops->ndo_bpf(slave_dev, &xdp);
- 		if (res < 0) {
- 			/* ndo_bpf() sets extack error message */
- 			slave_dbg(bond_dev, slave_dev, "Error %d calling ndo_bpf\n", res);
--			goto err_sysfs_del;
-+			goto err_dec_slave_cnt;
- 		}
- 		if (bond->xdp_prog)
- 			bpf_prog_inc(bond->xdp_prog);
-@@ -2330,6 +2330,9 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 	return 0;
- 
- /* Undo stages on error */
-+err_dec_slave_cnt:
-+	WRITE_ONCE(bond->slave_cnt, bond->slave_cnt - 1);
-+
- err_sysfs_del:
- 	bond_sysfs_slave_del(new_slave);
- 
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index df752791ecabd..e81a97944d7c9 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -3261,6 +3261,10 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
+ 			netif_info(tun, drv, tun->dev,
+ 				   "Linktype set failed because interface is up\n");
+ 			ret = -EBUSY;
++		} else if ((unsigned short)arg == ARPHRD_IEEE802154 ||
++			   (unsigned short)arg == ARPHRD_IEEE802154_MONITOR ||
++			   (unsigned short)arg == ARPHRD_6LOWPAN) {
++			ret = -EINVAL;
+ 		} else {
+ 			ret = call_netdevice_notifiers(NETDEV_PRE_TYPE_CHANGE,
+ 						       tun->dev);
 -- 
 2.53.0
 
