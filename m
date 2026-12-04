@@ -1,59 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388943;
-	b=eGedCHTgHY/Zljkz3Whhq9/e1UBCKnez3ahOZxh88NaaxU0rwqwxIenmPQ4UY6cZBD+I
-	 ZuQk4amdr7lYie7MZwjwFSMB8rpi+r6A5AbZfIUL+pOxn6nF0QseMXxwNgMyh4ZaYZyxp
-	 YMVZgNdx2ROUHNCcSTu21nM1YSjHHmybfQn6w4+4nVcaQtG5ADOtSpRVAfaa6Trp6am+J
-	 Wz816ILUumXzJYko2DRawVgG3y/69yWkG0nm9ljy1IRRrxVYCJbIOt21nxLdg/gZxN6ML
-	 34+4LnvG+tlkjRN5dHlRR3nLWZtVxUp6WyMffVoRNgQCEhVQk9futuE3L311A1Lv/iQ==
+	t=1796388939;
+	b=F/PdRwVP3DOfTldaVoSGFQeIvJMs1y/aI5DxKB8Mi5//huZPJ1HUQ1jSd49Dz+aJTA5+
+	 WrtT1qjrXnMO9xwNILQ0HRY7n6HXSDhhHTlbRaecWMv3HiPmLN+CAwUJHxtZNpreOe7Ss
+	 V2xaXGRW+nsPj9E6wVxP5yZ+NQQLj4LVQRyLqYH6w5o6GcxmKTTzPKe9ds7gWjZ5k8Rn1
+	 t9j6Ur/+2lK1ajHThVKmxLppdMklgu5Re9U3Rw2CG1wuMjzgh2+S56zpW+S/G4FDloJMM
+	 x6pZww0gunVepMH1VMSvg6aJwxJFFaY8IsgdB53ZNJhby6pZgviMHtEE+lr8DlkAeJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388943;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AfbSH4gMjlQlAIBnp4FShWMWoyPj2rq3Nrt7glCK9Ck=;
-	b=KfSL9+GcpRzsO+qqt9eJNzW5RghdR5nflcbhh6vLzEXqtyjPQAzsoMEmPFrFXggHeHbq
-	 C1yGyLQgSVwObGPMyZ1YeAU0bKpFmo6JkhmzY7oNRs9HalCoMKsDEi87IsxQ9Uo+4qXLt
-	 ZE/r9Hjdy5c0NlCfbU8T9zwya2DhdrgiWiUa2fEVExJs3chyhUZza9JjcdzAoIcYk2OYJ
-	 KLVr/48NxGbfpSc3e/wPOmQkESwVq+zhngjcJ+9aXCjD07HDDsA0N83IgLhH1Yok8SfAG
-	 V8rOl2q+U2hGPsqB7y4TdLQUGlW1/FBO1nzzBn9urfnfq+wZiqxpjGrFgAKG4/RaybQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388939;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=P+bAbYEeT+n/hvACqUiD5YtA/+mwLlYezPkND4Gor/E=;
+	b=AwUf+P3w+f/hzJRw6r8bNf51zmP7GD8ghihE/zrIbP9PcVuth6QjDg6WCYRHg5UqMfqi
+	 u3bAIuj8r3F8tPchewU+Q8AoHHGNdBbu+HgZsd24u40FG/5GI9I1a8FAu/zY5EOSrRBAY
+	 6gZ/OOSqn/m2rSe7xZJuNk/4rdpBXl8mEO3bQ0YchbCzMzsqyNtFiTXaoHjE++L7AdE4T
+	 unN5/oq8eaZKedYq2ZIbEoWKs6l75sMTXwQ1fuYTeW20javHPVmvszvbIn00lyVM5kIFp
+	 wkBv92ipW1m8Fd9ARrya96PKmPxoiko/s7ZMtuTES9J9McHHV7QynCG4gqwGFDhdn+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x5+129NZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7LQihxQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FFF3606A32D;
-	Fri,  4 Dec 2026 12:55:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9CFC606A32C;
+	Fri,  4 Dec 2026 12:55:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x5+129NZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A23B1F0093A;
-	Fri,  4 Dec 2026 12:55:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388942;
-	bh=AfbSH4gMjlQlAIBnp4FShWMWoyPj2rq3Nrt7glCK9Ck=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=x5+129NZZ3E2CFlxsusA5LCBcF8AwVf/1saS6l9GRWWY95L5hSvfs+ZSAUZfzQmhH
-	 LQskiic8pRkvg9DgTtCGz7FEosemqXyGMVp7ts0luATvOTVz5GTIR3X/QzJ6ZohHK0
-	 9SqoyFGIRpwLgRhgfbiMt+cKJt5Z1zH6xFcQ9wBU=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Kordian Chmielewski <kudzo51@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0810/1059] net: bcm4908_enet: drop a TX frame whose DMA mapping failed
-Date: Fri,  4 Dec 2026 19:05:41 +0900
-Message-ID: <20261204100705.012346586@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
-References: <20261204100643.980430235@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7LQihxQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076C41F0093B;
+	Fri,  4 Dec 2026 12:55:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796388939;
+	bh=P+bAbYEeT+n/hvACqUiD5YtA/+mwLlYezPkND4Gor/E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=T7LQihxQLb1EgRHHWtdH7VvpNAv98PkJtAigw3CiCxNIDsLBY1luUDZ4lq8qUH76v
+	 AMNaBwP+lLAp/dPudImapj4lQpBGwhtZrMIwnLy52LpV7NufPyNopuLipeTtYRkpIn
+	 4mRvMYPWnJGbCb/ViAfh0IVskB5cwUHYgFtZLcHiGyuLqxCpgPryjagNhEWvsHAK1r
+	 endBTD6YYaYO0cP7Vx5ohorUEv04JzxUPu0Dz8RjU1Lo1vo2LSUoTVD6+JjCu1kCVu
+	 1X+cs27HW6LF+K0e2E1yq1kMeDsT1Fen8DTiX+leYQh7dJ4vcty9vv4mU6LtBlr91o
+	 IfURPyG5OXkcA==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Fri, 04 Dec 2026 13:50:08 +0100
+Subject: [PATCH v2 17/31] mm/memory: drop the swap device ref before
+ do_wp_page()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,72 +53,131 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-fixes_core_3-v2-17-9aad65727632@kernel.org>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+To: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2226; i=david@kernel.org;
+ h=from:subject:message-id; bh=GdBaHNg1LTPxG/SU5Q5YGEOqQQEfUM7fc6IWXcQvnf8=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv1vCp2yhi0iYgtHjNqWiidRp7Y5ubOuMuvaL7F6c
+ eKET+w5HaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEzk8jOG//GLysNcRe/fehg1
+ 1YWB6390p7b2X+XWGfMcF3OemPv22hdGhqWrU05dyOvk/hcz8/a3MFc+vsgn9kvKf9kviLYyudE
+ UxQoA
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+From: Chris Mason <mason@kernel.org>
 
-------------------
+swapoff kills si->users and waits for the last put_swap_device() with
+wait_for_completion(). do_swap_page() currently holds its reference to the
+swap device until it returns to the caller. If it ends up calling into
+do_wp_page() and triggers uffd-wp, we will sleep in handle_userfault()
+until the user space handler has processed the event and woken up the
+thread:
 
-From: Kordian Chmielewski <kudzo51@gmail.com>
+    do_swap_page()                 swapoff
+    ==============                 =======
+    get_swap_device()
+    set_ptes()
+    folio_unlock()
+    do_wp_page()
+      handle_userfault()
+        schedule()
+                                   try_to_unuse() returns 0
+                                   percpu_ref_kill(&p->users)
+                                   wait_for_completion(&p->comp)
+    put_swap_device()
 
-[ Upstream commit e1d4683fb4cb9d7f45a17c43a56ba2d26ab91ec6 ]
+Consequently, swapoff hangs until the user space handler resolves the
+fault.
 
-When dma_map_single() fails, start_xmit() returns NETDEV_TX_BUSY with
-the queue still running, after it has already stored the skb in the
-slot. Documentation/networking/driver.rst treats NETDEV_TX_BUSY under
-normal circumstances as a hard error, and a driver that returns it must
-not keep any reference to the skb. Here the stack requeues the frame
-and retries it while the slot still points at it. Drop the frame
-instead: free the skb, count it as dropped and return NETDEV_TX_OK.
-Map the buffer before the slot is touched.
+Let's fix it by dropping the swap device reference before calling
+do_wp_page().
 
-Found by reading the code.
+This has medium urgency, as an unprivileged process can make swapoff hang
+for as long as it likes, using a UFFD_USER_MODE_ONLY userfaultfd.
 
-Fixes: 4feffeadbcb2 ("net: broadcom: bcm4908enet: add BCM4908 controller driver")
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
-Link: https://patch.msgid.link/20261113235847.517308-3-kudzo51@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 2799e77529c2 ("swap: fix do_swap_page() race with swapoff")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: minor code cleanups, adjust comment and description ]
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bcm4908_enet.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ mm/memory.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-index 0ac8f866a061f..04e5c919b1e84 100644
---- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
-+++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-@@ -526,6 +526,7 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
- 	struct bcm4908_enet_dma_ring_slot *slot;
- 	struct device *dev = enet->dev;
- 	struct bcm4908_enet_dma_ring_bd *buf_desc;
-+	dma_addr_t dma_addr;
- 	u32 tmp;
- 
- 	/* Free transmitted skbs */
-@@ -544,12 +545,17 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
- 		return NETDEV_TX_BUSY;
+diff --git a/mm/memory.c b/mm/memory.c
+index 60e07ab3306bc..ec98704eb2202 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -5396,10 +5396,12 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
+ 	 * drop the marker for a non-exclusive page.
+ 	 */
+ 	if ((vmf->flags & FAULT_FLAG_WRITE) && !pte_write(pte) && !rwp_restore) {
++		/* do_wp_page() may wait for uffd, clean up first. */
++		put_swap_device(si);
+ 		ret |= do_wp_page(vmf);
+ 		if (ret & VM_FAULT_ERROR)
+ 			ret &= VM_FAULT_ERROR;
+-		goto out;
++		return ret;
  	}
  
-+	dma_addr = dma_map_single(dev, skb->data, skb->len, DMA_TO_DEVICE);
-+	if (unlikely(dma_mapping_error(dev, dma_addr))) {
-+		dev_kfree_skb_any(skb);
-+		netdev->stats.tx_dropped++;
-+		return NETDEV_TX_OK;
-+	}
-+
- 	slot = &ring->slots[ring->write_idx];
- 	slot->skb = skb;
- 	slot->len = skb->len;
--	slot->dma_addr = dma_map_single(dev, skb->data, skb->len, DMA_TO_DEVICE);
--	if (unlikely(dma_mapping_error(dev, slot->dma_addr)))
--		return NETDEV_TX_BUSY;
-+	slot->dma_addr = dma_addr;
- 
- 	tmp = skb->len << DMA_CTL_LEN_DESC_BUFLENGTH_SHIFT;
- 	tmp |= DMA_CTL_STATUS_OWN;
+ 	/* No need to invalidate - it was non-present before */
+
 -- 
-2.53.0
-
-
+2.56.1
 
