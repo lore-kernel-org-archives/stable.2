@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796419888;
-	b=e98XPSOuOoO3cWulKcoxeqvi1Fv6nFFvkYoW1oU+KlxevfRyn9fNTh/isDztCrbc4+97
-	 ewjXaiCGWS9ZwNb8aQ2Cuhy4tqKXlJ9b/6lvs7BRadrzJWMQcoI/Ni8oGDqyS0DFctwbD
-	 i7C1zVzmzxALdvAfkJRLAsQQBMy3JNaRr5aujI61sA/od/KDzkc267LHC/GWDEF7IqcuM
-	 gJPSlV3/KgWvDEA5TPAnjxza1sePnXicyhU4jeYB8d0+/I3TyhHTyReil4XKgRd9klaNB
-	 npgv4bCHTBIwNGpUcJU0juhmZ5c1vy02xEUaaMB3Um2BAuHi9W3DiZ5LCo3FmpgMj7Q==
+	b=hOrRTdIMNerZo3Dzb0MajrWfT6iWD95/l4OqqTmD86wivSJZmZEJN2vZ3ctDgWYZgYGp
+	 GSs/dQe3ksRZ8WHEOAPDEIiezRhhGz5JBvYHUWAvUa7vvTthrNkFxATdZyHnh3PTu/fIE
+	 6v32l3n7FfZ9B0iGZpX8K1Fb0AKXfZ/nJBLJSTkJph6+ibg2JcP36AoDjIhJEt38uDVQ9
+	 qcuTkJds5m8cQcutI2U87OxUdAiFibl6DtRX64K9sps6bsIhSEpdJyRgXasshQQq3PCJv
+	 9z8IHm5gGcvZL2RQqo+5Bw52CIt1tw0ONXcb4rEkTXkpoMUMWxZ+XTvC31Z/v52xdDQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796419888;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=w8phXNogFXxbW7TqRMzMeWVefzr9ovO2hapboPcjgPU=;
-	b=pF4ZU0TZqkj0p5EF/WcSGKZcObHZ2xYsBS7jWVZueoJkj9YMSKCoOMsa83NoTYhcxkD0
-	 hbYdSYtpe1wzmTkfa2zrmp3Xd1bTim0CA7NRVtl8wYhMWBmL/Zbt1XM2av6/j9l02806Q
-	 mtlIsAK3Wwhg9i54S7JPXmg4DFaWEdTeGZhLDlPa7KMWX9Iyp70gnlrVNWbIhyACW35SG
-	 Zj+FRfYEbhmsSEcmtNDBrfgSefciAooZYUO4XFglgYj+98a0NgDgqEQr+1sDOY85nsQW9
-	 AMb0ANFYNv857WGuaHS9o8SZgG7eok3USPt8TwZCPeVtTpnbNUiH3EIlVByi/NyuwyA==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=hHJuje8TOlvCLnTX0+wzpbWflaG/y1OiFYHZZVNCvkk=;
+	b=XiWEoRYUTIdEckjXl1/PLreFoB29L9iHd7i9HAHICWPGOZe10a5IGz6SNAX+JkruamS9
+	 FwaUokq1U1bEunP4+TJM8lQnaFH4wEeXX09J/PeskzqsWPhBOrxUKEsD219VAc8OewGMl
+	 bggl2qjJArUe3WO990hfY55mTCMh8NTZbzeyezXW1TgS2NSriBSPhDlzUyNxE4D2CApX5
+	 ZLravFCcLB1Mf7Oki6fVw3OnW4DL43pfFCt3+hOZ4KtAz72rSGhYRmZwTY4LkKSvht1aU
+	 drWzjDIBRTxQgi6QU1CKe+pksZSsk0T3xB1Uv38dpE0sk9XjLPW6YgWGJDamPdTYC3g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtTw1XSA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAUb8kNv;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E45F0606A322;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA0B606A330;
 	Fri,  4 Dec 2026 21:31:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtTw1XSA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAUb8kNv
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796419887;
-	b=ER9RyW0esastviJGTzBwMEzPzEijG88tPLM+EWrXIl3xPvQvOc7QSGq43PtiB6Zrf+10
-	 sGXhdHVoUVESeGfxmhuWcX+fp+in1KkY7Vh7S7FMcCVHQpZ2SLYY0oWdQXoGUzkeFexdC
-	 uZqidmORZM7AOaMynBWbpcLWXtDD7HQY9mRwvDWTT14iH5FUqaLUCreZsDGQcWSPoppnQ
-	 kGvBoJR6AGGDdEaPJmnnNWBqXYuI8G6gHrVNb0OYE4GFnKgEDQSxwIwAdTd1Ms6P96ipz
-	 hoSl5TNbay+XRlV3R4kighRzvnXGvH7xWosmfq5s+cVNcTLt3X/EYOwzNMsJWNfHL2A==
+	b=q5I29tQfkqw6KeO+JY2F1oXnhNEwMbG4F16ehiUZqdVnqmPXQoLreF6SUXbL80GHhjah
+	 s22VCZPJyp1pkV4m+FbImzAo99jKywOZKuV2RLSkNn8TUIlY27/5MUVbULEq4StfbwmkC
+	 ITWFpPbSVOr6+r257g9fqsjFAfru4KeHANVvPP/Ka5rHdJ9rNcJ+W23cSwpN1JMV3jyBu
+	 5U3uPz6839jSy63P6HI0TZFkxV/kiQfXZDMdS9MxdMJhAatzFERRiHK+wrcTPo3nTfFUo
+	 j5EtEQgabZotTy4SuTO86LjK9n5is3x3igf4wuFWhLe1AJNXcWt87Hg65CAdg/tU/Cg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796419887;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=w8phXNogFXxbW7TqRMzMeWVefzr9ovO2hapboPcjgPU=;
-	b=VRRThiCdjYomUWQsf5NMOofIdgs51qz95N1B1wLhaWODijPjcGtTpYxqxZ+RCsoHPEuT
-	 nay0Itjk3Ni5Ai1hJl4+dW78Dely8EoVsWm2FpqZY6xfk9D1RxKZhiL0Fk7zcuo2/dcTQ
-	 SnRc1JO3juIiOcU/ZS2pc9N7JTiywyZIk8E+QYak+ZHVnbIpH4taYkedpLKHSiE6K5wXw
-	 FKpWmr00uKGtgazF1H2Wg11wO7CNLWAWYOv252cBBrD/6R2M/SqD0eJSkuRlYFVIJQ9Z0
-	 Urc4HRzBn61iSGQGUAzpvkbqMz9wqL9+XkxrTfWmq2MHkdykx6CSuB65xg2/douiFLg==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=hHJuje8TOlvCLnTX0+wzpbWflaG/y1OiFYHZZVNCvkk=;
+	b=e86RUYFVv1g1nc+maVir7sQmkW2Yc5UncBEezm+DAPdr0UgZLgEP6/qHDRCu8xbCH563
+	 YXtKr7wlK9oDz6E72Fd/O+GpEzPzywwe9HN100EAlFMogRiFROd+vEHvaOrL3nPzpgu6s
+	 ynxyg9z36F3ZiJoh78RZlqsSyFMjzhy+jP2r1ubvrw3lC91Nlo2/afoBEuy38VkYnq2tV
+	 75vzzVvLpyrlMIzko2qumFiwaZGDQWN0VKhwFMZIzkH9rcJVZeMGcQdw+U5svRntwlFN4
+	 rb8ZzehjM3L03CR5dGyhLCo/XQaR8nrusjXKYnKGMjWq6PIoatJ3xnTMnlaxYduSk8w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 340251F0093B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 2EECA1F00936;
 	Fri,  4 Dec 2026 21:31:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796419887;
-	bh=w8phXNogFXxbW7TqRMzMeWVefzr9ovO2hapboPcjgPU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PtTw1XSAuUbAm5OTDWtKjA9+BQqAbM+2BHb1Y5FHbF1Rf/eNkqe8s8o3LpRBPZMFF
-	 QJA5Lqr50wNAk9gSR0do5vIeZq7Gs384rzlhnr8lXFiZrcmf3csoIUkX+SZYVe03Tu
-	 gagAcsYiCoweoAWQ8DpW0QKM5my2jILmAf8YKbEjZ/UeHiPkRIX53GGEBH0mtO0q9R
-	 pnUK70bDncSY5gfxzUERr+YpJEa4rdZkotqaZZ7piK2KGgI70rYp3OCfdg30lksCW4
-	 CtD0O7Unu4q94b312rVYT99b61lks7/h/eCJw22VeMOz6U2gm7775A7XQl0J8W5xA4
-	 BTI8Ci3l3KZeg==
+	bh=hHJuje8TOlvCLnTX0+wzpbWflaG/y1OiFYHZZVNCvkk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=FAUb8kNv3Ad1dwwvYLwOQGTET43A2V7xtRD7d/loOET6olD7UTaW4J5nGd2sYP6Ok
+	 +eHJFdlsXqj9Z6im/5/pYtwMMmoagwLD2xyNnn2TMyc+LkQLDOAzGRSafXrWgQpLzX
+	 cHc+RN0EirfDZBCG96uzv0gduzAh2slSvZyzjd/Bfzsr2y3sz7rysKuWbfuaI+0nvS
+	 Y1fzkmHfaC65xZQh3O9ohJuJrjth3Lj3BuFFEttPaPb0zlfxLsMxjdNsRF03G7oAAI
+	 e7uiSsEpcTqvfrW/85pSMfiPZimnnw+zWATo88MzR61lKBJD/GD6efZvy8UT5wzdq/
+	 PwmvFpQqrLFKA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B77C25004A;
+	by lkml.kernel.org (Postfix) with ESMTP id 86FC25005C;
 	Fri,  4 Dec 2026 21:31:26 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Fri, 04 Dec 2026 22:31:26 +0100
-Subject: [PATCH 1/2] fs/ntfs3: do not bound the vcns of later attribute
- segments by the volume
+Subject: [PATCH 0/2] fs/ntfs3: accept later attribute segments written by
+ ntfs-3g and ntfs
+Date: Fri, 04 Dec 2026 22:31:25 +0100
+Message-Id: <20261204-b4-ntfs3-extent-checks-v1-0-646a5fb09b0f@proton.me>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,107 +85,78 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-b4-ntfs3-extent-checks-v1-1-646a5fb09b0f@proton.me>
-References: <20261204-b4-ntfs3-extent-checks-v1-0-646a5fb09b0f@proton.me>
-In-Reply-To: <20261204-b4-ntfs3-extent-checks-v1-0-646a5fb09b0f@proton.me>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSw7CMAwFr1J5jQVJoXyugljExiUBEVAcqkpV7
+ 96kLOfpzUygkoIoXJoJkgxBwycWMJsG2Lv4EAz3wmB3tjPGGqQ9xtxrizJmiRnZC78U2Z7sgY7
+ n1nUERf4m6cO4hq+3P+uPnsK51uqDnApScpF9ndbo9u00S4J5XgDxnlDNmQAAAA==
+X-Change-ID: 20261121-b4-ntfs3-extent-checks-c2825b793a6b
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: Zhan Xusheng <zhanxusheng1024@gmail.com>, 
  Joas Antonio dos Santos <joasantonio108@gmail.com>, ntfs3@lists.linux.dev, 
  linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
  Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3602;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2253;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=qEU43gwE8KYORvW8AobiGl4q5FUsQQJSNy0WIhF3Tx8=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmxhQ13Fmo4MXjWFJQd/xdzriV3GfcGiNo/9dt+pV6+nN
- a+PmeHUUcrCIMbFICumyNLx/0aIT8i3T8vitPpg5rAygQxh4OIUgImYBDH8s3iocf+FlbrG+gl/
- l6vbT/BbFftWYc6Sv4HH9ha4BG3d0c3wh7fVQJs/UG62fN/Ui21bdzf9tGU4YHLjh6Gr3tHPcTe
- 0uQA=
+ bh=CpGQ8GMcacg0eAnJ040Owj4y2zJNlAPIdYr8nHf7diw=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmxhQ92mxH8c3+fZm9x/IP/09IQy+V5jsW2H38jOz70qN
+ e38+48nOkpZGMS4GGTFFFk6/t8I8Qn59mlZnFYfzBxWJpAhDFycAjAR6zMM/5Sdbxb/KY28evBy
+ vJXjo79z664sOCO5Zvd85a3e2/KCc10YGaZZ1U4Xu24l3JWW8GyBjnpTldoHk5NlVlv6Nn4/+fr
+ +DwYA
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
  with auth_id=1589
 X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
 Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+mi_enum_attr() checks every attribute segment on its own, but two of its
+checks assume that a later segment (svcn != 0) carries the same flags and
+compression unit as the first one, or none at all. Files written by
+ntfs-3g and by the ntfs driver do not always match that, and ntfs3 marks
+them bad although ntfs-3g, ntfs and ntfsck read and check them fine:
 
-Since commit 20fd9f64c005 ("fs/ntfs3: reject out-of-range evcn in
-mi_enum_attr()"), mi_enum_attr() refuses a non-resident attribute
-segment whose end vcn lies past the end of the volume unless the segment
-itself is flagged sparse or compressed. Only the first segment reliably
-carries those flags, though. ntfs-3g copies the attribute's current
-flags into a new segment and, when the attribute later becomes sparse,
-updates only the first one; the ntfs driver creates every later segment
-with flags 0. A file that was written densely until it needed an
-attribute list and was then extended past a hole therefore has a sparse
-first segment and normal later segments whose vcns exceed the number of
-clusters of the volume, and ntfs3 now marks such a file bad:
+ - a sparse file whose later segments were created before it became
+   sparse keeps those segments flagged as normal, and their vcns may lie
+   past the end of the volume (patch 1, a regression in v7.3);
+ - ntfs-3g stores the compression unit in every segment of a compressed
+   file (patch 2).
 
-  ntfs3(loop0): ino=7016, mi_enum_attr
+Both are reproduced on a fragmented 64 MiB volume with 512-byte clusters
+in QEMU. With the series applied, ntfs3 reads all test files with the
+expected contents, the sanitizers stay quiet and the remaining checks
+still bound every segment.
 
-and every read returns -EINVAL, although ntfs-3g, the ntfs driver and
-ntfsck handle the file fine.
+Zhan Xusheng's "fs/ntfs3: accept $Bad covering the last partial
+cluster" [1] relaxes the same evcn check for the first segment of
+$BadClus:$Bad. The two accept different cases, but they edit the same
+comment and lines, so whichever is applied second needs a small manual
+merge.
 
-Keep the volume bound for the first segment of a normal attribute. A
-later segment that is not flagged sparse or compressed may still belong
-to a sparse attribute, so bound its end vcn by the largest sparse file
-(sbi->maxbytes_sparse) instead. That still rejects a malformed evcn
-close to U64_MAX, also with CONFIG_NTFS3_64BIT_CLUSTER, so the
-"evcn + 1" wraparound stays defused.
+Joas Antonio dos Santos's "ntfs3: reject on-disk c_unit values that
+cause shift overflow" [2] adds a bound on c_unit two lines above the
+check that patch 2 changes. The two do not conflict in meaning, but the
+one applied second needs its context adjusted.
 
-Reproduced on a 64 MiB volume with 512-byte clusters and fragmented free
-space: ntfs-3g writes 2 MiB densely into a new file (three MFT records)
-and then one byte at 200 MiB.
+The series is based on the master branch of the ntfs3 tree,
+https://github.com/Paragon-Software-Group/linux-ntfs3.git (6ad211033e3e).
 
-Fixes: 20fd9f64c005 ("fs/ntfs3: reject out-of-range evcn in mi_enum_attr()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+[1] https://lore.kernel.org/all/20261119070319.3803611-1-zhanxusheng1024@gmail.com/
+[2] https://lore.kernel.org/all/20261108-ntfs3-cunit-fix-v1-1-fb8d02b3f8a2@gmail.com/
+
 ---
- fs/ntfs3/record.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+Ernest Borowski (2):
+      fs/ntfs3: do not bound the vcns of later attribute segments by the volume
+      fs/ntfs3: do not require compression unit 0 in later attribute segments
 
-diff --git a/fs/ntfs3/record.c b/fs/ntfs3/record.c
-index d7785f9e8e..7669db5314 100644
---- a/fs/ntfs3/record.c
-+++ b/fs/ntfs3/record.c
-@@ -316,9 +316,12 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
- 	 * clusters) and must be accepted: "svcn > evcn + 1" tolerates it,
- 	 * since "(u64)-1 + 1" is 0 and "0 > 0" is false.
- 	 *
--	 * For a non-empty attribute evcn is a cluster index and must lie
--	 * within the volume (sbi->used.bitmap.nbits, set up in
--	 * ntfs_init_from_boot() before any caller of mi_enum_attr() runs).
-+	 * For a non-empty attribute evcn is a cluster index.  The first
-+	 * segment of a normal attribute must lie within the volume
-+	 * (sbi->used.bitmap.nbits, set up in ntfs_init_from_boot() before
-+	 * any caller of mi_enum_attr() runs); later segments only by the
-+	 * largest sparse file, sparse or compressed attributes only by the
-+	 * width of a cluster number.
- 	 * Bounding evcn also prevents a malformed value close to U64_MAX
- 	 * from slipping through the near-wrap "evcn + 1" upper bound.
- 	 */
-@@ -336,6 +339,17 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
- 		if (evcn != U64_MAX && evcn >= (1ull << 32))
- 			goto out;
- #endif
-+	} else if (svcn) {
-+		/*
-+		 * Later segment.  Only the first segment reliably says whether
-+		 * the attribute is sparse.  ntfs-3g and the ntfs driver leave
-+		 * the flags of segments created before the attribute became
-+		 * sparse as they were, so the vcns may lie past the end of the
-+		 * volume, but not past the largest sparse file.
-+		 */
-+		if (evcn > ((mi->sbi->maxbytes_sparse - 1) >>
-+			    mi->sbi->cluster_bits))
-+			goto out;
- 	} else {
- 		/* Check out of volume for normal attribute. */
- 		if (evcn != U64_MAX && evcn >= mi->sbi->used.bitmap.nbits)
+ fs/ntfs3/record.c | 27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
+---
+base-commit: 6ad211033e3e31dbbc8c6c1b8a0949adc7ddf2e9
+change-id: 20261121-b4-ntfs3-extent-checks-c2825b793a6b
 
--- 
-2.56.1
+Best regards,
+--  
+Ernest Borowski <ernest.borowski.git@proton.me>
 
 
