@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413615;
-	b=Il0j3VWQpf/MeX8WaMtnbvp1YrINWWcY+vMRevCf8yvbXkffwJ1pyTBH4rJN+vP1Yx8c
-	 e9FV63+LMPUEkmDph3RWxHJ5q77B3QZUtaJWWaJR/6YPu/vdG2gngeEauzmnn6yi0bXLO
-	 ZtFjO+C4HV8kgEWY8riJMzJz6WpTRVlV/uFtGPmVrmFu0kHKNjUIzLrwhFga55BenPRrb
-	 nIuH/frVWRIdA/ItS8syKDT3eCndI51SZ5DKjIFMGbgP8ahaFKecrJLZXnQY6DIV4noga
-	 7fbAc3s9Qpy5IzAWCdH/ui2Qot+I3FOZmv60jwyKoWtyEyO8TfXLo48XNf4WS0Rx0+g==
+	t=1796413617;
+	b=NXWTDKjqUlavX//i+nJIF0XZEH+tqOuPXomm8DMhEahwP6+Rc7Xtem5yrbucsc8NuQwo
+	 upbskFZwZEqs3tp7DHjxcKUuisUglYpafVvSFcnfI5eGIZ0kqiTXrQB10jGPmtsYDpqIJ
+	 HvkJi4OgkeRtYNNoHtAJqlXC1PzY/CT17VMmUW/tZz/Y8qqxh88nHdHpI3DhLSKwKiJx+
+	 rQ/DokWGssM9HXRt5n0wA6bdXBObGksGOveUHpzI4mTKyQrrwhOY7716kgShYUe4zrEZI
+	 L4MLPLFbxuvrtVEdvzPYZKXZ6dWeBiwvXF5/kta2VACNYdR5zfWOBGawp8uAW2TwfWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413617;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=lL9hw+IR+AsTGtPTwf9R+JgSVV6KkFIrNc6QulH/3ng=;
-	b=nrKdduyvApq65roz+7lswLvTjInyuMMXr3tTBEts9nek2cFwuteoYrezTJWSRB5n4K3J
-	 Z906vfRrcjnJYVgqvJR3vHGxtadP0RmawCWI0gCtEZaz+mbGk0edeHJKaMIQwvv1Y9Uof
-	 5ch3JZHZ3+aLr4TqX+FXdUHKQmmkAxXM/z9AkKVOH/IQO9vTP1nyKabI4nv/r2OA2gmP4
-	 1uw902wbth5j/BpAC0OeNi4S8rcYo2Fb7Oc0ZkOs7qsFd4HgpHOvh3b+opNjJAOJleli/
-	 dq8n7PWq0i8Is9hGA4cs0GVxcj7c6iuyviVXDH8RSV0rjE9jacSkuRgb0Gzb/y2rITA==
+	bh=zY2DQ7jj0w5ASDwv4S0fgG2/n5QhZ/n3GYMGmtP9EG4=;
+	b=QWB2rL9GuuLD4FICW3JORPJ7zQe7GwFjriraNrqbvFS4A3QTNRg4ZdmGo8WHjv6VruE+
+	 qvfiqfAND3tNdoGiYgVeA0z8BKui4pX8En8Auu6G6OeK0G3MWrTGoOB1gnThh1Eui0nbM
+	 Aa7nBYnO+AWUbwylKQQ9nAS9LSb1/l2SVnjc6SyCdbp75l46sRySXixW2KExt4DF2xV/i
+	 JW/D2EHgLHbuG9mTHdJ+3GkymhI6PaUZeyAmbQwSaXmcEANdWWsNdMptEQ48NwcxnIHxh
+	 MHfoRig4CSAWjrzPKZoayzBmkrfvamKE8rUN1qTNZKhZNFvuX82MtsV8dAO8HdX+IMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S4QDa4vz;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M9bETuvl;
 	arc=none smtp.remote-ip=192.198.163.9
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69D60606A334;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0E2A606A333;
 	Fri,  4 Dec 2026 19:46:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69D60606A334
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0E2A606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S4QDa4vz
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M9bETuvl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796413616; x=1827949616;
+  t=1796413617; x=1827949617;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=lL9hw+IR+AsTGtPTwf9R+JgSVV6KkFIrNc6QulH/3ng=;
-  b=S4QDa4vzd7xUtUEYxht5DXffGwbD2XBzZRKEIs9B4kggPYLmckdo0ESR
-   3DIBbVvi9uak+ZDsojHkcUmm6J0h0eCBQdOuZqKTfDf+iFl3whjqpF0qo
-   wFsf3xiIZxlWlkV15DtE5b7TFx/tyBS6Y1Dpk2YMXCKvAJ7HpvOPHcQH/
-   fk4JNJ+/RHqIAYZ3RPGYPYPOp1qjnXLsLX+p6MXRjK0Qumf6a3DFEThN8
-   VBz6QXec3OuDZEPnrnRolG9Is0uC4qhHcphXzZol45/7KsVZb6I67rNVQ
-   KUKhOJTqzWYphog7RGYJTIVt6DQrHKgx+MXbAJ8GYj2NgAYa1bOEjdZ/R
-   g==;
-X-CSE-ConnectionGUID: xGXCpFDLSSCVc/ZP8yh6BQ==
-X-CSE-MsgGUID: mJgROD4hRRytLxnIVtfhNw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5267126"
+  bh=zY2DQ7jj0w5ASDwv4S0fgG2/n5QhZ/n3GYMGmtP9EG4=;
+  b=M9bETuvlkFYCHQChfyfsKvAJcXnVb4uIrAWrVQYfwJs+Iik1/5C+vQxz
+   BBoav9qSqoZ2Lma196Ab8K7mzMfRpCcDTaJfTzqXbclsqD586JcVfbJpQ
+   MGZ3j+QDZPrrgetRMw42bDMF02hsjoEXscYd41GnbOx0shlI9SICVvApp
+   L0ztkHziVD9kKr3gCM5jSQ0++yKhAgdHsOTpNpA59M93vicUFmaJl1BSy
+   6Ap+3rmyiWqqosg63Xewrv+D8j9KgsaLAI4m7CTn0RzJBf1zxDUtuK6Ly
+   kogDs9SIivPsgXl2fV8FKZ2RwtN9uIibFW4/xWiZeYcTtwDzg7cpXYfxk
+   Q==;
+X-CSE-ConnectionGUID: gFLemJPSRq+DHnQx8t0Z8A==
+X-CSE-MsgGUID: zBk5ZB0HRFGe9hR+kfvzYQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5267135"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5267126"
+   d="scan'208";a="5267135"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
   by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:46:54 -0800
-X-CSE-ConnectionGUID: pNfdYdZJRKKrYC+kZ60nKw==
-X-CSE-MsgGUID: uluMx4tCTuWqFmdhU4vF/A==
+X-CSE-ConnectionGUID: hewbr9fYTgq28cjIuRgfEg==
+X-CSE-MsgGUID: DQmb+NvgQ6icdC4boeGkDw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5635514"
+   d="scan'208";a="5635518"
 Received: from anguy11-upstream.jf.intel.com ([10.166.9.133])
   by orviesa010.jf.intel.com with ESMTP; 04 Dec 2026 11:46:53 -0800
 From: Tony Nguyen <anthony.l.nguyen@intel.com>
@@ -79,9 +79,9 @@ Cc: Tian Xun Ng <tianxun.ng@bytedance.com>,
 	konstantin.ilichev@intel.com,
 	stable@vger.kernel.org,
 	Samuel Salin <Samuel.salin@intel.com>
-Subject: [PATCH net v2 2/6] idpf: ignore Tx timestamp replies once removal has started
-Date: Fri,  4 Dec 2026 11:46:37 -0800
-Message-ID: <20261204194642.3048406-3-anthony.l.nguyen@intel.com>
+Subject: [PATCH net v2 3/6] idpf: ignore link events once removal has started
+Date: Fri,  4 Dec 2026 11:46:38 -0800
+Message-ID: <20261204194642.3048406-4-anthony.l.nguyen@intel.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <20261204194642.3048406-1-anthony.l.nguyen@intel.com>
 References: <20261204194642.3048406-1-anthony.l.nguyen@intel.com>
@@ -98,72 +98,48 @@ Content-Transfer-Encoding: 8bit
 
 From: Tian Xun Ng <tianxun.ng@bytedance.com>
 
-On remove, idpf_vc_core_deinit() keeps the virtchnl transaction manager
-up until the vports have been torn down, so mbx_task keeps processing
-replies while idpf_ptp_release() frees the Tx timestamp trackers. An
-async VIRTCHNL2_OP_PTP_GET_VPORT_TX_TSTAMP reply handled in that window
-reaches idpf_ptp_get_tx_tstamp_async_handler(), which reads
-vport->tx_tstamp_caps and takes its lock after
-idpf_ptp_release_vport_tstamp() may already have freed it.
+mbx_task keeps handling mailbox events while idpf_deinit_task() releases
+the vports: it requeues itself, or is queued from the mailbox interrupt,
+until idpf_vc_core_deinit() cancels it once the vports are gone. A
+VIRTCHNL2_EVENT_LINK_CHANGE event handled in that window looks its vport
+up in adapter->vports[] without a lock, and idpf_vport_dealloc()
+releases the netdev and frees the vport before it clears that slot, so
+idpf_handle_event_link() can follow a NULL netdev pointer or use the
+freed vport.
 
-Once IDPF_REMOVE_IN_PROG is set, wait for a mailbox task that may be
-running a callback before releasing anything, and make the Tx timestamp
-callback return when the bit is set. Matched replies to synchronous
-transactions are not affected, so the vport teardown still receives
-them; mbx_task is requeued straight away for that.
+Make idpf_handle_event_link() return once IDPF_REMOVE_IN_PROG is set.
+The previous patch waits for a running mbx_task after the bit is set and
+before anything is released, so on remove a link event is either handled
+before the vports are torn down or ignored. Shutdown has the same window
+today; the last patch of this series sets the bit there as well. The
+window also remains on a hard reset, which tears the vports down without
+setting the bit; that path is not changed here.
 
-The last patch of this series sets IDPF_REMOVE_IN_PROG on shutdown too,
-which would otherwise expose shutdown to the same window.
-
-Fixes: 1a49cf814fe1 ("idpf: add Tx timestamp flows")
+Fixes: 02cbfba1add5 ("idpf: add ethtool callbacks")
 Cc: stable@vger.kernel.org
 Signed-off-by: Tian Xun Ng <tianxun.ng@bytedance.com>
 Reviewed-by: Emil Tantilov <emil.s.tantilov@intel.com>
 Tested-by: Samuel Salin <Samuel.salin@intel.com>
 Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
 ---
- drivers/net/ethernet/intel/idpf/idpf_virtchnl.c     | 12 +++++++++++-
- drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c |  3 ++-
- 2 files changed, 13 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/intel/idpf/idpf_virtchnl.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-index c89783966bae..348c7875134a 100644
+index 348c7875134a..854eb1f1ada4 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
 +++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-@@ -3262,8 +3262,18 @@ void idpf_vc_core_deinit(struct idpf_adapter *adapter)
+@@ -41,6 +41,10 @@ static void idpf_handle_event_link(struct idpf_adapter *adapter,
+ 	struct idpf_netdev_priv *np;
+ 	struct idpf_vport *vport;
  
- 	/* Avoid transaction timeouts when called during reset */
- 	remove_in_prog = test_bit(IDPF_REMOVE_IN_PROG, adapter->flags);
--	if (!remove_in_prog)
-+	if (!remove_in_prog) {
- 		libie_ctlq_xn_shutdown(adapter->xnm);
-+	} else {
-+		/* The transaction manager stays up for the teardown below, so
-+		 * async replies can still arrive. Wait for a mailbox task that
-+		 * may be running an async callback; callbacks that run later
-+		 * see IDPF_REMOVE_IN_PROG and leave the state released below
-+		 * alone.
-+		 */
-+		cancel_delayed_work_sync(&adapter->mbx_task);
-+		queue_delayed_work(adapter->mbx_wq, &adapter->mbx_task, 0);
-+	}
- 
- 	idpf_ptp_release(adapter);
- 	idpf_deinit_task(adapter);
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
-index 14dba40a993f..1422b30d09a3 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
-@@ -550,7 +550,8 @@ idpf_ptp_get_tx_tstamp_async_handler(void *ctx, struct kvec *mem, int status)
- 	u16 num_latches;
- 	u32 vport_id;
- 
--	if (status)
-+	/* The Tx timestamp trackers are released on remove and shutdown */
-+	if (status || test_bit(IDPF_REMOVE_IN_PROG, adapter->flags))
- 		return;
- 
- 	recv_tx_tstamp_msg = mem->iov_base;
++	/* The vports are released on remove and shutdown */
++	if (test_bit(IDPF_REMOVE_IN_PROG, adapter->flags))
++		return;
++
+ 	vport = idpf_vid_to_vport(adapter, le32_to_cpu(v2e->vport_id));
+ 	if (!vport) {
+ 		dev_err_ratelimited(&adapter->pdev->dev, "Failed to find vport_id %d for link event\n",
 -- 
 2.47.1
 
