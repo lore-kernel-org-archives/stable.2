@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386382;
-	b=zJQjMCfpDio8jGva4gDhZnit+DslKMzWPqdRzeZW7AsMO4rCgWSWhsaUT0bPb7Ge9ngf
-	 yc8sl4TfY9G2xLbK6sw5re1ZEKqHlCiMAM4U+fWr9i/vXYYX7M2BvYuOcpVs4V+9HA52O
-	 KPNuN+P2fP3WYxyq8sZrr7HOqfViLuADNLjTe4vns6Vg/ymRTAbMuTog+kxOoNzl8jOGJ
-	 t9DRGyS93ogp0y6KmELKSTS2xakq3PHAFu/4S7e7HoZ4TPr0lMkrUGd/eC/Of4cVeO0w2
-	 xp+0EvTJGjJqdl9ig6W83Dl5361zk3facNaWQF/2uNFfqz7D95rz51kk6Zdq36DviCw==
+	t=1796386383;
+	b=iyQ7RZuukAY/b/Q2xKdvz4vPC3Q6jJCwRwpu1tVK+Fo0HtriZLqRIiDR6b5ZySI8UU5H
+	 YnzUDN31knpmQJ1mwnTYBG2Nj5EWGfK8XL84ain4iNSSuaZveONLKxnB5ZhS47gIOqF85
+	 27rgHAaY8i+vTJLCWS4/Zd+oa688Gq95IXaAaccbQbahi5WmiHfS2wvYz+iGgO3ox/1jB
+	 IcTqAnpxWKFP9lllzqnT5Ba+/Bu7jqX4MwoVCRXU3GaN9tVn0uXOHiEjxVIgJN4pfOW9V
+	 ckSr7kyq13O7rEDlCJIt6BpO3kt46RYZqfouWVZvqSLOYV3x2xthvmBXiGr3wPkgrxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386382;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386383;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=V87nxbfMT5d4MJhEIXoZw9WuW/5LZbh9okJj27pKdq0=;
-	b=TQInN+3PpBlVybEr3DLn+heb7oqTuriyslQzup87dOLai8kksDgH2+1C4agBQ68pQbyP
-	 OqUZsUX4e0OTEC7q55YUQmS+gKr998wYhBogC3WvL0GvrAaOQTjoKQt/pSjQBxQJ1h2Mk
-	 G2fI5wr0fgxTxGt1IgzbqxXeOET9VN9WtofSoM4rOOt1pMC1fuECEe6Rv3fA1Opui4raV
-	 Bte7HlYe3uAIA75pK2GFDAZJjMgamoD1z29eKO3vwbDUs1jVSbgwsA5Lba0jCkRX9F6Jp
-	 eHUQxpMuUJpGFXQm38zFjyPMUxbcuIJbA73jU3d6bC4ccLnpEpyI9+BnFKi46ar6yVQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=tW63P/B6XA4H8q9Zc7duBtDapjqTqMKOMCrC/ujsFsw=;
+	b=Mxc5zMfdtXKgT/LA7omZK8sX5Gevgz4o/N91vY5prWwRRD8hfcJ7qG0GcG/f7T+4TkhR
+	 4Y1gYVOnZgip2/pUoFMvXkrqEORObh4ZDNne9AsVmxa7xLkE1Wu/7dX8X5Ed0cwlkTPAG
+	 AhE5YQSbRY2l7I2uOGXRK62PWJ+nHyql+40DZGme9sAVi3SEkk3Sz/Dwlrkq+73z/Hu+K
+	 TcTTtNBFzwIc+mW91E0k3t9rH7jbOjVq0+VOAZG3Q7dc9Xgy4UFQI8QAhiUVuwuOU7Rho
+	 tS4Ux/C6OVhoHocG6c9vMeuLwX9xgMRN+xIJEgqs7l60rCv1h9zFKdOoe72KdAGEg6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vNBWv1jO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Xq/iIwbY";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2FF7606A337;
-	Fri,  4 Dec 2026 12:13:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62EA1606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:13:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vNBWv1jO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61B401F00935;
-	Fri,  4 Dec 2026 12:13:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386381;
-	bh=V87nxbfMT5d4MJhEIXoZw9WuW/5LZbh9okJj27pKdq0=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xq/iIwbY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 302EF1F00A0E;
+	Fri,  4 Dec 2026 12:13:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796386382;
+	bh=tW63P/B6XA4H8q9Zc7duBtDapjqTqMKOMCrC/ujsFsw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vNBWv1jOfmskV+Fl3bnKcnWFPG79J5vRdTHqhB35lawXu6ZrNdlDC9BoL3CNK4vRg
-	 vQ80yI4BQy75gcauCVH8pXgmikD/o+sKtmgr5Wz7QJXy0oLe8QLNWhbs9icqjwfIzY
-	 LiYeGoKwCnUAA640kN4jpVt0FUCUgQDjztGLwSrI=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=Xq/iIwbYncncXbqv/o3AaCfDSNQwJhO7RFKL0J97iGBzf6Cvvo7yHHjwnm5xgONtR
+	 jlkgX6nQkIKQX2VmvuSUWRk+aTyvkBXaji17kv3xeOwsQxn/2B0GTvWJoTCsZoG8jX
+	 c9sWimptfYzuzzqh/bbHXg0wXVCQ1ifS+9QbglfxT85qmAMjNFEh+QpbuwDQrBnsIr
+	 0KYLo0aS0KFjQBTlGkuLfX1+/NDXjRZ1j2aC7jWECShUvpJ39mwATIB45Zw7ZbES36
+	 iaN1A4hUazdcX7HdmgDGaly15CcU2qO4fM+cgh6nFMmrPMeiKIJMOSlg7XKAhfRh0B
+	 7fJq5jBbe3glg==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Kordian Chmielewski <kudzo51@gmail.com>,
+Cc: Kyle Zeng <kylebot@openai.com>,
+	David Lee <david.lee@trailofbits.com>,
+	Sven Eckelmann <sven@narfation.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0898/1167] net: bcm4908_enet: unmap RX buffers on stop with their mapped size
-Date: Fri,  4 Dec 2026 19:05:25 +0900
-Message-ID: <20261204100725.596461490@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Subject: [PATCH 6.6.y 1/2] batman-adv: reject unrepresentable multicast TVLV offsets
+Date: Fri,  4 Dec 2026 07:12:59 -0500
+Message-ID: <20261204121247.2991699-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120255-scrawny-canola-7dcb@gregkh>
+References: <2026120255-scrawny-canola-7dcb@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,47 +63,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+From: Kyle Zeng <kylebot@openai.com>
 
-------------------
+[ Upstream commit f12c2de4f542e3220e17e0606f492110064f04cb ]
 
-From: Kordian Chmielewski <kudzo51@gmail.com>
+The network and transport header fields in struct sk_buff are 16-bit
+offsets from skb->head, and U16_MAX is reserved as the unset transport
+header value. batadv_tvlv_call_handler() sets both fields from a received
+multicast TVLV without checking whether the TVLV end is representable.
 
-[ Upstream commit 1da02595e8d2647a04c2cdd4f668dee0b8ac1ae9 ]
+If the end offset exceeds the field's range, skb_set_transport_header()
+truncates it so that the transport header precedes the network header.
+The negative difference is then returned by skb_network_header_len() as
+a large u32. batadv_mcast_forw_packet() consequently accepts an oversized
+multicast tracker and accesses memory beyond the skb data.
 
-Since the switch to build_skb() the RX buffers are mapped with
-ENET_RX_BUF_DMA_SIZE and slot->len is no longer set for them, but
-bcm4908_enet_dma_uninit() still unmaps them with slot->len. Use the
-size they were mapped with.
+Add skb_set_transport_header_careful(), an offset-aware counterpart to
+skb_reset_transport_header_careful(), which validates the final
+head-relative offset before assigning it. Use the new helper in
+batadv_tvlv_call_handler() and reject unrepresentable TVLVs before
+setting the network header.
 
-Found by reading the code.
-
-Fixes: 3a1cc23a75ab ("net: broadcom: bcm4908_enet: use build_skb()")
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
-Link: https://patch.msgid.link/20261113235847.517308-6-kudzo51@gmail.com
+Fixes: 07afe1ba288c ("batman-adv: mcast: implement multicast packet reception and forwarding")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Co-developed-by: David Lee <david.lee@trailofbits.com>
+Signed-off-by: David Lee <david.lee@trailofbits.com>
+Acked-by: Sven Eckelmann <sven@narfation.org>
+Link: https://patch.msgid.link/20260817084955.944189-1-david.lee@trailofbits.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: 13391f1a8c58 ("sctp: use skb_set_transport_header_careful() in sctp_v6_err()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bcm4908_enet.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ include/linux/skbuff.h | 24 ++++++++++++++++++++++++
+ net/batman-adv/tvlv.c  |  5 ++++-
+ 2 files changed, 28 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-index b98c2c59863c5..9dc944f6d69d1 100644
---- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
-+++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-@@ -334,7 +334,8 @@ static void bcm4908_enet_dma_uninit(struct bcm4908_enet *enet)
- 		slot = &rx_ring->slots[i];
- 		if (!slot->buf)
- 			continue;
--		dma_unmap_single(dev, slot->dma_addr, slot->len, DMA_FROM_DEVICE);
-+		dma_unmap_single(dev, slot->dma_addr, ENET_RX_BUF_DMA_SIZE,
-+				 DMA_FROM_DEVICE);
- 		skb_free_frag(slot->buf);
- 		slot->buf = NULL;
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index 8e61f86133c0c..dc8d0ab5fd1e4 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
+@@ -2931,6 +2931,30 @@ static inline void skb_set_transport_header(struct sk_buff *skb,
+ 	skb->transport_header += offset;
+ }
+ 
++/**
++ * skb_set_transport_header_careful - conditionally set transport header
++ * @skb: buffer to alter
++ * @offset: offset to add to skb->data
++ *
++ * Hardened version of skb_set_transport_header().
++ *
++ * Returns: true if the operation was a success.
++ */
++static inline bool __must_check
++skb_set_transport_header_careful(struct sk_buff *skb, const int offset)
++{
++	long thoff = skb->data - skb->head + offset;
++
++	if (unlikely(thoff != (typeof(skb->transport_header))thoff))
++		return false;
++
++	if (unlikely(thoff == (typeof(skb->transport_header))~0U))
++		return false;
++
++	skb->transport_header = thoff;
++	return true;
++}
++
+ static inline unsigned char *skb_network_header(const struct sk_buff *skb)
+ {
+ 	return skb->head + skb->network_header;
+diff --git a/net/batman-adv/tvlv.c b/net/batman-adv/tvlv.c
+index cc66e231ccb8a..0af30c7653773 100644
+--- a/net/batman-adv/tvlv.c
++++ b/net/batman-adv/tvlv.c
+@@ -420,8 +420,11 @@ static int batadv_tvlv_call_handler(struct batadv_priv *bat_priv,
+ 			return NET_RX_SUCCESS;
+ 
+ 		tvlv_offset = (unsigned char *)tvlv_value - skb->data;
++		if (!skb_set_transport_header_careful(skb,
++						      tvlv_offset + tvlv_value_len))
++			return -EINVAL;
++
+ 		skb_set_network_header(skb, tvlv_offset);
+-		skb_set_transport_header(skb, tvlv_offset + tvlv_value_len);
+ 
+ 		return tvlv_handler->mcast_handler(bat_priv, skb);
  	}
 -- 
 2.53.0
-
-
 
