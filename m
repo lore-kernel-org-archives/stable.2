@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796385932;
-	b=lespFhgcWY/Uwnz4Fb3UbFOQU92Q3oy059nOmtUM28LB1wCW3aRuzGzfszHoVV74/lBC
-	 Ygf0N+fmDpaqsn7adpiIEwM8h3kCeqfgleNLjimwf7KD3QXkCBH+z+gacvr4Nxdd3EknM
-	 t2uxR2gCnc+bpKJ/JQMrIGfIRhePd/GT518Cdkc0wxQ9jWZlbp8blx3FeY/0almZwHn5P
-	 7Jth5JQUM1QH7ubm40/YqjuiJNxqvRtUGhRUFR0Q/ghCzbjasIlxw6j8A4LoJxAafuFK8
-	 GG4PX4S6S+qtIKE7Y7EVIlkrbwYKehNJUR+eZ/ipoGWlJwzNHkpqORtXhXY0g9Xp/4A==
+	b=HuNbZeJf2DeeAi9gE7FKIpHqDkx3ujQHAWauWRmwdOwQoIBU4rxJ4pmTauhzP1CsotLE
+	 qb2Yf2HilK+/RSqCPOZFMqopXP6AxXmqIRmWPk4lmfTV5XmWZc0+H4GEAEJBysJfloH5M
+	 LZTvaNhxUwFXus3XSuhKhZr70YNZWi6ueAx93Jva3jqTlIKA24g0u+2RqEQR89JLnxD8O
+	 5xgBxgDiH5OvRbuM1/KtQ4Y9tb6YpovTZmC3TL/e6PsrzqlWgxObOqQdqQd79zn6fU7Pi
+	 8V0MZE/oc52ugo/QIqJAuqIcpgTdCtDkD2brGY4punAgcpirZ1hUbcUy7N7d/ywz9Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796385932;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=K+MTGtaqEEG+KFld1LZa9mhG365j7khj4WXlrMvySYg=;
-	b=uj9QFcpOWHgRIFBU2S5apoyzBtm4Lyc8b857wzAhkTKxlHZi/ihaMTaZMoQKL4jkt82H
-	 iEQuXWoyJHC+JmriXVGZ+49hYYZuiEBlo2PYShXrclLUI8LAuU/0Qu/zg3c9tJZ+Li/GA
-	 yXF2gppP2aPcyqQOVP4LxkURm8faFH37pQotzL2Xum8EGLom3MOR9Ipn0K0Y3Rda7jjIR
-	 drCNCi2zQGiI5V9Z8vSrH2Fsb120Q7gsXSteYjjYEVZ3YDZZE0e1QKdVeetV/7KOD4tsd
-	 QwFHGe+/qJcwD1typ0pk5Iwnm3yj5sZ7FoFaeWAXQ9DgCd+nhs1x9rJEo6iQ81fRuPA==
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=byP4XIPzE5qIrE3Tn+vsOUqoAeYoRyfw9FDlf1ekkRA=;
+	b=NoUuLBYLIMU4xZewfUKn1yxia0dtIKrh0UzYjQ6gwObo0pPIL8PgJeJ11ipXH4qNR/yF
+	 /1I/oO1Jnx9TO6D8V4kQ1mfRV5M7mvDYk8IrsEhMZkO5Htw68LzIw3MupIsgDAUr90nGk
+	 8CLryZD4zG7tXXZGAIzG1BrmPah0srhlfgPzl+fkJS1MquyQD4ZJ06zNI8ZaO7XsYwPst
+	 YBjzZq4fF4F0UEixFvidTrTKnw0v32cCEzCnN9YrF8324B+JU00PLyB5aCWnN77NDou+5
+	 xrc3r72GDGb1A5zBdDjZEi3UiqZM3Y6n1Gn2tuzI0SNQnIOCBasHteJ8dT+1P8M9w5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S16Mb1Gv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UQQu/CCa";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 363A9606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48059606A32F;
 	Fri,  4 Dec 2026 12:05:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S16Mb1Gv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5C291F00897;
-	Fri,  4 Dec 2026 12:05:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385932;
-	bh=K+MTGtaqEEG+KFld1LZa9mhG365j7khj4WXlrMvySYg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S16Mb1Gv3AGaRC5BMWGx/btWQAIH0RCgsFHFe5bfdpUiraEe8D7XfcAj1CLV1/nxp
-	 8Oil32skyyTStYdIKVyx0IyvUWbIAko5lFdTbE1ZRma9sbAJfaFHHkx2T0HL94D53U
-	 h+8ImvqV/mAHoijFAmZfn2jyrQndJ+blPOxxdheg=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0752/1167] tracing/probes: Reject array count on non-dereference string sources
-Date: Fri,  4 Dec 2026 19:02:59 +0900
-Message-ID: <20261204100721.656979855@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQQu/CCa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D5B51F000CE;
+	Fri,  4 Dec 2026 12:05:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796385932;
+	bh=byP4XIPzE5qIrE3Tn+vsOUqoAeYoRyfw9FDlf1ekkRA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=UQQu/CCanWMZ9ui7s4ChvW++8VSCH5Gc6nIZda768v7pEmIOSc91LlP/RmUVppLak
+	 L6FL1XjU2g18bfHTNNblZKYKUbPgtAIcUeIL1C4FKD5Ck5bbyd6m3sm3QpfJNuy9Z8
+	 c3n4uJ0spHpIakiR0eezQLJU+uJZ4IPKYEzbA77FaQ0NHPbffxitz1sL7VY4xN0DCk
+	 aekn33eHh7zDwyvg+eyeOcm1+jD51i/C1GiEEl+LAtbjJzBlt5tmqCzlj+Xp1AIJc9
+	 isCEhqXl7iGq8xAQE1Utu+FoPbFHnZXsuKKQdDeNM3NowskEIURTGtiM7aJV8hABdX
+	 qwwpp7YkWDHiQ==
+Message-ID: <dde2198b-a6fa-47c6-b927-012312f4a6d8@kernel.org>
+Date: Fri, 4 Dec 2026 13:05:27 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,56 +51,94 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net 0/9] mptcp: misc fixes for v7.4-rc7
+Content-Language: fr
+To: netdev@vger.kernel.org
+Cc: Geliang Tang <geliang@kernel.org>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Davide Caratti <dcaratti@redhat.com>, mptcp@lists.linux.dev,
+ stable@vger.kernel.org, Yiming Qian <yimingqian591@gmail.com>,
+ Chris Mason <mason@kernel.org>, Mat Martineau <martineau@kernel.org>
+References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+Hello,
 
-------------------
+On 02/12/2026 22:29, Matthieu Baerts (NGI0) wrote:
+> Here are some unrelated fixes:
+> 
+> - Patch 1: avoid a warning when removing MPTCP endpoints in a specific
+>   case. A fix for a fix introduced in v6.18 and backported to v5.15.
+> 
+> - Patches 2-5: do not reset an orphan while it can still send its data,
+>   also after a fallback, but limit it with a closed window, and count it
+>   as TCP does, so that tcp_max_orphans limits it too. Also return EOF
+>   after a DATA_FIN followed by a reset, as TCP does. Fixes for v5.11.
+> 
+> - Patch 6: wake up the senders blocked when the connection is closed
+>   without subflows. Fix for another fix introduced in v6.6 and targeting
+>   v5.11.
+> 
+> - Patches 7-9: reclaim the forward memory after coalescing skbs, and
+>   do not overcharge the memcg at accept(). Fixes for v6.19.
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+TL;DR regarding Clashiko reviews: to me, nothing is blocking, all the
+important points are already fixed on my side, queued for a next batch
+(it is hard to keep series small and have all linked fixes) or small
+improvements for -next.
 
-[ Upstream commit 0941144ebeaf3ce46c80711f00e935921eb28b21 ]
-
-The runtime array loop (FETCH_OP_LP_ARRAY) for string types requires a
-preceding memory dereference instruction so it can advance the pointer
-address on each iteration. Non-dereference string sources such as $comm,
-immediate strings, and eprobe event fields cannot be indexed as pointer
-arrays, but finalize_fetch_insn() still accepts an array count on them
-and emits an invalid FETCH_OP_LP_ARRAY sequence.
-
-Reject string array counts when the preceding operation is not a memory
-dereference.
-
-Link: https://lore.kernel.org/all/179455855309.403392.4197028577158545202.stgit@devnote2/
-
-Fixes: 40b53b771806 ("tracing: probeevent: Add array type support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-[ sashal: Added the same six-line check before code++ in the string branch, using goto fail and the ctx->offset + (t ? (t - arg) : 0) error offset because the refactored helper and type_offset don't exist here. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- kernel/trace/trace_probe.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/kernel/trace/trace_probe.c b/kernel/trace/trace_probe.c
-index 3d49eaac0ac2e..3d9e9f2dcea84 100644
---- a/kernel/trace/trace_probe.c
-+++ b/kernel/trace/trace_probe.c
-@@ -1425,6 +1425,12 @@ static int traceprobe_parse_probe_arg_body(const char *argv, ssize_t *size,
- 			 * For the symstr, it doesn't need to dereference, thus
- 			 * it just get the value.
- 			 */
-+			if (parg->count && (code->op != FETCH_OP_DEREF &&
-+					    code->op != FETCH_OP_UDEREF)) {
-+				trace_probe_log_err(ctx->offset + (t ? (t - arg) : 0),
-+						    BAD_STRING);
-+				goto fail;
-+			}
- 			code++;
- 			if (code->op != FETCH_OP_NOP) {
- 				trace_probe_log_err(ctx->offset, TOO_MANY_OPS);
+Cheers,
+Matt
 -- 
-2.53.0
-
-
+Sponsored by the NGI0 Core fund.
 
