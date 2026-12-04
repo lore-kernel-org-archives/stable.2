@@ -1,120 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365808;
-	b=VnCJCO3qdbq+MNvuKjKBIjCrUFghBh3HxZ1yeLBBckU1tnf3Lt4LV7A3KQkwOLCm/Q7o
-	 owN3wRTT0nrq5+fjYDeZ1dhs16hUswJsNcWA0MiGQZLJaFzQnxXuw0QTnIth/z4Kvq++o
-	 B/Ufl3mtQnrZ7YqJaGY8+fXwSyeLORfdRC6yb/1poR2GGS/y2+84uTH4r0yQSi0Cch2zF
-	 EvLWSZ7RtNvbgwtaKrdm8OTYEq5vLPz3xgFThV16VJY1N6XSClrqRiFbaxm9er5VQ12db
-	 ITTaWbreWPBBlbQMnzn3YAmovtMuOpN43b6fILG1MEwAgzZQHsqKJrISolEilJeNM2w==
+	t=1796365882;
+	b=LHpPQzOHfOl9ieFRPxFysKbf9FvCSozAitnVjPE6xfYvh8saqpAL4Jq9G8eK5NFp7b2R
+	 AfWK9GUakYCiy/C1ZuIRCyVFP8KGtnU0YSDwiX4V0PJksU4cLR03L/JDgloYhSSYiTLQ7
+	 oKvU8+ACvLQl9PzqmX9Xbq24BI1NIncOhd/do6lc3AXfwBP5NOiKH+ok3TXTG3NWM7JjV
+	 eNQhvdZo7XSXYA3FmaxEVJXetLfZohWzpPLp1Fn2ep7FSMWJ+o0Pn+Qi2r6NobDLZM14v
+	 UCFWuGOHNvSuWljlgBnRwQehGV9+Nuk17nHCPTdT5/Mc7Mz5UZ3pXgViIVQUXAy31wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365808;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=O4NNjt0/wuUmlt5JeNmfGCoeZB7KkmMCIXSrrv0DPK8=;
-	b=Yzx8C00KIFJYgX8M1zTvIK8ImN+n9QS5UNvM5cZp7iABXoRqAfBEail8uFg35cWYwC4J
-	 9YsZZrJHIm9Wm1Rw+PabdqpS93dq2SIP1vFb7gROhMOkHN7judsISdJceZp3mP6RgnELN
-	 uYMwkASZZqGmq0s5fbOmkSE0Ugr78DtI+mb9akhBodl2yp7Q9RwO2FnwEKXqw/Sn5TN7l
-	 asJ1woqsNrA8vpGZN8hSng5h0qUNXz7XSmcKr5Jo9Ss5hh1vJT///18YXllHpAAGAXWxD
-	 X+Ca9W/zl2Ibw3xXcYRsaJbzJndBQyMP42KKgvGe+lXB2DmAsu08JJL2XWXsLWM+BQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365882;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=QtkIaUH1PEVHMCHE8+MVOXk85k6Fky9YmPA1QH8CokA=;
+	b=coZDdVOJvNoBbStZtsH0BEl1tvvfnMv1WMOWf/Eu7Dd9BBiCcg6J51CkoLfUtQf5/dzb
+	 j6ks+tbiFYcG3ClocQgYo/xAWqG3zxD0L8phqLTeHN8WyGKr/hb+lmpj83lAHXjndn+JC
+	 JB1erCjxxLhH3nX7TNhsq+R3+1W2Ws5ifUsrwjMgHLBYHaR9oKWkSx+r7oN9r8Qs+ZoDq
+	 49f+CrDFmlLGkMK1T3YR+PyezVk5YXZBTUWiR0F/TtXv/rw2dUe5i1EPZ5IlqKfyU6W3+
+	 IKpXb7UsnLHISVY+YI/HK0VlSI/ZHkP9gl8nFr8ZZuyPe1rcinp2dyC/NoWl8LZwEtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eVK1TGlo;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GOXIU97W;
+	arc=none smtp.remote-ip=91.218.175.64
+Received: from mta0.migadu.com (out-64.mta0.migadu.com [91.218.175.64])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14312606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 06:30:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14312606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D94EF606A32F
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 06:31:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D94EF606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eVK1TGlo
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b589050416so523474c88.0
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 22:30:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796365807; x=1796970607; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O4NNjt0/wuUmlt5JeNmfGCoeZB7KkmMCIXSrrv0DPK8=;
-        b=eVK1TGloNAEcZfVw9HO+ryfCHLJq+FYcCqenoTCLi57UGduSloawb+vf/gRHuXRTlj
-         pkC37BEYdFGNPPcW6kBBgmhfQ5wFOFpQUCov//sn1OFU23NAimHYnJ9a1r9oG5x/5sX1
-         FqoY+JSuXF/5frSJuUnC7O87FXIcA8cxC4Q/bZZqegqI9782tp82CLuBzPn2I5znXMUG
-         NvoOfXjAgx366lu6SxS05+c7l/aiboXXLt/KoD/XYaT1X8uwCwwVWCzG3QGLoDUh3YcO
-         8fSzHjgRakfam0KjWEFTqUSllOSIXSLYil6/hjrkzvOJ8089xXLr8fOo+r+BkZPZRJE3
-         Gc9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796365807; x=1796970607;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O4NNjt0/wuUmlt5JeNmfGCoeZB7KkmMCIXSrrv0DPK8=;
-        b=KaO3Wo1r3lCxHuhWro/3mAbLcPnRUb7HuiuVbhCJlwtH1AgoaGXtgO/toCLzGxovQb
-         6w3Zbad/xeKybjUjYpw0JlnufOWuJX9iPQkWTNUcf7XQdrhS+FpqCwo3vhie16M401jP
-         zJgcrps7eOutvBEw8KQp6x1MO+oucuLtMxnuwLRHNIMUa62U7oaESlRoNTC2G+l5uY3O
-         vqDBmNyFIvwKHzz1WLQird+QFaxbxP2OB+VlKeQbe+KcZJ1fcOemYZ6VhKycJ4hZFuh+
-         T+4Y0FDcSA8ivPNgY2sDXfxSEWTJbWnKr7eo7R8oZFMtXQXwNkJ3thEq2jpupgERSO+6
-         SwaQ==
-X-Forwarded-Encrypted: i=1; AL+hErE5hl/Jl5dsN6dfnWI3cTruIcNJ3OC5lsRGk1Pkf75fePRSdDFmfZc4MYBm8231oQd6+2ktrF8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+N81q40M5l0IzholcyttgyIFfQcY/3R7/2r2ilcANQTkKBfOgp
-	wi5WnBaChbABAZhAh1U21iZfXIvDYqQBIkgTVcjL2FcxNjkwqoKrXtmP
-X-Gm-Gg: AZFdTZe5FbzhIiujUikdA3O+cNvf1bpFC/zST95v7JlWmBK+fH6G2SW5oLotvn/JlZt
-	c3LFUZ3DxE12aBv8xxaktiXpYxfFF/nQMTorXtqxMiVxu2wXNjB6/kZW/kP9N1QSnS5adRpQUer
-	nJdvLqws9j49RVDJxGx+PKvjbrzWfNlBU8jzwBSwa5RofhEb14fDkSjyhs9jRdWXIXoqpwmA65o
-	nI5mXDAZvQcuPFcmgG751N5SyiNniBpd53VeLZ5twfVz7/5Jbaz1qRwkmHNslYHlv9RQh5kna5X
-	7tjtVyaOEv9MnDSceWLBpLNOGsf5nxHRZ0xB4ohn3iisljSB5q0Im90lk8gpWhAq6yAwWZT73xb
-	zMVpTbSupRnAHUoTVOotA3mTeGcvQ9FpRq2ps4EFeUgQTZsD7fesM5ez7riPpERQF+sRDPThunI
-	6OcIR2orhBb9VCHFCCHXfTwpY8GMGEYFrYIzTQppBK0p/2GTzP5MMBZYzZBKFszT528MbXbJXTp
-	211tOYsFamOjMsN6GmPOunWRpPcEMVA683A1kxLjnfaEQhae98bFeiIQxDICI0VBZ/4ToCiZ+K7
-	E1feFcJDmGIacQhg+DnQQrJopVT//Nrpa1ExPmBB3ofw
-X-Received: by 2002:a05:7022:e80d:b0:1b2:41af:c21c with SMTP id a92af1059eb24-1b5d711b4d7mr1486810c88.39.1796365807085;
-        Thu, 03 Dec 2026 22:30:07 -0800 (PST)
-Received: from localhost.localdomain ([2406:7400:51:44ac:c2b6:f9ff:fe77:10a0])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d04e7sm4447866c88.1.2026.12.03.22.29.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:30:06 -0800 (PST)
-From: Amaan Cheval <amaan.cheval@gmail.com>
-To: netdev@vger.kernel.org
-Cc: joshwash@google.com,
-	hramamurthy@google.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	bpf@vger.kernel.org,
-	willemb@google.com,
-	jeroendb@google.com,
-	pkaligineedi@google.com,
-	nktgrg@google.com,
-	jordanrhee@google.com,
-	przemyslaw.kitszel@intel.com,
-	debarghyak@google.com,
-	treapking@google.com,
-	magnus.karlsson@intel.com,
-	maciej.fijalkowski@intel.com,
-	horms@kernel.org,
-	michal.kubiak@intel.com,
-	anthony.l.nguyen@intel.com,
-	aleksander.lobakin@intel.com,
-	Amaan Cheval <amaan.cheval@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2 2/2] xsk: initialize the struct netdev_bpf passed to ndo_bpf
-Date: Fri,  4 Dec 2026 11:58:57 +0530
-Message-ID: <20261204062857.730993-3-amaan.cheval@gmail.com>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261204062857.730993-1-amaan.cheval@gmail.com>
-References: <20261204062857.730993-1-amaan.cheval@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GOXIU97W
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=vyK6OsINFQZkVXC8MII905Z9fjG+qs/TNcbT2hDweH8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796365880; v=1; x=1796970680;
+ b=GOXIU97WNH3ACKe6sm19cfA5iE4YAkkO97YGkm3rQks2Rf2O5gT5AQ9Vf1um/w477EgTvMmB
+ hA6w9fG5OricXZkAaYkKGXQSAB31c3/RKfPfn4f8LM1VTY5pY0PcOWg4fgv42bsHDQQzoFuN47p
+ yjeQVperE59rBK3e4FvGs2kw=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ef0d66ff424df810;
+	Fri, 04 Dec 2026 06:31:19 +0000
+X-Mizu-Trace-ID: ef0d66ff424df810
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -123,89 +57,113 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 26/35] mm/rmap: don't fail unmapping hugetlb folios
+ from private VMAs
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-26-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:30:55 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Mina Almasry <almasrymina@google.com>,
+ Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>,
+ Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>,
+ James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>,
+ Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>,
+ Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ linux-mm@kvack.org,
+ linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>,
+ Jiaqi Yan <jiaqiyan@google.com>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+Message-Id: <C0F99ECF-2DFE-4090-9A59-70A3521E26BB@linux.dev>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-26-9bbeabb555d2@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-xp_assign_dev() and xp_disable_drv_zc() declare a struct netdev_bpf on
-the stack, set command, xsk.pool and xsk.queue_id, and pass it to the
-driver's ndo_bpf. Nothing else in the struct is initialized. That
-includes extack, which belongs to the XDP_SETUP_PROG member of the
-union and lies past the end of the xsk member, so a driver that reads
-xdp->extack on this path gets whatever was on the stack.
 
-gve and idpf read it. Since commit 091a3b6ff2b9 ("gve: Use extack to
-log xdp config verification errors") gve_xdp() passes xdp->extack to
-gve_verify_xdp_configuration() on the pool path, and that function
-stores an error message through it whenever the configuration is
-refused, for example when a zero-copy socket is bound while the RX and
-TX queue counts do not allow XDP. Since commit 3d57b2c00f09 ("idpf: add
-XSk pool initialization") idpf_xsk_pool_setup() passes it to
-NL_SET_ERR_MSG_FMT_MOD() on its error paths. With
-CONFIG_INIT_STACK_ALL_ZERO the pointer is NULL and the message is
-skipped; otherwise the driver writes to wherever the uninitialized
-pointer points.
 
-Initialize the struct in both functions, so that extack is NULL on this
-path for every driver. dev_xdp_install() already clears the struct it
-passes to ndo_bpf with memset(), and the BPF offload code uses an empty
-initializer.
+> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> wrote:
+> 
+> Before unmapping a hugetlb page cache folio, try_to_migrate_one() and
+> try_to_unmap_poisoned_hugetlb_one() try to unshare the PMD table, which
+> requires the hugetlb VMA lock in write mode.
+> 
+> As we already hold the i_mmap_rwsem, we can only trylock it, and give up
+> if that fails.
+> 
+> Since private hugetlb VMAs have a VMA lock as well, the trylock can also
+> fail on private VMAs, for example while another thread is faulting in
+> that VMA. PMD table sharing does not apply in private VMAs, so there is
+> nothing to unshare and we fail for no reason: migration fails more
+> often, and memory failure might leave a poisoned folio mapped.
+> 
+> Let's fix it by only taking the VMA lock and trying to unshare if PMD
+> tables can be shared.
+> 
+> Fortunately, we can drop the anon folio checks now.
+> 
+> This has low urgency, as it requires racing with, for example, a page
+> fault in the private VMA, and migration is usually retried.
+> 
+> Fixes: bf4916922c60 ("hugetlbfs: extend hugetlb_vma_lock to private VMAs")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-This was discovered by an AI code review agent reading gve_xdp() while
-preparing "gve: do not verify the XDP configuration on program or pool
-removal". It was reproduced on gve, with that fix applied, on gVNIC in
-GQI-QPL mode (GCE n2-standard-4) on net at
-commit ef3e21c61baa ("net/tcp-ao: fix reset key lookup for IPv4
-segments on IPv6 listeners"), built with
-CONFIG_INIT_STACK_ALL_PATTERN, by binding a zero-copy AF_XDP socket at
-the default queue counts and MTU 1460 with repro/xsk/xsk_trigger.c from
-the Link below:
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-  # ./xsk_trigger eth0 0
-
-  Oops: general protection fault, probably for non-canonical address 0xfefefefefefefefe: 0000 [#1] SMP NOPTI
-  RIP: 0010:gve_verify_xdp_configuration.cold+0x1d/0x2e [gve]
-  Call Trace:
-   gve_xdp+0x47/0x4d0 [gve]
-   xp_assign_dev+0x2c8/0x350
-   xsk_bind+0x1ba/0x4e0
-
-With this patch the same bind is refused with -EINVAL and no fault.
-The idpf case was found by reading the code and was not run.
-
-Link: https://github.com/AmaanC/sticky-xdp
-Fixes: 3d57b2c00f09 ("idpf: add XSk pool initialization")
-Fixes: 091a3b6ff2b9 ("gve: Use extack to log xdp config verification errors")
-Cc: stable@vger.kernel.org
-Signed-off-by: Amaan Cheval <amaan.cheval@gmail.com>
----
-v2: new; replaces "gve: do not pass extack to the XDP check on XSK pool
-    setup" from v1, as Maciej asked.
-
- net/xdp/xsk_buff_pool.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
-index 5ec092f7cb6f..ac2a188b2839 100644
---- a/net/xdp/xsk_buff_pool.c
-+++ b/net/xdp/xsk_buff_pool.c
-@@ -144,7 +144,7 @@ EXPORT_SYMBOL(xp_fill_cb);
- 
- static void xp_disable_drv_zc(struct xsk_buff_pool *pool)
- {
--	struct netdev_bpf bpf;
-+	struct netdev_bpf bpf = {};
- 	int err;
- 
- 	ASSERT_RTNL();
-@@ -169,7 +169,7 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
- 	u8 umem_flags = pool->umem->flags;
- 	bool mbuf = flags & XDP_USE_SG;
- 	bool force_zc, force_copy;
--	struct netdev_bpf bpf;
-+	struct netdev_bpf bpf = {};
- 	u32 frame_size;
- 	int err = 0;
- 
--- 
-2.47.3
+Thanks.
 
