@@ -1,62 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389957;
-	b=oUUeMme6zx6RrknArDQSPvhCmgrp4Ad0B1Lf2rq9yTmtVcM9u5HNKSO4f0kUUu+fH5bd
-	 nO7PfU5WtCIgStQNzZkdVFY24Qa+2aIfkiuFyEF/VcL7bhFu+rtFbOHP0zouzpuhkpj8q
-	 F3x5DkGxD3ntdsw8g2mHYhQsU1/Nx+Vc0CyVYr+pureXpu6CWali84+JyP9uBO/WxAd5M
-	 9Gub3rtdx6wdTg/ILydVXRysaAvgndmCVl3l9IcwiQT77wLwrgD5u29Hn4Y8x8VEa3+Da
-	 YRVDfJNgf8jza7dP3e0hqwSoLyBbJ2VhK+rVF0YoMstl1b8mkljXoz1CnTEiUHmz+Mw==
+	t=1796389982;
+	b=CGwdvJ4vmwabXDjcGDFI2fmSdjj6A118f/uUPYMXmNg19oXwxqzuzYjuHhnhkw4sxZmN
+	 ATivAss0CZVXQQ2jqeIYibDXorZLdyb9aEDroHsIpY/j7dfEtT2LoK7UNA1+7hCKOw4AO
+	 R+f9akhCy+Uh5uV7+67aNpiGMXyesFlQlzuA1W6KkR0XuFIC0olLpLhvOv8Yb45TMD+vt
+	 ZV0L1cAaSg6MzPMzD5dHblwzXaPJPP90x/V1FxGGMb/bPxhdB2+aGLUG0wf4RRFpxjwGE
+	 ptEaqDXbl/7thlK0CNTaWZT8CjlsNNl0C7uUgDdPnl/Kme8/mVPdqv8HJYUbGFV4gAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389957;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=k25L8MeFmrutFXizuhkt6gnrpLU94U7k2xye3O6/GiI=;
-	b=e/99ZInRuUXJQSYYYUgw+pqzwfZa2Q4DhHX2bgT5ORxCGN253gnUPW4L1/WaTK5PnPYp
-	 NIXzYLFLRBM0aTUURPz+5CDcaZxRTIFyjzyfHx+7VmrOd4oHX3KuEfRn88URZLwVQAmDn
-	 0+A6r0yVCbGmTvl7df3TAIzTnYl6FBwf2zWbdvI5qTxthUfGGFnPQtYdhM7Piwa1oUc6E
-	 RMROGfVr4P44Ndp98wgIan0eHAczLpjtvQd2XLp4fVw0U85Y8nwi35xW8zAggTzCDgSOk
-	 5HtW8g7zSgx6C8UptfUfsLxalOEJH7yupWRy6lG8eZ9JI2JSxqSfs/9MCxNKBdZH0EQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389982;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=7GiEfa5QVnwYyKtPSueoUwphRYavcXJVN+870Mi9hPU=;
+	b=5AuLoUuhaUkRJXjv4Mdlyc3gzOra5pcxj2dLSFkRn9RVcCtpWT0QHZybeHFNtnbZOANs
+	 h3Pl+xwt1JvcTDVagB1PbwyJUUWHC1Vyh75GiQEqs7xit9IdGMxe+sxC4B5eKYptFXrng
+	 lHDZz8P56joFteaEhqDqtRn5IiDnEN1Hq9WP8/tQ1wTD0PuOMs3C9EumzA9E3lTWEldPS
+	 rNzlYEwbysR2mQFY3n4SfG4mXdKiEdvGdbNUnMsDAjsR9svZ1VMymv0eDi5Sqr3AJ3MoH
+	 PQvpx2Q/sFUJ2R7N6jW0W7ozuyK72WcpS5MD5vRAB2MrA4FzlitppRkaq9J9xi2r6bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/YQrz74";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUrbnsiQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 038EA606A322;
-	Fri,  4 Dec 2026 13:12:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB35606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 13:13:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/YQrz74
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D74D1F00A09;
-	Fri,  4 Dec 2026 13:12:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUrbnsiQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D836B1F000C2;
+	Fri,  4 Dec 2026 13:13:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389956;
-	bh=k25L8MeFmrutFXizuhkt6gnrpLU94U7k2xye3O6/GiI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=S/YQrz74n+fNIVryevuhRhugAkWl/YPU/aEdBznTB9jsF2CMvOvLAUDYOTzD9Svpy
-	 mPOYtlAkq+YzePP+cUSF+LfGhBpkH1KM2T1mDplb2ZEO7wlJRFGTWSrdJQKOoW1E5V
-	 1aZ0G5T1Z40cprZqX4qcZmy3Euw84pMqRtqHjQ/8+UHZAjcCWW59MXC7+EG3ib3JWw
-	 ocsoH6Zts69OkXef6haVPrOr7HvMKoja0cGmdWC70DPSHOeLj5JaP8ZxBe+DWA3RQf
-	 c0/KjkOhu7nyUajc6rc22s7Rf3IqqNPY7fSE3WVCS0qv+iZ6IFG9Qt51vs/4WvGCZC
-	 v9uZSxTOWRogA==
-Date: Fri, 4 Dec 2026 13:12:34 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-Cc: Salvatore Dipietro <dipiets@amazon.it>, linux-kernel@vger.kernel.org, 
-	hch@infradead.org, abuehaze@amazon.com, akpm@linux-foundation.org, 
-	alisaidi@amazon.com, blakgeof@amazon.com, brauner@kernel.org, dgc@kernel.org, 
-	dipietro.salvatore@gmail.com, djwong@kernel.org, hannes@cmpxchg.org, jackmanb@google.com, 
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, linux-xfs@vger.kernel.org, mhocko@suse.com, 
-	ritesh.list@gmail.com, rvvandan@amazon.com, stable@vger.kernel.org, surenb@google.com, 
-	vbabka@kernel.org, willy@infradead.org, ziy@nvidia.com, 
-	David Hildenbrand <david@redhat.com>, Christoph Hellwig <hch@lst.de>, Dmitry Ilvokhin <d@ilvokhin.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, usama.arif@linux.dev
-Subject: Re: [PATCH v6] mm/page_alloc: avoid direct reclaim and compaction
- for costly __GFP_NORETRY allocations
-Message-ID: <axK6nSmiF7FYG4kM@thinkstation>
-References: <20261001082152.2879289-1-dipiets@amazon.it>
- <aw12ZA6QugnWNSnX@thinkstation>
- <axHjfsDZpq0Oj3-W@shutemov.name>
+	s=k20260515; t=1796389982;
+	bh=7GiEfa5QVnwYyKtPSueoUwphRYavcXJVN+870Mi9hPU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=nUrbnsiQkPgJ7caPKaXEe9sFiJlFw5LtlxGkUkcTmH3+N56x9ONcw68rTXXB7Mipy
+	 a7o8AYjFCNxv48SD2RTh9N4NVImEWS3N6Wn6+vOOiJu+VasZ9KB6u59JLKga+4wbak
+	 FyUHnOUZo6uJtIkZwWPh14INizTbL+T7YVyIyzJw502TafTxjs1mUaJ83HQqPbdU3+
+	 wICrMCTDDrL9lyoq6SJB0L4kgN0Kr2Myv3zMY+VH7HodDqXQ4sQ676hz+FQdIP0KOd
+	 YqqeZ2xKirTwA8qoFRRYAOOrLz5vEEd719JOw05AfE2JVMSoBn7DwZG5XcQOm+D2r/
+	 icoOIn7Md1FGg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Takashi Iwai <tiwai@suse.de>,
+	Cezary Rojewski <cezary.rojewski@intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y 1/2] ALSA: oss: Drop __force casts
+Date: Fri,  4 Dec 2026 08:12:59 -0500
+Message-ID: <20261204131254.3092090-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120327-nectar-tux-33da@gregkh>
+References: <2026120327-nectar-tux-33da@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,50 +59,155 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axHjfsDZpq0Oj3-W@shutemov.name>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 02:05:24PM -0800, Kiryl Shutsemau (Meta) wrote:
-> On Mon, Nov 30, 2026 at 01:27:02PM +0000, Harry Yoo wrote:
-> > > @@ -4802,6 +4802,18 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
-> > >  	bool can_retry_reserves = true;
-> > >  	unsigned long alloc_start_time = jiffies;
-> > >  
-> > > +	/*
-> > > +	 * Costly __GFP_NORETRY callers have a cheap fallback, so don't stall
-> > > +	 * them in reclaim or compaction. __GFP_THISNODE callers are exempt.
-> > > +	 */
-> > > +	if (costly_order && (gfp_mask & __GFP_NORETRY) &&
-> > > +	    !(gfp_mask & __GFP_THISNODE))
-> > > +		gfp_mask &= ~__GFP_DIRECT_RECLAIM;
-> > 
-> > Does this apply when the order is not costly but reclaim_compact_order
-> > is promoted to a costly order by defrag_mode?
-> 
-> No, the check uses the request order and the promotion happens later.
-> 
-> I think the question is whether, under defrag_mode, a __GFP_NORETRY
-> request whose reclaim and compaction get promoted to pageblock_order
-> should skip direct reclaim like a costly one does.
+From: Takashi Iwai <tiwai@suse.de>
 
-Yes, that's what I meant. Thanks.
+[ Upstream commit 01edf81ac8577278ecbd9371078bc85f0baa65ac ]
 
-> Such a request of order 1-3 currently compacts at pageblock_order,
-> reclaims at pageblock_order and compacts again, then fails without
-> dropping ALLOC_NOFRAGMENT.
+Now that the bitwise parameter definitions are gone for PCM
+parameters, we don't have to cast with ugly __force prefix.
+Simply drop those superfluous casts.
 
-which should be avoided given the purpose of this patch.
+Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20260812060557.80445-6-tiwai@suse.de
+Stable-dep-of: ddea524e437e ("ALSA: pcm: oss: Refine slave hw_params after setting format")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ sound/core/oss/pcm_oss.c    | 16 ++++++++--------
+ sound/core/oss/pcm_plugin.c | 20 ++++++++++----------
+ 2 files changed, 18 insertions(+), 18 deletions(-)
 
-> Buffered writes to a block device look like they hit this: the bdev
-> mapping is GFP_USER, so its large folios are unmovable, and
-> __filemap_get_folio_mpol() steps down through orders 3, 2 and 1 with
-> __GFP_NORETRY. With this patch the costly orders fail fast, but each of
-> the three small ones still pays for a pageblock_order pass.
-
-Sounds like we'd need a follow-up for this?
-What do you think, Salvatore?
-
+diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
+index 108ce92b62ae1..0822572679eff 100644
+--- a/sound/core/oss/pcm_oss.c
++++ b/sound/core/oss/pcm_oss.c
+@@ -877,11 +877,11 @@ static int snd_pcm_oss_change_params_locked(struct snd_pcm_substream *substream)
+ 	_snd_pcm_hw_param_min(sparams, SNDRV_PCM_HW_PARAM_PERIODS, 2, 0);
+ 	snd_mask_none(&mask);
+ 	if (atomic_read(&substream->mmap_count))
+-		snd_mask_set(&mask, (__force int)SNDRV_PCM_ACCESS_MMAP_INTERLEAVED);
++		snd_mask_set(&mask, SNDRV_PCM_ACCESS_MMAP_INTERLEAVED);
+ 	else {
+-		snd_mask_set(&mask, (__force int)SNDRV_PCM_ACCESS_RW_INTERLEAVED);
++		snd_mask_set(&mask, SNDRV_PCM_ACCESS_RW_INTERLEAVED);
+ 		if (!direct)
+-			snd_mask_set(&mask, (__force int)SNDRV_PCM_ACCESS_RW_NONINTERLEAVED);
++			snd_mask_set(&mask, SNDRV_PCM_ACCESS_RW_NONINTERLEAVED);
+ 	}
+ 	err = snd_pcm_hw_param_mask(substream, sparams, SNDRV_PCM_HW_PARAM_ACCESS, &mask);
+ 	if (err < 0) {
+@@ -907,7 +907,7 @@ static int snd_pcm_oss_change_params_locked(struct snd_pcm_substream *substream)
+ 	else
+ 		sformat = snd_pcm_plug_slave_format(format, sformat_mask);
+ 
+-	if ((__force int)sformat < 0 ||
++	if (sformat < 0 ||
+ 	    !snd_mask_test_format(sformat_mask, sformat)) {
+ 		pcm_for_each_format(sformat) {
+ 			if (snd_mask_test_format(sformat_mask, sformat) &&
+@@ -919,7 +919,7 @@ static int snd_pcm_oss_change_params_locked(struct snd_pcm_substream *substream)
+ 		goto failure;
+ 	}
+  format_found:
+-	err = _snd_pcm_hw_param_set(sparams, SNDRV_PCM_HW_PARAM_FORMAT, (__force int)sformat, 0);
++	err = _snd_pcm_hw_param_set(sparams, SNDRV_PCM_HW_PARAM_FORMAT, sformat, 0);
+ 	if (err < 0)
+ 		goto failure;
+ 
+@@ -928,9 +928,9 @@ static int snd_pcm_oss_change_params_locked(struct snd_pcm_substream *substream)
+ 	} else {
+ 		_snd_pcm_hw_params_any(params);
+ 		_snd_pcm_hw_param_set(params, SNDRV_PCM_HW_PARAM_ACCESS,
+-				      (__force int)SNDRV_PCM_ACCESS_RW_INTERLEAVED, 0);
++				      SNDRV_PCM_ACCESS_RW_INTERLEAVED, 0);
+ 		_snd_pcm_hw_param_set(params, SNDRV_PCM_HW_PARAM_FORMAT,
+-				      (__force int)snd_pcm_oss_format_from(runtime->oss.format), 0);
++				      snd_pcm_oss_format_from(runtime->oss.format), 0);
+ 		_snd_pcm_hw_param_set(params, SNDRV_PCM_HW_PARAM_CHANNELS,
+ 				      runtime->oss.channels, 0);
+ 		_snd_pcm_hw_param_set(params, SNDRV_PCM_HW_PARAM_RATE,
+@@ -1868,7 +1868,7 @@ static int snd_pcm_oss_get_formats(struct snd_pcm_oss_file *pcm_oss_file)
+ 	format_mask = hw_param_mask_c(params, SNDRV_PCM_HW_PARAM_FORMAT);
+ 	for (fmt = 0; fmt < 32; ++fmt) {
+ 		if (snd_mask_test(format_mask, fmt)) {
+-			int f = snd_pcm_oss_format_to((__force snd_pcm_format_t)fmt);
++			int f = snd_pcm_oss_format_to(fmt);
+ 			if (f >= 0)
+ 				formats |= f;
+ 		}
+diff --git a/sound/core/oss/pcm_plugin.c b/sound/core/oss/pcm_plugin.c
+index 82e180c776ae1..fd2f26283e5d9 100644
+--- a/sound/core/oss/pcm_plugin.c
++++ b/sound/core/oss/pcm_plugin.c
+@@ -287,13 +287,13 @@ static int snd_pcm_plug_formats(const struct snd_mask *mask,
+ 		       SNDRV_PCM_FMTBIT_U24_3BE | SNDRV_PCM_FMTBIT_S24_3BE |
+ 		       SNDRV_PCM_FMTBIT_U32_LE | SNDRV_PCM_FMTBIT_S32_LE |
+ 		       SNDRV_PCM_FMTBIT_U32_BE | SNDRV_PCM_FMTBIT_S32_BE);
+-	snd_mask_set(&formats, (__force int)SNDRV_PCM_FORMAT_MU_LAW);
++	snd_mask_set(&formats, SNDRV_PCM_FORMAT_MU_LAW);
+ 	
+ 	if (formats.bits[0] & lower_32_bits(linfmts))
+ 		formats.bits[0] |= lower_32_bits(linfmts);
+ 	if (formats.bits[1] & upper_32_bits(linfmts))
+ 		formats.bits[1] |= upper_32_bits(linfmts);
+-	return snd_mask_test(&formats, (__force int)format);
++	return snd_mask_test(&formats, format);
+ }
+ 
+ static const snd_pcm_format_t preferred_formats[] = {
+@@ -322,20 +322,20 @@ snd_pcm_format_t snd_pcm_plug_slave_format(snd_pcm_format_t format,
+ {
+ 	int i;
+ 
+-	if (snd_mask_test(format_mask, (__force int)format))
++	if (snd_mask_test(format_mask, format))
+ 		return format;
+ 	if (!snd_pcm_plug_formats(format_mask, format))
+-		return (__force snd_pcm_format_t)-EINVAL;
++		return -EINVAL;
+ 	if (snd_pcm_format_linear(format)) {
+ 		unsigned int width = snd_pcm_format_width(format);
+ 		int unsignd = snd_pcm_format_unsigned(format) > 0;
+ 		int big = snd_pcm_format_big_endian(format) > 0;
+ 		unsigned int badness, best = -1;
+-		snd_pcm_format_t best_format = (__force snd_pcm_format_t)-1;
++		snd_pcm_format_t best_format = -1;
+ 		for (i = 0; i < ARRAY_SIZE(preferred_formats); i++) {
+ 			snd_pcm_format_t f = preferred_formats[i];
+ 			unsigned int w;
+-			if (!snd_mask_test(format_mask, (__force int)f))
++			if (!snd_mask_test(format_mask, f))
+ 				continue;
+ 			w = snd_pcm_format_width(f);
+ 			if (w >= width)
+@@ -349,21 +349,21 @@ snd_pcm_format_t snd_pcm_plug_slave_format(snd_pcm_format_t format,
+ 				best = badness;
+ 			}
+ 		}
+-		if ((__force int)best_format >= 0)
++		if (best_format >= 0)
+ 			return best_format;
+ 		else
+-			return (__force snd_pcm_format_t)-EINVAL;
++			return -EINVAL;
+ 	} else {
+ 		switch (format) {
+ 		case SNDRV_PCM_FORMAT_MU_LAW:
+ 			for (i = 0; i < ARRAY_SIZE(preferred_formats); ++i) {
+ 				snd_pcm_format_t format1 = preferred_formats[i];
+-				if (snd_mask_test(format_mask, (__force int)format1))
++				if (snd_mask_test(format_mask, format1))
+ 					return format1;
+ 			}
+ 			fallthrough;
+ 		default:
+-			return (__force snd_pcm_format_t)-EINVAL;
++			return -EINVAL;
+ 		}
+ 	}
+ }
 -- 
-Cheers,
-Harry / Hyeonggon
+2.53.0
+
