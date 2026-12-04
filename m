@@ -1,112 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.36
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796425780;
-	b=YBii4LuxplcslpmmmDxRDdrVufAxnH4sV/jmwLQ2yuJBn/Do28NmPxw22nRI8+usw172
-	 SluXnnCpFZNnq9y++npykK4yZ7MwuLoO/dnVlj39Fkwv8YE2sD9U8sInigWTuxdFzFRU0
-	 dys8dDrIo4yrzCLUXz+a8NgkWknhkv6DpxI+IAKFJjNGwgoquzLBfs/TEGdR2gKvRH5fs
-	 lDnTDI+1iMMbTqLEwOve9vEE73P9xMorS5JZ68CJ6FtX3cLEH1frDNGwmIxaAh4U4CmXK
-	 yJ9RWlA5JmtuJwcU01Y64drSez/clJCe8iOwGiaeFI0+GIaiAGYjeYeI5ZV+X02KN/g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796425780;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-NV-OnPremToCloud:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=SmdqjvojWPVIwvZhIBy3Ss+kNIecxpG2hqdkDJh21S0=;
-	b=HzzjHzjnhFtW4WisAxLYHRZRMNsfSrXd77Y1isSIp0ocMEBo49D1M8plwHxxXcjhxlP9
-	 pq2NqYYqXdcbKfAieISC1i9D32pDdFzZT6qqQhsWfUPKbTN5P0ko9BZWQKfIh9pnOThcP
-	 mrWJUWC3s3VEXyNoPWSyk0bjm6XIPiiTz08jf+chNIenYAEpBFHIUzu3m66qQiOgOGdyB
-	 kpydS3yobE9U2cPqwtC1LwENlQfVuKzUyl8va3hVMbCGQUPTNoOUeu4Imbm94Dx/2YqkH
-	 md1K30xv60t6JTPmN9FGJb31U0Xkjq+hl9fG9dEF+vEg/w9CoI3tNhwi+J6lfKX8yCQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gG0aHmn0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.36
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011036.outbound.protection.outlook.com [40.93.194.36])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796425863;
+	b=j8vpjXbqOyqgq92YXkd/DBUED/fMNaJOJwjpyi7gRrTule9YiLy1JRltppktrTmZJIeZ
+	 pACP3cZDP6DR3DuPIdVieyOmOSKWq4vgtKYAF8OklWXEWZ7oTiKdE0D2xPuwDOrsfonUO
+	 qekudTTmlSs785NQl7Xb5aO2godBiBaKracHAZsNXZCFIRJI2xlOz2VoTXPBkHGEfG5Zs
+	 ufSfE2agBSlKJUglAH1JMqnYj45LUZUQ61S0v2SdjSkK3eCW8nMyTyT2S3Gej5Uh9SYxK
+	 FG31bgRdS800C4cvG5rG1PryFoK85h6cpj8AltLvh43P2eAY7tpIYJGxvcg0nU5TjIg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425863;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=JJzHHj410WgtbL/vVxDpYemn9mRlvQj9L6f1Me0eZUo=;
+	b=kfSFKJFtLTwT0FZowbQHWQJkt+etI/vrToVTfNlJcrYJuBgzLbw6WtTdj5J0qdwS97Io
+	 c/ze+61a1wAMWW0fCXG9B8EZBC2cjs7azXdpLf0N4T54LW6LIfl0eifWNz73i1f1aZuqn
+	 vDmGMitp4jbsxcFII4uqpTweBWqococrdAiL1QUkDIUa7hx1WCBH08tb1EKFYjkHHHqMQ
+	 NhF8MMamUgqniDCcapgJMzfBL/CL69xEnH/geItOyMkdIZVzjeIZ/HOh9roJLa32dtGUW
+	 FQk7WDs8uNjIGbD2KJo/PmwpYochlqMJP95IskQXG3DAxoIL+Qj9YM8Zl4V0JQGc9jg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i05SUObI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F230E606A322;
-	Fri,  4 Dec 2026 23:09:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F230E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E97606A322;
+	Fri,  4 Dec 2026 23:11:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gG0aHmn0
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GGbftK1s5R8E+HF935l0X/m6cnnOE+ieApjCwqSIxNdRrF2pvKzyTnj28w940uESNazZzn83txu5aBmuNEhwQ5Ij/KHJzX5MgeH3WMkbYb6jJLwFhMaiz2knI9CDJDCjJJZ1L69G7UW/Eb8yhjxaNruj4pn87O4FzWXS5iPfzkcCOPh43lddhert3roQUW3chT3EyxHgmNEKVz+XqRGRlYS0mASHV5swM2U5sTUaalQpTihz0X+MxzV6Ovi+uXWiZhZ+EzFE0VyaHCRm47apeFfeZILO24Wif6sJ/uu0P+/XfaE0MUfYc+/2fPY5KZv0/t/oJYSzZaLGZ7fIzJOMdQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SmdqjvojWPVIwvZhIBy3Ss+kNIecxpG2hqdkDJh21S0=;
- b=MdJxtlRODKJegdJCxwguAT1aetZ3B3Djl3smvb9ff/NZwPNACgSEvNUiXULePTL2feMMHMgchFx6DW/CelZS4+aXRLJa76lz7M+5biGEi7SLUCICwT2LLAuIpG+Suou8goNaivhfrNO9747rqO6faz5qm66aEz647O0NH4qApkLHpHK72S9foDxgsDX3xuDzpJV+UUdltzh6N7EzFGWa5STsv2Nx8fR8bla3xfd2DJ6PnyKPklbQObNqYBhiV8gn3AgbOyy5dxzmqo0ykN0CFy6eDaSqLqk9o0T650cI/BR8LaGuvhHpCq0hZc61HTlc8/UhyB6f2Z+wZA3YelyR+w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.118.233) smtp.rcpttodomain=163.com smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=SmdqjvojWPVIwvZhIBy3Ss+kNIecxpG2hqdkDJh21S0=;
- b=gG0aHmn0Vt/+5sEfq3/jYN6C/YAAMzHZYkNLkR9PUEaTNxn4HcnA0CPDGFRtRYXDRZnEXmx2rR9mAUSf1yIghFz2li4BF9yT+Sfi7VcqWYJiUCnFFZOqmmOTBq1IkiVFRa10HZwi5X1Pr1ScZ7Ya1Xq61WtoDUsnzENTZI3gf2+VWgJj6KQITRhlmFgI2NeEqGQ6JgFl4Za5c6WSX/NkHq5VTfilO4yL5ijgqpXJxIBk/+5sMg4HEYyRhl5dtS8Gh7sJ/EZpcn5faF/QHF31VKjAz8xWcU5Jld+ux+VB7yGltTQY/JP/IZathlk+SalxJ+n3TPSX48o+4ULhC/TnJg==
-Received: from MW4PR04CA0257.namprd04.prod.outlook.com (2603:10b6:303:88::22)
- by MW3PR12MB4491.namprd12.prod.outlook.com (2603:10b6:303:5c::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 23:09:36 +0000
-Received: from MW1PEPF0001888F.namprd03.prod.outlook.com
- (2603:10b6:303:88:cafe::5c) by MW4PR04CA0257.outlook.office365.com
- (2603:10b6:303:88::22) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 23:09:36 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.118.233) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.118.233 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.118.233; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.118.233) by
- MW1PEPF0001888F.mail.protection.outlook.com (10.167.249.166) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 23:09:36 +0000
-Received: from drhqmail201.nvidia.com (10.126.190.180) by mail.nvidia.com
- (10.127.129.6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 15:09:13 -0800
-Received: from drhqmail203.nvidia.com (10.126.190.182) by
- drhqmail201.nvidia.com (10.126.190.180) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 15:09:12 -0800
-Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com
- (10.126.190.182) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Fri, 4 Dec 2026 15:09:11 -0800
-From: David Thompson <davthompson@nvidia.com>
-To: <zihengw03@163.com>
-CC: <andi.shyti@kernel.org>, <asmaa@nvidia.com>, <kblaiech@nvidia.com>,
-	<linux-i2c@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>, <cbabroski@nvidia.com>, David Thompson
-	<davthompson@nvidia.com>
-Subject: Re: [PATCH] i2c: mlxbf: return error code from mlxbf_i2c_reg_slave()
-Date: Fri, 4 Dec 2026 18:09:08 -0500
-Message-ID: <20261204230908.27695-1-davthompson@nvidia.com>
-X-Mailer: git-send-email 2.30.1
-In-Reply-To: <20261202110348.1641432-1-zihengw03@163.com>
-References: <20261202110348.1641432-1-zihengw03@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i05SUObI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DFDE1F0093B;
+	Fri,  4 Dec 2026 23:11:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796425862;
+	bh=JJzHHj410WgtbL/vVxDpYemn9mRlvQj9L6f1Me0eZUo=;
+	h=From:Date:Subject:To:Cc;
+	b=i05SUObI3Hjx42a+pj0eu1EXOyrhSUlfA7FT6yNp9IMOuxISuCQxrooet9/u4GUgz
+	 4xgvQppejPAR5ut+tkodkY23hepGmyOiIDPjbvKCR9XV18xae+/akeNTnPIG4y0zDx
+	 5+p4vUfZTd6Q+vjcJ3DZDLQlfahDQ80YVXsIdUM4j4OUG8mAyjnbQqaamDIQJqlTY9
+	 GA/bMbz1CBC1IC91iv2CSCbT/FXM6SN9g3iWTx/ErdPT3tCdzvSFgJ9xGRX+kEpzCU
+	 F5lX7Xe/9fWzvvuq9v+qHPBW48henZJmcC7lDFf2fd3Nm6cbjLikqhZ0D6Ur47PulN
+	 wRkQ7eG0Kq4Fg==
+From: "Harry Yoo (Meta)" <harry@kernel.org>
+Date: Fri, 04 Dec 2026 23:10:52 +0000
+Subject: [PATCH] btrfs: subpage: do not end writeback of blocks owned by
+ async submission
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,36 +53,181 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW1PEPF0001888F:EE_|MW3PR12MB4491:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3a87dbf3-16f2-4bbd-2f3b-08df525baa72
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|11063799006|18002099003|22082099003|10067099003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	BbNz843GkA19h5IKF6fkSL0I9eMz2DkG6zXGU7yDuecvxSPpNVtF5H46Uj64tTLrSEbCnBxaYDN+3R5M1x1+48IQUZQaMV24urOb3rnCjIwzrOTLpEjGCC8ZMSXPXh059Xyx+x5u3atw5em4+zKA3iP096DSIf6/v5SJozcbOmJa8PrC2/rXQl0Th5dsYd9rsHgMPp4hko6EfsLANGxg/+46I3cgVJx61FbAD56AQKtcG/NfqHzFSEoowJ8fD/htIjNvUOzahqKYtREjQnS16FmHKrJdifjf/gtzLSA95c0UWtbgN/eMNZy41DlHgIFYsnN+R/RKj4Rz+g9PBDL56fikjER18mbcoEIOu5gzjDmhQqe56QRMj+6Qvzp8ShZxFw4MgQG0p9Bw0RucaXT+FBXfku2qWVuge4lwIgNDd22Fnd75OREWue4GIKfRf7aPyK7Pg9TWj16KTISJt7ibeCuvqIDREeZrotGkE1s7GP0OWqdceNL3AXUlpJRwDw/14UiNj5sra1DIVuf9cR3IMfi4aX8mjYbmwZnzKZdYp5JY2WyiyFT+D3mVYk5+tUqv+uR75qtl6T8Pbc2rVf3WKINdeJeldTDjbZTzzoaC2A9rx+NKRsLlrK95T9MebtGD4CwGErMhB9ab6b27uA0vfJh6GSUJ+MXkKx68cP4P8AH2ib3T1RW0Shzb2ZfcAWlHGFeyZrihqYY4LeyrHPS3uA==
-X-Forefront-Antispam-Report:
-	CIP:216.228.118.233;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(18002099003)(22082099003)(10067099003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	nu/mWtlYJ/h41UnUPyu34N5cOtblc3VAa4X7yoJmpLrA/PdwnSh5exbd/cYQGmiQu/tD3Ykce5ZM46oECFKlvi8Ueg+JRpg9oQnJxShT50Agk3u/qmGBQ9LC31nXva5uaD27LQ8di3ycSbKAFsDv/PWFJlP5sVBBqq6dHLi/zPp8v0Mg33OrZc8aMBXtkfpokXdAjR1nb5lhtTVNjQNARDJv8/eMGJnuI17nZxht4If5usCa9BoApVm91eaY3NoMEWvqVvLm91kxyELyge/+nIj9S2m2uWStjFlgO/XYZVy5TX1fBKsUvEqntBalhQSmNZK6rh6LSbPKzZT8iGRSkHt16/Oes7Wz4xH2aFwBxEPGe0ZNig/kAe2tcl1ZhT97Uqe9JxpicOc4lWwHPxonxdMh00s3r0na6fkbV1yGbOWBoK4/oJQGXlU0KbdsRjPb
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 23:09:36.4042
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3a87dbf3-16f2-4bbd-2f3b-08df525baa72
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.233];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MW1PEPF0001888F.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4491
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-btrfs-subpage-writeback-fix-v1-1-89e375d29668@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAHtIE2sC/yWMSw7CMAwFr1J5jaUmpaHiKohFEhwwSKWyw0eqe
+ ndcupz3NDODkjApHJsZhN6s/BwN3K6BfIvjlZAvxuBbH5xv95iqFEV9pSna+RGulGJ+YOEvdqk
+ LJbhDH+IAVpiEbP7XT+eNTbxTrmsSluUH5/C1nn8AAAA=
+X-Change-ID: 20261204-btrfs-subpage-writeback-fix-3b36f61756a8
+To: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
+ Nick Terrell <terrelln@fb.com>, Qu Wenruo <wqu@suse.com>
+Cc: kernel-team@meta.com, linux-btrfs@vger.kernel.org, 
+ Boris Burkov <boris@bur.io>, Leo Martins <loemra.dev@gmail.com>, 
+ stable@vger.kernel.org, "Harry Yoo (Meta)" <harry@kernel.org>
+X-Mailer: b4 0.16.0
 
-Thanks for the patch. Looks good to me.=0D
-=0D
-Reviewed-by: David Thompson <davthompson@nvidia.com>=0D
+In the Meta fleet, we observed hung tasks on ARM64 hosts with 64k
+pages, where a task waits forever for writeback (btrfs, 4k blocks,
+compression enabled).
+
+While it was observed on ARM64 systems, it also reproduces on x86
+systems with large folios (which was introduced in v7.2) on btrfs:
+
+  INFO: task repro:246 blocked in I/O wait for more than 30 seconds.
+  Call Trace:
+   folio_wait_bit+0xda/0x1e0
+   folio_wait_writeback+0x34/0xa0
+   truncate_inode_partial_folio+0xa2/0x3b0
+   truncate_inode_pages_range+0x240/0x480
+   truncate_pagecache+0x49/0x70
+   btrfs_setattr+0xd1/0x330
+   notify_change+0x380/0x570
+   do_truncate+0xc9/0xf0
+   do_ftruncate+0xa2/0x1a0
+
+The task hangs because the folio has the PG_writeback flag set but
+nothing clears it, ever.
+
+This happens due to a race between 1) a truncation, 2) writeback of a
+folio, and 3) the async compression worker writing back other blocks of
+the same folio.
+
+When extent_writepage_io() doesn't submit any block due to a truncation
+(as every block subject to writeback is beyond i_size), it clears the
+dirty tag of the folio without actual writeback:
+
+	if (!submitted_io && !found_error) {
+		btrfs_folio_set_writeback(fs_info, folio, start, len);
+		btrfs_folio_clear_writeback(fs_info, folio, start, len);
+	}
+
+However, the task performing writeback on a folio can race with the
+async compression worker writing back other blocks of the same folio,
+when both find all of their blocks beyond i_size.
+
+Task A (writeback)             Task B (compression worker)
+----------------------------   ----------------------------------
+extent_writepage()
+ writepage_delalloc()
+  blocks 6-10:
+   run_delalloc_compressed() -->
+                               compress_file_range()
+                                blocks 6-10 >= i_size,
+                                not compressed
+  block 12:
+   cow_file_range()
+  submit_bitmap = 0x1000 (block 12)
+ extent_writepage_io(0, 64K)
+  block 12 >= i_size,
+  submitted_io == false
+                               submit_compressed_extents()
+                                submit_uncompressed_range()
+                                 extent_write_locked_range()
+                                  extent_writepage_io(24K, 20K)
+                                   submit_bitmap = 0x7c0 (blocks 6-10)
+                                   all blocks >= i_size,
+                                   submitted_io == false
+  btrfs_folio_set_writeback(0, 64K)
+    wb bitmap 0x0000 -> 0xffff
+    folio writeback flag set
+                                   btrfs_folio_set_writeback(24K, 20K)
+                                     wb bitmap stays 0xffff
+  btrfs_folio_clear_writeback(0, 64K)
+    wb bitmap 0xffff -> 0x0000
+    folio_end_writeback()
+                                   btrfs_folio_clear_writeback(24K, 20K)
+                                     wb bitmap already 0x0000
+                                     folio_end_writeback() again (!)
+                                     ^ PG_writeback is set and never
+                                       cleared.
+
+With CONFIG_BTRFS_ASSERT=y, an assertion failure shows up:
+
+  assertion failed: folio_test_writeback(folio), in fs/btrfs/subpage.c:494
+  kernel BUG at fs/btrfs/subpage.c:494!
+  RIP: 0010:btrfs_subpage_clear_writeback.cold+0x20/0x22
+  Call Trace:
+   extent_writepage_io+0x45d/0x480
+   extent_write_locked_range+0x1db/0x380
+   run_delalloc_cow.constprop.0+0x6c/0xd0
+   submit_uncompressed_range+0x82/0x110
+   submit_compressed_extents+0x309/0x500
+   btrfs_work_helper+0x138/0x370
+
+This supports that the folio's PG_writeback flag has already been
+cleared when the async compression worker clears writeback on its
+blocks, which matches the scenario above.
+
+This has become a real problem with commit 1d2fbb7f1f9e ("btrfs: allow
+compression even if the range is not page aligned") in v6.13 (and under
+CONFIG_BTRFS_EXPERIMENTAL until v6.16) as it allows compression for
+non-page-aligned ranges when the block size is smaller than the folio
+size. Before the commit, all blocks of a folio were written either by
+extent_writepage() or by the compression worker, and no folio had blocks
+owned by different contexts.
+
+It has become easier to trigger with commit 59615e2c1f63 ("btrfs:
+reject single block sized compression early") in v7.0 as it made a
+single block delalloc range inside a compressed inode take the
+synchronous path while the rest of the folio still goes through
+compression.
+
+To fix this, set and clear writeback only for the blocks in
+bio_ctrl->submit_bitmap. Blocks owned by an asynchronous submission keep
+their writeback bits and the folio writeback ends exactly once when
+the last owner clears its bits.
+
+Fixes: 1d2fbb7f1f9e ("btrfs: allow compression even if the range is not page aligned")
+CC: stable@vger.kernel.org
+Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+---
+ fs/btrfs/extent_io.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+index d92dee95b290..3c1e8ec1e2fc 100644
+--- a/fs/btrfs/extent_io.c
++++ b/fs/btrfs/extent_io.c
+@@ -1993,15 +1993,27 @@ static noinline_for_stack int extent_writepage_io(struct btrfs_inode *inode,
+ 	 * cleared but PAGECACHE_TAG_DIRTY is not cleared (only cleared
+ 	 * by folio_start_writeback() if the folio is not dirty).
+ 	 *
+-	 * Here we set writeback and clear for the range. If the full folio
+-	 * is no longer dirty then we clear the PAGECACHE_TAG_DIRTY tag.
++	 * Here we set and clear writeback for the blocks in submit_bitmap,
++	 * which clears PAGECACHE_TAG_DIRTY if the folio is no longer dirty.
++	 * Do not touch other blocks in the range as they may be owned by
++	 * a different context, e.g. an async compression worker.
+ 	 *
+ 	 * If we hit any error, the corresponding sector will have its dirty
+ 	 * flag cleared and writeback finished, thus no need to handle the error case.
+ 	 */
+ 	if (!submitted_io && !found_error) {
+-		btrfs_folio_set_writeback(fs_info, folio, start, len);
+-		btrfs_folio_clear_writeback(fs_info, folio, start, len);
++		unsigned int start_bit;
++		unsigned int end_bit;
++
++		for_each_set_bitrange(start_bit, end_bit, bio_ctrl->submit_bitmap,
++				      blocks_per_folio) {
++			const u64 block_start = folio_start +
++				(start_bit << fs_info->sectorsize_bits);
++			const u32 block_len = (end_bit - start_bit) << fs_info->sectorsize_bits;
++
++			btrfs_folio_set_writeback(fs_info, folio, block_start, block_len);
++			btrfs_folio_clear_writeback(fs_info, folio, block_start, block_len);
++		}
+ 	}
+ 	return found_error;
+ }
+
+---
+base-commit: d7a35bfad47f033380f6f6d42d186adc1d9fe406
+change-id: 20261204-btrfs-subpage-writeback-fix-3b36f61756a8
+
+Best regards,
+--  
+Cheers,
+Harry / Hyeonggon
+
