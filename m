@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410202;
-	b=CYnVI6x5WNhzQNAPQenB1goUu+PhzrdPHC2M6sVsZpIgrgf9ApuSai8hmeMt6+f+xg1X
-	 XwN7HAsqT1wQMULUfFPrI1aI2RZrK8sMge91l8Pa+5YYLJhMJYMme7z9Z6ilPn8LPp1bt
-	 TJxi+ipPiSL6E8iZSCDOjhJbJzqs6yl/tYn9pTX5pn+W6hLbAIl+bH+l10m7LJvQVFwyz
-	 bD83hGXwSs231L8lrANL/b5YZr+sQ7qOKaZOGjzY72b3cUqAXDJwq82d7rYtrpv9arXEe
-	 nM3bGsFpK47YU3Uw7Drh4akLnHABiDHnJGDlmuiGfKUPAeqDfBSFz2tG6WSJcoMELXg==
+	t=1796410203;
+	b=oTNQkvp7sY+rJvMQ9ScHfACZ/K2zAJ4hLsVaW1sDv3oe/go7sRNmxb0qNtVPYdroTyiE
+	 a2XqQBBAk0c/OW5k31vdQw8yPOE7fxriQ4hIKbwHJkfdWzL+FBcvbLvQeOZ2S6uEajnEF
+	 Bazxc6ub5aRxRDhA764mUMSoh0CiBcwHULKvh9bU7WXBD6/DV2eo8AcLAbGlWP2srFEVs
+	 NNED1UctmVUn3N9QVrWXjRUGiQRMBxmIHNLN5P/+pBOMwEqpm2+BinhvrIFosXFAX8Q63
+	 GsWe2BZLscEY39ugqTV4FdCFvBLCxitSMlAag+x5fLWRcjaLph9HhQSonwtGzI8v9zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410203;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KORF/980moZRVX3ue8HS3mlSf+AaIWjy6CUklsL2XZ0=;
-	b=hvZYx5VlQjWBdyzAcs4+zdPWnZPRNnkVYYa473LMWP5cD8nsavcC/Cqlfw08ICk9leBX
-	 KQiJek0QTMaV2n9nQE6zvD/CwDrDHC+GmVjDhOw6CEJ4q304YNnt7bi83s6fjDbrEKpV8
-	 ZWYsEA/ypBJ00V8o12SLc/ssYrRx8yl1cTWQz4Rfs/C8SPTIOAcLk0j6r7PfLit7TXq4L
-	 8WvGY76g9FmlB2WjqaGKwB99rsn0ZVqBuEvKoKP2D3xiYJpsBwXHS3J1UbwLfoU6iUOpk
-	 Bjv5tPBp0tqI5tFMTuUkhC+GCzqVd5V3KCLRS/BZm5DF+10k2UY+sG+uff2nSAYRcsQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ZXNB91nBToHflRV0P5lKg+EB8dFaExCIcRvsumZCoUE=;
+	b=iivo5w14Ruc+8CZvHsZDc63Mfc7jcHYPj6cWqIJnZRvVT9VpFJInwmPG/OYvIIPRtsHD
+	 B5SGUuj/M+LnXR+o8A5mPumXRQ7ta2mRfsUt1yiJ822++tTe+gnDve3CfkWJVs/bK/uFr
+	 HzxhC3xzXzJGlUXXxBFyc0HwLcX+RX89ykW+DPe6RrwAOWhPgoCdkctKaaCSpytqDTvv4
+	 qbjuKFx4p8ICDMQwkVdTHYiIm1+B8Tp/km6BQEe3B/BPECFmfjbwz/6hKu8q10snhohTH
+	 NLDANVlD+Aj7Yh528/kx+32IkWtVUAR0JMSex3mhz6c+Gn8OwEFVInVTghhLUQltHJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M4CfZeaH;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wM1103Ac;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 656CD606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:50:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 656CD606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA30606A335
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:50:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EA30606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M4CfZeaH
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a3c08d6928so1933491c88.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wM1103Ac
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d60183f9so1476281c88.1
         for <stable@vger.kernel.org>; Fri, 04 Dec 2026 10:50:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410201; x=1797015001; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KORF/980moZRVX3ue8HS3mlSf+AaIWjy6CUklsL2XZ0=;
-        b=M4CfZeaHcd5FTdoFkSLyFfHIJioOlm3fCeziz8/oOMj6yDeyxDqRGryw/vldfP/2r1
-         YrDmtmQlStZ+o60/qvrNl2jdaipN+qlm9xm8SFsL4vmevlBTyUyVgwjRyDuHrrQK5n0N
-         8D+UOd+fz5wJUCODFqLdHBGt9JHiG6VMtzB8IR8LL7o1pkrv4tGggKs52EAEHaEgDA9S
-         3BrXqiE9fYC0HWuk1AE/oBWHWhTyjx+S2BwcdHHUJRLF9rTXjTCR9ZaBYElulCoGzir8
-         Jy/ozBo0k6IiQZux0oyE4XrwH/ya1Gm+pUQ1BwVQ3nwLO9Gpf/5wBWiSCwE4M2qFrLyQ
-         YMng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410201; x=1797015001;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796410202; x=1797015002; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KORF/980moZRVX3ue8HS3mlSf+AaIWjy6CUklsL2XZ0=;
-        b=JoMDXnLdgtLQrk5eoCxFyjiPqEXrdBj2sP+fAh94p83sfeTA+LuXe0eM6V33SF/0f8
-         C889o9OrhyAi8X5ImbUimUq9JrA6Ptu9pqXdm+3OuL9khJJPxScGSSB3FSObSqgpfl5i
-         Nt7aBtmSG9mhtGEkxAjtwrGJ6oqSVG1K8FoUMz0kQTQQKpkPPudsXdCmHa/PWXJoLxYJ
-         eh53ZSUU0TF5q1RYPBdRuHn9ehcdC2zPqB52p2l54BJvbQ939zKjEfL4DC6HqyNW83im
-         59P/4ZaD6c3IbFrghWk6Eev7rHrKCz759RlRhi1ngLGxCpGqvsB1SlLtHNpkbznWSKmy
-         cB+g==
-X-Forwarded-Encrypted: i=1; AL+hErGXNkhhpEwvbaQ65BEc2r9q3KICgs3eEldhW9Vk26rgDdzooCTzjEqZ9fkF3N0R2awYmw1yBjc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/pHvPtuntWVJVShQsnDkm7a6kODyiAGkj/DCWGLxLz37FCqLzJ
-	g2ziLdxxy+H9JdR0D2iCPpFvbrulTeZ8+S2q55/zgy3n7mWQcgxLar4EhIgO4qhI
-X-Gm-Gg: AZFdTZcozKKO7VUssHSejBDFBJBONQAcgwRG5AYTNWenDVZKAVwreT4VGd6eeRwZr9W
-	UbhK/CEZoY7WH5Z6Cv36MlGAoDL6XW3r+1PWKFS5F2OL/Rn4SWYFP/G47YwXVpL+BQhV15F5pql
-	49fU23tDglWkoKbITHb726vdFujcPpZcfJKWVh/wX0HnspKtGxk+TsIOlH29Vj1tVluhFlRV3B5
-	F1J2LzqQo68l7j74Cu1xSBQTK8unirWXav50OXEUyKpQEPzAr+4fVEx+yPMvjFoifLo0hU5Nz69
-	OwsgrrUEis1afBJ/kPnv1LHCb8W/OfUOAPXhNmY8IHVs0AJKH5WtRwx3KHpY/ikrDaDsIJR7OzQ
-	Dr9fY9hogs1/TSKDFhNy+W2GxQweT06XKSETHtM+KsywFh9gb8OAjGcZ2sT8zleHnexb5FMTcRs
-	81Y2Kk0Bu+m0p3MJfdbxU3+UZHKJC7J+E+8yLRkDGC2FLmzrYxGohjDg5Lsu0EU2OLRbPBYqfDE
-	5oJG1ef+64e8ATKgkuCUJ7UvZSRPSddTyst/4m33DnU2u3d8VTJMfXodUV4M0TtYlD5TRBr4h0T
-	Htz/TjShWffOHDiocm6FK6vb/rsuO8iOMBvtA6tr8ThmKL/jOtpr7sPhLjTtTtIREsUWDgi7kaA
-	dAGzZ4+VTRRPQ
-X-Received: by 2002:a05:701b:220f:b0:1b5:330f:6232 with SMTP id a92af1059eb24-1b5d7104ae6mr2403728c88.12.1796410201448;
-        Fri, 04 Dec 2026 10:50:01 -0800 (PST)
+        bh=ZXNB91nBToHflRV0P5lKg+EB8dFaExCIcRvsumZCoUE=;
+        b=wM1103AcTs4WOnnIymrdYQGdiF3VKvvWExWD+1zd7C2TFZI/dgrBmp2NYt/I26d1zu
+         9ClihOl5SwrP/4Cfa5xcgZR0pgbqiMvT3f2njrYKmRb+WR6skWD65+jp4gcPSZ15SxjY
+         SBk1cyVow45A4d6t1/BInckUGLA3dHVbVJN+hx4XweGmPigE0SIYdJRNlUDyWC9cCxpN
+         GgrftZZzF7nKpNuxJkFR49X51YiHAGBvLG3RC/qgE4AskyFceo/9wKM2z0vhEI6eaNkT
+         Pe4c4wbhPjSCuILqY0WOYAk5VTRP2048SDyJt8G11eyJMF22LPdOTg8Q90bh2G+oCV8V
+         ZUqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796410202; x=1797015002;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZXNB91nBToHflRV0P5lKg+EB8dFaExCIcRvsumZCoUE=;
+        b=SuKxj6jlOcR/4B+bDJ8fa4hJX3K9xY/kEBloctZ5fXO43id1/epk6RUjAuucL2Bu4p
+         0uM7zd1DMnm4nGj2EJOtDy+nCaGJfsl2nXqQqnJ3ARHPdiSZ6TUA4d9kbupMRVBnHZ/e
+         9i0XTmh9uTKHXYHC28BFg7x7fAlKUp0st6bMA/RarVgjY8aRVfgTtmfdQSf/oh+8rlPN
+         5rhHJQJ0hp1nQgRxS9DUWadQD1Tb7KbOz9SkhA74imLl/9VCOCYxgmu8QpoSkQ4vnssR
+         9ZBp/NXq8rXSExgyDF7CHWaRIMoSn37jZvhZf+iD/6YY6gVD8Uo8SxV+Z6twfrD+8T/B
+         ckcw==
+X-Forwarded-Encrypted: i=1; AL+hErFXpJsh2NPspzbqku3r6uSfFeFTymSnT6s68ISwwe0sXkjnEqwTIv7M5WlEf6mOW53Zdh/kiWo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8YQwZkBPtDKIwoBRhteV4T8syt+LnnlfotJQI9KNPwOpDAt5ud
+	VbScRHJzp81euydSY/w6SeVFQObCChYEtkZ5OgR+yzSmJ5FLLb0wdlcw
+X-Gm-Gg: AZFdTZcEmOh0qLl3X3FuHE8nUK6POuEWv6CCEJwpQ1jSeVRIgLvr9g4fq7sugYZDAPw
+	C7sT+K1HcdkD5ZopLZ7NZGSy6bfJCFAmDFTf+89gotDukVhnF72ACv6NrPK3V0r+SBDbZetN8Sz
+	Veet3P5DYgJ6n7hYvSPpLYIu+cYF3vJXlpwULD38a8FVnS7ibNNItDhxRmq1X8Pv+zSOFseT8Ia
+	Alwm8UkVCg1tugNjns4qHtgO/WE3Z7Z0Hp9h9ow7yS8Yt1EbZpjF8/3ohk3tH7eLMPfQlwnrL9b
+	7KL8Fp3Z2J0F4yDGFkPAu4iqOpVdI4mR8ghJ8WwmA7xbonDbzJYTYdCDSfFp7gVwPFnC8E9CIHW
+	VM7/5vkJJ3KjGPMI9VY4CQ9v/9F65dtHp6M9VvnXiy9t31yLiAnRqsq4jw+vhVJL5mQXueX1es1
+	3/M97oAG/pKwoQR4kdfofpYPe8w1qAkKuXHlIfExoVTwo4Qxx4B2zT99/k4w0gOzwe6UDdifwKr
+	z2EedPMIFy18ZZUlNbOdp/Ucbih76uE56fXxgVXuFzUD0+6OOSNkJdM14y6Wd2OqMX8mZlCEWhQ
+	KyA92qHLlBmXES17Bar4K/fblffRkmnwWXVLWWAphUQWCtkYDOMYMS8JCW8UYNo9Yig=
+X-Received: by 2002:a05:701a:cc95:20b0:1b5:8672:bf99 with SMTP id a92af1059eb24-1b5d7115deemr2478678c88.19.1796410202095;
+        Fri, 04 Dec 2026 10:50:02 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642de41sm8412279c88.3.2026.12.04.10.50.00
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642de41sm8412279c88.3.2026.12.04.10.50.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Fri, 04 Dec 2026 10:50:01 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
@@ -86,10 +86,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kernel@vger.kernel.org,
 	Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] tracing: Keep an instance alive while ftrace_dump() dumps it
-Date: Fri,  4 Dec 2026 10:49:57 -0800
-Message-Id: <20261204184958.1687218-1-praneethb2002@gmail.com>
+Subject: [PATCH 2/2] tracing: Hold trace_event_read_lock() in ftrace_dump() when possible
+Date: Fri,  4 Dec 2026 10:49:58 -0800
+Message-Id: <20261204184958.1687218-2-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261204184958.1687218-1-praneethb2002@gmail.com>
+References: <20261204184958.1687218-1-praneethb2002@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,28 +103,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ftrace_dump_by_param() looks up the instances named in
-ftrace_dump_on_oops with trace_array_find(), whose comment says that
-trace_types_lock must be held, and then dumps them with
-ftrace_dump_one(). ftrace_dump() runs from the oops, panic and SysRq
-paths and cannot take that mutex, so it holds neither the lock nor a
-reference. If the instance is removed meanwhile (instance_rmdir() ->
-__remove_instance()), the dump can follow a list entry that list_del()
-has poisoned, or use a trace_array and buffers that have been freed.
+ftrace_dump_one() formats each entry with print_trace_line(), which
+looks up the entry's event with ftrace_find_event(). The comment above
+ftrace_find_event() says that it must be called with
+trace_event_read_lock() held, and the trace and trace_pipe readers take
+it, but the dump does not. If a dynamic event is removed during a dump,
+for example by writing "-:group/event" to kprobe_events, the event is
+unregistered under trace_event_sem and then freed while the dump may
+still be using it.
 
-ftrace_dump_one() does not sleep, so the dump can stay in an RCU
-read-side critical section. Look the instance up with a new
-trace_array_find_rcu() under rcu_read_lock() and stay in the critical
-section until the instance has been dumped. On the update side, use
-list_add_rcu() and list_del_rcu() for ftrace_trace_arrays, and always
-wait for a grace period in __remove_instance() before the instance is
-torn down. It already waited when the trace marker copy was enabled.
+ftrace_dump() runs from the oops, panic and SysRq paths and must not
+sleep; SysRq handlers even run under rcu_read_lock(). So add
+trace_event_read_trylock(), take the lock with it in task context only,
+and dump without it, as before, when it is not available, for example
+in NMI context or when the crashing task holds trace_event_sem.
 
-The unlocked lookup was found by a static check that turns the locking
-rule in a function's comment into a Clang context-analysis requirement
-on its callers.
+The missing lock was found by a static check that turns the locking rule
+in a function's comment into a Clang context-analysis requirement on its
+callers.
 
-Fixes: 19f0423fd55c ("tracing: Support to dump instance traces by ftrace_dump_on_oops")
+Fixes: 4f5359685af6 ("tracing: add trace_event_read_lock()")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
@@ -141,94 +141,78 @@ Notes:
     allmodconfig). Not runtime-tested, and I have not observed the race
     myself.
 
- kernel/trace/trace.c | 40 +++++++++++++++++++++++++++++++++++-----
- 1 file changed, 35 insertions(+), 5 deletions(-)
+ kernel/trace/trace.c        | 13 +++++++++++++
+ kernel/trace/trace_output.c |  6 ++++++
+ kernel/trace/trace_output.h |  1 +
+ 3 files changed, 20 insertions(+)
 
 diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index 4ccdefb5c3ef..faa17589df70 100644
+index faa17589df70..754bbe55666f 100644
 --- a/kernel/trace/trace.c
 +++ b/kernel/trace/trace.c
-@@ -8765,7 +8765,7 @@ trace_array_create_systems(const char *name, const char *systems,
- 	} else
- 		__trace_early_add_events(tr);
+@@ -9495,6 +9495,7 @@ static void ftrace_dump_one(struct trace_array *tr, enum ftrace_dump_mode dump_m
+ 	static struct trace_iterator iter;
+ 	unsigned int old_userobj;
+ 	unsigned long flags;
++	bool event_locked;
+ 	int cnt = 0;
  
--	list_add(&tr->list, &ftrace_trace_arrays);
-+	list_add_rcu(&tr->list, &ftrace_trace_arrays);
+ 	/*
+@@ -9507,6 +9508,15 @@ static void ftrace_dump_one(struct trace_array *tr, enum ftrace_dump_mode dump_m
+ 	 */
+ 	tracer_tracing_off(tr);
  
- 	tr->ref++;
- 
-@@ -8890,14 +8890,20 @@ static int __remove_instance(struct trace_array *tr)
- 	if (tr->ref > 1 || (tr->current_trace && tr->trace_ref))
- 		return -EBUSY;
- 
--	list_del(&tr->list);
-+	list_del_rcu(&tr->list);
- 
- 	if (printk_trace == tr)
- 		update_printk_trace(&global_trace);
- 
- 	/* Must be done before disabling all the flags */
--	if (update_marker_trace(tr, 0))
--		synchronize_rcu();
-+	update_marker_trace(tr, 0);
-+
 +	/*
-+	 * Wait for RCU readers that may still use tr: the trace marker
-+	 * copies, and ftrace_dump(), which finds instances without taking
-+	 * trace_types_lock.
++	 * print_trace_line() looks up the event of each entry, which needs
++	 * trace_event_read_lock() so that the event is not unregistered and
++	 * freed meanwhile. A dump must not sleep and can run in any context,
++	 * so only try the lock, and only in task context. If it is not
++	 * available, dump without it as before.
 +	 */
-+	synchronize_rcu();
++	event_locked = in_task() && trace_event_read_trylock();
++
+ 	local_irq_save(flags);
  
- 	/* Disable all the flags that were enabled coming in */
- 	for (i = 0; i < TRACE_FLAGS_MAX_SIZE; i++) {
-@@ -9570,6 +9576,23 @@ static void ftrace_dump_one(struct trace_array *tr, enum ftrace_dump_mode dump_m
+ 	/* Simulate the iterator */
+@@ -9574,6 +9584,9 @@ static void ftrace_dump_one(struct trace_array *tr, enum ftrace_dump_mode dump_m
+ 
+ 	tracer_tracing_enable(tr);
  	local_irq_restore(flags);
++
++	if (event_locked)
++		trace_event_read_unlock();
  }
  
-+/*
-+ * Like trace_array_find(), for ftrace_dump(), which cannot take
-+ * trace_types_lock. Must be called under rcu_read_lock(), and the
-+ * returned trace array may only be used until rcu_read_unlock().
-+ */
-+static struct trace_array *trace_array_find_rcu(const char *instance)
+ /*
+diff --git a/kernel/trace/trace_output.c b/kernel/trace/trace_output.c
+index a5ad76175d10..c9118f6d7be0 100644
+--- a/kernel/trace/trace_output.c
++++ b/kernel/trace/trace_output.c
+@@ -864,6 +864,12 @@ void trace_event_read_unlock(void)
+ 	up_read(&trace_event_sem);
+ }
+ 
++/* Returns true if the lock was taken; release it with trace_event_read_unlock() */
++bool trace_event_read_trylock(void)
 +{
-+	struct trace_array *tr;
-+
-+	list_for_each_entry_rcu(tr, &ftrace_trace_arrays, list) {
-+		if (tr->name && strcmp(tr->name, instance) == 0)
-+			return tr;
-+	}
-+
-+	return NULL;
++	return down_read_trylock(&trace_event_sem);
 +}
 +
- static void ftrace_dump_by_param(void)
- {
- 	bool first_param = true;
-@@ -9597,8 +9620,14 @@ static void ftrace_dump_by_param(void)
- 		}
+ /**
+  * register_trace_event - register output for an event type
+  * @event: the event type to register
+diff --git a/kernel/trace/trace_output.h b/kernel/trace/trace_output.h
+index 99b676733d46..620c6d8f5015 100644
+--- a/kernel/trace/trace_output.h
++++ b/kernel/trace/trace_output.h
+@@ -35,6 +35,7 @@ extern enum print_line_t print_event_fields(struct trace_iterator *iter,
  
- 		inst_name = strsep(&token, "=");
--		tr = trace_array_find(inst_name);
-+		/*
-+		 * trace_types_lock cannot be taken here; RCU keeps the
-+		 * instance from being freed until the dump is done.
-+		 */
-+		rcu_read_lock();
-+		tr = trace_array_find_rcu(inst_name);
- 		if (!tr) {
-+			rcu_read_unlock();
- 			printk(KERN_TRACE "Instance %s not found\n", inst_name);
- 			continue;
- 		}
-@@ -9608,6 +9637,7 @@ static void ftrace_dump_by_param(void)
- 			ftrace_dump_one(tr, DUMP_ORIG);
- 		else
- 			ftrace_dump_one(tr, DUMP_ALL);
-+		rcu_read_unlock();
- 	}
- }
+ extern void trace_event_read_lock(void);
+ extern void trace_event_read_unlock(void);
++extern bool trace_event_read_trylock(void);
+ extern struct trace_event *ftrace_find_event(int type);
  
+ extern enum print_line_t trace_nop_print(struct trace_iterator *iter,
 -- 
 2.25.1
 
