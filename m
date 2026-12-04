@@ -1,72 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376093;
-	b=vn151LJhLju510f+FMzpKguNtSTqafkeK0/cPpewIJrUhnA48P4vJlJd2cfcT3w+scfW
-	 a/ksIZ3upCd7mvREOXn+chZ7rbI8PPH296kzNzBtLABdm3uaLFCPVDeoRQX9EK7azi6rL
-	 Ba1xITprEBw7NCQjMVdDJjJgil21AqxrPFw6FS5avo04M7pg1de8iHqCQj58+lRGQYfT8
-	 GoamgGfoFRO1bnz2RLVQwABYptTs4ae27WT9SKUfc1V86HqoFsz445a6z1FrT3xiaUPrK
-	 aZCV+Tzg3tl9Tz43OJ/NRyJJgr6yL/YxtC/96ZEYUEHGgKyHN6wf+7Zd9lbNsjjna+A==
+	t=1796376286;
+	b=OD51QTBpSvBa+6T63FeiiouW+5L7iZ20RjONJj0Ga+Ig/yB8gILJepiRWfeRz30kP2JM
+	 8zpC+4o/s2QNroakjZGszuIZvnYM/1mo5xgYnUqbKwu3mKPFlVoalIUB4zdYtI0a/xStk
+	 /Jdi8yQjg5cKBJMZ6Tbgwfa71ST84jWOxiQbXET9x8v+HoCa3vnLrZiuKx6EjHb2Ujszd
+	 RMavePLqbhPYZ+MED/u/jj7p9n9q/f4LHzPYW/4yMbBONw/hzOkH2fVN4Hge7hSQpVUM8
+	 haX6nozFhKr12DZQQWQNM5PSSoXTuQ84DpJAAB04UiAV10uLKZK5VB27zd+tpow9tcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376093;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=FmPmpfwehpb2j42xRuldC4EoYP32YDufqhGZrHJ7hrQ=;
-	b=xe7a6B9tMVC463xBACDBXarnMg9imXscwT7wvXYbtwvdexW4dEsJbHUawre8p1lEYXkq
-	 qO9hp5FBasrM4zo9dZtFXqFDxTxIUeLNgJRCCP44NIHgljb8yvCR/wFRwM+SuR7IB+Zzz
-	 7tAUUO8l4I0ym/d61LCe+fSUBcNAaZ+p3sF8X2xJgI35R/bH1i5JAWPFGz7ivr/+CwJAN
-	 09Awt2Wutlva+QH9dPnSvokChowbXarSAlqnzlFlQHmJED9eYdOF+CtgK7EL3lfgQgKkQ
-	 nAKp20QsgjupExVPydfVFBw/gnPzh0kvFvY3PgiYVXgFzdhhCbtaTXOGkzqSbAtETSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376286;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=oe5129/WFKywKVJrAWgSeKwY9y05K6B1M7k1P+F5tFs=;
+	b=ZxqTi/vIyfZLcfT89XJ812tjkd5CyqIdht0If1EojQ71KBs1DnsrZ2EJOU3/N7lq+WEy
+	 UxyvrKsIN80BrchPztEdV82/MFE3JN++LbewKesDufA2Y80ilbsIAJzScVNvlIdRlqKj1
+	 w0RFH10uGeNM0NzDQdyLmfreOLQzM1kn32YVTyZnnetEdwHtQnrdOiPM+IqZuPhdGRROq
+	 l+sZM2Iap99AYgwZa5BVBCjSFqpreL6gl+D4t8Sa1zOAwmKcwzRBFFZ8M4fR2ySBdViSP
+	 95Iia3Hsbi3Jknj0DPRr2KrHNVpBq2Rp5fE9pvlRUURqG6FAMHGQ/kBkaQTaeLvRxhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--kyletso.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WJklZNA6;
-	arc=none smtp.remote-ip=209.85.210.200
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=sMudIifR;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE57F606A68A
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 09:21:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE57F606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kyletso.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED61606A322;
+	Fri,  4 Dec 2026 09:24:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED61606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WJklZNA6
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8a073778890so573483b3a.1
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 01:21:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796376092; x=1796980892; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FmPmpfwehpb2j42xRuldC4EoYP32YDufqhGZrHJ7hrQ=;
-        b=WJklZNA6B1X3Oen8/wPXtoQ1f55syPr76obiV8q272eYolm5F5Ahu/2f8XUujtDcUz
-         0LzcRgqQzaCYLf+qUWS8j7yvRDIrEpUf8pAkPToG0PgStwSx7Hj0ItGFqx5oexT/IjjP
-         Pheq8MOo6XVQhMTDa9ZY3FXkZyzlXsXR7xfC8arY7dVcJULH0Emzu4xrCq456eHMuMZV
-         ajT1b4AWjBxI8Q2lm2EBLv/1/6DwCr7qBV2rPNTuc0ZxqIDLdueAzzAaUw5+0sfXGpdM
-         KL5CskrEnQ2DmFByU63RAAciPgfAU9ULcvhX4rOFP0cKoLs5obkgTUIO4u0i8HqYLz+O
-         HqoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796376092; x=1796980892;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FmPmpfwehpb2j42xRuldC4EoYP32YDufqhGZrHJ7hrQ=;
-        b=gYojOeb/P0VG/RUHjqVWQFRlLFuIl6CegbGMLsUjBUDlj+3ZerXVgb6JkQAc/i9Yt6
-         GqrK7uW/WdjJMR4EKztOyS5NvSSl0EegMZMCSh46oil1MiwoKN9+05XSQXpYesEnOGJ/
-         B2B50nKmT4wIV6p3sOBuJdv+py6X4wqIWZNn/fUk7s5hrgQXkWhXhK6wSO9Vd+t6C8aM
-         cqJrXcLnb6uv3IEXhSg1xVMQupWwrrzV4r7XqJUVsnfLMpTalGm6oHha40P54tQ+m71i
-         VA08uH90g7PVQzdclWxDmG00SQtBQtEazR7AZ2yicPsBWvHMZcunb1Qa752GtqHw8PKw
-         X9VA==
-X-Forwarded-Encrypted: i=1; AL+hErE31yCzEA1cXQLhi40Nze1cT1TTNX1HhZp21fJ1KPW6KDPW9gYKgmcuybFOHXUIL73BMfBkcIc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Iv9SD0dryPe3rbrU9FX5fo4IEPK9AONfCi2ZpRYmkX50SAkOU
-	aYR+4XEXtJnUEBm7FCLH3mhX+KAiEFL3Fkyohp22ZyPzDkwJRWKH9wHns2ndB5wLkiLEeA1Tsmn
-	fu6a2uwTg2g==
-X-Received: from pfbfr15.prod.google.com ([2002:a05:6a00:810f:b0:8c5:614:d2c8])
- (user=kyletso job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:f0b:b0:88b:9eca:951a
- with SMTP id d2e1a72fcca58-8de2a69aa3dmr1397617b3a.1.1796376091840; Fri, 04
- Dec 2026 01:21:31 -0800 (PST)
-Date: Fri,  4 Dec 2026 09:21:29 +0000
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=sMudIifR
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45YxHU1281463;
+	Fri, 4 Dec 2026 09:24:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=oe5129/WFKywKVJrAWgSeKwY9y05K6
+	B1M7k1P+F5tFs=; b=sMudIifRQljvRiHh7YnQvqwutHtQyA3mFa5Zc0toQmGW/5
+	F4mCbgc79PauFNmHbcx+cScFaXk1yFDOEVwDFVgxy+iG8CYv/oxUHXA4ekzq5yt1
+	KMkqFo9L1qqzEtJ+nE5YZO6i20E4NeAInLAu2H3klUNYAHZ087pmdBNDC3gXHPvU
+	8N6LvdhBvDsEFDw8hfcA26bYaMLM70D33tUMEnsMUBcWsZJVn4+j50kyraQsdWoN
+	4BbLE5CWY7hsSv8kTkLfKcR3t/GoQij/TmMo7szFJpiBcdlnP1pMc+g1D2LLdt+R
+	goGuGyPKw8KuNU+wlkoBfRjXOfWhap5HBUcJgyZA==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgerqj2-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 09:24:09 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B46OuAH1249736;
+	Fri, 4 Dec 2026 09:24:08 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1mk3r-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 09:24:08 +0000 (GMT)
+Received: from smtpav05.fra02v.mail.ibm.com (smtpav05.fra02v.mail.ibm.com [10.20.54.104])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B49O6Kc49086810
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 09:24:06 GMT
+Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6F9CE20043;
+	Fri,  4 Dec 2026 09:24:06 +0000 (GMT)
+Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A6F7020040;
+	Fri,  4 Dec 2026 09:24:05 +0000 (GMT)
+Received: from osiris (unknown [9.87.139.90])
+	by smtpav05.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Fri,  4 Dec 2026 09:24:05 +0000 (GMT)
+Date: Fri, 4 Dec 2026 10:24:04 +0100
+From: Steffen Eiden <seiden@linux.ibm.com>
+To: Dan Carpenter <dan@pereq.eu>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Marcelo Tosatti <mtosatti@redhat.com>,
+        Rusty Russell <rusty@rustcorp.com.au>,
+        James Morse <james.morse@arm.com>, Eric Auger <eric.auger@redhat.com>,
+        Sebastian Ott <sebott@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+        Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
+        Karthik Bhargavan <karthik@pereq.eu>,
+        =?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
+        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-kselftest@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v4 2/9] KVM: arm64: Drop an incomplete MMIO access when
+ resetting a vcpu
+Message-ID: <20261204092404.159657-C-seiden@linux.ibm.com>
+References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
+ <20261204-double_exception_v4-v4-2-523921511673@pereq.eu>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,102 +105,55 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204092129.3276973-1-kyletso@google.com>
-Subject: [PATCH v2] usb: typec: tcpm: Fix out-of-bounds read of the pds and
- pd_list arrays
-From: Kyle Tso <kyletso@google.com>
-To: gregkh@linuxfoundation.org, heikki.krogerus@linux.intel.com, 
-	badhri@google.com
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Kyle Tso <kyletso@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-double_exception_v4-v4-2-523921511673@pereq.eu>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzNiBTYWx0ZWRfX1i4mTWiyXRBt
+ B7FspPX7FbiLvev+/QYFz5wAgfCefTC4eImFlToaMQex/cGrobfB2IAt8hK2R2jPzfps+bmKRBv
+ 8mqFtmITbbVnKvCI7ivXVy+XvhwX/DytTU896mFmhXoqs+aW25NFTJ5699ro6RfStkgkY8o077C
+ ZknWFWvrK6SYRd7I07JdIWG7EJ+8PRo1Btrxcr0YJUXvXU4tbnI/GneF9ojYDE+0mWL1dqm2DzW
+ CatZ27EuBxtx7wsx1qjzAlMNljNolV5oXDSzZ6xWmuZGkJ+6WK8m2GnHm1+m7gGzwPsk6G59nep
+ kOn5+aGC5N0+FipUumyoF1aFJsLsP/ueZCCfAA0oiuTdRNANvw/Dztf/wsIXwl9F41Qp88EbIxH
+ 5T5UtNb+v2dSMC3sD6XzHjtCP52P1dXUTqgtntva0yGX9jYyDRji5Pz0G3wGNhBCUiQj7RSD3fN
+ G+oVRk/ieAxttHUzIjQ==
+X-Authority-Analysis: v=2.4 cv=Au17T+9P c=1 sm=1 tr=0 ts=6b1286b9 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=9T-HPDOZAAAA:8 a=VnNF1IyMAAAA:8 a=RuaHH4ram7Em_mJBMukA:9 a=CjuIK1q_8ugA:10
+ a=zZCYzV9kfG8A:10 a=PONNgiUjRR_v8ZwuZ4b9:22
+X-Proofpoint-GUID: rpzCgF75G5cA0IOjJzBqqjoNEoHvPNzn
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzNiBTYWx0ZWRfX43lryH4QaVuw
+ enyVb264TQhvWeKCiDhihOV9SE9v9J48XsO/T4kIcT64/1Q7nPRa66u6Q06lF4eminw1D8oBYIW
+ MEhWQfp1ch2GfIdv7iLzb5uuCozfc10=
+X-Proofpoint-ORIG-GUID: lMvjkwTR2xxCe1wCTvmIgjDxa6IJfLHn
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 clxscore=1015 impostorscore=0 spamscore=0 phishscore=0
+ priorityscore=1501 lowpriorityscore=0 bulkscore=0 suspectscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040036
 
-select_usb_power_delivery_show() iterates through port->pds (via the
-pd_get() callback) and tcpm_find_pd_data() iterates through
-port->pd_list until they find a NULL entry. However, tcpm_fw_get_caps()
-allocates only port->pd_count entries for each array, and
-tcpm_port_register_pd() fills all of them. Without a NULL terminator,
-both loops read and dereference one entry past the end:
+On Fri, Dec 04, 2026 at 11:48:06AM +0300, Dan Carpenter wrote:
+> When a vcpu exits to userspace for an MMIO access, the next KVM_RUN
+> completes it.  So for a read, the next run increments the PC counter
+> and copies data from userspace to the destination vcpu register.
+> 
+> A reset should cancel the MMIO read/write access.  Otherwise the next
+> run will copy memory from userspace to the vcpu and increment the PC
+> which skips the first instruction.
+> 
+> Clear vcpu->mmio_needed in kvm_reset_vcpu().
+> 
+> Fixes: 45e96ea6b369 ("KVM: ARM: Handle I/O aborts")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Dan Carpenter <dan@pereq.eu>
 
-  Unable to handle kernel paging request at virtual address
-  adacafaea9a8ac1a
-  Internal error: Oops: 0000000096000004 [#1] PREEMPT SMP
-  pc : select_usb_power_delivery_show+0xa4/0x110
-  lr : select_usb_power_delivery_show+0x90/0x110
-  Call trace:
-   select_usb_power_delivery_show+0xa4/0x110
-   dev_attr_show+0x38/0x74
-   sysfs_kf_seq_show+0xb4/0x130
-   kernfs_seq_show+0x44/0x54
-   seq_read_iter+0x158/0x4ec
-   kernfs_fop_read_iter+0x68/0x1bc
-   vfs_read+0x230/0x2c0
-   ksys_read+0x78/0xe8
-   __arm64_sys_read+0x1c/0x2c
-   invoke_syscall+0x58/0x118
-   el0_svc_common+0xb4/0xf4
-   do_el0_svc+0x24/0x80
-   el0_svc+0x2c/0x90
-   el0t_64_sync_handler+0x68/0xb4
-   el0t_64_sync+0x1a4/0x1a8
-
-Allocate one extra, zeroed entry for both arrays so that they are
-always NULL-terminated.
-
-Fixes: cd099cde4ed2 ("usb: typec: tcpm: Support multiple capabilities")
-Cc: stable@vger.kernel.org
-Reviewed-by: Badhri Jagan Sridharan <badhri@google.com>
-Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Signed-off-by: Kyle Tso <kyletso@google.com>
----
-Changes in v2:
-- Rebase onto usb-testing (commit 4dd10fbbeb9c converted devm_kcalloc()
-  to devm_kzalloc_objs()).
-- Collect Acked-by from Heikki Krogerus.
-
-Tooling note (Documentation/process/generated-content.rst):
-An LLM assisted with rebasing the patch onto usb-testing and preparing
-the v2 submission. Build-verified drivers/usb/typec/tcpm/tcpm.o with
-ARCH=arm64 LLVM=1 W=1 (both CONFIG_PM=y with C=1 sparse and CONFIG_PM=n).
-
-v1: https://lore.kernel.org/r/20261013081549.2375441-1-kyletso@google.com
-
- drivers/usb/typec/tcpm/tcpm.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
-index b95946d42162..4bbc833de19b 100644
---- a/drivers/usb/typec/tcpm/tcpm.c
-+++ b/drivers/usb/typec/tcpm/tcpm.c
-@@ -8424,15 +8424,22 @@ static int tcpm_fw_get_caps(struct tcpm_port *port, struct fwnode_handle *fwnode
- 		}
- 	}
+Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
  
-+	/*
-+	 * Allocate one extra entry for each array to keep them NULL-terminated.
-+	 * select_usb_power_delivery_show() iterates through port->pds (via the
-+	 * pd_get callback) until it finds a NULL entry. Similarly,
-+	 * tcpm_find_pd_data() iterates through port->pd_list until it finds a
-+	 * NULL entry.
-+	 */
- 	port->pds = devm_kzalloc_objs(port->dev, struct usb_power_delivery *,
--				      port->pd_count);
-+				      port->pd_count + 1);
- 	if (!port->pds) {
- 		ret = -ENOMEM;
- 		goto put_capabilities;
- 	}
- 
- 	port->pd_list = devm_kzalloc_objs(port->dev, struct pd_data *,
--					  port->pd_count);
-+					  port->pd_count + 1);
- 	if (!port->pd_list) {
- 		ret = -ENOMEM;
- 		goto put_capabilities;
-
-base-commit: 7018748a0ac67b08688dee4b26d226952346d38e
--- 
-2.56.1.915.g69d5ec7298-goog
-
