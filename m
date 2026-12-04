@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796366105;
-	b=saG60bPMd77EXUFqJehZsJaH+3oohpZ6PFoNJk7gldMkvjKucQo5hqJH0vuvXNEbAhp3
-	 UGZPXuDSFz2rQgPrUn+iaSYwtgpWZz6yjm+QMlpS1ryUaXpaHfYuCYrDcPYbPLz5l/iES
-	 QCxrGwI7Gj4M7j0/rmIJnuFQ2WOmnGKj8tgh/lw14LNT7EYdq89pv9mNtuPPEyJROvnO7
-	 saslOTin/iAdmNwjhZrRtHqIOmVdjsP5kKqJStpP3uoe15fIwFk1bm2nl+gMWEcJL/ELY
-	 nFeKTDXa/Ay/rcOjaav+kk6BB/K6nPUe69QuKS0fpm3dz6hHIvZK2ctF2c6TSpQYLWg==
+	t=1796366106;
+	b=BjBVIcK3apAIPvJD8+TpgUOxklfISaIewGQBLOkEsOKlfj5wOvHq5LkaF4cGqFO6HBTo
+	 muTI+xcB3DzZ0zMuy5X1W/AZgt1+vIhxSRNZ23CtaDxyNgE8nbbBkcMxfS4coEIgPyJYk
+	 hw21ShX5DF4Vy6Jxvpm5VSTC8/anBkICE8cg3ogWoNE13m1T73lVWoATHD3uYyoBwPC8f
+	 EXwuNh5yiotczggQNEaEJCkiWS9KrFQjD5+5WRpJbFZhYLNbCo8x1JfsSiMfkaVj1YKGh
+	 BcBk0A8HorH5EuV1n6zSVollSE7KXFI2mRWuOGJWcUkHadiZj/AtyWvH44toHX70KLg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366105;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=lEKlpyRi93W7+J15IIzkC8WqZTFvAAQXY5Pi7aVVE7M=;
-	b=VFVbE4KPethCL+dVPHIxleOHbAgk2///Z6ZoZ3MukVKxEEmPKCe3zzKZwiojwMLSGKYm
-	 XNNOlQTooe4s9g7u0gfq3P477YUZTrZQJGApX1w9UwHeOX4dpgZlPzHDAB+R6jkHgvntP
-	 ofex57yu/TnSTwq4gTrhDAxZckPWmnDT3CyBKzxG2U95zjLcguOcUG/Sh1AxdDvjMJTmO
-	 xHMQD2oJs872EzxyC8bBedeXIsneaxozjE4ro9FiKJn/aCknlHPJF39g2c1QAcYMSUnnA
-	 QU1ySypDBhO7Q0Hu94CjqZJ1QJvkzLPs4e2zUXf6zNLvodQNh5ARtyJC+862vmxAmWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366106;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mkgchy8nxYJ5ZJUPCKipEP5CHel76XuRtYN8zxJEQ0Y=;
+	b=yrBEqeYThIAzBbLt1y7u7GxgBjEq9vOjQxLdV6XFJcQuTaO2QWJin9c6shPIu2p7a7z8
+	 nRq7CfCPXDHzk4N8C5nlER+6UwIIM5HivoY73/jbp0v5MMs+ji/fdohhfbfyXZgVatGkt
+	 zoBtAMLvJAT7zAnvXBEC41rDyTsHWnpPZUjE8VCiV1U7V91LAMPT4kG/UpguCtImgu+6q
+	 TorS1ATgR34zkSxancBcczY9D7X4ZoC0sBTImR70sQovj39RiWkkxw/tO4WCzF8cTy64Z
+	 Qs1GVXWdO+daVkvS1LwI7eKOs+/WCSVBFIyYbyZL0ChrbIhbtQexxSSplicoMHfmU9A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Axsplwhb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuyKQ1Mg;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5118606A32C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDCC606A332;
 	Fri,  4 Dec 2026 06:35:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Axsplwhb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuyKQ1Mg
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796366105;
-	b=ipBu9iKyQpK8hYWL9ISeSZBwPb246FWSl8rqOvbkpc/A4Ql/lG0jvQWzzE9+RkHrFTUg
-	 WGV6jRRHg6roBA0Mj3K3dVRd6PB0VcdmMjw0WC0YC7mvP6l3sxsOtg3CdcYSo+DSvYE1Y
-	 dAuLY3Q2fp5xE29ZApAcPEaMrEwMPw5lXwzR8A0OOuLXqh87v0NKipLDLye51Cv1F3IuI
-	 YXhoEjNkF9ZqF5NZMqWYni1CC9glUQ8PxqfBBx0B5ecZ0TBUco5kd2iNj6gd4+wJkfTKy
-	 zNeQeaSdCdcUA3pGZsp9i8eW3ZYc+pLPvTjv9iOEzgifGe/TsKJfjQrmAUWVEqmWRmw==
+	b=aDtfSVK4ydqULrtGTbLiig/jzarNrAAAijhveZn1hz/gU3n4bJol4/9KKxG3xtLjRZ3h
+	 1WVtj/KqBzReMhF1GF9iQxH3Go/YuBMJygcV4BIq3wsQzGGXuWwW2hs/5HHa503IR+C/s
+	 BqCv2Quzoz+pzkCzs+ity+zFS28tJbYR8wG9Uk0l8eIXY1LlgN3dBt6wMAe22pM3fOorp
+	 LB8EQkBt4QsFK4C9RkDuDiIGecmz67bnoASHdt9bflV25DwXqz2CyvfuZBwM5IBDY/KLH
+	 pUvhZkQAS46ThXPey44WbwwVyFi++AXobu/XUz0NHTfJegPRAJLDuoy03yLkLil8o8A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796366105;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=lEKlpyRi93W7+J15IIzkC8WqZTFvAAQXY5Pi7aVVE7M=;
-	b=EVlMD3Fid+KpYok38v5EqGRoALIRKtCGLKK5c+g+gaIE+9LfGI+OF8d9+EeGnuS1ELA3
-	 SKxbwzns3TDo/8y0TDmTen4Sr3psa5Y5YR/gZ7aUpsxC6BKQO3FuQlsQ1CuU1UMOL0rMI
-	 uLWR6eyqnhmmjvVX4hBbqgDTxBSGRGyJs7BWJmIwtJVIkXGr2dc8EVysNgep4nf11RkSf
-	 qjBQ4fq/TgGUXlDzICU4pHJxeVOHK2JBZzRako9kRfTAH+1hZ1U+MWwwRP5cPr7GSehyt
-	 g8jR3sQ1UpViyBPbWYzTLIt++dJM2F722UN2EbE4JIOQyZAnNRPGNQcVNgEyo6+ZX3w==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mkgchy8nxYJ5ZJUPCKipEP5CHel76XuRtYN8zxJEQ0Y=;
+	b=NHtZU365gAAK84uraw3sRl0OOS0cHbO5wailZQs5uW03eGFHn3KIojKFGhD0vKoWXrFO
+	 mpXT/5l7g7tMpSeeBRlfJPN/eLZWq4lvZhFLRqTaMjyktKJy3LmnQYbO2xS7+pLvc9FPR
+	 G9IQZ2izHThtwf1zd4ZJhi8+gxCeX2/Cge4CMwWdHVO96s6OHfLxsJ9smLtDP33uvpadT
+	 SkvUQ+edWYJ1sgYBHLLXsEXFi183dqvZ3gc6Jg9noG4MY++dQzD/+OiifKCHFyZGHzbSJ
+	 w3vLFB33UJ1U8oNkn+1DzqK6ZYTKU4XxU/zjfPsS8P9dR2ir+GP53EnDw8ibmzS4+oA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E63361F000CE;
-	Fri,  4 Dec 2026 06:35:04 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1AA531F000C2;
+	Fri,  4 Dec 2026 06:35:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796366105;
-	bh=lEKlpyRi93W7+J15IIzkC8WqZTFvAAQXY5Pi7aVVE7M=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Axsplwhb3Q1srtDJ/Qt3QmR0YvgTpJWkEfYpBLenKqnT2K33XWX6LtEoaYSSurXgz
-	 PDEK0cTd3xaTMQe8UK34b7U9mbP4EhXr0bCnHNIbUf36t+y0p35QPMLUyis3slDoKV
-	 RhtShW8Ge79x8fqKDaoh22D3jC3y82dp3vk11zpfFAMTEMK9WOVY4AElOQYyEjOsWg
-	 +uTzxlOum0A6qwBJRETQpzT+fVE8iGv5cwwwhGYmIYrRGa8IuTKaljqwiEgxIsiFGv
-	 HzWCLi9UN4aGEqqHwDQde8l6ZxVTSL92/nZMQ9F37H8O7MybENk6AWw4MhTwEl30QX
-	 7LaZhqnDwvDfw==
+	bh=mkgchy8nxYJ5ZJUPCKipEP5CHel76XuRtYN8zxJEQ0Y=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=TuyKQ1Mgt03wVeFw3j3hwnGYkuSLkqqzEuDTQl47z98kUKYPl1wUKlcoU2roOcyv3
+	 cz2Pj7g6KBwqfu1eUzQS2A0kQaZvVHJl2l1F3rK2HyK1SNNYak36XYKgCa2lp06Zik
+	 kIRAgc/e5ZpaMpjw1PYSqq1gIyWOlIIeamAZSCAIv7BVRIa6QD4qLrXDLavf4DqGkE
+	 pz4VqXCFmCDby1quUL7y7jTmg4NS3goTttMZUGVPAxssL90B0Wtk0KvEX9JPNTWS4J
+	 lUkZVv9zNFzMnimYZbQ+kqqmx7L4LBCzWqXzqmUznxEyxNg2kCoj2nXD51R8YmX12M
+	 Za4EWsmpKt9yA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 76C7B4D95D;
+	by lkml.kernel.org (Postfix) with ESMTP id 9F5704D969;
 	Fri,  4 Dec 2026 06:35:04 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Subject: [PATCH v2 0/4] accel/rocket: Fix teardown with a job on the NPU
-Date: Fri, 04 Dec 2026 06:35:03 +0000
-Message-Id: <20261204-rocket-fixes-v2-0-e9f9bb6f1304@gmail.com>
+Date: Fri, 04 Dec 2026 06:35:04 +0000
+Subject: [PATCH v2 1/4] accel/rocket: Wait for in-flight jobs before
+ releasing the file's BOs
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,12 +84,9 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/1WNzQ6CMBCEX4Xs2Zr+SdCT72E4wLrCqlDTVqIhv
- LstnDx+mZlvZgjkmQKcihk8TRzYjQn0rgDsm7EjwdfEoKUulTJSeIcPiuLGHwqClDUVNtq0RJA
- mL09rkBaXeuPwbu+EMTtyo+cQnf+uf5PKvU2tpfpXT0pIcaxKNHRAaq09d0PDzz26AeplWX5aS
- iDFugAAAA==
-X-Change-ID: 20261130-rocket-fixes-e1438ca23bee
+Message-Id: <20261204-rocket-fixes-v2-1-e9f9bb6f1304@gmail.com>
+References: <20261204-rocket-fixes-v2-0-e9f9bb6f1304@gmail.com>
+In-Reply-To: <20261204-rocket-fixes-v2-0-e9f9bb6f1304@gmail.com>
 To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
 Cc: Heiko Stuebner <heiko@sntech.de>, 
  Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
@@ -101,74 +98,148 @@ Cc: Heiko Stuebner <heiko@sntech.de>,
  linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
  stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796366104; l=2564;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796366104; l=4244;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=mkA6pecDk6VclhQ2YAXyK4UorcCeYT1uusqsNCPmszY=;
- b=cEpF3ZNU5efjugV2xCP9vuuLgzkjgxm/ZdC2FBd/+MKx15pGdc0FUMUDrRhAAdZLoxqRi22OY
- t3loX4APmQWDM+5jkoDTuv/0Tn1ws+ShrAEog0qXxCbbFzWo4cYY9dz
+ bh=lKKlWIKLclIq4gYcMwiG/6R6DHfnb2Z9/TmHv3N2/PM=;
+ b=oSgNpKUal+eKrXHvdAn9/Uwgu75cRq0RpgGvpUBvz6LVezgBDDiYmlF5puhF+r7m9mgZiNkP3
+ VwloLLqio2fCjwNibCNSKW3NvIRH5BcccFEyO+VuNWyQsp433kGHBmt
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
  auth_id=1480
 X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Four fixes for teardown with a job on the NPU: at file close, in the
-timeout reset and at core unbind.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-1: wait for the file's jobs before its BOs are released.
-2: reset the core before detaching its IOMMU (same change as Midgy
-   Balon's RK3568 RFC, linked in the patch).
-3: stop the scheduler before releasing the IOMMU group.
-4: reset the core at unbind, which also cancels the job on the NPU.
+drm_release() drops the GEM handles before calling postclose, where the
+scheduler entity is torn down. Jobs already on the NPU can use any BO of
+the file by address, not only the ones they list, so a killed process
+gets its BOs unmapped under a running job. The job then times out.
 
-Tested on an Orange Pi 5 (RK3588), 7.3, KASAN. Patches 1-2: 70 SIGKILLs
-during inference, no job timeout (before: 12 in 10 kills); 10 faulting
-jobs, no IOMMU stall timeout or warning (before: 75 and 10), also with
-the next-20261127 rockchip-iommu.c. Patch 3: core unbound while its
-timeout handler ran (forced by a test delay): no oops, core rebound,
-inference unchanged (before: NULL dereference in iommu_detach_group()).
-Patch 4: core unbound with a job running (5 runs), with a hung job (5)
-and idle (3): no oops, file close returns, core rebound, inference
-unchanged (before: file close hangs on a hung job; the NULL detach from
-the interrupt handler follows from the code, I could not trigger it).
+Tear the entity down from the release fop instead, and wait for the
+file's last job to finish there.
 
-Not fixed: a file that stays open across a core unbind keeps a
-scheduler entity on the torn-down scheduler (freed run queue, queued
-jobs never run). That needs the entity lifetime reworked.
-
-Developed with Claude (Anthropic), which wrote the code and the commit
-messages.
-
+Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+Cc: stable@vger.kernel.org
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-Changes in v2:
-- New patch 3: stop the scheduler before releasing the IOMMU group
-  (Sashiko).
-- New patch 4: reset the core at unbind.
-- Patch 1: drop a comment that repeated the commit message.
-- Patch 2 unchanged.
-- Link to v1: https://patch.msgid.link/20261201-rocket-fixes-v1-0-986c3e5ceb44@gmail.com
+ drivers/accel/rocket/rocket_drv.c | 24 ++++++++++++++++++++++--
+ drivers/accel/rocket/rocket_drv.h |  2 ++
+ drivers/accel/rocket/rocket_job.c | 14 ++++++++++++--
+ 3 files changed, 36 insertions(+), 4 deletions(-)
 
----
-Arun Iyengar (4):
-      accel/rocket: Wait for in-flight jobs before releasing the file's BOs
-      accel/rocket: Reset the core before detaching its IOMMU
-      accel/rocket: Stop the scheduler before releasing the IOMMU group
-      accel/rocket: Reset the core at unbind
+diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
+index e62a20edeca7..e45b3c22b31e 100644
+--- a/drivers/accel/rocket/rocket_drv.c
++++ b/drivers/accel/rocket/rocket_drv.c
+@@ -3,6 +3,7 @@
+ 
+ #include <drm/drm_accel.h>
+ #include <drm/drm_drv.h>
++#include <drm/drm_file.h>
+ #include <drm/drm_gem.h>
+ #include <drm/drm_ioctl.h>
+ #include <drm/rocket_accel.h>
+@@ -122,7 +123,6 @@ rocket_postclose(struct drm_device *dev, struct drm_file *file)
+ {
+ 	struct rocket_file_priv *rocket_priv = file->driver_priv;
+ 
+-	rocket_job_close(rocket_priv);
+ 	rocket_vm_put(rocket_priv->vm);
+ 	kfree(rocket_priv);
+ 	module_put(THIS_MODULE);
+@@ -138,7 +138,27 @@ static const struct drm_ioctl_desc rocket_drm_driver_ioctls[] = {
+ 	ROCKET_IOCTL(FINI_BO, fini_bo),
+ };
+ 
+-DEFINE_DRM_ACCEL_FOPS(rocket_accel_driver_fops);
++static int rocket_release(struct inode *inode, struct file *filp)
++{
++	struct drm_file *file = filp->private_data;
++
++	rocket_job_close(file->driver_priv);
++
++	return drm_release(inode, filp);
++}
++
++static const struct file_operations rocket_accel_driver_fops = {
++	.owner		= THIS_MODULE,
++	.open		= accel_open,
++	.release	= rocket_release,
++	.unlocked_ioctl	= drm_ioctl,
++	.compat_ioctl	= drm_compat_ioctl,
++	.poll		= drm_poll,
++	.read		= drm_read,
++	.llseek		= noop_llseek,
++	.mmap		= drm_gem_mmap,
++	.fop_flags	= FOP_UNSIGNED_OFFSET,
++};
+ 
+ /*
+  * Rocket driver version:
+diff --git a/drivers/accel/rocket/rocket_drv.h b/drivers/accel/rocket/rocket_drv.h
+index 7069ececffc4..f7a77ea98467 100644
+--- a/drivers/accel/rocket/rocket_drv.h
++++ b/drivers/accel/rocket/rocket_drv.h
+@@ -26,6 +26,8 @@ struct rocket_file_priv {
+ 
+ 	struct drm_gpu_scheduler **scheds;
+ 	struct drm_sched_entity sched_entity;
++
++	struct dma_fence *last_job_fence;
+ };
+ 
+ struct rocket_vm *rocket_vm_get(struct rocket_file_priv *rocket_priv);
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index 454d465a39e3..32926afb0144 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -210,7 +210,8 @@ static void rocket_attach_object_fences(struct drm_gem_object **bos,
+ 		dma_resv_add_fence(bos[i]->resv, fence, usage);
+ }
+ 
+-static int rocket_job_push(struct rocket_job *job)
++static int rocket_job_push(struct rocket_file_priv *file_priv,
++			   struct rocket_job *job)
+ {
+ 	struct rocket_device *rdev = job->rdev;
+ 	struct drm_gem_object **bos;
+@@ -246,6 +247,9 @@ static int rocket_job_push(struct rocket_job *job)
+ 
+ 		kref_get(&job->refcount); /* put by scheduler job completion */
+ 
++		dma_fence_put(file_priv->last_job_fence);
++		file_priv->last_job_fence = dma_fence_get(job->inference_done_fence);
++
+ 		drm_sched_entity_push_job(&job->base);
+ 	}
+ 
+@@ -585,6 +589,12 @@ void rocket_job_close(struct rocket_file_priv *rocket_priv)
+ 	struct drm_sched_entity *entity = &rocket_priv->sched_entity;
+ 
+ 	drm_sched_entity_destroy(entity);
++
++	if (rocket_priv->last_job_fence) {
++		dma_fence_wait(rocket_priv->last_job_fence, false);
++		dma_fence_put(rocket_priv->last_job_fence);
++	}
++
+ 	kfree(rocket_priv->scheds);
+ }
+ 
+@@ -641,7 +651,7 @@ static int rocket_ioctl_submit_job(struct drm_device *dev, struct drm_file *file
+ 
+ 	rjob->out_bo_count = job->out_bo_handle_count;
+ 
+-	ret = rocket_job_push(rjob);
++	ret = rocket_job_push(file_priv, rjob);
+ 	if (ret)
+ 		goto out_cleanup_job;
+ 
 
- drivers/accel/rocket/rocket_core.c |  2 +-
- drivers/accel/rocket/rocket_core.h |  2 ++
- drivers/accel/rocket/rocket_drv.c  | 24 ++++++++++++++++++++++--
- drivers/accel/rocket/rocket_drv.h  |  2 ++
- drivers/accel/rocket/rocket_job.c  | 37 +++++++++++++++++++++++++++++++------
- 5 files changed, 58 insertions(+), 9 deletions(-)
----
-base-commit: 502ea48d0d8fa5dd0c31dc449efb3d82deef8efe
-change-id: 20261130-rocket-fixes-e1438ca23bee
-
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
+-- 
+2.55.0
 
 
