@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384811;
-	b=TYP3pGQEe2cPo25Wo7Q9GJry7dysAVlkSE+134DTKcDk5KHKosAT4pX0bEoomzSy0ZR+
-	 3BqBJSPw1sScHCqucxXG15SKqVT50wI6txBbJy9SHI1DI3hjsiIrfMLPYFOn1qt9ARjXZ
-	 MVssyO71G2rBH5JYXKK2yqHNcSOhwUb1CX4jYB5/3eCfEYn/K8FWuuD/6YQcMShUHj+lC
-	 k5Gp86x4+gaLDaD8L77W5jnlo1n8yjVyNj+Ynv3ew/B51aGFSlHaZrJwzFxMMNcRdHyNZ
-	 BNpo8NL97oHA25phgD5IjG9M0dIz1faolorkEJVIk4CC63BkEb+O9gESsDnMqwMJIrA==
+	t=1796384812;
+	b=IN16PXdsv7VmjEO2PDFiXYnm6JfCe7qPcdnSFxXtZd/4vIXMHlAKCSxcS+7JHjF052sC
+	 E9GQSACBTKgXX8s2xZeaVN3IyNte05ywNIE++YvR04bbhrFIUUI8OUtPrs8t12OyG7zPV
+	 s1/Rjxibs/4LOTayFCGS12IgyQoCscfVGkICPk6hLccfngo4ywkCDlSQRr84Nm7B4OKlt
+	 E/INDbgYPQveA6p8IXOe6bOmiTFk5H3LuSGNrmd5pm9wJdosjDxQrZ2x0ggzUASZK9bKR
+	 +M7nknNmgp5Pk13umjblB/TFIOH/5p/wMFrrK1hDqb3XGe0DnwCttOWN8wGGsxbRQRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384812;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=S5jV7CiTCjZDuuKNBOfyZ7QUMizzRapgWBvG2ANsns4=;
-	b=aH/VywXpONd2jjX5JrUodIZlPlZ3n27SgvICa2Xl3ds5SFIVofKWEjDOOYg2WEJ8sGud
-	 ItpwS5BHXf4+x6ecE4JyFzEm5B4J1vfRtpLMkW/cFYyKbHZ1femxvPk5hUqGJDhOcTH9S
-	 uXN+YxxEv2/nAf/S7GlZIyY9rPq0NYAHKKCFa0ngokGwcQBl6i5Rn1gOMckOH598j/UnP
-	 koY3fqoxhbrXKNSSatwBhy4gAXnxeUyuwwSciry+TJKi9IsChCMx9ka1O2YuOBpXU3Loy
-	 k+/Re/HSp3NO/pHZaTADAkkFjK1+xIwciZHTauc8N9ERCEpwJfctuRn8vIyc7NaKlIA==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BxPuxRMQnSWZ8+VKO4AUg/artXjcoOPg8zU5mgPjrjI=;
+	b=cdaWWQ7qvXC9ckNWz94ymEwJ0zIQC1x5xeyesf4rB2Czv+J3p9frcji8alV4gaTSr2/H
+	 xMegEgpBRkVtdcsM0I+fL5lJTVrt+F3FmhQsEUz4x+6xNE8bCx7pqtV2yFKfMhLXoymr1
+	 F6xEB6ubJU12SG22dl43D+twTENqCxKQKwQwfjMccqOGNikejNszCTX97jHlREeOsZZxn
+	 /ZMRBrvfQPwiIXIuAUEtbyr6vDFLaw9HFG1gFh3zQHrhJJmPtipu7h1hyyVuBfmcaI7r9
+	 ggh/QVI9gYQ5ajpJqV8Iw1IqABEEkGYqzIkXPVJ4+ANCNwomPUgXWaCCGLvWBBWHXyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IG0VJ7xE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J0JqWatx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C7F606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 11:46:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61106606A322;
+	Fri,  4 Dec 2026 11:46:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IG0VJ7xE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E52981F00897;
-	Fri,  4 Dec 2026 11:46:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796384811;
-	bh=S5jV7CiTCjZDuuKNBOfyZ7QUMizzRapgWBvG2ANsns4=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J0JqWatx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7B781F00931;
+	Fri,  4 Dec 2026 11:46:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796384812;
+	bh=BxPuxRMQnSWZ8+VKO4AUg/artXjcoOPg8zU5mgPjrjI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IG0VJ7xEQe4ZOaPd1v0s4hTXFt0rGmTH82lpLF9pFDTDbDxT+8wCjfNGsGGEfLy/T
-	 r/QPZFpeFa2nABPDDWbzugMLq1NBSqtUsKH5zZcZYloY3j+5Y9DxSsNyhOO7ryswwe
-	 bv95X5+wcVWXdfkMdpb9FBWR+3cUTL3kOUlK82uBImocE89jvUmFBZHIKYqmiTFq3P
-	 TLI/v/+2SxphlBMjmOqmrDnc6dzUOskr13Pi/VDsNIJ5t05AOBedkFl7UTcYmI8ZoU
-	 BJ9l7rH7rqCIv/MiHAYXIhis3iNinM8MVUz1CJZgD0cfq25Ysk19DkdhBbTb7Mu5ES
-	 QuQrX6SPMiy5A==
-From: Sasha Levin <sashal@kernel.org>
+	b=J0JqWatxSCfuEOr9toplISNWB4PKmYgzS7OKkLqZBv3MAsfVzjDn1ikTOBjX4ntjs
+	 GCGgGJjYBPPUWV32Ou0vSwYKxV5bEmjkhlGHMqgz3tSGKnhGsFw9203QXgkfg721dl
+	 p4V9RWOt5UBkNuBx1tDnM2GMMhbw5DnEqtXmFrD4=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
-	Adam Kim <adamkim@microsoft.com>,
-	Paulo Alcantara <pc@manguebit.org>,
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Chengchang Tang <tangchengchang@huawei.com>,
+	Junxian Huang <huangjunxian6@hisilicon.com>,
+	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] smb: client: fix busy dentry on unmount from persistent handle reopen
-Date: Fri,  4 Dec 2026 06:46:49 -0500
-Message-ID: <20261204114603.2825038-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120201-tattling-kung-1c6a@gregkh>
-References: <2026120201-tattling-kung-1c6a@gregkh>
+Subject: [PATCH 6.6 0304/1167] RDMA/hns: Fix missing CQE when UD QP use different SL
+Date: Fri,  4 Dec 2026 18:55:31 +0900
+Message-ID: <20261204100709.943673234@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+References: <20261204100702.047403948@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,96 +65,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 340ca61e9d31c31403013dc9190550d615844828 ]
+------------------
 
-During unmount, cifs_kill_sb() waits on cifs_sb->outstanding_rreq for
-in-flight netfs I/O requests and oplock breaks to complete before
-flushing serverclose_wq and fileinfo_put_wq.
+From: Chengchang Tang <tangchengchang@huawei.com>
 
-While cifs_kill_sb() is waiting on outstanding_rreq, any cifsFileInfo
-referenced by an in-flight request (req->cfile) remains on
-tcon->openFileList. On a mount using persistent handles, if a reconnect
-runs on cifsiod_wq during this window, smb2_reconnect_server() calls
-cifs_reopen_persistent_handles(), which walks tcon->openFileList and
-takes a new reference on open_file via cifsFileInfo_get() to reopen the
-handle over the network:
+[ Upstream commit 3547f46c31993d41748f0f7936f9d4dc5b5d4b12 ]
 
-  Thread 1 (umount)      Thread 2 (cifsiod_wq)    Thread 3 (workers)
-  -----------------      ---------------------    ------------------
-  cifs_kill_sb()
-  wait(outstanding_rreq)
-    [blocks: rreq == 1]
-                         smb2_reconnect_server()
-                         cifs_reopen_persistent_handles()
-                           finds open_file on list
-                           cifsFileInfo_get(open_file)
-                           [cfile->count: 1 -> 2]
-                           cifs_reopen_file()
-                                                  cifs_free_request()
-                                                    cifsFileInfo_put()
-                                                    [cfile->count: 2 -> 1]
-                                                    dec(outstanding_rreq)
-    [wakes: rreq == 0]
-  flush(serverclose_wq)
-  flush(fileinfo_put_wq)
-  kill_anon_super(sb)
-    -> generic_shutdown_super()
-       BUG: Dentry still in use (1)
-       VFS: Busy inodes after unmount!
+Due to the hardware contraint, CQEs may be dropped when a UD QP
+sends with multiple SLs. Pin the SL to the value from the first
+post_send on the QP to avoid this issue.
 
-Fix this by incrementing cifs_sb->outstanding_rreq when
-cifs_reopen_persistent_handles() takes a reference on open_file and
-decrementing it after cifsFileInfo_put(open_file), so wait_var_event()
-in cifs_kill_sb() waits for any in-progress persistent handle reopen to
-finish and queue its final put before draining fileinfo_put_wq.
-
-Fixes: 340cea84f691 ("cifs: open files should not hold ref on superblock")
-Cc: stable@vger.kernel.org
-Reported-by: Adam Kim <adamkim@microsoft.com>
-Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ sashal: adapted to older API: CIFS_SB(open_file->dentry->d_sb), outstanding_aio instead of outstanding_rreq, and the older cifs_reopen_persistent_handles/cifs_reopen_file signatures ]
+Fixes: 66d86e529dd5 ("RDMA/hns: Add UD support for HIP09")
+Signed-off-by: Chengchang Tang <tangchengchang@huawei.com>
+Signed-off-by: Junxian Huang <huangjunxian6@hisilicon.com>
+Link: https://patch.msgid.link/20260831020324.3540901-2-huangjunxian6@hisilicon.com
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
+[ sashal: Re-anchored the hunks to the older tree's context (different struct tail and the SL range check in fill_ud_av()); the added code is identical to upstream. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/file.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/infiniband/hw/hns/hns_roce_device.h |  1 +
+ drivers/infiniband/hw/hns/hns_roce_hw_v2.c  | 15 ++++++++++-----
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 55f33278078d1..e128a8177816a 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -1085,6 +1085,7 @@ void
- cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
- {
- 	struct cifsFileInfo *open_file, *tmp;
-+	struct cifs_sb_info *cifs_sb;
- 	struct list_head tmp_list;
+diff --git a/drivers/infiniband/hw/hns/hns_roce_device.h b/drivers/infiniband/hw/hns/hns_roce_device.h
+index 03b6546f63cdc..ce2c48f70ab09 100644
+--- a/drivers/infiniband/hw/hns/hns_roce_device.h
++++ b/drivers/infiniband/hw/hns/hns_roce_device.h
+@@ -638,6 +638,7 @@ struct hns_roce_qp {
+ 	struct hns_user_mmap_entry *dwqe_mmap_entry;
+ 	u32			config;
+ 	enum hns_roce_cong_type	cong_type;
++	bool ud_sl_set;
+ };
  
- 	if (!tcon->use_persistent || !tcon->need_reopen_files)
-@@ -1100,16 +1101,21 @@ cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
- 	list_for_each_entry(open_file, &tcon->openFileList, tlist) {
- 		if (!open_file->invalidHandle)
- 			continue;
-+		cifs_sb = CIFS_SB(open_file->dentry->d_sb);
- 		cifsFileInfo_get(open_file);
-+		atomic_inc(&cifs_sb->outstanding_aio);
- 		list_add_tail(&open_file->rlist, &tmp_list);
- 	}
- 	spin_unlock(&tcon->open_file_lock);
- 
- 	list_for_each_entry_safe(open_file, tmp, &tmp_list, rlist) {
-+		cifs_sb = CIFS_SB(open_file->dentry->d_sb);
- 		if (cifs_reopen_file(open_file, false /* do not flush */))
- 			tcon->need_reopen_files = true;
- 		list_del_init(&open_file->rlist);
- 		cifsFileInfo_put(open_file);
-+		if (atomic_dec_and_test(&cifs_sb->outstanding_aio))
-+			wake_up_var(&cifs_sb->outstanding_aio);
- 	}
+ struct hns_roce_ib_iboe {
+diff --git a/drivers/infiniband/hw/hns/hns_roce_hw_v2.c b/drivers/infiniband/hw/hns/hns_roce_hw_v2.c
+index 2b8afc6fbe87a..e9a92a535f2b3 100644
+--- a/drivers/infiniband/hw/hns/hns_roce_hw_v2.c
++++ b/drivers/infiniband/hw/hns/hns_roce_hw_v2.c
+@@ -424,7 +424,8 @@ static int set_ud_opcode(struct hns_roce_v2_ud_send_wqe *ud_sq_wqe,
+ 	return 0;
  }
  
+-static int fill_ud_av(struct hns_roce_v2_ud_send_wqe *ud_sq_wqe,
++static int fill_ud_av(struct hns_roce_qp *qp,
++		      struct hns_roce_v2_ud_send_wqe *ud_sq_wqe,
+ 		      struct hns_roce_ah *ah)
+ {
+ 	struct ib_device *ib_dev = ah->ibah.device;
+@@ -438,7 +439,12 @@ static int fill_ud_av(struct hns_roce_v2_ud_send_wqe *ud_sq_wqe,
+ 	if (WARN_ON(ah->av.sl > MAX_SERVICE_LEVEL))
+ 		return -EINVAL;
+ 
+-	hr_reg_write(ud_sq_wqe, UD_SEND_WQE_SL, ah->av.sl);
++	if (!qp->ud_sl_set) {
++		qp->sl = ah->av.sl;
++		qp->ud_sl_set = true;
++	}
++
++	hr_reg_write(ud_sq_wqe, UD_SEND_WQE_SL, qp->sl);
+ 
+ 	ud_sq_wqe->sgid_index = ah->av.gid_index;
+ 
+@@ -488,12 +494,10 @@ static inline int set_ud_wqe(struct hns_roce_qp *qp,
+ 			  qp->qkey : ud_wr(wr)->remote_qkey);
+ 	hr_reg_write(ud_sq_wqe, UD_SEND_WQE_DQPN, ud_wr(wr)->remote_qpn);
+ 
+-	ret = fill_ud_av(ud_sq_wqe, ah);
++	ret = fill_ud_av(qp, ud_sq_wqe, ah);
+ 	if (ret)
+ 		return ret;
+ 
+-	qp->sl = to_hr_ah(ud_wr(wr)->ah)->av.sl;
+-
+ 	set_extend_sge(qp, wr->sg_list, &curr_idx, valid_num_sge);
+ 
+ 	/*
+@@ -5234,6 +5238,7 @@ static void v2_set_flushed_fields(struct ib_qp *ibqp,
+ 	hr_reg_write(context, QPC_SQ_PRODUCER_IDX, hr_qp->sq.head);
+ 	hr_reg_clear(qpc_mask, QPC_SQ_PRODUCER_IDX);
+ 	hr_qp->state = IB_QPS_ERR;
++	hr_qp->ud_sl_set = false;
+ 	spin_unlock_irqrestore(&hr_qp->sq.lock, sq_flag);
+ 
+ 	if (ibqp->srq || ibqp->qp_type == IB_QPT_XRC_INI) /* no RQ */
 -- 
 2.53.0
+
+
 
