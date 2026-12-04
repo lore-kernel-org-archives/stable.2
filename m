@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384170;
-	b=UcEIKJE270TqWQfAeEVZtjuyna4yFx7/H4sGcEdekmLsiEjU01+f5FNnv/BMJbx+eB+5
-	 A45O/7OrRZ52Uc+bg86MyfRJ7cuSlq9kszvpfMvE9IaG7kwHwcdDpGz95za5Jce1BQB1u
-	 IIT10aiejqTGE6YOKyIPJDXk+68Lfu59nIyZp9TyH1/BExJPG6thZO6d2qY2bPV6EfHwl
-	 4yaEXAkjPc4ci8JKf3LfMG5Dd1cIiiQGI989znxOrWcN1xvTg5ITd2EB1hrKekI4bHtXo
-	 3oYNZuhniIRokFFVb/kWau2QBu+VpSvLaFqkn8jutnzzGnGMygoj9Ju15svttyp29RQ==
+	t=1796384172;
+	b=QcUsBtT9dgpU/5YcxAwiHoB0AFn/rutVW8h7OTnD6lrS5MJoCeiEfFRHglyosnZSH3oe
+	 Fem+6m9TxS/WGW8Q3wQbqpaKMovCVURo8/zQCyFv3xkelHhEv5tMMc0bHhqUTmAwpbVnJ
+	 xItpZw/QOcfFtVN+WcSOhSaD3JuN9teNX7RuQh2kINN7iaPprEFuY29QVbVHZL/Q3E69M
+	 wMrOQMvSM1yT8+f685Y+XprC9b4LsheJIWEAVKXgDqXoqw+BmcJQQ4XTbG5TkMg0X3ddy
+	 wjBb3mlpTk9OREqzpnR6FyD/Y+a2kfCeGChbohjWef6/7pS6UVCXTLUCvlBXzDG0YyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384170;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384172;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ur0qEjYGS+GpGFvfU3hSzF75jpk6ga4N93NVCA5lp98=;
-	b=aVa0emVH/9qvPMTzM+GqmoUr51EkrPC1FlqBrvxCDx6q47p9NM0t3iMh9n2vWxbot43R
-	 yqH/iyDv3LgGBnljJSzQezdO9zVRHjAiYccwMebNe1/cS5mEVJUk7awh5INEkzrHn97nk
-	 iGZZgNrZG9nzwuECIz22ObH57vIzUXj8Uk/CIyiitZ5guNHjcUn7cV3XCMcPKO+eG73Ks
-	 ok46beuAxZwZQLDZNs4Afi47YIkeaax+lwzwtEsurykbhJBvxrJxfYGF7/u7KybyJBPcv
-	 LqNkiRiW1wUWJFUzmPRGRr5x+Vmipi6lTF8qTgX+95FUCRM7RIGdYtuj/CBq+n8FpIg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=I74+VANWpMDf4qpwZDgUtajSO5fwr+RWWqFt7l4RMRE=;
+	b=1nfohPOYc9QyEpGV55Fp2VhfuGajavuGQ5dsitZfzChv6piLJ7NGiXkTBhAEj+++GWG3
+	 hTDz9Kh0HK8rjbJ24N/eZphu+2Pa47sk+HDrj6jo1/cV+w2r1Twr/9WFqVeTvqB+QAj9Q
+	 qItKy7fCPPrIeSdv8tulhuEvB4FtGVx5UGiPluG/yvMKui0Kkt+spljMdr1AMIKLsEqZG
+	 CcNygkfgKSCIRMG8m45Hyu0r2Zm223VMdlBm8d2+mPY8mxRZMmLl6u6wh50PPSskEo1K8
+	 v2qbfvIEF8ss7KVelG0FcO0xSXhYf4YD324/qDhTYVGrHUulzGWyvgQDomPbOWksZZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TlLhdMGv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W6gqe5Y+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413A1606A322;
-	Fri,  4 Dec 2026 11:36:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B87606A322;
+	Fri,  4 Dec 2026 11:36:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TlLhdMGv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 896101F000CE;
-	Fri,  4 Dec 2026 11:36:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W6gqe5Y+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B73CF1F00935;
+	Fri,  4 Dec 2026 11:36:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384169;
-	bh=Ur0qEjYGS+GpGFvfU3hSzF75jpk6ga4N93NVCA5lp98=;
+	s=korg; t=1796384172;
+	bh=I74+VANWpMDf4qpwZDgUtajSO5fwr+RWWqFt7l4RMRE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TlLhdMGvcORXt3oQ2DVanIGMe3e6KQ0esH8kh8n9im5SMs+BmNLAWU7CacacIWmy1
-	 iaaBf9l9KYVbXVGJL9WDn7wjVJEB/8ajHXhlflF+0DbSRUFvbCvtrlpDQqCqExfBy8
-	 1sNrIQfSORaIG8Ms6Pb+YYcHLpItqueOpUlmzRLc=
+	b=W6gqe5Y+q/32SHUEKu5gyCtJijfA3qgJ8iI/djnUEGT5erSkrrwKu4t5/yv/FRb+0
+	 FNfaTO35crQCek+fh9yFm2zOl7lkSy2Y4kBGUIWHdbhrS8GZ1PRkmfN5ujA8j/kvqj
+	 UA1YjhntPZZv6Otu2ESRyPtOygqO+W94GSvrmf6Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Brajesh Gupta <brajesh.gupta@imgtec.com>,
-	Alessio Belle <alessio.belle@imgtec.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 526/555] drm/imagination: Set scheduler timeout period higher than Firmware timeout
-Date: Fri,  4 Dec 2026 19:09:29 +0900
-Message-ID: <20261204100628.779932125@linuxfoundation.org>
+	Xu Rao <raoxu@uniontech.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.12 527/555] vhost/net: Fix receive queue test in busy poll
+Date: Fri,  4 Dec 2026 19:09:30 +0900
+Message-ID: <20261204100628.813417094@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -62,54 +62,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Brajesh Gupta <brajesh.gupta@imgtec.com>
+From: Xu Rao <raoxu@uniontech.com>
 
-[ Upstream commit 2224d6642136767ec01d146d48ffc881b55b32f7 ]
+commit cdf84b850584574fc81bd80990d3bf1cf81b6a00 upstream.
 
-Firmware schedules workloads on the GPU and tracks progress.
-It is also responsible for detecting any lockup and triggering recovery.
+sock_has_rx_data() returns a positive value when receive data is
+available. For sockets without a peek_len() callback, however, its
+fallback returns skb_queue_empty(), which has the opposite meaning.
 
-Update the GPU scheduler timeout to a reasonably high value to avoid
-premature timeout at the GPU scheduler end.
+An AF_PACKET SOCK_RAW socket is accepted by get_raw_socket() as a
+vhost-net backend, and its socket operations do not provide peek_len().
+With busy polling enabled for this backend, an empty receive queue is
+treated as ready and a nonempty queue as not ready. This can make
+vhost_net_busy_poll() stop polling prematurely or fail to stop for
+queued receive data, and invert its receive-side scheduling decision.
+TUN and TAP backends provide peek_len() and are unaffected.
 
-Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
-Reviewed-by: Alessio Belle <alessio.belle@imgtec.com>
-Link: https://patch.msgid.link/20260729-sched_timeout-v1-1-4adc801b1997@imgtec.com
-Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Negate skb_queue_empty() so the fallback matches the callback and the
+readiness checks in vhost_net_busy_poll().
+
+The issue was found during AI-assisted code review. The helper's
+incorrect result was confirmed on x86_64 running 6.6.0-amd64-desktop
+using a temporary diagnostic module containing the original and fixed
+helpers. An AF_PACKET SOCK_RAW socket, without PACKET_RX_RING, was
+bound to loopback in a private network namespace. Across three cycles
+of sending and receiving a 60-byte frame, the original helper returned
+1 for an empty queue and 0 for a queued frame. The fixed helper returned
+0 and 1 respectively, matching socket readability in all nine checks.
+This tests helper copies on real sockets, not the running vhost-net
+busy-poll path; the vhost-net module was not replaced.
+
+The patched drivers/vhost/net.o was also build-tested on the net tree
+with x86_64 GCC 12.3 and W=1 under allmodconfig and allyesconfig.
+No end-to-end vhost tests or kernel selftests were run.
+
+Fixes: 1576d9860599 ("tun: switch to use skb array for tx")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xu Rao <raoxu@uniontech.com>
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Link: https://patch.msgid.link/1B3A1B72438119BC+20261120033824.681219-1-raoxu@uniontech.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/imagination/pvr_queue.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/vhost/net.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/imagination/pvr_queue.c b/drivers/gpu/drm/imagination/pvr_queue.c
-index b660b85b58fdd..346e9dd7ec5bc 100644
---- a/drivers/gpu/drm/imagination/pvr_queue.c
-+++ b/drivers/gpu/drm/imagination/pvr_queue.c
-@@ -15,6 +15,7 @@
- #include "pvr_rogue_fwif_client.h"
+--- a/drivers/vhost/net.c
++++ b/drivers/vhost/net.c
+@@ -518,7 +518,7 @@ static int sock_has_rx_data(struct socke
+ 	if (sock->ops->peek_len)
+ 		return sock->ops->peek_len(sock);
  
- #define MAX_DEADLINE_MS 30000
-+#define SCHED_TIMEOUT_PERIOD (2 * MAX_DEADLINE_MS)
+-	return skb_queue_empty(&sock->sk->sk_receive_queue);
++	return !skb_queue_empty(&sock->sk->sk_receive_queue);
+ }
  
- #define CTX_COMPUTE_CCCB_SIZE_LOG2 15
- #define CTX_FRAG_CCCB_SIZE_LOG2 15
-@@ -1246,7 +1247,7 @@ struct pvr_queue *pvr_queue_create(struct pvr_context *ctx,
- 		.num_rqs = 1,
- 		.credit_limit = 64 * 1024,
- 		.hang_limit = 1,
--		.timeout = msecs_to_jiffies(500),
-+		.timeout = msecs_to_jiffies(SCHED_TIMEOUT_PERIOD),
- 		.timeout_wq = pvr_dev->sched_wq,
- 		.name = "pvr-queue",
- 		.dev = pvr_dev->base.dev,
--- 
-2.53.0
-
+ static void vhost_net_busy_poll_try_queue(struct vhost_net *net,
 
 
