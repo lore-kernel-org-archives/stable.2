@@ -1,55 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378847;
-	b=OSaBmk8T5TR4jmv+3tmSlSiq8RSKAyNBroMb0CYHUjsOW0Dp+DbJCx/KlBXjJnzRqgVB
-	 NnDRlkxyzQt4LKaGc39ezuDWco4n4xzdDoIKdy8iq0vjqhZe+/amwjqJC4VIhWnpHAeQP
-	 qoQGPN2fsIgu3uYYd1DiMLfFfwThzvnl8B/6seBQcG79VHLWegj13/GbcQ2L4ag3yFMlz
-	 cNIOT8Xi/Jm6tmZveDFE9YAlx25q4GQgXDm+4iLC/gMM+MOm+xYWEzF++x/Yb39uvroQA
-	 pqQeDxZHz8/f0Mtw/+memnUxeOAGsElS8A6q5FdVZWOqyrnZUVpUYWDEf+bMwwVlx6Q==
+	t=1796378889;
+	b=RgTE8Yggo/JXoeAW9wWAXmJeiJcwEZKnsYzkP6A/4HxTi+K7R3QMcT8/X/tE9uZLDRLB
+	 x/c/d4huOi57oxlgnzrniRoSLZTuPqxWMxyKPrnjTS5UMz3Kb+dIuBn1A0VZ/QIKS2A4O
+	 LxIgOZsxksf7oYViIIiq14LPwb6QoBr7UWDHy6vRkqaV5DTVDsq4m9VCMa9iJL65gQcdF
+	 VcLpM/5EQ1Rn6XFdCPkgvWL/7kM2g79CEzlts+txwKAycrMEKOtZdCzj1OyaY7uIUstd7
+	 W6buY+0NZC7W482uJ9d0XjoCS93s7y9RzdEviqbXvtQ4lyO4gSD13BNFs1KjaYJyL9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378847;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bImJ7B+cMozEb7Rygh2iADJmHHW452MeJmhA4Zzb9i0=;
-	b=ykR41kBdF8aR7pGhIyrDnSW1M1Eol2bvCv2WxacKILOjhpkOEu4yddPZqrqw+WvNV2ui
-	 1LhDz1OjWYFQNoxW9D2XickFH0zTM7awwVI1Xbyso1asm/Vpm5US9W/v5bKQqi/RPHb5g
-	 t7TzLosPYwoDMuB3GJuZixs1EJSXUbd57x3KM8Mna4in5uvdnnnyxUBr9XvqzHYLgNAob
-	 g0lYz8AgsjndzlJa/DKRxv16YY1gOvI8V6wBO0PyXyO5p1tiun1GcGYJ8pHHV1j1uGhSV
-	 0C4d95I0yPV/i/la0JqQVXydOshfjpkXxMgCTTCrEMxiWX1Vo5EE6reBW42GzKc1h6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378889;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=MHRx9qp2xjAa/hUt0A4vAd+W0FoMhBwzc/nhoBxVBpY=;
+	b=KqMdDqIh10od3TxMcqY0lpvj4XKCb15iBLZ/KNH2zfgW3Tm/N+bzWyYLiIe3tzlYWpMO
+	 p/h1Rvm6SP5eAJtb3eZAiksIoPAA0JmfMWSHup7FkSAa6uJQRWjAK7iaqaz2xkVOziDME
+	 +VGc54X0F+lLYE9JTG0lO0uRERDoJV6WzI+2YAyriZFB4mliszMNV6m932vLhmJKl1n3r
+	 8Dgf9pxp015R7qZpBJvmGkprDKWes1bINZ5IOYWruhuLCA/BL35pHW4f6AgkdUK/pjY8u
+	 WVGEHGUGWrvIaxdKjW9yiPJPyl3CaK9KfdLSs+vT9MV6+OVTpiA0tlwrdxMow+8WbcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=razTakkm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=h98Kruz1;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98082606A32C;
-	Fri,  4 Dec 2026 10:07:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D16CD606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 10:08:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D16CD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=razTakkm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3BD31F00897;
-	Fri,  4 Dec 2026 10:07:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796378847;
-	bh=bImJ7B+cMozEb7Rygh2iADJmHHW452MeJmhA4Zzb9i0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=razTakkmenE3CF0WtT22ST+5N1F8lAhs9dBEpKwTj4oXYiwaR7bDeLwdSbtq1aHgT
-	 E7x843fwEhsJBpq+puiVaUqXbJ7ykTQ7M4kTteyxk++d4TMzc2PA2oSsgvTE4zo0Gs
-	 Ph3DwqgiIO7Rto0iA82TJ2DYctR93xAfsLwgFDSU=
-Date: Fri, 4 Dec 2026 19:07:09 +0900
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Jiri Slaby <jirislaby@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>,
-	Vinod Koul <vkoul@kernel.org>, Andy Shevchenko <andy@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Raul E Rangel <rrangel@chromium.org>, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] serial: 8250_mid: lock RX DMA timeout flushing
-Message-ID: <2026120446-unmanaged-divinely-cd16@gregkh>
-References: <20261204-submit-serial-8250-mid-rx-lock-v1-v2-1-7c773895f58d@gmail.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=h98Kruz1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=MHRx9qp2xjAa/hUt0A4vAd+W0FoMhBwzc/nhoBxVBpY=;
+	b=h98Kruz19WCTe73W6p4xJ/akq08dES8/o1F4h/rkIr0oyw+poHqjFScZTWrxRL
+	RkBds9g/FgR0Xj+eQqIhyFPMznitK1/gh5w6OeEYSGO6LYkBuEtdjrFQ1JZXF9ek
+	ndm6VxHZ/21fpE33NnepvsskFfI3McI5VwB4P2ZRdTqAQ=
+Received: from [IPV6:2409:8900:1fc7:c434:7504:5cc7:aed1:e845] (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wBXzqH3kBJrVCw1MA--.45359S2;
+	Fri, 04 Dec 2026 18:07:52 +0800 (CST)
+Message-ID: <925a6d75-9137-4825-86a4-1e103351fc1d@163.com>
+Date: Fri, 4 Dec 2026 18:07:51 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,29 +54,75 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-submit-serial-8250-mid-rx-lock-v1-v2-1-7c773895f58d@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/4] ntfs: stop processing after a decompression failure
+To: Hyunchul Lee <hyc.lee@gmail.com>, Namjae Jeon <linkinjeon@kernel.org>
+Cc: Baolin Liu <liubaolin@kylinos.cn>, ntfs@lists.linux.dev,
+ stable@vger.kernel.org
+References: <20261204055442.3619912-1-hyc.lee@gmail.com>
+ <20261204055442.3619912-2-hyc.lee@gmail.com>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261204055442.3619912-2-hyc.lee@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wBXzqH3kBJrVCw1MA--.45359S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uw4xKrW5Gr17tF4kKr1kGrg_yoW8Zr1Upr
+	ZrCrWvyr4kW347Kan7KrsakFyxZ34rGayUGr1jgw13Aa45JFn3Kr95tw1vgFWvyFZ5ta1D
+	ZF4DWrWDJw4YqFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U2iiDUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6RjBjGsSkPiMaAAA3J
 
-<snip>
 
-Wait, why are you sending multiple patches for 8250 that are NOT in a
-series?  What order are you expecting me to apply these in?
 
-Here's how they look in my mbox:
+在 2026/12/4 13:54, Hyunchul Lee 写道:
+> After a decompression failure, ntfs_read_compressed_block() logged
+> "Skipping this compression block." and continued to the next block
+> with "if (nr_cbs) goto do_next_cb;" using the callee-updated
+> cur_page/cur_ofs. These describe the failure point inside the failed
+> block, not the next block's own start, so every remaining block would
+> be processed shifted backward and the unwritten tail of the failed
+> block would never be filled.
+> 
+> With cb_size < PAGE_SIZE, the only case with more than one block, the
+> whole read covers the single page containing the failed block, so the
+> page can never complete and processing the rest is wasted work.
+> 
+> Stop the read (nr_cbs = 0), let the existing release loop free the
+> unfinished pages, and return the decompression error. This also
+> stops the read for any error exit that may be added to
+> ntfs_decompress() in the future.
+> 
+> Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hyunchul Lee <hyc.lee@gmail.com>
+> ---
+>   fs/ntfs/compress.c | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
+> index 86381ca2b878..eb2538b4c713 100644
+> --- a/fs/ntfs/compress.c
+> +++ b/fs/ntfs/compress.c
+> @@ -804,7 +804,7 @@ int ntfs_read_compressed_block(struct folio *folio)
+>   		 */
+>   		if (err) {
+>   			ntfs_error(vol->sb,
+> -				"ntfs_decompress() failed in inode 0x%llx with error code %i. Skipping this compression block.",
+> +				"ntfs_decompress() failed in inode 0x%llx with error code %i.",
+>   				ni->mft_no, -err);
+>   			/* Release the unfinished pages. */
+>   			for (; prev_cur_page < cur_page; prev_cur_page++) {
+> @@ -817,6 +817,7 @@ int ntfs_read_compressed_block(struct folio *folio)
+>   					pages[prev_cur_page] = NULL;
+>   				}
+>   			}
+> +			nr_cbs = 0;
+>   		}
+>   	}
+>   
 
-   1 N T Dec 04 James Hilliard  (2.4K) [PATCH v2] serial: 8250_mid: lock RX DMA timeout flushing
-   6 N T Dec 04 James Hilliard  (3.5K) [PATCH v2] serial: 8250: release the transmit PM reference on shutdown
-   8 N T Dec 04 James Hilliard  (2.1K) [PATCH v3] serial: 8250: calculate TX length before preparing DMA flow control
-  10 N T Dec 04 James Hilliard  (1.6K) [PATCH v2] serial: 8250: account for partial receive DMA delivery to TTY
-  12 N T Dec 04 James Hilliard  (2.1K) [PATCH v2] serial: 8250: check DMA channel configuration errors
-  13 N T Dec 04 James Hilliard  (7.2K) [PATCH v2] serial: 8250: prevent DMA callbacks from restarting a closing port
-  15 N T Dec 04 James Hilliard  (2.7K) [PATCH v2] serial: 8250: clear RX trigger callbacks when removing a port
-  18 N T Dec 04 James Hilliard  (6.5K) [PATCH v5] serial: 8250_dw: preserve BUSY-safe fractional divisor programming
+Looks good to me.
 
-What's the odds that's the correct order?  (hint, not likely....)
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 
-Please send these as patch series.  Think about the reciever of your
-patches please.
-
-greg k-h
