@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796361766;
-	b=s2KAHM+A3uiPd2TO6aKUg9TlRSMfnIUpyFLVR8IGO5hXFitSt+oNRpp2RUyhhqQLuEnB
-	 n7NhFZkPA2LcGNNdbCCoXC+t5GRRuH1IOYAJUHKQsQb0TC9Z8rRU+IatO2zm1yowijS45
-	 H/P95+i42WLlAHFwSjh6gwWaaLCQnUVpEw7y9B92w1DaMfmz2wiZPU4nkrA8vpVEp8Ygt
-	 Kvo6MpTMwJRpXLo91u3meuJZaUzLjstG2ldcuV3tHpfqu1+XX3CloNZKwrV2IFd4LNZJW
-	 aFHI6HJiCfIdHm/uPnO/PMuC0T2j78aArIFyqJRd2VyrX6lQhyjmJmEfwM8ccv54W6w==
+	t=1796361833;
+	b=yZCgGFgZqT6krFi0km20K2GSk0OMVKDFYgJCVnXpe8P31+AoIxak3kwcehcVtcAVP1xA
+	 H4G79yPV5qxZcyXajtTQN/nBaTiGTZqviLecZzQ4zLpsi3b43no6WQqGHlBjaHic5i9oF
+	 FZ5WQY8YSbuCSkZgFn6pupN4ftCAyymF0N+W/tjvrGhdplWzPOSxYDyxFRQ7DVz92f0zN
+	 kKkWGMWnqLNOHbEqTMXfLSWkM+8Dm/kP1Yzg6q0bt7JhsgK80DKla4U8TCCIMQQxg9nUa
+	 V6L7Tq6JzCH8MQlAjgfwgMmRpI6vNjbMHEQsDAZ9PlZ/ScK+Goczg+jlwXJbCDjstAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796361766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796361833;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=4dxdP/sxwWRQ+sJUEg6iE2SbXv2f511R1edopodqrbs=;
-	b=aZTd/LkOg1qYGho1/FwkbbgzEsD/w+o0G3AEnXXx/oAPSnB9bq1tH3ZO//UTsx5ayF8M
-	 PsuW3czUsc1xlw8jFzk4b2ksDAFNulihwQ0BDu7N8S2u+w3tB1d79ASe+y+M54AFDc4+l
-	 HH9f+KZ3jjOfwb8yVbr69nHe4dy29DvEYiTrdnx/VOVqYbOBocbZHdBPSA2GRWQbNQJqK
-	 PjzOf6YndNae3bZOI4PKQp/aTNZ6XU60MUenp5C+Zvy60LHpat3SL3umjfInDL633BFTq
-	 TIgnXKjAbfQfmAfwBZGBF2CEv1S+K1SlG6QjgtgZc2+j3YHNED+VfwDW/bkAw32ZMfw==
+	bh=rPlfzNw4Y1uQ5zSJQGe2i+hp9+sxLfWoPSh/Nx9iA3E=;
+	b=ucl2uuLVQfAiWLVyJGxftkw4/qHM/k55a+bZkrSo4f0yHU6T+vyElw9J+GMXdc13Dv2F
+	 2S4GUotEWmSEH/PbPTek7rloq/wapStVSmMGMO8g3xQ4cX626X0FIi8M+WcFAZlCBcCsd
+	 l4KJzPi6sk8IQYMGCBmw7Wee1EdV771VoJ+Y5+T972vjkCDRLhIt5IeFKfWOHJDJ5uadJ
+	 QMsw2jWm0sdZ3b8XgoV8WgbqKYcH3ruSiLBoMoXwTy0U7CtGehXt2IUDmmzN16tGA+0Wd
+	 QXOdkxYC39D1PlS9TOYzIGZw7Lrfpeh4P8uGMMTl3IVo9/qTG8Ftb20ta6f/qH3G7Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DehtX8K7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9T0zQY9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0158606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 05:22:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C46606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 05:23:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DehtX8K7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733C01F000CE;
-	Fri,  4 Dec 2026 05:22:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9T0zQY9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E570C1F000C2;
+	Fri,  4 Dec 2026 05:23:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796361766;
-	bh=4dxdP/sxwWRQ+sJUEg6iE2SbXv2f511R1edopodqrbs=;
+	s=k20260515; t=1796361832;
+	bh=rPlfzNw4Y1uQ5zSJQGe2i+hp9+sxLfWoPSh/Nx9iA3E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DehtX8K7uG0b6CcOI706JvbdG83mFnsjHdfnqwL5KwuCpwWztTQy5it5urmgZ4Ugk
-	 Sl1abDoAoAMuAhuO7WFUvAuPkjNs2oc67Mmnx1LYXQRrWYDgZejCR37ualu0ikinIg
-	 ljEHy+Vlo8LczUVFq80oj82WBB/ETjGoCxYFo38yElPLOMbjOi2hkRjdwDPyPK+r5w
-	 LDIZ+TbKBEFbtXbl6ogfcpFM1al0snLJl4vcx3fDZcAQrk6GIC3E8kbFux71bSk5sU
-	 a5eMFLUHt87U7LN/zfBv2/AqKWg9IKi8czY9w73/6N+kreqHYaAIYaasRPqyfVZFNJ
-	 +IK7376H5BIFA==
+	b=l9T0zQY9/6mOF36kp8rHBfyYmzMDD8/afGCDWW6QbsZh3BNG2vSDLMGkJ4Ts8aoEk
+	 ZqKO+mp3uOIZzUBzGZMGMuHySOFs+Ox/KZCWsP6IYYok+CLE/KHK3q1ah9MISeUW0+
+	 9OQlc0jt7qscNzav3A2cN0UXyM1NX7V5wF9byir9Hp3+K6OWoCxpBsq+MIAjPRw/qH
+	 F6Ln0wnpY4/LHKTg4b9A24oMt1XVFffbCkWurDWnWm4gtRbH8V7DN2kFtaigWD+9u4
+	 4hqBWVpEC09o6r2LygJJIJFkpgoN2kld9D10wIUNXQXLpDN1x4ZRt7Z9FZNksK5osm
+	 Q+h4yy97J/2mw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Stanley Jhu <stanleyjhu@google.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Peter Wang <peter.wang@mediatek.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: Shyam Prasad N <sprasad@microsoft.com>,
+	David Howells <dhowells@redhat.com>,
+	Steve French <stfrench@microsoft.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 2/2] scsi: ufs: sysfs: Propagate runtime PM resume errors
-Date: Fri,  4 Dec 2026 00:22:43 -0500
-Message-ID: <20261204052236.2756612-2-sashal@kernel.org>
+Subject: [PATCH 6.18.y 1/2] cifs: make retry logic in read/write path consistent with other paths
+Date: Fri,  4 Dec 2026 00:23:49 -0500
+Message-ID: <20261204052328.2761609-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204052236.2756612-1-sashal@kernel.org>
-References: <2026120249-algorithm-antitrust-2c17@gregkh>
- <20261204052236.2756612-1-sashal@kernel.org>
+In-Reply-To: <2026120211-barge-cope-7560@gregkh>
+References: <2026120211-barge-cope-7560@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,220 +62,216 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Stanley Jhu <stanleyjhu@google.com>
+From: Shyam Prasad N <sprasad@microsoft.com>
 
-[ Upstream commit 93891d1c486efcef2267c32e6e73ca2fd243704e ]
+[ Upstream commit 2c1238a7477a2e76a49161937fc20a04c74dbd76 ]
 
-All 14 ufshcd_rpm_get_sync() callers in ufs-sysfs.c resume the UFS device
-W-LUN and ignore the return value. For example, for a UFS descriptor read:
+Today in most other code paths in cifs.ko, the decision of whether
+to retry a command depends on two mount options: retrans and hard.
+However, the read/write code paths diverged from this and would only
+retry if the error returned was -EAGAIN. However, there are other
+replayable errors in cifs.ko, for which is_replayable_errors helper
+was written. This change makes read/write codepaths consistent with
+other code-paths.
 
- 1. The W-LUN is runtime suspended.
- 2. User space reads a UFS descriptor attribute in sysfs.
- 3. ufs_sysfs_read_desc_param() calls ufshcd_rpm_get_sync().
- 4. The W-LUN runtime resume fails and the W-LUN stays suspended.
- 5. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
- 6. ufs_sysfs_read_desc_param() sends a query UPIU while the W-LUN is
-    still suspended.
+This change also does the following:
+1. The SMB2 read/write code diverged significantly (presumably since
+they were changed during netfs refactor at different times). This
+changes the response verification logic to be consistent.
+2. Moves the netfs tracepoints to slightly different locations in order
+to make debugging easier.
 
-The other sysfs callers follow the same sequence. They send other query
-UPIUs, or read a host register in ufshcd_read_hci_reg().
-
-Switch all 14 sysfs callers to ufshcd_rpm_resume_and_get() and return the
-error after releasing any held buffer and hba->host_sem.
-
-Fixes: aef80fd1da32 ("scsi: ufs: sysfs: Resume the proper SCSI device")
-Fixes: b9d104465a6c ("scsi: ufs: Prepare to add HCI capabilities sysfs")
-Fixes: 600edc6620a4 ("scsi: ufs: sysfs: Make max_number_of_rtt read-write")
-Fixes: 6c4148ce7cc1 ("scsi: ufs: wb: Add explicit flush sysfs attribute")
-Fixes: 500d4b742e0c ("scsi: ufs: core: Add WB buffer resize support")
-Fixes: ae7795a8c258 ("scsi: ufs: core: Add HID support")
-Fixes: 1fd2e77b8897 ("scsi: ufs: core: Add device level exception support")
-Cc: stable@vger.kernel.org # needs "scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper"
-Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
-Link: https://patch.msgid.link/20261029040003.2100003-4-stanleyjhu@google.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Cc: David Howells <dhowells@redhat.com>
+Signed-off-by: Shyam Prasad N <sprasad@microsoft.com>
+Signed-off-by: Steve French <stfrench@microsoft.com>
+Stable-dep-of: f834c81f108f ("smb: client: do not let the server grow a write subrequest")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ufs/core/ufs-sysfs.c | 67 ++++++++++++++++++++++++++++--------
- 1 file changed, 53 insertions(+), 14 deletions(-)
+ fs/smb/client/cifsglob.h |  2 +
+ fs/smb/client/smb2pdu.c  | 79 ++++++++++++++++++++++++++++++++++++----
+ 2 files changed, 74 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/ufs/core/ufs-sysfs.c b/drivers/ufs/core/ufs-sysfs.c
-index c00ae7282fe1f..18433c2050c46 100644
---- a/drivers/ufs/core/ufs-sysfs.c
-+++ b/drivers/ufs/core/ufs-sysfs.c
-@@ -248,13 +248,19 @@ static u32 ufshcd_us_to_ahit(unsigned int timer)
+diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
+index 09a711268b6e2..28570dff312e7 100644
+--- a/fs/smb/client/cifsglob.h
++++ b/fs/smb/client/cifsglob.h
+@@ -1508,6 +1508,8 @@ struct cifs_io_subrequest {
+ 	int				result;
+ 	bool				have_xid;
+ 	bool				replay;
++	unsigned int			retries;	/* number of retries so far */
++	unsigned int			cur_sleep;	/* time to sleep before replay */
+ 	struct kvec			iov[2];
+ 	struct TCP_Server_Info		*server;
+ #ifdef CONFIG_CIFS_SMB_DIRECT
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index 17230f94eea3b..b858eab40732f 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -4683,9 +4683,19 @@ smb2_readv_callback(struct mid_q_entry *mid)
  
- static int ufshcd_read_hci_reg(struct ufs_hba *hba, u32 *val, unsigned int reg)
- {
-+	int ret;
+ 			iov_iter_truncate(&rqst.rq_iter, rdata->got_bytes);
+ 			rc = smb2_verify_signature(&rqst, server);
+-			if (rc)
++			if (rc) {
+ 				cifs_tcon_dbg(VFS, "SMB signature verification returned error = %d\n",
+-					 rc);
++					      rc);
++				rdata->subreq.error = rc;
++				rdata->result = rc;
 +
- 	down(&hba->host_sem);
- 	if (!ufshcd_is_user_access_allowed(hba)) {
- 		up(&hba->host_sem);
- 		return -EBUSY;
++				if (is_replayable_error(rc)) {
++					trace_netfs_sreq(&rdata->subreq, netfs_sreq_trace_io_retry_needed);
++					__set_bit(NETFS_SREQ_NEED_RETRY, &rdata->subreq.flags);
++				} else
++					trace_netfs_sreq(&rdata->subreq, netfs_sreq_trace_io_bad);
++			} else
++				trace_netfs_sreq(&rdata->subreq, netfs_sreq_trace_io_progress);
+ 		}
+ 		/* FIXME: should this be counted toward the initiating task? */
+ 		task_io_account_read(rdata->got_bytes);
+@@ -4766,6 +4776,14 @@ smb2_readv_callback(struct mid_q_entry *mid)
+ 		if (rdata->got_bytes)
+ 			__set_bit(NETFS_SREQ_MADE_PROGRESS, &rdata->subreq.flags);
  	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret) {
-+		up(&hba->host_sem);
-+		return ret;
-+	}
- 	ufshcd_hold(hba);
- 	*val = ufshcd_readl(hba, reg);
- 	ufshcd_release(hba);
-@@ -348,7 +354,9 @@ static ssize_t wb_on_store(struct device *dev, struct device_attribute *attr,
- 		goto out;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	res = ufshcd_rpm_resume_and_get(hba);
-+	if (res)
++
++	/* see if we need to retry */
++	if (is_replayable_error(rdata->result) &&
++	    smb2_should_replay(tcon,
++			       &rdata->retries,
++			       &rdata->cur_sleep))
++		rdata->replay = true;
++
+ 	trace_smb3_rw_credits(rreq_debug_id, subreq_debug_index, rdata->credits.value,
+ 			      server->credits, server->in_flight,
+ 			      0, cifs_trace_rw_credits_read_response_clear);
+@@ -4814,7 +4832,7 @@ smb2_async_readv(struct cifs_io_subrequest *rdata)
+ 	rc = smb2_new_read_req(
+ 		(void **) &buf, &total_len, &io_parms, rdata, 0, 0);
+ 	if (rc)
+-		return rc;
 +		goto out;
- 	res = ufshcd_wb_toggle(hba, wb_enable);
- 	ufshcd_rpm_put_sync(hba);
+ 
+ 	if (smb3_encryption_required(io_parms.tcon))
+ 		flags |= CIFS_TRANSFORM_REQ;
+@@ -4826,6 +4844,13 @@ smb2_async_readv(struct cifs_io_subrequest *rdata)
+ 
+ 	shdr = (struct smb2_hdr *)buf;
+ 
++	if (rdata->replay) {
++		/* Back-off before retry */
++		if (rdata->cur_sleep)
++			msleep(rdata->cur_sleep);
++		smb2_set_replay(server, &rqst);
++	}
++
+ 	if (rdata->credits.value > 0) {
+ 		shdr->CreditCharge = cpu_to_le16(DIV_ROUND_UP(io_parms.length,
+ 						SMB2_MAX_BUFFER_SIZE));
+@@ -4861,6 +4886,17 @@ smb2_async_readv(struct cifs_io_subrequest *rdata)
+ 
+ async_readv_out:
+ 	cifs_small_buf_release(buf);
++
++out:
++	/* if the send error is retryable, let netfs know about it */
++	if (is_replayable_error(rc) &&
++	    smb2_should_replay(tcon,
++			       &rdata->retries,
++			       &rdata->cur_sleep)) {
++		trace_netfs_sreq(&rdata->subreq, netfs_sreq_trace_io_retry_needed);
++		__set_bit(NETFS_SREQ_NEED_RETRY, &rdata->subreq.flags);
++	}
++
+ 	return rc;
+ }
+ 
+@@ -4995,14 +5031,20 @@ smb2_writev_callback(struct mid_q_entry *mid)
+ 
+ 	switch (mid->mid_state) {
+ 	case MID_RESPONSE_RECEIVED:
+-		trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_progress);
+ 		credits.value = le16_to_cpu(rsp->hdr.CreditRequest);
+ 		credits.instance = server->reconnect_instance;
+ 		result = smb2_check_receive(mid, server, 0);
+ 		if (result != 0) {
+-			trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_bad);
++			if (is_replayable_error(result)) {
++				trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_retry_needed);
++				__set_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags);
++			} else {
++				wdata->subreq.error = result;
++				trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_bad);
++			}
+ 			break;
+ 		}
++		trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_progress);
+ 
+ 		written = le32_to_cpu(rsp->DataLength);
+ 		/*
+@@ -5017,7 +5059,7 @@ smb2_writev_callback(struct mid_q_entry *mid)
+ 		cifs_stats_bytes_written(tcon, written);
+ 
+ 		if (written < wdata->subreq.len) {
+-			wdata->result = -ENOSPC;
++			result = -ENOSPC;
+ 		} else if (written > 0) {
+ 			wdata->subreq.len = written;
+ 			__set_bit(NETFS_SREQ_MADE_PROGRESS, &wdata->subreq.flags);
+@@ -5058,6 +5100,7 @@ smb2_writev_callback(struct mid_q_entry *mid)
+ 	}
+ #endif
+ 	if (result) {
++		wdata->result = result;
+ 		cifs_stats_fail_inc(tcon, SMB2_WRITE_HE);
+ 		trace_smb3_write_err(wdata->rreq->debug_id,
+ 				     wdata->subreq.debug_index,
+@@ -5080,6 +5123,14 @@ smb2_writev_callback(struct mid_q_entry *mid)
+ 			      server->credits, server->in_flight,
+ 			      0, cifs_trace_rw_credits_write_response_clear);
+ 	wdata->credits.value = 0;
++
++	/* see if we need to retry */
++	if (is_replayable_error(wdata->result) &&
++	    smb2_should_replay(tcon,
++			       &wdata->retries,
++			       &wdata->cur_sleep))
++		wdata->replay = true;
++
+ 	cifs_write_subrequest_terminated(wdata, result ?: written);
+ 	release_mid(mid);
+ 	trace_smb3_rw_credits(rreq_debug_id, subreq_debug_index, 0,
+@@ -5198,8 +5249,12 @@ smb2_async_writev(struct cifs_io_subrequest *wdata)
+ 	}
+ #endif
+ 
+-	if (wdata->subreq.retry_count > 0)
++	if (wdata->replay) {
++		/* Back-off before retry */
++		if (wdata->cur_sleep)
++			msleep(wdata->cur_sleep);
+ 		smb2_set_replay(server, &rqst);
++	}
+ 
+ 	cifs_dbg(FYI, "async write at %llu %u bytes iter=%zx\n",
+ 		 io_parms->offset, io_parms->length, iov_iter_count(&wdata->subreq.io_iter));
+@@ -5245,6 +5300,16 @@ smb2_async_writev(struct cifs_io_subrequest *wdata)
+ async_writev_out:
+ 	cifs_small_buf_release(req);
  out:
-@@ -419,7 +427,9 @@ static ssize_t enable_wb_buf_flush_store(struct device *dev,
- 		goto out;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	res = ufshcd_rpm_resume_and_get(hba);
-+	if (res)
-+		goto out;
- 	res = ufshcd_wb_toggle_buf_flush(hba, enable_wb_buf_flush);
- 	ufshcd_rpm_put_sync(hba);
- 
-@@ -488,7 +498,9 @@ static ssize_t wb_resize_enable_store(struct device *dev,
- 		goto out;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	res = ufshcd_rpm_resume_and_get(hba);
-+	if (res)
-+		goto out;
- 	res = ufshcd_wb_set_resize_en(hba, mode);
- 	ufshcd_rpm_put_sync(hba);
- 
-@@ -596,7 +608,9 @@ static ssize_t device_lvl_exception_id_show(struct device *dev,
- 	if (hba->dev_info.wspecversion < 0x410)
- 		return -EOPNOTSUPP;
- 
--	ufshcd_rpm_get_sync(hba);
-+	err = ufshcd_rpm_resume_and_get(hba);
-+	if (err)
-+		return err;
- 	err = ufshcd_query_attr_qword(hba, UPIU_QUERY_OPCODE_READ_ATTR,
- 				      QUERY_ATTR_IDN_DEV_LVL_EXCEPTION_ID,
- 				      0, 0, &exception_id);
-@@ -1069,7 +1083,9 @@ static ssize_t ufs_sysfs_read_desc_param(struct ufs_hba *hba,
- 		goto out;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret)
-+		goto out;
- 	ret = ufshcd_read_desc_param(hba, desc_id, desc_index,
- 				param_offset, desc_buf, param_size);
- 	ufshcd_rpm_put_sync(hba);
-@@ -1450,7 +1466,12 @@ static ssize_t _name##_show(struct device *dev,				\
- 		up(&hba->host_sem);					\
- 		return -ENOMEM;						\
- 	}								\
--	ufshcd_rpm_get_sync(hba);					\
-+	ret = ufshcd_rpm_resume_and_get(hba);				\
-+	if (ret) {							\
-+		kfree(desc_buf);					\
-+		up(&hba->host_sem);					\
-+		return ret;						\
-+	}								\
- 	ret = ufshcd_query_descriptor_retry(hba,			\
- 		UPIU_QUERY_OPCODE_READ_DESC, QUERY_DESC_IDN_DEVICE,	\
- 		0, 0, desc_buf, &desc_len);				\
-@@ -1516,7 +1537,9 @@ static ssize_t _name##_show(struct device *dev,				\
- 	}								\
- 	if (ufshcd_is_wb_flags(QUERY_FLAG_IDN##_uname))			\
- 		index = ufshcd_wb_get_query_index(hba);			\
--	ufshcd_rpm_get_sync(hba);					\
-+	ret = ufshcd_rpm_resume_and_get(hba);				\
-+	if (ret)							\
-+		goto out;						\
- 	ret = ufshcd_query_flag(hba, UPIU_QUERY_OPCODE_READ_FLAG,	\
- 		QUERY_FLAG_IDN##_uname, index, &flag);			\
- 	ufshcd_rpm_put_sync(hba);					\
-@@ -1576,7 +1599,9 @@ static ssize_t max_number_of_rtt_show(struct device *dev,
- 		return -EBUSY;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret)
-+		goto out;
- 	ret = ufshcd_query_attr(hba, UPIU_QUERY_OPCODE_READ_ATTR,
- 		QUERY_ATTR_IDN_MAX_NUM_OF_RTT, 0, 0, &rtt);
- 	ufshcd_rpm_put_sync(hba);
-@@ -1616,7 +1641,9 @@ static ssize_t max_number_of_rtt_store(struct device *dev,
- 		goto out;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret)
-+		goto out;
- 
- 	memflags = memalloc_noio_save();
- 	shost_for_each_device(sdev, hba->host)
-@@ -1668,7 +1695,11 @@ static int wb_read_resize_attrs(struct ufs_hba *hba,
- 	}
- 
- 	index = ufshcd_wb_get_query_index(hba);
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret) {
-+		up(&hba->host_sem);
-+		return ret;
++	/* if the send error is retryable, let netfs know about it */
++	if (is_replayable_error(rc) &&
++	    smb2_should_replay(tcon,
++			       &wdata->retries,
++			       &wdata->cur_sleep)) {
++		wdata->replay = true;
++		trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_retry_needed);
++		__set_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags);
 +	}
- 	ret = ufshcd_query_attr(hba, UPIU_QUERY_OPCODE_READ_ATTR,
- 			idn, index, 0, attr_val);
- 	ufshcd_rpm_put_sync(hba);
-@@ -1728,7 +1759,9 @@ static ssize_t _name##_show(struct device *dev,				\
- 	}								\
- 	if (ufshcd_is_wb_attrs(QUERY_ATTR_IDN##_uname))			\
- 		index = ufshcd_wb_get_query_index(hba);			\
--	ufshcd_rpm_get_sync(hba);					\
-+	ret = ufshcd_rpm_resume_and_get(hba);				\
-+	if (ret)							\
-+		goto out;						\
- 	if (ufshcd_is_qword_attr(QUERY_ATTR_IDN##_uname))		\
- 		ret = ufshcd_query_attr_qword(hba,			\
- 			UPIU_QUERY_OPCODE_READ_ATTR,			\
-@@ -1816,7 +1849,11 @@ static int hid_query_attr(struct ufs_hba *hba, enum query_opcode opcode,
- 		return -EBUSY;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret) {
-+		up(&hba->host_sem);
-+		return ret;
-+	}
- 	ret = ufshcd_query_attr(hba, opcode, idn, 0, 0, attr_val);
- 	ufshcd_rpm_put_sync(hba);
- 
-@@ -2085,7 +2122,9 @@ static ssize_t dyn_cap_needed_attribute_show(struct device *dev,
- 		goto out;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret)
-+		goto out;
- 	ret = ufshcd_query_attr(hba, UPIU_QUERY_OPCODE_READ_ATTR,
- 		QUERY_ATTR_IDN_DYN_CAP_NEEDED, lun, 0, &value);
- 	ufshcd_rpm_put_sync(hba);
++
+ 	if (rc) {
+ 		trace_smb3_rw_credits(wdata->rreq->debug_id,
+ 				      wdata->subreq.debug_index,
 -- 
 2.53.0
 
