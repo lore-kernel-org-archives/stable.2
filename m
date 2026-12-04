@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796389444;
-	b=l6XwyuGeMbLbi8WnAoP53sePrbLGdaJJGepQmsG03jZq1FOcdD4CJaSrRoG2WXA/5tkY
-	 ZSgcHPUcPome7eVrH6deO6kgUHV+iCRUA/ROXJ/ESMqV6ERlLGoz4Getpp9MFgE/bFb/o
-	 6/40DtNU9Qf1VGUjev/pL7cx/Iomeqio9FFZh9xugTL24tWHMA77WQjcygLdenvTEmMvP
-	 bnfV7D5E8GYgnumB+nfY2OjgHergolzyROzvF6cig6NG9jnt48LZYHjuF8NCTbzx6HUsJ
-	 ZxNC6A2CR6+2DiYTHQkBWMEiiKrwww8mXnKKKrKhRELbGnhLNzv29Hfn7FK6mNkbwzg==
+	b=meAS0KRdGg962/5Z/dOIDYRrB2lCPqn6MytdT59cr/kJGB1yzb79FFtmq+r3yXg5DCcj
+	 hl3YJqpLOq8eL2OMJ70LRsguGUPQHYr+O4p6RUZpBv9MwiLJntmur0HSx5qagnHLKt9KV
+	 v/4TKWQ1YXQKeC46GEgyaMcGU/BEsr6S0wDMnOY60FtPqNT2LgSQTejJ3NMsTB/cS+zii
+	 8YX8AAi3U3ilHgof2TA5+R0MkUn6BvbGDyomsfOG4ppF9O3LaZ9GDkrDetMOjkPNfZ7Nn
+	 1jPQM0Xs9yacQMlL2Y2FKRzDraTCtD8t16iFZvM9560jyQGiErbLOnRnAEWObX7j8iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796389444;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+7tdokYJ4ihGGwM1h0hG7BoPFR4pQ4zJwfg1ulsFrco=;
-	b=j4/0LfUK5n6P8Il/jaRKeyTCThX/bTa5IfSZESNL5lQJZZhqwqmYuirKmpTqXCKMH+l1
-	 6jt4PZVztMAJ0WUuBFxcjlIUAE1SOF+IpZEycuWdPGM7Ou2/5+IQnFgzKpXudC743Q3LQ
-	 9cg6lNhmKBWhq/LwoAUoHT0v9sdx4+pppN00OYYUAWTzI/FKyO4pwnrV+UIxhE+oN0I3I
-	 yd9iO6vZ/GckNgzXh3PuPj8IVcuVmLE25NFqYuZjoPW+ncQkbKxCokwlOe+hRGivZA/4I
-	 y83zIlXCjdrSuIzN97axiZZ2D4RhbxKTguK1tPCdorNYTUbXYgushQCBTVtuYes3RRQ==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=z+9mXPBUEAz/HUjKi1YS9inN4ojJIXhG4sxN9p+oHiw=;
+	b=TAMkJeqUVMsBpk6HlulNwnKVIxGK15y5EWBg10oSvKBxePj6akAH307ldtWBDf8olsZL
+	 Orb1SC0RizHuydrsTI+c1AbHGaumEO/MltVBYj5+jodXpIG+ohIEXAx94raJINm1m89tM
+	 1IONGdUxY4ruXJe97E1a3bbPhuM2zTNTmxtzwqvACu8VWyZhfLCIMu4MXaF/4iyXCIpgE
+	 5+ozftsZ8kDvfkR4Edfee1Z1aNhaVWaPpdnl7N7nJuje8b2GoTHz8IiH7Wi+KhoT5Ot/9
+	 XJpxbaDfWe4pjj11x6Yr0zJgpeH5/SkopvULu5BJWx/Ka6Jf3RUYGIOsjKriOAhFGeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkketZfp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=guetl8Bu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6110D606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 13:04:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6630606A330;
+	Fri,  4 Dec 2026 13:04:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkketZfp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8449F1F00934;
-	Fri,  4 Dec 2026 13:04:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389444;
-	bh=+7tdokYJ4ihGGwM1h0hG7BoPFR4pQ4zJwfg1ulsFrco=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=guetl8Bu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 256621F00A02;
+	Fri,  4 Dec 2026 13:04:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796389444;
+	bh=z+9mXPBUEAz/HUjKi1YS9inN4ojJIXhG4sxN9p+oHiw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KkketZfp92oSEUpUxr8SWLxCFqAQm0JGBytirV/4x0PaT0av5aHQriZPYPzTZZDhx
-	 pVrEelXHii0/CZfpt1TmO1jC56NMLz2PD7BbJrxAoOonPg2m5fyY+dSTuf/3Jsin1i
-	 lS5xDKelb2eIvligR0ivN9RiqplUV7g1/Rfz3/sZtTX6x3Dy1us0djxSJOAF37DP4x
-	 AXb7IttDOHgvRqBY+6BplMJ/Hz2uvET+qptHp7+hfbdLBKEUFAsoQKVA1FJ9Br2wHF
-	 F4NZQpb+jsHBI/PsNufxgKkyi6Gdn13EWE2suGvidGnHRqZxiMITH7zCJi8RKsRsF5
-	 4sjgYDTTR3dnw==
-From: Sasha Levin <sashal@kernel.org>
+	b=guetl8BuCoLFa+8FXFzxXNDFnbUjBM5d8//FTeI8aPXuQXp1SBqD+f7drJZnMVUV7
+	 /+TpQuafCEO5amZPwZRypBvWEK+MUonLqtlgrLnGqwrylX4aZujnwkaNK3PkpRwWrv
+	 j83PZn5SJFb7cbdI/uvpbTEHDv38BwgXLHcdDjXA=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Parmjot Singh <parmjotsinghrobot@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] ALSA: hda/realtek: Enable mute LEDs on HP Envy x360 15-ew0xxx
-Date: Fri,  4 Dec 2026 08:04:02 -0500
-Message-ID: <20261204130355.3104413-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120304-subfloor-volley-db26@gregkh>
-References: <2026120304-subfloor-volley-db26@gregkh>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Adrian Schlegel <me@adrianschlegel.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	Qiuxu Zhuo <qzhuo@nvidia.com>,
+	Tony Luck <tony.luck@intel.com>,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
+	Sohil Mehta <sohil.mehta@intel.com>,
+	stable@kernel.org
+Subject: [PATCH 6.1 0994/1059] x86/mce: Do not treat cache hierarchy errors as memory errors
+Date: Fri,  4 Dec 2026 19:08:45 +0900
+Message-ID: <20261204100709.743727081@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,47 +68,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Parmjot Singh <parmjotsinghrobot@gmail.com>
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 2c2f36d275fefdea7e1dfc251b4fee246298dedc ]
+------------------
 
-The HP ENVY x360 2-in-1 Laptop 15-ew0xxx (103c:8a2a) has speaker and
-mic mute LEDs that are left unconfigured by the existing two-amplifier
-quirk. On its ALC245 codec the speaker LED uses coefficient 0x0b bits
-3:2 and the mic LED uses active-low GPIO 2.
+From: Adrian Schlegel <me@adrianschlegel.com>
 
-Select the existing combined CS35L41 I2C and x360 mute LED fixup for
-this board. On an equivalent Arch Linux 7.2.14 backport, both physical
-LEDs responded, both native ALSA LED triggers followed the onboard
-mixer switches, and both CS35L41 amps loaded their protection firmware.
+commit 29b74cf57f432d60da2b79c827f1379125409611 upstream.
 
-Codex helped trace the ALSA LED controls, prepare the change and
-write the commit message. The LEDs were verified on the laptop.
+On Intel and Zhaoxin, mce_is_memory_error() also returns true for cache
+hierarchy errors. All callers expect it to report memory errors only.
 
-Fixes: aa8e3ef4fe53 ("ALSA: hda/realtek: Add quirks for various HP ENVY models")
-Cc: stable@vger.kernel.org
-Signed-off-by: Parmjot Singh <parmjotsinghrobot@gmail.com>
-Link: https://patch.msgid.link/20261122061908.130239-1-parmjotsinghrobot@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+The CEC uses it to count corrected DRAM errors. A corrected cache error only
+names the cache line that was affected, not a faulty DRAM page.  With a faulty
+CPU core, the CEC therefore soft-offlines healthy pages.  On an i9-9900K this
+caused about 500 soft-offline attempts per hour.
+
+Report only memory controller errors on Intel and Zhaoxin, as is already done
+for AMD.
+
+Fixes: fa92c5869426 ("x86, mce: Support memory error recovery for both UCNA and Deferred error in machine_check_poll")
+Signed-off-by: Adrian Schlegel <me@adrianschlegel.com>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Reviewed-by: Qiuxu Zhuo <qzhuo@nvidia.com>
+Reviewed-by: Tony Luck <tony.luck@intel.com>
+Reviewed-by: Yazen Ghannam <yazen.ghannam@amd.com>
+Reviewed-by: Sohil Mehta <sohil.mehta@intel.com>
+Cc: <stable@kernel.org>
+Link: https://patch.msgid.link/20261012193305.38931-1-me@adrianschlegel.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/pci/hda/patch_realtek.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ arch/x86/kernel/cpu/mce/core.c |   18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
-diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index b99b18b4cf82c..2e5e7e647133f 100644
---- a/sound/pci/hda/patch_realtek.c
-+++ b/sound/pci/hda/patch_realtek.c
-@@ -11129,7 +11129,8 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8a26, "HP Victus 16-d1xxx (MB 8A26)", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x8a28, "HP Envy 13", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8a29, "HP Envy 15", ALC287_FIXUP_CS35L41_I2C_2),
--	SND_PCI_QUIRK(0x103c, 0x8a2a, "HP Envy 15", ALC287_FIXUP_CS35L41_I2C_2),
-+	SND_PCI_QUIRK(0x103c, 0x8a2a, "HP ENVY x360 2-in-1 Laptop 15-ew0xxx",
-+		      ALC287_FIXUP_CS35L41_I2C_2_HP_MUTE_LEDS),
- 	SND_PCI_QUIRK(0x103c, 0x8a2b, "HP Envy 15", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8a2c, "HP Envy 16", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8a2d, "HP Envy 16", ALC287_FIXUP_CS35L41_I2C_2),
--- 
-2.53.0
+--- a/arch/x86/kernel/cpu/mce/core.c
++++ b/arch/x86/kernel/cpu/mce/core.c
+@@ -514,21 +514,13 @@ bool mce_is_memory_error(struct mce *m)
+ 	case X86_VENDOR_INTEL:
+ 	case X86_VENDOR_ZHAOXIN:
+ 		/*
+-		 * Intel SDM Volume 3B - 15.9.2 Compound Error Codes
++		 * Intel SDM Volume 3B "Compound Error Codes".
+ 		 *
+-		 * Bit 7 of the MCACOD field of IA32_MCi_STATUS is used for
+-		 * indicating a memory error. Bit 8 is used for indicating a
+-		 * cache hierarchy error. The combination of bit 2 and bit 3
+-		 * is used for indicating a `generic' cache hierarchy error
+-		 * But we can't just blindly check the above bits, because if
+-		 * bit 11 is set, then it is a bus/interconnect error - and
+-		 * either way the above bits just gives more detail on what
+-		 * bus/interconnect error happened. Note that bit 12 can be
+-		 * ignored, as it's the "filter" bit.
++		 * Memory controller errors have an MCACOD of 000F 0000 1MMM CCCC:
++		 * bit 7 set, bits 8-11 and 13-15 clear. Bit 12 is the "filter"
++		 * bit and is ignored.
+ 		 */
+-		return (m->status & 0xef80) == BIT(7) ||
+-		       (m->status & 0xef00) == BIT(8) ||
+-		       (m->status & 0xeffc) == 0xc;
++		return (m->status & 0xef80) == BIT(7);
+ 
+ 	default:
+ 		return false;
+
 
