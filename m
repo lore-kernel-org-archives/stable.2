@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389471;
-	b=TRBDhgvfHWILFJBVuOg/SjGziYr4DUc2K6K/QtngcLN0sSlvr8ucPdvhpVeW3kIO34JE
-	 Cgh46uH0TbiBoLTX+Z6FPFmWFBM+RNazQK/zCBS0BgCS7ulsQB68Z2pBLfzjQclLTyZYc
-	 BgnBICTU8w5nW2qm2OjyaI+EH86R7rrdSHz+dpG03nT80+qG/svKaBS5dFF6ZhVa26Myj
-	 pSZ8Z6feh56/SFsS8m61dZuw/srETNtrcojYlMtY51lkW+Or7hYufGpiO3y/9VZ7yzake
-	 VssN53DmjibgiZSMYAL3uyCO2iYxHW/kods3BjvPgpz4xLPwkGu4aLiJ9teBCxfg5Bw==
+	t=1796389472;
+	b=EjB6QKESxidW20TBZoDpAiZ4UjBKLt7Jqg0n0a49W03pTFPZvqO8tASq0jWM5nVIEaXH
+	 w4visJY51RRO1/ZgTBO2TuHWVqERs6gugssKoQmJwDqIdut+yHpRgpzz9nBXIMIuX6cAh
+	 VPjV+mI1M8YJN50skLpDVWOAjwXO5TSUwyPacF/Jc1RbvSvOhQHB8/EeubX5zTaGfLqh3
+	 PidptOmWFmILELoiFE1JBzS/mL4WXHW1LjoN0Z18Sse8QqviRc3p4gN35QLIedg2ssxsr
+	 e658f3PK8iueNY1txY5S+I6PZqe1oj/VJN0Fsmu9GS5BhJkadjpmIVho0L4PtTSvaaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389472;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=IA1+s8ci/arf8zNUpwWACSK2Jav/OcdRnk2TinsMoRI=;
-	b=4wZSGHf1Cbs5wjhWelSYaJcByLZZ1RM2FwBoN+pmmYQyzvjGZClWYTDSuwYupBPTTpLz
-	 YfosrSxKRslZqEsf5OsTx9ZTT4wNvQJ9DdnGBWYyFRyKHRDxyq0to2bISGsHD2/G/V0BR
-	 4VHuwKgIVMX8CiUvFF5SPCK9CFrxqpY2E9VtP2PzOqTKhR8obX6tXsQQFkIiFDRG4v400
-	 E0/bHgWirmt2N0u/BO4JuB+ujGuR/wkoEoIl2sXJjQAHgxetxudjDyjyikqxe2sNr54TC
-	 YwRpPhjRzfKUwx7sufBBNeMt3gJzhoQhwPUB023cyir87eLuUeeSd2lBtMdoccQC/rg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=2sm4SfyWWybo963WW2epBw1NidmpNnHNk4cAxWDmkno=;
+	b=J/RllvCVtza9zupaR5rWHj45Wanyo71TKw+xZ27QCfv/Wlj69qzL9GUfT1k3bT2AdMqI
+	 IEMy+C7h/Ieg0L+9bydKntx8EsjJz+fUOo/SRrO5+6WiOIE+jeR8Jvr8v5b8lGQnQUzWx
+	 EnR5wkT/bSdIAamtsDnvTOBs/1sgSsAbSZKcdRJxJh8tyaYt/tvkIIPDOOAbePxfvSfB6
+	 5SnuYADDyZqGQjgwk1UY+Gl3Z5i7iYOsfM29E2M2P8gX7aA9OIFOUeXxLiJF7+1bImIYg
+	 YXJfXs7AOJJzR3iuRzZuMHb1KCg3Geo+8UFbE37wKLeCilGKOqPyiGs8FQGSDTUQzXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Msf1MQMj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsWdqo9Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A172606A322;
-	Fri,  4 Dec 2026 13:04:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A21F6606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 13:04:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Msf1MQMj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEAFC1F000C2;
-	Fri,  4 Dec 2026 13:04:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389471;
-	bh=IA1+s8ci/arf8zNUpwWACSK2Jav/OcdRnk2TinsMoRI=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsWdqo9Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7399A1F00936;
+	Fri,  4 Dec 2026 13:04:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796389472;
+	bh=2sm4SfyWWybo963WW2epBw1NidmpNnHNk4cAxWDmkno=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Msf1MQMjFA/eSVBMI5ne1cKTMRwfGZLAbYH6YrxPiV1rBMNl5cHFmhYYBzIjZADgV
-	 P2l3buVOdo0QUagLNWY9FVQlE5AE2UdmvEsi0t63jmX4Ats5xUI6cNw2m0tBZVb2yG
-	 IP/RI+Y5e8keWEryLrJNl/j2v45g4pD01dq5NjI0=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=PsWdqo9YjxjDFFkBmiBpZfiQpHVyi3PZZgfFMhBI/PC5II9OV7+mCzDRBA0kXKux4
+	 9t9N2tPcEDdX0JdA9fGQmRYDa4j6+ORy/Gccsx44brr8bUw4n2UKh0sY2pJwbq6/xH
+	 bPfyjzaREt4nwWeE+KOTMKJguQuJ1VLGB10+vTna19PzRRDjBLaeAsDPusWC5HPZaO
+	 rLxoSMQZ6Y8NwlVQ1HVQPrfKl0cD/RWSN/bJmoUE+nOY6pMP8PQvYuyirNHyBlP586
+	 BFwer9xG72P7Yt0HZZvPlJ/1tXbtLYZ0xMXCikn5UjvTmELNVr5EO6K1QG9HqSI2ZU
+	 tmZJDBatGR4Xg==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Christian Schmidbauer <opensource@grische.xyz>,
+Cc: Arun Iyengar <aiyengar1990@gmail.com>,
 	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.1 1003/1059] net: stmmac: dwmac1000: dont discard frames with only a checksum error
-Date: Fri,  4 Dec 2026 19:08:54 +0900
-Message-ID: <20261204100709.967954933@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
-References: <20261204100643.980430235@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] net: stmmac: drop the rest of the frame when napi_build_skb() fails
+Date: Fri,  4 Dec 2026 08:04:30 -0500
+Message-ID: <20261204130416.3097385-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120213-ocean-armchair-22c4@gregkh>
+References: <2026120213-ocean-armchair-22c4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,77 +62,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-------------------
+[ Upstream commit ece404eac250fc4be7aa4cec82e8c248cca83c28 ]
 
-From: Christian Schmidbauer <opensource@grische.xyz>
+If napi_build_skb() fails on the first buffer of a frame that spans
+several descriptors, stmmac_rx() drops that buffer but goes on with the
+next descriptor of the same frame as if a new frame started there. The
+rest of the frame is then passed up the stack as a frame of its own. A
+frame spans several descriptors when it does not fit in the RX buffers
+of one descriptor.
 
-commit 596c9408682feba536d7f39de97959807eb3ba1c upstream.
+Mark the frame as errored instead, so that its remaining descriptors are
+discarded like those of a frame with a receive error. The frame is
+counted once in rx_dropped and once against the NAPI budget.
 
-On dwmac1000 with enhanced descriptors, the hardware sets the Error
-Summary (ES) bit of the Rx descriptor not only for L2 errors but also
-for an L3/L4 checksum error. enh_desc_get_rx_status() returns
-discard_frame whenever ES is set, and since commit 1b746ce8b397 ("net:
-stmmac: don't overwrite discard_frame status") the checksum status is
-only evaluated for good frames.
+Found while working on the sun8i EMAC jumbo frame series, where frames
+over 2032 bytes span several descriptors. Tested on an Orange Pi Zero2
+(dwmac-sun8i, MTU 4070), w/ jumbo series and error injection.
 
-Return discard_frame only when ES comes with one of the L2 error bits.
-A frame with only a checksum error is then reported as csum_none and
-reaches the stack as CHECKSUM_NONE, so the stack verifies the checksum
-itself. This matches dwmac4, whose Error Summary bit does not cover
-checksum errors.
-
-RDES0 bit 7 is not in the mask, because depending on the core and on
-Rx checksum offload it reports a timestamp, an IP header checksum error
-or a giant frame, and enh_desc_get_rx_status() cannot tell which. In
-threshold Rx mode, a giant frame that fits one buffer therefore reaches
-the stack with a verified FCS.
-
-Also remove the pr_err that enh_desc_get_rx_status() prints when bit 7
-is set. Once the MAC stops dropping checksum-error frames, any host on
-the link can flood the kernel log by sending frames with a bad IPv4
-header checksum.
-
-This prepares for setting DMA_CONTROL_DT, which makes the MAC deliver
-checksum-error frames instead of dropping them in its Rx FIFO.
-
-Fixes: 1b746ce8b397 ("net: stmmac: don't overwrite discard_frame status")
-Cc: <stable@vger.kernel.org> # 6.6.x: ee0aace5f844: net: stmmac: Correctly handle Rx checksum offload errors
-Cc: <stable@vger.kernel.org> # 6.6.x
-Signed-off-by: Christian Schmidbauer <opensource@grische.xyz>
+Fixes: ec222003bd94 ("net: stmmac: Prepare to add Split Header support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Link: https://patch.msgid.link/20261114133640.3285413-3-opensource@grische.xyz
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Link: https://patch.msgid.link/20261113-stmmac-rx-skb-fail-v1-1-fcaae89f2d2c@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Replaced the upstream goto next with count++; continue since this tree has no next: label, and adjusted context for the older napi_alloc_skb() allocation path. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/stmicro/stmmac/enh_desc.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/drivers/net/ethernet/stmicro/stmmac/enh_desc.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/enh_desc.c
-@@ -221,9 +221,6 @@ static int enh_desc_get_rx_status(struct
- 		if (unlikely(rdes0 & RDES0_OVERFLOW_ERROR))
- 			x->rx_gmac_overflow++;
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 6d704f86a8729..48fb226aee3ab 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -5479,7 +5479,7 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 			skb = napi_alloc_skb(&ch->rx_napi, buf1_len);
+ 			if (!skb) {
+ 				rx_dropped++;
+-				count++;
++				error = 1;
+ 				goto drain_data;
+ 			}
  
--		if (unlikely(rdes0 & RDES0_IPC_CSUM_ERROR))
--			pr_err("\tIPC Csum Error/Giant frame\n");
--
- 		if (unlikely(rdes0 & RDES0_COLLISION))
- 			x->rx_collision++;
- 		if (unlikely(rdes0 & RDES0_RECEIVE_WATCHDOG))
-@@ -235,7 +232,10 @@ static int enh_desc_get_rx_status(struct
- 		if (unlikely(rdes0 & RDES0_CRC_ERROR)) {
- 			x->rx_crc_errors++;
- 		}
--		ret = discard_frame;
-+		if (rdes0 & (RDES0_DESCRIPTOR_ERROR | RDES0_OVERFLOW_ERROR |
-+			     RDES0_COLLISION | RDES0_RECEIVE_WATCHDOG |
-+			     RDES0_MII_ERROR | RDES0_CRC_ERROR))
-+			ret = discard_frame;
- 	}
+@@ -5517,8 +5517,10 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ drain_data:
+ 		if (likely(status & rx_not_ls))
+ 			goto read_again;
+-		if (!skb)
++		if (!skb) {
++			count++;
+ 			continue;
++		}
  
- 	/* After a payload csum error, the ES bit is set.
-
+ 		/* Got entire packet into SKB. Finish it. */
+ 
+-- 
+2.53.0
 
