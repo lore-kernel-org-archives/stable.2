@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796362053;
-	b=wvnLidBdkTyphUnD2S7u9xJ+CzIOFmlHIyyzWQzy8+T7nMUN/+OMMffW2lnw0JwSmFZ8
-	 L/BybGkBe1UmM9vcU3E4DvFoOvV1VUGKL3MjSnK3qDiHnHGq8/uwit5x13YBjdMbgQett
-	 aaa6i+uwTBkdltDTlKoBfp+uBfDmkwpcyBa0qYC+nT+W8RxioOdNg391obgoLlL/qugtp
-	 21AVThrlOZQbRZYhT0pskaBLhQ3a2jJglFt/rBEQRENUJabY0qgOcGKoZFg1GWfpAN5vp
-	 bXZlmO6WuqUEtfIfhE0lBrUzflK28OG/yTmUvf1bA8NLfpuGy2bUtvfWrgyDiheRbkQ==
+	t=1796362177;
+	b=t2GO175X3ZOzKi2ZgYtgwCko3m1Ql68/JTKX824CyDHh51KiDW3afoWpy+8JdgU4HMdt
+	 A+0FHrQwiVaqPwu9LsiFzbdNPR5OFeYsAoqT8sTHjDHMmFCujM4WLlDio6sWI0dfSa5eM
+	 FMrM0oMwzUjn9kcoghXjwSWmbCqjKO1mPKCDXGXMVEG9P97DDTDseWl8RxMgthtFUBghM
+	 33REcwY/8HGqraWt4wucbHDl5n/OytLxIrWbDKO5pbVips1soULyrXtrxqv/jMMjMxK8v
+	 +tYIVEhdpRm0mpp/qiFcAHcjrR1ybc7i4/5ylS+AgZeAvYhU9EUwaGZ6zb6DjLVhRsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796362053;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796362177;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XwhuU4VyUNd1hvvqv/VQxE2DSWyaMlm7uwAeIddhFdM=;
-	b=4AzWfocvzACV+u17DARwIphiyA9C3lIrjEXFZTHMjVZ/OTrh1qyOJXX+iexsvpQDgEhW
-	 SHNoYe3cBqfmvh2Wn3DzkGyS+mu9bia3EwMDvv2gsF7DjBcK7MEKJCe+vhb5xW4Zd+YAw
-	 4gFMOOKydjy3fA7tn4ua5sxbzhzR98mbu+UnMuLZqjQ9o5kkOpKaOUlKR7NeVbnsgc2r4
-	 HcjRnRVB/T8A5Q6pzbfo575Vssxf+z7V88IaeX3GosxQyw97r4UqzQF45FHKtfgtc8wph
-	 06qp8N2iwvVRc7QJVX8zIVt8U/GoG5ReHEsfkdcphgjw4uf4Tl7yQiyN/0m91jQGvxA==
+	bh=Wi7keCIcB7xFh5ANPVmJHZOMJ2MGuv13l0OF7EUNIDY=;
+	b=WE9wCSjtbXPmqfp9b89HCwjPAicCyc9R9kBC9aWZSyyDWOjQkqbqAracmFtSzAQPaeGz
+	 bLsFoWQtz8WK+MvdIlAMZnNktkp/4OkfKNmCuRbW16J9ol25FSxSyypLx9ffUzATk5DXR
+	 Pok1DgUTCdhrW3CPAgA6XmZqY8UyUkID8UQF7SSLd1to+9kKfY7E/P0fwMyh4Uniw+Uj9
+	 2r4HdjPtUbdkoOpngJOhEPCjns/4Zc/3gL6484UKCFJ1q2ZAbaXerCkHHSskQcpX29B0K
+	 ga0yOa61nKJqo1TFDdlSb0m4zBApQ+94jIj3/ko7ccVVVTryAmu8Ah3ZwMiH/1RIbIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Br9rZm05;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IEV4/h5O";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E251A606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 05:27:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8245D606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 05:29:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Br9rZm05
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01F061F000C2;
-	Fri,  4 Dec 2026 05:27:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEV4/h5O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73EC41F000C2;
+	Fri,  4 Dec 2026 05:29:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796362052;
-	bh=XwhuU4VyUNd1hvvqv/VQxE2DSWyaMlm7uwAeIddhFdM=;
+	s=k20260515; t=1796362177;
+	bh=Wi7keCIcB7xFh5ANPVmJHZOMJ2MGuv13l0OF7EUNIDY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Br9rZm05FTeEhUzlLztgK/uHsR1dtLBBgyPQ1KT8AFPgiQm+J8Qt9rVauL4eEC1pV
-	 SveYOLxLUxdsVTmM0cZ1j7n8YSm3bBrqhOMoftrUbBZ/wJICfDtPVVny2dknnSpXE/
-	 lz86uQBAo5loefQeAJ9m+DdL87vJkywbJfkrr4g8Fx7PfeMWW481EzG53HS8Xv+X7E
-	 79n+HYwJrlS1ywHw4/CjOPK4wItdKEXUemPVuA6bcmHn3lYJFn8Mdj1Y0ku3g1fZj1
-	 OfbEllDIQv2jOxPD901+row6zSiMHy93hFgqKQmrCX9CCHue9mLa/71TqJCAVZrnRy
-	 WaxYIMdNZAfJA==
+	b=IEV4/h5O6usxnAyooJarZrskcP2PAszziSw0Vhq5l1AYeCzQ1bqk7RP2/Z3HNLAq5
+	 CwA5Apbk7xfeqQGeRxMxca/DgBebxTIudzjcEg75eKwE80uBEM2lEoviWTkiH1PYiM
+	 9Swv1NkM8egaQ4yHdpvP6HUwuDO3yHT0ta0FPEJp6ER1aDRiRE5IyKYCf8BuQ0vu+K
+	 6YDSkYeC3eyEWMkD/8+aFFXue68769POc8SXLHeLNgJoYwug5HHQfsHU7SFJC7oZrK
+	 /wqHluTLWXNaPuTDAjRtkwSsCC+M2wSCqN6YJ9PbNtNK/OMTMRZt4Aq92P2+XIU7P7
+	 OE3ytJuERlSaA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Stanley Jhu <stanleyjhu@google.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Peter Wang <peter.wang@mediatek.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
+	Adam Kim <adamkim@microsoft.com>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] scsi: ufs: sysfs: Propagate runtime PM resume errors
-Date: Fri,  4 Dec 2026 00:27:30 -0500
-Message-ID: <20261204052715.2777616-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y] smb: client: fix busy dentry and inode on unmount from late oplock break
+Date: Fri,  4 Dec 2026 00:29:35 -0500
+Message-ID: <20261204052914.2776433-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120250-embezzle-prankster-12ca@gregkh>
-References: <2026120250-embezzle-prankster-12ca@gregkh>
+In-Reply-To: <2026120234-axis-lining-1251@gregkh>
+References: <2026120234-axis-lining-1251@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,173 +62,139 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Stanley Jhu <stanleyjhu@google.com>
+From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 
-[ Upstream commit 93891d1c486efcef2267c32e6e73ca2fd243704e ]
+[ Upstream commit a10ec8dba77799a0460a4b3dfcac040ac452a325 ]
 
-All 14 ufshcd_rpm_get_sync() callers in ufs-sysfs.c resume the UFS device
-W-LUN and ignore the return value. For example, for a UFS descriptor read:
+During unmount, cifs_kill_sb() flushes cifsoplockd_wq and deferredclose_wq
+before waiting on cifs_sb->outstanding_rreq for in-flight netfs I/O
+requests to finish their cleanup_work in cifs_free_request().
 
- 1. The W-LUN is runtime suspended.
- 2. User space reads a UFS descriptor attribute in sysfs.
- 3. ufs_sysfs_read_desc_param() calls ufshcd_rpm_get_sync().
- 4. The W-LUN runtime resume fails and the W-LUN stays suspended.
- 5. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
- 6. ufs_sysfs_read_desc_param() sends a query UPIU while the W-LUN is
-    still suspended.
+While cifs_kill_sb() is waiting on outstanding_rreq, any cifsFileInfo
+referenced by an in-flight request (req->cfile) still has cfile->count >= 1
+and remains on tcon->openFileList. If the SMB server sends a lease or
+oplock break for that file during this window, the demultiplex thread
+(cifsd) finds cfile on tcon->openFileList and calls
+cifs_queue_oplock_break(cfile), which takes a new reference on cfile and
+queues cfile->oplock_break onto cifsoplockd_wq after cifsoplockd_wq was
+already flushed:
 
-The other sysfs callers follow the same sequence. They send other query
-UPIUs, or read a host register in ufshcd_read_hci_reg().
+  Thread 1 (umount)      Thread 2 (cifsd)       Thread 3 (workers)
+  -----------------      ----------------       ------------------
+  cifs_kill_sb()
+  flush(cifsoplockd_wq)
+  flush(deferredclose_wq)
+  wait(outstanding_rreq)
+    [blocks: rreq == 1]
+                         SMB2 Lease Break
+                         finds cfile on list
+                         cifs_queue_oplock_break()
+                           queue(cifsoplockd_wq)
+                           cifsFileInfo_get(cfile)
+                           [cfile->count: 1 -> 2]
+                                                cifs_oplock_break()
+                                                  ihold(inode)
+                                                cifs_free_request()
+                                                  cifsFileInfo_put()
+                                                  [cfile->count: 2 -> 1]
+                                                  dec(outstanding_rreq)
+    [wakes: rreq == 0]
+  flush(serverclose_wq)
+  flush(fileinfo_put_wq)
+  kill_anon_super(sb)
+    -> generic_shutdown_super()
+       BUG: Dentry still in use (1)
+       VFS: Busy inodes after unmount!
 
-Switch all 14 sysfs callers to ufshcd_rpm_resume_and_get() and return the
-error after releasing any held buffer and hba->host_sem.
+Furthermore, cifs_oplock_break() itself holds the inode via ihold() after
+dropping cfile and may initiate writeback via filemap_fdatawrite(),
+spawning new netfs I/O requests.
 
-Fixes: aef80fd1da32 ("scsi: ufs: sysfs: Resume the proper SCSI device")
-Fixes: b9d104465a6c ("scsi: ufs: Prepare to add HCI capabilities sysfs")
-Fixes: 600edc6620a4 ("scsi: ufs: sysfs: Make max_number_of_rtt read-write")
-Fixes: 6c4148ce7cc1 ("scsi: ufs: wb: Add explicit flush sysfs attribute")
-Fixes: 500d4b742e0c ("scsi: ufs: core: Add WB buffer resize support")
-Fixes: ae7795a8c258 ("scsi: ufs: core: Add HID support")
-Fixes: 1fd2e77b8897 ("scsi: ufs: core: Add device level exception support")
-Cc: stable@vger.kernel.org # needs "scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper"
-Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
-Link: https://patch.msgid.link/20261029040003.2100003-4-stanleyjhu@google.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-[ sashal: Converted ten ufshcd_rpm_get_sync() callers to ufshcd_rpm_resume_and_get() with error propagation, dropping hunks for the WB resize, HID and exception-ID code that this tree lacks. ]
+Fix this by counting queued oplock breaks in cifs_sb->outstanding_rreq
+from when cifs_queue_oplock_break() queues the work until
+cifs_oplock_break() finishes, so wait_var_event() in cifs_kill_sb() waits
+for both in-flight I/O requests and any late oplock breaks to complete.
+
+Fixes: 340cea84f691 ("cifs: open files should not hold ref on superblock")
+Cc: stable@vger.kernel.org
+Reported-by: Adam Kim <adamkim@microsoft.com>
+Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ sashal: adjusted CIFS_SB(cfile->dentry) to CIFS_SB(cfile->dentry->d_sb) and added a local cifs_sb variable in cifs_oplock_break(), which lacks one in this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ufs/core/ufs-sysfs.c | 47 ++++++++++++++++++++++++++++--------
- 1 file changed, 37 insertions(+), 10 deletions(-)
+ fs/smb/client/cifsfs.c | 10 +++++-----
+ fs/smb/client/file.c   |  3 +++
+ fs/smb/client/misc.c   |  6 +++++-
+ 3 files changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/ufs/core/ufs-sysfs.c b/drivers/ufs/core/ufs-sysfs.c
-index 5d4f23bb6ab10..b5544cdd27d46 100644
---- a/drivers/ufs/core/ufs-sysfs.c
-+++ b/drivers/ufs/core/ufs-sysfs.c
-@@ -200,13 +200,19 @@ static u32 ufshcd_us_to_ahit(unsigned int timer)
+diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
+index 2c60e30796663..9055306a62f6e 100644
+--- a/fs/smb/client/cifsfs.c
++++ b/fs/smb/client/cifsfs.c
+@@ -344,11 +344,11 @@ static void cifs_kill_sb(struct super_block *sb)
+ 		flush_workqueue(deferredclose_wq);
  
- static int ufshcd_read_hci_reg(struct ufs_hba *hba, u32 *val, unsigned int reg)
- {
-+	int ret;
-+
- 	down(&hba->host_sem);
- 	if (!ufshcd_is_user_access_allowed(hba)) {
- 		up(&hba->host_sem);
- 		return -EBUSY;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret) {
-+		up(&hba->host_sem);
-+		return ret;
-+	}
- 	ufshcd_hold(hba);
- 	*val = ufshcd_readl(hba, reg);
- 	ufshcd_release(hba);
-@@ -300,7 +306,9 @@ static ssize_t wb_on_store(struct device *dev, struct device_attribute *attr,
- 		goto out;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	res = ufshcd_rpm_resume_and_get(hba);
-+	if (res)
-+		goto out;
- 	res = ufshcd_wb_toggle(hba, wb_enable);
- 	ufshcd_rpm_put_sync(hba);
+ 		/*
+-		 * Wait for all in-flight netfs I/O requests to finish their
+-		 * cleanup_work so that any cifsFileInfo final puts they queue
+-		 * to fileinfo_put_wq/serverclose_wq have been queued, then
+-		 * drain the workqueue so the cfile dentry refs are dropped to
+-		 * avoid the busy dentry warning.
++		 * Wait for all in-flight netfs I/O requests and oplock breaks
++		 * to finish so that any cifsFileInfo final puts they queue to
++		 * fileinfo_put_wq/serverclose_wq have been queued, then drain
++		 * the workqueue so the cfile dentry refs are dropped to avoid
++		 * the busy dentry warning.
+ 		 */
+ 		wait_var_event(&cifs_sb->outstanding_rreq,
+ 			       !atomic_read(&cifs_sb->outstanding_rreq));
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index 0ede5a94d93cf..1ffb675575268 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -3334,6 +3334,7 @@ void cifs_oplock_break(struct work_struct *work)
+ 						  oplock_break);
+ 	struct inode *inode = d_inode(cfile->dentry);
+ 	struct cifsInodeInfo *cinode = CIFS_I(inode);
++	struct cifs_sb_info *cifs_sb = CIFS_SB(inode->i_sb);
+ 	struct cifs_tcon *tcon;
+ 	struct TCP_Server_Info *server;
+ 	struct tcon_link *tlink;
+@@ -3426,6 +3427,8 @@ void cifs_oplock_break(struct work_struct *work)
  out:
-@@ -371,7 +379,9 @@ static ssize_t enable_wb_buf_flush_store(struct device *dev,
- 		goto out;
- 	}
+ 	cifs_done_oplock_break(cinode);
+ 	iput(inode);
++	if (atomic_dec_and_test(&cifs_sb->outstanding_rreq))
++		wake_up_var(&cifs_sb->outstanding_rreq);
+ }
  
--	ufshcd_rpm_get_sync(hba);
-+	res = ufshcd_rpm_resume_and_get(hba);
-+	if (res)
-+		goto out;
- 	res = ufshcd_wb_toggle_buf_flush(hba, enable_wb_buf_flush);
- 	ufshcd_rpm_put_sync(hba);
+ static int cifs_swap_activate(struct swap_info_struct *sis,
+diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
+index 3bb9e60c0ea49..0dda0a8a63b03 100644
+--- a/fs/smb/client/misc.c
++++ b/fs/smb/client/misc.c
+@@ -653,6 +653,8 @@ void cifs_put_writer(struct cifsInodeInfo *cinode)
+  */
+ void cifs_queue_oplock_break(struct cifsFileInfo *cfile)
+ {
++	struct cifs_sb_info *cifs_sb = CIFS_SB(cfile->dentry->d_sb);
++
+ 	/*
+ 	 * Bump the handle refcount now while we hold the
+ 	 * open_file_lock to enforce the validity of it for the oplock
+@@ -661,8 +663,10 @@ void cifs_queue_oplock_break(struct cifsFileInfo *cfile)
+ 	 *
+ 	 * Only take a reference if the work is actually queued.
+ 	 */
+-	if (queue_work(cifsoplockd_wq, &cfile->oplock_break))
++	if (queue_work(cifsoplockd_wq, &cfile->oplock_break)) {
+ 		cifsFileInfo_get(cfile);
++		atomic_inc(&cifs_sb->outstanding_rreq);
++	}
+ }
  
-@@ -912,7 +922,9 @@ static ssize_t ufs_sysfs_read_desc_param(struct ufs_hba *hba,
- 		goto out;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret)
-+		goto out;
- 	ret = ufshcd_read_desc_param(hba, desc_id, desc_index,
- 				param_offset, desc_buf, param_size);
- 	ufshcd_rpm_put_sync(hba);
-@@ -1293,7 +1305,12 @@ static ssize_t _name##_show(struct device *dev,				\
- 		up(&hba->host_sem);					\
- 		return -ENOMEM;						\
- 	}								\
--	ufshcd_rpm_get_sync(hba);					\
-+	ret = ufshcd_rpm_resume_and_get(hba);				\
-+	if (ret) {							\
-+		kfree(desc_buf);					\
-+		up(&hba->host_sem);					\
-+		return ret;						\
-+	}								\
- 	ret = ufshcd_query_descriptor_retry(hba,			\
- 		UPIU_QUERY_OPCODE_READ_DESC, QUERY_DESC_IDN_DEVICE,	\
- 		0, 0, desc_buf, &desc_len);				\
-@@ -1359,7 +1376,9 @@ static ssize_t _name##_show(struct device *dev,				\
- 	}								\
- 	if (ufshcd_is_wb_flags(QUERY_FLAG_IDN##_uname))			\
- 		index = ufshcd_wb_get_query_index(hba);			\
--	ufshcd_rpm_get_sync(hba);					\
-+	ret = ufshcd_rpm_resume_and_get(hba);				\
-+	if (ret)							\
-+		goto out;						\
- 	ret = ufshcd_query_flag(hba, UPIU_QUERY_OPCODE_READ_FLAG,	\
- 		QUERY_FLAG_IDN##_uname, index, &flag);			\
- 	ufshcd_rpm_put_sync(hba);					\
-@@ -1419,7 +1438,9 @@ static ssize_t max_number_of_rtt_show(struct device *dev,
- 		return -EBUSY;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret)
-+		goto out;
- 	ret = ufshcd_query_attr(hba, UPIU_QUERY_OPCODE_READ_ATTR,
- 		QUERY_ATTR_IDN_MAX_NUM_OF_RTT, 0, 0, &rtt);
- 	ufshcd_rpm_put_sync(hba);
-@@ -1458,7 +1479,9 @@ static ssize_t max_number_of_rtt_store(struct device *dev,
- 		goto out;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret)
-+		goto out;
- 
- 	shost_for_each_device(sdev, hba->host)
- 		blk_mq_freeze_queue(sdev->request_queue);
-@@ -1500,7 +1523,9 @@ static ssize_t _name##_show(struct device *dev,				\
- 	}								\
- 	if (ufshcd_is_wb_attrs(QUERY_ATTR_IDN##_uname))			\
- 		index = ufshcd_wb_get_query_index(hba);			\
--	ufshcd_rpm_get_sync(hba);					\
-+	ret = ufshcd_rpm_resume_and_get(hba);				\
-+	if (ret)							\
-+		goto out;						\
- 	ret = ufshcd_query_attr(hba, UPIU_QUERY_OPCODE_READ_ATTR,	\
- 		QUERY_ATTR_IDN##_uname, index, 0, &value);		\
- 	ufshcd_rpm_put_sync(hba);					\
-@@ -1672,7 +1697,9 @@ static ssize_t dyn_cap_needed_attribute_show(struct device *dev,
- 		goto out;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret)
-+		goto out;
- 	ret = ufshcd_query_attr(hba, UPIU_QUERY_OPCODE_READ_ATTR,
- 		QUERY_ATTR_IDN_DYN_CAP_NEEDED, lun, 0, &value);
- 	ufshcd_rpm_put_sync(hba);
+ void cifs_done_oplock_break(struct cifsInodeInfo *cinode)
 -- 
 2.53.0
 
