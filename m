@@ -1,105 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796425487;
-	b=5PaP7f58QgITlnPJKHvzGoKRZ/Zikp+J4NpX89awTPCp9nUCTDlWNHW/DAZL1xZJyxCR
-	 +w2cf5QB/K6Mupuu3XoRbtbd+/TeaZ2i+PiwhgfeGLPV9nr4JFCwIt2BLkY0ltFm41cMS
-	 5eoV4fxFRbUVzIrDpuRNjWCOan2C2xmc9osuetFV590/s5vapUPcaOEsSVjlzUBZSYYUc
-	 arICb3IEyY3tRHBvlaKumv6QK3S5gJupOXu4J34PdH5gPzTcydRfk5G+oqoDEpMJk4ncN
-	 nnA/xZC5r/yfbng0Cbw/dyEoCXfmTQkrcz1jn9DTYWRdmEszKPwvoDyZYeqNZp5hfiQ==
+	t=1796425770;
+	b=5RH8sT8JPtxVn3q1Firhwpy8GodYX/wl/iihyNy5MTsyWDojJuYL5m2mb9MPtCCq00za
+	 yscCdfJjwqIaUQtF5aPH5NPP7ZWX2qH5qD+aZIE6UhJlJW1ikCHWE3gWZgPEEFgZ+fEjS
+	 UxgUtXmaCpQMB6ZOpyg9z3/yhVX2/iKtxOWzC2TJn6VzfV/e5MUATHb23vDTEZdihhxXw
+	 DOkVA72qT6u/W4sPaHKhR1njLnfbAffrdQrv/6JQxJar0ulhpkoqDKUvZWfwZMBizUUfT
+	 WS72AgTAVBMtKBNs6EEkDpkKnRT7k5xK5UpHSBkef5xezFT5Ua3OW2W2UfXvMFN7zIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796425487;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tmSnG7JNHDDrSXkklRZWdpioC/KwRtizRt022vPA/MQ=;
-	b=VCRrwYxG2mGmygpsZT2+mcRlqe7vWKvgajQlYox6DUFz0+z2I6z3UvPjor7wdiqZ9b21
-	 tY2Bpr/jIs8MuyqbEjM3syxdTy4nOuPmCVIjTKwVpUc20HgDTrOHwKuvRx19nlAPpH04r
-	 YnHzxbBvFRSYzaaRy0PxUHzqK6MbGxLQY5d0JiMEXVk7zQwv/oTfxNav3fm3pGrd0oSZh
-	 Zwp0KmnGofdJi0P3JC9ZAn1xSK4iA+wAvDKhdAA3cv/9DouU4rPdTWXKL4SsJ7GRXo1ND
-	 pQWF/RaJpk1ja2SycMA5dJ6QLU3iQGFIKUvIfAOX4YXTkavHXW+uKsIyPsrMH0/fhnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425770;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=57oKGvo6uC0I+sfImosfBSTKF8+MozgwRX9AeD2rvYE=;
+	b=R1WpYgMFn4O+zC9scWC/idiDsf/tB+WzOCRa06NprfJU0CqTJJJcyUGl58cXaZmL4/ji
+	 d4LBxvjCjiHda2IScZc0CrcCntitDZhh+nQGaHqToYXxybjKNZSOsFEeih3CMmG8p4vjH
+	 zDQUkU0M/zHviUDyqtopqz4tD+/Kvg70dEKtrdH2cfZh6Y2u4u172RzaH9A5M/1qWFwmV
+	 abYjQbMd70lZ+cruGhUR0jJbulMLpKWu2Om+37kNN8bWJP8TZPlR+hFNRl3L2hKQC5l2J
+	 CEJHRSSh3wWco0M+6BlsbUm+cbVlL05Ml98/fuuF0ndr6o+NYnoXSclKnH6E6TDD8Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pNLw3SHB;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dx4stFPr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D25606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 23:04:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9D25606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B496606A322;
+	Fri,  4 Dec 2026 23:09:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pNLw3SHB
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso16531375e9.1
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 15:04:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796425485; x=1797030285; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tmSnG7JNHDDrSXkklRZWdpioC/KwRtizRt022vPA/MQ=;
-        b=pNLw3SHB+Zcd0Hl3cPGM0IRwG1nlZfsb49U5U+b8ELFhhxJSCP5O7lOLDTahciBZJN
-         mA0uU16Ow4YPEAUDA3UiJTgxJD1WH27uI9o6S152VICUSc7hzthJsBJZd8MR+tkwqH3y
-         bMLgjuO0NcGoTRWAllgzHm4SWXjgEwEo37jk2o53rVLZ0HT9Ng3vCq6uJ43VGjCI4n3P
-         iTRNILGfmPARtozEgfLXkztHLLLdOPyAHc+AxCX4k7d2/01v/sEFDnUXPXGmPzl2Ykkj
-         hMteUBZCIpgO6NHwao60aRLtYR2xgxW9FDT71GQCcr0N0Me1TLRfM9PJRHTKS+iNKeah
-         soWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796425485; x=1797030285;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tmSnG7JNHDDrSXkklRZWdpioC/KwRtizRt022vPA/MQ=;
-        b=hDmO/wWdSlCGWg+5e+HRPp8DK4egEHBAdFBNuNbfy0JCVh1VdprurfvKFfmxLFsQFf
-         M48B920ArJSTaDgPuHcNXj2xvqE+pqV9WSbWU2yZRKBDfO4rjkeodG0a+y77FgGtBKhX
-         s9EAo7UKKcyb6DXVcfh8lmQo4RWsDz5lh6JXxh7C6bqU0LJ+AGCvZ8mfmiAQQKuKsjju
-         O7ZHKQzGdWWjICKEtuBx1dobCVCqR23OKgqF3uQZ3TD8gXRThQYCAHPm6N5QMtxYzhP3
-         8NC60FV9vR1Tntxj8IkdmcEhFupR91m9KmcJWo4+hPNtQQ5/PLCZNuE0UhfiSlW53o3m
-         0Wwg==
-X-Forwarded-Encrypted: i=1; AL+hErG/6dhI5XdfzO/vC+Quz9V5698zd4qsjxIzICmIyEYb+Q6SaLIcWLz6X7826o0UR7TDKnKpp9g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8P9fKT3gHceJVRJ/sj1wxyrl0ozwvKxs4dxDa4JUx5ejjvr0t6
-	DnB+wFdzCyMDhnMlXMeIVcy0VvxHGALHcPhnpsdQkC1wjFplL+heT1Xw
-X-Gm-Gg: AZFdTZckkqNfFYKHuz22RhHZuezziktg3yZDBBMGtw3JEt1KIx0Bl7dmljWnbrUDmlF
-	jRbz9rxE/WKCrUjA8LydInv15vm8MIT6YnYoPQbKtnl9G8fzT0T/s4eDyxTM07NkXIGq+Vt1hUl
-	L7CsugbHhrUZVg/Cgb1tkAeEyfW2C+Orw67MH9m92JAupin5V/OL25H3clKoqSVpqPnolshEFRv
-	ajQUihI7gHzoZdmv6AWhMIeTMHgf4EY0GBR9mNuG/rOZSJ9j5rleS7ZRPk4AtGBM5Z9pR6yISbf
-	3KSUyadCb2gfjADK1bJK5zsdV97Z9ivbZXhFOjRKVLllRtaxcmtMBQiycJQyRJiX4W3veY6gQlW
-	IH6zFOpLqxLenB/F2WNUpu1oeMkWw+11cOGkxi4Zf8mLhkc9ko5L3D6us63nKfA0VGjiHRFk71h
-	4J3ZtEOEM3n2b9ErLUFD7y8e8qe+t4/N3nvPwZhap9qanNUroaL3ooRuJkJA/47ml7rQY5IIiID
-	iBZb3NI/e1yhdIu2Y/fRZ6otpJQVki4FlbMk/LwaN1sqWCnLyiv8MjiNP3u+mOH6uVxzfoJ9CB1
-	8VioN4FvLpzbxQNYG4MjwPQZMnEOqtQ2O9s=
-X-Received: by 2002:a05:600c:354f:b0:4a1:f377:5c68 with SMTP id 5b1f17b1804b1-4bbeb8d0d7fmr63828695e9.34.1796425485014;
-        Fri, 04 Dec 2026 15:04:45 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25ce51sm85355575e9.5.2026.12.04.15.04.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 15:04:44 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Stefan Eichenberger <eichest@gmail.com>,
-	Yao Yuan <yao.yuan@freescale.com>,
-	Wolfram Sang <wsa@kernel.org>,
-	linux-i2c@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH v2 0/3] i2c: imx: fixes for a DMA write that is not acknowledged
-Date: Sat,  5 Dec 2026 00:04:38 +0100
-Message-ID: <20261204230439.3287121-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261119134225.265242-1-mehmet.fide@gmail.com>
-References: 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dx4stFPr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7319B1F00936;
+	Fri,  4 Dec 2026 23:09:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796425770;
+	bh=57oKGvo6uC0I+sfImosfBSTKF8+MozgwRX9AeD2rvYE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=dx4stFPr1krkZ5NaGz4/X444lTXx47O7ZEutz1LioYMJu/lJCE9flauwRqPTilQf0
+	 I7R6IJhZH4IRXw9YiVh98dWKYfysVOo6S/3dD9tIBRRdlYuR8icFj6PkZEhsqj0BiS
+	 AGQ8k+5ry9A4kJW4Qt0hVZIvmgkDPVES1b2nNdCQL3/Eolneh3oqB1L5JsVGA8qhrz
+	 znSG6PX+sLNUHpMJ7ba8HhT0P0+zOcnk9vKddc+bsI8ObY4Oa7mTVuRzsz/FGwJP7q
+	 9zjbGNCD6k51AL+4SbmnfxZjNiH4KwFzcVwIS2rmeewdbfbWdVUpV1mFPK0HyrUu6R
+	 9F+0ZQH1dcDiw==
+Date: Fri, 4 Dec 2026 23:09:25 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Maoyi Xie <maoyixie.tju@gmail.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, Andrea Merello
+ <andrea.merello@iit.it>, stable@vger.kernel.org
+Subject: Re: [PATCH] iio: imu: bno055: restore the order of the gyroscope
+ range codes
+Message-ID: <20261204230925.2e506f89@jic23-hlaptop>
+In-Reply-To: <20261128193322.7a32cd60@jic23-hlaptop>
+References: <20261125082840.1340359-1-maoyixie.tju@gmail.com>
+	<awbovcR_uXgM35WE@ashevche-desk.local>
+	<20261128193322.7a32cd60@jic23-hlaptop>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,14 +64,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Andi, Oleksij,
+On Sat, 28 Nov 2026 19:33:22 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
 
-Gentle ping on this series. It still applies to current mainline and
-i2c/i2c-next.
-
-Frank, would you have time to review it?
+> On Wed, 25 Nov 2026 15:55:09 +0200
+> Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+> 
+> > On Wed, Nov 25, 2026 at 04:28:40PM +0800, Maoyi Xie wrote:  
+> > > Commit 399b883ec828 ("iio: imu: bno055: fix OOB access of hw_xlate
+> > > array") also reversed the hw_xlate table of the gyroscope scale.
+> > > bno055_gyr_scale_vals[] runs from 125 to 2000 dps, which the chip
+> > > encodes as 4 to 0 (datasheet, Table 3-9 "Gyroscope configurations").
+> > > 
+> > > With fusion off, in_anglvel_scale now reports and selects the ranges in
+> > > reverse order. Restore the order.    
+> >   
+> > > Fixes: 399b883ec828 ("iio: imu: bno055: fix OOB access of hw_xlate array")    
+> > 
+> > I agree with the fix, it's unclear in the culprit commit why the order was
+> > reversed.
+> > 
+> > Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> >   
+> 
+> I'm letting this sit a while longer in the hope David sees it and
+> maybe can provide some background on the original fix. 
+I've applied it but for the next merge window rather than the fast route.
+That should leave some more time for any surprising feedback
 
 Thanks,
-Mehmet
+
+Jonathan
+
+> 
+> Jonathan
+> 
+
