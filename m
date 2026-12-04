@@ -1,88 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379661;
-	b=IC0nhKkmqvsTu1kZFX9GyiKcY/SQHuxujlx5xuPl78oqG426/nVNATFW/LBlhJLAOF7s
-	 8EKRCD/Ok50WS+4keSpqAwpX+AhakGfYfvkA4LdaOiLlmUXHRkKarOPYynl5ehaM3BJSO
-	 tCiWzFDSScMFr0P95zKoKBZvwu6sqEuPsWPPm4suoXpaolwbVfcFzF83BowVXUVhfLFIB
-	 GA+SvaM46EfA7qhXzbeI9X1Yop38Rt04i7ccf11N6C3j4ROeqbyIUZS2W4TGZgpd8hpwd
-	 SI8Z34D8r0ax2BHHlTUJJ9v02HL9JOXzUzIaO+blqNeRdeRYI1DiyAPR/nyvP+2T2Wg==
+	t=1796379663;
+	b=EWePvckXnUMXareGRFJpGmOzvz3SZKi4D1fboa2rUVUSfK/rwVXlrssNerFLu7ey6IRH
+	 BxMucFiyKbMNCImInLvQTsnUwAS5Abqe3Ku6/L1kXOgNvHo1SW4mAYDad0Xog+pSXg2Zy
+	 4yMmPUr+IMIFWgPjTncCwY/voPzhus9VgIvvChhe9iwb2v5CO84f9Hdf9qqTpZKzheOmJ
+	 qb/PtTR5GixNk0DrxoL3KyozEKRJdp7N2X6GJ6q/uw6L6EjmsFg+aC8z3MZBeZatHbDMg
+	 hD3N93Bw8n97gicI/kkFNfEK7hmWJ23uTqbv+fmXp0coFlnVkq7aMElu4sVEuTmPbfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379661;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=z4qVy/ovfwOQiv/UE33C/yyTv6t9d+fmwD0cwZvnpFY=;
-	b=gR1CJqM1wdM875K/SKu/vr9QLXrgKsXUaFJe23gjYoYOkNfCtqeMrOlws5F+SuHalKT/
-	 ndtXsThfI1qQuepXMqRBM0sp7skXxAqJjhyHngDdTfGGscaCQ7NWXvIvFV8ihnrC/us42
-	 j9JlhcZrKRtsT90AJx6SA7q34qiI16ankmnJhH89ogywJioHDSds1KDqGeCrv4AQr1kFV
-	 /SB7J9yUYeubac9Rus3hlAmFIBqbniBovJ2fhsmNaBBgWGyWTdCFWVZ9BU9QcHwihzTvg
-	 6y213QOJwr8dSgNZppD+pyMbdExDWs2+R98MeS6ayQ4WJ6AF5CjgS3TqoNBcpBlKgVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379663;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wm2wJUqmdZ4yWZ22VJqDtI5DkXWLqVWkzLsYmE5881k=;
+	b=uya7YRMNXuahwJOOG/2Qr2NOho0A9xz4HSbsRVfTfRRDW1zcbKdBmzlqtHO0mNo2RE0W
+	 3h0aX2hiNIJ4o9EuATSTw8LdLidliGPD93+lh2DjbK23m4YorGXyccR/Ihq23PXK1JJZb
+	 1XPj7IwnYQnVmU4GXy1D1KDEvBLWEe5rTZSB1tnH2EdCD6QQnLkYNcRMUE93nUYpLj1JQ
+	 ZgbFl74r47/DRsHMkmi9lZNzKSftVpiepGqVv9WuGY5P7v296XLRDgiFobSqJB++SpoRz
+	 itU3q9LFLQ99zP47gtA7H9SNxD9KrA3zboA+kJBfBciFTL8YDIEn2+q/oZ79YXRvTQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TE4Ngupc;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r5oYMob3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C893606A333
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 10:21:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C893606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1742D606A339;
+	Fri,  4 Dec 2026 10:21:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TE4Ngupc
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-491971ac844so687191f8f.2
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 02:21:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796379659; x=1796984459; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z4qVy/ovfwOQiv/UE33C/yyTv6t9d+fmwD0cwZvnpFY=;
-        b=TE4Ngupc6NLjm7QMG7hIDVjujPq90a137XHGVAGt+5Jw5XiG2z1aPEjU0Uy4gF59vJ
-         8lBtij7podqald1HFlibH+58S1zAtFLmXFywV4CjzRFyzkIyxvp+qwNyjkEh1Gwa4LWa
-         7fGX1E5NXoJ3tUKSjNe9lxcLKLzGnGYtU8+n07+hdPcrqZI1v63dTNbPMyNVIUFQCq7F
-         hk6FLeLoV/B3KI01mPJidioFtDeY485/tyC7X1ivmhEnFm7CyrCAnuKposDQQG2ZBM4a
-         H8h9bwWDcUlwM1JDtk+EyC9fM8OjOd53Hmdjo+4epHbyVCcQsKu3qXoeXWp0C58sC8wH
-         7NXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796379659; x=1796984459;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z4qVy/ovfwOQiv/UE33C/yyTv6t9d+fmwD0cwZvnpFY=;
-        b=QwfmKoNGo8XE7Eqm1uTMRyaJylz9s+LFQd22WIMqfiLkoCZ9UNfPREyVKqWjP8kv2N
-         OLGaDIidlKZdlc13aEIDNK4WuJvvekPDxBD0Gfj+ewvZpotibvKu39ZltHaOqFETcazP
-         pypndjtodoGEX7GllrKopgw3PGcUAVe2UQtQEgDX72MIMi0QDwDwCkwxiyLZEXqZGd91
-         CvAzzQ9zFuS2iGXOFt9TpEWtWWtvkc1ipb93/Cm06D6y1W9TFPz8KUu72v1ZNg9q/Lul
-         ZyfjcG+DkolEnwyzWzavXWLWrXCWNyKf8bS7jAWLQ6+MgS2RZhPvomTZxvqnOIzhzvVk
-         4stQ==
-X-Forwarded-Encrypted: i=1; AL+hErGNqEk1BEmgLhpPpnhhkAdqIVEW+G0p+NFFNDv04DYW8JKqW/HdLsVBinSfjw1PjQxbzSeyDUg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/GOOFNE/x4l3eeEoN5D9ePrdpALBLEMUWlkn+sYnJi5Y12CLNr
-	VguAgYZOSRqSHdN+jMZNHPy3sPWfULXoJByFeyPlt+FASERuWpwe0r33
-X-Gm-Gg: AZFdTZdQQLJYTfFXoriW3PyUeBJOOtDj4hGFAZVatoES6bXJY87TGmAf3hvS04OL2UX
-	Y905gOqAirHUmoUCr7i4VSW7rCa27seRLEBMDyd8lbCIM16iwayqbXc9scA+icnCKFBVJtGdJLs
-	Z4nW25mgOtpDhKbsTzFtc5RfKye222qjyUeBpWIGVc0O6QWRcZSJHfAy/lg9VZe74SCOnqWFvVJ
-	h5mpAi9ocS6cCvdoji9kq5VVbluzCQjuVc9WF+NgpN5yfAMYFGPZaqrlMI5TNI5CDhpAU9FVoh0
-	VE6awnDJp6Q2sTx19+8LGKCqryt/hgDaZHuL4NXSwdpug7q02cixNs9dRQ0aiu5h+X2F+yAPQ9Z
-	f3nkd5qn47HyrVIcOqSMMRxCjKCY1Qi1MSTo32MxDD/rGOdTwSCStiu+e+/gqQQQk2xKuX2oHE9
-	RaEdk5Ibz6AyaymoFLvdDMAW2ZZfEu2V1e0XFzezIw3wq1EYI35hY1zdxPcbGgi67PeaYcAd7Wo
-	Sa/UoxzkzPSJ3TKDlNOpNg0S9k1ShQ/z5dDKSL0wJwlTbv4laT9pMjd7HxMHu51PU0OQWBCU95N
-	la8A0g9MPo19rpPJ3o7d4omx+pgG/NDu2aW7Dd9GgNkR6Z/IJ5DUouY=
-X-Received: by 2002:a05:600c:8b10:b0:4bb:5de1:e92c with SMTP id 5b1f17b1804b1-4bbeb8bf30amr26676455e9.26.1796379658792;
-        Fri, 04 Dec 2026 02:20:58 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435dbccsm4619349f8f.47.2026.12.04.02.20.55
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 02:20:58 -0800 (PST)
-Message-ID: <8a76df6a-de51-493d-8a79-61a6222ddff9@gmail.com>
-Date: Fri, 4 Dec 2026 11:20:54 +0100
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r5oYMob3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A4461F00A0C;
+	Fri,  4 Dec 2026 10:21:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796379662;
+	bh=wm2wJUqmdZ4yWZ22VJqDtI5DkXWLqVWkzLsYmE5881k=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=r5oYMob3yFiSvdBXUN+tDAJH3QgTo6uV9YLQFXbVdA9UEMaI3aD+1D74JE6ldqVyX
+	 k0ErWVcC6RMC42lqpFgs8PF/RJFP56lO46fAg0uxczBlSlFaPau1EawEXEM5awVyZd
+	 tXPMPR2Nm6V+tAN1Mk0QNbt8+uBN5aVa2TcoeURg=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Rosen Penev <rosenp@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0059/1059] spi: acpi: only look up the IRQ of confirmed SPI devices
+Date: Fri,  4 Dec 2026 18:53:10 +0900
+Message-ID: <20261204100645.612870893@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,96 +62,134 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 03/35] mm/hugetlb: restore the reservation when racing
- with another reservation
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-3-9bbeabb555d2@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-3-9bbeabb555d2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> When we fault in a folio in a shared hugetlb mapping at an index that is
-> not reserved yet, alloc_hugetlb_folio() can race with
-> hugetlb_reserve_pages() reserving that index, for example, because
-> another process mmap()s the same file without MAP_NORESERVE.
-> 
-> vma_commit_reservation() will then find the racing reservation in the
-> reserve map after allocating the folio, and we consume that reservation
-> instead: we return our subpool charge, drop a global reservation and
-> uncharge the cgroup reservation of the folio. However, we don't set
-> HPG_restore_reserve on the folio.
-> 
-> If we then hit an error before the folio gets added to the page cache,
-> restore_reserve_on_error() assumes that alloc_hugetlb_folio() performed
-> the reservation in the reserve map and removes it, and free_huge_folio()
-> doesn't restore the global reservation. The reservation of the racing
-> mmap() is then gone, and a later fault at that index can fail with
-> SIGBUS.
-> 
-> Reproduced by artificially delaying alloc_hugetlb_folio() right before
-> vma_commit_reservation() during a failing UFFDIO_COPY, while another
-> process mmap()s the same file: once all unreserved huge pages are in
-> use, that process gets SIGBUS when touching its page.
-> 
-> Let's fix it by setting HPG_restore_reserve, so the error path keeps the
-> reservation in the reserve map and free_huge_folio() restores the global
-> reservation. On success, adding the folio to the page cache clears the
-> flag.
-> 
-> This has low urgency, as it requires an error after racing with another
-> mapping reserving the same index.
-> 
-> Fixes: 33039678c8da ("mm/hugetlb: handle races in alloc_huge_page and hugetlb_reserve_pages")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-LGTM:
+------------------
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+From: Rosen Penev <rosenp@gmail.com>
 
+[ Upstream commit 2d0953ab69d316589624b0517fdce01f8e630bf0 ]
+
+When an SPI controller is registered, acpi_register_spi_device() is
+called for every present ACPI device in the namespace and
+acpi_spi_device_alloc() walks each device's _CRS. While doing so,
+acpi_spi_add_resource() converts the first interrupt resource it finds,
+even for devices that have no SpiSerialBus resource at all and are
+discarded right afterwards. Converting an interrupt resource registers
+its GSI, so this maps IRQs for arbitrary unrelated ACPI devices.
+
+On a Dell Precision M4800 (Lynx Point, 24-pin IOAPIC) the DSDT reports
+Haswell-ULT LPSS child devices (\_SB.PCI0.I2C0.ACD0 and
+\_SB.PCI0.SDHC.WI01) as present with interrupts on GSI 37 and 38.
+Registering the intel-spi controller then results in:
+
+  ERROR: Unable to locate IOAPIC for GSI 37
+  ERROR: Unable to locate IOAPIC for GSI 38
+
+Do what the I2C core does and only parse the interrupt resource once the
+device has been identified as an SPI device on this controller.
+
+Fixes: 4c3c59544f33 ("spi/acpi: enumerate all SPI slaves in the namespace")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://patch.msgid.link/20261101200155.15740-1-rosenp@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/spi/spi.c | 36 ++++++++++++++++++++++++++++--------
+ 1 file changed, 28 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
+index 411d2aee9ecec..4dedf4cdc78c0 100644
+--- a/drivers/spi/spi.c
++++ b/drivers/spi/spi.c
+@@ -2467,7 +2467,6 @@ struct acpi_spi_lookup {
+ 	acpi_handle		device_handle;
+ 	u32			max_speed_hz;
+ 	u32			mode;
+-	int			irq;
+ 	u8			bits_per_word;
+ 	u8			chip_select;
+ 	int			n;
+@@ -2612,17 +2611,25 @@ static int acpi_spi_add_resource(struct acpi_resource *ares, void *data)
+ 			if (sb->device_polarity == ACPI_SPI_ACTIVE_HIGH)
+ 				lookup->mode |= SPI_CS_HIGH;
+ 		}
+-	} else if (lookup->irq < 0) {
+-		struct resource r;
+-
+-		if (acpi_dev_resource_interrupt(ares, 0, &r))
+-			lookup->irq = r.start;
+ 	}
+ 
+ 	/* Always tell the ACPI core to skip this resource */
+ 	return 1;
+ }
+ 
++static int acpi_spi_add_irq_resource(struct acpi_resource *ares, void *data)
++{
++	int *irq = data;
++	struct resource r;
++
++	if (*irq < 0 && ares->type != ACPI_RESOURCE_TYPE_SERIAL_BUS &&
++	    acpi_dev_resource_interrupt(ares, 0, &r))
++		*irq = r.start;
++
++	/* Always tell the ACPI core to skip this resource */
++	return 1;
++}
++
+ /**
+  * acpi_spi_device_alloc - Allocate a spi device, and fill it in with ACPI information
+  * @ctlr: controller to which the spi device belongs
+@@ -2647,6 +2654,7 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
+ 	struct list_head resource_list;
+ 	struct acpi_spi_lookup lookup = {};
+ 	struct spi_device *spi;
++	int irq = -1;
+ 	int ret;
+ 
+ 	if (!ctlr && index == -1)
+@@ -2654,7 +2662,6 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
+ 
+ 	lookup.ctlr		= ctlr;
+ 	lookup.device_handle	= acpi_device_handle(adev);
+-	lookup.irq		= -1;
+ 	lookup.index		= index;
+ 	lookup.n		= 0;
+ 
+@@ -2677,6 +2684,19 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
+ 	if (!lookup.max_speed_hz)
+ 		return ERR_PTR(-ENODEV);
+ 
++	/*
++	 * Only look up the IRQ once we know this is an SPI device for us.
++	 * Parsing an interrupt resource maps its GSI, which must not be done
++	 * for every unrelated ACPI device walked during enumeration.
++	 */
++	INIT_LIST_HEAD(&resource_list);
++	ret = acpi_dev_get_resources(adev, &resource_list,
++				     acpi_spi_add_irq_resource, &irq);
++	if (ret < 0)
++		return ERR_PTR(ret);
++
++	acpi_dev_free_resource_list(&resource_list);
++
+ 	spi = spi_alloc_device(lookup.ctlr);
+ 	if (!spi) {
+ 		dev_err(&lookup.ctlr->dev, "failed to allocate SPI device for %s\n",
+@@ -2687,7 +2707,7 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
+ 	ACPI_COMPANION_SET(&spi->dev, adev);
+ 	spi->max_speed_hz	= lookup.max_speed_hz;
+ 	spi->mode		|= lookup.mode;
+-	spi->irq		= lookup.irq;
++	spi->irq		= irq;
+ 	spi->bits_per_word	= lookup.bits_per_word;
+ 	spi_set_chipselect(spi, 0, lookup.chip_select);
+ 
 -- 
-cheers,
-jose a. p-a
+2.53.0
+
+
+
