@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389932;
-	b=ajSn9tyA1FMMGzGEntL9+6XGuveBq4h0ZQza2chuE+KUIR4FYXdJ5anPk21S9eL12Wkw
-	 FG/1UTOqGrnVY/t9vSjpbNdj3vuLL2jFUkqjB+vdYGaUCsf0p2lK/TwBBJFgxw1p3IUPI
-	 Z3a6ais2gjuFfp2YYpJFONYgLI6o7Xm0YU5KiauFkNsW3XYgc9YwmB1T1VpnX2v7nNXf2
-	 MBbvixta0aRF53Xk8g+hB+VWRFyN6RPIu5xibVdE2BIpPNUOM4Cc2lU5rQb7OqM6yrIDP
-	 z6dUMHMhlQjU5B1WZS1OFXu7iGvJa5A732oJok5VpcVNghjTBkDutIYqGX4syi/tO1A==
+	t=1796389957;
+	b=oUUeMme6zx6RrknArDQSPvhCmgrp4Ad0B1Lf2rq9yTmtVcM9u5HNKSO4f0kUUu+fH5bd
+	 nO7PfU5WtCIgStQNzZkdVFY24Qa+2aIfkiuFyEF/VcL7bhFu+rtFbOHP0zouzpuhkpj8q
+	 F3x5DkGxD3ntdsw8g2mHYhQsU1/Nx+Vc0CyVYr+pureXpu6CWali84+JyP9uBO/WxAd5M
+	 9Gub3rtdx6wdTg/ILydVXRysaAvgndmCVl3l9IcwiQT77wLwrgD5u29Hn4Y8x8VEa3+Da
+	 YRVDfJNgf8jza7dP3e0hqwSoLyBbJ2VhK+rVF0YoMstl1b8mkljXoz1CnTEiUHmz+Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389932;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8Rx9hQCuv1UH9QneDKPlL5Mw/0NzeaoMI/JWT7UrQS8=;
-	b=JVDoEUmoniEXUQ1Htw3JNVPTwlud0lOe3lB2dUIPgl8raw0OrWy9gjbdct/I+h5znRvb
-	 At45C9Qqidv3Dcdve3cm4OVKLVfa+FLmDEpQwc6bk+R/Ds4n6BH5UOPPzWJozcZrde9Dx
-	 tHBmrIJidXF5aGJbhC8vmeaDUaNknzezsG5k883OzZghNHBypnb3f7x07IfbA5z0Dol3Z
-	 OYZBmEZDjz3CSNFUmXBAGlFld02h1PUiTC57GorZl00vZfeK4p7HIM3ArCUaWqbOMhIRQ
-	 P72+ARvytvkyi81G3Fyh0wWsRyQ2qsEIKYvUDYqAOJEScCzDvbHGTlpTzlIoiQl9Afg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389957;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=k25L8MeFmrutFXizuhkt6gnrpLU94U7k2xye3O6/GiI=;
+	b=e/99ZInRuUXJQSYYYUgw+pqzwfZa2Q4DhHX2bgT5ORxCGN253gnUPW4L1/WaTK5PnPYp
+	 NIXzYLFLRBM0aTUURPz+5CDcaZxRTIFyjzyfHx+7VmrOd4oHX3KuEfRn88URZLwVQAmDn
+	 0+A6r0yVCbGmTvl7df3TAIzTnYl6FBwf2zWbdvI5qTxthUfGGFnPQtYdhM7Piwa1oUc6E
+	 RMROGfVr4P44Ndp98wgIan0eHAczLpjtvQd2XLp4fVw0U85Y8nwi35xW8zAggTzCDgSOk
+	 5HtW8g7zSgx6C8UptfUfsLxalOEJH7yupWRy6lG8eZ9JI2JSxqSfs/9MCxNKBdZH0EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOjPoCKq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/YQrz74";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94707606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 13:12:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 038EA606A322;
+	Fri,  4 Dec 2026 13:12:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOjPoCKq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 907081F000C2;
-	Fri,  4 Dec 2026 13:12:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/YQrz74
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D74D1F00A09;
+	Fri,  4 Dec 2026 13:12:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389932;
-	bh=8Rx9hQCuv1UH9QneDKPlL5Mw/0NzeaoMI/JWT7UrQS8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cOjPoCKqfChmM5KzOq1/jaTi20o32fAT/ElfnNUA2/6kI7Uv7b8VdB/BJQYxB7oxV
-	 8qsZPtVoFfw6RWKMagXZmqdhvrSJZKERUwzkMN22//0TPPphMLWSH+Ih3ETiVES5Ju
-	 bFT5k5KqkcqSZj0tvT8UgdJHUtZoqb/ld3bEuIic/6C0LmVz11JLUlzXCcsEbrRfTi
-	 sGU73O74R1k0wfKYXesf6bYvpe+VSslI8sZ/HQhPhfVEG/3QWze8EarjfzHqc//7Lo
-	 BRtmJjMFADRFP4nJxmy4pW2I/FkoZiCCPkBTEw8hoNBpfrCvBs4ouwSt8HwytgnwMN
-	 wjObC889CKWQQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Rongen Wang <security@nitrohex.com>,
-	Takashi Iwai <tiwai@suse.de>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] ALSA: timer: Protect the slave instance flags with the timer lock
-Date: Fri,  4 Dec 2026 08:12:09 -0500
-Message-ID: <20261204131151.3129473-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120317-penholder-coveted-8172@gregkh>
-References: <2026120317-penholder-coveted-8172@gregkh>
+	s=k20260515; t=1796389956;
+	bh=k25L8MeFmrutFXizuhkt6gnrpLU94U7k2xye3O6/GiI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=S/YQrz74n+fNIVryevuhRhugAkWl/YPU/aEdBznTB9jsF2CMvOvLAUDYOTzD9Svpy
+	 mPOYtlAkq+YzePP+cUSF+LfGhBpkH1KM2T1mDplb2ZEO7wlJRFGTWSrdJQKOoW1E5V
+	 1aZ0G5T1Z40cprZqX4qcZmy3Euw84pMqRtqHjQ/8+UHZAjcCWW59MXC7+EG3ib3JWw
+	 ocsoH6Zts69OkXef6haVPrOr7HvMKoja0cGmdWC70DPSHOeLj5JaP8ZxBe+DWA3RQf
+	 c0/KjkOhu7nyUajc6rc22s7Rf3IqqNPY7fSE3WVCS0qv+iZ6IFG9Qt51vs/4WvGCZC
+	 v9uZSxTOWRogA==
+Date: Fri, 4 Dec 2026 13:12:34 +0000
+From: Harry Yoo <harry@kernel.org>
+To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+Cc: Salvatore Dipietro <dipiets@amazon.it>, linux-kernel@vger.kernel.org, 
+	hch@infradead.org, abuehaze@amazon.com, akpm@linux-foundation.org, 
+	alisaidi@amazon.com, blakgeof@amazon.com, brauner@kernel.org, dgc@kernel.org, 
+	dipietro.salvatore@gmail.com, djwong@kernel.org, hannes@cmpxchg.org, jackmanb@google.com, 
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, linux-xfs@vger.kernel.org, mhocko@suse.com, 
+	ritesh.list@gmail.com, rvvandan@amazon.com, stable@vger.kernel.org, surenb@google.com, 
+	vbabka@kernel.org, willy@infradead.org, ziy@nvidia.com, 
+	David Hildenbrand <david@redhat.com>, Christoph Hellwig <hch@lst.de>, Dmitry Ilvokhin <d@ilvokhin.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, usama.arif@linux.dev
+Subject: Re: [PATCH v6] mm/page_alloc: avoid direct reclaim and compaction
+ for costly __GFP_NORETRY allocations
+Message-ID: <axK6nSmiF7FYG4kM@thinkstation>
+References: <20261001082152.2879289-1-dipiets@amazon.it>
+ <aw12ZA6QugnWNSnX@thinkstation>
+ <axHjfsDZpq0Oj3-W@shutemov.name>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,153 +66,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axHjfsDZpq0Oj3-W@shutemov.name>
 
-From: Rongen Wang <security@nitrohex.com>
+On Thu, Dec 03, 2026 at 02:05:24PM -0800, Kiryl Shutsemau (Meta) wrote:
+> On Mon, Nov 30, 2026 at 01:27:02PM +0000, Harry Yoo wrote:
+> > > @@ -4802,6 +4802,18 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+> > >  	bool can_retry_reserves = true;
+> > >  	unsigned long alloc_start_time = jiffies;
+> > >  
+> > > +	/*
+> > > +	 * Costly __GFP_NORETRY callers have a cheap fallback, so don't stall
+> > > +	 * them in reclaim or compaction. __GFP_THISNODE callers are exempt.
+> > > +	 */
+> > > +	if (costly_order && (gfp_mask & __GFP_NORETRY) &&
+> > > +	    !(gfp_mask & __GFP_THISNODE))
+> > > +		gfp_mask &= ~__GFP_DIRECT_RECLAIM;
+> > 
+> > Does this apply when the order is not costly but reclaim_compact_order
+> > is promoted to a costly order by defrag_mode?
+> 
+> No, the check uses the request order and the promotion happens later.
+> 
+> I think the question is whether, under defrag_mode, a __GFP_NORETRY
+> request whose reclaim and compaction get promoted to pageblock_order
+> should skip direct reclaim like a costly one does.
 
-[ Upstream commit 8e324d767bdc5ab38b0e1e921e786ff9ea514188 ]
+Yes, that's what I meant. Thanks.
 
-snd_timer_start_slave() and snd_timer_stop_slave() set and clear
-SNDRV_TIMER_IFLG_RUNNING in timeri->flags while holding only
-timeri_lock.  For a slave that is linked to a master, the interrupt
-path updates the same word under timer->lock:
-snd_timer_process_callbacks() sets SNDRV_TIMER_IFLG_CALLBACK before it
-calls the instance callback and clears it afterwards.  Both sides do a
-plain read-modify-write, so when they overlap one of the two updates is
-lost.
+> Such a request of order 1-3 currently compacts at pageblock_order,
+> reclaims at pageblock_order and compacts again, then fails without
+> dropping ALLOC_NOFRAGMENT.
 
-If the set of SNDRV_TIMER_IFLG_CALLBACK is lost,
-snd_timer_close_locked() does not wait for the callback that is still
-running, the owner frees the instance, and the interrupt path clears
-the flag in the freed object:
+which should be avoided given the purpose of this patch.
 
-  BUG: KASAN: slab-use-after-free in snd_timer_process_callbacks+0x269/0x2b0
-  Read of size 4 at addr ffff888007e5cc10 by task poc/90
-   snd_timer_process_callbacks+0x269/0x2b0
-   snd_timer_interrupt+0x7b8/0x1100
-   snd_utimer_ioctl+0x7c/0xb0
-  Freed by task 91:
-   kfree+0x127/0x3b0
-   __snd_timer_user_ioctl.isra.0+0xe93/0x28f0
+> Buffered writes to a block device look like they hit this: the bdev
+> mapping is GFP_USER, so its large folios are unmovable, and
+> __filemap_get_folio_mpol() steps down through orders 3, 2 and 1 with
+> __GFP_NORETRY. With this patch the costly orders fail fast, but each of
+> the three small ones still pays for a pageblock_order pass.
 
-If the clear is lost instead, the flag stays set: the instance gets no
-further callbacks, and closing it spins in the drain loop of
-snd_timer_close_locked() with register_mutex held, which blocks every
-other open and close of an ALSA timer.
+Sounds like we'd need a follow-up for this?
+What do you think, Salvatore?
 
-Take timer->lock around the whole flag update of a linked slave, as
-snd_timer_start1() and snd_timer_stop1() do for master instances.  The
-callers hold timeri_lock, so timeri->timer is stable, and the lock
-order is the one these functions already use.  A slave that is not
-linked to a master cannot be reached from any timer and needs no
-additional protection.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rongen Wang <security@nitrohex.com>
-Link: https://patch.msgid.link/20261126-alsa-timer-slave-flags-v2-1-8e07a536fea3@nitrohex.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- sound/core/timer.c | 50 +++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 43 insertions(+), 7 deletions(-)
-
-diff --git a/sound/core/timer.c b/sound/core/timer.c
-index 7d7e3c58fdb17..963325e2abe69 100644
---- a/sound/core/timer.c
-+++ b/sound/core/timer.c
-@@ -605,9 +605,12 @@ static int snd_timer_start1(struct snd_timer_instance *timeri,
- 	return result;
- }
- 
--/* start/continue a slave timer */
--static int snd_timer_start_slave(struct snd_timer_instance *timeri,
--				 bool start)
-+/*
-+ * start/continue a slave timer;
-+ * called with timer->lock held when the slave is linked to a master
-+ */
-+static int __snd_timer_start_slave(struct snd_timer_instance *timeri,
-+				   bool start)
- {
- 	guard(spinlock_irqsave)(&slave_active_lock);
- 	if (timeri->flags & SNDRV_TIMER_IFLG_DEAD)
-@@ -616,7 +619,6 @@ static int snd_timer_start_slave(struct snd_timer_instance *timeri,
- 		return -EBUSY;
- 	timeri->flags |= SNDRV_TIMER_IFLG_RUNNING;
- 	if (timeri->master && timeri->timer) {
--		guard(spinlock)(&timeri->timer->lock);
- 		list_add_tail(&timeri->active_list,
- 			      &timeri->master->slave_active_head);
- 		snd_timer_notify1(timeri, start ? SNDRV_TIMER_EVENT_START :
-@@ -625,6 +627,27 @@ static int snd_timer_start_slave(struct snd_timer_instance *timeri,
- 	return 1; /* delayed start */
- }
- 
-+/*
-+ * start/continue a slave timer
-+ *
-+ * The flags of a slave linked to a master are updated also from the timer
-+ * interrupt (SNDRV_TIMER_IFLG_CALLBACK in snd_timer_process_callbacks())
-+ * under timer->lock.  Change them only under the same lock, otherwise one
-+ * of the two read-modify-write updates may get lost.  The caller holds
-+ * timeri_lock, hence timeri->timer can't change here; an unlinked slave is
-+ * not reachable from any timer and needs no further protection.
-+ */
-+static int snd_timer_start_slave(struct snd_timer_instance *timeri,
-+				 bool start)
-+{
-+	struct snd_timer *timer = timeri->timer;
-+
-+	if (!timer)
-+		return __snd_timer_start_slave(timeri, start);
-+	guard(spinlock)(&timer->lock);
-+	return __snd_timer_start_slave(timeri, start);
-+}
-+
- /* stop/pause a master timer */
- static int snd_timer_stop1(struct snd_timer_instance *timeri, bool stop)
- {
-@@ -667,8 +690,11 @@ static int snd_timer_stop1(struct snd_timer_instance *timeri, bool stop)
- 	return 0;
- }
- 
--/* stop/pause a slave timer */
--static int snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
-+/*
-+ * stop/pause a slave timer;
-+ * called with timer->lock held when the slave is linked to a master
-+ */
-+static int __snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
- {
- 	bool running;
- 
-@@ -676,7 +702,6 @@ static int snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
- 	running = timeri->flags & SNDRV_TIMER_IFLG_RUNNING;
- 	timeri->flags &= ~SNDRV_TIMER_IFLG_RUNNING;
- 	if (timeri->timer) {
--		guard(spinlock)(&timeri->timer->lock);
- 		list_del_init(&timeri->ack_list);
- 		list_del_init(&timeri->active_list);
- 		if (running)
-@@ -686,6 +711,17 @@ static int snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
- 	return running ? 0 : -EBUSY;
- }
- 
-+/* stop/pause a slave timer; see snd_timer_start_slave() for the locking */
-+static int snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
-+{
-+	struct snd_timer *timer = timeri->timer;
-+
-+	if (!timer)
-+		return __snd_timer_stop_slave(timeri, stop);
-+	guard(spinlock)(&timer->lock);
-+	return __snd_timer_stop_slave(timeri, stop);
-+}
-+
- /*
-  *  start the timer instance
-  */
 -- 
-2.53.0
-
+Cheers,
+Harry / Hyeonggon
