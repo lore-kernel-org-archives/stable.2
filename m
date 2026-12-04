@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360882;
-	b=dOTu7NYsKTVsTRNIcE+ZaAP+RB2I2+/oXqFMek3rFh9gT2plgwx+q7B/B6AqKAEdtXgd
-	 ASmpjd1BxSQghdLe5i48xFIjMOtM8Xapt126toLuO1KMtDcHIZ+jnVO5KMfZWZY2CyBIs
-	 GxkFeTeo4qsKuAmPFINBRuyH0vc7IsNpmGD2yREJcvUk+++chbz6yvMJKCKhx8+kZ+fpv
-	 sH/hnFPP+J+YtAN+Xlk+JJSgP2RG20OCsB9YcsjVWkuAqe0i22LkcDtIR3X2AXgnCuLPx
-	 r1nd9tnOuFbc0hjvosVmEZ6uHJeg9tZrS5e+By0MUbtB0vWHI8CVPOB1fgRtFea5Ubg==
+	t=1796360907;
+	b=tirbZopaDEbQq1K8wybtn1XK8Syw691TFgA5AO4QFmhsrZ/WryAHheGwnD5eceX/eZ5r
+	 ahIpej/2CcgxggSwBFWYRQmLGSrQdViKL9vVDQKCjil1rHUqqYcb8S9MrxKK/AQQdEQLh
+	 NeMYqSNcXqmg5aDZv8xMHfaF0+xflmkF8TpFj19zPW+ZhnkfHw/1WadQLxSJcTSwinulf
+	 88yP4RlhrsVjA3I7lC3MumEPRQ5hxMT+LllxnaAfDHqbmiRHv56ymdSthM0rpHMqsOXyo
+	 xdUu8daGzx724x5sH7MiwXzj0KHEgbiLmh3j16CBIAKnEUYHjVKkG4acZr6HNg1KuEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796360907;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hycRlJIALlCTBLWMENU9NDfjzJiunrkFwQDyb6AYfX4=;
-	b=YW9J+sEKpbpWdn1PCUuwELVr5jtTGV5NQYqnt25hpZzZa3zUTm80gxRvgXNPOfCoInSK
-	 u7+7v3cOdoqBJWV4na5ADhlsU1PqzWNWFA5xhIBagt2I4atebDtuvBHemNDuuB24+i1Cf
-	 bcF+NtBVBHmilqpUlGyqR61VTB27ZbN8ePMFzlnV4bv6lgD5koUkOVnab9d9p1qGdiP1X
-	 Jk8d8eRjAGVWKqIUH6kR4407L05ZIbb+TPd+MlbLw2gMRokxeWuzDeUP/D+JPtMA0aeQC
-	 HPQB9HAoMAx47hThtulYVz90JaDqCIR5tFmv/yByOWvlpw2UkrrEK9/l6tQSWvyPfLA==
+	bh=GdtI7E/u99JgxdBhQU5/gyI7MKlqAeKph5UqlRwTUPo=;
+	b=3ziniH2r2/b12SZzl2RaqTPTDuLbo/P4J5YOD5a6WEL33TjMMp6W4TqrG79Fwd9I3hvT
+	 Ro9/E5YqUTWyI9BfRfPL+CD/bC90suCKSbyu8g3xB1EIR1udCDQ31ZFPw8usEvPlU4OIr
+	 jXoiYfXMzJt/7ZqetikoSJoyGyRE9kjjH1/RWEGPCr/fwVTRZ08jDuj2EhbRefXm/a92h
+	 O9LDNH4+oU8zC/6Rr1YyM3ZKkvIV1ZSZcmr3TAKvE3OhALX7rwYpVtLTv7AStNKa0L6cj
+	 u4IYSJjUlhU1TOkjeAo+/EMgapWKL+0dpllV2y/YF2R3hhY/55Ji++kc3HxVvkzc9dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q22cDBCN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDxykZFA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE05606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 05:08:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7363D606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 05:08:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q22cDBCN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 483D51F000C2;
-	Fri,  4 Dec 2026 05:08:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDxykZFA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0A291F000C2;
+	Fri,  4 Dec 2026 05:08:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796360881;
-	bh=hycRlJIALlCTBLWMENU9NDfjzJiunrkFwQDyb6AYfX4=;
+	s=k20260515; t=1796360907;
+	bh=GdtI7E/u99JgxdBhQU5/gyI7MKlqAeKph5UqlRwTUPo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q22cDBCND0tXY32GJNrPdEzMzqkX/kv1M7cw8yoKwrBqa1uanEu19CUrtEdh2epJc
-	 YRNaM9oRWd1LshayqBFldhaGeNilXqYDcxmJLXlXp9y+jKhUclmGLji8kLfnFpisj5
-	 vLgnNOUycNJhErg0KdrY9c18HdD7W4tc3+UrTglwwHQaJ7lV0XaZZIjm192GTOhrO+
-	 TZp4bl+YxxJzXOwDrT3XQ2D7KcvkgFm496Ml0Jc0m2Q3L9tHuOngBksBPxPVJKDTVz
-	 YfRkCHkcnyUKBTZ+8Sb2s3Kg/5VoDZdKMGivz3onSlfiCrP892iTRLX7DMxDBBPY9N
-	 sBVRkqU04AOKQ==
+	b=jDxykZFAZDxWA/OKl5fjzbvVeTYZJAi3YSjM6mq7r1nFKps/PTiolr7q13e5+FkG2
+	 Xr4Nyzxm9yPwiFJU19hO53oWcISl3y/HpIkE1A4H3czKETLRfg9qnIQEh1mcGxAz3V
+	 +bj9E8PLDyU110zYnPmEohXXRJEzRopV8L2G5wVBSJ3BhT86e94eSyZpijpqrTy2jL
+	 91oXV2Mll5C9Z4Ny50S6JFPSMxV5kaemVy5TBFrd3savTWYM4lIy6Qf7sDXUMmxdvd
+	 IqvLLuTRQ6jgGHZlWJBWQMCNy8ASFQxaajitxeiTQ+OiRSgQYi9fuUU0J+ePBByyXf
+	 +qx/BqmUmk3cA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Miklos Szeredi <mszeredi@redhat.com>,
-	Sashiko <sashiko-bot@kernel.org>,
+Cc: Christian Schmidbauer <opensource@grische.xyz>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] virtiofs: fix use-after-free of fs->tag on device removal
-Date: Fri,  4 Dec 2026 00:07:59 -0500
-Message-ID: <20261204050729.2725037-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y] net: stmmac: dwmac1000: stop hardware from dropping checksum-error packets
+Date: Fri,  4 Dec 2026 00:08:25 -0500
+Message-ID: <20261204050801.2720619-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120239-worrisome-slapping-a032@gregkh>
-References: <2026120239-worrisome-slapping-a032@gregkh>
+In-Reply-To: <2026120251-removable-backrest-2b6a@gregkh>
+References: <2026120251-removable-backrest-2b6a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,105 +62,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Miklos Szeredi <mszeredi@redhat.com>
+From: Christian Schmidbauer <opensource@grische.xyz>
 
-[ Upstream commit 6df984631391616dafd9b989a3505d93ca4fd235 ]
+[ Upstream commit 2dd48c4615a67ebb1762c2b0d79801be1949fcfb ]
 
-The virtio_fs object is refcounted via its kobject, so a mount can keep it
-alive well beyond the lifetime of the virtio device binding.  The tag
-string, however, was allocated with devm_kmalloc() and is therefore freed
-by devres_release_all() as soon as the device is unbound, i.e. right after
-virtio_fs_remove() returns (see device_unbind_cleanup() in
-drivers/base/dd.c).
+When the checksum offload engine (CoE) is enabled, the dwmac1000 MAC
+silently drops any frame for which the engine detects a checksum error,
+before the driver sees it.
 
-virtio_fs_get_tree() looks up the instance, takes a kobject reference and
-then drops virtio_fs_mutex before doing the sleepable part of the mount
-(allocations, fuse_conn_init(), sget_fc()).  A concurrent device removal
-can complete in that window:
+This breaks VXLAN over IPv6 with zero UDP checksums, which RFC 6935 and
+RFC 6936 allow for tunnels.
 
-  CPU 0 (mount)                         CPU 1 (remove)
-  -------------                         --------------
-  virtio_fs_get_tree()
-    virtio_fs_find_instance()
-    // reference taken, mutex dropped
-                                        virtio_fs_remove()
-                                          list_del_init(&fs->list);
-                                        // driver core unbinds device
-                                        // devres frees fs->tag
-  virtio_fs_fill_super()
-    mutex_lock(&virtio_fs_mutex);
-    if (list_empty(&fs->list))
-            pr_info(... fs->tag);   <-- use-after-free
+Set DMA_CONTROL_DT so that such frames are delivered instead of dropped,
+as commit fe4042797651 ("net: stmmac: dwmac4: stop hardware from
+dropping checksum-error packets") did for dwmac4. CoE remains enabled,
+so the driver still sees the error status and marks the skb
+CHECKSUM_NONE for the stack to verify.
 
-The virtio_fs object itself is still valid here, only its tag has been
-freed behind its back.
+Set the bit only with enhanced descriptors. The normal descriptor parser
+does not report a checksum-only error to the stack, so cores that use
+it keep dropping such frames in hardware anyway.
 
-Fix the lifetime mismatch at the source: allocate the tag with kmalloc()
-and free it from virtio_fs_ktype_release(), so that it lives exactly as
-long as the object embedding it.  All probe error paths already drop the
-final kobject reference, so they are covered.  Merely dropping the tag
-from the error message would paper over this instance while leaving a
-devres pointer embedded in an object that routinely outlives its device.
+Tested on an Aruba AP-325 (ipq806x-gmac-dwmac) with Rx checksum offload
+on.
 
-The other readers of fs->tag are unaffected: tag_show() is fenced off by
-the kobject_del() in virtio_fs_remove(), the automatic KOBJ_REMOVE uevent
-is emitted from __kobject_del() while the device is still bound, and both
-virtio_fs_add_instance() and virtio_fs_find_instance() only walk instances
-still on virtio_fs_instances.
-
-Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
-Cc: <stable@vger.kernel.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-0328b3a1-043b-468e-8425-6a613d91b5ef
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
-[ sashal: Adapted to the older refcount-based release function release_virtio_fs_obj() instead of the kobject release, and added a kfree(fs->tag) to the probe error path. ]
+Link: https://lore.kernel.org/all/20250625132117.1b3264e8@kernel.org/
+Link: https://github.com/freifunk-gluon/gluon/issues/3783
+Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet controllers.")
+Cc: <stable@vger.kernel.org> # 6.6.x: ee0aace5f844: net: stmmac: Correctly handle Rx checksum offload errors
+Cc: <stable@vger.kernel.org> # 6.6.x
+Signed-off-by: Christian Schmidbauer <opensource@grische.xyz>
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Link: https://patch.msgid.link/20261114133640.3285413-4-opensource@grische.xyz
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Adjusted the header hunk for the existing two-line DMA_CONTROL_DT comment and define, and the C context line has csr6 |= DMA_CONTROL_RSF; without DMA_CONTROL_DFF. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/fuse/virtio_fs.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/dwmac1000.h     | 3 +--
+ drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c | 8 ++++++++
+ 2 files changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
-index 8c7f472234785..fb88ec582e85a 100644
---- a/fs/fuse/virtio_fs.c
-+++ b/fs/fuse/virtio_fs.c
-@@ -165,6 +165,7 @@ static void release_virtio_fs_obj(struct kref *ref)
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac1000.h b/drivers/net/ethernet/stmicro/stmmac/dwmac1000.h
+index 12c82235c1d7e..604a2034c111c 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac1000.h
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac1000.h
+@@ -206,8 +206,7 @@ enum rx_tx_priority_ratio {
+ #define DMA_BUS_FB	  	  0x00010000	/* Fixed Burst */
+ 
+ /* DMA operation mode defines (start/stop tx/rx are placed in common header)*/
+-/* Disable Drop TCP/IP csum error */
+-#define DMA_CONTROL_DT		0x04000000
++#define DMA_CONTROL_DT		0x04000000	/* Disable Drop of TCP/IP csum errors */
+ #define DMA_CONTROL_RSF		0x02000000	/* Receive Store and Forward */
+ #define DMA_CONTROL_DFF		0x01000000	/* Disaable flushing */
+ /* Threshold for Activating the FC */
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c b/drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c
+index cacbf6d4365c7..7033212af8a53 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c
+@@ -15,6 +15,7 @@
+ #include <linux/io.h>
+ #include "dwmac1000.h"
+ #include "dwmac_dma.h"
++#include "stmmac.h"
+ 
+ static void dwmac1000_dma_axi(void __iomem *ioaddr, struct stmmac_axi *axi)
  {
- 	struct virtio_fs *vfs = container_of(ref, struct virtio_fs, refcount);
- 
-+	kfree(vfs->tag);
- 	kfree(vfs->vqs);
- 	kfree(vfs);
- }
-@@ -299,7 +300,11 @@ static void virtio_fs_free_devs(struct virtio_fs *fs)
- 	}
- }
- 
--/* Read filesystem name from virtio config into fs->tag (must kfree()). */
-+/*
-+ * Read filesystem name from virtio config into fs->tag.  Freed by
-+ * release_virtio_fs_obj() so that it stays valid for as long as the
-+ * virtio_fs object itself, which may outlive the virtio device.
-+ */
- static int virtio_fs_read_tag(struct virtio_device *vdev, struct virtio_fs *fs)
+@@ -153,6 +154,13 @@ static void dwmac1000_dma_operation_mode_rx(struct stmmac_priv *priv,
  {
- 	char tag_buf[sizeof_field(struct virtio_fs_config, tag)];
-@@ -315,7 +320,7 @@ static int virtio_fs_read_tag(struct virtio_device *vdev, struct virtio_fs *fs)
- 		end = &tag_buf[sizeof(tag_buf)];
+ 	u32 csr6 = readl(ioaddr + DMA_CHAN_CONTROL(channel));
  
- 	len = end - tag_buf;
--	fs->tag = devm_kmalloc(&vdev->dev, len + 1, GFP_KERNEL);
-+	fs->tag = kmalloc(len + 1, GFP_KERNEL);
- 	if (!fs->tag)
- 		return -ENOMEM;
- 	memcpy(fs->tag, tag_buf, len);
-@@ -957,6 +962,7 @@ static int virtio_fs_probe(struct virtio_device *vdev)
- 
- out:
- 	vdev->priv = NULL;
-+	kfree(fs->tag);
- 	kfree(fs);
- 	return ret;
- }
++	/* Deliver checksum-error frames only with enhanced
++	 * descriptors, because the normal descriptor parser does not
++	 * report a checksum-only error.
++	 */
++	if (priv->plat->enh_desc)
++		csr6 |= DMA_CONTROL_DT;
++
+ 	if (mode == SF_DMA_MODE) {
+ 		pr_debug("GMAC: enable RX store and forward mode\n");
+ 		csr6 |= DMA_CONTROL_RSF;
 -- 
 2.53.0
 
