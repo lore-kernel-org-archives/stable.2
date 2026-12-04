@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355703;
-	b=pdv8p4QNwD7DXJs7/YmkBcYbY/N94lYWC0YI+PivI20x8EPFJcbVcPG4smOUwWEaHLZX
-	 FQ8YTDrvefaJKD/PND3WOAmckqb8sYvHRUCLxBTpz8uBogPY9qVbzTYVj8XHDbnDXfxXD
-	 NUW2/t0pV7laoEgZYaljClhV4qBAs2pdHMu66kDmRU8w89YQZyY9qEMJZP7YdY4x97Ss9
-	 YFVDzzlKY9xqAdu1rWvNdihiY201itPIZl48u2JHHZ4Hpu/4visIttjGCSCVG2XIdoBZB
-	 YjroYAtkgQOET844o/bi7bFZseiyL4Z318oOkkwG03yTnyJ9GoRQlHnjeaCotOduMTg==
+	t=1796355740;
+	b=H4eBvmjfSUMVHDWby5estkaLeXnC/XJaumgQaWf5fLBlGTsQy74PZcrh1udnfdKk3Ia2
+	 es44Bg0zl4F15pSmaW3QRpqsAB/NVMKBZdmEu4nw3XPgUW0BPes+gEtqFDOf/YRUcPx79
+	 FpJcvzZLhyfioI1Wa9FDHJuwDWEEWgM1IAWcsTBWVy/mXH2wcDYdGbJFYdEQKG3SXDcKH
+	 gjxQaFxrVFtp1qAmbtcYd4AHLOpxUsvbNaNPGlQz/guQOSp0ecbwyVC1GIRLds7hgOfrN
+	 MWriFLPcHoymhFWHlmRVKzsH9jGEaL9qAEilUTwfFlVvrhMgjv8bFgkDfDfmXGlD0Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355740;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RF+Gc8t1V69SSzs7FrQxZj/SJmxM/zSmYY+PJ7PIoU0=;
-	b=hKq16EjSbEcEP5Ab46qYpgxC1nB/SU6yJMPPPOUv/9ajZXAfuUstRF8WVHglPyBHwQwg
-	 ksIMpk8hvPp7GW7nXOkN10o+C5bsWo5mLWQBVjYwgr1QA37ILzlRblssdC7oMs2kL3jZV
-	 sjCjeRD/tWCEybZRfKQNNEakpaIgZ/A4zj6/yBp6wN7dqVZFU22neJDwWgpNXLdPU5FhI
-	 znt/zYMilzXWPC15PNsYaq1nXnbBtSKvQuamwJ8bHER6paEGXe79t6c9sB8rSAPAllPZO
-	 RkUTwX/CoQwkXp+PIjmWTQ5EfAqtROC0hCMxxQhFDyoj+NPIwbR1mbBLC8lJ86TId3g==
+	bh=EqNuD+aP6js/cCgXy7ueq8rhXtHeghbjtLKZ33jwn4s=;
+	b=IvVWg8IKKbmZB3aKQRz8IfeXFGmuOLyD588DcRMp6PqIxsndtSfLlBI+ob+SJIhfUF6X
+	 54dNEFXpqIO0zyaUNEtge6c3OF+P+5c2rbf/WZWEIOzZJ7lUjn3m0jgqfZCa/T827z9U8
+	 rfbi4NrUC4YZbJWHoLIs7Fbwpdr0L6cukAyw/0BnxXAjImiwex7KjyhB/qRHv00A7FfWm
+	 5TtxiO2/ALyYt3H5DdR0i2Rs/fHWK7MqC2VK1ytAupY/8QVPMKb+KhE4oVZzg1cynEPjL
+	 ++TRLdP0cgzBrew+tnNCp2hbf4NID46wfaGe/JU2TKvr9ZOKJt45Q0t3uq0XbE5QCrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fb9vDGu2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdvws2Ek;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E2E606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:41:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E4A606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:42:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fb9vDGu2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA1551F000C2;
-	Fri,  4 Dec 2026 03:41:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdvws2Ek
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 702D51F000C2;
+	Fri,  4 Dec 2026 03:42:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796355703;
-	bh=RF+Gc8t1V69SSzs7FrQxZj/SJmxM/zSmYY+PJ7PIoU0=;
+	s=k20260515; t=1796355740;
+	bh=EqNuD+aP6js/cCgXy7ueq8rhXtHeghbjtLKZ33jwn4s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fb9vDGu2CJ7MH7EuXVPIi1t+KiL7OWN1VECZtGnQqmkxq/EP+HkEtYPQtrRI/IKgg
-	 tRknmLKXNih/F/KjlhkPJbf0WRvtLb4jNYDBCvy8B3JEpk7hkhe8WpkvyOQBL+KPkB
-	 /qebbtkG+HIKMcJ+iuRy+5wT7iyC1jTWs1jE7c4wpyuagamfzTigdBAlmrJcc7u4bv
-	 c+Ch89ren4FOdMqnqBr4HBavB0Sm4bZgRJnRYE1/mac+qgqfBm481Jzasa8oRWRihD
-	 iuDWky3e5Edyc9JOt4kSpSKT5dNJNyMRFD2qCaLdeukMIW7tG7w65cqaaw0lLYqofq
-	 ycgNAv7W2GChw==
+	b=kdvws2EkaWFAZtiFIJvTEEjs5C1rRY8fy2zm6KUSx+1dCszDn3JQSOu/MzHvOGOxa
+	 CyEM52pT62DiogTJBF/FpLwj09CAInSP4gjuPPFlnSIRYnnWPAw9Sq3xlZf44LvSYb
+	 X5oyMHxV3PQUsZMBfRpmoo+xeNf0Sw8GHhL7cwJv4Ic6eAr0A7PcpmShatvEk/Hxcd
+	 m0jgR1pAwsUAhP/y/GShWvPD3Xl3xd+SS4K/XtPL2QHr8gPcScnURkT1vuPCr5j6aH
+	 eqrFRTj0HMR33Rdv2M4Dd8GkZX9/HxpjhQ8FFiOQSG0lMCJbYormTRATagiaCT43Au
+	 KSnYm7WAky4Ag==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Alexander Nowlin <alexander.nowlin@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Ahmad Khalifa <ahmad@khalifa.ws>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 2/2] i40e: avoid resetting BQL state when freeing temporary Tx rings in set_ringparam
-Date: Thu,  3 Dec 2026 22:41:40 -0500
-Message-ID: <20261204034131.2467494-2-sashal@kernel.org>
+Subject: [PATCH 6.1.y 1/4] hwmon: (nct6775) Change labels for nct6799
+Date: Thu,  3 Dec 2026 22:42:15 -0500
+Message-ID: <20261204034157.2461916-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204034131.2467494-1-sashal@kernel.org>
-References: <2026120212-passivism-scrambled-ac6d@gregkh>
- <20261204034131.2467494-1-sashal@kernel.org>
+In-Reply-To: <2026120242-flick-armful-dbb4@gregkh>
+References: <2026120242-flick-armful-dbb4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,97 +61,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+From: Ahmad Khalifa <ahmad@khalifa.ws>
 
-[ Upstream commit e3916fa03f4d300be91468a7b7a608d38b6b3277 ]
+[ Upstream commit 23299bba08dfb7037877edcc430c907f0522c856 ]
 
-Temporary Tx rings built by i40e_set_ringparam() while resizing
-descriptor counts are shallow struct copies of the live vsi->tx_rings[]
-entries, so they retain the same ring->netdev and ring->queue_index as
-the live ring they are staged to replace.
+nct6799d-r and nct6796d-s are very similar and chip_id is only
+different in the version nibblet.
 
-If an error path frees one of these clones with
-i40e_free_tx_resources() before i40e_down() has run - either the
-i40e_setup_tx_descriptors() failure unwind loop, or the free_tx: error
-label - i40e_clean_tx_ring() will call netdev_tx_reset_queue() on
-txring_txq(tx_ring), which resolves to the *same* netdev_queue as the
-live ring because netdev/queue_index alias. That call resets the
-queue's BQL/dql state (dql_reset(): num_queued = num_completed = 0)
-while the live ring is still actively transmitting and completing
-Tx on that same queue.
+Since both will be detected by the driver anyway due to the
+chipid mask, they should be labeled together for dmesg msg.
 
-The next time the live ring reports completions for bytes that were
-queued before the reset, dql_completed() can underflow its own
-sanity check and hit:
-
-	BUG_ON(count > num_queued - dql->num_completed);
-
-i.e. a guaranteed kernel panic, not just a warning, given a queue with
-outstanding (queued but not yet completed) Tx traffic at the moment
-the clone is freed.
-
-Reproduced on real hardware by forcing i40e_setup_tx_descriptors() to
-fail partway through building tx_rings[] while flooding real Tx
-traffic on the affected queues:
-
-    kernel BUG at lib/dynamic_queue_limits.c:99!
-    RIP: 0010:dql_completed+0x285/0x2a0
-    Call Trace:
-     <IRQ>
-     i40e_napi_poll+0x74b/0x1700 [i40e]
-     __napi_poll+0x10a/0x200
-     net_rx_action+0x2f7/0x380
-     handle_softirqs+0xcc/0x270
-
-Confirmed the same trigger no longer panics with this fix applied,
-including repeated resize/traffic cycles.
-
-Clear the clone ring netdev before freeing it in both error paths, so
-i40e_clean_tx_ring()'s existing `if (!tx_ring->netdev) return;` guard
-skips the netdev_tx_reset_queue() call for the clone. This mirrors the
-same idiom i40e already uses for XDP Tx rings, which also have no
-netdev_queue of their own (ring->netdev = NULL in i40e_vsi_setup_tx()).
-Only the temporary, about-to-be-freed clone is touched; the live ring
-in vsi->tx_rings[] keeps its netdev.
-
-Fixes: 9f65e15b4f98 ("i40e: Move rings from pointer to array to array of pointers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
-Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-Link: https://patch.msgid.link/20261113004602.129864-4-anthony.l.nguyen@intel.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Ahmad Khalifa <ahmad@khalifa.ws>
+Link: https://lore.kernel.org/r/20230715195244.1334723-1-ahmad@khalifa.ws
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Stable-dep-of: 73d857b33cdf ("hwmon: (nct6775) Fix target temp and tolerance for NCT6106/6116/6126")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/i40e/i40e_ethtool.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ Documentation/hwmon/nct6775.rst  | 11 ++++++++++-
+ drivers/hwmon/nct6775-core.c     |  3 ++-
+ drivers/hwmon/nct6775-platform.c |  2 +-
+ 3 files changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
-index e83601d04dd76..c0f00602e995f 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
-@@ -2143,6 +2143,8 @@ static int i40e_set_ringparam(struct net_device *netdev,
- 					i--;
- 					if (!i40e_active_tx_ring_index(vsi, i))
- 						continue;
-+					/* not live yet, skip its BQL reset on free */
-+					tx_rings[i].netdev = NULL;
- 					i40e_free_tx_resources(&tx_rings[i]);
- 				}
- 				kfree(tx_rings);
-@@ -2248,8 +2250,11 @@ static int i40e_set_ringparam(struct net_device *netdev,
- 	/* error cleanup if the Rx allocations failed after getting Tx */
- 	if (tx_rings) {
- 		for (i = 0; i < tx_alloc_queue_pairs; i++) {
--			if (i40e_active_tx_ring_index(vsi, i))
-+			if (i40e_active_tx_ring_index(vsi, i)) {
-+				/* not live yet, skip its BQL reset on free */
-+				tx_rings[i].netdev = NULL;
- 				i40e_free_tx_resources(&tx_rings[i]);
-+			}
- 		}
- 		kfree(tx_rings);
- 		tx_rings = NULL;
+diff --git a/Documentation/hwmon/nct6775.rst b/Documentation/hwmon/nct6775.rst
+index 5ba8276aad4b8..9d7a10de61a76 100644
+--- a/Documentation/hwmon/nct6775.rst
++++ b/Documentation/hwmon/nct6775.rst
+@@ -80,7 +80,13 @@ Supported chips:
+ 
+     Datasheet: Available from Nuvoton upon request
+ 
++  * Nuvoton NCT6796D-S/NCT6799D-R
+ 
++    Prefix: 'nct6799'
++
++    Addresses scanned: ISA address retrieved from Super I/O registers
++
++    Datasheet: Available from Nuvoton upon request
+ 
+ Authors:
+ 
+@@ -277,4 +283,7 @@ will not reflect a usable value. It often reports unreasonably high
+ temperatures, and in some cases the reported temperature declines if the actual
+ temperature increases (similar to the raw PECI temperature value - see PECI
+ specification for details). CPUTIN should therefore be ignored on ASUS
+-boards. The CPU temperature on ASUS boards is reported from PECI 0.
++boards. The CPU temperature on ASUS boards is reported from PECI 0 or TSI 0.
++
++NCT6796D-S and NCT6799D-R chips are very similar and their chip_id indicates
++they are different versions. This driver treats them the same way.
+diff --git a/drivers/hwmon/nct6775-core.c b/drivers/hwmon/nct6775-core.c
+index b7f9bceedb7b0..62545e1867977 100644
+--- a/drivers/hwmon/nct6775-core.c
++++ b/drivers/hwmon/nct6775-core.c
+@@ -33,7 +33,8 @@
+  *                                           (0xd451)
+  * nct6798d    14      7       7       2+6    0xd428 0xc1    0x5ca3
+  *                                           (0xd429)
+- * nct6799d    14      7       7       2+6    0xd802 0xc1    0x5ca3
++ * nct6796d-s  18      7       7       6+2    0xd801 0xc1    0x5ca3
++ * nct6799d-r  18      7       7       6+2    0xd802 0xc1    0x5ca3
+  *
+  * #temp lists the number of monitored temperature sources (first value) plus
+  * the number of directly connectable temperature sensors (second value).
+diff --git a/drivers/hwmon/nct6775-platform.c b/drivers/hwmon/nct6775-platform.c
+index f43cb418c0338..9e68c99250afc 100644
+--- a/drivers/hwmon/nct6775-platform.c
++++ b/drivers/hwmon/nct6775-platform.c
+@@ -35,7 +35,7 @@ static const char * const nct6775_sio_names[] __initconst = {
+ 	"NCT6796D",
+ 	"NCT6797D",
+ 	"NCT6798D",
+-	"NCT6799D",
++	"NCT6796D-S/NCT6799D-R",
+ };
+ 
+ static unsigned short force_id;
 -- 
 2.53.0
 
