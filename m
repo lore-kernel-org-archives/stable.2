@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413800;
-	b=OrQ+T4qF3BDJlWe5yEbYlXT+sgcx9c44G7bKQmeZ+QMfDHJ6dLoAjCjQ96Ne89odeA1M
-	 p/QdLkSysAYDqdq+TtCavF+HsbJX3X98flRfZcYRyD/7AhGwiZXAWTPpU1Bnea4Wp13Nc
-	 GttMRCnRmefpvhLdLsgQiAYAEcss0p8xw3MwdcTgLKTxDesLMd1qMnsoHepI09HujZEHQ
-	 iD9P7TReX5hP2v3EdT9CgBPAI3ByRgSA1uOWobs3qM+BA1O6pCNvz5ti8nO5NDQMRR/oR
-	 rmJrsayZbD468YJ+Us8yGfi8u8m4Qtn/tM1TAYJCUg8UuxLNPdjEIbFQce5xjMhgG2g==
+	t=1796413802;
+	b=D95l0XJOLJ5Pxh2vl7bse/jB3LOsJB3Gbo9fFHzjyKhrj6Z8jck6ECY5YMPT9YF0e7Al
+	 krSC5zEacpvk0BNgZaup0zN57GOW+NK8/JZmdHyQYT477mzzLMXaMriJ057M15l7lcI0W
+	 YtvGhvdgQkRbWNgQvoM1uEfN4UVM8StFnCT/9ELGer/Ruk5CzQRoor0oL5qo8kassNOuM
+	 2OmiwG13getU04JHPhtxHgPt3uzkHqCiQS+QZUqPU8PdCGp+HPLBzGWdne7JvOQSf3vWe
+	 eeDwGTJ3aUJB90dY563bY891TwvuNQ44mLF02Fiba19zmM3xTDlo482Xw9GOh92uhJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413802;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zFPeGBgAiexV/3/wWqhlJrbTdImoimHwKQ80Id7/2RQ=;
-	b=kwCxAFP4QiuLClofySNsAAFOHVv7DbHG949JKAEL52dasff9F19pOqgvMA8+OLPwJmWl
-	 B+v1kA6Zu+KiU2Xp9LtQ3pceG36VmaM5iSoHGHBgS3HbXHLhyOhYGk4GuRJ3u9o1c8ztM
-	 BKkzxWmv8IrhfB8LujpsOnsguq2xp4TBBjqNxnpKMtqZ5gkEH6XK5Nic2Q+pubtxDzTQk
-	 mKY+TV5n3GeCVnjOTk6lpwbdOVSdS7RXE1KdNtYqKYbBTsa1eOJgsSy2GVutOIs1nGfwQ
-	 IyglRmtYG+x0+rbfjKUmenbv3xCGHipoiGZzyie9hK252dRwl4Erat0Yw3cyht5IgBw==
+	bh=/6Bk+7AhhM99m0If92RPDlvrth4xPcXchWsygZlo2sk=;
+	b=TbtYGstvwudPzwYxGNNKwUjFgsQaAEyUHuEPjf2M4uQvOgHgBB7WUcza9y7NbKTkb8K7
+	 qq7kAi1553UzinqhW69WkW4rsdd/4UGxgyn6RPcRs1jmmpiuCuqcw57nuxN6W/ys5QAgA
+	 p5wN+KuVdJE5Bvi36PyPNbQO6DlJcl72fe50peWsFP5GbcyjJhvrY/3pZ979EnxankaDD
+	 mXbNjcJbJHQPtSnGA4Lc0f5O1fgfJhoZY7zy1NtvcNPFzP5yIW0aCe/1ShVLjgmUQGc5r
+	 GqBUr8ukW9M4tddBosPmlyquHFfpURjKCSoPAgRA4dfgEb109p7GUXqJgfeX56KtuvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8vPh0Nh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6hZF7R7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27418606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 19:50:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 169F6606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 19:50:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8vPh0Nh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 310551F0093B;
-	Fri,  4 Dec 2026 19:49:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6hZF7R7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE6C91F00A12;
+	Fri,  4 Dec 2026 19:50:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413800;
-	bh=zFPeGBgAiexV/3/wWqhlJrbTdImoimHwKQ80Id7/2RQ=;
+	s=k20260515; t=1796413801;
+	bh=/6Bk+7AhhM99m0If92RPDlvrth4xPcXchWsygZlo2sk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B8vPh0NhmPXD/kN+byVx9IxFdu7eilRVqmG66zJ3ZBMpeHOOiCqchG3pd2QnS7PS0
-	 d799ZzF5JtXVTB2gNoyeBvJucGNYouHu3GJK0y7PUNGCPbL0otJuDgI0eMuLVUmDb3
-	 O8a/3xvVbjptj1itPEZlMT+I7rWtU570sMBA7KWGwpZPD4EBIsrOA/CJgdFMk1Q+FD
-	 UlMZZs6qL+NEFC7u5zWDxYLgzYtlkSw5icki4c0s8YGQUJ86CvxTBh58mamOuNUnN8
-	 qMYOU1Snv1PMSVzLTmYD3BEQ6hT2pRQtbtjaS9Mki5ua1SkLZ8DxHVWD3vCk8t6o/V
-	 ZSIgGwDhGAF8Q==
+	b=M6hZF7R7WFRn1PfFQ/hhMmshuONaX7v5BvuoUOpAoPDdDESHCkjPptlqRMhJ5Y/b6
+	 ZZjhPNaJf0thje+Kb3QPrhY9OB4ncCAkePlYy0999nQ/bFNKyRjzcQG2Z7m70TA5XN
+	 C4CPKEZRqDWOsQ52nwyDY6oBmwsuomiQURzkgOmjiCOtbLa18UVH/zqMhVuBGUQ+d/
+	 Gg+Fjyszg1ElE2uoD484SBOa6Pvg0tHvqiuG4a5kCKv6rNfbAitOaRMJei+SQLGwXk
+	 imzpmKpaofwO5rVrNjblgG7/l3Zmh6TPYepVsGeDm3owyEggLjIN0UnqbruHlhv8Gm
+	 NM1vlHA37lpIw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	amd-gfx@lists.freedesktop.org,
-	Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-Subject: Re: [PATCH 7.3,6.18,6.12,6.6,6.1] drm/amdgpu: clear the entire mapping when partially unmapping
-Date: Fri,  4 Dec 2026 14:49:42 -0500
-Message-ID: <2026-12-04-1-daily-reply-0002@kernel.org>
+	hch@lst.de,
+	kbusch@kernel.org,
+	shao.mingyin@zte.com.cn
+Subject: Re: [PATCH 7.3.y] nvmet-auth: store the DH-CHAP key offset instead of hardcoding it
+Date: Fri,  4 Dec 2026 14:49:43 -0500
+Message-ID: <2026-12-04-1-daily-reply-0003@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203210330.1038116-1-cascardo@igalia.com>
-References: <20261203210330.1038116-1-cascardo@igalia.com>
+In-Reply-To: <20261203211634957vQCH9AzUnzzZLZ67QXrle@zte.com.cn>
+References: <20261203211634957vQCH9AzUnzzZLZ67QXrle@zte.com.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,12 +62,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> commit 8b899b15cb3f210f476e044760f0208f3182f9a5 upstream.
+> commit 62dae895f986f7459fea1deebd89a0bce76a886f upstream.
 >
-> When we partially clear a BO mapping, we only add the partially unmapped
-> region to the freed list.
+> nvmet_auth_set_key() accepts variable-width hash identifiers, but
+> nvmet_setup_auth() always skips ten bytes before extracting the key.
 
-Queued for 7.3, 6.18, 6.12, 6.6 and 6.1, thanks.
+Queued for 7.3, and your 6.18, 6.12, 6.6 and 6.1 backports for those
+trees, thanks.
+
+On top of it I also took "nvmet: synchronize DH-CHAP secret removal"
+for 7.3, 6.18 and 6.12, and "nvmet: lock config semaphore when
+accessing DH-HMAC-CHAP key" for 6.6 and 6.1, so the key handling is
+under nvmet_config_sem on every tree.
 
 -- 
 Thanks,
