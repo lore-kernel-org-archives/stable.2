@@ -1,48 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388810;
-	b=pxKs5I6t7R+MpgXNZUtVF8zqVg5hh5FDWC3kl5tr9JYlgU9RtHtRPZTk18T5J3tt6JyH
-	 lKVA0OGrOtHqzmvrRLSU1S5/VP/LpYothI7hd5rRbe1jH6Kw13VhXDxXWieMqFzik9srv
-	 HYf8Ks8u44JQBARHF1ZSPgA0+yiqQFPSk8lKo63m8f88MfiSxx4Fxy7rMJ5ULbcMiUB9l
-	 g1/qTFvpB4p3S14yQkky2Z1a6AnpBXR1SAyfmCo5twuTsoiVzBVr6Y9v3z2aaRx1nM2Cf
-	 HuuSKDbXdbM3UcAf71NeYZY148htLiY7hrQTC0rH7HC0syWIdVoCBjanWyG+ujf+6kA==
+	t=1796388818;
+	b=HLLsGZ2Ag4+Z/MbkLl5dTmrmM9rSEm9dBK2el9HJlAHgKCs9Wx2CMuTuTLnrGlAwZNdi
+	 f1oZv6Atzb+aBFXdX0eI1apHEMA3gAoYxZH1AcLnHNfNz/V5sVoJWlD1Q0tMMHAXLL0rk
+	 aaStmIJgXkVD7WCLQEu8Mf6BOL9oVXKydlOBW5a1zdFDvLNdIbaBI5UiCVd62nOEBemtY
+	 eTsPGXnBosVAWlJVl41AFNG5lD7cT8gTJ+kQP5gHwDhj2RKzLB9Ej2RezAVEbsfUeNlQV
+	 wD6k+EN5bZAA8pLg9w4c6HJWxtCVoli8tiA5lJTAeYao50mecPN9wXocMW2j0CAaiUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388810;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=sIsTS3wSSSG+s2og7yKelBBEPzh7yD1TvuEQZrdRfyo=;
-	b=IMCh45W23pQUxhLTvtuLjCpc5863P5bqjbm8UI5+lF2u/O/TV/3HViDekHZY8daDCMmt
-	 BbizjabTcVZb6Z+yD22Rl203VzFoMKKvciD65rrEHGf4Sq3c6tMLAMvxPdjKbK9f2WDMQ
-	 c4qb+mP0Pcxkv0ydWgVIp9LVl/HqOqjon87MbSszmV54k5pqugo08/hMXIM9ybglLgSqA
-	 5gc9Zq+oynE6vHzU/OTfr2QY6b8FwuOg5cpoukD7RRyNJQKdcYz0W98YnoNRkP5fX6bai
-	 DtbghhSFPodmq6kbr4i+YxXruR4OdiqsMGwUep4/mqKsX5uXHUdYMdX+ujgW9H1Nwww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388818;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=kRVf8FiYAc48Vi4bUjLTIQrOB83zbf5qOsX+C3IaUBQ=;
+	b=22fSbRSiY5LwBZo9mWR8bupfIxzQoS8X/5ANXApAFmpxYtQJOgzD/2Up/vmq2zmmElbH
+	 RNhwtnBjh9SVWHvMzJvsrNdbLL+CfGKcnvsHLtkDUgt4GD/3E1J5xvSwUAaKzuM11MRlC
+	 S5Yp6XygRrORDQU7mcv0gMh2ygnBvZp2/2j1uWkddFymTVoaVYvMadBFZc4k4gfXZTGLo
+	 vMh9X28+wWP9iWRB1hbqd0kffROOV10R7tnaHI3DMpLwF81guFkePCfdnA2ruqcJlnom6
+	 uQ9VQI1qYeqpc2CwohWndN7hTlbYhUC/KIY7L5b3NMUPsYtX7QDH2/08rtdMHohmORg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kvW1LWZF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GwI92RF3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF92C606A32C;
-	Fri,  4 Dec 2026 12:53:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82067606A32C;
+	Fri,  4 Dec 2026 12:53:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kvW1LWZF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 473251F00939;
-	Fri,  4 Dec 2026 12:53:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388809;
-	bh=sIsTS3wSSSG+s2og7yKelBBEPzh7yD1TvuEQZrdRfyo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=kvW1LWZF8HFIFVhvHFVk2jyE3Nlj5Y/32qv0tMYp1Pi7rgTZ8dL8M8jfNQ1sDW/I3
-	 ZDf7iS7ldg37FzKGByDMi5M4eWgCOF5HYxZ7RBiMP6NPnrbfraDee0rEbqhkl/ainx
-	 YjdlcZfZZOFCb0JdoJW/xudIOKhizbhNXID3NBJHJ2BmuWOCmA+EA7gOKBLKWWn62X
-	 AgwfSuzNDLfPyD18r3kDzykCljyT7R8U3PLiIWoAz5gdBozytxVv2zu9moikv91WJw
-	 k7HxMMmWzTwthbqRwJYGmPNVrUHZiqFH7syZRjdADY6QkPUF3RPQl0R4gXFARyG8YX
-	 XFmBhfw+srGPg==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:50:01 +0100
-Subject: [PATCH v2 10/31] mm/khugepaged: don't wait for userfaultfd
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GwI92RF3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 990BE1F00935;
+	Fri,  4 Dec 2026 12:53:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796388818;
+	bh=kRVf8FiYAc48Vi4bUjLTIQrOB83zbf5qOsX+C3IaUBQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=GwI92RF30DCmxH2y5pYCurlbJKZ7TETKikDXt3oDoqQ67Xk/svsql+y5XWaO09Q6u
+	 akZ0R9Mij8TNM5MTLGtJv4GYhOWxW+WlfT/3Ao0+abtHNRwi2lD3bFbkta6G0NUdQv
+	 ATzjPKBUmTt2O0oed2Kcv2YDjb6dnKiGJ7IuLNbI=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0764/1059] iio: imu: inv_icm42600: fix parsing of all FIFO frames for odr change
+Date: Fri,  4 Dec 2026 19:04:55 +0900
+Message-ID: <20261204100703.800890717@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,114 +62,92 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-10-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-To: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
- Chris Mason <mason@kernel.org>, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1549; i=david@kernel.org;
- h=from:subject:message-id; bh=PSZSMzuyIDKA55xtNsfn/CqOJvdtd82MsvqjLD2jaVg=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv1fe1VnrotbTHbhspP9h26XaZXLhH01C6j/xnJkB
- vuWehXGjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACZiMoWRYc2FnTZ3Pyydtyb7
- gMMD9st/c15d8Yy85qCu8000fMmhnfMYGabWTFykHm/UfL9LIp1Xc645V33ICU+OB7wBMnFsgmH
- rOQE=
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Transfer-Encoding: 8bit
 
-khugepaged and MADV_COLLAPSE can end up triggering userfaultfd faults if
-MADV_DONTNEED + UFFDIO_WRITEPROTECT races with collapse on a VMA
-registered for both MISSING and WP mode. The fault flags are
-FAULT_FLAG_ALLOW_RETRY alone, so handle_userfault() sleeps in
-TASK_UNINTERRUPTIBLE.
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-Consequently, khugepaged or the MADV_COLLAPSE caller can sleep forever,
-if user space never resolves the fault.
+------------------
 
-Let's fix it by rejecting anything non-present that is uffd related by
-checking pte_swp_uffd_any(), just like in collapse_scan_anon().
+From: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
 
-This has medium urgency, as unprivileged users can make khugepaged sleep
-forever.
+[ Upstream commit 4a141623442888458d147f4e61fe47411c0e4e17 ]
 
-Fixes: 2bad466cc9d9 ("mm/uffd: UFFD_FEATURE_WP_UNPOPULATED")
+For getting all odr change events, we need to parse all FIFO frames
+in each iio device. Fix this correctly by sending effectively all
+frames to all iio devices.
+
+Previously only batches of frames containing a matching sensor event
+were sent to the corresponding iio device.
+
+Fixes: f670d4d34773 ("iio: imu: inv_icm42600: fix odr change not caught in certain cases")
 Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/khugepaged.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../imu/inv_icm42600/inv_icm42600_buffer.c    | 24 ++++++++-----------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
 
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index 1c439b88879d3..2e8e5b94ce8fc 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -1185,6 +1185,13 @@ static enum scan_result __collapse_huge_page_swapin(struct mm_struct *mm,
- 			goto out;
- 		}
+diff --git a/drivers/iio/imu/inv_icm42600/inv_icm42600_buffer.c b/drivers/iio/imu/inv_icm42600/inv_icm42600_buffer.c
+index cb4520b184b01..9bb5fe639955e 100644
+--- a/drivers/iio/imu/inv_icm42600/inv_icm42600_buffer.c
++++ b/drivers/iio/imu/inv_icm42600/inv_icm42600_buffer.c
+@@ -531,22 +531,20 @@ int inv_icm42600_buffer_fifo_parse(struct inv_icm42600_state *st)
+ 		ts = iio_priv(st->indio_gyro);
+ 		inv_sensors_timestamp_interrupt(ts, st->fifo.watermark.eff_gyro,
+ 						st->timestamp.gyro);
+-		ret = inv_icm42600_gyro_parse_fifo(st->indio_gyro);
+-		if (ret)
+-			return ret;
+ 	}
  
-+		if (pte_swp_uffd_any(vmf.orig_pte)) {
-+			pte_unmap(pte);
-+			mmap_read_unlock(mm);
-+			result = SCAN_PTE_UFFD;
-+			goto out;
-+		}
++	ret = inv_icm42600_gyro_parse_fifo(st->indio_gyro);
++	if (ret)
++		return ret;
 +
- 		vmf.pte = pte;
- 		vmf.ptl = ptl;
- 		ret = do_swap_page(&vmf);
-
+ 	/* handle accelerometer timestamp and FIFO data parsing */
+ 	if (st->fifo.nb.accel > 0) {
+ 		ts = iio_priv(st->indio_accel);
+ 		inv_sensors_timestamp_interrupt(ts, st->fifo.watermark.eff_accel,
+ 						st->timestamp.accel);
+-		ret = inv_icm42600_accel_parse_fifo(st->indio_accel);
+-		if (ret)
+-			return ret;
+ 	}
+ 
+-	return 0;
++	return inv_icm42600_accel_parse_fifo(st->indio_accel);
+ }
+ 
+ int inv_icm42600_buffer_hwfifo_flush(struct inv_icm42600_state *st,
+@@ -569,20 +567,18 @@ int inv_icm42600_buffer_hwfifo_flush(struct inv_icm42600_state *st,
+ 	if (st->fifo.nb.gyro > 0) {
+ 		ts = iio_priv(st->indio_gyro);
+ 		inv_sensors_timestamp_interrupt(ts, st->fifo.nb.gyro, gyro_ts);
+-		ret = inv_icm42600_gyro_parse_fifo(st->indio_gyro);
+-		if (ret)
+-			return ret;
+ 	}
+ 
++	ret = inv_icm42600_gyro_parse_fifo(st->indio_gyro);
++	if (ret)
++		return ret;
++
+ 	if (st->fifo.nb.accel > 0) {
+ 		ts = iio_priv(st->indio_accel);
+ 		inv_sensors_timestamp_interrupt(ts, st->fifo.nb.accel, accel_ts);
+-		ret = inv_icm42600_accel_parse_fifo(st->indio_accel);
+-		if (ret)
+-			return ret;
+ 	}
+ 
+-	return 0;
++	return inv_icm42600_accel_parse_fifo(st->indio_accel);
+ }
+ 
+ int inv_icm42600_buffer_init(struct inv_icm42600_state *st)
 -- 
-2.56.1
+2.53.0
+
+
 
