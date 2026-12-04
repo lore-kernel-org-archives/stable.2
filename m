@@ -1,66 +1,95 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796357759;
-	b=tH3dOAr2ro2krsVttIGoTqegbYIw99Vr2JF8eXFN1B5yrR4rLdaQtz0w+wCPYojV8g8M
-	 vshAf3Kw5x0R77HlJGOWtuSQZa2bnwz5uaVdw0pT4E8y18zPAVmGG8WMEts4LBAAb2Rk3
-	 +rEWZtKKaYG1WMRP2Vwyc5aXTjYzTJ7V2+zlDzUufkzMKWoaOM4nlu2RewBonlGup53iN
-	 SLPGZb2fgLr+aSgJG2EeujO8zSj5H2DlVfZaCEOhdevM2TVSM7KojD0gL2QoEqfSMMKKh
-	 2qH58NC5MrNn+QQvt5EI+k/atXOjEVGKBWVVPD0iuO1dn4uwgW3Odnqy9xqPpHtrwkQ==
+	t=1796357758;
+	b=N4Ce8+zoNq+/JY2JpQTFLtXQud9YwRVgN82W6H/Ki3zf9D4AFT0ipd1KTccpzlvVkvT1
+	 kvfbseKyM9w4z1Sw8QuXEx1ZySy4SSjUoiyOU0QNssQmzL83Y+CWwube0n47FCHqzGrEb
+	 mILElOZmMP7XFDxG1umNkv1PWdyxLUr/LrHL2CEVM5rfHrM98lMKZATVxAIWoyzyzt4P6
+	 4Y17pujMY4b2JHshfFtNafOQPqQUgnmMlVNMhMvcwUJLpM6QMJQbXETbvsUiBqkxnNtay
+	 lH3OoqNUBNC97Rr2/jM6UjE/jp8z/HR5WkDQd72AYyHu7mvLwhN+gatKRZckxbQXE4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796357758;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tUp17AFujYsO+zluTSfEZtroOmpOm+dMfsOySObUMQ4=;
-	b=yykdh+MWa2iU30enwR3Uz/o0PkNAlECmFpP4fbP+SN1z+UlNMb/WksdYBNRxRdjSY97S
-	 MUaBSVztvytKiU33i9Vg1S6rAH35+TaejXiO87jqgzcbJ1W2MrvbXGJTf97WA/ShB7sYT
-	 G2JbUuNN1Iqy7f3QR0vWEf/JA5PHiqa5ZItdfV6FEANpB/pVPQGb6XV4WHQFnXYajzWT0
-	 /lqNvstkUER5v3Iy5/xXK2BKb5P0Pi4VkQm6Yfk5j7M0EzoWG5oqUJsJ5xRt0WuBdlOYC
-	 sNb0J2EEq25cS5hfWkq1NeVwfKPVYia8/XDtHjqyeCPeoUqD9B6D8GfJIN6w/ySaQ4w==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=nH1fYq9KOpv+/NRLdV1/jzct92LNZx3GKk3gLWnTb6Y=;
+	b=BwNw2jzF8AfLFmLGz5iE4xLZ/Lz3J+3UNlYv+ClBv8IAtPs/1bWY8KEEToUxht4il0d4
+	 qVGXZIZxvRiccTecdmkNhwlfmL3Gs9pO3DGZb1/vLARmclGqRVYnteCh5ehPuBJmUh2J5
+	 Wqb8lq+dWyTdxTMKQOXpKFnZImudMbi/I4mo3C+K/yxsTmfbc70jPcuGasGfMebJce4My
+	 ECMjkXDhZaC6Lri370nBSfEu2BRq4epVCrp+eD86my48QNROLhB7vRDU/r4SYHq2PGCp/
+	 Iqw/VMlsh6A6wYW1pid/bF3jlPP44d2o+1fs7RXKkBaF6taCesnrXijD0RQcdDVUtYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lq0hAIwf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lm2QWp1k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1176606A32F
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:15:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lq0hAIwf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E231C1F000CE;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2EA6606A32C;
 	Fri,  4 Dec 2026 04:15:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lm2QWp1k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1808D1F000C2;
+	Fri,  4 Dec 2026 04:15:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796357759;
-	bh=tUp17AFujYsO+zluTSfEZtroOmpOm+dMfsOySObUMQ4=;
+	s=k20260515; t=1796357757;
+	bh=nH1fYq9KOpv+/NRLdV1/jzct92LNZx3GKk3gLWnTb6Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lq0hAIwfNEmjPIr6dG6SEGeiaO2xrncFfobs58KjdRSjNuKNmErBfpqpFP1mt9FZS
-	 nTzE5OIQkpB29OCtyKZv67Qzs8CjPssK7u0EWp/1GR6ga0xjL8PX6AcQeY/DsFNrZL
-	 tR/VSC5sUKNnsIyvjpAbmJw1ApVu+FCZH2NHjjjLT/Rg9PgG1gqNIRdqVDiaYF3G/E
-	 pXs380F0DmcxzQlWmnrlxEnp5kB+nkTHz3u85FHXYY3/0pGWmXY9/HsO4RGXZeFrNB
-	 0EP0QEcrjzK5e353PiPtcT0qLBVEoLUddFgRbcAH1npWilGUCHxpF8IKlyubJ2ApdL
-	 pQbXLL3S3DFKg==
+	b=Lm2QWp1ke/qxV9ct1umQ0YVbA2krv84l3FKwziixLiuFz4kZUVEz7Uq2VzJkResz2
+	 wIMXODthi6C1+854xHJ0bkeK0AsHWPQIEwA50R59wRKBI/K7MJRK2h1OjcI55UZR07
+	 sRRgBSmMhtRE3EqHYjp77f/fFyBGvfhjBttRsK1S8sfairyRJvW6Y1AuiGmw+eXgjb
+	 RO8zJL1eOzMXOUP6v4HwhJUv3qCf9JYTEEfAe54CiqY3OLOlZRzrnaCExRkgOe2tly
+	 +5feA+Jbf4vIAfb/03+Q8brC8y9PFZ2fSuNBTWCveZjc5dPozuoNcjduwOnmbiQ1VN
+	 rZQi9fieASUrQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Paul Moses <p@1g4.org>,
-	Namhyung Kim <namhyung@kernel.org>,
+Cc: Ian Rogers <irogers@google.com>,
+	James Clark <james.clark@arm.com>,
 	Adrian Hunter <adrian.hunter@intel.com>,
 	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Athira Rajeev <atrajeev@linux.vnet.ibm.com>,
-	Ian Rogers <irogers@google.com>,
+	Alexandre Ghiti <alexghiti@rivosinc.com>,
+	Andrew Jones <ajones@ventanamicro.com>,
+	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
+	Athira Jajeev <atrajeev@linux.vnet.ibm.com>,
+	Atish Patra <atishp@rivosinc.com>,
+	Changbin Du <changbin.du@huawei.com>,
+	Darren Hart <dvhart@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Huacai Chen <chenhuacai@kernel.org>,
 	Ingo Molnar <mingo@redhat.com>,
-	James Clark <james.clark@linaro.org>,
 	Jiri Olsa <jolsa@kernel.org>,
+	John Garry <john.g.garry@oracle.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Kajol Jain <kjain@linux.ibm.com>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Leo Yan <leo.yan@linaro.org>,
 	Mark Rutland <mark.rutland@arm.com>,
+	Mike Leach <mike.leach@linaro.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Paran Lee <p4ranlee@gmail.com>,
 	Peter Zijlstra <peterz@infradead.org>,
+	Ravi Bangoria <ravi.bangoria@amd.com>,
+	Sandipan Das <sandipan.das@amd.com>,
+	Sean Christopherson <seanjc@google.com>,
+	"Steinar H. Gunderson" <sesse@google.com>,
+	Suzuki Poulouse <suzuki.poulose@arm.com>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Will Deacon <will@kernel.org>,
+	Yang Jihong <yangjihong1@huawei.com>,
+	Yang Li <yang.lee@linux.alibaba.com>,
+	Yanteng Si <siyanteng@loongson.cn>,
+	bpf@vger.kernel.org,
+	coresight@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 2/2] perf record: Reject CPU indices equal to the mask size
-Date: Thu,  3 Dec 2026 23:15:51 -0500
-Message-ID: <20261204041543.2574571-2-sashal@kernel.org>
+Subject: [PATCH 6.6.y 1/2] libperf cpumap: Add for_each_cpu() that skips the "any CPU" case
+Date: Thu,  3 Dec 2026 23:15:50 -0500
+Message-ID: <20261204041543.2574571-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204041543.2574571-1-sashal@kernel.org>
+In-Reply-To: <2026120242-finite-impure-8f05@gregkh>
 References: <2026120242-finite-impure-8f05@gregkh>
- <20261204041543.2574571-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,61 +99,97 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Paul Moses <p@1g4.org>
+From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit 82b4a28e758816365405e01d9ed09027d13ef77a ]
+[ Upstream commit 5805c82513c444333efb086017be8d666336858a ]
 
-record__mmap_cpu_mask_init() rejects CPU indices greater than nbits but
-accepts nbits itself. Valid indices end at nbits - 1. When nbits is a
-multiple of BITS_PER_LONG, __set_bit() accesses the word immediately past
-the bitmap allocation.
+When iterating CPUs in a CPU map it is often desirable to skip the "any
+CPU" (aka dummy) case. Add a helper for this and use in builtin-record.
 
-User specified recording thread masks reach this write before they are
-intersected with the selected CPU mask. For example, an affinity mask
-containing CPU 64 overruns a bitmap allocated for 64 possible CPUs.
-
-==40343==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bbab4000018 at pc 0x6195de57af45 bp 0x7ffe25545d20 sp 0x7ffe25545d18
-READ of size 8 at 0x7bbab4000018 thread T0
-
-Reject indices greater than or equal to nbits before setting a bit.
-
-Fixes: cbd7bfc7fd99acdd ("tools/perf: Fix out of bound access to cpu mask array")
-Signed-off-by: Paul Moses <p@1g4.org>
-Acked-by: Namhyung Kim <namhyung@kernel.org>
+Reviewed-by: James Clark <james.clark@arm.com>
+Signed-off-by: Ian Rogers <irogers@google.com>
 Cc: Adrian Hunter <adrian.hunter@intel.com>
 Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Athira Rajeev <atrajeev@linux.vnet.ibm.com>
-Cc: Ian Rogers <irogers@google.com>
+Cc: Alexandre Ghiti <alexghiti@rivosinc.com>
+Cc: Andrew Jones <ajones@ventanamicro.com>
+Cc: André Almeida <andrealmeid@igalia.com>
+Cc: Athira Jajeev <atrajeev@linux.vnet.ibm.com>
+Cc: Atish Patra <atishp@rivosinc.com>
+Cc: Changbin Du <changbin.du@huawei.com>
+Cc: Darren Hart <dvhart@infradead.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Huacai Chen <chenhuacai@kernel.org>
 Cc: Ingo Molnar <mingo@redhat.com>
-Cc: James Clark <james.clark@linaro.org>
 Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: John Garry <john.g.garry@oracle.com>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: Kajol Jain <kjain@linux.ibm.com>
+Cc: Kan Liang <kan.liang@linux.intel.com>
+Cc: Leo Yan <leo.yan@linaro.org>
 Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Mike Leach <mike.leach@linaro.org>
 Cc: Namhyung Kim <namhyung@kernel.org>
+Cc: Nick Desaulniers <ndesaulniers@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Paran Lee <p4ranlee@gmail.com>
 Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: stable@vger.kernel.org
+Cc: Ravi Bangoria <ravi.bangoria@amd.com>
+Cc: Sandipan Das <sandipan.das@amd.com>
+Cc: Sean Christopherson <seanjc@google.com>
+Cc: Steinar H. Gunderson <sesse@google.com>
+Cc: Suzuki Poulouse <suzuki.poulose@arm.com>
+Cc: Thomas Gleixner <tglx@linutronix.de>
+Cc: Will Deacon <will@kernel.org>
+Cc: Yang Jihong <yangjihong1@huawei.com>
+Cc: Yang Li <yang.lee@linux.alibaba.com>
+Cc: Yanteng Si <siyanteng@loongson.cn>
+Cc: bpf@vger.kernel.org
+Cc: coresight@lists.linaro.org
+Cc: linux-arm-kernel@lists.infradead.org
+Link: https://lore.kernel.org/r/20231129060211.1890454-6-irogers@google.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Stable-dep-of: 82b4a28e7588 ("perf record: Reject CPU indices equal to the mask size")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/builtin-record.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/lib/perf/include/perf/cpumap.h | 6 ++++++
+ tools/perf/builtin-record.c          | 4 +---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
+diff --git a/tools/lib/perf/include/perf/cpumap.h b/tools/lib/perf/include/perf/cpumap.h
+index e38d859a384d2..4e0e4c3533973 100644
+--- a/tools/lib/perf/include/perf/cpumap.h
++++ b/tools/lib/perf/include/perf/cpumap.h
+@@ -51,6 +51,12 @@ LIBPERF_API bool perf_cpu_map__has_any_cpu(const struct perf_cpu_map *map);
+ 	     (idx) < perf_cpu_map__nr(cpus);			\
+ 	     (idx)++, (cpu) = perf_cpu_map__cpu(cpus, idx))
+ 
++#define perf_cpu_map__for_each_cpu_skip_any(_cpu, idx, cpus)	\
++	for ((idx) = 0, (_cpu) = perf_cpu_map__cpu(cpus, idx);	\
++	     (idx) < perf_cpu_map__nr(cpus);			\
++	     (idx)++, (_cpu) = perf_cpu_map__cpu(cpus, idx))	\
++		if ((_cpu).cpu != -1)
++
+ #define perf_cpu_map__for_each_idx(idx, cpus)				\
+ 	for ((idx) = 0; (idx) < perf_cpu_map__nr(cpus); (idx)++)
+ 
 diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
-index 30e57aae7f252..492c8568ff179 100644
+index ddaf38f92898f..30e57aae7f252 100644
 --- a/tools/perf/builtin-record.c
 +++ b/tools/perf/builtin-record.c
-@@ -3532,8 +3532,8 @@ static int record__mmap_cpu_mask_init(struct mmap_cpu_mask *mask, struct perf_cp
+@@ -3531,9 +3531,7 @@ static int record__mmap_cpu_mask_init(struct mmap_cpu_mask *mask, struct perf_cp
+ 	if (cpu_map__is_dummy(cpus))
  		return 0;
  
- 	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpus) {
--		/* Return ENODEV is input cpu is greater than max cpu */
--		if ((unsigned long)cpu.cpu > mask->nbits)
-+		/* Return ENODEV if the CPU index is outside the mask. */
-+		if ((unsigned long)cpu.cpu >= mask->nbits)
+-	perf_cpu_map__for_each_cpu(cpu, idx, cpus) {
+-		if (cpu.cpu == -1)
+-			continue;
++	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpus) {
+ 		/* Return ENODEV is input cpu is greater than max cpu */
+ 		if ((unsigned long)cpu.cpu > mask->nbits)
  			return -ENODEV;
- 		__set_bit(cpu.cpu, mask->bits);
- 	}
 -- 
 2.53.0
 
