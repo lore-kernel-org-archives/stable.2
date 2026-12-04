@@ -1,51 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796421032;
-	b=izrYR9AveF6+PLoX2ru9o4IiGi7SA3M6vLsYsAnFBlW0Ag+e4aF6l2uZjYq3H86XVmVK
-	 alUFZTPvhg/60gIxGoqYQ5Kin/w3YosYyxC3Yj/P0NQEgxtuO/sgscmc2/rKFJSzTc2eW
-	 ROvOIDvhGyrT95uSDh7TWw7/iz7N263Qgh5Y+LyFS6J6VV8FPte1jNcQAsryGuZZ+fXT8
-	 5tNvPB1SXHAjdHin/Dzph5g5mqo6YrTcUgTaa6MBcXzgWLRXpz7bC0w/qlXtljSZaCNpD
-	 CNqoyOTS9iFclqJfy21KEdSEvN9ImCFht256l+XXAeCwqsLJbv5kKlopf2GoHwyy9eg==
+	t=1796421060;
+	b=NAAtKVXZusRbbtPr7i/6DVu3aHV6RrSlpfBELUoaT/3d5agrM2V2du8jBJBZCKOi7alK
+	 CxSB7+jLhStRwxiPsiVPG1uQ+DpQTREmcG3rik2q+btUCpYttJ4XGJpH7Wi/tRWqlrCa9
+	 2xvc7FvN+PfsNe04ps9aog78bFYihjah/PhDr7u+MHMULDuassKNzVdCyOnaid3GT/+OF
+	 Mwvsq6XkgXwdebUSLh5QGROOVAaoKTnXlWetHHEb0mSqTIbkdRvbysCpM117OX1KfGC88
+	 XAQ6jYJPleByXCzzmxAj5trj5AJGH9oVT729MfZorpdlWSCfO1V/5V8cTLQLz9eQwMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796421032;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kmr3164qPFsjIE1Ad0vSvrYDlyurEZPVdeWesJ8sLd8=;
-	b=EDYZ+WT6Qu8KnUV5L2H6aR1SRObO5o2e//t7IP7oA6wmUC2gEw/y5Qrw6O4KNfymHErR
-	 /BgzlHXgCCs6CfcsJtxDREMaDFzMl0PbjspfnvJvBex/qfuRn7TFOzWoEUA7iPMRW7TYe
-	 V7l3V0YmfbBEJZZAFx9jPKaizhFQCl8nNX250cz9YLf2fIsd7pDFSBVpzMH9gaaZdHiDw
-	 TMARNfbghTe5BqE+qulbUw3RxrzU+K3E20qh9rfd/DMISlVumHdR91ZAClpyTJEEzGsfs
-	 C6R+Bf5unzMMgvKHTNYFCbgwXGwef1w4BjU/N9siqZ+7UnmoAHqDlU2pL0tq1yaVmVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796421060;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=2REPrtaHrROb2JZWSDzM/4bvNORZkfJ9xkotZ9FWfhg=;
+	b=QKfWcv+r6ulPua+H5qfVXiLqgNUgtk+EwWSvLKbC2BLs0ySDyIIJPDMejPqqTeHQbRy8
+	 myeJ6L2O1+D5TdHdXvtAJ66sH6R3lmwMjwzASvTnH0IXBlc+b19v1phMv3fT9agftjqTS
+	 A5QYWe9O3Sox7vD7rsYgRuwKQcfVHZtOoPSO7KhlNm3nJWghaVaOc1K2bDSPqkFYThcec
+	 aBhCnzdNsVLdn1LwPNPH0rAqlYmzoHW764OcyMcHg+q1jd1nsaZOR906216haSBcuc3Ku
+	 W1roab5OE1qqO4A6/Z6zaPLOoQGW0edLhz8lHsRwBBM4QdtwAUOvCdILBaFRILoQu4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="hNT/TXQl";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=amQ01+c0;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4FC606A333;
-	Fri,  4 Dec 2026 21:50:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B5E6606A687
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 21:51:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B5E6606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hNT/TXQl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A26D1F00A07;
-	Fri,  4 Dec 2026 21:50:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796421032;
-	bh=kmr3164qPFsjIE1Ad0vSvrYDlyurEZPVdeWesJ8sLd8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hNT/TXQl32sWWOkEcAdQU7PSroBnoRGH0JY8YdXYzNzMKFLSQhlvhuh830xLOybVX
-	 7Qfbk1BCvFYws2Soaztrl0uo21c5L9/5t5jFz1HsNv4iLlwHgMClL758Fbjerbsqfu
-	 vTPdjQyji82mVPwqEp9s0htyr8t15zk6oIgIx9GI=
-Date: Sat, 5 Dec 2026 06:18:30 +0900
-From: Greg KH <gregkh@linuxfoundation.org>
-To: GitMcSwig@gmail.com
-Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ALSA: hda/realtek: Fix woofers on Dell Inspiron 16 7640
- 2-in-1
-Message-ID: <2026120508-silliness-filtrate-8737@gregkh>
-References: <20261204-dell-7640-woofers-v1-1-4366d1074041@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=amQ01+c0
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 2FEF31A1969;
+	Fri,  4 Dec 2026 21:50:59 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0478F603C4;
+	Fri,  4 Dec 2026 21:50:59 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E287011EA17E9;
+	Fri, 04 Dec 2026 22:50:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796421058; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=2REPrtaHrROb2JZWSDzM/4bvNORZkfJ9xkotZ9FWfhg=;
+	b=amQ01+c00ZrhFEvRBAtM7sLvGqjaUXvh1hQrcMyss0WG3KjWYUacq0dQqNdI9l3GgTYp/q
+	zOq+zKFPpxLMgk9rXjAZtE6SGBZADhrk1UagPOLDQ9iFD+ahM6LF8xkCCyaXZNd+GoYVgV
+	xcFxtkBBvc7trgJkGthYLxfF73AHY+D/1vU86kk2cB+SYLCYpezlR1eJbhOg/OFn76UcQB
+	qsRXuZAlPMwNtVAtNZsSEeppQnXzXNT94SUWv3b1XXt/iuf0BSlpubIM23JmJsCnfhzziE
+	f0bRooOtwAvHFhjM/kARx9gchxVbhWBy6ooQ35XIY07ot5NpQzYKHn+8oNb8/g==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Richard Weinberger <richard@nod.at>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, Ziheng Wei <zihengw03@163.com>
+Cc: stable@vger.kernel.org, linux-mtd@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261204091047.1768390-1-zihengw03@163.com>
+References: <20261204091047.1768390-1-zihengw03@163.com>
+Subject: Re: [PATCH] mtd: nand: ecc: release OF node reference when
+ platform device is not ready
+Message-Id: <179642105784.1389060.861806694813060245.b4-ty@bootlin.com>
+Date: Fri, 04 Dec 2026 22:50:57 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,38 +71,29 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-dell-7640-woofers-v1-1-4366d1074041@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.14.3
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri, Dec 04, 2026 at 08:31:06PM +0000, GitMcSwig via B4 Relay wrote:
-> From: GitMcSwig <GitMcSwig@gmail.com>
+On Fri, 04 Dec 2026 17:10:47 +0800, Ziheng Wei wrote:
+> In nand_ecc_get_on_host_hw_engine(), of_parse_phandle() acquires a
+> reference on the nand-ecc-engine device_node. If of_find_device_by_node()
+> returns NULL, the function returns ERR_PTR(-EPROBE_DEFER) without calling
+> of_node_put(np), leaking a device_node reference on every deferred probe.
+> 
+> Call of_node_put(np) right after of_find_device_by_node(np).
+> 
+> [...]
 
+Applied to mtd/next, thanks!
 
-Hi,
+[1/1] mtd: nand: ecc: release OF node reference when platform device is not ready
+      commit: 27d2c7bfe0667f439baffb9f057405df82c6819d
 
-This is the friendly patch-bot of Greg Kroah-Hartman.  You have sent him
-a patch that has triggered this response.  He used to manually respond
-to these common problems, but in order to save his sanity (he kept
-writing the same thing over and over, yet to different people), I was
-created.  Hopefully you will not take offence and will fix the problem
-in your patch and resubmit it so that it can be accepted into the Linux
-kernel tree.
+Patche(s) should be available on mtd/linux.git and will be
+part of the next PR (provided that no robot complains by then).
 
-You are receiving this message because of the following common error(s)
-as indicated below:
+Kind regards,
+Miquèl
 
-- It looks like you did not use your "real" name for the patch on either
-  the Signed-off-by: line, or the From: line (both of which have to
-  match).  Please read the kernel file,
-  Documentation/process/submitting-patches.rst for how to do this
-  correctly.
-
-If you wish to discuss this problem further, or you have questions about
-how to resolve this issue, please feel free to respond to this email and
-Greg will reply once he has dug out from the pending patches received
-from other developers.
-
-thanks,
-
-greg k-h's patch email bot
