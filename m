@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382442;
-	b=qD8M3rFDmF/BvAln1N9HefIVpB6l50DRFprXdpXoiyQNJXY58zeqa0AbLGnRICSFpZmN
-	 xVFaZHP8+WcrhdkrfTM7LHd6j/3H4cgtDXrzfpSViCUhVdlm5Ky15wZepXbVZOTT01NY4
-	 dWlX3oxkI6WgIANdx2TsBO8cY+OSy0GMgA3cG5+QaHlhzXAWxSxxD2bTOu+R62QT/q/pU
-	 Eyy4Zdnhfc9yRUiGJW0XC+sr1MWgV1uS1B2aKk7Va+Gya8rqm8ryLYRQf/DAUukWGBR3Y
-	 v0POxUHy8HQfIzSmNU9xVwAgzLTeR0tGT9C9dozMtQTMpEogmmHVYLVi4NUJ/QQr5LA==
+	t=1796382445;
+	b=wvV/fBiivSfXdRNWl0QnuKrfAkQ0Br+mhEbzIanZeGDpSUztZgw8Be7iQx45RbZ2ZBMP
+	 JJuSRrH3AFpYmH874ietTQ1Hzui29vE8Ghv3QXfDzefkmq6PH+e/A2F0HAdteEibY1UWc
+	 bpZhDYsjZmu2lAQdF/njfn34qZaLhmLEug77TLHhyw5iTFjoTUMShdkwxL1YbHgMEegEN
+	 B7fXMQvKX8pgGEmUavUdst7FDnx9YhoWvb36lA+DXa9i1Jv5ft8pdElCK0D8yQuBNdKRa
+	 TU4j4VmScsdbc6KLllh0STJKvw/0FJMUv1R7rFdCJAQjvDN4/oAekxaQcMuP7xySZ6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382445;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=O94eeq18nIXVjj7HK2zbeJZNr7/NVk/gEJxj+msGmiU=;
-	b=vG5umRhrt3+ZklB/OHa0Wu+eZ6qCegvx9FQ3BLbhpPHllc7Mk761YYp11IH8PQG3KUq8
-	 6grcEHsSm33gxTBWnOhQjSyJrkobZBk2SGGGoEi3ufXB/5hvFX5zAYwB0qoE+Ir1du8um
-	 iesXPb9oJOnfp0QJNVBwvr3/HNSpGIRX2TtLy/6Q67jznhR/LQbdPhcV+UNFGhHWbkbQV
-	 ZpwBWBR6BkyQvjFm0gGWdmN9Je2cihs1dlNgwEQabGGyf56wthB8AhoKaWXYmRiJ3Tf9X
-	 lSzMM8fOa8Ko20NUDhRbfaNqGAPU2d3AQ7L/soUdh6G8IiXymTMBp8+E2gxUOr6+wGw==
+	bh=rNfkiHtblO+B9HPV3MjQx+OLSiz+M05I1YNiR+Wde1s=;
+	b=5r2+NY4Rj1Po6G+FjA5j8qDycRUfpueKBukvUNazwUkDlmJd4QioNGSEoVPALrl3QnJF
+	 0caexDdReaB4ivS+0ql35gWVQBbtpuM0UhVNBFA4mRumCL51tDRGUOsf6fTI0o5CE+EZA
+	 nf10eBVh8NLTrvv9QAEmpfzmU7TwoPp89hqCWvOLJVSBmJa6Q/qGM3+3CuCcNH1xNbavi
+	 Q/RwbtwdDeTr8vmEnxqcwFSTRV97W/OXIgpsMdnoZ+eVohtOTwssfMtOsriBDNX6gwSDo
+	 8nyOoTuBO7966tofuTnJJTpYz9VkWvQKsADBojHxMvbzKcn+zkhoHfaa+U/8MiQhRPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0T0D+GGm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=109em0Gx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC6F0606A33C;
-	Fri,  4 Dec 2026 11:07:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04683606A336;
+	Fri,  4 Dec 2026 11:07:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0T0D+GGm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36F161F000CE;
-	Fri,  4 Dec 2026 11:07:22 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=109em0Gx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 745961F000C2;
+	Fri,  4 Dec 2026 11:07:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382442;
-	bh=O94eeq18nIXVjj7HK2zbeJZNr7/NVk/gEJxj+msGmiU=;
+	s=korg; t=1796382444;
+	bh=rNfkiHtblO+B9HPV3MjQx+OLSiz+M05I1YNiR+Wde1s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0T0D+GGm+dUY22neipop+fveR9Gf7r6cdEJpMtZfD434Td+MCGj99ziGPxtxk6TpX
-	 B28PdwjIO8B3iWTlse3/C+6T8x/ySDPaDDVF6zcwhJ5PjxnSUUlQdjmfjRJ524bwrv
-	 7sVmfpuomvs+4bx5RQ9843evRbZdv8Zn9SdduL6o=
+	b=109em0GxXk4haLZqUELkohk+MSKPGdMkgYUaR5c70zdpAEHOb2Y7eSZurnjeXMVMG
+	 lXeIZ5HSCYv4kXDyOp+f+5mnyv9+Eqjtypn/mwLYox+ylfvksy+iOM5SjoePLd+GGo
+	 s/GoNZwVsHslwKI8wFDONTwPgLIutGADp+rwy1h0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Kazinsky <a.kazinsky@ideco.ru>,
-	Tejun Heo <tj@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 6.18 404/703] blk-iocost: Fix overflow in donation weight calculation
-Date: Fri,  4 Dec 2026 19:05:03 +0900
-Message-ID: <20261204100638.582777266@linuxfoundation.org>
+	Ziheng Wei <zihengw03@163.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.18 450/703] hwmon: (nct6775) Fix incorrect struct cast in beep callbacks
+Date: Fri,  4 Dec 2026 19:05:49 +0900
+Message-ID: <20261204100639.763440712@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,46 +67,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alex Kazinsky <a.kazinsky@ideco.ru>
+From: Ziheng Wei <zihengw03@163.com>
 
-commit a56d5a485be4a9d52f0d7b3ed0dc3521367cb986 upstream.
+commit 07571b42cf41d0e42fb890713340a8f0a3c03d56 upstream.
 
-hweight_after_donation() receives usage as u32, clamped to the range
-[1, WEIGHT_ONE]. Since WEIGHT_ONE is 1 << 16, multiplying it by usage
-equal to WEIGHT_ONE wraps the 32-bit unsigned result to zero before
-it is passed to div64_s64().
+On big-endian architectures, writing the in[1-*]_beep, fan[1-*]_beep
+and temp[1-*]_beep sysfs attributes in the nct6775 hardware monitoring
+driver always changes channel 0 due to an incorrect struct downcast in
+the beep store callbacks.
 
-This makes new_hwi zero, which is then clamped to 1, incorrectly
-reducing the cgroup's in-use weight to the minimum.
+The driver defines these sysfs attributes using SENSOR_TEMPLATE(),
+which initializes them as struct sensor_device_attribute (where the
+index is a 32-bit int). However, the sysfs store callbacks
+nct6775_store_beep() and store_temp_beep() incorrectly downcast the
+attribute to a struct sensor_device_attribute_2 (where the index is
+an 8-bit u8).
 
-Cast WEIGHT_ONE to s64 before multiplication to preserve the full
-product.
+Because both structs start with struct device_attribute,
+container_of() resolves to the same base address. On big-endian
+architectures, reading the 8-bit index field from the memory layout
+of a 32-bit int fetches the most significant byte (which is 0),
+rather than the intended channel number.
 
-Found by Linux Verification Center (linuxtesting.org) with SVACE static
-analysis tool.
+This type mismatch causes all beep writes to change the beep setting
+of channel 0, regardless of which channel the user targeted.
 
-Fixes: f1de2439ec43 ("blk-iocost: revamp donation amount determination")
+Fix the type casts in the two store callbacks.
+
+Not runtime-tested: the only big-endian machine available to me (s390x
+under QEMU) cannot build the platform driver (no HAS_IOPORT).
+
+Fixes: 30846993047b ("hwmon: (nct6775) Add support for beep attributes")
 Cc: stable@vger.kernel.org
-Signed-off-by: Alex Kazinsky <a.kazinsky@ideco.ru>
-Acked-by: Tejun Heo <tj@kernel.org>
-Link: https://patch.msgid.link/20261113110842.4189035-1-a.kazinsky@ideco.ru
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Link: https://patch.msgid.link/20261115080203.910033-2-zihengw03@163.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- block/blk-iocost.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/hwmon/nct6775-core.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/block/blk-iocost.c
-+++ b/block/blk-iocost.c
-@@ -1845,7 +1845,8 @@ static u32 hweight_after_donation(struct
- 	delta = div64_s64(WEIGHT_ONE * (now->vnow - vtime),
- 			  now->vnow - ioc->period_at_vtime);
- 	target = WEIGHT_ONE * MARGIN_TARGET_PCT / 100;
--	new_hwi = div64_s64(WEIGHT_ONE * usage, WEIGHT_ONE - target + delta);
-+	new_hwi = div64_s64((s64)WEIGHT_ONE * usage,
-+			    WEIGHT_ONE - target + delta);
- 
- 	return clamp_t(s64, new_hwi, 1, hwm);
- }
+--- a/drivers/hwmon/nct6775-core.c
++++ b/drivers/hwmon/nct6775-core.c
+@@ -1819,7 +1819,7 @@ EXPORT_SYMBOL_GPL(nct6775_show_beep);
+ ssize_t
+ nct6775_store_beep(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
+ {
+-	struct sensor_device_attribute_2 *sattr = to_sensor_dev_attr_2(attr);
++	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
+ 	struct nct6775_data *data = dev_get_drvdata(dev);
+ 	int nr = data->BEEP_BITS[sattr->index];
+ 	int regindex = nr >> 3;
+@@ -1873,7 +1873,7 @@ static ssize_t
+ store_temp_beep(struct device *dev, struct device_attribute *attr,
+ 		const char *buf, size_t count)
+ {
+-	struct sensor_device_attribute_2 *sattr = to_sensor_dev_attr_2(attr);
++	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
+ 	struct nct6775_data *data = dev_get_drvdata(dev);
+ 	int nr, bit, regindex;
+ 	unsigned long val;
 
 
