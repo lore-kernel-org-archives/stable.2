@@ -1,84 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417411;
-	b=4Sj0NYgd9iD4W1exwngVYS68g8v104V6MUfFEtHHwhK2zmARPv4bqiGO8KyIp59c3sIC
-	 ZS0SyORiEPtHvbvN4cRqhyTyohpS2hhhSxosvrpilxtnwX4XTKCpVZmY53v1pMoQ/hoZK
-	 37IBC6CSA1akfkoeEjInLK3+nBl/rWFVe4oNe1C0nQfPiy+w4drt1E7srE9oSQsufJAgx
-	 34q7cY9cec8cxLNRDtqFwHF7fb6oRclzyPC17Aa1zfgXdfdSfBKoICduNJbLHMPdf+CbL
-	 dayGxU7Rmepot2osAUdja9yaKIfCtQtlOS/08c3fIga03BVQjcCpJwHxOo+DcvH12ew==
+	t=1796417428;
+	b=jUGO9nAxq7QExNsqmBvWkG7BkYwe9Q7oiUSrkrE+tfTDlLjKw6h/U9YVHP4yqu9OpzRp
+	 yssjHvooMswcu4Rq6snfv74foZO83+ZNBamSjqwsjCzDzecwrE0QN0IqSVRMnemD5+/6R
+	 SBTxKF3T5XP9Skuu09sr6HUL5pMGUyoHl1rtGFP6sEcFhB9NuKn85qezmZd3XISUuLkSe
+	 +07uIVD4VKKf/GcJpAIvWZ5sYLhGOp22ouoHB0INxQ0UN0G86a//pqjTkq+cRNx/g/FfW
+	 9UHm1iyJEkinFOQSlNmPHjethe8Y0lMf2UC2eVGcIGxlBmkckXrWy7wXmQkhVGCPRMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417411;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417428;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AUiQF6HBXn7PeQsVUS8ditZzWBKqgTovwtXLpa/dysg=;
-	b=vPgvrJNv/U1x5JXpr5bNDUMWyanXI4f7XCE4jlsYF90ZD9VpEI0DAj+pTFnVL5QTcQY1
-	 0ro0ek3P3XL25G3tHK71Av2pZ1CyLa/NiYu9FR/pjiKcfCe0b+hhxAWHiKtVE6tQLTrdB
-	 v2M7Lmduq+GW3+Yngs59A8n0iVGt0ONctauKCwfFJ/eU04pwUUMYp1QlkMlKj+nkegnq9
-	 QANIu1JbPoEKbRkL28iqANB+WMrSwk8XIURVi2jLEfibXK92FnQVE6bFe8THqglMmL/YT
-	 CkJ41JbpxyXpnJBu3+l39x/S4zQJygVYSvUqwtMdCUrMi18d/sOv6AF4r26KP8NH0IA==
+	bh=+Ogk/x0TOK9vzvY9VSRR0t11vpu5+fwmMdl7vQOvLfA=;
+	b=rJ3tyxJr5ggmNJeUIUfTVwyS2vy+k+zbjyhhz5BTAxSrZy+hbF8QYfg5o7QZLF2Maopj
+	 pZLcP+QVJEe+JsBv+vSDH+jtCdGAr+Tw4W7LvegDA4j+erXXxL5/UDWTkGbPZcplys8Up
+	 C+uaK53luzhZK9c2zqTxp5W64pK6uuxs+HbIazKKG5TQ5oGibFUnksyBrKV/6oucWn/67
+	 ngl8ZB4XLTj0nVCuXi/gQHEBkfjzEvx22/HiaXUzTPZ4ov/usrxk/PdjZpco0zcYb06Fv
+	 n0KhQm3eDjW7a+J/JcJYq7Ytq+SenwvxtyTIXiJ4oYU/9YGy71yhq+cjHpHjRg7RoFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IJRp2A93;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xwessY/o";
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD0AF606A322;
-	Fri,  4 Dec 2026 20:50:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD0AF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 748D6606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 20:50:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 748D6606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IJRp2A93
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xwessY/o
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38699cf08dfso1796906eec.1
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 12:50:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796417411; x=1827953411;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=AUiQF6HBXn7PeQsVUS8ditZzWBKqgTovwtXLpa/dysg=;
-  b=IJRp2A93jlwKQ+LcRybhIG9rDmVl5lfa1rdwmItUgNNf5PcgDMBq0wwC
-   vppyAZ+639Fr81OPicMKrPGjEAe/z8yhB15F+TENB/fenAY1PFb/lkvre
-   6X29GRVJ5K3T5iu90oeQQ7L31xCW2sE/MkHNo5KexpgAHOwpMSaTtEMhC
-   gW4SwRuLRig/Ab9nCIbn6Pyem7zhgIyOJjdr0sOkRZSxqUuMU1ft9xLEJ
-   PYw+VTWpDF9drTLMxAS3zZLOGGhfKPsDt+iHbZRjO64SE1w1lLhlZlnB3
-   O5sGuaBf8vWmi5QL9a/TseyMWs5heTKucEYXVOAkJT2LCezShoiynOyf4
-   w==;
-X-CSE-ConnectionGUID: xUKHr5skQ5+S1Lxf3CAXig==
-X-CSE-MsgGUID: hvXW+d/gS3mVjWykWrX+iw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5511496"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5511496"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:50:10 -0800
-X-CSE-ConnectionGUID: vVWdrFiHREunGRAAlIt+3w==
-X-CSE-MsgGUID: UDPUoPDXRg+3FjEv+gafcg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14369105"
-Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by fmviesa003.fm.intel.com with ESMTP; 04 Dec 2026 12:50:10 -0800
-From: Daniel Byrne <daniel1.byrne@intel.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Daniel Byrne <daniel1.byrne@intel.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	dmaengine@vger.kernel.org,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Fenghua Yu <fenghuay@nvidia.com>,
-	Dan Williams <djbw@kernel.org>,
+        d=gmail.com; s=20260707; t=1796417426; x=1797022226; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+Ogk/x0TOK9vzvY9VSRR0t11vpu5+fwmMdl7vQOvLfA=;
+        b=xwessY/oQOKWGEHVJZaTjD7U7eCZcr46c8S/lFGSNmBTTji9M0JM0Te53ZvYC5+d1/
+         +eV0kYW0nT5E6WyTYV38x7f3xfqxz/ZZt4JtIpki1qz+BuZWUfe7bWmG59dXYcsPMIJH
+         zLuqMhH9G4QUnK3ZlnG/k/XyG5XraqffuIm4skWG4y0XJy+BfD7gGpc4srVb+1xC0BOh
+         5onirsYH0PB7QqEAdrebEBOBRL6mTE/lZoHZS2+rVbtonYjOuqC3xyMYlNa1gfLzv83g
+         mM13BSENTvLsIjhYDgwkwu15N22uPunTgtca6PT3wEqKdwyNqpjsPlafFvCFZ7ghaHvc
+         ZUUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796417426; x=1797022226;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+Ogk/x0TOK9vzvY9VSRR0t11vpu5+fwmMdl7vQOvLfA=;
+        b=l1iNnoxBPgIlArVJyzbEvjAqBjmkiSAUusGTyB4So/QtRD/4FsDYKriopeUDGcOxEU
+         +jV+BpGmXnbGDisdKukiipCPyMdMoZn4HL0mWw9JcmpCgl8PuZWQGlnFbVnLnY9//rFv
+         da/VV6DR3Da3lUHk0lpydQkyLqR+vgUHnE8DydT6EB/l/iEy44bG3InBKfKBAZTqsm/9
+         oNrjTowA0Txdy86RusR8AE4fLMNk/diwWUl8VBR6stseANZweG5UWnaKiLO3NqbeYKh7
+         l8pTrhlPQbgERVifIb9EgpzwRWTdyyYmoZBuFnUNNeAifTiGsh/Va/S36UQj1L0sB57a
+         zOYg==
+X-Forwarded-Encrypted: i=1; AL+hErHzrFQkMWGwuNgKNR2zePF3LeE0XygufaNUcOzsw8EBTBINgyV86RsVLBb3A9meNPR+xcmq6Ss=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFw6CKyVlrd9tXAHyb5iFZU2xhMsSIDXYIVs1AEElKwk+AXyM4Y
+	k34bOrnSSSoRalEzeqBkbj+0we2+7H4fsIWjb1ShzkMpHYRA1BErxnjX
+X-Gm-Gg: AZFdTZejlW9VvSpY/yfagv54SD87gQkzq2UnOIu4UJ+JlA905EpG5XvGywsrrVO3vZW
+	bUnISvhK6GRxfv6UjxhlzsZ9jqNvP9hJRWPwCRPyucVprSMe8+KcrPGqTQvsvNTqjXH2E0COcni
+	G9hKy6MFsRpe99DV75I5jJTDfiaxL765IGcN1jy1vHqstr0YiY8/tBBvmb5Y6m6zf9wlKn3KKzC
+	6Uanl00WWhvYZD7EooArmnFspc5mshIbE0ke0V0C02sGzxtXYAGhQlohlyQqJHc7Y0H2X19UWVt
+	elMPYkcoT4L2wfpw6CTodFX1mirlYDFLRvNXIaYe24aTzNmdJ6ubfioai2w55ryxNjK1wDpYEwy
+	hX5BvxdojJPQqwvHmJA4croC2IshmoH+aJZRMxfBWbBFfxiipk7vxOfrU0+QjgQunhN8qiCLwNq
+	aeWeFpmKLXIDulYYtDmPR4poV14Tmcq+8RxAOKKHKD/P3SxTO2Viwq7L4nn8BOGGGMuktorhpSn
+	vFTnd9QG24vpxMeMxMDZME5fK14XJjOKmHJoveRysir2t7AF2ftoWL9+i/P2lQcQFvABNmmt52V
+	9shzOX2wqvzX7vj2nP6BzzC/tFQiLbel4IBoJ+i6auH6K+JMEwkI+ir7FUGnhq6P59k=
+X-Received: by 2002:a05:7301:1699:b0:387:51ce:d2df with SMTP id 5a478bee46e88-38752162e08mr3796919eec.26.1796417426233;
+        Fri, 04 Dec 2026 12:50:26 -0800 (PST)
+Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm10757384eec.12.2026.12.04.12.50.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 12:50:25 -0800 (PST)
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+To: Guenter Roeck <linux@roeck-us.net>,
+	Jean Delvare <jdelvare@suse.com>
+Cc: Frank Crawford <frank@crawford.emu.id.au>,
+	linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
+	Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v2 09/10] dmaengine: idxd: free the queue interrupt when the percpu_ref setup fails
-Date: Fri,  4 Dec 2026 12:44:01 -0800
-Message-ID: <20261204204401.3137997-1-daniel1.byrne@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <axGqYUCn5uH856aH@SMW015318>
-References: <20261130194721.1900266-1-daniel1.byrne@intel.com> <20261130194721.1900266-10-daniel1.byrne@intel.com> <axGqYUCn5uH856aH@SMW015318>
+Subject: [PATCH v2] hwmon: (it87) Lock the device while reading the temperature sensor type
+Date: Fri,  4 Dec 2026 12:50:16 -0800
+Message-Id: <20261204205016.1788907-1-praneethb2002@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,36 +100,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, 3 Dec 2026 17:44:01 +0000, Frank Li wrote:
-> > +	idxd_wq_free_irq(wq);
-> >  	idxd_wq_free_resources(wq);
-> > +	goto err_irq;
->
-> why need go to here. avoid goto again at error path.
+show_temp_type() calls it87_update_device() and then get_temp_type().
+it87_update_device() drops data->update_lock before it returns. Since
+commit 6593eac89920 ("hwmon: (it87) Add support to detect sensor type
+AMDTSI"), get_temp_type() no longer uses the cached register values but
+reads IT87_REG_IFSEL, IT87_REG_TEMP_ENABLE and IT87_REG_TEMP_EXTRA from
+the chip. These reads therefore run without update_lock and with SMBus
+access enabled, while the comment above it87_read_value() requires both.
 
-Hi Frank,
+it87_read_value() and it87_write_value() go through one address/data
+port pair. If a read of tempN_type races with a sysfs store that holds
+the lock, for example set_temp_type(), the address write of one side can
+land between the address and data accesses of the other. The store can
+then write its value to a different register, or the read returns the
+wrong register.
 
-Thanks for the review.
+Take the lock with it87_lock() around get_temp_type(), as
+set_temp_type() does. get_temp_type() uses none of the cached values, so
+also replace it87_update_device() with dev_get_drvdata(), again as
+set_temp_type() does. This avoids taking update_lock twice and an unused
+refresh of the cached registers.
 
-The goto was there because the interrupt has to be freed before the
-resources on this path. idxd_wq_free_resources() clears the queue's
-type, and idxd_wq_free_irq() returns right away for a queue that is not
-a kernel queue. So I could not just let it fall through to the label
-below, which frees the interrupt after the resources.
+The missing lock was found by a static check that turns the locking rule
+in a function's comment into a Clang context-analysis requirement on its
+callers.
 
-I will fix this in v3. I think a better way is to allocate the resources
-before the interrupt is requested. Then the unwind frees the interrupt
-first and falls straight through to err_irq label (and below):
+Fixes: 6593eac89920 ("hwmon: (it87) Add support to detect sensor type AMDTSI")
+Cc: stable@vger.kernel.org
+Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+---
 
-err_ref:
-	idxd_wq_free_irq(wq);
-err_irq:
-	idxd_wq_free_resources(wq);
-err_res_alloc:
-	idxd_wq_unmap_portal(wq);
+Notes:
+    Changes in v2:
+    - Use dev_get_drvdata() instead of it87_update_device(). get_temp_type()
+      reads the registers itself, so the refresh only took update_lock a
+      second time (Sashiko review, Guenter Roeck agreed).
+    
+    This was found by a compiler-based check, part of research at UCSB SecLab.
+    The locking rule stated in the kernel-doc comment of the called function
+    was turned into a Clang context-analysis requirement (__must_hold) on that
+    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
+    caller. An LLM was used only to turn the comment into a machine-readable
+    rule; the report itself comes from the compiler. The patch and changelog
+    were drafted with Claude Opus 5.5. I reviewed the patch and take
+    responsibility for it.
+    
+    Testing: builds without new warnings with W=1 (x86_64, clang 23,
+    allmodconfig). Not runtime-tested; I do not have this hardware, and I
+    have not observed the race myself.
 
-idxd_drv_disable_wq() also frees the interrupt before the resources. I
-tested it and it leaves no interrupt or allocation behind.
+ drivers/hwmon/it87.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-Thanks,
-Daniel
+diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
+index c6cdb04add1a..74642aa319dd 100644
+--- a/drivers/hwmon/it87.c
++++ b/drivers/hwmon/it87.c
+@@ -1397,12 +1397,16 @@ static ssize_t show_temp_type(struct device *dev, struct device_attribute *attr,
+ 			      char *buf)
+ {
+ 	struct sensor_device_attribute *sensor_attr = to_sensor_dev_attr(attr);
+-	struct it87_data *data = it87_update_device(dev);
++	struct it87_data *data = dev_get_drvdata(dev);
++	int type, err;
+ 
+-	if (IS_ERR(data))
+-		return PTR_ERR(data);
++	err = it87_lock(data);
++	if (err)
++		return err;
++	type = get_temp_type(data, sensor_attr->index);
++	it87_unlock(data);
+ 
+-	return sprintf(buf, "%d\n", get_temp_type(data, sensor_attr->index));
++	return sprintf(buf, "%d\n", type);
+ }
+ 
+ static ssize_t set_temp_type(struct device *dev, struct device_attribute *attr,
+-- 
+2.25.1
+
