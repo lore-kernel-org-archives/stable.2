@@ -1,51 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354588;
-	b=ugyGQTyQy9Kjjwbo/DiTkfqSg61z/kvnzsGJpzDnQk2WWB2C98tSDVsDQDPkutBcLiut
-	 CN9+wYDVY95D0cWtuBH3cWzkBFavFkXNz3cdsOCuTEaePyOP5Lyk8cLebULaHEKpfnzS3
-	 qLHooQb6bRmLlDE2vYh7lGthbA0rwSCfGjdbrKjUJFcFSAuORYYypClF26exH339DZGrK
-	 GDzwNV03kIlobzsk4N3tNPgB3ZjXbvlgervu/lo4rwhD+7jDCEmBlTJSEXGTbjw1nMJ0O
-	 IN7lSgIqXjx49QKej3jYd7h561qUzOECLPSUcy7B3IiaWZ8wLJ7aGsaIAZQvpm4akwA==
+	t=1796354615;
+	b=y3ZyhbsSgEDx7kDwRi+/lZD+F0TmKDt0mxAGZFvNOLf2ZOw6hpN6DpSTcNE7pYgJveQn
+	 JFphih706eVrujEp2eEdsRXbag4/0a+glhK8bjNuxikp27IQFutHp5E0AlDeKSadBOHY2
+	 tyk6pS56BV98JpOpi09TzlHAhilVmjCPmkGAcbh0KvC6AhBnxQrUvnhhHb+V3tX/BqDIK
+	 zGXMV9JjmXy57yPOi7voB93rK/iizpA/HcGMft3LxE2L65lzO8o7PIGrzOCQAh4JRCY6x
+	 mlTzPYWZUCUyMGUErAQD3S73bYyWwhsRT8eeG8/ay1nlcdw84hbdO3/QYdO42OmToZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354588;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wNoKFY96Tkilewy1dncF5etjOL3XPQ+WkEWFhrkBoUo=;
-	b=c6OmoteNI77xK0GJDB9FM7SviG0Y6GnZP+Oni8HPH4gXbkXZz0nFIN3w2aId2O/S220k
-	 01xqqeGd7m15PxMAY8XeXZbeEMNHcLenTyV507kp+I4GRdX4n2DPHXMpsIILwIBmbbhJc
-	 2Q2sOtdM5q2sGZabT9zzzDdEhSxV3Qm4eTUx2DEUCFTZZCukJgCz7Vt8mY0tbc8D6S2bF
-	 pwb7JinHE8VZdpQxXpbKRaW+ijXdVAMG1Rbk015vkQV1wj9pKMh0Q4MeAn6NuJX5HwuIS
-	 OG4Rz95CTQQnnYu9v3oRfxpv/QnaEsY6L6wKwiucodTrY32UU0/D3CAMiGTcoOycBnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354615;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=qJ7qu7XsEiwGJTvrquGc6mPP+QAB/01sfwyKe8twd/g=;
+	b=YL88HUYoQCohCIXUu8Wge0ac6rFXAG28DOZae7KnXDSFQMtNDVSvC2gqRm+NKvEYRuK0
+	 htiBxPQ3ol3lvAb0bm8QfZ7ThjcV3ITK8jyrOwH5MjEQGl580D5iHReZJVrIdTXbFMQLG
+	 Wy32xCNKzee1wtZX/t8bI2gDb53bOhya0XopaPW3DaYrbW2UHSQ3oLr5lF4JQSgcodGaR
+	 /t2NSiorvpe2QFSeW52FoyTjc5n6hb4IAo6TIm37uUIau61AYHfcH+uAc1ajJF4EPo7nz
+	 ZIDZkV1Krm9jqHthdXP+4qdcXQveprh6nxoO2jvgzSCpH6r3F9KbHe0Sedi5fMSwPsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K8ZOjYau;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAJq5HpH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2197606A322;
-	Fri,  4 Dec 2026 03:23:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 220F3606A32D
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:23:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K8ZOjYau
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F37F81F000C2;
-	Fri,  4 Dec 2026 03:23:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796354588;
-	bh=wNoKFY96Tkilewy1dncF5etjOL3XPQ+WkEWFhrkBoUo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=K8ZOjYauorethxyibqbC8lRN4ElYiR6ALCqhmGCr14qDstI2Pc6M04KiI/FkE9TNd
-	 iycC8RGPX8dT96hmAreByrffEZs22Oj4jfBOJ5G64v80A8STy/zbUmGuS8y/Nlt9Qt
-	 HkHeG3zVVfeqrp3qkZpYa4Vcsj7KimFTWkK8FGPY=
-Date: Thu, 3 Dec 2026 18:47:52 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Yuming Hu <huyuming@kylinos.cn>
-Cc: hminas@synopsys.com, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Thinh.Nguyen@synopsys.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] USB: dwc2: shut down the wakeup timer before removing
- the HCD
-Message-ID: <2026120333-strategic-drowsily-1cef@gregkh>
-References: <20261124024516.2621743-1-huyuming@kylinos.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAJq5HpH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 406021F000C2;
+	Fri,  4 Dec 2026 03:23:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796354614;
+	bh=qJ7qu7XsEiwGJTvrquGc6mPP+QAB/01sfwyKe8twd/g=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LAJq5HpHFpIYDbDGaeHWb0f45EWtQdPEsc2hz5evx9m/0uvwg1Q58VvH13OtIbhMa
+	 KXmwrjSfqu4HbFnzJGHtT+1e/vc9c/XpHqa6/31VKhNaH0y53r/AljNbELjPe3LN3d
+	 sDQbWjiXjqapwHe6gTEZDQXkCGQQcEP8S+6Uc3ARPdz/4gmBxp+5HkpEca90r5+uXO
+	 RN/86sc7AGev+xJbEcb377sTz/3fnWHDCOlh0Cq0FHeBNVX09Ho7r09XsbGgV2Tj1k
+	 JUc56FMm7pDGroEWAkJJ97j+/JFoqXDAWZgBtwV2iwqnVlzry6uEQF6SpA3hLjOC7d
+	 PKQhTbOF9Jmqg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Guenter Roeck <linux@roeck-us.net>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Anton Lundin <glance@ac2.se>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] hwmon: (nct6775) Fix target temp and tolerance for NCT6106/6116/6126
+Date: Thu,  3 Dec 2026 22:23:32 -0500
+Message-ID: <20261204032316.2411507-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120241-halt-blouse-82a4@gregkh>
+References: <2026120241-halt-blouse-82a4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,50 +60,64 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124024516.2621743-1-huyuming@kylinos.cn>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 24, 2026 at 10:45:16AM +0800, Yuming Hu wrote:
-> The wakeup timer is armed from hardirq context (WKUPINT, 71 ms) and its
-> callback dwc2_wakeup_detected() ends up calling
-> usb_hcd_resume_root_hub(hsotg->priv) when the port is suspended.
-> 
-> dwc2_hcd_remove() invokes usb_remove_hcd() and clears hsotg->priv before
-> it reaches dwc2_hcd_release(), where fd772af9512c ("USB: dwc2: shut down
-> wakeup timer before freeing HCD state") performs the
-> timer_shutdown_sync().  If the timer expires inside that window, or its
-> callback is in flight while hsotg->priv is being cleared,
-> dwc2_hcd_rem_wakeup() passes the NULL hcd to
-> usb_hcd_resume_root_hub(), which dereferences it without a NULL check
-> and oopses in softirq context.
-> 
-> Shut the timer down before usb_remove_hcd(), so that an in-flight
-> callback always observes a valid hsotg->priv and any later rearm attempt
-> is ignored by the timer core.  The timer_shutdown_sync() call in
-> dwc2_hcd_release() is idempotent and keeps covering the probe error
-> path.
-> 
-> Fixes: 7359d482eb4d ("staging: HCD files for the DWC2 driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuming Hu <huyuming@kylinos.cn>
-> ---
->  drivers/usb/dwc2/hcd.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
-> 
-> diff --git a/drivers/usb/dwc2/hcd.c b/drivers/usb/dwc2/hcd.c
-> index 2e1927dfa..0d6549832 100644
-> --- a/drivers/usb/dwc2/hcd.c
-> +++ b/drivers/usb/dwc2/hcd.c
-> @@ -5377,6 +5377,14 @@ void dwc2_hcd_remove(struct dwc2_hsotg *hsotg)
->  	if (!IS_ERR_OR_NULL(hsotg->uphy))
->  		otg_set_host(hsotg->uphy->otg, NULL);
->  
-> +	/*
-> +	 * Shut down the wakeup timer before the HCD is removed: its callback
-> +	 * reaches usb_hcd_resume_root_hub(hsotg->priv), which must never see
-> +	 * hsotg->priv == NULL.  The call in dwc2_hcd_release() is idempotent
-> +	 * and still covers the probe error path.
+From: Guenter Roeck <linux@roeck-us.net>
 
-llms love to put huge comments where they are not needed, like here.
-Be sane please.
+[ Upstream commit 73d857b33cdfaf35f8d3f833b36745d91c18db13 ]
+
+In nct6775_probe(), the nct6106, nct6116, and nct6126 chip cases leave
+target_temp_mask, tolerance_mask, and speed_tolerance_limit
+zero-initialized.
+
+As a result, reading pwm*_target_temp from sysfs always returns 0,
+writing to pwm*_target_temp, pwm*_temp_tolerance,
+pwm*_crit_temp_tolerance, or fan*_tolerance clamps user-supplied values
+to 0, and pwm_update_registers() fails to clear existing tolerance bits
+in REG_FAN_MODE when updating fan control modes.
+
+Initialize target_temp_mask to 0xff, tolerance_mask to 0x07, and
+speed_tolerance_limit to 63 for NCT6106, NCT6116, and NCT6126, matching
+the hardware register layout shared with NCT5525 and NCT6776+.
+
+Fixes: 6c009501ff20 ("hwmon: (nct6775) Add support for NCT6102D/6106D")
+Fixes: 29c7cb485b32 ("hwmon: (nct6775) Integrate new model nct6116")
+Fixes: 437b3c2a4bdc ("hwmon: (nct6775) Add support for NCT6126D")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-76f191d0-4c79-4982-887e-e5c9a2ed7136
+Cc: Anton Lundin <glance@ac2.se>
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+[ sashal: Moved the NCT6106/6116/6126 target_temp_mask, tolerance_mask and speed_tolerance_limit assignments into their chip case only, since the extra hunk in the later case does not apply to this tree. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/hwmon/nct6775-core.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/hwmon/nct6775-core.c b/drivers/hwmon/nct6775-core.c
+index 8d3eff1efe105..3a873a73b2171 100644
+--- a/drivers/hwmon/nct6775-core.c
++++ b/drivers/hwmon/nct6775-core.c
+@@ -3531,6 +3531,9 @@ int nct6775_probe(struct device *dev, struct nct6775_data *data,
+ 
+ 		data->fan_from_reg = fan_from_reg13;
+ 		data->fan_from_reg_min = fan_from_reg13;
++		data->target_temp_mask = 0xff;
++		data->tolerance_mask = 0x07;
++		data->speed_tolerance_limit = 63;
+ 
+ 		data->temp_label = nct6776_temp_label;
+ 		data->temp_mask = NCT6776_TEMP_MASK;
+@@ -3607,6 +3610,9 @@ int nct6775_probe(struct device *dev, struct nct6775_data *data,
+ 
+ 		data->fan_from_reg = fan_from_reg13;
+ 		data->fan_from_reg_min = fan_from_reg13;
++		data->target_temp_mask = 0xff;
++		data->tolerance_mask = 0x07;
++		data->speed_tolerance_limit = 63;
+ 
+ 		data->temp_label = nct6776_temp_label;
+ 		data->temp_mask = NCT6776_TEMP_MASK;
+-- 
+2.53.0
+
