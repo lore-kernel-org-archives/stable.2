@@ -1,47 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385870;
-	b=j5d8b4NJTGFD+bz9bP1NPwZo9AD5ITr43QXk7QkSLp6yPIn+lisw51wp0QFgKv5AWn0h
-	 dzw5FcafqU43qHeSsm/UZcDgI20xEtVOpCFHmavBI25nVetulHbnB5l/ZfPH8UEftdarK
-	 xHQUsem6Har72RQ6y5AGnR8sQQ19+Ssfb85Hnxyw+M8AW30KiPg3vCZVOQSheVLD+h3PV
-	 yCiprUqsaa3ZDXOXLVMgLU18B2NRCdIkYFSbirza7a2VkLZ6L7mpoBY/EVIRPi4cqPs/4
-	 NV57ttkiHZnv5XPWGf2WhllVxmskdUPzKrOEN9l5VgNWVdjxBZJfS5kfIsUTbrpFnvg==
+	t=1796385871;
+	b=Q2ETXnYcEv4pcK4N4udUypagdVCjpj4qm8KCp+vkpVFnvZWCC03Rjlv9Rcf4OaUgCDTm
+	 QLVGxVfcx9xOFItzEaC1sixP/G4+YoV3f1oqneyQKZAvYom0GexrAxvh5q9VNfC7jVsMD
+	 xfZc/ik2UaSRwudy8OHNapH6pLlc0DpPad6VO6uXnKbgT/Kv+qF2pXWegw/H6BZUsrUtG
+	 MnlqwaNMNgH90XR5z0jJ8fS7BOGs/F5k4jvBSOLsFmX5AFdy+457rIVXkCZjoJQlseJ1O
+	 H9Wm9FzJJ6fqjF3keEvMGM388wkTzMnLr897efxkXsWQeP103d6ZNXFybCkkCJBCiPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385870;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Vyeopx/wMdx3hzouoHe8gR6DXh4KpMLHGyT5SIdIg80=;
-	b=46+bUWRq4iraL7i0Ltme0azGVi6bzi1DJ+4L5co24VYvDyDEMYb/nSXq4LrgPSBm/LXV
-	 BzWjQZ2zN52BCWvBKGUl1DHRcv9Pv3RTXH6erpzKahoEPZE3AZDSBovHi4fRZgH3WTvfZ
-	 T1IeVgfeCCFZEPHxlD9cvYqlecVRBtM3CcL2+aJ+p8bgukUSYed1RSqObJzE44OpwVC93
-	 UBL2Pcfk7WdGGIflb/e57Qqn45F3YxQpSEBXDRpr6IxI5i9Qtx//kieUxBtwhUVQJossv
-	 W4eOVF9K0Xk2TqC3+V+XWYDM61ltOhSJERX0JmYVi9wjD+9gNDcJ4/aFXEkYcvVFMpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385871;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=E85CAzywZtnSn0RQG34V3K7RUICwsiVrQX16SQqgZe4=;
+	b=CgPEx+OYvVRbtU1UI7khHjlSi4I3hAG1GxJMly9EKX/PlLDnYzg7G+eZSGfxy337Osmn
+	 p98s98vGOLX3o/2OBDz6DLeg5gzGYVhL4xEMiAuzVYZBFv5rnwrcgh0TPrjBp4icGsDpW
+	 rGfDb+P/UHoZuEAS2dP8SLtm7bu53y4a3pzen3j3Yn5JpeMw6RY+ig182oe5T/cHT1DNl
+	 o0OfSvt9WHoic84tdkE1rrz2Sr/PkDhXiE3P1pfiavdT9igx9XqVd4In5iqpdueZGbWvn
+	 QZDdz01S52d6UlrFO3tzOd6tkkmMrxillWlBOe+VC8mQoMvrPUJGCNnJmZDxwnivhWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNwZfmQ1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d20Al5PK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4116E606A32C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1592606A32F;
 	Fri,  4 Dec 2026 12:04:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNwZfmQ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465E61F000CE;
-	Fri,  4 Dec 2026 12:04:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385870;
-	bh=Vyeopx/wMdx3hzouoHe8gR6DXh4KpMLHGyT5SIdIg80=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=XNwZfmQ1ygSRMpteTgPNwz3G8wmA8Er9cFsdRTyCLUgvcg0Msjcl7wYMF/ncFi4mo
-	 BdjOxTiQevkT/Zpt4Dh9ZAk8lgGccygEGY22irrC+54QroI1YYilm49DySJDZ+4FW5
-	 OX4wLJJqIFuy0Y3v8ic69KaBhKF5fjgFCo7jkYxrio1d328LYUa1yR7LSJSSquZwNt
-	 wx15zrPcsg1bMeJbkHlOmNzkJ2rA94+Kv0lnkcuqKtJuG1VJXqWs/sZTgy1wGsZ1I2
-	 E5Ak4CPCy51COHnWks2CmBS46DMVVZaIWypyZWS1reX3wLssK0Ro1ojD56QpCeLDhu
-	 Nb6nULRGDutfw==
-Message-ID: <45598bd4-f7b7-46ff-a937-6996cb6ae8b9@kernel.org>
-Date: Fri, 4 Dec 2026 13:04:24 +0100
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d20Al5PK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 753191F000CE;
+	Fri,  4 Dec 2026 12:04:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796385870;
+	bh=E85CAzywZtnSn0RQG34V3K7RUICwsiVrQX16SQqgZe4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=d20Al5PKeuTokUm3g7qbU3VLlnOLtepL2W21Fxbvj32QMpubnheiPMlW6F7KF998c
+	 HsmjBeNwVv7ccQWj9EORN/sqRqf9Hn+tKbpdUU7AzwfkhPPHDzmgCMvJVScCbyckje
+	 4DQBwoesXKbcqd93l68iv4VeHxKf8lt4p0zBS9N4=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Kyle Zeng <kylebot@openai.com>,
+	Michal Luczaj <mhal@rbox.co>,
+	Hyunwoo Kim <imv4bel@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 0728/1167] tcp: Do not allow buggy transitions between ehash and lhash2.
+Date: Fri,  4 Dec 2026 19:02:35 +0900
+Message-ID: <20261204100721.036845374@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+References: <20261204100702.047403948@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,136 +65,127 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 2/9] mptcp: keep an orphan while it can send its data
-Content-Language: fr
-To: netdev-bot+sashiko@kernel.org
-Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, dcaratti@redhat.com, netdev@vger.kernel.org,
- mptcp@lists.linux.dev, mason@kernel.org, stable@vger.kernel.org
-References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-2-9f03efcb1a17@kernel.org>
- <179633470902.3146.5343522154219240904@kernel.org>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <179633470902.3146.5343522154219240904@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hello,
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-On 03/12/2026 22:51, netdev-bot+sashiko@kernel.org wrote:
+------------------
 
-(...)
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-> [Severity: High]
-> Does this cover connections that fell back to plain TCP? 
+[ Upstream commit 8cc3aef0cb198049805ecc061a2cc7b79b0ae43e ]
 
-(...)
+The following state transitions have long been a playground for
+syzbot, and recently AI joined in, reporting a lot more bugs.
 
-> Should the keep check also account for data queued in the subflows on
-> fallback, or should fallback orphans be left to TCP's orphan handling?
+  * listen() + shutdown() + connect()
+  * connect() + connect(AF_UNSPEC) + listen()
 
-The latter. This is a separate issue, since v6.1, so a different patch:
-after a fallback, these orphans were already reset before this patch. It
-is fixed by a patch already in the MPTCP tree, but with the "please send
-smaller series" request, I couldn't add it here:
+All the fix attempts would add more code to the fast path, which
+is not worth it.
 
+Instead of playing whack-a-mole with these edge-case bugs,
+let's disallow these transitions.
 
-https://lore.kernel.org/20261124-mptcp-cmason-fixes-v3-5-416c0920c73f@kernel.org
+Note that unhashed_state is placed in the 4-byte hole after
+icsk_pmtu_cookie.
 
->> +
->> +	mptcp_for_each_subflow(msk, subflow) {
->> +		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
->> +
->> +		/* a live peer acks at least the probes, every TCP_RTO_MAX */
->> +		if (__mptcp_subflow_active(subflow) &&
->> +		    tcp_jiffies32 - READ_ONCE(tcp_sk(ssk)->rcv_tstamp) <
->> +		    2 * TCP_RTO_MAX)
->> +			return true;
-> 
-> [Severity: Low]
-> Can this unsigned subtraction underflow?
+  $ pahole -C inet_connection_sock vmlinux
+  struct inet_connection_sock {
+  ...
+	__u32                      icsk_pmtu_cookie;     /*  1208     4 */
+	unsigned char              unhashed_state;       /*  1212     1 */
 
-(...)
+	/* XXX 3 bytes hole, try to pack */
 
-> Would taking a single tcp_jiffies32 snapshot and using a signed
-> comparison avoid this? mptcp_close_tout_expired() just above already
-> uses time_after32().
+Reported-by: Kyle Zeng <kylebot@openai.com>
+Closes: https://lore.kernel.org/netdev/20260731140512.566464-1-david.lee@trailofbits.com/
+Reported-by: Michal Luczaj <mhal@rbox.co>
+Closes: https://lore.kernel.org/netdev/20260803-sockmap-lookup-tcp-leak-v2-0-306e025bfe66@rbox.co/
+Reported-by: Hyunwoo Kim <imv4bel@gmail.com>
+Closes: https://lore.kernel.org/netdev/20260824033331.1084971-1-imv4bel@gmail.com/
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20260904033543.2635540-2-kuniyu@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ Hyunwoo Kim: Check __inet_hash() for IPv4 and IPv6 on 6.6.y;
+  record the state after each locked unhashed check. ]
+Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ include/net/inet_connection_sock.h |  1 +
+ net/ipv4/inet_connection_sock.c    |  1 +
+ net/ipv4/inet_hashtables.c         | 11 +++++++++++
+ 3 files changed, 13 insertions(+)
 
-Yes, as in tcp_rtx_probe0_timed_out(). In this rare case, the orphan is
-reset, as before this patch: this can be improved in net-next.
-
-> [Severity: Medium]
-> With only this patch applied, what limits how long an orphan can be
-> kept?
-
-(...)
-
-> Since this patch has Cc: stable, could it be backported without those
-> follow-ups?
-
-No: the next two patches have the same Fixes tag, and the next one has a
-note for the backports about that.
-
-> [Severity: Low]
-> Can this restart overwrite a close timeout that was backdated on
-> purpose? 
-
-(...)
-
-> Would the orphan then stay around for another TCP_TIMEWAIT_LEN with no
-> usable subflow, instead of being destroyed in this worker run as it
-> was before?
-
-Yes, in this rare case, the orphan is freed one close timeout later.
-This can be improved in net-next too.
-
-Cheers,
-Matt
+diff --git a/include/net/inet_connection_sock.h b/include/net/inet_connection_sock.h
+index 0a33e7cdcc8ba..96e29df15fe0c 100644
+--- a/include/net/inet_connection_sock.h
++++ b/include/net/inet_connection_sock.h
+@@ -102,6 +102,7 @@ struct inet_connection_sock {
+ 	__u32                     icsk_rto_min;
+ 	__u32                     icsk_delack_max;
+ 	__u32			  icsk_pmtu_cookie;
++	unsigned char		  unhashed_state;
+ 	const struct tcp_congestion_ops *icsk_ca_ops;
+ 	const struct inet_connection_sock_af_ops *icsk_af_ops;
+ 	const struct tcp_ulp_ops  *icsk_ulp_ops;
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index eb4dddccf17e2..3959237da96b0 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1198,6 +1198,7 @@ struct sock *inet_csk_clone_lock(const struct sock *sk,
+ 	if (newsk) {
+ 		struct inet_connection_sock *newicsk = inet_csk(newsk);
+ 
++		newicsk->unhashed_state = 0;
+ 		inet_sk_set_state(newsk, TCP_SYN_RECV);
+ 		newicsk->icsk_bind_hash = NULL;
+ 		newicsk->icsk_bind2_hash = NULL;
+diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
+index f3430f96db0c3..1ca4a6cb27d61 100644
+--- a/net/ipv4/inet_hashtables.c
++++ b/net/ipv4/inet_hashtables.c
+@@ -748,6 +748,11 @@ int __inet_hash(struct sock *sk, struct sock *osk)
+ 		return 0;
+ 	}
+ 	WARN_ON(!sk_unhashed(sk));
++
++	if (unlikely(inet_csk(sk)->unhashed_state &&
++		     inet_csk(sk)->unhashed_state != TCP_LISTEN))
++		return -EINVAL;
++
+ 	ilb2 = inet_lhash2_bucket_sk(hashinfo, sk);
+ 
+ 	spin_lock(&ilb2->lock);
+@@ -801,6 +806,8 @@ void inet_unhash(struct sock *sk)
+ 			return;
+ 		}
+ 
++		inet_csk(sk)->unhashed_state = sk->sk_state;
++
+ 		if (rcu_access_pointer(sk->sk_reuseport_cb))
+ 			reuseport_stop_listen_sock(sk);
+ 
+@@ -815,6 +822,7 @@ void inet_unhash(struct sock *sk)
+ 			spin_unlock_bh(lock);
+ 			return;
+ 		}
++		inet_csk(sk)->unhashed_state = sk->sk_state;
+ 		__sk_nulls_del_node_init_rcu(sk);
+ 		sock_prot_inuse_add(sock_net(sk), sk->sk_prot, -1);
+ 		spin_unlock_bh(lock);
+@@ -1021,6 +1029,9 @@ int __inet_hash_connect(struct inet_timewait_death_row *death_row,
+ 	int l3mdev;
+ 	u32 index;
+ 
++	if (unlikely(inet_csk(sk)->unhashed_state == TCP_LISTEN))
++		return -EINVAL;
++
+ 	if (port) {
+ 		local_bh_disable();
+ 		ret = check_established(death_row, sk, port, NULL);
 -- 
-Sponsored by the NGI0 Core fund.
+2.53.0
+
+
 
