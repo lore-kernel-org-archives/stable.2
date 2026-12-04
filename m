@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417746;
-	b=CCIxG9qITEbswKc904bEpETv5wGV/pmDdxTdtHv/NIdwgbkPqhGoGgxLKaKX5ILmcvML
-	 uoKrpkILCVt42HzF4dTxXD4IKjB2gSE7YeYcXnEldF7AD1LLQBZNlVOzA92E/MX/9v8GX
-	 mHE4I/YTQaCRUcTy1MiIqeFqcoLxmiIbcU1qzlECDho93fVKi3YfAmCEpqD3L+oLzw3PY
-	 ijnWpeb3gStJMHgfU4aP1wEbxk8/AhcgoUc9XAqelZsY+HhUUo6SQ7/OjLSU9qEjjNvEB
-	 Tq60R9JO/skbmr1IsIUgUAupfe5EAeZCLjNwbo/o12c5JWT4LD1ZocXA8WkU98Y9ocQ==
+	t=1796418155;
+	b=mPZIoNSu2sQzy+pN1LKM7zoz8HZyyPody8gz9r0w7rPvGS3ij7C11W+1WQDtAl31Xb0c
+	 0tqQ1s8CjBiO6ZkVg8PyKogiJuCB5SmacEDzCT0L0fRIpwUKXDMepu7ZDtNE17G1h2Tcu
+	 LY07VvmDec1mFLAh/fAgKfUpAMeX09OIhGauXQjrmWER8TpRZlFR+2RmkvPxMeAWNiOu8
+	 V1fIgFPtfKEhCzubipk6eYhUQMHEub2C0s6MM1bvoMsT8En85cxnHnDhAzZqv9rwLWozZ
+	 ECx9iqWoMddKnvAgsgwP7T/ODTYY1B6Gup4gXUcLTjD2DIGURDKdcsm3fq6NNGbTlZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417746;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
-	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=x4uW8Ogj2zWKRM0omRiAIkvV08ZTIBlurYkO9E/lbCg=;
-	b=Je2HzW6EfkGi2iamqPg0nax0LJ9jtLLwbnk8yW/gw5ILOGZ880rMnrFFW5Nl7TD02SUs
-	 0IepH1Je0FYV6MXjOZifGpLFdZ76tBnH+iQf9Dh6kWkpmfSH6d6soYcB442F2aEeyb1vH
-	 EEAs2jqeKoLTaR1gX7VNJhjpw6no6xc2JzgXmcdUfvUpfJcpIOnNzL079YeA22fXrdxBN
-	 9nyRRYSGMOByx0d8Dicq8Zzsyw1FnkyERnfBBfibH8ZLZ1h+/oCJ3eS+IZimX3zrx0m6J
-	 TvROw40w/2ItWrxDCXnICLzuwDre4h8dFCniLa3PmsEAhu34FjuKPp03XC7LphNEVPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418155;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=Ly+cKkb3TyhazIktmYVLFOGCXS5CC3fwdG/7Flaweoc=;
+	b=BTyJbSbIn/OQSqKj9KTbkOLLsuPlJ7y32jF/h9BPq7qBLJ6wlkEdhlyPRLCH2hjNb+fp
+	 zJxX63BB3Bwp5BehmB3M7wUvkxB/RF74mSlNriPYlR5lE4XltgzKuTJdX1RoJpe6yOkVf
+	 v04mmveMNJ59ocYEGnVeZ+5SJtR/Fic+Fuv22M+cPOvdQHQdaqpSCf3NtDhPU8jX2Oa21
+	 7SXw4ZurSsBd9Bc5PeFLZ9L42WYZLyL0Ns/BuOV3EuNEUQ3SY5bPdVUNZlBcs0/FCzjty
+	 UKVi+3jbWrEFBAuR1YqNXe7fmCEAF+njOVKrYAgEfmO7AkdgXY/ksrS9ZG6DCrRK96w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AY+XesSo;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=eidpQF+8;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=s6fDZd3J;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7309C606A322;
-	Fri,  4 Dec 2026 20:55:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7309C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F83606A338;
+	Fri,  4 Dec 2026 21:02:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7F83606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AY+XesSo
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 045EF4E418A0;
-	Fri,  4 Dec 2026 20:55:44 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CC85C603C4;
-	Fri,  4 Dec 2026 20:55:43 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7B59911EA1779;
-	Fri, 04 Dec 2026 21:55:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796417742; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=x4uW8Ogj2zWKRM0omRiAIkvV08ZTIBlurYkO9E/lbCg=;
-	b=AY+XesSoTQVQfopPsxTfnbTnBf2gW4vS8MFK+kHoquVe2VrFHUW9XFKnxrpKfr2mbADIsI
-	sfY7HZ4MZ/cd/Zn+jeF43kZGGA7ra3EJmz9pG5Ccd+bid811pzlWqgBTbXrandigMW10j/
-	xAdOLpDA7eEW5cMz+ZG3MvFXs5HW3uYjxRSCIMDFuPAeirzOlHNBSgcBVPQw5MgMQRaYin
-	v+l7KAyyYutTy+IW9d4QB6H3euxwADZ6OwE5yYJn66O4DQTx48qd1hOpqTKtudYG2ZeaA7
-	e4tuCIMVBpqPqBEFFodmK1oztFV3pJ4MrsQGCkIldjbn6q/r54EvcofgQUnQug==
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=eidpQF+8;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=s6fDZd3J
+Date: Fri, 04 Dec 2026 21:02:29 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796418152;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ly+cKkb3TyhazIktmYVLFOGCXS5CC3fwdG/7Flaweoc=;
+	b=eidpQF+8RBP4Jj0+RgQxQQu5M8iL1qz/lrIVK0bZSgfYsTL3AW6+SsVjxuZ/IDXKREMGHr
+	vagYHbCLyCzjvSY2cUZh39ap+Mgi3wXlzHSdS5FRPdstNjnMqqlDfG2Tn0WuvAmrYCtacH
+	LGL66TF2r8pJ54C4q76kGTTHhmgJGpdqmQ/yXz4aZW1S95NpJSmHGFrjwecW6OKYVZq1c8
+	RKGG8zrLwEM6nuJ0Q+hD5vO+b2u8oGqsXKq2k2Mgv318Zov/F0NYLAa6BsNpzJQDwDjx4t
+	c5jnhu7p9AVurVsw1RlhOekL1tsgvIEyDvL0NNWvi+ZqSvvWCoKRIIqYN2xMgw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796418152;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ly+cKkb3TyhazIktmYVLFOGCXS5CC3fwdG/7Flaweoc=;
+	b=s6fDZd3JnkbR1JDYZU5p8MyRaKq0XoRy0E7MKQ6q73CUlqCtoj9/EEnRW96b1CpwZyAYvG
+	Yo2unM8OUzG/Y6Ag==
+From: "tip-bot2 for Andrea Parri" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject:
+ [tip: irq/core] irq_work: Fix use-after-free of hard irq_work on PREEMPT_RT
+Cc: Andrea Parri <parri.andrea@gmail.com>, Thomas Gleixner <tglx@kernel.org>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, stable@vger.kernel.org,
+ x86@kernel.org, linux-kernel@vger.kernel.org, maz@kernel.org
+In-Reply-To: <20261130093516.5653-1-parri.andrea@gmail.com>
+References: <20261130093516.5653-1-parri.andrea@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,86 +78,80 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+Message-ID: <179641814990.2082270.3926510512623732428.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 21:55:35 +0100
-Message-Id: <DNC8XUY06H32.1FVCWPSZ55X40@bootlin.com>
-Cc: "Francesco Dolcini" <francesco@dolcini.it>, "Marek Vasut"
- <marex@nabladev.com>, "Alexander Stein" <alexander.stein@ew.tq-group.com>,
- <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
- <regressions@lists.linux.dev>, "Ernest Van Hoecke"
- <ernest.vanhoecke@toradex.com>, <stable@vger.kernel.org>
-To: "Ernest Van Hoecke" <ernestvanhoecke@gmail.com>, "Neil Armstrong"
- <neil.armstrong@linaro.org>, "Dmitry Baryshkov" <lumag@kernel.org>, "Luca
- Ceresoli" <luca.ceresoli@bootlin.com>, "Robert Foss" <rfoss@kernel.org>,
- "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
- <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Sudarshan Shetty"
- <tessolveupstream@gmail.com>, "Andrej Picej" <andrej.picej@norik.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH] Revert "drm: bridge: ti-sn65dsi83: Remove NO_HFP and
- NO_HBP mode flags for LVDS stability"
-X-Mailer: aerc 0.22.0
-References: <20261204-sn65dsi83-revert-v1-1-8c20f86fa254@toradex.com>
-In-Reply-To: <20261204-sn65dsi83-revert-v1-1-8c20f86fa254@toradex.com>
-X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri Dec 4, 2026 at 4:24 PM CET, Ernest Van Hoecke wrote:
-> From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
->
-> This reverts commit 4af021a97773 ("drm: bridge: ti-sn65dsi83: Remove
-> NO_HFP and NO_HBP mode flags for LVDS stability").
->
-> Since that commit, the DSI host sends HFP and HBP blanking packets (mode
-> flags 0x2e3 become 0x283). On a Toradex Verdin iMX8M Plus (LCDIF ->
-> samsung-dsim, 4 lanes, burst -> SN65DSI83 -> Riverdi RVT101HVLNWC00
-> 1280x800 LVDS panel) this makes the image unstable. Andrej Picej sees
-> the same on a PHYTEC phyBOARD-Polis i.MX8MM with another panel [1].
->
-> Results on drm-misc-fixes (4d6d0a4639a3 ("gpio: tc358762: fix reset gpio
-> handling")):
->
->   pixel clock  hfp/hsync/hbp  vfp/vsync/vbp  before  reverted
->   71.1 MHz     36/24/64       8/8/24         broken  OK
->   69.3 MHz     72/32/64       15/8/15        broken  OK
->
-> Pixel and DSI clocks are exact, with DSI at 6 x the pixel clock, as read
-> from the registers. For 71.1 MHz, the video PLL is preset to 1066.5 MHz.
-> Without that, clk-pll14xx picks a 4.55 GHz VCO, which adds occasional
-> glitches of its own. The SN65DSI83 reports no errors (0xe5 stays 0). A
-> longer HSYNC hides the problem. Dropping NO_HSA or zeroing HFP in
-> samsung-dsim does not fix it, and dropping BURST does not fix Andrej's
-> board [1].
->
-> The root cause is unknown. Andrej found that a faster DSI link works
-> with the commit applied [1]. Luca noted that the commit did not fix his
-> or the author's panel either [2]. Restore the previous mode flags until
-> then.
->
-> Fixes: 4af021a97773 ("drm: bridge: ti-sn65dsi83: Remove NO_HFP and NO_HBP=
- mode flags for LVDS stability")
-> Closes: https://lore.kernel.org/all/3hfae2i2i2toxbo7hg2if6pztaswgnfj65xfm=
-2c4ofljc6jhua@slaqoewn4mxq/
-> Reported-by: Andrej Picej <andrej.picej@norik.com>
-> Closes: https://lore.kernel.org/all/20261127124012.3664549-1-andrej.picej=
-@norik.com/ [1]
-> Link: https://lore.kernel.org/all/DINH3J2SM26P.3KE6GE9VPB1OC@bootlin.com/=
- [2]
-> Cc: stable@vger.kernel.org # v7.3+
-> Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+The following commit has been merged into the irq/core branch of tip:
 
-Thanks for all the analysis, and for the links to previous discussion, they
-will be useful when someone will try to tackle this issue again.
+Commit-ID:     f173884be701588ad63bc0fadef13fe9b1da1574
+Gitweb:        https://git.kernel.org/tip/f173884be701588ad63bc0fadef13fe9b1d=
+a1574
+Author:        Andrea Parri <parri.andrea@gmail.com>
+AuthorDate:    Mon, 30 Nov 2026 10:35:15 +01:00
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Fri, 04 Dec 2026 21:56:06 +01:00
 
-I still don't see any obvious way to have code that works for every case,
-not at the moment at least, so I'm afraid we'll have to revert.
+irq_work: Fix use-after-free of hard irq_work on PREEMPT_RT
 
-Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+On PREEMPT_RT, when the architecture has an irq_work interrupt,
+irq_work_sync() on an IRQ_WORK_HARD_IRQ item spins until IRQ_WORK_BUSY
+clears and returns without waiting for an RCU grace period, so the
+caller can free the item right away.  irq_domain_remove_sim(), for
+example, frees the structure holding its hard item just after
+irq_work_sync().
 
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+irq_work_single() reads work->node.a_flags again after clearing
+IRQ_WORK_BUSY, in irq_work_is_hard(), to decide whether to call
+rcuwait_wake_up().  For a hard item that read can hit freed memory, and
+if the freed memory has IRQ_WORK_HARD_IRQ clear, rcuwait_wake_up() then
+dereferences work->irqwait as well:
+
+  CPU 0 (hardirq)                     CPU 1
+  irq_work_single(work)
+    work->func(work)
+    atomic_cmpxchg()  // clear BUSY
+                                      irq_work_sync(work)
+                                        // spins until !BUSY
+                                      free work
+    irq_work_is_hard(work)  // use-after-free
+
+Test IRQ_WORK_HARD_IRQ in the flags that irq_work_single() read on
+entry instead.  The bit is set when the item is initialized and never
+changes afterwards, so the result is the same.  With an irq_work
+interrupt, irq_work_single() then no longer touches a hard item after
+clearing IRQ_WORK_BUSY.  The rcuwait_wake_up() path, which relies on
+the synchronize_rcu() in irq_work_sync(), is unchanged.
+
+The bug was found with the help of an LLM, which was also used to write
+the fix, the changelog and the test.
+
+Fixes: 09089db79859 ("irq_work: Also rcuwait for !IRQ_WORK_HARD_IRQ on PREEMP=
+T_RT")
+Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261130093516.5653-1-parri.andrea@gmail.com
+---
+ kernel/irq_work.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/kernel/irq_work.c b/kernel/irq_work.c
+index 73eabcb..0969f62 100644
+--- a/kernel/irq_work.c
++++ b/kernel/irq_work.c
+@@ -227,7 +227,7 @@ void irq_work_single(void *arg)
+ 	 */
+ 	(void)atomic_cmpxchg(&work->node.a_flags, flags, flags & ~IRQ_WORK_BUSY);
+=20
+-	if ((IS_ENABLED(CONFIG_PREEMPT_RT) && !irq_work_is_hard(work)) ||
++	if ((IS_ENABLED(CONFIG_PREEMPT_RT) && !(flags & IRQ_WORK_HARD_IRQ)) ||
+ 	    !arch_irq_work_has_interrupt())
+ 		rcuwait_wake_up(&work->irqwait);
+ }
