@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386151;
-	b=fdyYYSpg2YFxLMSXOz4YXDHp4/U5EiB5pTWlBkfRPpVpS63eiul6JDr5h3htqt+NyysV
-	 P4j3Hcb2TkwOvYkHq8TKIk09048dKsYK9JO4I04EvXbEPmnP8BW59Q4DE031+ClDcYs7s
-	 zwvwmYubanIWsNs/03QBWQtUAnC7QYIOHe14kg1lYM3FkjC5HVoRvyp6+65heBkDq4v3Z
-	 WXo3y18VPKKCbw3iYk4E6e/7A5fctR1AWkqldlY5voGJmV8VP1Vorgc/CD7lhw+sszPI9
-	 e82QQDDhnFDX+TkNB8SCHgkeXPjHt/82hyjVaGeZ4Fc06JLG92Vgmhb687u2F5etfEw==
+	t=1796386152;
+	b=JwtvmNiLowHxjkFZz47SYoSWtUcl1YluFB0HH+vwodIlLBJsPxMvTNzK/foCxowtq3sW
+	 7NTDSRnI/pWzLkHGmd06zHrEyDxoV07Hwwc2WjI4xonm9Tp2Wt/EPsRH61Yi3YKeawnOo
+	 4MZ2Zl9pWbchT0PXCUy7fBN9IM8k0Y2hfCj5/448E9PzZ+m4Tz82Lt6ZJUdNPApLDwbsI
+	 k3VzaGZLQQ+seF4rEsU/2Uk85zshZCHNt/EEC4xkU2J9oiNxyPtFiuW5GxbI4MQlT5JTr
+	 t5+E8J4dRN4EyfhtwgWClK+Mv7ePh5OU/TAPH/wr4HPAqFgrVc8cqQM0FjaiCh6wGKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386152;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bVjt56HnyZUavQuCe3XjEEeLFwsGJOR3zDTYKV9vqws=;
-	b=ifpqTMjYFDkjZVtHAcZHL/jRzKDKDjxnGXFiMV6qs2rSdGEdK9HfdijsoBcsw/7adO2u
-	 wHuqTBVGAu78QRt8FmRzwfWjxckbkHfB6yXYD8FijMXGdejC8pZLJSW8cnsuu9YYUU1KU
-	 S+iB8JVycvfAx68bYK4wTUq/W+DKIiPUElkQQvJ/qBSkGsIkiMwJ30AeN8VPFVEKHF8hd
-	 jvl4k9F1mUYkxTRQ9eSI7qoLVwCK7J616LsiEdh8L6M4XJT7vaIdzoCO0PLV8r7Yztll/
-	 HhfeWe7lQ65lfItmVBy98JduuRUd/KGx50noEOibd7LKz7muOCRwo3dprOa6iyevSDQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=GC3lSPQF4bT5mkOZIfpa1B/eESEx8yQhl23Gqzqvy4Q=;
+	b=B+VL10c8Ye5auxeOEQXWbzNXVZB03lwoNQFFGISoJb3VWq1yDUj0MPm+mnm0lyJgR9ba
+	 rG46C8ahPNt+2AhDx1dcr5C7K1Qvp1ubDH4bjaNqv+hse3ZBXEqGA9frlOf6GttILkPii
+	 DvFKaLxoO9w2KOQfUexRVf9OpqVNluCXnl/nppFrppvtlOdQsOZrUTiDeBMTBaABhD7gQ
+	 0Zxawdry3KLOQMY0G90zGcRJH/Hyop2JFj8wwtfoqZs1FzcFe0yQzuP/UqntUtfdyskvc
+	 rCaTdtnGjkR0XSd9ZnzB0d5KPBgAZcaybojwCO1sDaevSFCa+Wl5WfYw4+x4c/KcpVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xDGAAV4f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JL29LNqD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DCED606A32D;
-	Fri,  4 Dec 2026 12:09:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D3A606A32D
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:09:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xDGAAV4f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A218A1F00897;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JL29LNqD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D32C61F000C2;
 	Fri,  4 Dec 2026 12:09:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386151;
-	bh=bVjt56HnyZUavQuCe3XjEEeLFwsGJOR3zDTYKV9vqws=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796386151;
+	bh=GC3lSPQF4bT5mkOZIfpa1B/eESEx8yQhl23Gqzqvy4Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xDGAAV4fs/yIxhF/aHxL+Eg1Wm0FQ+FPrkfRhNo83sSHHQ9Oyu6CE81uw2PfAb2TS
-	 fMMc4bwqg0il5UXreFNBraIJsJ9yM+Xc0fynZcrmJSTy+TmvyZb57/Bfmq06RHm2Yx
-	 Qfu5YKSEKHBivpTFyYgL7lls+dGokGODFA6255BI=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=JL29LNqDIgmbbRZ7pHFJ4hyEubR/SmmxSdDBcEkDdCutpDEhkjF3LKMZQFLiBErI6
+	 jh0XZx1sGrXTJbtntyhk7nXzuFl0fmo9X6cTg/8NhntvD1z7Eg3cxxPg/BjLKlGeYM
+	 0XJEjHWlmZrBPUw/zuJzzKcz4JhVtRcZxV+f2hwBwz1XYODMyXMNoF3vckM3k4jXlV
+	 B15kpQ3FvXwpzPxsuvFqeviR6A1G3bfh1lq9Q4uz7PUeL73SIxaGpQTe8FQyhwK+fR
+	 Ss0cKuStSCkjAfcVsZeKMxZq2O1/ROXzDMXFJEX/nqIvyuxjOb7EtTH55sVeKpd87f
+	 4gtPKC9+dyKBA==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Zhengping Jiang <jiangzp@google.com>,
-	Benjamin Tissoires <bentiss@kernel.org>,
+Cc: David Carlier <devnexen@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0846/1167] HID: vivaldi: avoid redundant feature report reads per usage
-Date: Fri,  4 Dec 2026 19:04:33 +0900
-Message-ID: <20261204100724.154837250@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Subject: [PATCH 6.1.y] tracing: Drop the synthetic event ref when clearing hist triggers
+Date: Fri,  4 Dec 2026 07:09:09 -0500
+Message-ID: <20261204120850.2988387-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120255-decay-reburial-7040@gregkh>
+References: <2026120255-decay-reburial-7040@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,90 +61,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+From: David Carlier <devnexen@gmail.com>
 
-------------------
+[ Upstream commit 2b3bed9617bb71c9b1893d9f54ef8df59a239224 ]
 
-From: Zhengping Jiang <jiangzp@google.com>
+clear_event_triggers() frees a hist trigger on a synthetic event without
+dropping the se->ref taken by event_hist_trigger_parse(). Removing an
+instance with such a trigger leaves the synthetic event busy forever.
 
-[ Upstream commit 720806515cb6921ab05caaa6f470f7054b56385e ]
-
-vivaldi_feature_mapping() is invoked by report_features() in ascending
-usage_index order for each usage in the top-row physical keymap field.
-Because fetching the feature report at usage_index == 0 already reads
-the entire report from hardware, calling hid_hw_raw_request() again for
-subsequent usages redundantly reads the same report N times (e.g., 12
-sequential BLE GATT reads taking ~2s on Vivaldi BLE keyboards).
-
-Bail out immediately when usage->usage_index != 0, fetch the feature
-report once at usage_index == 0, and iterate over all usages in the
-field to populate data->function_row_physmap[].
-
-Fixes: 33bbe04a15f2 ("HID: google: extract Vivaldi hid feature mapping for use in hid-hammer")
-Signed-off-by: Zhengping Jiang <jiangzp@google.com>
-Link: https://patch.msgid.link/20261015064223.1939367-1-jiangzp@google.com
-Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
+Cc: stable@vger.kernel.org
+Fixes: 4b147936fa50 ("tracing: Add support for 'synthetic' events")
+Link: https://patch.msgid.link/20261022205405.1228742-1-devnexen@gmail.com
+Signed-off-by: David Carlier <devnexen@gmail.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+[ sashal: changed data->cmd_ops->free calls to data->ops->free to match the older trigger data structure. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hid/hid-vivaldi-common.c | 33 +++++++++++++++++++-------------
- 1 file changed, 20 insertions(+), 13 deletions(-)
+ kernel/trace/trace.h                |  2 ++
+ kernel/trace/trace_events_hist.c    | 20 +++++++++++++-------
+ kernel/trace/trace_events_trigger.c |  2 ++
+ 3 files changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/hid/hid-vivaldi-common.c b/drivers/hid/hid-vivaldi-common.c
-index 1ae2b55166dcf..93ff9cf77db8f 100644
---- a/drivers/hid/hid-vivaldi-common.c
-+++ b/drivers/hid/hid-vivaldi-common.c
-@@ -39,19 +39,11 @@ void vivaldi_feature_mapping(struct hid_device *hdev,
- 	unsigned int offset;
- 	u32 report_len;
- 	int ret;
-+	int i;
+diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
+index c6b3eba6899f6..b054aa569a1ac 100644
+--- a/kernel/trace/trace.h
++++ b/kernel/trace/trace.h
+@@ -1542,9 +1542,11 @@ extern const struct file_operations event_inject_fops;
+ #ifdef CONFIG_HIST_TRIGGERS
+ extern int register_trigger_hist_cmd(void);
+ extern int register_trigger_hist_enable_disable_cmds(void);
++extern void hist_put_synth_event(struct trace_event_file *file);
+ #else
+ static inline int register_trigger_hist_cmd(void) { return 0; }
+ static inline int register_trigger_hist_enable_disable_cmds(void) { return 0; }
++static inline void hist_put_synth_event(struct trace_event_file *file) { }
+ #endif
  
--	if (field->logical != HID_USAGE_FN_ROW_PHYSMAP ||
--	    (usage->hid & HID_USAGE_PAGE) != HID_UP_ORDINAL ||
--	    usage->usage_index >= field->report_count)
-+	if (field->logical != HID_USAGE_FN_ROW_PHYSMAP || usage->usage_index)
- 		return;
- 
--	fn_key = usage->hid & HID_USAGE;
--	if (fn_key < MIN_FN_ROW_KEY || fn_key > MAX_FN_ROW_KEY)
--		return;
--
--	if (fn_key > data->num_function_row_keys)
--		data->num_function_row_keys = fn_key;
--
- 	u8 *buf __free(kfree) = hid_alloc_report_buf(report, GFP_KERNEL);
- 	if (!buf)
- 		return;
-@@ -74,9 +66,24 @@ void vivaldi_feature_mapping(struct hid_device *hdev,
- 		return;
- 	}
- 
--	offset = field->report_offset + usage->usage_index * field->report_size;
--	data->function_row_physmap[fn_key - MIN_FN_ROW_KEY] =
--		hid_field_extract(hdev, buf + 1, offset, field->report_size);
-+	for (i = 0; i < field->maxusage && i < field->report_count; i++) {
-+		usage = &field->usage[i];
-+
-+		if ((usage->hid & HID_USAGE_PAGE) != HID_UP_ORDINAL)
-+			continue;
-+
-+		fn_key = usage->hid & HID_USAGE;
-+		if (fn_key < MIN_FN_ROW_KEY || fn_key > MAX_FN_ROW_KEY)
-+			continue;
-+
-+		if (fn_key > data->num_function_row_keys)
-+			data->num_function_row_keys = fn_key;
-+
-+		offset = field->report_offset + i * field->report_size;
-+		data->function_row_physmap[fn_key - MIN_FN_ROW_KEY] =
-+			hid_field_extract(hdev, buf + 1, offset,
-+					  field->report_size);
-+	}
+ extern int register_trigger_cmds(void);
+diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+index edffdcffdfb71..9c5fa3c8b6e00 100644
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -6413,6 +6413,17 @@ static bool hist_trigger_check_refs(struct event_trigger_data *data,
+ 	return false;
  }
- EXPORT_SYMBOL_GPL(vivaldi_feature_mapping);
  
++void hist_put_synth_event(struct trace_event_file *file)
++{
++	struct synth_event *se;
++
++	lockdep_assert_held(&event_mutex);
++
++	se = find_synth_event_call(file->event_call);
++	if (se)
++		se->ref--;
++}
++
+ static void hist_unregister_trigger(char *glob,
+ 				    struct event_trigger_data *data,
+ 				    struct trace_event_file *file)
+@@ -6468,7 +6479,6 @@ static void hist_unreg_all(struct trace_event_file *file)
+ {
+ 	struct event_trigger_data *test, *n;
+ 	struct hist_trigger_data *hist_data;
+-	struct synth_event *se;
+ 
+ 	lockdep_assert_held(&event_mutex);
+ 
+@@ -6481,9 +6491,7 @@ static void hist_unreg_all(struct trace_event_file *file)
+ 			list_del_rcu(&test->list);
+ 			trace_event_trigger_enable_disable(file, 0);
+ 
+-			se = find_synth_event_call(file->event_call);
+-			if (se)
+-				se->ref--;
++			hist_put_synth_event(file);
+ 
+ 			update_cond_flag(file);
+ 			if (hist_data->enable_timestamps)
+@@ -6598,9 +6606,7 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
+ 		}
+ 
+ 		event_trigger_unregister(cmd_ops, file, glob+1, trigger_data);
+-		se = find_synth_event_call(file->event_call);
+-		if (se)
+-			se->ref--;
++		hist_put_synth_event(file);
+ 		ret = 0;
+ 		goto out_free;
+ 	}
+diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
+index 401d88d3b2c4b..07c6633bb0564 100644
+--- a/kernel/trace/trace_events_trigger.c
++++ b/kernel/trace/trace_events_trigger.c
+@@ -514,6 +514,8 @@ clear_event_triggers(struct trace_array *tr)
+ 		list_for_each_entry_safe(data, n, &file->triggers, list) {
+ 			trace_event_trigger_enable_disable(file, 0);
+ 			list_del_rcu(&data->list);
++			if (data->cmd_ops->trigger_type == ETT_EVENT_HIST)
++				hist_put_synth_event(file);
+ 			if (data->ops->free)
+ 				data->ops->free(data);
+ 		}
 -- 
 2.53.0
-
-
 
