@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355796;
-	b=tKxf8Iz7/alCsmuloKuPIIRZW2hN3/VOETD9Zuw+7+OjGOn4YMFqqZQYQZsVLq4cwsLX
-	 4h1z5XrX97TR5xyofet1gwvYUTGKF7h18aqMHQCLCahlvttauavfNCYtuchk9Qfqat+Hj
-	 ASuimvMEgBlqU69cSRIPMdv/rHTdF0suGMmZA1PVuwTmXD7tQsKrOIK/uvLkHWsUWtXgJ
-	 p+Ht8lyjzezikV60FOYgQhWzc7Atnk4ahR79kUYrcgqS3kdl6ZF9Wz44oyJMCXe/FEYh6
-	 JHYTcwfxgEJGu9LTSs17+efJbZHT1xIq3fXoHLW2kBQtwGR2HVhype6mM3z9QsLsGxw==
+	t=1796355891;
+	b=VAP+62ZN/9674vsx8uSRhncqDIFnKKB2NcvJJ+LEMypFWM5avU2wgG+e72WPn73JUO6Q
+	 qO0bW+L67ZQtBaAGzmur4ADTaqs/5fKnq+bDHc/9+nLhnPOaZwyM91YDG4G7jFEnEJbxD
+	 gQsJxSkv0KAz8n82SRM0/ZQUWJv9MvFMrBNNmRmEwd7c9EzdirEs+GNhcj5MTRT0MyJJi
+	 guNZmA4A6qyHZNhwSZ4031FAriMsXkLwZ2ApQ+qkBWLT1alGQh4ZHrspTGLYLaD8pESYh
+	 VWp+lctA49IKMuV0zHnDKm0Xl0nwNmWHjE3FZbD8ZQu+7PRpBfLX5p0tRE4IsYyH4OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355891;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kIaYPYXptR95GfwThe6YnwrMpIeCJqtOBb5/YqxG0Ww=;
-	b=mddhCay0ZZdQ4CGC+H0/1VzeinsEV9b++84DulTlmjJq9eZdy3l8h6JTTBC2ZZrJd05b
-	 PTW7b+54QmgJBuWZ0i0vfCKKOmYQGO69mMFHWcyo9C7hydXK7fNLc0VDhxGARPMnr8OpZ
-	 TJlI3De92lr5RXxPxCo7/fJTaFF8N7rlzYcxY0ElJXOm5xwWjRHegE+b4eWbqVAz1en+C
-	 sqxcXQ7fltDtSrldb7uK4XpWjBi40eX2wGfaHxvJbMcvjLQVgEMc8un6bS6tQPo8EJyuw
-	 iYBDlvl7trAfpG3aeRsuUU3tUlc0oPqbbYitAAdNprCqqbsWikmC3Sg/X8uQCDK4U4g==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pNAy9K42AY9LIkDW/oVZ4HyeSlWwswIp7jZT8QTXtKE=;
+	b=Z+ahGTs4ZB/5EaEqDd3t1TGhK/ILSWQFvBCEsfaULFyxoTsT5Cp7i2LQLlqBOnKW0lC8
+	 j9Kbq7yf6Wf5q8UvNIDBGGky+s1vhtwXyygKUzG74lzVnINnpZR31bCBMTgdFPSAjSgYz
+	 gljHEhKlJvMU0m4D0q29/fk+VsInqOtSXqZaxVgAxn5kWXlnyI+VGF6sjKNGmil9hVZUB
+	 vp601vw5oSfMKxdCdH+NAD0gFGMpUOJ/tVlzMFugP9/KmdZ/JFJGUy/pVM7KxXm9+ouzo
+	 fB1AJDDOOZwV5nMPedIsSjVVh2aBgj79e/LaIsRB+X1xQnJ9EuCwuG44mFmOuXPQ+AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CrHIQQWL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClGshn55;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D183606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:43:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B66606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:44:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CrHIQQWL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14E021F0092C;
-	Fri,  4 Dec 2026 03:43:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClGshn55
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D88B71F000CE;
+	Fri,  4 Dec 2026 03:44:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796355795;
-	bh=kIaYPYXptR95GfwThe6YnwrMpIeCJqtOBb5/YqxG0Ww=;
+	s=k20260515; t=1796355890;
+	bh=pNAy9K42AY9LIkDW/oVZ4HyeSlWwswIp7jZT8QTXtKE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CrHIQQWLDn8gZBgp2DHReuyIGMOuIHKiAFGJkpOGgz8XyCF6jsESJdQba+XaxGfy1
-	 CKD89Um74ogazwgl4wAKo0f5++8PNtAX99ZePHH0ntEBKAEfTg/61/MvCfZiDBJrfw
-	 YPQe/HaW3UKnGrY4GFqs8478pswhZa0cgSA11wXZVtidE7SXidA1kJP96Pb0DL0Xyt
-	 DypR6g2+4ysyIjhDqbx5vVzEStCEcJqHh2szOEH5Vf9ylVvSecBgN0fQRmglCRCzKb
-	 fj44YC4BH7B1VCkq21iCUUo9mqC/Rtc0MsJZeJ1BFFCbPEmqsCo8faEqsjdWM9l+uG
-	 Kq8+gZYJ31odA==
+	b=ClGshn55BDjReA0sEu4Ia+lY3KmjsHWPNqd5kFhZjOAW6OTi+MtOkDLFzuZ59+5hY
+	 IhDGpa0VaVjPg24TvfYvARtcuV7AepB9eTK1f6s1b4vkp9I+WkQgIMC15v4Q10DB9H
+	 yiHHUvcqDSlbeirt5xRB+yXQoHpVx6hwoSrCrIfffjRaTh4My8yqdP4hUgoJzts3Sh
+	 XOwtpRz4jE4dx6QQUoRUBFjrLjm4NdbFBK5PFALGBsRWT/Ok3KC/zdmK/EkhqRQ4ef
+	 a7NZg+9VBSi42G5hoHNV1XEFqYR4rPyGtiXsVCufbAJ3JgBA1k3NpW5QGC9xz/N6gj
+	 3F++zscxa94ng==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Zihan Xi <zihanx@nebusec.ai>,
-	Vega <vega@nebusec.ai>,
-	Luxing Yin <root@tr0jan.top>,
-	Julian Anastasov <ja@ssi.bg>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+Cc: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>,
+	Dwi Siswanto <me@dw1.io>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 2/2] ipvs: avoid stack overflow from recursive connection expiration
-Date: Thu,  3 Dec 2026 22:43:13 -0500
-Message-ID: <20261204034307.2471506-2-sashal@kernel.org>
+Subject: [PATCH 6.12.y] landlock: Fix layer composition of LANDLOCK_ACCESS_FS_REFER
+Date: Thu,  3 Dec 2026 22:44:48 -0500
+Message-ID: <20261204034431.2482574-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204034307.2471506-1-sashal@kernel.org>
-References: <2026120212-slug-verbally-6162@gregkh>
- <20261204034307.2471506-1-sashal@kernel.org>
+In-Reply-To: <2026120247-unbitten-unfair-1357@gregkh>
+References: <2026120247-unbitten-unfair-1357@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,142 +61,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zihan Xi <zihanx@nebusec.ai>
+From: Günther Noack <gnoack3000@gmail.com>
 
-[ Upstream commit d4e4cd04de2c47ed05f837a26edd20c56be3f097 ]
+[ Upstream commit 0ad8ea7fa7dc0f0d0e45f7ed4933d5433dac4291 ]
 
-When a controlled IPVS connection expires, its controller may be expired
-synchronously if it has no remaining controlled connections. A chain of
-controlled connections can then recurse through ip_vs_conn_expire() and
-exhaust the kernel stack during namespace cleanup.
+In landlock_get_fs_access_mask(), only add the
+LANDLOCK_ACCESS_FS_REFER right if any filesystem access rights are
+handled at all.  This prevents us from accidentally treating
+non-filesystem layers as if they handled LANDLOCK_ACCESS_FS_REFER.
 
-Continue expiration with the controller after the current connection has
-been fully cleaned up instead of calling ip_vs_conn_del() recursively. Keep
-the expiration walk under RCU, preserve the immediate-drop timeout for a
-controller with its own controller, and switch to deletion mode before the
-next iteration.
+landlock_get_fs_access_mask() is used when initializing the layer
+masks for doing access right checks, so this bug meant that we
+unintentionally denied "refer" (e.g., link, rename) operations in
+layered cases, where the same operation would have been accepted if
+only either one of the two layers had been enforced.  If the rulesets
+individually allow an operation, the composition of these rulesets
+should also allow it.
 
-This keeps controlled-connection cleanup synchronous while using one stack
-frame for the whole chain. The timer callback race during connection
-deletion is handled by the preceding connection-deletion fix.
+The bug only manifests as soon as one other layer handles filesystem
+access rights.  Otherwise, Landlock filesystem path walk is guarded by
+an early exit for the case that no filesystem-enforcing layer exists.
 
-This patch depends on "ipvs: fix problems during connection deletion" to
-protect the iterative controller cleanup from the timer callback race.
-
-Fixes: f9200a52eedf ("ipvs: avoid expiring many connections from timer")
+Reported-by: Dwi Siswanto <me@dw1.io>
+Closes: https://github.com/landlock-lsm/linux/issues/67
+Closes: https://github.com/landlock-lsm/go-landlock/issues/66
+Fixes: fff69fb03dde ("landlock: Support network rules with TCP bind and connect")
 Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Co-developed-by: Luxing Yin <root@tr0jan.top>
-Signed-off-by: Luxing Yin <root@tr0jan.top>
-Signed-off-by: Zihan Xi <zihanx@nebusec.ai>
-Signed-off-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Günther Noack <gnoack3000@gmail.com>
+Link: https://patch.msgid.link/20261113-b4-landlock-refer-nonfs-layer-v3-1-02d7e42bcdfd@gmail.com
+Signed-off-by: Mickaël Salaün <mic@digikod.net>
+[ sashal: Adapted the fix to the older layout by patching landlock_get_fs_access_mask() in ruleset.h (struct landlock_ruleset, unprefixed INITIALLY_DENIED macro) and fitting the erratum hunk to different context in abi-4.h. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/ipvs/ip_vs_conn.c | 40 ++++++++++++++++++++++++---------
- 1 file changed, 29 insertions(+), 11 deletions(-)
+ security/landlock/errata/abi-4.h | 21 +++++++++++++++++++++
+ security/landlock/ruleset.h      | 13 ++++++++++---
+ 2 files changed, 31 insertions(+), 3 deletions(-)
 
-diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
-index bb4b9b195b58c..83d8a9153a342 100644
---- a/net/netfilter/ipvs/ip_vs_conn.c
-+++ b/net/netfilter/ipvs/ip_vs_conn.c
-@@ -1338,9 +1338,23 @@ static void ip_vs_conn_rcu_free(struct rcu_head *head)
- 	kmem_cache_free(ip_vs_conn_cachep, cp);
- }
- 
--/* Try to delete connection while not holding reference.
-+/* Try to steal the reference from the pending timer.
-  * It can be called concurrently and always under RCU lock
-  * to protect from connection deletion from others.
-+ */
-+static bool ip_vs_conn_del_reference(struct ip_vs_conn *cp)
-+{
-+	/* Steal reference from the pending timer */
-+	if (!timer_delete(&cp->timer))
-+		return false;
-+
-+	/* Drop cp->control chain too */
-+	if (cp->control)
-+		cp->timeout = 0;
-+	return true;
-+}
-+
-+/* Try to delete connection while not holding reference.
-  * Used when we need to remove the connection immediately
-  * and without overloading the timer processing.
-  * OTOH, we use ip_vs_conn_expire_now() when we prefer to
-@@ -1349,13 +1363,8 @@ static void ip_vs_conn_rcu_free(struct rcu_head *head)
+diff --git a/security/landlock/errata/abi-4.h b/security/landlock/errata/abi-4.h
+index c052ee54f89f6..e678a4d79d535 100644
+--- a/security/landlock/errata/abi-4.h
++++ b/security/landlock/errata/abi-4.h
+@@ -13,3 +13,24 @@
+  * protocols to operate without unnecessary restrictions.
   */
- static void ip_vs_conn_del(struct ip_vs_conn *cp)
+ LANDLOCK_ERRATUM(1)
++
++/**
++ * DOC: erratum_5
++ *
++ * Erratum 5: Denial of ``LANDLOCK_ACCESS_FS_REFER`` in layered domains
++ * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++ *
++ * This fix addresses an issue where ``LANDLOCK_ACCESS_FS_REFER`` was implicitly
++ * handled in domain layers that handle no filesystem access rights.
++ *
++ * With this fix, a reparenting operation is allowed in a layered Landlock
++ * domain if and only if each layer, enforced on its own, would allow it.
++ *
++ * Impact:
++ *
++ * In kernels without this fix, if a domain combined a layer that handles
++ * filesystem access rights with a layer that doesn't, the resulting layered
++ * domain would deny all ``LANDLOCK_ACCESS_FS_REFER`` operations, even when the
++ * filesystem layer granted these operations with a rule.
++ */
++LANDLOCK_ERRATUM(5)
+diff --git a/security/landlock/ruleset.h b/security/landlock/ruleset.h
+index 631e24d4ffe96..aaa3651c761ce 100644
+--- a/security/landlock/ruleset.h
++++ b/security/landlock/ruleset.h
+@@ -364,9 +364,16 @@ static inline access_mask_t
+ landlock_get_fs_access_mask(const struct landlock_ruleset *const ruleset,
+ 			    const u16 layer_level)
  {
--	/* Steal reference from the pending timer */
--	if (timer_delete(&cp->timer)) {
--		/* Drop cp->control chain too */
--		if (cp->control)
--			cp->timeout = 0;
-+	if (ip_vs_conn_del_reference(cp))
- 		ip_vs_conn_expire(&cp->timer);
--	}
+-	/* Handles all initially denied by default access rights. */
+-	return ruleset->access_masks[layer_level].fs |
+-	       LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
++	access_mask_t handled = ruleset->access_masks[layer_level].fs;
++
++	/*
++	 * Handles all initially denied by default access rights, but only for
++	 * layers handling filesystem accesses.
++	 */
++	if (handled)
++		handled |= LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
++
++	return handled;
  }
  
- /* Connection is removed in the following steps:
-@@ -1368,6 +1377,9 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 	struct ip_vs_conn *cp = timer_container_of(cp, t, timer);
- 	struct netns_ipvs *ipvs = cp->ipvs;
- 
-+	rcu_read_lock();
-+
-+repeat:
- 	/*
- 	 *	do I control anybody?
- 	 */
-@@ -1377,19 +1389,18 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 	/* Unlink conn if not referenced anymore */
- 	if (likely(ip_vs_conn_unlink(cp))) {
- 		struct ip_vs_conn *ct = cp->control;
-+		bool next = false;
- 
- 		/* does anybody control me? */
- 		if (ct) {
--			rcu_read_lock();
- 			ip_vs_control_del(cp);
- 			/* Drop CTL or non-assured TPL if not used anymore */
- 			if (!cp->timeout && !atomic_read(&ct->n_control) &&
- 			    (!(ct->flags & IP_VS_CONN_F_TEMPLATE) ||
- 			     !(ct->state & IP_VS_CTPL_S_ASSURED))) {
- 				IP_VS_DBG(4, "drop controlling connection\n");
--				ip_vs_conn_del(ct);
-+				next = ip_vs_conn_del_reference(ct);
- 			}
--			rcu_read_unlock();
- 		}
- 
- 		if ((cp->flags & IP_VS_CONN_F_NFCT) &&
-@@ -1416,7 +1427,11 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 		else
- 			call_rcu(&cp->rcu_head, ip_vs_conn_rcu_free);
- 		atomic_dec(&ipvs->conn_count);
--		return;
-+		if (next) {
-+			cp = ct;
-+			goto repeat;
-+		}
-+		goto out;
- 	}
- 
-   expire_later:
-@@ -1431,6 +1446,9 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 		ip_vs_sync_conn(ipvs, cp, sysctl_sync_threshold(ipvs));
- 
- 	__ip_vs_conn_put_timer(cp);
-+
-+out:
-+	rcu_read_unlock();
- }
- 
- /* Modify timer, so that it expires as soon as possible.
+ static inline access_mask_t
 -- 
 2.53.0
 
