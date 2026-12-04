@@ -1,93 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410177;
-	b=nELKAb+rO+IdBvXjscDAURsc1AwEQ4y1o6ddtJ8dJfAImP5I+pJ7GM9LBGrll2ecpMS/
-	 N58nLd8rNy8EDtqLxkmi+v4ECwLxtYtkdH/FMwdWyKvqP9DnIFlqwlQLfLngLKFzJ+o1/
-	 xIfZRiobpKV36lRg6scZo/srtZyooF0EBvdJriUdOAoDCqI+98xqTmm4j7h/Iu3HpqPs0
-	 1ryPR78X9m+zsssZgmnJdL7jhsEE9VzwXVZT6HWVVI5pTnuy5yCUblv7EeVVdDWJl0qu1
-	 v8x/QyD8ZrrWjtZZsn3is7BBe6Xs5AM6B8kUC9pwGiMjmKvdyoX+Gh7WfHWF48Wq/Bw==
+	t=1796410191;
+	b=z8a4BMZ6HI4F68GvqK6LffSTC/sMOvizP35XDN+jVZrgZ9ipkOKWocOlAN3ZDJUrRbVS
+	 u8P7Z/puHsQVqqwuwqQVWxNuLLStCqXWjgGxZhg/f7ejh4o7NVTWj5quPmYLZNY/AKxSu
+	 vXZUxLZjewAQjMXs6WPZwFmkLEZMkGMou5GDtTNI0e39ys1Hiruz7EJmxy0oefojDpYby
+	 V2HOS3WyG71YvPvWAH1eFmU5YiVsjrVtP2LGDU3IPU/3EQG05hdskRBFEugkc7G0qp33w
+	 ZfpsVDGKyAquKGZIxtkv7Sq9gFzHOy6RwJR3aX9Hz0Z1OdUE5KNKpJzGCYaHcCkOpDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410177;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410191;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=aJUsjHpdpfL8mxo3PYZ1c0QxbqiLpHlZkR6oa58gS14=;
-	b=mHThsUKyyuBbq3FJ/FdTiI+3Hz9EGBTI4/CNZZwUPhqw/cHs8hG1F7YNDpUmk8KXIrwQ
-	 1eA5ubyB4JB51xG8rkrgHWyha7MyxPn3mi9zAVMcS3SXDDq4q6dAye+bCkfOAub55Yg8c
-	 MlgqNFHCqWNNIcLwW8YCBV//qxoE5or3km0T+9UldiHn/slDsisFlOORaktdTSjR8nq2T
-	 fTEvFxgj9tAHj34DUFsYlnDfjRInJsAWGuTvX23wmaQ2MnmiD/sBO9DIRpKJ6RKvivS3W
-	 9D5Wq310RpUvvX2JJ3HlmTHsjMv5TkFxGOxVtdQDRIWk+MG5PmPeMcES2X16zKv2Lsg==
+	bh=jbpkT2DME7pJRvLdnsaQg9oX/+NyPZ+MCkYdeUxNjW4=;
+	b=VR2/PmaxJaUAole4tSePmNpW7lMUC5nCN1D9YCn1O1Lnki8MXq1uBk6+RsJvBNw82kye
+	 ttdrljq122KPVOPrO8jftvDDMg0npR7S649b26zL4DbwhnXr/qJA1SD721gSa/pfWIiGs
+	 yJLZxvr7jc3wJ82ahxSlMCP8Mcqn+WU06f6puDblTjPDczCtOquGuib1IOyBIuLV9jeR6
+	 7TU8VgjdfjovsQn4EoE4h4DvHMGcpgUhZz7/XMqKOcGiewGooS3b9pnxWrwvrXn7IDMr5
+	 gpha0QsXycp2In9iQxFJyMd1TXysogsVC2W0G07laGi+bCuNMv2NOpbcUjzYECqbrNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dTOLFsg+;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0JLquSWn;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34234606A32F
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:49:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34234606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E9D1606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:49:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E9D1606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dTOLFsg+
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b589050416so1521505c88.0
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 10:49:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0JLquSWn
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3866a784546so1819213eec.0
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 10:49:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410175; x=1797014975; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796410190; x=1797014990; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aJUsjHpdpfL8mxo3PYZ1c0QxbqiLpHlZkR6oa58gS14=;
-        b=dTOLFsg+z1BvdhZ82ShGn4rmTNhzUSAgXrxXeSCCdn/R0z1mWxD6VJkz73aAjUfxAE
-         KjY9ws0aZaRp4rma/o6G/MTufXqHPxBs8KnJ08OXjAiaWaCIa6nthJx5WSC/mt2kdXL2
-         KlGcEwxL+KU2QUMUpOllt9SZv3OZ3LRlX0SlvyISsnNDuphE9YcTpEPka8ZUsUhGbDrA
-         Qavq2KdEa2p89z4YbfldpJeAkkvOkOEYLdsxgd0FshuRfvadjDFlACXHKVUARuy6x3pX
-         mfwsmoYTPNX1KG/m6anBM+Sl5VAC7RzPaLOUaH3BwIIZS32oU5JvxYn7x24QT2M6rD1e
-         4nBQ==
+        bh=jbpkT2DME7pJRvLdnsaQg9oX/+NyPZ+MCkYdeUxNjW4=;
+        b=0JLquSWnZADYjNaFH/IttNSFB6Hm9jXMtSbUPK9BjyqKMVWyUKwzkLogKMEWuXrrWH
+         81VQWfgZOXFPrGTs6Ej4jEzArL6CymTqPdo9zD1kvs6uJaXfjkomImmeZ5IoN5Rs7bpZ
+         R/Jl8TvAG1BhEuqvkt2qfsiIYPrkEfEXweUffFc1gs+53pAtdojnR4SWgu0Ha31Ph9v0
+         PmD0wcZA1QYbHFIQW2NOuyLAPHtVwgJd3m02ZQYcIjlabZcyy2qYHGtzyIlX+ev/608o
+         SWmfrlICGYVUGBsFdeShtSwK4ECz9vyO/ZCqUUVE5KVpOgvKp1qkZsC8sZmvp6XLYkIU
+         t9yw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410175; x=1797014975;
+        d=1e100.net; s=20260707; t=1796410190; x=1797014990;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aJUsjHpdpfL8mxo3PYZ1c0QxbqiLpHlZkR6oa58gS14=;
-        b=qxA7b4yObSkabeu7mJugQyv3sRC5Lm9zKfTvqighvh7j3NBuQutDRwJeNKohtQQC+H
-         Z6efgl/VHK/ujMjep4cEBN4YUAV4Gh9c0ldtScb9uGBMlFEA+9tF9RUlJkrJlLrsJfgb
-         H+ERkE6DwOTd3mpW2ANbzfFExbiMVv1pkO72fmCnCBvcVl6P/iz8dKAIqpa7esAk/92h
-         Wngvmxbn7zNooXFl2jR0M3ofLq7Hjh8lWsG48a1gF3eDom9mSXzjO1gtC09nrN3bR2rP
-         lf0xhMoSQTqo+g5DvePYYCxXFD2mi4sKRjAthFyPVo3IEoS4m6hHREz7ET/TzCpr8Eg3
-         L/PA==
-X-Forwarded-Encrypted: i=1; AL+hErErE4bj5qBGLv13tYztUwSBGkq1cKD1ABSQkM+ZVlFyAmwjutapznJkr8Ol/8FargPYQTnZmzo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8KLyMffIrgfE95N3nu4beoLse1+0ypgMQOr4zKwI+nUTBA0MW3
-	vM/q5N0sVgjfHJhB4lfGhXhlO/aYCzQ51V+up5CcMzZ1l8ipj2fBXO9V
-X-Gm-Gg: AZFdTZecY8sABAsaoFRrRC1OJZNt5Pqnpm0NnqW6LlkFVM0k+wgzsmmTSJtj0NnbFbI
-	azHzkeqQmP0K5HdvAlzytLRtAEQRjOeiuwhC6Pfx8aBvzeSoACnMs/t7rI+zaGKSK9oPilV+9Ti
-	owKPg3WfEUQ7mjzuliRYtCVOpaB1ocjvnIrH6o/HyyBidgjnVc8tNRjlr0TL1AMlKgJBVl6vxiH
-	OibqPmMz5TwScmVszYojfMsdgFNp19As5WoETnfWegCTVdN+NPzE9Rib1oXxcITvN3IZDIP6TMR
-	5WBTTgcBVZsYTP0i692C/tvB231KapRM3nCsgHhYcjqWRv8amDO1lc7QCkVMoVc49hrFmPwC5wE
-	isuW8SCUHUAZjCUIZNSj2PdtleJqNSHERoG3HuW4ccsdtFjpXFMC1MN72Q5jKCFNJFxBSDO15mM
-	jxk4tzPII1pHFz/oZFROrmUZDrrudEdtSVsBbEupP7d2p9c2nQmOJQQzxGllxm47N7HZO4rrDir
-	duZV7UZXZJZcawq6dZcLtyib2uSAXw1GxsE8WKAqNXthJbwUCC031VALHmx6Iqf7DF82pBq7Ere
-	ICHtpeRq8ITg6N9dEd8sYNsM9CoGMZ3lHLcV+BKOWTKBLRq5dgxRbhgxEJV8PIBedmLk6ZDbwHr
-	zVeex2NcDehGI
-X-Received: by 2002:a05:701b:428e:20b0:1b3:755a:ec49 with SMTP id a92af1059eb24-1b5d71240ecmr2403103c88.40.1796410175317;
-        Fri, 04 Dec 2026 10:49:35 -0800 (PST)
+        bh=jbpkT2DME7pJRvLdnsaQg9oX/+NyPZ+MCkYdeUxNjW4=;
+        b=Yk2AgyaBRpJ114WIXOFPDKLocTL7pPjJJe5NP/CZ4Mu8E06MzGqVnvtMpooGlZwEJg
+         9i3XNxhi0lUius7xWl8frVxEj0ZG7zTbt75JTNuPggSihucm+tCt0Qvqi9/ScZugQ/bl
+         FvHxyrEY5f+4EVmxzrMhF9y/HBk7mn8fhPCNEMQAaM4+z1NNz+tn8ZsrBZ/phiwTmDoc
+         o1ynCdsV68WDF4SaHoGR74+l4O/7c9pjekRfhSo9lgu16KEStOtHjkwoyvGL4doWW4z6
+         s8PNjfY2hRBKX5X3bmzKyxkYO+yp5Xy701dXA3GtjKoZzBcdqxIr+3YMRRLI7tJP4DwK
+         DBWw==
+X-Forwarded-Encrypted: i=1; AL+hErHaqZoQKuZ+MW7udt+Kl5kyd9WPg9NoWF+jM+Q5my0alS0fSYIR0tYq/csRmp5yAgJbd5XNI6s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4J9a6i60gNm6k3rR1qL+T1+i4xXFWxwJeO2Pr75E3ynmOm5dX
+	gGsOzebc5O3fCCtHZh5aU+IEyhpII7E/DYh4q+9TXgSqRN2w7J5h18Lb
+X-Gm-Gg: AZFdTZcylnTOGR3U1FK0Kva/j7CwO8OrJWcnmP80fBqA555IGYeXsY4iJApLQk1hOV7
+	2YPZqu67Uf+uyH7bgPWE3ZV3w9l7n8iZ0zqAfyS6vMZP7SNy8Y3WKzXme/dN2k+86ZhBcyvwjfj
+	FRDBROqy3q8FnMRIQL76bYNlia8HOTMdkixbvpXbm69hyL7jErC3OSe+f3QpK/CKpgvOQJ25GI2
+	9F0XzZoJEP+/FZQRjOwwzqsNIGVQ3x1uWavsX41sfylQqlMfN1L3QvYgDqqUF9+J2NtRVh705Tf
+	shv/wiBumyMkp26kZz2/hycaugVNZKtPfWl9OU839ZpTtvi+OMeNG9pb5ySuVn5LGWScq7rtynk
+	ljl6bDH3DuSRjzSk+bOu8PYjiACOSMMjplgTev27Awe4xa6dJZHw/p74b6jiXEPAnhPOsIofIMD
+	ICZ0ucX3yoNCBWXqU7wg65utGS282ORQ4ZmjxnqS2BOsP5j0qe90o15xLxp3GXzuiPPzXj+y2AX
+	rshnxd+0F/6IDQqIuR3rTC+1XhYKakW4BTf59EOTT3chOmIlqnKBF66ab0IG2lthWAnhOJl0Dag
+	YJR8rn18z196hOLhodYCSs/oishmlB7P76l1V0nYz6q9x4mfZEoClJtFEEzDYUmjQBcQtgzD3Br
+	33+/DZxSQKlp0
+X-Received: by 2002:a05:7300:cf0f:b0:387:4e5c:397d with SMTP id 5a478bee46e88-387520afa0emr2718310eec.11.1796410190387;
+        Fri, 04 Dec 2026 10:49:50 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6455949sm9217019c88.9.2026.12.04.10.49.34
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm10321963eec.5.2026.12.04.10.49.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:49:35 -0800 (PST)
+        Fri, 04 Dec 2026 10:49:50 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>
-Cc: linux-media@vger.kernel.org,
+To: Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Frank <Frank.Sae@motor-comm.com>,
+	Jijie Shao <shaojijie@huawei.com>,
+	Chukun Pan <amadeus@jmu.edu.cn>,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] media: bttv: Let the V4L2 core serialize the ioctls with btv->lock
-Date: Fri,  4 Dec 2026 10:49:28 -0800
-Message-Id: <20261204184928.1686871-1-praneethb2002@gmail.com>
+Subject: [PATCH net] net: phy: motorcomm: Take the MDIO bus lock in the YT8521 LED callbacks
+Date: Fri,  4 Dec 2026 10:49:45 -0800
+Message-Id: <20261204184945.1687040-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -100,31 +108,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-set_tvnorm() and set_input() must be called with btv->lock held, as
-their comments say, but bttv_s_std() and bttv_s_input() call them
-without it. Commit 587f0d5d6d44 ("[media] bttv: fix mutex use before
-init (BZ#24602)") removed the driver's own locking from the ioctl
-handlers, saying that the V4L2 core would serialize all ioctls from then
-on, but it never set video_device->lock. Only the buffer queue uses
-btv->lock (as q->lock since the vb2 conversion), so the core takes no
-lock for VIDIOC_S_STD, VIDIOC_S_INPUT and the other ioctls that do not
-touch the queue.
+ytphy_read_ext() and ytphy_write_ext() access an extended register by
+writing its number to YTPHY_PAGE_SELECT and then reading or writing
+YTPHY_PAGE_DATA. Their comments say that the caller must hold the MDIO
+bus lock, so that no other access to the PHY lands between the two
+steps. yt8521_led_hw_control_set() and yt8521_led_hw_control_get() call
+them without it: phy_led_hw_control_set() and phy_led_hw_control_get()
+only hold phydev->lock.
 
-Two such calls can therefore run at the same time and leave
-btv->tvnorm, btv->input, the cropping state, the timing registers and
-the subdevice routing out of sync, for example with the chip programmed
-for one standard while the driver reports another.
+Another user of the bus, for example a WoL query through
+ytphy_read_ext_with_lock() or a register access from the MAC driver, can
+then change the selected extended register in between. The LED
+configuration is then written to a different register, or read from
+one.
 
-Set vfd->lock to btv->lock for the video, vbi and radio devices, so the
-V4L2 core serializes all ioctls as intended. bttv_try_fmt_vbi_cap() and
-bttv_s_fmt_vbi_cap() took btv->lock themselves; drop that, since the
-core now holds it when they run.
+Use ytphy_read_ext_with_lock() and ytphy_write_ext_with_lock(), as the
+rest of the driver does outside locked sections.
 
-The missing lock was found by a static check that turns the locking rule
-in a function's comment into a Clang context-analysis requirement on its
-callers.
+This was discovered by a static analysis tool: Clang context analysis
+checking the locking rule in the comments of ytphy_read_ext() and
+ytphy_write_ext() (an LLM was used to turn the comments into rules). The
+netdev AI review later pointed out the same problem as pre-existing on
+the YT8521 led_brightness_set series. The issue was not triggered, and
+the fix was only build-tested.
 
-Fixes: 587f0d5d6d44 ("[media] bttv: fix mutex use before init (BZ#24602)")
+Fixes: 355b82c54c12 ("net: phy: motorcomm: Add support for PHY LEDs on YT8521")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
@@ -143,57 +151,31 @@ Notes:
     allmodconfig). Not runtime-tested; I do not have this hardware, and I
     have not observed the race myself.
 
- drivers/media/pci/bt8xx/bttv-driver.c | 1 +
- drivers/media/pci/bt8xx/bttv-vbi.c    | 8 --------
- 2 files changed, 1 insertion(+), 8 deletions(-)
+ drivers/net/phy/motorcomm.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/pci/bt8xx/bttv-driver.c b/drivers/media/pci/bt8xx/bttv-driver.c
-index 8b9ca59f9434..a9d5487cd5f7 100644
---- a/drivers/media/pci/bt8xx/bttv-driver.c
-+++ b/drivers/media/pci/bt8xx/bttv-driver.c
-@@ -3078,6 +3078,7 @@ static int vdev_init(struct bttv *btv, struct video_device *vfd,
- 	struct vb2_queue *q;
- 	*vfd = *template;
- 	vfd->v4l2_dev = &btv->c.v4l2_dev;
-+	vfd->lock = &btv->lock;
- 	vfd->release = video_device_release_empty;
- 	video_set_drvdata(vfd, btv);
- 	snprintf(vfd->name, sizeof(vfd->name), "BT%d%s %s (%s)",
-diff --git a/drivers/media/pci/bt8xx/bttv-vbi.c b/drivers/media/pci/bt8xx/bttv-vbi.c
-index 0ca88a2400ee..c2ceda4a15a9 100644
---- a/drivers/media/pci/bt8xx/bttv-vbi.c
-+++ b/drivers/media/pci/bt8xx/bttv-vbi.c
-@@ -247,13 +247,9 @@ int bttv_try_fmt_vbi_cap(struct file *file, void *priv, struct v4l2_format *frt)
- 	const struct bttv_tvnorm *tvnorm;
- 	__s32 crop_start;
+diff --git a/drivers/net/phy/motorcomm.c b/drivers/net/phy/motorcomm.c
+index a87e83fdf590..b109b160d681 100644
+--- a/drivers/net/phy/motorcomm.c
++++ b/drivers/net/phy/motorcomm.c
+@@ -1836,7 +1836,8 @@ static int yt8521_led_hw_control_set(struct phy_device *phydev, u8 index,
+ 	if (test_bit(TRIGGER_NETDEV_RX, &rules))
+ 		val |= YT8521_LED_RXACT_BLK_EN;
  
--	mutex_lock(&btv->lock);
--
- 	tvnorm = &bttv_tvnorms[btv->tvnorm];
- 	crop_start = btv->crop_start;
- 
--	mutex_unlock(&btv->lock);
--
- 	return try_fmt(&frt->fmt.vbi, tvnorm, crop_start);
+-	return ytphy_write_ext(phydev, YT8521_LED0_CFG_REG + index, val);
++	return ytphy_write_ext_with_lock(phydev, YT8521_LED0_CFG_REG + index,
++					 val);
  }
  
-@@ -265,8 +261,6 @@ int bttv_s_fmt_vbi_cap(struct file *file, void *priv, struct v4l2_format *frt)
- 	__s32 start1, end;
- 	int rc;
+ static int yt8521_led_hw_control_get(struct phy_device *phydev, u8 index,
+@@ -1847,7 +1848,7 @@ static int yt8521_led_hw_control_get(struct phy_device *phydev, u8 index,
+ 	if (index >= YT8521_MAX_LEDS)
+ 		return -EINVAL;
  
--	mutex_lock(&btv->lock);
--
- 	rc = -EBUSY;
- 	if (btv->resources & RESOURCE_VBI)
- 		goto fail;
-@@ -295,8 +289,6 @@ int bttv_s_fmt_vbi_cap(struct file *file, void *priv, struct v4l2_format *frt)
- 	rc = 0;
- 
-  fail:
--	mutex_unlock(&btv->lock);
--
- 	return rc;
- }
+-	val = ytphy_read_ext(phydev, YT8521_LED0_CFG_REG + index);
++	val = ytphy_read_ext_with_lock(phydev, YT8521_LED0_CFG_REG + index);
+ 	if (val < 0)
+ 		return val;
  
 -- 
 2.25.1
