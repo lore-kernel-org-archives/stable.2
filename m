@@ -1,96 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796372519;
-	b=sfmoud+MHXZwDR/I4v9sZXsroB9rHZseIf97A1FRfcZxPhdaJL8pwjQlksRADQH+hQKA
-	 YOgKu2V5hc2RaC/gr/ZTmAtuN+/90u1BM35lZRT9CMOLiWEAN+MWzUS4sk8QL23zq8gs9
-	 V8L6WUtEzQOXHV/sn8ZkBiJrP9QnrGV+VlLUNszy7Z5euwBtTFgWaEaAaILRsI1CvGLcy
-	 gQscogheKe6fJzfkaNsryDxj+rxOUQg+/PRI8F4fgEl6WJO2YXE1c8r5a+1+GoweG6hUa
-	 y6xbLO2pIXmFnQE7BsCANNCUGV8TXAopNeM1WDmZgreDPcNNf6V4VINbdxFWbSK/tFw==
+	t=1796372539;
+	b=DHbBaCqJwYTmuo8YjMyS0GfBhflU4dU7Ql7saWIesxGRA4JgzrG60qDElDzx8cWPifBS
+	 XB1obnrtuosIV/q/xWXd7W2Osfz1TiY1qb3fZVRDng234XRhvnQYcL49wuTYwepMyI6pg
+	 z1BlBVQPuDN+MxOFdLpdG+y7PnMlkI0rsga8nJ/b8qhUchavdGQ1slYwY0HUkPN5ZWXJS
+	 bTSH/92t5fu2J0hBlw17pU0PjKP1Txv2n7tIs233kMAt0R3OxeJKgw5uQW9HcB9+dbMQT
+	 Po88917V3cN/z/MAe0W6HmxmVmlZkDLSUzYNdxk3dXnyKYL1yITwRn9J7Y1ClFpV/gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372519;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Cz1jSJXEM9LNGz9uIox/TaMqDTPzBLDO4CP04/M2kPk=;
-	b=5nxkIVzr+a3MREesxVg6T00DRDg3zCmTtOf+0M2NdaG+2GUF4nqGy2MLdPlSYGo73whO
-	 +p6yEQwqAMT4EMyziyPa9NJsiajCsD0niGaeh6CRq07KgEOIP99TAk0+JOx+WsAGT7BBe
-	 dqm51GuzR7+vJaPI8I05r0BHq8sK8VPdN9gls5fRyJsAd1ziRw6dkf2Z7toiVetgtZ2OF
-	 MPaGUjqUsC2rieRlSplq1BFI1Eyv/cErk7OmGcZRrYF4CA3vfLoqNXB9YHKqxdqFNI+iO
-	 z0SRIsAYXUFW7Cp/X3NRgd8lzqxOUe0JhDEW32pbkuGYndPR8kLRtCvpntp0lpGem9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372539;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=FM+eiT+DngcZgpxZEKbsCjPmQCW3RsPQvSQjR5SLiSA=;
+	b=adicElinNoFHH6PPslpzQY5hopHo/MCgHwG8bT1rGGYDMGT2rk0KF/2UOz9lXl9R3wzQ
+	 +OUZtsEq9CENMjwPQFYt9wdqpUv4AzAPwj0jz9FB4K47jG2iUeFlMB0J/8mXBLSlej0t1
+	 AEOLoTxQfLcBn6Cm0/kHoya8pWz8CqD0DCWgopnkTAbyIxx5FbtutUfM3yyx1Q5malGTz
+	 +EGiP2QwescOPkag1Cd2oIH+tK2wihwd5DfUZpuDwKuySAI0tne2Qq0Q3SIx49L6xhUxr
+	 Re1O5jYifzHYkog3bRUMOx7fY66HpnmfHA3yoxKBzSbXIQUw9MOW7JkZRJlEhHwzlHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yC3uCOhi;
-	arc=none smtp.remote-ip=74.125.227.135
-Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZLCXp0zf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BAB4606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 08:21:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BAB4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D8B606A322;
+	Fri,  4 Dec 2026 08:22:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yC3uCOhi
-Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3b4be95e0aeso141780a91.1
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 00:21:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796372517; x=1796977317; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Cz1jSJXEM9LNGz9uIox/TaMqDTPzBLDO4CP04/M2kPk=;
-        b=yC3uCOhiTTwN2vyb91Zwp/6xKekjKUIRkeVZPI4rqncA9PG0IsYg76dYgYvhBKBc1d
-         h/X8pBqTfN/HSZQ9bStapo5Gh6JPzu2LVmZ0D0DXp4TLAeuAGO141mqOV0Z1wd7HDDbW
-         /AWLQUa+8BKZfJEkXMg738izWb4XdVwbqE+3ohcF58texNVa12Vp92sXaXrtgAnFOH5m
-         KIK3BuFKuyM0A0456Br2xfBC4uxMOmvORpLf0BVRjmVApoZYIK5ZrjI+4Yf4ewe5Ltvi
-         PjuCT1Cb48LlcH41Hph5PwT+r8WnfyELonIwK6OfVwwFezGNzQRW8ShY4p5k3n1fAh+J
-         RShA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796372517; x=1796977317;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Cz1jSJXEM9LNGz9uIox/TaMqDTPzBLDO4CP04/M2kPk=;
-        b=jKOChjln/q47sRfkb5SKf5C8II5ZGLhWAjvV75hNPPvWTPPlhQdESWHW3/Pn+Aq1Be
-         OQKrsUHEd8Yfes8hPnMYHUrniDWcaPi2YYLaO9TEsHkhATD/y3KtT0Z9xNGCwK43GGSv
-         HCWNOu2jDXbEM+CC3R/tUwzFphx68E1nPOLvzBA9EPMeCZ1gX8Q1GVs/FF82FpLNLSiZ
-         KHhk1ErIUrXw77weh9kEWzwJmH+1lvM8l9QjaqwUsNI/oc6Gk+S0Ec3BsAs9PCvglDsw
-         gwnNtPwUtjQgkNNBTHz5/KFsValSKWelJgRvmijVco2tswhb5iGFqFLSdEtYFQT8o982
-         DNjg==
-X-Forwarded-Encrypted: i=1; AL+hErEofTEKYc5r6qsowp2npYkc69BE4agjYj5HO9ep+LmCz4qoRRif+Csk6vqxD790KRL8QJ0QUlw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Lc4PvfJiUivOgV6S6jFU7H1g0S+BF9RUuDazjgKNl1vHcEtK9
-	ce8zXP63x05e2Csfx2Qh1/oINFX1TCuFBnARwuMIFKLKLMBRT/mKcGpL
-X-Gm-Gg: AZFdTZcOwgnYjegBeafzJPHmcEag+P2V7sjlHxjv8lzhFseER/ILalVTdJUwCuJRB53
-	FYDKH9Yb33SPoBNocP4H56xcQPQbkvMSazNFYit6ifvfV7mbl9FNN9UevXsH7bS2+mVDdd8SFgN
-	nbAsJhEpOMGSLyKywYaR5oKQA8NCoCnGNJajy0y5anNkd67cR52VQ8vEjwN1WvI4gDavUJ1VT7y
-	LJMgynG5VSegXNZb5yb9kjC2DAzX99clREh9tKHS5K5ve/QDkUb2Ix77cgT15bOr9ugmsi5GLWU
-	7o7SqPLYKy3WJjQW9DL5ke1PkqPlClDubkSylHhMhGH6d9S7Eimg7zKKZfsnBaUGcn4O/U/SF3f
-	1Hu4vTqzQg20mEW0XIjAz7Zj8GQzhiv8NRL2B+MQcPo065ybMm//ZXrOZGgVOP9EgCMJo5pfOZa
-	aAK+aORbWRdCNRbBwVVKyyS6AWQXRbvCY6U9OvHO8wUIz6jQghMRy72eSe+h/Q5H0U382iv9BlZ
-	g50v0ADDRIQ+/LPogAohzjy1eElMhx9IY98zCEgo/loTpKtqGKb1ET8DMgSy2wW1UfcvnaBJZ8v
-	MiItmlGLfEhXiCwUj6gAzdbdZG6Ft3uf3Y6T0V0kdiCLqkqfGN9I3gcpy1LlpBO887QFt/vyiwr
-	L/rbWwaoLR/G14K+Ivh5OHBwoM8xit0S9KDarlcGS
-X-Received: by 2002:a17:90b:3990:b0:3b3:b858:cc92 with SMTP id 98e67ed59e1d1-3b5e0687e3cmr1144444a91.63.1796372517252;
-        Fri, 04 Dec 2026 00:21:57 -0800 (PST)
-Received: from localhost.localdomain ([76.33.234.50])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de13393cc5sm1012504b3a.42.2026.12.04.00.21.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:21:56 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: almaz.alexandrovich@paragon-software.com
-Cc: ntfs3@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	cel@kernel.org,
-	liubaolin@kylinos.cn,
-	dennylin0707@gmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH v2] fs/ntfs3: accept unchanged read-only fileattr flags
-Date: Fri,  4 Dec 2026 08:21:33 +0000
-Message-ID: <20261204082133.58562-1-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZLCXp0zf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 585AB1F000CE;
+	Fri,  4 Dec 2026 08:22:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796372538;
+	bh=FM+eiT+DngcZgpxZEKbsCjPmQCW3RsPQvSQjR5SLiSA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ZLCXp0zfWYgQ4iQqGE+lsmHZWA+sKSNc0hwHhvU4YtRuHB4UgnvkZ/8ecFWTWlm73
+	 ihur4dGreP9+vhhUge0VF2at13Ux1pKli22ddxgaibhYaaKv1F3II5xPVNsE/lq/qQ
+	 Hjjof2I/lCU9T2SwMfEL1W9vuRYLg6PGHYU5+dalyT3lh6YHjsV2Lgoal4rjZvhYxq
+	 bZr1gaxJqdRTybEj4WxIcPgHJ9dPKYbem0tfcS7/voaJAGmz3icPqrhLw9fU66YF6/
+	 RXoHVUhCKEoXNGZBgARxpZVsHdFJRuoRafFOVXJSseUcOSiV4SLDk6KPUJ1s2FSb6l
+	 4uod23EN7/bMg==
+Subject:
+ Re: [PATCH net v5] net: fix stale header length after erspan version change
+From: netdev-bot+sashiko@kernel.org
+To: bsdhenrymartin@gmail.com
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ yanhaishuang@cmss.chinamobile.com, horms@kernel.org, netdev@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Fri, 04 Dec 2026 08:22:17 +0000
+Message-ID: <179637253789.3146.1618090681122841030@kernel.org>
+In-Reply-To: <20261203072423.147308-1-bsdhenrymartin@gmail.com>
+References: <20261203072423.147308-1-bsdhenrymartin@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,68 +64,266 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-ntfs_fileattr_get() reports FS_CASEFOLD_FL on nocase mounts and
-FS_COMPR_FL or FS_ENCRYPT_FL on compressed or encrypted files, but
-ntfs_fileattr_set() only accepts FS_IMMUTABLE_FL, FS_APPEND_FL and
-FS_NODUMP_FL.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-chattr reads the flags, changes one bit and writes them all back, so
-chattr +d, -d, +i, -i, +a and -a all fail with EOPNOTSUPP on a nocase
-mount and on compressed or encrypted files. FS_IOC_FSSETXATTR fails
-there even when nothing changes, because vfs_fileattr_set() adds the
-reported flags back before calling ntfs_fileattr_set().
+Critical: 0 · High: 1 · Medium: 2 (1) · Low: 1
 
-Fix this by also accepting these flags when ntfs_fileattr_get() would
-report them, as hfsplus does for FS_CASEFOLD_FL. They are not changed,
-and setting one that is not already reported still fails with
-EOPNOTSUPP.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 33f29fc7c67e ("fs/ntfs3: add fileattr support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
----
-v2: Describe the full impact, and build an allowed mask the way hfsplus
-    does instead of calling ntfs_fileattr_get() from ntfs_fileattr_set().
-v1: https://lore.kernel.org/all/20261029220203.80532-1-dennylin0707@gmail.com/
+- [High] When ip_tunnel_changelink() fails, erspan_changelink()
+  (net/ipv4/ip_gre.c) only restores t->hlen.
+- [Medium] The claim that a rejected change leaves the device unchanged
+  is also false for encap and ignore_df state.
+- [Medium] erspan_changelink() updates erspan_ver, then tun_hlen/hlen,
+  then needed_headroom/mtu, then o_flags.
+- [Low] The patch changes ipgre_policy[IFLA_GRE_ERSPAN_VER] from NLA_U8
+  to NLA_POLICY_MAX(NLA_U8, 2).
 
- fs/ntfs3/file.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but for
+  erspan_ver == 0 erspan_calc_hlen() hardcodes tun_hlen = 4, and…
 
-diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
-index a02244e3b532..54d02684f420 100644
---- a/fs/ntfs3/file.c
-+++ b/fs/ntfs3/file.c
-@@ -134,8 +134,10 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		      struct file_kattr *fa)
- {
- 	struct inode *inode = d_inode(dentry);
-+	struct ntfs_sb_info *sbi = inode->i_sb->s_fs_info;
- 	struct ntfs_inode *ni = ntfs_i(inode);
- 	u32 flags = fa->flags;
-+	u32 allowed = FS_IMMUTABLE_FL | FS_APPEND_FL | FS_NODUMP_FL;
- 	unsigned int new_fl = 0;
- 
- 	/* Avoid any operation if inode is bad. */
-@@ -145,7 +147,16 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	if (fileattr_has_fsx(fa))
- 		return -EOPNOTSUPP;
- 
--	if (flags & ~(FS_IMMUTABLE_FL | FS_APPEND_FL | FS_NODUMP_FL))
-+	if (sbi->options->nocase)
-+		allowed |= FS_CASEFOLD_FL;
-+
-+	if (is_compressed(ni))
-+		allowed |= FS_COMPR_FL;
-+
-+	if (is_encrypted(ni))
-+		allowed |= FS_ENCRYPT_FL;
-+
-+	if (flags & ~allowed)
- 		return -EOPNOTSUPP;
- 
- 	if (flags & FS_IMMUTABLE_FL)
+--
+
+net: fix stale header length after erspan version change
+
+This patch recomputes the ERSPAN GRE header lengths in erspan_changelink()
+when the version changes, and adjusts needed_headroom and mtu to match. It
+also tries to roll back tunnel state when a change is rejected. In addition,
+it forces the GRE sequence flag for v1/v2 in erspan_xmit() and limits
+IFLA_GRE_ERSPAN_VER to 0..2 in ipgre_policy.
+
+Link: https://lore.kernel.org/netdev/20261123062752.27920-1-yanhaishuang@cmss.chinamobile.com/
+Link: https://lore.kernel.org/netdev/20261124014646.7954-1-yanhaishuang@cmss.chinamobile.com/
+
+> diff --git a/net/ipv4/ip_gre.c b/net/ipv4/ip_gre.c
+> index 5485586fa0e62..4d7b43b1a0f97 100644
+> --- a/net/ipv4/ip_gre.c
+> +++ b/net/ipv4/ip_gre.c
+> @@ -749,6 +749,9 @@ static netdev_tx_t erspan_xmit(struct sk_buff *skb,
+>  	}
+>  
+>  	__clear_bit(IP_TUNNEL_KEY_BIT, flags);
+> +	/* v1/v2 always emit an 8-byte GRE header with a sequence word. */
+> +	if (tunnel->erspan_ver)
+> +		__set_bit(IP_TUNNEL_SEQ_BIT, flags);
+
+[Severity: Medium]
+Can a concurrent transmit still send 4 bytes of uninitialized headroom
+while the version is being changed?
+
+erspan_xmit() and __gre_xmit() run without a lock (dev->lltx is set).
+erspan_changelink() runs under RTNL. It stores erspan_ver in
+erspan_netlink_parms() and only later stores tun_hlen and hlen in
+erspan_calc_hlen(). For a v1/v2 to v0 switch:
+
+CPU0 (changelink)                 CPU1 (erspan_xmit)
+erspan_netlink_parms()
+  t->erspan_ver = 0;
+                                  tunnel->erspan_ver == 0
+                                    clears SEQ and KEY
+                                  __gre_xmit()
+                                    gre_build_header(skb,
+                                        tunnel->tun_hlen /* still 8 */, ...)
+erspan_calc_hlen()
+  tunnel->tun_hlen = 4;
+
+gre_build_header() pushes 8 bytes but writes only the first 4. That looks
+like the leak described in the commit message, just limited to a race
+window.
+
+The new check also reads tunnel->erspan_ver a second time. So one packet
+can pick its ERSPAN header from one value, its SEQ decision from another,
+and tun_hlen from a third read in __gre_xmit().
+
+With tun_hlen 4 and SEQ set, wouldn't gre_build_header() write the
+sequence number over the GRE base header?
+
+Could erspan_xmit() read erspan_ver once with READ_ONCE() and use that
+copy for the rest of the packet? The stores in erspan_calc_hlen() and in
+the rollback path are plain stores. ip_tunnel_encap_setup() uses
+WRITE_ONCE() for the same t->hlen.
+
+>  	__gre_xmit(skb, dev, &tunnel->parms.iph, proto, flags);
+>  	return NETDEV_TX_OK;
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch. The new
+SEQ forcing covers only v1/v2, and the v0 path still lets GRE_CSUM through.
+
+erspan_validate() returns early for version 0:
+
+	if (data[IFLA_GRE_ERSPAN_VER] &&
+	    nla_get_u8(data[IFLA_GRE_ERSPAN_VER]) == 0)
+		return 0;
+
+ipgre_tunnel_validate() rejects only GRE_VERSION|GRE_ROUTING. So
+IFLA_GRE_OFLAGS=GRE_CSUM is accepted on a v0 tunnel. For v0, erspan_xmit()
+clears only SEQ and KEY, and erspan_calc_hlen() hardcodes tun_hlen = 4.
+
+In gre_build_header() with hdr_len 4 and CSUM set:
+
+	__be32 *ptr = (__be32 *)(((u8 *)greh) + hdr_len - 4);
+	...
+		if (test_bit(IP_TUNNEL_CSUM_BIT, flags) &&
+		    ...
+			*ptr = 0;
+
+Here ptr points at greh itself. Doesn't that zero the GRE flags and
+protocol that were just written?
+
+In the non CHECKSUM_PARTIAL case, csum_offset = sizeof(*greh) also points
+past the 4-byte header into the inner Ethernet frame.
+
+Should the v0 path in erspan_xmit() also clear IP_TUNNEL_CSUM_BIT, or
+should erspan_validate() reject CSUM for v0?
+
+[ ... ]
+
+> @@ -1509,17 +1525,46 @@ static int erspan_changelink(struct net_device *dev, struct nlattr *tb[],
+>  		return -EOPNOTSUPP;
+>  	}
+>  
+> +	hlen = t->hlen;
+> +
+>  	err = ipgre_newlink_encap_setup(dev, data);
+>  	if (err)
+>  		return err;
+>  
+>  	err = erspan_netlink_parms(dev, data, tb, &p, &fwmark);
+> -	if (err < 0)
+> +	if (err < 0) {
+> +		/* A rejected change must not touch the device. */
+> +		t->erspan_ver = old_ver;
+> +		t->index = old_index;
+> +		t->dir = old_dir;
+> +		t->hwid = old_hwid;
+> +		t->hlen = hlen;
+>  		return err;
+> +	}
+
+[Severity: Medium]
+Is this comment accurate when the request also carries encap or
+IFLA_GRE_IGNORE_DF attributes?
+
+ipgre_newlink_encap_setup() calls ip_tunnel_encap_setup(), which has
+already written to the live tunnel:
+
+	WRITE_ONCE(t->encap.type, ipencap->type);
+	...
+	WRITE_ONCE(t->encap_hlen, hlen);
+	WRITE_ONCE(t->hlen, hlen + t->tun_hlen);
+
+ipgre_netlink_parms() has also set t->ignore_df. Neither change is rolled
+back here.
+
+erspan_netlink_parms() can still reject the change after that. Examples
+are an IFLA_GRE_ERSPAN_INDEX outside INDEX_MASK on a v1 tunnel, or a bad
+DIR/HWID on v2, and erspan_validate() checks none of these. In that case
+t->hlen goes back to the value sampled before encap setup, but t->encap
+and t->encap_hlen keep the new values. The ip_tunnel_changelink() failure
+path below has the same problem.
+
+Wouldn't ip_tunnel_xmit() then add the new FOU/GUE header, while t->hlen
+(used by tnl_update_pmtu() and ip_tunnel_change_mtu()) does not count it?
+
+> +
+> +	relink = t->parms.link != p.link || t->fwmark != fwmark;
+> +
+> +	/*
+> +	 * ipgre_newlink_encap_setup() reset t->hlen without the ERSPAN part.
+> +	 * Recompute it before ip_tunnel_changelink(): ip_tunnel_bind_dev()
+> +	 * consumes it when the link changes.
+> +	 */
+> +	erspan_calc_hlen(dev);
+>  
+>  	err = ip_tunnel_changelink(dev, tb, &p, fwmark);
+> -	if (err < 0)
+> +	if (err < 0) {
+> +		t->hlen = hlen;
+>  		return err;
+> +	}
+
+[Severity: High]
+Does this error path leave the tunnel half switched to the new version?
+
+When ip_tunnel_changelink() runs, erspan_netlink_parms() has already
+written the new t->erspan_ver, t->index, t->dir and t->hwid into the live
+tunnel. erspan_calc_hlen() has also set t->tun_hlen for the new version.
+Only t->hlen is restored here.
+
+ip_tunnel_changelink() can fail without touching the device:
+
+	if (dev == itn->fb_tunnel_dev)
+		return -EINVAL;
+	...
+	if (t) {
+		if (t->dev != dev) {
+			err = -EEXIST;
+			goto out;
+
+This happens for a changelink on erspan0, or when the new
+saddr/daddr/key/link collide with another tunnel. The flags and
+unregistering checks can also fail.
+
+Take a rejected v0 to v1 change. The device then sends an 8-byte GRE
+header plus a 12-byte ERSPAN v1 header. Meanwhile t->hlen (4), dev->mtu
+and dev->needed_headroom still describe v0. tnl_update_pmtu() and
+ip_tunnel_change_mtu() read t->hlen.
+
+Wouldn't the PMTU then be under-counted by 16 bytes?
+
+The commit message says:
+
+    restore the old length, version, index,
+    direction and hwid on every error path, so a rejected change leaves the
+    device unchanged.
+
+That restore only happens on the erspan_netlink_parms() error path.
+
+Should this path also restore erspan_ver/index/dir/hwid and recompute
+tun_hlen? Alternatively, could all the ERSPAN parameters be validated
+before anything is written to the live tunnel?
+
+[ ... ]
+
+> @@ -1683,7 +1728,7 @@ static const struct nla_policy ipgre_policy[IFLA_GRE_MAX + 1] = {
+>  	[IFLA_GRE_IGNORE_DF]	= { .type = NLA_U8 },
+>  	[IFLA_GRE_FWMARK]	= { .type = NLA_U32 },
+>  	[IFLA_GRE_ERSPAN_INDEX]	= { .type = NLA_U32 },
+> -	[IFLA_GRE_ERSPAN_VER]	= { .type = NLA_U8 },
+> +	[IFLA_GRE_ERSPAN_VER]	= NLA_POLICY_MAX(NLA_U8, 2),
+
+[Severity: Low]
+Is this policy change meant to apply to gre and gretap as well?
+
+ipgre_policy is shared by ipgre_link_ops, ipgre_tap_ops and
+erspan_link_ops. Neither ipgre_netlink_parms() nor ipgre_tunnel_validate()
+reads IFLA_GRE_ERSPAN_VER, so gre and gretap used to ignore the attribute.
+Now their newlink/changelink requests fail with -ERANGE when the value is
+above 2.
+
+For erspan devices, the errno changes from -EINVAL to -ERANGE. This check
+in erspan_netlink_parms() can also no longer be reached:
+
+		if (t->erspan_ver > 2)
+			return -EINVAL;
+
+ip6gre_policy in net/ipv6/ip6_gre.c still uses plain NLA_U8 for the same
+attribute. The erspan-ver entry in Documentation/netlink/specs/rt-link.yaml
+also has no max check.
+
+Since this is tagged for stable, could the commit message body mention
+this uAPI change? Right now it only appears in the v4 -> v5 notes after
+the --- line.
+
+>  	[IFLA_GRE_ERSPAN_DIR]	= { .type = NLA_U8 },
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203072423.147308-1-bsdhenrymartin%40gmail.com
