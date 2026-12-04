@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382722;
-	b=24fB+Dy89xBppbwxsUUsqLDsa4zcyVLNpXRS4VLbuaNvIKpSHSsrHdbqgA+lqVapn9IK
-	 qjmM7KjGkVBnMNPmJuqsW4WzXNJ6uHjLRNxBVqP1vScIKX4PSIZi0HEYL9OjCuvjhwfqk
-	 x7sevfIZa7hOH5IircuA2wcvvyvvpJcm0qfidjUEwfGyGNhjQYjyt9gUV37+tV2BhtKVu
-	 rnguT5urGo6gWsrfxGApQnuwkqo5sxsWfU6jIiiT6/QW7sHWScd3Zy85cqnBBn/P5EIw/
-	 lvUGOBEsakgdPyWtUc3nOBNUr/KQbhNlyomNdB7FxrejfhawbSwln2daYgVpfXU71RQ==
+	t=1796382726;
+	b=05+kUESqM0QDm6Q8bDZu0C3IO+dZrGBaqAvKO5qv56ROQ+IdrQCpyLcwoEL/7UHdSYtg
+	 7PfK7KmSFobtIikekIFN1B7EqZVwTKXkrKQOrL5OsXLb2PXbx7QUUxLMZysCdHTqNPj2h
+	 hmMseS7x5uZ/aNMZInZR+s9fm8BRsCp/OmZ5z/1Fm9s4lu8eLGn7i0iyOd8wIr/yjEjZ9
+	 +YzO0QGV//1KaZYorR0Rz2sgi78RYWKLrgoYYHVTJec7vpQCE2j6Xi8LBs1/wiJEH6wGj
+	 sFfF8MlcOVZUTxEyPM6jRgQ4IhecmV9byxNZt7nRy5wJLNpkGVNy0hcGEmn2/GUhmIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382726;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=R8OriYYC8K8thvTjSR/JGGNAsRumJ0DUtIwkRfsI4rY=;
-	b=TfECN4KJswJKxW4Me98odP+UFzRe2Ph4y8eZ2XNoMyVM8GNCetei5AG1SRy1FcKdHrNz
-	 2aBMq4dFJ3BsI2+Snfdv6MFP0bTFtuQSGMhA98iEjr84+iBEnaNhrR5E8cqYRxrjFaspn
-	 MDRwBLRngONTtHXqPru9WSz6z0Ikpj4gTSr1gDDp3p+2d4kb7CRi946ebkYR7PYmfttNU
-	 LLuMVgwDYa8IYpEt/TiMWby9qUVHkBbGgriGALG9xS0CJpYPu4DrW6W/cOh1kxHtVUfHR
-	 eeQV/HqoCnAM15/ioIpgIrpD0zu8lqVFm6ZDq1cC1GAcBH7LMpeQK0ki44cTaLypI1Q==
+	bh=w3yLCgL4h8//+/hTUcy6rvRBLMsCQ/G54RSh6jYCols=;
+	b=TELFt8+GubwL3dAD1hw/7/3IqPO0HNv9SNBgCDrSoZGq+NEYVLUWk7gGq0YSk7VthfQv
+	 oFmWCxGISHA5nkBamPZRcpMIsCUx8AXhMxT2tvZJ35M7PeaIk8qv/dHProo2lvNoWLedf
+	 Dfl2YDHVJOtYZ82QQE81/fY/2pF4ner/1V/fYvZOCObbGCawUJryVjRK6GdautGufi8br
+	 utDY5W26eqRFgFqUqIaazqkcV26bA4M/mSKGOcsTK78E57xZ9e9HIBRvlIulUOjhLmNSJ
+	 qLGsXO81IPUnI6zwKNCc58K5Uu3VZYU8AFiAyyCUv/3hiyLHmAJQUHwkRUH0ccSR4aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IQZqLCKP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gRrlYuTP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2411D606A33D;
-	Fri,  4 Dec 2026 11:12:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5F49606A6A1;
+	Fri,  4 Dec 2026 11:12:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IQZqLCKP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADF941F0092C;
-	Fri,  4 Dec 2026 11:12:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gRrlYuTP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A5BD1F00A17;
+	Fri,  4 Dec 2026 11:12:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382722;
-	bh=R8OriYYC8K8thvTjSR/JGGNAsRumJ0DUtIwkRfsI4rY=;
+	s=korg; t=1796382726;
+	bh=w3yLCgL4h8//+/hTUcy6rvRBLMsCQ/G54RSh6jYCols=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IQZqLCKPRkvRZ/Ep7VKm395QiO6JE1hPbQ280wK6MzYT6IskUuo6PGbrO5YIGJzDq
-	 JRzFV1V8VW2yVyBRsFXFWyQDyWTJC2hEXaNc7tQv6U1yOjOmg4ZQz0d1j9S1qV4P+v
-	 pgPuWzs1ArZtBHZ51PtHXLYwTjaiqKBt0QkwYfgE=
+	b=gRrlYuTPqmNju5WtHRQsmL+45V/bIPCRA+oxgfamVXC2sGC7CGRBbfWtZluv8Z1JY
+	 0NjCyEfTeqc1f8Unl2OHOe4dm2Xy9h3L4MMmIzfksuZYDqE0Pv+Jdmzy5ue9rH0HFT
+	 hxlUoH6oIGVp+VMAd2UbGva837XGSrDYuGc1IaKQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	Praneeth Balasubramanian <praneeth@ucsb.edu>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.18 575/703] scsi: target: Fix NULL pointer dereference in core_alua_do_port_transition()
-Date: Fri,  4 Dec 2026 19:07:54 +0900
-Message-ID: <20261204100643.057175285@linuxfoundation.org>
+Subject: [PATCH 6.18 577/703] scsi: target: iscsi: Check for existing sessions only after authentication
+Date: Fri,  4 Dec 2026 19:07:56 +0900
+Message-ID: <20261204100643.110151313@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,50 +67,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Praneeth Balasubramanian <praneeth@ucsb.edu>
 
-commit c0bb6614132c64205a3c40c32dc1494c1bfeffe1 upstream.
+commit 48d3b732e5ad3fffe74e033d9a3cf47ebaa314b0 upstream.
 
-core_alua_do_port_transition() assumes that the device has an ALUA LU group
-member and that the member is associated with an LU group. Neither is
-guaranteed: internal-use HBAs never allocate dev_alua_lu_gp_mem, and the
-association with an LU group is dropped when "NULL" is written to the
-device's alua_lu_gp attribute.
+In the operational-negotiation path (CSG=1), iscsi_target_handle_csg_one()
+calls iscsi_target_check_for_existing_instances() before
+iscsi_conn_authenticated(). An initiator can therefore send a first Login
+PDU with CSG=1, TSIH=0 and no CHAP exchange, carrying the InitiatorName and
+ISID of an existing session. The target reinstates that session, which
+tears down the legitimate initiator's connection. Only afterwards does it
+reject the login with AUTH_FAILED.
 
-The configfs path can reach the second case. After clearing the LU group
-association, writing the implicit ALUA access state of a target port group
-calls core_alua_do_port_transition(), which dereferences the NULL lu_gp in
-atomic_inc(&lu_gp->lu_gp_ref_cnt).
+iscsi_check_for_session_reinstatement() matches on ISID, InitiatorName and
+SessionType only. The InitiatorName is not secret, and open-iscsi ISIDs are
+a fixed OUI followed by a small session counter. A remote peer with no
+credentials can thus repeatedly disconnect a CHAP-authenticated session and
+keep its I/O failing.
 
-Return -ENODEV when the device has no LU group association instead.
+The comment above iscsi_target_check_for_existing_instances() already
+states the intended invariant:
 
-Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+  NOTE: We check for existing sessions or connections AFTER the initiator
+  has been successfully authenticated in order to protect against faked
+  ISID/TSIH combinations.
+
+The security-negotiation path (CSG=0) honours this, calling the check only
+once authentication completes. Move the CSG=1 call below the authentication
+check so both paths behave the same. When authentication is not required,
+iscsi_conn_authenticated() returns true and behaviour is unchanged.
+
+Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261026195133237y2UxJLoV1FK6aD1zrFbIU@zte.com.cn
+Signed-off-by: Praneeth Balasubramanian <praneeth@ucsb.edu>
+Link: https://patch.msgid.link/20261029205456.1211532-1-praneethb2002@gmail.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/target/target_core_alua.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/target/iscsi/iscsi_target_nego.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/drivers/target/target_core_alua.c
-+++ b/drivers/target/target_core_alua.c
-@@ -1072,8 +1072,15 @@ int core_alua_do_port_transition(
- 		return -EINVAL;
+--- a/drivers/target/iscsi/iscsi_target_nego.c
++++ b/drivers/target/iscsi/iscsi_target_nego.c
+@@ -982,9 +982,6 @@ static int iscsi_target_handle_csg_one(s
+ 		if (iscsi_target_check_first_request(conn, login) < 0)
+ 			return -1;
  
- 	local_lu_gp_mem = l_dev->dev_alua_lu_gp_mem;
-+	if (!local_lu_gp_mem)
-+		return -ENODEV;
+-	if (iscsi_target_check_for_existing_instances(conn, login) < 0)
+-		return -1;
+-
+ 	ret = iscsi_encode_text_output(
+ 			PHASE_OPERATIONAL|PHASE_DECLARATIVE,
+ 			SENDER_TARGET,
+@@ -1008,6 +1005,9 @@ static int iscsi_target_handle_csg_one(s
+ 		return -1;
+ 	}
+ 
++	if (iscsi_target_check_for_existing_instances(conn, login) < 0)
++		return -1;
 +
- 	spin_lock(&local_lu_gp_mem->lu_gp_mem_lock);
- 	lu_gp = local_lu_gp_mem->lu_gp;
-+	if (!lu_gp) {
-+		spin_unlock(&local_lu_gp_mem->lu_gp_mem_lock);
-+		return -ENODEV;
-+	}
- 	atomic_inc(&lu_gp->lu_gp_ref_cnt);
- 	spin_unlock(&local_lu_gp_mem->lu_gp_mem_lock);
- 	/*
+ 	if (!iscsi_check_negotiated_keys(conn->param_list))
+ 		if ((login_req->flags & ISCSI_FLAG_LOGIN_NEXT_STAGE3) &&
+ 		    (login_req->flags & ISCSI_FLAG_LOGIN_TRANSIT))
 
 
