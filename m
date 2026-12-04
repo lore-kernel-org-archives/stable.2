@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796347308;
-	b=NxQVUbye+PTSRuNOWVYizzHfXP24UqQ+/xXQ7/c5lbURNsh2SxWcJUwxy7b6qVvpBzwQ
-	 p/78d+Pb1VNUTP2L/sCmTlek38DTtcv1bGZFTiN5o6Pwkm6rIPSDuZ7Glf7y/6DPWwRA+
-	 aE3ol1EjH31IHf7Zvx3s8VVmErKm/Wp31988btBLou1wcDDIoiO5VFoD9meCECWIhDOz6
-	 L/tg1V1Q0Uqe6hQ+UinoIqIjY133AQdzzd9Yxmjv8bzz08iy53Zy/J9q8gCgI09cZO1XO
-	 aVK7YSRJDsU9JsFDKg4pAGfmfs6J+z0MzSDg45cNldUREtcSmXMcome+jcy6piv7mVQ==
+	t=1796347433;
+	b=hLZtiGNx2/bbeRAWEVPDC6JKIlOVEuzfpRcjS/R2VW3GHM/MfZziyKiZ4F+6YOO2d42d
+	 AUfkIW6yEYuuJEmsqv4JTWL2/iQ29+jVotAvkav5iSo5FipdWdtcrSYYMrQlcSBFjlWzl
+	 PFPOvrxMlxsJjjzGJw50wt93LCBdw1LL0xbIkSmCXw2Qz5AvSWDkYmDb7iMu4E76MyCng
+	 VqOJciTyVk3U2FCwcFRzbNFL/2qBdxhmFzcEeVfXXkZUfQHtT2fU+NrwNJb5rdTuWFOtK
+	 FhIiITTC/9S4QmTSADrGwDd09JRFwW6HEVTl/6Z+KOlzHvD0WK7StvfadzXyQiIm4KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796347308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796347433;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tgcBtubMz2e6OjpfwpFXNvp+5hHWJq51P4Y2eMmmoRA=;
-	b=SdK20q3PPxQJhs9TpwZ0hCcZrspNM8sn/2il5MPbsGu3zS7cRcuETjkXKdkw8/kVK54b
-	 SuH6Bc8H9IarupDqF6A33daETDniYaBFhu2BBadMuTkqPreNqAmfsacLe78XHySfXyCp9
-	 T0JNoPyMVc/lzC9H3AZvbPKvHH4dttF/QtPUEgE1PsPogQABJOGiJ1qU4uIIXURlhPK20
-	 Fjsc3jmDUN0JCBubPTcw145dO4qjNsSz/cjxXy/OIvczlmd+eUqvus6MvTYyJyaxzAeUw
-	 F04GHq9bqTpLHAu/oGcfI2BrTJd4Uswc9wHhF4JZ5wqOrsIXNNELYK+c7grq1vyzjPA==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OYAHD1NnIwih4P0PRQYqRv331Qd3dxwdNeVGVimOw+E=;
+	b=XWWxHVwijksFZj0ssRODjr+Z4be5YJiVVsVYOUz3oSADSuGlGWlFysVjczOkyV3qP7XH
+	 xaUYdl+PuQlZcPuWJ4O2mcvtza+VxKIYlx2wGadjjz7uirTshUdlfs+oHcerZyFE4b2WQ
+	 Rg2bjnv0QgOSVgi0EmVwWQb+ug0DRIXfoJtCT1dkD/biFxg/oMpeV65goOIfkZserO2lU
+	 PFOhpbjBgXSyn3HU1epkmIdWSA5696/d7YI3M3knZPqq6fI90q3pfequJsXzN5HJRnBl0
+	 BrPECm8WhJz/RJOWg9w28AecpRg1l3VgvGMHqFe3AB1Czm8S746uL2E7LK2KN80xSsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AfoczONf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKhbQfT9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4EF0606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:21:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1FA5606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:23:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AfoczONf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7F311F000C2;
-	Fri,  4 Dec 2026 01:21:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKhbQfT9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07B761F000CE;
+	Fri,  4 Dec 2026 01:23:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796347308;
-	bh=tgcBtubMz2e6OjpfwpFXNvp+5hHWJq51P4Y2eMmmoRA=;
+	s=k20260515; t=1796347432;
+	bh=OYAHD1NnIwih4P0PRQYqRv331Qd3dxwdNeVGVimOw+E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AfoczONfSENxHyQxYNpY9hLEoOv2Ei5EHYcT/wIC60nRZ0//jrRwDIl2ZqjGcRAP/
-	 PjLssTeCqpsWQUOnan9monY7eOLbYThYf4+1jAoA3+yIjnUL9zca2W93NBfoo/kkBk
-	 EifYT6CoZBMJO4EjG175bV+HCQOTXxobtS1JHxDrjPyz7T85rRIwUVbWmPivATQv73
-	 bRqgKwcKVvkW9FiFDP+SpS+rlgPl91MKGbEjtwQx6eQC9YFOJYyMO6dTp6XeA1ZOpl
-	 NgOsVeViOCdv9iwlTnGY8G+laPgcHRnUpwou3IAjcxfRCrXiD+fGl6gFjnEuxp7VxM
-	 QUkCk0Lkzoi7w==
+	b=iKhbQfT97LmOlVoHT1XVtsLZRwXCP3LKG1MdkCsg5cJ5me0if2cQCO2euqXjfBU4K
+	 DdgnL4VphczHGHZ20rkM8y7ddZpFnIOe0062L6xYV1MMsLrLve+1c79Ujw6stCiWb6
+	 3u9YWeogLxCwPNi4AFIFhsPWjz4TmNUEdq3iGlGjRqPfp15cRUmX0Bv1auCPcWNe/T
+	 GMgcL+LqFyGADLzFD2/fGoH+bHRkWLmKjJ4LdM1AYy9a2t83fD4UyBrCMFECYUHNCJ
+	 uDnb5EmSzw7VTXGmwLYRf+U7uS1s3xNg5kh3pllfENE1VmH1r+zfV7QmI/leax095J
+	 Inqivlz84qiLA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Davey Hughes <davidralphhughes@gmail.com>,
-	Harry Wentland <harry.wentland@amd.com>,
-	Wayne Lin <Wayne.Lin@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Wentao Liang <vulab@iscas.ac.cn>,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] drm/amd/display: Keep FreeSync flip timing across plane resets
-Date: Thu,  3 Dec 2026 20:21:46 -0500
-Message-ID: <20261204012059.1615167-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] drm/vc4: Fix firmware reference leak in vc4_hvs_bind()
+Date: Thu,  3 Dec 2026 20:23:50 -0500
+Message-ID: <20261204012335.1616723-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120216-omission-washtub-8d4d@gregkh>
-References: <2026120216-omission-washtub-8d4d@gregkh>
+In-Reply-To: <2026120245-tag-sculptor-57d0@gregkh>
+References: <2026120245-tag-sculptor-57d0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,97 +60,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Davey Hughes <davidralphhughes@gmail.com>
+From: Wentao Liang <vulab@iscas.ac.cn>
 
-[ Upstream commit fff46a322847a54cf11d5af3d7fc7fa07bc71b29 ]
+[ Upstream commit af200e91c7b996177aa90981b2f0e794b085d43a ]
 
-dm_update_plane_state() replaces the DC plane with a newly allocated one
-whenever the plane is reset. The new plane's flip timing is zero, and
-mod_freesync_handle_preflip() runs before DC stores the new plane's
-first flip timestamp, so FreeSync takes the 32-bit microsecond timestamp
-itself as the last render time: the monotonic clock modulo about 71.6
-minutes.
+The firmware reference taken via rpi_firmware_get() is leaked when
+either of the devm_clk_get() calls for the core or display clocks
+fails, as both error paths return without releasing it.
 
-On a panel with below-the-range compensation (BTR), that engages BTR and
-pins the frame time at the BTR mid-point (13.447 ms on a 48-165 Hz
-panel). A panel without BTR (max refresh below twice the min) goes
-through the fixed refresh path instead and locks to its max refresh
-after six frames.
+Fix it by moving the firmware lookup below the clock lookups, so that
+the reference is taken right before the firmware property is read and
+released immediately afterwards.  The rpi_firmware_find_node() call
+moves with it: the device node reference it returns would otherwise be
+leaked by those same error paths.
 
-It takes a reset on every flip to keep the panel there, and color
-management changes reset the plane. DRM sets color_mgmt_changed whenever
-a color property is given a different blob, even one with the same
-contents, and KWin 6.8.1 with HDR enabled and its color accuracy setting
-at "Prefer efficiency" sets a new GAMMA_LUT blob on every commit
-(current KWin master no longer does). Plane resets for CRTC color
-changes, added by
-commit 7316c4ad2996 ("drm/amd/display: Reset planes for color management
-changes"), and later for plane color properties and colorops, made this
-reachable on every flip.
+The candidate was found by our static analysis tooling, and this change
+was prepared with assistance from DeepSeek-V4.1-Flash and GPT-6.1-Sol.
 
-Copy the flip timing from the old DC plane into the new one when the
-plane stays on the same CRTC. Do it in amdgpu_dm_commit_planes() before
-the preflip, after drm_atomic_helper_wait_for_dependencies() has waited
-for the previous commit, so the copy holds that commit's flip and does
-not race with DC writing it. This covers both the BTR and the fixed
-refresh path. A plane that is newly enabled or moved to another CRTC
-still starts without history.
-
-Fixes: 180db303ff46 ("drm/amd/display: Add below the range support for FreeSync")
-Reviewed-by: Harry Wentland <harry.wentland@amd.com>
-Signed-off-by: Davey Hughes <davidralphhughes@gmail.com>
-Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 4acf82d2a2dcca2d7df8649ecafb3da6c1245003)
+Fixes: 2a001ca00ad5 ("drm/vc4: hdmi: Rework hdmi_enable_4kp60 detection code")
 Cc: stable@vger.kernel.org
-[ sashal: adapted to older tree: context differs (missing KUNIT helpers, drm_atomic_state instead of drm_atomic_commit, extra dc_state arg) and the gamma_correction pointer/color_mgmt condition differ. ]
+Suggested-by: Maíra Canal <mcanal@igalia.com>
+Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+Link: https://patch.msgid.link/20261106092016.2282805-1-vulab@iscas.ac.cn
+Signed-off-by: Maíra Canal <mcanal@igalia.com>
+[ sashal: Reordered so the core clock lookup comes before the firmware node/reference block, since this tree has a single clock and no disp_clk hunk to anchor the move. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ drivers/gpu/drm/vc4/vc4_hvs.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 28c164bfb7a50..8bbdad7edba37 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -7880,6 +7880,25 @@ static inline uint32_t get_mem_type(struct drm_framebuffer *fb)
- 	return abo->tbo.resource ? abo->tbo.resource->mem_type : 0;
- }
+diff --git a/drivers/gpu/drm/vc4/vc4_hvs.c b/drivers/gpu/drm/vc4/vc4_hvs.c
+index a52c4843a9929..cb1a6d07ab419 100644
+--- a/drivers/gpu/drm/vc4/vc4_hvs.c
++++ b/drivers/gpu/drm/vc4/vc4_hvs.c
+@@ -860,6 +860,12 @@ static int vc4_hvs_bind(struct device *dev, struct device *master, void *data)
+ 		struct device_node *node;
+ 		unsigned int max_rate;
  
-+/*
-+ * FreeSync times each frame from the plane's previous flip, and a plane
-+ * reset gives the new DC plane zeroed flip timing, so copy it over. Do
-+ * this at commit time, not in atomic check: by then the previous commit
-+ * has finished writing it.
-+ */
-+static void
-+dm_plane_inherit_flip_time(struct dc_plane_state *dc_plane_state,
-+			   struct drm_plane_state *old_plane_state,
-+			   struct drm_plane_state *new_plane_state)
-+{
-+	struct dc_plane_state *old_dc_plane_state =
-+		to_dm_plane_state(old_plane_state)->dc_state;
++		hvs->core_clk = devm_clk_get(&pdev->dev, NULL);
++		if (IS_ERR(hvs->core_clk)) {
++			dev_err(&pdev->dev, "Couldn't get core clock\n");
++			return PTR_ERR(hvs->core_clk);
++		}
 +
-+	if (old_dc_plane_state && old_dc_plane_state != dc_plane_state &&
-+	    old_plane_state->crtc == new_plane_state->crtc)
-+		dc_plane_state->time = old_dc_plane_state->time;
-+}
-+
- static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
- 				    struct dc_state *dc_state,
- 				    struct drm_device *dev,
-@@ -7956,6 +7975,9 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
- 		if (!dc_plane)
- 			continue;
+ 		node = rpi_firmware_find_node();
+ 		if (!node)
+ 			return -EINVAL;
+@@ -869,12 +875,6 @@ static int vc4_hvs_bind(struct device *dev, struct device *master, void *data)
+ 		if (!firmware)
+ 			return -EPROBE_DEFER;
  
-+		dm_plane_inherit_flip_time(dc_plane, old_plane_state,
-+					   new_plane_state);
-+
- 		bundle->surface_updates[planes_count].surface = dc_plane;
- 		if (new_pcrtc_state->color_mgmt_changed) {
- 			bundle->surface_updates[planes_count].gamma = dc_plane->gamma_correction;
+-		hvs->core_clk = devm_clk_get(&pdev->dev, NULL);
+-		if (IS_ERR(hvs->core_clk)) {
+-			dev_err(&pdev->dev, "Couldn't get core clock\n");
+-			return PTR_ERR(hvs->core_clk);
+-		}
+-
+ 		max_rate = rpi_firmware_clk_get_max_rate(firmware,
+ 							 RPI_FIRMWARE_CORE_CLK_ID);
+ 		rpi_firmware_put(firmware);
 -- 
 2.53.0
 
