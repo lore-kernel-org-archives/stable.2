@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393497;
-	b=fCG8YlUj/bry1Na0ur7Y98x/kDFkEMqphgs9mr9+RaQy6+BxVkxEa3t4AV6q7jQNuSjI
-	 6Oib5TYA3rKc64Q/QRfQexywIuIgGF6iIh6aw2pWagnHZ1IwH7KU8OXa9i8Yo3VXZmQHe
-	 ppHwJxNgtUQlwLIPBYmVhEs+G9iCfGh2UH4TyBiZ1zWrI/cBYE1enfssthoN3069ZXJKi
-	 I34Ovy3YoxshbnwNmdNFMDg3AM36wZsOV+8bqkkl0NI4/4BxXa0LPH+Z/PNmYAoonMziT
-	 rA9nJbTH6IwNfLYPs7Q5beE+AVOGzZcX5zYxJmfwCNxwN0GLZV+maHpr5CP7mkwqD6A==
+	t=1796393643;
+	b=nWhl7PmIT+OWYYPTHH59Gtjiku85/pDOrvJpJOYXowUbI61qr8eOVRYce9gsXhHJP7Ky
+	 dp8eY2dGfW8qiPbFN4n/bmTQEV/v2IqNVzKJsxC7PbBcgUPGwFbicvxtq6+Hw/WxE/tu7
+	 AeSK8VVWDSsVJO50e3rghrSzcYf6qqaPyrNJEQBIPSoSqhSzKuUvJ4JHQKlZ9S+qvpg+Q
+	 FqvlnCXwtt+fTEdfcmJ7p92w+kAuPqmWzt467QxPTELSJBLeooh+ryKBY8WQm1hH4nnXe
+	 WrxIUuDMn40QxCKyOqj+2tXeEShX+RMNNmrpByKjBbUAXHnGBCgjN5pjCZyLrdX3u7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393497;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=SSebE+ST6hsckt7BsoZWaCrfWED87E2Ve65oZGO3YSg=;
-	b=X9sHuEc+JA3/pLwfKZfaML7tfP/Tyo4iHvYg/9kkGGS+9HRXLB3az7V7ALj368auJBL1
-	 yM1Z+rTOvmr2E5I9Q4UvRTjMvEDld2BYma3EK7CL3oWXJDPbsffP/qZAePfgldp52Nq7Z
-	 jhlxEO06F8ug3Jg/NJAzfUdyrOYN2CursoQCeDMZj1POQ9j+NT3zZrhOuDcL2BfDDkhzB
-	 W4tvXKLNuNizYLRuB2P0G67o4zRVaS8W0RadNc/uZxVvbIBgi45MipZr2bbyU+WIkUYOd
-	 S8XbKMxJWqUlfwYiYH+6TQA+GcesekHJUNB0+MkJFcmItwNAfNk0CQfuKGbDVWiokFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393643;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JzRcq2psAI9IXGSiEn+YV8ggnHBRFufHTi+Kx9DCtwY=;
+	b=gU9heWj043Ws7JeUDE75R3xki6H/VWgsa5ARrgmdJtv/AMkrPVpXCTHUJqc8rx0bAMsF
+	 45saGZ8jbVoldS+djq1J9vNrGjN78C/YwTZ4s1Tq5BRqWc0EHV71Q8U6vDfulfmpO+giK
+	 buyM/auvWEG1uVQOuogrX27/cqLb1hJTqFy/5Rd+gcQS2mPd25esW74QURegJH8t8brBo
+	 5B+860ZClIByCk+SbdqBeWjLPus9IXfogXFtXxhSMhp49sl2P8M+g3+YKNvEa2+VkuvHi
+	 QpL8NhyUSDT3lBwqHnynHZTXYQSwCDrzUQA5QbGT+w95bCvnl0TJe8sgFVhRlOBpjoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=rwarsow@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b="fzOX/lh+";
-	arc=none smtp.remote-ip=212.227.15.15
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGQdqoMn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D4CF606A333
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 14:11:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D4CF606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31CE606A322;
+	Fri,  4 Dec 2026 14:14:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=rwarsow@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=fzOX/lh+
-DKIM2-Signature:  i=1; m=1; t=1796393494;
- mf=PHJ3YXJzb3dAZ214LmRlPg==;
- rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:grjSvxIYq4ecEkASPB7G46Pc55rX
-   Ji1TsEin1FjIsvTi4R8i9okl5dGzKS9BUDWjmv2Yk6CEqC7y5E/F8goN7ATpaeVUeXKMGzSyEy1
-   GpmoCh09/roZTofXr/n6nW6frons1T7jeb2BZyEbGIIW2iSBw/78Sn5i92HU2H1HBPIT0rgOzmY
-   4w5ha2Qp1rUh9sXqvHJhtEF+0SabNsfvS4Uxk1W5ExmN+RmB5LerVI555Frf9ZCDiqimM0w9xML
-   S6ZvaAfIHRgL2nuSQGFpANvYEmAMCoz1ArCjioI3w4TXIJCIYbbv8A3kOxkiRgFBV8Ar6BLG//Y
-   W7yabL2DA4hzcw==;
-Message-Instance:  m=1;
- h=sha256:
-   OIcErxpx9Jqz7ttMXYyHXZA2QaSF23dRmLTzGSARUvk=:
-   SSebE+ST6hsckt7BsoZWaCrfWED87E2Ve65oZGO3YSg=,
-  sha512:
-   ohUcz1+VVk/v2FjmXnZm9i6wc4PIjS0g7NIEkBxfW6E85OqO/iXJZRBOp3A7YExQ/5V6c1YMaKw6W3lq4NPU1Q==:
-   2YrOd1GYvt7+qDNxT9rOtjMhT8UwUkOGaWX6YqIHrGD/2kzn7ayaDsVYdwseAafAO2j2jUkaM3NAZ3khe4EZsw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1796393486; x=1796998286; i=rwarsow@gmx.de;
-	bh=SSebE+ST6hsckt7BsoZWaCrfWED87E2Ve65oZGO3YSg=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=fzOX/lh+ULYzLEUW93Kj9R/fHXYNbGOyQUBo2v2Ai+PEviImXoV47UaoW4hkukUw
-	 4dzpNfhg5DihHCUCeYtjuyfIF+G1kpUk0xohYBT4fEZB+ZN7bxxj+BnrwkxjtkU5t
-	 F58eU7sUNU2P5YgYmacAvhpbEClhxqtyM8pfa6c9CEIfCt1sERo8IWOyda9cpD6Jt
-	 GP9zb1VvF6GkyxnNvnTxex22FmKCHEqHRwH+TiSlWlHAOXDBDEBMLELL751J6UBYo
-	 2U1h5KE/WqMjHObtnnFor6Oltx8E7utfzWLcBM8uhpPmLs9OUnssXxWOi/NkGiCL6
-	 Yvd47zQIIYnAbkR0TA==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1N63Vi-1yWiVa1TVA-00wmew; Fri, 04
- Dec 2026 15:11:26 +0100
-Message-ID: <6de58e9b-175a-464c-8c07-587bf9a83ff8@gmx.de>
-Date: Fri, 4 Dec 2026 15:11:24 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGQdqoMn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05AC31F000CE;
+	Fri,  4 Dec 2026 14:13:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796393643;
+	bh=JzRcq2psAI9IXGSiEn+YV8ggnHBRFufHTi+Kx9DCtwY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aGQdqoMnneN3OHBpUL8G14UryZdv8DQjniS+sqgfd5X0OYv0c6LyVlBLqujoE1AiD
+	 36AOufr+RT0EyHuMNeGajD80DZXEnuan8zmIqaHWopCthIQHvv88X3tz6CGz3HTO3Z
+	 4yfZSNB2B1ECHvsBU21Iyu+u5M5l82/zRSDLK8Ue65RsRWYoWMNERMOxEjlTeUJIAu
+	 miRs6iPsFDxE9gyirakpU45qup0X0Jr9ryBmKeiXmKBveTgp6hwhbLJJLeC+PquGTN
+	 K8v6blFGtNehAkb4/EodXhfzdjsr3gxLkbq6sL6hKxMY+lN0z6wZc/py/YokyZXR02
+	 pSBf7brdONMjQ==
+Date: Fri, 4 Dec 2026 14:13:53 +0000
+From: Will Deacon <will@kernel.org>
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Jean-Philippe Brucker <jpb@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Tomasz Nowicki <tomasz.nowicki@caviumnetworks.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Joerg Roedel <jroedel@suse.de>,
+	Srinath Mannam <srinath.mannam@broadcom.com>,
+	Oza Pawandeep <quic_poza@quicinc.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Alex Williamson <alex@shazbot.org>, iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org, virtualization@lists.linux.dev,
+	devicetree@vger.kernel.org, kvm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Subject: Re: [PATCH v8 1/4] iommu/dma: Keep reserved regions below the IOVA
+ rbtree anchor
+Message-ID: <axLKody1BAlHudmx@willie-the-truck>
+References: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
+ <20261120-add_iommu_ranges-v8-1-d90486973b73@oss.qualcomm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,134 +81,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 7.3 000/742] 7.3.8-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, conor@kernel.org,
- hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
- sr@sladewatkins.com
-References: <20261204100635.034361255@linuxfoundation.org>
-From: Ronald Warsow <rwarsow@gmx.de>
-Content-Language: de-DE, en-US
-In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V03:K1:OAD6X0Uq82pakPlRzcXKHydcBoEk16CJ/7leHdrSQk52TBwpWtK
- Mv0WpPg2C9v5eXDoH6gdJfHZrcuYgDcsglYPBprdlyuyozOHq3gI1UQbgwmX7zzZxY64Gz6
- XyoQcbsthChby5SePHHfF588olUBZXoT3J/U07vbU7y0Y5E6CG5NGYuZ8LRZfxW2yNV/FVm
- HKC6HvXEWTBvaEnixJIig==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:5ItC8h//Pi0=;/g2pMdpW/z6BeMM41988TxoVKI7
- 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
- tp7TzacXg==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120-add_iommu_ranges-v8-1-d90486973b73@oss.qualcomm.com>
 
-Hi
+On Fri, Nov 20, 2026 at 04:05:13PM +0530, Vikash Garodia wrote:
+> The IOVA allocator tracks address ranges by page frame number (PFN).
+> The highest node in its rbtree is a fixed anchor at PFN ~0UL, which is
+> embedded in the DMA cookie. dma-iommu converts reserved regions to PFNs
+> with iova_pfn(), which returns unsigned long. On x86-32 with PAE,
+> addresses are 64-bit but unsigned long is 32-bit, so the upper bits of
+> the PFN are lost.
+> A reserved region that ends at the top of the address space then gets
+> the anchor's PFN. reserve_iova() merges it into the anchor and lowers
+> the anchor's pfn_lo. At teardown, free_iova_mem() no longer recognises
+> the anchor and frees it to iova_cache, which corrupts the slab. PCI host
+> bridge windows above 16TiB and the reservation after the last PCI DMA
+> window hit the same problem.
+> Compute the PFNs in u64. Skip ranges that start above the PFN space and
+> clamp the end one PFN below the anchor. The allocator never hands out
+> those IOVAs, so nothing is lost. On 64-bit, PFNs never reach ~0UL, so
+> nothing changes there.
 
-kernel build / boot test on x86_64 (Intel).
+Do you have a crash log you could include here?
 
-No regressions here.
+There is some driver code doing similar things, does that need fixing
+too? (see e.g. ipu7_get_fw_code_region()).
 
-Thanks
+> Fixes: fade1ec055dc ("iommu/dma: Avoid PCI host bridge windows")
+> Fixes: 7c1b058c8b5a ("iommu/dma: Handle IOMMU API reserved regions")
+> Fixes: aadad097cd46 ("iommu/dma: Reserve IOVA for PCIe inaccessible DMA address")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-195658@kernel.org/
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
+> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Co-developed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> Signed-off-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+> ---
+>  drivers/iommu/dma-iommu.c | 32 ++++++++++++++++++++------------
+>  1 file changed, 20 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index b66e83cfbc5f195a46d286d376068fcc13148611..2ee30df470730fd03b5dc46b46e3eaba2df130d6 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -505,21 +505,34 @@ static int iommu_dma_ranges_sort(void *priv, const struct list_head *a,
+>  	return res_a->res->start > res_b->res->start;
+>  }
+>  
+> +/*
+> + * IOVA PFNs are unsigned long, and ~0UL is the rbtree anchor. On 32-bit
+> + * with a 64-bit dma_addr_t, iova_pfn() would truncate the range. Compute
+> + * the PFNs in u64 instead, skip a range that starts beyond the PFN space
+> + * and clamp its end below the anchor. Such IOVAs cannot be allocated.
+> + */
+> +static void iova_reserve_range(struct iova_domain *iovad, u64 start, u64 end)
+> +{
+> +	u64 lo = start >> iova_shift(iovad);
+> +	u64 hi = end >> iova_shift(iovad);
+> +
+> +	if (lo < ULONG_MAX)
+> +		reserve_iova(iovad, lo, min(hi, ULONG_MAX - 1));
+> +}
 
-Tested-by: Ronald Warsow <rwarsow@gmx.de>
+I appreciate that you're trying to fix an existing issue here, but the
+terminology used in the IOVA code is really confusing to me. iova_pfn()
+shifts a virtual address (the "va" in "iova" to get a pfn, which is
+completely different to how we think about this on the CPU side where
+the pfn is the shifted _physical_ address (e.g. compare with virt_to_pfn()).
+It would be good to remove iova_pfn() altogether, if we can.
+
+Is there a good reason why IOVAs aren't dma_addr_t instead of unsigned
+long? I suppose it doesn't help that iommu_map() takes an unsigned long,
+so poor old dma-iommu.c gets caught in the middle a bit here.
+
+Anyway, I think what you have here is fine, I just think that we could
+probably do more.
+
+Will
