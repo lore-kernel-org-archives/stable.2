@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375449;
-	b=lqiJicppIdkgH8knXx8InuTeBw9xE9EPciqvil4HdoSovmnURPzOyHw5n6h2Vnyi4dyK
-	 wAxg5H9i7s85gzxry2hiCUaYwRlo/h0pSi8iAxphAdkkjlcIERlNpz/JncgZ0VogrevCY
-	 MIAwkZdrT1nUHHwoz8EGvPkK9GtzyC7Fc6P2VQqTpxo1hstqgx3zNz5V7Nh3GncgvEJLU
-	 c0oLJCCLOp0GiVnszhjU6aVyOrM2b7Oc2mWeK2vP24c8mHDXryB8wJRyF7AwW/dxcTBeI
-	 JLlaaHn7M5gG2WVGwUwtIQK1/mtyq6393qqZKWiQulG8hXyxkfpwpoLb5BVfE57SM7g==
+	t=1796375506;
+	b=cvdaP6NmQXtlyE+N/z85B718to3x2T2C7iBTxY82XP70IB/0lAorENmdgN88YWISepH0
+	 K25Hoh/U6Jiuc+NB9Yu+tWOcEmwUR6gB8TxTz2FnpqnGXzWwKnZctNEHHdP0vrvQWzjTB
+	 U2obpsuULYK2TDGghWPib1O/YfYyrGGicD+DGRcsQPwbb2SYo+arJ/Sy26lu6rs2Jw23d
+	 ErZEch9SJ9pu+t2yKEJ33LKrBYk9ir/Wsgp1aiPHHEySnARWHin+c7SDN/a3YZJCDAPOt
+	 703G9/3Kzlcko37TNH18IQb2N9W4JL/1JyGwEiSwswSOXFJuZEyifZwAwQbrYL4qkKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375506;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=335AXvkv2yH2+Io4cUsmo6pwzFoUaLXTFkmBXYmZ41w=;
-	b=PFI+vdgL8zRH1blJvRLSIltVkIIdUXzqfQMemXRztQTrDkMKabmmhSBU157OR2JOA4KN
-	 YMnA0I1vpBN2RCC/+S1kGm6VdcFDb5wR75sKTraIQ4fIv10Gizl42EgUlk2B6l+F67CGq
-	 iKo9QbNlLaIAIaz2PsL/qykoj8hvG83GWMBdkYPtzsz7rIK0Bv8CUr/KhaGeDdE8CkQ2U
-	 QxVzH/6q8Fw1qwIDX3bsmq8QOyvK6VhAcjtQbVn81d+IUnXJcV4mKrgKKLAhWpKaWwAaP
-	 FKKMN4rnlfTCZrtmQTHUdUaCVL4NudN5Sw8o1TG54mhg7g5KZpMNa80NLu8HX4zZqvg==
+	bh=139rvD5awK24oNEMmmcWXIchAjzHDzYWT7mfaDd3zkU=;
+	b=3Je8K9Gqv79QomtLxx7cj5QFJ1IpSHFbNOVRgZKeJTQdSpbx0wfWsR7vxa0AQ4dpXUmR
+	 teMAmmqvhay84DyW4nTurQMmuiUqK7BBs/iYQnkctC303x7o0tZqKCHM2XKv6YoHgUL1J
+	 F5GtizGDVjytbwp18XZItMGH8+vy+PiUHNhnvtu6ViSWgSlPfEOIXEZjcND/W0oLsVP4X
+	 Hzq1d8KGauTQ1kLh2TAXKZnZNhAJR6lxfddunhDCY9g6iryC+FgObqr3iRp5rxCpS2ilJ
+	 f11myn6l5Mv+el3Ol2/wolN/s/KoaN2nPujiB/1QJcTHe96PETye1X0IRqQepOMazVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=M32XW1lR;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qBDItTcy;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401AB606A322;
-	Fri,  4 Dec 2026 09:10:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 401AB606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17052606A32D;
+	Fri,  4 Dec 2026 09:11:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17052606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=M32XW1lR
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qBDItTcy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=33
-	5AXvkv2yH2+Io4cUsmo6pwzFoUaLXTFkmBXYmZ41w=; b=M32XW1lRvgXjU3TUhP
-	MmZCZGNg0DDWERkj+jPkRTmmiPIgzvDBjAqctyjVtnV0Pmn0ibLvgLZPjOiI7459
-	QUYjgm5QZJ4O1OHFP2GCFS8Zhng/OS0snzAhI0J/tdVN/gfB20gPnD09cgyFPWVc
-	zOjvRVi+N3YOoX1OQiiRKvh5A=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=13
+	9rvD5awK24oNEMmmcWXIchAjzHDzYWT7mfaDd3zkU=; b=qBDItTcyuf3JF8vyef
+	oysySS5NXCjIBLc0WBob78ZhcJ8XVk4gcv7dc46yhfVkF0W4mNOt+l2STfwP2Pnv
+	DWn7YV1RCCyaZHAM49fa87GjRgtm12QJYNhiEdrBhY7o7BJxNToO698k3+rRaXTM
+	RXw8NpiihGiBSS2dIQrSb2LKM=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wCX82tpgxJrGOEJMg--.34081S2;
-	Fri, 04 Dec 2026 17:10:01 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgAHDTyXgxJrhejUJw--.16973S2;
+	Fri, 04 Dec 2026 17:10:48 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>
 Cc: stable@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
+	linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/omap: dsi: check IS_ERR() on syscon_node_to_regmap() in dsi_probe()
-Date: Fri,  4 Dec 2026 17:09:58 +0800
-Message-ID: <20261204090959.1768328-1-zihengw03@163.com>
+Subject: [PATCH] mtd: nand: ecc: release OF node reference when platform device is not ready
+Date: Fri,  4 Dec 2026 17:10:47 +0800
+Message-ID: <20261204091047.1768390-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -66,46 +63,47 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCX82tpgxJrGOEJMg--.34081S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7urW8tr1xGw1kKry3CFyrtFb_yoW8GrWrpr
-	WqkayUur1qyr4fKrySqasIya40yw17GFWS9F9rJwn7uFn8Jw15Wr13Wa4YqFZ5trWkGF4a
-	yFsrAFWkXFyxZr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jDa93UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QlaqmsSg2nS6AAA39
+X-CM-TRANSID:PigvCgAHDTyXgxJrhejUJw--.16973S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uF1DAw17Gw13GryxXF1xAFb_yoW8GFyrpr
+	WUCa4YkryUGw4093W8urW5urW2y3ZFkrWF9as7tryF9wn3Jw15Ar1jga4jqF15AFWrJayj
+	qw4Dt3WFvr18ArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZ9N-UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RhmtmsSg5jeDwAA3W
 
-dsi_probe() stores the return value of syscon_node_to_regmap(np) into
-dsi->syscon without checking IS_ERR(). If syscon_node_to_regmap() fails
-(for example with -EPROBE_DEFER or -ENOMEM), probe succeeds with an
-ERR_PTR stored in dsi->syscon.
+In nand_ecc_get_on_host_hw_engine(), of_parse_phandle() acquires a
+reference on the nand-ecc-engine device_node. If of_find_device_by_node()
+returns NULL, the function returns ERR_PTR(-EPROBE_DEFER) without calling
+of_node_put(np), leaking a device_node reference on every deferred probe.
 
-When the DSI pads are later enabled, dsi_omap4_mux_pads() and
-dsi_omap5_mux_pads() pass dsi->syscon directly to regmap_update_bits(),
-dereferencing the ERR_PTR and crashing the kernel.
-
-Check IS_ERR(dsi->syscon) and return PTR_ERR(dsi->syscon) on failure.
+Call of_node_put(np) right after of_find_device_by_node(np).
 
 Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-Fixes: 9e1305d0d1fd ("drm: omapdrm: dsi: Handle pin muxing internally")
+Fixes: 96489c1c0b53 ("mtd: nand: ecc: Add infrastructure to support hardware engines")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/gpu/drm/omapdrm/dss/dsi.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/mtd/nand/ecc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/omapdrm/dss/dsi.c b/drivers/gpu/drm/omapdrm/dss/dsi.c
-index 838b34ea7..8ffe66620 100644
---- a/drivers/gpu/drm/omapdrm/dss/dsi.c
-+++ b/drivers/gpu/drm/omapdrm/dss/dsi.c
-@@ -4981,6 +4981,8 @@ static int dsi_probe(struct platform_device *pdev)
+diff --git a/drivers/mtd/nand/ecc.c b/drivers/mtd/nand/ecc.c
+index 1d809cbd4..11a3c98aa 100644
+--- a/drivers/mtd/nand/ecc.c
++++ b/drivers/mtd/nand/ecc.c
+@@ -682,12 +682,12 @@ struct nand_ecc_engine *nand_ecc_get_on_host_hw_engine(struct nand_device *nand)
+ 	np = of_parse_phandle(dev->of_node, "nand-ecc-engine", 0);
+ 	if (np) {
+ 		pdev = of_find_device_by_node(np);
++		of_node_put(np);
+ 		if (!pdev)
+ 			return ERR_PTR(-EPROBE_DEFER);
  
- 		dsi->syscon = syscon_node_to_regmap(np);
- 		of_node_put(np);
-+		if (IS_ERR(dsi->syscon))
-+			return PTR_ERR(dsi->syscon);
- 	}
+ 		engine = nand_ecc_match_on_host_hw_engine(&pdev->dev);
+ 		platform_device_put(pdev);
+-		of_node_put(np);
  
- 	/* DSI VCs initialization */
+ 		if (!engine)
+ 			return ERR_PTR(-EPROBE_DEFER);
 
 base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
