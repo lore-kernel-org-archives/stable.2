@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385975;
-	b=LQAiKN4gROC/qeANiB/FYkLUKU5M84f4wzhuiQBd8UwZ2V/30vxJjT1jkUT5oMDm9gx2
-	 VcvWWcy2XoGjeYFfzzLQe8aDBCkdj0kMzVYdogaYzhkZzDHH8sKU9DOhVD76UtE/kOt5B
-	 PrYErHVadCHSmLHUxCXyKVMjgyp9FCr/Swe9A7f6a9A+xHz2vekbzO701IVgtM1zpFlBR
-	 pT2ukRqPDRn9FI5+FeWqQ50DyzX2wmAQPsLcJiRaNC6XfHjoE3MquNRL1NHnYqzTWXgzd
-	 9mABAEsGx3srdc84M3sJptIBhpFCQnrlQ9CT9DT7qSgBjjEXdQ8r/BFScbwfkv7DOUg==
+	t=1796385976;
+	b=QipYBDWpps8WCJdNiZK48r1pBv0cC8fdHRpDxKzV6/h7yCPZqVobSP3tdkxVGR6ShTew
+	 +36fb8PQFpz0JVnGI7tAyAf5Iy3ao0xCLZPEs/iV9EDq3ucuoOGyc5eKNWfC7C3/QHrxE
+	 Uym9XxY7NG/sjNdCCoLmfmXczxITP9PfeO0oz0AsjqbDeLeSBoC5SNQWciLPpOeGKgKFe
+	 /WjmRWVCfRZ+AnJVlNj5H6+wXV/yAHMV0gU/0GhRNrZjb9Oh4GmCR/Toqo5WAM3jJerO3
+	 ANjlHQUSr0nkspFWgwmOQvhYsWKEAvcN25MfgIwXhZCN0aEk/jOtVdd9I/PvFo5shyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385976;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wWm3sPyjrvZKNnYXW6YkPIxiGLXuFsrC30q/KFE2ppg=;
-	b=ClRV2frZQQB0vu6Pz6plxSa5YJe+brqk2l5k5MQeYWIrunmNdsvJgwqq0XbZaQA4n1lM
-	 fWoMRE/2Gk6HKx51pjSZXD/gWHX1TKIzXZqd+G47A6V7L1iO8dozVbaYLCoBq/Ic/astY
-	 6i7Ph5hHcMHF7zrtrxdSrZ3x5o9P3/heYbiQyZCmLTOXuStfTkcet1Zy3F28w/VLdpcK+
-	 +ggrtBvXWcBwh07coSEl0tCRbyqwn0qYouVYrHZyYkBwACDYjHRiw0zU8w54gkUpy7nD9
-	 7eR4iPLn+ZWCu7B7a3eiOoV3HUnlnCGLyKgiun7Dktwk719SXz/1jKmSmvzKH46y9Bg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=pWIxyKcP0JKwvBn2GRpo0Z3r05ylYgLkRxNpB2jMZZM=;
+	b=DMlvN/iCFBHOsl+G0c2lGkwU6X8WGpk66YIn+jxMFE13Uk4BrqmHGplL6h2uMGXrBkDh
+	 wH4okDnG217kn1AeoWM2sTOKoc/aqYlUZd4OIgUCypMOW8Yl59Qlb6PN2LC4Qt2OzwKmi
+	 r4yUpfOksSIObhX5hgYDpa7+1mqPYY7UeFyPYU1FW3dziB7qYSEyKRL0rYgDttteJ4NKj
+	 o+suvuBk5sF9n9efZQev4TKKVpKF003zHoGQ9NwqtX/BEBrFjrbGdaSlxy/EVryV6uIwI
+	 BJbGXBMw45QwBQtEClofnccDepxgwRF2zf/ZbbAP7q7SNXgel7eszRceo5bXhDsO1tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="iw/fuwns";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFX1nviI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1852F606A32C;
-	Fri,  4 Dec 2026 12:06:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B598C606A32D
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:06:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iw/fuwns
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 865611F000C2;
-	Fri,  4 Dec 2026 12:06:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385974;
-	bh=wWm3sPyjrvZKNnYXW6YkPIxiGLXuFsrC30q/KFE2ppg=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFX1nviI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FB3B1F00897;
+	Fri,  4 Dec 2026 12:06:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796385976;
+	bh=pWIxyKcP0JKwvBn2GRpo0Z3r05ylYgLkRxNpB2jMZZM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iw/fuwnsCp2/SHW+29l3x/D/Ju5sA+GWVnjpJg3U6poxykP2hdH1TmyMhenm/ZJAB
-	 /w4KoJMgOdogh2SRK0wjgyxEn3ndqU6XMPTqj1ajx6T97hdMQe9aqeGOk4oai//E8J
-	 w1LJ3ge00euG1SewnM9qpPS+Yv3SBkI5qr//dEao=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=NFX1nviIh9MKG4KeUBZqb/EG9Ph5yk27LrOl7AgJmvy50HnVIBJ8BtMKsnZca1FgN
+	 xaTNlYI3SL0LK5yOh/L4KTuaSYJecWBPaBHRhH7/4APuRdoHdwh9FxWHeEVeC/8Uo6
+	 WpX7JkQeMqIZVeWES1XHRAdbX4/HUFhdD92uhwGhChX8ZRY2NB+ASreq6SuCMbSHHt
+	 YABNcwYhnJ3JZi0AaYFQGcwsxHFm4hCVnfr/iITJHvPQW8auhJgNBWgg+TziapeNTl
+	 0oseiF2lFf0N0grsoOXtfCVrB4OQcySCdZjhOdQ/MZtobSyAcdoubl5iuZOh29n7x/
+	 trgVz7h3jDIuw==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	syzbot+79883955da3a62652a80@syzkaller.appspotmail.com,
-	Uladzislau Zhauniarovich <uladzislau.zhauniarovich@gmail.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
+Cc: Valentin Schneider <vschneid@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Daniel Bristot de Oliveira <bristot@redhat.com>,
+	Marcelo Tosatti <mtosatti@redhat.com>,
+	Leonardo Bras <leobras@redhat.com>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0773/1167] arm64: suspend: Only track cpuidle context for idle tasks
-Date: Fri,  4 Dec 2026 19:03:20 +0900
-Message-ID: <20261204100722.242931017@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Subject: [PATCH 6.1.y 1/2] tracing/filters: Dynamically allocate filter_pred.regex
+Date: Fri,  4 Dec 2026 07:06:13 -0500
+Message-ID: <20261204120330.2881738-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120211-rising-candy-cf98@gregkh>
+References: <2026120211-rising-candy-cf98@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,115 +68,223 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+From: Valentin Schneider <vschneid@redhat.com>
 
-------------------
+[ Upstream commit cfb58e278c6a6b167e24f5820fce9f63bf802b30 ]
 
-From: Uladzislau Zhauniarovich <uladzislau.zhauniarovich@gmail.com>
+Every predicate allocation includes a MAX_FILTER_STR_VAL (256) char array
+in the regex field, even if the predicate function does not use the field.
 
-[ Upstream commit ad3fc05c7e65009355effeea06aa629a687acef2 ]
+A later commit will introduce a dynamically allocated cpumask to struct
+filter_pred, which will require a dedicated freeing function. Bite the
+bullet and make filter_pred.regex dynamically allocated.
 
-Commit 19235e472798 ("cpuidle, arm64: Fix the ARM64 cpuidle logic") moved
-the calls to ct_cpuidle_enter() and ct_cpuidle_exit() into cpu_suspend() so
-that arm64 cpuidle could keep RCU watching longer and manage context
-tracking internally. However, cpu_suspend() is called not only by cpuidle
-via psci_cpu_suspend_enter() (which runs in the context of the idle task),
-but also during system suspend via psci_system_suspend_enter() (which runs
-in the context of the task initiating suspend, such as a process writing to
-/sys/power/state).
+While at it, reorder the fields of filter_pred to fill in the byte
+holes. The struct now fits on a single cacheline.
 
-When entering system suspend, current is a non-idle task. Calling
-ct_cpuidle_enter() invokes ct_kernel_exit() from kernel space (!user) on a
-non-idle task. With CONFIG_RCU_EQS_DEBUG enabled, this violates context
-tracking invariants and triggers a warning:
+No change in behaviour intended.
 
-WARNING: kernel/context_tracking.c:120 at ct_kernel_exit+0x1b4/0x1f4
-kernel/context_tracking.c:118
-Call trace:
- ct_kernel_exit+0x1b4/0x1f4 kernel/context_tracking.c:118
- ct_idle_enter+0x20/0x34 kernel/context_tracking.c:299
- ct_cpuidle_enter include/linux/cpuidle.h:134 [inline]
- cpu_suspend+0x264/0x474 arch/arm64/kernel/suspend.c:136
- psci_system_suspend_enter+0x4c/0x80 drivers/firmware/psci/psci.c:544
- suspend_enter kernel/power/suspend.c:468 [inline]
- suspend_devices_and_enter+0x88c/0xd0c kernel/power/suspend.c:533
- enter_state kernel/power/suspend.c:618 [inline]
- pm_suspend+0x498/0x698 kernel/power/suspend.c:644
- state_store+0x14c/0x1fc kernel/power/main.c:819
- kobj_attr_store+0x6c/0x90 lib/kobject.c:842
- sysfs_kf_write+0xe0/0x108 fs/sysfs/file.c:145
- kernfs_fop_write_iter+0x260/0x3b8 fs/kernfs/file.c:345
- vfs_write+0x51c/0xa0c fs/read_write.c:687
- ksys_write+0x12c/0x228 fs/read_write.c:739
+The kfree()'s were patched via Coccinelle:
+  @@
+  struct filter_pred *pred;
+  @@
 
-A corresponding warning is subsequently triggered in ct_kernel_enter() via
-ct_cpuidle_exit() upon resume.
+  -kfree(pred);
+  +free_predicate(pred);
 
-Fix this by checking is_idle_task(current) in cpu_suspend() and only
-invoking ct_cpuidle_enter() and ct_cpuidle_exit() when executing in the
-context of an idle task.
+Link: https://lkml.kernel.org/r/20230707172155.70873-2-vschneid@redhat.com
 
-Fixes: 19235e472798 ("cpuidle, arm64: Fix the ARM64 cpuidle logic")
-Cc: <stable@vger.kernel.org>
-Assisted-by: Gemini:gemini-3.8-flash Gemini:gemini-3.1-pro-preview syzbot
-Reported-by: syzbot+79883955da3a62652a80@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=79883955da3a62652a80
-Link: https://syzkaller.appspot.com/ai_job?id=5359e16f-013b-4850-9cbc-ddfb3bac95e5
-Signed-off-by: Uladzislau Zhauniarovich <uladzislau.zhauniarovich@gmail.com>
-Tested-by: Uladzislau Zhauniarovich <uladzislau.zhauniarovich@gmail.com>
-Link: https://lore.kernel.org/r/3e92ccb0-2952-4317-af4c-45457c15efae@gmail.com
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Juri Lelli <juri.lelli@redhat.com>
+Cc: Daniel Bristot de Oliveira <bristot@redhat.com>
+Cc: Marcelo Tosatti <mtosatti@redhat.com>
+Cc: Leonardo Bras <leobras@redhat.com>
+Cc: Frederic Weisbecker <frederic@kernel.org>
+Signed-off-by: Valentin Schneider <vschneid@redhat.com>
+Signed-off-by: Steven Rostedt (Google) <rostedt@goodmis.org>
+Stable-dep-of: b82178ad9e28 ("tracing/filters: Fix MATCH_END_ONLY regex matching for fixed-size strings")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/kernel/suspend.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ kernel/trace/trace_events_filter.c | 62 ++++++++++++++++++------------
+ 1 file changed, 38 insertions(+), 24 deletions(-)
 
-diff --git a/arch/arm64/kernel/suspend.c b/arch/arm64/kernel/suspend.c
-index 65bdeebb3232c..c6f52bf1f0fe0 100644
---- a/arch/arm64/kernel/suspend.c
-+++ b/arch/arm64/kernel/suspend.c
-@@ -5,6 +5,7 @@
- #include <linux/uaccess.h>
- #include <linux/pgtable.h>
- #include <linux/cpuidle.h>
-+#include <linux/sched.h>
- #include <asm/alternative.h>
- #include <asm/cacheflush.h>
- #include <asm/cpufeature.h>
-@@ -99,6 +100,7 @@ int cpu_suspend(unsigned long arg, int (*fn)(unsigned long))
- 	int ret = 0;
- 	unsigned long flags;
- 	struct sleep_stack_data state;
-+	bool idle = is_idle_task(current);
+diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
+index a8ca12e447784..194116bf0c1ed 100644
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -69,14 +69,14 @@ enum filter_pred_fn {
+ };
  
- 	/* Report any MTE async fault before going to suspend */
- 	mte_suspend_enter();
-@@ -124,7 +126,8 @@ int cpu_suspend(unsigned long arg, int (*fn)(unsigned long))
- 	 */
- 	pause_graph_tracing();
+ struct filter_pred {
+-	enum filter_pred_fn 	fn_num;
+-	u64 			val;
+-	struct regex		regex;
++	struct regex		*regex;
+ 	unsigned short		*ops;
+ 	struct ftrace_event_field *field;
+-	int 			offset;
++	u64			val;
++	enum filter_pred_fn	fn_num;
++	int			offset;
+ 	int			not;
+-	int 			op;
++	int			op;
+ };
  
--	ct_cpuidle_enter();
-+	if (idle)
-+		ct_cpuidle_enter();
+ /*
+@@ -183,6 +183,14 @@ enum {
+ 	PROCESS_OR	= 4,
+ };
  
- 	if (__cpu_suspend_enter(&state)) {
- 		/* Call the suspend finisher */
-@@ -140,9 +143,11 @@ int cpu_suspend(unsigned long arg, int (*fn)(unsigned long))
- 		if (!ret)
- 			ret = -EOPNOTSUPP;
- 
--		ct_cpuidle_exit();
-+		if (idle)
-+			ct_cpuidle_exit();
- 	} else {
--		ct_cpuidle_exit();
-+		if (idle)
-+			ct_cpuidle_exit();
- 		__cpu_suspend_exit();
++static void free_predicate(struct filter_pred *pred)
++{
++	if (pred) {
++		kfree(pred->regex);
++		kfree(pred);
++	}
++}
++
+ /*
+  * Without going into a formal proof, this explains the method that is used in
+  * parsing the logical expressions.
+@@ -626,7 +634,7 @@ predicate_parse(const char *str, int nr_parens, int nr_preds,
+ 	kfree(inverts);
+ 	if (prog_stack) {
+ 		for (i = 0; prog_stack[i].pred; i++)
+-			kfree(prog_stack[i].pred);
++			free_predicate(prog_stack[i].pred);
+ 		kfree(prog_stack);
  	}
+ 	return ERR_PTR(ret);
+@@ -753,7 +761,7 @@ static int filter_pred_string(struct filter_pred *pred, void *event)
+ 	char *addr = (char *)(event + pred->offset);
+ 	int cmp, match;
+ 
+-	cmp = pred->regex.match(addr, &pred->regex, pred->regex.field_len);
++	cmp = pred->regex->match(addr, pred->regex, pred->regex->field_len);
+ 
+ 	match = cmp ^ pred->not;
+ 
+@@ -766,7 +774,7 @@ static __always_inline int filter_pchar(struct filter_pred *pred, char *str)
+ 	int len;
+ 
+ 	len = strlen(str) + 1;	/* including tailing '\0' */
+-	cmp = pred->regex.match(str, &pred->regex, len);
++	cmp = pred->regex->match(str, pred->regex, len);
+ 
+ 	match = cmp ^ pred->not;
+ 
+@@ -816,7 +824,7 @@ static int filter_pred_strloc(struct filter_pred *pred, void *event)
+ 	char *addr = (char *)(event + str_loc);
+ 	int cmp, match;
+ 
+-	cmp = pred->regex.match(addr, &pred->regex, str_len);
++	cmp = pred->regex->match(addr, pred->regex, str_len);
+ 
+ 	match = cmp ^ pred->not;
+ 
+@@ -839,7 +847,7 @@ static int filter_pred_strrelloc(struct filter_pred *pred, void *event)
+ 	char *addr = (char *)(&item[1]) + str_loc;
+ 	int cmp, match;
+ 
+-	cmp = pred->regex.match(addr, &pred->regex, str_len);
++	cmp = pred->regex->match(addr, pred->regex, str_len);
+ 
+ 	match = cmp ^ pred->not;
+ 
+@@ -877,7 +885,7 @@ static int filter_pred_comm(struct filter_pred *pred, void *event)
+ {
+ 	int cmp;
+ 
+-	cmp = pred->regex.match(current->comm, &pred->regex,
++	cmp = pred->regex->match(current->comm, pred->regex,
+ 				TASK_COMM_LEN);
+ 	return cmp ^ pred->not;
+ }
+@@ -997,7 +1005,7 @@ enum regex_type filter_parse_regex(char *buff, int len, char **search, int *not)
+ 
+ static void filter_build_regex(struct filter_pred *pred)
+ {
+-	struct regex *r = &pred->regex;
++	struct regex *r = pred->regex;
+ 	char *search;
+ 	enum regex_type type = MATCH_FULL;
+ 
+@@ -1162,7 +1170,7 @@ static void free_prog(struct event_filter *filter)
+ 		return;
+ 
+ 	for (i = 0; prog[i].pred; i++)
+-		kfree(prog[i].pred);
++		free_predicate(prog[i].pred);
+ 	kfree(prog);
+ }
+ 
+@@ -1474,9 +1482,12 @@ static int parse_pred(const char *str, void *data,
+ 			goto err_free;
+ 		}
+ 
+-		pred->regex.len = len;
+-		strncpy(pred->regex.pattern, str + s, len);
+-		pred->regex.pattern[len] = 0;
++		pred->regex = kzalloc(sizeof(*pred->regex), GFP_KERNEL);
++		if (!pred->regex)
++			goto err_mem;
++		pred->regex->len = len;
++		strncpy(pred->regex->pattern, str + s, len);
++		pred->regex->pattern[len] = 0;
+ 
+ 	/* This is either a string, or an integer */
+ 	} else if (str[i] == '\'' || str[i] == '"') {
+@@ -1518,9 +1529,12 @@ static int parse_pred(const char *str, void *data,
+ 			goto err_free;
+ 		}
+ 
+-		pred->regex.len = len;
+-		strncpy(pred->regex.pattern, str + s, len);
+-		pred->regex.pattern[len] = 0;
++		pred->regex = kzalloc(sizeof(*pred->regex), GFP_KERNEL);
++		if (!pred->regex)
++			goto err_mem;
++		pred->regex->len = len;
++		strncpy(pred->regex->pattern, str + s, len);
++		pred->regex->pattern[len] = 0;
+ 
+ 		filter_build_regex(pred);
+ 
+@@ -1529,7 +1543,7 @@ static int parse_pred(const char *str, void *data,
+ 
+ 		} else if (field->filter_type == FILTER_STATIC_STRING) {
+ 			pred->fn_num = FILTER_PRED_FN_STRING;
+-			pred->regex.field_len = field->size;
++			pred->regex->field_len = field->size;
+ 
+ 		} else if (field->filter_type == FILTER_DYN_STRING) {
+ 			pred->fn_num = FILTER_PRED_FN_STRLOC;
+@@ -1612,10 +1626,10 @@ static int parse_pred(const char *str, void *data,
+ 	return i;
+ 
+ err_free:
+-	kfree(pred);
++	free_predicate(pred);
+ 	return -EINVAL;
+ err_mem:
+-	kfree(pred);
++	free_predicate(pred);
+ 	return -ENOMEM;
+ }
+ 
+@@ -2211,8 +2225,8 @@ static int ftrace_function_set_filter_pred(struct filter_pred *pred,
+ 		return ret;
+ 
+ 	return __ftrace_function_set_filter(pred->op == OP_EQ,
+-					    pred->regex.pattern,
+-					    pred->regex.len,
++					    pred->regex->pattern,
++					    pred->regex->len,
+ 					    data);
+ }
  
 -- 
 2.53.0
-
-
 
