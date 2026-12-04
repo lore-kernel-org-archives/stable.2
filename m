@@ -1,75 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391621;
-	b=luOXuBbecj6UX7mKy5ms1hIU2s0bC4QH2yJnJdaGANON5QQAktlCpzRJJtqtx+ik3vrw
-	 4xMJH4Mo60Nf/ISs+bpvIgqmsJtXuAXpVVIj1jGjsp9igSVa3ht7eqjTQfm5EM0J1VvQ8
-	 pY5FvHFqTIcJu9J3sCcETGKwMdFI8VG7Lg99Yzyx3S7Di1luT2rAn9OlSItXCorERg31q
-	 +pupkbg+BDE9YldkK20Rdx9kouNlZ4lKHv4iNtWu0VIlUCP5/EIsqz+MBBn4FVWlXXdDP
-	 FmGqNxAwLbBFNv22sWShubfz8uo+4zHT46o1dEbrv0P9HEA1ya9CyrcdvX+//fSrIpg==
+	t=1796391762;
+	b=Yycv8hvQ5DvqzHONXaxv/pfrJmpM/y2mdE0z1vxAldyHrfzxZhXM3wGoB4qq6nt1G9ez
+	 1SCqkTrMvfBPM+WRfWCtV5uCn4yNmnwRLpKAJs1sSgCcs2Z2cl+h6hLoufqzNnkdOSzzZ
+	 0AOwYopCXPpfUayWRrwRkJc1nd0GX83IWUVBOk8ZwkDPRbRuhtNUenP/2eyUilDXX18UX
+	 X5KEfoiq6Wre+P/UxbXL2oSWb6oaZ9QTPsz5K0LrdC5Zb49ATeghauKp8XTKcVp7obTrV
+	 tflSaSspc/L7MHOTXLyjQyjFExk7+D8tkpyU5fVPoYlXbky9aGc/WS0c3zAYy3a3FZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391621;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=2AmiFLnzfhuySQMt64ZrwysblJeq2X2j1i3P2A15rjE=;
-	b=TKVAayn6T/479/ax793lwjo7+/4gMLJ7IsdI7amlUrqLU05SfG8jVC7Zg/OxjZ5Vbh4y
-	 si0DffFTWYKQddNExWbCgbbW/nOuk2Ns1heruC1whkTRuPPInSPe2OpUogmD3XbewdTea
-	 sdZIg1Whj6egvyGZBEn9hb6ljRk86fC96+5P6qW9abfdlbKcccDmie1MMEtYHhBCCG3cI
-	 u3iTxNSA5HRa35xwU2EVRSMw0A5wvVduaa/yeX1g9NpEXhfEzwDxG8wMkqhNMWYTylPc2
-	 2bAeJQuW0Jw9egC+5rT/HIqmSebngaMK/eHY0qb7Ve6bWBAwqg1ufCZwJxpg853hm6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391762;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ApnpoUe0UfO711bVRdCWYhhlepnIsEW14qGFRVPjFzM=;
+	b=DL1RtlGQw+ehw3RiMe6m6C8a0nuMLSwPy9wg9n9XwScVecimZQppXFY1r6CC8E5C6+ii
+	 /yp9F/B8sKmsJi6Ap7AokZVz4G3chh9wF6FGqpV96bKR5+2qLoOhTaPADG0enthnfHwPt
+	 hDipetC+YV32mmTK1BRapTxxRMVOP6JYZZ6KQO0FX6Vl8YCtzG5mjqPKQCJZpb07Dxdsm
+	 XwN2M4xonqve/qZDehQQESU2ZPvnZVbJaVaD0oFa7Y5ab1p8Hgtjn7GIooHD3wF2epYGu
+	 D7PJz84UVY8hIwz69EolIP/nx5OK0EQCSpuneAGR63RtZsbxblLVQXJRLWNl/BesYOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pdgA+3F9;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE94D606A32C;
-	Fri,  4 Dec 2026 13:40:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE94D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKClrOec;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25E44606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 13:42:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pdgA+3F9
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E548214BF;
-	Fri,  4 Dec 2026 05:40:16 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 643CD3F632;
-	Fri,  4 Dec 2026 05:40:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796391619; bh=7MYI+PbDH5Cg7CAMuQ6SzNyKPe7W8H4bQFzyP/cUKYY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=pdgA+3F9A1CtLYVzWNKu9LjlYkekhBONLIRw900ufQULZ090q+HscvEC8Gtngi+u9
-	 HCwbiZmWkFulK9zvsY8eEKLZiCwVEDH6I+mXCmhY5+tYzNpuhaQ7cVPaHycOtoqiMK
-	 gZBW890POWZGI+MBuiCIVcdleSE1eFKNE3CtYCZo=
-From: Leonardo Bras <leo.bras@arm.com>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Leonardo Bras <leo.bras@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Christoffer Dall <christoffer.dall@linaro.org>,
-	Jintack Lim <jintack.lim@linaro.org>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	Yanan Wang <wangyanan55@huawei.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Usama Arif <usama.arif@linux.dev>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on user fault
-Date: Fri,  4 Dec 2026 13:39:59 +0000
-Message-ID: <axLCr45WLAFKntvh@LeoBrasDK>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
-References: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKClrOec
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1C7C1F000CE;
+	Fri,  4 Dec 2026 13:42:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796391761;
+	bh=ApnpoUe0UfO711bVRdCWYhhlepnIsEW14qGFRVPjFzM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=BKClrOec4jM/4uJ4UX3nCioowRP7KzRR9R5yJcHULnTl6FEPaOw6kHNxd1oGM4rSV
+	 RewQ0hbDKiHmM6ajQy3XGcxm2oTRzKiVxVJH3u4hMQvGPkhAARDSYiO/9zY8wW00Pf
+	 qA8OPCYgOUgFz2y8fJdeM300DcyD7DBcjdKe7N2RoArjaW3pKkMj5TEv0Kvq6dHX+u
+	 uBCQQ4tlJiYl7wORZumwPm2+d4Ak2VjDIKXxQxaN+M3hl9T48smz945LnDf2kAO7QJ
+	 t27rLyU6brkTzk/XV+1fAoR4WC5wobbE5Abm7OL0k3vUMmGAN9kB0ez48mB46IDE1H
+	 gXvNFnkJs6MOg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Donggeun Yoo <donggeunyoo.kernel@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Peter Xu <peterx@redhat.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] userfaultfd: clear the inherited uffd bit in move_swap_pte()
+Date: Fri,  4 Dec 2026 08:42:38 -0500
+Message-ID: <20261204134215.3167843-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120333-busload-coliseum-52e6@gregkh>
+References: <2026120333-busload-coliseum-52e6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,57 +70,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 06:45:24PM +0000, Lorenzo Stoakes (ARM) wrote:
-> The S2 user fault path tops up the MMU memcache (used for page table
-> pre-allocation as the point at which page tables are installed may not
-> allocate) except when:
-> 
-> * It's a permission fault AND
-> * dirty page logging is disabled AND
-> * pKVM is disabled
-> 
-> At which point it is assumed no page table will be allocated.
-> 
-> However this is not safe - if the mapping size differs from that at which
-> the permission fault was taken, we must install a new mapping, which may
-> require a page table. This can happen when:
-> 
-> * A guest hypervisor replaces a block in its own S2 with a table without
->   issuing a TLBI (likely due to a bug) - the shadow S2 mapping size is
->   clamped to that of the guest's S2, so the shadow block has to be
->   collapsed.
-> 
-> * A guest hypervisor does issue the TLBI, but races with another vCPU
->   which has already taken a permission fault on the shadow block.
-> 
-> * Nested virtualisation isn't in use at all, but the VMM replaces a THP
->   with 64K hugetlb pages while a permission fault on it is in flight.
-> 
-> With the memcache empty, kvm_mmu_memory_cache_alloc() hits its
-> guest-triggerable WARN_ON(!nobjs) and falls back to a GFP_ATOMIC allocation
-> under mmu_lock, with a BUG_ON() if that fails.
-> 
-> Therefore, top up the memcache unconditionally. This is cheap, as the top
-> up does nothing if the cache already holds enough objects.
-> 
-> Note that dirty logging had a similar issue, addressed in
-> commit 56fd1fc526e6 ("KVM: arm64: Top up stage-2 memcache for dirty
-> logging faults").
-> 
-> Local testing with dirty logging disabled indicated no performance
-> impact.
-> 
-> kvm_page_table_test was modified to take 65,536 permission faults with
-> dirty logging disabled, and run on an Apple M2 with the kernel under test
-> running as an NV guest. The median time across ~70 runs was 1.059s without
-> this patch and 1.062s with it.
+From: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
 
-Cool!
-I wonder how that will impact with Usama's patch prepended.
+[ Upstream commit 50abb4245e1ecdd679aef504543bdbc055dc9247 ]
 
-Thanks!
-Leo
+UFFDIO_MOVE on a swapped-out page installs the source PTE at the
+destination unchanged, so a uffd bit set on a write-protected or
+RWP-protected source lands in a destination VMA that was never
+registered for either.  Nothing clears it there, and userspace sees:
+
+ - /proc/<pid>/pagemap reports the page as uffd-tracked (bit 57), both
+   while it is swapped out and after it is faulted back in.
+ - MADV_COLLAPSE fails with EINVAL on a range containing it, because the
+   collapse scan bails on a swap entry with the uffd bit set.
+ - With CONFIG_PAGE_TABLE_CHECK, faulting the page in warns.
+   do_swap_page() carries the bit into the present PTE and, since the
+   destination isn't WP-registered, also makes it writable:
+
+   WARNING: mm/page_table_check.c:202 at __page_table_check_ptes_set+0x185/0x1e0
+   Call Trace:
+    set_ptes+0x67/0xc0
+    do_swap_page+0x990/0xfe0
+    __handle_mm_fault+0x7d0/0xeb0
+    handle_mm_fault+0x9c/0x250
+    do_user_addr_fault+0x207/0x650
+    exc_page_fault+0x65/0x150
+    asm_exc_page_fault+0x26/0x30
+
+Reaching it takes UFFDIO_MOVE out of a WP- or RWP-protected area into
+one that isn't, on a page that is swapped out at the time.  It hasn't
+been seen in practice.
+
+A resident page doesn't carry the bit, because move_present_ptes() builds
+the destination PTE from dst_vma->vm_page_prot.  Clear it on the moved
+swap entry as well, then re-arm it if the destination is RWP-registered.
+
+The WP case has been there since v6.8, where UFFDIO_MOVE was added.
+
+Link: https://lore.kernel.org/20261003103030.63380-1-donggeunyoo.kernel@gmail.com
+Link: https://lore.kernel.org/20261003103030.63380-2-donggeunyoo.kernel@gmail.com
+Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
+Signed-off-by: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Assisted-by: LLM
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Andrea Arcangeli <aarcange@redhat.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: <stable@vger.kernel.org>
+
+ mm/userfaultfd.c |    1 +
+ 1 file changed, 1 insertion(+)
+
+[ sashal: Replaced pte_swp_clear_uffd() with the older pte_swp_clear_uffd_wp() and added the line after the existing CONFIG_MEM_SOFT_DIRTY block, since the RWP re-arm code and pgtable_supports_soft_dirty() are absent. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ mm/userfaultfd.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index 3e84c6fc3ec5a..989e814c818da 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -1189,6 +1189,7 @@ static int move_swap_pte(struct mm_struct *mm, struct vm_area_struct *dst_vma,
+ #ifdef CONFIG_MEM_SOFT_DIRTY
+ 	orig_src_pte = pte_swp_mksoft_dirty(orig_src_pte);
+ #endif
++	orig_src_pte = pte_swp_clear_uffd_wp(orig_src_pte);
+ 	set_pte_at(mm, dst_addr, dst_pte, orig_src_pte);
+ 	double_pt_unlock(dst_ptl, src_ptl);
+ 
+-- 
+2.53.0
+
