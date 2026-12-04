@@ -1,48 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388921;
-	b=LlEWzZgqAtw40K+XFNpaqkcp3zG3kDajycrDmBN3NlN91Z8L8kUlNI5IU3VZFz+EhD78
-	 2rgmfeJLLRLeeqIAx5dkwiHdhgkeegp+yHNpnI0fxr/P2+mGqkWL4UvCv60QsLHMfI671
-	 wlhh6VB/ZdI4OqdE0FH32JSFx66wJ4ZuCkDByJ9PvWZ2gffs/BJ0eq9H9KVYHdHJsCIhR
-	 mGGU4Y1/mZgHgDv8hHnuG5Ly30mjm2GfF2ReFRyM2urnl0ZKphWd01MCUmMKUdNKyxt6J
-	 tAL3hbKR7gzDpxyu94q01SeNINu8IwDkrULYS6JkT7a8g0oC+eroWvQ5hemGiIgrBPQ==
+	t=1796388922;
+	b=DLgz466znuT6uoPKQuAmqNoEwDW0cRpF0OAWJzB1mtWbcwboPXIpqzuCGtdMbFJ8WQ5U
+	 TWhOhgT+OhvpZ5LzvobOxA3myVx35mVEMf6zwhwmyadBj4HduOGfxlXoYWnxa4RVb4PpE
+	 A3pKSfwfNI43K6FGXLyXe0fS8yFCUVXkc7a8Sau81ExfL88mlqxmpO0jlvhZ9PCdFIL1T
+	 5pocy+pM1CYIek+yVwd1+ncbKaqe2DfUrk0VieaVITIGIU/gEatZ9U/7iXjkrND7Hlw4G
+	 dZOClQMWBn5RGVNy3QuvjmhO7enrYMU+p0XgA8QcUdUI7sCyYRND2g51DvWMIxZtG0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388921;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=tCrR9x7KXc/K1KYU1RAuQuk8ahCv7s7bVsM0EWHsW9Q=;
-	b=F2kFQJEfJJ1ZhCRBFlvynhwocYReaK6QDRd4+pI7zSdzsaBkQI8o1cH0420sdETLkI+L
-	 X6agDNUlMN9nZoTkY1GYEzfAs+k7+fb1864QQEj3bKa85NbkElfWfDOOHMZ++Mbd0pNuV
-	 XX6qvdxB2KBKYZEWym+ubYJw7S24J1aC/b/2CGPlhREFq2wRbjasZ0Gp3TB2aUEwpU7wZ
-	 1oZCTNir8ClP6MFUmQg0b1IXgnzPFzvJuEI1VfV/ud+g71iHtAvWvyKgIRoZsywmZJjx4
-	 VyHVM3I7ygea8udin8Qt/CpSwKPUlyz5N5BdRxBh1JHhD2F/dw25P23fjlToZj7+jZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388922;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=OaCy68o+A0Wk1NFkXcz0zzcwvmBF7VLCgWDCuF4EUbk=;
+	b=rxXdhGk9rY45nWtRwqVnyKyMKUcF7KmAIXAwKe5gVk0cGYG02hL4zB52cpu8TkIE2J1u
+	 HXlhMU99o/njCPXsvoaboOQjAW45vjobI8QVpbWDU15SDBHU7OVHt/VVkYeCQPKJM+ykI
+	 fLqku0NUqsoESW3svjXQHWUDGZl3s1MX6xh9EJ/g8SutZWU0openXF+QuiPVNDLm9MjF6
+	 n3HneYZ2cYXgWoyJFMJAsOoUVSFMr5RGFTe3qGG9hhaq34g8PlGE8hdtTTDEH9GWia3Zi
+	 intl4jry5f/6mEVmnR15AR4gVA1IhtXlKfo4RrZ1wBmPWtz8X61X2SOvBrOYeUvB/HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E+C33LPK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dkv+lBWW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D2C606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E55E9606A334;
 	Fri,  4 Dec 2026 12:55:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E+C33LPK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 474361F00A02;
-	Fri,  4 Dec 2026 12:55:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388920;
-	bh=tCrR9x7KXc/K1KYU1RAuQuk8ahCv7s7bVsM0EWHsW9Q=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=E+C33LPKK5kfbnhiQB76tNdywOAkUjFhI0pOXuIlkewOfsD8BNqKCWkfyooNWTMd8
-	 P2MkEneaDrzj2gmVCpyKR0tyG+CazcoA6THnDq+j+CKkWknS8a8mBtLUH1xC5LnIdI
-	 QHZf/t1wbAuVc2MLu2D21QYyMIYI1tXhetDndNdWj2v45IoExiI7lxuTiRAt0pkXlg
-	 emUhZs4Aw/rTx9Mz82P04hTjXpdZDVXdArsrYvVcMKpMWy3vWuP1qto7+Mx1CunAje
-	 VqNGBtAdUbG4zlBurWmMbUQMCI3aXf9H0hWsBszNiA15IJVUzL4B+p3AwQb0B9O92Y
-	 IRnjjqKbzUPCA==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:50:07 +0100
-Subject: [PATCH v2 16/31] mm/memory: don't clear a PUD leaf as bad in a zap
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dkv+lBWW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E2B71F000CE;
+	Fri,  4 Dec 2026 12:55:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796388921;
+	bh=OaCy68o+A0Wk1NFkXcz0zzcwvmBF7VLCgWDCuF4EUbk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Dkv+lBWWCSwXFzqTctg/1rjpcBFmiWViJ7s+45Vgi8Me1jKzsF1/5YOJXVV6+ZI9N
+	 qGAGVXt0jTAGFsnPgOLZBkMFMMyF4FsTmUOXVh/5gGUTwUZf99FVe8BC+4xfG0vNQm
+	 C++NZWXx1BQckQIiFAdohSzL/JKhJa7auPqYKB84=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	stable <stable@kernel.org>,
+	Francesco Orro <ncesco@interstellar.eu>,
+	Ihor Urazov <z0rc3r@gmail.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Huang Wei <huangwei@kylinos.cn>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0759/1059] usb: typec: ucsi: acpi: Assume UCSI 1.0 on HP ZBook 8 G2i 14
+Date: Fri,  4 Dec 2026 19:04:50 +0900
+Message-ID: <20261204100703.671557411@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,154 +65,125 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-16-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-To: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
- Chris Mason <mason@kernel.org>, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3213; i=david@kernel.org;
- h=from:subject:message-id; bh=Mh6VhoYyoFjZyn++TD7LqB38lALhiINphZDIhVIOIo0=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv1/wrSQ8cBK/lAFr1KL7xzat4Sf6gT8V9bg2tW0f
- /X5j9krO0pZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZjIdAuG/y6fHde5TODKijV6
- 7vNmls0fux+zlUwercqoTbkeXmZelcDI8OfPH/04MWWRlKUKkf2mZXOuTAu/UJxeJLZi8fqM0E/
- JzAA=
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Transfer-Encoding: 8bit
 
-A zap can race with a page fault that installs a PUD leaf, for example
-with device-dax or VFIO huge pfnmaps: MADV_DONTNEED only holds the VMA
-lock in read mode, and unmap_mapping_range() only the i_mmap_rwsem in
-read mode.
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-zap_pud_range() reads the PUD entry multiple times without holding the
-PUD lock. If it first observes an empty entry, but a concurrent fault
-installs a leaf before pud_none_or_clear_bad(), pud_bad() will be true
-for the leaf, and pud_clear_bad() will clear it:
+------------------
 
-    zap_pud_range()                   __handle_mm_fault()
-    ===============                   ===================
-    pud_trans_huge(*pud) is false
-                                      create_huge_pud()
-                                        insert_pud()
-                                          set_pud_at()
-    pud_none_or_clear_bad()
-      pud_bad(*pud) is true
-      pud_clear_bad()
+From: Ihor Urazov <z0rc3r@gmail.com>
 
-Consequently, this leaves a stale TLB entry behind, leaks the folio
-reference, etc. Worse, a concurrent zap_huge_pud() or __split_huge_pud()
-can then read the cleared entry, and drop the mapcount and a reference
-of an unrelated folio.
+[ Upstream commit 3ee1e1c3fca6fb5d0abbe0fc91539951ffa60aa7 ]
 
-Let's fix it by reading the PUD entry once, and by reading it again only
-after we split the leaf or failed to zap it. Skip a PUD leaf just like an
-empty entry.
+The HP ZBook 8 G2i 14 (board 8ED9) exposes a working UCSI ACPI PPM, but
+its UCSI VERSION field reads zero until the first command completes.
+ucsi_register() rejects a zero version with -ENODEV, so no Type-C ports
+are registered.
 
-Note that, in contrast to zap_pmd_range(), there is no need to retry if
-we find a PUD leaf after we split the leaf or failed to zap it: there is
-no collapse that could move mapped PTEs into a PUD leaf, so such a leaf
-was installed by a concurrent fault.
+The firmware's _DSM READ function (2) is a stub. The mailbox VERSION
+field is written only by the EC response handler, after a command
+completes, after which it reads 0x0100 (UCSI 1.0). The mailbox is
+48 bytes with 16-byte MESSAGE_IN/MESSAGE_OUT fields, the UCSI 1.x
+layout, and _DSM function 5 is not implemented.
 
-Keep falling through after splitting a PUD leaf, so we would zap any
-page table that a split might install in the future.
+Add a DMI-specific read_version for this board that substitutes the
+version the firmware itself reports, UCSI 1.0, only when VERSION reads
+zero. A non-zero firmware version is used as is.
 
-This has medium urgency, as it can result in a use-after-free, but
-requires PUD mappings, such as device-dax or VFIO huge pfnmaps.
+The same firmware defect on the HP ZBook Fury G1i 16 was discussed in
+"[RFC PATCH] usb: typec: ucsi: acpi: bootstrap PPM on HP systems with
+empty _DSM func 2" [1]. The defect was reported to HP as case
+5166176673.
 
-Fixes: a00cc7d9dd93 ("mm, x86: add support for PUD-sized transparent hugepages")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Tested on an HP ZBook 8 G2i 14 with BIOS Y70 01.02.08, from a fresh
+boot where VERSION reads zero: three connectors register, the PD
+contract and alternate modes of a Thunderbolt dock are reported, and
+its DisplayPort output stays up across the PPM reset in ucsi_init().
+Dock unplug/replug and s2idle suspend/resume update the connector
+state without errors.
+
+Link: https://lore.kernel.org/linux-usb/f3M_fpjtt8FxDqGKcA84vqXmRbKzCBfpCrIK4-jCWvIscER51zkD8qD8FYpz75qZw51rMDRSkUyYlrBvLvdM8CGRY2l8TFVvr4MC1LdTzbc=@interstellar.eu/ [1]
+Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
+Cc: stable <stable@kernel.org>
+Cc: Francesco Orro <ncesco@interstellar.eu>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Ihor Urazov <z0rc3r@gmail.com>
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Reviewed-by: Huang Wei <huangwei@kylinos.cn>
+Link: https://patch.msgid.link/20261026-ucsi-hp-zbook-8-g2i-v1-1-91002e9ef073@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ sashal: adapted to the older ucsi_operations API by using a read() hook that patches the VERSION read instead of read_version(), and added the missing UCSI_VERSION_1_0 define. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/memory.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/usb/typec/ucsi/ucsi.h      |  1 +
+ drivers/usb/typec/ucsi/ucsi_acpi.c | 33 ++++++++++++++++++++++++++++++
+ 2 files changed, 34 insertions(+)
 
-diff --git a/mm/memory.c b/mm/memory.c
-index b794444db449f..60e07ab3306bc 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -2147,21 +2147,27 @@ static inline unsigned long zap_pud_range(struct mmu_gather *tlb,
- 				unsigned long addr, unsigned long end,
- 				struct zap_details *details)
- {
--	pud_t *pud;
-+	pud_t *pud, pudval;
- 	unsigned long next;
+diff --git a/drivers/usb/typec/ucsi/ucsi.h b/drivers/usb/typec/ucsi/ucsi.h
+index 16ead80d3a4e7..30cbc95adf40e 100644
+--- a/drivers/usb/typec/ucsi/ucsi.h
++++ b/drivers/usb/typec/ucsi/ucsi.h
+@@ -26,6 +26,7 @@ struct ucsi_connector;
+ #define UCSIv2_MESSAGE_OUT		272
  
- 	pud = pud_offset(p4d, addr);
- 	do {
- 		next = pud_addr_end(addr, end);
--		if (pud_trans_huge(*pud)) {
-+		pudval = pudp_get(pud);
-+		if (pud_trans_huge(pudval)) {
- 			if (next - addr != HPAGE_PUD_SIZE)
- 				split_huge_pud(vma, pud, addr);
- 			else if (zap_huge_pud(tlb, vma, pud, addr))
- 				goto next;
-+			pudval = pudp_get(pud);
- 			/* fall through */
- 		}
--		if (pud_none_or_clear_bad(pud))
-+		if (pud_none(pudval) || pud_trans_huge(pudval))
- 			continue;
-+		if (unlikely(pud_bad(pudval))) {
-+			pud_clear_bad(pud);
-+			continue;
-+		}
- 		next = zap_pmd_range(tlb, vma, pud, addr, next, details);
- next:
- 		cond_resched();
-
+ /* UCSI versions */
++#define UCSI_VERSION_1_0	0x0100
+ #define UCSI_VERSION_1_2	0x0120
+ #define UCSI_VERSION_2_0	0x0200
+ #define UCSI_VERSION_2_1	0x0210
+diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
+index eeb457ff255e4..47630be780ebb 100644
+--- a/drivers/usb/typec/ucsi/ucsi_acpi.c
++++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
+@@ -131,6 +131,32 @@ static const struct ucsi_operations ucsi_acer_ops = {
+ 	.async_write = ucsi_acpi_async_write
+ };
+ 
++static int ucsi_hp_read(struct ucsi *ucsi, unsigned int offset,
++			void *val, size_t val_len)
++{
++	struct ucsi_acpi *ua = ucsi_get_drvdata(ucsi);
++	u16 *version = val;
++	int ret;
++
++	ret = ucsi_acpi_read(ucsi, offset, val, val_len);
++	if (ret)
++		return ret;
++
++	/* Firmware fills in VERSION (1.0) only after the first command completes */
++	if (offset == UCSI_VERSION && val_len == sizeof(*version) && !*version) {
++		dev_warn(ua->dev, "UCSI version is zero, assuming 1.0\n");
++		*version = UCSI_VERSION_1_0;
++	}
++
++	return 0;
++}
++
++static const struct ucsi_operations ucsi_hp_ops = {
++	.read = ucsi_hp_read,
++	.sync_write = ucsi_acpi_sync_write,
++	.async_write = ucsi_acpi_async_write
++};
++
+ static int
+ ucsi_zenbook_read(struct ucsi *ucsi, unsigned int offset, void *val, size_t val_len)
+ {
+@@ -205,6 +231,13 @@ static const struct dmi_system_id ucsi_acpi_quirks[] = {
+ 		},
+ 		.driver_data = (void *)&ucsi_acer_ops,
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "8ED9"),
++		},
++		.driver_data = (void *)&ucsi_hp_ops,
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
 -- 
-2.56.1
+2.53.0
+
+
 
