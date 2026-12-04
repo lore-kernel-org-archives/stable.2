@@ -1,86 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356042;
-	b=0zeRqJf59h5pyFETU165A9OSt3c3yI/etxhho4aQydd6/TFzCGn50lfEKkqxgsZY2tXH
-	 BHC5Bc+Q5fPbvn9YIqxLGanT/jZkiUicNp+4tQNijB5CZ2x/f56AfTZGtfYxNXZKKbSw9
-	 td6/3TuyP1GxeF2TX6jhz30oW57pKqIgsn+VJrLGfMeqAxpzMQA82JzXeR0ACXfJpplmw
-	 lqFysW18JOJ9BtcS4xI7w87Fyavr0YWUHcaEXQHH/rdQ+SBi+xQxkDRwp1tTs4EPs5KYG
-	 +gmIMv85eGfqtUG2ehtB1oNDodkEYUeqE3pUQnE3YhQjfX2b4Gkogan5hwmRfoqePEQ==
+	t=1796356139;
+	b=yF4Fn6Vx6PLnGWsSTJurwI/Qnh6SkuPhXKxKwi+4oqNNmrPSSugR4jT+4O1Us/YlPbtp
+	 kUA8KmiFGxS1OZTF6ylXiMniGq1q0HnasVc/JWp3AUPx6W2R4Kvo+bmVPGp39x5vb9OUz
+	 5l9nay5otFoFKRRlJwAvDB7vYci0kUBH0iOJlT7A0hHNdYoD3uMgYXSD10D7T17R5LYGs
+	 iM8YvqsIQloQuPrYm4o0rEnBbWkFZ+e4flkb4spNKwpDVVwTKJmmNsV+ZE1BRhlnYAW3H
+	 gX5XsWoEiZmWTCYKtQ68HuyZEN4WdamnLMXEp36KoEu9eZMeBy4Xxj1KN0zbKagPBYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356042;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=FVQvswNufgqA4zdjK4MUQOhuTQhNt6VMjJA1hQUmZjY=;
-	b=qqWuEwjaDyZL9HP/hHLhhLjPYvFD4RIo/geU+a2zgB4Si/8GO60BPgbSPdxozVdgnPF+
-	 hZrxHPMleZ0iFkclHCp36oKVxKQWS2sCfZbYgQorCJTQ0bjLTG4BrCGJM9jFXobo/D9vV
-	 u+1wfuXh6TnJauW4WbKUqpdCU9C+X90UHo3KERLjkn1xRetvlK7YgMdMrkpRp/08VYhLe
-	 EZxltKwaNqlj8GNTz7YP1oAOq2cPH9pyyE9HKjt0SELQCUomL2yPDEgtpbcI7KMDjgRXL
-	 owruEcQYvx314tQ7M8ShGZl02HPzH9gMMCy1Ia2pRv/YGHEvH/RMeJ6nh2HMm7+GmGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356139;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=say6faP8vjlmAFWhYq9QfgM838KajBM2clNiOnWWdZc=;
+	b=Pe8R19kaIj+UOjIG1SHwDZyJPhhGQVNUsbmIf4bRlwsqqxdHBnW7YwUTat0beyM7au48
+	 v40Gu6nBcPZsZ83Kyxj5qPoMG6mimrpRZwKpT63zZ9ZtKscTK7DDvuqodenbxE305GT/4
+	 lllkU+5hpqlZ9n8rSl4NiXosQecXsHo0p5fduzADqlVabBn+l9/xLe8e14uNeLHMdBTty
+	 5hv6jDticv6N3RIqtouVE06+woOt1Ug7LJg80OSR28vSPb7BQmr/92qlTRQTc8xsRGCXd
+	 t8nosibn/POLykEiTjeK2WtPoi6BV3PgZULzGphRUJvV3+qizqjyEer+HsVPoYbeeEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PmbzpIxA;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IUx/G+b7";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32767606A32C;
-	Fri,  4 Dec 2026 03:47:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32767606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0133F606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:48:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PmbzpIxA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796356042; x=1827892042;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=XTwrfx58+TYaIcn0SUEJEeiw7bExRmr3sdITu9FHQmg=;
-  b=PmbzpIxAX7Q0yjNP3fbVq3bo0KGAo6fa4+aocLCFANvuyxDBHXlf8QGv
-   w87MC/5vJ09tM1G2+/2t/5m9k+sCVrELue06OJD8y3G77c/0kpDqwbmQs
-   vjlmpXXK6oU8EGUiokPnVsUps/ai9zNFKbdDfFyfPO9PzoT3QGVyCqnjx
-   +FgzM/CMypjyruIComfYMd5NcfuSowBwOhd8SFdgyrSBcYocezQsvlKrS
-   pTQyzwoTB+kPy0W/X5EStNM6KsSB+oGJ6MG7fQxutWXD6A4jCUhRopqaB
-   XF+X8Y1xCqJRShQ4xODPM90QQkfkJPxJdgAz3dJ23p8sRGmkBmZzeT+mv
-   A==;
-X-CSE-ConnectionGUID: +TzEfXC9R1SZrzeTV9a+BQ==
-X-CSE-MsgGUID: iV4Hiwf2Q3ekIP8Ot1oHkQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="10686"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="10686"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 19:47:21 -0800
-X-CSE-ConnectionGUID: hYCjS001T0qRciulYKQJ2A==
-X-CSE-MsgGUID: Wlc4ioVXREueERcXi8LFaw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14045642"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa005.fm.intel.com with ESMTP; 03 Dec 2026 19:47:17 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZKGP-00000001j03-28BJ;
-	Fri, 04 Dec 2026 03:47:13 +0000
-Date: Fri, 4 Dec 2026 11:46:40 +0800
-From: kernel test robot <lkp@intel.com>
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-	pabeni@redhat.com, alibuda@linux.alibaba.com,
-	dust.li@linux.alibaba.com, sidraya@linux.ibm.com
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org,
-	tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
-	netdev@vger.kernel.org, linux-s390@vger.kernel.org,
-	linux-rdma@vger.kernel.org, stable@vger.kernel.org,
-	Mahanta Jambigi <mjambigi@linux.ibm.com>
-Subject: Re: [PATCH net] net/smc: unmap the sg table when a DMA map coalesces
- entries
-Message-ID: <20261204113916.iaJ6lBor-lkp@intel.com>
-References: <20261203125008.2061833-1-mjambigi@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUx/G+b7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E4451F000C2;
+	Fri,  4 Dec 2026 03:48:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796356138;
+	bh=say6faP8vjlmAFWhYq9QfgM838KajBM2clNiOnWWdZc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=IUx/G+b7AA6tIHGgniEh7Y6vld+X0IeHY/MIYbWI9fqh7V6v7akOzv/4eJt8LYYQy
+	 2Cj6HbFSWQ7L7oJzNu43cd5+px08PLPNMEdZsQ1vl1tH9KvwIN+h2tM3n3hITTlFZq
+	 C5hAFbuvC9EE5W66StRDcQIxiSfns49a/1vM7LR9POGthKCQEnBeXpvbf5JZqIa1EJ
+	 YTXSazzOGYwG24VkeNRJmliG6n7dnUGIA224RmFSHMKw6NKtijXSBEcKEsa6f7E3g7
+	 mwhJuO/9WWkISQfzkDy9vHbnq81/ugD9YzcZOtIAfCkNeleZFVSxeNouiz5MFmZIp+
+	 DqIF/o0C8x79w==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Zi Yan <ziy@nvidia.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Ye Liu <ye.liu@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ye Liu <liuye@kylinos.cn>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] mm/huge_memory: prevent losing PG_waiters in __split_folio_to_order()
+Date: Thu,  3 Dec 2026 22:48:56 -0500
+Message-ID: <20261204034828.2496862-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120214-jolt-buffalo-cdb4@gregkh>
+References: <2026120214-jolt-buffalo-cdb4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,116 +63,200 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203125008.2061833-1-mjambigi@linux.ibm.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Mahanta,
+From: Zi Yan <ziy@nvidia.com>
 
-kernel test robot noticed the following build warnings:
+[ Upstream commit 7183af7f01c839ecef87840a90c0d8c5843f37d7 ]
 
-[auto build test WARNING on net/main]
+__split_folio_to_order() calls prep_compound_page() on each new head page
+to create a compound page after clear_compound_head(). prep_compound_page()
+uses non atomic __SetPageHead(). It is mostly OK, since the folio is locked
+and frozen and no one else is supposed to modify the folio's flags.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Mahanta-Jambigi/net-smc-unmap-the-sg-table-when-a-DMA-map-coalesces-entries/20261203-135008
-base:   net/main
-patch link:    https://lore.kernel.org/r/20261203125008.2061833-1-mjambigi%40linux.ibm.com
-patch subject: [PATCH net] net/smc: unmap the sg table when a DMA map coalesces entries
-config: s390-defconfig (https://download.01.org/0day-ci/archive/20261204/20261204113916.iaJ6lBor-lkp@intel.com/config)
-compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204113916.iaJ6lBor-lkp@intel.com/reproduce)
+However, code calling migration_entry_wait() can reach the folio by PFN,
+then access its flags. It is because softleaf_entry_wait_on_locked() used
+by migration_entry_wait() sets PG_waiters concurrently without taking a
+reference and the frozen refcount during split cannot block it. Meanwhile,
+__SetPageHead() does a plain read and write, so PG_waiters atomically set
+by softleaf_entry_wait_on_locked() will be lost if the set happens after
+__SetPageHead()'s read and before its write.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261204113916.iaJ6lBor-lkp@intel.com/
+One example code interleaving:
 
-All warnings (new ones prefixed by >>):
+CPU0: __split_folio_to_order(new_order>0)  CPU1: do_swap_page()
 
->> net/smc/smc_core.c:2254:1: warning: unused label 'free_table' [-Wunused-label]
-    2254 | free_table:
-         | ^~~~~~~~~~~
-   1 warning generated.
+1. clear_compound_head(new_head)
+   new_head->compound_info = 0
+   (page_folio(new_head) == new_head now)
 
+                                           2. migration_entry_wait()
+                                             softleaf_to_folio(entry)
+                                             page_folio() -> new_head
+                                             (not the old head any more)
 
-vim +/free_table +2254 net/smc/smc_core.c
+3. prep_compound_page(new_head, new_order)
+     __SetPageHead(new_head)
+       tmp = new_head->flags.f  <-- load; PG_waiters == 0 in tmp
 
-952310ccf2d8619 Ursula Braun    2017-01-09  2183  
-b8d199451c99b37 Wen Gu          2022-07-14  2184  /* map an buf to a link */
-b9247544c1bccfe Karsten Graul   2020-04-29  2185  static int smcr_buf_map_link(struct smc_buf_desc *buf_desc, bool is_rmb,
-b9247544c1bccfe Karsten Graul   2020-04-29  2186  			     struct smc_link *lnk)
-cd6851f30386e5e Ursula Braun    2017-01-09  2187  {
-b8d199451c99b37 Wen Gu          2022-07-14  2188  	int rc, i, nents, offset, buf_size, size, access_flags;
-b8d199451c99b37 Wen Gu          2022-07-14  2189  	struct scatterlist *sg;
-b8d199451c99b37 Wen Gu          2022-07-14  2190  	void *buf;
-cd6851f30386e5e Ursula Braun    2017-01-09  2191  
-b9247544c1bccfe Karsten Graul   2020-04-29  2192  	if (buf_desc->is_map_ib[lnk->link_idx])
-b9247544c1bccfe Karsten Graul   2020-04-29  2193  		return 0;
-a3fe3d01bd0d7cd Ursula Braun    2017-07-28  2194  
-b8d199451c99b37 Wen Gu          2022-07-14  2195  	if (buf_desc->is_vm) {
-b8d199451c99b37 Wen Gu          2022-07-14  2196  		buf = buf_desc->cpu_addr;
-b8d199451c99b37 Wen Gu          2022-07-14  2197  		buf_size = buf_desc->len;
-b8d199451c99b37 Wen Gu          2022-07-14  2198  		offset = offset_in_page(buf_desc->cpu_addr);
-b8d199451c99b37 Wen Gu          2022-07-14  2199  		nents = PAGE_ALIGN(buf_size + offset) / PAGE_SIZE;
-b8d199451c99b37 Wen Gu          2022-07-14  2200  	} else {
-b8d199451c99b37 Wen Gu          2022-07-14  2201  		nents = 1;
-b8d199451c99b37 Wen Gu          2022-07-14  2202  	}
-b8d199451c99b37 Wen Gu          2022-07-14  2203  
-b8d199451c99b37 Wen Gu          2022-07-14  2204  	rc = sg_alloc_table(&buf_desc->sgt[lnk->link_idx], nents, GFP_KERNEL);
-b9247544c1bccfe Karsten Graul   2020-04-29  2205  	if (rc)
-b9247544c1bccfe Karsten Graul   2020-04-29  2206  		return rc;
-b8d199451c99b37 Wen Gu          2022-07-14  2207  
-b8d199451c99b37 Wen Gu          2022-07-14  2208  	if (buf_desc->is_vm) {
-b8d199451c99b37 Wen Gu          2022-07-14  2209  		/* virtually contiguous buffer */
-b8d199451c99b37 Wen Gu          2022-07-14  2210  		for_each_sg(buf_desc->sgt[lnk->link_idx].sgl, sg, nents, i) {
-b8d199451c99b37 Wen Gu          2022-07-14  2211  			size = min_t(int, PAGE_SIZE - offset, buf_size);
-b8d199451c99b37 Wen Gu          2022-07-14  2212  			sg_set_page(sg, vmalloc_to_page(buf), size, offset);
-10bc9761d12e440 Dan Carpenter   2025-01-08  2213  			buf += size;
-b8d199451c99b37 Wen Gu          2022-07-14  2214  			buf_size -= size;
-b8d199451c99b37 Wen Gu          2022-07-14  2215  			offset = 0;
-b8d199451c99b37 Wen Gu          2022-07-14  2216  		}
-b8d199451c99b37 Wen Gu          2022-07-14  2217  	} else {
-b8d199451c99b37 Wen Gu          2022-07-14  2218  		/* physically contiguous buffer */
-387707fdf48697c Karsten Graul   2020-04-29  2219  		sg_set_buf(buf_desc->sgt[lnk->link_idx].sgl,
-b9247544c1bccfe Karsten Graul   2020-04-29  2220  			   buf_desc->cpu_addr, buf_desc->len);
-b8d199451c99b37 Wen Gu          2022-07-14  2221  	}
-a3fe3d01bd0d7cd Ursula Braun    2017-07-28  2222  
-3e034725c0d8143 Ursula Braun    2017-07-28  2223  	/* map sg table to DMA address */
-387707fdf48697c Karsten Graul   2020-04-29  2224  	rc = smc_ib_buf_map_sg(lnk, buf_desc,
-b33982c3a6838d1 Ursula Braun    2017-07-28  2225  			       is_rmb ? DMA_FROM_DEVICE : DMA_TO_DEVICE);
-3e034725c0d8143 Ursula Braun    2017-07-28  2226  	/* SMC protocol depends on mapping to one DMA address only */
-b8d199451c99b37 Wen Gu          2022-07-14  2227  	if (rc != nents) {
-b9247544c1bccfe Karsten Graul   2020-04-29  2228  		rc = -EAGAIN;
-489cce6c25f0fab Mahanta Jambigi 2026-12-03  2229  		goto buf_unmap;
-cd6851f30386e5e Ursula Braun    2017-01-09  2230  	}
-3e034725c0d8143 Ursula Braun    2017-07-28  2231  
-0ef69e788411cba Guangguan Wang  2022-07-14  2232  	buf_desc->is_dma_need_sync |=
-0ef69e788411cba Guangguan Wang  2022-07-14  2233  		smc_ib_is_sg_need_sync(lnk, buf_desc) << lnk->link_idx;
-0ef69e788411cba Guangguan Wang  2022-07-14  2234  
-b8d199451c99b37 Wen Gu          2022-07-14  2235  	if (is_rmb || buf_desc->is_vm) {
-b8d199451c99b37 Wen Gu          2022-07-14  2236  		/* create a new memory region for the RMB or vzalloced sndbuf */
-b8d199451c99b37 Wen Gu          2022-07-14  2237  		access_flags = is_rmb ?
-b8d199451c99b37 Wen Gu          2022-07-14  2238  			       IB_ACCESS_REMOTE_WRITE | IB_ACCESS_LOCAL_WRITE :
-b8d199451c99b37 Wen Gu          2022-07-14  2239  			       IB_ACCESS_LOCAL_WRITE;
-b8d199451c99b37 Wen Gu          2022-07-14  2240  
-b8d199451c99b37 Wen Gu          2022-07-14  2241  		rc = smc_ib_get_memory_region(lnk->roce_pd, access_flags,
-387707fdf48697c Karsten Graul   2020-04-29  2242  					      buf_desc, lnk->link_idx);
-b9247544c1bccfe Karsten Graul   2020-04-29  2243  		if (rc)
-b9247544c1bccfe Karsten Graul   2020-04-29  2244  			goto buf_unmap;
-b8d199451c99b37 Wen Gu          2022-07-14  2245  		smc_ib_sync_sg_for_device(lnk, buf_desc,
-b8d199451c99b37 Wen Gu          2022-07-14  2246  					  is_rmb ? DMA_FROM_DEVICE : DMA_TO_DEVICE);
-b33982c3a6838d1 Ursula Braun    2017-07-28  2247  	}
-b9247544c1bccfe Karsten Graul   2020-04-29  2248  	buf_desc->is_map_ib[lnk->link_idx] = true;
-b9247544c1bccfe Karsten Graul   2020-04-29  2249  	return 0;
-b9247544c1bccfe Karsten Graul   2020-04-29  2250  
-b9247544c1bccfe Karsten Graul   2020-04-29  2251  buf_unmap:
-b9247544c1bccfe Karsten Graul   2020-04-29  2252  	smc_ib_buf_unmap_sg(lnk, buf_desc,
-b9247544c1bccfe Karsten Graul   2020-04-29  2253  			    is_rmb ? DMA_FROM_DEVICE : DMA_TO_DEVICE);
-b9247544c1bccfe Karsten Graul   2020-04-29 @2254  free_table:
-b9247544c1bccfe Karsten Graul   2020-04-29  2255  	sg_free_table(&buf_desc->sgt[lnk->link_idx]);
-b9247544c1bccfe Karsten Graul   2020-04-29  2256  	return rc;
-897e1c245773d93 Ursula Braun    2017-07-28  2257  }
-b33982c3a6838d1 Ursula Braun    2017-07-28  2258  
+                                           4. folio_set_waiters(new_head)
+                                             set_bit(PG_waiters, &flags.f)
+                                             enqueue on waitqueue, sleep
 
+5.     new_head->flags.f = tmp | (1UL << PG_head)
+       <-- store; overwrites step 4, PG_waiters == 0 again
+
+Later, folio_unlock(new_folio) sees no PG_waiters, skips folio_wake_bit(),
+and CPU1 can remain blocked indefinitely.
+
+Fix it by setting PG_head along with other flags in new_folio->flags before
+smp_wmb() and clear_compound_head(). The remaining compound page metadata
+is set after clear_compound_head(). In that way, after
+clear_compound_head() makes new_folio visible, nothing overwrites the
+PG_waiters from softleaf_entry_wait_on_locked() by modifying
+new_folio->flags non-atomically.
+
+While at it, use data_race() to suppress the KCSAN issue reported by Ye
+Liu's patch (the second Closes) on reading folio->flags in
+__split_folio_to_order().
+
+Suggested-by: Kiryl Shutsemau <kas@kernel.org>
+Reported-by: David Hildenbrand <david@kernel.org>
+Closes: https://lore.kernel.org/all/DMHE8BEEER1H.2BIY52NXATPIA@nvidia.com/
+Reported-by: Ye Liu <ye.liu@linux.dev>
+Closes: https://lore.kernel.org/all/20261029-data_race_huge_mem-v1-1-112e331291c1@linux.dev/
+Fixes: c010d47f107f6 ("mm: thp: split huge page to any lower order pages")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Reviewed-by: Ye Liu <liuye@kylinos.cn>
+Link: https://patch.msgid.link/20261110-fix-split_folio_to_order-race-v4-1-cc5042f33408@nvidia.com
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Dropped the PG_dropbehind mask line absent from this tree and adapted prep_compound_tail() to its two-argument form, with the __prep_compound_page() declaration placed at a different spot in mm/internal.h. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ mm/huge_memory.c | 32 ++++++++++++++++++++++++++++----
+ mm/internal.h    |  2 ++
+ mm/page_alloc.c  | 17 +++++++++++++++--
+ 3 files changed, 45 insertions(+), 6 deletions(-)
+
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 52b8c33859ace..371816a68a28a 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -3493,6 +3493,7 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
+ 		 * Don't pass it around before clear_compound_head().
+ 		 */
+ 		struct folio *new_folio = (struct folio *)new_head;
++		memdesc_flags_t new_flags;
+ 
+ 		VM_BUG_ON_PAGE(atomic_read(&new_folio->_mapcount) != -1, new_head);
+ 
+@@ -3509,8 +3510,15 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
+ 		 * unreferenced sub-pages of an anonymous THP: we can simply drop
+ 		 * PG_anon_exclusive (-> PG_mappedtodisk) for these here.
+ 		 */
+-		new_folio->flags.f &= ~PAGE_FLAGS_CHECK_AT_PREP;
+-		new_folio->flags.f |= (folio->flags.f &
++		new_flags.f = new_folio->flags.f & ~PAGE_FLAGS_CHECK_AT_PREP;
++		/*
++		 * data_race() is used because folio->flags is only read here,
++		 * but a reference-less writer can still write to it, e.g.,
++		 * PG_waiters update from softleaf_entry_wait_on_locked().
++		 * The flag is not transferred to new_flags as it is
++		 * folio specific, so it is not lost.
++		 */
++		new_flags.f |= data_race(folio->flags.f) &
+ 				((1L << PG_referenced) |
+ 				 (1L << PG_swapbacked) |
+ 				 (1L << PG_swapcache) |
+@@ -3527,7 +3535,19 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
+ 				 (1L << PG_arch_3) |
+ #endif
+ 				 (1L << PG_dirty) |
+-				 LRU_GEN_MASK | LRU_REFS_MASK));
++				 LRU_GEN_MASK | LRU_REFS_MASK);
++
++		/*
++		 * Set PG_head before smp_wmb() and clear_compound_head().
++		 * After clear_compound_head() marks new_head as a folio of its
++		 * own, new_head->flags must not be modified by plain RMWs.
++		 * A plain RMW can cause a loss of atomic PG_* updates from
++		 * a reference-less writer, e.g., setting PG_waiters via
++		 * softleaf_entry_wait_on_locked().
++		 */
++		if (new_order)
++			new_flags.f |= 1L << PG_head;
++		WRITE_ONCE(new_folio->flags.f, new_flags.f);
+ 
+ 		new_folio->mapping = folio->mapping;
+ 		new_folio->index = folio->index + i;
+@@ -3555,7 +3575,11 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
+ 		 */
+ 		clear_compound_head(new_head);
+ 		if (new_order) {
+-			prep_compound_page(new_head, new_order);
++			/*
++			 * PG_head is set above, so only set up the remaining
++			 * metadata on head page and tail pages.
++			 */
++			__prep_compound_page(new_head, new_order);
+ 			folio_set_large_rmappable(new_folio);
+ 		}
+ 
+diff --git a/mm/internal.h b/mm/internal.h
+index f70b3264c971c..998057064acc8 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -900,6 +900,8 @@ void memmap_init_range(unsigned long, int, unsigned long, unsigned long,
+ 		unsigned long, enum meminit_context, struct vmem_altmap *, int,
+ 		bool);
+ 
++void __prep_compound_page(struct page *page, unsigned int order);
++
+ #if defined CONFIG_COMPACTION || defined CONFIG_CMA
+ 
+ /*
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 9c4d5650f47d0..e280185877805 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -739,18 +739,31 @@ static inline bool pcp_allowed_order(unsigned int order)
+  * This usage means that zero-order pages may not be compound.
+  */
+ 
+-void prep_compound_page(struct page *page, unsigned int order)
++/*
++ * Set up the metadata on head page and tail pages.
++ * Caller must set PG_head before this.
++ */
++void __prep_compound_page(struct page *page, unsigned int order)
+ {
+ 	int i;
+ 	int nr_pages = 1 << order;
+ 
+-	__SetPageHead(page);
+ 	for (i = 1; i < nr_pages; i++)
+ 		prep_compound_tail(page, i);
+ 
+ 	prep_compound_head(page, order);
+ }
+ 
++/*
++ * PG_head is set non-atomically. It should be used when no one else can modify
++ * @page's flags.
++ */
++void prep_compound_page(struct page *page, unsigned int order)
++{
++	__SetPageHead(page);
++	__prep_compound_page(page, order);
++}
++
+ static inline void set_buddy_order(struct page *page, unsigned int order)
+ {
+ 	set_page_private(page, order);
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
+
