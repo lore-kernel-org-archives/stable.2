@@ -1,59 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342779;
-	b=GGhD7oeDkjolif2llkrVaXvAa9Ft0G3zu3jz8X/+az94NmZZuk/4PlsCKmD+qPMiaxu6
-	 js+f5VbgBZjNP7IVmU/9UyzpAPUCdcF4A4E4vJj6KfR6O/oPMg9wAgPXt4jPF1lrD3f8Q
-	 panDIdqT6RONPX96md5HJYQXgmXnzG85et6UY3sBfCwpZkadRLKGo5thKJO4HIWjBspFF
-	 AKqu7njLqEVOfBdoqinsDxWwOwrehmaMlsysYpmZeKIfR52OO4SjJqNYXyAvytjEJcXdI
-	 lR4q+rSAO85zgQp/HpSPRMY7SZLZbHbp1L486etFPkHtpEw1dRY27WnmClxLRDc+vHw==
+	t=1796342860;
+	b=yMPHbuQFENq+Y3FQrZuGODUJGB8eXvc5lScPR9kQM8ItkaJml2JqduiERDJlEXvKf5oA
+	 HJSs9InNlEv9k2dYou+M3CAhgenAXblk3FMkUgctGyrpWnTFS0E4oAxLJ95OTEq8LO8Ox
+	 10CSVh313B+njlRA9s7knpB3wwKNzjHws1t2jw2WRP+DuPSTIEpMaL8eHpdjMJHU6elrJ
+	 fnhsgoQx9StCPE+0i2EwTWwotyIGR3MRD0JpIgS3SokI2wgiBySlgkpzX4gfr/QM8I8AC
+	 DXxWNFVjQBY/9h5YZiNO8at9QJLiiMPFA9uslIoLhk+XCEor2oUdRX+vxPQEVh+g+Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342779;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=mVvVkhTgPIxPs0RbO0jZpSvgLplszx3RMritVau9WGQ=;
-	b=3TR9FOGhmfvRGwL5/z4jvjH2t1lT8sg+xUUNmTWUsC1qjpwK7Xprxh7cgCjQd63iTgWK
-	 OvwbccN3lIr0BjH0NBhuYBAcfwvM1iF+oGhr+7qGBdY52fhZ81zhyH8Rve16IlwcnOFB1
-	 XUArOwNNKUjAhkvCWQYCG9ZQ/aKwfj8fDHTqVwS/9K04Wxl0tDnkETUCU836J7YB+Vyc2
-	 ebAPfRe2LU7tVVNVMFwgAT4CrhKw9Yw1l7fmljWmSmUIlZvtrdx+/kEqPnS/O8akThZ4Y
-	 DEP1e50y2X/mADLVYl7idtPgom3a0qhcOC81Q57YmsL+yJIGxKeJAIC82nyMSIrBL1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342860;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=28ilEJ6EiwvZfl/Dn7LM1SblTqajCePEcfmpxLV0Ou8=;
+	b=yHkGuQDhubyK/K/QzmuwVfctHwa2vbSCmwLsg1RNMCmd73jc7/X/wpUJdFgqE4mlv6SA
+	 pK1zrPGmFCR7SA7ZpUHk1OWMMFejit/8UWGL6eo8C/K5tPVUvamFMqB7xiWDGbT882w9D
+	 pRaZATPC5jHbz3DjLcVRmRSlMEhMD0yukaZHfTCkGmBKE+SUbioMB/vQwGkkqQ4fwDQL1
+	 /2M2DMthTH9CfUFqI2eESevq5yNi61AEQ3nTzc7Z6VUkAJhBuEO1M3VxMzEuQIUACz0Vl
+	 xveZLZOSTDRyeb+uXQ8vkZhP/q871TgzSnU5Ek3jDsUgj4YlDe7gl4+7p9vATrjFb7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mDsUFhVP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=AMfnWGZR;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E61606A330;
-	Fri,  4 Dec 2026 00:06:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA8A606A322;
+	Fri,  4 Dec 2026 00:07:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DA8A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mDsUFhVP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D96E1F000C2;
-	Fri,  4 Dec 2026 00:06:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796342779;
-	bh=mVvVkhTgPIxPs0RbO0jZpSvgLplszx3RMritVau9WGQ=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=mDsUFhVPkANiKsp6Jemru/tmS+OsLvoUE5USVKnjn5uQlXZmj/i6GCy0ykKaYWhHM
-	 fwcV++tbai9ryM26dXQy1N6YUu904kNRn/WG/N8ZIbLR7RNyAmiyA2V8UvSK/Q9nwy
-	 aOecVVr21q9omWtLHanbM6qRytwhAesG8AbSgvw8=
-Date: Thu, 03 Dec 2026 16:06:18 -0800
-To: mm-commits@vger.kernel.org,will@kernel.org,vivek.kasireddy@intel.com,
-	vbabka@kernel.org,svens@linux.ibm.com,surenb@google.com,
-	stable@vger.kernel.org,skhan@linuxfoundation.org,rppt@kernel.org,
-	riel@surriel.com,rdunlap@infradead.org,peterz@infradead.org,
-	peterx@redhat.com,osalvador@kernel.org,npiggin@gmail.com,
-	nao.horiguchi@gmail.com,muchun.song@linux.dev,mhocko@suse.com,
-	mgorman@suse.de,ljs@kernel.org,linmiaohe@huawei.com,liam@infradead.org,
-	leitao@debian.org,kraxel@redhat.com,josef@toxicpanda.com,jgg@ziepe.ca,
-	hughd@google.com,hca@linux.ibm.com,gor@linux.ibm.com,corbet@lwn.net,
-	borntraeger@linux.ibm.com,baolin.wang@linux.alibaba.com,arnd@arndb.de,
-	apw@canonical.com,aneesh.kumar@kernel.org,airlied@redhat.com,
-	agordeev@linux.ibm.com,david@kernel.org,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <68dcdfbc-2755-437f-bf58-d175b1740afd@kernel.org>
-References: <68dcdfbc-2755-437f-bf58-d175b1740afd@kernel.org>
-Subject: [folded-merged] mm-hugetlb-serialize-page-cache-allocations-with-truncation-fix.patch removed from -mm tree
-Message-Id: <20261204000619.4D96E1F000C2@smtp.kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=AMfnWGZR
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jgWyz0tMjzlfvqM;
+	Fri,  4 Dec 2026 00:07:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796342855; x=1798934856; bh=28ilEJ6EiwvZfl/Dn7LM1Sbl
+	TqajCePEcfmpxLV0Ou8=; b=AMfnWGZR7zaSu6MxuJVJ9flfo0UsbPhLeTzsnrwC
+	SsxqkiIJxa9xH8VwGD6EFfjza349VzJYfr1fH25yjzzz7y8mwyvl5djCo4VylMkP
+	DFFJkPhThskr1hbmNf1/3wd3tA5I9kGZtgqrCQ6lbNzz1TtdO8sm2nsVMocZa5qN
+	bxb8HIJyqqgczKekTF+IsTpYS8kBRJ9oOVdYxj3qKrqqVKa5PKsKydVGT32p2DNt
+	P1HTKaOBKPpX++mrAqjRg09/HKozulXt/2V7Ex6gE7oQgQ/XrEF4SWf9Civy2A1N
+	VpNHkimQUMmbbtB/3A3qQ3DhDX6R6/PTbuEpMJVquZ2JJQ==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id QZUfaOByW50w; Fri,  4 Dec 2026 00:07:35 +0000 (UTC)
+Received: from [100.80.227.187] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jgWyt6twKzlfvqK;
+	Fri,  4 Dec 2026 00:07:34 +0000 (UTC)
+Message-ID: <9388782a-ac9b-48ab-ae76-095e4cb888cc@acm.org>
+Date: Thu, 3 Dec 2026 16:07:34 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,119 +69,113 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] scsi: core: Protect host_busy reads against tag set
+ teardown
+To: Shuo Qin <23159100078@stu.xidian.edu.cn>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, linux-scsi@vger.kernel.org,
+ Ming Lei <tom.leiming@gmail.com>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
+ Cheng Wen <wencheng@xidian.edu.cn>,
+ XinCheng Wang <26031212453@stu.xidian.edu.cn>
+References: <20261202120443.15341-1-23159100078@stu.xidian.edu.cn>
+ <b47251c7-dcc1-41c4-81b0-db03f5e2fcc1@acm.org>
+ <20261203024144.22289-1-23159100078@stu.xidian.edu.cn>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261203024144.22289-1-23159100078@stu.xidian.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+
+On 12/2/26 6:41 PM, Shuo Qin wrote:
+>> ... adding a kref_get() call before scsi_remove_host() and a kref_put()
+>> call after shost_busy has been removed?
+> 
+> I scoped the tag-set reference to show_host_busy() so that each read
+> pins the tag set only while it walks the busy requests.
+> 
+> If you mean taking an extra tag-set reference before
+> scsi_remove_host() and dropping it after host_busy is removed,
+> scsi_remove_host() would wait indefinitely with the current ordering.
+> It waits for tagset_freed before unregistering shost_dev, so it
+> cannot reach the point where host_busy is removed while that reference
+> is held.
+> 
+> Did you have in mind removing host_busy and waiting for any active
+> callbacks to finish before dropping the host's tag-set reference?
+> I can rework the patch that way if that's what you had in mind.
+My concern is about the maintenance burden that would be introduced by
+introducing per-sysfs attribute kref_get() and kref_put() calls.
+
+Has something like the untested patch below been considered?
+
+Thanks,
+
+Bart.
 
 
-The quilt patch titled
-     Subject: fixup: mm/hugetlb: serialize page-cache allocations with truncation
-has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-serialize-page-cache-allocations-with-truncation-fix.patch
+Subject: [PATCH] scsi: core: Free the tag set after unregistering shost_dev
 
-This patch was dropped because it was folded into mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
+scsi_remove_host() drops shost->tagset_refcnt and waits for
+shost->tagset_freed before unregistering shost->shost_dev. While
+shost_dev is still registered, userspace can read the host_busy sysfs
+attribute and invoke show_host_busy() -> scsi_host_busy() ->
+blk_mq_tagset_busy_iter() concurrently with blk_mq_free_tag_set().
+Because blk_mq_free_tag_set() frees set->tags before clearing it (and
+without SRCU deferral for the pointer array), a concurrent host_busy
+read can trigger a use-after-free.
 
-------------------------------------------------------
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: fixup: mm/hugetlb: serialize page-cache allocations with truncation
-Date: Thu, 19 Nov 2026 17:57:41 +0100
+Move the kref_put(&shost->tagset_refcnt, scsi_mq_free_tags) and
+wait_for_completion(&shost->tagset_freed) calls to the end of
+scsi_remove_host(), after transport_unregister_device(),
+device_unregister(&shost->shost_dev), and
+device_del(&shost->shost_gendev). This matches the reverse order of
+scsi_add_host_with_dma() (and its error unwind path), guarantees that
+kernfs has drained all active host sysfs callbacks before the tag set
+is freed, and keeps tag-set teardown inside scsi_remove_host() before
+it returns so .exit_cmd_priv implementations can still access host
+resources.
 
-Update documented locking order in mm/rmap.c.
+Fixes: 8fe4ce5836e9 ("scsi: core: Fix a use-after-free")
+Cc: stable@vger.kernel.org
+---
+  drivers/scsi/hosts.c | 19 ++++++++++---------
+  1 file changed, 10 insertions(+), 9 deletions(-)
 
-Link: https://patch.msgid.link/68dcdfbc-2755-437f-bf58-d175b1740afd@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Mel Gorman <mgorman@suse.de>
-Cc: Andy Whitcroft <apw@canonical.com>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Rik van Riel <riel@surriel.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
-Cc: Dave Airlie <airlied@redhat.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Breno Leitao <leitao@debian.org>
-Cc: Will Deacon <will@kernel.org>
-Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Heiko Carstens <hca@linux.ibm.com>
-Cc: Vasily Gorbik <gor@linux.ibm.com>
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
-Cc: Sven Schnelle <svens@linux.ibm.com>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: <stable@vger.kernel.org>
+diff --git a/drivers/scsi/hosts.c b/drivers/scsi/hosts.c
+--- a/drivers/scsi/hosts.c
++++ b/drivers/scsi/hosts.c
+@@ -184,15 +184,6 @@ void scsi_remove_host(struct Scsi_Host *shost)
+  	scsi_proc_host_rm(shost);
+  	scsi_proc_hostdir_rm(shost->hostt);
 
- mm/rmap.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
---- a/mm/rmap.c~mm-hugetlb-serialize-page-cache-allocations-with-truncation-fix
-+++ a/mm/rmap.c
-@@ -48,8 +48,9 @@
-  * hugetlbfs PageHuge() take locks in this order:
-  *   hugetlb_fault_mutex (hugetlbfs specific page fault mutex)
-  *     vma_lock (hugetlb specific lock for pmd_sharing)
-- *       mapping->i_mmap_rwsem (also used for hugetlb pmd sharing)
-- *         folio_lock
-+ *       mapping->invalidate_lock (when allocating page cache folios)
-+ *         mapping->i_mmap_rwsem (also used for hugetlb pmd sharing)
-+ *           folio_lock
-  */
- 
- #include <linux/mm.h>
-_
-
-Patches currently in -mm which might be from david@kernel.org are
-
-mm-mprotect-dont-skip-uffd-marker-install-when-racing-with-pte-table-reclaim.patch
-mm-userfaultfd-prevent-poison-marker-loss.patch
-mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
-mm-hugetlb-preserve-reservations-when-shrinking-on-highmem.patch
-mm-hugetlb-account-temporary-folios-separately.patch
-mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
-mm-memfd-recheck-the-page-cache-before-allocating-a-hugetlb-folio.patch
-mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
-mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
-mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
-mm-userfaultfd-reject-dax-mappings.patch
-mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
-mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch
-mm-hugetlb-restore-the-reservation-when-racing-with-another-reservation.patch
-mm-hugetlb-return-the-reservation-to-the-subpool-on-error.patch
-mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch
-mm-hugetlb-keep-hpage_resv_unmapped-when-forking.patch
-mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
-mm-memfd-mark-new-hugetlb-folios-migratable.patch
-mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
-mm-hugetlb-wait-for-deferred-frees-before-failing-an-allocation.patch
-mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
-fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
-hugetlbfs-fix-integer-overflow-when-punching-holes.patch
-hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
-hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
-hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch
-hugetlbfs-dont-skip-private-vmas-when-unmapping-on-truncation.patch
-mm-hugetlb-serialize-private-faults-with-truncation.patch
-mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch
-hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes.patch
-mm-rmap-dont-fail-unmapping-hugetlb-folios-from-private-vmas.patch
-mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
-mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
-mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
-mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
-mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
-
+-	/*
+-	 * New SCSI devices cannot be attached anymore because of the SCSI host
+-	 * state so drop the tag set refcnt. Wait until the tag set refcnt drops
+-	 * to zero because .exit_cmd_priv implementations may need the host
+-	 * pointer.
+-	 */
+-	kref_put(&shost->tagset_refcnt, scsi_mq_free_tags);
+-	wait_for_completion(&shost->tagset_freed);
+-
+  	spin_lock_irqsave(&shost->host_lock, flags);
+  	if (scsi_host_set_state(shost, SHOST_DEL))
+  		BUG_ON(scsi_host_set_state(shost, SHOST_DEL_RECOVERY));
+@@ -201,6 +192,16 @@ void scsi_remove_host(struct Scsi_Host *shost)
+  	transport_unregister_device(&shost->shost_gendev);
+  	device_unregister(&shost->shost_dev);
+  	device_del(&shost->shost_gendev);
++
++	/*
++	 * New SCSI devices cannot be attached anymore because of the SCSI host
++	 * state and host sysfs attributes (including host_busy) have been
++	 * removed, so drop the tag set refcnt. Wait until the tag set refcnt
++	 * drops to zero because .exit_cmd_priv implementations may need the
++	 * host pointer.
++	 */
++	kref_put(&shost->tagset_refcnt, scsi_mq_free_tags);
++	wait_for_completion(&shost->tagset_freed);
+  }
+  EXPORT_SYMBOL(scsi_remove_host);
