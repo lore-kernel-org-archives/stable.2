@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376974;
-	b=TH9SfFS6seiDg0aCGxW3DqDYOdmhiFVj5qD8EGry7EkM8bZahl4ljNBzMY84dyo4H7Gr
-	 j9zFOdbImABFYYtgAMRm4SWf3DBQ+rhgzp7xNfgT+jhC9gt7eYotWshEDjFX6PO/tS63h
-	 OY8CER1sOl+r3ARnx4qyc+JWsq/93a0v1PM13xD6yDSp48c3x5mvau48k6sdpQxFfPobI
-	 P8S4i4AEFQobDuVhiPpY6zlTyJHvb1DgFhDKximyVFRw5PFme2iVi1ieFXeEcY+aglW3h
-	 eA9W/3kvsyLEggy6gxmgAFRgzUTtSX/ZBZC9UgEk+mpqjStPt/Kv/qodCqkVuKnuMng==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376974;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=3fMRxyUcAmed9zU3lc6tvVjmc+X2M7uyqXGo0pFR9BA=;
-	b=SwstBHBKoT+uqEsrIqbgYZGdQmM8yKSDj2AnjYu4DBDMsgictUgq8LpKnHKY68LFuxBz
-	 HnwaNHod0EK4GfrNAXOlcAIQou8/+mOps8hH4oQOAXtTtfe0TWovU3JaQMR2xsVKFT2LU
-	 p4D0fGPq930Ngt8Nvw8mr6nLlUng71d//3h+jFucMveJktM07QIomCK3oBLi71fjUp1on
-	 Pqgcj886QCZllXAz4Dw4ZeMI59OKFlFsr89Pv3BgHeTXfO/lEzM33urZbtYJDLJWUHb6D
-	 vPbjD1ojupvap21NaNJ+nQJOL7kshROOZC7tS+GrTjevFwvEDi3iQTrtduj9+FTiYCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 78982606A682;
-	Fri,  4 Dec 2026 09:36:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78982606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796376985;
+	b=B6L2cTmnpesXQDuKGrwfcFCmm9smd5uXPXbyJnV96fwJj5fyryD3ZT+oG0HsgKCaySBT
+	 1cpVjFSJTZ2w5b3zcYfeY7/2ue840/y2opMeAl60ftvf7QU/I2nMNCyrkNCoT27TKp+TR
+	 a51idkZ6GGNqmN4y03Cn+b9ny4+SMpytzYfTc4xwaAaY+NR9fazJgqcLu1IRglZ/mErMd
+	 sGvEzD4oYADMNXN7I7/boPo7xahwenFgWL/JW5wqtj6Su/3X/Mo3y8fG1laYWqGYVvvKB
+	 UIO6QSzHvMGYcuzgyryoSzbOxQzFj/4ypT1kSkAAnQk7FL/jguKPghf7aV6KFIPWfFA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376985;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=KEoUxwoU/edz7sfmEFG078gxwI5loKR5hwEQoFYfRR0=;
+	b=3r0bCvIWy3RpdGnpJaII9Jxeq/T+YLQ5GOf41AL8POV4qzDMOQYf4QEghfa4Eux5UKS0
+	 h4tqRk1PCYO8xZ9/Z+TpIMEeDGNzXFiazyGI5diTgsAEOdCXSvDGTU7Q1qrkL/HzIt3tn
+	 klRp4zfLohJImIVtvT5XgwmwuBGymAjOj8PiG2qWqG7hzRwlwIMUFQX9TgzRaXWieLkqJ
+	 enpf2Bn2ZIkxWodI/k0I7nFXxoivrNnuqY27LjyuqNjIQ9L770SQ+HW6xWuGqryJLQLOi
+	 aOb5eIkhiV/4Uht52qsKKdQ6Tr0GkBFh7/KhFzfwzPQIutvjSvQ1Z3nrW5UzXZHJabA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v2vjbipa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.50
+Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62685606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 09:36:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62685606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v2vjbipa
+Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-71aea92f666so402318eaf.2
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 01:36:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796376984; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GCMtPRKsVOEk3O5fBrq+3/ZOlPn3cg+u0PmOQE6eeRVtUq7B35AmoU3FDm2P8e6sSK
+         zsRDERaTfoYyzKuzbKgWYPWtP4vIi4WgPVZNAd07BI/XnfOZcvAHoeqikRoQiqOQ1PKD
+         5OC0wyg6rd3wbQJFVs83j2iuswDFVQ9Q4esFsZLY3MQQig91is+8pKsxAKAl9bkEGZh4
+         U/i18SH0LnrLTyuti1T4z1sjoJdSdV/c4JODpqmTmDMX4AS2hJk3e5pk0ldTZCvzUZfW
+         o/WqxE+rBYYf0z2oTzzzWfDWFr5V3GTXbDc418vFNFSO3E4wyTKEUmkABqR55lNR+04Y
+         tcqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=KEoUxwoU/edz7sfmEFG078gxwI5loKR5hwEQoFYfRR0=;
+        fh=AMFuvo7q886LcTm7ZVW+wQVxaSmTew+l5E10NmWt8bc=;
+        b=iNBWNvQKz3s73iQ9mJy7e+EdNYFIXGudThuc7daLTQ6kJaap0v5UNjGcvbviWyiCh9
+         ABDnwpVF8dOh2KKcE10zsqCVTGYLyreKEzplh08CNDlkTnEZXhO5V7I8WcaONEy1QRGT
+         FlgJRuihC2PzR6/Ig8Ds7UZtmSYaZ58ovhOHh7/DlPRiORmOQEPuG/noiZUaznqiDjg3
+         n/DEkvK6VSQsv7jhCOAyKZFAh5gP7erWubwO5GQMwXKF+vDD0BTzmJcyO0dBTT2g1Tv2
+         aBzKjRQK6F0pgQUTKQyRt6tqAIqLPaXwfAxpXqOiTDU6Kv81JI5Dqdr0GzkV6G2EwO9I
+         AOaA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=3fMRxyUcAm
-	ed9zU3lc6tvVjmc+X2M7uyqXGo0pFR9BA=; b=F4zSB/i0AzCmRkeJNILUhxQSJC
-	DkhUrj6LHu61fugFDbxtOTUVhDElmcLs6TUE/knPiV/4EBiEmcpEGY4EIQq/1nYP
-	PfjYcaccy2gDwtoTdKRphPev1oGz9j+NPWUnRpVRfG3B00Up/e5uuJbQeSG6pXZl
-	ssC50x8KCa6fzULiA=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkC2+v+CiRJrxg2LAg--.14895S2;
-	Fri, 04 Dec 2026 17:36:03 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Bernie Thompson <bernie@plugable.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>
-Cc: Helge Deller <deller@gmx.de>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v2 0/2] fbdev: fix udlfb shadow buffer and framebuffer registration
-Date: Fri,  4 Dec 2026 17:35:59 +0800
-Message-Id: <20261204093601.9900-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+        d=gmail.com; s=20260707; t=1796376984; x=1796981784; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KEoUxwoU/edz7sfmEFG078gxwI5loKR5hwEQoFYfRR0=;
+        b=v2vjbipaQuTIVQzWwRPODzOLuvUN27G+MvAwWDqOB63bzSnRvLYZyh7ZIvVTNEKC6q
+         wEahevVuxLMSEDfxCBg/59b/fOPoffuY8tw8Sf+iK9IjW3YiKb1xEbqYARqAuMSx1RC5
+         wEepkJZRwKVlN6X4yHBa8QH8CxRodTDB/6r3ifyKn7CK4wp37Zi4q7SkS1EvczMdlzk3
+         VQ1ZsJKJW5zSp4uaHBSDt+Lfw9Gmj4I9rHmqfpqyBAS8XhOGOPYoI5XesbBxRNEPRlnY
+         A8HLgQ2MN8N+MUW1GYGbLopMWkukRVSoO8Cj+kamr3Gi84+XkBBwu2eL6WBZSm3wNE2Q
+         RA/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796376984; x=1796981784;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KEoUxwoU/edz7sfmEFG078gxwI5loKR5hwEQoFYfRR0=;
+        b=DE12RBWv7BXoRXl1nxnekOe8bXEEyarWQA/4ME74hApowwacYKgn8yn8T6lt2BO8NM
+         26a1QWm5lSRRrBkjHeSzH+LVOb80+F+Gn77Flk6Aty8MByAIBj00nNhGGFqzA36S5qAb
+         ZRLGPSgvNpqlkYVL3ZoaerzWRarJ62DXT6fSWKfVQ1b9Jl7x3orAVGeCNytxMzs1pKlr
+         Xll0LgogwKa8F+vOKeD2FwXMf8cTisanSyy2ccsXR8HWMohQ2p8nBQUN5mEpyB+b9nuP
+         iCtSWrJ/le90KdkDAVXoYSzygCLKjyqIsBqvnBva5ERYa/O8opymECvfU/JwvUBTtYEi
+         GNeg==
+X-Forwarded-Encrypted: i=1; AL+hErGwjF3vQgp3VlFo6GfWSJUTtaJaOGo/X7lSad9gQphatYCiyKDqN7ENI5bk4788lol41CPFcro=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8xfyUlvyQWxbh9PTI02gb/sEFafRufZiQP24zfIDJMgFhXqaFw
+	zwwPiHIZqlnxC0u4xWnXCGl4xRpKFxjGsS++d1sZd7aep4io7GJHEWz6IM1nTO3fZHX7LmMUHZ8
+	PnfSnGUi1GfRq4e+WNzjeQXNr0+ilwfA=
+X-Gm-Gg: AZFdTZeRPHdMog8b1SGkA3qy7xOyjNZUjk0+4uBRPOdWaDaARF2aKW7uOjQ/Edh+0iZ
+	U4I9oC5HL/5Wwp7Abodx/RiGia8MRzrxd9QK/mVlVvL0rulnFf+YU12u01wAxiKhyx06RA+tpzk
+	UXnb9aDPwvt5Y+Q7cxWnJETMtGt7EvGA/n5LgC5OjJuXGjqAuqbvrluLRystZmvASKJq8FmEbNv
+	xLHOEQqdHlEgyoCbg1ESr/2SFd1CAzEIjXQaxNoZDd0etQvgr7ERn+PPmmX5g2h2SMcaKeyjnlZ
+	tCbBqXkUf2tDtac0AqMSEtI76KueuAHmwxpZaAFSp0DtbiJwy5PBnvFyIf6ZeRhSo+YyChsTMNY
+	oXmdbj9jHWOgw0jpijHH1JpWhltz2WNl12nqO3KJTspFJSpXe8oDhiV6BwiKsVy1WRR05Ugg/oY
+	AMZkDV1jWJGyTwpYM1
+X-Received: by 2002:a05:6820:f035:b0:718:968a:75f5 with SMTP id
+ 006d021491bc7-71bf2079dcdmr1163460eaf.52.1796376984329; Fri, 04 Dec 2026
+ 01:36:24 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,59 +105,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkC2+v+CiRJrxg2LAg--.14895S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZF4DAr4DCw1UJr18XF17GFg_yoW8Gw4xpF
-	ZxKay5tr4DGr42vF43CF48tFyrCan7GFyUKFW7tr15tr15ur1jgr1xKryUWFyIkrn7Xr1j
-	9r1Y9F48GF4DZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBKb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
-	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r
-	4fMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_
-	Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x
-	0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8
-	JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIx
-	AIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5v-e3UUUUU=
-	=
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgURD2sRiE2DaAADsO
+References: <CAD_8ym9gtjYJPPBRtm=birBj3CWipgY=k5=YwSqEMfaETkibYA@mail.gmail.com>
+In-Reply-To: <CAD_8ym9gtjYJPPBRtm=birBj3CWipgY=k5=YwSqEMfaETkibYA@mail.gmail.com>
+From: =?UTF-8?B?w5NzY2FyIEFsZm9uc28gRMOtYXo=?= <oscar.alfonso.diaz@gmail.com>
+Date: Fri, 4 Dec 2026 10:36:13 +0100
+X-Gm-Features: Aa3M54p71ImWqEr1QIp-chEj84BuFsRDB1dgtAm2a2Yfb03FHadiiSH1gX6xfm0
+Message-ID: <CA+bbHrV63Kk_67NsJK3JHte_6-k83wyBayu2c02dJ7kZZsvn8Q@mail.gmail.com>
+Subject: Re: [PATCH v4] wifi: mac80211: fix monitor mode frame capture for
+ real chanctx drivers
+To: synicalkid@gmail.com
+Cc: lucid_duck@justthetip.ca, linux-wireless@vger.kernel.org, 
+	johannes@sipsolutions.net, fjhhz1997@gmail.com, stable@vger.kernel.org, 
+	Brite <brite.airgeddon@gmail.com>, Lorenzo Bianconi <lorenzo@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This series fixes two independent problems in the fbdev paths used by
-the udlfb driver. Both were found while analyzing failures observed on
-a DisplayLink USB adapter; the changes are compile-tested only and no
-hardware testing was performed.
+Hi, it's been quite a while since we last discussed the
+deauthentication issues affecting MediaTek chipsets following the
+switch to `chanctx`. As a reminder, the issue only occurred when using
+VIFs.
 
-Patch 1 fixes an out-of-bounds read when the framebuffer is switched to
-a larger mode while the shadow buffer is disabled or its allocation
-fails. The driver kept the previous, smaller shadow buffer and
-dlfb_render_hline() used it to compare lines of the larger framebuffer.
+I happened to revisit this issue this morning and ran some tests
+(kernel 7.2.11) to see whether there had been any progress, but it
+seems that nothing has changed. The issue was fixed on the 2.4 GHz
+band, but it still persists on 5 GHz. Deauthentication does not work
+in an Evil Twin scenario when using VIFs with a MediaTek chipset on
+the 5 GHz band (let's say channel 36 to rule out any DFS-related
+issues).
 
-Patch 2 fixes framebuffer registration reporting a failure after the
-framebuffer has already been registered. A failed console takeover is
-not fatal for the framebuffer itself, but drivers treated the error as
-fatal, freed the live fb_info and left a dangling entry in
-registered_fb[]; the next open then dereferenced freed memory.
+Are there any plans to address this, or is there anyone I could talk
+to who might be interested in investigating it?
 
-Changes in v2:
-  - Patch 1: publish the new buffers and geometry under
-    dlfb->render_mutex, free the stale shadow buffer directly, and
-    validate damage requests against the installed framebuffer.
-    Patch 2 is unchanged.
+For the time being, I'm still using xpz3's custom 7.0.0 kernel, where
+deauthentication works perfectly on 5 GHz thanks to his "dirty" patch.
+As I recall, it was a "hack" to work around an issue where a variable
+was unexpectedly NULL.
 
-Based on v7.3.5.
+I also remember that the proper solution discussed at the time was to
+fix the `chanctx` implementation within the driver so that the
+variable wouldn't be NULL in the first place. Is that correct?
 
-YuanZhe Liu (2):
-  fbdev: udlfb: fix shadow buffer handling when the framebuffer grows
-  fbdev: fbmem: don't fail registration when fbcon cannot take over
+I also recall that nobody with actual programming expertise (rather
+than AI-driven development) was interested in fixing it at the time.
 
- drivers/video/fbdev/core/fbmem.c |  8 +++++-
- drivers/video/fbdev/udlfb.c      | 45 +++++++++++++++++++++++++-------
- 2 files changed, 43 insertions(+), 10 deletions(-)
+Is there anyone who might have some time to look into it now? I'm
+assuming that the simple variable "hack", although effective, is still
+not considered an acceptable solution by your team.
 
--- 
-2.34.1
+Honestly, I'm pretty sure no one will reply to this email, and I don't
+expect anyone to want to take this on. Still, it's a pity that some of
+the best Wi-Fi chipsets aren't working properly when it's already late
+2026 and we're heading into 2027.
 
+Thanks and regards.
+--
+=C3=93scar
+
+OpenPGP Key: DA9C60E9 ||
+https://pgp.mit.edu/pks/lookup?op=3Dget&search=3D0x79B17260DA9C60E9
+4F74 B302 354D 817D DE38 0A43 79B1 7260 DA9C 60E9
+--
+
+El mi=C3=A9, 1 jul 2026 a las 7:47, <synicalkid@gmail.com> escribi=C3=B3:
+>
+> Tested v4 logic (applied as v3 diff, functionally identical for the
+> real-chanctx path) on bare metal =E2=80=94 no VM, no hypervisor.
+>
+> Setup:
+> - Host: MacBook Air (kali-rolling, kernel 6.19.14+kali-amd64)
+> - Adapter: Alfa AWUS036AXML =E2=80=94 MT7921U USB (0e8d:7961), mt7921u dr=
+iver
+> - phy1: wlan1 (monitor) + wlan2 (managed, connected to 2.4 GHz AP on same=
+ phy)
+> - mac80211.ko built from linux-source-6.19, v4 patch applied, loaded via =
+insmod
+>
+> Test:
+> Injected 802.11 beacon frames from wlan1 (monitor) while wlan2 held
+> the sole chanctx on phy1. Used scapy sendp() + concurrent sniff() on
+> the same interface.
+>
+> Result: 3/3 injected frames received back on wlan1. No crash, no kernel
+> warning, dmesg clean throughout.
+>
+> The managed+monitor coexistence case on bare-metal MT7921U USB is
+> stable with this patch.
+>
+> Tested-by: Glitch <synicalkid@gmail.com>
