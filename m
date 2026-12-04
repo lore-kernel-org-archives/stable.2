@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370414;
-	b=tWS2wDJFIpLdYxq85IGDrjCSosnxUv818GxWQMOA3jsZz4BinCB8DBGk7IcAiI3Arg6Z
-	 WyPMSNO51g5sIGOQeUxt6+9BsbLvxnmEgKE/Hom2391hG5jnf8EwzRck5T1c5IY24QzrK
-	 xTBIEWNBbD8qTsA5tSGjM/z+MaFyi3nozxK5kCOvbIaCaLC7ZVqNcwKFqTXTWe4pWxAKw
-	 K4FxTXSZADbl9HNyOEC69zHthQmiUTL5Fr7D7jo9EXSA8YjS+zGAstTn/drvjcqXGS69q
-	 FtDVC39SEoUKJ1UVOS159J6yarYF+/HKRohxwNGiX8f613saFZoeLXcGnuLcoNEtZkA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370414;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rVPKVITEiqeFd8N3WHYT1CMPhU9U57MnyxwtMfbm65w=;
-	b=mRnfJUvSPPjpvKKwRrZemAjBccuUy46E/YjaNRvW1PNSkXoJqh1swjvGrcFIp66lrHAV
-	 HkiJjubDM2L26wQ18E/C5Ga6GolA7KzbH8N6fMAhc/hUZ2Q677xWSH3bbDdeanlhivq+5
-	 SbFeARMy6QBM2YPsLlNz1pXvbESiDMkuXO4jkmtBVViRiK0iuNT63YzAwc0JWOAuEK93H
-	 9tzz3+BD3Pvzk2INQFmEon5v56URWsfjyFJ9B/sqK/u1/bOcqLSL7oMrvkoOmXGITMzx5
-	 P8/k7NvK7MXE8gO8eKpEK+l9koq/Xyi/ClWSfs3pl1dMIzgXRHt2ObXRgTEcgD3JRDg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coh9OXVc;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796370749;
+	b=ZDQTl6a1mTbmXbTHghMe0zMEL4/RxD7gFb8mmDR0jRR9paPEcZYsuOZrFUta/ujPVi8n
+	 GJ2GCfLf3FiW+2uFAQW9zuimY/jqveU9hhe7Jo2WgevFzG6u7a+biMq/CrhmSUzSW6yd+
+	 SnuhMoIEUybjCV3fkgR8d9/Up6YcUHX2fLZANlQEbkd6DMWgH0VKMmOiGssjr8aNYDPEw
+	 PQcbCBd7wUA/IJ0lazNoAOE5hIpQEhjj0iNTaDF6MVA3PbBRLShob2HMLXuJeKnZtuWup
+	 dDP2D9wsgjQuH6qvZV5Jwce05hofcWMG+3C+sQQFpytk0JEl7RcNDQiBLOkZQvGCDyQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370749;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lFb85jbBu8wDonhlsosHS7ZUgKAgeAbYlqCCqJPU+Dk=;
+	b=DPV+TLsVBOFncZppGfYNGSdcMqv5niYT0UfRMOiMBXJz76YjGXx0p+Ti8wt2Yz7gg5MI
+	 zi6Oh3/MeWRU6qVJoHlQ2CrYrnJMVnE4RyKlLJbOxmLAR5LNafF0wveocF0mLsSuOs4ZR
+	 A74QoW5WAKeXJC/a7GLNPmHmFs0RpctU7yDKfuJXhBkOm3fhvVGgInmXgSJL7Q+ZDjQdP
+	 VJln4iiDG2fGdB0QXk9P8RpRoLJ90WRsiDB8GwWxRheqH/+ZntOFRpK/H9il1nB1oDF9/
+	 ZzawOSvQZHvQ+MAK5jrgOohDOC70eIfF0D9VXbnoRtbF70VR4a/EWWf+JZUCYSJGF6Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQQBcNCS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8590606A32F
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 07:46:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7B8606A32D;
+	Fri,  4 Dec 2026 07:52:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coh9OXVc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FED91F00939
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 07:46:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQQBcNCS
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796370749;
+	b=08s3eM7B6THN6NrsS8u1RFcLRvMAT/HY5jmBEV8fwyOu4DYgqzR3+smXiyBogWIBKByn
+	 uoNjF14YJW8wKt4sNJHadYD+X8QlPZkmeKGya6GEL1A94mNZIJVZ5JM6j/iK23ju9+c9c
+	 lV3awPUMkLJBpaRUitCy9JEPydCly6Erb+d9Flbtg0r0gOcrFj9UrdYnXNz6U1u4SY6iz
+	 swBvUln98LqNUj/YbhWxJiWfIJMBj4kZ1WYWl2OAF+RdieNurhJnrn3/0mwVlmn+iMFL8
+	 yD5pYwFpPc4fxkqB6GhvhVTfxGArAkTi5MygI70nS17tjoQ37ugl+CuUdg88Xj1ZTYQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796370749;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lFb85jbBu8wDonhlsosHS7ZUgKAgeAbYlqCCqJPU+Dk=;
+	b=udFqcCBVRsnZMZdQLD0i+sJp2CEnggKvuy9I54u74img9IFNc+wgHIbAR1e/VZom+s0s
+	 vdhP81fLA0vCSTqb5NCKOLqTI2t5OQNo0bmdgwaBVQegygaR6tHz6KJ6FPRIyy+CawvMS
+	 MUGGfls9v9N/Qkrwex/XkRAVWXOIlb0H5IuBn6MTnourryGJb/zBofJyaRBSJ8rscDC1E
+	 jpuScfgcFN5aQcFw0v9DGcEig5h0w6bwbl4fU41InXsdyOesDwh0vbSLOUuS8GCcDdSw5
+	 C0mXj67NQ80p4bGWBIH4Cif4j5POx4vZHc1N09oeGT1JqY5XTeaZrJ9EJZsvTvJD3qw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 90E491F000CE;
+	Fri,  4 Dec 2026 07:52:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796370414;
-	bh=rVPKVITEiqeFd8N3WHYT1CMPhU9U57MnyxwtMfbm65w=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=coh9OXVcSwgci+VWCo+LlRB19R0kw1/VWJrNAtYtTJeNKPoVAeSFDi/bCN7Dt5UcX
-	 aNx6feDUc02Zf81/4Lw5tIG892kiE0h0DAdas4Ka0nOvOBR/08Fais0uhYJhbhtT8L
-	 gyhzXuXq3iLlPgjju0mYCW46vkhmIGIGZ71xeF7pejXlx53CuUnCSzBam3q3V14nBZ
-	 qA6nJ85uJCSJnpchsIUCs0Y+pzo86inAmOL8FcD8o4zESoUued9T8dIUIHzvP8I1HY
-	 V4v47FA2Fbz3p6E6gUk5aKgXcFLKBqD1/hdMlPaA8hmsb7GX/MDBdfmuAS/NTvVBQJ
-	 YYJ7BnIiceUvg==
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6bc4867022dso669573a12.1
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 23:46:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFW18ABJSfkkL0ZbOoMYrmgojNQA7fGiOoO3dsV7l0W79yT7GQHuthzCHVR21JqVWrE2q9+b4o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Af7S8/I3HKU+lhWk+Sk4N8XJ74L+0fqNpFPAD7uqg4fugVmEZ
-	7uJ9QN18fGSNxWdPf5zrdE9PznwpohMlgZtrPc46dZrMOwy70ZRrHaiOPehEnUNnNp6agFLZIyj
-	HpZD6mTGXDpjhWoRkAZ+4GxjEMKjGGOk=
-X-Received: by 2002:a05:6402:4598:b0:6bc:a904:b39f with SMTP id
- 4fb4d7f45d1cf-6bcbf046dc1mr630215a12.0.1796370413360; Thu, 03 Dec 2026
- 23:46:53 -0800 (PST)
+	s=k20260515; t=1796370749;
+	bh=lFb85jbBu8wDonhlsosHS7ZUgKAgeAbYlqCCqJPU+Dk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=fQQBcNCSGaspL1OkIUasRLVanxMlDOcBlOeNZKdpJm1WRYEMUmcQwly00gA5BdWxO
+	 g9c2xFonitUSEdTKO2BV9M8JZXMaPFdfw4eWE98BZN+HDSfqWWX7soEzCrOjqCsOz7
+	 eLDCje9WLiSlc12ZMJVp7WYQyN14gwU2hhNcGELcnZOYFJIUReVZZdEq2gD0A0rA08
+	 zp3fdeyBwWFV+erv+lzJkosuI3Qn4KNNQhp61BMIjFCcAkrZRhyfQ2HR0TZdlJ3Z9B
+	 /ec6n7RRd5lK0VMZJ/3C3p7Gz4VHD9eWr6Re1ng1OevaXdmUqKlCvb9jRz91openRT
+	 cxrOeQMsKSzeQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1E16F4D9B0;
+	Fri,  4 Dec 2026 07:52:28 +0000 (UTC)
+From: Florent Carli via B4 Relay <devnull+fcarli.gmail.com@kernel.org>
+Date: Fri, 04 Dec 2026 08:51:52 +0100
+Subject: [PATCH net] veth: disable preemption between the NAPI mark and its
+ wake-up
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,219 +83,173 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
-In-Reply-To: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
-From: Saravana Kannan <saravanak@kernel.org>
-Date: Thu, 3 Dec 2026 23:46:42 -0800
-X-Gmail-Original-Message-ID: <CACRMN=dfhsRqcyxgpHNr6ftS_-qRjE2=hWg0LU1AhotAUnktXg@mail.gmail.com>
-X-Gm-Features: Aa3M54oi7V8b4yH40XbHnNrVX_O2ze0n5HAVZPe6XXOiSCHd1_5pQHhgvJk1Lqg
-Message-ID: <CACRMN=dfhsRqcyxgpHNr6ftS_-qRjE2=hWg0LU1AhotAUnktXg@mail.gmail.com>
-Subject: Re: [PATCH v2] driver core: Fix potential use-after-free for devs in
- deferred_sync list
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
-	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
+X-B4-Tracking: v=1; b=H4sIABdxEmsC/x3MTQqAIBBA4avIrBtQC/u5SrSQHHM2JioRRHdPW
+ n6L9x4olJkKLOKBTBcXPmOD6gTswcaDkF0zaKmN0rLHi2rAaBNjrqj8bMbJO1J2gJakTJ7vf7d
+ CpArb+37UVWB+YwAAAA==
+X-Change-ID: 20261203-veth-napi-rt-1f9678fde1a4
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Stanislav Fomichev <sdf@fomichev.me>
+Cc: netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+ bpf@vger.kernel.org, Toshiaki Makita <toshiaki.makita1@gmail.com>, 
+ stable@vger.kernel.org, Florent Carli <fcarli@gmail.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796370747; l=5935;
+ i=fcarli@gmail.com; s=20261204; h=from:subject:message-id;
+ bh=62HU5rw5vt2qm+A9AZ7Z6beck0FqlsYlSKLpL+jZdZs=;
+ b=yRALK0HfblqIlFMRqiPBRjG5mY24KpHa55OAbFfxUFL6tjXN7H8WQBcruj/wHQA5yfxn5sxCl
+ D9C5fTR9zMBBs24pYBvRSgJZv45nz6HLkcuRhi1Ui3PbheNAYtvDftO
+X-Developer-Key: i=fcarli@gmail.com; a=ed25519;
+ pk=LtXAbmnVRRI6IWayDMMvVruZ5HRJ3iDEu1u1zxGXq1Q=
+X-Endpoint-Received: by B4 Relay for fcarli@gmail.com/20261204 with
+ auth_id=1740
+X-Original-From: Florent Carli <fcarli@gmail.com>
+Reply-To: fcarli@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 3, 2026 at 8:51=E2=80=AFAM Ulf Hansson <ulf.hansson@oss.qualcom=
-m.com> wrote:
->
-> In case sync_state has been temporarily paused, a supplier device may be =
-put
-> on the deferred_sync list to be handled when sync_state is resumed. The
-> device could be removed before that happens, which would lead to a
-> use-after-free.
->
-> Fix this by holding a reference to the device while it's on deferred_sync
-> list. Let's drop the reference when it's removed from the list in
-> device_links_supplier_sync_state_resume() or from
-> device_links_driver_cleanup().
->
-> Now as dev->links.defer_sync is shared between deferred_sync and the
-> transient lists used to call sync_state, the two cases can't easily be
-> distinguished when deciding who owns the reference for the device. Let's
-> therefore add a separate list node, links.sync_list, for the transient
-> lists, so each node and its reference have a single owner.
->
-> Note that, the put_device() calls are done outside device_links_lock to
-> prevent a potential deadlock, in case it triggers the release path to run
-> for the device.
->
-> Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-> ---
->
-> Changes in v2:
->         - Move the calls to put_device() outside of device_links_lock. Sa=
-shiko.
+From: Florent Carli <fcarli@gmail.com>
 
-Can't we just delete the device from the deferred_sync list in
-device_del()? Wouldn't that be a much simpler change?
+On PREEMPT_RT the callers of __veth_xdp_flush() are preemptible: the
+BH-disabled sections of the transmit path do not disable preemption
+there. A producer can be preempted after napi_schedule_prep() has
+marked the peer's NAPI as scheduled, before __napi_schedule() wakes it
+up. Every later producer then sees rx_notify_masked or
+NAPI_STATE_SCHED set, queues its packet in the ptr_ring and returns,
+and the NAPI sleeps until the preempted producer runs again. No lock is
+held across that window, so priority inheritance cannot shorten it.
 
--Saravana
+A low priority sender can thus hold the packets of every higher
+priority sender of the same veth for as long as it stays preempted. We
+hit this with IEC 61850 sampled values delivered through a veth whose
+peer runs threaded NAPI, to a real-time reader on an isolated CPU: a
+nice 19 sender was preempted for 4.33 ms between the two calls, the
+peer's NAPI thread was not woken during that time, then was woken 4 us
+after the sender ran again and polled 23 packets at once.
 
->
-> ---
->  drivers/base/core.c    | 44 ++++++++++++++++++++++++++++--------------
->  include/linux/device.h |  2 ++
->  2 files changed, 31 insertions(+), 15 deletions(-)
->
-> diff --git a/drivers/base/core.c b/drivers/base/core.c
-> index 44f79f427b6b..1c394714d6b1 100644
-> --- a/drivers/base/core.c
-> +++ b/drivers/base/core.c
-> @@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struc=
-t device *dev,
->          */
->         dev_set_state_synced(dev);
->
-> -       if (WARN_ON(!list_empty(&dev->links.defer_sync)))
-> +       if (WARN_ON(!list_empty(&dev->links.sync_list)))
->                 return;
->
->         get_device(dev);
-> -       list_add_tail(&dev->links.defer_sync, list);
-> +       list_add_tail(&dev->links.sync_list, list);
->  }
->
->  /**
-> @@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct lis=
-t_head *list,
->  {
->         struct device *dev, *tmp;
->
-> -       list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
-> -               list_del_init(&dev->links.defer_sync);
-> +       list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
-> +               list_del_init(&dev->links.sync_list);
->
->                 if (dev !=3D dont_lock_dev)
->                         device_lock(dev);
-> @@ -1265,7 +1265,7 @@ void device_links_supplier_sync_state_pause(void)
->
->  void device_links_supplier_sync_state_resume(void)
->  {
-> -       struct device *dev, *tmp;
-> +       struct device *dev;
->         LIST_HEAD(sync_list);
->
->         device_links_write_lock();
-> @@ -1274,16 +1274,20 @@ void device_links_supplier_sync_state_resume(void=
-)
->                 goto out;
->         }
->         defer_sync_state_count--;
-> -       if (defer_sync_state_count)
-> -               goto out;
->
-> -       list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sy=
-nc) {
-> -               /*
-> -                * Delete from deferred_sync list before queuing it to
-> -                * sync_list because defer_sync is used for both lists.
-> -                */
-> +        /* Stop if sync_state got paused while unlocked. */
-> +       while (!defer_sync_state_count) {
-> +               dev =3D list_first_entry_or_null(&deferred_sync, struct d=
-evice,
-> +                                              links.defer_sync);
-> +               if (!dev)
-> +                       break;
-> +
->                 list_del_init(&dev->links.defer_sync);
->                 __device_links_queue_sync_state(dev, &sync_list);
-> +
-> +               device_links_write_unlock();
-> +               put_device(dev);
-> +               device_links_write_lock();
->         }
->  out:
->         device_links_write_unlock();
-> @@ -1300,8 +1304,10 @@ late_initcall(sync_state_resume_initcall);
->
->  static void __device_links_supplier_defer_sync(struct device *sup)
->  {
-> -       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
-)
-> +       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
-) {
-> +               get_device(sup);
->                 list_add_tail(&sup->links.defer_sync, &deferred_sync);
-> +       }
->  }
->
->  static void device_link_drop_managed(struct device_link *link)
-> @@ -1565,6 +1571,7 @@ void device_links_no_driver(struct device *dev)
->  void device_links_driver_cleanup(struct device *dev)
->  {
->         struct device_link *link, *ln;
-> +       bool put =3D false;
->
->         device_links_write_lock();
->
-> @@ -1587,10 +1594,16 @@ void device_links_driver_cleanup(struct device *d=
-ev)
->                 WRITE_ONCE(link->status, DL_STATE_DORMANT);
->         }
->
-> -       list_del_init(&dev->links.defer_sync);
-> +       if (!list_empty(&dev->links.defer_sync)) {
-> +               list_del_init(&dev->links.defer_sync);
-> +               put =3D true;
-> +       }
->         __device_links_no_driver(dev);
->
->         device_links_write_unlock();
-> +
-> +       if (put)
-> +               put_device(dev);
->  }
->
->  /**
-> @@ -1867,7 +1880,7 @@ static int fw_devlink_dev_sync_state(struct device =
-*dev, void *data)
->         dev_warn(sup, "Timed out. Forcing sync_state()\n");
->         dev_set_state_synced(sup);
->         get_device(sup);
-> -       list_add_tail(&sup->links.defer_sync, data);
-> +       list_add_tail(&sup->links.sync_list, data);
->
->         return 0;
->  }
-> @@ -3249,6 +3262,7 @@ void device_initialize(struct device *dev)
->         INIT_LIST_HEAD(&dev->links.consumers);
->         INIT_LIST_HEAD(&dev->links.suppliers);
->         INIT_LIST_HEAD(&dev->links.defer_sync);
-> +       INIT_LIST_HEAD(&dev->links.sync_list);
->         dev->links.status =3D DL_DEV_NO_DRIVER;
->         dev_assign_dma_coherent(dev, dma_default_coherent);
->         swiotlb_dev_init(dev);
-> diff --git a/include/linux/device.h b/include/linux/device.h
-> index 6b082c638d45..ba6879502b60 100644
-> --- a/include/linux/device.h
-> +++ b/include/linux/device.h
-> @@ -485,12 +485,14 @@ enum device_removable {
->   * @suppliers: List of links to supplier devices.
->   * @consumers: List of links to consumer devices.
->   * @defer_sync: Hook to global list of devices that have deferred sync_s=
-tate.
-> + * @sync_list: Hook to a transient list of devices queued for sync_state=
-.
->   * @status: Driver status information.
->   */
->  struct dev_links_info {
->         struct list_head suppliers;
->         struct list_head consumers;
->         struct list_head defer_sync;
-> +       struct list_head sync_list;
->         enum dl_dev_state status;
->  };
->
-> --
-> 2.43.0
->
+Mark and wake with preemption disabled, in a helper used by both
+places that schedule the NAPI: __veth_xdp_flush() and the re-schedule
+at the end of veth_poll(), which without threaded NAPI runs in whatever
+task processes the softirq and has the same window on PREEMPT_RT.
+__napi_schedule() takes raw locks only and masks interrupts itself, so
+this is fine on PREEMPT_RT. Without PREEMPT_RT the callers already run
+with BH, hence preemption, disabled and nothing changes.
+
+Reproducer, in a PREEMPT_RT guest of this tree (4 vCPUs, each on its
+own host CPU): a veth pair, the peer with GRO on and threaded NAPI,
+its thread SCHED_FIFO 50 on CPU 2; a SCHED_FIFO 50 task sends a
+timestamped packet every 250 us from CPU 1; a nice 19 task sends
+100k packets/s on the same veth from CPU 3, where a SCHED_FIFO 10 task
+runs 1 ms out of every 1.2 ms; a SCHED_FIFO 60 packet socket reader on
+the peer measures the delay of each periodic packet, 480000 per run.
+To make the race frequent, the test kernels also delay 50 us between
+napi_schedule_prep() and __napi_schedule() (not part of this patch):
+
+                                     > 1 ms   0.5-1 ms   max
+  window widened, before             20744     182358   4.5 ms
+  window widened, after                  0          0   0.34 ms
+  window widened, no preemption, before  0          0   0.14 ms
+  actual window, before                  2          7   1.2 ms
+  actual window, after                   0          3   0.97 ms
+
+The guest alone, without the other senders, showed 0 to 8 packets
+over 1 ms in the same time.
+
+Tested on this tree with PREEMPT_RT: the reproducer above, and
+tools/testing/selftests/net/veth.sh in a 4-vCPU guest (all 60 checks
+pass).
+
+Fixes: 948d4f214fde ("veth: Add driver XDP")
+Cc: stable@vger.kernel.org
+Signed-off-by: Florent Carli <fcarli@gmail.com>
+---
+Notes (not part of the commit message):
+
+- napi_schedule() chains the same two steps and has the same window
+  when called from a preemptible context on PREEMPT_RT. Fixing it there
+  would cover other drivers too; this patch keeps to veth, whose
+  producers run in task context. I can look at the generic helper
+  instead if that is preferred.
+- Also tested on the system where we hit it: the Debian 7.3.4
+  PREEMPT_RT kernel with only veth.ko rebuilt with this patch, and a
+  nice 19 task sending 2000 packets/s through the same veth as the
+  sampled values. Without the patch: 6 late (3 over 3 ms) and 2 lost
+  sampled values in 30 min, the first after 14 min. With it: none in
+  60 min.
+- The reproducer (a small C program and the scripts that build and boot
+  the guest) can be posted if useful.
+- The analysis, the reproducer and this patch were prepared with an AI
+  coding assistant (Claude); I reviewed and tested them and stand by
+  them.
+---
+ drivers/net/veth.c | 29 ++++++++++++++++++-----------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+index faa837acea7b7ec14445ce54708bb4dd2b9d7fd7..a67a608e9ed1afe999be6d2cc7107a8bad40593b 100644
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@ -299,15 +299,26 @@ static void veth_ptr_free(void *ptr)
+ 		kfree_skb(ptr);
+ }
+ 
+-static void __veth_xdp_flush(struct veth_rq *rq)
++/* Mark the NAPI scheduled and wake it up. Once it is marked, the other
++ * producers leave the wake-up to this caller. On PREEMPT_RT the callers
++ * are preemptible: do not let a preemption hold the wake-up back.
++ */
++static void veth_napi_schedule(struct veth_rq *rq)
+ {
+-	/* Write ptr_ring before reading rx_notify_masked */
+-	smp_mb();
+-	if (!READ_ONCE(rq->rx_notify_masked) &&
+-	    napi_schedule_prep(&rq->xdp_napi)) {
++	preempt_disable();
++	if (napi_schedule_prep(&rq->xdp_napi)) {
+ 		WRITE_ONCE(rq->rx_notify_masked, true);
+ 		__napi_schedule(&rq->xdp_napi);
+ 	}
++	preempt_enable();
++}
++
++static void __veth_xdp_flush(struct veth_rq *rq)
++{
++	/* Write ptr_ring before reading rx_notify_masked */
++	smp_mb();
++	if (!READ_ONCE(rq->rx_notify_masked))
++		veth_napi_schedule(rq);
+ }
+ 
+ static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
+@@ -999,12 +1010,8 @@ static int veth_poll(struct napi_struct *napi, int budget)
+ 	if (done < budget && napi_complete_done(napi, done)) {
+ 		/* Write rx_notify_masked before reading ptr_ring */
+ 		smp_store_mb(rq->rx_notify_masked, false);
+-		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring))) {
+-			if (napi_schedule_prep(&rq->xdp_napi)) {
+-				WRITE_ONCE(rq->rx_notify_masked, true);
+-				__napi_schedule(&rq->xdp_napi);
+-			}
+-		}
++		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring)))
++			veth_napi_schedule(rq);
+ 	}
+ 
+ 	/* Release backpressure per NAPI poll */
+
+---
+base-commit: 90ae4042bd9f35a9098d14b1a12a43df9b326e2b
+change-id: 20261203-veth-napi-rt-1f9678fde1a4
+
+Best regards,
+-- 
+Florent Carli <fcarli@gmail.com>
+
+
