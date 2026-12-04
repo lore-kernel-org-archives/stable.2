@@ -1,100 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796346359;
-	b=FfJotJpV1G93QI+4oAlJKTjBhyQUo5yV0oIX84FXzJ+ra7wwqfkPNCs1mzjM/izj+5VT
-	 +Xg1jD/Xki2J6ogJdEYB/Ep9PYrZSzBjP5joeF9gMPpHVbpqgb7OmnQ/jrQrCfJ9UHvsm
-	 UDr79RpBaAxSbUyMjrakdD7ace1svy6rCb6nnrzSSbll478H50pbbzdOTjmUc4te7c30n
-	 afunGp1XZ8QU2tC7bfBWgBeGb2939C3jLwlREgKt5OIIm5sPycEwT0aquRtPaGnTmfRe8
-	 9O1Xkepyp74jgJt8PLaJbsdDtGZCh42V375OAghWf1MgUAWpNZJaqb5qH3w8RWm2Nww==
+	t=1796346682;
+	b=wz3d9iARSkWF9Tek07sC0UyWa7A/u6bMS8N1RQrgiIOvZsFMebm4Do9QfWrG8RVux+W8
+	 ceHLeDSv8Uzw9El6dmYu6DiCWT9AGDmwzqrr2A2U95uU4xIRfZo4mBE+AXzifENJbRKqj
+	 bfF8AV6xX746amRN1sut7xcCC2qfQLKBuP2PMrJIs2Ua33RT+z8ZPsCQdz3SVQZIXcLtw
+	 ZOSb1Kskuj7i4+27rqR3KSpFGwID3RFq6DNX2Izb1XD72M88dWyjk8jh67y8yfYnkSw53
+	 6zRbqgEnsgm+omn+bqyJUgqavzLSxm9pDTduOjYwQae3XqTZlDXD068dWTWnOta+10w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796346359;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=WcSyvFCnz+JQrKoLf9yoiRKGxcNHCXmL45OLmKcUbi4=;
-	b=g4Apqxia4gMNJwUzwgpxGd6slyBGSxmHXQ2FFZCqFEbJ1wMMvOkXwMqYOpwmnVH9XDka
-	 yU/5VwSjbWXu5K/2FlgBx6pLyGb2d7LnFhj1vF3S5bMTrLMPYTreRdEas+Ok353tQU6gk
-	 Yl4o1DCOyJSVfhr5Zl0b5eFYyTe/K+rhqgTS3oT66uLXUqOmGqqsa4JHf7Csh6QxDSX9u
-	 yPBGiA3ykeVqudlvLjX2e30nyX5m+shFg7oBXPxDei9OFDLq9rpc58no/KjatJz6WvwCZ
-	 951o6muUqd8Rsa4BNDu3VghUCmJoPdaFRl6gbX7cVj0l1vupnNWhP7LmOWYITKbiK+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796346682;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=iYtNk5sJgXP/H5h+PCkbTYEjR4U7n3SIWXeLhArncrQ=;
+	b=mAmacr+9e5ayA60+qhBlqJlAq4qVIfUYli6RrXiqcz6UERG5OJbnTbuARvcxc0hjd4dJ
+	 NliP2c5fR0AuRtBd3PR/e12843QJhWQS1jheoKRLI2tanXKm6CYXIksS4xaoo5WH9uj2t
+	 GAO6b3MupaFqpy0v/nyEgLm67z6Ze6/eGR8LCWBPTHISzHMf32mRyRV3wNolCPglTvLjU
+	 qV10+Q4GxhAXQTgB2J+hR+W1zLdtWcPLbJbC8AAT1BW3f3G2z0TQ/slzQHCxfV4K+3GHc
+	 ZEn4lA3IVWoOaARNmZrU3lr3f8ygYSNXUUgb2xtoDqES2XNtlSMLqZgfobi+Qs5xrUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wx5OiveJ;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laF8XYgo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553F6606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:05:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 553F6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E7B606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:11:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wx5OiveJ
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8c6c06b3321so76792b3a.3
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 17:05:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796346358; x=1796951158; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WcSyvFCnz+JQrKoLf9yoiRKGxcNHCXmL45OLmKcUbi4=;
-        b=wx5OiveJ8O4sOotNwXjjv8UWhcN9WPQ19FkbKzkwXq5kUbbEWJFigOPwHAMmRl4LKy
-         kYnwx4CEpqL/QY2hJmz7uJw0aIZH1Ofq4TutQ1cXSIe6W8/su9x/o9QrkQYEkq6LVILG
-         3n6gVNZEW7j7dFuppTXAeP4AEOLPZaGmaiq3Ul7sn8fvsvZSGOm0yr3d/Q+Mf5SrMY//
-         +OargB4+DGPeeXtCBHzSFrQnEjPRsCKPNvPOBDLIK5g29jIiweREtlCqL++4IiDHY7rB
-         SO/peWFOTN64yJ4liq6V7Ait9snLel1aUKCcY21/d4GjFi6nnnHNe3qxe8i6zzB/yCKX
-         lR3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796346359; x=1796951159;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WcSyvFCnz+JQrKoLf9yoiRKGxcNHCXmL45OLmKcUbi4=;
-        b=EfQXDFSzUKK47ICdYhdw/WcQ/ThR1ubLlm6+hykU0oIqMD5RW8ODiXWZer1+tIr2Vd
-         5c3m8viVzbvFSORTCQ8zOGpXiHt/gf4fJimizVbZUQl/mgE0zWb2nlAx7kxHbvSMlJAh
-         BitHiy+xlt3lnwKWtc/Lwr+peO+vPsRZmm/vHgK+PenJipyW0ZJMYmo09Vash9iqk1/1
-         tt8L0NEg8ylKcL7dT58ID8OcMCdnFQ5/hwYVgFPfu1RXnfgkKEnM6J4dsZv7x0+Kz7rh
-         x/2awCsXAjjK/4pwDuziA7JGJBzKewYuGziSAhEwW+o/oz9gpXNi/UFDfOPh0/bd2nq3
-         QC8g==
-X-Forwarded-Encrypted: i=1; AL+hErGpj2MYpGWzIvarvEKRNq0skdrXVurHaOQDOS4ekNdydpfzTKwqx4yiEgwSugSu8+Pqk2i7jns=@vger.kernel.org
-X-Gm-Message-State: APuU4Z84nS414JP5WRZ6vQBd0PktDRC8LGTwlhWEcXQNMrrPiEnp0ckF
-	Lc74nf6w/G8Dm9m9dZNFizXuFzyuwLGWf8toah1V5bJxnB2U+rUwLzWz
-X-Gm-Gg: AZFdTZfw7j7y81LqkT/9Acr+ENpwJ0NvGT41oAa3Sd0tkSKU2rDl62S34g357My1uh8
-	s3R8T8llJ2RjWL0HSW1VHHH+lLK/kSbVvjcCE2WaTXTI6yiSSIXmHBeCcKL1y71p0PW5D/kRFaZ
-	BlzeNXS4hdoTAIUDUKHo9OKcZs6NaXM6byaKZfi5R5XyH7kTEmqEypaKt6hoBH1wsd0bNKBakf4
-	EMgujf2TUei6ektQsE/oiam/cUddvDx3z8Cyhgzd+ojMHMZEtDeu/bdUo1RU1VRdZk3XC50T3kJ
-	JpdP1OpxKMMn0vhcmTF5i8zAinL0PQoqdohmFgcsZTW7gY6j5kDBANPTyi21GApSc2W9xHx3w/L
-	donir+6ias68wvsPgizRYLDLKKvvh0A6VoiKaphmi+28oOwdxTBu9LKAvHo9ARnCOnXVxXxlBvK
-	y1A1nDCekiCUNS0HbVZEyRqI0f2baVppLb7WvFDbXqnM8/XjxgIVtKFOWOVowyBuxVj1hE4RmM8
-	c6fJvHa0QIVqMqtqMLNahUvjbo1VdA/iDLZh290n7SdaXTa/RBx21GuaJC3D/VrSPEUa+3iplGA
-	wgV78Sps5msbWTaLiQ==
-X-Received: by 2002:a17:90b:57ce:b0:3b3:fe22:2745 with SMTP id 98e67ed59e1d1-3b5e0684d50mr290407a91.45.1796346358575;
-        Thu, 03 Dec 2026 17:05:58 -0800 (PST)
-Received: from localhost ([27.122.242.71])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d78d88sm6836735a91.13.2026.12.03.17.05.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 17:05:57 -0800 (PST)
-Date: Fri, 4 Dec 2026 10:05:55 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: ernest.borowski.git@proton.me
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Baolin Liu <liubaolin12138@163.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	"Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v4 10/11] ntfs: zero the rest of a new cluster after a
- short buffered write
-Message-ID: <axIR80g42pw0ZB7C@hyunchul-PC02>
-References: <20261201-b4-ntfs-delalloc-fixes-v4-0-e5dd6f77016a@proton.me>
- <20261201-b4-ntfs-delalloc-fixes-v4-10-e5dd6f77016a@proton.me>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laF8XYgo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 256171F000C2;
+	Fri,  4 Dec 2026 01:11:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796346682;
+	bh=iYtNk5sJgXP/H5h+PCkbTYEjR4U7n3SIWXeLhArncrQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=laF8XYgoJMrRrK5zPtyq6nP6BKyQ6NPcJeKxU2kqtE7n6f6FKshht7TIk1tXMx3W1
+	 S8Mbz5hRxAjWDT439or1yLS0sftsOIG+dJ3iA1/SWJfj/I0HigpidT+oSiG1L5YUp3
+	 HJST11AwAGpHKIs5zcC9ejGkPWOPRvUzPYGK3uraJBdayekkHxUG2ggUl0Ly5KvHYt
+	 W/rYVOrEy+ycVUf4WdSiYAw3MsXllYuz8n6m5VOw475yxwho6aoFF2+UBqqyLkBFY3
+	 AA1FZ8iHJ/8oURpJBTQvX9ZjpGybtHic5y+gdID1kpzft5Q6X6nEQguD44m+AKdqx2
+	 h5E8cJnTjPDBw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Jing Zhou <Jing.Zhou@amd.com>,
+	Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>,
+	Charlene Liu <charlene.liu@amd.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	ChiaHsuan Chung <chiahsuan.chung@amd.com>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3.y] drm/amd/display: Seed boot clocks to avoid lowering pre-OS display clocks
+Date: Thu,  3 Dec 2026 20:11:19 -0500
+Message-ID: <20261204010951.1593055-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120251-strength-outrank-ea4c@gregkh>
+References: <2026120251-strength-outrank-ea4c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,79 +65,122 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261201-b4-ntfs-delalloc-fixes-v4-10-e5dd6f77016a@proton.me>
+Content-Transfer-Encoding: 8bit
 
-Hi Ernest,
+From: Jing Zhou <Jing.Zhou@amd.com>
 
-> +/*
-> + * Make writeback write all of [start, end), the rest of a cluster that was a
-> + * hole and that a short buffered write filled only in part.  Folios in the
-> + * page cache keep their contents (the zeroes __iomap_write_begin() put
-> + * there, or data an mmap write added meanwhile), and only their blocks in
-> + * the range are dirtied: other clean blocks of the folio may be holes, or
-> + * delalloc clusters the write did not reach, which the caller punches out.
-> + * The rest of the range is zeroed only while the cluster is still delalloc:
-> + * once a write fault or writeback has allocated it, what an mmap write put
-> + * there since may be on the disk only, and zeroing the page cache would
-> + * overwrite it.  The caller holds the invalidate lock.
-> + */
-> +static int ntfs_dirty_cluster_tail(struct inode *inode, loff_t start,
-> +				   loff_t end)
-> +{
-> +	struct folio *folio;
-> +	loff_t next;
-> +	int err = 0;
-> +
-> +	lockdep_assert_held_write(&inode->i_mapping->invalidate_lock);
-> +	while (!err && start < end) {
-> +		folio = filemap_lock_folio(inode->i_mapping,
-> +					   start >> PAGE_SHIFT);
-> +		if (IS_ERR(folio)) {
-> +			next = min_t(loff_t, round_up(start + 1, PAGE_SIZE),
-> +				     end);
-> +			if (ntfs_pos_is_delalloc(inode, start))
-> +				err = ntfs_zero_range_unkillable(inode, start,
-> +								 next - start);
-> +		} else {
-> +			bool uptodate = folio_test_uptodate(folio);
-> +			size_t off = offset_in_folio(folio, start);
-> +
-> +			next = min_t(loff_t, folio_pos(folio) +
-> +				     folio_size(folio), end);
-> +			if (uptodate)
-> +				iomap_dirty_folio_range(folio, off,
-> +							next - start);
+[ Upstream commit eaf4ff850d97eb608482fa3497f1b89b2e628781 ]
 
-Instead of marking this range dirty directly, how about zeroing it with
-iomap_zero_range()? __iomap_write_end() marks exactly the zeroed range
-dirty.
+[WHY]
+USB4 DPIA HPD can arrive early in boot, before the first stream commit.
+Its link detection runs prepare_phy_clocks(), which goes through
+clk_mgr_exit_optimized_pwr_state() and clk_mgr_optimize_pwr_state()
+and calls update_clocks(dc->current_state).
 
-    if (ntfs_pos_is_delalloc(inode, start)) {
-        ntfs_zero_range_unkillable(...)
-	continue;
-    }
+At that point both dc->current_state->bw_ctx.bw.dcn.clk and
+clk_mgr->clks are still zero, because init_clocks() memsets them. On the
+safe_to_lower path, dcn42_update_clocks() clamps the requested DPPCLK to
+the 100MHz floor and programs it. This drops DPPCLK below what the
+GOP-lit eDP pipe needs, and the panel flashes white.
 
-    folio = filemap_lock_folio(...)
-    if (IS_ERR(folio))
-        continue;
-    if (folio_test_uptodate(folio))
-        folio_mark_dirty(folio);
-    ...
+[HOW]
+1. In dcn42_init_clocks() and dcn42b_init_clocks(), seed clk_mgr->clks
+   dispclk/dppclk from the boot snapshot(10kHz units, x10).
+2. Add a DC core helper, sync_current_state_clocks_from_clk_mgr().
+   After every hwss.init_hw() call (legacy_hardware_init, D0 entry in
+   dc_set_power_state, and dc_reinitialize_hardware), it copies
+   clk_mgr->clks into dc->current_state->bw_ctx.bw.dcn.clk for DCN.
+   A later update_clocks() before the first commit then sees the real
+   pre-OS clocks and does not lower them. Raising clocks is still
+   allowed and does not cause a flash.
 
+Cc: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
+Cc: Charlene Liu <charlene.liu@amd.com>
+Cc: Mario Limonciello <mario.limonciello@amd.com>
+Cc: Alex Deucher <alexander.deucher@amd.com>
+Reviewed-by: ChiaHsuan Chung <chiahsuan.chung@amd.com>
+Signed-off-by: Jing Zhou <Jing.Zhou@amd.com>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 2f289740a04f08a5ce4b5e3c69af6e32ab4a540e)
+Cc: stable@vger.kernel.org
+[ sashal: Renamed legacy_hardware_init() to dc_hardware_init() in the dc.c hunk context and function header, since this tree already uses the new name. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ .../amd/display/dc/clk_mgr/dcn42/dcn42_clk_mgr.c |  3 +++
+ .../display/dc/clk_mgr/dcn42b/dcn42b_clk_mgr.c   |  4 ++++
+ drivers/gpu/drm/amd/display/dc/core/dc.c         | 16 +++++++++++++++-
+ 3 files changed, 22 insertions(+), 1 deletion(-)
 
-> +			folio_unlock(folio);
-> +			folio_put(folio);
-> +			if (!uptodate && ntfs_pos_is_delalloc(inode, start))
-> +				err = ntfs_zero_range_unkillable(inode, start,
-> +								 next - start);
-> +		}
-> +		start = next;
-> +	}
-> +	return err;
-> +}
-> +
+diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_clk_mgr.c b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_clk_mgr.c
+index 19ef0b92e8e60..bb44501a9ed2e 100644
+--- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_clk_mgr.c
++++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_clk_mgr.c
+@@ -632,6 +632,9 @@ void dcn42_init_clocks(struct clk_mgr *clk_mgr_base)
+ 	DC_LOG_SMU("dp_dto_source_clock %d, dprefclk %d\n", clk_mgr_base->dp_dto_source_clock_in_khz, clk_mgr_base->dprefclk_khz);
+ 	dcn42_dump_clk_registers(&clk_mgr_base->boot_snapshot, clk_mgr);
+ 
++	/* Snapshot is in 10kHz units; seed clks so update_clocks() does not lower the pre-OS clocks */
++	clk_mgr_base->clks.dispclk_khz = clk_mgr_base->boot_snapshot.dispclk * 10;
++	clk_mgr_base->clks.dppclk_khz = clk_mgr_base->boot_snapshot.dppclk * 10;
+ 	clk_mgr_base->clks.ref_dtbclk_khz =  clk_mgr_base->boot_snapshot.dtbclk * 10;
+ 	clk_mgr_base->clks.dtbclk_en = clk_mgr_base->boot_snapshot.dtbclk > 59000;
+ }
+diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42b/dcn42b_clk_mgr.c b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42b/dcn42b_clk_mgr.c
+index 2c2ba09221e4d..5b391cea12f02 100644
+--- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42b/dcn42b_clk_mgr.c
++++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42b/dcn42b_clk_mgr.c
+@@ -240,6 +240,10 @@ void dcn42b_init_clocks(struct clk_mgr *clk_mgr_base)
+ 
+ 	DC_LOG_SMU("dp_dto_source_clock %d, dprefclk %d\n", clk_mgr_base->dp_dto_source_clock_in_khz, clk_mgr_base->dprefclk_khz);
+ 	dcn42b_dump_clk_registers(&clk_mgr_base->boot_snapshot, clk_mgr);
++
++	/* Snapshot is in 10kHz units; seed clks so update_clocks() does not lower the pre-OS clocks */
++	clk_mgr_base->clks.dispclk_khz = clk_mgr_base->boot_snapshot.dispclk * 10;
++	clk_mgr_base->clks.dppclk_khz = clk_mgr_base->boot_snapshot.dppclk * 10;
+ }
+ 
+ static struct clk_bw_params dcn42b_bw_params = {
+diff --git a/drivers/gpu/drm/amd/display/dc/core/dc.c b/drivers/gpu/drm/amd/display/dc/core/dc.c
+index 58d9a4378dbf0..95110dd65ae32 100644
+--- a/drivers/gpu/drm/amd/display/dc/core/dc.c
++++ b/drivers/gpu/drm/amd/display/dc/core/dc.c
+@@ -1640,12 +1640,25 @@ static void detect_edp_presence(struct dc *dc)
+ 	}
+ }
+ 
++static void sync_current_state_clocks_from_clk_mgr(struct dc *dc)
++{
++	if (!dc->current_state || !dc->clk_mgr)
++		return;
++
++	if (!(dc->ctx->dce_version == DCN_VERSION_4_2 || dc->ctx->dce_version == DCN_VERSION_4_2B))
++		return;
++
++	dc->current_state->bw_ctx.bw.dcn.clk = dc->clk_mgr->clks;
++}
++
+ void dc_hardware_init(struct dc *dc)
+ {
+ 
+ 	detect_edp_presence(dc);
+-	if (dc->ctx->dce_environment != DCE_ENV_VIRTUAL_HW)
++	if (dc->ctx->dce_environment != DCE_ENV_VIRTUAL_HW) {
+ 		dc->hwss.init_hw(dc);
++		sync_current_state_clocks_from_clk_mgr(dc);
++	}
+ 	dc_dmub_srv_notify_fw_dc_power_state(dc->ctx->dmub_srv, DC_ACPI_CM_POWER_STATE_D0);
+ }
+ 
+@@ -6521,6 +6534,7 @@ void dc_set_power_state(struct dc *dc, enum dc_acpi_cm_power_state power_state)
+ 		dc_dmub_srv_notify_fw_dc_power_state(dc->ctx->dmub_srv, power_state);
+ 
+ 		dc->hwss.init_hw(dc);
++		sync_current_state_clocks_from_clk_mgr(dc);
+ 
+ 		if (dc->hwss.init_sys_ctx != NULL &&
+ 			dc->vm_pa_config.valid) {
 -- 
-Thanks,
-Hyunchul
+2.53.0
+
