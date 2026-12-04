@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387544;
-	b=J15hwlrQTrmLt+oFkRlkyLGUHnsX+XeQNbFx2pwhI3HCEE0LatRR0iIj9Lsz1pjJlJDL
-	 uWqHKkBoAaf2hkMMlkzXdv59Aov9/AD3Gd/vrrueBokI2ZGh84pOKMVYf4JPJK6sk0xy9
-	 gjLM/J49/6LCwfVMCaSQWbJ4UY8ZX0A7B8tY7bKWjdxHUATuywzC50dWijGW++ZKfhOwR
-	 CoUxS/+rE3qOQy0JjG7SR6P/+Vnf9qi2cpmVdh9EfKTStplVRC+D4RG4qvHAu4u4CLnul
-	 A0mIVe1khT0G3isTmDhQnufavveJY/G/VprBp8ZCsREUViTDxkacy/vE1v0f8mO2eqA==
+	t=1796387546;
+	b=t/ze4SD2A0+QyvkKxhnHr/BX+f9FXR823owZJZazlo55LWr5/bW6RhDh79HGSDXessuv
+	 t5Cmuj3LaIVQIn1h7d8DWEPb0wd7fE3D2kJ78oK6NUsDlekVWK4mwxUDx+WDx3ut6o1lq
+	 bfWd75vi5pNRTRbOUyoFp+jj2j8JNbsGNnEHJEDkX8Hr2mL9knJicWMvcOccJ8Rn10PHj
+	 8qWzq7wRgxq4MIm7lAKEK2ODmQaemdHi9h+3MQATGtWhH1pAuB0BojvjqATxj0pr0YyxV
+	 dwVEEYe7E0yRyjjMK2nRSA/F5+/s79L6XZhRp46Du/BNoFvCvm7NqyrAaDQuSxpKC1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387546;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7nYAGokvNy4w1IN2J50dh3ZZuh4/DcxuInPQpQDQwuA=;
-	b=q5OwdGrqniGDh69L8nqLOdmj7o6Vps1VI6bDyJJG6bzn1kdH7Y1EABhdLJsVb9ZiHpjb
-	 IdCGTM+IcY7DFH/0AySZZvt9s9s2ArIz6pqQ0Ud4GdyezZladWwgXlwgwIlVJ9oOuvucR
-	 ODu3v6AGTKxaZoYEVdqC15GaI7pBobBgSEjqoM/Lu2C+BqxMlom3M2BnhYnZAIp3sexl6
-	 dk9r8/1o4X9qNG3zaqdTEQtHLutpSRp1ygd4udjwaIKmNdkrIU6L/sA/EBoJ6P9RIdtwc
-	 ZdVUhVaLupF9GWDjpcQaYTWahl58NMRur2yGBxyItlBLQvxqJsVAdwVaRlOp/A1kXnw==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=EjVN8BeiJ5lxotM5HUsqEBChF24DaLyJOEgaX/fq6hI=;
+	b=5oFqvgVnsRGe/+xGRvi+2N1rlXg9ixyEdwDi88Aic8gWoCWQ2AykOc5gJO8tXDkRxzpH
+	 rrkkMVVwFGaevUdgLJa1hsJT7U0fVCHWayPHXfq1Bk+YQUELX0Hj/IJKd0yk36F7Srh5X
+	 z1V/aAMkdAM0MxmgIbFLHBBt3fVKxP85qVODMlwJb16Tkrqu/9uNRkgBYo1qe8MAb1zNL
+	 jUfRrxYb8k6mvJ1Dk+guuoGMaMpmSvvtpwncjoXz2GD7yfeThbgPEAbx04uZzHnyLs2cc
+	 l+e4qerAFuWq2F/w5Ug1k9pEA6f1apuLJRUhYvi/dEq7O8/vNuefkij+yxKWWz7iEJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lneHdIAX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SFw19JAR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DCF5606A330
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:32:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CCCC606A330;
+	Fri,  4 Dec 2026 12:32:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lneHdIAX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C16F1F000CE;
-	Fri,  4 Dec 2026 12:32:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387543;
-	bh=7nYAGokvNy4w1IN2J50dh3ZZuh4/DcxuInPQpQDQwuA=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SFw19JAR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 796B51F000CE;
+	Fri,  4 Dec 2026 12:32:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796387545;
+	bh=EjVN8BeiJ5lxotM5HUsqEBChF24DaLyJOEgaX/fq6hI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lneHdIAXxw+HP75b+g3ShJCPxamUfiAOaAolxvIhTT3ivOegTqe4XmKVYde3n+8R4
-	 KVEASy6JXAS7hHQsht6fVtcgOYyJRYWrVynaaZ4Rv0VL9YKPgn7GXdd+yXc1pEUK0Y
-	 L7AhazKsXOqHoHTp+cfXfP/QE/vjWc2z5mpVSLrlNKncmd8DpNxT2Xr/pMbiqtBA/a
-	 4R7/lNWUlae6c7bZLgh/sUNS1wnBadCsQF1Vi8SYjiPCt8EZICzrTEXVs3ba5dnXQ1
-	 Pv3dLBo+7fXAzQeyKLcLMKc7Mt9LUeDLNuKfNJWoaYBClZglNBApkdmjj6YrvMQz0V
-	 iFJJy6xYzuutw==
-From: Sasha Levin <sashal@kernel.org>
+	b=SFw19JAR8ZyB8TPuwi78Fw3PC8mE7juh21P5ITwGDCFe7Y4CxISV6iVY9QUnEbaf4
+	 FEOTWRcPFgP8FO7LnFR1OdKtcxMF7JymGqmK8wknrFHcgM/ntGJbvT+r+TpX2XRnfa
+	 knVXwKSDzNxmdIfXoyQRebBmtdlXGym56WRTN5rw=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: "Nicholas E. Andrade" <sdnick484@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Ping-Ke Shih <pkshih@realtek.com>,
+	Kim Wooseok <5mghybrid@khu.ac.kr>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] ASoC: amd: acp: fix PDM ring buffer address on ACP7.x resume
-Date: Fri,  4 Dec 2026 07:32:22 -0500
-Message-ID: <20261204123157.3019848-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120240-vanquish-ankle-9f08@gregkh>
-References: <2026120240-vanquish-ankle-9f08@gregkh>
+Subject: [PATCH 6.1 0291/1059] wifi: rtl8xxxu: unwind incomplete receive startup
+Date: Fri,  4 Dec 2026 18:57:02 +0900
+Message-ID: <20261204100651.815824410@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,76 +64,238 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: "Nicholas E. Andrade" <sdnick484@gmail.com>
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit a3d8527ed469a31aeeb02c5e52ed89de410e46e6 ]
+------------------
 
-On ACP7.x the DMIC ring buffer lives at ACP7x_DMIC_MEM_WINDOW_START,
-and acp_dmic_prepare() programs ACP_WOV_RX_RINGBUFADDR accordingly.
-The system resume path (acp70_pcm_resume() -> restore_acp_pdm_params()
--> set_acp_pdm_ring_buffer()) however still uses the pre-ACP7.x
-calculation, stream->reg_offset + MEM_WINDOW_START (0x6080000).
+From: Kim Wooseok <5mghybrid@khu.ac.kr>
 
-That window is not backed by the PTEs config_acp_dma() writes for the
-DMIC stream (scratch offset 0x6000, i.e. window 0x4C00000), so after
-resume the ATU translates DMIC DMA through uninitialised SRAM and the
-ACP writes to random IOVAs. With the IOMMU enabled, a capture stream
-held open across s2idle produces a continuous stream of faults until
-it is closed, and captures nothing useful:
+[ Upstream commit 4c58fb8944a2cfbe5506534de0cf58646408d31a ]
 
-  snd_acp_pci 0000:c4:00.5: AMD-Vi: Event logged [IO_PAGE_FAULT
-  domain=0x0018 address=0x1ddeee9942398e20 flags=0x0030]
+rtl8xxxu_start() allocates and submits RX URBs one at a time. If a later
+allocation fails, the error path frees the TX pool but leaves earlier RX
+requests active. A partial TX or RX allocation failure can also leave
+ret at zero, so start reports success despite the incomplete setup.
 
-Commit 3ee257aba1d5 ("ASoC: amd: acp: Audio is not resuming after
-s0ix") fixed the same problem for the I2S restore path in
-set_acp_i2s_dma_fifo() but left the PDM path unchanged. Select the
-ACP7.x window there too, matching acp_dmic_prepare().
+Allocate the RX pool before submitting any of it, and return ENOMEM
+whenever a pool allocation fails. Pass start errors through
+rtl8xxxu_stop(), including interrupt URB submission failures, so the
+existing stop path cancels work and releases both active requests and
+partially allocated pools.
 
-Tested on a Lenovo ThinkPad P14s Gen 6 AMD (ACP rev 0x71, kernel
-7.3.1) by holding
-  arecord -D hw:CARD=acppdmmach,DEV=0 -f S32_LE -r 48000 -c 2
-open across s2idle: before the fix, IO_PAGE_FAULTs after every resume
-and no audio; after, no faults and audio captured correctly after
-resume.
+Share the submission loop with the RX worker. Both callers keep requests
+that fail with ENOMEM/EAGAIN. For a fatal error during startup, free the
+rest of the unsubmitted batch and return the error so start can unwind.
+In the worker, free only the failed request and continue with the rest
+of the batch.
 
-The bug was diagnosed and the fix drafted with the help of an AI
-coding assistant (Claude); the analysis, change and testing were
-reviewed and verified by the submitter on the hardware above.
+Keep the allocation loop in a small helper so the setup and error paths
+in start remain easy to follow.
 
-Fixes: f6f7d25b1103 ("ASoC: amd: acp: Add pte configuration for ACP7.0 platform")
-Cc: stable@vger.kernel.org
+On an RTL8192EU, I exercised every error exit in rtl8xxxu_start()
+except interrupt-URB allocation and submission failures, which this
+adapter does not use.
 
-Signed-off-by: Nicholas E. Andrade <sdnick484@gmail.com>
-Link: https://patch.msgid.link/20261109-for-next-v1-1-54a06f391bda@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
-[ sashal: Added a local chip = dev_get_platdata(dev) in set_acp_pdm_ring_buffer() and replaced ACP70_PCI_ID with this tree's ACP70_DEV, since neither exists in the older code. ]
+Fixes: 26f1fad29ad9 ("New driver: rtl8xxxu (mac80211)")
+Assisted-by: GPT-6 Astra
+Reviewed-by: Ping-Ke Shih <pkshih@realtek.com>
+Signed-off-by: Kim Wooseok <5mghybrid@khu.ac.kr>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260921-codex-rtl-rx-v3-submit-v4-2-eeb09fe8f791@khu.ac.kr
+[ sashal: Adapted to the older driver: rtl8xxxu_stop() takes no suspend argument and kmalloc_obj() became kmalloc(sizeof(), GFP_KERNEL), with a different file name and context. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/amd/acp/acp-legacy-common.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../wireless/realtek/rtl8xxxu/rtl8xxxu_core.c | 96 +++++++++++--------
+ 1 file changed, 54 insertions(+), 42 deletions(-)
 
-diff --git a/sound/soc/amd/acp/acp-legacy-common.c b/sound/soc/amd/acp/acp-legacy-common.c
-index e4af2640feeb1..5a6cbe50e462d 100644
---- a/sound/soc/amd/acp/acp-legacy-common.c
-+++ b/sound/soc/amd/acp/acp-legacy-common.c
-@@ -50,12 +50,16 @@ static void set_acp_pdm_ring_buffer(struct snd_pcm_substream *substream,
- 	struct acp_stream *stream = runtime->private_data;
- 	struct device *dev = dai->component->dev;
- 	struct acp_dev_data *adata = dev_get_drvdata(dev);
-+	struct acp_chip_info *chip = dev_get_platdata(dev);
+diff --git a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu_core.c b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu_core.c
+index 4a7f48f10b304..9033084135b68 100644
+--- a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu_core.c
++++ b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu_core.c
+@@ -71,6 +71,7 @@ MODULE_PARM_DESC(dma_agg_pages, "Set DMA aggregation pages (range 1-127, 0 to di
+ #define RTL8XXXU_TX_URB_LOW_WATER	25
+ #define RTL8XXXU_TX_URB_HIGH_WATER	32
  
- 	u32 physical_addr, pdm_size, period_bytes;
++static void rtl8xxxu_stop(struct ieee80211_hw *hw);
+ static int rtl8xxxu_submit_rx_urb(struct rtl8xxxu_priv *priv,
+ 				  struct rtl8xxxu_rx_urb *rx_urb);
  
- 	period_bytes = frames_to_bytes(runtime, runtime->period_size);
- 	pdm_size = frames_to_bytes(runtime, runtime->buffer_size);
--	physical_addr = stream->reg_offset + MEM_WINDOW_START;
-+	if (chip->acp_rev >= ACP70_DEV)
-+		physical_addr = ACP7x_DMIC_MEM_WINDOW_START;
-+	else
-+		physical_addr = stream->reg_offset + MEM_WINDOW_START;
+@@ -5259,6 +5260,28 @@ static void rtl8xxxu_free_rx_resources(struct rtl8xxxu_priv *priv)
+ 	spin_unlock_irqrestore(&priv->rx_urb_lock, flags);
+ }
  
- 	/* Init ACP PDM Ring buffer */
- 	writel(physical_addr, adata->acp_base + ACP_WOV_RX_RINGBUFADDR);
++static int rtl8xxxu_alloc_rx_urbs(struct rtl8xxxu_priv *priv)
++{
++	struct rtl8xxxu_rx_urb *rx_urb;
++	int i;
++
++	/* No RX work is active until the complete pool has been allocated. */
++	for (i = 0; i < RTL8XXXU_RX_URBS; i++) {
++		rx_urb = kmalloc(sizeof(struct rtl8xxxu_rx_urb), GFP_KERNEL);
++		if (!rx_urb)
++			return -ENOMEM;
++
++		usb_init_urb(&rx_urb->urb);
++		INIT_LIST_HEAD(&rx_urb->list);
++		rx_urb->hw = priv->hw;
++
++		list_add_tail(&rx_urb->list, &priv->rx_urb_pending_list);
++		priv->rx_urb_pending_count++;
++	}
++
++	return 0;
++}
++
+ static void rtl8xxxu_queue_rx_urb(struct rtl8xxxu_priv *priv,
+ 				  struct rtl8xxxu_rx_urb *rx_urb)
+ {
+@@ -5286,32 +5309,21 @@ static void rtl8xxxu_queue_rx_urb(struct rtl8xxxu_priv *priv,
+ 	spin_unlock_irqrestore(&priv->rx_urb_lock, flags);
+ }
+ 
+-static void rtl8xxxu_rx_urb_work(struct work_struct *work)
++static int rtl8xxxu_submit_rx_urbs(struct rtl8xxxu_priv *priv, bool startup)
+ {
+-	struct rtl8xxxu_priv *priv;
+ 	struct rtl8xxxu_rx_urb *rx_urb, *tmp;
+-	struct list_head local;
+ 	unsigned long flags;
++	LIST_HEAD(local);
+ 	int ret;
+ 
+-	priv = container_of(work, struct rtl8xxxu_priv, rx_urb_wq);
+-	INIT_LIST_HEAD(&local);
+-
+ 	spin_lock_irqsave(&priv->rx_urb_lock, flags);
+-
+ 	list_splice_init(&priv->rx_urb_pending_list, &local);
+ 	priv->rx_urb_pending_count = 0;
+-
+ 	spin_unlock_irqrestore(&priv->rx_urb_lock, flags);
+ 
+ 	list_for_each_entry_safe(rx_urb, tmp, &local, list) {
+ 		list_del_init(&rx_urb->list);
+ 		ret = rtl8xxxu_submit_rx_urb(priv, rx_urb);
+-		/*
+-		 * If out of memory or temporary error, put it back on the
+-		 * queue and try again. Otherwise the device is dead/gone
+-		 * and we should drop it.
+-		 */
+ 		switch (ret) {
+ 		case 0:
+ 			break;
+@@ -5320,11 +5332,29 @@ static void rtl8xxxu_rx_urb_work(struct work_struct *work)
+ 			rtl8xxxu_queue_rx_urb(priv, rx_urb);
+ 			break;
+ 		default:
++			usb_free_urb(&rx_urb->urb);
++			if (startup)
++				goto free_remaining;
+ 			dev_warn(&priv->udev->dev,
+ 				 "failed to requeue urb with error %i\n", ret);
+-			usb_free_urb(&rx_urb->urb);
+ 		}
+ 	}
++
++	return 0;
++
++free_remaining:
++	list_for_each_entry_safe(rx_urb, tmp, &local, list) {
++		list_del(&rx_urb->list);
++		usb_free_urb(&rx_urb->urb);
++	}
++	return ret;
++}
++
++static void rtl8xxxu_rx_urb_work(struct work_struct *work)
++{
++	struct rtl8xxxu_priv *priv = container_of(work, struct rtl8xxxu_priv, rx_urb_wq);
++
++	rtl8xxxu_submit_rx_urbs(priv, false);
+ }
+ 
+ /*
+@@ -6434,7 +6464,6 @@ static void rtl8xxxu_watchdog_callback(struct work_struct *work)
+ static int rtl8xxxu_start(struct ieee80211_hw *hw)
+ {
+ 	struct rtl8xxxu_priv *priv = hw->priv;
+-	struct rtl8xxxu_rx_urb *rx_urb;
+ 	struct rtl8xxxu_tx_urb *tx_urb;
+ 	unsigned long flags;
+ 	int ret, i;
+@@ -6449,14 +6478,13 @@ static int rtl8xxxu_start(struct ieee80211_hw *hw)
+ 	if (priv->usb_interrupts) {
+ 		ret = rtl8xxxu_submit_int_urb(hw);
+ 		if (ret)
+-			goto exit;
++			goto error_out;
+ 	}
+ 
+ 	for (i = 0; i < RTL8XXXU_TX_URBS; i++) {
+ 		tx_urb = kmalloc(sizeof(struct rtl8xxxu_tx_urb), GFP_KERNEL);
+ 		if (!tx_urb) {
+-			if (!i)
+-				ret = -ENOMEM;
++			ret = -ENOMEM;
+ 
+ 			goto error_out;
+ 		}
+@@ -6467,31 +6495,21 @@ static int rtl8xxxu_start(struct ieee80211_hw *hw)
+ 		priv->tx_urb_free_count++;
+ 	}
+ 
++	ret = rtl8xxxu_alloc_rx_urbs(priv);
++	if (ret)
++		goto error_out;
++
+ 	priv->tx_stopped = false;
+ 
+ 	spin_lock_irqsave(&priv->rx_urb_lock, flags);
+ 	priv->shutdown = false;
+ 	spin_unlock_irqrestore(&priv->rx_urb_lock, flags);
+ 
+-	for (i = 0; i < RTL8XXXU_RX_URBS; i++) {
+-		rx_urb = kmalloc(sizeof(struct rtl8xxxu_rx_urb), GFP_KERNEL);
+-		if (!rx_urb) {
+-			if (!i)
+-				ret = -ENOMEM;
+-
+-			goto error_out;
+-		}
+-		usb_init_urb(&rx_urb->urb);
+-		INIT_LIST_HEAD(&rx_urb->list);
+-		rx_urb->hw = hw;
+-
+-		ret = rtl8xxxu_submit_rx_urb(priv, rx_urb);
+-		if (ret)
+-			rtl8xxxu_queue_rx_urb(priv, rx_urb);
+-	}
++	ret = rtl8xxxu_submit_rx_urbs(priv, true);
++	if (ret)
++		goto error_out;
+ 
+ 	schedule_delayed_work(&priv->ra_watchdog, 2 * HZ);
+-exit:
+ 	/*
+ 	 * Accept all data and mgmt frames
+ 	 */
+@@ -6503,13 +6521,7 @@ static int rtl8xxxu_start(struct ieee80211_hw *hw)
+ 	return ret;
+ 
+ error_out:
+-	rtl8xxxu_free_tx_resources(priv);
+-	/*
+-	 * Disable all data and mgmt frames
+-	 */
+-	rtl8xxxu_write16(priv, REG_RXFLTMAP2, 0x0000);
+-	rtl8xxxu_write16(priv, REG_RXFLTMAP0, 0x0000);
+-
++	rtl8xxxu_stop(hw);
+ 	return ret;
+ }
+ 
 -- 
 2.53.0
+
+
 
