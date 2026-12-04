@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355232;
-	b=iw3ueyk17f8O4YVgfl3G8JTjqmTnEo0Wb7KGB1f5sJHHoCQFBKyRFaMagtJMnZGBuu/w
-	 f5AmpQ7Q5T0qGrG5b8rWzb5Az3WIfnARZ40apzSBvPE+jzDafxzmtobNqUy1ZBu3YlGRX
-	 StUyoh2+bedk15YRo1AKYXjqc0Wp1d1K9YXVrz8rmz0GaWC8DrxoBUEz485yQBkgYfebK
-	 cVrIFoekNJ88KPr4Nwm2n1KiGsqFEmINiqrGWDWDYRTqnkp2rnFI7U+7FfXzbsByNmmbK
-	 lvyhepH0n3e5nfHQzTxujy70o3uWP4H/0rIyr8orP1852uKQkBQERuaAT2qUj2JCmRA==
+	t=1796355233;
+	b=LLmsX2UvFiGHlOhqcg63ooINAkhbhetFbB72P6Bll75u9c7NUE7EEnqDTodzR4cHYNuz
+	 c4QrVnnloUMdhUWt1nD2c7aiMiJ8HDYIwJpT8o7BDdWzl1D/CavkY9oVRpE3CiJ0+OopP
+	 P6NLDHjDUbx0HIittd7jbiZXR59P0yYwOTPYp2baB8wywbIsdVvBSzzn3aypPk/WY05pm
+	 v9TevheVJHPpUqhlzj0jtK2L69YVSKFQtiYgUwDnJRNwU20cQ08J2XJsIZC+SUmWNsE7B
+	 lwn840wBHdULYRxDXstJkVOp80aeTbB/JQ+O8Z3DRiB2xwYMmNcCg6Wz8N5BaVarAcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355233;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=wwNIoiM65N7RGY9sWCHLJCrtmtwLZ897YR3XarWf2E0=;
-	b=2OHS+J0GKLJNpCUJVL36E9XJGtM+pdi47IHTIbK2cbQ1LqB4nmQWKNen4csi5pN6LwDG
-	 5Q2DG6g4aRpWCyl6dqNw94P187/W5U4LDG0UDfiJmOHcrn2Vu/RjsxS7qLL7U272tvngY
-	 gPWSit88OU1HWZnrOO4kJCDrpl1muDMmy/3P9AazlKLpVsb2hx3apLUHJ2FfxVkeAWvBm
-	 uaSSbQs5NwQZEtj8xbRMhUIxX9ny3P7maCTYY5mqlohd63hst41BuZmrTGZhi6Bi7HfLu
-	 W8gT4LdPfYsBPg+4LMh1vAO4rUmpc/1B8L1gb8KU1AyYT/OiAOguuP9lQg9iDPHRyJw==
+	bh=2n7HSO/W+hnq4YOt6QR2tSGdGmoScrhD+5HNAl9M3lY=;
+	b=u3tung23HvHZCbzXdEE+4v0HSe7vtG3ZrFv3TZ/J58r9B5SW7NaZsF9t9dlGHB9jy73e
+	 rohiKAoW9FZFtzagMwi/xtiJzwGib3wCXWry4LEhWfGUqctSgw0brhdJIUWjnDdRNsPzT
+	 3P6Hyz2FTjdg6ZiC7UCMO9f6oFX/GYlaAchK7ffLNE1LdNfiRvTkKECs4czHYjkP/P3ke
+	 U43mBbdhWS8+kEw/d8JYJ+Fhq7XE8pJOUNuesIe/M5MmvhVqBBNJvC4tYnxcV9hpY1iI1
+	 RPZKppTq5ankjxfrlsvYTQ4rk8qa0ssZHNx3zrLXccO0WEmGrcNP600xtdPNbAJUpFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrVNkw+y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ERHHsJMg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E3E6606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:33:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62179606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:33:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrVNkw+y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98DAA1F000C2;
-	Fri,  4 Dec 2026 03:33:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ERHHsJMg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F3621F00897;
+	Fri,  4 Dec 2026 03:33:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796355232;
-	bh=wwNIoiM65N7RGY9sWCHLJCrtmtwLZ897YR3XarWf2E0=;
+	s=k20260515; t=1796355233;
+	bh=2n7HSO/W+hnq4YOt6QR2tSGdGmoScrhD+5HNAl9M3lY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FrVNkw+y7SqEsZF5NZ8nzWSS+9k1NuuUBFBjGMW4UpOe9S/4nugWggsMl6qO/Bla6
-	 3ZcqgM6LsTidSCu/MPZdUQFeGKd/J6T9AOCpBCFqR76a62uyBCWLH627CngV+fMMlv
-	 6NgMulftAeOMI8qYnPm3Km3zD9IKM65AadCBh4GaKpcoao2yd4/ejGVXxs33qgqElo
-	 OfPxtcGD+r7ZnHxRTh1YzitsePJoFvSJlE7KlsTjAYtX5crT53znm92MJv0gaJe61C
-	 ZO0PwVRdT24dbZefoHfbjGfNxpy2yjqVSDEPU9n65Jm3xgOcU/6dkkRkpA8mGq061V
-	 F1gNrNbSG0jVg==
+	b=ERHHsJMg+y8W/4vHeEBN5cgPVb2DkRKYAUGAF9Y9TVJ4qwG5YYojEt11igmAZSPFk
+	 75omQz2mbFNoDMRvySwxDup+4lhvoCKiauRZgeK3JGsPxQ+/RaeHw+sDv/L4K094RY
+	 OdI1x3GlISVhno5bhpoSW7+xBDdnhwwNeFlVxDJxCgymQNEZPD7ZcPGSYO179wlWkx
+	 7kfsSSFPNtlvjPx4nhOsuxL/ggCkCcVQS7PiCiC/4McGVlteFxxgYDAUX/3MCwdsil
+	 L5fGjn9nDwzRpSixFNFkn7n3eAKxljYSRdmxDI94g2ERmM/I561S0rO+kIbXTlX9Ci
+	 6ssXlZ3mK1qyw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Tingmao Wang <m@maowtm.org>,
+Cc: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>,
+	Dwi Siswanto <me@dw1.io>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 1/2] landlock: Wrap per-layer access masks in struct layer_config
-Date: Thu,  3 Dec 2026 22:33:49 -0500
-Message-ID: <20261204033343.2425352-1-sashal@kernel.org>
+Subject: [PATCH 7.3.y 2/2] landlock: Fix layer composition of LANDLOCK_ACCESS_FS_REFER
+Date: Thu,  3 Dec 2026 22:33:50 -0500
+Message-ID: <20261204033343.2425352-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120246-game-askew-4ecc@gregkh>
+In-Reply-To: <20261204033343.2425352-1-sashal@kernel.org>
 References: <2026120246-game-askew-4ecc@gregkh>
+ <20261204033343.2425352-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,355 +65,94 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mickaël Salaün <mic@digikod.net>
+From: Günther Noack <gnoack3000@gmail.com>
 
-[ Upstream commit 68ba67106a3c7529672b7f2189916442a1ee09b5 ]
+[ Upstream commit 0ad8ea7fa7dc0f0d0e45f7ed4933d5433dac4291 ]
 
-The domain layer FAM stores struct access_masks values directly, while a
-ruleset stores the equivalent single mutable value.  Per-category
-permissions need additional per-layer data beyond the handled-access
-bitfields.
+In landlock_get_fs_access_mask(), only add the
+LANDLOCK_ACCESS_FS_REFER right if any filesystem access rights are
+handled at all.  This prevents us from accidentally treating
+non-filesystem layers as if they handled LANDLOCK_ACCESS_FS_REFER.
 
-Introduce struct layer_config as the common value type.  Keeping the
-handled bitfields in its .handled member leaves struct access_masks as a
-lightweight parameter type for functions that only need those bitfields,
-while the complete layer can be snapshotted with one assignment.
+landlock_get_fs_access_mask() is used when initializing the layer
+masks for doing access right checks, so this bug meant that we
+unintentionally denied "refer" (e.g., link, rename) operations in
+layered cases, where the same operation would have been accepted if
+only either one of the two layers had been enforced.  If the rulesets
+individually allow an operation, the composition of these rulesets
+should also allow it.
 
-At this point struct layer_config only wraps the four-byte access_masks,
-so it does not grow the per-domain allocation: the maximum 16-entry FAM
-remains 64 bytes.
+The bug only manifests as soon as one other layer handles filesystem
+access rights.  Otherwise, Landlock filesystem path walk is guarded by
+an early exit for the case that no filesystem-enforcing layer exists.
 
-No functional change.
-
-Cc: Günther Noack <gnoack@google.com>
-Reviewed-by: Günther Noack <gnoack@google.com>
-Reviewed-by: Tingmao Wang <m@maowtm.org>
-Link: https://patch.msgid.link/20261014082718.1435842-3-mic@digikod.net
+Reported-by: Dwi Siswanto <me@dw1.io>
+Closes: https://github.com/landlock-lsm/linux/issues/67
+Closes: https://github.com/landlock-lsm/go-landlock/issues/66
+Fixes: fff69fb03dde ("landlock: Support network rules with TCP bind and connect")
+Cc: stable@vger.kernel.org
+Signed-off-by: Günther Noack <gnoack3000@gmail.com>
+Link: https://patch.msgid.link/20261113-b4-landlock-refer-nonfs-layer-v3-1-02d7e42bcdfd@gmail.com
 Signed-off-by: Mickaël Salaün <mic@digikod.net>
-Stable-dep-of: 0ad8ea7fa7dc ("landlock: Fix layer composition of LANDLOCK_ACCESS_FS_REFER")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/trace/events/landlock.h |  6 +++---
- security/landlock/access.h      | 32 +++++++++++++++++++++++---------
- security/landlock/cred.h        |  2 +-
- security/landlock/domain.c      | 10 +++++-----
- security/landlock/domain.h      | 29 ++++++++++++++---------------
- security/landlock/fs.c          |  2 +-
- security/landlock/net.c         |  2 +-
- security/landlock/ruleset.c     |  6 +++---
- security/landlock/ruleset.h     |  5 ++---
- security/landlock/syscalls.c    |  4 ++--
- 10 files changed, 55 insertions(+), 43 deletions(-)
+ security/landlock/domain.h       | 13 ++++++++++---
+ security/landlock/errata/abi-4.h | 21 +++++++++++++++++++++
+ 2 files changed, 31 insertions(+), 3 deletions(-)
 
-diff --git a/include/trace/events/landlock.h b/include/trace/events/landlock.h
-index 3a43638c9bc29..215d08c1e03dc 100644
---- a/include/trace/events/landlock.h
-+++ b/include/trace/events/landlock.h
-@@ -353,9 +353,9 @@ TRACE_EVENT(landlock_create_ruleset,
- 	TP_fast_assign(
- 		__entry->ruleset_id	= ruleset->id;
- 		__entry->ruleset_version = ruleset->version;
--		__entry->handled_fs	= ruleset->handled_masks.fs;
--		__entry->handled_net	= ruleset->handled_masks.net;
--		__entry->scoped		= ruleset->handled_masks.scope;
-+		__entry->handled_fs	= ruleset->layer.handled.fs;
-+		__entry->handled_net	= ruleset->layer.handled.net;
-+		__entry->scoped		= ruleset->layer.handled.scope;
- 	),
- 
- 	TP_printk("ruleset=%llx.%llu handled_fs=%s handled_net=%s scoped=%s",
-diff --git a/security/landlock/access.h b/security/landlock/access.h
-index f843835851d01..1b1dede279255 100644
---- a/security/landlock/access.h
-+++ b/security/landlock/access.h
-@@ -19,9 +19,9 @@
- 
- /*
-  * All access rights that are denied by default whether they are handled or not
-- * by a ruleset/layer.  This must be ORed with all domain->handled_masks[]
-- * entries when we need to get the absolute handled access masks, see
-- * landlock_upgrade_handled_access_masks().
-+ * by a ruleset/layer.  This must be ORed with the .handled field of all
-+ * domain->layers[] entries when we need to get the absolute handled access
-+ * masks, see landlock_upgrade_handled_layer_config().
-  */
- /* clang-format off */
- #define _LANDLOCK_ACCESS_FS_INITIALLY_DENIED ( \
-@@ -45,7 +45,7 @@ static_assert(BITS_PER_TYPE(access_mask_t) >= LANDLOCK_NUM_SCOPE);
- /* Makes sure for_each_set_bit() and for_each_clear_bit() calls are OK. */
- static_assert(sizeof(unsigned long) >= sizeof(access_mask_t));
- 
--/* Ruleset access masks. */
-+/* Access masks (bitfields only). */
- struct access_masks {
- 	access_mask_t fs : LANDLOCK_NUM_ACCESS_FS;
- 	access_mask_t net : LANDLOCK_NUM_ACCESS_NET;
-@@ -61,6 +61,20 @@ union access_masks_all {
- static_assert(sizeof(typeof_member(union access_masks_all, masks)) ==
- 	      sizeof(typeof_member(union access_masks_all, all)));
- 
-+/**
-+ * struct layer_config - Per-layer access configuration
-+ *
-+ * A ruleset stores one mutable layer and a domain stores a flexible array of
-+ * immutable layers.
-+ */
-+struct layer_config {
-+	/**
-+	 * @handled: Bitmask of access rights handled (i.e. restricted) by this
-+	 * layer.
-+	 */
-+	struct access_masks handled;
-+};
-+
- #define _LANDLOCK_LAYER_MASK_PADDING                              \
- 	(BITS_PER_TYPE(access_mask_t) - LANDLOCK_NUM_ACCESS_MAX - \
- 	 IS_ENABLED(CONFIG_SECURITY_LANDLOCK_LOG))
-@@ -131,17 +145,17 @@ static_assert(BITS_PER_TYPE(deny_masks_t) >=
- static_assert(HWEIGHT(LANDLOCK_MAX_NUM_LAYERS) == 1);
- 
- /* Upgrades with all initially denied by default access rights. */
--static inline struct access_masks
--landlock_upgrade_handled_access_masks(struct access_masks access_masks)
-+static inline struct layer_config
-+landlock_upgrade_handled_layer_config(struct layer_config layer_config)
- {
- 	/*
- 	 * All access rights that are denied by default whether they are
- 	 * explicitly handled or not.
- 	 */
--	if (access_masks.fs)
--		access_masks.fs |= _LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
-+	if (layer_config.handled.fs)
-+		layer_config.handled.fs |= _LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
- 
--	return access_masks;
-+	return layer_config;
- }
- 
- /* Checks the subset relation between access masks. */
-diff --git a/security/landlock/cred.h b/security/landlock/cred.h
-index a5ff9957949a1..1c6a4838f38b0 100644
---- a/security/landlock/cred.h
-+++ b/security/landlock/cred.h
-@@ -138,7 +138,7 @@ landlock_get_applicable_subject(const struct cred *const cred,
- 	for (layer_level = domain->num_layers - 1; layer_level >= 0;
- 	     layer_level--) {
- 		union access_masks_all layer = {
--			.masks = domain->handled_masks[layer_level],
-+			.masks = domain->layers[layer_level].handled,
- 		};
- 
- 		if (layer.all & masks_all.all) {
-diff --git a/security/landlock/domain.c b/security/landlock/domain.c
-index 4031b581be07c..ff1750e8e5322 100644
---- a/security/landlock/domain.c
-+++ b/security/landlock/domain.c
-@@ -50,7 +50,7 @@ static struct landlock_domain *create_domain(const u32 num_layers)
- 	struct landlock_domain *new_domain;
- 
- 	build_check_domain();
--	new_domain = kzalloc_flex(*new_domain, handled_masks, num_layers,
-+	new_domain = kzalloc_flex(*new_domain, layers, num_layers,
- 				  GFP_KERNEL_ACCOUNT);
- 	if (!new_domain)
- 		return ERR_PTR(-ENOMEM);
-@@ -328,8 +328,8 @@ static int merge_ruleset(struct landlock_domain *const dst,
- 	if (WARN_ON_ONCE(dst->num_layers < 1))
- 		return -EINVAL;
- 
--	dst->handled_masks[dst->num_layers - 1] =
--		landlock_upgrade_handled_access_masks(src->handled_masks);
-+	dst->layers[dst->num_layers - 1] =
-+		landlock_upgrade_handled_layer_config(src->layer);
- 
- 	/* Merges the @src inode tree. */
- 	err = merge_tree(dst, src, LANDLOCK_KEY_INODE);
-@@ -404,8 +404,8 @@ static int inherit_ruleset(struct landlock_domain *const parent,
- 	/*
- 	 * Copies the parent layer stack and leaves a space for the new layer.
- 	 */
--	memcpy(child->handled_masks, parent->handled_masks,
--	       flex_array_size(parent, handled_masks, parent->num_layers));
-+	memcpy(child->layers, parent->layers,
-+	       flex_array_size(parent, layers, parent->num_layers));
- 
- 	if (WARN_ON_ONCE(!parent->hierarchy))
- 		return -EINVAL;
 diff --git a/security/landlock/domain.h b/security/landlock/domain.h
-index 428c1d9890dbf..c46f962ef86d4 100644
+index c46f962ef86d4..ed4daad2257c9 100644
 --- a/security/landlock/domain.h
 +++ b/security/landlock/domain.h
-@@ -217,7 +217,7 @@ struct landlock_domain {
- 		 * @work_free: Enables to free a domain within a lockless
- 		 * section.  This is only used by landlock_put_domain_deferred()
- 		 * when @usage reaches zero.  The fields @usage, @num_layers and
--		 * @handled_masks are then unused.
-+		 * @layers are then unused.
- 		 */
- 		struct work_struct work_free;
- 		struct {
-@@ -233,15 +233,14 @@ struct landlock_domain {
- 			 */
- 			u32 num_layers;
- 			/**
--			 * @handled_masks: Contains the subset of filesystem and
--			 * network actions that are restricted by a domain.  A
--			 * domain saves all layers of merged rulesets in a stack
--			 * (FAM), starting from the first layer to the last one.
--			 * These layers are used when merging rulesets, for user
--			 * space backward compatibility (i.e. future-proof), and
--			 * to properly handle merged rulesets without
--			 * overlapping access rights.  These layers are set once
--			 * and never changed for the lifetime of the domain.
-+			 * @layers: Per-layer access configuration.  A domain
-+			 * saves all layers of merged rulesets in a stack (FAM),
-+			 * starting from the first layer to the last one.  These
-+			 * layers are used when merging rulesets, for user space
-+			 * backward compatibility (i.e. future-proof), and to
-+			 * properly handle merged rulesets without overlapping
-+			 * access rights.  These layers are set once and never
-+			 * changed for the lifetime of the domain.
- 			 *
- 			 * Not annotated with __counted_by(num_layers): clang
- 			 * miscomputes the counter address for a FAM nested in
-@@ -249,7 +248,7 @@ struct landlock_domain {
- 			 * FORTIFY:
- 			 * https://github.com/llvm/llvm-project/pull/228309
- 			 */
--			struct access_masks handled_masks[];
-+			struct layer_config layers[];
- 		};
- 	};
- };
-@@ -259,7 +258,7 @@ landlock_get_fs_access_mask(const struct landlock_domain *const domain,
+@@ -257,9 +257,16 @@ static inline access_mask_t
+ landlock_get_fs_access_mask(const struct landlock_domain *const domain,
  			    const u16 layer_level)
  {
- 	/* Handles all initially denied by default access rights. */
--	return domain->handled_masks[layer_level].fs |
-+	return domain->layers[layer_level].handled.fs |
- 	       _LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
- }
- 
-@@ -267,14 +266,14 @@ static inline access_mask_t
- landlock_get_net_access_mask(const struct landlock_domain *const domain,
- 			     const u16 layer_level)
- {
--	return domain->handled_masks[layer_level].net;
-+	return domain->layers[layer_level].handled.net;
+-	/* Handles all initially denied by default access rights. */
+-	return domain->layers[layer_level].handled.fs |
+-	       _LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
++	access_mask_t handled = domain->layers[layer_level].handled.fs;
++
++	/*
++	 * Handles all initially denied by default access rights, but only for
++	 * layers handling filesystem accesses.
++	 */
++	if (handled)
++		handled |= _LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
++
++	return handled;
  }
  
  static inline access_mask_t
- landlock_get_scope_mask(const struct landlock_domain *const domain,
- 			const u16 layer_level)
- {
--	return domain->handled_masks[layer_level].scope;
-+	return domain->layers[layer_level].handled.scope;
- }
- 
- /**
-@@ -293,7 +292,7 @@ landlock_union_access_masks(const struct landlock_domain *const domain)
- 
- 	for (layer_level = 0; layer_level < domain->num_layers; layer_level++) {
- 		union access_masks_all layer = {
--			.masks = domain->handled_masks[layer_level],
-+			.masks = domain->layers[layer_level].handled,
- 		};
- 
- 		matches.all |= layer.all;
-diff --git a/security/landlock/fs.c b/security/landlock/fs.c
-index 0959e9f487e62..2ab67bcad1983 100644
---- a/security/landlock/fs.c
-+++ b/security/landlock/fs.c
-@@ -342,7 +342,7 @@ int landlock_append_fs_rule(struct landlock_ruleset *const ruleset,
- 
- 	/* Transforms relative access rights to absolute ones. */
- 	access_rights |= LANDLOCK_MASK_ACCESS_FS &
--			 ~(ruleset->handled_masks.fs |
-+			 ~(ruleset->layer.handled.fs |
- 			   _LANDLOCK_ACCESS_FS_INITIALLY_DENIED);
- 	id.key.object = get_inode_object(d_backing_inode(path->dentry));
- 	if (IS_ERR(id.key.object))
-diff --git a/security/landlock/net.c b/security/landlock/net.c
-index 6fe0dbde3b787..8fd73cf4bd15b 100644
---- a/security/landlock/net.c
-+++ b/security/landlock/net.c
-@@ -35,7 +35,7 @@ int landlock_append_net_rule(struct landlock_ruleset *const ruleset,
- 	BUILD_BUG_ON(sizeof(port) > sizeof(id.key.data));
- 
- 	/* Transforms relative access rights to absolute ones. */
--	access_rights |= LANDLOCK_MASK_ACCESS_NET & ~ruleset->handled_masks.net;
-+	access_rights |= LANDLOCK_MASK_ACCESS_NET & ~ruleset->layer.handled.net;
- 
- 	mutex_lock(&ruleset->lock);
- 	err = landlock_insert_rule(ruleset, id, access_rights, flags);
-diff --git a/security/landlock/ruleset.c b/security/landlock/ruleset.c
-index a5d135d085cb0..edf9396deac65 100644
---- a/security/landlock/ruleset.c
-+++ b/security/landlock/ruleset.c
-@@ -64,20 +64,20 @@ landlock_create_ruleset(const access_mask_t fs_access_mask,
- 					   LANDLOCK_MASK_ACCESS_FS;
- 
- 		WARN_ON_ONCE(fs_access_mask != mask);
--		new_ruleset->handled_masks.fs |= mask;
-+		new_ruleset->layer.handled.fs |= mask;
- 	}
- 	if (net_access_mask) {
- 		const access_mask_t mask = net_access_mask &
- 					   LANDLOCK_MASK_ACCESS_NET;
- 
- 		WARN_ON_ONCE(net_access_mask != mask);
--		new_ruleset->handled_masks.net |= mask;
-+		new_ruleset->layer.handled.net |= mask;
- 	}
- 	if (scope_mask) {
- 		const access_mask_t mask = scope_mask & LANDLOCK_MASK_SCOPE;
- 
- 		WARN_ON_ONCE(scope_mask != mask);
--		new_ruleset->handled_masks.scope |= mask;
-+		new_ruleset->layer.handled.scope |= mask;
- 	}
- 	return new_ruleset;
- }
-diff --git a/security/landlock/ruleset.h b/security/landlock/ruleset.h
-index cf77f1806a950..56ccd8305c9fc 100644
---- a/security/landlock/ruleset.h
-+++ b/security/landlock/ruleset.h
-@@ -188,10 +188,9 @@ struct landlock_ruleset {
- 	 */
- 	struct access_masks quiet_masks;
- 	/**
--	 * @handled_masks: Contains the subset of filesystem and network actions
--	 * that are handled by this ruleset.
-+	 * @layer: Access configuration for this ruleset's single mutable layer.
- 	 */
--	struct access_masks handled_masks;
-+	struct layer_config layer;
- };
- 
- struct landlock_ruleset *
-diff --git a/security/landlock/syscalls.c b/security/landlock/syscalls.c
-index 1d02d57f4c48c..b6200ce5b726c 100644
---- a/security/landlock/syscalls.c
-+++ b/security/landlock/syscalls.c
-@@ -377,7 +377,7 @@ static int add_rule_path_beneath(struct landlock_ruleset *const ruleset,
- 		return -ENOMSG;
- 
- 	/* Checks that allowed_access matches the @ruleset constraints. */
--	mask = ruleset->handled_masks.fs;
-+	mask = ruleset->layer.handled.fs;
- 	if ((path_beneath_attr.allowed_access | mask) != mask)
- 		return -EINVAL;
- 
-@@ -418,7 +418,7 @@ static int add_rule_net_port(struct landlock_ruleset *ruleset,
- 		return -ENOMSG;
- 
- 	/* Checks that allowed_access matches the @ruleset constraints. */
--	mask = ruleset->handled_masks.net;
-+	mask = ruleset->layer.handled.net;
- 	if ((net_port_attr.allowed_access | mask) != mask)
- 		return -EINVAL;
- 
+diff --git a/security/landlock/errata/abi-4.h b/security/landlock/errata/abi-4.h
+index fe11ec7d7ddf5..9784ca6450730 100644
+--- a/security/landlock/errata/abi-4.h
++++ b/security/landlock/errata/abi-4.h
+@@ -20,3 +20,24 @@
+  * that rely on these protocols while using Landlock network restrictions.
+  */
+ LANDLOCK_ERRATUM(1)
++
++/**
++ * DOC: erratum_5
++ *
++ * Erratum 5: Denial of ``LANDLOCK_ACCESS_FS_REFER`` in layered domains
++ * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++ *
++ * This fix addresses an issue where ``LANDLOCK_ACCESS_FS_REFER`` was implicitly
++ * handled in domain layers that handle no filesystem access rights.
++ *
++ * With this fix, a reparenting operation is allowed in a layered Landlock
++ * domain if and only if each layer, enforced on its own, would allow it.
++ *
++ * Impact:
++ *
++ * In kernels without this fix, if a domain combined a layer that handles
++ * filesystem access rights with a layer that doesn't, the resulting layered
++ * domain would deny all ``LANDLOCK_ACCESS_FS_REFER`` operations, even when the
++ * filesystem layer granted these operations with a rule.
++ */
++LANDLOCK_ERRATUM(5)
 -- 
 2.53.0
 
