@@ -1,50 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368803;
-	b=uC63KUYdz+KudTbJcxHCJVQDV5kGa7WGJ+SY1S+I3FBBET4p9qydrlDmbiTAwhVcu7id
-	 9TgAKnhaQEHm3yZ9eV3B0/Byg0hFZfNL0w3VtWZ0pHK6n9hHRnjQqlsRosUvhoEXlHysv
-	 RlKuHzilwGVN8fd+IbsNozeT6/nR324MwGFpoPK87njijtnVFpBxSbq56iAPBrRjN+I8X
-	 Fzu5x1Y6b074cHjhAcp/4MkoXB9w99/xGaQYUr8JGYHNRU6JjePOlePJe5Xkc8PtVnqAp
-	 VIiHVXCGPLZYCX2TFzgXPbbKTIhY1YgL1vHviID11Ff5bIWrj3+18O8SSDMvdrfnGFg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368803;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=QH/5I4ZpoB6pBhN6zPqvMropJCwGqLe3LbgZK3SzStM=;
-	b=Joibr6LpkrFTkiYDW55qzY3joETz6rt5NwPetavkkOPLryttctypFJfy4O7dhOnCyu+/
-	 yfjUs2/xd3Nvf5L/U0GtWbo8JVwh0zfDl5Veg/zjtTu1f59VHnCU9lBXicpLZWBse0jq5
-	 eGSyiKm1hqOR4iyR2z8CyA7lm5kDxyGuiFR+W0rn4wCjI6pKOx/i1g6YAt52bjEiSib4E
-	 xAE7XIGtHcfSTP3mCrWWQfzl4EnWdSD1dmTxvQtkafGlryDAJrJlb/Gy/ICxp6TNZfIi3
-	 am5y1hPPVLhDY4pacVS2XNlvZ9F9Z03IDGCSQ/JqsFjt0Msadug2Zkg8zmmyIOWQwuQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ivdd6OYd;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796369051;
+	b=zEVItSYLGogU88A+sSBWj6Ty3iinmMTScSfU8wf7NvbCFVRQXnYzBN6O7tBN/E4yNHjG
+	 XWpIeFsSqfrIekJr6IUQfyrMR9/7QCZSE+tVaD2++dmPJquxjrOz9pxS16tH/refztlPq
+	 1O20hb0yk5YGVX5PvxbU+4jN4kNWwPa0Mc7Y7KjjbNzouYWJgoPKpOasOYBF/AymyQaSu
+	 KQoQiQfTqjvVNE9QeBzK7CHstQGFzfxMddyzI7DTjdtxcFh3OXDVKtfMJOSrrlsAcMglB
+	 Yi09TNmA7I7oDDB7Kb6EkY4qPBe7r+1pqn4LPRx0GkIcCC+6otdzO4mNDMPAIYdOz7Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369051;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:MIME-Version:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=Zs2v173kW7Ov+PrwsfuBdft7cYXnAWZsOCca3RKhuCY=;
+	b=csxHGHqQECqHY+IZ+m3SnfkBWkHva/5067FmlvdJpnEpYwr1ZuR6kiI4nppuXF5Un11Y
+	 KAn+PSFZ/GnF6rIBeFpW0PLnMLHwPB1seKmpp0XV7/mCnujCK5UjbSlLrBmgnMCLc93oG
+	 ppT3gl2YxWBoEfinK3V7213tZxKxFNQpumVrfUbFNTJOBPcuruc0futEg2MPBnfvpfmwJ
+	 JvUO7Y3wp9R01YEcKPvKJtWtVGOjFBj8NkaHm8bHj4n/qNpXMdECKYnoohQL98bONvWfJ
+	 5SNk3lDhXF0GMG9s3EhNv52obPQMg5mzcKO0Hm+U52oeJ6NdLT0kVecZxo7/jSx0D+w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abEranx8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465BB606A322;
+	Fri,  4 Dec 2026 07:24:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abEranx8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796369050;
+	b=GQObv8wsmDLqMGFxeJ8zDEJ1R0nhcEI0F7m57Sn3gtb0Mejxi9O5dIDGqTpRq/2tW7UX
+	 TcQYPKH3YdIhOpasfHP+PO17UaQSUDZduiah41V+pu7KFdPKV70je7PQjGak++V6h8pWm
+	 tn9wSqhT+ZsRln4ehT38auMmIQDvlgI50mogciU3THIM26k0zRRAp/FUd7zNIoLMuhVAa
+	 fPsP0vpPIUK8X4DABngbb/xP2Svsg9R3V6Axixtc/c7Yv9tAExq+wqZUgOKjQfEGUm5XZ
+	 cjtI4rSn2hmydLU4li8GyYQmepKOcI8IltYp1Rjr9hewoR4VLnZtdiDb+Z2ciciJsgg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796369050;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:MIME-Version:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=Zs2v173kW7Ov+PrwsfuBdft7cYXnAWZsOCca3RKhuCY=;
+	b=ScSQP8G7EMZ0QRwPVAYcD8RXe5ZVvLNGSNKGC4ZkxEVB0IlkW24Cz1i3VZzMSlo91/ia
+	 RBFerxriAAzYvSjzVF7s0zGEzSjc4mUdqsVVzBo2tDdiypkeEGZfvkP4iafHCzYUocKdp
+	 5YEBjKtsZI91qMtB9KdlDVjhMTVzv5eMhNsyTnbi2+Tv2grPBAsGvKPWaoGsEJoGpZGzB
+	 HrhkXsQ4LXdmwyKT8hpxnbDRrWTfprKniO4Cav1A5kLImrmIVuSfoegXdpKHt+8e8nlqp
+	 aBE4mt/5mjgURlBCbiu8qTg0CgW2Rcd93Qs7y87lU357v5YMC+BzFqZgJbgp0iJioDw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E73606A322;
-	Fri,  4 Dec 2026 07:20:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04E73606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ivdd6OYd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=QH/5I4ZpoB6pBhN6zPqvMropJCwGqLe3LbgZK3SzStM=;
-	b=ivdd6OYdjAPfladJb7CrBQ6xu1vx/soiXa0sEPEDMleE/2TSe7o4eOnvRdbC8F
-	NCTb7Cz+Usk/w4SaPjd8sTuwfRul/FsEuO8BhEzxt8c8Oe8LdW9g9W7jgv0XysPa
-	oXmnC/YxMsBdwXslZ3KSoCgxgIyDeI51TFwPQ5Czfj4u0=
-Received: from [IPV6:2409:8900:1fc7:c434:7504:5cc7:aed1:e845] (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wCXcyB3aRJrR2BdMQ--.56383S2;
-	Fri, 04 Dec 2026 15:19:21 +0800 (CST)
-Message-ID: <e48e1d4b-4606-44c4-bd59-8fa1955b8115@163.com>
-Date: Fri, 4 Dec 2026 15:19:19 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id F30441F000CE;
+	Fri,  4 Dec 2026 07:24:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796369050;
+	bh=Zs2v173kW7Ov+PrwsfuBdft7cYXnAWZsOCca3RKhuCY=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=abEranx8sANKFAyZmxMJkcg31sQGuGCLZzU2Ro6CczGC7ncv3MXYtjMM3xICqzmhz
+	 awYFAXYnfxaKyX0R8kGi/BpTFCBnqyv1b9KSG3FbbwGE8z+zjXoaNheDEsdv1EJwIx
+	 Ov6D61HzIGrOr7wjQ0LM8wE31qjg+fMHeHmlx8oMCJsoS8OXZnVfQLfrNFZ0ffCNW2
+	 +XqIZjJLDezty9ZHEVK57ndhxztdRJ2VBkWl54CBTYYWcP6W1Hkv/ONqzq6yIzBTGG
+	 +w1llUnI2rJku7dyFhwNTmkIj/6u21RolvtBCq4dI4R2KG++n5EpvdPN8MxkolkBsu
+	 0yiD3zPu/pwgw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 577BE4D993;
+	Fri,  4 Dec 2026 07:24:09 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Archie Pusaka <apusaka@chromium.org>, linux-bluetooth@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] Bluetooth: hci_conn: fix use-after-free in
+ le_conn_timeout()
+Date: Fri, 04 Dec 2026 15:24:08 +0800
+Message-ID: <20261204072408.486-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,177 +89,226 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] ntfs: zero up to a page that a shared mapping makes
- writable
-To: Zhan Xusheng <zhanxusheng1024@gmail.com>, linkinjeon@kernel.org,
- hyc.lee@gmail.com
-Cc: ernest.borowski.git@proton.me, ntfs@lists.linux.dev,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, zhanxusheng@xiaomi.com
-References: <20261204035543.2835520-1-zhanxusheng1024@gmail.com>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261204035543.2835520-1-zhanxusheng1024@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCXcyB3aRJrR2BdMQ--.56383S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Jw13CFW5KFWxZryDJFWDJwb_yoWxJr1Upr
-	Zag3ZxGrZ2q3yUCwnIg3ZYqF1F9w1fGF4UCry5C3W7ZwnYkrnYgFWDKFs5Wr4ktrsYv3WU
-	tF40v3y7GF1UZrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U3xhJUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6RvXomsSaXveZQAA3X
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796369048; l=7159;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=8KIozGG6c49Cf74QY3fTxgh2vyJfL5L7VkxqFSwg1Hg=;
+ b=uQIDfH6SOQRtFsP0gfU+SFdIvS14RexKya/j4I1EfFBQnbfE+vren2srBkntzBpQqkHq4RMHL
+ T5cQ8gTpAa5CfwB0MqmCL6WEWN/gAdmGVqdD9kHU2s9eb91mrFSKfRh
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 7bit
 
+From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
 
+When initiating an LE connection via directed advertising,
+hci_cc_le_set_adv_enable() and hci_cc_le_set_ext_adv_enable() queue
+conn->le_conn_timeout onto hdev->workqueue without holding a reference
+on conn.  Meanwhile, hci_conn_del() only cancels conn->le_conn_timeout
+asynchronously via cancel_delayed_work() before freeing conn through
+hci_conn_cleanup() -> hci_conn_del_sysfs() -> put_device(&conn->dev).
 
-在 2026/12/4 11:55, Zhan Xusheng 写道:
-> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
-> 
-> A page fault that makes a page of a shared mapping writable moves the
-> initialized size to the end of that page.  If the page starts past the
-> initialized size, nothing zeroes the range in between, and the
-> allocated tail of the cluster holding the old initialized size becomes
-> readable with whatever the disk held before.  This needs clusters larger
-> than a page.
-> 
-> For example, with 64K clusters, write 4K to a new file, map it 4M
-> MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M
-> through the mapping.  After msync() and a remount, [4K, 64K) reads back
-> the old contents of the cluster.
-> 
-> Zero the gap with ntfs_extend_initialized_size() before the fault takes
-> the invalidate lock, as a write past the initialized size does, and
-> write the zeroes back before the initialized size covers them, or an
-> O_DIRECT read that has already flushed the page cache reads the gap
-> from disk.  A truncate can shrink the file between the fault and the
-> zeroing, so have ntfs_extend_initialized_size() check the file size
-> under that lock, or the initialized size ends up past the end of the
-> file.
-> 
-> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-> ---
-> v3:
-> - Write the zeroes back before the initialized size covers them; a
->    direct read that flushed the page cache before the zeroing read the
->    gap from disk (Namjae).
-> - Fail the fault on a shut-down volume before zeroing (Sashiko).
-> - Not changed: truncate_pagecache_range() in
->    __ntfs_extend_initialized_size() drops the faulting folio, so the
->    fault is retried once (Sashiko).  The retry reads the page again and
->    finds the initialized size at the page, so it does not extend again.
-> - Not changed either: a direct read of the faulting page itself can
->    still see disk contents, as iomap_page_mkwrite() moves the
->    initialized size to the end of the page in ->iomap_begin() before it
->    dirties the folio.  This is the same without the patch.
-> - Baolin's Reviewed-by on v2 is dropped, as the code changed.
-> 
-> v2: https://lore.kernel.org/all/20261201125126.1651071-1-zhanxusheng1024@gmail.com/
-> v1: https://lore.kernel.org/all/20261130030220.1100209-1-zhanxusheng1024@gmail.com/
-> 
-> Tested in a VM on ntfs-next 660cb7022966 with 64K clusters, all free
-> space filled with a known pattern first.  Bytes of old data read:
-> 
->                                              ntfs-next  v3
->    the example above, [0, 64K) after remount  61440      0
->    direct read of [4K, 64K) racing the store  61440      0
->    direct read of [2M, 2M + 4K) racing it     4096       4096
-> 
-> The races use a test-only 300ms sleep in ->iomap_begin() of the direct
-> read, 3 runs each; v2 reads the same 61440 bytes as ntfs-next from
-> [4K, 64K).  With 4K clusters the example reads 0 in both.  The
-> truncate race of v2 still leaves 65536 for both sizes.  mmap, fsx
-> (buffered and O_DIRECT), insert/collapse range, aio, partial O_DIRECT
-> and the short write cases give the same results with and without the
-> patch.  No lockdep or KASAN reports.
-> 
->   fs/ntfs/file.c  | 17 +++++++++++++++++
->   fs/ntfs/inode.c | 19 +++++++++++++++++--
->   2 files changed, 34 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index 31ff35176e05..1289fc9a18e2 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
-> @@ -1177,6 +1177,7 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
->   	struct inode *inode = file_inode(vmf->vma->vm_file);
->   	struct address_space *mapping = inode->i_mapping;
->   	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
-> +	loff_t pos;
->   	int err;
->   	vm_fault_t ret;
->   
-> @@ -1195,6 +1196,22 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
->   		file_update_time(vmf->vma->vm_file);
->   	}
->   
-> +	/*
-> +	 * Making the page writable moves the initialized size up to its end.
-> +	 * If the page starts past the initialized size, zero what lies between
-> +	 * first, as a write there would, or the tail of the last initialized
-> +	 * cluster becomes readable with whatever the disk held.
-> +	 */
-> +	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
-> +	if (NInoNonResident(NTFS_I(inode)) &&
-> +	    pos > NTFS_I(inode)->initialized_size) {
-> +		err = -EIO;
-> +		if (!NVolShutdown(NTFS_I(inode)->vol))
-> +			err = ntfs_extend_initialized_size(inode, pos, pos);
-> +		if (err)
-> +			goto out_error;
-> +	}
-> +
->   	/*
->   	 * Serialize against truncate/fallocate which hold the lock
->   	 * exclusively while invalidating pagecache and changing extents.
-> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-> index 3aac1d7d310f..209f340f6dfb 100644
-> --- a/fs/ntfs/inode.c
-> +++ b/fs/ntfs/inode.c
-> @@ -2634,6 +2634,16 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
->   					       &ntfs_iomap_folio_ops, NULL);
->   			if (err)
->   				goto out;
-> +			/*
-> +			 * A direct read that has already flushed the page cache
-> +			 * would read the gap from disk once the initialized size
-> +			 * covers it: write the zeroes back first.
-> +			 */
-> +			err = filemap_write_and_wait_range(vi->i_mapping,
-> +							   old_init_size,
-> +							   offset - 1);
-> +			if (err)
-> +				goto out;
+If hci_conn_del() runs from another context (such as hci_abort_conn_sync()
+on hdev->req_workqueue) while le_conn_timeout() is already executing on
+hdev->workqueue, cancel_delayed_work() does not wait for the running
+worker, conn is freed by bt_link_release(), and le_conn_timeout() then
+dereferences the freed conn in hci_conn_failed() or hci_abort_conn():
 
-Hi,
-    Thanks for the update.
-    This looks like it addresses the gap race discussed on v2 when 
-writeback succeeds.
+  BUG: KASAN: slab-use-after-free in hci_conn_failed+0x26e/0x290
+  Read of size 8 at addr ffff8880077291b0 by task kworker/u17:1/70
+  Workqueue: hci0 le_conn_timeout
+  Call Trace:
+   hci_conn_failed+0x26e/0x290
+   le_conn_timeout+0x17c/0x1d0
+   process_one_work+0x8cf/0x19c0
 
-Thanks,
-Baolin.
+  Freed by task 69:
+   kfree+0x308/0x530
+   bt_link_release+0x3c/0x50
+   device_release+0xcd/0x240
+   kobject_put+0x14d/0x280
+   hci_cmd_sync_work+0x191/0x2e0
 
->   		}
->   	}
->   
-> @@ -2647,10 +2657,15 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
->   int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
->   				 const loff_t new_size)
->   {
-> -	int err;
-> +	int err = 0;
->   
->   	filemap_invalidate_lock(vi->i_mapping);
-> -	err = __ntfs_extend_initialized_size(vi, offset, new_size);
-> +	/*
-> +	 * A page fault or mmap() looks at the file size without the lock, so
-> +	 * a truncate may have shrunk the file since: don't initialize past it.
-> +	 */
-> +	if (new_size <= i_size_read(vi))
-> +		err = __ntfs_extend_initialized_size(vi, offset, new_size);
->   	filemap_invalidate_unlock(vi->i_mapping);
->   	return err;
->   }
-> 
-> base-commit: 660cb70229665c241b4ea5537491d7cd01c25ad8
+Switching hci_conn_del() to cancel/disable_delayed_work_sync() is not
+safe because hci_conn_del() is called with hdev->lock held (including
+from le_conn_timeout() itself on the HCI_ROLE_SLAVE path), which would
+cause an AB-BA lock inversion with hdev->lock or a self-deadlock.
+
+Fix this by keeping conn alive with hci_conn_get()/hci_conn_put() across
+the lifetime of conn->le_conn_timeout, disabling the work via
+disable_delayed_work() in hci_conn_del() and hci_dev_close_sync() (putting
+the reference if a pending work item was cancelled), and re-validating
+conn with hci_conn_valid() and conn->state == BT_CONNECT under hdev->lock
+inside le_conn_timeout() before calling le_disable_advertising(),
+hci_conn_failed(), or hci_abort_conn().
+
+Also move flush_delayed_work(&conn->le_conn_timeout) in
+create_le_conn_complete() before acquiring hdev->lock (where conn is
+already pinned by the hci_cmd_sync reference) to avoid a lock ordering
+inversion with le_conn_timeout() acquiring hdev->lock.
+
+This issue was found during a static audit of asynchronous work teardown
+paths and reproduced on v7.4-rc4 using a virtual HCI (/dev/vhci)
+reproducer in QEMU KVM with KASAN, Lockdep, and DEBUG_OBJECTS enabled.
+With the patch applied, 3 x 150 concurrent timeout/close iterations plus
+additional LE connection-complete cancel, create-error flush, and device
+power-cycle tests completed cleanly with no KASAN, ODEBUG, or Lockdep
+warnings.
+
+Fixes: 9489eca4ab2f ("Bluetooth: Add timeout for LE connection attempts")
+Fixes: 3c857757ef6e ("Bluetooth: Add directed advertising support through connect()")
+Fixes: 5cd39700de9b ("Bluetooth: Make sure LE create conn cancel is sent when timeout")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
+---
+ 0 files changed
+
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -1739,6 +1739,26 @@
+ 	put_device(&conn->dev);
+ }
+ 
++static inline void hci_conn_queue_le_timeout(struct hci_conn *conn)
++{
++	hci_conn_get(conn);
++	if (!queue_delayed_work(conn->hdev->workqueue, &conn->le_conn_timeout,
++				conn->conn_timeout))
++		hci_conn_put(conn);
++}
++
++static inline void hci_conn_cancel_le_timeout(struct hci_conn *conn)
++{
++	if (cancel_delayed_work(&conn->le_conn_timeout))
++		hci_conn_put(conn);
++}
++
++static inline void hci_conn_disable_le_timeout(struct hci_conn *conn)
++{
++	if (disable_delayed_work(&conn->le_conn_timeout))
++		hci_conn_put(conn);
++}
++
+ static inline struct hci_conn *hci_conn_hold(struct hci_conn *conn)
+ {
+ 	BT_DBG("hcon %p orig refcnt %d", conn, atomic_read(&conn->refcnt));
+diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
+--- a/net/bluetooth/hci_conn.c
++++ b/net/bluetooth/hci_conn.c
+@@ -736,6 +736,12 @@
+ 
+ 	BT_DBG("");
+ 
++	hci_dev_lock(hdev);
++	if (!hci_conn_valid(hdev, conn) || conn->state != BT_CONNECT) {
++		hci_dev_unlock(hdev);
++		goto done;
++	}
++
+ 	/* We could end up here due to having done directed advertising,
+ 	 * so clean up the state if necessary. This should however only
+ 	 * happen with broken hardware or if low duty cycle was used
+@@ -744,13 +750,16 @@
+ 	if (conn->role == HCI_ROLE_SLAVE) {
+ 		/* Disable LE Advertising */
+ 		le_disable_advertising(hdev);
+-		hci_dev_lock(hdev);
+ 		hci_conn_failed(conn, HCI_ERROR_ADVERTISING_TIMEOUT);
+ 		hci_dev_unlock(hdev);
+-		return;
++		goto done;
+ 	}
++	hci_dev_unlock(hdev);
+ 
+ 	hci_abort_conn(conn, HCI_ERROR_REMOTE_USER_TERM);
++
++done:
++	hci_conn_put(conn);
+ }
+ 
+ struct iso_list_data {
+@@ -1345,7 +1354,7 @@
+ 			hdev->acl_cnt += conn->sent;
+ 		break;
+ 	case LE_LINK:
+-		cancel_delayed_work(&conn->le_conn_timeout);
++		hci_conn_disable_le_timeout(conn);
+ 
+ 		if (hdev->le_pkts) {
+ 			if (!hci_conn_num(hdev, LE_LINK) ||
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -1619,9 +1619,7 @@
+ 
+ 		conn = hci_lookup_le_connect(hdev);
+ 		if (conn)
+-			queue_delayed_work(hdev->workqueue,
+-					   &conn->le_conn_timeout,
+-					   conn->conn_timeout);
++			hci_conn_queue_le_timeout(conn);
+ 	} else {
+ 		hci_dev_clear_flag(hdev, HCI_LE_ADV);
+ 	}
+@@ -1695,9 +1693,7 @@
+ 
+ 		conn = hci_lookup_le_connect(hdev);
+ 		if (conn)
+-			queue_delayed_work(hdev->workqueue,
+-					   &conn->le_conn_timeout,
+-					   conn->conn_timeout);
++			hci_conn_queue_le_timeout(conn);
+ 	} else {
+ 		if (cp->num_of_sets) {
+ 			hci_le_ext_adv_set_enabled(hdev, set->handle, false);
+@@ -5969,7 +5965,7 @@
+ 			}
+ 		}
+ 	} else {
+-		cancel_delayed_work(&conn->le_conn_timeout);
++		hci_conn_cancel_le_timeout(conn);
+ 	}
+ 
+ 	/* The HCI_LE_Connection_Complete event is only sent once per connection.
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -5852,7 +5852,7 @@
+ 		disable_delayed_work(&conn->disc_work);
+ 		disable_delayed_work(&conn->auto_accept_work);
+ 		disable_delayed_work(&conn->idle_work);
+-		disable_delayed_work(&conn->le_conn_timeout);
++		hci_conn_disable_le_timeout(conn);
+ 	}
+ 	hci_dev_unlock(hdev);
+ 
+@@ -7573,6 +7573,13 @@
+ 	if (err == -ECANCELED)
+ 		goto done;
+ 
++	/* Flush to make sure we send create conn cancel command if needed.
++	 * Flush before taking hdev->lock since le_conn_timeout() acquires
++	 * hdev->lock.
++	 */
++	if (err)
++		flush_delayed_work(&conn->le_conn_timeout);
++
+ 	hci_dev_lock(hdev);
+ 
+ 	if (!hci_conn_valid(hdev, conn))
+@@ -7592,8 +7599,6 @@
+ 	if (conn->state != BT_CONNECT)
+ 		goto unlock;
+ 
+-	/* Flush to make sure we send create conn cancel command if needed */
+-	flush_delayed_work(&conn->le_conn_timeout);
+ 	hci_conn_failed(conn, bt_status(err));
+ 
+ unlock:
+
 
