@@ -1,49 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388902;
-	b=zeoyWaf607jU4D8YPwNJcD/X+bLU177rUDA0sBCdaYJMO87SzkJ3Q/wA4x8evavRmWEQ
-	 VWnTkleCusu86vOmXhM+bdJpnTvpYUj2FwaA6SNXej0JGbJk6tGkrGW04eSeQGHNN7bo+
-	 NtCifQ/amLei+FzXiWeo63HFNqJZCuOm7o8MBruWSLtycJeQPxkXHg/PugU87jTHJdJJ7
-	 OW2EO+H5S2zfc9jsyKGiY9J5XDo8IhpiWa5RF4HJX8SDJINfM7PkrlKH8avMOjp17XN2F
-	 yN1d1/FdTDmJu751VVBTLnAuE9DEY6B3peWiSXo8tCyDWIWwNVo7GxY19nXkztfLLpw==
+	t=1796388908;
+	b=zpVvkMcVKAtRugbGvjK7IWLoD1KFB9P+EU9+PVVb+69i9rjQKSrx+k7neZV+ZaeOEIXk
+	 5ZL9/dsZFfevaX6O+uD0lmHIY0cpH22HeWgCZKm6I4u2PIxMdWFOIDksp9L+Wx/u40E7o
+	 u4Uj4VELUSy3SWuKzMwhcFTdn1kZm3BPViT8ePoxoAzDBalyezHJj89q46WNWgpg38rvv
+	 v8kNOWC84yQP8gfm0rvRYjRXRtxg4+3yzEYUIqZHrwQ0llawLH7aEWq/pkAXZAOc71HuI
+	 svtNU+nwu6xrwajZZTHFORzvYM2Vwl+SbAQIKSCM7oBYclrrw3ATILJy8R1pDwtyqgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388902;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=/QIopRIy07+3nzQC1J55pkzAYQg7bu+2EOAwxm9ADEg=;
-	b=g9sDSfeUhmdm2UHSHcK4STBZn0U6/NMTdHi+ftcXqXDPwdetsuXp2tdYsrePupWBznHW
-	 gUm8sbxCyLMpRek49rmhdNEpirdzKc/Y7RQTsfVjwSSviYvvVQncREZCXxMvZTyl52vrJ
-	 ktMJyc6HQuTmKKRAeO+d5gvQtUE6iJTf8nfst2xAkiLc3Mvuhp4WEG+EjR/I5ssd+iTLa
-	 UbY0fui+t3c6vIipD7NO0e4HLRzhUNSUNQOjO7u26g0CWuLt5uqCn2Li5BgCVXFSeJRwZ
-	 xxFNHka5uR8M5cqTUZRL6PJHlRS55SjO5V27cFf0cOm9y7VoTPXJlbQW2BUgLH7r7bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388908;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GbUjMW0EyOmLPhtKcCXFbXFppgdt2BAOAoY+aZBZ9b8=;
+	b=dPf2K9uZ3nSACaBMqnAb6H/d/izoIoNQIIwf86jZlqlpZu1ugZ8bLib9P4KDA/xYrubN
+	 r8YHntFdiBc9ysMEMcTC4qB3lb91zD9mU0q3O+0Iz0oIhyPyFPHOXd2xYxqq9R9mIHQW/
+	 1cSQFLA2gZsIX36JxFES8u8RmFR1RD94CiO1y0+XsuJ9xjrM5KGZkmMR9FDmnsCLxBeWX
+	 lhgkRzw4cT80SmAvm3ipbHWn2kCV28uAdLcoW7i9BumqbY11JY2GUrLCUVjKafVLI+MOm
+	 fKyyMKGH0+UMxu7K932SQ7G5KdEoAWIAsfu+fXf9Lnx7xk+semyC9Okr1zI2NffmUzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ABjTyt4H;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j4il9aVY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF582606A32C;
-	Fri,  4 Dec 2026 12:55:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17756606A333;
+	Fri,  4 Dec 2026 12:55:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ABjTyt4H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1FF81F000C2;
-	Fri,  4 Dec 2026 12:54:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388902;
-	bh=/QIopRIy07+3nzQC1J55pkzAYQg7bu+2EOAwxm9ADEg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ABjTyt4HfSc4fzGIjeVAAVC/374m2/uT2LfAbA7DO/rs51sNH7jxC8ysijuokxT4C
-	 U1jbzmcbKOIuyrZXMUB1y4noWT4na/qHTDHoB3i9jk8AJbXU7ECKpGmtiO+uUEhKr6
-	 tQ2mITBQXTyzTGNWUvLeeNreq+IXZ6kaRgMaxLmDCpy5hQD4CMgQnVXWMTkXwDOUGu
-	 SqPKFHYZ2efG/aJLr/cReshV5z0tjkJAy4mzLFAh0hc/IE/rKOqm9I+gvzTuJnBz5T
-	 ZC/w/zf1elXpV1kewBVkLBeNYg6U0wC+O6ByYy1AA3S2bb+eDu5ipr5/hiND7bnv56
-	 0kyxxOIqt8xbw==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:50:06 +0100
-Subject: [PATCH v2 15/31] mm/huge_memory: don't map huge PFN entries if the
- arch restricts PFNs
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j4il9aVY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FC101F00897;
+	Fri,  4 Dec 2026 12:55:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796388907;
+	bh=GbUjMW0EyOmLPhtKcCXFbXFppgdt2BAOAoY+aZBZ9b8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=j4il9aVYbI7uOaMZF4hne91vrzecqiqfse1jwCgZM5SzZNa3LUswpJNg50XDXRFNj
+	 kHdgqvrTXrisS7G6QjJu1uESlhgC93rs5Ohmd4UGqPPPiUlWDb9EQFeGjVqS/5vK94
+	 2oAQ7NMLvjUynQAW+q0TbWs6EA4erhi/Z03ZAtg4=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Sashiko <sashiko-bot@kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0794/1059] Bluetooth: SMP: Dont create the BR/EDR channel while unregistered
+Date: Fri,  4 Dec 2026 19:05:25 +0900
+Message-ID: <20261204100704.598954672@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,141 +62,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-15-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-To: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
- Chris Mason <mason@kernel.org>, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2839; i=david@kernel.org;
- h=from:subject:message-id; bh=HdZ/4HTpC+H9a8M8CPAMGcpmHCJ4r49a1h7Se/NDL+g=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv3/pyDDUekpKsxRcqJGNIHdIH/fz2lT+T8uXmZ64
- fFKmYNLOkpZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZjIBWWG/15POsw5JezV7vYu
- iuvKW+jXYDlt+6x7FwpV79qw6NRvP8jwh9/D/Kn8FSexjsYAaQ5bhlapSZMOlSb+Zudx5VUxmBH
- BDgA=
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Transfer-Encoding: 8bit
 
-change_huge_pmd() and change_huge_pud() temporarily invalidate huge
-entries, for example during mprotect(). The invalidated entry is not
-present, but still contains the PFN.
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-On x86 with L1TF, we invert the PFN of a not-present entry, which for a
-PFN at or above l1tf_pfn_limit() points into the lower half of the
-physical address space, where RAM might be. That's why
-pfn_modify_allowed() forbids such entries for unprivileged users. But
-we never check it when mapping huge PFN entries.
+------------------
 
-This was not a problem as long as only DAX used huge PFN mappings,
-where all PFNs have a memory map. But vfio-pci now maps BARs, which can
-be at or above the limit, with huge entries.
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-Consequently, an unprivileged user with access to such a BAR can make us
-temporarily create not-present entries that point at RAM, which is what
-the L1TF mitigation is supposed to prevent.
+[ Upstream commit 8a119ba64f33dd9ab265d3b978f7811a80b7fe8a ]
 
-Let's fix it by not mapping huge PFN entries at all in
-vmf_insert_pfn_pmd() and vmf_insert_pfn_pud() if the architecture
-restricts PFN modifications, and fall back to PTEs instead. We clear
-PTEs instead of invalidating them when modifying them, and mprotect()
-already checks for PROT_NONE PTEs.
+smp_force_bredr() created a BR/EDR SMP channel even when the controller
+was powered off or not LE capable, leaving a stale channel that
+smp_register() later warns about and leaks. Only create it when SMP is
+registered and guard the removal; smp_register() creates it on power on
+if the flag is set. Since smp_unregister() runs with hdev->lock take it
+around smp_register() as well so they can't race with each other nor with
+smp_force_bredr().
 
-This only affects old CPUs that suffer from L1TF; not worth optimizing
-for.
-
-This has low urgency, as it requires a CPU affected by L1TF and access
-to a vfio-pci device.
-
-Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-a921c99c-0b41-485c-91a4-1c6e54b45b0b
+Fixes: 300acfdec916 ("Bluetooth: Introduce force_bredr_smp debugfs option for testing")
+Assisted-by: OpenCode:claude-fable-5.2
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/huge_memory.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ net/bluetooth/hci_sync.c |  2 ++
+ net/bluetooth/smp.c      | 20 ++++++++++++++------
+ 2 files changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 2c6dea7ac8354..1b8e90624299d 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -1736,6 +1736,13 @@ vm_fault_t vmf_insert_pfn_pmd(struct vm_fault *vmf, unsigned long pfn,
- 	if (unlikely(is_huge_zero_pfn(pfn)))
- 		return VM_FAULT_SIGBUS;
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 5834be9c0ce46..d596adedded96 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -3705,7 +3705,9 @@ int hci_powered_update_sync(struct hci_dev *hdev)
+ 	 * registration is required so that LE SMP can clearly decide if
+ 	 * the public address or static address is used.
+ 	 */
++	hci_dev_lock(hdev);
+ 	smp_register(hdev);
++	hci_dev_unlock(hdev);
  
-+	/*
-+	 * Disallow huge mappings if we cannot reliably temporarily invalidate
-+	 * them later.
+ 	err = hci_write_ssp_mode_sync(hdev, 0x01);
+ 	if (err)
+diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
+index 46a9d187fc6e1..4650be11c4e47 100644
+--- a/net/bluetooth/smp.c
++++ b/net/bluetooth/smp.c
+@@ -3381,20 +3381,28 @@ int smp_force_bredr(struct hci_dev *hdev, bool enable)
+ 	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_BREDR_SMP))
+ 		return -EALREADY;
+ 
++	/* The channels are only registered while the controller is powered
++	 * and LE capable. Otherwise just record the flag, smp_register() will
++	 * create the BR/EDR channel on the next power on.
 +	 */
-+	if (arch_has_pfn_modify_check())
-+		return VM_FAULT_FALLBACK;
-+
- 	pfnmap_setup_cachemode_pfn(pfn, &pgprot);
+ 	if (enable) {
+ 		struct l2cap_chan *chan;
  
- 	return insert_pmd(vma, addr, vmf->pmd, fop, pgprot, write);
-@@ -1852,6 +1859,13 @@ vm_fault_t vmf_insert_pfn_pud(struct vm_fault *vmf, unsigned long pfn,
- 	VM_WARN_ON_ONCE(vma_test_all(vma, VMA_PFNMAP_BIT, VMA_MIXEDMAP_BIT));
- 	VM_WARN_ON_ONCE(vma_test(vma, VMA_PFNMAP_BIT) && vma_is_cow_mapping(vma));
+-		chan = smp_add_cid(hdev, L2CAP_CID_SMP_BREDR);
+-		if (IS_ERR(chan))
+-			return PTR_ERR(chan);
++		if (hdev->smp_data && !hdev->smp_bredr_data) {
++			chan = smp_add_cid(hdev, L2CAP_CID_SMP_BREDR);
++			if (IS_ERR(chan))
++				return PTR_ERR(chan);
  
-+	/*
-+	 * Disallow huge mappings if we cannot reliably temporarily invalidate
-+	 * them later.
-+	 */
-+	if (arch_has_pfn_modify_check())
-+		return VM_FAULT_FALLBACK;
-+
- 	pfnmap_setup_cachemode_pfn(pfn, &pgprot);
+-		hdev->smp_bredr_data = chan;
++			hdev->smp_bredr_data = chan;
++		}
+ 	} else {
+ 		struct l2cap_chan *chan;
  
- 	return insert_pud(vma, addr, vmf->pud, fop, pgprot, write);
-
+ 		chan = hdev->smp_bredr_data;
+-		hdev->smp_bredr_data = NULL;
+-		smp_del_chan(chan);
++		if (chan) {
++			hdev->smp_bredr_data = NULL;
++			smp_del_chan(chan);
++		}
+ 	}
+ 
+ 	hci_dev_change_flag(hdev, HCI_FORCE_BREDR_SMP);
 -- 
-2.56.1
+2.53.0
+
+
 
