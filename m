@@ -1,69 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358060;
-	b=LMftbdhpEYDJnouPkBK0Vt7r0JN+8+WL8UiFqR5f7KAoQVbMi4+Um7Gp5aY4ssQ0RLJx
-	 zBDCV8lmgaIwsGzaV7GbwsFa+Ha6JcA2Lm42bOftIZQ2SBun0ouZREw45Pwidnqb6tC+F
-	 smMQAgoinNuzj9SIoYKBrCL0iJQH+vXg4mHycaISMskSU/5SAxazerYH9RNwfidN6TCk7
-	 rO9ZI0vPnjCWKwVMPuwyRIuZCDNpaI8th1YZrRh7J3v51QRMlzD49jYElkkyBOIKL2D2H
-	 zmrEPjRzoeNZfMQEe+l6lAmVCnWLJ5zOZ6ajTJtq42UibdVtekqPdPEqfFKpyxU+6nw==
+	t=1796358061;
+	b=4V71l9fQwdwMfxg5andB7yzQVIcDUruYHaer4qeLJ5djRFjX4BYPO9S1igKl55iYp/FV
+	 rqnET81yl94z5OeLCX29s9bxGTpkFF/x+8yX0ByHm/vZmEUSmxB6fSJN8FxnnXbKsZnth
+	 zeNAFRF/9uXkdIi6aWTe3Dd4/7ePubNz1hiNZfKDCtIdI1+6HbMFe8iEYXswUe3UxU+4F
+	 BLC5gpGD0UDgA28jEiXtiH7YM9d2oc1DCJ3E40h/x01GVEGRRpYv8HYDlRS84Z8bxl9yG
+	 kNeJuGYf+/ntO/73uxebeubhm1om6IaI19G+ds9TtQcHZmFJy7nkc9CYsiaRCc6l0sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358061;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GbR+BydeClVn3CzVisKklgpbuglB8Wp10kr9CPB/noE=;
-	b=Wj0Jf9pDx4S9XEdvq+/g/415jqTEOhT8VEi+RFEYVhSs0Y0fiq1dJZ9iHvD449eVoUOz
-	 QsQ21f/H4W8XZivctg5SPr+au2aD4kZyLSbXwsFOPGgdPWL1GRJ+Kirxy31SRhBBonTmj
-	 B3Em37SKWWSi+jZpQe5eNs/kaISEABQ6rKfS4p+t7HuBOHoH9pi+hrXOehGMs9HeOzR5S
-	 ACQUYMKHIPeh8uzUhrA+HWeQu+UTnFnQ1PsF5lGJ3nYZ2nguV1VrTuHIBH2yh5ojRBbgp
-	 jQ0N95fTVjM7T5skget6l9Qc18SA1VQiKBT/cGbcqGl2IkPxxoNfiuaNwYZomZokAaA==
+	bh=Zc5VHvyHAafx+ij2JU0G0Ks2vLu5xKbzstJXY6N06HI=;
+	b=g31MvAEIm1oDSBflVZ508NrLyUwqwAg+5Z37iVqE646t37D8SpRBH3+OlxpZGACaC3GO
+	 JGN0C4HyLGV359Bz8NWhqelOeBzHLhMlE+EwmjFu67wkAW1tYPnLrlf8IbEXUQqnqfF8h
+	 hIMmEvqKXqAFhK55qKZZbBJGaNfF54c4JPtqQNhwM576EJl6Ak/EsC/PX89IRoIudWVP6
+	 0NJ8XwitPjvT8mwjvnCGyUcpj9+v89Iyq1JWfKQFcp9QRfRuGhBlJ7fnrJzBiUmqgaiRJ
+	 uMit4550HydJ5UDTnmTFfy0k/KSp170BAYAMhc9ho7qf2//s/AjLFL/eteSK4B/EYHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSNSbKsA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hkqc8CrT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EBF7606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:21:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98458606A338
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:21:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSNSbKsA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 015231F000C2;
-	Fri,  4 Dec 2026 04:20:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hkqc8CrT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F82D1F000C2;
+	Fri,  4 Dec 2026 04:21:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796358060;
-	bh=GbR+BydeClVn3CzVisKklgpbuglB8Wp10kr9CPB/noE=;
+	s=k20260515; t=1796358061;
+	bh=Zc5VHvyHAafx+ij2JU0G0Ks2vLu5xKbzstJXY6N06HI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PSNSbKsAxevn+c1MUwZ6ERCkV5TzPY4lyOeU43qSLjYrrwTuFEfyf0b8B+Bj3al18
-	 7qamkYt0ukNIZhbMseAoLLaujB93m2RMz4H/MOnzKNkoMEGOLIKp5t/EThiGq8HpIh
-	 PjLZSZsCZ8YA9J8qQho1Cg66CsAQEmedGDjfNro7Rle14K99/NLZCY3R+KX4uaCsw3
-	 SHiEXECOxW89yKWBWiXgO1wQEo20yUaT+/PFC/Sp7uQFBbtDwY9T9gQwjUdPMMVAj7
-	 0lwVRDVLTyeIvmO3p2qymQSjdrsgRh07adXvzuosGBS5cgi9ARNqi17tIKMjWpAgUS
-	 x1uBcmQIlWLJQ==
+	b=Hkqc8CrTu/jqeoBw4IjRjTWCaIgJdb+ZzNSsXfiXG/zYzC4vdDO9ZyFiCYXCcTkbO
+	 LZ4DhEgaZQfGty/nLNp32BA6X/2ah8CWTtrZ+y0t26I9WJGpAIFTJ0TyOU1TxE1hU1
+	 OwQ4lcUDqYBdXArkGdOxk+8ahMneM1F8lq1OJN89/DH+eKSz1zGckz9A6hUJGWIAbg
+	 /QciQbmXqxu28LS3B3ei2yAZuQf5Dz7Sla8sgmELZe/QwLANYv/aL9gZ9RgkmneZGO
+	 0OD7jup9jGZBPuAAAIRbsZW4x9YZAPjhY/ZyQgkRDnY6iybB4SGH1glENJ3LNauHw7
+	 PZw6ehkBRi2Iw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Shivank Garg <shivankg@amd.com>,
-	David Hildenbrand <david@redhat.com>,
-	Oscar Salvador <osalvador@suse.de>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Kan Liang <kan.liang@linux.intel.com>,
-	Marc Rutland <mark.rutland@arm.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Namhyung kim <namhyung@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 4/5] mm: use folio_expected_ref_count() helper for reference counting
-Date: Thu,  3 Dec 2026 23:20:48 -0500
-Message-ID: <20261204041943.2537281-4-sashal@kernel.org>
+Subject: [PATCH 6.12.y 5/5] mm/memfd: handle GUP pins more reliably when write-sealing
+Date: Thu,  3 Dec 2026 23:20:49 -0500
+Message-ID: <20261204041943.2537281-5-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204041943.2537281-1-sashal@kernel.org>
 References: <2026120239-shank-trekker-0b72@gregkh>
@@ -79,70 +64,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Shivank Garg <shivankg@amd.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-[ Upstream commit a984f16fba2cbadfd8f3310cf506a484dc5bdeb6 ]
+[ Upstream commit d369ba5a46c65c54b94c94713ca1fb4ad6a87ebf ]
 
-Replace open-coded folio reference count calculations with the
-folio_expected_ref_count().
+memfd_wait_for_pins() detects GUP references by comparing a folio's
+actual refcount with its expected refcount. As spelled out by
+folio_expected_ref_count(), obtaining the expected refcount when there
+can be concurrent folio (un)mapping is racy.
 
-No functional changes intended.
+So it is possible that a changing folio mapcount can race with our
+check for GUP references, and F_SEAL_WRITE might succeed even if there
+are some, allowing file contents to be modified after sealing.
 
-Link: https://lkml.kernel.org/r/20250611052706.515408-2-shivankg@amd.com
-Signed-off-by: Shivank Garg <shivankg@amd.com>
-Acked-by: David Hildenbrand <david@redhat.com>
-Reviewed-by: Oscar Salvador <osalvador@suse.de>
-Cc: Adrian Hunter <adrian.hunter@intel.com>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: Ian Rogers <irogers@google.com>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: Kan Liang <kan.liang@linux.intel.com>
-Cc: Marc Rutland <mark.rutland@arm.com>
-Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Namhyung kim <namhyung@kernel.org>
-Cc: Oleg Nesterov <oleg@redhat.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Stable-dep-of: d369ba5a46c6 ("mm/memfd: handle GUP pins more reliably when write-sealing")
+For folios with a reliable pincount, detect FOLL_PIN references using
+folio_maybe_dma_pinned() before falling back to the refcount comparison.
+For small folios without that, the 1024 pinning BIAS makes it very hard
+(although not impossible) to misguide the refcount comparison.
+
+This improves FOLL_PIN detection for folios with a pincount. Handling
+FOLL_GET and small folios requires a more fundamental change.
+
+Fortunately, most interfaces that allow for GUP'ing such pages use
+FOLL_PIN, in particular interfaces using FOLL_LONGTERM. However, we
+still have some FOLL_GET leftovers ...
+
+Fixes: 05f65b5c7090 ("shm: wait for pins to be released when sealing")
+Cc: stable@vger.kernel.org
+Cc: Chris Mason <mason@kernel.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Link: https://patch.msgid.link/20261103-fixes_core_2-v1-1-f332954f1df4@kernel.org
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/events/uprobes.c | 3 +--
- mm/memfd.c              | 3 +--
- 2 files changed, 2 insertions(+), 4 deletions(-)
+ mm/memfd.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-index 126be12dc9b0f..80aa6c9150d34 100644
---- a/kernel/events/uprobes.c
-+++ b/kernel/events/uprobes.c
-@@ -430,8 +430,7 @@ static int __uprobe_write_opcode(struct vm_area_struct *vma,
- 	 * there are no unexpected folio references ...
- 	 */
- 	if (is_register || userfaultfd_missing(vma) ||
--	    (folio_ref_count(folio) != folio_mapcount(folio) + 1 +
--	     folio_test_swapcache(folio) * folio_nr_pages(folio)))
-+	    (folio_ref_count(folio) != folio_expected_ref_count(folio) + 1))
- 		goto remap;
- 
- 	/*
 diff --git a/mm/memfd.c b/mm/memfd.c
-index e41dd806ac502..5ca501e505ea7 100644
+index 5ca501e505ea7..5878744f2bd7f 100644
 --- a/mm/memfd.c
 +++ b/mm/memfd.c
-@@ -31,8 +31,7 @@
+@@ -31,6 +31,13 @@
  
  static bool memfd_folio_has_extra_refs(struct folio *folio)
  {
--	return folio_ref_count(folio) - folio_mapcount(folio) !=
--	       folio_nr_pages(folio);
-+	return folio_ref_count(folio) != folio_expected_ref_count(folio);
++	/*
++	 * Use the precise pincount where available to avoid racy refcount
++	 * comparisons.
++	 */
++	if (folio_has_pincount(folio) && folio_maybe_dma_pinned(folio))
++		return true;
++
+ 	return folio_ref_count(folio) != folio_expected_ref_count(folio);
  }
  
- static void memfd_tag_pins(struct xa_state *xas)
 -- 
 2.53.0
 
