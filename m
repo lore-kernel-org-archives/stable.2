@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387241;
-	b=FZRVLFUH8Q731rjFNOsJKtBTO31Bd6wsUi9ho7Mgj2cblW/5rtMbv7MTXENO+N2t8f3+
-	 0mFBIvWxemSeWvwJCVV2ZGlD7o7pe9Jw4g34LiNRUMBZ5WrPWK2/mzm2SIIwvQAWvwE/e
-	 5jIFJoUxrj7y+jZ7Ar3MMWQYkBzoNVPr41kpaLaDlunK/fPirQd4usombcXEH+b9rnw/P
-	 ETVTTGRNraoYllPdih937HWMEPBg8iVXGEVA8jNStQiCUwWIT3wAgAVxq2Mn67LV7uyx/
-	 +McsfpG7gJmLz/0k5HqPzREiXKs+Qv1o8Clqpk9O2x72belRM+vNI7HpgkYUhXzXcOQ==
+	t=1796387246;
+	b=nMFg6opd/jriIhgfvP9btKK/fS68EG/6/XY8mWm8HKPlSSRj+KfHuj1UMiNXSVHjC7W2
+	 BOo3zMcx4HXfun60Yp50XHgfUYXJ5k+PNtKz3oFVqlgvtDkimBkut7HbS/Uue7EUzWIPA
+	 UXUuHd7oTHH57WYwiYiT1/lAYpuqREQCesqDR/9+W4saFAh1FDdpyaemd/Ar3WXLNLUVs
+	 /WlcVYKF1K49R63HO04WFgPVKNOd+Pvg+b8G7Oxd7zC2RvcEog54yad7PXaWpwCbeua18
+	 xMSiaXelBNh9IBsHRu6VLohnoJIsqlqjjSGwxku4lzHXAFtgaVAdwELwwx0CQ6l6swA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387241;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387246;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pdmJ5WDyiy74Tu5LZjZ8A30WOjUe5RWVOFOHHyvNs3k=;
-	b=TPbwsvHT3cN9Cb43n/mKfLuzbOKFcy+oe7EXwM62qFOTHGAIL8dLCZx/wEne7QI7wSub
-	 C+BwsbZpRregHkXmWBoAjGYRxYfr52SkhzUhnwOq2zRc2IG4AAsiBnrbBgjfRUyGVSxN3
-	 n6JxMxGZyi9Oc8rIz12l1xPqAaJuRZbcXUC+cNLh8G0Yi7abEJZ+KZclb63gvB/EowBPo
-	 ZT7ScX/DvyW2j2kVa295kSqjbm0e8RPJJkmmP+m9Ehv42tUjaAOiIrAS5fLS/53e6Bu3B
-	 XNhdGwS9HSIMUml8Ztkr5lwIfobl5+UPBsEnhZoiPhOS8kHOu6rUZ7+MTWRb1W0pVVg==
+	bh=BAUFjZ/M0qsthhhc/OXFax2DArWuJ8z3AD7B3z+/zzs=;
+	b=nnyWXTt6tNBMBItZ2Zy6367QSG5QRQFkOUobslPG6F5K4GtcU5wUbtB4f1+MdNFY66cS
+	 0vOuS/nuXBGXtEWmS6nVlPW3KNSIpiZOtILTCnNTP/l+4huNLiSUzeW5JALCXRFAJR/tC
+	 AIiH8zFc+ew6qzkl/fD7+WR7v6t4rxnaQTkqcqQVWDGMBuHOQekwjqua/YQV2q/jAbbQ4
+	 dMp8zF8EyDRiMz0B3dpc8rFvvqBM+blO6cJvhX7NK0Wp0ozNRb+KYZInkfoUGyOp4yBzb
+	 P5LYieQxlZFrMoBaICXXClyGNsPgD6PL/ZX9m9hbITTzPsDN0OwdPhfo/wygJl0YHqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uluLfB22;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ddgEPXKy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 399BA606A322;
-	Fri,  4 Dec 2026 12:27:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57749606A32D;
+	Fri,  4 Dec 2026 12:27:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uluLfB22
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD0381F000C2;
-	Fri,  4 Dec 2026 12:27:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ddgEPXKy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821D51F000C2;
+	Fri,  4 Dec 2026 12:27:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387241;
-	bh=pdmJ5WDyiy74Tu5LZjZ8A30WOjUe5RWVOFOHHyvNs3k=;
+	s=korg; t=1796387245;
+	bh=BAUFjZ/M0qsthhhc/OXFax2DArWuJ8z3AD7B3z+/zzs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uluLfB22D58gXaGVTlFEUvAuPIEE3dRA31g6Vyw69XmO8TEsDbD/imTgKx0zz+SUb
-	 4ifwW5Ib9vW3C+mE6J7QqokXFM1x5ZGKJGyfJWkWAXurOXQr+p89Xt4stsB0MZ3dhY
-	 qmhlbUDRo7L+/b4eJZ9ybHTrRLFGMkY5aKd7R2zo=
+	b=ddgEPXKyTsdQoUQYA54LC7hOgOk4QjTSLXfXlabL9G8LfIBbXoPKIiis/ZkgSv+7k
+	 DZKXOz1r+d0McgDMWX5+dzzXYGoY+II1Qeqpn1hfeyeYJnTKbyP+SeTHAHMIZ+Yu8R
+	 DfyxCQKdBLT8MMd4NekwGU0CXAO6rZLqSGLIVpbc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Laight <david.laight.linux@gmail.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Waiman Long <longman@redhat.com>,
-	linux-kernel@vger.kernel.org,
+	Avi Weiss <thnkslprpt@gmail.com>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0145/1059] locking/osq: Switch osq_wait_next()/atomic_cmpxchg() ordering
-Date: Fri,  4 Dec 2026 18:54:36 +0900
-Message-ID: <20261204100647.973149444@linuxfoundation.org>
+Subject: [PATCH 6.1 0164/1059] NFS: Fix inverted cross-directory rename check
+Date: Fri,  4 Dec 2026 18:54:55 +0900
+Message-ID: <20261204100648.477512820@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -72,53 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Peter Zijlstra <peterz@infradead.org>
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit 1b9e01fcc47aff00d2fd64693c5dcd620eff5865 ]
+[ Upstream commit b9d518902ff1969f93d2b4787951d98e50ab0181 ]
 
-The atomic_cmpxchg() in osq_wait_next() removes the current CPU's node
-from the tail of the queue and puts @old_cpu back.
+nfs_rename_is_unsafe_cross_dir() returns false for cross-directory
+renames, causing nfs_rename() to skip nfs_sync_inode() even when
+filehandles may expire on rename. Same-directory renames may instead
+trigger unnecessary synchronization.
 
-This is very much like an 'unlock', which is RELEASE, rather than
-ACQUIRE.
+Current condition directly contradicts the function name/comments.
 
-Additionally, on success (the only case where the ordering is
-effective), this returns NULL which means both callsites will do nothing
-more, there are no subsequent operations to order against.
+Return false for same-directory renames so cross-directory renames
+reach the existing filehandle-volatility check. Keep the conservative
+fallback unchanged..
 
-Furthermore, the osq_lock() caller will then return false, indicating
-failure to acquire -- the mutex must go block. Again, not making a case
-for ACQUIRE.  Neither atomics nor locks provide ordering on failure.
-
-Since ACQUIRE makes no sense, while RELEASE makes it more symmetric with
-osq_unlock(), switch the ordering. This then makes osq_unlock()
-consistently RELEASE.
-
-Fixes: c55a6ffa6285 ("locking/osq: Relax atomic semantics")
-Suggested-by: David Laight <david.laight.linux@gmail.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Waiman Long <longman@redhat.com>
-Cc: linux-kernel@vger.kernel.org
+Fixes: dcd21b609d4ab ("NFS: Avoid flushing data while holding directory locks in nfs_rename()")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/locking/osq_lock.c | 2 +-
+ fs/nfs/dir.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/locking/osq_lock.c b/kernel/locking/osq_lock.c
-index ebb1493915ce9..b3748ed287ebb 100644
---- a/kernel/locking/osq_lock.c
-+++ b/kernel/locking/osq_lock.c
-@@ -53,7 +53,7 @@ osq_wait_next(struct optimistic_spin_queue *lock,
+diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
+index be793e10da830..330d747856d10 100644
+--- a/fs/nfs/dir.c
++++ b/fs/nfs/dir.c
+@@ -2635,7 +2635,7 @@ static bool nfs_rename_is_unsafe_cross_dir(struct dentry *old_dentry,
+ {
+ 	struct nfs_server *server = NFS_SB(old_dentry->d_sb);
  
- 	for (;;) {
- 		if (atomic_read(&lock->tail) == curr &&
--		    atomic_cmpxchg_acquire(&lock->tail, curr, old_cpu) == curr) {
-+		    atomic_cmpxchg_release(&lock->tail, curr, old_cpu) == curr) {
- 			/*
- 			 * We were the last queued, we moved @lock back. @prev
- 			 * will now observe @lock and will complete its
+-	if (old_dentry->d_parent != new_dentry->d_parent)
++	if (old_dentry->d_parent == new_dentry->d_parent)
+ 		return false;
+ 	if (server->fh_expire_type & NFS_FH_RENAME_UNSAFE)
+ 		return !(server->fh_expire_type & NFS_FH_NOEXPIRE_WITH_OPEN);
 -- 
 2.53.0
 
