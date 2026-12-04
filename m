@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389102;
-	b=B77X4gov8DYNEIeCQYZ9tA9f8alvEmWNeULa0J6W3HpkV4A7LSCDV3ST/JBboVF64Rpr
-	 N6W8cw+GQSUYv91xfNQJNSLOfrAWNaJVndEDudftF7A99B4S/I6k6f/rBWmQnNyo5jZqj
-	 2+bqMNnUwK22nAjI6bbO//bFm5C+QH4hf+xbTUvz1eqCbAPjdOky02LhyNBSnOzKrDedu
-	 RMfYHBbEHWiFVXqWDzPV2LKRoor9oxpYPfzVtVplA4xEuLHW2DKNcZ7n+UeLo3EuJRrsD
-	 kV8qrrcJnfJMFXtX17KKIC9IP+1e8Uq5soCPzBk7hUjuyY+p7g02nXNGfUmIaDrsakQ==
+	t=1796389107;
+	b=arcvP+9LbF30DG7tGOBP1rue+JAgmVhkKcplcZFwROOZMb9hkzBp+M9IXEnuoMh1qdsT
+	 A1K58kViwAyMCUz5nLNSd1Zh31jvgBhw55hJ1m8WOgsz/r/w+cdWJfGOHEIihNE2AywOK
+	 pID6JKPwmnCKVstFhVxuZ6STHf7dZYqUmsktban7IDrjFnqlN6Aw92C+bm9aHzuTBG/IO
+	 A2gdwJTo07fqXAk+jnfhK3Wq145whn801gm64NrlXQFUwUkfZ2+vh4hfeW8dQkuEFBqaN
+	 p1tawfa3sZ/MgdX4AIP/IwQ79ZEmTFKE7TgO8rhcZWWt1NU2BVkU2O8ydOmCkhBKLAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389102;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389107;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PIXn4Y8bLF/oiSHKj57oER2iu68TXb1LP2sjPspGkIc=;
-	b=WpVi8+fsz/3berrJY/guSNGyU091HO3NE+EjAtN+d3V+8yBrzKqqKXgZ42vaW0p38qsn
-	 VXHVPbmTya46qkGaaMJ576I6DiP/4vuyeJa406Duo6QdGf+R1VU8CVScV1sVqaiis/q6t
-	 cmzM2hZFXaEjsOv/02VZOFpEiME1BaVDHIa6OzcAY30d0Hyiu+vqDwQ3vjR7a5VtPR9Ve
-	 JBXQ436+/GWo+sQR3ZMfDUTSnwrbIhB0l2WLM2p30i1105fw75FLTnPDXB6yKgkBJ3+XX
-	 bNyWJHdEanErBqnxnJO5RkwtYgtqlBldM8aK7YSGfKvXHWRU7q3hRa0EKrP8oNtsAog==
+	bh=GtGfMF+HIPzT03TUXmEjGSe548FaqLOHU5xFSPSXwuw=;
+	b=uQ+fq7EqRntz/BOorGbNe8qEg4/lV8oxvFCFbkuwCpGILUO3MXMJdawjg+4eehKGj0hu
+	 4fMZXvItOd8INztzfdJ5TfZI6sdrNsoWxN6X0FFHyRAaKXdAzUkZht4dQhh5R46AjO+me
+	 XBnXX0dWSKhQAEWudEmZ3lKjvd5R4qFdxHHoJQ+yYRi9Wj6o5iRli/rzmr6N9RmxYY54i
+	 xdnlC+ojBoIrLSMMiLXfDGJW0/2rdP8g4vatpjECHaIHeeWmVvdlMMmikPhXJ5lcOkcpC
+	 Wf7B8Wau0sGpwfGD/FL4zs1UVV2L30n1ZN+puvihJYxQEFzdi4yhdN8Ntxn6s2DU0jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mcEENbXF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gBf62srV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B96C606A32D;
-	Fri,  4 Dec 2026 12:58:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9208F606A333;
+	Fri,  4 Dec 2026 12:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mcEENbXF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D48811F00933;
-	Fri,  4 Dec 2026 12:58:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gBf62srV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB54B1F00931;
+	Fri,  4 Dec 2026 12:58:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389101;
-	bh=PIXn4Y8bLF/oiSHKj57oER2iu68TXb1LP2sjPspGkIc=;
+	s=korg; t=1796389107;
+	bh=GtGfMF+HIPzT03TUXmEjGSe548FaqLOHU5xFSPSXwuw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mcEENbXFF0F/mSuEyujh5NXNngHTvb1vndq5DNlH+Szrzx+ZVgMxjRXRJljJszFSQ
-	 PiIzz2HlRvAIDsvbUuyufIjmMF3JsAd7HTY6tqw6xJBV6bSdecjduotezcws1jX/DC
-	 chQeXt4DYWL4crzRTlcerFP5X5pmlmqsIlstq36o=
+	b=gBf62srV3gIqXQtSobrGSoRkIfD7rZ/5psLzWClrHM24wEp9ri1FxUiHQWQGR8O2V
+	 Dj7NCyozQ8tc8KLOgPERxErhqI0OIC3Qwx4kgkkReuFKyKIUYpnvIxgfJEAVP3Z19A
+	 fHxV3syXhatQsWORS/rKP2NhfxFb8gN11w625P+U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shihuang Liu <shlomojune6@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0866/1059] net: sock_reuseport: Check program type on the migration path
-Date: Fri,  4 Dec 2026 19:06:37 +0900
-Message-ID: <20261204100706.454643338@linuxfoundation.org>
+Subject: [PATCH 6.1 0868/1059] net: dsa: b53: initialize the jumbo frame size register offset
+Date: Fri,  4 Dec 2026 19:06:39 +0900
+Message-ID: <20261204100706.505581826@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,79 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shihuang Liu <shlomojune6@gmail.com>
+From: Florian Fainelli <florian.fainelli@broadcom.com>
 
-[ Upstream commit cbaaeff649b7aa09170cb31db001e5468c2726c0 ]
+[ Upstream commit 5d30a02245c375a9c5e557b1b7476710c4a94a2d ]
 
-A BPF_PROG_TYPE_SOCKET_FILTER program can be loaded with
-expected_attach_type set to BPF_SK_REUSEPORT_SELECT_OR_MIGRATE and
-attached to a SO_REUSEPORT TCP group.  Closing a listener that still
-has queued children then runs it with a struct sk_reuseport_kern
-context even though it was verified against struct sk_buff, which
-KASAN reports as a stack-out-of-bounds in ___bpf_prog_run().
-Reaching this without CAP_BPF requires
-kernel.unprivileged_bpf_disabled=0; with
-CONFIG_BPF_UNPRIV_DEFAULT_OFF=y, the Kconfig default, the sysctl
-starts at 2.
+The chip data specifies both the jumbo port mask and frame size register
+offsets, but b53_switch_init() only copies the former into the device.
+Since the device is zero-initialized, b53_set_jumbo() writes the frame
+size to offset zero instead of the chip-specific size register at 0x05
+or 0x08.
 
-reuseport_migrate_sock() decides from prog->expected_attach_type
-alone, a field user space sets that does not identify the program
-type.  Require BPF_PROG_TYPE_SK_REUSEPORT there and in
-reuseport_stop_listen_sock(); socket filters still work as
-selectors, so the selection path is unchanged.
+Copy jumbo_size_reg from the chip data along with jumbo_pm_reg so frame
+size updates reach the intended register.
 
-Fixes: d5e4ddaeb6ab ("bpf: Support socket migration by eBPF.")
-Signed-off-by: Shihuang Liu <shlomojune6@gmail.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Acked-by: Jakub Kicinski <kuba@kernel.org>
-Link: https://patch.msgid.link/20261118153541.172499-1-shlomojune6@gmail.com
+Fixes: 967dd82ffc52 ("net: dsa: b53: Add support for Broadcom RoboSwitch")
+Reviewed-by: Jonas Gorski <jonas.gorski@gmail.com>
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/sock_reuseport.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ drivers/net/dsa/b53/b53_common.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/net/core/sock_reuseport.c b/net/core/sock_reuseport.c
-index e7685956b09d7..fe6cec288fb11 100644
---- a/net/core/sock_reuseport.c
-+++ b/net/core/sock_reuseport.c
-@@ -461,6 +461,18 @@ void reuseport_detach_sock(struct sock *sk)
- }
- EXPORT_SYMBOL(reuseport_detach_sock);
- 
-+/*
-+ * Only a BPF_PROG_TYPE_SK_REUSEPORT program is verified against
-+ * struct sk_reuseport_kern, which is the context bpf_run_sk_reuseport()
-+ * passes to it.  expected_attach_type is set by user space and does not
-+ * identify the program type.
-+ */
-+static bool reuseport_is_migration_prog(const struct bpf_prog *prog)
-+{
-+	return prog && prog->type == BPF_PROG_TYPE_SK_REUSEPORT &&
-+	       prog->expected_attach_type == BPF_SK_REUSEPORT_SELECT_OR_MIGRATE;
-+}
-+
- void reuseport_stop_listen_sock(struct sock *sk)
- {
- 	if (sk->sk_protocol == IPPROTO_TCP) {
-@@ -475,7 +487,7 @@ void reuseport_stop_listen_sock(struct sock *sk)
- 						 lockdep_is_held(&reuseport_lock));
- 
- 		if (READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_migrate_req) ||
--		    (prog && prog->expected_attach_type == BPF_SK_REUSEPORT_SELECT_OR_MIGRATE)) {
-+		    reuseport_is_migration_prog(prog)) {
- 			/* Migration capable, move sk from the listening section
- 			 * to the closed section.
- 			 */
-@@ -645,7 +657,7 @@ struct sock *reuseport_migrate_sock(struct sock *sk,
- 
- 	hash = migrating_sk->sk_hash;
- 	prog = rcu_dereference(reuse->prog);
--	if (!prog || prog->expected_attach_type != BPF_SK_REUSEPORT_SELECT_OR_MIGRATE) {
-+	if (!reuseport_is_migration_prog(prog)) {
- 		if (READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_migrate_req))
- 			goto select_by_hash;
- 		goto failure;
+diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+index 5c7c75eb5a815..06d01f1de4164 100644
+--- a/drivers/net/dsa/b53/b53_common.c
++++ b/drivers/net/dsa/b53/b53_common.c
+@@ -2717,6 +2717,7 @@ static int b53_switch_init(struct b53_device *dev)
+ 			dev->vta_regs[1] = chip->vta_regs[1];
+ 			dev->vta_regs[2] = chip->vta_regs[2];
+ 			dev->jumbo_pm_reg = chip->jumbo_pm_reg;
++			dev->jumbo_size_reg = chip->jumbo_size_reg;
+ 			dev->imp_port = chip->imp_port;
+ 			dev->num_vlans = chip->vlans;
+ 			dev->num_arl_bins = chip->arl_bins;
 -- 
 2.53.0
 
