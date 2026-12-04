@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796416326;
-	b=VxCLVCDwCLNHWiLowsoDsC3zUXlcl5w+KMMtyuSi9irvSWQQ+6gEA23lY0pOjWF2Vv2N
-	 XSLXZmRIWO+Plr3Pvzp7W4Db2xj50xW9jY6YrVsgWdilNki+2FwzSCd4Q+Mcu5PfQjGYy
-	 G4LOiesTwGz3sz1YsfND8rzci+6pmlhOrGMjREvgVGd41kf9AkyN/OL9IXSwWhlBEI8LN
-	 SRYhgyytahU5qNOBz/KZifo1h8/2qPaiB67014vOjf+99QkpM8Np9KUPCbF/MlD+vcdlf
-	 1GB03sWXO9MQN9wJxZ1HB9L2tVvAwR7t9PgjTFgl8nNvw3EyiPq44wCcFfhurRbH6LQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416326;
-	h=DMARC-Filter:DKIM-Signature:Received:Content-Type:Mime-Version:
-	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-ZohoMailClient;
-	bh=aTrG2U3nnsahZNHEmxNMi33V9p9IP53O5HAC6ElbmRA=;
-	b=QFeK2pzIyfiLJj8gKWnZk79OYpLZFpBxbYOgPdJQtrxIQEJa3MhI4asrRLMnvS7vTTbR
-	 BmiSo+O59aGl9irhzqHjUWRuYzRhz6OjAzTIhiOsxmgFaFvvuv/3Mwp475pGhEHxopUCH
-	 sacDUb7sqdbi88ez05zr9ao8ua0QkgRZYd8JjQpy5nzr25QavAqkGRa46avjbyvd9YZ3h
-	 EBGE92QTPeMzIP+1i9zrDrYxBONQMM5qg6Ytx0SDudk/4zNE1clhA+TOg/aIQ31jyq7oM
-	 NkA7qwOJy/jCq/kgeFQU0FBNdmDDqstVbkj+PKHFe8GVtSEkD08cQb1k8DD/YE75sww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=IsSnjsqH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796416455;
+	b=BE8Yrya6fL3Rqz6v3phoamaCFWHr8/RqK1VMFsCWeA2ZrlW0+Xb0jALukdnV0Vq0/2rA
+	 TWGVqh530OlGXcGMoQcf4JPZndliN81OQY0DK5t3LihOk3fC3yoEVX6tH2ObXM7sVwxfG
+	 0653Qs09oT6I8GA7egTIwIsMx9/d72GcumsBlbzjtBuspDbxw03JmAppjr/MAO4dd3AIO
+	 e5YopwVBxJp6Tnb2MHo3aLvJHAlv7VfjtPPce56FLvG3qhdMTl+eQTTBk99GWLY11XwP+
+	 hG15Hc8VBo6UZqSEQZucw/9PvCyIUImh0AvZ7n5Guqq2iHYytpT0N9PA2FpaaFwwL6w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416455;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=X843sz6rJqFQJ8SVst8ZKbswVnUAU2mF7LnqGsAEQNk=;
+	b=lzoPi+FGlDbJjCsXrwOS1aXqcWg0uwrm86P/W5siCFOIDsJkvsIIPJK6aKM7dd5+Fwk+
+	 WGtJ8z9CaQwE47FXvmvPPcKaET7+UW1W3gr5Poh8HuCd2piwYgpZ34GTHit7pOao6+DgR
+	 1PR/yhHlIU+uE8QeWJeqMthmIfPkdnhz1zdNz8wTX50zN9FLVhO2Rwdm+1HKbCQyl00IZ
+	 MXwnGqeK5sCDCEZMprSS7kM8Y9nq5NhgAO3doHJtrv4U3N0YQQAw6GS5/c16u5Er2vmU+
+	 H3xj+CRt76kyQQ/q1zfmn2LtxqHn9DIJbB+inL4bEm/F9U1Q/lksrnt2eFMhTATSExg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsszatWU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD58606A322;
-	Fri,  4 Dec 2026 20:32:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDD58606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80BD7606A32F
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 20:34:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=IsSnjsqH
-ARC-Seal: i=1; a=rsa-sha256; t=1796416282; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Klk963mcmsrP5ejmCrYIQuZwLiKJCqZARiiky8Zo/vLmKVcuyVQ3wINOArKS6Hs9vCKQ7raqMIvpzDMMO3mP6erOhbYOMUBCkBjvjLFUYBOZZDQHM0mBLlwGnlPfeMNj4dpcYefdE+o607zGgebcB9pNbimHkO58/R7Sxd+pQzg=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796416282; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=aTrG2U3nnsahZNHEmxNMi33V9p9IP53O5HAC6ElbmRA=; 
-	b=VngVwNTC4K79puK7YvR43HDg7YHwDB3OXMJ82kPJjcyCPbTfASagUQV5SPBeTcCKXLM3/lvOMjfHup0NDeK1vUHCQnBepKLDelj0nFxxBCaBdSsc0hFeMtRlLgF/kUyzEDB0lO/oZuCwh9Tj0eF3tOBB+CIRJ+4tbCDctVi+kqU=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
-	dmarc=pass header.from=<daniel.almeida@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=IsSnjsqHO0z0Il/crEqkJ/6dgqDsMuaqk8szMOvVcDpenBDEyI4ZiRv/2DgSbNq6a7nsv3EGV4jaXLk/SdowPem1jQQ9kbadEg+YVbXXYkvhTKeflDP0mORDbsjPBai/kaflnc9TC2L26q9atM1wK8ncCFCcqHbfQjU6tALbvCY=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=aTrG2U3nnsahZNHEmxNMi33V9p9IP53O5HAC6ElbmRA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796416279434691.1063522669851;
-	Fri, 4 Dec 2026 12:31:19 -0800 (PST)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsszatWU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 206351F00A11
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 20:34:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796416455;
+	bh=X843sz6rJqFQJ8SVst8ZKbswVnUAU2mF7LnqGsAEQNk=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=UsszatWU00q46qPazA2UYWEosDInMPov3e96JziDE8TIeUu1dX4E7mx0wq5jm+kae
+	 G2fScj4iP5vBu0zLtT3uUElub/KIHu8fzdEZ82ej9keimGZ8hNSqpP6Thbqr6UzM1l
+	 sNuxdlZRgodp23CRpSkX9yooBCBuLYOXBwcRhEOUR9UufGtKNkI41G/LYkBGJ+R9TW
+	 ifaO5qMspcCR/olYeeFK/gsGXRSqgoOLWbLh0UpRXQMkAHf5JBN8DYQ8a3MBZEgSA5
+	 cboaqS7qB1oTyM6qlaLaVPraSa+9m0SXIpOrCfz4JXtLk2lWXyGazXcvAuWJLPWPEG
+	 pxRfHcyMJfyfA==
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5be4b61fd3dso1360397e87.3
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 12:34:15 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG+gRAbiILENGlmwDUKtDnYNtT+8fP32bfWb4MrtQGFKBkEY2BE5TwBISIJeTLc8CvUSZwzPa0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+FQDpIlNCxpootajXNqZuJs7gWX4VX87SpaQafz2VrfDOChZHr
+	EwXy4V7mpBXJ/EcEsy0QbEySlfQoxrwKcGUtAMTGgBETdLN5ZTQRXtDJ1p/rfR0pXn1svXj5VJV
+	efdUI+KlmgCXlfex/KkW91hQKd+1Wx5I=
+X-Received: by 2002:a05:6512:1589:b0:5bf:f40e:b54 with SMTP id
+ 2adb3069b0e04-5c3861994d8mr765434e87.56.1796416453628; Fri, 04 Dec 2026
+ 12:34:13 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,43 +58,127 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v3 1/5] rust: drm: gem: shmem: Do not use
- drm_gem_shmem_dumb_create()
-From: Daniel Almeida <daniel.almeida@collabora.com>
-In-Reply-To: <20261203-rust-drm-gem-shmem-imported-sgt-v3-1-8ca393e83e20@jannau.net>
-Date: Fri, 4 Dec 2026 17:30:59 -0300
-Cc: Miguel Ojeda <ojeda@kernel.org>,
- Boqun Feng <boqun@kernel.org>,
- Gary Guo <gary@garyguo.net>,
- =?utf-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>,
- Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>,
- Trevor Gross <tmgross@umich.edu>,
- Danilo Krummrich <dakr@kernel.org>,
- Tamir Duberstein <tamird@kernel.org>,
- Alexandre Courbot <acourbot@nvidia.com>,
- =?utf-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Sami Tolvanen <samitolvanen@google.com>,
- Lyude Paul <lyude@redhat.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org,
- nova-gpu@lists.linux.dev,
- stable@vger.kernel.org,
- Deborah Brouwer <deborah.brouwer@collabora.com>
-Content-Transfer-Encoding: 7bit
-Message-Id: <47BD4EF7-8156-41F8-B86F-AE932C09630E@collabora.com>
-References: <20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net>
- <20261203-rust-drm-gem-shmem-imported-sgt-v3-1-8ca393e83e20@jannau.net>
-To: Janne Grunau <j@jannau.net>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-ZohoMailClient: External
+MIME-Version: 1.0
+References: <20261203195529.3063246-1-lee@kernel.org> <20261203195529.3063246-9-lee@kernel.org>
+In-Reply-To: <20261203195529.3063246-9-lee@kernel.org>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 4 Dec 2026 21:34:01 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0jz9ZehW9n6=x+7bY5bMuYU6iKa4uk5AwjBcqL0Q-odPg@mail.gmail.com>
+X-Gm-Features: Aa3M54pcG3iBmgjDV1MDryF1v6UuuY-QurgnTJhddsv0fud8vsmcTApyNkbJizk
+Message-ID: <CAJZ5v0jz9ZehW9n6=x+7bY5bMuYU6iKa4uk5AwjBcqL0Q-odPg@mail.gmail.com>
+Subject: Re: [PATCH 08/10] tools/thermal/tmon: Open log file with O_NOFOLLOW
+ before validating and truncating
+To: Lee Jones <lee@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, 
+	Jacob Pan <jacob.jun.pan@linux.intel.com>, Neil Horman <nhorman@tuxdriver.com>, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Reviewed-by: Daniel Almeida <daniel.almeida@collabora.com>
+On Thu, Dec 3, 2026 at 8:56=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
+>
+> prepare_logging() opens /var/tmp/tmon.log with fopen(..., "w+") before
+> checking lstat() for symlinks or ownership.  Because tmon runs as root
+> and fopen("w+") follows symlinks and immediately truncates the target,
+> a local attacker can clobber arbitrary files via a symlink in /var/tmp.
+>
+> Open the log file with open(..., O_RDWR | O_CREAT | O_NOFOLLOW |
+> O_CLOEXEC, 0600) without O_TRUNC, validate that the opened descriptor
+> refers to a regular file owned by the current user via fstat(), and
+> only then call ftruncate() and fdopen().
+>
+> Fixes: 951fda3d8c64 ("tmon: Check log file for common secuirty issues")
+> Closes: https://sashiko.dev/#/bug/linux-d4578ca3-42ad-4e17-b59d-fc6d213bd=
+412
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>  tools/thermal/tmon/tmon.c | 36 ++++++++++++++++++++++++------------
+>  1 file changed, 24 insertions(+), 12 deletions(-)
+>
+> diff --git a/tools/thermal/tmon/tmon.c b/tools/thermal/tmon/tmon.c
+> index 70a2ec50a461..701163b4a08a 100644
+> --- a/tools/thermal/tmon/tmon.c
+> +++ b/tools/thermal/tmon/tmon.c
+> @@ -8,6 +8,7 @@
+>   */
+>
+>  #include <getopt.h>
+> +#include <fcntl.h>
+>  #include <unistd.h>
+>  #include <stdio.h>
+>  #include <stdlib.h>
+> @@ -130,37 +131,48 @@ static void start_syslog(void)
+>
+>  static void prepare_logging(void)
+>  {
+> -       int i;
+> +       int i, fd;
+>         struct stat logstat;
+>
+>         if (!logging)
+>                 return;
+>         /* open local data log file */
+> -       tmon_log =3D fopen(TMON_LOG_FILE, "w+");
+> -       if (!tmon_log) {
+> +       fd =3D open(TMON_LOG_FILE, O_RDWR | O_CREAT | O_NOFOLLOW | O_CLOE=
+XEC,
+> +                 0600);
+> +       if (fd < 0) {
+>                 syslog(LOG_ERR, "failed to open log file %s\n", TMON_LOG_=
+FILE);
+>                 return;
+>         }
+>
+> -       if (lstat(TMON_LOG_FILE, &logstat) < 0) {
+> +       if (fstat(fd, &logstat) < 0) {
+>                 syslog(LOG_ERR, "Unable to stat log file %s\n", TMON_LOG_=
+FILE);
+> -               fclose(tmon_log);
+> -               tmon_log =3D NULL;
+> +               close(fd);
+>                 return;
+>         }
+>
+>         /* The log file must be a regular file owned by us */
+> -       if (S_ISLNK(logstat.st_mode)) {
+> -               syslog(LOG_ERR, "Log file is a symlink.  Will not log\n")=
+;
+> -               fclose(tmon_log);
+> -               tmon_log =3D NULL;
+> +       if (!S_ISREG(logstat.st_mode)) {
+> +               syslog(LOG_ERR, "Log file is not a regular file.  Will no=
+t log\n");
+> +               close(fd);
+>                 return;
+>         }
+>
+>         if (logstat.st_uid !=3D getuid()) {
+>                 syslog(LOG_ERR, "We don't own the log file.  Not logging\=
+n");
+> -               fclose(tmon_log);
+> -               tmon_log =3D NULL;
+> +               close(fd);
+> +               return;
+> +       }
+> +
+> +       if (ftruncate(fd, 0) < 0) {
+> +               syslog(LOG_ERR, "Unable to truncate log file %s\n", TMON_=
+LOG_FILE);
+> +               close(fd);
+> +               return;
+> +       }
+> +
+> +       tmon_log =3D fdopen(fd, "w+");
+> +       if (!tmon_log) {
+> +               syslog(LOG_ERR, "failed to open log file %s\n", TMON_LOG_=
+FILE);
+> +               close(fd);
+>                 return;
+>         }
+>
+> --
+
+Applied as 7.4-rc material, thanks!
