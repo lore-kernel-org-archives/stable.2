@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386675;
-	b=La0U6ueGjKeXi8SkhfK7MvggtUBNgKTa6lrW1PSerZ7I1bGBHQbxGyC5CqQzDWo+pCLq
-	 2gGyTbqCiNdXD4bygd3LEQ/ul+dfmLlkWLkysu31zJeTlFbz8k4STRRyL9AOhlJPOtl8E
-	 vItbahzI/FBwofjd2QgCQx8RqFUTiNDR71R+lel4MtuBfz9l0Z8LRRhMuLChlinsv81T4
-	 T+FOchgl6nWvX62RhHw/iaBsQqjPkph4mo2XtkwRP2+AhMZpkUIiChcZjO0LdcC1H0b+r
-	 nh/SWDxv4Sy2Mah3dUlMBHa4EytVlzclanhzXAraIHcqa8QuJtkj6Rk0MvHKnhO/Zng==
+	t=1796386677;
+	b=Q/guPT9rnPnObVUuiQ4Ft/0dEZZyMwdeBM9qETDDm5D97OTt9xTsg66RgpeOSCP8I98J
+	 3iYobIdZ3i/BzYXKfNXqooRFr2LcCw4hxsiLVVqggIyZm5plsoUWS6QzMhYy5Po1tpSaV
+	 odBw139vHPesBsV9ytW65dwxrS6RQ4jYXyq6YfR/SNipc6sc2NBqVchVa0431kdPqD7OQ
+	 z+uJ/fVtsJuYB9LfVHY9jue5Dd/QXrDjp5rBNcHJs9pVFgzbA9d4+cChCIUj0OlnteGcL
+	 ZMLNXa/HhHgLvVXrw8YvaQNlHN03Cf3Pi8glFHs5mR3bpIkDnj6Ktwih/gldrAgyG8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386677;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oMspllqm1w4iSazPaFGn9LWUsI+55eDAOcMhsf/k//U=;
-	b=DaS8wA0O6FDO4IfxygJFfLqQGA1PQCWoX0AEEkpYZq7acB5snxEHCtUfHxs4PKbgQy7T
-	 XM/aUSaQHRJ6F/iQyvzQdclVJK0B54Cl5RX5/7/eurH2aSR8qw5tMEHAywIUBxo2h+fge
-	 GLtzXaHeWUaGVuk9nVdarufOsW6OaHX0RRWsOWicQIK45LOZOKBve8uKTsy07ixCYriSE
-	 tVro+7Z26actjy/s7vIwqqahKF/4HNfgduQ8TntmikQdGoNDqVGyuZjjcI1t7s06TW49k
-	 p0dI07Ug+s5GxtgbSEaf3m6ApmfWTQ1CfBg0o25Se66/3a8YJch4PBrcQqK7T8xysRA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=W86WpTMnY4eNkGXAJN1KBTFqYlTXCpaf6oUL0p4WjGc=;
+	b=PKMKUqMxkhHj1ylJ+328ZRO+oB0qbsY+0gKB0GT46a3wS1zIBGrYAdc1bxyO3BGqQI5+
+	 PQAFGHOS4HMGmdtQo1vAH09uPBAyhCpmAfD500FLCaycL4Gklp6LM2ZH1f3LkcEi6fM2J
+	 yyL6I+gkYji6n5uAVM4PWy0NxOF7eL8/zExM8PNwvKnYQyFj2GhquyUNtFEbIkUaeP0u/
+	 geZQlz6/xN9PII6rCBSHG2br/HgeCLy0Vq78Dh3p25+n96aS3HacbrQ+nLgsKhd5k3orr
+	 EzD6eTqkn0Elgyebedm5dFvsJoNixIuHqRkVXU/eKVNQk/Fm7oFuHUjh23wgajaVzxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zRFLqKws;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHOWxbaR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06BA606A32C;
-	Fri,  4 Dec 2026 12:17:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33639606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zRFLqKws
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1488C1F000C2;
-	Fri,  4 Dec 2026 12:17:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386675;
-	bh=oMspllqm1w4iSazPaFGn9LWUsI+55eDAOcMhsf/k//U=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHOWxbaR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29DD41F000C2;
+	Fri,  4 Dec 2026 12:17:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796386677;
+	bh=W86WpTMnY4eNkGXAJN1KBTFqYlTXCpaf6oUL0p4WjGc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zRFLqKwsDGKjbRXICAgnjzIY0/Ho8hvF94560qLl6bL9uLNAWDlRNKUBPbOamZxud
-	 tnQiTI6e6mTlU3bSLtkp3Yw3zN//wnUhC0ZohHH2Hr06Cx/5UEhW960eaHE+XF1Gd9
-	 WCgKrufAJ0oTbm0LKOdAOgh0XCnJzCGT/4w8M2ic=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=KHOWxbaR56EJ0rhZgbNbDY/R/4NyPz8nDrBjsGnLNzfd3Kp5MUMclofq6TwnAvDEU
+	 bEts7ep5YWze/COTtWO3tsgE41uX6THUzrcezHHbJ7ytoBUcutCAehStx8yTlxx0m7
+	 sC6Qb0Bd/nXNCn6m0IpsN/+1iNy4OLYC93Xa5nlck6LEEiYUhWD7pKQyUCn6ZHv7BJ
+	 8QpNszJeEKG0fQUsSqikl7QT2XFNfqETqzvTl2JyZOn8XEU9vDn/h3W0kBYfaCeAz7
+	 qS1cgdGlYjBxoZop+tbjXgHS6939YqkaO/rGQ/y/1lYMIXaczQ+QVIQ2EGGcC3DnEQ
+	 oRrSdHMEDA5DA==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Gautam Menghani <gautam@linux.ibm.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH 6.6 1063/1167] KVM: PPC: Book3S HV: Ensure that calls to idr_alloc are synchronized
-Date: Fri,  4 Dec 2026 19:08:10 +0900
-Message-ID: <20261204100729.884973849@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Stefano Brivio <sbrivio@redhat.com>,
+	Justin Iurman <justin.iurman@gmail.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] udp: use skb_set_transport_header_careful() in __udp6_lib_err_encap()
+Date: Fri,  4 Dec 2026 07:17:54 -0500
+Message-ID: <20261204121747.3000895-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120203-snowbound-duration-4fc5@gregkh>
+References: <2026120203-snowbound-duration-4fc5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,101 +63,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+From: Eric Dumazet <edumazet@kernel.org>
 
-------------------
+[ Upstream commit 02f578b736f1524ed73ef879fb1cf1ba4a875aa4 ]
 
-From: Gautam Menghani <gautam@linux.ibm.com>
+skb->transport_header is a 16-bit offset from skb->head, and U16_MAX is
+reserved as the "not set" value. skb_set_transport_header() silently
+truncates an offset that does not fit.
 
-commit d8c6ab0aeeca7cc2adfcf0ce1f796c6a86314ec0 upstream.
+__udp6_lib_err_encap() stores @offset, computed by icmpv6_notify() from
+the extension headers of the packet embedded in an ICMPv6 error. Should
+the value be truncated, the tunnel encap_err_lookup() and err_handler()
+callbacks would read the UDP header at the wrong place.
 
-Calls to idr_alloc() in __prealloc_nested() are not currently synchronized.
-According to the documentation [1], the caller should provide their own
-locking to prevent concurrent modifications to the idr to prevent bugs.
+Since commit 3744b0964d52 ("ipv6: Implement limits on extension header
+parsing") a single chain is bounded to IP6_MAX_EXT_HDRS_CNT headers
+(24576 bytes), so this needs a large skb->data - skb->head on top of it,
+for instance after several nested decapsulations, each of them possibly
+pulling its own extension header chain, since @offset is relative to
+the IPv6 header embedded in the ICMPv6 error. No reproducer was written,
+this is hardening.
 
-__prealloc_nested() calls idr_alloc() with GFP_KERNEL which can
-sleep and mmu_lock is a spinlock. So idr_alloc() cannot be moved under
-mmu_lock. In such cases the idr Documentation says:
-    If you need to take a lock while allocating a new ID from the IDR,
-    you may need to pass a restrictive set of GFP flags, which can lead
-    to the IDR being unable to allocate memory.  To work around this,
-    you can call idr_preload() before taking the lock, and then
-    idr_preload_end() after the allocation.
+Use skb_set_transport_header_careful() and return an error if the
+offset can not be stored, in which case udpv6_err() ignores the
+ICMPv6 error. Do this before changing the network header, so that
+nothing has to be restored on failure.
 
-Hence preload the idr memory with idr_preload() before taking mmu_lock,
-which allows us to use idr_alloc(..., GFP_NOWAIT) under the spinlock.
-
-This also allows to kill __prealloc_nested() and __add_nested(), as they
-are not needed anymore with idr_preload().
-
-[1]: lib/idr.c
-
-Fixes: c0f00a18e2a8 ("KVM: PPC: Book3S HV Nested: Change nested guest lookup to use idr")
-Cc: stable@vger.kernel.org # 5.19+
-Co-developed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20261012082922.218799-2-gautam@linux.ibm.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: a36e185e8c85 ("udp: Handle ICMP errors for tunnels with same destination port on both endpoints")
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Stefano Brivio <sbrivio@redhat.com>
+Link: https://patch.msgid.link/20261113124625.4010206-6-edumazet@kernel.org
+Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/powerpc/kvm/book3s_hv_nested.c |   34 ++++++++++------------------------
- 1 file changed, 10 insertions(+), 24 deletions(-)
+Depends on <20261204121247.2991699-1-sashal@kernel.org>
 
---- a/arch/powerpc/kvm/book3s_hv_nested.c
-+++ b/arch/powerpc/kvm/book3s_hv_nested.c
-@@ -670,20 +670,6 @@ static struct kvm_nested_guest *__find_n
- 	return idr_find(&kvm->arch.kvm_nested_guest_idr, lpid);
- }
- 
--static bool __prealloc_nested(struct kvm *kvm, int lpid)
--{
--	if (idr_alloc(&kvm->arch.kvm_nested_guest_idr,
--				NULL, lpid, lpid + 1, GFP_KERNEL) != lpid)
--		return false;
--	return true;
--}
--
--static void __add_nested(struct kvm *kvm, int lpid, struct kvm_nested_guest *gp)
--{
--	if (idr_replace(&kvm->arch.kvm_nested_guest_idr, gp, lpid))
--		WARN_ON(1);
--}
--
- static void __remove_nested(struct kvm *kvm, int lpid)
- {
- 	idr_remove(&kvm->arch.kvm_nested_guest_idr, lpid);
-@@ -830,21 +816,21 @@ struct kvm_nested_guest *kvmhv_get_neste
- 	if (!newgp)
- 		return NULL;
- 
--	if (!__prealloc_nested(kvm, l1_lpid)) {
--		kvmhv_release_nested(newgp);
--		return NULL;
--	}
--
-+	idr_preload(GFP_KERNEL);
- 	spin_lock(&kvm->mmu_lock);
- 	gp = __find_nested(kvm, l1_lpid);
- 	if (!gp) {
--		__add_nested(kvm, l1_lpid, newgp);
--		++newgp->refcnt;
--		gp = newgp;
--		newgp = NULL;
-+		if (idr_alloc(&kvm->arch.kvm_nested_guest_idr, newgp,
-+			      l1_lpid, l1_lpid + 1, GFP_NOWAIT) >= 0) {
-+			++newgp->refcnt;
-+			gp = newgp;
-+			newgp = NULL;
-+		}
- 	}
--	++gp->refcnt;
-+	if (gp)
-+		++gp->refcnt;
- 	spin_unlock(&kvm->mmu_lock);
-+	idr_preload_end();
- 
- 	if (newgp)
- 		kvmhv_release_nested(newgp);
+ net/ipv6/udp.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
+diff --git a/net/ipv6/udp.c b/net/ipv6/udp.c
+index efda97a61b8b5..bb7030ba5abcf 100644
+--- a/net/ipv6/udp.c
++++ b/net/ipv6/udp.c
+@@ -578,12 +578,13 @@ static struct sock *__udp6_lib_err_encap(struct net *net,
+ 	network_offset = skb_network_offset(skb);
+ 	transport_offset = skb_transport_offset(skb);
+ 
++	/* Transport header needs to point to the UDP header */
++	if (unlikely(!skb_set_transport_header_careful(skb, offset)))
++		return ERR_PTR(-EINVAL);
++
+ 	/* Network header needs to point to the outer IPv6 header inside ICMP */
+ 	skb_reset_network_header(skb);
+ 
+-	/* Transport header needs to point to the UDP header */
+-	skb_set_transport_header(skb, offset);
+-
+ 	if (sk) {
+ 		up = udp_sk(sk);
+ 
+-- 
+2.53.0
 
