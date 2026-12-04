@@ -1,66 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796347091;
-	b=yqS02YJCzAIzu+khbDnK01fF8xv4BQcxe9PTWsTdEkJR5m+XgvBYz0lYNLVToIwrIfE7
-	 kzrMaT8+GayKgoLbxVS+HA/HO26g+7W5UT7YhOdXx9yNGTnVVVVnsm/mQ0WaIWs6XCiEZ
-	 Jfrsh013+Q+LdtKYPHwQ31WCLBRqXDeFkGwtg2Q1X/GPjokYh4xRlrDkZpYsLZeLsWmj1
-	 BXXPw/e0s9Nf+Sq3IVzhwvUQAdIin621rvw4++mtrjwHBKGHj9Xj4zySidRYpq8qRxOfx
-	 To+goTVa/aVpORTLKGo9fNd25CQMSEGKvxJQTsfh1Wr6bK4bOGutz2fZ7zsd72bgLag==
+	t=1796347308;
+	b=NxQVUbye+PTSRuNOWVYizzHfXP24UqQ+/xXQ7/c5lbURNsh2SxWcJUwxy7b6qVvpBzwQ
+	 p/78d+Pb1VNUTP2L/sCmTlek38DTtcv1bGZFTiN5o6Pwkm6rIPSDuZ7Glf7y/6DPWwRA+
+	 aE3ol1EjH31IHf7Zvx3s8VVmErKm/Wp31988btBLou1wcDDIoiO5VFoD9meCECWIhDOz6
+	 L/tg1V1Q0Uqe6hQ+UinoIqIjY133AQdzzd9Yxmjv8bzz08iy53Zy/J9q8gCgI09cZO1XO
+	 aVK7YSRJDsU9JsFDKg4pAGfmfs6J+z0MzSDg45cNldUREtcSmXMcome+jcy6piv7mVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796347091;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Ne3pasZBduzkL7545qPh/ZeRewWql1uaJeVTQi4yXZU=;
-	b=wqb/YZB3WWRfLu1F49MJfaVf6HW01FozNjUUDIBFu0cjmg50VHoFGfyiurQxLUJ2sS2N
-	 Fp59S6ddCNjUT/h0Jrj8fWd8RhRBl+3tZL43msX1Db8r74U+t1SR/1NrkJp7S5rPnY3xS
-	 tEEVgBtGsso7evo5pt/KPDhoqfRlHBs/AaIuERgcgtYMGXAilEXhrqUCk9eret8SJfJyM
-	 eQYEeF1OAwXiyHqGOtnSIWAdBePUo/DMeTATOYEbowvE7+fVMj66wxIsHBjK8KRqJ5KGa
-	 QX4mJ9exdWReByLR/4xx/4Oxyz7HtcjDt/8d1SZtbXJoe74K8fJuNInLtdzgiHcCqbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796347308;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=tgcBtubMz2e6OjpfwpFXNvp+5hHWJq51P4Y2eMmmoRA=;
+	b=SdK20q3PPxQJhs9TpwZ0hCcZrspNM8sn/2il5MPbsGu3zS7cRcuETjkXKdkw8/kVK54b
+	 SuH6Bc8H9IarupDqF6A33daETDniYaBFhu2BBadMuTkqPreNqAmfsacLe78XHySfXyCp9
+	 T0JNoPyMVc/lzC9H3AZvbPKvHH4dttF/QtPUEgE1PsPogQABJOGiJ1qU4uIIXURlhPK20
+	 Fjsc3jmDUN0JCBubPTcw145dO4qjNsSz/cjxXy/OIvczlmd+eUqvus6MvTYyJyaxzAeUw
+	 F04GHq9bqTpLHAu/oGcfI2BrTJd4Uswc9wHhF4JZ5wqOrsIXNNELYK+c7grq1vyzjPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=nIrr9Hr+;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AfoczONf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A49D606A322;
-	Fri,  4 Dec 2026 01:18:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A49D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4EF0606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:21:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=nIrr9Hr+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
-	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
-	In-Reply-To:References; bh=Ne3pasZBduzkL7545qPh/ZeRewWql1uaJeVTQi4yXZU=; b=nI
-	rr9Hr+zo5peXO9oF6q7B0xjR+2nPWbqUZCI9Cmvu6NXAnfLnQKEH3hBYltqng41Z7YELRCQEEOX0d
-	YgGidJ8+5GOOheMpIMH+TOVv69QMIcaD5Tag5OMQOBAdk6eaLQ+pxk5JlY3ISb6MJ0L6ugoR/8f4+
-	bOZrP66tG7liBBY=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xZHvt-0038Ef-2A; Fri, 04 Dec 2026 02:17:53 +0100
-Date: Fri, 4 Dec 2026 02:17:53 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Arnd Bergmann <arnd@arndb.de>, Jason Cooper <jason@lakedaemon.net>,
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 03/10] gpio: mvebu: Clear chained IRQ handlers on unbind
-Message-ID: <765b6606-a22b-4a03-a308-f42336fef91f@lunn.ch>
-References: <20261203205606.3905705-1-lee@kernel.org>
- <20261203205606.3905705-4-lee@kernel.org>
- <8d62ea51-d733-4720-b6ef-96ce81a3cbd6@lunn.ch>
- <CAKxU2N8KdVR34K7nM68D8m5UMHkE4bpsW4OkCfYJSAdGO2ns=A@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AfoczONf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7F311F000C2;
+	Fri,  4 Dec 2026 01:21:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796347308;
+	bh=tgcBtubMz2e6OjpfwpFXNvp+5hHWJq51P4Y2eMmmoRA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=AfoczONfSENxHyQxYNpY9hLEoOv2Ei5EHYcT/wIC60nRZ0//jrRwDIl2ZqjGcRAP/
+	 PjLssTeCqpsWQUOnan9monY7eOLbYThYf4+1jAoA3+yIjnUL9zca2W93NBfoo/kkBk
+	 EifYT6CoZBMJO4EjG175bV+HCQOTXxobtS1JHxDrjPyz7T85rRIwUVbWmPivATQv73
+	 bRqgKwcKVvkW9FiFDP+SpS+rlgPl91MKGbEjtwQx6eQC9YFOJYyMO6dTp6XeA1ZOpl
+	 NgOsVeViOCdv9iwlTnGY8G+laPgcHRnUpwou3IAjcxfRCrXiD+fGl6gFjnEuxp7VxM
+	 QUkCk0Lkzoi7w==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Davey Hughes <davidralphhughes@gmail.com>,
+	Harry Wentland <harry.wentland@amd.com>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] drm/amd/display: Keep FreeSync flip timing across plane resets
+Date: Thu,  3 Dec 2026 20:21:46 -0500
+Message-ID: <20261204012059.1615167-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120216-omission-washtub-8d4d@gregkh>
+References: <2026120216-omission-washtub-8d4d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,39 +61,97 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKxU2N8KdVR34K7nM68D8m5UMHkE4bpsW4OkCfYJSAdGO2ns=A@mail.gmail.com>
 
-On Thu, Dec 03, 2026 at 04:05:36PM -0800, Rosen Penev wrote:
-> On Thu, Dec 3, 2026 at 2:11 PM Andrew Lunn <andrew@lunn.ch> wrote:
-> >
-> > On Thu, Dec 03, 2026 at 08:55:01PM +0000, Lee Jones wrote:
-> > > mvebu_gpio_probe() installs chained IRQ handlers pointing to the
-> > > devm-allocated mvchip structure, but neither sets suppress_bind_attrs
-> > > nor removes the chained handlers on unbind.  Unbinding the device tears
-> > > down mvchip->domain and frees mvchip while mvebu_gpio_irq_handler()
-> > > remains registered.
-> > >
-> > > Register a devm cleanup action after installing the chained handlers to
-> > > clear each bank IRQ handler before the IRQ domain, GPIO chip, and
-> > > mvchip are torn down.
-> > >
-> > > Fixes: fefe7b092345 ("gpio: introduce gpio-mvebu driver for Marvell SoCs")
-> >
-> > Does this bother anybody?
-> The issue is, Sashiko is enabled in most places. If not merged, it
-> warns on other unrelated patches, preventing merging for small
-> obviously correct patches.
+From: Davey Hughes <davidralphhughes@gmail.com>
 
-I'm not saying it should not be merged. I'm just saying it should not
-be submitted to stable. The stable rules say:
+[ Upstream commit fff46a322847a54cf11d5af3d7fc7fa07bc71b29 ]
 
-   It must either fix a real bug that bothers people or just add a device ID
+dm_update_plane_state() replaces the DC plane with a newly allocated one
+whenever the plane is reset. The new plane's flip timing is zero, and
+mod_freesync_handle_preflip() runs before DC stores the new plane's
+first flip timestamp, so FreeSync takes the 32-bit microsecond timestamp
+itself as the last render time: the monotonic clock modulo about 71.6
+minutes.
 
-I expect this patch to be merged into gpio-next, or whatever it is
-called in the GPIO subsystem, and then into -rc1. That should stop
-Sashiko complaining.
+On a panel with below-the-range compensation (BTR), that engages BTR and
+pins the frame time at the BTR mid-point (13.447 ms on a 48-165 Hz
+panel). A panel without BTR (max refresh below twice the min) goes
+through the fixed refresh path instead and locks to its max refresh
+after six frames.
 
-	Andrew
+It takes a reset on every flip to keep the panel there, and color
+management changes reset the plane. DRM sets color_mgmt_changed whenever
+a color property is given a different blob, even one with the same
+contents, and KWin 6.8.1 with HDR enabled and its color accuracy setting
+at "Prefer efficiency" sets a new GAMMA_LUT blob on every commit
+(current KWin master no longer does). Plane resets for CRTC color
+changes, added by
+commit 7316c4ad2996 ("drm/amd/display: Reset planes for color management
+changes"), and later for plane color properties and colorops, made this
+reachable on every flip.
+
+Copy the flip timing from the old DC plane into the new one when the
+plane stays on the same CRTC. Do it in amdgpu_dm_commit_planes() before
+the preflip, after drm_atomic_helper_wait_for_dependencies() has waited
+for the previous commit, so the copy holds that commit's flip and does
+not race with DC writing it. This covers both the BTR and the fixed
+refresh path. A plane that is newly enabled or moved to another CRTC
+still starts without history.
+
+Fixes: 180db303ff46 ("drm/amd/display: Add below the range support for FreeSync")
+Reviewed-by: Harry Wentland <harry.wentland@amd.com>
+Signed-off-by: Davey Hughes <davidralphhughes@gmail.com>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 4acf82d2a2dcca2d7df8649ecafb3da6c1245003)
+Cc: stable@vger.kernel.org
+[ sashal: adapted to older tree: context differs (missing KUNIT helpers, drm_atomic_state instead of drm_atomic_commit, extra dc_state arg) and the gamma_correction pointer/color_mgmt condition differ. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+index 28c164bfb7a50..8bbdad7edba37 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -7880,6 +7880,25 @@ static inline uint32_t get_mem_type(struct drm_framebuffer *fb)
+ 	return abo->tbo.resource ? abo->tbo.resource->mem_type : 0;
+ }
+ 
++/*
++ * FreeSync times each frame from the plane's previous flip, and a plane
++ * reset gives the new DC plane zeroed flip timing, so copy it over. Do
++ * this at commit time, not in atomic check: by then the previous commit
++ * has finished writing it.
++ */
++static void
++dm_plane_inherit_flip_time(struct dc_plane_state *dc_plane_state,
++			   struct drm_plane_state *old_plane_state,
++			   struct drm_plane_state *new_plane_state)
++{
++	struct dc_plane_state *old_dc_plane_state =
++		to_dm_plane_state(old_plane_state)->dc_state;
++
++	if (old_dc_plane_state && old_dc_plane_state != dc_plane_state &&
++	    old_plane_state->crtc == new_plane_state->crtc)
++		dc_plane_state->time = old_dc_plane_state->time;
++}
++
+ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
+ 				    struct dc_state *dc_state,
+ 				    struct drm_device *dev,
+@@ -7956,6 +7975,9 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
+ 		if (!dc_plane)
+ 			continue;
+ 
++		dm_plane_inherit_flip_time(dc_plane, old_plane_state,
++					   new_plane_state);
++
+ 		bundle->surface_updates[planes_count].surface = dc_plane;
+ 		if (new_pcrtc_state->color_mgmt_changed) {
+ 			bundle->surface_updates[planes_count].gamma = dc_plane->gamma_correction;
+-- 
+2.53.0
+
