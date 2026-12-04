@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344914;
-	b=2iXXRcPn1Pm+oCM6QTzzNsN1+JU9XEPw9DC41mcLQiRvJDnbcoAYMp0L8eEcqpwIpbbK
-	 zzbDPNDLTZOuKdPtwFqn0H2F/AKrRk3MhiWpSyAii+LgBzGhnuKusJQv5g5AjU8+NGpLd
-	 ZdbhHqVAiZo3BkY0zo/er+8lM74jsE5KKxp83qHmaoyISpWf8JFbAChp8OYAIpOVqdxDc
-	 6NOVul1qSq2GbPC20d3oQ8dVAi0bEK5KjRYfYBE7MnrWPt7mDSuSmCgVQE9FucGT8JaiE
-	 59lkZYytYUJLx+rqhPTQCPceDvVaaFZJkL8e2ISWn5USa5hOy0HGZoU9j+dys60v4Wg==
+	t=1796344949;
+	b=qsgqoYZx54W9K22zgYCU7SKlVyaFsRJdQctKfEa3GRDDblFG+p4thaNXYofFEVv4TAi/
+	 GlZSvxw0dCXKAsizvCfyt1bSyVmzFJm/6lpYGaf6dac9PmWVSuhFqSw6gB1n6K0CGtEkw
+	 kXILj7xrVBnLPceicMmsbwZAqY5f65Zh3ZpIgunwcl0/ubA1e4PS6gkwkZapAzdQbV6k1
+	 c11wSUs5nCk/FqoaacaHComynwgf1UM23GQCDiEOtQio/tuS5Pa6JDtWECGsnDyQehfNy
+	 bFn9cjwxLiBk/jyjuKcp2z9Nij9fU80PXffhDUE5q/UuL9DLJVH/7UR0Mwe51YFHuzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344949;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=t2Kl82nl/oCaMS7tNWeq5Q7ozpLUZH75NiTHFher+nU=;
-	b=ioNOU1K/WPLVo7bIdclj9Mqr9eE2AClMbcr4Fy6dcJlLmMqv/upHeudaRr2JzSSfe0li
-	 DzIdu1uDIMUDjg6k7xdQJDzjQCw9wAyayaUDmyiVSXJ3GEizHSd85RmASabduWygF1rsl
-	 J8gylZLQwUWf2xyopnjzrRawd10W/wjBZZq8PzT/GDyfckXaRk39XIJCBxPov6r3BioDU
-	 PF+RaGE03fw0ott1l3zlpQElKHjypn7mwA9peFEmwYcoXroNdULv3ZxP7WsX/96OoNgKl
-	 fTVUmo/JAPNu/YUcWq7ObQ2AHWi570u+PWIff7OP2rH4JctJDIYwYDYHBFJhjZ2gIxQ==
+	bh=pWId6UwgTKWlBiZWTsRuKIogEn5njUmH28bpI6BRFjE=;
+	b=f7ZRtR7K1rH0oMQb16ovrGQRrvPzOTp58HE8ndAU2h8MS69T0EbX8pLLBD0lsn089iXD
+	 5/rYY4cM0Ae+6ynkqtgFkMEiEWGO6y8gb39O3M27v83SFTOGdWf/tU3siBNaLoEwDzKbH
+	 J1os9QK+R8G9d5v/aEFztza+Xp81YNXDBNuJPRbNNRltG6qq4UrVcQcnJB2cdCzKCuWAq
+	 5FmTjvuQ8iMNc2A3rSjFMvAudTGt4gaU+plZPJuWDRxF0vyNpZ4TE6Z2ymNCzTBpQ3IMz
+	 t+kjjQqzkVWeK8A+oqZs1sUpHmEhMMM9GH2pCRkHm1MLajK4K6ExBdZASM9X9sdGB1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpBaksKR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzBNq3Se;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E87E606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 00:41:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D01606A32D
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 00:42:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpBaksKR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10EFC1F000C2;
-	Fri,  4 Dec 2026 00:41:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzBNq3Se
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 040041F00897;
+	Fri,  4 Dec 2026 00:42:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796344914;
-	bh=t2Kl82nl/oCaMS7tNWeq5Q7ozpLUZH75NiTHFher+nU=;
+	s=k20260515; t=1796344949;
+	bh=pWId6UwgTKWlBiZWTsRuKIogEn5njUmH28bpI6BRFjE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NpBaksKR2ZwhGGuqmCwJpr0aSkSupmvWBKG0AiK1+B+RDQLTo3D6w/vvvD9DUns4L
-	 mR8OX5ZFDQFT1lng7u+rkcpmOcbqHERUTL3npCeyUrC6DjFlBDvJjKQW81//YXij7/
-	 D8MfoTxQ2MXuSPCTSx/HTnnkmtwZJsh747o4eAVi3EvQSGzNxscQ/GVXoHythlau25
-	 lwjlx4UQQmLJQNRqF++h4qAlGJmEx5DaONexpfUPfOLZgRv48TT0bLZRZmaUOVKczm
-	 4XERJk/iRt/JfFQ3y37BdwrjtQUUU6nJ3Af51uhVUTnW/2NyG9yWoo11ZE9BB0fATa
-	 Dqa24KNYQhacA==
+	b=bzBNq3SeUS47zpRDmm2mnZi+d4pGLfkXavj4sekcTWPLkyQRUmRrzSkTOoOzGhGx3
+	 vbTC7yYkKmPD7XzS1wa6onY9tNb5W3MKLd590nmWxGQsI5Pm4kcQtNw9m/131GXwxN
+	 w7Goimz/ln+EuOfNWmU9MR9ehUnQh3UlUWGzWSuA/eqNUDnuNnvjbV011rGAYzl77W
+	 vqRPLaEyEgNyuyOwxNPsIPoU+EiFuPe22LVDJEzF+5gZ0Y4szcSiOEFKaD9X2YJotO
+	 AHRxpUzTH5WQdQJtsyYFi2gQi6YLN3vsl5w8/ymS0RoAVFwFMkCgpMc6KhfpgcsHTv
+	 W8N+b4s3B8fCQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
-	Luben Tuikov <luben.tuikov@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Andrey Grodzovsky <andrey.grodzovsky@amd.com>,
+Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
 	Matthew Brost <matthew.brost@intel.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Philipp Stanner <phasta@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
+	Matthew Auld <matthew.auld@intel.com>,
+	Dave Airlie <airlied@redhat.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	intel-xe@lists.freedesktop.org,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] drm/sched: Ensure stopped entity cannot be re-added to the run-queue
-Date: Thu,  3 Dec 2026 19:41:51 -0500
-Message-ID: <20261204004043.1502027-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y] drm/xe/dma-buf: Validate BOs on export to charge the exporter
+Date: Thu,  3 Dec 2026 19:42:26 -0500
+Message-ID: <20261204004124.1501174-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120219-mulled-sheep-f77e@gregkh>
-References: <2026120219-mulled-sheep-f77e@gregkh>
+In-Reply-To: <2026120256-untainted-bankable-4a8f@gregkh>
+References: <2026120256-untainted-bankable-4a8f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,95 +67,91 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+From: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 
-[ Upstream commit 7e2645d5c05ac03f240685fe76a2c04733d36a1a ]
+[ Upstream commit 22e05ee854e1bdacebcfa36ecd3f33ec80cf897a ]
 
-When entities are torn down in drm_sched_entity_kill() a multi-step
-process is undertaken to synchronize with a drm_sched_run_job_work()
-consuming jobs from the same entity.
+xe_gem_prime_export() calls ttm_bo_setup_export() to make sure the
+exporter is charged for the memory backing an exported BO. However,
+that only populates a TTM_PL_SYSTEM tt. A BO that has been evicted, or
+that has deferred backing, will instead get its memory allocated when
+the importer maps it. For p2p imports this happens through
+xe_bo_validate() in xe_dma_buf_map(), so the importer, not the
+exporter, is charged for the allocation.
 
-First the entity is marked as stopped and removed from the run-queue,
-with both the entity and run-queue lock correctly taken. The process then
-waits for the entity idle via the completion after which point it assumes
-it is the only accessor to the entity in question.
+Call xe_bo_validate() at export time instead, so that the BO is moved
+into its preferred placement and the exporter is charged.
 
-What can happen however in drm_sched_run_job_work() if there are at least
-two outstanding runnable jobs on an entity, is that
-drm_sched_entity_pop_job() can re-add it to the run-queue due the
-unconditial add to the rbtree via drm_sched_rq_update_fifo_locked().
+Do the purgeable checks and the validation in the same
+xe_validation_guard() transaction, to avoid locking the BO twice.
 
-What is required is that the teardown starts after the run job has
-selected the entity and that it gets to it's completion waiting stage
-before the run job goes to dequeue a job, and for the run job to be able
-to de-queue a job before teardown has consumed too many.
+The commit message and code was drafted using LLM.
 
-Run job will then see there is another job pending (after the one about
-to be de-queued) and it will re-add the entity to the run-queue. Run job
-will then signal the completion and entity teardown will proceed
-incorrectly thinking it's removal of the entity was final.
-
-End result is a pointer to an entity about to be freed dangling forever in
-the rbtree.
-
-  drm_sched_run_job_work()	drm_sched_entity_kill()
-    drm_sched_select_entity
-				  stops and removes entity
-				  wait_for_completion
-    drm_sched_entity_pop_job
-	-> re-adds to run-queue due more jobs
-    complete_all
-				  drm_sched_entity_queue_pop
-				  ... fini entity ...
-    drm_sched_run_job_queue
-    drm_sched_select_entity - UAF
-
-This race existed ever since the FIFO policy was first added.
-
-Lets mirror the guard from drm_sched_rq_add_entity() in
-drm_sched_rq_pop_entity() and close this gap.
-
-Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-References: https://sashiko.dev/#/patchset/20261020154123.33631-1-tvrtko.ursulin@igalia.com?part=7
-Fixes: 08fb97de03aa ("drm/sched: Add FIFO sched policy to run queue")
-Cc: Luben Tuikov <luben.tuikov@amd.com>
-Cc: Christian König <christian.koenig@amd.com>
-Cc: Andrey Grodzovsky <andrey.grodzovsky@amd.com>
+Link: https://patchwork.freedesktop.org/patch/747480/?series=172524&rev=1
+Fixes: 91494dee1091 ("xe: populate buffers before exporting them.")
 Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Danilo Krummrich <dakr@kernel.org>
-Cc: Philipp Stanner <phasta@kernel.org>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: stable@vger.kernel.org # v6.2+
-Signed-off-by: Philipp Stanner <phasta@kernel.org>
-Link: https://patch.msgid.link/20261109160743.17020-1-tvrtko.ursulin@igalia.com
-[ sashal: Moved the stopped-entity guard from drm_sched_rq_pop_entity() in sched_rq.c to the FIFO re-add in drm_sched_entity_pop_job() in sched_entity.c, because the former doesn't exist here. ]
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: Dave Airlie <airlied@redhat.com>
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Cc: stable@vger.kernel.org # v6.18+
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+Link: https://patch.msgid.link/20261111100929.2228-1-thomas.hellstrom@linux.intel.com
+Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+(cherry picked from commit 451162b9f6570d19da1c5944aa0a0e3e8f17773d)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+[ sashal: Replaced ttm_bo_setup_export() with an xe_bo_validate() call under xe_validation_guard, omitting the purgeable-BO checks and willneed get/put that this tree lacks. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/scheduler/sched_entity.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/xe/xe_dma_buf.c | 30 +++++++++++++++++++++---------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
-index 45f22452a295f..5830efcb4c732 100644
---- a/drivers/gpu/drm/scheduler/sched_entity.c
-+++ b/drivers/gpu/drm/scheduler/sched_entity.c
-@@ -512,8 +512,14 @@ struct drm_sched_job *drm_sched_entity_pop_job(struct drm_sched_entity *entity)
- 		next = to_drm_sched_job(spsc_queue_peek(&entity->job_queue));
- 		if (next) {
- 			spin_lock(&entity->lock);
--			drm_sched_rq_update_fifo_locked(entity,
--							next->submit_ts);
-+			/*
-+			 * If entity is getting torn down via
-+			 * drm_sched_entity_kill() we need to ensure it does
-+			 * not get re-added to the tree behind it's back.
-+			 */
-+			if (!entity->stopped)
-+				drm_sched_rq_update_fifo_locked(entity,
-+								next->submit_ts);
- 			spin_unlock(&entity->lock);
- 		}
- 	}
+diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_buf.c
+index 07010f097e584..dcaf3d0cce6b7 100644
+--- a/drivers/gpu/drm/xe/xe_dma_buf.c
++++ b/drivers/gpu/drm/xe/xe_dma_buf.c
+@@ -203,20 +203,32 @@ static const struct dma_buf_ops xe_dmabuf_ops = {
+ struct dma_buf *xe_gem_prime_export(struct drm_gem_object *obj, int flags)
+ {
+ 	struct xe_bo *bo = gem_to_xe_bo(obj);
++	struct xe_validation_ctx ctx;
++	struct drm_exec exec;
+ 	struct dma_buf *buf;
+-	struct ttm_operation_ctx ctx = {
+-		.interruptible = true,
+-		.no_wait_gpu = true,
+-		/* We opt to avoid OOM on system pages allocations */
+-		.gfp_retry_mayfail = true,
+-		.allow_res_evict = false,
+-	};
+-	int ret;
++	int ret = 0;
+ 
+ 	if (bo->vm)
+ 		return ERR_PTR(-EPERM);
+ 
+-	ret = ttm_bo_setup_export(&bo->ttm, &ctx);
++	xe_validation_guard(&ctx, &xe_bo_device(bo)->val, &exec,
++			    (struct xe_val_flags) {.interruptible = true}, ret) {
++		ret = drm_exec_lock_obj(&exec, &bo->ttm.base);
++		drm_exec_retry_on_contention(&exec);
++		if (ret)
++			break;
++
++		/*
++		 * Make sure the BO is backed in its preferred placement so that
++		 * the exporter, rather than the importer, is charged for the
++		 * memory allocation.
++		 */
++		ret = xe_bo_validate(bo, NULL, false, &exec);
++		drm_exec_retry_on_contention(&exec);
++		xe_validation_retry_on_oom(&ctx, &ret);
++		if (ret)
++			break;
++	}
+ 	if (ret)
+ 		return ERR_PTR(ret);
+ 
 -- 
 2.53.0
 
