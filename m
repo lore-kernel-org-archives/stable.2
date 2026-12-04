@@ -1,77 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407391;
-	b=yqkyiWC8/ZdMiSLkNyCbm8BnW1QO0XRFx74lf12v7cfHJlrbZFNTat0m5Ii5KmTnzaBi
-	 Nunye4yExAgxOK2KZncmObjz2FXkdR/iyR3IaWP+r1wfXk2Foa5UmEL3RDFg0eVfzRMnX
-	 YdPtVYNiI+2VczkXvUsCTV2+wL0zNZ9SRta7q6GCbYwhBnNrr02QgalfPyb/tzQu3OpmE
-	 19Zd9vFzAKjI+4NBAaQ6VaomEJFU9XpqzdcdSjq2kCtn2rIgrRfduQjhTGylpmA+B/ksO
-	 zJ5YMaxPnpNG0ca8DcCGwe6r7bagJ+K9wJrRosQ3YjvqkZ3m4B6LRYSgu0IK6JQ7sng==
+	t=1796407392;
+	b=otytBPhde26Pv6mZRdnYLrsyCaF+MclFdU5nu0Uqz5igDmUJwZ2msmYWJAm90kbYzAZd
+	 SdgFU8xnkEPalpId2JNlSN/2XqulZwNCBwMFUPkOe9nDwf3XAlFZpNyr4yLHD+5uhnci7
+	 vEVCTCWalBF8IAfxP5U3f/DlD/a660eM20etBITCK2FidgVt4wJc7TUAcKLyZX/SHv8NF
+	 ILBYEzm/G0rOPa/46igT64HYVJ5Krx6YFFtLYFhDoWIyQM84pT7rkDXekyd4yYZEX4XH8
+	 DrZqPkfUpEkPwJkHiFt9aidLhI6wP+PkwlLKeU3ML+g8mROskWyIXcJtP+nXxbQpwDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407392;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=zKmEEjB2U56myPeDr0VmXN/AgJ87JRugGtBmMPoEglg=;
-	b=bkrpeDeDnnZl3QD9Fp4eXl9TpGpxuzztqYw5W4CHxClhAxO2yRzxYGcWzsQ33yPpEy9a
-	 qFwWgb87UcXgWWFkGMcp08GfAUU9eJHywjxUcu4oQZwraVAdGfhdb4skWy32ZcTKPrEu3
-	 EECE45ovDLLUIsG9CIL8hIhQYhxGwgpPbtEp65yE5SfTGihVxyIGc3+NVg3+tHSG+fTDH
-	 ewNxZh2KNpd4+gk9OARJTynSP5GpHfcrDOuOKsJvhH+/90j/qsvIMyNooqhfzvtR9Ek+a
-	 d9I+uFBDFRbS6xSqL7YNLYcd0QKHfJvmcBS6BkcVWIjYG8hO16vACq4FPnW8y32/h2g==
+	bh=S45S08zBm+eclN1veVYK2xZuAC1C5BFr0+AEauC1+xU=;
+	b=Qtb6Ve5KjRq3bEWQQPDlpglPJpQaOdZjoUz3V2Nb0DJg2ODXIFTTNOSA8Lkr6HFLl8my
+	 rHU7nivdGkLga5ivV6NAfwSlzQ1Y1jGEzZMVggGkoS9CPuMGru3405D29afMaNwCaRRoM
+	 BQoPYXbbK8BSdy7uRp3efwhEWGyR+MQ9RV777Xy+56Ir8WCBvmNn77owuj6SNwbMQizuS
+	 1kb5tAGleqZdCNeEu0J96HXBwpwbcTublBE3VZWxlpwh9pneIa9n/s0CBXrTCzCeE+rIR
+	 NKtUUP1lQ14aJyPjO5BWtX6/vk8I7oxyFCCpPegqDVywC2yrPG9uMlAuL2JqmfAnmRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aqIMr4N2;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Fh1i69lb;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D0D7606A32D
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:03:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D0D7606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A7960A381D
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:03:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A7960A381D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aqIMr4N2
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Fh1i69lb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407390;
+	s=mimecast20190719; t=1796407391;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=zKmEEjB2U56myPeDr0VmXN/AgJ87JRugGtBmMPoEglg=;
-	b=aqIMr4N2tY/rD5lvGKTR7Y71djjgtNK/3SBhjomBAnNgKWsIvpLs2pjw7rhiPLuCc5j34R
-	rmrBPUOM0AA7DTvcyCehTyPGIwHb73Lcz9pXM45srK/Oe23LeCXi2Du1IGgXThK8OHO2C0
-	CGi59tzyreWC7btWErasmVgR+2dBhlI=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+	bh=S45S08zBm+eclN1veVYK2xZuAC1C5BFr0+AEauC1+xU=;
+	b=Fh1i69lbggxeNlGTuyWMhpOItYaO+ALc+3pAGq1JCtDEvuA1bDeobLtYnDpNOs5EdRozYV
+	5YOF3Ig1X4hRGeN2DxLS/MX8jHFFLd5i4t4Yd/2yKwx6RZK0dwSBcwqTuywtT3X/aNh2MX
+	n7AeZVPoWts5Rq+M5SVgRZeFy43yxmw=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-170-URH7K5AqPw-XRABo4qhtJg-1; Fri,
- 4 Dec 2026 18:03:03 +0000
-X-MC-Unique: URH7K5AqPw-XRABo4qhtJg-1
-X-Mimecast-MFC-AGG-ID: URH7K5AqPw-XRABo4qhtJg_1796407381
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-296-HNCauWIcP8q-T6RG-zpsVg-1; Fri,
+ 4 Dec 2026 18:03:06 +0000
+X-MC-Unique: HNCauWIcP8q-T6RG-zpsVg-1
+X-Mimecast-MFC-AGG-ID: HNCauWIcP8q-T6RG-zpsVg_1796407385
 Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6D3CB190EFE4;
-	Fri,  4 Dec 2026 18:03:01 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 922951909059;
+	Fri,  4 Dec 2026 18:03:05 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 56B98BAC;
-	Fri,  4 Dec 2026 18:02:59 +0000 (UTC)
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 1A704BB9;
+	Fri,  4 Dec 2026 18:03:03 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
-Cc: Kyle Zeng <kylebot@openai.com>,
+Cc: Sean Christopherson <seanjc@google.com>,
 	stable@vger.kernel.org,
-	Kevin Liu <kevin.liu@openai.com>,
-	Stefan Teodorescu <fane@google.com>,
-	Ulfar Erlingsson <ulfar@google.com>,
-	Sean Christopherson <seanjc@google.com>
-Subject: [PATCH 6.12.y 07/17] KVM: x86/mmu: Flush all TLB entries, not a precise range, when yielding
-Date: Fri,  4 Dec 2026 19:02:35 +0100
-Message-ID: <20261204180245.2166967-8-pbonzini@redhat.com>
+	Sashiko Bot <sashiko-bot@kernel.org>
+Subject: [PATCH 6.12.y 09/17] KVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event channel
+Date: Fri,  4 Dec 2026 19:02:37 +0100
+Message-ID: <20261204180245.2166967-10-pbonzini@redhat.com>
 In-Reply-To: <20261204180245.2166967-1-pbonzini@redhat.com>
 References: <20261204180245.2166967-1-pbonzini@redhat.com>
 X-Mailing-List: stable@vger.kernel.org
@@ -86,52 +83,56 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-From: Kyle Zeng <kylebot@openai.com>
+From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit dc3709f44c9617c9fa6d5d0e71dc5b82f47a57b7 ]
+[ Upstream commit d6d94b952ac457d3c34aad172cacf00ef01eef8c ]
 
-Flush *all* TLB entries, not just the currently visible range of GFNs, when
-yielding and dropping mmu_lock the shadow MMU, as a pending flush may cover
-a bigger range than what is currently in scope, e.g. from a different
-memslot or from a different page-table level.  Flushing only the range of
-GFNs that are directly relevant to the current slot+level result in KVM
-failing to TLB flush entries for previously-zapped SPTEs when running on
-Hyper-V (the only time the range-based flushing is used).
+When setting a Xen event channel from a kthread, get a reference to the
+VM's mm prior to borrowing the mm, and bail with -EFAULT if the mm is dead
+or dying.  The VM's irqfds are deactivated only when the VM itself is dying,
+i.e. the worker can trigger event channel writes if the VM's process exits
+before the VM itself is destroyed.
 
-Fixes: f285c633cb6d ("kvm: mmu: Used range based flushing in slot_handle_level_range")
+Note, there's no need to use mmput_async(), as kvm_xen_set_evtchn() borrows
+an mm if and only if it's already running in a workqueue.
+
+Fixes: 14243b387137 ("KVM: x86/xen: Add KVM_IRQ_ROUTING_XEN_EVTCHN and event channel delivery")
 Cc: stable@vger.kernel.org
-Reported-by: Kevin Liu <kevin.liu@openai.com>
-Reported-by: Stefan Teodorescu <fane@google.com>
-Reported-by: Ulfar Erlingsson <ulfar@google.com>
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
-[sean: split to separate patch, write changelog, rewrite comment, add more reporters]
+Reported-by: Sashiko Bot <sashiko-bot@kernel.org>
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261119172647.64295-4-seanjc@google.com
+Link: https://patch.msgid.link/20261120195742.55768-2-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 ---
- arch/x86/kvm/mmu/mmu.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ arch/x86/kvm/xen.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index bf72fd678175..e00e7e64dc2c 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -1501,8 +1501,12 @@ static __always_inline bool __walk_slot_rmaps(struct kvm *kvm,
+diff --git a/arch/x86/kvm/xen.c b/arch/x86/kvm/xen.c
+index d50db6b54be2..635ece5b184c 100644
+--- a/arch/x86/kvm/xen.c
++++ b/arch/x86/kvm/xen.c
+@@ -1876,6 +1876,9 @@ static int kvm_xen_set_evtchn(struct kvm_xen_evtchn *xe, struct kvm *kvm)
+ 		if (WARN_ON_ONCE(current->mm))
+ 			return -EINVAL;
  
- 		if (need_resched() || rwlock_needbreak(&kvm->mmu_lock)) {
- 			if (flush && flush_on_yield) {
--				kvm_flush_remote_tlbs_range(kvm, start_gfn,
--							    iterator.gfn - start_gfn + 1);
-+				/*
-+				 * DO NOT do a range-based flush, as the caller
-+				 * may be zapping a range greater than what is
-+				 * visible here!
-+				 */
-+				kvm_flush_remote_tlbs(kvm);
- 				flush = false;
- 			}
- 			cond_resched_rwlock_write(&kvm->mmu_lock);
++		if (!mmget_not_zero(kvm->mm))
++			return -EFAULT;
++
+ 		kthread_use_mm(kvm->mm);
+ 		mm_borrowed = true;
+ 	}
+@@ -1907,8 +1910,10 @@ static int kvm_xen_set_evtchn(struct kvm_xen_evtchn *xe, struct kvm *kvm)
+ 		srcu_read_unlock(&kvm->srcu, idx);
+ 	} while(!rc);
+ 
+-	if (mm_borrowed)
++	if (mm_borrowed) {
+ 		kthread_unuse_mm(kvm->mm);
++		mmput(kvm->mm);
++	}
+ 
+ 	return rc;
+ }
 -- 
 2.56.1
 
