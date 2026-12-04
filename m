@@ -1,92 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410285;
-	b=aVU6JU6FXR14Lyetyg0iZ8/sht0rdW/AciyoDXhSfohzS0S0XzSpaJykAHj++djucDdm
-	 gzmHmTg3mzp/mRWjDTIQ9mubLQn4oe0z4UzwuxbQcCCZ+bYhRgJFLWN/cw8AhdKH8r/eE
-	 qP11B5e2t/zi3BWIkvQK4MDzkHRA05/DhPfTHHZ+siwoe6DDJY7wxxngAc/G9yf9EI2ie
-	 vn6X4NedHFFsaYBrN41qn0xQvHwBYynWLcj6BrfiNDpV6SaDKuHMTB8MfzqgguwfquwVF
-	 CdmBL2Mh6ftbPSOxoeF9CatwN0cp3i+5GVVJdaQAhaJWDyI3bUwW3ti8gHDNegKpNnQ==
+	t=1796410293;
+	b=DnO6IJOEdABjB+MpslTtoyZXEXo/gLTytQvbNuUDPN0uS8szwQHGm9TSrrN0sf+jFLVS
+	 42QHroIl+2FH3LVUqUMGYPAPfo9UHr1/GInZuGWwUeuKWcQP98dzOJxZprKZM2HBpAMKQ
+	 UvyF84lSObTbv1nMnSv5kf53QM45xeAEVI/VMt9T/+TOIcJKB3dfqW7cmSabpjj5t5YKE
+	 SlhO/N6ckl/krIhy3W4n/RpIO0hDF/tiZ8/BNIP87bAPpwMWXOHeT7Kf8m+lurbTuVzna
+	 XTTxevNPzEbgv34W2Fvaka+qOCebourIS9jxG7I0gCtc6NtAY8TyIC2l269A58GcZsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410293;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=k/k6TO+PW87M89qc4/im/+kbSca9GMVJc6Jova6ZzuM=;
-	b=HsCP0s8KeW3/4AmnRmW5j6FN8QL/kHW7N+NnUggC4VQt1qry9umz8XVExnZ96/o1MOre
-	 HvTAGRg7hDZdXlJhJdBQW7d5eoawVk2yffLP0nwq9qfCU6Jg/BvzZsKiaVFckIKQNiR6j
-	 OFQBTBLv1ReRv9o86lwh+3MXdsvSPEVKQyo+owQVpNN3aHy38UhgbjuDlDxOBjiPaZ0s7
-	 pedt1GA/ASpTSwHYrPxB2geG8XI+J/nmWyUxFl+Jsbfc/CX5SFzRt7l9USzGgz73y18nU
-	 dzNYVOxVnzl92QXE1sG26k60bwhzgtFXSV8Wi8NQBAbWAFQj87/0iEziN6ERekhyV9A==
+	bh=2YkqTx+crth3Kbd83D+59ziru/VXkGwF3KvpHyENnQ0=;
+	b=Fu1mz+QbnjuqtSf2SJgy8rM4bthnbJtBpr2Kk8o/yqU/lLixLLnzh0JrNfz2ND3/2Q7h
+	 zew8SY1DqA5XGlT+JiWgUJXGooyTI7taBf0E0hAEAwW3vICkuxVTj9I48+9XK6A6F8MD5
+	 cRFDOOdrjFhRwmjdFn9tkwZ2S2dbDGGffoLIMJIDKo2/1K3g76ctBDzVQwxL0sEIx2FU0
+	 BIgW/VY1V4+OOxdYsV14WuT3JqHfxpSkeoeNvDGaQfY9kMFvpvn5qF161fQpA07GhCcEt
+	 +tQDUOM6eZ5eckQRdpWEFX10x4eFrW/H1seRUPFSThlwmsGWmcuyZPWD3EIzfttG/PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bW7/slir";
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GMLUi/K0";
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B565606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:51:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B565606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFAF3606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:51:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFAF3606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bW7/slir
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38747f42472so2081623eec.0
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 10:51:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GMLUi/K0
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1a2af4c8d00so493212c88.0
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 10:51:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410283; x=1797015083; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796410292; x=1797015092; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k/k6TO+PW87M89qc4/im/+kbSca9GMVJc6Jova6ZzuM=;
-        b=bW7/slir/Z6PmgM76lnbYAhKlNiyxpWAEkjGdC1oz8k8lbUo7r3Vtj41SUBVsTE3/3
-         GgcnQDvbzayX9d3h1EUEnYZE5bgT5wv7O+mdgSfzvnZdom0Vtv86D6H65aFuSd22G6yF
-         UqDtNPTLeIzH4JrW0nFJuIw1NkwaGmrlKqtYmCbocbZ+VsPgWyIKROq6Yq+CYsus7+tT
-         1TMxkfCzFYpVEgxlLTkia1ICcNMA3qS8UvD2eWanMRISRDpLCdpmittf/VytY9UvZjiQ
-         NcJqJCjMdL0xDeuqIAhaqelxoGUKBt+BrFi9uXkE1N3Css3orLgnWcIEhRTOYHq0Blj4
-         3zhA==
+        bh=2YkqTx+crth3Kbd83D+59ziru/VXkGwF3KvpHyENnQ0=;
+        b=GMLUi/K023flpRwt2CEqI6YwEFLBmbSdOfzLd45a1cBUc9vmbFscPISnCT1KbhbgiY
+         Md7T0paH6IGgooAfvew1NJ1g4sZQW+Kp6xSNcSpwF3g3rR75fD4l2dMKN7e+LXdW/ZW+
+         qRZf9PfjWAz2P0IDrGEiczhCHJqcuEZgiBiexHzFodvuvTxCgChHekatyexUhH6uJxUz
+         36xZPe5bkfcyKmGl6FDrOIIw9D6ehHnW2KktlzemRnqFafAiE8XBJk2HYA3XA7Bfmly9
+         q7XnrvuYvy9iNsRcMrPNBQfYiWJSie3HCc7z/jQjYtZnUrVogwKNv6YVYy+jr5fRNySl
+         L2HQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410283; x=1797015083;
+        d=1e100.net; s=20260707; t=1796410292; x=1797015092;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=k/k6TO+PW87M89qc4/im/+kbSca9GMVJc6Jova6ZzuM=;
-        b=QOjjiTEOSE2BjoKX2RfJPqhU3USaU9kBlCClAKBpzrK0ICNHopyLYgEAKA8lM9/qSL
-         PcFCaDre3j8RhKOvwbYpc0rWuXyaMRS8E8+QyoKW0JxXe78f+tHipgki65gNc9uV/iZO
-         aAtC2VO9SlwTUxrXxqN68WW/CNq0CvIDhqvVo9RxCuGf7hPUKHP2WuACJ/ld/8nF/xsP
-         Vgd3b9G32ojfAek1epiftGBEdW+rpuURPdgW9mr5TvHlA7Zr3/Pk4NRNvTwS6jsclhb0
-         ct1X0B0JJklsdvibYjAoyLpM/3umCgpC0FQZfE7AziD81LER9GTRy4eNSErWH1XBxPMt
-         YYBw==
-X-Forwarded-Encrypted: i=1; AL+hErG/bUuwvEhhisMPPo6I2TCWVVvJYc2DAwGKeUxerMTbR7td7OcabNiGgT4VdUr99yTPTAlHYXA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPhTnQb1CZWhnFKCM13wtM7PVkotocRlyng5Yf4EEkez7l7G6B
-	R+J9zZEM+NReZr2Ec+Gcui8TKpVfRnJkhc/1Lcc7d3L4pHSKTbWbB9MH
-X-Gm-Gg: AZFdTZc0nQenJLlWnj5wXOBQYgpHtF+vUrtZl8y6SEcJUBtHjZfXkXXgJh/NIFihRm9
-	aGjtybPw6iQbkPI76+XLD+PD7wlUgP7PY/riq4YchsC5HIQE86EciKkfFEWLGhXhL5tZgP3lpu4
-	8K83uEpF44PsSgqnUY2tR8TW4TSixjG5Tf/+wi9KAGMblo29sIwkzfNf1ekT64ze17IYvGsffCB
-	GnnUWlQmFI5RxnXVc+bHVXD0Vldxrzcu19h1DViKggjAdNKcjDm/T3UlL5zfKHuV7l+drk/wmyR
-	vxnc8VWXgg45O8GQpy1mS4Ufe5fUmfF/SC3Gdvw3l2A0mSHhGt9TtwXJ779K3A0sCNNM9ZQF+hi
-	WwWlwxPf5Xm9WJT4hxkl9rQXJ8a/3wefNgGFUa4+JvbBWAIyS6dnwXGRWfKuEy23U3GeBOTl2mP
-	VSZ1IBScmsI3B1jry/3tRzhpMtL8VCT+uAfEHh7HqOzsBXzJhbV9oJKcp0dQHLnop1q9prKkOLO
-	HnjGRr+7pv4D/rvjpvFlPzTsaJL9RexFaU8ES+frq/r2RXIToBgpah9JyRtBX9Y7hn4cPc+RSPb
-	65r3MRL+rh89vevBAHuzQM9H7L7xG2L2NTiaMoyi7TIFD0LVh0rJQLT6Agrt8BrrtCA=
-X-Received: by 2002:a05:7301:5f8a:b0:387:4e3b:1f69 with SMTP id 5a478bee46e88-38752139c13mr3507412eec.14.1796410283222;
-        Fri, 04 Dec 2026 10:51:23 -0800 (PST)
+        bh=2YkqTx+crth3Kbd83D+59ziru/VXkGwF3KvpHyENnQ0=;
+        b=r8diAUa3m4YrSMb3k9KH8evQW5+RfrsurjE1CqAvSIwatwwhTf9as4PGvWnJPFriDj
+         So6B/DDLjQAXyiFH4rNQvxFBmqxqMKt6x62IOeHji7sIReKhY2KfNE/jID92meHYVcat
+         l4G8JXL0wrRdW/J0nkaeSS4pkZTAiGeLMeEcVX8Z/09AH3cD9JwYydFGx2x5080CClbt
+         PE7l7DtyA1GEGQueP8Tvzm0IcJkSiLCnlCN6yhg7APdIPCch1V8C8ZojULbKUFUs0lCb
+         birjKX+4nVDESOl2AWdzW9o2XZzZpKZBD2wzWgEk7r4ilvgS1/bSD2dlM+yHUTqPlQ81
+         SGEg==
+X-Forwarded-Encrypted: i=1; AL+hErGUQiYZ/6QLWyCRWQHW3mGgq8x2SfQYZEPZNDTeMEw7NaJK/iVqYVWDytte6g2Oo2wjrf/qzGE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8mf1dJpm3kBgrJvP+od0wfRcRlABNfLdyiSUNpElCK3/uIrS5t
+	ah9rROgNQ8aFCZbmau2rlR1tCr1YYzXxfY/cCaP7D8grS3IeG0pg2ooR
+X-Gm-Gg: AZFdTZdNsdnAnUhlzqBKAAKxUKN7aqlcc4zw9gS8HEUcKem7S/UAdrENtU9Yopnwf+p
+	00cpP8QrvrtSZY29VV9Fha8vKkhQniTug0N9RpKTwwN4hTg6zyuDEeADaqi5KVkhWzx0Wq5CiQh
+	ln759TelNKJcwdegP5bCcfp+eWCSEJ3aECNCg7u25W31t/Oz+ryxF/YuVqlHQG6ex3q4MAVHxLB
+	KxKv/UKL7ih3Mt+KuupHAyDrNR1TtRQLSOQqN9ueUb+YyCr8Yz6Yrc+KuKT/VEB8VsEffFeNteH
+	r9gvmSsw6cmYtQKJR9p1qTbQfZtfxGOchzKDkGuECk/VSp+EFAvaCZgOX/0uEAFbuna/Z4cWX5x
+	VRzcz0l/GYAcIuy5Rw1ygXOW1zJ/nesxrBStEkxLcog+hxvHlbz2kiPsHtPtLC1lDiqE/J/Z33e
+	YSjhUkyLiunQLg0UKg/LNpT4U0V7qCzbNgq3v4wrAkxuCAL82/3cgpxdhZY//DvJnoYrbFyJyLD
+	2F5zP9ugdIcGPTs/LU1BrpRLI+P/IKNWYG2e1KS5bwRp0fqfUfZkeEPRgR6K1yeioMveokX2Fex
+	g/XwHtNYXTZUvGiMySbHmkW1CPyW6YlPVHUjxXnbZmF9i0tbFYJ95cwj1kaIxnBKi7c=
+X-Received: by 2002:a05:7023:e57:20b0:166:b307:5855 with SMTP id a92af1059eb24-1b5d6fd6306mr2661873c88.0.1796410291711;
+        Fri, 04 Dec 2026 10:51:31 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521f1360sm10055587eec.20.2026.12.04.10.51.22
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642f101sm9324498c88.5.2026.12.04.10.51.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:51:22 -0800 (PST)
+        Fri, 04 Dec 2026 10:51:31 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>
+Cc: Daniel Mack <daniel@zonque.org>,
+	Haojian Zhuang <haojian.zhuang@gmail.com>,
+	Robert Jarzmik <robert.jarzmik@free.fr>,
+	Petr Cvek <petrcvekcz@gmail.com>,
+	linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH ath-next] wifi: ath11k: Hold the ring lock when returning a monitor link descriptor
-Date: Fri,  4 Dec 2026 10:51:20 -0800
-Message-Id: <20261204185120.1688129-1-praneethb2002@gmail.com>
+Subject: [PATCH] usb: gadget: pxa27x_udc: Keep ep->lock while queueing on ep0
+Date: Fri,  4 Dec 2026 10:51:28 -0800
+Message-Id: <20261204185128.1688263-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -99,81 +104,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ath11k_dp_rx_monitor_link_desc_return() writes an entry into a source
-ring with ath11k_hal_srng_access_begin(),
-ath11k_hal_srng_src_get_next_entry() and ath11k_hal_srng_access_end().
-All three assert with lockdep_assert_held() that srng->lock is held, but
-this function never takes it. On chips with rxdma1_enable (IPQ8074,
-IPQ6018, QCN9074, IPQ5018) it is called for every link descriptor in
-monitor mode, so a kernel with lockdep warns three times per call.
+pxa_ep_queue() adds the request to ep->queue under ep->lock, drops the
+lock, and then runs the ep0 data stage: it writes or reads the ep0 FIFO,
+completes the request, or removes it again with ep_del_request() on an
+unexpected state. ep_del_request() is documented as "Context: ep->lock
+held". The ep0 interrupt path, handle_ep0(), works on the same queue
+and FIFO. When a gadget queues on ep0 from process context, as FunctionFS
+or a UVC gadget does after a delayed setup reply, interrupts are on and
+the UDC interrupt can run handle_ep0() in the middle of this sequence.
 
-The ring it uses there, rxdma_mon_desc_ring, is only written by the
-monitor path under pmon->mon_lock, so this is not a data race today.
-The function would also pick wbm_desc_rel_ring on chips without
-rxdma1, and that ring is shared with ath11k_dp_rx_link_desc_return(),
-which takes srng->lock. No current caller reaches that branch.
+The ep0 block ran under the lock until commit 5e23e90f3388 ("USB:
+pxa27x_udc: Fix deadlocks on request queueing"). That commit released
+the lock before it to avoid a deadlock when a completion handler queues
+a new request, and noted that ep0 still needed a proper fix. req_done()
+can already drop the lock around the completion when it gets the flags,
+as nuke() and handle_ep() use it.
 
-Take srng->lock around the ring access, as
-ath11k_dp_rx_link_desc_return() and ath11k_dp_link_desc_setup() do. Each
-ring has its own lock class, so nesting it under the destination ring
-lock held by the callers does not trigger lockdep.
+Keep ep->lock held for the ep0 block and pass &flags to the completion
+helpers, so the lock is still released while the gadget's completion
+runs. A 2017 RFC took the lock in the same way for the OUT data stage.
 
-The missing lock was found by a static check that turns lockdep
-assertions into Clang context-analysis requirements on the callers.
-Compile tested only.
+The missing lock was found by a static check that turns the locking rule
+in a function's comment into a Clang context-analysis requirement on its
+callers.
 
-Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
+Link: https://lore.kernel.org/all/7670be97-1199-3c5c-8959-4b982d0fb9cf@tul.cz/
+Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
 
 Notes:
     This was found by a compiler-based check, part of research at UCSB SecLab.
-    A lockdep_assert_held() at the start of a function is turned into a Clang
-    context-analysis requirement (__must_hold) on that function, and Clang 23
-    with CONFIG_WARN_CONTEXT_ANALYSIS then checks every caller. No LLM was
-    involved in finding the bug. The patch and changelog were drafted with
-    Claude Opus 5.5. I reviewed the patch and take responsibility for it.
+    The locking rule stated in the kernel-doc comment of the called function
+    was turned into a Clang context-analysis requirement (__must_hold) on that
+    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
+    caller. An LLM was used only to turn the comment into a machine-readable
+    rule; the report itself comes from the compiler. The patch and changelog
+    were drafted with Claude Opus 5.5. I reviewed the patch and take
+    responsibility for it.
     
     Testing: builds without new warnings with W=1 (x86_64, clang 23,
     allmodconfig). Not runtime-tested; I do not have this hardware, and I
-    have not seen the warning myself.
+    have not observed the race myself.
 
- drivers/net/wireless/ath/ath11k/dp_rx.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/usb/gadget/udc/pxa27x_udc.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index 6d95f7b343a5..e3844bfb0dd5 100644
---- a/drivers/net/wireless/ath/ath11k/dp_rx.c
-+++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -4542,7 +4542,7 @@ int ath11k_dp_rx_monitor_link_desc_return(struct ath11k *ar,
- {
- 	struct ath11k_pdev_dp *dp = &ar->dp;
- 	struct dp_srng *dp_srng;
--	void *hal_srng;
-+	struct hal_srng *hal_srng;
- 	void *src_srng_desc;
- 	int ret = 0;
+diff --git a/drivers/usb/gadget/udc/pxa27x_udc.c b/drivers/usb/gadget/udc/pxa27x_udc.c
+index df5cca43afbe..d20ccbe332d7 100644
+--- a/drivers/usb/gadget/udc/pxa27x_udc.c
++++ b/drivers/usb/gadget/udc/pxa27x_udc.c
+@@ -1102,13 +1102,12 @@ static int pxa_ep_queue(struct usb_ep *_ep, struct usb_request *_req,
+ 	_req->actual = 0;
  
-@@ -4554,6 +4554,8 @@ int ath11k_dp_rx_monitor_link_desc_return(struct ath11k *ar,
- 		hal_srng = &ar->ab->hal.srng_list[dp_srng->ring_id];
+ 	ep_add_request(ep, req);
+-	spin_unlock_irqrestore(&ep->lock, flags);
+ 
+ 	if (is_ep0(ep)) {
+ 		switch (dev->ep0state) {
+ 		case WAIT_ACK_SET_CONF_INTERF:
+ 			if (length == 0) {
+-				ep_end_in_req(ep, req, NULL);
++				ep_end_in_req(ep, req, &flags);
+ 			} else {
+ 				ep_err(ep, "got a request of %d bytes while"
+ 					"in state WAIT_ACK_SET_CONF_INTERF\n",
+@@ -1121,12 +1120,12 @@ static int pxa_ep_queue(struct usb_ep *_ep, struct usb_request *_req,
+ 		case IN_DATA_STAGE:
+ 			if (!ep_is_full(ep))
+ 				if (write_ep0_fifo(ep, req))
+-					ep0_end_in_req(ep, req, NULL);
++					ep0_end_in_req(ep, req, &flags);
+ 			break;
+ 		case OUT_DATA_STAGE:
+ 			if ((length == 0) || !epout_has_pkt(ep))
+ 				if (read_ep0_fifo(ep, req))
+-					ep0_end_out_req(ep, req, NULL);
++					ep0_end_out_req(ep, req, &flags);
+ 			break;
+ 		default:
+ 			ep_err(ep, "odd state %s to send me a request\n",
+@@ -1135,7 +1134,9 @@ static int pxa_ep_queue(struct usb_ep *_ep, struct usb_request *_req,
+ 			rc = -EL2HLT;
+ 			break;
+ 		}
++		spin_unlock_irqrestore(&ep->lock, flags);
+ 	} else {
++		spin_unlock_irqrestore(&ep->lock, flags);
+ 		if (!recursion_detected)
+ 			handle_ep(ep);
  	}
- 
-+	spin_lock_bh(&hal_srng->lock);
-+
- 	ath11k_hal_srng_access_begin(ar->ab, hal_srng);
- 
- 	src_srng_desc = ath11k_hal_srng_src_get_next_entry(ar->ab, hal_srng);
-@@ -4569,6 +4571,9 @@ int ath11k_dp_rx_monitor_link_desc_return(struct ath11k *ar,
- 	}
- 
- 	ath11k_hal_srng_access_end(ar->ab, hal_srng);
-+
-+	spin_unlock_bh(&hal_srng->lock);
-+
- 	return ret;
- }
- 
 -- 
 2.25.1
 
