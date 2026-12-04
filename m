@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796366084;
-	b=H2n4rCU8jcLycmkCRdXI586WnC8WzuOuIFV9xfg3z+mDMjGPt6jvaapk6jPpeLEjcRcZ
-	 nM0nBwVr1XtThTBVQgzRuMsI6nAYVY4eCPC2DdKiL/XJNSFFl+uR36wRa5+AZVMYkrJx4
-	 pMjsSxf5MNG7nEC+pBoo97QWHm132PC5Ams7wSYcHPn9CJoY/HpzW/5TkhjChFeWaTLAE
-	 C9s4XLYe1V7unEc4EhndYN0q7Yf8uMK4sfnHRvucXjWWvNG0TwDKmzGb7sxOfYefPf2S6
-	 MEbG79NxpEiauBurVE3+FQTsVvMfI0h09uG0Lqtbm3qD4Rgo8wCl8SZ5NpScUZDfMDQ==
+	t=1796366105;
+	b=saG60bPMd77EXUFqJehZsJaH+3oohpZ6PFoNJk7gldMkvjKucQo5hqJH0vuvXNEbAhp3
+	 UGZPXuDSFz2rQgPrUn+iaSYwtgpWZz6yjm+QMlpS1ryUaXpaHfYuCYrDcPYbPLz5l/iES
+	 QCxrGwI7Gj4M7j0/rmIJnuFQ2WOmnGKj8tgh/lw14LNT7EYdq89pv9mNtuPPEyJROvnO7
+	 saslOTin/iAdmNwjhZrRtHqIOmVdjsP5kKqJStpP3uoe15fIwFk1bm2nl+gMWEcJL/ELY
+	 nFeKTDXa/Ay/rcOjaav+kk6BB/K6nPUe69QuKS0fpm3dz6hHIvZK2ctF2c6TSpQYLWg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366084;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7XCr+AB8Wyt/T6nh/NfW64s7inyX1/OmGgJtK6XuKwA=;
-	b=JCIAVNBwUYX031BwzhhCUY3+O541ZVRb94l2DtiM+KAH2YOrGpCEkKR2igVcsBpBD1yw
-	 KMJm3CQGUvCYqP6wuZukcCMFEfSO+70ZLg3Ve1sGL2BW3gtg9gmGx8O81vqo9IkIZVZrw
-	 pJVjbVYtfzwJHhRq79VOklYsy6Lh55FdcrGQK+Nua+8pJPGrNONBirXL1PQd6hSrj+kYN
-	 Cs6IXWjbTpWVAddntPuDqebZBmrGcm8/YAvOtBOAYx8MtpdQtqDs8xZyAcPWetwPb7e/l
-	 Wg9JN3s5x5RH+5OgzdaNQVuBZIlSG2nk5SPM0YPBT2yHZYn5cZgPo78TI78SATqa6cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366105;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=lEKlpyRi93W7+J15IIzkC8WqZTFvAAQXY5Pi7aVVE7M=;
+	b=VFVbE4KPethCL+dVPHIxleOHbAgk2///Z6ZoZ3MukVKxEEmPKCe3zzKZwiojwMLSGKYm
+	 XNNOlQTooe4s9g7u0gfq3P477YUZTrZQJGApX1w9UwHeOX4dpgZlPzHDAB+R6jkHgvntP
+	 ofex57yu/TnSTwq4gTrhDAxZckPWmnDT3CyBKzxG2U95zjLcguOcUG/Sh1AxdDvjMJTmO
+	 xHMQD2oJs872EzxyC8bBedeXIsneaxozjE4ro9FiKJn/aCknlHPJF39g2c1QAcYMSUnnA
+	 QU1ySypDBhO7Q0Hu94CjqZJ1QJvkzLPs4e2zUXf6zNLvodQNh5ARtyJC+862vmxAmWw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQxnuZyY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Axsplwhb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B2F4606A682;
-	Fri,  4 Dec 2026 06:34:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5118606A32C;
+	Fri,  4 Dec 2026 06:35:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQxnuZyY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Axsplwhb
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796366083;
-	b=Kx37bKQJSK+rhvEJ5qR++c3nsXSY4Wem8BxEY/B7YIZAYGuyocCio3b6OCJkk+z6FEo4
-	 BoHrKAg2FUgHZc/kfGA9pcuUt1t9zctH1hlbEcRlZg5Wy+0v8O9xCJrFi/MKSic7pHLnw
-	 /QErYgINaoTio8axE2PZk2BGXuaDc6BL6a8lAx6onU1XMdBAX/LJ7oNKfs5aFVsMsVQ3H
-	 LAWtn+3cI30WhTvo/p01cLtxyKdFkRacbjN43w6PnCvV3WTgmxztktgxmwBlNqPB4P7M9
-	 pWxgJhQ4nkmH90aNGCIl6+tflYFH/9TEFnVAZfGUYEZOLl48OHMRbobCrj3iz8NygFw==
+	t=1796366105;
+	b=ipBu9iKyQpK8hYWL9ISeSZBwPb246FWSl8rqOvbkpc/A4Ql/lG0jvQWzzE9+RkHrFTUg
+	 WGV6jRRHg6roBA0Mj3K3dVRd6PB0VcdmMjw0WC0YC7mvP6l3sxsOtg3CdcYSo+DSvYE1Y
+	 dAuLY3Q2fp5xE29ZApAcPEaMrEwMPw5lXwzR8A0OOuLXqh87v0NKipLDLye51Cv1F3IuI
+	 YXhoEjNkF9ZqF5NZMqWYni1CC9glUQ8PxqfBBx0B5ecZ0TBUco5kd2iNj6gd4+wJkfTKy
+	 zNeQeaSdCdcUA3pGZsp9i8eW3ZYc+pLPvTjv9iOEzgifGe/TsKJfjQrmAUWVEqmWRmw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796366083;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7XCr+AB8Wyt/T6nh/NfW64s7inyX1/OmGgJtK6XuKwA=;
-	b=Z/xyWwMYcGtCD1ciQIrC5+bQNDB9UapUVEccMZ5/0LlXqyxTpfFAGPnqSCi2MPhn3wrB
-	 IrLb80EOOI2eXtT8eBOk4qD6K64EU24cmpdLr0AMhmT6zjbPGQQRYNPNMXiARxYQwNuxt
-	 AWYu42WQV911IMl0TAZeH320TFIc75vYJxvbiypjlphQV3XjmDDpPKVnfTcs7aiLRb4Rw
-	 SU5eRG03fsff+Nww6bnagjTRb02XdCudMbl+Sen8S/rAR+wyP7t76Tlv7oFjj5i1fLpNx
-	 T5LsWnxkcLb1hAIgTIl7NhOymKRwm6gzbc6JqBDjnjiOEs+C/8sn7er0j9CdEZwjDBA==
+	c=relaxed/relaxed; t=1796366105;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=lEKlpyRi93W7+J15IIzkC8WqZTFvAAQXY5Pi7aVVE7M=;
+	b=EVlMD3Fid+KpYok38v5EqGRoALIRKtCGLKK5c+g+gaIE+9LfGI+OF8d9+EeGnuS1ELA3
+	 SKxbwzns3TDo/8y0TDmTen4Sr3psa5Y5YR/gZ7aUpsxC6BKQO3FuQlsQ1CuU1UMOL0rMI
+	 uLWR6eyqnhmmjvVX4hBbqgDTxBSGRGyJs7BWJmIwtJVIkXGr2dc8EVysNgep4nf11RkSf
+	 qjBQ4fq/TgGUXlDzICU4pHJxeVOHK2JBZzRako9kRfTAH+1hZ1U+MWwwRP5cPr7GSehyt
+	 g8jR3sQ1UpViyBPbWYzTLIt++dJM2F722UN2EbE4JIOQyZAnNRPGNQcVNgEyo6+ZX3w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 978AD1F00936;
-	Fri,  4 Dec 2026 06:34:42 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E63361F000CE;
+	Fri,  4 Dec 2026 06:35:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796366083;
-	bh=7XCr+AB8Wyt/T6nh/NfW64s7inyX1/OmGgJtK6XuKwA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CQxnuZyYBUqS1+meMhp+QCiDv3mn/KIDZIDDry7ujH/CFYlZJEngJ0CspMRfYpXKy
-	 fl4SdSoz+nHQJZEXOcYoHaKn67mQJWIcEbo5s3hchtE3qL07Bb0kwrb8XYmTNSgDV4
-	 IBDMTUdhNm27miPKJUVguoQfpjCBYsgiXjwRVuh8OzqbaMOw9L1NCrdeTguLcEcQgZ
-	 s4mm1qqy2WJ0YMRK2qLzQE1/fqR/GIqNpyJ4Q02WYsfaw4KYYFxpW5F++Lmrw6Wu+e
-	 mERoOeBAAOIWEckrbCp4WyuyZUNjleXLZz/6poheq7O4pN4mTQiPcasd2TBnsoF36i
-	 TlNa+gervuCxA==
+	s=k20260515; t=1796366105;
+	bh=lEKlpyRi93W7+J15IIzkC8WqZTFvAAQXY5Pi7aVVE7M=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Axsplwhb3Q1srtDJ/Qt3QmR0YvgTpJWkEfYpBLenKqnT2K33XWX6LtEoaYSSurXgz
+	 PDEK0cTd3xaTMQe8UK34b7U9mbP4EhXr0bCnHNIbUf36t+y0p35QPMLUyis3slDoKV
+	 RhtShW8Ge79x8fqKDaoh22D3jC3y82dp3vk11zpfFAMTEMK9WOVY4AElOQYyEjOsWg
+	 +uTzxlOum0A6qwBJRETQpzT+fVE8iGv5cwwwhGYmIYrRGa8IuTKaljqwiEgxIsiFGv
+	 HzWCLi9UN4aGEqqHwDQde8l6ZxVTSL92/nZMQ9F37H8O7MybENk6AWw4MhTwEl30QX
+	 7LaZhqnDwvDfw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 234F44D956;
-	Fri,  4 Dec 2026 06:34:42 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 76C7B4D95D;
+	Fri,  4 Dec 2026 06:35:04 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 06:34:41 +0000
-Subject: [PATCH v5 1/2] media: verisilicon: Don't report VDPU2 decoder
- errors as success
+Subject: [PATCH v2 0/4] accel/rocket: Fix teardown with a job on the NPU
+Date: Fri, 04 Dec 2026 06:35:03 +0000
+Message-Id: <20261204-rocket-fixes-v2-0-e9f9bb6f1304@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,64 +84,91 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-vdpu2-errreset-v5-1-ec5b097a5b0b@gmail.com>
-References: <20261204-vdpu2-errreset-v5-0-ec5b097a5b0b@gmail.com>
-In-Reply-To: <20261204-vdpu2-errreset-v5-0-ec5b097a5b0b@gmail.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Jonas Karlman <jonas@kwiboo.se>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Arun Iyengar <aiyengar1990@gmail.com>, stable@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/1WNzQ6CMBCEX4Xs2Zr+SdCT72E4wLrCqlDTVqIhv
+ LstnDx+mZlvZgjkmQKcihk8TRzYjQn0rgDsm7EjwdfEoKUulTJSeIcPiuLGHwqClDUVNtq0RJA
+ mL09rkBaXeuPwbu+EMTtyo+cQnf+uf5PKvU2tpfpXT0pIcaxKNHRAaq09d0PDzz26AeplWX5aS
+ iDFugAAAA==
+X-Change-ID: 20261130-rocket-fixes-e1438ca23bee
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>, 
+ Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Midgy BALON <midgy971@gmail.com>, 
+ Jiaxing Hu <gahing@gahingwoo.com>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796366081; l=1243;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796366104; l=2564;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=okAdGBzDDvsWDal+BkwV5SPJdb9yOgolroK8C/ZQV9g=;
- b=Rible1LkjrWyghjiuCW6bRfb8sW4srowTDFTbGv0waKNM8n7R56Mgf1wmKlf9mMCMVAe46PbR
- FSBFu5+g5C7D/UN7I//KOgxO+/veXZ5t70R/Va8PRUabuuE93FvJ2dQ
+ bh=mkA6pecDk6VclhQ2YAXyK4UorcCeYT1uusqsNCPmszY=;
+ b=cEpF3ZNU5efjugV2xCP9vuuLgzkjgxm/ZdC2FBd/+MKx15pGdc0FUMUDrRhAAdZLoxqRi22OY
+ t3loX4APmQWDM+5jkoDTuv/0Tn1ws+ShrAEog0qXxCbbFzWo4cYY9dz
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
  auth_id=1480
 X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Four fixes for teardown with a job on the NPU: at file close, in the
+timeout reset and at core unbind.
 
-The VDPU2 interrupt handler completes the job as done whenever the
-decoder raised an interrupt. DEC_IRQ is set for every interrupt,
-including timeouts, bus errors and stream errors, so failed decodes
-are returned to userspace as valid frames.
+1: wait for the file's jobs before its BOs are released.
+2: reset the core before detaching its IOMMU (same change as Midgy
+   Balon's RK3568 RFC, linked in the patch).
+3: stop the scheduler before releasing the IOMMU group.
+4: reset the core at unbind, which also cancels the job on the NPU.
 
-Check the picture ready bit instead, as the G1 handler does.
+Tested on an Orange Pi 5 (RK3588), 7.3, KASAN. Patches 1-2: 70 SIGKILLs
+during inference, no job timeout (before: 12 in 10 kills); 10 faulting
+jobs, no IOMMU stall timeout or warning (before: 75 and 10), also with
+the next-20261127 rockchip-iommu.c. Patch 3: core unbound while its
+timeout handler ran (forced by a test delay): no oops, core rebound,
+inference unchanged (before: NULL dereference in iommu_detach_group()).
+Patch 4: core unbound with a job running (5 runs), with a hung job (5)
+and idle (3): no oops, file close returns, core rebound, inference
+unchanged (before: file close hangs on a hung job; the NULL detach from
+the interrupt handler follows from the code, I could not trigger it).
 
-Fixes: 879dee56a40c ("media: rockchip/vpu: Add MPEG2 decoding support to RK3399")
-Cc: stable@vger.kernel.org
+Not fixed: a file that stays open across a core unbind keeps a
+scheduler entity on the torn-down scheduler (freed run queue, queued
+jobs never run). That needs the entity lifetime reworked.
+
+Developed with Claude (Anthropic), which wrote the code and the commit
+messages.
+
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/media/platform/verisilicon/rockchip_vpu_hw.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes in v2:
+- New patch 3: stop the scheduler before releasing the IOMMU group
+  (Sashiko).
+- New patch 4: reset the core at unbind.
+- Patch 1: drop a comment that repeated the commit message.
+- Patch 2 unchanged.
+- Link to v1: https://patch.msgid.link/20261201-rocket-fixes-v1-0-986c3e5ceb44@gmail.com
 
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-index 614d54e3a8ef..5784140f729f 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-@@ -392,7 +392,7 @@ static irqreturn_t rockchip_vpu2_vdpu_irq(int irq, void *dev_id)
- 	u32 status;
- 
- 	status = vdpu_read(vpu, VDPU_REG_INTERRUPT);
--	state = (status & VDPU_REG_INTERRUPT_DEC_IRQ) ?
-+	state = (status & VDPU_REG_INTERRUPT_DEC_RDY_INT) ?
- 		VB2_BUF_STATE_DONE : VB2_BUF_STATE_ERROR;
- 
- 	vdpu_write(vpu, 0, VDPU_REG_INTERRUPT);
+---
+Arun Iyengar (4):
+      accel/rocket: Wait for in-flight jobs before releasing the file's BOs
+      accel/rocket: Reset the core before detaching its IOMMU
+      accel/rocket: Stop the scheduler before releasing the IOMMU group
+      accel/rocket: Reset the core at unbind
 
--- 
-2.55.0
+ drivers/accel/rocket/rocket_core.c |  2 +-
+ drivers/accel/rocket/rocket_core.h |  2 ++
+ drivers/accel/rocket/rocket_drv.c  | 24 ++++++++++++++++++++++--
+ drivers/accel/rocket/rocket_drv.h  |  2 ++
+ drivers/accel/rocket/rocket_job.c  | 37 +++++++++++++++++++++++++++++++------
+ 5 files changed, 58 insertions(+), 9 deletions(-)
+---
+base-commit: 502ea48d0d8fa5dd0c31dc449efb3d82deef8efe
+change-id: 20261130-rocket-fixes-e1438ca23bee
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
 
 
