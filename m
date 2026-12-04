@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386883;
-	b=df9k6KEPCCGBtmAD3/M1B5fncGu8rVpBLLhYWbPKhFMsYjLqtSr5FL7c1fsE3dz18wyG
-	 Ii7kw+Mcjxh4FempzaUCJZM7/SBIbnvlRguDqtL8LMwKnztLKziq135rRrCMthyHA9C3M
-	 O07TWwoVBeEcP4nT7z0bO/fB6uChUuJdk3jNTkbDtAQPlzfdnCONCR8y320WfqVwJhN1+
-	 ey8DFJINvQfLMEoabgwIVfxC8bHktuYc2Bp+kyTm3fKHeRGv0ujanxS6ZDkETM9qeo1ht
-	 lpIuQaE7JutOZ/dvdHLKPu/Z+zK1HsKHxO112VygCLJC3k+PFXzwreuON8M4ss9oEJA==
+	t=1796386886;
+	b=AQEPMh7gsUJlatoDF8MW2UjfvE7OUH+HKfUsxrG2DtKNLTTMbo/73/wcZIqc9/swQYOp
+	 Pz3MozlE4F6s+kewUqAVaIXEvL0UCEMQqsSP47zr2097cDNCrwC1dcsHG5WUHnBZ4BYEf
+	 4ir5+ibcZFr3xvF53egRUfEk5uwugxXN0S4AHbksrJRmsd06Oy3jqyk1jw9kyc/BvKRY4
+	 pBy6WOVJcmHRnDVL80wDlw1AB6ebSFT7hBUM4D+wcSzrS7VS+yhVlbkRXYgr4kgwFh96d
+	 ZBJR+CUTtBEOt2x0uc0UIPwMWq2NP5+QqHo9WwgaaKyYGcKVanyuqoUiZncX/E+LuWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386883;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=b+QwZUoisyiztVNPjnvBrsJF7zfgmqiOMbXqtI1rzfY=;
-	b=HcvmHJE73G/De/nWkmlBE7MHzh7eoAbzEswm2+ClyBGA163X7a+OZ4/EQLvbTeSbTb7L
-	 wbnEcaq4iIoh3jOvjPGXRgGSmME9YNofzJc22YINxTbqBHYPmObfMC1Dfm0KssueJTHqQ
-	 ODliqtacR6aiHwh+1IuPXY8wIIr+SubQNN7Ii+gvWzIM6xCYnQqpZu8WNJFTexNKztCap
-	 fPGreso+kNCEH5mVnBZI8YFyJ8y8iZ1738SCopwFHnmzYO2vnGkoHazYqjVfiXzf/UW/4
-	 GaLT73uUmxfo5PMxXitkxA2/scIg9WC4YRxUF1RjzDbVdfXyslBqKOHkXO4x+tqaWag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386886;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=/2oUwYxXhsW7iAAfSgqDzb1KyFMmNPfsuXHADtQ/zhM=;
+	b=TpOKTpWMZEJjZWTnAtheyV4R843mdF3kXiUIj0ng8+mSGoDA/X7GY0XYSVEsNEr6u/tU
+	 53amH41Z9BaWERUFYaEawmB8LaFLCbWNpJ/cQ26p68Cnc1GWmrx3ULZdTTueGWfDO/kjm
+	 cLaSwV4AGu5sur/72K28kweXgrKI2oSdD99UZz0rgRnxYuGNAwZy0jQxQmQMeXs8tEw9F
+	 dq4c0GBtw3a7tb3QJILQLYj3pciWqrF6B8037FrbhQp/Dpub5Qhlxi7WkzSdKHYMTwdRg
+	 17YhN9ZzRhpZiPapO/gZ5xAAkB3+D6Ta613DarLPCvjlLo/uQd8m1VnR3G1kwi2PqqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="mTxznv/i";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k5kL73ib;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E1D2606A322;
-	Fri,  4 Dec 2026 12:21:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0158D606A32D;
+	Fri,  4 Dec 2026 12:21:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0158D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mTxznv/i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5E961F000CE;
-	Fri,  4 Dec 2026 12:21:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386883;
-	bh=b+QwZUoisyiztVNPjnvBrsJF7zfgmqiOMbXqtI1rzfY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mTxznv/i+TLm2JzQvi4oYAht25yxBVWlFDbsPn+T8AIkE3mq4bdMwKoNDeM82yVBz
-	 gHDs+yfICHMmR6SjUojoQF8JMMh8hihmChylG59ipm2LpvcCkYSKryZTxEK/xSLydl
-	 z07AwO/oLouweN0fLQ0OUTS7FdkV+GCKlvEg+FHU=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Guicai Ma <maguicai@kylinos.cn>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Subject: [PATCH 6.6 1152/1167] KEYS: Fix userspace buffer overflow in keyctl_pkey_e_d_s()
-Date: Fri,  4 Dec 2026 19:09:39 +0900
-Message-ID: <20261204100732.193682567@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k5kL73ib
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796386886; x=1827922886;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=/2oUwYxXhsW7iAAfSgqDzb1KyFMmNPfsuXHADtQ/zhM=;
+  b=k5kL73ibgaMyhgDTxSuWQNU7+8yLfaclmWoxiP12crrNFiONHKBKrXr1
+   OnIceZRpMHfNdQoRZYiZvOFJx/h7Wauus5iEHjmWdChblPPadbuYnvNMm
+   MjS1j2eADta2RwFQpHdv4ZsUgqJJUdFV9FSojpLVHKFzXNw++hWQ/ia6h
+   WNyRyJMR6Z3CS7ZJbOdGTsCDCppFL5P45t0OPCis4VLNFAq2h6GFDlrFF
+   JI2Raiv9pSw6HBen9qhBEhoRlh95GgtR9aZJq8l85bZqta/NBLS/Sagx0
+   3dgH7b4gkas+f+oq66agmaHxzN+Ea/wPwaPK1TLbH4A7tgZTjZwupxZcR
+   A==;
+X-CSE-ConnectionGUID: qz1wohg+R9Oe5XITc2fOjg==
+X-CSE-MsgGUID: uuDspC0STGa0gN8+k8DhEg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5345971"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5345971"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:21:25 -0800
+X-CSE-ConnectionGUID: mmjdR0I8QwCTplS2ijeEgw==
+X-CSE-MsgGUID: 4u5Xpo1pQiG0DKR+2UQNgg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="13973686"
+Received: from unknown (HELO pepper.iind.intel.com) ([10.223.20.54])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:21:22 -0800
+From: manik.bajpai@intel.com
+To: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Antti Laakso <antti.laakso@linux.intel.com>
+Cc: Sarang Sapre <sarang.sapre@intel.com>,
+	Divyamani Tripathi <divyamani.tripathi@intel.com>,
+	Bingbu Cao <bingbu.cao@intel.com>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	manik.bajpai@intel.com,
+	stable@vger.kernel.org
+Subject: [PATCH v2] media: intel/ipu6: serialize vma_list accesses in the DMA ops
+Date: Fri,  4 Dec 2026 17:51:09 +0530
+Message-ID: <20261204122109.1778840-1-manik.bajpai@intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,96 +86,150 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+From: Manik Bajpai <manik.bajpai@intel.com>
 
-------------------
+Serialise access to vma_list in struct ipu6_mmu.
 
-From: Guicai Ma <maguicai@kylinos.cn>
-
-commit 484dc27f031229b374446cf038fa9c7a84d0f725 upstream.
-
-Commit cb481e59ea6c ("KEYS: fix overflow in keyctl_pkey_params_get_2()")
-changed keyctl_pkey_params_get_2() to set params->out_len to the maximum
-output size of the operation instead of uparams.out_len, so that the
-kernel buffer allocated in keyctl_pkey_e_d_s() is large enough.
-
-Because uparams.out_len is no longer kept, keyctl_pkey_e_d_s() copies
-ret bytes to _out without checking whether the result fits in the
-caller's buffer. If a smaller out_len was passed, copy_to_user() writes
-past the end of _out instead of failing with -EOVERFLOW.
-
-uparams.out_len cannot simply be required to be at least the maximum
-output size in keyctl_pkey_params_get_2(), since KEYCTL_PKEY_DECRYPT
-with enc=pkcs1 can return a plaintext shorter than max_dec_size into a
-matching smaller buffer.
-
-Pass uparams.out_len back to keyctl_pkey_e_d_s() and return -EOVERFLOW
-before copy_to_user() if ret exceeds it.
-
-Cc: stable@vger.kernel.org # v7.2+
-Fixes: cb481e59ea6c ("KEYS: fix overflow in keyctl_pkey_params_get_2()")
-Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 9163d83573e4 ("media: intel/ipu6: add IPU6 DMA mapping API and MMU table")
+Cc: stable@vger.kernel.org
+Signed-off-by: Manik Bajpai <manik.bajpai@intel.com>
 ---
- security/keys/keyctl_pkey.c |   15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+Changes since v1:
+- Simplify the commit message.
+- Drop the Assisted-by: tag and add Cc: stable.
+- Unlock vma_lock before the cache flush in ipu6_dma_sync_single().
+- Use guard() and scoped_guard() instead of explicit mutex_lock()/mutex_unlock().
 
---- a/security/keys/keyctl_pkey.c
-+++ b/security/keys/keyctl_pkey.c
-@@ -113,7 +113,8 @@ static int keyctl_pkey_params_get(key_se
- static int keyctl_pkey_params_get_2(const struct keyctl_pkey_params __user *_params,
- 				    const char __user *_info,
- 				    int op,
--				    struct kernel_pkey_params *params)
-+				    struct kernel_pkey_params *params,
-+				    u32 *user_out_len)
- {
- 	struct keyctl_pkey_params uparams;
- 	struct kernel_pkey_query info;
-@@ -183,6 +184,8 @@ static int keyctl_pkey_params_get_2(cons
- 	}
+ drivers/media/pci/intel/ipu6/ipu6-dma.c | 44 +++++++++++++++----------
+ drivers/media/pci/intel/ipu6/ipu6-mmu.c |  1 +
+ drivers/media/pci/intel/ipu6/ipu6-mmu.h |  2 ++
+ 3 files changed, 29 insertions(+), 18 deletions(-)
+
+diff --git a/drivers/media/pci/intel/ipu6/ipu6-dma.c b/drivers/media/pci/intel/ipu6/ipu6-dma.c
+index 91c3c978387c..e45fd5e10f18 100644
+--- a/drivers/media/pci/intel/ipu6/ipu6-dma.c
++++ b/drivers/media/pci/intel/ipu6/ipu6-dma.c
+@@ -4,6 +4,7 @@
+  */
  
- 	params->in_len  = uparams.in_len;
-+	if (user_out_len)
-+		*user_out_len = uparams.out_len;
+ #include <linux/cacheflush.h>
++#include <linux/cleanup.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/iova.h>
+ #include <linux/list.h>
+@@ -119,15 +120,18 @@ void ipu6_dma_sync_single(struct ipu6_bus_device *sys, dma_addr_t dma_handle,
+ 	struct vm_info *info;
+ 	struct ipu6_mmu *mmu = sys->mmu;
  
- 	switch (op) {
- 	case KEYCTL_PKEY_VERIFY:
-@@ -264,10 +267,12 @@ long keyctl_pkey_e_d_s(int op,
- 		       void __user *_out)
- {
- 	struct kernel_pkey_params params;
-+	u32 user_out_len;
- 	void *in, *out;
- 	long ret;
+-	info = get_vm_info(mmu, dma_handle);
+-	if (WARN_ON(!info))
+-		return;
++	scoped_guard(mutex, &mmu->vma_lock) {
++		info = get_vm_info(mmu, dma_handle);
++		if (WARN_ON(!info))
++			return;
  
--	ret = keyctl_pkey_params_get_2(_params, _info, op, &params);
-+	ret = keyctl_pkey_params_get_2(_params, _info, op, &params,
-+				       &user_out_len);
- 	if (ret < 0)
- 		goto error_params;
- 
-@@ -310,6 +315,10 @@ out_up_key_sem:
- 	if (ret < 0)
- 		goto error_out;
- 
-+	if (ret > user_out_len) {
-+		ret = -EOVERFLOW;
-+		goto error_out;
+-	offset = dma_handle - info->ipu6_iova;
+-	if (WARN_ON(size > (info->size - offset)))
+-		return;
++		offset = dma_handle - info->ipu6_iova;
++		if (WARN_ON(size > (info->size - offset)))
++			return;
++
++		vaddr = info->vaddr + offset;
 +	}
- 	if (copy_to_user(_out, out, ret) != 0)
- 		ret = -EFAULT;
  
-@@ -349,7 +358,7 @@ long keyctl_pkey_verify(const struct key
- 	long ret;
+-	vaddr = info->vaddr + offset;
+ 	clflush_cache_range(vaddr, size);
+ }
+ EXPORT_SYMBOL_NS_GPL(ipu6_dma_sync_single, "INTEL_IPU6");
+@@ -215,7 +219,8 @@ void *ipu6_dma_alloc(struct ipu6_bus_device *sys, size_t size,
+ 	info->pages = pages;
+ 	info->ipu6_iova = *dma_handle;
+ 	info->size = size;
+-	list_add(&info->list, &mmu->vma_list);
++	scoped_guard(mutex, &mmu->vma_lock)
++		list_add(&info->list, &mmu->vma_list);
  
- 	ret = keyctl_pkey_params_get_2(_params, _info, KEYCTL_PKEY_VERIFY,
--				       &params);
-+				       &params, NULL);
- 	if (ret < 0)
- 		goto out_free_params;
+ 	return info->vaddr;
  
+@@ -255,22 +260,23 @@ void ipu6_dma_free(struct ipu6_bus_device *sys, size_t size, void *vaddr,
+ 	if (WARN_ON(!iova))
+ 		return;
+ 
+-	info = get_vm_info(mmu, dma_handle);
+-	if (WARN_ON(!info))
+-		return;
++	scoped_guard(mutex, &mmu->vma_lock) {
++		info = get_vm_info(mmu, dma_handle);
++		if (WARN_ON(!info))
++			return;
+ 
+-	if (WARN_ON(!info->vaddr))
+-		return;
++		if (WARN_ON(!info->vaddr))
++			return;
+ 
+-	if (WARN_ON(!info->pages))
+-		return;
++		if (WARN_ON(!info->pages))
++			return;
+ 
+-	list_del(&info->list);
++		list_del(&info->list);
++		pages = info->pages;
++	}
+ 
+ 	size = PAGE_ALIGN(size);
+ 
+-	pages = info->pages;
+-
+ 	vunmap(vaddr);
+ 
+ 	for (i = 0; i < PHYS_PFN(size); i++) {
+@@ -304,6 +310,8 @@ int ipu6_dma_mmap(struct ipu6_bus_device *sys, struct vm_area_struct *vma,
+ 	size_t i;
+ 	int ret;
+ 
++	guard(mutex)(&mmu->vma_lock);
++
+ 	info = get_vm_info(mmu, iova);
+ 	if (!info)
+ 		return -EFAULT;
+diff --git a/drivers/media/pci/intel/ipu6/ipu6-mmu.c b/drivers/media/pci/intel/ipu6/ipu6-mmu.c
+index f21f3a1e5356..c1c1bd3079dd 100644
+--- a/drivers/media/pci/intel/ipu6/ipu6-mmu.c
++++ b/drivers/media/pci/intel/ipu6/ipu6-mmu.c
+@@ -689,6 +689,7 @@ struct ipu6_mmu *ipu6_mmu_init(struct device *dev,
+ 	mmu->mmid = mmid;
+ 	mmu->ready = false;
+ 	INIT_LIST_HEAD(&mmu->vma_list);
++	mutex_init(&mmu->vma_lock);
+ 	spin_lock_init(&mmu->ready_lock);
+ 
+ 	ret = mmu->ops->init_hw_data(mmu, dev, base);
+diff --git a/drivers/media/pci/intel/ipu6/ipu6-mmu.h b/drivers/media/pci/intel/ipu6/ipu6-mmu.h
+index ff113384c126..1db67f131fba 100644
+--- a/drivers/media/pci/intel/ipu6/ipu6-mmu.h
++++ b/drivers/media/pci/intel/ipu6/ipu6-mmu.h
+@@ -5,6 +5,7 @@
+ #define IPU6_MMU_H
+ 
+ #include <linux/list.h>
++#include <linux/mutex.h>
+ #include <linux/spinlock_types.h>
+ #include <linux/types.h>
+ 
+@@ -186,6 +187,7 @@ struct ipu6_mmu {
+ 
+ 	struct ipu6_dma_mapping *dmap;
+ 	struct list_head vma_list;
++	struct mutex vma_lock; /* Serialize vma_list add/del/lookup */
+ 
+ 	struct page *trash_page;
+ 	dma_addr_t pci_trash_page; /* IOVA from PCI DMA services (parent) */
 
+base-commit: 04b69b3a8acc04460cebf03820e2ee1ec77b549b
+-- 
+2.53.0
 
