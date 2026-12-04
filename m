@@ -1,49 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389012;
-	b=SyUZ2IKt8GiQmsrYuZEBOSyEtFjeISdYV+iOxJ78HUNryUiGkTAIstvL/ofg9G6isFv5
-	 nVoW1KOrqB/zTGiz7qlG1mw24S2avgHVA5b/JbtWdd8gP+jqBc6dZn+Hx0+aNYMxWNL/H
-	 PavYAkMe8jrOwQIhMZmIwjS7+i8T6iWo3EtEIElmPMOLKNR69VSGplhcQyyxIei+WQl4n
-	 cbRWl4aRIpDIvxNB++F/p/O6r6jo1WnQOoCuuLHqQws9qU52n5ykwA3GitJBR1KQBHwgm
-	 FFEa2WcRNhYXmiwk0uXwMJ4EdcQoAnPVOXJKriDXhZLrveTUYk0t7GMCv34W4Hb7xGQ==
+	t=1796389013;
+	b=kWQYWMckwBHO8aFpqJxgVnrmASuOLHjkT/xACnlylH/stCJGdb/10G7ionCA74kCbn7U
+	 uoveVxYpSzB+aQh0PJ34AEDFvOzOjEs3m2d1fI3bYRlEvNdIk9Jf5GZcsw9DPmmku46g6
+	 IHus0TFi3vaTVxNBrZus8uTTgxU6BP26kjboV8YzmVMpsUXPzZazOrtALp2KYXaR6GvHr
+	 Rsui/N5VQOboMHqkvP2pfsJWBs1QheMiKTCRdcnYFXfHV0RfbmrMjAKiSAVB8rlAxok3f
+	 znUM1EPm5Q5k03YmGWcj0SL8OxDFqX1q42xaRYDqurPCbd+Am/YkpTUAKayh7NpTqrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389012;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=baq2rQ/G0eT0pOIhKQAAFbt34FQJoAWWD98TIUl+TIE=;
-	b=PXZdhacNH0Z1341GhXi9Altt57Zw8OnPeoHfHAMLK/GQ991bUjV9uzh0YUiN+SVIb7mA
-	 LQ7HzRZVYZpp/uH9+un6qMLsRUc39ndjXrfCYlAN9FnbcqE5PB7DilxTtPgW3PSmhY2zQ
-	 DLPEA/GuXXSgyeC1CsmCSQenQsYn/stPyAHluCa72Hq50RdAlbb9kCJJTJpqMbkVfr+Xh
-	 w76OFw4JMlml0CsmWWCXIV+1O3NiMgkvNnV3NXtzFtn3mgnyZwj/00PrwzuJBx1Yi7NVf
-	 dkcUQCXE9HSB9g5Q4P341SsSRAN9FpZPstKbiGz0luS1mLxvteu7LIsRzTQSZG0puLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389013;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=aHZfBNWRRqWeoJh6w6hIwzhMzwkrWVaEJstmk4EKq0I=;
+	b=qMI2kD9EI6CMchnM+Lz/0LMgiKfZHDm9T9XY1m5gltRcJupUyuvfXb0c5EJ1aCFXUlWb
+	 T3oLl1SOyaJU15H2jpZ0eP/o2hDYDR1VwfWdM0GbSYCHcCSd4jcTEJR6hvmiMBJe19NX4
+	 7H9BWY47o6L+4izZ0bMpCA5HoT1Z1De2tlvsZ/sAIBZ/nVTD8/2CfP/K9vVRa3caXIrda
+	 1dwlajecsVx/+gD1ryRi1beCZ1S5RXfZRQKEh9mB8YRYXra+olUJmeEhrJFm1YSAfTUda
+	 EGImIlFUIFceJP8bD6lf9+vFR6CM90rTJ7HAVw3Dj8z+gKw5sYLixhGdZpBvCKtKrnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hU5EGU+9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jtWvssaE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A23606A32F;
-	Fri,  4 Dec 2026 12:56:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4946A606A32C;
+	Fri,  4 Dec 2026 12:56:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hU5EGU+9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F7561F00936;
-	Fri,  4 Dec 2026 12:56:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389011;
-	bh=baq2rQ/G0eT0pOIhKQAAFbt34FQJoAWWD98TIUl+TIE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=hU5EGU+9DRNIN6+EnFblxUEj6PNJAJz7TOaiwjYZa3q8ZCcD+nE8rf0f5FctdbxPM
-	 KA3344J3hWqaGK2OfIwS/RUOAs3CfhQ97Tvth6URvNaEXCPgJFPLjxcw/d/OMR04ap
-	 aOPFd8iCvlWZD+Qt+y8E+HKOwbpZV8JLsavVKtR9+uIClOzxLf7nml8AT1FHiXBmfh
-	 z9cQn7nxHyo+vbWl61aUQ6jWte6y2IxXKKLgN6FELuLO80NJFpP+blHbZkTLQ4lAqB
-	 Apbbm6ARmZ61JUIuk9g9TajyJl8UI6RCnjgC4CW6uWqdXW8k8xq0HUjpPsSdkMVMZI
-	 jyVivdiddboVA==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:50:12 +0100
-Subject: [PATCH v2 21/31] mm/migrate_device: mark folios leaving device
- memory dirty
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jtWvssaE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59D451F00A07;
+	Fri,  4 Dec 2026 12:56:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796389012;
+	bh=aHZfBNWRRqWeoJh6w6hIwzhMzwkrWVaEJstmk4EKq0I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jtWvssaE4eqa0YzZsdFRY4VLIcFlvUJFTEe6j7FvXNHWNgFEhYrT6GmD9e7Ql8irJ
+	 wLiFTsnpTdbggJygsiX7uLrqrZiLcvxZX54ZkX4zm4L5U8ToKkFMm27UuzTEn2iz/d
+	 2GI3zXA+tcZUI/BqO35Jlsvri3qMjx8l3ESlnzUo=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	sashiko-bot@kernel.org,
+	Takashi Iwai <tiwai@suse.de>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0833/1059] ALSA: pcm: Fix potential ABBA deadlock at snd_pcm_action_nonatomic()
+Date: Fri,  4 Dec 2026 19:06:04 +0900
+Message-ID: <20261204100705.601433386@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,144 +62,192 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-21-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-To: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
- Chris Mason <mason@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3147; i=david@kernel.org;
- h=from:subject:message-id; bh=kG6gze6D1OmauBT8uzPHQFnEt85BOsgsZD4wASrYa4c=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtjPMCLKMTFcLO/Ah0bAps332s5o/3WmHVpgUmked2
- 8hx3duuo5SFQYyDQVZMkSUo+L7By5fraqvd+Jhh5rAygQxh4OIUgInsz2dkWD0h+teuhptK3t9W
- 2h+yTjh0iiHuf72+ms7Ls/tWOu1NtWP4nzp/ysQtc6/OOCJ4yOz81fk1Ua/m69mc/pl7yqNI+Oc
- OJkYA
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Transfer-Encoding: 8bit
 
-Device-private page table entries are weird: they are non-present page
-table entries, and the device can write to the memory without the CPU
-noticing or the CPU page tables reflecting it.
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-So there is no dirty bit on the PTE we could sync to the folio. And
-usually, nobody cares about the dirty bit for these folios, as these
-folios are not on the LRU. Device-coherent memory has the same problem:
-it is mapped through present PTEs, but the device writes through its own
-page tables and does not set the PTE dirty bit.
+------------------
 
-There is one problem, though: when we migrate such a clean folio back
-to system RAM, the new folio will be clean, and will be mapped through
-clean PTEs.
+From: Takashi Iwai <tiwai@suse.de>
 
-Consequently, reclaim can discard the data if the folio is lazyfree:
+[ Upstream commit bedefcbb8a0827e2758d6fc4a0601756eba7c248 ]
 
- (1) MADV_FREE on an ordinary anonymous folio makes the folio lazyfree
-     and clean.
- (2) We migrate the folio to device memory. The new (device) folio is
-     lazyfree and clean.
- (3) The device writes to the folio.
- (4) We migrate the folio back to system RAM. The new folio is still
-     lazyfree, and clean just like the PTE that now maps it.
- (5) Reclaim discards the folio, and the data the device wrote is lost.
+snd_pcm_action_nonatomic() is called for PCM PREPARE and other
+operations, and the function takes snd_pcm_buffer_access_lock() of the
+given substream (that takes runtime->buffer_mutex internally) at
+first, followed by the call of snd_pcm_action_group() that takes
+buffer_mutex of other substreams in the same link group again.
+Recently Sashiko suggested it may lead to an ABBA deadlock when two
+different substreams in the same PCM link call it concurrently:
 
-Similarly, after fork(), a child that shares such a clean folio can call
-MADV_FREE, which does not check a clean folio for other mappings.
+  CPU0                                   CPU1
+  ----                                   ----
+  lock(&A->runtime->buffer_mutex)
+                                         lock(&B->runtime->buffer_mutex)
+  lock(&B->runtime->buffer_mutex)
+                                         lock(&A->runtime->buffer_mutex)
 
-So let's fix it by simply marking folios dirty when migrating them out
-of device memory.
+This patch tries to address the potential deadlock.  Instead of taking
+the buffer_mutex of the target substream at first and processing the
+rest in the loop, take the whole buffer_mutex for each in the loop.
+This assures the order of the nested mutexes -- the linked list itself
+is kept intact by the read_rwsem() around snd_pcm_action_nonatomic().
 
-This has low urgency, as it requires MADV_FREE on memory that is
-migrated to device memory and written by the device.
+Also, this changes the action in the snd_pcm_action_group() loop from
+the direct call of mutex_lock(buffer_mutex) to
+snd_pcm_buffer_access_lock().  This prevents the unexpected state
+transition or the buffer access during the action, too.
 
-Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
-Fixes: 8315ada7f095 ("mm/migrate: allow migrate_vma() to alloc new page on empty entry")
-Fixes: f25cbb7a95a2 ("mm: add zone device coherent type memory support")
-Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Alistair Popple <apopple@nvidia.com>
-Reviewed-by: Balbir Singh <balbirs@nvidia.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Since the target substream is no longer locked before the loop, the
+lockdep subclass for buffer_mutex in the loop now starts from 0, so
+that a link group of N substreams uses the subclasses 0..N-1 as
+before.  The subclass for the stream lock case still starts from 1,
+as the caller holds the target stream lock at subclass 0.
+
+Note that this change might have a slight side-effect, though: when
+some concurrent operations happen during the PREPARE or RESET, now it
+may return -EBUSY.  But this can be seen rather as an expected
+behavior that was overlooked before the fix.
+
+Fixes: 3c3201f8c7bb ("ALSA: pcm: Fix races among concurrent prepare and hw_params/hw_free calls")
+Reported-by: sashiko-bot@kernel.org
+Closes: https://lore.kernel.org/sashiko-outbox-221145@kernel.org
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261119122356.2134523-2-tiwai@suse.de
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/migrate_device.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ sound/core/pcm_native.c | 63 +++++++++++++++++++++++++++--------------
+ 1 file changed, 41 insertions(+), 22 deletions(-)
 
-diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-index 578a4419bb083..964549222ed7c 100644
---- a/mm/migrate_device.c
-+++ b/mm/migrate_device.c
-@@ -1289,10 +1289,18 @@ static void __migrate_device_pages(unsigned long *src_pfns,
- 			mapping = folio_mapping(folio);
+diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+index 31a6f2940454a..cc4b564f89a76 100644
+--- a/sound/core/pcm_native.c
++++ b/sound/core/pcm_native.c
+@@ -682,14 +682,20 @@ static int snd_pcm_hw_params_choose(struct snd_pcm_substream *pcm,
+ /* acquire buffer_mutex; if it's in r/w operation, return -EBUSY, otherwise
+  * block the further r/w operations
+  */
+-static int snd_pcm_buffer_access_lock(struct snd_pcm_runtime *runtime)
++static int __snd_pcm_buffer_access_lock(struct snd_pcm_runtime *runtime,
++					int depth)
+ {
+ 	if (!atomic_dec_unless_positive(&runtime->buffer_accessing))
+ 		return -EBUSY;
+-	mutex_lock(&runtime->buffer_mutex);
++	mutex_lock_nested(&runtime->buffer_mutex, depth);
+ 	return 0; /* keep buffer_mutex, unlocked by below */
+ }
  
- 			r = folio_migrate_mapping(mapping, newfolio, folio, extra_cnt);
--			if (r)
-+			if (r) {
- 				src_pfns[i+j] &= ~MIGRATE_PFN_MIGRATE;
--			else
--				folio_migrate_flags(newfolio, folio);
-+				continue;
-+			}
-+			folio_migrate_flags(newfolio, folio);
-+			/*
-+			 * A device can write to device memory without setting
-+			 * any dirty bit, so just consider folios that leave
-+			 * device memory dirty.
-+			 */
-+			if (folio_is_zone_device(folio))
-+				folio_mark_dirty(newfolio);
++static int snd_pcm_buffer_access_lock(struct snd_pcm_runtime *runtime)
++{
++	return __snd_pcm_buffer_access_lock(runtime, 0);
++}
++
+ /* release buffer_mutex and clear r/w access flag */
+ static void snd_pcm_buffer_access_unlock(struct snd_pcm_runtime *runtime)
+ {
+@@ -1225,26 +1231,38 @@ struct action_ops {
+  *  this functions is core for handling of linked stream
+  *  Note: the stream state might be changed also on failure
+  *  Note2: call with calling stream lock + link lock
++ *
++ * Locking:
++ *  When @stream_lock is false, it takes buffer-access lock for all substreams.
++ *  OTOH, when @stream_lock is true, takes substream lock except for the
++ *  target substream (that should have taken its lock before calling this).
+  */
+ static int snd_pcm_action_group(const struct action_ops *ops,
+ 				struct snd_pcm_substream *substream,
+ 				snd_pcm_state_t state,
+ 				bool stream_lock)
+ {
+-	struct snd_pcm_substream *s = NULL;
+-	struct snd_pcm_substream *s1;
+-	int res = 0, depth = 1;
++	struct snd_pcm_substream *s, *s1, *last;
++	int res = 0, depth;
+ 
++	/* the caller already holds the target stream lock at depth 0 */
++	depth = stream_lock ? 1 : 0;
++
++	last = NULL;
+ 	snd_pcm_group_for_each_entry(s, substream) {
+-		if (s != substream) {
+-			if (!stream_lock)
+-				mutex_lock_nested(&s->runtime->buffer_mutex, depth);
+-			else if (s->pcm->nonatomic)
++		if (!stream_lock) {
++			res = __snd_pcm_buffer_access_lock(s->runtime, depth);
++			if (res < 0)
++				goto _unlock;
++			depth++;
++		} else if (s != substream) {
++			if (s->pcm->nonatomic)
+ 				mutex_lock_nested(&s->self_group.mutex, depth);
+ 			else
+ 				spin_lock_nested(&s->self_group.lock, depth);
+ 			depth++;
  		}
- next:
- 		i += nr;
-
++		last = s;
+ 		res = ops->pre_action(s, state);
+ 		if (res < 0)
+ 			goto _unlock;
+@@ -1259,7 +1277,6 @@ static int snd_pcm_action_group(const struct action_ops *ops,
+ 					ops->undo_action(s1, state);
+ 				}
+ 			}
+-			s = NULL; /* unlock all */
+ 			goto _unlock;
+ 		}
+ 	}
+@@ -1267,17 +1284,19 @@ static int snd_pcm_action_group(const struct action_ops *ops,
+ 		ops->post_action(s, state);
+ 	}
+  _unlock:
++	if (!last)
++		return res;
+ 	/* unlock streams */
+-	snd_pcm_group_for_each_entry(s1, substream) {
+-		if (s1 != substream) {
+-			if (!stream_lock)
+-				mutex_unlock(&s1->runtime->buffer_mutex);
+-			else if (s1->pcm->nonatomic)
+-				mutex_unlock(&s1->self_group.mutex);
++	snd_pcm_group_for_each_entry(s, substream) {
++		if (!stream_lock) {
++			snd_pcm_buffer_access_unlock(s->runtime);
++		} else if (s != substream) {
++			if (s->pcm->nonatomic)
++				mutex_unlock(&s->self_group.mutex);
+ 			else
+-				spin_unlock(&s1->self_group.lock);
++				spin_unlock(&s->self_group.lock);
+ 		}
+-		if (s1 == s)	/* end */
++		if (s == last)	/* end */
+ 			break;
+ 	}
+ 	return res;
+@@ -1408,13 +1427,13 @@ static int snd_pcm_action_nonatomic(const struct action_ops *ops,
+ 
+ 	/* Guarantee the group members won't change during non-atomic action */
+ 	guard(rwsem_read)(&snd_pcm_link_rwsem);
++	if (snd_pcm_stream_linked(substream))
++		return snd_pcm_action_group(ops, substream, state, false);
++
+ 	res = snd_pcm_buffer_access_lock(substream->runtime);
+ 	if (res < 0)
+ 		return res;
+-	if (snd_pcm_stream_linked(substream))
+-		res = snd_pcm_action_group(ops, substream, state, false);
+-	else
+-		res = snd_pcm_action_single(ops, substream, state);
++	res = snd_pcm_action_single(ops, substream, state);
+ 	snd_pcm_buffer_access_unlock(substream->runtime);
+ 	return res;
+ }
 -- 
-2.56.1
+2.53.0
+
+
 
