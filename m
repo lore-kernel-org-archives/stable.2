@@ -1,86 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796362967;
-	b=FHLZEGR/6ehLjHdY9+IKWObFK7IVj/CigYj5mGFFKdIHe/T3XxqGbFzn14wWjPGvX6Db
-	 Jw9K7duzgN+3HE5WFwnEeseO9YCbEwlOQOvEKEGU5N4Uy6GlxTqng3e2pvKqGZ0BkNYQ1
-	 omXoPW9a6UxbXlNSGKC+rhuY3Mexapul5jYTj1vPiljFg1+n52xmZ3yeYIb//kDscDjWI
-	 TFyuJ6TccpnJiYXGpy0mYuBSYfZjyoiiXFINXTH+DuMMtdmBadNWzY+khezEaGb5O/ph2
-	 aA7ixI2Ve6mJvqk6bfLVpb5LjFcMLB+V0MXdbcZZVlSw68nxb3C3XLvJJ2Fk1vZKoYg==
+	t=1796363028;
+	b=m6eUfNTTI0KkVb2L+oqaXGVdbqPu/BaxyjhxlObvQGFy2AxKjCljkwnXksPzSsbJb63V
+	 oOysxmA5ZBgakcKgH1YdXHRHuAaq1kbzcr7ZsPOXVo9kVt1mFSrcTwNiA23B1Orlgu1vg
+	 YAJBzi1OF0WJZbywYe6YC82qd/cd9kgj1FcwFo84MLvGSzy4rFQczxqtIzgAX0RUDeJga
+	 +jo/5BvP3BOBcHWQx+RyiCEabrnxKGOc+3fdxD4eHlJ1hu3khmil7UI9Ysu6qmZYJsRME
+	 lnjEedMka6paCnoaqSD3qTEyRWDgQ0SxkB+yVcwD5FCZI1bcjXsYD+DVKAfqOgh9wvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796362967;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
-	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
-	bh=dbkfbcRLtN8elQQWaRNH/HFlrn1XlZWVjivQLQYG8KI=;
-	b=kF/2KF550hmNkuEnlAV7uuKM187Ut6CQWI4GmAfzSranyi3L0vz2DMLkmgglXADuvsiW
-	 rg2JTs7Tl07KGkO5oNRaMxWGJs6rQyvzXSgspz3KrLzzmdOm65snhsE+cQ/xTITkyAhAD
-	 oo0JTj4r+DTx76lMKz13T4SQy7qDe0riyDg+Dl6YGO7ap1FKTTuuAuTVkQV2zLDCZhcfb
-	 y+KAG5izxMo85r+kDt6sIhkPMGXgnzPW0DGYsc8X47ra6ESMc/MTVjATuwRjOaDnyN4hT
-	 GdBLbCxbNSadLZClH+S7lrGa1FPhYSluKEGoZRLqZj/eFTnZ0Sbmye9/mUylBKUz+fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363028;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ajCJPmm1Uh5AcYoCwIL/+TFErJUm0RYNseUhRGyF4OI=;
+	b=qYzp0iIdrt66hQvKCNNtIAq7R58DzSy8ehd/9O9oPGnzjlAhpBz6Am4Szmud1kErNEHL
+	 JRf6AE6GjpMq/cbQWYf9g1Fsu6zN+o3atnxhwcJgjs27q974nq6mefuN4IcQSJLK8EYA1
+	 d5VbE2E8oYW3bFgxe/EPVXTLbxS7KxQtw2cB/+l0vxc6QcseRkRjWpHMvLw7oNdDV1BJx
+	 T4TslvverNs56c6wsnXJTRO3vRGiSmuWN7dArPMrPa+Z6Ld87DSHG9KBss9pZ0SLOao9w
+	 DsV8kLE0p1uVRAKjuufeTMOItx4VYrorJ5iolThs8riES3W8cj04rGKaYWsS9hmasbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bBncqc5i;
-	arc=none smtp.remote-ip=74.125.227.132
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXEEAjde;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F1D4606A334
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 05:42:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F1D4606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B90606A332
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 05:43:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bBncqc5i
-Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f066a193bbso3503785ad.0
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 21:42:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796362966; x=1796967766; darn=vger.kernel.org;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=dbkfbcRLtN8elQQWaRNH/HFlrn1XlZWVjivQLQYG8KI=;
-        b=bBncqc5ieNCjP2+Bj08fRyy/L4WxZZWlq5G+mI6WxdwDkYfmy1O7NazFLtV4tpxLTn
-         wirMEsRrBOkmbbqPAK3acYhZlFPYnxMoBfX3Pr+t287kM1etxRi3to1CbYAOD5hS+pbR
-         QVcZ611L1RN3HG5VOENjwBnMHJtfjmm040xAuMnEOox9mswtw+xu/1Lw3AZKjrVRt9J9
-         jxIgc0oec/jECxyFTRnjTeoSC+hKuHsUF9MpyWwsSa9u+KM2eGk8mmDxMrq38SEYajII
-         BN1fZr8izJJg2WrjO4gCvFuzbNI73/Qwli98uAWoa9JNk07WungjsuS3kq7uH5UCW1fW
-         IYbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796362966; x=1796967766;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dbkfbcRLtN8elQQWaRNH/HFlrn1XlZWVjivQLQYG8KI=;
-        b=tgdrH4/Adga06MKaY+V+LCtJ9M4jNHFbHsKvDzyzkWyuwzNtq0CfdRJyqZssOhbAQI
-         zV06jzHnh2oerIQtGkqVerd/waSXKA9wHU5cFusaBdWIVtDsRgpFLD1BQXmT8wBe5WPz
-         D0JR0QRfkwUdd4GM/LY8UOpuUkQzgDjwYr/31nH9zq88z0iLJK0WqNV+CLPKdPaQWkZv
-         fLltMSDsiBh5dcjyLNgPSOzNdtfBvQ9yrF4YisGCmp6KtM0F4rXBZM8X6uZowosk90tQ
-         pL2hEOZKxfyH7C61p18Gc3SVZYAb/dVmCi7CEXBLss678Pi67vJvOnQDkUH75QwOVrx3
-         8dGA==
-X-Forwarded-Encrypted: i=1; AL+hErHhZn5SOHVGYCU6gJ27vvh3gKML8UqA1QYLjbl3p43NnLvJwU8tLxojZKWtuHl+9yBrtnR31Os=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/xSOL4Fl68N7a6vxwtdiQuZmxmpLlNr39gNMd4jobDzCziTP6o
-	Zh7hCuo9vYNg0BVMH0lba9ceK4FC2v1SFMb5unHZ85Oayw32HpkwgBFy
-X-Gm-Gg: AZFdTZfWX2YqI/auhnV+9fJ/USrFA57cWcBatSZN0TStlNIBkGOBaTLgKFBAQOH7lrn
-	hsQfOAlC28a5UEAgG/mQH8WyaeMZsaolJTHS9ugGSLkEWxeClUoBRIBL+kUofriJpMFHh6to6WW
-	+n/fOHIRfGdOGfdYzi0OdBKOhRSZTMjj4nSHZpn9+CXiQwQsHUiPMD4BWZPZ5q2K+lC545dGnjo
-	62hke13resXhdA80B/+3tvQa0WIs8K1wF98B1wB9K7JGgKapWebjWt1BtN1OZrZZ/8Ec8UpEZB3
-	bk5xIv05M8dgGT5wObmReM8Z7mcs5d6fx5WIUYKzuM4QPQaaxs++7X9fTAK/bxPbveRiG+rEEnN
-	y4hSU/YQiSTLKl6e0rIVzEg7JyBR68AlqDWk4+/FmgW4GhsAvcps0eKoPYqjVPezdQ02iNiu5vl
-	TR7WlB6L2Sf5hcCU8cNP0AjxaWwmeqT4XzuLPFtXOFdqUPWJ4lqhFJAWFaF9gMU5rP4OI8nMEmX
-	YTcVN3/H4GcO1/0mFQOGBzmjuLQG2czOvw2oTonvUas6Yi3K+y5ME7D9m7EaFL/QsffKjl0pjeP
-	kEeWN5HFmD8JAxgpvyBCzbBT0OU0fLkY/RXpPFE47GDPHBpOGaTtqdMAt97oyDC4IWbo/wKhCvu
-	Y87Eb31qIdmpemO/E/XfMAFyvouaIJ8qO9JYyMdz9I6FXTVdioURSM6aMjJrY6F2uQn1uws7Scz
-	O2UOk2iw0=
-X-Received: by 2002:a17:903:b0d:b0:2ef:e9df:2422 with SMTP id d9443c01a7336-2f1ba135b13mr7959365ad.16.1796362966210;
-        Thu, 03 Dec 2026 21:42:46 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78fac23sm5103865ad.18.2026.12.03.21.42.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 21:42:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXEEAjde
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D03341F0092C;
+	Fri,  4 Dec 2026 05:43:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796363027;
+	bh=ajCJPmm1Uh5AcYoCwIL/+TFErJUm0RYNseUhRGyF4OI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=XXEEAjdezfxhqGummkEFV/4n3z1U5t/dtgv0UnrGKuZpswDiRtzBte2Z7qtUjI7OU
+	 yoYFkEU7Gd/ImOCW23czc97KwiEUmuDs+sjaUIS39jeFvY/SiTW/1FRzoRcC40W7cW
+	 KcVpXfeOtSfgXOq8Z0UP+yBHqlz5Si0DLKpVYRVZiQ2hszsJZUrsf2uAwsqhR123EJ
+	 YZEO1PG39jt87JuQkjVO7NVx1j00jYf4CmD+blmdFreG3jbyfg+kcXeVyZ21mK1Wff
+	 1A448z+GwRPm3hGALavMOisyZ+1eUq4zfZ1Nzcz7TnRjTEWWLkASHWPqXDTqr0mZ+b
+	 H1hyoWmHBjjHQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
+	Adam Kim <adamkim@microsoft.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] smb: client: fix busy dentry on unmount from persistent handle reopen
+Date: Fri,  4 Dec 2026 00:43:45 -0500
+Message-ID: <20261204054323.2818012-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120201-worry-unopposed-16b7@gregkh>
+References: <2026120201-worry-unopposed-16b7@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,42 +60,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/3] kunit: fix filter attribute list parsing with a
- trailing comma
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Fri, 04 Dec 2026 16:27:45 +1100
-Message-Id: <179636206550.104445.10131957748933240133.b4-reply@b4>
-To: Miao Tianzhong <3514767322@qq.com>
-Cc: brendan.higgins@linux.dev, david@davidgow.net, 
- kunit-dev@googlegroups.com, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, raemoar63@gmail.com, 
- stable@vger.kernel.org
-In-Reply-To: <tencent_5C7E208CED5F5B5205B8CBB14C4DD113F805@qq.com>
-References: <cover.1796351229.git.3514767322@qq.com>
- <tencent_5C7E208CED5F5B5205B8CBB14C4DD113F805@qq.com>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
-Hi Tianzhong,
+From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 
-On Fri, 04 Dec 2026 10:57:20 +0800 Miao Tianzhong wrote:
+[ Upstream commit 340ca61e9d31c31403013dc9190550d615844828 ]
 
-> kunit.filter_attr= takes a comma separated list of attribute filters.
+During unmount, cifs_kill_sb() waits on cifs_sb->outstanding_rreq for
+in-flight netfs I/O requests and oplock breaks to complete before
+flushing serverclose_wq and fileinfo_put_wq.
 
-The parameter is kunit.filter=, same in the cover letter.
+While cifs_kill_sb() is waiting on outstanding_rreq, any cifsFileInfo
+referenced by an in-flight request (req->cfile) remains on
+tcon->openFileList. On a mount using persistent handles, if a reconnect
+runs on cifsiod_wq during this window, smb2_reconnect_server() calls
+cifs_reopen_persistent_handles(), which walks tcon->openFileList and
+takes a new reference on open_file via cifsFileInfo_get() to reopen the
+handle over the network:
 
-> Cc: stable@vger.kernel.org
+  Thread 1 (umount)      Thread 2 (cifsiod_wq)    Thread 3 (workers)
+  -----------------      ---------------------    ------------------
+  cifs_kill_sb()
+  wait(outstanding_rreq)
+    [blocks: rreq == 1]
+                         smb2_reconnect_server()
+                         cifs_reopen_persistent_handles()
+                           finds open_file on list
+                           cifsFileInfo_get(open_file)
+                           [cfile->count: 1 -> 2]
+                           cifs_reopen_file()
+                                                  cifs_free_request()
+                                                    cifsFileInfo_put()
+                                                    [cfile->count: 2 -> 1]
+                                                    dec(outstanding_rreq)
+    [wakes: rreq == 0]
+  flush(serverclose_wq)
+  flush(fileinfo_put_wq)
+  kill_anon_super(sb)
+    -> generic_shutdown_super()
+       BUG: Dentry still in use (1)
+       VFS: Busy inodes after unmount!
 
-Applying the same filter twice gives the same result, so this probably
-doesn't need stable.
+Fix this by incrementing cifs_sb->outstanding_rreq when
+cifs_reopen_persistent_handles() takes a reference on open_file and
+decrementing it after cifsFileInfo_put(open_file), so wait_var_event()
+in cifs_kill_sb() waits for any in-progress persistent handle reopen to
+finish and queue its final put before draining fileinfo_put_wq.
 
-> +		else
-> +			input = NULL;
+Fixes: 340cea84f691 ("cifs: open files should not hold ref on superblock")
+Cc: stable@vger.kernel.org
+Reported-by: Adam Kim <adamkim@microsoft.com>
+Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ sashal: Replaced the 6.6 outstanding_aio counter and CIFS_SB(dentry->d_sb) for upstream's outstanding_rreq and CIFS_SB(dentry), and kept the older void-returning cifs_reopen_file() without the bound/nowait flags. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ fs/smb/client/file.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-kunit_filter_suites() keeps parsing after an error, so kunit.filter=speed,=
-now passes NULL to kunit_next_attr_filter() and panics. It returned -EINVAL
-before. Maybe stop that loop on the first error?
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index 6fb4578eb0e0b..0653b852d6580 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -1303,6 +1303,7 @@ void
+ cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
+ {
+ 	struct cifsFileInfo *open_file, *tmp;
++	struct cifs_sb_info *cifs_sb;
+ 	struct list_head tmp_list;
+ 
+ 	if (!tcon->use_persistent || !tcon->need_reopen_files)
+@@ -1318,16 +1319,21 @@ cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
+ 	list_for_each_entry(open_file, &tcon->openFileList, tlist) {
+ 		if (!open_file->invalidHandle)
+ 			continue;
++		cifs_sb = CIFS_SB(open_file->dentry->d_sb);
+ 		cifsFileInfo_get(open_file);
++		atomic_inc(&cifs_sb->outstanding_aio);
+ 		list_add_tail(&open_file->rlist, &tmp_list);
+ 	}
+ 	spin_unlock(&tcon->open_file_lock);
+ 
+ 	list_for_each_entry_safe(open_file, tmp, &tmp_list, rlist) {
++		cifs_sb = CIFS_SB(open_file->dentry->d_sb);
+ 		if (cifs_reopen_file(open_file, false /* do not flush */))
+ 			tcon->need_reopen_files = true;
+ 		list_del_init(&open_file->rlist);
+ 		cifsFileInfo_put(open_file);
++		if (atomic_dec_and_test(&cifs_sb->outstanding_aio))
++			wake_up_var(&cifs_sb->outstanding_aio);
+ 	}
+ }
+ 
+-- 
+2.53.0
 
-Thanks,
-Aveline Noir
