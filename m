@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388108;
-	b=zKmjtxViVtsySKtid4V5lwUbrP+L0VDWfFfpWRcU025nngzWJ79mxmAR0NOIglAnbO0a
-	 AOvD78UQW429rkEX8Xp+d2BPcrawrq+qvAiwdtCnDuBCYNv56gL/zFwRsTqe0sYaPvZCJ
-	 C8NAZ47WFpdyUa3KWaoIVZa8VB9Q3LeFTbLtVfTDAihqJV4HRNSXStmLjisTM5MpqqPV9
-	 JSAlkjEkrHl3mydwvQYVhvpUDrBq1nqIE7P7yw4PuOyGFNu82yYTEHUoQp0apJURZYu5Q
-	 9JZ5yhDmGdrqFo9z7+wGSJaQtwH5iG1wD9lm86C3g3UAavhsZfnNjHeEOcCpGFrB9OQ==
+	t=1796388115;
+	b=ls2letCkf/RUdgaxupZzmvloMD9v7RSBn+VyLP6ZqrjSSyOtI46zeBDTqJVkJlIWvKnr
+	 PCw0Imy7xwYMVCsLb5iOIrE/IQmLfUHxICZKVJBlptHySUCRCYKPHIgPkoG+DRfFn9Qzp
+	 tSBt4Ae7gyBAK4tNysyQdzRjIYWXH9f5eMDGt7/OFZd+fZXQpGHI55z0T/wqpwu/3Xx/J
+	 fVfZpi4iDGcaZVLwpbwEHNDKbwXAyFHDeEwOLtxWn3hxfkxTLlrWfGGdK8lB9j6qRzhwu
+	 hYg6XAxepvXBJOwIBQNxdxMlKGe28UnYSWygVL0vykzrADOMu49PcKY6hpOelo/AvOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388108;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=h8hvPj34rQwVSAH2TieJ1/EkqkqOKq1JqHnD9T7jLsI=;
-	b=fKL2uDAv5d7iGp5O52xIdxI1bnYRbr5JsPFJRs1ZsD76ENgdYwiXaZtYlQsT6GkeOCv0
-	 BVEBMF8nVjrchKcfJ/lXm2XWT2yEtQzF48q09pw2H2NOh/l5o+42dklE7xf3rshvvIxEi
-	 RFSqkLiD3jT8teXjR8E09XM7T4iunC49bewa5yKg3q2urKHk5nJ944O6vXTqKRWLlEA1D
-	 23dATeqKlLwhlPvE6TKJtDU5Q0HLf4s9zGsVgaDO95mHWygcua5A0VIY7QFZgFoiVwMr8
-	 rnFiujHZOEt99JXNf4J1dLAOggyOD6rldi/MDV7RQ0eSgPlpxgUMVrdchTogrOUoNBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388115;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4zhNEAoaxllaCDyrvOREze4+tnBih++v2xsVkcPO+FA=;
+	b=AvxA18LlaA+M0jYne5gVgGuMiN1VsV2hMmD8DtWEBhfBVhxhky2mcsh3mG01myxzOPs8
+	 EgY6eiuWiHP9F9VtwbU0W5S3af9Sap6pz0kbpwdz2vZ2XS2KGBzNYWrVllLzAvjG6iIv0
+	 HCbfaFY4/6MIqHDh94TIDvxD5jz0KnTVeJB7vXzf9XvfiWlhYAQw3HUNBItoQ3SoDLfkr
+	 7DGwIa4c3cwAlmLpT05s0EK9zu8HqoqrvSK6kaLGciQLtBlsy0ZBqgP5nXLhc4koEHGdY
+	 0dB77ak4IjMW1qJGM1PqWCDqLX4lysuGRGqqg5bcsqStuyTfM+uy9QSCELZ26aBCiTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdhTE+KS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CRQPjywY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C23606A322;
-	Fri,  4 Dec 2026 12:41:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CFD0606A322;
+	Fri,  4 Dec 2026 12:41:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdhTE+KS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21BC41F000C2;
-	Fri,  4 Dec 2026 12:41:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388107;
-	bh=h8hvPj34rQwVSAH2TieJ1/EkqkqOKq1JqHnD9T7jLsI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PdhTE+KSmXKwuuJ0iSk6CQOTA692vDMK6dNc+flCf7jPuNzumizGr91CZbWSNRQpd
-	 A4WQQ+5yUw7vrA03aw1JNuDmQqeqr9KZYEpVnTsmfsO9YhGuabpPGCr7XSFkVHE9kE
-	 /mlzAFjO8/HEUFOJ0MHCpX3UA0ZBGkIEQDedEEdsnXzoQy/GCQfhUcV3GUMzEZ1hC+
-	 duQf7DSoX9QlHCIOIAGoDdxFkzvTl6zK+04nnGaJdQGJUgHq6cj7gbRK+/yfkztfBB
-	 hQmRRDqF56nwmL+sCg3BC+Bhj7/9K0UbIDC1jy4pmTshdx9ZKOHS6yIPbyt5Vk9CeN
-	 QVphtHwFViNpw==
-Date: Fri, 4 Dec 2026 13:41:45 +0100
-From: Thierry Reding <thierry.reding@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: Prashant Gaikwad <pgaikwad@nvidia.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	Rosen Penev <rosenp@gmail.com>, linux-clk@vger.kernel.org, linux-tegra@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 02/10] clk: tegra: bpmp: Drop manual clock unregister on
- provider failure
-Message-ID: <axK0ZvI1fnH-XuBL@orome>
-References: <20261127192620.3443537-1-lee@kernel.org>
- <20261127192620.3443537-3-lee@kernel.org>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CRQPjywY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C7C41F000CE;
+	Fri,  4 Dec 2026 12:41:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796388114;
+	bh=4zhNEAoaxllaCDyrvOREze4+tnBih++v2xsVkcPO+FA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=CRQPjywYL1y+RucUNO8S48P+B5IiWt9WT3rlG4IVI09aYMrB7urZAyBhHNKG5o58T
+	 hcTRuya8dG+MHzPZeNNsAsmMsb1whljAHq13qToSaVdvj1+K3IGqPq/d3UtoPY5jUx
+	 5cFp+1ewpWNR/MvJgUbu7tCiCoDRhaqEYCxc6caI=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Josef Bacik <josef@toxicpanda.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0452/1059] blk-mq: exit the hctxs of a queue under tag_list_lock
+Date: Fri,  4 Dec 2026 18:59:43 +0900
+Message-ID: <20261204100655.999021231@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,64 +62,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="tq5txyq53vylukww"
-Content-Disposition: inline
-In-Reply-To: <20261127192620.3443537-3-lee@kernel.org>
+Content-Transfer-Encoding: 8bit
+
+6.1-stable review patch.  If anyone has any objections, please let me know.
+
+------------------
+
+From: Josef Bacik <josef@toxicpanda.com>
+
+[ Upstream commit 89a2381482d8ff8e4fe0b7d32797bb4f77503b89 ]
+
+blk_mq_update_nr_hw_queues() exits and replaces the hctxs of every queue
+on set->tag_list under tag_list_lock. blk_mq_exit_queue() exits its
+hctxs without the lock and only then takes the queue off the list, so an
+update running at the same time exits them again and sets up new ones
+that nobody exits. del_gendisk() is kept away by update_nr_hwq_lock,
+disk_release() of a never added disk and blk_mq_destroy_queue() are not,
+and nvme_alloc_ns() drops such a disk when it finds the queues frozen by
+a reset.
+
+Hold tag_list_lock for both steps.
+
+Fixes: 630ef623ed26 ("blk-mq: Swap two calls in blk_mq_exit_queue()")
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261028164415.1262013-38-axboe@kernel.dk
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ sashal: Adapted the context to the older tree's plain list_del() and trailing INIT_LIST_HEAD() in blk_mq_del_queue_tag_set(), which has no RCU conversion. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ block/blk-mq.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index a918e1188f233..933ce75f4b965 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -4057,7 +4057,8 @@ static void blk_mq_del_queue_tag_set(struct request_queue *q)
+ {
+ 	struct blk_mq_tag_set *set = q->tag_set;
+ 
+-	mutex_lock(&set->tag_list_lock);
++	lockdep_assert_held(&set->tag_list_lock);
++
+ 	list_del(&q->tag_set_list);
+ 	if (list_is_singular(&set->tag_list)) {
+ 		/* just transitioned to unshared */
+@@ -4065,7 +4066,6 @@ static void blk_mq_del_queue_tag_set(struct request_queue *q)
+ 		/* update existing queue */
+ 		blk_mq_update_tag_set_shared(set, false);
+ 	}
+-	mutex_unlock(&set->tag_list_lock);
+ 	INIT_LIST_HEAD(&q->tag_set_list);
+ }
+ 
+@@ -4395,10 +4395,16 @@ void blk_mq_exit_queue(struct request_queue *q)
+ {
+ 	struct blk_mq_tag_set *set = q->tag_set;
+ 
++	/*
++	 * As long as the queue is on set->tag_list, its hctxs belong to
++	 * blk_mq_update_nr_hw_queues() as well, which exits and replaces them.
++	 */
++	mutex_lock(&set->tag_list_lock);
+ 	/* Checks hctx->flags & BLK_MQ_F_TAG_QUEUE_SHARED. */
+ 	blk_mq_exit_hw_queues(q, set, set->nr_hw_queues);
+ 	/* May clear BLK_MQ_F_TAG_QUEUE_SHARED in hctx->flags. */
+ 	blk_mq_del_queue_tag_set(q);
++	mutex_unlock(&set->tag_list_lock);
+ }
+ 
+ static int __blk_mq_alloc_rq_maps(struct blk_mq_tag_set *set)
+-- 
+2.53.0
 
 
---tq5txyq53vylukww
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 02/10] clk: tegra: bpmp: Drop manual clock unregister on
- provider failure
-MIME-Version: 1.0
 
-On Fri, Nov 27, 2026 at 07:25:26PM +0000, Lee Jones wrote:
-> tegra_bpmp_clk_register() registers every clock with
-> devm_clk_hw_register(), and tegra_bpmp_register_clocks_one() records
-> ERR_PTR values in bpmp->clocks[i] whenever an individual clock fails to
-> register.  If of_clk_add_hw_provider() fails,
-> tegra_bpmp_unregister_clocks() unconditionally dereferences
-> bpmp->clocks[i] and calls clk_hw_unregister(), crashing on any error
-> pointer and double-unregistering clocks when devres subsequently unwinds
-> on probe failure.
->=20
-> Remove tegra_bpmp_unregister_clocks() and rely on devres to unregister
-> the clocks cleanly.
->=20
-> Fixes: ca6f2796eef7 ("clk: tegra: Add BPMP clock driver")
-
-Not sure it's really worth porting this back to 10 years worth of stable
-trees since there's not been a single report of this ever happening. But
-it's also not a very big patch, so might as well leave it here.
-
-Brian, do you want me to take this via the Tegra tree? I already have
-that "clk: tegra: bpmp: Do not cache the EMC clock rate" patch in that
-tree, and while I don't think it's going to cause any conflicts, seems
-reasonable to keep them all together.
-
-Thierry
-
---tq5txyq53vylukww
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEiOrDCAFJzPfAjcif3SOs138+s6EFAmsStQYACgkQ3SOs138+
-s6Gi4RAAtBBpntiyVZ6FVA12ENm4DpCGrvWWhMTDVYVAFO6Gwz0GbX/zP4OjJ0Ue
-VB934jbqLvy+32n9J2LDve5xI6S/nTQrE4XpdCJhURMxaOqAEYmBvPhaC4t/MVpm
-DAHpgmKZGMGzahhisKFB7kzK5T7J5nLi/GHNimP2l/5Nhw/A29fscgF+iV+ypE9K
-QF5VKgSrOQJG+Z1CC9p20ZzWJKDcZpwky6slu42OsA1Lo2aCaVE+rEnPz0O4l3F+
-MW829TtdJfuCdRtV9ps2lqe0JLd3LEY9ZnogaEo3U8WeSA22P2SRb1QGyChit55c
-lwW9SCEKiXx8zjtP9SG2wmF1UEvOX47UquQ9N1wOO5D5pMsY5mbzEsgoqBI/+hLP
-bZbDYv/NAVBhImfne/hYwZqYETdH3sGWcULfalwuktqvpXlKJvuNoZN+Tlt5JAfT
-JkSLBW0//V59qJPcvbPof1/77JnHWwYJwfJxSeYx+OjD8HEHYhfcdfXXSoP8lJek
-mYLx302ynS3NxZwotV2Dzu7/gD1WCCU2ROep29ZWXX31H3YBg+KNEUKlOCzIFldE
-UqLZjQFhP8HmGS247iS1y+2pqQ2IBeqiASyHTSx6/E0WMWmPA8H7Oy7AxKuxCff2
-iwjWbq3W5mZMsOiClYUoEX0TJI3Ypgsg4h8156t3yJfc80EjtX0=
-=EJQH
------END PGP SIGNATURE-----
-
---tq5txyq53vylukww--
