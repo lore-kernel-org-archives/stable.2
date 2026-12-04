@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387740;
-	b=T9LrJc5Sn7Q3ESEF9Q1pORpGQ/zNBGqDPDuOg1Se2eMMADrM/J0MdrPTJNsbIvOMaf5C
-	 dodtV6LgHGqWJ1r1jGb0PWaT+0yQmnHPE84WTDJdzrAaGbiFSGKdzy7CkMLfcLats+RMa
-	 yQereeT6Nprw90OLf9HktLos+6L05J9C01NQ10nWDm405oUdLlOm9zYR66+7UddnNCE6m
-	 oZNeleiLWBkFVX2Y1mFbYlHWrT3JplM4ScABtQGur9lwWBvg6mzX6Da43jAT41/Hp2Hc3
-	 iJNpq9g8tAimVNjFPmrVv6zZCX2o+nUtSg7SmtesTQPzhm9nTvYMy32DjPV2Q6KSj5Q==
+	t=1796387742;
+	b=cHvNtyskIZH2hR3EGQGNM/caUXrPhNnKjl5PZ/RQkaYaTqnCF5jKPlRJf4HIiFWnehLd
+	 FDQXAhYYtJulbW5CHCAYNhEjuX8NAMol8/f2aWHRnF1fanfOiqmQwnLwsRPbJqcEZEAQc
+	 EhiAA5/si9WcoH3sqr0OV10I5hEjHARidYAWsZnUimJgFLVIMEguMLKyc3DuPtWr2Ku/i
+	 RuF2l0MpzzpskK0qoe0/fk4Rz8uDfXxpU6R50+7Fc/EqStIykFkOVj6qNgQteeyPeF14M
+	 3TmsjfVCJhq2O7u66Rb0/B/uj7vF3uTZ77yxPIyrrTNWfqjj86DKZVkKoo7UncpwU1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387740;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1oQHRbr8mHaQVcHupecWHZ8055ijmncvQFsf41qx9mo=;
-	b=1kJLnNb12WBCrjXz3omVmYgzlCp1jdVGZY0RWstb0QZs0OVWXD84uV4/GG8SVVZTTrUr
-	 F6J9ykZpOGx9tgcukMBfDmsW3LCI/JfhJ6HQ3PoTbEkE8An1VgEsFZqEQ3xP1Mhfi+ml2
-	 0NLD4VXIHyWczkBtFTSWgOh0IP1+v9NcpUcvG3W07kTNba4Da1DQ5Hy35b5R0HK1yXihO
-	 gl14UPhmuWCAboanIXysGpdyxWjhDKwW7BtwdHDdIiXuDye3J6cHvAxKIt7Q/0ied1KeR
-	 x76buVTpCwX4d80696xezObg4lNweGy/B6HeXLKtbdec6FYhsE4IvltC8APmtITAz9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387742;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SSPEdrliO/cTKpAX5TZgbG5HEg7YR8rCyGu56IlbV6A=;
+	b=w7gwZaco0/ecqY9iPFzSB5zC91Te6qISDFHRG5hXZOxWF8uHV7xR5TJcpQaAkqgXaw4t
+	 qDvYSUm5ZcMAATP6fPhE2KRlZMIP7YVuQVFYvTfOkpI3WIiTK9F1DhqXA+d1YU5O93Cy/
+	 GkKlu6BWwDMoRVEOp5oa6oyyMr2DlVfkY8b5dcrGDq8bYYI/o6DrILtoIHPE1j4Qizbt+
+	 Nf/ZnzotBJKslijmrvm140QIbIOJtZ7efAIEirQOoIiizkwNVhbtPfhAPh6hTUfdKs3Rf
+	 46KY4jBPm6iRMZ0gan6V94WT9ADJv1TpPEMBoL+T/vkVS7i2FOUFws/hXQFhDncxo0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SjKO7HIA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FD/h3EIe";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 167CA606A330;
-	Fri,  4 Dec 2026 12:35:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FA4E606A32D
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:35:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SjKO7HIA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DF671F0092C;
-	Fri,  4 Dec 2026 12:35:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387739;
-	bh=1oQHRbr8mHaQVcHupecWHZ8055ijmncvQFsf41qx9mo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SjKO7HIA7MUowMWnHzTlw7kl6C30lSA+Klwfrziy9NeWkTkMfGdmCi29SjelIhKDc
-	 u5IEhZHhnJQA4uFpKhz2rp1+0Id+cyy55jU7XO7tuh+iD0WKEcdMcXi39ZPSPOO9T9
-	 seNl77cQaJ9t9l7/HgoFws5wodBl/2k0WR2d29ls=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	kernel test robot <lkp@intel.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0371/1059] dmaengine: ste_dma40: Preserve the LCPA I/O address space
-Date: Fri,  4 Dec 2026 18:58:22 +0900
-Message-ID: <20261204100653.893726946@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
-References: <20261204100643.980430235@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FD/h3EIe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CAF71F00937
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:35:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796387742;
+	bh=SSPEdrliO/cTKpAX5TZgbG5HEg7YR8rCyGu56IlbV6A=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=FD/h3EIe3TyAF6xMLtrtczwx4cmUPrOWEKmcdC+Czgm0MgfC5MKgeEyyyPTHRGbuY
+	 ltb4Ed51Ee+h27V50eR4ZTNS2NnIhi3zAcvJ0+tH2y3We44CmnrrAu4szTPw4pnO0M
+	 2GnEemGpviqMjoK0CWPSDw/hSFQ5ddCpVoOEOBYBRMRbbTOug+sM1r5kB65G0M/UGI
+	 pGDpwo+IBcI7mzkT5K4GaUJ7EO6r2ALLRaBjN5msd9rTRH93d2evdgFry/oa+/lc8J
+	 S8G2DQNhdU5KA1p8SNMTuYX0zYIDaDi9oFBihy+8g2kVnf48dxHEDLn/3E3MjGgzC3
+	 kjuiZeJXubxGQ==
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so865205a12.0
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 04:35:42 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE0wlsq6CsXFFgzry8QhL/4AFhPttg1HsL7vVJaBlKvJoPP3uUSzvOoSIROZZnIDp8mlOH+P9c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9+DCIjalmhpyaf9P5s/SdXHlDgeLuNYDq16ysxr6oRfQuEmKXs
+	nhSX96V0C5BgaZgTmJQ2bWTzYctJF7Y/lg8G/mmnfTtlQ9ZkEV8is56+xvXTlZK+Ge88pX+EIFJ
+	ctDVCgq6nc7i2+F2UBBHOWUVqop3B8Tw=
+X-Received: by 2002:a05:6402:4501:b0:6b3:baae:fd29 with SMTP id
+ 4fb4d7f45d1cf-6bcc1837ac9mr1319531a12.23.1796387741025; Fri, 04 Dec 2026
+ 04:35:41 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,97 +59,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261203-fix-k2-ksmbd-get-file-ids-bound-v2-1-72f188fdf1cd@tuta.io>
+In-Reply-To: <20261203-fix-k2-ksmbd-get-file-ids-bound-v2-1-72f188fdf1cd@tuta.io>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Fri, 4 Dec 2026 21:35:27 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9gtHoiF8d0sv9LX1gvZz=4ocsYus7m9wrKoyJpuSa+Jg@mail.gmail.com>
+X-Gm-Features: Aa3M54pcwvtb3Bv8TgXKk33KVMPJkOQ37UQvS8PJ8kdGE4Z7M_tvwubwJ2ZNb8M
+Message-ID: <CAKYAXd9gtHoiF8d0sv9LX1gvZz=4ocsYus7m9wrKoyJpuSa+Jg@mail.gmail.com>
+Subject: Re: [PATCH v2] ksmbd: bound the FileId reads of an unvalidated
+ compound request
+To: bobmcd@tuta.io
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, Steve French <stfrench@microsoft.com>, 
+	Ian Bridges <icb@fastmail.org>, linux-cifs@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
-
-------------------
-
-From: Linus Walleij <linusw@kernel.org>
-
-[ Upstream commit 42c31fec1ca76b8b5f7759def122d418dff2cd4b ]
-
-The LCPA area is mapped with devm_ioremap(), but lcpa_base and the
-per-channel lcpa pointer lack __iomem annotations. This loses the I/O
-address space and makes sparse warn when d40_current_addr() assigns
-LCPA register addresses to its __iomem pointers.
-
-Annotate both pointers and the LCPA argument of d40_log_lli_lcpa_write()
-to preserve the I/O address space from the mapping to the register
-accessors. This also fixes the existing LCPA read and write warnings
-without changing the generated code.
-
-Fixes: c80edceff29e ("dmaengine: ste_dma40: Fix cyclic transfer residue")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/202610090216.pjMRxhRL-lkp@intel.com/
-Assisted-by: LLM
-Signed-off-by: Linus Walleij <linusw@kernel.org>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20261010-dma40-smatch-fix-v1-1-26ca10043957@kernel.org
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/dma/ste_dma40.c    | 4 ++--
- drivers/dma/ste_dma40_ll.c | 8 ++++----
- drivers/dma/ste_dma40_ll.h | 2 +-
- 3 files changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/dma/ste_dma40.c b/drivers/dma/ste_dma40.c
-index 9276ac7f63eb4..430270287dcba 100644
---- a/drivers/dma/ste_dma40.c
-+++ b/drivers/dma/ste_dma40.c
-@@ -497,7 +497,7 @@ struct d40_chan {
- 	u32				 src_def_cfg;
- 	u32				 dst_def_cfg;
- 	struct d40_def_lcsp		 log_def;
--	struct d40_log_lli_full		*lcpa;
-+	struct d40_log_lli_full __iomem	*lcpa;
- 	/* Runtime reconfiguration */
- 	dma_addr_t			runtime_addr;
- 	enum dma_transfer_direction	runtime_direction;
-@@ -610,7 +610,7 @@ struct d40_base {
- 	/* Physical half channels */
- 	struct d40_phy_res		 *phy_res;
- 	struct d40_lcla_pool		  lcla_pool;
--	void				 *lcpa_base;
-+	void __iomem			 *lcpa_base;
- 	dma_addr_t			  phy_lcpa;
- 	resource_size_t			  lcpa_size;
- 	struct kmem_cache		 *desc_slab;
-diff --git a/drivers/dma/ste_dma40_ll.c b/drivers/dma/ste_dma40_ll.c
-index b5287c661eb7a..862ff5996b8ff 100644
---- a/drivers/dma/ste_dma40_ll.c
-+++ b/drivers/dma/ste_dma40_ll.c
-@@ -332,10 +332,10 @@ static void d40_log_lli_link(struct d40_log_lli *lli_dst,
- 		(dlos << D40_MEM_LCSP1_SLOS_POS);
- }
- 
--void d40_log_lli_lcpa_write(struct d40_log_lli_full *lcpa,
--			   struct d40_log_lli *lli_dst,
--			   struct d40_log_lli *lli_src,
--			   int next, unsigned int flags)
-+void d40_log_lli_lcpa_write(struct d40_log_lli_full __iomem *lcpa,
-+			    struct d40_log_lli *lli_dst,
-+			    struct d40_log_lli *lli_src,
-+			    int next, unsigned int flags)
- {
- 	d40_log_lli_link(lli_dst, lli_src, next, flags);
- 
-diff --git a/drivers/dma/ste_dma40_ll.h b/drivers/dma/ste_dma40_ll.h
-index b04c4e92b4ed0..171249527fde2 100644
---- a/drivers/dma/ste_dma40_ll.h
-+++ b/drivers/dma/ste_dma40_ll.h
-@@ -455,7 +455,7 @@ int d40_log_sg_to_lli(struct scatterlist *sg,
- 		      u32 lcsp13, /* src or dst*/
- 		      u32 data_width1, u32 data_width2);
- 
--void d40_log_lli_lcpa_write(struct d40_log_lli_full *lcpa,
-+void d40_log_lli_lcpa_write(struct d40_log_lli_full __iomem *lcpa,
- 			    struct d40_log_lli *lli_dst,
- 			    struct d40_log_lli *lli_src,
- 			    int next, unsigned int flags);
--- 
-2.53.0
-
-
-
+On Thu, Dec 3, 2026 at 11:12=E2=80=AFPM Yashvardhan Saraf via B4 Relay
+<devnull+bobmcd.tuta.io@kernel.org> wrote:
+>
+> From: Yashvardhan Saraf <bobmcd@tuta.io>
+>
+> init_chained_smb2_rsp() calls smb2_get_file_ids() on the request that was
+> just processed to find the FileId to inherit into the next request of a
+> related compound. The function reads the CtlCode of an IOCTL, the
+> StructureSize of an oplock break and the 16-byte FileId at a per-command
+> offset up to 104 bytes from the start of the SMB2 header, without checkin=
+g
+> that this many bytes are part of the message.
+>
+> For a request that went through ksmbd_verify_smb_message() that is
+> implied by the size validation. But __process_request() returns
+> SERVER_HANDLER_CONTINUE when check_conn_state() fires, before the
+> validation, and the compound is then still chained by
+> is_chained_smb2_message(), which only checks that the next 64-byte
+> header fits. An element that is, say, a QUERY_INFO with a small
+> NextCommand is then only guaranteed to contain its 64-byte header, and
+> the FileId is read up to 38 bytes past the end of the request buffer
+> (a heap or vmalloc object of the PDU size plus one byte). The value is
+> only stored in work->compound_fid and never returned to the client, so
+> this is an out-of-bounds read, not an information leak, and it needs the
+> connection state to change while the compound is being processed.
+>
+> Pass the length of the current compound element to smb2_get_file_ids()
+> and return false when the fields it needs are not inside it. Both
+> callers use smb2_current_req_len(), moved above smb2_get_file_ids() for
+> this, which takes the length from NextCommand, or from the end of the
+> message for the last element. Both callers have already checked that
+> NextCommand against the PDU length. Requests that passed validation are
+> unaffected, since their fixed size covers the FileId.
+>
+> This issue was found by manual code review with the help of an AI coding
+> assistant (Claude Opus 5.5), which also drafted this patch. It has been
+> compile-tested with W=3D1 on x86_64 allmodconfig on top of
+> ksmbd-for-next. I have not runtime-tested it myself and no reproducer was
+> built: the connection state has to flip inside a window of a few
+> microseconds.
+>
+> Fixes: 318cd7461a7f ("ksmbd: inherit FileIds in related compound requests=
+")
+> Fixes: 3f67e624e591 ("ksmbd: propagate failed command status in related c=
+ompounds")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yashvardhan Saraf <bobmcd@tuta.io>
+Applied it to #ksmbd-for-next.
+Thanks!
