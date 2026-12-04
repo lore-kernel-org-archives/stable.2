@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796349312;
-	b=s2MAwlEg6Ve7zmS9EogCUjqROSX7cTmR3KYCZkef42yqk4I110tAfo6oOrqfuQmfY+V7
-	 StZREwiHwoN+eqbRdp7cAYOHKANaV9n8JoP8N2vP8wKNrghjqqK1a7w8fk5f4K5v8hd2O
-	 W6p0xR+w/5+6sReW8ob5Xmus1madHGYn/H0IMpoxiGTPvFoibQIQdwqaPERo4C2qJAuxx
-	 rXaPbX+oN9JxzvLbB2iljZltFOwKv3mtVP6z6QoXqjXnDiWcXy3vyVWOuUVpoc/PDD3gU
-	 cnuMVHRq1e+KqalzNkX3DUIW0txF3f5/TQ34YrFKYvZzgBp5T0004A7bPOuV5B4EH9w==
+	t=1796349538;
+	b=FWOs83UJ8mIe79RYmKgpCu04970irchfSiXxu169jRwcgzkwgJwuaJxv8oZHmAqhGR4j
+	 uiMLx7rHIsD3Tj8uFdIb0m6DIL0r5WbhQ47P/ZEWAWi1eK7s/ereZeRFEh3UKfFODbXjI
+	 uIIgrT7eHAS6MXfPfGzf7UTNS6r+9YRyAlJviWxZZjkuprUIn1LKSux1LFBHUWum2+HX4
+	 54rBZ0TDtk/TDr+/j2NKjU16j1Yecny4wfAZkYPGwzHMq/Qgy3Me70SwcV6GPHII4f1iM
+	 MGfPz/pMiThwie7LDnGXM0CvWBXRy1JQKF+2Q4PH9Tf06bbSf1bIpnj/geARPpMv1nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796349312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796349538;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=P4FxDFyed53RXP/gD6ch5lnFSKa0crtDzS2ECu9bpuk=;
-	b=hXhAfRVryWMvwtI4NdoHUtv30ixgj6/7+MLyU1MQ32jfXrIDUaNpWNDrdT7U5bzQyCC5
-	 reQp7TLxXUMF37RdE0CL0Mn6oe14fneJJfn/QrM8CT3U8sf9GonkmEL2AJVOAZXKJ7BZa
-	 Mq0sJYIJxfXJ+3MpuBvEiB1ofo3EaozrcUA00nhKxOwoBJ5hJrU9dtChEvMPbvDQd9bQk
-	 hm3RFPjieECp2YqRxwPbFdEPyfOHsE101au4WnUW9/8bb15L55BSCz61U1occFFpKSkka
-	 1U84rf/v3WXF2iMMQ7KbHSOJ9FIP7NvYcXkAV2EWqxcde7zD1WDuI0v4hRtvm2+dVcw==
+	bh=rd2bOFBU/ejFk+AnG/X0/SUw3Tput9BW5h4WtBFaZN0=;
+	b=gymSqI6hVuw9dRloqrPk1kTpWum5DuOyM8C0x7GiHr6o9mk2m6ylxjzyA9SuTqYpHj0u
+	 7Giy9sQWqCP8dHQN2Jz6Pg/uSLjlddtcP7cssZDBir7+vXaFMO0g91DFvLKUXxC/fpoV7
+	 UaRrDBgRZdzPovPUdAiDoNcd7WHuiTN5kKtdCbC+oCvb+gQoUzzTrWu5wMdMJiAuGmvz7
+	 BxdjgqFXPuiSXa5nesvmib9C/OwMlIaWj/f9zvh3r0HKz0Y7BI2BoAhUqg/HwKT9PMCDi
+	 6wrZ49L+Y/QMxZavWl55QULKgKmvcbUbxZEgr3m+qdOc+u1/Iivxn2xsKkAvI6i+XJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fny9StK4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ampihdIB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB703606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:55:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E89606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:58:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fny9StK4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02D241F000C2;
-	Fri,  4 Dec 2026 01:55:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ampihdIB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF3451F000CE;
+	Fri,  4 Dec 2026 01:58:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796349312;
-	bh=P4FxDFyed53RXP/gD6ch5lnFSKa0crtDzS2ECu9bpuk=;
+	s=k20260515; t=1796349537;
+	bh=rd2bOFBU/ejFk+AnG/X0/SUw3Tput9BW5h4WtBFaZN0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fny9StK4R/QgOagCllup8NJbd10Qt21jAboHlafdGzprm9jm8v20IGXLjB/FqKd/w
-	 5yHigGZN7/t/mv43BinvHyF+9FFeRrCOpQN4X/p4r8zY/XnfJWvlEXEdkTl0b15gYj
-	 tROucbuJAVHJ6VKIxKV1MnUlNtu6ivTS9TlhzlUFeuZ+VrpiLaFWOS/5Ns2JBnhkMt
-	 oASqoZWL24UskXRhuAxgpUFp76O6EjUXP+4dJhC2ZiHS6UJrqR+OyT8i8Jj2Oe7f+u
-	 W7ItFewWFzP0NwGVnKrRfwvLFhaRQcBVTnWzJ3UGfKz+tsVOymT+gZe5GK9kF9Ey3f
-	 2ml3+EDCnli4A==
+	b=ampihdIB7dtNe5Q+EBVzic8OeZiz9200F+75iyMegIxAtcEcLVZSEJxYy2QqXeZA3
+	 vFn+mO+7HSX5NZwpTc/NThXXmO4V7HqHNQiEHK+fw9/ST6sp2VWVg0sRspYJBltxDR
+	 wbtTQe36iUr/5cCW3Y4EPm06BnKmVs7o8LvkuFY8ZBklpCXTnFYDJSs4d6pR7kbSnH
+	 D4/XXrrKSLFrFkpj54hjB70Q1yWyOS+Z1Fc5QEQyVQkmdc0Lvd7PvxYDGCaLJ+QVo9
+	 YpOl8cSNC4G55A+UBomIVyG5TMxG3MA26nV0/NA/qIIJgwBhi2yRdy6RrI/kY3t9mg
+	 Fd/8NQa9ZUyyQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: =?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
 	Iago Toral Quiroga <itoral@igalia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] drm/vc4: Rebuild the V3D interrupt mask on every power transition
-Date: Thu,  3 Dec 2026 20:55:10 -0500
-Message-ID: <20261204015428.1740041-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] drm/vc4: Rebuild the V3D interrupt mask on every power transition
+Date: Thu,  3 Dec 2026 20:58:55 -0500
+Message-ID: <20261204015813.1774709-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120220-radish-stir-e585@gregkh>
-References: <2026120220-radish-stir-e585@gregkh>
+In-Reply-To: <2026120222-yonder-create-fd5c@gregkh>
+References: <2026120222-yonder-create-fd5c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,7 +89,7 @@ Fixes: 35c8b4b2c0fe ("drm/vc4: Allocate binner bo when starting to use the V3D")
 Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
 Link: https://patch.msgid.link/20261111-vc4-irq-cleanup-v2-2-aa757bb742f2@igalia.com
 Signed-off-by: Maíra Canal <mcanal@igalia.com>
-[ sashal: Kept the existing V3D_DRIVER_IRQS define (upstream removes it) because vc4_irq_prepare() still uses it here, and context lines differ slightly due to older surrounding code. ]
+[ sashal: Replaced disable_irq() with synchronize_irq() in the context of vc4_irq_disable(), and the removed V3D_DRIVER_IRQS macro hunk and an older comment text in vc4_irq_reset() were adjusted. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  drivers/gpu/drm/vc4/vc4_irq.c | 37 ++++++++++++++++++++---------------
