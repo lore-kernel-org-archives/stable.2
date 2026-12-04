@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358646;
-	b=LyhlfQzcWCgnJx782sA5SjLGAYfQJYQ23oAk+iDJLZxVkzxPGxVnGGfhYhmga3MlPjdt
-	 h5T2WFloTOiO49NtwAhuAqjYcF+pVKQ3kHobKcmiurvLksxg7rPEFj3zJuLmq1k0LalZT
-	 3XORRxDdyE72TYU+Om2EslZ3ffWHpCxWnx6/HdXSJXaeqQ9RH+0ewBZhN5aZ/xk8+UbPF
-	 mqefCgShzEE+KenB/k1Tq/ApCGTprUzBFA16Y11Acuvn5ynC1gqcn8/AwnWeKIn605pqB
-	 FHUk4UhJSkMzfYVbCU5lIhtJv3f65QkubGCs1BJbu+ILyo9YokurPtYmrKLKMLVZQPA==
+	t=1796358825;
+	b=R37m9iHY8XoaZw/M5WBc+gCjYAhFHMQaFGEZEYspsabxopvAautc893qZtS9ZDIN1q9G
+	 xG9J9c17swa71RNOdrJjBxDciyEnd0F5g/P/iEwcuZsu5Y4wM3nlbT7wj0Nl2ml1x43O0
+	 WVoUQNy6NimstKx5QXXMeNpgfneaBVbByNBiA9dmor2AOa7kwIDsOSWZjHoL0tLmsVio5
+	 +/9kpjV63CVwCyecy9AKEOybtq2O0wtRgkdfKTqlTixnjIYTOwqwuRo5B0/dUMJ4nHmsU
+	 6nmYxqpIKaKdxJrG0I1+eVpUphSJvO8bECV46GAXFbVg9vsyhuAYiDQMPBED97oiEww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358825;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=M45uwqQLGCd/WLDik17nSQzFsllVJZpGfnAkmmBgyio=;
-	b=HE5LrfzbJ++cy8S3EKriOR1TQfO9sBHYN/ZwZpLJOe9xWTu/0KuopbrIv8NkA9arIDKe
-	 /KkOjExa6Q1cSKIalfmn3ZYFBIIaFuQ63FWkyQMDzDAjsfoVoq89JsgeEcnoGrlil7xqk
-	 WKjlZHAlX3M3ncXTmvb5QjEbB/103wZLYYEaNBS+LGzDB4OSyjmd9MAMd5y4UmsyMW2Uo
-	 yvblJahk/cgPup8Uzdhq3KIflPrhRSVmeTf43tUb0B/zMRsjKxqsIGmH7lxss7EGtya8f
-	 0Og6k3alXipJnArehtGiWk3/tXZPfyPNDwfx21nOfQyQOdlIflyWyy8AmLm4QNEb2ag==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MOA14gyldLeEUhffRlluj8URhitey68uitfMoYqJaPI=;
+	b=AKfRcvSrd7P8CjUMC209BPllWjfQzDxp0vSST8B77PPZDz13OrVUTphxDMz2zYaG82DG
+	 Z4eekkjuuQB91R2p1DRFjjFTbudfh8qATZv2Fka3e1u6fuThcp9x4hFh0ElKr81DfGUK0
+	 8i0ufjh1H7LdiH7elymRtsq9mKvCIc8QDLcbneL4PEVhSLX3K+G9L9F5Tjv4blEqn9W4Z
+	 WvtJYUP8se0PBj1MChmd9fOrTEv9p8lWelC0WU4tymKId+29MEzl+jqphRIFIgAGe2+XB
+	 04VKgdNbBWCgWDsgk+xiUSwVxdeDkHf8QKJqcKxulVQHaLow4RCwxZxE0TKXJaHRLng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lau+auyq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QudTLQUi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81CE6606A335
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:30:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE98606A6BB
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:33:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lau+auyq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52D581F000CE;
-	Fri,  4 Dec 2026 04:30:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QudTLQUi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF48B1F00A0A;
+	Fri,  4 Dec 2026 04:33:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796358646;
-	bh=M45uwqQLGCd/WLDik17nSQzFsllVJZpGfnAkmmBgyio=;
+	s=k20260515; t=1796358825;
+	bh=MOA14gyldLeEUhffRlluj8URhitey68uitfMoYqJaPI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lau+auyqhzeEDgE+YqbWi2EUNoHiBJQArvXP42xOy0KE7czpZrlNDq9B7G0PdyAKM
-	 4uW4PZK54ILA5Rm/bUQsvmmTnA5lC1/c6SCouC5EZcUu6mAGj9NfzSq/Io0R/Pm6Fb
-	 xqTBK8rFRJ+ppEX5mJbWcFignY6V9A880LSduOGcqUGyQNJsyzYi+P2AMS0fi2aazp
-	 PTkmEDjbVGH6ZzQCb3bDrXzj5GX/8zGYRiWAa2f7KylPKdA+NInGBx0xLjIOpcgkI2
-	 Ie2GdAvtkqX0F89nKIEicxlZXVQRvCbziUrI0kcpL+aZ5Ec3HZei35svJH2Z844IFr
-	 d5NyzzusA5ddA==
+	b=QudTLQUi6SxdvO8ejAo5EUkwQwKWrpA9vfoJLm27HIwL0ithAB4srKfMLuwvGFEvr
+	 gmQIgLiExk10d5PqEEWMo+JaLJGF8eQIq8kqjxKBkgEjUsKks/qWs7C8cziDIfinbq
+	 5aquD+STj4xACYIRGIuSLAtwiepiCeHaaKDvYhgMkm1zT9J9L+/nL1/xrDUDBToSwB
+	 iYyEu2S2xyRHaJU5VeFWa9IHmIrphnWUoiULjTNiBk5nWlgc6Huo3kExNnzKEmSQs8
+	 ng+FSCW5lEq9XM18JliRYFTEqn8MN9kVmKmcpYAouNfuWEE0jUZoxa7V9D0DQaq3ha
+	 eZfKD3UGG3qeA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Yunhui Cui <cuiyunhui@bytedance.com>,
-	Jisheng Zhang <jszhang@kernel.org>,
-	Andy Chiu <tchiu@tenstorrent.com>,
-	Yicong Yang <yang.yicong@picoheart.com>,
-	Paul Walmsley <pjw@kernel.org>,
+Cc: Amit Machhiwal <amachhiw@linux.ibm.com>,
+	=?UTF-8?q?Michal=20Such=C3=A1nek?= <msuchanek@suse.de>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] riscv: Fix SR_SUM leakage across context switches
-Date: Thu,  3 Dec 2026 23:30:43 -0500
-Message-ID: <20261204043032.2612193-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] ring-buffer: Do not check si_mem_available() before deferred init completes
+Date: Thu,  3 Dec 2026 23:33:43 -0500
+Message-ID: <20261204043315.2627195-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120213-stiffly-snout-4a8b@gregkh>
-References: <2026120213-stiffly-snout-4a8b@gregkh>
+In-Reply-To: <2026120217-sierra-gamma-ce10@gregkh>
+References: <2026120217-sierra-gamma-ce10@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,59 +62,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yunhui Cui <cuiyunhui@bytedance.com>
+From: Amit Machhiwal <amachhiw@linux.ibm.com>
 
-[ Upstream commit 807b09be9c8f234ce758bcf43101f34e0a036b83 ]
+[ Upstream commit abf7185109d3986c1f945641d2fb20e44527f7c6 ]
 
-__switch_to() saves the sstatus value of prev and restores the SR_SUM bit
-of next with csrs. However, csrs only sets bits. If prev has SR_SUM set
-and next has SR_SUM clear in its saved state, the old SR_SUM bit remains
-set in sstatus.
+With CONFIG_DEFERRED_STRUCT_PAGE_INIT=y, only about one memory section
+per node is initialized early in boot (16 MiB on powerpc).  The rest is
+initialized on demand by deferred_grow_zone() when an allocation would
+otherwise fail, or later by page_alloc_init_late().
 
-This lets next run with user memory access enabled even though its saved
-SR_SUM state is clear.
+Until then NR_FREE_PAGES can be close to zero, because early allocations
+(SLUB, vmalloc, ftrace records) use up the first section.
+si_mem_available() is derived from NR_FREE_PAGES, so it under-reports.
 
-Use csrrc to save the sstatus value of prev and clear SR_SUM from the
-live CSR before restoring the saved SR_SUM state of next. This keeps
-prev's SR_SUM state intact, while preventing it from leaking to next.
+__rb_allocate_pages() returns -ENOMEM when si_mem_available() is below
+the requested size.  This check wrongly fails the buffers allocated for
+the boot CPU in early_trace_init() and for secondary CPUs in smp_init(),
+both of which run before page_alloc_init_late().  The resulting boot log
+shows:
 
-Fixes: 788aa64c01f1 ("riscv: save the SR_SUM status over switches")
+  ERROR: Failed to allocate trace buffer
+  ERROR: tracer: failed to allocate ring buffer!
+
+Skip the check until SYSTEM_FREEING_INITMEM on
+CONFIG_DEFERRED_STRUCT_PAGE_INIT kernels.  The allocation itself still
+fails if memory really is short.
+
+This is the second half of the fix for the early boot crash reported on
+ppc64le KVM guests.  Commit b3b974008388 ("tracing: Do not initialize
+tracefs work if tracing is disabled") stopped the NULL pointer
+dereference in __find_event_file() that followed the failed allocation.
+This patch fixes the allocation failure itself.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
-Reviewed-by: Jisheng Zhang <jszhang@kernel.org>
-Reviewed-by: Andy Chiu <tchiu@tenstorrent.com>
-Reviewed-by: Yicong Yang <yang.yicong@picoheart.com>
-Link: https://patch.msgid.link/20261022083212.84721-1-cuiyunhui@bytedance.com
-Signed-off-by: Paul Walmsley <pjw@kernel.org>
-[ sashal: Adjusted context: this tree lacks the scs_save_current line and names the field TASK_THREAD_STATUS_RA, so the same three-line sstatus/SR_SUM change was applied by hand. ]
+Fixes: 2a872fa4e9c8 ("ring-buffer: Check if memory is available before allocation")
+Link: https://patch.msgid.link/20261118183235.63310-1-amachhiw@linux.ibm.com
+Reported-by: Michal Suchánek <msuchanek@suse.de>
+Closes: https://lore.kernel.org/all/arYskzbiaNzBR9MD@kunlun.suse.cz/
+Reviewed-by: Vincent Donnefort <vdonnefort@google.com>
+Signed-off-by: Amit Machhiwal <amachhiw@linux.ibm.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+[ sashal: Adapted the hunk to an older __rb_allocate_pages() that compares si_mem_available() against nr_pages directly (no subbuf order shift), so the added check sits at a different indentation and context. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/riscv/kernel/entry.S | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ kernel/trace/ring_buffer.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/arch/riscv/kernel/entry.S b/arch/riscv/kernel/entry.S
-index 2f8bc50c3b4ab..27a28887559c7 100644
---- a/arch/riscv/kernel/entry.S
-+++ b/arch/riscv/kernel/entry.S
-@@ -503,13 +503,13 @@ ENTRY(__switch_to)
- 	REG_S s10, TASK_THREAD_S10_RA(a3)
- 	REG_S s11, TASK_THREAD_S11_RA(a3)
+diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
+index 28e23cd1341f0..046133424ab43 100644
+--- a/kernel/trace/ring_buffer.c
++++ b/kernel/trace/ring_buffer.c
+@@ -1636,8 +1636,17 @@ static int __rb_allocate_pages(struct ring_buffer_per_cpu *cpu_buffer,
+ 	 * memory. It may not be accurate. But we don't care, we just want
+ 	 * to prevent doing any allocation when it is obvious that it is
+ 	 * not going to succeed.
++	 *
++	 * With CONFIG_DEFERRED_STRUCT_PAGE_INIT, si_mem_available()
++	 * will reflect the actual available memory only after
++	 * SYSTEM_FREEING_INITMEM.
+ 	 */
+-	i = si_mem_available();
++	if (IS_ENABLED(CONFIG_DEFERRED_STRUCT_PAGE_INIT) &&
++	    unlikely(system_state < SYSTEM_FREEING_INITMEM))
++		i = LONG_MAX;
++	else
++		i = si_mem_available();
++
+ 	if (i < nr_pages)
+ 		return -ENOMEM;
  
--	/* save the user space access flag */
--	csrr  s0, CSR_STATUS
-+	/* Save and clear the user space access flag. */
-+	li    s1, SR_SUM
-+	csrrc s0, CSR_STATUS, s1
- 	REG_S s0, TASK_THREAD_STATUS_RA(a3)
- 
- 	/* Restore context from next->thread */
- 	REG_L s0,  TASK_THREAD_STATUS_RA(a4)
--	li    s1,  SR_SUM
- 	and   s0,  s0, s1
- 	csrs  CSR_STATUS, s0
- 	REG_L ra,  TASK_THREAD_RA_RA(a4)
 -- 
 2.53.0
 
