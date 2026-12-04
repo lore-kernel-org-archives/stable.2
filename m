@@ -1,64 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796361488;
-	b=2wSBXzSZ2ZQzPf4qpYLsuszF1rlGRu0KnDU1Ktdse8dB0EwNawjEPVd5D9oP5XAaf17g
-	 klBb3vo8Vh22AKxDamjtPbPHzeBNDk6/f13icS+x0ogPyItGQccp2VU0tHvHbyfMme9pT
-	 43+Lj+Zmbzs8o7runiEZPDAJUKrMbyTDhZ1FEJWLAiCxNCJ2IOuBNvCGDRK6hJlmGUZqC
-	 MV4P/OhSHu7rV1nEHmio0NOL2n1br0mcqvx3l6jEruInnlfQjICdjg/SbYQRkQz8puhZe
-	 6t8qGVmP6A3fz+ITA9Lrh4l8CsW/hJIYzaQot1vBduuKqhs8Mfvqb1olUx7JeJsD+/g==
+	t=1796361493;
+	b=Oy/SAE5Shfxbj/mtde5lliNvf+MALmR6Pk6+eLY+IxTFY7QbbZ60zvldhc/HqgzR4nSA
+	 m5/4WoKf6e2wl/8LfWjYVyRIHmT7nqm5VwXtRzu/ND38Ylwz5sOyfN9uoO10KeIbU9xwk
+	 695g/KcUCg137Hp5SV1QAbnLov6lvAoGL6mphq0g2dAIOa2ygUsjfdBorWeu1bCEKUMpv
+	 55Px7UbI25EhA0Udc0szZA1cNC1SRw9Ah5G1zsb9/HiWUdfqkwNoCJ3HTIBwvYNPoQhF5
+	 SSNJvJRCjyRA6OGsNWvEOFAITyMteWHdy12+vebe1gFXYNQDQzd8m14lPfpexsm6mAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796361488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796361493;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=j+SJUkt38eBUi3V3bHzDhKFpwsGZlOtLQ1VO+8V9RAo=;
-	b=bO9MDu/6vWiDdFnXCfSZfd0hSfyfvDQPSawBkK2IFN3zW6kqs95UgdP/X/OIJgQogZ+g
-	 xk+IWfqZsAYvIgBpAqzfTOT31+YqyD1tFdBtH7Ly84NIofWMuRWgU5wqrwCYpiR9pYKXh
-	 6b3brrPS6JAALSzturT0OodA3l8O0zhUnbWwRhRsfpP8ToPsKteoVSq+GuPdAB4hEYc8m
-	 HixNLXQhGYHeKT9uTTOp1FFUeL4VNQ7x8bDu6LMFgmVbM8j/leH/jwOq+Zw/+9xi6TGUN
-	 7Yqt54024lC0v571f+xrlTvTwDl0WHMhdzidPiJJu/nQWumdt2jdSMHrOdObCJvtrkw==
+	bh=3SKM7R7No3mBFLEN3ckjtFxbo6Dn8T9U22FHRlVLl88=;
+	b=r4YD9nS5xHYQU/gJ+KKPQbmY+tWYUmq/sUQVNDcJUBXbPlCsbeoz2PpARgYbwJDRHOpQ
+	 EClrawjluvFPpuctpdq/3i0hDijGMbJmXfXztKI6DYPuFJEKOcGggnZpcFerxMN2Ajorw
+	 /n0NoJCoqGD9ZfnvbTH7cQ2RzCtOawzmE181PL0D0MtRSTyeN/bQDKlIMNehbsteNknae
+	 FJH1O15bESX6rvi7+OF93g5rYsLjzWmtmJ7mEjlBvnmfcUcnbAElEkKBIFJG4d9CkP4bc
+	 zDvl+NM2DFiA8CiOtuOECmx9xjulGcS0Y/lMJywEwQohaINwRkSJ3RvcuMoWngpkMpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CP8/ddQL";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WV2GIH1q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF760606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 05:18:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27990606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 05:18:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CP8/ddQL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 142711F000CE;
-	Fri,  4 Dec 2026 05:18:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WV2GIH1q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CBF41F000C2;
+	Fri,  4 Dec 2026 05:18:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796361487;
-	bh=j+SJUkt38eBUi3V3bHzDhKFpwsGZlOtLQ1VO+8V9RAo=;
+	s=k20260515; t=1796361493;
+	bh=3SKM7R7No3mBFLEN3ckjtFxbo6Dn8T9U22FHRlVLl88=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CP8/ddQLWYcbMTt4Hd50raIQgJrXGL8cr8b+WZinvngSV947WMs2Kvah2xgjLszuD
-	 YpvA9Gvgy7T1FwhdFaaNhI5a7uKyB38SP2IPeN5dyRJ46ZeDZb109DK/+lUBSFdXUt
-	 HxY5ZLwUpl/xgtjmGkeF565O5+9AvNWUfxI2GvUddXcs++BZ8xXlEOiei7bAaV32/+
-	 ltX2KyqqQp3NQ7tMKRZalSTbZidmJM3etQPPEtyCTBxOZ9QME0JEbXrF2Ugyh9CDhW
-	 Y/1ndukR2cyyyrPzewPYBrszc/7+As2S10IlaaHgHd3jCt5CNv1StnhjPSeaWqpmjl
-	 6MtjoF6rThiBw==
+	b=WV2GIH1qBB8rpJTdrfiZ81/t5wfriOuWUH8PI0TkQ6nqv8jQ7bnJbXJzVtK5OchVc
+	 6NkD88iyL3t2sZrB56SBjnYvtfEJD8X7Y0iiVCSc4IG5n4TKHCwHC4j6l7/spkdnxh
+	 fSFfRTmcjCfzi9/Vs3tR248RkMQaFNN8/CyPZI30HRIOsAjpUrJfC/KEAUYRY5cEZQ
+	 wR87bmRpaw1KfFRjXD3Va+MO6CI+z939Rog/36CTxec8/Oz5B1vZ0DfLsK3sGajejV
+	 UcjDIVsLlFNE8Rjcj8qwNv8dxP0M8GcrKAsicmeYR5oA8/LhPUMi2zwXbGTVaqxgYv
+	 Yhg00RE+nIzwQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Noah Weinberger <NoahWeinberger2003@proton.me>,
-	Tal Zussman <tz2294@columbia.edu>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Peter Xu <peterx@redhat.com>,
-	Vlastimil Babka <vbabka@kernel.org>,
+Cc: Stanley Jhu <stanleyjhu@google.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Peter Wang <peter.wang@mediatek.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] mm/vma: undo userfaultfd unmap preparation when unmapping fails
-Date: Fri,  4 Dec 2026 00:18:04 -0500
-Message-ID: <20261204050939.2702932-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper
+Date: Fri,  4 Dec 2026 00:18:11 -0500
+Message-ID: <20261204051743.2749711-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120247-utility-counting-b91d@gregkh>
-References: <2026120247-utility-counting-b91d@gregkh>
+In-Reply-To: <2026120213-scapegoat-fidgety-cb7e@gregkh>
+References: <2026120213-scapegoat-fidgety-cb7e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,171 +63,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+From: Stanley Jhu <stanleyjhu@google.com>
 
-[ Upstream commit f987d9f38a46216d45326b7a61c619c574b45837 ]
+[ Upstream commit cbab12e5b4a7f49d5add4301de275351269cd431 ]
 
-vms_gather_munmap_vmas() collects VMAs to unmap and calls
-userfaultfd_unmap_prep() for each of these VMAs. This takes a reference
-to the userfaultfd context, raises ctx->mmap_changing and queues an
-UFFD_EVENT_UNMAP on the caller's list.
+ufshcd_clkscale_enable_store() and ufshcd_auto_hibern8_update() resume the
+UFS device W-LUN with ufshcd_rpm_get_sync() and ignore its return value.
 
-If gathering fails half way, e.g. because one of the VMAs is sealed, or
-the operation fails after the VMAs were gathered, the original mappings
-stay intact but the queued events remain on the list.
+For clkscale_enable:
 
-Depending on the caller they are either delivered although nothing was
-unmapped (munmap(), mremap(), mmap(MAP_FIXED)), or silently dropped
-(brk()). In the latter case the userfaultfd context and the mm_struct it
-pins are leaked and mmap_changing is never lowered, so UFFDIO_COPY,
-UFFDIO_ZEROPAGE and all other ioctls that check mmap_changing fail with
--EAGAIN forever.
+ 1. The W-LUN is runtime suspended and clock scaling is disabled.
+ 2. User space writes 1 to clkscale_enable.
+ 3. ufshcd_clkscale_enable_store() calls ufshcd_rpm_get_sync().
+ 4. The W-LUN runtime resume fails and the W-LUN stays suspended.
+ 5. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
+ 6. ufshcd_clkscale_enable_store() enables clock scaling and resumes
+    devfreq while the W-LUN is still suspended.
 
-With mseal() this is trivially triggered by an unprivileged process.
+For auto_hibern8:
 
-Collect the events in do_vmi_align_munmap() on a local list and splice
-it to the caller's list only when the unmap completes, because mremap()
-may already have events for earlier unmaps on that list.
+ 1. The W-LUN starts a runtime suspend.
+ 2. User space writes a new value to auto_hibern8.
+ 3. ufshcd_auto_hibern8_update() sees that the W-LUN is not yet
+    suspended and calls ufshcd_rpm_get_sync().
+ 4. ufshcd_rpm_get_sync() waits for the runtime suspend to finish and
+    then runs the W-LUN runtime resume.
+ 5. The W-LUN runtime resume fails and the W-LUN stays suspended.
+ 6. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
+ 7. ufshcd_auto_hibern8_update() writes REG_AUTO_HIBERNATE_IDLE_TIMER
+    while the W-LUN is still suspended.
 
-Drop the pending events with a new userfaultfd_unmap_abort() helper when
-do_vmi_align_munmap() or __mmap_setup() fail.
+Add ufshcd_rpm_resume_and_get() wrapping pm_runtime_resume_and_get() so
+failed resumes drop the usage reference automatically, and return early in
+ufshcd_clkscale_enable_store() and ufshcd_auto_hibern8_update() when it
+fails.
 
-Link: https://lore.kernel.org/20261101-uffd-unmap-abort-v1-1-1588d7a7c61a@kernel.org
-Fixes: 65ac132027a8 ("userfaultfd: fix regression in userfaultfd_unmap_prep()")
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Noah Weinberger <NoahWeinberger2003@proton.me>
-Reviewed-by: Tal Zussman <tz2294@columbia.edu>
-Tested-by: Tal Zussman <tz2294@columbia.edu>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: <stable@vger.kernel.org>
-[ sashal: Moved the fix from mm/vma.c into do_vmi_align_munmap() in mm/mmap.c and fs/userfaultfd.c, using a local event list, and dropped the __mmap_setup() hunk, which has no counterpart here. ]
+Fixes: b294ff3e3449 ("scsi: ufs: core: Enable power management for wlun")
+Cc: stable@vger.kernel.org
+Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+Link: https://patch.msgid.link/20261029040003.2100003-3-stanleyjhu@google.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+[ sashal: Replaced ufshcd_rpm_get_sync() with ufshcd_rpm_resume_and_get() in the older ufshcd_auto_hibern8_update() in place, since the newer ahit_mutex/WRITE_ONCE version the commit expects is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/userfaultfd.c              | 19 +++++++++++++++++++
- include/linux/userfaultfd_k.h |  5 +++++
- mm/mmap.c                     | 17 +++++++++++++++--
- 3 files changed, 39 insertions(+), 2 deletions(-)
+ drivers/ufs/core/ufshcd-priv.h | 5 +++++
+ drivers/ufs/core/ufshcd.c      | 7 +++++--
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/fs/userfaultfd.c b/fs/userfaultfd.c
-index 460eb3017b23c..9a6ffd6df7a21 100644
---- a/fs/userfaultfd.c
-+++ b/fs/userfaultfd.c
-@@ -904,6 +904,25 @@ void userfaultfd_unmap_complete(struct mm_struct *mm, struct list_head *uf)
- 	}
+diff --git a/drivers/ufs/core/ufshcd-priv.h b/drivers/ufs/core/ufshcd-priv.h
+index 29153629f001c..6b2d465411523 100644
+--- a/drivers/ufs/core/ufshcd-priv.h
++++ b/drivers/ufs/core/ufshcd-priv.h
+@@ -330,6 +330,11 @@ static inline int ufshcd_rpm_get_sync(struct ufs_hba *hba)
+ 	return pm_runtime_get_sync(&hba->ufs_device_wlun->sdev_gendev);
  }
  
-+void userfaultfd_unmap_abort(struct list_head *uf)
++static inline int ufshcd_rpm_resume_and_get(struct ufs_hba *hba)
 +{
-+	struct userfaultfd_unmap_ctx *unmap_ctx, *n;
-+
-+	if (!uf)
-+		return;
-+
-+	list_for_each_entry_safe(unmap_ctx, n, uf, list) {
-+		struct userfaultfd_ctx *ctx = unmap_ctx->ctx;
-+
-+		atomic_dec(&ctx->mmap_changing);
-+		VM_WARN_ON_ONCE(atomic_read(&ctx->mmap_changing) < 0);
-+		userfaultfd_ctx_put(ctx);
-+
-+		list_del(&unmap_ctx->list);
-+		kfree(unmap_ctx);
-+	}
++	return pm_runtime_resume_and_get(&hba->ufs_device_wlun->sdev_gendev);
 +}
 +
- static int userfaultfd_release(struct inode *inode, struct file *file)
+ static inline int ufshcd_rpm_get_if_active(struct ufs_hba *hba)
  {
- 	struct userfaultfd_ctx *ctx = file->private_data;
-diff --git a/include/linux/userfaultfd_k.h b/include/linux/userfaultfd_k.h
-index f6c2daa878b50..b008d9d7c688f 100644
---- a/include/linux/userfaultfd_k.h
-+++ b/include/linux/userfaultfd_k.h
-@@ -174,6 +174,7 @@ extern int userfaultfd_unmap_prep(struct vm_area_struct *vma,
- 		unsigned long start, unsigned long end, struct list_head *uf);
- extern void userfaultfd_unmap_complete(struct mm_struct *mm,
- 				       struct list_head *uf);
-+void userfaultfd_unmap_abort(struct list_head *uf);
- extern bool userfaultfd_wp_unpopulated(struct vm_area_struct *vma);
+ 	return pm_runtime_get_if_active(&hba->ufs_device_wlun->sdev_gendev);
+diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+index c70ffdd299a2c..2d454b88d3da0 100644
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
+@@ -1688,7 +1688,9 @@ static ssize_t ufshcd_clkscale_enable_store(struct device *dev,
+ 	if (value == hba->clk_scaling.is_enabled)
+ 		goto out;
  
- #else /* CONFIG_USERFAULTFD */
-@@ -265,6 +266,10 @@ static inline void userfaultfd_unmap_complete(struct mm_struct *mm,
- {
- }
+-	ufshcd_rpm_get_sync(hba);
++	err = ufshcd_rpm_resume_and_get(hba);
++	if (err)
++		goto out;
+ 	ufshcd_hold(hba);
  
-+static inline void userfaultfd_unmap_abort(struct list_head *uf)
-+{
-+}
-+
- static inline bool uffd_disable_fault_around(struct vm_area_struct *vma)
- {
- 	return false;
-diff --git a/mm/mmap.c b/mm/mmap.c
-index c50f16c85419f..1ff02c95d48a0 100644
---- a/mm/mmap.c
-+++ b/mm/mmap.c
-@@ -2500,10 +2500,20 @@ do_vmi_align_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
- 	int count = 0;
- 	int error = -ENOMEM;
- 	unsigned long locked_vm = 0;
-+	struct list_head *uf_unmaps;
-+	LIST_HEAD(uf_new_unmaps);
- 	MA_STATE(mas_detach, &mt_detach, 0, 0);
- 	mt_init_flags(&mt_detach, vmi->mas.tree->ma_flags & MT_FLAGS_LOCK_MASK);
- 	mt_on_stack(mt_detach);
+ 	hba->clk_scaling.is_enabled = value;
+@@ -4475,7 +4477,8 @@ void ufshcd_auto_hibern8_update(struct ufs_hba *hba, u32 ahit)
  
-+	/*
-+	 * @uf may already hold events of earlier successful unmaps, e.g. in
-+	 * mremap().
-+	 * Collect new events on a separate list so they can be dropped if this
-+	 * unmap fails, and splice them into @uf on success.
-+	 */
-+	uf_unmaps = uf ? &uf_new_unmaps : NULL;
-+
- 	/*
- 	 * If we need to split any vma, do it now to save pain later.
- 	 *
-@@ -2550,7 +2560,7 @@ do_vmi_align_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
- 			locked_vm += vma_pages(next);
- 
- 		count++;
--		if (unlikely(uf)) {
-+		if (unlikely(uf_unmaps)) {
- 			/*
- 			 * If userfaultfd_unmap_prep returns an error the vmas
- 			 * will remain split, but userland will get a
-@@ -2560,7 +2570,7 @@ do_vmi_align_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
- 			 * split, despite we could. This is unlikely enough
- 			 * failure that it's not worth optimizing it for.
- 			 */
--			error = userfaultfd_unmap_prep(next, start, end, uf);
-+			error = userfaultfd_unmap_prep(next, start, end, uf_unmaps);
- 
- 			if (error)
- 				goto userfaultfd_error;
-@@ -2599,6 +2609,8 @@ do_vmi_align_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
- 		goto clear_tree_failed;
- 
- 	/* Point of no return */
-+	if (uf)
-+		list_splice_tail(&uf_new_unmaps, uf);
- 	mm->locked_vm -= locked_vm;
- 	mm->map_count -= count;
- 	if (unlock)
-@@ -2637,6 +2649,7 @@ do_vmi_align_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
- 	__mt_destroy(&mt_detach);
- start_split_failed:
- map_count_exceeded:
-+	userfaultfd_unmap_abort(&uf_new_unmaps);
- 	validate_mm(mm);
- 	return error;
- }
+ 	if (update &&
+ 	    !pm_runtime_suspended(&hba->ufs_device_wlun->sdev_gendev)) {
+-		ufshcd_rpm_get_sync(hba);
++		if (ufshcd_rpm_resume_and_get(hba))
++			return;
+ 		ufshcd_hold(hba);
+ 		ufshcd_auto_hibern8_enable(hba);
+ 		ufshcd_release(hba);
 -- 
 2.53.0
 
