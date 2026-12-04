@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.52.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796353386;
-	b=OO5V5K4CVm1Piglfhgq/YPxpEj4Uoxo9ysc6+S2+16q3pS6ZGuofLZvdbKiW1icfy3Ra
-	 Xb5cHRvXx1p1lwVc5IA5qt4q7OJGBRXKtKVd2TAEvwY9QcWuiya1nNKSI7yzearP/360I
-	 nMj1X2mYD7XWGDCY2cneDtl6TLohB5jo/EEh7ig7OWNHxqqgcQLHTat7IKV47sfdEwg+L
-	 RntBh5KTOtv59H/08kgckkvub8iH57Y89IxTOdmxynLZZFfd7UrxxvZINWCKUrsj1oSD9
-	 Xab4RltV9IUj9rdd3YLITKpbP4uKEqmPrEVP2F8HfJhW7WGAJ1zu9ziVRdeSpcigrSg==
+	t=1796353438;
+	b=WHzCxjcC+HdFkdPY7WH6sGnUOs3iAVbS8jQy/aPwvf9ZaSdPKy5PCw/hibG6NQjFSMlW
+	 xvVuNDdXi5O7Ca4wI3RJE6jFmzpAlnehemWr2zRqh07adM+xb/hG69kEoYJt4Er5MkpV/
+	 Wu/KSH7Yp+TOXIYCzgyT4Fbr5Zo4PKRU7OQK5EwRHd4WLO9AFJlXMbBNu0Qy0KtJAdzFZ
+	 cmDrbT6yPAI0+6Nj1RrYpvkq8/bMv2Sf2POixWzOKqdlM5s5ffGUYJH8p+lIFn1AY/VE8
+	 GdwAjADO64uoq0MtP82StyyspDVehT3Rx0aq0Ywc/2b+Av58ufffmfcN19agL3IYcpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796353386;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=Kk3EDpkFYXxMplTQfpif+nUVw/rHycpFbTmhwChvUK8=;
-	b=P+j4zdNsGCpI3N+o9HgVl3F+sh7q/UVBuTGAYBaxjbfQyzg5pQBqTfDy20QAMurTXRgx
-	 +NoMj7adSdKig0sqHpBosc9hLzFYE/RUoRRb1ORfKO+yTQfmsWpWZg03XliHo1nJpGKne
-	 sZ4I9jZ/wyV3+yqhNkBPU+00/6iyr/ptSwsCzM9dKmdAs1vGawbyln0BQkC1CwHumEKor
-	 vmyJCQDk4LJ1Wg+L9g8qD4Jq9/LSMmbBwbMZfl2csLcNvFSVdgiiPw8py6tEKLS4+vZ3n
-	 yGneuSJQ5AzQlVcdO1mI38HOMCL3xsuVaa+SInA9uuu/RyAslvUlIVsieRh0bWfvlzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796353438;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Y/tdyXgv/pTsEzIWo1XGrToDSWRkJJvdhnCqYOf/UJg=;
+	b=aQr+sTA+3EOrKEWbtiiwT59aRqvZCUDCCIKs3mpghzGF2GDSV1rmWyJlayS0xph+IV2q
+	 xDgs8XOmFZbP6fO4qqIzXH+1F60BJMw6s55DLy/4/nGphKo/BEWbHkxLsReueCZXb593F
+	 qYZRBcHjLY/BefJkCcXfaefIFxr4415+NYYbvDTT+mHqZGLeh+O3Is12O2tbfZe1YhPP2
+	 k3xQniTNBhJ56XiFCIJUa6rK4KvkgY1rZvNgcdwyvsp0x8n8ci+ZKiWG5N8E7fu3q6M0N
+	 OlMhCX37ewoHJckCDl+tI4yve6Tq2i184Ykwj/aElqUcod8LKHlzbRkN+uUpwQl170w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Uf9stMtv;
-	arc=none smtp.remote-ip=160.236.52.129
-Received: from mail-m16023652129.xmail.ntesmail.com (mail-m16023652129.xmail.ntesmail.com [160.236.52.129])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INRxpwmU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43DB1606A333;
-	Fri,  4 Dec 2026 03:03:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43DB1606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C99F8606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:03:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Uf9stMtv
-Received: from xf.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 570ed87a0;
-	Fri, 4 Dec 2026 11:02:52 +0800 (GMT+08:00)
-From: Finley Xiao <finley.xiao@rock-chips.com>
-To: finley.xiao@rock-chips.com
-Cc: cw00.choi@samsung.com,
-	heiko@sntech.de,
-	huangtao@rock-chips.com,
-	kant@allwinnertech.com,
-	kyungmin.park@samsung.com,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	myungjoo.ham@samsung.com,
-	stable@vger.kernel.org,
-	tony.xie@rock-chips.com
-Subject: [PATCH v4] PM / devfreq: governor_userspace: Guard against NULL governor_data during switch
-Date: Fri,  4 Dec 2026 11:02:50 +0800
-Message-ID: <20261204030250.344848-1-finley.xiao@rock-chips.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261116014901.896762-1-finley.xiao@rock-chips.com>
-References: <20261116014901.896762-1-finley.xiao@rock-chips.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INRxpwmU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0007B1F000C2;
+	Fri,  4 Dec 2026 03:03:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796353438;
+	bh=Y/tdyXgv/pTsEzIWo1XGrToDSWRkJJvdhnCqYOf/UJg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=INRxpwmUkSdGz87DUAKM5T8WdFitqAmEPYCT6Uri+OAGe/A0OUNpCM+/VZznQAOfs
+	 V3NBZfE6NCpweqj8MJk9sHO8vu3L0fqub0jbanzSCalaXXVBlo/0O1FUJhyr2ZtA+G
+	 34e48HrzEzirG5ChJjeZYRAq2IuLVkPV4t5Df6nwP5Nsintp5d4fhzVcCwqZQthe5p
+	 d5Nt5/0vvBn3Mc9YwcM/bTGYBDVQG4YZzncatiNouNk0MC+8BOIkEF1XH6j7Lk9WdY
+	 A0WC1CvUhUjBmFpeISr6C89O0xu2HKjN75nS1QCyCxTlcnYJwGwTXI3wu4JMClsOQo
+	 h+QdigZm/2Tng==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Zack Rusin <zack.rusin@broadcom.com>,
+	Zero Day Initiative <zdi-disclosures@trendmicro.com>,
+	Ian Forbes <ian.forbes@broadcom.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] drm/vmwgfx: validate backup buffer size in command buffer processing
+Date: Thu,  3 Dec 2026 22:03:56 -0500
+Message-ID: <20261204030315.2298433-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120257-preamble-aside-db81@gregkh>
+References: <2026120257-preamble-aside-db81@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,118 +61,93 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa23f0131a203a8kunm468e1e7762288
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGRkZVk9DT00ZGU9MSE5LS1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=Uf9stMtvCVGQOz9bybO5VZq7El7Xg/SzGKo2r6zKRW4yfeYc+C0OZl5oCr/XMz1Ronr/ZIOZU+9e4Na5vU1GpKDJRbPMd54GqQZ+n+7PmQrB1gfQbAcVQLnNfyTc474Ko/zbdjvIHhbu0Yfncue5FlAxocBlNjpCn2zGEmfhLYQ=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=Kk3EDpkFYXxMplTQfpif+nUVw/rHycpFbTmhwChvUK8=;
-	h=date:mime-version:subject:message-id:from;
 
-The userspace governor is the only one that uses devfreq->governor_data,
-allocated in its DEVFREQ_GOV_START handler (userspace_init()) and freed
-in its DEVFREQ_GOV_STOP handler (userspace_exit()).
+From: Zack Rusin <zack.rusin@broadcom.com>
 
-When switching governors via sysfs (governor_store in devfreq.c), the
-sequence is:
+[ Upstream commit c1e6267b9dd3e04f9dc29e500414cc4fc237dec1 ]
 
-STOP(old) -> df->governor = userspace -> START(userspace) -> userspace_init
+vmw_cmd_res_switch_backup lets userspace bind an arbitrary MOB to a
+resource without checking that the MOB is large enough for the resource's
+guest_memory_size. The dirty-tracking bitmap is allocated based on the
+MOB size, but later accessed using the (larger) surface size, causing an
+out-of-bounds write in the bitmap that corrupts adjacent slab memory.
 
-Between the df->governor assignment and userspace_init() completing,
-governor_data is still NULL (the previous governor never touched it,
-and the core does not clear or pre-allocate it). During that window,
-asynchronous paths that call update_devfreq() outside of the driver's
-control -- the OPP notifier (devfreq_notifier_call()) and the pm_qos
-notifier (qos_notifier_call()) -- take df->lock and call
-update_devfreq(), which ends up in devfreq_userspace_func(), that
-dereferences governor_data without a NULL check, causing:
+Add a check that backup_offset + res->guest_memory_size does not exceed
+the buffer size before allowing the backup switch.
 
-  Unable to handle kernel access to user memory outside uaccess routines
-  pc : devfreq_userspace_func+0xc/0x28
-  lr : devfreq_update_target+0x58/0x158
+DX shaders and stream outputs never set guest_memory_size, and both were
+allocated with kmalloc(), so the check would read uninitialized memory for
+SVGA_3D_CMD_DX_BIND_SHADER and SVGA_3D_CMD_DX_BIND_STREAMOUTPUT and could
+reject valid binds. Allocate both with kzalloc() so their
+guest_memory_size is 0 and the check only bounds the offset.
 
-Add a NULL check in devfreq_userspace_func() and fall back to
-previous_freq, which is the same behaviour as the existing "no user
-frequency specified yet" branch. This closes the race for all callers
-since every path ultimately goes through get_target_freq.
-
-Additionally, take devfreq->lock around every place where governor_data
-is written or freed in userspace_init() and userspace_exit(), including
-the error path that drops the data when sysfs_create_group() fails.
-Without it, a concurrent OPP/pm_qos notifier running under devfreq->lock
-could race with the setup/teardown of governor_data and read
-governor_data after it is freed but before it is set to NULL,
-constituting a use-after-free. Note that all DEVFREQ_GOV_START callers
-invoke the handler without holding devfreq->lock, so taking the lock in
-userspace_init() is safe.
-
-Fixes: 5fdded844892 ("PM/devfreq: governor: Add a private governor_data for governor")
-Cc: stable@vger.kernel.org # 5.10+
-Signed-off-by: Finley Xiao <finley.xiao@rock-chips.com>
-
-Link: https://lore.kernel.org/linux-pm/20260723080806.1451-1-finley.xiao@rock-chips.com/
+Fixes: a97e21923b42 ("drm/vmwgfx: Hook up guest-backed surfaces")
+Cc: stable@vger.kernel.org
+Reported-by: Zero Day Initiative <zdi-disclosures@trendmicro.com> # ZDI-CAN-34068
+Closes: https://lore.kernel.org/all/BYAPR01MB38301CFC012E873340F77E3D80662@BYAPR01MB3830.prod.exchangelabs.com/
+Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+Reviewed-by: Ian Forbes <ian.forbes@broadcom.com>
+Link: https://patch.msgid.link/20261027031533.2241918-1-zack.rusin@broadcom.com
+[ sashal: Adapted the bounds check to older names (vmw_buffer_object, backup_size, base.base.size) and used kzalloc in place of the missing kmalloc_obj/kzalloc_obj helpers. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-Changes in v4:
-- Rebased on top of devfreq-next, which contains commit 444612ce70e4
-  ("PM / devfreq: userspace: Fix memory leak in userspace_init()") that
-  rewrote userspace_init().
-- Also protect the sysfs_create_group() error path in userspace_init()
-  with devfreq->lock.
+ drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c      | 8 ++++++++
+ drivers/gpu/drm/vmwgfx/vmwgfx_shader.c       | 2 +-
+ drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c | 2 +-
+ 3 files changed, 10 insertions(+), 2 deletions(-)
 
-Changes in v3:
-- Also take devfreq->lock around the governor_data assignment in
-  userspace_init()
-
-Changes in v2:
-- Add Fixes: tag and Cc: stable@vger.kernel.org
-
- drivers/devfreq/governor_userspace.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/devfreq/governor_userspace.c b/drivers/devfreq/governor_userspace.c
-index 8211aadb81f0..4ca3b28a4b26 100644
---- a/drivers/devfreq/governor_userspace.c
-+++ b/drivers/devfreq/governor_userspace.c
-@@ -24,7 +24,7 @@ static int devfreq_userspace_func(struct devfreq *df, unsigned long *freq)
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
+index e0d162d95ea44..bcd3603cbef52 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
+@@ -1804,6 +1804,7 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
  {
- 	struct userspace_data *data = df->governor_data;
+ 	struct vmw_buffer_object *vbo;
+ 	void *info;
++	u64 end;
+ 	int ret;
  
--	if (data->valid)
-+	if (data && data->valid)
- 		*freq = data->user_frequency;
- 	else
- 		*freq = df->previous_freq; /* No user freq specified yet */
-@@ -93,12 +93,16 @@ static int userspace_init(struct devfreq *devfreq)
+ 	info = vmw_execbuf_info_from_res(sw_context, res);
+@@ -1814,6 +1815,13 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
+ 	if (ret)
+ 		return ret;
+ 
++	if (check_add_overflow((u64)backup_offset,
++			       (u64)res->backup_size, &end) ||
++	    end > vbo->base.base.size) {
++		VMW_DEBUG_USER("Backup buffer too small for resource.\n");
++		return -EINVAL;
++	}
++
+ 	vmw_validation_res_switch_backup(sw_context->ctx, info, vbo,
+ 					 backup_offset);
+ 	return 0;
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c b/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
+index 8325feda175d3..901eb431baf68 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
+@@ -592,7 +592,7 @@ int vmw_dx_shader_add(struct vmw_cmdbuf_res_manager *man,
+ 	if (!vmw_shader_id_ok(user_key, shader_type))
+ 		return -EINVAL;
+ 
+-	shader = kmalloc(sizeof(*shader), GFP_KERNEL);
++	shader = kzalloc(sizeof(*shader), GFP_KERNEL);
+ 	if (!shader) {
  		return -ENOMEM;
- 
- 	data->valid = false;
-+	mutex_lock(&devfreq->lock);
- 	devfreq->governor_data = data;
-+	mutex_unlock(&devfreq->lock);
- 
- 	err = sysfs_create_group(&devfreq->dev.kobj, &dev_attr_group);
- 	if (err) {
-+		mutex_lock(&devfreq->lock);
- 		kfree(data);
- 		devfreq->governor_data = NULL;
-+		mutex_unlock(&devfreq->lock);
  	}
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c b/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
+index 2de97419d5c9a..6ce5c4e66e23a 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
+@@ -282,7 +282,7 @@ int vmw_dx_streamoutput_add(struct vmw_cmdbuf_res_manager *man,
+ 	struct vmw_private *dev_priv = ctx->dev_priv;
+ 	int ret;
  
- 	return err;
-@@ -113,8 +117,10 @@ static void userspace_exit(struct devfreq *devfreq)
- 	if (devfreq->dev.kobj.sd)
- 		sysfs_remove_group(&devfreq->dev.kobj, &dev_attr_group);
- 
-+	mutex_lock(&devfreq->lock);
- 	kfree(devfreq->governor_data);
- 	devfreq->governor_data = NULL;
-+	mutex_unlock(&devfreq->lock);
- }
- 
- static int devfreq_userspace_handler(struct devfreq *devfreq,
+-	so = kmalloc(sizeof(*so), GFP_KERNEL);
++	so = kzalloc(sizeof(*so), GFP_KERNEL);
+ 	if (!so) {
+ 		return -ENOMEM;
+ 	}
 -- 
-2.43.0
+2.53.0
 
