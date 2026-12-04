@@ -1,156 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.109
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796363168;
-	b=n8My/hSGpuBcmHb9kkLMbPXINlKaJgQ96kHVUvJJ5JKvUC1oOJgzGzHCszD7T2t2gTpj
-	 y9Gv4dOAej2oc5dH01vmEU1quCW6i+8RbKsXfSCeHXQDiJGag5Mooq8LqlS+DjAF1AikB
-	 6n45GnJFOZSKiBdr5Pmw9RK8eIUa0GayjypbQ5DbF5P545X+Y0yeEHZVBP5dUUz8840WC
-	 YiyOlwBpic3TfYFbHRd2MRtQXzqP+hgob1HYvvJ1GnZxbh84zdPsQ73WrGhL1F3aPx+o6
-	 nqO7Kpu2KKD+YRt8i8zftPHIm+rVO+FYCTY8GOuC7s1VqOPezW+thbBAk7d8Dqc72kw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796363168;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=m8792X6f/cTZKMCeAe2+RtDnKOjyu4+Ed4Zjnzqd7Mk=;
-	b=pE0P+HQudOV++PLmKCZwirC+F7u68VbOohYnRLLg54TpW5/an/ZfmuyogOkHuVc62FmR
-	 n3F7am1V13An/0eZJMkgC8SHIfc0gsR6T3TyngcL7bSf1jQIXB+Qqz3nCdqUDamfccrj4
-	 g84KWZJUJ3Lhptple8onbesgXwqy71FoB8gVlA8QguI6onlxeWKfXXtM2Jv5s4hvY8Pzd
-	 E7wFxN7owCxBOTTTfVZAaIJOAUXRo2dH59987p3cmiKmTwP0F0obK3pwrxMIhBQQid+cf
-	 0ymww5BMLw845qACGgUSVXKbGKxm2kuyzYt5yzzrhAXrhuEDAM+mttnz6wxTGNqTA7g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microsoft.com;
-	spf=pass smtp.mailfrom=microsoft.com;
-	dkim=pass header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=Fr54Pr+J;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.109
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11023109.outbound.protection.outlook.com [40.107.201.109])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796363459;
+	b=2nKunbqThu9qMw20vjeVveaZyeg3HGGc/J4XU6Tv6M7/iXARzOz8IPg+IUXLrHGAexlp
+	 AJ2JeIsz4AnOfuyiM3GrdSsS7+VcvMJDWhbbHc8jOObzZajTI4Sgh95l8X3dPLdRiq0XV
+	 YACbGH9DsmzJVRnNrnmh8vYiJEDp3BcJlDgmsBBa5Dw0KxqUlnC7VCbSHKUv0MNQCnjTd
+	 Z2gxUNBQ3ze9cHsteavee0JqMKrCIzrEFhS1slfeRA5XCdOdijATw3fD2I0/eKpMveIL1
+	 ABSOaA0huSTiiXUeMKZ0CiTl0f2aUK9hrsm06fLOrrLBwqZczYo1pVzTUH4K0Ch8p8Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363459;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sfdtX+AMk0GV0DFugLCQwp2uj2b2EuXXPOZwDXZXvyA=;
+	b=cyf23H1HPEaC2J6RqRStuIQnVXxw1TkKvcR45UdkfcNcxf1YP6w+yBghRv6yo3FVc12W
+	 FiOXT7W//tsrKLkRdMnciFNzNC3MFZjRXGnK42yLqboTaofcGzhuReWN/pa9zaTyP7JAp
+	 hzLC6KLoAmyaruw6bX+GbhiCF9iIf9rUZDOtelD4ktZQQzp3CidKgzsW0KA+UymVmRmJH
+	 hWwvlQPtXBdUVu4yg7FMLBM/7G+4ZYORZFwurWRWbpleCmzGeZNLgHXJ1yQ1idjOfaVnj
+	 YANTcfWlM+tHinUuZEk2MF+LUQcCX5XfDp2C+VFFTCwBObriSrJza8WQP7muKJnoOYA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=axCIDxql;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A7A8606A322;
-	Fri,  4 Dec 2026 05:46:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A7A8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microsoft.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A325D606A690
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 05:50:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A325D606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=Fr54Pr+J
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gsqN3Bseq3M6Gce3qPn9xxHz6+8EEWIVUbEr/zj65b3u+EFGbu71IcQiM5iv3esEnYyTR7Fc99jeA69KjksMPDhZ+/Z6VCkTm64i9sBCJPbDn8q+pvrIk+4xs4HV9tcHUye/pIF11uObzMj0+AYFhJoifbOhkU3WNA3mMm8iaqi+ba4uHmGXtHy3pQKcvVJPbl6FpZe0E86Banqo+WLoeICbhbVJYSB+huAWFBj2QSEH1D9yU3oKDRFQGi3Xg9yW7Gz8Ad0fqP+PvvSvBQCMT3oqgYqTBrpF0Blaa4gr3A4mJmvlBQJbu3hA4DxcF4HRbhjEu5t32S/F101JX0KgrA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=m8792X6f/cTZKMCeAe2+RtDnKOjyu4+Ed4Zjnzqd7Mk=;
- b=QPOnwT14K2HfIT9SMWo2pzccWt8JojxFaCmQ2R7q+/aG3zW1XnL8OcLNNeLc9EiJv84KGwhuWhF5q4vb3eowv/VCOgR3jnH5R7QIlQjsnVMsizKiDO1e7P7Pf83j2azKapz/sFzNFLDzpQzzZ08C//uSPNOWKsSjS5OLLlAtgEg4MURv6IfVipDWZOTkSvUWx/8mmuuXCaZmZ9CC7jdbCz8vGr9aZ2mqx1slg980pOHxDfNB25Cla0aorzTDan81P4XyCVLKYAJWe1Uaxf9LnukSG+4Lg8JW0Rha91H64y2dZ4Cb6kIhbmiUwjv06l2slcZLUZuAu2gZCDo5LsYpTw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=microsoft.com; dmarc=pass action=none
- header.from=microsoft.com; dkim=pass header.d=microsoft.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=m8792X6f/cTZKMCeAe2+RtDnKOjyu4+Ed4Zjnzqd7Mk=;
- b=Fr54Pr+JNMPS8NsWvUivEM+KTtitQqiY8yzqd6yoaRQQWyv3eRZ0ZanLyGKcqtXte3QfUYxW9Q8vTWExBW1O9I2Fzom2wXgIN4Re7ooK1At525WlP7w3G4KQ+ynot+BMKiVL5396+NkVqTj5pBtXjrfYP2yj59NDMJlAJ2AK3MA=
-Received: from DS2PR21MB4868.namprd21.prod.outlook.com (2603:10b6:8:2b2::17)
- by DS4PR21MB6284.namprd21.prod.outlook.com with HTTP via P2P; Fri, 4 Dec 2026
- 05:46:04 +0000
-Received: from DS2PR21MB4868.namprd21.prod.outlook.com
- ([fe80::a348:74ac:3a15:9b9b]) by DS2PR21MB4868.namprd21.prod.outlook.com
- ([fe80::a348:74ac:3a15:9b9b%4]) with mapi id 15.21.0709.005; Fri, 4 Dec 2026
- 05:46:04 +0000
-From: Dexuan Cui <DECUI@microsoft.com>
-To: Michael Kelley <mhklinux@outlook.com>, Haiyang Zhang
-	<haiyangz@microsoft.com>, "wei.liu@kernel.org" <wei.liu@kernel.org>,
-	"lpieralisi@kernel.org" <lpieralisi@kernel.org>, "kwilczynski@kernel.org"
-	<kwilczynski@kernel.org>, "mani@kernel.org" <mani@kernel.org>,
-	"robh@kernel.org" <robh@kernel.org>, "bhelgaas@google.com"
-	<bhelgaas@google.com>, "davem@davemloft.net" <davem@davemloft.net>, Jake
- Oshins <jakeo@microsoft.com>, "saeedm@mellanox.com" <saeedm@mellanox.com>,
-	"linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Aditya
- Bhamidipati <abhamidipati@microsoft.com>
-CC: "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: RE: [PATCH] PCI: hv: Don't use container_of() on non-vPCI buses in
- config block ops
-Thread-Topic: [PATCH] PCI: hv: Don't use container_of() on non-vPCI buses in
- config block ops
-Thread-Index: AQHn9rUsLTUIFzvGvhP1YJDkWhAeGLciMzHAgBU+MNA=
-Date: Fri, 4 Dec 2026 05:46:04 +0000
-Message-ID:
- <DS2PR21MB4868AB97EFEFB2C56EE7E0D8BF4A2@DS2PR21MB4868.namprd21.prod.outlook.com>
-References: <20261119192937.570043-1-decui@microsoft.com>
- <MN2PR02MB6863EA116937BB7CCA32E523D4782@MN2PR02MB6863.namprd02.prod.outlook.com>
-In-Reply-To:
- <MN2PR02MB6863EA116937BB7CCA32E523D4782@MN2PR02MB6863.namprd02.prod.outlook.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_ActionId=19c3f093-5c0d-49d8-be15-dbd02ca08b56;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_ContentBits=0;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Enabled=true;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Method=Standard;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Name=Internal;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_SetDate=2026-12-04T05:22:04Z;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_SiteId=72f988bf-86f1-41af-91ab-2d7cd011db47;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Tag=10,
- 3, 0, 1;
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=microsoft.com;
-x-ms-traffictypediagnostic: DS2PR21MB4868:EE_|DS4PR21MB6284:EE_
-x-ms-publictraffictype: Email
-client-request-id: a8b9825c-b1a0-40dd-a542-d14b29193c69
-request-id: 89d72e0c-8a9d-44da-b48e-08df51c9e2df
-x-ms-office365-filtering-correlation-id: 89d72e0c-8a9d-44da-b48e-08df51c9e2df
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|1800799024|10070799003|7416014|376014|22082099003|18002099003|921020|38070700021|56012099006|261026121527099003|7146999003|261026140227099003|261102123227099003|261028144727099003|261021121427099003|10067099003|261022105027099003|261009223027099003|4143699003|11063799006|6133799003;
-x-microsoft-antispam-message-info:
- xENZ44SFJlClq8WxUHA3uBmlsXodMq7vKkmh+HPGJpCFcvFf2Mkv50aOPxJfhTjWGTPYHqMdLG1cDB9og/N6G/fKjQndkuRDbpO7QOQdHnDcNIz7uqfiU1ZH95sBYhsimpg8/mvMGKywedIFCSL1AD89NWAInzAGSJvI0PTZQHzxBdMl82eWb+QdMTZrJfnU+7I2GYNcs8QpcLwtTOA1XqBg69CUlVQ2MVcvf3ZwmpVMoEIvYuxnCyPAgV1kodOqR5G7MyrwuQAU85fpil5/OKZIpzuisR4HkG82K6DNDuGr+lCdGkw1qV99XbnXbcEsy9eClg8vbqG/KWfdsjMXFqtyaFWWUZptk+y9OT/wXUnOnOBd9yM10dV8V1sGi5MHTbmlfBu49jvKLNAyN3fqli0oYkqtUEg5/dz7FU55jO130G3PZUJLrQ4ezPl2Emqe7TWAZuyOnyAgAfywJJw5OpGZrPVg5H1Xw8Sa9h8dHsWnpT9DcTHDimP79JfFR+7t88af4PtQWTfB7egrsBL9E77zkltTCrAZSUQ7JGI0XnWk9/uLDlaGrE01FU7ZyBoXZd1krzbWQfKjA0FrLjiKIny0U8hTzZEvRcpJeuh0dfjDeAGoU65/7rQ3+s2kj5XYeZ+o3ABdxhlhNFTPD8/egSJEjQTlhEVHqkm8jOifPE2+qNOmJAYbnT4WzGNQu+5gZICt793ETRxjfA46/us8fl20Qu6I/fu6lzMYfzo+jYj8RPste3yc5vNylaLh8emY
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(10070799003)(7416014)(376014)(22082099003)(18002099003)(921020)(38070700021)(56012099006)(261026121527099003)(7146999003)(261026140227099003)(261102123227099003)(261028144727099003)(261021121427099003)(10067099003)(261022105027099003)(261009223027099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?E2PMypL0DSGfVyc1TNt3aZ4ZEe5qMT7Mm4STQaUFAl63DJroXrieCPOZfY4X?=
- =?us-ascii?Q?TO8SJXwGb53jeCfUfYlJ/buurlYPy4LzFj9nfNW3HWFBs5lW4OJC8Ccl5MfY?=
- =?us-ascii?Q?lDn9QBxiUJiBcZSm30mnxMVGN0r0S+Ne6Whmub9Dr0tpY/uStRaegCfgPU9Q?=
- =?us-ascii?Q?BHiSrYvuR179Cx5SZ+oDPLV6ZMvYKDPFyOWbcjf5fw/s5mqqfs+DwDNJ7lVV?=
- =?us-ascii?Q?WTL0Dbqx7iDHfKoMi3pOSePHreA+8yYxzEBFiVQMzKL94JLqUC0F4BOLFf7e?=
- =?us-ascii?Q?J9oLvkE68BQkdn0nS46RLF39HaAv3BhrVHhkLRqubVVMjlg8SyDQuTE++ATf?=
- =?us-ascii?Q?1MWrQFZ8UQ1l7PRhV6FWF9AgMT82VEndvPeTN10aIh8E5zPBoi8R7Yl6O+5d?=
- =?us-ascii?Q?Om9jduOWnjp6jz8g6fsTNpckQilkv8XJymLwOb2LWUX3wR9uStAbFBQPS6uG?=
- =?us-ascii?Q?uOHwBwNWPXFJiDD2zrdbLEm1t4gI+Q1WQLhW7J77nqPlatqv87dlGO+7iqJ0?=
- =?us-ascii?Q?rmMHQRzrdKaofI3Qk4OHGXrMr/8bawKugaCe1K7mnnD/Tj1sBe30xbecjiX1?=
- =?us-ascii?Q?tTSxB3Tzu/uWjKYOmEWqyN1KDdNFswON6dQLt0TbEY1qushvbjqKnk/aRD80?=
- =?us-ascii?Q?MNtU/rN94F6yj+XDXakFUHcWc+w4cJrOGkzq7BdF2NlbDmdr2XQ9eG5u0EkA?=
- =?us-ascii?Q?FtkpbLThGI43kg1t4Zy0J4MOnMr4ifsYTolnvqmGtTkJXZnuaLiFni+UeZM2?=
- =?us-ascii?Q?MVrmZl1l/mlmq8zil3EtIVobyUXVWSScDGW8Dn7Ba6dlJYac48crbk8JCPRv?=
- =?us-ascii?Q?6gvLsqbsd4caQsWbs4Bioq52HYrqWacjMkyRXeMwrmxAmjyXIQtRT2fsVKQ7?=
- =?us-ascii?Q?e8qwrvOvTQxJg7DDKkhY5W/u3IfORWEnKbKTspEr59KcSI4C5NLk6YVqvE3+?=
- =?us-ascii?Q?jzGCfGWOy6YbP/FIh2yNbVFMxau9ESrhQ7lgQ6qojsTk5w27p1a5oGqRNqTV?=
- =?us-ascii?Q?PMZfeVOwQzrhRUG17RDV9aZm2dETPTdqPq+8A8z4JQ4Uw5fkqKezn96DnCf9?=
- =?us-ascii?Q?gITZewqVtBefjFIYSRcOy0QcDGYAd86fTi7bsUyOJ/DXr8gMxRcpqgeN3TR8?=
- =?us-ascii?Q?6648N577Qgc0UOGH6gDUlu7+T2Ffv1JMrms6rTe0TZYO844Cs+Rg8oP+7Bm5?=
- =?us-ascii?Q?JxSboiojCZLTSe9Q3iJHBH17dO1bfyKUR7AlX7IVJfjTF8aCK6GKGkPbsLRc?=
- =?us-ascii?Q?CUaMf/PjGfdplym3XS+kKqsKikzR/6IvSXiZKl+eel6UVAjC031NudNTVnIv?=
- =?us-ascii?Q?bpsmGKX9SbRcIkJyo3KdK5uk8fgrj4wnZLQNJtGNXoeHV1DWGW6Ca5XATQqJ?=
- =?us-ascii?Q?el7OiF0TJNfrqdsELK2DhKYQ9BarAZbIEH7q4exYcl7ycROz+V3NPT6Zd3kl?=
- =?us-ascii?Q?amceSYmBAZCvTev+4j01PpTQyhZr3lOt7Z09HNcE/Z4sYDdTFGZY18EZso5r?=
- =?us-ascii?Q?uK1SRKG+fZyPhle745hxqSKqwn/TVTfNgSJ+xpZl0fzHzPRtulMZOctMdvC6?=
- =?us-ascii?Q?F+L61QqWOdBDXxo80oNI/F+NdM9hqxBYiuZQCcZRxZZwH321slOHjvKhYyyf?=
- =?us-ascii?Q?thW28Z//I+6OsfIY1YnLuTQPNJoC+z41VdUHJFceRaWI4Scji2imNZQMTfoq?=
- =?us-ascii?Q?Waki8pZw545SYpniRBL+a5tVmdJER4zOpB4zHrKXpgpVdL0a8DVNp8bwcIHt?=
- =?us-ascii?Q?Olh72cQIthQvRoy8ZNjdnCDp8lUPHUA1uJMQL/TiD7Q3Ztadr9tr?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=axCIDxql
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso210740f8f.2
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 21:50:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796363457; x=1796968257; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sfdtX+AMk0GV0DFugLCQwp2uj2b2EuXXPOZwDXZXvyA=;
+        b=axCIDxqlwSRz8j7m7Xo4UmcKgi2/mKMNQpaG5yHvKWATtkL3tauFi2bdcoymioEZW0
+         r02KTQikJuNyHygAxiM3rItPn+W57B++DODCoWYwvd0WGqTxmCzdQ9KLe6ygadJpsqhH
+         fr9nSsgTlbRDpUstGGEtq1uJh4jKWYVfL2cr6KLOYE2axDZOyvQveGNWED4uMKD2aOLA
+         vTCLBTdHw5zMdy+LOQzZS0T6jFoJ2Ri6ScIykG1baxFP75YP+klJJi33H+zPiFI/RKbg
+         L2ubr/pXGdPPpHgPFpu468yDAgnXX9wAPqwW3EXvD+YqYOjXE+R6lXPiKxmr/eemIWsq
+         IZKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796363457; x=1796968257;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sfdtX+AMk0GV0DFugLCQwp2uj2b2EuXXPOZwDXZXvyA=;
+        b=gAoH4DAKhbVY/KSf5SiumG7EUZ1anovCrJgDMAqt7b50mC+MmRuD8IqFogGepWdOzd
+         E0XJYrjIfNZwyNsyIUwt7e+AFYW+Y+nEcijWMtYJLeobdr3edcqzTRFn5LZnufvA9l0z
+         cTGr6ouq/k0yGtqZUoddxftIKH4myQ4IM4MwlFh7xxoncNjQlONGb8Ca0MPqDuWcUFxF
+         yCa7x282/Jy/RI3zSRUxBkEANPuhEvVO2b8RoWN8J2djlSqFMv39ENzTsnYW32xngWJx
+         ySD9W1tvunbAMimbKkeb0SRrsWqteHhrmUH/AfFZ72rxBG9aCFRDathfy7v7ipGaaYFc
+         juTg==
+X-Forwarded-Encrypted: i=1; AL+hErGe5EhEIQtNuBaKOnhR+KoyztBxFiglxA37qafkKzCbrnGIZ2fg8+nAgTnNGj1eInJZyva7qKg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/RGs2CxcaGP8lsh3gb4hLfnGxgpPvsIrGUl9pfP1mxMrMgov82
+	hyxutQTp0VisNn1FPYloT51JNyu4i7Y4Up9Qo410dAwXWpZx3HiXM9Hh
+X-Gm-Gg: AZFdTZdWFtGNzSdK92rgURF3GIOHRqFUPqBkw7xhcq8o7ZqjcmmxrRWzlb2LVlkl0zh
+	9da7+QxowqVU6IV9eg9tq7Ath7nG5PIVFk45eI6+KaJbU9o8QLFxcP8c/pPo5sTgTCUUt0y3hSO
+	Xoh/w4qGY7bIkBtwwHOjwJJj71SZWkBtrAV8hNS8lUQVVh4B72LFeNhorGRSMKJVEWHZkOeSnrb
+	iXhtvv8AFLj5hWyXxSEp/Hb7efJYWD2iIO2GqGH6bldhBywl+gq0bfpUCxjDxZ2FZipbZC6wZgC
+	8lSrkdTmlDVoD4TQIf+CFho/mxmV/ot+FfnFddY4JspVMc0wstsjMXH12xPVAML7o6HEVSuED4V
+	dX4BV9Fs/4tesJeTIGGmo/AdWLGnfj8+6qdVkp3wwpUcuH240D9aI8er+0lUJYXMbhTWwHX2eEA
+	9xnYjHAgZu8kKY5/T9KaXA5LUPz7Ywz3gL8Ku0SwY6qxMAPX+ZbxLDrsAsl3A1Vxs9AzY4zZKfS
+	ZAbq4K12d8mw2iJKgT0g05MRFR4TSXzvN2hAg4ducvTmqlsy2rBCwuykpta2vZGMHAvZSZa18hu
+	7raFJGTdsYJoFLadc9Xxh0wXTqUK26WNFhTaY7dVjG/bgU77GAbBDnfzuohF0TElCMY48NBPpaL
+	yNoLplKbkzcMUpxhPgPVl7w==
+X-Received: by 2002:a05:6000:4a08:b0:48e:bf0:30f with SMTP id ffacd0b85a97d-4d1ea1d6039mr1706371f8f.34.1796363456990;
+        Thu, 03 Dec 2026 21:50:56 -0800 (PST)
+Received: from Raghu007.. (sgyl-44-b2-v4wan-174108-cust110.vm6.cable.virginm.net. [80.1.81.111])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm3392911f8f.37.2026.12.03.21.50.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 21:50:56 -0800 (PST)
+From: Palla Raghunath <raghunathpalla.0209@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	Neill Kapron <nkapron@google.com>,
+	=?UTF-8?q?Micha=C5=82=20Nazarewicz?= <mina86@mina86.com>,
+	Shuangpeng Bai <shuangpeng.kernel@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Brigham Campbell <me@brighamcampbell.com>,
+	linux-kernel-mentees@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	syzbot+6227549bd2c8a1ec8ba0@syzkaller.appspotmail.com,
+	raghunathpalla.0209@gmail.com
+Subject: Re: [PATCH v2] usb: gadget: f_fs: fix use-after-free of ffs_dev in ffs_free_inst()
+Date: Fri,  4 Dec 2026 05:50:55 +0000
+Message-Id: <20261204055055.42724-1-raghunathpalla.0209@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <2026120350-conjuror-width-14d5@gregkh>
+References: <20261120230711.14330-1-raghunathpalla.0209@gmail.com> <2026120350-conjuror-width-14d5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -160,78 +107,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: microsoft.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS2PR21MB4868.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 89d72e0c-8a9d-44da-b48e-08df51c9e2df
-X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 05:46:04.5895
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 72f988bf-86f1-41af-91ab-2d7cd011db47
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Li2lNfUe/+4DU2DnbMWj0UnbRKgaMqJBaBPUTuVt4d4lopcXtVJopHNrO7hEExPe7V8jUgirHZYr6IS8+O0H4A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR21MB6284
+Content-Transfer-Encoding: 8bit
 
-> From: Michael Kelley <mhklinux@outlook.com>
-> Sent: Friday, November 20, 2026 9:41 AM
->  ...
-Hi Michael, sorry for the late reply!
+On Thu, Dec 03, 2026 at 11:16:58PM +0100, Greg Kroah-Hartman wrote:
+> Isn't this fixed cleaner by:
+> 	https://lore.kernel.org/r/20261120210616.2293426-1-shuangpeng.kernel@gmail.com
+>
+> If not, please resend and explain why that commit does not fix this
+> issue.
 
-> In addition to hv_read_config_block(), hv_write_config_block(), and
-> hv_register_block_invalidate(), there are two other functions in
-> pci-hyperv.c that do the same mapping of a struct pci_dev to a
-> struct hv_pcibus_device:
->=20
-> 	hv_irq_retarget_interrupt()
-> 	hv_compose_msi_msg()
->=20
-> Also, hv_pcifront_read_config() and hv_pcifront_write_config()
-> do the same thing, but starting with a struct pci_bus instead of
-> a struct pci_dev. Maybe hv_pci_dev_to_hbus() should become
-> hv_pci_bus_to_hbus(), and callers can pass pdev->bus as the
-> first argument if need be.
+I don't think it does. They are two different bugs on two different
+objects.
 
-Good suggestion! Will make a v2.
+Shuangpeng's patch is about struct ffs_data. ffs_func_unbind() drops
+its reference with functionfs_unbind() and then still takes
+ffs->eps_lock, so the patch moves functionfs_unbind() to the end. It
+only changes ffs_func_unbind().
 
-> Finally, there's hv_pci_reset_device(), which currently does the
-> same sysdata container_of() trick, but based on the bridge. Even
-> so, the struct pci_dev as also available, so hv_pci_reset_device()
-> could use hv_pci_dev_to_hbus().
+This one is about struct ffs_dev. In the syzbot report the freed object
+was allocated in ffs_alloc_inst() and freed from ffs_free_inst():
 
-I agree, but so far hv_pci_reset_device() is only in the PCI tree's=20
-"next" branch and is not in the "for-linus" branch. I suppose this
-patch should be based on "for-linus", and should go in the mainline
-first as part of v7.4;   v7.5-rc1 should have hv_pci_reset_device(),
-and I can post a follow-up patch for it.
+  Freed by task 17408:
+   _ffs_free_dev drivers/usb/gadget/function/f_fs.c:4336 [inline]
+   ffs_free_inst+0x233/0x2c0 drivers/usb/gadget/function/f_fs.c:4152
 
-> This a long way of saying that there's a consistency argument
-> for using hv_pci_dev_to_hbus() [or hv_pci_bus_to_hbus()]
-> throughout pci-hyperv.c instead of just on the hvpci_block_ops
-> functions.
+ffs_free_inst() drops ffs_dev_lock between ffs_release_dev() and
+_ffs_free_dev(), and the dev is still on ffs_devices in that window. A
+mount with the same name can pick it up through ffs_acquire_dev(), and
+the umount later writes to the freed dev in ffs_closed().
 
-This patch is tagged for stable, so I hope the patch can be as
-small as possible, but maybe I can make 2 patches: #1 only
-changes the hvpci_block_ops and is tagged for stable; #2 only
-changes the other functions and is not tagged for stable.
-=20
-> Separately, it seems a bit fragile for this mapping to depend
-> on the sysdata memory being allocated as part of the struct
-> hv_pcibus_device (vs. a dynamic allocation, for example). Of
-> course, that's the current code, and it works. But I'm
-> trying to think through whether there's a better way to do
-> the mapping. Just my random musings and not something
-> that needs to be covered in this patch ....
->=20
-> Michael
+No gadget bind or unbind is involved. ffs_func_unbind() isn't in the
+syzbot report, and my reproducer only races configfs mkdir/rmdir of
+the function against mount/umount of functionfs, without ever binding
+a UDC. Shuangpeng's patch doesn't touch ffs_free_inst(), so that window
+is still there with it applied.
 
-It looks like it's a standard practice to pass a private pointer to
-bridge->sysdata, and later when we have a pci_bus pointer,
-we can get the private pointer via pci_bus->sysdata, and use
-it. This doesn't look fragile to me.
+I'll resend v2 with this explanation below the --- line.
 
-I checked=20
-    grep 'bridge->sysdata =3D ' drivers/pci/ -nr
-and found a lot of drivers following the same pattern.
-
-Thanks,
-Dexuan
+thanks,
+Raghunath
