@@ -1,78 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387528;
-	b=OobUVCAmKSsVBPlg4d/22DGcl/KSoygF2wMxAGGjR9SbDp6ZvENMUhVlNFwDVzm10WAJ
-	 9msZZpebAVQlgosgKvGKdmkMYrYe7hd2sxOWuz249YRDIO/66viaEvHvvYzmNvWy0r4vm
-	 O4CPChvSRoJrRYWhNFkFpBmMorl0uPCsAkpJ8AgMEtzsvGBigrCtm/ocYmqZ7afd2viIp
-	 Mqlwv8ZvReeSLdnQTsbl796EnSpUo4n+tuyehJblVQ3DnsjvzXu0CuG4I/bavS2qNN+cL
-	 fcoBH8pz1YA6d6q7A1dKdzy5+p4DMuJ/3zpH0ClFAKdEXs8hEMxSHU/PaSBCNu0Huzg==
+	t=1796387529;
+	b=sMDcykyU+pE09o1+lhfsVUkOt7E5qrqdoWSlONNjzlIw6YZ/4EIQGN7Qy6pBkhCjcSGE
+	 Yc0wr6hCw36De7dEsWPOIGkUEKjytZTeZlVoItjGA5telJP6VtooAYaWwCQ+AeAs2fMH6
+	 UYBT5zHDx9YnJFQmvI/BKm3AKfd2Zw1tH3CuC2C+7P2wfhjShZsOEAZcpyYJRcLFPgfCp
+	 BgyNjX0wMiMIqd96gN27i9FJTEySJ04Y9xJzFmPg8RACPskO4tIbknWjHT4dgqH3xcpPI
+	 o4VP87TP2k2wuPWwlZ02P3D5YD+wSXigeh/B/Hff/b7WU4Urm5ruDWZHPsC+/RyMPgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387528;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:Organization:MIME-Version:
-	 Content-Type;
-	bh=T20+J6culZzqehKWIpENaHJWn19gewY03GU3Lg2vTcI=;
-	b=swz4+j9np7FtadQi4kdVsti5eP6o3wAWiAMBGEQ0eO7azuraDcqWeZl+Roi2A+j06yif
-	 TxImudyvDQ2dBbc3Iu2agYHrrE1HRz7rk6u1ChimrXzW1uh7Kv+4QVJ2o9/u64Koq5e9G
-	 uP5QePk7WvaSUUqSndsEvyWR5sgjNrHI78uySOU6vmpu3rjJDGDVOE9OJ5vLwZrvaeYcM
-	 LpPjWlzYay+kg6HTIQrgGwS+bXAht/oWAZR6h739eAg/1Cd/tXa7wOJJv38O5a9lPuXjK
-	 T/imZa56jTOfU94Mfn747hSWfh95yUmYrzgSmxeO+3O/+udg6bbg4iJRklcKCQjuqJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387529;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=23mBxmMmqrQbohfKhkpnAys3ufYeafSq29VWv3Gc7dc=;
+	b=MAVSByzNxcTcbGid3eLz9cwAu5DvPQohk/gKV5kzOMSnXzUL81fdBUaYfMiSm34YLUPS
+	 hTkz3TEUwWOZEKd8DxFHdpZf+/Bk9MS5poSh7YDrU67KmQi1ctYcqHeyK+juIjHx6yb3q
+	 n2HWbWiIsfTCCfeSkfW7VG+0g711X0sDvTdS2sB5+y8KQmWabghl7h3e9F72CIT1mj/YA
+	 1Ed8Jv1/YtVhRhjhp+DqL4nlklmL9Z2+dOz6oAa7cVi1dS4+W53NgS7q3Va8qxlX+EyJK
+	 fyxTVGw6g03Zr/IlD6rPvgTJ+xKZwKzLLVjlKX9LjOZMg/Rm+VkTa4lk6XqaTZ2ipyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dypJDWCt;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A8peTxQX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0612A606A330;
-	Fri,  4 Dec 2026 12:32:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0612A606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB900606A32C;
+	Fri,  4 Dec 2026 12:32:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dypJDWCt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796387529; x=1827923529;
-  h=date:from:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=T20+J6culZzqehKWIpENaHJWn19gewY03GU3Lg2vTcI=;
-  b=dypJDWCtxxJDeFd7dd7ZpkNKHK/V6wu9rmVl6Qtz+D+YJdT/ZUM1tFom
-   cb729gR1txknIQw6EwGzgToAhuln1I4raabsdbHaFTLd1sjBQ32uLIFBS
-   HddXKVeyStWuGa+wRloP8RmUNQ7M76FgXVFlc2+GrVIjKvWKIIm1pmXM6
-   Nq5CGF9v1YHSRgvBohxhdRqLyQca7d7mf2HfgqCMFLCTbxF/FrnbhDjjq
-   LzdCH8tVPgvk8JINPypBHX1y8g0iKj3YbGu9zC7H8490GckqMqqm8ivqQ
-   rynJ1R6FyfVtFa10rJ0kr2LvlcQ4+xC604YhLzrd0wqbxjZHgC6BvSYw7
-   g==;
-X-CSE-ConnectionGUID: YEuopJ3pSOa+9YKaSo69aA==
-X-CSE-MsgGUID: zmYfnPB2RWe30w7gS2eO5g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5224115"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5224115"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:20:07 -0800
-X-CSE-ConnectionGUID: BJiBcnHuRTOez+6yu0tozQ==
-X-CSE-MsgGUID: wNC9rlGkT3CDUYnFMZPmaQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14454957"
-Received: from ettammin-mobl2.ger.corp.intel.com ([10.245.244.248])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:20:06 -0800
-Date: Fri, 4 Dec 2026 14:19:56 +0200 (EET)
-From: Kai Vehmanen <kai.vehmanen@linux.intel.com>
-To: Yogesh Gaur <yogesh.gaur@intel.com>
-cc: Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
-    Jaroslav Kysela <perex@perex.cz>, 
-    Kai Vehmanen <kai.vehmanen@linux.intel.com>, stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] ALSA: hda/hdmi: intelhdmi: Skip ELD notification
- during hibernation freeze
-In-Reply-To: <20261204121330.785676-1-yogesh.gaur@intel.com>
-Message-ID: <d1f65f38-2ba0-bc72-9ce5-1f7099b8c08d@linux.intel.com>
-References: <20261204121330.785676-1-yogesh.gaur@intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - Westendinkatu 7 02160 Espoo
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A8peTxQX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 249F21F00897;
+	Fri,  4 Dec 2026 12:32:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796387529;
+	bh=23mBxmMmqrQbohfKhkpnAys3ufYeafSq29VWv3Gc7dc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=A8peTxQXxAPj/tu3FzDL25IkHI1ytJyqRkUAaJF8AkfPm+PyJsX7Bdl29V6UjoXdG
+	 irLqN/4yoPVl48JrdBKXTMZGM1ukzBp69Yj860NWhnZWGeJIDkmPF/TZW0fQl0Vr0z
+	 SH7svq0bFzqqA8Ng+BfUuGZrpFJzuxrCu4OIXez8=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Tejun Heo <tj@kernel.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0284/1059] kernfs: dont repeat or skip an entry when readdir resumes
+Date: Fri,  4 Dec 2026 18:56:55 +0900
+Message-ID: <20261204100651.629943075@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,32 +63,140 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-Hey,
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-On Fri, 4 Dec 2026, Yogesh Gaur wrote:
+------------------
 
-> intel_pin_eld_notify() skips ELD notifications in PM_EVENT_SUSPEND but
-> not in PM_EVENT_FREEZE. On hibernation restore, i915 resumes before the
-> codec, so the notification enables the silent stream on a codec whose
-> controller is not restored yet. The verbs time out and resume takes
-> about 35 seconds longer on Meteor Lake.
-> 
-> Skip the notification in FREEZE too, as is done for SUSPEND.
-[...]
-> --- a/sound/hda/codecs/hdmi/intelhdmi.c
-> +++ b/sound/hda/codecs/hdmi/intelhdmi.c
-> @@ -166,7 +166,8 @@ static void intel_pin_eld_notify(void *audio_ptr, int port, int pipe)
->  	/* skip notification during system suspend (but not in runtime PM);
->  	 * the state will be updated at resume
->  	 */
-> -	if (codec->core.dev.power.power_state.event == PM_EVENT_SUSPEND)
-> +	if (codec->core.dev.power.power_state.event == PM_EVENT_SUSPEND ||
-> +	    codec->core.dev.power.power_state.event == PM_EVENT_FREEZE)
->  		return;
+From: Shakeel Butt <shakeel.butt@linux.dev>
 
-thanks, looks good:
-Reviewed-by: Kai Vehmanen <kai.vehmanen@linux.intel.com>
+[ Upstream commit 5ebcb578adeec7407dd501108ab2f423ca8e3e55 ]
 
-Br, Kai
+readdir keeps its place as a name hash in ctx->pos and pins the entry in
+file->private_data.  If that entry is gone when the listing comes back,
+kernfs_dir_pos() searches the rbtree for the hash and keeps whatever
+node the descent stopped on.  That is the entry before or after the
+missing one, depending on the shape of the tree.
+
+Landing before it repeats an entry the previous getdents(2) call already
+reported.  Landing after it, kernfs_dir_next_pos() calls rb_next() and
+steps over an unreported entry.
+
+With children A(10), B(20), C(30):
+
+  report A, ctx->pos = 10
+                                    A removed
+  kernfs_dir_next_pos(10, A)
+    A is gone, the search for 10 stops at B
+    rb_next(B) -> C, so B is never reported
+
+Only the repeat happens today, between two getdents(2) calls.  The skip
+needs the pinned entry to go away inside one call, which the next patch
+allows when it drops kernfs_rwsem around dir_emit().
+
+Before the commit 4e4d6d860b93 the descent kept a node only on the way
+left, which is a search for the first entry at or after the hash.  That
+commit moved the assignment to the top of the loop, where it runs on
+right turns too.  Restore that search, and step forward only when the
+pinned entry is still there rather than when the hash matches, since two
+entries in one directory can share a hash.
+
+While here, kernfs_dir_next_pos() called the hash @ino.  It is never an
+inode number, so name it @hash.
+
+Fixes: 4e4d6d860b93 ("sysfs: Add s_hash to sysfs_dirent and order directory entries by hash")
+Acked-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Link: https://patch.msgid.link/20260911182815.1992483-2-shakeel.butt@linux.dev
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ sashal: Adapted to the older tree's plain void *ns and direct pos->parent and pos->name accesses, since it has no ns_common, RCU parent or RCU name. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ fs/kernfs/dir.c | 38 ++++++++++++++++++++++++++++----------
+ 1 file changed, 28 insertions(+), 10 deletions(-)
+
+diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+index c01d900f09de1..0798f582149f1 100644
+--- a/fs/kernfs/dir.c
++++ b/fs/kernfs/dir.c
+@@ -1774,27 +1774,42 @@ static int kernfs_dir_fop_release(struct inode *inode, struct file *filp)
+ 	return 0;
+ }
+ 
++/*
++ * Find where a listing left off.  @resumed says whether @pos is still that
++ * entry; if not, the first entry at or after @hash is returned instead.
++ */
+ static struct kernfs_node *kernfs_dir_pos(const void *ns,
+-	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos)
++	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos,
++	bool *resumed)
+ {
++	if (resumed)
++		*resumed = false;
+ 	if (pos) {
+ 		int valid = kernfs_active(pos) &&
+ 			pos->parent == parent && hash == pos->hash;
+ 		kernfs_put(pos);
+ 		if (!valid)
+ 			pos = NULL;
++		else if (resumed)
++			*resumed = true;
+ 	}
+ 	if (!pos && (hash > 1) && (hash < INT_MAX)) {
+ 		struct rb_node *node = parent->dir.children.rb_node;
++
++		/*
++		 * Keep a node only on the way left, so the search ends on the
++		 * first entry at or after @hash.  The empty name sorts before
++		 * every entry sharing the hash, so it lands on the first.
++		 */
+ 		while (node) {
+-			pos = rb_to_kn(node);
++			struct kernfs_node *kn = rb_to_kn(node);
+ 
+-			if (hash < pos->hash)
++			if (kernfs_name_compare(hash, "", ns, kn) < 0) {
++				pos = kn;
+ 				node = node->rb_left;
+-			else if (hash > pos->hash)
++			} else {
+ 				node = node->rb_right;
+-			else
+-				break;
++			}
+ 		}
+ 	}
+ 	/* Skip over entries which are dying/dead or in the wrong namespace */
+@@ -1809,10 +1824,13 @@ static struct kernfs_node *kernfs_dir_pos(const void *ns,
+ }
+ 
+ static struct kernfs_node *kernfs_dir_next_pos(const void *ns,
+-	struct kernfs_node *parent, ino_t ino, struct kernfs_node *pos)
++	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos)
+ {
+-	pos = kernfs_dir_pos(ns, parent, ino, pos);
+-	if (pos) {
++	bool resumed;
++
++	pos = kernfs_dir_pos(ns, parent, hash, pos, &resumed);
++	/* Step over @pos only if it survived; two entries can share a hash. */
++	if (pos && resumed) {
+ 		do {
+ 			struct rb_node *node = rb_next(&pos->rb);
+ 			if (!node)
+@@ -1841,7 +1859,7 @@ static int kernfs_fop_readdir(struct file *file, struct dir_context *ctx)
+ 	if (kernfs_ns_enabled(parent))
+ 		ns = kernfs_info(dentry->d_sb)->ns;
+ 
+-	for (pos = kernfs_dir_pos(ns, parent, ctx->pos, pos);
++	for (pos = kernfs_dir_pos(ns, parent, ctx->pos, pos, NULL);
+ 	     pos;
+ 	     pos = kernfs_dir_next_pos(ns, parent, ctx->pos, pos)) {
+ 		const char *name = pos->name;
+-- 
+2.53.0
+
+
+
