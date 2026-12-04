@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388999;
-	b=acCaBAunVJtHbE6+mjCkFUxkOCPBMe/Hqeg+6teWzVwwB0BrYbefTlr4F5WAfpjzF6xT
-	 ETFn/kanwdupfVFitBJBfmEN3DuHGG+1qncoK3bc/G/+hWv8GYMGRLBIvTm1gH/za4a6o
-	 FrXV/v1AuIyVgYhpWLVaXf1+FFwC6ITpFKYGM3Nqw/DKDpZdNI8uUPa17h9hETfDQ+E/B
-	 bxfpHm8TvOgN1KzWF6XfQeORTC26/E1KE0sWvYlpJAMxc1wO4lBlrDDgALoG2h5TjyIFI
-	 /khv181yhorEulVj7SFlqiVOAJuOQs/NrlZ80qFpFlkjB4arN9hAI6JIAGlSNgH0zsw==
+	t=1796389002;
+	b=fsOKqVlBkKn0FUxicYAqTuODGyYm5TWHXeixl4vW33hZcl1jbo1k9kKl+Ada9icEtt5P
+	 nKNS35HrnpJIQJ/zIhdjZy3CMk3DV60rnjZ/hEAhOXbU72tR+tn/fXciNaglu0P8SUfHy
+	 1PByJldTrM4fs1GBW/VtpGjoOWoUXjuEaqPIPpcdvkFk5KoBIfkSBCLXfSTwE2ZgMB0YJ
+	 m/Lv0rgbOQYfhVVBOPLtIuKtCnJn5a/dqGjjs3jbcK9P4EZdWO68ex4w5Km+ZUXaN2bXx
+	 DdGqDlKOn1tzs+brM8Mepx7ChIpuAUcXuSN60u4uuJVMZIxWxhMpNuZy4dOSO2wJ5wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389002;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+IpCCqYKZpDR1kDsOry0P6p4MVMo44rAFVBAZNAX1E0=;
-	b=yIKBY7i6B0RXPDeqVVrsF8A/r+nUS6JU65jv+ZBxO/RlV23LP/ft2dX98qpHbYEWlmti
-	 6I4u0vkiNrIsaJq56RiKsqZjbc78y/94x9mbECI1/buuMWPk4jRP1Vy2ov/TkY9Xm8Fs4
-	 Zpqw24DPSDDSlOKarRDLNqm9w8VpGsrh11Tp2pMIl5s/LXLdsm7jpxLuFx9wBeKATUtr/
-	 oF+Te4daQybWQIilCVdriiR9kDTthsD9nTLuOnHj9I3LrutODXwKLjK+BOf8FMI+H03wf
-	 pUd9PvcvvJM9q6/l6vDTGlCV91ehzBtPar3zm8xpL4wCFw2dEx5loka182w4SmDKyWA==
+	bh=xTKAfqVt2qv6yVGN/M5aQSht3dAbLIZDtfh1xKdDoLY=;
+	b=RpVJrDn2scOUQK+XrBYNtlsUY1dUayRn7tokcvwyYHkoPEPEw8dUOYeA4/MXWBjzgmmH
+	 9QqG9SIVppKGuANCOgCGWqw72854iWhThh/HWrQ0BOJXC4AIs8yrnNoS1llcDRcOLfz43
+	 qfvUaz0bCAnEy009KKv87FSBhedbgxHpe3lz1QRv3XpflSXmPeDDAqh0m6GD43ep+SUhw
+	 7RrGq4CsGlKi6n/+54AWV/LPcoLVC2HX6jnVkwwp/8fH8dIm5pVy8iMm0JJGdmH+1LiDN
+	 VMCiH7ImJV4nBob+E/Pq9Gl1uYxi80gmTZbBJv1L7jkcqwVhtEgzvsnpX4Vm+wxzCWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vh2BH8Rz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LMsWDdyA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D47A606A334;
-	Fri,  4 Dec 2026 12:56:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10670606A33D;
+	Fri,  4 Dec 2026 12:56:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vh2BH8Rz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12E2C1F000C2;
-	Fri,  4 Dec 2026 12:56:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LMsWDdyA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 740DF1F00A05;
+	Fri,  4 Dec 2026 12:56:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388999;
-	bh=+IpCCqYKZpDR1kDsOry0P6p4MVMo44rAFVBAZNAX1E0=;
+	s=korg; t=1796389001;
+	bh=xTKAfqVt2qv6yVGN/M5aQSht3dAbLIZDtfh1xKdDoLY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Vh2BH8Rz0bSD8vjsBiaGksYFt5EyVhs1z7YjPtbYbH9gnG4lgoKRrNmsKgGmgXFZ3
-	 cH7kLiJ2u+voEaWbwJxR4Q/3DIGBAhpodzj4v9XJZkzEHISuZVoZE7aIlaNzKhS475
-	 OKrfIYMYw9xBW1OX3CL6rjCkKgO+OvqVKBeJJC4k=
+	b=LMsWDdyAcnL1A6yXo57PacB70Sxbp2SyLUJ+UJQMmpYQtIJlkElQYbHa1lhLK91G8
+	 bAxpj5Hz8ePCAu8RnxGS5twE52kqz8hdR56a4BkfFJ7hjReeCawBcrzZtvlnacMtbG
+	 Xvodc8HgZ+Mz3FH2rkh2L54WycoAaUFRxfoAes28=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Semyon Maryasin <simeon@maryasin.name>,
-	Joshua Crofts <crofts@kernel.org>,
-	Zhang Lixu <lixu.zhang@intel.com>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Jiri Kosina <jkosina@suse.com>,
+	Thomas de Gruijter <thomasdegruijter@pm.me>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0802/1059] HID: sensor-hub: Synchronize callback removal with raw events
-Date: Fri,  4 Dec 2026 19:05:33 +0900
-Message-ID: <20261204100704.802129005@linuxfoundation.org>
+Subject: [PATCH 6.1 0829/1059] Bluetooth: MSFT: Only enable the advertisement filter with monitors
+Date: Fri,  4 Dec 2026 19:06:00 +0900
+Message-ID: <20261204100705.498247372@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -72,58 +68,158 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+From: Thomas de Gruijter <thomasdegruijter@pm.me>
 
-[ Upstream commit abe10ad9c5fd868553b1262df403d5aaea3eff64 ]
+[ Upstream commit 4a8f9b7fb4f503f48e2ccfc67caa8b07d303f8a8 ]
 
-Raw-event processing holds pdata->lock across callback lookup and
-invocation, and takes dyn_callback_lock during lookup. Removal must
-prevent both active callbacks and future lookups before client state can
-be released.
+msft_do_open() unconditionally enables the MSFT LE advertisement filter
+on every power on, whether or not any advertisement monitor is
+registered.
 
-Take pdata->lock before dyn_callback_lock, matching raw-event order,
-and unlink the callback while holding both locks. This ensures active
-raw-event callbacks have finished and prevents future lookups.
+On MediaTek MT7922 (USB 0e8d:0616, firmware build 20260724) the
+controller then drops every LE advertisement: LE Set Extended Scan
+Enable succeeds, but no LE Extended Advertising Report is ever
+delivered, so LE discovery and passive scanning find nothing. BR/EDR
+inquiry is not affected. Sending LE Set Advertisement Filter Enable with
+Enable set to 0x00 restores reporting immediately. The Microsoft HCI
+extension specification defines the filter as disabled by default and
+does not specify what a controller reports while the filter is enabled
+without any monitor condition.
 
-Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
-Reported-by: Semyon Maryasin <simeon@maryasin.name>
-Closes: https://lore.kernel.org/all/CAM2dg7ewfVJSP4rFyhkCB1Rmd1+X56sAg=eUdbPthG2xrLqwQQ@mail.gmail.com/
-Reviewed-by: Joshua Crofts <crofts@kernel.org>
-Tested-by: Semyon Maryasin <simeon@maryasin.name>
-Tested-by: Zhang Lixu <lixu.zhang@intel.com>
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Only enable the filter while at least one monitor is offloaded to the
+controller, and update it after a monitor is added or removed and after
+the monitors are re-registered on power on and resume. Like the
+monitors, the filter state does not survive a power off, so reset the
+tracked state in msft_do_close() instead of sending a redundant disable
+on power on. A command is only sent when the wanted state differs from
+msft->filter_enabled, so this depends on the previous patch keeping
+that state accurate when the controller reports the filter as already
+being in the requested state.
+
+Fixes: 394566bf1e37 ("Bluetooth: advmon offload MSFT handle filter enablement")
+Signed-off-by: Thomas de Gruijter <thomasdegruijter@pm.me>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hid/hid-sensor-hub.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ net/bluetooth/msft.c | 46 +++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 43 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
-index 8874d368cd85f..764e0d16cec52 100644
---- a/drivers/hid/hid-sensor-hub.c
-+++ b/drivers/hid/hid-sensor-hub.c
-@@ -173,7 +173,9 @@ int sensor_hub_remove_callback(struct hid_sensor_hub_device *hsdev,
- 	struct sensor_hub_data *pdata = hid_get_drvdata(hsdev->hdev);
- 	unsigned long flags;
+diff --git a/net/bluetooth/msft.c b/net/bluetooth/msft.c
+index a89d77845ddde..050c515636dcf 100644
+--- a/net/bluetooth/msft.c
++++ b/net/bluetooth/msft.c
+@@ -475,6 +475,30 @@ static int msft_remove_monitor_sync(struct hci_dev *hdev,
+ 	return err;
+ }
  
--	spin_lock_irqsave(&pdata->dyn_callback_lock, flags);
-+	/* Serialize callback removal with raw-event callback execution. */
-+	spin_lock_irqsave(&pdata->lock, flags);
-+	spin_lock(&pdata->dyn_callback_lock);
- 	list_for_each_entry(callback, &pdata->dyn_callback_list, list)
- 		if (callback->usage_id == usage_id &&
- 						callback->hsdev == hsdev) {
-@@ -181,7 +183,8 @@ int sensor_hub_remove_callback(struct hid_sensor_hub_device *hsdev,
- 			kfree(callback);
- 			break;
- 		}
--	spin_unlock_irqrestore(&pdata->dyn_callback_lock, flags);
-+	spin_unlock(&pdata->dyn_callback_lock);
-+	spin_unlock_irqrestore(&pdata->lock, flags);
++/* Keep the advertisement filter enabled only while at least one monitor is
++ * offloaded to the controller. With the filter enabled and no monitors, some
++ * controllers (e.g. MediaTek MT7922) drop every advertisement, which breaks
++ * LE discovery and passive scanning entirely.
++ *
++ * This function requires the caller holds hci_req_sync_lock
++ */
++static void msft_update_filter_enable(struct hci_dev *hdev)
++{
++	struct msft_data *msft = hdev->msft_data;
++	bool enable, update;
++
++	if (!msft)
++		return;
++
++	hci_dev_lock(hdev);
++	enable = !list_empty(&msft->handle_map);
++	update = enable != msft->filter_enabled;
++	hci_dev_unlock(hdev);
++
++	if (update)
++		msft_set_filter_enable(hdev, enable);
++}
++
+ /* This function requires the caller holds hci_req_sync_lock */
+ int msft_suspend_sync(struct hci_dev *hdev)
+ {
+@@ -500,6 +524,8 @@ int msft_suspend_sync(struct hci_dev *hdev)
+ 	/* All monitors have been removed */
+ 	msft->suspending = false;
+ 
++	msft_update_filter_enable(hdev);
++
+ 	return 0;
+ }
+ 
+@@ -640,6 +666,7 @@ int msft_resume_sync(struct hci_dev *hdev)
+ 	hci_dev_unlock(hdev);
+ 
+ 	reregister_monitor(hdev);
++	msft_update_filter_enable(hdev);
  
  	return 0;
  }
+@@ -677,11 +704,11 @@ void msft_do_open(struct hci_dev *hdev)
+ 
+ 	if (msft_monitor_supported(hdev)) {
+ 		msft->resuming = true;
+-		msft_set_filter_enable(hdev, true);
+ 		/* Monitors get removed on power off, so we need to explicitly
+ 		 * tell the controller to re-monitor.
+ 		 */
+ 		reregister_monitor(hdev);
++		msft_update_filter_enable(hdev);
+ 	}
+ }
+ 
+@@ -713,6 +740,11 @@ void msft_do_close(struct hci_dev *hdev)
+ 		kfree(handle_data);
+ 	}
+ 
++	/* The advertisement filter is back to its default, disabled state
++	 * after power off as well.
++	 */
++	msft->filter_enabled = false;
++
+ 	hci_dev_unlock(hdev);
+ 
+ 	mutex_lock(&msft->filter_lock);
+@@ -1182,6 +1214,7 @@ static void msft_le_set_advertisement_filter_enable_cb(struct hci_dev *hdev,
+ int msft_add_monitor_pattern(struct hci_dev *hdev, struct adv_monitor *monitor)
+ {
+ 	struct msft_data *msft = hdev->msft_data;
++	int err;
+ 
+ 	if (!msft)
+ 		return -EOPNOTSUPP;
+@@ -1189,13 +1222,17 @@ int msft_add_monitor_pattern(struct hci_dev *hdev, struct adv_monitor *monitor)
+ 	if (msft->resuming || msft->suspending)
+ 		return -EBUSY;
+ 
+-	return msft_add_monitor_sync(hdev, monitor);
++	err = msft_add_monitor_sync(hdev, monitor);
++	msft_update_filter_enable(hdev);
++
++	return err;
+ }
+ 
+ /* This function requires the caller holds hci_req_sync_lock */
+ int msft_remove_monitor(struct hci_dev *hdev, struct adv_monitor *monitor)
+ {
+ 	struct msft_data *msft = hdev->msft_data;
++	int err;
+ 
+ 	if (!msft)
+ 		return -EOPNOTSUPP;
+@@ -1203,7 +1240,10 @@ int msft_remove_monitor(struct hci_dev *hdev, struct adv_monitor *monitor)
+ 	if (msft->resuming || msft->suspending)
+ 		return -EBUSY;
+ 
+-	return msft_remove_monitor_sync(hdev, monitor);
++	err = msft_remove_monitor_sync(hdev, monitor);
++	msft_update_filter_enable(hdev);
++
++	return err;
+ }
+ 
+ void msft_req_add_set_filter_enable(struct hci_request *req, bool enable)
 -- 
 2.53.0
 
