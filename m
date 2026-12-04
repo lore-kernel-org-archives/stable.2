@@ -1,65 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.194
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402187;
-	b=krxMhdRZejIA8AKFBR1q7TSxkrFx9eRoYdX9mMwComrhWC5s1GUdATPzHFIg9/Ys9us8
-	 CjDrqSUJv9uTgauUj2MTMDz+XvEsv0kwAm13zBKU53HkYoTWDrUF50IrdUDviyKg7aMXT
-	 7T7ZHVR1C1XOLfvofaoqQ+HStSfon3mUKZaB9kp5ktDyM/pbgeTrrayGbynTU0aDx20Le
-	 7EqoGKIAeLkjc9XX1jE/wn9afddplWfqctfR18GQEhjhlwbEjXZR6YlUbiFFatOhIntHv
-	 o8Lx9QV9Zgpfj96Tkj0qvNwLlw25G4FjxL6PlmEVIIaBIhe5AVpYOia8lkwBtbIKKzw==
+	t=1796402282;
+	b=wA6cysvrLaQdh76cIGblMUzECVk4zSPZlzkSy9lNZnhCDjoQAzTguRduubJaxgJ7O/jS
+	 DUC2WFi3a78QkaK+m1gIH2JLMRr1d4BjeeXbyRzeXXbXmeLTyJs0UREZlmbkfXEVHpO7x
+	 PmABDaReEyGpW8l4gFBJgFt3/ie4kyLCN17qi/NutFgfk0dEbYWq4qO4wl6wkPik/atda
+	 fpu0d4c5wz1wuyNVX/0B5xjEd3oX6I/ap0Yj7WTmDaUwpwhrSzJR3oCLdaeY+KbgyW+i1
+	 dSrMTs/71SegGa6l4j/ENxRI6wtX2nQF1qgJsm+0WzVmcE/Xh7GMnR/tyR2c8sNUkJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402187;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Pyb9GkQIWzQCUnpfJa2DRLjbakQGJJ05wdPqP+d8Gg8=;
-	b=eo7AwZw54qQNLcYgm51bjL3rpOioVrkPZIGTzvSju07zWT5FmzcAwK4rKMwhDHfarnSL
-	 8upfbt/RU/PT+v6B0kKZV4T+xxZGl/mus1nDaI4ZnP3wkecq8bXWwJm82kaUokN5PPOA5
-	 HyHmcVwfviHqcT85DJdciltlMwzraIniawT+o1/kTed27BSoZVKayuRr/JrIkOQiUQt+m
-	 2Z88YbwRtD0Bx5TZDWlBercCG4M+MA2wxDRnmaWirJSHhAgOx6+lfXfDmCVuDE5nQJ972
-	 NZTobCZos7ioCA97rsElMpu93kqidzrVOGv7x9WagutPFXPR2pQr9HjqFUAKqpPmkzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402282;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:Received:Date:
+	 From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=vnMMaN/XBjUVXkY2qd8rfSin1ojW5nHtXTx91WsS3pY=;
+	b=Qevj3pNxI5jVGE7sc5jvEF2X/3dI2Zs+WemL8ptcxw+lsdoJT2lKqoF2KK2Y43jcbm9F
+	 1jotEbJwju+bdZnnvZmR5w37lk8cZcBz+R4xmidJRdc4sPXBG83t17WcDqC2QC2Pwyvih
+	 39ZEnAiAqQnLmd0rwM9soBACbsXZ1kM7Yb8PfEAJWV9qIZjAKxdWUCN14hxo9RB58nswg
+	 +2D0cqiz9Giafcpf8ouamgL37BQAb3SNAeFsQp/gddzyMa3/qP5n3h+prXpKEYTX8V8S0
+	 +kK9P1sWL+Eq3gAictBxQx/PIb8BkOnctk0/7hPSXOIf3HSIxsSnoChtimDgYYDXu/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hcBpYMSG;
-	arc=none smtp.remote-ip=91.218.175.194
-Received: from mta0.migadu.com (out-194.mta0.migadu.com [91.218.175.194])
+	dmarc=fail header.from=debian.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V5lvs4FT;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37805606A330
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 16:36:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37805606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3A7A606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 16:38:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3A7A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hcBpYMSG
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=wVGiZc2BbWO+FNrqePFcxsmP0s6X4u6DnESlyw1xNNs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796402184; v=1; x=1797006984;
- b=hcBpYMSGrGmYN6pFvaJxFkxVcuqgmSJRT+B35PBOnJVMTYGeBG2BnnkN4wDKuT69tcdeh+k2
- KojxdTEItQi0C1Agw226likO9cyzp/+dQLCaRYGm701IKwu3tm3mazQcPK3g1EGyr+vbLBge+Rq
- +94juKCfprdaye7hJMc5mMBs=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a4dbaa9ac8ed91ec;
-	Fri, 04 Dec 2026 16:36:24 +0000
-X-Mizu-Trace-ID: a4dbaa9ac8ed91ec
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 4 Dec 2026 08:36:19 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Hui Zhu <hui.zhu@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, Chris Down <chris@chrisdown.name>, 
-	zhangjiao2@cmss.chinamobile.com, Alireza Asgari <alireza@asgari.net>, cgroups@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, Hui Zhu <zhuhui@kylinos.cn>, 
-	stable@vger.kernel.org, Song Hu <husong@kylinos.cn>
-Subject: Re: [PATCH v2 2/2] mm: memcg: fix memory.high throttle lost to u64
- overflow
-Message-ID: <axLr7FjjNvqOT1XB@linux.dev>
-References: <cover.1796367145.git.zhuhui@kylinos.cn>
- <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V5lvs4FT
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so17203665e9.1
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 08:38:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796402280; x=1797007080; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:sender:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vnMMaN/XBjUVXkY2qd8rfSin1ojW5nHtXTx91WsS3pY=;
+        b=V5lvs4FTKvvujwEtXAvEa7XQ2lwvkRCFN46FiPqxZZteiGNWTMOseUj1xR1dbEhnzK
+         LbW4QPfrRA4SaA8Z4xgT3zd7Izg9acdYl1REDZdw9cn4a2BNgS8/sGy67YEbhId70NxE
+         q/WgCcT3rWAszj3IkrpQ4h0Hw7aA1i6kUEhYlvBlR3sys81hq9K9m/oizouEV8aeLeU7
+         3hP9kXL5tKsqV4ZVIuYE7Rg8+2vhduW23P8EATHxO7SGmqch9EbXAx4xsj+0oU1Id2fS
+         hg8Rc4tcT3Q62tA8MMFlJ7CuywYA7vqqGaSVOUfsPKqLsoIjFY8FFY45XUxd0oqsBOB7
+         FU0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796402280; x=1797007080;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vnMMaN/XBjUVXkY2qd8rfSin1ojW5nHtXTx91WsS3pY=;
+        b=d56PBKQpYeWKxsBQzIzTIN3qeiaNfbOriXaq0uxJz3y9mbNd1JIJPWq4n83sNNkws7
+         L+fkKYOtC1d7ZiR9MnjqyBTIfyLueKomEEScK4xvZVZxObzF5hboANIa9x/ipDS3jpdq
+         uUPS6nuINERVTCG/Gv34bmSThlM5pttSga/GKIFA+66FTh/W0BBvShr5Y5jgbvq/UiVN
+         CwtkQa0hrJ94KTHpUyDF6O0CK0hu8F49FR4G/0wVXUZ09lwisJVLNCHvyPb405F2AOGB
+         F4zCmXG4T/heSU8oexFigCwBVC/xoCPbX8sMVlJCvr2QC6tARMFonYkDiuFbWnAK2pXE
+         wm9A==
+X-Gm-Message-State: APuU4Z+mrSU9Wt5ETZviDV+WustYljPdCx5gXBrFesAYmOM+eP8Af+gO
+	5VV9PxL45Ce18/p+pwpDzVlmlTV8wEPtswFG6HvrzCvMynAqzX2vuDje
+X-Gm-Gg: AZFdTZd5ZfVZgBI8zAxk0ytQLh6RJs4hY+1jaerKt099C2h8egRDFWYsvbgMB9A/x6e
+	IvxFLrBIm8+MrXnaXVL5bfRgnLjaN7rnMRoB2uqoIQG+U1uBqGezIExQIkxWLRJn6doGNk2fAOD
+	KYN7H+iHiCCPVRkhPCOpKgdkgjUWCSPUksf3UFn9jC+CJdb27K4vIUmhB0l19btRzb+4tb58uJN
+	ih1pVeKvh95ydy7QeV/xSXNg0iB3Ea+POSmjbXDiJyZd4bqHP6AJfAtzyJE4xYg3sxY/6eD4c7A
+	MylqugQenwEjars7UxuxJVOZ72pHqUV0uiqKKHKQgyFcWP+bHjiLyo0jDpa1MQo5LbIwmd8wALU
+	DsXiwkDC0YAdZDuNLyFTYJBnu7IQcUO54ycKvW6zLB141S9y5z3lTWVbGJzkTGFS/8Y+lmFAL8D
+	6k8ZYPGtxIEPgZGcK2qjyqU8S3jJJyyxBUxvuvZOynuHRMP023jGYYvKO20hhihBlvgvuPpM4x+
+	8ERzI7P9dCM5n3+UfAuiI+VqbjrFkneoemzuX/GYqj61wWLzaY/9CJnwDUr+Qi2lTcA1RRGpqI0
+	8NwYNPRP3R5j/RdTsvVeBE4VMa2GEhpoFlR3rgmW4NWeRBWPS2b5sB5JExenxCU=
+X-Received: by 2002:a05:600c:3f10:b0:4a2:526b:d40f with SMTP id 5b1f17b1804b1-4bbeb60246fmr56196345e9.0.1796402279980;
+        Fri, 04 Dec 2026 08:37:59 -0800 (PST)
+Received: from eldamar.lan (c-82-192-247-196.customer.ggaweb.ch. [82.192.247.196])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbdff53b41sm190394225e9.0.2026.12.04.08.37.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 08:37:59 -0800 (PST)
+Sender: Salvatore Bonaccorso <salvatore.bonaccorso@gmail.com>
+Received: by eldamar.lan (Postfix, from userid 1000)
+	id 6D4C5DC05EC; Fri, 04 Dec 2026 17:37:58 +0100 (CET)
+Date: Fri, 4 Dec 2026 17:37:58 +0100
+From: Salvatore Bonaccorso <carnil@debian.org>
+To: stable <stable@vger.kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>,
+	Francis Laniel <laniel_francis@npnm.eu>
+Cc: Karol Herbst <kherbst@redhat.com>, Lyude Paul <lyude@redhat.com>,
+	Danilo Krummrich <dakr@redhat.com>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org, 1155040@bugs.debian.org
+Subject: Please apply bf57105b00e3 ("drm/nouveau/devinit/gf100-: fix double
+ vbios init checks") down to 6.12.y
+Message-ID: <axLsZp9QlnabnNm2@eldamar.lan>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,36 +105,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
 
-On Fri, Dec 04, 2026 at 03:18:20PM +0800, Hui Zhu wrote:
-> From: Hui Zhu <zhuhui@kylinos.cn>
-> 
-> calculate_high_delay() squares max_overage and scales it by HZ in u64.
-> max_overage is the ratio ((usage - high) << 20) / high, and memory.high has
-> no lower bound, so the product wraps once a cgroup is about 130x over its
-> limit (at HZ=1000). The wrapped value is arbitrary and can be exactly zero:
-> with memory.high set to one page and usage at 2049 pages, max_overage is
-> 2^31, the product wraps to zero and the penalty comes out 0 jiffies instead
-> of the 2 seconds the formula calls for. The caller then takes its
-> "penalty_jiffies <= HZ / 100" exit, skipping both the throttle and the
-> reclaim retry loop.
-> 
-> Use check_mul_overflow() for the two multiplications and return
-> MEMCG_MAX_HIGH_DELAY_JIFFIES when either of them wraps. An overflow means
-> the exact product is at least 2^64, so the delay is past its cap even when
-> nr_pages is a single page, and the caller clamps to the same value anyway.
-> 
-> Song Hu reported this and proposed check_mul_overflow(). Zhang Jiao posted
-> an earlier fix using an overage cap; per Johannes Weiner's review this
-> version uses check_mul_overflow() instead.
-> 
-> Fixes: 0e4b01df8659 ("mm, memcg: throttle allocators when failing reclaim over memory.high")
-> Link: https://lore.kernel.org/all/20260818012115.65838-1-husong@kylinos.cn/
-> Link: https://lore.kernel.org/all/20261029073857.974-1-zhangjiao2@cmss.chinamobile.com/
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Song Hu <husong@kylinos.cn>
-> Signed-off-by: Song Hu <husong@kylinos.cn>
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+Hi Greg, Sasha,
 
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Francis posted this already some days ago in
+https://lore.kernel.org/stable/20261125111925.8651-2-laniel_francis@npnm.eu/
+. In Debian we got for 6.12.y a couple of regression reports, said to
+be fixed with the bf57105b00e3 ("drm/nouveau/devinit/gf100-: fix
+double vbios init checks")  commit.
+
+The problem is that 2139cb633d48 ("drm/nouveau/devinit/gf100-: try to
+avoid double-running vbios scripts") got backported to v6.12.118,
+v6.18.64, v7.3.5, but bf57105b00e3 ("drm/nouveau/devinit/gf100-: fix
+double vbios init checks") is missing.
+
+Can you please queue it as well down to the 6.12.y series please?
+
+Regards,
+Salvatore
