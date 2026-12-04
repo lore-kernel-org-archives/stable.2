@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354017;
-	b=WTbJpJFwrKulbaQr8k2ZGXUmwiLeRlAQ3eQCG8OIQ8PRJ2iIpbtXOI89VzVM7uAjxDPO
-	 jHJMp3CaYhkvP1zzRGLvaBHGilHBtqDa/qemnEhshjpwFke9+UKpJJRg8ljWXjkDULgTI
-	 bavV9VCVfu55MM5cBzeTEr8FIfmvVbmklhYHRZsR9DXP1rYkMQWLIDa8W9i11BMWV/0lq
-	 TS2TadTFEOx1R59+WmuC28mQmyPmJcpZsMaiFwrSvFivyvJjU3ynilxNJHhCEHQSTXhf5
-	 5ZaTMsyKeVIMGWwEaNwNirwWCUr0KXe44+Mc5K4S0OwRT9pilO9e0LHWQWbrcQ3fcWw==
+	t=1796354028;
+	b=lqSPmiBJcFRgLI20gnebPxOLPLtWmoB0VF8r789jJhJ2URhXyY+evRTF/rlJnzujyNDN
+	 XeSZt1SB1WH7ex6HdCzQAAm1HzRowLOH9rIkUo74tAcChswDI56w52o+Fzpd0hwibwiNT
+	 N03XKNEATYV02odeVNcHjVSubHMWMVHxsSp2x4a1SuCKnQcFNZks4+w4NXrJLH2Xli4Q+
+	 JJH529HCsSUsozxk+mM0tlgnQVtjpIJSjh0meiGSZU+jKOHy1j3FC9JKtes0kURxFMB27
+	 klU6EVFyZuK3WVz1yi5bw0wL/dXfI3dwji5fvkoK6Sjs53MuuLCMgZtAgxMN6heL4eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354017;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=/v2v2vTihAOivLrnkdu0hDubjsTJxLfNZB1AKd5jE2U=;
-	b=bbCPzkVwCcCyCNxGG/O3QIphBcCrWLzaKuU2wMf/gm356U5fHp5oPGy1ZAIF8xdUBBux
-	 m4bFd63cmhCiP9v4AMBatJXUktjfoEvnEhVcVLYP/pfLheAeHvansMqcqcr3aMMdHo+dR
-	 gs5HYY7pztM9NlvbjmiMjIqrX4u3sXRGaBU/xBMbWi+0G1iXmuDvN+bw7LNBj40RH/7yu
-	 u/DyAfNTq57e5YozXQ5UkyxG9OYsiF0UXsDEC56k6FZVhr/NUwic5JFEBh4RnI05/Y8q/
-	 4p83c3h4K6HfuFCQM5NEkrDq+Lz4RuJjUciheM2nE4WlVL/bsoLOgyWe9ybr6b0WD/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354028;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=4HoEGXdkqYddAMfZPthl3TPIRKWHnv+8RC9V6pqD0/8=;
+	b=hU+bCy9Vz1rWEEmtBmkkUewzU4n+DahpwQKVxXPXUxHs+LB3Ldua2Mhy6sYD9j5cC52E
+	 hmcxIuauGrkvslxn8XQ4AWnNZvWyXxtR/KoLGPLCGrwUz2Fsbibh5Emwvakis0pJhyRtv
+	 pdy0axlUEvUXQ6KKhHlV4/MvwIPIN26wdY8mcN11uqsWWeLhJIITt4vGUUECvyTzeRHFF
+	 WHqevLRsLCm14oQ3X7nxZ5IDhFVEikvsbc3oB0mG+6DhMWGeijdWlu/2AOU1xjNkZGWJX
+	 dFC71Nr50JySeYRVtYh39iug69fHp1vCKUg0blpNstHHvqBS5zDETTjpt+qT+HI5mzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kgDoKiX0;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgvQRKmE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE36606A32C;
-	Fri,  4 Dec 2026 03:13:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AE36606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF5C606A333
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:13:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kgDoKiX0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/v
-	2v2vTihAOivLrnkdu0hDubjsTJxLfNZB1AKd5jE2U=; b=kgDoKiX0uxtDDK2Vf2
-	xFov7fjTAOA/eUUhK98RUEXeAA55PhZx7bUooeGV5uuSwWR2+eYumkYxVl0FBj97
-	b2j5EzCxvJd3QAbxb2EPTnkmKIXrPf2nvZ3Pe4G8qp3cXqR5P61Wc3sFQblNSSOL
-	x2GgiwzkIi6dAH/FQzLmoogvo=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3H+LbLxJrwbC_NA--.19642S2;
-	Fri, 04 Dec 2026 11:13:32 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] Input: cyapa - serialize firmware update and input unregister
-Date: Fri,  4 Dec 2026 11:13:31 +0800
-Message-ID: <20261204031331.1758678-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgvQRKmE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34A171F000C2;
+	Fri,  4 Dec 2026 03:13:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796354027;
+	bh=4HoEGXdkqYddAMfZPthl3TPIRKWHnv+8RC9V6pqD0/8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=JgvQRKmEh/ow/qiXJPt9wI12KBrdxGFv9meWxVyVWynxE32Vxi+nI4NEdLxpCdWfS
+	 v3uzm7s5Njmmnx9Yq8ENHHL4j+46dWbfzxQ+pfibsOl7W5ScHd/Jdc186CGIx/Olgp
+	 n13GGdjNlpoQl5kYS6+NvhzvrduZ/xQoQqkwTZUns1snTcXMJzIjpbXtOzCMyHqt2E
+	 QrH8rsjhd/f2EWIfU0oDql/lmUMMPwzOLpKcg5PGJBrty3ohYhJIX+VR1fvMktBHVU
+	 ajqX1sZljvNxcUc8L/VxrukVJ+Z5aardfWeNcwRGHfchKHqF0tlRIDlplzms+aJdFG
+	 8bUa6jJ9SuRXA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Guenter Roeck <linux@roeck-us.net>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Anton Lundin <glance@ac2.se>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3.y] hwmon: (nct6775) Fix target temp and tolerance for NCT6106/6116/6126
+Date: Thu,  3 Dec 2026 22:13:45 -0500
+Message-ID: <20261204031312.2316478-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120240-citrus-penpal-283b@gregkh>
+References: <2026120240-citrus-penpal-283b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,87 +61,63 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H+LbLxJrwbC_NA--.19642S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCw17KFy5Cw1UZF4xZF48tFb_yoW5WFy3pr
-	W5Wayjkr17t3y0q3sFyr4UZFWxKwn7KayYkrWkJ3WxAF45tryF9r98Ja4xCFyUJr98Cr4j
-	qF4kC3y5ua1UZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jlNtsUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RxismsSL9yZLgAA3c
 
-cyapa_update_fw_store() checks, unregisters, and clears cyapa->input
-before acquiring state_sync_lock. Because kernfs only serializes writes
-per open file handle, two concurrent writes to update_fw on separate file
-descriptors can both observe a non-NULL cyapa->input and call
-input_unregister_device() twice on the same input_dev.
+From: Guenter Roeck <linux@roeck-us.net>
 
-Calling input_unregister_device() while holding state_sync_lock would
-deadlock against cyapa_close() and invert lock ordering with
-input->mutex. Add a dedicated update_fw_lock mutex to serialize
-cyapa_update_fw_store() around unregistering cyapa->input and the
-subsequent state_sync_lock-protected firmware update and reinitialization.
+[ Upstream commit 73d857b33cdfaf35f8d3f833b36745d91c18db13 ]
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+In nct6775_probe(), the nct6106, nct6116, and nct6126 chip cases leave
+target_temp_mask, tolerance_mask, and speed_tolerance_limit
+zero-initialized.
 
-Fixes: c806b0b84d20 ("Input: cyapa - add sysfs interfaces support in the cyapa driver")
+As a result, reading pwm*_target_temp from sysfs always returns 0,
+writing to pwm*_target_temp, pwm*_temp_tolerance,
+pwm*_crit_temp_tolerance, or fan*_tolerance clamps user-supplied values
+to 0, and pwm_update_registers() fails to clear existing tolerance bits
+in REG_FAN_MODE when updating fan control modes.
+
+Initialize target_temp_mask to 0xff, tolerance_mask to 0x07, and
+speed_tolerance_limit to 63 for NCT6106, NCT6116, and NCT6126, matching
+the hardware register layout shared with NCT5525 and NCT6776+.
+
+Fixes: 6c009501ff20 ("hwmon: (nct6775) Add support for NCT6102D/6106D")
+Fixes: 29c7cb485b32 ("hwmon: (nct6775) Integrate new model nct6116")
+Fixes: 437b3c2a4bdc ("hwmon: (nct6775) Add support for NCT6126D")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-76f191d0-4c79-4982-887e-e5c9a2ed7136
+Cc: Anton Lundin <glance@ac2.se>
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+[ sashal: Applied the three target_temp/tolerance assignments to the nct6106 and nct6116 cases only, dropping the nct6126 hunk because this tree has no nct6126 support. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/input/mouse/cyapa.h | 2 ++
- drivers/input/mouse/cyapa.c | 7 +++++++
- 2 files changed, 9 insertions(+)
+ drivers/hwmon/nct6775-core.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/input/mouse/cyapa.h b/drivers/input/mouse/cyapa.h
-index ce951fe4516a..7e2b0712bb98 100644
---- a/drivers/input/mouse/cyapa.h
-+++ b/drivers/input/mouse/cyapa.h
-@@ -377,6 +377,8 @@ struct cyapa {
- 	 * to sync and wait other interface and detecting are done or ready.
- 	 */
- 	struct mutex state_sync_lock;
-+	/* Serializes firmware update and input_unregister_device() */
-+	struct mutex update_fw_lock;
+diff --git a/drivers/hwmon/nct6775-core.c b/drivers/hwmon/nct6775-core.c
+index 8d1dfad675bb4..9acd532b05113 100644
+--- a/drivers/hwmon/nct6775-core.c
++++ b/drivers/hwmon/nct6775-core.c
+@@ -3534,6 +3534,9 @@ int nct6775_probe(struct device *dev, struct nct6775_data *data,
  
- 	const struct cyapa_dev_ops *ops;
+ 		data->fan_from_reg = fan_from_reg13;
+ 		data->fan_from_reg_min = fan_from_reg13;
++		data->target_temp_mask = 0xff;
++		data->tolerance_mask = 0x07;
++		data->speed_tolerance_limit = 63;
  
-diff --git a/drivers/input/mouse/cyapa.c b/drivers/input/mouse/cyapa.c
-index c086d28f1412..24b4bcd33837 100644
---- a/drivers/input/mouse/cyapa.c
-+++ b/drivers/input/mouse/cyapa.c
-@@ -592,6 +592,7 @@ static int cyapa_initialize(struct cyapa *cyapa)
- 	cyapa->state = CYAPA_STATE_NO_DEVICE;
- 	cyapa->gen = CYAPA_GEN_UNKNOWN;
- 	mutex_init(&cyapa->state_sync_lock);
-+	mutex_init(&cyapa->update_fw_lock);
+ 		data->temp_label = nct6776_temp_label;
+ 		data->temp_mask = NCT6776_TEMP_MASK;
+@@ -3610,6 +3613,9 @@ int nct6775_probe(struct device *dev, struct nct6775_data *data,
  
- 	/*
- 	 * Set to hard code default, they will be updated with trackpad set
-@@ -1087,6 +1088,10 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
- 	else
- 		fw_name[count] = '\0';
+ 		data->fan_from_reg = fan_from_reg13;
+ 		data->fan_from_reg_min = fan_from_reg13;
++		data->target_temp_mask = 0xff;
++		data->tolerance_mask = 0x07;
++		data->speed_tolerance_limit = 63;
  
-+	error = mutex_lock_interruptible(&cyapa->update_fw_lock);
-+	if (error)
-+		return error;
-+
- 	if (cyapa->input) {
- 		/*
- 		 * Force the input device to be registered after the firmware
-@@ -1104,6 +1109,7 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
- 		 * previous state just as it entered fw update entrance.
- 		 */
- 		cyapa_reinitialize(cyapa);
-+		mutex_unlock(&cyapa->update_fw_lock);
- 		return error;
- 	}
- 
-@@ -1124,6 +1130,7 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
- 	}
- 
- 	mutex_unlock(&cyapa->state_sync_lock);
-+	mutex_unlock(&cyapa->update_fw_lock);
- 
- 	return error ? error : count;
- }
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+ 		data->temp_label = nct6776_temp_label;
+ 		data->temp_mask = NCT6776_TEMP_MASK;
+-- 
+2.53.0
 
