@@ -1,51 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356441;
-	b=Lwauq7awcCUbcD6wP7JlzCsTQDVg1tWUQUxaUEAwqNJEql6HTtGk+o2IdQNPZTjorQbc
-	 t2SSgccAsPXOinPX4R/yE79LjrpDtZnPuD6iIuNJOKzwPPAul+A7k4MRsKmzm3RnSxv08
-	 rpkDtaCCjgSBUiXNt41Drk01h6Npbi4qIC55nBw1seFpNlkv3hI47de1BseIN2MBtByoJ
-	 3GAZTqIBWKLjS1QoJXPEm0TFAT3xTh4t8PHZkrZnkvdwFuHFZpf1hN4JJh3fwjzocc0Po
-	 S8InVW6zi7dA5Za3VQ+S8XbMa2BpeXpH+pBfj41Xg0tObFdw6NDl4sGIp1rq3804jpw==
+	t=1796356467;
+	b=l2+bjaFYUENSIESjxeK1zA+wGzTDrIw8Omq7ceeLVQFEZTWfRAPSeO91evWVjcwQRsbc
+	 iH3P+BWcaC6xpgxAooznOBYO8R+6bKmVe1RZbrj0EV/JVjiuQtB42acwupScmAUAc+JyD
+	 aZxtqzkgcB6ttrt1YGhHeiwEKHp9MUjIoH5+lZgMhdt/Mms5k8HGVIidK5YOPGGJPOJ70
+	 p5aewrTVzRD0h12bVByLW+O5MELYeZHridfHjVODUc8Y69wZDGS+WwycYLL6rAAjcAVNq
+	 Vb62sCAbDi8e6XUZ80Lo14evfDE3Z60m/245c2ftztopj0or42NgJDbUjitg6QA065w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356441;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lAr7YRMkgwicKh28F+TQuYLa+uk7ZkrNQPohyk2pc9M=;
-	b=eembdi0GdKAoM1pWdwQ1/0L54GCat2siyAMj9HyS2TvAwPvRX4hTrUKwhiGoVciBncvL
-	 v6HVM1I/cF2Gm32j/TnKXcTpXFi8+YpjByj9oGUNWGnsyfseUcX7tcnm74zJeVIQeLsl8
-	 FY2ksGzNR6mNlpdJAtXoiARGYN7aG62rFg5odblqlCnmJQ+9qjPhHQOVaQ8nikifDKugw
-	 wWCUjN0PCPuOwckKvj8kEFLsELbVA6wTEba45vSHKItGZkcYipdBIKNdZZvmlmFsRZz4D
-	 pzNrUYo7oTkLH9Kd9k0zuBF6nhNh/YEDsPIGTeEFBsVBROMkSWd/UUR6RhZ+C7T+5fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356467;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=5Exbr/Z/1ke4C4oYhjxH23l2Nk3useYkxTz0PP6BetA=;
+	b=cogxS4bmhRlgMAmR+J3IHuOcG43PtRExi1Iz3fgwpW4PtTr1G8yxBPE6YeKbpBkNFR5L
+	 glbk0JpOVJABJ+B+NRT28OZT50OiUkawOelm+pUFL12ByferUoMzBGbHDPeglSWF1u3as
+	 4yzftXnDrhBRqgW3rUVE8ZgrmX9fCZ9H7yRAz3n99dX07znXoJMKDiClEH6uvNivwwoPX
+	 lpu1VYJ6umRrRQEAIfKSraFKN1nDXnd9gr9twv/lE6LPSl4PdIsHnko6Apaiv3Nrg4uH5
+	 xt+LcbpLA0XqwpVbNYZJZNf08cmlfIX7Sv2z1Fw0/+6SUz0e+vVw0t/MxOJ/EdoF7IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XvmIA7C1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WfFTW7E5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 947D6606A334;
-	Fri,  4 Dec 2026 03:54:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D238606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:54:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XvmIA7C1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97AC41F00933;
-	Fri,  4 Dec 2026 03:53:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796356441;
-	bh=lAr7YRMkgwicKh28F+TQuYLa+uk7ZkrNQPohyk2pc9M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XvmIA7C1Ha9Pd/9UGJeP1nRbRNAiiZPFT6qx4OKMDruXyQu4Lx/o7twl8tzC+WqOV
-	 Z48+B5mNL8F8D4qaI6B8s1CBwrRem6RRmQOkW8enKrZb6CYTSOsAKVLq2HtUU/xEsE
-	 hPGvUqSD90HLiwI4S/xLAuLJdfzJ2iiqrxIft1Jg=
-Date: Fri, 4 Dec 2026 04:37:38 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>
-Cc: luiz.von.dentz@intel.com, patches@lists.linux.dev, sashal@kernel.org,
-	stable@vger.kernel.org, zijun.hu@oss.qualcomm.com
-Subject: Re: [PATCH 7.3 0291/1005] Bluetooth: hci_conn: Fix SCO/eSCO
- Transport_Unit_Size for HCI data path
-Message-ID: <2026120426-presume-haven-a398@gregkh>
-References: <20261125143828.554045091@linuxfoundation.org>
- <axFfOf7RbS51mN8S@x1.ze-it.at>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WfFTW7E5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FB4A1F000CE;
+	Fri,  4 Dec 2026 03:54:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796356467;
+	bh=5Exbr/Z/1ke4C4oYhjxH23l2Nk3useYkxTz0PP6BetA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=WfFTW7E5SysnDsgpytOdrUThBNiGSUjbIQ7SAlREa0UTVgVSUmYLg7OFSnZ29D7W5
+	 PC8DXy4qhV3K7zeH+yM0QKq1QqnI/y/C5VA+qzVdInpdR2RXw1zEaz+yDpjQsXgYvR
+	 R1icPN7FYZNHMC7PKcb6XN+rmZ7OyFJFK6jeNKiA7H4XTp3GjwfgTOX48fqHCwwVVY
+	 cCnr+hXE/d7uSD9fSzWT9A/E4y4GZiU/V8mK6c/gObe221fJEEFT+fasbSbwlcxKkw
+	 bCzgPPvh3YISmJQzL1WlcryEK2iF25aajC4dkHJvR3jloM7htaWTI9YoH4+smcAQfw
+	 yHHmGSZ99WJrQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Axel Mierczuk <axel.mierczuk@1password.com>,
+	Julian Anastasov <ja@ssi.bg>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] ipvs: skip cport 0 connections in ip_vs_conn_out_get()
+Date: Thu,  3 Dec 2026 22:54:25 -0500
+Message-ID: <20261204035353.2526247-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120223-driveway-passerby-3837@gregkh>
+References: <2026120223-driveway-passerby-3837@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,28 +60,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axFfOf7RbS51mN8S@x1.ze-it.at>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 01:58:59PM +0100, Thomas Zeitlhofer wrote:
-> Hello,
-> 
-> this patch breaks the HSP/HFP profiles (regardless of MSBC or CVSD) for
-> Bluetooth headsets, at least with "8087:0a2b Intel Corp. Bluetooth
-> wireless interface".
-> 
-> A2DP works, but selecting HSP/HFP blocks audio completely, i.e. no audio
-> input/output from/to the headset. There is no related dmesg output, but
-> pipewire and wireplumber log:
-> 
-> wireplumber: pw.node: (bluez_input_internal.XX_XX_XX_XX_XX_XX.0-67) suspended -> error (Received error event)
-> wireplumber: pw.node: (bluez_output.XX_XX_XX_XX_XX_XX.1-68) running -> error (Received error event)
-> wireplumber: spa.bluez5: Failure in Bluetooth audio transport /org/bluez/hci0/dev_XX_XX_XX_XX_XX_XX/fd39
-> pipewire: pw.node: (bluez_input_internal.XX_XX_XX_XX_XX_XX.0-67) suspended -> error (Received error event)
-> pipewire: pw.node: (bluez_output.XX_XX_XX_XX_XX_XX.1-68) running -> error (Received error event)
-> 
-> Reverting this patch in v7.3.7 restores the HSP/HFP functionality, i.e.
-> input/output from/to the headset works as expected.
+From: Axel Mierczuk <axel.mierczuk@1password.com>
 
-Does 7.4-rc5 also have this issue?
+[ Upstream commit 5c8d6e2596e0935e2ace0b94e86ffb99e8434cd9 ]
+
+ip_vs_conn_out_get() does not filter templates. A template with
+cport 0 is matched by a packet sent to client port 0 that traverses
+the out hook, and handle_response() then runs ip_vs_set_state() and
+the timeout update on a connection that must never see packets. A
+backup server receives such templates over the unauthenticated sync
+protocol. An ordinary connection scheduled for a client that uses
+source port 0 has cport 0 as well and is matched the same way.
+
+Apply the rule used by __ip_vs_conn_in_get(): a lookup for client
+port 0 matches only connections flagged IP_VS_CONN_F_NO_CPORT, which
+still wait for their cport, and a lookup for a nonzero client port
+matches only connections without this flag. Test p->vport, which was
+already compared with cp->cport, instead of reading cp->cport again.
+
+ip_vs_ftp_out() relies on the first case: it looks up the data
+connection with client port 0 to find the IP_VS_CONN_F_NO_CPORT entry
+created for an earlier PASV or EPSV reply. That lookup keeps working.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Suggested-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Axel Mierczuk <axel.mierczuk@1password.com>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+[ sashal: adjusted context to the older ip_vs_conn_out_get() loop structure, which lacks the cp->ipvs check and uses different nesting, while keeping the same added vport/NO_CPORT condition. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ net/netfilter/ipvs/ip_vs_conn.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
+index aa057130653ab..a07b83eece131 100644
+--- a/net/netfilter/ipvs/ip_vs_conn.c
++++ b/net/netfilter/ipvs/ip_vs_conn.c
+@@ -426,6 +426,8 @@ struct ip_vs_conn *ip_vs_conn_out_get(const struct ip_vs_conn_param *p)
+ 		if (p->cport == sport && cp->af == p->af &&
+ 		    ip_vs_addr_equal(p->af, p->vaddr, &cp->caddr) &&
+ 		    ip_vs_addr_equal(p->af, p->caddr, saddr) &&
++		    (!p->vport ^
++		     (!(cp->flags & IP_VS_CONN_F_NO_CPORT))) &&
+ 		    p->protocol == cp->protocol &&
+ 		    cp->ipvs == p->ipvs) {
+ 			if (!__ip_vs_conn_get(cp))
+-- 
+2.53.0
+
