@@ -1,74 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796426246;
-	b=U17V7gLzCATKiLhziovhqNi9wyzCuUAekNJCU2T0/5NH/yq4UR9ETMcptYpUxVCmZcN4
-	 YgEKq8vSNIJFOGeN1EtJ+3p83YIIJmv+rgex9cEVXkr4+cwGpafNsi3kvpdGN0tnffY8a
-	 y8jn8wMpNHHMzWdPrR19ds8JMqb7R7cdkRuUtossvDc4xVrR7aW4DwVrNT2vl28Q7PFM8
-	 VgFNh74A1JwO5mORFY9mhtbi7v4+P+If69e4bZ1+dOcVk3ziN+NL6Mhc/KmP++zG8MyBO
-	 OYLV5tU9EDaNvHJfAec74GFSjIcoowZIO3krA1BgLEaIxSiasWbsBmKZKo0FLDPXfww==
+	t=1796426496;
+	b=A09C40JZcXeO6KAHhlyWhC+JTMx/HqMIscjf4fdNZOjUHsLOHRcIafvhBVOhyVaR+uD6
+	 f/ibIpkxsbbTx435yopRFuNhOQhQRIOlj40G+kB750T8YpexATZO5/pt1HOk3MjRqLedj
+	 1uVbNuTkvDRhsGmSkquryFBeLQffgzpPjZTEtEGj6orQhQCIlfPxctEmYX/urSUmHPOkJ
+	 z5KBIbAfuxf+JUFPNM+Qw260r78ycYPWLxjqfGm41kJMzir7sAfHih336CQweqJiOTxbZ
+	 L2KVyJoTBadVT+Dq4jZBiLevJCsQY/2Z4EkrawYhHovrKr0MK+1Ai9p7soPkwRj/1Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796426246;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:Organization:
-	 Content-Transfer-Encoding;
-	bh=PSyvqXsZlC6dsVZpL72tCSJ3P7Dyzun+MMcFxKTAXjY=;
-	b=I/OmswwkIkOIjg2JgInWHtULuXB7qw6YgS7FGlE+nf5aRTG0rYDRs2lTOVYg8N1j5yLo
-	 fkgyFs0l3UHm6kny2OnLBGKCLzBn5Vcs8+h+nrvCMI4EBcuphIKJPhqDiyPd/batadARg
-	 JRgnlnRXl76hXwljIL0tWThtvwv/a2OiO4dqS0uOa009f3k19HY6rf/CHAttpjkhOwsin
-	 pbFkL7PMMO5blPiEeKUVjLq0bL+4EzPMYdPvENRj6YEfxCM39LTB3AJrkK9GXXZk9JE61
-	 JQyD75ehGqDuDICUkPJ2cH7iYlVxFl6R6bR2JgDsgmK+cw864hlPthlgaglJLdzGppA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796426496;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=+yTJDoJOqp8jdkghb9+wvZsjQmWWGR5VbSfCCIFtAbc=;
+	b=abr8h5vLrmOJz5863TnJgeJ2C88D+pxWu5C3Cz5LE/Pqcrp+7S/mGhlIj1hVjf7mvVBB
+	 pcZ60k5rV0QDNXFS2aKXSMWsK8nXnneTW0mYF8wjUiq/Lcbv9L2SacUUXB8N0ey9uLcIV
+	 8E9gifR0pl0uTCqFkblvlrxb+EFIxvKRMp0bl444ac0eHNi/8vHWJgKbvY+hRvjenwiKB
+	 yUeaWZ5Dt7K1JuYbjbI4nd3Ov40fkpbQBTNcf1ls8RqmtygeXORl1YSLY5OkyPom2BOeS
+	 0LIx6n1UVtVRd5E3KhsFOrCUFBNra6hGZ55p0h+2C+WwN6P12F0BsWLRQj4EPbmG5lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FpJMH8Kp;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elsk.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pcAfnoOu;
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88692606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 23:17:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88692606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0FF606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 23:21:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C0FF606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elsk.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FpJMH8Kp
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pcAfnoOu
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b58410c467so1752907a91.1
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 15:21:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796426246; x=1827962246;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=PSyvqXsZlC6dsVZpL72tCSJ3P7Dyzun+MMcFxKTAXjY=;
-  b=FpJMH8KpJ4TTj24vBgHsBIOngl7yicRiIiPwhK8WgwjjglmYJWicnEKA
-   +Jj7soS0uswB/WOyt0h7GB6g+wxQI99aQ/DYYSEORJui0btgJg+u0JWhL
-   XxUWHG7BBARLpAmq6gsEdl+pobmBvYlnJkMLFkalPu4QvX7ZEPWb3DiRo
-   WMFlFCjRVro5CUiKUJWigRtWR6eycwjOyQK+nSuqTPfYbPzJ8yJtf6R/i
-   po4tYNRkoRmbxDLD/lnfsuuEu5opYb8QDv70mESlD3rTI9w4zhOJoipQO
-   dk0oMWsTWBvtwsDzXjRbBzyxOHlwk+DyPTb6BHWc6PnCWvamZwlz3lEY7
-   Q==;
-X-CSE-ConnectionGUID: UxxIY3m0Rm+NHu4Vxa72+A==
-X-CSE-MsgGUID: Gu6KLbWJQN6bA8pFOYLRgQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5462763"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5462763"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 15:17:25 -0800
-X-CSE-ConnectionGUID: mV5i1AfdRA6CYMAIV63Z0A==
-X-CSE-MsgGUID: rT4BEgHQQXe00rq+UJ8i5Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14680072"
-Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.245.100])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 15:17:24 -0800
-From: Ville Syrjala <ville.syrjala@linux.intel.com>
-To: intel-gfx@lists.freedesktop.org
-Cc: stable@vger.kernel.org,
-	=?UTF-8?q?Mateusz=20Jo=C5=84czyk?= <mat.jonczyk@o2.pl>
-Subject: [PATCH] drm/i915/cdclk: Ignore the DPLL0 override bit on SKL/derivatives
-Date: Sat,  5 Dec 2026 01:17:20 +0200
-Message-ID: <20261204231720.922-1-ville.syrjala@linux.intel.com>
-X-Mailer: git-send-email 2.56.1
+        d=google.com; s=20260707; t=1796426495; x=1797031295; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+yTJDoJOqp8jdkghb9+wvZsjQmWWGR5VbSfCCIFtAbc=;
+        b=pcAfnoOuRPkqiYtwdVmtAeqGyCSrusA0xvLu1qn0UQmC4IfivLNTb9523K9zA0CxXx
+         nZwczOw+dmR+b9xixgmtBcFE4lVTfUFqccoLlH9OSvS8fdNIu/sjn/VMhnWSwLEneunt
+         PvJC8L18FnewHzHFME/Ag7KTCGvYlCit62BkGo0+ak+RH0Kub1Zo6KqhggyZRJ18J7Li
+         HEr9XPzFwG9WbWX4BRk0u4ixH9qKLYUvfzY0A5gzqYzmzk1OuArQl42K0ghZx9+Tbd+8
+         hxb/vA5mPVn/C/Y4DMHXtFh2d46TqAv3ZsHcXP1OPITQucUc6stySoXUz1i2vdrtia7n
+         wKMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796426495; x=1797031295;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+yTJDoJOqp8jdkghb9+wvZsjQmWWGR5VbSfCCIFtAbc=;
+        b=IUSPu/WGjXu7kYHSokJR17B7U070iiJ2DTjqJIzAod+ErJ12Iyxt9Q+a8nVlyb6+5j
+         WFy0HhabGx9ZIyiQ+o68RDbz0mYOcj+0kElmzMaGCWGCcS+Wm3kNk/bWMjfm0ROCknne
+         HMtwyl5lYyvMO/hxPzsSK2pRPwZDA7xzFC0Nuyk1Qi78KSjcSq5CBZ3MiwKKsTrisZtb
+         6NAqIoAFig6TPW+Zk86jyBjHk6fhy5R/aZkxv/3EXFjuXmz2LMJ1+9Gaji2XX7ojUjOH
+         ET2bqLy0kmRzQ8q9JMdxwqklsGQ6NFTCsoFPG+s+FItn8jDsA0wmQTZiiYuPIuAKVLFA
+         6PFA==
+X-Forwarded-Encrypted: i=1; AL+hErHBsFFqpH3LD2lU+xd2CIxgkdeF71YyFyJ8bmbyWr66Qlgxu29D/eN0IpgEfqFubdhkZ8AOkyE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF85NXXFvfcyQwlZ6LcwkqDO7gWTxDrmMhFi0BU/J7P1+sHhiZ9
+	DDFJi8+0raUYKWuexFcAXFo0RZ0pfhRPTlEezh8wyJpST3vgElueinadXvwluzSJh5q3v2F6pw=
+	=
+X-Received: from pjsc6.prod.google.com ([2002:a17:90a:bf06:b0:3b0:944b:61fc])
+ (user=elsk job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4d8c:b0:3b4:9a2:9a2f
+ with SMTP id 98e67ed59e1d1-3b5e0653970mr3210582a91.14.1796426495358; Fri, 04
+ Dec 2026 15:21:35 -0800 (PST)
+Date: Fri,  4 Dec 2026 23:21:02 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,55 +75,70 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261204232102.1380500-1-elsk@google.com>
+Subject: [PATCH] kbuild: avoid recursive make headers when HEADER_ARCH is set
+From: HONG Yifan <elsk@google.com>
+To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
+Cc: "=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?=" <thomas.weissschuh@linutronix.de>, Masahiro Yamada <masahiroy@kernel.org>, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, linux-kbuild@vger.kernel.org, 
+	linux-um@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org, HONG Yifan <elsk@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-From: Ville Syrjälä <ville.syrjala@linux.intel.com>
+When HEADER_ARCH is set (ARCH=um), the headers target spawns a recursive
+$(MAKE) -f $(srctree)/Makefile HEADER_ARCH= SRCARCH=$(HEADER_ARCH) headers.
+This re-runs $(version_h), scripts_unifdef, uapi-asm-generic, and
+archheaders a second time.
 
-Apparently the GOP fails to set the DPLL0 override bit on
-some systems (eg. HP 17-by0001nw). Based on additional local
-testing that bit doesn't actually seem to do anything for DPLL0.
+Because headers is in no-dot-config-targets, the recursive sub-make skips
+include/config/auto.conf and drops CONFIG_WERROR flags (-Werror and
+-Wl,--fatal-warnings) from KBUILD_HOSTCFLAGS and KBUILD_HOSTLDFLAGS,
+causing scripts/unifdef to be recompiled on every prepare build with
+CONFIG_HEADERS_INSTALL=y and CONFIG_WERROR=y. During parallel builds, the
+recursive $(build)=scripts scripts/unifdef also races with the scripts
+target even when scripts depends on the outer scripts_unifdef.
 
-Ignore the override bit during readout. This avoids triggering
-the WARN and CDCLK sanitization (with outputs still enabled)
-on affected systems. Continue setting the override bit during
-normal CDCLK programming just to keep the code otherwise fully
-in line with the spec.
+arch/um/Makefile's archheaders target already invokes
+ARCH=$(HEADER_ARCH) asm-generic archheaders, generating the required
+arch/$(HEADER_ARCH)/include/generated/uapi/ headers. Invoke $(hdr-inst)
+directly for include/uapi (passing SRCARCH for include/uapi/Kbuild) and
+arch/$(or $(HEADER_ARCH),$(SRCARCH))/include/uapi instead of recursing
+into top-level headers.
 
+Investigation, verification, and patch drafting were assisted by Gemini.
+
+Fixes: 268d191abc57 ("kbuild: implement CONFIG_HEADERS_INSTALL for Usermode Linux")
 Cc: stable@vger.kernel.org
-Tested-by: Mateusz Jończyk <mat.jonczyk@o2.pl>
-Fixes: a6e9767ca2e3 ("drm/i915/cdclk: Ignore SWF18 in SKL CDCLK sanitization")
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17997
-Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Link: https://lore.kernel.org/r/CAABy=s2iGODbNUdjYFd3MHLsTWsoN3_L5=v4aTX_wW4C3n1_Rg@mail.gmail.com
+Signed-off-by: HONG Yifan <elsk@google.com>
 ---
- drivers/gpu/drm/i915/display/intel_cdclk.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ Makefile | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_cdclk.c b/drivers/gpu/drm/i915/display/intel_cdclk.c
-index 0f2f693c78d4..525b37e68fd8 100644
---- a/drivers/gpu/drm/i915/display/intel_cdclk.c
-+++ b/drivers/gpu/drm/i915/display/intel_cdclk.c
-@@ -1019,11 +1019,14 @@ static void skl_dpll0_update(struct intel_display *display,
+diff --git a/Makefile b/Makefile
+index 5aac6f1b011e..d990a19e7839 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1509,12 +1509,8 @@ hdr-inst := -f $(srctree)/scripts/Makefile.headersinst obj
  
- 	val = intel_de_read(display, DPLL_CTRL1);
+ PHONY += headers
+ headers: $(version_h) scripts_unifdef uapi-asm-generic archheaders
+-ifdef HEADER_ARCH
+-	$(Q)$(MAKE) -f $(srctree)/Makefile HEADER_ARCH= SRCARCH=$(HEADER_ARCH) headers
+-else
+-	$(Q)$(MAKE) $(hdr-inst)=include/uapi
+-	$(Q)$(MAKE) $(hdr-inst)=arch/$(SRCARCH)/include/uapi
+-endif
++	$(Q)$(MAKE) $(hdr-inst)=include/uapi SRCARCH=$(or $(HEADER_ARCH),$(SRCARCH))
++	$(Q)$(MAKE) $(hdr-inst)=arch/$(or $(HEADER_ARCH),$(SRCARCH))/include/uapi
  
-+	/*
-+	 * DPLL_CTRL1_OVERRIDE doesn't seem to do anything
-+	 * for DPLL0, and the firmware fails to set it on
-+	 * some systems (eg. HP 17-by0001nw). Ignore it.
-+	 */
- 	if (drm_WARN_ON(display->drm,
--			(val & (DPLL_CTRL1_HDMI_MODE(SKL_DPLL0) |
--				DPLL_CTRL1_SSC(SKL_DPLL0) |
--				DPLL_CTRL1_OVERRIDE(SKL_DPLL0))) !=
--			DPLL_CTRL1_OVERRIDE(SKL_DPLL0)))
-+			val & (DPLL_CTRL1_HDMI_MODE(SKL_DPLL0) |
-+			       DPLL_CTRL1_SSC(SKL_DPLL0))))
- 		return;
- 
- 	switch (val & DPLL_CTRL1_LINK_RATE_MASK(SKL_DPLL0)) {
+ ifdef CONFIG_HEADERS_INSTALL
+ prepare: headers
+
+base-commit: 63fdb511c27afcebce797e3db580b3534ddfa639
 -- 
-2.56.1
+2.56.1.915.g69d5ec7298-goog
 
