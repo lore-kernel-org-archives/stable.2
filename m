@@ -1,62 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796353913;
-	b=OUns7zEIhCBx8WthMNTOtNg4nFhKtTtqzgV4TT034PtukqpqfVNPTOQn1rD+EpGh0fPc
-	 YvHSZkpPhaL2JCTTLDBI4RiWdrMGVXuaVUTmYWM0ouI72+g1bGetMn8hxJvYI9IrG9EfE
-	 uUbMPrcTTbdBTnxL9nvOaeAvBrTLrr0Mt3rN/QMlR3TPcI8UlnvZerqskGNGQ5tJG6AEK
-	 R+Tb5/BGqpnFFMNOQcW4+YFT5Vi1RIbvJ/szHFGi/xU55vRiHhvLjxzeKKYjf2EXcqHaN
-	 mMhNyaLvF4WAHUVs1e1T+BJKMPbYsy0hT6aXhbfTyBcYjJdu1u0mfcvSXVc6jLpMjDA==
+	t=1796353933;
+	b=IPkPIjdxrPTvYTJWAwfFOxLq3pD23EGJpqhJ2ksMP0JHhqEqbw8lIWPzWWvZxBcYBNYC
+	 2staQcXi3oHTpJArUrgVQJLs7bdFAFACI6seIfJZK/0WHpp049eFJqC9Cl6nl5NVND77j
+	 1II4+RzJo4OdnPGaxKGC1XQEqRf5sRWhz9BFG0ANqCjQmZRtEctaW3kqdsE4TTnu2QRFc
+	 itCqfr4s3nkly1cAtM8stv37Yl+6CiEfmrvWJQIW6gM1VgbQurKzngZSwwDlQRnXR3vBc
+	 oi1rm2Ccemnzx4sPl9kzkVz3HVqrsxmg5mvAs/VUPO4TIE0u9Iydp7ACGvjeDXgzRcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796353913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796353933;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=kzSbJcvQTxD91xdR1eVAprT4CPGCbAjB0pxjUj9/r64=;
-	b=KPR+f5IiY39PpTYf+bZNm8XupHL2XUGSPWegZXNILcZRheEdHIlA0eNKnPisqrXxNzuK
-	 gCCYMr6B9eofvTSHBcZKTD56g2avp5cB194dBBy16kq1TjJhNdnDDWpoDnSVBxsZ3rRxW
-	 cbkJBlz9QJptOGAO8ykhmsm96DRfbEK1PSOpBT8TQW/yjW0mh18HYWCkQArAkXSAkTi6x
-	 W6KH5N+M/iQYc50sNrGHlA511RljXaWWYw+f4lwDj3fFY1pheHqiBI2Lns7rs/ruODt8x
-	 +Qv4p6DuWrOjXKEl/Tu7STiQtNlWLSmIrH+nu/0+fhpyCO6FO+Mosvduyh1qJsY6yGA==
+	bh=XFzuFMZZAIzAs4hFLQR8RrQg3rFKslw/l4MmDUZMQWc=;
+	b=vAQKkUigF9nw2Jg2BFfqPLmLnKJPGxoew5HZw0nLRmIPUyWR+BHGXldVzT05XCk7x26r
+	 RtXWcd4vBmobLGY7TebpV81A6QJ2HZQyFa7j5aRq4TFyk7xnxR5qmg3FwqDOGW0d0S/QN
+	 MH7cylZoYGXROqPImr2aV1vxzj22eh4nCA1DsgPCRJl+EpO5Qs02PxLn3mWphW5Mcquyl
+	 tw8NAzaFux9tvcXkJQAx8htMBDRadd+OwGVDQKIF2WpTf60PjnY4wbRCwXLjR6cqQLu4B
+	 Qcng+H+mj+Sd/JInwh8XZLR59Z7/EoNnrnk1qzzGYqt3HwzzVMJd0/zhbEqqOo+o1lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FpJmlTab;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ibI48fgl;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDBE4606A322;
-	Fri,  4 Dec 2026 03:11:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDBE4606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA5B606A322;
+	Fri,  4 Dec 2026 03:12:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA5B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FpJmlTab
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ibI48fgl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=kz
-	SbJcvQTxD91xdR1eVAprT4CPGCbAjB0pxjUj9/r64=; b=FpJmlTabA2f79pg1U6
-	vML0Q2+fTvcfOl6WRZQOk3AycLi/qv6b6qe/q2l9FaOS/QuBcY92nh1lmXGhA0vJ
-	dkWONtYYPqN+YNqbkj73WikUvbkUny30I0DjsZwvOF1y5MtJ2VruSACH3qf6SMUo
-	xq2PLKljrnSuG6ol5g0pAzLBs=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=XF
+	zuFMZZAIzAs4hFLQR8RrQg3rFKslw/l4MmDUZMQWc=; b=ibI48fglNdLUx3aGnO
+	uYkwBpxxO2kNLBrX8zSdwFFDpDzA0NxGji9ka3ww7XtVPhfnGtpzB818PSehcYeA
+	wNf3W5iDlphYDcXv0NbPIHFV276qmQB8OdXjxLDsfcw++3tFGDl4fO6Q2aKrPEZm
+	opKv4O16X49EYIAPxCnR2gkRU=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3PyhOLxJr2hYpMQ--.14742S2;
-	Fri, 04 Dec 2026 11:11:11 +0800 (CST)
+	by gzsmtp4 (Coremail) with SMTP id PygvCgAXIYd9LxJrXipEJw--.65515S2;
+	Fri, 04 Dec 2026 11:11:58 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Alex Austin <alex.austin@amd.com>,
-	Andy Moreton <andy.moreton@amd.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-net-drivers@amd.com,
+To: Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-remoteproc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net] sfc: siena: use reset_work in efx_siena_sriov_reset_vf_work()
-Date: Fri,  4 Dec 2026 11:11:10 +0800
-Message-ID: <20261204031110.1758569-1-zihengw03@163.com>
+Subject: [PATCH] rpmsg: glink: hold idr_lock across channel use in qcom_glink_handle_rx_done()
+Date: Fri,  4 Dec 2026 11:11:57 +0800
+Message-ID: <20261204031157.1758607-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -68,46 +63,75 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3PyhOLxJr2hYpMQ--.14742S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KryxWryUJF4kGrWrXrW5ZFb_yoW8WrykpF
-	sxJFyUZr4fXFZYgw1kWw40vFyYk34YyryqgFyrJa1FyF9YyF15uw1ktF1Yvr15JrWrGF4a
-	yrZFvayUZFsrtw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j6NtxUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7g8+jmsSL09zfgAA3F
+X-CM-TRANSID:PygvCgAXIYd9LxJrXipEJw--.65515S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJF1UXrWrArW5WrW3CFyxuFg_yoW5Jr4fpF
+	WUGFZI9F45Za45XFWUAFW8XFnIv3WvgwsrK34vgas3AF1ag34DWryYka43KFyY9FZ7AFsr
+	ZF1Yqw1rCF4DAFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZF4iUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7h5KmmsSL36A9QAA39
 
-efx_siena_sriov_reset_vf_work() is initialized on vf->reset_work via
-INIT_WORK(&vf->reset_work, efx_siena_sriov_reset_vf_work), but computes
-vf using container_of(work, struct siena_vf, req) instead.
+qcom_glink_handle_rx_done() looks up channel in glink->rcids under
+glink->idr_lock and immediately drops idr_lock before tracing
+channel->name, locking channel->intent_lock, and waking intent_req_wq.
+A concurrent channel teardown can remove the rcid under idr_lock and
+free channel via qcom_glink_channel_release(), causing a use-after-free.
 
-When the work item runs, container_of() computes a mis-offset struct
-siena_vf pointer, causing vf->efx to read an unrelated field instead of
-the real struct efx_nic pointer and triggering an invalid pointer
-dereference and kernel oops in efx_siena_alloc_buffer().
-
-Use the matching reset_work member in container_of().
+Keep glink->idr_lock held until qcom_glink_handle_rx_done() finishes
+using channel.
 
 Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-Fixes: cd2d5b529cdb ("sfc: Add SR-IOV back-end support for SFC9000 family")
+Fixes: 88c6060f5a7f ("rpmsg: glink: Handle remote rx done command")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/net/ethernet/sfc/siena/siena_sriov.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/rpmsg/qcom_glink_native.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/sfc/siena/siena_sriov.c b/drivers/net/ethernet/sfc/siena/siena_sriov.c
-index df7157275..6178d03fc 100644
---- a/drivers/net/ethernet/sfc/siena/siena_sriov.c
-+++ b/drivers/net/ethernet/sfc/siena/siena_sriov.c
-@@ -1007,7 +1007,7 @@ static void efx_siena_sriov_reset_vf(struct siena_vf *vf,
+diff --git a/drivers/rpmsg/qcom_glink_native.c b/drivers/rpmsg/qcom_glink_native.c
+index f848ab461..18c29da74 100644
+--- a/drivers/rpmsg/qcom_glink_native.c
++++ b/drivers/rpmsg/qcom_glink_native.c
+@@ -795,20 +795,21 @@ static void qcom_glink_handle_rx_done(struct qcom_glink *glink,
  
- static void efx_siena_sriov_reset_vf_work(struct work_struct *work)
- {
--	struct siena_vf *vf = container_of(work, struct siena_vf, req);
-+	struct siena_vf *vf = container_of(work, struct siena_vf, reset_work);
- 	struct efx_nic *efx = vf->efx;
- 	struct efx_buffer buf;
+ 	spin_lock_irqsave(&glink->idr_lock, flags);
+ 	channel = idr_find(&glink->rcids, cid);
+-	spin_unlock_irqrestore(&glink->idr_lock, flags);
  
+ 	trace_qcom_glink_cmd_rx_done_rx(glink->label, channel ? channel->name : NULL,
+ 					channel ? channel->lcid : 0, cid, iid, reuse);
+ 	if (!channel) {
++		spin_unlock_irqrestore(&glink->idr_lock, flags);
+ 		dev_err(glink->dev, "invalid channel id received\n");
+ 		return;
+ 	}
+ 
+-	spin_lock_irqsave(&channel->intent_lock, flags);
++	spin_lock(&channel->intent_lock);
+ 	intent = idr_find(&channel->riids, iid);
+ 
+ 	if (!intent) {
+-		spin_unlock_irqrestore(&channel->intent_lock, flags);
++		spin_unlock(&channel->intent_lock);
++		spin_unlock_irqrestore(&glink->idr_lock, flags);
+ 		dev_err(glink->dev, "invalid intent id received\n");
+ 		return;
+ 	}
+@@ -819,12 +820,13 @@ static void qcom_glink_handle_rx_done(struct qcom_glink *glink,
+ 		idr_remove(&channel->riids, intent->id);
+ 		kfree(intent);
+ 	}
+-	spin_unlock_irqrestore(&channel->intent_lock, flags);
++	spin_unlock(&channel->intent_lock);
+ 
+ 	if (reuse) {
+ 		WRITE_ONCE(channel->intent_received, true);
+ 		wake_up_all(&channel->intent_req_wq);
+ 	}
++	spin_unlock_irqrestore(&glink->idr_lock, flags);
+ }
+ 
+ /**
 
 base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
