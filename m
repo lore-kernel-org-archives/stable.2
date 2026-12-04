@@ -1,75 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387847;
-	b=cTbMi11B2gzXXY/C4wlB7zUsZYnZgXfluw4aYypVLuWNFXa4OS523Gdmj8byvK9SGndK
-	 UEookJz0arMkxPXW38PH5TAQMBQkZfk6PYQYo4B/p9HLboazArpg3xz3QpkgC3VWiedGY
-	 yJQR99C9N4KCUnLy087hqOK8/o6NvCJo+KCQ1iyEnLRXfRHue/SAKzfbT1XK71BFpnmQO
-	 hdI6UWMd10ZZPwbdGStGXPj3VwBHft5OnP6rkxc+z7tQAI8wR+M5CbwSoe+wDjbc2R4Ci
-	 OT2HMNQf1P78ybKifnZmL7Nv2N6f2TLGtg0eFlww4DJYzaKHv3SEeJ0vbGUfjF23tWA==
+	t=1796387854;
+	b=afOXFM9hvO1YB08eoGNeRZz6yB112e/KNwsO8gZ/qooFlSevX4VzGVml884OxTqrdRV+
+	 Z7NmAV8l2jnFbA5TmcjsNez2u4SJyeNQNo7tLYdifhjl2Sgbsc+p7uHbHq6Z/eMSZYYaI
+	 ugaFKw1qUZsiayZjrX03LvhZ1gcCxCZ3jDvFAmMjPoQAPQ6tZQtUR4sFjqknNFZQgmyzH
+	 fWrLZUGSIe+f54YRYS72Nmg3DkDwMZe66Oxp5kcAJvHYJs073Yyaf1rI04tJA0P0WvRAC
+	 y/hsyIdqDfviQe6AodXrFMTgU+Dn5DDymwIwvlfGYMMdzRdob1SX+gOjj0uJSaclXzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387847;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=cQtu6y/3dqQ93T8SmVe3nIWTG4UvxRsoFtb9qV3KnTU=;
-	b=C2bWPbbFCn1DjhLwjSa2dI7FMjhDEiT6PK4/XHsNmmtiFrM4Q5tuwSXkIhDZheS/5CwX
-	 3tD6ky4Uq+9VgMjU5Zm5efHoOEalRGLshj30gcUlM3mImy89lQ38F8363zXmBsxHbJOk3
-	 5ux0FQm8dd31hOyL+/5RTIvVb4ioRisZTkZRwVWRXljFmpKsnVhHPscmkEGYHXK3BTygN
-	 d12mZbMLT6eOzrTRDSUWVnWSXXGKH+16oDuBLBjV7Ysu1NPYN4LIev9VlCKvxt1m2bw2T
-	 sKJ/Q8FVTsTDmDOLJai+E1Dh2PfKO3KTvLr8Ifqz2znbaVwwTjLEcPeBuR5qFiWZpzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387854;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=WM1XsaZCVpRnszbruGCR2cawDIP2ckTg8crO+ReG8GQ=;
+	b=YwHWfRPMarG4kUDvz6xyV5wusMD7pRcyfGIFFZgwH2HkfQmK67csY8Tzq6hXiZxPnuI6
+	 EFN5NmnG0PyGxs7YBDolhBLdXWIbv/YVijVDxfANrvRLlMahAIBEgXeftWtaSgH3quY0s
+	 gVCVA2qR5GlNek5LxwqnBJrS3KU5M7w4/1Nqt/jDmrAJYpYK6qz0vis/G30afAVOdt8Rp
+	 iwCWLN/HRODOTs4O17B4Fw4Th78VuoBPI1rxIAsrZq8HFcj1dG8SamDz17LgLP/I3d2x9
+	 +YV99rlF/pOI6Px1WgWThBlNeuM/cfLQYqnz3AxprW4Ko6xEK/5OPMpzNi+CP/T7gZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FahILbsi;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQ8h6tUi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FF2A606A322;
-	Fri,  4 Dec 2026 12:37:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FF2A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDA6606A32C;
+	Fri,  4 Dec 2026 12:37:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FahILbsi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796387846; x=1827923846;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=cQtu6y/3dqQ93T8SmVe3nIWTG4UvxRsoFtb9qV3KnTU=;
-  b=FahILbsi20MHjU90D0986+PWY/98VvqNBLDX7+OOue8e54YvbHctMPXZ
-   SzXSVAMCrX9Jvq94E8sz4CRlktB9erQSUlnT5f4xw5I14UHF099O2OMM3
-   TTSKPsHpSM+C44SO8B92pbNtsmlhzZIUnjdKW2jRMuYyfZCpgjUIw4t86
-   LsoDcQhtAege9Ib94XpnAIG86chX66vKELyqW2zJl1HimTCeWapDlykoZ
-   hu5+8jE8Ul5xZiusH/2WG0i42pBtDaxPyaqfzTVa0LVZNYhyh1QGActmF
-   NrV+zpLPkOhHyyTPRWvaYcvU3Cee26ufr9Sg852kqKi26NzsVNuGt8ST7
-   Q==;
-X-CSE-ConnectionGUID: 0ok+qpn3QaS2XXCb4gEQKA==
-X-CSE-MsgGUID: yAaFezllS8GZdLtZMLewFQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5251253"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5251253"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:13:50 -0800
-X-CSE-ConnectionGUID: x0u22qdsQAihvxI7EqppBQ==
-X-CSE-MsgGUID: sZ0KAonsRUeaJeRDZVxRhQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="15821944"
-Received: from ygaur-x299-aorus-gaming-3-pro.iind.intel.com ([10.223.75.72])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:13:48 -0800
-From: Yogesh Gaur <yogesh.gaur@intel.com>
-To: Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] ALSA: hda/hdmi: intelhdmi: Skip ELD notification during hibernation freeze
-Date: Fri,  4 Dec 2026 17:43:29 +0530
-Message-ID: <20261204121330.785676-1-yogesh.gaur@intel.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQ8h6tUi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FE361F000C2;
+	Fri,  4 Dec 2026 12:37:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796387854;
+	bh=WM1XsaZCVpRnszbruGCR2cawDIP2ckTg8crO+ReG8GQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bQ8h6tUiBu+fu7szo3Rddf6EBDC0KTpGTetNrLqIUTER0k8ouJZbzKvXDcm0NWuXM
+	 Kq0OI8QV9qX1TXtq2LUszlmJq+ZXUO+Uci7x9M5461+SBL0eLKHn99zquQcsHauUH5
+	 36ubUAlzlIhK7SLT3Ux99al8qWwiDjW4kpHo5NRc=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0385/1059] fs/ntfs3: do not mark frame pages uptodate on read error
+Date: Fri,  4 Dec 2026 18:58:36 +0900
+Message-ID: <20261204100654.274923255@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,39 +65,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-intel_pin_eld_notify() skips ELD notifications in PM_EVENT_SUSPEND but
-not in PM_EVENT_FREEZE. On hibernation restore, i915 resumes before the
-codec, so the notification enables the silent stream on a codec whose
-controller is not restored yet. The verbs time out and resume takes
-about 35 seconds longer on Meteor Lake.
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-Skip the notification in FREEZE too, as is done for SUSPEND.
+------------------
 
-Fixes: 0c37e2eb6b83 ("ALSA: hda/hdmi: fix race in handling acomp ELD notification at resume")
-Cc: stable@vger.kernel.org
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222335
-Assisted-by: LLM
-Signed-off-by: Yogesh Gaur <yogesh.gaur@intel.com>
+From: Weiming Shi <bestswngs@gmail.com>
+
+[ Upstream commit 80218408836fa6fc91a9c26a9c014f81abf9e41f ]
+
+ni_read_frame() ends with a loop that marks every page of a compressed
+frame uptodate regardless of whether the read succeeded:
+
+	out:
+		for (i = 0; i < pages_per_frame; i++) {
+			pg = pages[i];
+			SetPageUptodate(pg);
+		}
+
+Non-critical frame pages come from __filemap_get_folio(FGP_CREAT) and are
+not zeroed. On an error path that reaches out: before frame_mem is
+written, these pages keep uninitialized page-allocator contents but are
+still marked uptodate. A later read() is then served from the page cache
+and returns that stale kernel memory to user space.
+
+For an unprivileged user mounting a crafted NTFS image this is a
+repeatable kernel memory disclosure.
+
+Mark the pages uptodate only on success; on error leave them !uptodate so
+the read path re-reads them or reports the error.
+
+Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
+Reported-by: Xiang Mei <xmei5@asu.edu>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+[ sashal: Only the ni_read_frame() out: loop was changed; the unused-variable removal for pg was not carried over because this tree still uses pg elsewhere in the function. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/hda/codecs/hdmi/intelhdmi.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/ntfs3/frecord.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/sound/hda/codecs/hdmi/intelhdmi.c b/sound/hda/codecs/hdmi/intelhdmi.c
-index 73141046d502..46dcc3e50fb3 100644
---- a/sound/hda/codecs/hdmi/intelhdmi.c
-+++ b/sound/hda/codecs/hdmi/intelhdmi.c
-@@ -166,7 +166,8 @@ static void intel_pin_eld_notify(void *audio_ptr, int port, int pipe)
- 	/* skip notification during system suspend (but not in runtime PM);
- 	 * the state will be updated at resume
- 	 */
--	if (codec->core.dev.power.power_state.event == PM_EVENT_SUSPEND)
-+	if (codec->core.dev.power.power_state.event == PM_EVENT_SUSPEND ||
-+	    codec->core.dev.power.power_state.event == PM_EVENT_FREEZE)
- 		return;
+diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
+index b8b5304be183e..4eab9dda3738e 100644
+--- a/fs/ntfs3/frecord.c
++++ b/fs/ntfs3/frecord.c
+@@ -2830,11 +2830,10 @@ int ni_read_frame(struct ntfs_inode *ni, u64 frame_vbo, struct page **pages,
+ out1:
+ 	vunmap(frame_mem);
+ out:
+-	for (i = 0; i < pages_per_frame; i++) {
+-		pg = pages[i];
+-		if (err)
+-			clear_highpage(pg);
+-		SetPageUptodate(pg);
++	if (!err) {
++		for (i = 0; i < pages_per_frame; i++) {
++			SetPageUptodate(pages[i]);
++		}
+ 	}
  
- 	snd_hdac_i915_set_bclk(&codec->bus->core);
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+ 	return err;
 -- 
 2.53.0
+
+
 
