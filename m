@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344949;
-	b=qsgqoYZx54W9K22zgYCU7SKlVyaFsRJdQctKfEa3GRDDblFG+p4thaNXYofFEVv4TAi/
-	 GlZSvxw0dCXKAsizvCfyt1bSyVmzFJm/6lpYGaf6dac9PmWVSuhFqSw6gB1n6K0CGtEkw
-	 kXILj7xrVBnLPceicMmsbwZAqY5f65Zh3ZpIgunwcl0/ubA1e4PS6gkwkZapAzdQbV6k1
-	 c11wSUs5nCk/FqoaacaHComynwgf1UM23GQCDiEOtQio/tuS5Pa6JDtWECGsnDyQehfNy
-	 bFn9cjwxLiBk/jyjuKcp2z9Nij9fU80PXffhDUE5q/UuL9DLJVH/7UR0Mwe51YFHuzQ==
+	t=1796344957;
+	b=PDA4ScUwbXRwMCgffKI00ClpIMIF5RDwPRSMuN+hQDed+Ot/VBo2eEJpss63ihoeGc0y
+	 OKPsCJqaKnykw8cQTqsA94tr+r/seg/HhCIXNnvIBUnXW2T/Pyw6EI6mk8syzGSYt7v7p
+	 txvKq8a+fFvhfV2OPDpmbo4jCAPXIKkYBaM/p/WY7RBLQzgU3S4qfXVSuM6zJmNrXOyYO
+	 LIgk8uBPcy70Tertzld5Syqm/srpLuvGcBJPftrx9haRjtZz+sEdyazxM9HcN6ztcbtdD
+	 Jn3vva9bBm7B0OVM1I9FQgVFqj7j0qUWV/nbXjm5zkTJobs4JPy9iHBCRHVoKh3gETA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344957;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=pWId6UwgTKWlBiZWTsRuKIogEn5njUmH28bpI6BRFjE=;
-	b=f7ZRtR7K1rH0oMQb16ovrGQRrvPzOTp58HE8ndAU2h8MS69T0EbX8pLLBD0lsn089iXD
-	 5/rYY4cM0Ae+6ynkqtgFkMEiEWGO6y8gb39O3M27v83SFTOGdWf/tU3siBNaLoEwDzKbH
-	 J1os9QK+R8G9d5v/aEFztza+Xp81YNXDBNuJPRbNNRltG6qq4UrVcQcnJB2cdCzKCuWAq
-	 5FmTjvuQ8iMNc2A3rSjFMvAudTGt4gaU+plZPJuWDRxF0vyNpZ4TE6Z2ymNCzTBpQ3IMz
-	 t+kjjQqzkVWeK8A+oqZs1sUpHmEhMMM9GH2pCRkHm1MLajK4K6ExBdZASM9X9sdGB1g==
+	bh=OjIzqc5R1W/FWx3n/kQBXD+T7Lm4mKFBjhY1lFpLcSU=;
+	b=mfH0qGJnv4UR802Y5yGhrKmYcEXnTlh63Q8yFC1t5Z8aqVWCdNAX+fX5t1lx3HoXPH0m
+	 xpGqU1smgXc3/OJDVF8i9cI97oCtWZ770a5NTVbJY5cVJgSlyur6ECvAGZ4Pqs6Ynk6fb
+	 jrr1jj7xE+LjwhOnERNrUsTZyv04WRa0fYmny8Rb/tjbF304H7yZSAa19LWjElgjzGW3w
+	 UMmd13cPeb0cP37EjmbnqFKgRQOY+0cFo1jolsmidt37PzGd1wlPZg3cl12mxzTizjF5x
+	 R0hpcTiZgbwbE1z0dDqPf57IEYrXsIVIB97IERy/9NlxDjowF2c2Fs4Go/Esrnal54Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzBNq3Se;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5fK62ay;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D01606A32D
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 00:42:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23AC7606A32D
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 00:42:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzBNq3Se
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 040041F00897;
-	Fri,  4 Dec 2026 00:42:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5fK62ay
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5167E1F000C2;
+	Fri,  4 Dec 2026 00:42:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796344949;
-	bh=pWId6UwgTKWlBiZWTsRuKIogEn5njUmH28bpI6BRFjE=;
+	s=k20260515; t=1796344957;
+	bh=OjIzqc5R1W/FWx3n/kQBXD+T7Lm4mKFBjhY1lFpLcSU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bzBNq3SeUS47zpRDmm2mnZi+d4pGLfkXavj4sekcTWPLkyQRUmRrzSkTOoOzGhGx3
-	 vbTC7yYkKmPD7XzS1wa6onY9tNb5W3MKLd590nmWxGQsI5Pm4kcQtNw9m/131GXwxN
-	 w7Goimz/ln+EuOfNWmU9MR9ehUnQh3UlUWGzWSuA/eqNUDnuNnvjbV011rGAYzl77W
-	 vqRPLaEyEgNyuyOwxNPsIPoU+EiFuPe22LVDJEzF+5gZ0Y4szcSiOEFKaD9X2YJotO
-	 AHRxpUzTH5WQdQJtsyYFi2gQi6YLN3vsl5w8/ymS0RoAVFwFMkCgpMc6KhfpgcsHTv
-	 W8N+b4s3B8fCQ==
+	b=f5fK62ayiU6bVa9YtxtruQ+pGTKSC0DAIluW2zloPVCvR+7XQaEPV1uWhzE6M3aPD
+	 zNNrgz4gJMD4YJBEdIdGeZrMtAwXnoWEv3E08azq9CNCQNHb0xxnuXBx3doZRBIXXU
+	 2FmePdvWCIpASbX+Kl7z1PgfJKv562xBsxqsP8/kqJiYVBSvg6+QI2J9WQCFJszjH7
+	 eHFdIQZCnR1eBGLBwFdW05eZ1vwnFx/dIv/Cwo5dvFk83ll8TBeHgwrhB9o7xlt7dz
+	 jxox0uBa8rnHi9EldY31D2btlFGwbZcdgmvCRTC+vznBsPa7SAr/9EAaLvCRtZ7fsS
+	 u7ySpSTjqMbdg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Matthew Auld <matthew.auld@intel.com>,
-	Dave Airlie <airlied@redhat.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	intel-xe@lists.freedesktop.org,
+Cc: Fei Yu <fei.yu@intel.com>,
+	syzbot+95416f957d84e858b377@syzkaller.appspotmail.com,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] drm/xe/dma-buf: Validate BOs on export to charge the exporter
-Date: Thu,  3 Dec 2026 19:42:26 -0500
-Message-ID: <20261204004124.1501174-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] drm/syncobj: Limit the number of handles and use kvmalloc for user-sized arrays
+Date: Thu,  3 Dec 2026 19:42:35 -0500
+Message-ID: <20261204004129.1515770-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120256-untainted-bankable-4a8f@gregkh>
-References: <2026120256-untainted-bankable-4a8f@gregkh>
+In-Reply-To: <2026120228-undone-sixtyfold-c1e2@gregkh>
+References: <2026120228-undone-sixtyfold-c1e2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,90 +64,212 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+From: Fei Yu <fei.yu@intel.com>
 
-[ Upstream commit 22e05ee854e1bdacebcfa36ecd3f33ec80cf897a ]
+[ Upstream commit 6ca87397aeebcfae3057653c3e7c008ccb0bb926 ]
 
-xe_gem_prime_export() calls ttm_bo_setup_export() to make sure the
-exporter is charged for the memory backing an exported BO. However,
-that only populates a TTM_PL_SYSTEM tt. A BO that has been evicted, or
-that has deferred backing, will instead get its memory allocated when
-the importer maps it. For p2p imports this happens through
-xe_bo_validate() in xe_dma_buf_map(), so the importer, not the
-exporter, is charged for the allocation.
+The syncobj ioctls allocate several temporary arrays whose size is taken
+directly from the u32 count_handles provided by userspace:
 
-Call xe_bo_validate() at export time instead, so that the BO is moved
-into its preferred placement and the exporter is charged.
+ - handles and syncobjs in drm_syncobj_array_find()
+ - points and entries in drm_syncobj_array_wait_timeout()
+ - points and chains in drm_syncobj_timeline_signal_ioctl()
 
-Do the purgeable checks and the validation in the same
-xe_validation_guard() transaction, to avoid locking the BO twice.
+These are kmalloc() allocations, so a count above KMALLOC_MAX_SIZE /
+element size trips the WARN_ON_ONCE_GFP() in ___kmalloc_large_node():
 
-The commit message and code was drafted using LLM.
+  WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x10c/0x170 mm/slub.c:5459
+  Call Trace:
+   __kmalloc_large_node_noprof+0x18/0x90 mm/slub.c:5502
+   __do_kmalloc_node mm/slub.c:5519 [inline]
+   __kmalloc_noprof+0x3f6/0x710 mm/slub.c:5556
+   _kmalloc_noprof include/linux/slab.h:995 [inline]
+   _kmalloc_array_noprof include/linux/slab.h:1211 [inline]
+   drm_syncobj_array_find+0x3a/0x440 drivers/gpu/drm/drm_syncobj.c:1241
+   drm_syncobj_timeline_wait_ioctl+0x18a/0x640 drivers/gpu/drm/drm_syncobj.c:1356
+   drm_ioctl_kernel+0x2df/0x3b0 drivers/gpu/drm/drm_ioctl.c:817
+   drm_ioctl+0x70e/0xba0 drivers/gpu/drm/drm_ioctl.c:914
 
-Link: https://patchwork.freedesktop.org/patch/747480/?series=172524&rev=1
-Fixes: 91494dee1091 ("xe: populate buffers before exporting them.")
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Dave Airlie <airlied@redhat.com>
-Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Cc: stable@vger.kernel.org # v6.18+
-Reviewed-by: Matthew Auld <matthew.auld@intel.com>
-Link: https://patch.msgid.link/20261111100929.2228-1-thomas.hellstrom@linux.intel.com
-Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-(cherry picked from commit 451162b9f6570d19da1c5944aa0a0e3e8f17773d)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-[ sashal: Replaced ttm_bo_setup_export() with an xe_bo_validate() call under xe_validation_guard, omitting the purgeable-BO checks and willneed get/put that this tree lacks. ]
+The wait entries are 64 bytes each on 64-bit, so with a 4 MiB
+KMALLOC_MAX_SIZE a wait on more than about 64K handles already fails
+today, with a warning.
+
+Fix this in two parts:
+
+ - Reject more than DRM_SYNCOBJ_MAX_HANDLES (1M) handles with -EINVAL in
+   drm_syncobj_array_find(), which every ioctl taking a handle array goes
+   through. The limit is a fixed number, so it is the same on all
+   architectures. It is above what these ioctls can handle today: with a
+   4 MiB KMALLOC_MAX_SIZE the 8-byte arrays already fail above 512K
+   handles on 64-bit, so no request that succeeds now is rejected. A
+   static_assert() makes sure that the largest per-handle allocation, the
+   wait entries, stays below the INT_MAX size limit of kvmalloc().
+
+ - Switch the six allocations to kvmalloc(), so that handle counts up to
+   the limit (64 MiB of wait entries for 1M handles) no longer depend on
+   physically contiguous memory.
+
+Using kvmalloc() alone is not enough: the reproducer asks for more than
+INT_MAX bytes, which hits the WARN_ON_ONCE() in __kvmalloc_node_noprof()
+instead.
+
+Fixes: 3e6fb72d6cef ("drm/syncobj: Add a syncobj_array_find helper")
+Reported-by: syzbot+95416f957d84e858b377@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=95416f957d84e858b377
+Suggested-by: Christian König <christian.koenig@amd.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Fei Yu <fei.yu@intel.com>
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Christian König <christian.koenig@amd.com>
+Link: https://lore.kernel.org/r/20261109014852.2127723-1-fei.yu@intel.com
+[ sashal: Converted the kvzalloc_objs/kvmalloc_objs helpers to the older kvcalloc/kvmalloc_array calls with explicit sizeof and GFP_KERNEL arguments. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_dma_buf.c | 30 +++++++++++++++++++++---------
- 1 file changed, 21 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/drm_syncobj.c | 45 +++++++++++++++++++++++------------
+ 1 file changed, 30 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_buf.c
-index 07010f097e584..dcaf3d0cce6b7 100644
---- a/drivers/gpu/drm/xe/xe_dma_buf.c
-+++ b/drivers/gpu/drm/xe/xe_dma_buf.c
-@@ -203,20 +203,32 @@ static const struct dma_buf_ops xe_dmabuf_ops = {
- struct dma_buf *xe_gem_prime_export(struct drm_gem_object *obj, int flags)
- {
- 	struct xe_bo *bo = gem_to_xe_bo(obj);
-+	struct xe_validation_ctx ctx;
-+	struct drm_exec exec;
- 	struct dma_buf *buf;
--	struct ttm_operation_ctx ctx = {
--		.interruptible = true,
--		.no_wait_gpu = true,
--		/* We opt to avoid OOM on system pages allocations */
--		.gfp_retry_mayfail = true,
--		.allow_res_evict = false,
--	};
--	int ret;
-+	int ret = 0;
+diff --git a/drivers/gpu/drm/drm_syncobj.c b/drivers/gpu/drm/drm_syncobj.c
+index effa2e31263ba..df64035a562f5 100644
+--- a/drivers/gpu/drm/drm_syncobj.c
++++ b/drivers/gpu/drm/drm_syncobj.c
+@@ -198,6 +198,7 @@
+ #include <linux/file.h>
+ #include <linux/fs.h>
+ #include <linux/sched/signal.h>
++#include <linux/sizes.h>
+ #include <linux/sync_file.h>
+ #include <linux/uaccess.h>
  
- 	if (bo->vm)
- 		return ERR_PTR(-EPERM);
+@@ -219,6 +220,16 @@ struct syncobj_wait_entry {
+ 	u64    point;
+ };
  
--	ret = ttm_bo_setup_export(&bo->ttm, &ctx);
-+	xe_validation_guard(&ctx, &xe_bo_device(bo)->val, &exec,
-+			    (struct xe_val_flags) {.interruptible = true}, ret) {
-+		ret = drm_exec_lock_obj(&exec, &bo->ttm.base);
-+		drm_exec_retry_on_contention(&exec);
-+		if (ret)
-+			break;
++/*
++ * Upper limit for the number of handles passed to a single ioctl. This is a
++ * fixed number so that the limit is the same on all architectures. The
++ * largest per-handle allocation is the wait entry array, which must stay
++ * below the INT_MAX size limit of kvmalloc().
++ */
++#define DRM_SYNCOBJ_MAX_HANDLES	SZ_1M
++static_assert(DRM_SYNCOBJ_MAX_HANDLES <=
++	      INT_MAX / sizeof(struct syncobj_wait_entry));
 +
-+		/*
-+		 * Make sure the BO is backed in its preferred placement so that
-+		 * the exporter, rather than the importer, is charged for the
-+		 * memory allocation.
-+		 */
-+		ret = xe_bo_validate(bo, NULL, false, &exec);
-+		drm_exec_retry_on_contention(&exec);
-+		xe_validation_retry_on_oom(&ctx, &ret);
-+		if (ret)
-+			break;
-+	}
- 	if (ret)
- 		return ERR_PTR(ret);
+ static void syncobj_wait_syncobj_func(struct drm_syncobj *syncobj,
+ 				      struct syncobj_wait_entry *wait);
+ 
+@@ -1048,7 +1059,7 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
+ 		lockdep_assert_none_held_once();
+ 	}
+ 
+-	points = kmalloc_array(count, sizeof(*points), GFP_KERNEL);
++	points = kvmalloc_array(count, sizeof(*points), GFP_KERNEL);
+ 	if (points == NULL)
+ 		return -ENOMEM;
+ 
+@@ -1061,7 +1072,7 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
+ 		goto err_free_points;
+ 	}
+ 
+-	entries = kcalloc(count, sizeof(*entries), GFP_KERNEL);
++	entries = kvcalloc(count, sizeof(*entries), GFP_KERNEL);
+ 	if (!entries) {
+ 		timeout = -ENOMEM;
+ 		goto err_free_points;
+@@ -1182,10 +1193,10 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
+ 						  &entries[i].fence_cb);
+ 		dma_fence_put(entries[i].fence);
+ 	}
+-	kfree(entries);
++	kvfree(entries);
+ 
+ err_free_points:
+-	kfree(points);
++	kvfree(points);
+ 
+ 	return timeout;
+ }
+@@ -1268,7 +1279,10 @@ static int drm_syncobj_array_find(struct drm_file *file_private,
+ 	struct drm_syncobj **syncobjs;
+ 	int ret;
+ 
+-	handles = kmalloc_array(count_handles, sizeof(*handles), GFP_KERNEL);
++	if (count_handles > DRM_SYNCOBJ_MAX_HANDLES)
++		return -EINVAL;
++
++	handles = kvmalloc_array(count_handles, sizeof(*handles), GFP_KERNEL);
+ 	if (handles == NULL)
+ 		return -ENOMEM;
+ 
+@@ -1278,7 +1292,7 @@ static int drm_syncobj_array_find(struct drm_file *file_private,
+ 		goto err_free_handles;
+ 	}
+ 
+-	syncobjs = kmalloc_array(count_handles, sizeof(*syncobjs), GFP_KERNEL);
++	syncobjs = kvmalloc_array(count_handles, sizeof(*syncobjs), GFP_KERNEL);
+ 	if (syncobjs == NULL) {
+ 		ret = -ENOMEM;
+ 		goto err_free_handles;
+@@ -1292,16 +1306,16 @@ static int drm_syncobj_array_find(struct drm_file *file_private,
+ 		}
+ 	}
+ 
+-	kfree(handles);
++	kvfree(handles);
+ 	*syncobjs_out = syncobjs;
+ 	return 0;
+ 
+ err_put_syncobjs:
+ 	while (i-- > 0)
+ 		drm_syncobj_put(syncobjs[i]);
+-	kfree(syncobjs);
++	kvfree(syncobjs);
+ err_free_handles:
+-	kfree(handles);
++	kvfree(handles);
+ 
+ 	return ret;
+ }
+@@ -1313,7 +1327,7 @@ static void drm_syncobj_array_free(struct drm_syncobj **syncobjs,
+ 
+ 	for (i = 0; i < count; i++)
+ 		drm_syncobj_put(syncobjs[i]);
+-	kfree(syncobjs);
++	kvfree(syncobjs);
+ }
+ 
+ int
+@@ -1602,8 +1616,8 @@ drm_syncobj_timeline_signal_ioctl(struct drm_device *dev, void *data,
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	points = kmalloc_array(args->count_handles, sizeof(*points),
+-			       GFP_KERNEL);
++	points = kvmalloc_array(args->count_handles, sizeof(*points),
++				GFP_KERNEL);
+ 	if (!points) {
+ 		ret = -ENOMEM;
+ 		goto out;
+@@ -1616,7 +1630,8 @@ drm_syncobj_timeline_signal_ioctl(struct drm_device *dev, void *data,
+ 		goto err_points;
+ 	}
+ 
+-	chains = kmalloc_array(args->count_handles, sizeof(void *), GFP_KERNEL);
++	chains = kvmalloc_array(args->count_handles, sizeof(void *),
++			       GFP_KERNEL);
+ 	if (!chains) {
+ 		ret = -ENOMEM;
+ 		goto err_points;
+@@ -1639,9 +1654,9 @@ drm_syncobj_timeline_signal_ioctl(struct drm_device *dev, void *data,
+ 		dma_fence_put(fence);
+ 	}
+ err_chains:
+-	kfree(chains);
++	kvfree(chains);
+ err_points:
+-	kfree(points);
++	kvfree(points);
+ out:
+ 	drm_syncobj_array_free(syncobjs, args->count_handles);
  
 -- 
 2.53.0
