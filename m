@@ -1,89 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380681;
-	b=S38HOTQqJGtAc/E8ddndHsTmeDZz0Rh8YQvzO8cnsn2XVBxbNhWHKjoTo7ptEl8+8JV+
-	 j18ATZuadCd7q5EMNyVwF7Yje6TCEg6G8Y5n1BW/7cLG7/TvyjTAQrLzKrLwBzzDcjGFf
-	 aLeRyXGk9TnTOL368iUgf8Yrwv+/qzB8TdCqVC/wTX45ENWOc7uvCkF/iXNLIxenLrjk8
-	 UugJi4907if7tOquqgI6o1JEdQw2noDD2lnnuHPEISP57UUMB6RdrMw016AbOdeyBNPom
-	 XBdb+W8Ufto2U6lt/ORVY8sA/P+MaMEzhHrYErB9k7szMankMnCM/P4voRJidqXmreA==
+	t=1796380683;
+	b=U4m1jg6s3c6MvG84WIi68EgbdI217ANwS9KRTX4HexUqZJMsNi6cFdan907wUq2nrTBK
+	 OcyIaLxj3gO/z/Bflhg9acnBgQN3/OXlfTCzAB5aFmT6hNezwwtxsFs5FZw3/iJUDBcLI
+	 x+B9sdG1IPPot1vUBIRNbvjjwc4crg24JyUSg7Gkt2QIr/DpMPi7s+4Uq9/GXjqRQW72+
+	 d/qPCjGrD4mSegxccW7wV3iOUoX6xDgOh/FcRngEMHHE1q35bd5beTzcERSfggMPXiNQo
+	 dPi9ywbxqdzXO5Gt+obCnY4OEoWPp9DaOJM5qxmbJJpVv6z7SSmqvfeCwqJJSy6GEpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380681;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TYpzny5O/2Wg+6RlItAdRD4jM2Y8tH3y8Y7nT+v519Q=;
-	b=SfBIn/HHOr5H6SoWXZuxwSLokf4T3Zo6GxTrT1/aerJad6QrNz92iWh/tUKhlzhr8FCm
-	 S8EpSeaajn//7KnkUQFzVXZYk2rkcHw+Fr9rbET3v7Chq5y+Ln6LYUMUMMe58jCyPOLiD
-	 yedbESSp2M+paRnLGmxYhhGr8B4GoeW4D3AMsrwHxSysd/f+56GtotW+ziervhgNO4Xfd
-	 EPXtSQHLr/wMHxaqz1jG8WRP3djnv9i+d+Xr3NjDYozxWFcDRVhyd4/AESgeGKVA1DL+R
-	 gM47Iq4+4/RFGLGTeu3XsFNiXNgVK1H8anyJqv2gRfsRkp5+yCrppkb2zj1CRvU2rJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380683;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=71JhrNW2url8hKHp6yUGM34GgDoVr5/8y8Dbw5LdFvQ=;
+	b=lkmGrT4LSizsCdT+uAENoTMAqJl4i6vBCoD1OSW6rTeCo94oiQaPE7GoXJK5p/gOwbFw
+	 oA2cxg/wGy1f9ef1f4ay1ekukyVQxDY1vV0dmz81juJzMRAdZRssH3SBDFL2+zfekkKbW
+	 kA7FmOkmdGlXVRC4u6m/nM3yfGYBb8zfTK0OncjXKQw/AZxQddc1zsD/dBC9CWqp7QSMT
+	 wkvIYRr2C3uftjhT//WOHmfH+FBuz856LaJhXmhew2Y3U0t6+xz+xaum76AKngs4iZuG0
+	 UFb6sIlBLZkiWf0/5Ijjbu4kN3Sb0fbcm6d6IVGsh8B8jUHPNtZKY9MvpI6hyom11EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iXBvuosI;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OAnbgu3h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78219606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 10:38:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78219606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E0B9606A685;
+	Fri,  4 Dec 2026 10:38:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iXBvuosI
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso15883485e9.0
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 02:38:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796380680; x=1796985480; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TYpzny5O/2Wg+6RlItAdRD4jM2Y8tH3y8Y7nT+v519Q=;
-        b=iXBvuosId6oSDwBWhrnnul58N3IFVe8RrwFE7DZHJB90jAwgJfe0WeBjLgt1vqNVWd
-         vJofvJa3exxgXU8ISm1CzJuuSxhXOvVCtqpeOEYER5ak2FMAUUlJkb/IeBsU5fdtwE7y
-         m97I6rtylWhfmdbK8ATj4NAW6/5CTSp1pfnwykrVBwscFekWMhQPcHtabyVQizLmQPRw
-         zHMDgxMXf1GLowdUCp95oGo0TputKdFr99O7+Kz+UzjLuFnZfPYGF2tVfRyTWwFjanXt
-         nH/qeqyn58fxZFFBYBt+Tn4oLkWXJtyqO7q5PpBL25DCvj6swXbZVHnNK4imS9dAuisE
-         vSjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796380680; x=1796985480;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TYpzny5O/2Wg+6RlItAdRD4jM2Y8tH3y8Y7nT+v519Q=;
-        b=tIw6jsn/ojKGREeO5qQn6uUAYuMFVE9LCqnXQu+OF9oVbL4HXnU3hPFjoXIstt6V2C
-         6bdAptAJhhOeTE2CwcmyKeR7phW9Mg5EqVsgjVmj/4XmWa7/dqxPUWtBGLbC6SXLnkTq
-         2s/TSQO5jIBMWthPR3HiEfoU26tucudU1Mmy3PJZw1DMW6r9QmxrvYSzhPGxeo1N6940
-         wYIzpU6gaCRIWQ9yeHxauWvBrgLVBYVLOmhJEb23mS3q+ysSqR07We5hesKi1YM1db2G
-         VBrDwRze5fQEQiNqXxhDMSSV5WeJA4UWuT0owic36lQ9oo/WCCAxCKER9BRL7J2xe2T6
-         gOAA==
-X-Forwarded-Encrypted: i=1; AL+hErG1s1THh6ue0DGrb/+H5WD8wut/hTF3n/P3KuW7t4kk0wB6kxwmrvOfngsVS/NB9fI9Epko2sU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z83acsOFAIe7/+ef94HfBfWMUz+7PzeWJCdpwqwC8w5oL2cZVbD
-	bvnDrrdDpIZ9a/ofwxSBjA+DsMt1zEE7iljVDtUtIkmbX5HEZzNcOz5Q
-X-Gm-Gg: AZFdTZeOi31TTakD9u1QHlB7kVXrqGl6F8hejJBEEZyJnBiQshrY75BGK1GIDZVGB21
-	93PiFG5Go0H95MLRLYkD4MzFkVxJk7DgNZaHpXZqN6mqiz0jZqAkgwoBdHFK/d3aXQ5Y0t8DWyU
-	GypJLGWWm+ZrMvem/olUj7kSnx73tiDQ2SbXk5NeQ11UQ4nwRm7xAVwrZgddu8XIUk4r3+q22Qi
-	vFRNSOLaeHvF3fYze/yle7u6TW989NTID+7mUeWJA4Vu49Ms64ZPB4nsMccS4LiF/mVg04G1kBg
-	J4dpoeHzNmTVtsz7LQIdL5c8jjMtUidsYiK4/4qZdOM868W9fRNsbmwXG9g0PDT98lCnwa1jtmF
-	kxszKtdYf9/bBY2CWBWb6eozajgtpsmI0a1BMPSKCLAyc8ituiHe8lI7/2IT4cnisioCCBj/8VB
-	xQiw1umrA7oEj4O1UpQio+etgqsktI+LeO6F5r9mTPgzrpOiTuYg+/rJFnS8+Gumn+xFyuqdchM
-	HE4LmITJtkzde17MWiqeiw0CxCcYtbiWeInO5GlPshCh4smoIDh5QBuK+RfSGaZovsQWU6vY1iI
-	CabxeKwbZnm83gTbrDrQ0mgEpNoFsTlZh8EHdh7M+U0rceUf2/LniOBIZEXdP+Su5A3ZObzmuU3
-	CFQ==
-X-Received: by 2002:a05:600c:3f10:b0:4a2:526b:d40f with SMTP id 5b1f17b1804b1-4bbeb60246fmr32423415e9.0.1796380679893;
-        Fri, 04 Dec 2026 02:37:59 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435d9e6sm4267071f8f.48.2026.12.04.02.37.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 02:37:59 -0800 (PST)
-Message-ID: <18d128f6-de1a-49da-8545-f8c8ee6d5818@gmail.com>
-Date: Fri, 4 Dec 2026 11:37:56 +0100
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OAnbgu3h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFFFA1F00A08;
+	Fri,  4 Dec 2026 10:38:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796380683;
+	bh=71JhrNW2url8hKHp6yUGM34GgDoVr5/8y8Dbw5LdFvQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=OAnbgu3hCHxpj1Hc0mWMaLG0Smt9EZX8mHhaNiqywTspd7VK+Yt7na6dVuqYpT4fY
+	 FWAIlpukv0T9lnGE7Bw/yt1q1vmp/F4us+9aFeMGcAtLaxxyK3Cei9l8U8nTDyJNDm
+	 wRDzcpEetfNv4XTfUuW2GEije30BtvOOKsFVIka4=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Ray Wu <ray.wu@amd.com>,
+	Egor Perevoshchikov <rickbatra0z@gmail.com>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 7.3 379/742] drm/amd/display: Restore PSR-SU guard in power module
+Date: Fri,  4 Dec 2026 19:04:03 +0900
+Message-ID: <20261204100645.153175526@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
+References: <20261204100635.034361255@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,89 +63,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 07/35] mm/hugetlb: always mark new page cache folios
- migratable
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- stable@vger.kernel.org
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-7-9bbeabb555d2@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-7-9bbeabb555d2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> hugetlb_no_page() and hugetlb_mfill_atomic_pte() only set
-> hugetlb_migratable for a new folio once they installed the PTE.
-> 
-> If they back out after adding the new folio to the page cache, for
-> example because the PTE changed or is no longer empty, the folio will
-> stay in the page cache without the migratable flag set.
-> 
-> Later faults will find it as an existing folio and never reset the flag.
-> Such a folio can never be isolated for migration, which breaks memory
-> offlining, alloc_contig_range(), longterm pinning and memory failure
-> handling.
-> 
-> Worse, if the folio is not longterm pinnable, because it resides in
-> ZONE_MOVABLE or CMA, memfd_pin_folios() and the longterm GUP path retry
-> forever on -EAGAIN. memfd_pin_folios() cannot even be killed, which will
-> be fixed independently.
-> 
-> Let's fix it by setting hugetlb folios migratable whenever (1) a new
-> anon folio gets mapped; or (2) a new folio was added to the page cache,
-> like hugetlbfs_fallocate() already does.
-> 
-> This has low urgency.
-> 
-> Fixes: cb6acd01e2e4 ("hugetlbfs: fix races and page leaks during migration")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-> Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-LGTM:
+------------------
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+From: Egor Perevoshchikov <rickbatra0z@gmail.com>
 
+commit 57decaa0e378bf2481eae5f49293a5202976a19e upstream.
+
+Commit a5ce8695d6d1 ("drm/amd/display: Avoid configuring PSR granularity
+if PSR-SU not supported") restricted DSC slice-height configuration to
+PSR-SU. The power-module integration removed that guarded caller. Its
+replacement in mod_power_psr_notify_mode_change() calls
+psr_su_set_dsc_slice_height() unconditionally and ignores its return value.
+
+On PSR1 links with a DSC slice configuration, this applies a PSR-SU-only
+alignment check even though selective update is not enabled. If the
+calculated DSC slice height is not a multiple of the nonzero advertised
+SU Y granularity, the helper triggers an assertion. It also sets
+dsc_slice_height before failing the check, so the caller passes this
+SU-specific value into PSR1 setup despite the failure.
+
+Restore the PSR version guard and failure handling in the new caller.
+PSR1 proceeds with the zero-initialized DSC slice height, while PSR-SU
+retains its alignment validation and stops setup if that validation fails.
+
+Fixes: 3c108046e1d6 ("drm/amd/display: Add power module on Linux")
+Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/3027
+Reviewed-by: Ray Wu <ray.wu@amd.com>
+Signed-off-by: Egor Perevoshchikov <rickbatra0z@gmail.com>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 83558fcf83cc911e09962ea17c883add596766c0)
+Cc: stable@vger.kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ drivers/gpu/drm/amd/display/modules/power/power_psr.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/display/modules/power/power_psr.c b/drivers/gpu/drm/amd/display/modules/power/power_psr.c
+index 96bb77fff05b..7139395b5c00 100644
+--- a/drivers/gpu/drm/amd/display/modules/power/power_psr.c
++++ b/drivers/gpu/drm/amd/display/modules/power/power_psr.c
+@@ -94,9 +94,12 @@ bool mod_power_psr_notify_mode_change(struct mod_power *mod_power,
+ 	 * The value of DSC slice height is determined in DSC Driver but it does not
+ 	 * propagated out here, so we need to calculate it as below 'slice_height'.
+ 	 */
+-	psr_su_set_dsc_slice_height(dc, link,
+-				(struct dc_stream_state *) stream,
+-				&psr_config);
++	if (link->psr_settings.psr_version == DC_PSR_VERSION_SU_1) {
++		if (!psr_su_set_dsc_slice_height(dc, link,
++						 (struct dc_stream_state *)stream,
++						 &psr_config))
++			return false;
++	}
+ 
+ 	dc_link_setup_psr(link, stream, &psr_config, &psr_context);
+ 
 -- 
-cheers,
-jose a. p-a
+2.56.1
+
+
+
