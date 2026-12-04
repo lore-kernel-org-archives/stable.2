@@ -1,58 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384177;
-	b=oBE3E/vQBEmTRdheqQ6y2P3dMsglh/iyQ7Hb4fSkm9DhFdkrtlO6Ctd7/6w4hkGzlVa5
-	 23ukztLe053tFgNfHsZO130K/1FrmafV2xjAJYg+LlLbDfkRAi/RtuM4U5tV8U1BheUnv
-	 lh+jkmfWd4rDbjzkVwHN4zUB/5jTRcLbw2RO85mnybVPSPGxQIfKUuWonahqntleqwKrH
-	 NS+FzhZRzyx3p2zie5mrH3XnONXrgkxyX42dtIF9v080/FLvhndGDULRlbPMgEcK2g5Cw
-	 uRKCiVz3xAwtzcY1zCqe/wKUBoMCwv+sLETLo0VuA6aFlYLhyNQdE58YzZSsZ430IVg==
+	t=1796384179;
+	b=sdJRrm1HQxxmvRbsSZsne7IuYxQjKrV29v+T8xqYU0zSSSXUvzeGrvrRR1Tn57O6lXwp
+	 tLwuSK5E3ebjDJZtETCgJcYuLJgZVhm6T0lYpkm0fFtFdjNpSOy1uQDb+jIsj29w3fE+Q
+	 QlA9fzuCmc6c6/l9vQM299aKwvaXdScRfmqnY8CMkkvLiCWf0bZ4nYvsYdeRZ7Ecag8eY
+	 C0b+5beqexfNAfe4DfunTSRLDFGAurwJK+MVQEijbnaAnWp9cm7ZLCHDyJHchKCRYoAOA
+	 V/rLWHPF+apwMlhI9+xUfiKAgFd0bZYuqiRs/zJ7fWleP2Ia/uW8HMf0vJvp7MLfmAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384177;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aviXpsgVRPMBhzD3MA3X4GXZJyvHkvDHC97EgXtMLQY=;
-	b=PKkXsje4QuON/lVpZpAF4mA4yc6R4k8iJI4pMTPCRJaKz/LPrHGKccLacyQwsXhqTeYd
-	 ybn+1/R3bgv7heYN4vc6wVQ5RowkaMVODWhGYpAXT3uQkqVqQWH+pNhoae2OIWpMHvrIR
-	 711hMbgvmWQgFaPivwFeJtiGWucmERnzfez3gGoZEfgGpIQGWOTNuKaPxZkzSkW7mjKBM
-	 w7f10MKqokyuumcgdfc94a9YZ5MLmr5+kZYpVoA5/p3elhQTdFTiDfFqIjfcNP2FYfx8e
-	 h+DO9KITLdnGcoZ2DpL65zgY3QviYyeuB6AtN/roj4te+hBQSDOkhphZlJIVyQN76fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384179;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1nG2rEBziMDvsoHa7Jzd94jDyf1BCvqs8mnWspz2HYY=;
+	b=Rf06SmXmoTvsc9u/oLT6moMsY01t3+rAz/MyooGsAp5nzfZd/3u44ZsnXZksuTGxuuXC
+	 aYH26M5oMk/gsnKle4iFUMf6OAhlzfevaeuIH/7wn/dHu5y54RY0xU5wiwi4ONadRsRk3
+	 p43HRphslntrx/oOkEQa2jVBjs17QgM95uaYUiwFfxEIMIpcNfvQaRKD/n7IdIj226gqf
+	 zg5G6zNIHqSm9gx56lJ+pH+8qJ2n26kKPLUUs8OtSPEtIcD5o/0Nko7jUCPdE+iZynQLb
+	 Jjp6D6IutXEVRyxbNU8+QS7BMXeys6F8W2/muKzrldijMavemx3qRqeZQf0llE7AWgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X4JZFG9z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d5Z9YRrB;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38278606A32D;
-	Fri,  4 Dec 2026 11:36:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60381606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 11:36:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60381606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X4JZFG9z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A72B51F000CE;
-	Fri,  4 Dec 2026 11:36:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384177;
-	bh=aviXpsgVRPMBhzD3MA3X4GXZJyvHkvDHC97EgXtMLQY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X4JZFG9zNnBq0jVm8O72dz1NKG+oxoZwObGhU7laO4+58nkMpUeCDLSvczayGkdvY
-	 Gf0764zkfCoacfm1LJKR2YnuKGd+PoyJVvmJEJZzk1HR7to4cTxQ7V6PXXGu+C5ZnW
-	 lMiu6smR3r1IAElFUUwGHZueEwjzhatq2y8DQfA0=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	syzbot+df868600fe111c5ff79f@syzkaller.appspotmail.com,
-	Vasileios Almpanis <vasilisalmpanis@gmail.com>
-Subject: [PATCH 6.12 529/555] usb: gadget: f_uac1_legacy: fix double close of the ALSA devices
-Date: Fri,  4 Dec 2026 19:09:32 +0900
-Message-ID: <20261204100628.871013196@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
-References: <20261204100603.988357525@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d5Z9YRrB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796384179; x=1827920179;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=1nG2rEBziMDvsoHa7Jzd94jDyf1BCvqs8mnWspz2HYY=;
+  b=d5Z9YRrBNjHXOnZSi/3Ec/+zXqWg9mPWLXceZFj5BkVEzqCDyUM7PlX3
+   P6jAOZObnQqR/IklEWTLfHM5/YjdbiM1Eob5ClWyfAxMkQsOeysOQe6rS
+   Mji8ifFAznMt1oFbsFVP427zBSIr2/yFrdCPy54yrV1lGDiczobqHf3Tm
+   XnNXPHuvDP/KenYaK5othMjKEJdYkMBoFR7Bx0cAebfq3Np5MNh63VYvK
+   0NwXvMGF7r2sYHKHa6wTjh/mM/jIyR0EdtQq2vAx/jcUlP54MtFTX46W/
+   MKRR/ZrB0r7bZrRXtbom9ELWA2jKtUMLeZi6kDLohEkvOxQHZVhqSY/7O
+   w==;
+X-CSE-ConnectionGUID: zuqGm1QRTv2ldVmMVVPnZw==
+X-CSE-MsgGUID: ZV2rCfLqRbCX59iW6KjgTg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5337628"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5337628"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:36:18 -0800
+X-CSE-ConnectionGUID: Yifu53FVT36tiyCip98K+g==
+X-CSE-MsgGUID: ouDrE2CnQamCcMVhbUF1zQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="15816191"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO [10.245.245.12]) ([10.245.245.12])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:36:15 -0800
+Message-ID: <a3acd96f-c79a-44eb-9a0c-d179ee09b9b5@intel.com>
+Date: Fri, 4 Dec 2026 11:36:13 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,120 +72,67 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/3] drm/xe: Undo pinned BO eviction on suspend failure
+To: =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ intel-xe@lists.freedesktop.org
+Cc: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, stable@vger.kernel.org,
+ Natalie Vock <nat@pixelcluster.dev>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ DRI-devel <dri-devel@lists.freedesktop.org>
+References: <20261203104715.270111-1-thomas.hellstrom@linux.intel.com>
+ <20261203104715.270111-2-thomas.hellstrom@linux.intel.com>
+Content-Language: en-GB
+From: Matthew Auld <matthew.auld@intel.com>
+In-Reply-To: <20261203104715.270111-2-thomas.hellstrom@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+On 03/12/2026 10:47, Thomas Hellström wrote:
+> Pinned VRAM BOs are evicted at suspend by copying their contents to a
+> backup object, while the BOs themselves remain in VRAM. Pinned kernel
+> BOs are additionally moved to the evicted lists.
+> 
+> If suspend fails after some or all pinned BOs have been evicted, either
+> in xe_bo_evict_all() itself, for example due to -ENOMEM when allocating
+> a backup object, or in a later suspend step, nothing undoes this, and
+> the device continues operating with the stale backups. That causes:
+> 
+> - A subsequent suspend skipping the BOs on the evicted lists, and the
+>    following resume overwriting their VRAM contents with stale data.
+> - The backup objects of pinned external BOs being leaked through a
+>    reference cycle when the BOs are later unpinned.
+> - A subsequent PM notifier prepare step hitting the
+>    xe_assert(xe, !bo->backup_obj) in xe_bo_notifier_prepare_pinned().
+> 
+> This has been an issue since the initial driver. Before commit
+> 86f69c26113c ("drm/xe: use backup object for pinned save/restore"),
+> pinned BOs were instead moved out of VRAM, and with a failed suspend,
+> the GuC would continue to access the freed VRAM through the GGTT while
+> the CPU would access the moved copy. This patch only addresses the
+> backup object scheme.
+> 
+> Add xe_bo_evict_all_undo() that drops the backup objects created by the
+> eviction and moves the pinned kernel BOs back to the present lists, and
+> call it on failure in xe_bo_evict_all() and on failures after
+> xe_bo_evict_all() in the system- and runtime suspend paths. Backup
+> objects pre-allocated by the PM notifier are kept and released as
+> usual by the notifier.
+> 
+> v3:
+> - Rebase onto latest drm-tip
+> 
+> Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+> Fixes: 86f69c26113c ("drm/xe: use backup object for pinned save/restore")
+> Cc: Matthew Auld <matthew.auld@intel.com>
+> Cc: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
+> Cc: Matthew Brost <matthew.brost@intel.com>
+> Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+> Cc: intel-xe@lists.freedesktop.org
+> Cc: <stable@vger.kernel.org> # v6.16+
+> Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 
-------------------
-
-From: Vasileios Almpanis <vasilisalmpanis@gmail.com>
-
-commit ba4bbac98e65c6998cac4ea2b63baf2159d00a8c upstream.
-
-f_audio_bind() records that the ALSA files are open in the function
-instance flag opts->bound, but keeps the file pointers in the
-per-function gaudio card. Its error path calls gaudio_cleanup(), which
-closes the files without clearing the filp pointers or opts->bound.
-A failed bind does not destroy the usb_function, configfs_composite_bind()
-puts it back on cfg->func_list, so the next write to UDC binds the same
-f_audio, skips gaudio_setup() because opts->bound is still set, and on
-failure closes the files a second time. Dropping the config symlink after
-a failed bind closes them again via f_audio_free().
-
-BUG: KASAN: slab-use-after-free in filp_flush+0x31/0x190 fs/open.c:1464
-Read of size 8 at addr ffff888045f01990 by task syz-executor659/5617
-Call Trace:
- filp_close+0x1d/0x40 fs/open.c:1484
- gaudio_close_snd_dev drivers/usb/gadget/function/u_uac1_legacy.c:263 [inline]
- gaudio_cleanup+0x54/0xf0 drivers/usb/gadget/function/u_uac1_legacy.c:305
- f_audio_bind+0x4a0/0x630 drivers/usb/gadget/function/f_uac1_legacy.c:792
- usb_add_function+0x290/0x930 drivers/usb/gadget/composite.c:333
- configfs_composite_bind+0xde0/0x1410 drivers/usb/gadget/configfs.c:1802
- gadget_bind_driver+0x2ca/0x9e0 drivers/usb/gadget/udc/core.c:1662
- gadget_dev_desc_UDC_store+0x1c9/0x2f0 drivers/usb/gadget/configfs.c:300
-
-Clear filp, substream and card in gaudio_close_snd_dev() so cleanup is
-idempotent, and close the devices on the bind error path only if that
-bind opened them, resetting opts->bound as well.
-
-Fixes: f3a3406b3f56 ("usb: gadget: f_uac1: convert to new function interface with backward compatibility")
-Cc: stable <stable@kernel.org>
-Reported-by: syzbot+df868600fe111c5ff79f@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=df868600fe111c5ff79f
-Signed-off-by: Vasileios Almpanis <vasilisalmpanis@gmail.com>
-Link: https://patch.msgid.link/20260731-alsa-v1-1-95eb93ba32ec@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/usb/gadget/function/f_uac1_legacy.c |    8 +++++++-
- drivers/usb/gadget/function/u_uac1_legacy.c |   17 ++++++++++++++---
- 2 files changed, 21 insertions(+), 4 deletions(-)
-
---- a/drivers/usb/gadget/function/f_uac1_legacy.c
-+++ b/drivers/usb/gadget/function/f_uac1_legacy.c
-@@ -732,6 +732,7 @@ f_audio_bind(struct usb_configuration *c
- 	int			status;
- 	struct usb_ep		*ep = NULL;
- 	struct f_uac1_legacy_opts	*audio_opts;
-+	bool			bound_here = false;
- 
- 	audio_opts = container_of(f->fi, struct f_uac1_legacy_opts, func_inst);
- 	audio->card.gadget = c->cdev->gadget;
-@@ -741,6 +742,7 @@ f_audio_bind(struct usb_configuration *c
- 		if (status < 0)
- 			return status;
- 		audio_opts->bound = true;
-+		bound_here = true;
- 	}
- 	us = usb_gstrings_attach(cdev, uac1_strings, ARRAY_SIZE(strings_uac1));
- 	if (IS_ERR(us))
-@@ -789,7 +791,11 @@ f_audio_bind(struct usb_configuration *c
- 	return 0;
- 
- fail:
--	gaudio_cleanup(&audio->card);
-+	/* Only tear down the ALSA devices if this bind opened them; the */
-+	if (bound_here) {
-+		gaudio_cleanup(&audio->card);
-+		audio_opts->bound = false;
-+	}
- 	return status;
- }
- 
---- a/drivers/usb/gadget/function/u_uac1_legacy.c
-+++ b/drivers/usb/gadget/function/u_uac1_legacy.c
-@@ -259,18 +259,29 @@ static int gaudio_close_snd_dev(struct g
- 
- 	/* Close control device */
- 	snd = &gau->control;
--	if (snd->filp)
-+	if (snd->filp) {
- 		filp_close(snd->filp, NULL);
-+		snd->filp = NULL;
-+		snd->card = NULL;
-+	}
- 
- 	/* Close PCM playback device and setup substream */
- 	snd = &gau->playback;
--	if (snd->filp)
-+	if (snd->filp) {
- 		filp_close(snd->filp, NULL);
-+		snd->filp = NULL;
-+		snd->substream = NULL;
-+		snd->card = NULL;
-+	}
- 
- 	/* Close PCM capture device and setup substream */
- 	snd = &gau->capture;
--	if (snd->filp)
-+	if (snd->filp) {
- 		filp_close(snd->filp, NULL);
-+		snd->filp = NULL;
-+		snd->substream = NULL;
-+		snd->card = NULL;
-+	}
- 
- 	return 0;
- }
-
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 
