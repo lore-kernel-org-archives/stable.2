@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384810;
-	b=C3GFqmz5aFUG6Hue5/NmFsc1psuYloV+ZOUm8rAZMkEx1tefKrT+MMaFdSPkRiykSXUr
-	 +o2R/b7C3XzLOSfzUPnj3Z2c5E0QYYAdyAupLOJVfGOvKxQIr9msPmHzmhI65PI4H7pJJ
-	 rU6+cvXHLjXjjAK2AgDOl6QkzchkQji0cBIQZQEIL289GDGYlFJrXqt939IRDAPXNw7Oe
-	 0MALtbhTpe3FajlK6v3SZaci8edX9wZIaEC6RmyupLhA4E85SBoMLrD0tqBqJC3bMZO0W
-	 nCJRbjIY8xBNbNW+LIgX6TF/50IM7jtx/pAA/E2CQ/Iz0RF9FFzr3X0/tfGSx/Ab0eg==
+	t=1796384811;
+	b=TYP3pGQEe2cPo25Wo7Q9GJry7dysAVlkSE+134DTKcDk5KHKosAT4pX0bEoomzSy0ZR+
+	 3BqBJSPw1sScHCqucxXG15SKqVT50wI6txBbJy9SHI1DI3hjsiIrfMLPYFOn1qt9ARjXZ
+	 MVssyO71G2rBH5JYXKK2yqHNcSOhwUb1CX4jYB5/3eCfEYn/K8FWuuD/6YQcMShUHj+lC
+	 k5Gp86x4+gaLDaD8L77W5jnlo1n8yjVyNj+Ynv3ew/B51aGFSlHaZrJwzFxMMNcRdHyNZ
+	 BNpo8NL97oHA25phgD5IjG9M0dIz1faolorkEJVIk4CC63BkEb+O9gESsDnMqwMJIrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384811;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/M+jb1k5XLuvNRGBfimoNAjCg7mkdqIH4Th4cU3pfqo=;
-	b=EcevLP89Z3qLsZKLd5anuD4iEUBupqamP4v+utQo8K1785BTier3sNU1K/62BFn6ZsHl
-	 g/S69GB/jwSd5as74eFVd40661rtVSlkowTAoS83QX2LyVcV+ESup/5Rg77/AZlf4sNTc
-	 L42MB3QruB5w0ESy+zGba1gp+T3/scmNQDniHFrt3980BVBrffovgJOeTfOXwOXHnNyYT
-	 vEnagsHbfiSQVEkSsnd06Gc+WYQ9MPokNVrUbx1zXbrS+WZyYDniZumT58nT4XQ4AQ5VT
-	 6uPcd7Kgy/KgvYgjZjppBmfKAIULqq/kxsOl21InL1JZS3k4ZEqFey7HR5GJ1x3usBA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=S5jV7CiTCjZDuuKNBOfyZ7QUMizzRapgWBvG2ANsns4=;
+	b=aH/VywXpONd2jjX5JrUodIZlPlZ3n27SgvICa2Xl3ds5SFIVofKWEjDOOYg2WEJ8sGud
+	 ItpwS5BHXf4+x6ecE4JyFzEm5B4J1vfRtpLMkW/cFYyKbHZ1femxvPk5hUqGJDhOcTH9S
+	 uXN+YxxEv2/nAf/S7GlZIyY9rPq0NYAHKKCFa0ngokGwcQBl6i5Rn1gOMckOH598j/UnP
+	 koY3fqoxhbrXKNSSatwBhy4gAXnxeUyuwwSciry+TJKi9IsChCMx9ka1O2YuOBpXU3Loy
+	 k+/Re/HSp3NO/pHZaTADAkkFjK1+xIwciZHTauc8N9ERCEpwJfctuRn8vIyc7NaKlIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=km7dIdiM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IG0VJ7xE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 087BA606A32C;
-	Fri,  4 Dec 2026 11:46:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C7F606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 11:46:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=km7dIdiM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B9AE1F000CE;
-	Fri,  4 Dec 2026 11:46:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384809;
-	bh=/M+jb1k5XLuvNRGBfimoNAjCg7mkdqIH4Th4cU3pfqo=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IG0VJ7xE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E52981F00897;
+	Fri,  4 Dec 2026 11:46:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796384811;
+	bh=S5jV7CiTCjZDuuKNBOfyZ7QUMizzRapgWBvG2ANsns4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=km7dIdiMGL+PEbE2XoWdNejx4yibbyRGx8H6g08xgU6pcQ+z6aSf0asJoZnuM7yxh
-	 pl84lPy/jC5t0/BgVRlxncVj5Otui0PGgBWNvHRfFB2JDv9BIcykS/4C61rBBJgver
-	 4nyE7rLQIlIGzQU0umNFtSrVLECmLPKTKvJHFCFI=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=IG0VJ7xEQe4ZOaPd1v0s4hTXFt0rGmTH82lpLF9pFDTDbDxT+8wCjfNGsGGEfLy/T
+	 r/QPZFpeFa2nABPDDWbzugMLq1NBSqtUsKH5zZcZYloY3j+5Y9DxSsNyhOO7ryswwe
+	 bv95X5+wcVWXdfkMdpb9FBWR+3cUTL3kOUlK82uBImocE89jvUmFBZHIKYqmiTFq3P
+	 TLI/v/+2SxphlBMjmOqmrDnc6dzUOskr13Pi/VDsNIJ5t05AOBedkFl7UTcYmI8ZoU
+	 BJ9l7rH7rqCIv/MiHAYXIhis3iNinM8MVUz1CJZgD0cfq25Ysk19DkdhBbTb7Mu5ES
+	 QuQrX6SPMiy5A==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Horst Birthelmer <hbirthelmer@ddn.com>,
-	Jingbo Xu <jefflexu@linux.alibaba.com>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+Cc: Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
+	Adam Kim <adamkim@microsoft.com>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0303/1167] fuse: dont bump attr_version for async direct read completion
-Date: Fri,  4 Dec 2026 18:55:30 +0900
-Message-ID: <20261204100709.918106072@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Subject: [PATCH 6.1.y] smb: client: fix busy dentry on unmount from persistent handle reopen
+Date: Fri,  4 Dec 2026 06:46:49 -0500
+Message-ID: <20261204114603.2825038-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120201-tattling-kung-1c6a@gregkh>
+References: <2026120201-tattling-kung-1c6a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,58 +62,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 
-------------------
+[ Upstream commit 340ca61e9d31c31403013dc9190550d615844828 ]
 
-From: Jingbo Xu <jefflexu@linux.alibaba.com>
+During unmount, cifs_kill_sb() waits on cifs_sb->outstanding_rreq for
+in-flight netfs I/O requests and oplock breaks to complete before
+flushing serverclose_wq and fileinfo_put_wq.
 
-[ Upstream commit fc60668db85584da911e5d0a65c8698628f98bba ]
+While cifs_kill_sb() is waiting on outstanding_rreq, any cifsFileInfo
+referenced by an in-flight request (req->cfile) remains on
+tcon->openFileList. On a mount using persistent handles, if a reconnect
+runs on cifsiod_wq during this window, smb2_reconnect_server() calls
+cifs_reopen_persistent_handles(), which walks tcon->openFileList and
+takes a new reference on open_file via cifsFileInfo_get() to reopen the
+handle over the network:
 
-The attr_version counter should only be incremented when cached
-attributes are actually modified (as documented in commit 1fb69e781729
-("fuse: fix race between getattr and write")).  Async direct reads do not
-modify any cached inode attributes (size, mtime, ctime), so bumping
-attr_version in fuse_aio_complete() for reads is incorrect.
+  Thread 1 (umount)      Thread 2 (cifsiod_wq)    Thread 3 (workers)
+  -----------------      ---------------------    ------------------
+  cifs_kill_sb()
+  wait(outstanding_rreq)
+    [blocks: rreq == 1]
+                         smb2_reconnect_server()
+                         cifs_reopen_persistent_handles()
+                           finds open_file on list
+                           cifsFileInfo_get(open_file)
+                           [cfile->count: 1 -> 2]
+                           cifs_reopen_file()
+                                                  cifs_free_request()
+                                                    cifsFileInfo_put()
+                                                    [cfile->count: 2 -> 1]
+                                                    dec(outstanding_rreq)
+    [wakes: rreq == 0]
+  flush(serverclose_wq)
+  flush(fileinfo_put_wq)
+  kill_anon_super(sb)
+    -> generic_shutdown_super()
+       BUG: Dentry still in use (1)
+       VFS: Busy inodes after unmount!
 
-This unconditional bump causes a livelock when auto_inval_data is
-enabled together with writeback_cache: fuse_cache_read_iter() issues a
-FUSE_GETATTR before every read, but by the time the response arrives,
-an async DIO read completion has already incremented fi->attr_version
-past the snapshot taken before the request.  The GETATTR result is then
-discarded (attr_version race), fi->i_time is never refreshed, and every
-subsequent read triggers yet another GETATTR -- creating an infinite
-loop of useless round-trips.
+Fix this by incrementing cifs_sb->outstanding_rreq when
+cifs_reopen_persistent_handles() takes a reference on open_file and
+decrementing it after cifsFileInfo_put(open_file), so wait_var_event()
+in cifs_kill_sb() waits for any in-progress persistent handle reopen to
+finish and queue its final put before draining fileinfo_put_wq.
 
-Fix this by only bumping attr_version for write completions, consistent
-with the synchronous DIO write path (fuse_write_update_attr) and the
-cached write path.
-
-Fixes: 01e9d11a3e79 ("fuse: add support of async IO")
-Reviewed-by: Horst Birthelmer <hbirthelmer@ddn.com>
-Signed-off-by: Jingbo Xu <jefflexu@linux.alibaba.com>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
-[ sashal: Changed the condition to if (res >= 0 && io->write) with adjusted context, since this tree declares inode inside the block and has no mapping local. ]
+Fixes: 340cea84f691 ("cifs: open files should not hold ref on superblock")
+Cc: stable@vger.kernel.org
+Reported-by: Adam Kim <adamkim@microsoft.com>
+Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ sashal: adapted to older API: CIFS_SB(open_file->dentry->d_sb), outstanding_aio instead of outstanding_rreq, and the older cifs_reopen_persistent_handles/cifs_reopen_file signatures ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/fuse/file.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/smb/client/file.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-index 50b25b5304f07..aa2da240e5ac7 100644
---- a/fs/fuse/file.c
-+++ b/fs/fuse/file.c
-@@ -724,7 +724,7 @@ static void fuse_aio_complete(struct fuse_io_priv *io, int err, ssize_t pos)
- 	if (!left && !io->blocking) {
- 		ssize_t res = fuse_get_res_by_io(io);
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index 55f33278078d1..e128a8177816a 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -1085,6 +1085,7 @@ void
+ cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
+ {
+ 	struct cifsFileInfo *open_file, *tmp;
++	struct cifs_sb_info *cifs_sb;
+ 	struct list_head tmp_list;
  
--		if (res >= 0) {
-+		if (res >= 0 && io->write) {
- 			struct inode *inode = file_inode(io->iocb->ki_filp);
- 			struct fuse_conn *fc = get_fuse_conn(inode);
- 			struct fuse_inode *fi = get_fuse_inode(inode);
+ 	if (!tcon->use_persistent || !tcon->need_reopen_files)
+@@ -1100,16 +1101,21 @@ cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
+ 	list_for_each_entry(open_file, &tcon->openFileList, tlist) {
+ 		if (!open_file->invalidHandle)
+ 			continue;
++		cifs_sb = CIFS_SB(open_file->dentry->d_sb);
+ 		cifsFileInfo_get(open_file);
++		atomic_inc(&cifs_sb->outstanding_aio);
+ 		list_add_tail(&open_file->rlist, &tmp_list);
+ 	}
+ 	spin_unlock(&tcon->open_file_lock);
+ 
+ 	list_for_each_entry_safe(open_file, tmp, &tmp_list, rlist) {
++		cifs_sb = CIFS_SB(open_file->dentry->d_sb);
+ 		if (cifs_reopen_file(open_file, false /* do not flush */))
+ 			tcon->need_reopen_files = true;
+ 		list_del_init(&open_file->rlist);
+ 		cifsFileInfo_put(open_file);
++		if (atomic_dec_and_test(&cifs_sb->outstanding_aio))
++			wake_up_var(&cifs_sb->outstanding_aio);
+ 	}
+ }
+ 
 -- 
 2.53.0
-
-
 
