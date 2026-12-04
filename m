@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.58
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376634;
-	b=Wh6R6lMZ+dC2ZzELQ6aBMh9tTD8VQOFscaU+zwgHDCjTO+yz5veqj8AqbiZAnO/3Rst0
-	 gYG/5WTgKkk/22ajJTpiCpycGJaf0bgdifnYQ9AfOHnfhBvGGh2iWoI04x6O+cfPrX31A
-	 usCN2RDrq59IAXQSs8g5rXgh5PggMaHsJ3jpWkxACM8bDfAJiqDr1pK0/U2TCJOvGYxxs
-	 r1FR8UWuXE4YdsAZkCjC3thAfT/LaJWPQQo3Nmixdgm9VizrzyOA/FfLr9YeFBAB8f081
-	 HIB+u2jD3he2wYbMkWedDmAi1C4avbwdWK/1CCOTq0Exgv+AzXfEbnSbFnwWcrnf0VA==
+	t=1796376662;
+	b=tVmeSNosPwXU7nMAp21EBl3W1uAdLj0cfanJiWeD8vXSw0xYBaZkaJeMbJOIBVo/c5vz
+	 dlgB0HYFdnUQ0ud/mmAzy12FC+YKLnrcmoMQwrFDZYgFsgI3C+F7t8sQsrnlDM+ENTBBu
+	 /PU62x3gHXL0sd9kIylq71/4WBOeWdWJQCIBCicKX1QA2Be4/2aEdHYFa+IV5fF1nFs/N
+	 ro5eHCQMjrpqddhFth1tEMos3bN3kJu0/5USzzjvYx8a8/SWLlaJV+NLTFmL3B5HKTGz0
+	 FSI2xtPX5u4Anm5MMoE61FihWAVCJY5Pww2+ntWexBzVHAmGuBTczAK8UnDPVF6ta0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376634;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=rs8YLiGvdxirB/aQmJ76VbjgMKtGBm6WkCmW7+oOFw4=;
-	b=XDl/s4n/cfvbY0MgQZaJ7dbfILz3ztFyvCufWMxYQPE2SS7cQ3YdVxopnT+HzppFUZAf
-	 oWwT1uLG2U/4s547/cZ+whdgZxpr8C64tWOisuEhczbAV3FkSHrh8X529GDKsP5/xxoxW
-	 3GtVPc4nPATMmDqkuQIVUWEHk5eVJXS2UuhkLqs4bfAflbCNiEJMHzFGgM3P0q2uGQhpV
-	 Iik2Jl3tPkYMSDJcflUtwyQanQZz9X9lR1OCN3usADYiECTaLQ5k6ylON+1wTQFqYkk4Q
-	 COejVSdndzOEIZDoefo1aTR+B95skfL+FXqgOr+u0KcM+FD1CsSDt7+Sze6YodJ6ZKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376662;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8EuOQXENECAImW3nBQ8jSvUcnpea04c7X9fSstGnk58=;
+	b=Os8CXrXseq8qjCQoT5/ayK2XQdmYZcAKCsbjD7CUD45b4unMK21HP6fod5rgpb8o0Yzz
+	 sYhyfY7pn8BVXRKjtozg3s2NXx79Hj9/ypy0Rvfb5O1BJNB2J3WtGrmqm/QnBxKN7Y0JQ
+	 6u0Eo8TJa27HBRU3EWmaomTkBlfTtOa99MeyO2yufVWQj+mU4Mn6oHQusBHtnP3p4SpDU
+	 fQn+nZyaJOOC0vjHqZ2B92mnly4KXrccujhlfSyGOuxOVFbd7CGv/g0WF/X368EFXuXLB
+	 QPwESABcmdolOud0ezSBEHj16Y24VO4TIIAyjreOMHQ8/PMsXFvjttEMsHlcb5NnsEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TgaHjlGa;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IAb2hBQd;
+	arc=none smtp.remote-ip=91.218.175.58
+Received: from mta0.migadu.com (out-58.mta0.migadu.com [91.218.175.58])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C37606A322;
-	Fri,  4 Dec 2026 09:30:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8C37606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C90606A681
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 09:31:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23C90606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TgaHjlGa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=rs
-	8YLiGvdxirB/aQmJ76VbjgMKtGBm6WkCmW7+oOFw4=; b=TgaHjlGaAdDNbXNYc7
-	BMUpVX9SUCtLY4s6HRd6orskadfrfvEQmpZtEH011g9v9TtBgdf6VOlLB0eZARKz
-	ihRVHNK9aAyMSqT0np+hIi/S1AbMb8Fj3zLe+1AvzgFTkvStUcDs9hSGTPEKTB5B
-	U/XoRiWa97Pzq7tfhK2AXSGeg=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3H3sniBJrOZwUMg--.24872S2;
-	Fri, 04 Dec 2026 17:30:16 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Adrian Hunter <adrian.hunter@intel.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Cc: stable@vger.kernel.org,
-	linux-mmc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] mmc: sdhci-dove: handle optional clock errors from devm_clk_get_optional_enabled()
-Date: Fri,  4 Dec 2026 17:30:13 +0800
-Message-ID: <20261204093013.1769384-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IAb2hBQd
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=90+04WmBH0ZbAcxRTSrpqNBzPPzNwPgEe/VnTwwBeVo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796376659; v=1; x=1796981459;
+ b=IAb2hBQdEsSKSvSJWmsq+TWx0d2QXdqU8S+IlxTM9M5upMjGwQZL8dkA8QR0Aq1CF4NkK73G
+ PWmkgrVOGnV1Yln4ptma1UTppz61O4GYm5KzEKdwIciWG6UwWEV9WgiCqlbyA24KJjXxvCvCj/8
+ xjUFeuIEq6lyEpFHHRiHB5Qc=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 55e0d393c78171c1;
+	Fri, 04 Dec 2026 09:30:59 +0000
+X-Mizu-Trace-ID: 55e0d393c78171c1
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <24625dcd-227a-4b95-9646-13b221e6f309@linux.dev>
+Date: Fri, 4 Dec 2026 17:30:54 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,62 +58,64 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: hongfu.li@linux.dev, david@kernel.org, tj@kernel.org, linux-mm@kvack.org,
+ cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 RESEND] mm/hugetlb_cgroup: prevent use-after-free
+ during cgroup offlining
+To: Daehyeon Ko <4ncienth@gmail.com>, muchun.song@linux.dev,
+ osalvador@suse.de, akpm@linux-foundation.org
+References: <20261106060347.637480-1-4ncienth@gmail.com>
+From: Hongfu Li <hongfu.li@linux.dev>
+In-Reply-To: <20261106060347.637480-1-4ncienth@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H3sniBJrOZwUMg--.24872S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AF4rurW8Xr18AFW3JF4xJFb_yoW8urW8pa
-	n5JrWFgryxWrWFkrZxWw18ZF1Fkr4jgFW5Wry5Gw1fZay3CrW5trZ2kFyFvF1FvrWktrnY
-	g3W7XF1kAa4Du3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jC7KsUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QiL22sSiCjPNAAA3X
 
-sdhci_dove_probe() assigns the return value of devm_clk_get_enabled()
-to pltfm_host->clk without checking IS_ERR(). If the clock is missing or
-fails to acquire, an ERR_PTR is stored in pltfm_host->clk while probe
-still returns 0.
 
-Because sdhci_dove_driver uses sdhci_pltfm_pmops, sdhci_pltfm_resume()
-later passes pltfm_host->clk directly to clk_prepare_enable(). Unlike
-clk_disable_unprepare(), clk_prepare() and clk_enable() only guard
-against NULL and dereference clk->core on an ERR_PTR.
+在 11/6/26 14:03, Daehyeon Ko 写道:
+> A normal hugetlb charge obtains the current task's hugetlb cgroup with
+> css_tryget(), charges its page counter, and drops the CSS reference before
+> the folio is committed under hugetlb_lock.
+>
+> The task can be migrated while the allocation is in progress.  If the old
+> CSS is then offlined, its final active-folio scan can finish before the
+> charge becomes visible.  The allocation can subsequently charge that dying
+> CSS and commit its pointer to the folio.  Once the CSS is freed, uncharging
+> the folio accesses the freed hugetlb_cgroup, including its page counter and
+> per-node usage.
+>
+> Keep the reference acquired by the charge until commit or cancellation.  At
+> commit time, while holding hugetlb_lock, move an uncommitted charge out of
+> each dying CSS to the first live ancestor.  The hierarchical charge already
+> includes every ancestor, so moving it only requires canceling each dying
+> CSS's local count.
+>
+> This orders commit against the offline active-folio scan: either the scan
+> runs after commit and reparents the folio, or commit observes the dying CSS
+> after the scan and selects a live ancestor.  The retained reference also
+> keeps the originally selected hugetlb_cgroup alive through this decision.
+> Reservation charges retain their existing CSS lifetime and are not
+> reparented.
+>
+> On an unmodified v7.3 kernel with a 128-page 2 MiB pool, a
+> capability-free uid 1000 allocator racing administrator rmdir reproduced
+> KASAN writes to a freed hugetlb_cgroup in three of three boots.  Controller
+> disable reproduced the same fault.  With this change, 5,000 rmdir rounds
+> with over 1 million successful faults and 2,000 controller-disable rounds
+> with over 1.6 million successful faults completed without KASAN, LOCKDEP,
+> page-counter, or refcount reports.
+>
+> AI-assisted source review was used to identify the race and to help draft
+> the reproducer and fix.  The interleaving and the resulting allocation,
+> free, and use-after-free stacks were verified with tracefs and KASAN.
+>
+> Fixes: da1def55919f ("hugetlb/cgroup: add support for cgroup removal")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Daehyeon Ko <4ncienth@gmail.com>
 
-Use devm_clk_get_optional_enabled() so an absent clock resolves to NULL
-(safely ignored by clk helpers) and return PTR_ERR() on genuine errors.
+Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
-
-Fixes: 1ab0d2d79b9a ("mmc: sdhci: enable/disable the clock in sdhci_pltfm_suspend/resume")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
-Changes in v2:
-- Point Fixes: to 1ab0d2d79b9a ("mmc: sdhci: enable/disable the clock in
-  sdhci_pltfm_suspend/resume") and clarify that clk_prepare_enable() in
-  sdhci_pltfm_resume() (not clk_disable_unprepare() in suspend)
-  dereferences an ERR_PTR (reported by Sashiko AI review).
-- No code changes.
-
-v1: https://lore.kernel.org/r/20261204091221.1768503-1-zihengw03@163.com
-
- drivers/mmc/host/sdhci-dove.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/mmc/host/sdhci-dove.c b/drivers/mmc/host/sdhci-dove.c
-index dbfaee4a5..76fb2b5a3 100644
---- a/drivers/mmc/host/sdhci-dove.c
-+++ b/drivers/mmc/host/sdhci-dove.c
-@@ -75,7 +75,9 @@ static int sdhci_dove_probe(struct platform_device *pdev)
- 		return PTR_ERR(host);
- 
- 	pltfm_host = sdhci_priv(host);
--	pltfm_host->clk = devm_clk_get_enabled(&pdev->dev, NULL);
-+	pltfm_host->clk = devm_clk_get_optional_enabled(&pdev->dev, NULL);
-+	if (IS_ERR(pltfm_host->clk))
-+		return PTR_ERR(pltfm_host->clk);
- 
- 	ret = mmc_of_parse(host->mmc);
- 	if (ret)
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
-2.43.0
+Best regards,
+Hongfu
 
