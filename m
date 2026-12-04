@@ -1,125 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364378;
-	b=ASJAUjs8OUj4Ly6+m9WEh4kcqbi6yG+V93i7aFb84hdlywCg7qO0As+tkKXtjgnY1LKv
-	 StC+PI+f4h3EkfE8TdMwlj4GoxSGkDVzX00xXqiD08DhvrR9oRmb1tDVOnRaSzG6tDpNS
-	 62FQrxYUj3PuSpMxNUS2O3GW6nNs45FMWDC1STOEDb4rgTR8PZ8JcJ+2dx38dRkdhQX7Q
-	 bmoRAG27NxyIEM7ew38nJCdkX5FRm7vj3I5RPMrNyk92zoouFunvfwo+ZKy/4SnaTCc0b
-	 trR/z8iSHaxSFfXQxMPdleQCJdA12QcGtyew9ed/FdmHWdzfL/YZydYk+P1ar8GjPTA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364378;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=saYL88Oz+8Naw/UupDoWjqmdnBipQosfu6qOvPGJlXQ=;
-	b=nawb/OP2Mj4qWSaQMdGGtzezGr/QUJzZFDmVW+87U6gou3UKYgnL83G5q0XI1lPd3dxV
-	 pemn65+41dgJTsQ3xcpDsxDbmAMTnWlNlKRvLh3Pa+zvTTKXA98HkWmOFoETzFuGCS7Qq
-	 P2Sty+RIVyDQK5YzqSvxyACdKOS0ZgmU1IN5OIDf+l5+Cu/L1yG9iV0D2mTMNIV2fMhHa
-	 pHWjkDnoUa0wkyvNN0SFeMBKqQ8/KXWwuGfB9nNAf6Kt0YTAsC7JsSonBWUCuNLr2lWpQ
-	 d6xKg69M+M2PzM8FM5kNQ3ELfWYnoD55pz19suR73UuvXmR78v9j24Lc3KJTu5wvQ9A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=tQXeLs6h;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=UFdCm6a1;
-	arc=none smtp.remote-ip=103.168.172.155
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796364416;
+	b=QEQJUTtxlxwH4+jd1uMLJe9LF5PydsQ4mIhreVA8j49DbVXGrLYaSLkK7zasbXkVgx4g
+	 rbW5+zpE0Hn5hWJuoFTFcRpTbN/5w423mjLwktk+20XCa/khqtpVFh9e3/yymrhbzYbAr
+	 uUDVfkHXZTa8d6EBbWSBZHZA6mTFexfIIsfxdaqQ6MKWUKojfg5IL07cG0h3iwkhU5ON9
+	 GAhT/0f29xRop1K/eC4u4JdUCwfvbUK6gQTqupzW5faojCAdo/k+UCcKXgbhTGNRroXH7
+	 bqlBav32WO1+hHYakpMisRofsfhvzsjYH/gO2R/R5bnhC9B8lu8fWVDPOZcYooro6FQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364416;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Content-Type:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=torxJjXMejFywcUVdjCJJDUV7DhLyNVKN6QfC9CDGoY=;
+	b=4HMm+J7pdVJJKzKlkP+C819Fj9lbk9m8LIeMjAg9PbbmhJVRGYAu9Q6jL7Mia2ymyQJG
+	 wDQaZann0Lyi6Bm+JQN4tqCNqD/dUR+l/dE1i4XuyvXBp2ufXbCmrhl9Y/3mnDdVMAQ8h
+	 nmbbblCJw3tb3zc+M9OOKYpUnTumYPV+XRA9FpXQLTEY3CUrycCBSCI6uAkPDACD8CrvW
+	 RALxjeoB1k2iihX5ycmZMnMHTuUrw0GDhKFtBSLsOVG3N6yeyaZh1H4Gn9MSQFVed0i8L
+	 LFoQGqgOyMXodEtpAgh0KrXAS570iG8JitJcq64PEQV6fL1LKm8cNrddhpcY+jhfrNQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgTGOL1m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3289E606A32D
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 06:06:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3289E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B91A60A2626;
+	Fri,  4 Dec 2026 06:06:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=tQXeLs6h;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=UFdCm6a1
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 4C9F6140017D
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:05:07 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Fri, 04 Dec 2026 01:05:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796364307; x=
-	1796450707; bh=saYL88Oz+8Naw/UupDoWjqmdnBipQosfu6qOvPGJlXQ=; b=t
-	QXeLs6h33RGlQavmok+/gP3DYNQxaGioisQl0NMeDpqfdBmifWTO29YPaQokEhso
-	rEei876qOyw+S5Z4NLNjC0o0XJW2Ew4d3EymdboKZ4erEIcITHNWa+WYXnpUo284
-	c8JCxQ+9cMsH+Nc6ATOhJsxftWGoYdeaV3s7KoUMls16IKWiRr2Jw3fyu3g5MhNb
-	iT2y+TKAsAohg0LugeG6l6kWmMYzjoUqFADhmMMRKzmLp3+1Gmn9q3hRUM/sSDGi
-	rZ7PjseNeyo+qfLyF38CuNOUPqXvFfGgOn7RiOnS+GHvRCZ4UAd90ibjpA8fBnxI
-	Z7oM3V8n6aRbC7fwVXV8w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796364307; x=1796450707; bh=s
-	aYL88Oz+8Naw/UupDoWjqmdnBipQosfu6qOvPGJlXQ=; b=UFdCm6a1ZgFJidFBy
-	u0+kCMID/h69S3ohFWC87lghHez1I4MMo7XNNT41f4Txotl+tv06VdQKbUO1Fj0s
-	VlswFKVZJiOTaY8iEC6vIkEyUVJtAgibPKOGrKByEf4+E6FxWV3h1eN/8IlTXB3x
-	nUyCvYQaEazs6BeJrVEVwBCgVI/w+H8EBR/DMIbcaaCMwrVqpJwKbbDQovSlx5eU
-	9L15ICyPdgbyrVL6py275f8v/aP6au33HHn9C6GLmg7I0YVoz53ooQ5mI1DA+RfT
-	nmQCNcCuGiEtsl5PUk3jn9UaozjFl8uOfF5UuQ5dua3AexYrRhmR0UbrudwodRK/
-	VqoQQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796364307; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:u4R60sCEyLm4g38dVqI6acN2O8T1pWYwgRAVWJTN+zobKqI
-	gwIJdDunwLJWORS+iD0gshpBD/iN0HPtaSDCgsUBlY5bZePT8UhXovjZpYAIEVNr
-	VqgYjRewvI+mDizEzFEVvnN0RqWFUvNE7IOXJKHEqf3YxAPXaOi0umN5B8E6cXfp
-	3tN3IXo2iK8pwo8qZkUoBtkO6fupkOqVkk01/YPrJOysXPCsBVaLZjdfrT7MOCku
-	nrSqVhmxb8+E/Aqiij2e1jr/P/RJ498XsbbzQP1kDgdSnk5LuqGPGhlOzxrj+UWW
-	v8eHEOEYMTRM8b+elHIfPc8heg3BgLLBE5r5Fjg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ihrWtDCG23E5KnjvUhXQc39Z7Fv0lAI7UVFe7fwJtcE=:AThDYywETaSArET3c3FXLOpDKBDv2g2T1Qx9LrMUhAM=;
-X-ME-Sender: <xms:E1gSa_KA52UZUf9AGra_sEa8ap9BeuPEVbRv_NyH0k7FprEwJ80FgQ>
-    <xme:E1gSaz3BMqtPLBYKhu5_9Zwm7F5Tg4ZV9Ot9Np5XYKIYlLy5PD_moAZ6Rz2i5SO1q
-    pVd2IZ4DZ1cMb19SWe0qMphsW1B8c3tIEvJdXk5bg3Y1gUoJEm_BBc>
-X-ME-Received: <xmr:E1gSa17pKdCNGgExZp_HJilson7x21eCsbEKhtz3C1yM_q7pXw-Nb4OpO2oxWS-y>
-X-ME-Proxy-Cause: dmFkZTFRpX9FVF6utO54jseILhtkxM6NmHMKKmtfjtz88uH4zzmEuG/viqgKXnXMGCf1Fl
-    qDhaoMcoe+dDN1e4nZ6uW3TB84oWn9cZbmXaQ3b9nRcEMSOMrdpI8zcupF+upfPKokgFCo
-    19/NCasCKShYpSqJSNznq4LVcZASvoQBmb1UYAGC15j+bCmHj5XOvfLt5fzCdh3x2YWxaS
-    MEtoPhdmZKTpWSFZDwTpLiH7HC2R8JrezclNcT6RSmiHy52U4T7sh4o7ZRnqC6s0wdpoW0
-    NdkY0zlCFThtMMhcxOTu8M4oFro+kzrG+gcOBMcZD5flR1/La9uB63EZkckqPtGKdAEAdc
-    mCwHbnBb6+DV9qTSSkAzbWlhBAY9r4UurJeP3/MCGehMpQ9MOXA3Kc85GnXx/qgSlq5uNb
-    W1fOMT0UrjK/C5nm0zUFCkEM6Yr3OHEBWZGE0HzqLY4xyIDTUsWFLVGAI4Qzjxiz7xE/zb
-    6P8Pk4xNYzNRg4lXyvlQy7mEEFAD3OqE12E15azqVI7AH0wDRz+iyZ2Y5o27umY6MPQSY8
-    8Fj3DXnqUqlk6SI7bS0ntB9WFvSwJtEoDUd84KQ/KSra99ImegIiOU6skn+txfVntSVYc7
-    bibvoqBr0Cv+V5+DhrMxdtqBXU+SrdB0Ci/8UzhCov1UitadRX3dGHvjM18A
-X-ME-Proxy: <xmx:E1gSa88weELS2jVShZIKBkXwr77S4-iSQareBIznlTHpLu8cYcHY6A>
-    <xmx:E1gSa8UdtT0OOzALvE2uAYO4lfYvmKhsi071qW1TrcInX8AnLB0zhA>
-    <xmx:E1gSa_ql4dT1XWw46gVhqzV2M0RvzyQOI354dvIrMY--eEoTfLO0cw>
-    <xmx:E1gSa2kFN8FU7QoCT8IEl8zqsxIqdeImHAcGRE-4-1FFc3Pr4rR1lA>
-    <xmx:E1gSa0mlIGeN4PV2k9qHn3e2YSMFzbxqj5lvN7WFk5sa2o98difFYwjA>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 01:05:06 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] ksmbd: keep the durable scavenger until disconnected handles are removed
-Date: Fri,  4 Dec 2026 00:04:42 -0600
-Message-ID: <20261204060442.30849-3-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261204060442.30849-1-icb@fastmail.org>
-References: <20261204060442.30849-1-icb@fastmail.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgTGOL1m
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796364416;
+	b=aPyGWQbPHeebH+PTso5U8LWF0hJZ86o5S9p1vlQpDO4aG5BQwMGV2NOjocGtbPB2fD3n
+	 8UBiZnfYtt2QJ8zsNVGWsn8r92g/ICszjE2I4gNqawX7dYT+NGLpaMqQrpiHDnmxtydhP
+	 /SQyHlCkWOBa9BirEoYW+VhTg/Lg/IOLakq+EFllozvE+hpG8f3pIslZopWzeUF6+e99v
+	 rMU7eCcusvuOCHNTtKtpuDw6ktJHvdU4KXWg3BAZ/yY6G70MCUnvFdA6NL31BFA4VtxW0
+	 l5SWbAFv4FrEw2s6UMW8tKc7+eIZxswD+6OJNOFyVsYa+iXwEJyJEtSH2bMXsEZhwCg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796364416;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Content-Type:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=torxJjXMejFywcUVdjCJJDUV7DhLyNVKN6QfC9CDGoY=;
+	b=oOZgSz/+XnI8/72yUoxRu0ZkbfSQb27LNAy9K764rPDD+4RTQabwleF/p8FtKTyCxdCn
+	 oc9aTc2B/eZpgwgMkFf7jrtZqvwQPoWt2C57rhKzU0MtBTU5TdJIRYkVBGslkUKzfzFd5
+	 O3+tCUR5WMTj5nvvlVEFcdIwkj1RTNzvDWIXdyBHYLLvDqsSiSB71n1ulGzpDlbrINcJ5
+	 YtG/fcZOFM2J9s7ZUoWTIZP7QmAB956Y08fQLlJ0fMJ3hTlM8+RVZbdU50M4czoxw8xMZ
+	 CHFtNKJ5V7Q/dVZB5J8q7criT2igsZXQMjvrAPgOR9HE+8zjHfrggegPkvohFKBU/7A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 598751F00A0E;
+	Fri,  4 Dec 2026 06:06:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796364416;
+	bh=torxJjXMejFywcUVdjCJJDUV7DhLyNVKN6QfC9CDGoY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=XgTGOL1mXCDkEl3LCe1xJkXfZ+K9NEmRH9S4TfYHUCiU9CbcelAnmwbo7voful9R9
+	 0Ik2ac6EFD2RP4iIP2kXGPuRQBlBPt5cW+HuGdP6Im5pd9B/lFSeAU1XsSFWBwX+i2
+	 +7PqVFyRSozX90793Bh+Tti4eKfHtlvuDlWNr6M8uKvQ0lCqYdoPI+EpJtxA4Dp5BI
+	 PXIwHJnn/hGTEtNABiFkBzKBQntOe4rR1HTC4iTQBu7mO99cGl7O3gWXPIVXV6ERXM
+	 dxtLidmB3v3nGuCrJBpNRkLRs5V5edRX4rDtki4LBzGkNTjNIgIVxCNJQStvPS2lEP
+	 9ec4p6JVilovg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E16E74D940;
+	Fri,  4 Dec 2026 06:06:54 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: David Heidelberg <david@ixit.cz>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH net v2 1/2] nfc: rawsock: serialize SEND_SHUTDOWN and write
+ queue teardown
+Date: Fri, 04 Dec 2026 14:06:52 +0800
+Message-ID: <20261204060651.488-2-luob87709@gmail.com>
+In-Reply-To: <20261204060651.488-1-luob87709@gmail.com>
+References: <20261204060651.488-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -129,199 +93,183 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796364411; l=6152;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=r6/bvnbCSTs5EAbCU9ZMLW4Z/3+BkV4qcDMtKvSFk+Q=;
+ b=yeXFv3RYByQaVisp3Qgxs6xzNZ7fvlTpWeaiLpgxmsHX6rVJVcMA1KmxQpT92vfs8NS4LMTgF
+ QwCfyJmRJQWBKwczdJtTQlVRg5R3B/XvDpa76NHuUaJW/9QL1oAHUTZ
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The durable handle scavenger removes a disconnected durable handle when
-its timeout ends. There are three ways the scavenger can stop or sleep
-while such a handle is still waiting.
+From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
 
-A lookup, such as a reconnect, holds a reference on the handle while
-the lookup runs. The scavenger skips a handle with more than one
-reference. If the scavenger skips every handle in a pass, the scavenger
-stops. When the reconnect then fails, nothing removes the expired handle
-until another disconnect starts the scavenger. Until then the handle
-keeps its share access, byte-range locks and lease.
+Commit d793458c45df ("nfc: rawsock: cancel tx_work before socket
+teardown") set SEND_SHUTDOWN and called cancel_work_sync(&tx_work)
+before rawsock_write_queue_purge() in rawsock_release().
 
-A disconnect that finds the scavenger running does not wake the
-scavenger. If the scavenger is waiting for the deadline of another
-handle, the new handle stays past its own timeout until that wait ends.
+However, two races remain on tx_work and sk_write_queue:
 
-The scavenger clears durable_scavenger_running without
-durable_scavenger_lock when the scavenger stops. A disconnect in that
-window finds the scavenger still running and does not start a new one,
-so the handle of that disconnect is not removed at all.
+1. rawsock_release() sets SEND_SHUTDOWN without holding
+   sk_write_queue.lock and purges sk_write_queue only after
+   cancel_work_sync().  Meanwhile, rawsock_data_exchange_complete()
+   checks !skb_queue_empty(&sk->sk_write_queue) without checking
+   SEND_SHUTDOWN and schedules tx_work without holding a socket
+   reference.  If an in-flight completion runs between
+   cancel_work_sync() and rawsock_write_queue_purge(), it reschedules
+   tx_work while rawsock_release() proceeds to drop the final socket
+   reference, leaving tx_work queued on a freed sock.
 
-Count a held handle as waiting, and check an expired held handle again
-a second later. When a disconnect finds the scavenger running, wake the
-scavenger. Before the scavenger stops, check under
-durable_scavenger_lock whether such a disconnect came in, and if one
-did, run another pass.
+2. rawsock_tx_work() checks SEND_SHUTDOWN without sk_write_queue.lock
+   and then passes skb = skb_dequeue(&sk->sk_write_queue) directly to
+   skb_get_kcov_handle(skb) without checking for NULL.  If
+   rawsock_report_error() or rawsock_release() purges sk_write_queue in
+   between, skb is NULL and skb_get_kcov_handle() dereferences NULL.
 
-Fixes: d484d621d40f ("ksmbd: add durable scavenger timer")
+Serialize SEND_SHUTDOWN updates/checks, write-queue purging, and
+tx_work scheduling under sk->sk_write_queue.lock:
+
+- In rawsock_release(), set SEND_SHUTDOWN and purge sk_write_queue
+  under sk_write_queue.lock before calling cancel_work_sync().
+- In rawsock_data_exchange_complete() and rawsock_sendmsg(), refuse to
+  enqueue or schedule tx_work once SEND_SHUTDOWN is set.
+- In rawsock_tx_work(), check SEND_SHUTDOWN and dequeue skb under
+  sk_write_queue.lock, returning cleanly if the queue is empty.
+- In rawsock_report_error(), update sk_shutdown and purge
+  sk_write_queue under sk_write_queue.lock.
+
+Discovered by static analysis and AI-assisted code review.  Confirmed by
+inspecting the window between cancel_work_sync() and
+rawsock_write_queue_purge() via ftrace without modifying the kernel;
+not triggered standalone without delay injection, and regression-tested
+in QEMU KVM (KASAN, LOCKDEP, DEBUG_OBJECTS) against virtual_ncidev
+teardown loops and tools/testing/selftests/nci/nci_dev (8/8 passed).
+
+Fixes: d793458c45df ("nfc: rawsock: cancel tx_work before socket teardown")
+Fixes: 7e8cdc97148c ("nfc: Add KCOV annotations")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ian Bridges <icb@fastmail.org>
+Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
 ---
- fs/smb/server/vfs_cache.c | 89 ++++++++++++++++++++++++++++++++++-----
- 1 file changed, 78 insertions(+), 11 deletions(-)
+Changes in v2:
+- Resend cleanly via b4 web relay (v1 patch was line-wrapped by Gmail)
+  and include both dependent rawsock patches as a threaded series.
 
-diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
-index 6bb35d95d495..373a619530f9 100644
---- a/fs/smb/server/vfs_cache.c
-+++ b/fs/smb/server/vfs_cache.c
-@@ -265,6 +265,13 @@ static int create_proc_files(void) { return 0; }
- #endif
- 
- static bool durable_scavenger_running;
-+/*
-+ * Set when a disconnect finds the scavenger thread already started. The thread
-+ * may be asleep until the deadline of another handle, so the disconnect sets
-+ * this flag and wakes the thread. The thread then runs a pass that sees the
-+ * newly disconnected handle, and does not stop before that pass.
-+ */
-+static bool durable_scavenger_launched;
- static DEFINE_MUTEX(durable_scavenger_lock);
- static wait_queue_head_t dh_wq;
- 
-@@ -1860,6 +1867,35 @@ static bool tree_conn_fd_check(struct ksmbd_tree_connect *tcon,
- 	return fp->tcon != tcon;
+ net/nfc/rawsock.c | 44 ++++++++++++++++++++++++++++++--------------
+ 1 file changed, 30 insertions(+), 14 deletions(-)
+
+diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
+index f7d7a59..291f509 100644
+--- a/net/nfc/rawsock.c
++++ b/net/nfc/rawsock.c
+@@ -34,25 +34,25 @@ static void nfc_sock_unlink(struct nfc_sock_list *l, struct sock *sk)
+ 	write_unlock(&l->lock);
  }
  
-+/* How soon the scavenger looks again at an expired handle that is held */
-+#define DURABLE_SCAVENGER_RETRY_MS	1000
-+
-+/*
-+ * Called when the scavenger is about to stop. Return true when a disconnect
-+ * found the scavenger running since its last pass. That disconnect did not
-+ * start a new scavenger, so this scavenger runs another pass for the handle
-+ * that the disconnect left. Otherwise mark the scavenger stopped and return
-+ * false.
-+ *
-+ * A disconnect takes durable_scavenger_lock too. A disconnect before this
-+ * check has set durable_scavenger_launched, which this check sees. A
-+ * disconnect after this check finds the scavenger stopped and starts a new
-+ * one.
-+ */
-+static bool ksmbd_durable_scavenger_rerun(void)
-+{
-+	bool rerun;
-+
-+	mutex_lock(&durable_scavenger_lock);
-+	rerun = durable_scavenger_running && durable_scavenger_launched &&
-+		!kthread_should_stop();
-+	durable_scavenger_launched = false;
-+	if (!rerun)
-+		durable_scavenger_running = false;
-+	mutex_unlock(&durable_scavenger_lock);
-+	return rerun;
-+}
-+
- static bool ksmbd_durable_scavenger_alive(void)
+-static void rawsock_write_queue_purge(struct sock *sk)
++static void __rawsock_write_queue_purge(struct sock *sk)
  {
- 	if (!durable_scavenger_running)
-@@ -1910,18 +1946,37 @@ static int ksmbd_durable_scavenger(void *dummy)
- 	__module_get(THIS_MODULE);
+ 	pr_debug("sk=%p\n", sk);
  
- 	set_freezable();
-+again:
- 	while (ksmbd_durable_scavenger_alive()) {
- 		if (try_to_freeze())
- 			continue;
+-	spin_lock_bh(&sk->sk_write_queue.lock);
+ 	__skb_queue_purge(&sk->sk_write_queue);
+ 	nfc_rawsock(sk)->tx_work_scheduled = false;
+-	spin_unlock_bh(&sk->sk_write_queue.lock);
+ }
  
- 		remaining_jiffies = wait_event_interruptible_timeout(dh_wq,
--				   ksmbd_durable_scavenger_alive() == false,
-+				   ksmbd_durable_scavenger_alive() == false ||
-+				   READ_ONCE(durable_scavenger_launched),
- 				   __msecs_to_jiffies(min_timeout));
- 		if ((long)remaining_jiffies > 0)
- 			min_timeout = jiffies_to_msecs(remaining_jiffies);
- 		else
- 			min_timeout = DURABLE_HANDLE_MAX_TIMEOUT;
+ static void rawsock_report_error(struct sock *sk, int err)
+ {
+ 	pr_debug("sk=%p err=%d\n", sk, err);
  
-+		/*
-+		 * Clear durable_scavenger_launched before the pass. The pass
-+		 * scans every handle in the table, so the pass covers the
-+		 * disconnects that set the flag so far. A disconnect on another
-+		 * thread can set the flag again while the pass runs, in
-+		 * ksmbd_launch_ksmbd_durable_scavenger(), and the handle of
-+		 * that disconnect may come too late for the pass. If the
-+		 * scavenger goes on, the wait at the top of this loop sees the
-+		 * flag in its condition and ends at once. If the scavenger is
-+		 * about to stop, ksmbd_durable_scavenger_rerun() sees the flag,
-+		 * and the scavenger runs another pass instead of stopping.
-+		 * Without the clear, that wait would end at once every time.
-+		 */
-+		mutex_lock(&durable_scavenger_lock);
-+		durable_scavenger_launched = false;
-+		mutex_unlock(&durable_scavenger_lock);
++	spin_lock_bh(&sk->sk_write_queue.lock);
+ 	sk->sk_shutdown = SHUTDOWN_MASK;
++	__rawsock_write_queue_purge(sk);
++	spin_unlock_bh(&sk->sk_write_queue.lock);
 +
- 		do {
- 			expired_fp = NULL;
- 			found_fp_timeout = false;
-@@ -1931,17 +1986,20 @@ static int ksmbd_durable_scavenger(void *dummy)
- 				unsigned long durable_timeout;
- 				u64 now;
- 
--				if (!fp->durable_timeout)
--					continue;
+ 	sk->sk_err = -err;
+ 	sk_error_report(sk);
 -
--				if (atomic_read(&fp->refcount) > 1 ||
--				    fp->conn)
-+				if (!fp->durable_timeout || fp->conn)
- 					continue;
+-	rawsock_write_queue_purge(sk);
+ }
  
-+				/*
-+				 * A disconnected handle that a lookup holds
-+				 * still waits for its timeout. Count it, so
-+				 * that the scavenger does not stop and leave
-+				 * it behind.
-+				 */
- 				found_fp_timeout = true;
- 				now = get_jiffies_64();
- 				if (time_after_eq64(now,
--						    fp->durable_scavenger_timeout)) {
-+						    fp->durable_scavenger_timeout) &&
-+				    atomic_read(&fp->refcount) == 1) {
- 					__ksmbd_remove_durable_fd(fp);
- 					/*
- 					 * Take a transient reference so fp
-@@ -1957,9 +2015,13 @@ static int ksmbd_durable_scavenger(void *dummy)
- 					break;
- 				}
- 
--				durable_timeout =
--					jiffies64_to_msecs(fp->durable_scavenger_timeout -
--							   now);
-+				if (time_after_eq64(now,
-+						    fp->durable_scavenger_timeout))
-+					durable_timeout = DURABLE_SCAVENGER_RETRY_MS;
-+				else
-+					durable_timeout =
-+						jiffies64_to_msecs(fp->durable_scavenger_timeout -
-+								   now);
- 
- 				if (min_timeout > durable_timeout)
- 					min_timeout = durable_timeout;
-@@ -1974,7 +2036,10 @@ static int ksmbd_durable_scavenger(void *dummy)
- 			break;
+ static int rawsock_release(struct socket *sock)
+@@ -73,9 +73,11 @@ static int rawsock_release(struct socket *sock)
+ 		 * before the socket is orphaned to avoid a race where
+ 		 * rawsock_tx_work runs after the NCI device has been freed.
+ 		 */
++		spin_lock_bh(&sk->sk_write_queue.lock);
+ 		sk->sk_shutdown |= SEND_SHUTDOWN;
++		__rawsock_write_queue_purge(sk);
++		spin_unlock_bh(&sk->sk_write_queue.lock);
+ 		cancel_work_sync(&nfc_rawsock(sk)->tx_work);
+-		rawsock_write_queue_purge(sk);
  	}
  
--	durable_scavenger_running = false;
-+	if (ksmbd_durable_scavenger_rerun()) {
-+		min_timeout = 1;
-+		goto again;
-+	}
+ 	sock_orphan(sk);
+@@ -168,7 +170,8 @@ static void rawsock_data_exchange_complete(void *context, struct sk_buff *skb,
+ 		goto error_skb;
  
- 	module_put(THIS_MODULE);
+ 	spin_lock_bh(&sk->sk_write_queue.lock);
+-	if (!skb_queue_empty(&sk->sk_write_queue))
++	if (!(sk->sk_shutdown & SEND_SHUTDOWN) &&
++	    !skb_queue_empty(&sk->sk_write_queue))
+ 		schedule_work(&nfc_rawsock(sk)->tx_work);
+ 	else
+ 		nfc_rawsock(sk)->tx_work_scheduled = false;
+@@ -195,12 +198,20 @@ static void rawsock_tx_work(struct work_struct *work)
  
-@@ -1988,6 +2053,8 @@ void ksmbd_launch_ksmbd_durable_scavenger(void)
+ 	pr_debug("sk=%p target_idx=%u\n", sk, target_idx);
  
- 	mutex_lock(&durable_scavenger_lock);
- 	if (durable_scavenger_running == true) {
-+		durable_scavenger_launched = true;
-+		wake_up(&dh_wq);
- 		mutex_unlock(&durable_scavenger_lock);
++	spin_lock_bh(&sk->sk_write_queue.lock);
+ 	if (sk->sk_shutdown & SEND_SHUTDOWN) {
+-		rawsock_write_queue_purge(sk);
++		__rawsock_write_queue_purge(sk);
++		spin_unlock_bh(&sk->sk_write_queue.lock);
  		return;
  	}
+ 
+-	skb = skb_dequeue(&sk->sk_write_queue);
++	skb = __skb_dequeue(&sk->sk_write_queue);
++	if (!skb) {
++		nfc_rawsock(sk)->tx_work_scheduled = false;
++		spin_unlock_bh(&sk->sk_write_queue.lock);
++		return;
++	}
++	spin_unlock_bh(&sk->sk_write_queue.lock);
+ 	kcov_remote_start_common(skb_get_kcov_handle(skb));
+ 
+ 	sock_hold(sk);
+@@ -239,14 +250,19 @@ static int rawsock_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+ 	}
+ 
+ 	spin_lock_bh(&sk->sk_write_queue.lock);
+-	__skb_queue_tail(&sk->sk_write_queue, skb);
+-	if (!nfc_rawsock(sk)->tx_work_scheduled) {
+-		schedule_work(&nfc_rawsock(sk)->tx_work);
+-		nfc_rawsock(sk)->tx_work_scheduled = true;
++	if (sk->sk_shutdown & SEND_SHUTDOWN) {
++		rc = -EPIPE;
++		kfree_skb(skb);
++	} else {
++		__skb_queue_tail(&sk->sk_write_queue, skb);
++		if (!nfc_rawsock(sk)->tx_work_scheduled) {
++			schedule_work(&nfc_rawsock(sk)->tx_work);
++			nfc_rawsock(sk)->tx_work_scheduled = true;
++		}
+ 	}
+ 	spin_unlock_bh(&sk->sk_write_queue.lock);
+ 
+-	return len;
++	return rc ? : len;
+ }
+ 
+ static int rawsock_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
 -- 
-2.47.3
+2.43.0
+
+
 
