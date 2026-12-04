@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358825;
-	b=R37m9iHY8XoaZw/M5WBc+gCjYAhFHMQaFGEZEYspsabxopvAautc893qZtS9ZDIN1q9G
-	 xG9J9c17swa71RNOdrJjBxDciyEnd0F5g/P/iEwcuZsu5Y4wM3nlbT7wj0Nl2ml1x43O0
-	 WVoUQNy6NimstKx5QXXMeNpgfneaBVbByNBiA9dmor2AOa7kwIDsOSWZjHoL0tLmsVio5
-	 +/9kpjV63CVwCyecy9AKEOybtq2O0wtRgkdfKTqlTixnjIYTOwqwuRo5B0/dUMJ4nHmsU
-	 6nmYxqpIKaKdxJrG0I1+eVpUphSJvO8bECV46GAXFbVg9vsyhuAYiDQMPBED97oiEww==
+	t=1796358897;
+	b=F8QxS3YA2VIYTrM573QkqkbezDszQRZN2cTgT/y1hstf78psExEKW2+JVjD8s0Yl1LZW
+	 RioK3fQKQjyZ8c2rgtj6L6y73RYrwhtqs0RMTu2T/OYRfL8S8gRq22X5VPeXL6/aqZVas
+	 AEHfoYLzm6Hsl3oxS4qgugEEYbRi5unJI3YXOLwPmDXU1QrX8qeCOJHdMJcydqSeTIDHK
+	 yMBxoLQdrCEUCwlv1aH9u4vTawThj3edGIqDYOFNyUOFd1730iHxi/r67IzAwaLXjvRAS
+	 E5w4Uxk840N9adgFy/1RAp/oo9LmcUhx3FeNe0npdTlgaBHLcjZ2m4FojVcdwmF/08w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358897;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MOA14gyldLeEUhffRlluj8URhitey68uitfMoYqJaPI=;
-	b=AKfRcvSrd7P8CjUMC209BPllWjfQzDxp0vSST8B77PPZDz13OrVUTphxDMz2zYaG82DG
-	 Z4eekkjuuQB91R2p1DRFjjFTbudfh8qATZv2Fka3e1u6fuThcp9x4hFh0ElKr81DfGUK0
-	 8i0ufjh1H7LdiH7elymRtsq9mKvCIc8QDLcbneL4PEVhSLX3K+G9L9F5Tjv4blEqn9W4Z
-	 WvtJYUP8se0PBj1MChmd9fOrTEv9p8lWelC0WU4tymKId+29MEzl+jqphRIFIgAGe2+XB
-	 04VKgdNbBWCgWDsgk+xiUSwVxdeDkHf8QKJqcKxulVQHaLow4RCwxZxE0TKXJaHRLng==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=qSSie5BzRUTy5VyY3XB2doErnY5nuStknUhE8bI0kmw=;
+	b=QAEZUdc0bm8rMYa/lmWgdDldkfgHbum+intxemxdYd60u2G+Mz8SCxho7pcCPR5QTHne
+	 W2ARyLDgUu/4qwlnJ3L/w0/3ZK/Q4YvoIO0SCPjT5AmHU5p+DjAkHA3eiYpa5hmCRHCkE
+	 Ex8M/2IxbJ5enrj4LBKGnrpXQ3vlyRAbD/Of5Tm9BawusmlZf1AwRUypez372zSznbp5W
+	 8zXVvNk+eYBKEfHwlFwdr7aQ4XZAPTBKql47xRX8LOhGjWCLwFpCBqkWQYl9admdWt/BK
+	 mAO88DPEZq/de+CRNrsnjGG60+H4icpYqVcKuvVbmIK4wZOgDSSexkf6b0P5bXYgpGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QudTLQUi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgGIRGeX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE98606A6BB
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:33:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 509A0606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:34:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QudTLQUi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF48B1F00A0A;
-	Fri,  4 Dec 2026 04:33:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgGIRGeX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3815B1F000C2;
+	Fri,  4 Dec 2026 04:34:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796358825;
-	bh=MOA14gyldLeEUhffRlluj8URhitey68uitfMoYqJaPI=;
+	s=k20260515; t=1796358896;
+	bh=qSSie5BzRUTy5VyY3XB2doErnY5nuStknUhE8bI0kmw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QudTLQUi6SxdvO8ejAo5EUkwQwKWrpA9vfoJLm27HIwL0ithAB4srKfMLuwvGFEvr
-	 gmQIgLiExk10d5PqEEWMo+JaLJGF8eQIq8kqjxKBkgEjUsKks/qWs7C8cziDIfinbq
-	 5aquD+STj4xACYIRGIuSLAtwiepiCeHaaKDvYhgMkm1zT9J9L+/nL1/xrDUDBToSwB
-	 iYyEu2S2xyRHaJU5VeFWa9IHmIrphnWUoiULjTNiBk5nWlgc6Huo3kExNnzKEmSQs8
-	 ng+FSCW5lEq9XM18JliRYFTEqn8MN9kVmKmcpYAouNfuWEE0jUZoxa7V9D0DQaq3ha
-	 eZfKD3UGG3qeA==
+	b=KgGIRGeXtnTLL7FgCj2oxUYPFDFLYRePntNq/lrhwriz62onfTSfyxndguc7Bpfjy
+	 7qvUPVaiNCFcyVCUTlOyilien0cYyCRhGw1DdmQuUN43XUD/iTGwZCED0GqqrKzSxe
+	 Q8lUV18dpEqGoaSTzzZqTzSSeL182GjxjmAbeLHCi4uVpCCKT7/6pVRynQHluSoqEj
+	 GSUlxOrK8i+iQBytVPS6ZZn5FQ3/am3bJKp/OSM85bIAHWyMZryj1jda+N+3qD164W
+	 X31dw+K0QEj+oOrn1YPF3m/Z8J0APplVzD6vZKfVWh7E5Z/wub1OAdDktTt5f0o0Lo
+	 Nz+w5yrStgTww==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Amit Machhiwal <amachhiw@linux.ibm.com>,
-	=?UTF-8?q?Michal=20Such=C3=A1nek?= <msuchanek@suse.de>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
+	Paul Walmsley <pjw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] ring-buffer: Do not check si_mem_available() before deferred init completes
-Date: Thu,  3 Dec 2026 23:33:43 -0500
-Message-ID: <20261204043315.2627195-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y] riscv: mm: reserve the DTB before scanning reserved memory
+Date: Thu,  3 Dec 2026 23:34:54 -0500
+Message-ID: <20261204043447.2630525-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120217-sierra-gamma-ce10@gregkh>
-References: <2026120217-sierra-gamma-ce10@gregkh>
+In-Reply-To: <2026120230-phonics-sandy-b5fb@gregkh>
+References: <2026120230-phonics-sandy-b5fb@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,78 +59,65 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Amit Machhiwal <amachhiw@linux.ibm.com>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-[ Upstream commit abf7185109d3986c1f945641d2fb20e44527f7c6 ]
+[ Upstream commit fc91dacd0c2b4f9ca7e0ce30016f5aee6256cba5 ]
 
-With CONFIG_DEFERRED_STRUCT_PAGE_INIT=y, only about one memory section
-per node is initialized early in boot (16 MiB on powerpc).  The rest is
-initialized on demand by deferred_grow_zone() when an allocation would
-otherwise fail, or later by page_alloc_init_late().
+early_init_fdt_scan_reserved_mem() allocates memory from memblock while
+it scans /reserved-memory: the reserved_mem array, and the regions that
+are placed dynamically by size. On RISC-V the DTB was only reserved
+after that scan, so memblock could hand out the memory the DTB occupies
+while the DTB was still being parsed.
 
-Until then NR_FREE_PAGES can be close to zero, because early allocations
-(SLUB, vmalloc, ftrace records) use up the first section.
-si_mem_available() is derived from NR_FREE_PAGES, so it under-reports.
+Reserve the DTB before the scan, so that memblock never allocates from
+it.
 
-__rb_allocate_pages() returns -ENOMEM when si_mem_available() is below
-the requested size.  This check wrongly fails the buffers allocated for
-the boot CPU in early_trace_init() and for secondary CPUs in smp_init(),
-both of which run before page_alloc_init_late().  The resulting boot log
-shows:
-
-  ERROR: Failed to allocate trace buffer
-  ERROR: tracer: failed to allocate ring buffer!
-
-Skip the check until SYSTEM_FREEING_INITMEM on
-CONFIG_DEFERRED_STRUCT_PAGE_INIT kernels.  The allocation itself still
-fails if memory really is short.
-
-This is the second half of the fix for the early boot crash reported on
-ppc64le KVM guests.  Commit b3b974008388 ("tracing: Do not initialize
-tracefs work if tracing is disabled") stopped the NULL pointer
-dereference in __find_event_file() that followed the failed allocation.
-This patch fixes the allocation failure itself.
-
+Fixes: ef69d2559fe9 ("riscv: Move early dtb mapping into the fixmap region")
+Closes: https://lore.kernel.org/all/b71ac175-fba5-4f61-bbdb-0b98dec9ccee@samsung.com/
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Link: https://patch.msgid.link/20261104104604.3370384-1-m.szyprowski@samsung.com
 Cc: stable@vger.kernel.org
-Fixes: 2a872fa4e9c8 ("ring-buffer: Check if memory is available before allocation")
-Link: https://patch.msgid.link/20261118183235.63310-1-amachhiw@linux.ibm.com
-Reported-by: Michal Suchánek <msuchanek@suse.de>
-Closes: https://lore.kernel.org/all/arYskzbiaNzBR9MD@kunlun.suse.cz/
-Reviewed-by: Vincent Donnefort <vdonnefort@google.com>
-Signed-off-by: Amit Machhiwal <amachhiw@linux.ibm.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-[ sashal: Adapted the hunk to an older __rb_allocate_pages() that compares si_mem_available() against nr_pages directly (no subbuf order shift), so the added check sits at a different indentation and context. ]
+Signed-off-by: Paul Walmsley <pjw@kernel.org>
+[ sashal: Moved the early_init_fdt_scan_reserved_mem() call to just after the DTB memblock_reserve(), placing it before the extra dma_contiguous_reserve()/hugetlb_cma_reserve() lines that this tree has after the DTB reserve. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/ring_buffer.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ arch/riscv/mm/init.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-index 28e23cd1341f0..046133424ab43 100644
---- a/kernel/trace/ring_buffer.c
-+++ b/kernel/trace/ring_buffer.c
-@@ -1636,8 +1636,17 @@ static int __rb_allocate_pages(struct ring_buffer_per_cpu *cpu_buffer,
- 	 * memory. It may not be accurate. But we don't care, we just want
- 	 * to prevent doing any allocation when it is obvious that it is
- 	 * not going to succeed.
-+	 *
-+	 * With CONFIG_DEFERRED_STRUCT_PAGE_INIT, si_mem_available()
-+	 * will reflect the actual available memory only after
-+	 * SYSTEM_FREEING_INITMEM.
- 	 */
--	i = si_mem_available();
-+	if (IS_ENABLED(CONFIG_DEFERRED_STRUCT_PAGE_INIT) &&
-+	    unlikely(system_state < SYSTEM_FREEING_INITMEM))
-+		i = LONG_MAX;
-+	else
-+		i = si_mem_available();
-+
- 	if (i < nr_pages)
- 		return -ENOMEM;
+diff --git a/arch/riscv/mm/init.c b/arch/riscv/mm/init.c
+index 557bf160b503a..4418e4d3ff14e 100644
+--- a/arch/riscv/mm/init.c
++++ b/arch/riscv/mm/init.c
+@@ -298,13 +298,6 @@ static void __init setup_bootmem(void)
  
+ 	reserve_initrd_mem();
+ 
+-	/*
+-	 * No allocation should be done before reserving the memory as defined
+-	 * in the device tree, otherwise the allocation could end up in a
+-	 * reserved region.
+-	 */
+-	early_init_fdt_scan_reserved_mem();
+-
+ 	/*
+ 	 * If DTB is built in, no need to reserve its memblock.
+ 	 * Otherwise, do reserve it but avoid using
+@@ -314,6 +307,13 @@ static void __init setup_bootmem(void)
+ 	if (!IS_ENABLED(CONFIG_BUILTIN_DTB))
+ 		memblock_reserve(dtb_early_pa, fdt_totalsize(dtb_early_va));
+ 
++	/*
++	 * No allocation should be done before reserving the memory as defined
++	 * in the device tree, otherwise the allocation could end up in a
++	 * reserved region.
++	 */
++	early_init_fdt_scan_reserved_mem();
++
+ 	dma_contiguous_reserve(dma32_phys_limit);
+ 	if (IS_ENABLED(CONFIG_64BIT))
+ 		hugetlb_cma_reserve(PUD_SHIFT - PAGE_SHIFT);
 -- 
 2.53.0
 
