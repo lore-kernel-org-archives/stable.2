@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384784;
-	b=N4txIxvbINkeUc/zRW33C1uNo3M9pzCOmy6IjCvORx1aNncsHB+9lKodcewz/0qYafD3
-	 GHYoALqanmPGROeGedTWggbCBzrEjq4ntMwvK6gfX3BqwM1WYAjo++u+q54LWd+gd35cC
-	 ISjbQww8RogyIJ8Z9YhPRQfp/PCF+7fLROCw2VpJfuJ4yc3fcyRP8YMsH7DyAl9jmdSIv
-	 UpAs0um20e9cJaJPJxoxNv5p3rUNNI7mjop2rP3e00IJ9oPrmHd1en/TrAbX9NljbeVV3
-	 ZkVydI5mok4oObhIH89v9VPuQnX5TvN1d7Zz9asLp/NWYbhfk1WI0K/4ThtY5SJxkvw==
+	t=1796384786;
+	b=E7pFnnlAilCrwaeKNLsbaYLjcdWML9e6r5TihW4bup0ZfNOsEXsBRX9oEFRY597QK1MH
+	 gH5t/Bp4stkNCe/u4Sra6vdDWNx8xW7eJlouLSLIMohQFM0NvM22lK9HdGoYynjYmZOAZ
+	 J5tS3iuE5dDKQjVm36BzA+V2lrMabB2wP4wiMZoHGT+BVPouv3FtpZ5bKDXTt4lO0ujIc
+	 66gGfpzsSvJ5BjreT9ZACF8ydoPM2J6+ejWT9pahSL4kSLRbCvTzCuvitw8V/MoeRmhof
+	 5S3z6M6I3+h/UgMQJ0Omt1dnbbtLYRTvSae7CT5EV3ZZlUUjpI/RR1ksRVFevAfdOhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384784;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384786;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yeU8GWQDcoIeCh6wTsmIIL8YYaf0x5/uqMLCfpAXM/o=;
-	b=DC8lKv6kuSPTW0UUFddjVTZtRvDK2FgslD3uTmcBnbmLFDtw1STOIEbYxfmvGMQjOF+F
-	 gSZGtMNcVLpT1fY2KHW9GFhxjzseEQh9kY0RLG9vjPzlIWPnxbSYg/YJlSzFlj0plt7RL
-	 lzYgmcaRxU1GN6g6040VMunIQGyZvIy+nYmUNUSgfCB3JIkirmEPaU36pNf3kASWFVrsA
-	 XLDTVHHgHJC7soDceBk606RPDsuy/xR3zFxhdL8CPZ39xH0u+dpftb8GrVRVNASoGCfld
-	 uDRql2Ng3xdqKWbXpguGAAksDVSu8NQCi5T/qPee9tQZH+n+Xk8x2dj5vDvNBCFHWQA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=JYN3KX26svVQJxFha8DS11BGpY+eYUJmSPBHBsWacgc=;
+	b=cZ9WeD3EzhnrFy3IsA3VHQQt0UDXFUdRlf8Fk6vDYzxJffhzkGwvC73BXd1wtAresPOn
+	 83DmJOrh6tFskRl4UYpTu4L7tSvCNy1XZgTJnp72w3Ux8W9nGKA5lVFeCodX/oEhylhy+
+	 QNBEVFrjsR6UMSPG/Us3gLTiX78N6+C7cH09qbM2gMd9O91CkqgPhzd9MXFNmEUbZ2HSv
+	 rUiXJE9CpTC1t1Y/uOXdHe1DBr413AgX22zTQyNL5Ev+cOEZlEZmVNqtaKg1t53eMIk2n
+	 FSed8Uai77xleFuoDAYsWs4eYT2sq+7BOyH5AbqZk8rN6kTIDZpba2YUEuiDThu6UAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PSBKr3sw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SeDaB7Tf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F92B606A322;
-	Fri,  4 Dec 2026 11:46:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC54606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 11:46:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PSBKr3sw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2AC71F00933;
-	Fri,  4 Dec 2026 11:46:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384784;
-	bh=yeU8GWQDcoIeCh6wTsmIIL8YYaf0x5/uqMLCfpAXM/o=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SeDaB7Tf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2A8B1F000C2;
+	Fri,  4 Dec 2026 11:46:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796384786;
+	bh=JYN3KX26svVQJxFha8DS11BGpY+eYUJmSPBHBsWacgc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PSBKr3sw38BTFQuxGTxlZV/EPQ5ZFKsUmglMzZPHFP0lduaH939z99RBPa9wNgBea
-	 DuU87cvgkIjRULejEV7rEEsEAvnpOzDtM/vo2PMzWuP5FbBnprC9k+/eHxXQz8xfOM
-	 PwJfMxdN487Y915Ai4eVz9lsgt+K5hKkkflaXrrY=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=SeDaB7TfJt0eNdWs4axVyAdTdXSHWZAUHW1PN5caR+j5mTDz9mUPu3FG1lKFbefYR
+	 gP7Te23HHimfInmbGF3P3PzXCAed7i028Oa01H4oNlj3yo7EckHwz1SUIi0ylJ1FiQ
+	 cr6oPHx1qMerLcusogzp46OBy1PSSB8qFPYr14//FzqazyC/I8xU4SAel1pdPtgWVF
+	 VSoUxYHGOzg8eknKXoGEXN9Hhwg9fz8vfmRpEcc5icURfa+921ioMnpXVFcV7VHn/i
+	 rhcj+0IhvU21eUts2gjM5XAJLgyJab77qvAQML+z6rzVmvKdYtwLFh9xsRBHeQgrnS
+	 /oaoCHX7eqaWA==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Daejun Park <daejun7.park@samsung.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Carlos Maiolino <cem@kernel.org>,
+Cc: ozgun kultekin <ozgunkultekin@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0293/1167] xfs: refuse a pNFS LAYOUTCOMMIT of a range without blocks
-Date: Fri,  4 Dec 2026 18:55:20 +0900
-Message-ID: <20261204100709.667771080@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Subject: [PATCH 6.12.y] smb: client: do not let the server grow a write subrequest
+Date: Fri,  4 Dec 2026 06:46:24 -0500
+Message-ID: <20261204114556.2780756-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120212-silk-envoy-584c@gregkh>
+References: <2026120212-silk-envoy-584c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,137 +62,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+From: ozgun kultekin <ozgunkultekin@gmail.com>
 
-------------------
+[ Upstream commit f834c81f108f8bdb0e3aa8375a536fb6dda56c70 ]
 
-From: Daejun Park <daejun7.park@samsung.com>
+smb2_writev_callback() takes the byte count from the SMB2 WRITE
+response, masks it with 0xFFFF if it is larger than the request (for
+old OS/2 servers), and then copies it into wdata->subreq.len.  A server
+can return a count that is still larger than the request after the
+mask, for example 0x8002 for a 5-byte write or 0xFFFF for a 4 KiB
+write, and the subrequest then covers data that was never sent.
 
-[ Upstream commit bcf0b7f18ad11e1d410e82ffef678705eff0a317 ]
+netfs uses the subrequest length to decide how far the write collector
+may advance.  With a grown subrequest the collector moves collected_to
+past the data that was issued: netfs_writeback_unlock_folios() walks
+folio_queue slots that were never filled, and
+rolling_buffer_delete_spent() frees folio_queue segments that later
+in-flight subrequests still use.  This is a use-after-free that a
+malicious or broken server triggers from an ordinary write:
 
-A client can commit a hole in a LAYOUTCOMMIT, because nfsd does not
-check the extents against its layouts. xfs_iomap_write_unwritten() then
-allocates written blocks there. A large hole overruns the block
-reservation and shuts XFS down. A small one exposes stale data.
+  BUG: KASAN: slab-use-after-free in netfs_limit_iter+0xed4/0x1040
+  Read of size 1 at addr ff11000010561511 by task kworker/u8:4/63
+  Workqueue: events_unbound netfs_write_collection_worker
+   netfs_limit_iter+0xed4/0x1040
+   netfs_retry_writes+0x1410/0x1e90
+   netfs_write_collection+0x2647/0x3880
+   netfs_write_collection_worker+0x1cd/0x3e0
+  Allocated by task 141:
+   netfs_folioq_alloc+0x39a/0x470
+   rolling_buffer_init+0x29/0xc0
+   netfs_create_write_req+0x12f/0x840
+  Freed by task 42:
+   rolling_buffer_delete_spent+0xb1/0x220
+   netfs_write_collection+0x1f62/0x3880
 
-Refuse such a range with -EIO, using XFS_BMAPI_CONVERT_ONLY.
+Never change the subrequest length from the response.  If the count is
+still larger than the request after the mask, fail the write with -EIO
+and record it with a new write_overlarge trace point, like the read
+path does with read_overlarge.  A short count still returns -ENOSPC as
+before.
 
-Link: https://lore.kernel.org/r/20261014130834.GB15773@lst.de
-Fixes: 527851124d10 ("xfs: implement pNFS export operations")
+The folio_queue form of the use-after-free exists since
+commit cd0277ed0c18 ("netfs: Use new folio_queue data type and
+iterator instead of xarray iter").
+
+Fixes: 3ee1a1fc3981 ("cifs: Cut over to using netfslib")
 Cc: stable@vger.kernel.org
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Carlos Maiolino <cem@kernel.org>
-[ sashal: Moved the xfs_ioend.c hunk to xfs_aops.c (in xfs_end_ioend()), because the older tree has no xfs_ioend.c; the new 0 argument is added at that call site. ]
+Signed-off-by: ozgun kultekin <ozgunkultekin@gmail.com>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ sashal: Replaced smb_EIO2() trace call with plain -EIO, dropped the trace.h hunk, and kept the older write-completion tail (wdata->result = -ENOSPC) instead of the newer restructured form. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/xfs/xfs_aops.c  |  2 +-
- fs/xfs/xfs_file.c  |  2 +-
- fs/xfs/xfs_iomap.c | 20 +++++++++++++++++---
- fs/xfs/xfs_iomap.h |  3 ++-
- fs/xfs/xfs_pnfs.c  |  9 ++++++++-
- 5 files changed, 29 insertions(+), 7 deletions(-)
+ fs/smb/client/smb2pdu.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/fs/xfs/xfs_aops.c b/fs/xfs/xfs_aops.c
-index 688ac031d3a1c..aed3851fcf9be 100644
---- a/fs/xfs/xfs_aops.c
-+++ b/fs/xfs/xfs_aops.c
-@@ -128,7 +128,7 @@ xfs_end_ioend(
- 	if (ioend->io_flags & IOMAP_F_SHARED)
- 		error = xfs_reflink_end_cow(ip, offset, size);
- 	else if (ioend->io_type == IOMAP_UNWRITTEN)
--		error = xfs_iomap_write_unwritten(ip, offset, size, false);
-+		error = xfs_iomap_write_unwritten(ip, offset, size, false, 0);
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index 19d3de220e394..c8d273cb3fb1d 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -4964,12 +4964,20 @@ smb2_writev_callback(struct mid_q_entry *mid)
+ 		if (written > wdata->subreq.len)
+ 			written &= 0xFFFF;
  
- 	if (!error && xfs_ioend_is_append(ioend))
- 		error = xfs_setfilesize(ip, ioend->io_offset, ioend->io_size);
-diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-index 3b9d43d5c7466..f612ea09b80a8 100644
---- a/fs/xfs/xfs_file.c
-+++ b/fs/xfs/xfs_file.c
-@@ -526,7 +526,7 @@ xfs_dio_write_end_io(
- 	 * they are converted.
- 	 */
- 	if (flags & IOMAP_DIO_UNWRITTEN) {
--		error = xfs_iomap_write_unwritten(ip, offset, size, true);
-+		error = xfs_iomap_write_unwritten(ip, offset, size, true, 0);
- 		goto out;
- 	}
- 
-diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
-index f7c10a8e254a2..188fd210146f0 100644
---- a/fs/xfs/xfs_iomap.c
-+++ b/fs/xfs/xfs_iomap.c
-@@ -548,7 +548,8 @@ xfs_iomap_write_unwritten(
- 	xfs_inode_t	*ip,
- 	xfs_off_t	offset,
- 	xfs_off_t	count,
--	bool		update_isize)
-+	bool		update_isize,
-+	uint32_t	bmapi_flags)
- {
- 	xfs_mount_t	*mp = ip->i_mount;
- 	xfs_fileoff_t	offset_fsb;
-@@ -613,8 +614,21 @@ xfs_iomap_write_unwritten(
- 		 */
- 		nimaps = 1;
- 		error = xfs_bmapi_write(tp, ip, offset_fsb, count_fsb,
--					XFS_BMAPI_CONVERT, resblks, &imap,
--					&nimaps);
-+					XFS_BMAPI_CONVERT | bmapi_flags,
-+					resblks, &imap, &nimaps);
-+		if (error == -ENOSR && (bmapi_flags & XFS_BMAPI_CONVERT_ONLY)) {
-+			/*
-+			 * Nothing was mapped: the rest of the range starts
-+			 * with a hole or a delalloc extent. Nothing was
-+			 * changed either, but xfs_iext_count_extend() may
-+			 * have logged the inode, and cancelling a dirty
-+			 * transaction shuts the filesystem down. Commit it,
-+			 * as xfs_alloc_file_space() does on -ENOSR.
-+			 */
-+			error = xfs_trans_commit(tp);
-+			xfs_iunlock(ip, XFS_ILOCK_EXCL);
-+			return error ? error : -EIO;
-+		}
- 		if (error)
- 			goto error_on_bmapi_transaction;
- 
-diff --git a/fs/xfs/xfs_iomap.h b/fs/xfs/xfs_iomap.h
-index 4da13440bae9b..eb70f1653776a 100644
---- a/fs/xfs/xfs_iomap.h
-+++ b/fs/xfs/xfs_iomap.h
-@@ -14,7 +14,8 @@ struct xfs_bmbt_irec;
- int xfs_iomap_write_direct(struct xfs_inode *ip, xfs_fileoff_t offset_fsb,
- 		xfs_fileoff_t count_fsb, unsigned int flags,
- 		struct xfs_bmbt_irec *imap, u64 *sequence);
--int xfs_iomap_write_unwritten(struct xfs_inode *, xfs_off_t, xfs_off_t, bool);
-+int xfs_iomap_write_unwritten(struct xfs_inode *ip, xfs_off_t offset,
-+		xfs_off_t count, bool update_isize, uint32_t bmapi_flags);
- xfs_fileoff_t xfs_iomap_eof_align_last_fsb(struct xfs_inode *ip,
- 		xfs_fileoff_t end_fsb);
- 
-diff --git a/fs/xfs/xfs_pnfs.c b/fs/xfs/xfs_pnfs.c
-index fa027574d6de1..4cc5c8b0f935c 100644
---- a/fs/xfs/xfs_pnfs.c
-+++ b/fs/xfs/xfs_pnfs.c
-@@ -315,7 +315,14 @@ xfs_fs_commit_blocks(
- 					(end - 1) >> PAGE_SHIFT);
- 		WARN_ON_ONCE(error);
- 
--		error = xfs_iomap_write_unwritten(ip, start, length, false);
 +		/*
-+		 * A client may only write to blocks that a layout handed out,
-+		 * and xfs_fs_map_blocks() allocates blocks for any hole in a
-+		 * write layout, so refuse to allocate blocks for a hole or a
-+		 * delalloc extent in the committed range.
++		 * The server must not report more bytes than were sent.  netfs
++		 * uses the subrequest length to work out which folios this
++		 * write has finished with, so it must not be changed here.
 +		 */
-+		error = xfs_iomap_write_unwritten(ip, start, length, false,
-+				XFS_BMAPI_CONVERT_ONLY);
- 		if (error)
- 			goto out_drop_iolock;
- 	}
++		if (written > wdata->subreq.len) {
++			result = -EIO;
++			break;
++		}
++
+ 		cifs_stats_bytes_written(tcon, written);
+ 
+ 		if (written < wdata->subreq.len)
+ 			wdata->result = -ENOSPC;
+-		else
+-			wdata->subreq.len = written;
+ 		break;
+ 	case MID_REQUEST_SUBMITTED:
+ 	case MID_RETRY_NEEDED:
 -- 
 2.53.0
-
-
 
