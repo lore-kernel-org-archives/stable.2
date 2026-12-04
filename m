@@ -1,76 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392480;
-	b=uxhpEysmf/BZ8UzDXfguM4cg1mg9MfnZxCdK7QYZos5nmv4EhwlYnKQ6mlWIUgpwYOLr
-	 2rSByfA6I5/rFLanQZy748i2splFW0C8+Byq+6U5E1j7LvCEXRv+SO/2DTmj7iVBF9KUD
-	 YotRZFojbm1kwmgwOxjhFTRvsp4wIKjBqYGmGrjsn9QRX4pEMhBUZjoXFiyIq6m6b/+B5
-	 wFBVf45yHayZcSJJQmDm7jFMqX19K/ct5os+vZC3h4woQesuZQ0gDIoiq3Of3AOvVFgn0
-	 39/+SfxSM5xjgcAaxAcGtg95t7gumj5pl+iX3zAYwmqPqFplo5GQvQhQ+pB3mEnZdmA==
+	t=1796392519;
+	b=W3gJbJVHrYXDxdwETgaP+mLhU3j6BBEJj4rdSH7FuUh2KnLAYMwMN2WrA+LbmQqvWFje
+	 jiva8r+WuMk/ja9tl1sdI7VNBywP1CmFfbP3ov5WL0K25JFq6hoXna6bepLcL3MG5ynYT
+	 FpHfIeLJ4YW2unGFVQgoiEtA8cEmiLSeja/7RHROola8v5Sxg4GlX9ImQ9ctU1jKODfZO
+	 DEpeRvJd16ijiWUfsMSHkFxOsk/GL1u5qJVzrq3xIozeMCO2OxtNRgs8pnq9YuoyoEvnX
+	 Xgx6burYh7BGYura+3ppf2oegrvtNydT9UmBzq71nMSMC+e+B3Mgx0qzbQhwSUwxcng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392480;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=1SHykuOC2gw+xtHWWbpJLYL4PQwM6MWl2vYGLFYT/Rc=;
-	b=FvHh8loNidSL8AQ5uwCl2ppYWl/A7CpEot3MUZNRSJMdPS46BL3zUYBWfo6PX+NJ6xr9
-	 C2Y/6y13hO23a3grjTVMPfGPOd0WCD8w5/X7CpxiZ5TZe9PTRCLLxMKRJz5qwiOgC354f
-	 P/6mA5DDQEMjVjasxbEsC4t5id8TYClMKloeSE8OaiZt0R965cvJoDbEZV0GyTxb9EGN3
-	 ojSzoVcrAEgM/3soLy7LVjGHwSBdtzNidMsWo8o1ZSVRE223nIn9Y1jtNu2PUQ8KDR/DK
-	 mMl1Yg/FYLQcbMNymUeF0s5d5EtCPTEZurht3tjCFaRSD6uy6gGLalrmN1QY7kRUyhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392519;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=BHqZCGZ87HUje8IDvOt6KgVatcIGp6IwYJVWLRFytLo=;
+	b=34GlOyPZlpytSRL3Uw/Hfsc6kb58Xg50oXxUvSiwjWrmg1bcgnXORJUH7aM+L3473vDZ
+	 e17lEyT4ycvbQxxDvyeDCoE4tAMR1F84kNunWH6VsiTlHMnackEUHmN/ZzxKMTFrhfML7
+	 fZWjFVr6jmNkyKwO5xwGwCqsBo1VhHHd2CuHES9pQuz64z6lj4mNSD6McNL8nSZDr2Nqt
+	 dgdeRjrqcRFHW8PHugLOx/oulUeA0Ojm574VHWkzdXZb1KDPTSRfStQ4DTIULK/owgAhS
+	 Cwc3sxsDnv5744+bUNu2dWX9kvYi74NdJwPwJJFlGEe3VSGcocUgdryXckIhJUVeHFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FjatKdSV;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYNrYYwv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C0DE606A681;
-	Fri,  4 Dec 2026 13:54:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C0DE606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC967606A33E
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 13:55:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FjatKdSV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796392480; x=1827928480;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=1SHykuOC2gw+xtHWWbpJLYL4PQwM6MWl2vYGLFYT/Rc=;
-  b=FjatKdSVpJyRiGygz0DsGSUwp2DI9IbRi9OFwAqlkquV4LEOq2CeHmvI
-   8oeeQmx1fyOdsdg4CZqwy4BPQcXQvo1wWk9RlOFDyvB1C28pnrnHye3i7
-   56x6TH8xkq4reGYlyngnFCnPCnOFndWkO7+5uerhBYHTxw1dJlKDQDQxn
-   3hs/BqTUxzvbPe4ZDOHhbN/AOQHMU4yGxMrmrHVzvXCcS7kajkNcThw/k
-   t0jl4NhSFlF9sOA7INuEFPxmLWO+6iGyUgpQOmOuvlVdIuXJnT/SF9Jqt
-   p1mi4KSzfeuphZTh7V7Vnq0N2dcv14U20xUJ8XXP/jCm0+jVP8gYqiVkh
-   g==;
-X-CSE-ConnectionGUID: 1T2k6vIyTWCxSSNXFrZ+FA==
-X-CSE-MsgGUID: ClPUkNwAR0mn1FF2u5/Emg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5289675"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5289675"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:54:39 -0800
-X-CSE-ConnectionGUID: 6XsFg+4/T0e5yKGCpvhUAw==
-X-CSE-MsgGUID: 2z+9342QT6ieubAgZKbrzw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14204003"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa008.fm.intel.com with ESMTP; 04 Dec 2026 05:54:37 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 61BE698; Fri, 04 Dec 2026 14:54:36 +0100 (CET)
-Date: Fri, 4 Dec 2026 14:54:36 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: gregkh@linuxfoundation.org, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] usb: typec: hd3ss3220: select REGMAP_I2C
-Message-ID: <axLGHLbErGlc0AYY@black.igk.intel.com>
-References: <20261203033012.56278-1-hppiscas@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYNrYYwv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0ABA1F00939;
+	Fri,  4 Dec 2026 13:55:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796392519;
+	bh=BHqZCGZ87HUje8IDvOt6KgVatcIGp6IwYJVWLRFytLo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oYNrYYwv+42GTT4Vl7iLoZPHRyeMpRmUGZvpVK2yy3h5bup0oDQqNZ+tLQvc8aY8L
+	 Py9VYCH4yRTPPVNYDA9NbXxXohouF2C4s7REgIlET/ugITC+nxFlnuFcPQWXRt0Ln4
+	 oWKOKv4G2/0Hd2piQwyObb44kSIvMEhwQr+u8y/rnDQWRXxJGoGCg5j5zdnVU2VwgO
+	 pLyWDlmFcgtCpVkMJoIZQ/PZaC3FbGcmRjlXjBgExGAkIpAJ8lZJZA2MovC9g4wUS9
+	 wN719ZZNZ3U6kDxL34JHJoh/uw1JTFjI4rWuVNBdPFUQ9zPZqg+fGVu7agGjkLmnf3
+	 tvcLD+2WUdhgQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Rosen Penev <rosenp@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] hwmon: (dell-smm) Reject a fan_max that the BIOS cannot take
+Date: Fri,  4 Dec 2026 08:55:17 -0500
+Message-ID: <20261204134541.3190996-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120340-germless-unfold-0b35@gregkh>
+References: <2026120340-germless-unfold-0b35@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,49 +59,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203033012.56278-1-hppiscas@163.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 11:30:12AM +0800, Pengpeng Hou wrote:
-> HD3SS3220 initializes an I2C regmap in probe. Select REGMAP_I2C so that
-> enabling the driver also builds the transport that provides that
-> initialization.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
-> 
-> Fixes: 1c48c759ef4b ("usb: typec: driver for TI HD3SS3220 USB Type-C DRP port controller")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+[ Upstream commit 69624d7d821ec7d3f9801e86acf555a8edc82f99 ]
 
-> ---
-> Changes since v1:
-> Mark the fix for stable, as Heikki requested.
-> Previous version: https://lore.kernel.org/r/20261130125841.77570-1-hppiscas@163.com
-> 
-> Codex assisted with patch preparation and the changelog.
-> Current review: Codex (Assisted-by: gpt 5).
-> Static review only; this revision was not built.
-> 
->  drivers/usb/typec/Kconfig | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/usb/typec/Kconfig b/drivers/usb/typec/Kconfig
-> index 2f80c2792dbdaf8bc7e161924326eb9230569a76..98c7aa25545b69157f86e21f5aea14f6ae2b1a6d 100644
-> --- a/drivers/usb/typec/Kconfig
-> +++ b/drivers/usb/typec/Kconfig
-> @@ -81,6 +81,7 @@ config TYPEC_HD3SS3220
->  	tristate "TI HD3SS3220 Type-C DRP Port controller driver"
->  	depends on I2C
->  	depends on USB_ROLE_SWITCH
-> +	select REGMAP_I2C
->  	help
->  	  Say Y or M here if your system has TI HD3SS3220 Type-C DRP Port
->  	  controller driver.
-> 
-> base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+The fan_max module parameter is used without any range check, unlike
+fan_mult. dell_smm_init_hwmon() allocates the nominal speed table with
 
+	devm_kmalloc_array(dev, data->i8k_fan_max + 1, ...)
+
+and fan_max=4294967295 wraps the count to 0. devm_kmalloc() then
+returns ZERO_SIZE_PTR, which the first successful nominal speed call
+writes through.
+
+Values above 255 are also meaningless: the fan state is passed to the
+BIOS as fan | (speed << 8), so the higher bits end up in other parts of
+the request. Large values that do not wrap still cost one SMM call per
+state and fan while probing.
+
+Fail probing if the maximum fan state does not fit in a byte, like the
+existing check for fan_mult.
+
+Fixes: 81474fc2fae9 ("i8k: Add support for configurable maximum fan speed value")
+cc: stable@vger.kernel.org
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://patch.msgid.link/6d3b86acf6713e9286e60ecf788582e840946238.1794633179.git.rosenp@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+[ sashal: adapted the range check to dell_smm_probe(), using pdev->dev instead of the dev parameter since dell_smm_init_data() doesn't exist here ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/hwmon/dell-smm-hwmon.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/hwmon/dell-smm-hwmon.c b/drivers/hwmon/dell-smm-hwmon.c
+index 357aad3d009b4..4110c144e4f8a 100644
+--- a/drivers/hwmon/dell-smm-hwmon.c
++++ b/drivers/hwmon/dell-smm-hwmon.c
+@@ -1408,6 +1408,12 @@ static int __init dell_smm_probe(struct platform_device *pdev)
+ 	/* All options must not be 0 */
+ 	data->i8k_fan_mult = fan_mult ? : I8K_FAN_MULT;
+ 	data->i8k_fan_max = fan_max ? : I8K_FAN_HIGH;
++	/* The BIOS takes the fan state in a single byte */
++	if (data->i8k_fan_max > U8_MAX) {
++		dev_err(&pdev->dev, "maximum fan state %u is too large (max %u)\n",
++			data->i8k_fan_max, U8_MAX);
++		return -EINVAL;
++	}
+ 	data->i8k_pwm_mult = DIV_ROUND_UP(255, data->i8k_fan_max);
+ 
+ 	fan_control = dmi_first_match(i8k_whitelist_fan_control);
 -- 
-heikki
+2.53.0
+
