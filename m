@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796350325;
-	b=vCRCFKAxngdpilzBr57/+XyIpWiBOdhEr9VhVR8qZ+3OPptsvf6QRG0Svpb91glrv0si
-	 nW/T9KRXkvBXV2yKlbZtRqiVwooLrAAm1Tw5rqZJ6eLjb5Y0/13TAmLBBm9u0fJm/dB70
-	 e9/mWliMQ1RTChkfczxi7xwRwYMcJxBJPEHoz/lE/IwQ/h9khegmzsaDLxJ/N6wjPKxuj
-	 LWWGLVnryYc0VpOO0NaCj/CKf8AmyVpwB9mLKMdyJqm2M3SG0CWlM47uXpihU3wTw4dBV
-	 Nh0sWIpI+PbAM/aeFZIETSTZOYTns59GjDJSgjeBoBbnYsrgwOOVS/TOkuYZ9cNGY8A==
+	b=hWpdo7+zPl1EpopIucwOc6dN9sXnPZzP8AJY1MKh/SZWGJjxvUWgh47MQbFmql3Ls7t3
+	 rbrJJZvz8MVExK336uAf5lETojpZGHLIThaSjlt1hCf7EY8lDgQM8KYdqzxYS9GDAFNL8
+	 TXYWbIb1v+NripD/KiFK4J5Gquvhiy/AgPeiLuz2bFjNjhtZMF9OJ0X8Zpf62UMOW7k4g
+	 mm4OIyeAXrYKGacNux2T2ghL0LxUSfDq9DkNqSrT0uSBeZ/9lv332+9v30FQ2w0S5ojks
+	 uvpqhR4rpa9GinTjAryQ9hir3+iFgkIPxpdKxN8ZTUIv+jTDdZ3VyZ8CvczwnGKH5sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796350325;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0PR0UQxBvOWoQjxAKWHXaqTL1A0/UVBg6hbPHE2RPOg=;
-	b=gTzrYePmoRZBp0NLfuSiR2kmGk8p1FogYEi9Z1NjEitLvj4nH5aZwruiBh64wkG71NOJ
-	 tR6GK22KAzJiYovBXnVbSxvCRvPdTjViVjDl09oUxVdAFkKyc6oIK4hqO8M2UkWF+7C7T
-	 RmjBo2O/87kdwtfFXLiyMv1Z0ZmnAKFkpKqCk24u7WqA08UG+S51pSK97J7N32Ij0eWDJ
-	 +iBnDhEykxulizheqmArut8OaD4UA7IeeB+2ah3jQ0V38DrsG/hd8r0zGApL+GJg9l14b
-	 i0yQ/zYx5n6rAtwdLC54e9Pj9TQY35Ezf2lAa8Iz1Fcnz/b/b2j7WtsKnkJX7Mj5iEA==
+	bh=eYQ4UY8XsmufNGLq6rBOyLPYAJ2OZUkz83+01HatIVs=;
+	b=gN9zydl7r/EoprQ/777w0+ALrkkfPN2i7777S9DGi7A/F4QSzHEeCzeFIKp3FOox9WcB
+	 wgkeiM64IKNKDh+5XIKYh2t65rvH1jqM2SJductcxEuPLMG3wWUGWKIG1I1BqW+3qciMm
+	 LOwJvbRYhfWMDNvKEiZdN4IRabM5e4KFpgqDn8RNfRHSqJkB36oqS6ulfHkYPmW0JAOxy
+	 oAGQR9bcpQ6ymJHcSFJHXBUyCvLF/giPaRg4M/V5MgCcr9JVKFubbtkZNhCxcd+pb6/Cy
+	 Sa8vH6OsgGcHHHEmcc9NaNzrW1quVZXUH2SKaaDXEllDOMgnIc2uqdX2JAP4IvLvyMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cz1Ibti7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqydCdNx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12B5F606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 02:12:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D34EB606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 02:12:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cz1Ibti7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13A6B1F000C2;
-	Fri,  4 Dec 2026 02:12:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqydCdNx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C0501F000CE;
+	Fri,  4 Dec 2026 02:12:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796350324;
-	bh=0PR0UQxBvOWoQjxAKWHXaqTL1A0/UVBg6hbPHE2RPOg=;
+	s=k20260515; t=1796350325;
+	bh=eYQ4UY8XsmufNGLq6rBOyLPYAJ2OZUkz83+01HatIVs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cz1Ibti7/HrbK6HtiwvHQSpomRk3h2YhEiDJzqN3fEQg/VVLP+zWIc/49QDLrf6bv
-	 XIS4dGZAsnSm5555W8acqx94PeI9xUNyKIR8ek0lDrYNlN8kdoUXt+zZZopjZFGFTl
-	 ytUB9EruPiIuQ6TGuGE7D4VWyAV7csXWpEvImT7Zs+HKqH9ZVHqKdrPZkTvHgm+Peb
-	 Gly04OPJe7lsOzeh7GjnAYFY6SbXrYW0Bw782xylhwfzW9zj+f8IJaTzcWajes18VY
-	 dHiZQACRRwnDRc+UacSOpbwWRS/c5TjfJI7wl7GLH15CUYf8l/PzoiQvuMv6NSP2E2
-	 8JLeIAuoNvr9Q==
+	b=NqydCdNxLLa/uEwXr/+1LqP53vvV2ElmUhKpCl5Veq0QCsJn/8eKCo9qJDzD/RyBj
+	 MQ/VtAzoY87Ixb63zkEhR0kpwvQepSd8ZWyGfKpP4ErIw5R+6Cg+jS4cN3Gjm8lUGG
+	 mj0uGlOSxn1zneMb8WSF7m1/zdButnaeWyVg+Be/vzLYkyGnpHkW/jEEEnk0e74+8z
+	 aIAlRCXZtS4/T3v++u3ebsYxngLHfDwCdVxybMJHK6Z2UYIdz+WgeAu2msQRaSvG3u
+	 d8Y+JIwmF1mhwUV+FjnDdQZ89FOZHiih8iFOvWQyHGAFHGerIm/N0QsNISPl5z6mW7
+	 VmA20YC+54PAQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Martin Krastev <krastevm@vmware.com>,
-	Zack Rusin <zackr@vmware.com>,
-	Maaz Mombasawala <mombasawalam@vmware.com>,
+Cc: Zack Rusin <zack.rusin@broadcom.com>,
+	Maaz Mombasawala <maaz.mombasawala@broadcom.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 1/2] drm/vmwgfx: Fix frame-size warning in vmw_mksstat_add_ioctl
-Date: Thu,  3 Dec 2026 21:12:01 -0500
-Message-ID: <20261204021120.1903244-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y 2/2] drm/vmwgfx: bound MKSSTAT lengths before rounding to pages
+Date: Thu,  3 Dec 2026 21:12:02 -0500
+Message-ID: <20261204021120.1903244-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120236-drool-cupbearer-6389@gregkh>
+In-Reply-To: <20261204021120.1903244-1-sashal@kernel.org>
 References: <2026120236-drool-cupbearer-6389@gregkh>
+ <20261204021120.1903244-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,122 +62,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Martin Krastev <krastevm@vmware.com>
+From: Zack Rusin <zack.rusin@broadcom.com>
 
-[ Upstream commit 3280706369f636cc6fc959a9842df5707c7fd85f ]
+[ Upstream commit 9725b0454e65f15ae76788f2004a7ba8b493362a ]
 
-Function vmw_mksstat_add_ioctl allocates three big arrays on stack.
-That triggers frame-size [-Wframe-larger-than=] warning. Refactor
-that function to use kmalloc_array instead.
+vmw_mksstat_add_ioctl rounds the user-supplied 64bit lengths to page
+counts before comparing them with the descriptors page arrays. PFN_UP
+can wrap for lengths near U64_MAX. On 32bit kernels, storing a large page
+count in size_t can also truncate it to a value that passes the checks.
 
-v2: Initialize page to null to avoid possible uninitialized use of it,
-    spotted by the kernel test robot <lkp@intel.com>
+A render-node client can therefore register a descriptor with lengths
+that exceed its pinned page arrays, including nonzero lengths with no
+backing pages.
 
-Signed-off-by: Martin Krastev <krastevm@vmware.com>
-Reviewed-by: Zack Rusin <zackr@vmware.com>
-Reviewed-by: Maaz Mombasawala <mombasawalam@vmware.com>
-Signed-off-by: Zack Rusin <zackr@vmware.com>
-Link: https://patchwork.freedesktop.org/patch/msgid/20221022040236.616490-3-zack@kde.org
-Stable-dep-of: 9725b0454e65 ("drm/vmwgfx: bound MKSSTAT lengths before rounding to pages")
+Compare each byte length with its page array's capacity before rounding
+or narrowing it. Compute those capacities in 64 bits and calculate the
+page counts only after all three lengths have passed validation.
+
+Sashiko reported this while reviewing the i386 hypercall changes.
+
+Fixes: 7a7a933edd6c ("drm/vmwgfx: Introduce VMware mks-guest-stats")
+Cc: stable@vger.kernel.org
+Closes: https://sashiko.dev/#/patchset/4ab10678a8f50053934b62b56af81f881c1d3798.1788414669.git.zack.rusin%40broadcom.com
+Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
+Link: https://patch.msgid.link/20261029215738.3010276-2-zack.rusin@broadcom.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_msg.c | 43 +++++++++++++++++++----------
- 1 file changed, 29 insertions(+), 14 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_msg.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c b/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
-index 8d56ca059ff75..c3c9a36dfddd2 100644
+index c3c9a36dfddd2..1fe03705ad6b4 100644
 --- a/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
 +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
-@@ -1014,8 +1014,6 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
+@@ -1014,9 +1014,12 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
  
  	struct vmw_private *const dev_priv = vmw_priv(dev);
  
--	struct page *page;
--	MKSGuestStatInstanceDescriptor *pdesc;
- 	const size_t num_pages_stat = PFN_UP(arg->stat_len);
- 	const size_t num_pages_info = PFN_UP(arg->info_len);
- 	const size_t num_pages_strs = PFN_UP(arg->strs_len);
-@@ -1023,10 +1021,13 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
+-	const size_t num_pages_stat = PFN_UP(arg->stat_len);
+-	const size_t num_pages_info = PFN_UP(arg->info_len);
+-	const size_t num_pages_strs = PFN_UP(arg->strs_len);
++	const u64 max_stat_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_STAT_PPNS * PAGE_SIZE;
++	const u64 max_info_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_INFO_PPNS * PAGE_SIZE;
++	const u64 max_strs_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_STRS_PPNS * PAGE_SIZE;
++	size_t num_pages_stat;
++	size_t num_pages_info;
++	size_t num_pages_strs;
+ 	long desc_len;
  	long nr_pinned_stat;
  	long nr_pinned_info;
- 	long nr_pinned_strs;
--	struct page *pages_stat[ARRAY_SIZE(pdesc->statPPNs)];
--	struct page *pages_info[ARRAY_SIZE(pdesc->infoPPNs)];
--	struct page *pages_strs[ARRAY_SIZE(pdesc->strsPPNs)];
-+	MKSGuestStatInstanceDescriptor *pdesc;
-+	struct page *page = NULL;
-+	struct page **pages_stat = NULL;
-+	struct page **pages_info = NULL;
-+	struct page **pages_strs = NULL;
- 	size_t i, slot;
-+	int ret_err = -ENOMEM;
+@@ -1040,11 +1043,15 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
+ 	if (!arg->description)
+ 		return -EINVAL;
  
- 	arg->id = -1;
+-	if (num_pages_stat > ARRAY_SIZE(pdesc->statPPNs) ||
+-		num_pages_info > ARRAY_SIZE(pdesc->infoPPNs) ||
+-		num_pages_strs > ARRAY_SIZE(pdesc->strsPPNs))
++	if (arg->stat_len > max_stat_len ||
++	    arg->info_len > max_info_len ||
++	    arg->strs_len > max_strs_len)
+ 		return -EINVAL;
  
-@@ -1054,13 +1055,23 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
- 
- 	BUG_ON(dev_priv->mksstat_user_pages[slot]);
- 
-+	/* Allocate statically-sized temp arrays for pages -- too big to keep in frame */
-+	pages_stat = (struct page **)kmalloc_array(
-+		ARRAY_SIZE(pdesc->statPPNs) +
-+		ARRAY_SIZE(pdesc->infoPPNs) +
-+		ARRAY_SIZE(pdesc->strsPPNs), sizeof(*pages_stat), GFP_KERNEL);
++	num_pages_stat = PFN_UP(arg->stat_len);
++	num_pages_info = PFN_UP(arg->info_len);
++	num_pages_strs = PFN_UP(arg->strs_len);
 +
-+	if (!pages_stat)
-+		goto err_nomem;
-+
-+	pages_info = pages_stat + ARRAY_SIZE(pdesc->statPPNs);
-+	pages_strs = pages_info + ARRAY_SIZE(pdesc->infoPPNs);
-+
- 	/* Allocate a page for the instance descriptor */
- 	page = alloc_page(GFP_KERNEL | __GFP_ZERO);
- 
--	if (!page) {
--		atomic_set(&dev_priv->mksstat_user_pids[slot], 0);
--		return -ENOMEM;
--	}
-+	if (!page)
-+		goto err_nomem;
- 
- 	/* Set up the instance descriptor */
- 	pdesc = page_address(page);
-@@ -1075,9 +1086,8 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
- 		ARRAY_SIZE(pdesc->description) - 1);
- 
- 	if (desc_len < 0) {
--		atomic_set(&dev_priv->mksstat_user_pids[slot], 0);
--		__free_page(page);
--		return -EFAULT;
-+		ret_err = -EFAULT;
-+		goto err_nomem;
- 	}
- 
- 	reset_ppn_array(pdesc->statPPNs, ARRAY_SIZE(pdesc->statPPNs));
-@@ -1118,6 +1128,7 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
- 
- 	DRM_DEV_INFO(dev->dev, "pid=%d arg.description='%.*s' id=%zu\n", current->pid, (int)desc_len, pdesc->description, slot);
- 
-+	kfree(pages_stat);
- 	return 0;
- 
- err_pin_strs:
-@@ -1132,9 +1143,13 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
- 	if (nr_pinned_stat > 0)
- 		unpin_user_pages(pages_stat, nr_pinned_stat);
- 
-+err_nomem:
- 	atomic_set(&dev_priv->mksstat_user_pids[slot], 0);
--	__free_page(page);
--	return -ENOMEM;
-+	if (page)
-+		__free_page(page);
-+	kfree(pages_stat);
-+
-+	return ret_err;
- }
- 
- /**
+ 	/* Find an available slot in the mksGuestStats user array and reserve it */
+ 	for (slot = 0; slot < ARRAY_SIZE(dev_priv->mksstat_user_pids); ++slot)
+ 		if (!atomic_cmpxchg(&dev_priv->mksstat_user_pids[slot], 0, MKSSTAT_PID_RESERVED))
 -- 
 2.53.0
 
