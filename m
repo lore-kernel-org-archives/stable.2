@@ -1,55 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391793;
-	b=yezNEmoKWvyITExbQ/ngqPjXEZlGgJbqorOIe4i1MwGbomstOFpKooTbjXNVv3DlFCnP
-	 DASils6xn6moLyhlgPbgEOQZHeB0XcwRNB9wX4Wda1FX1FohuG34TqHfS0C0DGAPFw9Av
-	 yNoMLD+MI36XoTGyXlULmyQej2NSwTDPL6tkjO2et+LsE15TZ+K1umOOUHshZWE+8X3z/
-	 IqD4MXMTcioZH+ArXiYlCh503HCVPG/HnhxFDX2Jj1Y7e5mEJmdNDkFIcapbHd5IDtWlZ
-	 vSnHKiF8Obqkhk+eaQdh0F3wGxIWhQwqggIBCZClfpI/YZDxxyMehbgqOd1gnRsI8jw==
+	t=1796391922;
+	b=2FQ22WewTU0dctsKU0SjGjKwsZUtvqFYwEJiacHoMYwniwGp9N5UHWx6qyJfyAAXwukH
+	 UGuzlG/vyJ+ajqDXyxfO6JEcaDnTElv7dXwuz7xOEmMGjJ2vdYwPHCqpJdT9Fbydwyp7A
+	 aC9F4ZpdhNFS0CiZXp2rmFnvwaYsufpxz5oOj74fAHVcG+Wvy2nJlGoKpgQIryQ1Z2zh0
+	 nUUZsdW+7BxsacQmjyY+ILQryrOF0WRzkNXaWeXkukIBhYFCMXrxAFGdlZT4MV6LAaWtF
+	 8Fi/KUIo+ihhk33+Dx3FGiSMEiUXDGLRedwlcl/KEcrNPoEff3QVeCwjY6ACGi29kWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391922;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UcIPTZ6xsajKnh2QUE/QKw+q/EymdIVXfw+zLkndGKg=;
-	b=mXEHiMEmoVltRcZhSWDpK5smSLDa65HnpgIf6nmPcH/7652wntbxZJU4WEe+Ljy7of6F
-	 6XO6uH8dx2adlFo3v8f6aLdPK+iHS2YzSOAVKHzWVZ4FOvn/iGG93XuNfVwkWXf84wqBX
-	 ZnAcRpejTscDnT2H4zIqZMtDQmEucr/4Km4h8HqNdGxrk4wnimA+BjJnQMvvWDM0WwXim
-	 z07UsGfhp58BMyqZKbPOkHodfqUDQ5dqyaG7BRwAdPa3EF38WECg+Vz5d586rYOorX/s9
-	 lfN5k8weRfUBKyAxcyHLXjVDfoi5v0Zd7A94zgwjXDrzXeEkKNjYGkMovRTq706HAJQ==
+	bh=6rKMG153XN8ml8UGQXjLmSYQS5kdGlZU0Eni8PkeNvc=;
+	b=glqNXiTqf1RpeetHyEWLpwVumpj6NuML1lmdGxZHUg1n3tiMYGRA36t1jP8chSoPClv8
+	 X08nAgwOQWvxpmsPNMvgXLdJ3djRKyO83d/WB0os6XY9Shg92/qPKnIzBZ/3EXrzMPbAF
+	 syRr4N9Ricuxu/teGeigFALejDbXHlHM4HI3y1K9PvNxaq3RoZztVL5s80HHNW4DJQGGy
+	 f0COw2HR1cO8Qm1Bit7N6nGmSQEQFlu2RLNRbDJ+i8QusiX21sAhCOWtYdD3zbgUGsSsX
+	 mfYhz/ImuxlAeCqmf9ON8I5czbDxispoVBttBUKz1pm+TBhBKI+FrNe//RaVf4I/Btw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4Qw0uRY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFFFlU6T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28FC3606A32D
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 13:43:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC86606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 13:45:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4Qw0uRY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6031A1F000CE;
-	Fri,  4 Dec 2026 13:43:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFFFlU6T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD79D1F000C2;
+	Fri,  4 Dec 2026 13:45:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796391793;
-	bh=UcIPTZ6xsajKnh2QUE/QKw+q/EymdIVXfw+zLkndGKg=;
+	s=k20260515; t=1796391921;
+	bh=6rKMG153XN8ml8UGQXjLmSYQS5kdGlZU0Eni8PkeNvc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q4Qw0uRYmdIebXVxL61yZCw4LPZRHEp7XP1xf1+oQ1yWyZXQS6rwRUB4ZzbfdWgpQ
-	 gx/4yCw/mqMfyREd30RmEhq3H4jlWp9EnVH5KF/oYlwsFaMH0OAXcPqwXIV5HtkTU0
-	 cEf2lMpDKiVd0kj0n8Z0ahYMv1Q+75ACEjA4nA/EjiirSdwilEAO0sJSwOAoPly7vj
-	 ANlKaJ8pjnjbi9UrgixYOLXtf/C0LORP340nJiWSfCbgNkbqB89/J5kyX2vX+WQLmW
-	 tdT5sB3UwydYiUujGObhGIAycV8SamGuNFZKHZft62gM6PI5YjRVRm5CmyHt0OsjCO
-	 zkqETuIRm4PkQ==
+	b=ZFFFlU6T3gvfjiGoYbGKviVIzcdK9bgv8GKG8n50InJwy2HlDinX1uc0Q1bAzksVp
+	 RTgNxhmic/vdTpFTSxw1+cmaq7ubw5SC/FjlvNb70FIqIgB0BcozyzGy7vcYQq8/Ln
+	 bFqH1Sc9bh93PFXIIGLpX8F2VhXzRdl7nKxKfhe/SVdZB/2xLqRK3KjuCKP3Qhov/m
+	 a8Dl87jcVjmsf1CRnxf5+3nMnDPD3XeA5thGOkKMuBMcCUHyoKQb1keAPonKVhK1l5
+	 5cbcU5mD8S8xA2Z1/W4q9ifyDoGm+S9SIIWnEv3rb719LnQhVicicn5j2thUuiRYPv
+	 8D8p4hoj8XTYQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
+Cc: Donggeun Yoo <donggeunyoo.kernel@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Peter Xu <peterx@redhat.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] hwmon: (dell-smm) Reject a fan_max that the BIOS cannot take
-Date: Fri,  4 Dec 2026 08:43:11 -0500
-Message-ID: <20261204134231.3124614-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] userfaultfd: clear the inherited uffd bit in move_swap_pte()
+Date: Fri,  4 Dec 2026 08:45:18 -0500
+Message-ID: <20261204134452.3189783-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120338-primal-sublevel-2691@gregkh>
-References: <2026120338-primal-sublevel-2691@gregkh>
+In-Reply-To: <2026120334-tummy-pushup-6056@gregkh>
+References: <2026120334-tummy-pushup-6056@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,55 +72,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
 
-[ Upstream commit 69624d7d821ec7d3f9801e86acf555a8edc82f99 ]
+[ Upstream commit 50abb4245e1ecdd679aef504543bdbc055dc9247 ]
 
-The fan_max module parameter is used without any range check, unlike
-fan_mult. dell_smm_init_hwmon() allocates the nominal speed table with
+UFFDIO_MOVE on a swapped-out page installs the source PTE at the
+destination unchanged, so a uffd bit set on a write-protected or
+RWP-protected source lands in a destination VMA that was never
+registered for either.  Nothing clears it there, and userspace sees:
 
-	devm_kmalloc_array(dev, data->i8k_fan_max + 1, ...)
+ - /proc/<pid>/pagemap reports the page as uffd-tracked (bit 57), both
+   while it is swapped out and after it is faulted back in.
+ - MADV_COLLAPSE fails with EINVAL on a range containing it, because the
+   collapse scan bails on a swap entry with the uffd bit set.
+ - With CONFIG_PAGE_TABLE_CHECK, faulting the page in warns.
+   do_swap_page() carries the bit into the present PTE and, since the
+   destination isn't WP-registered, also makes it writable:
 
-and fan_max=4294967295 wraps the count to 0. devm_kmalloc() then
-returns ZERO_SIZE_PTR, which the first successful nominal speed call
-writes through.
+   WARNING: mm/page_table_check.c:202 at __page_table_check_ptes_set+0x185/0x1e0
+   Call Trace:
+    set_ptes+0x67/0xc0
+    do_swap_page+0x990/0xfe0
+    __handle_mm_fault+0x7d0/0xeb0
+    handle_mm_fault+0x9c/0x250
+    do_user_addr_fault+0x207/0x650
+    exc_page_fault+0x65/0x150
+    asm_exc_page_fault+0x26/0x30
 
-Values above 255 are also meaningless: the fan state is passed to the
-BIOS as fan | (speed << 8), so the higher bits end up in other parts of
-the request. Large values that do not wrap still cost one SMM call per
-state and fan while probing.
+Reaching it takes UFFDIO_MOVE out of a WP- or RWP-protected area into
+one that isn't, on a page that is swapped out at the time.  It hasn't
+been seen in practice.
 
-Fail probing if the maximum fan state does not fit in a byte, like the
-existing check for fan_mult.
+A resident page doesn't carry the bit, because move_present_ptes() builds
+the destination PTE from dst_vma->vm_page_prot.  Clear it on the moved
+swap entry as well, then re-arm it if the destination is RWP-registered.
 
-Fixes: 81474fc2fae9 ("i8k: Add support for configurable maximum fan speed value")
-cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Link: https://patch.msgid.link/6d3b86acf6713e9286e60ecf788582e840946238.1794633179.git.rosenp@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: Placed the fan_max range check in dell_smm_probe() after the i8k_fan_max assignment, since dell_smm_init_data() doesn't exist here, and used dev_err(&pdev->dev, ...) instead of dev_err(dev, ...). ]
+The WP case has been there since v6.8, where UFFDIO_MOVE was added.
+
+Link: https://lore.kernel.org/20261003103030.63380-1-donggeunyoo.kernel@gmail.com
+Link: https://lore.kernel.org/20261003103030.63380-2-donggeunyoo.kernel@gmail.com
+Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
+Signed-off-by: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Assisted-by: LLM
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Andrea Arcangeli <aarcange@redhat.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: <stable@vger.kernel.org>
+
+ mm/userfaultfd.c |    1 +
+ 1 file changed, 1 insertion(+)
+
+[ sashal: adapted to the older API by using an #ifdef CONFIG_MEM_SOFT_DIRTY guard and the pte_swp_clear_uffd_wp() helper instead of the newer uffd helper names and soft-dirty check. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hwmon/dell-smm-hwmon.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ mm/userfaultfd.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/hwmon/dell-smm-hwmon.c b/drivers/hwmon/dell-smm-hwmon.c
-index 39a5a7deabe46..d1ef93afb6a04 100644
---- a/drivers/hwmon/dell-smm-hwmon.c
-+++ b/drivers/hwmon/dell-smm-hwmon.c
-@@ -1408,6 +1408,12 @@ static int __init dell_smm_probe(struct platform_device *pdev)
- 	/* All options must not be 0 */
- 	data->i8k_fan_mult = fan_mult ? : I8K_FAN_MULT;
- 	data->i8k_fan_max = fan_max ? : I8K_FAN_HIGH;
-+	/* The BIOS takes the fan state in a single byte */
-+	if (data->i8k_fan_max > U8_MAX) {
-+		dev_err(&pdev->dev, "maximum fan state %u is too large (max %u)\n",
-+			data->i8k_fan_max, U8_MAX);
-+		return -EINVAL;
-+	}
- 	data->i8k_pwm_mult = DIV_ROUND_UP(255, data->i8k_fan_max);
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index f592f92c74079..5ca19e9dd967a 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -1134,6 +1134,7 @@ static int move_swap_pte(struct mm_struct *mm, struct vm_area_struct *dst_vma,
+ #ifdef CONFIG_MEM_SOFT_DIRTY
+ 	orig_src_pte = pte_swp_mksoft_dirty(orig_src_pte);
+ #endif
++	orig_src_pte = pte_swp_clear_uffd_wp(orig_src_pte);
+ 	set_pte_at(mm, dst_addr, dst_pte, orig_src_pte);
+ 	double_pt_unlock(dst_ptl, src_ptl);
  
- 	fan_control = dmi_first_match(i8k_whitelist_fan_control);
 -- 
 2.53.0
 
