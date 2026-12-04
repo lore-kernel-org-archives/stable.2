@@ -1,97 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410293;
-	b=DnO6IJOEdABjB+MpslTtoyZXEXo/gLTytQvbNuUDPN0uS8szwQHGm9TSrrN0sf+jFLVS
-	 42QHroIl+2FH3LVUqUMGYPAPfo9UHr1/GInZuGWwUeuKWcQP98dzOJxZprKZM2HBpAMKQ
-	 UvyF84lSObTbv1nMnSv5kf53QM45xeAEVI/VMt9T/+TOIcJKB3dfqW7cmSabpjj5t5YKE
-	 SlhO/N6ckl/krIhy3W4n/RpIO0hDF/tiZ8/BNIP87bAPpwMWXOHeT7Kf8m+lurbTuVzna
-	 XTTxevNPzEbgv34W2Fvaka+qOCebourIS9jxG7I0gCtc6NtAY8TyIC2l269A58GcZsw==
+	t=1796410300;
+	b=LBb3ZOgnpzUMi2zo8dPWsj1w5MupJ8XlB9n6kJhUBXb4GH/RABuaB8mKch84brpS/pCI
+	 pil4ehobhxXLIO4MsmQYG0FeKDJ/uSnCD12UDSSepLOg+p8NbHW6ZEBV/My86sLFhCEi7
+	 6xW85hTN4rfWp75ybTlpa1Is6FXK4i+l26Egk7OesgSiqN0oxsTdaG7UsYw0szICkwCCm
+	 xOtHs9dAMZzWb47QpcOUX5uIA66z+uPIAAU8/TkcuyO/jEvqPdrcy/xGIG6e5D9dglr7K
+	 xhqSTNHNSY+jBZ//jUW/WNluVYb0oHGqAO91tL+7lOXb0M0xlIADGzlbgYBQCBxWAOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410293;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410300;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=2YkqTx+crth3Kbd83D+59ziru/VXkGwF3KvpHyENnQ0=;
-	b=Fu1mz+QbnjuqtSf2SJgy8rM4bthnbJtBpr2Kk8o/yqU/lLixLLnzh0JrNfz2ND3/2Q7h
-	 zew8SY1DqA5XGlT+JiWgUJXGooyTI7taBf0E0hAEAwW3vICkuxVTj9I48+9XK6A6F8MD5
-	 cRFDOOdrjFhRwmjdFn9tkwZ2S2dbDGGffoLIMJIDKo2/1K3g76ctBDzVQwxL0sEIx2FU0
-	 BIgW/VY1V4+OOxdYsV14WuT3JqHfxpSkeoeNvDGaQfY9kMFvpvn5qF161fQpA07GhCcEt
-	 +tQDUOM6eZ5eckQRdpWEFX10x4eFrW/H1seRUPFSThlwmsGWmcuyZPWD3EIzfttG/PA==
+	bh=IVQYLzbWPzwjvKjMXdrwWUBqxYL6fxxMMS7pfYFWoCA=;
+	b=1UdEgwP+zHL/CfwgBRuLxaN5mUqkFWIcZYANH/n1bXpIelabik7EtWrNzrgDrISECFxp
+	 PxPFdW2RN4OkpEvZ1gEzAZ+RtU0mUq3CMgxXAHP6BCiM43yEESnBnKPFWcCTFO224Aqk+
+	 ctTqwpnYr5ex7dj2WJhU+KazIaftuk+huqyiYOg9rnQ2mNp6gs/W4xwaKLJ+nYDHlrlKt
+	 q7Tjtf6OENY28dwdew9c3v6mBT3pw2iprIxaI4A2jg1/qY5eaQuWaX1PlfGuhJ7nplgpk
+	 pxPtDOMA0H0FI6wpiz4Tj7WRU+lxTV5dmv8xnzp5+wfqhVVGty1NqdW4eoanAq5TIzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GMLUi/K0";
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KOv5mtGd;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFAF3606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:51:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFAF3606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70AD5606A335
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 18:51:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70AD5606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GMLUi/K0
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1a2af4c8d00so493212c88.0
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 10:51:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KOv5mtGd
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b546061d58so2935205c88.1
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 10:51:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410292; x=1797015092; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796410300; x=1797015100; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2YkqTx+crth3Kbd83D+59ziru/VXkGwF3KvpHyENnQ0=;
-        b=GMLUi/K023flpRwt2CEqI6YwEFLBmbSdOfzLd45a1cBUc9vmbFscPISnCT1KbhbgiY
-         Md7T0paH6IGgooAfvew1NJ1g4sZQW+Kp6xSNcSpwF3g3rR75fD4l2dMKN7e+LXdW/ZW+
-         qRZf9PfjWAz2P0IDrGEiczhCHJqcuEZgiBiexHzFodvuvTxCgChHekatyexUhH6uJxUz
-         36xZPe5bkfcyKmGl6FDrOIIw9D6ehHnW2KktlzemRnqFafAiE8XBJk2HYA3XA7Bfmly9
-         q7XnrvuYvy9iNsRcMrPNBQfYiWJSie3HCc7z/jQjYtZnUrVogwKNv6YVYy+jr5fRNySl
-         L2HQ==
+        bh=IVQYLzbWPzwjvKjMXdrwWUBqxYL6fxxMMS7pfYFWoCA=;
+        b=KOv5mtGdQ5x1uih+NVFB72t9Og8SMxvqHVObJZhm7q4hinZRid//QFqitKeESXzXyw
+         kniYG/9GIq9mESuFG4YEMAZFnYc87aAHpv0+CiewCW0ths6FRn6fxm5y2ejyC2eQ+x/h
+         dgzSJt9Pwhic1rQhXHHyGPrYw3pfwu+Zt0oa/7470TnUmwu1EIcNyL/wvJI0JCFLkwjT
+         tCWq6W6SeDGlTELBCxvFMqJiYxn0JRCw+iBtrQGaNeEqOFZLQSwaxVm9tLQmeur8ouyW
+         Gu/yZzgLI+N4M8vIZ/VmN9xTS6iiOG+Bni0EjMNB67JubWUszqyJ0ii1AnncInZAZ9bB
+         qRkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410292; x=1797015092;
+        d=1e100.net; s=20260707; t=1796410300; x=1797015100;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2YkqTx+crth3Kbd83D+59ziru/VXkGwF3KvpHyENnQ0=;
-        b=r8diAUa3m4YrSMb3k9KH8evQW5+RfrsurjE1CqAvSIwatwwhTf9as4PGvWnJPFriDj
-         So6B/DDLjQAXyiFH4rNQvxFBmqxqMKt6x62IOeHji7sIReKhY2KfNE/jID92meHYVcat
-         l4G8JXL0wrRdW/J0nkaeSS4pkZTAiGeLMeEcVX8Z/09AH3cD9JwYydFGx2x5080CClbt
-         PE7l7DtyA1GEGQueP8Tvzm0IcJkSiLCnlCN6yhg7APdIPCch1V8C8ZojULbKUFUs0lCb
-         birjKX+4nVDESOl2AWdzW9o2XZzZpKZBD2wzWgEk7r4ilvgS1/bSD2dlM+yHUTqPlQ81
-         SGEg==
-X-Forwarded-Encrypted: i=1; AL+hErGUQiYZ/6QLWyCRWQHW3mGgq8x2SfQYZEPZNDTeMEw7NaJK/iVqYVWDytte6g2Oo2wjrf/qzGE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8mf1dJpm3kBgrJvP+od0wfRcRlABNfLdyiSUNpElCK3/uIrS5t
-	ah9rROgNQ8aFCZbmau2rlR1tCr1YYzXxfY/cCaP7D8grS3IeG0pg2ooR
-X-Gm-Gg: AZFdTZdNsdnAnUhlzqBKAAKxUKN7aqlcc4zw9gS8HEUcKem7S/UAdrENtU9Yopnwf+p
-	00cpP8QrvrtSZY29VV9Fha8vKkhQniTug0N9RpKTwwN4hTg6zyuDEeADaqi5KVkhWzx0Wq5CiQh
-	ln759TelNKJcwdegP5bCcfp+eWCSEJ3aECNCg7u25W31t/Oz+ryxF/YuVqlHQG6ex3q4MAVHxLB
-	KxKv/UKL7ih3Mt+KuupHAyDrNR1TtRQLSOQqN9ueUb+YyCr8Yz6Yrc+KuKT/VEB8VsEffFeNteH
-	r9gvmSsw6cmYtQKJR9p1qTbQfZtfxGOchzKDkGuECk/VSp+EFAvaCZgOX/0uEAFbuna/Z4cWX5x
-	VRzcz0l/GYAcIuy5Rw1ygXOW1zJ/nesxrBStEkxLcog+hxvHlbz2kiPsHtPtLC1lDiqE/J/Z33e
-	YSjhUkyLiunQLg0UKg/LNpT4U0V7qCzbNgq3v4wrAkxuCAL82/3cgpxdhZY//DvJnoYrbFyJyLD
-	2F5zP9ugdIcGPTs/LU1BrpRLI+P/IKNWYG2e1KS5bwRp0fqfUfZkeEPRgR6K1yeioMveokX2Fex
-	g/XwHtNYXTZUvGiMySbHmkW1CPyW6YlPVHUjxXnbZmF9i0tbFYJ95cwj1kaIxnBKi7c=
-X-Received: by 2002:a05:7023:e57:20b0:166:b307:5855 with SMTP id a92af1059eb24-1b5d6fd6306mr2661873c88.0.1796410291711;
-        Fri, 04 Dec 2026 10:51:31 -0800 (PST)
+        bh=IVQYLzbWPzwjvKjMXdrwWUBqxYL6fxxMMS7pfYFWoCA=;
+        b=0CjrEgyUP7IZmzVJZmTmO9yicUADIpQzomCP3I3GC9LWl2HlrOV85dY2yf5BIZacc/
+         d1Noy1Eu3iGNXKatSr6f3MhW0UE7lA+t51EgJgyV9QC/hY6W86yUpIsBZ5FkY48zyrQV
+         zEuRitO+1yd5WDEBrM93OTeycVUVJiN6tiASx+qV2Kj6scn6RgaPmY6I5z/Kaim0ooeH
+         PW5AmS0CHc/InOlIgA7omwhIUVzBIHp2IfpCeg1v0b0o3hzxzcnS2rnQkzg2MMqOCMuN
+         oyOZKGa/AJuW9+v81WujIw35TJyNt6WSaKUV59S/XFqZ7cLBQUAKr0Ym0x/2jvPeAEBD
+         bx0A==
+X-Forwarded-Encrypted: i=1; AL+hErG0T601irsb+giZda9jMtC++RYukDnFnVUjdv358IaLNL70nMWQZTWZI8CeZ9sjK5dxFkM1AgI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFr4BIiZ10TjlnVsOspfLOktxdOzOEZcSbg+SAcP2hAodg4uQg
+	1tbOWnfYNtMWz71QJpxyktaIhg/SA+ktzn9lPch3mKCYg9F5fSd6jHDs
+X-Gm-Gg: AZFdTZctawN996p/sDaYctJ9J9FrHE/Rw0EWijTHi+9HS/uOvDcs+CefYec6x8ZjOci
+	I/EhTGC20otQc3119bCr57myn/JOfzDMdM7XMfQpwrKhbT+PDDWUVsU58lOtkfx5qt8lrqPivIm
+	3iv8hqtrQrs0E4eqsB+jFCixealHBqjgCly/4rU93MmscRf5qnjC1pPlk4katNoIyH5L78u5h2D
+	X5DPYFo477QHy/5FG7bbNqnfZPTfrlDk8dbKFwHm/vIxlumr9FX7zjXSkZz+tiihQfwff4WNg91
+	0bFP6QCgtw1MObto5xaQv0Sln4PFp++tcj1LTUJSGnLXx6DxorBeH6ZGJOdJ9u65X34ckbKPEWn
+	qFV7hGbz6pPRrQ4R5Y/ilCQrz7tOJ3mH/D8INt3kuiEEfa9Jv/TqzSzvQXqTJeSxCyQIkja704j
+	Bz4JrPZOqniJA+WthaOrbwb0rXm2V8L8aa4szDBsTygysJDYKr9JG+Uvsr1Qdv58FqjOfM90LNb
+	KxufUGwPv5YCKJi0wm3ge2kCROzRJ22eRfbOFacodSz99Bz0Vfr37KYhOK/Iot2B1Cd91hMs0pG
+	9jdEj8u5yVdQ5Bt6aHZt1P9J1cDFqIrwR2o08aysgQRD7HlvO00rwh9ApbUbmpNbELM=
+X-Received: by 2002:a05:7301:1a83:b0:387:11c7:1ff0 with SMTP id 5a478bee46e88-38752105321mr2587467eec.15.1796410299365;
+        Fri, 04 Dec 2026 10:51:39 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642f101sm9324498c88.5.2026.12.04.10.51.31
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm10279596eec.27.2026.12.04.10.51.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:51:31 -0800 (PST)
+        Fri, 04 Dec 2026 10:51:39 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Neill Kapron <nkapron@google.com>
-Cc: Daniel Mack <daniel@zonque.org>,
-	Haojian Zhuang <haojian.zhuang@gmail.com>,
-	Robert Jarzmik <robert.jarzmik@free.fr>,
-	Petr Cvek <petrcvekcz@gmail.com>,
-	linux-usb@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+To: Helge Deller <deller@gmx.de>,
+	Bernie Thompson <bernie@plugable.com>
+Cc: Mikulas Patocka <mpatocka@redhat.com>,
+	Xiang Mei <xmei5@asu.edu>,
+	linux-fbdev@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] usb: gadget: pxa27x_udc: Keep ep->lock while queueing on ep0
-Date: Fri,  4 Dec 2026 10:51:28 -0800
-Message-Id: <20261204185128.1688263-1-praneethb2002@gmail.com>
+Subject: [PATCH] fbdev: udlfb: Hold info->lock when edid_store() sets the mode
+Date: Fri,  4 Dec 2026 10:51:36 -0800
+Message-Id: <20261204185136.1688369-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -104,32 +102,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pxa_ep_queue() adds the request to ep->queue under ep->lock, drops the
-lock, and then runs the ep0 data stage: it writes or reads the ep0 FIFO,
-completes the request, or removes it again with ep_del_request() on an
-unexpected state. ep_del_request() is documented as "Context: ep->lock
-held". The ep0 interrupt path, handle_ep0(), works on the same queue
-and FIFO. When a gadget queues on ep0 from process context, as FunctionFS
-or a UVC gadget does after a delayed setup reply, interrupts are on and
-the UDC interrupt can run handle_ep0() in the middle of this sequence.
+edid_store() calls dlfb_setup_modes(), which takes info->lock and drops
+it before it returns, and then calls dlfb_ops_set_par() with no lock
+held. Since commit 7433914efd58 ("udlfb: allow reallocating the
+framebuffer"), dlfb_ops_set_par() calls dlfb_realloc_framebuffer(), whose
+comment says "Assumes &info->lock held by caller". The fbdev core holds
+info->lock when it calls ->fb_set_par(), for example for
+FBIOPUT_VSCREENINFO.
 
-The ep0 block ran under the lock until commit 5e23e90f3388 ("USB:
-pxa27x_udc: Fix deadlocks on request queueing"). That commit released
-the lock before it to avoid a deadlock when a completion handler queues
-a new request, and noted that ep0 still needed a proper fix. req_done()
-can already drop the lock around the completion when it gets the flags,
-as nuke() and handle_ep() use it.
+The edid attribute has mode 0666. Two writes to it at the same time go
+through dlfb_setup_modes() one after the other, but then call
+dlfb_ops_set_par() at the same time. dlfb_setup_modes() refuses to run
+while the device is open, but a process can open /dev/fbN after that
+check and race FBIOPUT_VSCREENINFO with the write in the same way. Either
+way dlfb_realloc_framebuffer() runs twice at once. Both runs can queue
+the same old buffer on dlfb->deferred_free, which is then vfree()d twice
+when the device goes away, and the unlocked list_add() can corrupt that
+list. The stores to info->screen_buffer and info->fix.smem_len can also
+interleave, so the green screen fill in dlfb_ops_set_par() and later
+writes to /dev/fbN can use the length of one buffer with the other,
+smaller one.
 
-Keep ep->lock held for the ep0 block and pass &flags to the completion
-helpers, so the lock is still released while the gadget's completion
-runs. A 2017 RFC took the lock in the same way for the OUT data stage.
+Take info->lock around dlfb_ops_set_par() in edid_store(), as the fbdev
+core does.
 
 The missing lock was found by a static check that turns the locking rule
 in a function's comment into a Clang context-analysis requirement on its
-callers.
+callers. The sashiko review of an earlier udlfb fix also points it out.
 
-Link: https://lore.kernel.org/all/7670be97-1199-3c5c-8959-4b982d0fb9cf@tul.cz/
-Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
+Link: https://lore.kernel.org/all/20260912212923.016901F000FF@smtp.kernel.org/
+Fixes: 7433914efd58 ("udlfb: allow reallocating the framebuffer")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
@@ -148,53 +150,23 @@ Notes:
     allmodconfig). Not runtime-tested; I do not have this hardware, and I
     have not observed the race myself.
 
- drivers/usb/gadget/udc/pxa27x_udc.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ drivers/video/fbdev/udlfb.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/usb/gadget/udc/pxa27x_udc.c b/drivers/usb/gadget/udc/pxa27x_udc.c
-index df5cca43afbe..d20ccbe332d7 100644
---- a/drivers/usb/gadget/udc/pxa27x_udc.c
-+++ b/drivers/usb/gadget/udc/pxa27x_udc.c
-@@ -1102,13 +1102,12 @@ static int pxa_ep_queue(struct usb_ep *_ep, struct usb_request *_req,
- 	_req->actual = 0;
+diff --git a/drivers/video/fbdev/udlfb.c b/drivers/video/fbdev/udlfb.c
+index 8b7b4bdac4fb..521a8392df82 100644
+--- a/drivers/video/fbdev/udlfb.c
++++ b/drivers/video/fbdev/udlfb.c
+@@ -1496,7 +1496,9 @@ static ssize_t edid_store(
+ 	if (!dlfb->edid || memcmp(src, dlfb->edid, src_size))
+ 		return -EINVAL;
  
- 	ep_add_request(ep, req);
--	spin_unlock_irqrestore(&ep->lock, flags);
++	mutex_lock(&fb_info->lock);
+ 	ret = dlfb_ops_set_par(fb_info);
++	mutex_unlock(&fb_info->lock);
+ 	if (ret)
+ 		return ret;
  
- 	if (is_ep0(ep)) {
- 		switch (dev->ep0state) {
- 		case WAIT_ACK_SET_CONF_INTERF:
- 			if (length == 0) {
--				ep_end_in_req(ep, req, NULL);
-+				ep_end_in_req(ep, req, &flags);
- 			} else {
- 				ep_err(ep, "got a request of %d bytes while"
- 					"in state WAIT_ACK_SET_CONF_INTERF\n",
-@@ -1121,12 +1120,12 @@ static int pxa_ep_queue(struct usb_ep *_ep, struct usb_request *_req,
- 		case IN_DATA_STAGE:
- 			if (!ep_is_full(ep))
- 				if (write_ep0_fifo(ep, req))
--					ep0_end_in_req(ep, req, NULL);
-+					ep0_end_in_req(ep, req, &flags);
- 			break;
- 		case OUT_DATA_STAGE:
- 			if ((length == 0) || !epout_has_pkt(ep))
- 				if (read_ep0_fifo(ep, req))
--					ep0_end_out_req(ep, req, NULL);
-+					ep0_end_out_req(ep, req, &flags);
- 			break;
- 		default:
- 			ep_err(ep, "odd state %s to send me a request\n",
-@@ -1135,7 +1134,9 @@ static int pxa_ep_queue(struct usb_ep *_ep, struct usb_request *_req,
- 			rc = -EL2HLT;
- 			break;
- 		}
-+		spin_unlock_irqrestore(&ep->lock, flags);
- 	} else {
-+		spin_unlock_irqrestore(&ep->lock, flags);
- 		if (!recursion_detected)
- 			handle_ep(ep);
- 	}
 -- 
 2.25.1
 
