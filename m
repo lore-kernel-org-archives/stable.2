@@ -1,66 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381083;
-	b=VM0OdoUnYdGUtb/Ak1InA2JnqjlhMiKjaCl7BESTwktL6UrxIdYl6dISD9tLn+V1ObfA
-	 oBFlG1lA2kE0cKcozXc2UbG5as8smXE7gZTOTVvnJmfuJu3DRbHacoGDHGTAHlLjqtzMW
-	 km5MqD2/MC3Wx10reTMrl7uKTdqjDJ4Xs2fXy2zu1GppK5mu76sOOTbVm7Q7QYodsc4UK
-	 1LFZiXKssDYf39xfEXvOwA8EEeMEwyBKYccbXDoOIu5sNnQt3ka19GTltsmbCR2QWWAGq
-	 ozxRGJrHYrVDEDdCOl9uGXwmai/CIi3aXpHCDGnUnQ3d4gESFG9n3DpVew3BXgft59g==
+	t=1796381084;
+	b=ob2yEFVtwhT1sfk26y0Q89ARfI2EIeyr3MG49RQy5WQYYMuGkJlvDAjWCXfqmz229BFw
+	 wNGg5/74f5u7PjqCgMSeK/QZFSfl+MzaOlpMxk7dC1WXFYrx6eoIFP5hE1piPDpIZFGox
+	 nQeLmEXLn99S16RnYDjSKW1PSV7bqUtdidIgfBCegtDUbJJRnS2ogzvIGu99MDZUxci+1
+	 yeC6EsqFieyGDNuVb8kYEu24CxB5K6UjsXgVKOjzYjLBmPqzbR4GNP1NEjBvSJA5G89jP
+	 sl0Z9cRmdfZjYo6g0Zq4VMkildgolQ/Jx/Sz2roma6zGMsdFPEA+fJ/YAiE9SA2bEXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381083;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7/7YwYqMG69PBAG5vt3gqTlyCW+sEhVtOziu6qiay6s=;
-	b=w48FWLf0cCQY3aGuj878DgJicoIBmRIPP/jiGw9MuFp2K78mFYrJaBpWsg3YXsPEoLFw
-	 +0eydbb5M435gzCrPVPxb52MO/BO350MBdrosobmyuFmXfIuMOnxZ7u7iQHUmqylTOq0E
-	 yWtPVSkCPUcQEsI2G2dgk5rl64Lo4M91CjupXv5qmNZnQ3bNunf9Derg4bA+DUncTnlLt
-	 EI8SnnDn9WcqfcLrOfmhhXW8QDxzVsrrBYs2ps1vnrzkmFRkvOmbIuQy0EBmot0cs3v3v
-	 ppecUd6r54xc3RQ4QdpGGu9NAXdpYWy96GHETd19t63dlzMxNRgJA+vwzP5/pyfRIyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381084;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Wb4/bDe9xHxKXFQnePwYlbezFKQ8OAN0aT4uH4zNGGU=;
+	b=H+aR84MY8GDfEhNebqjA3IR7fATocOl/H63SPt7/ULdJS/4nr4+oA6hcHf++QJ3q5qvY
+	 poVSfKg0OEewgcJxmcH5BRxR04gEGGcqleWMSu3/IOkDXPtLhvqzch7W3VO1y9Eqnsc4Q
+	 ftt0BL+omNUGziNzzNDVjNxMisKSAhQ24WcuN4ktJtX6d4pdV+mz3Mfn4uGTJy14+D2G7
+	 CHU5i7ONKlyIfK5BmjNtEmzRXBI1u1xFfvS6aUrRo5Y8GMnO7qATq8AnfSsiuiFEvusU0
+	 tla+z2EJZXKqvuLGPXcXpMwNc4gLvYyVauR5Z2S3iyblGz6mbbSYdcJH8QZCnX1lOMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UE16Q7E3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.95.204
+Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 610E3606A32D;
-	Fri,  4 Dec 2026 10:44:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UE16Q7E3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3EB91F000C2;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D06606A322;
 	Fri,  4 Dec 2026 10:44:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381083;
-	bh=7/7YwYqMG69PBAG5vt3gqTlyCW+sEhVtOziu6qiay6s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UE16Q7E3CA+Pd7bjXpyfH6JI+Mltf+3sR6jQAX+DIeJgPVzuiC1kDxuhp2B70PEi5
-	 ufctDDh+ww9TyRq9lBAOLVgbZ0XFmjzZJYxTInNSuDJtiG1/d7iYkyRbXVga+sheLG
-	 vRr4miZYJdw23HdMnNne/GqqFuTan3bDQ+dnaDOQ=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Noah Weinberger <NoahWeinberger2003@proton.me>,
-	Tal Zussman <tz2294@columbia.edu>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Peter Xu <peterx@redhat.com>,
-	Vlastimil Babka <vbabka@kernel.org>
-Subject: [PATCH 7.3 551/742] mm/vma: undo userfaultfd unmap preparation when unmapping fails
-Date: Fri,  4 Dec 2026 19:06:55 +0900
-Message-ID: <20261204100649.792539601@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
-References: <20261204100635.034361255@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4D06606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
+	by mailout1.hostsharing.net (Postfix) with ESMTPS id 82DD13B8;
+	Fri, 04 Dec 2026 11:44:35 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 70A5B600E47F; Fri,  4 Dec 2026 11:44:35 +0100 (CET)
+Date: Fri, 4 Dec 2026 11:44:35 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: "Ziyou Wang (Lenovo)" <ziyou.dev@foxmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org, Brett Creeley <brett.creeley@amd.com>
+Subject: Re: [PATCH v2] PCI/DPC: Increase recovery timeout to 60 seconds
+Message-ID: <axKZk6YJzi-gvlIR@wunner.de>
+References: <20261106082612.1840817-1-ziyou.dev@foxmail.com>
+ <tencent_BB887B4DB8D2131AF5026893E0FE567D6D05@qq.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,205 +59,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <tencent_BB887B4DB8D2131AF5026893E0FE567D6D05@qq.com>
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+[cc += Brett]
 
-------------------
+On Fri, Nov 06, 2026 at 04:56:55PM +0800, Ziyou Wang (Lenovo) wrote:
+> +++ b/drivers/pci/pci.c
+> @@ -80,7 +80,6 @@ struct pci_pme_device {
+>   * limit, but 60 sec ought to be enough for any device to become
+>   * responsive.
+>   */
+> -#define PCIE_RESET_READY_POLL_MS 60000 /* msec */
 
-From: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Please delete the code comment above the #define (since you're
+moving it to drivers/pci/pci.h).
 
-commit f987d9f38a46216d45326b7a61c619c574b45837 upstream.
+> +++ b/drivers/pci/pcie/dpc.c
+> @@ -116,12 +116,13 @@ bool pci_dpc_recovered(struct pci_dev *pdev)
+>  		return false;
+>  
+>  	/*
+> -	 * Need a timeout in case DPC never completes due to failure of
+> -	 * dpc_wait_rp_inactive().  The spec doesn't mandate a time limit,
+> -	 * but reports indicate that DPC completes within 4 seconds.
+> +	 * Wait for DPC recovery completion.  Use PCIE_RESET_READY_POLL_MS
+> +	 * (60s) to match pci_dev_wait() timeout.  Some devices need >5 seconds
+> +	 * to recover after DPC containment.  The 4 second timeout is too short.
+>  	 */
 
-vms_gather_munmap_vmas() collects VMAs to unmap and calls
-userfaultfd_unmap_prep() for each of these VMAs. This takes a reference
-to the userfaultfd context, raises ctx->mmap_changing and queues an
-UFFD_EVENT_UNMAP on the caller's list.
+After this patch is applied, nobody will understand "The 4 second
+timeout is too short" unless they dig around in the git history.
 
-If gathering fails half way, e.g. because one of the VMAs is sealed, or
-the operation fails after the VMAs were gathered, the original mappings
-stay intact but the queued events remain on the list.
+The "(60s)" is problematic because it needs to be updated whenever
+PCIE_RESET_READY_POLL_MS changes.
 
-Depending on the caller they are either delivered although nothing was
-unmapped (munmap(), mremap(), mmap(MAP_FIXED)), or silently dropped
-(brk()). In the latter case the userfaultfd context and the mm_struct it
-pins are leaked and mmap_changing is never lowered, so UFFDIO_COPY,
-UFFDIO_ZEROPAGE and all other ioctls that check mmap_changing fail with
--EAGAIN forever.
+pci_dev_wait() doesn't use PCIE_RESET_READY_POLL_MS.
+pci_bridge_wait_for_secondary_bus() does.
 
-With mseal() this is trivially triggered by an unprivileged process.
+How about a one line change à la:
 
-Collect the events in do_vmi_align_munmap() on a local list and splice
-it to the caller's list only when the unmap completes, because mremap()
-may already have events for earlier unmaps on that list.
+> -	 * but reports indicate that DPC completes within 4 seconds.
+> +	 * so use the same timeout as pci_bridge_wait_for_secondary_bus().
 
-Drop the pending events with a new userfaultfd_unmap_abort() helper when
-do_vmi_align_munmap() or __mmap_setup() fail.
+Thanks,
 
-Link: https://lore.kernel.org/20261101-uffd-unmap-abort-v1-1-1588d7a7c61a@kernel.org
-Fixes: 65ac132027a8 ("userfaultfd: fix regression in userfaultfd_unmap_prep()")
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Noah Weinberger <NoahWeinberger2003@proton.me>
-Reviewed-by: Tal Zussman <tz2294@columbia.edu>
-Tested-by: Tal Zussman <tz2294@columbia.edu>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- include/linux/userfaultfd_k.h     |    5 +++++
- mm/userfaultfd.c                  |   19 +++++++++++++++++++
- mm/vma.c                          |   28 +++++++++++++++++++++++-----
- tools/testing/vma/include/stubs.h |    4 ++++
- 4 files changed, 51 insertions(+), 5 deletions(-)
-
---- a/include/linux/userfaultfd_k.h
-+++ b/include/linux/userfaultfd_k.h
-@@ -278,6 +278,7 @@ extern int userfaultfd_unmap_prep(struct
- 		unsigned long start, unsigned long end, struct list_head *uf);
- extern void userfaultfd_unmap_complete(struct mm_struct *mm,
- 				       struct list_head *uf);
-+void userfaultfd_unmap_abort(struct list_head *uf);
- extern bool userfaultfd_wp_unpopulated(struct vm_area_struct *vma);
- extern bool userfaultfd_wp_async(struct vm_area_struct *vma);
- extern bool userfaultfd_rwp_async(struct vm_area_struct *vma);
-@@ -444,6 +445,10 @@ static inline void userfaultfd_unmap_com
- {
- }
- 
-+static inline void userfaultfd_unmap_abort(struct list_head *uf)
-+{
-+}
-+
- static inline bool uffd_disable_fault_around(struct vm_area_struct *vma)
- {
- 	return false;
---- a/mm/userfaultfd.c
-+++ b/mm/userfaultfd.c
-@@ -3320,6 +3320,25 @@ void userfaultfd_unmap_complete(struct m
- 	}
- }
- 
-+void userfaultfd_unmap_abort(struct list_head *uf)
-+{
-+	struct userfaultfd_unmap_ctx *unmap_ctx, *n;
-+
-+	if (!uf)
-+		return;
-+
-+	list_for_each_entry_safe(unmap_ctx, n, uf, list) {
-+		struct userfaultfd_ctx *ctx = unmap_ctx->ctx;
-+
-+		atomic_dec(&ctx->mmap_changing);
-+		VM_WARN_ON_ONCE(atomic_read(&ctx->mmap_changing) < 0);
-+		userfaultfd_ctx_put(ctx);
-+
-+		list_del(&unmap_ctx->list);
-+		kfree(unmap_ctx);
-+	}
-+}
-+
- static int userfaultfd_release(struct inode *inode, struct file *file)
- {
- 	struct userfaultfd_ctx *ctx = file->private_data;
---- a/mm/vma.c
-+++ b/mm/vma.c
-@@ -1698,9 +1698,18 @@ int do_vmi_align_munmap(struct vma_itera
- 	mt_init_flags(&mt_detach, vmi->mas.tree->ma_flags & MT_FLAGS_LOCK_MASK);
- 	mt_on_stack(mt_detach);
- 	struct vma_munmap_struct vms;
-+	struct list_head *uf_unmaps;
-+	LIST_HEAD(uf_new_unmaps);
- 	int error;
- 
--	init_vma_munmap(&vms, vmi, vma, start, end, uf, unlock);
-+	/*
-+	 * @uf may already hold events of earlier successful unmaps, e.g. in
-+	 * mremap().
-+	 * Collect new events on a separate list so they can be dropped if this
-+	 * unmap fails, and splice them into @uf on success.
-+	 */
-+	uf_unmaps = uf ? &uf_new_unmaps : NULL;
-+	init_vma_munmap(&vms, vmi, vma, start, end, uf_unmaps, unlock);
- 	error = vms_gather_munmap_vmas(&vms, &mas_detach);
- 	if (error)
- 		goto gather_failed;
-@@ -1710,12 +1719,15 @@ int do_vmi_align_munmap(struct vma_itera
- 		goto clear_tree_failed;
- 
- 	/* Point of no return */
-+	if (uf)
-+		list_splice_tail(&uf_new_unmaps, uf);
- 	vms_complete_munmap_vmas(&vms, &mas_detach);
- 	return 0;
- 
- clear_tree_failed:
- 	reattach_vmas(&mas_detach);
- gather_failed:
-+	userfaultfd_unmap_abort(&uf_new_unmaps);
- 	validate_mm(mm);
- 	return error;
- }
-@@ -2607,7 +2619,7 @@ static int __mmap_setup(struct mmap_stat
- 		if (error) {
- 			/* On error VMAs will already have been reattached. */
- 			vms->nr_pages = 0;
--			return error;
-+			goto abort_unmaps;
- 		}
- 
- 		map->next = vms->next;
-@@ -2617,8 +2629,10 @@ static int __mmap_setup(struct mmap_stat
- 	}
- 
- 	/* Check against address space limit. */
--	if (!may_expand_vm(map->mm, &map->vma_flags, map->pglen - vms->nr_pages))
--		return -ENOMEM;
-+	if (!may_expand_vm(map->mm, &map->vma_flags, map->pglen - vms->nr_pages)) {
-+		error = -ENOMEM;
-+		goto abort_unmaps;
-+	}
- 
- 	/* Private writable mapping: check memory availability. */
- 	if (accountable_mapping(map)) {
-@@ -2628,7 +2642,7 @@ static int __mmap_setup(struct mmap_stat
- 		if (uncharged) {
- 			error = security_vm_enough_memory_mm(map->mm, uncharged);
- 			if (error)
--				return error;
-+				goto abort_unmaps;
- 		}
- 
- 		/* Our new mapping owns the entire charge now. */
-@@ -2647,6 +2661,10 @@ static int __mmap_setup(struct mmap_stat
- 
- 	set_desc_from_map(desc, map);
- 	return 0;
-+
-+abort_unmaps:
-+	userfaultfd_unmap_abort(uf);
-+	return error;
- }
- 
- 
---- a/tools/testing/vma/include/stubs.h
-+++ b/tools/testing/vma/include/stubs.h
-@@ -148,6 +148,10 @@ static inline int userfaultfd_unmap_prep
- 	return 0;
- }
- 
-+static inline void userfaultfd_unmap_abort(struct list_head *uf)
-+{
-+}
-+
- static inline void mmap_write_downgrade(struct mm_struct *mm)
- {
- }
-
-
+Lukas
