@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.101.131.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400536;
-	b=Xh1kUsfxato9/ceSFnEjTBHVCOFChoVWy8eRGMU1aezHmrZ9JxDmco7BZcOb4CEl4jcg
-	 Gb0X9hOwQltt0oF2/jYHe94cfpiG9/wHlfhsc1y/0Pb+gyyr2wF9J9Z2+ZzYFDC8RW21k
-	 KI6JXsvzCKHuqIVaTaiezylfgrVAw8CWpCssndaCOULHCv5wkgHRvRn8+kb67eb27RELu
-	 tIYaB8MEQe2BxncLPAfhClTVi0K5nkrLPaeAE9O4e4xTN8zT64uuJZeOcTAxB0aKk1UnR
-	 KgdcNLBM0AkN0AVTO3rVlJIHFJisFf+qUU0LuMD3mf9NsCwvhSse2xQ4a+3TIVuCiLg==
+	t=1796400610;
+	b=rKDk1G4nuntVU3eOzbVJCTb1j7n6knXjn4hub/tiz/APHiDIk3b6xulztNzkUGPcQf/g
+	 sQBmXOV+1VigUVH4HuCtzmg/2TZhQjgTL9hOk79LBNwm4wRNH6iLS+UVs9M2G2MAzDWEO
+	 ym6d6wIiHx6yPsDq7BVj8acNVCO/rpP3KfPYKU11VP0f7Cval9dPGGsj6JAkDtBA+ptbs
+	 rXvkCZLLBIodGVnGNxKw+8UknC65+f/ynU4VnhTFL7LqGLmK43EvkRVwEBYjPIur5PKLc
+	 bfWoVBkTnyJE8QN0I2/oINFF0op99nPvTJiuyYvlhnMfr8wIUXoK+l0lOxVlBcJYnxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400536;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=uzpgyWcuVHQBRxnTsoUUHv4yzz/osgwQqsTZMpQeh6k=;
-	b=leZ9a7oAROK5fRiqn8sF19+KM9MOYEdU/i7Lv1UcbxdykTYFwHQDKHQraQU6Lq1wMeaT
-	 kqdajG4O8bsY3hdss0blPPald+e4mIf7G83yCKguDKZUBia/apom9rdrLa4lVx/wO6qDz
-	 /VxoYRn6iP8NPSj+vi0CGg6PKioXyUQABl8amXOVYj9duuwT6DqMmt2ZGtYcPHqNCfhFp
-	 SkeYd28oKe1/bDkuwZZuvM7YpcA8z4ySJMqJfaoHCA2UIqxFCUY8lZog21wQiRgl3giIy
-	 yAB6dPYmKJawxLp/gPqvPfx02EYiQcsV7WudOsf7d67mjRtDeZTNGrBnzTeK3OVxv7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400610;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=5tcv9vnZBlnlJlD3Tw/C4a1FjhmtSe+6NrovZuLuiQo=;
+	b=fLQGMz2l1G6L+PhzXSH3/9YeEeKOnr2Qts4h1KbfzU8Yi8Hw16Mp5yNajTVVCmI1uKYS
+	 Nf2hTwEPq5BItWcaG6bKVcDNLUjommbV/GQzurrq0dd6sz7uzdOwwbe9ORSNaiqd08K0N
+	 6pZow/UN3cOI3qabgG0qQy20F3J7h+Fk79LZyi/kC1fJVxQbbENYpH9c+mfg42zFT6eQl
+	 o+FA3ltVXJGJGCn6bxdhsbmIMeaybXjqjHtj0xIEManeIviNE//4f9rUnPuUVT8uNd215
+	 ZaqdEgWQE8AlpbELqh1ee0SRJshWAxJebWdL8vyFl2fdyqECnyTj4zHMzHJTgG0Xfiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=citrix.com;
-	spf=pass smtp.mailfrom=citrix.com;
-	arc=none smtp.remote-ip=160.101.131.9
-Received: from na1pdmzitismtp02.tibco.com (na1pdmzitismtp02.tibco.com [160.101.131.9])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTluax5H;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC531606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 16:08:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC531606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
-Received: from mewpvdipd1070.citrite.net (unknown [10.113.40.46])
-	by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id E020B8600174;
-	Fri,  4 Dec 2026 11:07:02 -0500 (EST)
-From: Mark Syms <mark.syms@citrix.com>
-To: Andreas Gruenbacher <agruenba@redhat.com>
-Cc: Mark Syms <mark.syms@citrix.com>,
-	gfs2@lists.linux.dev,
-	Christoph Hellwig <hch@lst.de>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] gfs2: Revalidate the cached writeback mapping after a punch
-Date: Fri,  4 Dec 2026 16:08:52 +0000
-Message-ID: <b343c8ea19e798312edda5237e673ae0a6b7d1fa.1796393524.git.mark.syms@citrix.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <cover.1796393524.git.mark.syms@citrix.com>
-References: <20261202155751.690482-1-mark.syms@citrix.com> <cover.1796393524.git.mark.syms@citrix.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7843F606A335;
+	Fri,  4 Dec 2026 16:10:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTluax5H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 274E41F000C2;
+	Fri,  4 Dec 2026 16:10:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796400610;
+	bh=5tcv9vnZBlnlJlD3Tw/C4a1FjhmtSe+6NrovZuLuiQo=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=KTluax5H2nmfIqps8/v9zjJrC7zk7V/8wcXp9OhADrXKAC8Dgyr1hGYlqdybWVctu
+	 Xw6C2UVljE4iqo3fKRina6bqfP9vGodoCwt0MDOWELa8AifXrSIIo1JHM8oOqzCarl
+	 do6CaCJEV/pprV+pYaaHTMotGEiR3KmJr88v4NaC0gNABHbO9P+Sk2YbyFfZJZKJQ4
+	 4J4kP+LVwWbnHrQJv1f+XEkdhHmu6TFQL4iO7TYWwvBa7brvP5kchWZXIWK399yjQK
+	 Dzo3T7ri8p0nn5wJyLFuvmZMMbRmPMotYm4c68XSe4i/hDefiIXeDVl2LRXQ0xWeR0
+	 8Ju2BuuhnD6MA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9B23808236;
+	Fri,  4 Dec 2026 16:10:10 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,163 +54,46 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v2] Bluetooth: hci_conn: Don't leak hci_conn when
+ dequeuing
+ its create command
+From: patchwork-bot+bluetooth@kernel.org
+Message-Id: 
+ <179640060865.1250723.9288427602692734170.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 16:10:08 +0000
+References: <20261201065927.1189739-1-zhouer@gmail.com>
+In-Reply-To: <20261201065927.1189739-1-zhouer@gmail.com>
+To: Enjan Chou <zhouer@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org, marcel@holtmann.org,
+ luiz.dentz@gmail.com, oss@fourdim.xyz, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
 
-gfs2_writeback_range() keeps using the mapping cached in wpc->iomap
-for every folio it covers, but punch_hole() can free blocks inside
-that mapping while writeback is still walking the file.
+Hello:
 
-This happens on an ordinary buffered write. gfs2_file_buffered_write()
-runs with page faults disabled, so a source page that is not resident
-makes the write come up short, and gfs2_iomap_end() punches the
-unwritten blocks it had just allocated. The retry allocates new
-blocks, but writeback writes the retried folios to the freed ones
-through the stale mapping. The new blocks are never written and keep
-whatever they held before, exposing another file's data. On a
-cluster the freed blocks may already belong to another node.
+This patch was applied to bluetooth/bluetooth-next.git (master)
+by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-Found in XenServer, where suspend images on GFS2 picked up other
-guests' memory. A reproducer that writes 512 KiB extents from a buffer
-whose tail is repeatedly dropped with MADV_DONTNEED, with
-sync_file_range() running alongside, corrupted 11 blocks in 20 rounds
-before this change and none after.
+On Tue,  1 Dec 2026 01:59:27 -0500 you wrote:
+> When hci_cancel_connect_sync() dequeues a create connection command,
+> hci_abort_conn() returns without queuing abort_conn_sync(). Nothing else
+> cleans up the hci_conn, so it is left behind with abort_reason set and
+> can no longer be aborted.
+> 
+> If an LE connection made through L2CAP is left like this, the next
+> create command for it connects in the controller, but
+> hci_conn_set_handle() refuses the handle because abort_reason is set.
+> The hci_conn then stays in BT_CONNECT and blocks all other LE connection
+> attempts until the adapter is powered off.
+> 
+> [...]
 
-Count block allocations and deallocations per inode.  In writeback,
-treat a mapping as valid only while the count is unchanged.
+Here is the summary with links:
+  - [v2] Bluetooth: hci_conn: Don't leak hci_conn when dequeuing its create command
+    https://git.kernel.org/bluetooth/bluetooth-next/c/2e9a9a7bfe4f
 
-Fixes: 2164f9b91869 ("gfs2: use iomap for buffered I/O in ordered and writeback mode")
-Cc: Christoph Hellwig <hch@lst.de>
-Cc: stable@vger.kernel.org
-Co-developed-by: Andreas Gruenbacher <agruenba@redhat.com>
-Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
-Signed-off-by: Mark Syms <mark.syms@citrix.com>
----
- fs/gfs2/bmap.c   | 35 +++++++++++++++++++++++++++++++++--
- fs/gfs2/incore.h |  1 +
- fs/gfs2/super.c  |  1 +
- 3 files changed, 35 insertions(+), 2 deletions(-)
-
-diff --git a/fs/gfs2/bmap.c b/fs/gfs2/bmap.c
-index bb9cd9ef8329..087362bc76c5 100644
---- a/fs/gfs2/bmap.c
-+++ b/fs/gfs2/bmap.c
-@@ -88,6 +88,20 @@ static int gfs2_unstuffer_folio(struct gfs2_inode *ip, struct buffer_head *dibh,
- 	return 0;
- }
- 
-+/* Callers hold i_rw_mutex for write; gfs2_iomap_valid() reads locklessly. */
-+static u64 gfs2_update_mapping_seq(struct gfs2_inode *ip)
-+{
-+	u64 seq = ip->i_mapping_seq + 1;
-+
-+	WRITE_ONCE(ip->i_mapping_seq, seq);
-+	return seq;
-+}
-+
-+static bool gfs2_iomap_valid(struct inode *inode, const struct iomap *iomap)
-+{
-+	return iomap->validity_cookie == READ_ONCE(GFS2_I(inode)->i_mapping_seq);
-+}
-+
- static int __gfs2_unstuff_inode(struct gfs2_inode *ip, struct folio *folio)
- {
- 	struct inode *inode = &ip->i_inode;
-@@ -167,6 +181,8 @@ int gfs2_unstuff_dinode(struct gfs2_inode *ip)
- 	if (IS_ERR(folio))
- 		goto out;
- 	error = __gfs2_unstuff_inode(ip, folio);
-+	if (!error)
-+		gfs2_update_mapping_seq(ip);
- 	folio_unlock(folio);
- 	folio_put(folio);
- out:
-@@ -780,6 +796,7 @@ static int __gfs2_iomap_alloc(struct inode *inode, struct iomap *iomap,
- 	ip->i_height = mp->mp_fheight;
- 	gfs2_add_inode_blocks(&ip->i_inode, alloced);
- 	gfs2_dinode_out(ip, dibh->b_data);
-+	iomap->validity_cookie = gfs2_update_mapping_seq(ip);
- out:
- 	up_write(&ip->i_rw_mutex);
- 	return ret;
-@@ -862,6 +879,7 @@ static int __gfs2_iomap_get(struct inode *inode, loff_t pos, loff_t length,
- 		return -EINVAL;
- 
- 	down_read(&ip->i_rw_mutex);
-+	iomap->validity_cookie = READ_ONCE(ip->i_mapping_seq);
- 
- 	ret = gfs2_meta_inode_buffer(ip, &dibh);
- 	if (ret)
-@@ -1011,9 +1029,18 @@ static void gfs2_iomap_put_folio(struct inode *inode, loff_t pos,
- 	}
- }
- 
-+/*
-+ * gfs2 holds the inode glock of the affected inode across iomap operations.
-+ * This prevents mappings from being invalidated, so .iomap_valid doesn't need
-+ * to be wired up here.
-+ *
-+ * The one exception is writeback; see gfs2_writeback_range() for that.
-+ */
-+
- const struct iomap_write_ops gfs2_iomap_write_ops = {
- 	.get_folio = gfs2_iomap_get_folio,
- 	.put_folio = gfs2_iomap_put_folio,
-+	/* .iomap_valid = gfs2_iomap_valid, */
- };
- 
- static int gfs2_iomap_begin_write(struct inode *inode, loff_t pos,
-@@ -1627,6 +1654,7 @@ static int sweep_bh_for_rgrps(struct gfs2_inode *ip, struct gfs2_holder *rd_gh,
- 			gfs2_trans_add_meta(gl, dibh);
- 			gfs2_dinode_out(ip, dibh->b_data);
- 			brelse(dibh);
-+			gfs2_update_mapping_seq(ip);
- 			up_write(&ip->i_rw_mutex);
- 			gfs2_trans_end(sdp);
- 			buf_in_tr = false;
-@@ -1983,7 +2011,9 @@ static int punch_hole(struct gfs2_inode *ip, u64 offset, u64 length)
- 
- out:
- 	if (btotal) {
--		if (current->journal_info == NULL) {
-+		if (current->journal_info) {
-+			gfs2_update_mapping_seq(ip);
-+		} else {
- 			int ret2;
- 
- 			ret2 = gfs2_trans_begin(sdp, RES_DINODE + RES_STATFS +
-@@ -2523,7 +2553,8 @@ static ssize_t gfs2_writeback_range(struct iomap_writepage_ctx *wpc,
- 		return -EIO;
- 
- 	if (offset < wpc->iomap.offset ||
--	    offset >= wpc->iomap.offset + wpc->iomap.length) {
-+	    offset >= wpc->iomap.offset + wpc->iomap.length ||
-+	    !gfs2_iomap_valid(wpc->inode, &wpc->iomap)) {
- 		int ret;
- 
- 		memset(&wpc->iomap, 0, sizeof(wpc->iomap));
-diff --git a/fs/gfs2/incore.h b/fs/gfs2/incore.h
-index 1ff19f87d3bd..21997b05fdad 100644
---- a/fs/gfs2/incore.h
-+++ b/fs/gfs2/incore.h
-@@ -414,6 +414,7 @@ struct gfs2_inode {
- 	struct gfs2_blkreserv i_res; /* rgrp multi-block reservation */
- 	u64 i_goal;	/* goal block for allocations */
- 	atomic_t i_sizehint;  /* hint of the write size */
-+	u64 i_mapping_seq; /* changes when blocks are allocated or freed */
- 	struct rw_semaphore i_rw_mutex;
- 	struct list_head i_ordered;
- 	__be64 *i_hash_cache;
-diff --git a/fs/gfs2/super.c b/fs/gfs2/super.c
-index c7777b8565a2..70d1fe5d0964 100644
---- a/fs/gfs2/super.c
-+++ b/fs/gfs2/super.c
-@@ -1551,6 +1551,7 @@ static struct inode *gfs2_alloc_inode(struct super_block *sb)
- 	RB_CLEAR_NODE(&ip->i_res.rs_node);
- 	ip->i_diskflags = 0;
- 	ip->i_rahead = 0;
-+	ip->i_mapping_seq = 0;
- 	return &ip->i_inode;
- }
- 
+You are awesome, thank you!
 -- 
-2.56.0
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
