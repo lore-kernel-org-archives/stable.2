@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355593;
-	b=NfuBVroc3dNOj9G2q8IDtUYV3JtMpKvXXpavg993s1XMYnow1UPwYmtJNhJWZPx1c3+x
-	 u67GgSUvAr7RI76XZAkUTSkePgLsHSeeATJ8yCdktdukBGCtrQpJFPdf0LnRuoBWMsMsC
-	 SM9lowGLV+nhfjs201Hnf9O/sCFOZBODYbFPFPmXsPqrOr51N7jcgJkz2AmzMI4+Hwyuj
-	 ctJjimYBYIUqUimq8JqR5gcwdDbbI4QRgt9YoCNentHG2FAuTZwMuaDfcSmKrzFlZvqA0
-	 spGg5Zo/1c8oAgqvUhV408KzPj/FPdMsu0EeB+8mOzDTpwrtmIfgLC11N/Ytj2E8mOg==
+	t=1796355702;
+	b=Eqq/0Ssjfn15Jq3j4L9LWLaECtA15jG3aZQt0brsB+yFEE10iCGggmyZ5CD21vmXisHU
+	 0pnIbEGGY0mLD82PIG/sXaGqiyX+2tLNHI28HRLTIFRUUaDYhn8gynCG6H/aY+k4CCDmN
+	 59bWaz12gB14GK/q9eZjsrLNCna6ZpgI93+HvG5KcyLuw/R6Yf7QnGAo3/y3/8WVbtrw7
+	 RDcaUufhm+icVTMy+qzkAfJr2emYiGo4rJNG2DINRQoN58/1xmduMO9ImclkyJYgCpKeb
+	 mBC3Qnr/gGGL61BSqGxq2g0317psJqEjzVtkTsrEcqqgEsWoz6sk2blDmMi4JU2t5fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355702;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=aVJWOq1NTtehmt/m8Qvhy8XIxV4VpJwI3VHkapc2A7k=;
-	b=xQR56tZpUXSL3twwyQx7i9wkbq7zt7G6SPU3Fkh8hFkQQJZridv7fNJ+WY8eBmM52DCN
-	 uRB1Vwb60L4tkmmhDwD7nsN6IsUgCE5t7Zh3rpdGZBWB5siNlCDisckHaoT00ePrtAK7J
-	 rwmjjV6b6W6fihKikkfayYZW8/q7gsY9FZaKDbmvCmiCZYvdX3buJWnWCWI7GlC2pjlO6
-	 eq9jn0ArKE3Rl5zFqyRFYVlC8kAQYogSizD5dRtD0Er0lkwpKT/1n7kegCxcKnc/yDuvt
-	 dArbTKxfZqGIIQNULf3wmnTgLPEYGzX3iJZNE7UTIdHon1U0tics8L59LTnps7DVykQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=/BcyY5H6E4XSJfARkBlyg+G/qLsXj65+oext6/HQhxc=;
+	b=YetffCExuSduy/wHPg+sTXTIX+JQilEL7SJnnGkeE1YdkK8rwGcOPXWv+sC0/3BmkChZ
+	 enrZDBdaJfzuN3zgSa88hE50mDKJ6TAz0JJuQ4NratuPdSZ3zMbQlj4wWJj2mUIKNIZq7
+	 6juYMO7Ei80QitOY9576UBTA311S6Dahmy9lFKMAFQkZ6IujrXe8nTpCYNLkh7JZtOFnh
+	 DxRZU28sbwYCf06hik5m4/csRVfoGj/zbZJjnWvXzMVjKe5FyGBzJjoRcvZzmQbxkZwbG
+	 gikbWXqkHKd6hKLb74Gewvs35ercyf2yoI433NdQ9gwV6RSbSVVkVNZI+VmXT03s4yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bix+Kt+a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2YViej1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0C5606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:39:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC67E606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:41:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bix+Kt+a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1E481F00897;
-	Fri,  4 Dec 2026 03:39:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2YViej1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AC011F000CE;
+	Fri,  4 Dec 2026 03:41:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796355593;
-	bh=aVJWOq1NTtehmt/m8Qvhy8XIxV4VpJwI3VHkapc2A7k=;
+	s=k20260515; t=1796355702;
+	bh=/BcyY5H6E4XSJfARkBlyg+G/qLsXj65+oext6/HQhxc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bix+Kt+afjoElx9kXCxmcxwCPAjsQli79cpmm+5XhTqJ1JEPjAgBnMZJ7YYWkUFOp
-	 lpKKpNj5qZa9rILrvXgTCMhgdSMTTIMNVBr69TVXa36PfAtW2ZLdEVorKgIzZRt+o5
-	 irHvu7lWASSh792waThl3Fej4E9HDyU3MSoSrESfuAkIOOREDyQg5Qw/+SVqTgJ8z2
-	 IRyWRnxARssxxOWYd243v3LYaE9qEUQqfMo6tsweV8lKS6ONYVnYmZPxeFc6GoC800
-	 3/HpvuYQke/707XuTQfmAGp9xEDi0lcf+vA6Ya4u+tjpq7oERo5M+3ubC9bXDY2jbp
-	 RudkWlRkmlooA==
+	b=m2YViej19H9UXbaZ/JG0gDpP04bE0KEH1cvh6GyuuNc2MCJ/efv6+f41N8bWaE4uV
+	 WFEH6o57Icob4QObWrDwGqo/N22VEPQHmLE4kfl9YaKSCOzeyrk5YF8t2QcBnSUlLW
+	 X3VDdjrR4PtrU/eCwwLlEnxGUYl5/kj75ZiFwa7P/Toy6PtFBO93quNpA/5AUXqsS6
+	 HECyLE1xmdS8hChZP/325z081jlre+0kCESRZxwIdr/aeZvJou6Uyw8ryOJ5wvwLb4
+	 gEPzsrvJEr1CMOw7LeefxZK6hLjmyDyCN9B6EUj8+TTlSJlajCM9m7CR/15IFVMtXr
+	 M7E8e8UtXEixA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>,
-	Dwi Siswanto <me@dw1.io>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+Cc: Filip Balluch <fballuch@redhat.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Alexander Nowlin <alexander.nowlin@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] landlock: Fix layer composition of LANDLOCK_ACCESS_FS_REFER
-Date: Thu,  3 Dec 2026 22:39:51 -0500
-Message-ID: <20261204033945.2454373-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y 1/2] i40e: fix freeing of TX rings on RX allocation failure
+Date: Thu,  3 Dec 2026 22:41:39 -0500
+Message-ID: <20261204034131.2467494-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120247-washcloth-paprika-566b@gregkh>
-References: <2026120247-washcloth-paprika-566b@gregkh>
+In-Reply-To: <2026120212-passivism-scrambled-ac6d@gregkh>
+References: <2026120212-passivism-scrambled-ac6d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,97 +62,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Günther Noack <gnoack3000@gmail.com>
+From: Filip Balluch <fballuch@redhat.com>
 
-[ Upstream commit 0ad8ea7fa7dc0f0d0e45f7ed4933d5433dac4291 ]
+[ Upstream commit 4957f668681a2e1e2dab4731d75a2c53c6017319 ]
 
-In landlock_get_fs_access_mask(), only add the
-LANDLOCK_ACCESS_FS_REFER right if any filesystem access rights are
-handled at all.  This prevents us from accidentally treating
-non-filesystem layers as if they handled LANDLOCK_ACCESS_FS_REFER.
+When ethtool -G is used to change ring buffer sizes while the interface is
+up, i40e_set_ringparam() allocates temporary TX and RX rings. If the RX
+ring allocation fails, the error path at the free_tx label incorrectly
+calls i40e_free_tx_resources(vsi->tx_rings[i]), freeing the live TX rings
+instead of the temporary tx_rings[i].
 
-landlock_get_fs_access_mask() is used when initializing the layer
-masks for doing access right checks, so this bug meant that we
-unintentionally denied "refer" (e.g., link, rename) operations in
-layered cases, where the same operation would have been accepted if
-only either one of the two layers had been enforced.  If the rulesets
-individually allow an operation, the composition of these rulesets
-should also allow it.
+Since the interface is still up, the next TX completion interrupt causes
+i40e_clean_tx_irq() to dereference the freed ring descriptors, resulting in
+a NULL pointer dereference in IRQ context and a kernel panic.
 
-The bug only manifests as soon as one other layer handles filesystem
-access rights.  Otherwise, Landlock filesystem path walk is guarded by
-an early exit for the case that no filesystem-enforcing layer exists.
+This can be reproduced on systems with Intel X710 NICs under memory
+pressure, where the second port's DMA allocation fails after the first port
+succeeds.
 
-Reported-by: Dwi Siswanto <me@dw1.io>
-Closes: https://github.com/landlock-lsm/linux/issues/67
-Closes: https://github.com/landlock-lsm/go-landlock/issues/66
-Fixes: fff69fb03dde ("landlock: Support network rules with TCP bind and connect")
-Cc: stable@vger.kernel.org
-Signed-off-by: Günther Noack <gnoack3000@gmail.com>
-Link: https://patch.msgid.link/20261113-b4-landlock-refer-nonfs-layer-v3-1-02d7e42bcdfd@gmail.com
-Signed-off-by: Mickaël Salaün <mic@digikod.net>
+Fix by freeing the temporary tx_rings[i] in the error path instead of
+the live vsi->tx_rings[i].
+
+Fixes: 74608d17fe29 ("i40e: add support for XDP_TX action")
+Signed-off-by: Filip Balluch <fballuch@redhat.com>
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Link: https://patch.msgid.link/20261113004602.129864-3-anthony.l.nguyen@intel.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: e3916fa03f4d ("i40e: avoid resetting BQL state when freeing temporary Tx rings in set_ringparam")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- security/landlock/errata/abi-4.h | 21 +++++++++++++++++++++
- security/landlock/ruleset.h      | 13 ++++++++++---
- 2 files changed, 31 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/intel/i40e/i40e_ethtool.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/security/landlock/errata/abi-4.h b/security/landlock/errata/abi-4.h
-index c052ee54f89f6..e678a4d79d535 100644
---- a/security/landlock/errata/abi-4.h
-+++ b/security/landlock/errata/abi-4.h
-@@ -13,3 +13,24 @@
-  * protocols to operate without unnecessary restrictions.
-  */
- LANDLOCK_ERRATUM(1)
-+
-+/**
-+ * DOC: erratum_5
-+ *
-+ * Erratum 5: Denial of ``LANDLOCK_ACCESS_FS_REFER`` in layered domains
-+ * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+ *
-+ * This fix addresses an issue where ``LANDLOCK_ACCESS_FS_REFER`` was implicitly
-+ * handled in domain layers that handle no filesystem access rights.
-+ *
-+ * With this fix, a reparenting operation is allowed in a layered Landlock
-+ * domain if and only if each layer, enforced on its own, would allow it.
-+ *
-+ * Impact:
-+ *
-+ * In kernels without this fix, if a domain combined a layer that handles
-+ * filesystem access rights with a layer that doesn't, the resulting layered
-+ * domain would deny all ``LANDLOCK_ACCESS_FS_REFER`` operations, even when the
-+ * filesystem layer granted these operations with a rule.
-+ */
-+LANDLOCK_ERRATUM(5)
-diff --git a/security/landlock/ruleset.h b/security/landlock/ruleset.h
-index e8bd30df56af1..235a31b2f685a 100644
---- a/security/landlock/ruleset.h
-+++ b/security/landlock/ruleset.h
-@@ -282,9 +282,16 @@ static inline access_mask_t
- landlock_get_fs_access_mask(const struct landlock_ruleset *const ruleset,
- 			    const u16 layer_level)
- {
--	/* Handles all initially denied by default access rights. */
--	return ruleset->access_masks[layer_level].fs |
--	       _LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
-+	access_mask_t handled = ruleset->access_masks[layer_level].fs;
-+
-+	/*
-+	 * Handles all initially denied by default access rights, but only for
-+	 * layers handling filesystem accesses.
-+	 */
-+	if (handled)
-+		handled |= _LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
-+
-+	return handled;
- }
- 
- static inline access_mask_t
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
+index 1aed31bc2e8ae..e83601d04dd76 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
+@@ -2249,7 +2249,7 @@ static int i40e_set_ringparam(struct net_device *netdev,
+ 	if (tx_rings) {
+ 		for (i = 0; i < tx_alloc_queue_pairs; i++) {
+ 			if (i40e_active_tx_ring_index(vsi, i))
+-				i40e_free_tx_resources(vsi->tx_rings[i]);
++				i40e_free_tx_resources(&tx_rings[i]);
+ 		}
+ 		kfree(tx_rings);
+ 		tx_rings = NULL;
 -- 
 2.53.0
 
