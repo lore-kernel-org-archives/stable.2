@@ -1,97 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.64.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342213;
-	b=QF9/z3EPZ8AqdkgSrZyDdYi/UsffYihhPQL3EPTo7HQudR7Hh5LIvK3gtUgBaGprahQK
-	 Fzsbj+w2+Zz/YCysMgyLIUzNxqp7nXfk0B48PM/iTcFnVOhZcT7ROcqXi461C19mEMEdI
-	 6EUYczSq+R2xiZke2cTknORLpBTbvfzg4JRVfqnEeyRU+wrlJgoEvwagA3R08o6sxdKNB
-	 ZqFjSqIWF1I8cJD/xNoLKwqQzT5YkWAlRjiEtFG3j+rgdG9meDUVhCn1WG932QSIkOvmp
-	 zssnplZ6lM3C1aWdv1m2pnNunrWsbgjqGcrpNKl2byIx+0QAiqEItvORAaQPSA8lY5A==
+	t=1796342552;
+	b=z+qhmb60vPn3pC+edMUKj0FxwEuoJ6KdS7zgIkBcHv4r5vRo4MgPc98aZGCXqx5A+A96
+	 IGOF0APu5jF/I+Cg6l6EuHW9KTy9eC7OOEZlmWicOfmHhR+SkrDwEJf+hG37I58TYxNZd
+	 sQBJhDI0BNYIn+ORxE0mHDH9FcLPL+mH6WXjY/eRC44HSjF76ujkjVkqAid9qSR87ucg3
+	 EXlnAMYO4Sexdql6VUO+qzdm9Hvg13MryLh/EDCbi7kfFWxw/KvmalKGCQEja79PqagAx
+	 65ZKMAn6Mq78tEbh6gRDvDF1bXPbrn6mJgc+1cysngOPjHsBFK8JkWXa7fIHY0X/Xzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342213;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TFGfRmeoX1/N6wJ3ZW8LxJOo1ISoZ5kJjVjp352VLz0=;
-	b=W2/2WJQt4xehbcUT7Udwe1kAPFIh/TMZehs63Nlwhf4CDwSXSvApmT4YQn3rUSwi+YBW
-	 aonc38XcGvXldOs6nMZ63hC+WaZZ+G8bXGs7u0zOfaw2DLzm5eC+BUwgtJKeQEFst4K+t
-	 Q4Kv0smqiRDihWp7h8uaMe0TkQ50XVUr5+nequ4I2+9R1OE+ViozJLDjueaXurZxHqzdD
-	 SuVFqnfrdQk1ePlj7ad6uQhOnsNh6f7Gzr4FZMnaZ1IT0xUvFyfiJHe7Sid6UnV6F4Jrp
-	 8SIunRAoYVA70zJBA/FMZFqCc8OvtRZymdJ+NVNCJ84LFn9799/q7T5zN+f92dgxFPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342552;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ:X-Apple-Category-Label;
+	bh=ARL1lscOIKWTnsnNiu6yOcTxJ6Q/Iw6zYcJWPoYJmIM=;
+	b=5GKAczcNpnwdVjLK/uh+wfD2nsxQcKK82r8F76tB3Qw6VBzfHJTfkbRGws2jBXKooX4D
+	 0gsYczp2GhEZZao5DeMKR1McAm+6ISSZnPqj8C+4pKXbFl627+ansgWtY8sOJ7UTWOoKx
+	 BH0CL4ubOFRuEQh2COT5lsgZ5ScJozh4GktbxYmEGigYS4QDhTNNzyYx3vHlg30TD1EG4
+	 M+bDH2Dgb5hGJUMn57lPqT9MOtWXMw+Dn65+hnxZnGpgRC0w5FaTo7nNbtkSSUoFIsqRj
+	 tlGp8epxfV/YxBNcpdRTCfPBIWlY+50IunuGjW6nq9WjVB254+n37Lffv0/1SKUi5qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qIww9PdL;
-	arc=none smtp.remote-ip=74.125.224.138
-Received: from mail-yx2-f10.google.com (mail-yx2-f10.google.com [74.125.224.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=NYaQ4Mcm;
+	arc=none smtp.remote-ip=57.103.64.228
+Received: from outbound.pv.icloud.com (pv-2002f-snip4-7.eps.apple.com [57.103.64.228])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA506606A330
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 23:56:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA506606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F535606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 00:02:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F535606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qIww9PdL
-Received: by mail-yx2-f10.google.com with SMTP id 956f58d0204a3-67a5448ee75so53060d50.1
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 15:56:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796342212; x=1796947012; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TFGfRmeoX1/N6wJ3ZW8LxJOo1ISoZ5kJjVjp352VLz0=;
-        b=qIww9PdLQmiulm/gbcSdnsfIWynBotl81xOcJlPqBfjV7567V1ZyIdxdNpTeZpo8ke
-         oFawyjCg6UoMNCUVslIUaDrCv0mU7dyFrXQFyFH/7qFzJui7shUgnYBC38aLE1LSeEHB
-         O71MRAurPzbgchSiAQVccSXNyrMmkgIB4ye1nAIxtgRmFAF2Ue+FZjeS8KUU7QfUesAs
-         WmtlYIWdCKm58l50zWAcddORzXC/1kY3nZyCOkgVia5R9/+kORlst+hpazURCiJlmBeS
-         sM0A66rXDGViAN1KY/rCybPQSkvVLR5bsKGuJKi21qWbuB5oJYSuvuPZpBTzFExhk+yJ
-         OCsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796342212; x=1796947012;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TFGfRmeoX1/N6wJ3ZW8LxJOo1ISoZ5kJjVjp352VLz0=;
-        b=cmCXEo6Wy2kmAJsRwUoeVCAs5Yf5Cggza18l8gSChiIryXqGQN5FSyeXaInusbZ87/
-         Bhu7P0C5be/6U6YD7VIrGT8B0Vd4XKuXLFR0e8Zv3btIrgIoSKhxMeHaA6jVTcpCzn7G
-         sz5FgXPDpicV8qznxSEIkwood1nlKEP7XFWo4sX7j19k5XmFnOSni7O3ws9no6mMOqkv
-         ZezZNAKPfGYY/ejWjQXiq8G6FNIvuL1Pbo02tLSXg3KN36Z1e5r4cEuZUClt/ArH8WVi
-         lnwPQsFXvr8A74Id27JDq5l3MRU6pM0orRkqM2IES4MkNIGvgRXdzF8hD2Dz9H+WjTDN
-         NZNg==
-X-Forwarded-Encrypted: i=1; AL+hErG4e21+lJUokd/dAsukTzomqAjX1RZfDU+hlb9t2Gsjj3qU+rrpvSvxGdqiwi4l+DCXW+ciHCo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9evVjo21lMSFkLJ5LX9a8WLQG+p1gSdWz8ofytZwL+xUb3mbHz
-	syVfFVAe1teHgAbr74hmg+tQkrL/BK3mH5VmdZfN745d/rh1jyx+Tukw
-X-Gm-Gg: AZFdTZcHNj2hqNt2WBmtuJU6d8C46GXzpq0f4QctnWrIqcUb+2t8aAjtN4iJguMi0PL
-	qFTnspgSMcrRhsQ63EIJxf8cXhl9L+8xENXVP8Z/VP0kpt9IZbEWRnOLEAlt9iPDIcwWlGN9qjt
-	5JCSBqx4cWNEH6L4xJs0kFM/V4S80tiXCgKHEKqhCGPNs73U0t9kmAC2oJnP+RIQnDO6KcGbe04
-	ZoS1Zug8Pqb4IiYH+/ADnvsZWoPhxUqyrhjPGw0vkRo62B6Z4LarWO7r8vGz4OhCwyERwIyG2oG
-	qv6KDyIrr17mMPeOCHI3RSKDA41ZOFySTVvLUmKLMM8wpUSN+Y2D4fzSHk5XJXyvmzmVBA1rURj
-	hObOeD3ctHbe/PV6rjVGFLzk1hgiJRxKb+gNNNfbh14xmBjoIpqloimonOsNly0Jku88XAzjrMx
-	mdwTwaPQimaBNo9TvHZIM2R6i5KrmD6Clb7gC0OIstKqDUYe85JEnz7eowOHfryfPJUlcAOZrYV
-	Wt84x/+GlbyV+EdcfwPMeyZGPSugqfeOgjgLqxt5aIjXvtacVBebESdQTsswX4gzAcCkCd0Psab
-	n/e/lZrwCw5OOHViTb5ri4Uj
-X-Received: by 2002:a05:690e:1343:b0:67c:28fa:29b5 with SMTP id 956f58d0204a3-67f6ec67ffamr183195d50.37.1796342211966;
-        Thu, 03 Dec 2026 15:56:51 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:42::])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67efe960420sm361174d50.0.2026.12.03.15.56.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 15:56:51 -0800 (PST)
-From: Leo Martins <loemra.dev@gmail.com>
-To: linux-btrfs@vger.kernel.org,
-	kernel-team@fb.com
-Cc: David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>,
-	Filipe Manana <fdmanana@suse.com>,
-	Josef Bacik <josef@toxicpanda.com>,
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=NYaQ4Mcm
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-100-percent-6 (Postfix) with ESMTPS id AE4871800571;
+	Fri, 04 Dec 2026 00:02:17 +0000 (UTC)
+X-ICL-RepId: 01a23e5b-e00b-7372-8e57-d1982eed3c6e
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796342550; x=1827878550; bh=ARL1lscOIKWTnsnNiu6yOcTxJ6Q/Iw6zYcJWPoYJmIM=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=NYaQ4McmRe7qytvhX6jyV7W7n+hFkbTkrIkMpYDYPr/Iax6VL3cAu3mufL0Ib4Mp51C5fqFoEGNPu2K8bXoXp2q7hb0g7+kDV7KGeDTAbjsmz+EK5OAXg8ywASHCwckA6BtpIxuPwDsLLGl/BY5Rn4VnPNGX1okR8dtjjrcrMAV+JlrsZdxoczdcdPZ8FOs6FBEsAhZQLkSp0iPLDhxfdQu3G/yTFSdnTEjEUt+raZqnYUwxMtGP6sS9AcY7L04qp1KE6l8RZxqm9jniCgoc7vP8RR3v45mlBDTZsVeh503RRqyOuABXaq3ALhYQOo1wgrA1IDafBI0mqg1XogsDbQ==
+Received: from 252-PC-L.device.rit.edu (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-100-percent-6 (Postfix) with ESMTPSA id B848C18005C0;
+	Fri, 04 Dec 2026 00:02:15 +0000 (UTC)
+From: Finn Zeruhn <fzeruhn@icloud.com>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Finn Zeruhn <fzeruhn@icloud.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] btrfs: refuse NOCOW writes after a filesystem error
-Date: Thu,  3 Dec 2026 15:56:46 -0800
-Message-ID: <78b8e7a21ebc02fb5f39c944617e9f33b7a3160e.1796341585.git.loemra.dev@gmail.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <cover.1796341585.git.loemra.dev@gmail.com>
-References: <cover.1796341585.git.loemra.dev@gmail.com>
+Subject: [PATCH] HID: quirks: add ALWAYS_POLL quirk for Pimax P3C headsets
+Date: Thu,  3 Dec 2026 19:01:51 -0500
+Message-ID: <20261204000151.13000-1-fzeruhn@icloud.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,114 +64,112 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: 2M0R0OcU9Bocd_WQZD1f3icfmXoA_kuG
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA5NSBTYWx0ZWRfX9o7jBYhE8wQz
+ 4CAHRGMc1o6zbIjC4t/L5YYojZR2TNHYQ5sGPKPVqukL4FmQ1nY5DreObQ1/Q6j2GinklAa8Mpy
+ rjfbiDmF8wc26RDf+xYD/7kRa4A4K88=
+X-Proofpoint-GUID: 2M0R0OcU9Bocd_WQZD1f3icfmXoA_kuG
+X-Authority-Info-Out: v=2.4 cv=FqWQbGrq c=1 sm=1 tr=0 ts=6b12030c
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=UWokjQvqbcQA:10 a=VkNPw1HP01LnGYTKEx00:22 a=51JdnUhQRHFq8RItG6ly:22
+ a=beLEQGMwZPMEN1sKVEDc:22 a=VwQbUJbxAAAA:8 a=v3ZZPjhaAAAA:8
+ a=rNSSJbFUstGvOrKbeuwA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA5NSBTYWx0ZWRfX5WyrynsOL2SX
+ 7ZNLlmYA9bfuRJ7ji2t3P5VpSsO/czubUo6+EZ2mU7Mlhkn8iLRVvLKSKboVYSxAg2z79yDSUpk
+ mvUm8kWt2pBCDpTVYm4paJpfKjFMM3mfBZ5y3n0t7nVaPrbS44zg1RCylZTooLyci9fKYvptmH/
+ ZHQKZYpui9F2CEnjAFebV0Pw2dTxr3/I112QdnuW8svibHSjFjmS7tSPoA5wsH1viq3AePFHGOw
+ lHR5yONg6o9pu0wjhrv1VghyoJIPdTLx5zTfMKVHBbm8pNJcYFFE3waXTLFglXEmfrs1XyfoCmL
+ ANRUvPBPdHCXiI/NUgx2/klpnNO/qOOd2Ly3LRw9VXRbG0S8/ZKEoet3TZI/AE=
+X-JNJ: AAAAAAABWUWYJ9YbLTfx/PWYZg+gnQ+zbN0Sv0QKjjbNOU71ZiseMb5GjCuu/gM8a544MN
+ Gf8xv3GHOlzBrfE/rrqmX6KEl/GC/QTYtQC4kwydEEk9jUj5oAIJYq0VG8a24F+EeeQI9N
+ aBnoDptaIO9rX7ayjvqDTeh+FMUxGzNhkfFXzPyTJMBqza5s77omZteXNw0jCvGOnVpAjR
+ CoSsHxtAbBGNYl87J8YmqiKFYGl4Eety/kEqO46T7f38PXnYyZHcLagsjGRxmqNGLDx5pf
+ pbP+0BYiZqosBfwSzcD0YYyvTxjto+nMhLWrrli2z4WmCgCuLNKQv0GRaRRoMO7jXqjAOo
+ LshoIj6Ww8S3nhwYNe+kA6Udkhyf7EIcbnG+6Z2K160DppGAK4C7bwVA1J30d9E+G3Ec5O
+ 2wc0RWo9JbDmVEyrzFnyBh1fa7jwMnhlx2om5UjS3G5XN+PJA5DbP422nyzbrcur5srszm
+ ZBAihZt7HBfnrfimDktLN6d1/Si45sMXxjdM74JXZb2qJ0c4hPgi2IarYzQyjtf0Gwi64q
+ 0bJ++lylucT1ooVDaBrsDycl5KsfqvJTxSKC1KOlCa3SSpbMe7LA1IXBvpXyXe0taMi1qT
+ OtA+Vl3JW3ZMwxMQ/D+nfx5j99A1QTbhSqW5KAY7LIvP7fMaT+7t56/yIWbSkSQi8cXEv0
+ ZFfOzLhIucpQiHiC3xTz5kOJi3w0SuAjDigs7PiOfJ7y7muVdVjqRN3Vkvy3behReUClzL
+ PkrX6wKQJJknxRgOFec4mhlCsTbARYp7m2nCWI4nXd1SW676lBLa8HDifUqAbh6GJSHGuy
+ oT1Zt51aruyMqrNXZEjUHAn4QBuNi1RK/gpDhgWKTU3ZtgJyfFwR5V1F8Wamwf5S96uaZy
+ 78M4FOwBr4XdYJDKDbHo2n+DH4xcrp44vc5QxJ3SB/U48u2ipPlIllqJBI90b6HOI9HGwV
+ ETbVoaCq4EwXWI6dauq5f7zrWuuB4ZTZecKUY5vCBMTy9i94I8JvTMSISKq1UvMFuUMCgb
+ qNktmy/7NUA1ImDk5MpnUFoMtSaTHDyKfknpdW/4Ww2IPHHiuiDN8EcseeACWees1SnD1G
+ ikf2UCcFfOumX2WwwWkMzo4zx3YdxR7SGKdnKRo+e8zXuu+n59T4G1G8Arm2voV/SlfHeq
+ qLpfJRiDA1aOLr2fyuSnmQNZTlwu1wKPOML9neNfTkksZPh57CCOzE9r/JtYD0IY7P4TP7
+ iQDuODStoE5g
+X-Apple-Category-Label: MTE1NzgzMjUxMzU6JGNhdGVnb3J5JF9QZXJzb25hbCw=
 
-The first write into a preallocated extent writes its blocks in place,
-with an ordered extent of type BTRFS_ORDERED_PREALLOC. When its data I/O
-finishes, btrfs_finish_one_ordered() still has to mark the range written
-in the subvolume tree and insert the checksums. A fast fsync can log the
-range as written, with the checksums attached to the ordered extent,
-before that.
+The main board of the Pimax Dream Air (34a4:0044) streams an IMU report
+on HID interface 2 at about 496 Hz from power-on. usbhid only polls the
+interrupt IN endpoint while the device is open, so otherwise nothing
+reads it. The firmware's queue fills up, its USB stack soft-detaches,
+and the device re-enumerates every 5.1 s for as long as it is plugged in
+and unused, including after a VR runtime that had it open exits. On the
+desktop this shows up as constant stuttering. dmesg shows the
+disconnects without any error, and the board itself does not reset. The
+Dream Air SE (0042), Crystal Light (0018) and Crystal Super (0040) are
+the same platform and get the same quirk.
 
-If the transaction aborts at that point, the ordered extent fails and
-the subvolume tree still has the range as a prealloc extent, with no
-checksums in the csum tree. The blocks still belong to the file, so
-keeping them out of the free space cache, which protects a logged COW
-write, doesn't help. A later write to the same range waits for the
-failed ordered extent to complete. Then its writeback, or the write
-itself for direct IO, finds the prealloc extent without checksums,
-passes the NOCOW checks and overwrites the logged data in place:
+Set HID_QUIRK_ALWAYS_POLL so that usbhid polls from usbhid_start(). The
+reports are dropped in the kernel while nothing has the device open. On
+a Dream Air with usbhid.quirks=0x34a4:0x0044:0x400 and nothing opening
+the device, there was no disconnect in 10.5 minutes, against 40 in the
+first 4 minutes without it, and the board stayed on the bus across
+multiple starts and stops of a VR runtime. With the quirk built into the
+kernel, the board also stayed on the bus after a replug. The cost is
+about 494 interrupts/s while the headset is plugged in.
 
-  fast fsync            ordered extent completion   later write
+This patch and idea were proposed by ultradev in the Linux VR
+Adventures Discord.
 
-  wait for I/O to X
-  log X as written,
-  with its checksums
-  sync log, return 0
-
-  ------------------- transaction aborts -------------------
-
-                        join fails,
-                        X stays prealloc
-                                                    NOCOW write
-                                                    into X
-
-At the next mount, log replay marks X as written with the logged
-checksums, which no longer match its data, and reads of the fsynced
-range fail checksum verification.
-
-Make can_nocow_file_extent() return -EROFS once the filesystem has an
-error. Writeback then fails the range, as all writeback does after a
-shutdown, and direct IO falls back to COW, so the logged blocks stay
-intact for replay. The later write waits for the failed ordered extent
-to complete, and by then the filesystem has an error: either the
-transaction aborted, or the ordered extent set the error itself because
-a fast fsync logged it.
-
-Refuse NOCOW for every extent type, not only prealloc extents. After an
-abort, the cleanup destroys the aborted transaction's delayed refs, so
-btrfs_cross_ref_exist() can miss a reference that only existed as a
-delayed ref. If a range of a NODATACOW file was cloned in that
-transaction and the clone was fsynced, the log references the shared
-extent, and a NOCOW write to the source would change the data that log
-replay gives the clone, with no checksums to catch it. The cleanup runs
-in another task, and it destroys the delayed refs only after the error
-is set, under locks that btrfs_cross_ref_exist() also takes. So test the
-error after the lookup: if the lookup missed a delayed ref that the
-cleanup destroyed, the test sees the error. A test before the lookup
-could pass just before the cleanup runs.
-
-After an error, ordered extents can't join a transaction and fsync
-fails, so data written back then can't become durable. Writeback fails
-the range rather than falling back to COW, which would only allocate
-and write new extents for data that is dropped anyway. No write that
-was reported as durable is affected.
-
-This depends on "btrfs: fix loss of fsynced data when ordered extent
-completion fails".
-
-Fixes: 487781796d30 ("btrfs: make fast fsyncs wait only for writeback")
-CC: stable@vger.kernel.org # 6.10+
-Signed-off-by: Leo Martins <loemra.dev@gmail.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Finn Zeruhn <fzeruhn@icloud.com>
 ---
- fs/btrfs/inode.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
 
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index c31b96082686..e6e76e3e4171 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -1841,6 +1841,31 @@ static int can_nocow_file_extent(struct btrfs_path *path,
- 	if (ret != 0)
- 		goto out;
+Notes:
+    usbhid.quirks=0x34a4:0x0044:0x400 works around it on current kernels.
+
+ drivers/hid/hid-ids.h    | 6 ++++++
+ drivers/hid/hid-quirks.c | 4 ++++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index f841667078..60148de2e9 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -1242,6 +1242,12 @@
+ #define USB_VENDOR_ID_PI_ENGINEERING	0x05f3
+ #define USB_DEVICE_ID_PI_ENGINEERING_VEC_USB_FOOTPEDAL	0xff
  
-+	/*
-+	 * After a filesystem error, a synced log can reference this extent in
-+	 * a way the trees in memory don't show, and a NOCOW write would change
-+	 * the data that log replay restores. A failed PREALLOC ordered extent
-+	 * that a fast fsync logged leaves the range PREALLOC in memory. If a
-+	 * clone (reflink) shared this extent with another file that was then
-+	 * fsynced, the cleanup of the aborted transaction drops that file's
-+	 * delayed ref.
-+	 *
-+	 * The failed ordered extent makes sure the error is set before it
-+	 * completes, and later writes to its range wait for it to complete.
-+	 * The cleanup runs in another task and sets the error, or has seen it
-+	 * set, before it drops the delayed refs under locks that
-+	 * btrfs_cross_ref_exist() also takes. So test the error after that
-+	 * lookup, not before: if the lookup missed a dropped ref, the error is
-+	 * visible here.
-+	 *
-+	 * Return an error rather than 0: nothing written now can be committed,
-+	 * so writeback fails the range instead of allocating new extents.
-+	 */
-+	if (unlikely(BTRFS_FS_ERROR(root->fs_info))) {
-+		ret = -EROFS;
-+		goto out;
-+	}
++#define USB_VENDOR_ID_PIMAX			0x34a4
++#define USB_DEVICE_ID_PIMAX_CRYSTAL_LIGHT	0x0018
++#define USB_DEVICE_ID_PIMAX_CRYSTAL_SUPER	0x0040
++#define USB_DEVICE_ID_PIMAX_DREAM_AIR_SE	0x0042
++#define USB_DEVICE_ID_PIMAX_DREAM_AIR		0x0044
 +
- 	if (args->free_path) {
- 		/*
- 		 * We don't need the path anymore, plus through the
+ #define USB_VENDOR_ID_PIXART				0x093a
+ #define USB_DEVICE_ID_PIXART_USB_OPTICAL_MOUSE_ID2	0x0137
+ #define USB_DEVICE_ID_PIXART_USB_OPTICAL_MOUSE		0x2510
+diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
+index b4de1a6de2..9edb92ab1d 100644
+--- a/drivers/hid/hid-quirks.c
++++ b/drivers/hid/hid-quirks.c
+@@ -172,6 +172,10 @@ static const struct hid_device_id hid_quirks[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_PENMOUNT, USB_DEVICE_ID_PENMOUNT_1610), HID_QUIRK_NOGET },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_PENMOUNT, USB_DEVICE_ID_PENMOUNT_1640), HID_QUIRK_NOGET },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_PI_ENGINEERING, USB_DEVICE_ID_PI_ENGINEERING_VEC_USB_FOOTPEDAL), HID_QUIRK_HIDINPUT_FORCE },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_PIMAX, USB_DEVICE_ID_PIMAX_CRYSTAL_LIGHT), HID_QUIRK_ALWAYS_POLL },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_PIMAX, USB_DEVICE_ID_PIMAX_CRYSTAL_SUPER), HID_QUIRK_ALWAYS_POLL },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_PIMAX, USB_DEVICE_ID_PIMAX_DREAM_AIR_SE), HID_QUIRK_ALWAYS_POLL },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_PIMAX, USB_DEVICE_ID_PIMAX_DREAM_AIR), HID_QUIRK_ALWAYS_POLL },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_PIXART, USB_DEVICE_ID_PIXART_OPTICAL_TOUCH_SCREEN1), HID_QUIRK_NO_INIT_REPORTS },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_PIXART, USB_DEVICE_ID_PIXART_OPTICAL_TOUCH_SCREEN2), HID_QUIRK_NO_INIT_REPORTS },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_PIXART, USB_DEVICE_ID_PIXART_OPTICAL_TOUCH_SCREEN), HID_QUIRK_NO_INIT_REPORTS },
+
+base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
 -- 
-2.53.1-Meta
+2.43.0
 
