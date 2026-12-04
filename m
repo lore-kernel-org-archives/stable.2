@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385568;
-	b=YRBwD0rO/7rGbWQYV2uPqtJw+G25LOsBro0ABBQjqegxP21y/8/utIJ625m7gDsYViPF
-	 VTxUZTdh3JTdLxuZCFi8P0VkiphnmKUH8hDRydLXB3cUsKImpcP+7sYvBsF3aWZK5D/nB
-	 4stYhLaY3+j4w3XQTzgEodxH9S0VSK58rC37HTk1fkBneHJF45PP3gfGY9CBKqsQSXq39
-	 36yJ9x0Fgi+2rUEkzcintgHgAwov4k5q7fpPkR8P2OkKK9wEz6lFiweyCfBr88BiYFzAw
-	 DQSE5OjDZJyHaPj3jAh5Fvs3MiPpGxpDmnvuiBbQryhIoHBoLYP9c8bs4MT6zaDd7yg==
+	t=1796385570;
+	b=EwcoByTBfbc1nFFpKchGbZi0Pofn23Em3gYJWkyamA1bb25OXDJlHwolpwnGPyQhjBTJ
+	 mlscNauR2Fx25h/vT33uWDnLU1GlXkTf4tzum2oEwCErDh744TP6SXIu3Lz139luFKUGK
+	 H8Xfbv7tzIlwvae858P7CG9jkfsTD093XrMYu7ElzcaP7neK0bqBw6fDkKdm05HuTnkH5
+	 1aqR/3Yf4fuldaDFv7cejtUsJwUwbft1cFrdt5b+Zo3lfgentwVJGsIAzYkT7a0cgJcFO
+	 3zhp3++ZViFCEsY39Ip9L46s9z6ly+gUKx1V2vMVSBBoXWJYB1jJUI/d9pVceaasA8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385570;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1vAGpFTmpNBU/chPLX6lNE3SPKPUI1eI4XU7JHiINSw=;
-	b=tvRivFkxCrILClbPHA7IrVAiyExhhfFT2nBqoEBEzm7sJKXX3OpeZQYVMA/dEc48Rhxp
-	 R8RObE6bbPgNsTRrTZLOZemmtJZ57ULHYTi8HbV3PH7br45ka2o2gqaP8AXX9/yjv3b9R
-	 DntA44K6SLdGk4XoiUIhAdEDCbI9lX5nFCKTIc9+tI3Jp8p+7lIStw/+oe21U2rSKTNWy
-	 me9TBkgAcWepGu+qp9yDjK6j01DQQCnsKoGR3UEuEthgRFL5cxv8t0AzMnBktqnOC2oJ3
-	 WkHAEv3UmMceokuhuWwy1+UjxPB7797xyKybqaTfDlhgFPDZ1S0Yao06YaHWqyK1O1A==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qAHRA928YFjA/dhIzrMGpBgFZk4umPA00rxyXwViUsQ=;
+	b=MQGD46a1dvBQWqOLA9dnD8KumdKcTeYdk4i8uanV1cwTAzCOJyEhdu2Hqb27sglMYlNs
+	 xOuyLxhw5HzayGks+7Qq705j+vAQXsUzUVWZiYNkgf3kBoip9vJhNi+VPKc251k5g+8Gc
+	 oeRARVdjjr1zsQWfLUPX79Dldhp4eut5LZr2umldp9u9O1V6Uc0AW2XzgbUGSXswWNwyR
+	 rriGo2RZlEmVboFXlbyPpb6CMoG+jbdLmCcKZUe4zQ05Fx7c7FQgKp+UHvN2Y/G+4IRPq
+	 tKmLiZQHFMSVE6o61jwYuN+e8NJejbW36dYmASiSIE7+dy5MSrqHYRRojCJAYLLZNzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsLQuIFE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TxZFpjcT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DBEC606A33B
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 11:59:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBB8B606A32C;
+	Fri,  4 Dec 2026 11:59:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsLQuIFE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6C4A1F00936;
-	Fri,  4 Dec 2026 11:59:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385567;
-	bh=1vAGpFTmpNBU/chPLX6lNE3SPKPUI1eI4XU7JHiINSw=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TxZFpjcT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E50A01F00936;
+	Fri,  4 Dec 2026 11:59:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796385570;
+	bh=qAHRA928YFjA/dhIzrMGpBgFZk4umPA00rxyXwViUsQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QsLQuIFESHmbnnK3OTmxzhhugT02wZvsd+If6u0R9a7Q2tDXMN14GpfTM3AzaHYnS
-	 7xerZHADB+xm8BFhSRqPwV4rjxr3oA5U1Z+9J69kawh/tH/ToYqIPYLI/Ca3xhRz1I
-	 Hl0WFryFI66NCNLPF4c+XxNeucatLVMueaqCfmYWcWRE7kW9mdXOcClvpQMaAXLc9U
-	 h8QJEuanEj9XTWbHycGb9luf18Z0Wz6VQr+YyxZ/HRTAfdE4F7G1m0rI/S043NBH74
-	 XsDJ8mS5oLQUC9KTatPhuyTU1pYwjzPjnUtufy8bpZZ9mjfsKHaoUPCJLzv5vAFOVI
-	 ju2RyafiV8zsA==
-From: Sasha Levin <sashal@kernel.org>
+	b=TxZFpjcTIex7206Lx6bnudGf+lOURXwuadPGbhE5SSwOe3xKBKw3jXGOOh3ZxyDz1
+	 6txtdpeu5lbpvD1UpiBY6vJbieWayZMMPJOauFa01CWlUbgcTOCZ1mwEkQoQUr5HYi
+	 pnPSPY6y06kaOU9CK2QURyde0b/Ono6/Rq+s3vps=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
-	Adam Kim <adamkim@microsoft.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] smb: client: fix busy dentry and inode on unmount from late oplock break
-Date: Fri,  4 Dec 2026 06:59:25 -0500
-Message-ID: <20261204115758.2886618-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120248-purely-chill-c526@gregkh>
-References: <2026120248-purely-chill-c526@gregkh>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Cunhao Lu <1579567540@qq.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH 6.6 0587/1167] gpio: rockchip: Fix debounce arithmetic for GPIO v2
+Date: Fri,  4 Dec 2026 19:00:14 +0900
+Message-ID: <20261204100717.340767193@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+References: <20261204100702.047403948@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,137 +63,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit a10ec8dba77799a0460a4b3dfcac040ac452a325 ]
+------------------
 
-During unmount, cifs_kill_sb() flushes cifsoplockd_wq and deferredclose_wq
-before waiting on cifs_sb->outstanding_rreq for in-flight netfs I/O
-requests to finish their cleanup_work in cifs_free_request().
+From: Cunhao Lu <1579567540@qq.com>
 
-While cifs_kill_sb() is waiting on outstanding_rreq, any cifsFileInfo
-referenced by an in-flight request (req->cfile) still has cfile->count >= 1
-and remains on tcon->openFileList. If the SMB server sends a lease or
-oplock break for that file during this window, the demultiplex thread
-(cifsd) finds cfile on tcon->openFileList and calls
-cifs_queue_oplock_break(cfile), which takes a new reference on cfile and
-queues cfile->oplock_break onto cifsoplockd_wq after cifsoplockd_wq was
-already flushed:
+commit 13467fd6998f5da4f5b4f172f1af3d9c48d5de8f upstream.
 
-  Thread 1 (umount)      Thread 2 (cifsd)       Thread 3 (workers)
-  -----------------      ----------------       ------------------
-  cifs_kill_sb()
-  flush(cifsoplockd_wq)
-  flush(deferredclose_wq)
-  wait(outstanding_rreq)
-    [blocks: rreq == 1]
-                         SMB2 Lease Break
-                         finds cfile on list
-                         cifs_queue_oplock_break()
-                           queue(cifsoplockd_wq)
-                           cifsFileInfo_get(cfile)
-                           [cfile->count: 1 -> 2]
-                                                cifs_oplock_break()
-                                                  ihold(inode)
-                                                cifs_free_request()
-                                                  cifsFileInfo_put()
-                                                  [cfile->count: 2 -> 1]
-                                                  dec(outstanding_rreq)
-    [wakes: rreq == 0]
-  flush(serverclose_wq)
-  flush(fileinfo_put_wq)
-  kill_anon_super(sb)
-    -> generic_shutdown_super()
-       BUG: Dentry still in use (1)
-       VFS: Busy inodes after unmount!
+The debounce interval calculations use unsigned long operands. On 32-bit
+systems, the numerator used to calculate the maximum interval overflows
+before division, while multiplying the requested interval by the clock
+rate overflows before it is assigned to a u64. A zero debounce clock rate
+also causes division by zero.
 
-Furthermore, cifs_oplock_break() itself holds the inode via ihold() after
-dropping cfile and may initiate writeback via filemap_fdatawrite(),
-spawning new netfs I/O requests.
+Use 64-bit arithmetic for both calculations and reject a zero clock rate
+before division.
 
-Fix this by counting queued oplock breaks in cifs_sb->outstanding_rreq
-from when cifs_queue_oplock_break() queues the work until
-cifs_oplock_break() finishes, so wait_var_event() in cifs_kill_sb() waits
-for both in-flight I/O requests and any late oplock breaks to complete.
+At 32768 Hz, a 1 us request rounds to zero divider periods. Subtracting
+one then wraps the divider value to ULONG_MAX. Decrement only a nonzero
+rounded period count so that such requests use the smallest divider
+value.
 
-Fixes: 340cea84f691 ("cifs: open files should not hold ref on superblock")
+Fixes: 3bcbd1a85b68 ("gpio/rockchip: support next version gpio controller")
 Cc: stable@vger.kernel.org
-Reported-by: Adam Kim <adamkim@microsoft.com>
-Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ sashal: Adapted to the older outstanding_aio counter instead of outstanding_rreq, and used CIFS_SB(cfile->dentry->d_sb) with a new cifs_sb local in cifs_oplock_break(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
+Link: https://patch.msgid.link/20261023-fix-rockchip-gpio-v2-debounce-v1-1-f1141bd5b58f@qq.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/cifsfs.c | 8 ++++----
- fs/smb/client/file.c   | 3 +++
- fs/smb/client/misc.c   | 6 +++++-
- 3 files changed, 12 insertions(+), 5 deletions(-)
+ drivers/gpio/gpio-rockchip.c |   15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
-index 3e85bd5bc2608..953276516d638 100644
---- a/fs/smb/client/cifsfs.c
-+++ b/fs/smb/client/cifsfs.c
-@@ -300,10 +300,10 @@ static void cifs_kill_sb(struct super_block *sb)
- 		flush_workqueue(deferredclose_wq);
- 
- 		/*
--		 * Wait for all in-flight AIO contexts to finish cleanup so
--		 * that their cifsFileInfo final puts have been queued, then
--		 * drain the workqueues so the dentry refs are dropped before
--		 * kill_anon_super().
-+		 * Wait for all in-flight AIO contexts and oplock breaks to
-+		 * finish cleanup so that their cifsFileInfo final puts have
-+		 * been queued, then drain the workqueues so the dentry refs
-+		 * are dropped before kill_anon_super().
- 		 */
- 		wait_var_event(&cifs_sb->outstanding_aio,
- 			       !atomic_read(&cifs_sb->outstanding_aio));
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 55f33278078d1..4e1c7b3f87fee 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -5245,6 +5245,7 @@ void cifs_oplock_break(struct work_struct *work)
- 	struct cifsFileInfo *cfile = container_of(work, struct cifsFileInfo,
- 						  oplock_break);
- 	struct inode *inode = d_inode(cfile->dentry);
-+	struct cifs_sb_info *cifs_sb = CIFS_SB(inode->i_sb);
- 	struct cifsInodeInfo *cinode = CIFS_I(inode);
- 	struct cifs_tcon *tcon;
- 	struct TCP_Server_Info *server;
-@@ -5338,6 +5339,8 @@ void cifs_oplock_break(struct work_struct *work)
- out:
- 	cifs_done_oplock_break(cinode);
- 	iput(inode);
-+	if (atomic_dec_and_test(&cifs_sb->outstanding_aio))
-+		wake_up_var(&cifs_sb->outstanding_aio);
- }
- 
- /*
-diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
-index 5efcda855c215..929fbd7ecd243 100644
---- a/fs/smb/client/misc.c
-+++ b/fs/smb/client/misc.c
-@@ -634,6 +634,8 @@ void cifs_put_writer(struct cifsInodeInfo *cinode)
-  */
- void cifs_queue_oplock_break(struct cifsFileInfo *cfile)
+--- a/drivers/gpio/gpio-rockchip.c
++++ b/drivers/gpio/gpio-rockchip.c
+@@ -192,20 +192,25 @@ static int rockchip_gpio_set_debounce(st
  {
-+	struct cifs_sb_info *cifs_sb = CIFS_SB(cfile->dentry->d_sb);
-+
- 	/*
- 	 * Bump the handle refcount now while we hold the
- 	 * open_file_lock to enforce the validity of it for the oplock
-@@ -642,8 +644,10 @@ void cifs_queue_oplock_break(struct cifsFileInfo *cfile)
- 	 *
- 	 * Only take a reference if the work is actually queued.
- 	 */
--	if (queue_work(cifsoplockd_wq, &cfile->oplock_break))
-+	if (queue_work(cifsoplockd_wq, &cfile->oplock_break)) {
- 		cifsFileInfo_get(cfile);
-+		atomic_inc(&cifs_sb->outstanding_aio);
-+	}
- }
+ 	struct rockchip_pin_bank *bank = gpiochip_get_data(gc);
+ 	const struct rockchip_gpio_regs	*reg = bank->gpio_regs;
+-	unsigned long flags, div_reg, freq, max_debounce;
++	unsigned long flags, div_reg, freq;
+ 	bool div_debounce_support;
+ 	unsigned int cur_div_reg;
+-	u64 div;
++	u64 div, max_debounce;
  
- void cifs_done_oplock_break(struct cifsInodeInfo *cinode)
--- 
-2.53.0
+ 	if (bank->gpio_type == GPIO_TYPE_V2 && !IS_ERR(bank->db_clk)) {
+ 		div_debounce_support = true;
+ 		freq = clk_get_rate(bank->db_clk);
+-		max_debounce = (GENMASK(23, 0) + 1) * 2 * 1000000 / freq;
++		if (!freq)
++			return -EINVAL;
++
++		div = (u64)(GENMASK(23, 0) + 1) * 2 * USEC_PER_SEC;
++		max_debounce = div64_u64(div, freq);
+ 		if (debounce > max_debounce)
+ 			return -EINVAL;
+ 
+-		div = debounce * freq;
+-		div_reg = DIV_ROUND_CLOSEST_ULL(div, 2 * USEC_PER_SEC) - 1;
++		div = (u64)debounce * freq;
++		div_reg = DIV_ROUND_CLOSEST_ULL(div, 2 * USEC_PER_SEC);
++		div_reg = div_reg ? div_reg - 1 : 0;
+ 	} else {
+ 		div_debounce_support = false;
+ 	}
+
 
