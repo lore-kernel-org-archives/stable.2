@@ -1,58 +1,95 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358061;
-	b=4V71l9fQwdwMfxg5andB7yzQVIcDUruYHaer4qeLJ5djRFjX4BYPO9S1igKl55iYp/FV
-	 rqnET81yl94z5OeLCX29s9bxGTpkFF/x+8yX0ByHm/vZmEUSmxB6fSJN8FxnnXbKsZnth
-	 zeNAFRF/9uXkdIi6aWTe3Dd4/7ePubNz1hiNZfKDCtIdI1+6HbMFe8iEYXswUe3UxU+4F
-	 BLC5gpGD0UDgA28jEiXtiH7YM9d2oc1DCJ3E40h/x01GVEGRRpYv8HYDlRS84Z8bxl9yG
-	 kNeJuGYf+/ntO/73uxebeubhm1om6IaI19G+ds9TtQcHZmFJy7nkc9CYsiaRCc6l0sw==
+	t=1796358077;
+	b=e5avBAqMPd9lmeAlTGWr0XzsZo/cXs2GbXIaVpDeuplW0JbcwJse5OSarb1Ek+TvVBMH
+	 NTZl2K7A1uokFpIQ8T39RuIzxlI/HVL9b0eQmqvow4GGA6FUU+fsCSIjOacn/OBUDbuKH
+	 TXev7xDS+UK6YOuUo6BtU6MBI4aspxCsMbOLxesJubQ0CI9trpu0AOZL+u9l0J/Z96Jzb
+	 OracVqZTQeDP6k2wxY0kbdTtHsiHNITbaa/TaSMXPUtUs7TJPUyGzJ+PeK+M9UMCOybIh
+	 WKWVeYIjDFdQsCGlhe/kKY8dLAJ2Dp1lF1SjQDZH/NUzBusdLL4SE4MoHlsJCU27wvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358077;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Zc5VHvyHAafx+ij2JU0G0Ks2vLu5xKbzstJXY6N06HI=;
-	b=g31MvAEIm1oDSBflVZ508NrLyUwqwAg+5Z37iVqE646t37D8SpRBH3+OlxpZGACaC3GO
-	 JGN0C4HyLGV359Bz8NWhqelOeBzHLhMlE+EwmjFu67wkAW1tYPnLrlf8IbEXUQqnqfF8h
-	 hIMmEvqKXqAFhK55qKZZbBJGaNfF54c4JPtqQNhwM576EJl6Ak/EsC/PX89IRoIudWVP6
-	 0NJ8XwitPjvT8mwjvnCGyUcpj9+v89Iyq1JWfKQFcp9QRfRuGhBlJ7fnrJzBiUmqgaiRJ
-	 uMit4550HydJ5UDTnmTFfy0k/KSp170BAYAMhc9ho7qf2//s/AjLFL/eteSK4B/EYHQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qYpCEPzi72AfomYVVHc10my4R/1yrjPTZ7L66kCac84=;
+	b=KixuHfWnNwBsctxPME61KdfnyUG6kwDPymH4vjuEKI2suTIhwfaENwtunPNybRy+LUdk
+	 1ufO/WtrV2573BrB476snygzwecLtO4VPbTBuIpVT9AyOanR5KG7/BT2Bs7I4iWI1aAiA
+	 4DWRZTyEtaxpJSvetea99JX59osWksZbYrR7qb3bytJ+W2Qa9gacgaU+Ptp2Zdq78zQBW
+	 AI0HYrszr1jIXwGysqqc2xvmii+gm1+Y0iAmEXMePj7wbR9m9BDG8ER7/CEp7euxiK5Ma
+	 eO+i8znYQO0ZsZAlaKD38j9MQ1TMZuuvy9Z0di52epLV4eEa/T3oGIEJBQ4rYkWGViA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hkqc8CrT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3Rgx9Gf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98458606A338
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:21:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4013606A32F;
+	Fri,  4 Dec 2026 04:21:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hkqc8CrT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F82D1F000C2;
-	Fri,  4 Dec 2026 04:21:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3Rgx9Gf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B68361F00897;
+	Fri,  4 Dec 2026 04:21:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796358061;
-	bh=Zc5VHvyHAafx+ij2JU0G0Ks2vLu5xKbzstJXY6N06HI=;
+	s=k20260515; t=1796358077;
+	bh=qYpCEPzi72AfomYVVHc10my4R/1yrjPTZ7L66kCac84=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Hkqc8CrTu/jqeoBw4IjRjTWCaIgJdb+ZzNSsXfiXG/zYzC4vdDO9ZyFiCYXCcTkbO
-	 LZ4DhEgaZQfGty/nLNp32BA6X/2ah8CWTtrZ+y0t26I9WJGpAIFTJ0TyOU1TxE1hU1
-	 OwQ4lcUDqYBdXArkGdOxk+8ahMneM1F8lq1OJN89/DH+eKSz1zGckz9A6hUJGWIAbg
-	 /QciQbmXqxu28LS3B3ei2yAZuQf5Dz7Sla8sgmELZe/QwLANYv/aL9gZ9RgkmneZGO
-	 0OD7jup9jGZBPuAAAIRbsZW4x9YZAPjhY/ZyQgkRDnY6iybB4SGH1glENJ3LNauHw7
-	 PZw6ehkBRi2Iw==
+	b=l3Rgx9Gfl47gypaO4ptsHHIFK+E1z/mVk1tjhatct2017jy7O2y44fHyLW+rJGkwN
+	 iTFwd6nFQ9ZRdFzI2iNOobL/cqpPEsGEDlccdDvB1XPXoKjZtmesueonvZgCgOV7JI
+	 v3q6BoNGCO/M6HgqJaqTUnPYZqs0HhG3gsHJ6KVtyO3QP9aUAnDQG1DfoPs4zJAPOB
+	 rpPMCjCdv6ab1lTUZUHhUem487jirUALDLIR48SNcCGx7/M98or6ObUC8a8d3pY3+r
+	 8XLBUSWJsVpdwGrSjrSxMKBkbV81r6fd/lCmKFBRpAaIljGadOyROoPE0REqkw/zFz
+	 5n6WTzAO8AohQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	Chris Mason <mason@kernel.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
+Cc: Ian Rogers <irogers@google.com>,
+	James Clark <james.clark@arm.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Alexandre Ghiti <alexghiti@rivosinc.com>,
+	Andrew Jones <ajones@ventanamicro.com>,
+	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
+	Athira Jajeev <atrajeev@linux.vnet.ibm.com>,
+	Atish Patra <atishp@rivosinc.com>,
+	Changbin Du <changbin.du@huawei.com>,
+	Darren Hart <dvhart@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Garry <john.g.garry@oracle.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Kajol Jain <kjain@linux.ibm.com>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Leo Yan <leo.yan@linaro.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mike Leach <mike.leach@linaro.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Paran Lee <p4ranlee@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ravi Bangoria <ravi.bangoria@amd.com>,
+	Sandipan Das <sandipan.das@amd.com>,
+	Sean Christopherson <seanjc@google.com>,
+	"Steinar H. Gunderson" <sesse@google.com>,
+	Suzuki Poulouse <suzuki.poulose@arm.com>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Will Deacon <will@kernel.org>,
+	Yang Jihong <yangjihong1@huawei.com>,
+	Yang Li <yang.lee@linux.alibaba.com>,
+	Yanteng Si <siyanteng@loongson.cn>,
+	bpf@vger.kernel.org,
+	coresight@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 5/5] mm/memfd: handle GUP pins more reliably when write-sealing
-Date: Thu,  3 Dec 2026 23:20:49 -0500
-Message-ID: <20261204041943.2537281-5-sashal@kernel.org>
+Subject: [PATCH 6.1.y 1/2] libperf cpumap: Add for_each_cpu() that skips the "any CPU" case
+Date: Thu,  3 Dec 2026 23:21:10 -0500
+Message-ID: <20261204042102.2586131-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204041943.2537281-1-sashal@kernel.org>
-References: <2026120239-shank-trekker-0b72@gregkh>
- <20261204041943.2537281-1-sashal@kernel.org>
+In-Reply-To: <2026120243-tricking-diabetes-c833@gregkh>
+References: <2026120243-tricking-diabetes-c833@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,63 +99,97 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit d369ba5a46c65c54b94c94713ca1fb4ad6a87ebf ]
+[ Upstream commit 5805c82513c444333efb086017be8d666336858a ]
 
-memfd_wait_for_pins() detects GUP references by comparing a folio's
-actual refcount with its expected refcount. As spelled out by
-folio_expected_ref_count(), obtaining the expected refcount when there
-can be concurrent folio (un)mapping is racy.
+When iterating CPUs in a CPU map it is often desirable to skip the "any
+CPU" (aka dummy) case. Add a helper for this and use in builtin-record.
 
-So it is possible that a changing folio mapcount can race with our
-check for GUP references, and F_SEAL_WRITE might succeed even if there
-are some, allowing file contents to be modified after sealing.
-
-For folios with a reliable pincount, detect FOLL_PIN references using
-folio_maybe_dma_pinned() before falling back to the refcount comparison.
-For small folios without that, the 1024 pinning BIAS makes it very hard
-(although not impossible) to misguide the refcount comparison.
-
-This improves FOLL_PIN detection for folios with a pincount. Handling
-FOLL_GET and small folios requires a more fundamental change.
-
-Fortunately, most interfaces that allow for GUP'ing such pages use
-FOLL_PIN, in particular interfaces using FOLL_LONGTERM. However, we
-still have some FOLL_GET leftovers ...
-
-Fixes: 05f65b5c7090 ("shm: wait for pins to be released when sealing")
-Cc: stable@vger.kernel.org
-Cc: Chris Mason <mason@kernel.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Link: https://patch.msgid.link/20261103-fixes_core_2-v1-1-f332954f1df4@kernel.org
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: James Clark <james.clark@arm.com>
+Signed-off-by: Ian Rogers <irogers@google.com>
+Cc: Adrian Hunter <adrian.hunter@intel.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Alexandre Ghiti <alexghiti@rivosinc.com>
+Cc: Andrew Jones <ajones@ventanamicro.com>
+Cc: André Almeida <andrealmeid@igalia.com>
+Cc: Athira Jajeev <atrajeev@linux.vnet.ibm.com>
+Cc: Atish Patra <atishp@rivosinc.com>
+Cc: Changbin Du <changbin.du@huawei.com>
+Cc: Darren Hart <dvhart@infradead.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Huacai Chen <chenhuacai@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: John Garry <john.g.garry@oracle.com>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: Kajol Jain <kjain@linux.ibm.com>
+Cc: Kan Liang <kan.liang@linux.intel.com>
+Cc: Leo Yan <leo.yan@linaro.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Mike Leach <mike.leach@linaro.org>
+Cc: Namhyung Kim <namhyung@kernel.org>
+Cc: Nick Desaulniers <ndesaulniers@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Paran Lee <p4ranlee@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Ravi Bangoria <ravi.bangoria@amd.com>
+Cc: Sandipan Das <sandipan.das@amd.com>
+Cc: Sean Christopherson <seanjc@google.com>
+Cc: Steinar H. Gunderson <sesse@google.com>
+Cc: Suzuki Poulouse <suzuki.poulose@arm.com>
+Cc: Thomas Gleixner <tglx@linutronix.de>
+Cc: Will Deacon <will@kernel.org>
+Cc: Yang Jihong <yangjihong1@huawei.com>
+Cc: Yang Li <yang.lee@linux.alibaba.com>
+Cc: Yanteng Si <siyanteng@loongson.cn>
+Cc: bpf@vger.kernel.org
+Cc: coresight@lists.linaro.org
+Cc: linux-arm-kernel@lists.infradead.org
+Link: https://lore.kernel.org/r/20231129060211.1890454-6-irogers@google.com
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Stable-dep-of: 82b4a28e7588 ("perf record: Reject CPU indices equal to the mask size")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/memfd.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ tools/lib/perf/include/perf/cpumap.h | 6 ++++++
+ tools/perf/builtin-record.c          | 4 +---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/mm/memfd.c b/mm/memfd.c
-index 5ca501e505ea7..5878744f2bd7f 100644
---- a/mm/memfd.c
-+++ b/mm/memfd.c
-@@ -31,6 +31,13 @@
+diff --git a/tools/lib/perf/include/perf/cpumap.h b/tools/lib/perf/include/perf/cpumap.h
+index 03aceb72a783c..60c4e05470102 100644
+--- a/tools/lib/perf/include/perf/cpumap.h
++++ b/tools/lib/perf/include/perf/cpumap.h
+@@ -31,6 +31,12 @@ LIBPERF_API bool perf_cpu_map__has(const struct perf_cpu_map *map, struct perf_c
+ 	     (idx) < perf_cpu_map__nr(cpus);			\
+ 	     (idx)++, (cpu) = perf_cpu_map__cpu(cpus, idx))
  
- static bool memfd_folio_has_extra_refs(struct folio *folio)
- {
-+	/*
-+	 * Use the precise pincount where available to avoid racy refcount
-+	 * comparisons.
-+	 */
-+	if (folio_has_pincount(folio) && folio_maybe_dma_pinned(folio))
-+		return true;
++#define perf_cpu_map__for_each_cpu_skip_any(_cpu, idx, cpus)	\
++	for ((idx) = 0, (_cpu) = perf_cpu_map__cpu(cpus, idx);	\
++	     (idx) < perf_cpu_map__nr(cpus);			\
++	     (idx)++, (_cpu) = perf_cpu_map__cpu(cpus, idx))	\
++		if ((_cpu).cpu != -1)
 +
- 	return folio_ref_count(folio) != folio_expected_ref_count(folio);
- }
+ #define perf_cpu_map__for_each_idx(idx, cpus)				\
+ 	for ((idx) = 0; (idx) < perf_cpu_map__nr(cpus); (idx)++)
  
+diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
+index fa2a066005ad0..eac672d02e94b 100644
+--- a/tools/perf/builtin-record.c
++++ b/tools/perf/builtin-record.c
+@@ -3545,9 +3545,7 @@ static int record__mmap_cpu_mask_init(struct mmap_cpu_mask *mask, struct perf_cp
+ 	if (cpu_map__is_dummy(cpus))
+ 		return 0;
+ 
+-	perf_cpu_map__for_each_cpu(cpu, idx, cpus) {
+-		if (cpu.cpu == -1)
+-			continue;
++	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpus) {
+ 		/* Return ENODEV is input cpu is greater than max cpu */
+ 		if ((unsigned long)cpu.cpu > mask->nbits)
+ 			return -ENODEV;
 -- 
 2.53.0
 
