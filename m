@@ -1,88 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380013;
-	b=j/N56cP4YXP5g99HfMJd0w2m836uBwZ0bqbXSRECqTqiz0rZvgxhVdnsfJ8tqZ/s72BN
-	 HVdWa2f0TyAgdJeaMAM/tOIc8AxWOVWXLeVmdY90ZcsGzcQTxZ/jcP+EMe0SqJ6ItsWE0
-	 t33pXNccLHR9JOiuL5KySftOMAvRNLChvjOa+H7fk2ngCMyKEegd0UAydmgSowYOsq1kj
-	 4lzW9Sl8o5ZMgXJydfybcgBVtqsvZaYHp7AyVrtsTrgIZQ38pWlGDuSd3WGCoViJkETRn
-	 PcTAjWqa1p/rnWXdjXf357zDiXu/6wGEBg/BeB0FZHsx4ieDm6Qklr5OO5ea/lblwmQ==
+	t=1796380014;
+	b=y8an4b5Un3yi0PqjBl57Gc6l6/a1cHvDShueBfRPWC8Hsc3du9acfyiV2ONIuOol6utV
+	 nT3EsjN6hzG5BCWieu/04hGnqT7NBDeCGdXePdVgtTMqi5qO4Du3B874IlQQW/D2WT108
+	 r0uMwh0hViaiYb5fvo/pO42GmCOaw1LEw1E0jfesKLkB7INcRW3vyuHckkSbjVr/+9AHF
+	 A34nX8R6y1xsZdSE886anfLoJIWHn1KLArXs5WQsRVHTUPvH/HiXN/+WiEPY6FzOnLaoP
+	 4YMMXDWZJGoApy+XYqESGpPKASDd7fC+qwMsNQxqAAcJzZD6WIeuPK+N4+3iJXhTPHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380013;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=C5ONqeKV6DduWy1M7bUIwMSLQTbf4E816RmFBZZOxQ8=;
-	b=z8HAH6hDwTE3HqUzDe9P/WouojL1Rb3fvHGCv9hNpTTW+JNBrfehag+XfexgOQKacJos
-	 OMKSDlDjbyfXx4akU7kQSLKKTTQtSI9qUUJ9Hgmy2fNQAdWs/FkVkWR4dRm6uPEh1b6qh
-	 oruxdiTNw/o20i0E5qJOoDAbAcevz2CPXfMlesYfdEOzBr8AGKxJWQtZIDExCrNNOd7kz
-	 p/pQBr86zW02D3BzV01wXWAlT0ZLH1i59RipP1F4GlbCxp0HVKCWgqltZNLkU95CShCST
-	 A/8+k5bKn+ov40L0yYCkBWMSztup9kQP4AtIWXQiRux/2qYbgiE3Uqhftute7o3xgdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380014;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=X+PaoYg6rdlK57SeilZTpaABjmiCittC3tqEaeld67I=;
+	b=oBkkonZfzWkyYVEcfXrAXDQu2V5SLZSsugYvsCXKesDFVhI+hg5QxhlfylwilmeqFabF
+	 6TBl4CSo+ovxnl/5TT3PiuYvkLOJZOCnnpg+hMgFWryPOGOdzWaqRvb7GzNCUdF6n/fwJ
+	 7Ju19Q/3XEDLbm7Bhtu38+0GvSZcWGwCaKsY21E4l7Lp7R/8Ukgk+y5R2MMMQ2sXgwpcg
+	 WKCImDnmhbKgVGEecCAwpzNMzIpyZ/59Jxfj/37INNThU0b5cl87FNsy0X0HOCtX1NQn0
+	 g3p2Hl8j42h1PrvwDM7K1GGn6nLslYi+5hGD1NvQhr74S1lSaO3d4f3YFmldJNrtW+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M8WBGFFu;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nkBiMPCt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65EAB606A330
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 10:26:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65EAB606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327F9606A330;
+	Fri,  4 Dec 2026 10:26:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M8WBGFFu
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4aa5833c263so583103f8f.2
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 02:26:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796380012; x=1796984812; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C5ONqeKV6DduWy1M7bUIwMSLQTbf4E816RmFBZZOxQ8=;
-        b=M8WBGFFuNQJb/eSUbwWVbG9jeZzTGpL1qvwhkRjd+U/+05k+hsyqYuQ+A3maBfb4RR
-         42xusKY7zMgyoG2/9kZZTLR/V+Su87ZAjkYu3DrdAFM8c93NE1P48/r2PIueyyLwu52/
-         3bnMxEX0b5/t4Px0SA3swveQzXt5wR4OrMLZFjUWljbJzvIqE9YTkdsikVvWsdXTO6Rs
-         gilVHk6jY0wBL6sMrRMdiuj8nzm27FQCa92BOkYSZUhq5Ujc9y1r49iRujQ+vycUnB+G
-         rlIs0Kw2flCkM7EmTsXirNxE4ykih+sk3jPrRQZcRNlK3DGKWVb6NF2T5DHkrtLt87nz
-         QXeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796380012; x=1796984812;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=C5ONqeKV6DduWy1M7bUIwMSLQTbf4E816RmFBZZOxQ8=;
-        b=ZOTbl4DzrAODxLXz39954e+hgwBOmO3RezCP1sdkUHPWLULL/iFgH2TcbHo4NCwpA3
-         Ax6Ir97kWyHW+W4A1GQK1soN7vaZNNO0zRve2PoEiTrPZPu8UUYPGe36f2YjNX+RLwa1
-         2xFHYQHZnnjWT2UVYdyZZNBLLkcdlSPvejWtJzcX0DCsqB5ZaSGEymlLZiIACsBdZuSa
-         4DDYND/LVVrq9KEJd3qXVRvPIBundAMUigB8X/tMEVaG+cCc2g8p3bSsoEDcGsGbyenN
-         D77N7HPdVgy7rOOqbiL4lLFtMAjJZOP6+8duNz7QecOEQ0wzk/Wyd5IKZH3LZNjEpOUE
-         lALA==
-X-Forwarded-Encrypted: i=1; AL+hErHrRbzBlq/gxDJhvLSxbzKjpuONaH/q/PwaL/NzCycEscgsMyxySNzH2st8drFgIyRVvYje1vk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9bFSpj2R1pFr03TchUHsJE/4eF8vie6PpbEH3AiWo7oiQnNwBw
-	foLNcJGviDJYFf6dY4gCaYAy5Lcmv41TWlWivbWo/sEq5WplTq43I4w2
-X-Gm-Gg: AZFdTZe12E0zh4sCnYt3DBt4hBxItG4U9PhNBklTwjq9MWZ/xG33dnVBOlsdPVsrFUV
-	ZoIdeY6ADIr/F3W7T8yEJVd5UVEWFZCV5GGpbFaQSjPSjVxAwQ7SZGjxYp7NefdzbEvct7T1Rfx
-	O7lhhbRNtT96qTHI8CXmGohSdvAMHmiF0ls+tn58ZHBo7544qgagn4g46nw9QFXhVu0aQtDHe06
-	+efLp6SwnG6cJDwja0D+8EzWcfVUUyPjFrXbA88fxW1bL6742yKkmvZ4peC/pYNZ8VfxN1le9ig
-	Dh8WPyyrTUag5Qlg8jNjjCZ+kKPMVXkQEU1jzOAzsdYvYUbUAlrRPgD6p3PRParXa6bybXmIwyO
-	4I+CA8UwcBHC3PJGg1TdhibVKoMQcJ3BI1USpD+IPNlaEyeL4tqGLpHCZ1pN9CPkvomnIhCdwX7
-	LQGTqfLKXe4OfeRY69Rg6NnnDfwe83w3MwcVtSqqx4l+cyZGaxLoKGva4yq0aMAAuwwAmsidvVT
-	MwzJ9aBLT17H/jNDqm2xQfUlG0FBQPQH4w/ZA3xPwGv8wHSL5LBNhmYR+HJyPzRDyf+6f8zAkik
-	hPo20PbhOeCNUfNIE/VmaG1hkvCsqV4CKBNRIS8395GTxH5HNacOLG4=
-X-Received: by 2002:a05:6000:619:b0:4a7:1fca:e52e with SMTP id ffacd0b85a97d-4d1ec91ba67mr3084653f8f.50.1796380011516;
-        Fri, 04 Dec 2026 02:26:51 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm5677413f8f.9.2026.12.04.02.26.48
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 02:26:51 -0800 (PST)
-Message-ID: <8104662c-d870-49e2-a92c-4b4e7ea609f7@gmail.com>
-Date: Fri, 4 Dec 2026 11:26:47 +0100
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nkBiMPCt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BF841F000C2;
+	Fri,  4 Dec 2026 10:26:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796380014;
+	bh=X+PaoYg6rdlK57SeilZTpaABjmiCittC3tqEaeld67I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=nkBiMPCtnHp3aZdzodJ9u+dCnncmQS2trKvXRh/SfsJPoog/OaP14IeuTxtX3ZnEN
+	 6mso6j1Vz6ItMRGG2S2gliFiVwA9nWCpSsBpbEB6aKAPJ2lQKCEhuIEz1hm0/bcrJs
+	 J8PA/av/YvpEghnplMVTcJ6GtHDuC4IC802quVs8=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Sashiko <sashiko-bot@kernel.org>,
+	Peng Fan <peng.fan@nxp.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 059/742] firmware: arm_scmi: Unregister notifier on enable failure
+Date: Fri,  4 Dec 2026 18:58:43 +0900
+Message-ID: <20261204100636.647991659@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
+References: <20261204100635.034361255@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,100 +63,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 04/35] mm/hugetlb: return the reservation to the
- subpool on error
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-4-9bbeabb555d2@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-4-9bbeabb555d2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> When we fault in a folio in a shared hugetlb mapping at an index that is
-> not reserved yet on a min_size= mount, alloc_hugetlb_folio() can take the
-> reservation from the subpool minimum, and we perform the reservation for
-> the folio's index in the reserve map.
-> 
-> If something goes wrong before adding the folio to the page cache,
-> restore_reserve_on_error() is supposed to undo the reservation in the
-> reserve map, and free_huge_folio() is supposed to return the reservation
-> to the subpool, like we do for CoW mappings already.
-> 
-> However, as the folio consumed a global reservation, it has
-> HPG_restore_reserve set. So restore_reserve_on_error() keeps the
-> reservation in the reserve map, and free_huge_folio() restores the global
-> reservation instead of returning it to the subpool.
-> 
-> Consequently, the reservation from the subpool minimum is stuck at that
-> index until truncation. As vma_commit_reservation() does not charge the
-> hugetlb cgroup reservation, a later fault at that index will consume it
-> without a cgroup charge.
-> 
-> Reproduced with a failing UFFDIO_COPY on a min_size= mount, followed by
-> a fault at the same index, inside a hugetlb cgroup:
-> 
-> 	hugetlb.2MB.rsvd.current: 0 instead of 2097152
-> 
-> Let's fix it by clearing HPG_restore_reserve in shared mappings as well.
-> On success, adding the folio to the page cache clears the flag.
-> 
-> Note that we have to clear the flag before vma_commit_reservation()
-> now, such that the race handling can set it again when we raced with
-> another reservation.
-> 
-> This has low urgency, as it only affects the subpool minimum and the
-> hugetlb cgroup reservation accounting on min_size= mounts.
-> 
-> Fixes: 1c5ecae3a93f ("hugetlbfs: add minimum size accounting to subpools")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-with sashiko's points addressed:
+------------------
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+From: Sudeep Holla <sudeep.holla@kernel.org>
 
+[ Upstream commit b9bb2eb88037a3823e7abd096b54d0a07d428f90 ]
+
+scmi_notifier_register() adds the caller's notifier block before
+enabling the corresponding event at the platform.
+
+If enablement fails, the caller receives an error and can free its
+notifier block. A concurrent registration can retain and later enable
+the handler, leaving the failed caller's block in its notification
+chain. Event delivery can then dereference the freed block.
+
+Remove the notifier block before dropping the handler reference when
+event enablement fails.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-c3c9437c-ba1a-4db6-837f-cb0950d89018
+Fixes: e7c215f358a3 ("firmware: arm_scmi: Add notification callbacks-registration")
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Link: https://patch.msgid.link/20261028130502.2999676-3-sudeep.holla@kernel.org
+Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/firmware/arm_scmi/notify.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/firmware/arm_scmi/notify.c b/drivers/firmware/arm_scmi/notify.c
+index fb60fb07c0ed1..e5de0d29c3460 100644
+--- a/drivers/firmware/arm_scmi/notify.c
++++ b/drivers/firmware/arm_scmi/notify.c
+@@ -1395,8 +1395,10 @@ static int scmi_notifier_register(const struct scmi_handle *handle,
+ 	/* Enable events for not pending handlers */
+ 	if (!IS_HNDL_PENDING(hndl)) {
+ 		ret = scmi_event_handler_enable_events(hndl);
+-		if (ret)
++		if (ret) {
++			blocking_notifier_chain_unregister(&hndl->chain, nb);
+ 			scmi_put_handler(ni, hndl);
++		}
+ 	}
+ 
+ 	return ret;
 -- 
-cheers,
-jose a. p-a
+2.53.0
+
+
+
