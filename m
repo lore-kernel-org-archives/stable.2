@@ -1,49 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389030;
-	b=33B768Xiljp4w6VpoXaCUWP+mmxj0rblNq1dl/6zLA2aQ0tyTka+LKhCixox7XNABRPR
-	 fkmAtnti32PqfqBFrMDR6AActkfjBGsjx844cKy2xuVghxWwF1q+AbFZgzxQS787YPCnt
-	 1z1bz7TfTpQzTpwNC+jDQimppG1tR9PiGPqrqnCNe7NJHmN+jBgUeNCyxdumxVoOhEbNv
-	 CrfPf6O+W3B1Edc4ShROSX4E1UtAZoft/BOcxUHZcpih2Dn1ruzRAnuafhBsABh07Z1Nk
-	 N+l6c+8QsSOwffkvNpt5waoq/nFkED+H1YsFFtUcXELuihn8XuO5d1IDJfSXIilzKxg==
+	t=1796389032;
+	b=Nvz/i4bJVZzB53IijMMkgIrPlQFacHhlsvTvdLFTsurhrwzgC2lFfmLZXzrIq7QQpQ2n
+	 HWy0RAj194/hjkir1IaLnjAmsVyFLm5oltbP47T2Wnw2ex829vvFCEvKt5oki8BSm8OdP
+	 RV+kjdWqosPQsJ4ZUwuauhlPVIfP+Q3ECogHXLizmPwAUr7FxVvOP5Jku1AbKh9HNRdU5
+	 d90y0CFaU1cdw5dRME+1l6YTerdffzbHi+E8ABVMS+TDJDJZDfnjpiqbEE43paBQJdXCJ
+	 TSElpnxKWQgC0KxITZwKP+zZBnjSLZVMBduqv9LkZy/d7NcJmhk+CMuCEqJhBjzNgbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389030;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=plrzyaNpd7VDWFjwNZ95M4BziCNJT9rP9TZJSx3y7Gg=;
-	b=qkEXLeJpufZRNUnwTyArZyYLipNOerkw534sCaSKe6xsBH0/h2KjGjxLhmCWWDTV2OSt
-	 +gOLlOtXpFIsgLsnrGneGw86KPOpWL82L7mNb5rMYxctdOUGPXhOd6FAMg7RcbAead1Cw
-	 DmoDJ7jXICKsPVx+tHQJuP8qMBNhYjgdigOePNiMdHEeYaKnRdBcO6tw9rrUYDC1po1xS
-	 Uhf9lewHi96naJP9DSFQ6k2c9qLRvHunvo1uZ46x61lE3tCD1In0CA0HT2x8N5ZrkIf9d
-	 DR6T3X0rodGwThh0pTLY5bqn8gMj5G06SXqOnpKvy69n0JC0rLfvbbRs1OYqX6xlcAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389032;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GH1xBr7fi5S1FLRiv+fL23nHYb4qG5UpKmVk8eyGN74=;
+	b=PTPqcjDTq4tLIRUrgjvqlmgxwVNZF57xu24oPq5lpKoMS1gylC/IPcBBw1cqSkicbeQA
+	 FXUw4ADBRMhYfUAb3VJsdAL3nmyszJpjNJH9dTPJjPYPxPY2yM+zSvgrLfBG/8lTUcNy+
+	 kTZ133vSf4nUqC6akq9czrzk7tVlh6nQN28HZHcmJ/j7JOkXCKb7MQItA8G8fn0K31gn3
+	 hvPmp4JVoR54StVeCWA8ufVBqTOyT6RVy1Ua3u1th/arGd2F5sJoL4N2ltQKLSfmKczjs
+	 enN7kTMTyKMhOGfd5R5pYEPpFqvPg6cpvMvQOllb2IPuWjRWItVkRpHgjt2IPHPA+ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnlEGH4D;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trHtkHhQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3706606A32C;
-	Fri,  4 Dec 2026 12:57:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5D7606A32D;
+	Fri,  4 Dec 2026 12:57:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnlEGH4D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24D5B1F00A0C;
-	Fri,  4 Dec 2026 12:56:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389029;
-	bh=plrzyaNpd7VDWFjwNZ95M4BziCNJT9rP9TZJSx3y7Gg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=JnlEGH4DQyeYYlAzT2w+DpxlPpT9aR2R0yXkue278ot4ql23rm/6xXn64QXWgYsAW
-	 J2g747ZvXRDoxluh3h/gX/AN0sFjwmemT9oaEaW/4uOeSTejcekHg1HeTt98/fvD1y
-	 He26G4VOzT2qIYvetEQSgXaikqVl1o7J5+BuSFdy9tj5vscofuMdaR7RCv0tA48sYO
-	 O3LgDoacqMZDjS0Xqd4ZfecXNKnK3wGkYS6CyH3IqmU09XF3Af1iKLUO4OdmmejbtB
-	 R2arnt2S29NZK/Z6Zlt6YECf1ByLc3Wsq8YLFDG2sb2z9Oq5W79XQ7dI8AhGaWfVeC
-	 T93KxbgXuRYfQ==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:50:13 +0100
-Subject: [PATCH v2 22/31] mm: taint device sections before setting
- subsections valid
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trHtkHhQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBF311F00935;
+	Fri,  4 Dec 2026 12:57:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796389032;
+	bh=GH1xBr7fi5S1FLRiv+fL23nHYb4qG5UpKmVk8eyGN74=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=trHtkHhQkxG6a0nfJ1mFd3NKc2jk43l2nv7/gF2f1w9cCiyQmGpQODZHPuyukggb9
+	 LSD7/7FXtbEEDv6eb55RXEo0F3unvBrcNt83llqv0w70NdidSEsRxmsHevObg9oQ4N
+	 i1K61e/ODGbtEoFyjMSfIOdd/24SSntY6w0egKls=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Imre Kaloz <kaloz@kernel.org>,
+	Elad Nachman <enachman@marvell.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0839/1059] net: marvell: prestera: disable port before changing its MAC mode
+Date: Fri,  4 Dec 2026 19:06:10 +0900
+Message-ID: <20261204100705.759337944@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,239 +63,88 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-22-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-To: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
- Chris Mason <mason@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5995; i=david@kernel.org;
- h=from:subject:message-id; bh=GjCfl5kU3nOmEMC/i2VWb84HxnTPAhE3Wa1J3LpVxmU=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtjPE8yq9W53zZ/3CdbfX5KV2CJ6c/e+SDFtnTOOES
- /lGml4FHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEzkDicjw4d7jJe+zDh0a9K1
- MHYZO+dTPatuTTU47CotcD/1Kuv+tzMZ/gqw/VnhXVlk2SKa0xp1RfX9gy7G7m+z3Wakv1zuJ1O
- 6hBsA
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Transfer-Encoding: 8bit
 
-Adding ZONE_DEVICE memory to an online section can make the new
-subsections valid before the section is tainted.
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-Consequently, a concurrent pfn_to_online_page() can return an
-uninitialized device page, triggering a BUG with CONFIG_DEBUG_VM.
+------------------
 
-Let's fix it by tainting the section in fill_subsection_map() before
-setting the validity bits. Pair the write barrier with test_bit_acquire()
-in pfn_to_online_page() by introducing a new pfn_section_valid_acquire().
+From: Imre Kaloz <kaloz@kernel.org>
 
-This has low urgency, as it requires racing with hotplug of ZONE_DEVICE
-memory, which is privileged.
+[ Upstream commit fdb6fcabdbb8247f1647d54fb1b9dc3575d7fcc8 ]
 
-Fixes: 1f90a3477df3 ("mm: teach pfn_to_online_page() about ZONE_DEVICE section collisions")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+prestera_pcs_config() writes a new mode, speed or inband setting to an
+enabled port. The firmware can then report link down until the port is
+disabled and enabled again.
+
+Disable the port before such a write. 2500BASE-X and SGMII share one MAC
+mode, so SGMII sets its own speed and the speed is compared as well.
+Exercising this needs a link partner, so no in-tree test covers it.
+
+Before this patch, the SFP+ ports (S-RJ01 module in sfp-52) on
+a Delta TN48M (98DX3265) with firmware 4.1.0 come up in 21 of 30
+attempts. 30 out of 30 with the patch.
+
+Fixes: 52323ef75414 ("net: marvell: prestera: add phylink support")
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+Reviewed-by: Elad Nachman <enachman@marvell.com>
+Link: https://patch.msgid.link/20261115230812.29644-1-kaloz@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/mmzone.h |  9 +++++++++
- mm/memory_hotplug.c    | 34 +++++++---------------------------
- mm/sparse-vmemmap.c    | 39 +++++++++++++++++++++++++++++----------
- 3 files changed, 45 insertions(+), 37 deletions(-)
+ .../ethernet/marvell/prestera/prestera_main.c   | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index 6442e662aa4f4..8cbe7e28040a5 100644
---- a/include/linux/mmzone.h
-+++ b/include/linux/mmzone.h
-@@ -2235,6 +2235,15 @@ static inline int pfn_section_valid(struct mem_section *ms, unsigned long pfn)
- 	return usage ? test_bit(idx, usage->subsection_map) : 0;
- }
- 
-+static inline int pfn_section_valid_acquire(struct mem_section *ms,
-+		unsigned long pfn)
-+{
-+	const int idx = subsection_map_index(pfn);
-+	struct mem_section_usage *usage = READ_ONCE(ms->usage);
-+
-+	return usage ? test_bit_acquire(idx, usage->subsection_map) : 0;
-+}
-+
- static inline bool pfn_section_first_valid(struct mem_section *ms, unsigned long *pfn)
+diff --git a/drivers/net/ethernet/marvell/prestera/prestera_main.c b/drivers/net/ethernet/marvell/prestera/prestera_main.c
+index d6624729ec04b..4129af6bc82a0 100644
+--- a/drivers/net/ethernet/marvell/prestera/prestera_main.c
++++ b/drivers/net/ethernet/marvell/prestera/prestera_main.c
+@@ -306,13 +306,14 @@ static int prestera_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 			       bool permit_pause_to_mac)
  {
- 	struct mem_section_usage *usage = READ_ONCE(ms->usage);
-diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index a156de90236c1..2db2df0e70fe0 100644
---- a/mm/memory_hotplug.c
-+++ b/mm/memory_hotplug.c
-@@ -353,7 +353,13 @@ struct page *pfn_to_online_page(unsigned long pfn)
- 	if (!online_section(ms))
- 		return NULL;
+ 	struct prestera_port *port = prestera_pcs_to_port(pcs);
+-	struct prestera_port_mac_config cfg_mac;
++	struct prestera_port_mac_config cfg_mac, old;
+ 	int err;
  
--	if (!pfn_section_valid(ms, pfn))
-+	/*
-+	 * ZONE_DEVICE subsections in an online section can only become valid
-+	 * after the corresponding pgmap was registered and the sections were
-+	 * tainted. Look at the subsection first. The acquire pairs with
-+	 * smp_wmb() in section_taint_zone_device().
-+	 */
-+	if (!pfn_section_valid_acquire(ms, pfn))
- 		return NULL;
+ 	err = prestera_port_cfg_mac_read(port, &cfg_mac);
+ 	if (err)
+ 		return err;
  
- 	if (!online_device_section(ms))
-@@ -713,19 +719,6 @@ static void __meminit resize_pgdat_range(struct pglist_data *pgdat, unsigned lon
- 
- }
- 
--#ifdef CONFIG_ZONE_DEVICE
--static void section_taint_zone_device(unsigned long pfn)
--{
--	struct mem_section *ms = __pfn_to_section(pfn);
--
--	ms->section_mem_map |= SECTION_TAINT_ZONE_DEVICE;
--}
--#else
--static inline void section_taint_zone_device(unsigned long pfn)
--{
--}
--#endif
--
- /*
-  * Associate the pfn range with the given zone, initializing the memmaps
-  * and resizing the pgdat/zone data to span the added pages. After this
-@@ -748,19 +741,6 @@ void move_pfn_range_to_zone(struct zone *zone, unsigned long start_pfn,
- 	resize_zone_range(zone, start_pfn, nr_pages);
- 	resize_pgdat_range(pgdat, start_pfn, nr_pages);
- 
--	/*
--	 * Subsection population requires care in pfn_to_online_page().
--	 * Set the taint to enable the slow path detection of
--	 * ZONE_DEVICE pages in an otherwise  ZONE_{NORMAL,MOVABLE}
--	 * section.
--	 */
--	if (zone_is_zone_device(zone)) {
--		if (!IS_ALIGNED(start_pfn, PAGES_PER_SECTION))
--			section_taint_zone_device(start_pfn);
--		if (!IS_ALIGNED(start_pfn + nr_pages, PAGES_PER_SECTION))
--			section_taint_zone_device(start_pfn + nr_pages);
--	}
--
- 	/*
- 	 * TODO now we have a visible range of pages which are not associated
- 	 * with their zone properly. Not nice but set_pfnblock_migratetype()
-diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
-index 5d7e982f94d0a..643d9d1bfa39f 100644
---- a/mm/sparse-vmemmap.c
-+++ b/mm/sparse-vmemmap.c
-@@ -629,26 +629,45 @@ static bool is_subsection_map_empty(struct mem_section *ms)
- 			    SUBSECTIONS_PER_SECTION);
- }
- 
--static int fill_subsection_map(unsigned long pfn, unsigned long nr_pages)
-+#ifdef CONFIG_ZONE_DEVICE
-+static void section_taint_zone_device(struct mem_section *ms,
-+		struct dev_pagemap *pgmap, unsigned long nr_pages)
-+{
-+	if (!pgmap || nr_pages == PAGES_PER_SECTION)
-+		return;
-+
-+	ms->section_mem_map |= SECTION_TAINT_ZONE_DEVICE;
-+	/* Pairs with pfn_section_valid_acquire() in pfn_to_online_page(). */
-+	smp_wmb();
-+}
-+#else
-+static void section_taint_zone_device(struct mem_section *ms,
-+		struct dev_pagemap *pgmap, unsigned long nr_pages)
-+{
-+}
-+#endif
-+
-+static int fill_subsection_map(unsigned long pfn, unsigned long nr_pages,
-+		struct dev_pagemap *pgmap)
- {
- 	struct mem_section *ms = __pfn_to_section(pfn);
- 	DECLARE_BITMAP(map, SUBSECTIONS_PER_SECTION) = { 0 };
- 	unsigned long *subsection_map;
--	int rc = 0;
- 
- 	subsection_mask_set(map, pfn, nr_pages);
- 
- 	subsection_map = &ms->usage->subsection_map[0];
- 
- 	if (bitmap_empty(map, SUBSECTIONS_PER_SECTION))
--		rc = -EINVAL;
--	else if (bitmap_intersects(map, subsection_map, SUBSECTIONS_PER_SECTION))
--		rc = -EEXIST;
--	else
--		bitmap_or(subsection_map, map, subsection_map,
--				SUBSECTIONS_PER_SECTION);
-+		return -EINVAL;
-+	if (bitmap_intersects(map, subsection_map, SUBSECTIONS_PER_SECTION))
-+		return -EEXIST;
-+
-+	/* Taint the sections before marking the subsection map valid. */
-+	section_taint_zone_device(ms, pgmap, nr_pages);
-+	bitmap_or(subsection_map, map, subsection_map, SUBSECTIONS_PER_SECTION);
- 
--	return rc;
-+	return 0;
- }
- 
- /*
-@@ -733,7 +752,7 @@ static struct page * __meminit section_activate(int nid, unsigned long pfn,
- 		ms->usage = usage;
++	old = cfg_mac;
+ 	cfg_mac.admin = true;
+ 	cfg_mac.fec = PRESTERA_PORT_FEC_OFF;
+ 	cfg_mac.inband = neg_mode == PHYLINK_PCS_NEG_INBAND_ENABLED;
+@@ -328,6 +329,7 @@ static int prestera_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 		cfg_mac.mode = PRESTERA_MAC_MODE_SGMII;
+ 		break;
+ 	case PHY_INTERFACE_MODE_SGMII:
++		cfg_mac.speed = SPEED_1000;
+ 		cfg_mac.mode = PRESTERA_MAC_MODE_SGMII;
+ 		break;
+ 	case PHY_INTERFACE_MODE_1000BASEX:
+@@ -338,6 +340,19 @@ static int prestera_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 		break;
  	}
  
--	rc = fill_subsection_map(pfn, nr_pages);
-+	rc = fill_subsection_map(pfn, nr_pages, pgmap);
- 	if (rc) {
- 		if (usage)
- 			ms->usage = NULL;
-
++	/* Firmware may not report link up after the mode, speed or inband
++	 * setting of an enabled port changes until the port is disabled and
++	 * re-enabled.
++	 */
++	if (old.admin && (old.mode != cfg_mac.mode ||
++			  old.speed != cfg_mac.speed ||
++			  old.inband != cfg_mac.inband)) {
++		old.admin = false;
++		err = prestera_port_cfg_mac_write(port, &old);
++		if (err)
++			return err;
++	}
++
+ 	err = prestera_port_cfg_mac_write(port, &cfg_mac);
+ 	if (err)
+ 		return err;
 -- 
-2.56.1
+2.53.0
+
+
 
