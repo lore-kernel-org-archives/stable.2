@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796361833;
-	b=yZCgGFgZqT6krFi0km20K2GSk0OMVKDFYgJCVnXpe8P31+AoIxak3kwcehcVtcAVP1xA
-	 H4G79yPV5qxZcyXajtTQN/nBaTiGTZqviLecZzQ4zLpsi3b43no6WQqGHlBjaHic5i9oF
-	 FZ5WQY8YSbuCSkZgFn6pupN4ftCAyymF0N+W/tjvrGhdplWzPOSxYDyxFRQ7DVz92f0zN
-	 kKkWGMWnqLNOHbEqTMXfLSWkM+8Dm/kP1Yzg6q0bt7JhsgK80DKla4U8TCCIMQQxg9nUa
-	 V6L7Tq6JzCH8MQlAjgfwgMmRpI6vNjbMHEQsDAZ9PlZ/ScK+Goczg+jlwXJbCDjstAA==
+	b=GGbMJYbzxZ7kzXVay2hF/6+PSTAcBV0sLCkjTrhGoVM7b4RuH4ncevxLj8PKv5IsbHVa
+	 pvZmUkpB2MdCmWaRtJ21UmAPyHI6Eaxt4SxKUsTS9tfTl22i74aFp4/KsO5FVdV3loE0r
+	 jlvtCHFL4Y/99ppWhRjqCKOyMU+riPc2M381HiFHO4yR98+uXNZEGakf/+Z74fUe5/ODJ
+	 yg52iH42Z8eV3iwf0tSLYeL8NNzfukpw60x3QZr3UPVSwiI54SPGNqn+mvASbMiu9vmkr
+	 fgWZKADknQpcwznIUuZ4ERZYApGohwArVeHCIAk0iGV+gAxm7IhT9cwsg7EWpdIt/6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796361833;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=rPlfzNw4Y1uQ5zSJQGe2i+hp9+sxLfWoPSh/Nx9iA3E=;
-	b=ucl2uuLVQfAiWLVyJGxftkw4/qHM/k55a+bZkrSo4f0yHU6T+vyElw9J+GMXdc13Dv2F
-	 2S4GUotEWmSEH/PbPTek7rloq/wapStVSmMGMO8g3xQ4cX626X0FIi8M+WcFAZlCBcCsd
-	 l4KJzPi6sk8IQYMGCBmw7Wee1EdV771VoJ+Y5+T972vjkCDRLhIt5IeFKfWOHJDJ5uadJ
-	 QMsw2jWm0sdZ3b8XgoV8WgbqKYcH3ruSiLBoMoXwTy0U7CtGehXt2IUDmmzN16tGA+0Wd
-	 QXOdkxYC39D1PlS9TOYzIGZw7Lrfpeh4P8uGMMTl3IVo9/qTG8Ftb20ta6f/qH3G7Pg==
+	bh=fBfsm1oCHsz1DiSN3kQs6/9m/2CmFUAPOwx9cCTemtE=;
+	b=w1TWdL+1d4dmpvM0I5m9FibIQPtuyGZuo+jvAE9Nzn+9DRabkcb8hVkzn+h5sCsy1eHJ
+	 C7rm0ADFBhQt1f+Xyg8ffhmTEDkZxUBVERCDL8oZ7Fmz8swnJpVnaqICdE4HRyI8SK4DE
+	 DYUcTs4ot6V3Ex8Tw0tCuM3TJ4wuJJhgawq/DkD5pO0Vu/NSiti6gwwRFxrwAE6dvaihR
+	 sjkX6DYTE5qcur8Yi/nRrWqS9WWCq5PU6N2TcyGWcJgfJ+wZfkCqmoz10/TR9dZDLo935
+	 NWHFVnFwFMLhwsk3ms/iNj344uW3W+mHsWOch9YQUUGYQ04opy0BhE9lHkHcu/lKjiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9T0zQY9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOv8niiJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C46606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 05:23:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD414606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 05:23:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9T0zQY9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E570C1F000C2;
-	Fri,  4 Dec 2026 05:23:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOv8niiJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBDFD1F000CE;
+	Fri,  4 Dec 2026 05:23:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796361832;
-	bh=rPlfzNw4Y1uQ5zSJQGe2i+hp9+sxLfWoPSh/Nx9iA3E=;
+	s=k20260515; t=1796361833;
+	bh=fBfsm1oCHsz1DiSN3kQs6/9m/2CmFUAPOwx9cCTemtE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l9T0zQY9/6mOF36kp8rHBfyYmzMDD8/afGCDWW6QbsZh3BNG2vSDLMGkJ4Ts8aoEk
-	 ZqKO+mp3uOIZzUBzGZMGMuHySOFs+Ox/KZCWsP6IYYok+CLE/KHK3q1ah9MISeUW0+
-	 9OQlc0jt7qscNzav3A2cN0UXyM1NX7V5wF9byir9Hp3+K6OWoCxpBsq+MIAjPRw/qH
-	 F6Ln0wnpY4/LHKTg4b9A24oMt1XVFffbCkWurDWnWm4gtRbH8V7DN2kFtaigWD+9u4
-	 4hqBWVpEC09o6r2LygJJIJFkpgoN2kld9D10wIUNXQXLpDN1x4ZRt7Z9FZNksK5osm
-	 Q+h4yy97J/2mw==
+	b=QOv8niiJ21xJWU5qmuXvo/oTU/UY57Wr4+Da0ZCsbTtjTs4zmaKXWa/gCVZCDTlRK
+	 kgw7AjI8+XAonhJLSPJAhBNPGoFMBX3sXwhhVtf6bt11qmpq/Y80mHq5VaWgOYWSU/
+	 lAD/e+6TcsmgU8tMa65PgOw5NW2lC2li8/afs5pri2CNf1FEXLNkqNxLZqhH3yunCk
+	 RjkMl8h5laDXqmy8ZVzm511T0MmZ0W+qPg+C5ediwPF51FFy2xaNkGMOm4f+DIwp5o
+	 SSPZXy6iaNRmKUAvT++5GNy7qzrbMO2bqfv/7H0ftK9S/NaSS1vagEMb72gHmfTY/r
+	 V7JrI2itScVhQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Shyam Prasad N <sprasad@microsoft.com>,
-	David Howells <dhowells@redhat.com>,
-	Steve French <stfrench@microsoft.com>,
+Cc: ozgun kultekin <ozgunkultekin@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 1/2] cifs: make retry logic in read/write path consistent with other paths
-Date: Fri,  4 Dec 2026 00:23:49 -0500
-Message-ID: <20261204052328.2761609-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y 2/2] smb: client: do not let the server grow a write subrequest
+Date: Fri,  4 Dec 2026 00:23:50 -0500
+Message-ID: <20261204052328.2761609-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120211-barge-cope-7560@gregkh>
+In-Reply-To: <20261204052328.2761609-1-sashal@kernel.org>
 References: <2026120211-barge-cope-7560@gregkh>
+ <20261204052328.2761609-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,216 +63,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Shyam Prasad N <sprasad@microsoft.com>
+From: ozgun kultekin <ozgunkultekin@gmail.com>
 
-[ Upstream commit 2c1238a7477a2e76a49161937fc20a04c74dbd76 ]
+[ Upstream commit f834c81f108f8bdb0e3aa8375a536fb6dda56c70 ]
 
-Today in most other code paths in cifs.ko, the decision of whether
-to retry a command depends on two mount options: retrans and hard.
-However, the read/write code paths diverged from this and would only
-retry if the error returned was -EAGAIN. However, there are other
-replayable errors in cifs.ko, for which is_replayable_errors helper
-was written. This change makes read/write codepaths consistent with
-other code-paths.
+smb2_writev_callback() takes the byte count from the SMB2 WRITE
+response, masks it with 0xFFFF if it is larger than the request (for
+old OS/2 servers), and then copies it into wdata->subreq.len.  A server
+can return a count that is still larger than the request after the
+mask, for example 0x8002 for a 5-byte write or 0xFFFF for a 4 KiB
+write, and the subrequest then covers data that was never sent.
 
-This change also does the following:
-1. The SMB2 read/write code diverged significantly (presumably since
-they were changed during netfs refactor at different times). This
-changes the response verification logic to be consistent.
-2. Moves the netfs tracepoints to slightly different locations in order
-to make debugging easier.
+netfs uses the subrequest length to decide how far the write collector
+may advance.  With a grown subrequest the collector moves collected_to
+past the data that was issued: netfs_writeback_unlock_folios() walks
+folio_queue slots that were never filled, and
+rolling_buffer_delete_spent() frees folio_queue segments that later
+in-flight subrequests still use.  This is a use-after-free that a
+malicious or broken server triggers from an ordinary write:
 
-Cc: David Howells <dhowells@redhat.com>
-Signed-off-by: Shyam Prasad N <sprasad@microsoft.com>
-Signed-off-by: Steve French <stfrench@microsoft.com>
-Stable-dep-of: f834c81f108f ("smb: client: do not let the server grow a write subrequest")
+  BUG: KASAN: slab-use-after-free in netfs_limit_iter+0xed4/0x1040
+  Read of size 1 at addr ff11000010561511 by task kworker/u8:4/63
+  Workqueue: events_unbound netfs_write_collection_worker
+   netfs_limit_iter+0xed4/0x1040
+   netfs_retry_writes+0x1410/0x1e90
+   netfs_write_collection+0x2647/0x3880
+   netfs_write_collection_worker+0x1cd/0x3e0
+  Allocated by task 141:
+   netfs_folioq_alloc+0x39a/0x470
+   rolling_buffer_init+0x29/0xc0
+   netfs_create_write_req+0x12f/0x840
+  Freed by task 42:
+   rolling_buffer_delete_spent+0xb1/0x220
+   netfs_write_collection+0x1f62/0x3880
+
+Never change the subrequest length from the response.  If the count is
+still larger than the request after the mask, fail the write with -EIO
+and record it with a new write_overlarge trace point, like the read
+path does with read_overlarge.  A short count still returns -ENOSPC as
+before.
+
+The folio_queue form of the use-after-free exists since
+commit cd0277ed0c18 ("netfs: Use new folio_queue data type and
+iterator instead of xarray iter").
+
+Fixes: 3ee1a1fc3981 ("cifs: Cut over to using netfslib")
+Cc: stable@vger.kernel.org
+Signed-off-by: ozgun kultekin <ozgunkultekin@gmail.com>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/cifsglob.h |  2 +
- fs/smb/client/smb2pdu.c  | 79 ++++++++++++++++++++++++++++++++++++----
- 2 files changed, 74 insertions(+), 7 deletions(-)
+ fs/smb/client/smb2pdu.c | 17 +++++++++++++----
+ fs/smb/client/trace.h   |  1 +
+ 2 files changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index 09a711268b6e2..28570dff312e7 100644
---- a/fs/smb/client/cifsglob.h
-+++ b/fs/smb/client/cifsglob.h
-@@ -1508,6 +1508,8 @@ struct cifs_io_subrequest {
- 	int				result;
- 	bool				have_xid;
- 	bool				replay;
-+	unsigned int			retries;	/* number of retries so far */
-+	unsigned int			cur_sleep;	/* time to sleep before replay */
- 	struct kvec			iov[2];
- 	struct TCP_Server_Info		*server;
- #ifdef CONFIG_CIFS_SMB_DIRECT
 diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-index 17230f94eea3b..b858eab40732f 100644
+index b858eab40732f..5b6813885f3e5 100644
 --- a/fs/smb/client/smb2pdu.c
 +++ b/fs/smb/client/smb2pdu.c
-@@ -4683,9 +4683,19 @@ smb2_readv_callback(struct mid_q_entry *mid)
+@@ -5056,14 +5056,23 @@ smb2_writev_callback(struct mid_q_entry *mid)
+ 		if (written > wdata->subreq.len)
+ 			written &= 0xFFFF;
  
- 			iov_iter_truncate(&rqst.rq_iter, rdata->got_bytes);
- 			rc = smb2_verify_signature(&rqst, server);
--			if (rc)
-+			if (rc) {
- 				cifs_tcon_dbg(VFS, "SMB signature verification returned error = %d\n",
--					 rc);
-+					      rc);
-+				rdata->subreq.error = rc;
-+				rdata->result = rc;
++		/*
++		 * The server must not report more bytes than were sent.  netfs
++		 * uses the subrequest length to work out which folios this
++		 * write has finished with, so it must not be changed here.
++		 */
++		if (written > wdata->subreq.len) {
++			result = smb_EIO2(smb_eio_trace_write_overlarge,
++					  written, wdata->subreq.len);
++			break;
++		}
 +
-+				if (is_replayable_error(rc)) {
-+					trace_netfs_sreq(&rdata->subreq, netfs_sreq_trace_io_retry_needed);
-+					__set_bit(NETFS_SREQ_NEED_RETRY, &rdata->subreq.flags);
-+				} else
-+					trace_netfs_sreq(&rdata->subreq, netfs_sreq_trace_io_bad);
-+			} else
-+				trace_netfs_sreq(&rdata->subreq, netfs_sreq_trace_io_progress);
- 		}
- 		/* FIXME: should this be counted toward the initiating task? */
- 		task_io_account_read(rdata->got_bytes);
-@@ -4766,6 +4776,14 @@ smb2_readv_callback(struct mid_q_entry *mid)
- 		if (rdata->got_bytes)
- 			__set_bit(NETFS_SREQ_MADE_PROGRESS, &rdata->subreq.flags);
- 	}
-+
-+	/* see if we need to retry */
-+	if (is_replayable_error(rdata->result) &&
-+	    smb2_should_replay(tcon,
-+			       &rdata->retries,
-+			       &rdata->cur_sleep))
-+		rdata->replay = true;
-+
- 	trace_smb3_rw_credits(rreq_debug_id, subreq_debug_index, rdata->credits.value,
- 			      server->credits, server->in_flight,
- 			      0, cifs_trace_rw_credits_read_response_clear);
-@@ -4814,7 +4832,7 @@ smb2_async_readv(struct cifs_io_subrequest *rdata)
- 	rc = smb2_new_read_req(
- 		(void **) &buf, &total_len, &io_parms, rdata, 0, 0);
- 	if (rc)
--		return rc;
-+		goto out;
- 
- 	if (smb3_encryption_required(io_parms.tcon))
- 		flags |= CIFS_TRANSFORM_REQ;
-@@ -4826,6 +4844,13 @@ smb2_async_readv(struct cifs_io_subrequest *rdata)
- 
- 	shdr = (struct smb2_hdr *)buf;
- 
-+	if (rdata->replay) {
-+		/* Back-off before retry */
-+		if (rdata->cur_sleep)
-+			msleep(rdata->cur_sleep);
-+		smb2_set_replay(server, &rqst);
-+	}
-+
- 	if (rdata->credits.value > 0) {
- 		shdr->CreditCharge = cpu_to_le16(DIV_ROUND_UP(io_parms.length,
- 						SMB2_MAX_BUFFER_SIZE));
-@@ -4861,6 +4886,17 @@ smb2_async_readv(struct cifs_io_subrequest *rdata)
- 
- async_readv_out:
- 	cifs_small_buf_release(buf);
-+
-+out:
-+	/* if the send error is retryable, let netfs know about it */
-+	if (is_replayable_error(rc) &&
-+	    smb2_should_replay(tcon,
-+			       &rdata->retries,
-+			       &rdata->cur_sleep)) {
-+		trace_netfs_sreq(&rdata->subreq, netfs_sreq_trace_io_retry_needed);
-+		__set_bit(NETFS_SREQ_NEED_RETRY, &rdata->subreq.flags);
-+	}
-+
- 	return rc;
- }
- 
-@@ -4995,14 +5031,20 @@ smb2_writev_callback(struct mid_q_entry *mid)
- 
- 	switch (mid->mid_state) {
- 	case MID_RESPONSE_RECEIVED:
--		trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_progress);
- 		credits.value = le16_to_cpu(rsp->hdr.CreditRequest);
- 		credits.instance = server->reconnect_instance;
- 		result = smb2_check_receive(mid, server, 0);
- 		if (result != 0) {
--			trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_bad);
-+			if (is_replayable_error(result)) {
-+				trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_retry_needed);
-+				__set_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags);
-+			} else {
-+				wdata->subreq.error = result;
-+				trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_bad);
-+			}
- 			break;
- 		}
-+		trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_progress);
- 
- 		written = le32_to_cpu(rsp->DataLength);
- 		/*
-@@ -5017,7 +5059,7 @@ smb2_writev_callback(struct mid_q_entry *mid)
  		cifs_stats_bytes_written(tcon, written);
  
- 		if (written < wdata->subreq.len) {
--			wdata->result = -ENOSPC;
-+			result = -ENOSPC;
- 		} else if (written > 0) {
- 			wdata->subreq.len = written;
+-		if (written < wdata->subreq.len) {
++		if (written < wdata->subreq.len)
+ 			result = -ENOSPC;
+-		} else if (written > 0) {
+-			wdata->subreq.len = written;
++		else if (written > 0)
  			__set_bit(NETFS_SREQ_MADE_PROGRESS, &wdata->subreq.flags);
-@@ -5058,6 +5100,7 @@ smb2_writev_callback(struct mid_q_entry *mid)
- 	}
- #endif
- 	if (result) {
-+		wdata->result = result;
- 		cifs_stats_fail_inc(tcon, SMB2_WRITE_HE);
- 		trace_smb3_write_err(wdata->rreq->debug_id,
- 				     wdata->subreq.debug_index,
-@@ -5080,6 +5123,14 @@ smb2_writev_callback(struct mid_q_entry *mid)
- 			      server->credits, server->in_flight,
- 			      0, cifs_trace_rw_credits_write_response_clear);
- 	wdata->credits.value = 0;
-+
-+	/* see if we need to retry */
-+	if (is_replayable_error(wdata->result) &&
-+	    smb2_should_replay(tcon,
-+			       &wdata->retries,
-+			       &wdata->cur_sleep))
-+		wdata->replay = true;
-+
- 	cifs_write_subrequest_terminated(wdata, result ?: written);
- 	release_mid(mid);
- 	trace_smb3_rw_credits(rreq_debug_id, subreq_debug_index, 0,
-@@ -5198,8 +5249,12 @@ smb2_async_writev(struct cifs_io_subrequest *wdata)
- 	}
- #endif
+-		}
+ 		break;
+ 	case MID_REQUEST_SUBMITTED:
+ 		trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_req_submitted);
+diff --git a/fs/smb/client/trace.h b/fs/smb/client/trace.h
+index 670612d1a4497..39b5ffe902510 100644
+--- a/fs/smb/client/trace.h
++++ b/fs/smb/client/trace.h
+@@ -150,6 +150,7 @@
+ 	EM(smb_eio_trace_user_iter,			"user_iter") \
+ 	EM(smb_eio_trace_write_bad_buf_type,		"write_bad_buf_type") \
+ 	EM(smb_eio_trace_write_mid_state_unknown,	"write_mid_state_unknown") \
++	EM(smb_eio_trace_write_overlarge,		"write_overlarge") \
+ 	EM(smb_eio_trace_write_rsp_malformed,		"write_rsp_malformed") \
+ 	E_(smb_eio_trace_write_too_far,			"write_too_far")
  
--	if (wdata->subreq.retry_count > 0)
-+	if (wdata->replay) {
-+		/* Back-off before retry */
-+		if (wdata->cur_sleep)
-+			msleep(wdata->cur_sleep);
- 		smb2_set_replay(server, &rqst);
-+	}
- 
- 	cifs_dbg(FYI, "async write at %llu %u bytes iter=%zx\n",
- 		 io_parms->offset, io_parms->length, iov_iter_count(&wdata->subreq.io_iter));
-@@ -5245,6 +5300,16 @@ smb2_async_writev(struct cifs_io_subrequest *wdata)
- async_writev_out:
- 	cifs_small_buf_release(req);
- out:
-+	/* if the send error is retryable, let netfs know about it */
-+	if (is_replayable_error(rc) &&
-+	    smb2_should_replay(tcon,
-+			       &wdata->retries,
-+			       &wdata->cur_sleep)) {
-+		wdata->replay = true;
-+		trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_retry_needed);
-+		__set_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags);
-+	}
-+
- 	if (rc) {
- 		trace_smb3_rw_credits(wdata->rreq->debug_id,
- 				      wdata->subreq.debug_index,
 -- 
 2.53.0
 
