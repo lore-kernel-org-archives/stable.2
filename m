@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382470;
-	b=SCgYYYDazQpvl7m2LFDY/nWwwY7BG87Y/GNlj2n7IknkCt3NjP4sMTvK/ofRHcGJYwwZ
-	 0rG/7dUdPDs/ff9d6bisPaGGtwZD4c3SMy9pESG8Vyv4kRBtpuD9oQicK8PmMW5QbmwR5
-	 K6Wsr0vDGmUe2RLpQbD7qmGECl8HkSddURGyOfdDrfHdoeJppCe6l6P4J3OAotvWwY+Mf
-	 QKFRXp98GLn8TUHvOvj4yiiv/R6SMADB12PZsbRPRQldM1GCBzFMIbnCXq0xRwVZv9eCr
-	 et4sWXtHRX9R/vacTP9t1ZOVcXvsMYNFJt/IMoiL/gC/m/2Mk/gy8I4KEkFZpKAKPzQ==
+	t=1796382472;
+	b=ClAHIa5WWjjVqR8uA+yzigqYL6MsO1aNLyZGRY05wy5n8Ohd+ucBPdd9IvJUDUuulUJK
+	 tpE9zGGYa5VNM11tOVJwq/C+RSmHoPV+a0S3+dIY6vNrGTH3tkah/mTN2JlywAmPWSSK4
+	 tcVgJiGb1Lge2zjzVaEZlSlVZmDGIxs5E4XDHmFv+HoJJ61hHdNmEDTfJuc4bQcSj5DJM
+	 MQf5YpM5YQFbGa+/HCz+Wq2EcdFlth99UYeJn5pVH7o5CjLYkTbweLZZqCWlLp6yXkz9A
+	 Fsuz8ELtmmQPnzjIxawMcoBJ0zgjUUWWm4NFF7Y4YrUGB13zxazr7gpyFZBy+QzJ3ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382470;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382472;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Wm1M6YY6Z1S5ggTpr8Jg2BYnBVHCizdB6WD/D9aZiiU=;
-	b=n1A8VvpTxpD6sb1nCzhjWjcS0masbzhGJBCAXid+2/RHWFXOngoh/14pKeV8r/yovay+
-	 vAqYThHVPPI7UtIEPM5yOMq7xxG857oS19APzmPlwlzuUphOCYFo4Fmh8VDq7yHwSSg2f
-	 CuwqJOUq8HRfQqbpebQt+3rBtauWzyXuKdEDZlMurjnamkL2CnWacvFMVy3DXJVxUYxcV
-	 TsLhQ35WJM3Z+7xEsEHY+Midl8UX586vkkJNFDR4Bjz2tCEa5Xa43RV0dalWH4t0RunWz
-	 KvmFp78Ev4+xJbSz2aSgf02Ek9rahI/bPZ2VykYfBqi4YspVwUMjkeqY4ZxUTK7gfLw==
+	bh=holqZZD3SXFrTqd7Maiwz5AFVkNhLZqBZ88kgRjTvwk=;
+	b=z+BmvCl5R+Tkfw4VMgLmD77Rs4EcAATGCLOKlVTXhs8QmRnjNrjTJQZlpMDkOS3p8qre
+	 7ZmE3yWw2DoInHEXyncB17UPuu+HZsdedZT7/miW8ydOR9JA1/av7f9Xnfg39UBmgB23A
+	 qzHWlaUGFSUdM2RyeS0ws78ddD97iTiKAEa82bTdTigrvPeHTtFlBL+ppF4/EgnIsoEt8
+	 JnGmVnHRZVUi03mel1gS4CIVKiL+RtpqUjA0++L0Zqo4AXkwHlEPV0JFMMtTkKNG/FkdR
+	 e5d0cpHYaEoicwqMmK1tIETZPrgQ8QC2/ul7I3fJ4dURS05qr7h+eiy1stgLQYeBFaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Sh/F1P2P";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g7sOCO2m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A102606A692;
-	Fri,  4 Dec 2026 11:07:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB917606A339;
+	Fri,  4 Dec 2026 11:07:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sh/F1P2P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC0231F00897;
-	Fri,  4 Dec 2026 11:07:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g7sOCO2m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20FF91F00897;
+	Fri,  4 Dec 2026 11:07:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382470;
-	bh=Wm1M6YY6Z1S5ggTpr8Jg2BYnBVHCizdB6WD/D9aZiiU=;
+	s=korg; t=1796382472;
+	bh=holqZZD3SXFrTqd7Maiwz5AFVkNhLZqBZ88kgRjTvwk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Sh/F1P2Pn8/uZ5ae5GElMkXfhFZZ+dNBapUkrUWTwMqh9dgBQtPbe0oFB8Cm94XYD
-	 WNLIgqx5IjuSGWyzTk1NXZDYNq1qpJHgWINlc/YFSvR+cl8NPR+oNgUgYjJppgOiks
-	 1/i2IhW+VtL13CscVZXlTePs6GPb0aKtDj6fC324=
+	b=g7sOCO2mF7KHbggoTAaEWL13kb99RzVe+pdQKvLFmc8ybKTlDNNRz10V7ErZAO2hD
+	 wjI3k0ORqku/H5sGZhOYDJo7htgBP9EScYzRkXT2zTc8hVzOb+CCjOcmVMXWTJ9qHq
+	 hmFWpf8YPAlw0PK5Tk5EvTIJSP4AWQ7BfMQAsIk4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Anton Lundin <glance@ac2.se>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.18 451/703] hwmon: (nct6775) Fix swapped temperature tolerance register writes
-Date: Fri,  4 Dec 2026 19:05:50 +0900
-Message-ID: <20261204100639.788717038@linuxfoundation.org>
+	Jaeyeong Lee <lee@jaeyeong.cc>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.18 469/703] net/tls: serialize context removal in tls_device_down()
+Date: Fri,  4 Dec 2026 19:06:08 +0900
+Message-ID: <20261204100640.258325376@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,45 +67,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guenter Roeck <linux@roeck-us.net>
+From: Jaeyeong Lee <lee@jaeyeong.cc>
 
-commit 3cc60eb1b9aa07da81593f8f027efefb67185144 upstream.
+commit 81c8333141b9aa465d98bb4c035284556e699701 upstream.
 
-sensor_dev_template_pwm_temp_tolerance uses index 0 (backed by
-REG_FAN_MODE via pwm_update_registers()) while
-sensor_dev_template_pwm_crit_temp_tolerance uses index 1 (backed by
-REG_CRITICAL_TEMP_TOLERANCE). However, store_temp_tolerance() checks
-if (index) with inverted branches.
+tls_device_down() moves each context to tls_device_down_list while
+holding tls_device_lock. It then drops its reference and removes the
+context after releasing the lock.
 
-As a result, writing to pwm*_temp_tolerance writes the new tolerance to
-REG_CRITICAL_TEMP_TOLERANCE instead of REG_FAN_MODE, while writing to
-pwm*_crit_temp_tolerance updates REG_FAN_MODE with temp_tolerance[0] and
-leaves REG_CRITICAL_TEMP_TOLERANCE unchanged.
+tls_device_queue_ctx_destruction() removes contexts from the same list
+under tls_device_lock. If it removes an adjacent context while
+tls_device_down() is deleting its node, the two list updates can
+interleave. One update can then target a context freed by the other path,
+causing a use-after-free write.
 
-Invert the index check in store_temp_tolerance() so index 0 updates fan
-mode registers via pwm_update_registers() and index 1 writes to
-REG_CRITICAL_TEMP_TOLERANCE.
+Drop the reference and remove the context in the existing
+tls_device_lock critical section. Keep tls_device_free_ctx() after
+releasing the lock.
 
-Fixes: cdcaeceb74ff ("hwmon: (nct6775) Add support for automatic fan control")
+This issue was found with a static analysis tool.
+
+Fixes: f6336724a4d4 ("net/tls: Remove the context from the list in tls_device_down")
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Cc: Anton Lundin <glance@ac2.se>
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+Link: https://patch.msgid.link/20261112043209.102404-1-lee@jaeyeong.cc
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/nct6775-core.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/tls/tls_device.c |   10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
---- a/drivers/hwmon/nct6775-core.c
-+++ b/drivers/hwmon/nct6775-core.c
-@@ -2958,7 +2958,7 @@ store_temp_tolerance(struct device *dev,
+--- a/net/tls/tls_device.c
++++ b/net/tls/tls_device.c
+@@ -1349,6 +1349,8 @@ static int tls_device_down(struct net_de
+ 	spin_unlock_irqrestore(&tls_device_lock, flags);
  
- 	mutex_lock(&data->update_lock);
- 	data->temp_tolerance[index][nr] = val;
--	if (index)
-+	if (!index)
- 		err = pwm_update_registers(data, nr);
- 	else
- 		err = nct6775_write_value(data, data->REG_CRITICAL_TEMP_TOLERANCE[nr], val);
+ 	list_for_each_entry_safe(ctx, tmp, &list, list)	{
++		bool free_ctx;
++
+ 		/* Stop offloaded TX and switch to the fallback.
+ 		 * tls_is_skb_tx_device_offloaded will return false.
+ 		 */
+@@ -1386,17 +1388,19 @@ static int tls_device_down(struct net_de
+ 		 */
+ 		spin_lock_irqsave(&tls_device_lock, flags);
+ 		list_move_tail(&ctx->list, &tls_device_down_list);
++		/* Serialize the final removal with sk_destruct. */
++		free_ctx = refcount_dec_and_test(&ctx->refcount);
++		if (free_ctx)
++			list_del(&ctx->list);
+ 		spin_unlock_irqrestore(&tls_device_lock, flags);
+ 
+ 		/* Device contexts for RX and TX will be freed in on sk_destruct
+ 		 * by tls_device_free_ctx. rx_conf and tx_conf stay in TLS_HW.
+-		 * Now release the ref taken above.
+ 		 */
+-		if (refcount_dec_and_test(&ctx->refcount)) {
++		if (free_ctx) {
+ 			/* sk_destruct ran after tls_device_down took a ref, and
+ 			 * it returned early. Complete the destruction here.
+ 			 */
+-			list_del(&ctx->list);
+ 			tls_device_free_ctx(ctx);
+ 		}
+ 	}
 
 
