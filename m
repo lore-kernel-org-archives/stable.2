@@ -1,94 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796419092;
-	b=kdLUJtUAXZxj21NDVkA+Yu6DMhs8FnoH118NhNx+E7xyifCl9OQly8rhdS1PHQrcWm4E
-	 OERYEE1j6wxP8E/OjgrEt9mkKaDAzMkEIcV8KUwBH67Ua8PyWPqm8Uv5GCNHKZJ1l20S1
-	 yEOvrbf9izyaZVWS3hQpO2hMzlL/OnM364hhQoHTn2GIFAwC5E67wdv50r7AO3Spam2X2
-	 NeLu3CX2Jo6JH13YwfFsnr53uYJIxaSNR0IZNDSgWpe5WDI4bt+3VPgBdugjnv76FYVVw
-	 rDSXR8u5hWMnW4o8K2D+C11p4WnTucTix15qLGOrWe42EUTmhiVZ5qgp/TDbdyUZ2OQ==
+	t=1796419163;
+	b=3EoioIhaT+re2vw//+y3Pqc1NXskxlDxNTLKSLRDex9bH0HZVHztE36860p518QdG3qn
+	 rzLEq2ajQ4bdP3FH/lnQaH1v1BpzA9HNI5/d6sjbhSND63KwNY8/Qt3AbVRc0mlKjnueE
+	 2Sfp7kbqyyhd5chiMT5CrKPk/OFbvipRlGBy4xfvvgpEhZqfo1osF4aUUNciouuJrI1j+
+	 pd4UXTTrR77QYwnGodMISs47iw0Cq25KA01HBhwSW/eMXRV+YJAtCQbUZ7YP3vsRfVk8Q
+	 uHSso0/wMjRVPtPiqaS7W7So2lK3HPETYsO5y0qNon/yivY+rjpnWFzq2tIUGrUf0rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796419092;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=CURIHkoZshuQth7dQAqT2fxUbCosMBKsIfrzfL1uyJs=;
-	b=EzS2yD1rYMAD6QDObjRtzsyI/u15Hg6CtaZWpOo2Ic4cOXX7RlIerbrkhOXppH/ksdfM
-	 MXDaOTZZ7XuI6LgC6/e5QidzChknofZadrSB1yhTissu5/zJlxzc8ct/ytWrhr7gzBovc
-	 hGddFmF++A5O1K5jtfT3Xkh/Nj9ENbQt7X56pXP0Pkhg9ltXt8M5nmr+OycNmQtcT0n6/
-	 gB1IoPvXisM2JMa8m5yYDSuzt/vZgprxCNNa3dcoLg99AKsSywffKpzaPXfemnt4Z48do
-	 cKYNS74xb9QXk2oYjLjhV8Eva7Y979+kHjk/9nATKdLIhtakYAYLdjMAjg4Kw2TAQEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796419163;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=wQOgbfv1o7kp052JkD4UQZPjVK/Hls/UrpTC/T/P77g=;
+	b=rhSxu17AIlie+sNaapnxp25Pj/kyYepx1Tj55QSdvWk1hJASKohNKP7mImnFYBWS9887
+	 iImlt7DMNZdp9TcCJRBe/WS+kjKviq/MghIjU7egbqlUHOnlDZPzOseft663WkPcvGfPF
+	 w4Gl5QSPy2vOge63Ocqi9tpKHrMNttgp7sxsOXgWjB9fIyjETE5DjPigq8hneGkoSIGzt
+	 G5NFkHsDvy7a3BFGhFop95rmHrCvxGvKzXRxe2bHAVM6xds/FOMNLdeUsP3ft2uNSfPzZ
+	 CLELFAVySxK2xijFrQG4Xxw+G3SuJlpUKViU8Ik9qNOtcPLOhCdizMkZVKGygO+AAJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=trailofbits.com;
-	spf=pass smtp.mailfrom=trailofbits.com;
-	dkim=pass header.d=trailofbits.com header.i=@trailofbits.com header.a=rsa-sha256 header.s=google header.b=bKNwjN79;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=y1wC5Plp;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=jA1EXW7e;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C16606A32D
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 21:18:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32C16606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=trailofbits.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=trailofbits.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06210606A32D;
+	Fri,  4 Dec 2026 21:19:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06210606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=trailofbits.com header.i=@trailofbits.com header.a=rsa-sha256 header.s=google header.b=bKNwjN79
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3869f03af6aso1743396eec.1
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 13:18:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=trailofbits.com; s=google; t=1796419091; x=1797023891; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CURIHkoZshuQth7dQAqT2fxUbCosMBKsIfrzfL1uyJs=;
-        b=bKNwjN79Q2QwcspDlgrJc/tGk5dcGXq4wAF0s9xE4C43BksGjqp7LFgxLg3BgUuyaR
-         GJHLctBVdC9ROdlYaLyDsMEzQVcE1WTZS/Q7uZ9WrDe4LhOUdo2yT8y8ej5C5caZf2Kq
-         FB5KRrsR8wfusRgIFTwXhWRf9s9qYhk/tWU9AeWLVVILAsngrmHoPo7XEwDJU0Ex/SlO
-         b6u9kAQ1Vjf/a2GfSiAWfojoIx1h/uZNly+2VxPOqQrsgnUr+3ZgFx4C8Ueb3Edyk+PH
-         1mRWVm/jBSjkGueiAzbASG46aUxfPMGRlqz9mO9Mkwk/Blby0u351PW5wYDIn3RZE4zo
-         u5rA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796419091; x=1797023891;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CURIHkoZshuQth7dQAqT2fxUbCosMBKsIfrzfL1uyJs=;
-        b=np8eqg8dUxUgZrN/UstcZRjQ3hW5HR3rakmjTbZVXZ8ZGRftfJOUwndVPLDi+xWAHi
-         yo5tRIGFxki3snloM85d613fiwh+Dke/j0HspBWzhOOU44nmKd6Zbn0ovqf451bssJif
-         W9Bza7jSypQRejJGRHywO5i0J7gMXKi4tjgz99+Em+W9zhLSn82/xBTEBo0iAGRX7AVJ
-         JbSMHlpg9C6EfiSBnFyUc5qnTu6wIHaF2ML5OLBqwzkJnfpUQugB9jsHWw6sdKrDO63U
-         4dIqH5ZgUSHs0WvJGN2XB8YQ7oYze8N7LkfeMC//efUkKMsvrd36YqPjyPh28UYOcJM7
-         r3Mg==
-X-Gm-Message-State: AB4q+uGWEDqKDDuDvoddUREzW6e8jLxKe8xElBgAmpcrG17G7YvYku4M
-	Kl7GAMfw6nlwzUdSxaQIK90jynZTV/tkqdMr/buqafC1rwbOrv2XXxceWvowAG8+GrcBrSJOMeS
-	FmFuhpeo=
-X-Gm-Gg: AZFdTZedNdSMIhySPO8NC8cthNfTz1DOVL9kHpFQAXICR2CsvaELEXgl+RHGCpRDY8s
-	lwqpgEb+b6ZmPnd42S5jDEo+DLfUz8hQjfHp812wEe1X4CqXYkz/lTNGgRNVXQsilzRhLr/NRpu
-	TilXyPKeujnOf993lucRcqb8FaZb9qLWt+tHt83+Dk3oNCHhKdTrHsp57++hNlTv2so3BpfyQCk
-	UBC9Zc5UevM2xDoso+DFJuoJYwSI+xavEbP7taOP5+dxTmRjGl4r0ihFGMofwTzginrz+hL8GpA
-	AL/BydEBMYYTjyvJm3/TgqxZyCHm0tand1DosYrMBl/3HPTLd38qmvzJpdjQQvGs99jzU7+bvOy
-	4zfJKr8Yq/DpCRgg/E+G2iJaDucLTmG3omgBMhV9Zuzv+Tzov+ftyQEZCCv4m1iIb00ItWcI821
-	pqFm8CdV7fFSTFGmiHrKWTnDD1RuxVQQNIKdFw28NHwUSAvwqPkQpnHn4S2BJK5/LqO1o+YofWB
-	UzVTWXKecPLjxfCGOUrZu4ZLrfK5RclS+9cV17exQFvr0coBMuIQdReHADHpyV7maZG7KTUE0kt
-	P/thZ7txTnD0JZbMOgiYxHi3xCO88Bl94WNj37MJ4n2CuVYKkE4qJdOAPE6BcJmSuI+SDWc3DVQ
-	i7qyYD72paJ6bSP6c+YhhMZquyvc=
-X-Received: by 2002:a05:7300:dc10:b0:384:a3c5:35b8 with SMTP id 5a478bee46e88-38742cf7d1amr8104549eec.8.1796419091254;
-        Fri, 04 Dec 2026 13:18:11 -0800 (PST)
-Received: from localhost.localdomain ([2603:8003:6d40:6669:5df4:147d:1396:804f])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm11098929eec.5.2026.12.04.13.18.10
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 13:18:10 -0800 (PST)
-From: Artem Dinaburg <artem@trailofbits.com>
-To: stable@vger.kernel.org
-Cc: lance.yang@linux.dev,
-	ziy@nvidia.com,
-	david@kernel.org,
-	usama.arif@linux.dev,
-	akpm@linux-foundation.org,
-	linux-mm@kvack.org
-Subject: [6.18.y] Please pick the THP migration deferred-split fix
-Date: Fri,  4 Dec 2026 16:18:07 -0500
-Message-ID: <20261204211807.9645-1-artem@trailofbits.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=y1wC5Plp;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=jA1EXW7e
+Date: Fri, 04 Dec 2026 21:19:17 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796419159;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wQOgbfv1o7kp052JkD4UQZPjVK/Hls/UrpTC/T/P77g=;
+	b=y1wC5Plpx/kgGyW29eJatfCjA7hM/n0H7ipTmPHldq2F9VNZZBHBlSccotS0CDgtUbMBoH
+	xaFYVgCaFG1FYzh2m8EJI74GRoQl93Kk2l441N9FFwf7XUVjlDZdQfcaOGSFCy9OoZeZDA
+	cHeo9lCCb0wwUB5XWpUqgQH+NImbadapTbOhnHRYDuPPNdUm2ZtINh/gxLtwMpbNE1VJfG
+	af7GKF1/amWkrp72SuU5MFHwfEthz4OwLR8rSL6S6oaP7pRL/BavbVDkW+szx77QzkPt5M
+	5mhyglZ3eFxvRbSDZdh2XjmhbGCbQGJeMar8h5UUZzf5TVx/6wK7T8K50Aeong==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796419159;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wQOgbfv1o7kp052JkD4UQZPjVK/Hls/UrpTC/T/P77g=;
+	b=jA1EXW7eYdprw2nWl3INd6mADQJ6N582Vo2xj/B7Wc4leE1o6mQv/44HBJui/7M4pkCjKu
+	NtjlfK+5KZrT+ZDA==
+From: tip-bot2 for =?utf-8?q?Beno=C3=AEt?= Monin <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: timers/core] time/sched_clock: Call
+ enable_sched_clock_irqtime() with IRQs enabled
+Cc: "Chen-Yu Tsai" <wenst@chromium.org>, benoit.monin@bootlin.com,
+ Thomas Gleixner <tglx@kernel.org>, Herve Codina <herve.codina@bootlin.com>,
+ stable@vger.kernel.org, x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261113-sched-clock-might-sleep-v1-1-e11e404fba10@bootlin.com>
+References: <20261113-sched-clock-might-sleep-v1-1-e11e404fba10@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,39 +79,89 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
+Message-ID: <179641915733.2082270.11716388502820703590.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+The following commit has been merged into the timers/core branch of tip:
 
-Please pick the following commit for 6.18.y to fix CVE-2026-46017.
+Commit-ID:     08ae43ac43019abf1161e75db98075ee1f20f052
+Gitweb:        https://git.kernel.org/tip/08ae43ac43019abf1161e75db98075ee1f2=
+0f052
+Author:        Beno=C3=AEt Monin <benoit.monin@bootlin.com>
+AuthorDate:    Fri, 13 Nov 2026 17:40:09 +01:00
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Fri, 04 Dec 2026 22:16:34 +01:00
 
-commit 3bac01168982ec3e3bf87efdc1807c7933590a85 ("mm: fix deferred split
-queue races during migration")
+time/sched_clock: Call enable_sched_clock_irqtime() with IRQs enabled
 
-On 6.18.y, migration restores userspace mappings before requeueing the
-destination folio. A concurrent unmap can mark it partially mapped and
-trigger a warning when migration requeues it. The fix requeues it before
-restoring the mappings. It also keeps an underused folio on the split
-queue when the shrinker cannot lock it.
+sched_clock_register() disables interrupts with local_irq_save() and
+calls enable_sched_clock_irqtime() before restoring them.
 
-6.18.27 includes the migration prerequisite as 944a6864aa06, upstream
-commit a2e0c0668a3486f96b86c50e02872c8e94fd4f9c ("mm: migrate: requeue
-destination folio on deferred split queue").
+With CONFIG_IRQ_TIME_ACCOUNTING, enable_sched_clock_irqtime() calls
+static_branch_enable(). With CONFIG_JUMP_LABEL and CONFIG_HOTPLUG_CPU,
+this takes cpus_read_lock(), which eventually calls might_sleep() from
+percpu_down_read_internal(). So with CONFIG_DEBUG_ATOMIC_SLEEP the
+following is reported:
 
-Both shrinker prerequisites shipped in 6.18.51.
+  BUG: sleeping function called from invalid context at include/linux/percpu-=
+rwsem.h:51
+  ...
+  Call Trace:
+  ...
+  [<a8000001008ad9c4>] __might_resched+0x3ac/0x3d0
+  [<a8000001008598b0>] percpu_down_read_internal.constprop.0+0x30/0x1b8
+  [<a800000100af5ddc>] static_key_enable+0x14/0x30
+  [<a80000010099b600>] sched_clock_register+0x2a0/0x370
+  ...
 
-commit ad7c7f4576a5977b4ec4ac5dd090ab3f81ca7c6f ("mm: thp: introduce
-folio_split_queue_lock and its variants")
+Most callers of sched_clock_register() are early init functions,
+for which might_sleep() stays silent because system_state is still
+SYSTEM_BOOTING. However, platform drivers such as timer-nxp-stm,
+timer-ti-dm, timer-mediatek and timer-rzn1, as well as the mips-gic-timer
+promotion work, call it later, where the warning is reported.
 
-commit 776bde7caf80f6af72b087cafe7d9f607b14716d ("mm: thp: use
-folio_batch to handle THP splitting in deferred_split_scan()")
+Only the sched_clock data update requires interrupts to be disabled.
+Enabling IRQ time accounting only flips a static branch, so restore
+interrupts before calling enable_sched_clock_irqtime().
 
-The fix applies unchanged to 6.18.66. It is in mainline from 7.1 and in
-7.0.y from 7.0.4. The fix is also missing from 6.12.y, where migration
-still restores mappings before requeueing the folio.
+Fixes: 2707745533d6 ("time/sched_clock: Disable interrupts in sched_clock_reg=
+ister()")
+Reported-by: Chen-Yu Tsai <wenst@chromium.org>
+Signed-off-by: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Tested-by: Herve Codina <herve.codina@bootlin.com>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261113-sched-clock-might-sleep-v1-1-e11e404f=
+ba10@bootlin.com
+Closes: https://lore.kernel.org/lkml/20261109095036.GA722431@google.com/
+---
+ kernel/time/sched_clock.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Compile-tested on 6.18.66 (huge_memory.o, migrate.o).
-
-Thanks,
-Artem Dinaburg
+diff --git a/kernel/time/sched_clock.c b/kernel/time/sched_clock.c
+index f3aaef6..b4e317b 100644
+--- a/kernel/time/sched_clock.c
++++ b/kernel/time/sched_clock.c
+@@ -238,12 +238,13 @@ void sched_clock_register(u64 (*read)(void), int bits, =
+unsigned long rate)
+ 	pr_info("sched_clock: %u bits at %lu%cHz, resolution %lluns, wraps every %l=
+luns\n",
+ 		bits, r, r_unit, res, wrap);
+=20
++	/* Restore interrupts now as enable_sched_clock_irqtime() might sleep */
++	local_irq_restore(flags);
++
+ 	/* Enable IRQ time accounting if we have a fast enough sched_clock() */
+ 	if (irqtime > 0 || (irqtime =3D=3D -1 && rate >=3D 1000000))
+ 		enable_sched_clock_irqtime();
+=20
+-	local_irq_restore(flags);
+-
+ 	pr_debug("Registered %pS as sched_clock source\n", read);
+ }
+ EXPORT_SYMBOL_GPL(sched_clock_register);
