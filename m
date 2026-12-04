@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388368;
-	b=sWAHqCuALYYMEnMoNyMN9bRSK2wIqfP+Xjn/FsXfHKTASY0qjdvNtxiHJ3VRCGwW0BcX
-	 dJ1qp4CQUSqhfwc7UXWXSkcuy9o1isqtOkaDM3zdfUNtzMFza/nhBdXb9m+Lz2FRfiwAk
-	 GNlywl33J6REcqXaLR8o9Fgd/ERZqpOCtXYVv8Kdp5hnmxRzJgd39IA+Ddg25NmFcKuVB
-	 wDHPuOW/Na7rxQEoEcD9Ca4ZdqifluljFV8KWqXf0YlTL8w2IpOMdD4a88tNhY+AQtcnQ
-	 sLGoEiyN+rdnVedDdclk6T7TzefrnTesP+Z8ddedbmhxhAz/G0cSK+slTovSKbco1rw==
+	t=1796388373;
+	b=RgzQ+iZoOcDo3vg+mhRp5zQWhgA9MZz4dLqsBRo63iRBDJpmpW06skjmFlobnTNo2sV5
+	 2RNM6DYQVRDHBMND/G2IknGLLlXMVBSrOcw7UflvYaEciDXnkepwRjNMluBmFiTQdYeKV
+	 mE2agDSf16XhDIcajx5qyCWIktu+v5I5yiaBTOgmt6nm1kIQXgd1WC+T1cPAtRyWLBDTP
+	 r91BpPzJstC5wmuKmC/5k0fMkeiKE5zNvDEyDqR+nuTzoe75a1xnVzzDHbufUo4b30V0S
+	 jkfrtw0VthPZ8rdPF0MGOplcVzd1Zq99XBW533LU39JPLu5aXCcTnShsBOo9NJi5Rkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388373;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6mnGG0HE8LcAm5WsxLEYQffj6AOgWmD+jEj2BkoBjT4=;
-	b=Rb6TO6eVYvv7sYYFbY3x5JS1Ui75PV19YjgF2esOnLcAMzzJCNYlF6u/9ntqg8r3CS7C
-	 NKB3Oeke1D0yX8UBCwRnUOYXPqeCSmOGyf0C0/HxPo7zX/lfPfSfUDoDFvd1e2oPoBcP4
-	 MsGZcWy5QBkuheLD3SBAMM1AVTJdsCWWk1C8lajEUkztJRjLCe/TLfsDd6AKOLGDbthXO
-	 YdFfRmkh4L1I8DYfyUMLNl+opedraR3WxFKMKbl45GQ2bSlVRb0FGOmTY0jrJN0oUHQRA
-	 QFQd3dk0EbUkXlkG0u3Goe7hvbF2ZDIpv0W+EqgGraU1dcRwqc4+qYHGafC1JubhIzA==
+	bh=MhXlYxHrSH3bVAskdUwG1DbggUN/k6LAgOklrql51+Y=;
+	b=qi1/RUojqJmxi09zcxv2ueBQ8MFW0tlEf395to65xEhzCOJxdM+zMi9hmJQSNoFDTS9r
+	 IYVFCebm2sZsIrhFAYIJZghKXE1PUY4xs1n+WOiMz69lzvfZR8ZwMaleob07UtdR+V+OX
+	 PBV+YMAeR+zSh70p+8L5CNcti+U9yCyhxRbnh6ynqA9+h915MWkz/joA8yNXTex27Yq/L
+	 ITzZSbVj10v+mmUUXl9BZ8CGjM6pZXN4y/84paTUC3VhOOmmba3xJ+kKqpbQgOHhgP8y1
+	 LG0ITdY7KGYuooNgb2O7E795IqBiUjydOukdVBAezGhzNkztfCEkGhIJJNWiZQ9sUZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GW+GqkI2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tksNEDdD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66AF4606A322;
-	Fri,  4 Dec 2026 12:46:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5F2A606A32F;
+	Fri,  4 Dec 2026 12:46:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GW+GqkI2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51F781F00931;
-	Fri,  4 Dec 2026 12:46:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tksNEDdD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 022911F00931;
+	Fri,  4 Dec 2026 12:46:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388367;
-	bh=6mnGG0HE8LcAm5WsxLEYQffj6AOgWmD+jEj2BkoBjT4=;
+	s=korg; t=1796388373;
+	bh=MhXlYxHrSH3bVAskdUwG1DbggUN/k6LAgOklrql51+Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GW+GqkI2LFPJitQP4ZcPRDN1sCTyq7vjsRc4yZXwiGHJfEir5vxTOSgfNxQ/9ky4h
-	 nZQSwdLKPw+Gig4zgvL0peoorDjMSSpmuF9+5S7z+sus5uRrysDAw2L0HEiSK4DEqp
-	 w7Oqbs+IZGe/RdkeL49iKBQoLzc5PdRMWvxB4tR0=
+	b=tksNEDdDJdAlh2a8tDrY+T05Fvph8VjR+6QNgW0nrvA5SwT2dHOLLwvSe0btT1psK
+	 HGgO5MvcGu0fhSxtsybqmry3CPQBm9vIwQ2OsGgXWwY8yv3CgN29qL4EXGmdXykEfz
+	 WcztDFarw/RsqerxRC3Iidjdp2Mqxowx9crkZz5w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tim Budding <tim.budding@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.1 0536/1059] sctp: abort unordered partial delivery when its message is skipped
-Date: Fri,  4 Dec 2026 19:01:07 +0900
-Message-ID: <20261204100658.092605889@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Robert Baldyga <r.baldyga@samsung.com>,
+	Josef Bacik <josef@toxicpanda.com>
+Subject: [PATCH 6.1 0589/1059] serial: samsung: dont leak the tty on an RX IRQ
+Date: Fri,  4 Dec 2026 19:02:00 +0900
+Message-ID: <20261204100659.404306986@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,46 +72,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tim Budding <tim.budding@gmail.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-commit 05852c8b70f2291a50bb3f740a66ce9caf9cb98d upstream.
+commit 7ada442f5ef77f8d53f608a0141a5e88a888ca9f upstream.
 
-When an I-FORWARD-TSN skips unordered messages on a stream,
-sctp_intl_skip() only aborts the stream's unordered partial delivery if
-the MID being delivered is lower than the skipped MID. If the skipped
-message is the one being partially delivered, partial delivery stays in
-progress: no PARTIAL_DELIVERY_ABORTED is sent, and the next unordered
-message on the stream is delivered as the rest of the abandoned one.
+s3c24xx_serial_rx_chars_dma() starts by taking a reference to the tty.
+If the interrupt is not a receive timeout, it switches the port from PIO
+back to DMA and leaves through the "finish" label, which does not drop
+the reference.
 
-Abort the partial delivery when the MID being delivered is at or below
-the skipped MID, as the ordered case already does.
+A port with RX DMA changes to PIO on every receive timeout, that is at
+the end of every burst of data, and comes back this way when the next
+burst starts.  So each burst takes a reference which is never dropped,
+and the tty structure is not freed when the port is closed for the last
+time.
 
-Reproduced on an unmodified kernel with the uo_pd test of the
-sctp_ifwdtsn.sh selftest added later in this series; its partial
-delivery checks pass with this fix. Reproduction and fix done with AI
-assistance.
+Drop the reference on both paths.
 
-Fixes: de60fe910543 ("sctp: implement handle_ftsn for sctp_stream_interleave")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tim Budding <tim.budding@gmail.com>
-Acked-by: Xin Long <lucien.xin@gmail.com>
-Link: https://patch.msgid.link/20261105050225.49292-2-tim.budding@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: b543c301c2c5 ("serial: samsung: add DMA support for RX")
+Cc: stable <stable@kernel.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Peter Griffin <peter.griffin@linaro.org>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>
+Cc: Jiri Slaby <jirislaby@kernel.org>
+Cc: Robert Baldyga <r.baldyga@samsung.com>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Link: https://patch.msgid.link/20261027-tty-llm-v1-21-99b0202ae546@linuxfoundation.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/sctp/stream_interleave.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/tty/serial/samsung_tty.c |    5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
---- a/net/sctp/stream_interleave.c
-+++ b/net/sctp/stream_interleave.c
-@@ -1261,7 +1261,7 @@ static void sctp_intl_skip(struct sctp_u
- 	struct sctp_stream *stream  = &ulpq->asoc->stream;
+--- a/drivers/tty/serial/samsung_tty.c
++++ b/drivers/tty/serial/samsung_tty.c
+@@ -742,14 +742,13 @@ static irqreturn_t s3c24xx_serial_rx_cha
  
- 	if (flags & SCTP_FTSN_U_BIT) {
--		if (sin->pd_mode_uo && MID_lt(sin->mid_uo, mid)) {
-+		if (sin->pd_mode_uo && !MID_lt(mid, sin->mid_uo)) {
- 			sin->pd_mode_uo = 0;
- 			sctp_intl_stream_abort_pd(ulpq, sid, mid, 0x1,
- 						  GFP_ATOMIC);
+ 	s3c24xx_serial_rx_drain_fifo(ourport);
+ 
+-	if (tty) {
++	if (tty)
+ 		tty_flip_buffer_push(t);
+-		tty_kref_put(tty);
+-	}
+ 
+ 	wr_regl(port, S3C2410_UTRSTAT, S3C2410_UTRSTAT_TIMEOUT);
+ 
+ finish:
++	tty_kref_put(tty);
+ 	uart_port_unlock(port);
+ 
+ 	return IRQ_HANDLED;
 
 
