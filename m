@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796353984;
-	b=e6JDijuSk9+GqAo53MdK2oItlIl9cyi/9oBVim9WLKJXI0tZjPUXaNbegq5+GA7hu5M1
-	 Z4UhN7Xo3aTkrwZq9ejfNIocArp8zixlMkDKg+7sm/MiKfx/69lAlm2vi+Uwn5dj87mD9
-	 oAnFqSghRbvNAWM/kNsEXbRZIuPXBHaNTAAsqnE1VfclYYOnlgSELkNPRGShQY2GmLwxZ
-	 XvmAeNVHo5x0O+Kd0kPtpntHicI37/eAao6lxOzGl+nsZMxOT6BEUl2xxQSy+PFYNZ6dL
-	 JF+3lR2ueZZFHv2PP/VxomTuvA5XvWy821bGfgx3ucEfIh0izQ/1FMTSsQ5KSEXoXBQ==
+	t=1796354017;
+	b=WTbJpJFwrKulbaQr8k2ZGXUmwiLeRlAQ3eQCG8OIQ8PRJ2iIpbtXOI89VzVM7uAjxDPO
+	 jHJMp3CaYhkvP1zzRGLvaBHGilHBtqDa/qemnEhshjpwFke9+UKpJJRg8ljWXjkDULgTI
+	 bavV9VCVfu55MM5cBzeTEr8FIfmvVbmklhYHRZsR9DXP1rYkMQWLIDa8W9i11BMWV/0lq
+	 TS2TadTFEOx1R59+WmuC28mQmyPmJcpZsMaiFwrSvFivyvJjU3ynilxNJHhCEHQSTXhf5
+	 5ZaTMsyKeVIMGWwEaNwNirwWCUr0KXe44+Mc5K4S0OwRT9pilO9e0LHWQWbrcQ3fcWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796353984;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354017;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=5L2fvSNAs2/IZ52X/KhLSHrfJxauzZtXvYi9WqzBEEs=;
-	b=aKle+SzhIPj9U03IMsN84+5s+Ig9c16WsCeoJ5j2M23WxcdLh338FAL5xrO6Qk6K0fX7
-	 BLeCyz593PXSkL/CowtzLKcRxj2Py+O5UtccaoH2zuvi8zDldSTGOD1psUfJyq892ma3O
-	 IMoarXYvYLk/lTeBrbCC9oMrFnFYD5Q2qaradVksMhw4NXKIZkEbN23PekpoVU+4XMjj3
-	 GWT+6lGm//fSXXmwHlSFKE8tEZjO+PW9ICwOAz6qINQL/Ygsi1A0y9vxLMWkMUM0pY1fi
-	 6jePaE9ThIbL5doeJRBKMM3PTi9KY6yVUuPcD2eCBDU+aoL3BdwdlqljgU1HrsSWMsg==
+	bh=/v2v2vTihAOivLrnkdu0hDubjsTJxLfNZB1AKd5jE2U=;
+	b=bbCPzkVwCcCyCNxGG/O3QIphBcCrWLzaKuU2wMf/gm356U5fHp5oPGy1ZAIF8xdUBBux
+	 m4bFd63cmhCiP9v4AMBatJXUktjfoEvnEhVcVLYP/pfLheAeHvansMqcqcr3aMMdHo+dR
+	 gs5HYY7pztM9NlvbjmiMjIqrX4u3sXRGaBU/xBMbWi+0G1iXmuDvN+bw7LNBj40RH/7yu
+	 u/DyAfNTq57e5YozXQ5UkyxG9OYsiF0UXsDEC56k6FZVhr/NUwic5JFEBh4RnI05/Y8q/
+	 4p83c3h4K6HfuFCQM5NEkrDq+Lz4RuJjUciheM2nE4WlVL/bsoLOgyWe9ybr6b0WD/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gVPlZ9NG;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kgDoKiX0;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 399F1606A322;
-	Fri,  4 Dec 2026 03:13:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 399F1606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE36606A32C;
+	Fri,  4 Dec 2026 03:13:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AE36606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gVPlZ9NG
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kgDoKiX0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=5L
-	2fvSNAs2/IZ52X/KhLSHrfJxauzZtXvYi9WqzBEEs=; b=gVPlZ9NGGdWIPGOtr4
-	laYijvftEmsIoqOsl94cmF9LP0WhAuhqWhrOjF02HYeRnmB3Ih9UY+sTOn2oP4Qy
-	dbfh7bR1t126qaNDxcFpOW1t1z51igwzYquBoJkdJR+MrExDy/FdDDFfjIUh9bVr
-	ksJfpU/h3xAyYjqNt+n4GADh0=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/v
+	2v2vTihAOivLrnkdu0hDubjsTJxLfNZB1AKd5jE2U=; b=kgDoKiX0uxtDDK2Vf2
+	xFov7fjTAOA/eUUhK98RUEXeAA55PhZx7bUooeGV5uuSwWR2+eYumkYxVl0FBj97
+	b2j5EzCxvJd3QAbxb2EPTnkmKIXrPf2nvZ3Pe4G8qp3cXqR5P61Wc3sFQblNSSOL
+	x2GgiwzkIi6dAH/FQzLmoogvo=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3n0etLxJruDK_MQ--.15889S2;
-	Fri, 04 Dec 2026 11:12:46 +0800 (CST)
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3H+LbLxJrwbC_NA--.19642S2;
+	Fri, 04 Dec 2026 11:13:32 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Viresh Kumar <vireshk@kernel.org>,
-	Nishanth Menon <nm@ti.com>,
-	Stephen Boyd <sboyd@kernel.org>
-Cc: linux-pm@vger.kernel.org,
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] OPP: unlink opp_table from lazy_opp_tables before freeing required_opp_tables
-Date: Fri,  4 Dec 2026 11:12:43 +0800
-Message-ID: <20261204031243.1758640-1-zihengw03@163.com>
+Subject: [PATCH] Input: cyapa - serialize firmware update and input unregister
+Date: Fri,  4 Dec 2026 11:13:31 +0800
+Message-ID: <20261204031331.1758678-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -63,58 +61,87 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3n0etLxJruDK_MQ--.15889S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ury5CrWxZF1rJFyktF1fJFb_yoW8Ww4Dpr
-	45Jr90yrsIqFy0qr47J3ZFya45twsrWrykKrn5G34Yq3W5AFyUWa13try7XF95Jwn7Xr45
-	A34qgF1UWw48Gw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZF4iUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Q5WpmsSL66NVwAA3x
+X-CM-TRANSID:_____wD3H+LbLxJrwbC_NA--.19642S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCw17KFy5Cw1UZF4xZF48tFb_yoW5WFy3pr
+	W5Wayjkr17t3y0q3sFyr4UZFWxKwn7KayYkrWkJ3WxAF45tryF9r98Ja4xCFyUJr98Cr4j
+	qF4kC3y5ua1UZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jlNtsUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RxismsSL9yZLgAA3c
 
-In _opp_table_free_required_tables(), required_opp_tables is freed and
-cleared before taking opp_table_lock and removing opp_table from
-lazy_opp_tables. A concurrent lazy_link_required_opp_table() holding
-opp_table_lock can still find opp_table on lazy_opp_tables and read or
-write the freed required_opp_tables array (use-after-free).
+cyapa_update_fw_store() checks, unregisters, and clears cyapa->input
+before acquiring state_sync_lock. Because kernfs only serializes writes
+per open file handle, two concurrent writes to update_fw on separate file
+descriptors can both observe a non-NULL cyapa->input and call
+input_unregister_device() twice on the same input_dev.
 
-Unlink opp_table->lazy under opp_table_lock before dropping references
-and freeing required_opp_tables. Release opp_table_lock before calling
-dev_pm_opp_put_opp_table() to avoid recursive locking.
+Calling input_unregister_device() while holding state_sync_lock would
+deadlock against cyapa_close() and invert lock ordering with
+input->mutex. Add a dedicated update_fw_lock mutex to serialize
+cyapa_update_fw_store() around unregistering cyapa->input and the
+subsequent state_sync_lock-protected firmware update and reinitialization.
 
 Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-Fixes: 7eba0c7641b0 ("opp: Allow lazy-linking of required-opps")
+Fixes: c806b0b84d20 ("Input: cyapa - add sysfs interfaces support in the cyapa driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/opp/of.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/input/mouse/cyapa.h | 2 ++
+ drivers/input/mouse/cyapa.c | 7 +++++++
+ 2 files changed, 9 insertions(+)
 
-diff --git a/drivers/opp/of.c b/drivers/opp/of.c
-index c773766e7..cfe5b8111 100644
---- a/drivers/opp/of.c
-+++ b/drivers/opp/of.c
-@@ -123,6 +123,9 @@ static void _opp_table_free_required_tables(struct opp_table *opp_table)
- 	if (!required_opp_tables)
- 		return;
+diff --git a/drivers/input/mouse/cyapa.h b/drivers/input/mouse/cyapa.h
+index ce951fe4516a..7e2b0712bb98 100644
+--- a/drivers/input/mouse/cyapa.h
++++ b/drivers/input/mouse/cyapa.h
+@@ -377,6 +377,8 @@ struct cyapa {
+ 	 * to sync and wait other interface and detecting are done or ready.
+ 	 */
+ 	struct mutex state_sync_lock;
++	/* Serializes firmware update and input_unregister_device() */
++	struct mutex update_fw_lock;
  
-+	scoped_guard(mutex, &opp_table_lock)
-+		list_del(&opp_table->lazy);
+ 	const struct cyapa_dev_ops *ops;
+ 
+diff --git a/drivers/input/mouse/cyapa.c b/drivers/input/mouse/cyapa.c
+index c086d28f1412..24b4bcd33837 100644
+--- a/drivers/input/mouse/cyapa.c
++++ b/drivers/input/mouse/cyapa.c
+@@ -592,6 +592,7 @@ static int cyapa_initialize(struct cyapa *cyapa)
+ 	cyapa->state = CYAPA_STATE_NO_DEVICE;
+ 	cyapa->gen = CYAPA_GEN_UNKNOWN;
+ 	mutex_init(&cyapa->state_sync_lock);
++	mutex_init(&cyapa->update_fw_lock);
+ 
+ 	/*
+ 	 * Set to hard code default, they will be updated with trackpad set
+@@ -1087,6 +1088,10 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
+ 	else
+ 		fw_name[count] = '\0';
+ 
++	error = mutex_lock_interruptible(&cyapa->update_fw_lock);
++	if (error)
++		return error;
 +
- 	for (i = 0; i < opp_table->required_opp_count; i++) {
- 		if (IS_ERR_OR_NULL(required_opp_tables[i]))
- 			continue;
-@@ -134,9 +137,6 @@ static void _opp_table_free_required_tables(struct opp_table *opp_table)
+ 	if (cyapa->input) {
+ 		/*
+ 		 * Force the input device to be registered after the firmware
+@@ -1104,6 +1109,7 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
+ 		 * previous state just as it entered fw update entrance.
+ 		 */
+ 		cyapa_reinitialize(cyapa);
++		mutex_unlock(&cyapa->update_fw_lock);
+ 		return error;
+ 	}
  
- 	opp_table->required_opp_count = 0;
- 	opp_table->required_opp_tables = NULL;
--
--	guard(mutex)(&opp_table_lock);
--	list_del(&opp_table->lazy);
+@@ -1124,6 +1130,7 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
+ 	}
+ 
+ 	mutex_unlock(&cyapa->state_sync_lock);
++	mutex_unlock(&cyapa->update_fw_lock);
+ 
+ 	return error ? error : count;
  }
- 
- /*
 
 base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
 
