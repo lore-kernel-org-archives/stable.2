@@ -1,73 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398581;
-	b=tknIWzl1uPGAWwBOKhsRkg+qAN1sgIOO6JBMlzzwrSJQ57mKt1Jq/cQsau2n/BRSvtGA
-	 x4YMTSQpLTcBF1alp2Eqn1JDnUcFMqN8UWG+nKLwLRDVUObDdWb69v675JS1cXcAPG3ty
-	 56ZcXXj5jKYbr1kGJCftf1wEaQDGw2OiusDoLHJB0fbCpsWO/oWIFNBDo1bjou3tSUuGc
-	 oCdzHmu3OFdVzA1D7W4HAzXX77+XZDL5fQAaqzGd2eX5nen1IYTF5Tx5sQjVsn10Uau2K
-	 C5hpeUQA6DsQWvNe43jeflodbQCJXjbfdVwM8nqdv7A++sjDJh6DffQGpMbDHdtKmlg==
+	t=1796398671;
+	b=UgEUwtFB9D1QyVaHopdbxjMLjleVDB/Xh9l4f07JDOAinoNQyLanVR/qP/5MuEBL1GA6
+	 dV+VN9zwrqbCU0ZGdb5oLjuh0pwpWBvaDdPuSKc2zk4SvzdJ2NehwYxRDJFMzVKO/bLaO
+	 R5SuMa+ygnxHT4z+mj5Z53H2XkSiaEzSHfmggcUmqHOpRcS1qqV4VIsdKTskC5zGyqxrU
+	 n9nq1UFD5HBvBrTLDPIHr8KVVWwTmbCak+HghDeJySae2am4ee+5GNbXXQwN8lh5MIlEP
+	 An2ng7F31OUyIohmUzziQ8OtvbMMq5r3NDzwo52pce65dtvg2i5wQEMYFx1t4zBpKjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398581;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
-	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=RMLtevl0IyaAX3xUnQa/JhjliYQNJmmGmtGGWiHt8LQ=;
-	b=nE5q5++IlKVraaoWZFWLuuCYOM/N+mWppPzACGVZiC5eIDMGFyqitbCG2Kq/BnxBwdWa
-	 UFp+lzWWwiPlWuJX0glJ20dEXnV87tKwMUHWAgBm6wDJE5u8E6M2LqEAaLz9DtygfvrsV
-	 OPHzpIt1mGJ/I/eqitbCXMXXh392OU2B735kwIpnucyDnKkBNf2ApnRSCiqDt7HPA7IPp
-	 +37Q+WZSl+fJe8RUB/db8/x1p4oCdp259i/gqGv96xiQZVPWTqbblHxjWvBKkYUo4hGDF
-	 ksjWLWOwMdBQ46d6k7nbN7EAcxhkOAb4BAEjLUyhKKsiLLd4kCoFPFbzpfv3rWdho5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398671;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=fil8s+9NUvq2gzr73ConQZ18hWseLTSFJOgR4KGbBLQ=;
+	b=Z6BCulbPxDtFSGQc4PCv94EIRADr4UTCHbdbWT9ryC2siVrPXyGIVL5eRLKPRBGqbeFk
+	 1Z+ps6s3ecfhGlywJKHazn/dv5dK/GEjhpjWx6mt912uQ7+nkff71mc1u1KKN/sQZ7MFE
+	 KuYVzl3kphYttpdHJCeIp9bWZwiCxqr4tsIz7hyKjRWcU7/mOeYBGQYMEp2BTjEaxn6vU
+	 Hb946kH3h3CBCFaFB6wBGF0hB9AS7KpmbAYToILn8E9teO77/pE45VoPxNZyYHqHvhUTF
+	 vgzwZaA6EoLXVOt8SLhP9FpKfcSQvBHh0ji338yWhg9TxOMPv9Osr5KkcbaLUOb7siA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HtxdN/v/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azGg9eFV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 212A6606A335;
-	Fri,  4 Dec 2026 15:36:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4FF5606A322;
+	Fri,  4 Dec 2026 15:37:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtxdN/v/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B6091F000CE;
-	Fri,  4 Dec 2026 15:36:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azGg9eFV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 967AE1F000CE;
+	Fri,  4 Dec 2026 15:37:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796398580;
-	bh=RMLtevl0IyaAX3xUnQa/JhjliYQNJmmGmtGGWiHt8LQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HtxdN/v/bZhZH+l1AIOnkQ5g2GgOsffC9NJxQ62RBn3PtImqaFuNn3pG6NevsswiN
-	 crWZ2thoBomTLk7jY6kKFNmYtcX7rW6zOEnxfm2zzxJtNrPAlq7Jk9279YC0jYPYzD
-	 FZW54asetwbSPUYc3LN2dR9fG8wU7TCSkV/bItAsx2olB0BYgQbNud4CI+sfTx8T07
-	 wwfQB0Ma06pY+6ePIKsAEDSfsci3e9EsT3AsdXav2sWkSeSMku73jE9ua0RvO29jc3
-	 P1hdhbwH35Vl5UFXU+pAys2N2k7aBYwqq2U+AnK0kCBL45LJdF+G3epiRi9y7y+9Hu
-	 hauAnq4Ngbt9g==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xZVKc-00000007BHq-2Cqc;
-	Fri, 04 Dec 2026 15:36:18 +0000
-From: Marc Zyngier <maz@kernel.org>
-To: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mark Brown <broonie@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: Handle trapped reads of SCTLR2_EL2
-Date: Fri,  4 Dec 2026 15:36:10 +0000
-Message-ID: <179639847313.1420428.13195913163275974743.b4-ty@b4>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261128-kvm-arm64-sctlr2-read-v1-1-a72a88a86215@kernel.org>
-References: <20261128-kvm-arm64-sctlr2-read-v1-1-a72a88a86215@kernel.org>
+	s=k20260515; t=1796398671;
+	bh=fil8s+9NUvq2gzr73ConQZ18hWseLTSFJOgR4KGbBLQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=azGg9eFV9xax5oubUfiD4wMqMtS8IvluwSmrFI8Xutv8pydLPmVuwEzl+Yt0IqShq
+	 AR+vQdVYFzOnUr2dEwcPVMaCdaqoALsL6w8pEtbO/RwC/p+YDI3be+/vNoETZrr96Q
+	 +UgexpZdiAY/IOyiiAtFdcYCNZP08mi2F/q0afoEHvemBiOXJMXX9mApT4I18qPaI1
+	 9yDHXlTt0y6Ky2Fvozv3E7kj0Azx/JzD0n3QSXV9g+WY+gAFLi5+X4gO0ZqpKBsXQb
+	 o55thEAfjDg4Yj/TaYPFrhhYiiWERnI0s+cMBV80liCLKEdmyLAVhfF/7KGrKKiNrw
+	 z7m9SPNCGXQnQ==
+Message-ID: <0decb7ce-f359-4d77-9baa-0d9c8f5f6154@kernel.org>
+Date: Fri, 4 Dec 2026 16:37:44 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,39 +51,59 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, broonie@kernel.org, ljs@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] ice: Fix page fault on XDP_PASS skb allocation
+ failure
+To: Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Frederick Lawler <fred@cloudflare.com>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Michal Kubiak
+ <michal.kubiak@intel.com>, Jacob Keller <jacob.e.keller@intel.com>,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, kernel-team@cloudflare.com, stable@vger.kernel.org
+References: <20261202-ice-xdp-fix-upstream-v1-1-31a1d5d26e87@cloudflare.com>
+ <axLapClCVubkBxg4@boxer>
+Content-Language: en-US
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+In-Reply-To: <axLapClCVubkBxg4@boxer>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sat, 28 Nov 2026 21:33:52 +0000, Mark Brown wrote:
-> A read of SCTLR2_EL2 from virtual EL2 can trap to the hypervisor for
-> local emulation.  The descriptor for it uses access_vm_reg(), which
-> is intended to handle writes trapped by HCR_EL2.TVM and calls BUG_ON()
-> for a read.
+
+
+On 12/4/26 16:22, Maciej Fijalkowski wrote:
+> On Wed, Dec 02, 2026 at 05:01:46PM -0600, Frederick Lawler wrote:
+>> In the XDP_PASS receive path, xdp_build_skb_from_buff() can return
+>> NULL when it cannot allocate an skb head. ICE currently clears
+>> xdp->data before checking for that failure, then passes the buffer to
+>> libeth_xdp_return_buff_slow(). The return helper needs xdp->data to
+>> find and recycle the page-pool buffer, so the NULL pointer can cause
+>> a page fault instead.
+>>
+>> Leave xdp->data intact on the failure path so the helper can recycle
+>> the buffer; it clears the pointer afterward. On success, clear the
+>> pointer only after the skb has taken ownership of the buffer.
+>>
+>> Observed on a real machine. Patch not yet tested on a real machine.
 > 
-> Use access_rw() for SCTLR2_EL2, as is done for SCTLR_EL2, which provides
-> a straightforward read path.  For the write path this drops the use of
-> kvm_toggle_cache() which checks if cache flushes or disabling of
-> HCR_EL2.TVM are required.  The cache state is not managed in SCTLR2_EL2
-> so a write to it cannot trigger a flush.  If the caches were already on
-> we would delay disabling HCR_EL2.TVM.  Since SCTLR2_EL2 should only be
-> present on systems with FEAT_S2FWB this should not occur, but in any
-> case it would be a performance rather than correctness issue.
+> Hi Frederick,
+> what stopped you from testing?
 > 
-> [...]
 
-Applied to fixes, thanks!
-
-[1/1] KVM: arm64: Handle trapped reads of SCTLR2_EL2
-      commit: bafb0d70cc7982aff58fb78c08a5c69bf767c812
-
-Cheers,
-
-	M.
--- 
-Without deviation from the norm, progress is not possible.
+This have been backported to CF kernels and is currently rolling to 
+production.  I guess at the time of writing this was true.
 
 
+> Besides, nice finding!
+> Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+
+Acked-by: Jesper Dangaard Brouer <hawk@kernel.org>
+
+--Jesper
