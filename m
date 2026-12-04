@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.147.23.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796359935;
-	b=3+vyW5a6ts/r6XpjylyHgKFSAkcApsRkFXt7koe6AoStz3gwCn+QH5wrxAQwWkxTtFT4
-	 dFk899p9EQXO9q7d/RkTtGlWN/EaIM0sjtrqBCzlKyiAYyWF7/tV0HYmpmAPy7VEIPnhq
-	 CYjmzD/epqhwcptWwPFQB44UkPPHjZ2nANnWdSEpTxVLpNlKdSoJRcsYEzlaELSitNQXR
-	 USgTkIkVGt3IY7Vf8Zm8rjmb0NL0VTOFVnJaVwTOdIUz4U3N65O8owBf9ormlSKnk7CyJ
-	 S+EYf/JMHTCiRYey16/ql9d8HVCFh4uA4Nuo0m8xgsHeX8THuZsjtBi6DH1ZfYYPQaA==
+	t=1796359938;
+	b=C523e9Nd9B1Ws+MZOFkeQDiNOE2YrpRGvDy7XmDrRg6P5o3KCI85zL3wvVg9TAzrv5sM
+	 gM2oAjDC1E/F94PJ/mYNIF1UAZ14e6yZtTNOt123jmoY4lImw6oc6AmiUyWqHAOE5yFgt
+	 4dDMmdhLZD5W35QimU7lrrKtW2I7NHKeB2cOKo9pKPFhbfXv8LBR45LA7cbqfNIbZAdQc
+	 i+TuTbTq9QoRa5As0P6R1kz2IV/KSiRoK9FwkfiEpqjLKVj+05bHoxaT6UZ9wD+j8cU6k
+	 WbhyVEt9nonW4TS8qFAUcmf+LMp3JC8ASGjlln8Jq51vJRiXQNlZWscH3T375QTxkag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359935;
-	h=DMARC-Filter:Received:X-Original-SENDERIP:X-Original-MAILFROM:
-	 Received:X-Original-SENDERIP:X-Original-MAILFROM:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=6UrzbndPOXNwFLlOaxVVsxhQPQF+PRGfe1v5pVGpqhE=;
-	b=aCZ92MKethg+GZP8PMhXzXJKBEy3i97F3+LMSK01bFeM4+6TFKu0yTPkHN2AdaXvYNtd
-	 rjpP22I4iU8tag0z9j9tkyA7ovEAcjtcPs8J7pbYVGug7hqBJDm2qsGyZUkWcLtCNcbJA
-	 DAf4izeOVsfOpJ53Qi2iJzMCfz90APvumwft1NARf7uo6asOqDOYSoGw+UI1F7pc6KrBx
-	 yfzyQqSjXUETHmUQ9njI3a9BWkgAgOTweNt0MNnYJkkTIwyfolhBcyN0emNqFF5OyqsHk
-	 IEvrzpXSHtag3TkMoT8+g8qOpYRbidLn/Fa4cJaWEDIuYBvaHmaxL+vcQcoIQnDpoMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359938;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=llE2yvaXuuKwIaCLetNMPICrzpdZBoEF5WeDwFCKk3k=;
+	b=NAFgfxEVz6JlAQDrTiaDlRettJg7++l0FQaB2BCyUWMGHXeXpjw2KJ15wgVqdlLyg6J3
+	 xezrZ3eJ81YVzYMqVR2MI9t2NxDk/co8lvJZU2wqaw3DxGr5xCnGsNOze1ZiVTDfDKhC9
+	 4xPUIoy/9mi01hkLAtgmRs1Rrd03uUjMNB/rxmK6J9voPMmdhx+uOJDc2ewlgOVUSStKB
+	 ZJz6r5sRaI0SmLZHJHO1EsPQPPXsZ8r9Rv/GQtlNEsn6/3mU1jwZdTODhDoGQQnZzSnns
+	 U7RGQI8EnrNSd2YA+BOeW0jRNr5hq9IH5+ZZGFfOPWeagPHT6Y9NNYsmaQOHcBgjPHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lge.com;
-	spf=pass smtp.mailfrom=lge.com;
-	arc=none smtp.remote-ip=156.147.23.51
-Received: from lgeamrelo11.lge.com (lgeamrelo11.lge.com [156.147.23.51])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6P0GpiV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EFFA606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:52:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EFFA606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lge.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lge.com
-Received: from unknown (HELO lgeamrelo01.lge.com) (156.147.1.125)
-	by 156.147.23.51 with ESMTP; 4 Dec 2026 13:52:06 +0900
-X-Original-SENDERIP: 156.147.1.125
-X-Original-MAILFROM: youngjun.park@lge.com
-Received: from unknown (HELO yjaykim-PowerEdge-T330) (10.177.112.156)
-	by 156.147.1.125 with ESMTP; 4 Dec 2026 13:52:06 +0900
-X-Original-SENDERIP: 10.177.112.156
-X-Original-MAILFROM: youngjun.park@lge.com
-Date: Fri, 4 Dec 2026 13:52:06 +0900
-From: Youngjun Park <youngjun.park@lge.com>
-To: albin_yang@163.com
-Cc: akpm@linux-foundation.org, chrisl@kernel.org, kasong@tencent.com,
-	nphamcs@gmail.com, baoquan.he@linux.dev, baohua@kernel.org,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	albinwyang@tencent.com, stable@vger.kernel.org
-Subject: Re: [PATCH v2] mm/swap: skip devices without SWP_PAGE_DISCARD in
- swap_sync_discard()
-Message-ID: <axJG9m93sTXfrYmU@yjaykim-PowerEdge-T330>
-References: <20261204024446.3612318-1-albin_yang@163.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B61606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:52:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6P0GpiV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA5481F000C2;
+	Fri,  4 Dec 2026 04:52:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796359937;
+	bh=llE2yvaXuuKwIaCLetNMPICrzpdZBoEF5WeDwFCKk3k=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=P6P0GpiVuR/XHHRfclQSEODAiEqnGWqz8mYjqOmvNHYdKIK9TKFc26ymcp5/e8XnK
+	 BPSYiblWx0mY6ufpeKEZPI6mKkutrEE4u2PgKBfrgSdjUEerfLwEKv7em/qzN+YPsO
+	 FC5wQ5CwQ6W/fVhPlIxjZjVzLvrxlXF14Rbk0v6j7dJrtE4qRwRj0po6ec4kOrn0Uv
+	 0EJZEuw3jfN0kHmN6MM8tjGTwOMXU3A8C06XvHWIBae7LDgiAWHborHiImjVlSwUSw
+	 IJmZYETfikXCOBZnzvh1RlKGCavlV+yk0QZdPhX0Ige+/xM+rCBtZW0AL0LLbs4MWO
+	 JJ5Pj5n0a/wPw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Tal Zussman <tz2294@columbia.edu>,
+	Peter Xu <peterx@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] userfaultfd: clear uffd state in child PTEs if uffd is released during fork
+Date: Thu,  3 Dec 2026 23:52:15 -0500
+Message-ID: <20261204045152.2675223-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120248-disparity-emphases-d460@gregkh>
+References: <2026120248-disparity-emphases-d460@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,69 +62,95 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204024446.3612318-1-albin_yang@163.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 10:44:46AM +0800, albin_yang@163.com wrote:
-> From: Wei Yang <albinwyang@tencent.com>
+From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
 
-Hi Wei
+[ Upstream commit 111894c595a078d8481db34f3355e8531990668e ]
 
-> Measured on v7.4-rc4, strictly paired on the same machine (26 x 256MB
-> swap devices, 16 concurrent workers, 512MB MADV_PAGEOUT chunks, swap
-> 100% full), unpatched vs patched:
-> 
->   folio_alloc_swap avg      32.745 us  ->  1.505 us   (21.8x)
->   allocations in 30s         916,734   ->  6,216,609  (6.8x)
->   per-page                   30.2 us   ->  4.0 us     (7.6x)
->   spinlock slowpath/alloc     27.1     ->  1.87       (14.5x lower)
-> 
-> The per-allocation cost used to grow linearly with the device count
-> and is now independent of it.
-> 
-> Semantics are unchanged: swap stayed 100% full in both runs, so
-> allocation outcomes were identical, and swap_do_scheduled_discard()
-> had 0 hits.  A separate test with 25 no-flag devices plus one enabled
-> with --discard=pages confirmed that flag-bearing devices still take
-> the original path: swap_do_scheduled_discard() was called once per
-> folio_alloc_swap() call, with no hung tasks or regression.
+With UFFD_FEATURE_EVENT_FORK the userfaultfd context is duplicated for the
+child process, the child VMAs are registered with the new context, and
+uffd protection state from the parent PTEs is copied into the child.
 
-Looking at your use case, there seems to be no discard device at all.
+If the parent's userfaultfd is released before the fork event is read,
+userfaultfd_release_new() resets the VMA flags but keeps uffd state in the
+child PTEs.
 
-What about counting SWP_PAGE_DISCARD devices like nr_rotate_swap, so we
-can skip the walk (and swap_lock) entirely when it's zero? Might be a
-bit local, but swap on discard devices isn't that common.
-It is just opinion for curios about your thought. no serious consideration plz :)
+This leaves the child's VMAs in an inconsistent state: they are not
+registered with userfaultfd but their mappings carry uffd protection
+state.
 
-> Fixes: f9e82f99b377 ("mm/swapfile: fix list iteration when next node is removed during discard")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wei Yang <albinwyang@tencent.com>
-> ---
-> Changes in v2:
->   - Point Fixes at f9e82f99b377 (Kairui Song)
->   - Add Cc: stable (Kairui Song)
-> 
-> v1: https://lore.kernel.org/r/20261128134810.3203203-1-albin_yang@163.com
-> 
->  mm/swapfile.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 226230dda0aa..e553bd2c20a7 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -1509,6 +1509,8 @@ static bool swap_sync_discard(void)
->  	spin_lock(&swap_lock);
->  start_over:
->  	plist_for_each_entry_safe(si, next, &swap_active_head, list) {
-> +		if (!(si->flags & SWP_PAGE_DISCARD))
-> +			continue;
->  		spin_unlock(&swap_lock);
->  		if (get_swap_device_info(si)) {
->  			if (si->flags & SWP_PAGE_DISCARD)
+If the child registers the range with userfaultfd again, the stale state
+turns into protection the child never asked for.
 
-This inner check should be redundant now, right? Can we drop it?
+When a write fault makes such a PTE writable without copying the page, the
+uffd bit remains set and page_table_check_pte_flags() warns about it.
 
-Thanks,
-Youngjun
+Split resolving of the uffd PTE state out of userfaultfd_clear_vma() and
+call it from userfaultfd_release_new() before resetting the VMA.
+
+Link: https://lore.kernel.org/20261031-uffd-prot-bits-fork-event-v2-1-c448e57df417@kernel.org
+Fixes: f369b07c8614 ("mm/uffd: reset write protection when unregister with wp-mode")
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Tested-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Tal Zussman <tz2294@columbia.edu>
+Tested-by: Tal Zussman <tz2294@columbia.edu>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: <stable@vger.kernel.org>
+[ sashal: Replaced the RWP-based PTE reset in the new helper with this tree's WP-only uffd_wp_range() reset, since RWP helpers and flags don't exist here. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ mm/userfaultfd.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index 58157b60874e8..475465c4304df 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -1989,6 +1989,18 @@ void userfaultfd_reset_ctx(struct vm_area_struct *vma)
+ 	userfaultfd_set_ctx(vma, NULL, 0);
+ }
+ 
++/*
++ * Clear uffd state from a WP range. Call this before dropping the
++ * registration, as it needs the VMA flags to know what to resolve.
++ */
++static void userfaultfd_clear_ptes(struct vm_area_struct *vma,
++		unsigned long start, unsigned long end)
++{
++	/* Reset ptes for the whole vma range if wr-protected */
++	if (userfaultfd_wp(vma))
++		uffd_wp_range(vma, start, end - start, false);
++}
++
+ struct vm_area_struct *userfaultfd_clear_vma(struct vma_iterator *vmi,
+ 					     struct vm_area_struct *prev,
+ 					     struct vm_area_struct *vma,
+@@ -2005,9 +2017,7 @@ struct vm_area_struct *userfaultfd_clear_vma(struct vma_iterator *vmi,
+ 	if (start == vma->vm_start && end == vma->vm_end)
+ 		give_up_on_oom = true;
+ 
+-	/* Reset ptes for the whole vma range if wr-protected */
+-	if (userfaultfd_wp(vma))
+-		uffd_wp_range(vma, start, end - start, false);
++	userfaultfd_clear_ptes(vma, start, end);
+ 
+ 	ret = vma_modify_flags_uffd(vmi, prev, vma, start, end,
+ 				    vma->vm_flags & ~__VM_UFFD_FLAGS,
+@@ -2106,8 +2116,10 @@ void userfaultfd_release_new(struct userfaultfd_ctx *ctx)
+ 	/* the various vma->vm_userfaultfd_ctx still points to it */
+ 	mmap_write_lock(mm);
+ 	for_each_vma(vmi, vma) {
+-		if (vma->vm_userfaultfd_ctx.ctx == ctx)
++		if (vma->vm_userfaultfd_ctx.ctx == ctx) {
++			userfaultfd_clear_ptes(vma, vma->vm_start, vma->vm_end);
+ 			userfaultfd_reset_ctx(vma);
++		}
+ 	}
+ 	mmap_write_unlock(mm);
+ }
+-- 
+2.53.0
+
