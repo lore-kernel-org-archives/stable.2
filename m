@@ -1,96 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.7
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796378566;
-	b=JAKYzNIJn+b08np0KBWST6KFOZeV1qeR7fKZ33zwjcXghUvKfvFD8BfYdGt8TxliXlI7
-	 9LOKhuyuDVduQrmEn00zyT1wjCmMnB/Imc9+mv1zTt3wFchA0A+LjV72N2X/Eh36gbDBE
-	 XpcJP0Dy+0ssN0oXXGGbiQSMyBJNF7xbPukAfnDAP44Zu9Nwvp/QKMuNPTOtmIA0yQr7B
-	 c5jZJFfvWiD29A9oCqkBLcHkrrUIxZNhLdXcynkar9+M8T85cOoe82x0UutlrEqL5dVZw
-	 nJA2nbOfrscx7ahE+rL8GUH6KnP76pQilH8CNDZG4c9HFRxxjn4YJqDHhnBPQTg0nzA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378566;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ktrVA/ZPwEao1FtS+RuhPwhwGO0Q7fw8Dwj3xbVA2zo=;
-	b=XMMi5AftqCqdALSMfH2sLncC6p2hf8n0G1fUCdWPRFWNx91cvsjkvLMWkFBdJesXnQO1
-	 0+Wsr8DwcZXr3mRkQBA1lJCwYg6FB+Nu4keHIQ3T3p/jgrn3berVVKORMYhEciQwW9i+A
-	 xqjVJRk/7b61+5BFJ7TyieFH/LQOuS5LlSMc4HGzlzccI30SFbSVIfjlTt3e9ekpy2QnO
-	 i6khfnjmwZj5/Ri/lr2JCuS4WwQ/fxuUPypwz44DnfsOgN/2mPKKFUobLsu2fTeJtX4ib
-	 ChCYpL7WFJXWCLJHknoi5mHgPZmQLeu2+y7Yn9wcKiHiWv7NP3plYCYF5+kn4tsk/4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=3tKsxuVJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.7
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010007.outbound.protection.outlook.com [52.101.56.7])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796378846;
+	b=INTB65VoFfRw/D6dQnq98x39SH/1AWp1ZYBlHeMhRXbTmcxL//38XUmhGhz6FFT4zUfj
+	 fKqNhG1DVyWHNgij/kufYBLs1vfontWJH/Yvghg+dBC3A+iuFk1AQOzEatpsdq7gOA+oi
+	 9HVJud/0ova9K3JpR65UXl0iv/sb3QvC0Oa9DQ4rI6KreKZZv1p7B2UtOSD8UF3yCqtOL
+	 k06V+Q9RKZbahDQyB2MeySCtMJFGtRyRDaLCGH7ynrxb9GosLlBxGJompRhyXd5tt8cLn
+	 vxrTJgOIpu0lVkfUWUG7KqH5muhHNef2BmNuFPc6752lISZN1dunagFQcz+n1Q5FDDQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378846;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding;
+	bh=EbdpDHN8+HCqhfV7XY8lo2BO1/ZFQ0EEnghawbJEhUA=;
+	b=M2sx9qDKvDfQwJ8299IAHiT7LdqudZ4xqz8vJprFjkw0MLdkAQoIppZCq2RHrq0wHFoQ
+	 uLlblHDyYhm3Je2fBm60y8ZEYdARJ0Nn2ZUdU7bSkS0oPUfapOy/ncKJ7594ydZWC751Q
+	 fkAIL/dLLxBiGUyUJMfF/jEnHz2RoL95gWZjgMEPoHfukxS5S20xs9Z2qJ98v/6eYa134
+	 RedsAACok4cbcLpvh/EWm6T6+SS2QNymIWYAILpMty9tcFLdFeSXsfV+xtyCXZBMZ6Yag
+	 Z0yQ2acgpqrwhFVZR8/gmzABVCCWxIv8gaCkccyqzAoTROKZWgLNJYIWnb1rvdtgSfg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=flapping.org;
+	spf=pass smtp.mailfrom=flapping.org;
+	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=Pm59FVXI;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KEtuUGNU;
+	arc=none smtp.remote-ip=103.168.172.150
+Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874D5606A322;
-	Fri,  4 Dec 2026 10:02:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 874D5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB9FB606A336
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 10:07:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB9FB606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=3tKsxuVJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NAjyJruQDzzvJ8FIovV42IxtpMbHkYrZgYiock6rN9eSBFDNprgR3vW/g53su3LMar94UepA4sTBqHAvtiTiH02aGOhjQTx3A6asd6GCRAVnGDvrQoe+UxSb/xZ8at1IIrLaP9Dw51O6EDGENFns0CwzB0TBuD0g2QIyUdgPXRB7Rlojwpy6HzCjKrfIkC4LJ0gsTsD+M6EV6e5MGLwCaErokH8Ruz/TNuWkkrGnnZp67KLyordSNMAIjk3B+ctbsJuuEFnXZUw7OITUXRrEUEtdF9VGCneWUmey8wm1gTLDkx5QrO5e+k/0y9KFxh5xAgOgpabTv9GDyU0VrL/uXw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ktrVA/ZPwEao1FtS+RuhPwhwGO0Q7fw8Dwj3xbVA2zo=;
- b=dTG/zvf1a7ipB8KyuKOfPDWQGLf0Hch0uhTPtcteqF4dxDcs5Cdmq6EsuYz+Bfl1D11CjR3ABBAKW0X1rOW1pH7ZiLAso/4ZDe3qOD5cnbioRfoae7C0v7U84EiFZrFWRHyXYC3VNrFPAuw0PaGChxlpG3wnSVaMzHCxz1Hhe/BB/YcMZZLgUaXxNke9s/R2O5zVABnHZwVVd9AmdH16VycYryuN6FRhKJfLRj7y1cA46fyZ4gxDZ5mkPOV+0YW7La5QwC8KDbha+IMPc2qrLDysSL+a+Xlvrh2gJwlS5ztVKeGJunzbMomTmAXtYPo7l3ICpwW17rKwN7DVuN7uoA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ktrVA/ZPwEao1FtS+RuhPwhwGO0Q7fw8Dwj3xbVA2zo=;
- b=3tKsxuVJnMurSfgTa6IdvK9GfYkOHIfFaFlEmqRPBB1RPF7Hx1XAEl1nVo6UlLnmq4+xOWS0ZLwidPrLxOddhk3vxJYTJ8ZZnLOkK85u8rSnlQLlkwWcEGEkRAvlFxlmc4pV9IsOXr9kcnLcGE13+tzNjHvrPfDf6JbLmLHIBT8=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DM6PR12MB4283.namprd12.prod.outlook.com (2603:10b6:5:211::21)
- by CH1PPFDA34A4201.namprd12.prod.outlook.com (2603:10b6:61f:fc00::625) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 10:02:40 +0000
-Received: from DM6PR12MB4283.namprd12.prod.outlook.com
- ([fe80::9eab:812b:ad20:6087]) by DM6PR12MB4283.namprd12.prod.outlook.com
- ([fe80::9eab:812b:ad20:6087%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 10:02:39 +0000
-Message-ID: <34b0c554-af90-41e4-afce-a8e992adf1bc@amd.com>
-Date: Fri, 4 Dec 2026 10:02:36 +0000
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] sfc: siena: use reset_work in
- efx_siena_sriov_reset_vf_work()
-To: Ziheng Wei <zihengw03@163.com>, Andy Moreton <andy.moreton@amd.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-net-drivers@amd.com,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261204031110.1758569-1-zihengw03@163.com>
-Content-Language: en-GB
-From: "Austin, Alex (DCCG)" <alex.austin@amd.com>
-In-Reply-To: <20261204031110.1758569-1-zihengw03@163.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: LN2PEPF000202AB.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:608:1::5c5) To DM6PR12MB4283.namprd12.prod.outlook.com
- (2603:10b6:5:211::21)
+	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=Pm59FVXI;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KEtuUGNU
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.phl.internal (Postfix) with ESMTP id 11011EC01B3
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 05:07:24 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-01.internal (MEProxy); Fri, 04 Dec 2026 05:07:24 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796378843;
+	 x=1796465243; bh=EbdpDHN8+HCqhfV7XY8lo2BO1/ZFQ0EEnghawbJEhUA=; b=
+	Pm59FVXIGvf+70IGhOmIYQgZAoXbGZ/6SX0bt111JiJbZe1EQV1jYSjyLTKh9hsY
+	a5O+hpxd/rW3lnRu0JAXLhaxr5KlDVj7XS4nSnsEJJ399aV3SJ6mumIRXTW7SLX3
+	foLq2GFSuyf1LwV0F8UZ38BtUS3RlL93uJJGnVwp87spuPppEUMitnkONQ9NePiM
+	D95GHeYHaR5MVS/cxlMMZPZr3/boFZlD9SoPitwCIscDcJcif73KG84/2DRXGkJY
+	EI24h4MkdxbRuaTAH7M70qEfeB/ZuZWCNSzHB811jYYn8VJtrOKnSqxFa2q3ouAv
+	a/e3ufVqjLruNZGkctuB9A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796378843; x=
+	1796465243; bh=EbdpDHN8+HCqhfV7XY8lo2BO1/ZFQ0EEnghawbJEhUA=; b=K
+	EtuUGNU9G7H5DKFG8ZY1KLa5bgTMNrMpqzO7iQh1GCvfU4770cjP3ri7sgS7OCPK
+	GwAIj58o+Lt0E50+cBbyy/z+sp3aZSWt57V+54la/85cWYhqh2aNrVvoMBsBcng5
+	yWpfHEKgE5juMHIEqPUs9nhZK29gwPCuReMaEflNMnYQmazdrh8b7NrYWPrmJ8O9
+	lUxXfeujiydeKnTJPVoF1TTDmlvEkoh7aYAzsQvlAuzvejcmHRUAjf6uN+6D4rKA
+	zKQWc9bOyeTBmm2BBl26mgcQm4/Swuy+9NAuEwA7vRJHIm4vNHaU0lnWjnQEdpwX
+	TTqgOycdeEFWiJVZszdnw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=flapping.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796378843; d=flapping.org;
+	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:o+eyjlNqFL8H625EtkcbSbdSQovLA2h/T8mbDwHdTD6e1kI
+	iq1bFfP8QbDw5Cr+nNFphkrWjz8RVUFcmyja9aLxtL4gu/A3H/0XokX+R+dP2xDt
+	GnrYpxN5cob6tPOs3sWNefEm0Wwj3YGtOYDrnobWf3KYBbB1w77MOdibty9xb3rc
+	/Azferdz3pOZ7Qdbpc4asrEamZoctq9nDrHSXpZ01zSm7pTBH3JXP8pOQai8FSh1
+	LPtS8GzbRm+N5nkqRnKg5Znz+oSdlEXdxIFRDPu7LuzpFSx1NN8+u9NMhCExpnBC
+	Ap9GxgrPPcPkcOr16g3bSwfvWkIQAmo4qFXOZ7w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:kr8IpMfcsns/vELeg/eb3tLIxPS48YDXQhhQQKcHpVU=:drGiB6oOhrQXgoGHn/Qk5AOnV04+5HOiZyO7SB5UXaU=;
+X-ME-Sender: <xms:25ASa5HJV5BictjSyQvLeX47RXXB7-kan_fptf7pbsg29Ev_OG5ZCg>
+    <xme:25ASa17otjopl3HWPoOwxCMLPJFKnBllr60BpDfI4CP2XL5zrE0GkwVpLK56hZXtU
+    nPAFp1Ym-Ktx2YJSzBLTPOWjjkhOqM9SvZgJN5yJQ79Q-mphfr62NFD>
+X-ME-Received: <xmr:25ASa6xu-CnymoPPZbVAg_aLLlVHhYcCVqKxgpbzJqBDKhRfrRV2-s3fMi34BzKfsXKS8UZUCmjvHNtQekHq1cVp>
+X-ME-Proxy-Cause: dmFkZTFJ/nF8bLoTTakUqKI36KKyeaLMS8RGQB2prItl4qfbSmaSt8d8M4ysFOG6xBVH/M
+    YEk6tjCJSVHmQ/Z35bVRxLgKGyr+Y9qcA0iF7Jlk1AeT0RKt2TxiGQU7QAmeNTu5WNzNc0
+    IK6qAxX4R4TwyAsExvx8HK7a/ktwfkDwFrEkaDAtW/f6WHyCjIzQLDKp4ONLuifUryHrZz
+    gGkL79sYp8vxt+Ad0LankFHm17Od66RFLMLURj0x1Dn14Vvvg75frXAj1Tj7kJsuy39NwG
+    ZLvpo6SXfMuP5+/zw453pD0hh/zHb3TxPFgwxACoRjvwTS1IyGAvZnKWg1iK8AADGE+UrZ
+    3n4O/SbYp2cZC5o8MIn0MOS2jXGxjaGt4oxsN3MkdIvjKFsiN1oI09Lje9LEXMy0rQebjS
+    MB+VadUndFBsOCizTlNnIg1HvJDcWmimRkbgkjAqWtRDLte1b7sY0e8PtAQyH4gK9KO9PP
+    ngHsahYa0YYlFkGBJUg84GDxsE3FVozzwUm/9oNCbP/m9mZ4mZhB4TXlJY4fObwEJdr/Jx
+    AhTr4p6ChbqGK0tHo7P+34fji20t5FnSO6PPHLE5onarA7ZDAkR25H7JpbYPqM5+xQ6i/v
+    tYz4YyJcS/HSo+vFi/H99J3hWTtGHl+n0TQ0lcVV3FTq8baGKiMcPUpcDS3Q
+X-ME-Proxy: <xmx:25ASa70GefSFhrnj4dmnpM-_wRq_L2VMdzMkak1RnLLwLLS0R_KtmA>
+    <xmx:25ASa140IwRgu8IrxQW-MVP0PKy59ULNT1hJkptC3jBUnQKZme7HxQ>
+    <xmx:25ASaxb-Nw5p0OH9vnZIo-P0uUWwtk3y9051LQD3O54WEWy8jG36Fw>
+    <xmx:25ASazQPYyLsCOv5aE7VI7p5-2hYnykdmpU-MVmvlTyd0iOv6AzigA>
+    <xmx:25ASa0ZjPtU9ET39ZnH3njXzKAfYI9Rpf3lIEa5QM8TdHYG65742bEeU>
+Feedback-ID: i51fe4b43:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 4 Dec 2026 05:07:20 -0500 (EST)
+Date: Fri, 04 Dec 2026 19:07:16 +0900 (JST)
+Message-Id: <20261204.190716.1830004374014931047.tomo@flapping.org>
+To: yusq77@gmail.com
+Cc: a.hindborg@kernel.org, lyude@redhat.com, ojeda@kernel.org,
+ aliceryhl@google.com, fujita.tomonori@gmail.com, boqun@kernel.org,
+ dakr@kernel.org, rust-for-linux@vger.kernel.org, tglx@kernel.org,
+ jstultz@google.com, sboyd@kernel.org, frederic@kernel.org,
+ anna-maria@linutronix.de, georgeandrout13@gmail.com, stable@vger.kernel.org
+Subject: Re: [PATCH v4 1/2] rust: time: keep Instant invariant when
+ adding/subtracting Delta
+From: FUJITA Tomonori <tomo@flapping.org>
+In-Reply-To: <20261204092843.253726-1-yusq77@gmail.com>
+References: <20261204083408.229840-1-yusq77@gmail.com>
+	<20261204092843.253726-1-yusq77@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,111 +128,101 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM6PR12MB4283:EE_|CH1PPFDA34A4201:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3de23bd5-2f1f-4c09-2c30-08df51edbb0d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|11063799006|6133799003|261009223027099003|22082099003|18002099003|261026140227099003|56012099006|261021123027099003|261022105027099003|261102123227099003|261028144727099003|261021121427099003|261021135927099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	i//EO5GEn96Bm4aPvS5RkMci2L8Zf3nbSYhjDbZtOcmrUKGMKbtrYVKtlolhGyKTRKXCjvWzJ+L4pZ42CknB8P6sfmA20QnKXzt/5RwUyKVYsurQxfyc6asogYccLot6bmiUTujnRhGUQS/fhp811itzLBpp+I4cojcAnAroTm58KCmYYavNsk2iZG4KDF9Td/dvB+HIqHAJIlQ8Ue/XFwJK0hcq5xl08OPEO6+i7nOs75TO+1JhZW8zYFeB/qp+woEuzGBqgOh+YIm0R8/wxh5oDleM51u/urCdHicRtuocEVZx6/OasyaQLUcGE4blrOtIqLf+qKMIcrHGD6qoIbnaSuyYP2iPlBl8lU4Ojt8+W1l61FuU6d20fJ4gDhw8EHRFhgRMw2c4NO2tSrvCjECiiNIyeIiWjxasVX5POJyeRQVpVfKd/lkkF170QpjaFoIYb/FKCAlDC7Y4oLh/EbYyb8pAp1nJ3Au//Yt+dkHcaE3NYVwyukwRq5QUSuRs2gQFm1p5CGpSXroQXyNvt7ZXr+SAd7RsdBqdWFeq1EUHmsfBYR4qnwntSmks+F0eH0ejg8jq/ld/OjuVml6kQXtCXy+qWrpUnrzyKUUqJb/+PAPKpHi+258uA4LoIj9LdBwSCHU8QY/AhIKm764CwsVblfAK1bKj9dm1x3DuKUo=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM6PR12MB4283.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(261026140227099003)(56012099006)(261021123027099003)(261022105027099003)(261102123227099003)(261028144727099003)(261021121427099003)(261021135927099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?S0gvcDY2Q002VWcyVnU2bjV6ZzZpb3QyaWxJUjVhWlp5YW11Y0l1dzNTczg5?=
- =?utf-8?B?cGxvYWJWbitBL2dDMXlJRXJRRzY3T2ZuNnlZZTJUNTE0R0RnSTdxaEpIL3gx?=
- =?utf-8?B?VFpXMHJvUnRZNS9Cc000NmYvMy9zYk1LR0pPQzExdHhwd09QYlNycUtLRXBa?=
- =?utf-8?B?YktnRmRBQTRYNE02dnUzTWw1eTFNQjVQTjdscTl1RUJ4bVdBZktDSVV3L2h6?=
- =?utf-8?B?eUFyOG04aTBzUkNDV25BOHVLS3hmbmllSTBsYnB4UDRwcnJVLzZINWFHdkR2?=
- =?utf-8?B?TnJOVlpIQTZhTjVudUZhY3NoYlJZaHJLUkZKRU05T29QUVIxMEEyMWFNWnBu?=
- =?utf-8?B?WitSNCt3M2dJL3JTYXBGYkNnUktNWGZoZHZHeUd2SFN5WTZqVDJ1QWJEUkpS?=
- =?utf-8?B?UlB0bjBYMVU5c3BnbWZleHRxeVV6Mlk0cFk0QVZjbkRHWEIrcjhPNHBYTGhB?=
- =?utf-8?B?eWh3aHYyak56b2lBMU9LUDB3ZWlNNVp0RzFsZm1iQVdGZ0w2blByZEFJc0xp?=
- =?utf-8?B?aUxvYlg5a3N0NFN1c0o1ZFE1VkRoYkRBM05heE9HaVUzQ2tzcE1STldoREE3?=
- =?utf-8?B?MkdJdTkxZGhaM2xuVmdZZjFmTUFDa3QxZVRnVldkeGJvZFE2UEVyREQvSDls?=
- =?utf-8?B?MUNNUHRGdTFiYnlnc2lORUlyZWRzb3RWY1oyelMxTWpyQXRKc2tGZ0laMzJI?=
- =?utf-8?B?dXlSa2tKMTVmWndDZEpONERZYy9hMWRWRDRvN1NETXd3c0dJalY5UmNQUGNU?=
- =?utf-8?B?SHBlWS9oSG9DNm14bGhEdGIrVGt6dmVXckJaSzd1VGhvcVNMZXdxaEJudyt4?=
- =?utf-8?B?SnJocGlaNjNZNllvcldhSWdWRk9TbTlRVFVBeVdLMWhRaU1QUTNkZmx1RDNV?=
- =?utf-8?B?MnBvWlF1S2k4NkZPOG5HVEFDWklZNXk3TFBiSnk4Rm9YZDZreVhreGlJV3lp?=
- =?utf-8?B?R0pramNWR0tJdUxBT1Z6Um9WcGZ0UUcrY1REc2FxNVQ3aVJPc3ZldExMNWQr?=
- =?utf-8?B?MHVDZXZaMEdUZnVCdU8wdlYxTVBKUEh6cFI1WGMxN3RJWjFqN3lRRlFGTGh3?=
- =?utf-8?B?K2VTdS9JM1BiYWgvUThPM2dqRDJKNW1ZVUxsNkpvOWQzeGgwZjRDYkh2YVZL?=
- =?utf-8?B?b2UxSjgzbXU1Zmk1Y2lhdU5aY005dHJkT1NYRDVOdi81SGVjYklQRWtPMnZT?=
- =?utf-8?B?VHNZQmJSM1REVklLeHRISHFYTGpQM1Q4a3J2aHBFdjlBNUthMVpuWnd4eWYz?=
- =?utf-8?B?NVlvWER5T08rWmFMQzVrbXpwdnNXMjFpeXpxbTd4R21oNzdmREMzSVZPS0hh?=
- =?utf-8?B?VzlybXBZdFZTc1pRNVZFaWJhMGZGeks0bnpUc2taQkVwaFcxK01FSjhTNm4y?=
- =?utf-8?B?Z3RtNEFJU3IxdWpzSEMza0dUdk1RZmkrVTNTZW5uZzgxdkJzbm5sQUYyQ1N6?=
- =?utf-8?B?aTJSM1N6UW1nL2crUlh6VkZPU2Z3Q2svcVFsbm0zRmc2L05GbEFMU0lkWUlM?=
- =?utf-8?B?UlB5MTdKbW1rUHhhOVpwTGN4L1FoUG1iVTlGcUQ4QVk0aGd2K29EQzdsNm0z?=
- =?utf-8?B?bjJ5VmZKRGwwV3crRFVSUm5xVjdjckFaOXlvOEE0TDFZL2xLZFlOM0dCY2Za?=
- =?utf-8?B?L2JGZ1VPQVR6YTY1bThSOFphOGMzVUp3V2dWS2JaQUpZTEhiOEU4NVBkY0NL?=
- =?utf-8?B?ak1IMHBhQUl2TGNjcCtlcEkwaVY3NVFqVTF6QlJLRjlKQlhQNlVKbEg0bHhT?=
- =?utf-8?B?bFdkQ3FkQVNSTXlDektyL2kwQ1BCMUhra1E0SDl3UmFtdjkzNmQ4SzF5RnlL?=
- =?utf-8?B?QWpRRHUwN05iV0pkaWxCdk5xNzloL3NxVFBvV29sZ1JPRC8yelZBVlBjUnY3?=
- =?utf-8?B?TlhJbUJKMFFPMzNpWERmTThZcGFZVGNhTEQyZ29kMWk3ajZkcHdFdVpKalhY?=
- =?utf-8?B?d2xmNDVJbDViS3JJelZPRWd1LzdscTZibzdGSkR4a2dwU1dVaGoxenU5K0k0?=
- =?utf-8?B?RWNZR2t2MVRMUWlLbG5wQUN1V0ZRN0JpWEN1Z2dvWDNIS3RiUjdKMTBaUHNz?=
- =?utf-8?B?bEtPMTFabkVxL2l4Y2JiTlN3WkQzcXFvQksyRlRwUUJTWmZCdkk0MzE3STlJ?=
- =?utf-8?B?a01KR0FLalRmdlYyNFNYUElxU0kxUGJkSE5KRmt6K2tnU1V5ZHJyY2s1RVZ3?=
- =?utf-8?B?dHVPWVE5VnFsMENxY2FjY2J3bGFwWHBzWjRiU3JyeGJFVDBzYzZEZ2NnVjdr?=
- =?utf-8?B?RWpCaEhpdHpiaUpDVHVyenRpVmxCcU5FN2J5SG5FWUxxY2hhRDB5OWhVTFNZ?=
- =?utf-8?Q?sCWip1sDsOG7xZoALS?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3de23bd5-2f1f-4c09-2c30-08df51edbb0d
-X-MS-Exchange-CrossTenant-AuthSource: DM6PR12MB4283.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:02:39.8549
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: wmdlgutMKtNziu6zmHPzcD29ySf2j4Pl3wPgXK0G8jiMu1SZwfv2TqRavQ+RW+XfZGs1MtjTc00HDS0+H9MSag==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PPFDA34A4201
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
+On Fri,  4 Dec 2026 17:28:43 +0800
+Franklin-Qi <yusq77@gmail.com> wrote:
 
+> @@ -256,6 +256,51 @@ pub fn elapsed(&self) -> Delta {
+>      pub(crate) fn as_nanos(&self) -> i64 {
+>          self.inner
+>      }
+> +
+> +    /// Create an [`Instant`] from the result of an arithmetic operation.
+> +    ///
+> +    /// With overflow checks disabled, `sat` is the saturating result and `wrap` is the wrapping
+> +    /// result of the same operation. A mismatch means the `i64` range was exceeded; a negative
+> +    /// `sat` means the result fell below 0. Both cases print a warning once and clamp into
+> +    /// `0..=KTIME_MAX` (`KTIME_MAX` equals `i64::MAX`).
+> +    ///
+> +    /// # Panics
+> +    ///
+> +    /// Panics if `CONFIG_RUST_OVERFLOW_CHECKS` is enabled and `sat` is negative.
+> +    #[inline]
+> +    fn from_arithmetic(sat: bindings::ktime_t, wrap: bindings::ktime_t) -> Self {
+> +        #[cfg(CONFIG_RUST_OVERFLOW_CHECKS)]
+> +        {
+> +            let _ = wrap;
+> +            // INVARIANT: With overflow checks enabled, we verify here that the value is >= 0.
+> +            // An overflow above `KTIME_MAX` already panicked in the caller.
+> +            assert!(sat >= 0);
+> +
+> +            Self {
+> +                inner: sat,
+> +                _c: PhantomData,
+> +            }
+> +        }
+> +
+> +        #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
+> +        {
+> +            // INVARIANT: Without overflow checks, clamp into `0..=KTIME_MAX` and warn once when
+> +            // the raw operation would have left that range.
+> +            let inner = if sat != wrap || sat < 0 {
+> +                crate::pr_warn_once!(
+> +                    "Instant arithmetic produced an out-of-range value, clamping\n"
+> +                );
+> +                if sat < 0 { 0 } else { sat }
+> +            } else {
+> +                sat
+> +            };
+> +
+> +            Self {
+> +                inner,
+> +                _c: PhantomData,
+> +            }
+> +        }
+> +    }
+>  }
 
-On 04/12/2026 03:11, Ziheng Wei wrote:
-> 
-> efx_siena_sriov_reset_vf_work() is initialized on vf->reset_work via
-> INIT_WORK(&vf->reset_work, efx_siena_sriov_reset_vf_work), but computes
-> vf using container_of(work, struct siena_vf, req) instead.
-> 
-> When the work item runs, container_of() computes a mis-offset struct
-> siena_vf pointer, causing vf->efx to read an unrelated field instead of
-> the real struct efx_nic pointer and triggering an invalid pointer
-> dereference and kernel oops in efx_siena_alloc_buffer().
-> 
-> Use the matching reset_work member in container_of().
-> 
-> Found by LLM-assisted static analysis. Compile-tested on x86_64.
-> 
-> Fixes: cd2d5b529cdb ("sfc: Add SR-IOV back-end support for SFC9000 family")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ziheng Wei <zihengw03@163.com>
-> ---
->  drivers/net/ethernet/sfc/siena/siena_sriov.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/ethernet/sfc/siena/siena_sriov.c b/drivers/net/ethernet/sfc/siena/siena_sriov.c
-> index df7157275..6178d03fc 100644
-> --- a/drivers/net/ethernet/sfc/siena/siena_sriov.c
-> +++ b/drivers/net/ethernet/sfc/siena/siena_sriov.c
-> @@ -1007,7 +1007,7 @@ static void efx_siena_sriov_reset_vf(struct siena_vf *vf,
-> 
->  static void efx_siena_sriov_reset_vf_work(struct work_struct *work)
->  {
-> -       struct siena_vf *vf = container_of(work, struct siena_vf, req);
-> +       struct siena_vf *vf = container_of(work, struct siena_vf, reset_work);
->         struct efx_nic *efx = vf->efx;
->         struct efx_buffer buf;
-> 
-> 
-> base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
-> --
-> 2.43.0
+I think sashiko's comment on v3 [1] still applies. checked_add() and
+checked_sub() would make this simpler. Something like:
 
-Reviewed-by: Alex Austin <alex.austin@amd.com>
+    #[inline]
+    fn from_checked(res: Option<bindings::ktime_t>) -> Self {
+        // The `Instant` operand is in `0..=KTIME_MAX`, so `None` means
+        // that the result went above `KTIME_MAX`.
+        let inner = match res {
+            Some(res) if res >= 0 => res,
+            _ if cfg!(CONFIG_RUST_OVERFLOW_CHECKS) => {
+                panic!("Instant arithmetic produced an out-of-range value")
+            }
+            _ => {
+                crate::pr_warn_once!("Instant arithmetic produced an out-of-range value, clamping\n");
+                if res.is_none() {
+                    bindings::ktime_t::MAX
+                } else {
+                    0
+                }
+            }
+        };
+
+        // INVARIANT: `inner` is in the range from 0 to `KTIME_MAX`.
+        Self {
+            inner,
+            _c: PhantomData,
+        }
+    }
+
+    fn add(self, rhs: Delta) -> Self::Output {
+        Self::from_checked(self.inner.checked_add(rhs.value))
+    }
+
+    fn sub(self, rhs: Delta) -> Self::Output {
+        Self::from_checked(self.inner.checked_sub(rhs.value))
+    }
+
+With overflow checks, both cases still panic.
+
+[1] https://sashiko.dev/#/patchset/20261203092101.63850-1-yusq77%40gmail.com
