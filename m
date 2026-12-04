@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388309;
-	b=MZqzxeAS2z3oKZ9R47mj+7GZyO9zAYC0MEtM/1hK7l9OQDdJO8dubg35ciKSpB5RzhYd
-	 ZFZZLo7vAvGfgGPyZMo/AmLlZMJ5RKTSlVg8JmWpZU5VEXX1hCpZnTZatYqDJZU6TlhV4
-	 WeNNPnnxDH9sNFHTPIoG33Hi3v50S8ceTFk/MTn6bO4Iu69CG/nSxT0MrIf0vsADftTFh
-	 0n946BxgKNqFnAP8rnR3QU+cxZcX/VExuYi9PBwzqIqHTi3bLaFGcFg+c0RqOHdEpeE0+
-	 RhcxGIl0iksC4f/N2jwEvVTmgjDVuoTU2ikcyM4K9OTKRMYqX+bqaZwgPqJYq+iv+Sw==
+	t=1796388310;
+	b=2ro2wWXPb3Ltvi+CMdvOAmrkdlUDDY1H3HKreNwhzdEy2Mu56Aqk4y/FXiZhP3dvgzXp
+	 E4tmNeQTjnEgRt1jYW8xXzSpowPQVKab7tYTsNtBbHshCYwE+NkI29E8KD+YkAQ3DmxaX
+	 cRPD8v5v7MTZ9fmVpJmgWK/IQeDHUB3Ivqx/mB8UYnaOJStWQD8zvhVruLFgMK0ulK/2V
+	 6stt+BW3NuKJcbRHcxzGAT37S02PJMTPUzpozaC/9o12vXBhmFvLl9+mdwWntvvTQJenS
+	 wgBtDS9m997dPZo56beVs8uTUt26i1n1TE6PGCGNBz4aMBt/pn/xixOgc3gaLkryJww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388310;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QpArOzs0J+6xVMrxsKdVO3gXk+FYNKwmZgGa5PV1LBw=;
-	b=g/ckzluFDkzmVwoQax6YTwDS2N9Fo/Dd2bvBaF17tWqT5Jzu1HXiEfzV0u5qAtLDuzi4
-	 oDGRjORoX/ps7aEbeoHWjoZmHnAyC3wZrqru2pL6cFyoatJeKFgARqrkwRowHxd9DFZfV
-	 OCEk+lNn5STdljmQSyHgVcRL5af0cN58cUkArEKbwzdZW8eteHv3+/HT3JBBHwKC/FYQs
-	 MbgnuVUQqA0Zuf6H3PfnRlt4LBxMuyFSh/xQLUII8ZumRYiC1xNKQ00M99hc7f1IbnakS
-	 mGGiiCudjczG4Ezglyh/5497m1K/oHdcS5Hpvq3NyWnaLF6ejsRGLFydEbUiU6oNoTg==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5G+hkF6QXUjI1kNLEMev6m9xloOMd1uhg1zZAVEy+qU=;
+	b=yAzROHWnb7b4PJ8stfcBu8juvhfzsvkTAVsTgCtRwKV4hGF3Wpre9aFv2VyuVGmSFtTD
+	 +EVWgJ9LdGbzVKJh2y2las5z/S1YZzHw48CsTMAf99wGEuPHN4i6NbEdoeL6XY6hFGZU/
+	 p6MJOCYBxBsB6XxEigwQhSyQ4ydKVe45vRK7g5uBvMewbV6GEeR4ermU77Gzhf8ThQc2k
+	 Xdp+xDRviPnehmcTh+Ebrk9KgqUJRxBKZKGVVp1rCahAb2TLs+jnJHfjpvZinjv6Gh7Kl
+	 YyaSY9iBBcHixy9DZZ9VDMai1ARrImAZA7k5pEQRIz5IJ+ixPDCpd3v5VdXjsB89EPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chWFxa5k;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M2eH9bpP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F234A606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:45:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80FDF606A32C;
+	Fri,  4 Dec 2026 12:45:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chWFxa5k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 155601F000C2;
-	Fri,  4 Dec 2026 12:45:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388308;
-	bh=QpArOzs0J+6xVMrxsKdVO3gXk+FYNKwmZgGa5PV1LBw=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M2eH9bpP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD3511F000C2;
+	Fri,  4 Dec 2026 12:45:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796388310;
+	bh=5G+hkF6QXUjI1kNLEMev6m9xloOMd1uhg1zZAVEy+qU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=chWFxa5khLC1IPCPF5FhsGkw1PA+0MydqN7E1GVVxtdT/F7apUs7LsY7eptL6ZvM/
-	 sZQcDjR8oRZBhgVJgUVAeJY48VINqkhsfBMzhb58H//bK8uedaH4YOvkzGRnlSe2BF
-	 ulrsxed/TiYv5VewtjrtZqi62FWMWB1z0j2aX/nuDJNtfEkUHwzCsdH9k4knYxdjkt
-	 uYgZKq8wT2FjAtYTEJpVr3zVaUwoN2DfZSf69e4+7PpD+TyMIurvTvM001+Wgqw45t
-	 YcHqWD39EKsfLAvI4KoIMXoBmqsp+b2wDM0ukIIuMun5tkhee+cugEVFpx8GI9koIG
-	 CHwT+aY9zNG3Q==
-From: Sasha Levin <sashal@kernel.org>
+	b=M2eH9bpPnFDHOrnMwXv8tzEzg9r1Y2CaHwVs3r4c6TRDr3Z2wUDLJKJMq7kSa8sLR
+	 IiSZVywznnhgaq6PZOS6oB/N6ka9QCc62Vz8iwhpHiPyMQx0cvFjEmkifv9aGKlReH
+	 mYseiBN+WSwkVWtcrEWb6B9dduQK1QE23g8TIQwU=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Fredric Cover <fredric.cover.lkernel@gmail.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 2/2] smb: client: convert path_consumed to mount charset units
-Date: Fri,  4 Dec 2026 07:45:05 -0500
-Message-ID: <20261204124219.3046182-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204124219.3046182-1-sashal@kernel.org>
-References: <2026120225-banister-race-ec5d@gregkh>
- <20261204124219.3046182-1-sashal@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Tim Budding <tim.budding@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.1 0539/1059] sctp: fix I-FORWARD-TSN handling of fragments on other streams
+Date: Fri,  4 Dec 2026 19:01:10 +0900
+Message-ID: <20261204100658.168281074@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,146 +62,133 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Fredric Cover <fredric.cover.lkernel@gmail.com>
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 3a191eec3627acd558640cf4092e9e337aa15291 ]
+------------------
 
-path_consumed in a DFS referral counts bytes of the canonical path,
-which is in the DFS cache charset (utf8). dfs_parse_target_referral()
-applies it as an offset into full_path, which is in the mount charset.
-When the mount charset is not utf8, each non-ASCII character in the
-consumed part that encodes longer in utf8 than in the mount charset
-makes the offset too large, so leading characters of the prefix path
-are dropped. For example, with iocharset=iso8859-1, mounting
-//srv/dfs/café é/sub yields the prefix "ub" instead of "sub" and the
-mount fails with -ENOENT. (A single accented character only worked
-because the offset happened to land after the delimiter.)
+From: Tim Budding <tim.budding@gmail.com>
 
-Translate the count in parse_dfs_target(), where both strings are
-available, by matching path components: count the delimiters in the
-consumed part of the canonical path and find the same position in the
-mount charset path. Delimiters are ASCII in both and are not affected
-by remapping. If the consumed bytes are identical in both strings,
-which is the case for utf8 mounts and ASCII-only prefixes using the
-default backslash delimiter, the value is used unchanged.
+commit 5b9cfc6491a6e32e7315dc222992c7dbd5baa3e9 upstream.
 
-This assumes the server reports PathConsumed on a component boundary;
-a translated value that ends mid-component is rounded up to the next
-boundary.
+sctp_report_iftsn() incorrectly frees queued I-DATA fragments in two
+cases. First, it drops any queued fragments with TSN less than or equal
+to the New Cumulative TSN. This prevents reconstruction of messages
+still being received on other streams and can fully block an ordered
+stream. Second, it calls sctp_intl_abort_pd() if the New Cumulative TSN
+equals the highest TSN seen. This check exists for association resets
+but can be inadvertently triggered by any I-FORWARD-TSN that arrives
+before data with a higher TSN, causing data loss and, if a partial
+delivery is in progress on an ordered stream, an aborted association.
 
-Tested against Samba on a KASAN kernel: with iocharset=iso8859-1, links
-with 0 to 3 accented characters followed by a tail, a two-level tail,
-an accented tail, a link in a subdirectory, and mapposix with an
-accented name; iso8859-15 and cp932 mounts; and iocharset=utf8
-controls. Not tested against Windows servers, with posixpaths, or with
-reserved characters under mapchars/mapposix.
+Fix the first by freeing fragments from sctp_intl_skip() based on
+stream, U bit, and MID instead of TSN. Fix the second by moving the call
+to sctp_intl_abort_pd() from sctp_report_iftsn() to the corresponding
+reset handlers.
 
-Signed-off-by: Fredric Cover <fredric.cover.lkernel@gmail.com>
+Observed in real use as unexpected message loss. Reproduced on an
+unmodified kernel with the sctp_ifwdtsn.sh selftest added later in this
+series, which passes with this fix. Reproduction and fix done with AI
+assistance.
+
+Fixes: 47b20a88566f ("sctp: implement report_ftsn for sctp_stream_interleave")
 Cc: stable@vger.kernel.org
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Tim Budding <tim.budding@gmail.com>
+Acked-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/20261105050225.49292-4-tim.budding@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/dfs.c | 77 +++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 74 insertions(+), 3 deletions(-)
+ net/sctp/stream.c            |    2 ++
+ net/sctp/stream_interleave.c |   32 +++++++++++---------------------
+ 2 files changed, 13 insertions(+), 21 deletions(-)
 
-diff --git a/fs/smb/client/dfs.c b/fs/smb/client/dfs.c
-index 06d9cac3c686e..c440f2e380f88 100644
---- a/fs/smb/client/dfs.c
-+++ b/fs/smb/client/dfs.c
-@@ -82,16 +82,87 @@ static void set_root_smb_session(struct cifs_mount_ctx *mnt_ctx)
- 	ctx->dfs_root_ses = ses;
+--- a/net/sctp/stream.c
++++ b/net/sctp/stream.c
+@@ -749,6 +749,7 @@ struct sctp_chunk *sctp_process_strreset
+ 	 */
+ 	max_tsn_seen = sctp_tsnmap_get_max_tsn_seen(&asoc->peer.tsn_map);
+ 	asoc->stream.si->report_ftsn(&asoc->ulpq, max_tsn_seen);
++	asoc->stream.si->abort_pd(&asoc->ulpq, GFP_ATOMIC);
+ 
+ 	/* G1: Compute an appropriate value for the Receiver's Next TSN -- the
+ 	 *     TSN that the peer should use to send the next DATA chunk.  The
+@@ -1028,6 +1029,7 @@ struct sctp_chunk *sctp_process_strreset
+ 			LIST_HEAD(temp);
+ 
+ 			asoc->stream.si->report_ftsn(&asoc->ulpq, mtsn);
++			asoc->stream.si->abort_pd(&asoc->ulpq, GFP_ATOMIC);
+ 
+ 			sctp_tsnmap_init(&asoc->peer.tsn_map,
+ 					 SCTP_TSN_MAP_INITIAL,
+--- a/net/sctp/stream_interleave.c
++++ b/net/sctp/stream_interleave.c
+@@ -1209,28 +1209,21 @@ static void sctp_report_fwdtsn(struct sc
+ 	sctp_ulpq_abort_pd(ulpq, GFP_ATOMIC);
  }
  
-+static bool dfs_is_delim(wchar_t c)
-+{
-+	return c == '/' || c == '\\';
-+}
-+
-+/*
-+ * @consumed counts bytes of the canonical (cache charset) path @cpath.
-+ * Return the matching byte offset in @fpath, which holds the same path in
-+ * the mount charset.  Offsets are matched by path component, since the
-+ * delimiters are ASCII in every charset and survive remapping.
-+ */
-+static int dfs_consumed_to_local(const struct nls_table *nls,
-+				 const char *cpath, const char *fpath,
-+				 int consumed)
-+{
-+	size_t clen = strlen(cpath), flen = strlen(fpath), off = 0;
-+	int ndelims = 0, seen = 0, i;
-+	bool ends_on_delim;
-+
-+	if (consumed < 0)
-+		return -EINVAL;
-+
-+	/* Identical bytes in both strings: units already agree */
-+	if ((size_t)consumed <= min(clen, flen) &&
-+	    !memcmp(cpath, fpath, consumed))
-+		return consumed;
-+
-+	if ((size_t)consumed > clen)
-+		consumed = clen;
-+
-+	for (i = 0; i < consumed; i++)
-+		if (dfs_is_delim(cpath[i]))
-+			ndelims++;
-+	ends_on_delim = consumed && dfs_is_delim(cpath[consumed - 1]);
-+
-+	while (off < flen) {
-+		wchar_t uni;
-+		int len;
-+
-+		len = nls->char2uni((const unsigned char *)fpath + off,
-+				    flen - off, &uni);
-+		if (len <= 0) {
-+			uni = (unsigned char)fpath[off];
-+			len = 1;
-+		}
-+		if (dfs_is_delim(uni)) {
-+			/* check if start of next component */
-+			if (!ends_on_delim && seen == ndelims)
-+				break;
-+			seen++;
-+			if (ends_on_delim && seen == ndelims) {
-+				/* just past the last consumed delimiter */
-+				off += len;
-+				break;
-+			}
-+		}
-+		off += len;
-+	}
-+	return off;
-+}
-+
- static inline int parse_dfs_target(struct smb3_fs_context *ctx,
- 				   struct dfs_ref_walk *rw,
- 				   struct dfs_info3_param *tgt)
+-static void sctp_intl_reasm_flushtsn(struct sctp_ulpq *ulpq, __u32 ftsn)
++static void sctp_intl_reasm_flush_mid(struct sk_buff_head *reasm, __u16 sid,
++				      __u32 mid)
  {
--	int rc;
- 	const char *fpath = ref_walk_fpath(rw) + 1;
-+	const char *cpath = ref_walk_path(rw) + 1;
-+	int rc;
+ 	struct sk_buff *pos, *tmp;
  
- 	rc = ref_walk_get_tgt(rw, tgt);
--	if (!rc)
--		rc = dfs_parse_target_referral(fpath, tgt, ctx);
-+	if (!rc) {
-+		struct dfs_info3_param local = *tgt;
-+		int off;
-+
-+		off = dfs_consumed_to_local(rw->mnt_ctx->cifs_sb->local_nls,
-+					    cpath, fpath, tgt->path_consumed);
-+		if (off < 0)
-+			return off;
-+		local.path_consumed = off;
-+		rc = dfs_parse_target_referral(fpath, &local, ctx);
-+	}
- 	return rc;
+-	skb_queue_walk_safe(&ulpq->reasm, pos, tmp) {
++	skb_queue_walk_safe(reasm, pos, tmp) {
+ 		struct sctp_ulpevent *event = sctp_skb2event(pos);
+-		__u32 tsn = event->tsn;
+ 
+-		if (TSN_lte(tsn, ftsn)) {
+-			__skb_unlink(pos, &ulpq->reasm);
+-			sctp_ulpevent_free(event);
+-		}
+-	}
++		if (event->stream < sid)
++			continue;
++		if (event->stream > sid || MID_lt(mid, event->mid))
++			break;
+ 
+-	skb_queue_walk_safe(&ulpq->reasm_uo, pos, tmp) {
+-		struct sctp_ulpevent *event = sctp_skb2event(pos);
+-		__u32 tsn = event->tsn;
+-
+-		if (TSN_lte(tsn, ftsn)) {
+-			__skb_unlink(pos, &ulpq->reasm_uo);
+-			sctp_ulpevent_free(event);
+-		}
++		__skb_unlink(pos, reasm);
++		sctp_ulpevent_free(event);
+ 	}
  }
  
--- 
-2.53.0
+@@ -1238,11 +1231,6 @@ static void sctp_report_iftsn(struct sct
+ {
+ 	/* Move the Cumulattive TSN Ack ahead. */
+ 	sctp_tsnmap_skip(&ulpq->asoc->peer.tsn_map, ftsn);
+-	/* purge the fragmentation queue */
+-	sctp_intl_reasm_flushtsn(ulpq, ftsn);
+-	/* abort only when it's for all data */
+-	if (ftsn == sctp_tsnmap_get_max_tsn_seen(&ulpq->asoc->peer.tsn_map))
+-		sctp_intl_abort_pd(ulpq, GFP_ATOMIC);
+ }
+ 
+ static void sctp_handle_fwdtsn(struct sctp_ulpq *ulpq, struct sctp_chunk *chunk)
+@@ -1266,6 +1254,7 @@ static void sctp_intl_skip(struct sctp_u
+ 			sctp_intl_stream_abort_pd(ulpq, sid, mid, 0x1,
+ 						  GFP_ATOMIC);
+ 		}
++		sctp_intl_reasm_flush_mid(&ulpq->reasm_uo, sid, mid);
+ 		return;
+ 	}
+ 
+@@ -1277,6 +1266,7 @@ static void sctp_intl_skip(struct sctp_u
+ 		sctp_intl_stream_abort_pd(ulpq, sid, mid, 0x0, GFP_ATOMIC);
+ 	}
+ 
++	sctp_intl_reasm_flush_mid(&ulpq->reasm, sid, mid);
+ 	sctp_mid_skip(stream, in, sid, mid);
+ 
+ 	sctp_intl_reap_ordered(ulpq, sid);
+
 
