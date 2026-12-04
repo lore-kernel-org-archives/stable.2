@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380817;
-	b=wcwwbgCnk8l/EeiBCHnpkWobcQ960/q1HZs0m8UyoLH55tr61GsKnStULdiC8y04b8sv
-	 uouRwpaFK6i8RLMriwLNausrGG9jdEydaVAvWA86+56uLfNg/sfONA/Wg0Rg8o3krtsTk
-	 4bySYQHUAszCOWnhx7RRq5m1NZn3Y0HSuMx+Qk7PQ+kHdbAc2dihnk9+4zIMPiiLdJuiP
-	 sy3D99XFBxDu9RWLz+6pKfPGVg8K6KrmTmrQkBq1WZNZHphoujfUhKqQDr2JbTPLPq5kn
-	 VEvPKYUNy+ZdHBSoQqnaFu6FxRT+ysPM6qaFPj6kDYK1sFC8RzodA7CVZVyyzLLe43g==
+	t=1796380818;
+	b=jqvjC+skcndIHbs7H5zxxnCudiy/2ms52gItyCvo72yVBt6Lh/Pztn88imtl2e8G3+po
+	 cPpbFQDvEJgJSVDheebol3ikyuTq5rohZnTtXPgXJvxbWH59bg1umlpKoCXiGoYosgRyP
+	 56H4dMfv8g4X4OIdsDeDLn/6GzkZW7/+L7LLOjW+pGiPbnmL+lCsncuE+vXjzpGpp38+f
+	 UJHPVpKRaYrbeKPBFdwdmLAW78mvvAffiIvmzYhHW7dK4mnFrK/VISJzSbdawMvohQZdS
+	 w3Bs/j+Vz87+VNIu14OjBHCWdI0oh9f6A2yM8eZVaee88LXW85OZ1I+0bqc7+rdSxHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380817;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=LBTPCWY94ekKojys6CuwHtyq1KmsWynkLjZMa8Jy1dw=;
-	b=h73YwpnnfqGSoGCixrSACJqx4JmSdC4JRXNBNzHmqpc9tYl3PEt1OKVirySjkHq3FnT6
-	 yrvKNBzbhsvS5K8MuBfwSMmoymQP3uHN3LxMZzQScSAXmtlsysf9b66/jW80MHn5wGgZ5
-	 m/jNbTBrptK5ShMVDM5+bdCen4EaaKkfoDBuDdtzguK2cIONop1tcJitzx0WFP32vCbEV
-	 nYnkeohMoMu+QDZVFdZ1CrL/vmkG0Th+pZUM/0qFFMh9HLMdBEdLjme+/z0Ox8qMIiK/y
-	 65RcBy1gZkkh16uK50GP+eQ/g1zrH+Xa3PFmosXZ258v3e+9ELlKFMmdrCarVmgsPhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380818;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HAGmdNSAGwTpItRYidBTArfS9UL/fZo/EFrgF02vAmQ=;
+	b=qpJEHsanE+dhUw2ecEmuu/9wyxzqcZrw3+JSdnHMw/hv3OgsbVFhbW/gmoEmGnS5cb/G
+	 Gask50aDEZAXP42rdSThtGXj+8iugnf+JRmXMLhBDwpxac0kbV6rvYspE9i0qN5nXm2cG
+	 qPgnTC2f/gmz8Z0VSxqe9qatkdgg0mfvtM75T84CL+7CDLo291ncLm3pGUsQ9cnguTDvE
+	 h8qLDeWn1Bq5eJopdBSoxRATC2uUrbsDBVmH8UhDAnoXq/gd3YI84xqPWtFsTvuzq4ijf
+	 +wU4Vo89UdN82cflgDU6x/am7P1gUS7fJb0Q3qcLgyXl2PnSTJYyvjg9GyJcs1yHoZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RYjwjuk5;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TzBLumGu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9535F606A333
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 10:40:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9535F606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A60606A32C;
+	Fri,  4 Dec 2026 10:40:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RYjwjuk5
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso625039f8f.3
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 02:40:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796380815; x=1796985615; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LBTPCWY94ekKojys6CuwHtyq1KmsWynkLjZMa8Jy1dw=;
-        b=RYjwjuk5H+wEqhweZ+dALeJNuDuW9NNRUINH4g1+eg6u6PJFhi3TojW4rBJx3eupmg
-         NAPpVBCXaoBw8CnJkG8tZbC+d7WtdQyOLdnLuLoF+7FEZdsrfzEh67XBPj/sBOZw+1ty
-         vjIS5XnL+wWJ1RtHfy64SBR1xtY+iqKwGg51QyrzAFTI5cvaR+zRqFrQEDvQyjNm/7QH
-         0H/m2eSbeQY8gSpj3kWK1KNJz5JmA6XR9KswciGxtdcvDPcxMsFbhXB4zf8XJsh6yglG
-         fIGYQf+lh464Ax+GQE3nIg6g7AS5AoehcHeoQQMt2qCVd2bhA2u2ehlioTe6sWSVAJWa
-         VEqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796380815; x=1796985615;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LBTPCWY94ekKojys6CuwHtyq1KmsWynkLjZMa8Jy1dw=;
-        b=TLxJo8AakcdmJx1Fu4kG4hs0tz2g6Cj2Zbb0eZ11wqTNpzEjYKdpDnXX3op7YQX+BF
-         CvwIpGVCCSCPDmr6Ah2uX1nYMMOpa4pYX585wt8UvnCu+qe0CXwlAuhmdk18B7PC3J5+
-         otfDJ1wD3nM3iZApq+6OS5SH2qve6krGJr9J+DjBFHmbVLrbVmn9yACtD0QjixRVa/lS
-         JkuF6Tig6bX9DehLVCbva+kMVgGd8w41UavTewhR/ZXnaChgj1ji4jNBgQ7ylA5aIyPA
-         pI5bWzSFRNXRJoS/bqCS5tm9HcaZUkC/VWv40fZVaGzBK9G3Mxswwq3dISVOArS25ppC
-         bSJA==
-X-Forwarded-Encrypted: i=1; AL+hErGlw4C8VEZBD29R9zEjfAI8XPv0U2qTrbOLXJSslB2h48uBGLTDiiMdC5Hvd3ceqfhojkOz00s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/b1XBGV9V8m+EH+FrkUkQdBx4QZkrr4KHYHqpl066PmCMin4HI
-	5/EgdYvfNFekDS6TRzt8oaqiibeoCenvY59N4e5Ht19hhw+5s53a7eXu
-X-Gm-Gg: AZFdTZeW+KGoDM2hkhObUUBcbt5xhgOejc7wmeBPFdLJ3FZM5NaO3x0srEhqnEHokzD
-	YJ3ZMg7hcEEKtxpCvE76TnyBkUq6tWDEbLteI5i+7W/6AULbSNhwo6/9XRFxlICqkkhjZ7xOV5e
-	oomN4EqYD01s6bJjYE2vucNIPYW8zgSvDoTAk4x5GKixay1B2paknLsCfSfhzi4uxRqnFpcJC5g
-	falzn1/EOlEy1yL/sfOHkDJzbuwKPMFN5+XWX10660XHJg7bTTcbp20VxAUYtjlZ/6TZYpUN9zM
-	AypYs+75nufyn/IDDTaof/kTgdUnlIr/L7nslbH3Dga59/Gb/3Q3O5IfQjmAiBQvYoqjL/v+FGX
-	qRJ3+EEuBefZ3cmyNGeKaRrmGJnFpRNDfIGOTkzi76kD2FdIkdOd5GNqztQclRbpuLKMpXOx80R
-	jVCDxaVJwRMZulCMt8CykbJbIdRiZw8uRniAUH38/Z4p6HWZomdYUauLnpjB9TKmLvmoVEF2zhO
-	RKejmKUP7bfB7B95DKWZPyuQ+TRJPbc+CjW/uTtyy6Jk2EXVEYDyhm4zJWZVVJfr4Hr2LYPisXN
-	RlznDtX8qSI5FDSA6IHwuc9yyfgOzU/X4VFoJW95jt77Zr2RpMP8q4g=
-X-Received: by 2002:a05:6000:61e:b0:493:8847:841b with SMTP id ffacd0b85a97d-4d1e8db7bafmr2818374f8f.19.1796380814929;
-        Fri, 04 Dec 2026 02:40:14 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d2f5494205sm1058068f8f.6.2026.12.04.02.40.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 02:40:14 -0800 (PST)
-Message-ID: <b51445b1-c983-4de1-9c84-e97b8bcc913a@gmail.com>
-Date: Fri, 4 Dec 2026 11:40:10 +0100
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TzBLumGu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86A9E1F00A05;
+	Fri,  4 Dec 2026 10:40:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796380817;
+	bh=HAGmdNSAGwTpItRYidBTArfS9UL/fZo/EFrgF02vAmQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TzBLumGuf61xc18LNYBYQjWq4pbkAM8xUd/uHW2gk+eutdUeU7Ax3g7jvmUUy2VjG
+	 B/ey1JdEZin5ZmmefJwWuFzsS0GgN7KJfscA5JOJJTg2nn9Pv2IA+WQG+GkmB7W7kg
+	 YiFUUiJDqu2LLlhlu5K1i49pzBg8SXzQC4L7Gv6c=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	"Nicholas E. Andrade" <sdnick484@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Subject: [PATCH 7.3 435/742] ASoC: amd: acp: fix PDM ring buffer address on ACP7.x resume
+Date: Fri,  4 Dec 2026 19:04:59 +0900
+Message-ID: <20261204100646.662109458@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
+References: <20261204100635.034361255@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,81 +61,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 08/35] mm/memfd: mark new hugetlb folios migratable
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- stable@vger.kernel.org
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-8-9bbeabb555d2@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-8-9bbeabb555d2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> memfd_alloc_folio() adds a new hugetlb folio to the page cache, but
-> never sets it migratable, unlike hugetlb_no_page() and
-> hugetlbfs_fallocate().
-> 
-> Later faults will find it as an existing folio and never set the
-> migratable flag.
-> 
-> Such a folio can never be isolated for migration, even once it is no
-> longer pinned, which breaks memory offlining, alloc_contig_range() and
-> memory failure handling.
-> 
-> Let's fix it by setting the new folio migratable after adding it to the
-> page cache, like hugetlbfs_fallocate() already does.
-> 
-> This has low urgency.
-> 
-> Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-> Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-LGTM:
+------------------
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+From: Nicholas E. Andrade <sdnick484@gmail.com>
 
--- 
-cheers,
-jose a. p-a
+commit a3d8527ed469a31aeeb02c5e52ed89de410e46e6 upstream.
+
+On ACP7.x the DMIC ring buffer lives at ACP7x_DMIC_MEM_WINDOW_START,
+and acp_dmic_prepare() programs ACP_WOV_RX_RINGBUFADDR accordingly.
+The system resume path (acp70_pcm_resume() -> restore_acp_pdm_params()
+-> set_acp_pdm_ring_buffer()) however still uses the pre-ACP7.x
+calculation, stream->reg_offset + MEM_WINDOW_START (0x6080000).
+
+That window is not backed by the PTEs config_acp_dma() writes for the
+DMIC stream (scratch offset 0x6000, i.e. window 0x4C00000), so after
+resume the ATU translates DMIC DMA through uninitialised SRAM and the
+ACP writes to random IOVAs. With the IOMMU enabled, a capture stream
+held open across s2idle produces a continuous stream of faults until
+it is closed, and captures nothing useful:
+
+  snd_acp_pci 0000:c4:00.5: AMD-Vi: Event logged [IO_PAGE_FAULT
+  domain=0x0018 address=0x1ddeee9942398e20 flags=0x0030]
+
+Commit 3ee257aba1d5 ("ASoC: amd: acp: Audio is not resuming after
+s0ix") fixed the same problem for the I2S restore path in
+set_acp_i2s_dma_fifo() but left the PDM path unchanged. Select the
+ACP7.x window there too, matching acp_dmic_prepare().
+
+Tested on a Lenovo ThinkPad P14s Gen 6 AMD (ACP rev 0x71, kernel
+7.3.1) by holding
+  arecord -D hw:CARD=acppdmmach,DEV=0 -f S32_LE -r 48000 -c 2
+open across s2idle: before the fix, IO_PAGE_FAULTs after every resume
+and no audio; after, no faults and audio captured correctly after
+resume.
+
+The bug was diagnosed and the fix drafted with the help of an AI
+coding assistant (Claude); the analysis, change and testing were
+reviewed and verified by the submitter on the hardware above.
+
+Fixes: f6f7d25b1103 ("ASoC: amd: acp: Add pte configuration for ACP7.0 platform")
+Cc: stable@vger.kernel.org
+
+Signed-off-by: Nicholas E. Andrade <sdnick484@gmail.com>
+Link: https://patch.msgid.link/20261109-for-next-v1-1-54a06f391bda@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ sound/soc/amd/acp/acp-legacy-common.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+--- a/sound/soc/amd/acp/acp-legacy-common.c
++++ b/sound/soc/amd/acp/acp-legacy-common.c
+@@ -154,7 +154,10 @@ static void set_acp_pdm_ring_buffer(stru
+ 
+ 	period_bytes = frames_to_bytes(runtime, runtime->period_size);
+ 	pdm_size = frames_to_bytes(runtime, runtime->buffer_size);
+-	physical_addr = stream->reg_offset + MEM_WINDOW_START;
++	if (chip->acp_rev >= ACP70_PCI_ID)
++		physical_addr = ACP7x_DMIC_MEM_WINDOW_START;
++	else
++		physical_addr = stream->reg_offset + MEM_WINDOW_START;
+ 
+ 	/* Init ACP PDM Ring buffer */
+ 	writel(physical_addr, chip->base + ACP_WOV_RX_RINGBUFADDR);
+
+
