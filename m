@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796343942;
-	b=iMpYR9WTsJF22LX5yqj3TCofUsOWHdtYp4nQZEp+CbwQJsq007ZBCwF6qDMAATbzx9Dv
-	 lHCWbBbqg7QNFdpiBY9KlF58VOBeVA5SdFLQOOtS3SO8VbFdX09HjP3zNvoytpJVc6OLH
-	 s36stZTohI8DUfuU+6z5t3I7VuYtuIzoqJPdjkvdlv5NogJ7bO30QWNMs0MyxDLsC6HKN
-	 a+wOxX7ehT8l+fk643+a6A+Fj5+dH6H5jLUdH8WeAga3QTGGqQgT9/5CTsMKf31Uy7TSq
-	 rfUuzAtfG9tGSFI9HQGnsvrseOWDHN7GHhBA30zjdAS+EY9s9wGDu+Jnxzi3kNkFzZw==
+	t=1796343945;
+	b=4IDaySST0iE2vyt5mbQHLw+J0LxAOS6oenCSVLy1ITMcH/hsF23+pv3xSyDbQpIIBqXu
+	 9eRYqvpqSBBWYt4KkIxX1CpMZPh77b8kscif4tHwdXMlNhsaliEaBwDQ7omc8/kmW6aMS
+	 u3eT1MEJMQi2O+9F9dKWTgtR9vHoXkr/DaBdVbBX087OZl713lCbq4IzkvsgLAo2go7cW
+	 Bz0pFeEWDbG0G2AD9/dbWuqo4lfW/Y8h77Ssu+WmqUzg6fnLfxaEtL6hWYP4fVqmQRB54
+	 HEjjKdVtzxjFU99jn7wgwQ+tfPVoJDQZnapiBD4vXgFhc73gNhE0dtVyDU7TnuDvUng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796343942;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796343945;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=kGUREOhq2/7SDbVciAYCPPfMx3zwIkJf63yNlyzorug=;
-	b=wE5BavBL1Nuvn3Lre9mZI7msUMOi1IQoFCHJ97uVH8DpBfgZGtEeZp6hsKbxtA7T1BEv
-	 VZJWTnok3pF80ZTPvkL7l9tfueHwaUsYiMMuLsZJ73GQGr2CjWc/aS9xsh2bbxGzOTQTO
-	 0mpMNNWaEilvqZFe88JCymnAEHJELX/HtXEdee1lF4gE9YfAYdGvmZ6PCyJSFNU9FG5Hx
-	 lrTRMqCTNx6wDoKRk4gfwTGzMH1IyH/rE9ZhJQI1jlIn194Wi8jCpWp/XdXazZkq1/GCx
-	 YGEndJ7IG0LQ9VSD3HbVIyJIcCQQ4JsLf0uDRoT/aa3nVOkCb7Zeu2vYWOubJi8uY4Q==
+	bh=vl1whD1U7vPUB1yNPzzRxIKK4GiiSyoqL4xdupvXjco=;
+	b=xBZKk38Tm5gvgScTZ6Bq8f0ezqKrp4M+HeNGWZkxiGQOxrftiWsgPFKNWXX1JLPsqrsP
+	 vo7WBec2cHGlxHGGFx0CKGtJuirWG5Ki+iymU9EY+nJigYMtlkfxKAyx2fG8ZMlAJKQVK
+	 aAvHbWG221zFPmus2a1doVSPrOvl/KCOUWzBSqRo2aNXeB5sl3NcB9tS9LzCKc2ta3Xm6
+	 2QZuHOmXAp3inQ1i5ll3tOG5Us72R9cf+CpPu0wIM9HoyF6Ja2Ks887B6g7SYWaTtapMI
+	 cMmoqwl8DEQsuxXrS716dq44Prk1k1IckFTj3WLO547x9G8fkcZbcTYvSUHcFGGwiHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h1Os8my+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0IVKmQg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E776D606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 00:25:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37122606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 00:25:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h1Os8my+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0D3C1F000CE;
-	Fri,  4 Dec 2026 00:25:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0IVKmQg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5421B1F000C2;
+	Fri,  4 Dec 2026 00:25:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796343941;
-	bh=kGUREOhq2/7SDbVciAYCPPfMx3zwIkJf63yNlyzorug=;
+	s=k20260515; t=1796343945;
+	bh=vl1whD1U7vPUB1yNPzzRxIKK4GiiSyoqL4xdupvXjco=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h1Os8my+EHqxO81MhOtZv/UaWdJixs9q/erOAF9QukXVtCKHzkEap/gFOwFbJ/pa9
-	 AFt0LXcZ8vE2BnYW85kopATobdLyHoeTSqBSf7QEZdO2kKnBigOj5YaaiDJWDMHnWf
-	 +a9wXpDdbFhmWjw7pjpDUzwFpKxkrQVLI0vOIZyFNLdDdLcu04LxSOTn5YFMsSey8F
-	 LVBQBjuIezg2ITHIjmAEILO5Ib2ImHGXa/lJG50FJDzlli3pGny9RnU3CCanRZNDor
-	 6vascz1+JESO66Ikb+mnb1r3J4qcsHvSK+nSBhV+pFFObyXnQurnZGgqM7U8jGtbfD
-	 c+ZDW9phrALnQ==
+	b=g0IVKmQgBBgJcHnFy4g2GFW3iaeyJVof8JAgWD+vyvNC78PKhrrps2ukNn8yDMwSo
+	 lNfc0B9vaLEIh7mY5BGMy381z2mfgXBa9Q3GKVdXHSnj25Msb1IaIS8B78d3L44n8E
+	 hU5pw6MMoG+s5Fv1AIM4439PFLRf+wsWz8NogLgYJFl5+LWsiQPHhryGq7TX9E7SBW
+	 4N1JW8kVNyBaaNAb3IbKJFxYLyT3IocoN7gxzX5nneZq0E8Eouhqa4vtMimQFgHOAK
+	 CfK4xpR1g1RfSya62HEXau8VcH4JZ+yCVP0Mg2/HMlZcYNahwQYSitQMXYYgYv3yW7
+	 GtNFrDcSigzUw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: =?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Mika Kahola <mika.kahola@intel.com>,
+Cc: Hanson Wang <hanson.wang@ugreen.com>,
+	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
 	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 2/2] drm/i915/display: Flush the fbdev frontbuffer
-Date: Thu,  3 Dec 2026 19:25:38 -0500
-Message-ID: <20261204002525.1451413-2-sashal@kernel.org>
+Subject: [PATCH 6.18.y] drm/i915/dsb: Realign GOSUB only for QW slots 6 and 7
+Date: Thu,  3 Dec 2026 19:25:43 -0500
+Message-ID: <20261204002501.1451776-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204002525.1451413-1-sashal@kernel.org>
-References: <2026120217-encore-strangle-1e1f@gregkh>
- <20261204002525.1451413-1-sashal@kernel.org>
+In-Reply-To: <2026120243-retract-chokehold-cd1a@gregkh>
+References: <2026120243-retract-chokehold-cd1a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,82 +64,75 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jouni Högander <jouni.hogander@intel.com>
+From: Hanson Wang <hanson.wang@ugreen.com>
 
-[ Upstream commit f1f5942c3fdac3bb553d0019f60d11ca35f9b836 ]
+[ Upstream commit 715f145f6204363a50853eb15719dc860db0bc01 ]
 
-fbdev invalidates on set_par, blank, pan_display and restore, but never
-flushes. On i915, unrelated rendering may clear the bits; Xe has no
-ORIGIN_CS invalidation, so PSR and FBC can remain disabled indefinitely.
+intel_dsb_gosub_align() moves free_pos to the next cacheline
+unconditionally, but only clears the skipped bytes when at most two
+QW slots remain. Wa_16024917128 forbids GOSUB in slots 6 and 7 only.
+A larger gap is still executed. A Panther Lake DSB dump showed
+nonzero data in that gap, with the tail at 0x58 and GOSUB at 0x80.
 
-Flush after these operations; they are already complete.
+Advance free_pos only when the instruction would land in slot 6 or 7,
+and fill that gap with NOPs. Emit GOSUB in place for every other slot.
+intel_dsb_align_tail() still clears the rest of the cacheline.
 
-Fixes: 44e694958b95 ("drm/xe/display: Implement display support")
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: <stable@vger.kernel.org> # v6.8+
-Signed-off-by: Jouni Högander <jouni.hogander@intel.com>
-Reviewed-by: Mika Kahola <mika.kahola@intel.com>
-Link: https://patch.msgid.link/20261102100051.272137-5-jouni.hogander@intel.com
-(cherry picked from commit ab965cbc781e4f4f8f81e48d01e0a0d78c94d369)
+Update free_pos inside the existing gap check in intel_dsb_align_tail()
+as well, so the two helpers keep the same shape.
+
+Fixes: 2c41d62f6fb1 ("drm/i915/dsb: Implement intel_dsb_gosub()")
+Cc: stable@vger.kernel.org # v6.17+
+Signed-off-by: Hanson Wang <hanson.wang@ugreen.com>
+Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Link: https://patch.msgid.link/20261106102315.1361645-1-hanson.wang@ugreen.com
+(cherry picked from commit a2f5df6c5468b4f65e58c4125bba3f0e3cdc6aa1)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+[ sashal: Replaced the upstream dsb_buffer_fill(dsb, ...) calls with intel_dsb_buffer_memset(&dsb->dsb_buf, ...) in both align functions, since this tree has a different DSB buffer helper API. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/display/intel_fbdev.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dsb.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_fbdev.c b/drivers/gpu/drm/i915/display/intel_fbdev.c
-index 780d44a8228c0..1572c64da7e5d 100644
---- a/drivers/gpu/drm/i915/display/intel_fbdev.c
-+++ b/drivers/gpu/drm/i915/display/intel_fbdev.c
-@@ -80,9 +80,10 @@ static struct intel_frontbuffer *to_frontbuffer(struct intel_fbdev *ifbdev)
- 	return ifbdev->fb->frontbuffer;
+diff --git a/drivers/gpu/drm/i915/display/intel_dsb.c b/drivers/gpu/drm/i915/display/intel_dsb.c
+index dee44d45b6687..2df682c9594cb 100644
+--- a/drivers/gpu/drm/i915/display/intel_dsb.c
++++ b/drivers/gpu/drm/i915/display/intel_dsb.c
+@@ -538,11 +538,11 @@ static void intel_dsb_align_tail(struct intel_dsb *dsb)
+ 	tail = dsb->free_pos * 4;
+ 	aligned_tail = ALIGN(tail, CACHELINE_BYTES);
+ 
+-	if (aligned_tail > tail)
++	if (aligned_tail > tail) {
+ 		intel_dsb_buffer_memset(&dsb->dsb_buf, dsb->free_pos, 0,
+ 					aligned_tail - tail);
+-
+-	dsb->free_pos = aligned_tail / 4;
++		dsb->free_pos = aligned_tail / 4;
++	}
  }
  
--static void intel_fbdev_invalidate(struct intel_fbdev *ifbdev)
-+/* The console operation has already completed, hence flush not invalidate. */
-+static void intel_fbdev_flush(struct intel_fbdev *ifbdev)
- {
--	intel_frontbuffer_invalidate(to_frontbuffer(ifbdev), ORIGIN_CPU);
-+	intel_frontbuffer_flush(to_frontbuffer(ifbdev), ORIGIN_CPU);
+ static void intel_dsb_gosub_align(struct intel_dsb *dsb)
+@@ -557,12 +557,16 @@ static void intel_dsb_gosub_align(struct intel_dsb *dsb)
+ 	/*
+ 	 * Wa_16024917128
+ 	 * "Ensure GOSUB is not placed in cacheline QW slot 6 or 7 (numbered 0-7)"
++	 *
++	 * Move to the next cacheline only for those two slots. The skipped
++	 * bytes stay in the programmed range, so fill them with NOPs. Any
++	 * other slot can take the GOSUB directly.
+ 	 */
+-	if (aligned_tail - tail <= 2 * 8)
++	if (aligned_tail - tail <= 2 * 8) {
+ 		intel_dsb_buffer_memset(&dsb->dsb_buf, dsb->free_pos, 0,
+ 					aligned_tail - tail);
+-
+-	dsb->free_pos = aligned_tail / 4;
++		dsb->free_pos = aligned_tail / 4;
++	}
  }
  
- FB_GEN_DEFAULT_DEFERRED_IOMEM_OPS(intel_fbdev,
-@@ -96,7 +97,7 @@ static int intel_fbdev_set_par(struct fb_info *info)
- 
- 	ret = drm_fb_helper_set_par(info);
- 	if (ret == 0)
--		intel_fbdev_invalidate(ifbdev);
-+		intel_fbdev_flush(ifbdev);
- 
- 	return ret;
- }
-@@ -108,7 +109,7 @@ static int intel_fbdev_blank(int blank, struct fb_info *info)
- 
- 	ret = drm_fb_helper_blank(blank, info);
- 	if (ret == 0)
--		intel_fbdev_invalidate(ifbdev);
-+		intel_fbdev_flush(ifbdev);
- 
- 	return ret;
- }
-@@ -121,7 +122,7 @@ static int intel_fbdev_pan_display(struct fb_var_screeninfo *var,
- 
- 	ret = drm_fb_helper_pan_display(var, info);
- 	if (ret == 0)
--		intel_fbdev_invalidate(ifbdev);
-+		intel_fbdev_flush(ifbdev);
- 
- 	return ret;
- }
-@@ -290,7 +291,7 @@ static void intelfb_restore(struct drm_fb_helper *fb_helper)
- {
- 	struct intel_fbdev *ifbdev = to_intel_fbdev(fb_helper);
- 
--	intel_fbdev_invalidate(ifbdev);
-+	intel_fbdev_flush(ifbdev);
- }
- 
- static const struct drm_fb_helper_funcs intel_fb_helper_funcs = {
+ void intel_dsb_gosub(struct intel_dsb *dsb,
 -- 
 2.53.0
 
