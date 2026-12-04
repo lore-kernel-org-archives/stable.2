@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344348;
-	b=VI2fCzeckZJUyVFdNWLAn6rhQgGlNRbY5YJ5pVS4kFjW0FTAnCwec+NQo1IEai3sJyo6
-	 EfFgf30onH5xbiU2FDhOJZ/+HIpvtra8m6yOAbYv649A+VvMl0UIhzynxy91084QFq7Pj
-	 GB9mfLYau/3LLWfCYB+eXdUhZGHEOG575hXNX4tAVAatTsj64gxJ/YkQNj34Af3dUg9d/
-	 /jGdDRvGDddCO3m2qf457WXxuiYhGxIAcAukcJQ1ol6pGHJyuo3ShSHkOWCK3COn66z6Q
-	 kEct9pR5O+wq0LzxGzBYw4+c13jZ0RzvhfIXbl1q0DINYrwmIGQ6aTjB3o9U1HgZwfQ==
+	t=1796344536;
+	b=et20Zn1fayIlnJZL+LaXy1lC40jw59umNg0KLL5vSSQDgf9SFznVPf3891uZ3lwEwOC3
+	 HmGGBB8nGJUFDZSj8GV3WzTH8IYuFEK5GsHvjpMX0g5l90F5kt/lQ1zMTIZSHwlu6WTTx
+	 4rXtCTqwXdYtRW8khXLR/mHOK7p94bWbn3ak4RvLzO776riHVQwuJ0vdG8UBBENnAV3qZ
+	 RsCFk3f5xgde83HYVJ3orcKKAFcITmkTT/iwawML8VYwVwA4sSGnnMquG3Z9PMXiulRmg
+	 PLOktqJxG8+TDZ8yDzjjYgFFaQBg7BG8tAvtDpqtUX1NW1eWbKRoznO4MnAavqaiaog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344536;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=rbw/TlYqQxg1ROIdvrnCqNrdhMzMOzQQybim/SjsLhw=;
-	b=yzFRDtpUA6lIha6XUc3HGNket6YhbdGfxMZKSGkY4U55Fufwhi+3ePmZOyFDRcep8Yx1
-	 2lAVBcdmmkiMNq3atmHa0/KE2ou8ULz7QSQT17Mzqeq7hZWBtMKsUVKH7iKcRxJBq+FZj
-	 GZwpCEGkOsuU3cTdQuNJHot4Egyjok1uV88l5rANVuTRsD0sFh8uJzFMPpapMzhw5rCDj
-	 kyTJXopeKOWljeSqbd9q62InZhj7FHnJnKXbYsPyx44d+MqzquAFyoVAhOEpzEyJkPqIK
-	 9f9hCyrtlEA0KX2AWk1dRJNOFNVY8jr2aZHJeEFDYt+H9rtNukVbcFWXGN5VuX31CaQ==
+	bh=I4ehARXAcuY9Rnm8kdMCwccsYZv3jZwhwaEzg6DVyDw=;
+	b=0ZMGS/ZqAEqVPU3qYXcBP13WoiA2nj86BEUZ/5qD/rIcxBbzxj9DsYAsCKLWRATD3eCk
+	 tGyZcUMiDN9Vg8hfpMkUOOO8PMV7W0uf/Q0+1r19NSvvmGyLVkYVEHuFGA3b8Dck9/FSv
+	 7gfw2D4WuLRpyjhKDJ/wm5zOCJQTkduzZDRW90fkBMj2lBd1C8IpH2wmq50gwxzd1DKMc
+	 v/n2qP4yt4olfHzRBNsnU25HMgt5EE1zdjSUhvDDlK56BOEP8CkI5zD5Mbm07pPFfF+1R
+	 m9pvWks1caWME7nXlnfKLpLjP5mpDGXq2TBDFA6G1j+TtbagUbN2KR7B2nNEBzIuj8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQfDl9dQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vs5SSsfu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 308AE606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 00:32:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1452606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 00:35:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQfDl9dQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F6D01F000C2;
-	Fri,  4 Dec 2026 00:32:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vs5SSsfu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE7D31F00897;
+	Fri,  4 Dec 2026 00:35:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796344347;
-	bh=rbw/TlYqQxg1ROIdvrnCqNrdhMzMOzQQybim/SjsLhw=;
+	s=k20260515; t=1796344535;
+	bh=I4ehARXAcuY9Rnm8kdMCwccsYZv3jZwhwaEzg6DVyDw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BQfDl9dQ4Z6UJb8oi/1dAZL8vjKoKXXIcG1qAnLesWTUV0eVghjvpaCfgjqKqW81C
-	 SozovBNZiWzNHuguvwtlQaKeyfCOFyDJL3lgZFIlk8F/FxloWvudwJPI7c+RQXKTbw
-	 c7V0xvXSGEj2VifKXwAb5xgZA3YgtjAIa3zattToMw8ffK5TfCxfxV3XFQHpMDv3Cn
-	 4hZuQFpCZg+/zyeLlB+HagZ0mxS9wpdRQwPXSjZJxEiG7cGFDbk6CDW3APLaSGKixg
-	 l2hLOw47TxXiPrYdzsbTbsZ3yfBiw0Gyu413DXVXzEwoi+kyjjp6JwEqK80WpERfnm
-	 GbpbK9TgD2Nww==
+	b=Vs5SSsfuNUjKi8zOkbQNHBFRb41pB6q+cWzpZnTc27aUrux3LUjCnXavEZJBA4Xq8
+	 bpU5/UIg0Zw5+A8Y1FqIoAX85hSvgD57XoNQJGOu3P74OS4nc8hHBagd7pX/UxavNb
+	 ciF+NKtPmM+Th/vTlwdKcjnxUVoakD1n8LS9lNlvhXhGTpwuD1uk8cBdsvQ+LrUgBg
+	 UTl+g5eRDdqQHL8rXT3zQoywWIQWIaQ/O7wZdsOSjcJSkEQv9CR6ANeW+ohV1beFhR
+	 AGNv0EMO2JURLHaVIkXshgJBGfvhdolgV1kE13p8M/C2o/5A/p8YG9levUgOlyJbbh
+	 ZrFMpp6uDGQJA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
-	Luben Tuikov <luben.tuikov@amd.com>,
+Cc: Fei Yu <fei.yu@intel.com>,
+	syzbot+95416f957d84e858b377@syzkaller.appspotmail.com,
 	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Andrey Grodzovsky <andrey.grodzovsky@amd.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Philipp Stanner <phasta@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] drm/sched: Ensure stopped entity cannot be re-added to the run-queue
-Date: Thu,  3 Dec 2026 19:32:24 -0500
-Message-ID: <20261204003135.1471506-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y] drm/syncobj: Limit the number of handles and use kvmalloc for user-sized arrays
+Date: Thu,  3 Dec 2026 19:35:33 -0500
+Message-ID: <20261204003458.1490232-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120218-politely-chain-ca03@gregkh>
-References: <2026120218-politely-chain-ca03@gregkh>
+In-Reply-To: <2026120228-hypocrite-unpaved-d907@gregkh>
+References: <2026120228-hypocrite-unpaved-d907@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,102 +64,213 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+From: Fei Yu <fei.yu@intel.com>
 
-[ Upstream commit 7e2645d5c05ac03f240685fe76a2c04733d36a1a ]
+[ Upstream commit 6ca87397aeebcfae3057653c3e7c008ccb0bb926 ]
 
-When entities are torn down in drm_sched_entity_kill() a multi-step
-process is undertaken to synchronize with a drm_sched_run_job_work()
-consuming jobs from the same entity.
+The syncobj ioctls allocate several temporary arrays whose size is taken
+directly from the u32 count_handles provided by userspace:
 
-First the entity is marked as stopped and removed from the run-queue,
-with both the entity and run-queue lock correctly taken. The process then
-waits for the entity idle via the completion after which point it assumes
-it is the only accessor to the entity in question.
+ - handles and syncobjs in drm_syncobj_array_find()
+ - points and entries in drm_syncobj_array_wait_timeout()
+ - points and chains in drm_syncobj_timeline_signal_ioctl()
 
-What can happen however in drm_sched_run_job_work() if there are at least
-two outstanding runnable jobs on an entity, is that
-drm_sched_entity_pop_job() can re-add it to the run-queue due the
-unconditial add to the rbtree via drm_sched_rq_update_fifo_locked().
+These are kmalloc() allocations, so a count above KMALLOC_MAX_SIZE /
+element size trips the WARN_ON_ONCE_GFP() in ___kmalloc_large_node():
 
-What is required is that the teardown starts after the run job has
-selected the entity and that it gets to it's completion waiting stage
-before the run job goes to dequeue a job, and for the run job to be able
-to de-queue a job before teardown has consumed too many.
+  WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x10c/0x170 mm/slub.c:5459
+  Call Trace:
+   __kmalloc_large_node_noprof+0x18/0x90 mm/slub.c:5502
+   __do_kmalloc_node mm/slub.c:5519 [inline]
+   __kmalloc_noprof+0x3f6/0x710 mm/slub.c:5556
+   _kmalloc_noprof include/linux/slab.h:995 [inline]
+   _kmalloc_array_noprof include/linux/slab.h:1211 [inline]
+   drm_syncobj_array_find+0x3a/0x440 drivers/gpu/drm/drm_syncobj.c:1241
+   drm_syncobj_timeline_wait_ioctl+0x18a/0x640 drivers/gpu/drm/drm_syncobj.c:1356
+   drm_ioctl_kernel+0x2df/0x3b0 drivers/gpu/drm/drm_ioctl.c:817
+   drm_ioctl+0x70e/0xba0 drivers/gpu/drm/drm_ioctl.c:914
 
-Run job will then see there is another job pending (after the one about
-to be de-queued) and it will re-add the entity to the run-queue. Run job
-will then signal the completion and entity teardown will proceed
-incorrectly thinking it's removal of the entity was final.
+The wait entries are 64 bytes each on 64-bit, so with a 4 MiB
+KMALLOC_MAX_SIZE a wait on more than about 64K handles already fails
+today, with a warning.
 
-End result is a pointer to an entity about to be freed dangling forever in
-the rbtree.
+Fix this in two parts:
 
-  drm_sched_run_job_work()	drm_sched_entity_kill()
-    drm_sched_select_entity
-				  stops and removes entity
-				  wait_for_completion
-    drm_sched_entity_pop_job
-	-> re-adds to run-queue due more jobs
-    complete_all
-				  drm_sched_entity_queue_pop
-				  ... fini entity ...
-    drm_sched_run_job_queue
-    drm_sched_select_entity - UAF
+ - Reject more than DRM_SYNCOBJ_MAX_HANDLES (1M) handles with -EINVAL in
+   drm_syncobj_array_find(), which every ioctl taking a handle array goes
+   through. The limit is a fixed number, so it is the same on all
+   architectures. It is above what these ioctls can handle today: with a
+   4 MiB KMALLOC_MAX_SIZE the 8-byte arrays already fail above 512K
+   handles on 64-bit, so no request that succeeds now is rejected. A
+   static_assert() makes sure that the largest per-handle allocation, the
+   wait entries, stays below the INT_MAX size limit of kvmalloc().
 
-This race existed ever since the FIFO policy was first added.
+ - Switch the six allocations to kvmalloc(), so that handle counts up to
+   the limit (64 MiB of wait entries for 1M handles) no longer depend on
+   physically contiguous memory.
 
-Lets mirror the guard from drm_sched_rq_add_entity() in
-drm_sched_rq_pop_entity() and close this gap.
+Using kvmalloc() alone is not enough: the reproducer asks for more than
+INT_MAX bytes, which hits the WARN_ON_ONCE() in __kvmalloc_node_noprof()
+instead.
 
-Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-References: https://sashiko.dev/#/patchset/20261020154123.33631-1-tvrtko.ursulin@igalia.com?part=7
-Fixes: 08fb97de03aa ("drm/sched: Add FIFO sched policy to run queue")
-Cc: Luben Tuikov <luben.tuikov@amd.com>
-Cc: Christian König <christian.koenig@amd.com>
-Cc: Andrey Grodzovsky <andrey.grodzovsky@amd.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Danilo Krummrich <dakr@kernel.org>
-Cc: Philipp Stanner <phasta@kernel.org>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: stable@vger.kernel.org # v6.2+
-Signed-off-by: Philipp Stanner <phasta@kernel.org>
-Link: https://patch.msgid.link/20261109160743.17020-1-tvrtko.ursulin@igalia.com
-[ sashal: Moved the entity->stopped guard into drm_sched_entity_pop_job() because drm_sched_rq_pop_entity() and sched_rq.c don't exist here, wrapping the rq lock and FIFO update in an if. ]
+Fixes: 3e6fb72d6cef ("drm/syncobj: Add a syncobj_array_find helper")
+Reported-by: syzbot+95416f957d84e858b377@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=95416f957d84e858b377
+Suggested-by: Christian König <christian.koenig@amd.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Fei Yu <fei.yu@intel.com>
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Christian König <christian.koenig@amd.com>
+Link: https://lore.kernel.org/r/20261109014852.2127723-1-fei.yu@intel.com
+[ sashal: Replaced the kzalloc_objs()/kmalloc_objs() helpers, which this tree lacks, with kvcalloc() and kvmalloc_array() in three allocation calls. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/scheduler/sched_entity.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/drm_syncobj.c | 45 +++++++++++++++++++++++------------
+ 1 file changed, 30 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
-index fe174a4857be7..ca7c010697678 100644
---- a/drivers/gpu/drm/scheduler/sched_entity.c
-+++ b/drivers/gpu/drm/scheduler/sched_entity.c
-@@ -504,11 +504,18 @@ struct drm_sched_job *drm_sched_entity_pop_job(struct drm_sched_entity *entity)
- 			struct drm_sched_rq *rq;
+diff --git a/drivers/gpu/drm/drm_syncobj.c b/drivers/gpu/drm/drm_syncobj.c
+index c0cb7d79672d8..17b438816c349 100644
+--- a/drivers/gpu/drm/drm_syncobj.c
++++ b/drivers/gpu/drm/drm_syncobj.c
+@@ -199,6 +199,7 @@
+ #include <linux/file.h>
+ #include <linux/fs.h>
+ #include <linux/sched/signal.h>
++#include <linux/sizes.h>
+ #include <linux/sync_file.h>
+ #include <linux/uaccess.h>
  
- 			spin_lock(&entity->lock);
--			rq = entity->rq;
--			spin_lock(&rq->lock);
--			drm_sched_rq_update_fifo_locked(entity, rq,
--							next->submit_ts);
--			spin_unlock(&rq->lock);
-+			/*
-+			 * If entity is getting torn down via
-+			 * drm_sched_entity_kill() we need to ensure it does
-+			 * not get re-added to the tree behind it's back.
-+			 */
-+			if (!entity->stopped) {
-+				rq = entity->rq;
-+				spin_lock(&rq->lock);
-+				drm_sched_rq_update_fifo_locked(entity, rq,
-+								next->submit_ts);
-+				spin_unlock(&rq->lock);
-+			}
- 			spin_unlock(&entity->lock);
+@@ -220,6 +221,16 @@ struct syncobj_wait_entry {
+ 	u64    point;
+ };
+ 
++/*
++ * Upper limit for the number of handles passed to a single ioctl. This is a
++ * fixed number so that the limit is the same on all architectures. The
++ * largest per-handle allocation is the wait entry array, which must stay
++ * below the INT_MAX size limit of kvmalloc().
++ */
++#define DRM_SYNCOBJ_MAX_HANDLES	SZ_1M
++static_assert(DRM_SYNCOBJ_MAX_HANDLES <=
++	      INT_MAX / sizeof(struct syncobj_wait_entry));
++
+ static void syncobj_wait_syncobj_func(struct drm_syncobj *syncobj,
+ 				      struct syncobj_wait_entry *wait);
+ 
+@@ -1076,7 +1087,7 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
+ 		lockdep_assert_none_held_once();
+ 	}
+ 
+-	points = kmalloc_array(count, sizeof(*points), GFP_KERNEL);
++	points = kvmalloc_array(count, sizeof(*points), GFP_KERNEL);
+ 	if (points == NULL)
+ 		return -ENOMEM;
+ 
+@@ -1089,7 +1100,7 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
+ 		goto err_free_points;
+ 	}
+ 
+-	entries = kcalloc(count, sizeof(*entries), GFP_KERNEL);
++	entries = kvcalloc(count, sizeof(*entries), GFP_KERNEL);
+ 	if (!entries) {
+ 		timeout = -ENOMEM;
+ 		goto err_free_points;
+@@ -1210,10 +1221,10 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
+ 						  &entries[i].fence_cb);
+ 		dma_fence_put(entries[i].fence);
+ 	}
+-	kfree(entries);
++	kvfree(entries);
+ 
+ err_free_points:
+-	kfree(points);
++	kvfree(points);
+ 
+ 	return timeout;
+ }
+@@ -1296,7 +1307,10 @@ static int drm_syncobj_array_find(struct drm_file *file_private,
+ 	struct drm_syncobj **syncobjs;
+ 	int ret;
+ 
+-	handles = kmalloc_array(count_handles, sizeof(*handles), GFP_KERNEL);
++	if (count_handles > DRM_SYNCOBJ_MAX_HANDLES)
++		return -EINVAL;
++
++	handles = kvmalloc_array(count_handles, sizeof(*handles), GFP_KERNEL);
+ 	if (handles == NULL)
+ 		return -ENOMEM;
+ 
+@@ -1306,7 +1320,7 @@ static int drm_syncobj_array_find(struct drm_file *file_private,
+ 		goto err_free_handles;
+ 	}
+ 
+-	syncobjs = kmalloc_array(count_handles, sizeof(*syncobjs), GFP_KERNEL);
++	syncobjs = kvmalloc_array(count_handles, sizeof(*syncobjs), GFP_KERNEL);
+ 	if (syncobjs == NULL) {
+ 		ret = -ENOMEM;
+ 		goto err_free_handles;
+@@ -1320,16 +1334,16 @@ static int drm_syncobj_array_find(struct drm_file *file_private,
  		}
  	}
+ 
+-	kfree(handles);
++	kvfree(handles);
+ 	*syncobjs_out = syncobjs;
+ 	return 0;
+ 
+ err_put_syncobjs:
+ 	while (i-- > 0)
+ 		drm_syncobj_put(syncobjs[i]);
+-	kfree(syncobjs);
++	kvfree(syncobjs);
+ err_free_handles:
+-	kfree(handles);
++	kvfree(handles);
+ 
+ 	return ret;
+ }
+@@ -1341,7 +1355,7 @@ static void drm_syncobj_array_free(struct drm_syncobj **syncobjs,
+ 
+ 	for (i = 0; i < count; i++)
+ 		drm_syncobj_put(syncobjs[i]);
+-	kfree(syncobjs);
++	kvfree(syncobjs);
+ }
+ 
+ int
+@@ -1630,8 +1644,8 @@ drm_syncobj_timeline_signal_ioctl(struct drm_device *dev, void *data,
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	points = kmalloc_array(args->count_handles, sizeof(*points),
+-			       GFP_KERNEL);
++	points = kvmalloc_array(args->count_handles, sizeof(*points),
++				GFP_KERNEL);
+ 	if (!points) {
+ 		ret = -ENOMEM;
+ 		goto out;
+@@ -1644,7 +1658,8 @@ drm_syncobj_timeline_signal_ioctl(struct drm_device *dev, void *data,
+ 		goto err_points;
+ 	}
+ 
+-	chains = kmalloc_array(args->count_handles, sizeof(void *), GFP_KERNEL);
++	chains = kvmalloc_array(args->count_handles, sizeof(void *),
++			       GFP_KERNEL);
+ 	if (!chains) {
+ 		ret = -ENOMEM;
+ 		goto err_points;
+@@ -1667,9 +1682,9 @@ drm_syncobj_timeline_signal_ioctl(struct drm_device *dev, void *data,
+ 		dma_fence_put(fence);
+ 	}
+ err_chains:
+-	kfree(chains);
++	kvfree(chains);
+ err_points:
+-	kfree(points);
++	kvfree(points);
+ out:
+ 	drm_syncobj_array_free(syncobjs, args->count_handles);
+ 
 -- 
 2.53.0
 
