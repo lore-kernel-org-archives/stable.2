@@ -1,99 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796377579;
-	b=GDDziL+Epa+J+gLZlVVYpIuqTaDrBRCkk8STKNyLQiViNfUGgtyMseslwm9OM4gav2TC
-	 6+p7+kM2uDDHBK3F4uA6sasBHPhLYoFbINTBxr2G6O1E4dIAfrUD0RsZp6HMnM37oi/Vk
-	 x/UxtBLMynUp7TaLnz1M+Rj9g7Xar7xLvXjnuInzvNxS1rLyeoAEPfzD+M8F8kXtUU7L3
-	 SOBX4eRtqcGNv3NLp3tIXLy4FNCLe99YFOUQ58Yxwk2bS3PDacHVnH45MWnedvLvlhRzQ
-	 cZHe4Q3mNu0hDQ9JaD5FAcNKw/JbKwV9EbTZo0/Vl3sCbet7ejAK3Hwlb11pS1FP10Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377579;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=OeoG4Wl8MsyLYnYDyhaWj6Np9sSgheHgz7N5vNylHjc=;
-	b=yGZPSEUWIRbTic/wTQt3gX0nd81/Nr+XlVZrQC9G9V4eG6dJsBX5sC4nfXxylpR4fLyU
-	 4wTk/kV5xiA4ZAhvFsxcixvBagpEDOoZg9tDq5CgroM3sf+nYwrjLP0ZWTknvomPyqsCz
-	 s6Kyug11E3ksvS5M0eJYaVqziA2IF3AE+voFrcl3q6uPIJ9Dy6l4ytji8QHz836M7Gvyt
-	 oA8r3obcTcfXLVKUIVcW4kdnZCDY9j16QnNkhp+NNHgIp81Ho251YJhM/4pKaG/U2p3r6
-	 ypwk+xerUSL1ghsPZpWvxMvV+rvK+Jt3+yB82+IAo3Oy1vZO947m8gkagXnlR5yxNOA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YePzKLjz;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796377768;
+	b=mau93Y+uKDVt99ca9Bf5xubqc4lxLxIUqEUxO6rL4hiWYEd2tjME6KnlhiQ5cQLHJmTt
+	 udLPdSfGfH6FIB/9G+S/4jV1RYqsMCIKdDv43xap2SDo/GBUPQT/T1NOLwwCqKuunXq40
+	 SZysiECP876mJXOiCXNphuXEKOYQEh97d5Jx15wdq2isiFaPRrHeq0cevUvMehjbvPOJE
+	 JJpsbYXfgwanww73IT8PcT3oxSkX6imvhgBE1MS8XRJoI7SMg03YVZK33Qh6v7GBmotQY
+	 PPbRvHN6+sVl4DnobbWo/cusPXyxWZ0oAOnFrybq1BO1G+kMLEUEVxch5WlItdtDLNg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377768;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=sNtfipWv3DlC4oxpcJtv75WysmtLhCofTpIaxIL67ik=;
+	b=Yu9AKRiwv5IYQzbamzPXyMga7QDhqqoRaigIYp6NJLBGNLJ3WpJWsw0h+34llKgBc2LF
+	 C/r5Ec/uDCQgLkoWWYyqH2DKlpEQF6vpVFyOgJRdDW1NnKHwrlLoX3UpUkeWPrRrh6Ru1
+	 L8f7G7Fxvr45CND3JG1usNrqB+0+oJ9RNn+5nu4Wr0pcTEVfcuWPd+zha5VdtEwocj2H5
+	 HW1kF9qDg6hnZavQebvj8un+TGPJniRg/f8F+HYu/ptaWx3HJo4/JpnnFey05eXJihh9b
+	 RgTFoJdloGkAHNM3dZ64s33b3t5RymJ4lECBXZI4nHAELlMniiJOu5ldAXGf4ToMSSQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GMcvb4tr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE57606A330
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 09:46:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CE57606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1271D606A32F;
+	Fri,  4 Dec 2026 09:49:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1271D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YePzKLjz
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38699cf08dfso895601eec.1
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 01:46:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GMcvb4tr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796377578; x=1796982378; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OeoG4Wl8MsyLYnYDyhaWj6Np9sSgheHgz7N5vNylHjc=;
-        b=YePzKLjz3SC/hldTeyIukyz4GPFYEVUNwZflcg79CdAlvt6Iq86v3Qo9pe53wDMilJ
-         Sk/mtPqmMlZZFjtgkv4D2zWWF4fAeIOqFrNEMPUKWTJ74KN8EO7nLdWQJ7pXex2BqHI5
-         R+a2vXZ1jL0oON8ikhJKxFNYW2JVmKHAOj/ayOIlR+pw+okP7uQGCdJi67puknKN6Kkg
-         3wGi1rqygUwPJejNQ0rkjyDkifwDoKKGhHA117vNistiYevowivIQmYHJzyL4E+48dSP
-         qensN0fTRYofEq0+yKp5nRsNKy6/6DX2XbdLTMo/3dq7QkdnKJrY0SjDLX2tjQwTtcLi
-         E+yQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796377578; x=1796982378;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OeoG4Wl8MsyLYnYDyhaWj6Np9sSgheHgz7N5vNylHjc=;
-        b=0NTxm/rHfYNMmCn2v/gbpB6dY5pjGpVoOZtHe/21k5zvXExM+jMlx8ryDVw5X06JeU
-         YdIbFdslQ+coNNQEnjKMCePWQg2arlkeg3daIjWSS0ySprCoCnNSYMhzPoGrlkfmEkfa
-         jIBXzNBSZJDgVxcojXwB9vapAygM6exH1xo9ogWAHO5oqhLB7TiVjCblX5jJePfG7FEp
-         NWIIFiYCEYbltYmlohR9lZxtlvKVedV60Mr87gnSwck+zpH8DU59YWlfkTKhSdzwm9qx
-         vi17yrB8Q6+/2xorqBoLh2e7MoztA8WNEPALaTWe6HFDh6C2A3sldOUEnrgPAaEcaREE
-         8Y0Q==
-X-Forwarded-Encrypted: i=1; AL+hErHJhLuqHOjCRoHyZtQ/zUpGF9PEhph7sRhdFrK2vdkBvPIzsAIu2Rxixfh6y4RJJ34LQNYFoBg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8jZoaM5o3MzApt/CbRxtbKmHyUjq0CXbMSEv+kiHmcap2UhIyy
-	7iIukxs4uQ15He6RJDMj5iqHuxmSY2CUfMx3WdOIPrgs9xV2mTqjxQWK
-X-Gm-Gg: AZFdTZczu3MN5HwhqyAAdqbaTozt86N3Brun7rOLHvUF0/fXrSw0bzAustrjWmIFWVg
-	LTMtGlXIF3HoW1wk64K3kJmRatzkl7w5jC4K9N3xEvbPPyn7E/dPn6R0gPwaD1Wer/Atj9/bXac
-	32g8ol2XGbIX6phtGrxPZYXx3PizVOT6d6eM2LYWIkOwIso2BCR9+S3hFk7DzeU9JA49E7FsP2T
-	EjiQzjNY2AMBpf18pRAPbVskqDQgWPUZ4hp8+yLYw/8HN6nPPwE7gBOuZsI/0lrn1W5elJrAXlo
-	sxVyHHZ37/UAXnVdhkzP+IZRCq+3MTlBRhXopIRtdeQRrJ+S7orYaRLtKZyNdRoncfJKNmIVv8J
-	hfKJHbl9EUJ83YTHLbWzCZh8jlvQflW2lTHNHhVgvAVB+/H2N6WFxdDjd2rsg87Gaio16pqKOje
-	3LYTlmT3YHEFPrkwR/937xI246Q+TV30xAe6pd4h5xGQxyooTtARpp6r0dYOEtC3PA+opI4Emgk
-	DKKeDFiPInVEdWFBNzsabTdGP8lj/wa/AREAzwK6CjSw7OQRZu42+Phm3P0+kCXEvok/xeRqwNG
-	SvV4suMLFyCXgGDTtoiJ3UvXPGBRYfIj6MdzWVNG4+l8HJSQeMgKLscvK2s=
-X-Received: by 2002:a05:7300:d215:b0:386:bc40:1508 with SMTP id 5a478bee46e88-387520ee54emr1517166eec.14.1796377578061;
-        Fri, 04 Dec 2026 01:46:18 -0800 (PST)
-Received: from XP-PC-huhb1.xiaopeng.local ([98.98.112.197])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207adecsm7035009eec.3.2026.12.04.01.46.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:46:17 -0800 (PST)
-From: Hongbing Hu <huhb04@gmail.com>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Kieran Bingham <kieran.bingham@ideasonboard.com>,
-	Ricardo Ribalda <ribalda@chromium.org>,
-	linux-media@vger.kernel.org,
-	linux5-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v4] media: uvcvideo: defer cancelled buffer completion until copies finish
-Date: Fri,  4 Dec 2026 17:39:47 +0800
-Message-Id: <20261204093947.2612-1-huhb04@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261203161918.GC575190@killaraus.ideasonboard.com>
-References: <20261009063432.1781-1-huhb04@gmail.com> <20261203161918.GC575190@killaraus.ideasonboard.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796377769; x=1827913769;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=sNtfipWv3DlC4oxpcJtv75WysmtLhCofTpIaxIL67ik=;
+  b=GMcvb4trLZLav+5Gcb2U5sBFv4zQZhT5orTpkYHKexGLd1h84X2upmTZ
+   a7FRr+paraj3VOxUtVwLtUvzvwh8UNUZI8/x9qjloSnX92C6TYe78o2n2
+   7SAtADHizT6QAABdNKkCjmT0l5W/Y42bimzyg320d5wkkQFLQbHPS1oQy
+   OHUpq9pdryULuuWL5LWvF9AiiclBorGyFQRkfz2C3GZ8PA6q0aS7FUimn
+   WP30U0aBGh0ksFMD8mWb9XHfw1+McntMVWG/1gZif8Vez5T5ycmytAPFJ
+   0ik1pToLojRTcaX2MHNwRiOCawIQ9vQpthYSvDEHu3117Z6aTUQ80Za5B
+   A==;
+X-CSE-ConnectionGUID: Rb5avS4HQyGrc8xqYwHmeg==
+X-CSE-MsgGUID: gmP/nqepRMWwY7A2ffv1EA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5270956"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5270956"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:49:28 -0800
+X-CSE-ConnectionGUID: tctT05RTRvS1Iu3pDihFgA==
+X-CSE-MsgGUID: XAIsVs65Se6VybxNmW/GFA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="13947970"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:49:28 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 01:49:26 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 01:49:26 -0800
+Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.65) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 01:49:26 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qF9fmivdlYLGXRLK7WTV1SXFYJKjhVroAz7PciRjy8GIbh/n1UgBrVI2iLt1/Bpj/G2WWpp0Bkp/bRlDn2G0hzaW97/iWYc4wlTH5HH2otYqYjsu1VsJbSttgYWhNM0dxa+F87QrV7L+wLMTyGJ/PVmYNeuxMtziERhpMgdk7D0BELQ3YF8vua5/KRS6Y16K0ftOTPtXHjdK3Fa3ExNT9OOiNPuN6jwLTovUCvSY0Pq8uGx8S+AHSN7qnKgZxmL70Udva6zqZyafwnwHZwCent6pXy7nyhgkBY4FPqL5Sm/8JJU+6FEunuNZSBb1QJy90qjsT2RQfCNgoxm+d1Dy/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sNtfipWv3DlC4oxpcJtv75WysmtLhCofTpIaxIL67ik=;
+ b=rdoy8+qDBkq8ogrxkco0rbo46TjW7SJillL2XOge3AndaNHn4FszxfaBtob943Gm1zmkW3b86llJhjImJhdFZ76dBBorO/gmM4VvexoQwNp8kYBy6MtSQzS5xzLhlJo+cLAkjCT3C0CbAmSj/4pa+ySdzCF9oK1ivIR1Y4JWv9aAfJ3yNETzPBcb9R+LxKv+nqx5258V0tbc4onxfENelnuKB1S5Jy1LnhJRXQgCvIn9fX+iig2EChlmqI/hSK6U1uf0iqcfjAT7jkxDt40xLglMOEgm/E8gl7/k0pRCxr5RP2tP89S8uPqk9MEcADUhAEjyNmv3ldUlf9h6XP66EA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from LV2PR11MB868673.namprd11.prod.outlook.com
+ (2603:10b6:408:422::13) by LV8PR11MB8723.namprd11.prod.outlook.com
+ (2603:10b6:408:1f8::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 09:49:24 +0000
+Received: from LV2PR11MB868673.namprd11.prod.outlook.com
+ ([fe80::5bfd:6afe:a9db:b7de]) by LV2PR11MB868673.namprd11.prod.outlook.com
+ ([fe80::5bfd:6afe:a9db:b7de%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 09:49:24 +0000
+Date: Fri, 4 Dec 2026 10:49:10 +0100
+From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+To: <matt@boondocker.io>
+CC: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel
+	<przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Alexei
+ Starovoitov" <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+	"Jesper Dangaard Brouer" <hawk@kernel.org>, John Fastabend
+	<john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>,
+	<intel-wired-lan@lists.osuosl.org>, <netdev@vger.kernel.org>,
+	<bpf@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: Re: [PATCH net v2] i40e: stop XSK queue pairs in VSI shutdown order
+Message-ID: <axKMlqCtkEBpE2dv@boxer>
+References: <20261203-b4-i40e-xsk-queue-order-v2-1-e14b712d5fc2@boondocker.io>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-b4-i40e-xsk-queue-order-v2-1-e14b712d5fc2@boondocker.io>
+X-ClientProxiedBy: TL2P290CA0029.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:3::19) To LV2PR11MB868673.namprd11.prod.outlook.com
+ (2603:10b6:408:422::13)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,209 +138,337 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV2PR11MB868673:EE_|LV8PR11MB8723:EE_
+X-MS-Office365-Filtering-Correlation-Id: 763d17c1-9483-4bff-76bd-08df51ebe0c7
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|22082099003|10067099003|56012099006|260925021311599003|260925022911599003|260925021911599003|261022105027099003|261026121527099003|261026140227099003|261022075727099003|261028144727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|18002099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: wsuBMRHfgi2PQp8kd758op3I1WyHz/8MVlyBu5mYWVdWWjZ6J333wb5p/n246VOTP5Mq5AaQrRXEfXQrpq9w33ria1GVSCABC4Y3GV8tH1Bdt0iq/ST1OKqdBmdPNYz3MveXEz45iZZ+v3qnLUvRQFWEycHtNAAxJ7PgdJNDhvNWGXz83vDZIMW888lfN61TRMiqEZ/EzmgU+KxZNGJHmI3HuEpKp4ebevx3ie+7CpxT7cK4PWIGm/+s94d6N48ryvsqVcjCuNWY5Fq8jkfkBNKiX+tQhX5UiaSz4kH3FyVeAfSqOPsAo94/yhLBmVXumMM6zJNKGkAjiGe6FwybyM7cmgC6umsut2g5wLlmxaAlahHC8SrVGWZaaB/SszGlrqE92+CEkPOhFEtET0yHzLAX7m1rYvU/8yWqE+3vgnySN9WkpB1l0k/RFoPZQaNni673VMWI8iFLQEPxu3w0qU3WQPQan1k9NoGoF8t2iC/cQPDg9GVp6zv2ezL54SR+GKns2aJJTQgQt5HIGsfnAUzs9nut93DJ0jUzdLptU0GCu5xu2oE+cqzWnvwQpBqxpQkdLFqyGMFUEQjpWIcg8jLLWDjRPN472u6WrnEDJDOC5WsMJmw2bJwl56oUnRGt
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR11MB868673.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(22082099003)(10067099003)(56012099006)(260925021311599003)(260925022911599003)(260925021911599003)(261022105027099003)(261026121527099003)(261026140227099003)(261022075727099003)(261028144727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?3zRZojFKDBy2NL9i0LDfYyPSIEiZk+G2rTWILacFS/cBJOWWga77OHf2IU4t?=
+ =?us-ascii?Q?Zn2zaAZEiBzCnfayYwHetk65nESnQ++QlmD5I2+o8VB3qRK2qvPKTc6eAhRZ?=
+ =?us-ascii?Q?Zgc7DsTkeujsci11eCpmxIuCOVv74O/Pz1WlHZf+9UlffuvlCQIiL9ZPezKF?=
+ =?us-ascii?Q?xvxiqbxsgLV8HhiredR7tr7Hh1lID4jXH72v55TIDKZ2CUh828W7VeatwOb3?=
+ =?us-ascii?Q?WBotXBZ0eueYP4WM4Y2BqnFcpc3YybV9V578XfffFTt+zRJ+SF/9lwZyzhSA?=
+ =?us-ascii?Q?mzK5c4UIaeiRh+sTmI/8jif9jisPqn1kqgB6/Gpdgl7Xkbu3glIqNeOQVnE/?=
+ =?us-ascii?Q?bczbXNzMYi0B7kyhnENxCYEqcQtvz3ZB6ThqBrMywivZ7drtL7JsEBovERyj?=
+ =?us-ascii?Q?TN0FWfo6AQZD1Wi+AN/fuonJD4+XpNbec6TeZ+Fd4t0YaCSpi+/yfYT7KI5K?=
+ =?us-ascii?Q?ACn8tS2GZxAcGOpJqy0HMlJqBXcDtXn12w4GehskS1iF3PKnx6QPGeZdplPM?=
+ =?us-ascii?Q?TAtF7fvSws7zypzPotQ5oXguYHk0hbOaRx/2SC4IRYsp8Aanucz8zd/YL3aG?=
+ =?us-ascii?Q?wgL1XhClFBlrayWXIXOWnkvSbpx2nskLNtU59atL+jtoAp5EfKm5jtgTHX2L?=
+ =?us-ascii?Q?x0l4JfPhrog01n+3gzIj8JGNoRAI6zwEtgQInenMo0CiKGYzTxnWiryS0lWJ?=
+ =?us-ascii?Q?nRgcgxyv7a48S9IErrKzcooi2cG/nTp8iUGPMNJ49KJtrJzBHUYSIxObVPTM?=
+ =?us-ascii?Q?6w2ID1keDTt7pNrjjKv/C3aXY+sAyXHykdNjcbFY8eIcsdBWoBqfK5c23Ffv?=
+ =?us-ascii?Q?xZLm77k5cbSglsZBLHCj9NoG6vSxYnrm21CUOC02VMIc1jCy3XdQX3htBtqz?=
+ =?us-ascii?Q?GSIrJI2aFynyI6f8VNLpvfzL+5N2wgQHcrY7x2Nkkv8/a81C5XoU1lyrQeh8?=
+ =?us-ascii?Q?ZruYbaZxjrtLFl7SQDPBKLIYqRExXN7qt+NG0JK97siEs/0+Cc8nIfXMRdzE?=
+ =?us-ascii?Q?mCNqbhV+wc8L5Z+DleZ0NsV25KJhUcTJGISK8T0gy4MMIj5/0JZppnR/58kl?=
+ =?us-ascii?Q?iP935vKl85+lIKFV+0CBZR0KfnTiD6JWyQxP1tw4McW902YtOwfy1SsOGvEw?=
+ =?us-ascii?Q?O3TWSzz88Jdv1WehA0zEERQ6NT3zBGeV0gE2kSQtJ9D5SJlffpB49I9WAMte?=
+ =?us-ascii?Q?gYurqeRTQbyGUhrpUYRMV6bEN5N1T/bYZxqcFV4gI4B/FhGztqIKutYXShgG?=
+ =?us-ascii?Q?8C7oJKsEbMPHQ/q6o1D+yLB+0xCyQqCte3ZIThSwY011pGrpRhCfaBJj/8nt?=
+ =?us-ascii?Q?5KyQFkMGBkQoQH5yqGpSIxS7iLZt8j0eJ+1x0vXusjI7dj5ebBLdcwcWUVEw?=
+ =?us-ascii?Q?6J4TkKhIdJpFjGQm4c6uyTXQF6xHrwTo2o8YBo+csO7maeoAI7o0yR6Dwot2?=
+ =?us-ascii?Q?+jfL6athhuFKUPWi1G8SBlMwwD+Wf1Nbm/Ur8P3RFYx+4X1I7IO73msAMJsK?=
+ =?us-ascii?Q?cEuX7+EK5tEJwYimXFwcOKHV4qKXTfTQv6udmqUHwyCTdp9Q7KgGRfwuRm1Y?=
+ =?us-ascii?Q?eYVMLPGneDOysC13Waf/oiUmVimZJFmNAgY/BK/PyW+GAk/eRtmbLf8cSFp+?=
+ =?us-ascii?Q?SG1aAqKv2uAQsNsRQTDhDgsXMaZU2JTxtaQIsybfbAizlpxwWtUTvVnqYoTI?=
+ =?us-ascii?Q?u/vroKjfOnGQ6bnvybtVJwKp73HVQkST4vaX+zle8PUQ7uJIMHnwt6FXkBy+?=
+ =?us-ascii?Q?BNhPMICduUO8Ma11sXT61R0/3WPWIeA=3D?=
+X-Exchange-RoutingPolicyChecked: JQ1lX27Xz3AQwOclwGN9MJcEp83uA972u5XDIEIwc0aQMVEOuw+esdEIlYo1p3C3sy5L15nJJEHPPfvOIj4UGRWXaf1BZ/LBgmm7ZJQexfpif6m+cMyBHdSGjHuSrkXZxbgCRsbiRYh15QwcpJCHjO1MdFZruN/LCAZ2fvKNpzn7pPmocy5rwVQrPJ6vxrl/zVMQaR4PGBoFAgSeMdEt2qMkARTeoytnkv1vBX4lCPNSDA8rDMVbiQ+okZ7t2cgmeVsMez+YxtSxYqKFnD3QhjGTwiFifEiRWrMk3KiDGpLSXNN1D0RzHGuMONjkmc8mOgU2DoynGRkYxc0zW+ngcQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 763d17c1-9483-4bff-76bd-08df51ebe0c7
+X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB868673.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 09:49:24.1335
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: FgMY+z+B17+WuCxHOMvRSmqd/K9jMKin8v9cBp7K7TQRgVI2GQqJfXMHMR9uVjjMpdlEfDtyXCSIDlM5rLmUen9kxzyOtFtCrAyqZne0Y6k=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR11MB8723
+X-OriginatorOrg: intel.com
 
-On Fri, Dec 04, 2026 at 01:19:18AM +0900, Laurent Pinchart wrote:
-> On Fri, Oct 09, 2026 at 02:34:32PM +0800, Hongbing Hu wrote:
-> > The UVC driver processes frames in URBs. A frame usually is divided
-> > into multiple URBs. The URB handler parses the header and the
-> > metadata, but leaves the expensive memcpy to a workqueue.
-> > 
-> > At any given moment, while streaming we will have:
-> > - the current frame with (0-N) async memcpys waiting to happen. The
-> >   current frame is in queue->irqqueue. It has a refcnt of 1 + N memcpys
-> > - Previous frames with (N) async memcpys waiting to happen. They are
-> >   not in queue->irqqueue. They have a refcnt of N memcpys
-> > 
-> > With the current behaviour, when a URB completes with an error we flush
-> > the queue->irqqueue irrespective of whether the buffers have any
-> > pending memcpys.
-> > 
-> > There can be situations where the memcpy occurs after we have flushed
-> > the frames and they are returned to the user. Instead, we should
-> > exploit the refcnt mechanism to return the frames only after the memcpys
-> > have been completed.
->
-> How did you test this patch ?
+On Thu, Dec 03, 2026 at 03:53:13PM -0700, Matt Thompson via B4 Relay wrote:
+> From: Matt Thompson <matt@boondocker.io>
+> 
+> An AF_XDP zero-copy pool transition on an active X710 can time out
+> disabling the regular Tx ring. With 12 combined queues and simultaneous
+> 2048-frame bursts on queues 0 and 11, the original driver reported
+> "VSI seid 390 Tx ring 11 disable timeout" and networking stopped
+> responding.
+> 
+> The queue-pair path disables Tx before Rx. The whole-VSI shutdown path
+> first announces the Tx disable to firmware, disables Rx, waits for the
+> Rx disable erratum, and then disables both regular and XDP Tx queues.
+> Use that sequence for a single queue pair as well. Bring Rx up before
+> Tx on enable, matching the whole-VSI start path.
+> 
+> The Tx queue disable request is asynchronous. The X710 leaves QENA_STAT
+> set until a disable marker has traversed the Tx pipe, including when
+> the descriptor ring is empty. The original ten 10-20 us sleeps can
+> report failure while QENA_REQ is clear and QENA_STAT is still set; in
+> the test the status then cleared within milliseconds. Poll the status
+> with an elapsed-time deadline before cleaning the rings and releasing
+> the AF_XDP pool. The deadline covers the observed multi-millisecond
+> transitions without using a fixed retry count.
+> 
+> With this change, 1,000 AF_XDP setup/teardown cycles at 12 queues
+> completed 2,048 Tx descriptors per cycle on each of queues 0 and 11.
+> Another 310 cycles closed the sockets with 2,048 Tx descriptors per
+> queue still uncompleted. Neither test produced a disable timeout or
+> AF_XDP teardown warning.
+> 
+> Fixes: 123cecd427b6 ("i40e: added queue pair disable/enable functions")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Matt Thompson <matt@boondocker.io>
 
-The crash was reported by an end user in normal daily use, and I have
-the original kernel log from the device.
+Awesome, thanks:
+Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
 
-Setup: MediaTek MT8676, Android 14 vendor kernel based on 6.1.115
-UVC camera at 1-1.2.3:1.1 (idVendor=345f, idProduct=2132), bulk streaming.
-UVC device info:
-New USB device found, idVendor=345f, idProduct=2132, bcdDevice=21.00
-New USB device strings: Mfr=1, Product=5, SerialNumber=7
-Product: Haigibis
-Manufacturer: MACROSILICON
-SerialNumber: 20210621
-Found UVC 1.00 device Haigibis (345f:2132)
-
-The device rebooted once, after ~52 hours of uptime, while the camera
-was in use. The log shows:
-
-    [188166.491411] uvcvideo 1-1.2.3:1.1: Non-zero status (-71) in video completion handler.
-    ... (repeated 5 times)
-    [188166.493670] list_del corruption. next->prev should be ffffff8239588fb0, but was ffffff837ce977b0. (next=ffffff837ce92fb0)
-    [188166.493712] kernel BUG at lib/list_debug.c:64!
-    ...
-    [188166.517717]  __list_del_entry_valid+0xcc/0xd4
-    [188166.517724]  uvc_queue_cancel+0x88/0xdc
-    [188166.517732]  uvc_video_complete+0x1b0/0x1e0
-    [188166.517739]  __usb_hcd_giveback_urb+0xb0/0x138
-    ...
-    [188167.149087] Kernel panic - not syncing: Oops - BUG: Fatal exception in interrupt
-
-The trigger was a burst of -EPROTO (-71) URB completions, which take
-the non-zero status path in uvc_video_complete() to
-uvc_queue_cancel(queue, urb->status == -ESHUTDOWN). As the status is
--EPROTO, the queue is not marked disconnected, so userspace keeps
-re-queueing the cancelled buffers while memcpy workers are still
-running on them. Cancel then walked an already corrupted irqqueue and
-BUGged in list_del, panicking the device from softirq context. (44
-seconds earlier, after a first -71 burst, the camera had re-enumerated,
-so the cancel path can be hit repeatedly.)
-
-The same log line is also direct evidence of the duplicate list
-insertion. The node being unlinked, 0xffffff8239588fb0, still had
-->next == 0xffffff837ce92fb0 (the "next=" value; the same address is in
-x23 of the register dump). But that successor's ->prev had been
-rewritten to 0xffffff837ce977b0, a third node. So two nodes point at
-the successor while its own ->prev names only one of them -- the state
-a second list_add_tail() of an already-linked node leaves behind.
-__list_add() rewires new->prev/new->next and prev->next, but it never
-touches the old predecessor, which keeps pointing at the re-linked
-buffer; a normal list_del()/list_add() pair cannot produce that. All
-irqqueue mutations (uvc_buffer_queue(), uvc_queue_buffer_requeue(),
-uvc_queue_cancel(), uvc_queue_next_buffer()) are serialized by
-queue->irqlock, so this chain was not built by concurrent list
-operations -- it was already inconsistent when cancel() took the lock.
-
-The driver path that re-links a buffer without unlinking it first is
-the stale completion: uvc_queue_buffer_complete() ->
-uvc_queue_buffer_requeue() -> uvc_buffer_queue() -> list_add_tail() on
-a buffer that userspace has already QBUF'ed again. uvc_buffer_queue()
-also calls kref_init(), resetting the refcount that the still-pending
-memcpy is waiting on, which is how an old kref_put() can drive the
-count back to zero and re-enter the completion path at all.
-
-The insertion itself is silent: CONFIG_DEBUG_LIST is enabled on this
-kernel (the list_del() sanity check fired), but __list_add_valid() only
-validates the two neighbours and does not check whether "new" is
-already linked, so a re-inserted buffer that is not the current tail
-passes it. The damage only becomes visible at the next list_del(),
-which is the BUG in uvc_queue_cancel(). This is also why there is no
-list_add warning anywhere in the log.
-
-With this patch, cancel() marks the buffers cancelled and drops the
-queue reference instead of returning them while copies are still
-pending; the buffer is completed only when the last memcpy releases its
-reference, so it can no longer be requeued after userspace has QBUF'ed
-it again.
-
-This is an intermittent, timing-dependent race: we have seen the
-failure only once, and we cannot reproduce it on demand. It came from
-an end user's device in ordinary use, where running KASAN, lockdep or
-synthetic stress tests is not possible. The user is a consumer, not a
-test lab: the camera is used through normal applications, with no
-stress script.
-
-With this patch backported to the same 6.1.115-based vendor kernel, the
-user has continued normal use for about one month without a reboot. The
-evidence is admittedly indirect -- the crash signature matches this
-race exactly, but the fix so far has only been validated by the absence
-of a recurrence in real-world use.
->
-> > Fixes: 01e90464e42e ("media: uvcvideo: queue: Support asynchronous buffer handling")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Hongbing Hu <huhb04@gmail.com>
-> > Reviewed-by: Ricardo Ribalda <ribalda@chromium.org>
-> > ---
-> > v4:
-> > - Reworded the commit message as suggested during review.
-> > - Documented in uvc_queue_buffer_complete() that it may be called with
-> >   queue->irqlock held when buf->cancelled is true.
-> > 
-> >  drivers/media/usb/uvc/uvc_queue.c | 24 ++++++++++++++++++++++--
-> >  drivers/media/usb/uvc/uvcvideo.h  |  1 +
-> >  2 files changed, 23 insertions(+), 2 deletions(-)
-> > 
-> > diff --git a/drivers/media/usb/uvc/uvc_queue.c b/drivers/media/usb/uvc/uvc_queue.c
-> > index 3c002c8f44..c491735cfe 100644
-> > --- a/drivers/media/usb/uvc/uvc_queue.c
-> > +++ b/drivers/media/usb/uvc/uvc_queue.c
-> > @@ -122,6 +122,7 @@ static int uvc_buffer_prepare(struct vb2_buffer *vb)
-> >  
-> >  	buf->state = UVC_BUF_STATE_QUEUED;
-> >  	buf->error = 0;
-> > +	buf->cancelled = false;
-> >  	buf->mem = vb2_plane_vaddr(vb, 0);
-> >  	buf->length = vb2_plane_size(vb, 0);
-> >  	if (vb->type != V4L2_BUF_TYPE_VIDEO_OUTPUT)
-> > @@ -289,10 +290,17 @@ int uvc_queue_init(struct uvc_streaming *stream, struct uvc_video_queue *queue,
-> >   */
-> >  void uvc_queue_cancel(struct uvc_video_queue *queue, int disconnect)
-> >  {
-> > +	struct uvc_buffer *buf;
-> >  	unsigned long flags;
-> >  
-> >  	spin_lock_irqsave(&queue->irqlock, flags);
-> > -	__uvc_queue_return_buffers(queue, UVC_BUF_STATE_ERROR);
-> > +	while (!list_empty(&queue->irqqueue)) {
-> > +		buf = list_first_entry(&queue->irqqueue, struct uvc_buffer, queue);
-> > +		list_del(&buf->queue);
-> > +		buf->error = 1;
-> > +		buf->cancelled = true;
-> > +		uvc_queue_buffer_release(buf);
-> > +	}
-> >  	/*
-> >  	 * This must be protected by the irqlock spinlock to avoid race
-> >  	 * conditions between uvc_buffer_queue and the disconnection event that
-> > @@ -350,13 +358,25 @@ static void uvc_queue_buffer_requeue(struct uvc_video_queue *queue,
-> >  	uvc_buffer_queue(&buf->buf.vb2_buf);
-> >  }
-> >  
-> > +/*
-> > + * kref release callback for uvc_buffer.
-> > + *
-> > + * If buf->cancelled is true, this function may be called with
-> > + * queue->irqlock held, as uvc_queue_cancel() releases the queue's
-> > + * reference on cancelled buffers while holding the lock.
-> > + */
-> >  static void uvc_queue_buffer_complete(struct kref *ref)
-> >  {
-> >  	struct uvc_buffer *buf = container_of(ref, struct uvc_buffer, ref);
-> >  	struct vb2_buffer *vb = &buf->buf.vb2_buf;
-> >  	struct uvc_video_queue *queue = vb2_get_drv_priv(vb->vb2_queue);
-> >  
-> > -	if (buf->error && !uvc_no_drop_param) {
-> > +	/*
-> > +	 * Buffers cancelled from uvc_queue_cancel() are forced to complete as
-> > +	 * errors. They must not be requeued by the corrupted-frame policy even
-> > +	 * when buf->error is set.
-> > +	 */
-> > +	if (!buf->cancelled && buf->error && !uvc_no_drop_param) {
-> >  		uvc_queue_buffer_requeue(queue, buf);
-> >  		return;
-> >  	}
-> > diff --git a/drivers/media/usb/uvc/uvcvideo.h b/drivers/media/usb/uvc/uvcvideo.h
-> > index b6bcee4a22..1b611715fa 100644
-> > --- a/drivers/media/usb/uvc/uvcvideo.h
-> > +++ b/drivers/media/usb/uvc/uvcvideo.h
-> > @@ -317,6 +317,7 @@ struct uvc_buffer {
-> >  
-> >  	enum uvc_buffer_state state;
-> >  	unsigned int error;
-> > +	bool cancelled;
-> >  
-> >  	void *mem;
-> >  	unsigned int length;
->
-> -- 
-> Regards,
->
-> Laurent Pinchart
-
-Thanks,
-Hongbing
+> ---
+> Changes in v2:
+> - Share the per-queue disable wait with the full-VSI path, as requested by Maciej Fijalkowski.
+> - Order the new local declarations in reverse Christmas tree style.
+> - Wait for Tx QENA_STAT with a time-based deadline so the hardware disable marker can drain before AF_XDP buffers are released.
+> - Retain the v1 queue shutdown and startup ordering changes.
+> - Link to v1: https://patch.msgid.link/20261202-b4-i40e-xsk-queue-order-v1-1-737cfb5a0146@boondocker.io
+> 
+> To: Tony Nguyen <anthony.l.nguyen@intel.com>
+> To: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+> To: Andrew Lunn <andrew+netdev@lunn.ch>
+> To: "David S. Miller" <davem@davemloft.net>
+> To: Eric Dumazet <edumazet@kernel.org>
+> To: Jakub Kicinski <kuba@kernel.org>
+> To: Paolo Abeni <pabeni@redhat.com>
+> To: Alexei Starovoitov <ast@kernel.org>
+> To: Daniel Borkmann <daniel@iogearbox.net>
+> To: Jesper Dangaard Brouer <hawk@kernel.org>
+> To: John Fastabend <john.fastabend@gmail.com>
+> To: Stanislav Fomichev <sdf@fomichev.me>
+> Cc: intel-wired-lan@lists.osuosl.org
+> Cc: netdev@vger.kernel.org
+> Cc: bpf@vger.kernel.org
+> ---
+>  drivers/net/ethernet/intel/i40e/i40e_main.c | 148 ++++++++++++++--------------
+>  1 file changed, 72 insertions(+), 76 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
+> index abbc71e81..555eac07e 100644
+> --- a/drivers/net/ethernet/intel/i40e/i40e_main.c
+> +++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
+> @@ -7,6 +7,7 @@
+>  #include <linux/net/intel/libie/rx.h>
+>  #include <linux/if_bridge.h>
+>  #include <linux/if_macvlan.h>
+> +#include <linux/iopoll.h>
+>  #include <linux/module.h>
+>  #include <net/pkt_cls.h>
+>  #include <net/xdp_sock_drv.h>
+> @@ -4660,6 +4661,8 @@ static void i40e_netpoll(struct net_device *netdev)
+>  #endif
+>  
+>  #define I40E_QTX_ENA_WAIT_COUNT 50
+> +#define I40E_TXQ_ENABLE_TIMEOUT_US 1000
+> +#define I40E_TXQ_DISABLE_TIMEOUT_US 20000
+>  
+>  /**
+>   * i40e_pf_txq_wait - Wait for a PF's Tx queue to be enabled or disabled
+> @@ -4674,20 +4677,16 @@ static void i40e_netpoll(struct net_device *netdev)
+>   **/
+>  static int i40e_pf_txq_wait(struct i40e_pf *pf, int pf_q, bool enable)
+>  {
+> -	int i;
+>  	u32 tx_reg;
+>  
+> -	for (i = 0; i < I40E_QUEUE_WAIT_RETRY_LIMIT; i++) {
+> -		tx_reg = rd32(&pf->hw, I40E_QTX_ENA(pf_q));
+> -		if (enable == !!(tx_reg & I40E_QTX_ENA_QENA_STAT_MASK))
+> -			break;
+> -
+> -		usleep_range(10, 20);
+> -	}
+> -	if (i >= I40E_QUEUE_WAIT_RETRY_LIMIT)
+> -		return -ETIMEDOUT;
+> -
+> -	return 0;
+> +	/* QENA_STAT stays set until the disable marker leaves the Tx pipe.
+> +	 * The pipe can take milliseconds to drain even when the ring is empty.
+> +	 */
+> +	return read_poll_timeout(rd32, tx_reg,
+> +				 enable == !!(tx_reg & I40E_QTX_ENA_QENA_STAT_MASK),
+> +				 200, enable ? I40E_TXQ_ENABLE_TIMEOUT_US :
+> +				 I40E_TXQ_DISABLE_TIMEOUT_US, false, &pf->hw,
+> +				 I40E_QTX_ENA(pf_q));
+>  }
+>  
+>  /**
+> @@ -5293,6 +5292,39 @@ static void i40e_pf_unquiesce_all_vsi(struct i40e_pf *pf)
+>  		i40e_unquiesce_vsi(vsi);
+>  }
+>  
+> +static int i40e_queue_pair_wait_queues_disabled(struct i40e_vsi *vsi, int pf_q)
+> +{
+> +	struct i40e_pf *pf = vsi->back;
+> +	int ret;
+> +
+> +	ret = i40e_pf_txq_wait(pf, pf_q, false);
+> +	if (ret) {
+> +		dev_info(&pf->pdev->dev,
+> +			 "VSI seid %d Tx ring %d disable timeout\n",
+> +			 vsi->seid, pf_q);
+> +		return ret;
+> +	}
+> +
+> +	if (i40e_enabled_xdp_vsi(vsi)) {
+> +		int xdp_q = pf_q + vsi->alloc_queue_pairs;
+> +
+> +		ret = i40e_pf_txq_wait(pf, xdp_q, false);
+> +		if (ret) {
+> +			dev_info(&pf->pdev->dev,
+> +				 "VSI seid %d XDP Tx ring %d disable timeout\n",
+> +				 vsi->seid, xdp_q);
+> +			return ret;
+> +		}
+> +	}
+> +
+> +	ret = i40e_pf_rxq_wait(pf, pf_q, false);
+> +	if (ret)
+> +		dev_info(&pf->pdev->dev,
+> +			 "VSI seid %d Rx ring %d disable timeout\n",
+> +			 vsi->seid, pf_q);
+> +	return ret;
+> +}
+> +
+>  /**
+>   * i40e_vsi_wait_queues_disabled - Wait for VSI's queues to be disabled
+>   * @vsi: the VSI being configured
+> @@ -5301,41 +5333,13 @@ static void i40e_pf_unquiesce_all_vsi(struct i40e_pf *pf)
+>   **/
+>  int i40e_vsi_wait_queues_disabled(struct i40e_vsi *vsi)
+>  {
+> -	struct i40e_pf *pf = vsi->back;
+>  	int i, pf_q, ret;
+>  
+>  	pf_q = vsi->base_queue;
+>  	for (i = 0; i < vsi->num_queue_pairs; i++, pf_q++) {
+> -		/* Check and wait for the Tx queue */
+> -		ret = i40e_pf_txq_wait(pf, pf_q, false);
+> -		if (ret) {
+> -			dev_info(&pf->pdev->dev,
+> -				 "VSI seid %d Tx ring %d disable timeout\n",
+> -				 vsi->seid, pf_q);
+> -			return ret;
+> -		}
+> -
+> -		if (!i40e_enabled_xdp_vsi(vsi))
+> -			goto wait_rx;
+> -
+> -		/* Check and wait for the XDP Tx queue */
+> -		ret = i40e_pf_txq_wait(pf, pf_q + vsi->alloc_queue_pairs,
+> -				       false);
+> -		if (ret) {
+> -			dev_info(&pf->pdev->dev,
+> -				 "VSI seid %d XDP Tx ring %d disable timeout\n",
+> -				 vsi->seid, pf_q);
+> -			return ret;
+> -		}
+> -wait_rx:
+> -		/* Check and wait for the Rx queue */
+> -		ret = i40e_pf_rxq_wait(pf, pf_q, false);
+> -		if (ret) {
+> -			dev_info(&pf->pdev->dev,
+> -				 "VSI seid %d Rx ring %d disable timeout\n",
+> -				 vsi->seid, pf_q);
+> +		ret = i40e_queue_pair_wait_queues_disabled(vsi, pf_q);
+> +		if (ret)
+>  			return ret;
+> -		}
+>  	}
+>  
+>  	return 0;
+> @@ -13408,46 +13412,38 @@ static int i40e_queue_pair_toggle_rings(struct i40e_vsi *vsi, int queue_pair,
+>  					bool enable)
+>  {
+>  	struct i40e_pf *pf = vsi->back;
+> -	int pf_q, ret = 0;
+> +	int xdp_q, pf_q, ret;
+> +	bool has_xdp;
+>  
+> +	has_xdp = i40e_enabled_xdp_vsi(vsi);
+>  	pf_q = vsi->base_queue + queue_pair;
+> -	ret = i40e_control_wait_tx_q(vsi->seid, pf, pf_q,
+> -				     false /*is xdp*/, enable);
+> -	if (ret) {
+> -		dev_info(&pf->pdev->dev,
+> -			 "VSI seid %d Tx ring %d %sable timeout\n",
+> -			 vsi->seid, pf_q, (enable ? "en" : "dis"));
+> -		return ret;
+> -	}
+> +	xdp_q = pf_q + vsi->alloc_queue_pairs;
+>  
+> -	i40e_control_rx_q(pf, pf_q, enable);
+> -	ret = i40e_pf_rxq_wait(pf, pf_q, enable);
+> -	if (ret) {
+> -		dev_info(&pf->pdev->dev,
+> -			 "VSI seid %d Rx ring %d %sable timeout\n",
+> -			 vsi->seid, pf_q, (enable ? "en" : "dis"));
+> -		return ret;
+> -	}
+> -
+> -	/* Due to HW errata, on Rx disable only, the register can
+> -	 * indicate done before it really is. Needs 50ms to be sure
+> -	 */
+> -	if (!enable)
+> -		mdelay(50);
+> -
+> -	if (!i40e_enabled_xdp_vsi(vsi))
+> -		return ret;
+> +	if (!enable) {
+> +		/* Use the same firmware transition as i40e_vsi_stop_rings().
+> +		 * Both TX queues must be announced before RX is stopped.
+> +		 */
+> +		i40e_pre_tx_queue_cfg(&pf->hw, pf_q, false);
+> +		if (has_xdp)
+> +			i40e_pre_tx_queue_cfg(&pf->hw, xdp_q, false);
+> +		i40e_control_rx_q(pf, pf_q, false);
+> +		msleep(I40E_DISABLE_TX_GAP_MSEC);
+> +		wr32(&pf->hw, I40E_QTX_ENA(pf_q), 0);
+> +		if (has_xdp)
+> +			wr32(&pf->hw, I40E_QTX_ENA(xdp_q), 0);
+>  
+> -	ret = i40e_control_wait_tx_q(vsi->seid, pf,
+> -				     pf_q + vsi->alloc_queue_pairs,
+> -				     true /*is xdp*/, enable);
+> -	if (ret) {
+> -		dev_info(&pf->pdev->dev,
+> -			 "VSI seid %d XDP Tx ring %d %sable timeout\n",
+> -			 vsi->seid, pf_q, (enable ? "en" : "dis"));
+> +		return i40e_queue_pair_wait_queues_disabled(vsi, pf_q);
+>  	}
+>  
+> -	return ret;
+> +	/* The whole-VSI enable path brings RX up before TX. */
+> +	i40e_control_rx_q(pf, pf_q, true);
+> +	ret = i40e_pf_rxq_wait(pf, pf_q, true);
+> +	if (ret)
+> +		return ret;
+> +	ret = i40e_control_wait_tx_q(vsi->seid, pf, pf_q, false, true);
+> +	if (ret || !has_xdp)
+> +		return ret;
+> +	return i40e_control_wait_tx_q(vsi->seid, pf, xdp_q, true, true);
+>  }
+>  
+>  /**
+> 
+> ---
+> base-commit: c1c39137dcc3134010566ff29a81c93124efa539
+> change-id: 20261202-b4-i40e-xsk-queue-order-0103023207a2
+> 
+> Best regards,
+> --  
+> Matt Thompson <matt@boondocker.io>
+> 
+> 
+> 
