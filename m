@@ -1,61 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.166.143.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399568;
-	b=kPs6VIwgZrKcdq5HZCQ3vodLcGv49T2y8CkiYWIVpKt/1o+xLgZInyacklhFBmoiTxu4
-	 6zk9tB/CuHJCdQsnjgBuLJ68XfQfCO5EsmQbOZzWZqpZv+NEvkcgpIQsFG7w/zRllclIc
-	 bkbe8JW1tR29lKBSXLoG8cWIFdVI2dQaK6j3BLG79Wh2sCCnWTmdHfMer/HTJSZtzeNTq
-	 DbUDTr30nRg26ccfTvcVOWEYFn4/IVD1Gjfv2SyJgSNo2KHGd2xCZOBlTeav6m5l3tinu
-	 HdgrROa377dFHJA1E5GMoIvftmCHdDf+EH/1waVR2M3HH8SR4YUKrE5WCs7vRRPFwXQ==
+	t=1796399576;
+	b=nrFhSZEP0wK2dgc0Sl6F4pUmjM4BjJF6y8FbtXoHBTcFM77x1lg/WivsTj6jX3lJwEDs
+	 SsMzB2W7G8k7Egc7zQoiu6To4J4KSjMG27qZbgX4UThKZ8qWj5ph/b7qfrSdxtW4Ninqs
+	 QL7LwLFs3l3FbbYeF0cFV9f+IF9yF/dMiPssdwsyhdqQ0kL43EL7zyeigkxlM2RTXoViI
+	 lc8WlNXlAwhSFy+fr3l+eqrIso60cnAn4Afru/NHtZ7X+YLW2GTWPs/Sy17X3LTZKVUAv
+	 h5OaKLz5PDCrdbEjfx+lJemxNf/N6+vyf15d6mAZg2QXV4jD7dIbt8bJupqLaaZoJNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399568;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Infomaniak-Routing;
-	bh=bf9XmwCKZfIsrfNBh9khcWnqlFZyY1LTax65oDJs8+w=;
-	b=vBevPfweBFoaqb6I+WMQB1kXOlc79LDkzmBAwPWJ/dpXdp0kavvoaz2wkkW+ivw74Scl
-	 UFB5Shwj72BDHj0jlI2mgGhUeELzKy3fOfnjXBtkzhEdZJJcV6q7GGgt+027+pWGgcyOW
-	 HgoJ/hZwqNVYFhHCni9UyYkfoJvBxYmU+RC7MP/CUNdsiBbPeXU3DHFlX+q+BNRbxilAa
-	 XKrI/ew2IJxuJOVvZTf3M715PlS3LZtJzTgLAeSmDAS7cl+PMBgKPdx6Gmjfguu4BmFMr
-	 m5QzsD/l71NghQD2WdmHHJZwXfn9yAlxvmKaXHUcB1aCwKoo395NqueIZ5Jq9MDRNbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399576;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qen2ucY/0/Nq7x1k77IgDIUDGdi94uIHVqBIG5YbUuw=;
+	b=HM7HS5LefUDI2sAuyKuKBI69xv9fIvXtk+HAliDHqkWQMth2+mYtL1dlVhKvIkMi9pwG
+	 IKuG4YXI8JIyjlrJ2FkFHwdbtY4t6xD1CYPODBMlTJIf5w+pVn58cEbPW2LTr5nIXdkZ4
+	 kqPB6pml9ZUpHXAvq4XCXmajE0UW8DmNg0ZyXNoXomjlWAbtt2iAwdrFcUDzA3OJC5wFl
+	 n6AVsPYN/HwtzYD0W0ovFzq2jaAW6iP8+6b97wYgu0V+PkMYfWvQYIhxdVI2e8wR1Wloz
+	 jdfADin5rQcUyJ0kJs9w3YdIpPsy2Fb6knE4mbJEkBDxMpzwoDpbwQVkdiWrQE/KReQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=N5P9uWAh;
-	arc=none smtp.remote-ip=83.166.143.169
-Received: from smtp-8fa9.mail.infomaniak.ch (smtp-8fa9.mail.infomaniak.ch [83.166.143.169])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=rChDjThh;
+	arc=none smtp.remote-ip=115.124.28.221
+Received: from out28-221.mail.aliyun.com (out28-221.mail.aliyun.com [115.124.28.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6160606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 15:52:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6160606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CF2D606A33B;
+	Fri,  4 Dec 2026 15:52:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CF2D606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=N5P9uWAh
-Received: from smtp-3-0001.mail.infomaniak.ch (smtp-3-0001.mail.infomaniak.ch [10.4.36.108])
-	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jgwxS3Qd8zGhm;
-	Fri,  4 Dec 2026 16:52:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1796399564;
-	bh=bf9XmwCKZfIsrfNBh9khcWnqlFZyY1LTax65oDJs8+w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=N5P9uWAh4wFofGzyA6imsrHXJWHOtUt7/zRwLfDYpK26jOiYP5dDOuynHY0DDh6PA
-	 ChymOf6ML6WXcKmWJD2uMQ1mP5+VZcLbjZoxYz8oo6RZMWGYYbZ6DMhVRH9b82Ow3Z
-	 k39oGCoQK9i7JRg0qseSUciWB+lr6maNM8wW3QmQ=
-Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jgwxR027zzDDg;
-	Fri,  4 Dec 2026 16:52:42 +0100 (CET)
-Date: Fri, 4 Dec 2026 16:52:38 +0100
-From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
-To: =?utf-8?Q?G=C3=BCnther?= Noack <gnoack3000@gmail.com>
-Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, Konstantin Meskhidze <konstantin.meskhidze@huawei.com>, 
-	Shuah Khan <shuah@kernel.org>, Dwi Siswanto <me@dw1.io>, linux-security-module@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/5] landlock: Fix REFER in layered domains
-Message-ID: <20261204.ip5Eughuphah@digikod.net>
-References: <20261113-b4-landlock-refer-nonfs-layer-v3-0-02d7e42bcdfd@gmail.com>
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=rChDjThh
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796399570; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=qen2ucY/0/Nq7x1k77IgDIUDGdi94uIHVqBIG5YbUuw=;
+	b=rChDjThheB+kcqm6jqOmbKT9bBu0/wZNEPbGqeR1S0GK8Vlv8V4Nzd6ejo67dutdwint1ds2j3I8ajWxmIHPn2VUDoVWcTlaoKdCtqPM9wqg5o97ZaGwmYnJVGUPIe6sPBCsLwX/k0vN5LOyF/4uYJPWs6/TPkPdbUHis57Go1g=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04849852|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00188214-0.000536485-0.997581;FP=13768738939923350682|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kGntQRX_1796399567;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kGntQRX_1796399567 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 04 Dec 2026 23:52:48 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: Qunqin Zhao <zhaoqunqin@loongson.cn>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	Lee Jones <lee@kernel.org>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Yinggang Gu <guyinggang@loongson.cn>,
+	linux-crypto@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Lin Qiaojie <linqj@xiaopeng.com>
+Subject: [PATCH v4] tpm: loongson: bound the response by the DMA window
+Date: Fri,  4 Dec 2026 23:52:46 +0800
+Message-ID: <20261204155246.60786-1-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,105 +68,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261113-b4-landlock-refer-nonfs-layer-v3-0-02d7e42bcdfd@gmail.com>
-X-Infomaniak-Routing: alpha
 
-Thanks, that is now in master:
-https://git.kernel.org/torvalds/c/eef2bc5a82c25d25c3082f5d86d97a300caeb678
+The Security Engine MFD driver splits the ACPI "dmam_size" DMA region
+into SE_ENGINE_MAX (16) equal windows, so the TPM engine holds at most
+dmam_size / 16 bytes of response, while the TPM core sizes the recv()
+buffer from TPM_BUFSIZE and may raise that constant.
 
-On Fri, Nov 13, 2026 at 09:23:22PM +0100, Günther Noack wrote:
-> This patchset fixes a bug in Landlock layering,
-> reported by Dwi Siswanto in [1] and [2].  (Thanks!)
-> 
-> The bug
-> =======
-> 
-> When Landlock initializes layer masks for path walk based checks, it
-> unconditionally adds the LANDLOCK_ACCESS_FS_REFER access right to the
-> handled access rights.
-> 
-> This leads to a wrong layer composition, in cases where the following
-> layers are stacked:
-> 
-> 1. A FS layer restricting REFER, but also allowing REFER in a rule
->    (e.g., handle REFER, but allow REFER on /)
-> 2. A non-FS layer (e.g., networking-only layer)
-> 
-> When these rulesets are enforced **individually**, there are REFER
-> operations that are allowed in both rulesets -- the ones that 1
-> allows.
-> 
-> When these rulesets are enforced **on top of each other**, the non-FS
-> layer starts enforcing REFER implicitly as well, and all REFER
-> operations are denied.
-> 
-> This patchset
-> =============
-> 
-> This patchset fixes the issue in five commits:
-> 
-> 1) The fix, which should be backportable to older kernels
->    and which is CC'd to stable@.
-> 2) KUnit test.
-> 3) Regression selftests.
-> 4) A more elegant fix for newer kernels,
->    which is intentionally *not* CC'd to stable@,
->    because it would break on older kernels.
-> 
->    In newer kernels, we already add the "REFER" access right to the
->    handled access rights when we merge the ruleset into the new
->    domain, so there is no additional calculation to do for it.
-> 5) A documentation update to clarify the situations where the *_REFER
->    right is implicit.
-> 
-> Both the selftest and the KUnit test are built to fail before commit
-> 1, work after commit 1 and continue working after commit 4.
-> 
-> Please let me know what you think!
-> 
-> –Günther
-> 
-> [1] https://github.com/landlock-lsm/go-landlock/issues/66
-> [2] https://github.com/landlock-lsm/linux/issues/67
-> 
-> ---
-> Changes in v3:
-> - Add erratum 5 describing the issue
-> - Add KUnit test
-> - Selftests: Test the scenarios where layers are enforced in the other order
-> - access.h, fs_test.c: Update some remaining misdocumentation of the REFER right
-> - Link to v2: https://patch.msgid.link/20261108-b4-landlock-refer-nonfs-layer-v2-0-2b405fc1b3aa@gmail.com
-> 
-> Changes in v2:
-> - Rebase on master and resolve conflicts
-> - Fixed documentation as pointed out by Dwi Siswanto in
->   https://lore.kernel.org/all/20261101125114.19009-1-me@dw1.io/
-> - Link to v1: https://patch.msgid.link/20261030102411.12985-1-gnoack3000@gmail.com
-> 
-> ---
-> Günther Noack (5):
->       landlock: Fix layer composition of LANDLOCK_ACCESS_FS_REFER
->       landlock: Add KUnit test for landlock_get_fs_access_mask()
->       selftests/landlock: Test that layering does not break refer
->       landlock: Simplify landlock_get_fs_access_mask()
->       landlock: Clarify implicit handling of LANDLOCK_ACCESS_FS_REFER
-> 
->  include/uapi/linux/landlock.h              | 17 +++++----
->  security/landlock/access.h                 | 13 ++++---
->  security/landlock/domain.c                 | 44 +++++++++++++++++++++
->  security/landlock/domain.h                 |  9 +++--
->  security/landlock/errata/abi-4.h           | 21 ++++++++++
->  tools/testing/selftests/landlock/fs_test.c | 61 ++++++++++++++++++++++++++++--
->  6 files changed, 145 insertions(+), 20 deletions(-)
-> ---
-> base-commit: fa4ad798f6f681031775266044ba1b0cf3c670bd
-> change-id: 20261108-b4-landlock-refer-nonfs-layer-fda8bcbe0b44
-> 
-> Best regards,
-> --  
-> Günther Noack <gnoack3000@gmail.com>
-> 
-> 
+tpm_loongson_recv() only bounds the response against count, so a reply
+longer than the engine window but no longer than count makes memcpy()
+read into the neighbouring engine windows of the shared DMA region.
+
+Bound the response by the engine window as well and report -EIO when the
+engine returns more than it can hold.  Publish the window size in the
+first reserved word of tpm_loongson_cmd, so the limit is also available
+to the engine, and load data_len once with READ_ONCE() so the checks,
+the copy length and the returned length use the same value.
+
+Fixes: 5c83b07df9c5 ("tpm: Add a driver for Loongson TPM device")
+Suggested-by: Qunqin Zhao <zhaoqunqin@loongson.cn>
+Cc: stable@vger.kernel.org
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+---
+Changes v3 -> v4:
+- Drop the probe-time rejection; it would stop probing a working platform
+  once TPM_BUFSIZE grows past the engine window.
+- Bound the response by the engine window on the receive path again.
+- Publish the window size in the first reserved word of tpm_loongson_cmd;
+  the structure keeps its size and layout.
+
+Base: d998a300b881 (mainline).
+
+v3 discussion:
+  https://lore.kernel.org/all/20261202114445.37551-1-fangxy@xiaopeng.com/
+
+Boundary analysis: data_len is loaded once and must not exceed either
+count or buffer_size, so memcpy() reads [0, data_len) from inside the
+engine window and writes [0, data_len) inside the caller's buffer.
+
+Testing: builds with W=1 for ARCH=loongarch with CONFIG_MFD_LOONGSON_SE
+and CONFIG_TCG_LOONGSON enabled.  No runtime test, as no Loongson
+platform with a Security Engine is available.
+
+ drivers/char/tpm/tpm_loongson.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/char/tpm/tpm_loongson.c b/drivers/char/tpm/tpm_loongson.c
+index 9e50250763d1..59f3947bec5d 100644
+--- a/drivers/char/tpm/tpm_loongson.c
++++ b/drivers/char/tpm/tpm_loongson.c
+@@ -12,20 +12,22 @@ struct tpm_loongson_cmd {
+ 	u32 cmd_id;
+ 	u32 data_off;
+ 	u32 data_len;
+-	u32 pad[5];
++	u32 buffer_size;
++	u32 pad[4];
+ };
+ 
+ static int tpm_loongson_recv(struct tpm_chip *chip, u8 *buf, size_t count)
+ {
+ 	struct loongson_se_engine *tpm_engine = dev_get_drvdata(&chip->dev);
+ 	struct tpm_loongson_cmd *cmd_ret = tpm_engine->command_ret;
++	u32 data_len = READ_ONCE(cmd_ret->data_len);
+ 
+-	if (cmd_ret->data_len > count)
++	if (data_len > count || data_len > tpm_engine->buffer_size)
+ 		return -EIO;
+ 
+-	memcpy(buf, tpm_engine->data_buffer, cmd_ret->data_len);
++	memcpy(buf, tpm_engine->data_buffer, data_len);
+ 
+-	return cmd_ret->data_len;
++	return data_len;
+ }
+ 
+ static int tpm_loongson_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz, size_t count)
+@@ -61,6 +63,7 @@ static int tpm_loongson_probe(struct platform_device *pdev)
+ 	cmd = tpm_engine->command;
+ 	cmd->cmd_id = SE_CMD_TPM;
+ 	cmd->data_off = tpm_engine->buffer_off;
++	cmd->buffer_size = tpm_engine->buffer_size;
+ 
+ 	chip = tpmm_chip_alloc(dev, &tpm_loongson_ops);
+ 	if (IS_ERR(chip))
+-- 
+2.50.1
+
