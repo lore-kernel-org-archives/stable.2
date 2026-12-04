@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388461;
-	b=JgpzpVzka7posvuaalozLPznxeaWMA5ebC0U0dPG6BXKb/9lHM2hQSo7bsfJbBigRGyX
-	 /cWEhfh0Iy3p9lJcQHNi4vh1/wuJx7YxsncAfTwWW+F/suE9CEKlhnXt56jr9idZ2tdxn
-	 MiTgAnOhXSjNi/Qx/vkLjLVgiaA3PWiDz6ThxZT1tLfQGV49+ArvMGAbgt/3luNnXRbK8
-	 2CVkMhn0CbbIDn8ZlCUkLP5Wx91ugPiEseuB5ku7yU45YVOsMjfdF6o6D2zlPrtOPYfdA
-	 Z716O3MeyZdnWyspqD5S//9OeKPQqPycKMwfdK3SVEZL/pyVqoe7ZsQkxoRVvk3sLqQ==
+	t=1796388462;
+	b=rzNZJlthHY+ue1PHXOG3Bm5mj+RNxhjhYCNe3oTTao+77r1s6eO3uVTqlzAdoq1krCSP
+	 CmP72dxmTRbpMg6Pc9nXpWavD3S6NjP8Uc4VdzokaPnbgApvX7cuYcXuF5lCmGSQsTixX
+	 MoDu6pz6Wbpce4pYrvn/IRXz5vBMfK1lLxgHXqJ5OgyZB2wgP3WC8NeogKap3aL6LL6vT
+	 s7YLG93bBaq1Xq3vbEHsoRDBx10OS91KBObbpZ1Fm+5gzwWEca1Yg9Om1Bn6FFHYutc+3
+	 4Iw4+pgzwDos4tT6lPPpHk3NRDNerlxyndHcM1bPazj5UX1kvv3z6gN95JlAtU/zXGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388461;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=xdDkQZBzldqtMRx3we/7guVXVnlxhrQY0jTx9MYFmYA=;
-	b=n0PPPMv+nGcE7RU/YNKzNsxFn624QV4zjHqjCfWaG9mdvZiEdQBIv2aOyEIpPi41Fqru
-	 oml0zkK5pUtuR0EGt0nn3x/l2GC0r2ZhosfeW5ueFhvIkFVdyWWSS/2JpuWYWskZ/h+l7
-	 pDwvnpd5AdcDV7asY80HtWJAGyHrDX6PGXnptLzcq6hVFZOlyYviAtm2QLr3g55UBMQRH
-	 M4jFIS/2FzAETHVmqkqGZEsWvA4cKwaGnyBITvMX70jVprLZtvHJPeky3TobtqHbJqeQI
-	 esR8kCv56Oh0Hu1qQL7r2SGtO30qrxw56UB6sxnGwGbTLdUNZMoGItw7k+o0PenRKew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388462;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=y8uuGFiKhmKLkxUbhOjoFl/5jAGepc9XqKjEiJKQd34=;
+	b=QTn6e2e82sknkvXHZ+3t+StQEFaCYk208J625rA9HQqhuM1Tps39p88jLe59YVPQ4Z+t
+	 JjenKqA/otViTQ04gGYxjBn7I2zjYIk0MByR+EUyg6k0TREJFsq9n6CS/saO6Vx7ckOmk
+	 4EAeP2BGRYDb0Vz+b6kiQmxZyLg8Z9ySc4NDaLGiPi8KmKGozDL3HF276UNUYE5z4t8I+
+	 XT7sfpKiuK/pnGBkc1DlbEdztnAFoFyW9LAYfI86w/upxh1BLGvdrVvMoDTICoq7oHo50
+	 fe197B/q2ncQsXcJCjczU294yI4wgo+AmhZtTx3qxAhxqXTXj3iADXPohfxWRz8ddag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iSSjTDNk;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SlS7uoaM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 430E2606A337
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:47:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 430E2606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B95606A337;
+	Fri,  4 Dec 2026 12:47:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iSSjTDNk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796388461; x=1827924461;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=xdDkQZBzldqtMRx3we/7guVXVnlxhrQY0jTx9MYFmYA=;
-  b=iSSjTDNk+0z1ZShcNuskIXgzccgaDk3ofSJcI9Lmjkxc+3+bEoPPmsD8
-   VehTxDo073Cds/19YmBP7aG9qwYSqWJa+XshA8VX/jbzAvd/LXET6RVZW
-   AMIbHXu3RHFMU2vrnm1xLwzRpZmvnSruo0mvv6Lr/nV3vn5ZjLzaoyxcp
-   tV0onj7ScrmORIocqcChjD6ErH4x6qM35HDfdxZvmsNHBFPjJOqen7HtT
-   Xyb8sFxPIXTBYwGCvtygcxJgk38wt6Gx07sY9BDngrGTvfk7l4PgDnW/D
-   ZvalHtNZP5Uukk9vYTVcE4ygQarxDj9r/Vz/ZbBsbFgzvZ9Zn+DkBgayO
-   Q==;
-X-CSE-ConnectionGUID: t9qzDV+tRnSd/r95SDz4GA==
-X-CSE-MsgGUID: CP+SqA9KTQqTdMyH/i7xzQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5272914"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5272914"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:21:20 -0800
-X-CSE-ConnectionGUID: wUuhSuOATdGa9wcMdny+sw==
-X-CSE-MsgGUID: xwjs2ES6TK2Liw1MB9++NQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14231534"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO [10.245.245.12]) ([10.245.245.12])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:21:18 -0800
-Message-ID: <aa002b30-d916-4495-8a4d-b2429c64cf6c@intel.com>
-Date: Fri, 4 Dec 2026 12:21:16 +0000
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SlS7uoaM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3095C1F000C2;
+	Fri,  4 Dec 2026 12:47:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796388461;
+	bh=y8uuGFiKhmKLkxUbhOjoFl/5jAGepc9XqKjEiJKQd34=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=SlS7uoaMIRt0EHqYyYR7w5+gzURPRWFpxo9qVNGids/THnZc9/kvZ3ObD2WlTPFOy
+	 kRgju/XVEjjg7eXtk35R8tM+kg1fMtieHjrBE2gIvLD6ETwjHIOV0e/Cpz6QPMdXhA
+	 re9y1zn3JAIcIJMGL/5nT56bnm5AcactHDSqcKgA=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Johan Hovold <johan@kernel.org>
+Subject: [PATCH 6.1 0621/1059] USB: serial: io_edgeport: fix potential NULL-deref at open
+Date: Fri,  4 Dec 2026 19:02:32 +0900
+Message-ID: <20261204100700.192372330@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,50 +60,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 26/35] drm/xe: Don't DMA map tt pages after device
- unplug
-To: Matthew Brost <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-Cc: =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- stable@vger.kernel.org
-References: <20261203202352.4153159-1-matthew.brost@intel.com>
- <20261203202352.4153159-27-matthew.brost@intel.com>
-Content-Language: en-GB
-From: Matthew Auld <matthew.auld@intel.com>
-In-Reply-To: <20261203202352.4153159-27-matthew.brost@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 03/12/2026 20:23, Matthew Brost wrote:
-> xe_bo_pci_dev_remove_all() drops all DMA mappings on device removal:
-> non-exported bos are purged and exported dma-bufs are moved out to
-> system. However, nothing prevents an exported dma-buf from being moved
-> back to TT afterwards, e.g. via DMA_BUF_IOCTL_SYNC ->
-> xe_dma_buf_begin_cpu_access() -> xe_bo_migrate(bo, XE_PL_TT), which
-> re-establishes a DMA mapping for a device that is going away. Once the
-> pci device has been removed from its IOMMU group, unmapping that tt on
-> dma-buf release dereferences a NULL iommu group.
-> 
-> Refuse non-eviction moves to TT once the device is unplugged.
-> drm_dev_unplug() completes before xe_bo_pci_dev_remove_all() evicts bos
-> under their dma-resv lock and the move runs under the same lock, so a
-> mapping created before the unplug is evicted, and any later move to TT
-> sees the unplugged device. Evictions stay allowed:
-> xe_bo_pci_dev_remove_all() itself moves exported dma-bufs VRAM -> TT ->
-> SYSTEM, where the copy out of VRAM needs the TT mapping and the final
-> TT -> SYSTEM pass drops it. begin_cpu_access() already ignores
-> migration failures, leaving CPU access in the system placement.
-> 
-> v6:
->   - Allow eviction moves to TT after unplug, xe_bo_pci_dev_remove_all()
->     needs them to move exported dma-bufs out of VRAM (Sashiko)
-> 
-> Fixes: 3cbb651117ff ("drm/xe/bo: Add a bo remove callback")
-> Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> Cc: Matthew Auld <matthew.auld@intel.com>
-> Cc: stable@vger.kernel.org # v6.16+
-> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+------------------
+
+From: Johan Hovold <johan@kernel.org>
+
+commit a0403880a0a638f189e5187068244d9fd5bc8d4d upstream.
+
+Do not mark the port as open until after the write FIFO has been
+allocated and initialised to prevent a racing interrupt completion from
+attempting to send stale data and dereference the FIFO buffer pointer.
+
+Note that the open flag defaults to false and is cleared on close() so
+there is no need to reinitialise it on every open().
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ drivers/usb/serial/io_edgeport.c |   10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+--- a/drivers/usb/serial/io_edgeport.c
++++ b/drivers/usb/serial/io_edgeport.c
+@@ -885,9 +885,7 @@ static int edge_open(struct tty_struct *
+ 
+ 	/* send a open port command */
+ 	edge_port->openPending = true;
+-	edge_port->open        = false;
+ 	response = send_iosp_ext_cmd(edge_port, IOSP_CMD_OPEN_PORT, 0);
+-
+ 	if (response < 0) {
+ 		dev_err(dev, "%s - error sending open port command\n", __func__);
+ 		edge_port->openPending = false;
+@@ -897,8 +895,7 @@ static int edge_open(struct tty_struct *
+ 	/* now wait for the port to be completely opened */
+ 	wait_event_timeout(edge_port->wait_open, !edge_port->openPending,
+ 								OPEN_TIMEOUT);
+-
+-	if (!edge_port->open) {
++	if (edge_port->openPending) {
+ 		/* open timed out */
+ 		dev_dbg(dev, "%s - open timeout\n", __func__);
+ 		edge_port->openPending = false;
+@@ -926,6 +923,10 @@ static int edge_open(struct tty_struct *
+ 		return -ENOMEM;
+ 	}
+ 
++	spin_lock_irq(&edge_port->ep_lock);
++	edge_port->open = true;
++	spin_unlock_irq(&edge_port->ep_lock);
++
+ 	dev_dbg(dev, "%s - Initialize TX fifo to %d bytes\n",
+ 		__func__, edge_port->maxTxCredits);
+ 
+@@ -1818,7 +1819,6 @@ static void process_rcvd_status(struct e
+ 
+ 		/* we have completed the open */
+ 		edge_port->openPending = false;
+-		edge_port->open = true;
+ 		wake_up(&edge_port->wait_open);
+ 		return;
+ 	}
+
 
