@@ -1,77 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393643;
-	b=nWhl7PmIT+OWYYPTHH59Gtjiku85/pDOrvJpJOYXowUbI61qr8eOVRYce9gsXhHJP7Ky
-	 dp8eY2dGfW8qiPbFN4n/bmTQEV/v2IqNVzKJsxC7PbBcgUPGwFbicvxtq6+Hw/WxE/tu7
-	 AeSK8VVWDSsVJO50e3rghrSzcYf6qqaPyrNJEQBIPSoSqhSzKuUvJ4JHQKlZ9S+qvpg+Q
-	 FqvlnCXwtt+fTEdfcmJ7p92w+kAuPqmWzt467QxPTELSJBLeooh+ryKBY8WQm1hH4nnXe
-	 WrxIUuDMn40QxCKyOqj+2tXeEShX+RMNNmrpByKjBbUAXHnGBCgjN5pjCZyLrdX3u7A==
+	t=1796394151;
+	b=rLnu4KJfDeKkM5KQTC3xS0PvqxbR+L6r/3VnvF2Cpi9Z2w87k0SGT+fXumgfi+tOl/Kl
+	 346nFdJ5Y8TNCsrmiPTB0I69rr3FCSEYfowI6o1MQoT4DjIc9Ae/7xBlGlCkfLkFBbufM
+	 3Qi99LC8Mq3qKsjMOoOXnc86GQo01dImZG8+XO5lz9t2XnkEYGvq7FIm7ZfstuEOjMjB4
+	 flM9J3YGxFY/Xg3hVlKChjnZjOSHTqWD/8zpnIh+otaEdd8b6YM0nj+lZUMqbX+y7gl49
+	 Lnunt0P44jR+LpdmDn+c70JD2LKH2P+t1f3ujhAkUG4/+50B1cUjcIUejf6RFaB2NvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393643;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JzRcq2psAI9IXGSiEn+YV8ggnHBRFufHTi+Kx9DCtwY=;
-	b=gU9heWj043Ws7JeUDE75R3xki6H/VWgsa5ARrgmdJtv/AMkrPVpXCTHUJqc8rx0bAMsF
-	 45saGZ8jbVoldS+djq1J9vNrGjN78C/YwTZ4s1Tq5BRqWc0EHV71Q8U6vDfulfmpO+giK
-	 buyM/auvWEG1uVQOuogrX27/cqLb1hJTqFy/5Rd+gcQS2mPd25esW74QURegJH8t8brBo
-	 5B+860ZClIByCk+SbdqBeWjLPus9IXfogXFtXxhSMhp49sl2P8M+g3+YKNvEa2+VkuvHi
-	 QpL8NhyUSDT3lBwqHnynHZTXYQSwCDrzUQA5QbGT+w95bCvnl0TJe8sgFVhRlOBpjoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394151;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=j83ZGRoy6iPo/AZUhvOjdubpa6DbQ2Yolbow0/Z3Xlk=;
+	b=VM1Zil/UvWuvsLd4YwCSUlFpm3mhG4sf+2kAutahfSd1OJbn3g5gbZUk18/KeFiHovPh
+	 3S/amvjwUw5hi58ASP4EadUABcdLPsGAQQ5sdozkax1+RWeWVjqJN3TtqwwLzDySeHm7x
+	 DRAnDXTKRrZ1RZeDxDUhMqGWU23BeWDyz3Sgvi0l/urIpTulRvNc7cIeCw+dGZsvc9QyY
+	 uq+yAxKIfU8NKlTULzXGUnqNS+/xv/FRtoMv0yg06hIdJOoxAfl6esDSxg1uPVZ/H7yFV
+	 E4swtbjmQjJMnoTgRhHVpZRmA1rFw1rgZ5Z0XQFiUGv7GopnO/I+/fx3X3GnUIGKTmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGQdqoMn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l4T+9LdB;
+	arc=none smtp.remote-ip=91.218.175.200
+Received: from mta0.migadu.com (out-200.mta0.migadu.com [91.218.175.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31CE606A322;
-	Fri,  4 Dec 2026 14:14:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74CD606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 14:22:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D74CD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGQdqoMn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05AC31F000CE;
-	Fri,  4 Dec 2026 14:13:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796393643;
-	bh=JzRcq2psAI9IXGSiEn+YV8ggnHBRFufHTi+Kx9DCtwY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aGQdqoMnneN3OHBpUL8G14UryZdv8DQjniS+sqgfd5X0OYv0c6LyVlBLqujoE1AiD
-	 36AOufr+RT0EyHuMNeGajD80DZXEnuan8zmIqaHWopCthIQHvv88X3tz6CGz3HTO3Z
-	 4yfZSNB2B1ECHvsBU21Iyu+u5M5l82/zRSDLK8Ue65RsRWYoWMNERMOxEjlTeUJIAu
-	 miRs6iPsFDxE9gyirakpU45qup0X0Jr9ryBmKeiXmKBveTgp6hwhbLJJLeC+PquGTN
-	 K8v6blFGtNehAkb4/EodXhfzdjsr3gxLkbq6sL6hKxMY+lN0z6wZc/py/YokyZXR02
-	 pSBf7brdONMjQ==
-Date: Fri, 4 Dec 2026 14:13:53 +0000
-From: Will Deacon <will@kernel.org>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Jean-Philippe Brucker <jpb@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Tomasz Nowicki <tomasz.nowicki@caviumnetworks.com>,
-	Eric Auger <eric.auger@redhat.com>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Joerg Roedel <jroedel@suse.de>,
-	Srinath Mannam <srinath.mannam@broadcom.com>,
-	Oza Pawandeep <quic_poza@quicinc.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Alex Williamson <alex@shazbot.org>, iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org, virtualization@lists.linux.dev,
-	devicetree@vger.kernel.org, kvm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Subject: Re: [PATCH v8 1/4] iommu/dma: Keep reserved regions below the IOVA
- rbtree anchor
-Message-ID: <axLKody1BAlHudmx@willie-the-truck>
-References: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
- <20261120-add_iommu_ranges-v8-1-d90486973b73@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l4T+9LdB
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=GdI3nz+eBJ9DBw3y9zOS+Rr9vMMPnVU07iAbOplCsZ0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796394147; v=1; x=1796998947;
+ b=l4T+9LdBkLimz6/n81DjbIorJ2dvjQnbDD0rOIpEFaur7ciDtCP64GxmYUYnyoSG70xLax8d
+ bHqpzJCmdP5tyh84KfiS+mcJD+3XJvhHeCGIeqnJS0XWnS0v05drtZjqtYJ/HUUgoal06ih6Ipi
+ qMoly/u5O2kt9V4yJzPHxseE=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f4488cb974964e83;
+	Fri, 04 Dec 2026 14:22:27 +0000
+X-Mizu-Trace-ID: f4488cb974964e83
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <0220d594-041c-41f7-b8ba-84cfaffda1af@linux.dev>
+Date: Fri, 4 Dec 2026 14:22:26 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,83 +58,142 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261120-add_iommu_ranges-v8-1-d90486973b73@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on
+ user fault
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Marc Zyngier <maz@kernel.org>,
+ Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+ Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+ <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Christoffer Dall <christoffer.dall@linaro.org>,
+ Jintack Lim <jintack.lim@linaro.org>, Leonardo Bras <leo.bras@arm.com>,
+ Wei-Lin Chang <weilin.chang@arm.com>, Yanan Wang <wangyanan55@huawei.com>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
+Content-Language: en-US
+From: Usama Arif <usama.arif@linux.dev>
+In-Reply-To: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 20, 2026 at 04:05:13PM +0530, Vikash Garodia wrote:
-> The IOVA allocator tracks address ranges by page frame number (PFN).
-> The highest node in its rbtree is a fixed anchor at PFN ~0UL, which is
-> embedded in the DMA cookie. dma-iommu converts reserved regions to PFNs
-> with iova_pfn(), which returns unsigned long. On x86-32 with PAE,
-> addresses are 64-bit but unsigned long is 32-bit, so the upper bits of
-> the PFN are lost.
-> A reserved region that ends at the top of the address space then gets
-> the anchor's PFN. reserve_iova() merges it into the anchor and lowers
-> the anchor's pfn_lo. At teardown, free_iova_mem() no longer recognises
-> the anchor and frees it to iova_cache, which corrupts the slab. PCI host
-> bridge windows above 16TiB and the reservation after the last PCI DMA
-> window hit the same problem.
-> Compute the PFNs in u64. Skip ranges that start above the PFN space and
-> clamp the end one PFN below the anchor. The allocator never hands out
-> those IOVAs, so nothing is lost. On 64-bit, PFNs never reach ~0UL, so
-> nothing changes there.
 
-Do you have a crash log you could include here?
 
-There is some driver code doing similar things, does that need fixing
-too? (see e.g. ipu7_get_fw_code_region()).
-
-> Fixes: fade1ec055dc ("iommu/dma: Avoid PCI host bridge windows")
-> Fixes: 7c1b058c8b5a ("iommu/dma: Handle IOMMU API reserved regions")
-> Fixes: aadad097cd46 ("iommu/dma: Reserve IOVA for PCIe inaccessible DMA address")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/sashiko-outbox-195658@kernel.org/
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
-> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> Co-developed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-> Signed-off-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-> ---
->  drivers/iommu/dma-iommu.c | 32 ++++++++++++++++++++------------
->  1 file changed, 20 insertions(+), 12 deletions(-)
+On 03/12/2026 10:45, Lorenzo Stoakes (ARM) wrote:
+> The S2 user fault path tops up the MMU memcache (used for page table
+> pre-allocation as the point at which page tables are installed may not
+> allocate) except when:
 > 
-> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
-> index b66e83cfbc5f195a46d286d376068fcc13148611..2ee30df470730fd03b5dc46b46e3eaba2df130d6 100644
-> --- a/drivers/iommu/dma-iommu.c
-> +++ b/drivers/iommu/dma-iommu.c
-> @@ -505,21 +505,34 @@ static int iommu_dma_ranges_sort(void *priv, const struct list_head *a,
->  	return res_a->res->start > res_b->res->start;
->  }
+> * It's a permission fault AND
+> * dirty page logging is disabled AND
+> * pKVM is disabled
+> 
+> At which point it is assumed no page table will be allocated.
+> 
+> However this is not safe - if the mapping size differs from that at which
+> the permission fault was taken, we must install a new mapping, which may
+> require a page table. This can happen when:
+> 
+> * A guest hypervisor replaces a block in its own S2 with a table without
+>   issuing a TLBI (likely due to a bug) - the shadow S2 mapping size is
+>   clamped to that of the guest's S2, so the shadow block has to be
+>   collapsed.
+> 
+> * A guest hypervisor does issue the TLBI, but races with another vCPU
+>   which has already taken a permission fault on the shadow block.
+> 
+> * Nested virtualisation isn't in use at all, but the VMM replaces a THP
+>   with 64K hugetlb pages while a permission fault on it is in flight.
+> 
+> With the memcache empty, kvm_mmu_memory_cache_alloc() hits its
+> guest-triggerable WARN_ON(!nobjs) and falls back to a GFP_ATOMIC allocation
+> under mmu_lock, with a BUG_ON() if that fails.
+> 
+> Therefore, top up the memcache unconditionally. This is cheap, as the top
+> up does nothing if the cache already holds enough objects.
+> 
+> Note that dirty logging had a similar issue, addressed in
+> commit 56fd1fc526e6 ("KVM: arm64: Top up stage-2 memcache for dirty
+> logging faults").
+> 
+> Local testing with dirty logging disabled indicated no performance
+> impact.
+> 
+> kvm_page_table_test was modified to take 65,536 permission faults with
+> dirty logging disabled, and run on an Apple M2 with the kernel under test
+> running as an NV guest. The median time across ~70 runs was 1.059s without
+> this patch and 1.062s with it.
+> 
+> A control stage in the same runs, whose code this patch does not touch,
+> showed a similar level of variation so this is clearly within noise levels.
+> 
+> Fixes: 7d894834a305 ("KVM: arm64: Add usage of stage 2 fault lookup level in user_mem_abort()")
+> Fixes: fd276e71d1e7 ("KVM: arm64: nv: Handle shadow stage 2 page faults")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Reviewed-by: Leonardo Bras <leo.bras@arm.com>
+> ---
+> v2:
+> * Switched to always topping up as per Usama.
+> * Got performance numbers as per Leo.
+> * Tweaked commit message to be more succinct.
+> * Retitled the patch as it is no longer NV-specific.
+> * Added a Fixes tag for the non-NV case, which predates NV support.
+> 
+> v1:
+> https://lore.kernel.org/r/20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org
+> ---
+>  arch/arm64/kvm/mmu.c | 19 +++----------------
+>  1 file changed, 3 insertions(+), 16 deletions(-)
+> 
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index a0d4981ebb99..4ef32bedb327 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -2248,28 +2248,15 @@ static int kvm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
+>  static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
+>  			  struct kvm_s2_fault_result *result)
+>  {
+> -	bool perm_fault = kvm_s2_fault_is_perm(s2fd);
+>  	struct kvm_s2_fault_vma_info s2vi = {};
+>  	enum kvm_pgtable_prot prot;
+>  	void *memcache;
+>  	int ret;
 >  
-> +/*
-> + * IOVA PFNs are unsigned long, and ~0UL is the rbtree anchor. On 32-bit
-> + * with a 64-bit dma_addr_t, iova_pfn() would truncate the range. Compute
-> + * the PFNs in u64 instead, skip a range that starts beyond the PFN space
-> + * and clamp its end below the anchor. Such IOVAs cannot be allocated.
-> + */
-> +static void iova_reserve_range(struct iova_domain *iovad, u64 start, u64 end)
-> +{
-> +	u64 lo = start >> iova_shift(iovad);
-> +	u64 hi = end >> iova_shift(iovad);
-> +
-> +	if (lo < ULONG_MAX)
-> +		reserve_iova(iovad, lo, min(hi, ULONG_MAX - 1));
-> +}
+> -	/*
+> -	 * Permission faults just need to update the existing leaf entry,
+> -	 * and so normally don't require allocations from the memcache. The
+> -	 * only exception to this is when dirty logging is enabled at runtime
+> -	 * and a fault needs to collapse a block entry into a table.
+> -	 * Under pKVM a permission fault can also collapse pages into a block,
+> -	 * which needs a fresh mapping object, and the hypervisor requires the
+> -	 * min-pages memcache even when the install allocates nothing.
+> -	 */
+>  	memcache = get_mmu_memcache(s2fd->vcpu);
+> -	if (!perm_fault || memslot_is_logging(s2fd->memslot) ||
+> -	    is_protected_kvm_enabled()) {
+> -		ret = topup_mmu_memcache(s2fd->mmu, memcache);
+> -		if (ret)
+> -			return ret;
+> -	}
+> +	ret = topup_mmu_memcache(s2fd->mmu, memcache);
+> +	if (ret)
+> +		return ret;
+>  
 
-I appreciate that you're trying to fix an existing issue here, but the
-terminology used in the IOVA code is really confusing to me. iova_pfn()
-shifts a virtual address (the "va" in "iova" to get a pfn, which is
-completely different to how we think about this on the CPU side where
-the pfn is the shifted _physical_ address (e.g. compare with virt_to_pfn()).
-It would be good to remove iova_pfn() altogether, if we can.
+LGTM! Thanks for the fix!
 
-Is there a good reason why IOVAs aren't dma_addr_t instead of unsigned
-long? I suppose it doesn't help that iommu_map() takes an unsigned long,
-so poor old dma-iommu.c gets caught in the middle a bit here.
+Acked-by: Usama Arif <usama.arif@linux.dev>
 
-Anyway, I think what you have here is fine, I just think that we could
-probably do more.
 
-Will
+>  	ret = kvm_s2_fault_pin_pfn(s2fd, &s2vi);
+>  	if (ret == -EHWPOISON) {
+> 
+> ---
+> base-commit: 012e4bc01e339a65dc7c59181b5efb33b171d12c
+> change-id: 20261126-fix-nv-cache-topup-9ab1fd829014
+> 
+> Cheers,
+
