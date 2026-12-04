@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350459;
-	b=NV6YtdaUxq3kew/eTVuaqcBkkw3Vyfb483picg229e6yj08GTFXetx7k8kOxvUIXVhVX
-	 ml+F7s4MhzYJfJsCdlmR9QJuv1/9RX5yXurulis1BICsCKQUsMKhjgGPpTqoe/cs80XPP
-	 8xZlbYI892+iVlnhy2cY/3A/knDcKAWgYqNitWdBZoINJ5u2JSQHoqkbsXlhyTpYj4J22
-	 GsTAFMWa0vSuRacKGuvgHI4Ygzi3lbgFjlcReQPJo+zEg5d48IlSY5ATo9FZTPOvpa3ye
-	 pnvGjv6rlJcrsXuwW7A23M63VtwIo+rKmgJhf+Qw97dy4ECNG46lQqbGhJU3UuZ+D5A==
+	t=1796350575;
+	b=A2+/JMxeDsgbZ4eRLEQKJjDpj5FVyXmAxExxvBY3PHxJkzXYnPch5ortcntS4hPycvG7
+	 cdg/1HpRdS+JqdBPu+uhr3K9GozsERVt4VoxRUaZJcuYE1TxmOp9hfqK52E93N5y62Nip
+	 H/c1U8BDI3Ad5IRcbip0uQShr3Lxeu1FwvA4qQur3U2zdaeiP2E0vLpBlrSq8zD6RN3O2
+	 VOg+JZJV5TdmXe3jn/X5Sk9I3PLAHR9EqzeLr3qb4EssOMSB09X+FmKBSGNjahCA5BfGw
+	 dRohEQ/32Y0ZObu+Nz3kdS3Sue8O8zdCLtKqB3zJkYBjGQFaXJCsravYzyG+AgYz7QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350459;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2MyD+s8pxg38EE3mOvgmtLojnSnij2Gc2ZYBWWkxZ5I=;
-	b=sSBxQtPiy48ESqDGmfhOXyQZItKHb27B0URCsZvBp2LRBMnu+yhJ2+7hD5uzoHaq3WUv
-	 nMnIlqUd4nYv4+00H1HchRMPebMSWdD7gW8n0YZyvRqx9IeeMSoRaU8AP6TRNDmTwE1o7
-	 uKVCKQUs9iZXF1ZVbTEizE60slfTgK1Z+x8FcmVWVNHf49Rw8JEerbG+0sIe4CsFNNSpA
-	 PBJ4BHfWtTIctNXdVjj6NqPn4SCZc3yK4JTNFF5QWpfZvsalVKnBpBxEQ2pRRtP9esr3X
-	 Mc94h+uxFxMbOSKz+6TK31o2ykRP6sxHFHz5ZAxDrylHxVOmjn6nm/sJs12oC/9REPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350575;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=YIATkL3ShxUUxPxmLjaR6c2kkzpuVuSVrkNRgmGQjbg=;
+	b=xJO7Y9A14GTqnMg4iEV+x2kvVtDCJJ6LbNCnYnL/X8ZRsF31gs3pQTaIhacSDVhsgXoF
+	 GISdkK6MoYPsjHzIKU9F6G6BnKmr2qwBowE5y9DZCVx3jsijF06O3wRLPcT6TIsvTniwo
+	 Clq322cOlk6rXVoKD3dRz25h+YbRmKGxYjhnLJvkmCiEHMizu1JnAo+QvhqMqtiwDMpxh
+	 1U5VBOQVsYDKzgQs2YeRBNICOud7TdYiAex0u9FY7+GaTz2gNiLMBAIqBA9uc4tELyCfA
+	 4xvA71GcDcA4lfXre8HMT/mcIYoi4dyrE0OCNr0NH6SRorsCdsMpg8rDoAWFsCPFaQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b="fuh/cgvY";
-	arc=none smtp.remote-ip=203.205.221.221
-Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED0E606A333;
-	Fri,  4 Dec 2026 02:14:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED0E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=fuh/cgvY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1796350449;
-	bh=2MyD+s8pxg38EE3mOvgmtLojnSnij2Gc2ZYBWWkxZ5I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fuh/cgvYt3WRU6za4IlzixuX7jNXiVhohLV9sXGIlSepK77snYwpRAM4/VOBn1Dur
-	 3jjgubgAlqG3NtlPz5fgGXait8CdbUIGAge4C5V0KeHbIT4FQAfMuRTClF/UjM99fu
-	 kEEqOzyQ42iaCBHR7pU1LcHLkL9ua/iSEXfeVXlI=
-Received: from localhost.localdomain ([107.173.101.132])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 3831C655; Fri, 04 Dec 2026 10:14:03 +0800
-X-QQ-mid: xmsmtpt1796350443tipq869h9
-Message-ID: <tencent_244240C50457B73D6BD4DCD9C2269E33A808@qq.com>
-X-QQ-XMAILINFO: Mi+38GKm5OhVyhcLIydVEE/a1JkMYgMYpXSomW5Jqe9+NXtHOJyKugTwSBXxZr
-	 VMOoY2P6EdxMu95xzty5wAIEXMFBfaZL8K2oQTqX7YEQKGHejjbJ6EXGEMg+OH6tiuQks+H9dCy+
-	 VRD00K9iPJb0AEomeEdo4DXV74QQXA7ZL5YfK2/gUYxuOL9ytfAcRdqW9A7sd+GhJJ0H5d4iTtX4
-	 g29CM0bfWI4fiDqeUxECAZCQrYIDCTJRGHhWz/T86295nhnaKIoXbeExaMqTeJA33zjYDO2CBIND
-	 zgdXeaa1HB/0/5O3eHa2aqgclrK5tB3AGege+XqgAh+2CuovpiAaGQ6pyY02Hty1wzmpiT8lJLgW
-	 CYBbIA0KjMm8sdZayePB0EgqVLEONyPpxaMtWf5atDujp1Q6dJvA3Did/C5fjm6WQjvq5gkx0dMx
-	 oAgtMvW5rtlZ+BzvNnAWrdXBaEgaQmO87yTNzSDDfFHx5S1OI97BjhG1QSqXsAqgb8I5pA6xcxIx
-	 OfNs8bF9igXoXQFjHMtMDm5j1fDcjz5ZmWHwyVQnO63iNV2FX6zBsfSkpgzUwCcnuS9mGyNEMUvb
-	 VDqPZwavkc+PR3WzT+ixYzOnrupzv+FU2+71mGd0Q0zSowcrCyJeTgADOHunbdm9wHOSxrg/MloE
-	 vTCXTy+bAJPXwLPc2kw9wUaiDMriZtQx3hViknAKKu8WvZhs2uUGLNJ0DJh98SIQZhpUuuJ/ZzC0
-	 2tsAo/tjQSc03vd8AOI9KP2RjDv5pMsh4XQavUxgNBQC4NkOAX/TV2+zCkp4UItI4N7vTqSGJR9B
-	 aitNCBR85kegnRXQVH1jr33Z+0HPipmEm9VfGpro3XVK7rySmM5YOKjGEdEbeoWzVUG+r4Ge0J/h
-	 ITE1pBO86KSKp+bKHwK+6jvaUitNO0sVeKKDxjdSXfbW5uILjl/SD/Sgwo+apSFYaVLfiaVybIoN
-	 QbC8Nac2paSEoRQoJ8vgWW6Cl7nie79IDFhN4eQ9kr5LsgpYE6J311NpkXw7+8
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: "Ziyou Wang (Lenovo)" <ziyou.dev@foxmail.com>
-To: lukas@wunner.de
-Cc: helgaas@kernel.org,
-	bhelgaas@google.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com,
-	linux-pci@vger.kernel.org,
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1E8AC606A32C;
+	Fri,  4 Dec 2026 02:16:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E8AC606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=YIATkL3ShxUUxPxmLjaR6c2kkzpuVuSVrk
+	NRgmGQjbg=; b=qFKcM0ERtS2nhRzF3YENHSW33HVoXiHkI+zVhEcz73ruoUH+IF
+	QXKqKeQWLXeh7kvQGAtJgyvc5JtLOSjpZMnutfLZpDa0GX3Bf+C9PyHOQV8co1b0
+	U46iSnSeY8W59bp10DrKFm9DS3DWwIpCoFJ14C7RGT0Alznh6lDneXD2E=
+Received: from q.localdomain (unknown [113.200.174.40])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkDmCwJWIhJrLN+IAg--.23001S2;
+	Fri, 04 Dec 2026 10:15:58 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Bart Van Assche <bvanassche@acm.org>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	linux-scsi@vger.kernel.org,
+	Ming Lei <tom.leiming@gmail.com>,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] PCI/DPC: Increase recovery timeout to 60 seconds
-Date: Fri,  4 Dec 2026 10:14:02 +0800
-X-OQ-MSGID: <20261204021402.2360805-1-ziyou.dev@foxmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <tencent_BA4D887B4358C473171507488D60E3F66205@qq.com>
-References: <tencent_BA4D887B4358C473171507488D60E3F66205@qq.com>
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH v2] scsi: core: Free the tag set after unregistering shost_dev
+Date: Fri,  4 Dec 2026 10:15:49 +0800
+Message-Id: <20261204021549.30623-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <9388782a-ac9b-48ab-ae76-095e4cb888cc@acm.org>
+References: <20261202120443.15341-1-23159100078@stu.xidian.edu.cn> <b47251c7-dcc1-41c4-81b0-db03f5e2fcc1@acm.org> <20261203024144.22289-1-23159100078@stu.xidian.edu.cn> <9388782a-ac9b-48ab-ae76-095e4cb888cc@acm.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,16 +65,84 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkDmCwJWIhJrLN+IAg--.23001S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxXw1xGry5Ww1kZr18XFykuFg_yoW5GrWUpF
+	s3Wa4SkrWDJr47KwsxJFW7JFyF9an5JrWFga4xGw13Zrn5JrWFy34q9a4jqFy5tFW09F4U
+	XF4DK3W7uayDArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Cb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr4
+	1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK
+	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
+	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAv
+	wI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14
+	v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j8eOJUUUUU=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQURCWsRhdpJfAAAsM
 
-Hi Bjorn, Lukas,
+scsi_remove_host() can free the tag set while host_busy is still
+readable through sysfs. show_host_busy() walks the tag set and can
+access the tag pointer array concurrently with its release.
 
-Gentle ping on this patch.  It's been two weeks since I replied to
-Lukas' question about the ACS Violation in the log.  Happy to provide
-more details or rework the patch if needed.
+Drop the host's tag-set reference after unregistering the host
+devices. Unregistering shost_dev removes host_busy and waits for
+active callbacks, so the tag set remains valid throughout each read.
+Keep the completion wait in scsi_remove_host() so that low-level
+drivers can release resources used by .exit_cmd_priv() after it returns.
 
-This fixes a DPC recovery failure on devices that need a few seconds
-to become config-ready again, and is marked for stable.
+Fixes: 8fe4ce5836e9 ("scsi: core: Fix a use-after-free")
+Cc: stable@vger.kernel.org
+Suggested-by: Bart Van Assche <bvanassche@acm.org>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+Changes in v2:
+- Move tag-set teardown after host device removal, as proposed by Bart.
+- Keep host_busy unchanged.
 
-Thanks,
-Ziyou
+ drivers/scsi/hosts.c | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/scsi/hosts.c b/drivers/scsi/hosts.c
+index e8361ba655..20e92fb1b1 100644
+--- a/drivers/scsi/hosts.c
++++ b/drivers/scsi/hosts.c
+@@ -184,15 +184,6 @@ void scsi_remove_host(struct Scsi_Host *shost)
+ 	scsi_proc_host_rm(shost);
+ 	scsi_proc_hostdir_rm(shost->hostt);
+ 
+-	/*
+-	 * New SCSI devices cannot be attached anymore because of the SCSI host
+-	 * state so drop the tag set refcnt. Wait until the tag set refcnt drops
+-	 * to zero because .exit_cmd_priv implementations may need the host
+-	 * pointer.
+-	 */
+-	kref_put(&shost->tagset_refcnt, scsi_mq_free_tags);
+-	wait_for_completion(&shost->tagset_freed);
+-
+ 	spin_lock_irqsave(&shost->host_lock, flags);
+ 	if (scsi_host_set_state(shost, SHOST_DEL))
+ 		BUG_ON(scsi_host_set_state(shost, SHOST_DEL_RECOVERY));
+@@ -201,6 +192,14 @@ void scsi_remove_host(struct Scsi_Host *shost)
+ 	transport_unregister_device(&shost->shost_gendev);
+ 	device_unregister(&shost->shost_dev);
+ 	device_del(&shost->shost_gendev);
++
++	/*
++	 * Keep the tag set alive until the host sysfs callbacks have drained.
++	 * Wait for tag set teardown before returning, since .exit_cmd_priv()
++	 * implementations may still need host resources.
++	 */
++	kref_put(&shost->tagset_refcnt, scsi_mq_free_tags);
++	wait_for_completion(&shost->tagset_freed);
+ }
+ EXPORT_SYMBOL(scsi_remove_host);
+ 
 
