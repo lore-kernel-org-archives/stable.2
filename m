@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796387253;
-	b=i2WdVeiaEw6ZB4Dus/CiQ5eb+xQjFhfTA3yzTO1VGx5wQYNyHUryvDrkZ7W83RIv9fiK
-	 w6jCQHyMivOQ0MV2ClV8X07OIGfwd8hBkDSy6XOoLEG+MogjiTgJyE4Hw3XG3v9Xq8R8O
-	 /LNUdqDhg5SsxoHpFjjEyrfUIs2G+9nud4yfy+3xbwp8NjRYt1WitI/b+YqpIHXvJRHTY
-	 ZoKKo+XaaKZSpvJfQbSXYMAJktaCSOtVclY4mO5xEOo3QYn59KLaMtKaUBYx824D0TebO
-	 Tq2XYcAh/xRteuq5BsfFcFFU4irs5P8vQQ1WvIyYJVog5ecF6uOtBBS69wB4UPttH8A==
+	b=HiHLiPGFVm0aGoPd3RYVdOUf1hrS88aB8vEsJ6eqc8EfbuiwzH9aHJiIIb8LiiZlWpwH
+	 6zfwjgzG98oeRrSPAER1QNmWyvsGNXuVw0VSA2FZ77evpgBNYwOgQKbisgppfOSkj81gc
+	 88LsXStk/Qz6/HRE2HJvjMjSZ5fn0law5Un2lhrQF+wtCay9NJB5AfX4CRzZe7H0cwLxx
+	 QH7z38eEE+0A8TgLosZxd+K1lwJEwm85t4onJ0QAob/crkXk2IgXTiHTwrmxVExVMn1X6
+	 v59AITv3dCUN04JMEFVUBsink3mD6fw3qE8RLueqQhy1oI+rx5aGiUrATIfknGpEL+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796387253;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=juC680n92nr41mbJW6J4td2zvBh1K7p2AoP+83cHh84=;
-	b=tt6aGfpEGA/M40yiSf+XgE8OdacN5b7fgtaaW8VFW0EDxcyjVkees4pbLap8H84xbWAD
-	 fHBd/80N7pdCjQolE3v9uuSumRp6ovWtWJv/lCarrtgXVD7kF3aGap0q6bI5NXoAEq3U4
-	 GjTBquraJYUzj+ILJl/gx0+HCLlyf4CF7bo8ukwih5kUl8raxzrE3ESwq4vlM43b/D+CI
-	 dzAz+Zn9vgkipzrtfOELAycAqryo2VNbOj6XnbITs63vgL8oyVsG7yGQ0eEmiyK76sIKC
-	 1edGUcoluYKpsUX5JGD8vqCGhF/0EcKJvhrVWnnT4gYAru7bqrZmqsXhNrn/M2xMNeA==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bwU/U0NWP7p5e9DThnNK/OnpMYR+iOJIReRj4h1J7Nw=;
+	b=nETm2cE5Y3fOv9gVOdmB6xHG19Zk6nPBOUm2lJV0yj36MsGrGjlRi13EqxsJxoVr++Dk
+	 ISHZ39FwnZUkvHYWTo8v1/ZtxWQl/YKchOWOYM9+ymFvsUTWW5msL+KQJuFK9qaUw3kym
+	 f4wfZ00jFg1JvrXfhhEEuNGo7c3eFslCoW4ken0hlgXEfYsmc39HKgGmLZohe30bBSSpi
+	 hIDCkgenXhkSgrp9C7/Cvk1aZnxhtF55S5lPQjiMOzMk9+dwRKBNcQFgeVzzoXdAKSESf
+	 SvLAbzc0/G4wtSApSUxqox/twVZGZjdBqVCY3q90QkDSMHJsxocyrPXesESMogbrN3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=myOyukQs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GdUoCFdH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03CB606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:27:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F65D606A32D;
+	Fri,  4 Dec 2026 12:27:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=myOyukQs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E6D21F000C2;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GdUoCFdH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888BD1F000CE;
 	Fri,  4 Dec 2026 12:27:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387252;
-	bh=juC680n92nr41mbJW6J4td2zvBh1K7p2AoP+83cHh84=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796387253;
+	bh=bwU/U0NWP7p5e9DThnNK/OnpMYR+iOJIReRj4h1J7Nw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=myOyukQsF+ipN4CTcHz1y3lK+nl/ggIXd/SiQLiOQ9Hd0NfXVtAyzBsCtE7IEAYyF
-	 srT2ccNz+ni5KWH5aQCR+x5DFV112B+xqVnd2MFxw1XkOUw8sCA0ogbFq5IGgYriYi
-	 u1tQgaH9miX3uC8wbiltGVG11IAoz+qBUB1lDIib36SJJOEA8fMfTXerRwDGeUM9H9
-	 K4CcbHuNKTyUEFIVf26ktWmBgZg0BRTnwg17Y6RfVuY1lfpM3+S5FFfK4Oy+drSWUa
-	 1CHAmGA+OAL1El7ESuUXzyzLa0V85F6sWZ49mhoxAaESXDIvXABqaNw8vgN2cxv81h
-	 IJKxbd2UstawQ==
-From: Sasha Levin <sashal@kernel.org>
+	b=GdUoCFdH0AEAWh/2ukrYT0UozNcjzLFOMa7u6/EwwN81gICFrs5OxBQooWxCJoCjV
+	 ssNwv+t8v43NnrI2s0//glPr7jcA4UQ4RmV6Ns0My/3DqiciZS/KZeRekBrG7Cb8bz
+	 kcmrpxHqSLuQdxZnOw/QqFmhC6FaY1mGGKkokvUQ=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.com>,
-	Steve French <stfrench@microsoft.com>,
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Avi Weiss <thnkslprpt@gmail.com>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 1/2] smb: client: optimize referral walk on failed link targets
-Date: Fri,  4 Dec 2026 07:27:29 -0500
-Message-ID: <20261204122650.3025946-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120224-sensuous-enunciate-2483@gregkh>
-References: <2026120224-sensuous-enunciate-2483@gregkh>
+Subject: [PATCH 6.1 0167/1059] NFS: restore directory index when resuming readdir
+Date: Fri,  4 Dec 2026 18:54:58 +0900
+Message-ID: <20261204100648.561318915@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,289 +64,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Paulo Alcantara <pc@manguebit.com>
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 5433c629e8d4eee77233a2bc88075886dc6e37ef ]
+------------------
 
-If a link referral request sent to root server was successful but
-client failed to connect to all link targets, there is no need to
-retry same link referral on a different root server.  Set an end
-marker for the DFS root referral so the client will not attempt to
-re-send link referrals to different root servers on failures.
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-Signed-off-by: Paulo Alcantara (Red Hat) <pc@manguebit.com>
-Signed-off-by: Steve French <stfrench@microsoft.com>
-Stable-dep-of: 3a191eec3627 ("smb: client: convert path_consumed to mount charset units")
+[ Upstream commit 89b91409b2342e7629b1271eba315a0f06495247 ]
+
+nfs_readdir() restores the cached folio index and cookie when
+resuming directory iteration, but leaves current_index at zero.
+In 32-bit index mode, nfs_readdir_search_for_cookie() then
+reports a folio-relative offset instead of the absolute entry
+position.
+
+Restore current_index from the saved logical folio index before
+searching the cache.
+
+This solution relies on the current behavior of
+nfs_readdir_seek_next_array(), where folio_index advances by
+one and current_index advances by nfs_readdir_array_maxentries()
+for each full, nonterminal folio.
+
+Fixes: f648022faa68e ("NFS: Convert readdir page cache to use a cookie based index")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/dfs.c | 69 +++++++++++++++++----------------------------
- fs/smb/client/dfs.h | 44 ++++++++++++++++++++---------
- 2 files changed, 56 insertions(+), 57 deletions(-)
+ fs/nfs/dir.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/fs/smb/client/dfs.c b/fs/smb/client/dfs.c
-index 9526fdd9a5707..06d9cac3c686e 100644
---- a/fs/smb/client/dfs.c
-+++ b/fs/smb/client/dfs.c
-@@ -95,15 +95,16 @@ static inline int parse_dfs_target(struct smb3_fs_context *ctx,
- 	return rc;
- }
- 
--static int setup_dfs_ref(struct cifs_mount_ctx *mnt_ctx,
--			 struct dfs_info3_param *tgt,
--			 struct dfs_ref_walk *rw)
-+static int setup_dfs_ref(struct dfs_info3_param *tgt, struct dfs_ref_walk *rw)
- {
--	struct smb3_fs_context *ctx = mnt_ctx->fs_ctx;
--	struct cifs_sb_info *cifs_sb = mnt_ctx->cifs_sb;
-+	struct cifs_sb_info *cifs_sb = rw->mnt_ctx->cifs_sb;
-+	struct smb3_fs_context *ctx = rw->mnt_ctx->fs_ctx;
- 	char *ref_path, *full_path;
- 	int rc;
- 
-+	set_root_smb_session(rw->mnt_ctx);
-+	ref_walk_ses(rw) = ctx->dfs_root_ses;
-+
- 	full_path = smb3_fs_context_fullpath(ctx, CIFS_DIR_SEP(cifs_sb));
- 	if (IS_ERR(full_path))
- 		return PTR_ERR(full_path);
-@@ -120,35 +121,22 @@ static int setup_dfs_ref(struct cifs_mount_ctx *mnt_ctx,
- 	}
- 	ref_walk_path(rw) = ref_path;
- 	ref_walk_fpath(rw) = full_path;
--	ref_walk_ses(rw) = ctx->dfs_root_ses;
--	return 0;
-+
-+	return dfs_get_referral(rw->mnt_ctx,
-+				ref_walk_path(rw) + 1,
-+				ref_walk_tl(rw));
- }
- 
--static int __dfs_referral_walk(struct cifs_mount_ctx *mnt_ctx,
--			       struct dfs_ref_walk *rw)
-+static int __dfs_referral_walk(struct dfs_ref_walk *rw)
- {
--	struct smb3_fs_context *ctx = mnt_ctx->fs_ctx;
-+	struct smb3_fs_context *ctx = rw->mnt_ctx->fs_ctx;
-+	struct cifs_mount_ctx *mnt_ctx = rw->mnt_ctx;
- 	struct dfs_info3_param tgt = {};
- 	int rc = -ENOENT;
- 
- again:
- 	do {
- 		ctx->dfs_root_ses = ref_walk_ses(rw);
--		if (ref_walk_empty(rw)) {
--			rc = dfs_get_referral(mnt_ctx, ref_walk_path(rw) + 1,
--					      NULL, ref_walk_tl(rw));
--			if (rc) {
--				rc = cifs_mount_get_tcon(mnt_ctx);
--				if (!rc)
--					rc = cifs_is_path_remote(mnt_ctx);
--				continue;
--			}
--			if (!ref_walk_num_tgts(rw)) {
--				rc = -ENOENT;
--				continue;
--			}
--		}
--
- 		while (ref_walk_next_tgt(rw)) {
- 			rc = parse_dfs_target(ctx, rw, &tgt);
- 			if (rc)
-@@ -159,32 +147,29 @@ static int __dfs_referral_walk(struct cifs_mount_ctx *mnt_ctx,
- 			if (rc)
- 				continue;
- 
--			ref_walk_set_tgt_hint(rw);
- 			if (tgt.flags & DFSREF_STORAGE_SERVER) {
- 				rc = cifs_mount_get_tcon(mnt_ctx);
- 				if (!rc)
- 					rc = cifs_is_path_remote(mnt_ctx);
--				if (!rc)
-+				if (!rc) {
-+					ref_walk_set_tgt_hint(rw);
- 					break;
-+				}
- 				if (rc != -EREMOTE)
- 					continue;
- 			}
- 
--			set_root_smb_session(mnt_ctx);
- 			rc = ref_walk_advance(rw);
- 			if (!rc) {
--				rc = setup_dfs_ref(mnt_ctx, &tgt, rw);
--				if (!rc) {
--					rc = -EREMOTE;
--					goto again;
--				}
-+				rc = setup_dfs_ref(&tgt, rw);
-+				if (rc)
-+					break;
-+				ref_walk_mark_end(rw);
-+				goto again;
- 			}
--			if (rc != -ELOOP)
--				goto out;
- 		}
- 	} while (rc && ref_walk_descend(rw));
- 
--out:
- 	free_dfs_info_param(&tgt);
- 	return rc;
- }
-@@ -201,10 +186,10 @@ static int dfs_referral_walk(struct cifs_mount_ctx *mnt_ctx,
- 		return rc;
- 	}
- 
--	ref_walk_init(*rw);
--	rc = setup_dfs_ref(mnt_ctx, NULL, *rw);
-+	ref_walk_init(*rw, mnt_ctx);
-+	rc = setup_dfs_ref(NULL, *rw);
- 	if (!rc)
--		rc = __dfs_referral_walk(mnt_ctx, *rw);
-+		rc = __dfs_referral_walk(*rw);
- 	return rc;
- }
- 
-@@ -294,7 +279,7 @@ int dfs_mount_share(struct cifs_mount_ctx *mnt_ctx)
- 	 * to respond with PATH_NOT_COVERED to requests that include the prefix.
- 	 */
- 	if (!nodfs) {
--		rc = dfs_get_referral(mnt_ctx, ctx->UNC + 1, NULL, NULL);
-+		rc = dfs_get_referral(mnt_ctx, ctx->UNC + 1, NULL);
- 		if (rc) {
- 			cifs_dbg(FYI, "%s: no dfs referral for %s: %d\n",
- 				 __func__, ctx->UNC + 1, rc);
-@@ -314,10 +299,8 @@ int dfs_mount_share(struct cifs_mount_ctx *mnt_ctx)
- 		cifs_mount_put_conns(mnt_ctx);
- 		rc = get_session(mnt_ctx, NULL);
- 	}
--	if (!rc) {
--		set_root_smb_session(mnt_ctx);
-+	if (!rc)
- 		rc = __dfs_mount_share(mnt_ctx);
--	}
- 	return rc;
- }
- 
-diff --git a/fs/smb/client/dfs.h b/fs/smb/client/dfs.h
-index 1aa2bc65b3bc2..ed4cd7cf1ec64 100644
---- a/fs/smb/client/dfs.h
-+++ b/fs/smb/client/dfs.h
-@@ -12,6 +12,7 @@
- #include "dfs_cache.h"
- #include "cifs_unicode.h"
- #include <linux/namei.h>
-+#include <linux/errno.h>
- 
- #define DFS_INTERLINK(v) \
- 	(((v) & DFSREF_REFERRAL_SERVER) && !((v) & DFSREF_STORAGE_SERVER))
-@@ -25,8 +26,9 @@ struct dfs_ref {
- };
- 
- struct dfs_ref_walk {
--	struct dfs_ref *ref;
--	struct dfs_ref refs[MAX_NESTED_LINKS];
-+	struct cifs_mount_ctx	*mnt_ctx;
-+	struct dfs_ref		*ref;
-+	struct dfs_ref		refs[MAX_NESTED_LINKS];
- };
- 
- #define ref_walk_start(w)	((w)->refs)
-@@ -35,7 +37,6 @@ struct dfs_ref_walk {
- #define ref_walk_descend(w)	(--ref_walk_cur(w) >= ref_walk_start(w))
- 
- #define ref_walk_tit(w)	(ref_walk_cur(w)->tit)
--#define ref_walk_empty(w)	(!ref_walk_tit(w))
- #define ref_walk_path(w)	(ref_walk_cur(w)->path)
- #define ref_walk_fpath(w)	(ref_walk_cur(w)->full_path)
- #define ref_walk_tl(w)		(&ref_walk_cur(w)->tl)
-@@ -51,9 +52,11 @@ static inline struct dfs_ref_walk *ref_walk_alloc(void)
- 	return rw;
- }
- 
--static inline void ref_walk_init(struct dfs_ref_walk *rw)
-+static inline void ref_walk_init(struct dfs_ref_walk *rw,
-+				 struct cifs_mount_ctx *mnt_ctx)
- {
- 	memset(rw, 0, sizeof(*rw));
-+	rw->mnt_ctx = mnt_ctx;
- 	ref_walk_cur(rw) = ref_walk_start(rw);
- }
- 
-@@ -93,15 +96,23 @@ static inline int ref_walk_advance(struct dfs_ref_walk *rw)
- static inline struct dfs_cache_tgt_iterator *
- ref_walk_next_tgt(struct dfs_ref_walk *rw)
- {
--	struct dfs_cache_tgt_iterator *tit;
- 	struct dfs_ref *ref = ref_walk_cur(rw);
-+	struct dfs_cache_tgt_iterator *tit;
-+
-+	if (IS_ERR(ref->tit))
-+		return NULL;
- 
- 	if (!ref->tit)
- 		tit = dfs_cache_get_tgt_iterator(&ref->tl);
- 	else
- 		tit = dfs_cache_get_next_tgt(&ref->tl, ref->tit);
-+
-+	if (!tit) {
-+		ref->tit = ERR_PTR(-ENOENT);
-+		return NULL;
-+	}
- 	ref->tit = tit;
--	return tit;
-+	return ref->tit;
- }
- 
- static inline int ref_walk_get_tgt(struct dfs_ref_walk *rw,
-@@ -112,11 +123,6 @@ static inline int ref_walk_get_tgt(struct dfs_ref_walk *rw,
- 					  ref_walk_tit(rw), tgt);
- }
- 
--static inline int ref_walk_num_tgts(struct dfs_ref_walk *rw)
--{
--	return dfs_cache_get_nr_tgts(ref_walk_tl(rw));
--}
--
- static inline void ref_walk_set_tgt_hint(struct dfs_ref_walk *rw)
- {
- 	dfs_cache_noreq_update_tgthint(ref_walk_path(rw) + 1,
-@@ -136,6 +142,15 @@ static inline void ref_walk_set_tcon(struct dfs_ref_walk *rw,
- 	}
- }
- 
-+static inline void ref_walk_mark_end(struct dfs_ref_walk *rw)
-+{
-+	struct dfs_ref *ref = ref_walk_cur(rw) - 1;
-+
-+	WARN_ON_ONCE(ref < ref_walk_start(rw));
-+	dfs_cache_noreq_update_tgthint(ref->path + 1, ref->tit);
-+	ref->tit = ERR_PTR(-ENOENT); /* end marker */
-+}
-+
- int dfs_parse_target_referral(const char *full_path, const struct dfs_info3_param *ref,
- 			      struct smb3_fs_context *ctx);
- int dfs_mount_share(struct cifs_mount_ctx *mnt_ctx);
-@@ -145,15 +160,16 @@ static inline char *dfs_get_path(struct cifs_sb_info *cifs_sb, const char *path)
- 	return dfs_cache_canonical_path(path, cifs_sb->local_nls, cifs_remap(cifs_sb));
- }
- 
--static inline int dfs_get_referral(struct cifs_mount_ctx *mnt_ctx, const char *path,
--				   struct dfs_info3_param *ref, struct dfs_cache_tgt_list *tl)
-+static inline int dfs_get_referral(struct cifs_mount_ctx *mnt_ctx,
-+				   const char *path,
-+				   struct dfs_cache_tgt_list *tl)
- {
- 	struct smb3_fs_context *ctx = mnt_ctx->fs_ctx;
- 	struct cifs_sb_info *cifs_sb = mnt_ctx->cifs_sb;
- 	struct cifs_ses *rses = ctx->dfs_root_ses ?: mnt_ctx->ses;
- 
- 	return dfs_cache_find(mnt_ctx->xid, rses, cifs_sb->local_nls,
--			      cifs_remap(cifs_sb), path, ref, tl);
-+			      cifs_remap(cifs_sb), path, NULL, tl);
- }
- 
- /*
+diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
+index 8b6215e88515f..82175862356cc 100644
+--- a/fs/nfs/dir.c
++++ b/fs/nfs/dir.c
+@@ -1242,6 +1242,8 @@ static int nfs_readdir(struct file *file, struct dir_context *ctx)
+ 	spin_lock(&file->f_lock);
+ 	desc->dir_cookie = dir_ctx->dir_cookie;
+ 	desc->folio_index = dir_ctx->page_index;
++	desc->current_index = (loff_t)desc->folio_index *
++			      nfs_readdir_array_maxentries();
+ 	desc->last_cookie = dir_ctx->last_cookie;
+ 	desc->attr_gencount = dir_ctx->attr_gencount;
+ 	desc->eof = dir_ctx->eof;
 -- 
 2.53.0
+
+
 
