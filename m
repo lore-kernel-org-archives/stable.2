@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796359590;
-	b=LuLX4F2kbIqyaXgDeHcadugbTsstsUxV9opBUgfsw4rOg3Nhl2J5RmU6ajFWT29xVunl
-	 bGB1Ln6VTfZPM+j6LgraFKEc8+E0TYu+iTRcxbNI7nNstECwMIo398REaYJbOIx8zucaa
-	 cgL2tHVFUBYzTFQvhEkiB9EsAQ58N04mRP9XhcNQOdTCIgZuU2saMSMR8osHnDrNAp5fM
-	 OkWsz8L5PqEdrDu66TQkkGIgNHC+HWhUwlPQ8zOTvblDDGuimJZHLmdcudegfQMHykvej
-	 4nt2jtF8IPP1cmx29/iiPQp2H7acmfgLQAxNNGMf9uLQn6S1vG+icn9wWcSBHMvzb9Q==
+	t=1796359595;
+	b=LWNfeBXhUggkgjsNzToKNgk1HJNq6g6yywYu1lU77pfegWplaDMBVGltPKt/ewRrmoz9
+	 Or10SqVm8fIl48KWTrgFCeYUAmg7SKGVNUGCga5lMxLo7eExM98kVav5RD2dtUyFwqa08
+	 mq1DM2t6A14zr9do5Q5c6yzwzCIYmuz4fXDyBAfnip+eME4JI1w9ry0WrJvikDlaiexBe
+	 s52pMciD08TEJXWQQDd4yD7PRa7a001Y1vCbA9v5dqQf9618PTRV1Dn6Qk2g04OzandHa
+	 jKaI1DXIMjytqkrYaEbvRwT8/cuQ+4BMS3Hwp8j0SO86XpRE1ajZGZdZz2LREInaWgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359595;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kNkQSwJy8xhbL9tHtXZKXZ77/rNmptwgBmy/sJ+MUYE=;
-	b=hDFtYXYRJvaI96LcGscEpejr6/6R+KPqlkXsTk74oMcBc+QTADZEDkLChHdH49L2mZ07
-	 VFuHjZyvkw19oIzblYgzT4ImQrITvqiyO4PmsnIi8aiL4EJq4bcqYC8KRbZHKpWYtgGFK
-	 O58ICp1Rmfv6WJaYPK/daGo9hYzJCcezQ3nptZt/EQd8PLVlHQ7vj2MZY5YUFpZHamycq
-	 3CaMAskfE9aXdykyZtAw7CtCIE8Tq47ZAk5q6eOPYMSg4GqIFrCUL6vgizONVl4zs2SiX
-	 LHuP9s3s0ZcmGH8BTGLA+zu+313cuGZ6RpDjPaVImftb8phjjc0DU42uzgSb0xF0O8g==
+	bh=oDMz8Syo0lOJD4DCCQV2WjujJybf9VNhcK/z3pdMBZE=;
+	b=2fgZocFIx7A9W7ZTmN8TO0jyws0Rpogagt07tD0LMUpOrCmClZjt7CcIrbDEJdJssoTW
+	 HAS8vlJyplZM6Q+8m0ECY5I+xf5lA2NR80r/PoS6rVwOMaNsBiuBg+oU0Z4slD7bHXW0z
+	 pBjfzNLDcvFhMBDtzvGQCqUSRhTSmX718Sg/0eHL3EOuFGmp3G60W9CpqIIcxeCl/RfTW
+	 q21ps5fF4Uphz+vpvnwg/CWTyozMbaG7QQKoNH94theOpsA4/ErWrHYGRAp7R7KezrjST
+	 RxKe6MDn5DUQ0py4+RTKWqBlsAO2BYv1EmZtg2nShzshZjL/Nq4p+ZAfoXPkBp0g5Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rk6kVNfF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SW13dk46;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14275606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:46:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8530A606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 04:46:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rk6kVNfF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1216F1F000CE;
-	Fri,  4 Dec 2026 04:46:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SW13dk46
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EC031F000C2;
+	Fri,  4 Dec 2026 04:46:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796359589;
-	bh=kNkQSwJy8xhbL9tHtXZKXZ77/rNmptwgBmy/sJ+MUYE=;
+	s=k20260515; t=1796359595;
+	bh=oDMz8Syo0lOJD4DCCQV2WjujJybf9VNhcK/z3pdMBZE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rk6kVNfFzlnPuYqPim1IufgZTo4kyFLsOoj+8QNcs8+AEzC6Du5SVjPC0LMbnPBlN
-	 vOEa14D9n30q54jgDeT6Fgv7Y3KywizNGrJ4tDgdBvZDXQ2a+22YEouCiuKBFGHIl2
-	 VFSKQfybx819v7MgVlHs2PcxOstQrKZ8pn5JGhhyo2iVuG8XkNAnB4EwUszxVrGTaW
-	 450u4HZQwJ/k4qx6dBedL212RLHH4uYnZeeTX+vsRDXYKNFK8zRTLSE5WMcEbz9LnK
-	 vjomWOJxQllv9SZZSm2/U/4YTnf/R6RmiKLeQzgqdbqijqJMxrESKftMgx69jMgpfn
-	 NbIBlepFWp2uw==
+	b=SW13dk46TE9U0+EilJmd8O89pD7oiAmiaAI9toN9NSYBclE+koYqHXluMtgO5IQVy
+	 vNcQ3I7RrHcI751AN/SazkTWK6X3SFw33cfaJb6l0eHo1MBkzwphxv9NgeHYFayQfH
+	 4XZAQAtexnTewXDLDCMGsBIjGVynrjw59ale+70g3eX3FdQR1gioP/jZWTI6R0DMAD
+	 JIF275cL9CH6u57JPY95Y1dcRnobhchdhYdAWv7PkNGLVIX/ywRdZpqIVo8ia6Efhz
+	 2hYnzGPiijxXHX5sCxvocTl1nyzjgMWdipaerycu+z7pRJ/R5Aw7KocdHfxRN+xkpm
+	 1wTCV6iZzYCeA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
-	Paul Walmsley <pjw@kernel.org>,
+Cc: Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] riscv: mm: reserve the DTB before scanning reserved memory
-Date: Thu,  3 Dec 2026 23:46:27 -0500
-Message-ID: <20261204044613.2661166-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] selinux: check MAP_SHARED_VALIDATE mappings as shared
+Date: Thu,  3 Dec 2026 23:46:33 -0500
+Message-ID: <20261204044609.2656503-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120231-unelected-earache-f97e@gregkh>
-References: <2026120231-unelected-earache-f97e@gregkh>
+In-Reply-To: <2026120258-blog-astrology-e2ad@gregkh>
+References: <2026120258-blog-astrology-e2ad@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,63 +61,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Marek Szyprowski <m.szyprowski@samsung.com>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
 
-[ Upstream commit fc91dacd0c2b4f9ca7e0ce30016f5aee6256cba5 ]
+[ Upstream commit beb0ae6bcd7505e2e61babe5d98a8dd3b3f03c7f ]
 
-early_init_fdt_scan_reserved_mem() allocates memory from memblock while
-it scans /reserved-memory: the reserved_mem array, and the regions that
-are placed dynamically by size. On RISC-V the DTB was only reserved
-after that scan, so memblock could hand out the memory the DTB occupies
-while the DTB was still being parsed.
+selinux_mmap_file() only recognizes MAP_SHARED as a shared mapping,
+but MAP_SHARED_VALIDATE is also a shared mapping type. The mmap flags
+reach this hook before the mm code processes the mapping type.
 
-Reserve the DTB before the scan, so that memblock never allocates from
-it.
+Consequently, a writable MAP_SHARED_VALIDATE mapping was failing to
+check the file write permission at mmap time, and a writable
+executable file mapping was wrongly checking process execmem
+permission as if it were private.
 
-Fixes: ef69d2559fe9 ("riscv: Move early dtb mapping into the fixmap region")
-Closes: https://lore.kernel.org/all/b71ac175-fba5-4f61-bbdb-0b98dec9ccee@samsung.com/
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Link: https://patch.msgid.link/20261104104604.3370384-1-m.szyprowski@samsung.com
 Cc: stable@vger.kernel.org
-Signed-off-by: Paul Walmsley <pjw@kernel.org>
-[ sashal: Moved the early_init_fdt_scan_reserved_mem() call to follow the DTB memblock_reserve() and sit before dma_contiguous_reserve(), because the surrounding context in setup_bootmem() differs. ]
+Link: https://github.com/SELinuxProject/selinux-kernel/issues/78
+Fixes: 1c9725974074 ("mm: introduce MAP_SHARED_VALIDATE, a mechanism to safely define new mmap flags")
+Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
+[ sashal: Replaced the upstream selinux_mmap_file_common() edit with an inline change in selinux_mmap_file(), adding a map_type local and passing it to file_map_prot_check(), since the refactor is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/riscv/mm/init.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ security/selinux/hooks.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/arch/riscv/mm/init.c b/arch/riscv/mm/init.c
-index d6cfa7de010a0..92f04404932a7 100644
---- a/arch/riscv/mm/init.c
-+++ b/arch/riscv/mm/init.c
-@@ -251,13 +251,6 @@ static void __init setup_bootmem(void)
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 299d7721ca9f7..6775c8e1279ab 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -3810,6 +3810,7 @@ static int selinux_mmap_addr(unsigned long addr)
+ static int selinux_mmap_file(struct file *file, unsigned long reqprot,
+ 			     unsigned long prot, unsigned long flags)
+ {
++	const unsigned long map_type = (flags & MAP_TYPE);
+ 	struct common_audit_data ad;
+ 	int rc;
  
- 	reserve_initrd_mem();
+@@ -3826,7 +3827,8 @@ static int selinux_mmap_file(struct file *file, unsigned long reqprot,
+ 		prot = reqprot;
  
--	/*
--	 * No allocation should be done before reserving the memory as defined
--	 * in the device tree, otherwise the allocation could end up in a
--	 * reserved region.
--	 */
--	early_init_fdt_scan_reserved_mem();
--
- 	/*
- 	 * If DTB is built in, no need to reserve its memblock.
- 	 * Otherwise, do reserve it but avoid using
-@@ -267,6 +260,13 @@ static void __init setup_bootmem(void)
- 	if (!IS_ENABLED(CONFIG_BUILTIN_DTB))
- 		memblock_reserve(dtb_early_pa, fdt_totalsize(dtb_early_va));
+ 	return file_map_prot_check(file, prot,
+-				   (flags & MAP_TYPE) == MAP_SHARED);
++				   (map_type == MAP_SHARED ||
++				    map_type == MAP_SHARED_VALIDATE));
+ }
  
-+	/*
-+	 * No allocation should be done before reserving the memory as defined
-+	 * in the device tree, otherwise the allocation could end up in a
-+	 * reserved region.
-+	 */
-+	early_init_fdt_scan_reserved_mem();
-+
- 	dma_contiguous_reserve(dma32_phys_limit);
- 	if (IS_ENABLED(CONFIG_64BIT))
- 		hugetlb_cma_reserve(PUD_SHIFT - PAGE_SHIFT);
+ static int selinux_file_mprotect(struct vm_area_struct *vma,
 -- 
 2.53.0
 
