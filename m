@@ -1,81 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796641585;
-	b=spxfsBGQOAd8EPjWkFbwp7f/QNSo2/K+dcjLR3Trtf7OxvXeJkeDidb1luemUWpv6J3W
-	 K6V6ml0+o8Rn5p/UBVuu1I1NgcxtniuDP7DFd6OhNhGt1c1yCqBpUQ9fTDfLfVQJ7S+cb
-	 P7n727rBsZ+H8g+gTjmJMP0/V861zz4WlGPIsUfS1jrDJeCKcdiyY37hToJwGCQdeXhde
-	 Dw8J5EQ/cUvH90VQo9WbSuAqpT5ME0KsgOmrYQIOOXBl+/WTRVQNCmpAKEXY5vZctzlOE
-	 di96XjBd88ZH97tJ820r0nXjbjfDrtU9bv2OLcukwUHKYJAN2UQzUKjlc/0f84c9A2A==
+	t=1796641860;
+	b=l7+hGi7YhAmGCblj0YqWST/41mD++lAqgh0GqG5hDh4vPy6fmu4Y/UfKGwuwUAMngjhb
+	 6PV6241GUM+3PnsRWIZGHk9Xjb8oLb0kui3Wi761I39FL6855tFXqN84j9YEi4w5Gr+W8
+	 dWVeg7dgTCiIxV/BJc+tssW7HNgSnUYweyiS+U8/G+bj5Qfn4C0ESLeHo6yFI1UtFViRn
+	 NfSUT9AsiBEf1ZXEHdsP1LkKKQmbv9d+7IQYeevezkYY50EBXfz4nC/QKor02mC+9rk8m
+	 5wCOoxyk0LJvAiLa6CXzpVqBzjc48jgVXVd+1jMT+RIWU+HZMMR/cxazDxyTowOTudA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641585;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=+ya+F18GTI7tL4KMvCNqOXbfhA5Y3Qbsc8u3hrpwck4=;
-	b=UAwHEhlHI0KjSQmDYzWz4PY9qABhT4QhhSdCU00bpYfUP3Bk27cnwdau4K3d8VuhKBgQ
-	 d56IWp27MSlN/4nmyagPWr2ZpmSlSu3aOuvy2IC5tz6XIEYb636qG1M2rv90YD2KZpFs2
-	 rgRcy00Ytp/3+2lsfZjYolQ8kopnwGvY3bGiuYmB9VrVG1XgM2FXL6d/02w9WSm94Ar4U
-	 wtEJlLa0cCMFKsFPVtt5djlCXoG5a46oWYNPe1ReVJ4m8gpQQ+mxeK9VP5DBQKziIUmCe
-	 dfhPBZT7wjHV1Cpp3d2tpxntz5Bg4YfejOmCSw64Zj866cCmZcTUgnAntjZknkhxcKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641860;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=OEboVo+i08Sx6G8S4BENQr9vWZZqTmv1AJ4paeFiVCY=;
+	b=leUZqmfjyDdW8ybtkqBnmsw2T3hxnQ49Vf2MULOYvwZLWPvRqv7IR10oPK4F94QrYRJn
+	 qWnTlia5DZSeULbFcWxuMQOdVa/wtWKbd7rtd1K5/wfoRnXAUaUlwWqH81E4Vcu11NCQB
+	 45RuxMS7/GB2aYp+1vY0387qnmdHwxLMJnSsnp3oZA1X3V7AH5yXWzhbatqKCBG5eiJY+
+	 ngMQnWtzBG8xguFvUaSGz+24Dzx1nA+nQ3G87H3xxQeyAmLatv8GZNcl8Q0U222KKacbj
+	 ZgTEJljxHmBtwEhepq9MdFEMIphZoYj15n1sxeddAPAqhd8bvLo/QiaHITcxvD/6ryA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JGHUlesL;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTWxT+cF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F44E606A31D;
-	Mon,  7 Dec 2026 11:06:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F44E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D83606A31D;
+	Mon,  7 Dec 2026 11:11:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JGHUlesL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796641585; x=1828177585;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=+ya+F18GTI7tL4KMvCNqOXbfhA5Y3Qbsc8u3hrpwck4=;
-  b=JGHUlesLLV81MtZsNYr3Tz5Jjh8HesJ6TPzYN0F1U58QItzsuj8AUw/x
-   pe/DxLJKNbNIktMirvU9AQxsCO7f8eJUgcdXfuvAqE/2JNBJ7D9Wl2GUT
-   YG8d7Zp6yRUHUP0nBtBmx0LX698mbwOgXsQ1VZkc7rqidSYHph1dQZJW0
-   zIo23CgiZ7CQ52OMYez4GD3IWxgFDd9em6BzN/wYLx8sGJrSZ6ujjtTt6
-   r8PAF2KpqwA1lx+3gehXcKQFQNJ8El5ghQq/l+fclyHoqry3oKX3iVRuj
-   F3rJoM+Za4V6M7946XRQU1VicX6TVPTpGMNLUb+KE20Q+1oIhXEVHnVsy
-   A==;
-X-CSE-ConnectionGUID: urDGS7irRCaaW0Kn18fX/A==
-X-CSE-MsgGUID: Qq3nq5VjTWmNFQSxxb1HFA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5623730"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5623730"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:06:25 -0800
-X-CSE-ConnectionGUID: mf9nRWJRT9Gk/oYYAU7TUw==
-X-CSE-MsgGUID: nr76gHFmSsuHLAmc/yIGpw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14482636"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:06:22 -0800
-Date: Mon, 7 Dec 2026 13:06:20 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Mika Westerberg <westeri@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	linux-gpio@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 02/10] gpiolib: acpi: Hold gpio_device reference in
- acpi_dev_gpio_irq_wake_get_by()
-Message-ID: <axaTLPTNHejbcBn5@ashevche-desk.local>
-References: <20261203205606.3905705-1-lee@kernel.org>
- <20261203205606.3905705-3-lee@kernel.org>
- <axKlkxrjjDD509_s@ashevche-desk.local>
- <20261207103504.GD12361@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTWxT+cF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EE961F00A07;
+	Mon,  7 Dec 2026 11:10:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796641860;
+	bh=OEboVo+i08Sx6G8S4BENQr9vWZZqTmv1AJ4paeFiVCY=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=TTWxT+cFQKdbxXJgiZ42iiKRSmobcteSUxhFhysUlPJNxFGLAmg2D4c7FHDVTFk9B
+	 rGfFae95Ft+WM1xMJQf4vKV7bIF347YTFlQiQHY/yomv9338E59iZkutEMpQxVG5kB
+	 /gRt0K8QYf1pQ/gzqOK9StkY0/urgg56oiBYvyhRRgpGjogFHY/JqR3h0Jw6WBSmcw
+	 DKJDfb1DSnfv5YmNd/gf5aI3PaB+GMbHfhYyQJWr5p6uTgdd4kblRBRGUnYUZ3YoEM
+	 a7YVLZtgveSO5GsIrB05v/Y64fKlV2PzfQVTilQ719OTJQbyI7js0T6RBLemZGLL5z
+	 EoTKSNr0jRD1Q==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, 
+ Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
+ Bard Liao <yung-chuan.liao@linux.intel.com>, 
+ Daniel Baluta <daniel.baluta@nxp.com>, Yuansheng Yang <0xbeac@gmail.com>
+Cc: Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ sound-open-firmware@alsa-project.org, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261204064717.851431-1-0xbeac@gmail.com>
+References: <20261204064717.851431-1-0xbeac@gmail.com>
+Subject: Re: [PATCH v2] ASoC: SOF: Intel: hda-codec: fix double
+ put_device() on registration error
+Message-Id: <179639816948.164407.1540824099642874134.b4-ty@b4>
+Date: Fri, 04 Dec 2026 15:29:29 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,59 +66,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207103504.GD12361@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1168; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Q6xQEpwcLqZOGkJm9KNUWnnn6cRKdh5eKSKNjgoZSG0=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFptgz7V/+OuYwxxy71QskDBNX6rIeTvHd5jmD8aTV3
+ ybudSfFO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCR3A8M/8MuxnrdvKCYL7D8
+ bMePvTcXde98F3s2PvLagx08C6Uv3bBk+GfXODGOrfQa89Kthw+XH42aK9K76NvrB47X2Y7yr+B
+ oKeIEAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, Dec 07, 2026 at 10:35:04AM +0000, Lee Jones wrote:
-> On Fri, 04 Dec 2026, Andy Shevchenko wrote:
-> > On Thu, Dec 03, 2026 at 08:55:00PM +0000, Lee Jones wrote:
+On Fri, 04 Dec 2026 14:47:17 +0800, Yuansheng Yang wrote:
+> ASoC: SOF: Intel: hda-codec: fix double put_device() on registration error
 
-...
+Applied to
 
-> > >  	for (i = 0, idx = 0; idx <= index; i++) {
-> > >  		struct acpi_gpio_info info = {};
-> > > +		struct gpio_device *gdev __free(gpio_device_put) = NULL;
-> > >  		struct gpio_desc *desc;
-> > >  
-> > > -		/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-> > > -		desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-> > > +		scoped_guard(srcu, &gpio_devices_srcu) {
-> > > +			/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-> > > +			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-> > > +			if (!IS_ERR(desc))
-> > > +				gdev = gpio_device_get(desc->gdev);
-> > > +		}
-> > >  		if (IS_ERR(desc) && PTR_ERR(desc) != -EPROBE_DEFER)
-> > >  			return PTR_ERR(desc);
-> > 
-> > I would rewrite this as
-> > 
-> > 		struct acpi_gpio_info info = {};
-> > 		struct gpio_desc *desc;
-> > 
-> > 		struct gpio_device *gdev __free(gpio_device_put) = NULL;
-> > 		scoped_guard(srcu, &gpio_devices_srcu) {
-> > 			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-> > 			if (IS_ERR(desc)) {
-> > 				/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-> > 				if (PTR_ERR(desc) != -EPROBE_DEFER)
-> > 					return PTR_ERR(desc);
-> > 			} else {
-> > 				gdev = gpio_device_get(desc->gdev);
-> > 			}
-> > 		}
-> 
-> This is just a re-jig, right?  No functional changes?
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-I hope so, but if you can check on your side, would be great!
-Basically the check is moved inside the scoped_guard() which
-makes no difference followed by deduplication.
+Thanks!
 
--- 
-With Best Regards,
-Andy Shevchenko
+[1/1] ASoC: SOF: Intel: hda-codec: fix double put_device() on registration error
+      https://git.kernel.org/broonie/sound/c/8bac3ed52d62
 
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
