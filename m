@@ -1,101 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796385434;
-	b=J/xux9fHiJ/zsoynWZmCguD9A6PRISasdK2hEPofD+/SLD6SqIduSOiC5EJghWkh7C1y
-	 oyqOPhOXaWK3fyI02cTV8bazsKsBVqUIFMOR6vT2hm2zdAzSKcp5+1xpDG9s5xcO37xzR
-	 C82Z+cEh8ZprQITwDC5KETdw64UNiLF2BQWvK3EViVN+XTisqnIhWDk58TkZfdmVpnZO9
-	 HZiLgxWL31NB9W8GazuqhOT94Py72qAM8lAfkWyzOemH8Arqc/d6Ea0pwLODLpUifZIsx
-	 9MNAQ3PUD2yH4TMVkDTCqQVSQ4Fc4+BYwL3VxnZkkDlhjncURikHdQBdSwPUSc+q3QQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385434;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=bdqDyzhRxsF7XM1/FtyBeLMrNhNhluGPN4lIFUa38+M=;
-	b=U2Vza72zHenvztV53rDARkKpwXcwqBkZIRN2lu71A5TrddS1t2BwZkvZ9QCvnpvra+RF
-	 1Iv0WE85kdzXpG0v7DxNW3Avoggp2ZlLTI2Ys4eRXZsSBZUa1Gm/nfHC841XtqKNuNETn
-	 KOwkfWgS1lgFX0xozo1tmj3UFIpkWfrRZcqkMRZXMmO7Sgb6iXu80elo+0mR8gXWKXIKa
-	 dQuFHdFwUA8i4h6RLd3iDNUXWSKmieYvMpgVMayBVZ6WLbJTIBKT3vS2EGqIyoPU6stMm
-	 0zZmp05gJW8obnrkMysBNnqwxq/MsSbjncowoMCA2r967JaZeDCis5ZOnqpLJxbMXrA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gmP9eb+5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796385435;
+	b=G7P5Z4QGOuAQvdGTKKxt5li5df7TZHbwrxjJSIKj1Zh0r379F1GsBm48ccFgKxu44aAo
+	 kSf32T8SP/shA794IhtZB4GWOV0gDYpgzP2IwbFwD6tCVPiUuadfioAQHPMePzN+cMU3B
+	 2hhH+kpH8frjvVCvSHA+Nn1PjF3ZQiu1S2sJq9A4+ASmsJw63zwDpPi8v4LheSCTKUv6m
+	 SMxqCnVosUt40SW8C0MsfgzKnU5t0duGo85IqaYYykVaPGsqrbgAITBAwZ+f3k53jpGQY
+	 vHB+Zbrgugvw49xBx/CZ8DSZw0SMkab/5IzlVh9FisidcERyFIATvdAmHDUjlkRlWHQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385435;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=j5T4qbRx02Yc+L3O7VcAB6zcYHwIWh+GszxVyNiiXZs=;
+	b=lV2IPUBDfeKkaV/oLlB3TSO+/sE26d1/lFaTEYjbUp/0kjNLiaPyjYCLg/XN/B7/l6O8
+	 3Ze2Cxy6zmTB3MBKPZd9wXe2nF8t9wCG9DQkiN8Ndv85vsJjrOeDaLM6NpqXH6eUeFuAE
+	 w8ZMLXSqpBEshx13GzEx5wso0Fyr6MJeARptt9ilZqydqSvZmqGXIqtsr6JOYleWxo4py
+	 JZ/0lMmrDvpC3jlp9oEayDtHDpT7wg85hqB+pLUYz0WiU6wxRfMco9gXvpdSzAGSVxC4u
+	 03RS+50RoMAcTbyB2w6CLSBemD9LNo9aV+H7+Zy/ajusBJ0XX2vz5Pox16cOo6Z9ZIg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="sqX8Mp/u";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F63606A337
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 11:57:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1F63606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F24B606A338;
+	Fri,  4 Dec 2026 11:57:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gmP9eb+5
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6ae305e3bd9so1211281a12.0
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 03:57:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796385432; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SP6FFZzo+tkvT+aRQfpUFZzj/AtDpWGgGxKedxZgAzsZcwWhS1TVfL6C3/SeK0H6wL
-         jCgXfsdnaUpX4lFvZqEoPNi22qKFqKsuzSXksKZSfAxWPb3dHH133QhyN97rXDgvbTsl
-         hh0hpOAcjuUtlhsFzdNkjCoWIHIMr0tRevlNi0csxks19yHeADx+QsL/F5QAueAhg+k6
-         uSgNFUvuGjF6zLliU0rCn/6D1mzAfy/+6uF10HGf1AwTDBQAdQHYX047ZHxNUezRIw/+
-         vKHvVnVZewmMc25eSwshHa/Pn4nKq/cLZ0GYtMnD5HX8uEAHcEDqPP/CNHaSbtectP2o
-         VOIA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=bdqDyzhRxsF7XM1/FtyBeLMrNhNhluGPN4lIFUa38+M=;
-        fh=ns8TRZuS1dhVB6YZ8h29p39wvnqHTUn6RhhYG9ZKZVE=;
-        b=r9Y1apMkn4rHoJL8KvNzM7Uu2V2+xeHGpItHfghHsJD1AAlyGBH0lRkvXhUZLElViX
-         cqadu7cfHT47CK3lSj+AZDSd8SMoGVu1/essVLzzDD1mLhcTxAYpi4mZsAviTkCbqxq3
-         BHiKV6UlRXnLkVv4v9WYVQmrc0mt0RYviqdtSvUyEg1Ys0e+SyeQdS99cUNVx+ETneTg
-         GnFlNL8zyKTofikGxqj/dqukvck06dK0zhIrGf4kKu1fMdyExTL2ysE3GIPrflCAsNLo
-         FI7WORWY+kO5+6eBqZxcuvGILdhMgpw89UQrhf0FflFuPU8qPTIeBaGPqEJkrd2MgYyU
-         OHMQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796385432; x=1796990232; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=bdqDyzhRxsF7XM1/FtyBeLMrNhNhluGPN4lIFUa38+M=;
-        b=gmP9eb+5SFON/YGE0wadJlf7qowpYLAjX5dWRLt8ZNaUMmwy9BbAy0JSXx+3omXmFf
-         S9Yx4iXMY94qCktaNVSfyl+wSdSaqq7dtbFQKem/Y3lDkey1xXxPIiJ4/hQvPWfzeQcp
-         oYePHTe9p3/2FlCFvsfLArIIEb+qWI0BMPOdhzdHDfClpKoPk0uROwUFhHUbdnvDsF6k
-         0QBHuZwYH2fnPm9oEsGPYww7x97RCQBCdutybHWwhJlvhy5viYygAiP7Ujw3ZqPd5kP0
-         cjQkrBh1EFQjmmA7ydcCscHiHfBqOe+IDvcLDAcYZQDj/n+6lKbh1AmwsWabjpBcyBBA
-         algQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796385432; x=1796990232;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bdqDyzhRxsF7XM1/FtyBeLMrNhNhluGPN4lIFUa38+M=;
-        b=reUwenoY0OyzhRNfipGIfY2Kv2leglMOIWsYPGF8P5yJjG1ThV7AfmZMmrCg7ZFO16
-         A21Pgyd7cLESQum4Uqm7PZ2pS6s1+iuovzrUiWh3EEqWT9nKy5dAUChOI2eOMo+Hphqo
-         b62rYPy6fYnt5rKy4n8ITQn9RWybecRZSg3e7+uNgU6ykF48hnaBlGRVUDHCqTSTgymH
-         EACgoomImj6oFBo5LxEiH+YL0hHQ+Oj2Vgg0N1bvoqbzqgqzlVuswc5w0+w7VXZD4gc1
-         Is4EeOZisaVa0VVyQXyhV7RHfZv0iFaap3tPnEQABA2gf+DV94WRLQPicCPlL3k/eFW5
-         7q6A==
-X-Forwarded-Encrypted: i=1; AL+hErFZZjUFkWGkyml9W/e+AqqEGwn4L+bKEPhIPRZ1EKD3+fxWBuyK3/c0DY6fQsiFh/CCxRHQk3I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/D+5ydwZFaRpkzL/TffOmAG5z+nJOZZtftpn6iQnkEnFzATtGW
-	vvskJOCr8/UDQwVIlq2PCIDpqvL1JGQq4qLmJ/kqdy2CKngbZW6sqJ/kMKF4L0UbO+J5IMugxEC
-	p2OVYJpRYJFsTdCKSFTCqu5ikFK7cliIplg6l
-X-Gm-Gg: AZFdTZc6A19QP8G892r/hmLpeOIZv/GIA9EZGUjnuFQEwiP5HBc86N1EjhEMSEVyvDH
-	yA0evbyFH7bSjOkpPuy497X4XTmK1hhqa6rOvqHGePN5WUWZbmv/Q0AEK5qlbg3z34m+8xQwsPy
-	whL6wITWsu2pxZ+bkg/fA7jTv27E/dRt/qb/5AHACZnH5i8kioD/zkaVBQVYq6OTnrcbOhV/TVw
-	zCqTCy5jpX2oRDmrVEEt/a36T0D8QNx3rQNf0bf7U/Zwu0W8lDDHRquNxRJIVdPXqBvx4vSFlhB
-	uu4bzpNM3yWZGF+GdGZc81o2kqB/H2noX5Nk5kzjCQlW9X9hq0NveSNCY+teTiz6YIAj1sx9doJ
-	DTydgR836sipSXk5lxm9+egGQjFqDlpmDp/ygIaWAvRp9DuZM2mQ94l+0VKSuStKWWBntHuEIsD
-	gBzkmpyCksvg0bhtQ1BUbtBO87giZ3Qer2WfwjV4ZkkTz8C5+xNsIcZ3fP9HEralxF7PsdSAI=
-X-Received: by 2002:a05:6402:1cc9:b0:6ac:bd53:d29a with SMTP id
- 4fb4d7f45d1cf-6bcc0bf908fmr1100042a12.3.1796385431845; Fri, 04 Dec 2026
- 03:57:11 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sqX8Mp/u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C36B01F00A0B;
+	Fri,  4 Dec 2026 11:57:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796385435;
+	bh=j5T4qbRx02Yc+L3O7VcAB6zcYHwIWh+GszxVyNiiXZs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=sqX8Mp/uYnqgJlXFE4chj7QSBbIkgFBMrz5AIhu6Jn4pVchz2ADHS+eljC/0VilPE
+	 XoyvZGgI6Jfkiv8/VpFVXXwlzHgJMYT0oJSPjS4vMOQzTURNQuRJLX8m8yD36P6Mco
+	 bQ9klEReTn1BZcZyiFLPfHBqzuKZDJ1hDMajoDbw=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Felix Radensky <fradensky@nvidia.com>,
+	Vadim Pasternak <vadimp@nvidia.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.6 0557/1167] hwmon: (pmbus/mp2975) Get vout fault limits dynamically
+Date: Fri,  4 Dec 2026 18:59:44 +0900
+Message-ID: <20261204100716.560971617@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+References: <20261204100702.047403948@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,46 +62,331 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204111754.1452982-1-mic@digikod.net>
-In-Reply-To: <20261204111754.1452982-1-mic@digikod.net>
-From: =?UTF-8?B?7J207ISx7ZiE?= <ihopenre@gmail.com>
-Date: Fri, 4 Dec 2026 18:56:55 +0700
-X-Gm-Features: Aa3M54rPl8di6y8JiVGBvPcOm_grqkn5drO9jlS931XdJJYs9gO8oMVw5nKC4fw
-Message-ID: <CANTrAmytMSk7ONs=dLQGgMCbsbJHk91OQQ4E99eKGt0y3fXx1Q@mail.gmail.com>
-Subject: Re: [PATCH v3] landlock: Do not hold exec_update_lock across the
- TSYNC wait
-To: linux-security-module@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Micka=C3=ABl,
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-I applied v3 on top of mainline 20eef29b7c84 and ran my original
-reproducer again (x86_64, KASAN, 2 CPUs under QEMU/KVM). The uid 1000
-process calls landlock_restrict_self(TSYNC) while a sibling is stuck on
-the parent side of vfork(), and root reads its /proc files during the
-wait.
+------------------
 
-Unpatched, /proc/<pid>/stat, io and syscall block in
-down_read_killable() until the vfork child exits. With v3 all of them
-return right away while TSYNC is still waiting, landlock_restrict_self()
-returns 0 once the vfork child exits, and there are no KASAN or WARN
-splats:
+From: Felix Radensky <fradensky@nvidia.com>
 
-[poc] while TSYNC waits:
-[poc] read /proc/149/stat: returned (exit 0)
-[poc] read /proc/149/io: returned (exit 0)
-[poc] read /proc/149/syscall: returned (exit 0)
-[poc] read /proc/149/status: returned (exit 0)
-[poc] read /proc/149/cmdline: returned (exit 0)
-[poc] landlock_restrict_self returned 0 (ok)
+commit 00944852275efd39706fe7b9ce75c28edde983eb upstream.
 
-The new landlock_tsync KUnit suite passes too (3/3: marker_free,
-marker_held, cred_sync_irqsave), along with the other Landlock KUnit
-suites.
+The over- and under-voltage fault limits of the tracking mode are
+relative to the voltage reference, which follows the VID/AVS requests
+issued to the device and therefore changes at runtime.
 
-Tested-by: Lee Seong Hyeon <ihopenre@gmail.com>
+The driver reads the voltage reference once during probe and derives the
+limits from that snapshot, which the PMBus core caches in addition. As a
+result in2_crit and in2_lcrit reflect the operating point at probe, rather
+than the thresholds the device enforces. On systems where the device
+supplies the CPU core voltage, in2_crit was reported anywhere between
+1.15V and 1.70V across identical systems, causing false over-voltage
+reports once the CPU voltage exceeded the value latched at probe.
 
-Thanks,
-Lee Seong Hyeon
+Read the voltage reference and the over-voltage offset selector whenever
+a limit is requested, and mark both limits with pmbus_set_update(), so
+that the core does not cache them. The voltage reference is available on
+page 3 only. Let the core change the page, so that the page it caches
+matches the device, except for a single rail configuration, for which the
+core does not issue PAGE commands, and the page is changed directly.
+
+With the selector read at runtime, a device configured with an
+unsupported selector no longer fails to probe. The OVP1 threshold, which
+does not depend on the selector, is reported for it instead, with a
+warning.
+
+Clamp the under-voltage limit to zero, since the offset can exceed a low
+voltage reference, while a negative value would be reported as a read
+error.
+
+Fixes: 2c6fcbb21149 ("hwmon: (pmbus) Add support for MPS Multi-phase mp2975 controller")
+Cc: stable@vger.kernel.org
+Signed-off-by: Felix Radensky <fradensky@nvidia.com>
+Reviewed-by: Vadim Pasternak <vadimp@nvidia.com>
+Link: https://patch.msgid.link/20261105193200.1570996-1-fradensky@nvidia.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ drivers/hwmon/pmbus/mp2975.c |  207 +++++++++++++++++++++++--------------------
+ 1 file changed, 115 insertions(+), 92 deletions(-)
+
+--- a/drivers/hwmon/pmbus/mp2975.c
++++ b/drivers/hwmon/pmbus/mp2975.c
+@@ -103,10 +103,7 @@ struct mp2975_data {
+ 	int vout_scale;
+ 	int max_phases[MP2975_PAGE_NUM];
+ 	int vid_step[MP2975_PAGE_NUM];
+-	int vref[MP2975_PAGE_NUM];
+-	int vref_off[MP2975_PAGE_NUM];
+ 	int vout_max[MP2975_PAGE_NUM];
+-	int vout_ov_fixed[MP2975_PAGE_NUM];
+ 	int curr_sense_gain[MP2975_PAGE_NUM];
+ };
+ 
+@@ -379,12 +376,77 @@ static int mp2973_read_word_data(struct
+ 	return ret;
+ }
+ 
++/*
++ * Let the PMBus core change the page, so that the page it caches matches the
++ * device. The core does not issue PAGE commands for a single rail
++ * configuration, thus change the page directly then.
++ */
++static int
++mp2975_page_set(struct i2c_client *client, struct mp2975_data *data, int page)
++{
++	if (data->info.pages > 1)
++		return pmbus_set_page(client, page, 0xff);
++
++	return i2c_smbus_write_byte_data(client, PMBUS_PAGE, page);
++}
++
++/*
++ * Voltage reference is available on page 3 only. The callers read a register
++ * of the rail through the core first, thus the core caches the rail page.
++ */
++static int
++mp2975_vref_get(struct i2c_client *client, struct mp2975_data *data, int page)
++{
++	int ret, vref;
++
++	ret = mp2975_page_set(client, data, 3);
++	if (ret < 0)
++		return ret;
++
++	vref = i2c_smbus_read_word_data(client, page ? MP2975_MFR_READ_VREF_R2 :
++						       MP2975_MFR_READ_VREF_R1);
++
++	ret = mp2975_page_set(client, data, page);
++	if (ret < 0)
++		return ret;
++
++	return (vref < 0) ? vref : vref * data->vid_step[page];
++}
++
++static int
++mp2975_ovp2_offset_get(int ovp_th_set)
++{
++	switch ((ovp_th_set & GENMASK(5, 3)) >> 3) {
++	case 1:
++		return 140;
++	case 2:
++		return 220;
++	case 4:
++		return 400;
++	default:
++		return -EINVAL;
++	}
++}
++
++static int
++mp2975_vout_ovp2_get(struct i2c_client *client, struct mp2975_data *data,
++		     int page, int vref_off)
++{
++	int vref;
++
++	vref = mp2975_vref_get(client, data, page);
++	if (vref < 0)
++		return vref;
++
++	return vref + DIV_ROUND_CLOSEST(vref_off * data->vout_scale, 10);
++}
++
+ static int mp2975_read_word_data(struct i2c_client *client, int page,
+ 				 int phase, int reg)
+ {
+ 	const struct pmbus_driver_info *info = pmbus_get_driver_info(client);
+ 	struct mp2975_data *data = to_mp2975_data(info);
+-	int ret;
++	int ret, ovp1, vref_off, uv_off;
+ 
+ 	switch (reg) {
+ 	case PMBUS_OT_FAULT_LIMIT:
+@@ -401,19 +463,35 @@ static int mp2975_read_word_data(struct
+ 		break;
+ 	case PMBUS_VOUT_OV_FAULT_LIMIT:
+ 		/*
+-		 * Register provides two values for over-voltage protection
+-		 * threshold for fixed (ovp2) and tracking (ovp1) modes. The
+-		 * minimum of these two values is provided as over-voltage
+-		 * fault alarm.
++		 * Device provides dual over-voltage protection. OVP1 is
++		 * referred to the maximum reference voltage, while OVP2 is
++		 * referred to the current voltage reference, which is changed
++		 * at runtime. Protection is tripped by any of them, thus the
++		 * minimum of the two is exposed as over-voltage fault alarm,
++		 * and OVP2 is obtained on each read.
+ 		 */
+ 		ret = mp2975_read_word_helper(client, page, phase,
+ 					      MP2975_MFR_OVP_TH_SET,
+-					      GENMASK(2, 0));
++					      GENMASK(5, 0));
++		if (ret < 0)
++			return ret;
++
++		ovp1 = data->vout_max[page] + 50 * ((ret & GENMASK(2, 0)) + 1);
++
++		/* OVP1 still applies if the OVP2 threshold is unknown. */
++		vref_off = mp2975_ovp2_offset_get(ret);
++		if (vref_off < 0) {
++			dev_warn_once(&client->dev,
++				      "unsupported OVP2 selector, reporting OVP1 threshold\n");
++			ret = ovp1;
++			break;
++		}
++
++		ret = mp2975_vout_ovp2_get(client, data, page, vref_off);
+ 		if (ret < 0)
+ 			return ret;
+ 
+-		ret = min_t(int, data->vout_max[page] + 50 * (ret + 1),
+-			    data->vout_ov_fixed[page]);
++		ret = min_t(int, ovp1, ret);
+ 		break;
+ 	case PMBUS_VOUT_UV_FAULT_LIMIT:
+ 		ret = mp2975_read_word_helper(client, page, phase,
+@@ -422,8 +500,17 @@ static int mp2975_read_word_data(struct
+ 		if (ret < 0)
+ 			return ret;
+ 
+-		ret = DIV_ROUND_CLOSEST(data->vref[page] * 10 - 50 *
+-					(ret + 1) * data->vout_scale, 10);
++		uv_off = 50 * (ret + 1) * data->vout_scale;
++
++		ret = mp2975_vref_get(client, data, page);
++		if (ret < 0)
++			return ret;
++
++		/*
++		 * Offset can exceed the voltage reference, while a negative
++		 * value would be reported as a read error.
++		 */
++		ret = max_t(int, DIV_ROUND_CLOSEST(ret * 10 - uv_off, 10), 0);
+ 		break;
+ 	case PMBUS_VIRT_READ_POUT_MAX:
+ 		ret = mp2975_read_word_helper(client, page, phase,
+@@ -673,60 +760,6 @@ mp2975_current_sense_gain_get(struct i2c
+ }
+ 
+ static int
+-mp2975_vref_get(struct i2c_client *client, struct mp2975_data *data,
+-		struct pmbus_driver_info *info)
+-{
+-	int ret;
+-
+-	ret = i2c_smbus_write_byte_data(client, PMBUS_PAGE, 3);
+-	if (ret < 0)
+-		return ret;
+-
+-	/* Get voltage reference value for rail 1. */
+-	ret = i2c_smbus_read_word_data(client, MP2975_MFR_READ_VREF_R1);
+-	if (ret < 0)
+-		return ret;
+-
+-	data->vref[0] = ret * data->vid_step[0];
+-
+-	/* Get voltage reference value for rail 2, if connected. */
+-	if (data->info.pages == MP2975_PAGE_NUM) {
+-		ret = i2c_smbus_read_word_data(client, MP2975_MFR_READ_VREF_R2);
+-		if (ret < 0)
+-			return ret;
+-
+-		data->vref[1] = ret * data->vid_step[1];
+-	}
+-	return 0;
+-}
+-
+-static int
+-mp2975_vref_offset_get(struct i2c_client *client, struct mp2975_data *data,
+-		       int page)
+-{
+-	int ret;
+-
+-	ret = i2c_smbus_read_word_data(client, MP2975_MFR_OVP_TH_SET);
+-	if (ret < 0)
+-		return ret;
+-
+-	switch ((ret & GENMASK(5, 3)) >> 3) {
+-	case 1:
+-		data->vref_off[page] = 140;
+-		break;
+-	case 2:
+-		data->vref_off[page] = 220;
+-		break;
+-	case 4:
+-		data->vref_off[page] = 400;
+-		break;
+-	default:
+-		return -EINVAL;
+-	}
+-	return 0;
+-}
+-
+-static int
+ mp2975_vout_max_get(struct i2c_client *client, struct mp2975_data *data,
+ 		    struct pmbus_driver_info *info, int page)
+ {
+@@ -830,25 +863,6 @@ mp2975_vout_per_rail_config_get(struct i
+ 		ret = mp2975_vout_max_get(client, data, info, i);
+ 		if (ret < 0)
+ 			return ret;
+-
+-		/* Skip if reading Vref is unsupported */
+-		if (data->chip_id != mp2975)
+-			continue;
+-
+-		/* Obtain voltage reference offsets. */
+-		ret = mp2975_vref_offset_get(client, data, i);
+-		if (ret < 0)
+-			return ret;
+-
+-		/*
+-		 * Set over-voltage fixed value. Thresholds are provided as
+-		 * fixed value, and tracking value. The minimum of them are
+-		 * exposed as over-voltage critical threshold.
+-		 */
+-		data->vout_ov_fixed[i] = data->vref[i] +
+-					 DIV_ROUND_CLOSEST(data->vref_off[i] *
+-							   data->vout_scale,
+-							   10);
+ 	}
+ 
+ 	return 0;
+@@ -955,11 +969,6 @@ static int mp2975_probe(struct i2c_clien
+ 		if (ret)
+ 			return ret;
+ 
+-		/* Obtain voltage reference values. */
+-		ret = mp2975_vref_get(client, data, info);
+-		if (ret)
+-			return ret;
+-
+ 		/* Obtain vout over-voltage scales. */
+ 		ret = mp2975_vout_ov_scale_get(client, data, info);
+ 		if (ret < 0)
+@@ -976,7 +985,21 @@ static int mp2975_probe(struct i2c_clien
+ 	if (ret)
+ 		return ret;
+ 
+-	return pmbus_do_probe(client, info);
++	ret = pmbus_do_probe(client, info);
++	if (ret)
++		return ret;
++
++	/*
++	 * Vout over- and under-voltage fault limits are relative to the
++	 * voltage reference, which is changed at runtime. Do not allow the
++	 * PMBus core to cache them.
++	 */
++	if (data->chip_id == mp2975) {
++		pmbus_set_update(client, PMBUS_VOUT_OV_FAULT_LIMIT, true);
++		pmbus_set_update(client, PMBUS_VOUT_UV_FAULT_LIMIT, true);
++	}
++
++	return 0;
+ }
+ 
+ static const struct of_device_id __maybe_unused mp2975_of_match[] = {
+
+
