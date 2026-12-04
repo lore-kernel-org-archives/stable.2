@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796347932;
-	b=V7kYlyZtCCmez4h2hvP0zKlKusgMQlOcaTfU+Q6ZyO0GyUxU4WVgLBW8meBYywhxWijO
-	 S9QJIruZOE5P912TQ28AD96lPVxiFBInLT9yxAvT9HsZL4D/mNfLFlEASAu5/FDKnAHTa
-	 5SI6E0Jp+ibQDhuf2/52yqKG+eC8HEH0T+ZtvcP+4NqaEj4wcHW3MSfbAhxQi104+HXxT
-	 HE8RrToCEcwIg8GXLPlg3mlxYNFmVHHV0MIjPpEg4XlHzEd+d1WpiI8ab8lK9TtqhZwwY
-	 dRDOFITqANwLfHGfOffgefmg/GCnBUoaW1aL7ZS0FlqFZ03j63k6qgxS8x7ZJ5xFJoA==
+	t=1796348249;
+	b=qfLcDQK0Dc1QlOKEAa6KU+vAX8++p1BOmYAovunI7oDq4lJhMTV9eW0i217HPVymH/kw
+	 mArlWMq265xcoOy6ynjXsWLpwl/IFdySUlKyYTlDEoXjnFvG/Jx9vBlDIb/KOqejYy+/a
+	 rfigqutvAh5/bW1eVYawvYyzIIeDchLjIoDwusflOy/GSqfjxLANqjPkMO3rVkZdqeQfs
+	 hCAnoMedT9r8hscruup2H1SvGWnD7/1eauUNLW0d/C77Itr6SqbEvO60/fvp9FK772Bl9
+	 ITzwzVmYeC91VYYec7LhTTXmPgj/Qvyl9YJVQ7lfXLAR1eENd0FUxP3x9iUvGibGdEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796347932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796348249;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=FYIRUQbnjHaARm+bL/jPS5r7/sCO8YWSqoot7yVSOws=;
-	b=3X9CfW/YQiEiSbk5EChG8hY2r0B0v7aY6dEDuDITx8gWv9NFeXOmntCuTuimepgdWPcY
-	 sf8O41kOd0O8aAmxFU3JobhCKGycOCt9u4yBVhBATB09zLeSUaRF0SgddD2n5CHvbE9pm
-	 4Ltm5YzG7lSEAE84EH7tkPm9tAQfyH21U5K1ohGzRUa24yBCsczOqdWD3EUbkV3mJ72yI
-	 m1zOsvCxbNmdTaKXZ8uBXfVUV9vxLXtilDVNSvh6hiOcUt8Emkpb9Pa3Z41QMHXhZaZ/W
-	 gwz4zXaYj3onrDRvlXy0cA00Wlsn3o/X1IjAGzO7a58k/sEmRc/vbntGjIKGxXBCt7w==
+	bh=kn9RctcHURNLjKc67nXr87xiRQ5ffgJ59TdQw1cvfMM=;
+	b=RZCKAbnpsMXvR4J3cbo9M1zbS2/6YTlLBO5Hm4Z3X3RnI3O1tgFxlZWBqICoiOFRFVlf
+	 ET6prpghPWdJzi0+wjBi9xQwqmvxqaj6f0NBRjxElRIWO/11lTpx/mtlBaGGx59CqM34V
+	 BFm8BWbv3JU3qqWSAvXMBee46WsgMgf4hdkZzHPM00P3Z5v2FvXbkfpxxbZpe6RgFsLQW
+	 gTUXETUP4htddj0s/XRVP5HX27cvru0l/9KibJMvmHNVXvAt3+qGXNbgiwAuM19w6kcsr
+	 RYIjVdC+zyace/US/faZsfDzeG3jwY6uFEXJisE/THSuEgOFvQI0iQRkw2WeC5JPqdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbvMczUM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jRDVdw+0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1BA2606A683
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:32:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E081E606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:37:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbvMczUM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12D431F00937;
-	Fri,  4 Dec 2026 01:32:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jRDVdw+0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE2941F000CE;
+	Fri,  4 Dec 2026 01:37:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796347932;
-	bh=FYIRUQbnjHaARm+bL/jPS5r7/sCO8YWSqoot7yVSOws=;
+	s=k20260515; t=1796348248;
+	bh=kn9RctcHURNLjKc67nXr87xiRQ5ffgJ59TdQw1cvfMM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GbvMczUM96OYYj27lmg1AcMKEmd+NPrh8JeGtALaL7thg5YzR4z99g48cRHSz/e/p
-	 Q73Rfyh4FRxI1IDrSMmXOsK1mXDFjSoIgScUIK6sa7axBYGwIfM1BUuO0jyUvNH1/c
-	 t8pVUSaLTwVBgTDXl25KR5f1wyxvG/qwH2BorSLdqSoSwXmTkbF1OlmMm0yeHUwdmD
-	 BY8inqToRTjRRGIcZQkYqx6lCu4GAQzPzGSCdwK4gi+D6b5CcmT+YDBLG02QhxaV9a
-	 aA8DGhRa6K4CgeBuTbpWZDMIaQoEIk4Tvr3O+aqx2u0+Tp8Zta4zGdHE/Ly5Gn4WUm
-	 WAZeoxAy9FxRQ==
+	b=jRDVdw+0B17fSpai2EMOI4OGQVIxfyth5Qo5aMXjFHvCQRNUXhSP1PFT8ZKOSiFHm
+	 dZOwXfkQNhMoMc3Yva0JuVUBNZw66E8eFef3jG8smceHB2SxjoESTKWmLvVYv6hR29
+	 QTnXyMcXFxwM7hjyNzf9FdYdJvasKTrR97+twrdvrO1IR5e39RsAie8mBbBBZJG0j8
+	 pkFEinVUod2VFHFW8h7f0LmAw1OlHHLqvCAxnC1nnrCIkuREZrHoVIUB87hAtXSEKc
+	 3EKOUhMmyeV15IwUZ7XY7wCOW90LJB6qw1kw4Qf7BqIMuo8WdhQyv5xD2rVeZMi05V
+	 vMSGATxcuW6lQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: =?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
 	Iago Toral Quiroga <itoral@igalia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 3/3] drm/vc4: Drop BO usecnt before releasing the old FB
-Date: Thu,  3 Dec 2026 20:32:08 -0500
-Message-ID: <20261204013159.1635852-3-sashal@kernel.org>
+Subject: [PATCH 6.6.y] drm/vc4: Drop BO usecnt before releasing the old FB
+Date: Thu,  3 Dec 2026 20:37:26 -0500
+Message-ID: <20261204013651.1643677-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204013159.1635852-1-sashal@kernel.org>
-References: <2026120248-backspin-pueblo-432c@gregkh>
- <20261204013159.1635852-1-sashal@kernel.org>
+In-Reply-To: <2026120234-unhappy-corned-ef14@gregkh>
+References: <2026120234-unhappy-corned-ef14@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,16 +99,17 @@ Fixes: 4d12c36fb73b ("drm/vc4: crtc: Move the BO handling out of common page-fli
 Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
 Link: https://patch.msgid.link/20261114-vc4-async-flip-fixes-v2-1-d33cbe99ed5d@igalia.com
 Signed-off-by: Maíra Canal <mcanal@igalia.com>
+[ sashal: Moved the BO usecnt decrement into the async flip completion before the old FB put, using !vc4->is_vc5 instead of the gen check and skipping the upstream callback unification that depends on missing seqno-removal changes. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vc4/vc4_crtc.c | 60 ++++++++++++----------------------
- 1 file changed, 21 insertions(+), 39 deletions(-)
+ drivers/gpu/drm/vc4/vc4_crtc.c | 39 +++++++++++++++++-----------------
+ 1 file changed, 19 insertions(+), 20 deletions(-)
 
 diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
-index a7795570ddc43..a616023319c4e 100644
+index 8b5a7e5eb1466..f6e0f16c2ab5b 100644
 --- a/drivers/gpu/drm/vc4/vc4_crtc.c
 +++ b/drivers/gpu/drm/vc4/vc4_crtc.c
-@@ -843,6 +843,7 @@ vc4_async_page_flip_complete(struct vc4_async_flip_state *flip_state)
+@@ -847,6 +847,7 @@ vc4_async_page_flip_complete(struct vc4_async_flip_state *flip_state)
  {
  	struct drm_crtc *crtc = flip_state->crtc;
  	struct drm_device *dev = crtc->dev;
@@ -117,15 +117,11 @@ index a7795570ddc43..a616023319c4e 100644
  	struct drm_plane *plane = crtc->primary;
  
  	vc4_plane_async_set_fb(plane, flip_state->fb);
-@@ -857,39 +858,27 @@ vc4_async_page_flip_complete(struct vc4_async_flip_state *flip_state)
+@@ -861,8 +862,25 @@ vc4_async_page_flip_complete(struct vc4_async_flip_state *flip_state)
  	drm_crtc_vblank_put(crtc);
  	drm_framebuffer_put(flip_state->fb);
  
 -	if (flip_state->old_fb)
--		drm_framebuffer_put(flip_state->old_fb);
--
--	kfree(flip_state);
--}
 +	if (flip_state->old_fb) {
 +		/*
 +		 * Decrement the BO usecnt in order to keep the inc/dec
@@ -136,28 +132,31 @@ index a7795570ddc43..a616023319c4e 100644
 +		 * it's available, so that we can get rid of this
 +		 * hand-made cleanup_fb() logic.
 +		 */
-+		if (vc4->gen == VC4_GEN_4) {
++		if (!vc4->is_vc5) {
 +			struct drm_gem_dma_object *dma_bo =
 +				drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
- 
--static void vc4_async_page_flip_complete_with_cleanup(struct dma_fence *fence,
--						      struct dma_fence_cb *cb)
--{
--	struct vc4_async_flip_state *flip_state =
--		container_of(cb, struct vc4_async_flip_state, cb);
--	struct vc4_bo *bo = NULL;
++
 +			vc4_bo_dec_usecnt(to_vc4_bo(&dma_bo->base));
 +		}
++
+ 		drm_framebuffer_put(flip_state->old_fb);
++	}
  
+ 	kfree(flip_state);
+ }
+@@ -871,27 +889,8 @@ static void vc4_async_page_flip_seqno_complete(struct vc4_seqno_cb *cb)
+ {
+ 	struct vc4_async_flip_state *flip_state =
+ 		container_of(cb, struct vc4_async_flip_state, cb.seqno);
+-	struct vc4_bo *bo = NULL;
+-
 -	if (flip_state->old_fb) {
 -		struct drm_gem_dma_object *dma_bo =
 -			drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
 -		bo = to_vc4_bo(&dma_bo->base);
-+		drm_framebuffer_put(flip_state->old_fb);
- 	}
+-	}
  
--	vc4_async_page_flip_complete(flip_state);
--	dma_fence_put(fence);
+ 	vc4_async_page_flip_complete(flip_state);
 -
 -	/*
 -	 * Decrement the BO usecnt in order to keep the inc/dec
@@ -170,44 +169,9 @@ index a7795570ddc43..a616023319c4e 100644
 -	 */
 -	if (bo)
 -		vc4_bo_dec_usecnt(bo);
-+	kfree(flip_state);
  }
  
  static void vc4_async_page_flip_fence_complete(struct dma_fence *fence,
-@@ -907,30 +896,23 @@ static int vc4_async_set_fence_cb(struct drm_device *dev,
- {
- 	struct drm_framebuffer *fb = flip_state->fb;
- 	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
--	dma_fence_func_t async_page_flip_complete_function;
--	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	struct dma_fence *fence;
- 	int ret;
- 
--	if (vc4->gen == VC4_GEN_4)
--		async_page_flip_complete_function = vc4_async_page_flip_complete_with_cleanup;
--	else
--		async_page_flip_complete_function = vc4_async_page_flip_fence_complete;
--
- 	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ, &fence);
- 	if (ret)
- 		return ret;
- 
- 	/* If there's no fence, complete the page flip immediately */
- 	if (!fence) {
--		async_page_flip_complete_function(fence, &flip_state->cb);
-+		vc4_async_page_flip_fence_complete(fence, &flip_state->cb);
- 		return 0;
- 	}
- 
- 	/* If the fence has already been completed, complete the page flip */
- 	if (dma_fence_add_callback(fence, &flip_state->cb,
--				   async_page_flip_complete_function))
--		async_page_flip_complete_function(fence, &flip_state->cb);
-+				   vc4_async_page_flip_fence_complete))
-+		vc4_async_page_flip_fence_complete(fence, &flip_state->cb);
- 
- 	return 0;
- }
 -- 
 2.53.0
 
