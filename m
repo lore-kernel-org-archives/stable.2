@@ -1,49 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381407;
-	b=imAzJqT2xd2VEBII4kUVPL3Qmsm0DiscQ5Ke6pmr3wLBs+l44hdSjtZ9vvmC7zY4qQDS
-	 6betk3LaGeVI+vyioTLDMGzh+zGEnMYvFg3vDFx8h0Gm5bvkBGvUHTsXBVPGVCZ8IYEXa
-	 kqphJRj7xkEtGgSOxmpdgaP5GYsbSIntTvP58kfcMak/PdzFFm+ej9AvrgQBX/D47Uv2A
-	 158SqhjqLBAXAP33h5ZD30nr3vhvzb1q1uymNuySXpTmYOMkwg4X1Tjs1Znamdea34tmZ
-	 PVMDJcabovXZYxWYFEckKSODtM4uM6a9oRLhR6jrT831cn0rIFcXaBWPyeT50hmhOdw==
+	t=1796381408;
+	b=b+pOEWUsEzMLmIwOzT8qHbHVONI0rT/EWvXdaMWM931ayHXaeZvJHdKfAVhL7lTYnPkV
+	 LcbRZmCnLQRS0CjNSWE2XnfsyUCL6BtuoMveXV1PoYd1kdbZvTaoN/Zl6bkMfzk5FY0tc
+	 zySZoL/Tov3Y9e9Rdiwmd3pufp8MS5P9R7tQRwLhrIlEubzHNXLm59fJXA4D2BSCRa6Zz
+	 SxXhLTgS8pdItvDTRu2/36OifeNXIz4rS6+ACvRLLc4WHmHNEnJ3Mocv+1Ql4L8uTPfTr
+	 3xPqsg15gdAoT9pXDTzP4thKYWTnEAoUFgQFGDWR7drqysAAu85k2+KTQirv+Om2yTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381407;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=5Fc0Lb9RFIoCd8anYuoDv3oJHq54Nu24CHBpAbMKlvs=;
-	b=sIiODzn0sn24Hi9DB3B/pj2sJDE8zfAtRkRsS02XGLAmTRaDGtj+b7fuD9NZsslmh5j1
-	 hJqTElX6E3QW4qhoitSMenGY0GbfQ1pcd9b18b0q8TQrdBQR5eRZOVulfM5MUGzy7TWKN
-	 ydIgBms98o3zsQI50WEOGIZDrZLJ3PiFqVwp5jZJ+nk3QXrOtm+pdjhHj1bcbyrBrfr2m
-	 8esjZVZwQDt4Fzu4ayS/kdURR0zX36vuZZOb7aKo8LTlAkhJrF3/9HOM0VIPzpBSIvYE5
-	 TUypo9aldpMZcjkpgw4Y8rzSgAwAtptGv36HKaL2YG5u3B/RkPSg5EDh09p9yILE7Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381408;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=LiViuYWhjZKT2uKSGmfplFIK9ECaWZK8tpXS/AoTQEI=;
+	b=SgVCniLCMHdlV+8oYAOuVG7IJuWIpXOaJ3TU2P5Tec/33+X1Q7SUbgCXVgoK6nLX2KPe
+	 /P07VezbGNaTcXNJFsg9aV9NkpBlAyZWtem/TEZJk2rR1nRvVIsR8hMF6eblanjYjSWgD
+	 i8kSVJ62bKDS7zkQmKzlx5v12+fkSBK17XDWWoM3gfCgsFS5jDuchuIs5ZXmjlQJC/RLf
+	 aO9J7EnULkCmkfrPN2Tm4q7gCECfjGSbOsTTDXuHQhME1sD1BndLfvNohlLcIh9/iSAvw
+	 4ABI4pcYaC0aNa6CdGnsUCj9Ne1NElHhiv6lrM31YIQx6DpQagTnNm/fJSXOhlvY2Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJlPyyDo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yLJ4DxfM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40F5F606A339;
-	Fri,  4 Dec 2026 10:50:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A59606A330;
+	Fri,  4 Dec 2026 10:50:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJlPyyDo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF7031F00931;
-	Fri,  4 Dec 2026 10:50:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381406;
-	bh=5Fc0Lb9RFIoCd8anYuoDv3oJHq54Nu24CHBpAbMKlvs=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=FJlPyyDo3wEBBApbqvje5fjaNZvmpo3DJGiVZilIr/KsXfM3YQDwbg206EBg+dxVU
-	 5JZonLI5tZ3oiodUbiTgvwwSJEtJh43h1EAv0+hxk9FdIn6Yd30zTkdTUetdjo3rWT
-	 K1KSL9YJi23i9upkYzQ32CY1k8c+LF+jXv8vbUP/JgcQ/SZQvslLOFkbqybEbd/Ojt
-	 Rpdfv4dvymJvF3u8BauH4jI7f80b08v3hv5Z+5bqePo4N04Svp0KmL5y36NYiu1lpV
-	 cZvkrvXIJWT8KEX4UhUa/EzjBZmvJCShU8OVKu3ZFidLoA/bp6Wvi40C/XDSuza86p
-	 3IRp8wLwJzAFw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BDD3808236;
-	Fri,  4 Dec 2026 10:50:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yLJ4DxfM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C7B91F00A02;
+	Fri,  4 Dec 2026 10:50:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796381408;
+	bh=LiViuYWhjZKT2uKSGmfplFIK9ECaWZK8tpXS/AoTQEI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=yLJ4DxfM01+USknsBvVU0peNuTjaFbvcc6VfliJp3v66CRJeWreg/5T5uk0qeTh1Q
+	 d4sA+E2tGBI90hfJOIiHw1/Pujmv/d3TbFbxaQic9qHzKayqz888SdRdKQC+0aTXKy
+	 8lJxJUxj1+kZzFogUvYso2HKMNCj75Jio+MTHrxI=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Seohyeon Maeng <bioloidgp@gmail.com>,
+	minki@morningstarsec.dev,
+	YanXin Li <fadouse@pm.me>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>
+Subject: [PATCH 7.3 690/742] vhost: reject used ring batches larger than the ring
+Date: Fri,  4 Dec 2026 19:09:14 +0900
+Message-ID: <20261204100653.380849432@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
+References: <20261204100635.034361255@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,48 +65,74 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] vxlan: fix out-of-bounds read in DF inherit path
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179638140540.1010180.149515736668739023.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 10:50:05 +0000
-References: <20261126034412.2799912-1-0xbeac@gmail.com>
-In-Reply-To: <20261126034412.2799912-1-0xbeac@gmail.com>
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
-Hello:
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+------------------
 
-On Thu, 26 Nov 2026 11:44:12 +0800 you wrote:
-> vxlan_xmit_one() calls skb_vlan_inet_prepare() to pull the inner network
-> header into linear memory before assigning old_iph = ip_hdr(skb).  That
-> helper checks skb->protocol (skipping VLAN tags) and only pulls an IPv4 or
-> IPv6 header when the inner protocol is ETH_P_IP or ETH_P_IPV6.
-> 
-> However, the VXLAN_DF_INHERIT branch inspects eth_hdr(skb)->h_proto
-> before reading old_iph->frag_off.  With AF_PACKET/SOCK_RAW, eth->h_proto
-> and skb->protocol are independent: a 14-byte Ethernet frame with
-> h_proto set to ETH_P_IP and sll_protocol set to ETH_P_ARP passes
-> skb_vlan_inet_prepare() with only ETH_HLEN bytes pulled, leaving old_iph
-> pointing at skb->tail.  Reading old_iph->frag_off then accesses 6 bytes
-> past skb->tail in uninitialized tailroom and copies one bit into the
-> outer IPv4 DF bit.
-> 
-> [...]
+From: Michael S. Tsirkin <mst@redhat.com>
 
-Here is the summary with links:
-  - [net] vxlan: fix out-of-bounds read in DF inherit path
-    https://git.kernel.org/netdev/net-next/c/c4118a041fd7
+commit 700737df3b825a1b9d0724acfc62b177f1e723df upstream.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+A compliant driver never has more than vq->num buffers in flight at
+once, so a batch accumulated before used->idx advances never exceeds
+vq->num.
+
+Reject used count > vq->num in
+vhost_add_used_n()/vhost_add_used_n_in_order().
+
+Cc: stable@vger.kernel.org
+Reported-by: Seohyeon Maeng <bioloidgp@gmail.com>
+Reported-by: minki@morningstarsec.dev
+Reported-by: YanXin Li <fadouse@pm.me>
+Fixes: e2b3b35eb989 ("vhost_net: batch used ring update in rx")
+Fixes: 4afb52c2af44 ("vhost_net: batch update used ring for datacopy TX")
+Fixes: bfcde6b64769 ("vhost: fix dirty logging for in-order used ring entries")
+Cc: Jason Wang <jasowangio@gmail.com>
+Cc: Eugenio Pérez <eperezma@redhat.com>
+Message-ID: <66327153423e98bd10778bac1f29c26ba633e02a.1796163071.git.mst@redhat.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ drivers/vhost/vhost.c |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -3158,6 +3158,7 @@ static int vhost_add_used_n_in_order(str
+ {
+ 	vring_used_elem_t __user *used;
+ 	u16 old, new = vq->last_used_idx;
++	unsigned int total = 0;
+ 	int start, i;
+ 
+ 	if (!nheads)
+@@ -3166,6 +3167,12 @@ static int vhost_add_used_n_in_order(str
+ 	start = vq->last_used_idx & (vq->num - 1);
+ 
+ 	for (i = 0; i < count; i++) {
++		total += nheads[i];
++		if (unlikely(total > vq->num)) {
++			vq_err(vq, "Added %u > %u used heads\n",
++			       total, vq->num);
++			return -EINVAL;
++		}
+ 		if (vhost_put_used(vq, &heads[i], start, 1)) {
+ 			vq_err(vq, "Failed to write used");
+ 			return -EFAULT;
+@@ -3222,6 +3229,11 @@ int vhost_add_used_n(struct vhost_virtqu
+ 	bool in_order = vhost_has_feature(vq, VIRTIO_F_IN_ORDER);
+ 	int r;
+ 
++	if (unlikely(count > vq->num)) {
++		vq_err(vq, "Added %u > %u used entries\n", count, vq->num);
++		return -EINVAL;
++	}
++
+ 	if (!in_order || !nheads)
+ 		r = vhost_add_used_n_ooo(vq, heads, count);
+ 	else
 
 
