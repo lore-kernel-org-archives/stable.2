@@ -1,103 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796428325;
-	b=lyE8LWqdAqem2vcxIS21jlM/seCtC6QZuTQmqwFc3dRC8LtjnJF6thRKYlqO9RzWIIWL
-	 0ClkFW6IRqmduMDOnJ4cH6SmhXOFA26DWhEM/5JtQmD1bDmkVssLJeLjd6fzTE3LogZMp
-	 4lzb4StSre/3TgJEcXEeHPaJCHz/EAhcszY2dMCHO2ytlYortg+PwLzyL9Pk1IumQrbAY
-	 SA0tNNDweQSE03nQHcoDxNucltgocG+I77xSwDE5ve4qV0DWkeWr3wSDaV1mCPPvnC6Y/
-	 dBm1ygA8VD4/xYFKXEmCfqCdxg7/NC4oEpcovLnl9vDu1sTThA2knG6j9TGR5citWFQ==
+	t=1796428611;
+	b=0s0dZevg4LCCOe3v+UVT8Q9qs822skWSEYHSuOnZlEGeF787VQQzkAqugm5w2AzIVKPg
+	 sQFtiIWfWflNyyO1d//nxANL4GQzE6T2KQOD3FC60Q/6LtTxuav7g3shK6dh5P02b6hmN
+	 ftqxjkh6rKLF8xwejQWkbfjv+RGNfyjKOutTl8vFbj6obtQpoB44zfdyqa9+x/HmYGc47
+	 rmQ8pLQBQXUfsmst2tvSrayUa+88BZgnSdWNJztQKZMXLU8NQlngDBHyhnuXVvpGqI70y
+	 +YQraAFJT93FiHacwsFhDQXMhiafssZCEFsGIXjchsA9OEi6kQRYO5eq4vuMPw9yW2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796428325;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796428611;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/ECHwzZmtbH0UYloM2qo9yyx3XrQOVu8ZMSm1dhoKpQ=;
-	b=nYqU7Wcj8YuCAr2Z9kQS/3rUT5j8009IxsuwcbMITURJLz8tiu4LRqSWrKCVs4Chk2XN
-	 v0orxI7VGAOBCMqySlaPanAngW97pOzLIc+bqHiFTiminVRE9OXzIyDazMCI6CrFSoZdz
-	 CKLN7BAHvRfdxZb5W40I4S3IOVsb+lFoh6guwOKGtABXq7syVZVcWNsmVEZny3Tr4AgN/
-	 1Kg9fiqT4wWAig/zLHFdMPOzfpvJZh/756aWtxa/sQqHM8Q0tCiY9WK/a09l0IUrz8Z7D
-	 ufbQnDGCo3ML2mOslXcfFHhS32ssM1AOmFAU51d3b/NbJqNQ3txPF7Zy7BVQrv8oJyQ==
+	 X-Relaying-Domain:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=goYRIGyF31ie137V4SzWUcuUvkmDJ/HxHzjVcvwGld4=;
+	b=cK+blJowAIdJ4WuGwamL9U4u8SRWwG013cV5Qnr0+F463tA3kMqmIjPpFPHBu1wBZCIm
+	 NLPjvFrqZddyrdLCyAihw++KiNHsmbhllDDVJxBQhke2ERfQ+7yY7N2yagEC6tDI1zCK5
+	 O4CpCxfO6DQjyVFLO88ll+oqEoFQuCjCUTo+Uyu/iFdvf3Arik6gsKWw2SCeyIAH/eSbh
+	 fASsJdGsgWqqpq6BshhXsesfqNI29DF6bTQSpNthuAULxmX5V3L5HOHH2RqH+4ZejFlQl
+	 FBp6mx7HOGabjrWi1jM39jK7c7smiaKArRcErf0QVTyAtT9IJpJHVReOUUnNuK0lyOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h7gnESaH;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=GTXrHgfF;
+	arc=none smtp.remote-ip=74.125.82.226
+Received: from mail-dy1-f226.google.com (mail-dy1-f226.google.com [74.125.82.226])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BDB606A32F
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 23:52:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4BDB606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E89B606A687
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 23:56:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E89B606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h7gnESaH
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3869f03af6aso1863358eec.1
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 15:52:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=GTXrHgfF
+Received: by mail-dy1-f226.google.com with SMTP id 5a478bee46e88-387504e1934so1623380eec.1
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 15:56:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796428324; x=1797033124; darn=vger.kernel.org;
+        d=purestorage.com; s=google2022; t=1796428609; x=1797033409; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/ECHwzZmtbH0UYloM2qo9yyx3XrQOVu8ZMSm1dhoKpQ=;
-        b=h7gnESaHuAFrMLckHovgRhG/bKXlmVmDK2HVWTp3fiBh5fZzLE8hM3TQ4eK73gxpWj
-         Gp+Mt5wbQpXjyUfWL6stJAywqu6XZjRMZ/kZZbJSjqmirrLg7GhL9tw8+19G6yyWh/Qx
-         lDPeZFJErHLggWKPK/g7xBjYOlHpcPqlpLcx2tjARwPiBmAUtP5vV9vvNH1CqJrsATDk
-         fEEEeiAi5hzBwT/4nT+ShO5nWciNrUXTlUBhgHGtgvxhUxk4jG+erjDKzZlqdrMijE5f
-         A9NovyqF93KiED4NmJIiay6GYJ+S2Nghk4y7PzyvXtkl/nusk+auuyH+GchWjHBvoPXX
-         OjaQ==
+        bh=goYRIGyF31ie137V4SzWUcuUvkmDJ/HxHzjVcvwGld4=;
+        b=GTXrHgfFESz2+VtXhDFJ+nnFlaeMjzQiOFan1XETSUjxggOix0Njz0HmfYC8+SQd9F
+         9TNFuCq2VWHC8WyCwwOCGDFbk7qxOKS8XbKRaCt1qwX6iAj9vdESHoJRJhBgJfppAdwv
+         BCe28dVesHNOnl9Rrh8dXbcD5ghRtTCZDqcoEV1Z+rbpZgjgVY4fHfE8h09jY1E6Wa1y
+         iG9c2++hzetwwNxyn+WCT2QrpM9PCdcXnkZ6noHwC80rcVbzdUDf6bzTh218N8fPO5A+
+         gSbQ6fU7YY1XBLotFLcPVMlc7EmxsxvcYXmlYwZgfpTxrXYfgjv8f+lqAhKlyTBF5FMM
+         0tVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796428324; x=1797033124;
+        d=1e100.net; s=20260707; t=1796428609; x=1797033409;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/ECHwzZmtbH0UYloM2qo9yyx3XrQOVu8ZMSm1dhoKpQ=;
-        b=RjL9AK2kgbSumGZJzJI8KQwW/gaXcBjjI23KSm0jL12kyXf+GsjKiYIenDiZBqs7tE
-         8r0i1hkTYV3ZoivHZNSkv2QZ4rCQ3azxTwhUTfrP4txQ4YTCU9Un7AG3UJSe7KRv6jT0
-         oG88YlK5oqH8OEUcnitxkp+N+vHKbHSJ6Clf2rCriTIlLhKmdMr73XBeLUrZim7tBNMN
-         9CfEWVImpFEXAMxL9EO99shnSgRMy2DdKh6OebdOxSdr5TOgZ0zDeMN2NKwBGiy9rn8S
-         sRZNGERSzWYQD3nPC/vR+ScWzYhuSB/R6iTVTCzrSTtcKh8ZEoCOfJx/XMToh9yZs1na
-         N9BQ==
-X-Forwarded-Encrypted: i=1; AL+hErGTBQF/3LDo+8cHvu3oXZZreRAGwI3t0J3dAd/5ecjDC0NhyZvs2MuUTFEG+cW+oo4AqjRoZ90=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHC3dUEUSnxIxqk2Ip9hONkK2a5Yw/pMVatok4frShyI6/Ryb+w
-	c4RtKBeNbtgibgr3aov+yT6n+79KaV/GmfR0B29agbnJkXCsetI+KYtG
-X-Gm-Gg: AZFdTZcQ0xn11asdGsmJwPrJhpDvsQ+cC/Kb5F8WiZlG8/p5nFg/skmHiVJoiL8/fNm
-	fHSfrkZJNETz3vwWD37XQp9W2ldErloBaD4n3lrYIBSii/748BwMJhk3Kr5zsNe9ITD4bbcQT55
-	hexnQcWLRaAXhvTKGSsTOi5PwqozqB3MQUJaRDovHJofsoQ9YJhNLEXuF7NVnD0XBU1/dj/f6W+
-	vWxMBTEYkMGgDPHdtOZEB6ufAQAaB95WfXW5jviJeQ+qxliHKU8JQjIi4jrgetSQ7N+lcXNPsBz
-	aZAO4EQBzQ8QYYLTqp1auWk+S/3iUuXrtVN7QQG8nkmdRUuunryPTdXDmM9TfSgkSNyXUBiX10s
-	asLEykqTJt+RGpxvHFFQASsiv0Xmqwn2khs898MH99viGsgn4q7ydKrjnW5gqXv4yPre/wdPk4z
-	IcrDToXZgusTNOj/Hx9bawwDuO5vfVV5GP7NoOPOw++fN2Zb8ATC7giaq1O5d1ijkgpPBzbM74m
-	1zaq1Npu3fPj6X+qKDL0zx1OtSkvwGpqr208cCIuQ6HMggvpR3OcB3QZSJ2+1ahBXRSokX4YpRX
-	U/+3VVAobMOOl5nPSlj+Y+fCtIW7gx7j4/W/p4wnIEj7kxCsvGw6W1qDulPpbR6x8o5LQkk2roW
-	zd9085Q==
-X-Received: by 2002:a05:7301:f2e:b0:387:3d8a:d7f6 with SMTP id 5a478bee46e88-38742a0b7ebmr5627226eec.0.1796428323906;
-        Fri, 04 Dec 2026 15:52:03 -0800 (PST)
-Received: from flipper.lan (2403-580b-35b2-8--9d8.ip6.aussiebb.net. [2403:580b:35b2:8::9d8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm11499796eec.15.2026.12.04.15.51.59
+        bh=goYRIGyF31ie137V4SzWUcuUvkmDJ/HxHzjVcvwGld4=;
+        b=KCFPUmQcRl/24bUckQl6PNpPlOhImHbeyMYFM6e+xI5Z3pZVAfuW/Ez3fOIcsdXvkP
+         xMqdLwFVmsnltkQKQrwwSTkyD5gtst7sQ4y3g1vBdudn/DCdGJ3MFR2fQskRz6fJ3amD
+         cEwJsTBs3XCRiMcc+Bx9kXC5fmEKp9uihdXFnn/mbgTiGZVsxxupG0X28rxoo4Lr6xce
+         XpaPAqTKSFeSuf+eNrLDz3kj0iLrgVq+fpDFbyRRBqIexwj299WNOIWnCY0bdgJuk0ry
+         /Ui0gJjuG9uO9FWY8lc7aOy+fh449R/2InGkUi5+k01to6j72e6M5d39K3v8VBxy2NLE
+         uj7A==
+X-Forwarded-Encrypted: i=1; AL+hErFwYN1mPkjzwYOLZ0Nw7qhDGAMeL/vVWhJ6sY31qOaZI1qciLa98BVOqn0A2lafyGhTdRzIDuw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNwgqsEzq9t2Ehg1iRZa8iRWDxU5lDN/JEzIf5CX/8qU8tlHHo
+	uO0NPQqOEKxMtljWuxqoKJ14zMB1y5LfsrN6MCPkjNz9t9jX7nOp//1e848dWcHavF3Vp3Uj1ki
+	LkaInMCdLtQzvA2qwcSiMqabq11jlIgJFCZ85uO95V02HyIrkTjA2
+X-Gm-Gg: AZFdTZd5AOj8+yMXrzT8i2dn66VavWCzx8IUzPFvCohDwnhXuZqoWmQprMQQS3ZWcWn
+	EJj6+87LVS+jZFEl8pZcg7R/C78ZWS8imWqqmI19aD1ikMgT1fxA1WXJfhyDBgOraxuMZMSYfuv
+	nSUI9uIgnG43RYzKbOOO2sKYZI7YT6J1Zf8i44hPdhrfVgq6dBtVNWocOEDHTRZZSlLOfmf0DsH
+	VBHoKngj7ZoP/gOVqNAkuL526SoPaQjN9h3QAKpAv/LGxIyo1Ue9HVvdSznFvYX9SukprTKEtbI
+	eHx/yQAQ1jZ9cIJEEGAGkkwW2jTHz01KhjN4moHcNzEsSTdpfWAQa2fvKXviQkoNT32Nn3We8EB
+	7JIzSM0huHBYQcRqM0NTK
+X-Received: by 2002:a05:7301:d80e:10b0:386:240c:19d6 with SMTP id 5a478bee46e88-3875212bcb9mr3259867eec.6.1796428608720;
+        Fri, 04 Dec 2026 15:56:48 -0800 (PST)
+Received: from c7-smtp-2026.dev.purestorage.com ([2620:125:9017:12:36:3:6:0])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-3875217d854sm552485eec.4.2026.12.04.15.56.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 15:52:03 -0800 (PST)
-From: Kel Modderman <kelvmod@gmail.com>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Kel Modderman <kelvmod@gmail.com>,
-	Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] media: venus: Skip the IOVA reservation when the range is already reserved
-Date: Sat,  5 Dec 2026 09:51:39 +1000
-Message-ID: <20261204235141.1264368-3-kelvmod@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261204235141.1264368-1-kelvmod@gmail.com>
-References: <20261204235141.1264368-1-kelvmod@gmail.com>
+        Fri, 04 Dec 2026 15:56:48 -0800 (PST)
+X-Relaying-Domain: purestorage.com
+Received: from dev-rjethwani.dev.purestorage.com (dev-rjethwani.dev.purestorage.com [IPv6:2620:125:9025:23::2ea])
+	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 00807400F2;
+	Fri,  4 Dec 2026 16:56:48 -0700 (MST)
+Received: by dev-rjethwani.dev.purestorage.com (Postfix, from userid 1557719937)
+	id F1DA7DCE140; Fri,  4 Dec 2026 16:56:47 -0700 (MST)
+From: Rishikesh Jethwani <rjethwani@purestorage.com>
+To: netdev@vger.kernel.org
+Cc: Rishikesh Jethwani <rjethwani@purestorage.com>,
+	stable@vger.kernel.org,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Ilya Lesokhin <ilyal@mellanox.com>,
+	Aviad Yehezkel <aviadye@mellanox.com>,
+	Boris Pismenny <borisp@mellanox.com>,
+	Daniel Zahka <daniel.zahka@gmail.com>
+Subject: [PATCH net v3 1/9] net: don't fragment skbs that still need device crypto
+Date: Fri,  4 Dec 2026 16:53:48 -0700
+Message-ID: <20261204235642.36653-2-rjethwani@purestorage.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261204235642.36653-1-rjethwani@purestorage.com>
+References: <20261204235642.36653-1-rjethwani@purestorage.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,75 +116,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-venus_reserve_iova_region() has the same problem as Iris: when the
-device tree already reserves IOVA 0 to 0x25800000 for the video codec
-with an "iommu-addresses" reserved-memory node, dma_iova_try_alloc()
-can't get the range and the probe fails with -ENOMEM.
+IP fragmentation runs before TX validation. Fragments can lose
+skb->decrypted, allowing PSP traffic to bypass encapsulation. Copying
+the bit would not make kTLS work either: only the first fragment has
+the TCP header needed for encryption.
 
-Skip the reservation when an IOMMU_RESV_RESERVED region already covers
-it, as for Iris.
+Reject marked skbs before IPv4 or IPv6 builds fragments. In IPv6,
+keep the existing Packet Too Big checks ahead of the new guard.
 
-Claude Code (Claude Opus 5.5) wrote this change and its changelog
-together with the Iris one. It is compile-tested only.
+Found by manual inspection. On two mlx5 hosts with TLS 1.2 AES-GCM-128,
+IPv4 FragCreates increased by 50 on the NIC and 26 on a macvlan
+without the fix, and by zero on both with it. The IPv6 test still got
+Packet Too Big. PSP and the remaining IPv6 paths were inspected only.
 
-Fixes: 953439251b59 ("media: venus: Fix iova allocation from restrict region")
+Fixes: e8f69799810c ("net/tls: Add generic NIC offload infrastructure")
+Fixes: 659a2899a57d ("tcp: add datapath logic for PSP with inline key exchange")
 Cc: stable@vger.kernel.org
-Signed-off-by: Kel Modderman <kelvmod@gmail.com>
+Signed-off-by: Rishikesh Jethwani <rjethwani@purestorage.com>
 ---
- drivers/media/platform/qcom/venus/core.c | 26 ++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ net/ipv4/ip_output.c  | 8 ++++++++
+ net/ipv6/ip6_output.c | 9 +++++++++
+ 2 files changed, 17 insertions(+)
 
-diff --git a/drivers/media/platform/qcom/venus/core.c b/drivers/media/platform/qcom/venus/core.c
-index 7087af32060..07d216e8c05 100644
---- a/drivers/media/platform/qcom/venus/core.c
-+++ b/drivers/media/platform/qcom/venus/core.c
-@@ -7,6 +7,7 @@
- #include <linux/interconnect.h>
- #include <linux/io.h>
- #include <linux/ioctl.h>
-+#include <linux/iommu.h>
- #include <linux/delay.h>
- #include <linux/devcoredump.h>
- #include <linux/list.h>
-@@ -385,6 +386,26 @@ static void venus_unreserve_iova_region(struct device *dev, struct dma_iova_stat
- 		dma_iova_free(dev, &state[i]);
- }
+diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
+index d42d776af273..36ae3d08742a 100644
+--- a/net/ipv4/ip_output.c
++++ b/net/ipv4/ip_output.c
+@@ -770,6 +770,14 @@ int ip_do_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
+ 	struct ip_frag_state state;
+ 	int err = 0;
  
-+static bool venus_iova_region_reserved(struct device *dev, unsigned long start,
-+				       unsigned long size)
-+{
-+	struct iommu_resv_region *region;
-+	LIST_HEAD(resv_regions);
-+	bool reserved = false;
-+
-+	iommu_get_resv_regions(dev, &resv_regions);
-+	list_for_each_entry(region, &resv_regions, list) {
-+		if (region->type == IOMMU_RESV_RESERVED && region->start <= start &&
-+		    region->start + region->length >= start + size) {
-+			reserved = true;
-+			break;
-+		}
-+	}
-+	iommu_put_resv_regions(dev, &resv_regions);
-+
-+	return reserved;
-+}
-+
- static int venus_reserve_iova_region(struct device *dev, struct dma_iova_state **iova_state,
- 				     unsigned long start, unsigned long size)
- {
-@@ -398,6 +419,11 @@ static int venus_reserve_iova_region(struct device *dev, struct dma_iova_state *
- 	if (!state)
- 		return ret;
- 
-+	if (venus_iova_region_reserved(dev, start, size)) {
-+		*iova_state = state;
-+		return 0;
++	/* Still needs kTLS encryption or PSP encapsulation, which neither
++	 * tls_sw_fallback() nor the NIC can apply to fragments.
++	 */
++	if (unlikely(skb_is_decrypted(skb))) {
++		err = -EMSGSIZE;
++		goto fail;
 +	}
 +
- 	end = start + size;
- 	rem = end - max(start, PAGE_SIZE);
- 	dev->bus_dma_limit = end - 1;
+ 	/* for offloaded checksums cleanup checksum before fragmentation */
+ 	if (skb->ip_summed == CHECKSUM_PARTIAL) {
+ 		err = ip_check_csum_start(skb);
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index 5887e537f662..637a3d23c4c2 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -937,6 +937,15 @@ int ip6_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
+ 	}
+ 	if (mtu < hlen + sizeof(struct frag_hdr) + 8)
+ 		goto fail_toobig;
++
++	/* Still needs kTLS encryption or PSP encapsulation, which neither
++	 * tls_sw_fallback() nor the NIC can apply to fragments. Checked only
++	 * now, so that an oversized skb still gets its Packet Too Big above.
++	 */
++	if (unlikely(skb_is_decrypted(skb))) {
++		err = -EMSGSIZE;
++		goto fail;
++	}
+ 	mtu -= hlen + sizeof(struct frag_hdr);
+ 
+ 	frag_id = ipv6_select_ident(net, &ipv6_hdr(skb)->daddr,
 -- 
-2.55.0
+2.50.1
 
