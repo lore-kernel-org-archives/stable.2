@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386677;
-	b=Q/guPT9rnPnObVUuiQ4Ft/0dEZZyMwdeBM9qETDDm5D97OTt9xTsg66RgpeOSCP8I98J
-	 3iYobIdZ3i/BzYXKfNXqooRFr2LcCw4hxsiLVVqggIyZm5plsoUWS6QzMhYy5Po1tpSaV
-	 odBw139vHPesBsV9ytW65dwxrS6RQ4jYXyq6YfR/SNipc6sc2NBqVchVa0431kdPqD7OQ
-	 z+uJ/fVtsJuYB9LfVHY9jue5Dd/QXrDjp5rBNcHJs9pVFgzbA9d4+cChCIUj0OlnteGcL
-	 ZMLNXa/HhHgLvVXrw8YvaQNlHN03Cf3Pi8glFHs5mR3bpIkDnj6Ktwih/gldrAgyG8Q==
+	t=1796386678;
+	b=F1uuQivQKwBhYnXtpuHS0SF/AsG6PDPdXSC6OomiiqGkNSAvxk1B6fSJDxiTKZU7CUfE
+	 DQIhv16qROGbO2ZY69+3pSp+TcJ69ZnmRUZ7qJX0vT/R2g1h/WWHJsecmkYCTxE9c6ABN
+	 7cG4hKSm3+Sl7OdUQY3vgiVozoPagMH/7jGq3Sp6R274l7AxaXYzn7aSaqzoh+YmqOlrS
+	 rnIDWdmpg5IsOntQ53KIlAc3gpUNUguyq5kDSexKn4OnyVbs0DBCj6jhQO6z3pKUT4Kwg
+	 1MMyprXp5H1xDkyqovBD52NR5AdiosKpWDZuVDQkm8CEu9pK1xwWSTgDa4zT9zcIJaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386678;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=W86WpTMnY4eNkGXAJN1KBTFqYlTXCpaf6oUL0p4WjGc=;
-	b=PKMKUqMxkhHj1ylJ+328ZRO+oB0qbsY+0gKB0GT46a3wS1zIBGrYAdc1bxyO3BGqQI5+
-	 PQAFGHOS4HMGmdtQo1vAH09uPBAyhCpmAfD500FLCaycL4Gklp6LM2ZH1f3LkcEi6fM2J
-	 yyL6I+gkYji6n5uAVM4PWy0NxOF7eL8/zExM8PNwvKnYQyFj2GhquyUNtFEbIkUaeP0u/
-	 geZQlz6/xN9PII6rCBSHG2br/HgeCLy0Vq78Dh3p25+n96aS3HacbrQ+nLgsKhd5k3orr
-	 EzD6eTqkn0Elgyebedm5dFvsJoNixIuHqRkVXU/eKVNQk/Fm7oFuHUjh23wgajaVzxw==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=LWF1HKwZlv1iAng3KD4gDK3OzHD9NmsAxMsHJFKOHTQ=;
+	b=jk3MnP3bNctnVmY7cAzMfHkSneOAA7Ni6qRGiKvWGzRnwBAygg03CL6dzqFxbkyjkWCj
+	 zSlaaAhc2PodW4s2/yNHl9YSIu75t7d4IZkwSbgtj3hxxUe1luwpRfHNHY33oo1tRfEdL
+	 /63Y6CNBh9gmadbUutQom9cl7w5XcX/XRiV6vgy7Tul5zSR2FbJM5sQKDfEPCUObwAcln
+	 qM18yv/27//ZSwe/woqp32ay9Y8wCU3XJFtnKOhslQJfPSBZ/Az0M6LaSvyHVbsUe3w89
+	 9wslKx5z1/y0Eo/xGOTOQGXGyvHQDUdv61jOxyyO0e9XKyUNjGPPv355FR5ie/4fwvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHOWxbaR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vj8SCwfc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33639606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 12:17:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B8D606A330;
+	Fri,  4 Dec 2026 12:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHOWxbaR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29DD41F000C2;
-	Fri,  4 Dec 2026 12:17:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386677;
-	bh=W86WpTMnY4eNkGXAJN1KBTFqYlTXCpaf6oUL0p4WjGc=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vj8SCwfc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CE831F000C2;
+	Fri,  4 Dec 2026 12:17:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796386677;
+	bh=LWF1HKwZlv1iAng3KD4gDK3OzHD9NmsAxMsHJFKOHTQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KHOWxbaR56EJ0rhZgbNbDY/R/4NyPz8nDrBjsGnLNzfd3Kp5MUMclofq6TwnAvDEU
-	 bEts7ep5YWze/COTtWO3tsgE41uX6THUzrcezHHbJ7ytoBUcutCAehStx8yTlxx0m7
-	 sC6Qb0Bd/nXNCn6m0IpsN/+1iNy4OLYC93Xa5nlck6LEEiYUhWD7pKQyUCn6ZHv7BJ
-	 8QpNszJeEKG0fQUsSqikl7QT2XFNfqETqzvTl2JyZOn8XEU9vDn/h3W0kBYfaCeAz7
-	 qS1cgdGlYjBxoZop+tbjXgHS6939YqkaO/rGQ/y/1lYMIXaczQ+QVIQ2EGGcC3DnEQ
-	 oRrSdHMEDA5DA==
-From: Sasha Levin <sashal@kernel.org>
+	b=vj8SCwfch1mJWv0IPdamELx5hLDL6U7s4CYPKv1GyP6igzFWLodS+VMphLo0huNlE
+	 J38in6JHTNKfRZYNAaaandJ0d2jt8np28I5nifNng49MeMWsskQnzhwjgxmQkX94DA
+	 JJU8UObaJ5lNHCk6twHJwFFHpJ2N2u57UajKBzlA=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Stefano Brivio <sbrivio@redhat.com>,
-	Justin Iurman <justin.iurman@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] udp: use skb_set_transport_header_careful() in __udp6_lib_err_encap()
-Date: Fri,  4 Dec 2026 07:17:54 -0500
-Message-ID: <20261204121747.3000895-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120203-snowbound-duration-4fc5@gregkh>
-References: <2026120203-snowbound-duration-4fc5@gregkh>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Gautam Menghani <gautam@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Subject: [PATCH 6.6 1064/1167] KVM: PPC: Book3S HV: Take SRCU read lock around kvmppc_h_page_init() call
+Date: Fri,  4 Dec 2026 19:08:11 +0900
+Message-ID: <20261204100729.910118366@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+References: <20261204100702.047403948@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,67 +64,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Eric Dumazet <edumazet@kernel.org>
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 02f578b736f1524ed73ef879fb1cf1ba4a875aa4 ]
+------------------
 
-skb->transport_header is a 16-bit offset from skb->head, and U16_MAX is
-reserved as the "not set" value. skb_set_transport_header() silently
-truncates an offset that does not fit.
+From: Gautam Menghani <gautam@linux.ibm.com>
 
-__udp6_lib_err_encap() stores @offset, computed by icmpv6_notify() from
-the extension headers of the packet embedded in an ICMPv6 error. Should
-the value be truncated, the tunnel encap_err_lookup() and err_handler()
-callbacks would read the UDP header at the wrong place.
+commit b04be22bf6ea06b92bff7850328a8057b8d964ae upstream.
 
-Since commit 3744b0964d52 ("ipv6: Implement limits on extension header
-parsing") a single chain is bounded to IP6_MAX_EXT_HDRS_CNT headers
-(24576 bytes), so this needs a large skb->data - skb->head on top of it,
-for instance after several nested decapsulations, each of them possibly
-pulling its own extension header chain, since @offset is relative to
-the IPv6 header embedded in the ICMPv6 error. No reproducer was written,
-this is hardening.
+Since there is no srcu read lock around kvmppc_h_page_init(), a
+"suspicious rcu_dereference_check() usage" can be triggered by running
+host linux with CONFIG_PROVE_RCU=y and the following code in the guest:
 
-Use skb_set_transport_header_careful() and return an error if the
-offset can not be stored, in which case udpv6_err() ignores the
-ICMPv6 error. Do this before changing the network header, so that
-nothing has to be restored on failure.
+plpar_hcall_norets(H_PAGE_INIT, H_ZERO_PAGE, phys_addr, 0);
 
-Fixes: a36e185e8c85 ("udp: Handle ICMP errors for tunnels with same destination port on both endpoints")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Stefano Brivio <sbrivio@redhat.com>
-Link: https://patch.msgid.link/20261113124625.4010206-6-edumazet@kernel.org
-Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+ =============================
+ WARNING: suspicious RCU usage
+ 7.0.0-dirty #227 Not tainted
+ -----------------------------
+./include/linux/kvm_host.h:1074 suspicious rcu_dereference_check() usage!
+
+other info that might help us debug this:
+
+rcu_scheduler_active = 2, debug_locks = 1
+1 lock held by qemu-system-ppc/2093:
+ #0: c000000354197ab0 (&vcpu->mutex){+.+.}-{3:3}, at: kvm_vcpu_ioctl+0x10c/0xaf0
+
+stack backtrace:
+CPU: 30 UID: 0 PID: 2093 Comm: qemu-system-ppc Not tainted 7.0.0-dirty #227 PREEMPT(full)
+Hardware name: IBM,9080-HEX POWER10 (architected) 0x800200 0xf000006 of:IBM,FW1060.60 (NH1060_158) hv:phyp pSeries
+Call Trace:
+[c00000033e1bf430] [c000000001b3dbd4] dump_stack_lvl+0xc8/0x130 (unreliable)
+[c00000033e1bf470] [c0000000003da964] lockdep_rcu_suspicious+0x1f4/0x290
+[c00000033e1bf520] [c000000000231424] gfn_to_memslot+0x1b4/0x1c0
+[c00000033e1bf560] [c00000000023637c] kvm_clear_guest+0x9c/0x110
+[c00000033e1bf5c0] [c0000000002714a4] kvmppc_h_page_init+0x160/0x1a0
+[c00000033e1bf610] [c00000000026c040] kvmppc_pseries_do_hcall+0x1930/0x1940
+[c00000033e1bf6d0] [c00000000026fb18] kvmppc_vcpu_run_hv+0x268/0x800
+[c00000033e1bf7a0] [c000000000246b30] kvmppc_vcpu_run+0x30/0x50
+[c00000033e1bf7c0] [c000000000241ed4] kvm_arch_vcpu_ioctl_run+0x364/0x530
+[c00000033e1bf860] [c00000000022b870] kvm_vcpu_ioctl+0x1b0/0xaf0
+[c00000033e1bfa50] [c0000000009b4514] sys_ioctl+0x144/0x190
+[c00000033e1bfab0] [c000000000034330] system_call_exception+0x170/0x370
+[c00000033e1bfe50] [c00000000000d05c] system_call_vectored_common+0x15c/0x2ec
+
+Fix this by taking a srcu read lock around kvmppc_h_page_init().
+
+Fixes: 2d34d1c3bbfd ("KVM: PPC: Book3S HV: Implement virtual mode H_PAGE_INIT handler")
+Cc: stable@vger.kernel.org # 5.2+
+Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20261012082922.218799-5-gautam@linux.ibm.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
-Depends on <20261204121247.2991699-1-sashal@kernel.org>
+ arch/powerpc/kvm/book3s_hv.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
- net/ipv6/udp.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+--- a/arch/powerpc/kvm/book3s_hv.c
++++ b/arch/powerpc/kvm/book3s_hv.c
+@@ -1313,9 +1313,11 @@ int kvmppc_pseries_do_hcall(struct kvm_v
+ 			ret = kvmhv_copy_tofrom_guest_nested(vcpu);
+ 		break;
+ 	case H_PAGE_INIT:
++		idx = srcu_read_lock(&kvm->srcu);
+ 		ret = kvmppc_h_page_init(vcpu, kvmppc_get_gpr(vcpu, 4),
+ 					 kvmppc_get_gpr(vcpu, 5),
+ 					 kvmppc_get_gpr(vcpu, 6));
++		srcu_read_unlock(&kvm->srcu, idx);
+ 		break;
+ 	case H_SVM_PAGE_IN:
+ 		ret = H_UNSUPPORTED;
 
-diff --git a/net/ipv6/udp.c b/net/ipv6/udp.c
-index efda97a61b8b5..bb7030ba5abcf 100644
---- a/net/ipv6/udp.c
-+++ b/net/ipv6/udp.c
-@@ -578,12 +578,13 @@ static struct sock *__udp6_lib_err_encap(struct net *net,
- 	network_offset = skb_network_offset(skb);
- 	transport_offset = skb_transport_offset(skb);
- 
-+	/* Transport header needs to point to the UDP header */
-+	if (unlikely(!skb_set_transport_header_careful(skb, offset)))
-+		return ERR_PTR(-EINVAL);
-+
- 	/* Network header needs to point to the outer IPv6 header inside ICMP */
- 	skb_reset_network_header(skb);
- 
--	/* Transport header needs to point to the UDP header */
--	skb_set_transport_header(skb, offset);
--
- 	if (sk) {
- 		up = udp_sk(sk);
- 
--- 
-2.53.0
 
