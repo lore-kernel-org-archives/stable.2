@@ -1,59 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356749;
-	b=15DfjYygo6DRY72FmqENgcDWsf2Nn5C3IvD0usambxUdbq4en6ABC35oN7tHBiisz2hI
-	 RufcNLGqSXnuNyDy7NyugBkEWHETVlDVSjasDwX65WTRwYLZRxmcql+PlJBlsNTc1iLoX
-	 r0MMjEisMOwq3EsT3px+lhAJy1WXUzI2jmA3bDRnTzlbI/TBekf1MWv+c6bZmvO8qjgAZ
-	 6N74xbRHYg5Qi5cjLYg8GUp6IAGPMnjh6nKsnlOBHzApTWUgqEl09yJa2X5FasvXSaAgn
-	 dyq+gl1Txb96Cx+znn+wCkICMsgazhddKAre3F8dG3aYjLsMBf6NDHND2scuSy94vmw==
+	t=1796356751;
+	b=Z09k3/8jZAyAac8MiSQ+/KCEbkC0FiEM1eE9UYBu5+3DyjCF1XjYY8UXxLbQuvBYFmsu
+	 BkpHH8/GOQZDZgYlueJSNwu1cj9oRbAYedU0JdW1+F1qdfyqQc+wh0EgP0uAVgygXkDLG
+	 eFcnWVUcUVH3DAyMW1gLIB/HQoHUiediPzxXQljLmD9z6LDy0749iWpLt/QSvPP08TJtr
+	 PTGMFb9icorX73Tzk4R9QBzocVg2U6p5OGJa2xBSDo0vE7HybYJKdktzwGVGiUBn3FxoG
+	 vtwMwhcB8GFaxP6vPm2f15vYil4iskmkoh8pzO4bJZDLqKwS9a5JZ8hsAL0vsitmqSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356751;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=EBWrc2DXf5U4NoJxOA0oVDkvS55T7ye8hcgyIyaUmN0=;
-	b=V4Wxsy1Tdzp5mytf41cXdjz23LWB3ivivBJPY5YHpWhMEOMNS1ySXnscquyXbhcQWqwO
-	 rWlWxZ90ylbK6FECNit2boGZ0YP/4Ld7QWVcTx1rGlS0s1NP5HYpXtUpG9qesRmPX60f3
-	 M7+qHtxJXewKICpRWkqXevC7Qtzmi/yxAZsjkzMW6uYbWpHg5M2tLRB/55PzBIR/BGMi8
-	 Z1SFYv68N9uaPNdWdzmi0P278JTZKz1tIP7ClJzE/F5Qi9GZUrv3e1nrJ97OkXPslzptC
-	 9PVdM0ej6yT7Z/H3coY/Nh45glZgyBfU9vTMydBM332caubCuJ6FtfPIlkI0Yp5XhRw==
+	bh=Qcsf7zQSv2wOdSTgAd3sZWD9V0Vo62EsoTZaU5w24dw=;
+	b=2qjGFUhr/qnzVCESUbAvT7bvEQK3BivAdkVpXpdchWahPa0klVdjYAT32HI7foGRg8+A
+	 wTwugjV5gx3oahE45247+c6YZTnJe8p9cIfhkebhWYPQ5fFsRqGUGNQihtg48ZlSiBp0x
+	 PTA1zmMs7NQIXEpwU5wg7pn6fL1pSlvp0X1oe/dyWL21YdLbNF1MXlojmg8fYu5h7+/Jo
+	 KNP+fhxfNfRAIB9UkwHEmyIQxUd7VpUaUu4fPdwfAa/X77P29DBkg8NUohKON1sCOLNVy
+	 0GHLMOALSu9XVg0kfGZjMXvYF22V7iRWQLEGH4HiIHuDH2Xvi5RNyo8VXHhRsKejjaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sa+EHX1D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fIGxcJPP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E14606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:59:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A153606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:59:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sa+EHX1D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C7B01F000C2;
-	Fri,  4 Dec 2026 03:59:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fIGxcJPP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A4181F000CE;
+	Fri,  4 Dec 2026 03:59:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796356749;
-	bh=EBWrc2DXf5U4NoJxOA0oVDkvS55T7ye8hcgyIyaUmN0=;
+	s=k20260515; t=1796356751;
+	bh=Qcsf7zQSv2wOdSTgAd3sZWD9V0Vo62EsoTZaU5w24dw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Sa+EHX1DCpnM0KBRpnHIX+w2ONPlQXHeHCApVlpPv6VVVo5Lhbug0ELXECo4jdoew
-	 gYgCd+D+VI0Hv3HguviP9Nq7kMhcuJw2+6cyV01ThTy7BbqL2dbgwePrwxFber/7R2
-	 flZenJEpRciv8/SwtICLmhdawT4z0XFuRXhvdI2xrxP4PLjo5U1hnT6dH5BmY0pNg3
-	 515TnHFiQwrdcu7c2mNrHRnMsSbyA+wuw7ukmiSqBfH9JHrZ4DGC8FpbQRODEhLLER
-	 zPgjcy+XjR4+TnJBwW67yKmfhYqL5KvmbhooVF6fZjrxWOyRfanz848uc/KgfPtNn5
-	 pMQhW/6Hrt9UA==
+	b=fIGxcJPPfFYDIp9Lc+YcD9tv8f6FnvgAJp/d0ZxIlPU6nTwXir/QclMMdgjfhpNSl
+	 XXFrJaQUGHa05g5gusgVUDsTBEZCSsBn6XA9dSj+YX2CFSxiMI9dx8ZZmkEFa/hC8X
+	 FlRgaAtD6OXWBCdiQNOWSEc2njXvKeAk/8/DxqUQUVktkdYpOyoxwj/cfvIAwTx1hR
+	 RIu/0hBhZN/ON/5nfQSELRz+W7jlNALJ2oGvfJiEygAHCRsWiyHnezKbLwp1Q8H9Si
+	 BtuUIKcJJGJcp9ZBQEBrk35BJ7kv4ZDwWumN2rzqmSGbmQ1qhO0AeMD0mxL+KNlTTg
+	 dVsqH8w5aQG6A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: "Vishal Moola (Oracle)" <vishal.moola@gmail.com>,
-	Rik van Riel <riel@surriel.com>,
-	Yang Shi <shy828301@gmail.com>,
-	Kefeng Wang <wangkefeng.wang@huawei.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Hugh Dickins <hughd@google.com>,
+	Zi Yan <ziy@nvidia.com>,
+	Zach O'Keefe <zokeefe@google.com>,
+	SJ Park <sj@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	"Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+	Pedro Falcato <pfalcato@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 1/2] mm/khugepaged: convert collapse_pte_mapped_thp() to use folios
-Date: Thu,  3 Dec 2026 22:59:06 -0500
-Message-ID: <20261204035900.2507447-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y 2/2] mm/khugepaged: don't map folios that are not uptodate in MADV_COLLAPSE
+Date: Thu,  3 Dec 2026 22:59:07 -0500
+Message-ID: <20261204035900.2507447-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120201-basis-idiom-f1a8@gregkh>
+In-Reply-To: <20261204035900.2507447-1-sashal@kernel.org>
 References: <2026120201-basis-idiom-f1a8@gregkh>
+ <20261204035900.2507447-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,163 +71,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: "Vishal Moola (Oracle)" <vishal.moola@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-[ Upstream commit 98b32d296d95d7aa0516c36b72406277412268cd ]
+[ Upstream commit 043a2260b96ffc13121a1dd65282e67eb2e1d8a8 ]
 
-This removes 2 calls to compound_head() and helps convert khugepaged to
-use folios throughout.
+madvise(MADV_COLLAPSE) can map PMD-sized pagecache folios that are not
+uptodate. For example, shmem fallocate() can put such folios into the
+page cache.
 
-Previously, if the address passed to collapse_pte_mapped_thp()
-corresponded to a tail page, the scan would fail immediately. Using
-filemap_lock_folio() we get the corresponding folio back and try to
-operate on the folio instead.
+collapse_file() already refuses to proceed with folios that are not
+uptodate. Let's just do the same in try_collapse_pte_mapped_thp() and skip
+such folios, leaving handling to the page faults.
 
-Link: https://lkml.kernel.org/r/20231020183331.10770-6-vishal.moola@gmail.com
-Signed-off-by: Vishal Moola (Oracle) <vishal.moola@gmail.com>
-Reviewed-by: Rik van Riel <riel@surriel.com>
-Reviewed-by: Yang Shi <shy828301@gmail.com>
-Cc: Kefeng Wang <wangkefeng.wang@huawei.com>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Stable-dep-of: 043a2260b96f ("mm/khugepaged: don't map folios that are not uptodate in MADV_COLLAPSE")
+Note that collapse_file() effectively clears shmem folios through
+shmem_get_folio(); let's keep this fix simple and simply let the page
+fault path deal with that.
+
+Fixes: 34488399fa08 ("mm/madvise: add file and shmem support to MADV_COLLAPSE")
+Reported-by: Chris Mason <mason@kernel.org>
+Cc: stable@vger.kernel.org
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Acked-by: Hugh Dickins <hughd@google.com>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: Zach O'Keefe <zokeefe@google.com>
+Reviewed-by: SJ Park <sj@kernel.org>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Link: https://patch.msgid.link/20261105-set_huge_pmd_uptodate-v1-1-a78d8a1b7117@kernel.org
+Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/khugepaged.c | 45 ++++++++++++++++++++-------------------------
- 1 file changed, 20 insertions(+), 25 deletions(-)
+ mm/khugepaged.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index 2eae83f34c76c..a870ed3d6b98d 100644
+index a870ed3d6b98d..e2b7819ce36ed 100644
 --- a/mm/khugepaged.c
 +++ b/mm/khugepaged.c
-@@ -1475,7 +1475,7 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 	bool notified = false;
- 	unsigned long haddr = addr & HPAGE_PMD_MASK;
- 	struct vm_area_struct *vma = vma_lookup(mm, haddr);
--	struct page *hpage;
-+	struct folio *folio;
- 	pte_t *start_pte, *pte;
- 	pmd_t *pmd, pgt_pmd;
- 	spinlock_t *pml = NULL, *ptl;
-@@ -1508,19 +1508,14 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 	if (userfaultfd_wp(vma))
- 		return SCAN_PTE_UFFD_WP;
- 
--	hpage = find_lock_page(vma->vm_file->f_mapping,
-+	folio = filemap_lock_folio(vma->vm_file->f_mapping,
- 			       linear_page_index(vma, haddr));
--	if (!hpage)
-+	if (IS_ERR(folio))
- 		return SCAN_PAGE_NULL;
- 
--	if (!PageHead(hpage)) {
--		result = SCAN_FAIL;
--		goto drop_hpage;
--	}
--
--	if (compound_order(hpage) != HPAGE_PMD_ORDER) {
-+	if (folio_order(folio) != HPAGE_PMD_ORDER) {
- 		result = SCAN_PAGE_COMPOUND;
--		goto drop_hpage;
-+		goto drop_folio;
+@@ -1518,6 +1518,12 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
+ 		goto drop_folio;
  	}
  
++	/* Leave any uninitialized folios to the page fault path. */
++	if (!folio_test_uptodate(folio)) {
++		result = SCAN_FAIL;
++		goto drop_folio;
++	}
++
  	result = find_pmd_or_thp_or_none(mm, haddr, &pmd);
-@@ -1534,13 +1529,13 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 		 */
- 		goto maybe_install_pmd;
- 	default:
--		goto drop_hpage;
-+		goto drop_folio;
- 	}
- 
- 	result = SCAN_FAIL;
- 	start_pte = pte_offset_map_lock(mm, pmd, haddr, &ptl);
- 	if (!start_pte)		/* mmap_lock + page lock should prevent this */
--		goto drop_hpage;
-+		goto drop_folio;
- 
- 	/* step 1: check all mapped PTEs are to the right huge page */
- 	for (i = 0, addr = haddr, pte = start_pte;
-@@ -1565,7 +1560,7 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 		 * Note that uprobe, debugger, or MAP_PRIVATE may change the
- 		 * page table, but the new page will not be a subpage of hpage.
- 		 */
--		if (hpage + i != page)
-+		if (folio_page(folio, i) != page)
- 			goto abort;
- 	}
- 
-@@ -1580,7 +1575,7 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 	 * page_table_lock) ptl nests inside pml. The less time we hold pml,
- 	 * the better; but userfaultfd's mfill_atomic_pte() on a private VMA
- 	 * inserts a valid as-if-COWed PTE without even looking up page cache.
--	 * So page lock of hpage does not protect from it, so we must not drop
-+	 * So page lock of folio does not protect from it, so we must not drop
- 	 * ptl before pgt_pmd is removed, so uffd private needs pml taken now.
- 	 */
- 	if (userfaultfd_armed(vma) && !(vma->vm_flags & VM_SHARED))
-@@ -1604,7 +1599,7 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 			continue;
- 		/*
- 		 * We dropped ptl after the first scan, to do the mmu_notifier:
--		 * page lock stops more PTEs of the hpage being faulted in, but
-+		 * page lock stops more PTEs of the folio being faulted in, but
- 		 * does not stop write faults COWing anon copies from existing
- 		 * PTEs; and does not stop those being swapped out or migrated.
- 		 */
-@@ -1613,7 +1608,7 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 			goto abort;
- 		}
- 		page = vm_normal_page(vma, addr, ptent);
--		if (hpage + i != page)
-+		if (folio_page(folio, i) != page)
- 			goto abort;
- 
- 		/*
-@@ -1633,8 +1628,8 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 
- 	/* step 3: set proper refcount and mm_counters. */
- 	if (nr_ptes) {
--		page_ref_sub(hpage, nr_ptes);
--		add_mm_counter(mm, mm_counter_file(hpage), -nr_ptes);
-+		folio_ref_sub(folio, nr_ptes);
-+		add_mm_counter(mm, mm_counter_file(&folio->page), -nr_ptes);
- 	}
- 
- 	/* step 4: remove empty page table */
-@@ -1658,14 +1653,14 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- maybe_install_pmd:
- 	/* step 5: install pmd entry */
- 	result = install_pmd
--			? set_huge_pmd(vma, haddr, pmd, hpage)
-+			? set_huge_pmd(vma, haddr, pmd, &folio->page)
- 			: SCAN_SUCCEED;
--	goto drop_hpage;
-+	goto drop_folio;
- abort:
- 	if (nr_ptes) {
- 		flush_tlb_mm(mm);
--		page_ref_sub(hpage, nr_ptes);
--		add_mm_counter(mm, mm_counter_file(hpage), -nr_ptes);
-+		folio_ref_sub(folio, nr_ptes);
-+		add_mm_counter(mm, mm_counter_file(&folio->page), -nr_ptes);
- 	}
- 	if (start_pte)
- 		pte_unmap_unlock(start_pte, ptl);
-@@ -1673,9 +1668,9 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 		spin_unlock(pml);
- 	if (notified)
- 		mmu_notifier_invalidate_range_end(&range);
--drop_hpage:
--	unlock_page(hpage);
--	put_page(hpage);
-+drop_folio:
-+	folio_unlock(folio);
-+	folio_put(folio);
- 	return result;
- }
- 
+ 	switch (result) {
+ 	case SCAN_SUCCEED:
 -- 
 2.53.0
 
