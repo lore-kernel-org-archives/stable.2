@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389442;
-	b=1pzl5ylNJkUCsfzwaRRhZPZbzK4SguhRQpbgZIxjtoe+Mxi5TXhJ5oOkGbjaj/9/zdMD
-	 AzojMczFMYjkAbBs1ZD/fnJcP9BAoIA8h9367NHQQbEvwVDVu045x5/jl+ivYHVvgsmy5
-	 qAuLinAsNSJr3awFjRklXKtGZpNWpLWDeT+dH0SzTxOZhlJGn8PvxokxvB+tvM2JMwgyh
-	 nd5jCr50ZgsggGNkquvWkq6+LorBdlaDnkLzsdkS0BCikvPvh+h+l6jrh3LyNryGEyrzn
-	 ZCsA6pY69iXKyY8ud+6cKNTm7DmSZa6kdk3VqjkSaMgHJzW0+aXRv7u+nwbUpe71HIw==
+	t=1796389444;
+	b=l6XwyuGeMbLbi8WnAoP53sePrbLGdaJJGepQmsG03jZq1FOcdD4CJaSrRoG2WXA/5tkY
+	 ZSgcHPUcPome7eVrH6deO6kgUHV+iCRUA/ROXJ/ESMqV6ERlLGoz4Getpp9MFgE/bFb/o
+	 6/40DtNU9Qf1VGUjev/pL7cx/Iomeqio9FFZh9xugTL24tWHMA77WQjcygLdenvTEmMvP
+	 bnfV7D5E8GYgnumB+nfY2OjgHergolzyROzvF6cig6NG9jnt48LZYHjuF8NCTbzx6HUsJ
+	 ZxNC6A2CR6+2DiYTHQkBWMEiiKrwww8mXnKKKrKhRELbGnhLNzv29Hfn7FK6mNkbwzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389444;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fNDE196VWZQiIV7Hr3iv+LKRroKCn1NWrG8UQxHzkVc=;
-	b=UMgb99u67Emzsfn08FhVXH8OCiFjGsdk1tG7pYwDDtZgyvFnbb1Vx57FZ8skR0E3ObyH
-	 dvAWFpeK/Hc9J+y44IasxWpx2zURo/BHRwT8tnp1rg4qzF2tIRtC1Y6Q2n80qnAPpFrFL
-	 /t7oMREUpRQvMBUi0KLIPYJqAl8rGkJXHU1tNtDAxELywPzUXfqyRy+yxFls/HCN2y2yu
-	 Bg6/txOyPblG1LNqw4aQgmjNYLEu9P22b1MHHD7ciMF+Ox+Lo/0jBGrVdASKAFVgwCLmC
-	 lt4h+r80uKTTUDr/jyuMogFYOLIhLpN100gbSeFVIslTyNnRQiNqDlz2QSP5n1h4JHg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=+7tdokYJ4ihGGwM1h0hG7BoPFR4pQ4zJwfg1ulsFrco=;
+	b=j4/0LfUK5n6P8Il/jaRKeyTCThX/bTa5IfSZESNL5lQJZZhqwqmYuirKmpTqXCKMH+l1
+	 6jt4PZVztMAJ0WUuBFxcjlIUAE1SOF+IpZEycuWdPGM7Ou2/5+IQnFgzKpXudC743Q3LQ
+	 9cg6lNhmKBWhq/LwoAUoHT0v9sdx4+pppN00OYYUAWTzI/FKyO4pwnrV+UIxhE+oN0I3I
+	 yd9iO6vZ/GckNgzXh3PuPj8IVcuVmLE25NFqYuZjoPW+ncQkbKxCokwlOe+hRGivZA/4I
+	 y83zIlXCjdrSuIzN97axiZZ2D4RhbxKTguK1tPCdorNYTUbXYgushQCBTVtuYes3RRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SoSsqiSu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkketZfp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D959606A322;
-	Fri,  4 Dec 2026 13:04:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6110D606A32C
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 13:04:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SoSsqiSu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DD751F00931;
-	Fri,  4 Dec 2026 13:04:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389441;
-	bh=fNDE196VWZQiIV7Hr3iv+LKRroKCn1NWrG8UQxHzkVc=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkketZfp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8449F1F00934;
+	Fri,  4 Dec 2026 13:04:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796389444;
+	bh=+7tdokYJ4ihGGwM1h0hG7BoPFR4pQ4zJwfg1ulsFrco=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SoSsqiSuf2J1+dwEX2h/Kts/QeXplOqWBbw0gw/7jjqDU+amDgMlnLYyVeavkZx4H
-	 QjOF/ubB3GpW+wCZhjzFbjxm4NGEOGr4XD65yxSG3kaIK/0rRQeGYdUHVB7aurfVV3
-	 dii+So0ylJn/Vn6l4CpOM4lRa4ytUEpPmypwy314=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=KkketZfp92oSEUpUxr8SWLxCFqAQm0JGBytirV/4x0PaT0av5aHQriZPYPzTZZDhx
+	 pVrEelXHii0/CZfpt1TmO1jC56NMLz2PD7BbJrxAoOonPg2m5fyY+dSTuf/3Jsin1i
+	 lS5xDKelb2eIvligR0ivN9RiqplUV7g1/Rfz3/sZtTX6x3Dy1us0djxSJOAF37DP4x
+	 AXb7IttDOHgvRqBY+6BplMJ/Hz2uvET+qptHp7+hfbdLBKEUFAsoQKVA1FJ9Br2wHF
+	 F4NZQpb+jsHBI/PsNufxgKkyi6Gdn13EWE2suGvidGnHRqZxiMITH7zCJi8RKsRsF5
+	 4sjgYDTTR3dnw==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Weitao Wang <WeitaoWang-oc@zhaoxin.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Koichiro Den <den@valinux.co.jp>,
-	Thomas Gleixner <tglx@linutronix.de>
-Subject: [PATCH 6.1 0993/1059] x86/apic/msi: Fix MSI interrupt affinity configuration
-Date: Fri,  4 Dec 2026 19:08:44 +0900
-Message-ID: <20261204100709.717146659@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
-References: <20261204100643.980430235@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Cc: Parmjot Singh <parmjotsinghrobot@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] ALSA: hda/realtek: Enable mute LEDs on HP Envy x360 15-ew0xxx
+Date: Fri,  4 Dec 2026 08:04:02 -0500
+Message-ID: <20261204130355.3104413-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120304-subfloor-volley-db26@gregkh>
+References: <2026120304-subfloor-volley-db26@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,69 +61,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+From: Parmjot Singh <parmjotsinghrobot@gmail.com>
 
-------------------
+[ Upstream commit 2c2f36d275fefdea7e1dfc251b4fee246298dedc ]
 
-From: WeitaoWang-oc <WeitaoWang-oc@zhaoxin.com>
+The HP ENVY x360 2-in-1 Laptop 15-ew0xxx (103c:8a2a) has speaker and
+mic mute LEDs that are left unconfigured by the existing two-amplifier
+quirk. On its ALC245 codec the speaker LED uses coefficient 0x0b bits
+3:2 and the mic LED uses active-low GPIO 2.
 
-commit 068d82afd070beb8ea32c8ee64d685af7d3f36e2 upstream.
+Select the existing combined CS35L41 I2C and x360 mute LED fixup for
+this board. On an equivalent Arch Linux 7.2.14 backport, both physical
+LEDs responded, both native ALSA LED triggers followed the onboard
+mixer switches, and both CS35L41 amps loaded their protection firmware.
 
-The two step update sequence in msi_set_affinity() is required for MSI
-interrupts which cannot be migrated atomically, i.e. devices which do not
-provide MSI masking.
+Codex helped trace the ALSA LED controls, prepare the change and
+write the commit message. The LEDs were verified on the laptop.
 
-The MSI message update writes address and data registers separately, so such
-a device can raise an interrupt in between, which results in a message built
-from half updated state: a stray interrupt on a stale vector and a possibly
-lost device interrupt.
-
-The update sequence is selected by a per interrupt quirk flag, which is set
-for interrupts which cannot use reservation mode. Reservation mode is only
-enabled for maskable interrupts, i.e. devices which provide MSI-X or
-mask support, so the quirk flag is the inverse of the reservation mode
-bit.
-
-The removal of the quirk flag replaced the flag check with a reservation mode
-check, but dropped the negation of the removed condition:
-
-   - if (!irqd_msi_nomask_quirk(irqd) || ...)
-   + if (!irqd_can_reserve(irqd) || ...)
-
-As the quirk flag is the inverse of the reservation mode bit, the replacement
-inverted the condition and selects the wrong update path for every interrupt:
-non-maskable interrupts take the direct update path again, which reopens the
-race, while maskable interrupts needlessly go through the two step update.
-
-Restore the original condition so that the direct update path is selected when
-reservation mode is enabled, which also matches the comment above the check:
-direct update is possible when the MSI is maskable, which is the case when the
-reservation mode bit is set.
-
-  [ bp: Massage commit message. ]
-
-Fixes: b56ebe7c896d ("x86/apic/msi: Fix misconfigured non-maskable MSI quirk")
-Signed-off-by: Weitao Wang <WeitaoWang-oc@zhaoxin.com>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Reviewed-by: Koichiro Den <den@valinux.co.jp>
-Acked-by: Thomas Gleixner <tglx@linutronix.de>
-Cc: stable@vger.kernel.org # v6.1+
-Link: https://patch.msgid.link/20261016181016.3850-1-WeitaoWang-oc@zhaoxin.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: aa8e3ef4fe53 ("ALSA: hda/realtek: Add quirks for various HP ENVY models")
+Cc: stable@vger.kernel.org
+Signed-off-by: Parmjot Singh <parmjotsinghrobot@gmail.com>
+Link: https://patch.msgid.link/20261122061908.130239-1-parmjotsinghrobot@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kernel/apic/msi.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/pci/hda/patch_realtek.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/arch/x86/kernel/apic/msi.c
-+++ b/arch/x86/kernel/apic/msi.c
-@@ -62,7 +62,7 @@ msi_set_affinity(struct irq_data *irqd,
- 	 * - The interrupt is not yet started up
- 	 * - The new destination CPU is the same as the old destination CPU
- 	 */
--	if (!irqd_can_reserve(irqd) ||
-+	if (irqd_can_reserve(irqd) ||
- 	    cfg->vector == old_cfg.vector ||
- 	    old_cfg.vector == MANAGED_IRQ_SHUTDOWN_VECTOR ||
- 	    !irqd_is_started(irqd) ||
-
+diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
+index b99b18b4cf82c..2e5e7e647133f 100644
+--- a/sound/pci/hda/patch_realtek.c
++++ b/sound/pci/hda/patch_realtek.c
+@@ -11129,7 +11129,8 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8a26, "HP Victus 16-d1xxx (MB 8A26)", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x8a28, "HP Envy 13", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8a29, "HP Envy 15", ALC287_FIXUP_CS35L41_I2C_2),
+-	SND_PCI_QUIRK(0x103c, 0x8a2a, "HP Envy 15", ALC287_FIXUP_CS35L41_I2C_2),
++	SND_PCI_QUIRK(0x103c, 0x8a2a, "HP ENVY x360 2-in-1 Laptop 15-ew0xxx",
++		      ALC287_FIXUP_CS35L41_I2C_2_HP_MUTE_LEDS),
+ 	SND_PCI_QUIRK(0x103c, 0x8a2b, "HP Envy 15", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8a2c, "HP Envy 16", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8a2d, "HP Envy 16", ALC287_FIXUP_CS35L41_I2C_2),
+-- 
+2.53.0
 
