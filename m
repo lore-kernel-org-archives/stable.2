@@ -1,111 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364299;
-	b=KW4rrLb+StyvkFFaaH3B4wGelJXRiAflVIhnloSEi6XCOouWR5A5jC0Up1jNdYrSBdHq
-	 eBijf7btic2SICM4H1mYgbj66Ke6CVVY6fvfgBkxmLlZkzXTsDp3gu8qNNW6iJ0opm35g
-	 LkTLeo2v3ybudz1OZbN4ah4rSvNxnPZ7PQ3Q2t86rSHx6ISph85N/gPG4AHDon+DbUGrj
-	 s1UQ+insYXr3cGBEMFC4l1SyNRcdtRXIHly9tCbXFLfWi0wvtXjZ5qK9l/PiHLydHlazC
-	 zIwavGKMV0cX7i5N/YBLNg7BSS5jOmJKRf2Go7FxuV99NFqCZsP3Ah7fSivgmOffS9A==
+	t=1796364378;
+	b=ASJAUjs8OUj4Ly6+m9WEh4kcqbi6yG+V93i7aFb84hdlywCg7qO0As+tkKXtjgnY1LKv
+	 StC+PI+f4h3EkfE8TdMwlj4GoxSGkDVzX00xXqiD08DhvrR9oRmb1tDVOnRaSzG6tDpNS
+	 62FQrxYUj3PuSpMxNUS2O3GW6nNs45FMWDC1STOEDb4rgTR8PZ8JcJ+2dx38dRkdhQX7Q
+	 bmoRAG27NxyIEM7ew38nJCdkX5FRm7vj3I5RPMrNyk92zoouFunvfwo+ZKy/4SnaTCc0b
+	 trR/z8iSHaxSFfXQxMPdleQCJdA12QcGtyew9ed/FdmHWdzfL/YZydYk+P1ar8GjPTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364378;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=1u1Bs1+mFyWc8OrWXFE3jNWEghpucby8UhLNXV2G608=;
-	b=hGYhN2F5e0lNKgaEzNL7a26povmWf/+JJutfCytzS6f5JNMJJY2yeHdPM5lxKJhy/NFx
-	 64BZBwehTUI9EJvIy+Yb5jTkD8khlbLj224PJWnXWeoqVjcWhFzDHu9d+0jsP5OeA5w/d
-	 dsL0gdSUDdtpW7biJNKC1tbWkuf0PdIp5Kb9pb6S4L3dcazUApu7gLOmhZmH43Rprd8an
-	 Xg9qbvhIbJORAOvY+VCHSrdEfgvLBCGcEQu8fDAVHoD3nkcllt4VPejwkNQBsn4Jh4gxW
-	 /dWfWLALEQcHaqf5eSaLDnkIwvy/4Vlos9Un+Srp9vBhwxbBK8LodtZmXC52j8C8r4Q==
+	bh=saYL88Oz+8Naw/UupDoWjqmdnBipQosfu6qOvPGJlXQ=;
+	b=nawb/OP2Mj4qWSaQMdGGtzezGr/QUJzZFDmVW+87U6gou3UKYgnL83G5q0XI1lPd3dxV
+	 pemn65+41dgJTsQ3xcpDsxDbmAMTnWlNlKRvLh3Pa+zvTTKXA98HkWmOFoETzFuGCS7Qq
+	 P2Sty+RIVyDQK5YzqSvxyACdKOS0ZgmU1IN5OIDf+l5+Cu/L1yG9iV0D2mTMNIV2fMhHa
+	 pHWjkDnoUa0wkyvNN0SFeMBKqQ8/KXWwuGfB9nNAf6Kt0YTAsC7JsSonBWUCuNLr2lWpQ
+	 d6xKg69M+M2PzM8FM5kNQ3ELfWYnoD55pz19suR73UuvXmR78v9j24Lc3KJTu5wvQ9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fastmail.org;
 	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=LCvVsLEq;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=2Uk0ondi;
-	arc=none smtp.remote-ip=103.168.172.144
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=tQXeLs6h;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=UFdCm6a1;
+	arc=none smtp.remote-ip=103.168.172.155
+Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3473C606A333
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 06:04:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3473C606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3289E606A32D
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 06:06:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3289E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=LCvVsLEq;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=2Uk0ondi
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=tQXeLs6h;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=UFdCm6a1
 Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.phl.internal (Postfix) with ESMTP id 6473DEC0333
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:04:58 -0500 (EST)
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 4C9F6140017D
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:05:07 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Fri, 04 Dec 2026 01:04:58 -0500
+  by phl-compute-06.internal (MEProxy); Fri, 04 Dec 2026 01:05:07 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
 	cc:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796364298; x=
-	1796450698; bh=1u1Bs1+mFyWc8OrWXFE3jNWEghpucby8UhLNXV2G608=; b=L
-	CvVsLEqflbh7/1wZRX8pyQlbRbTn3Pq5DaoGxyBUq4pmRBRWjykg1MPmxPR9CzJq
-	2aLhWyfWvfAwYLmNMJpODbTIIqtLO0/UzlcLTkuTYiYF+ueqPueujAwGXhO9eUE3
-	EaNwOaLZ8ysdxqU/gKXy34v3+hDxNvsemypywEE1iXfJH6pd59jsLqNRjcNZ1dFS
-	UN/BFIN8EW4H0TIfqLgiVuLQwuE/qdNvRZFEDqEiUvyu8nD8ii/3/oWdOOCXGdYV
-	hC1wFRuNpxTE+j5q0kI4+5MX+r3W91d538hyk3TVtYpG/H4fwu2PRxvfO+PjxTe5
-	hrhnxmmwJ4iQLYQZ7ducw==
+	:reply-to:subject:subject:to:to; s=fm3; t=1796364307; x=
+	1796450707; bh=saYL88Oz+8Naw/UupDoWjqmdnBipQosfu6qOvPGJlXQ=; b=t
+	QXeLs6h33RGlQavmok+/gP3DYNQxaGioisQl0NMeDpqfdBmifWTO29YPaQokEhso
+	rEei876qOyw+S5Z4NLNjC0o0XJW2Ew4d3EymdboKZ4erEIcITHNWa+WYXnpUo284
+	c8JCxQ+9cMsH+Nc6ATOhJsxftWGoYdeaV3s7KoUMls16IKWiRr2Jw3fyu3g5MhNb
+	iT2y+TKAsAohg0LugeG6l6kWmMYzjoUqFADhmMMRKzmLp3+1Gmn9q3hRUM/sSDGi
+	rZ7PjseNeyo+qfLyF38CuNOUPqXvFfGgOn7RiOnS+GHvRCZ4UAd90ibjpA8fBnxI
+	Z7oM3V8n6aRbC7fwVXV8w==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796364298; x=1796450698; bh=1
-	u1Bs1+mFyWc8OrWXFE3jNWEghpucby8UhLNXV2G608=; b=2Uk0ondiGQbx2Umb4
-	jhW/kC5nmo3hVDxTtKdmJEM/a30dJJYLX7UHuPukTm+uEKv0ZeoZOUpRffHm4WUV
-	V1IKIzznkPCXVPnJ1HhJorgSDgDwF0+yCRkutq7rZDix69fQDP0a/8Q2JXW5+VAu
-	6fJotB4kMpxrbrrTrRTWqdb/e1vpFlCFK5adLm/tKQZPltrmE0codzV2mLc37JEy
-	4HYKTimqQ3RMp4yTN6UbCIl84XsArKYZzN+kmKccg8HC/5lqtW/H//NoJtsF1VSF
-	VwlEGes62acLtKHY8P5BGhW0icO5zdTTJFzAzpxARI8twyv8HHGZiaAohDJAmDIE
-	7Arcg==
+	:x-me-sender:x-sasl-enc; s=fm3; t=1796364307; x=1796450707; bh=s
+	aYL88Oz+8Naw/UupDoWjqmdnBipQosfu6qOvPGJlXQ=; b=UFdCm6a1ZgFJidFBy
+	u0+kCMID/h69S3ohFWC87lghHez1I4MMo7XNNT41f4Txotl+tv06VdQKbUO1Fj0s
+	VlswFKVZJiOTaY8iEC6vIkEyUVJtAgibPKOGrKByEf4+E6FxWV3h1eN/8IlTXB3x
+	nUyCvYQaEazs6BeJrVEVwBCgVI/w+H8EBR/DMIbcaaCMwrVqpJwKbbDQovSlx5eU
+	9L15ICyPdgbyrVL6py275f8v/aP6au33HHn9C6GLmg7I0YVoz53ooQ5mI1DA+RfT
+	nmQCNcCuGiEtsl5PUk3jn9UaozjFl8uOfF5UuQ5dua3AexYrRhmR0UbrudwodRK/
+	VqoQQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796364298; d=fastmail.org;
+DKIM2-Signature: i=1; m=1; t=1796364307; d=fastmail.org;
 	mf=PGljYkBmYXN0bWFpbC5vcmc+;
 	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:F3NAPhLH7n3i/xjD8SLEanjgdskb7MugW0aMva2N8r/PYH0
-	FIDD64ohGAkLXtbB5Jh3dEuhenZ/kEySawBniI0k+O0rShx/pJ11C0hQNY/sX4in
-	iRIK7c/OIuTuzB9nWojGO7t8GFwOSnMc6tZgNx0bANwqZStkmLnjCcdji8qnnUww
-	BkJ3E3vZ6Y2ZO+OBzk2b/6rfov5aLp1KHofnukV1X6unyprsGTDI5BXOF9QogT66
-	4u+MPsAU9oiGTxbCysC7AboaSUusAxSHlE38u89+NGnW1VVrY08GxnVlBwjBOh6k
-	P++6+6eGrNZDxtXVU/wzpD7Hc/2F9aL0EoLdQNw==;
+	s=fm3:rsa-sha256:u4R60sCEyLm4g38dVqI6acN2O8T1pWYwgRAVWJTN+zobKqI
+	gwIJdDunwLJWORS+iD0gshpBD/iN0HPtaSDCgsUBlY5bZePT8UhXovjZpYAIEVNr
+	VqgYjRewvI+mDizEzFEVvnN0RqWFUvNE7IOXJKHEqf3YxAPXaOi0umN5B8E6cXfp
+	3tN3IXo2iK8pwo8qZkUoBtkO6fupkOqVkk01/YPrJOysXPCsBVaLZjdfrT7MOCku
+	nrSqVhmxb8+E/Aqiij2e1jr/P/RJ498XsbbzQP1kDgdSnk5LuqGPGhlOzxrj+UWW
+	v8eHEOEYMTRM8b+elHIfPc8heg3BgLLBE5r5Fjg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:qgLeGYkjoUsqFGvTnZ8wi4Inp5BXUUarHcmc13kLTkM=:CowHh/BNesPm6W/G5nSei6wqE2j30Zb68bRjmIQAQaA=;
-X-ME-Sender: <xms:ClgSax3eiK_RTZPaCJ93Yx3V37cG9MkZdCbCn_Ow0HkbsfjFETxXPw>
-    <xme:ClgSa4wOQCyh9fSl478WPN9SCDbS3y1b9sDb0ab0q8gPZveHkXAfwyCBswVET3Gqw
-    6Ig804IecaDfmr3EYZ3HWapluPpyGH8mXnQFNayqX_lRwEKxgKdogI>
-X-ME-Received: <xmr:ClgSawHOHH2JBaDLhPkSrYZROcYc2UVZUQBwuzvZGHYtUKeivga0A_Rir14Z3MTZ>
-X-ME-Proxy-Cause: dmFkZTFlCsGO6jxvOwwF3fsrxiGFDZ7FrPaJbDt+I48pBJP8wOAYBEyg2utthLlzYptJTC
-    cnTqxE6FFd0y5fwStbV/GcU46WXf1C/4Qd6anh+w0rHDNoEDrQ6/ML9Z20HFKvRpE3raDI
-    MTbsjp/WOFeXBT1MSiMsShi3J++2z/ZPGVR2BGVf/Ecz6Dd4HIlCSKHLV9sKH2VcYYu9OI
-    CEUV2ErAqtFQ+c02gXl/EHugaNuYGfFmH/XJzJVqQJY9zv4xlGwwPgwvqPgWyZNAmeuKH7
-    QVchT1yDTpIC+KnJYx0GcMRm+IjD6Syo4dmGCc1lSXshqfBT6ScYPTkF2ygh+Tmq7CzrGd
-    zpuBoH6F29vgLL7PA0d/u92mlk14DkodQ5IhOIsirE1t4GD6/kxQQbV3QMG0cnOPeFMuO9
-    rndA4GXGG2IVVsIRiYKlK8dJvQm8m4Wyau/RHN3uqaXh8Lox+8xHXtKnwMbwhDPRyhfUCF
-    0feROjzzpFiCN+9T6HuZ7bi/pCZruzLXn7SYMEoA0BuNiDJNZTmN4BqNmHcngbLiGcc/KP
-    2UjAewiCzcDqONIkipfGG++0T+a5GregZHLUTqr6FdY1QiauTWRzX50FvOfWBUgT0aT6lE
-    +S485GJ1Sl5JKqrT2apBkX86v86Sn6dN5OCGJNbnusdXSewSGjzYUO09IJnA
-X-ME-Proxy: <xmx:ClgSazb8kT84FNbbGZXX7jkv7penyFh1lUjZqFoY-m2fweGI6U8D4g>
-    <xmx:ClgSa6BCYwMB2rnvUi2kS9AYQ4ut_NdudZtJU3HXP0097VaA2u1uyQ>
-    <xmx:ClgSazkZCFlWkJWSksYktesM8iq-q_kQ_8Ai60NbKhNll-tu3MjxtQ>
-    <xmx:ClgSazyxNHEQkVEPDi3T2i4orQS3a4aZ9lzfNnEuwZPwC5Z-klNl7w>
-    <xmx:ClgSayrontURWIpHlcbBySnOUqYD8ktuinNKHDV8Ow3XxwevpJd74s8y>
+Message-Instance: m=1; h=sha256:ihrWtDCG23E5KnjvUhXQc39Z7Fv0lAI7UVFe7fwJtcE=:AThDYywETaSArET3c3FXLOpDKBDv2g2T1Qx9LrMUhAM=;
+X-ME-Sender: <xms:E1gSa_KA52UZUf9AGra_sEa8ap9BeuPEVbRv_NyH0k7FprEwJ80FgQ>
+    <xme:E1gSaz3BMqtPLBYKhu5_9Zwm7F5Tg4ZV9Ot9Np5XYKIYlLy5PD_moAZ6Rz2i5SO1q
+    pVd2IZ4DZ1cMb19SWe0qMphsW1B8c3tIEvJdXk5bg3Y1gUoJEm_BBc>
+X-ME-Received: <xmr:E1gSa17pKdCNGgExZp_HJilson7x21eCsbEKhtz3C1yM_q7pXw-Nb4OpO2oxWS-y>
+X-ME-Proxy-Cause: dmFkZTFRpX9FVF6utO54jseILhtkxM6NmHMKKmtfjtz88uH4zzmEuG/viqgKXnXMGCf1Fl
+    qDhaoMcoe+dDN1e4nZ6uW3TB84oWn9cZbmXaQ3b9nRcEMSOMrdpI8zcupF+upfPKokgFCo
+    19/NCasCKShYpSqJSNznq4LVcZASvoQBmb1UYAGC15j+bCmHj5XOvfLt5fzCdh3x2YWxaS
+    MEtoPhdmZKTpWSFZDwTpLiH7HC2R8JrezclNcT6RSmiHy52U4T7sh4o7ZRnqC6s0wdpoW0
+    NdkY0zlCFThtMMhcxOTu8M4oFro+kzrG+gcOBMcZD5flR1/La9uB63EZkckqPtGKdAEAdc
+    mCwHbnBb6+DV9qTSSkAzbWlhBAY9r4UurJeP3/MCGehMpQ9MOXA3Kc85GnXx/qgSlq5uNb
+    W1fOMT0UrjK/C5nm0zUFCkEM6Yr3OHEBWZGE0HzqLY4xyIDTUsWFLVGAI4Qzjxiz7xE/zb
+    6P8Pk4xNYzNRg4lXyvlQy7mEEFAD3OqE12E15azqVI7AH0wDRz+iyZ2Y5o27umY6MPQSY8
+    8Fj3DXnqUqlk6SI7bS0ntB9WFvSwJtEoDUd84KQ/KSra99ImegIiOU6skn+txfVntSVYc7
+    bibvoqBr0Cv+V5+DhrMxdtqBXU+SrdB0Ci/8UzhCov1UitadRX3dGHvjM18A
+X-ME-Proxy: <xmx:E1gSa88weELS2jVShZIKBkXwr77S4-iSQareBIznlTHpLu8cYcHY6A>
+    <xmx:E1gSa8UdtT0OOzALvE2uAYO4lfYvmKhsi071qW1TrcInX8AnLB0zhA>
+    <xmx:E1gSa_ql4dT1XWw46gVhqzV2M0RvzyQOI354dvIrMY--eEoTfLO0cw>
+    <xmx:E1gSa2kFN8FU7QoCT8IEl8zqsxIqdeImHAcGRE-4-1FFc3Pr4rR1lA>
+    <xmx:E1gSa0mlIGeN4PV2k9qHn3e2YSMFzbxqj5lvN7WFk5sa2o98difFYwjA>
 Feedback-ID: ib53e4b78:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 01:04:57 -0500 (EST)
+ 4 Dec 2026 01:05:06 -0500 (EST)
 From: Ian Bridges <icb@fastmail.org>
 To: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
@@ -114,9 +114,9 @@ Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
 	linux-cifs@vger.kernel.org,
 	Ian Bridges <icb@fastmail.org>,
 	stable@vger.kernel.org
-Subject: [PATCH v3 1/2] ksmbd: use wrap-safe durable handle deadlines
-Date: Fri,  4 Dec 2026 00:04:41 -0600
-Message-ID: <20261204060442.30849-2-icb@fastmail.org>
+Subject: [PATCH v3 2/2] ksmbd: keep the durable scavenger until disconnected handles are removed
+Date: Fri,  4 Dec 2026 00:04:42 -0600
+Message-ID: <20261204060442.30849-3-icb@fastmail.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261204060442.30849-1-icb@fastmail.org>
 References: <20261204060442.30849-1-icb@fastmail.org>
@@ -131,159 +131,197 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Durable handle deadlines are stored as 32-bit millisecond counts
-and compared with ordinary integer comparisons. If a timeout crosses
-the counter wrap, the handle appears expired immediately. Reconnect
-then fails with STATUS_OBJECT_NAME_NOT_FOUND, and the scavenger can
-close the handle before its timeout expires.
+The durable handle scavenger removes a disconnected durable handle when
+its timeout ends. There are three ways the scavenger can stop or sleep
+while such a handle is still waiting.
 
-With HZ of 100, 250 or 1000, the millisecond count first wraps five
-minutes after boot because of the initial jiffies value, and then
-every 49.7 days.
+A lookup, such as a reconnect, holds a reference on the handle while
+the lookup runs. The scavenger skips a handle with more than one
+reference. If the scavenger skips every handle in a pass, the scavenger
+stops. When the reconnect then fails, nothing removes the expired handle
+until another disconnect starts the scavenger. Until then the handle
+keeps its share access, byte-range locks and lease.
 
-Keep the deadline in 64-bit jiffies and compare it with the 64-bit time
-helpers. A 64-bit value does not wrap. A 32-bit jiffies deadline would
-wrap again on a 32-bit system, and a handle that the scavenger skipped
-can stay in the table that long. Zero is a valid jiffies deadline, so
-timed handles are told apart by durable_timeout.
+A disconnect that finds the scavenger running does not wake the
+scavenger. If the scavenger is waiting for the deadline of another
+handle, the new handle stays past its own timeout until that wait ends.
 
-A reconnect could also read the handle while a disconnect changed it,
-and see the connection already cleared but the deadline of an earlier
-disconnect. Check the connection and the deadline under global_ft.lock
-in the reconnect lookup, and change them under it in
-ksmbd_invalidate_durable_fd(), as session_fd_check() already does. This
-also keeps a 32-bit system from reading half of the deadline.
+The scavenger clears durable_scavenger_running without
+durable_scavenger_lock when the scavenger stops. A disconnect in that
+window finds the scavenger still running and does not start a new one,
+so the handle of that disconnect is not removed at all.
 
-Fixes: 520da3c488c5 ("ksmbd: avoid reclaiming expired durable opens by the client")
+Count a held handle as waiting, and check an expired held handle again
+a second later. When a disconnect finds the scavenger running, wake the
+scavenger. Before the scavenger stops, check under
+durable_scavenger_lock whether such a disconnect came in, and if one
+did, run another pass.
+
+Fixes: d484d621d40f ("ksmbd: add durable scavenger timer")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ian Bridges <icb@fastmail.org>
 ---
- fs/smb/server/vfs_cache.c | 48 +++++++++++++++++++++++++++++----------
- fs/smb/server/vfs_cache.h |  2 +-
- 2 files changed, 37 insertions(+), 13 deletions(-)
+ fs/smb/server/vfs_cache.c | 89 ++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 78 insertions(+), 11 deletions(-)
 
 diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
-index 1f6991b5bc2e..6bb35d95d495 100644
+index 6bb35d95d495..373a619530f9 100644
 --- a/fs/smb/server/vfs_cache.c
 +++ b/fs/smb/server/vfs_cache.c
-@@ -1229,17 +1229,31 @@ struct ksmbd_file *ksmbd_lookup_global_fd(unsigned long long id)
+@@ -265,6 +265,13 @@ static int create_proc_files(void) { return 0; }
+ #endif
  
- struct ksmbd_file *ksmbd_lookup_durable_fd(unsigned long long id)
- {
--	struct ksmbd_file *fp;
-+	struct ksmbd_file *fp, *stale = NULL;
+ static bool durable_scavenger_running;
++/*
++ * Set when a disconnect finds the scavenger thread already started. The thread
++ * may be asleep until the deadline of another handle, so the disconnect sets
++ * this flag and wakes the thread. The thread then runs a pass that sees the
++ * newly disconnected handle, and does not stop before that pass.
++ */
++static bool durable_scavenger_launched;
+ static DEFINE_MUTEX(durable_scavenger_lock);
+ static wait_queue_head_t dh_wq;
  
--	fp = __ksmbd_lookup_fd(&global_ft, id);
-+	if (!has_file_id(id))
-+		return NULL;
-+
-+	/*
-+	 * session_fd_check() clears fp->conn and sets the deadline under
-+	 * global_ft.lock, so check both under the same lock.
-+	 */
-+	read_lock(&global_ft.lock);
-+	fp = idr_find(global_ft.idr, id);
-+	if (fp)
-+		fp = ksmbd_fp_get(fp);
- 	if (fp && (fp->durable_reconnect_disabled ||
- 		   fp->conn ||
--		   (fp->durable_scavenger_timeout &&
--		    (fp->durable_scavenger_timeout <
--		     jiffies_to_msecs(jiffies))))) {
--		ksmbd_put_durable_fd(fp);
-+		   (fp->durable_timeout &&
-+		    time_after64(get_jiffies_64(),
-+				 fp->durable_scavenger_timeout)))) {
-+		stale = fp;
- 		fp = NULL;
- 	}
-+	read_unlock(&global_ft.lock);
-+
-+	if (stale)
-+		ksmbd_put_durable_fd(stale);
- 
- 	return fp;
+@@ -1860,6 +1867,35 @@ static bool tree_conn_fd_check(struct ksmbd_tree_connect *tcon,
+ 	return fp->tcon != tcon;
  }
-@@ -1400,15 +1414,23 @@ int ksmbd_invalidate_durable_fd(unsigned long long id)
- 	if (!fp)
- 		return -ENOENT;
  
-+	/*
-+	 * The reconnect lookup and the scavenger read these fields under
-+	 * global_ft.lock. A 64-bit deadline is not written in one store on
-+	 * 32-bit systems.
-+	 */
-+	write_lock(&global_ft.lock);
- 	fp->durable_reconnect_disabled = true;
++/* How soon the scavenger looks again at an expired handle that is held */
++#define DURABLE_SCAVENGER_RETRY_MS	1000
++
++/*
++ * Called when the scavenger is about to stop. Return true when a disconnect
++ * found the scavenger running since its last pass. That disconnect did not
++ * start a new scavenger, so this scavenger runs another pass for the handle
++ * that the disconnect left. Otherwise mark the scavenger stopped and return
++ * false.
++ *
++ * A disconnect takes durable_scavenger_lock too. A disconnect before this
++ * check has set durable_scavenger_launched, which this check sees. A
++ * disconnect after this check finds the scavenger stopped and starts a new
++ * one.
++ */
++static bool ksmbd_durable_scavenger_rerun(void)
++{
++	bool rerun;
++
++	mutex_lock(&durable_scavenger_lock);
++	rerun = durable_scavenger_running && durable_scavenger_launched &&
++		!kthread_should_stop();
++	durable_scavenger_launched = false;
++	if (!rerun)
++		durable_scavenger_running = false;
++	mutex_unlock(&durable_scavenger_lock);
++	return rerun;
++}
++
+ static bool ksmbd_durable_scavenger_alive(void)
+ {
+ 	if (!durable_scavenger_running)
+@@ -1910,18 +1946,37 @@ static int ksmbd_durable_scavenger(void *dummy)
+ 	__module_get(THIS_MODULE);
  
- 	if (fp->conn) {
-+		write_unlock(&global_ft.lock);
- 		ksmbd_put_durable_fd(fp);
- 		return -ENOENT;
- 	}
+ 	set_freezable();
++again:
+ 	while (ksmbd_durable_scavenger_alive()) {
+ 		if (try_to_freeze())
+ 			continue;
  
- 	fp->durable_timeout = 1;
--	fp->durable_scavenger_timeout = jiffies_to_msecs(jiffies);
-+	fp->durable_scavenger_timeout = get_jiffies_64();
-+	write_unlock(&global_ft.lock);
- 	ksmbd_put_durable_fd(fp);
- 	if (waitqueue_active(&dh_wq))
- 		wake_up(&dh_wq);
-@@ -1907,6 +1929,7 @@ static int ksmbd_durable_scavenger(void *dummy)
- 			write_lock(&global_ft.lock);
- 			idr_for_each_entry(global_ft.idr, fp, id) {
+ 		remaining_jiffies = wait_event_interruptible_timeout(dh_wq,
+-				   ksmbd_durable_scavenger_alive() == false,
++				   ksmbd_durable_scavenger_alive() == false ||
++				   READ_ONCE(durable_scavenger_launched),
+ 				   __msecs_to_jiffies(min_timeout));
+ 		if ((long)remaining_jiffies > 0)
+ 			min_timeout = jiffies_to_msecs(remaining_jiffies);
+ 		else
+ 			min_timeout = DURABLE_HANDLE_MAX_TIMEOUT;
+ 
++		/*
++		 * Clear durable_scavenger_launched before the pass. The pass
++		 * scans every handle in the table, so the pass covers the
++		 * disconnects that set the flag so far. A disconnect on another
++		 * thread can set the flag again while the pass runs, in
++		 * ksmbd_launch_ksmbd_durable_scavenger(), and the handle of
++		 * that disconnect may come too late for the pass. If the
++		 * scavenger goes on, the wait at the top of this loop sees the
++		 * flag in its condition and ends at once. If the scavenger is
++		 * about to stop, ksmbd_durable_scavenger_rerun() sees the flag,
++		 * and the scavenger runs another pass instead of stopping.
++		 * Without the clear, that wait would end at once every time.
++		 */
++		mutex_lock(&durable_scavenger_lock);
++		durable_scavenger_launched = false;
++		mutex_unlock(&durable_scavenger_lock);
++
+ 		do {
+ 			expired_fp = NULL;
+ 			found_fp_timeout = false;
+@@ -1931,17 +1986,20 @@ static int ksmbd_durable_scavenger(void *dummy)
  				unsigned long durable_timeout;
-+				u64 now;
+ 				u64 now;
  
- 				if (!fp->durable_timeout)
- 					continue;
-@@ -1916,8 +1939,9 @@ static int ksmbd_durable_scavenger(void *dummy)
+-				if (!fp->durable_timeout)
+-					continue;
+-
+-				if (atomic_read(&fp->refcount) > 1 ||
+-				    fp->conn)
++				if (!fp->durable_timeout || fp->conn)
  					continue;
  
++				/*
++				 * A disconnected handle that a lookup holds
++				 * still waits for its timeout. Count it, so
++				 * that the scavenger does not stop and leave
++				 * it behind.
++				 */
  				found_fp_timeout = true;
--				if (fp->durable_scavenger_timeout <=
--				    jiffies_to_msecs(jiffies)) {
-+				now = get_jiffies_64();
-+				if (time_after_eq64(now,
-+						    fp->durable_scavenger_timeout)) {
+ 				now = get_jiffies_64();
+ 				if (time_after_eq64(now,
+-						    fp->durable_scavenger_timeout)) {
++						    fp->durable_scavenger_timeout) &&
++				    atomic_read(&fp->refcount) == 1) {
  					__ksmbd_remove_durable_fd(fp);
  					/*
  					 * Take a transient reference so fp
-@@ -1934,8 +1958,8 @@ static int ksmbd_durable_scavenger(void *dummy)
+@@ -1957,9 +2015,13 @@ static int ksmbd_durable_scavenger(void *dummy)
+ 					break;
  				}
  
- 				durable_timeout =
--					fp->durable_scavenger_timeout -
--						jiffies_to_msecs(jiffies);
-+					jiffies64_to_msecs(fp->durable_scavenger_timeout -
-+							   now);
+-				durable_timeout =
+-					jiffies64_to_msecs(fp->durable_scavenger_timeout -
+-							   now);
++				if (time_after_eq64(now,
++						    fp->durable_scavenger_timeout))
++					durable_timeout = DURABLE_SCAVENGER_RETRY_MS;
++				else
++					durable_timeout =
++						jiffies64_to_msecs(fp->durable_scavenger_timeout -
++								   now);
  
  				if (min_timeout > durable_timeout)
  					min_timeout = durable_timeout;
-@@ -2113,7 +2137,7 @@ static bool session_fd_check(struct ksmbd_tree_connect *tcon,
+@@ -1974,7 +2036,10 @@ static int ksmbd_durable_scavenger(void *dummy)
+ 			break;
+ 	}
  
- 	if (fp->durable_timeout)
- 		fp->durable_scavenger_timeout =
--			jiffies_to_msecs(jiffies) + fp->durable_timeout;
-+			get_jiffies_64() + msecs_to_jiffies(fp->durable_timeout);
- 	atomic_dec(&conn->stats.open_files_count);
- 	write_unlock(&global_ft.lock);
- 	up_write(&ci->m_lock);
-diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
-index bc1955b87855..7498167c6734 100644
---- a/fs/smb/server/vfs_cache.h
-+++ b/fs/smb/server/vfs_cache.h
-@@ -152,7 +152,7 @@ struct ksmbd_file {
- 	bool				stream_del_pending;
+-	durable_scavenger_running = false;
++	if (ksmbd_durable_scavenger_rerun()) {
++		min_timeout = 1;
++		goto again;
++	}
  
- 	unsigned int			durable_timeout;
--	unsigned int			durable_scavenger_timeout;
-+	u64				durable_scavenger_timeout;
- 	/* CREATE action returned when this durable handle was established. */
- 	__le32				create_action;
+ 	module_put(THIS_MODULE);
  
-
-base-commit: 43dc36660aff09d415b2949d3498c94763798b21
+@@ -1988,6 +2053,8 @@ void ksmbd_launch_ksmbd_durable_scavenger(void)
+ 
+ 	mutex_lock(&durable_scavenger_lock);
+ 	if (durable_scavenger_running == true) {
++		durable_scavenger_launched = true;
++		wake_up(&dh_wq);
+ 		mutex_unlock(&durable_scavenger_lock);
+ 		return;
+ 	}
 -- 
 2.47.3
 
