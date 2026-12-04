@@ -1,59 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385206;
-	b=zEevaw5r/ybFqXBspLMjOuYqydtffOnWLwhP8m6Maxzp2YWDDGaQ/9DCgAjqNhCGWBGn
-	 h869lw7rt/hOEuQW6/3S1TfatUeNQ4Gj2PeuCmAJr1GV0jDitCoAGyX2cxfpY44M3nSHk
-	 XTbUtQjcmfUPn9jTLdfIODSO8fiZGqjBKpqkrpOZFb+jluUygd1JXLFgnSLTDbUqlD0jY
-	 gbc7aKfGVop1UJtIAh5s4dyU9rROK3Wq5pgh8GO5mcqdkWv/WfDT0D/eG2DF+rMME7FKT
-	 dS9Mp0TDgqBHQhvdV+S7vAjrggZhf13ua5qf0l5n5RnemrlDV8O86s7NTGkZg13hj/g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385206;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wS4b0mhVlA6/Nj9HQiBh8UZew5RML1I+cp7iT6Llwz0=;
-	b=mDHmC/W4RyCLP28i6k1CwoQ99F3KnN+V4BZboR/bsOByupzAIRq1aHdPdwt9wZLjBc4A
-	 JHR6GaYwLbKQYQv69tEdOSKUTqRhVg0JQrBOzD88ylO5we65jc6ApBZU6vIvHg2RUY681
-	 AfSJSeyUM2NRVRYUVXP2gwQwAqZEcLdAb1s3ZblooL46s+2ZZU92QEBj57ZTRsQjwVhkg
-	 ieAIdKGGMNLsJw7TgVvp8lF+Vuo3YDfLo23jkxQ5SMV4RgPUy7F4Kov/bbhBlOglhuSv4
-	 gFOrEwdKmSsWyz8hTiIe4/irwF3ZxA9rnxS0OtT0g1wLAoMbONTZM2FGnDqhJbisGbw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UGKBYeyj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796385208;
+	b=tm39LYf9AINLwDfjX1RKAdfb9jIj2LZ+hh9LfY4g2D/M+PQ/oGBnluAaZul2L7zxl5Lu
+	 oz37K202DUOl01oFdCxVjJNE/6xn++bsG05WQpb+mCJW/6cuKnm8qwd3+FmybQDDcIAyM
+	 dfGFINht+dyhAijWFuWXhGCMFd6zDtGNES3+LJrKg6qaqPtH6KCUDg+GSOYOC+KqV6rQo
+	 ablFbJ0BFxSwiwkCTH9ScQ4WMjkQnKrOHyD6wQrYSqS6er2z+q2HpXSQwb80y+BWrr19H
+	 SllNO3IplnEj29BDT5z7qz6ABPAG+RGtuSVT0AWPbJFTHWxdUug60MhLBvDhV2DJcVA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385208;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=m7bXU+y2l0zlQolJvuSHR7EivtjWPEuEi31+NbLA720=;
+	b=DtYHTaRLjPReOIVEYLh9FzIPnYBAWPMpcCwe7lObC2CCb7affdiFzDDXMM55zkZLjAk4
+	 3OyJGrPKaS/fkTgXjAYMJW+oQcBZy+kdxGBFi8Su9PD/68VEl9JvXiSmjLg4gogiYbQfg
+	 5DmcWHfBiOEZCw2goSfQ6lenB6VNIPT7WwUKWjubUH/ieKzQJf0D4Hzy48auYZ7s16a7E
+	 AeXBA9Oi3Uh2yI8PSEpdxcqOTs5zmZu6DW/jJiEQ4E0T4iWjbKiviHgCgDDF8mFpNqc4A
+	 IbFqSYnZE88hmakX1u/OvBHXQzbMKyFesZfnCO/VZ7WsMS4X6wlyHppFJ9e8nNLUMrA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q4otmE6V;
+	arc=fail smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D076606A322;
-	Fri,  4 Dec 2026 11:53:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34462606A33B
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 11:53:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34462606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UGKBYeyj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB8721F00934;
-	Fri,  4 Dec 2026 11:53:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385206;
-	bh=wS4b0mhVlA6/Nj9HQiBh8UZew5RML1I+cp7iT6Llwz0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UGKBYeyjjA0pViXBsc2vuBUnc+gMcdFyecQ8jTTARBZiof5of7lSDroRYax3TyUlE
-	 5dTJMoBHEH1el9b5Py0Qe/G4TFIzepGVkDXUIgcTueDKqqHmw61jRf8VyV/c4cbwSh
-	 WLEU5+LPcM0l7KYreEzFrNKV1rXCkyMRkdHjtwUc=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Namhyung Kim <namhyung@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0456/1167] perf lock contention: Filter events before creating lock_stat
-Date: Fri,  4 Dec 2026 18:58:03 +0900
-Message-ID: <20261204100713.894269166@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q4otmE6V
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6bab10842f8so1282302a12.0
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 03:53:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796385207; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZHLvVewON0Gj1/xUGT1CkkRs338Ku9aD3KkFADZ5iKXnAGSqJYShfWr0y8E+5Zy+nN
+         yIOjg9h/zninbJ5D89Y/8lAaxESMesPhqdNzqx4bAyCG8EGdpNPURf3g+YLt90yX9vfL
+         wk0eKiUVq2ysn++8kYDSBGoXncF9pKN59n6fhuFykGzzPEjSxDxHtVerKH96JREWLEpE
+         GyWNOuZMnj9HiJp2T0652Xp/9e88jhgry1yVpQwi+wGeYL4yS68Mfmvqa6qbQDDG1k+7
+         l0BSJ2S4pc3tbmA+LCq2Q3EuwMowQwYF3+XYeebkjB6MyORcryxtuSIjmcbPrFRVpEOq
+         x/zg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=m7bXU+y2l0zlQolJvuSHR7EivtjWPEuEi31+NbLA720=;
+        fh=Rju5T9+a255kjENju5H63hiFQhXlLQ5ndu4wIPIFHrs=;
+        b=Sf3nIvmQe45MzaQ24oGm3COIkB0pocAj9nfvZ8znBuTTllmp2YZVeb74KRidAd52Ea
+         vrbRlQkGfwCugVW3uOn312QXgNR3Tm89XO00GAkittCldopyxkzPoQo2TZdxhL2Qn7Ks
+         nRAqQ5YS5NdfJelJn4wsTM+z3eudApkrcO4HnXvUHEQ0iqiVp9C6Xr6U+9+QrbiCXks7
+         n0SiRfF1Pyx149rWwvRv1HvcO14ICNgTjvTznr7i9TUD9nqW6lZQfsTKfczXAQg3zjQk
+         LlYc2dvQ3xa+MFq93KRwsw307M2eVXTDMAFizemyuiATf1HJdsOontAoGPJytOpZMmp5
+         3VKA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796385207; x=1796990007; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=m7bXU+y2l0zlQolJvuSHR7EivtjWPEuEi31+NbLA720=;
+        b=Q4otmE6VpaqXYH78uiRHs1me7gZQsFudRbog4Cw17plnD8VeWzhotkTAaTEwjQ4e34
+         Bx0nGqYCNST/i3KzCiyXReO97A+CzjX0H6Sg0Mr9PWlnHq6vtuDcQL2/2nr2tc242SzT
+         48n51ydR6Wc7oBKWQx+FLBV69rBWMg7OE71tWSoX9mmVwoT/dors/1wwqG6TsUn+YT69
+         hkUZa7DSlU19v2KJl0GdOoY9GG2dfZXhm4b6NGDxcv8HybNXACdXM4HK5E1NMH/wJlcC
+         9AQQ6yirQbTu1ixmit5C6da1GMu+AF8CSXxz5mbH4A4OzfSddj56Kr5kwHAu1ykFfwOD
+         f30Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796385207; x=1796990007;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=m7bXU+y2l0zlQolJvuSHR7EivtjWPEuEi31+NbLA720=;
+        b=O0pAZmAjWCLQXo0s24hPWzT/JuNjfVKStNhRd6C3XcM7UCbrnT2FWv0FeT4pnIY0Qz
+         0cxhkOGGqBvZv3QyJ9ANSS2HPAJ6g03Go+wIiRDl2JvlrDSk4n++3BZvmBxmOuWlCJMP
+         uAs6lojfWXq/2j+gJMy92tpB+NVQtO47GqPavkZLK+ScqzpAUnfG7DR3pC1W8iMY3Q+U
+         iIwEc7xgoBkxw8U0OlDSn45XZTuxQHOrAIycSvi8x3fvs9TLxLN/tU0hgOFqN2Obczkt
+         lIzzdyNwQms+dHkjxn1QAJ+d0hcTucFhB9tPUGK8/tYFayLliTk4EEjLVTcVZKDdRph2
+         pZ+Q==
+X-Forwarded-Encrypted: i=1; AL+hErFGvgvbi6J0lNDM2LcGOGFX8VBDUq8X1nFIpVzPxtZss1LXTdUKxRfThVYZWaGb3FUi1LibRfI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8JaOF6ffAVWssbw4ADYv5pXbu23Mknodb1GoQQv6Mxgoai7bXs
+	YD+2lUEKvOoj24yXtPpTJHiODyqvg+Pz+3ry20cAWeqjbW0ysFcUhGj7P3db1lxgNXuMU0M9m16
+	I4TKNPHCwfo8xEGFj+hv26/EsR7otmEI=
+X-Gm-Gg: AZFdTZdOJiqStLbByFDtPlR7mheLYbXFnfb1VXDcfsVucjgUmCyCeo0XHYsXGu5TEkH
+	JFa0VCnjmX2D5pg3Na7J7U02sL0WGfCmhv99nd7xkZq/+/n2ovTKWcmd1ty34HySKChAL/jyxAR
+	9rYKyXHzT0Z5ub18rsQ+EMhUo0vGFSDqbv15Xi/NTLiBLLrbMX6KA2l9SLNil9XjxekIxJri/Sq
+	hIhSWSfaNTaXXPVHM8kXPARCF5LU+NkYxplILPtyziFMoe2s0cKXzWLWGsa9fd0RGqcuGGPEFwx
+	nsxuVBJNMGHsaWDry92pqfiwi261FeNzZsfAUws18XtBFUBdtvfD9bYtHh2yT1VDEMIiV0zOVDp
+	WJP19wOau+u51A2B4N/5AjTmQLNMcvAAfC3g2cvZcfuvjw9N6dR8kWI64thK069blzyfFdA==
+X-Received: by 2002:a05:6402:104f:b0:6b8:968e:a07b with SMTP id
+ 4fb4d7f45d1cf-6bc9c68ba90mr2409457a12.10.1796385206229; Fri, 04 Dec 2026
+ 03:53:26 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,135 +104,108 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261204-b4-ovl-disconnected-revalidate-v1-1-f9bf277d1a43@gmail.com>
+In-Reply-To: <20261204-b4-ovl-disconnected-revalidate-v1-1-f9bf277d1a43@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Fri, 4 Dec 2026 12:53:14 +0100
+X-Gm-Features: Aa3M54qyWxjuSlKnDpWFMi8aONryy_cyYPQXGNDNGTgqOx5yRnNbhZf2jKTXwp4
+Message-ID: <CAOQ4uxj=9YRXBSHnRMre8F-RE7y4DzZBRHCNGtwwwo9JwN8Vjg@mail.gmail.com>
+Subject: Re: [PATCH] ovl: do not revalidate disconnected real dentries
+To: imeoer@gmail.com
+Cc: Miklos Szeredi <miklos@szeredi.hu>, linux-unionfs@vger.kernel.org, 
+	fuse-devel@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+On Fri, Dec 4, 2026 at 4:19=E2=80=AFAM Song Yan via B4 Relay
+<devnull+imeoer.gmail.com@kernel.org> wrote:
+>
+> From: Song Yan <imeoer@gmail.com>
+>
+> When looking up a copied-up non-directory file with a lower origin
+> after dcache eviction (e.g. drop_caches=3D2), ovl_lookup() decodes
+> trusted.overlay.origin via exportfs_decode_fh() -> d_obtain_alias() and
+> stores the resulting disconnected dentry (d_parent =3D=3D d, d_name =3D=
+=3D "/")
+> in oe->lowerstack[0].dentry.
+>
+> On the next cached lookup, ovl_revalidate_real() invokes
+> d->d_op->d_revalidate(dir, &n.name, d, flags) on that disconnected
+> dentry, passing d's own non-directory inode as dir and "/" as name.
+> VFS never calls ->d_revalidate() on IS_ROOT() dentries, and on a FUSE
+> lowerdir this fails persistently with -ESTALE: since 6.16 (commits
+> 2396356a945b and 5a6baf204610) the d_obtain_alias() dentry has epoch 0
 
-------------------
+So it is since v7.1 (when both commits exist)
 
-From: Ian Rogers <irogers@google.com>
+> while fc->epoch starts at 1, so fuse_dentry_revalidate() returns 0
+> immediately; on older kernels fuse_get_dentry() invalidates the entry
+> timeout and fuse_dentry_revalidate() sends FUSE_LOOKUP(file_ino, "/"),
+> which fails with -ENOTDIR.  Because ovl_revalidate_real() turns 0 into
+> -ESTALE without dropping the overlay dentry, subsequent accesses keep
+> failing until the overlay dentry is evicted.
+>
+> Reproducer with a FUSE lowerdir:
+>
+>   mount -t overlay ovl \
+>     -o lowerdir=3Dlower,upperdir=3Dupper,workdir=3Dwork,index=3Don merged
 
-[ Upstream commit c58d1598e79554cc8f587668ab2ebcaeb616b076 ]
+index=3Don is not needed for the repro AFAICT
+decoding of origin happens regardless
+(I don't think we have a way to opt-out of it)
 
-In report_lock_contention_begin_event(), lock_stat_findnew() was
-called before checking filters.nr_types (-Y), filters.nr_addrs (-L),
-and match_callstack_filter() (-S).
+>   echo copied >> merged/f
+>   sync && echo 2 > /proc/sys/vm/drop_caches
+>   stat merged/f   # ok
+>   cat merged/f    # ESTALE
+>
+> Skip ->d_revalidate() in ovl_revalidate_real() when parent =3D=3D d.  The
+> upper dentry is still revalidated as usual, and a disconnected lower
+> origin (or mount root) has no parent-child name binding to revalidate.
+>
 
-When a filtered-out lock event (such as a mutex contention when
-running with -Y spinlock) shared the same aggregation key as a
-subsequent matching event (for example, contention on the mutex's
-internal wait_lock spinlock from the same caller), the first event
-created the lock_stat entry with the filtered-out lock's flags and the
-second event reused that entry, causing non-spinlock entries to appear
-in -Y spinlock output.
+Thanks for reporting this bug!
 
-Check the type, address, and callstack filters before looking up or
-creating the lock_stat entry.
+> Fixes: 5be1fa8abd7b ("Pass parent directory inode and expected name to ->=
+d_revalidate()")
 
-Fixes: b4a7eff93c39f985 ("perf lock contention: Add -Y/--type-filter option")
-Reviewed-by: Namhyung Kim <namhyung@kernel.org>
-Signed-off-by: Ian Rogers <irogers@google.com>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-[ sashal: adjusted context for the 6.6 API: lock_contention_caller() keeps its evsel argument, and the moved lookup block has no LOCK_AGGR_CGROUP case. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- tools/perf/builtin-lock.c | 59 +++++++++++++++++++++------------------
- 1 file changed, 32 insertions(+), 27 deletions(-)
+I think the bug predates this commit, probably:
 
-diff --git a/tools/perf/builtin-lock.c b/tools/perf/builtin-lock.c
-index bd294fd574972..644057defa50b 100644
---- a/tools/perf/builtin-lock.c
-+++ b/tools/perf/builtin-lock.c
-@@ -1067,6 +1067,7 @@ static int report_lock_contention_begin_event(struct evsel *evsel,
- 	struct machine *machine = &session->machines.host;
- 	struct map *kmap;
- 	struct symbol *sym;
-+	u64 *callstack = NULL;
- 
- 	ret = get_key_by_aggr_mode(&key, addr, evsel, sample);
- 	if (ret < 0)
-@@ -1102,32 +1103,6 @@ static int report_lock_contention_begin_event(struct evsel *evsel,
- 		}
- 	}
- 
--	ls = lock_stat_find(key);
--	if (!ls) {
--		char buf[128];
--		const char *name = "";
--
--		switch (aggr_mode) {
--		case LOCK_AGGR_ADDR:
--			sym = machine__find_kernel_symbol(machine, key, &kmap);
--			if (sym)
--				name = sym->name;
--			break;
--		case LOCK_AGGR_CALLER:
--			name = buf;
--			if (lock_contention_caller(evsel, sample, buf, sizeof(buf)) < 0)
--				name = "Unknown";
--			break;
--		case LOCK_AGGR_TASK:
--		default:
--			break;
--		}
--
--		ls = lock_stat_findnew(key, name, flags);
--		if (!ls)
--			return -ENOMEM;
--	}
--
- 	if (filters.nr_types) {
- 		bool found = false;
- 
-@@ -1157,7 +1132,7 @@ static int report_lock_contention_begin_event(struct evsel *evsel,
- 	}
- 
- 	if (needs_callstack()) {
--		u64 *callstack = get_callstack(sample, max_stack_depth);
-+		callstack = get_callstack(sample, max_stack_depth);
- 		if (callstack == NULL)
- 			return -ENOMEM;
- 
-@@ -1165,7 +1140,37 @@ static int report_lock_contention_begin_event(struct evsel *evsel,
- 			free(callstack);
- 			return 0;
- 		}
-+	}
-+
-+	ls = lock_stat_find(key);
-+	if (!ls) {
-+		char buf[128];
-+		const char *name = "";
-+
-+		switch (aggr_mode) {
-+		case LOCK_AGGR_ADDR:
-+			sym = machine__find_kernel_symbol(machine, key, &kmap);
-+			if (sym)
-+				name = sym->name;
-+			break;
-+		case LOCK_AGGR_CALLER:
-+			name = buf;
-+			if (lock_contention_caller(evsel, sample, buf, sizeof(buf)) < 0)
-+				name = "Unknown";
-+			break;
-+		case LOCK_AGGR_TASK:
-+		default:
-+			break;
-+		}
-+
-+		ls = lock_stat_findnew(key, name, flags);
-+		if (!ls) {
-+			free(callstack);
-+			return -ENOMEM;
-+		}
-+	}
- 
-+	if (callstack) {
- 		if (ls->callstack == NULL)
- 			ls->callstack = callstack;
- 		else
--- 
-2.53.0
+   Fixes: a9d019573e88 ("ovl: lookup non-dir copy-up-origin by file handle"=
+)
 
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Song Yan <imeoer@gmail.com>
+> ---
+>  fs/overlayfs/super.c | 9 +++++++++
+>  1 file changed, 9 insertions(+)
+>
+> diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+> index e61aab199..51150b4e8 100644
+> --- a/fs/overlayfs/super.c
+> +++ b/fs/overlayfs/super.c
+> @@ -104,6 +104,15 @@ static int ovl_revalidate_real(struct dentry *d, uns=
+igned int flags, bool weak)
+>                         parent =3D dget_parent(d);
+>                         dir =3D d_inode(parent);
+>                 }
+> +               /*
+> +                * A disconnected lower origin dentry or mount root has n=
+o
+> +                * parent directory or real component name to revalidate.
+> +                */
+> +               if (parent =3D=3D d) {
+> +                       if (!(flags & LOOKUP_RCU))
+> +                               dput(parent);
+> +                       return 1;
+> +               }
 
+simpler, before dget_parent()
 
+        /* Like the VFS, do not revalidate a root or disconnected dentry */
+        if (IS_ROOT(d))
+            return 1;
+
+Thanks,
+Amir,
