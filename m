@@ -1,64 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.101.131.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380725;
-	b=Mi3xGhVoKRrlL3ISrtGgZNG9A0h7W3Gq/L28Ge6zNKaLWAaitwuY4ft3OV5925UU3jPp
-	 jP+9cC2q+yzTlFfF5fmWG3dLS6lPIQgD+89RoAG7NKUwPWX3uZyUweyDi1X5oUeAWTu7M
-	 MktDfF2vbmGvy5R3LZiYRt5ITxfkNK2vq2l0bVNF1FeIanehOExxn4VbWf7IREY+Zu1Ny
-	 OSSnttwtxRhX7u29x9ouLW18oDW9ESQqVu68vZhgem941bxsjmaMpYyjedpb9M6Cc4gMx
-	 0Z7ZoJ30WfYFMTj7e32eiB2h7BJ2FrdtZrAbDK/apWLSTG4ZuVsRZZC/tQRoyw+NbTQ==
+	t=1796380727;
+	b=Vobu3hAn5TajhKwtdZluXXG/RFPa1KZ7mrTfjDa/1tn1rZd0F8H8rb+PuOXYWwfStweU
+	 pHgcK+vzmRZEl2U02E8+maKpa0scXuqys3P5JoqM4xsQi2zR5lRw9Hj+CNqffcQS2Qwnq
+	 aiwOjUPIC9fhnifDjpnxj/tSPhv7T9NAzQpjNcS0sc75dvm8h2zfxB14WyOMGVCmmNPDS
+	 gBUjlyqPzcwgvGM/g5fMSqm620AAMCgGRCbcQBLCt3cdmWofFu17ZYT9SqTzgVkykxnNG
+	 U4uZElyhsX8A2FICAY8b22Ogz35XkpaK7OQkUzjTl3c0hHd5CGBhchfnAhp4yZ/5XBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380725;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=uGIMa7pDFiG7Tz1P+63V1yRvmBBuDkmnE6kzKAfb840=;
-	b=vF/BRVq70uQh4Xhrr67+EAekUcqZzjhz5uM6kRs4J/nR95r1+prvzybq62jtfbrBTi8X
-	 RwXXEXqh76/ZcsF3eGwa+Fdiis8dt8XmY5+wnJ6FtzHPFKXQAEhQiezCrerSwU9dQG8lb
-	 InmUTs4HtTtMAl8bJIJFlBm2DC1vgG/cmWOOvQJvz+TiPa55E3+RnP9Qokfl31DXoJvdS
-	 +GvepwWhPXWvoSsJvZHA1bPs1KfR630OfnKUb4YhAnrM110mmyx0Ie7Kg71/gq0GzD1T1
-	 38hPT5WLiJ6HSXhWCElnAeCCwDhXRmIGfzk2LsjUA8Fqeie+j2gyKXf51LTxflIdvwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380727;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=QyHoO49ljTlz6HALn7hEHlqG7+pljFTJ/G4RqMbx6H0=;
+	b=Bp5Dt9TTzxSE3zESXH9ObLuiEelU78rQb3qN4wU+eEgVaJcMxXzKECKzKGGU77ClpQTB
+	 QLuSmWMvN86vq3JOxtAlV8rrnusGRNSAClOLWxH/VQDTnU0pbz17Vsv0zqG/f/NRY5p2D
+	 5hkmRwIDvW8/63WPsVCiJwIw1GP3KGTtd2tOZbnMHQh9PLl0BECz0aG7wGMgM85uaxJ7G
+	 pCdsASANG8nvVoutHwwk4ar9Tdk81EATGpJJ7TXSgZzmPPrYfPgRPyeEUE+8gSHuG7+DY
+	 Pqdl1Q2Ik7HOed3im7ukkVvRIfxBSuKLQOcTlOI6WlAry763EDXBkjmqCgGuNP8nzDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c9ppaGZy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=citrix.com;
+	spf=pass smtp.mailfrom=citrix.com;
+	arc=none smtp.remote-ip=160.101.131.9
+Received: from na1pdmzitismtp02.tibco.com (na1pdmzitismtp02.tibco.com [160.101.131.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA12A606A322;
-	Fri,  4 Dec 2026 10:38:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c9ppaGZy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DB291F000CE;
-	Fri,  4 Dec 2026 10:38:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380724;
-	bh=uGIMa7pDFiG7Tz1P+63V1yRvmBBuDkmnE6kzKAfb840=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c9ppaGZyY1UiWYu5aReYful7poMTCBsl5wXxBy8mRBlwgQ4aaP1V2v1USajEQuDSP
-	 BeOxO/M6lTqmmCwscITV0RDj24hwBH5QV2fr6zWUUYkHYNtzg5F6Fv6S5hfOnuMueJ
-	 tvu+IXyp+2dkjgoGftf0feFOLBRE/AbdZO8ChkUE=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB0EE606A322;
+	Fri,  4 Dec 2026 10:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB0EE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
+Received: from mewpvdipd1070.citrite.net (unknown [10.113.40.46])
+	by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id B28C185E47F1;
+	Fri,  4 Dec 2026 05:36:47 -0500 (EST)
+From: Mark Syms <mark.syms@citrix.com>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
-	Luben Tuikov <luben.tuikov@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Andrey Grodzovsky <andrey.grodzovsky@amd.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Philipp Stanner <phasta@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Subject: [PATCH 7.3 357/742] drm/sched: Ensure stopped entity cannot be re-added to the run-queue
-Date: Fri,  4 Dec 2026 19:03:41 +0900
-Message-ID: <20261204100644.561777622@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
-References: <20261204100635.034361255@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Cc: Mark Syms <mark.syms@citrix.com>,
+	linux-cifs@vger.kernel.org,
+	Steve French <sfrench@samba.org>,
+	Paulo Alcantara <pc@manguebit.com>,
+	David Howells <dhowells@redhat.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] smb: client: don't truncate the file when punching a hole
+Date: Fri,  4 Dec 2026 10:38:38 +0000
+Message-ID: <20261204103838.830548-1-mark.syms@citrix.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,95 +54,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+smb3_punch_hole() moves the server's EOF out to cover dirty data whose
+size update the local hole punch dropped, and decides whether to from the
+netfs remote_i_size. This tree's cifs does not maintain remote_i_size: it
+is set at inode init and on copy/clone only, so for any file that has
+grown since, the "extension" truncates the file to the end of the hole:
 
-------------------
+	truncate -s 64M f; fallocate -p -o 1M -l 512k f	-> 1572864 bytes
 
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+qemu passes guest discards through as punch holes, so a guest's first
+discard cuts its image short and every block allocated above the hole is
+lost.
 
-commit 7e2645d5c05ac03f240685fe76a2c04733d36a1a upstream.
+Ask the server for its EOF instead, so the call can only grow the file.
 
-When entities are torn down in drm_sched_entity_kill() a multi-step
-process is undertaken to synchronize with a drm_sched_run_job_work()
-consuming jobs from the same entity.
-
-First the entity is marked as stopped and removed from the run-queue,
-with both the entity and run-queue lock correctly taken. The process then
-waits for the entity idle via the completion after which point it assumes
-it is the only accessor to the entity in question.
-
-What can happen however in drm_sched_run_job_work() if there are at least
-two outstanding runnable jobs on an entity, is that
-drm_sched_entity_pop_job() can re-add it to the run-queue due the
-unconditial add to the rbtree via drm_sched_rq_update_fifo_locked().
-
-What is required is that the teardown starts after the run job has
-selected the entity and that it gets to it's completion waiting stage
-before the run job goes to dequeue a job, and for the run job to be able
-to de-queue a job before teardown has consumed too many.
-
-Run job will then see there is another job pending (after the one about
-to be de-queued) and it will re-add the entity to the run-queue. Run job
-will then signal the completion and entity teardown will proceed
-incorrectly thinking it's removal of the entity was final.
-
-End result is a pointer to an entity about to be freed dangling forever in
-the rbtree.
-
-  drm_sched_run_job_work()	drm_sched_entity_kill()
-    drm_sched_select_entity
-				  stops and removes entity
-				  wait_for_completion
-    drm_sched_entity_pop_job
-	-> re-adds to run-queue due more jobs
-    complete_all
-				  drm_sched_entity_queue_pop
-				  ... fini entity ...
-    drm_sched_run_job_queue
-    drm_sched_select_entity - UAF
-
-This race existed ever since the FIFO policy was first added.
-
-Lets mirror the guard from drm_sched_rq_add_entity() in
-drm_sched_rq_pop_entity() and close this gap.
-
-Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-References: https://sashiko.dev/#/patchset/20261020154123.33631-1-tvrtko.ursulin@igalia.com?part=7
-Fixes: 08fb97de03aa ("drm/sched: Add FIFO sched policy to run queue")
-Cc: Luben Tuikov <luben.tuikov@amd.com>
-Cc: Christian König <christian.koenig@amd.com>
-Cc: Andrey Grodzovsky <andrey.grodzovsky@amd.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Danilo Krummrich <dakr@kernel.org>
-Cc: Philipp Stanner <phasta@kernel.org>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: stable@vger.kernel.org # v6.2+
-Signed-off-by: Philipp Stanner <phasta@kernel.org>
-Link: https://patch.msgid.link/20261109160743.17020-1-tvrtko.ursulin@igalia.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 288d398df80c ("cifs: Fix FALLOC_FL_PUNCH_HOLE support")
+Assisted-by: Claude:claude-opus-5-5 checkpatch
+Signed-off-by: Mark Syms <mark.syms@citrix.com>
 ---
- drivers/gpu/drm/scheduler/sched_rq.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+This is a fix for 6.6.y only. Mainline is not affected: since the netfs
+write conversion, remote_i_size is maintained on every write, so the
+check in smb3_punch_hole() is correct there. 6.6 got the check from the
+backport of 416871f4fb84 (6.6.49) without that maintenance, and every
+6.6.y release since (checked through 6.6.163) truncates a file that has
+grown since its inode was loaded when a hole is punched below its EOF.
 
---- a/drivers/gpu/drm/scheduler/sched_rq.c
-+++ b/drivers/gpu/drm/scheduler/sched_rq.c
-@@ -345,6 +345,13 @@ void drm_sched_rq_pop_entity(struct drm_
- 
- 	lockdep_assert_held(&entity->lock);
- 
-+	/*
-+	 * If entity is getting torn down via drm_sched_entity_kill() we need
-+	 * to ensure it does not get re-added to the tree behind it's back.
-+	 */
-+	if (entity->stopped)
-+		return;
-+
- 	spin_lock(&rq->lock);
- 
- 	/*
+It depends on query_server_eof() from 74f39fa28286 ("smb: client: only
+require read lease for size extending ops"), which is in 6.6.163.
 
+Found as qcow2 images on an SMB share being cut short by guest discards
+passed through by qemu. Tested on 6.6.138 with the 6.6.158-163 smb
+client fixes applied: the reproducer above keeps 67108864 bytes, and a
+qemu-io discard/zero-range pattern test verifies clean.
+
+ fs/smb/client/smb2ops.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+index 84acf669f88a..20b4072314bd 100644
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -3414,15 +3414,25 @@ static long smb3_punch_hole(struct file *file, struct cifs_tcon *tcon,
+ 	 * of the high end of the hole and the proposed EOF.  The problem is
+ 	 * that we locally hole-punch the tail of the dirty data, the proposed
+ 	 * EOF update will end up in the wrong place.
++	 *
++	 * Ask the server where its EOF is: this tree does not maintain the
++	 * netfs remote_i_size, and a stale one turns this into a truncation
++	 * of everything beyond the hole.
+ 	 */
++	rc = query_server_eof(xid, tcon, cfile, &remote_i_size);
++	if (rc)
++		goto unlock;
+ 	i_size = i_size_read(inode);
+-	remote_i_size = netfs_inode(inode)->remote_i_size;
+ 	if (end > remote_i_size && i_size > remote_i_size) {
+ 		unsigned long long extend_to = umin(end, i_size);
+ 		rc = SMB2_set_eof(xid, tcon, cfile->fid.persistent_fid,
+ 				  cfile->fid.volatile_fid, cfile->pid, extend_to);
+-		if (rc >= 0)
++		if (rc >= 0) {
+ 			netfs_inode(inode)->remote_i_size = extend_to;
++			spin_lock(&inode->i_lock);
++			CIFS_I(inode)->server_eof = extend_to;
++			spin_unlock(&inode->i_lock);
++		}
+ 	}
+ 
+ unlock:
+-- 
+2.56.0
 
