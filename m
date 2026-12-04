@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344803;
-	b=moaoZAMH3OdY/RobegJ2Bv+oCMGQg0MTshAD3NR45SUkOsbIai971cLz1dxzDoCIKLZn
-	 IOMta9tL3v8e6y2XzZi8DZjAVRGGv5wvjSEEL+KxwLeFDyaKQxhVNKVh8S4e47sadUlzc
-	 Uzdk71v3pzd3uEk13/NyU9qMdjoPLwEH7hR/rU5JsIOkabkIZV/dh+zz+ma9OMewQkkld
-	 JtuQ5q0pyET9pBwNKgzKCQgBE2IN00Jhkhp4k0VeJQxFhWDN+YJLlwN5OLr1mKPMsPL08
-	 JXYJZmDfnKtisNdQsuveTnSbYchbgVmWYrUMQ90kXIrfLldkrLIqk74hq1uOnbEXZug==
+	t=1796344804;
+	b=Cq83F+lBqk+e1MSjcx3a7u87ZhGcnY9lio46WKm55LXIT57UuWRa3IqFLi+C96C7C/Td
+	 Z4hiVH83ATsIUiE22h5MvaZM/80uG+J8EsP6C8R9f44jdnrOKK+JWMKq8tBAGa6calq80
+	 brjOlDDb0so4ClcapiukX7C2/c5jh/0RF6sngtuedrgkjwrRmdGute13foXwWSjMgHs/o
+	 L+/mYZqHQIBUKv3bQ6tLbkH0IG5i2W+l6z1xO60O7Is/QkX2UAZnQB35yQOq4/i3Nyvpt
+	 06FjjehebeRtgUCtuC4j4x8+ZhzXao5RAmj9YO40SAp9Xln4W2AiMgbTTbfiZusAseA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344804;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gmHR8kg8qdwfn9LoXohnBIeLomuEuTFu/M4Cy0o3KYQ=;
-	b=Y3RSkLXK5OSgz8iu/mK/6yxh9dUvY8zgnBYJ3QCEmarUaHey5XEyyZGzVdDZfmtpIYHF
-	 t458iD+RmW2gxvEPegJyrOuDoz/k+nH86lvR7fvibps4AViymLjSjqpM9Ab3rIZVIovYo
-	 ENxPrP3M22z4/yK17lg/loNEbL/8FOTC7urLp59TiWPYOb59o/SFbR2/FyF+fOefth7fB
-	 X25eQYVlkFFkRMBE1fyBszIQ/o9sluTCzjvNuJ/s0HtM2V9zQO/KybwgSIKNcOMcXoOHn
-	 iJBgw4JQWTDg+x6+gXjS1Iek1ULvA4AyyuG4h3uH3b2DfOlaA5eRJF8zPnCBlUSgjPw==
+	bh=ktmDQIXXGoOmb9hKyv8wxBM7VRa57fsqASbQWxHhdj0=;
+	b=YK2fDXZOYZGDs0vq03InAIGMtKsrk4ykQIHELl22udra7wke0fRkMMTMmrPqYgiTRl1D
+	 JU33xcixYV8YO6CUsmaOSA9NvrMYBgyLpypwmQpZxei6R/JQTFDaNvKm/oOcHnm0eIHZR
+	 20i8mz1shVcr1T7+qdgYwbGFip63CE7aqHeyzSYq9WUtAJco+XWpiTU2yorP6XWuNZo5P
+	 oMIMdUwGzYaF9zU0QNB1WkqPYbCOgLLX6zpN2aI47XY8kUfBhvtYw6uSyLWceH+WC0iZ2
+	 b2CIsp6YvaGsKWko3eJ5AzKshiAWPhyOCwSTRGPTYpQAPQG7Mp2AAii8/Cb42rZ7sew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZH+Rm1T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUOAXPER;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84FC4606A32C
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 00:40:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D4D5606A338
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 00:40:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZH+Rm1T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80EAB1F000C2;
-	Fri,  4 Dec 2026 00:40:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUOAXPER
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 672EA1F00934;
+	Fri,  4 Dec 2026 00:40:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796344803;
-	bh=gmHR8kg8qdwfn9LoXohnBIeLomuEuTFu/M4Cy0o3KYQ=;
+	s=k20260515; t=1796344804;
+	bh=ktmDQIXXGoOmb9hKyv8wxBM7VRa57fsqASbQWxHhdj0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FZH+Rm1TAzpegr7ERvWWs3ZBbbgmp/Es0jNCKpfkkKrFkTalY3t+DIe3xk+JUg0Sw
-	 8aDHMzMP6KMMc/SeQCrPar2NMaPnf1nQ9Ou61b6EvCRCue5eU2sBrVra2RNx+D0fEG
-	 Bg/E8zL5OBfsmx7BUXCyeJvbQd6ntSYMg6mrXZ0FMFJMT0w+aRGxxMCZnMoHsMFbXC
-	 HwxLghc5kQPH1q+GcYDvaXCGQMFnjRbyz63jKZx6gOc6nWJ0AVqyPVDZManu7YHE85
-	 sUf7p2IjBB2w54vKcWDZIl5eD9o441OPX4Bsq7F5qVY4K8g+vC5LBevqHy4ItpH+v6
-	 rSiUaZMZ+bgVw==
+	b=EUOAXPERhIY70JUIc2eQKiDiH/r6ffioxj0xXY6ukess/yc0aUfXcD7cIMuVBOkru
+	 ajbdpx9RbG2pQ4ZaETwg3YM7v5IpDPKGDY9ucSICVuT/WmSJLqNDLZw5w8LrQkrWlx
+	 i4PoHmA7IRWaOrIijzI3J6sywABOOClz6k1sbACziI04YY0MASHFTc7960xcVK5L8Z
+	 Dv6I0sX/C8ioBLikbmpbhi+zyxntr7iKThF+TRblQvHEGY4KNeBxII3S1ugRRsalRy
+	 DGdsg8Q36A2ImvbXyZAoKRaeeMSQWZx6rRwlJNSYkf0AkPbcDpb0uVDQbs7LbDv82z
+	 ZaXso6PKKPf+g==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Matt Roper <matthew.d.roper@intel.com>,
 	Rodrigo Vivi <rodrigo.vivi@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 1/4] drm/xe: Switch MMIO interface to take xe_mmio instead of xe_gt
-Date: Thu,  3 Dec 2026 19:39:57 -0500
-Message-ID: <20261204003940.1506323-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y 2/4] drm/xe/query: Convert register access to use xe_mmio
+Date: Thu,  3 Dec 2026 19:39:58 -0500
+Message-ID: <20261204003940.1506323-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120218-riverside-pedigree-b26f@gregkh>
+In-Reply-To: <20261204003940.1506323-1-sashal@kernel.org>
 References: <2026120218-riverside-pedigree-b26f@gregkh>
+ <20261204003940.1506323-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,433 +64,44 @@ Content-Transfer-Encoding: 8bit
 
 From: Matt Roper <matthew.d.roper@intel.com>
 
-[ Upstream commit a84590c5ceb354d2e9f7f6812cfb3a9709e14afa ]
+[ Upstream commit b6f2f7be3a22b8cd05d10b0d79a8244c5077e480 ]
 
-Since much of the MMIO register access done by the driver is to non-GT
-registers, use of 'xe_gt' in these interfaces has been a long-standing
-design flaw that's been hard to disentangle.
+Stop using GT pointers for register access.
 
-To avoid a flag day across the whole driver, munge the function names
-and add temporary compatibility macros with the original function names
-that can accept either the new xe_mmio or the old xe_gt structure as a
-parameter.  This will allow us to slowly convert parts of the driver
-over to the new interface independently.
-
-Signed-off-by: Matt Roper <matthew.d.roper@intel.com>
 Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Link: https://patchwork.freedesktop.org/patch/msgid/20240910234719.3335472-54-matthew.d.roper@intel.com
+Signed-off-by: Matt Roper <matthew.d.roper@intel.com>
+Link: https://patchwork.freedesktop.org/patch/msgid/20240910234719.3335472-69-matthew.d.roper@intel.com
 Stable-dep-of: 65ef9dec511c ("drm/xe/query: Use ordered clock reads for engine cycles cpu_delta")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_mmio.c  | 131 ++++++++++++++++------------------
- drivers/gpu/drm/xe/xe_mmio.h  |  76 +++++++++++++++-----
- drivers/gpu/drm/xe/xe_trace.h |   7 +-
- 3 files changed, 126 insertions(+), 88 deletions(-)
+ drivers/gpu/drm/xe/xe_query.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_mmio.c b/drivers/gpu/drm/xe/xe_mmio.c
-index 46924f4042418..9ea0973337eda 100644
---- a/drivers/gpu/drm/xe/xe_mmio.c
-+++ b/drivers/gpu/drm/xe/xe_mmio.c
-@@ -67,16 +67,16 @@ static void mmio_multi_tile_setup(struct xe_device *xe, size_t tile_mmio_size)
- 
- 	/* Possibly override number of tile based on configuration register */
- 	if (!xe->info.skip_mtcfg) {
--		struct xe_gt *gt = xe_root_mmio_gt(xe);
-+		struct xe_mmio *mmio = xe_root_tile_mmio(xe);
- 		u8 tile_count;
- 		u32 mtcfg;
- 
- 		/*
- 		 * Although the per-tile mmio regs are not yet initialized, this
--		 * is fine as it's going to the root gt, that's guaranteed to be
--		 * initialized earlier in xe_mmio_init()
-+		 * is fine as it's going to the root tile's mmio, that's
-+		 * guaranteed to be initialized earlier in xe_mmio_init()
- 		 */
--		mtcfg = xe_mmio_read64_2x32(gt, XEHP_MTCFG_ADDR);
-+		mtcfg = xe_mmio_read64_2x32(mmio, XEHP_MTCFG_ADDR);
- 		tile_count = REG_FIELD_GET(TILE_COUNT, mtcfg) + 1;
- 
- 		if (tile_count < xe->info.tile_count) {
-@@ -187,116 +187,111 @@ int xe_mmio_init(struct xe_device *xe)
- 	return devm_add_action_or_reset(xe->drm.dev, mmio_fini, xe);
- }
- 
--static void mmio_flush_pending_writes(struct xe_gt *gt)
-+static void mmio_flush_pending_writes(struct xe_mmio *mmio)
+diff --git a/drivers/gpu/drm/xe/xe_query.c b/drivers/gpu/drm/xe/xe_query.c
+index 46e37957fb493..838e79e749884 100644
+--- a/drivers/gpu/drm/xe/xe_query.c
++++ b/drivers/gpu/drm/xe/xe_query.c
+@@ -93,16 +93,17 @@ __read_timestamps(struct xe_gt *gt,
+ 		  u64 *cpu_delta,
+ 		  __ktime_func_t cpu_clock)
  {
- #define DUMMY_REG_OFFSET	0x130030
--	struct xe_tile *tile = gt_to_tile(gt);
- 	int i;
++	struct xe_mmio *mmio = &gt->mmio;
+ 	u32 upper, lower, old_upper, loop = 0;
  
--	if (tile->xe->info.platform != XE_LUNARLAKE)
-+	if (mmio->tile->xe->info.platform != XE_LUNARLAKE)
- 		return;
+-	upper = xe_mmio_read32(gt, upper_reg);
++	upper = xe_mmio_read32(mmio, upper_reg);
+ 	do {
+ 		*cpu_delta = local_clock();
+ 		*cpu_ts = cpu_clock();
+-		lower = xe_mmio_read32(gt, lower_reg);
++		lower = xe_mmio_read32(mmio, lower_reg);
+ 		*cpu_delta = local_clock() - *cpu_delta;
+ 		old_upper = upper;
+-		upper = xe_mmio_read32(gt, upper_reg);
++		upper = xe_mmio_read32(mmio, upper_reg);
+ 	} while (upper != old_upper && loop++ < 2);
  
- 	/* 4 dummy writes */
- 	for (i = 0; i < 4; i++)
--		writel(0, tile->mmio.regs + DUMMY_REG_OFFSET);
-+		writel(0, mmio->regs + DUMMY_REG_OFFSET);
- }
- 
--u8 xe_mmio_read8(struct xe_gt *gt, struct xe_reg reg)
-+u8 __xe_mmio_read8(struct xe_mmio *mmio, struct xe_reg reg)
- {
--	struct xe_tile *tile = gt_to_tile(gt);
--	u32 addr = xe_mmio_adjusted_addr(gt, reg.addr);
-+	u32 addr = xe_mmio_adjusted_addr(mmio, reg.addr);
- 	u8 val;
- 
- 	/* Wa_15015404425 */
--	mmio_flush_pending_writes(gt);
-+	mmio_flush_pending_writes(mmio);
- 
--	val = readb((reg.ext ? tile->mmio_ext.regs : tile->mmio.regs) + addr);
--	trace_xe_reg_rw(gt, false, addr, val, sizeof(val));
-+	val = readb(mmio->regs + addr);
-+	trace_xe_reg_rw(mmio, false, addr, val, sizeof(val));
- 
- 	return val;
- }
- 
--u16 xe_mmio_read16(struct xe_gt *gt, struct xe_reg reg)
-+u16 __xe_mmio_read16(struct xe_mmio *mmio, struct xe_reg reg)
- {
--	struct xe_tile *tile = gt_to_tile(gt);
--	u32 addr = xe_mmio_adjusted_addr(gt, reg.addr);
-+	u32 addr = xe_mmio_adjusted_addr(mmio, reg.addr);
- 	u16 val;
- 
- 	/* Wa_15015404425 */
--	mmio_flush_pending_writes(gt);
-+	mmio_flush_pending_writes(mmio);
- 
--	val = readw((reg.ext ? tile->mmio_ext.regs : tile->mmio.regs) + addr);
--	trace_xe_reg_rw(gt, false, addr, val, sizeof(val));
-+	val = readw(mmio->regs + addr);
-+	trace_xe_reg_rw(mmio, false, addr, val, sizeof(val));
- 
- 	return val;
- }
- 
--void xe_mmio_write32(struct xe_gt *gt, struct xe_reg reg, u32 val)
-+void __xe_mmio_write32(struct xe_mmio *mmio, struct xe_reg reg, u32 val)
- {
--	struct xe_tile *tile = gt_to_tile(gt);
--	u32 addr = xe_mmio_adjusted_addr(gt, reg.addr);
-+	u32 addr = xe_mmio_adjusted_addr(mmio, reg.addr);
- 
--	trace_xe_reg_rw(gt, true, addr, val, sizeof(val));
-+	trace_xe_reg_rw(mmio, true, addr, val, sizeof(val));
- 
--	if (!reg.vf && IS_SRIOV_VF(gt_to_xe(gt)))
--		xe_gt_sriov_vf_write32(gt, reg, val);
-+	if (!reg.vf && mmio->sriov_vf_gt)
-+		xe_gt_sriov_vf_write32(mmio->sriov_vf_gt, reg, val);
- 	else
--		writel(val, (reg.ext ? tile->mmio_ext.regs : tile->mmio.regs) + addr);
-+		writel(val, mmio->regs + addr);
- }
- 
--u32 xe_mmio_read32(struct xe_gt *gt, struct xe_reg reg)
-+u32 __xe_mmio_read32(struct xe_mmio *mmio, struct xe_reg reg)
- {
--	struct xe_tile *tile = gt_to_tile(gt);
--	u32 addr = xe_mmio_adjusted_addr(gt, reg.addr);
-+	u32 addr = xe_mmio_adjusted_addr(mmio, reg.addr);
- 	u32 val;
- 
- 	/* Wa_15015404425 */
--	mmio_flush_pending_writes(gt);
-+	mmio_flush_pending_writes(mmio);
- 
--	if (!reg.vf && IS_SRIOV_VF(gt_to_xe(gt)))
--		val = xe_gt_sriov_vf_read32(gt, reg);
-+	if (!reg.vf && mmio->sriov_vf_gt)
-+		val = xe_gt_sriov_vf_read32(mmio->sriov_vf_gt, reg);
- 	else
--		val = readl((reg.ext ? tile->mmio_ext.regs : tile->mmio.regs) + addr);
-+		val = readl(mmio->regs + addr);
- 
--	trace_xe_reg_rw(gt, false, addr, val, sizeof(val));
-+	trace_xe_reg_rw(mmio, false, addr, val, sizeof(val));
- 
- 	return val;
- }
- 
--u32 xe_mmio_rmw32(struct xe_gt *gt, struct xe_reg reg, u32 clr, u32 set)
-+u32 __xe_mmio_rmw32(struct xe_mmio *mmio, struct xe_reg reg, u32 clr, u32 set)
- {
- 	u32 old, reg_val;
- 
--	old = xe_mmio_read32(gt, reg);
-+	old = xe_mmio_read32(mmio, reg);
- 	reg_val = (old & ~clr) | set;
--	xe_mmio_write32(gt, reg, reg_val);
-+	xe_mmio_write32(mmio, reg, reg_val);
- 
- 	return old;
- }
- 
--int xe_mmio_write32_and_verify(struct xe_gt *gt,
--			       struct xe_reg reg, u32 val, u32 mask, u32 eval)
-+int __xe_mmio_write32_and_verify(struct xe_mmio *mmio,
-+				 struct xe_reg reg, u32 val, u32 mask, u32 eval)
- {
- 	u32 reg_val;
- 
--	xe_mmio_write32(gt, reg, val);
--	reg_val = xe_mmio_read32(gt, reg);
-+	xe_mmio_write32(mmio, reg, val);
-+	reg_val = xe_mmio_read32(mmio, reg);
- 
- 	return (reg_val & mask) != eval ? -EINVAL : 0;
- }
- 
--bool xe_mmio_in_range(const struct xe_gt *gt,
--		      const struct xe_mmio_range *range,
--		      struct xe_reg reg)
-+bool __xe_mmio_in_range(const struct xe_mmio *mmio,
-+			const struct xe_mmio_range *range,
-+			struct xe_reg reg)
- {
--	u32 addr = xe_mmio_adjusted_addr(gt, reg.addr);
-+	u32 addr = xe_mmio_adjusted_addr(mmio, reg.addr);
- 
- 	return range && addr >= range->start && addr <= range->end;
- }
- 
- /**
-  * xe_mmio_read64_2x32() - Read a 64-bit register as two 32-bit reads
-- * @gt: MMIO target GT
-+ * @mmio: MMIO target
-  * @reg: register to read value from
-  *
-  * Although Intel GPUs have some 64-bit registers, the hardware officially
-@@ -316,21 +311,21 @@ bool xe_mmio_in_range(const struct xe_gt *gt,
-  *
-  * Returns the value of the 64-bit register.
-  */
--u64 xe_mmio_read64_2x32(struct xe_gt *gt, struct xe_reg reg)
-+u64 __xe_mmio_read64_2x32(struct xe_mmio *mmio, struct xe_reg reg)
- {
- 	struct xe_reg reg_udw = { .addr = reg.addr + 0x4 };
- 	u32 ldw, udw, oldudw, retries;
- 
--	reg.addr = xe_mmio_adjusted_addr(gt, reg.addr);
--	reg_udw.addr = xe_mmio_adjusted_addr(gt, reg_udw.addr);
-+	reg.addr = xe_mmio_adjusted_addr(mmio, reg.addr);
-+	reg_udw.addr = xe_mmio_adjusted_addr(mmio, reg_udw.addr);
- 
- 	/* we shouldn't adjust just one register address */
--	xe_gt_assert(gt, reg_udw.addr == reg.addr + 0x4);
-+	xe_tile_assert(mmio->tile, reg_udw.addr == reg.addr + 0x4);
- 
--	oldudw = xe_mmio_read32(gt, reg_udw);
-+	oldudw = xe_mmio_read32(mmio, reg_udw);
- 	for (retries = 5; retries; --retries) {
--		ldw = xe_mmio_read32(gt, reg);
--		udw = xe_mmio_read32(gt, reg_udw);
-+		ldw = xe_mmio_read32(mmio, reg);
-+		udw = xe_mmio_read32(mmio, reg_udw);
- 
- 		if (udw == oldudw)
- 			break;
-@@ -338,14 +333,14 @@ u64 xe_mmio_read64_2x32(struct xe_gt *gt, struct xe_reg reg)
- 		oldudw = udw;
- 	}
- 
--	xe_gt_WARN(gt, retries == 0,
--		   "64-bit read of %#x did not stabilize\n", reg.addr);
-+	drm_WARN(&mmio->tile->xe->drm, retries == 0,
-+		 "64-bit read of %#x did not stabilize\n", reg.addr);
- 
- 	return (u64)udw << 32 | ldw;
- }
- 
--static int __xe_mmio_wait32(struct xe_gt *gt, struct xe_reg reg, u32 mask, u32 val, u32 timeout_us,
--			    u32 *out_val, bool atomic, bool expect_match)
-+static int ____xe_mmio_wait32(struct xe_mmio *mmio, struct xe_reg reg, u32 mask, u32 val, u32 timeout_us,
-+			      u32 *out_val, bool atomic, bool expect_match)
- {
- 	ktime_t cur = ktime_get_raw();
- 	const ktime_t end = ktime_add_us(cur, timeout_us);
-@@ -355,7 +350,7 @@ static int __xe_mmio_wait32(struct xe_gt *gt, struct xe_reg reg, u32 mask, u32 v
- 	bool check;
- 
- 	for (;;) {
--		read = xe_mmio_read32(gt, reg);
-+		read = xe_mmio_read32(mmio, reg);
- 
- 		check = (read & mask) == val;
- 		if (!expect_match)
-@@ -381,7 +376,7 @@ static int __xe_mmio_wait32(struct xe_gt *gt, struct xe_reg reg, u32 mask, u32 v
- 	}
- 
- 	if (ret != 0) {
--		read = xe_mmio_read32(gt, reg);
-+		read = xe_mmio_read32(mmio, reg);
- 
- 		check = (read & mask) == val;
- 		if (!expect_match)
-@@ -399,7 +394,7 @@ static int __xe_mmio_wait32(struct xe_gt *gt, struct xe_reg reg, u32 mask, u32 v
- 
- /**
-  * xe_mmio_wait32() - Wait for a register to match the desired masked value
-- * @gt: MMIO target GT
-+ * @mmio: MMIO target
-  * @reg: register to read value from
-  * @mask: mask to be applied to the value read from the register
-  * @val: desired value after applying the mask
-@@ -416,15 +411,15 @@ static int __xe_mmio_wait32(struct xe_gt *gt, struct xe_reg reg, u32 mask, u32 v
-  * @timeout_us for different reasons, specially in non-atomic contexts. Thus,
-  * it is possible that this function succeeds even after @timeout_us has passed.
-  */
--int xe_mmio_wait32(struct xe_gt *gt, struct xe_reg reg, u32 mask, u32 val, u32 timeout_us,
--		   u32 *out_val, bool atomic)
-+int __xe_mmio_wait32(struct xe_mmio *mmio, struct xe_reg reg, u32 mask, u32 val, u32 timeout_us,
-+		     u32 *out_val, bool atomic)
- {
--	return __xe_mmio_wait32(gt, reg, mask, val, timeout_us, out_val, atomic, true);
-+	return ____xe_mmio_wait32(mmio, reg, mask, val, timeout_us, out_val, atomic, true);
- }
- 
- /**
-  * xe_mmio_wait32_not() - Wait for a register to return anything other than the given masked value
-- * @gt: MMIO target GT
-+ * @mmio: MMIO target
-  * @reg: register to read value from
-  * @mask: mask to be applied to the value read from the register
-  * @val: value not to be matched after applying the mask
-@@ -435,8 +430,8 @@ int xe_mmio_wait32(struct xe_gt *gt, struct xe_reg reg, u32 mask, u32 val, u32 t
-  * This function works exactly like xe_mmio_wait32() with the exception that
-  * @val is expected not to be matched.
-  */
--int xe_mmio_wait32_not(struct xe_gt *gt, struct xe_reg reg, u32 mask, u32 val, u32 timeout_us,
--		       u32 *out_val, bool atomic)
-+int __xe_mmio_wait32_not(struct xe_mmio *mmio, struct xe_reg reg, u32 mask, u32 val, u32 timeout_us,
-+			 u32 *out_val, bool atomic)
- {
--	return __xe_mmio_wait32(gt, reg, mask, val, timeout_us, out_val, atomic, false);
-+	return ____xe_mmio_wait32(mmio, reg, mask, val, timeout_us, out_val, atomic, false);
- }
-diff --git a/drivers/gpu/drm/xe/xe_mmio.h b/drivers/gpu/drm/xe/xe_mmio.h
-index 26551410ecc87..ac6846447c52a 100644
---- a/drivers/gpu/drm/xe/xe_mmio.h
-+++ b/drivers/gpu/drm/xe/xe_mmio.h
-@@ -14,25 +14,67 @@ struct xe_reg;
- int xe_mmio_init(struct xe_device *xe);
- int xe_mmio_probe_tiles(struct xe_device *xe);
- 
--u8 xe_mmio_read8(struct xe_gt *gt, struct xe_reg reg);
--u16 xe_mmio_read16(struct xe_gt *gt, struct xe_reg reg);
--void xe_mmio_write32(struct xe_gt *gt, struct xe_reg reg, u32 val);
--u32 xe_mmio_read32(struct xe_gt *gt, struct xe_reg reg);
--u32 xe_mmio_rmw32(struct xe_gt *gt, struct xe_reg reg, u32 clr, u32 set);
--int xe_mmio_write32_and_verify(struct xe_gt *gt, struct xe_reg reg, u32 val, u32 mask, u32 eval);
--bool xe_mmio_in_range(const struct xe_gt *gt, const struct xe_mmio_range *range, struct xe_reg reg);
--
--u64 xe_mmio_read64_2x32(struct xe_gt *gt, struct xe_reg reg);
--int xe_mmio_wait32(struct xe_gt *gt, struct xe_reg reg, u32 mask, u32 val, u32 timeout_us,
--		   u32 *out_val, bool atomic);
--int xe_mmio_wait32_not(struct xe_gt *gt, struct xe_reg reg, u32 mask, u32 val, u32 timeout_us,
--		       u32 *out_val, bool atomic);
--
--static inline u32 xe_mmio_adjusted_addr(const struct xe_gt *gt, u32 addr)
-+/*
-+ * Temporary transition helper for xe_gt -> xe_mmio conversion.  Allows
-+ * continued usage of xe_gt as a parameter to MMIO operations which now
-+ * take an xe_mmio structure instead.  Will be removed once the driver-wide
-+ * conversion is complete.
-+ */
-+#define __to_xe_mmio(ptr) \
-+	_Generic(ptr, \
-+		 const struct xe_gt *: (&((const struct xe_gt *)(ptr))->mmio), \
-+		 struct xe_gt *: (&((struct xe_gt *)(ptr))->mmio), \
-+		 const struct xe_mmio *: (ptr), \
-+		 struct xe_mmio *: (ptr))
-+
-+u8 __xe_mmio_read8(struct xe_mmio *mmio, struct xe_reg reg);
-+#define xe_mmio_read8(p, reg) __xe_mmio_read8(__to_xe_mmio(p), reg)
-+
-+u16 __xe_mmio_read16(struct xe_mmio *mmio, struct xe_reg reg);
-+#define xe_mmio_read16(p, reg) __xe_mmio_read16(__to_xe_mmio(p), reg)
-+
-+void __xe_mmio_write32(struct xe_mmio *mmio, struct xe_reg reg, u32 val);
-+#define xe_mmio_write32(p, reg, val) __xe_mmio_write32(__to_xe_mmio(p), reg, val)
-+
-+u32 __xe_mmio_read32(struct xe_mmio *mmio, struct xe_reg reg);
-+#define xe_mmio_read32(p, reg) __xe_mmio_read32(__to_xe_mmio(p), reg)
-+
-+u32 __xe_mmio_rmw32(struct xe_mmio *mmio, struct xe_reg reg, u32 clr, u32 set);
-+#define xe_mmio_rmw32(p, reg, clr, set) __xe_mmio_rmw32(__to_xe_mmio(p), reg, clr, set)
-+
-+int __xe_mmio_write32_and_verify(struct xe_mmio *mmio, struct xe_reg reg,
-+				 u32 val, u32 mask, u32 eval);
-+#define xe_mmio_write32_and_verify(p, reg, val, mask, eval) \
-+	__xe_mmio_write32_and_verify(__to_xe_mmio(p), reg, val, mask, eval)
-+
-+bool __xe_mmio_in_range(const struct xe_mmio *mmio,
-+			const struct xe_mmio_range *range, struct xe_reg reg);
-+#define xe_mmio_in_range(p, range, reg) __xe_mmio_in_range(__to_xe_mmio(p), range, reg)
-+
-+u64 __xe_mmio_read64_2x32(struct xe_mmio *mmio, struct xe_reg reg);
-+#define xe_mmio_read64_2x32(p, reg) __xe_mmio_read64_2x32(__to_xe_mmio(p), reg)
-+
-+int __xe_mmio_wait32(struct xe_mmio *mmio, struct xe_reg reg, u32 mask, u32 val,
-+		     u32 timeout_us, u32 *out_val, bool atomic);
-+#define xe_mmio_wait32(p, reg, mask, val, timeout_us, out_val, atomic) \
-+	__xe_mmio_wait32(__to_xe_mmio(p), reg, mask, val, timeout_us, out_val, atomic)
-+
-+int __xe_mmio_wait32_not(struct xe_mmio *mmio, struct xe_reg reg, u32 mask,
-+			 u32 val, u32 timeout_us, u32 *out_val, bool atomic);
-+#define xe_mmio_wait32_not(p, reg, mask, val, timeout_us, out_val, atomic) \
-+	__xe_mmio_wait32_not(__to_xe_mmio(p), reg, mask, val, timeout_us, out_val, atomic)
-+
-+static inline u32 __xe_mmio_adjusted_addr(const struct xe_mmio *mmio, u32 addr)
- {
--	if (addr < gt->mmio.adj_limit)
--		addr += gt->mmio.adj_offset;
-+	if (addr < mmio->adj_limit)
-+		addr += mmio->adj_offset;
- 	return addr;
- }
-+#define xe_mmio_adjusted_addr(p, addr) __xe_mmio_adjusted_addr(__to_xe_mmio(p), addr)
-+
-+static inline struct xe_mmio *xe_root_tile_mmio(struct xe_device *xe)
-+{
-+	return &xe->tiles[0].mmio;
-+}
- 
- #endif
-diff --git a/drivers/gpu/drm/xe/xe_trace.h b/drivers/gpu/drm/xe/xe_trace.h
-index 8573d7a87d840..91130ad8999cd 100644
---- a/drivers/gpu/drm/xe/xe_trace.h
-+++ b/drivers/gpu/drm/xe/xe_trace.h
-@@ -21,6 +21,7 @@
- #include "xe_vm.h"
- 
- #define __dev_name_xe(xe)	dev_name((xe)->drm.dev)
-+#define __dev_name_tile(tile)	__dev_name_xe(tile_to_xe((tile)))
- #define __dev_name_gt(gt)	__dev_name_xe(gt_to_xe((gt)))
- #define __dev_name_eq(q)	__dev_name_gt((q)->gt)
- 
-@@ -342,12 +343,12 @@ DEFINE_EVENT(xe_hw_fence, xe_hw_fence_try_signal,
- );
- 
- TRACE_EVENT(xe_reg_rw,
--	TP_PROTO(struct xe_gt *gt, bool write, u32 reg, u64 val, int len),
-+	TP_PROTO(struct xe_mmio *mmio, bool write, u32 reg, u64 val, int len),
- 
--	TP_ARGS(gt, write, reg, val, len),
-+	TP_ARGS(mmio, write, reg, val, len),
- 
- 	TP_STRUCT__entry(
--		__string(dev, __dev_name_gt(gt))
-+		__string(dev, __dev_name_tile(mmio->tile))
- 		__field(u64, val)
- 		__field(u32, reg)
- 		__field(u16, write)
+ 	*engine_ts = (u64)upper << 32 | lower;
 -- 
 2.53.0
 
