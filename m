@@ -1,55 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402706;
-	b=tRtNVwf7Lc5l5umRN3/cr82kTmgTIGdGpFFAqgJML8z+9F0wWdCEif8/vVRYdDw5wnVF
-	 kOszsx0WnAnfRrUJGlqszMraI3Q2vk+7RQfXKWMkYeeFEhAhDsy5hRgvLk46IyVo5Ixtw
-	 hSFgVZI+rOyHkCKzdS/YjeTsS+SiBsncHmjDwHk32tW8gfEbCMNIBdlvujpq08y7pGcX5
-	 IjwTGk2DPn1AKnrxgb/pn3OK44r0Nh7gLlFdlUxsWgI37TBU3gDIKYHAnV+hQpQ3fYM42
-	 Cvn7QV8F133ZDml/nCAndB0hBjIebHafQFlkTu0HHDSbFP4VEVHx92We8eLRaKey+fQ==
+	t=1796403025;
+	b=j0BxRlQDUj4FxLUe64B362+1UV4yHH74bzRwK1iZs9cNmLUa/iGCqNi5QQw5qt/jCIHY
+	 3rDDBBrmf26MefYP2+TODD7O8205C75kOB3q2cAFOu42XxtRMDd9rLEcP8wFiOKC4mh0s
+	 +YUSr+MMW8uyvsvHKCT5bOSZBvWcMAWXufE4RIzr1Jp9VbTRVxXvkAZCmhbgaPmLIVbcu
+	 mmReHs32thmtIqY5nm56zfLSpUGtnx245wEKRHVx0L/evq4aRzbx+QpVg3FCujgmrkTu8
+	 smoxIaM3b1BgwCnP+BDO/BPIrfO2E+i2Y9LOyCtR2QcGai+jjKTRzhVGLt3WK2h2Reg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402706;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=QiMsyPufjpyJA96/V6s8no9APbzYM5Qz88e9Gp65pQM=;
-	b=bUfCEeg2ma0aCgc0d6m1k00wA8/BNa9/7bx+nB7qDsmhxDko3Zgm2rq+xxVq8EX4j2AD
-	 fPeOORfkEcKW/2T2ZuFckEaEP4j3ahlP18L+6SSDWbuHj2yFrBf4Vkkfuzx0hQvQDtFVI
-	 FFTCUqgFyYe3zmolCIgwoJjGxKHJFok3JRG6GKmkkSMB0N9yktZgGvfZwJmWnAyDZm9oo
-	 HnSPo8jfBOpY6XA0gOTbigVH7za702jQT6N69l+WEmnb4lHJfcta40GeNynRABRtWAqBf
-	 TEJ/YE+GINh5cZh8ymt7/MtOs/rpVA4KGDu9Q8DUIDivvLUl8pldU0UYt2EVGEUoEEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403025;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=rQopyY7jG3wdbFKjNlPXvlRxN3mQIoU8gXQaJ3fLASg=;
+	b=tt74NYpgn65cqoagVRtm0vdWm5QvUQU6MnVmXSbN/kWGoAmBMieah8zN8lAFl8Os1f3k
+	 84Hcy2wrurk2HFQIMFzJl3Pknfkv7YuvuXSNqCcCpau5yn/grIA2zZaOtKnH19DPLbtM+
+	 lRYgL+06WUiQDulDyZMYFnH6qeP8sl2wmmKwAV/XkVjuL3oSoDLMLlYdV9uNMT+3nxWq1
+	 kK2ax2zQY6SOGuKyjYA7wKAn3LjJmR50cZr1x5NFjYDW4airB76d/3JaC6x103I6DnPV+
+	 KigfHajq6dK+J8Ymlz85ZSoDUYEoSGiskV/Imni35KBGwGASsRVeOHYyupqnw8usg6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7953606A322;
-	Fri,  4 Dec 2026 16:45:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7953606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=QiMsyPufjp
-	yJA96/V6s8no9APbzYM5Qz88e9Gp65pQM=; b=hRCT5m9uVa05dgM6vmtKMRXK5M
-	FA53WV6Ki8sx34jsfa81N3p7g0oCS6+5PVrUCq9wlDJqMi1vHaM/dyqHBV23W52H
-	85DyQoAqs/1HRs31UmW0QdmQxf+zqtPpN/kO4xGLBxDCBIMMqpX2oTYcwx4z8C65
-	VqxHSrBRb+VJjMVzA=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkD2+_4J7hJrVmSNAg--.16158S2;
-	Sat, 05 Dec 2026 00:44:58 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: dvb-core: do not touch a removed adapter at frontend release
-Date: Sat,  5 Dec 2026 00:44:57 +0800
-Message-Id: <20261204170000.kern178-v5@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m8BKAtDA;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05213606A335;
+	Fri,  4 Dec 2026 16:50:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05213606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m8BKAtDA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796403025; x=1827939025;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=PAEtcbgd/hJzA/Ve0Ho/09Z0O8BvuHs1rtNDo3r4h3c=;
+  b=m8BKAtDAPfOHDooVnFxGe2C6c1QzFvP4Yewy3oCb6culs5Mrvod/L51w
+   u4vany8MJdx7nLVsC8tqt/SL89votThjWfsa0/uByOmhaZL+JQM77knAr
+   +DWSr3Sl8GO09/43NWENHRWp4XssocjYT13bWu5Dv2AP1rvckT6v/G8ae
+   /2edZS7UZiSJGB3QukwWQwbogM3punVEsb6BJRJvBZXWljrVydzHxl+WI
+   uHqYrMbuYZ4Q7ZPpl3fgz3g9s+yonDnXpL2lPgxW0GKK9sxayGjMYdaJg
+   LnNj6RhZgor8r4NUEFCHtF7QLBGmcEpoHW/a63Mxt0ErQ59z5XP0370XL
+   A==;
+X-CSE-ConnectionGUID: 7BjchlRRRPWL+vU7Ltrd/A==
+X-CSE-MsgGUID: PrNvmpDLQq2iWOK3IswGvg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="18305"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="18305"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:50:25 -0800
+X-CSE-ConnectionGUID: ckkNFZnMSaCDWLNOGqZ+CQ==
+X-CSE-MsgGUID: gfUG7RicRrKM1/F9IZbtCQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="13907339"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:50:22 -0800
+Date: Fri, 4 Dec 2026 18:50:20 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] iio: trigger: loop: fix use-after-free on configfs
+ removal
+Message-ID: <axLvTO2L7V8OmA7V@ashevche-desk.local>
+References: <20261203193202.550807-1-0xbeac@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,110 +82,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkD2+_4J7hJrVmSNAg--.16158S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxWrWxJF47WFWkJry5CFyrtFb_yoW5trW5pa
-	93JFW5KayUtw4kur1Dta17Zrn0vw48tay5Ga43Xa4Yyw4rJr97Kry8t34DWr1fGr97Ar42
-	qwn2qFW3C3y7ZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
-	Ij6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
-	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxU3nNVDUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQURD2sS11oNdgABsU
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203193202.550807-1-0xbeac@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-A frontend file descriptor that stays open across USB disconnect is
-released after the driver has freed the adapter.  dvb_frontend_release()
-then dereferences fe->dvb unconditionally:
+On Fri, Dec 04, 2026 at 03:32:02AM +0800, Yuansheng Yang wrote:
+> Removing a loop trigger via configfs frees struct iio_loop_info in
+> iio_loop_release() while the trigger is still referenced by an IIO
+> device, and leaves any running loop kthread behind. Later disabling or
+> re-enabling the buffer calls iio_loop_trigger_set_state(), dereferencing
+> the freed iio_loop_info via iio_trigger_get_drvdata():
+> 
+>   BUG: KASAN: slab-use-after-free in iio_loop_trigger_set_state
+>   Call Trace:
+>    iio_loop_trigger_set_state
+>    iio_trigger_detach_poll_func
+>    iio_disable_buffers
+>    __iio_update_buffers
+>    enable_store
+> 
+> Serialize iio_loop_trigger_set_state() and iio_trig_loop_remove() with
+> a mutex. In iio_trig_loop_remove(), stop any running kthread and clear
+> the trigger's drvdata to NULL before calling iio_trigger_free(). In
+> iio_loop_trigger_set_state(), return 0 on disable or -ENODEV on enable
+> when drvdata is NULL, and avoid storing an ERR_PTR() in loop_trig->task
+> if kthread_run() fails.
 
-  KASAN: slab-use-after-free in mutex_lock
-  Write of size 8 at addr ffff88800aa30690
-  ...
-  dvb_frontend_release (dvb_frontend.c:2942)
-  __fput (fs/file_table.c:512)
-  ...
-  kfree (mm/slub.c:6802)
-  dvb_usbv2_disconnect (dvb_usb_core.c:1025)
+> Gemini was used to assist with code path verification, QEMU KASAN
+> reproduction, and drafting the initial patch; the final code and this
+> changelog were reviewed and edited by me.
 
-dvb_frontend_stop() already records that the frontend was removed in
-fe->exit before the driver releases the adapter.  Serialize the release
-path with frontend_mutex and skip the media source teardown when
-fe->exit is set: the media device has been unregistered by then, and
-fe->dvb must not be dereferenced.
+This should be moved to the comment block.
 
-The debug statement at the top of the function is the other
-unconditional user of fe->dvb; remove it, as this path can run after
-the adapter is gone.
+...
 
-This replaces the earlier attempt to keep the whole dvb_usb_device and
-its I2C adapter alive past disconnect; the release path only needs to
-stop touching the adapter.
+>  static int iio_loop_trigger_set_state(struct iio_trigger *trig, bool state)
+>  {
+> -	struct iio_loop_info *loop_trig = iio_trigger_get_drvdata(trig);
+> +	struct iio_loop_info *loop_trig;
+> +	struct task_struct *task;
+> +
+> +	guard(mutex)(&iio_loop_lock);
 
-Fixes: 68ff5767ddc4 ("[media] media: dvb-frontend invoke enable/disable_source handlers")
-Cc: stable@vger.kernel.org
+> +	loop_trig = iio_trigger_get_drvdata(trig);
 
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
- drivers/media/dvb-core/dvb_frontend.c | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+Leave this line as it was before...
 
-diff --git a/drivers/media/dvb-core/dvb_frontend.c b/drivers/media/dvb-core/dvb_frontend.c
-index 0286da57f382..bdedf6cc8a25 100644
---- a/drivers/media/dvb-core/dvb_frontend.c
-+++ b/drivers/media/dvb-core/dvb_frontend.c
-@@ -2927,8 +2927,6 @@ static int dvb_frontend_release(struct inode *inode, struct file *file)
- 	struct dvb_frontend_private *fepriv = fe->frontend_priv;
- 	int ret;
- 
--	dev_dbg(fe->dvb->device, "%s:\n", __func__);
--
- 	if ((file->f_flags & O_ACCMODE) != O_RDONLY) {
- 		fepriv->release_jiffies = jiffies;
- 		mb();
-@@ -2939,14 +2937,24 @@ static int dvb_frontend_release(struct inode *inode, struct file *file)
- 	if (dvbdev->users == -1) {
- 		wake_up(&fepriv->wait_queue);
- #ifdef CONFIG_MEDIA_CONTROLLER_DVB
--		mutex_lock(&fe->dvb->mdev_lock);
--		if (fe->dvb->mdev) {
--			mutex_lock(&fe->dvb->mdev->graph_mutex);
--			if (fe->dvb->mdev->disable_source)
--				fe->dvb->mdev->disable_source(dvbdev->entity);
--			mutex_unlock(&fe->dvb->mdev->graph_mutex);
-+		/*
-+		 * dvb_frontend_stop() sets fe->exit before the driver frees
-+		 * the adapter.  If the frontend was removed while this file
-+		 * was open, the media device has been unregistered already
-+		 * and fe->dvb is gone; do not touch it.
-+		 */
-+		mutex_lock(&frontend_mutex);
-+		if (fe->exit == DVB_FE_NO_EXIT) {
-+			mutex_lock(&fe->dvb->mdev_lock);
-+			if (fe->dvb->mdev) {
-+				mutex_lock(&fe->dvb->mdev->graph_mutex);
-+				if (fe->dvb->mdev->disable_source)
-+					fe->dvb->mdev->disable_source(dvbdev->entity);
-+				mutex_unlock(&fe->dvb->mdev->graph_mutex);
-+			}
-+			mutex_unlock(&fe->dvb->mdev_lock);
- 		}
--		mutex_unlock(&fe->dvb->mdev_lock);
-+		mutex_unlock(&frontend_mutex);
- #endif
- 		if (fe->exit != DVB_FE_NO_EXIT)
- 			wake_up(&dvbdev->wait_queue);
+> +	if (!loop_trig)
+> +		return state ? -ENODEV : 0;
+
+...and just add two conditionals to each of the existing if (state) branches
+below.
+
+>  	if (state) {
+> -		loop_trig->task = kthread_run(iio_loop_thread,
+> -					      trig, trig->name);
+> -		if (IS_ERR(loop_trig->task)) {
+> +		if (loop_trig->task)
+> +			return -EBUSY;
+> +
+> +		task = kthread_run(iio_loop_thread, trig, trig->name);
+> +		if (IS_ERR(task)) {
+>  			dev_err(&trig->dev,
+>  				"failed to create trigger loop thread\n");
+> -			return PTR_ERR(loop_trig->task);
+> +			return PTR_ERR(task);
+>  		}
+> -	} else {
+> +		loop_trig->task = task;
+> +	} else if (loop_trig->task) {
+>  		kthread_stop(loop_trig->task);
+> +		loop_trig->task = NULL;
+>  	}
+
 -- 
-2.34.1
+With Best Regards,
+Andy Shevchenko
+
 
