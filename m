@@ -1,84 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796346219;
-	b=qkBerCWHi4cAJ76+iMibGSh/pqBH5+GvYp9SpLKA/CxCT41/plmivizswCh7MQ8Ly3yh
-	 fHfA60qzkAsDLKvGT1R5ztP94Z5xrsXthJe1OOXqQB8WJPPsxMxud/Id6vXpUVzTuki2q
-	 r+RbBAYnHgfXmcUu0NUVPzKYonN6n5J6j0PKtu1qrg0sQbxhy3XDjyOx954hC3E4GGtQ5
-	 FOGIHhJdbC2Wly2HkzIZSEKdzMiuLURu9cdazGqhsXlLW9MQIKLsP3ZOvEeAaWk+UiM8L
-	 C4L8mkpREq7TS5HgJO9l59bMXB/vbTLwgiHlIOwQhhRurIedayux4/A8aCPy5GnAydg==
+	t=1796346359;
+	b=FfJotJpV1G93QI+4oAlJKTjBhyQUo5yV0oIX84FXzJ+ra7wwqfkPNCs1mzjM/izj+5VT
+	 +Xg1jD/Xki2J6ogJdEYB/Ep9PYrZSzBjP5joeF9gMPpHVbpqgb7OmnQ/jrQrCfJ9UHvsm
+	 UDr79RpBaAxSbUyMjrakdD7ace1svy6rCb6nnrzSSbll478H50pbbzdOTjmUc4te7c30n
+	 afunGp1XZ8QU2tC7bfBWgBeGb2939C3jLwlREgKt5OIIm5sPycEwT0aquRtPaGnTmfRe8
+	 9O1Xkepyp74jgJt8PLaJbsdDtGZCh42V375OAghWf1MgUAWpNZJaqb5qH3w8RWm2Nww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796346219;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=Uy2q7Fjky4nk+lIYwpXK4GWa7+sqaSWG/1CGiG0b76U=;
-	b=qZTSvxeXjLNht222/1sHIkYOPYOQUnrC/knd/SM/rocON+i7NL89Iq1jax93uKfNUR3c
-	 05UHF2rD3XVUrKiiogvRYjVltTQAKD3gGB0HEZcDRABd+M4vJehsErf3K3YCsR7SKQAxj
-	 Brdb3ETdSz1LvYnVFv61cqFhxeVoZI64P1ty50ZqtzQRY1yFaVSn+2kHJBc0b1KKyZmKQ
-	 Kqr8wjh0S6OKK9GyKb9M2Bz4p65mdiPLGdpPfaGA1mx1L3VEPr3heaIRd7fYgwIi36GKT
-	 5jcHC4wVeVSI0zEx5e7jnZr3BO7IVxk3MtQJJUj3NPOwc5e87GB86FHG5idudgd+5vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796346359;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=WcSyvFCnz+JQrKoLf9yoiRKGxcNHCXmL45OLmKcUbi4=;
+	b=g4Apqxia4gMNJwUzwgpxGd6slyBGSxmHXQ2FFZCqFEbJ1wMMvOkXwMqYOpwmnVH9XDka
+	 yU/5VwSjbWXu5K/2FlgBx6pLyGb2d7LnFhj1vF3S5bMTrLMPYTreRdEas+Ok353tQU6gk
+	 Yl4o1DCOyJSVfhr5Zl0b5eFYyTe/K+rhqgTS3oT66uLXUqOmGqqsa4JHf7Csh6QxDSX9u
+	 yPBGiA3ykeVqudlvLjX2e30nyX5m+shFg7oBXPxDei9OFDLq9rpc58no/KjatJz6WvwCZ
+	 951o6muUqd8Rsa4BNDu3VghUCmJoPdaFRl6gbX7cVj0l1vupnNWhP7LmOWYITKbiK+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="ju7/bSOS";
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wx5OiveJ;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC5D606A334
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:03:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC5D606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553F6606A322
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:05:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 553F6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ju7/bSOS
-Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
-	by cmsmtp with ESMTPS
-	id ZFhCxo9bN4vCDZHi0xhKxe; Fri, 04 Dec 2026 01:03:32 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id ZHi0xCCEbZHbuZHi0xhrYp; Fri, 04 Dec 2026 01:03:32 +0000
-X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b121164
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=c92rfblmAAAA:8
- a=VwQbUJbxAAAA:8 a=0ZMSLWdgsYklJ4j1640A:9 a=CjuIK1q_8ugA:10 a=zZCYzV9kfG8A:10
- a=GvGzcOZaWPEFPQC_NcjD:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=Uy2q7Fjky4nk+lIYwpXK4GWa7+sqaSWG/1CGiG0b76U=; b=ju7/bSOSR+f0whicDbcXL4oSCL
-	lS/FH1TMq63jMEY8YRQgouuf+cDUpyz0L/2VNtZbkRd3mVO5bZK3m+JLnp0OydLcZQzE7ydsirVk+
-	YT+85cJcRxjx/zLlGPkaJEMhlOYK0hSnUZTLr857eoKOgRWdvP2uJgtPgtNITVkuni6cbiR2gPZUV
-	Lkr7J+oj2y/h3qvmL3SUCHGxlXP327BaaodcxFIXse24h1JwgVGWzXoQyQurnWUEJW1DzLRsFYhvA
-	xBeyd8e3nflrqF3fh5/mws/jqDJlmI+FINkKXbQYK0sTitZoEzlrgFIiadD0WLF1T61fBIdRgZFA5
-	LbB84oxA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:49482 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xZHhz-000000037L1-3C4l;
-	Fri, 04 Dec 2026 06:33:31 +0530
-Date: Thu, 3 Dec 2026 17:03:30 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Lee Jones <lee@kernel.org>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Fu Wei <fu.wei@linaro.org>,
-	Suravee Suthikulpanit <Suravee.Suthikulpanit@amd.com>,
-	Al Stone <al.stone@linaro.org>, Timur Tabi <timur@codeaurora.org>,
-	Aaron Plattner <aplattner@nvidia.com>,
-	linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 4/6] watchdog: sbsa: Evaluate MediaTek WS0 workaround
- after IRQ fallback
-Message-ID: <de96f1c9-26f9-425a-ba77-b5da3772f1a0@roeck-us.net>
-References: <20261203173039.1142495-1-lee@kernel.org>
- <20261203173039.1142495-5-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wx5OiveJ
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8c6c06b3321so76792b3a.3
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 17:05:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796346358; x=1796951158; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WcSyvFCnz+JQrKoLf9yoiRKGxcNHCXmL45OLmKcUbi4=;
+        b=wx5OiveJ8O4sOotNwXjjv8UWhcN9WPQ19FkbKzkwXq5kUbbEWJFigOPwHAMmRl4LKy
+         kYnwx4CEpqL/QY2hJmz7uJw0aIZH1Ofq4TutQ1cXSIe6W8/su9x/o9QrkQYEkq6LVILG
+         3n6gVNZEW7j7dFuppTXAeP4AEOLPZaGmaiq3Ul7sn8fvsvZSGOm0yr3d/Q+Mf5SrMY//
+         +OargB4+DGPeeXtCBHzSFrQnEjPRsCKPNvPOBDLIK5g29jIiweREtlCqL++4IiDHY7rB
+         SO/peWFOTN64yJ4liq6V7Ait9snLel1aUKCcY21/d4GjFi6nnnHNe3qxe8i6zzB/yCKX
+         lR3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796346359; x=1796951159;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WcSyvFCnz+JQrKoLf9yoiRKGxcNHCXmL45OLmKcUbi4=;
+        b=EfQXDFSzUKK47ICdYhdw/WcQ/ThR1ubLlm6+hykU0oIqMD5RW8ODiXWZer1+tIr2Vd
+         5c3m8viVzbvFSORTCQ8zOGpXiHt/gf4fJimizVbZUQl/mgE0zWb2nlAx7kxHbvSMlJAh
+         BitHiy+xlt3lnwKWtc/Lwr+peO+vPsRZmm/vHgK+PenJipyW0ZJMYmo09Vash9iqk1/1
+         tt8L0NEg8ylKcL7dT58ID8OcMCdnFQ5/hwYVgFPfu1RXnfgkKEnM6J4dsZv7x0+Kz7rh
+         x/2awCsXAjjK/4pwDuziA7JGJBzKewYuGziSAhEwW+o/oz9gpXNi/UFDfOPh0/bd2nq3
+         QC8g==
+X-Forwarded-Encrypted: i=1; AL+hErGpj2MYpGWzIvarvEKRNq0skdrXVurHaOQDOS4ekNdydpfzTKwqx4yiEgwSugSu8+Pqk2i7jns=@vger.kernel.org
+X-Gm-Message-State: APuU4Z84nS414JP5WRZ6vQBd0PktDRC8LGTwlhWEcXQNMrrPiEnp0ckF
+	Lc74nf6w/G8Dm9m9dZNFizXuFzyuwLGWf8toah1V5bJxnB2U+rUwLzWz
+X-Gm-Gg: AZFdTZfw7j7y81LqkT/9Acr+ENpwJ0NvGT41oAa3Sd0tkSKU2rDl62S34g357My1uh8
+	s3R8T8llJ2RjWL0HSW1VHHH+lLK/kSbVvjcCE2WaTXTI6yiSSIXmHBeCcKL1y71p0PW5D/kRFaZ
+	BlzeNXS4hdoTAIUDUKHo9OKcZs6NaXM6byaKZfi5R5XyH7kTEmqEypaKt6hoBH1wsd0bNKBakf4
+	EMgujf2TUei6ektQsE/oiam/cUddvDx3z8Cyhgzd+ojMHMZEtDeu/bdUo1RU1VRdZk3XC50T3kJ
+	JpdP1OpxKMMn0vhcmTF5i8zAinL0PQoqdohmFgcsZTW7gY6j5kDBANPTyi21GApSc2W9xHx3w/L
+	donir+6ias68wvsPgizRYLDLKKvvh0A6VoiKaphmi+28oOwdxTBu9LKAvHo9ARnCOnXVxXxlBvK
+	y1A1nDCekiCUNS0HbVZEyRqI0f2baVppLb7WvFDbXqnM8/XjxgIVtKFOWOVowyBuxVj1hE4RmM8
+	c6fJvHa0QIVqMqtqMLNahUvjbo1VdA/iDLZh290n7SdaXTa/RBx21GuaJC3D/VrSPEUa+3iplGA
+	wgV78Sps5msbWTaLiQ==
+X-Received: by 2002:a17:90b:57ce:b0:3b3:fe22:2745 with SMTP id 98e67ed59e1d1-3b5e0684d50mr290407a91.45.1796346358575;
+        Thu, 03 Dec 2026 17:05:58 -0800 (PST)
+Received: from localhost ([27.122.242.71])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d78d88sm6836735a91.13.2026.12.03.17.05.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 17:05:57 -0800 (PST)
+Date: Fri, 4 Dec 2026 10:05:55 +0900
+From: Hyunchul Lee <hyc.lee@gmail.com>
+To: ernest.borowski.git@proton.me
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	Baolin Liu <liubaolin12138@163.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	"Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v4 10/11] ntfs: zero the rest of a new cluster after a
+ short buffered write
+Message-ID: <axIR80g42pw0ZB7C@hyunchul-PC02>
+References: <20261201-b4-ntfs-delalloc-fixes-v4-0-e5dd6f77016a@proton.me>
+ <20261201-b4-ntfs-delalloc-fixes-v4-10-e5dd6f77016a@proton.me>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -88,47 +104,79 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261203173039.1142495-5-lee@kernel.org>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xZHhz-000000037L1-3C4l
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:49482
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 16
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfM+k7Q7lyfosUUSUlgQQI47jT1TMaYSjRr3KwHIpUVgFD3vjE6RrGpmpQt07K5KkHvmuUQZBgNcLrZpZUMoJkRrpDICuA8IDZ8JDQTvhdqsUYhZc3roI
- BicmiJjPUUbCSnN4thOypu9mYztAz9jjFaRxW8lnpPPYfnFMXXfejkc7NrGtZCGIghoa053Gh7DQjWtVtaYl5LotSyYYawa//NI0CYQ7RaMDog3eJTexcQZi
+In-Reply-To: <20261201-b4-ntfs-delalloc-fixes-v4-10-e5dd6f77016a@proton.me>
 
-On Thu, Dec 03, 2026 at 05:30:07PM +0000, Lee Jones wrote:
-> sbsa_gwdt_probe() calls sbsa_gwdt_get_version() and applies the
-> MediaTek WS0 race workaround before attempting to request the WS0
-> interrupt.  If platform_get_irq() or devm_request_irq() fails and the
-> driver falls back to single-stage mode (action = 0), neither
-> need_ws0_race_workaround nor wdd->min_timeout is updated, leaving
-> MediaTek rev 0 hardware without the workaround.
-> 
-> Move sbsa_gwdt_get_version(), max_hw_heartbeat_ms initialisation, and the
-> need_ws0_race_workaround check after the IRQ setup block.
-> 
-> Fixes: 48defdf6b083 ("watchdog: sbsa: Adjust keepalive timeout to avoid MediaTek WS0 race condition")
-> Closes: https://sashiko.dev/#/bug/linux-01e7e345-bbe4-47e2-a2be-00d65eb15869
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+Hi Ernest,
 
-Applied.
+> +/*
+> + * Make writeback write all of [start, end), the rest of a cluster that was a
+> + * hole and that a short buffered write filled only in part.  Folios in the
+> + * page cache keep their contents (the zeroes __iomap_write_begin() put
+> + * there, or data an mmap write added meanwhile), and only their blocks in
+> + * the range are dirtied: other clean blocks of the folio may be holes, or
+> + * delalloc clusters the write did not reach, which the caller punches out.
+> + * The rest of the range is zeroed only while the cluster is still delalloc:
+> + * once a write fault or writeback has allocated it, what an mmap write put
+> + * there since may be on the disk only, and zeroing the page cache would
+> + * overwrite it.  The caller holds the invalidate lock.
+> + */
+> +static int ntfs_dirty_cluster_tail(struct inode *inode, loff_t start,
+> +				   loff_t end)
+> +{
+> +	struct folio *folio;
+> +	loff_t next;
+> +	int err = 0;
+> +
+> +	lockdep_assert_held_write(&inode->i_mapping->invalidate_lock);
+> +	while (!err && start < end) {
+> +		folio = filemap_lock_folio(inode->i_mapping,
+> +					   start >> PAGE_SHIFT);
+> +		if (IS_ERR(folio)) {
+> +			next = min_t(loff_t, round_up(start + 1, PAGE_SIZE),
+> +				     end);
+> +			if (ntfs_pos_is_delalloc(inode, start))
+> +				err = ntfs_zero_range_unkillable(inode, start,
+> +								 next - start);
+> +		} else {
+> +			bool uptodate = folio_test_uptodate(folio);
+> +			size_t off = offset_in_folio(folio, start);
+> +
+> +			next = min_t(loff_t, folio_pos(folio) +
+> +				     folio_size(folio), end);
+> +			if (uptodate)
+> +				iomap_dirty_folio_range(folio, off,
+> +							next - start);
 
+Instead of marking this range dirty directly, how about zeroing it with
+iomap_zero_range()? __iomap_write_end() marks exactly the zeroed range
+dirty.
+
+    if (ntfs_pos_is_delalloc(inode, start)) {
+        ntfs_zero_range_unkillable(...)
+	continue;
+    }
+
+    folio = filemap_lock_folio(...)
+    if (IS_ERR(folio))
+        continue;
+    if (folio_test_uptodate(folio))
+        folio_mark_dirty(folio);
+    ...
+
+
+> +			folio_unlock(folio);
+> +			folio_put(folio);
+> +			if (!uptodate && ntfs_pos_is_delalloc(inode, start))
+> +				err = ntfs_zero_range_unkillable(inode, start,
+> +								 next - start);
+> +		}
+> +		start = next;
+> +	}
+> +	return err;
+> +}
+> +
+-- 
 Thanks,
-Guenter
+Hyunchul
