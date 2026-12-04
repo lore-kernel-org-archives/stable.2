@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796347816;
-	b=fsnqQgF6ID/rLp99cAPsmnS4UZuxcTHYPruiq/cR5eSZXzDI+dJAYYlJtxHcbAxmcAzZ
-	 D5BRbSb5mMb5fY0u3B0uf+UANraQ/gfgWFacAB6byZwHJsJJBgvScem3YW7Wqh9Krt7H/
-	 plKGFYu/s8R3xfpR3fOfL6nb6l/glWm82aejOJQbgmJgegtVMn4zEW7ijZiraLNiL3AhU
-	 bb2CSiFb8eBUcfA6RR2MjEfkoJaca9A6N1/kNpvo119mHRMnib53V5JbRvMRKBHmbIIfY
-	 5zBcClD7rnMImeWkZMixjqddhU9JRax71+Mazl2aoFHPn0dFrRTDzcw/VwIzoZUNh8A==
+	t=1796347890;
+	b=sl2u2qLD6QcAmc61LDMGUZ46qLWO6by/3p9eKHyh3qAGN0jwnEOUeEJA0QvBxeXO1baf
+	 /Zls19bg3IbNp3oAWs2pBVAwgVAeJJNnVKLgatDX7Q9xofiv783n1so6u9NyZRGpm75BQ
+	 KR9ml7c6IXiqz///LsJ4Au9djj9hyWwI4J/GW2xhtwL8AxX76Nf17JWuBOzYG4u3txTin
+	 ETJ6sUH66vCg9+17Zi0eCx75bdJb5+vej1CAOvxvBLBYAQRChNlIPMfIIXljB1A5fxO8x
+	 8usd2XRlIF5kr3ehAk/JxpPQMYpPNOI5aKeHWoH2s1PZoaLr+3TFP3ofwDImYQTQY4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796347816;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hfSIn+6PcFbbcYnMmiEtt1J6KgSkTZAxloes1saLS7E=;
-	b=TePgPtdcw+eqssa/JUoLJvjB3qwkT+7nKhCcr9jE/myUmAUo0DKpVekZ5+415QH0Xj6T
-	 eWTZsLZZITZzKCyXSurhuKuBtV0SNEWPZqG2eAYGzVzEnbELlWDd1ftvm0BIUZxNMPK65
-	 BwBDyu83QxNMcMQM3xA3JUpT5psaVNRKFrVl94QeFQ7vYn7mSach+O1S1c3agYsAyQOw7
-	 zC5neZd5cTqpAO6Ukdh7b7kn0UNd0X807ap3/V6EHZY8pRw8BvLfAg2sbvQ7dLazUJLC1
-	 FUg4Ipp9ZtbXwc50frQfejXD1ncjvOD4m26dAXXbahaNxtgBjzimvwcTnj00aymyweg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796347890;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=z8aYbXMvRi4uiPrl6KLvfVPaC6f7tqFLtURbZngmzRg=;
+	b=3qWX1tXVw3VIKS/ZDXhrHWVVyvXiIGAcf+nF7+P17Q3yHNeK3ZtM70vEhjnboqR2IxMh
+	 CC8YBVfWD9DazzE9dByDOzcAKvDOfNMVh7jnkadCiApgQJk2wMplrHFS86dtYszjBR2sV
+	 Ibe3RzteV0/JYA7Lf/RX0v73JML7Dv+f7yhRs0iwSwzjdEcLAW7+6R1uKIO0F8D2X2ZWn
+	 bgkeGFrGvWjxaAHWk+wHwANF2W8v/Q7UIooQ4tFzzN4d0G9iIb4SEbKCgERvDOtnG3d5q
+	 9/omFPUTISxEEuwhONwO29UCYbcxo4u5+5dDYyUjGPfkOOSCHFkfIttAmlXb6uHxJ4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lKx5gMEi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MsPZPc+E;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C666606A32F
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:30:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3804606A32D
+	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 01:31:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3804606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lKx5gMEi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06F321F00897;
-	Fri,  4 Dec 2026 01:30:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796347815;
-	bh=hfSIn+6PcFbbcYnMmiEtt1J6KgSkTZAxloes1saLS7E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lKx5gMEicfyNkexR30uhpKrvEuiJhnfmdd/wplESGqdlQnTIPD376NoSKgd5MhPME
-	 iF7QPATNbptdMBKLC0t7e917qsTZwwFpYcKEW5ID8PGDt/KMg4qSrPLh7CLmdDZuyx
-	 8G6l+qJYo4r4VtGhz7oj9/f99LSUQZ1Qli1fNh8FujNKkrv1EuahEf1DdNcbtoa6zm
-	 ZJs94SJyd4i917u9juyHG9JgJl2x2WvFHWrSVeb5O0pXFp48xODuM57GTsCK2CH8Kk
-	 Kvu9TUlzO0ixAK3WogAYSzmgRVfu3Bg4edbpAiB5X+tpibMp7yA5smJQLl+ReSeCfI
-	 WxsDFoyo+Gz+g==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: =?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
-	Iago Toral Quiroga <itoral@igalia.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] drm/vc4: Look up the async page flip fence before committing the flip
-Date: Thu,  3 Dec 2026 20:30:13 -0500
-Message-ID: <20261204013004.1636142-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120252-corner-overreact-fdda@gregkh>
-References: <2026120252-corner-overreact-fdda@gregkh>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MsPZPc+E
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-383ec96a7deso643649eec.1
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 17:31:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796347889; x=1796952689; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=z8aYbXMvRi4uiPrl6KLvfVPaC6f7tqFLtURbZngmzRg=;
+        b=MsPZPc+EdhcDizHHefuyKEpVy5Z4rID7sM/MhUax84mf4tXfVk51kgYLMLPf+GtKBl
+         kIP5n4UaTn2XRuUbBnwhcQZOg8GQ07X17xZZV+mXCwLQ2jNu5OfOYOPdnQLk6uNYAkKY
+         H6RbJceQGM2see15Jv8Uh0NmETVT6S7IoVfEzYAmDwv7m1ocEZkVUCWqbsn/K0Q5aP/7
+         pDWkmk1Mv0/oU30uBCvMQjCRl+WICBBklYPt20Jnhi7ryzLKTQhbfjHsVkWqWQesdrWW
+         Fca/ooZ3KjWFhQy/kGHIaMNeviVNQiy7HMLEJWyCc0V0COWpzl0SuaVY/R6OUE9W7JhI
+         WlHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796347889; x=1796952689;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=z8aYbXMvRi4uiPrl6KLvfVPaC6f7tqFLtURbZngmzRg=;
+        b=FAceFZSIpzEVxiL5YTnhIY2TAkwRX/esWPw9tcvjCyNJ3LGaqqTuZP7CdmFhtn8qHq
+         wsmYOCs645Lf0JIZqt4nERIMH8Bn/qzxdRhAE1H956yrD/s5d2XL5GBveY1ndLXVMC0i
+         U0rogj4ZEi/FA5rlI8r7bUUX+n+9GP+iVeW13QEMavUCLFffsmsFb+Ru5+5q/C2Jp5t6
+         Fk6xfRzf6WmxN+Dh2hBxbCtTAHeboKqYTQGyueQa7kiHKKrDvwXCBDpCoaY3wdtoMuSK
+         1EqX5DzHVKuGXOG3JndSCVmLR21NGiX6IjKBpap8iCoLzz47RI3Aos3kll+MkMxMK7WE
+         0Nzw==
+X-Forwarded-Encrypted: i=1; AL+hErH/ItLvgOcwaJ1kKHR7rLsFQO7n6WZh9FxFMtwqz5mSBkrG2cXmokte0MJrg/B/Q1iY5W1q/Fw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z98cID7eYkgjnyMHFoLHDJwODoo2ZOItthJPv3kDg8r122Z8ihB
+	T0PBqojADjz9kxLGD+huO+oZDIVooxfWkTlQSRqDruXA6RqnaMCdxwzVmKtFKbwuOnnhpnotIHh
+	MfA==
+X-Received: from dldz1-n1.prod.google.com ([2002:a05:701b:4181:10b0:19b:2ad6:6374])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:171c:b0:144:fdf0:9d91
+ with SMTP id a92af1059eb24-1b5d712e2fbmr436764c88.24.1796347888617; Thu, 03
+ Dec 2026 17:31:28 -0800 (PST)
+Date: Fri,  4 Dec 2026 01:31:26 +0000
+In-Reply-To: <c2f060a9-d437-481e-b910-8f188a436359@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,105 +78,38 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <c2f060a9-d437-481e-b910-8f188a436359@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261204013127.888382-1-elkin@google.com>
+Subject: Re: [PATCH] mm/migrate_device: use locked folio in migrate_device_{range,pfns}()
+From: Elkin Cruz <elkin@google.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>, 
+	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, linux-mm@kvack.org, 
+	Lorenzo Stoakes <ljs@kernel.org>, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	irogers@google.com, stable@vger.kernel.org, Hui Su <sh_def@163.com>, 
+	Elkin Cruz <elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-From: Maíra Canal <mcanal@igalia.com>
+On 2026-11-26, David Hildenbrand (Arm) wrote:
+> My memory came back, I asked for this exact change and we ended up with:
+>
+> https://lore.kernel.org/linux-mm/20260924041210.13d04b8be24495fc593665283d2e4453d449502f@163.com/
+>
+> Can you review that one? it does more refactoring, but I think it covers this
+> change as well.
 
-[ Upstream commit f9fc6da01a290609428d308033143f1d96ab658f ]
+Hi David,
 
-vc4_async_page_flip_common() ignores dma_resv_get_singleton() failures.
-By then the plane state already points at the new framebuffer, so the
-flip is never completed. So, its state leaks, the vblank reference is
-never dropped and the event is never sent.
+Yes, Hui Su's v4 looks cleaner to me and covers my change, so if you want
+it to land, Hui's is nicer :). The only problem is that the patch is now a
+bit outdated, it needs to be rebased.
 
-Look up the fence before changing any state, so the error can be properly
-returned to userspace.
+Thanks,
+Elkin
 
-Cc: stable@vger.kernel.org
-Fixes: d19e00ee06a9 ("drm/vc4: crtc: Fix out of order frames during asynchronous page flips")
-Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261114-vc4-async-flip-fixes-v2-3-d33cbe99ed5d@igalia.com
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/gpu/drm/vc4/vc4_crtc.c | 27 ++++++++++++---------------
- 1 file changed, 12 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
-index dc7c14ae642d5..d315ff38f9c7a 100644
---- a/drivers/gpu/drm/vc4/vc4_crtc.c
-+++ b/drivers/gpu/drm/vc4/vc4_crtc.c
-@@ -948,33 +948,22 @@ static void vc4_async_page_flip_fence_cb(struct dma_fence *fence,
- 	queue_work(vc4_crtc->async_flip_wq, &flip_state->work);
- }
- 
--static int vc4_async_set_fence_cb(struct drm_device *dev,
--				  struct vc4_async_flip_state *flip_state)
-+static void vc4_async_set_fence_cb(struct vc4_async_flip_state *flip_state)
- {
--	struct drm_framebuffer *fb = flip_state->fb;
--	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
- 	struct vc4_crtc *vc4_crtc = to_vc4_crtc(flip_state->crtc);
--	int ret;
- 
- 	INIT_WORK(&flip_state->work, vc4_async_page_flip_work);
- 
--	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ,
--				     &flip_state->fence);
--	if (ret)
--		return ret;
--
- 	if (flip_state->fence &&
- 	    !dma_fence_add_callback(flip_state->fence, &flip_state->cb,
- 				    vc4_async_page_flip_fence_cb))
--		return 0;
-+		return;
- 
- 	/* No fence or the fence has already signaled. Complete the flip
- 	 * immediately, after earlier queued flips.
- 	 */
- 	flush_workqueue(vc4_crtc->async_flip_wq);
- 	vc4_async_page_flip_work(&flip_state->work);
--
--	return 0;
- }
- 
- static int
-@@ -983,14 +972,22 @@ vc4_async_page_flip_common(struct drm_crtc *crtc,
- 			   struct drm_pending_vblank_event *event,
- 			   uint32_t flags)
- {
--	struct drm_device *dev = crtc->dev;
-+	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
- 	struct drm_plane *plane = crtc->primary;
- 	struct vc4_async_flip_state *flip_state;
-+	int ret;
- 
- 	flip_state = kzalloc(sizeof(*flip_state), GFP_KERNEL);
- 	if (!flip_state)
- 		return -ENOMEM;
- 
-+	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ,
-+				     &flip_state->fence);
-+	if (ret) {
-+		kfree(flip_state);
-+		return ret;
-+	}
-+
- 	drm_framebuffer_get(fb);
- 	flip_state->fb = fb;
- 	flip_state->crtc = crtc;
-@@ -1016,7 +1013,7 @@ vc4_async_page_flip_common(struct drm_crtc *crtc,
- 	 */
- 	drm_atomic_set_fb_for_plane(plane->state, fb);
- 
--	vc4_async_set_fence_cb(dev, flip_state);
-+	vc4_async_set_fence_cb(flip_state);
- 
- 	/* Driver takes ownership of state on successful async commit. */
- 	return 0;
--- 
-2.53.0
-
+PS: I have to get better at keeping up with the email. Sorry for keeping
+this in my inbox for two weeks :(
