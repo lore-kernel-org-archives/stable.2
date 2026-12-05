@@ -1,63 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796438107;
-	b=3DT3qbzg+EPPDyVNY3S8yPome4aznLF2zBH5hlJ4RSP4qSlupzV6llO7XBJJpTL4kjfA
-	 DSfaCE7Djiq6e/XoH6dKYnXEHNVpyqbiHAFeQZlSFZGbLw9NZE5/1jiXnuy/w5tCFFlAh
-	 jSx33njHozrlnd0c1Q2gjcC74/rMhSDs0PJsO8Ok7qZfmQIr17/QXzAkwLkeVQ2fJU8ho
-	 2rBpj3ZqsjqDrzDDKnkM34dnyATL8veA1aX/ri87QrG3QdTQdQWu7Dc4PTpI2G3kZ3cxb
-	 U7d/HrQWR08tTl41gW4F0w1QBpR4Og7dhOS6mY6rchbCKf8spcfYmdiFFJHckfG85fw==
+	t=1796438565;
+	b=FgVHVJJCeVGvDV6TZZ3865IKboHh5wGartJIdW6nQ1XKFNRk+2JOSVuKj8irSbAweIvt
+	 hjdpe+rAHaYqSJgT1T6Wnr0+BuoeZcWcRPg/Xn4jhPi/u2PlvCF4rOk3ltGuuFZRhdPjY
+	 hujmt7kBSLzaygDqCviCEYV6H95GeRqptLAs7sdJIx2A+EyobMVAwBzHle7IPwn+/wMIX
+	 X63+tVIhDA/7xcQlK1s48nz3xB/w0nodlfF/SACB1c1ZkBLhW8zVnIiyNcqbNxlcptu7F
+	 zbMyW3VYl4W89RSMH3GGsFhTENmW7bMGw8qbd1HM78GWfeInUSA5vQ7oko8MwNgLftA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796438107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796438565;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=eP/NqupUV4+kBQTgpcKIMo9z+GkPtF5Eb5psTLdWmak=;
-	b=lYhLX6El8tvdU7YPm52AxPNjHrxyuPKqhbFouz6ltrPNz2k0YizZ5heTfBwEceFM1KIb
-	 DexmA5gEf8Van8QTAV++rgUypKXnIg0IXXPUAC5Cij/AqOQsb6lBLhmgclABcfFlh/JfP
-	 CLownLilAluUywpnDqop+t/AWFfUWrnZDCNB5yVCe7Po6crCCcxkmHWhipPBgqO5mZcqj
-	 Llg4oh1qRNPfI/u4EvmZkorasGYHyW8WNw0MQdOd1mQrGAgGFQjiaDM3sgf8KtT4bZ0dz
-	 vn2pbKgY85xrArkYWpbovMkorWqouX40HIs9VQA5oJTQv1nBHiayClFm5gphy2zBpIQ==
+	bh=A1caN+klDcksJj5LmgLHI0O2pCNZFdxMkdtbhZuaLvo=;
+	b=4f/DNIZZPgYCH2qmxX5K+MluMobFcFTCRxzeII9MHLrBiKKrT1Lq3pVWeWJZIXqIvaM7
+	 IeDT/dcLWkHyVCJLsEJYf1Vwvf9vIYPSBPQsm7i2cs7HsGFFIXIGkyjcwhJiTJlEjG4Y6
+	 FdXY7Bw59c6KqI7lVLLKKWEtar+sjUjQyU3r7oGPhgrh4Jmra9DC7AuH91/f4OFZ7nqEp
+	 bEP22BY+waGuUvrKJOkbXWwo8gKauad/MobJB94kFiQRvx8J05U7GjANl/XdLTy3QRBDO
+	 1k3Hs/ILmwGp+3s1VzRmVCeo6+1XlDDKGCSlYdmDKVq/Wv2l4MgaShYc3dxJkpO3A0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cJAkL9d8;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="U/Roslkk";
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A8B9606A32D
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 02:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A8B9606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF918606A322
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 02:42:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF918606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cJAkL9d8
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=U/Roslkk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=eP
-	/NqupUV4+kBQTgpcKIMo9z+GkPtF5Eb5psTLdWmak=; b=cJAkL9d8F6FEjvRivY
-	mG/6K7kJUpNEfqfyEnhmty0N/K1ZRSJhjBPVuwtlOlZH1qw7M7mnuXhsvi3yaMQk
-	AdPTP0uH/WVVuLNXUPpO3TYjPwoqQSiZG/SWoc/n1dA642/kSXq+mk59VDEI3nbV
-	NYxiFSxfO1fLQVHrqB/hVncCA=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=A1
+	caN+klDcksJj5LmgLHI0O2pCNZFdxMkdtbhZuaLvo=; b=U/RoslkkbY+JPidYDy
+	mV3XPri+YsjkenwkoS/H7lBIr7do7QTyE7Qsbv80iTR3xE88vTqXp3B0UkRsVBxV
+	EFM6QpHgPUUTzCLMqEMgDew9l0tl8YTiX0tR/KWemDb+Pupfb+m1a54OyNlJeDmD
+	6rzqVEZkq2kDYpUdjYygdF5NU=
 Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDnf4Y3eBNrpzvLMA--.20781S2;
-	Sat, 05 Dec 2026 10:34:32 +0800 (CST)
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3P4DUeRNrQeGuMg--.25495S2;
+	Sat, 05 Dec 2026 10:41:25 +0800 (CST)
 From: Shirong Zhao <shxzhaosr@163.com>
-To: Chen-Yu Tsai <wens@kernel.org>
-Cc: Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	dri-devel@lists.freedesktop.org,
-	linux-sunxi@lists.linux.dev,
+	linux-amlogic@lists.infradead.org,
 	stable@vger.kernel.org,
 	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH v2] drm/sun4i: reject zero-sized layer
-Date: Sat,  5 Dec 2026 10:34:30 +0800
-Message-ID: <20261205023430.19-1-shxzhaosr@163.com>
+Subject: [PATCH v2] drm/meson: disable OSD1 for invisible planes in atomic_update
+Date: Sat,  5 Dec 2026 10:41:23 +0800
+Message-ID: <20261205024123.19-1-shxzhaosr@163.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205021741.44-1-shxzhaosr@163.com>
-References: <20261205021741.44-1-shxzhaosr@163.com>
+In-Reply-To: <20261205021754.64-1-shxzhaosr@163.com>
+References: <20261205021754.64-1-shxzhaosr@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,49 +68,68 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnf4Y3eBNrpzvLMA--.20781S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KF1UKw48CrW5Ww4xJFWfGrg_yoW8Gw48pr
-	Z3CFyF9ry8JF1YgrZ7Aa4jqr13Ga18Wrn7Kas8Aan3JFn8tFyY9ryUKa43KrW5KrWfJw4x
-	tw1UCrZ8tas8CaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piMKZPUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7hjLCmsTeDhf5QAA31
+X-CM-TRANSID:_____wD3P4DUeRNrQeGuMg--.25495S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ZFyUXrW3ZFW8tw1xtr1UKFg_yoW8tF1UpF
+	W7Ga15Kr4kZF1Ut3srAw4fAay3uan3Kay7KrWkKw1F9r1agF47ZayfK3yfWr4UJrWrG3WS
+	yFsakFWDCr4xArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pNYLyNUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7RUzcWsTedWUDwAA31
 
-sun4i_frontend_update_coord(), reached through the frontend path, computes
-the scaler factors as
+meson_plane_atomic_update() computes the scaler phase steps as
 
-	(luma_width << 16) / state->crtc_w
-	(luma_height << 16) / state->crtc_h
+	hf_phase_step = ((src_w << 18) / dst_w) << 6;
+	vf_phase_step = (src_h << 20) / dst_h;
 
-state->crtc_w/crtc_h are the userspace atomic plane destination size.  The
-DRM core only bounds them from above, and nothing in the sun4i backend
-rejects zero, so a commit with a zero destination size divides by zero.
+using the plane destination size.  When a plane becomes invisible (for
+example a zero destination size submitted through the atomic ioctl),
+drm_atomic_helper_commit_planes() does not call ->atomic_disable() for a
+plane that keeps its CRTC; it calls ->atomic_update() instead, so dst_w or
+dst_h can be 0 and the divisions raise a divide error.
 
-Reject zero-sized layers in sun4i_backend_plane_is_supported().
+Handling only the division is not enough: returning early would leave OSD1
+enabled and still scanning out the previous buffer's DMA address, so a
+commit that replaced the framebuffer and freed the old GEM buffer would
+become a DMA use-after-free.  Call meson_plane_atomic_disable(), which
+clears priv->viu.osd1_enabled and disables OSD1, and return.
 
-Fixes: dd0421f47505 ("drm/sun4i: Add a driver for the display frontend")
+Fixes: 7db647aa8b13 ("drm/meson: Add primary plane scaling")
 Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
 ---
- drivers/gpu/drm/sun4i/sun4i_backend.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/gpu/drm/meson/meson_plane.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/drivers/gpu/drm/sun4i/sun4i_backend.c b/drivers/gpu/drm/sun4i/sun4i_backend.c
-index f01ab79..0b6505d 100644
---- a/drivers/gpu/drm/sun4i/sun4i_backend.c
-+++ b/drivers/gpu/drm/sun4i/sun4i_backend.c
-@@ -442,6 +442,13 @@ static bool sun4i_backend_plane_uses_frontend(struct drm_plane_state *state)
- static bool sun4i_backend_plane_is_supported(struct drm_plane_state *state,
- 					     bool *uses_frontend)
- {
-+	/*
-+	 * sun4i_frontend_update_coord() divides by crtc_w/crtc_h, and the DRM
-+	 * core does not reject a zero destination size.
-+	 */
-+	if (!state->crtc_w || !state->crtc_h)
-+		return false;
+diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
+index 76eb8b8..f836c8f 100644
+--- a/drivers/gpu/drm/meson/meson_plane.c
++++ b/drivers/gpu/drm/meson/meson_plane.c
+@@ -131,6 +131,9 @@ static u32 meson_g12a_afbcd_line_stride(struct meson_drm *priv)
+ 	return ((line_stride + 1) >> 1) << 1;
+ }
+ 
++static void meson_plane_atomic_disable(struct drm_plane *plane,
++				       struct drm_atomic_commit *state);
 +
- 	if (sun4i_backend_plane_uses_frontend(state)) {
- 		*uses_frontend = true;
- 		return true;
+ static void meson_plane_atomic_update(struct drm_plane *plane,
+ 				      struct drm_atomic_commit *state)
+ {
+@@ -152,6 +155,17 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
+ 	int vf_bank_len;
+ 	u8 canvas_id_osd1;
+ 
++	/*
++	 * A zero destination size makes the plane invisible and
++	 * drm_atomic_helper_commit_planes() still calls ->atomic_update() for a
++	 * plane that keeps its CRTC.  Disable OSD1 instead of dividing by a zero
++	 * dst_w/dst_h below, and to avoid leaving it scanning out a stale buffer.
++	 */
++	if (!new_state->visible) {
++		meson_plane_atomic_disable(plane, state);
++		return;
++	}
++
+ 	/*
+ 	 * Update Coordinates
+ 	 * Update Formats
 -- 
 2.53.0
 
