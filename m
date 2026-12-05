@@ -1,71 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464706;
-	b=nERd0CQHouhL0Gz3K6X+v/1K4mi2prEadDOnpCTGh/6sRQlchSyvjsmHcoXEoWEJc5IY
-	 iLddQ4X3V14XCZD9JEPTBK0bOcNaADK/XXgaVOm82IIXGrma4hMx/3NMOcWxZ1mgnNHnX
-	 SF32uR2JyXSTn2hCPq+y6KLV5QLY9rScfXAUPuGR6cuY2JiNS2vBAnOyZXqNffhdjxUQC
-	 /1Z9gMoqwWL5hgb+3GRVWbzef1ywYb5LJRO4jNiFsgut6GPBvqv5/SrLffx/84+W7hq2g
-	 bB+R7vSeQBnSzqf03nTBiuMZvuRy+BAwD37eDyQ/2lsQGTV7dSFVUxutgvTyenHeKEA==
+	t=1796464792;
+	b=zJeTIC2+u8iF3DyFlUe8o4zIeZK13u7VH8YjqhNeBrrIXUcTtJdypfjppVHXOnYwWovw
+	 NkQP5WiFKXrJ2kghcqiS09PpVnfDSaCQbg6BQ/3XPXOMTOrRUJABfEkHGu5QnuBn6Vobf
+	 Ar43RWqgOcLKLG6ykKPid5mtWoEOxodQ+1h8mUCfOjM54TK2m3aDrj8abv0SKWTWz/Vk3
+	 T4O2EzK65daM40lh9s/UFEM/JfKuVVLGbVdPOT8VsELU8fkwCmVQ91ghOpZhC6ncL2kiJ
+	 or779mmrNTFfcbMOr8uGEQu6Wcagad2PyUKlqjdtervAAukT3+kIuEdgBqjbWQR6FHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464706;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-OQ-MSGID:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=RZbs5MQ3Qkc42p9oPaY7xE+Qt6G7PLBwQFxBbvkIh8k=;
-	b=uj8XQXClOpOlIk1Nnq3kei1Qlyl/4KLO22O6cgIJR89ya8KnRF7QqG6XHQjwgGIHzMp8
-	 qrH4eXCjrqRsH8+77+0KJ1iqWwmX7gWvLbuEIq1VUK4SMS26LUn1ftXQxWUvYztxRoseX
-	 V2My+nV4JRZdOpj+yqXMHUwFg7qDg9aWX1qGA+H+vXO4xJQC5c6d8gv3U3+/oaa4nRkpe
-	 lFJvhNBAE+DMWLADc8UV8IHUe/XvcNePSLLXSEXnf2blNAx50hnvuGXyDYFTNIrZyK+Wb
-	 ds2ap1L6gYdYglrpKgn0uw8PUr2YTbHDKTsdo/ncojBfil1lvzFINctjGDo0+4fcRww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464792;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4zoN5L8DDv5eWqsk+j0KwjbOB35xntYIsW2xRg5mkzY=;
+	b=oNV6ysybrCLw/l1gcXaBmxWQmR5k3GO6vGxmts/Fb8Pr+6lxlaoqnWBcySieSvOpclUR
+	 sjdJxakMiPAsIMo/Ty4z4w2Uji9oIOOg6cBU7GQH1OqIUedOkml/FGLk5S+oOuDrlZfrf
+	 9O+9+3Guf7xb+BugBjOv99dbQ0X/Z69UZtZsWWn8GJOfV3TF9PLvd/aoZgcextSOuAlbT
+	 ic9Exv2vbXavSTtgoZqXnEFzruwyYOkRp45vMFJNYU6iixFIpTl4grmpE0Knz8tn5ZN/e
+	 EDbuY78ofMQQFBjigMdDYisizCvmEkA4s1SItsrQfnY13cIknX5+MSiQqUMxIFzlzLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=AhAGUvl9;
-	arc=none smtp.remote-ip=162.62.57.64
-Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WDwc1h8o;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84324606A333;
-	Sat,  5 Dec 2026 09:58:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84324606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48908606A32F
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 09:59:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48908606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=AhAGUvl9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796464693; bh=RZbs5MQ3Qkc42p9oPaY7xE+Qt6G7PLBwQFxBbvkIh8k=;
-	h=From:Date:Subject:To:Cc;
-	b=AhAGUvl9LF1humQf23iWweNhLjr+z18kRtKlq2IVTIPICLmyJKkQNgKYxjRpQVDAv
-	 D+WPU1y9mrS2Yq3O7CL5m+DToou9YqUEyfE0tQtIwqvMWP0/XwNAWqdIktWGMpTJTR
-	 7EHDzblNcj4nIGqiNmt22aQKnSRmnDDKnJ6J7uUk=
-Received: from [198.18.0.12] ([113.200.136.244])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id E8B360E9; Sat, 05 Dec 2026 17:58:11 +0800
-X-QQ-mid: xmsmtpt1796464691tiu93hn95
-Message-ID: <tencent_4FBD978AB910B102E8FBA9CEAA49EFE25E09@qq.com>
-X-QQ-XMAILINFO: MveqF3SLfv1iIfSamjLpNvpWnOi0icBAZNE6N7Mkt5ylVLcDa8uJjbVOW73W5a
-	 M0OWeFFTah6wcjTx5Dj9DQ3qsu3joAt6JCRii9osEgtqCjVQKNSAnt2OJUL/d1Bv2BIQih1tA8le
-	 ah3oWETk0ekbGQigHWZezhfDrV5XY4fTe5zjFria/N+ZB/WhRD/M3LoH3t8Gym2+BbFZHI7cMKcX
-	 Q4gsb9jD5TNuwNBUuyGRiVYchMWX1FR3sPrxx41sEu1MLHcClmLi4GwRH+TcRtDTKkma5qel5sAw
-	 9ZSgieANC2DpJtagns/QXU9qbc1qaGmS6j+GCroMLtSGunW1AKBJaZwYPg27XpaThCLAT580YsWo
-	 kHIaCJlKibNczqB9/EhlwN4VbrwGLaJpioJUDEplJLerdGUdopA0ZI4m+3mJq8S0ju5vl2qGgUDT
-	 LPhgwjLojeZfpp1EmcvmxZSXVfXGIT7EOVxKqJlwjYeO8tFsM8LqfWxHHLvAedZEfaZizJH158m3
-	 VpNqM04lrAiI98WdnNN634KX35zhWR5Te3WEo+OfrXzKoGP/Yj5Nqg86SGgjVI02C4dMo1Iqiy6f
-	 0/ded0Noc66bQfCZub8mO37MYPYF7p1p/d+IlubeZL8vER7qJGgs7WgP8UdZciZYotWyho++eaIS
-	 PfLPCw+VsglfblwdZAxp+GfnmCUAkZhAyLA29J9tkANi0ZYhwwyTTMOov9JhT1kEQXLtx8hDx6d/
-	 5i+tUDAnRGE1XsNV9ONdExIKS3c2mjr/nP9Tvg9RXFTyWIgKBuNm+bkip0Ny19z+Coqfskw20DJg
-	 gks/IPxG/bOhpV6J3drphXywkgmKnzP8qIBytXPtKAWHd2c9mMBKBst57dF9S9OoaNqm+WtYdcsV
-	 LG9XSm5lNmbY9qST2r7r7OA69T5tcgr+YwktjLFIRvqLJOzk/TIIlx4Au8LudadAs0XzJFR24DbF
-	 8axhex9zXYGPR5IMltnoR0CMJTU60f745kt88aCYotL63C0xs87To7UnXTnDWF3OstsuSLGcnMh7
-	 XGnLz5P4dVq5g/Qlg1Au8eD8n99IHY6rQsgtvwF5xoQD2cHSZ/cE0rwweo0X2XxzhoLOeXG+42bI
-	 QK0BTOuIDFBMnUd0BeavnQZ/A+fOJQyTpKMIzcQxffrlszV98H4O1MhHFsRbChFXCFwQjC/dBp0k
-	 4JHYXTznNflAhaXmm5B591Bn6K
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-From: Gray David <3059305632@qq.com>
-Date: Sat, 05 Dec 2026 17:58:10 +0800
-Subject: [PATCH] misc: fastrpc: hold fastrpc_user reference for exported
- dma_buf
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WDwc1h8o
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3866a784546so2438682eec.0
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 01:59:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796464791; x=1797069591; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4zoN5L8DDv5eWqsk+j0KwjbOB35xntYIsW2xRg5mkzY=;
+        b=WDwc1h8osUQSd8aOFv+vZ84LXvJwv7hFs+6m06bIgoTVVuYFkYT8Xjv+AS3HRTwMud
+         g8OqJHYM5lw626fnkVnoKiF1NWq2R8MGoze0P9J1u4Wle42DVjE/vyZE6VN0d0Hx6Uo1
+         PrXM4MlL4lkurqW8//wjOl57FZ3zYJBKikg2yaaPeaomJ22CYLZC94ofihUVdSXvB6YA
+         x5UcpPq/FFKLOhsf1ZEDHVhnIZBIPwHVDRlYru2ZLdn7WTqN+WEFC+qoBvOVUKCgYoj8
+         BOTVqqcjDauDvwxMc4KPXKFlZNdvMkTyTdC4AAt1Qnd2VZU28bAsZsyLDqA5Iyc2NH6h
+         MZeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796464791; x=1797069591;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4zoN5L8DDv5eWqsk+j0KwjbOB35xntYIsW2xRg5mkzY=;
+        b=XlpvVB7CfirxNw6Kk+GKbMzeBy/Lx7WX/7lz7HoFdk9U0lZZXibfbyX/KU+tanhD8X
+         LdT9K/y83RNgqYoRvHg+JxU4v+LcWNtb26tlUazc+ObDaiLsWczR+9azL2jjnMy1ym7n
+         BitHI8cf5HvmNoblq/SBsV+ONNRZyTfy8xVXuc5tdoCOw9RS71pumNucUSYO+jPtiTv8
+         VcpApIenID2P3CwIWarjBM/mzUV8GBOVokrDo+2cE/mxK36ZvDIAnS9TGjNq5LkYvJGM
+         Coj6jmEH1zJKvJlenmBcs+9UAwjDswN4VkmWXIrcIdoP8dWc1RjFlwaMAs/tBCZbfWvU
+         H/wg==
+X-Forwarded-Encrypted: i=1; AL+hErHkB4zc2+FwCGQNOPev3JmYgXh08ldFayAZKCwlYWrxtWygE54Qhd04sBhhckPqMZEtTpoUAGo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+NVkxj3dJdaAbczIPk8OZ/DbupSF64q8JBvcZcaY3h60xrVnzA
+	W2SFQY6BgFPl0u5CvhrcltGgk3+EGvPbF7EZqPMZCfIxlNpJquiW4dX4
+X-Gm-Gg: AZFdTZeyRY+W94xW2LoWNaugtBHr1Gll8ft05SZw+rpJLqW4DUd4XMm64AA6VFLkcPB
+	X+l0E6TkhohJOW/rf+Q/IEsCJyvDki38m3AaLZ+wDZdjkiKbcc+UaE1Le5F2tKgDz670FTe19Rm
+	Hp8Ac1ryLB0tWFcVagr4WYv5C04UZ4EFyKIVmskSs+3U+crrn3UhO8b32dg9vz2zresURES82dU
+	R2AAjO6Bz3jPCJ1I5npuTEp47oW0RK4dO7GoFd8MyeBJAiOG3ImIDS32fgpIbysmBbD0Q5lxJ9/
+	ns2pmZYmBWc+X1l0A/ltCDNz5Uqc2bnAG6A6Xln70eLSScNqossyd6+aXjHNU6XgYrxLO4FHrZ9
+	zJxpDKNJU3w+Ymu/5Nkccf5jP/2mVWxnvOwwzqsMcA85qmCzb7Dum5K3/qqMmaI9FLE9qHvsPwt
+	7nn+wrcstvJpnx4rkNUKl1+prhQG+hNBHg4hh/UMhxiss06wO2nhbAq3Lkvz9AgU8sREr3CBGO9
+	fLl+YlIMXqWRsa4BebMJvM+OTpmlfPjYVq/WjTrN4DkzPgugj9NjYlQpjMia/IyRtsxS2Sz1119
+	445LDD1/la+fEiZuI8RL1paB9RAhEz51TSvT1OC8/nI/JpVzJApIc4Rrnq+wIA==
+X-Received: by 2002:a05:7301:da01:b0:387:4034:c9b6 with SMTP id 5a478bee46e88-3875213a5a4mr4050146eec.28.1796464791342;
+        Sat, 05 Dec 2026 01:59:51 -0800 (PST)
+Received: from vineet-kernel.. ([106.51.245.14])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm16860064eec.15.2026.12.05.01.59.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 01:59:50 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: linux-iio@vger.kernel.org,
+	Kevin Tsai <ktsai@capellamicro.com>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Joshua Crofts <crofts@kernel.org>,
+	Vineet Thakran <vineet789thakran@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/3] iio: light: cm3232: unregister the device before powering it down
+Date: Sat,  5 Dec 2026 09:59:07 +0000
+Message-ID: <20261205095909.47225-2-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261205095909.47225-1-vineet789thakran@gmail.com>
+References: <20261205095909.47225-1-vineet789thakran@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,95 +103,45 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-OQ-MSGID: <20261205-fastrpc-dmabuf-uaf-fix-v1-1-b0f2986f5f8e@qq.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwrCQBCE4auEXtuQTFCiVxEX86jWFoxhOiNCy
- N0dk+VXUP9ChqwwujQLZXzU9D1WdIeG4sOPd7CmanKtO3WuPbJ4m/MUOb18KMLFC4t+GWcJIQ1
- DD/RUz1NGnbfw9bbbSngizv8aresPFL4OSHoAAAA=
-X-Change-ID: 20261205-fastrpc-dmabuf-uaf-fix-e9fbbd883ee3
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, Arnd Bergmann <arnd@arndb.de>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Gray David <3059305632@qq.com>
-X-Mailer: b4 0.15.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1796464692; l=2818;
- i=3059305632@qq.com; s=yubikey-piv; h=from:subject:message-id;
- bh=mJ9bPjdDuE6cyzfsXdm+BDB9IuKNeBxPiu9GXbVMXsk=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgwj0is49AS8uCyYxwlHJOMauj4x7ip
- Val8tYKhMmU7dQAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QMrKUm3mj37znreqwSpPmySWrolP+rcZ3hN+bkgnRB/eNrxz9E/SR7ljKIadz1x1v1ZJdpsVlKA
- Zh6tEcXRZ/wQ=
-X-Developer-Key: i=3059305632@qq.com; a=openssh;
- fpr=SHA256:+Tn/zHKzxqliWCdnBFskX93wODPcBlm6OBnh5zKg7fw
+Content-Transfer-Encoding: 8bit
 
-Buffers exported via FASTRPC_IOCTL_ALLOC_DMA_BUFF (fastrpc_dmabuf_alloc())
-keep a pointer to struct fastrpc_user in buf->fl. Both
-fastrpc_dma_buf_attach() and fastrpc_release() -> fastrpc_buf_free()
-dereference buf->fl->cctx when translating the buffer address via
-fastrpc_ipa_to_dma_addr().
+cm3232_remove() shuts the sensor down before calling
+iio_device_unregister(), so the sysfs attributes stay live for a
+window after shutdown. A read of in_illuminance_input in that window
+reads the ALS register of a sensor that is shut down, and a write to
+in_illuminance_integration_time rewrites the command register from the
+cached regs_cmd, which does not have CM3232_CMD_ALS_DISABLE set, and so
+turns the sensor back on after remove has shut it down.
 
-However, fastrpc_dmabuf_alloc() does not take a kref reference on fl.
-Because the exported dma_buf has an independent lifetime from the FastRPC
-device fd, closing /dev/fastrpc-* while the dma_buf fd is still open (or
-exiting the process, which closes the lower-numbered device fd first)
-causes fastrpc_device_release() to drop the last reference and free fl
-via fastrpc_user_free(). Any subsequent fastrpc_dma_buf_attach() or
-close(dmabuf_fd) -> fastrpc_release() -> fastrpc_buf_free() then
-dereferences the freed fl, triggering a use-after-free / NULL pointer
-dereference Oops. Even closing the dma_buf fd immediately before closing
-the device fd hits the same bug because fput() defers fastrpc_release()
-to the delayed_fput workqueue.
+Unregister the IIO device first. Once iio_device_unregister() returns,
+the sysfs attributes are removed and no IIO callback can run, so the
+sensor stays shut down.
 
-Take a reference with fastrpc_user_get(fl) once dma_buf_export() succeeds,
-and release it with fastrpc_user_put(fl) in fastrpc_release() after
-fastrpc_buf_free() returns. Error paths after dma_buf_export() call
-dma_buf_put(), which invokes fastrpc_release() and drops the reference.
-Internal buffers (fl->init_mem and fl->mmaps) are not exported as dma_bufs
-and remain freed inside fastrpc_user_free(), avoiding reference cycles.
-
-Analysis and patch drafting were assisted by AI; all changes were
-reviewed by the author.
-
-Fixes: 1d94ce8996d7 ("misc: fastrpc: Add support for new DSP IOVA formatting")
+Fixes: b84894c7f088 ("iio: Added Capella cm3232 ambient light sensor driver.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Gray David <3059305632@qq.com>
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
- drivers/misc/fastrpc.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/iio/light/cm3232.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index ca5af64f3..93a358fcc 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -865,8 +865,10 @@ static void fastrpc_unmap_dma_buf(struct dma_buf_attachment *attach,
- static void fastrpc_release(struct dma_buf *dmabuf)
+diff --git a/drivers/iio/light/cm3232.c b/drivers/iio/light/cm3232.c
+index 5f25452633f2..7e81b1c8ce9c 100644
+--- a/drivers/iio/light/cm3232.c
++++ b/drivers/iio/light/cm3232.c
+@@ -358,10 +358,10 @@ static void cm3232_remove(struct i2c_client *client)
  {
- 	struct fastrpc_buf *buffer = dmabuf->priv;
-+	struct fastrpc_user *fl = buffer->fl;
+ 	struct iio_dev *indio_dev = i2c_get_clientdata(client);
  
- 	fastrpc_buf_free(buffer);
-+	fastrpc_user_put(fl);
++	iio_device_unregister(indio_dev);
++
+ 	i2c_smbus_write_byte_data(client, CM3232_REG_ADDR_CMD,
+ 		CM3232_CMD_ALS_DISABLE);
+-
+-	iio_device_unregister(indio_dev);
  }
  
- static int fastrpc_dma_buf_attach(struct dma_buf *dmabuf,
-@@ -1931,6 +1933,9 @@ static int fastrpc_dmabuf_alloc(struct fastrpc_user *fl, char __user *argp)
- 		return err;
- 	}
- 
-+	/* Keep fl alive until fastrpc_release() finishes freeing buffer */
-+	fastrpc_user_get(fl);
-+
- 	bp.fd = get_unused_fd_flags(O_ACCMODE);
- 	if (bp.fd < 0) {
- 		dma_buf_put(buf->dmabuf);
-
----
-base-commit: 62225881dad6100844bd7ef1b89e30fac9b313c6
-change-id: 20261205-fastrpc-dmabuf-uaf-fix-e9fbbd883ee3
-
-Best regards,
---  
-Gray David <3059305632@qq.com>
+ static const struct i2c_device_id cm3232_id[] = {
+-- 
+2.43.0
 
