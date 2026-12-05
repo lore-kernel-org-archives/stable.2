@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796512414;
-	b=o/uixNFF/52UUjBky7TSDTMxYan3XuAvAo4krEKHuEcGL4EgGzgJG7xhUD+CQOi4CaBc
-	 rWdCYLSBb1GnvHbfwnCcfclSPz5EqIjsSuUOuvwlhjyUrmMNmWKXU1zHrKq5rWZ0kCtzd
-	 pypW1S8dJujeOwOcyWxaBM2Eckegeg15bDEhzCrmM0VwZYvwBz4VHhHJQGIIy6VwstZD3
-	 YpIf1ae9Z5pPvD4+DZtzhoCLDIUDsQazjm4EV6MH4rc1XN4xb/YOtudzGvKLEYyv1Tc7J
-	 J6BSL++/Sg/h3M2H1EUE2Kgn1Vc61NAhIndVHG1Jjs4gXR1uOdj+UJ25wGv4+l74oyA==
+	t=1796512416;
+	b=gtuXwL4Yvpp+xFywOhP18m1MvvTIxcJnRREjc7AXoZP7thr2cT7f3qGUg5XR8LP4jtRf
+	 yrvFnxvUFmc0m2gusPnSse4k9bJWLRZcjBIH522mtB6qVC6PaMPUD/KlBllz8Zuk+pSm1
+	 lN28Q4mphJca4kErNLRJsSWHbqThGd2BdWY3P9VSBJrUE23IvX2e44lirmTAdiojcDagO
+	 93kjDXLRckWt+1RkTAUa+uxjloh3Q5r5AcM7O71hVCgk/P29DRKT+FsV2hAeptHZ/Zcxa
+	 eLl3/Y+uUGcupx9JbOl8gKsyOTPZ4BogYS22j9Jvj5LNl2kkMMYwH7WLf0WiANy7pTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796512414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796512416;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DTvGSU3seIRj0FQRrysXmeHkNKFbiIJZSBxXKJrJFvA=;
-	b=kz9nt534zgCXsjCzJqUH2XHA7VglKAXX0w5ihpNFr5VFvzTQoPS2kxgsDMkB9thYK8bB
-	 MHfp+roJ3ojIxWygUkz88tsLtf15EVV8FRRdrbOZLuqy93Qw6CycNqhN7HlDFhyomi+bw
-	 lWYrbF2x24UU1hLFB7NkWm5/aASgj1K2/BqoAPSuP8aDwJ/gDZHdVN0G04wMgI4mcHa5s
-	 015LYw+mq3XYQHixGoqN56zKQwTMOdltUit4NpN5F910vG7IGSFomR9c0HaJc3/IBxIvF
-	 6t0sVLeFVSmgTT3nt0Xp7B3XlA7dB8BF/RW3UuWmvx3EEHcPSZegFH2L/FSDQ6JwNlg==
+	bh=liLGvBbRQk4yhLwKHoNSk9funrhBsyB+gIXVbN3fQZY=;
+	b=zGsIYJwh/wbZjUHpR32i8ZjZbJPk0iEXwD+1XLIoIAVcFMOfQaJAP3L07AP/AF5cgjki
+	 /fGfuAMKSBkQ4NM0G5SJ0bcxF75+OXhIfNBgUMk9qONT8lsScHWTbbjmX0w0k0Uwmqhj/
+	 s8Lkia6HQViXtEPIp6hDqzbu/NbN4JAU433ux6keyrIBn01nBEBOkVZcPfQ9FK4rumGIH
+	 QmSBPQT7wRzUo9FvXYm/lUppofeU/E9vbuvxr2LUM2UYxYPAcXXXnloLzMx3oME5o4Kmy
+	 rIofjDRpT2me87FiqZt7tVhcug1tTuaZWFkz2vvzQCT29IUsxsTlKz8Ur6PFuBInRJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=N19m7YKZ;
-	arc=none smtp.remote-ip=209.85.210.48
-Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=NYVGe61r;
+	arc=none smtp.remote-ip=209.85.161.53
+Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CA06606A32F
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 23:13:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CA06606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF4CC606A322
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 23:13:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF4CC606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=N19m7YKZ
-Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-862b3a39d0dso1054142a34.3
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 15:13:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=NYVGe61r
+Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-71b47eede22so1319828eaf.2
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 15:13:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796512413; x=1797117213; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796512415; x=1797117215; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DTvGSU3seIRj0FQRrysXmeHkNKFbiIJZSBxXKJrJFvA=;
-        b=N19m7YKZa54EGKlljiAko/F+pig6BLByc494P2QqVDEItpNScXyRKo80RoxRG5MFdc
-         r9+ipp8m5ckecK2E9TVqqatpmYQd9zYe+M5DPZ4W3+PdRdCpmctZ57P/x9XUaPoSRDfC
-         HX/QRfRgNX/PzsPIw76qRrd6z5EUwRoXZ/RDbuxthJ4NYs6Cc7xwPBAPx1cbyobAN/li
-         3If5e0YZEGRlWEiLKODHIeOt0ecqjivQVHun+qX6E9OmNwhuefuPiZUYAp7F5vuRy9kz
-         LDyySOyMpSjsirCVQ9sbAASO5kOgDF2kvtmTrxBFr3wUwiqybCSj5C7Ut0nHCZWxeNyE
-         irxg==
+        bh=liLGvBbRQk4yhLwKHoNSk9funrhBsyB+gIXVbN3fQZY=;
+        b=NYVGe61rTolg5HTkkEmPKHx4pq888RIjgcYzcCuexqh+lfgo8kFr0jQ6N+2Uz8tZha
+         8Cv2Y3sH7X9PpPOLI76OF37FHI0VRwHSFbS78z2VUClLnc111NELMDz8EYjRiN/M8+vz
+         9waDql+MAvhP4N/tm6A3nRdNQRkT5ci1wOTZzghJIvn1o8Mluxsxx8cOJcN6e82MepRD
+         Z7Qv4fsFJIun7SYhnJKT5XwIxPjsjUsyO8twYjbvxtIKWVpSs7UKPcLFKGUOWUhc9jVB
+         iMAGzbgpgn+iydjODgNkIfL+C4RkWNWUX9O9fJ4z6cwJb43U2uB18f2J6Dz3m+zB8AC+
+         dqUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796512413; x=1797117213;
+        d=1e100.net; s=20260707; t=1796512415; x=1797117215;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DTvGSU3seIRj0FQRrysXmeHkNKFbiIJZSBxXKJrJFvA=;
-        b=061hHSSHD+STvHvfMXXnktiAz1EL5j9G6UKbpoFKScxfI1e6/h336AWLT+E+QpWugm
-         t80Dubr7NXA2F+IhvOvZTAlKsXd/ovsBEQOAYpd0XM0RqphBKl9jpvDxD5VPy7t+1f/I
-         14ORAcHEb/Y8WJqspfJb6ouBluP8/xVCDo0a9uAhVzFgJ9P7qieFRwKnzqZjRc697Si4
-         x5oyKlWrOY0TvPg7vV2sjF9KlF8EeZxjgBnFBYwhpMFHL2B1RuDAWxfs/ehHLgXScbuz
-         FK/4F7np3PNemRS9jCAyU3qq1LqLDyLe7bTcRpK6BL1V4ZVLKPY+DlXLzC8XwR1roWbl
-         JiaQ==
-X-Gm-Message-State: APuU4Z95Sz3bSiRheeFML1eDM5pJEEYtarLAmo/BVH0/9G0AKfgdjCxj
-	XkBvcC1cgXgJ42LsxBajymoQ10bFpilZeV7PoBMeDVh+VxLm8Dn8AHZ8+NubmfSPGE06wRYPcTC
-	re8eL1p4=
-X-Gm-Gg: AZFdTZfvu07BhrZ7CUPl5mOQoEdhJ0oPgKR6a3hNDvLbePmHWRcWmjEPN1LzlmGBg9B
-	4ZDqL9qn0hf+jK3BQCE968N1iL4AiUrBPrJm83SkONsyRND7K7rX/K/nAIhXnpY9L8fQnNe1qkS
-	UnJ8Z+wTNIgLi+yluM/acJi2Q4EpmGAOuy/8iQITAjbfKWF60d45JFyrDzozFbQVY0evTVabpjq
-	S4WtDtYCgQARZKwe/T6dxFnBJR6idYeDofMYdGxZZlkdAKipHqKML0XMaQy0R/zLn/hQGNTx0Z5
-	Mv16PlOBxs++szDwG/KjdmefNWEneayDDgSoDu+AZ7VPW3Olp3AbNw3MiQPu42iz0it0cLOY1FH
-	C9q4HebANKZbMvMuzoRfY82Q/pO6qijOMFA72M52bu21fEqdNuz+aiJDEL+rlrm4NYE+2fnhtzT
-	ucydEGxkbc9ltHhr+SuzVbV6z9/9VK8PnmQLvsQW+IiQzev50mKECnvEniW+236rZzttn+FdTqq
-	3adLcvsExpbKHewFDeAzJCZfIQxwQS1/vRo/yIYdXaCtrRpGsRaaE/YybsTtHQVMHYNhU3oy2NO
-	jcC/vpQx/wi0YFltrETlg5izrjJqJsUFMvnC8nhLSZMi5CxAirx9mTcuWccaRqyPDad+/utjcV/
-	mJTS7pUYxEaFCdIKToQ+bpaWROihU0LxuIwyQoA==
-X-Received: by 2002:a05:6830:4c0a:b0:862:cbe7:668d with SMTP id 46e09a7af769-863f89152cbmr6834494a34.2.1796512413092;
-        Sat, 05 Dec 2026 15:13:33 -0800 (PST)
+        bh=liLGvBbRQk4yhLwKHoNSk9funrhBsyB+gIXVbN3fQZY=;
+        b=0EyVlBUDY59pI5p4KftSkveXYYxZmQbQYw+6e4+OfrsPjTB6j6WL8mBaje34XVSbbm
+         /lCu3fcmpxldUtkp67zASuHw5+22Op31FQ9z9VFMYIqno4p4DzUdiw7mm+MeM0QF6Eic
+         bm7zhMRJDB95M4pF3/+kzg/ZnTuEKwZ+8gorgKMSvQ4JrzpIuCWYAIbZtzz5iS3CRSwD
+         BOZaAKRHB7OIsTLsLJ803kjhSb+ZNFYa5L8PAMu2c+UonFPvs6pkjAqNh+b0kdAfCKu5
+         PAoQrIL5dFaeu/SZWLnjDbDiejPRrYauqcbTC7jv9tt0ATp3YVMdLiZLptF5jGJjpu2s
+         rS5w==
+X-Gm-Message-State: APuU4Z/OCfjr4Ubzlscejf/tR7AvswIb0qdmhNvnDCceFnK7FO5mXMSf
+	FIc87jXgpKrpgn7mO+naTw8SOKo3rKgyWnDIAZLKFC+KPCRQW+bX3bRx9EQibszVYtzgOjgt+0u
+	KSashmac=
+X-Gm-Gg: AZFdTZe8+XVoRikZjXXn2z9NLnn07tXfTG69p6gp+YiGUfcEGcS1GXt0fn5PjESTmff
+	p5oOkLYfHpnspm9e+AoVvCWyvqnutlH9uu2QpYd+SWn0u57OWuR0SzfYEb2BGEWAZXE92xg9h9z
+	bEXcKUl3MP7QYe3a5KjwfaWl6gmQnohlrpjNmDMKfCwFPkUlvgPR0x1iv5MjdDi7JmxERIxhuv6
+	YVLdFhueoZQ0iv8eu8BbNlgEUSbOTM1buD1USKgCS6slXStZzvSFx5yzm3qaJaUpgvAbv5flIQ0
+	FLHhPAPoNwyErOj2EzjUvYEM50GIErH+otvf1UvnI63y3x5/aQ34yvAF4/gnTY38ILkMRIaWV4p
+	38is3gX8msFFkjlHtvmMT8q7Q/WIgZr/1nF/ijOcVU0O1nEnT9GXUWYJPmLS+JAI3QncctE/C8K
+	aKbk9aW/jnFTUGbQ+87cwq1rEBsINLmjPw8r/02SkXoNPDcofFSzaf4w6ecLIzniQA/ZG6vKVuG
+	TNwkBgphaG9ARRGd5dnt1Ho+u8ABZvlqFZ6rAoDrz2jMfWX9M18oNCnRCI99TDKs+tYLUurnnUi
+	MvRKue+bLDQ1fdZXirzpVYYjrJ1tQrs02pG9S/lJo/soGmhh0iQ1tMHdjbofYlng9QONGGgKUzr
+	OMSd+GuAD18EJJVFlQyW4DUOmMt9qZTtAYNiw
+X-Received: by 2002:a05:6820:1356:b0:71a:f8c9:c6a1 with SMTP id 006d021491bc7-71bf20a0126mr5573359eaf.48.1796512414781;
+        Sat, 05 Dec 2026 15:13:34 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8331ff6sm6269737a34.22.2026.12.05.15.13.31
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8331ff6sm6269737a34.22.2026.12.05.15.13.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 15:13:31 -0800 (PST)
+        Sat, 05 Dec 2026 15:13:34 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 7.3.y 13/15] io_uring/cancel: arm local work wakeups only for submitter
-Date: Sat,  5 Dec 2026 23:13:03 +0000
-Message-ID: <20261205231305.4158103-14-axboe@kernel.dk>
+Subject: [PATCH 7.3.y 14/15] io_uring/zcrx: don't sync dma-bufs
+Date: Sat,  5 Dec 2026 23:13:04 +0000
+Message-ID: <20261205231305.4158103-15-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261205231305.4158103-1-axboe@kernel.dk>
 References: <20261205231305.4158103-1-axboe@kernel.dk>
@@ -100,77 +100,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Andrea Parri <parri.andrea@gmail.com>
+From: Pavel Begunkov <asml.silence@gmail.com>
 
-Commit 709d9af776febf3a0773727939742460a55e14e2 upstream.
+Commit 7e3dc305a86e40ce1f9cd926ecd06d339468f5cb upstream.
 
-io_uring_try_cancel_requests() arms cq_wait_nr on every DEFER_TASKRUN
-ring it visits, so that io_req_local_work_add() wakes the caller.  The
-wakeup goes to submitter_task, which need not be the caller.  A
-cancelling task can visit a ring whose local work belongs to another
-task, and ring release and io_ring_exit_work() call in as well.
+dma-bufs follow different synchronisation rules comparing to normal
+memory, the user accessing it must use proper API like
+DMA_BUF_IOCTL_SYNC. Don't sync dma-buf backed buffers with the
+dma_sync_*() family of helpers.
 
-A cancelling task can also visit a ring that is still disabled, where
-submitter_task is NULL.  A later ZCRX event then passes it to
-wake_up_state():
-
-  BUG: kernel NULL pointer dereference, address: 00000000000008e4
-  RIP: 0010:_raw_spin_lock_irqsave+0x1b/0x50
-  Call Trace:
-   try_to_wake_up+0x51/0x790
-   io_req_local_work_add+0xbb/0x1b0
-   zcrx_send_notif+0xf9/0x120
-
-On an enabled ring, the same arm can replace the submitter's cq_wait_nr
-batch threshold and cause an early wakeup.  If the submitter is not
-waiting on the ring, a later local work add can still find the count
-armed and wake the submitter from an unrelated interruptible sleep.
-
-Arm cq_wait_nr only when the caller is allowed to run the ring's local
-work.  The submitter-only rearm before cancellation sleeps already uses
-the same ownership check.
-
-ZCRX could skip disabled rings, as msg_ring does, but that leaves the
-wrong arm on enabled rings.  Work that ZCRX queues on a disabled ring
-waits there until the ring is enabled, or until io_ring_exit_work()
-drains it.
-
-ZCRX events are the only local work a disabled ring can receive, so the
-NULL pointer dereference needs commit 0719e10d826a ("io_uring/zcrx:
-notify user when out of buffers").  Older kernels only see the early
-wakeups.
-
-Tested in a 2-vCPU x86-64 KVM guest with a reproducer that execs with
-an io_uring request pending while ZCRX copy events target a disabled
-DEFER_TASKRUN ring.  v7.4-rc5 hit the NULL pointer dereference above.
-With this patch, 1000 runs completed.
-
-The bug was found with the help of an LLM, which was also used to write
-the fix, the changelog and the tests.
-
-Fixes: 360cd42c4e95 ("io_uring: optimise io_req_local_work_add")
+Fixes: a5c98e9424573 ("io_uring/zcrx: dmabuf backed zerocopy receive")
 Cc: stable@vger.kernel.org
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
-Link: https://patch.msgid.link/20261204184949.185716-1-parri.andrea@gmail.com
+Signed-off-by: Pavel Begunkov <asml.silence@gmail.com>
+Reviewed-by: Mina Almasry <almasrymina@google.com>
+Link: https://patch.msgid.link/8e93a756a3b8fea2be7935d34e1b833fd98e40ea.1796301395.git.asml.silence@gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/cancel.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ io_uring/zcrx.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/io_uring/cancel.c b/io_uring/cancel.c
-index b2fa12354499..e0eb66ec33ce 100644
---- a/io_uring/cancel.c
-+++ b/io_uring/cancel.c
-@@ -543,7 +543,8 @@ __cold bool io_uring_try_cancel_requests(struct io_ring_ctx *ctx,
- 	bool ret = false;
+diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
+index 6d7abb1636e7..9ee53a458dbf 100644
+--- a/io_uring/zcrx.c
++++ b/io_uring/zcrx.c
+@@ -354,7 +354,7 @@ static void zcrx_sync_for_device(struct page_pool *pp, struct io_zcrx_ifq *zcrx,
+ 	unsigned i, niov_size;
+ 	dma_addr_t dma_addr;
  
- 	/* set it so io_req_local_work_add() would wake us up */
--	if (ctx->flags & IORING_SETUP_DEFER_TASKRUN) {
-+	if ((ctx->flags & IORING_SETUP_DEFER_TASKRUN) &&
-+	    io_allowed_defer_tw_run(ctx)) {
- 		atomic_set(&ctx->cq_wait_nr, 1);
- 		smp_mb();
- 	}
+-	if (!dma_dev_need_sync(dev))
++	if (!zcrx->kern_readable || !dma_dev_need_sync(dev))
+ 		return;
+ 	niov_size = 1U << zcrx->niov_shift;
+ 
+@@ -1425,6 +1425,10 @@ static int io_pp_zc_init(struct page_pool *pp)
+ 	if (pp->p.dma_dir != DMA_FROM_DEVICE)
+ 		return -EOPNOTSUPP;
+ 
++	if (!ifq->kern_readable) {
++		pp->dma_sync_for_cpu = false;
++		pp->dma_sync = false;
++	}
+ 	refcount_inc(&ifq->refs);
+ 	return 0;
+ }
 -- 
 2.55.0
 
