@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796450342;
-	b=aeB4cYBmqOwB22V5vDJ5oBBmFkTS1CJmg+T7HjGALb5DIeZZ562Vre5FLj4mkDEpWwpn
-	 xhOYA8PCIruooTd+UupmhY6G6SO7nRRLtBq6QR4IyBq+ulSEasO8IMVqZYKRBQouOKHi6
-	 cso8vlhIiMgO7nypjwuDMvyehyc+nIle/muV1uL0vt8Fxwp6WW8z9+WMih+9I6p+SIBNz
-	 nmPzct8vEZPHZh4xMvjI+e+58rKYA9JWHzHMczBvusVGahOg+x3iREvLaDiC3DWnDBFco
-	 teLp5PVW/gil6Dehtx8yuu94UvjvKE1PgBT4O4PqOVv4ousQl2Cz0yIgOMmBq/nHZNA==
+	t=1796450837;
+	b=cSDXuuziAS9D1Q+QGaH5Y5zkPH3eMQkf/VfGGoxA5jS6U4bTg8I/EeptYssxnr9ltYlt
+	 tF5rT1X+CKC28SN1I2kKez06bCarj9xvi5gpTsrnUOm1QknftfZ7gt5TcjkrYQUe5FOWN
+	 syg/tiD+/oDxGrMvVTsumD5hhyvAmoYcf+3pVNM33gQPTlKKtCrtqq7eac8ksPNtxejk5
+	 0+E5f5fwa9xb0tOHEpCOxwI+EAaqBrrsw0OW5afXqCcTpkj/MDNDNrUeIEfdEQv8TH+DL
+	 4R3WUOxKwWyOkXm2gKtXi6GZ/9zreXe3Eq3NTxQbugVxj3eh93P1FfOGWhW5EYM6CZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796450342;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=7OHn8qwOHNUflRsSyDmZGbsRuaRUoWHimURAtAmlQWg=;
-	b=wXEDqVFmzm4nJLc2RDTts85EU/rab4lbyTeKYqbca/7e4D95lF9b+p+dlq5ZE7/aSSD3
-	 FzrW8hPmxRcids9p/SVXdL4eGTbYUkLfXlg3XAUbbnHl7rXrl1ekvaG8zft/z3s3zIdqI
-	 rdvH0eDOmL3WzNNYTn8VY++iuZ0rWArEGLDip86OS/YYOvdZw10R/djDfdsozcewvsOlh
-	 WfBnomxJLfFqLpwqDAFuIcGWVRyOV/lw57tlcbiMtgXFd5mgmR3k3OmwHiPFTsyUzUP2x
-	 0pkoh3iZPPpBDwMmyZ7FDzhs2mKOrLEQoBVfdelxmVkHvD+nzowttiyGSRLBRxXX33A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796450837;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=f8YbJi7RsQWETJ/Fhwr5bbHLVlnuBTdyNEb9PZsobUc=;
+	b=awIm4zb2Qpt0t//80UOrPjV/0o6T9TB5eXWYpDq7GyK1mhB26BSbmPMqgdc5xvXCXXHP
+	 Ew505UCiqKHrf00rkHJOxaeaBqpBqJgKWqIhLEwzJdVAV7iSFNbVpuoISTF7sFgour/Ch
+	 ghsqyTMYixjBy+8VbDb6mZ71G5hQ8QCGQgnZH8fF0y+ecid+z8hS3tZkHVx58BHGdbGzt
+	 nUDNLslJImIjDDylZHcGh7NtLKMh3Qvs5XRalRMV1myKCniYYAFRhXe9L288Ph2Mg2dwM
+	 BP8Twy7CbXavWxmNDAILzWt8+APybhJfSsEXiAitYmz7QjTEhN8s1gy0zVg7H0R3VUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Nh6G8Vl0;
-	arc=none smtp.remote-ip=91.218.175.239
-Received: from mta0.migadu.com (out-239.mta0.migadu.com [91.218.175.239])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okdvIc9v;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E901B606A32D
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 05:59:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E901B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E80606A322;
+	Sat,  5 Dec 2026 06:07:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Nh6G8Vl0
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7OHn8qwOHNUflRsSyDmZGbsRuaRUoWHimURAtAmlQWg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796450338; v=1; x=1797055138;
- b=Nh6G8Vl0RaRbf6vSNZbcVGJT2KF3zrTWT5vQDQD9JaRokeUhAHpWDInyZLLPp4ectre4m1NV
- 9AEWw1teuWBjX3ZG3mDI2o3q4ggZRtAjrJQ+gDVjBQL4sDPtqxkKR/GFhD24y//oEFF9skTIUz9
- 76rKefkMKuzlRLhcE6x9xQi4=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6d6b5e78e569859f;
-	Sat, 05 Dec 2026 05:58:58 +0000
-X-Mizu-Trace-ID: 6d6b5e78e569859f
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okdvIc9v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5F941F0092B;
+	Sat,  5 Dec 2026 06:07:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796450836;
+	bh=f8YbJi7RsQWETJ/Fhwr5bbHLVlnuBTdyNEb9PZsobUc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=okdvIc9v+/Xu7dx3nHb1fLXiqdt/nTbGBiS1G0SGSV+JIfvfbsZ076DIFV3gASEST
+	 7kvN7ewWWf2mhf0S2uNCUvFMFdGc8O+fHnOK9XMyRxPOXbqgtn/cQTffzcdm70b8IG
+	 LRPW5YMs+xDKKpJXfYlqWjlCPdq4MlkQe0OjOgF2p+86OASHVNRciWRKBCtshtKo4A
+	 1LqBVTm5XkJX+CQz441h4Ft9tCqXNN5gChKN+4M06v7IrVjsSD1GKCPqF24S9Nq4uC
+	 JSSHxEqhfNqG7mhs8OhmAeOYDxsfiNdt36X3btj2D43B3Rx3pvACRn7jEsD3it0mMu
+	 wJqgodYj9V2SQ==
+Subject:
+ Re: [PATCH net v3] eth: bnxt: split TX buffers that don't fit in a single BD
+From: netdev-bot+sashiko@kernel.org
+To: narcisav.kernel@gmail.com
+Cc: michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, lixiaoyan@google.com, sdf@fomichev.me,
+ joe@dama.to, netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Sat, 05 Dec 2026 06:07:15 +0000
+Message-ID: <179645083544.3146.15365685782946424915@kernel.org>
+In-Reply-To: <20261204060015.15576-1-narcisav.kernel@gmail.com>
+References: <20261204060015.15576-1-narcisav.kernel@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,82 +63,102 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 2/2] mm: memcg: fix memory.high throttle lost to u64
- overflow
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
-Date: Sat, 5 Dec 2026 13:58:43 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Chris Down <chris@chrisdown.name>,
- zhangjiao2@cmss.chinamobile.com,
- Alireza Asgari <alireza@asgari.net>,
- cgroups@vger.kernel.org,
- linux-mm@kvack.org,
- linux-kernel@vger.kernel.org,
- Hui Zhu <zhuhui@kylinos.cn>,
- stable@vger.kernel.org,
- Song Hu <husong@kylinos.cn>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <631E9F89-3A1A-4DFD-9940-80AD198DB2E8@linux.dev>
-References: <cover.1796367145.git.zhuhui@kylinos.cn>
- <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
-To: Hui Zhu <hui.zhu@linux.dev>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-> On Dec 4, 2026, at 15:18, Hui Zhu <hui.zhu@linux.dev> wrote:
->=20
-> From: Hui Zhu <zhuhui@kylinos.cn>
->=20
-> calculate_high_delay() squares max_overage and scales it by HZ in u64.
-> max_overage is the ratio ((usage - high) << 20) / high, and =
-memory.high has
-> no lower bound, so the product wraps once a cgroup is about 130x over =
-its
-> limit (at HZ=3D1000). The wrapped value is arbitrary and can be =
-exactly zero:
-> with memory.high set to one page and usage at 2049 pages, max_overage =
-is
-> 2^31, the product wraps to zero and the penalty comes out 0 jiffies =
-instead
-> of the 2 seconds the formula calls for. The caller then takes its
-> "penalty_jiffies <=3D HZ / 100" exit, skipping both the throttle and =
-the
-> reclaim retry loop.
->=20
-> Use check_mul_overflow() for the two multiplications and return
-> MEMCG_MAX_HIGH_DELAY_JIFFIES when either of them wraps. An overflow =
-means
-> the exact product is at least 2^64, so the delay is past its cap even =
-when
-> nr_pages is a single page, and the caller clamps to the same value =
-anyway.
->=20
-> Song Hu reported this and proposed check_mul_overflow(). Zhang Jiao =
-posted
-> an earlier fix using an overage cap; per Johannes Weiner's review this
-> version uses check_mul_overflow() instead.
->=20
-> Fixes: 0e4b01df8659 ("mm, memcg: throttle allocators when failing =
-reclaim over memory.high")
-> Link: =
-https://lore.kernel.org/all/20260818012115.65838-1-husong@kylinos.cn/
-> Link: =
-https://lore.kernel.org/all/20261029073857.974-1-zhangjiao2@cmss.chinamobi=
-le.com/
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Song Hu <husong@kylinos.cn>
-> Signed-off-by: Song Hu <husong@kylinos.cn>
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+- [High] When CONFIG_MAX_SKB_FRAGS is raised, the patch keeps an skb
+  within the hardware's 32-BD-per-packet limit (TX_MAX_BD_CNT) with only…
 
-Thanks.
+--
 
+eth: bnxt: split TX buffers that don't fit in a single BD
+
+This patch splits TX buffers that are too long for the 16-bit BD length
+field into multiple BDs of 0xF000 bytes. It also raises the minimum TX
+ring size and the queue stop threshold to make room for the extra BDs.
+When CONFIG_MAX_SKB_FRAGS is raised, it clears the GSO features in
+bnxt_features_check() for skbs that would need more data BDs than one
+packet can have.
+
+> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> index 85ce4b2e297ec..fae048021853d 100644
+> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+
+[ ... ]
+
+> @@ -14351,6 +14420,12 @@ static netdev_features_t bnxt_features_check(struct sk_buff *skb,
+>  
+>  	features = vlan_features_check(skb, features);
+>  
+> +#if (BNXT_TX_MAX_SKB_BDS > TX_MAX_BD_CNT)
+> +	/* Let the stack segment skbs that exceed the TX BD limit per packet. */
+> +	if (unlikely(bnxt_tx_nr_data_bds(skb) > TX_MAX_FRAGS))
+> +		features &= ~NETIF_F_GSO_MASK;
+> +#endif
+
+[Severity: High]
+Can the BD count taken here end up one lower than the count that
+bnxt_start_xmit() uses later?
+
+validate_xmit_skb() computes the features before the software VLAN insert:
+
+net/core/dev.c:validate_xmit_skb() {
+    ...
+	features = netif_skb_features(skb);
+	skb = validate_xmit_vlan(skb, features);
+    ...
+}
+
+TX VLAN insertion can be inactive on bnxt, either through
+ethtool -K txvlan off or because firmware reports
+VLAN_ACCELERATION_TX_DISABLED. In that case validate_xmit_vlan() calls
+__vlan_hwaccel_push_inside(), which ends in skb_push(skb, VLAN_HLEN).
+That makes skb_headlen() 4 bytes larger, after bnxt_features_check() has
+already counted the BDs.
+
+For example, take nr_frags == 30 and headlen == 65533.
+bnxt_tx_nr_data_bds() returns 30 here. That is not greater than
+TX_MAX_FRAGS, so GSO stays enabled. After the push, headlen is 65537 and
+bnxt_tx_buf_extra_bds() adds one more BD. netif_needs_gso() uses the
+stale features, so the skb is not segmented.
+
+In bnxt_start_xmit(), the linearize check only looks at nr_frags. The
+recomputed count is never compared with TX_MAX_FRAGS:
+
+	nr_bds = bnxt_tx_nr_data_bds(skb);
+    ...
+	flags = (bnxt_tx_buf_first_bd_len(len) << TX_BD_LEN_SHIFT) |
+		TX_BD_TYPE_LONG_TX_BD | TX_BD_CNT(nr_bds + 2);
+
+Here nr_bds is 31. TX_BD_CNT(33) is masked by TX_BD_FLAGS_BD_CNT
+(0x1f << 8), so the long BD reports a count of 1 while 33 BDs are posted
+for one packet. That is also more than the 32-BD limit per packet.
+
+Would this hand the NIC the same kind of malformed descriptor chain the
+patch is meant to prevent?
+
+The check is compiled in whenever CONFIG_MAX_SKB_FRAGS >= 23. For 23 to
+30 frags, bnxt_features_check() is the only guard against overflow caused
+by splitting.
+
+The v2 changelog removed the bound check in bnxt_start_xmit() because it
+could not trigger. Should bnxt_features_check() add VLAN_HLEN when a
+hwaccel tag will be pushed in software? Or should that check come back
+in bnxt_start_xmit()?
+
+With the default MAX_SKB_FRAGS of 17, this path doesn't look reachable.
+An skb of up to GSO_MAX_SIZE needs at most 27 BDs.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204060015.15576-1-narcisav.kernel%40gmail.com
