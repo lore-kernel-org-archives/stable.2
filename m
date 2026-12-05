@@ -1,64 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796450228;
-	b=Vii4UFL7CHYzSuq5JYkoe3NOxgYruJEwAyxmy8J8/YEBawSiRgK1kqjwnJ9j1i0KmwxX
-	 u+xOrWTLcxlr8yEhszyJsn6mpgN1jNDvVvgvgE39TWEtbFsJTBCxTX/imr3C6odjoIV6w
-	 r61x4Bp51egVsKme1IgYhBG7EvsdpAgVZ5fOm8uWCOhm374ZBvvSyMu2Vy/R9wdphXXzJ
-	 T4QIJUbslwRuBTzhKNbWphbVkq6lwO4WdwokSGCX9l3jHkuRiK0Ei2PCgW1yIOZSHcNe1
-	 2xRjupsJyKUxavK1QiqDEao9ApyiLucXROvPT4RzQVBVsZf9jCth3G2TUAAV6zMEA2Q==
+	t=1796450342;
+	b=aeB4cYBmqOwB22V5vDJ5oBBmFkTS1CJmg+T7HjGALb5DIeZZ562Vre5FLj4mkDEpWwpn
+	 xhOYA8PCIruooTd+UupmhY6G6SO7nRRLtBq6QR4IyBq+ulSEasO8IMVqZYKRBQouOKHi6
+	 cso8vlhIiMgO7nypjwuDMvyehyc+nIle/muV1uL0vt8Fxwp6WW8z9+WMih+9I6p+SIBNz
+	 nmPzct8vEZPHZh4xMvjI+e+58rKYA9JWHzHMczBvusVGahOg+x3iREvLaDiC3DWnDBFco
+	 teLp5PVW/gil6Dehtx8yuu94UvjvKE1PgBT4O4PqOVv4ousQl2Cz0yIgOMmBq/nHZNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796450228;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=YplNJea6yBporTXH7sexyNB2/7nu3gmMPLjnR9mvdm8=;
-	b=r2s3lKEUKt49udoOmMulrO45imkUYTStc9ElQOD0oq6BbixIV40wsUuRhNNY9nSC2KHe
-	 HIP4ISfDKIWe1FSnXUieZRG7fLaQ2kyebZvLJOrLmni6EAOSuNXK3vNYaE+e6MC7ugRDC
-	 0s4XiPmqdX6E3A9U3VDouMRZAwaEWzHQz1DTIprp8D6cJAZHtbkh86aY2L3RgG2g/p1GL
-	 BnIyJ+1QOJo+hnzvaVYNnhJBL1b/4jZIXj5d93vQhB4kj66pfnBg9q0Ekqh6N1L58NdKI
-	 p+MnwJ5aIAOBfk3tKRRVe+0abqtqCreqEEyz4XLY4YiPNwAbqsROJgr6bDqZ4zxnP6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796450342;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=7OHn8qwOHNUflRsSyDmZGbsRuaRUoWHimURAtAmlQWg=;
+	b=wXEDqVFmzm4nJLc2RDTts85EU/rab4lbyTeKYqbca/7e4D95lF9b+p+dlq5ZE7/aSSD3
+	 FzrW8hPmxRcids9p/SVXdL4eGTbYUkLfXlg3XAUbbnHl7rXrl1ekvaG8zft/z3s3zIdqI
+	 rdvH0eDOmL3WzNNYTn8VY++iuZ0rWArEGLDip86OS/YYOvdZw10R/djDfdsozcewvsOlh
+	 WfBnomxJLfFqLpwqDAFuIcGWVRyOV/lw57tlcbiMtgXFd5mgmR3k3OmwHiPFTsyUzUP2x
+	 0pkoh3iZPPpBDwMmyZ7FDzhs2mKOrLEQoBVfdelxmVkHvD+nzowttiyGSRLBRxXX33A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dolcini.it;
-	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=LJkrfniz;
-	arc=none smtp.remote-ip=217.194.8.81
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Nh6G8Vl0;
+	arc=none smtp.remote-ip=91.218.175.239
+Received: from mta0.migadu.com (out-239.mta0.migadu.com [91.218.175.239])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A301606A322;
-	Sat,  5 Dec 2026 05:57:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A301606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E901B606A32D
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 05:59:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E901B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=LJkrfniz
-Received: from francesco-nb (93-44-63-135.ip95.fastwebnet.it [93.44.63.135])
-	by mail11.truemail.it (Postfix) with ESMTPA id CFF2B211D6;
-	Sat,  5 Dec 2026 06:56:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1796450218;
-	bh=YplNJea6yBporTXH7sexyNB2/7nu3gmMPLjnR9mvdm8=; h=From:To:Subject;
-	b=LJkrfnizt/LOzBcm5mYhgPEb+Xq+sUpUS4zz2sCgFA8aCQcXkkOFfurC+/VEZvuLl
-	 x7bj4sqlSJp8FG5LPXpnMo+YAaL4aCv28epRkvt/r8LYF+hrLnpEzvTpiXC0DNyvki
-	 rhXdnOG5Ia/esOe/SLqpI5YkjbLFbo77PGSEuKuwD30r0LZQg4H5hJR6yrIBSr8/K9
-	 BJII0XOF36HkZ63akJBXVkf027U1Zcai9UyXuj7PrpbyG5RohL5s0afgICcUStvM0c
-	 8wk33s3vMdLHI0FykiaATlUFBlt6ftaxbJ2UwAXSGFTh9b2Qk6L312oY4f4KxI5Uhm
-	 7NGpbe3H52FGQ==
-Date: Sat, 5 Dec 2026 06:56:50 +0100
-From: Francesco Dolcini <francesco@dolcini.it>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
-	patches@kernelci.org, lkft-triage@lists.linaro.org,
-	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
-	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.6 0000/1167] 6.6.164-rc1 review
-Message-ID: <20261205055650.GA7379@francesco-nb>
-References: <20261204100702.047403948@linuxfoundation.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Nh6G8Vl0
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7OHn8qwOHNUflRsSyDmZGbsRuaRUoWHimURAtAmlQWg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796450338; v=1; x=1797055138;
+ b=Nh6G8Vl0RaRbf6vSNZbcVGJT2KF3zrTWT5vQDQD9JaRokeUhAHpWDInyZLLPp4ectre4m1NV
+ 9AEWw1teuWBjX3ZG3mDI2o3q4ggZRtAjrJQ+gDVjBQL4sDPtqxkKR/GFhD24y//oEFF9skTIUz9
+ 76rKefkMKuzlRLhcE6x9xQi4=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 6d6b5e78e569859f;
+	Sat, 05 Dec 2026 05:58:58 +0000
+X-Mizu-Trace-ID: 6d6b5e78e569859f
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,17 +57,82 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 2/2] mm: memcg: fix memory.high throttle lost to u64
+ overflow
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
+Date: Sat, 5 Dec 2026 13:58:43 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Chris Down <chris@chrisdown.name>,
+ zhangjiao2@cmss.chinamobile.com,
+ Alireza Asgari <alireza@asgari.net>,
+ cgroups@vger.kernel.org,
+ linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org,
+ Hui Zhu <zhuhui@kylinos.cn>,
+ stable@vger.kernel.org,
+ Song Hu <husong@kylinos.cn>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <631E9F89-3A1A-4DFD-9940-80AD198DB2E8@linux.dev>
+References: <cover.1796367145.git.zhuhui@kylinos.cn>
+ <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
+To: Hui Zhu <hui.zhu@linux.dev>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-On Fri, Dec 04, 2026 at 06:50:27PM +0900, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.6.164 release.
-> There are 1167 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
 
-Tested-by: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-Francesco
+> On Dec 4, 2026, at 15:18, Hui Zhu <hui.zhu@linux.dev> wrote:
+>=20
+> From: Hui Zhu <zhuhui@kylinos.cn>
+>=20
+> calculate_high_delay() squares max_overage and scales it by HZ in u64.
+> max_overage is the ratio ((usage - high) << 20) / high, and =
+memory.high has
+> no lower bound, so the product wraps once a cgroup is about 130x over =
+its
+> limit (at HZ=3D1000). The wrapped value is arbitrary and can be =
+exactly zero:
+> with memory.high set to one page and usage at 2049 pages, max_overage =
+is
+> 2^31, the product wraps to zero and the penalty comes out 0 jiffies =
+instead
+> of the 2 seconds the formula calls for. The caller then takes its
+> "penalty_jiffies <=3D HZ / 100" exit, skipping both the throttle and =
+the
+> reclaim retry loop.
+>=20
+> Use check_mul_overflow() for the two multiplications and return
+> MEMCG_MAX_HIGH_DELAY_JIFFIES when either of them wraps. An overflow =
+means
+> the exact product is at least 2^64, so the delay is past its cap even =
+when
+> nr_pages is a single page, and the caller clamps to the same value =
+anyway.
+>=20
+> Song Hu reported this and proposed check_mul_overflow(). Zhang Jiao =
+posted
+> an earlier fix using an overage cap; per Johannes Weiner's review this
+> version uses check_mul_overflow() instead.
+>=20
+> Fixes: 0e4b01df8659 ("mm, memcg: throttle allocators when failing =
+reclaim over memory.high")
+> Link: =
+https://lore.kernel.org/all/20260818012115.65838-1-husong@kylinos.cn/
+> Link: =
+https://lore.kernel.org/all/20261029073857.974-1-zhangjiao2@cmss.chinamobi=
+le.com/
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Song Hu <husong@kylinos.cn>
+> Signed-off-by: Song Hu <husong@kylinos.cn>
+> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+
+Thanks.
+
