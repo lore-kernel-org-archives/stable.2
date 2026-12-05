@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796434305;
-	b=EaAmW8MpSxEmUFrPqgAPS1g/GPA3YypsuugNYsGg6kJUY5dnmNyEDfv3ljwkLyJoGCUm
-	 s4+5X1HSgVirl81Rlecj9UoAfszNTOKRSU+Ck9pgCjhjHRToRDOqceDjt5KwwmaNhg8/O
-	 agmkigfYjhIxAgHKsfzvnN5V+/WsD/XbdWlur8eHkF6rt5ocdcZl2SrHzxNxzxXR/jHbF
-	 9IUqdg2iVb+3Phw4ONbmWyYVX5ldmD8S/y+ZLNg7M5lHDLZ+aDwXcWJ6qbnFI1ZVVQBKr
-	 mNp+lzdwrQ4QB/oTYcxwy5uz320/PxK5Wnf/GQmktWLgjZzEe047LZirO3Kfh7K+jjw==
+	t=1796434380;
+	b=CfGLV+BlK7Rw3I8MdunZhRcV954bFdHeGEf0Gmg0GAayFGcxgDicBSCGA5G2ajUa4U8N
+	 G7NlguYp61dLkIHsUW/ESWYi6CMuOb3xppSze53Wufed6LRYsOVYzPpeWJ63R4W6phhDP
+	 EQLLdlzUpbWCcLkmKxaql9b1GQZeP5CLVNxCiotOBg0mXUu1HJaLMnPueFuFIwY3jZX9C
+	 2vLIOK9bbkuY3IQjzwcjmnOvpLkW8ac5zjh9HtnjZ23R4CmxIM1NMBrRFc/5c154bUOie
+	 Ns5PnvtedCVZKFuqWD2O0QXx+VPst2qzMXmHE/qJgsDBgi1NS53igIetFHgoXYOC7mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796434305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796434380;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=du0K4kYzjtqroTkOrO9BewjhDxCLIvCss9e85JIa1XA=;
-	b=zguL4zhbTCqpoFHLBP02pKmjPgyJFQBNjsESmddtBPKct5BhLpVOSSwS7QGPoPP1oefN
-	 qFxeSmcqYwM3pg3MEHTkpL00XtHFmp0WY0k6S8gggqnXzFHBmb00AdQQ87iqFE44e200T
-	 D7QAfFY3sFRlOSrtKFuihukhmZ66akAfgYc3crU9VeeO8Y1hp76bfvzKI/lUktvNE4jOJ
-	 SrsHieisSNesD+KWPVGQnBfPKddq4V9U1ca9hDsmvp98Bo2EfONfWl0datSEJTHtvb0Sf
-	 JCntg3rcqQXXz35tqCg3cTuzZcOui25AMHvqTEbnz26CYBo4sktS6fserrUPraZ8Ang==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LslYeC3nes6m79LFJOBAqjsPYCOtwy4S8jOWBpSjX/c=;
+	b=fX8YkVV4r4/XxUHO215PzVCfptWUTCUnpI19J88XXvA4hFFVBDmkBucNYgnipv6muEpK
+	 yrR2fb229WfyqYCKUAmIMMA7zOkcRvOTZRHCOhq+DbSPM6FODyqq9s4Mw5wWvPMthYIOM
+	 jxF1jP37lY64xOQc0jeUubI93l/nYklt0OQ6XdazP/ngfjy1Yaah4ubt7mI4BYntJW5vQ
+	 F8S7bxJVT2chbBCifmc8DjhhrBcFoxhdiV76u0qle9x8zpsiA9Yt+0qdMvF1R3pDUN9dN
+	 erVZFj8nOUFmXMezahtRvp4iFmMaR0QkqkwjT7NnTJsH8pnCbsWV5Hik3bD2xjOaH3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=GVCAIq8A;
-	arc=none smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=IbHOrLVq;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C384C606A69D
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 01:31:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C384C606A69D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE9B606A690
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 01:32:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BE9B606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=GVCAIq8A
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b502b9b702so14748027b3.3
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 17:31:44 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=IbHOrLVq
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cded3aee68bso870406a12.0
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 17:32:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796434304; x=1797039104; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=du0K4kYzjtqroTkOrO9BewjhDxCLIvCss9e85JIa1XA=;
-        b=GVCAIq8ALbQWVAyZyemwX/03l877+9staAg9q9+hMnWMzIx/AuemVkyWo1N7wgfmyX
-         5urVueUImd4wNfcu4AFyco+UJX1/OivdhJnC1JvdGwxBQoX2j1IClVNayRuKFOJFZO5K
-         M5ct9b5zgJvO7asow7ODUuWtsKKETOPXT3I955h1bEQZexW5iYd08Bhou8wMSIV+pK/S
-         fKYqhnLOlXR2obs3Kkh6VkRZ/Bx3II0t9jwKs6x37WfVwpcSCVTq2//+kPWFqNvEiLr5
-         4AXAwLBVZVs22ssI2ubZNXplZaqmaxq6sxY5LbqqleyQT4IqraWyNDEON6KCr9qmf+vb
-         aOJA==
+        d=bytedance.com; s=google; t=1796434378; x=1797039178; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LslYeC3nes6m79LFJOBAqjsPYCOtwy4S8jOWBpSjX/c=;
+        b=IbHOrLVq+hyMkRsvqHaZonofJI8QaNsPAomZYLcXYZEbHraAL6FQC0Dxz6FWmmc7lJ
+         nUuzsA+1bHW16GCbewD0w0XvneM6ve24RmpFEy3XC+83i4V4Pr7wl1srahshUF4/oxES
+         ITK0I5ThzQh9F/MDPwR9I+XJrjeYKIMHlEj76bnDUl2SESEM8Nq5DKNNOzoD/0YmGPrf
+         D+6qY6VP0NBDFJWMwcLteWAr5l1qCzQ6fur+L2zRTokWdFsfL80plwEZx9ykHqlHQB5Q
+         aXzkC7LtNfk6Tz8EfLnvH4XAU6xfT3oTm8IcXDUzkN9otLDrMtLdGjEClRmkvgLQtcVJ
+         FcXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796434304; x=1797039104;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=du0K4kYzjtqroTkOrO9BewjhDxCLIvCss9e85JIa1XA=;
-        b=BXWc8iD2m/FsObKFn9Y3MgDW0CVYM9cRaMOBzNFOVo3Jsiq/GY/vhYp54NWujHw+7s
-         umOfpO6c1xWBCD/yddnLUc+d3oBMIPGHdJ7haHjbE5v55dcpA1OuLr3cvO/WvnG9tWPg
-         h4iKebdrAhSHTUKJNIm+9nV5EzXQYhnjTUAgh1HrPG+ZoKHK5ZNhi4R021h3fISp5Xf4
-         nDvhoLr5TdCnK2n4Rpu8sCIOPKPmz490AbqHnpaL563x+HdWkjSPSVNksUKxixKN3GV7
-         ti0yJ1sIO5K2BpONfHDmXmarYbdfMNfZFy4tLOPUl/DQq7KboPRuzo1tyj4e8byrMouW
-         MdhA==
-X-Forwarded-Encrypted: i=1; AL+hErF9M/mtNGxi8K/wVf6NG+Hj8HwBbn+xQaNTt4RdfoxcyBPjXsqh0bIJmiKqgg8r52tpNomgXXA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0OVyWAFXwD8DfX2RgjTcrrsSaollfU7i2tadwxtKTvP7QiBVA
-	c54G1QoHqMHWrucuZmz3INFaE/X6N3nVR1w14/eyOpnVCL4+wk0RCBNTUgaP905sfFA=
-X-Gm-Gg: AZFdTZcG6PIVcCYApbn3bJzI/N2faUE+XICPjksbFr5TsaDWTOhBP31kqg8PPk/A4H6
-	jrYT7R+k+PfEtA9YavyAiz03Wwp7gHx92deC4TOPLue84PzyrebS7g334+Ac0s6cdvALteixCv5
-	VTmEuSADPEyNaS+IpCf3MTZN3QlR5TUzPmriGcftehlhfYf2UwUNgwdHd41WEc1iahqkvCBTaoc
-	WYkepV/JFaYm2UQAuQ8XDayDRpz333BEh9GI46t5MVsd1oDqhubyULoIkBQOZKOu7ePfCtncugg
-	n4hj80YEPH03rX2Zvh/JSoLyig0ZWjD3exBOjZ67lz39cEVatBOjSi3OuE7zeYgWJRn6mL/c+oO
-	MNlP8Aq4pFS8/K4HVnKnpHvf5vXRhqI+NtLs/h9LENhTAES9l8ftg+BN8WmKc7kcIa+My52tjTF
-	G4hu4kcUeITqVdStVXXaofsf3LoPWEEihI8psSOhf0N56eFlzt4IzVEjFW5akTbo+ZY5YpWilVW
-	BFpbUcfNXh8tCQyJUJs7mM88BpiEOh75olywIg3TLEM5hxZWR1TyRihABiqiRElSzymuwTrtYvN
-	lhqpA9Ce9wfUzZ+95Tbl417vBm+Js6dYhzpNaQBoEDgw5l6cMgtqQwmXrCmk3EF87aWQh0QkGgZ
-	xZ8Z0l8x7w9aJf/K58oqr15yL5aoztAd0F/wa85ICevf8QNP60ruQlYwm0Fsp8WTmU5wB00Q7
-X-Received: by 2002:a05:690c:6806:b0:8b2:ff8c:63b5 with SMTP id 00721157ae682-8b660d78611mr15773097b3.46.1796434303728;
-        Fri, 04 Dec 2026 17:31:43 -0800 (PST)
-Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:d9f4:eaa9:479c:5d66])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660e183acsm17228137b3.45.2026.12.04.17.31.42
+        d=1e100.net; s=20260707; t=1796434378; x=1797039178;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LslYeC3nes6m79LFJOBAqjsPYCOtwy4S8jOWBpSjX/c=;
+        b=lHxXQXBUbFKL/BrU5LpAk6SRZsZ+oUIvThTV82uDMxf4iLgdDhsPpS+Cj7ij2cNjGk
+         +Zbu2itBXQ9yWrWgPMWWAQ3wm9X21TPgRqWxPuc1rdYOj/VFZPdJ9EfxSO13vLGVmd6d
+         8eazvK9FzGQBJa3uS0n6RUXmRXiYMjVgszfi3wYKhzQUmY2bFDWUyxCRE/KDdMUGCfL8
+         HoU+JRaXFdSCwW749qQe9la32r63iXrFgqM9EXOjtabrSYVX24fp8IEVJndY2r5pDKUA
+         QUQOAYhh2K0OQDIQPPKLFaFKFWb8JN4IMRh+AOMidhC3jGgIZCAZ7WeHLfRrFFqOjh8g
+         dK1Q==
+X-Forwarded-Encrypted: i=1; AL+hErE7ZHTSuB8MPgwecCZPT0KWSKgtdHmTJUP6qDGmvghWTkUHixT7TJ5N24W33/wYSdkMFmaLDO4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEt77KZnjAA1CqLjtHRHkqoIh+E+ot2jCVttMZr0DWVs+JTB3e5
+	7b2e3kcN33q+KlmzlNgSvDIN2m8UHvigrF++bljsVFpRYSfYd145VbPJ9KwvrqP3QBs=
+X-Gm-Gg: AZFdTZd43v0+XNWivgTnV/wRbSY/tX2ARr1BurwU9vyNINf+gTtNXPjA2rEv24GC4rE
+	qiohYbKWPtvETVNb2G8p6BRFd22rEVFl9HMDfuEwZT1sGj15aCtMgloHwzTGDtcbzVS7j3UC6ug
+	GgeZ87ryF2Rew72UEu3qhcOjCSar4SAd6MN5ZenTR6ik4+ZNB8n7BDtBurm7EAv+4LygxtTYazK
+	NSThP2FYyUWF9D+F89KgwzBRRKxkKwfTLx66Yww/qneB0y/Bbp80xtJy4hwQaxrZyvHPfK1zmno
+	1ynM2a8sRSwWWOYoURt5V0AOdVqkyMJw47Bkwx0MqCHUzy1G7KyT+CHsuDkNU3v0oVI+IDQk7Hs
+	J5armAdjRPQVOzzvFkUENEtIYB5sbBGqI/fqRnyMWiifxpHgmz6gEoZ4U9RP56p/JbvFHE9hMx3
+	EDDz8tVpW4GvUuULrxBISlODX2uQyfZGBILLJeJ71W+kzjkT5tCgjALBHf98Y3jn7j+DBycYPb+
+	GSG6znpAAuaJDwXNDK8Dacty8zjgvCamrAXUsb4LfCfoxysdbJw53ExUZx2ColfX+9eZme9kWEn
+	SiWJtvvCFw2UkMto7tvJF1Yt+A04mMOKPJj7g9MLlyZOrEY3psw=
+X-Received: by 2002:a17:90a:d64d:b0:3a6:e159:a229 with SMTP id 98e67ed59e1d1-3b5cbd1e2a9mr4965301a91.49.1796434377736;
+        Fri, 04 Dec 2026 17:32:57 -0800 (PST)
+Received: from n232-176-004.byted.org ([36.110.163.103])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12db3470sm2542642b3a.33.2026.12.04.17.32.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 17:31:42 -0800 (PST)
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: glaubitz@physik.fu-berlin.de,
-	frank.li@vivo.com
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	vdubeyko@coreweave.com,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 6/6] hfs: stop at the first matching entry of the old partition map
-Date: Fri,  4 Dec 2026 17:31:27 -0800
-Message-ID: <20261205013127.1533652-7-slava@dubeyko.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205013127.1533652-1-slava@dubeyko.com>
-References: <20261205013127.1533652-1-slava@dubeyko.com>
+        Fri, 04 Dec 2026 17:32:56 -0800 (PST)
+From: Muchun Song <songmuchun@bytedance.com>
+To: Oscar Salvador <osalvador@suse.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Miaohe Lin <linmiaohe@huawei.com>,
+	Mike Rapoport <rppt@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	David Hildenbrand <david@kernel.org>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	Joao Martins <joao.m.martins@oracle.com>,
+	linux-mm@kvack.org,
+	stable@vger.kernel.org,
+	Muchun Song <songmuchun@bytedance.com>
+Subject: [PATCH v2] mm/hugetlb_vmemmap: fix HWPoison race during vmemmap restore
+Date: Sat,  5 Dec 2026 09:32:46 +0800
+Message-ID: <20261205013246.18791-1-songmuchun@bytedance.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,41 +104,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When hfs_part_find() finds a matching "TFS1" entry in the old partition
-map, it adds the start of the partition to *part_start and sets
-*part_size, but it doesn't leave the loop. It goes on checking the rest
-of the 42 entries, so without the part= mount option every following
-"TFS1" entry adds its start to *part_start again. As a result, the MDB is
-looked for at the sum of the partition starts, which is not the start of
-any partition, and the size of the last entry is used with it. Also,
-hfs_part_valid() checks the following entries against the already
-shifted *part_start.
+folio_clear_hugetlb_hwpoison() skips moving HWPoison state from the head
+to raw tail pages while HPG_vmemmap_optimized is set.  Batched restore
+clears that flag after updating each folio's page tables, but defers the
+TLB flush until the entire batch has been processed.
 
-The new partition map branch of hfs_part_find() and the hfsplus code
-stop at the first matching entry. Do the same for the old partition map.
+A free folio can be selected for the batch before memory failure marks it
+HWPoison.  If hwpoison_filter() later rejects the event after restore has
+cleared HPG_vmemmap_optimized but before the final TLB flush, the cleanup
+path can write a raw tail page through a stale shared mapping:
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Viacheslav Dubeyko <slava@dubeyko.com>
+CPU 0                         CPU 1
+try_memory_failure_hugetlb()
+  get_huge_page_for_hwpoison()
+    hugetlb_update_hwpoison()
+                              hugetlb_vmemmap_restore_folios()
+                                __hugetlb_vmemmap_restore_folio()
+                                  /* Restore without a TLB flush. */
+                                  folio_clear_hugetlb_vmemmap_optimized()
+  if (hwpoison_filter(p))
+    folio_clear_hugetlb_hwpoison()
+      folio_test_hugetlb_vmemmap_optimized() -> false
+      folio_free_raw_hwp(..., true)
+        /* May use a stale shared TLB mapping. */
+        SetPageHWPoison(raw tail) <-- writes to shared tail page
+                                flush_tlb_all()
+
+The raw-tail write can fault on a read-only shared mapping or corrupt
+metadata shared by other HugeTLB folios.
+
+Serialize HWPoison cleanup against vmemmap restore with
+vmemmap_remap_rwsem.  Hold the read side across both single-folio and
+batched restore through the final TLB flush, and take the write side while
+checking the optimized state and moving HWPoison to raw tail pages.  The
+state can then become clear only after stale shared translations are gone.
+
+Fixes: c24f188b2289 ("hugetlb: batch TLB flushes when restoring vmemmap")
 Cc: stable@vger.kernel.org
-cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-cc: Yangtao Li <frank.li@vivo.com>
-cc: linux-fsdevel@vger.kernel.org
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 ---
- fs/hfs/part_tbl.c | 1 +
- 1 file changed, 1 insertion(+)
+v2:
+- Take vmemmap_remap_rwsem for write in try_memory_failure_hugetlb()
+  instead of folio_clear_hugetlb_hwpoison() to avoid sleeping in atomic
+  context and recursive locking on the free path (reported by sashiko-bot)
+- Skip taking vmemmap_remap_rwsem in hugetlb_vmemmap_restore_folios()
+  when the folio list is empty (suggested by sashiko-bot)
 
-diff --git a/fs/hfs/part_tbl.c b/fs/hfs/part_tbl.c
-index 05c4c360bd68..5764e282b779 100644
---- a/fs/hfs/part_tbl.c
-+++ b/fs/hfs/part_tbl.c
-@@ -117,6 +117,7 @@ int hfs_part_find(struct super_block *sb,
- 				*part_start += entry_start;
- 				*part_size = entry_count;
- 				res = 0;
-+				break;
- 			}
- 		}
- 		break;
+v1: https://lore.kernel.org/20261204122056.85384-1-songmuchun@bytedance.com/
+---
+ mm/hugetlb_vmemmap.c | 11 ++++++++++-
+ mm/memory-failure.c  |  3 ++-
+ 2 files changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
+index 336b1405cd6a..18b9ad149347 100644
+--- a/mm/hugetlb_vmemmap.c
++++ b/mm/hugetlb_vmemmap.c
+@@ -382,6 +382,9 @@ static int vmemmap_optimize_folio(const struct folio *folio,
+  * tail page back to distinct backing pages allocated for @folio, while
+  * non-optimizable entries remain unchanged.
+  *
++ * Note: The caller must hold vmemmap_remap_rwsem. If TLB flushing is deferred,
++ * the lock must remain held until the final TLB flush.
++ *
+  * Return: %0 on success, negative error code otherwise.
+  */
+ static int vmemmap_restore_folio(const struct folio *folio, unsigned long flags)
+@@ -391,13 +394,14 @@ static int vmemmap_restore_folio(const struct folio *folio, unsigned long flags)
+ 	int ret, nid = folio_nid(folio);
+ 	LIST_HEAD(vmemmap_pages);
+ 
++	rwsem_assert_held(&vmemmap_remap_rwsem);
++
+ 	start += VMEMMAP_OPTIMIZATION_SIZE;
+ 	ret = alloc_vmemmap_page_list(&vmemmap_pages, (end - start) / PAGE_SIZE,
+ 				      nid, GFP_KERNEL);
+ 	if (ret)
+ 		return ret;
+ 
+-	guard(rwsem_read)(&vmemmap_remap_rwsem);
+ 	return vmemmap_restore_range(start, end, &vmemmap_pages, flags);
+ }
+ 
+@@ -435,6 +439,7 @@ static int __hugetlb_vmemmap_restore_folio(struct folio *folio, unsigned long fl
+  */
+ int hugetlb_vmemmap_restore_folio(struct folio *folio)
+ {
++	guard(rwsem_read)(&vmemmap_remap_rwsem);
+ 	return __hugetlb_vmemmap_restore_folio(folio, 0);
+ }
+ 
+@@ -458,6 +463,10 @@ long hugetlb_vmemmap_restore_folios(struct list_head *folio_list,
+ 	long ret = 0;
+ 	unsigned long flags = VMEMMAP_DEFER_TLB_FLUSH;
+ 
++	if (list_empty(folio_list))
++		return 0;
++
++	guard(rwsem_read)(&vmemmap_remap_rwsem);
+ 	list_for_each_entry_safe(folio, t_folio, folio_list, lru) {
+ 		if (folio_test_hugetlb_vmemmap_optimized(folio)) {
+ 			ret = __hugetlb_vmemmap_restore_folio(folio, flags);
+diff --git a/mm/memory-failure.c b/mm/memory-failure.c
+index 227148d116dd..4f313881e65c 100644
+--- a/mm/memory-failure.c
++++ b/mm/memory-failure.c
+@@ -2138,7 +2138,8 @@ static int try_memory_failure_hugetlb(unsigned long pfn, int flags)
+ 	folio_lock(folio);
+ 
+ 	if (hwpoison_filter(p)) {
+-		folio_clear_hugetlb_hwpoison(folio);
++		scoped_guard(vmemmap_remap)
++			folio_clear_hugetlb_hwpoison(folio);
+ 		if (migratable_cleared)
+ 			folio_set_hugetlb_migratable(folio);
+ 		folio_unlock(folio);
+
+base-commit: 1a7610248a3802e38124ce66b07eef12277be9a0
 -- 
-2.53.0
+2.54.0
 
