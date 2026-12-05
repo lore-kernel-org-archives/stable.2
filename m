@@ -1,91 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796482353;
-	b=l8EZIRgtybb0QbURPNmIhZYNzMlzAr/mIg1mlCp42ZjM715hz3Lhvcuak/l9mnyk+xof
-	 VuNS74rmCbaN6WieAEwDiO0HEf/gUTVPZtTpUHZPxUz+st5jeui0RgE8gk5RCXaAjkus9
-	 wZncsmaF58lqmtql1+qqZcWfe8/+a3CEPsEOgfdf3ffCtLbUgnKbwn2WO1mXS/aOPT571
-	 sH/BjnYtITLleTKy3cTu5gHv2KIrmWZ/Ucat4Zr9VN/NNhdeAxOeBmjqkSwwOF4T8pC19
-	 198XktMS7r0T5OaBUn06WePq/+buZ4Xp6vjjqDApe80lTCMowjroL8/a+0IgfjlBkWA==
+	t=1796482376;
+	b=cgG2Bm8jBnJL3VFCSTNVF6TclblDlv+iJmAVO1uXjYbEqsLhs9anw29IJea1hjXxjjco
+	 ujqiSy38wNwysD8Bta8XIWRRehcJk3l/TkCSYu3d9ZikQAB+gSefEh9ZkvTEjAXnb6gnX
+	 DdajVHiq409skNbRaK8k43kNl+hyfzgOcfDGWG5728Oe20D8QOLvFz59OQ3/LTrY1ojJ+
+	 De1nw18f98NnpFgMYvbNGscOVeW6C0xFMyqdI+J464M+LjXXHIaEbS/gIbTAFGj8Qs+NN
+	 fII618aZpC6LfGL0P9bUpSjI19ioZlF/6icvOb4qAsBy+pJM94KjCMhdm7QfHmAgDWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796482353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796482376;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TcH4JiGsolz2iaBgHHXip085RjEpNdSHulDXw6QCOZ4=;
-	b=FAMPB7JmzSQD+2z5kzQkW+kGDenxulB2wr3KGPsIvNFjnTT7BAp8oWMAs0GhcgAZ0Kx1
-	 33CzCgDq2Ifs6CaNfuJ+EHvdQdDE2aquymvPWmiFLnxqi+kH/HQGNMHEVnXuhPJeaJYlM
-	 1Zlz8QcZc02+L99r48kfkyN4a13EVR7VKQSmCAis7XJ9YtU3iGpCR4LF49Lg9qvML65EJ
-	 Aq7THb9k8gBSCRMcTTBOidoOjp/bBC0WP9oRSdtbsneu3hENi1hUbucP4mVK/vfxGnIxb
-	 JUjAZqPZyzbIz5nOqraofVBKkeI/vIuRSbWQFjvhiKoh8abM1/cwsG1J9s/mJwdPRnQ==
+	bh=rezMs8Rwa2eGFnKC6aHjt0B4ewi9IUYb3y5/DrtYnhE=;
+	b=Q4tGHv19Z0UETgcQVgOfcJ1gVIAtvBxI6GBwL+mg3rFz/1rNcM5QTrh0GWKZM9dn0rBD
+	 XF5cEG80iJ9JtysPUta/RvGsWjRepiTSkuCsyEMAWD8RGeyVOZswtyqOq/ur81W3BpvZ0
+	 tieqQxCqKtxr2vLQ+oelGaOeeufF1pCKB1WiqnlANAAfARomOm74tU7sUTBnrPEFAubUs
+	 xnIG2k9kHNZtkh81//4tmW1pMb9rhMTQbJkbdhEiEFofRgYpC9N/7+OY0ZAWjMXCFEZEg
+	 Ff3OamCQsV6xhUeTark+1NhppOMYzJ7gUPfMivPmi9Gd2/c5he+hW55J4HlhvUhXYtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zq5RLKtg;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cO5tx+6b;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D55606A32F
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 14:52:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39D55606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 937EB606A32F
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 14:52:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 937EB606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zq5RLKtg
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cde84cb8803so751358a12.1
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 06:52:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cO5tx+6b
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f0464dd6b6so12884225ad.1
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 06:52:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796482352; x=1797087152; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796482376; x=1797087176; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TcH4JiGsolz2iaBgHHXip085RjEpNdSHulDXw6QCOZ4=;
-        b=zq5RLKtgJg8frXSkndL9sMSrbF6F1m2QHrks+CQmsIlaTs8tyPkApjrTJOLA8Jp19X
-         eoPpZsFcUHSswmgAmg7H60y+TCNxK2RT8scoT7Grn4ee+w+WEFJ1vBo+/nij/sTpahWN
-         tzOkuemNi4q26LCwmBMaNS4rjgEh/NzokUEw1Z7GaOVRx+HrtWcQxfazNgtAjiB/mYRj
-         NOY5KW7CtGVCQVYttLNqY8j4JZCxC3kPmvVy9ARdj0NpNLktL0xQ+DHMvRc8FLf9FaD5
-         zm1TeFCh2R0OftWV39PY3IhGsDA8R+ZPpvT2ncQS8Thzg4zUt2mh4u9f7QQfHMEqCXiT
-         9Psw==
+        bh=rezMs8Rwa2eGFnKC6aHjt0B4ewi9IUYb3y5/DrtYnhE=;
+        b=cO5tx+6bYJzSXl0JYlssjYXkf1ddVMqAEqImTs1EPkuz1+xAZP4jWtOYG8e3qpBxig
+         It0WiuakqVnYiZ9sd5J6i9ALyt+9t0m53ArPJC/Fw7nQzffqSu42F1MffHU9r1XgrtVO
+         YplSh/aN84k2ZKVz4vNL0XuDD18hl4VR+emd2B0z8rgWwZ1QjYuo8i6bUphYvxl9nXOR
+         B0HtZHrVIgf3T+LBeQU7eFRKaHkiQ9fM5jgs17BOG8mNUv4BUefzzaiFUOwuHGyI6cOX
+         5/Lbw2Z8Z1b2g9nkkuu1neqXYvPiU6/Sd4pg1Fa/qqr6D0Sh+uTgw3CO2wtiLU240QVx
+         yXXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796482352; x=1797087152;
+        d=1e100.net; s=20260707; t=1796482376; x=1797087176;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TcH4JiGsolz2iaBgHHXip085RjEpNdSHulDXw6QCOZ4=;
-        b=E6/4cRIDHoAdJpCBdjwHM8oRD7KLttX2SD6Fz7zBGB37cc5AlWpqPLcBnU2nyQB+jA
-         bZKJ54cQwEKrAahGMVWep2aU7G+U8YtH+1I9rTH8iSexbTpdRTOOApTJZ5gsvRd/X6n/
-         vI1nj3moUomyNubWRDc157gUVvpbfwbJQoAVXWjLuKam3MYOLR6lUmSfXvpF+ZynHhJK
-         1+Qy+7jv5YFY/mkBur63NPImDdiYZDH0KHBOnBK+lVdgI9P5Jt4Bk84TwmHSR0YimZwC
-         Pjp+DHDDw1SnAFNu9879M8NH5MbLEhRlPhy4BmeQANs6f/28Lx2jJV1o0Z7r3e+uQHLP
-         6bkQ==
-X-Forwarded-Encrypted: i=1; AL+hErHH6a5BCPNtdE38hishhTz8d90zZ5mQ/YRD1d/1DmEGgXhsTMlQJbgEYE1R2uyhfXYqfv5GcgI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8a2CN0I4p48AuZSTMunzJNHvE1Hp+oBAKhMgjEbe9yLg7bQoyl
-	v4FDqLymyDZCnv2Xurba9b32ClEhU/sghVWYzwrEsHLAULBt+QQanDJS
-X-Gm-Gg: AZFdTZeM66QoYcy8wQcqu7dDplXLQMmb4yW5+zrMJp3La8hC2/5bJWqfbWmav6D+Qxj
-	3XgM/QgG+jv7/XbKodL52SzxWK+cK1BxQJKMCp6XjfOgjd4tzLl9MkcRZ0CNw5qobJhRWm/ymzl
-	1ZWi8pmX8JB1ysyhnrO0v2xJoES/cpUkV6eL9b4CnoW5iMjz1A2Rc+vA7D8mKq7fGCAX+PVahTp
-	EblPDkzRZz7jfD9NCnh9C9ODqoeZSvchkmzEPGx7NsdtKZPig55R/S+oQHy6mjdKxZpmFIph1F8
-	d+l/Jtpwoy6D4nSidty8GzRKV0vyj8kPPNz657AQWd5luR8UcGXE3oPz/p/JkMceY4aNPK7SI6Z
-	lTWPOf3a8GG98yJ+VMOh5CQwHDjDozO8qIMHwHln6Z08GFz2cRz3f2LEk6bBjb6PWyTp9ao3OkP
-	9HB8G0C0hXAH+OtoPkX7S83Cde+dk8EA4N7MSUGOkeKSWgmz8ZSt4nq8OgFgeBxQl2VUAUcycJD
-	GLQzYKndsV8RFyu3W8nToMtlPYpMJysVVxhLx3oU4UHHsft66LqmZGfMwPH7mtC2RpD3yxV17zz
-	i9ytQG13Q+Go9bBwyHYcudZgNEne4reHWUSLQMM2eYc4yiNMsxz6KqE7RP3dpM87AgiCCb9QB/Q
-	=
-X-Received: by 2002:a05:6a21:8801:b0:3e2:47cf:17f1 with SMTP id adf61e73a8af0-4156241cc53mr4453595637.51.1796482352438;
-        Sat, 05 Dec 2026 06:52:32 -0800 (PST)
+        bh=rezMs8Rwa2eGFnKC6aHjt0B4ewi9IUYb3y5/DrtYnhE=;
+        b=ALYecPhADX+b4S+7rwT+7NxCHVr9PU6VfLlvxHov1dM744YUVJ49Dq71EUnJiILPjG
+         M/bH0RSLSCAoKj5UPRK+75qoDuevJkYQGYDNaiazVIyWFt9uHyO05qfjHdqVNvdq/kUR
+         PFkEDBWna+CulSHvPdps6ObmkcbtgXfTT+cHSPxV9lUQsZMVIoqJpTJ810oo7+eb5JWK
+         tOqR7FFrVsa8Mmlqp9+CVzkoM3EWb53O5W2JcjbBYKmX0H7QZ0HsoP+U7qCUr0Cp4C9A
+         1C/go9OuO1G4KTZpEVcFv19Coqy9LcY12RUn8q7JBss53a8+c6Y4IUHtVUfdvnLQd5p4
+         zxtw==
+X-Forwarded-Encrypted: i=1; AL+hErGe0aEpflXwjWLEU5cOFUxkmXWHQih+a0iMNSS+JvRMV7cDUwOa22zvGK70XpQ+lhC7OH0XBcA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH23O+DwlsgdPYB2UP4mcJboVoLcEPzbri3rGGWyvDxUprWPkdR
+	3pLyzVx3jtR6iCCNlUPVDY5rg2AoTtlGoJeDcbVv8bS5RVJHAHJwDKi+
+X-Gm-Gg: AZFdTZfauY4b6u1szfTnVt0j9kolfpRsYyk/6SxCQ2OApWZnwpgnDf/pPm4dn4BG7FN
+	I8HlrlxJOSJm+Wb5u0Wt7jczU89NDe/IOwxBSADvx5I1i0AB03PFMCg2NNJwA5lh8QsXdXUglyA
+	AZAReA75YJZfqW6EeRcKW4XOZbrwGR87n0FGKH6HQ2tA7xjyo+5QlSXM+mw8DVIG/KlZ5Bd2sn9
+	HsV2oFqK5RKIJMdAvbYQZckFDPq25V7QOoRJnMEHRav8pcVc5H36Y8tHiiAtQ/kS4ZxT9xycMqw
+	x9f3KbvUx4rsMdZfNUcm3qcz4kT6IFqBS0KrSNkNJc6+TduUk35e0p2mntBdUz1daJDa8HvnmHi
+	nHBqAfhHDY+KiVIAMWrYE0R2FhuoPn1Q7+zFHrU6CPYEnydp/syyvexFksYMoY7MxDTJuXvGbRm
+	kx12BducPD+Ez2Rq7+k0cI5KOTCBJszN0vEGo8cYjwtdcf+woU10/n72zLBzsAzn6iwvSi4zrNO
+	lzcPKPkUEU0IaRosKBFD7P8c8uB/x8iYm3hv3LWOnP7V9qCDXnBNJ61txukgPc3CjRzntp8Lxtm
+	7gXz4vcx7gU2yl/W4lA5wMKZG3yqe5OLaCLLMiMS8G8aRDm+dOSXlA==
+X-Received: by 2002:a17:902:f543:b0:2e5:4604:c375 with SMTP id d9443c01a7336-2f1ba1c9df0mr45826115ad.48.1796482375797;
+        Sat, 05 Dec 2026 06:52:55 -0800 (PST)
 Received: from dell (pdf8686c5.kngwnt01.ap.so-net.ne.jp. [223.134.134.197])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237e1730sm3010036a12.23.2026.12.05.06.52.28
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784d7b8sm27154375ad.10.2026.12.05.06.52.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 06:52:32 -0800 (PST)
+        Sat, 05 Dec 2026 06:52:55 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Selvin Xavier <selvin.xavier@broadcom.com>,
-	Kalesh AP <kalesh-anakkur.purayil@broadcom.com>
+To: Tatyana Nikolova <tatyana.e.nikolova@intel.com>
 Cc: linux-rdma@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] RDMA/bnxt_re: clear sq->swq pointer on error in bnxt_re_setup_qp_swqs()
-Date: Sat,  5 Dec 2026 22:52:20 +0800
-Message-ID: <20261205145220.1712012-1-0xbeac@gmail.com>
+Subject: [PATCH] RDMA/irdma: clear push_wqe_mmap_entry on error in irdma_setup_push_mmap_entries()
+Date: Sat,  5 Dec 2026 22:52:47 +0800
+Message-ID: <20261205145247.1712139-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -98,53 +96,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In bnxt_re_setup_qp_swqs(), which only runs for kernel QPs
-(!qplqp->is_user; user QPs return early at the top of the function), if
-rq->swq allocation fails when !qplqp->srq after sq->swq has already been
-allocated, the error path frees sq->swq via kfree(sq->swq) without
-resetting sq->swq to NULL.
+In irdma_setup_push_mmap_entries(), iwqp->push_wqe_mmap_entry is stored
+upon the first irdma_user_mmap_entry_insert(). If the second
+irdma_user_mmap_entry_insert() for iwqp->push_db_mmap_entry fails,
+irdma_setup_push_mmap_entries() calls
+rdma_user_mmap_entry_remove(iwqp->push_wqe_mmap_entry) -- dropping the
+sole kref and freeing the entry -- and returns -ENOMEM without resetting
+iwqp->push_wqe_mmap_entry to NULL.
 
-Both callers, bnxt_qplib_create_qp1() and bnxt_qplib_create_qp(), destroy
-the firmware QP and propagate the error back to bnxt_re_create_qp(),
-whose free_hwq unwind label calls bnxt_qplib_free_qp_res(). Because
-qp->sq.swq is still non-NULL, bnxt_qplib_free_qp_res() calls
-kfree(qp->sq.swq) a second time on the already-freed buffer:
+Crucially, both irdma_modify_qp_roce() and irdma_modify_qp() ignore the
+error returned by irdma_setup_push_mmap_entries(). Consequently, either
+an immediate ib_respond_udata() failure or a later _irdma_destroy_qp()
+after an otherwise successful modify_qp calls
+irdma_remove_push_mmap_entries(iwqp) and passes the freed entry to
+rdma_user_mmap_entry_remove() a second time, triggering a use-after-free:
 
-  BUG: KASAN: double-free in bnxt_qplib_free_qp_res
+  BUG: KASAN: slab-use-after-free in rdma_user_mmap_entry_remove
   Call Trace:
-   kfree
-   bnxt_qplib_free_qp_res
-   bnxt_re_create_qp
+   rdma_user_mmap_entry_remove
+   _irdma_destroy_qp
+   irdma_destroy_qp
 
-Clear sq->swq to NULL after freeing it in bnxt_re_setup_qp_swqs() so
-subsequent cleanup via bnxt_qplib_free_qp_res() is safe.
+Clear iwqp->push_wqe_mmap_entry to NULL after removing it in
+irdma_setup_push_mmap_entries() so subsequent cleanup via
+irdma_remove_push_mmap_entries() does not touch the freed entry.
 
-Fixes: 13f9a813eee5 ("RDMA/bnxt_re: Refactor bnxt_qplib_create_qp() function")
+Fixes: b48c24c2d710 ("RDMA/irdma: Implement device supported verb APIs")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
-Compiled drivers/infiniband/hw/bnxt_re/qplib_fp.o with W=1 on x86_64
+Compiled drivers/infiniband/hw/irdma/verbs.o with W=1 on x86_64
 (0 warnings, 0 errors) and verified on v7.4-rc5 in an x86_64 KASAN QEMU
-guest via bnxt_qplib_create_qp() failing on rq->swq allocation followed
-by bnxt_qplib_free_qp_res(): before this fix, KASAN reports a
-double-free in bnxt_qplib_free_qp_res(); after this fix, 10/10
-iterations unwind cleanly with qp->sq.swq == NULL and 0 KASAN, BUG, or
-WARNING diagnostics.
+guest via irdma_modify_qp_roce() failing push_db_mmap_entry insertion
+followed by irdma_destroy_qp(): before this fix, KASAN reports a
+slab-use-after-free in rdma_user_mmap_entry_remove(); after this fix,
+10/10 iterations complete with iwqp->push_wqe_mmap_entry == NULL and 0
+KASAN, BUG, or WARNING diagnostics.
 
- drivers/infiniband/hw/bnxt_re/qplib_fp.c | 1 +
+ drivers/infiniband/hw/irdma/verbs.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/infiniband/hw/bnxt_re/qplib_fp.c b/drivers/infiniband/hw/bnxt_re/qplib_fp.c
-index 5301e4f21..aee7407dc 100644
---- a/drivers/infiniband/hw/bnxt_re/qplib_fp.c
-+++ b/drivers/infiniband/hw/bnxt_re/qplib_fp.c
-@@ -832,6 +832,7 @@ static int bnxt_re_setup_qp_swqs(struct bnxt_qplib_qp *qplqp)
- 	return 0;
- free_sq_swq:
- 	kfree(sq->swq);
-+	sq->swq = NULL;
- 	return rc;
- }
+diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
+index 9cc1b65ee..a8ced7bd0 100644
+--- a/drivers/infiniband/hw/irdma/verbs.c
++++ b/drivers/infiniband/hw/irdma/verbs.c
+@@ -554,6 +554,7 @@ static int irdma_setup_push_mmap_entries(struct irdma_ucontext *ucontext,
+ 					push_db_mmap_key);
+ 	if (!iwqp->push_db_mmap_entry) {
+ 		rdma_user_mmap_entry_remove(iwqp->push_wqe_mmap_entry);
++		iwqp->push_wqe_mmap_entry = NULL;
+ 		return -ENOMEM;
+ 	}
  
 -- 
 2.53.0
