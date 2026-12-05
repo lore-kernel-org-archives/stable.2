@@ -1,92 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452763;
-	b=YKxY0iqU6jUgC22aq6CHeXG1EzRcjRC3tybL6rzLkt8bNi28ncOWzBeY4K97XcQytEMC
-	 IWLv1rduwai/Jl0JFxszyc1VTOoz0KZwxDCLqc3EQCnQXTPmhHdJMEhuYJyPABBJ8G8Ss
-	 S1PqZdxcMJj5uCUssHAtIQ18TvQ4DhS9rGQYp9mnO8rumtTHucWIt07yvG5F5jon28Jg7
-	 1vERbZB27bKp0mfCRWmF7tW/5WwXdeDwn6ExNK6B5lYkVaz7JhZOzwWg7xwbknjicxUV/
-	 ZlkX8vpnbcsmeD9H4MRc24b6CcCl89UByFC2ku3BsUHxkyQ4iRo3LywWrwUGVksDc6Q==
+	t=1796452802;
+	b=RqqS3Mwtm3kl2vZQ4+OggrV6ZKUU+QRMZwndpB8+NldFJUije+uijcZ3DcsgXDjYe18u
+	 mWVIT9wv12wwYtLKN3Dy4UdF/gXRLTvoao7PWZ+xw7Kjn6+z9N++JmMzCGeuoiB+i3u9q
+	 3fNIPebaBDVhHkaIpq+j+X69cgLh54clfslj1peIlxHvrWcrziJ072zvZ56gcFzN8con7
+	 YNZm653htak2IoHNG2O+FYfAZqPeK6byORt6haZAraqu3QpbAb3R25IIEOULuJdou9sp5
+	 43x1VhKkCk0wEAkJ21fUgR/7Bbj92jpRbkH5g+k901PBgl47CP7pe3KVDMJfn1k+u1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452763;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796452802;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=YqjY7fDxQh3Kxe3LYuDsoOp7PZ7ajiQ6aFWX0HhC+eI=;
-	b=kfMOsc+hzHcZ0ui+4bapGClovk/xjIl/oIhKV5EvYFmYm9BooaxnOPBFBihzXGlmrsgN
-	 H76lkALbbwjXAnH/SNgtwJaygnGdj93KLV6foOnHAyanf6Gh6c92PS6mfqsyhaBtGucPT
-	 WBmlJdwuZ8RMtm7sfUD710rQh3lIX7OnW64MPTYKPrOTbPBxdQyfMchnCbg7niky/Lzz5
-	 Ag6nA4I2heEW7PFTEZUZ1ZqD8YxjcZ9o/MtfPQFEJ7YkX36Pw/TShw9xaj71mHlvGRl0K
-	 3xP/B09O6VBN9jLf3AI38m2fQAikcHABVLYjbKU0CS7MnSUbGuUee8pxG5ot0FfJQjw==
+	bh=va0HghzqExEGgwsPdpUwDHRbyiP/yGEQXHnfuaoiNp4=;
+	b=zYwtNGe9oPyO+T+wc3Nbu34crFuEAUIudK7l+BZcCZASkczMc8sdrTM7/oKFo7Q7N91k
+	 0XidGbLOlZQy92JU01b0rElS6jgjBUorJZfIEnmrHl5mnyMHtOk9G9XUk5zIhh7Psj3PQ
+	 BgOgCGVXGrKTcSmcab3IWkcGyA3fe5KwHUchL7ibR0s6XAZSXS7A6N0CsiRMqNZGdWxSm
+	 CXvqAZsEfMkpaEnTXl59w9t9i05L3FpC3Dbx7hQQHWu7/dKBkWAshFpTcoxMH1kkX56zi
+	 tKXtzTRz760lyWvXGVSkaxwWiUUWzKZUnF5WD3svsTR+cFlzo5561scS54uQuohrl1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qeAP+zge;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aeIDALjx;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F655606A6A0
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 06:39:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F655606A6A0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FD54606A332
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 06:40:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FD54606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qeAP+zge
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso3780865eec.0
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 22:39:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aeIDALjx
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1a3c08d6928so2535283c88.0
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 22:40:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452762; x=1797057562; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796452800; x=1797057600; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YqjY7fDxQh3Kxe3LYuDsoOp7PZ7ajiQ6aFWX0HhC+eI=;
-        b=qeAP+zgeU8kKQhH4VrE/yKmRnvOwQ44v6wsWjhSBunTAhvJ1j/8/jkv7/TG2r/ztSd
-         bqZsFsgat+oO405YvJ5SWqzfYy2nw8Dv4g9khBDhUxwhF/17Jo1lVY+8RHf9xW0Jbarm
-         rmQXfvV/YipsGQ/5lcfezEilXR13y7YVqDNbPN2JWI8AkouvmD/otLdONmnQKapuqHcO
-         wRDezDR1UXKrmZu8NfZ+AoRhFkydDCAJezWlWrW+oNm01iLWaYOR5Uvu7g/SDwcISsqS
-         U7vgYzdTiarfbO2gcmC9ianyD9vxizJKV4aeJQNusZ0/gwJUbyeAMTIBW54Vu1yt37Al
-         Eo7g==
+        bh=va0HghzqExEGgwsPdpUwDHRbyiP/yGEQXHnfuaoiNp4=;
+        b=aeIDALjxGpemY+s8CQN0Da0Tn/wbg6RLMqbzrK7wENrCpoHOZkSG2QHBa5PjMkxLmG
+         rISy9BqNW52wypROShmgHifsHkCAUn+6BxOuQW8GPRVwCQfcGNiVKbyMN0s6vOTQYMps
+         hUX8qe/fKAgAtaaj3FJPBwAe8fr2A69FTnlLbhlr7BMH9ld9JPQlWrPqWaQmOyewHslk
+         6FZs6NfPOxV5HdFHFfZBnImEuVgUS7syqdlddxSKjSN7FGiJJNISPmriCpJ51WzX7rk9
+         ixEQAIfpCvruwK6NAQK+lKwL4AQayO95uGrkqdvN0ZU33s3kXVuk0TJZqbtu6Bp1WeQG
+         b0EA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452762; x=1797057562;
+        d=1e100.net; s=20260707; t=1796452800; x=1797057600;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YqjY7fDxQh3Kxe3LYuDsoOp7PZ7ajiQ6aFWX0HhC+eI=;
-        b=moJqZ3WhKxnKcfVdis6tqn2tEK2tZTR9wV4t35OHDDnvjiqtm+Mzel/phzJahZzgCB
-         FOZTQxkUOMXI2L1fKejXHPnJVIwKkp8nybR3Pc+uZUeNCp53zm71RwVXKjJvgnafGh4m
-         gI/RB5sTmW/D94HFCKGbyGu91PxoxMJ3d3nVmyxBh0hzgwJqxE9jbkaDJwuBE5Jwo5Fo
-         NTCGT2OPquIhmSRJnqpwO2Zd2JONyFaeDEmct7nZtiTaTsoPhGhE5FNpVtXJKvqLVqdj
-         o5jcDeSIiQl4adi7HJWkUMMRK7YYP/4meBw7xKipslOFaKaaYrK2XHtJy4J2Vaz++co/
-         Z18g==
-X-Forwarded-Encrypted: i=1; AL+hErFplxsux3/1pUjugbdKNaN1xxrLNmw2oF9YL+3vG0UPxe3UxJAKYB9caukC14u7aF/nqtb8EM4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFIbfLzHXk8uSwyDKTeBsPpMl2mXHYm4myyk2qJrWY5731As2v
-	tID0fxSsXUyxZQbvMWS6Sagxsjvwlu81xq3EqJV0vXKBiSrVhP0GVbR2
-X-Gm-Gg: AZFdTZd7i1l7Qp8mfn5M5gLnb/TNyv32/9N0wJD7DlyYCYmI4iwTLlf6wWs272ZGtaM
-	zQoAaORpAsyCSM5HKMpEeKtbAD4ExoQx5xRVhSyKznJZM0+YR52wdUgc3wmq+UTj0CgEnNIKD8U
-	IlKGtVbxsR3VMkt58ADEWcIHRyDkv179k0V16tE6XNzXLo+8LozQCu9b+GTFwW0jLHALI6XqRPz
-	wHkzaImWfkkISMJPj8odhrNp1YVg7vyyv5+Prgj1+kxmkPnSd5gC4WNyYNAWq+Y9AgnapUUr5sP
-	HbaSaufMqSUKxaEDUHptJAgbxE80bphTZwn4MRyfgqefKcMmvNIkqw9RZuG5AZpb7f8xuQbPGOk
-	5vnY8qNWgAdnEp5rI/6ndQxK0s0eOOvc25JDmlalAMoyT2AT5XWCfrC5E4t8bs8p4yAUv1BpzVh
-	eRsuBSq+hagq7+udve6ImEi33SiLieLnbTd1hyDwnH9z5DmVJNrJpB36983ri7ehV01eKcQ7vJb
-	HkqraI3BBoU87Bxkk1ilG8mH2HMzWD6Zti0LBD0qxJ7oMQwQxEzQZsZImnc6GNDPLQFWPZ77ec3
-	QgAmAZA7YDo0jlPPtqPSsEaHyqNF10h2HU4Xo9Ha41W3hLCtFYNDYKWFgRGcYdbos/c=
-X-Received: by 2002:a05:7300:2215:b0:381:3a24:1be2 with SMTP id 5a478bee46e88-387520d057dmr6180242eec.13.1796452762292;
-        Fri, 04 Dec 2026 22:39:22 -0800 (PST)
+        bh=va0HghzqExEGgwsPdpUwDHRbyiP/yGEQXHnfuaoiNp4=;
+        b=cG3ZTmdgYEJBpZx8y2u9Yn9wFAbZe9CGn5vx3/PNJUKN0UMa9bT+ekoGmPOKX5+O1k
+         zkRppdLmsr8FLZS5c89O81FRNwR1VnImTWWLFtmzqwffchis5R597vRlKYIC+ztAT93j
+         1GsAi7oJuf/GkWsAxhQm1xpZ3azgkk+SAGhl6Ir6nVJHHr+C6MeO++1ADL8i4w9kj+r1
+         uLySbWLtiZ13YLX+xyBFv9kq7vbzt6r2Mdik5PYkzpt6Ecb7DvjnuPKaYMwDtua/KBMD
+         7PlrfEmubDmUfubLXBaN7sU9LhM2LszpV3GZOvnF5pIiOy0wdmqLDmOMhubP0fQK6qPd
+         HjCQ==
+X-Forwarded-Encrypted: i=1; AL+hErEcRQMjkAiTwR1blGKSjvOAoB8O6YwBwpU1PfZtQyib0gfqYqMxYmn1jB70eNqxm4X8TKLDfaM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8IEgj0Yz97LUtXdTiGJwrzKmxG1XuSw9V1qlhZ00C6MIM8bmDX
+	gbU9eipA/YiDG5MLyqPg46BgJgWnI4Q17TG5dHTVXSMd+J6YFwLLPc4e0NqYiOQm
+X-Gm-Gg: AZFdTZfYYPdoyXzZ71I4jmjWHL9/AxCVmZMfjONR4ayw63TJuGL1cWlkAj/Ii8KAegg
+	XE05tSA3bCHb0C44cOrvoxo/gszyrkeMcdN4/aC7xOgytJdni2hYHNKFjplneeP6UtK6ttUqKnF
+	2FYf2qNyxwVyaMz4IUj4gy4MLBUKPwkeK+kRmxYJGBfmiJ9wnN+nturGBCWs7hVgvLyLQBXw5cx
+	0pRnzcI4Is9Pnki9qzD/MHmPgUAe+0B18ggh+VT/jXRPi2CjtYelXOI4bLzJIwVrKiPpvGFXK13
+	1PSOSd1xaqN5XMGsNYrThnboDPOV8p2ngVTnzuscasPcthDjvLOwMBmu2GnW9jzghVxyq8CIErd
+	AyawPrwXofmSWzXYM0yedLGyLb8wrci0tBlNJbgXMkP2F0Ky6+h4BpvoZrxe1UreuVVsHFTU5Id
+	8J9ki1oPO1+r38ZNPYX655YN6Q9tUQdKw3WeU4V4+FeBWpw3jTY/pvYsrwU5i6szCBiPcpEwmaI
+	asM+fo7jmfZtckR3iLga7NvG1CTPTVeOu1jreMn2hT0JPrcLGMf6sKp3AOaWrpUlcrcguSrCPW4
+	OqLIrBtWH+OvEHm2fB3oqy6WIgdox7KH8sd4l+YIIJHisU2YJbLX69s/eK9WCEcefGRlX1agFWR
+	nPOzbS75Lu0U4
+X-Received: by 2002:a05:7022:ea81:20b0:1b2:4e29:92f4 with SMTP id a92af1059eb24-1b5d72708b5mr3410831c88.39.1796452800454;
+        Fri, 04 Dec 2026 22:40:00 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm16303190eec.19.2026.12.04.22.39.21
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646217esm11927715c88.11.2026.12.04.22.39.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:39:21 -0800 (PST)
+        Fri, 04 Dec 2026 22:40:00 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>
+To: Coly Li <colyli@fygo.io>,
+	Kent Overstreet <kent.overstreet@linux.dev>
 Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org,
-	linux-ide@vger.kernel.org,
+	linux-bcache@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] ata: pata_parport: fix FIFO drain to read 4 bytes at a time
-Date: Fri,  4 Dec 2026 22:39:14 -0800
-Message-Id: <20261205063914.2524991-1-praneethb2002@gmail.com>
+Subject: [PATCH] bcache: hold invalidate_lock while reading the superblock folio
+Date: Fri,  4 Dec 2026 22:39:50 -0800
+Message-Id: <20261205063950.2525443-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -99,29 +100,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pata_parport_drain_fifo() flushes incoming data on the error recovery
-path by calling the protocol driver's read_block() with count = 2. The
-kbic driver requires count to be a multiple of 4. Modes 1 and 5 of
-kbic_read_block() loop count / 4 times. With count = 2 the loops do
-nothing and no data moves. DRQ never clears and the drain loop runs to
-its 64K limit. It reports 65536 bytes drained even though nothing was
-read.
+read_super() reads the superblock folio with mapping_read_folio_gfp()
+without holding the mapping's invalidate_lock. That function documents
+the lock as a caller requirement. The read path allocates the folio using
+the mapping's minimum folio order and the block layer then fills it with
+buffers sized from the device block size. Both values must stay stable
+while the folio is allocated, inserted into the page cache and read.
 
-frpw.c and epat.c are worse. Their mode 5 handlers write to
-buf[count - 4]. With count = 2 that is two bytes before the two-byte
-junk buffer on the stack. Each drain call underwrites the stack below
-that buffer.
+A concurrent BLKBSZSET on the same block device reaches set_blocksize(),
+which under filemap_invalidate_lock() discards the page cache and installs
+a larger block size together with a larger mapping minimum folio order.
+If that runs between the folio allocation and the read on the bcache side,
+the reader keeps an order-0 folio while the block size has grown, buffer
+allocation for the folio fails, and create_empty_buffers() dereferences
+the missing buffer head. Both racing paths require CAP_SYS_ADMIN, so the
+impact is a local privileged kernel crash.
 
-Read 4 bytes per iteration into a u32 and advance count by 4. All
-protocol drivers treat count as a byte count. The value 4 is a valid
-multiple for the byte, 16-bit and 32-bit transfer modes. The drain now
-moves data in every mode and the reported byte count matches what was
-read. In frpw.c and epat.c the write lands inside the 4-byte buffer.
+Take the shared variant of filemap_invalidate_lock() around the superblock
+folio read in read_super(). The page-cache read paths
+(filemap_create_folio, readahead) take it shared as well, so this matches
+them. The lock is dropped right after the read and the folio contents are
+parsed without it. Nothing else is locked on this path, and the lock is
+released long before register_bcache() takes any bcache lock.
 
 This was found by an LLM-based audit that checks code against the rules
 stated in kernel comments.
 
-Fixes: 246a1c4c6b7f ("ata: pata_parport: add driver (PARIDE replacement)")
+Fixes: 39107ccbc696 ("bcache: switch from pages to folios in read_super()")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
@@ -135,42 +140,30 @@ Notes:
     
     Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
     clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
-    reproducer. I do not have this hardware.
+    reproducer. I did not write a reproducer.
+    
+    Other in-kernel readers of block device page cache, for example
+    read_part_sector() in block/partitions, also call read_mapping_folio()
+    without invalidate_lock. This patch only changes bcache.
 
- drivers/ata/pata_parport/pata_parport.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/md/bcache/super.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/ata/pata_parport/pata_parport.c b/drivers/ata/pata_parport/pata_parport.c
-index f0fe921a10b4..b5703f33c66d 100644
---- a/drivers/ata/pata_parport/pata_parport.c
-+++ b/drivers/ata/pata_parport/pata_parport.c
-@@ -300,7 +300,7 @@ static void pata_parport_drain_fifo(struct ata_queued_cmd *qc)
- 	int count;
- 	struct ata_port *ap;
- 	struct pi_adapter *pi;
--	char junk[2];
-+	u32 junk;
+diff --git a/drivers/md/bcache/super.c b/drivers/md/bcache/super.c
+index 97d9adb0bf96..50b36067d639 100644
+--- a/drivers/md/bcache/super.c
++++ b/drivers/md/bcache/super.c
+@@ -171,8 +171,10 @@ static const char *read_super(struct cache_sb *sb, struct block_device *bdev,
+ 	struct folio *folio;
+ 	unsigned int i;
  
- 	/* We only need to flush incoming data when a command was running */
- 	if (qc == NULL || qc->dma_dir == DMA_TO_DEVICE)
-@@ -308,10 +308,14 @@ static void pata_parport_drain_fifo(struct ata_queued_cmd *qc)
- 
- 	ap = qc->ap;
- 	pi = ap->host->private_data;
--	/* Drain up to 64K of data before we give up this recovery method */
-+	/*
-+	 * Drain up to 64K of data before we give up this recovery method.
-+	 * Read 4 bytes at a time: some protocol drivers (kbic) require
-+	 * count to be a multiple of 4.
-+	 */
- 	for (count = 0; (pata_parport_check_status(ap) & ATA_DRQ)
--						&& count < 65536; count += 2) {
--		pi->proto->read_block(pi, junk, 2);
-+						&& count < 65536; count += 4) {
-+		pi->proto->read_block(pi, (char *)&junk, 4);
- 	}
- 
- 	if (count)
++	filemap_invalidate_lock_shared(bdev->bd_mapping);
+ 	folio = mapping_read_folio_gfp(bdev->bd_mapping,
+ 			SB_OFFSET >> PAGE_SHIFT, GFP_KERNEL);
++	filemap_invalidate_unlock_shared(bdev->bd_mapping);
+ 	if (IS_ERR(folio))
+ 		return "IO error";
+ 	s = folio_address(folio) + offset_in_folio(folio, SB_OFFSET);
 
 base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 -- 
