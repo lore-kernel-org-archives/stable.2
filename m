@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453878;
-	b=ZJkIGrLunt9wcQhiJfGI8r203FC93LWvfPncQqdcsYyQkGyeUnE6s5B80BJcf/JCXJFN
-	 98TgO9/vfo5nc085k+OLH6tyxDK3bxcLe3F6HoouhJixBs3O1d7K9zFW6xxFRwQVg1NdY
-	 A6jq+wZfJ4HWshPqft7VNOsYvaxcRjAKIBnOU0IVHmUymcDEaDW2Pt+damPAJpTRsb0Cw
-	 xwvUmqOsjTJl9ByJ2u2OG0+5NZZRuZ4KxtKjN4ySQrJTraBUljGkxZ3Hp8b8Q38NJfNCC
-	 SkJkqwnvyjRd78D50fIfMPyPUb/mJ7wg0xAewFoeihybZErIL2Y3M485sIZkN+/eRuQ==
+	t=1796453880;
+	b=L8xTOxvqTJqJfR++pcsHXB2kgFZ/YqawsbcNpI138008vthviE9zKCfZulgzKJ19QZUV
+	 fNL2WitwQwuQuZCyfPDcvzpOD0o5rSHSNXfeMmuX4cS/ZaHMm72BOuGkQXUqsZY3EcaWC
+	 3Srp1DClfCaZljKTi4jBTKuepHTmRG8UZpn9sd8Ftlj5cpUkKmnZM6PGJF3i9oDsqiyRd
+	 qQ/dgOO16psjYDkv2LIC2VYIoLKWFt/B1PbVitIFDykaaS+T2HFnewnO/9AkYIp8Ai5Wo
+	 5WSt+DZlLwEHL3PgUAjRdWpcZ68wZH4GG+f7b62Yqsun9oO9bMzUoMTqUE5N3wKD0vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453880;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Gw3I+WJNZhiRybg1zOsoOju4tDqwG8IzcGyoqiYUKvY=;
-	b=ASIt5GnLDexSAJDIzganat7/YcfZQy4Pg7WKgVpFH5vTSC9BLW4lNI3KhVk6oAWOd+MB
-	 cv5i/AJtVO/OjByOGvUG/Gs8MqCzUc/hz8y2gY3ubAPVhhn0agp1gOjYHny1O/J06mREr
-	 hF507Q5+8IrG+9apMKGf3ohlXDdd4IHVKbkIIe81HeflqELV64ShxTq90XB0g+d8xb0lY
-	 C3nQe7DBXFCCbEjg9gMP60kA2qlJ3aYg3AoeUwTY2gj00dytRPiJ3LWwISV5gKqA5hXKL
-	 32BeF5I79Le9K4tRquZcQWfXrNPL49llGczDt1VWpdp81kZai3tk9UhhTN+NVc27DDw==
+	bh=vXeaKNkcEoSsD0qtFcdteoFRi33gkPHjqLZgBmQRdHg=;
+	b=BCoEG75aSEjz0dcMFJlh4N7e8sX04hWR85k2QpTMSLmLg3VdAvoXVk1MWPidsh5uVNX2
+	 kz6kmo1cM3fYyFaPobEfxeIALmdPbwoKAX/nTGLimh5gEpO+nIVximR8EjBb8m17nbKmJ
+	 yBqVnJavAqErHAD/N5fmwU7TQHXMUpxmHBrdc3w/xqdsJ5YuXTep7RpIdByi/u/jmldfv
+	 4loI7bGpyYu53aMINJZojyrXb2cqxY5aVP6RssUrpgRC6JlqHlDqvJLlac4Q5ER1Mq4LE
+	 pt07PViQiVS39IbiPYbpmd0EAL/+je/WepHCtpbpjBskZuVA2z9QAsLsa5hpA5OcsGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elWOfG8R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxICVJPX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A48D9606A322;
-	Sat,  5 Dec 2026 06:57:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35A51606A333;
+	Sat,  5 Dec 2026 06:57:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elWOfG8R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4DE21F00936;
-	Sat,  5 Dec 2026 06:57:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxICVJPX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 276E11F00A10;
+	Sat,  5 Dec 2026 06:57:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796453878;
-	bh=Gw3I+WJNZhiRybg1zOsoOju4tDqwG8IzcGyoqiYUKvY=;
+	s=k20260515; t=1796453879;
+	bh=vXeaKNkcEoSsD0qtFcdteoFRi33gkPHjqLZgBmQRdHg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=elWOfG8RKaef1D7rtgEg1qC63XZ9lell2ioq+7Dyc6816AIXWabz0bUhym3xtbdu0
-	 QyG/KG/xmCXVQJZ5nsVrQ06O8jmbG8iF26LAmtywZqhneoge/VnBIbmPl5LAvBLcLr
-	 0Y+DuAEph0/tsuutOJey6QUqkSkJXLf2dQQozYPm969YroNGOXhbxVzUe/mQbqDIgd
-	 VEf0R/B5JVIMb4gsa6FMAqNDtYNisq1PEawRDDjwBYj2FyxVrKcJl3kEvwjWqdIeW1
-	 BshdDWs7hDZzXKlVBXZS9CvJO05e57+i3QH4lr0Gx+4/BEal2VS9m4S5jKWPDX4xUG
-	 6qzZgHwwuBbJQ==
-Subject: Re: [PATCH net v2 1/3] nfc: llcp: fix work and timer teardown order
- in local_cleanup()
+	b=OxICVJPXykAUCvrj+H+aB6kmFii2sBrkujMouXsCdmrT2r+I0ypjW7vfRTIF416J+
+	 FwY/uvMcxJDQ/jHbo3s09YZQVW07T2L+Ze5Z3D3EMxK6eBoi4PCQ4YRgQQZ5ZthI+9
+	 ynIZJukGM24HtR0ekEg/PUoZ+Hp2JgPbYRPL5epl/UYjtGfHXgqrkeluDWRYuKDjV2
+	 lq/04Jfw5usI9J5TeckYqWLD0KFEbepiEUlJjGc8ogCUuFBQehd5NepR5Uw6e4TGDM
+	 UzuiJSEmI0kJbfrqt7dKwwJ4NZ4WVJsyrK7uLfwBYTDcxg6nRgpv1lJgkGhel6KNOf
+	 2v6kBZAZ2uiGg==
+Subject: Re: [PATCH net v2 2/3] nfc: nfcsim: stop link and works before
+ unregistering digital device
 From: netdev-bot+sashiko@kernel.org
 To: luob87709@gmail.com
 Cc: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  pabeni@redhat.com, horms@kernel.org, krzk@kernel.org,
  oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Sat, 05 Dec 2026 06:57:57 +0000
-Message-ID: <179645387747.3146.1099377124080633989@kernel.org>
-In-Reply-To: <20261204060656.503-2-luob87709@gmail.com>
-References: <20261204060656.503-2-luob87709@gmail.com>
-X-sashiko-severity: Low
+Date: Sat, 05 Dec 2026 06:57:58 +0000
+Message-ID: <179645387869.3146.7132650635892113846@kernel.org>
+In-Reply-To: <20261204060656.503-3-luob87709@gmail.com>
+References: <20261204060656.503-3-luob87709@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -65,229 +65,244 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 (1) · Medium: 2 · Low: 0
 
-- [Low] The commit author has no real name.
-- [Low] nfc: llcp: Fixes tag cites c7aa12252f51 instead of d646960f7986
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] Clearing dev->up first in nfcsim_device_free() lets in-flight
+  digital commands be dropped silently, which leaks the caller's…
+- [Medium] nfc: nfcsim: dev->up race before unregister stalls recv_work
+  teardown
 
 Pre-existing issues:
 - [High] This problem wasn't introduced by this patch, but
-  local_cleanup() (net/nfc/llcp_core.c:185) frees local->pending_sdreqs…
-- [High] This problem wasn't introduced by this patch, but the data-
-  exchange completion context is a raw, unreferenced struct…
+  port100_disconnect() (drivers/nfc/port100.c:1615-1634) has the same…
 
 --
 
-nfc: llcp: fix work and timer teardown order in local_cleanup()
+nfc: nfcsim: stop link and works before unregistering digital device
 
-This patch reorders local_cleanup(). rx_work and tx_work are now disabled
-before tx_queue is purged and before link_timer and timeout_work are shut
-down. It also switches to disable_work_sync() and timer_shutdown_sync(), so
-the works and timers cannot be re-queued or re-armed once cleanup has
-started.
+This patch reorders nfcsim_device_free() so that dev->up is cleared,
+link_in is shut down, and send_work/recv_work are disabled before
+nfc_digital_unregister_device() drains the digital command queue. The goal
+is to close a remaining use-after-free where nfcsim_recv_wq() calls
+digital_send_cmd_complete() on a digital_cmd already freed by the drain
+loop.
 
-> Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
-
-[Severity: Low]
-This isn't a bug, but the author name on this commit is only the email
-address:
-
-Author: luob87709@gmail.com <luob87709@gmail.com>
-
-The Signed-off-by uses "Bin Luo (University of Electronic Science and
-Technology of China)" as the name. checkpatch reports this as
-FROM_SIGN_OFF_MISMATCH. If the patch is applied as sent, git history will
-record the email address as the author name.
-
-The other two patches in the series have the same metadata:
-
-  "nfc: nfcsim: stop link and works before unregistering digital device"
-  "nfc: digital: stop works and drain commands before nfc_remove_device()"
-
-Could the git author identity be fixed, or a "From: Bin Luo
-<luob87709@gmail.com>" line be added to the body?
-
-> diff --git a/net/nfc/llcp_core.c b/net/nfc/llcp_core.c
-> index 74bf817007cf2..32530a29fb0cd 100644
-> --- a/net/nfc/llcp_core.c
-> +++ b/net/nfc/llcp_core.c
-> @@ -173,15 +173,15 @@ static struct nfc_llcp_local *nfc_llcp_local_get(struct nfc_llcp_local *local)
->  static void local_cleanup(struct nfc_llcp_local *local)
+> diff --git a/drivers/nfc/nfcsim.c b/drivers/nfc/nfcsim.c
+> index f8e5c4da3b13d..f3ddae6d41823 100644
+> --- a/drivers/nfc/nfcsim.c
+> +++ b/drivers/nfc/nfcsim.c
+> @@ -411,14 +411,14 @@ static struct nfcsim *nfcsim_device_new(struct nfcsim_link *link_in,
+>  
+>  static void nfcsim_device_free(struct nfcsim *dev)
 >  {
->  	nfc_llcp_socket_release(local, false, ENXIO);
-> -	timer_delete_sync(&local->link_timer);
-> +	disable_work_sync(&local->rx_work);
-> +	disable_work_sync(&local->tx_work);
+> -	nfc_digital_unregister_device(dev->nfc_digital_dev);
+> -
+>  	dev->up = false;
 
-[Severity: Low]
-This isn't a bug, but is the first Fixes tag pointing at the right
-commit?
+[Severity: Medium]
 
-c7aa12252f51 ("NFC: Take a reference on the LLCP local pointer when
-creating a socket") did not create this teardown order. It moved the
-existing sequence out of nfc_llcp_unregister_device() and into
-local_release(). The order it moved was already
-del_timer_sync(&local->link_timer), then
-skb_queue_purge(&local->tx_queue), then destroy_workqueue() on tx_wq
-and then on rx_wq.
+If dev->up is cleared this early, can in-flight digital commands get dropped
+without their completion callback being called?
 
-That ordering, and the rx_work -> tx_work -> link_timer dependency
-this patch fixes, go back to d646960f7986 ("NFC: Initial LLCP
-support"). 474fee3db16c later replaced the destroy_workqueue() calls
-with cancel_work_sync() and kept the same order.
+The digital core is still running at this point. ddev->cmd_work,
+cmd_complete_work and poll_work are only disabled later, inside
+nfc_digital_unregister_device().
 
-The patch is Cc: stable, and the stable tooling uses the Fixes tag to
-decide how far back to apply it. Should the first tag be:
+A new command can still be queued during that window. For example, say
+nfcsim_recv_wq() passed the !dev->up check just before teardown and queued
+cmd_complete_work. That work then runs after
+disable_work_sync(&dev->recv_work) returns. Its cmd_cb can queue a DEP
+ACK/RTOX via digital_in_send_cmd(). LLCP tx_work can also call
+nfc_data_exchange()->digital_in_send(). shutting_down is not set yet at this
+point.
 
-Fixes: d646960f7986 ("NFC: Initial LLCP support")
+digital_wq_cmd() then reaches nfcsim_send(), which now sees !dev->up:
 
-The second tag, 40213fa8513c, looks correct for the sdreq_timer and
-sdreq_timeout_work part.
-
-[Severity: High]
-This is a pre-existing issue, but is local protected from driver
-data-exchange callbacks that are still in flight when it gets freed?
-
-nfc_llcp_tx_work() passes the bare local pointer to the driver as the
-callback context and does not take a kref:
-
-net/nfc/llcp_core.c:nfc_llcp_tx_work() {
+drivers/nfc/nfcsim.c:nfcsim_send() {
     ...
-			ret = nfc_data_exchange(local->dev, local->target_idx,
-						skb, nfc_llcp_recv, local);
-    ...
-}
-
-When the exchange completes successfully, nfc_llcp_recv()->__nfc_llcp_recv()
-writes into local:
-
-	local->rx_pending = skb;
-	timer_delete(&local->link_timer);
-	schedule_work(&local->rx_work);
-
-pn533 unregisters the LLCP device before it drains its workqueue and before
-it kills the URBs:
-
-drivers/nfc/pn533/usb.c:pn533_usb_disconnect() {
-    ...
-	pn53x_unregister_nfc(phy->priv);
-	pn53x_common_clean(phy->priv);
-    ...
-	usb_kill_urb(phy->in_urb);
-    ...
-}
-
-The free happens on this path:
-
-  pn53x_unregister_nfc()
-    nfc_unregister_device()
-      nfc_llcp_unregister_device()
-        local_cleanup()
-        nfc_llcp_local_put()
-
-If no socket holds a reference, local_release_work() then runs
-local_cleanup() again and calls kfree(local).
-
-After that, destroy_workqueue(priv->wq) in pn53x_common_clean() can run a
-pending cmd_complete_work. pn533_data_exchange_complete() then calls
-arg->cb(arg->cb_context, skb, 0), where cb_context is the freed local.
-
-On an active LLCP link a DATA_EXCHANGE is almost always in flight, because
-tx_work keeps sending SYMM. Error completions are safe: nfc_llcp_recv()
-returns before touching local when err < 0. A successful response is
-needed, for example a driver unbind or rmmod while the peer is still in the
-field.
-
-The disable_work_sync(&local->rx_work) added here makes schedule_work() a
-no-op while the memory is still valid. It does not stop the stores to
-rx_pending and link_timer after kfree(local).
-
-There is a second case. If the callback lands between kfree_skb(
-local->rx_pending) in the second local_cleanup() and kfree(local), the skb
-leaks.
-
-The "nfc: digital: stop works and drain commands before
-nfc_remove_device()" patch later in this series fixes the ordering only for
-Digital-based drivers. Non-digital drivers like pn533 still have this
-window.
-
->  	skb_queue_purge(&local->tx_queue);
-> -	cancel_work_sync(&local->tx_work);
-> -	cancel_work_sync(&local->rx_work);
-> -	cancel_work_sync(&local->timeout_work);
-> +	timer_shutdown_sync(&local->link_timer);
-> +	disable_work_sync(&local->timeout_work);
->  	kfree_skb(local->rx_pending);
->  	local->rx_pending = NULL;
-> -	timer_delete_sync(&local->sdreq_timer);
-> -	cancel_work_sync(&local->sdreq_timeout_work);
-> +	timer_shutdown_sync(&local->sdreq_timer);
-> +	disable_work_sync(&local->sdreq_timeout_work);
->  	nfc_llcp_free_sdp_tlv_list(&local->pending_sdreqs);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can this free race with a
-concurrent NFC_CMD_LLC_SDREQ request?
-
-local_cleanup() walks pending_sdreqs and frees it with hlist_del() and
-kfree() without holding local->sdreq_lock. nfc_llcp_send_snl_sdreq() adds
-entries to the same list under sdreq_lock:
-
-net/nfc/llcp_commands.c:nfc_llcp_send_snl_sdreq() {
-    ...
-	mutex_lock(&local->sdreq_lock);
-    ...
-		hlist_add_head(&sdreq->node, &local->pending_sdreqs);
-    ...
-}
-
-nfc_genl_llc_sdreq() takes device_lock but only checks dep_link_up. It
-never checks dev->shutting_down:
-
-	device_lock(&dev->dev);
-
-	if (dev->dep_link_up == false) {
-		rc = -ENOLINK;
-		goto exit;
+	if (!dev->up) {
+		NFCSIM_ERR(dev, "Device is down\n");
+		return -ENODEV;
 	}
+    ...
+}
 
-	local = nfc_llcp_find_local(dev);
+The error path in digital_wq_cmd() then frees the cmd without calling
+cmd->cmd_cb:
 
-On the unregister side, nfc_unregister_device() calls
-nfc_unregister_rfkill(), which sets shutting_down and drops device_lock.
-It then reaches local_cleanup() without holding device_lock:
+net/nfc/digital_core.c:digital_wq_cmd() {
+    ...
+	mutex_lock(&ddev->cmd_lock);
+	list_del(&cmd->queue);
+	mutex_unlock(&ddev->cmd_lock);
 
-  nfc_remove_device()
-    nfc_llcp_unregister_device()
-      local_cleanup()
+	kfree_skb(cmd->req);
+	kfree(cmd->mdaa_params);
+	kfree(cmd);
+    ...
+}
 
-So a request can take device_lock after nfc_unregister_rfkill() and call
-nfc_llcp_find_local() before nfc_llcp_remove_local(). It then holds a valid
-local reference while local_cleanup() runs. One interleaving:
+Would this leak the struct digital_data_exch allocated in digital_in_send()?
+It only seems to be freed in digital_in_recv_dep_res().
 
-nfc_llcp_send_snl_sdreq()            local_cleanup()
-  hlist_add_head()
-    N->next = head->first (A)
-                                     nfc_llcp_free_sdp_tlv_list()
-                                       hlist_del(A); kfree(A)
-    head->first = N
+ddev->saved_skb from digital_in_send_dep_req() also doesn't appear to be
+freed, because nfc_digital_free_device() does not release it.
 
-N->next now points at freed memory.
+The upper layer would also never get an -ENODEV completion. That layer is
+nfc_llcp_recv(), or rawsock_data_exchange_complete(), which drops a socket
+reference.
 
-When the netlink caller drops its reference, local_release_work() runs
-local_cleanup() a second time. That walk reaches A, which is a
-use-after-free, and frees it a second time.
+Before this patch, dev->up stayed true until unregister had cancelled
+cmd_work. nfcsim_send() then returned 0, and the command stayed queued until
+the drain loop called cmd_cb(..., ERR_PTR(-ENODEV)).
 
-The timer_shutdown_sync(&local->sdreq_timer) in this patch turns the
-mod_timer() call in that path into a harmless no-op. It does not affect the
-list race. NFC_CMD_LLC_SDREQ is GENL_ADMIN_PERM, so CAP_NET_ADMIN is
-required.
+Does the use-after-free fix need the early dev->up = false? It looks like
+disable_work_sync(&dev->recv_work) before nfc_digital_unregister_device()
+would be enough by itself. The commit message also doesn't mention this side
+effect.
 
-[ ... ]
+The window seems to remain after "nfc: digital: stop works and drain
+commands before nfc_remove_device()" later in the series too. That change
+disables cmd_work inside unregister, which is still after dev->up is
+cleared.
+
+>  
+>  	nfcsim_link_shutdown(dev->link_in);
+>  
+> -	cancel_delayed_work_sync(&dev->send_work);
+> -	cancel_work_sync(&dev->recv_work);
+> +	disable_delayed_work_sync(&dev->send_work);
+> +	disable_work_sync(&dev->recv_work);
+> +
+> +	nfc_digital_unregister_device(dev->nfc_digital_dev);
+
+[Severity: Medium]
+Is dev->up = false actually one-way at this point? dev->up is a plain
+bool that tracks RF state. The digital device stays registered until
+nfc_digital_unregister_device() runs below, so ddev->poll_work and the
+netlink dev_up/start_poll paths are still live.
+
+nfcsim_in_configure_hw(), nfcsim_tg_configure_hw() and
+nfcsim_switch_rf(ddev, true) all set dev->up = true unconditionally:
+
+drivers/nfc/nfcsim.c:nfcsim_in_configure_hw() {
+    ...
+	case NFC_DIGITAL_CONFIG_RF_TECH:
+		dev->up = true;
+		dev->mode = NFCSIM_MODE_INITIATOR;
+		dev->rf_tech = param;
+		break;
+    ...
+}
+
+Say an in-flight nfcsim_recv_wq() is woken by nfcsim_link_shutdown()
+and gets an error skb back. If digital_wq_poll() reconfigures the RF
+tech before the !dev->up check, the worker sees dev->up == true again
+and calls dev->cb().
+
+That callback can move the poll on and send the next frame through
+digital_wq_cmd()->nfcsim_send(). nfcsim_send() also sees dev->up ==
+true and calls schedule_work(&dev->recv_work). This can happen while
+this function is still waiting in
+disable_delayed_work_sync(&dev->send_work).
+
+The newly queued nfcsim_recv_wq() then sleeps in
+nfcsim_link_recv_skb():
+
+	rc = wait_event_interruptible_timeout(link->recv_wait,
+					      link->cond,
+					      msecs_to_jiffies(timeout));
+
+The wait condition only tests link->cond, not link->shutdown. The
+previous pass already reset link->cond = 0 (outside link->lock) after
+nfcsim_link_shutdown() had set it. Nothing wakes the new worker, so
+disable_work_sync(&dev->recv_work) waits for the full receive timeout.
+For an NFC-DEP initiator that can be up to 5049 ms from
+digital_rwt_map[], which stalls module unload.
+
+There is a second variant. If dev->up flips back to true after both
+disable calls but before unregister cancels ddev->cmd_work,
+nfcsim_send() stores the skb in dev->link_out and returns 0. Its
+schedule_work() and schedule_delayed_work() calls silently fail on the
+disabled works.
+
+This doesn't seem to reopen the digital_send_cmd_complete()
+use-after-free, because recv_work is still disabled before the drain
+loop. But the teardown now depends on dev->up staying false while the
+digital core can still set it back to true.
+
+Before this patch, unregister stopped poll_work and cmd_work before
+dev->up was cleared, so this window did not exist. Patch 3/3 doesn't
+touch nfcsim.c, so the window remains at the end of the series.
+
+Would it make sense to use a separate one-way teardown flag that
+nfcsim_send() and nfcsim_recv_wq() check, rather than reusing dev->up?
+Alternatively, the digital side could be quiesced before the link is
+shut down. Should nfcsim_link_recv_skb() also wake on link->shutdown
+so a late worker cannot sleep for the whole timeout?
+
+[Severity: High]
+
+This isn't a bug introduced by this patch, but port100_disconnect() in
+drivers/nfc/port100.c seems to have the same kind of teardown ordering
+problem. It never cancels dev->cmd_complete_work:
+
+drivers/nfc/port100.c:port100_disconnect() {
+    ...
+	nfc_digital_unregister_device(dev->nfc_digital_dev);
+	nfc_digital_free_device(dev->nfc_digital_dev);
+
+	usb_kill_urb(dev->in_urb);
+	usb_kill_urb(dev->out_urb);
+
+	usb_free_urb(dev->in_urb);
+	usb_free_urb(dev->out_urb);
+
+	kfree(dev->cmd);
+    ...
+}
+
+On unbind, usb_unbind_interface() calls usb_disable_interface() before
+->disconnect, because port100 doesn't set soft_unbind. That kills in_urb.
+
+The completion handler, port100_recv_response() or port100_recv_ack(), then
+runs with -ESHUTDOWN or -ENOENT and does:
+
+	schedule_work(&dev->cmd_complete_work);
+
+port100_disconnect() then frees state in three places:
+
+  - the drain loop in nfc_digital_unregister_device() frees every
+    digital_cmd
+  - nfc_digital_free_device() frees ddev
+  - kfree(dev->cmd) frees the port100 command
+
+If port100_wq_cmd_complete() runs after that, port100_send_async_complete()
+reads dev->cmd. By then dev->cmd may already be freed, or it may end up
+freed twice.
+
+It then calls port100_in_comm_rf_complete()->digital_send_cmd_complete().
+Can that write cmd->resp into a digital_cmd that the drain loop already
+freed, and call schedule_work() on a freed ddev->cmd_complete_work?
+
+struct port100 is devm-allocated. If the work is delayed past devm cleanup,
+it would also touch a freed struct port100.
+
+Should port100_disconnect() cancel or disable dev->cmd_complete_work before
+freeing this state?
+
+>  
+>  	nfc_digital_free_device(dev->nfc_digital_dev);
+>
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204060656.503-1-luob87709%40gmail.com
