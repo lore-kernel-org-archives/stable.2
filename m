@@ -1,99 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796472751;
-	b=kSgrIhPrmhdM55MYYWeCWsxLrndIuzIqNg2/VCaMfxkHW1gb6Ts8j0IbYB0Xiez0EUui
-	 ncCFdFXLrq+gcumATVm+ZiV7jbizG75n4QrGOKhscpdZifOInDm9U54GM6hprlD5wSjet
-	 QueznOk1czrAihKG5l1qN6XM+n4Z1lnMQGeJOGHbWAs9uuUvaQSZD7qUxfEB4xQHAA4vO
-	 bt8NI+I4hNp1lkIkH01SjW7vFieYIOlKkPejbSsPbN7oyI7J/ys2IJGxXTE84nRlB/T5d
-	 G5SQAvckfqQkeBXvWpPajYhdFUzGXy8dlqYHXSaw2ITdObwr5XBNfPrfsCBAHDPr3Jw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796472751;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qIJV7qJbvCqJwb1Xx3W+NpN6oK2g7D7lekRl2ko6KuM=;
-	b=triFOGw6O8L7bGUY/VJQWT2OusHIEOrlcO5ZXc30AVrZush05woaZulovd4Q++sEBLAm
-	 myb5tbM5U1oAe0stPBZN11geIEY1vGIAKmpXX4bvxJZFMNsUq8jhm85mULEIlgtv6L7rR
-	 5swHyfjSEbEY6d6dMs8oX7JggH9oNqp1ZFV71FZGWEN2NHpXSPFtB9HhMvJddmWqGIVho
-	 dMGo79O8QyTa03RqY+Nnt4KV5SZ1wqnuea6zoFmNL4MgWNK7Vxyntc+p9juTkdeQBAdll
-	 aw4MNa84DX3nWiVc+XFV0vXnnG+Zoj68f+tV5COJHGuKonCRYWmwhhvT9j3bdlj0lig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=V8rSZx7g;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796473119;
+	b=Uw2EcgztnLw0k3vZsgAWPEyV8xCs0YfXjP+jQUV0t4ZtkUXkjR9FFS7XPMCsJ4fBZdWO
+	 KtxwBTnqXpZjrTd5iskTC75ouwYB7gWqwHC+OVSqHz2MXehkNE5PRZtUIFeF5YQjwyD8N
+	 qnOUMEvgSJQfPNpdwJlkxtuuVBctTdE/No5dH1zzPUjpDS3sFRVKYT+5dh9GuBaRV5LKB
+	 ovZ9+UJXmW6wN34D/VMfA/2pbVElzIjE4fqELi9s6szW/gXw6X1iSynQrvntG5dStPC+0
+	 YJ0IXrFFAh5sQoZZmZDBC/TvJJBdvnX9g56gBebp/+5pg+zEvlJe2pj+KFfIJWg5FTw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796473119;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=p9LH+3W0fXxAN2Y+2b0H6cznb0dMGmYx3yFn/6BhM6U=;
+	b=iA63ZvLi4kVySdMq0jOghvJC++H54Q1JHfKATaC49Y8qy0i/mDheD6N4HrqyCoGgnfYV
+	 cNdxvtrzeXQfQvTBh/oBMrSQ3Qd8udUFqQSdcv1Qky8KYZT3EtUM68Xo6zogXrQ43jS/n
+	 Zza0DIJiHA/D8QOi7NrP8mAAK2Q6arSkBzoxySRAx0EDIsU1IwLccHZgUnKE21lPRZCi6
+	 VWB6yCz0l4FT7U6Vvct/ZQOsO5mFfpHem7O0AXGcZFbeIDI1NHi/Pqobaa+0OissmtI5k
+	 LGddQa3azNll4wSScrb2sz8dyTLnEZWkIhieYfURT82HPfUcOwNc4rG8gUPElQivrow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/FsnxKj";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B81C3606A699;
+	Sat,  5 Dec 2026 12:18:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/FsnxKj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796473119;
+	b=Yo0dw9/Q+yN07qICzdcfqk0h72y6h/mYH1gu3k5eGudyW+NpsgrbsK3FOWnTnzmGT00h
+	 A8YXBjCatRa3f3e5xPKri7Zt90lRLBNe4Axrh5BJ6NUSGKUvYLv85e7r+oFDaiJiB/YxG
+	 67AwTHHhyJnlcTqwyIWDiFl8eSlVR4y4zkNUNcnvQZKaK7I7iV2S0hOCLU47xqroMOY/6
+	 Dnkp2fYWFw2BEwlApfB4QGJ5s0ImXBOCPiAKy8DgtcPC7Qjp0+jL2AM1qcP6Fq0rHsrx0
+	 hflyPHKz+0HPyBDtKltt1qqoylv8yI6+GH42tkph0Rvz00oDLSUdQ9EVMl19gmYhiIg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796473119;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=p9LH+3W0fXxAN2Y+2b0H6cznb0dMGmYx3yFn/6BhM6U=;
+	b=UJsGpqwmwTHtkkgjCh9bFLm9JDwtaE3cqKZjU4klhKvbmRuF7xYk6FBRLSvYrUgUV4cf
+	 NKvMF3BwHtEN9sAYEUJJhX0S9sEkVooKYPjTHmw8tTbMqnq4dcWeRpNF2acNVM6VeXhko
+	 By20JGZHFFu68/UmUYygJGC1p9s3z/uW7NfUZ3jZ6Mb8an5s/AQJqWeWK34rnicth8Uhy
+	 2x8c+Jz6CuGtyUchWFka/w2/H/zzbQPBym26w65qpcxaaqEI6/CySLaadmCgWaBYh6g9Q
+	 duoiVtJytFaUh8WRmN3p90kgPM/jGNKlawLzKbQ/S2LrWZh/4j3w+RuXDC+qzPqpCaw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4809606A339
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 12:12:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4809606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=V8rSZx7g
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so1264803a91.1
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 04:12:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796472750; x=1797077550; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qIJV7qJbvCqJwb1Xx3W+NpN6oK2g7D7lekRl2ko6KuM=;
-        b=V8rSZx7gMYbI12CEeNZk19KxH7t+uBRrXNfDt7+ey/LO7N7f6Uaqge+INOCCstLkDB
-         oa9AHk8/vCpxnrLCT++GhenG1cjSDhOrNze6VgqIwXYrTrJqO9RXixsyaXL8L0vjM/W9
-         mO8MYdBDoudaE8pRGuv55Q9H0Dsmmmjtn87L1nsRs9W5bkEGVTyrq1KLBJpLpN3tPi9m
-         THKrR2O3qn+YjJSNaGn86vfAcb/lnXF2czsVWux8qzFqMWWbCN8TVn5L2tuguBZ6bbKw
-         X6pOtXE6vdxihdcSKKKJURLs8xsWdTHCeehHaxEqppmpRhFbt0ZVsGztrEiomOSX4DmZ
-         hikQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796472750; x=1797077550;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qIJV7qJbvCqJwb1Xx3W+NpN6oK2g7D7lekRl2ko6KuM=;
-        b=T0Ryzqd32ns6t1AqINW/sMoJhfIc6pTy8pqC/IOPSMoBpfGcKAgyxfHhbWvZweOti9
-         wJhZ6b8TJ52xnhxkf4GHwqtZVg1p4G8EfBBXi4PRwM8e99N+NI8B2tvb9cucQMPXN2kt
-         raxb8nZEjTfSroqHoi+/5GKaUysM3WNq8tfil3+y4nkUsoq4QemoC8bLMUk3hN5PumMb
-         gFhlPHO+1uWQnAtMmLHfuL1S8XueHN/xdelB9gVov7nc9XmIr/Xt6Pe1smZ+XAnNgXNg
-         Lq3fRngO9FwRLPodcztwQ3oK8B8bjvXB0LibEWIHyEIlH2dwTSsZkkygEAXniMQyuwIl
-         YvVg==
-X-Forwarded-Encrypted: i=1; AL+hErHwVmB30uqwz10ARq+F/EO08VLVqbhZ1+GXIV45Qrzg0fJpV8aB1lcwacm9ptkDIVQN33YnrEQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwZdSDH9AA8MGYLJtBqeQ47jA8Rad9rnkJ35ojMdpsbK4a1U+K
-	jP6x39es1iYqcbDkNkUOEbATXUI14U2pTGTNZpv48zNnp3PJcZjLhr0w536xpVR+72E=
-X-Gm-Gg: AZFdTZeDVIpSknjUFP+7dSbgVZU0MfyMZEizQMXFNbxT59PpEE42MG9nw+XnjWZDxY9
-	7rXAoUc2Fbi8dzuEJKdXjtYPHB3K+uGDHtesTsrYSJ2UKtsb3GH4osGNNy4mexS9bs8tz/o8+W8
-	5eCc1Mxeh2+33C96WAzqbc0aOMNFY8hwGh8JZWsW5FM7qK1tZ/n7pm7oPCM5ZBJLN0BRDSaiokx
-	FC35o9igxdBz5c+4aT3USB8WTs0S/UyNpy6crvXedOCjCckw/UZ4aeIohKpFkDP/IKSqKI13MBm
-	vdxVrCNYoYkg8IjYwu0fSaL9M1GT8RgLvEgx0ubavD2m1tHj4OaOpLLrE8VlwMY4axFLDTa7Q82
-	syBeFXc+HpuuUKkPco1j6K5r486Z4atRN2LJtqZRQUT0IRiJG9eZI+Qf0uYGawO8b8oqxN98jc9
-	RpZPkGQ/FMb9j0s12UcKN5LvBEU9655kAsjKr25PUExX4AYJdUWkEF5qoEoHCc5auUNJoIqqlTG
-	L4rFAUmGRSued3zePQRSDXWpXXt0dexZPdExjMC690c/j6X6G/YfzHZgwaTQBN2p6BlA8bARqwt
-	/ido00fm+HiqUUAuVrUPz4M2cbXxj9GSs+6+P+QVfeuH7C/OeCrcJ5EdgErmmvgEGx2hd3KSrav
-	1
-X-Received: by 2002:a17:90b:2cd0:b0:3b3:cfc5:60b3 with SMTP id 98e67ed59e1d1-3b5e06bff17mr4879697a91.63.1796472749852;
-        Sat, 05 Dec 2026 04:12:29 -0800 (PST)
-Received: from G6L4RL2QG9 ([2409:8a00:1832:6900:bdaf:c63b:725e:ac60])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce123461206sm2856847a12.2.2026.12.05.04.12.25
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 05 Dec 2026 04:12:29 -0800 (PST)
-From: Muchun Song <songmuchun@bytedance.com>
-To: Oscar Salvador <osalvador@suse.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Miaohe Lin <linmiaohe@huawei.com>,
-	Mike Rapoport <rppt@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	David Hildenbrand <david@kernel.org>,
-	Naoya Horiguchi <nao.horiguchi@gmail.com>,
-	Joao Martins <joao.m.martins@oracle.com>,
-	linux-mm@kvack.org,
-	stable@vger.kernel.org,
-	Muchun Song <songmuchun@bytedance.com>
-Subject: [PATCH v3] mm/memory-failure: fix races when handling free HugeTLB folios
-Date: Sat,  5 Dec 2026 20:12:05 +0800
-Message-ID: <20261205121205.83068-1-songmuchun@bytedance.com>
-X-Mailer: git-send-email 2.54.0
+	by smtp.kernel.org (Postfix) with ESMTPS id A2DBF1F00A15;
+	Sat,  5 Dec 2026 12:18:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796473119;
+	bh=p9LH+3W0fXxAN2Y+2b0H6cznb0dMGmYx3yFn/6BhM6U=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=O/FsnxKjO30lf9xkZ9DGgmmFQHT5Zf50Rl2IwswdiTALdvNrMzb7FvixQMbCc0TRN
+	 zIuxJkkY2xkxfcwneJNa3aFiE4QDZ6ySxfsNsDcT2nL6RD8P+03vNbhTEk+edR+6gY
+	 /CNcrbDHJNHF8z7Bh76qzFdyK3eDVTzYsSO7NPSwRuopn38eAJGfH2TTlmeRyNW7Ry
+	 dDPyxobj8kunsWP9eiBQpHXGtSJLeWm/sRgYSpGhUjsInQ9veqt+WTzcED8LgvvHty
+	 Hvd+GUCGitK60B12RKbwA6LyYb/BjFRhBJ12K3xaBHHUcS526iB8w2X+5WzHv0oAKC
+	 zr6JJAYsCdJ3w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 06F3550304;
+	Sat,  5 Dec 2026 12:18:38 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 12:18:38 +0000
+Subject: [PATCH] media: verisilicon: av1: Set the monochrome flag
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,201 +82,74 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-av1-mono-flag-v1-1-ed0773444996@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrB1wUhHqVYqLiU50ik1KoiKId
+ 2+qy7f4/4AkUSVBWxwQZdOkwWdQWUA/sR8FdcgGU5mG6FEhb4Sf4AO6mUccGlez4achK5CbbxS
+ n+/V7dbfTat/SL/8JnOcPIrsDJnEAAAA=
+X-Change-ID: 20261130-av1-mono-flag-d6f4a2a921be
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796473117; l=1823;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=wj/7MSvRbzYkJrdWXXBqtN55zELqMyGMhpXbxaybvD0=;
+ b=L5pZRfq7gjkPdTr1vTwF/N2jIlTTzQQh/DOEDgh6goxEMFQhVavnOK5UNdEtO2oF/Q1/5wyDZ
+ gbYNVOY3fE+AmE3OTBn0e/Cr4pKgFCB5berRb/cffAQ3NwebuRVCRm0
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-try_memory_failure_hugetlb() does not hold a folio reference when
-get_huge_page_for_hwpoison() returns MF_HUGETLB_FREED, but it still
-locks the folio and may clear its HugeTLB HWPoison state after dropping
-hugetlb_lock.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-A concurrent pool shrink can dissolve and free the folio during this
-window. Locking it can race with the page allocator's free checks and
-cause a bad-page report and a leak, or modify a page that has already
-been freed or reused.
+The decoder's monochrome flag is always cleared, so a 4:0:0 stream is
+parsed as 4:2:0 and decodes to garbage. Set it from the sequence header.
 
-CPU 0                           CPU 1
-try_memory_failure_hugetlb()
-  get_huge_page_for_hwpoison()
-    spin_unlock_irq(&hugetlb_lock)
-    return MF_HUGETLB_FREED
-  folio = page_folio(p)
-                                remove_hugetlb_folio()
-                                __update_and_free_hugetlb_folio()
-                                  folio_clear_hugetlb_hwpoison()
-  folio_lock(folio)
-                                  free_frozen_pages()
-                                    __free_pages_prepare()
-                                      free_page_is_bad()
-                                        /* PG_locked is set. */
-                                        bad_page()
-
-Cleanup can also interpret reused tail-page metadata as raw_hwp_page
-entries. Resolving page_folio() again does not ensure that it identifies
-the folio originally marked HWPoison.
-
-CPU 0                           CPU 1
-try_memory_failure_hugetlb()
-  get_huge_page_for_hwpoison()
-    spin_unlock_irq(&hugetlb_lock)
-    return MF_HUGETLB_FREED
-  folio = page_folio(p)
-                                remove_hugetlb_folio()
-                                __update_and_free_hugetlb_folio()
-                                  hugetlb_vmemmap_restore_folio()
-                                  __folio_clear_hugetlb()
-                                  folio_clear_hugetlb_hwpoison()
-                                  free_frozen_pages()
-                                /* Tail private is reused. */
-  folio_lock(folio)
-  if (hwpoison_filter(p))
-    folio_clear_hugetlb_hwpoison()
-      folio_free_raw_hwp(..., true)
-        __folio_free_raw_hwp()
-          /* Reads and clears reused private. */
-          llist_del_all(raw_hwp_list_head(folio))
-
-Batched vmemmap restoration exposes another race in the same window:
-HPG_vmemmap_optimized is cleared before the final TLB flush. Cleanup can
-then write HWPoison to a raw tail page through a stale shared mapping,
-corrupting metadata shared by other HugeTLB folios.
-
-CPU 0                           CPU 1
-try_memory_failure_hugetlb()
-  get_huge_page_for_hwpoison()
-    hugetlb_update_hwpoison()
-    spin_unlock_irq(&hugetlb_lock)
-    return MF_HUGETLB_FREED
-  folio = page_folio(p)
-                                remove_hugetlb_folio()
-                                hugetlb_vmemmap_restore_folios()
-                                  __hugetlb_vmemmap_restore_folio()
-                                    /* Restore without a TLB flush. */
-                                    folio_clear_hugetlb_vmemmap_optimized()
-  folio_lock(folio)
-  if (hwpoison_filter(p))
-    folio_clear_hugetlb_hwpoison()
-      folio_test_hugetlb_vmemmap_optimized() -> false
-      folio_free_raw_hwp(..., true)
-        __folio_free_raw_hwp()
-          /* May use a stale shared TLB mapping. */
-          SetPageHWPoison(raw tail)
-                                  flush_tlb_all()
-
-Perform free-folio filtering and HWPoison cleanup in the same
-hugetlb_lock critical section that identifies and marks the folio.
-This prevents concurrent dissolution and vmemmap restoration during
-cleanup.
-
-Only lock in-use folios, whose lifetime is pinned by a reference.
-
-Fixes: 8c6c2ecb4466 ("HWPOSION, hugetlb: recover from free hugepage error when !MF_COUNT_INCREASED")
-Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism of raw error pages")
-Fixes: c24f188b2289 ("hugetlb: batch TLB flushes when restoring vmemmap")
+Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
 Cc: stable@vger.kernel.org
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-v3:
-- Handle free-folio filtering and HWPoison cleanup under hugetlb_lock,
-  and avoid folio_lock() on unreferenced folios
-- Drop the vmemmap_remap_rwsem changes from v2, as hugetlb_lock now
-  keeps remove_hugetlb_folio() out of the cleanup window
+Tested on an Orange Pi 5 (RK3588S) with fluster av1-1-b8-24-monochrome
+and av1-1-b10-24-monochrome: luma is bit-exact (was wrong). The chroma
+planes of NV12/P010 are not written; a GREY format follows separately.
 
-v2: https://lore.kernel.org/20261205013246.18791-1-songmuchun@bytedance.com/
-- Take vmemmap_remap_rwsem for write in try_memory_failure_hugetlb()
-  instead of folio_clear_hugetlb_hwpoison() to avoid sleeping in atomic
-  context and recursive locking on the free path (reported by sashiko-bot)
-- Skip taking vmemmap_remap_rwsem in hugetlb_vmemmap_restore_folios()
-  when the folio list is empty (suggested by sashiko-bot)
-
-v1: https://lore.kernel.org/20261204122056.85384-1-songmuchun@bytedance.com/
+Developed with Claude (Anthropic), which wrote the code and the commit
+messages. I reviewed every change.
 ---
- mm/memory-failure.c | 46 +++++++++++++++++++++++++++------------------
- 1 file changed, 28 insertions(+), 18 deletions(-)
+ drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/mm/memory-failure.c b/mm/memory-failure.c
-index 227148d116dd..bc38993bd0d6 100644
---- a/mm/memory-failure.c
-+++ b/mm/memory-failure.c
-@@ -1958,6 +1958,7 @@ static unsigned long __folio_free_raw_hwp(struct folio *folio, bool move_flag)
- #define	MF_HUGETLB_FOLIO_PRE_POISONED	3	/* folio already poisoned */
- #define	MF_HUGETLB_PAGE_PRE_POISONED	4	/* exact page already poisoned */
- #define	MF_HUGETLB_RETRY		5	/* hugepage is busy, retry */
-+#define	MF_HUGETLB_FILTERED		6	/* rejected by hwpoison filter */
- /*
-  * Set hugetlb folio as hwpoisoned, update folio private raw hwpoison list
-  * to keep track of the poisoned pages.
-@@ -2069,6 +2070,17 @@ static int get_huge_page_for_hwpoison(unsigned long pfn, int flags,
- 		goto out_unlock;
- 	}
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+index f143df99cdb5..6c8c3f7de2dc 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+@@ -1259,7 +1259,8 @@ static void rockchip_vpu981_av1_dec_set_parameters(struct hantro_ctx *ctx)
+ 		hantro_reg_write(vpu, &av1_force_interger_mv,
+ 				 !!(ctrls->frame->flags & V4L2_AV1_FRAME_FLAG_FORCE_INTEGER_MV));
  
-+	/*
-+	 * Free folios have no reference pinning them. Filter and clear their
-+	 * HWPoison state under hugetlb_lock to prevent concurrent dissolution
-+	 * and reuse.
-+	 */
-+	if (ret == MF_HUGETLB_FREED && hwpoison_filter(page)) {
-+		folio_clear_hugetlb_hwpoison(folio);
-+		ret = MF_HUGETLB_FILTERED;
-+		goto out_unlock;
-+	}
-+
- 	/*
- 	 * Clearing hugetlb_migratable for hwpoisoned hugepages to prevent them
- 	 * from being migrated by memory hotremove.
-@@ -2129,8 +2141,22 @@ static int try_memory_failure_hugetlb(unsigned long pfn, int flags)
- 		else
- 			action_result(pfn, MF_MSG_HUGE, MF_FAILED);
- 		return rv;
-+	case MF_HUGETLB_FILTERED:
-+		return -EOPNOTSUPP;
-+	case MF_HUGETLB_FREED:
-+		/*
-+		 * PageHWPoison prevents allocation or demotion from the HugeTLB
-+		 * pool. The folio cannot be locked without a reference.
-+		 */
-+		if (__page_handle_poison(p) > 0) {
-+			page_ref_inc(p);
-+			res = MF_RECOVERED;
-+		} else {
-+			res = MF_FAILED;
-+		}
-+		return action_result(pfn, MF_MSG_FREE_HUGE, res);
- 	default:
--		WARN_ON((res != MF_HUGETLB_FREED) && (res != MF_HUGETLB_IN_USED));
-+		WARN_ON(res != MF_HUGETLB_IN_USED);
- 		break;
- 	}
- 
-@@ -2142,26 +2168,10 @@ static int try_memory_failure_hugetlb(unsigned long pfn, int flags)
- 		if (migratable_cleared)
- 			folio_set_hugetlb_migratable(folio);
- 		folio_unlock(folio);
--		if (res == MF_HUGETLB_IN_USED)
--			folio_put(folio);
-+		folio_put(folio);
- 		return -EOPNOTSUPP;
- 	}
- 
--	/*
--	 * Handling free hugepage.  The possible race with hugepage allocation
--	 * or demotion can be prevented by PageHWPoison flag.
--	 */
--	if (res == MF_HUGETLB_FREED) {
--		folio_unlock(folio);
--		if (__page_handle_poison(p) > 0) {
--			page_ref_inc(p);
--			res = MF_RECOVERED;
--		} else {
--			res = MF_FAILED;
--		}
--		return action_result(pfn, MF_MSG_FREE_HUGE, res);
--	}
--
- 	page_flags = folio->flags.f;
- 
- 	if (!hwpoison_user_mappings(folio, p, pfn, flags)) {
+-	hantro_reg_write(vpu, &av1_blackwhite_e, 0);
++	hantro_reg_write(vpu, &av1_blackwhite_e,
++			 !!(ctrls->sequence->flags & V4L2_AV1_SEQUENCE_FLAG_MONO_CHROME));
+ 	hantro_reg_write(vpu, &av1_delta_q_res_log, ctrls->frame->quantization.delta_q_res);
+ 	hantro_reg_write(vpu, &av1_delta_q_present,
+ 			 !!(ctrls->frame->quantization.flags
 
-base-commit: d0d65ff2e433e741c23715e8359c4a248d432179
--- 
-2.54.0
+---
+base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
+change-id: 20261130-av1-mono-flag-d6f4a2a921be
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
 
