@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796467305;
-	b=188lbtUltvREP0DrN8FScOp0nXNXXc2S98LKF+pMD0z8i3Qpxlq5yrYY3KJDrwzblb5I
-	 HAeHSuRyZ97YvmcHIx1Broe5hJH9PjfEGAPQ/AiF8XGvsUpI8qZ6gZVxMT7YddsJl3vP0
-	 VAbQOgJT3+/y6VytXNHnxrw5d28FH7yD0DOW7Y/2ElFUcXu3FUQib57zBvFN9UVBHacdm
-	 jkEVE9GB1Db5bWaswMq5ZkwMA6s6PYIUi96QARDX1NhrWqjEcof8vVS5UfqVqzEIDDAJ9
-	 HORKpjtOHUjtl83rVgBet660blqTDABfI+fYPhK+nODGKyPHbZCRXr/PCIOv7iD3ajQ==
+	t=1796467310;
+	b=bi3lVf01F2JQ8PlFP0YrITGHVlkMWA4uhJ680iTiM9UQzBYhBD4BVzuUieFxFk31l80l
+	 nJeX+DXW0J7XbFqvc1go3uXWOFgfHRCXokZ0fiEGC+w3JS75K+cFyWBXPFu6X1YhAr+Oz
+	 Ek37ll7YLSoDHwv2OLg7UgukqhkOP71UBqNvJdFVE/0QrAgOJNmrCQ7R2FtRcB8Cq+jk2
+	 0Uv3AER0usOv4omRZopmmp73BGx5T45+TV6AOyGpZtVRbgAGRX0XWDw0Er8oc4Ce106wc
+	 MKKQzIxjUBxJ7Oh2mPmtp0abbEWOUFWqUXudhDvEik+mrN3lb4i24kiqdK9milJcCEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796467305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796467310;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-SA-Exim-Connect-IP:
 	 X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
 	bh=pZGgMVnIJ+Pgh4zV9SZpRnoecgGOzFOQCCbTB+aHhco=;
-	b=JiVHjtMcsIJuJcW/hA1uxp3+qaYiMI9GmDb2oKsI051obcdtk8CAKJSfl8c2LAxieNk5
-	 0mJiOw3CMYYidqXRuZHCubOjehMvl88wXlyuZ3Kpxii9y2jOenSkTkJ0pjcsR0+mvl5aX
-	 cBxJ7Iv8cprE1ITX/H3ygeuJl49hBbobbEe2BgO2Na+QwtGFZbfy6w5R7jVMJbAvd+IDP
-	 zyvK4pLWOi4s6NHV8E7ThwPYYa1xPy+jISjLdNiS+p+dgppT29VzhYnRSd8fuOh418+5s
-	 zoG+g1AYBDYkRY3cz/up7Hg8cnixvR+qm6KsUnAuNAF12bp+oE80anEj12SY+D+xHRA==
+	b=py2iZwKe3oD+cRlfb45R0aKIZQ5syRGCkYhblrkrO268boqlOadAUdA6bMCTMka8xmh6
+	 HP6mcP/mvEJ+t2roBgDuJRRA7sgOT1aQbV2VAP0/BgUAIjKC2iBqLVOMhh0SBojlb9aOG
+	 /Kn610VbI1InY6d3frCJ7VV7hMWjnOVwMKUxnjQkvBocGbfm9i614xVDplkN2r7cl/srU
+	 OtMs56W/zpbbi0Hs6t8KryX5dI/SH3+tV1NBUVFx61651ZdDwwjtIJvFUsYQPA/naXiWL
+	 5+36D9r2iOgI+nWKIG0xTBlPbBV2l+PwA2/Sd3nz1tfhwqfchuiiAcL7oNV+JrCnbFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzbNRJvx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Yb5Q/6li";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11AB7606A682;
-	Sat,  5 Dec 2026 10:41:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81512606A332;
+	Sat,  5 Dec 2026 10:41:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzbNRJvx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0F381F00A12;
-	Sat,  5 Dec 2026 10:41:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yb5Q/6li
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E1CF1F00936;
+	Sat,  5 Dec 2026 10:41:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796467304;
+	s=k20260515; t=1796467310;
 	bh=pZGgMVnIJ+Pgh4zV9SZpRnoecgGOzFOQCCbTB+aHhco=;
 	h=From:To:Cc:Subject:Date;
-	b=YzbNRJvxPBA47cDI0wQ2yfCMalzSi3RDwgUbuQP+eQdeww8TlFLBXbPybufj6GIF3
-	 HDSsF1S+m2cqBV6Q1ztgC3me16IqtcYjYgLroPZm58oF+HwHs8au38SjB94Xknu2k6
-	 dDIfng5o+DR9pk9NbVLaCkObHiCNOPAlumUacjRgAOEKoc8oML48c8KcIqaJDi4JUl
-	 E5bLCSWHhzsNmbG17YE5V9SaWUvvm5+WlwYIZcyXjY5vljBbJHdB5KMOZmoYv/uhRj
-	 bEFKy1FGNJBqn0IHVF0K/Syo1w1QcA9qVVglyjARqsRhdZlwUELWcjbq63z8ZU2Bjc
-	 Pv+fAbc8IE+dw==
+	b=Yb5Q/6liH+vuKucS2e8J1iI22MmOxFoHwhlEP6qwIdiErKMApV/VtnCsAUFkIKmTC
+	 QsfVeNX1EMksyVsF5V3CQ7KiIjZ3DLmkvXX9Tz7VaqIQi663ko/neOyRLb/fvnVehs
+	 t5PieHaZdkUVPeUJc/5Bn5iLwI+IXWuohccXn898dZgemiwCdJPHaAn4Y9OMYGI4Yf
+	 R4gNrLpCahd445Vln8RIn12m8+pMmbLejyDeMpgS73W7LM+8RFZWfN/j6H6BknU8Ak
+	 RhYyCC7c9/+rXceocf5HQFQHKXAKW+kIKI3oNqVHvpmwM7yEBpNCoxGVD41WGulYol
+	 13QZy4dXeO2TA==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xZnD5-00000007UWT-1AI2;
-	Sat, 05 Dec 2026 10:41:43 +0000
+	id 1xZnDA-00000007UZr-21dX;
+	Sat, 05 Dec 2026 10:41:48 +0000
 From: Marc Zyngier <maz@kernel.org>
 To: kvmarm@lists.linux.dev,
 	kvm@vger.kernel.org,
@@ -58,9 +58,9 @@ Cc: Steffen Eiden <seiden@linux.ibm.com>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Paolo Bonzini <pbonzini@redhat.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 6.6.y 0/5] KVM/arm64 stable fixes
-Date: Sat,  5 Dec 2026 10:41:33 +0000
-Message-ID: <20261205104138.1432063-1-maz@kernel.org>
+Subject: [PATCH 6.1.y 0/5] KVM/arm64 stable fixes
+Date: Sat,  5 Dec 2026 10:41:39 +0000
+Message-ID: <20261205104145.1432112-1-maz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
