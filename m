@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796505104;
-	b=JZ+5Yh6qjim2TfQtZqide68ZPSVTJgFDL9PpMTsMihWtABHmg+qFoK0cgpoIgXlKLMkC
-	 1E7PEoH5MhoB5UVt0sAXVAU+U7Ojy74KG3v0XvDJIeaDORl0WwZ2uV4oy8tdDjPf46r1Q
-	 HvET884hOGD/22RtUKOCsiF0uU5cbgv0wFE3McxQUidrjLDWMVjypuuTd4wc7sPk1hl1B
-	 W53qW/Mhp1wBf1RtRCmbeCT+AkItR6l7gb0sxDBnJHLSJNIm+/70zPx1U9PSfbanSRPpx
-	 294lhSZdkYrONdPJAE+uGzUMoHZQpic/hsUTW+11L9dGkFZHC8w+M2HbaBfAMRPozxg==
+	t=1796505750;
+	b=oQVK6OYGQ09vN3JS1D8ClR1WeX4ouUuAzfM12P4NYx8VKnhzkJny+XsexT+XDEUxXIjF
+	 g8bdR85+ypHpMYi4Ft/Zq0wBQahecrUhqu0kZO687MBhzOmJuqGLxytpaVHo2M9hHt2R1
+	 sT1leyFOxruQ+7RMw46uCiyjAFvRoroTYTgii1FhaayP5Epm9GQ/3QW4SJFLqvJeQPUg3
+	 4HqqFs3I1qyySr3siMZ3lBbWdfkA3ZPfNipboD0VjnvxF4gMt80OYoaJQp+nQx7xd0P1C
+	 2NjeI9FPrrfmOpDw4fauA7dWC6yFhpitwPoHRtXrmeMcd9XK/iSj+dGXs4MbzLNhJRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796505104;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=6M8lK/IsM5BwA2MOinEoQfsdnKJfdN741tqfS8cFsMU=;
-	b=2Mwftf6KkgO8EOgCCiTe7ZnY8lMNtDoXNWvpNZSZk5tGQF6lhY3PevY1ee+0W0PbwEdp
-	 e9MuKHk16y38W14ALSWugDxq9DYWJTsWBphztWW5eU472efmi7xYolo104cTAiQc108m5
-	 XTVy4WYGrk9eyVQxdohm4pihwArjTSpbIAUeMx3UHyhuJi/w/f5MJtcvy26Ev5jsRr69n
-	 px4JSiPqxuNmm1QfxvpGecp2fJOfFtRyFcxRIYu6XplnzrruMRj8S7ncbNwu8lSjDUVt+
-	 lF76XVKdudNFmXPhVhxJoj54Ub6BSqJ12kk5s/IrxWyVDm9DJy6l7y+1ftNG8SQi7kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796505750;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=MrI36Ddkg+pnCfg6rbzMlpc0MjoN/9tQ/P2Z8hQJ/sw=;
+	b=ZrIoulIB0NpzNrHQnysq8o7LoDdTzVGZJ2ufpwN4lgMxMccRRK9VyZKc/j9b4uP6nPHu
+	 NtWU4/52uNOf0mhAVxU+CCVNtq9is2tflBtuKy082S+mHkUHtW1rFWCieg2ifENUfpXA4
+	 xrzdt8fKgBpiUwXyKCQiqY11pVd90xvFN3XsSRQLTK24A3L3M2Q9sb7U9Uj6GbOKjAyO9
+	 q4kPIBZnuvUTt7u6dgcY1nIuEthcJX2RwpdB5GLnNZ6uR8fNvXjn3De+Dhvg9LfcM7sF8
+	 P3VtYBTFxx0RvYif/VBXTB0HKxbZN+lEBxtfoWjPWFYV6spr+WeM+FrpMJHF20RW0Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n7nrQqZL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j8kjBHf0;
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72356606A32F
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 21:11:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F275606A322
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 21:22:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F275606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n7nrQqZL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FFDE1F00A17
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 21:11:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796505104;
-	bh=6M8lK/IsM5BwA2MOinEoQfsdnKJfdN741tqfS8cFsMU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=n7nrQqZL9lw5Opyx7/kAmOOgBM4r5NL+FjnHu/3lPJSOzGgVFKvx7prskRMrXckpB
-	 qb5qHVgoS4ww8vQjhBh9wJ45ztMsSN3Dt/IzOnKGZuYz6S+l/jBRxd8phsP9vkSfCP
-	 xEX0aoQvQsvGUrKfd/iF6ojEOOfJyfWmR5VNg7k4dGWNFVSzJU4ycJzzwet2UGqkzX
-	 OLU8KTrOSxompgdJagwPUGGx1K5DlTAya7BpFwJJRiXn2xp3fozH+IwptTiVcBCFxG
-	 BDcT2t6YdWPjJwaZYXK4vhFJv8hPK5Q+gSDVMV2Tg2viWl1FkG7UCfMybVTcvz+D8Q
-	 ba4pTuzDCKM7w==
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3b0081e51c5so14317041fa.0
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 13:11:44 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGBh2MiPTNx9XpxleG94WpU3N56zONj84sR+8ep2dzQGQFK9JbKA6RFDAtKylskPeUFDq3e9f0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEoMqoNB1K/udEuIDGC6/OcRayRIZSKvXWlW1ShH2Q5PNKAXeEc
-	ZMwBh8icHpHIXSumgEfvkbK0XEXj40Z+bhaZkIem8980zDHNG/mYkkLK7bCVyPCoyEEmfwUrFoh
-	ARAvZOcYX0x6ahlAbpJV6OXpltVsAspg=
-X-Received: by 2002:a05:6512:3993:b0:5c1:4fda:9a09 with SMTP id
- 2adb3069b0e04-5c38621e73dmr1394470e87.63.1796505102864; Sat, 05 Dec 2026
- 13:11:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j8kjBHf0
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b87a240de3so2302294a12.1
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 13:22:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796505749; x=1797110549; darn=vger.kernel.org;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MrI36Ddkg+pnCfg6rbzMlpc0MjoN/9tQ/P2Z8hQJ/sw=;
+        b=j8kjBHf0r4CyFeuQbMOuY4zekZSZ38CDOvRpsCiRUf2nZ18ZtmVEMf40ibwoMVnEqd
+         PEPmuLLBxI+5MMAIb8ov3/QzU06Ns1Ytl5/Y5Ctua6zxKhDitNs8JTkP0l1JzFnk6opl
+         FjLy47odj8VVRA6SDElse0o3mEnCV3ZhaEcf10W++LALPQW1BdpRh1uupWr1uIUIBspn
+         lIvKKiEARTyxOjObYl7ZtuYqzJqC3l9++YAWku6uS1Qg8pl40OAzJisXYP/9SeD7N8e3
+         tEDCF62p4wt9oD2LlCDTx6v0Z8Ac5cq0oiy77/6+pEkQNrN2NK88h0g1Uq5aTUpqGgDB
+         WNcQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796505749; x=1797110549;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MrI36Ddkg+pnCfg6rbzMlpc0MjoN/9tQ/P2Z8hQJ/sw=;
+        b=gr+IbqulPXbLBYjJc6apFEZuuruvddQZPl64jCQc1wDZh0ddAxptrfr3onbD3Au3rn
+         b7FBGwJE2zX9DdeJs+Pp21SLPy2PDREHZF+nXTiUBlSMEEQllz39D9Uq03FbxsmiYsCh
+         etV7pOpn5RoHUhSz+sJy+2wBDq6QyYVMb9a6UZRFUYz1IJijbkprIQ+LzYZtjip0ONXg
+         uyFYecBQUrz7VNn+cjjAYwqrwPqCdJ4UGg7pygFyF39Ulr8XbBb2eZnzIq0rfp2srMu/
+         187xYEWI0bQzbiCOxeQpgqIMgwu9rA8zo9Kxhi8rCYI9yjBfiW16L5RjXdQs6VgNcLNP
+         AYlA==
+X-Forwarded-Encrypted: i=1; AL+hErFqH20hcNpYV5CnSjeviGaW/xThFYqfzm6NAU1VG9AxKteQ4R9XcIjITxyNh+RchzBqF7GAe8g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGM6N4CYcd/CrWwx3XvgwHii61CdiVOdgzSPwcE7LFigtFJePiS
+	W7aQLN0u05lD4Wla0P5OPWqZm1N5/FKZ6e2lLbV4BD7HNy56lo4BUJSv
+X-Gm-Gg: AZFdTZenkjLEDtSzQ4P6GqHm1pDahilAyUhlck6hnkjlGlWXpa+Pr7kxoLtzj4LFgY5
+	egq6ez8HhO+gCnaG2frieoGaNEppbbdUcgoLXXSBWF5PMUBK1kVQBslju2WHj60oc9DDimrl+Ld
+	aDukCgDuAFSckY7vvBTihcN8ePVs4v/z3ZGjhGHQ1JNft88yvfarkVA3S8+hF5Z1oy09OpAz1mr
+	1J+XyAoyIAqYC1sIDJldeTW70invZRRuqOq7kZAr7sb1s25MdSljjwZIGFo1gQLzaYh+R8Z+byI
+	nCoKEk+yGEJ9xRCo2UNo1ofRF/hdWAbqXcdpzPPF4t+u0MM3BXPL9PKO3vhoC1QK8Co4DtfZCaa
+	ZagPUGHptT07/IXflNtEtkTVkPWWh05LA9eG4dMzxfyHlGZXrmfEXR0rZVyxjTBq8S1v/l3jCju
+	OJ7SSgEAor1HfSEyHsjMbWN178+c4gKfPQXaWS92Yau4yjdnw2DHHKEvkyNy9ItmQSpoJTzylzK
+	JdLYLp96d3I9PSTOivqfrdVEEZ70QJhN5v1JOXf9N5NumEIzU7+jC7fvqrYbDHwgjOEBOwExX4s
+	3W96o/9slrPBTGk8fPgPs82zZqFamvqDVyhetgqbHLBT+MeLSbU1vOvfmbtoLja/G3LPtWjmew=
+	=
+X-Received: by 2002:a05:6402:3719:b0:6ba:b1cc:a16b with SMTP id 4fb4d7f45d1cf-6bcc1f2b538mr3176414a12.19.1796505748665;
+        Sat, 05 Dec 2026 13:22:28 -0800 (PST)
+Received: from fedora.localnet (81-224-151-184-no600.tbcn.telia.com. [81.224.151.184])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfa1eb9sm2030853a12.12.2026.12.05.13.22.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 13:22:27 -0800 (PST)
+From: Erik =?UTF-8?B?SMOla2Fuc3Nvbg==?= <erikhakan@gmail.com>
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ martin.oberleiter@netixx.it
+Cc: Michal Pecio <michal.pecio@gmail.com>, linux-input@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Martin Oberleiter <martin.oberleiter@netixx.it>
+Subject:
+ Re: [PATCH v2] HID: steelseries: Fix Arctis 7 battery reading 3% on
+ overlapping requests
+Date: Sat, 05 Dec 2026 22:22:25 +0100
+Message-ID: <npYpZnmtQLKdTiiymy9qeQ@gmail.com>
+In-Reply-To: <20261203-arctis7-battery-v2-1-5ea29f516329@netixx.it>
+References: <20261203-arctis7-battery-v2-1-5ea29f516329@netixx.it>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,55 +102,24 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com> <20261202-gpio-arizona-fwnode-fix-v1-6-3899179bf9d1@gmail.com>
-In-Reply-To: <20261202-gpio-arizona-fwnode-fix-v1-6-3899179bf9d1@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Sat, 5 Dec 2026 22:11:30 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=WWLxQ98g-75RuGBSgyeEM50sc1SQVi3YZ=1h9RLHtiQ@mail.gmail.com>
-X-Gm-Features: Aa3M54o0hGUNsv_6fyAjVvom9dZ50pbsM4kC6jBE6ZHevVxDwozrfpTx5s3e4h0
-Message-ID: <CAD++jL=WWLxQ98g-75RuGBSgyeEM50sc1SQVi3YZ=1h9RLHtiQ@mail.gmail.com>
-Subject: Re: [PATCH 6/6] gpio: cros-ec: Fix firmware node reference count underflow
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>, 
-	Stephen Boyd <swboyd@chromium.org>, patches@opensource.cirrus.com, 
-	linux-gpio@vger.kernel.org, chrome-platform@lists.linux.dev, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
-On Thu, Dec 3, 2026 at 7:47=E2=80=AFAM Dmitry Torokhov
-<dmitry.torokhov@gmail.com> wrote:
+On Thursday, 3 December 2026 19:23:07 Central European Standard Time Martin 
+Oberleiter via B4 Relay wrote:
+> 
+> Erik, I missed your "[PATCH] HID: steelseries: space Arctis 7 status
+> requests" from 24 October when I sent v1, sorry about that. Both patches
+> target the same overlap. Yours spaces the two requests by 10 ms; this one
+> waits for the connection reply and does not ask for the battery while
+> the headset is off. I'm happy to go with whichever you and the
+> maintainers prefer. The testers in bug 222298 ran this one.
+> 
 
-> cros_ec_gpio_probe() attaches the underlying EC protocol device's
-> firmware node to the child platform device using device_set_node()
-> without taking a reference. On teardown, platform_device_release() drops
-> a firmware node reference and removes any attached software node,
-> underflowing the protocol device's reference count and prematurely
-> tearing down an attached software node.
->
-> Take a reference with fwnode_handle_get() when attaching the protocol
-> device's firmware node if the platform device does not already have one,
-> and register cros_ec_gpio_put_fwnode() via devm_add_action_or_reset()
-> before devm_gpiochip_add_data() to clear the platform device's node and
-> drop the reference. Because devres runs in LIFO order, the GPIO chip and
-> acpi_gpiochip_remove() on the parent device finish before the node is
-> cleared, and device_del() unbinds the driver before
-> device_platform_notify_remove() and platform_device_release().
->
-> This preserves ACPI companion attachment for acpi_gpiochip_add(), which
-> inspects the parent device while cros-ec-dev does not propagate it,
-> while gpio_chip.fwnode is also assigned explicitly.
->
-> Fixes: f837fe1bffe6 ("gpio: Add ChromeOS EC GPIO driver")
-> Cc: stable@vger.kernel.org
+No worries, good that you missed mine as I prefer your solution over mine. :) 
 
-I dunno about that, nonurgent fix I'd say, stable, not so sure.
-Bartosz will decide.
+Cheers!
+Erik
 
-> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-Yours,
-Linus Walleij
