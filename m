@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796474938;
-	b=m0aPEgHY2hc8lgZre4eSQJKASg8z4+g3HMsn+uWy/AkkXp29sv1kOsE+QPMGbx2Lq72u
-	 SSUHlrIBhndd0nSUSfXe0JIA7l7/XHZfC/hMpgKPHuQRwRqFnAHs+73hC/aBk8oIIyNdq
-	 fTJ4orWk3xtEdkZuPSqh5dqDMTiiSW7FIOCwTh3pWOJKhrpjDNm6OmXykwsqiFUAIryTm
-	 avgi3P0KyEJXSH7xTKmNnP8wOW0yUGQgzJ3KPuxRd8S1+sW+VnrrHWqC4kdag+XurUmHb
-	 y8CncfIPVxC0NxEW1ciEHwaQ2JU0uHhaayMy7pLMe6MSyuN1vA5bSXYEx38Uqop7T3A==
+	t=1796474939;
+	b=fOmRUhqqqHJnlnwzM8WvK4KUlS2gG2tHIlXbkvN9nufpsDiTU7meh+mTZWMyKXjMs+eI
+	 w3DlgbZjTVz9jOOR7QUNbkIR3m2axTu35B572xARM7K1Mpcdrh32N4YnBcaLw3XFknBbk
+	 2pJMIyXgfILmq+MdVJCZY12Wpki21lezRMHM3LoV6KqAru7aJuI1CClm2ikfvodd4+h0E
+	 br2aOOsNPUE+DBOUSKNew8hgEQ0MQcS0zrvdoa1uE0HbagQxOQYVXH6FI9JqKgr3P7cnB
+	 HDNOs0Y9tD0MSxiy6jBk8CvO1ufAhlJ2ITcqcKFzvRGQZ8syD0iBCcY0S9kTgPBYWOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796474938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796474939;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VBkRKyeO0BkGzgSzFsJ8z3gR3xz3j8FgO3KDajSCDQ4=;
-	b=1tp8/P0PN8pTh2Z8h1E5NBGJUxjwJ/dc9avYSuqYrfEwfe8bqYcbOPv2jm3j+bGAHSm/
-	 MlLcOuEOFpV4U754fDMMwiBslR26/Uc+xbm5uR3hBlw6FDTtalNh5dFPz0ZSmUf4eni8e
-	 q4mJdn8qnSWbXzAV9qwzWRZPeAa6iohMsIFdZGu4NyR+4jdDFvMa2decSyW1oR7tebVAt
-	 fNgKMEW4bZKWh3EkpQwfHmgdKeI06mey2+0gY1wjnFj37ceQkcSK9LJdooD7NB/wiJD4X
-	 Js1EEtRLq0j5mBr8S0j6T6KaMiVHF+24E7PWg2tk7L3w2dAb9FgtExlsDT/ouQOtGEA==
+	bh=w0yeMPWFkhGy4qDPScnxNcDKwvAahlltaIhdgCiroLQ=;
+	b=iyu0eXSfhQLktMuwsYPzRSEV8QpfhgrGztr0vy0+elwgQwLv2e25slf7adi7kJC4CnFe
+	 LbzQNREPOEAyQDaucESYMRBQESTbYyBrEnCM6I2BQR6PkZbIBt5B4mpiWsUuQ1MLknCPS
+	 LFouq1X0N/HxuQ+4ojXoCBkJdpExL2VmqoNpr5wTacZRoQFcRo1cybQ8qxbrkVvlIDO/h
+	 zdnlmf9boMzQSsttMFtkjn7OVOXLimTkw6NsAYnwdPlZOwmWvKR1vNZxhA7D6TdUkuR3O
+	 lTpJhVYjc3aNY3hVb4sYpr5vcVzdN9jCCcuPekgHVE4pb5Geh8lt/pSiydYYuKGIngg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHf2rL42;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SyPFDo92;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2EE4606A68F
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 12:48:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27EC1606A680;
+	Sat,  5 Dec 2026 12:48:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHf2rL42
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB221F00A11;
-	Sat,  5 Dec 2026 12:48:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SyPFDo92
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E08061F00936;
+	Sat,  5 Dec 2026 12:48:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796474937;
-	bh=VBkRKyeO0BkGzgSzFsJ8z3gR3xz3j8FgO3KDajSCDQ4=;
+	s=k20260515; t=1796474939;
+	bh=w0yeMPWFkhGy4qDPScnxNcDKwvAahlltaIhdgCiroLQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IHf2rL425OALDuTUMKoLbF2RICLmsKaKkSCUWjx+ICNVLWuTKEg8i5VtYnaYWeRTh
-	 4bo9ypNqY62wgiyp41SRLbhQozPj2oyCsXhAemvv/klUh4sLzx0kkrGBBJvyhZ67wo
-	 SiGttfsGY5367ep6/a/40pFtri/tVErd2nK8jMyVQ29CwMLHpXR6mLb4mtjPEbEMCW
-	 m9/cR1Gtu+SnPMlsIGD9uMoAQHQMgo/y3mQWZUK30xBS4KIn4wcphsIsCPHVekBqQP
-	 QyjkdShxvJ8nDtai7Q3UDfJ0ImrGQKc/KdTVJmSYY4rMduZ6hwPmpEQ0rErlPfMpQ7
-	 J1ChZNvGXPz6g==
+	b=SyPFDo92RtfGwRa+q/q5/6N3bjH0BkRc0tHuoFEOPXeI8Hpu2k95zuwLU1q2hpT/i
+	 k7yVDmBM2FsvD7bzRFw9r1hQ4GCFKzFZryXR/xseIOa/l93L6MocheQFizWpmIDp7L
+	 87XI37QFpad3SovGsthxwW0ZMaq5hkG3SKQ1evyXF/ceTHV+pU99DFddOD4cTQ5ohc
+	 IMgOMuM5XtPAlv8iQSPafgOwivpxlM3dFv15EG+5LIvJfN8yM3AerWMq0pmJi2O/av
+	 GF7y7QLqilB5pDJyrtTumI/xqUeIlLbJgn6OZUEAI7IcFf0F9uknYq+zSogycGtOfj
+	 +Y+mqz09B8qpA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	lance.yang@linux.dev,
-	ziy@nvidia.com,
-	david@kernel.org,
-	usama.arif@linux.dev,
-	akpm@linux-foundation.org,
-	linux-mm@kvack.org,
-	Artem Dinaburg <artem@trailofbits.com>
-Subject: Re: [6.18.y] Please pick the THP migration deferred-split fix
-Date: Sat,  5 Dec 2026 07:48:48 -0500
-Message-ID: <2026-12-04-2-daily-reply-0003@kernel.org>
+	Shardul Bankar <shardul.b@mpiricsoftware.com>,
+	Jason@zx2c4.com,
+	Jakub Kicinski <kuba@kernel.org>,
+	wireguard@lists.zx2c4.com,
+	netdev@vger.kernel.org,
+	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
+	Dickson Wu <dickson.wu@certik.com>
+Subject: Re: [PATCH 6.6.y] wireguard: device: use exit_rtnl callback instead of manual rtnl_lock in pre_exit
+Date: Sat,  5 Dec 2026 07:48:49 -0500
+Message-ID: <2026-12-04-2-daily-reply-0004@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204211807.9645-1-artem@trailofbits.com>
-References: <20261204211807.9645-1-artem@trailofbits.com>
+In-Reply-To: <20261204-wg-exitrtnl-66-v1-1-3cd293142574@certik.com>
+References: <20261204-wg-exitrtnl-66-v1-1-3cd293142574@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,12 +66,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Please pick the following commit for 6.18.y to fix CVE-2026-46017.
+> commit 60a25ef8dacb3566b1a8c4de00572a498e2a3bf9 upstream.
 >
-> commit 3bac01168982ec3e3bf87efdc1807c7933590a85 ("mm: fix deferred split
-> queue races during migration")
+> wg_netns_pre_exit() manually acquires rtnl_lock() inside the
+> pernet .pre_exit callback.
 
-Queued for 6.18, thanks.
+Queued for 6.6, thanks.
 
 -- 
 Thanks,
