@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.2.82.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796512417;
-	b=F5qQWL4R8SDDgDh7ob7HReGPnY+yXIF0gkOageznIhoYMRtIiwkE1CDjTFT9CRL25K34
-	 9GS43HpKYnkvoYOZC9s459MH8eLj8O/7A3+vJVEYnRWD6HeF0E64FQBIbumrEagAGKyQv
-	 LXRBIKuHGSgrCcUEnTi0rt9Bge5tV5JZeS/DSmZokmuQJaioh2R6oJP5t2NuxJ295VvCQ
-	 vjNq4rszejYTMRnuvl0sQpYaSnDeP0nf3qFffaKJ69iPA6cXVk5EDyXD8Cm62NYm0km0K
-	 aVL3uOrFCbBR2cm9SmEgttFozItB3dl5qAfphQmMXMR4Sh5DCRGIkrqM5cWAYiW5aTg==
+	t=1796512809;
+	b=Z0VCtwpPqMXijqGOumrbX1JaE+tu+Xk1yAYO2F24LCD5bNy+fetM5yrNxx16NVBQ1O8j
+	 XJ6lJlMZCOM7Q7Q8DKt2crEyzSuAQzx2dyuaz0QHtzc1XNXkdeXpGuuINmy1qa5RRNx2U
+	 VZRPemEzSge2JIUiV+oEmg7OvcpCit2rbb9y23uQZiOXGKRWDObk4ybSxBEciW4mcRGDA
+	 koBGQ1zE+uZ3Rj0nkpR0k5Nbep7anP6N6sE7ttQE9GsT1NiLHsQwgN1G9W1h0jZGbB7vk
+	 uLbj21VrvQySCyHsH5D/I2pJsK1pPQNziOp3uPin7THzOCXVlnh4GRXGB2DNM+O/1Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796512417;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1nTGicBWD0cxj5d7QBYx+jZpY0loNeCYsfPBoL3OGyA=;
-	b=z5CSLNqt3hwykueAvKjIkR2yDGCWi9lI13nTCLbbFfsK/S7h6mG038fmuMVlVn1JPMgd
-	 m9m69qhLJOrAkXublu+XaR219mtTrlfppYmLpXH8dWavMl4yGnQm5l+2ONeUdVY+6Xx4M
-	 MPLGqBhXzMRmh9WiwVJzqzvwmayi449sG2mlozuccOVEeASW4cGGx886D8/+x6WDJftat
-	 lKQEVYxTSCY76YbJHd+RXQyjVf29ypDzs1OYpN3ra0sh+nLWfag/fvGnoty5hla4tDTI2
-	 2wRF4wzy0DWcOMZGA7n53SUYaYrX80cfip1XWSU1W4Lvlg0u676iDXlHGpIp/MeQahA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796512809;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 References;
+	bh=O33SX3F2Cw4jO2di7stWx8hw+Jpdrwr2XhWlqzrCufE=;
+	b=2K6O0P87sKftwYMjYg0NoZvD3E3B48tBqLgImjK65YHFuyFmVJpzqdMzUKjAsJ+8A1P7
+	 kNRwCCAaM50WDszzabLE2gLqO6OTR1e1QfmVqiJMsTNa9THnW1HcNMaNlQmYY7NCJr7oa
+	 jJFV1emec+mwDphRL72/hxm6Z2jnkxgW1Jtq0KWvhpTbGOEBZPvaKBcNcu20AWeFGvMNK
+	 T0okOq1L0u3fSsivsiuZSfjkjKuq26ujhK8yzphBHNkMpFwsWAvRxzR7mg+IR/8q7aUNS
+	 +Xk9X8wzzo1ovdGyujcV5t9FHf+KVL9VaVgztnw1qeKEc7Z0Sg+vIuB7yfTQ1NNJ2Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZHWE158Y;
-	arc=none smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
+	dmarc=pass header.from=yahoo.pl;
+	spf=pass smtp.mailfrom=yahoo.pl;
+	dkim=pass header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=jsQOvMkJ;
+	arc=none smtp.remote-ip=34.2.82.16
+Received: from sonic.asd.mail.yahoo.com (sonic-euwe1-0017.asd.mail.yahoo.com [34.2.82.16])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AEE9606A32F
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 23:13:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AEE9606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB5D606A31F
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 23:20:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AB5D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZHWE158Y
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-8479f46ecd8so979239a34.0
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 15:13:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796512416; x=1797117216; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1nTGicBWD0cxj5d7QBYx+jZpY0loNeCYsfPBoL3OGyA=;
-        b=ZHWE158Y0OXRCq8LBOa8KPmdUM3+uCs7ViI7pNRSSB83+zxJuwKtPsUUgxZFGwh86G
-         +MjqMaSV/e4brrQaxf3/ObNSfJ54lIJvcDxP5Cupys+qp+WrepDw9RhfaOaYosDa4daq
-         aJz4VyOrWf7f0+c3LCXRCmvAluId9UadhbzzICWc+Vgu9/oFrDKUFTKKeowkaBh1eEPO
-         XGHxe1zygRjztDq7vdNqJJu0MFRZquiJzSrdVRFo81YWUDFQUoTKnz9XnsEM/FeTFeQ5
-         9DFENjv+vjcuU5OGaGX2nEsucgH7jc3I4biwQxy8WzUtS9xOS86eB1wHkWVcqL4nIUid
-         6B8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796512416; x=1797117216;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1nTGicBWD0cxj5d7QBYx+jZpY0loNeCYsfPBoL3OGyA=;
-        b=Tf6z5e0RrP7lBTvArxsOWpnLHVhKG9jp6+lbA5rCY1zonEG+rIJ9wl4b7VFd5iPQrm
-         ZI5yRadmYknp62/i+pK521NyoGKDXIerZ41PvkaDVN2FNlh2tOUr11pB/pqiXMunSiiP
-         QmNgLb/FNTOaj980sxTxKuLePaIyx2wEoefwj3yqBpxg/di5tecdmdWYADT4mDQ/qqCn
-         nKNefHYdemsn8moMvb4yHRFcScRelTtvcs5j472h6xpw3eiA+ac6rOyLVN6dATDjWSbq
-         m+KUjSpzZ9Z5PdQnrb+/zGBrJHHpib+826FWCWVMX9pkb99NfYzorJ2beFTp+msraqgR
-         6FWg==
-X-Gm-Message-State: APuU4Z/iKsnxe9XowBYIPvIi8QK9lTIGMIKUHnNOHly4lAyICRtH5qFi
-	u3rrRjuzPb9Dgf9O1Gz5sGQ81JoxIhJHP/jKHAZINy+y5jKjUubyXT87l/OnpNqe2ttmcRkHeCo
-	E8S+3wtY=
-X-Gm-Gg: AZFdTZeK9JKqk0qkBiulP0+y/Fe8jnk05yLVSkA0Sv146r6tTNr0ZkC8xlpI9utfoFt
-	ekLchPAAhCGFFoFHR64YtsvDIJpU7sukLQ1fRydWEENaB6wrSgSqiKuiFPdJ8O+5/MIzmJjSrIb
-	PqqUgDXXbLRg7B/NRaYijz4zUvj6KtciygLPO6aOigEnG1CFzWdzUyaEt9DvRUQP0QY7suZDMrt
-	ElmMSei4AeN8xyyQWJOYahfq4kUwWXQp8nyd4JK91z7n1B6eSihszp86f3WH2sdNbJtdLQsN4lM
-	qKJDI2qshS/S5xctaJC0C+G1aGE0Gl8nzu5C8E6Fw0PB0pD5Wt7m2exiSYgm5FBKnlgBZTGb/34
-	F58HpGB5pdQOm9+Vws5HxdlODVkddFrGKmMTSE2l+74R+HwOecn6wH3d/yhmCYG9h95yGQ/eBu8
-	IAo8j8kBKcEsrtX+xLcyh3x36tT1LQewXYBiP5cW076xJguoNkHrehVEy9uEtDmu5hRWJcLKwKg
-	mBLnh1sUKWWK/DrhqL5Ki7uFrRdTkM962Ne98IFiHy+/+qmzVxIe+pJSZyaX0czacMCC7EzIHgk
-	YI8tY1doW2gyvBDcoNBFs58I+53evD3PBkhBtuYpwOrE519d4rsB0rTDBIAYxKz4jngqHhGfZQM
-	woCPo32KTL3crf9M8R1LKzRu9hmhhRRukAS5h
-X-Received: by 2002:a05:6830:3114:b0:85b:c75:dc65 with SMTP id 46e09a7af769-863f89c5636mr6935647a34.7.1796512416513;
-        Sat, 05 Dec 2026 15:13:36 -0800 (PST)
-Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8331ff6sm6269737a34.22.2026.12.05.15.13.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 15:13:35 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: stable@vger.kernel.org
-Cc: io-uring@vger.kernel.org,
-	gregkh@linuxfoundation.org
-Subject: [PATCH 7.3.y 15/15] io_uring: enforce task restrictions on blind MSG_RING
-Date: Sat,  5 Dec 2026 23:13:05 +0000
-Message-ID: <20261205231305.4158103-16-axboe@kernel.dk>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261205231305.4158103-1-axboe@kernel.dk>
-References: <20261205231305.4158103-1-axboe@kernel.dk>
+	dkim=pass (2048-bit key, unprotected) header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=jsQOvMkJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.pl; s=s2048; t=1796512806; bh=O33SX3F2Cw4jO2di7stWx8hw+Jpdrwr2XhWlqzrCufE=; h=From:Date:Subject:Content-Type:To:Cc:References:From:Subject:Reply-To:Content-Type; b=jsQOvMkJfM4kdfzP2wq1fC8ttye7fzmV7wCxJiwKiwYoVQoZHGCDZEJSJK6uauvorAZYjEtYEZhMxyVI+Jqu5+whYNbYtQBJbVuS9V3tn9rs62f9EbsAu7YUytEjcxILXidlU9Ncdm2x8f0E/WqoJbKLASfaOSSfT+8Y+q+0yjn0PfM7EOSx72MrFmu65bWFrNV3b7BcrzMtf4YiFT3jtmEfwRawrVSFkKSbLl52Dz9ChfonFilApLh2wBGF5n44RLW/9qlcfjNJOAuwKcEbvRA/QuCM91CjAoPLw0gJSU/8tTCI3B2lRH6pRDKPuXrT4XyzYZGqMFcB6zDdAs65ww==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796512806; bh=s3z5gGC/+zZmuI6DzMr0S0NYZsdpyHux60+JkhECtYK=; h=X-Sonic-MF:From:Date:Subject:To:From:Subject; b=f+vesob7fqNEeytydyODHcu4KSw/Apm5+KM89pp2UFDCTiseLRrAFSkWoqDtGRfJ9i4WHTHQ9+h7kgCkxrQunaCvNwa6/LtQad7PSOkf6aKP+MxymgnIQa/bRcIA++2m7kqfKELSP/xYQa1lXa6BBnwk7fDBv5MDYIrUVUohYeRYlgPDm2/oTTUxZPipX+0cLCoZ2/8KPUT1uQ+4wHpUggeZvydqa2WLpc52nBwuJ8CPTGb2xbzvxjalMHyFmCOuB5i6nM5Ou0L/QAUCUeOHMYgoTZ81unHd5EGWbqfjzwes3FEL87eXlOt8qq4mvQTnf7O/GZK3mwKVEiMolMJVQw==
+X-YMail-OSG: HB9V.NcVM1l3NZHvtJpUzBofxt8.LHfWLmqKlR3.zNAfnR0U5OTV4TaeW6zHO0T
+ Y1cQFiPmfOVYdXUsc_Md3MVIoCv8Phf5_CQuEEpeSpisDBzM3VzIImlcAL.y.tgAU2ZmmUz6Lr4U
+ mI9gqAZnz_RQFghDcD7yluyGZ1GvQt8.ug8_OKRGQdTNaEBj3Csnw1b2J5ULsYY9WJV8Sj7V8Q3c
+ 1BjcUzW.xgOeC3Uq3NOCkeZjf8jN_iwKA7y2o0Wia1srx8kMFVNL7g4J4Dcq8sqVBGoNaw.dSvIv
+ NKHqwKCjBxd5whDD8RH6n5jQR6YnguI6Cx3ktw2mRytXQvJWl76OTDC2hs4P_nvOXXUCRPuRtpis
+ LC8UcbtOyBnQgaZbscWBRNpx7hCxF23pCGRgIqriMuQdlaXRCEqsp58wyHeqRNNlpNLgj7PdfESe
+ 2_DqDROgR_dPA_797y6_AWIz7By58gcF9tdz53Eh1V_feTR2p9rBPTLPXxnKxmAo3wXMLdxGm_SV
+ O.OoQmTC5pDY30eqE65E_KgBWv4AfltkrTwn9o1UAzgsLnHPIMc1tEAOgsJGwaLicYOYpJhgtNpE
+ 9FbGC7IyFSdkisTd0qfx9tvbxr0yM1VUE3s4eZDYZyfN1bwUsd4z7d_8JzXymSQUExpgIpTSB.1a
+ VHut8w285_qCa63fjMSgHeQCvXGMFuoFyIdOr9lMY6So5x1ENA2qrlVhfxHY5Zir9XElTO0FT6KP
+ F3aC3X9O_cM.SIyCW2sabRjHlALoVA6nzT.BoXyvsG7LEbAyR6EmOHQCI6b87tWH5Lt9bHk6IsSD
+ tr4Baauf2EUJaEz8j5Y24F5LqHow.reBqE9lEGWxkRh1ITBio2kvq9uxn_Afvdmdc6UCyAxoJBNX
+ 2tbi17__3XVlifVGCTzUclVg3OdDjH2KX63XW.WuL2bbSoE3bWMgb5biJvhB3FdvEjy.L3jc04il
+ 9Jp_UAigQkFO0nMTAlgumv4FahNG9_1m90G9K08AWKKRUTdmBT5gY_xQFa9Kq_hzoU6B.Mn0azzY
+ tsBJlRxCkeRhWW15KpYGYbGGy9AJimZV53mY62x11wnT5Fz4aVkGSLuOGZzDF_JA0xVp4vS3E2_8
+ aro1PsVjEnpKaWSStTrI2cYqKh71PbOtoHs1PDgH7ILAknbqDScZh7wwSREsG09CoXaEerMhTELq
+ jLZqYsjp1DPZiLbyiFPMsk9lIknvbVygH2Mv2k.YeK_kdUEbOpbKGvmWnDU2t27FA5XMlS2yTW8x
+ SqCw5T0eUJXo9pCAsYEyCDE44Y1Vtv.43PcxxrZU2rFiGCIBNHZoqEM5GuO6xI3KcNYRFJogPCF9
+ z9y6S1aE9dqeq6_ApKQ0P6vqKO8of74.Pdd4TzmURw27dG.sreXnTCNe9rP6JA742p_F.WRRF5pO
+ OF8FtNK3My8e..HEZ48Vq7lAqoIgsUdFsbEeslmW8e_.EBPcXqfW2mL8_OaZgjnm3MOyBokuvfVl
+ QksqkhK1NpFYhmq9xs2JhPRFW7owDXw9yCIMJweqHuYNn7tpUPZcevRXjcDOnRW9gjxxhfMoXZYV
+ HPC1uCyBquCfrYC8ek3NhRz1.JeP7GKKTT31uz0RoNZUuN0lyNarfynoiAvDQq2wQp.j0nAfJf88
+ fVo6y43CaGu9vzstmUYMlsqRMGWdYtXXsCYN2IhQfXehYksDVzUeGWl2NqAdYYEvg6EzbgT.5oKK
+ AOa7jasmtZEkSaxnWVjHKY2nQvx.E7BjigKDWoF65E_J_v3XfdhQjt4_5ylwZPOFkeaQqwCMW_c8
+ irWek5Umdl41c3wFVBmU1Dusz_sug1lD8A4L.erucB86ee_RNa5gPs1djUfKQUtYRX8ottCWOrRY
+ gEUTUg02h_4yRFTewoIwCmVA8MXlT.0y93Z5monZ0B1LPCAuvjVOeW1LzZ1Su1Vf.q.TJRcZ.Qq7
+ jCZOXy4ednoKdXcWTlzH6lF8KBQtbi9LhnKgM48XCZ5Opj7bfLAucMNp01rze8ICW_JvNyXLjGUg
+ wvXFAA88FnU1vLlAPYfROWewgjk8FRbNIsUiF1OKZYKr8
+X-Sonic-MF: <tomasz.unger@yahoo.pl>
+X-Sonic-ID: ef8e87f2-ac47-4c55-a6a9-50134ea62d8e
+Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe1-prod-sonicconsumer-svc-101 with HTTP; Sat, 5 Dec 2026 23:20:06 +0000
+Received: from dip93.lsn.ir2.yahoo.com ([87.248.99.102])
+          by hello (SMTP) with SMTP ID 6a4be35f22516e81450d62fc8b985929;
+          Sat, 05 Dec 2026 23:20:05 +0000 (UTC)
+From: Tomasz Unger <tomasz.unger@yahoo.pl>
+Date: Sun, 06 Dec 2026 00:20:04 +0100
+Subject: [PATCH] greybus: gb-beagleplay: Validate received frame lengths
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,147 +83,121 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261206-gb-beagleplay-rx-frame-len-v1-1-141a2ef60955@yahoo.pl>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ7CIBAF0Ks0s3YSICmpXsW4APqLYxAbUFPT9
+ O5FXb7NW6miCCqdupUK3lLlkRv0oaNwdTmCZWwmo4zVRlmOnj1cTJiT+3BZeCruDk7I3A9GDcH
+ C9fpILZgLJll++fnyd335G8LzO9K27b6509p+AAAA
+X-Change-ID: 20261206-gb-beagleplay-rx-frame-len-58208c6ea519
+To: Ayush Singh <ayushdevel1325@gmail.com>, Johan Hovold <johan@kernel.org>, 
+ Alex Elder <elder@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Ayush Singh <ayush@beagleboard.org>, greybus-dev@lists.linaro.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Tomasz Unger <tomasz.unger@yahoo.pl>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796512804; l=4028;
+ i=tomasz.unger@yahoo.pl; s=20260311; h=from:subject:message-id;
+ bh=qSCzKZayQkomw1Eu67N8KN7zTxdBJ+q8pJDAI0o2z0U=;
+ b=SjwhmyVeMxtdJxJ8ARpMem8q++59nZKg/NuQJq9PqOOIGbLNQ56tNq+9Jx0hCYdX7wAc7l+jR
+ 1YsoXj7l5BUAx/SbLcGVnFmZy+gzurK4VGu9bF5UTFV4FAU9Y/ds/nH
+X-Developer-Key: i=tomasz.unger@yahoo.pl; a=ed25519;
+ pk=EPPsO91uz/0J2cTQ6ol+dgxYaieEc9dKSXWUb51n46c=
+References: <20261206-gb-beagleplay-rx-frame-len-v1-1-141a2ef60955.ref@yahoo.pl>
 
-From: Shawn Shao <shawnq1@163.com>
+hdlc_rx_greybus_frame() passes the size field of the received Greybus
+header to greybus_data_rcvd() without comparing it with the number of
+bytes actually received. A frame that carries only a header but claims
+a larger message makes the Greybus core copy up to 1024 bytes out of
+the 259 byte receive buffer:
 
-Commit fc66b07da5f49aed1740b2007bf69e8774e17a1b upstream.
+  BUG: KASAN: slab-out-of-bounds in gb_connection_recv+0x1b0/0x1188 [greybus]
+  Read of size 1024 at addr ffff0000127e0171 by task kworker/u8:0/13
 
-IORING_REGISTER_SEND_MSG_RING executes an embedded MSG_RING SQE
-without going through normal submission. This bypasses per-task SQE
-opcode restrictions and BPF filters.
+hdlc_rx_frame() also computes the payload length as rx_buffer_len - 4
+without checking that the frame has at least four bytes. For a shorter
+frame the length wraps and the header is parsed from stale buffer
+contents.
 
-Apply the same checks to the embedded request before sending the message.
+Drop HDLC frames shorter than address, control and CRC, Greybus frames
+shorter than the cport id and operation header, and messages whose size
+field is smaller than the header or larger than the received payload.
 
-Fixes: ed82f35b926b ("io_uring: allow registration of per-task restrictions")
-Link: https://gist.github.com/shaos26/5175f691637a55377f1ce5c1e4b57dba
-Signed-off-by: Shawn Shao <shawnq1@163.com>
-Link: https://patch.msgid.link/20261205040843.2911303-1-shawnq1@163.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Fixes: ec558bbfea67 ("greybus: Add BeaglePlay Linux Driver")
+Fixes: 08b3485540d9 ("greybus: gb-beagleplay: Remove use of pad bytes")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tomasz Unger <tomasz.unger@yahoo.pl>
 ---
- io_uring/io_uring.c | 28 ++--------------------------
- io_uring/io_uring.h | 21 +++++++++++++++++++++
- io_uring/register.c | 21 +++++++++++++++++++++
- 3 files changed, 44 insertions(+), 26 deletions(-)
+Reproduced in QEMU (virt, arm64, KASAN) with a ti,cc1352p7 node on the
+PL011 and a script on the host side of the UART playing the CC1352: a
+frame with a 10 byte Greybus payload and hdr.size = 1024 gives the
+report quoted in the commit message. With this patch the frame is
+dropped and KASAN stays quiet. A 3 byte frame and frames with hdr.size
+0 and 7 are dropped as well, a header-only message is still accepted.
 
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index e0a145071261..67afa59a1d40 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -1777,31 +1777,6 @@ static void io_queue_sqe_fallback(struct io_kiocb *req)
- 	}
- }
- 
--/*
-- * Check SQE restrictions (opcode and flags).
-- *
-- * Returns 'true' if SQE is allowed, 'false' otherwise.
-- */
--static inline bool io_check_restriction(struct io_ring_ctx *ctx,
--					struct io_kiocb *req,
--					unsigned int sqe_flags)
--{
--	if (!(ctx->int_flags & IO_RING_F_OP_RESTRICTED))
--		return true;
--	if (!test_bit(req->opcode, ctx->restrictions.sqe_op))
--		return false;
--
--	if ((sqe_flags & ctx->restrictions.sqe_flags_required) !=
--	    ctx->restrictions.sqe_flags_required)
--		return false;
--
--	if (sqe_flags & ~(ctx->restrictions.sqe_flags_allowed |
--			  ctx->restrictions.sqe_flags_required))
--		return false;
--
--	return true;
--}
--
- static void io_init_drain(struct io_ring_ctx *ctx)
+Verified on a BeaglePlay with the same frames. The CC1352 firmware does
+not send malformed frames, so they were fed to gb_tty_receive() through
+a test-only debugfs hook. A kprobe on greybus_data_rcvd() shows
+len=1024 for the 10 byte payload without this patch and no call with
+it. SVC pings answered by the real CC1352 keep working.
+
+An AI coding assistant (Claude) helped find the bug and draft the fix;
+the change was tested as described above.
+---
+ drivers/greybus/gb-beagleplay.c | 26 ++++++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/greybus/gb-beagleplay.c b/drivers/greybus/gb-beagleplay.c
+index 13cbd8c5e9d4..e703e5e482aa 100644
+--- a/drivers/greybus/gb-beagleplay.c
++++ b/drivers/greybus/gb-beagleplay.c
+@@ -204,8 +204,23 @@ struct cc1352_bootloader_crc32_cmd_data {
+ static void hdlc_rx_greybus_frame(struct gb_beagleplay *bg, u8 *buf, u16 len)
  {
- 	struct io_kiocb *head = ctx->submit_state.link.head;
-@@ -1899,7 +1874,8 @@ static int io_init_req(struct io_ring_ctx *ctx, struct io_kiocb *req,
- 		}
- 	}
- 	if (unlikely(ctx->int_flags & (IO_RING_F_OP_RESTRICTED | IO_RING_F_DRAIN_ACTIVE | IO_RING_F_DRAIN_NEXT))) {
--		if (!io_check_restriction(ctx, req, sqe_flags))
-+		if (!io_check_restriction(&ctx->restrictions, req->opcode,
-+					  sqe_flags))
- 			return io_init_fail_req(req, -EACCES);
- 		/* knock it to the slow queue path, will be drained there */
- 		if (ctx->int_flags & IO_RING_F_DRAIN_ACTIVE)
-diff --git a/io_uring/io_uring.h b/io_uring/io_uring.h
-index 0cb053aabe4b..e9893135524e 100644
---- a/io_uring/io_uring.h
-+++ b/io_uring/io_uring.h
-@@ -216,6 +216,27 @@ bool __io_alloc_req_refill(struct io_ring_ctx *ctx);
- 
- void io_activate_pollwq(struct io_ring_ctx *ctx);
- void io_restriction_clone(struct io_restriction *dst, struct io_restriction *src);
+ 	struct hdlc_greybus_frame *gb_frame = (struct hdlc_greybus_frame *)buf;
+-	u16 cport_id = le16_to_cpu(gb_frame->cport);
+-	u16 gb_msg_len = le16_to_cpu(gb_frame->hdr.size);
++	u16 cport_id, gb_msg_len;
 +
-+/* Check SQE restrictions (opcode and flags). */
-+static inline bool io_check_restriction(const struct io_restriction *restrictions,
-+					u8 opcode, unsigned int sqe_flags)
-+{
-+	if (!restrictions->op_registered)
-+		return true;
-+	if (!test_bit(opcode, restrictions->sqe_op))
-+		return false;
-+
-+	if ((sqe_flags & restrictions->sqe_flags_required) !=
-+	    restrictions->sqe_flags_required)
-+		return false;
-+
-+	if (sqe_flags & ~(restrictions->sqe_flags_allowed |
-+			  restrictions->sqe_flags_required))
-+		return false;
-+
-+	return true;
-+}
-+
- void io_poison_req(struct io_kiocb *req);
- 
- static inline void io_lockdep_assert_cq_locked(struct io_ring_ctx *ctx)
-diff --git a/io_uring/register.c b/io_uring/register.c
-index 62f492e6472f..6f491ba9c44c 100644
---- a/io_uring/register.c
-+++ b/io_uring/register.c
-@@ -1036,7 +1036,10 @@ static int __io_uring_register(struct io_ring_ctx *ctx, unsigned opcode,
- 
- static int io_uring_register_send_msg_ring(void __user *arg, unsigned int nr_args)
- {
-+	struct io_restriction *restrictions = current->io_uring_restrict;
- 	struct io_uring_sqe sqe;
-+	struct io_kiocb req = {};
-+	int ret;
- 
- 	if (!arg || nr_args != 1)
- 		return -EINVAL;
-@@ -1048,6 +1051,24 @@ static int io_uring_register_send_msg_ring(void __user *arg, unsigned int nr_arg
- 	if (sqe.opcode != IORING_OP_MSG_RING)
- 		return -EINVAL;
- 
-+	if (restrictions) {
-+		/* Apply per-task SQE policy to the embedded operation. */
-+		if (!io_check_restriction(restrictions, sqe.opcode, sqe.flags))
-+			return -EACCES;
-+
-+		req.opcode = sqe.opcode;
-+		req.flags = (__force io_req_flags_t)sqe.flags;
-+		req.cqe.user_data = sqe.user_data;
-+		if (restrictions->bpf_filters) {
-+			struct io_bpf_filter __rcu **filters =
-+				restrictions->bpf_filters->filters;
-+
-+			ret = io_uring_run_bpf_filters(filters, &req);
-+			if (ret)
-+				return ret;
-+		}
++	if (len < sizeof(*gb_frame)) {
++		dev_warn_ratelimited(&bg->sd->dev, "Greybus frame too short: %u bytes\n", len);
++		return;
 +	}
 +
- 	return io_uring_sync_msg_ring(&sqe);
- }
++	cport_id = le16_to_cpu(gb_frame->cport);
++	gb_msg_len = le16_to_cpu(gb_frame->hdr.size);
++
++	if (gb_msg_len < sizeof(gb_frame->hdr) ||
++	    gb_msg_len > len - sizeof(gb_frame->cport)) {
++		dev_warn_ratelimited(&bg->sd->dev,
++				     "Invalid Greybus message size %u in %u byte frame\n",
++				     gb_msg_len, len);
++		return;
++	}
  
--- 
-2.55.0
+ 	dev_dbg(&bg->sd->dev, "Greybus Operation %u type %X cport %u status %u received",
+ 		gb_frame->hdr.operation_id, gb_frame->hdr.type, cport_id, gb_frame->hdr.result);
+@@ -428,6 +443,13 @@ static void hdlc_rx_frame(struct gb_beagleplay *bg)
+ 	u8 ctrl, *buf;
+ 	u8 address = bg->rx_buffer[0];
+ 
++	/* address, control and two CRC bytes */
++	if (bg->rx_buffer_len < 4) {
++		dev_warn_ratelimited(&bg->sd->dev, "HDLC frame too short: %u bytes\n",
++				     bg->rx_buffer_len);
++		return;
++	}
++
+ 	crc = crc_ccitt(0xffff, bg->rx_buffer, bg->rx_buffer_len);
+ 	if (crc != 0xf0b8) {
+ 		dev_warn_ratelimited(&bg->sd->dev, "CRC failed from %02x: 0x%04x", address, crc);
+
+---
+base-commit: 75ac49dbd67ae4054bc6e9ec7174b1fa9f0372b2
+change-id: 20261206-gb-beagleplay-rx-frame-len-58208c6ea519
+
+Best regards,
+--  
+Tomasz Unger <tomasz.unger@yahoo.pl>
 
