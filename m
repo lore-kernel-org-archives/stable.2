@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796503634;
-	b=GRCoS4Xvf7V3PtfASo1GvRXBakJU7aHk0l3idspGBWEBGmpHT21KUBI93qMPDRdZjOvx
-	 PeXfvC+oRWc8O1Tp13Qew90AaJ0QgKQte92R06Fe8b/59+gSTxgbEaYyfrWzBGsxV8fwZ
-	 StK9k9xpgNEsVVSwBNoyYjkucR8r0J53aPuwFKx4lpPIFmP8/B+EmmJeNA8b1Wg/eRKPZ
-	 3LooqmdIPUli2oFVrACHBMIZga3Te5li5400/AesfYD3TxAWtzHjjtJ+gUtDid3kbDVYN
-	 XiBEL5rlsgCHepSjbZAphnF6pOc/xVFOfXiktYFz/g2rDAFAjgq2oaY745VXYYh+KXg==
+	t=1796503636;
+	b=sd8d3NpPimDFPYXKCp5PeE9d0pvjq2ryRO2wEmUGZUrweB4NpzpbwoFuSkIfmcK/6HyU
+	 Yd9wOWjGJ/4BcibLemAt3xnKO3zuQDzYQzUmOAJLJsmWvrN7Df6HijWi9Klo/Z+RL8kSB
+	 OkWMLMj7ZrGBByd3Jzmz94x5CKkKtcsy4EYTsbAFCbgGQRXCyNpxcDTr7Xb+RAEs+iiNo
+	 UspMhkfSJWOmBfWFoIaN0XFgheyC8h3AUTt78t11sV5tYcNS7ALQeWkPspALpqXJWrEi/
+	 qwNyfjao6OthJlQpOGSLM+0i2Z3lxt7QNHX8iHahhJiO+KSt23vjPuZOEaouvLSLqPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796503634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796503636;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=3oAmjRNf+eHHyQBrEzvJ5JH6MT1ZMhwapDbYyk7gyo4=;
-	b=kjzzASdmLB8wlhrgTUCaX3TRD7AuR+PPJ+65rESdxP9nwW5P8sGCFA1Vtx55nKFLJsm1
-	 Elawo4CFq0JFIIZKS0V44r13uR7JxcVP8Hq0votsZxD4uJu2YOmad74KzOZh9EE33IPV6
-	 VMnlh7v5yYB6jEcBOMBXgnEIfno1Y8Iv3jvGWigHjOt0tQlLwHEoIXLth7mO7DL2h3S4U
-	 lKrHmsIiL+BXYxGY5zvIGhXw0cl9OoxAPiaxZs8eIGsWBn4yj22ijDqRMB9a131yl3opw
-	 xulG+6ydnyVlyYqHVqdK0fVV8KqLiGzJ3eJJp3ltyegNhjB0JbghipCxq4bMUMC2LPw==
+	bh=XH63igpK+l2N7LHZ6lM1IJCg3O4ql2U9tk+QK/tUcBw=;
+	b=mi+JVqReiys+hIal4Om0jt+6moHyoU544wIyF9jc0Jn2Urr1CVoVpPT1GF1oUoxwd0rw
+	 5KXSnrYA7dAsVfurzczALnCvlv/a6th8bfnN80+6IYnHFteECpWc2XQzGQQF52ZBkJTyd
+	 pJ/M7wJfVBzAO54uWgNEVRVcb9234NWBG7WA/dIPHGGIYpHIAI1Os5cwKFGa+rYr1Oxaz
+	 xR4VUfAS29UB6+WPyk7wEql0TBRLcEZ43+VJd4FPOqI8nJWqzajPVq8FrcV8OgvSga55i
+	 GFYfoJZdYdHy2Tw6hNVtIZyyB8YJM341zeB2PXSYLXpsBB4qvoGPzYwsSr5wGXn5R3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvkuZs6c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSWSJogO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67096606A339;
-	Sat,  5 Dec 2026 20:47:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35AD8606A334;
+	Sat,  5 Dec 2026 20:47:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvkuZs6c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43BE51F0092B;
-	Sat,  5 Dec 2026 20:47:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSWSJogO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C44931F0092B;
+	Sat,  5 Dec 2026 20:47:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796503634;
-	bh=3oAmjRNf+eHHyQBrEzvJ5JH6MT1ZMhwapDbYyk7gyo4=;
+	s=k20260515; t=1796503635;
+	bh=XH63igpK+l2N7LHZ6lM1IJCg3O4ql2U9tk+QK/tUcBw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IvkuZs6cYNz1jJx9CAvgYZ94JASLDv69m0x2bfx9OpHT4FiFGDJLrYsG99nYK6m8k
-	 m2fzXSlRJpbTNQRAAUbJjiWNXghAMjQrb5oqjywLjHG9FmOr7lnCCNPkZmxU9WyIrv
-	 /oMhPvqAm1mGl+oiTnQb5yUW3xuHi6hGwo4jZlYAsk5JYR8orRKEEuj8WNp/GDwBzL
-	 M2mnacfjpzGSSAQWvwkLTB/avEk7FyH1h7JjesJUNsCvhWkXf6NlW5OuxZAEGCzev/
-	 VYT49T4HpDTNX/0I/tvky0mwBtXlUnAxWEh7ZmpbYSsVVbJg14F3MF38oFTrJJFHre
-	 vyXGX5z6zvpTQ==
-Subject:
- Re: [PATCH net v2 3/6] idpf: ignore link events once removal has started
+	b=jSWSJogOw0jnj3Lirm+XKTsLykj63/3RXBJCrnt381UT/ZYYkmazsPQHKmxPIz/AG
+	 AlNaEyKdFMpYBDAtdkgW66iyuqk7pE8AwshS/TcECoJPn7sECealR3qhqxmC7/uS1L
+	 Pxf5IpTzzCim37e9MmHFmpI/syJbZksEcjztAXWdvbc4pI4Nt7/CLgb6DpxduEqd/v
+	 KmvH6uCKUUgay9WbbbGjRa5kQp1Hy/BgmNDAOovCsXwOuN8wuQMX2l2NnS6CL0vlBP
+	 ChgIISl6ORB/Y7WtK5yJRh25KR6sjpIrNGBL4fJToCbyXxMYctjjinYQon2YLFoous
+	 jXOm/QgtdmzNw==
+Subject: Re: [PATCH net v2 4/6] idpf: keep the mailbox up while tearing down
+ vports on shutdown
 From: netdev-bot+sashiko@kernel.org
 To: anthony.l.nguyen@intel.com
 Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
@@ -50,11 +50,11 @@ Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
  luckilystar08@gmail.com, emil.s.tantilov@intel.com, richardcochran@gmail.com,
  milena.olech@intel.com, konstantin.ilichev@intel.com, stable@vger.kernel.org,
  Samuel.salin@intel.com
-Date: Sat, 05 Dec 2026 20:47:12 +0000
-Message-ID: <179650363281.3148.9057377963791505666@kernel.org>
-In-Reply-To: <20261204194642.3048406-4-anthony.l.nguyen@intel.com>
-References: <20261204194642.3048406-4-anthony.l.nguyen@intel.com>
-X-sashiko-severity: Low
+Date: Sat, 05 Dec 2026 20:47:14 +0000
+Message-ID: <179650363435.3148.5986441091831968573@kernel.org>
+In-Reply-To: <20261204194642.3048406-5-anthony.l.nguyen@intel.com>
+References: <20261204194642.3048406-5-anthony.l.nguyen@intel.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -67,212 +67,221 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 2 (1) · Low: 0
 
-- [Low] On remove, the fix only works together with the mbx_task drain
-  added by the previous patch in the series ("idpf: ignore Tx timestamp…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] On shutdown, one slow mailbox reply makes the driver give up
+  on the rest of the device teardown, which can bring back the bug this…
+- [Medium] When the control plane stops answering, shutdown can now hang
+  for up to 60 s per PF.
 
 Pre-existing issues:
-- [High] This patch did not introduce the problem: the same link-event
-  use-after-free stays reachable on teardown paths that do not set…
-- [High] This patch did not introduce the problem: a link event can see a
-  vport before its netdev is set.
-- [High] This patch did not introduce the problem:
-  idpf_handle_event_link() can wake the TX queues of a vport whose…
+- [Medium] idpf_mac_filter_async_handler() (idpf_virtchnl.c:3892) indexes
+  adapter->vport_config[] with the vport_id the device assigned…
 
 --
 
-idpf: ignore link events once removal has started
+idpf: keep the mailbox up while tearing down vports on shutdown
 
-This patch makes idpf_handle_event_link() return early once
-IDPF_REMOVE_IN_PROG is set. On remove, it relies on the mbx_task drain
-added by the previous patch, so a link event is either handled before the
-vports are torn down or ignored. The commit message notes that hard reset
-still has the window and that shutdown is handled later in the series.
+This commit sets IDPF_REMOVE_IN_PROG at the start of idpf_shutdown(). With
+the flag set, idpf_vc_core_deinit() keeps the virtchnl transaction manager
+up while the vports are destroyed, so the device is told the vports and
+queues are gone before a warm reboot. It also caps each teardown
+transaction at 500 ms through a new adapter->vc_xn_timeout_ms, and fails
+later synchronous ones at once after the first shortened one times out.
+
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf_main.c b/drivers/net/ethernet/intel/idpf/idpf_main.c
+> index 129bccaa6baa8..21be83dc82b1b 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf_main.c
+> +++ b/drivers/net/ethernet/intel/idpf/idpf_main.c
+> @@ -194,8 +194,18 @@ static void idpf_shutdown(struct pci_dev *pdev)
+>  {
+>  	struct idpf_adapter *adapter = pci_get_drvdata(pdev);
+>  
+> +	/* As in idpf_remove(): keep the event task from being requeued, and
+> +	 * destroy the vports while the mailbox is still up.
+> +	 */
+> +	set_bit(IDPF_REMOVE_IN_PROG, adapter->flags);
+>  	cancel_delayed_work_sync(&adapter->serv_task);
+>  	cancel_delayed_work_sync(&adapter->vc_event_task);
+
+[Severity: Medium]
+
+Can this make a reboot wait up to 60 s per PF when the control plane has
+stopped answering?
+
+With IDPF_REMOVE_IN_PROG set here, idpf_vc_core_deinit() takes the
+remove_in_prog branch. That branch runs libie_ctlq_xn_shutdown() only
+after idpf_deinit_task(). idpf_shutdown() does not cancel stats_task, and
+idpf_deinit_task() waits for it while the transaction manager is still up:
+
+idpf_shutdown()
+  idpf_vc_core_deinit()
+    idpf_deinit_task()
+      cancel_delayed_work_sync(&adapter->stats_task);
+
+Suppose idpf_statistics_task() is already blocked in libie_ctlq_xn_send()
+on a GET_STATS that read vc_xn_timeout_ms before the WRITE_ONCE() below.
+It then waits in wait_for_completion_timeout() for the full
+IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC.
+
+Before this patch, shutdown took the !remove_in_prog branch, so
+libie_ctlq_xn_shutdown() ran first. That completes every waiting
+transaction, and the stats task returned at once.
+
+If the control plane is unresponsive, the stats task is blocked for most
+of each cycle (a 60 s wait plus the 10 s requeue). So it is likely to be
+in flight when shutdown starts. idpf_remove() already behaved this way.
+
+The commit message says "A request it already has waiting ... keeps its
+own timeouts". Is that meant to apply to shutdown too, given the stated
+goal that "an unresponsive control plane does not hold up a reboot for
+long"?
+
+> +
+> +	/* Bound the teardown transactions started from here on, so that an
+> +	 * unresponsive control plane costs a single timeout. A reset or a
+> +	 * transaction that is already running keeps its own timeouts.
+> +	 */
+> +	WRITE_ONCE(adapter->vc_xn_timeout_ms, IDPF_VC_XN_SHUTDOWN_TIMEOUT_MSEC);
+>  	idpf_vc_core_deinit(adapter);
+>  	idpf_deinit_dflt_mbx(adapter);
+
+[Severity: Medium]
+
+This is a pre-existing issue, not one introduced by this patch. Because
+the transaction manager now stays up during the shutdown teardown, async
+MAC filter error replies can be handled in a new window.
+idpf_vport_dealloc() also calls idpf_del_all_mac_filters() on shutdown
+now. In idpf_mac_filter_async_handler(), vport_config is indexed by the
+vport_id the device assigned, not by the driver's slot index:
+
+drivers/net/ethernet/intel/idpf/idpf_virtchnl.c:idpf_mac_filter_async_handler() {
+    ...
+	vport = idpf_vid_to_vport(adapter, le32_to_cpu(ma_list->vport_id));
+	if (!vport)
+		goto invalid_payload;
+
+	vport_config = adapter->vport_config[le32_to_cpu(ma_list->vport_id)];
+    ...
+}
+
+idpf_vid_to_vport() maps vport_id to a slot through adapter->vport_ids[].
+Other users of the same list index by slot, for example
+idpf_del_all_mac_filters():
+
+	vport_config = vport->adapter->vport_config[vport->idx];
+
+What happens if the device assigns a vport_id that differs from the slot
+index? The handler could work on the wrong mac_filter_list or hit a NULL
+vport_config. If vport_id >= max_vports, it could also read past the end
+of vport_config[] and then call list_del() through that pointer.
+
+Should this use vport->idx instead?
+
+[ ... ]
 
 > diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-> index 348c7875134ad..854eb1f1ada4c 100644
+> index 854eb1f1ada4c..e7a8ccbc35857 100644
 > --- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
 > +++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-> @@ -41,6 +41,10 @@ static void idpf_handle_event_link(struct idpf_adapter *adapter,
->  	struct idpf_netdev_priv *np;
->  	struct idpf_vport *vport;
+
+[ ... ]
+
+>  int idpf_send_mb_msg(struct idpf_adapter *adapter,
+>  		     struct libie_ctlq_xn_send_params *xn_params,
+>  		     void *send_buf, size_t send_buf_size)
+>  {
+> +	u32 timeout_ms = READ_ONCE(adapter->vc_xn_timeout_ms);
+>  	struct libie_ctlq_msg ctlq_msg = {};
+> +	int err = 0;
 >  
-> +	/* The vports are released on remove and shutdown */
-> +	if (test_bit(IDPF_REMOVE_IN_PROG, adapter->flags))
-> +		return;
+> -	if (idpf_is_reset_detected(adapter)) {
+> +	if (idpf_is_reset_detected(adapter))
+> +		err = -EBUSY;
+> +	else if (!timeout_ms)
+> +		err = -ETIMEDOUT;
 > +
+> +	if (err) {
+>  		if (!libie_cp_can_send_onstack(send_buf_size))
+>  			kfree(send_buf);
+>  
+> -		return -EBUSY;
+> +		return err;
+>  	}
 
-[Severity: Low]
+[ ... ]
 
-On remove, this check only closes the window when combined with the
-mbx_task drain from the previous patch in the series ("idpf: ignore Tx
-timestamp replies once removal has started"). That drain is in
-idpf_vc_core_deinit():
+> @@ -219,10 +231,15 @@ int idpf_send_mb_msg(struct idpf_adapter *adapter,
+>  	xn_params->xnm = adapter->xnm;
+>  	xn_params->ctlq = xn_params->ctlq ? xn_params->ctlq : adapter->asq;
+>  	xn_params->rel_tx_buf = kfree;
+> +	xn_params->timeout_ms = min_t(u64, xn_params->timeout_ms, timeout_ms);
+>  
+>  	idpf_mb_clean(xn_params->ctlq, false);
+>  
+> -	return libie_ctlq_xn_send(xn_params);
+> +	err = libie_ctlq_xn_send(xn_params);
+> +	if (err == -ETIMEDOUT && timeout_ms < IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC)
+> +		WRITE_ONCE(adapter->vc_xn_timeout_ms, 0);
 
-	} else {
-		...
-		cancel_delayed_work_sync(&adapter->mbx_task);
-		queue_delayed_work(adapter->mbx_wq, &adapter->mbx_task, 0);
-	}
+[Severity: Medium]
 
-Without the drain, this test_bit() is check-then-act. Suppose an mbx_task
-passed the check before idpf_remove() set IDPF_REMOVE_IN_PROG. It can still
-be inside idpf_handle_event_link() when
-idpf_deinit_task()->idpf_vport_dealloc() frees the vport.
+Can one slow reply from a control plane that is still alive cancel the
+rest of the shutdown teardown?
 
-The previous patch has Fixes: 1a49cf814fe1. This patch has
-Fixes: 02cbfba1add5 and a plain Cc: stable, with no note about the
-prerequisite. Some stable trees have 02cbfba1add5 but not 1a49cf814fe1
-(6.12.y, for example). Those trees would not pick up the previous patch,
-and its context (idpf_ptp_release()) does not exist there.
+idpf_shutdown() sets vc_xn_timeout_ms to IDPF_VC_XN_SHUTDOWN_TIMEOUT_MSEC
+(500). The first -ETIMEDOUT under that cap sets it to 0. After that,
+every idpf_send_mb_msg() call fails the !timeout_ms check above and
+returns -ETIMEDOUT without putting anything on the ASQ. This happens even
+though idpf_is_reset_detected() still sees a live ARQ.
 
-In those trees this statement from the commit message would not hold:
+DISABLE_VPORT is the first message sent from idpf_vport_stop(). If it
+takes longer than 500 ms, the rest of the teardown goes like this:
 
-  "on remove a link event is either handled before the vports are torn
-  down or ignored"
+idpf_shutdown()
+  idpf_vc_core_deinit()
+    idpf_deinit_task()
+      idpf_vport_dealloc()
+        idpf_vport_stop()
+          idpf_send_disable_vport_msg()            <- times out, cap set to 0
+          idpf_send_disable_queues_msg()           <- not sent
+          idpf_send_map_unmap_queue_vector_msg()   <- not sent
+          ...
+          idpf_vport_queues_rel()                  <- rings freed
+        idpf_vport_rel()
+          idpf_send_destroy_vport_msg()            <- not sent
 
-The race would only be narrowed.
+Every later vport is affected the same way. DEALLOC_VECTORS from
+idpf_intr_rel() is not sent either.
 
-Could the stable tag get a "# depends on" note? Alternatively, the drain
-could be split out with a Fixes tag that covers 02cbfba1add5.
+idpf_vport_stop() ignores those return values. It frees the Tx, Rx and
+completion rings while the device may still have the queues enabled.
+Wouldn't that leave the device in the state the commit message
+describes, writing SW_MARKER completions into the next kernel's memory
+after a warm reboot?
 
->  	vport = idpf_vid_to_vport(adapter, le32_to_cpu(v2e->vport_id));
+The commit message measured about 300 ms for DEALLOC_VECTORS on an idle
+control plane. That is 60% of the 500 ms budget, while the normal
+timeout is 60 s.
 
-[Severity: High]
+Would a larger shutdown budget help here? Another option would be to set
+the cap to 0 only once the device also looks dead. Either would avoid
+dropping the teardown messages when the control plane is only slow.
 
-This is a pre-existing issue and was not introduced by this patch. The
-same use-after-free can still happen on teardown paths that never set
-IDPF_REMOVE_IN_PROG.
+> +
+> +	return err;
+>  }
 
-The commit message already mentions hard reset. idpf_init_hard_reset()
-calls idpf_vc_core_deinit() with remove_in_prog false. So mbx_task is not
-drained before idpf_deinit_task(), and it is only cancelled afterwards:
-
-	idpf_ptp_release(adapter);
-	idpf_deinit_task(adapter);
-	...
-	cancel_delayed_work_sync(&adapter->serv_task);
-	cancel_delayed_work_sync(&adapter->mbx_task);
-
-The commit message does not mention the unwind_vports error path in
-idpf_init_task(), which has the same problem. It frees the vports while
-mbx_task is live and cancels mbx_task only afterwards:
-
-unwind_vports:
-	if (default_vport) {
-		for (index = 0; index < adapter->max_vports; index++) {
-			if (adapter->vports[index])
-				idpf_vport_dealloc(adapter->vports[index]);
-		}
-	}
-	...
-	if (test_and_clear_bit(IDPF_HR_DRV_LOAD, adapter->flags)) {
-		cancel_delayed_work_sync(&adapter->serv_task);
-		cancel_delayed_work_sync(&adapter->mbx_task);
-	}
-
-libie_ctlq_xn_shutdown() does not stop these events. libie_ctlq_xn_recv()
-still passes any message that libie_ctlq_xn_process_recv() does not claim
-to params->ctlq_msg_handler. So unsolicited VIRTCHNL2_EVENT_LINK_CHANGE
-messages keep arriving.
-
-IDPF_HR_RESET_IN_PROG is set on both paths, so idpf_vport_dealloc() skips
-idpf_decfg_netdev(). It then frees the vport before clearing its slot:
-
-	idpf_vport_rel(vport);      <-- kfree(vport)
-
-	adapter->vports[i] = NULL;
-
-Can a concurrent link event get the vport from idpf_vid_to_vport() and
-then read vport->netdev and read/write vport->link_up after the kfree()?
-
-This could be triggered by a driver-initiated function reset (for example
-after a Tx timeout). It could also be triggered by an idpf_init_task()
-failure after at least one vport was allocated.
-
-The shutdown part of this is fixed later in the series by "idpf: keep the
-mailbox up while tearing down vports on shutdown". That patch sets
-IDPF_REMOVE_IN_PROG at the start of idpf_shutdown().
-
->  	if (!vport) {
->  		dev_err_ratelimited(&adapter->pdev->dev, "Failed to find vport_id %d for link event\n",
-
-[Severity: High]
-
-This is also a pre-existing issue and was not introduced by this patch.
-Can a link event see a vport before its netdev has been set?
-
-idpf_vport_alloc() publishes the vport with plain stores:
-
-	adapter->vports[idx] = vport;
-	adapter->vport_ids[idx] = idpf_get_vport_id(vport);
-
-vport->netdev is only assigned later, when idpf_init_task() calls
-idpf_cfg_netdev():
-
-	if (idpf_cfg_netdev(vport))
-		goto unwind_vports;
-
-At that point mbx_task is already running and IDPF_REMOVE_IN_PROG is
-clear. Suppose a VIRTCHNL2_EVENT_LINK_CHANGE for the new vport_id arrives
-in that window. idpf_vid_to_vport() returns a vport whose netdev is still
-NULL, and idpf_handle_event_link() then does:
-
-	np = netdev_priv(vport->netdev);
-
-	np->link_speed_mbps = le32_to_cpu(v2e->link_speed);
-
-Would this write through netdev_priv(NULL) and oops?
-
-The window is open on every probe and after every hard reset. On the first
-probe it also includes the sleeping alloc_etherdev_mqs().
-
-[Severity: High]
-
-This is another pre-existing race in this handler and was not introduced
-by this patch. Can a link event wake the TX queues of a vport while it is
-being stopped?
-
-idpf_handle_event_link() runs without rtnl or vport_ctrl_lock and does:
-
-	vport->link_up = v2e->link_status;
-
-	if (!test_bit(IDPF_VPORT_UP, np->state))
-		return;
-
-	if (vport->link_up) {
-		netif_tx_start_all_queues(vport->netdev);
-		netif_carrier_on(vport->netdev);
-
-idpf_vport_stop() clears IDPF_VPORT_UP only after the queues are freed:
-
-	vport->link_up = false;
-	idpf_vport_intr_deinit(vport, rsrc);
-	idpf_xdp_rxq_info_deinit_all(rsrc);
-	idpf_vport_queues_rel(vport, rsrc);
-	idpf_vport_intr_rel(rsrc);
-	clear_bit(IDPF_VPORT_UP, np->state);
-
-Consider a link-up event handled between the link_up = false store and the
-clear_bit(). It would see link_up change and pass the IDPF_VPORT_UP test.
-It would then restart all TX queues and turn the carrier on.
-
-On the soft reset path (ethtool -L/-G or an MTU change on an up
-interface), the stack can then call idpf_tx_start(), which does:
-
-	tx_q = vport->txqs[skb_get_queue_mapping(skb)];
-
-After idpf_vport_queues_rel() that pointer is NULL. After this memcpy() in
-idpf_initiate_soft_reset() it is the stale, freed pointer:
-
-	memcpy(vport, new_vport, offsetof(struct idpf_vport, link_up));
-
-It stays that way until idpf_vport_open() reallocates the queues.
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204194642.3048406-1-anthony.l.nguyen%40intel.com
