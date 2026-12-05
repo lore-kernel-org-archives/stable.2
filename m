@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796433906;
-	b=FynFQPf6RKBFo/vzqrCyWs0Hof8OwLCf1O9dn61dmfTRxPsd2D7Ml1o9J0OD1tqMWxYV
-	 yeQ/pmIRporc6NGEzkVrOMfq7KkTlS1UsqP+Jp+Ef6n1OJacJF1zTMf/zShQztMkk8N1X
-	 tU1mc/ZlIt9h4JXbV1VAGg+rvaSNx475bXRlhuhMTzAAx4oKTazGXd6I/41OTkDuTOJhv
-	 Wv6L9HgQ9Ny4uOhQ0VxzE6FY9wgB2GEm4FjgwO2m80wGZKmhKfEn/Y5ibws4kRqhnSVyC
-	 humnaH16JpKC1d9IHJE6ZzcXp0xmqvvByR/Rt/bUAHB+bMbpciPgCGWL84qi/Is6r1Q==
+	t=1796433904;
+	b=EP3JFosGsPrKow3d+tYQqaQCEL02T8hFcir2DsrWGVh6qja5m1JCqo8dygzQ9M0Ak6nU
+	 wSrnhVFb3vBxqdsOGtmHk2dhKyiwVpO2T022svVflCbo1QMl+h+tjT5u8019QeYjSO0Cg
+	 5qPDS8dsReJTCsNU/0dXKAI7v9sqfjx+PSEl4dZwCF2ac4j+aZC60DDX5/9F+5N7BD4xa
+	 +lbyKFPO1ViQXk3IA2IRSpg7+6tHtuzdKWwIScxOuRWZplHSzW91V5bOdaB9P+W38wKF6
+	 CBUhANqA6afyTsmpmV+d6vkzC53LMBi1JdRB/DwmYi7Po/ghf+90Cvj1vzak6q5TdTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433906;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433904;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=H0vpOBAZb19f7tCbNV+4nyaZLVAG/NVK+89SMsbOawc=;
-	b=NBPzj6z3qYqqjGM+A8CfeFDOxQephazGBTv4wWMcxNFiuqsy2Mi8OGXlF5n7Lf9RwqR/
-	 DSeIeLm29C2sN1YVI9Jbc6HFZu92Bgfd0SoGaofj6LCAsdRkONbv8A/Y7c6Ufb7PW0TR7
-	 Jo7rYelOusqcScT1XeuNN7OdqXPh/G4MiKpaH85NvGzLZos+ZiZkNwNB0AvTl3V+345ug
-	 VDriD185V3vpo7lRR80ZZqvfDwFmiY+FIxx49LiQx7xZUntmHkjIbq38Fl8YSOf5Vi2kv
-	 W8hr8ZbJcpZ9eLbk1OtxrvM39Jq29TeMzxcO8xoVGIVjeCeO0cPcaTA0nnvkjiAPWMQ==
+	bh=yos2cub1bViWNzj/0jdhwUWCIu9slZP2SGvule166h8=;
+	b=FSCEWJyejv10HKFSfCojqgHs1Lck5q2Qq0WqpVyE4B90LgnSFVrFymQYEd+TNBtKwR9m
+	 YAEogWQpAWdqIp2d2OVew3Vn8dLLnnRC1VJQVbUOaj4XnAFDu0h/pT50XNR8mQKZQef6N
+	 eFrsK7c1xx7vvgKOPV4bc1yHLTfijdQ3RD69UFlhMSTWIgwznwZPO+7AEnM98j9LcbHeO
+	 I/uD6kKndw8yYE12Dqc8H9JGbNt7QMgZSUZjNQ7uM1tgB2tEyDltDbQ6o9w9xpt57qJUY
+	 kByEJ5mSnoTtxecUJRiMzUhfp+asyu8BxhNY1+3sKvJRkcG230dNNhhZOjBHtmLO5kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kyAqkDZl;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=X2PJYXha;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C647606A339;
-	Sat,  5 Dec 2026 01:25:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C647606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D560606A32F;
+	Sat,  5 Dec 2026 01:25:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D560606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kyAqkDZl
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=X2PJYXha
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=H0
-	vpOBAZb19f7tCbNV+4nyaZLVAG/NVK+89SMsbOawc=; b=kyAqkDZlQS6JSkHg4v
-	V2bRzN4WMtAWoCUVAtvY8Iwxy1WL1y9oCi8UJnslCH7mhcWb5HMMTvidTVO5qnFk
-	UqJn+GLScIOu4g33mK6AlEOVjvUtByj3kOFcyVaUiaoyN+lFA4iWaCrDLtauS6Bv
-	XGsknoaPklk7elXqMESSJ5Scs=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=yo
+	s2cub1bViWNzj/0jdhwUWCIu9slZP2SGvule166h8=; b=X2PJYXhaO0UfHHcZYA
+	xA+6M05iPBmbpA5/L72wNX5vx1av5XYJjJ38XT9Std+jzrPjiCk8Qq77e4YMwoS6
+	P6e+UAdntmBXaQQykMQ2qI4VOwHQfZIDb1wh2QkPUieyAee9O8FO9SuXFJmLKF00
+	lTaTdxIq5BtXXuKJBCX83fQ+U=
 Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wBXXZblZxNrtH68Lg--.58234S2;
-	Sat, 05 Dec 2026 09:24:54 +0800 (CST)
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDXtiPZZxNrJd4IMg--.15719S2;
+	Sat, 05 Dec 2026 09:24:42 +0800 (CST)
 From: Shirong Zhao <shxzhaosr@163.com>
-To: Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>
-Cc: Jacek Anaszewski <jacek.anaszewski@gmail.com>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+Cc: Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Bryan O'Donoghue <bod@kernel.org>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
 	linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	stable@vger.kernel.org,
 	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH] media: s5p-jpeg: reject zero-sized compose rectangle
-Date: Sat,  5 Dec 2026 09:24:52 +0800
-Message-ID: <20261205012452.160-1-shxzhaosr@163.com>
+Subject: [PATCH] media: venus: venc: avoid modulo by zero when computing B-frames
+Date: Sat,  5 Dec 2026 09:24:40 +0800
+Message-ID: <20261205012440.140-1-shxzhaosr@163.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -64,44 +65,55 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBXXZblZxNrtH68Lg--.58234S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7GryUKrW8Aw4ftw47WrWrAFb_yoW8JrWDpa
-	yfCr9rAFyDGw4kXr1UW347uFW5W3s8JFW0gF47u348J3y5WrnrAw1j9as8ZF1DXr1vkFWF
-	vay0vry3GFWqvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piTGQ3UUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7gay8GsTZ+bd8QAA3-
+X-CM-TRANSID:_____wDXtiPZZxNrJd4IMg--.15719S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw4fuF4UAF4kuFy8AFWkZwb_yoW8AryDpr
+	WIkrZavF1rJF4Yqa4kAw1kGF93C3sYqay5Gr9F9w1Sy3sxJa4Sg3Wjq3y5Cr9rJFn3Zw17
+	XrWavr9IgF4Yg3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zN4EiUUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7hqv7WsTZ9rcXgAA3x
 
-s5p_jpeg_s_selection() passes the userspace-supplied V4L2_SEL_TGT_COMPOSE
-rectangle straight to exynos3250_jpeg_try_downscale(), which immediately
-does
+venc_calc_bpframes() computes half = (gop_size - 1) >> 1, then starts
+b = p = half and runs
 
-	w_ratio = ctx->out_q.w / r->width;
-	h_ratio = ctx->out_q.h / r->height;
+	for (; b <= gop_size - 1; b++, p--) {
+		if (b % p)
+			...
 
-A VIDIOC_S_SELECTION with a zero width or height therefore divides by
-zero in the kernel.  Nothing validates the rectangle before the divide.
+p decreases by one per iteration while b increases.  For small GOP sizes
+p reaches 0 before the loop bound is hit, so b % p becomes b % 0 and the
+kernel raises a divide error.  This happens for gop_size 1..6 (e.g. gop 3
+with conseq_b >= 2: b=1,p=1 passes, then b=2,p=0 -> 2 % 0).  Both
+V4L2_CID_MPEG_VIDEO_GOP_SIZE (0..65535) and
+V4L2_CID_MPEG_VIDEO_B_FRAMES (0..4) are user controls, so userspace can
+trigger it through the V4L2 control API.
 
-Reject a zero-sized rectangle up front.
+Stop the loop once p reaches 0; no valid B/P split can have p == 0, and
+the existing !found path then rejects the configuration.
 
-Fixes: 3246fdaa0ac2 ("[media] s5p-jpeg: Add support for Exynos3250 SoC")
+Fixes: 8fc58186bb41 ("media: venus: venc: set correctly GOP size and number of B-frames")
 Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
 ---
- drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/media/platform/qcom/venus/venc_ctrls.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-index 7670cc7..2e8e13a 100644
---- a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-+++ b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-@@ -1703,6 +1703,9 @@ static int exynos3250_jpeg_try_downscale(struct s5p_jpeg_ctx *ctx,
- {
- 	int w_ratio, h_ratio, scale_factor, cur_ratio, i;
+diff --git a/drivers/media/platform/qcom/venus/venc_ctrls.c b/drivers/media/platform/qcom/venus/venc_ctrls.c
+index 4d36c44..49f3d62 100644
+--- a/drivers/media/platform/qcom/venus/venc_ctrls.c
++++ b/drivers/media/platform/qcom/venus/venc_ctrls.c
+@@ -40,7 +40,13 @@ static int venc_calc_bpframes(u32 gop_size, u32 conseq_b, u32 *bf, u32 *pf)
  
-+	if (!r->width || !r->height)
-+		return -EINVAL;
-+
- 	w_ratio = ctx->out_q.w / r->width;
- 	h_ratio = ctx->out_q.h / r->height;
+ 	b = p = half;
+ 
+-	for (; b <= gop_size - 1; b++, p--) {
++	/*
++	 * p starts at half and decreases by one each iteration.  For small GOP
++	 * sizes it reaches 0 while b <= gop_size - 1, and the modulo below would
++	 * then be b % 0.  Stop the loop before that; a layout that needs p == 0
++	 * cannot be satisfied anyway and is rejected below.
++	 */
++	for (; b <= gop_size - 1 && p; b++, p--) {
+ 		if (b % p)
+ 			continue;
  
 -- 
 2.53.0
