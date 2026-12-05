@@ -1,52 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=99.33.87.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796513049;
-	b=fH8K7ZxDGI3fHUoMQAx1P5fPodUw5HzvbYWfEsYwMzI7L908pbg7wvyVpqhqHUaOgA1p
-	 nUYhPvvEFDVfQQQvhcFJSXRKjZElyusCcQeiOZpLeVg8hIhZlTGll32AGL97XHAT5jm/K
-	 KChNPy0VM53w4fLZ6mctZlGj0ioqC6TseFHyl9RVtVm2GFDgfnh17vYp0shf/s6M0sP5f
-	 U0+vjxmbvoXQNdhvucTPkfmEb1N1wuFyQyR+cwWG0a1bBibOElqfhFxOmkj0PNRjCmzyr
-	 2lxLVEi4IRVowNRNF+IBx33EgMslb8CIQSZQOkB/e7vVsdCiBRZoVp/DcCzff/1oNIA==
+	t=1796513731;
+	b=U6Evi17pITRyqlgzZy/aZid0/+72FDn2sjPM7vjJcjRXQd6GVBi/G9dCbFniJuDrTvGe
+	 ovhJnAlRG/rV2WIZqm0k31RJwctdMRos7bqBpdAE+UFK9W4TXNoCyFiIWXwke62NSJVZE
+	 //xEvSoN7vaOPXqePzNG10bR9dH24MxZMcG7e4Ij23N8LruTFZHEwls95fSoh0fJsgRP2
+	 uvj+7yW3Q2qDQwKmrAOuhTgjXynl46/ULCi3Yibk8e3W7zXVO7ESuJ8NjEwZFOa4aK1Ll
+	 8mM4kdOwQRkdP+QhE684x92i3oJ9tGVicrqvtlb9se5OL7H7n9I1grQkhfRVjYp+w4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796513049;
-	h=DMARC-Filter:Received:Date:From:X-X-Sender:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=igEuJ2lNBLZt9XoKzEAMBsN0eX3OJ+PZ99UU+XvvbR8=;
-	b=l4UdWkOmFJ8eFtFmMgGPuoxt1derfd41yztn5oDCBylHGGZX6eO/j0L5rYXdby3IL0nc
-	 01JfIoCT869RFqMj7a5fuoIF3j4Y6iXxEqAEsTn8WZvoZq0vYm9EGXfI1EDONluvmM9Dl
-	 y8j9vHEkjYV7TYzBYrQfF6sCDZ/blQFWqOQV9YAAHQhds/pptRjmAdi3XYpZh47+21Z2v
-	 9OoaCxf5xOLZdxjI/zdKOk0xOHW0oCMTABmnvEPkLXslI/1bNvNgot6uvbn0gRCIEU8wM
-	 wQocArksdiW73BPf9jxf0ftHDimDuIjXLges53l3eN9KdWS6b99aUdP+0gcfY5fvYVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796513731;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=SkIvspbBLqGTeNMR3/H9k1L2QnV+hRtShgJ8p6nGZVU=;
+	b=2yXfSERQuJ14POHOwC7+faiE/IhAYQdQXZYepaECJWnxql74J/8smqoEZSxodKgY773I
+	 0UmcitcVd8X7GvfNXIloFTHjN+5+cBFugIGqbPA92jKEQTadoAtkXj9Pr/ZB+Ms5WcEyN
+	 XSF32HkkALx7r5Gi5OKzG26ieTUHDe568rhdgPqzycs8n8cHXSDef31XgLiE0jXH8IB1p
+	 UrHj8BmjPsFf4jExFqwAUbWqV3alGIJJiCfzoXkvxDUcxAtwvRZV9CR4rwu0Qsh9ONmHz
+	 tJw7jTes924AqU6rjoG/dvOPJOqHz8Zwlmucr049tdKTlnGRJtQsr3kegb0c04Kh0BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=aaazen.com;
-	spf=pass smtp.mailfrom=aaazen.com;
-	arc=none smtp.remote-ip=99.33.87.210
-Received: from mail.aaazen.com (99-33-87-210.lightspeed.sntcca.sbcglobal.net [99.33.87.210])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Co5/wElL";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28663606A31F;
-	Sat,  5 Dec 2026 23:24:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28663606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=aaazen.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aaazen.com
-Received: from localhost (localhost [127.0.0.1])
-	by thursday.test (OpenSMTPD) with ESMTP id 1ae91bd1;
-	Sat, 5 Dec 2026 15:24:02 -0800 (PST)
-Date: Sat, 5 Dec 2026 15:24:02 -0800 (PST)
-From: Richard Narron <richard@aaazen.com>
-X-X-Sender: richard@thursday.test
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-cc: stable@vger.kernel.org, patches@lists.linux.dev, 
-    linux-kernel@vger.kernel.org, torvalds@linux-foundation.org, 
-    akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org, 
-    patches@kernelci.org, lkft-triage@lists.linaro.org, pavel@nabladev.com, 
-    jonathanh@nvidia.com, f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, 
-    rwarsow@gmx.de, conor@kernel.org, hargar@microsoft.com, broonie@kernel.org, 
-    achill@achill.org, sr@sladewatkins.com
-Subject: Re: [PATCH 6.12 000/555] 6.12.121-rc1 review
-In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
-Message-ID: <5915749-a5e6-2e59-beba-1afc542e338e@aaazen.com>
-References: <20261204100603.988357525@linuxfoundation.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1FD6606A31F;
+	Sat,  5 Dec 2026 23:35:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Co5/wElL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39A3F1F0092B;
+	Sat,  5 Dec 2026 23:35:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796513730;
+	bh=SkIvspbBLqGTeNMR3/H9k1L2QnV+hRtShgJ8p6nGZVU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Co5/wElLnHQam2cwS1mvt81GM3/0gbyMqdkmG/yW6DDEyKttsPwMpnWRgzzrM56gJ
+	 zoEvH/SR5RE99n1xRltHkq/vmaSQnC/ie6OqSlc80XxnbXJvlc8eQAJlo39RMWo4yU
+	 tT5SV06pUQfsgK/sE6eUjzT0cy7jhb+2D1ZjLn4DYISC3PaF8nfT599PqeblM0+Tkl
+	 UVsmYm+7z3u7Kybo2AQm1k/Gt9ruvCAB3gjGAlWRyepCcOCAWOxLHFvhQIAH/6+BbD
+	 doshhQqyjO4al5Wa8D3ZNr6HMAE45tc2SHGt1edS0tD/NBI/1grcv3jldIMmB103lC
+	 QFPZi1uFrIPjw==
+Message-ID: <94316689-90c7-4284-a35c-fdffb6fa3a8c@kernel.org>
+Date: Sun, 6 Dec 2026 08:35:27 +0900
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,25 +51,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/3] dm zoned: handle labels that are not
+ NUL-terminated
+To: Yingjie Wang <x-professor@outlook.com>, Alasdair Kergon <agk@redhat.com>,
+ Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
+ Benjamin Marzinski <bmarzins@redhat.com>
+Cc: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ Hannes Reinecke <hare@suse.de>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>
+References: <20261203090240.1180833-1-x-professor@outlook.com>
+ <20261203090306.1181043-1-x-professor@outlook.com>
+ <68eb8bee-1ab7-483d-a589-8dbd65ef3e64@kernel.org>
+ <20261205062130.2080494-1-x-professor@outlook.com>
+Content-Language: en-US
+From: Damien Le Moal <dlemoal@kernel.org>
+Organization: Western Digital Research
+In-Reply-To: <20261205062130.2080494-1-x-professor@outlook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, 4 Dec 2026, Greg Kroah-Hartman wrote:
+On 12/5/26 15:21, Yingjie Wang wrote:
+> Hi Damien,
+> 
+> On 12/4/26 16:42, Damien Le Moal wrote:
+>>>  		if (strlen(zmd->label) &&
+>>>  		    memcmp(zmd->label, sb->dmz_label, BDEVNAME_SIZE)) {
+>>> -			dmz_dev_err(dev, "mismatching DM-Zoned label, is %s expected %s",
+>>> +			dmz_dev_err(dev, "mismatching DM-Zoned label, is %.32s expected %s",
+>>
+>> The copy of the label is at most BDEVNAME_SIZE, so the +1 char is always NUL and
+>> this change is not needed.
+>>
+>>>  				    sb->dmz_label, zmd->label);
+> 
+> The %.32s is for sb->dmz_label, the label in the superblock being
+> checked, not for the copy in zmd->label.  sb->dmz_label is the 32-byte
+> field in the metadata block, so if the label on disk uses all 32 bytes,
+> %s reads on into the UUIDs and reserved bytes after it, and past the end
+> of the block if none of them is zero.  That is the second report in the
+> commit message.
+> 
+> zmd->label is NUL-terminated thanks to the extra byte, so it is still
+> printed with %s.
 
-> This is the start of the stable review cycle for the 6.12.121 release.
-> There are 555 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
->
-> Responses should be made by Sun, 06 Dec 2026 10:04:57 +0000.
-> Anything received after that time might be too late.
->
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.12.121-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.12.y
->
-Tested on   AMD  amd64 12-core and     4-core systems
-and    on Intel x86-64  4-core and x86 1-core systems
+Doh! I missed that. So this is good as is.
 
-Tested-by: Richard Narron <richard@aaazen.com>
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
 
+
+-- 
+Damien Le Moal
+Western Digital Research
