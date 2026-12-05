@@ -1,53 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796510043;
-	b=zgMVlp1/tcbgZ66jDCSJm4wsZ4ZXlputawjxaqS7hvoEXZS2edWnyrxyfmo8YFNHc1/h
-	 UpxFPZtEXHWu0tpbVqm2N9/zHfVF+ycPS+53QhdUyhD3iPumEhiLY6cdxP4uWfY+RJ2yg
-	 jpqHa50ydPP+rxR1SteGYAwQsWNrA+bs+cCAw0ppwbaHlVyNYssUpj0UlOr1qI1qrIhR5
-	 PPwg7ORb5uDn313LLmdJKL1tdVG3VpxPErq3pD5NyP1TffYDKu7/KyY+pPi57/59niLz1
-	 fur5WQqBNmuze86b9EJZiPQfLbOB+0rUf90tWeWO7cT4EZFeSUFL9cy/sCw8fNgwDUA==
+	t=1796510051;
+	b=YyPJBKR4L30gVOAJp5mIfUvex5d5Ozkt28R0DBbPhmrdtfIw7QjdgoRDWoXhkSM7/ck3
+	 o0NjByuajt2hZiT67TXouU3LEiD1NtFv6p6Nw9HoupZ5ZYQUAdINgi2l+dTSI/G6GCDay
+	 XAnCM6lK2UI6jT33lMCZ3+bcSPo6HahDQyy0w0h+5WMpCD+/lYcS3b1jLK2BX9Wb6q/us
+	 O6p4ABoXGY9PPVbF+ctEeCbxcNA25KVl7ZVHxRElcWgBmH8zjwfWHeY0eHhRF2RR27Y5Y
+	 k2EyVPRXmxcj+WXqCriBKhb/wzA/NLqUPbA+S7Eio0QaE1nkU6fVmlpAzlI1H8SP+bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796510043;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5EZOXkmw+nV7KvQqGZBYWku71h/JtH/iASIsIBXtSBg=;
-	b=KOubHyBGAkbEiRGbrQOY5+xa/jf+GxJlldZVH8BKyK6hGSnnil4GfWEAJxVY3NrWKf53
-	 yUGBwtHqjJjhvvuao4/a3wznAWcJTEMREfiwrW9hdk6YbltQMjV1GJhAEQjr72gyDIepG
-	 ArIBhpwqftQUVfxP1iBPzmMSE0SnckkyJdUudk3hgqAWlPVHdEeeE82/VEzZp7mIYqUHl
-	 GDbtl6FrJJIPL+2U0WHq9OcVrN1Tj9bj7/jaLMcRZTL5bRG1/mh6jsQ2E2SYmTWD39TVS
-	 b5s5xl0FCjI07+PTrW4mfuJ3bGEEPGqZRR/jrzrd5LYB/K99i5DBNJgXJdQ5AQEbl6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796510051;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=LPm9wMEEnAg6bHK8Wvs7aI0AHJMjm0YOSdGVQ0vbuVs=;
+	b=opXE71rZAbt6ULoe/ZNsYT0mbfdjae2fbglxrJYGcOQfkCvWxCkO12kiddldSp2sCi+R
+	 JHymSAztYZZYzMeHF6sxVu42hg4mvcUiU8ZoRBLd2ucSgEaBtW0JaZE7po/PtME7cs5yw
+	 Q01yCmmMtz0Am9wuTm4jYNasXJk87KJEvMZXagZVMTTwtoD32g90r6FjCH5V1XWvsE9fk
+	 NzwhQlo8YYAC8r8liCDbEiS9/scwtQCexcWS+PpggwsMFOZdDhpJlIfBFZLEciR8+Qh6e
+	 V3OnEW20Cc7L3fBn/VieJ2uKICmdCXs6ljx22TfevOvzJd1nZnYm3ijN1qZJ1A5r+tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=X6LGdtUw;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fFznO6+e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43564606A31F;
-	Sat,  5 Dec 2026 22:34:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F781606A31F;
+	Sat,  5 Dec 2026 22:34:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=X6LGdtUw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 943291F0092B;
-	Sat,  5 Dec 2026 22:34:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fFznO6+e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C9DC1F0092B;
+	Sat,  5 Dec 2026 22:34:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796510042;
-	bh=5EZOXkmw+nV7KvQqGZBYWku71h/JtH/iASIsIBXtSBg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=X6LGdtUw6zQhEs8vNH439oU7dctvGVh1l0LLhGWSPv2mxK9R1CT+5ForOlR8SbHMv
-	 1jM1FotnqsbBzXU23UVJy3+5MKAnHFPzZFo8ybagl+W6aZNZszW9DJJNx+E9BpAOh3
-	 Em7NirQS5uiHUz2Of7tYBmM4PsjQsmfvn1Y0C5hw=
-Date: Sat, 5 Dec 2026 14:34:01 -0800
+	d=linux-foundation.org; s=korg; t=1796510051;
+	bh=LPm9wMEEnAg6bHK8Wvs7aI0AHJMjm0YOSdGVQ0vbuVs=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=fFznO6+eQN3SNz9/clVG14nEbZdCiGVsoeAAobZ3K7x/8gSZwdf+UFHwTCxrGVUx2
+	 09yfigP0kji2HwukcI5cWn86s8dDxaGkAAwAxx0ixAAzZmU7cg7pJ3Gacyvrhc3nyz
+	 R8WT/FhL+XN60ALWG2TTWVfD3yGHb7W6tcuF7NuM=
+Date: Sat, 05 Dec 2026 14:34:10 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,leon@kernel.org,
+	jgg@ziepe.ca,zihengw03@163.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-To: Ziheng Wei <zihengw03@163.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] lib/test_hmm: hold devmem_lock in
- dmirror_fops_release()
-Message-Id: <20261205143401.46fc7200cfde7914ca7e34a6@linux-foundation.org>
 In-Reply-To: <20261205074354.83986-1-zihengw03@163.com>
 References: <20261205074354.83986-1-zihengw03@163.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+Subject: + lib-test_hmm-hold-devmem_lock-in-dmirror_fops_release.patch added to mm-unstable branch
+Message-Id: <20261205223411.4C9DC1F0092B@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,28 +52,80 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Sat,  5 Dec 2026 15:43:54 +0800 Ziheng Wei <zihengw03@163.com> wrote:
 
-> dmirror_fops_release() iterates mdevice->devmem_chunks[0..devmem_count-1]
-> and calls dmirror_device_evict_chunk() without holding
-> mdevice->devmem_lock. A concurrent HMM_DMIRROR_RELEASE ioctl calling
-> dmirror_device_remove_chunks() under devmem_lock can free each chunk and
-> the devmem_chunks array while dmirror_fops_release() is walking them,
-> causing a use-after-free.
-> 
-> Protect the devmem_chunks walk in dmirror_fops_release() with
-> mdevice->devmem_lock, matching dmirror_device_remove_chunks().
-> 
-> Found by LLM-assisted static analysis.
+The patch titled
+     Subject: lib/test_hmm: hold devmem_lock in dmirror_fops_release()
+has been added to the -mm mm-unstable branch.  Its filename is
+     lib-test_hmm-hold-devmem_lock-in-dmirror_fops_release.patch
 
-lgtm, thanks.
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/lib-test_hmm-hold-devmem_lock-in-dmirror_fops_release.patch
 
-> Compile-tested on x86_64.
+This patch will later appear in the mm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-That's a bit concerning.  Please find a way to runtime test things. 
-Your LLM might already be able to do this in its own sandbox.
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
+
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
+
+------------------------------------------------------
+From: Ziheng Wei <zihengw03@163.com>
+Subject: lib/test_hmm: hold devmem_lock in dmirror_fops_release()
+Date: Sat,  5 Dec 2026 15:43:54 +0800
+
+dmirror_fops_release() iterates mdevice->devmem_chunks[0..devmem_count-1]
+and calls dmirror_device_evict_chunk() without holding
+mdevice->devmem_lock.  A concurrent HMM_DMIRROR_RELEASE ioctl calling
+dmirror_device_remove_chunks() under devmem_lock can free each chunk and
+the devmem_chunks array while dmirror_fops_release() is walking them,
+causing a use-after-free.
+
+Protect the devmem_chunks walk in dmirror_fops_release() with
+mdevice->devmem_lock, matching dmirror_device_remove_chunks().
+
+Found by LLM-assisted static analysis.
+
+Link: https://patch.msgid.link/20261205074354.83986-1-zihengw03@163.com
+Fixes: 744dd97752ef ("lib: test_hmm: evict device pages on file close to avoid use-after-free")
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Leon Romanovsky <leon@kernel.org>
+Cc: <stable@vger.kernel.org>
+
+ lib/test_hmm.c |    2 ++
+ 1 file changed, 2 insertions(+)
+
+--- a/lib/test_hmm.c~lib-test_hmm-hold-devmem_lock-in-dmirror_fops_release
++++ a/lib/test_hmm.c
+@@ -245,6 +245,7 @@ static int dmirror_fops_release(struct i
+ 
+ 	mmu_interval_notifier_remove(&dmirror->notifier);
+ 
++	mutex_lock(&mdevice->devmem_lock);
+ 	if (mdevice->devmem_chunks) {
+ 		for (i = 0; i < mdevice->devmem_count; i++) {
+ 			struct dmirror_chunk *devmem =
+@@ -253,6 +254,7 @@ static int dmirror_fops_release(struct i
+ 			dmirror_device_evict_chunk(devmem);
+ 		}
+ 	}
++	mutex_unlock(&mdevice->devmem_lock);
+ 
+ 	xa_destroy(&dmirror->pt);
+ 	kfree(dmirror);
+_
+
+Patches currently in -mm which might be from zihengw03@163.com are
+
+lib-test_hmm-hold-devmem_lock-in-dmirror_fops_release.patch
 
