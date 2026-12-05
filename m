@@ -1,78 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796473119;
-	b=Uw2EcgztnLw0k3vZsgAWPEyV8xCs0YfXjP+jQUV0t4ZtkUXkjR9FFS7XPMCsJ4fBZdWO
-	 KtxwBTnqXpZjrTd5iskTC75ouwYB7gWqwHC+OVSqHz2MXehkNE5PRZtUIFeF5YQjwyD8N
-	 qnOUMEvgSJQfPNpdwJlkxtuuVBctTdE/No5dH1zzPUjpDS3sFRVKYT+5dh9GuBaRV5LKB
-	 ovZ9+UJXmW6wN34D/VMfA/2pbVElzIjE4fqELi9s6szW/gXw6X1iSynQrvntG5dStPC+0
-	 YJ0IXrFFAh5sQoZZmZDBC/TvJJBdvnX9g56gBebp/+5pg+zEvlJe2pj+KFfIJWg5FTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796473119;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=p9LH+3W0fXxAN2Y+2b0H6cznb0dMGmYx3yFn/6BhM6U=;
-	b=iA63ZvLi4kVySdMq0jOghvJC++H54Q1JHfKATaC49Y8qy0i/mDheD6N4HrqyCoGgnfYV
-	 cNdxvtrzeXQfQvTBh/oBMrSQ3Qd8udUFqQSdcv1Qky8KYZT3EtUM68Xo6zogXrQ43jS/n
-	 Zza0DIJiHA/D8QOi7NrP8mAAK2Q6arSkBzoxySRAx0EDIsU1IwLccHZgUnKE21lPRZCi6
-	 VWB6yCz0l4FT7U6Vvct/ZQOsO5mFfpHem7O0AXGcZFbeIDI1NHi/Pqobaa+0OissmtI5k
-	 LGddQa3azNll4wSScrb2sz8dyTLnEZWkIhieYfURT82HPfUcOwNc4rG8gUPElQivrow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/FsnxKj";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.205
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796473246;
+	b=h/Mif8SW5HE1kjzZq0CjkBB9RTi8aJpUYGt34by7YPwOEVcJcUNPCWX2E5Qn4u4ZF03j
+	 8U5oA+XhZaRv/OXt6qUt9srkkPJFj6yiPCxYWqXH/L5rMv3IxwifPfXGx5D+cY7KYg9jr
+	 6wj30g91dWNxhKmT+lNtyx/U6pNK6wwkv6YGbvSwaDSvrfGDv6VehsU8jcLo6IR0bvKza
+	 Nikund+tWDF3Tg/bhxUXyqCzzH4DQ+EAAMRnLZgIBK9uiD82RqNoGbAgo2mSYUnEvvhwY
+	 1xXRFTfq0T9ArBFzDrf8l+qhrTX/xu+w9/noqa8uVLbrNSyUD4dorqJ1W5GLpf83p2w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796473246;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1gL1C/5vHoQYrxRFOf9KrXOIYoUgDuXdUQxNaxIeEPs=;
+	b=puUAb5YDcBHRn6mOs8hwbnf9+4wmcaY/YkKrYuoENKZDWmLPiy37i2iybTbghznkxgz4
+	 FOVmo+2ocFFvVLYPMMABsxeG2bQL5FaKHKzqN6aRFPyItIntmfB2pO6NYJlwOTo/lHcWG
+	 6/Njy1PB/RjQPOKJ4h/ZQSpGKW404btwWteS4NmUAz/7tPkAPvxfSo7wq5iI33REBwIba
+	 oWMsl+MEKcuPps/eFS3YbOYqZPrfU2fA8iO8Ecx6LGmSfzx+XfKk123EfkMZoLgBpnMBE
+	 goRIHtz7faULtlDg+9dqudKsvkZusfksqltuAsFAZXviLFm3FLBllEeloDUYV0vRhqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=BAQn6wAx;
+	arc=none smtp.remote-ip=203.205.221.205
+Received: from out203-205-221-205.mail.qq.com (out203-205-221-205.mail.qq.com [203.205.221.205])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B81C3606A699;
-	Sat,  5 Dec 2026 12:18:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C3E606A322;
+	Sat,  5 Dec 2026 12:20:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31C3E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/FsnxKj
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796473119;
-	b=Yo0dw9/Q+yN07qICzdcfqk0h72y6h/mYH1gu3k5eGudyW+NpsgrbsK3FOWnTnzmGT00h
-	 A8YXBjCatRa3f3e5xPKri7Zt90lRLBNe4Axrh5BJ6NUSGKUvYLv85e7r+oFDaiJiB/YxG
-	 67AwTHHhyJnlcTqwyIWDiFl8eSlVR4y4zkNUNcnvQZKaK7I7iV2S0hOCLU47xqroMOY/6
-	 Dnkp2fYWFw2BEwlApfB4QGJ5s0ImXBOCPiAKy8DgtcPC7Qjp0+jL2AM1qcP6Fq0rHsrx0
-	 hflyPHKz+0HPyBDtKltt1qqoylv8yI6+GH42tkph0Rvz00oDLSUdQ9EVMl19gmYhiIg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796473119;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=p9LH+3W0fXxAN2Y+2b0H6cznb0dMGmYx3yFn/6BhM6U=;
-	b=UJsGpqwmwTHtkkgjCh9bFLm9JDwtaE3cqKZjU4klhKvbmRuF7xYk6FBRLSvYrUgUV4cf
-	 NKvMF3BwHtEN9sAYEUJJhX0S9sEkVooKYPjTHmw8tTbMqnq4dcWeRpNF2acNVM6VeXhko
-	 By20JGZHFFu68/UmUYygJGC1p9s3z/uW7NfUZ3jZ6Mb8an5s/AQJqWeWK34rnicth8Uhy
-	 2x8c+Jz6CuGtyUchWFka/w2/H/zzbQPBym26w65qpcxaaqEI6/CySLaadmCgWaBYh6g9Q
-	 duoiVtJytFaUh8WRmN3p90kgPM/jGNKlawLzKbQ/S2LrWZh/4j3w+RuXDC+qzPqpCaw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A2DBF1F00A15;
-	Sat,  5 Dec 2026 12:18:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796473119;
-	bh=p9LH+3W0fXxAN2Y+2b0H6cznb0dMGmYx3yFn/6BhM6U=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=O/FsnxKjO30lf9xkZ9DGgmmFQHT5Zf50Rl2IwswdiTALdvNrMzb7FvixQMbCc0TRN
-	 zIuxJkkY2xkxfcwneJNa3aFiE4QDZ6ySxfsNsDcT2nL6RD8P+03vNbhTEk+edR+6gY
-	 /CNcrbDHJNHF8z7Bh76qzFdyK3eDVTzYsSO7NPSwRuopn38eAJGfH2TTlmeRyNW7Ry
-	 dDPyxobj8kunsWP9eiBQpHXGtSJLeWm/sRgYSpGhUjsInQ9veqt+WTzcED8LgvvHty
-	 Hvd+GUCGitK60B12RKbwA6LyYb/BjFRhBJ12K3xaBHHUcS526iB8w2X+5WzHv0oAKC
-	 zr6JJAYsCdJ3w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 06F3550304;
-	Sat,  5 Dec 2026 12:18:38 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 12:18:38 +0000
-Subject: [PATCH] media: verisilicon: av1: Set the monochrome flag
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=BAQn6wAx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1796473232;
+	bh=1gL1C/5vHoQYrxRFOf9KrXOIYoUgDuXdUQxNaxIeEPs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=BAQn6wAxLhyeY4SYIhOBzIx4fuyTvBMIsOPyjdV1N6c01Mrm92r2ZJ9Zy8DRysBfb
+	 b1Lg7quETzimAWaWrW8lmNAK0wcJwgNUIF7nf6Bd/rOZkC+KhmYYpV4BqxYLh4MR+B
+	 HDNcgZkxFz2nKRvFglpBMwjUnsjFS9UR4xGIkFpE=
+Received: from localhost.localdomain ([107.173.101.132])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 51B20A58; Sat, 05 Dec 2026 20:20:27 +0800
+X-QQ-mid: xmsmtpt1796473227tlz1dlpo2
+Message-ID: <tencent_646202B910D8DCC6ADF5705708D37A8EA20A@qq.com>
+X-QQ-XMAILINFO: MMwjR1C73eIsVdBjes9L/IFtmE7ZxgxXsnAQ8MhcrswxGFEAAWDYu/RTZLJ++E
+	 GYmog4/EXLRjiUz3e0/qauqgLMsthdo/t4NDBYfTbRsJLM71M0iDCBhU6O/jSLAQd5SEjgjpubu4
+	 hes5oNHHEa2U3Z/b2sA9/obWb/0dJvDLR5f8sHkfaDRzbFfayMU6SHh5Gbuy1lohR4+tYUhAoIlL
+	 /94Cx9YRdSe7+O5Dh3aTaAx83Z9DkWbCV9cWQhrjIAX3Axf5gi+a9jpls5Krr+nQtpCwUClDUbYb
+	 VmRgejEAWYSwXZ2NMMWp6OieFe6oPzXSKdkA1h0qJMaS7xFkoP+8CRh+gG2W8uEvtkAbJKCZiDMl
+	 juokaIza+FwB2RPSIHrAZ6KTA3RYndgiFgvAZgCj09nCRkZu35kLMAkzsSRqQme2ZQZBB4BV38py
+	 YbAmD3fSDfXg9sCP6vZpJpdLAnV3P/1HitdLJp/5U3yd/1lfoG5y4GaGDrJ/ueF7qbQqjOe+Z8v8
+	 ceZ9AvlbjRjCzPQoO2hFb3ji4GfX63ZoqoERkTAtHdiUaw6Dyf5hAbtgfj4kd8MgHm7A7XXcxTxp
+	 zcHQbsCnsoQqYzumz7xpfwB5bRHkpgFHtfJZ37Uex/sKEyFmczNDlLdiDZm6JCMU83qCTh8ZFyoV
+	 KBCTMt9OBRTZMdYKxup4FvhbkW7sxgsFk+5KKpGwqm/VpVkVhjmvZGcGEKg+DJ8/P80WxO1xdcnC
+	 LZgB0bNq1aBv1vXzcWpCbvBcH8h9RSfPN3gk9cXEhjBaROasI3lyeLcQcQ3+1XkASkxPdIv3OlwY
+	 Y2z8u42T+d/ct6fVj1VrrdiFmCLRaQOITaNe0gKT/RHCF1/MZmQtqhwrxfoJScukQJeMv59VugMU
+	 RdkPI9zPq4pr8BtFjKtNN1WFRCoY7vzoR6n6ZybOW/uiknh2jmJ+ssicx6NsvTp9GKD0lwXuUBJF
+	 Lis5V6Jm8KmBoknDY545wXalnwE4N3pp4fmSQVVYRSP5UWbSsXMk8MmgJn3YFYLmiG5C68M/GpBp
+	 3RF6CM/2BjtIfeC1+xDQ0bAoTHDB4+ENMxbS/4UB5D4PU2k8ix
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: "Ziyou Wang (Lenovo)" <ziyou.dev@foxmail.com>
+To: lukas@wunner.de
+Cc: bhelgaas@google.com,
+	brett.creeley@amd.com,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	sathyanarayanan.kuppuswamy@linux.intel.com,
+	stable@vger.kernel.org,
+	ziyou.dev@foxmail.com
+Subject: [PATCH v3] PCI/DPC: Increase recovery timeout to 60 seconds
+Date: Sat,  5 Dec 2026 20:19:49 +0800
+X-OQ-MSGID: <20261205121949.2372405-1-ziyou.dev@foxmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <axKZk6YJzi-gvlIR@wunner.de>
+References: <axKZk6YJzi-gvlIR@wunner.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,74 +85,105 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-av1-mono-flag-v1-1-ed0773444996@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrB1wUhHqVYqLiU50ik1KoiKId
- 2+qy7f4/4AkUSVBWxwQZdOkwWdQWUA/sR8FdcgGU5mG6FEhb4Sf4AO6mUccGlez4achK5CbbxS
- n+/V7dbfTat/SL/8JnOcPIrsDJnEAAAA=
-X-Change-ID: 20261130-av1-mono-flag-d6f4a2a921be
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796473117; l=1823;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=wj/7MSvRbzYkJrdWXXBqtN55zELqMyGMhpXbxaybvD0=;
- b=L5pZRfq7gjkPdTr1vTwF/N2jIlTTzQQh/DOEDgh6goxEMFQhVavnOK5UNdEtO2oF/Q1/5wyDZ
- gbYNVOY3fE+AmE3OTBn0e/Cr4pKgFCB5berRb/cffAQ3NwebuRVCRm0
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Some NVMe devices need more than 5 seconds to recover after DPC
+containment, but pci_dpc_recovered() waits only 4 seconds.  If the device
+hasn't recovered by then, pciehp reports "device recovery failed" and
+the device is re-enumerated.
 
-The decoder's monochrome flag is always cleared, so a 4:0:0 stream is
-parsed as 4:2:0 and decodes to garbage. Set it from the sequence header.
+Move PCIE_RESET_READY_POLL_MS definition from pci.c to pci.h so it can be
+used in dpc.c.  Use PCIE_RESET_READY_POLL_MS (60 seconds) as the timeout
+so pciehp waits as long as pci_bridge_wait_for_secondary_bus() does,
+which is sufficient for all known devices.
 
-Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
+Tested with INNOGRIT NVMe SSD [1dbe:5668] with ACS Fatal error
+injection:
+
+Upstream kernel (7.3.0-master+, 4s timeout):
+  [123.018691] nvme: not ready 1023ms after DPC; waiting
+  [124.106690] nvme: not ready 2047ms after DPC; waiting
+  [125.642703] pciehp: Slot(64): Link Down
+  [126.218696] AER: subordinate device reset failed
+  [126.218700] AER: device recovery failed
+  Device re-enumerated as nvme1
+
+With this patch (60s timeout):
+  [74.894811] nvme: not ready 1023ms after DPC; waiting
+  [75.982813] nvme: not ready 2047ms after DPC; waiting
+  [78.094810] nvme: ready 4095ms after DPC
+  [78.094816] nvme: restart after slot reset
+  [78.111620] AER: device recovery successful
+  Device works normally
+
+Fixes: a97396c6eb13 ("PCI: pciehp: Ignore Link Down/Up caused by DPC")
 Cc: stable@vger.kernel.org
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Cc: Brett Creeley <brett.creeley@amd.com>
+Signed-off-by: Ziyou Wang (Lenovo) <ziyou.dev@foxmail.com>
 ---
-Tested on an Orange Pi 5 (RK3588S) with fluster av1-1-b8-24-monochrome
-and av1-1-b10-24-monochrome: luma is bit-exact (was wrong). The chroma
-planes of NV12/P010 are not written; a GREY format follows separately.
+v3: remove stale comment in pci.c, update comment in dpc.c,
+    reference pci_bridge_wait_for_secondary_bus() in commit message
 
-Developed with Claude (Anthropic), which wrote the code and the commit
-messages. I reviewed every change.
----
- drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/pci/pci.c      | 8 --------
+ drivers/pci/pci.h      | 8 ++++++++
+ drivers/pci/pcie/dpc.c | 4 ++--
+ 3 files changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-index f143df99cdb5..6c8c3f7de2dc 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-@@ -1259,7 +1259,8 @@ static void rockchip_vpu981_av1_dec_set_parameters(struct hantro_ctx *ctx)
- 		hantro_reg_write(vpu, &av1_force_interger_mv,
- 				 !!(ctrls->frame->flags & V4L2_AV1_FRAME_FLAG_FORCE_INTEGER_MV));
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 7c6f2aba8144..eaa985e250af 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -74,14 +74,6 @@ struct pci_pme_device {
+  */
+ #define PCI_RESET_WAIT 1000 /* msec */
  
--	hantro_reg_write(vpu, &av1_blackwhite_e, 0);
-+	hantro_reg_write(vpu, &av1_blackwhite_e,
-+			 !!(ctrls->sequence->flags & V4L2_AV1_SEQUENCE_FLAG_MONO_CHROME));
- 	hantro_reg_write(vpu, &av1_delta_q_res_log, ctrls->frame->quantization.delta_q_res);
- 	hantro_reg_write(vpu, &av1_delta_q_present,
- 			 !!(ctrls->frame->quantization.flags
-
----
-base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
-change-id: 20261130-av1-mono-flag-d6f4a2a921be
-
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
-
+-/*
+- * Devices may extend the 1 sec period through Request Retry Status
+- * completions (PCIe r6.0 sec 2.3.1).  The spec does not provide an upper
+- * limit, but 60 sec ought to be enough for any device to become
+- * responsive.
+- */
+-#define PCIE_RESET_READY_POLL_MS 60000 /* msec */
+-
+ static void pci_dev_d3_sleep(struct pci_dev *dev)
+ {
+ 	unsigned int delay_ms = max(dev->d3hot_delay, pci_pm_d3hot_delay);
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index 77efa4c5c960..bac130508348 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -70,6 +70,14 @@ struct pcie_tlp_log;
+  */
+ #define PCIE_RESET_CONFIG_WAIT_MS	100
+ 
++/*
++ * Devices may extend the 1 sec period through Request Retry Status
++ * completions (PCIe r6.0 sec 2.3.1).  The spec does not provide an upper
++ * limit, but 60 sec ought to be enough for any device to become
++ * responsive.
++ */
++#define PCIE_RESET_READY_POLL_MS	60000 /* msec */
++
+ /* Parameters for the waiting for link up routine */
+ #define PCIE_LINK_WAIT_MAX_RETRIES	10
+ #define PCIE_LINK_WAIT_SLEEP_MS		90
+diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
+index 2b779bd1d861..4cad4de74a9e 100644
+--- a/drivers/pci/pcie/dpc.c
++++ b/drivers/pci/pcie/dpc.c
+@@ -118,10 +118,10 @@ bool pci_dpc_recovered(struct pci_dev *pdev)
+ 	/*
+ 	 * Need a timeout in case DPC never completes due to failure of
+ 	 * dpc_wait_rp_inactive().  The spec doesn't mandate a time limit,
+-	 * but reports indicate that DPC completes within 4 seconds.
++	 * so use the same timeout as pci_bridge_wait_for_secondary_bus().
+ 	 */
+ 	wait_event_timeout(dpc_completed_waitqueue, dpc_completed(pdev),
+-			   msecs_to_jiffies(4000));
++			   msecs_to_jiffies(PCIE_RESET_READY_POLL_MS));
+ 
+ 	return test_and_clear_bit(PCI_DPC_RECOVERED, &pdev->priv_flags);
+ }
+-- 
+2.53.0
 
