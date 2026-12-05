@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796437124;
-	b=Q8XuZlISNpWdS5DqlKt8fD0DzCHW+fBVxZl2WUFQNtIt4WU8Za2oZeZj5neIuL4XW6GP
-	 TkAUDlQkYOhkButqQ2TD1vT7UuRcbfUq75zwn+5Dd9b6GoOtGrMiaqE+IY8mZRZ2uwWQ5
-	 zhGk+EHBuHHUbmLPfPuovsI6e+t3EgtY9p0wrL+tiJfvrxRv1iM1dYf+Fq8IcVJIyPhRs
-	 9fZEkj1lvrd+oqVGZimdPxBS3I2t9ckAzIIQwRkCbk4Matuogrd5fLmvR5klwQwlmd7BD
-	 L10sjJkqTj+2dwIcvuG6kiirRaMkNV95yRqq0RpPN4Q25CiwpFeOkdAhaXII+hO9AkA==
+	t=1796437287;
+	b=jweJ/WlAtM3CyE56kElJsR1pkC8oWkA6LlHaxaPBbmJ69npKMVq3TEFUHRpymDDKFeEY
+	 ImmrPmVxgbBlxRLaeM0A/ZWGuUCJv6Bx0AG17cH031vwABayMda0vsVdR2tmGRq+L9/aK
+	 Gc0Yq7UXMAy1rgLhc0UKyGVmTulZpdcc3rbPUhCfNl3mCb+db35H7WO1lI17MAvuQchID
+	 N47ToNmCOb/+/2jYJC3mQ0YOtkglBDAWONMpYgO5WzwzDSEV6EcImqIICbmoT2WI55VKh
+	 MO4FADl4608jLmb8CTceIDiEjtoC40SEPbFyVtLxVIsZHmLM6AXMK4zftFuf6I7zBPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796437124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796437287;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=+OA6Ip4EwTISE1SDyyTN/hOWEgLsmTySAZT+yeMDTL8=;
-	b=jMYX/9rPbcY2+IlQ/w022XqqZZ6/sLpA9At9YgWrHrTWNswmp75EOBUWJyaw3/U5w+ym
-	 9cpk0gPZ9fIKPijBNuYWHaa481vRFpUMDKwxdQWnhJOqvaFpU1ubMIPuMGPEbNAA6zc/4
-	 9t91IQSB+6IQInYrAmwyXHndD6j9sVIg0LlACnp0MCs2PlaoDTP5vF6b9tFTkiCy+DlCm
-	 8Ia7GrHKOILnkCiKSp1gBJOM6HLlSmTtoYRI5uTzoWPMdaHOypJWv9cxpl0sxEA3HHGvu
-	 aDkNKt0KvxMR7hw2adr6Uh/B8fkfMRCTtlOjpPxMaYJ+WHRl0cB1Rlj+A/H1HiDGXGw==
+	bh=khTcOaW3mVrksg6kqn9/Z3+BY/1TpTFzsIP9raWn0gY=;
+	b=MEg3tZRJ1t7o3D3QFHTSYijavFxc7E8m2vMxVa74n9ALkpaBP++jwDE5gvyk4DIQxObd
+	 h9gMrI7Ei9xBQRcYZeYtMiGMnuuLFc3qFvEij941bGBWP265mE1qxSV+tZL1HAN3vL6KM
+	 sVJJ9Hw+iS4RNhRA5/Q/Lrk3+tgFHYUwVAC6qvruXYSGtG+YAb4UqxvihwE0KqT8JwAvb
+	 HOjDlaBRAj6FQNklkxufvou+yJl6XTqGSaI8Kz6xkAGQLpFqduZFqlAgZlIm0VGyn8RB0
+	 V3GGdmcsqrO1+rKEHd1cwKPQTRmGmUIoRTatGHG9e7yDUbAVXqWCxGvo6q1d5UzJr8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bF5HBpR7;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HSxCQ43d;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD34606A322
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 02:18:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BD34606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C136606A322
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 02:21:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C136606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bF5HBpR7
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HSxCQ43d
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=+O
-	A6Ip4EwTISE1SDyyTN/hOWEgLsmTySAZT+yeMDTL8=; b=bF5HBpR7lNhWlN1Rli
-	5vCv1q76lciC4vGWFquiRPxd7SFl7MyY2oHI9E5ed9UrSGGxj09eaDojOOLYnLyQ
-	YlD+fsFY2ONz4svT3XDj8HKRCyXb9MnWa5vHkyURBO11e91BmcHmwImhGMmAI+L1
-	Zqo6jzCsOc5s5YWFoyBPHjWSw=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=kh
+	TcOaW3mVrksg6kqn9/Z3+BY/1TpTFzsIP9raWn0gY=; b=HSxCQ43doQLboYxwQd
+	vEDy+L2yB1xbfL00RM5kAqF5Bod9GKDYcGQSTIiuNQe1VoYCEfBwiLAtwiWIVylO
+	5C8B51RijPyWjsZVN9aHqdwRwRtyUaMd+dfn/+HUSYKzBxI/g2o7V7zRgClUCwF5
+	LBh23N5SbF41DWOyz3iswLY3M=
 Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgBHbXlSdBNrlZzCIw--.43013S2;
-	Sat, 05 Dec 2026 10:17:55 +0800 (CST)
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wC3LqIGdRNrF+XIMA--.455S2;
+	Sat, 05 Dec 2026 10:20:55 +0800 (CST)
 From: Shirong Zhao <shxzhaosr@163.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+To: Sandy Huang <hjc@rock-chips.com>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>,
 	dri-devel@lists.freedesktop.org,
-	linux-amlogic@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
 	stable@vger.kernel.org,
 	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH] drm/meson: skip invisible planes in atomic_update
-Date: Sat,  5 Dec 2026 10:17:54 +0800
-Message-ID: <20261205021754.64-1-shxzhaosr@163.com>
+Subject: [PATCH] drm/rockchip: avoid division by zero in the scaler factor helpers
+Date: Sat,  5 Dec 2026 10:20:53 +0800
+Message-ID: <20261205022053.19-1-shxzhaosr@163.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -65,53 +64,61 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgBHbXlSdBNrlZzCIw--.43013S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZFyUZF4kXF1Uuw4kJr13urg_yoW8XF1xpr
-	4DAay2vrsYvF1Dt3srZa1xAayfWa1fWay2grWDtwsYvrnxKF47ArW3K3yfWrWUJrW8C3WS
-	vF9akryDCr4xAFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pM5l1UUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7RTREGsTdFStngAA3T
+X-CM-TRANSID:_____wC3LqIGdRNrF+XIMA--.455S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tFWxZF1fXr4rGry8Jw15twb_yoW8CrWrpw
+	s7CrWYyrWqkFWjvwsrXwn3ZrW5C3Z2kayakFnrAwnIgF1IqwsFgFW3Ka4FgrsIqF129F45
+	ArZ0q34DCF42yrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zMWlvbUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7Qf9PGsTdQfL1AAA3+
 
-meson_plane_atomic_update() computes the scaler phase steps as
+scl_cal_scale2() is called unconditionally on the non-ext VOP path
+(including when src == dst) and scl_cal_scale() on the scale-up/-down
+path, both dividing by (dst - 1) where dst is the plane destination
+size.  Two reachable cases hit a zero divisor:
 
-	hf_phase_step = ((src_w << 18) / dst_w) << 6;
-	vf_phase_step = (src_h << 20) / dst_h;
+ - dst == 1 is a legal one-pixel destination, so (dst - 1) is 0.  This
+   is the extreme down-scale; saturate to 0xffff, the maximum 16-bit
+   factor, like vop2_scale_factor() does for dst < 2.
 
-without checking new_state->visible.  When userspace submits a zero
-destination size through the atomic ioctl,
-drm_atomic_helper_check_plane_state() marks the plane invisible but
-drm_atomic_helper_commit_planes() still calls ->atomic_update() for a
-plane that keeps its CRTC, so dst_w/dst_h can be 0 and the divisions
-above raise a divide error.
+ - scl_cal_scale2() also runs when src == dst.  The original formula then
+   evaluates to 1 << 12, the fixed-point 1.0 factor for this register
+   (scl_vop_cal_scale() uses 1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT as the
+   no-scale default).  Return that value explicitly so a 1x1 plane no
+   longer computes 0 / 0.
 
-Return early for an invisible plane.
+Note the VOP2 driver encodes 1:1 differently (scale factor 0 together
+with a separate SCALE_NONE mode register), so its "return 0" for
+src == dst is not the value to use here; the non-ext VOP has no such mode
+register and represents 1:1 with 1 << 12.
 
-Fixes: bbbe775ec5b5 ("drm: Add support for Amlogic Meson Graphic Controller")
+Fixes: 4c156c21c794 ("drm/rockchip: vop: support plane scale")
 Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
 ---
- drivers/gpu/drm/meson/meson_plane.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/gpu/drm/rockchip/rockchip_drm_vop.h | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
-index 76eb8b8..5eeee77 100644
---- a/drivers/gpu/drm/meson/meson_plane.c
-+++ b/drivers/gpu/drm/meson/meson_plane.c
-@@ -152,6 +152,15 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
- 	int vf_bank_len;
- 	u8 canvas_id_osd1;
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
+index f04c973..785d28b 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
+@@ -355,11 +355,17 @@ enum vop_pol {
  
-+	/*
-+	 * A zero destination size makes the plane invisible, but
-+	 * drm_atomic_helper_commit_planes() still calls ->atomic_update() for
-+	 * planes that keep their CRTC.  The scaler factor computation below
-+	 * divides by dst_w/dst_h, so bail out for an invisible plane.
-+	 */
-+	if (!new_state->visible)
-+		return;
-+
- 	/*
- 	 * Update Coordinates
- 	 * Update Formats
+ static inline uint16_t scl_cal_scale(int src, int dst, int shift)
+ {
++	if (dst < 2)
++		return 0xffff;
+ 	return ((src * 2 - 3) << (shift - 1)) / (dst - 1);
+ }
+ 
+ static inline uint16_t scl_cal_scale2(int src, int dst)
+ {
++	if (src == dst)
++		return 1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT;
++	if (dst < 2)
++		return 0xffff;
+ 	return ((src - 1) << 12) / (dst - 1);
+ }
+ 
 -- 
 2.53.0
 
