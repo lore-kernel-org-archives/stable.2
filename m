@@ -1,60 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796511654;
-	b=zGfyBTjzfo6dAB0t7MmBt9B6PKGB5tr3R1C3pBhp2rhJzbOuMfVJ+VNuox2PUFbciUd6
-	 n56vK1mLvV4ZDRYUkSC6rWxrDPQyfRMhMgMrHAp7LawB1jrzLlrbb4+YYLJNl+YuOgYKK
-	 MgQJpMOu7ak7IavN137kIeiA+GM9RmxcOSMdCw376nYumElXMxpF4SLqwfZUcQMh3CcQE
-	 LUvYcEhCaCoVWv64gA351BHzXSz3mG+2kCkmPDR1uZMXtY4aDqqmtN3o0dLE9NO3aPbWg
-	 PhRt2W/FhdqdW3xaceeXglsXNk64d/xiosTFP/jmZwql0VWBXh777ZyHZPtwFp5X8Uw==
+	t=1796511839;
+	b=vXn0IzMIvlj8l3nrX01fSOJXqz5bDEZNrSMzlsen8iAyjP9a4xOr6DuAVHQHkRDMy833
+	 vh7horR0H+wS/9SyUncvxFZLX8DVfKwv9woceHpqW8SHreIFI7sGuZw122qkutyKo2fyJ
+	 sJ8oDERuY5NJV6c4Y3QdPEtqECmWDf2n8WKCsja3D7evjQpJAp2RBpuGVILrFKjZqoH6R
+	 CXUVD/H8G93CmTA+bg3X41GsCOkbVh7We7WMoZzN3ayqGp/yIz8zJbalNx4+ArKHT/odg
+	 hliA0+Ad1xUKt+ilXqDmVPxAjL+S/4HHIOkyLMgimR0spJ8Y48WVx+0deHFJhAN3oaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796511654;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=V73Wd8AgxAhIU13up9c7Xmfq3i75X824IPMtdlWxenU=;
-	b=tz5w1A/faoOP5I0vfMYVOShreAfvQ57DJLJomPKiKGbbF0emLG1VyzVFyORzTTeFpfsp
-	 WJ9tM6SdW/ZL36xQWU4s2lpUkdZRkuwBisY1IcIVNgyIPVWhq3nQqzNzF//3ud0Djv1fc
-	 OpuB6Ti+BnR+w9p7YC4hGUPgenpruTDIjrfFvrkO4FRf3LYoCH6N33MSw1Ytb9VJ7byVp
-	 DANk+GTs9EK9vPpQZT7eXhlu3+wncxJBfM2I5WKSQb5nFLsorh4ONWAbDXXPkj49bvyeB
-	 XuGRZDDaYZzjk35TkWHRxe3NHO8bbGa0AKOy0av+5JEPGorA0Btwyd2rLoiRoTUpM1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796511839;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=2tfNSnajCnlFyvYE6hOV1ib5V6wOAfPgzQc6e9MU8Uk=;
+	b=XyW4pqDJnJZqvTJiRQH/VjQhpKaRsdsAL9d2vUr6v25619IHDNJHS0JTOJldJgyXDmnp
+	 H/jabxzxGhN24cVsPRSx2YQkKavkmBW5yD/Ru37urCtucI2eZ14Qb54XFNowpk4omVnyy
+	 UDNsvSD9qkOwEeB/JkZnKHDXrIPrnBwfy75NAsMsMLYfEMX1JnL7dgEMrzNsJWAAej/68
+	 tOJUzq95FwYVQkQ8rt538Cy2Tr81SCPR8V4XWUKG1QCW6hVh5com80tXUeYvTVBSQ6c69
+	 5aMNOGgKjFDOojPLlvvCOitNMHU0tfae2WKga3rSr/eECcA4kS+HvqsuOOmtLFOcwiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvMYx9Ic;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehEETR8s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F8C4606A31F
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 23:00:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44851606A31F;
+	Sat,  5 Dec 2026 23:03:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvMYx9Ic
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 201021F00A07;
-	Sat,  5 Dec 2026 23:00:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehEETR8s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5673C1F0092B;
+	Sat,  5 Dec 2026 23:03:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796511653;
-	bh=V73Wd8AgxAhIU13up9c7Xmfq3i75X824IPMtdlWxenU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OvMYx9Icd8sFW77IANzwHBbX5wMfEQ+yxzQ8WqUEJknsItqDlePQvUIQ8LnMker4B
-	 6Uh2PidM7Ah1zMOlafBaA/tz0fJiL5gkrgkF9PZtjUBX6ociWfetL9xJ4cPwFvnmI1
-	 o+lf2CHkFobY4OgO+7678HxmrXbOEvQR2kL9GfLidum/JNRwwjOYpYmsCK53eZcBnO
-	 kIX3mhdP9LRvETJZq240t2v5PTlPH3+XwyDbG7xwqX0yvfjIVCm0gIbG6Z5HRZb0ax
-	 XAtrkk5Ef1IhJqMs4Fbat2tmXRoVwtMpY5mnCUD0REg7C2mLJT23AI9KNdZSYedG8c
-	 iiepIyTPBC0Jw==
-From: Danilo Krummrich <dakr@kernel.org>
-To: =?UTF-8?q?Lud=C4=9Bk=20Habarta?= <habarta.ludek@gmail.com>
-Cc: lyude@redhat.com,
-	dakr@kernel.org,
-	airlied@redhat.com,
-	nouveau@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] drm/nouveau: fix 64-bit divisor truncation in DP SST calculation
-Date: Sun,  6 Dec 2026 00:00:49 +0100
-Message-ID: <20261205230049.46732-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127234126.4539-1-habarta.ludek@gmail.com>
-References: <20261127234126.4539-1-habarta.ludek@gmail.com>
-X-Patch-Reply: applied
+	s=k20260515; t=1796511838;
+	bh=2tfNSnajCnlFyvYE6hOV1ib5V6wOAfPgzQc6e9MU8Uk=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=ehEETR8sgRM6U1rgXone6sHl9PRMddCADNCwul51W+fzb5JLIvUs/S1rFWVLpW5do
+	 tzmkXfDn+oUbCuzEP/lIsMaMSpMfY560SBi92Q3ReDevPnthdwCWlQMvTK3w763NuP
+	 aZDiqfbiF6zh8mY+nZi96ntsYoG+PQfTY7k3HKbuXpSaoOKSZdqH9pKhPmG+UdPkwo
+	 2Ec8tBvQwc6DvZYJ9cWPrcvpwFWP9Xz6EKCmu6wRtOxSyC4ZFWpvuiWcyczI/xzhcw
+	 ZLDh+3xHgoLAkSIZDfzGgHBuk/DJekTX2AdoBhy5HbPoB+sYJXPEB48Agx8kSfMn1P
+	 TJYDPf8knRLQw==
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,22 +48,61 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Sun, 06 Dec 2026 00:03:54 +0100
+Message-Id: <DND6ANHABYLV.2KXFHPR0YSA58@kernel.org>
+Subject: Re: [PATCH 1/3] driver core: swnode: only release owned secondary
+ software nodes
+Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Andy Shevchenko"
+ <andriy.shevchenko@linux.intel.com>, "Daniel Scally" <djrscally@gmail.com>,
+ "Heikki Krogerus" <heikki.krogerus@linux.intel.com>, "Sakari Ailus"
+ <sakari.ailus@linux.intel.com>, "Bartosz Golaszewski" <brgl@kernel.org>,
+ <driver-core@lists.linux.dev>, <linux-acpi@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+To: "Dmitry Torokhov" <dmitry.torokhov@gmail.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com>
+ <20261202-swnode-shared-primary-fix-v1-1-7ff23caaa1ed@gmail.com>
+In-Reply-To: <20261202-swnode-shared-primary-fix-v1-1-7ff23caaa1ed@gmail.com>
 
-On Sat, 28 Nov 2026 00:41:26 +0100, Luděk Habarta wrote:
-> [PATCH] drm/nouveau: fix 64-bit divisor truncation in DP SST calculation
+On Thu Dec 3, 2026 at 2:34 AM CET, Dmitry Torokhov wrote:
+> diff --git a/drivers/base/core.c b/drivers/base/core.c
+> index 44f79f427b6b..673dc5941019 100644
+> --- a/drivers/base/core.c
+> +++ b/drivers/base/core.c
+> @@ -5250,12 +5250,19 @@ void set_primary_fwnode(struct device *dev, struc=
+t fwnode_handle *fwnode)
+>  		dev->fwnode =3D fwnode;
+>  	} else {
+>  		if (fwnode_is_primary(fn)) {
+> -			dev->fwnode =3D fn->secondary;
+> -
+> -			/* Skip nullifying fn->secondary if the primary is shared */
+> -			if (parent && fn =3D=3D parent->fwnode)
+> +			/*
+> +			 * If the primary fwnode is shared with the parent and
+> +			 * this device did not attach the secondary node, clear
+> +			 * dev->fwnode without leaving it pointing to the
+> +			 * parent's secondary node or modifying fn->secondary.
+> +			 */
+> +			if (parent && fn =3D=3D parent->fwnode &&
+> +			    !dev_swnode_added(dev)) {
+> +				dev->fwnode =3D NULL;
+>  				return;
+> +			}
 
-Applied, thanks!
+I think the Sashiko report [1] is valid (though it was present before this =
+patch
+as well).
 
-  Branch: drm-misc-fixes
-  Tree:   https://gitlab.freedesktop.org/drm/misc/kernel.git
+I think we need to preserve the borrowed secondary when detaching a non-sha=
+red
+primary, and ensure device release drops only references the device actuall=
+y
+owns.
 
-[1/1] drm/nouveau: fix 64-bit divisor truncation in DP SST calculation
-      commit: 55a36ac33a2c
-
-The patch will appear in the next linux-next integration (typically within 24
-hours on weekdays).
-
-The patch is queued up for Linus's tree and should land in the next -rc release.
+[1] https://sashiko.dev/#/patchset/20261202-swnode-shared-primary-fix-v1-0-=
+7ff23caaa1ed%40gmail.com
