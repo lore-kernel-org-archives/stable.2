@@ -1,112 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796472638;
-	b=WPdWRZqXHUHNW9N30GMSBT93SqgIdHbfmA32k/DrrsyzmbHamchMI1EKB1uLZzOZkUAq
-	 m0Lo8tM3/5Q2mCKAWLcDy3fGu6NeKSd8+1gzcW5K6R8u7fNxUnBdq7Y+MgBC+C2XwN36M
-	 IVVYJK6a+Sfciflo7lA6mNso1x7tX23RxvibAHJR8JfLA1+bMDKbpqWKgIdypxXhOVSig
-	 9ERBnye9jMylhNj/nifxRNp025xz3iwC05BJRxnz3IpGSB9/Q2ccaXLCVFCOBeN6MSzR8
-	 iL0WgySKmgFd1mnpsOJZ22auzMZWRMy+FqB+0/Wky89vtSjTU97a36c3u1dyZ5U/n9w==
+	t=1796472751;
+	b=kSgrIhPrmhdM55MYYWeCWsxLrndIuzIqNg2/VCaMfxkHW1gb6Ts8j0IbYB0Xiez0EUui
+	 ncCFdFXLrq+gcumATVm+ZiV7jbizG75n4QrGOKhscpdZifOInDm9U54GM6hprlD5wSjet
+	 QueznOk1czrAihKG5l1qN6XM+n4Z1lnMQGeJOGHbWAs9uuUvaQSZD7qUxfEB4xQHAA4vO
+	 bt8NI+I4hNp1lkIkH01SjW7vFieYIOlKkPejbSsPbN7oyI7J/ys2IJGxXTE84nRlB/T5d
+	 G5SQAvckfqQkeBXvWpPajYhdFUzGXy8dlqYHXSaw2ITdObwr5XBNfPrfsCBAHDPr3Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796472638;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=RjuU1R50X4dq8cH1vwNg+E/TUmVQqdfssJn2JU102iw=;
-	b=03F9wUKnljE+3j/eEHdgkfWNUH6g7qGDm9Kuh604c2fKW7a7BS63ILco98uM/LV22IQS
-	 BMRA/6gLL3/fyIUYUgxGu2jw3pa3r9Awk4ue31WoigXdQ3ct9zT8jIMQ/TNDi5c45VJwS
-	 1bSoDcPW9bqq9YoVFBUewtX4XgVQAiqR52Ubt6iJ1a4ZmkRnOkD6TtCTP7yFlwf3riDfV
-	 Nzs8zdNXAHqc1LLFQmafb6ljwZAZQH8IKlyYK3ZC7FyaSifS3UsddZUgrKzph8lJM5YgL
-	 yu53yqCMQQ17uCAA6Yd1ek/1lTjhvZKSdruDHcVsEz7Ra4eziP9ag6DhA9qwXrWyNvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796472751;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qIJV7qJbvCqJwb1Xx3W+NpN6oK2g7D7lekRl2ko6KuM=;
+	b=triFOGw6O8L7bGUY/VJQWT2OusHIEOrlcO5ZXc30AVrZush05woaZulovd4Q++sEBLAm
+	 myb5tbM5U1oAe0stPBZN11geIEY1vGIAKmpXX4bvxJZFMNsUq8jhm85mULEIlgtv6L7rR
+	 5swHyfjSEbEY6d6dMs8oX7JggH9oNqp1ZFV71FZGWEN2NHpXSPFtB9HhMvJddmWqGIVho
+	 dMGo79O8QyTa03RqY+Nnt4KV5SZ1wqnuea6zoFmNL4MgWNK7Vxyntc+p9juTkdeQBAdll
+	 aw4MNa84DX3nWiVc+XFV0vXnnG+Zoj68f+tV5COJHGuKonCRYWmwhhvT9j3bdlj0lig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ErgMSerj;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FLl3fUgT;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=V8rSZx7g;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AD7B606A32F
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 12:10:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AD7B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4809606A339
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 12:12:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4809606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ErgMSerj;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FLl3fUgT
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B596BRj427146
-	for <stable@vger.kernel.org>; Sat, 5 Dec 2026 12:10:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	RjuU1R50X4dq8cH1vwNg+E/TUmVQqdfssJn2JU102iw=; b=ErgMSerjQrbeB7MR
-	MlcVnSZCAowFD9gU7BNv4CTj6NiKWQFKsm/J6XBdu45F0LiCV5m9NO6o1dlgxZQN
-	Lbbvopa93WKpcafjuj2wEHe83q5xiobp7valqTKQRfEMM+sHsuPVmx4OWBSDzNhI
-	oQ/lLXpC2IvTk0Qcx5nQw+pCrS/pDynDkWtSCf7c6hP8d9jQvKVVpdjg1ILhmxXH
-	mtEgksxxjrwTg9yVYFVBXcpkJcmuv5cgXDNAXlVQ0pF2I39wHR2nim824X71gNpo
-	0jwugA1DB3kdSZooO74v5YgB48oth5l6IM02lC1NrJ2pGXYi8G/h3Kw0SG4pWdS1
-	n6g3MA==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbw88tsk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Sat, 05 Dec 2026 12:10:37 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b46af583b5so374559a91.3
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 04:10:37 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=V8rSZx7g
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so1264803a91.1
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 04:12:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796472636; x=1797077436; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RjuU1R50X4dq8cH1vwNg+E/TUmVQqdfssJn2JU102iw=;
-        b=FLl3fUgTRPEfYb6Ol8rseq/y5RMr4ZTcGflcxvjCwmNXnJza7t44VpOR8WJXmVsHB9
-         yx4WMamsg8vRAgmB2DBUotl6NL/Ki+CBX3HOAPPtpKgNwH1CoeAvoNh7Eln0s3OOYoU2
-         Jv8Afrztv6mNyAZzrIiYTiWHR3iq0Iz5VMRrIFjbwpLKKaspOuC9BcPJEkDIW97kk2p6
-         Uy0Q1AI9OgqJDM7NZmcgqyuBpqnQGQbpMtNlw+TAmtU+9ILIyPkH+0qzRVu0YAbcOQZP
-         9AovwuboGWVEjXVlll2r+fyCaRQWsz1MK4ONdzRkHSEZEe/4KzU/NtzBcrzcAOAXRP6l
-         STjg==
+        d=bytedance.com; s=google; t=1796472750; x=1797077550; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qIJV7qJbvCqJwb1Xx3W+NpN6oK2g7D7lekRl2ko6KuM=;
+        b=V8rSZx7gMYbI12CEeNZk19KxH7t+uBRrXNfDt7+ey/LO7N7f6Uaqge+INOCCstLkDB
+         oa9AHk8/vCpxnrLCT++GhenG1cjSDhOrNze6VgqIwXYrTrJqO9RXixsyaXL8L0vjM/W9
+         mO8MYdBDoudaE8pRGuv55Q9H0Dsmmmjtn87L1nsRs9W5bkEGVTyrq1KLBJpLpN3tPi9m
+         THKrR2O3qn+YjJSNaGn86vfAcb/lnXF2czsVWux8qzFqMWWbCN8TVn5L2tuguBZ6bbKw
+         X6pOtXE6vdxihdcSKKKJURLs8xsWdTHCeehHaxEqppmpRhFbt0ZVsGztrEiomOSX4DmZ
+         hikQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796472636; x=1797077436;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796472750; x=1797077550;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RjuU1R50X4dq8cH1vwNg+E/TUmVQqdfssJn2JU102iw=;
-        b=mL5m0Wk/vaIA8ox3HjOMgnVO7CvOHJDfgcCtk1zzPmRn0xRCN75q4n7DF4I9fufRgK
-         um3Oml0DfMOiwsWii9jKHVguLfsCSnT4YoTsxdbvm9NmaomNfI4C9k3D1c02/4uIccZZ
-         YHRkdteC/17V2Ns71Jp3q6OQWl2hMNSDdluxZOI1g/i4tpqpmLn69yXVHn/hx8tcmuPp
-         1CzxttAX8r4pdWgC800A+XxOGkNzlSvcTDqLHtYM7q9dZPouqFagyrzY+W128frC/w1j
-         l/VKjT36Vw4DFx3wNyv0i/cHlfp5vd0sAevsGUeraB1C+ZQc98zhAvs5GPznV0zzPN4D
-         G1iw==
-X-Forwarded-Encrypted: i=1; AL+hErFlknxyq6oRq9kizcxwkTQW23zll0EeeLjwymuzJVo3vTOGIgMF7a/6WWT0I8Rou7h9XNOJZMg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhKsfYt5UrGmtchKjoeBNRp/Hirq4Ij3wTqQv38xs8Egi9VRt5
-	PEMm+l+znlvdpQT1xKHZymjxJIg21jSoJLoGrpat5GqpEeM8G/4PxKmnkjApk+u8Ao86tKmkJjk
-	qBjUpjthhDGiBTHgt45MpWuj1n2a03v3mIKQSIR6FcjtUkQqRTPmaNnnhNhU=
-X-Gm-Gg: AZFdTZeiTIW+rPtU+1OmLtAKgESRZTF5SAwGnB+A6Y1EUpruEJCTN+8WQpTeuPOLnZX
-	ilDP/few76shJ5KgMQdNU5Bel0MS7WImYaKt37vFDbAUknX8Pv3oi5HFeyz0hdCqUlG+amy0Jxa
-	BpiVySOa34tb1yXeMqKXmQcL7drKqnhkqdjsBx80j/I0FI+7r0tr05Q6KlI0oaZXh+2NwAqSehN
-	ncqnFqplNh7/0hfpHntS4bs6Y76pyI2HYklFghpHodMKdR2huSs2pVE8qHlvPYVz0AJr5+SQPCi
-	mb33+CWdrjpXu9jLnHJ10xq2EHBGR+/N3Yllta/3KdAjUGlDF2mKH+amtu1QT8mQjCloXMWT9tG
-	0qCe/WBLDvjggZ5ZJ4EsI4RPDFbPV6cNWDyIDxiPGgvGM1pku1FV+DlXZk/J3lzuw87TwgdJGWU
-	yoz9fnz1mmuH2VZKsJXzmTdwQtkl82YS0RqjmY
-X-Received: by 2002:a17:90b:2646:b0:3ac:73c7:9c07 with SMTP id 98e67ed59e1d1-3b60df5059fmr3871780a91.0.1796472636536;
-        Sat, 05 Dec 2026 04:10:36 -0800 (PST)
-X-Received: by 2002:a17:90b:2646:b0:3ac:73c7:9c07 with SMTP id 98e67ed59e1d1-3b60df5059fmr3871729a91.0.1796472636018;
-        Sat, 05 Dec 2026 04:10:36 -0800 (PST)
-Received: from [10.249.8.198] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d32fe5sm14563990a91.7.2026.12.05.04.10.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 05 Dec 2026 04:10:35 -0800 (PST)
-Message-ID: <dce6ba32-bd35-46f7-af6a-84936fa2b7b7@oss.qualcomm.com>
-Date: Sat, 5 Dec 2026 20:10:32 +0800
+        bh=qIJV7qJbvCqJwb1Xx3W+NpN6oK2g7D7lekRl2ko6KuM=;
+        b=T0Ryzqd32ns6t1AqINW/sMoJhfIc6pTy8pqC/IOPSMoBpfGcKAgyxfHhbWvZweOti9
+         wJhZ6b8TJ52xnhxkf4GHwqtZVg1p4G8EfBBXi4PRwM8e99N+NI8B2tvb9cucQMPXN2kt
+         raxb8nZEjTfSroqHoi+/5GKaUysM3WNq8tfil3+y4nkUsoq4QemoC8bLMUk3hN5PumMb
+         gFhlPHO+1uWQnAtMmLHfuL1S8XueHN/xdelB9gVov7nc9XmIr/Xt6Pe1smZ+XAnNgXNg
+         Lq3fRngO9FwRLPodcztwQ3oK8B8bjvXB0LibEWIHyEIlH2dwTSsZkkygEAXniMQyuwIl
+         YvVg==
+X-Forwarded-Encrypted: i=1; AL+hErHwVmB30uqwz10ARq+F/EO08VLVqbhZ1+GXIV45Qrzg0fJpV8aB1lcwacm9ptkDIVQN33YnrEQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFwZdSDH9AA8MGYLJtBqeQ47jA8Rad9rnkJ35ojMdpsbK4a1U+K
+	jP6x39es1iYqcbDkNkUOEbATXUI14U2pTGTNZpv48zNnp3PJcZjLhr0w536xpVR+72E=
+X-Gm-Gg: AZFdTZeDVIpSknjUFP+7dSbgVZU0MfyMZEizQMXFNbxT59PpEE42MG9nw+XnjWZDxY9
+	7rXAoUc2Fbi8dzuEJKdXjtYPHB3K+uGDHtesTsrYSJ2UKtsb3GH4osGNNy4mexS9bs8tz/o8+W8
+	5eCc1Mxeh2+33C96WAzqbc0aOMNFY8hwGh8JZWsW5FM7qK1tZ/n7pm7oPCM5ZBJLN0BRDSaiokx
+	FC35o9igxdBz5c+4aT3USB8WTs0S/UyNpy6crvXedOCjCckw/UZ4aeIohKpFkDP/IKSqKI13MBm
+	vdxVrCNYoYkg8IjYwu0fSaL9M1GT8RgLvEgx0ubavD2m1tHj4OaOpLLrE8VlwMY4axFLDTa7Q82
+	syBeFXc+HpuuUKkPco1j6K5r486Z4atRN2LJtqZRQUT0IRiJG9eZI+Qf0uYGawO8b8oqxN98jc9
+	RpZPkGQ/FMb9j0s12UcKN5LvBEU9655kAsjKr25PUExX4AYJdUWkEF5qoEoHCc5auUNJoIqqlTG
+	L4rFAUmGRSued3zePQRSDXWpXXt0dexZPdExjMC690c/j6X6G/YfzHZgwaTQBN2p6BlA8bARqwt
+	/ido00fm+HiqUUAuVrUPz4M2cbXxj9GSs+6+P+QVfeuH7C/OeCrcJ5EdgErmmvgEGx2hd3KSrav
+	1
+X-Received: by 2002:a17:90b:2cd0:b0:3b3:cfc5:60b3 with SMTP id 98e67ed59e1d1-3b5e06bff17mr4879697a91.63.1796472749852;
+        Sat, 05 Dec 2026 04:12:29 -0800 (PST)
+Received: from G6L4RL2QG9 ([2409:8a00:1832:6900:bdaf:c63b:725e:ac60])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce123461206sm2856847a12.2.2026.12.05.04.12.25
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 05 Dec 2026 04:12:29 -0800 (PST)
+From: Muchun Song <songmuchun@bytedance.com>
+To: Oscar Salvador <osalvador@suse.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Miaohe Lin <linmiaohe@huawei.com>,
+	Mike Rapoport <rppt@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	David Hildenbrand <david@kernel.org>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	Joao Martins <joao.m.martins@oracle.com>,
+	linux-mm@kvack.org,
+	stable@vger.kernel.org,
+	Muchun Song <songmuchun@bytedance.com>
+Subject: [PATCH v3] mm/memory-failure: fix races when handling free HugeTLB folios
+Date: Sat,  5 Dec 2026 20:12:05 +0800
+Message-ID: <20261205121205.83068-1-songmuchun@bytedance.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,72 +103,201 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 7.3 0291/1005] Bluetooth: hci_conn: Fix SCO/eSCO
- Transport_Unit_Size for HCI data path
-To: Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>,
-        gregkh@linuxfoundation.org
-Cc: luiz.von.dentz@intel.com, patches@lists.linux.dev, sashal@kernel.org,
-        stable@vger.kernel.org
-References: <axFfOf7RbS51mN8S@x1.ze-it.at>
-Content-Language: en-US
-From: Zijun Hu <zijun.hu@oss.qualcomm.com>
-In-Reply-To: <axFfOf7RbS51mN8S@x1.ze-it.at>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA0OCBTYWx0ZWRfX/e3rGDCpDNo6
- 44pPswPU2i/7QCbFw7oss+OvsEor3ULXHF4S/KCAK9+4cGXNq8LGXEUVQ0gOqjoWrtmsvUBsWv0
- XcDrJAJiYXRWjiLYdLySrRkVzKhWjG0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA0OCBTYWx0ZWRfX/djW3hPqgFaA
- YlMww/QLDwLPqZYKj5jTz8/thnp69Bz1AWCcPhxQU9llV+Kqu+9n1fBoP+bE5BEtpS9n06T3NfF
- oVf0abmM2ogHl0XtNhA5qVlifFEAd8fIMRTBkM24zsCWGTfy9AjXyIbNqxv1pvjke6bfL2vWM63
- 5tQpZsCpuvlK4xfA+JpnYtxSy3LkNL0jPLMif3bc8rlu6iAQWUGQ4lJJ6dwe3Q4OMPporE+aBEd
- wfHkePIngnq/noeL6xCDKHxu+yRM7FY5EC3FoC85VZhx7oer+5gs3+Q8GVWnerCvSLnLzqcmMkW
- VMmMAITLslPjJVs4Dk6iix7O6DteM2Yy09pcvk4gj3r1/y7LT8CZU7HzMXdcAgkfrtvVBoS8BYT
- V55BgILxnT7192Px+4r+fj4tPxXX3Fv20D3QSkdnT7s6Vun9AURPzBYv91GWxHOaNP5IiffRWru
- 5lOl0lSfY0tNA0c/fxQ==
-X-Proofpoint-GUID: xqdQw3vfO7U0VoGt_PknmSMiBOVXX3ed
-X-Authority-Analysis: v=2.4 cv=b7cncdGx c=1 sm=1 tr=0 ts=6b13ff3d cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=newrSpWusImc6tSTaF4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-ORIG-GUID: xqdQw3vfO7U0VoGt_PknmSMiBOVXX3ed
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-05_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 impostorscore=0 malwarescore=0 adultscore=0
- spamscore=0 bulkscore=0 clxscore=1011 lowpriorityscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050048
 
-On 12/3/2026 8:58 PM, Thomas Zeitlhofer wrote:
-> Hello,
-> 
-> this patch breaks the HSP/HFP profiles (regardless of MSBC or CVSD) for
-> Bluetooth headsets, at least with "8087:0a2b Intel Corp. Bluetooth
-> wireless interface".
-> 
+try_memory_failure_hugetlb() does not hold a folio reference when
+get_huge_page_for_hwpoison() returns MF_HUGETLB_FREED, but it still
+locks the folio and may clear its HugeTLB HWPoison state after dropping
+hugetlb_lock.
 
-This change sets [Input|Output]_Transport_Unit_Size to 0, as required by BT Core Spec since at least v4.1.
-Only BT firmware uses these values, but we don’t know how.
+A concurrent pool shrink can dissolve and free the folio during this
+window. Locking it can race with the page allocator's free checks and
+cause a bad-page report and a leak, or modify a page that has already
+been freed or reused.
 
-1. Does the headset software include this change?
-2. Do other headsets have the same issue?
-3. Are there any additional logs, such as kernel/btmon/journal logs?
+CPU 0                           CPU 1
+try_memory_failure_hugetlb()
+  get_huge_page_for_hwpoison()
+    spin_unlock_irq(&hugetlb_lock)
+    return MF_HUGETLB_FREED
+  folio = page_folio(p)
+                                remove_hugetlb_folio()
+                                __update_and_free_hugetlb_folio()
+                                  folio_clear_hugetlb_hwpoison()
+  folio_lock(folio)
+                                  free_frozen_pages()
+                                    __free_pages_prepare()
+                                      free_page_is_bad()
+                                        /* PG_locked is set. */
+                                        bad_page()
 
-> A2DP works, but selecting HSP/HFP blocks audio completely, i.e. no audio
-> input/output from/to the headset. There is no related dmesg output, but
-> pipewire and wireplumber log:
-> 
-> wireplumber: pw.node: (bluez_input_internal.XX_XX_XX_XX_XX_XX.0-67) suspended -> error (Received error event)
-> wireplumber: pw.node: (bluez_output.XX_XX_XX_XX_XX_XX.1-68) running -> error (Received error event)
-> wireplumber: spa.bluez5: Failure in Bluetooth audio transport /org/bluez/hci0/dev_XX_XX_XX_XX_XX_XX/fd39
-> pipewire: pw.node: (bluez_input_internal.XX_XX_XX_XX_XX_XX.0-67) suspended -> error (Received error event)
-> pipewire: pw.node: (bluez_output.XX_XX_XX_XX_XX_XX.1-68) running -> error (Received error event)
-> 
-> Reverting this patch in v7.3.7 restores the HSP/HFP functionality, i.e.
-> input/output from/to the headset works as expected.
+Cleanup can also interpret reused tail-page metadata as raw_hwp_page
+entries. Resolving page_folio() again does not ensure that it identifies
+the folio originally marked HWPoison.
+
+CPU 0                           CPU 1
+try_memory_failure_hugetlb()
+  get_huge_page_for_hwpoison()
+    spin_unlock_irq(&hugetlb_lock)
+    return MF_HUGETLB_FREED
+  folio = page_folio(p)
+                                remove_hugetlb_folio()
+                                __update_and_free_hugetlb_folio()
+                                  hugetlb_vmemmap_restore_folio()
+                                  __folio_clear_hugetlb()
+                                  folio_clear_hugetlb_hwpoison()
+                                  free_frozen_pages()
+                                /* Tail private is reused. */
+  folio_lock(folio)
+  if (hwpoison_filter(p))
+    folio_clear_hugetlb_hwpoison()
+      folio_free_raw_hwp(..., true)
+        __folio_free_raw_hwp()
+          /* Reads and clears reused private. */
+          llist_del_all(raw_hwp_list_head(folio))
+
+Batched vmemmap restoration exposes another race in the same window:
+HPG_vmemmap_optimized is cleared before the final TLB flush. Cleanup can
+then write HWPoison to a raw tail page through a stale shared mapping,
+corrupting metadata shared by other HugeTLB folios.
+
+CPU 0                           CPU 1
+try_memory_failure_hugetlb()
+  get_huge_page_for_hwpoison()
+    hugetlb_update_hwpoison()
+    spin_unlock_irq(&hugetlb_lock)
+    return MF_HUGETLB_FREED
+  folio = page_folio(p)
+                                remove_hugetlb_folio()
+                                hugetlb_vmemmap_restore_folios()
+                                  __hugetlb_vmemmap_restore_folio()
+                                    /* Restore without a TLB flush. */
+                                    folio_clear_hugetlb_vmemmap_optimized()
+  folio_lock(folio)
+  if (hwpoison_filter(p))
+    folio_clear_hugetlb_hwpoison()
+      folio_test_hugetlb_vmemmap_optimized() -> false
+      folio_free_raw_hwp(..., true)
+        __folio_free_raw_hwp()
+          /* May use a stale shared TLB mapping. */
+          SetPageHWPoison(raw tail)
+                                  flush_tlb_all()
+
+Perform free-folio filtering and HWPoison cleanup in the same
+hugetlb_lock critical section that identifies and marks the folio.
+This prevents concurrent dissolution and vmemmap restoration during
+cleanup.
+
+Only lock in-use folios, whose lifetime is pinned by a reference.
+
+Fixes: 8c6c2ecb4466 ("HWPOSION, hugetlb: recover from free hugepage error when !MF_COUNT_INCREASED")
+Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism of raw error pages")
+Fixes: c24f188b2289 ("hugetlb: batch TLB flushes when restoring vmemmap")
+Cc: stable@vger.kernel.org
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+---
+v3:
+- Handle free-folio filtering and HWPoison cleanup under hugetlb_lock,
+  and avoid folio_lock() on unreferenced folios
+- Drop the vmemmap_remap_rwsem changes from v2, as hugetlb_lock now
+  keeps remove_hugetlb_folio() out of the cleanup window
+
+v2: https://lore.kernel.org/20261205013246.18791-1-songmuchun@bytedance.com/
+- Take vmemmap_remap_rwsem for write in try_memory_failure_hugetlb()
+  instead of folio_clear_hugetlb_hwpoison() to avoid sleeping in atomic
+  context and recursive locking on the free path (reported by sashiko-bot)
+- Skip taking vmemmap_remap_rwsem in hugetlb_vmemmap_restore_folios()
+  when the folio list is empty (suggested by sashiko-bot)
+
+v1: https://lore.kernel.org/20261204122056.85384-1-songmuchun@bytedance.com/
+---
+ mm/memory-failure.c | 46 +++++++++++++++++++++++++++------------------
+ 1 file changed, 28 insertions(+), 18 deletions(-)
+
+diff --git a/mm/memory-failure.c b/mm/memory-failure.c
+index 227148d116dd..bc38993bd0d6 100644
+--- a/mm/memory-failure.c
++++ b/mm/memory-failure.c
+@@ -1958,6 +1958,7 @@ static unsigned long __folio_free_raw_hwp(struct folio *folio, bool move_flag)
+ #define	MF_HUGETLB_FOLIO_PRE_POISONED	3	/* folio already poisoned */
+ #define	MF_HUGETLB_PAGE_PRE_POISONED	4	/* exact page already poisoned */
+ #define	MF_HUGETLB_RETRY		5	/* hugepage is busy, retry */
++#define	MF_HUGETLB_FILTERED		6	/* rejected by hwpoison filter */
+ /*
+  * Set hugetlb folio as hwpoisoned, update folio private raw hwpoison list
+  * to keep track of the poisoned pages.
+@@ -2069,6 +2070,17 @@ static int get_huge_page_for_hwpoison(unsigned long pfn, int flags,
+ 		goto out_unlock;
+ 	}
+ 
++	/*
++	 * Free folios have no reference pinning them. Filter and clear their
++	 * HWPoison state under hugetlb_lock to prevent concurrent dissolution
++	 * and reuse.
++	 */
++	if (ret == MF_HUGETLB_FREED && hwpoison_filter(page)) {
++		folio_clear_hugetlb_hwpoison(folio);
++		ret = MF_HUGETLB_FILTERED;
++		goto out_unlock;
++	}
++
+ 	/*
+ 	 * Clearing hugetlb_migratable for hwpoisoned hugepages to prevent them
+ 	 * from being migrated by memory hotremove.
+@@ -2129,8 +2141,22 @@ static int try_memory_failure_hugetlb(unsigned long pfn, int flags)
+ 		else
+ 			action_result(pfn, MF_MSG_HUGE, MF_FAILED);
+ 		return rv;
++	case MF_HUGETLB_FILTERED:
++		return -EOPNOTSUPP;
++	case MF_HUGETLB_FREED:
++		/*
++		 * PageHWPoison prevents allocation or demotion from the HugeTLB
++		 * pool. The folio cannot be locked without a reference.
++		 */
++		if (__page_handle_poison(p) > 0) {
++			page_ref_inc(p);
++			res = MF_RECOVERED;
++		} else {
++			res = MF_FAILED;
++		}
++		return action_result(pfn, MF_MSG_FREE_HUGE, res);
+ 	default:
+-		WARN_ON((res != MF_HUGETLB_FREED) && (res != MF_HUGETLB_IN_USED));
++		WARN_ON(res != MF_HUGETLB_IN_USED);
+ 		break;
+ 	}
+ 
+@@ -2142,26 +2168,10 @@ static int try_memory_failure_hugetlb(unsigned long pfn, int flags)
+ 		if (migratable_cleared)
+ 			folio_set_hugetlb_migratable(folio);
+ 		folio_unlock(folio);
+-		if (res == MF_HUGETLB_IN_USED)
+-			folio_put(folio);
++		folio_put(folio);
+ 		return -EOPNOTSUPP;
+ 	}
+ 
+-	/*
+-	 * Handling free hugepage.  The possible race with hugepage allocation
+-	 * or demotion can be prevented by PageHWPoison flag.
+-	 */
+-	if (res == MF_HUGETLB_FREED) {
+-		folio_unlock(folio);
+-		if (__page_handle_poison(p) > 0) {
+-			page_ref_inc(p);
+-			res = MF_RECOVERED;
+-		} else {
+-			res = MF_FAILED;
+-		}
+-		return action_result(pfn, MF_MSG_FREE_HUGE, res);
+-	}
+-
+ 	page_flags = folio->flags.f;
+ 
+ 	if (!hwpoison_user_mappings(folio, p, pfn, flags)) {
+
+base-commit: d0d65ff2e433e741c23715e8359c4a248d432179
+-- 
+2.54.0
 
