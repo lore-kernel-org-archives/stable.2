@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796512395;
-	b=tVDCXIM4vgV/ttwrZ6jrns8fgI6oZrJd4/NU6DAfL1iyjUPLWSibfZFmR8+Ou+eCB/qh
-	 RwLUHiGk3py7XklcXyucIip5mZrp52LP9oWXsOeCU2lN1l1QBSRwYUsjCdZhGeroXY/eo
-	 kJn+1cDbzLrSt3G96T+hX7EEwD20sNw4ThmTu+1ulJwBwfxneYnzu7a+oOoVqiYMxP8+q
-	 bCjHk0I82Y4wNAHbhtPnbuKrQyITonw7TYDi0hP966Y+tSX3TsotPJIbiEIsWQ2X2Z8ol
-	 AiQU9R79TqagOQ4GtNQZOPqh4NS91N7CXgI/lIJ3hbIGcaullT4sc2E6P7sZFHBlzCg==
+	t=1796512396;
+	b=Ei/kHPOqSTN5qXdmK+KEtCYwks4M86mxSC/l4i8/4vJn1KvETh4T32mkQViplOentvPq
+	 PPofue99ZyFUlWPQ83vjSW0Bs9O7Z6DJSrOGZH5Yz4ntUDCJZColE41u4ZXlCvL8MJocf
+	 q8VNW0vbe9mIqvBB0XXqhqPqDlZ2c8mfF7h39jH3bpXFBt0m6H1lC5zSOCUVq+az2YLY6
+	 ZEXkOOwEDUsIg6RwGBVkAUAur38HJhQOQnB0kFaPQ3QdqeppxrG4R056xnuidtLgaD5Ef
+	 YLwlhs4eni6Xk61GnRlV8EjShdLZGy7QS0N2uT/NYTyvioG2v+Nsvt/VqFSfrDi36XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796512395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796512396;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=raUcrBN2Xgn6pp3LZ4LXbvDeZvKSnvNlURi2orIxVKg=;
-	b=jJ5qGiCpW8f3oghVE/c6SPqmlRuyF0Fz0WXpTXBB1JNvDIoeOdp4HcajeFp69U8CqCvs
-	 mvkBehQ/RB0QPi1x+u1UMQqniHTyFIzW0GskmyVXtrGZjyW51dCEHaS4YvWN0NpTHxlNd
-	 nb7DAPe08cnKKuDUcNfT5OgT1Q6IYcB4jam4fH5MT/iifWTu8TpnCznqfxyCcaWws4v0u
-	 Lx1BygGzobEtRNo601Db8zfSBI1OO9QMA21EqHEhWXy94DD+q0nHA34CiG5aMRQJcCxcF
-	 9+xxnGeyKA7rk/86Nk0DZBPdZ74IHEHtNlN7Qi33N37xfUZLEtQX3Mla/VPtIWVqkjw==
+	bh=AJFo8cFFA4fFw7yIDFsute5mXWa74kMHHLB1lmc8A14=;
+	b=bIjWio4GsaMaowX9rKh2iOh5Mr7kT+6/DZR/4rEu5ap01lKzyhnUufUgtYNOxQHbNw0b
+	 w0B3c8NSlv6XV4x7juzzGBCNKBZ59VAYGZu+KsQjy0rIPhZhXkk6JoACUnr0vlPy6kkZ8
+	 U0CEevtMJWh071NiuMXABWtIhEa6OV6+sqQiaKcnihDImMa4mhBhMjKlduaM4dWdL0GYw
+	 NtlxANShEDNz/k/drsdEXLtQ2bX5eGx4jUDeFzzVqA8vBSG56A6eCUnYX53GobrE4GEZH
+	 /L3O1OZogdyRkQ8WqK3VtO4k9KSYiztLZtNmRgl6/VkEaKntWsKiXQQCLTXwIeURQDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zBYuzn+S;
-	arc=none smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="b9IY/n13";
+	arc=none smtp.remote-ip=209.85.210.54
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0516B606A322
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 23:13:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0516B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D42C606A32F
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 23:13:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D42C606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zBYuzn+S
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-85a5455bd3cso1220306a34.3
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 15:13:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=b9IY/n13
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-8470d7d430fso1089567a34.3
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 15:13:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796512394; x=1797117194; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796512395; x=1797117195; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=raUcrBN2Xgn6pp3LZ4LXbvDeZvKSnvNlURi2orIxVKg=;
-        b=zBYuzn+SWCKXgwybm5tg+eaQ3RIFw4NBpON51+1fdbT8JPItDmAdAbM0nYj39SuAmz
-         ZO3eSuj3wlzUoE080rGn1F+8z9h8vFObvbHr+Merry38OSMSwPo4wMZI4f/n5ZMArmwp
-         /1284UePGLz+Fcy+sUD3fMdHO8F/rPL0azVDJetWdArcS2jeNvtCkGfTkVza60ZVNeOa
-         T2DkNF8Qy1NKvWd8nCqo7B5IaDDDkrtpqWkAIQeRS/HxKvCv0YheRv2tQ0rgofr10X/E
-         CJGyuTfYmS5s8Eb6ZkCg34AmEz27gJ/CGoc7e2Yt49ge4VLMcXacQjcGd7As2Hf/m+sA
-         g/sQ==
+        bh=AJFo8cFFA4fFw7yIDFsute5mXWa74kMHHLB1lmc8A14=;
+        b=b9IY/n13e9ffXlEav3uSUfobJc7J7LEwEQpaoIZQhYdYhk6BsflMoR3IrlGzDrv3sZ
+         FgT6Lz5oLIohU4YU78CREnhEkqco7axZj9I44/q7JRvEFQIhn5QFl24kf+c+jDsk2oyj
+         06+rSOExHz5QsOe/o/9LaNSxZyEOdneIkTZCapCPuzUAlL8Oy65mvJRhuXE1VOfbOsQE
+         9evkcLofzmGPAVC6Y23TiLB+bjduTUI7YmDfIT9rm4wt50ZkUW+vWMDkDX4sNMqEzCNE
+         fpm3/FLAvuUYTaZ6IWHhJR3MUujRicFyuOE3R9T1qJkw62Z4SqbBcOXvGU/vR/yvu1nK
+         hkEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796512394; x=1797117194;
+        d=1e100.net; s=20260707; t=1796512395; x=1797117195;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=raUcrBN2Xgn6pp3LZ4LXbvDeZvKSnvNlURi2orIxVKg=;
-        b=xxQIcC5QCWtGuGZKtBEKD59q86Rv+fCSGreQSk6VHmpjU1oHgzGomjuG4gvfDjmH53
-         KXU23niYdrQ9EIz1/XJJnWes0C5PmW+VqTJmv4pu4Iscy1S9L36od4yWvYRvOhE7E/WP
-         5RksncTZVnjMemPERXwKhLKE9Boyt/aRQ1sg2Vu9ONMPuKwv6Ne7UepAZhV4paBk6Efg
-         tBR7DHZ9LiCkW2t/4of+UMfVRk/a4cxufC2PdqWJqmBKcAlYLeRFVHX4z6LmiHcQTUIi
-         yv4au7G2/PaxmQMjlZ1eA+mxIgUHvCnyZNLEZ+/kXXCK756JBD10mYIQtenVuIgNOurO
-         SEsQ==
-X-Gm-Message-State: APuU4Z+plNQG/evvEDIj/pzGNTVmnC4RGcj8aQd1r0mOtmwnBfMw+GbV
-	8kv8JkQHye6Lv6n5qcXywghtcqvPgWlaza3Uzwkr6ziwTkJ3+ljAypcLnUpyWVH68v1UrJ0mWEO
-	ELVwrHvA=
-X-Gm-Gg: AZFdTZcXlZN1mcFd7mPvPMKFCooILbpPo8VoAJQe6zgjvNJdj2N1CCpH7zHKwfat2E6
-	QqgG8nlCNOtK245c0Srdhh2bVj/OKiUH+htzU02ybRvx3c1Ze0yLdEnTRbbIOI7dzhFXDzUr5Z1
-	zs3dhxwEQ8R2gjyygMVo72+8gtCbgJ54XMdW9Lr3qxBs06LWK6BA0Xy3/mrNrQ0MXykwakJy8T1
-	RmgSksjsUhE8SN004ZdGfbhPzOJMPIuOBsHPDPEs3b/MuQ5wrdkKjbDaYcFsbjSvKWIlDKpyAl6
-	GIvSV6PtMmVvpAIUriKchkQ33A0NAWcwrl4P8g1un0EINrje1HPGzXcHPCxvl04Q/sU3SKN82il
-	HsqxnApZlrVyP6PC/GzoFAwysr5a+hH08LJ4ooFXDpIpwJ9Ukx/m/WioBVMWsDQXnpY2DAKTTo4
-	Nb91g8BYFygL5/wJuHaF0R9H213THFlST2WaLSY6n+KwWGfvyq4jmrF+3NHs8TQoNoLOt49bIu3
-	nK0zCPjpVU7XAsEHnLMmO+I1yfwxL6b/l1FCaU2UXPiKOFMYj9LGRj/L7A2KeSEATieHGzsU88g
-	SCIdGNLXonM3JJYiLigAZ/mVji2FqA3qi6Vy9fKh421IPBJKk8ZD9c6Lahk6uD6FbxmyXDvif8k
-	DwoXy5CuV9eJEK3mHEyZqYcmcB8Jkabu1wQg5
-X-Received: by 2002:a05:6830:2702:b0:862:b76e:3a73 with SMTP id 46e09a7af769-863f89f0a19mr6723612a34.29.1796512393981;
-        Sat, 05 Dec 2026 15:13:13 -0800 (PST)
+        bh=AJFo8cFFA4fFw7yIDFsute5mXWa74kMHHLB1lmc8A14=;
+        b=soliZDdHGusfZvS1Xwd1qJO4rpwj+Nx8wJ2TJQ5xhriFkHDaQcjYbbHk0kUcILTQmj
+         FylPwoYC1kcxLY2P4Hrx+VKSpAVINU4m5E4Zou/MSWqWZwICAkc8c+StR7vWXrU1skDr
+         inYszovnIr3tSqDExiUgTCp3w25MeD3tDGHciGO66R5WecQzURzV4Au+TNNk5SSH04Qk
+         ugctQKf2tSy0KDnUaGRsePghvOdNZBtJYdJLPgoF1ric3DABzQPJcXKK/o6vAeDW7xqy
+         VeasBcIfUMvlU+3YNiYRazWC7a6wCl40ZOOMFeUPVDOMbELCCSZfUUloGpEWRwkC6rLR
+         9MZw==
+X-Gm-Message-State: APuU4Z8NzxVQ5EtjkMwklAL22Kr/nE5GbhfK/0SITunb9mLlgMt+8yr4
+	4JENYJ90kfycVnNKzoeyZnyL3alByQWjt2bPd4iLPAd+aGX6OSD7ejgY+mDigJqZE7oi1flsrwh
+	hAll9DgY=
+X-Gm-Gg: AZFdTZeqyIrFoxDm20V6Fbz5+VhsL+jQ1jwz5zUzYBoiK0LFowQUbqT6341VLny/GHD
+	BXOar7dvyxnwAlY8Ap0j8o2hzaT9KK8BwkznFQXiZf6uoq7/NiPI2hTu5i9X4SJgfrEBnvyXtlE
+	2uGz+THYQTQuf7++9WzM2P90duo/E+ioYt4UE5vEoUtQxxm1INsf7UH1HljhgNq0roKvqSmZfCA
+	6R+e2ebMk4A5tu920B3n2l0DNXDpxvt8I29viBYfSq56QqQigjrVcUVBfdAGxYH6KwxT7nVk9jP
+	YoIkng5PdC1lxQJXi1PQa+QZRMp2yWKqNlL009yjrg5WjzGLZIpSceBESfAxsTQECOUxO3f1HwJ
+	H8H/Ol7QL5CN5KBD0OKqg8MNP5YzQEWaYGfk34Oh3rR3hdYdHLklU1p+dgqKKifFUEARcLHCOGm
+	LCXpNq6+tOWGi7xBRMSVVo/ZRExE+OodfpJ1uRrNOelUu/PsKz1yL4HEaYGu//qOcMh7FhHcWaN
+	2XabZBFpKQZrHe9kMbyRPe9AkKyaIvdNGE33ub4hehmIxfR6DUNgUP2kyC3Z/OT+VUge91uUb3h
+	ZGvB21ByhjaGIN8TRe3PdX4JbLEUpESpWN4Tmy3MvwHsdkYzyDSPlolEiR9uuZFdJVoxJzP+YTv
+	Sn5YL4K8S9ipY4WQ0DuCT0Auy2HqadfbvGXjQ
+X-Received: by 2002:a05:6830:2b07:b0:862:9ff6:53c2 with SMTP id 46e09a7af769-863f89c5b20mr6032203a34.10.1796512395415;
+        Sat, 05 Dec 2026 15:13:15 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8331ff6sm6269737a34.22.2026.12.05.15.13.12
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8331ff6sm6269737a34.22.2026.12.05.15.13.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 15:13:13 -0800 (PST)
+        Sat, 05 Dec 2026 15:13:14 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 7.3.y 03/15] io_uring/kbuf: clear REQ_F_BL_NO_RECYCLE on buffer put
-Date: Sat,  5 Dec 2026 23:12:53 +0000
-Message-ID: <20261205231305.4158103-4-axboe@kernel.dk>
+Subject: [PATCH 7.3.y 04/15] io_uring: free the ring after a grace period
+Date: Sat,  5 Dec 2026 23:12:54 +0000
+Message-ID: <20261205231305.4158103-5-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261205231305.4158103-1-axboe@kernel.dk>
 References: <20261205231305.4158103-1-axboe@kernel.dk>
@@ -102,61 +102,93 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-Commit 2f70f2cf62e87b908f301fd78b2d01308cbf2ea4 upstream.
+Commit 0e433c705aff3846356f402e8b054d6e4ebbdbe0 upstream.
 
-A bundle receive with MSG_WAITALL can hit a NULL pointer dereference in
-io_net_kbuf_can_retry(), or share ring provided buffers with another
-request of the buffer group, if another reader of the socket takes the
-data that the receive is about to append.
+On !PREEMPT_RT, a task that removes its tctx node on exit or exec can
+race with the exit work of a closed ring and cause a use-after-free of
+the io_ring_ctx.
 
-The buffer list is only known within the issue that selected from it, so
-io_recv() has to commit or recycle ring provided buffers before it
-returns IOU_RETRY. On -EAGAIN it calls io_kbuf_recycle(), which does
-nothing if REQ_F_BL_NO_RECYCLE is set. A partial transfer sets that flag
-for the buffer that holds the data, and nothing ever clears it. That was
-fine while only a multishot receive selected more than once, as
-multishot excludes MSG_WAITALL. But since commit 7c71a0af81ba
-("io_uring/net: improve recv bundles") any bundle receive can put its
-buffers and select new ones, and the stale flag covers these too:
+A mutex has to stay allocated until mutex_unlock() has returned. But
+io_uring_del_tctx_node() holds no reference on the ring, only its node
+on ->tctx_list keeps it, and io_ring_exit_work() frees the ring once it
+has tctx_lock and finds the list empty. If the exit work has queued as
+a waiter, it can get there while the unlock still needs the mutex:
 
-    io_recv()                    partial transfer
-      io_net_kbuf_recyle()       sets the flag, commits the buffer
-      return IOU_RETRY
-    io_recv()                    fills the buffer, msg_inq > 1
-      io_recv_finish()
-        io_put_kbufs()           leaves the flag set
-      io_buffers_peek()          sets REQ_F_BUFFERS_COMMIT
-      sock_recvmsg()             -EAGAIN, the data is gone
-      io_kbuf_recycle()          does nothing
-      return IOU_RETRY           buffers mapped, but not committed
-    io_recv()                    sel.buf_list is NULL, no selection
-      sock_recvmsg()             partial transfer
-      io_net_kbuf_can_retry()    reads bl->flags
+    io_uring_del_tctx_node()        io_ring_exit_work()
+    ========================        ===================
+    mutex_lock(tctx_lock)
+    list_del()
+                                    mutex_lock(tctx_lock)
+                                      lock wait_lock
+                                      set MUTEX_FLAG_WAITERS
+    mutex_unlock(tctx_lock)
+      clear the owner
+                                      __mutex_trylock() succeeds
+                                      unlock wait_lock
+                                    list_empty() is true
+                                    mutex_unlock(tctx_lock)
+                                    io_ring_ctx_free()
+                                      kfree(ctx)
+      lock wait_lock
+      waiter = lock->first_waiter
 
-The fix used here is to clear the flag when the request puts the buffers
-that the flag was set for.
+Each node used to hold a file reference that was dropped after the
+unlock. Commit eebd2e37e662 ("io_uring: don't take task ring-file
+notes") removed it, and relies on the exit work to wait for the nodes.
 
-Fixes: 7c71a0af81ba ("io_uring/net: improve recv bundles")
+The fix used here is to do the unlock inside an RCU read section, and to
+free the io_ring_ctx only after a grace period.
+
+Fixes: eebd2e37e662 ("io_uring: don't take task ring-file notes")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/kbuf.c | 3 +++
- 1 file changed, 3 insertions(+)
+ include/linux/io_uring_types.h | 2 ++
+ io_uring/io_uring.c            | 2 +-
+ io_uring/tctx.c                | 3 +++
+ 3 files changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/io_uring/kbuf.c b/io_uring/kbuf.c
-index 873d66a06b36..78d29008919a 100644
---- a/io_uring/kbuf.c
-+++ b/io_uring/kbuf.c
-@@ -428,6 +428,9 @@ unsigned int __io_put_kbufs(struct io_kiocb *req, struct io_buffer_list *bl,
+diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
+index 1c85ce0e471d..61d4a9e3549e 100644
+--- a/include/linux/io_uring_types.h
++++ b/include/linux/io_uring_types.h
+@@ -516,6 +516,8 @@ struct io_ring_ctx {
  
- 	ret = IORING_CQE_F_BUFFER | (req->buf_index << IORING_CQE_BUFFER_SHIFT);
+ 	/* ctx exit and cancelation */
+ 	struct work_struct		exit_work;
++	/* the ctx is freed after a grace period, see io_uring_del_tctx_node() */
++	struct rcu_head			rcu;
+ 	struct completion		ref_comp;
  
-+	/* only covers the buffer(s) being put, not a later selection */
-+	req->flags &= ~REQ_F_BL_NO_RECYCLE;
-+
- 	if (unlikely(!(req->flags & REQ_F_BUFFER_RING))) {
- 		io_kbuf_drop_legacy(req);
- 		return ret;
+ 	/* io-wq management, e.g. thread count */
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index c6bd17cca45f..f10035424a78 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -2323,7 +2323,7 @@ static __cold void io_ring_ctx_free(struct io_ring_ctx *ctx)
+ 	xa_destroy(&ctx->io_bl_xa);
+ 	xa_destroy(&ctx->hpage_acct);
+ 	xa_destroy(&ctx->personalities);
+-	kfree(ctx);
++	kfree_rcu(ctx, rcu);
+ }
+ 
+ static __cold void io_activate_pollwq_cb(struct callback_head *cb)
+diff --git a/io_uring/tctx.c b/io_uring/tctx.c
+index b4fecea3ea47..c6b7f5647f79 100644
+--- a/io_uring/tctx.c
++++ b/io_uring/tctx.c
+@@ -231,7 +231,10 @@ __cold void io_uring_del_tctx_node(unsigned long index)
+ 
+ 	mutex_lock(&node->ctx->tctx_lock);
+ 	list_del(&node->ctx_node);
++	/* keeps the ctx until the unlock is done, see io_ring_ctx_free() */
++	rcu_read_lock();
+ 	mutex_unlock(&node->ctx->tctx_lock);
++	rcu_read_unlock();
+ 
+ 	if (tctx->last == node->ctx)
+ 		tctx->last = NULL;
 -- 
 2.55.0
 
