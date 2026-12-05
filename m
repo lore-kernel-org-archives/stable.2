@@ -1,52 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796455938;
-	b=qL94ytWEuV/YQvfNCwSYJ1cSV0RjhzmYI+3KEtcADbXL7P3McE8IbRIagGkknMngYpAz
-	 5I+ZOwZrJwvp5GZHK2tMjypOB0xG4v6AuiJarYu0U5nPx2wsJhxuV6SWlDTTYz+hAmJAA
-	 9joxbGvA+Bhomekrox4nrzVmXXTQVIKnCgjpC8rh8P8Lc8ASZToHJt+x/MGx3JF/J6uSj
-	 LApQFCtvCwCtVfUfA61xZatZOGZVuXFENDDoIwHUaqtfbipQXF0EX2q9XcmP2LY9kVYLa
-	 V8TYIZNIhDAlznzDEn3GlQRTpO5cz1UM39OWHjgVid0Ktwnf8MdMvlU86WldZoycHuQ==
+	t=1796456594;
+	b=vZ5o3EAX45FcUwj8vnMYqLr/96Z9UQ4m8NrasliZP32wBnuKojZrmiu4PCjGjX2FG8O8
+	 vwVFVNpUUvFx2IsgQ9wFxyt7pMdODsUdzvi4MBTGTa7MCTKxWgbmaW1PIO2njH6jeQjDP
+	 L5z1JIjYCx5Zy53TScu1PCqEfkomSlDBhfohapOc5ViAFMR/C0j5mGXXisDngXbnX4jwE
+	 Vmjwqy6dTjBjPfQWnD1nl6z+m/22YWjTW7NnfKlZKCXRtnBh8B392UF13h2LlkGaTTPYu
+	 ZDMvqclKloDZX66UvAku8fUTNt1Gg0EdpUXq/14TiUADMkIlbzHOGoWbzS6LUwPGG/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796455938;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=34qEqAmA+vKo/hnjXe2OZgR2ioqEnmEZkHY34N8NAuc=;
-	b=1gGD1yp0Fzov9oQyKDq0vhv3Q44mhLzzWIwpTkpknP/Pps292GacKFmGEUaeSCaPCSvf
-	 F4i7B7pogNYCPRkPkexZMyJZDcgNH8LbC+8/fkzKhpLxlST99Ti1WCOdbFpp+wQxq6Eu5
-	 lBJxiw51WHKS/6WNYilxR6tk6xDb/e+nmSfbGbme/IO7NkJ3SE1dGfEPSQX38iM2iILzJ
-	 /nWSS9bcM9lf5boylx5IFZ+wQTO8RHaIazBeV2fvYLhls08HXJRqCbVN+nPIaKQX3sdMK
-	 xSnLAk5QaCMRTONhcYPISI5vYvdFGKt3MFAX7NXjZG/bXS4bpmu9r+kebWt823+MHLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796456594;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Q8gqQEAnKYJmFVMoZLk72+Q5oF/lN+ujab1yFLEGYB0=;
+	b=kKqnNfghpg44Pp+zuBRaq8aMJCDOEqyCek3LgyVNrU6UBeanFAcpy+RyeHCVMy/H9YUv
+	 Moiyw1pz0yRUI+PavzG+iZ78s8AygjnPOAhsCRyrPE5LZZLDIrvZHmIadEh84HIvXiq/4
+	 O5sFClZv4UjK3nE8gXfJZRlJ29vPyTKQH8rWbh5s6D6q2vmb9hvio9X72BXpX/Kl6dte6
+	 t17VWt+qXDqoiXhLR8jlHojTdcRrgaIhasuxLNkSOlrD6WBC9VwYAeyOolvNY3zeTjfSf
+	 nA3zCQhWy+cxXGQr89GZ+VtjN0Cu4Xgl8Hg+ey7cfv3PW+4tqZP3vwHm+9v2Z1mGQFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=T2NlJron;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gdUFjBbs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B931606A322;
-	Sat,  5 Dec 2026 07:32:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3CF0606A32F;
+	Sat,  5 Dec 2026 07:43:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=T2NlJron
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C486D1F0092B;
-	Sat,  5 Dec 2026 07:32:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796455937;
-	bh=34qEqAmA+vKo/hnjXe2OZgR2ioqEnmEZkHY34N8NAuc=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=T2NlJronpDLKloapUtD3HfDrLgjRLHb9MfH8Ep6d5BhMX0FLoHl5bqMrFxOxV1vVj
-	 /jdSOtG8rXwfG9z5zNyy+0mgsBvL/SzfdhzPJPIR3REGZFXG8KrUMAd47iG7e4z2kt
-	 cn16Gv2oRpJadiv24+H/ozgCquTJTOuDcLeCdPUw=
-Date: Fri, 04 Dec 2026 23:32:17 -0800
-To: mm-commits@vger.kernel.org,zhangjiao2@cmss.chinamobile.com,
-	stable@vger.kernel.org,shakeel.butt@linux.dev,roman.gushchin@linux.dev,
-	muchun.song@linux.dev,mhocko@kernel.org,husong@kylinos.cn,hannes@cmpxchg.org,
-	cuitao@kylinos.cn,chris@chrisdown.name,alireza@asgari.net,zhuhui@kylinos.cn,
-	akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <1ef1fa130f9bd4a94bf92335486729f05034c30d.1796367145.git.zhuhui@kylinos.cn>
-References: <1ef1fa130f9bd4a94bf92335486729f05034c30d.1796367145.git.zhuhui@kylinos.cn>
-Subject: + mm-memcg-fix-zero-throttle-delay-on-32-bit-kernels.patch added to mm-new branch
-Message-Id: <20261205073217.C486D1F0092B@smtp.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gdUFjBbs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 189461F0092B;
+	Sat,  5 Dec 2026 07:43:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796456593;
+	bh=Q8gqQEAnKYJmFVMoZLk72+Q5oF/lN+ujab1yFLEGYB0=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=gdUFjBbsVsKvzRrHzyG0HFJKpGx6w0iz+kS8yNThos0uYYp0uLKlJgdvti1/rRpLS
+	 K64Rfj7XyTmgEIG2yENP1Zz1bkHEHat60zqzJhnAUjWyX4amv/qt9o27ZuYA6/QeXn
+	 hshUbq7s6lsJf6bg/KmrUKQSVLx20tA2wWDMvEug7he3nGGZJX+70uc3XqjEP/o2k6
+	 Y4WuVS0tx6pHgF3yb4fZxtbSCo+RGt+Cy/uQ3kMa+CnJss5udQQfRH4G8P2MAM+SzF
+	 NTfVKfrgx/R6CKm+J+ZCAcqTcIMN+P0MwPVRr2EprpsxtDymyU6pW7DWV2bSpvN1/7
+	 06eZUb1bhTx6g==
+Message-ID: <54fce779-4920-4ece-b5fa-de97c7713689@kernel.org>
+Date: Sat, 5 Dec 2026 15:43:10 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,161 +50,148 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org, jaegeuk@kernel.org, Daeho Jeong <daehojeong@google.com>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net
+Subject: Re: [f2fs-dev] [PATCH 4/6] f2fs: atomic: fix to keep committed data
+ of atomic file in f2fs_write_failed()
+To: Daeho Jeong <daeho43@gmail.com>
+References: <20261201110842.1825797-7-chao@kernel.org>
+ <20261201110842.1825797-10-chao@kernel.org>
+ <CACOAw_zPhEtLM7B2zdWK=5gEE--qZUjm_uT1bnx1zjQvjwB0ow@mail.gmail.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <CACOAw_zPhEtLM7B2zdWK=5gEE--qZUjm_uT1bnx1zjQvjwB0ow@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
+On 12/4/26 02:07, Daeho Jeong wrote:
+> On Tue, Dec 1, 2026 at 3:10 AM Chao Yu via Linux-f2fs-devel
+> <linux-f2fs-devel@lists.sourceforge.net> wrote:
+>>
+>> From: Chao Yu <chao@kernel.org>
+>>
+>> With F2FS_IOC_START_ATOMIC_REPLACE, i_size of the original inode is set
+>> to zero, and the old i_size is saved in fi->original_i_size. If a later
+>> write past i_size fails in f2fs_write_begin(), f2fs_write_failed() will
+>> truncate blocks of the original inode beyond i_size, i.e. committed data:
+>>
+>> f2fs_ioc_start_atomic_write(truncate=true)
+>>   original_i_size = 512KB, i_size = 0
+>> pwrite(0, 100000)
+>>   i_size = 100000, blocks are reserved in COW inode
+>> pwrite(300000, 4096)
+>>   f2fs_write_begin
+>>    f2fs_filemap_get_folio                -ENOMEM
+>>    f2fs_write_failed(inode, 304096)
+>>     f2fs_truncate_blocks(inode, 100000)  frees committed blocks 25..127
+>> f2fs_ioc_abort_atomic_write
+>>   i_size = original_i_size (512KB)
+>>
+>> Then, aborting the atomic write, or a crash before commit, leaves holes
+>> in the original file, or loses the whole file if the failing write comes
+>> first, while fsck.f2fs reports nothing.
+>>
+>> Reproducer (4KB blocks):
+>>    write 512KB to a file, fsync
+>>    ioctl(fd, F2FS_IOC_START_ATOMIC_REPLACE)
+>>    pwrite(fd, buf, 100000, 0)
+>>    pwrite(fd, buf, 4096, 300000)  -> -ENOMEM w/ FAULT_PAGE_GET injected
+>>    ioctl(fd, F2FS_IOC_ABORT_ATOMIC_WRITE)
+>>
+>> Before: 103 of 128 blocks are zeroed, and freed on disk
+>> After:  original data is intact
+>>
+>> Fix it by never truncating an atomic file below original_i_size in
+>> f2fs_write_failed(), so that only blocks preallocated w/
+>> FALLOC_FL_KEEP_SIZE beyond it are freed, as for a regular file.
+>>
+>> Also round it up to the block size, otherwise truncate_partial_data_block()
+>> zeroes and dirties the partial block via the original inode, while the
+>> folio may hold uncommitted data and have lost its atomic flag after it
+>> was written back to the COW inode, then the uncommitted data would be
+>> written to the original inode.
+>>
+>> For non-replace atomic write, i_size never goes below original_i_size,
+>> so only the round up applies. Regular files are not affected.
+>>
+>> Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
+>> Cc: stable@vger.kernel.org
+>> Cc: Daeho Jeong <daehojeong@google.com>
+>> Signed-off-by: Chao Yu <chao@kernel.org>
+>> ---
+>>   fs/f2fs/data.c | 11 +++++++++++
+>>   1 file changed, 11 insertions(+)
+>>
+>> diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
+>> index aecedd3a4298..5f6ad38c0de1 100644
+>> --- a/fs/f2fs/data.c
+>> +++ b/fs/f2fs/data.c
+>> @@ -5168,6 +5168,17 @@ void f2fs_write_failed(struct inode *inode, loff_t to)
+>>                  filemap_invalidate_lock(inode->i_mapping);
+>>
+>>                  truncate_pagecache(inode, i_size);
+>> +               /*
+>> +                * The original inode of an atomic file holds committed data
+>> +                * below original_i_size, don't truncate it, as i_size can be
+>> +                * smaller in atomic replace mode. Round it up as well, so the
+>> +                * partial block, which may hold uncommitted data, won't be
+>> +                * dirtied via the original inode.
+>> +                */
+>> +               if (f2fs_is_atomic_file(inode))
+>> +                       i_size = round_up(max_t(loff_t, i_size,
+>> +                                       F2FS_I(inode)->original_i_size),
+>> +                                       F2FS_BLKSIZE(F2FS_I_SB(inode)));
+>>                  f2fs_truncate_blocks(inode, i_size, true);
+>>
+> 
+> Hi Chao,
+> 
+> The analysis looks right to me, and the change covers both cases.
 
-The patch titled
-     Subject: mm: memcg: fix zero throttle delay on 32-bit kernels
-has been added to the -mm mm-new branch.  Its filename is
-     mm-memcg-fix-zero-throttle-delay-on-32-bit-kernels.patch
+Daeho, thanks for the review!
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-memcg-fix-zero-throttle-delay-on-32-bit-kernels.patch
+> 
+> One thought. ->write_begin() of an atomic write reserves blocks only in the
+> COW inode (prepare_atomic_write_begin() -> __reserve_data_block(cow_inode)),
+> and w/ 5/6 f2fs_preallocate_blocks() doesn't touch the original inode
+> either. So a failed atomic write leaves nothing for f2fs_truncate_blocks()
+> to free in the original inode. The only thing it can still do there is to
+> free the blocks preallocated w/ FALLOC_FL_KEEP_SIZE, and that is a change
+> to the original inode which abort can't roll back, like the ones 5/6 and
+> 6/6 remove.
+> 
+> How about skipping f2fs_truncate_blocks() for an atomic file instead?
 
-This patch will later appear in the mm-new branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+Actually, I kept extend truncation intentionally, as I investigated that SQLITE w/
+atomic write will do this during commit phase, I don't want to break this to cause
+any regression.
 
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
+And previously, I noticed the post eof issue, and fixed in another 'post eof' patchset,
+which was in my tree below, I have not yet had time to send them to mailing list, sorry.
 
-The mm-new branch of mm.git is not included in linux-next
+https://git.kernel.org/pub/scm/linux/kernel/git/chao/linux.git/commit/?h=bugfix/common&id=2ecf6804d6b58b01402260c140115a6a357ca6f5
 
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
+Thanks,
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: Hui Zhu <zhuhui@kylinos.cn>
-Subject: mm: memcg: fix zero throttle delay on 32-bit kernels
-Date: Fri, 04 Dec 2026 15:18:19 +0800
-
-Patch series "mm: memcg: fix memory.high allocator throttling", v2.
-
-calculate_high_delay() turns how far a cgroup is over memory.high or
-memory.swap.high into a sleep penalty. Two independent defects corrupt
-that penalty, and since the caller treats "penalty_jiffies <= HZ / 100"
-as "nothing to do", a small result silently skips both the throttle and
-the MAX_RECLAIM_RETRIES reclaim loop.
-
-1/2: the u64 product is stored into an unsigned long before being shifted
-right 34 bits, so on 32-bit kernels it truncates to zero and throttling is
-completely inert there. Broken since v5.6.
-
-2/2: the u64 product itself wraps once a cgroup is about 130x over its
-limit (at HZ=1000), leaving an arbitrary result that can be exactly zero.
-memory.high has no lower bound, so a one-page limit with a few MB of usage
-gets there. Affects 64-bit kernels too. Broken since v5.4.
-
-v2 reworks both per Johannes Weiner's review [3] of Zhang Jiao's earlier
-patch [1]: the v1 overage cap is replaced by check_mul_overflow(), and
-calculate_high_delay() and the caller's penalty_jiffies are now u64, so
-the value is narrowed only after the caller's clamp. That also drops v1's
-in-function min(), which was undoing commit ff144e69f733 ("mm/memcg: move
-penalty delay clamping out of calculate_high_delay()"). The series is now
-9 insertions and 5 deletions instead of 19 and 2.
-
-The two problems stay separate patches: different regressions with
-different Fixes tags and stable lifetimes (e26733e0d0ec, v5.6, for the
-32-bit truncation; 0e4b01df8659, v5.4, for the overflow). Both are Cc'd to
-stable.
-
-This series consolidates the earlier duplicate work: Song Hu reported the
-overflow, proposed check_mul_overflow() [2] and co-developed the fix, and
-Zhang Jiao posted the first fix [1]. I offered Zhang Jiao a combined series
-with the overflow fix under his name and followed up a week later, but had
-no reply, so I am carrying it forward under my own name with credit to
-both.
-
-Verified: built for arm64 and for arm (multi_v7_defconfig plus MEMCG) with
-W=1, no warnings; checkpatch --strict is clean. The arithmetic matches
-exact 128-bit results across the whole tuning table and a 28M-case sweep:
-the reworked version is correct on every case, while the current code is
-wrong on 1439 of them at 64-bit and on all of them at 32-bit. Neither
-patch was run on real 32-bit hardware.
-
-
-This patch (of 2):
-
-calculate_high_delay() stores max_overage * max_overage * HZ, computed as
-u64, into an unsigned long before shifting it right by 34 bits in total.
-On 32-bit kernels the store truncates the value to its low 32 bits, so the
-shift always yields zero: memory.high and memory.swap.high throttling is
-completely inert there. And since the caller reads "penalty_jiffies <=
-HZ / 100" as "nothing to do", the MAX_RECLAIM_RETRIES reclaim loop is
-skipped as well.
-
-Keep the intermediate in u64 so the shifts see the full width. Also make
-the function return u64, and the caller's penalty_jiffies u64, so the
-value is narrowed only after the caller has clamped it to
-MEMCG_MAX_HIGH_DELAY_JIFFIES. Nothing changes on 64-bit kernels, where
-unsigned long is already 64 bits wide.
-
-Link: https://lore.kernel.org/cover.1796367145.git.zhuhui@kylinos.cn
-Link: https://patch.msgid.link/1ef1fa130f9bd4a94bf92335486729f05034c30d.1796367145.git.zhuhui@kylinos.cn
-Fixes: e26733e0d0ec ("mm, memcg: throttle allocators based on ancestral memory.high")
-Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
-Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Chris Down <chris@chrisdown.name>
-Cc: Alireza Asgari <alireza@asgari.net>
-Cc: zhang jiao <zhangjiao2@cmss.chinamobile.com>
-Cc: Song Hu <husong@kylinos.cn>
-Cc: Tao Cui <cuitao@kylinos.cn>
-Cc: <stable@vger.kernel.org>
-
- mm/memcontrol.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
---- a/mm/memcontrol.c~mm-memcg-fix-zero-throttle-delay-on-32-bit-kernels
-+++ a/mm/memcontrol.c
-@@ -2623,10 +2623,10 @@ static u64 swap_find_max_overage(struct
-  * Get the number of jiffies that we should penalise a mischievous cgroup which
-  * is exceeding its memory.high by checking both it and its ancestors.
-  */
--static unsigned long calculate_high_delay(unsigned int nr_pages,
--					  u64 max_overage)
-+static u64 calculate_high_delay(unsigned int nr_pages,
-+				u64 max_overage)
- {
--	unsigned long penalty_jiffies;
-+	u64 penalty_jiffies;
- 
- 	if (!max_overage)
- 		return 0;
-@@ -2660,7 +2660,7 @@ static unsigned long calculate_high_dela
-  */
- void __mem_cgroup_handle_over_high(gfp_t gfp_mask)
- {
--	unsigned long penalty_jiffies;
-+	u64 penalty_jiffies;
- 	unsigned long pflags;
- 	unsigned long nr_reclaimed;
- 	unsigned int nr_pages = current->memcg_nr_pages_over_high;
-_
-
-Patches currently in -mm which might be from zhuhui@kylinos.cn are
-
-mm-vmstat-annotate-data-race-in-zone_page_state_snapshot.patch
-mm-mglru-use-a-smaller-batch-in-fill-drain_evictable.patch
-mm-mglru-reset-the-mm-iteration-cursor-in-try_to_inc_max_seq_nowalk.patch
-mm-compaction-annotate-data-race-for-zone-free_areanr_free.patch
-mm-memcg-fix-zero-throttle-delay-on-32-bit-kernels.patch
-mm-memcg-fix-memoryhigh-throttle-lost-to-u64-overflow.patch
+> 
+> Then it needs neither original_i_size nor the round up, as
+> truncate_partial_data_block() is not called at all. It would be better
+> to put 5/6
+> before this one in that case.
+> 
+> Thanks,
+> 
+>>                  filemap_invalidate_unlock(inode->i_mapping);
+>> --
+>> 2.49.0
+>>
+>>
+>>
+>> _______________________________________________
+>> Linux-f2fs-devel mailing list
+>> Linux-f2fs-devel@lists.sourceforge.net
+>> https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
 
