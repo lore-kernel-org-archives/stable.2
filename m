@@ -1,91 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452652;
-	b=vvuYnFwd0yCxeDdCoPB0UW0sr9hHk/0HUVCXVD8dqbJzEEHOthFYhYqeaUUt26nQ9lOh
-	 eA+VxLcuudwInBnbOrPPKP5TnWEuefyEn9Wd30Hnae48BMP83PUB59sWte9lbyEuZTPvF
-	 xgw3GOsVV3k1UxglLPbve4z0Ll0UiUTnDxHSNcKKdy4i8gudM2vEeFSOKC9oT3s+xliqb
-	 M8quIRRS90oyuNb0935yjm0e/M0wZxsteLO8MmpfGAQKxV2xRmJNn0hSyxcFiv0KrgldK
-	 Ou0bDqTT/uYbItg5YsGEBINtWZO5dU+nncKNcCUi4yBsMFbmiZ6Y9heCnDwuAMf0V8Q==
+	t=1796452763;
+	b=YKxY0iqU6jUgC22aq6CHeXG1EzRcjRC3tybL6rzLkt8bNi28ncOWzBeY4K97XcQytEMC
+	 IWLv1rduwai/Jl0JFxszyc1VTOoz0KZwxDCLqc3EQCnQXTPmhHdJMEhuYJyPABBJ8G8Ss
+	 S1PqZdxcMJj5uCUssHAtIQ18TvQ4DhS9rGQYp9mnO8rumtTHucWIt07yvG5F5jon28Jg7
+	 1vERbZB27bKp0mfCRWmF7tW/5WwXdeDwn6ExNK6B5lYkVaz7JhZOzwWg7xwbknjicxUV/
+	 ZlkX8vpnbcsmeD9H4MRc24b6CcCl89UByFC2ku3BsUHxkyQ4iRo3LywWrwUGVksDc6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796452763;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=i1X3DP1txvqKlyWAxOuLJ0I0oHZScT1ILC9/dj57ZjE=;
-	b=DvUJZSy2T4xlRl1pBAPAZeQYq8I8DNdEcpgpwH1QAOqFP92usIMtJnZxv2lfCF6kDtv1
-	 nlZ76V0Kv1OkVUShy1LMbFZXi8/ZxuepAi3wgFMrrF7K8HjbpZzbK708YUsNcfQLcEXRl
-	 Oc2W/amRVKEzdGdcJlPqaByyWSTDuRqFOS81mnseoe2r2nLA96ldP0huVyJTXGGiNDFnh
-	 e1R5DfVr8UZ2mi9lpgCFwdm2pjOCvc/YAjL4djp9Q1rZ1NZ0YAsNIGSD4AAsKLZlVIM9L
-	 JhVQobVyOSZzP75i1kU5eKaCf+NhI8ImZ7HWyMaH2H54PRsqEavGs2ilJrVIkZOOQYw==
+	bh=YqjY7fDxQh3Kxe3LYuDsoOp7PZ7ajiQ6aFWX0HhC+eI=;
+	b=kfMOsc+hzHcZ0ui+4bapGClovk/xjIl/oIhKV5EvYFmYm9BooaxnOPBFBihzXGlmrsgN
+	 H76lkALbbwjXAnH/SNgtwJaygnGdj93KLV6foOnHAyanf6Gh6c92PS6mfqsyhaBtGucPT
+	 WBmlJdwuZ8RMtm7sfUD710rQh3lIX7OnW64MPTYKPrOTbPBxdQyfMchnCbg7niky/Lzz5
+	 Ag6nA4I2heEW7PFTEZUZ1ZqD8YxjcZ9o/MtfPQFEJ7YkX36Pw/TShw9xaj71mHlvGRl0K
+	 3xP/B09O6VBN9jLf3AI38m2fQAikcHABVLYjbKU0CS7MnSUbGuUee8pxG5ot0FfJQjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G1jJsRyq;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qeAP+zge;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 429CF606A322
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 06:37:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 429CF606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F655606A6A0
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 06:39:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F655606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G1jJsRyq
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d5f9938cso1933342c88.1
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 22:37:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qeAP+zge
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso3780865eec.0
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 22:39:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452651; x=1797057451; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796452762; x=1797057562; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=i1X3DP1txvqKlyWAxOuLJ0I0oHZScT1ILC9/dj57ZjE=;
-        b=G1jJsRyq2sNH7mmJ9II0q1IbzjQFFkMwuzn7/hiTixmDmcM7bZSygT8iHD7bZeSHZD
-         vIe4PceJJiKcm+jA2opcFFnWQVbTTzyvZR3+C8bEova3EcIx4SVlzIj9Ujgm5cc/T6v9
-         K7gmO1Fgz5CT2vrhU9unHyaoNyFuno6fTOR2bK0lEv3FctgApKM1x+LD3kYeoMKkVyIM
-         AFZwKPt8f2bvKuL/suqKZ+0DgLArGSS6j7TdGd+jQKuE8RRg72Jd2iOvo2SvK1zdrL3h
-         xDf0OnLRXBv4uF2TPq4OqeIfvzS1OAszp5F+/0QyBYg7UMiRGhMzryKzIvjcqPSBaOry
-         MOwg==
+        bh=YqjY7fDxQh3Kxe3LYuDsoOp7PZ7ajiQ6aFWX0HhC+eI=;
+        b=qeAP+zgeU8kKQhH4VrE/yKmRnvOwQ44v6wsWjhSBunTAhvJ1j/8/jkv7/TG2r/ztSd
+         bqZsFsgat+oO405YvJ5SWqzfYy2nw8Dv4g9khBDhUxwhF/17Jo1lVY+8RHf9xW0Jbarm
+         rmQXfvV/YipsGQ/5lcfezEilXR13y7YVqDNbPN2JWI8AkouvmD/otLdONmnQKapuqHcO
+         wRDezDR1UXKrmZu8NfZ+AoRhFkydDCAJezWlWrW+oNm01iLWaYOR5Uvu7g/SDwcISsqS
+         U7vgYzdTiarfbO2gcmC9ianyD9vxizJKV4aeJQNusZ0/gwJUbyeAMTIBW54Vu1yt37Al
+         Eo7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452651; x=1797057451;
+        d=1e100.net; s=20260707; t=1796452762; x=1797057562;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=i1X3DP1txvqKlyWAxOuLJ0I0oHZScT1ILC9/dj57ZjE=;
-        b=WfijYHweieXHEg51xF8p+wfiNcI7ZGuqO4JBRNWQOhDt6C3GaNrCiVujozlLePaKVE
-         X9qKtnyOBQqIBrKYXM7yIgbwoNzSYog1rRao9Rxxew21VfwFGniCtas2GAeT4m6kLM2t
-         tU1QFmibY+tZ0r4abFQVWceE3tTBw2sBEAKx48hS9lOAuSu1i7gNao9wHvWnIEPq5j19
-         EBUFixXm3sQkG5IIltp5nr7YcHI0TnCrH1sN/QxRIcB83Q/iHWVmQyBsDGaAgkU3P1ZN
-         S11J/b43tRD+hHZzsOGWqh9Nn0+6KHAMpdw1wwWhAYGpmgVNzpJA9CR7PS9Yf0QFnp6o
-         Fn/w==
-X-Forwarded-Encrypted: i=1; AL+hErHuSJavZq8rWCwpgNjZdNu5adZFPf5ipxyVQZJQRge0X2ZHZC8nXeUMfnZHaezD5DXVa8t1d0U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9KxB1zMJ6FxcMGeCb+3LaWF9ro/Cxj0xlDSDgkD3uB6Oe68O6O
-	/+hKZ5TYOuDKHyq0o2N0uwqma7RQH2WXIPDdj5cTcJxXh7GuWwMrRjSn
-X-Gm-Gg: AZFdTZcJM1Oi0GXUihw8UwnM5TV9rYRyuioxrNOoX0L5yEveopb45sBO+QJoADFPoWT
-	ocn5k/kMF8cvChEsd+54pUQIrUsMGXsDBqqNqDe9QQZ+HmnvdnMK9se/JXt1Yu6lNd4COW8uTf8
-	lZfDegIXUPXZ5pTZf6rhd8orItSD0BP1L4slofytboUMe2Id31U/1A8rF4X5XNENhRsAXkrO2BW
-	KKfNhpr54pzLu8XLWlxOChzfPJCphn69Q92jXu5Q39NZjC+lFsECQepd7wRouB+6smoq+0J8KjH
-	q3UifLUPHc/BN/q0F+6IC6WlQM8v496Z/LWabrvalW3V3Axw7qOqzrJdYSPaLh5bvEHC6691u9A
-	EayBpsIB9jS+yWt7SCaD4Uvrn8ombgwxmTWb6uuSCEaRwCUVo1IFH9PatjHnue9FlXOVOfmTBtv
-	ciLGhsMVSAFogYjVeZWaWHopaaQCSeIIYia1D2iY9CKjKiicqsiTnJStl1PgmcD6vRnSiU8mHfI
-	s+eiW3XUPRy37q0pCLxsruupWsX7CIxoQwUi82wTJ6G9dOJAEs04z7sfc4ZNXIMDqwxcjsgzWk9
-	8Y/9tqN0Mk84EwGlu7UEHaOsJ7nw4FZasKslDgxJQqzHih2SsCy1haOxPHa4P38IcHA=
-X-Received: by 2002:a05:701b:42c9:20b0:191:a5b2:ef4a with SMTP id a92af1059eb24-1b5d7239171mr4097117c88.28.1796452651394;
-        Fri, 04 Dec 2026 22:37:31 -0800 (PST)
+        bh=YqjY7fDxQh3Kxe3LYuDsoOp7PZ7ajiQ6aFWX0HhC+eI=;
+        b=moJqZ3WhKxnKcfVdis6tqn2tEK2tZTR9wV4t35OHDDnvjiqtm+Mzel/phzJahZzgCB
+         FOZTQxkUOMXI2L1fKejXHPnJVIwKkp8nybR3Pc+uZUeNCp53zm71RwVXKjJvgnafGh4m
+         gI/RB5sTmW/D94HFCKGbyGu91PxoxMJ3d3nVmyxBh0hzgwJqxE9jbkaDJwuBE5Jwo5Fo
+         NTCGT2OPquIhmSRJnqpwO2Zd2JONyFaeDEmct7nZtiTaTsoPhGhE5FNpVtXJKvqLVqdj
+         o5jcDeSIiQl4adi7HJWkUMMRK7YYP/4meBw7xKipslOFaKaaYrK2XHtJy4J2Vaz++co/
+         Z18g==
+X-Forwarded-Encrypted: i=1; AL+hErFplxsux3/1pUjugbdKNaN1xxrLNmw2oF9YL+3vG0UPxe3UxJAKYB9caukC14u7aF/nqtb8EM4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFIbfLzHXk8uSwyDKTeBsPpMl2mXHYm4myyk2qJrWY5731As2v
+	tID0fxSsXUyxZQbvMWS6Sagxsjvwlu81xq3EqJV0vXKBiSrVhP0GVbR2
+X-Gm-Gg: AZFdTZd7i1l7Qp8mfn5M5gLnb/TNyv32/9N0wJD7DlyYCYmI4iwTLlf6wWs272ZGtaM
+	zQoAaORpAsyCSM5HKMpEeKtbAD4ExoQx5xRVhSyKznJZM0+YR52wdUgc3wmq+UTj0CgEnNIKD8U
+	IlKGtVbxsR3VMkt58ADEWcIHRyDkv179k0V16tE6XNzXLo+8LozQCu9b+GTFwW0jLHALI6XqRPz
+	wHkzaImWfkkISMJPj8odhrNp1YVg7vyyv5+Prgj1+kxmkPnSd5gC4WNyYNAWq+Y9AgnapUUr5sP
+	HbaSaufMqSUKxaEDUHptJAgbxE80bphTZwn4MRyfgqefKcMmvNIkqw9RZuG5AZpb7f8xuQbPGOk
+	5vnY8qNWgAdnEp5rI/6ndQxK0s0eOOvc25JDmlalAMoyT2AT5XWCfrC5E4t8bs8p4yAUv1BpzVh
+	eRsuBSq+hagq7+udve6ImEi33SiLieLnbTd1hyDwnH9z5DmVJNrJpB36983ri7ehV01eKcQ7vJb
+	HkqraI3BBoU87Bxkk1ilG8mH2HMzWD6Zti0LBD0qxJ7oMQwQxEzQZsZImnc6GNDPLQFWPZ77ec3
+	QgAmAZA7YDo0jlPPtqPSsEaHyqNF10h2HU4Xo9Ha41W3hLCtFYNDYKWFgRGcYdbos/c=
+X-Received: by 2002:a05:7300:2215:b0:381:3a24:1be2 with SMTP id 5a478bee46e88-387520d057dmr6180242eec.13.1796452762292;
+        Fri, 04 Dec 2026 22:39:22 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642f101sm13633752c88.5.2026.12.04.22.37.30
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm16303190eec.19.2026.12.04.22.39.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:37:30 -0800 (PST)
+        Fri, 04 Dec 2026 22:39:21 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Vineet Gupta <vgupta@kernel.org>
+To: Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>
 Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org,
-	linux-snps-arc@lists.infradead.org,
+	linux-ide@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] ARC: unwind: Serialize module unwind table updates
-Date: Fri,  4 Dec 2026 22:37:20 -0800
-Message-Id: <20261205063720.2523881-1-praneethb2002@gmail.com>
+Subject: [PATCH] ata: pata_parport: fix FIFO drain to read 4 bytes at a time
+Date: Fri,  4 Dec 2026 22:39:14 -0800
+Message-Id: <20261205063914.2524991-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -98,26 +99,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-unwind_add_table() and unwind_remove_table() say they must be called with
-module_mutex held. Since commit 75676500f8298 ("module: make locking more
-fine-grained."), the module loader calls module_finalize() and
-module_arch_cleanup() without it. So the updates of root_table.link and
-last_table are not serialized.
+pata_parport_drain_fifo() flushes incoming data on the error recovery
+path by calling the protocol driver's read_block() with count = 2. The
+kbic driver requires count to be a multiple of 4. Modes 1 and 5 of
+kbic_read_block() loop count / 4 times. With count = 2 the loops do
+nothing and no data moves. DRQ never clears and the drain loop runs to
+its 64K limit. It reports 65536 bytes drained even though nothing was
+read.
 
-Two module loads at the same time can link their tables to the same last
-table, so one table drops out of the list while last_table may still
-point to it. When that module is removed, its table is freed, and the
-next load writes through last_table into freed memory. Concurrent
-removals can likewise unlink a table through one that another removal
-has freed.
+frpw.c and epat.c are worse. Their mode 5 handlers write to
+buf[count - 4]. With count = 2 that is two bytes before the two-byte
+junk buffer on the stack. Each drain call underwrites the stack below
+that buffer.
 
-Serialize the list updates and the frees with a private mutex. Both
-callers run in process context.
+Read 4 bytes per iteration into a u32 and advance count by 4. All
+protocol drivers treat count as a byte count. The value 4 is a valid
+multiple for the byte, 16-bit and 32-bit transfer modes. The drain now
+moves data in every mode and the reported byte count matches what was
+read. In frpw.c and epat.c the write lands inside the 4-byte buffer.
 
 This was found by an LLM-based audit that checks code against the rules
 stated in kernel comments.
 
-Fixes: 75676500f829 ("module: make locking more fine-grained.")
+Fixes: 246a1c4c6b7f ("ata: pata_parport: add driver (PARIDE replacement)")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
@@ -129,80 +133,44 @@ Notes:
     then checked against the source and partly rewritten with Claude Opus
     5.5. I reviewed the patch and take responsibility for it.
     
-    Testing: builds without new warnings with W=1 (arc
-    haps_hs_smp_defconfig, GCC 14.2). checkpatch.pl is clean. Not runtime-
-    tested, and there is no reproducer. I do not have this hardware.
+    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
+    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
+    reproducer. I do not have this hardware.
 
- arch/arc/kernel/unwind.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ drivers/ata/pata_parport/pata_parport.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/arch/arc/kernel/unwind.c b/arch/arc/kernel/unwind.c
-index 6fdc751f906e..f2aff90fb811 100644
---- a/arch/arc/kernel/unwind.c
-+++ b/arch/arc/kernel/unwind.c
-@@ -12,6 +12,7 @@
+diff --git a/drivers/ata/pata_parport/pata_parport.c b/drivers/ata/pata_parport/pata_parport.c
+index f0fe921a10b4..b5703f33c66d 100644
+--- a/drivers/ata/pata_parport/pata_parport.c
++++ b/drivers/ata/pata_parport/pata_parport.c
+@@ -300,7 +300,7 @@ static void pata_parport_drain_fifo(struct ata_queued_cmd *qc)
+ 	int count;
+ 	struct ata_port *ap;
+ 	struct pi_adapter *pi;
+-	char junk[2];
++	u32 junk;
  
- #include <linux/sched.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/memblock.h>
- #include <linux/sort.h>
- #include <linux/slab.h>
-@@ -354,8 +355,8 @@ static void *unw_hdr_alloc(unsigned long sz)
- }
+ 	/* We only need to flush incoming data when a command was running */
+ 	if (qc == NULL || qc->dma_dir == DMA_TO_DEVICE)
+@@ -308,10 +308,14 @@ static void pata_parport_drain_fifo(struct ata_queued_cmd *qc)
  
- static struct unwind_table *last_table;
-+static DEFINE_MUTEX(unwind_mutex);
- 
--/* Must be called with module_mutex held. */
- void *unwind_add_table(struct module *module, const void *table_start,
- 		       unsigned long table_size)
- {
-@@ -382,11 +383,13 @@ void *unwind_add_table(struct module *module, const void *table_start,
- 	unw_debug("Table added for [%s] %lx %lx\n",
- 		module->name, table->core.pc, table->core.range);
- #endif
-+	mutex_lock(&unwind_mutex);
- 	if (last_table)
- 		last_table->link = table;
- 	else
- 		root_table.link = table;
- 	last_table = table;
-+	mutex_unlock(&unwind_mutex);
- 
- 	return table;
- }
-@@ -421,7 +424,6 @@ static int unlink_table(void *arg)
- 	return 0;
- }
- 
--/* Must be called with module_mutex held. */
- void unwind_remove_table(void *handle, int init_only)
- {
- 	struct unwind_table *table = handle;
-@@ -430,18 +432,21 @@ void unwind_remove_table(void *handle, int init_only)
- 	if (!table || table == &root_table)
- 		return;
- 
-+	mutex_lock(&unwind_mutex);
- 	if (init_only && table == last_table) {
- 		table->init.pc = 0;
- 		table->init.range = 0;
-+		mutex_unlock(&unwind_mutex);
- 		return;
+ 	ap = qc->ap;
+ 	pi = ap->host->private_data;
+-	/* Drain up to 64K of data before we give up this recovery method */
++	/*
++	 * Drain up to 64K of data before we give up this recovery method.
++	 * Read 4 bytes at a time: some protocol drivers (kbic) require
++	 * count to be a multiple of 4.
++	 */
+ 	for (count = 0; (pata_parport_check_status(ap) & ATA_DRQ)
+-						&& count < 65536; count += 2) {
+-		pi->proto->read_block(pi, junk, 2);
++						&& count < 65536; count += 4) {
++		pi->proto->read_block(pi, (char *)&junk, 4);
  	}
  
- 	info.table = table;
- 	info.init_only = init_only;
- 
--	unlink_table(&info); /* XXX: SMP */
-+	unlink_table(&info);
- 	kfree(table->header);
- 	kfree(table);
-+	mutex_unlock(&unwind_mutex);
- }
- 
- #endif /* CONFIG_MODULES */
+ 	if (count)
 
 base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 -- 
