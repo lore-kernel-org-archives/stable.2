@@ -1,108 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796439368;
-	b=g1hnY4hq2xD/FpDZryw08yu/n5260RKBR6ndupe6xEBvdLUtZNtTVSDCNREao7D84zKv
-	 c7iChIT35v7nOJRGmYsEws0rxRoTP/liErmOWVkrtrsF7CvjfnYxDXqSZz7gP/BRJ+XpW
-	 RCDRpuLC7mW1Z9usEnTcRyzkQkeSmK4HY4PFYrZuXy+t4XDKmCV2NULIdueAu5Fid4eWC
-	 lpawMZDOCceWBlSifN0A7MuOUXr0dctV0Q/X1n5xEScGeyeyONEOsxPh1wGWkzGPRMbhZ
-	 W+u4kdw78XvnnII6+zAzN4y5PBh/nPxFk3XKkQBYVqNcAm6x4ALukSkb5UkjKunjeEg==
+	t=1796439882;
+	b=K3CbI+cPdRx9wTGqc1L9+Z8R1dxQT1uY7GatAonFnjA/3ZutS2m+w81bwLjHhH5zw3nN
+	 BEebnFMiBglhnUOYjzeIVhd/+Et60aP7VyFyYO+jQV0MEangWlSMhha8e3wSh9vwu6xjm
+	 Sz3rElST6aCzx3A7EtYwK8/KBghHC/54SaSS+QFylsAqOuNSILgsli6a8KcbYlVFox0p8
+	 Zh92y7KxxjXts+VwAAX+dY+DJ5+fbDYP786yD+bILzhR74HQElqnFGv60EYUjKPv3XgVj
+	 QjkofDu7feS1cr9HZRbIl/fVfdl1MstlpRQCFeEJAKzQLkb2f9kHQtjK3CI6uS13l1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796439368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796439882;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=XFa8mHNfW/QU+OXdsvpqpMN2uZJ9/uvyQYKJ0oHwajU=;
-	b=Q1R4ULPbM7TcSdAy+uYkMIN5MDa6C6qc1qGiieGe44BVnYrZLresWC4N5YPDQUnHcXq+
-	 +XufvHKYTLS2Akki930k3KF5BENzyLR4u+zmW8oMLbGyULgaCwNhVmLBcVXQjfJFmw2iA
-	 xIN/vl+63vfyPDEjN/ka3N51fLFQrsDZnSNXmih+xNywl9aXq6BBPp+uNnXaow5GqlMh+
-	 CCVaeL5D9T5ZPQ2Yf7LNPdKmPLvFsHTgB15YIxgQGj51mB88iQkLLbKxtafHjSu5xaB3T
-	 deYmCWzaTFjzd5S6nGOtHLERwwMbdkgAL2DDLVWQLUBXA8AwG9A47A4bgaRdcqm4+gA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oLBJrdNg5EcjCLQMtu/6QeutXQwapkg1rPQfDdLbqh4=;
+	b=06Jl3riEutErkS7WkR6fmURY21M9xXOBpVMUTm+nhltW9/J9er+Sw6R3kIU5OasoBmLl
+	 HBDtVtIznl5qs8t0Vz58P77rWWb7xh4xkMHTtUJnLym1bV54pE5iBmHuAbd4rYSoHSopm
+	 ZK7CA1xv8UyeNjYUtoLcdK6Ttku1d8S+WjKJSSfXodPutSxJxJkqs3lMkrwsETfygR96e
+	 UAqZXUNo1zUE4Gh3lV7wWaEddm0s8Xl3X5YNzKVPbbhQskIrIWJZMejk4cS8z+yIcowPk
+	 U6FEWMoTDgEhFpBak7OvFI4cK9BgAsAlmZXuG0a1iGZXDKz2YB0gR3Zw2qIrQnRksOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bGekIAml;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VYATLsMs;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A0FC606A32D
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 02:56:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A0FC606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCD1606A333
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 03:04:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DCD1606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bGekIAml
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso3554040eec.0
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 18:56:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VYATLsMs
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1690896c88.0
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 19:04:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796439367; x=1797044167; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XFa8mHNfW/QU+OXdsvpqpMN2uZJ9/uvyQYKJ0oHwajU=;
-        b=bGekIAmlUpn1gHZn7ycF3Gdp5iJE9y42HJmcp3mpe54Iq+LpbOGnJXVcPZu8+45HHU
-         RU26vkREzQLoFbymj7EDnABI6c1EIebHPvW0IADB9VgMHX8LKhhxAMBESQfnENy9DfNO
-         1eSpzG61BOGsLfyueavC0fhpEGAMS4ctlZmsPOHBCH8z/hHX/WjR1Kq8RDoaOZQvNPQN
-         n9v0T9qyN+AgbEvfkSpxEW18MOshwCFJzC562orksg1EcgaMAlpBKIzvy1Hdx0/PTzVh
-         Di38T2Z+R9ZMUucCJmNkCgXWXylNy5sK4DTXPguZ+EhVvc7jbsf/HN8U90QwtxPN8PfP
-         /CWQ==
+        d=gmail.com; s=20260707; t=1796439881; x=1797044681; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oLBJrdNg5EcjCLQMtu/6QeutXQwapkg1rPQfDdLbqh4=;
+        b=VYATLsMsTZBG6zggbCycyIN7c7poKpKeSZVueB/OmxyTIaNfCuqpvPtuz0bEPUkBGt
+         G2fWUJl0rJE61JZuLbrvbiAH1I1OFJlRdSXwVhSeJ6BmdVSRcEIWrPCnxHZF6clPkydu
+         SS8lmTdFdaOWVcKlLi1HyLkZaBpm5R4r9yDS4sjWGw7c6coaS/Tez010TzKAS3RF1ZA4
+         HLKo4BVQ/VxUecVBwoLKnnCCt3cQVvlRLcG2gx156ue+unxD3KH5Xg9k6cO4o4+gh2y6
+         xsOaI3QQAD+E1gTJ+Tj9tQ0/gwxq5dfr4TNJPdVixwPl4ZKGKEh5ty3s0tElbirgTY6Z
+         ymFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796439367; x=1797044167;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XFa8mHNfW/QU+OXdsvpqpMN2uZJ9/uvyQYKJ0oHwajU=;
-        b=kWlGHS75DnbpJsAccX+hsnBxZBxsRnpoIBrZoFoz64mRUP8qoAnFONIwj2yLijwx+F
-         SWC8VSMMoS1MnsGX3+/yQHAUJ/FxGVfgdXIBjS7vTMU217ZbAc6hbpIZngxfc1Te5tt4
-         Nbpjd2Y4n6z0ldxlmebd6A3Jgme20vZjtUgdFxu0rU7J84dn2wcHxyh4rFcasdRRnWPP
-         +jVZZq3b/ecnxzIFrOp0y6x3SzCNte0mCPFU0WlaHDoq6/86hR6LvHBvkpaVriIA/USD
-         Yl+4kvx92OkgZOGvtWhodMJqzihSIsqMPvKBc0GVCn0kjIc6Vj/FPTD6ZONvo7pGOUaM
-         A2zw==
-X-Forwarded-Encrypted: i=1; AL+hErGrwu7zlfet4VylFuuE0wVjQW7uKmZv0dNILli4x8df8Dw12SoIN0T7CPeGrt4YGPkeWyZmuO4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Z7pdgbx9v9by4NRrZrGGr+O72xImYcyuPp6NKbnX+o2vaB527
-	njmiBtFNCyLV8fzZi4tgyYFpbt9qbcwRcSQANSqL/2I3HaJOHXXUpxwcEnOn+BYNHo5I
-X-Gm-Gg: AZFdTZcpqkdRjlpA2belNauJopEptDgxFRY4SqGwSGK598JfA1RwenlZ9c48QXS4qDl
-	n2gfEYoDSvYd+g55rxf6NQRiECAp673UfOx2i6HnrLKgNMfhq/5P9ppW9WdotWXcEh7Nm/K0tQ4
-	GFWQTGQwICSJaraH4ZUHWSgrH6B1HFah2JlD7Z0I7Nmb+3okls2d4LDSDsJPex6pAxyFoGFpfy/
-	tX4m7uk82dHNlUiEotwUzqmdHwvBjlS2e67PdCSAzlpqjJMIppxn6xPujt5iPvQuGS5wdMjwywr
-	yPRM/YZWaq9jh6WmArar2tBX+4rFNOpUnRQaMbVAZD5jS0pVK31MXItEdNjkz1WQsTF38+64LpS
-	4/ffRf8Z1VozGNh1SOE4pgCoWcjtmXNolzh+K/bveqRbMN0xref2r/4qB62i414ty5gx8ywQ3gZ
-	7rwlYo2vB4OjjxLM6OVgqY8l8ZM1uUkNptIIC6rLA/Ypbk7OpX5Z0KnXq/AuVQ+WW3hfTMRw3fC
-	ClPBY/b2feqbMR3ltgwgr+dSWAUmti4DrwqSwtiZYarbK3Qo4+RVFJ9/3f8IXQvAGUgg3JOAeeW
-	0RNI1UFZGSF5ugUv95iOxHtchTlGre4Qn1JoQXRipEKN9exyh/h64k0qwPQpSKCKsGSk
-X-Received: by 2002:a05:693c:820a:b0:387:48ee:da5 with SMTP id 5a478bee46e88-38752173a51mr4152791eec.34.1796439367186;
-        Fri, 04 Dec 2026 18:56:07 -0800 (PST)
-Received: from cachyos-x8664 ([179.182.114.114])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm13276390eec.8.2026.12.04.18.56.03
+        d=1e100.net; s=20260707; t=1796439881; x=1797044681;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oLBJrdNg5EcjCLQMtu/6QeutXQwapkg1rPQfDdLbqh4=;
+        b=JX9VsLuxWg2+28sR0nm26V7DXkGH7Rd8hHdnWRhqv636vDNlmISvT4XHK20O22Y9Mf
+         Y17uiOM42xVIqOYB1YkNM2/hy9f42ZgQr7czHcQORqBDffEX/NjhN/urBZIwrfJwuuVQ
+         s6QGEWexHIt4FTLOaRCqKE+vmIsk+VOH1iZZR3y/xz3VYlyAGqsNE4WUQZ1NvMr5EGOY
+         gwhuDRpwK/ZR8X/z7Wz/0fCGs3Nx6TgJCMGZgVdOubpav6uZorJCltxsBBfePaDNhZr0
+         imLBV43VAOTA9pkDN/tL5juI1bqgfEDNF5m2BMNicHJYvt+rOBx5FQ9wHHTddEsCmNrU
+         TkEQ==
+X-Forwarded-Encrypted: i=1; AL+hErHfEfPTtI8iPNXqfX1XY25RAxD0wMHeU+PU9cB3S1FCJ1HFObhXvKrTw5VbDE1Y/KehSAmpEoo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z99+TcEVO4uacwTUB/zAH+fSOZ8Ns4VBVJIm8rYyk9FFt+Uxv5p
+	KdRYVbaY/qUtQJQ8TM/drgOByj6g77QEme0ocHCvJ6yUuSyUM2WpqVe1
+X-Gm-Gg: AZFdTZdZtFTSvFRT38TlUMnmZ614ehoPeDL7y5Pw0Y2DXD3fKuOMNBd4Y0yUaDQl48v
+	C5FvttgMqYghHWNRNXr7jcfTmnPH+hJ+O+OK842uG64VR1CCmxiqsCwwdjMFIH6PgtxFXId/pl2
+	7RWkRGga8QVVHqobhZjg6bhCq+oPMwT3RrqV06GVKlB4R4ANV6/9Tp3eiTSv3yVaZoN1zleB4/t
+	VYSMZWhfo1tf/Y30GBLmDH99a6sdqQA+Du6R9w47OIUbv38cqUsc2oL0cXWKjVL5R9wo/6TOY8M
+	EKk9ZQjEC+OlyPVKr77WX0a77AUn890TH9dLoFCQ5G/Sz0k10jZXWs0t0IpJKvrZ6mIF0uU8ZDt
+	bHLbZ4Zx/fk2s0ZTdH/5DVHCUNuyFAtRHOYTd7vJFC5Jtp0q4+dQJdPnJuDZeGJCvz6BbKubniW
+	TjCXXasSleNHvQO7AV6od7pGGYSRLFstsnPjDz1w6hxji9xaEgj/lDuBgnvfZ5Q1cZ51Q0T1Gmo
+	9ahFMSHEqZkVzaFnRjFeu5u3/2TAti9srjaDtz/vUf5ZBURlNUPLwZ4DqubrFGfnOu3R1zZrKdS
+	sHbEXMvXqjS+8ooitdJNetK7J6d9H9/EFz5J23rXYo2IbclAwDa6U/uFfpaZAMDtdQ==
+X-Received: by 2002:a05:701b:418a:10b0:1b2:4da6:bccd with SMTP id a92af1059eb24-1b5d7269733mr3646233c88.34.1796439881135;
+        Fri, 04 Dec 2026 19:04:41 -0800 (PST)
+Received: from 6610b1a2ef46 ([203.116.140.24])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644171bsm11495765c88.7.2026.12.04.19.04.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 18:56:06 -0800 (PST)
-From: Rogerio Lucas <rogeriolucas@gmail.com>
-To: Natalie Vock <nat@pixelcluster.dev>,
-	Arun Pravin <arunpravin.paneerselvam@amd.com>,
-	Christian Koenig <christian.koenig@amd.com>,
-	Matthew Brost <matthew.brost@intel.com>
-Cc: Rogerio Lucas <rogeriolucas@gmail.com>,
-	Huang Rui <ray.huang@amd.com>,
-	Matthew Auld <matthew.auld@intel.com>,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	dri-devel@lists.freedesktop.org,
-	amd-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org,
-	regressions@lists.linux.dev,
+        Fri, 04 Dec 2026 19:04:40 -0800 (PST)
+From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+To: Tejun Heo <tj@kernel.org>,
+	David Vernet <void@manifault.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: Cheng-Yang Chou <yphbchou0911@gmail.com>,
+	Barret Rhoden <brho@google.com>,
+	Josh Don <joshdon@google.com>,
+	Hao Luo <haoluo@google.com>,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] Revert "drm/ttm/pool: Try harder for beneficial orders"
-Date: Fri,  4 Dec 2026 23:44:57 -0300
-Message-ID: <20261205024457.1581691-2-rogeriolucas@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261205024457.1581691-1-rogeriolucas@gmail.com>
-References: <20261205024457.1581691-1-rogeriolucas@gmail.com>
+Subject: [PATCH sched_ext/for-7.4-fixes v2 1/2] sched_ext: Don't enable or disable a task being forked on class changes
+Date: Sat,  5 Dec 2026 03:04:26 +0000
+Message-ID: <20261205030427.933980-2-hang.zhengyang1010@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205030427.933980-1-hang.zhengyang1010@gmail.com>
+References: <20261205030427.933980-1-hang.zhengyang1010@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -112,63 +115,113 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit dd8dde5745eaf7509d5565d539d0c0bf4148bfe7.
+A new task is visible by PID before scx_post_fork() runs and stays in
+SCX_TASK_INIT until then. If another task moves it to or off the ext
+class with sched_setscheduler() in that window, switching_to_scx()
+enables it or switched_from_scx() disables it, and scx_post_fork() then
+makes its own transition. ops.enable() runs twice, or ops.disable() runs
+for a task that was never enabled, and the state check warns:
 
-With __GFP_RETRY_MAYFAIL instead of __GFP_NORETRY, an allocation at the
-beneficial order no longer fails fast when compaction cannot form a
-block. It enters direct reclaim and the reclaim/compaction retry loops,
-for every chunk of every new BO.
+  [    8.241338] sched_ext: Invalid task state transition 0x4000000 -> 0x8000000 for scxfk[266]
 
-amdgpu sets the beneficial order to 2 MiB, and on APUs most BOs are
-system memory. On a Radeon 610M with fragmented memory, the compositor
-enters direct reclaim at order 9 from amdgpu_gem_create_ioctl(), and the
-cursor and window switching stall. Seen on distribution kernels, with
-kwin_wayland and plasmashell on 7.3-rc4 and with gnome-shell on 7.3.5:
-87 direct reclaims in 15 s, all order 9 with gfp_flags 0x386dc2, the
-gnome-shell cgroup spending up to 514 ms of each second stalled on
-memory with its main thread running in reclaim and compaction rather
-than blocked.
+Leave such a task to scx_post_fork() in both callbacks, and make
+scx_post_fork() set READY and check the class under the rq lock that
+the callbacks hold.
 
-With one page pinned per pageblock on 7.3-rc6, 64 order-9 allocations
-with the TTM flags took 12 ms at the median and up to 321 ms with this
-commit, against 0.1 ms without it. Each run reclaimed about 280 MiB
-directly, pushed about 0.4 GiB to swap, and the retries got one 2 MiB
-page in 128 attempts.
-
-Fixes: dd8dde5745ea ("drm/ttm/pool: Try harder for beneficial orders")
-Cc: stable@vger.kernel.org # v7.3+
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Christian Koenig <christian.koenig@amd.com>
-Cc: Huang Rui <ray.huang@amd.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>
-Cc: dri-devel@lists.freedesktop.org
-Cc: amd-gfx@lists.freedesktop.org
-Signed-off-by: Rogerio Lucas <rogeriolucas@gmail.com>
+Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
+Cc: stable@vger.kernel.org # v6.12+
+Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 ---
- drivers/gpu/drm/ttm/ttm_pool.c | 5 -----
- 1 file changed, 5 deletions(-)
+ kernel/sched/ext/ext.c | 48 +++++++++++++++++++++++++++++-------------
+ 1 file changed, 33 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index 1bf37023..48a7d5b6 100644
---- a/drivers/gpu/drm/ttm/ttm_pool.c
-+++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -183,11 +183,6 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
- 	if (order && beneficial_order && order != beneficial_order)
- 		gfp_flags &= ~__GFP_RECLAIM;
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index 3bfeb35b002b..4750b73c2e59 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -4963,21 +4963,23 @@ int scx_fork(struct task_struct *p, struct kernel_clone_args *kargs)
+ void scx_post_fork(struct task_struct *p)
+ {
+ 	if (scx_init_task_enabled) {
+-		scx_set_task_state(p, SCX_TASK_READY);
++		struct rq_flags rf;
++		struct rq *rq;
  
--	if (beneficial_order && order == beneficial_order) {
--		gfp_flags &= ~__GFP_NORETRY;
--		gfp_flags |= __GFP_RETRY_MAYFAIL;
--	}
+ 		/*
+-		 * Enable the task immediately if it's running on sched_ext.
+-		 * Otherwise, it'll be enabled in switching_to_scx() if and
+-		 * when it's ever configured to run with a SCHED_EXT policy.
++		 * Enable @p now if it is on the ext class. Otherwise,
++		 * switching_to_scx() enables it if it ever switches over.
++		 *
++		 * A class switch before this point leaves enabling @p to us.
++		 * Set %READY and test the class under the rq lock it holds, so
++		 * that it can't run between the two and enable @p twice or not
++		 * at all.
+ 		 */
+-		if (p->sched_class == &ext_sched_class) {
+-			struct rq_flags rf;
+-			struct rq *rq;
 -
- 	if (!ttm_pool_uses_dma_alloc(pool)) {
- 		p = alloc_pages_node(pool->nid, gfp_flags, order);
- 		if (p) {
+-			rq = task_rq_lock(p, &rf);
++		rq = task_rq_lock(p, &rf);
++		scx_set_task_state(p, SCX_TASK_READY);
++		if (p->sched_class == &ext_sched_class)
+ 			scx_enable_task(scx_task_sched(p), p);
+-			task_rq_unlock(rq, p, &rf);
+-		}
++		task_rq_unlock(rq, p, &rf);
+ 	}
+ 
+ 	scoped_guard(raw_spinlock_irq, &scx_tasks_lock) {
+@@ -5114,7 +5116,15 @@ static void switching_to_scx(struct rq *rq, struct task_struct *p)
+ 	if (task_dead_and_done(p))
+ 		return;
+ 
+-	scx_enable_task(sch, p);
++	/*
++	 * A task being forked is %INIT until scx_post_fork(), which enables it
++	 * if it is on the ext class by then. Enabling it here as well would
++	 * call ops.enable() twice. Root enable and re-homing take other tasks
++	 * through %INIT without dropping the rq lock, so no other task can be
++	 * %INIT here.
++	 */
++	if (scx_get_task_state(p) != SCX_TASK_INIT)
++		scx_enable_task(sch, p);
+ 
+ 	/*
+ 	 * set_cpus_allowed_scx() is not called while @p is associated with a
+@@ -5127,6 +5137,8 @@ static void switching_to_scx(struct rq *rq, struct task_struct *p)
+ 
+ static void switched_from_scx(struct rq *rq, struct task_struct *p)
+ {
++	u32 state;
++
+ 	/*
+ 	 * A class change of the running task: sched_change_begin() put @p with
+ 	 * no successor, which leaves rq->scx.sched set.
+@@ -5144,10 +5156,16 @@ static void switched_from_scx(struct rq *rq, struct task_struct *p)
+ 	 * scx_disable_task() would WARN on the non-%ENABLED state and trigger a
+ 	 * NONE -> READY validation failure.
+ 	 *
+-	 * Either way, reset @p after ops.disable() has seen the final values. A
+-	 * %NONE @p can still be a rescuee under the parent.
++	 * %INIT means @p is being forked and hasn't been enabled.
++	 * scx_disable_task() would WARN and call ops.disable() without a
++	 * matching ops.enable(). scx_post_fork() will find @p off the ext class
++	 * and leave it %READY.
++	 *
++	 * In all cases, reset @p after ops.disable() has seen the final values.
++	 * A %NONE @p can still be a rescuee under the parent.
+ 	 */
+-	if (scx_get_task_state(p) != SCX_TASK_NONE)
++	state = scx_get_task_state(p);
++	if (state != SCX_TASK_NONE && state != SCX_TASK_INIT)
+ 		scx_disable_task(scx_task_sched(p), p);
+ 	scx_reset_task_fields(rq, p);
+ }
 -- 
-2.56.1
+2.53.0
 
