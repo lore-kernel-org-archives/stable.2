@@ -1,111 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796439882;
-	b=K3CbI+cPdRx9wTGqc1L9+Z8R1dxQT1uY7GatAonFnjA/3ZutS2m+w81bwLjHhH5zw3nN
-	 BEebnFMiBglhnUOYjzeIVhd/+Et60aP7VyFyYO+jQV0MEangWlSMhha8e3wSh9vwu6xjm
-	 Sz3rElST6aCzx3A7EtYwK8/KBghHC/54SaSS+QFylsAqOuNSILgsli6a8KcbYlVFox0p8
-	 Zh92y7KxxjXts+VwAAX+dY+DJ5+fbDYP786yD+bILzhR74HQElqnFGv60EYUjKPv3XgVj
-	 QjkofDu7feS1cr9HZRbIl/fVfdl1MstlpRQCFeEJAKzQLkb2f9kHQtjK3CI6uS13l1A==
+	t=1796440216;
+	b=nrVWpdlbKcjIhPKnXA7SDfvhj9wkYcBrO+Z9iukxETuiPdfqo7MISLqqgRITMs6IFKL6
+	 9hVg0iqyXOAAbktCog37HKhqloaN/6NnKFp2ADnR8Gy5Fw4nB6GLnLESGJvIWdz5bk+2e
+	 sEkd2IfnEWG2GzPG/MaPJpYWzKjGjoGcvxaqZx+S662EF/x/FL+AQLWt0kwYdzOpSeA57
+	 XmD2wq8piuunZLCKybn/1x6nJ1jOEEiQ2FWnKsLYPklHRP8iWkd6bqi7viugK18jekczg
+	 dNFOGwV8rDWeft704jb+EDbx+aZtnyXytjValqoHAmKplsz/K732LguJbE1vC1vJYlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796439882;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oLBJrdNg5EcjCLQMtu/6QeutXQwapkg1rPQfDdLbqh4=;
-	b=06Jl3riEutErkS7WkR6fmURY21M9xXOBpVMUTm+nhltW9/J9er+Sw6R3kIU5OasoBmLl
-	 HBDtVtIznl5qs8t0Vz58P77rWWb7xh4xkMHTtUJnLym1bV54pE5iBmHuAbd4rYSoHSopm
-	 ZK7CA1xv8UyeNjYUtoLcdK6Ttku1d8S+WjKJSSfXodPutSxJxJkqs3lMkrwsETfygR96e
-	 UAqZXUNo1zUE4Gh3lV7wWaEddm0s8Xl3X5YNzKVPbbhQskIrIWJZMejk4cS8z+yIcowPk
-	 U6FEWMoTDgEhFpBak7OvFI4cK9BgAsAlmZXuG0a1iGZXDKz2YB0gR3Zw2qIrQnRksOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796440216;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=MWn2WtCA8HeCBMZb/EwMgjlkaWGV9n+WzJXGxDsxPjk=;
+	b=11SnICXV4qrKzPh5zeVl2sBpVbVd8Nrmdi41P+4yOoN6/79CsvhJgA5JQ8bygQtGPbqv
+	 7J2aAtV6+v9Ub+SRVbTOo2CejXWHpSjgzA+TzJcAHMKcmPnYHqfTFdVBV6OO0X9/ArOP1
+	 NHR1fQDtBsGQlnIVmGxoZ+CE1XCfkYQMngCn/FeP3pS8zrQEckjo74M+6mkVOh7//7kLl
+	 Ee63GSCrZw/ol62KGKmJ9DtqcrB1zI6ifMI8PxDJeWl7hRLSiJhRdo9e4xwOEYHVRVDXa
+	 ojSQkdg5IebUMn0dTxajwn2bSeKGObEFIDOZb8RqLYS0TmUsPBiR6wprkFVE8uQLSRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VYATLsMs;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=NekGkqjx;
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCD1606A333
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 03:04:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DCD1606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA2B606A322;
+	Sat,  5 Dec 2026 03:10:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEA2B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VYATLsMs
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1690896c88.0
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 19:04:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796439881; x=1797044681; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oLBJrdNg5EcjCLQMtu/6QeutXQwapkg1rPQfDdLbqh4=;
-        b=VYATLsMsTZBG6zggbCycyIN7c7poKpKeSZVueB/OmxyTIaNfCuqpvPtuz0bEPUkBGt
-         G2fWUJl0rJE61JZuLbrvbiAH1I1OFJlRdSXwVhSeJ6BmdVSRcEIWrPCnxHZF6clPkydu
-         SS8lmTdFdaOWVcKlLi1HyLkZaBpm5R4r9yDS4sjWGw7c6coaS/Tez010TzKAS3RF1ZA4
-         HLKo4BVQ/VxUecVBwoLKnnCCt3cQVvlRLcG2gx156ue+unxD3KH5Xg9k6cO4o4+gh2y6
-         xsOaI3QQAD+E1gTJ+Tj9tQ0/gwxq5dfr4TNJPdVixwPl4ZKGKEh5ty3s0tElbirgTY6Z
-         ymFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796439881; x=1797044681;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oLBJrdNg5EcjCLQMtu/6QeutXQwapkg1rPQfDdLbqh4=;
-        b=JX9VsLuxWg2+28sR0nm26V7DXkGH7Rd8hHdnWRhqv636vDNlmISvT4XHK20O22Y9Mf
-         Y17uiOM42xVIqOYB1YkNM2/hy9f42ZgQr7czHcQORqBDffEX/NjhN/urBZIwrfJwuuVQ
-         s6QGEWexHIt4FTLOaRCqKE+vmIsk+VOH1iZZR3y/xz3VYlyAGqsNE4WUQZ1NvMr5EGOY
-         gwhuDRpwK/ZR8X/z7Wz/0fCGs3Nx6TgJCMGZgVdOubpav6uZorJCltxsBBfePaDNhZr0
-         imLBV43VAOTA9pkDN/tL5juI1bqgfEDNF5m2BMNicHJYvt+rOBx5FQ9wHHTddEsCmNrU
-         TkEQ==
-X-Forwarded-Encrypted: i=1; AL+hErHfEfPTtI8iPNXqfX1XY25RAxD0wMHeU+PU9cB3S1FCJ1HFObhXvKrTw5VbDE1Y/KehSAmpEoo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z99+TcEVO4uacwTUB/zAH+fSOZ8Ns4VBVJIm8rYyk9FFt+Uxv5p
-	KdRYVbaY/qUtQJQ8TM/drgOByj6g77QEme0ocHCvJ6yUuSyUM2WpqVe1
-X-Gm-Gg: AZFdTZdZtFTSvFRT38TlUMnmZ614ehoPeDL7y5Pw0Y2DXD3fKuOMNBd4Y0yUaDQl48v
-	C5FvttgMqYghHWNRNXr7jcfTmnPH+hJ+O+OK842uG64VR1CCmxiqsCwwdjMFIH6PgtxFXId/pl2
-	7RWkRGga8QVVHqobhZjg6bhCq+oPMwT3RrqV06GVKlB4R4ANV6/9Tp3eiTSv3yVaZoN1zleB4/t
-	VYSMZWhfo1tf/Y30GBLmDH99a6sdqQA+Du6R9w47OIUbv38cqUsc2oL0cXWKjVL5R9wo/6TOY8M
-	EKk9ZQjEC+OlyPVKr77WX0a77AUn890TH9dLoFCQ5G/Sz0k10jZXWs0t0IpJKvrZ6mIF0uU8ZDt
-	bHLbZ4Zx/fk2s0ZTdH/5DVHCUNuyFAtRHOYTd7vJFC5Jtp0q4+dQJdPnJuDZeGJCvz6BbKubniW
-	TjCXXasSleNHvQO7AV6od7pGGYSRLFstsnPjDz1w6hxji9xaEgj/lDuBgnvfZ5Q1cZ51Q0T1Gmo
-	9ahFMSHEqZkVzaFnRjFeu5u3/2TAti9srjaDtz/vUf5ZBURlNUPLwZ4DqubrFGfnOu3R1zZrKdS
-	sHbEXMvXqjS+8ooitdJNetK7J6d9H9/EFz5J23rXYo2IbclAwDa6U/uFfpaZAMDtdQ==
-X-Received: by 2002:a05:701b:418a:10b0:1b2:4da6:bccd with SMTP id a92af1059eb24-1b5d7269733mr3646233c88.34.1796439881135;
-        Fri, 04 Dec 2026 19:04:41 -0800 (PST)
-Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644171bsm11495765c88.7.2026.12.04.19.04.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 19:04:40 -0800 (PST)
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-To: Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Cheng-Yang Chou <yphbchou0911@gmail.com>,
-	Barret Rhoden <brho@google.com>,
-	Josh Don <joshdon@google.com>,
-	Hao Luo <haoluo@google.com>,
-	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH sched_ext/for-7.4-fixes v2 1/2] sched_ext: Don't enable or disable a task being forked on class changes
-Date: Sat,  5 Dec 2026 03:04:26 +0000
-Message-ID: <20261205030427.933980-2-hang.zhengyang1010@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205030427.933980-1-hang.zhengyang1010@gmail.com>
-References: <20261205030427.933980-1-hang.zhengyang1010@gmail.com>
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=NekGkqjx
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=MWn2WtCA8HeCBMZb/EwMgjlkaWGV9n+WzJXGxDsxPjk=; b=NekGkq
+	jxiT5M7PPptoqljtYw2B0VdClfEOZNI6TYq2v4FBYtPKEyqgFZ4YErw7ZR5P9NVTw6Da+lHJMjBMB
+	+x3N0xqJ4uBvEic/OxscwmJYmepXdqlbt/10FNR8u+BdvXWliCd+dzJTsFnUeaQ2jZyZwVxAoJdZ/
+	hU3t4GGP47gY1p2AQMFQQUXozgw5+c4+aSiLY6+MBRyv0n7VSTxzpFVdmT/ZupBbooS/JKqHzot/j
+	cHXGP0+IyYLyRsT6EXD//m07iGQ7dhRyUiqRVXncw9dYBjsvMbViW/kApMC0JXEyUdJ9mG+a/wQxm
+	0nLEbAI0zi87vfCwZKHT3fiaUnxA==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xZg8Q-00000002f5q-3Qdg;
+	Sat, 05 Dec 2026 03:08:26 +0000
+Message-ID: <e924ffe08095e7c6d49ef69569b207deff15c8d1.camel@surriel.com>
+Subject: Re: [PATCH v2 24/31] mm/mempolicy: reject an empty set of allowed
+ nodes
+From: Rik van Riel <riel@surriel.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins	
+ <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew
+ Morton	 <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter
+ Xu	 <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau	
+ <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, Davidlohr
+ Bueso	 <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan
+ <ziy@nvidia.com>,  "Liam R. Howlett"	 <liam@infradead.org>, Nico Pache
+ <nico.pache@linux.dev>, Ryan Roberts	 <ryan.roberts@arm.com>, Dev Jain
+ <dev.jain@arm.com>, Barry Song	 <baohua@kernel.org>, Lance Yang
+ <lance.yang@linux.dev>, Usama Arif	 <usama.arif@linux.dev>, Lorenzo Stoakes
+ <ljs@kernel.org>, Vlastimil Babka	 <vbabka@kernel.org>, Harry Yoo
+ <harry@kernel.org>, Jann Horn <jannh@google.com>,  Yang Shi
+ <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu
+ <song@kernel.org>,  David Stevens <stevensd@chromium.org>, Kefeng Wang
+ <wangkefeng.wang@huawei.com>, Alex Williamson	 <alex@shazbot.org>, Suren
+ Baghdasaryan <surenb@google.com>, Dave Jiang	 <dave.jiang@intel.com>,
+ Matthew Wilcox <willy@infradead.org>, Miaohe Lin	 <linmiaohe@huawei.com>,
+ David Rientjes <rientjes@google.com>, Shakeel Butt	
+ <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman
+ <mgorman@suse.de>,  Jason Gunthorpe	 <jgg@ziepe.ca>, John Hubbard
+ <jhubbard@nvidia.com>, Gerd Hoffmann	 <kraxel@redhat.com>, Vivek Kasireddy
+ <vivek.kasireddy@intel.com>, Dave Airlie	 <airlied@redhat.com>, Matthew
+ Brost <matthew.brost@intel.com>, Joshua Hahn	 <joshua.hahnjy@gmail.com>,
+ Byungchul Park <byungchul@sk.com>, Gregory Price	 <gourry@gourry.net>, Ying
+ Huang <ying.huang@linux.alibaba.com>, Alistair Popple	
+ <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley	
+ <James.Bottomley@HansenPartnership.com>, Felix Kuehling
+ <Felix.Kuehling@amd.com>,  Alex Sierra <alex.sierra@amd.com>, Balbir Singh
+ <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,  Qi Zheng
+ <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu
+ Xie	 <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He	
+ <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, Muchun Song	
+ <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim	
+ <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, Christoph Lameter
+ <cl@gentwo.org>,  Roman Gushchin <roman.gushchin@linux.dev>, Sebastian
+ Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams	
+ <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Alexei
+ Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, Chengming Zhou
+ <chengming.zhou@linux.dev>,  Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason
+	 <mason@kernel.org>, stable@vger.kernel.org
+Date: Fri, 04 Dec 2026 22:08:26 -0500
+In-Reply-To: <20261204-fixes_core_3-v2-24-9aad65727632@kernel.org>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+	 <20261204-fixes_core_3-v2-24-9aad65727632@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,113 +136,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-A new task is visible by PID before scx_post_fork() runs and stays in
-SCX_TASK_INIT until then. If another task moves it to or off the ext
-class with sched_setscheduler() in that window, switching_to_scx()
-enables it or switched_from_scx() disables it, and scx_post_fork() then
-makes its own transition. ops.enable() runs twice, or ops.disable() runs
-for a task that was never enabled, and the state check warns:
+On Fri, 2026-12-04 at 13:50 +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+>=20
+> Installing a mempolicy with MPOL_F_RELATIVE_NODES can trigger a
+> division
+> by zero when racing with memory offlining. I managed to reproduce
+> this
+> in a small VM with excessive set_mempolicy() calls while offlining
+> memory:
+>=20
+> =C2=A0 Oops: divide error: 0000 [#1] SMP
+> =C2=A0 RIP: 0010:bitmap_fold+0x43/0x60
+> =C2=A0 Call Trace:
+> =C2=A0=C2=A0 ? mpol_relative_nodemask+0x26/0x40
+> =C2=A0=C2=A0 ? mpol_set_nodemask+0x43/0x90
+> =C2=A0=C2=A0 ? do_set_mempolicy+0x5e/0xe0
+> =C2=A0=C2=A0 ? __x64_sys_set_mempolicy+0x6c/0x80
+>=20
+> mpol_set_nodemask() intersects current->mems_allowed with N_MEMORY,
+> and
+> mpol_relative_nodemask() folds the user's nodemask modulo the weight
+> of
+> the result.
+>=20
+> If memory offlining just cleared the task's only allowed node in
+> N_MEMORY,
+> but cpuset did not update mems_allowed yet, the intersection is empty
+> and
+> nodes_fold() divides by zero.
+>=20
+> do_mbind() and mpol_shared_policy_init() call mpol_set_nodemask() as
+> well.
+>=20
+> Let's fix it by failing with -EINVAL early if there is no allowed
+> node
+> with memory, just like ->create() would later fail for an empty
+> nodemask.
+>=20
+> The same division by zero was originally reported by syzkaller for
+> mpol_rebind_mm() [1]. The discussion of Yury's fix attempt [2] also
+> identified this path in mpol_set_nodemask() [3], but only the rebind
+> path got fixed, by commit b983c5642638 ("cgroup/cpuset: rebind mm
+> mempolicy
+> to effective_mems, not mems_allowed").
+>=20
+> This has low urgency, as it is extremely unlikely to hit in practice.
+>=20
+> Fixes: 8fe23e057172 ("mm: clear node in N_HIGH_MEMORY and stop kswapd
+> when all memory is offlined")
+> Cc: stable@vger.kernel.org
+> Reported-by: David Hildenbrand (Arm) <david@kernel.org>
+> Closes:
+> https://lore.kernel.org/all/fe33c767-ea11-43e2-8732-f752c9c1205c@kernel.o=
+rg/
+> =C2=A0[3]
+> Link:
+> https://lore.kernel.org/all/CA+0ovCgxbZkXa+OU8w3s84R3KNPNxxRfmsNR-udh+afQ=
+BbGNmw@mail.gmail.com/
+> =C2=A0[1]
+> Link:
+> https://lore.kernel.org/all/20260528190337.878027-1-ynorov@nvidia.com/
+> =C2=A0[2]
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: update description and comment; add reproduction details ]
+> Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+> Acked-by: Gregory Price (Meta) <gourry@gourry.net>
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>=20
 
-  [    8.241338] sched_ext: Invalid task state transition 0x4000000 -> 0x8000000 for scxfk[266]
+Reviewed-by: Rik van Riel <riel@surriel.com>
 
-Leave such a task to scx_post_fork() in both callbacks, and make
-scx_post_fork() set READY and check the class under the rq lock that
-the callbacks hold.
-
-Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
-Cc: stable@vger.kernel.org # v6.12+
-Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
----
- kernel/sched/ext/ext.c | 48 +++++++++++++++++++++++++++++-------------
- 1 file changed, 33 insertions(+), 15 deletions(-)
-
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index 3bfeb35b002b..4750b73c2e59 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -4963,21 +4963,23 @@ int scx_fork(struct task_struct *p, struct kernel_clone_args *kargs)
- void scx_post_fork(struct task_struct *p)
- {
- 	if (scx_init_task_enabled) {
--		scx_set_task_state(p, SCX_TASK_READY);
-+		struct rq_flags rf;
-+		struct rq *rq;
- 
- 		/*
--		 * Enable the task immediately if it's running on sched_ext.
--		 * Otherwise, it'll be enabled in switching_to_scx() if and
--		 * when it's ever configured to run with a SCHED_EXT policy.
-+		 * Enable @p now if it is on the ext class. Otherwise,
-+		 * switching_to_scx() enables it if it ever switches over.
-+		 *
-+		 * A class switch before this point leaves enabling @p to us.
-+		 * Set %READY and test the class under the rq lock it holds, so
-+		 * that it can't run between the two and enable @p twice or not
-+		 * at all.
- 		 */
--		if (p->sched_class == &ext_sched_class) {
--			struct rq_flags rf;
--			struct rq *rq;
--
--			rq = task_rq_lock(p, &rf);
-+		rq = task_rq_lock(p, &rf);
-+		scx_set_task_state(p, SCX_TASK_READY);
-+		if (p->sched_class == &ext_sched_class)
- 			scx_enable_task(scx_task_sched(p), p);
--			task_rq_unlock(rq, p, &rf);
--		}
-+		task_rq_unlock(rq, p, &rf);
- 	}
- 
- 	scoped_guard(raw_spinlock_irq, &scx_tasks_lock) {
-@@ -5114,7 +5116,15 @@ static void switching_to_scx(struct rq *rq, struct task_struct *p)
- 	if (task_dead_and_done(p))
- 		return;
- 
--	scx_enable_task(sch, p);
-+	/*
-+	 * A task being forked is %INIT until scx_post_fork(), which enables it
-+	 * if it is on the ext class by then. Enabling it here as well would
-+	 * call ops.enable() twice. Root enable and re-homing take other tasks
-+	 * through %INIT without dropping the rq lock, so no other task can be
-+	 * %INIT here.
-+	 */
-+	if (scx_get_task_state(p) != SCX_TASK_INIT)
-+		scx_enable_task(sch, p);
- 
- 	/*
- 	 * set_cpus_allowed_scx() is not called while @p is associated with a
-@@ -5127,6 +5137,8 @@ static void switching_to_scx(struct rq *rq, struct task_struct *p)
- 
- static void switched_from_scx(struct rq *rq, struct task_struct *p)
- {
-+	u32 state;
-+
- 	/*
- 	 * A class change of the running task: sched_change_begin() put @p with
- 	 * no successor, which leaves rq->scx.sched set.
-@@ -5144,10 +5156,16 @@ static void switched_from_scx(struct rq *rq, struct task_struct *p)
- 	 * scx_disable_task() would WARN on the non-%ENABLED state and trigger a
- 	 * NONE -> READY validation failure.
- 	 *
--	 * Either way, reset @p after ops.disable() has seen the final values. A
--	 * %NONE @p can still be a rescuee under the parent.
-+	 * %INIT means @p is being forked and hasn't been enabled.
-+	 * scx_disable_task() would WARN and call ops.disable() without a
-+	 * matching ops.enable(). scx_post_fork() will find @p off the ext class
-+	 * and leave it %READY.
-+	 *
-+	 * In all cases, reset @p after ops.disable() has seen the final values.
-+	 * A %NONE @p can still be a rescuee under the parent.
- 	 */
--	if (scx_get_task_state(p) != SCX_TASK_NONE)
-+	state = scx_get_task_state(p);
-+	if (state != SCX_TASK_NONE && state != SCX_TASK_INIT)
- 		scx_disable_task(scx_task_sched(p), p);
- 	scx_reset_task_fields(rq, p);
- }
--- 
-2.53.0
-
+--=20
+All Rights Reversed.
