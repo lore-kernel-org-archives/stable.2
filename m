@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796496707;
-	b=SZj4vUWOF2XktYaZ9aU5z3SsDTzUQafacXfKgEgSyDbFpPHp8MtzDMPnypgnidlvsUhL
-	 KxO94Z9RpPlP0zyXSkHmJhSFWmS3r0vCuQa5iVG3k0ltRlxcFfzYfws7WsmUY+wdwNxlK
-	 Az+ogsVA0xBoK0xDBt73QgxOW/lvWtOTbT5BoDR74meRbersatXyLAvK3pb0Hw95ZzYYN
-	 ZvHYY4g766Ac92Q1BYYK3DWEXOiVveFNNoUJ4C3rZWVbzTG7TA/dGTP94o9/UmAXiFci+
-	 C8B3BCZR3CLCqgBtg1yl3FKvH4up0x5c4vlWbTdPPnWpsMdAwMeXQoddYKJzEvzwKtw==
+	t=1796496724;
+	b=0NasS4i5YsBa2ctufIjMHw2BMde4e2lLIyUeYefYsugr394ZgOg4e96a94EBk5o0Y4Je
+	 mTPn9TZvgrWFFOefVKS9xrjWlzhcyG/MZv5YpagZbjaI7tugh88Ks1Ap83fCZXNuB6+Fy
+	 9T70YrtiRmDJ5yYNiSAWc4yChi7yJFnLqilu1Gb6tQm2tkOwYJEyyK2skoxT5lpAihoPU
+	 hnWGmcgRoAnZwp+vu56pKrNYqca9QXbLRH8sKRwxKuwxwiiQE+uzpv6e4eRpVu6OBQ73x
+	 4GyJs4ICIUCz6cJuQPAS3kh+GaWX5pQT30az0SbOS3FdgzydPKJeMEUJ5RFKXEuomUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796496707;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796496724;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
 	 Subject:From:To:Cc:Content-Type;
-	bh=p7xCPRNUaR8HU4ePw5UJwy7WwP/MWoWiNa3AWmIb3Jo=;
-	b=5E2iQjikiD51x/S+hYBXS9G/sHyVOP/TuirJMiFwwTlnq3p8RrdSQMGTAg6hrx1a1pF9
-	 yOoPy/BKCNOpf+rEAMJoZVbYXXrW7obs2l4T0dwbntXHsYLkJP1n/1aiuI2rgTwpWx0US
-	 YZgYlR/otcJlKsoaVER+liQLZSbHpt6ylz7tXW/oMAEVl0e7UPqI0UREo/UVbjXEWCaN2
-	 8sV8qBDWhCoo4pZGUN+cvZY5+AAbofOWrF/Bx5Uq7FdwpWAiB1ngh88ksjUpMT40cFHZE
-	 zFwNbcRoNsRVqW4QrFabU+GRh2DWxcQUVX4DQr6KOfEYWDNHWXr6TputEu+0aHsGjhw==
+	bh=uF5WXYq6trjiqp1TO78m+66qsI6z0lahr5324zT/jik=;
+	b=x5Esms+AwLpZQvUtE/DkigVcGIpNuJkL5cQsdWQprEeqAAYbd+GfcoGFECi7HNcOr28L
+	 QkCS1nHx94IY942RveX4rb/+RY29sR8M05QD3sVev+wY3S+MFNqpFO2Z5qoQFYJlYsjWx
+	 pEdhjSJgdY/yMiam3mKD5IxStjxX2M5sVqWGE6BUU/lRS3PKWRgJJR2GDQ71gfL+kDccj
+	 NDR7yH9m3Jmisu4RelLVJ8TB+MZj1yfxjpo6cVwiSQd7bzKLTlwBCmMSGs98j5LTXb+rR
+	 4dhLcTsaXAv/zjJkYQYU9OKCP1Q5Nh/pG/pxu2trajPjkVCe6zJt7CivpF8Noqw0tNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KnnjxrH3;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=REEWDI96;
+	arc=none smtp.remote-ip=209.85.161.72
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6A2606A68A
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 18:51:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE6A2606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB08B606A686
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 18:52:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB08B606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KnnjxrH3
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0ac2d8225so17491575ad.3
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 10:51:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=REEWDI96
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71ae9b6983eso2499845eaf.1
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 10:52:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796496706; x=1797101506; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796496723; x=1797101523; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p7xCPRNUaR8HU4ePw5UJwy7WwP/MWoWiNa3AWmIb3Jo=;
-        b=KnnjxrH3FNPm0v09J5qdZhgoGPcPg2xM8LL70zCYf6sj06bRWF7mr1ONhubBzdjobG
-         0OHHLxC5DREvujT1rNWiILLnlqBN8VhWaHO1c+bON6zu4SBDZtlBWKF50Skig13JIXYI
-         +F3jOLiWLxObvGgNMW/yi8JdY7Nadjq43CCb+yCbQWDyvn1Ryo6ghZI8PE5Ab8GX8xi8
-         nl/17sSytWmO2NXzPRWG5ZzYLt7xqM//ynTothvWM8qC3fthAiaOC6QRZMkRlhi6nUvS
-         fN8UPtCZEEjJwikWozJWVxK/4phXRw8YN0ItHfoshHhEeT3IbKn5j4vf6BuDXtzlgi4F
-         2aPw==
+        bh=uF5WXYq6trjiqp1TO78m+66qsI6z0lahr5324zT/jik=;
+        b=REEWDI96kxjJ55DXhs1TxeUxQQTptEXaA8VIDR3xsTNfCKjiVxEREZgzwzl2JkkGGO
+         XAfbS6CaaFU246aPufn1Xu0QCZwCLeu+tua+fUIqv9fVp16i1/oWxZLVi40BIygYPay2
+         84lP4Q9fxsx+K6h1EbUXn1AAcrEl/LqSGVyCZ3c5NDt0FCS66yf0FtvB/8c+ZaMX2/SE
+         mdkOi723tZsvwC8dV/bzAnWgKUBSReKnpfJVaM08gXex9WCtA13Qj6irKqcEt+gET9OO
+         qtE84yIEvS7vBIKDgnabHPa7HEsYi+x23uBVd2pkeAriTK6AVcTjdnaAv62F0We+W44O
+         x6nA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796496706; x=1797101506;
+        d=1e100.net; s=20260707; t=1796496723; x=1797101523;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=p7xCPRNUaR8HU4ePw5UJwy7WwP/MWoWiNa3AWmIb3Jo=;
-        b=Y9MnhD6Ek55w5Bw9br+OZBYYR66fKTPl3sMrcFB04NuuilY0YbcK77FIeeASMqlnBI
-         0X7NMbHZgMogjYaLdOSgI4lKmJr1h6hGKOHfrQsnQPQERupruojz14V3hZpwN/V1ajGk
-         YVu2B3LssBg1yotp+7S2K1TrqUZK76lCtJ3lFs4m3ZRVHHepyl/kjmVn8doyomzCpIph
-         z1GYGAxgiwCV3W771g4tH+JzGkM0xkXYnmViosGs1pgIPReNTYO0P7fxsUcSTtr+T+vS
-         xOl0VQhrvPLQaCbzVXD7sFPPLrMbVdFqgpgHtsK3D6qpGwni85oS4G460PcXwCxcKacu
-         AyVQ==
-X-Gm-Message-State: AB4q+uEitMyEaD/1IANKhZ/7Wd2VKJkOLIpb5Vn2bLWBp8JOlSEPcrim
-	OHpFUW4qDMDJJ+80fnwQtVz/8M1vYiFw6agXbXRB/LKqbZF6bHqtAaVsXB19JTP0JmCEHV1fApS
-	MXgd3Qx7dZ/vLl+4s7oXvACPvAPfpQIhMgkbCQdFp4c5+Mbn1Vjbo3HO93g/shCPIedQocUeWzZ
-	rFj5tw/Jl74S0pdOH89arzc83L6w7teg1/Zr9NBy7TB6nDi48PX1QIgu9TquY7pRJFG53b
-X-Received: from pllh4.prod.google.com ([2002:a17:902:7484:b0:2ee:11d:7853])
+        bh=uF5WXYq6trjiqp1TO78m+66qsI6z0lahr5324zT/jik=;
+        b=PTQWGjaqlewV/piwKLvMQR89n11EkTK2WV4icH105ny0Q57EsPs1OqfH6qG1TCTfiL
+         RL64zDj5vTvXVjzqnImy4D5KLTpVx9yZy75P0d0jVNJ+pXCOLele45EtG27iHeyQMmPa
+         vPov5FAkzzrvWBALU6TYxxEviKRwGRAh0EpdQ5VwdyFYKuQJpf1hQuvH0sbRlGsGWhkT
+         PYFm7A7HQ9XKwOLmaV86g5z12qyoMx7dHeGvvUgqGzbboKXmcfFmisebIn922KPq4Ys8
+         74w9PFmvJInMU0gNJqv3XO/E0lg6XWfrCcm8pUgcJf1IF2gM+qYvxNxITesMi0JqTav0
+         WYtw==
+X-Gm-Message-State: APuU4Z/P6gYEsQ0dNfyhBzkN6LoxkTcW/GuQWsYdPDYQ3Gh10axp3tr5
+	MseJc9omH83lonFWREn6NGwChlf4q6XF2MZQo85M539l2fzrrjdS82RKVi7ihOol+BmIM0XDg1e
+	TNefCztx7VbDgEOR48fhmaTbLNO1KWnyCRWx6VBqfvYPWv6qYjZi1uO7hGeEK94zRwJ9xmb9PfN
+	ckWzneTObbKDbFm8H9hFAGFhHmXUZjMYLXxabQqi21EuP6pxe7VGIRZUIo2dzznaRu1fjx
+X-Received: from jagv8.prod.google.com ([2002:a05:6638:88c8:b0:622:aa5b:328d])
  (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:f64b:b0:2f0:25ea:8faf with SMTP id d9443c01a7336-2f1ba1a4a1fmr59301905ad.36.1796496705874;
- Sat, 05 Dec 2026 10:51:45 -0800 (PST)
-Date: Sat,  5 Dec 2026 18:51:45 +0000
+ 2002:a05:6820:a70b:10b0:703:4766:16c with SMTP id 006d021491bc7-71bf1ad7213mr3645335eaf.1.1796496722562;
+ Sat, 05 Dec 2026 10:52:02 -0800 (PST)
+Date: Sat,  5 Dec 2026 18:52:01 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,29 +77,27 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261205185145.681529-1-zhenwenliang@google.com>
-Subject: Request to backport cb339ac61d72 ("bpf: refactor __bpf_list_del to
- take list node pointer") to 6.18.y and 6.12.y
+Message-ID: <20261205185201.683134-1-zhenwenliang@google.com>
+Subject: Request to backport 1b934cad5c0e ("btrfs: fix barrier usage in
+ btrfs_record_root_in_trans()") to 6.18.y
 From: Zhenwen Liang <zhenwenliang@google.com>
 To: stable@vger.kernel.org
-Cc: Kaitao Cheng <chengkaitao@kylinos.cn>, Kaitao Cheng <kaitao.cheng@linux.dev>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, bpf@vger.kernel.org
+Cc: Filipe Manana <fdmanana@suse.com>, David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
+	linux-btrfs@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
 Hi,
 
-Please consider backporting this upstream commit to 6.18.y and 6.12.y:
+Please consider backporting this upstream commit to 6.18.y:
 
-  cb339ac61d72 ("bpf: refactor __bpf_list_del to take list node pointer")
+  1b934cad5c0e ("btrfs: fix barrier usage in btrfs_record_root_in_trans()")
 
-Besides the refactor, it turns the store that clears node->owner in
-__bpf_list_del() into smp_store_release(). Without it, a weakly
-ordered CPU can publish the cleared owner before the node is unlinked,
-so another BPF program can link the node into a new list while it is
-still on the old one, which can corrupt the lists. 6.18.66 and
-6.12.120 do not have the commit, and it applies cleanly to both.
+It fixes the order of the reader's checks in
+btrfs_record_root_in_trans(): the reader can see
+BTRFS_ROOT_IN_TRANS_SETUP clear before it reads the root's last_trans,
+and then return without waiting for the writer to finish the root
+setup (btrfs_init_reloc_root()). 6.18.66 does not have the commit, and
+it applies cleanly.
 
 The issue was found in 6.18.y with the help of a formal analysis tool we
 are developing that uses AI assistance; I have reviewed the analysis.
