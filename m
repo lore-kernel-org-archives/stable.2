@@ -1,57 +1,154 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796451565;
-	b=rLX1GhiOwb4DXYGQayQweniuIXvEadK4TCPlsKwiZgMRVIToM+4sUQUyHlwjktZ6Sa4H
-	 9D/uC5XwvzXHAcoMl4PkilngTcluHYaZvTzEK65hj+gpPpmK2UIgnblSbGl+YztdSMXHN
-	 8WLX060raT/bkPpuUUSUMw7Uz+R1WsfFR0FthhC13Dbt25gw1H7TpcR/QUScscn/dqykq
-	 aAXzFEs7TPJIh9Y1EltEFBoxz8fdzDwSVLOu2gFdJ9Lc6u7gLMCq+dwi3sRAPOg8crh3N
-	 X+wO9iaSsh6T3QhY53RI6kXyIOA2y9K8jEUrks/CTIqNqIbnFB8bPiQeIxaW0N/YZ+g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796451565;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JVVdgbBsFVp2A4Pce9IozbLZUq8drKzTLUykB1joefw=;
-	b=omhOovjXkWRNlKYRdX8DwMY9iusoSQZcc9gXUTfDO7/CzPvf1J48fJc/IGdvX8OuenOB
-	 sNGmZjoAveyi5Z7BMyqhIvfL8GM6Z8WfQ168915Oe6F0sqkLQFXHQok231KQm9yANkWEW
-	 g5I98P4m6XhXQTCrOHRJWAyPr4LB9rq3sexE8jF/1m6PKgRq98V2wp7MP+b40HMCsFBcK
-	 My8k3jGTxbF/5ORhNYchkSQrPO+MjYi2ZRBuREC0XWvGL3Zc3JBeNLHX2arO2QAszoAtg
-	 DohIfQaoEVWG7FH8KD2AhrvD5qlZcludYX6pP9TCcS8XmU4efQbr/fzRTcMbE2w7COQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=XL9ymJYN;
-	arc=none smtp.remote-ip=185.70.43.19
-Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.20.89
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796451696;
+	b=tJ+JPsUYb6x9dEPyP0GEdiZWd2BKMSKEgmaUQSGXw1vcZ4Vtn3cMM+FcQD4Njg3I2POT
+	 y4tKVkEiBWny1ogaxUw6scfqGEn9Q5axzwikBrVC/B2WjjG2rvR6O+Va/mXIYcS1YwYXW
+	 6YOaVjAtYPrK0NBs5MVaCYQ+92aAuglgn1GkVqRADQ+xOL0o/tZvDMerS7fEt4ruhRmve
+	 eUCw1bXDxHS2tLaw4e2+4zLWsK00tycMZSxXh35mmFDrL+O5A/hfLOJbTa1YoT6IZh0XR
+	 tkRPP6Qa6Ct38V27bb/2CsxZLU2g5fTVScoFOzOleO3mNFO7hmEDvdCFcp3sx7ZAs1A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796451696;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4ed6zBiOWOo64sh4uDOqxB3Kl7KSPMcrjj9MJ/9yKEo=;
+	b=azxIczv6dyfzq81JklYhnrXPoiKgCI8678B/XHeaYqH19mRc4ZZWV+ZypHzg1sayiElz
+	 qqMoVhiQ/i50o8InqMX6kB6RpCnYfi8CpGIC/9TY51HW9muaM00REsGy25RUfWTNrLJTp
+	 iO0TQYjZP91om2D7pa13sDHhXiqKD8yJb1DQ2LzVrTuMyHkaXKV8qhWgWSQS+TF4xJrkD
+	 1vcnbujANgcjge4lEeS2G529xyk4QjSoUk2Y76Iw83mEz44ouk2BR0QRzqeIo04cNOBXY
+	 MD9r1BB7ohAAHANw00GrWhMaTkLQ+GYyVb2tEmYTOZH9mWdSJYW60h6NzXdqOio3qeQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=JLs3n2T+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.20.89
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazolkn19013089.outbound.protection.outlook.com [52.103.20.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E123A606A32D
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 06:19:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E123A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6741606A322;
+	Sat,  5 Dec 2026 06:21:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6741606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=XL9ymJYN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796451561; x=1796710761;
-	bh=JVVdgbBsFVp2A4Pce9IozbLZUq8drKzTLUykB1joefw=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=XL9ymJYNYMnPDveC24wEcUedLz+vMSIUMTVHm8NViS5CwX6ln7QsXvMTkjg4ojdFL
-	 +feS4ga/Gr3bwFLoCV6afq/4eNkG+sFIgfmSgUh7vJdku6woRV0C9b1fY49dX9Y7pr
-	 W2QmUg5PiuIYPo5Ez/iwxkk1VHVqQO+kIjtGKnENpUjinHAL9KKth0IDhIBjEGSLzW
-	 F4erG+Vy6t5VHb8fcs84G8eAXPmZPzuwTwiS7RYg1IdhWzYYYQlKt7L27aMRDy8sDf
-	 GFwKOT+o1IVACI8KSsyAGn4hVjEotDmhaMFCsr3u6qLhepyPVvSMSF1RLGM75Z+wU5
-	 qc9jmmTAET4zw==
-Date: Sat, 05 Dec 2026 06:19:19 +0000
-To: "mkp@kernel.org" <mkp@kernel.org>
-From: "Shu Takahashi (Velcore Consulting Inc.)" <kq5y@proton.me>
-Cc: "linux-scsi@vger.kernel.org" <linux-scsi@vger.kernel.org>, "target-devel@vger.kernel.org" <target-devel@vger.kernel.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: [PATCH] scsi: target: iscsi: Enforce per-ACL authentication on both security stage paths
-Message-ID: <20261205061915.36777-1-kq5y@proton.me>
-Feedback-ID: 166749768:user:proton
-X-Pm-Message-ID: 7c92678752364715cbed9e77250aee7d1981e912
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=JLs3n2T+
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wIP7s25XNuog1ucKKh0i2uVmqW5Yd3aqkH7vU8eh8t8Omz7/BqCdl4/l/PjqwB7aCdV3sXy3C0AOf92guBtUGhhr4ZEvC9SDkALpUQHxuWFCzIVS4wYcXNwPUJ2WautcJwc7UQhbhiJvYaUw3MZpC77S7ug2YUNsgQP9vn4odlbQy99JdXiZPjxmwNoHIuy9QoUK2hjrz24kJqhQktUK+chLTXo4/uXTUg9S3+0R/3XOTM5aZKhulMFU8P6IsmSpKjonoc4rWvSgF5GkVn7G5rmsBpvJGL7W6OjMsrTMrHjG7NcpcHpNHsm00kMhq2zO77HhqblOqBTGuG87mSKyjg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
+ bh=4ed6zBiOWOo64sh4uDOqxB3Kl7KSPMcrjj9MJ/9yKEo=;
+ b=jx3c4aAk1p0bHowC/sq8IUpiBG7Gj0/Q7fRvO3mMHO+jbN1fiaJoR6ks275/FOrYTn8P8KEYoM17KXTUyJrwCSlSv27tvMHA/QgKzdAPKGKKycaWY3YWeB9D7OQVbg3M1DJhB8kxaEfELRwaOIrrRx+sYoY0K3KBcrfI35VOv6cYCN8lVjvcbL72R28ruZW44+ajz/izTDsd7qHR8/1sRwYLcDdYSxDZ3dRrHNGKS+mlg5oKcVhq0RjQ8+EfOajFIuunEAJFQSr3KTi6mg2aCkayHgQHNp5FrMWeQPNrRl0dIj2jy3iabCghLGX5RfsOIIWa2DHp7rwcIY83qOy20Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4ed6zBiOWOo64sh4uDOqxB3Kl7KSPMcrjj9MJ/9yKEo=;
+ b=JLs3n2T+MKqCMb43RudsX4eKh3DN85FHiFgN7ev05tWM5DlnVMtL3/XmqMgFPg1t32/mrTAGpEAQ0s8ZnY6M3wxnCrq1NeavLqtTm1Euh/l+kMlzZow8l7i05l9Fv1/3iB1acX2tQZzZWKMCPRi2cgQ+ZjbYwAJEgvjcndSQKc2G1U4AZnzXm+Y8rRywb30Aea7L3LDIYe0ChN3BvHBDYsPNv1MWPU1x0Fo9Bvxx/EouNFgtUjoL9L3XwKyQ6ylscyT3poUx6Ezc/O61381zuOgelnpLSl1EEFJ7bAEcXFTfcMY6j857KZh7KtvQZZi6AnAICkPexLtPw5m/gK5NQA==
+Received: from BN6PR05MB3281.namprd05.prod.outlook.com (2603:10b6:405:40::35)
+ by DS0PR05MB11002.namprd05.prod.outlook.com (2603:10b6:8:204::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Sat, 5 Dec
+ 2026 06:21:33 +0000
+Received: from BN6PR05MB3281.namprd05.prod.outlook.com
+ ([fe80::5b9b:67c7:5397:c42]) by BN6PR05MB3281.namprd05.prod.outlook.com
+ ([fe80::5b9b:67c7:5397:c42%5]) with mapi id 15.21.0688.010; Sat, 5 Dec 2026
+ 06:21:33 +0000
+From: Yingjie Wang <x-professor@outlook.com>
+To: Damien Le Moal <dlemoal@kernel.org>, Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>
+CC: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Hannes
+ Reinecke <hare@suse.de>, "stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: Re: [PATCH v2 3/3] dm zoned: handle labels that are not
+ NUL-terminated
+Thread-Topic: [PATCH v2 3/3] dm zoned: handle labels that are not
+ NUL-terminated
+Thread-Index: AQHdgwUcVPUK6fkOTkauBm2QfOucgA==
+Date: Sat, 5 Dec 2026 06:21:33 +0000
+Message-ID: <20261205062130.2080494-1-x-professor@outlook.com>
+References: <20261203090240.1180833-1-x-professor@outlook.com>
+ <20261203090306.1181043-1-x-professor@outlook.com>
+ <68eb8bee-1ab7-483d-a589-8dbd65ef3e64@kernel.org>
+In-Reply-To: <68eb8bee-1ab7-483d-a589-8dbd65ef3e64@kernel.org>
+Accept-Language: en-US, zh-CN
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: BN6PR05MB3281:EE_|DS0PR05MB11002:EE_
+x-ms-office365-filtering-correlation-id: b453ea31-f295-4399-d438-08df52980237
+x-ms-exchange-slblob-mailprops:
+ Cq7lScuPrnrlC5lHdFGci+YUsdS3F/CI9fKLv4Y6cRT58bzM02vj9OxEsMdjfPZo1Dspip6iw/ibTYY0LgKEmzWJysGhUjJ31M2ibUxEgAMTNEL5xr/B3HCsmLRfBBz4hVAhnrmZYZdicphO2ZEB0c8xU+3yKHDPJsAmxPAJyWn3H8fmm5w3f76FT6JeBgrAvSzGsMcSELFxmszQKNxHG7FzFHOY+9hA+9OJ6gfv2hWzKLcpWo/4AXEKrIsZ4fTaSeYYZqYA7SrP9dh7x6p0W8WrD+VRk0g56xHqQhNklymIntmu0Fr8xAjws+Ay7OdLgOqa0N/ZlJ2pXQHd/yyTr6jB6NPPvLpOOgHlO0f6xmv2Bk1DmzIxyi80BooxJcHbWKDMKWtaHe9zIYBCixq8IcI4GOp8oS6ciVZgRjlNdT1gOuuOXP4neOc6ScuOvSK63GWrbAPSzA6kT8xdfWdzCcsFsMdB1r+qDgGUzb9gSBy3WH2yc8pa5hQlLCPeWZ8/gMHBoesrExEM1GRFVlrtfG6SjgyOGbTSmtwiaIGCBhvkr2DOxm3XHMBjFCZ2xnytpqH4r0HjE5qvO8E5+BNm/IfOvZqsbKfDxzCnDbNG/nCT6LM8UpibuuhC5JhLQox844tRTOkd/Oq4K4FWw7gv1pQWILJaxxNkGVAHvxJqKzE9LNv0siRQ8fORYDfBvE0qryTcgsQoCUur2sblH1J1lwLqS8qCjcMREYx5ohgwdf/mEiAUquZ36VrG5IaCVuYHqXwpKQihXg8=
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|24021099003|4140399003|25010399006|51005399006|22091999003|24121999003|38102599003|41001999006|31061999003|8062599012|19110799012|8060799015|15080799012|40105399003|26121999007|102099032|440099028|3412199025;
+x-microsoft-antispam-message-info:
+ =?iso-8859-1?Q?epWfGA4sWVePh3TPoCPaTeVZVJ5ytoSPUJYk1vjPnaQlfSXXXA2FG8o4L8?=
+ =?iso-8859-1?Q?elioWjcW1hHfqDzzhpqvvHJ1OLjlNRsTQgGPCJ3kT9E1ezur72SGowlkUI?=
+ =?iso-8859-1?Q?WBI9Uo+YOHd6XluY0ai+31uxNNgjExsCTGLOnmGTCqVN2rR2eslSUPeh43?=
+ =?iso-8859-1?Q?+DM1E8ncrCgooUvAY+CmEl0GEsTXmtNNNpjwxGL73+bz7f951hsINRIqSb?=
+ =?iso-8859-1?Q?tOOOxzJXpTv48kR/X0u/j1Cy5cERuq2NyTEj3vL1Is/jmfsagVc//O9gTZ?=
+ =?iso-8859-1?Q?U6tpg9RZWJDTZxYQ6liF46ub5btrV2OlyHx5eciYQWZRzCsWSNVKxr1CXh?=
+ =?iso-8859-1?Q?onDkprh8bopk7RS0h1PfzW9WbBjI8jpSgeQ8uUqepdYTF7p3RMGG8RAmg0?=
+ =?iso-8859-1?Q?Vk7+KHNHdhZih+k8QrfXQXSMqI7or35biRy7H5WXBzy6aOmzMRw9tfWoxw?=
+ =?iso-8859-1?Q?YXD9Zj2zY9Mo2520REk3OQ/RLHrjWB6Zgjk+dBdtDTx4eI6G5ZskF32I2J?=
+ =?iso-8859-1?Q?OyQ2575wu2JzZHB23lj3foAicjNbAT5QR/P6a7K6RxQq7ilcTas+M/NdIq?=
+ =?iso-8859-1?Q?M7PvdURT9M9VEsEFzNXxjGp9P7Hwh2MvAx/mc3EKD5ZULSVN1cwJwjQMkF?=
+ =?iso-8859-1?Q?v3GAFbpv+T56Kr6h51NrykG9qLSPWM34V+7AGTS7tk+fQ3YZnhEoRXf7cT?=
+ =?iso-8859-1?Q?nhhGrNDmn7cZ3y/mddBtVquVOGRqTP1PiTYYsyoq5uKOOUQt1fIvFi5x7Z?=
+ =?iso-8859-1?Q?nIx7KsaTgs0/P3Qxe/uIz6M44Uz/IXCnjT+/2rxFz89Vr13vs4YZKUcYLn?=
+ =?iso-8859-1?Q?+MIi7Jr57SOknOoXdzBq0zNCyYueEDyEMw0g0Go+hgJdQ+QvIPffEFSuem?=
+ =?iso-8859-1?Q?cxdc9giIbDV1zuOf2NHfmH8//PZV0534VcjI/1NIpCGSlCijffQ+ifsRbk?=
+ =?iso-8859-1?Q?CHFa2BxNUU89zh+K9+zvf1TqLlrjKgbA57r11NmA9I/1TUGQP8tM8edc37?=
+ =?iso-8859-1?Q?Yr+t1zsue66XGKk9SyE7dTcVHIvjtAEdQ662hcfBl1XkWcYmiBCCxcI3qP?=
+ =?iso-8859-1?Q?oktrV/e4BDx/i+ql0R+aKPOW/F3jYNyn+KqrbJexCGwlkWGGCnt26H4GT7?=
+ =?iso-8859-1?Q?1We5oDyw=3D=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?5Qw7v+sjPx3j3yAFZt1D5jhIkSzzM8znpdBMu+Xitl36pS5Hz3pfPLNEqD?=
+ =?iso-8859-1?Q?GuCs8ykHEFkVhZ9l5Go+mVPCEVDYL0mqj28Jp0aj3q2BNcGPF4MrTP5+kz?=
+ =?iso-8859-1?Q?ppRgR6ckOIJUDtdFHwCM2ktnC917q00sLqj4WeqBTQJCOSdQfyxVCCRjVi?=
+ =?iso-8859-1?Q?L0v0TTXxg4DmXAOFYTkIBf9L+B8IfUoik/HfdUtAf4pfQ6iJfEr3sqt+Wf?=
+ =?iso-8859-1?Q?/7zSEyYqsIl6mICDUPG1dsrPJMBT55tpVSCCGbh+zzHFIHnuYeD9Rp2mNp?=
+ =?iso-8859-1?Q?C4HTopTGBlmCyRbdo0ucCt/+SLfi3O1NJvePhmRFFicWnCBYBra5PxR4Oe?=
+ =?iso-8859-1?Q?9rMJmXs1AYbXqJu25WQCdlK0r+bPtc9uso3tLJo9jmhBg9ZL0zTbtcE1jl?=
+ =?iso-8859-1?Q?LLwCzTwK2Zqrp1jFOJWMv3fhG+KydEIkKRE/mpMJd3hh6vhOVE5GAKS81g?=
+ =?iso-8859-1?Q?FDO2aoKAaGBGmR+8wacJL9ek0CSggmRGFKPpZLZxgoMVMUOA3vTFFYgwiQ?=
+ =?iso-8859-1?Q?59ovlyNu8voo/9L1CK31RWU/IxPn4suPKW9TsfHbK/0HEIolYypJ6Uv1YS?=
+ =?iso-8859-1?Q?SiMlQRUPpptzYFvsTzOjj848bSUNbuF8GW7UJcokD3Vlst72NbHSfaAgM2?=
+ =?iso-8859-1?Q?qgfsIp51l8QbycRocuu8d+Og54DllP57Frhe7e6nqu6jrlurmDCiRPDnXh?=
+ =?iso-8859-1?Q?gHmu8yoCg1DZ2tyoF+sh/17obmZAr2xB6K+OWZ2GdW/TL1P0fV+54DWd/z?=
+ =?iso-8859-1?Q?nMgGHQ7ohouY4kBSqB3p9auHhO4PLZprOM2Nki+gvnzagj7P63x7vX9QE1?=
+ =?iso-8859-1?Q?GuusGSzaoJehht65dgtVvQCxP3lWzfLA8EiT1oZa0L/kCzq9dMA6g89c32?=
+ =?iso-8859-1?Q?w1OOW6QrMLLtl3R990PZ12d0N/A2/YdfxzLHY4ZdGiugEHfEqdSAXCnoOt?=
+ =?iso-8859-1?Q?zcpnWke8TcOcqtVgk8J9+0WuheUbr0XNTj38QbVUYsvHTp3qgeyJqxGBPo?=
+ =?iso-8859-1?Q?Z8f6Vwgq4Zu/tSnMSvmZfBL8EpBl8moU+mxp80Gv/Nz1nO7IfSpxxmYWUZ?=
+ =?iso-8859-1?Q?25NQdCUxamuZBZ2gMY1R9vu9JnzA9VehkAedjSxcwUultQE+LTSy8tWvli?=
+ =?iso-8859-1?Q?64fIzIgCSUZRgVE5Z/pOq4hSVPO7Jr18D84bj++HtuNNjd2JgJ3cAX+t/X?=
+ =?iso-8859-1?Q?CvmPCnVFxy5u3LqRDqLqYYI1kuiXF9Uu3zvKKKEFIvlYGHRttyXKSVN0rT?=
+ =?iso-8859-1?Q?pkuMUsEjx5RlB0agKLWx2xyo6nol4cuHWXO3gnfmvyv2GtzIcWv4p5AaOI?=
+ =?iso-8859-1?Q?1HUyzZIBuLz5IcLrtv9LlX1yIPTKnWClvgvEHJMJ6A8Sc9MEbz0r/RC6NL?=
+ =?iso-8859-1?Q?LMELNNizxA1q6iq+P1Z8N4XeTO0A78pwteKz96PgH5v66WzBn6eq3+r6Nj?=
+ =?iso-8859-1?Q?ukF+PQfmbUWNtk3S?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,64 +158,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: BN6PR05MB3281.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: b453ea31-f295-4399-d438-08df52980237
+X-MS-Exchange-CrossTenant-originalarrivaltime: 05 Dec 2026 06:21:33.4517
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR05MB11002
 
-From: Shu Takahashi (Velcore Consulting Inc.) <kq5y@proton.me>
-
-Since the authentication attribute of an ACL was added, a portal group
-that does not require authentication can hold ACLs that do.
-iscsi_target_handle_csg_zero() refuses an unauthenticated login to such
-an ACL on only one of its two paths: a request that goes on to
-iscsi_target_do_authentication() is not checked, so the ACL's
-requirement is not enforced there.
-
-Do the same check in iscsi_target_do_authentication() before it hands
-the request to the authentication code.
-
-OpenAI Codex and Anthropic Claude assisted discovery, analysis, fix
-preparation, and validation. The submitter reviewed the code and
-results.
-
-On the fixed kernel, unauthenticated logins to CHAP-required ACLs were
-refused. Correct one-way and mutual CHAP, deliberately unauthenticated
-ACLs, demo mode, and discovery behavior continued to work.
-
-Fixes: a6e0d179764c ("scsi: target: iscsi: Control authentication per ACL")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shu Takahashi (Velcore Consulting Inc.) <kq5y@proton.me>
----
- drivers/target/iscsi/iscsi_target_nego.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/drivers/target/iscsi/iscsi_target_nego.c b/drivers/target/iscs=
-i/iscsi_target_nego.c
-index ccd468e..b7b7c85 100644
---- a/drivers/target/iscsi/iscsi_target_nego.c
-+++ b/drivers/target/iscsi/iscsi_target_nego.c
-@@ -767,6 +767,17 @@ static int iscsi_target_do_authentication(
- =09if (!param)
- =09=09return -1;
-=20
-+=09/*
-+=09 * A request that carries authentication keys comes here without the
-+=09 * AuthMethod=3DNone check in iscsi_target_handle_csg_zero().
-+=09 */
-+=09if (!strncmp(param->value, NONE, 4) && iscsi_conn_auth_required(conn)) =
-{
-+=09=09pr_err("Initiator sent AuthMethod=3DNone with authentication keys, b=
-ut Target is enforcing iSCSI Authentication, login failed.\n");
-+=09=09iscsit_tx_login_rsp(conn, ISCSI_STATUS_CLS_INITIATOR_ERR,
-+=09=09=09=09    ISCSI_LOGIN_STATUS_AUTH_FAILED);
-+=09=09return -1;
-+=09}
-+
- =09authret =3D iscsi_handle_authentication(
- =09=09=09conn,
- =09=09=09login->req_buf,
-
-base-commit: 28a23309c8e40d651faf4cc3cc9b71458a11b987
---=20
-2.56.0
-
-
+Hi Damien,=0A=
+=0A=
+On 12/4/26 16:42, Damien Le Moal wrote:=0A=
+>>  		if (strlen(zmd->label) &&=0A=
+>>  		    memcmp(zmd->label, sb->dmz_label, BDEVNAME_SIZE)) {=0A=
+>> -			dmz_dev_err(dev, "mismatching DM-Zoned label, is %s expected %s",=0A=
+>> +			dmz_dev_err(dev, "mismatching DM-Zoned label, is %.32s expected %s",=
+=0A=
+> =0A=
+> The copy of the label is at most BDEVNAME_SIZE, so the +1 char is always =
+NUL and=0A=
+> this change is not needed.=0A=
+> =0A=
+>>  				    sb->dmz_label, zmd->label);=0A=
+=0A=
+The %.32s is for sb->dmz_label, the label in the superblock being=0A=
+checked, not for the copy in zmd->label.  sb->dmz_label is the 32-byte=0A=
+field in the metadata block, so if the label on disk uses all 32 bytes,=0A=
+%s reads on into the UUIDs and reserved bytes after it, and past the end=0A=
+of the block if none of them is zero.  That is the second report in the=0A=
+commit message.=0A=
+=0A=
+zmd->label is NUL-terminated thanks to the extra byte, so it is still=0A=
+printed with %s.=0A=
+=0A=
+Thanks,=0A=
+Yingjie=0A=
