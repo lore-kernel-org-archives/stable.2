@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796510655;
-	b=L2/h5maMlrtUzwN1wit1Fzo8skz1YHT46/TxKMmJDmNa/DExALEMr7QV/dyy6OZQ6JT7
-	 yTy4x+MKTUaZ+S2j52kkvHLZIq8PQl3/AfkgMjNL1tvGxOimkVre4rjMDxsDB+0pXkfPn
-	 pcs5N0aqVqSpBMkDP1eHZ9TT3r7JY15vqMEE7pL4qHFxL1wwiI7mj22G7jvDLWzyK6/tc
-	 K1kPC9ThisF+H/Ou/YqZ+S9esfwhbxBpJenMWP7vXfGAWYTa3qxX6WXM4i5hBGIkE7c6r
-	 3cEPEhqXLQlKJF/WZfZKcKyVuuUubk5RP+md1LMzxoH7mRp0cIM5oja2lNs+7opxgWQ==
+	t=1796510785;
+	b=fHe197kqqj4V9YWDe8uXbmlovI7ouGJWrNNxQ1dGwC7V4+E6wx+0CjSzF6Wi7DRETuwC
+	 wnzf9A/Lk9LxgfJr3yqwig9QuTj/9JpFuGw2WVPvmohzvS1ewUIQg0ZbmxUab8tNrbqT1
+	 hZC8iADSrmhMTN53ezItwyAedGEWONi6PMUK9Y9Wi1nl3Qz1l9uE9orfOi+u5+F9NxLGy
+	 7MM4OH3loCzYkkBoc+YT4vTs0CG5P/Bq7mxTfxKjg1LCwqos1gwumV0QgamPIZXIPaE8D
+	 VRWTutZdl+d1I37MaZiRQaau3sXUoRG87qEotIOrUjjCvLIAGMIuLB8eBEoGu95N/MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796510655;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=F/WSWS2lO35sN9tv8zFVE5OUYqd0Ven07uO1BrrKOxA=;
-	b=AJXGI3hXAZNVBogEvbZyhqdmyslDsuDrC72hjaL2jNlm5lE0BQqHI+RGQ/ItRvKUlHuY
-	 ROl3MPiPIOt01p5SoVIK3nbmEVqz++NHdOG0xaesflX76B07XnJJOxhnc0PEPceoaI325
-	 Wm52w3j6hdN6qzguYqmEdgM76ZbdRU2XnYtdtGKnwqJmupjQSeDTAarQnSGS6fP1s/oUv
-	 Aphh8T+TQq6TddIxTMXCeAQewWKc3KjeJDSA1/JA70URXQOdcpneOp8x3YNf2bDT9VzLW
-	 izcNNio2x/FC+xDv1Ux9QTV7MuYxMEcE7hsccs6mc8YJ0H4d9eQ6TZMlzI+2tMSG/PA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796510785;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Ym/qWJYU2IWoicpzjkDSGVKmuf1Smyw+lcieoAtGs90=;
+	b=uyomVIyQW25T+4xTt5Q0ordvpsllFaDU/s7k18I+KKxfD1UgYD1kyjR0viwfVzgHWPxY
+	 cGgcjW8Mb5EjVt2KpkH/xphRCYp7wgoqKsyvhs+d2fzIzceCCd+rYlVXJ+k7rRGl196/C
+	 sJC5jQYHxzZYWvnvqbn2yf5dBhdYJrLSo745cz4ZBj+owdeh0hE5pxLIZ46XgA2LQd6Xw
+	 eSj8JryiPSzaGjntTR5qU6054Fyb6IIsrNmgv7jtLV8Jex9C8ISc3brQortMwp3cpZnkX
+	 656ZrM94WjcpLRolYOwqtAZ23D1NXnMbUX/s1JUbZ4qCc7rqOXVrblbw2OyaQ5n58hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VsKr3P3e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ejo53vQP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0ABC606A31F;
-	Sat,  5 Dec 2026 22:44:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D92A9606A31F;
+	Sat,  5 Dec 2026 22:46:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VsKr3P3e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61041F0092B;
-	Sat,  5 Dec 2026 22:44:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ejo53vQP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77B131F0092B;
+	Sat,  5 Dec 2026 22:46:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796510655;
-	bh=F/WSWS2lO35sN9tv8zFVE5OUYqd0Ven07uO1BrrKOxA=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=VsKr3P3eNOZ6UKuEgmPCCmCtFXvK/BO5lDcIRYsDxYcjA7JzyTId3CYnMWy9F4lSC
-	 q82PMvwcUJKOfcPzvrRxRqic+idMr3nLyZb4VAs//Ba+GdgU6qU0dm/YrGZjj2bQdx
-	 WEc7gaIgwULEamiL+zRv/Dl0v/8YdD6Dr+zXl3/tQLWSodSqKr1LW1GhV1pfrFHP9L
-	 qqJtum9vXyIsVVu5HEfDxXiPg8VQ04l0mYC2CeOCwQkofPetWNMwTYYKjp47A8x5Lt
-	 4ncmtH/Xs6C/PqwKMpMmFEj1S9K7voFcVvsnsmAwYSNFFHREjY9LMsi4fZOZre8efy
-	 wPqperwMnWxYQ==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Paolo Bonzini <pbonzini@redhat.com>, linux-kernel@vger.kernel.org,
- kvm@vger.kernel.org
-Cc: maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, Raghavendra
- Rao Ananta <rananta@google.com>, Stefan Teodorescu <fane@google.com>,
- stable@vger.kernel.org, Damiano Melotti <melotti@google.com>
-Subject: Re: [PATCH 1/4] KVM: arm64: vgic-its: Bound PINTID during ITE table
- restore
-In-Reply-To: <20261204175740.2153746-2-pbonzini@redhat.com>
-References: <20261204175740.2153746-1-pbonzini@redhat.com>
- <20261204175740.2153746-2-pbonzini@redhat.com>
-Date: Sat, 05 Dec 2026 23:44:12 +0100
-Message-ID: <87o6azl54z.ffs@fw13>
+	s=k20260515; t=1796510785;
+	bh=Ym/qWJYU2IWoicpzjkDSGVKmuf1Smyw+lcieoAtGs90=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=Ejo53vQP2zMRVtf4bLBs1G6BaKwWxhzrSgrx0MrXc2NuNmncwPnXRac8upGNhVhS8
+	 jMJ6ibMlCvodQ7vLxfke9OhvGHBIYNqQfWEZvJJ+V6O/lHHDq4Cx/ujqgTCiSEuzML
+	 k31Ylb39xm/ReARH2cA/p5u25FLlAdz9XAtGdVU7d5RypJ6utu2cVUFfqp0qKSriBY
+	 ZcA+Z1d3xj2Q0jKn8xYd40hpSWVYZmhwYO8tjed/39njMBAUC9Vu5qHWs+waypEXAj
+	 RZCD6TfKzXfzA8Dtbjs9UjpwAOdj9W5vGK4XfOvZSEuTPhZZWPhQM4KiO6GmAjQXlA
+	 vrO9D6H+b6esg==
+Date: Sat, 5 Dec 2026 16:46:24 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Anthony Pighin <anthony.pighin@nokia.com>,
+	Hans Zhang <18255117159@163.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] PCI: Don't read config space of disconnected devices in
+ ext cap search
+Message-ID: <20261205224624.GA1135745@bhelgaas>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,28 +57,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261019165159.1268120-1-anthony.pighin@nokia.com>
 
-On Fri, Dec 04 2026 at 18:57, Paolo Bonzini wrote:
-> From: Raghavendra Rao Ananta <rananta@google.com>
-> Fix this by validating the upper bound of lpi_id against max_lpis_propbaser()
-> in vgic_its_restore_ite(), mirroring the check in vgic_its_cmd_handle_mapi().
->
-> Fixes: eff484e0298d ("KVM: arm64: vgic-its: ITT save and restore")
-> Reported-by: Stefan Teodorescu <fane@google.com>
+[cc->to: Hans]
+
+On Mon, Oct 19, 2026 at 12:51:59PM -0400, Anthony Pighin wrote:
+> Commit 4d909bf1a53e ("PCI: Refactor extended capability search into
+> PCI_FIND_NEXT_EXT_CAP()") moved the extended capability search from the
+> device config accessor to the bus config accessor. The bus accessor
+> skips the disconnected device check, so walking the extended capability
+> list of a device already marked disconnected (surprise removal, AER/DPC
+> recovery) now issues real config reads to it. A dead device returns all
+> ones for the first extended capability header. That decodes as a next
+> pointer to the last dword of config space, so the walk keeps re-reading
+> that dword until its TTL expires, roughly 480 config reads per call.
+> 
+> Restore the device accessor so the walk stops without touching hardware
+> once the device is disconnected.
+
+Thanks, Anthony, sorry I missed this before.
+
+> Fixes: 4d909bf1a53e ("PCI: Refactor extended capability search into PCI_FIND_NEXT_EXT_CAP()")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Raghavendra Rao Ananta <rananta@google.com>
-> Signed-off-by: Damiano Melotti <melotti@google.com>
-> Signed-off-by: Marc Zyngier <maz@kernel.org>
+> Signed-off-by: Anthony Pighin <anthony.pighin@nokia.com>
 > ---
+>  drivers/pci/pci.c | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+> 
+> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+> index d79d2ee4ac69..908d2273466b 100644
+> --- a/drivers/pci/pci.c
+> +++ b/drivers/pci/pci.c
+> @@ -519,8 +519,7 @@ u16 pci_find_next_ext_capability(struct pci_dev *dev, u16 start, int cap)
+>  	if (dev->cfg_size <= PCI_CFG_SPACE_SIZE)
+>  		return 0;
+>  
+> -	return PCI_FIND_NEXT_EXT_CAP(pci_bus_read_config, start, cap,
+> -				     NULL, dev->bus, dev->devfn);
+> +	return PCI_FIND_NEXT_EXT_CAP(pci_read_config, start, cap, NULL, dev);
 
-Seriously?
+This seems right.  I try to avoid relying on pci_dev_is_disconnected()
+because it's always racy.  We could also consider checking for
+PCI_POSSIBLE_ERROR() in PCI_FIND_NEXT_EXT_CAP() to cover the race and
+also avoid more failures if called for devices in DPC containment or
+in D3cold.
 
-You are around long enough that you should know by now that you have to
-add your own Signed-off-by on any patch you transport.
+I put this on pci/enumeration for v7.5, thanks!
 
-Can you get your act together after all those years perhaps?
-
-Thanks,
-
-        tglx
+>  }
+>  EXPORT_SYMBOL_GPL(pci_find_next_ext_capability);
+>  
+> -- 
+> 2.43.0
+> 
