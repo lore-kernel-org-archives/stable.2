@@ -1,62 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796503639;
-	b=jcyRNeTjEfBB9I20PK+g5kv7SX+pkx4PNA+tJTL6d/HIgGzlwIIKSlfEjKuvPFTY5y8n
-	 4cAIhYVUM4S0xoftwwvZ38kLWO/2N2pnrEFDRCekuxl1C8gaX4Ljjc8n8fYq8NNTFzqNO
-	 +kf1ZqL+IFSVPoC/uPG4gRL4oX6a3UP/gDThFbudcquIbf/r+EMsdPA3ITJATA9oiYpoA
-	 ealo9chXnKz4n8PlkPgba4XIidYrcJBEu/TIJYz27osfNse0wsyG3swst1hm5PKrQMvTq
-	 vlEMCruR59lAyh7uAaKzBi13jOZ/nzEzREWiOdq44/6/VrEMeYmNSs9f6BqUsHKPMIg==
+	t=1796505104;
+	b=JZ+5Yh6qjim2TfQtZqide68ZPSVTJgFDL9PpMTsMihWtABHmg+qFoK0cgpoIgXlKLMkC
+	 1E7PEoH5MhoB5UVt0sAXVAU+U7Ojy74KG3v0XvDJIeaDORl0WwZ2uV4oy8tdDjPf46r1Q
+	 HvET884hOGD/22RtUKOCsiF0uU5cbgv0wFE3McxQUidrjLDWMVjypuuTd4wc7sPk1hl1B
+	 W53qW/Mhp1wBf1RtRCmbeCT+AkItR6l7gb0sxDBnJHLSJNIm+/70zPx1U9PSfbanSRPpx
+	 294lhSZdkYrONdPJAE+uGzUMoHZQpic/hsUTW+11L9dGkFZHC8w+M2HbaBfAMRPozxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796503639;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=qz38PMY2FyD0I5PTOK3Ziu+04vxAORd+o70CRnBpMDk=;
-	b=HwoOVCcivmXHTH69wiRknvnntkJ+6NvjqAbkaZ8/eHnBpZV+yBStZzABT8lSP0D3eOIr
-	 YyG4Hi1+ty4Ll1N3BhrC8mkP4g5rEI4BsTBmUuzv8U31bN6jgtfXylC50/8hfMaNFmLMh
-	 H7kXRHU7UxX8lqFpwoFQkeBvTlHK3kExSmXGxiyvntz26nh9ujFjq5KaqO6xZOkl/Acst
-	 e7+FFw05DNWrbLdvogu4Nv6XvAyJitIc4I2b7uGYvinG2nnBT94dfloZH7LV8gMOWVakS
-	 iZHx3JmGEe4fHg9SY8rSzWcg4KjWuyRyWfSJYM/a1ko+YbqS2LCYP6Z6ysA1wodTHQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796505104;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=6M8lK/IsM5BwA2MOinEoQfsdnKJfdN741tqfS8cFsMU=;
+	b=2Mwftf6KkgO8EOgCCiTe7ZnY8lMNtDoXNWvpNZSZk5tGQF6lhY3PevY1ee+0W0PbwEdp
+	 e9MuKHk16y38W14ALSWugDxq9DYWJTsWBphztWW5eU472efmi7xYolo104cTAiQc108m5
+	 XTVy4WYGrk9eyVQxdohm4pihwArjTSpbIAUeMx3UHyhuJi/w/f5MJtcvy26Ev5jsRr69n
+	 px4JSiPqxuNmm1QfxvpGecp2fJOfFtRyFcxRIYu6XplnzrruMRj8S7ncbNwu8lSjDUVt+
+	 lF76XVKdudNFmXPhVhxJoj54Ub6BSqJ12kk5s/IrxWyVDm9DJy6l7y+1ftNG8SQi7kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdlpSK5s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n7nrQqZL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27EC2606A322;
-	Sat,  5 Dec 2026 20:47:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72356606A32F
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 21:11:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdlpSK5s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC1601F00A07;
-	Sat,  5 Dec 2026 20:47:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n7nrQqZL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FFDE1F00A17
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 21:11:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796503638;
-	bh=qz38PMY2FyD0I5PTOK3Ziu+04vxAORd+o70CRnBpMDk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PdlpSK5sF15NCSYVLQ2lQE6/Sdc2FhxiDCkuaNlW4b0+m2xmpo6RSyP2M9c5asjWF
-	 l6elsHXiuq3duSTrBAIVedrwcXAoboyctqabCcRs3bVhX7tTeHNupxjoiaDXPrsMWG
-	 7rIYR1/HBtN4s6hsfQHgeuYJDDwCRGxu5Y8xq701Q2wINzxOX+xvRHxIxnMAxSyDIE
-	 NealizNpSLP8q9wIRlvRoU5n1pM7OKLBjdbMIajnmvFcs/7rhnyuWJfYVeHBOMHqgH
-	 0cTKMkGEByzWJNPNA8agmtBKFa0u3xIu2d6YeMEW9b/Wi/XUcIkKH3Oe8eKoNWte2g
-	 ZemhC1DmlsX3Q==
-Subject: Re: [PATCH net v2 6/6] idpf: release PTP before freeing vports on the
- init task error path
-From: netdev-bot+sashiko@kernel.org
-To: anthony.l.nguyen@intel.com
-Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- edumazet@kernel.org, andrew+netdev@lunn.ch, willemb@google.com,
- netdev@vger.kernel.org, tianxun.ng@bytedance.com, oss.patchbox@gmail.com,
- luckilystar08@gmail.com, emil.s.tantilov@intel.com, richardcochran@gmail.com,
- milena.olech@intel.com, konstantin.ilichev@intel.com, stable@vger.kernel.org,
- Samuel.salin@intel.com
-Date: Sat, 05 Dec 2026 20:47:17 +0000
-Message-ID: <179650363738.3148.8011419031325451022@kernel.org>
-In-Reply-To: <20261204194642.3048406-7-anthony.l.nguyen@intel.com>
-References: <20261204194642.3048406-7-anthony.l.nguyen@intel.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796505104;
+	bh=6M8lK/IsM5BwA2MOinEoQfsdnKJfdN741tqfS8cFsMU=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=n7nrQqZL9lw5Opyx7/kAmOOgBM4r5NL+FjnHu/3lPJSOzGgVFKvx7prskRMrXckpB
+	 qb5qHVgoS4ww8vQjhBh9wJ45ztMsSN3Dt/IzOnKGZuYz6S+l/jBRxd8phsP9vkSfCP
+	 xEX0aoQvQsvGUrKfd/iF6ojEOOfJyfWmR5VNg7k4dGWNFVSzJU4ycJzzwet2UGqkzX
+	 OLU8KTrOSxompgdJagwPUGGx1K5DlTAya7BpFwJJRiXn2xp3fozH+IwptTiVcBCFxG
+	 BDcT2t6YdWPjJwaZYXK4vhFJv8hPK5Q+gSDVMV2Tg2viWl1FkG7UCfMybVTcvz+D8Q
+	 ba4pTuzDCKM7w==
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3b0081e51c5so14317041fa.0
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 13:11:44 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGBh2MiPTNx9XpxleG94WpU3N56zONj84sR+8ep2dzQGQFK9JbKA6RFDAtKylskPeUFDq3e9f0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEoMqoNB1K/udEuIDGC6/OcRayRIZSKvXWlW1ShH2Q5PNKAXeEc
+	ZMwBh8icHpHIXSumgEfvkbK0XEXj40Z+bhaZkIem8980zDHNG/mYkkLK7bCVyPCoyEEmfwUrFoh
+	ARAvZOcYX0x6ahlAbpJV6OXpltVsAspg=
+X-Received: by 2002:a05:6512:3993:b0:5c1:4fda:9a09 with SMTP id
+ 2adb3069b0e04-5c38621e73dmr1394470e87.63.1796505102864; Sat, 05 Dec 2026
+ 13:11:42 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,137 +59,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com> <20261202-gpio-arizona-fwnode-fix-v1-6-3899179bf9d1@gmail.com>
+In-Reply-To: <20261202-gpio-arizona-fwnode-fix-v1-6-3899179bf9d1@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Sat, 5 Dec 2026 22:11:30 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=WWLxQ98g-75RuGBSgyeEM50sc1SQVi3YZ=1h9RLHtiQ@mail.gmail.com>
+X-Gm-Features: Aa3M54o0hGUNsv_6fyAjVvom9dZ50pbsM4kC6jBE6ZHevVxDwozrfpTx5s3e4h0
+Message-ID: <CAD++jL=WWLxQ98g-75RuGBSgyeEM50sc1SQVi3YZ=1h9RLHtiQ@mail.gmail.com>
+Subject: Re: [PATCH 6/6] gpio: cros-ec: Fix firmware node reference count underflow
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>, 
+	Stephen Boyd <swboyd@chromium.org>, patches@opensource.cirrus.com, 
+	linux-gpio@vger.kernel.org, chrome-platform@lists.linux.dev, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Thu, Dec 3, 2026 at 7:47=E2=80=AFAM Dmitry Torokhov
+<dmitry.torokhov@gmail.com> wrote:
 
-Low priority / nit picks for your consideration:
+> cros_ec_gpio_probe() attaches the underlying EC protocol device's
+> firmware node to the child platform device using device_set_node()
+> without taking a reference. On teardown, platform_device_release() drops
+> a firmware node reference and removes any attached software node,
+> underflowing the protocol device's reference count and prematurely
+> tearing down an attached software node.
+>
+> Take a reference with fwnode_handle_get() when attaching the protocol
+> device's firmware node if the platform device does not already have one,
+> and register cros_ec_gpio_put_fwnode() via devm_add_action_or_reset()
+> before devm_gpiochip_add_data() to clear the platform device's node and
+> drop the reference. Because devres runs in LIFO order, the GPIO chip and
+> acpi_gpiochip_remove() on the parent device finish before the node is
+> cleared, and device_del() unbinds the driver before
+> device_platform_notify_remove() and platform_device_release().
+>
+> This preserves ACPI companion attachment for acpi_gpiochip_add(), which
+> inspects the parent device while cros-ec-dev does not propagate it,
+> while gpio_chip.fwnode is also assigned explicitly.
+>
+> Fixes: f837fe1bffe6 ("gpio: Add ChromeOS EC GPIO driver")
+> Cc: stable@vger.kernel.org
 
-- [Low] idpf: Fixes tag cites 1a49cf814fe1 instead of 494565a74502
+I dunno about that, nonurgent fix I'd say, stable, not so sure.
+Bartosz will decide.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch only
-  closes the PTP aux worker case.
+> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
---
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-idpf: release PTP before freeing vports on the init task error path
-
-This moves idpf_ptp_release() to the start of the unwind_vports error
-path in idpf_init_task(), so the PTP aux worker is cancelled before the
-vports are freed. That matches the order in idpf_vc_core_deinit(). It
-fixes a slab-use-after-free in idpf_ptp_update_cached_phctime().
-
-> diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-> index 38cb91beacd07..bf59d63bb7ec8 100644
-> --- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
-> +++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-> @@ -1769,6 +1769,8 @@ void idpf_init_task(struct work_struct *work)
->  	return;
->  
->  unwind_vports:
-> +	idpf_ptp_release(adapter);
-> +
->  	if (default_vport) {
->  		for (index = 0; index < adapter->max_vports; index++) {
->  			if (adapter->vports[index])
-
-[Severity: Low]
-Is the Fixes tag pointing at the right commit?
-
-The trailer cites 1a49cf814fe1 ("idpf: add Tx timestamp flows"). That
-commit added idpf_ptp_do_aux_work(), the ptp_schedule_worker() call and
-idpf_ptp_update_cached_phctime(). But its version of
-idpf_ptp_update_cached_phctime() only updated
-adapter->ptp->cached_phc_time and adapter->ptp->cached_phc_jiffies. It
-never walked adapter->vports[] or dereferenced a struct idpf_vport.
-
-The idpf_for_each_vport(adapter, vport) loop that reads the freed slot
-in the KASAN splat appears to have arrived with 494565a74502 ("idpf: add
-support for Rx timestamping"). That is also the commit the preceding
-patch in this series cites for a related problem.
-
-There is also a case for 4d792219fe6f ("idpf: fix error handling in the
-init_task on load"). That commit put the idpf_ptp_release() call at the
-bottom of unwind_vports, after the idpf_vport_dealloc() loop. That is
-the placement this patch corrects.
-
-This only affects commit metadata, not the code. Still, the Fixes tag
-drives stable backport selection. 1a49cf814fe1 would pull this into
-trees where the aux worker never touches vports.
-
-Could you check which commit you consider the root cause? Then update
-the trailer to 494565a74502, add 4d792219fe6f, or both.
-
-[ ... ]
-
-> @@ -1782,7 +1784,6 @@ void idpf_init_task(struct work_struct *work)
->  		cancel_delayed_work_sync(&adapter->serv_task);
->  		cancel_delayed_work_sync(&adapter->mbx_task);
->  	}
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. Does
-mbx_task still have the same window that this patch closes for the PTP
-aux worker?
-
-On this unwind path, mbx_task is cancelled only after the
-idpf_vport_dealloc() loop has run, and only when IDPF_HR_DRV_LOAD is set.
-idpf_vc_core_deinit() uses a similar order: idpf_deinit_task() frees all
-vports before mbx_task is cancelled.
-
-While mbx_task is still running, it can reach:
-
-mbx_task
-  libie_ctlq_xn_recv()
-    idpf_recv_event_msg()
-      idpf_handle_event_link()
-
-The only guard in idpf_handle_event_link() is IDPF_REMOVE_IN_PROG. That
-flag is not set on the init task unwind (driver load or after a reset).
-It is also not set on a function reset that goes through
-idpf_init_hard_reset()->idpf_vc_core_deinit()->idpf_deinit_task(). The
-handler then does:
-
-drivers/net/ethernet/intel/idpf/idpf_virtchnl.c:idpf_handle_event_link() {
-    ...
-	vport = idpf_vid_to_vport(adapter, le32_to_cpu(v2e->vport_id));
-	...
-	np = netdev_priv(vport->netdev);
-	...
-	vport->link_up = v2e->link_status;
-    ...
-}
-
-idpf_vid_to_vport() matches on adapter->vport_ids[], which is not cleared
-on dealloc. It returns adapter->vports[i] without holding a lock or using
-RCU.
-
-Meanwhile, idpf_vport_dealloc() frees the vport before it clears the
-slot:
-
-drivers/net/ethernet/intel/idpf/idpf_lib.c:idpf_vport_dealloc() {
-    ...
-	idpf_vport_rel(vport);    /* ends with kfree(vport) */
-
-	adapter->vports[i] = NULL;
-    ...
-}
-
-If a VIRTCHNL2_EVENT_LINK_CHANGE is handled while a vport is being freed,
-can idpf_handle_event_link() read vport->netdev and write vport->link_up
-on the freed idpf_vport?
-
-This is the same pattern the commit message describes for
-idpf_ptp_update_cached_phctime(), but through a different worker.
-idpf_mac_filter_async_handler() only NULL-checks the returned vport and
-does not appear to be affected.
-
-> -	idpf_ptp_release(adapter);
->  
->  	clear_bit(IDPF_HR_RESET_IN_PROG, adapter->flags);
->  }
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204194642.3048406-1-anthony.l.nguyen%40intel.com
+Yours,
+Linus Walleij
