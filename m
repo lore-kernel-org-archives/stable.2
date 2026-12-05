@@ -1,105 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796490556;
-	b=FWZ3yzpT4VjfTjC3qJGt54R/411p6GTiDTtTgjFgYo4WoFG3es7iZcMrt8AChvfcDBnD
-	 k+Fj4nrJrZtGt5CCyyEIGgQNUQe5F4NdH5FmYwOEGfxdZ91pIqfzT/PS+0EY8wKtjk5Q2
-	 m9FhSWZpWWvSjiEWboFo7leZ4BwHKJYGL/bfdCqEM83+uQPseKex2J47dG9+kbbef1W7N
-	 o28u05DFPcYlXQ1LY+rDoAmkFupMM/qsHHMbM5bRwW8yNzApQhNmN9CPQ+2dBVdPv0P37
-	 MS4DAB3LS105xTWqGdPs6hyb5P50GedzCFBYqUi4L79fS6dzJbpep1gzYi6y3TOCsJQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796490556;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796490837;
+	b=xzaZWf8v6r/ywAG+S1qwN7/5tU7TTPzEv+52C7FgKJzdWzNjLA/O534Xvtzkuu/c936W
+	 EhGYB3t6V7jCsj8aoE0/v2jGBQWEvOSHhkIPtt7luyaBjFunPG4AgAMXDptwlQo4gfME0
+	 FcTCZ8N40wXgSuonphbYVTHrv/sSUeON1o6jXsQg2R68VR5URjntxHd0bQm9tM3QRbln3
+	 rmBpOfE+Ajjv715ode1JFIyDmowvIDk/Np83WLs/ocCZ/2cItK5gcUiMz/xx9GGDVJi7l
+	 K+YCpfFEFUQwb22FmI5+GGoNV7eIN/ZYn7R9+H7DEjG85qBHQ8Nb6GprAuzE8yYCpBQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796490837;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2rnriBf1jWYtp29RUL3KuhlLj4+xKmOMU7e9oMMLF84=;
-	b=rgaai6z5B8YtiSy3kbx/zeISQVyNITzauJ+1SCg6CBMwp9CeGSwknSQ9n67eGiG59gJ6
-	 1/8lQqq92CZ11+0d7mJHam6Qxj7I2TxQY9kAYFMBmcmNyY4pK0UuD269fPb4WTkoM/bVh
-	 1MnuT0dloB++1VtOWWiOzx61z5lILVaFeBa30OTwVO4ZlmJjVvjGqBE49NtUuW0XOsAQG
-	 +xDKYYkd2wwjYXK4gAiQtQJcdfWoZDP0MHAJ/e/Sd+vs8iuFh0XFtUjPDr9VGiJvWFJ5v
-	 jMbuJBzLW/1eiUxPA4LO6qYNEGrWtTm15ITmTk+PmscCnv/3AMxCDdYDmIA1H/3rcPg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:MIME-Version:
+	 X-Received:Received:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=rEL1B/QLP36U+bdb3FkzjotubtwJRp8mMZ++50pZ7Bg=;
+	b=evde4K6h/FcKOt4HqibuKUoNCX6o7MdA7anDEqAH/c7PC3/HktytcCQ0fpj8PG7WQUIb
+	 jJaKtVS2W7dSQmy0SiAQfj2z7ITDrGjpKlk5pHEMAtTsQRyCkaa11pGj6bxeXEu1vPwG/
+	 0Pjc/L7DOgEebDo1TwEGpMYQZxQT/nVbt6OinJxZlsEh9GKHxzRPS8ob9oOx/wTMbqNsB
+	 JH8ykdIm1Na6V2n9ycg7dTae8xTJFDyUYsS5oCb/gCQmOtFjvGOds4GqQZM1j946VAxAn
+	 1EnZe0xY15DOoowz+x8lQGRYTfGc6c5pwPzvvNnaT5VpOuPxYcyHDcxe08vSaGxz26g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QHig2H8w;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L1JdCXUo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B267606A322
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 17:09:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B267606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE68606A31F
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 17:13:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BE68606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QHig2H8w
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-33fb4680717so670692eec.1
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 09:09:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L1JdCXUo
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso1188762f8f.2
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 09:13:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796490835; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CkUqFv4hvry97GeeUofErEoJNZLVMdvzpSD5biSq8zMQSRCRk+XdARMO1rNkHnx4B6
+         M4TIe0NdowfGL90DtwwquoOdAnEcrgVYFJTX/DhFwVPJxALwZ43i8a/TKCGPvn3/0PV4
+         MfMH++2J2MqPcdxObhAipE5ycAASjTLJNZtHKcZ5BQeP4qBffvDlvvgHujCUlXu0Eulj
+         l8BoyF/pOsOhx7Q68eY3c/FdHXw4MgzHDxEMPTsEUTehjnC3ZNdh4lVcBTWudQWd4naF
+         XhgwvGAFzYImXW1LQQUJ1Q1JV8mIwFxMgXPEr4uHmwZ3aireXUPZGZZFkRpTl7T7Dd0I
+         hVzw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=rEL1B/QLP36U+bdb3FkzjotubtwJRp8mMZ++50pZ7Bg=;
+        fh=4WislLCmTtlhRA7PlITiblpu9SDgySq0BT7w5IShqTI=;
+        b=NN+0A0Sv6Sgi5JV3lk4tjyhnXjur40cHaLeTO/k/mH4y038bjswGvVArD03wwef0wm
+         wnt6dK4TXdjWI5souxTYPGHZdTVv9YTu08c7Xe6xiUbfBxuD1k2m4ZWAi4blgd49nyGo
+         256qw+NFSfJiFsPWQDX+7EJpLRLl60iZgg0Yxnm/CzroDDRP79h2EnnexNVlio+nATLx
+         n8GUHZRZhibuBB+yCjNs/35Y6wL41IrjXk/i1im6BA1CQTlijguhWTcfmdB1InjV7z/f
+         okkUUbqp8dxfHDeAfoRA5vGobc0cOcaQBYxAV+nPIEqxfNuZRUjlPHG27f8YllFze4c8
+         M/rg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796490555; x=1797095355; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2rnriBf1jWYtp29RUL3KuhlLj4+xKmOMU7e9oMMLF84=;
-        b=QHig2H8wymXZ+pNlK8C/1S/5YDdBlARF4NfSMAhhp4ksimwfMWOe8xWZUSqK8f7MIs
-         gCRYg4xu50ohE6T8cVsv+opAAtZPzGgjOGvFWudUlZqpUwfrtNdUJwr9Z7vtfC/CmxfU
-         iRxpJZPPGzeOeFM/nzRn9AfAmQlnJxqs8pXXE8yNqy19ZJ4n6syl21JytzJwFDfScoOa
-         F7BDe0cqK8r9HEa5vTvwXS84jf5zkWQeLFgNah17bOc6qGiG20BBT5SyS/wwbnMr/Ih+
-         fzCJJQFpCr1YKHx+B1AMx+LItw7ZHhspuggwXxoqXgwiqt87YknxY31hYSKyamSIw2fi
-         HIyA==
+        d=gmail.com; s=20260707; t=1796490835; x=1797095635; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rEL1B/QLP36U+bdb3FkzjotubtwJRp8mMZ++50pZ7Bg=;
+        b=L1JdCXUoaVvzVvSxoF8Log7F+hNv/17oP2cJ8kMVdd0Df8kcyBue6Bn5T0PLAU/U5E
+         5g7muhkGz729rbm1yimyhFFM2mRMq1EM31ShHuzhPzGUbtOG7SizZvjPor9+J/I8uj7Y
+         WZJIATVLNRmMG0sIpKTeyIPTPgrOXfbwc+LJ1Yk2U7SGyF06032haa83T/Xc8ncbdnyF
+         o4MkjyVlkpxKPjpGa7UEdWw8GGf9MrNecGMpFeLXg4RK5R2jT6c1SD0OLvzbIJ4wWx38
+         HA/WDmhfmXZawCnI960Zy3jo//h5Qs9EZsD95AuOcm1vuEqCkCtUliCdhZ/pa7r3ioz0
+         Xk6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796490555; x=1797095355;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2rnriBf1jWYtp29RUL3KuhlLj4+xKmOMU7e9oMMLF84=;
-        b=ezf6WrN1DlFiecltWvLwDiYy8cULwV/5rbEmSfOLdL+QMPnmCu9xmA1Wdabkt2WfHK
-         kcDou+c39wUb81ipEKZ500GbYrk1fyZSCE2SUqit3Iu3QzD0OJyrXUtm4y1/DqgnjRu3
-         CWL8o4v2lQdzjAGNN9xYKiPKoO6OLGKL0TTsB5Et4grKTd1GqVQ1Pt/IZ0Xm/c/tbrm4
-         kL1lBJIcGnK1Patg6W5aHyCExbKYyLf8yUY0OFy33/sCQo1C4WeMUtLLXz6BAKD8D7cH
-         dMsA3bVCgtF4hi6YBc9GarTm39MKJnunbz0PALBcutvoyAX+kznmhKIwqQUQXlz4EaGy
-         ncrw==
-X-Forwarded-Encrypted: i=1; AL+hErF1w6Y1EC71MADC4/m/wLyuCQFnc063Iw+WRyuVDXwtH9fQK5GOTpl2w6RDaAvdsNYcLblttho=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFb4cUVDLl8WmSNK7MiUYim9QKVqdMZUJOxPfRY1aKKfva4EBgA
-	2I1VOQCnmmN8Vq6jW1cPEUOEa31OTaUxRF3syH5WRf5lIgQt1GON/S0b
-X-Gm-Gg: AZFdTZf5OSNMRv4osPhT0MNDw9Lff5nUQR5WAvav6K/iC+osqdM+c0pDn1mp/G4Ya6R
-	yZB0XdUMFIdxerz42QTpPlRs/HwkC6IR9MWvaAdkdYA0zqFo75ciWFeED4Mha4ALVZ9g2fuUpG1
-	9zXxEYa8CXvz5J7HbcYba9iNxO7M0M8R9NIk9yJg/BjoocRF9gB9gu63kcms2yvoX40WzVG6M6U
-	R1mM5lX1udME5S0rF1ll5I9qy0czxBMDdIAu75dm34mFBoopmh7vD0Y7hngz1F1DgC5xqk82ELB
-	5iL7xao27PxpiRywRkgJc1GSHrO4JartPOJdxGvffOlaFwUYwlc7xz2bHSfnL+OafyXg54qE0UL
-	xmzX5avwf6nueeT473vE7yQxdGYC0/BttHKQhB63CyY4WXLmBQksei4no3tz6ap0aGjNy/P4bd/
-	3gzIp/3CL6mcAFvLYZh3RHNTnXLHOiTfvrbpqMwSePU5WgoTWq1QCei/2uRkIOs55453KehqSoI
-	u55wmpYDPWlQi+PLk1c/Vb33kH+9H5TOzyMFkqA1IW0LHNgJo19PsTdr/98G/2vWYRB7jNR/YIb
-	l3EIsjThTb8aL7CWs3Z0AoemhEsBro5eGfmuk//bDaWRoBV1pYhgxFbzY4mmXNOwSMIAhrY4ZYS
-	cow==
-X-Received: by 2002:a05:693c:8206:b0:382:8358:9e03 with SMTP id 5a478bee46e88-38752127cacmr6163533eec.17.1796490555151;
-        Sat, 05 Dec 2026 09:09:15 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm29414768eec.7.2026.12.05.09.09.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 09:09:14 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>
-Cc: linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Markus Metzger <markus.t.metzger@intel.com>,
-	co+a3fa2401636b2e85@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH perf/core] perf: Save callchain->nr in perf_sample_data
-Date: Sat,  5 Dec 2026 09:09:04 -0800
-Message-ID: <20261205170903.4178905-2-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1796490835; x=1797095635;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rEL1B/QLP36U+bdb3FkzjotubtwJRp8mMZ++50pZ7Bg=;
+        b=Ip5bsVRA8A2MopjlcQtDQzWPGJoXp7YJOzXExlEK47tyXXRe9vUcC8C8FqtlKtarlS
+         gesJyabPwltTrYQ8tjkRErt+9C8xp8JWVXNTvFnTyTWbv5wmWnYD7PV4nW/lrPH8iPcl
+         lhiN/UytW30n8cJnhv3RBDR9K12pJRkLiIqKxtScv5WhYBKnhGChTDpeN0GyQ5gGvCRi
+         LhcHYuZs10qY+HUPmlZL9BelKqaFJDKYLKWiWZo+Yt3RulDZ+5QsXyZQYjKUk9k1+Ytq
+         Zb6RPVD1BmJq4eZbxyKSZuvXGXqViHJhtkzR8opYOJO8w14+j+Xbx1N2THlDTSTOekoS
+         oD5A==
+X-Forwarded-Encrypted: i=1; AL+hErHJk+7K8yoJs31f+Gk2CNEvgEGQnd9ojS6CgpUu6ma/QTTSkS4ekLresIk0Wv2UckC2Fonm7ow=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkMh5/0T/jz2hEkp/RkghZ9eHJMCB1Gq6QAKoNWGtGXujlPI29
+	ky4hGbZ5enB/bBapf84liYI295R2rRR+KfA1uxureQ9mwyZPKsmjdUgDkk4bzrcV4ab9+Pzs2DL
+	R9+lxuKcgkyZUaRgPsGtXgq98W6sTCIM=
+X-Gm-Gg: AZFdTZfxdES7AW5glx4lNAYIt6DM4++bCXQrIjAvuBFhh4gufizx7ZeRDlm+o/HHn+n
+	y8e66l8arYiDLhejBMw0m0vjSjjYD26Et+Q92HJAPj+lEueAgGTVQTir19Y8jA0wjXyFiAOZTyT
+	7L7XBjzjvrUErIZlYcH9M1A6PA/JVCHnnZEhcJl6dWpckaC0IR1XHACfwpQip0J3OcE+OwJRAcH
+	E52zbxqA/uiu6yN5XhPQu9a84FHaFlTGpfHKeeQoc8IouJcB+YQrSO1k5HclhIWG0TSFLDYD571
+	rvmWxKBYX+uCjEvprTHVEmfnWDUO3yCaIEO9DG8McGZ0qEuPj2AfYJvH6o0JIMtTEBXCBrwG8n9
+	9JW9KU6rSLWUGmohNdSYuo+ESPUlJ78Cn1mGzeMqYa4J8NDqtOR9DcuLMTGa72Ibf2JL6UUtZTR
+	mi6WDFF5U93jpW0+ssVZ0RE7imHKobzzYmatICwsnOBSZ8VVVGZa9OngJu8kD9KOa1JXN9uv9O6
+	cG4+AK8vuBZI1ClG+nQMrR+Gpai0tlOy6FoiVKjCxL+fX04j3w=
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,95 +100,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6000:24c9:b0:4bf:2f54:8389 with SMTP id
+ ffacd0b85a97d-4d1e8dbcdf6mr13504786f8f.9.1796490835383; Sat, 05 Dec 2026
+ 09:13:55 -0800 (PST)
+Received: from 138594053405 named unknown by gmailapi.google.com with
+ HTTPREST; Sat, 5 Dec 2026 12:13:54 -0500
+From: yealux <azaalijani06@gmail.com>
+Date: Sat, 5 Dec 2026 12:13:54 -0500
+X-Gm-Features: Aa3M54q9yLVOrgRqrx4vE8O8R7YH_BYzxf55JK5sj_v2m-43Cmron-e8Wev5ZLI
+Message-ID: <CAMr8Ngr05M4bD_PbgLRYBNAkS2VAK8uYv7J3VBXj+BEdyS99fw@mail.gmail.com>
+Subject: [PATCH] net/sched: em_meta: reject out-of-range INT shift values
+To: jhs@mojatatu.com, jiri@resnulli.us
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	stable@vger.kernel.org, syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-get_perf_callchain() releases the per-CPU recursion slot via
-put_callchain_entry() before returning, so a same-context callchain taker
-(e.g. a kprobe or BPF tracing program) on the same CPU can reuse the
-entry and overwrite entry->nr.
+The meta ematch stores the shift values from the userspace-supplied
+header without any validation. When a packet is classified,
+meta_int_apply_extras() shifts an unsigned long by that value, so a
+shift of 64 or more is undefined behaviour and triggers a UBSAN
+shift-out-of-bounds splat.
 
-perf_sample_save_callchain() folds data->callchain->nr into data->dyn_size
-for ring-buffer reservation and discards the count, while
-perf_output_sample() re-reads data->callchain->nr without READ_ONCE() to
-size __output_copy(). A rewrite between the two reads either writes past
-header->size into neighboring ring-buffer records or under-writes and
-corrupts record framing. For example, with a kprobe perf event on
-perf_output_copy() taking a callchain in the same hardirq context:
+Reject such configurations in em_meta_change(): if either value is
+of INT type and its shift is >= BITS_PER_LONG, fail with -EINVAL so
+the invalid filter is never created. Reproduced with the syzbot C
+reproducer: UBSAN splat before this change, clean run after.
 
-  header->size = 48 bytes (reserved nr = 2)
-  copied       = 120 bytes (copied nr = 11, +72 bytes past header->size)
-
-Read data->callchain->nr once with READ_ONCE() in
-perf_sample_save_callchain(), store it in data->callchain_nr (which fits
-in existing trailing padding of struct perf_sample_data), and use that
-cached count in perf_output_sample() to emit nr and copy
-data->callchain->ip.
-
-Fixes: 5622f295b53f ("x86, perf_counter, bts: Optimize BTS overflow handling")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
 Cc: stable@vger.kernel.org
-Reported-by: <co+a3fa2401636b2e85@bugs.sh>
-Assisted-by: LLM
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Signed-off-by: yealux <azaalijani06@gmail.com>
 ---
- include/linux/perf_event.h | 8 +++++---
- kernel/events/core.c       | 9 +++++----
- 2 files changed, 10 insertions(+), 7 deletions(-)
+ net/sched/em_meta.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index b52348eca6ef..db9a8fa947cd 100644
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -1330,6 +1330,7 @@ struct perf_sample_data {
- 	 */
- 	u64				ip;
- 	struct perf_callchain_entry	*callchain;
-+	u64				callchain_nr;
- 	struct perf_raw_record		*raw;
- 	struct perf_branch_stack	*br_stack;
- 	u64				*br_stack_cntr;
-@@ -1376,7 +1377,7 @@ static inline void perf_sample_save_callchain(struct perf_sample_data *data,
- 					      struct perf_event *event,
- 					      struct pt_regs *regs)
- {
--	int size = 1;
-+	u64 nr;
- 
- 	if (!(event->attr.sample_type & PERF_SAMPLE_CALLCHAIN))
- 		return;
-@@ -1384,9 +1385,10 @@ static inline void perf_sample_save_callchain(struct perf_sample_data *data,
- 		return;
- 
- 	data->callchain = perf_callchain(event, regs);
--	size += data->callchain->nr;
-+	nr = READ_ONCE(data->callchain->nr);
-+	data->callchain_nr = nr;
- 
--	data->dyn_size += size * sizeof(u64);
-+	data->dyn_size += (1 + nr) * sizeof(u64);
- 	data->sample_flags |= PERF_SAMPLE_CALLCHAIN;
- }
- 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 4ab3919ac78e..f2e8d1e60720 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -8451,11 +8451,12 @@ void perf_output_sample(struct perf_output_handle *handle,
- 		perf_output_read(handle, event);
- 
- 	if (sample_type & PERF_SAMPLE_CALLCHAIN) {
--		int size = 1;
-+		u64 nr = data->callchain_nr;
- 
--		size += data->callchain->nr;
--		size *= sizeof(u64);
--		__output_copy(handle, data->callchain, size);
-+		__output_copy(handle, &nr, sizeof(nr));
-+		if (nr)
-+			__output_copy(handle, data->callchain->ip,
-+				      nr * sizeof(u64));
- 	}
- 
- 	if (sample_type & PERF_SAMPLE_RAW) {
+diff --git a/net/sched/em_meta.c b/net/sched/em_meta.c
+index 48bdd77df..608b78c9a 100644
+--- a/net/sched/em_meta.c
++++ b/net/sched/em_meta.c
+@@ -936,6 +936,11 @@ static int em_meta_change(struct net *net, void
+*data, int len,
+ 	memcpy(&meta->lvalue.hdr, &hdr->left, sizeof(hdr->left));
+ 	memcpy(&meta->rvalue.hdr, &hdr->right, sizeof(hdr->right));
+
++	if (meta_type(&meta->lvalue) == TCF_META_TYPE_INT &&
++	    (meta->lvalue.hdr.shift >= BITS_PER_LONG ||
++	     meta->rvalue.hdr.shift >= BITS_PER_LONG))
++		goto errout;
++
+ 	if (!meta_is_supported(&meta->lvalue) ||
+ 	    !meta_is_supported(&meta->rvalue)) {
+ 		err = -EOPNOTSUPP;
 -- 
-2.56.1
-
+2.56.0
