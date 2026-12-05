@@ -1,49 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.87.244.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796500605;
-	b=V4ojMVFUtg0uCvUSQZyrzz0GMdxWUEnneb+FwSzbimW15w4dXB4BRdoyffteJfk0pR8P
-	 TN/XlPn2mA2oqIWM2Kx1zWDUhKmUQSCPtxwmilUXKNzO0wOxly3ZkolwJlU8Q3RK5g7KA
-	 I9dU5xw02vyGRbYdvGGtM10GO5Cq/5tFIPzw4BY2ejNzrQt7Z0l+W/u5FE6PeAblabu1p
-	 ZKCyk8bCDqIHDue8PJuapUA/5TdNJlTs3bME/OO9QVxGbMtY6eDmpTihEcSzYM/bKdMJx
-	 /2cF4xnIzbAQQcUAS+JYrsqz83CZgWmx3fNNqpPvsDNNp83UJgdibTDd3m+uLhd4j4w==
+	t=1796500863;
+	b=POc2YgpB4mLeVmMdjS3FN6t1QLyVMV1cYDpqDtjsb740HMMghly//4nXq99XT7gCtsJB
+	 hfykjcmQT66PjaDESYvb/g9RSXSyyg3uVhC5kzLz9IKkCR8/W6Tuelb82rCmdDs3IuN+v
+	 S01BzMuXPuINvbxUC9rhxpW/2pd/1j7k0PqJ7FINEbeoGOYpTE4x1JDjtV17aRnivxay/
+	 NAT1As6oT6SmNEjBZQTeuwD7xbQccN0CgncLmkCMU0C97fbYP6mJuw+lMugJHtyKp9SsX
+	 lmsyPz4zd3ZCxtxsVaV51fWtiNu25BkZOuj9FSPuvN9vgoltdhr4uw4vjKSCdeTMghw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796500605;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Z8n1F/ZlCDzXwRVJ/9mL8Jk/s0Idxg0N4gnCXO4/lI0=;
-	b=YTM72vIdJ//TztdEIebgNFAKUCHD3mdF5jjjcPUoAlunWALkEvGb7ZY+A7e8U+ngEgr6
-	 uf+z7/3j2TcVINoTVwf9NPol00DvlrxzO37NVUHTy2//Ci0poqOMnDNZITL30G5NJu1Rb
-	 mDg4r5+TOnbZLdWlu5it0GBLc1FLUaadUXbNcgt80vGUQjVlkMxTOE7C8z8DgZavUQbPO
-	 I3uRYL9IImeCXr/uVRYge+A96eOF7qwrScjJBTGn/ntygGm2J44b9Uf4THTi/2Ch9HGax
-	 fQwduk2wfo+83VATDxlROYXvxYsRutuNRaYN+40C5oJF3lGhpgIMEy3p2cU2jzrczRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796500863;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=xsIGqUDr0iY2YsaNMjG1+a30GvjfOqAq4sdZrprTvzY=;
+	b=ZFIGKbtBq+MNlG6tNAtpF3G/Kfxo+QSr0A8VWfoVQOrUYLG852MTO+gPvTaphXRpbGvQ
+	 rXacJsHsBqS7TXYJPz0+PINZvKXDrrXwwm9v81pufkoMX38tnWmI4GxY1h4ct7sgN1Ykg
+	 6qqXTHNXI4s3wdYPkU0UNmN1QnEtbwhW6lrf/gHWVFWkybzlNqS5httNlJFDCsfQDNIXs
+	 btgYkXaN3utpTPuPDETIDoRJ5e16b8LXb6Ce3ImPUobtzFyNoynuAGoEjFQhfpKp9Hdd9
+	 sHloBbJ3Rz2vvAhgJj2L3+8y5Qscp6Xk5DNyiWNnl3Y7NVvFoVRlpno2LVHs7yM8/VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=arvanta.net;
-	spf=pass smtp.mailfrom=arvanta.net;
-	arc=none smtp.remote-ip=93.87.244.166
-Received: from fx.arvanta.net (93-87-244-166.static.isp.telekom.rs [93.87.244.166])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B0678606A32F;
-	Sat,  5 Dec 2026 19:56:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0678606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=arvanta.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arvanta.net
-Received: from air (m1pro.arvanta.net [10.5.1.11])
-	by fx.arvanta.net (Postfix) with SMTP id 60FC541E;
-	Sat, 05 Dec 2026 20:56:37 +0100 (CET)
-Date: Sat, 5 Dec 2026 20:56:37 +0100
-From: Milan =?utf-8?Q?P=2E_Stani=C4=87?= <mps@arvanta.net>
-To: Natanael Copa <ncopa@alpinelinux.org>
-Cc: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>, Nishanth Menon <nm@ti.com>,
-	Stephen Boyd <sboyd@kernel.org>, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Yixun Lan <dlan@kernel.org>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Shuwei Wu <shuwei.wu@mailbox.org>,
-	Aurelien Jarno <aurelien@aurel32.net>, spacemit@lists.linux.dev,
-	linux-riscv@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH] cpufreq: dt: Set the initial OPP to apply its voltage
- constraints
-Message-ID: <20261205195637.GA35858@air>
-References: <20261111130430.10359-1-ncopa@alpinelinux.org>
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Ceg9x+Q4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="lHK/TQYz";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 198A2606A31F;
+	Sat,  5 Dec 2026 20:01:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 198A2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Ceg9x+Q4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=lHK/TQYz
+Date: Sat, 05 Dec 2026 20:00:57 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796500860;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xsIGqUDr0iY2YsaNMjG1+a30GvjfOqAq4sdZrprTvzY=;
+	b=Ceg9x+Q41ni7sGjDnNRAnP7qApP5MJdXQe0nqf6il2muVVEvDpZ/QA7+IjUz2a4O811kkz
+	KQQokOZdeVaBSTPT95sNMinH+qVa6RHCZreusU8J8UA4st3PTPJe0WhyOG4/8mEQmcHtOh
+	z50K6VxRD8k3j6BmzW6uqU43B+tjQjUOUNMwzBO7/4uWeqC5iQmQ+lEkKAIYhKd0QwtTaf
+	Pe6Oqrtliefg06sB8kyZgulBLJRvU86pNaxF6Ipae1jl4lTTI/9LfTbJY6iA/zCvUsLqUE
+	mKPoIRmyyxoo+E+55Cyj/L+Cx2wILx5Atrw0D8W0yKbpStdyhL1vIQIzYqHEEQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796500860;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xsIGqUDr0iY2YsaNMjG1+a30GvjfOqAq4sdZrprTvzY=;
+	b=lHK/TQYz+5HORvhkuCLnaMvIZwaq+wDfDUPxbIKZk0MdZoNv62sooqrFEL+lPX8smf1zqw
+	ZD3KF3yVYM9l6kDA==
+From: "tip-bot2 for Shawn Shao" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: core/rseq] rseq: Clear stale yield state on slice grant
+Cc: Shawn Shao <shawnq1@163.com>, Thomas Gleixner <tglx@kernel.org>,
+ stable@vger.kernel.org, x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261205033944.2871328-1-shawnq1@163.com>
+References: <20261205033944.2871328-1-shawnq1@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,110 +77,96 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261111130430.10359-1-ncopa@alpinelinux.org>
+Message-ID: <179650085779.2286038.6112818634188473947.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+The following commit has been merged into the core/rseq branch of tip:
 
-[ sorry for late answer]
+Commit-ID:     6602eb187c8c083a170b89dab9e7abe509d598bf
+Gitweb:        https://git.kernel.org/tip/6602eb187c8c083a170b89dab9e7abe509d=
+598bf
+Author:        Shawn Shao <shawnq1@163.com>
+AuthorDate:    Sat, 05 Dec 2026 03:39:44=20
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Sat, 05 Dec 2026 20:57:41 +01:00
 
-On Wed, 2026-11-11 at 14:04, Natanael Copa wrote:
-> The cpufreq core skips requests for the current frequency, so a policy
-> has no voltage constraint on its supply until its first frequency
-> change. Another policy sharing the supply can then lower the voltage
-> too far.
-> 
-> On the SpacemiT K1, both clusters share one supply and boot at 1.6 GHz.
-> When policy0 scales down, the supply drops to 0.95 V while policy4
-> still runs at 1.6 GHz, causing random crashes during boot.
-> 
-> Set the OPP for the current clock rate of all CPUs before registering
-> the driver.
+rseq: Clear stale yield state on slice grant
 
-I tried to reproduce crash on banana pi F3 and spacemit musebook (K1 SoC
-both) with kernel 7.3 and 7.4-rc series without this patch but in all my
-tests clock works fine with different schedulers.
+rseq_syscall_enter_work() sets the yield result of a rseq_slice_yield()
+syscall before ptrace or seccomp decides whether to dispatch the
+syscall. If entry processing aborts the call or changes the syscall number,
+the syscall body does not consume the result.
 
-I'm using mainline opensbi on these machines and not vendor (spacemit)
-one. Maybe because this all works fine in my tests.
+Due to the stale result a subsequent rseq_slice_yield() will return
+'yielded =3D=3D true' unconditionally. That's wrong as the subsequent
+rseq_slice_yield() invocation is related to a subsequent time slice
+request.
 
--- 
-Kind regards
+There is no point to handle this situation in the entry code after
+rseq_syscall_enter_work() because the aborted syscall leaves the critical
+section scope.
 
-> Fixes: 3b9c34556fc1 ("riscv: dts: spacemit: Add cpu scaling for K1 SoC")
-> Cc: stable@vger.kernel.org
-> Assisted-by: Claude:claude-opus-5-5
-> Assisted-by: Claude:claude-fable-5-2
-> Signed-off-by: Natanael Copa <ncopa@alpinelinux.org>
-> ---
-> Reproducer, booted with cpufreq.default_governor=performance:
-> 
->   # echo 614400 > /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
-> 
-> buck1 drops to 950000 uV while policy4 is still at 1600000 kHz, which
-> crashed my board within seconds.
-> 
-> Tested on a Banana Pi BPI-F3 with v7.3.3 and v7.4-rc2. Without the
-> patch, v7.3.3 crashed on every boot with schedutil (three). With the
-> patch, the reproducer keeps buck1 at 1050000 uV, and five boots with
-> schedutil were clean on each kernel. Not tested on other SoCs.
-> 
-> Other OPP users that never set their current OPP have the same gap. If
-> you would rather fix this in the OPP core, I can rework it.
-> 
-> Found and fixed with the help of an AI assistant (Claude). I reviewed
-> and tested the result.
-> 
->  drivers/cpufreq/cpufreq-dt.c | 26 ++++++++++++++++++++++++++
->  1 file changed, 26 insertions(+)
-> 
-> diff --git a/drivers/cpufreq/cpufreq-dt.c b/drivers/cpufreq/cpufreq-dt.c
-> index eb15650f99bf..2646dda10aac 100644
-> --- a/drivers/cpufreq/cpufreq-dt.c
-> +++ b/drivers/cpufreq/cpufreq-dt.c
-> @@ -153,6 +153,30 @@ static struct cpufreq_driver dt_cpufreq_driver = {
->  	.suspend = cpufreq_generic_suspend,
->  };
->  
-> +/*
-> + * Set the OPP for the current clock rate, so that its voltage constraints
-> + * apply before any policy can change frequency. Otherwise another policy
-> + * sharing the supply could lower the voltage below what this one needs.
-> + */
-> +static void dt_cpufreq_set_initial_opp(struct device *cpu_dev)
-> +{
-> +	struct clk *clk = clk_get(cpu_dev, NULL);
-> +	unsigned long rate;
-> +	int ret;
-> +
-> +	if (IS_ERR(clk))
-> +		return;
-> +
-> +	rate = clk_get_rate(clk);
-> +	clk_put(clk);
-> +	if (!rate)
-> +		return;
-> +
-> +	ret = dev_pm_opp_set_rate(cpu_dev, rate);
-> +	if (ret)
-> +		dev_warn(cpu_dev, "failed to set initial OPP: %d\n", ret);
-> +}
-> +
->  static int dt_cpufreq_early_init(struct device *dev, int cpu)
->  {
->  	struct private_data *priv;
-> @@ -251,6 +275,8 @@ static int dt_cpufreq_early_init(struct device *dev, int cpu)
->  		goto out;
->  	}
->  
-> +	dt_cpufreq_set_initial_opp(cpu_dev);
-> +
->  	list_add(&priv->node, &priv_list);
->  	return 0;
->  
-> 
-> base-commit: 067c5c24cef23d913b67eaaf71ae67e7169a6620
-> -- 
-> 2.56.1
-> 
+Fix this by clearing a potentially stale result when the next time slice is
+granted.
+
+Also clarify the undocumented validity of the rseq_slice_yield() return
+value:
+
+  The return value is only valid when rseq_slice_yield() follows a grant
+  observed by user space at the end of the corresponding critical
+  section. Any invocation outside of that condition and scope returns a
+  undefined value.
+
+[ tglx: Massage change log ]
+
+Fixes: dd0a04606937 ("rseq: Implement syscall entry work for time slice exten=
+sions")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Cc: stable@vger.kernel.org
+Link: https://gist.github.com/shaos26/525e502547c0fd673e93067aed7f6d88
+Link: https://patch.msgid.link/20261205033944.2871328-1-shawnq1@163.com
+---
+ Documentation/userspace-api/rseq.rst | 6 ++++++
+ include/linux/rseq_entry.h           | 2 ++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/Documentation/userspace-api/rseq.rst b/Documentation/userspace-a=
+pi/rseq.rst
+index 8549a6c..42b6e3a 100644
+--- a/Documentation/userspace-api/rseq.rst
++++ b/Documentation/userspace-api/rseq.rst
+@@ -191,6 +191,12 @@ leaving the critical section to relinquish the CPU. The =
+kernel enforces
+ this by arming a timer to prevent misbehaving userspace from abusing this
+ mechanism.
+=20
++The return value from ``rseq_slice_yield(2)`` is only valid when the
++syscall follows userspace observing the granted bit set at the end of the
++corresponding critical section. A call outside this sequence is invalid;
++its return value is undefined and must not be used to determine the result
++of an earlier or unrelated time slice extension request.
++
+ If both the request bit and the granted bit are false when leaving the
+ critical section, then this indicates that a grant was revoked and no
+ further action is required by userspace.
+diff --git a/include/linux/rseq_entry.h b/include/linux/rseq_entry.h
+index 31ce349..7806fd8 100644
+--- a/include/linux/rseq_entry.h
++++ b/include/linux/rseq_entry.h
+@@ -174,6 +174,8 @@ static __always_inline bool __rseq_grant_slice_extension(=
+bool work_pending)
+ 	rseq_stat_inc(rseq_stats.s_granted);
+=20
+ 	curr->rseq.slice.state.granted =3D true;
++	/* Clear stale state left by an aborted rseq_slice_yield() syscall. */
++	curr->rseq.slice.yielded =3D false;
+ 	/* Store expiry time for arming the timer on the way out */
+ 	curr->rseq.slice.expires =3D data_race(rseq_slice_ext_nsecs) + ktime_get_mo=
+no_fast_ns();
+ 	/*
