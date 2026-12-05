@@ -1,53 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796510785;
-	b=fHe197kqqj4V9YWDe8uXbmlovI7ouGJWrNNxQ1dGwC7V4+E6wx+0CjSzF6Wi7DRETuwC
-	 wnzf9A/Lk9LxgfJr3yqwig9QuTj/9JpFuGw2WVPvmohzvS1ewUIQg0ZbmxUab8tNrbqT1
-	 hZC8iADSrmhMTN53ezItwyAedGEWONi6PMUK9Y9Wi1nl3Qz1l9uE9orfOi+u5+F9NxLGy
-	 7MM4OH3loCzYkkBoc+YT4vTs0CG5P/Bq7mxTfxKjg1LCwqos1gwumV0QgamPIZXIPaE8D
-	 VRWTutZdl+d1I37MaZiRQaau3sXUoRG87qEotIOrUjjCvLIAGMIuLB8eBEoGu95N/MQ==
+	t=1796511184;
+	b=Vw3ZyINN2rqmD1ojUH691ihgPvBP+spjslMYAf+HXIj8YRfwh2IiGCgDetSr1Yqb2KSI
+	 z89QMDJxzWFEnJCOWKUa3H0Y2q7gt8AyCwqZw1wnM90gCQ7JrZo1VkpiSNRnUPhdQD63Z
+	 AoXwC/RiXdiwVjhQZLirfjTYs99wyl4lNVSBdXr4HO3JIddfsGplnQJXfjUX5Q2Vz4jSV
+	 ncSWctLOV5cgbA5UBRbeFlIReaSHJ/ajqFKFWZYi/h5HbrXtXtPQhaRX94VeZx936b2pA
+	 WdJAIAx8MUqQFULa+bBy34i9W4peTZbDeic0JrEfmjRm4tlwPZGkfUpX9lY+2u+fE6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796510785;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ym/qWJYU2IWoicpzjkDSGVKmuf1Smyw+lcieoAtGs90=;
-	b=uyomVIyQW25T+4xTt5Q0ordvpsllFaDU/s7k18I+KKxfD1UgYD1kyjR0viwfVzgHWPxY
-	 cGgcjW8Mb5EjVt2KpkH/xphRCYp7wgoqKsyvhs+d2fzIzceCCd+rYlVXJ+k7rRGl196/C
-	 sJC5jQYHxzZYWvnvqbn2yf5dBhdYJrLSo745cz4ZBj+owdeh0hE5pxLIZ46XgA2LQd6Xw
-	 eSj8JryiPSzaGjntTR5qU6054Fyb6IIsrNmgv7jtLV8Jex9C8ISc3brQortMwp3cpZnkX
-	 656ZrM94WjcpLRolYOwqtAZ23D1NXnMbUX/s1JUbZ4qCc7rqOXVrblbw2OyaQ5n58hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796511184;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:To:From:Subject:References:
+	 In-Reply-To;
+	bh=+xouL1DmrAkxmpmYXso6qdpzM1FTAkUlCxaQHfard5M=;
+	b=0WKe1pCXAA6fGvqKRmaZN9UbJ5Zxo0kS58XTo+Gh70Dpa3ZrCjNBK2yVWjq7CeNzVR33
+	 M8yGfV2SaKN8kGsj3vSkqIOzuIpdQ6n1YTtN7aXecvD7SViTjnSm3K8ZUapFFGkoDNRzq
+	 NmELKZlRSlqDcCVavRdiYDzy43qezEjdGFqhxcyUy2QDnbNwe8dl4/AM8gbCerqNBCebp
+	 JGEuyFB2TjA7dx6ZXdPtOeEal+DfZnUYNh1qgROaAXP3cmhjO2Cnr8lmtyP13P2fFXT3i
+	 ht/7WkaPKknvKNzFOLDSvezUeK9lANEb81L6NK9ca8GlAix95kJ741IXSuKSHDNJ5xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ejo53vQP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5+wPevt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D92A9606A31F;
-	Sat,  5 Dec 2026 22:46:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E82A0606A31F
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 22:53:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ejo53vQP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77B131F0092B;
-	Sat,  5 Dec 2026 22:46:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5+wPevt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78C2F1F0092B;
+	Sat,  5 Dec 2026 22:53:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796510785;
-	bh=Ym/qWJYU2IWoicpzjkDSGVKmuf1Smyw+lcieoAtGs90=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=Ejo53vQP2zMRVtf4bLBs1G6BaKwWxhzrSgrx0MrXc2NuNmncwPnXRac8upGNhVhS8
-	 jMJ6ibMlCvodQ7vLxfke9OhvGHBIYNqQfWEZvJJ+V6O/lHHDq4Cx/ujqgTCiSEuzML
-	 k31Ylb39xm/ReARH2cA/p5u25FLlAdz9XAtGdVU7d5RypJ6utu2cVUFfqp0qKSriBY
-	 ZcA+Z1d3xj2Q0jKn8xYd40hpSWVYZmhwYO8tjed/39njMBAUC9Vu5qHWs+waypEXAj
-	 RZCD6TfKzXfzA8Dtbjs9UjpwAOdj9W5vGK4XfOvZSEuTPhZZWPhQM4KiO6GmAjQXlA
-	 vrO9D6H+b6esg==
-Date: Sat, 5 Dec 2026 16:46:24 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Anthony Pighin <anthony.pighin@nokia.com>,
-	Hans Zhang <18255117159@163.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] PCI: Don't read config space of disconnected devices in
- ext cap search
-Message-ID: <20261205224624.GA1135745@bhelgaas>
+	s=k20260515; t=1796511183;
+	bh=+xouL1DmrAkxmpmYXso6qdpzM1FTAkUlCxaQHfard5M=;
+	h=Date:Cc:To:From:Subject:References:In-Reply-To;
+	b=m5+wPevtx0u+B96VcBrOu8b6muuYSRGY9oakF2cBVBLsgbW1nsW8V7zBQ3tXoiCWQ
+	 purxrcU0VXlrXQL+ZRqk8H3Yrhgsru66NY1yiQdrmIlENFmXrBxvYa9iie/bYUFQKS
+	 T6BHyXxwMqFBC39EdgWLcLIUxjDJ+wWIyyfUPqoJMuWXjXuPH/943BdDpkmfpfDaBX
+	 j6cE6wF9yql/kc/oKjUePwVUxFhGPHHdYm4RAY6ntBReM0ASmcNuvx8UOLeVqUbfN2
+	 ymEhrSkrCNR9iaAkstfByKYhTOXdTr3AFHm/duXQHWHVi9SDa1x2Iy4y3qE1TkAzm5
+	 dXWJaDmlJchCw==
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,59 +48,74 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261019165159.1268120-1-anthony.pighin@nokia.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 05 Dec 2026 23:53:00 +0100
+Message-Id: <DND62B27W9NO.1M2Q9ZJY393GP@kernel.org>
+Cc: <nouveau@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ "Lyude Paul" <lyude@redhat.com>, <stable@vger.kernel.org>
+To: =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v2] drm/nouveau/fifo/gf100-: reset the faulting engine
+ even if it switched channels
+References: <20261127113005.981725-1-frederic.mahe@cirad.fr>
+In-Reply-To: <20261127113005.981725-1-frederic.mahe@cirad.fr>
 
-[cc->to: Hans]
+On Fri Nov 27, 2026 at 12:30 PM CET, Fr=C3=A9d=C3=A9ric Mah=C3=A9 wrote:
+> When an engine reports an MMU fault, recovery flags the faulting
+> channel group and nvkm_runl_rc() resets only the engines whose current
+> context (cxid) belongs to a flagged group.  On Fermi the fault can be
+> reported after GR has started switching to another channel: the engine
+> status then reads e.g. 0x01140003 (not busy, chid 3) while channel 4
+> faulted, so GR is not reset, stays stalled on the fault, and the
+> runlist update never completes:
+>
+>   fifo: fault 01 [WRITE] at 0 engine 00 [PGRAPH] client 0f [GPC0/PROP] re=
+ason 02 [PAGE_NOT_PRESENT] on channel 4
+>   object-namespac[1768]: channel 4 killed!
+>   fifo:000000:00[      gr]: 01140003: busy 0 save 1 unk0 0 unk1 0 chid 3
+>   fifo:000000:00[      gr]: cxid not valid
+>   WARNING: drivers/gpu/drm/nouveau/nvkm/engine/fifo/nv50.c:228 at nv50_ru=
+nl_wait+0xe8/0x100 [nouveau]
+>   fifo: SCHED_ERROR 0d []
+>   WARNING: drivers/gpu/drm/nouveau/nvkm/engine/fifo/runl.c:251 at nvkm_ru=
+nl_preempt_wait+0xf7/0x110 [nouveau]
+>
+> After that no channel makes progress: the whole GPU is dead until a
+> reboot, and processes using it hang in D state.
+>
+> Record in the channel group which engines reported a fault for it.  The
+> recovery pass that takes the group from pending to running collects
+> that mask, and resets those engines regardless of what their status
+> says.  Resetting GR may discard the context being switched in, but that
+> is far better than losing the GPU.
 
-On Mon, Oct 19, 2026 at 12:51:59PM -0400, Anthony Pighin wrote:
-> Commit 4d909bf1a53e ("PCI: Refactor extended capability search into
-> PCI_FIND_NEXT_EXT_CAP()") moved the extended capability search from the
-> device config accessor to the bus config accessor. The bus accessor
-> skips the disconnected device check, so walking the extended capability
-> list of a device already marked disconnected (surprise removal, AER/DPC
-> recovery) now issues real config reads to it. A dead device returns all
-> ones for the first extended capability header. That decodes as a next
-> pointer to the last dword of config space, so the walk keeps re-reading
-> that dword until its TTL expires, roughly 480 config reads per call.
-> 
-> Restore the device accessor so the walk stops without touching hardware
-> once the device is disconnected.
+I think this was already the case before commit 4d60100a23ec ("drm/nouveau/=
+fifo:
+add common channel recovery"), but now this would also affect Kepler GPUs,
+right?
 
-Thanks, Anthony, sorry I missed this before.
+> Faults reported for a group whose recovery is already running are
+> recorded but never acted on: as before, such a group is not recovered
+> again, and keeping the mask with the group means a later recovery of
+> another group cannot reset an engine on its behalf.
+>
+> Tested on a Quadro 600 (GF108): a program that faults (piglit
+> "object-namespace-pollution glClearTexSubImage texture") while three
+> other processes keep GR busy hangs the GPU within one to three faults
+> without this patch.  With it, 20 of 20 faults recovered (17 of them hit
+> the state above), with no runlist timeouts, and the GPU kept working.
+> On an NVS 315 (GF119) the same test hangs the GPU at the first fault
+> without this patch; with it, 20 of 20 rounds completed, every fault was
+> recovered, and the GPU kept working.
+>
+> Written with help from Claude (Anthropic); reviewed and tested on hardwar=
+e.
 
-> Fixes: 4d909bf1a53e ("PCI: Refactor extended capability search into PCI_FIND_NEXT_EXT_CAP()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Anthony Pighin <anthony.pighin@nokia.com>
-> ---
->  drivers/pci/pci.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
-> 
-> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-> index d79d2ee4ac69..908d2273466b 100644
-> --- a/drivers/pci/pci.c
-> +++ b/drivers/pci/pci.c
-> @@ -519,8 +519,7 @@ u16 pci_find_next_ext_capability(struct pci_dev *dev, u16 start, int cap)
->  	if (dev->cfg_size <= PCI_CFG_SPACE_SIZE)
->  		return 0;
->  
-> -	return PCI_FIND_NEXT_EXT_CAP(pci_bus_read_config, start, cap,
-> -				     NULL, dev->bus, dev->devfn);
-> +	return PCI_FIND_NEXT_EXT_CAP(pci_read_config, start, cap, NULL, dev);
+This shouldn't be part of the commit message, please move it below the '---=
+'
+separator.
 
-This seems right.  I try to avoid relying on pci_dev_is_disconnected()
-because it's always racy.  We could also consider checking for
-PCI_POSSIBLE_ERROR() in PCI_FIND_NEXT_EXT_CAP() to cover the race and
-also avoid more failures if called for devices in DPC containment or
-in D3cold.
-
-I put this on pci/enumeration for v7.5, thanks!
-
->  }
->  EXPORT_SYMBOL_GPL(pci_find_next_ext_capability);
->  
-> -- 
-> 2.43.0
-> 
+Thanks,
+Danilo
