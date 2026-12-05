@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796431240;
-	b=qqssgToTTzr0NcCtagmyxQuI5Atk3aUizKty+zrIdtCR0YEGY9Q5AkW7JPzUjBXNsILz
-	 4ekrU70Uy1G3DVOyLIfliO9MFGJpTBUpmX+oTxZPNcyO8f+iW75FZDamiEY0hecRwODZX
-	 kib+a9R2PzxZ8dLyo7y1fkwIuvq/lm4vs2ame0Z1YzUFoUUJS7XkTkf1OVa0yQeCPmDSb
-	 6X2eKWzS7g2mppPCVhfbyQ/yD/5k70HuhwZFfSsswMMa1Gi/qkBoMqYAxuKV3uaIERzCY
-	 r6KuSOy167f7WV2QZPC19ybx/oKTYwIv2ov9iV2+NcpNAmAzp8e/8Xysf7LNLexP0zg==
+	t=1796431267;
+	b=5g8mEx92bfY9SQzn3AO0taI1nNVPx0o2BwQyHAeKyI0MI5duJCUDc7XJDouKjgRr6EjI
+	 On7MThTTjYBQKkEFM1RmGykUleizBW0VSbuXGVPxjy8OOHqEyfjwKQp5xbfi0j4516VPf
+	 Mki6EabcdDvzadgvfSWUlycams9Q0qH3HMPWUqpIxpONFRetSZsbt2LMd8LexgzRNAQpz
+	 Tf0v1zhkVoFrYvxdvHJU4T1eEJ+rob83TZNdn+NevF63HBtUmp4bw6b5ihU9uvRJ/1lSc
+	 b2IX+UYxcDzDmCh11J/t/eH1CVRBsI3fEDc3vy/gS+Kwp9gBC+valQG4Z5zPm7AY/uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796431240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796431267;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=QQjM7mKJog6X1ICVAwKCQlf/IDDklPYQetGccKvqLUY=;
-	b=g3PbxfmKvTqidp5SScyjkNYQO2FPi9c8LhH41ovFZU5MnFu8nxOnwGY6l9wH0ZikxQJO
-	 Uwg2/Ht/BcNkqe4aFH4uiyJJmbb2FrQISqQB4KrbKlOqiw9UmX98RjKwcMN84HX7Qzamf
-	 NJ9NCFZ69YJqm+yWYam4oTxxQFCbRQX/klip2alxDzO2GibN6X2OHKR1ylyDxdY6EFUnP
-	 pfg5Qy8vru9+FmDajHXlpD93svsmPjcJUyph9DwDlp4wNaJLYHUZswCs0c2AoRbbbpPDf
-	 NzcF6mh79kxKt+2dOGutl34unf8SSWHciX8tr1KYdbVufg8dfrWNL8dmGTg142gEUQw==
+	bh=8TiMZ4IbdwBt6SR4K8Ez3ugxQLoO9hAWpVinaRTW2SE=;
+	b=GoR+NAe194eYlL6spIMO5nQbjEX4HiWIWxWifar6W8nyCzl+SdrbXFCYo1oaUpGeTuai
+	 1tp2zgOvb+3Yc6EvToTVyOgnWyHfoa3+NJq4Zq5jJ85un8YH3k0VN3rzmRnhvACIolFiF
+	 z7F9z8JAU8CaDyTfLse+TgLnpIaWbTQgtPzEFzcm6phB6OakDYma+mLRl+VpXMdvTNbjx
+	 c7UdOC43biifjwF8KN+8C/TaFFJ5VkoGIIXEo+SqWZZQ4WIPqAHj1DsAmjg4ZUgostNP7
+	 XjRHIpMwAvgL0SAtx7BCz23+J7l4Hl06RpZ+lo1Ij6woASdiSYHmAR+HkWzvIURffrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SoqP7Heb;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ri0LEeeU;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60AC0606A322;
-	Sat,  5 Dec 2026 00:40:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60AC0606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A512E606A322;
+	Sat,  5 Dec 2026 00:41:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A512E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SoqP7Heb
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ri0LEeeU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796431240; x=1827967240;
+  t=1796431267; x=1827967267;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=QQjM7mKJog6X1ICVAwKCQlf/IDDklPYQetGccKvqLUY=;
-  b=SoqP7HebwuaDR/NVcTykdkyBLQiWEkV+4e+2fLqSmo1BuZtRXA9xGp6m
-   G8Owwd1FbOPtUvwuoLO1HKWhQEFOXlij2P9Uphis618I2jiifime3iFrO
-   nZ6/zot5bgsidhb/421/ljaZDlZqgoApovmXWWIm0b8jq/SMCmk825Y4w
-   O4s8blHliNdokejs6hYERenTI1pmaTh1DXUrpr9kq7uWqmShkRZEt/ByI
-   Ij3F1VuVLdoNRzjbyZtVPyLQStvlFhRadBWfWfu/bTsyaKHguOGpQaams
-   yZHIrwYOi27fJbW3Wcukf1VpUuhnbV/512A/5hxv/84NqN7ty7pYlzJ6t
+  bh=8TiMZ4IbdwBt6SR4K8Ez3ugxQLoO9hAWpVinaRTW2SE=;
+  b=Ri0LEeeUxw0egWrhb2Fjzos0uUYomlpphsLGCS3ZUnuOaeXL5UTg+SGh
+   o4/QPDW2CYTq70NuwoX/d3lAx7+iqYevpI3Cm4gtcw0BRZs+ETLh5f7k4
+   MN4IZubjNQ7rofQw0TaCIW6FjCH0KCNC2UNIGxwq06AerMa7T+xC2P3kU
+   Sh8svvuJvjuoFBZvKFNMrhfIsgWqgyqM/+bPq809Afl7UQRTGwIAkgVd2
+   Lxr9BLAGxYZhy+gWKoj64B3xomzsXdH3R+bBXVdNxyNDt+KiZ9BN+nnjV
+   tGT3cA+i3nDmYSBZAcKJz39/y6omnYm2XlThCiJMD+DMPCcsoKnaCjGj5
    g==;
-X-CSE-ConnectionGUID: 9j1DpOZYTAqg95/qEFtbjQ==
-X-CSE-MsgGUID: N31/WhsKSASYlvFZj0cyMQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5424536"
+X-CSE-ConnectionGUID: Axaq8BsoQiyujGuEt4xI0A==
+X-CSE-MsgGUID: 9KQkv3z2QvmjAi7AW+dUxg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5325047"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5424536"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:40:40 -0800
-X-CSE-ConnectionGUID: RTDs4D1RQM+wjeWM3Bpz5g==
-X-CSE-MsgGUID: zEDh3WmETbSiB3kDa7noIw==
+   d="scan'208";a="5325047"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:41:06 -0800
+X-CSE-ConnectionGUID: HbwK+a1XRsSnDdaJKQEvCA==
+X-CSE-MsgGUID: 2NdubjprQLCoEC2Ng2SXMw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14196673"
+   d="scan'208";a="13991981"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:40:32 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:40:57 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
 	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
@@ -83,13 +83,14 @@ To: Bjorn Helgaas <bhelgaas@google.com>,
 	intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org,
 	Anthony Pighin <anthony.pighin@nokia.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Honghui Zhang <honghui.zhang@mediatek.com>,
 	linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 02/16] PCI: Set new BAR Size only after releasing the BARs for BAR resize
-Date: Sat,  5 Dec 2026 02:39:37 +0200
-Message-ID: <20261205003957.3304-3-ilpo.jarvinen@linux.intel.com>
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 04/16] PCI: Consistently use Header Type to detect bridge headers
+Date: Sat,  5 Dec 2026 02:39:39 +0200
+Message-ID: <20261205003957.3304-5-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
 References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
@@ -105,87 +106,83 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pci_do_resource_release_and_resize() sets the new BAR Size before it
-saves and releases the BARs that share the bridge window with the BAR
-being resized. The BAR Size decides which bits of the Base Address
-Register are read-only, so the address in the resized BAR may lose its
-low bits right away.
+The Header Type decides the layout of the config space. A Type 0 header
+is used by endpoints and a Type 1 header by bridges, which have the
+bridge window registers. Earlier, Type 2 was also used for CardBus
+bridges. The Class Code only describes the function of the device.
 
-Saving the BARs needs memory allocations, which can fail. If that
-happens before the resized BAR has been saved, the BAR resize rollback
-restores the old BAR Size but cannot restore the address of the resized
-BAR, which leaves the BAR and its resource out of sync.
+Commit b2fb5cc57469 ("PCI: Rely on config space header type, not class
+code") converted bridge window sizing and assignment to use the Header
+Type, but __pci_bridge_assign_resources(), pci_claim_bridge_resource()
+and pci_bus_release_bridge_resources() still use the Class Code to
+detect bridges. Using an inconsistent classifier creates corner cases
+in programming, claiming, and releasing the bridge windows of Type 1
+bridges whose Class Code is not PCI_CLASS_BRIDGE_PCI.
 
-Nothing requires setting the new BAR Size that early. Set it only after
-all the BARs have been saved and released, right before the resource is
-resized.
+Consistently use the Header Type to detect bridges also in those
+functions. If filtering out Type 1 devices with an unexpected Class Code
+is desirable, it should be done in pci_setup_device() which already
+does similar filtering for the other Header Types.
 
-Fixes: 337b1b566db0 ("PCI: Fix restoring BARs on BAR resize rollback path")
+Fixes: b2fb5cc57469 ("PCI: Rely on config space header type, not class code")
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Cc: stable@vger.kernel.org
 ---
- drivers/pci/setup-bus.c | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+
+This patch supercedes the change in the cardbus series:
+
+  https://lore.kernel.org/linux-pci/20261109210714.3862-3-ilpo.jarvinen@linux.intel.com/
+
+ drivers/pci/setup-bus.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index b69041fbbd39..db16c8c2913d 100644
+index c18664b5e5a2..cf062a9ac9a9 100644
 --- a/drivers/pci/setup-bus.c
 +++ b/drivers/pci/setup-bus.c
-@@ -2394,10 +2394,6 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
- 	if (old < 0)
- 		return old;
+@@ -948,7 +948,7 @@ int pci_claim_bridge_resource(struct pci_dev *bridge, int i)
+ 	if (pci_claim_resource(bridge, i) == 0)
+ 		return 0;	/* Claimed the window */
  
--	ret = pci_rebar_set_size(pdev, resno, size);
--	if (ret)
--		return ret;
--
- 	down_read(&pci_bus_sem);
+-	if ((bridge->class >> 8) != PCI_CLASS_BRIDGE_PCI)
++	if (bridge->hdr_type != PCI_HEADER_TYPE_BRIDGE)
+ 		return 0;
  
- 	pci_dev_for_each_resource(pdev, r, i) {
-@@ -2416,12 +2412,16 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
- 		pci_release_resource(pdev, i);
- 	}
+ 	if (i > PCI_BRIDGE_PREF_MEM_WINDOW)
+@@ -1636,12 +1636,12 @@ static void __pci_bridge_assign_resources(struct pci_dev *bridge,
  
-+	ret = pci_rebar_set_size(pdev, resno, size);
-+	if (ret)
-+		goto restore;
-+
- 	pci_resize_resource_set_size(pdev, resno, size);
+ 	__pci_bus_assign_resources(b, add_list, fail_head);
  
- 	if (bridge) {
- 		ret = pbus_reassign_bridge_resources(bus, res, &saved);
- 		if (ret)
--			goto restore;
-+			goto restore_size;
- 	} else {
- 		/* No bridge window to adjust; let the core reassign the bus. */
- 		pci_bus_assign_resources(bus);
-@@ -2429,7 +2429,7 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
- 		list_for_each_entry(dev_res, &saved, list) {
- 			if (!resource_assigned(dev_res->res)) {
- 				ret = -ENOSPC;
--				goto restore;
-+				goto restore_size;
- 			}
- 		}
- 	}
-@@ -2439,7 +2439,7 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
- 	pci_dev_res_free_list(&saved);
- 	return ret;
+-	switch (bridge->class >> 8) {
+-	case PCI_CLASS_BRIDGE_PCI:
++	switch (bridge->hdr_type) {
++	case PCI_HEADER_TYPE_BRIDGE:
+ 		pci_setup_bridge(b);
+ 		break;
  
--restore:
-+restore_size:
- 	/*
- 	 * Revert to the old configuration.
- 	 *
-@@ -2449,6 +2449,7 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
- 	 */
- 	pci_rebar_set_size(pdev, resno, old);
+-	case PCI_CLASS_BRIDGE_CARDBUS:
++	case PCI_HEADER_TYPE_CARDBUS:
+ 		pci_setup_cardbus_bridge(b);
+ 		break;
  
-+restore:
- 	/*
- 	 * Release all resources first, otherwise a resource not yet released
- 	 * could block restoring another resource into its original place.
+@@ -1701,7 +1701,7 @@ static void pci_bus_release_bridge_resources(struct pci_bus *bus,
+ 
+ 		is_leaf_bridge = false;
+ 
+-		if ((dev->class >> 8) != PCI_CLASS_BRIDGE_PCI)
++		if (dev->hdr_type != PCI_HEADER_TYPE_BRIDGE)
+ 			continue;
+ 
+ 		if (rel_type != whole_subtree)
+@@ -1718,7 +1718,7 @@ static void pci_bus_release_bridge_resources(struct pci_bus *bus,
+ 	if (pci_is_root_bus(bus))
+ 		return;
+ 
+-	if ((bus->self->class >> 8) != PCI_CLASS_BRIDGE_PCI)
++	if (bus->self->hdr_type != PCI_HEADER_TYPE_BRIDGE)
+ 		return;
+ 
+ 	if ((rel_type == whole_subtree) || is_leaf_bridge)
 -- 
 2.47.3
 
