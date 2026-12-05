@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796495236;
-	b=C/bWSNo5o5Iouhi07uY+8chPlM9RRObv00TH09ZBzeRwhNYomLmkDFFGgFkjM8edhn1r
-	 lqxRc9HoHMiGYkLT9iNy8W5Jt0Zwv9qnk1tElS8Nk4yQVH+zbBcET+DOWnnjhHqJvjPdA
-	 AuIdgtDzGJj948853NEi6t769aOCGHiRXiLIShV8ox1SE6yvcRPBHzaK+sr1EI73RX9g/
-	 hT7y992oasqfImckuoImn03SPAgiEnf9UXq429puqEiJ5u+K0XqsEhwEQiKmoqyGScljH
-	 8i/g9SqbOdeCJRSR77r9eA2QILE4ge/Dl/WTj7Aaqd/LcFXTz2bEX2VOjFhdoD06Y+w==
+	t=1796496137;
+	b=cquhjPSRmDTAdxAJE5ZobwB8A7wBxStE4qzyLqDU/QiXO3sI8EdHlPGHAxiobTxnZp+I
+	 WRU8JL7BDoxRoi0VENTdix9NvzupT/HISSrOZOTrsRGC6tuqjvhLVu2NtwhaYE447zuqO
+	 VH6KaCSYiqCnaITvfS3mwFjOpuXJ0nnBcAcduPIQ/p4eQrdgFt1/D/zoOtyNpunHxihqc
+	 j26ttF3FApEWLG1r0LTtlj4VsBoF+bB5mp/lfMYZiW7AGUb/+MiyfeNcY87u38FNUo7dV
+	 ol2nsPS9Qt1vD0voRXjmU6sLhwchhHYxeM6O/1Vcka/g3UhHMZMMTvdDHnlmTO5kMjg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796495236;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5tv2HVKqPUWuZvazmWBiAapRLAPbopdt1SUBNrjcxOM=;
-	b=RZKQU9a+7V5DAg4nH2T3NeFcUfZHKNAIzlWMVxxYb1YS0VNv6x6WzKWvPzD6mM30Eevw
-	 gaEgZZQBwCkwY2SXx+09AbE2Yq2T2IiJGE+J5J6vw432qDWBjaA+q6e3ohwBkUmHTaVkL
-	 G6sXj1gXcmqEuKAw3Nck3GcFv9TycbVAbgQmgE+80DXSUTziStnJDZlkCVz4ms0YA1dl+
-	 5wrKJSI/iqSWif9KgXGd2ceqM5pgfP8nrzyMzyZizgf/ZxEobXoXtRNrNbmF17l9UbE39
-	 k9J3SU5FtIzek5VqCV9ymASClrdj+7mbTgdeO3PQ7suqWhK3p9MvSXA1WqGQFCDuzBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796496137;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=+kb5OI76i4obwxEg4vXP6r3EUcycW7KlOGqQqhbqIpo=;
+	b=YFa6jqnwOCC6aUasBjJ0/DeJT5OrW566z8hVonRf+IAUEj56+6FS4Wiy+lwZLez0Xi1E
+	 AfywCL8lhfCRkULiwNjpbT2vfsKTgipGzFKH2vOWfh6YvHhF3huUqqNRwRXrLWcL+70ur
+	 kTiMHwxISUv+3FNMequ7Zihu7tYY7TijK9CsSAuNa8RydoLUsl4PYvVIUsUE1nlVAssEI
+	 onQtLZ34i459lbxZm2ycU/YfoEWUwrbQ70ObZtGER1cIaf7+kAzTRgTOGc42bOBwIZ7s3
+	 C4/Gq6VUtPMhmYhR6/qWF1TcEaBPcxwXcUmL/lWmDiJkjnxEXinjPi068gaH8f5iD4A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJZI0dcs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D3AD606A337;
-	Sat,  5 Dec 2026 18:27:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJZI0dcs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796495236;
-	b=sXCsM0NdriB/bu26TbI00t599ToFJyd1LMCSYDK7P9f6yYrQI1LinkW6IQtRvKtgLh/R
-	 7MKo+m6ExGTutMMv5COONGAqdfYiELjoX7xj8O8vA+aa08KpMpHZJfMwoqmYEFEE9JbMP
-	 Us84Nh6uKEgGMpSekbmzhPSo7F+a/ukSVVmG9yVP1YAtnNV135mLtpsU8tE+v6rT1IHmk
-	 ObPHLiiCsrGTyy91qb2GK9hEIv1A6AksptHsDhrEoOseyF+Cl8n0t9d1GPT7qhuBzodJD
-	 QfDfKgb5I1o1uuO+tqLAAWVRgzSVPuqxGM5X8awY85Coe71MR/I/GIaLlYv+tsLuzoA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796495236;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5tv2HVKqPUWuZvazmWBiAapRLAPbopdt1SUBNrjcxOM=;
-	b=WulRdTeuVBSUmHne9CRPgxK7YkNOg8bTNtbU492XUEILzNkeFJtD0GErFMpCJZoIYdOU
-	 Xn5r+YZaSdKJlZkh0H188sQGCQUa37DIhfhGkM57wkxCGJrA4tkhnnpoYEsZUnqhgxe2+
-	 r/cQSCzhTmu0y3Dps1Uj1ZLOGC++MYmvn9OB0lWgnPDTvD1eogf1Gq4W7Bq9yVAzUrAWA
-	 2pCteGm0V3iLvmVAse8zbtYliW67SpqyO3j8pE3V3fcLKZ6OYFm2GJYczh6mJpddP9Hn5
-	 /qB2zel/AJUO5B4IkBqyZ4b1eIFNA+5yPRHor1KdP0gvxK1bXHdLGKRn8NLcIWQj+WQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ZVpq0dZ6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A75351F00A11;
-	Sat,  5 Dec 2026 18:27:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796495236;
-	bh=5tv2HVKqPUWuZvazmWBiAapRLAPbopdt1SUBNrjcxOM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oJZI0dcsbmAvCEPVlJixRW6hdrRoZZNCPUncPnSdP+taTRDip2iKh5RkEcV+VgOce
-	 aoaGPHE+vvzKxzCUC0K91PLeX7ogdFp8ehg/4rH0hKr/Ynn31WiiwmiDbOn/aqBhEY
-	 6FIDMVosqXvExrTleiuiSw+/MWXJoRM1eRJm8J4oQfQpMLiQ54p+HLUV16RBNhjFpa
-	 ECPSjHfjqyfPxle7eyYyXKLT+6MKHwGQekjgFyO40w+CDg1K1WWPVmv0oUU3JSR0DX
-	 6z9iCuGTDtzC4EI4mzELReh7gC6vy31EWRcl6IQyhzEF8T7RpkE5Q9PxFoRUbVPKn9
-	 SiTNC28TBlI1Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3687A50435;
-	Sat,  5 Dec 2026 18:27:15 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Sat, 05 Dec 2026 19:27:15 +0100
-Subject: [PATCH v2 3/3] fs/ntfs3: do not require compression unit 0 in
- later attribute segments
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3068A606A31F;
+	Sat,  5 Dec 2026 18:42:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3068A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ZVpq0dZ6
+ARC-Seal: i=1; a=rsa-sha256; t=1796496120; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=a6x5D8Jbu++F3RgKO/XbIMiWJ+KDHghaKy1UxQqXr9HOssnbQRU2cbn1oXSDdEs1qPvemBkmz6xQIWgkLvU7ZFMNRrYk3js/amNqBjEGwFzVu62wFT/kwYu9l3nXyFHckpq/1EO/bMJiNGxSHIy8HI9Zk4CDVbqseTr8BWU2kt4=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796496120; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=+kb5OI76i4obwxEg4vXP6r3EUcycW7KlOGqQqhbqIpo=; 
+	b=WChQkWN5OiSj5YL1ycimTfmTO9ZeR2LSlb6cMps7E+mEHd0nkvtpTuKgb4rTdqCLNabZpc54Fhqm9iXe1LzqrkwXbRTFOX+Gau6Cy7Egouh1q8DTTnmojEyrdqiSZ53HB093bLpgM1ovvCS138XSmDPVYBeVmArmgeiOAawk8SY=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=ZVpq0dZ6YPkwFyF03ieluJjA23Dwi3Em1mR4RnlrLA5jXvuem9wiGVYNe03aS5E1+z29HS9qRANLrRhRveIfItqUBgmb0rQdVlG7+vpWvrpI9H0dCv31gKZxIatPGwfboPZ9V92xF03/raFP045RS7nz32btAfs9ti95BBko0kkgsxLQfb4bkp5LtsOOR0iW1zzzcwtjcbGwGJyANaTOYwMoM5MFUxsnlbkmuhZ8nV5/a2Txyu7lSTWVeQGt+vggXPLmzmQ/8Ih4a1tI4SSaylK7hvqq2hCSQOyVMhAn+U6jhMtY2MngmHCP7+Z1xKoyrd48r3ByaBVX+y9Neu4B/w==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=+kb5OI76i4obwxEg4vXP6r3EUcycW7KlOGqQqhbqIpo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796496118999970.4088472939077;
+	Sat, 5 Dec 2026 10:41:58 -0800 (PST)
+From: Rong Zhang <i@rong.moe>
+Subject: [PATCH v7 00/13] HID: Add hid-plugin framework & convert
+ hid-haptic into a generic plugin
+Date: Sun, 06 Dec 2026 02:41:49 +0800
+Message-Id: <20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,85 +62,179 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-b4-ntfs3-extent-checks-v2-3-dc320696db6a@proton.me>
-References: <20261205-b4-ntfs3-extent-checks-v2-0-dc320696db6a@proton.me>
-In-Reply-To: <20261205-b4-ntfs3-extent-checks-v2-0-dc320696db6a@proton.me>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- Joas Antonio dos Santos <joasantonio108@gmail.com>, ntfs3@lists.linux.dev, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2143;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=xNRKFHy9pfUErH3/4kbcMCf7k3oAwwGKN2MkgLLl1dE=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyR8Eah3+fjLLwcjRMOn0gSamcX1I1I1Ck5Z3V71W7zg
- Kl9vqs6SlkYxLgYZMUUWTr+3wjxCfn2aVmcVh/MHFYmkCEMXJwCMBHTqYwMvxP3hW8RiDE/9UMv
- ZPadyuScpv4Ha37MybloKzPfYH/veYb/lTt+TEtpMfN0NG/eIDh/s9f0l49cny3Ic+36pholvmM
- fKwA=
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23OQW7DIBAF0KtErEsFAwzQVe9RdYFhiGkVO7Jdq
+ 1Xkuxeni1p2ll/678/c2EhDoZG9nG5soLmMpe9qsE8nFtvQnYmXVDPzqLVGH3hbEm/DdSqRf17
+ 6xDU50iCyI5NZVdeBcvm+L769/+Xxq/mgOK0za6Mt49QPP/eTs1x7DASglAIO67PkggeVyCBgC
+ oleh747P196Yuv4DBsuxZFD5Y1TJgi0sUHYcbXl6shV5WRTDs4iRpF2XG84mCPXlQtlpQrOZzS
+ 442bD1YPnTeXaC5WtSi6GuOP4z0E8eB4r9yZIsKrxpMWGL8vyC4+P7Zn6AQAA
+X-Change-ID: 9644469a-hid-haptic-kmod-4e8e420f8e5f
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Angela Czubak <aczubak@google.com>, Henrik Rydberg <rydberg@bitmath.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Aaron Erhardt <aer@tuxedocomputers.com>, linux-input@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Rong Zhang <i@rong.moe>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-ce4c1
+X-ZohoMailClient: External
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Several weeks ago, I bought a Logitech MX Master 4 with haptic feedback.
+The hid-haptic already supports the Haptic usage page, but it only works
+with hid-multitouch. I am also working on adding support for the
+LampArray usage page recently [1].
 
-mi_enum_attr() requires the compression unit of every non-resident
-attribute segment except the first one of a sparse or compressed
-attribute to be 0. ntfs-3g (libntfs ntfs_non_resident_attr_record_add())
-writes the standard compression unit (4) into every segment of a
-compressed attribute, so a compressed file whose runs no longer fit in
-one MFT record cannot be read by ntfs3:
+The two drivers have a common characteristic, i.e., they targets
+specific HID usage pages instead of specific devices. This leads to
+additional linkage dependences because the device drivers need to call
+functions provided by the usage page drivers.
 
-  ntfs3(loop0): ino=7011, mi_enum_attr
+Logically, the dependence should be reversed, i.e., a usage page driver
+should be an optional component of the associated device driver and is
+only loaded by the device driver when the device has the usage page.
 
-and every read returns -EINVAL, while ntfs-3g, the ntfs driver and
-ntfsck read and check the file fine. The segment was silently skipped
-instead before
-commit 2afd4d267e6d ("fs/ntfs3: Mark inode as bad as soon as error detected in mi_enum_attr()").
+Introduce hid-plugin framework for loadable plugin modules to achieve
+the said logical dependence. Each plugin has a unique hid_plugin_id when
+enabled, so that HID drivers can connect to it accordingly.
 
-ntfs3 never uses the compression unit of a later segment.
-attr_is_frame_compressed() and the other users take it from the first
-segment, and since the previous patch a later segment is never taken
-for the first one, also in a record without an attribute list. Check it
-only in the first segment of an attribute that is neither sparse nor
-compressed.
+Plugins can be either builtin or modules. A plugin module is requested
+asynchronously when a HID device tries to use it. If the module is not
+available yet, the device is probed without the plugin and reprobed once
+the plugin registers itself. The reprobe procedure is inspired by commit
+c17a7476e4c4 ("HID: core: rewrite the hid-generic automatic unbind").
 
-Reproduced on a 64 MiB volume with 512-byte clusters and fragmented free
-space: ntfs-3g writes a 3 MB compressible file into a compressed
-directory; its $DATA takes three MFT records, all with compression unit
-4.
+Once a plugin is fully loaded (or if the plugin is builtin), subsequent
+plugin connection attempts only require RCU dereferences and module
+refcount increments, without the need of requesting a module.
 
-Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+The plugin's private data is automatically initialized on connection
+with its pointer stored into hid_device. Disconnection also frees it
+automatically. When the HID device is about to finish probe, unbound
+plugins are automatically disconnected, and HID driver removal
+disconnects all plugins. When a plugin turns out to be unsuitable for
+the associated HID device, it can also be disconnected early to prevent
+further use of the plugin.
+
+When a plugin is disabled, its ID maps to HID_PLUGIN_DISABLED, and calls
+to the plugin helper functions are eliminated by the compiler.
+
+With the framework, convert hid-haptic to the first plugin. After the
+conversion, it connects to hid-input and becomes a generic plugin.
+
+The first few patches fix pre-existing bugs in hid-haptic and
+hid-multitouch. Then the later patches refactor hid-haptic, implement
+the hid-plugin framework and finish the conversion. Finally, generalize
+hid-haptic.
+
+I volunteer to maintain the framework as well as its plugins, including
+hid-haptic and future ones.
+
+Thanks Benjamin Tissoires for the inspiration for the implementation.
+
+[1]: I know Texudo folks are working on adding hid-lamparray to connect
+it to hid-generic. I am not in favor of their design, so I decided to
+write a new one. In my local tree, I've had an independent
+implementation with HIDRAW sniff, autonomous mode as an LED trigger,
+RGB/non-RGB LampArray support, per-key LED device support, etc. I will
+submit it once this series settles.
+
+Suggested-by: Benjamin Tissoires <bentiss@kernel.org>
+Link: https://lore.kernel.org/linux-input/auypydfkhx2eg7vp764way4batdilzc35inqda3exwzs3tk3ff@oagat6g46zto/
+Signed-off-by: Rong Zhang <i@rong.moe>
 ---
- fs/ntfs3/record.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Changes in v7:
+- Skip haptic/PIDFF registration in hidinput_connect() if the driver
+  (e.g., hid-multitouch) manages haptic (thanks Sashiko)
+- Link to v6: https://patch.msgid.link/20261203-hid-haptic-kmod-v6-0-95a1273b9e40@rong.moe
 
-diff --git a/fs/ntfs3/record.c b/fs/ntfs3/record.c
-index 050af1b0019..b24a7cccc78 100644
---- a/fs/ntfs3/record.c
-+++ b/fs/ntfs3/record.c
-@@ -381,7 +381,12 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
- 		if (tot_size > alloc_size)
- 			goto out;
- 	} else {
--		if (attr->nres.c_unit)
-+		/*
-+		 * Only the compression unit of the first segment is used.
-+		 * ntfs-3g also stores it in the later segments of a compressed
-+		 * attribute, so do not insist on 0 there.
-+		 */
-+		if (!svcn && attr->nres.c_unit)
- 			goto out;
- 
- 		if (alloc_size > mi->sbi->volume.size)
+Changes in v6:
+- Rebase on top of hid/for-next
+- Name hid-haptic's workqueue with the input device's kobject name to
+  fix name collision and WQ_NAME_LEN warning
+- Fix inverted td->is_haptic_touchpad check (thanks Sashiko)
+- Use request_module_nowait() instead of request_module(), as the latter
+  can't be used within aysnc context where some i2c-hid drivers add
+  devices
+- Disconnect unbound plugins automatically by consulting the
+  newly-introduced bound() callback
+- Free plugins' private data in their disconnect() callback for correct
+  semantics, i.e., release resources wherever they were allocated
+- Check mandatory callbacks on registration
+- Add device_lock_assert() annotations
+- Constify struct hid_plugin
+- Do not attach haptic FF to unpopulated input (thanks Sashiko)
+- Prefer PIDFF over hid-haptic
+- Update the Kconfig help string to reflect the fact that hid-haptic
+  becomes generic
+- Link to v5: https://patch.msgid.link/20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe
 
--- 
-2.56.1
+Changes in v5:
+- Manage HID plugins' private data in the framework
+- Disconnect all connected HID plugins on HID driver removal
+- Add debug printk()s to track (dis)connection and (un)registration
+- Only use HID_PLUGIN to build Kconfig menuconfig, rather than having
+  plugins depend on it
+  - Enable HID_PLUGIN by default to ease Kconfig migration
+  - Build the hid-plugin framework only if HID_PLUGIN_CORE is selected
+  - HID_HAPTIC selects it, so that olddefconfig preserves HID_HAPTIC's
+    old value
+- Connect hid-haptic to hid-inpput
+- Convert hid-haptic to a generic plugin
+- Add a quirk flag for Logitech MX Master 4
+- Link to v4: https://patch.msgid.link/20261125-hid-haptic-kmod-v4-0-03713a89f656@rong.moe
 
+Changes in v4:
+- Drop get_device()/put_device() and try_module_get()/module_put()
+  completely, as they are needless now (thanks Dmitry Torokhov)
+- Drop synchronize_rcu() during registration as other drivers do, as
+  there is nothing to protect
+- Link to v3: https://patch.msgid.link/20261113-hid-haptic-kmod-v3-0-e7dfa8766c0d@rong.moe
+
+Changes in v3:
+- Correct the Fixes: tag of PATCH 4 (thanks Sashiko)
+- Add missing Return: to hid_plugin_register()'s kernel-doc (ditto)
+- Fix the return value of hid_haptic_connected_to_input() when
+  hid-haptic is disabled (ditto)
+- Link to v2: https://patch.msgid.link/20261110-hid-haptic-kmod-v2-0-b835a067cb62@rong.moe
+
+Changes in v2:
+- Reject touchpad applications with non-force units (thanks Sashiko)
+- Only call runtime methods if the event source is the same input device
+  as the stored one (ditto)
+- Rebase on top of v7.4-rc2 due to the devm_kzalloc_obj() changes
+- Link to v1: https://patch.msgid.link/20261102-hid-haptic-kmod-v1-0-a3de5626dade@rong.moe
+
+---
+Rong Zhang (13):
+      HID: haptic: Get rid of input_ff_destroy() in error paths
+      HID: haptic: Fix use-after-free when draining workqueue
+      HID: haptic, multitouch: Check haptic prerequisite properly
+      HID: haptic: Postpone GET_REPORT to init
+      HID: Add hid-plugin framework for loadable plugin modules
+      HID: haptic: Convert to a loadable plugin module
+      HID: haptic: Adopt pr_fmt, dev_fmt and hid_*() printk helpers
+      HID: Add Ordinal page defines
+      HID: haptic: Handle list reports separately and make auto trigger optional
+      HID: haptic: Decouple from hid-multitouch and support other devices
+      HID: haptic: Add quirk table
+      HID: haptic: Add HID_HAPTIC_QUIRK_NO_RETRIGGER to disable retriggering
+      HID: haptic: Add quirk flag for Logitech MX Master 4
+
+ MAINTAINERS                  |   7 +
+ drivers/hid/Kconfig          |  36 +++-
+ drivers/hid/Makefile         |   4 +-
+ drivers/hid/hid-core.c       |   6 +
+ drivers/hid/hid-haptic.c     | 476 +++++++++++++++++++++++++++++--------------
+ drivers/hid/hid-haptic.h     | 184 +++++++++++------
+ drivers/hid/hid-input.c      |  45 +++-
+ drivers/hid/hid-multitouch.c |  42 +---
+ drivers/hid/hid-plugin.c     | 304 +++++++++++++++++++++++++++
+ drivers/hid/hid-plugin.h     | 257 +++++++++++++++++++++++
+ include/linux/hid.h          |  25 +++
+ 11 files changed, 1125 insertions(+), 261 deletions(-)
+---
+base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
+change-id: 9644469a-hid-haptic-kmod-4e8e420f8e5f
+
+Thanks,
+Rong
 
