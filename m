@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796490837;
-	b=xzaZWf8v6r/ywAG+S1qwN7/5tU7TTPzEv+52C7FgKJzdWzNjLA/O534Xvtzkuu/c936W
-	 EhGYB3t6V7jCsj8aoE0/v2jGBQWEvOSHhkIPtt7luyaBjFunPG4AgAMXDptwlQo4gfME0
-	 FcTCZ8N40wXgSuonphbYVTHrv/sSUeON1o6jXsQg2R68VR5URjntxHd0bQm9tM3QRbln3
-	 rmBpOfE+Ajjv715ode1JFIyDmowvIDk/Np83WLs/ocCZ/2cItK5gcUiMz/xx9GGDVJi7l
-	 K+YCpfFEFUQwb22FmI5+GGoNV7eIN/ZYn7R9+H7DEjG85qBHQ8Nb6GprAuzE8yYCpBQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796490837;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:MIME-Version:
-	 X-Received:Received:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=rEL1B/QLP36U+bdb3FkzjotubtwJRp8mMZ++50pZ7Bg=;
-	b=evde4K6h/FcKOt4HqibuKUoNCX6o7MdA7anDEqAH/c7PC3/HktytcCQ0fpj8PG7WQUIb
-	 jJaKtVS2W7dSQmy0SiAQfj2z7ITDrGjpKlk5pHEMAtTsQRyCkaa11pGj6bxeXEu1vPwG/
-	 0Pjc/L7DOgEebDo1TwEGpMYQZxQT/nVbt6OinJxZlsEh9GKHxzRPS8ob9oOx/wTMbqNsB
-	 JH8ykdIm1Na6V2n9ycg7dTae8xTJFDyUYsS5oCb/gCQmOtFjvGOds4GqQZM1j946VAxAn
-	 1EnZe0xY15DOoowz+x8lQGRYTfGc6c5pwPzvvNnaT5VpOuPxYcyHDcxe08vSaGxz26g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L1JdCXUo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796491681;
+	b=xFpSnydgmXH4ENKophLCFzYxIOL8SocW17Kx13Cqj2QokAoWfZDeNrzSKT5NOMnq/SYi
+	 1ulyLEUnh5eGYkALYewxSb0C2KGmjy2dXTktBhtG+KOfuXLHGv7scL2S2p7mJeLkTVLe8
+	 fM3znqmaBlWw94464GyumMrffsmabzhQjHDuW5mD4fO0Z3f1d5w32RFfBrjd7f5FwtVDM
+	 P4ooxGLBkUyrNXDnAUebaEytyph+3UfYoXuAWjRA+ddWcvO6lSPBCTvRf+8CK0ft9pi8i
+	 f3+7bfR6g+i4JaIawAPe+MIYab2Vb619ieE30v3alOmK5rj4vrxlVGat3tlygHr+3hg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491681;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=Uyj8EacGDHZUlL4t99RmrV1Fy/9SDh9CXKwXWlbGRAk=;
+	b=s7yZt5pYgA3SHtdZz66f3gJsHMxY8kcsRFQf3UDTVWxjcM/1dL/On+feQvDKFrHR+Bls
+	 SgztMY9RhMbn1hNtc4WIwslL/4b/vEkQZtNMAthSrvVnSZINuSX7b5yJco5pzN5MCBXq5
+	 KHOX4k5i/BQDchFu+oDA3gn1N9zc67yG4Mto3z/rnCe97M274kcPesuN6vGzanufyGIH+
+	 8qI7Qg0CFr1qSFmusfLSvT8voanvGdNnz1QY06XFdQajGHZ+da+vlOHFVQcKc6Dim0wIW
+	 ML/Wyx9ZMJVt98d12ib4Xs5u19sTMhYftpKru7pROePr8Z9m8O6bS9Woyldl2d73tcA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocVKsihH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE68606A31F
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 17:13:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BE68606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD257606A31F;
+	Sat,  5 Dec 2026 17:28:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L1JdCXUo
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso1188762f8f.2
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 09:13:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796490835; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CkUqFv4hvry97GeeUofErEoJNZLVMdvzpSD5biSq8zMQSRCRk+XdARMO1rNkHnx4B6
-         M4TIe0NdowfGL90DtwwquoOdAnEcrgVYFJTX/DhFwVPJxALwZ43i8a/TKCGPvn3/0PV4
-         MfMH++2J2MqPcdxObhAipE5ycAASjTLJNZtHKcZ5BQeP4qBffvDlvvgHujCUlXu0Eulj
-         l8BoyF/pOsOhx7Q68eY3c/FdHXw4MgzHDxEMPTsEUTehjnC3ZNdh4lVcBTWudQWd4naF
-         XhgwvGAFzYImXW1LQQUJ1Q1JV8mIwFxMgXPEr4uHmwZ3aireXUPZGZZFkRpTl7T7Dd0I
-         hVzw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=rEL1B/QLP36U+bdb3FkzjotubtwJRp8mMZ++50pZ7Bg=;
-        fh=4WislLCmTtlhRA7PlITiblpu9SDgySq0BT7w5IShqTI=;
-        b=NN+0A0Sv6Sgi5JV3lk4tjyhnXjur40cHaLeTO/k/mH4y038bjswGvVArD03wwef0wm
-         wnt6dK4TXdjWI5souxTYPGHZdTVv9YTu08c7Xe6xiUbfBxuD1k2m4ZWAi4blgd49nyGo
-         256qw+NFSfJiFsPWQDX+7EJpLRLl60iZgg0Yxnm/CzroDDRP79h2EnnexNVlio+nATLx
-         n8GUHZRZhibuBB+yCjNs/35Y6wL41IrjXk/i1im6BA1CQTlijguhWTcfmdB1InjV7z/f
-         okkUUbqp8dxfHDeAfoRA5vGobc0cOcaQBYxAV+nPIEqxfNuZRUjlPHG27f8YllFze4c8
-         M/rg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796490835; x=1797095635; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rEL1B/QLP36U+bdb3FkzjotubtwJRp8mMZ++50pZ7Bg=;
-        b=L1JdCXUoaVvzVvSxoF8Log7F+hNv/17oP2cJ8kMVdd0Df8kcyBue6Bn5T0PLAU/U5E
-         5g7muhkGz729rbm1yimyhFFM2mRMq1EM31ShHuzhPzGUbtOG7SizZvjPor9+J/I8uj7Y
-         WZJIATVLNRmMG0sIpKTeyIPTPgrOXfbwc+LJ1Yk2U7SGyF06032haa83T/Xc8ncbdnyF
-         o4MkjyVlkpxKPjpGa7UEdWw8GGf9MrNecGMpFeLXg4RK5R2jT6c1SD0OLvzbIJ4wWx38
-         HA/WDmhfmXZawCnI960Zy3jo//h5Qs9EZsD95AuOcm1vuEqCkCtUliCdhZ/pa7r3ioz0
-         Xk6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796490835; x=1797095635;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=rEL1B/QLP36U+bdb3FkzjotubtwJRp8mMZ++50pZ7Bg=;
-        b=Ip5bsVRA8A2MopjlcQtDQzWPGJoXp7YJOzXExlEK47tyXXRe9vUcC8C8FqtlKtarlS
-         gesJyabPwltTrYQ8tjkRErt+9C8xp8JWVXNTvFnTyTWbv5wmWnYD7PV4nW/lrPH8iPcl
-         lhiN/UytW30n8cJnhv3RBDR9K12pJRkLiIqKxtScv5WhYBKnhGChTDpeN0GyQ5gGvCRi
-         LhcHYuZs10qY+HUPmlZL9BelKqaFJDKYLKWiWZo+Yt3RulDZ+5QsXyZQYjKUk9k1+Ytq
-         Zb6RPVD1BmJq4eZbxyKSZuvXGXqViHJhtkzR8opYOJO8w14+j+Xbx1N2THlDTSTOekoS
-         oD5A==
-X-Forwarded-Encrypted: i=1; AL+hErHJk+7K8yoJs31f+Gk2CNEvgEGQnd9ojS6CgpUu6ma/QTTSkS4ekLresIk0Wv2UckC2Fonm7ow=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkMh5/0T/jz2hEkp/RkghZ9eHJMCB1Gq6QAKoNWGtGXujlPI29
-	ky4hGbZ5enB/bBapf84liYI295R2rRR+KfA1uxureQ9mwyZPKsmjdUgDkk4bzrcV4ab9+Pzs2DL
-	R9+lxuKcgkyZUaRgPsGtXgq98W6sTCIM=
-X-Gm-Gg: AZFdTZfxdES7AW5glx4lNAYIt6DM4++bCXQrIjAvuBFhh4gufizx7ZeRDlm+o/HHn+n
-	y8e66l8arYiDLhejBMw0m0vjSjjYD26Et+Q92HJAPj+lEueAgGTVQTir19Y8jA0wjXyFiAOZTyT
-	7L7XBjzjvrUErIZlYcH9M1A6PA/JVCHnnZEhcJl6dWpckaC0IR1XHACfwpQip0J3OcE+OwJRAcH
-	E52zbxqA/uiu6yN5XhPQu9a84FHaFlTGpfHKeeQoc8IouJcB+YQrSO1k5HclhIWG0TSFLDYD571
-	rvmWxKBYX+uCjEvprTHVEmfnWDUO3yCaIEO9DG8McGZ0qEuPj2AfYJvH6o0JIMtTEBXCBrwG8n9
-	9JW9KU6rSLWUGmohNdSYuo+ESPUlJ78Cn1mGzeMqYa4J8NDqtOR9DcuLMTGa72Ibf2JL6UUtZTR
-	mi6WDFF5U93jpW0+ssVZ0RE7imHKobzzYmatICwsnOBSZ8VVVGZa9OngJu8kD9KOa1JXN9uv9O6
-	cG4+AK8vuBZI1ClG+nQMrR+Gpai0tlOy6FoiVKjCxL+fX04j3w=
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocVKsihH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BE651F0092B;
+	Sat,  5 Dec 2026 17:27:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796491681;
+	bh=Uyj8EacGDHZUlL4t99RmrV1Fy/9SDh9CXKwXWlbGRAk=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ocVKsihHKc7hUtUolFLM4u9MaaeKoorqgUPf2TthWexVqPyHJCfPiybaUb0GnBKjL
+	 PHadF6QJCbhdpkN981/NLTX70lVrF5Yn6YSHDApvcGGBZpDJtu7W8ecYSRfCK6y817
+	 2T2BZB2tqDq5UA8Qn4Wi6u40im55KQSG9fIFFMq56WVVbnH1K0GzV6GoSGCt9jnRGV
+	 hQh0OTIv2+vYbcX+U9jjceJQ8oUE+hIrlXfAkgwIsbzFdw1nWzlu12MEUazme4VAwb
+	 we1JN0VIrvOQfjhy/hut4mAMniFRqyzeCFJHykoaMhLFDGpitUKain4E2PkuU2K+rn
+	 WBHZSDVedoUBA==
+From: David Hildenbrand <david@kernel.org>
+To: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
+ Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>
+In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+Subject: Re: (subset) [PATCH v2 00/31] mm: various (urgent?) fixes, part 3
+Message-Id: <179649165994.7065.11530957760194134706.b4-ty@b4>
+Date: Sat, 05 Dec 2026 18:27:39 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,57 +104,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6000:24c9:b0:4bf:2f54:8389 with SMTP id
- ffacd0b85a97d-4d1e8dbcdf6mr13504786f8f.9.1796490835383; Sat, 05 Dec 2026
- 09:13:55 -0800 (PST)
-Received: from 138594053405 named unknown by gmailapi.google.com with
- HTTPREST; Sat, 5 Dec 2026 12:13:54 -0500
-From: yealux <azaalijani06@gmail.com>
-Date: Sat, 5 Dec 2026 12:13:54 -0500
-X-Gm-Features: Aa3M54q9yLVOrgRqrx4vE8O8R7YH_BYzxf55JK5sj_v2m-43Cmron-e8Wev5ZLI
-Message-ID: <CAMr8Ngr05M4bD_PbgLRYBNAkS2VAK8uYv7J3VBXj+BEdyS99fw@mail.gmail.com>
-Subject: [PATCH] net/sched: em_meta: reject out-of-range INT shift values
-To: jhs@mojatatu.com, jiri@resnulli.us
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	stable@vger.kernel.org, syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-The meta ematch stores the shift values from the userspace-supplied
-header without any validation. When a packet is classified,
-meta_int_apply_extras() shifts an unsigned long by that value, so a
-shift of 64 or more is undefined behaviour and triggers a UBSAN
-shift-out-of-bounds splat.
+On Fri, 04 Dec 2026 13:49:51 +0100, David Hildenbrand (Arm) wrote:
+> this is actually part 3. I didn't indicate part 2 properly, and it
+> caused confusion for people monitoring these fixes :)
+> 
+> So, here is another set of fixes for core MM that I will pick up once
+> reviewed. This time it's mostly shmem, khugepaged and some nasty, nasty
+> KSM things.
+> 
+> [...]
 
-Reject such configurations in em_meta_change(): if either value is
-of INT type and its shift is >= BITS_PER_LONG, fail with -EINVAL so
-the invalid filter is never created. Reproduced with the syzbot C
-reproducer: UBSAN splat before this change, clean run after.
+Applied, thanks!
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
-Cc: stable@vger.kernel.org
-Signed-off-by: yealux <azaalijani06@gmail.com>
----
- net/sched/em_meta.c | 5 +++++
- 1 file changed, 5 insertions(+)
+tree: mm/core.git
+branch: shmem-7.5.misc
 
-diff --git a/net/sched/em_meta.c b/net/sched/em_meta.c
-index 48bdd77df..608b78c9a 100644
---- a/net/sched/em_meta.c
-+++ b/net/sched/em_meta.c
-@@ -936,6 +936,11 @@ static int em_meta_change(struct net *net, void
-*data, int len,
- 	memcpy(&meta->lvalue.hdr, &hdr->left, sizeof(hdr->left));
- 	memcpy(&meta->rvalue.hdr, &hdr->right, sizeof(hdr->right));
+Applied patches will appear soon in mm-next, followed by linux-next.
 
-+	if (meta_type(&meta->lvalue) == TCF_META_TYPE_INT &&
-+	    (meta->lvalue.hdr.shift >= BITS_PER_LONG ||
-+	     meta->rvalue.hdr.shift >= BITS_PER_LONG))
-+		goto errout;
-+
- 	if (!meta_is_supported(&meta->lvalue) ||
- 	    !meta_is_supported(&meta->rvalue)) {
- 		err = -EOPNOTSUPP;
+Please report any outstanding bugs that were missed during review, so we
+can either drop the patch series or decide how to fix it up.
+
+It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
+though the patches have already been applied. If possible, patch trailers
+will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. Further, this is not a guarantee that the
+patches will go upstream. If in doubt, please check the listed branch.
+
+[01/31] mm/shmem: count only the swapped pages in the requested range
+        https://git.kernel.org/mm/core/c/28046f43
+[02/31] mm/shmem: don't skip parts of a split swap entry when punching holes
+        https://git.kernel.org/mm/core/c/cd1c5034
+[03/31] mm/shmem: reject userfaultfd fills during hole punch
+        https://git.kernel.org/mm/core/c/72b51473
+[04/31] mm/shmem: fix commit limit bypass with very large shmem sizes
+        https://git.kernel.org/mm/core/c/820780de
+[05/31] mm/shmem: don't pin inodes with eviction held off in the huge shrinker
+        https://git.kernel.org/mm/core/c/21090d29
+[06/31] mm/shmem: seal the size of SysV and shared anon files
+        https://git.kernel.org/mm/core/c/ec05e6db
+
 -- 
-2.56.0
+Cheers,
+
+David
+
