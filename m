@@ -1,54 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796490029;
-	b=2Wz1O8nNGBDMDNrSLeMDlCWUGjQiuWCIWMLQwcyrleb2Q0QAacoocqMaU7xqgJS/D2F0
-	 fqviXWPPMkEOTX3eKwhrJ6yd4OLNdojGgQMadIlfredpxnc3kyt6bVLweMLex54iCrL0u
-	 Ao5Czed2NrWNg+wFRERiKFOUSXSvYZz551v7oE8l6KPzQ/sAjNB62Fv4Huj2zQXhrVzl2
-	 NzAWNbscg5Ly5XiiB7yFf5H8fPcrFK2VKli/TQw+MQB/jHQos1Tfp7hYQ6deuZlYuFJBt
-	 5pFdx7ayxwGXuWmLm/m68UP8v6w/bnzq4Cv4jVTetLHzU7TLS8EoG2yYzlRLYrc1PaQ==
+	t=1796490276;
+	b=UV2LCBfWEIfEBZ8SpsHKbhNd8xjGgNMIaJ7V+mMFH7dh6eVAgUFd5JIEweFpwHUk9vg8
+	 ZvVA+0VLfQkVNPIdDpayycn9dzfXdQ95vxUu54nVMiYQD6qTIBeWZIJywFP1CKHl4aJxF
+	 1WSyCrh8xrdwS/qyGIIrSebEu+5tGz+Vu39x1KjTt4WwD76H7B17jLU3Zo0NNt5WehlRV
+	 BaXM9LibDAd6WpeD7y8GI4CkTx/GqYyQjsytnYnc1CxVRU0xvuRAirDCvFY2cHxRikydz
+	 9Ui0nODSoiiuFte3Nhu30Cjjyr/FCQGe6RMW+Qwq2fXIKc/Cx7MU/nFWMjTzZVyTkKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796490029;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=gwWkEdx0jIExOs3qcMksX5WA/5sMueoy1VEu3Qk6PUc=;
-	b=VnX2AHsqd/nYKL6g5wGqcwTVPe5D5B/BWcC+dGLK5PuyGq2bMc9LEiJGJdPdRil1Gj4q
-	 rcrG5gHxgH1TG1fpYgMmuuFRAuvYRA29c0FDYzL/XXNin495Y8tSdZZAh/JFQENgtmIq7
-	 98ubs3hDxPhyj0vBb2E3MRQUXx+lBBIa0dqtqDyEEBnd43I4BhFU9cc14bg3hjrk4vThF
-	 zZNpqfD6yAr3BLyQjv6/jhXYL68zaDU9M3oGl4UZLPx7qd3D+1pYdmV5h8GXN5iXx0CRs
-	 7V0rt7yaIQ7Vg4boPSJtYkkiuzAxDT76mii5iMCyMRhm45YAstkWLt0GC7Z919VkcUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796490276;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4AGUHyy6TPKB3+3yBE5vT/PrOQUd0LlsqdUM+XxfJUc=;
+	b=TBOegRON92aXjgVKTbi2qwrm3orxJegQv+udECqoKrc3+lIeXoRmB4EYdOGPUYWjVLN3
+	 JIT6mXxQA7q4Cn7lLprM/6qzHLu5zvDh6igbUvHOCj2Kag9S+Os5J0k+R3YtfGb78k9Ol
+	 Unvtqs4nkajt+8Kw5G54EZnrNmscIp48jp1uEpdOdTWrz6cCyvCkeBVea1HB6K42bZ74z
+	 5+xHZtxCnemWb2cGVwZoTrzmeXFUPqmN5gdBEb8SbDGz1g3NQc0pijMoc9A/cripPXf6i
+	 6om7+Pi75l6aJDQtdMn1pxBTl0IMssbm5iH88NfXF3pZG4jN4CpFa1bNfEpoqtN7L3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DE631606A31F;
-	Sat,  5 Dec 2026 17:00:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE631606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaKgnP2y;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C3AD606A322
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 17:04:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C3AD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaKgnP2y
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8dfd285e3b9so240121b3a.1
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 09:04:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=gwWkEdx0jI
-	ExOs3qcMksX5WA/5sMueoy1VEu3Qk6PUc=; b=NVAGaS8SZQW8fkKynf3MxddVJW
-	Z0jN204Z5rpCzn6JqFUo7R2fjXDwEyf8jXLwKC9i90al5UNEnnPo0qZaxKNhILVN
-	kMXlbREITJzQhiW3Aps8GWBmsXM4oqZwsaaQkwx6xV5gYs56EirKQoXcXMA9Trqd
-	EzSW0DmTBXtENAEes=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkD2OP4mQxRriiSVAg--.33872S2;
-	Sun, 06 Dec 2026 01:00:23 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1796490275; x=1797095075; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4AGUHyy6TPKB3+3yBE5vT/PrOQUd0LlsqdUM+XxfJUc=;
+        b=IaKgnP2ybAjXbwtVHzztZcMrH34TScWGRETusgMLd7EWdVfrL7vqE1ZrphNL3la+iJ
+         g4defbrhVGn6nzpHQM81WEFAihmd8FvJXDaZAkEegrMXnWTWV7U/oZrtzqdgbv7Ised0
+         Od/XDE5biI/GjzUR4OVobeA8lfieJuZxprrfHMCIxEorKLJyFCYJgeJ49k54OO3ibgSw
+         MkBkVo94msp6DPyobdkt6ochl9Plgo+zneOBGXlQGruY4ZhLohX0v3tevRyaQVipamJr
+         hP7O2CXdfLrTgxQHLjOznsz7UEfxXMoboTZik7vN5RZ5Bs1loBJuxW8D+uZ8dpdKLqbH
+         FW4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796490275; x=1797095075;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4AGUHyy6TPKB3+3yBE5vT/PrOQUd0LlsqdUM+XxfJUc=;
+        b=QLo5I0E+a/vjigCO8WrIJ/K8ZSTFstPHErZv8Zcp0G2CUJCYgQDP4wNfe0nPCDx/ZR
+         MccGTsAyG4Y30bvPbDRljytM0egTiAQwH+8Genm6yUZMeU070JWBoZj2HcT4KrEpS+ls
+         7SN0F1uFaU4iOiTRqMD2ceWhF5NNOKe//3Mw1c0epN56wlFzsZkWXIrQcHyu1HirSEKi
+         BagZMuK1PpfKO1mHID3e1AheuMauooqodgx4/hI69/xFNQynXIQZYZT6SYq39QVhz2TV
+         yCorkJUAxR91ES9ZWltYFGr5Y7Zy4CId3/542irQ5d1B+4sIJxitMKHAkzAMN2FArzLs
+         nilQ==
+X-Forwarded-Encrypted: i=1; AL+hErHgbj/1z/ZZmQNxDn+x4UQ37qZGgyLK697wRiomk5DzFNrycvc2/5+FvgUSiiaa5GG7+wvyYW0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFo9tgS3Ox9PUzPjE42wmLJf+ap/ZuBpGrx9yaSJBazPsDSWa5
+	w0Hztq0lHOm5FrMD6ViWsF/jHpTPN0dKK7eQibmEZVbWBLz0bIrcniue
+X-Gm-Gg: AZFdTZdbpcy96GLSmrX9WiC3t7rfOWenjZRCkUJTX/YB4LVvOW98kqTR8qypiYUtPOx
+	HBJiBkcaMtbs1eKeC86akluyvUufYmdFQQyaKBxrguc4lNMlcjLpTNRrrkm1sBFZNcF5Tnbraxh
+	GeYuCDNuTiQAPxfu4umu42OcK3Ot/cTdb7mkXzCmqgrqynXDq/SjzThIua8Pa4JhHQ/6FMgjU62
+	T7B3m+B3Hck7nZYtwJ+tefsbIbDe5phvcLuqmJ5pZXs1XOp55i1FKsGx0TsS0qbVQwRgdUm3boT
+	r8ehHbWd5aIu5Gru2dcU8sxL4G6bxLjoYGRr7o8ptbt3V0LlePuJUSTPy7y1MvxIwUci2aR1vnC
+	Kp21Y7tArNLnhiR7dX4ezM9Nb0auegZsPli5UrCzxMpoqDRQ6kBN0lXU9Go2bJPRwItx2DZS+uf
+	CWeI0GHjwrjtZYOA+QJxuoYp03xy5C4tdjEOq44zEhcPFi40sUtxv7zegpepOIP3W9Er40fSO/0
+	w2SY9niY80nqCIS+4l3vqtW+JRKzAB04Y62fSfZ1JxUDYTelAnECHCgUfYl4jXuUkqTMLHr7pbY
+	4HKQ6JKT+Og67JDnjjbOG2Q+W8VKwtOveIugp/Pj0A==
+X-Received: by 2002:a17:90b:2b4d:b0:3b3:a6b0:8991 with SMTP id 98e67ed59e1d1-3b5e06ef022mr5093811a91.60.1796490274508;
+        Sat, 05 Dec 2026 09:04:34 -0800 (PST)
+Received: from ustb520lab-MS-7E07.. ([115.25.44.221])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddb881b3sm9270490a91.2.2026.12.05.09.04.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 09:04:34 -0800 (PST)
+From: Jiaming Zhang <r772577952@gmail.com>
+To: Andreas Gruenbacher <agruenba@redhat.com>,
+	gfs2@lists.linux.dev
+Cc: Theodore Ts'o <tytso@mit.edu>,
+	Al Viro <viro@zeniv.linux.org.uk>,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH] USB: serial: cypress_m8: fix write URB double-submission race
-Date: Sun,  6 Dec 2026 01:00:22 +0800
-Message-Id: <20261205170022.4906-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	Jiaming Zhang <r772577952@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] gfs2: skip gfs2_dirty_inode in PF_MEMALLOC context
+Date: Sun,  6 Dec 2026 01:04:24 +0800
+Message-ID: <20261205170424.3686244-1-r772577952@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,104 +99,68 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkD2OP4mQxRriiSVAg--.33872S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxCw1UXFW7Jr48tw47tw4kXrb_yoW5Ww4UpF
-	WfK3yFyFWDZr109w4DJr4jqr4UAan8WryfCry8W398AwsxX34kK3WIkr90gFyUJr9ag3yY
-	qF4qvrWrC3yUCwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JF
-	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxUInNVDUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUSD2sUK00IvwAAs0
 
-cypress_send() is called from both the tty write path and the
-interrupt-out URB completion handler.  It uses priv->write_urb_in_use to
-ensure that only one write URB is in flight, but the flag is tested in
-one critical section and set again in another, after the shared
-transfer buffer has been prepared.
+When VFS marks an inode dirty, gfs2_dirty_inode() writes updated inode
+fields to the GFS2 journal by locking the inode's cluster lock (glock),
+starting a transaction, and reading the inode metadata buffer, assuming
+the caller is not running memory reclaim:
 
-Two concurrent callers can therefore both observe the flag as clear and
-submit the same URB twice.  The host controller then tracks two
-transfer descriptors for one URB and the second urb_priv overwrites
-urb->hcpriv.  When the first transfer descriptor completes, the
-giveback frees the second urb_priv while its transfer descriptor is
-still queued on the endpoint ring.  The next submission then writes
-through the stale ring entry:
+	if (gfs2_withdrawn(sdp))
+		return;
+	if (!gfs2_glock_is_locked_by_me(gl)) {
+		ret = gfs2_glock_nq_init(gl, LM_ST_EXCLUSIVE, 0, &gh);
 
-  BUG: KASAN: slab-use-after-free in prepare_transfer
-  Write of size 8 at addr ffff888012dd1908
-  ...
-  prepare_transfer
-  xhci_queue_bulk_tx
-  xhci_urb_enqueue
-  usb_hcd_submit_urb
-  cypress_send
-  cypress_write_int_callback
+When a filesystem is mounted with MS_LAZYTIME, timestamp updates only
+set I_DIRTY_TIME on the in-memory inode instead of writing metadata
+right away.  Since commit 0ae45f63d4ef ("vfs: add support for a lazytime
+mount option"), dropping the last reference to a linked inode in iput()
+flushes I_DIRTY_TIME via mark_inode_dirty_sync() into ->dirty_inode().
 
-The stale transfer descriptor later causes a general protection fault
-in xhci_td_cleanup().
+During memory reclaim, tasks run with PF_MEMALLOC set and shrink cached
+dentries via shrink_dentry_list(), calling iput() and gfs2_dirty_inode()
+under PF_MEMALLOC.  When the inode's metadata folio is no longer cached
+in the glock address space, refreshing the glock or reading the inode
+buffer calls gfs2_getbuf(), passing __GFP_NOFAIL to __filemap_get_folio().
 
-Set write_urb_in_use while testing it, so that setting up the transfer
-buffer and submitting the URB are covered by the same guard, and clear
-it again when there is nothing to send.
+A PF_MEMALLOC task cannot enter direct reclaim to free pages for itself.
+When free memory sits below watermarks, that __GFP_NOFAIL request hits
+WARN_ON_ONCE(current->flags & PF_MEMALLOC) in __alloc_pages_slowpath()
+and can loop forever once reserves run out, while locking glocks under
+PF_MEMALLOC can also deadlock with the distributed lock manager (DLM).
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Triggering this requires a GFS2 filesystem mounted with MS_LAZYTIME
+(CAP_SYS_ADMIN to mount an image, or unprivileged file access and memory
+pressure once such a filesystem is mounted).
+
+Return early from gfs2_dirty_inode() when PF_MEMALLOC is set on
+current->flags, matching GFS2's existing PF_MEMALLOC guards in
+fs/gfs2/super.c so opportunistic lazytime flushes during dcache reclaim
+neither block on glocks nor issue __GFP_NOFAIL metadata allocations.
+
+Fixes: 0ae45f63d4ef ("vfs: add support for a lazytime mount option")
+Closes: https://lore.kernel.org/lkml/CANypQFYMFA8zM_PE+0omF7neUmXFJ+iHJLxpkAhWgsx_6ObCcg@mail.gmail.com/T/#u
 Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Assisted-by: Antigravity:Gemini
+Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
 ---
- drivers/usb/serial/cypress_m8.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ fs/gfs2/super.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/usb/serial/cypress_m8.c b/drivers/usb/serial/cypress_m8.c
-index 78fb1389b34c..340863affc65 100644
---- a/drivers/usb/serial/cypress_m8.c
-+++ b/drivers/usb/serial/cypress_m8.c
-@@ -703,6 +703,7 @@ static void cypress_send(struct usb_serial_port *port)
- 		spin_unlock_irqrestore(&priv->lock, flags);
+diff --git a/fs/gfs2/super.c b/fs/gfs2/super.c
+index 04bb4cf787d4..3ec6599a36e6 100644
+--- a/fs/gfs2/super.c
++++ b/fs/gfs2/super.c
+@@ -497,6 +497,8 @@ static void gfs2_dirty_inode(struct inode *inode, int flags)
+ 
+ 	if (gfs2_withdrawn(sdp))
  		return;
- 	}
-+	priv->write_urb_in_use = 1;
- 	spin_unlock_irqrestore(&priv->lock, flags);
- 
- 	/* clear buffer */
-@@ -739,8 +740,12 @@ static void cypress_send(struct usb_serial_port *port)
- 					&port->interrupt_out_buffer[offset],
- 					port->interrupt_out_size - offset,
- 					&priv->lock);
--	if (count == 0)
-+	if (count == 0) {
-+		spin_lock_irqsave(&priv->lock, flags);
-+		priv->write_urb_in_use = 0;
-+		spin_unlock_irqrestore(&priv->lock, flags);
- 		return;
-+	}
- 
- 	switch (priv->pkt_fmt) {
- 	default:
-@@ -754,10 +759,6 @@ static void cypress_send(struct usb_serial_port *port)
- 	dev_dbg(dev, "%s - count is %d\n", __func__, count);
- 
- send:
--	spin_lock_irqsave(&priv->lock, flags);
--	priv->write_urb_in_use = 1;
--	spin_unlock_irqrestore(&priv->lock, flags);
--
- 	if (priv->cmd_ctrl)
- 		actual_size = 1;
- 	else
++	if (current->flags & PF_MEMALLOC)
++		return;
+ 	if (!gfs2_glock_is_locked_by_me(gl)) {
+ 		ret = gfs2_glock_nq_init(gl, LM_ST_EXCLUSIVE, 0, &gh);
+ 		if (ret) {
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.34.1
+2.43.0
 
