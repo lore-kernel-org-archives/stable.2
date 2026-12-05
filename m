@@ -1,63 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796456711;
-	b=1cPhPO5h5+IcG1t55qPVplV6Y/JG44l+rQc7GsODFcfOOgsINor+7o+uRb/vaZRwO0nW
-	 DbaJgG0TP9Udc121L0fYjni+0TZVPflu5a/Rz6DJ0iRZenGbx93/yEWzBD5aBighRumZb
-	 tq4ZeXpjS8QS4C3n/gWD/cSqqkURTtzkoaCbM5G9A2wZt4R1k2saCv8CnkA58f9eCWcmc
-	 B0vAuDg0E/Dj8EhEVEgzkS3+ZbhP1q45/KPcQlSc4uChLDeiMXX2aZHARSWcstrYGHrJt
-	 d7vSoZ5bhop6feuKdfAesK4Oy6ei9JxrQj9u64uLvjG3fa83mBzewYM56OxkmQ7038w==
+	t=1796456721;
+	b=aKEBFFKt+V8HpqrqOCEel3D2b0hdbX2iJuqkB/w/sXwY/X92gQKrZHZwU2F8q/ClVuXT
+	 SVeTtQf7UFLqKtTEPR8JUtEaSopnwDdPpppKwy8FXq1Q5zEFMUWiKkNjUaxlSDyj/7nJz
+	 R28OGfwwOye2NlrXUQ5hAiDfoVB8ywuGAfIagHffz6kflnetGsZRyDh3pr3m8Rpmz9h8a
+	 aPuwvLQOz/k+GTP98b32XePky+W6jzteMf9eUrNjjL++9cjWNZHYJm10/FpJ5YuNPs/cu
+	 T/3dcWXMxZO31XSG9RFXjvfccGnXHAx3bLO1h2Osci2ss4WE2CjcY+54rCrgM0dOnMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796456711;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Vm0DcFBX4SisIbCjRq6jhZYUZKIOe6ntEIrRa9/eBSM=;
-	b=Np6J1BMctQhuIqXmEUbdK0tzlFGAR6Lav9L7Wp0hiM9kTb1QIddI1pZ5NI6be4BZzFjG
-	 I/h/s+vjNHp57joCQZkI/tShKUpWV9DyBe+kxLcliKDfgygOItR4Y6xE/RTQI9Orkwf94
-	 zlZSi1xb+1MRyeuhudugb6iDvQIJeoPH6BwkeZ7nZrZ9vVUx4Jsy5LUbMtyHAZW8hueMT
-	 iNZDcoxU/3f2XTJrRrP3f2e3UPVxfUI4ySUkxMjdhukrtXBKZlFpOcYk1MzuYZpx250Tm
-	 dSUA+w1W40O3Y1MDJ9aoMmWZjKgycNR1oFE2NKrC0dOLf0lsDIZhbnWuNzv2N4cDDfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796456721;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CtnnIxmHId6mClR2+aa3QsearGpuzqI+DMsh2QY8TdE=;
+	b=K958YkL8cRVXQIlKr4T1/mHggRb/uHj268tTDLG1YI8lqO9Ak7nWDaLeWNYquGshGRmR
+	 sm+btcmo2lBdljenBsnbBrm/jhjYdehSHpa02W5dveAZekBytmpl/Kumy1nT3uJrXvjt8
+	 ZN966pJpPkTQUIJF/5tjepQf+LEYkVCy56Hxpwy3I0RIGm6OTv68J8x3DQ8mZe7xgov5c
+	 JguHSnYVQ9gpyJrVjcojULBjlcXFnFyIQTbEpKbPkjg5kjo9OzjO+1SGIO1YF6r2yhZAd
+	 pIvOW0u3VvdnyP1feYHNAYhbwk2KXc7+u07AtnVXAIGug+CHBdasErpPonNLRDdfs1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=A3k+jNnV;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=COpiusTw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB585606A330;
-	Sat,  5 Dec 2026 07:45:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB585606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD23606A322;
+	Sat,  5 Dec 2026 07:45:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=A3k+jNnV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Vm
-	0DcFBX4SisIbCjRq6jhZYUZKIOe6ntEIrRa9/eBSM=; b=A3k+jNnVQOsz95cbfu
-	0VlmfIeaEdAbuH2kN8O6qBGTNK4hIgHpmX2fzoVqp/UPVIG42j8t95JYa4XP6+/8
-	rscS/UD/PXEOgAjMhvtVAwU1HbrCaSw4cASyoCVOVxZ8cXS5+Yv9+TpZn3hFCDsz
-	rim8FVRNsyOsNVwafBAaurink=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgD3UXXawBNrB9PpIw--.46930S2;
-	Sat, 05 Dec 2026 15:44:27 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Horatiu Vultur <horatiu.vultur@microchip.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
-	UNGLinuxDriver@microchip.com
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: lan966x: defer vcap deinit until after ports and debugfs teardown
-Date: Sat,  5 Dec 2026 15:44:26 +0800
-Message-ID: <20261205074426.84167-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=COpiusTw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FCD61F00936;
+	Sat,  5 Dec 2026 07:45:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796456720;
+	bh=CtnnIxmHId6mClR2+aa3QsearGpuzqI+DMsh2QY8TdE=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=COpiusTwKWcHw8SMHsFI51ndtjIUdvt4FvbQ4l+TGvyawS7DIVbxveeVzIzi2bnS6
+	 tibXuCgWKI7sxkTjMb74ky7hf2wsIlHLLEpYr2citdac/QmV+7DSNVCGDXzgJcgLA0
+	 X7tK+yskrSKiucWwaaHkj2pKDg8MIwrs0AT5/LGPs/ikan0Iy5QwLdFOeRNBwlGpZF
+	 hJDKT+sWhvZntT6DSPZG3V/bROL7GrpnIEP5mPH4xGPii1JEsOZ3/VnVz4gq5VlP5/
+	 padMLGIcIP6kbgaXS5IK2WZXWbIo/8lURkNKIPW8igijNBfDh0g+WEjKliXD4xFUrV
+	 GyqhB7xQBIGuA==
+Message-ID: <50959303-c31a-4bd8-abb1-a0fb153571c0@kernel.org>
+Date: Sat, 5 Dec 2026 15:45:17 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,68 +51,165 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org, jaegeuk@kernel.org, Daeho Jeong <daehojeong@google.com>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net
+Subject: Re: [f2fs-dev] [PATCH 6/6] f2fs: atomic: fix to disallow shrinking
+ atomic file via truncate
+To: Daeho Jeong <daeho43@gmail.com>
+References: <20261201110842.1825797-7-chao@kernel.org>
+ <20261201110842.1825797-12-chao@kernel.org>
+ <CACOAw_w2SJMeKaf6B+=7OEYjfzPpF2rBiyX0HZwN726j5mFbyA@mail.gmail.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <CACOAw_w2SJMeKaf6B+=7OEYjfzPpF2rBiyX0HZwN726j5mFbyA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgD3UXXawBNrB9PpIw--.46930S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww4DXw1DKryrZr4rJFW8WFg_yoW5JF1fpa
-	18Ja43G3ykKF43J3W8J397A3yYga45KryvgFWxCw1rW3ZxCr4q9r1UArWa9r1DtrWFgF13
-	Jw4Yyw18Xr1DZwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jXb15UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hsGVmsTwNut0AAA37
 
-In lan966x_remove(), lan966x_vcap_deinit() destroys ctrl->lock and frees
-lan966x->vcap_ctrl before lan966x_cleanup_ports() unregisters the netdevs
-and before debugfs_remove_recursive() tears down the vcap debugfs entries.
-Unregistering a port with active TC flower rules, or concurrent TC, PTP,
-or debugfs accesses, can dereference the freed vcap_ctrl pointer.
+On 12/4/26 02:08, Daeho Jeong wrote:
+> On Tue, Dec 1, 2026 at 3:09 AM Chao Yu via Linux-f2fs-devel
+> <linux-f2fs-devel@lists.sourceforge.net> wrote:
+>>
+>> From: Chao Yu <chao@kernel.org>
+>>
+>> In f2fs_setattr(), truncating an atomic file to a smaller or the same size
+>> calls f2fs_truncate() on the original inode, which can't be rolled back by
+>> aborting the atomic write:
+>>
+>> 1. It zeroes and dirties the partial last block via the original inode,
+>>     while the folio may hold uncommitted data and have lost its atomic flag
+>>     after it was written back to the COW inode, and it frees committed
+>>     blocks beyond the new size:
+>>
+>>     write 10000 bytes of 0x41, fsync       committed data
+>>     ioctl(F2FS_IOC_START_ATOMIC_WRITE)
+>>     pwrite(904 bytes of 0x55, 4096)        uncommitted data
+>>     sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
+>>     ftruncate(5000)
+>>     sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
+>>     ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
+>>
+>>     After the abort, the original file has 904 bytes of aborted 0x55, and
+>>     one 4KB block of zeroes, w/ 4KB or 16KB blocks.
+>>
+>> 2. In atomic replace mode, i_size only covers the new data, so even
+>>     truncating to the current i_size frees committed data:
+>>
+>>     write 512KB, fsync                     committed blocks 0..127
+>>     ioctl(F2FS_IOC_START_ATOMIC_REPLACE)   i_size = 0
+>>     pwrite(0, 100000)                      written to COW inode
+>>     ftruncate(100000)                      frees committed blocks 25..127
+>>     ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
+>>
+>>     After the abort, 103 of 128 blocks of the original file are zeroes,
+>>     w/ 4KB blocks.
+>>
+>> SQLite, the major user of atomic write, never shrinks the database file
+>> in an atomic write, it only shrinks it after commit. So let's return
+>> -EOPNOTSUPP for shrinking an atomic file, as commit 06dfe4a7eb69 ("f2fs:
+>> disallow mmap write and data-modifying fallocate on atomic files") does
+>> for FALLOC_FL_PUNCH_HOLE and FALLOC_FL_COLLAPSE_RANGE, and skip
+>> f2fs_truncate() when truncating it to its current size. Extending an
+>> atomic file is still allowed. Then ftruncate() returns -EOPNOTSUPP in 1.,
+>> and the original data is intact in both cases.
+>>
+>> Fixes: 3db1de0e582c ("f2fs: change the current atomic write way")
+>> Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
+>> Cc: stable@vger.kernel.org
+>> Cc: Daeho Jeong <daehojeong@google.com>
+>> Signed-off-by: Chao Yu <chao@kernel.org>
+>> ---
+>>   fs/f2fs/file.c | 15 ++++++++++++++-
+>>   1 file changed, 14 insertions(+), 1 deletion(-)
+>>
+> 
+> Hi Chao,
+> 
+> Shrinking is rejected w/ this patch, but extending has the same problem as
+> 1.: f2fs_setattr() calls f2fs_zero_post_eof_page() w/ writeback, so
+> fill_zero() dirties the EOF block via the original inode w/o the atomic
+> flag, and do_zero_post_eof_page() writes it back. If the folio holds
+> uncommitted data and has lost its atomic flag, the data is written to the
+> original inode:
+> 
+>    write 10000 bytes of 0x41, fsync       committed data
+>    ioctl(F2FS_IOC_START_ATOMIC_WRITE)
+>    pwrite(904 bytes of 0x55, 8192)        uncommitted data
+>    sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
+>    ftruncate(20000)
+>    ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
+> 
+> After the abort, the original file has 904 bytes of aborted 0x55 at 8192,
+> and still has them after a remount. This is on dev-test w/ this series
+> applied, w/ 4KB blocks, and it is the same w/o the series. W/o the
+> sync_file_range() or the ftruncate(), the data is intact.
+> 
+> So how about rejecting any size change of an atomic file here, as in [1]?
+> SQLite doesn't seem to need to extend it via truncate either, as it extends
+> the database file by writing the last page.
+> 
+> [1] https://patchwork.kernel.org/project/f2fs/patch/tencent_13F84AEDEBCC170BE121ADA2D44EA69CEA07@qq.com/
 
-Move lan966x_vcap_deinit() after lan966x_cleanup_ports(),
-lan966x_ptp_deinit(), and debugfs_remove_recursive(), and clear
-lan966x->vcap_ctrl before freeing it.
+Hi Daeho,
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+Actually, I kept extend truncation intentionally, as I investigated that SQLITE w/
+atomic write will do this during commit phase, I don't want to break this to cause
+any regression.
 
-Fixes: b053122532d7 ("net: lan966x: Add initial VCAP")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/net/ethernet/microchip/lan966x/lan966x_main.c      | 2 +-
- drivers/net/ethernet/microchip/lan966x/lan966x_vcap_impl.c | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
+And previously, I noticed the post eof issue, and fixed in another 'post eof' patchset,
+which was in my tree below, I have not yet had time to send them to mailing list, sorry.
 
-diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_main.c b/drivers/net/ethernet/microchip/lan966x/lan966x_main.c
-index b8696fc7e..7b0c82cc9 100644
---- a/drivers/net/ethernet/microchip/lan966x/lan966x_main.c
-+++ b/drivers/net/ethernet/microchip/lan966x/lan966x_main.c
-@@ -1329,7 +1329,6 @@ static void lan966x_remove(struct platform_device *pdev)
- 	struct lan966x *lan966x = platform_get_drvdata(pdev);
- 
- 	lan966x_taprio_deinit(lan966x);
--	lan966x_vcap_deinit(lan966x);
- 	lan966x->ops->fdma_deinit(lan966x);
- 	lan966x_cleanup_ports(lan966x);
- 
-@@ -1342,6 +1341,7 @@ static void lan966x_remove(struct platform_device *pdev)
- 	lan966x_ptp_deinit(lan966x);
- 
- 	debugfs_remove_recursive(lan966x->debugfs_root);
-+	lan966x_vcap_deinit(lan966x);
- }
- 
- static void lan966x_shutdown(struct platform_device *pdev)
-diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_vcap_impl.c b/drivers/net/ethernet/microchip/lan966x/lan966x_vcap_impl.c
-index eb28df80b..feeb9fd33 100644
---- a/drivers/net/ethernet/microchip/lan966x/lan966x_vcap_impl.c
-+++ b/drivers/net/ethernet/microchip/lan966x/lan966x_vcap_impl.c
-@@ -780,6 +780,7 @@ void lan966x_vcap_deinit(struct lan966x *lan966x)
- 		lan966x_vcap_admin_free(admin);
- 	}
- 
-+	lan966x->vcap_ctrl = NULL;
- 	mutex_destroy(&ctrl->lock);
- 	kfree(ctrl);
- }
+Please take a look.
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
+https://git.kernel.org/pub/scm/linux/kernel/git/chao/linux.git/commit/?h=bugfix/common&id=2ecf6804d6b58b01402260c140115a6a357ca6f5
+
+Thanks,
+
+> 
+> Thanks,
+> 
+> 
+>> diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+>> index 5ad772a41f9b..fcf326e3d19b 100644
+>> --- a/fs/f2fs/file.c
+>> +++ b/fs/f2fs/file.c
+>> @@ -1279,6 +1279,14 @@ int f2fs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+>>                                  F2FS_BLK_TO_BYTES(sbi, CAP_BLKS_PER_SEC(sbi))))
+>>                                  return -EINVAL;
+>>                  }
+>> +
+>> +               /*
+>> +                * Shrinking an atomic file would change the original inode,
+>> +                * which can't be rolled back by abort, as for fallocate().
+>> +                */
+>> +               if (f2fs_is_atomic_file(inode) &&
+>> +                   attr->ia_size < i_size_read(inode))
+>> +                       return -EOPNOTSUPP;
+>>          }
+>>
+>>          if (is_quota_modification(idmap, inode, attr)) {
+>> @@ -1338,7 +1346,12 @@ int f2fs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+>>                  }
+>>                  truncate_setsize(inode, attr->ia_size);
+>>
+>> -               if (attr->ia_size <= old_size)
+>> +               /*
+>> +                * Nothing to truncate for an atomic file w/ the same size, and
+>> +                * f2fs_truncate() would change the original inode.
+>> +                */
+>> +               if (attr->ia_size < old_size ||
+>> +                   (attr->ia_size == old_size && !f2fs_is_atomic_file(inode)))
+>>                          err = f2fs_truncate(inode);
+>>                  /*
+>>                   * do not trim all blocks after i_size if target size is
+>> --
+>> 2.49.0
+>>
+>>
+>>
+>> _______________________________________________
+>> Linux-f2fs-devel mailing list
+>> Linux-f2fs-devel@lists.sourceforge.net
+>> https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
 
