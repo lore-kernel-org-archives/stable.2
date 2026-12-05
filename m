@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796503636;
-	b=sd8d3NpPimDFPYXKCp5PeE9d0pvjq2ryRO2wEmUGZUrweB4NpzpbwoFuSkIfmcK/6HyU
-	 Yd9wOWjGJ/4BcibLemAt3xnKO3zuQDzYQzUmOAJLJsmWvrN7Df6HijWi9Klo/Z+RL8kSB
-	 OkWMLMj7ZrGBByd3Jzmz94x5CKkKtcsy4EYTsbAFCbgGQRXCyNpxcDTr7Xb+RAEs+iiNo
-	 UspMhkfSJWOmBfWFoIaN0XFgheyC8h3AUTt78t11sV5tYcNS7ALQeWkPspALpqXJWrEi/
-	 qwNyfjao6OthJlQpOGSLM+0i2Z3lxt7QNHX8iHahhJiO+KSt23vjPuZOEaouvLSLqPQ==
+	t=1796503637;
+	b=uWvhNupai7oROOIbLCcHL7qj/gdQZYHH8g+5uUclEvH/POXGHV5mTngf9UBskSHxmS63
+	 P6ucdtBSnudX+Efe01dZBvM1F7FRZBUVlAP83B/anHQQK6qogz8/GB2FN6nAuAGF7vj4A
+	 +nu2ujxcu3Od9CFUxFOc3EFuol6p4o5H+dBBn4uK/lNa/uCcmNgn6T+8ZoMKSlH/+k339
+	 1xl6zd+I68fPTO1FxOIWVCajwevNTHSWQ4JMApnz+S6TG5Xok5YB717E7sfyqmYjPd9eP
+	 X9vDbGM1yQYbLFH3Gj5k6SFslrLmOkV3et4Z1iObwYkd3RyncjAlqobLo0yG4kTpKsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796503636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796503637;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=XH63igpK+l2N7LHZ6lM1IJCg3O4ql2U9tk+QK/tUcBw=;
-	b=mi+JVqReiys+hIal4Om0jt+6moHyoU544wIyF9jc0Jn2Urr1CVoVpPT1GF1oUoxwd0rw
-	 5KXSnrYA7dAsVfurzczALnCvlv/a6th8bfnN80+6IYnHFteECpWc2XQzGQQF52ZBkJTyd
-	 pJ/M7wJfVBzAO54uWgNEVRVcb9234NWBG7WA/dIPHGGIYpHIAI1Os5cwKFGa+rYr1Oxaz
-	 xR4VUfAS29UB6+WPyk7wEql0TBRLcEZ43+VJd4FPOqI8nJWqzajPVq8FrcV8OgvSga55i
-	 GFYfoJZdYdHy2Tw6hNVtIZyyB8YJM341zeB2PXSYLXpsBB4qvoGPzYwsSr5wGXn5R3w==
+	bh=Xh82V5s1TsdGEHY0Wt8/3iT093xFdUDoRxApbKyDXCY=;
+	b=FBzIad2u+UL8SHCDJ/A1j03bEHCecUpWLNhRsMxau1jRKWGE+5VGVTlw+wd6TJ7LyMfT
+	 nxtf/JQMHMtxZR2oAPWucEwq2tR+9B4Vu5G1nIWZR+Q6S6QPB5L548d4TK8V1r3l1mvxI
+	 oujqyf9rRKJhZYBguuJ5lzgcXk9gVKifjz3BkzD/zHhXrfqhpf+Dxkj0WauhQSMGygUNG
+	 tuq3FeaytbNbcrVyF73h8xivrekQAOO0B6T/dnu19qKy02v4/J07X/MGBjS/VJkRRr12q
+	 RvgRsCRqlJkanIaSPSE9tqoEzbdWyTI0nlU3eg4HfLS9iUI5DmHNHrCu922flXpwmyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSWSJogO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FfZ9zN0+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35AD8606A334;
-	Sat,  5 Dec 2026 20:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59019606A330;
+	Sat,  5 Dec 2026 20:47:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSWSJogO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C44931F0092B;
-	Sat,  5 Dec 2026 20:47:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FfZ9zN0+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0621F00A07;
+	Sat,  5 Dec 2026 20:47:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796503635;
-	bh=XH63igpK+l2N7LHZ6lM1IJCg3O4ql2U9tk+QK/tUcBw=;
+	s=k20260515; t=1796503637;
+	bh=Xh82V5s1TsdGEHY0Wt8/3iT093xFdUDoRxApbKyDXCY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jSWSJogOw0jnj3Lirm+XKTsLykj63/3RXBJCrnt381UT/ZYYkmazsPQHKmxPIz/AG
-	 AlNaEyKdFMpYBDAtdkgW66iyuqk7pE8AwshS/TcECoJPn7sECealR3qhqxmC7/uS1L
-	 Pxf5IpTzzCim37e9MmHFmpI/syJbZksEcjztAXWdvbc4pI4Nt7/CLgb6DpxduEqd/v
-	 KmvH6uCKUUgay9WbbbGjRa5kQp1Hy/BgmNDAOovCsXwOuN8wuQMX2l2NnS6CL0vlBP
-	 ChgIISl6ORB/Y7WtK5yJRh25KR6sjpIrNGBL4fJToCbyXxMYctjjinYQon2YLFoous
-	 jXOm/QgtdmzNw==
-Subject: Re: [PATCH net v2 4/6] idpf: keep the mailbox up while tearing down
- vports on shutdown
+	b=FfZ9zN0+777kXCHriVrBKWtMseMQX0BX40jIXVpQHpRiagAuWfOdY1ku2zMgQ8LMk
+	 36b+A7mkbWRDzGUxkw+FmxurtqiU14rOUBh35ITFsnr2wG7MqdDFRAriNwZH2DQwFz
+	 +bKlHCscQlb39QXmnLZhZjnXy7Yta7yzDXNabgIBTnsD2YgTaSEhjsxGN7FCzDDYW3
+	 zo5Lo1EdVoKLlmN96w2R1nxxg14/LxHhoaHeHqPK12+Dnf0U+8f9vWbZErL9YpbIx5
+	 6IEj0zxvKY75fT/c4m+qniXasxKCSF9UBeABhGSWVFO6hvGE9vC90AUwN8ULMY3ojh
+	 2bRSvaKpbbgjg==
+Subject:
+ Re: [PATCH net v2 5/6] idpf: fix use-after-free in the PTP auxiliary worker
 From: netdev-bot+sashiko@kernel.org
 To: anthony.l.nguyen@intel.com
 Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
@@ -50,11 +50,11 @@ Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
  luckilystar08@gmail.com, emil.s.tantilov@intel.com, richardcochran@gmail.com,
  milena.olech@intel.com, konstantin.ilichev@intel.com, stable@vger.kernel.org,
  Samuel.salin@intel.com
-Date: Sat, 05 Dec 2026 20:47:14 +0000
-Message-ID: <179650363435.3148.5986441091831968573@kernel.org>
-In-Reply-To: <20261204194642.3048406-5-anthony.l.nguyen@intel.com>
-References: <20261204194642.3048406-5-anthony.l.nguyen@intel.com>
-X-sashiko-severity: Medium
+Date: Sat, 05 Dec 2026 20:47:15 +0000
+Message-ID: <179650363586.3148.10898143589779159807@kernel.org>
+In-Reply-To: <20261204194642.3048406-6-anthony.l.nguyen@intel.com>
+References: <20261204194642.3048406-6-anthony.l.nguyen@intel.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -67,221 +67,183 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 2 (1) · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] On shutdown, one slow mailbox reply makes the driver give up
-  on the rest of the device teardown, which can bring back the bug this…
-- [Medium] When the control plane stops answering, shutdown can now hang
-  for up to 60 s per PF.
+- [Low] The commit message describes the change in
+  idpf_ptp_update_phctime_rxq_grp()…
+- [Low] The patch puts rxq_grps_lock just after link_up in struct
+  idpf_vport (idpf.h) with the comment "Must be past the point…
 
 Pre-existing issues:
-- [Medium] idpf_mac_filter_async_handler() (idpf_virtchnl.c:3892) indexes
-  adapter->vport_config[] with the vport_id the device assigned…
+- [High] This problem wasn't introduced by this patch, but the patch only
+  fixes part of it.
 
 --
 
-idpf: keep the mailbox up while tearing down vports on shutdown
+idpf: fix use-after-free in the PTP auxiliary worker
 
-This commit sets IDPF_REMOVE_IN_PROG at the start of idpf_shutdown(). With
-the flag set, idpf_vc_core_deinit() keeps the virtchnl transaction manager
-up while the vports are destroyed, so the device is told the vports and
-queues are gone before a warm reboot. It also caps each teardown
-transaction at 500 ms through a new adapter->vc_xn_timeout_ms, and fails
-later synchronous ones at once after the first shortened one times out.
+This patch adds a per-vport rxq_grps_lock. The lock serializes publishing
+and clearing of rsrc->rxq_grps against the PTP auxiliary worker in
+idpf_ptp_update_cached_phctime(). The rxq_grps array is now built
+privately and published only once it is complete, the soft reset path
+clears the stale rxq_grps pointer in the cloned vport, and the split
+queue NULL check in idpf_ptp_update_phctime_rxq_grp() is changed.
 
-> diff --git a/drivers/net/ethernet/intel/idpf/idpf_main.c b/drivers/net/ethernet/intel/idpf/idpf_main.c
-> index 129bccaa6baa8..21be83dc82b1b 100644
-> --- a/drivers/net/ethernet/intel/idpf/idpf_main.c
-> +++ b/drivers/net/ethernet/intel/idpf/idpf_main.c
-> @@ -194,8 +194,18 @@ static void idpf_shutdown(struct pci_dev *pdev)
->  {
->  	struct idpf_adapter *adapter = pci_get_drvdata(pdev);
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf.h b/drivers/net/ethernet/intel/idpf/idpf.h
+> index 533b069d97f94..c2631ac35a8b4 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf.h
+> +++ b/drivers/net/ethernet/intel/idpf/idpf.h
+
+[ ... ]
+
+> @@ -406,6 +408,9 @@ struct idpf_vport {
+>  	bool crc_enable;
+>  	bool link_up;
 >  
-> +	/* As in idpf_remove(): keep the event task from being requeued, and
-> +	 * destroy the vports while the mailbox is still up.
-> +	 */
-> +	set_bit(IDPF_REMOVE_IN_PROG, adapter->flags);
->  	cancel_delayed_work_sync(&adapter->serv_task);
->  	cancel_delayed_work_sync(&adapter->vc_event_task);
-
-[Severity: Medium]
-
-Can this make a reboot wait up to 60 s per PF when the control plane has
-stopped answering?
-
-With IDPF_REMOVE_IN_PROG set here, idpf_vc_core_deinit() takes the
-remove_in_prog branch. That branch runs libie_ctlq_xn_shutdown() only
-after idpf_deinit_task(). idpf_shutdown() does not cancel stats_task, and
-idpf_deinit_task() waits for it while the transaction manager is still up:
-
-idpf_shutdown()
-  idpf_vc_core_deinit()
-    idpf_deinit_task()
-      cancel_delayed_work_sync(&adapter->stats_task);
-
-Suppose idpf_statistics_task() is already blocked in libie_ctlq_xn_send()
-on a GET_STATS that read vc_xn_timeout_ms before the WRITE_ONCE() below.
-It then waits in wait_for_completion_timeout() for the full
-IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC.
-
-Before this patch, shutdown took the !remove_in_prog branch, so
-libie_ctlq_xn_shutdown() ran first. That completes every waiting
-transaction, and the stats task returned at once.
-
-If the control plane is unresponsive, the stats task is blocked for most
-of each cycle (a 60 s wait plus the 10 s requeue). So it is likely to be
-in flight when shutdown starts. idpf_remove() already behaved this way.
-
-The commit message says "A request it already has waiting ... keeps its
-own timeouts". Is that meant to apply to shutdown too, given the stated
-goal that "an unresponsive control plane does not hold up a reboot for
-long"?
-
+> +	/* Must be past the point idpf_initiate_soft_reset() memcpy()s */
+> +	spinlock_t rxq_grps_lock;
 > +
-> +	/* Bound the teardown transactions started from here on, so that an
-> +	 * unresponsive control plane costs a single timeout. A reset or a
-> +	 * transaction that is already running keeps its own timeouts.
-> +	 */
-> +	WRITE_ONCE(adapter->vc_xn_timeout_ms, IDPF_VC_XN_SHUTDOWN_TIMEOUT_MSEC);
->  	idpf_vc_core_deinit(adapter);
->  	idpf_deinit_dflt_mbx(adapter);
+>  	struct idpf_ptp_vport_tx_tstamp_caps *tx_tstamp_caps;
+>  	struct kernel_hwtstamp_config tstamp_config;
+>  	struct work_struct tstamp_task;
 
-[Severity: Medium]
+[Severity: Low]
+This isn't a bug, but the commit message gives this reason for the
+placement:
 
-This is a pre-existing issue, not one introduced by this patch. Because
-the transaction manager now stays up during the shutdown teardown, async
-MAC filter error replies can be handled in a new window.
-idpf_vport_dealloc() also calls idpf_del_all_mac_filters() on shutdown
-now. In idpf_mac_filter_async_handler(), vport_config is indexed by the
-vport_id the device assigned, not by the driver's slot index:
+  The lock sits past the offsetof(struct idpf_vport, link_up) boundary
+  that idpf_initiate_soft_reset() stops its memcpy() at, next to the wait
+  queues and mutexes that are already kept out of the copy
 
-drivers/net/ethernet/intel/idpf/idpf_virtchnl.c:idpf_mac_filter_async_handler() {
-    ...
-	vport = idpf_vid_to_vport(adapter, le32_to_cpu(ma_list->vport_id));
-	if (!vport)
-		goto invalid_payload;
+Are there any wait queues or mutexes past link_up in struct idpf_vport?
+After this patch the end of the struct holds rxq_grps_lock,
+tx_tstamp_caps, tstamp_config, tstamp_task and tstamp_stats.
 
-	vport_config = adapter->vport_config[le32_to_cpu(ma_list->vport_id)];
-    ...
+The existing comments in idpf_initiate_soft_reset() describe the same
+fields:
+
+	/* This purposely avoids copying the end of the struct because it
+	 * contains wait_queues and mutexes and other stuff we don't want to
+	 * mess with. ...
+
+and:
+
+	/* Avoid copying the wait_queues and mutexes. We do not want to mess
+	 * with those if possible.
+	 */
+
+rxq_grps_lock is now only correct while it stays past
+offsetof(struct idpf_vport, link_up). Could the commit message and these
+comments be updated to describe the actual boundary?
+
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+> index 062d2f540254a..38cb91beacd07 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
+> +++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+
+[ ... ]
+
+> @@ -2097,6 +2098,11 @@ int idpf_initiate_soft_reset(struct idpf_vport *vport,
+>  	} else {
+>  		set_bit(IDPF_VPORT_DEL_QUEUES, vport->flags);
+>  		idpf_vport_stop(vport, false);
+> +
+> +		/* Drop the stale pointer in the clone, as rxq_grps was freed
+> +		 * by idpf_vport_stop().
+> +		 */
+> +		new_rsrc->rxq_grps = NULL;
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but
+is clearing only rxq_grps in the clone enough?
+
+idpf_vport_stop() also frees and NULLs rsrc->txq_grps, rsrc->q_vectors
+and vport->txqs in the live vport. new_vport still holds the old values
+from the first memcpy(), and the later copy writes them back:
+
+	memcpy(vport, new_vport, offsetof(struct idpf_vport, link_up));
+
+q_vectors and txq_grps are overwritten at the start of
+idpf_vport_intr_alloc() and idpf_txq_group_alloc(). vport->txqs is only
+reassigned in idpf_vport_init_fast_path_txqs(), which runs after
+idpf_vport_queue_grp_alloc_all():
+
+idpf_vport_queues_alloc() {
+	err = idpf_vport_queue_grp_alloc_all(vport, rsrc);
+	if (err)
+		goto err_out;
+
+	err = idpf_vport_init_fast_path_txqs(vport, rsrc);
+	...
+err_out:
+	idpf_vport_queues_rel(vport, rsrc);
 }
 
-idpf_vid_to_vport() maps vport_id to a slot through adapter->vport_ids[].
-Other users of the same list index by slot, for example
-idpf_del_all_mac_filters():
+Take a soft reset on an up interface, for example from ethtool -L/-G or
+an MTU change. If idpf_vport_open()->idpf_vport_queues_alloc()->
+idpf_vport_queue_grp_alloc_all() fails with -ENOMEM, does
+idpf_vport_queues_rel() then work on the stale vport->txqs?
 
-	vport_config = vport->adapter->vport_config[vport->idx];
+idpf_vport_queues_rel() {
+	...
+	idpf_xdpsqs_put(vport);
+	idpf_vport_queue_grp_rel_all(vport, rsrc);
 
-What happens if the device assigns a vport_id that differs from the slot
-index? The handler could work on the wrong mac_filter_list or hit a NULL
-vport_config. If vport_id >= max_vports, it could also read past the end
-of vport_config[] and then call list_del() through that pointer.
+	kfree(vport->txqs);
+	vport->txqs = NULL;
+}
 
-Should this use vport->idx instead?
+With an XDP program attached, idpf_xdpsqs_put() would read the freed
+vport->txqs[i]. Then kfree(vport->txqs) would free the same pointer a
+second time.
 
-[ ... ]
+Should the clone drop txqs as well, and possibly txq_grps and q_vectors,
+in the same way as rxq_grps?
 
-> diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-> index 854eb1f1ada4c..e7a8ccbc35857 100644
-> --- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-> +++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-
-[ ... ]
-
->  int idpf_send_mb_msg(struct idpf_adapter *adapter,
->  		     struct libie_ctlq_xn_send_params *xn_params,
->  		     void *send_buf, size_t send_buf_size)
->  {
-> +	u32 timeout_ms = READ_ONCE(adapter->vc_xn_timeout_ms);
->  	struct libie_ctlq_msg ctlq_msg = {};
-> +	int err = 0;
->  
-> -	if (idpf_is_reset_detected(adapter)) {
-> +	if (idpf_is_reset_detected(adapter))
-> +		err = -EBUSY;
-> +	else if (!timeout_ms)
-> +		err = -ETIMEDOUT;
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf_ptp.c b/drivers/net/ethernet/intel/idpf/idpf_ptp.c
+> index 71fe8b2a8b4e4..9b15973d2f7ec 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf_ptp.c
+> +++ b/drivers/net/ethernet/intel/idpf/idpf_ptp.c
+> @@ -348,9 +348,11 @@ idpf_ptp_update_phctime_rxq_grp(const struct idpf_rxq_group *grp, bool split,
+>  		}
+>  	} else {
+>  		for (i = 0; i < grp->splitq.num_rxq_sets; i++) {
+> +			if (!grp->splitq.rxq_sets[i])
+> +				continue;
 > +
-> +	if (err) {
->  		if (!libie_cp_can_send_onstack(send_buf_size))
->  			kfree(send_buf);
->  
-> -		return -EBUSY;
-> +		return err;
->  	}
+>  			rxq = &grp->splitq.rxq_sets[i]->rxq;
+> -			if (rxq)
+> -				WRITE_ONCE(rxq->cached_phc_time, systime);
+> +			WRITE_ONCE(rxq->cached_phc_time, systime);
 
-[ ... ]
+[Severity: Low]
+The commit message calls this change a fix:
 
-> @@ -219,10 +231,15 @@ int idpf_send_mb_msg(struct idpf_adapter *adapter,
->  	xn_params->xnm = adapter->xnm;
->  	xn_params->ctlq = xn_params->ctlq ? xn_params->ctlq : adapter->asq;
->  	xn_params->rel_tx_buf = kfree;
-> +	xn_params->timeout_ms = min_t(u64, xn_params->timeout_ms, timeout_ms);
->  
->  	idpf_mb_clean(xn_params->ctlq, false);
->  
-> -	return libie_ctlq_xn_send(xn_params);
-> +	err = libie_ctlq_xn_send(xn_params);
-> +	if (err == -ETIMEDOUT && timeout_ms < IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC)
-> +		WRITE_ONCE(adapter->vc_xn_timeout_ms, 0);
+  Also, fix the NULL check in idpf_ptp_update_phctime_rxq_grp(). The split
+  queue case took the address of a member before testing it, which can never
+  be NULL, so test the rxq_sets[] entry itself.
 
-[Severity: Medium]
+Is that description accurate? rxq is the first member of struct
+idpf_rxq_set:
 
-Can one slow reply from a control plane that is still alive cancel the
-rest of the shutdown teardown?
+struct idpf_rxq_set {
+	struct idpf_rx_queue rxq;
+	struct idpf_sw_queue *refillq[IDPF_MAX_BUFQS_PER_RXQ_GRP];
+};
 
-idpf_shutdown() sets vc_xn_timeout_ms to IDPF_VC_XN_SHUTDOWN_TIMEOUT_MSEC
-(500). The first -ETIMEDOUT under that cap sets it to 0. After that,
-every idpf_send_mb_msg() call fails the !timeout_ms check above and
-returns -ETIMEDOUT without putting anything on the ASQ. This happens even
-though idpf_is_reset_detected() still sees a live ARQ.
+So &grp->splitq.rxq_sets[i]->rxq has the same value as
+grp->splitq.rxq_sets[i]. The kernel builds with
+-fno-delete-null-pointer-checks, so the old if (rxq) test did skip NULL
+entries.
 
-DISABLE_VPORT is the first message sent from idpf_vport_stop(). If it
-takes longer than 500 ms, the rest of the teardown goes like this:
-
-idpf_shutdown()
-  idpf_vc_core_deinit()
-    idpf_deinit_task()
-      idpf_vport_dealloc()
-        idpf_vport_stop()
-          idpf_send_disable_vport_msg()            <- times out, cap set to 0
-          idpf_send_disable_queues_msg()           <- not sent
-          idpf_send_map_unmap_queue_vector_msg()   <- not sent
-          ...
-          idpf_vport_queues_rel()                  <- rings freed
-        idpf_vport_rel()
-          idpf_send_destroy_vport_msg()            <- not sent
-
-Every later vport is affected the same way. DEALLOC_VECTORS from
-idpf_intr_rel() is not sent either.
-
-idpf_vport_stop() ignores those return values. It frees the Tx, Rx and
-completion rings while the device may still have the queues enabled.
-Wouldn't that leave the device in the state the commit message
-describes, writing SW_MARKER completions into the next kernel's memory
-after a warm reboot?
-
-The commit message measured about 300 ms for DEALLOC_VECTORS on an idle
-control plane. That is 60% of the 500 ms budget, while the normal
-timeout is 60 s.
-
-Would a larger shutdown budget help here? Another option would be to set
-the cap to 0 only once the device also looks dead. Either would avoid
-dropping the teardown messages when the control plane is only slow.
-
-> +
-> +	return err;
->  }
-
-[ ... ]
+The new check is a reasonable cleanup. Since the array is now published
+only when fully built, the worker should not see a NULL entry anyway.
+Could the commit message call this a cleanup rather than a fix, so it
+does not suggest there was a separate NULL dereference?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204194642.3048406-1-anthony.l.nguyen%40intel.com
