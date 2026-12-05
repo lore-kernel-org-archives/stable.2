@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796512358;
-	b=WyrIHSvimXZQuuKXdckpJwuVOjeru8stvUrHSsLbo01I3ytow8SopTRcRuHP0uwLUviM
-	 TFKPBba31HUiW525Wn0Edjv7Yu9lKya+x8bXENNIKyC3s1LVcToOwGP0ydUrVGd0vVXO6
-	 TMlsn3DeQNt9XBydwL7eEWBmNso2YP90SenNfSSU4dXfwIXLN/9Jg3eTMKSJ/dBdd55pA
-	 a+2DdNrgES8qRHes+Yw/D1wPikuK69baIDlF+KazKw3dKy+x5lc40Zy/vAKcB6ERd5GTe
-	 04wiMpXnYsp0/PT5EPv4LBh3+Icyl+9k5RoJtkctkcYB0KPSHDHBBIa/ASCKGgaO3pA==
+	t=1796512360;
+	b=YA5Vj0vzaJ2c5irCeAv7X35kH1exWRAxFuDdQJQdN1FSGV0rkih36sFTpLe3tj+IJl67
+	 lC2d+Qsj36oWp2n7nitqn3QxTGsBarW3hGjevF6IaBsv5QW1Z48Nk0yiLya7DZX9UstJl
+	 ISYNkE0y9NmLpO+o7eTsPr42v7Vg78VnRT8J+bcpkJ8cAu0hBardrrgU4AGG3sxkmLy94
+	 fWSnqLn79tkgRLIxTvJ7HvELKOq6vPLAnsP78jpIo5OdLNshnprmKANdSDsoK1xZHOSQX
+	 XuEjrVDEIN5LcCXsIDr3WgVuZSVuXJzW1RFApPfG7663zKu3rv1rhx61O9F1lxGZKrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796512358;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796512360;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PrvfBNuRnAfMdIuvbH54nXw90gUzIJ/fMe/UMp8IYw4=;
-	b=AmBwDrErmayy/uqBn51+ZvJYpjqgWQ7Dn2nJtUAmB0p54U8q9Tm14mM/hx0wPQZzYDwZ
-	 8edxTw1ocHyMGCHuFgSmb25RcYLxvoJY/qEOg6lkhHZkqM6LS/pbHLrnJpf61cJDY+96Q
-	 MX1P6YCl1AKYdcp7hfKcjcPoC0gS+KoHUksMHBu06liW92a46sstxvsrOyADM7X+PkwfB
-	 e8oDtqX5CpFftIJSgxVkI2YIPH3Meb2gu9zpPuH4GMdMJA+B/Xs+7j0VmRZME6SJycnCQ
-	 BedndiH3NhVNux00eMyUWyeumgpdfEjw8T6EMJC0PexDDi+pvUYSEBXQ4plLEQIgYuw==
+	bh=HSX4ExF14mVsZ47ucDMvMVz2EkG9yFLQwDYHikOjQt8=;
+	b=lIvcQfpWOjoHthCgwL/Gv6vqxcu/jlJij2LsXd6J+3gjtalRvS0UJd6RG9ybOA+Sjmsr
+	 15YMxhiSozfdY4yFOwE36BMB/pTijPRY0/zew5J40iSVsFivRjDCbgkIICMpEGfPxKlyo
+	 3HtJ4W63CWOmZkobc1OUEKvc7eEiV3G+YzlHq0XN6GlllF5D/BLQhagZ48Dn75ejYvFnJ
+	 1DfG2dZhw9NpkMgKgd8lN4Pk4LbXTvza5sx/gpkGeUdQNCIq3JpBSRXN/2IBhGoqOmgSg
+	 tKlxhlOTALYAYqJq4skZj7SIv0+YRMdj41x81UtDvPzolV8Kfe+OeuICgrcSzkyBpdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=tZPYkScR;
-	arc=none smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=QexvuHmf;
+	arc=none smtp.remote-ip=209.85.161.41
+Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D23606A338
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 23:12:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9D23606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3AFF606A686
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 23:12:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3AFF606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=tZPYkScR
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-8629fc8ad64so1176943a34.1
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 15:12:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=QexvuHmf
+Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-6df5e315bd1so2205880eaf.2
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 15:12:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796512357; x=1797117157; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796512359; x=1797117159; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PrvfBNuRnAfMdIuvbH54nXw90gUzIJ/fMe/UMp8IYw4=;
-        b=tZPYkScR7VXkpPJtTztQ0zPAL1ClVXldGczsyk2QK56/jrsIvKHAV4Mq6DJEcd2koX
-         x1Q2OYjOJzXIQ+dhm+VVzSmRO7HU7FEzA1wcIaEYMVws0zEHkv6mQxJcMnk7ccrEd+OS
-         sGTfOCyhtdUuXZou7HlKdlQacmq4OFM+hHT6n3armVTfJMXkxN9OwsC/KheI3stW59bg
-         PBGpTLsEdZgp5I8t7a5yvjmO+KNYIonjmrxFyj8meZJgQY86ZyVJmBwdfbgwoJtmGZUs
-         Q7SkLk+rN+bb+BV6dULwygK5yqpW5RuH3RdldmoM3amwD+YcoORTJhHYrXZZx+/6971Q
-         /gqg==
+        bh=HSX4ExF14mVsZ47ucDMvMVz2EkG9yFLQwDYHikOjQt8=;
+        b=QexvuHmf5b/7wkaXjd39MoLRM1XBvMtraf4effHLe8T55C7iQM7YBqOY/pulaxekMK
+         8+Ay81YZE3eDpiz/wkvQ/7c8TRwuKvwfftgUfB0949BEi3CoEcfQPupV3RwMQYUJ6W+l
+         wOfQjhANxr0qSFH2B68cApJduS/U1z+Wn3BrB1oUj8m6JqcZ3tG+xDIukIerA2UKcp01
+         f81PeQQpjGwimLSzbwpaGT5nOtkWSspAMvTgEWoVQcrIvlSyoXWoCFz6t0YdwuuC2fHV
+         uvlzfZrxMOQghriKV+7ibG+Qxr4oaVkkwcBe5RWegTF/cF+CMbaQl4ya/s6R9eVxgemU
+         W8kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796512357; x=1797117157;
+        d=1e100.net; s=20260707; t=1796512359; x=1797117159;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PrvfBNuRnAfMdIuvbH54nXw90gUzIJ/fMe/UMp8IYw4=;
-        b=A+bIEDVsAHL6j1orfw1epL7Qh9V9NL4mwYXQb7Qdht8BkHF0XFTBKfJesEA9My8KXL
-         lBcO8r5UGyDCyZdZl4VwpIfqpxyuApCXvZ2V1YGdMK10gN6+WyqeveCcVfuhcoIoOnJp
-         M/YR0owSqMtNLOQgYp08jQP7ZeVTNErvYahe238WWE+1n/wzlCfvO5frxDmUyvtLosyp
-         +vUoRU3kd7SRKsL4SWg1wi0k0Lld9PkI6c9legy5wPyTitPv+KNM9q8HycM+nTlU5Di6
-         0A0brBnkQluK8ZjXVNMCih7DgID1n2olwKqe18SOiC/n32pVU2V/8ntm/y1v19TijrOW
-         C0vA==
-X-Gm-Message-State: APuU4Z9KqRppEgPyTZksyIRjfiHUX2+Xf98JML9I1OgHWQuqgs7yHyxx
-	oZHQID9Ru3AJnKVivG11sX8iob4QUvhKS1JlzluZqQB1BHPfGCuGX3qz+JAsiT+25MdGg2PnPxp
-	83lmmoCM=
-X-Gm-Gg: AZFdTZdrB1L9gky0k8iCLgqMseAcw8YFLp1Rwbu21GjySp54MQq0tHAdS9DmzxQ6GxK
-	RYVCoQzjpxPN25r9dni5eKYNYBUKraF2SFRuZ04ACUuYRRXrp/c4Sd5jqmmCoKSWi4wwsqbegBs
-	pCUQ853/4qKaZG7bnSeZbygyr6A2xkpNxTRGdWiqqDL1UC6mF+FHmYFlQqdWQ/cK9hroIF1z3Fq
-	uzl4XHEyMsuvnGrsaA3hD2BxUvwyQUSSqGUJpXbpFRx2fiB+YTri/YNh8rIWtz3B8Qnkj4C+TxN
-	9+6FtMnMXTiJODwcLMLsM8qNq914MTXkj/iDSXnftTrgxOZNXqf2gFPi4nGGHi4S9dbJ/vHi/xG
-	FnzwrjNT197Ovm/+7PnW4UNem2ru3oZE17b5z5KIxCWlUjVsGatzyMWCubRBAm0rCV5IH2zXSdw
-	4FY67LQhEPH/aDo05X2xiLN3Di3OQ9vxE1bFZHiU2ThNjTcCvi8HTjAlvDw3XW1UviCbrv++YTr
-	GtKKh4gRrFDvTP56hSYRWvmWTFC1Ej8/GLxrBR44BZZ3/PBhp4cVcxNrH2HtRwcfp3QHNm0FFGF
-	DN907vTxbh5HlDTdKKEYw8wDWajRMyJHXyEn36qeQL7lTxva4DdHNrD5eMZAgEYdRpLITcaIjVp
-	lqnHqMOwvxWslKWg/XiVBJEUJtpSf9HGVK+1b
-X-Received: by 2002:a05:6830:2e10:b0:862:9f06:8655 with SMTP id 46e09a7af769-863f89e1b7fmr6856690a34.8.1796512357056;
-        Sat, 05 Dec 2026 15:12:37 -0800 (PST)
+        bh=HSX4ExF14mVsZ47ucDMvMVz2EkG9yFLQwDYHikOjQt8=;
+        b=vvmycwKTui094wv5elpLe72ZtFuDwaE0oYXYzZhImCDswnTNdOQdyeBcRqdZESNKaT
+         93F+i4dDkhOU7xWBgQtUrep7WxM8pU++cNN2ElaQul0Ph4SUNiREJTzB3BPFmT1RVazH
+         2a022eZsMiWdqx9msU4dAipvLqCaipXIdFmk+FID+DPoIG5uaFJ5SdVJ1MhRSERYlWsL
+         2l+YDY/s1+YQUahgMLA0LYefCrJjofeYlKgD8P/JK4TTGGXXitFuSrIVkx5JLQCKMuyj
+         cjS86Bh1ZnVxi3wJqRhCDt21PrFG+cwPqKCQoo6LOIhjMYrF1taUI1oE1uN9UObtU/8x
+         xV3Q==
+X-Gm-Message-State: APuU4Z86T1pzEkkWyHBC/osfPMg0hopV6lR0b38HZJ4h/RuRmLqkSVJD
+	b2IXXmXhppQuY71cx0H/E7akPYu/l0S9zlhu8I77qtwPMIAMYnhl6+yLa4fvmVEztnSLGGi9ti+
+	pnrzkKA4=
+X-Gm-Gg: AZFdTZfV/5KOO6tJH7Gdd/URVUW2oVbo4NXoKhWUYVgfGeV9ND8pONb0gnXXDgVXoIk
+	aaV41nvfTUzu7s6kW6wF33yTzooi/AZNDOKamqaFMaGInYdLCEgKy9sVKBiJnDqKE903EJ7V+2v
+	sWvtyWtCdSDGfw305xEUt9d6poB8thiEmmOnTKVFqaRDpsU+Pnr4lXdcXrNHa2tJmbwGPophBg0
+	x9DZ+I1oFf4wptXsUet0wNL+ZF7lwuCvyIuNEt2DuPDTERvb4j0Y78fgSOjvCE4DlS++OmobWtl
+	D9OXrVnXTpmWXVLZUEOdsmyBi0Pxo1/60tjp9E15XtJarMpaFX/dApn9Ef2W4fpCa2XYvdKbld5
+	S//Q+ghNW4atrX0HJfrKI+93PtUHWIUjEBVLW12DTwmJi1wuXi7lPSKZpbBkUt6BQr6hvl9im7a
+	FYAtmFnEbz9TduwHVqCxzf8DvUWCW0m2Hi3GIS48biVFFzVObzFXD4WcSqBGOkYJdQAb5dfwm/T
+	o6jlBtpjZuWdXFWaZuClBH5yeYrjPjlCVWcNbjyuavEkPVuHm66FKBkGQbbiJrjn+ph6s4mQmlk
+	ddux0IXCcU3d+H9e3kXThzWQoi52+ak00JlNET4+rV8DYPLJxM5alx29a1neWyA6EWwKn6I/ep6
+	BUxXB5ajOqInJ2pu6Vjn867plrN6jY5Qbm3pb
+X-Received: by 2002:a05:6820:704f:b0:71a:fb85:d07b with SMTP id 006d021491bc7-71bf207bd13mr4404705eaf.54.1796512358679;
+        Sat, 05 Dec 2026 15:12:38 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f7dd42a8sm6279788a34.0.2026.12.05.15.12.35
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f7dd42a8sm6279788a34.0.2026.12.05.15.12.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 15:12:36 -0800 (PST)
+        Sat, 05 Dec 2026 15:12:37 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.6.y 01/13] io_uring/net: don't charge the folio offset to truesize for managed frags
-Date: Sat,  5 Dec 2026 23:12:21 +0000
-Message-ID: <20261205231233.4140988-2-axboe@kernel.dk>
+Subject: [PATCH 6.6.y 02/13] io_uring/net: don't copy msg_name on a recvmsg retry
+Date: Sat,  5 Dec 2026 23:12:22 +0000
+Message-ID: <20261205231233.4140988-3-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261205231233.4140988-1-axboe@kernel.dk>
 References: <20261205231233.4140988-1-axboe@kernel.dk>
@@ -100,57 +100,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Louis Thiery <thiery.louis@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-Commit aaa55c8ff9147b1ce1ba50267aa9f080d469a963 upstream.
+Commit bbdf19889585f036692a0c77a1402a37cf07c417 upstream.
 
-Registered buffers backed by huge pages are coalesced into one bvec per
-folio, so bv_offset is relative to the folio, not to a 4K page.
-io_sg_from_iter() adds PAGE_ALIGN(bv_len + bv_offset) to the skb
-truesize, which charges the socket for the whole run-up inside the
-folio. A 64K send from 1.5MB into a 2MB THP folio adds about 1.6MB of
-truesize, and sk_wmem_queued fills long before any real memory is used.
+IORING_OP_RECVMSG with MSG_WAITALL can write past the end of the user's
+msg_name buffer, if a partial receive is retried and the source address
+is longer than the buffer.
 
-The visible effect is a socket that looks full: with a 2MB send buffer
-only 4 of 128 queued 64K sends complete before the sender blocks,
-versus 30 of 128 with the same buffer registered as 4K pages, and most
-pipelined send_zc requests come back short.
+msg_namelen is an in/out field: move_addr_to_user() reads the size of
+the buffer from it, and then stores the untruncated length of the
+address there. So the size is valid for one call to ____sys_recvmsg()
+only. But io_recvmsg() passes the same umsg and uaddr again when it
+retries a partial receive, and nothing restores msg_namelen in between:
 
-Only the in-page part of the offset matters for how much memory a
-fragment ties up, so use offset_in_page(). This matches what
-zerocopy_fill_skb_from_iter() charges for the same data.
+    msg_namelen = 16, AF_UNIX source address of 110 bytes
 
-Fixes: 57bebf807e2a ("io_uring/rsrc: optimise registered huge pages")
-Cc: stable@vger.kernel.org
-Signed-off-by: Louis Thiery <thiery.louis@gmail.com>
-Reviewed-by: Pavel Begunkov <asml.silence@gmail.com>
-Reported-by: Brian Martin <brayniac@gmail.com>
-Closes: https://lore.kernel.org/io-uring/CAC+fX10wVVSqGnfCg+aazorsCxB34sUDV-XJiBPd6R3Kuqc-7Q@mail.gmail.com/
-Tested-by: Brian Martin <brayniac@gmail.com>
-Link: https://patch.msgid.link/20261119232935.1708458-1-thiery.louis@gmail.com
+                 size read    bytes copied    msg_namelen stored
+    receive 1    16           16              110
+    receive 2    110          110             110
+
+If the copy in the retry faults, the result of the request lacks the
+data that the retry took off the socket. A retry that hits EOF has no
+address, so it stores a msg_namelen of 0 while the buffer holds the
+address. And an address that is longer than the one before it is
+truncated to the length of the one before.
+
+The fix used here is to copy the address out with the first part of the
+data only, and to leave msg_name and msg_namelen alone in the retries.
+
+The address is now that of the first part of the data and no longer that
+of the last part. The two differ only if the source address changes
+within one request: on an unconnected SOCK_SEQPACKET socket that
+receives from several peers, or if an AF_UNIX peer binds between two
+parts. A program that passes a msg_namelen smaller than its buffer got
+the whole address from the second receive on, and now gets the truncated
+address, as from recvmsg(2).
+
+The retries also no longer reach audit_sockaddr(), so with an audit rule
+for IORING_OP_RECVMSG the event of the retry that completes the request
+can lack its SOCKADDR record. The event that keeps the record is that of
+the first partial receive, which audit logs as failed with -EAGAIN.
+
+Fixes: 7ba89d2af17a ("io_uring: ensure recv and recvmsg handle MSG_WAITALL correctly")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/net.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ io_uring/net.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/io_uring/net.c b/io_uring/net.c
-index d944b0466b41..67a9cf004e13 100644
+index 67a9cf004e13..3705b50673eb 100644
 --- a/io_uring/net.c
 +++ b/io_uring/net.c
-@@ -1141,7 +1141,12 @@ static int io_sg_from_iter(struct sock *sk, struct sk_buff *skb,
- 		struct bio_vec v = mp_bvec_iter_bvec(from->bvec, bi);
- 
- 		copied += v.bv_len;
--		truesize += PAGE_ALIGN(v.bv_len + v.bv_offset);
-+		/*
-+		 * bv_offset is relative to the folio for coalesced huge page
-+		 * registrations, so only the in-page part of it matters for
-+		 * how much memory this fragment ties up.
-+		 */
-+		truesize += PAGE_ALIGN(v.bv_len + offset_in_page(v.bv_offset));
- 		__skb_fill_page_desc_noacc(shinfo, frag++, v.bv_page,
- 					   v.bv_offset, v.bv_len);
- 		bvec_iter_advance_single(from->bvec, &bi, v.bv_len);
+@@ -899,6 +899,8 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
+ 		}
+ 		if (ret > 0 && io_net_retry(sock, flags)) {
+ 			sr->done_io += ret;
++			/* msg_name and msg_namelen are filled in, leave them */
++			kmsg->uaddr = NULL;
+ 			io_net_kbuf_recyle(req);
+ 			return io_setup_async_msg(req, kmsg, issue_flags);
+ 		}
 -- 
 2.55.0
 
