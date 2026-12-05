@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.71.186
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796496953;
-	b=XmVuEZoJSJ4jqO+Vio3Abh8si590BRwyqDf8V0R89IeXDad/9sfr1Z+h38yRQLOEUuNV
-	 wU8PNZIK7BIoVuBLRH3YNOTtqB5qaglbHaEjsV/IyEebZqdXHsiRELsGpY9U2hHPQxKBL
-	 HNoZf+40rk4vTYA927L4eKqk6v5vov2hMUmoz+rli6PP+H6GmB5+IK+9I4KcNLCyNqMcg
-	 bAJq5cXUH9HbpOclW4TJU3Slnhjs9T3MOtVfZGy06vVUl4HO3LF1PnVU0KXnb3phizkEe
-	 PYmPvOO11MCsc0/rrSXJaueDsPTQGDLu3ddxh4Ib6nlVTDI2k05E5HUEAmUAdaPXiNw==
+	t=1796498038;
+	b=OiTerUi8wgx5Jgbp2GfrV41UuDtE4piB5POIj9LsOuc02R5Al17/0nqJXfEUndmYMIAg
+	 vFUbsRZOlGSv9VEe6+8NSFUI2l3OOmH9lUYXBXe4TFzJPxrn54vWJwLhYTwrpBEHi2+b9
+	 PrnqOl8h+k5EvJWFaOgpl7yPHsX9gBdn/1UCQ4VtkCmrs2r7P9wDSNIql3+t4LQsToHK3
+	 SQtmeclF3J41M3+MFF2flySvsPbW6XTrfCs70rt4rmofgI41kSeb+41Jxf9q2SBL3W5lF
+	 Vd/dBqJjFmp5uVfbCujn1qHlCL+7/uFdZk7/cji0smagGR2dnu+P8+mVAbMnwIULYcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796496953;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Report-Abuse:Feedback-ID:X-smtpcorp-track;
-	bh=5PnvwIyZVd0tBUxLjS8hVplg8C1lbvb0KlHBCrx/Gjo=;
-	b=VItxuIv9Zk2SJQtBc8O0T5zbAfZrhFx3qN6T2os5Ip6qC2mu325oGCCpQ7pC/bTdsg2D
-	 6KeC1/7Y9sV39a0v4wfgORunmcB8AV+tPkf+01Chr44KwkB4D8/9UspLPgJ/4DM1RfqYA
-	 QE/FlrCtQfw4/v/N7pxBKHseH9kBL5NEcoAmV0FRmUloGVmXEMXEH1Pa1rlkhUBQaODzB
-	 76SqpkRBFzgEzqxSpn3E/vrKnYZQ6Y5LfdjchNpeqpCzo0yLyOix2++dySSMCS3ApRs7X
-	 hClGRhnSQKBtjypBsVsRAYyAe4F2JLSY00rM+jcGTSsp8wUjSfwhQzk2OrehEwK4HNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796498038;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Content-Language:To:Cc:From:Subject:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=eiRBisi5BcA37N4igKjdTL9syDYsJn8iMIeE2KKdwEs=;
+	b=gejhSck6xChJqasUtcO98tForL2rLdCnro48q3Z4qrIvxxWpySy1IrZpQ4+RQXd/Jof6
+	 vEP5UBuBivJusarMcxp7PkSP1s1JYOK73zUtPBCmeKNnJs/nFFT1FLrPwAKtB3oMkXRvx
+	 ZL/+JFGze/1E1zqTOlNuHT1HcFeOvDTORMyeBEhz8JnJk33iYVjXDgvj5j+Yi/esCAYKD
+	 iSkxTM5CcZwY1VmemjQhpIL9XrfGOsq8ICN5bBCzuHiWER30bQ+iH7k4NFAlCbHz0QMcA
+	 zHYh6g+Lev87yKNeeqhpmx0zJVA9rXyF/AUw/g9MqOU8DqEE/ADYVWdd9TX6U3Zue8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=marulee.dev;
-	spf=pass smtp.mailfrom=em1321796.marulee.dev;
-	dkim=pass header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=P2PPyxY0;
-	arc=none smtp.remote-ip=170.10.71.186
-Received: from a5i186.smtp2go.com (a5i186.smtp2go.com [170.10.71.186])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AsMBaq2p;
+	arc=none smtp.remote-ip=91.218.175.209
+Received: from mta0.migadu.com (out-209.mta0.migadu.com [91.218.175.209])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1179606A32F
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 18:55:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1179606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=marulee.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1321796.marulee.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC9B606A322
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 19:13:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC9B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=P2PPyxY0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marulee.dev;
- i=@marulee.dev; q=dns/txt; s=s1321796; t=1796496947; h=from : subject
- : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=5PnvwIyZVd0tBUxLjS8hVplg8C1lbvb0KlHBCrx/Gjo=;
- b=P2PPyxY014TOiVM3Sh5KzOqNNsboTYwvgE+D/Y19uSXEoZN2skcDTKzSlqYe7ZCwuFjEt
- 1p7jJKAzkNKED8htD/3EpGe2oBFBjz9ZEP5ceQOLBrmN9nPacY+NvwWVuTZ5dlAx1JFXd2X
- t6cv0Zii7xPFTvrmWZXVlAQiLDbJZt5NZz5bjb0NItvMv7GOacoaQA0TR8uAa7n0+i6yfaL
- 73inffKwC/tIr1k1QQCH6YENJPFnyMP75DWhpi1TOKMiI9cIzh4Zrydgzm3tD07W+yIJhSp
- +g7LhoMhKbSiZ3+cH+wCM90GZ4XwSzQQmujihOcj/ZWX1DMa5krSvlMscAHA==
-Received: from [10.158.251.100] (helo=localhost.localdomain)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
-	(Exim 4.100.1)
-	(envelope-from <contact@marulee.dev>)
-	id 1xZuv5-FnQW0hPm14T-nNQq;
-	Sat, 05 Dec 2026 18:55:40 +0000
-From: Yongjin Lee <contact@marulee.dev>
-To: valentina.manea.m@gmail.com,
-	shuah@kernel.org
-Cc: i@zenithal.me,
-	gregkh@linuxfoundation.org,
-	linux-usb@vger.kernel.org,
-	Yongjin Lee <contact@marulee.dev>,
-	stable@vger.kernel.org
-Subject: [PATCH] usbip: stub: ignore peer NO_TRANSFER_DMA_MAP
-Date: Sun,  6 Dec 2026 03:55:16 +0900
-Message-ID: <20261205185516.587-1-contact@marulee.dev>
-X-Mailer: git-send-email 2.47.1.windows.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AsMBaq2p
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ydwLl4ZjQF3RXgSZir2y0cfESX5A+kfltBjWmK1pyJI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796498034; v=1; x=1797102834;
+ b=AsMBaq2pR4euP3VwkAzKeSG0pZpk0ZOBEoF8p9LbFLdh7WRBb4nT+aV0wGppywVtk6GH6TRp
+ OLA7T2U7hwHZ0D2C67NNRs+F/4UVT6uil95aDSdZH/g46CQNzDP+cpnN0t6xYl8014Y1PAfdBqu
+ 6OSbTyqNUQIwK0bOdy7oaHbk=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id cf1a75e599661b78;
+	Sat, 05 Dec 2026 19:13:54 +0000
+X-Mizu-Trace-ID: cf1a75e599661b78
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <2dd177a0-c9a7-4577-93e7-7678a1252143@linux.dev>
+Date: Sat, 5 Dec 2026 12:13:46 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,68 +58,38 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1321796m:1321796ahC1hyf:1321796sLpYeYAySj
-X-smtpcorp-track: 3_ciVGn8qZ5f.IlDpk3YagIw_.twKQGANvjgn
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Sasha Levin <sashal@kernel.org>, bpf@vger.kernel.org,
+ Vlad Poenaru <vlad.wing@gmail.com>
+From: Ihor Solodrai <ihor.solodrai@linux.dev>
+Subject: Request for 7.3.y: bd71904697c6 ("selftests/bpf: Add
+ compare_text_to_expected() helper")
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The stub driver allocates transfer buffers and relies on the USB core to
-map them for DMA. A peer can set USBIP_URB_NO_TRANSFER_DMA_MAP, which the
-stub translates to URB_NO_TRANSFER_DMA_MAP. This skips the mapping,
-leaving the HCD to use urb->transfer_dma even though the stub never sets
-it and the peer cannot supply a valid server-side DMA address.
+Hi Greg, Sasha,
 
-Clear the wire flag before constructing URBs, and remove the URB flag
-from the allowed mask. The early clear also covers paths that return
-before masking_bogus_flags() applies its mask.
+Please apply to 7.3.y:
 
-On a no-IOMMU QEMU xHCI guest, a peer-supplied flag caused the host
-controller to write device data outside the allocated transfer buffer.
-With this change, the same request returned the expected data, as did
-the normal control request. The same EP0 comparison passed on Linux
-6.18.66 and on mainline revision
-28a23309c8e40d651faf4cc3cc9b71458a11b987.
+   bd71904697c6 ("selftests/bpf: Add compare_text_to_expected() helper")
 
-OpenAI Codex (GPT-6) assisted in tracing the flag and drafting the fix
-and changelog. The result was checked with source review and the QEMU
-before/after test described above.
+7.3.6 picked up 438147f7f601 ("selftests/bpf: Add tests for bpftool
+btf dump format c") as a Stable-dep-of ff01f88a9136 ("bpftool: Don't
+drop a type in the sorted C dump"). The test calls
+compare_text_to_expected(), which is added in an earlier patch of the
+same series [1]. Without that patch, the BPF selftests fail to build
+since 7.3.6:
 
-Fixes: 4d7b5c7f8ad4 ("Staging: USB/IP: add host driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yongjin Lee <contact@marulee.dev>
----
+   prog_tests/bpftool_btf_dump.c:150:15: error: implicit declaration of 
+function 'compare_text_to_expected' [-Werror=implicit-function-declaration]
 
-Notes (usbip-submission):
-    Full x86_64 KASAN builds passed, with no new W=1 warnings.
+The commit applies cleanly to 7.3.7 and fixes the build. The older
+stable trees do not need it because they don't have the test.
 
- drivers/usb/usbip/stub_rx.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+[1] 
+https://lore.kernel.org/bpf/20260828215207.3105313-1-ihor.solodrai@linux.dev/
 
-diff --git a/drivers/usb/usbip/stub_rx.c b/drivers/usb/usbip/stub_rx.c
-index 1e9ae578810..04164022047 100644
---- a/drivers/usb/usbip/stub_rx.c
-+++ b/drivers/usb/usbip/stub_rx.c
-@@ -429,8 +429,7 @@ static void masking_bogus_flags(struct urb *urb)
- 	}
- 
- 	/* enforce simple/standard policy */
--	allowed = (URB_NO_TRANSFER_DMA_MAP | URB_NO_INTERRUPT |
--		   URB_DIR_MASK | URB_FREE_BUFFER);
-+	allowed = URB_NO_INTERRUPT | URB_DIR_MASK | URB_FREE_BUFFER;
- 	switch (xfertype) {
- 	case USB_ENDPOINT_XFER_BULK:
- 		if (is_out)
-@@ -482,6 +481,10 @@ static void stub_recv_cmd_submit(struct stub_device *sdev,
- 	if (pipe == -1)
- 		return;
- 
-+	/* The remote peer has no server-side DMA address for this buffer. */
-+	pdu->u.cmd_submit.transfer_flags &=
-+		~USBIP_URB_NO_TRANSFER_DMA_MAP;
-+
- 	/*
- 	 * Smatch reported the error case where use_sg is true and buf_len is 0.
- 	 * In this case, It adds SDEV_EVENT_ERROR_MALLOC and stub_priv will be
--- 
-2.43.0
-
+Thanks.
