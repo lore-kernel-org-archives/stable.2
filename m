@@ -1,92 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442223;
-	b=kp1rye7ZNKwJHf5hQW8i7ZCtdSa8YcEGY0lrgn4c8htixqa+982dEo3znlIujMUZaS+4
-	 dHqYU/1d84lqePZRbnNv4gZ/mEuLUeUvDMfTx1fLRjB0LXZtBtMJe6jqGrxbIphgHQp96
-	 jd0CZKFA0jjll6xBNeUfscxdbRvYFWqy4CJ5zG35XwsCDiwanFMPa1p25nmBT4lz1rZ/X
-	 +lwUbiy/lvWxnoMw93gCeS/CZSrVlqwpixUyLBDuNvNoibUPGztyrZdqxTmjyNcq1R8x9
-	 vg6JojctX08/wo9O8CN7r/O0HTrRzWdeV9pj3lQkhsi7vAUWAbGJiq5iBN02s7XrcTw==
+	t=1796443000;
+	b=KIOWnklQQocA3/MyIyO4BBebDR+/a74xC1rpqLartLOj88gPDkIgEA2QuOr+YgWVzPJ1
+	 idIWCiMixhrzNCxuOYHo5IhVJYcEezSFqJRfierRXSLI8JKaWD7COusE59LZvHkLAwM8m
+	 IX8e5LqnHxmcgvOPkxu9b/XVisAA/v4KApBkHDCMg2nb8ckVN6DEr3v5yLMfuMjQLYXL4
+	 kCnotObmhj0c5pJxrCQbdhwuJE26J4U/83L7hintf37dwex9nwM/4LaKE3/JQDbTTPUSY
+	 KSpkQP+L7juQjdUIEmb9uNVd7VfJEsynIIOePAEPh61/GDJpg8Sk6Cr6c3fQiJU8iUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796443000;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=BX0HFADOpa06Lj7cbuUJcjodoudMnlL/pnKF5CvCjNc=;
-	b=lHWmhoWXI3zw800dX9VpfBvkCCNoy+uw6LNC3d9JkUBwpxwnRDs9kZQ3g2NR97vn7KdL
-	 7n3AiNsp50s/+ov5hy3fWq7HMnrr6jITVh9hWJU+JLPNMNAEGVvfj37sGmWMF+p+8B1hH
-	 FG4BwkvbrGlQqYl6Z5evDhi5EBHsQwMbiR7bMmjNko4oZU9nQQcmPDgxqXlk0Z/LMo/Zi
-	 Gi6L6eY+t3OPtlizCWWx0Bk1LpT+PEDhj8oZW30j6FqPVSmTMpcwheRUrYCefkZ3cmZ/g
-	 Yy/tc8XFjNItAG96e6RUVCSM6Poz4gSVRhAqFoeCF1mOvqgoP1Eo66A5lpPuGmyOfIA==
+	bh=BhS8Xd3148BM6Ebev1dTAxNaw9afszH1jzP3SkS+zlg=;
+	b=k/eo7AGwWQEQFpfOc+pzTMpx2P/FTE7piIEimFUdqyClL42CdVI2rSckYZRFwSJM6faV
+	 Fj5QkjuW56fWReq7aMpKAesf8vS6BOGTWhIRO01+17vo3YgKPMAwsTwh9A3wAIT9e8QgX
+	 KwVfKaJrOuvnQ6CumbOcLkhtkFlZx3oKh3iOjZWq+CV6OsAE9ujjd+8ax3JiHDLjjTlJC
+	 HNZ4CWW1nqkuapwS9U60CH732XCdIhCaesjwZp7R3wrawftGnWQpyOBj1tKFL1vN+DbuV
+	 /RTcMXtlvFCQc5eiVOn5DV7n7OevNo5KQixU7vHddcj9tpTnGifmafwGFyn4yDk31DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JpIFKiZO;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QXXVk1We;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB29606A32D
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 03:43:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FB29606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6653606A333
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 03:56:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6653606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JpIFKiZO
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3282db206d3so1191124eec.0
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 19:43:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QXXVk1We
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d60183f9so2004432c88.1
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 19:56:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796442222; x=1797047022; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796442999; x=1797047799; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BX0HFADOpa06Lj7cbuUJcjodoudMnlL/pnKF5CvCjNc=;
-        b=JpIFKiZOZLHBxj2pR52TRFHhgb17zZguE6MGdnCYTZwmJYVVb4vJZNLK1YSjXtbGEj
-         l0lHMNXcXdvRMG/jzSg8fZPbczzZCkay4zV6mRB2xsWrsmDEwZK7PKvwLuzVwID3Me8i
-         sx6koM+Vn/DuMpFeXD5nHLRjTqWies8AdmO90mP0yCWD5DlFPerVzCtgkN8bgyEySRvb
-         nQUDhI7kTrs7yvNDNVexygvvnC3lTj+txMUnWz5vpeDkjwYQKWIdBbMXKIg1wGlW2u6r
-         bHZ4uESdTlRxC3u6y/l5jZf4UZiGGbERKyv7T1VHscFwrxk5lEAtlvTQUdGj6njYFE/n
-         zb8g==
+        bh=BhS8Xd3148BM6Ebev1dTAxNaw9afszH1jzP3SkS+zlg=;
+        b=QXXVk1WezwofpR0qPCnq+F8z3VfaEZq0vqvLjp8bUIHLZb14N9gM85HHCF2cuLii3q
+         vkssOxMgfmWRnhFcDEyjVs4Ded9sx6ny4dhDw0+vaNb43yye8B/kpxwgdsZpnXNOpwRf
+         EBa8+uPlhKo8d0RRs3aTq446sVn6J9lL2aLoNd5YMFusuWoHpTgZGJYR656NtlODQ70m
+         O8F1ST857YYBc9h6/YZb+KTi9RGRd9E2drd5lF6WSNsHFV/w936q/Uo/6wdI/F3o/LN3
+         ZTh2Jy6Rx4Cwd+EximHGFRJsbghhSWNepOH0KvhGc4+ErPeJuT/YGhXMgqKiJo7Vp8r4
+         3Irw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796442222; x=1797047022;
+        d=1e100.net; s=20260707; t=1796442999; x=1797047799;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BX0HFADOpa06Lj7cbuUJcjodoudMnlL/pnKF5CvCjNc=;
-        b=MFHT/W3BLwWpGRaBir5ySwJzgJWz4aQ97jWSbocgDKLomB91qZ+0o8W7XtsKyIm94p
-         49H+Z5hhl/L4m0E+O41FvazlN4gLQyedeGho+exH4lgpP0knjd6d5w7QBYeQfq56tvmO
-         KlumsMHxRLNKUrWauGD81E0SJCw5PDD6z8d/LrlZrwdCT3XxgSpzHTvbGzBFMCpSE8Ax
-         lS29dAXkrYjkmuCzwUPN4kC9wMCv2PZjGj3erb+vbf0RX6tSgInv8hv+pd9SD3PHEbK7
-         sJ8tLTD8AKGg+Ye9XbaKe853CERC4OvIOHxYBZYOSTABBLFIFpAJ+L81LRL8hP7jG069
-         XkQA==
-X-Forwarded-Encrypted: i=1; AL+hErHMOTJq2aIRaVhZxBFw/pW75StpesAnRodX/7ZmeKh75snDOftfjlBt9CfmhdvvXRSDnhbXJqg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH/WILBI8eRFTz9KlFRiylFc1Xaz9RnFDAQqr+LqN0l0imELJj+
-	APr0Fs7pGRKEVvJcg5lSSiP12f70tCBwzkDXH5N+HkcbQ/VRPBjb2j/c03tH7JYFP9g=
-X-Gm-Gg: AZFdTZeDFqb0rSg+hVrouhlDHZPlV1YywRNuHgWP3rVBMjqzVq1oqoRoJNwpTBExYss
-	rKHAJaxHVepTj0zHqAB9G7CSnTbrSqQDERDqHvmb7UPezr1yvtGL9IyEN+YL13M4pu4aVJ893jg
-	ZqykIemU/cMvbXA2KQqwfde1KuZ3AyX8izeS5NUQFaRJzKu05DCR6udeBTBEWQE/f/8udVZHvJd
-	ao5iRpSPN7/x1eygvnhB/fp5OerLg+m7VSygVjJXaBqNIXllSJjqL+VJJBCVK83Gp7P9xem9E+a
-	E4kX/HhXI7ovduZ2t3lwwXYvop87WF9uI7q/KYTzWiDNN4cLzTvQ/yLdfIGOW9JvlDR0sIjcr0h
-	/ji9vBnNS4UDq1Xr7JICE/3TD3KOJ+DL+BbTp1+KhUKUU+nrJ3DpBzzYDvRv6HH9kg0TuDTXAx4
-	BAe30olUoD1krig495RAIjG+frLXlzZGPlkU8KW/E56HuYz/LqhXUPY9RM+ha/zCqxTc53e61Z/
-	6lUl/gPEzH/yF9pRzp02nMCV0wpRg1uIsYEkWVwuj8jbbtowZJF6jhlyJmUgG+kIJDVNilI+8df
-	t2K2jnvpMEHHpab+9ohEggxNVu2FdeQ2OPT+q3kz5y+V4ILpDxZ2OZh9IcqUa+KTp0m0Pdi8Sfd
-	kMdCXcHNptyN+kuittWXvNBjmBzUUNaYIxjkygrwCJ4eR+Q3VBEJYFql/M7c=
-X-Received: by 2002:a05:693c:8846:b0:387:48ee:d9e with SMTP id 5a478bee46e88-387520dbb31mr3469003eec.6.1796442221489;
-        Fri, 04 Dec 2026 19:43:41 -0800 (PST)
+        bh=BhS8Xd3148BM6Ebev1dTAxNaw9afszH1jzP3SkS+zlg=;
+        b=R+GoXIP8J9RLFlfoaVpmTgPVPz3vZUbBfjF6i+xueraSMqFj9xhbDhAd4LwcgJsDy0
+         Kf54ojtOHJK7rMMJKB+x4nDJAF84zLH1k1xz+XufkN25jm8OTGrGBt272iNdXrViaUIY
+         03uWrDkp60wiH+Atetzai6FWMKUYFwVOJVrCxem4tCd0e01pcCriArfvWG3zkO3dmxwZ
+         jnSaEi0gwk9D91iaLBETcs4gGmZSjg3s9jMwDCXniQPLX5QW77/JqceFLA/rETZf+xur
+         0y169O+BH4UJhrp++Ru/kELdrOBglaa5VyFTC5A6xDybLTcfFWgYwtKZSdHyr+RmIPrh
+         W02Q==
+X-Forwarded-Encrypted: i=1; AL+hErGBXm/vyjpaJGU3J2FZfNFCL3kPkJ37Is5AB6ymkGqkPdxNB619DC5XZhARvpjvypVzjRfZr4s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+WA929nO9vtbmkCmTC90g1GdbqmpVCRTCyM06rltDuOgOoYIKl
+	IlcfziEvp1KY0tZY0NfxSWJszwtDlm9iSxybrictdzqx0pYxxZoRQC6sTTp2sxEC9pc=
+X-Gm-Gg: AZFdTZf9EMPMa7DGTkkeF7rCTx3oxRXmjOGArb7z3WLH/gJFGnunuOL5aTI3NknJCQA
+	yaqAbuF77BOGNfhuIUAPPW+GFlTxwVpYwMliKoJKNO7lnqMVxcLHDPL8bRcimI9qfYN5T3WyHPl
+	MbJn8FqZ/0iLDyDnyYRGsbkWmgItl3gDuLucNzXJ/jnG1b23CrXlQPzs+iVK+NIv+zNRSv5A3HW
+	NeytWcLI8Edb59f5QZD6BfKgQy9buT8ATcvn6Z1B8W3rB03rKXr1U43HLFCGzv/mTTf9/4TI6zr
+	u4CRx261Y1sU2BXdUzU/iA9MjdmTjIhii+HPN6XfwEOfo+VILVhdX+80xRailyVsdCF8Q/sp/6o
+	qSbtoxuItVi2x2blwylpG0RoF93lk7D1gMCOGFFS3d1SvdHzGZleov2MwsEQedTZb2Qh6jAt1Xy
+	YlbIg2ARPt9zWki/ddv3nfzeRu5vNOmsT4tak+2tQJXegwS01U5ZxD5mUvmZYdxs6+ODKVuWptU
+	RVP9lDbCI1YLjPRUVRa271RLYi3ZjesIXJXx2ShMrHM/NsLkN8PjO93nNsiFXh32t+3BsmWo/YD
+	WdP0qSIQkCMKR6SFWxbLg3bug/ghXBDjAHyY/7pkn984cO9pSiT8tdWUUOeif76mUjlieLGcbpR
+	xYDGgCKJ+pLcjrhJ/cuJpbUqgZ84VHqjX3TN9o7g5Pkk+e5tffmDeZ6eCSw==
+X-Received: by 2002:a05:7022:171c:b0:144:fdf0:9d91 with SMTP id a92af1059eb24-1b5d712e2fbmr2640590c88.24.1796442998545;
+        Fri, 04 Dec 2026 19:56:38 -0800 (PST)
 Received: from ssslab.. (ssslab.skku.edu. [115.145.172.159])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm12602487eec.6.2026.12.04.19.43.39
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642e254sm12259049c88.4.2026.12.04.19.56.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 19:43:41 -0800 (PST)
+        Fri, 04 Dec 2026 19:56:38 -0800 (PST)
 From: Jaegyun Lee <dreams200260@gmail.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
+To: Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>
 Cc: Jaegyun Lee <dreams200260@gmail.com>,
-	linux-input@vger.kernel.org,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2] HID: chicony: fix NULL dereference in ch_report_wireless
-Date: Sat,  5 Dec 2026 12:43:36 +0900
-Message-Id: <20261205034336.1300505-1-dreams200260@gmail.com>
+Subject: [PATCH] smb: client: fix use-after-free read of nativeFileSystem
+Date: Sat,  5 Dec 2026 12:56:32 +0900
+Message-Id: <20261205035632.1328739-1-dreams200260@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -99,161 +105,200 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ch_report_wireless() loads report->field[0]->hidinput->input before testing
-it, so the !input check never protects anything. ch_probe() sets
-HID_QUIRK_INPUT_PER_APP, and hidinput_connect() drops a hid_input that has no
-mapped usage, which makes hidinput_cleanup_hidinput() set field->hidinput
-back to NULL. A device whose Wireless Radio Controls application has only
-a constant input field therefore hits a NULL dereference on its first report
-from IRQ context.
+CIFSTCon() replaces the share's nativeFileSystem string on every tree
+connect, including the ones a reconnect does, and frees the old string
+before the new one is stored:
 
-Reproduced with a raw-gadget device (04f2:1123) whose descriptor has such an
-application with report id 0x11: send the report "11 00" via hidraw.
+	kfree(tcon->nativeFileSystem);
+	tcon->nativeFileSystem = cifs_strndup_from_utf16(bcc_ptr,
+						      bytes_left, is_unicode,
+						      ses->local_nls);
 
-Log:
+cifs_debug_tcon() prints that string with %s from
+/proc/fs/cifs/DebugData under cifs_tcp_ses_lock, a lock CIFSTCon() does
+not take. A reader of DebugData that runs while a reconnect is between
+the kfree() and the new assignment prints freed memory:
 
-[   40.751093][    C1] Oops: general protection fault, probably for non-canonical address 0xdffffc0000000003: 0000 [#1] SMP KASAN NOPTI
-[   40.752332][    C1] KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
-[   40.753190][    C1] CPU: 1 UID: 0 PID: 25 Comm: kworker/1:0 Not tainted 7.4.0-rc5-g007722b8211f #1 PREEMPT(full) 
-[   40.754222][    C1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-[   40.755124][    C1] Workqueue: usb_hub_wq hub_event
-[   40.755636][    C1] RIP: 0010:ch_raw_event+0x170/0x240
-[   40.756177][    C1] Code: 48 89 fa 48 c1 ea 03 80 3c 02 00 0f 85 bf 00 00 00 48 b8 00 00 00 00 00 fc ff df 48 8b 5b 78 48 8d 7b 18 48 89 fa 48 c1 ea 03 <80> 3c 02 00 0f 85 92 00 00 00 48 8b 6b 18 48 85 ed 74 61 e8 b8 f0
-[   40.758092][    C1] RSP: 0018:ffffc900001f8b08 EFLAGS: 00010016
-[   40.758695][    C1] RAX: dffffc0000000000 RBX: 0000000000000000 RCX: 0000000000000101
-[   40.759481][    C1] RDX: 0000000000000003 RSI: ffffffff8909b74c RDI: 0000000000000018
-[   40.760265][    C1] RBP: 0000000000000001 R08: ffffffff8909b73e R09: 0000000000000001
-[   40.761050][    C1] R10: ffff8880151c98e3 R11: 0000000000000001 R12: ffff8880151c8000
-[   40.761833][    C1] R13: ffff88804f645680 R14: 0000000000000002 R15: ffff8880151c98e0
-[   40.762616][    C1] FS:  0000000000000000(0000) GS:ffff8880e9481000(0000) knlGS:0000000000000000
-[   40.763503][    C1] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[   40.764157][    C1] CR2: 00005636ecb1e5d8 CR3: 000000004ecbf000 CR4: 0000000000350ef0
-[   40.764945][    C1] Call Trace:
-[   40.765273][    C1]  <IRQ>
-[   40.765559][    C1]  __hid_input_report.constprop.0+0x31e/0x480
-[   40.766170][    C1]  ? __pfx_ch_raw_event+0x10/0x10
-[   40.766678][    C1]  ? ktime_get_mono_fast_ns+0x1c2/0x330
-[   40.767237][    C1]  hid_irq_in+0x38c/0x8b0
-[   40.767675][    C1]  __usb_hcd_giveback_urb+0x2e6/0x610
-[   40.768222][    C1]  usb_hcd_giveback_urb+0x39b/0x460
-[   40.768746][    C1]  dummy_timer+0x144b/0x35c0
-[   40.769218][    C1]  ? find_held_lock+0x2b/0x80
-[   40.769700][    C1]  ? find_held_lock+0x2b/0x80
-[   40.770176][    C1]  ? __pfx_dummy_timer+0x10/0x10
-[   40.770679][    C1]  ? _raw_spin_unlock_irqrestore+0x5a/0x70
-[   40.771267][    C1]  __hrtimer_run_queues+0x17f/0xa00
-[   40.771791][    C1]  ? __pfx_dummy_timer+0x10/0x10
-[   40.772285][    C1]  hrtimer_run_softirq+0x1c9/0x360
-[   40.772734][    C1]  handle_softirqs+0x20e/0x9e0
-[   40.773166][    C1]  __irq_exit_rcu+0x184/0x240
-[   40.773583][    C1]  irq_exit_rcu+0x9/0x30
-[   40.773967][    C1]  sysvec_apic_timer_interrupt+0xa8/0xc0
-[   40.774463][    C1]  </IRQ>
-[   40.774722][    C1]  <TASK>
-[   40.774987][    C1]  asm_sysvec_apic_timer_interrupt+0x1a/0x20
-[   40.775512][    C1] RIP: 0010:finish_task_switch.isra.0+0x366/0x1100
-[   40.776090][    C1] Code: 0a 00 00 41 c7 87 20 0e 00 00 00 00 00 00 0f 1f 44 00 00 49 8d 7f 48 e8 28 61 4e 0a e8 33 1b 3e 00 fb 65 48 8b 1d 92 e4 0b 14 <48> 8d bb 18 17 00 00 48 b8 00 00 00 00 00 fc ff df 48 89 fa 48 c1
-[   40.777757][    C1] RSP: 0018:ffffc900004cf420 EFLAGS: 00000202
-[   40.778291][    C1] RAX: 000000000003e761 RBX: ffff888040a98000 RCX: 0000000000000040
-[   40.778979][    C1] RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000000
-[   40.779662][    C1] RBP: ffffc900004cf470 R08: 0000000000000001 R09: 0000000000000001
-[   40.780351][    C1] R10: ffffffff924c939f R11: 0000000000000001 R12: ffff888047c55dc0
-[   40.781041][    C1] R13: 0000000000000000 R14: ffff888047c55dc0 R15: ffff88807ee3cc80
-[   40.781734][    C1]  ? __switch_to+0x7a7/0x10d0
-[   40.782156][    C1]  __schedule+0x13bb/0x75a0
-[   40.782561][    C1]  ? try_to_wake_up+0x161/0x18f0
-[   40.783002][    C1]  ? __pfx___schedule+0x10/0x10
-[   40.783436][    C1]  ? lock_acquire+0x1bf/0x370
-[   40.783853][    C1]  ? preempt_schedule_thunk+0x16/0x40
-[   40.784326][    C1]  preempt_schedule+0x5d/0xd0
-[   40.784741][    C1]  preempt_schedule_thunk+0x16/0x40
-[   40.785206][    C1]  __mutex_unlock_slowpath+0x6bf/0x910
-[   40.785687][    C1]  ? find_held_lock+0x2b/0x80
-[   40.786106][    C1]  ? __pfx___mutex_unlock_slowpath+0x10/0x10
-[   40.786641][    C1]  ? _raw_spin_unlock_irqrestore+0x5a/0x70
-[   40.787158][    C1]  ? lockdep_hardirqs_on+0x7d/0x110
-[   40.787618][    C1]  ? _raw_spin_unlock_irqrestore+0x41/0x70
-[   40.788136][    C1]  __device_attach+0x26d/0x4e0
-[   40.788557][    C1]  ? __pfx___device_attach+0x10/0x10
-[   40.789026][    C1]  ? do_raw_spin_unlock+0x147/0x1f0
-[   40.789485][    C1]  device_initial_probe+0xaa/0xe0
-[   40.789931][    C1]  __bus_probe_device+0x60/0x150
-[   40.790370][    C1]  device_add+0x1179/0x1950
-[   40.790771][    C1]  ? __pfx_device_add+0x10/0x10
-[   40.791204][    C1]  ? add_device_randomness+0xc9/0x110
-[   40.791681][    C1]  usb_new_device+0xd30/0x1ac0
-[   40.792111][    C1]  ? __pfx_usb_new_device+0x10/0x10
-[   40.792572][    C1]  ? _raw_spin_unlock_irq+0x23/0x50
-[   40.793037][    C1]  hub_event+0x2ed1/0x5000
-[   40.793438][    C1]  ? __pfx_hub_event+0x10/0x10
-[   40.793869][    C1]  ? process_one_work+0x90a/0x1dd0
-[   40.794322][    C1]  ? _raw_spin_unlock_irq+0x23/0x50
-[   40.794781][    C1]  process_one_work+0xabf/0x1dd0
-[   40.795224][    C1]  ? __pfx_hcd_resume_work+0x10/0x10
-[   40.795692][    C1]  ? __pfx_process_one_work+0x10/0x10
-[   40.796167][    C1]  ? __pfx_hub_event+0x10/0x10
-[   40.796597][    C1]  worker_thread+0x693/0xeb0
-[   40.797011][    C1]  ? __pfx_worker_thread+0x10/0x10
-[   40.797466][    C1]  kthread+0x390/0x4a0
-[   40.797831][    C1]  ? __pfx_kthread+0x10/0x10
-[   40.798238][    C1]  ret_from_fork+0xb0c/0xdb0
-[   40.798649][    C1]  ? __pfx_ret_from_fork+0x10/0x10
-[   40.799102][    C1]  ? __pfx_kthread+0x10/0x10
-[   40.799513][    C1]  ? kthread_affine_node+0x180/0x230
-[   40.799981][    C1]  ? __switch_to+0x7a7/0x10d0
-[   40.800394][    C1]  ? __pfx_kthread+0x10/0x10
-[   40.800800][    C1]  ret_from_fork_asm+0x1a/0x30
-[   40.801230][    C1]  </TASK>
-[   40.801498][    C1] Modules linked in:
-[   40.801845][    C1] ---[ end trace 0000000000000000 ]---
-[   40.802316][    C1] RIP: 0010:ch_raw_event+0x170/0x240
-[   40.802333][    C1] Code: 48 89 fa 48 c1 ea 03 80 3c 02 00 0f 85 bf 00 00 00 48 b8 00 00 00 00 00 fc ff df 48 8b 5b 78 48 8d 7b 18 48 89 fa 48 c1 ea 03 <80> 3c 02 00 0f 85 92 00 00 00 48 8b 6b 18 48 85 ed 74 61 e8 b8 f0
-[   40.802343][    C1] RSP: 0018:ffffc900001f8b08 EFLAGS: 00010016
-[   40.802351][    C1] RAX: dffffc0000000000 RBX: 0000000000000000 RCX: 0000000000000101
-[   40.802358][    C1] RDX: 0000000000000003 RSI: ffffffff8909b74c RDI: 0000000000000018
-[   40.802365][    C1] RBP: 0000000000000001 R08: ffffffff8909b73e R09: 0000000000000001
-[   40.802371][    C1] R10: ffff8880151c98e3 R11: 0000000000000001 R12: ffff8880151c8000
-[   40.802378][    C1] R13: ffff88804f645680 R14: 0000000000000002 R15: ffff8880151c98e0
-[   40.802386][    C1] FS:  0000000000000000(0000) GS:ffff8880e9481000(0000) knlGS:0000000000000000
-[   40.802396][    C1] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[   40.802403][    C1] CR2: 00005636ecb1e5d8 CR3: 000000004ecbf000 CR4: 0000000000350ef0
-[   40.802411][    C1] Kernel panic - not syncing: Fatal exception in interrupt
-[   40.811135][    C1] Kernel Offset: disabled
-[   40.811512][    C1] Rebooting in 86400 seconds..
+Trigger: an SMB1 mount whose server answers every read with
+STATUS_NETWORK_NAME_DELETED, so each read reconnects the share, while
+another process reads /proc/fs/cifs/DebugData.
+[   43.408061][ T9575] BUG: KASAN: slab-use-after-free in string+0x4a9/0x4f0
+[   43.408077][ T9575] Read of size 1 at addr ffff88801dff5800 by task smb1cli/9575
+[   43.408086][ T9575]
+[   43.408091][ T9575] CPU: 0 UID: 0 PID: 9575 Comm: smb1cli Not tainted 7.4.0-rc5-1492227-gc3500c5ef648 #1 PREEMPT(full)
+[   43.408105][ T9575] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+[   43.408111][ T9575] Call Trace:
+[   43.408115][ T9575]  <TASK>
+[   43.408119][ T9575]  dump_stack_lvl+0x116/0x1b0
+[   43.408137][ T9575]  print_report+0xf1/0x5c0
+[   43.408149][ T9575]  ? __virt_addr_valid+0x238/0x430
+[   43.408163][ T9575]  ? string+0x4a9/0x4f0
+[   43.408174][ T9575]  kasan_report+0xca/0x100
+[   43.408185][ T9575]  ? string+0x4a9/0x4f0
+[   43.408197][ T9575]  string+0x4a9/0x4f0
+[   43.408209][ T9575]  ? __pfx_string+0x10/0x10
+[   43.408220][ T9575]  ? __pfx_convert_num_spec+0x10/0x10
+[   43.408233][ T9575]  vsnprintf+0x654/0x1250
+[   43.408247][ T9575]  ? __pfx_vsnprintf+0x10/0x10
+[   43.408261][ T9575]  seq_printf+0x19b/0x250
+[   43.408273][ T9575]  ? __pfx_seq_printf+0x10/0x10
+[   43.408284][ T9575]  ? __pfx_seq_printf+0x10/0x10
+[   43.408296][ T9575]  ? seq_printf+0x1e1/0x250
+[   43.408307][ T9575]  cifs_debug_tcon+0xd4/0x830
+[   43.408326][ T9575]  ? seq_putc+0x62/0xf0
+[   43.408336][ T9575]  cifs_debug_data_proc_show+0xef4/0x2690
+[   43.408349][ T9575]  ? __kvmalloc_node_noprof+0x3a7/0x980
+[   43.408366][ T9575]  seq_read_iter+0x516/0x12e0
+[   43.408380][ T9575]  proc_reg_read_iter+0x20e/0x2e0
+[   43.408392][ T9575]  vfs_read+0x865/0xc70
+[   43.408404][ T9575]  ? __pfx_vfs_read+0x10/0x10
+[   43.408418][ T9575]  ksys_read+0x121/0x240
+[   43.408429][ T9575]  ? __pfx_ksys_read+0x10/0x10
+[   43.408441][ T9575]  do_syscall_64+0x132/0x7c0
+[   43.408455][ T9575]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   43.408467][ T9575] RIP: 0033:0x44decc
+[   43.408475][ T9575] Code: ec 28 48 89 54 24 18 48 89 74 24 10 89 7c 24 08 e8 b9 b1 02 00 48 8b 54 24 18 48 8b 74 24 10 41 89 c0 8b 7c 24 08 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 34 44 89 c7 48 89 44 24 08 e8 ff b1 02 00 48
+[   43.408486][ T9575] RSP: 002b:00007f9f2cbfa190 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+[   43.408497][ T9575] RAX: ffffffffffffffda RBX: 0000000000000004 RCX: 000000000044decc
+[   43.408504][ T9575] RDX: 0000000000020000 RSI: 0000000000526320 RDI: 0000000000000004
+[   43.408511][ T9575] RBP: 0000000000526320 R08: 0000000000000000 R09: 00007ffecd26103f
+[   43.408518][ T9575] R10: 0000000000000000 R11: 0000000000000246 R12: 00000000004b302e
+[   43.408524][ T9575] R13: 000000000000000b R14: 0000000000416d70 R15: 00007f9f2c3fa000
+[   43.408534][ T9575]  </TASK>
+[   43.408537][ T9575]
+[   43.408539][ T9575] Allocated by task 9572:
+[   43.408544][ T9575]  kasan_save_stack+0x24/0x50
+[   43.408553][ T9575]  kasan_save_track+0x14/0x40
+[   43.408562][ T9575]  __kasan_kmalloc+0xaa/0xb0
+[   43.408570][ T9575]  __kmalloc_noprof+0x357/0x810
+[   43.408582][ T9575]  cifs_strndup_from_utf16+0xe2/0x170
+[   43.408594][ T9575]  CIFSTCon+0x935/0x1590
+[   43.408608][ T9575]  cifs_tree_connect+0x41b/0x1690
+[   43.408619][ T9575]  cifs_reconnect_tcon.part.0+0x889/0xd30
+[   43.408632][ T9575]  small_smb_init+0x30/0x130
+[   43.408644][ T9575]  cifs_async_readv+0x25b/0x1230
+[   43.408652][ T9575]  cifs_issue_read+0x3e7/0x930
+[   43.408663][ T9575]  netfs_unbuffered_read_iter_locked+0x5dc/0x1230
+[   43.408678][ T9575]  netfs_unbuffered_read_iter+0xca/0x100
+[   43.408692][ T9575]  cifs_strict_readv+0x1c8/0x940
+[   43.408706][ T9575]  vfs_read+0x865/0xc70
+[   43.408715][ T9575]  ksys_read+0x121/0x240
+[   43.408724][ T9575]  do_syscall_64+0x132/0x7c0
+[   43.408736][ T9575]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   43.408745][ T9575]
+[   43.408747][ T9575] Freed by task 9572:
+[   43.408752][ T9575]  kasan_save_stack+0x24/0x50
+[   43.408761][ T9575]  kasan_save_track+0x14/0x40
+[   43.408769][ T9575]  kasan_save_free_info+0x3b/0x60
+[   43.408781][ T9575]  __kasan_slab_free+0x75/0x90
+[   43.408790][ T9575]  kfree+0x2cc/0x6e0
+[   43.408800][ T9575]  CIFSTCon+0x8fb/0x1590
+[   43.408812][ T9575]  cifs_tree_connect+0x41b/0x1690
+[   43.408823][ T9575]  cifs_reconnect_tcon.part.0+0x889/0xd30
+[   43.408836][ T9575]  small_smb_init+0x30/0x130
+[   43.408848][ T9575]  cifs_async_readv+0x25b/0x1230
+[   43.408856][ T9575]  cifs_issue_read+0x3e7/0x930
+[   43.408866][ T9575]  netfs_unbuffered_read_iter_locked+0x5dc/0x1230
+[   43.408880][ T9575]  netfs_unbuffered_read_iter+0xca/0x100
+[   43.408894][ T9575]  cifs_strict_readv+0x1c8/0x940
+[   43.408906][ T9575]  vfs_read+0x865/0xc70
+[   43.408915][ T9575]  ksys_read+0x121/0x240
+[   43.408924][ T9575]  do_syscall_64+0x132/0x7c0
+[   43.408936][ T9575]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   43.408945][ T9575]
+[   43.408947][ T9575] The buggy address belongs to the object at ffff88801dff5800
+[   43.408947][ T9575]  which belongs to the cache kmalloc-1k of size 1024
+[   43.408955][ T9575] The buggy address is located 0 bytes inside of
+[   43.408955][ T9575]  freed 1024-byte region [ffff88801dff5800, ffff88801dff5c00)
+[   43.408966][ T9575]
+[   43.408968][ T9575] The buggy address belongs to the physical page:
+[   43.408972][ T9575] page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x1dff0
+[   43.408981][ T9575] head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+[   43.408989][ T9575] flags: 0xfff00000000040(head|node=0|zone=1|lastcpupid=0x7ff)
+[   43.408999][ T9575] page_type: f5(slab)
+[   43.409008][ T9575] raw: 00fff00000000040 ffff88801d041dc0 dead000000000100 dead000000000122
+[   43.409018][ T9575] raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
+[   43.409030][ T9575] head: 00fff00000000040 ffff88801d041dc0 dead000000000100 dead000000000122
+[   43.409040][ T9575] head: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
+[   43.409051][ T9575] head: 00fff00000000003 fffffffffffffe01 00000000ffffffff 00000000ffffffff
+[   43.409060][ T9575] head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000008
+[   43.409066][ T9575] page dumped because: kasan: bad access detected
+[   43.409072][ T9575] page_owner tracks the page as allocated
+[   43.409076][ T9575] page last allocated via order 3, migratetype Unmovable, gfp_mask 0xd20c0(__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 1, tgid 1 (swapper/0), ts 1009045606
+[   43.409093][ T9575]  post_alloc_hook+0xff/0x130
+[   43.409104][ T9575]  get_page_from_freelist+0xdf0/0x2a10
+[   43.409116][ T9575]  __alloc_frozen_pages_noprof+0x28b/0x2dd0
+[   43.409127][ T9575]  new_slab+0xb9/0x6b0
+[   43.409138][ T9575]  refill_objects+0x10e/0x3d0
+[   43.409149][ T9575]  __pcs_replace_empty_main+0x35a/0x680
+[   43.409160][ T9575]  __kvmalloc_node_noprof+0x75a/0x980
+[   43.409174][ T9575]  bucket_table_alloc+0x98/0x4e0
+[   43.409187][ T9575]  __rhashtable_init_noprof+0x468/0x9d0
+[   43.409199][ T9575]  netlink_proto_init+0xf3/0x360
+[   43.409210][ T9575]  do_one_initcall+0x107/0x6d0
+[   43.409222][ T9575]  kernel_init_freeable+0x5b4/0x8e0
+[   43.409235][ T9575]  kernel_init+0x23/0x2d0
+[   43.409244][ T9575]  ret_from_fork+0xb0c/0xdb0
+[   43.409257][ T9575]  ret_from_fork_asm+0x1a/0x30
+[   43.409268][ T9575] page_owner free stack trace missing
+[   43.409271][ T9575]
+[   43.409273][ T9575] Memory state around the buggy address:
+[   43.409278][ T9575]  ffff88801dff5700: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+[   43.409285][ T9575]  ffff88801dff5780: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+[   43.409292][ T9575] >ffff88801dff5800: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+[   43.409297][ T9575]                    ^
+[   43.409302][ T9575]  ffff88801dff5880: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+[   43.409309][ T9575]  ffff88801dff5900: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+[   43.409314][ T9575] ==================================================================
 
-Report NULL hidinput instead of dereferencing it, and ratelimit the warning.
+Replace the pointer under cifs_tcp_ses_lock and free the old string
+afterwards.
 
-Fixes: 859b510bb7fa5797 ("HID: chicony: Add Wireless Radio Control feature for Chicony devices")
+Fixes: 90a98b2f3f36 ("cifs: free nativeFileSystem field before allocating a new one")
 Cc: stable@vger.kernel.org
 Assisted-by: ZCode:GLM-5.4
 Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
 ---
-v1: https://lore.kernel.org/all/20261205032508.1267520-1-dreams200260@gmail.com/
+ fs/smb/client/cifssmb.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
- drivers/hid/hid-chicony.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
+index 68f05a5..f6eddae 100644
+--- a/fs/smb/client/cifssmb.c
++++ b/fs/smb/client/cifssmb.c
+@@ -16,6 +16,7 @@
+ 
+ #include <linux/fs.h>
+ #include <linux/filelock.h>
++#include <linux/cleanup.h>
+ #include <linux/kernel.h>
+ #include <linux/vfs.h>
+ #include <linux/slab.h>
+@@ -547,6 +548,7 @@ int CIFSTCon(const unsigned int xid, struct cifs_ses *ses, const char *tree,
+ 	TCONX_REQ *pSMB;
+ 	TCONX_RSP *pSMBr;
+ 	unsigned char *bcc_ptr;
++	char *native_fs;
+ 	int rc = 0;
+ 	int length, in_len;
+ 	__u16 bytes_left, count;
+@@ -647,10 +649,12 @@ int CIFSTCon(const unsigned int xid, struct cifs_ses *ses, const char *tree,
+ 		strscpy(tcon->tree_name, tree, sizeof(tcon->tree_name));
+ 
+ 		/* mostly informational -- no need to fail on error here */
+-		kfree(tcon->nativeFileSystem);
+-		tcon->nativeFileSystem = cifs_strndup_from_utf16(bcc_ptr,
+-						      bytes_left, is_unicode,
+-						      ses->local_nls);
++		native_fs = cifs_strndup_from_utf16(bcc_ptr, bytes_left,
++						     is_unicode, ses->local_nls);
++		/* cifs_debug_tcon prints the old string under this lock */
++		scoped_guard(spinlock, &cifs_tcp_ses_lock)
++			swap(tcon->nativeFileSystem, native_fs);
++		kfree(native_fs);
+ 
+ 		cifs_dbg(FYI, "nativeFileSystem=%s\n", tcon->nativeFileSystem);
+ 
+-- 
+2.34.1
 
-diff --git a/drivers/hid/hid-chicony.c b/drivers/hid/hid-chicony.c
-index 5776ec2..236e795 100644
---- a/drivers/hid/hid-chicony.c
-+++ b/drivers/hid/hid-chicony.c
-@@ -26,14 +26,17 @@
- static int ch_report_wireless(struct hid_report *report, u8 *data, int size)
- {
- 	struct hid_device *hdev = report->device;
-+	struct hid_input *hidinput;
- 	struct input_dev *input;
- 
- 	if (report->id != CH_WIRELESS_CTL_REPORT_ID || report->maxfield != 1)
- 		return 0;
- 
--	input = report->field[0]->hidinput->input;
-+	hidinput = report->field[0]->hidinput;
-+	input = hidinput ? hidinput->input : NULL;
- 	if (!input) {
--		hid_warn(hdev, "can't find wireless radio control's input");
-+		hid_warn_ratelimited(hdev,
-+				     "can't find wireless radio control's input\n");
- 		return 0;
- 	}
- 
