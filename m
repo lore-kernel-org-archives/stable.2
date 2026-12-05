@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796455207;
-	b=pvtsOiunqbVLaJl+kQ9hWKTNFb3t0oPp877/n1NDGn7kRFj23ih5ObTwX1qOYy2GvrFf
-	 N0TvYfz6oUKroN1pPrlyCZRmH73oVx3ozBetDhgFoQMYc9AX8+0U1j+GsD4TIYccRIW+q
-	 iaWgSZapwIA2ss7RzYDXL2ggHlPiUiOuqgbd0n2EdrpfHeZ1XyMYS7J5wIh9u6YUYgPPm
-	 wIZoP5hnl0Y9IkQOweq2yzw8ud/ugW1bTiChOV80fNPqT8G0zZVzz2GyL6VLBh6ksEthO
-	 pHtlflrWpVboC4qkwRpwt31kSvz3gJh1xoHjPpeycvuWH/QehKyN0FW8FJf7wf8/T3w==
+	t=1796455557;
+	b=MmX61h6T+v+TIl4532fmDAlB7VlJPWUBkve583TGLcFfuGqNpfivrzL0RqDdppLdRhGb
+	 Yxjh8kUtinn8CwV4uYpVHom9yBAOtBsoart04OvUJjmgaI56v/7qaSfWY/0SFPLEh8GBJ
+	 k1xW+vDab7SpzKRDAt0intUTX5CUQtdA8IE2nEUg9vkeJGKDbKv34vkHZh4e//4guosU1
+	 QjS3t9/UZVe6BUBt3PGdAjv1wXnXs/iYdwLU5/QptWsB+CJ9m2U2VEF4WzNG9biQBGni0
+	 d/0X/KLs039ZaweG/w2fHXtxdvujM4d7UUh5AVwmk8iNjghaYXocK8Kcf5SD00GkDkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796455207;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=aZOmMiNNSEc/QOn4iWed2CL6A7f51/ucLc3g368o3JU=;
-	b=lFrcsS+EmJ3Z5SM20fBI32filrNWN4rEtZ3gDFfdgq/qR0pkS4VB9QzzDCU0fkYIF0Kw
-	 +17gdqP/BcQHnsC4kLDtncXkaJBqA4z9Aukvqju4UYLBuYpMGkLGFPnmuEhG8RABcIXCM
-	 ksT9L1cEKkIaFK7cTDKMKKVrSCHAYn7sdURJdmez/nlSEKUa5w0k9NwjBsMgLMXFScvaL
-	 vj4rNBdqZDZTT4P0CB9dohgPm8GI5EfSXSvYDaCnKYdkQ2p8MbJcgJQZm0DqnKLY34TRW
-	 8S3zPgxXRy+1T2qs9zX2uzS8xMXOWbY0isR2YMsAPm8iUMm50vYFTXNLWXdwqJeb3Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796455557;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=70QtFdeg7NrrCSQGlbEbSjd5CsR00Ohb8ekGxTb0nQE=;
+	b=uOJHpVLBNJ9tbJW2tyV+/3pul6yUPtfWgpXXe5qo7jGB6b78eA8J82z3/X4bCREH3vu8
+	 gCYsEupmLIfCzcbO7JvOlzJbv7FYDAeq5MSanuGqZxKq0BaAM+i0u0qH48xEAKc/4bkLh
+	 fDG5fmieaSKLdvHgay/y2yyHEg3qcNp9Gow5uYNMnrtH5OCt3/SMQp6v5c0pjbEJCfwd2
+	 fRb68KQUGRR3evhHZDogGd3nS+M7aMhIIMm2u0pjtOK6DCUlhdK6xCpZdI697jjW2xqzi
+	 p0B2vfNcYfbHiVcnO962DyJ3q/2A66WKt/iO9K1tUDgLjlndKoAqksGJQNnUqolxCXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxjlKm5O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CE5xM8vY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80388606A32F
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 07:20:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA764606A322;
+	Sat,  5 Dec 2026 07:25:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxjlKm5O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D5801F00A14
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 07:20:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CE5xM8vY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A98BB1F0092B;
+	Sat,  5 Dec 2026 07:25:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796455207;
-	bh=aZOmMiNNSEc/QOn4iWed2CL6A7f51/ucLc3g368o3JU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=AxjlKm5OKxJmwf4hVTwbDlDA9HjQXbvDEev4VObeeUt88XO3LklYkt+A/K1wQYx1F
-	 zYhYkGgNiA9uc7EcD5fV25eCCoXlgWUSpwkl76UIzPQHwtxIsLavW2U//V34EEmBsM
-	 gXyWhI6xpM4QP/oM4gHBPPR6HUqr2ygqaB7xSJHp3XoT79gejLqmFjs1cGQ2DN9IGS
-	 S9dySRJoYZiTVTXtlwPLXmi4l0wt88SMxqJI7Lf91cXwh3hxbFDmo3+9y/QBUPO+w7
-	 rb3ayTBDbsMOzXVLb6cAwnHvnekLpEfjrT6ZyFlsKbp4ffVLYva3cELooPWq6N7gYf
-	 hw0VVl4vmBOrg==
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b887ca9f5cso2458823a12.0
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 23:20:07 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH5W2lqjv4lMDCFgh1fEv/hjuZAwKaiO7uzC1Ff9Eh5MYccnU7W2vmaEsH3ACN3PhgysmK7EZg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwinc7WzjLD4TmjBPcVDbon2bLxZj6RGk/fLwqTozoQzEDh7Uw
-	06yg6zOZMqZTZENC+YVF2nlBT/1QYT28Xva9GRV/i1JpLG3R2cpy5eim1DpNznMik0mDx25c1uJ
-	MXp6Qq1yW1TEHXm3aBd/TJE8/QKCVsnE=
-X-Received: by 2002:a05:6402:11ce:b0:6ba:eaf2:159e with SMTP id
- 4fb4d7f45d1cf-6bcc0c62830mr2392237a12.18.1796455205950; Fri, 04 Dec 2026
- 23:20:05 -0800 (PST)
+	s=k20260515; t=1796455557;
+	bh=70QtFdeg7NrrCSQGlbEbSjd5CsR00Ohb8ekGxTb0nQE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CE5xM8vYfnNOP+rduXwD5mGsV9GeHYMIGmjenA+jAFF5aMENCJn2OP/V5SymxS/r5
+	 g+lj9mUVialZN2jVLVHW9HhGr0ejI7lLnPsrwaKDMs9/8jEE9TKD/REan0DwVvnA+V
+	 laroxRrzSxxFMbHhkTMV9VpUEtA0ZqOHmp5k5u4lFBpMmMt6qYcGAL78CweeWM7o57
+	 jv6SoFMwoOrS9qo+WZ5Omgb95NBXn8OLJPg4AXyx7pfPCWFkVfGVs67IeWybfDs/MQ
+	 shTUbUcgCZK/LUzBlkZaut0odN7gvjqyAxbZNEIfYlXR8eejetIQjVXSGBl/ysZA5j
+	 WKkJgvLXWJEmA==
+Subject: Re: [PATCH net v2] net: mpls: clear stale inner state on pop
+From: netdev-bot+sashiko@kernel.org
+To: ljp1205831794@gmail.com
+Cc: aconole@redhat.com, almasrymina@google.com, davem@davemloft.net,
+ dev@openvswitch.org, echaudro@redhat.com, edumazet@kernel.org,
+ horms@kernel.org, i.maximets@ovn.org, jbenc@redhat.com,
+ jiayuan.chen@linux.dev, josef@toxicpanda.com, kuba@kernel.org,
+ littleddfu@gmail.com, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, jiapenglin@tencent.com, stable@vger.kernel.org,
+ corvus@tencent.com
+Date: Sat, 05 Dec 2026 07:25:56 +0000
+Message-ID: <179645555620.3146.4545655418016880741@kernel.org>
+In-Reply-To: <20261204070712.82311-1-ljp1205831794@gmail.com>
+References: <20261204070712.82311-1-ljp1205831794@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,213 +66,152 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205035632.1328739-1-dreams200260@gmail.com>
-In-Reply-To: <20261205035632.1328739-1-dreams200260@gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sat, 5 Dec 2026 16:19:53 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-i8YxxdBCvec4iCMtbw9SoqELW7SibAXhN5PqMBafcXQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rDmB4XxgXczrRiYDl30XJLP7BL4E_-Q7gV7y_8luBGgjvengjNFlwcyK0
-Message-ID: <CAKYAXd-i8YxxdBCvec4iCMtbw9SoqELW7SibAXhN5PqMBafcXQ@mail.gmail.com>
-Subject: Re: [PATCH] smb: client: fix use-after-free read of nativeFileSystem
-To: Jaegyun Lee <dreams200260@gmail.com>
-Cc: Paulo Alcantara <pc@manguebit.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
-	Bharath SM <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org, 
-	samba-technical@lists.samba.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 5, 2026 at 12:56=E2=80=AFPM Jaegyun Lee <dreams200260@gmail.com=
-> wrote:
->
-> CIFSTCon() replaces the share's nativeFileSystem string on every tree
-> connect, including the ones a reconnect does, and frees the old string
-> before the new one is stored:
->
->         kfree(tcon->nativeFileSystem);
->         tcon->nativeFileSystem =3D cifs_strndup_from_utf16(bcc_ptr,
->                                                       bytes_left, is_unic=
-ode,
->                                                       ses->local_nls);
->
-> cifs_debug_tcon() prints that string with %s from
-> /proc/fs/cifs/DebugData under cifs_tcp_ses_lock, a lock CIFSTCon() does
-> not take. A reader of DebugData that runs while a reconnect is between
-> the kfree() and the new assignment prints freed memory:
->
-> Trigger: an SMB1 mount whose server answers every read with
-> STATUS_NETWORK_NAME_DELETED, so each read reconnects the share, while
-> another process reads /proc/fs/cifs/DebugData.
-> [   43.408061][ T9575] BUG: KASAN: slab-use-after-free in string+0x4a9/0x=
-4f0
-> [   43.408077][ T9575] Read of size 1 at addr ffff88801dff5800 by task sm=
-b1cli/9575
-> [   43.408086][ T9575]
-> [   43.408091][ T9575] CPU: 0 UID: 0 PID: 9575 Comm: smb1cli Not tainted =
-7.4.0-rc5-1492227-gc3500c5ef648 #1 PREEMPT(full)
-> [   43.408105][ T9575] Hardware name: QEMU Standard PC (i440FX + PIIX, 19=
-96), BIOS 1.15.0-1 04/01/2014
-> [   43.408111][ T9575] Call Trace:
-> [   43.408115][ T9575]  <TASK>
-> [   43.408119][ T9575]  dump_stack_lvl+0x116/0x1b0
-> [   43.408137][ T9575]  print_report+0xf1/0x5c0
-> [   43.408149][ T9575]  ? __virt_addr_valid+0x238/0x430
-> [   43.408163][ T9575]  ? string+0x4a9/0x4f0
-> [   43.408174][ T9575]  kasan_report+0xca/0x100
-> [   43.408185][ T9575]  ? string+0x4a9/0x4f0
-> [   43.408197][ T9575]  string+0x4a9/0x4f0
-> [   43.408209][ T9575]  ? __pfx_string+0x10/0x10
-> [   43.408220][ T9575]  ? __pfx_convert_num_spec+0x10/0x10
-> [   43.408233][ T9575]  vsnprintf+0x654/0x1250
-> [   43.408247][ T9575]  ? __pfx_vsnprintf+0x10/0x10
-> [   43.408261][ T9575]  seq_printf+0x19b/0x250
-> [   43.408273][ T9575]  ? __pfx_seq_printf+0x10/0x10
-> [   43.408284][ T9575]  ? __pfx_seq_printf+0x10/0x10
-> [   43.408296][ T9575]  ? seq_printf+0x1e1/0x250
-> [   43.408307][ T9575]  cifs_debug_tcon+0xd4/0x830
-> [   43.408326][ T9575]  ? seq_putc+0x62/0xf0
-> [   43.408336][ T9575]  cifs_debug_data_proc_show+0xef4/0x2690
-> [   43.408349][ T9575]  ? __kvmalloc_node_noprof+0x3a7/0x980
-> [   43.408366][ T9575]  seq_read_iter+0x516/0x12e0
-> [   43.408380][ T9575]  proc_reg_read_iter+0x20e/0x2e0
-> [   43.408392][ T9575]  vfs_read+0x865/0xc70
-> [   43.408404][ T9575]  ? __pfx_vfs_read+0x10/0x10
-> [   43.408418][ T9575]  ksys_read+0x121/0x240
-> [   43.408429][ T9575]  ? __pfx_ksys_read+0x10/0x10
-> [   43.408441][ T9575]  do_syscall_64+0x132/0x7c0
-> [   43.408455][ T9575]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> [   43.408467][ T9575] RIP: 0033:0x44decc
-> [   43.408475][ T9575] Code: ec 28 48 89 54 24 18 48 89 74 24 10 89 7c 24=
- 08 e8 b9 b1 02 00 48 8b 54 24 18 48 8b 74 24 10 41 89 c0 8b 7c 24 08 31 c0=
- 0f 05 <48> 3d 00 f0 ff ff 77 34 44 89 c7 48 89 44 24 08 e8 ff b1 02 00 48
-> [   43.408486][ T9575] RSP: 002b:00007f9f2cbfa190 EFLAGS: 00000246 ORIG_R=
-AX: 0000000000000000
-> [   43.408497][ T9575] RAX: ffffffffffffffda RBX: 0000000000000004 RCX: 0=
-00000000044decc
-> [   43.408504][ T9575] RDX: 0000000000020000 RSI: 0000000000526320 RDI: 0=
-000000000000004
-> [   43.408511][ T9575] RBP: 0000000000526320 R08: 0000000000000000 R09: 0=
-0007ffecd26103f
-> [   43.408518][ T9575] R10: 0000000000000000 R11: 0000000000000246 R12: 0=
-0000000004b302e
-> [   43.408524][ T9575] R13: 000000000000000b R14: 0000000000416d70 R15: 0=
-0007f9f2c3fa000
-> [   43.408534][ T9575]  </TASK>
-> [   43.408537][ T9575]
-> [   43.408539][ T9575] Allocated by task 9572:
-> [   43.408544][ T9575]  kasan_save_stack+0x24/0x50
-> [   43.408553][ T9575]  kasan_save_track+0x14/0x40
-> [   43.408562][ T9575]  __kasan_kmalloc+0xaa/0xb0
-> [   43.408570][ T9575]  __kmalloc_noprof+0x357/0x810
-> [   43.408582][ T9575]  cifs_strndup_from_utf16+0xe2/0x170
-> [   43.408594][ T9575]  CIFSTCon+0x935/0x1590
-> [   43.408608][ T9575]  cifs_tree_connect+0x41b/0x1690
-> [   43.408619][ T9575]  cifs_reconnect_tcon.part.0+0x889/0xd30
-> [   43.408632][ T9575]  small_smb_init+0x30/0x130
-> [   43.408644][ T9575]  cifs_async_readv+0x25b/0x1230
-> [   43.408652][ T9575]  cifs_issue_read+0x3e7/0x930
-> [   43.408663][ T9575]  netfs_unbuffered_read_iter_locked+0x5dc/0x1230
-> [   43.408678][ T9575]  netfs_unbuffered_read_iter+0xca/0x100
-> [   43.408692][ T9575]  cifs_strict_readv+0x1c8/0x940
-> [   43.408706][ T9575]  vfs_read+0x865/0xc70
-> [   43.408715][ T9575]  ksys_read+0x121/0x240
-> [   43.408724][ T9575]  do_syscall_64+0x132/0x7c0
-> [   43.408736][ T9575]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> [   43.408745][ T9575]
-> [   43.408747][ T9575] Freed by task 9572:
-> [   43.408752][ T9575]  kasan_save_stack+0x24/0x50
-> [   43.408761][ T9575]  kasan_save_track+0x14/0x40
-> [   43.408769][ T9575]  kasan_save_free_info+0x3b/0x60
-> [   43.408781][ T9575]  __kasan_slab_free+0x75/0x90
-> [   43.408790][ T9575]  kfree+0x2cc/0x6e0
-> [   43.408800][ T9575]  CIFSTCon+0x8fb/0x1590
-> [   43.408812][ T9575]  cifs_tree_connect+0x41b/0x1690
-> [   43.408823][ T9575]  cifs_reconnect_tcon.part.0+0x889/0xd30
-> [   43.408836][ T9575]  small_smb_init+0x30/0x130
-> [   43.408848][ T9575]  cifs_async_readv+0x25b/0x1230
-> [   43.408856][ T9575]  cifs_issue_read+0x3e7/0x930
-> [   43.408866][ T9575]  netfs_unbuffered_read_iter_locked+0x5dc/0x1230
-> [   43.408880][ T9575]  netfs_unbuffered_read_iter+0xca/0x100
-> [   43.408894][ T9575]  cifs_strict_readv+0x1c8/0x940
-> [   43.408906][ T9575]  vfs_read+0x865/0xc70
-> [   43.408915][ T9575]  ksys_read+0x121/0x240
-> [   43.408924][ T9575]  do_syscall_64+0x132/0x7c0
-> [   43.408936][ T9575]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> [   43.408945][ T9575]
-> [   43.408947][ T9575] The buggy address belongs to the object at ffff888=
-01dff5800
-> [   43.408947][ T9575]  which belongs to the cache kmalloc-1k of size 102=
-4
-> [   43.408955][ T9575] The buggy address is located 0 bytes inside of
-> [   43.408955][ T9575]  freed 1024-byte region [ffff88801dff5800, ffff888=
-01dff5c00)
-> [   43.408966][ T9575]
-> [   43.408968][ T9575] The buggy address belongs to the physical page:
-> [   43.408972][ T9575] page: refcount:0 mapcount:0 mapping:00000000000000=
-00 index:0x0 pfn:0x1dff0
-> [   43.408981][ T9575] head: order:3 mapcount:0 entire_mapcount:0 nr_page=
-s_mapped:0 pincount:0
-> [   43.408989][ T9575] flags: 0xfff00000000040(head|node=3D0|zone=3D1|las=
-tcpupid=3D0x7ff)
-> [   43.408999][ T9575] page_type: f5(slab)
-> [   43.409008][ T9575] raw: 00fff00000000040 ffff88801d041dc0 dead0000000=
-00100 dead000000000122
-> [   43.409018][ T9575] raw: 0000000000000000 0000000000100010 00000000f50=
-00000 0000000000000000
-> [   43.409030][ T9575] head: 00fff00000000040 ffff88801d041dc0 dead000000=
-000100 dead000000000122
-> [   43.409040][ T9575] head: 0000000000000000 0000000000100010 00000000f5=
-000000 0000000000000000
-> [   43.409051][ T9575] head: 00fff00000000003 fffffffffffffe01 00000000ff=
-ffffff 00000000ffffffff
-> [   43.409060][ T9575] head: ffffffffffffffff 0000000000000000 00000000ff=
-ffffff 0000000000000008
-> [   43.409066][ T9575] page dumped because: kasan: bad access detected
-> [   43.409072][ T9575] page_owner tracks the page as allocated
-> [   43.409076][ T9575] page last allocated via order 3, migratetype Unmov=
-able, gfp_mask 0xd20c0(__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_C=
-OMP|__GFP_NOMEMALLOC), pid 1, tgid 1 (swapper/0), ts 1009045606
-> [   43.409093][ T9575]  post_alloc_hook+0xff/0x130
-> [   43.409104][ T9575]  get_page_from_freelist+0xdf0/0x2a10
-> [   43.409116][ T9575]  __alloc_frozen_pages_noprof+0x28b/0x2dd0
-> [   43.409127][ T9575]  new_slab+0xb9/0x6b0
-> [   43.409138][ T9575]  refill_objects+0x10e/0x3d0
-> [   43.409149][ T9575]  __pcs_replace_empty_main+0x35a/0x680
-> [   43.409160][ T9575]  __kvmalloc_node_noprof+0x75a/0x980
-> [   43.409174][ T9575]  bucket_table_alloc+0x98/0x4e0
-> [   43.409187][ T9575]  __rhashtable_init_noprof+0x468/0x9d0
-> [   43.409199][ T9575]  netlink_proto_init+0xf3/0x360
-> [   43.409210][ T9575]  do_one_initcall+0x107/0x6d0
-> [   43.409222][ T9575]  kernel_init_freeable+0x5b4/0x8e0
-> [   43.409235][ T9575]  kernel_init+0x23/0x2d0
-> [   43.409244][ T9575]  ret_from_fork+0xb0c/0xdb0
-> [   43.409257][ T9575]  ret_from_fork_asm+0x1a/0x30
-> [   43.409268][ T9575] page_owner free stack trace missing
-> [   43.409271][ T9575]
-> [   43.409273][ T9575] Memory state around the buggy address:
-> [   43.409278][ T9575]  ffff88801dff5700: fc fc fc fc fc fc fc fc fc fc f=
-c fc fc fc fc fc
-> [   43.409285][ T9575]  ffff88801dff5780: fc fc fc fc fc fc fc fc fc fc f=
-c fc fc fc fc fc
-> [   43.409292][ T9575] >ffff88801dff5800: fa fb fb fb fb fb fb fb fb fb f=
-b fb fb fb fb fb
-> [   43.409297][ T9575]                    ^
-> [   43.409302][ T9575]  ffff88801dff5880: fb fb fb fb fb fb fb fb fb fb f=
-b fb fb fb fb fb
-> [   43.409309][ T9575]  ffff88801dff5900: fb fb fb fb fb fb fb fb fb fb f=
-b fb fb fb fb fb
-> [   43.409314][ T9575] =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> Replace the pointer under cifs_tcp_ses_lock and free the old string
-> afterwards.
->
-> Fixes: 90a98b2f3f36 ("cifs: free nativeFileSystem field before allocating=
- a new one")
-> Cc: stable@vger.kernel.org
-> Assisted-by: ZCode:GLM-5.4
-> Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-Thanks.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
+
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete.
+- [Low] net: mpls: Fixes trailer cites partial fix instead of originating
+  commit
+
+--
+
+net: mpls: clear stale inner state on pop
+
+This patch extends the inner state invalidation in skb_mpls_pop(). It now
+also fires when the recorded inner network header sits before the current
+network header after an excess pop. In that case inner_protocol is cleared
+and inner_network_header is set to the current network header, so
+ovs_fragment() no longer picks up a negative or stale positive offset.
+
+> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+> index 8ac7ad1378a12..81d101efb8cec 100644
+> --- a/net/core/skbuff.c
+> +++ b/net/core/skbuff.c
+> @@ -6865,12 +6865,15 @@ int skb_mpls_pop(struct sk_buff *skb, __be16 next_proto, int mac_len,
+>  	}
+>  	skb->protocol = next_proto;
+>  
+> -	/* The last label is gone, so the inner header recorded by
+> -	 * skb_mpls_push() no longer describes this packet. Drop it, or a
+> -	 * later push keeps the stale offset.
+> +	/* Clear the inner state when the last label is gone or the recorded
+> +	 * inner header precedes the current network header. Point it at the
+> +	 * current network header so consumers cannot reuse a stale offset.
+>  	 */
+> -	if (!eth_p_mpls(next_proto))
+> +	if (!eth_p_mpls(next_proto) ||
+> +	    skb_inner_network_offset(skb) < mac_len) {
+>  		skb->inner_protocol = 0;
+> +		skb->inner_network_header = skb->network_header;
+> +	}
+
+[Severity: Low]
+The Fixes tag points at 78a86d75a70e, but that commit did not
+introduce the stale inner_network_header. It only added the
+inner_protocol clear in skb_mpls_pop() for a non-MPLS next_proto. It
+also carries its own Fixes: 48d2ab609b6b ("net: mpls: Fixups for GSO").
+
+The stale offset that ovs_fragment() copies into network_header comes
+from 48d2ab609b6b. That commit started recording inner_network_header
+and inner_protocol on push, but never updated them on pop.
+c66549ffd666 ("openvswitch: correctly fragment packet with mpls
+headers") then made ovs_fragment() consume that value. The excess-pop
+case handled here, where every POP declares an MPLS next_proto, was
+reachable before 78a86d75a70e existed.
+
+With only 78a86d75a70e cited, the stable and CVE tooling will treat
+trees that have 48d2ab609b6b but not 78a86d75a70e as unaffected. This
+fix would then not reach them.
+
+Should this be Fixes: 48d2ab609b6b ("net: mpls: Fixups for GSO")
+instead, or both tags? The hunk is written on top of the
+78a86d75a70e condition. Older trees would need either that commit or
+a small adjustment, and a note for the stable maintainers below the
+--- line might help.
+
+[Severity: High]
+Does this fully close the excess-pop path into ovs_fragment()?
+
+After an excess pop with an MPLS next_proto, skb->protocol stays MPLS. The
+bytes at the current network header are no longer an IP header. They start
+MPLS_HLEN or more bytes into the original IP header.
+
+invalidate_flow_key() only touches key->mac_proto, so key->eth.type still
+says IPv4 or IPv6.
+
+ovs_fragment() then does:
+
+net/openvswitch/actions.c:ovs_fragment() {
+    ...
+	if (eth_p_mpls(skb->protocol)) {
+		orig_network_offset = skb_network_offset(skb);
+		skb->network_header = skb->inner_network_header;
+	}
+
+	if (skb_network_offset(skb) > MAX_L2_LEN) {
+    ...
+		prepare_frag(vport, skb, orig_network_offset,
+			     ovs_key_mac_proto(key));
+    ...
+		ip_do_fragment(net, skb->sk, skb, ovs_vport_output);
+    ...
+}
+
+With the new assignment the offset equals mac_len, so it passes the
+MAX_L2_LEN check. ip_do_fragment() or ip6_fragment() is then chosen based
+on the stale key->eth.type, and the shifted bytes get parsed as an L3
+header.
+
+With one excess pop on an IPv4 flow, iph->ihl comes from the high byte of
+the original IP ID, which the sender controls. ip_do_fragment() only checks
+hlen against the MTU:
+
+	hlen = iph->ihl * 4;
+	if (mtu < hlen + 8) {
+
+Nothing bounds hlen by skb->len or skb_headlen().
+
+Could the following setup crash? It uses an Ethernet-framed flow (mac_len
+14) that outputs to an ARPHRD_NONE port with hard_header_len 0. A TUN-mode
+tun is one such port, and ovs_netdev_link() accepts it. Set MRU=68, make
+the garbage ihl 15 (hlen=60), and use a 70-byte frame after the pops:
+
+do_output()
+    70 > mru + vport->dev->hard_header_len (68 + 0), so ovs_fragment()
+  prepare_frag()
+    pulls 14 bytes, skb->len is now 56
+  ip_do_fragment()
+    mtu 68 >= hlen + 8 (68), so it continues
+    ip_frag_init()
+      state->left = skb->len - hlen = 56 - 60, wraps to 0xFFFFFFFC
+    ip_frag_next()
+      skb_copy_from_linear_data(skb, ..., state->hlen) copies 60 bytes
+      out of a 56-byte area
+      skb_copy_bits(skb, 60, ..., 8) fails
+        BUG()
+
+For non-linear skbs, wouldn't the hlen-byte linear copy in ip_frag_next()
+also read past skb->tail into tailroom or skb_shared_info? Those bytes
+would then go out on the wire in the fragment headers.
+
+The commit message says:
+
+  Ethernet ports can also retain positive stale offsets, so a
+  negative-only downstream check is insufficient.
+
+This path still treats a partly consumed packet as IPv4/IPv6. Would it be
+better to refuse to fragment, or to validate the L3 header, once the inner
+state has been invalidated? Pointing inner_network_header at the current
+network header does not seem to stop this.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204070712.82311-1-ljp1205831794%40gmail.com
