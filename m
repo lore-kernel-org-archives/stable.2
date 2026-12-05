@@ -1,96 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796479476;
-	b=kcqVcgQjz+60GB1soIJ/x51I4CG5uYtKrIL3hFpivlwHRVBQ9YhNvCCL8P13LTMbS9ef
-	 /VEIyZpXndoCmWr1I+MFMAmrRypz9OJNoTbuqaEdso7qUhT4txAD5jrjI4dr3BblOJPKA
-	 Qt3WMrDWs6svwq2Q0mL11vZq+zRP+Tpfy+dWzXbMxivI8qA65r2d5aEv054Q+sg3yIo4U
-	 26jnYEtP6jH+VcgKCpECiMN6J+esuOO76kSKMWt+IggtDcAC0iJn6iPFEJ8hTG3ubltYM
-	 bg2lftu4wH8QCkG30WAg0wCi8jUXaenh9cV26Mwc6w1+3j2nInBLl4GVevfFiVOIcAQ==
+	t=1796480053;
+	b=M1asRiCytVeznmFE1zYCjHf0vrMfPQc3j5jclwWYNErKGN1ktpgQfq3/ASCtgSWwng6L
+	 9L7w4z+u1OGqld6p8VQSo7Ll2aStqm5RUhBRRwbJPbi7KA8ggeUG2HNnj643SwBP6612e
+	 wrALheIMT1whzjTPkJ1M5lkxjm95X8JewWobgTxYhYLra3RubcVVRyuSGup62y1gwF1tm
+	 o9TczOWEUPIZ7aFMGM0JLO3Qigqmmhgt/jcNkK3pzPBMqIJZaz0UBMEwZaLAaw57XR/AS
+	 wneyPmswCfLGnxmeKnXCQcOt616//yg5PRsWO0ohm2b8lbyybX1bgAjskIvXYzSiaoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796479476;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=eNdAcfNRvcyZC7C9PwZ2bbdnsFCl/OTSkudfiFpjRBE=;
-	b=iBz5JwBp29W7sm76l5fESIT9C7Y2QBwuOY+yE6UzrKdVhrTZkOT6Qx8t0EqrOSaXT2vf
-	 xj5tQhYBMef5OFMsz/epKK3NPUmEevNnAcpS9QmLbQQxqMbx1TM8jof/QpU7YU8vGWiZh
-	 iMqcWAE7uShqFSNP1WpJCSQA0H62HQfj4mzhG1g75SZf1/SA5ydDlwAIWw+Q+wL+BtJWn
-	 BRw00r6f7ugWotbeyZdmLLvOHl+AnmqC1xY9Rwf54HINhSNr93QZo5YJx1wVRRmGuawnL
-	 EnC19cEd4KyLtSsrexbCY8tH6nSvK4HYY82VIoTt6bFdTjNjHoKPkLW3oIqtLNOeQ1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796480053;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=cg3ThFwvJxiCRtwMD+dj7pjHhtEUCy9BCJu9IEJuhm4=;
+	b=F2ClnfLNRJLtR3HOWMtBrio9IUCZywrkx4fh2H9R8yDM6w4QB2jVtE5Z+czw5Y3O+o7h
+	 nBRY7cIo1SS8Q77i38CIcTRAl3gp90W8hbFGJdt4Tuipeb0Txd3aMEnSBDlRMNvqn2fzn
+	 cY0+CNgQ0EHKvXR/4lbRAotABoE9A+WR5OnLRmpU/7Z4K04aa//rMh+d4xSJ5jLr+Zior
+	 b0mTmQ/E8XOAphwnZ3k29EcL/RrK8g2b7irvBlIiOF+IRPObImG/xwgedVWMXKwyNA2ce
+	 G/qt3yMcRS/MaRGVQquwPsmEqahqR5H3CbSe+hv9Vt2kutwgg1r/SCXdnKxeqopiUnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jhL1GBWl;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=orVTh2ga;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B41A9606A330
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 14:04:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B41A9606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36904606A332;
+	Sat,  5 Dec 2026 14:14:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36904606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jhL1GBWl
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-387504e1934so2023203eec.1
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 06:04:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796479475; x=1797084275; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eNdAcfNRvcyZC7C9PwZ2bbdnsFCl/OTSkudfiFpjRBE=;
-        b=jhL1GBWlG6x/SHPKgIrOZ61ALY7QuUVxqsA6mdRyvxyDNabjMAPJI7Q/Ofj9Aj9K+U
-         OEZ/+k4CNSCP0J/zje1P72ke14r/EcBe6QBDj/w+TEImLyr1YlhqpFqZcuI5d7R61ng8
-         OpiXXUV2r5T3FM+kYUWLargjGbvpGJP+TqqvxqaPpP/ypqoZ6AAgJbDpGEJWTIoYEAzx
-         +yPzHkb6OUniw1ve5iZ4hrIva1X2lLDUPqpKPfptQR9pz1LhgJVsTkwa/QhL9eE8K4Uk
-         KNADRevWG2jAIpwXjLkUarQMmvi8P3nxCifUS1tHxJ2xTbAAMg3AC+qhJNnnqBm6TM5U
-         VRaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796479475; x=1797084275;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eNdAcfNRvcyZC7C9PwZ2bbdnsFCl/OTSkudfiFpjRBE=;
-        b=ONHUf9mvpulaHyShLDR4hiisoDzXDl1u1rld5TCweZrMnQNPTzjsPFuaSQx1xlDDLh
-         +ZS5Mkctsw9GXz9A2cbwvcW7M9pJTFQMssCCHxO2fFLU2KBhtHIlHm+MjfHFQePpMQoU
-         Lo/ClXGFso+nAZQdF7TiFvrLc4eQmivDIi0FFpPHkAdio65BONdikfvrFhHh7OnaBG8p
-         nn+N/U327srZyw28aP8NscpAKIlcp6Z2+QG3J5QK0xrPdUjh4Q70J6thbcGcKbU9ZC3X
-         q5zh5FWulwv5Q2zJ6oqqaVqnZsTyu34epWh7X6F4+Pv7buoIdKoFrBJZJzRDlqe/fShe
-         kc0A==
-X-Forwarded-Encrypted: i=1; AL+hErG4OZm0hSo6OczPLeNKgEJ4lUk2JQUd76qzfB8HExlxCuvYYLF5Yfor2AqUHg4Al7pokFukvKI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxyHU4GsVItgz0k53VdDvJ3Lass2Wq5my3ABvPjhlFHYvMu9Mp
-	y4J7txZqaUG3dRgrzYOblFfhAOH926lkmpSJxaIeijUWQzLKQDyEEDbNysyGgESlGAw=
-X-Gm-Gg: AZFdTZcCDHRg05KOIaDUeSWmHDmNdmngmAxwqsmBngh9ttCFl/EjZD5H2pNbYG0XnyW
-	inI2Ru3tf4m7YIEjzgbQmcppiC6jI86D3p5KAcCAMwhyLaPq7xfeYLxao54kUW6YJ9yZd/04fn8
-	7l9XsI3Tueb0qm6Nf/8aTuxceHQRMhTDYuesx9P7oNAAFXBHZzp97WhXW5kU5gH30raBWtbdcG4
-	lxav22IZCpwLXyQSTkRsPIUE0GERAQQbVcgiW6jc+UYBfgq2z/rZjbuKi4GuyDH6eTGcJ98j1gP
-	eniqy99X2jem5Pmyp8b+GK3UoVXLGa/Cp5xh5PKxYSKi4IoP+DkymF90BSAev5V6Y+/m6w8QZ+5
-	ETn9s4CJqy8toplHAq4OINAxXtq46R/z+05+FUfoizb7zIBPlaEYvkko2v1yYWGonfl1infu7Sh
-	wRf1hirnHgn2vDzAdmTSysTJ0RHgljdY3GB5f5D3NATF8Ndi266pzH34as55VnkNG1SMGPoP3Q0
-	+GdNCQmXnhH0rx3RjtnQWx70gS+Ey3vVsLUb8h0pghlQZXA/H0zLf1U2jh7grH6d4U9E3e/N2UC
-	UpZmsPo04cHo6hznFaDIkO3fH4zsZSC37WSrPqApOFwfnKOhum4tglJMGnRgdCmmugnQ+qZvfyM
-	sF832rNRz/1hbpkYdIPdfIHyryc8iMtXDeq/mxtlDJnhuewon
-X-Received: by 2002:a05:693c:62dc:b0:386:c960:278 with SMTP id 5a478bee46e88-38752154359mr5232182eec.17.1796479474686;
-        Sat, 05 Dec 2026 06:04:34 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm27548551eec.7.2026.12.05.06.04.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 06:04:34 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Cc: Mikhail Malyshev <mike.malyshev@gmail.com>, 
- Felix Moessbauer <felix.moessbauer@siemens.com>, io-uring@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261205104926.1213768-1-hang.zhengyang1010@gmail.com>
-References: <20261205104926.1213768-1-hang.zhengyang1010@gmail.com>
-Subject: Re: [PATCH] io_uring/io-wq: don't change the io-wq CPU mask on CPU
- hotplug
-Message-Id: <179647947389.12625.12311286934873329999.b4-ty@b4>
-Date: Sat, 05 Dec 2026 07:04:33 -0700
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=orVTh2ga
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=cg
+	3ThFwvJxiCRtwMD+dj7pjHhtEUCy9BCJu9IEJuhm4=; b=orVTh2gau+lEFjdHVB
+	4zcin3KuHyZol45sd4BjRxBPIL1hGa0SIDEbuxzP0wuG6P5cBBEhZWc5jB7bCTU6
+	LcJltWwCpyAfINWIescVvBJeidf4amh5GLiUJfi6vl1lUgcPOFvMgaiEQLyNPXr/
+	6Ap4zNI9MWdbMACM1m5+rNMsY=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3X2L+GxRr3pwsLw--.47570S2;
+	Sat, 05 Dec 2026 22:13:20 +0800 (CST)
+From: Wanhui Fu <fuwh1120@163.com>
+To: pkshih@realtek.com,
+	sgruszka@redhat.com,
+	yhchuang@realtek.com,
+	briannorris@chromium.org,
+	kvalo@kernel.org
+Cc: linux-wireless@vger.kernel.org,
+	Wanhui Fu <fuwh1120@163.com>,
+	stable@vger.kernel.org,
+	Luka Gejak <luka.gejak@linux.dev>
+Subject: [PATCH rtw-next v2] wifi: rtw88: Free the H2C skb if PCI TX fails
+Date: Sat,  5 Dec 2026 22:13:10 +0800
+Message-Id: <20261205141310.2678619-1-fuwh1120@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,29 +65,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3X2L+GxRr3pwsLw--.47570S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Wr4furyxJFWfCr1xWr1DGFg_yoW8JrWfp3
+	y7Ga4xCF13Ar17Z3W5Ja1SvF1rWas7t3429rna93s5uw1UZr1rKFyYgry2yF1UKrWktF1Y
+	qr4jyr9rGrs7KwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRO_-PUUUUU=
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7QDmhmsUHAB1ZAAA3-
 
+rtw_tx_write_data_h2c_get() allocates an skb before calling
+rtw_pci_tx_write_data(). If the ring is full or the mapping
+fails, rtw_pci_tx_write_data() returns without queuing the
+skb, causing a memory leak.
 
-On Sat, 05 Dec 2026 10:49:26 +0000, Hang Zhengyang wrote:
-> The io-wq CPU hotplug callbacks set a CPU in wq->cpu_mask when it comes
-> online and clear it when it goes offline, if the io-wq has a worker at
-> that time. Since commit 0659e44ce739 ("io_uring/io-wq: apply the current
-> cpuset to new workers"), that mask is the affinity registered with
-> IORING_REGISTER_IOWQ_AFF, or all possible CPUs. So CPU hotplug changes
-> the affinity:
-> 
-> [...]
+Free the skb if rtw_pci_tx_write_data() fails.
 
-Applied, thanks!
+Found it by self-developed static analysis tool and compile-
+test passed.
 
-[1/1] io_uring/io-wq: don't change the io-wq CPU mask on CPU hotplug
-      commit: 9eabb686b85ee4e59b988fa8a593e102e2cd2547
+Fixes: e3037485c68e ("rtw88: new Realtek 802.11ac driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+---
+Changes in v2:
+ - Add cc to stable and rtw-next header. Thanks, Luka!
+---
+ drivers/net/wireless/realtek/rtw88/pci.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Best regards,
+diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
+index 66d2e5f51444..025b9c1502b2 100644
+--- a/drivers/net/wireless/realtek/rtw88/pci.c
++++ b/drivers/net/wireless/realtek/rtw88/pci.c
+@@ -906,6 +906,7 @@ static int rtw_pci_write_data_h2c(struct rtw_dev *rtwdev, u8 *buf, u32 size)
+ 	ret = rtw_pci_tx_write_data(rtwdev, &pkt_info, skb, RTW_TX_QUEUE_H2C);
+ 	if (ret) {
+ 		rtw_err(rtwdev, "failed to write h2c data\n");
++		dev_kfree_skb_any(skb);
+ 		return ret;
+ 	}
+ 
 -- 
-Jens Axboe
-
-
+2.25.1
 
