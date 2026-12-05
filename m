@@ -1,89 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464564;
-	b=D34Uc8NpUXeFYkI92Tvl2AMoXRydvcT6vpn3OpV2jUwYDa1NLcAdSnxFbq4dT58rL23s
-	 /eNLne9TRWK659FFRayZWQhq5QkHIctR5CsleBtf3l9xe1Lp6QTmksuusvuOJtGAJaFSI
-	 5aWRcoUm2vgeugFjoiJ8+dKrEsbWJ5MM++bcMEoiwyPXA6VPvaNF2iKwbRPxRpleUJcPK
-	 m2yMZeW8+ttNKNjCVj4MIujoZ4lfzP48ya99hyq2xvAOxoAZGGyrfPswX5wKYeDxnFzxr
-	 F82VX2wjLHvGwqFd6vNB5nJvQjH8g8SbUF6cVl3yOhesWn9LCCekm1bgnmVy3iPYL1A==
+	t=1796464631;
+	b=GhIo4IlkJ5gn5BzUeAeYbX1ImkJiNjxGfGSWmjdFo5v7kEiUGF5qjDpkMWBJP1wneh4n
+	 CKJkxLOaVXnuFvH2f6MCAMQolmlGbXOqBpybgUqtzLyz4UuivZLQCZfn/C70pCd86ttn0
+	 VOffXEgaPC4SMNUfQYkCMPXLqdoN06Iq2mtXKhZFYycIzEg9FjK7Q7UczvGiEfZXAm41V
+	 etq5J0bj/B5p9yNPDzQpY3nXQ7p7KiyfMhmr95zDtBkQEH/y3qbCUZskib364qzt1G/BX
+	 70al2IP5V8/5K2F6qmFe7z7Al07WTLbh6saYLi91LVUsMlRpgPVCNrREbeYIZoX2IcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464564;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=tGoYMMflpR4+xAYkDO4Qn18e+eiGYY6mM6ikHbsYD5E=;
-	b=Fbqu3HWldZPnQsXb2r41A7i9ogvNBdqwpmnWun8/osNag0LLJt+yf2+K/1kiWnWA5a8D
-	 X1L4cNasZ/fnSkXzqyc8EsKldtOA+q9wHVf9ufSSdbruam16mCwHaedmvQYUPwRHnH7A7
-	 B41I7c0xWQUS1wMrBJgL72ix7c4AywGwDer7LCJ5mfbTILvlURIMYOabZkgaf5tQDpY5y
-	 +667xToF+Z12OPqI9WkfrqPahVvyrX60ha4Ed4JQ6fTm7L+o9+xbg96s+dk/cudh89w+2
-	 hc6Ub0fAQTLd9ivYWftqUTMvYnerf90chXYj+i2z/Qm5oI9J5TR+BULJf7fxKsrN1Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464631;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Nsk+YxI3eegh9l5aJ3u8I8GRIcTP1pCotpdbkZ1igQk=;
+	b=atBNZZy3iDxetlAPgxsDD/gl+UGlQ3BYlRVtcp7gFvuOTsPqMe8fGcKVCXJ0L/f6jt3t
+	 Xd6bAXOfPvKOvWpZ3gX6NutPm2WQnfbkf5erUGk/2Zk3J9x2BktiFfu2QyJvi+2l7HqPe
+	 qf3gpCwAfXsUTaMaDw/r2vozYUIH1gbe9uU+LEtOopwTnN2MAr7jhVZElbjcTtmEDD0/1
+	 kXedvLMp0SELWK1Fh56y/952wPbonB+lsJY2z/9Mlfj6UIahb4x4cyQbgypbZsQTzAAp2
+	 Qhad07gmcCJhiXKt6Qr05oO5UJKGc5PEoz4UOGj+49Un3+REBj0DB+Z/FnN3/A7fnig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l6xowcgS;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=FXhuQl9y;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XiQZdJuw;
+	arc=none smtp.remote-ip=103.168.172.148
+Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1627606A684;
-	Sat,  5 Dec 2026 09:56:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1627606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F60606A330
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 09:57:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18F60606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l6xowcgS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796464564; x=1828000564;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=tGoYMMflpR4+xAYkDO4Qn18e+eiGYY6mM6ikHbsYD5E=;
-  b=l6xowcgS6ykwdIwFLPnjLPR0HpndECZQ2H8xRBqw9OJQFyZDQrxB6jIy
-   KNg+FfEsEz0nRIXaqrXkLwEo8nlKYwLc4+1uFdyzz/JIUuRe9V16NuwZk
-   xfGEuy4g4VoAJz5j31giktLVRKYf8UX/MUapnZqMzvvVMg1iM12aiwAfB
-   GNM12ds3ZRZFwJL40ZuUYdWuuAanklI7+bAKAYRx7ozLvIiRJ1v+VkDbS
-   NDGs4NuuHIfSJeSXsZSJWflrhVGwSsSwh7tDiRwT65j0idiGTwJD7BuCd
-   gJV0rsAP2dmZz3B3/+N6mZp2HYRzAJ5Q/L5g0blWCrEingbe4PYvSysDn
-   A==;
-X-CSE-ConnectionGUID: /8DVwgI+T3CrVFORNYyJUg==
-X-CSE-MsgGUID: jFBzxlt0TAyjFTJgdX8UYA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442121"
-X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5442121"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:56:03 -0800
-X-CSE-ConnectionGUID: oyTm/HImQZqKc1iRxHPFrQ==
-X-CSE-MsgGUID: Uf5Go7R0T7uZO+8bDFtsIw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14292174"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa007.jf.intel.com with ESMTP; 05 Dec 2026 01:56:00 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZmUn-00000001m2O-0rab;
-	Sat, 05 Dec 2026 09:55:57 +0000
-Date: Sat, 5 Dec 2026 17:55:50 +0800
-From: kernel test robot <lkp@intel.com>
-To: Franklin-Qi <yusq77@gmail.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Lyude Paul <lyude@redhat.com>, Miguel Ojeda <ojeda@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	FUJITA Tomonori <fujita.tomonori@gmail.com>,
-	Boqun Feng <boqun@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
-	rust-for-linux@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>,
-	John Stultz <jstultz@google.com>, Stephen Boyd <sboyd@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Anna-Maria Behnsen <anna-maria@linutronix.de>,
-	Georgios Androutsopoulos <georgeandrout13@gmail.com>,
-	stable@vger.kernel.org, Franklin-Qi <yusq77@gmail.com>
-Subject: Re: [PATCH v4 2/2] rust: time: add KUnit tests for Instant Delta
- clamping
-Message-ID: <20261205123820.8Vmtiora-lkp@intel.com>
-References: <20261204092910.253781-1-yusq77@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=FXhuQl9y;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XiQZdJuw
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.phl.internal (Postfix) with ESMTP id 487C9EC0181
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 04:57:09 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-06.internal (MEProxy); Sat, 05 Dec 2026 04:57:09 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796464629;
+	 x=1796551029; bh=Nsk+YxI3eegh9l5aJ3u8I8GRIcTP1pCotpdbkZ1igQk=; b=
+	FXhuQl9ysngZH1Nocemj+aSDKocaoDa6rvRRDgKJeT9y/W2g4XrmIy/JuVFLgNkl
+	/V6LvVGo/MWfi1dsFHXoJ+lKbSSjlmZ0ZEUyOqcKt4AvcapblTBGyZYvXdEqS+ld
+	5dfV7/0cc07HsGxb1ew0rdg6bi6IqiDclB++qKMU10ndK2MTaUX8IHEKG4g4USx9
+	0kpJUZzsgbN636m7FrC0amq9+/iFrWB8aL2G/wHW3HyEPnJaP6Snjq5QtFCdLRxT
+	Y4/kNe45SptncYHHbIduvxEg7maZ5yS5wN+RIyfYMe5vFynMrEL6sQpDoRBkxkxx
+	wzRl9YNibCzlJ083HNUgOw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796464629; x=
+	1796551029; bh=Nsk+YxI3eegh9l5aJ3u8I8GRIcTP1pCotpdbkZ1igQk=; b=X
+	iQZdJuw7PqMKsvIVOm3kvq/SQEIhNM9oSG3tF+ADpvLq0JjFn9TZAoKKqXubDwCW
+	RMD8RHthl6U3LG3DqpBNPmR5szKbU7s/n5nQKCabvVScG1aabhGZj8yg2RbRr+7f
+	fOMyii6Vn78zJn5Umg6oJabargJixFQJqnxYNPoTRIkoO5MkaF85fPMG6cBaL//s
+	GtAIus0myuzYLi0sQyCoxqoIdi+x8xcoqvmaRj1bjugCnHiCTmtDtBUJHLvRG8oU
+	+u+8uxjLcuCWvz95e4hMa8uPkMJKfz5peCPME1FwlnO2nwV2ZsKka6ID8bt4mL8l
+	XDgwnQOecg3ZbrnaJysow==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796464629; d=pobox.com;
+	mf=PGJhcnJ5bkBwb2JveC5jb20+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:d1QkJzh22AEZKTAP6s5c/hDoW8s+DeB7+XWbRL9gFBEyiX7
+	48IlxgxsgGKByYWM5/UKaXzPXFlbxlK1PdK+HoIcg37ntam6+ucWjtJJVSHR2T/8
+	y6KRNDBwOlgd951kz/oZni5upysYs05Q3i1JNV0dViGTDccJofTseIEWb+VsnW7W
+	MMZ9ariQI33jz4DoenMa1lM8QRlP47H7vSikMDd35CFWApB0c4ytsQKo3kOowgxl
+	iDkA+RXomy3aOMwt1B0CLQwAuTGfbdLzceTu5xJjzIRuk9Zud8HbfvbGVxU7iEhR
+	CyUcBdKxvwjPW3uNlkhoT0GzGW23NMN7oJazRFQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:bUUirt2Nsy0IM+/xvN+Nhbi9ZeY/xqalOI/GpeOQRdg=:2Mk0n69Ec6r2jLgKe30Ut73utifazGkXXWCV/aqsox0=;
+X-ME-Sender: <xms:9N8Ta-G76nSNHbYO5CcHpzIddFzRTOZXtvDrFtwJz4yVrCqb5Uiqsw>
+    <xme:9N8Ta7NzLdoKemrBCROSTQSDYjUOwFZ68FD3VIXVv68S-ldayBuMnUOv0E2Eu54_S
+    hbeXoOCBTIWkKSG6FuBAlxgAmS43BXD95GOJ894NLkqG3v08o4EUxV8Ng>
+X-ME-Received: <xmr:9N8Tazr8ZKcuWCJDfVzUiRH8wLC28JON_k-VJajTnsP5MEdYRLNaMI53K0GYF40YZCKnI6zsFy6Enbh6EnZdRulOw4ksgcwz>
+X-ME-Proxy-Cause: dmFkZTEMJR7flnQ+19UI3PXToJGWYEM4Bw/HFxyGIJlMtrpAnWLI/Bopk4mlepYuSEdhO/
+    E6iazFsz1FXrLuagEZnqeYV5+ziksGLKFVEl/kwU2jMCLn6JI6gjd92w77TZep+vrIAltf
+    D48JGKYUOi/71IzUBJ7PPh+OGtqY/NAVMf13FcEiLoIKjcG4B4sY0VLA7qMlOlkkneWh6j
+    SNhj8QF0Wk6EpoWODm7U5cqrl07uJVW4ngkhPw4lKb44xjnwr/HL2vycG/r/k8vGkysKpG
+    qIWCowXGSS9bkO7rftTxMHUXPsdoNx5EhVTMqpCFbx4WtaYVZA8iKALwQzyo2Rv7Ne8Yie
+    kZi1WDd/VDdHAE9FlNyXWsmTXzuN5KbOyBgd3jUbaMpFNMZmMtuFbCgdSq1J+ScLblHijs
+    X9szyIioUdGwUVOeYoFGrzJYb0UnHA4MMIbHTCwn/XOJCPe5XyTUqzynF9eS4QyJgIl0to
+    NlROJGYFjLeKd9e4SIvGfXvWAD11bzixKkpmsdjC1+JtXgiQnNN8HJ9gK0algduGKbvbXB
+    5bLf6qS4UFsY08LcxNQ1K/3HRQ/NXZNAb2KC/tiv+Fe43DPU4Ei26ykkiYndI0P9244RkZ
+    Mma7Akc71xeZE1cAjeoie/Td2uw0cB7n5PHiSHGOTA4eDXj1NWrqGFsgXjKw
+X-ME-Proxy: <xmx:9N8Ta8BqhiWGSGLDAWKJGlGBcgGcTNcce__xIkT-HMYSVOGzhsGcyw>
+    <xmx:9N8Ta8OsjyJrCXWEV9WNI1UJ1oxRtsdALqvelkt--Og522EHXHQRZQ>
+    <xmx:9N8Ta6BXg-r9Z4jKbdrnG7GBZgcJ12bk1B-PhqlRE6OtGBC4lvuDKw>
+    <xmx:9N8Ta68w8Gvr9veeCqLDF2oBghRCTDzcAjQuCv2Kw8fX3eqtsVzUkQ>
+    <xmx:9d8TaylLMYvndVgUxBM7Jj_hhhn2CG0rKqZBd4BMV59pOj6MT4ShddXF>
+Feedback-ID: i6289494f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 5 Dec 2026 04:57:06 -0500 (EST)
+Message-ID: <03ee4842-1a32-493c-8ada-4a6e9a45b28a@pobox.com>
+Date: Sat, 5 Dec 2026 01:57:04 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,78 +119,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204092910.253781-1-yusq77@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.18 000/703] 6.18.67-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261204100627.522266145@linuxfoundation.org>
+Content-Language: en-US
+From: "Barry K. Nathan" <barryn@pobox.com>
+In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Franklin-Qi,
+On 12/4/26 1:58 AM, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.18.67 release.
+> There are 703 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Sun, 06 Dec 2026 10:04:59 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.67-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
 
-kernel test robot noticed the following build warnings:
+Tested on my Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
+Working well, no regressions observed.
 
-[auto build test WARNING on rust/timekeeping-next]
-[also build test WARNING on next-20261203]
-[cannot apply to ah-configfs/configfs-next rust/rust-next linus/master v7.4-rc5]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Franklin-Qi/rust-time-keep-Instant-invariant-when-adding-subtracting-Delta/20261204-172843
-base:   https://github.com/Rust-for-Linux/linux timekeeping-next
-patch link:    https://lore.kernel.org/r/20261204092910.253781-1-yusq77%40gmail.com
-patch subject: [PATCH v4 2/2] rust: time: add KUnit tests for Instant Delta clamping
-config: um-allmodconfig (https://download.01.org/0day-ci/archive/20261205/20261205123820.8Vmtiora-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205123820.8Vmtiora-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261205123820.8Vmtiora-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> warning: associated function `from_ktime` is never used
-   --> rust/kernel/time.rs:272:26
-   |
-   248 | impl<C: ClockId> Instant<C, Nsec> {
-   | --------------------------------- associated function in this implementation
-   ...
-   272 |     pub(crate) unsafe fn from_ktime(ktime: bindings::ktime_t) -> Self {
-   |                          ^^^^^^^^^^
-   |
-   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
---
-   In file included from kernel/sched/rq-offsets.c:5:
-   In file included from kernel/sched/sched.h:28:
-   In file included from include/linux/cgroup_api.h:1:
-   In file included from include/linux/cgroup.h:27:
-   In file included from include/linux/kernel_stat.h:8:
-   In file included from include/linux/interrupt.h:11:
-   In file included from include/linux/hardirq.h:11:
-   In file included from arch/um/include/asm/hardirq.h:24:
-   In file included from include/linux/irq.h:20:
-   In file included from include/linux/io.h:12:
-   In file included from arch/um/include/asm/io.h:24:
-   include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
-   1209 |         return (port > MMIO_UPPER_LIMIT) ? NULL : PCI_IOBASE + port;
-   |                                                   ~~~~~~~~~~ ^
-   1 warning generated.
-   llvm-nm: error: rust/helpers/helpers.o: No such file or directory
-   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
-   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
-   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
->> warning: associated function `from_ktime` is never used
-   --> rust/kernel/time.rs:272:26
-   |
-   248 | impl<C: ClockId> Instant<C, Nsec> {
-   | --------------------------------- associated function in this implementation
-   ...
-   272 |     pub(crate) unsafe fn from_ktime(ktime: bindings::ktime_t) -> Self {
-   |                          ^^^^^^^^^^
-   |
-   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+Tested-by: Barry K. Nathan <barryn@pobox.com>
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+-Barry K. Nathan  <barryn@pobox.com>
