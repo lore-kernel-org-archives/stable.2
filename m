@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796512407;
-	b=EM66ZBuVdD4GxyB61FNpnNwtdhTO9R5azkhfkbT8YN7EvcKRpxiboYyrUX/eV8jSQPbu
-	 0LjoYxJVewoy1HD5l4FHUceMPW84bASh7l3CiRTXrZO+lgsU44oXjlJG3eW3CZYmmahOJ
-	 4iMhMl3j1lyG4YzOFelevWvGLKLdpKPl5NSfBE07vPeTuW23MjtYyCNgT8ry6fUNNbb4K
-	 0K7OsGwPrkljTgdj3lmGP3LuEZpxhogInkSB9cYi1EbUmpcuOeI3uTKeCgkkCXdWlADiz
-	 vl6ml7OkSL4I/LTqD+ahEHRLGqo2oVPnkUUi4zOSHTTa9BzJRaWU1KDtEDoGhlMoW2w==
+	t=1796512409;
+	b=lVTe2ydFCINBlGf3IGEhIR7YoDz+WPhj56ieWJ5JinoH8VmNqdnLtABfP/nov3HLdliL
+	 8SwiX76X2KuReUpM/6Wp4w4hmRahrOVNHal6PPhF7cncN6mBNniWT8YsIQpUWIjm6tbyV
+	 DXiUiktVm1ZfHiOMrkSzqLCQkV8103Hm8Q9VGaaFjCf9k7LfqhHJ1sip93V4paVnESzJU
+	 Q3wp10lllnr+DoPq5YcktNy/lD/HMnhxX6TVYPN/CzRyubVwd6LJIq+8mByhnWIcewZtd
+	 SuJpCfu9EuiOav2j1r7fGRTKROXkZZ81D10C5hriZKYZXsMAfe1bScr+BqWleV8c5zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796512407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796512409;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=vr14ET77NgCheWpaVbCAmlaIFemyk4NTNfh2tLTJf6A=;
-	b=u172YK//6zY/o/7emS9+4svSN9F5FDciQp3kAWZJQuS1QdoNRSczsWFammWciE6E1/ei
-	 nx2cf214Od7MiAHKaI1zNrYhocmI+rRmq9MNriVpnES1TGYkp+ORivQw7SPaEQASQsU62
-	 iAxwC4/df7iEPynviwCYYC09jm419QvqO6VmAH6Q5ziLppKacXu73YEJ5Xc4MOtEZlqCJ
-	 mMEV+4YRV+i3JgFpzRO8t2CGnkKkab0T0dgJNNbIn2iHVPbXDdfb0IiUkF0GYRGjFfRYf
-	 pTL1VjvYicdZ5mnPeAIrJ21N/YRhqtnYVTiWbC16zXsiZcXkxlni9AxhZUOw44GNSpQ==
+	bh=0gEJVlaWrP0ZAJwgYyEcUUwWufmMAiWbvBe5hH/b8GI=;
+	b=OnSfVE1rqQmjJ0Lc6/q6E7lwofM9ydtTLxW+zZH/o37K4SuIgD57ZpZzp9HSa9X3om46
+	 t1mbsnelO+U5YeR70S/2sNNC3U5rgcrQq2jfp6Znb5Ro0XNiNbipkGWUmfXXRJd1EM7oL
+	 m6XoeYNAmz0Xl9NeROVWTnOG2Sr47ZTw8mHygGkqYZEPUcgmJCG0KOnw4LIl/g1kegf0s
+	 35GFA7C7I6GQZXH383swA1IqXqUrNmtjS4tLsmF0yfautqeoUW3/2KXxiZscbITf61ODC
+	 jlp/aPlFkjprYktupkmhBuhgUqyFikNh9SPxvHbl9ZsafKR2RhyJ9tqYc+1iH2g+1pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=rjALWU4h;
-	arc=none smtp.remote-ip=209.85.210.43
-Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=qaR6pUNn;
+	arc=none smtp.remote-ip=209.85.210.42
+Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27FF8606A322
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 23:13:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27FF8606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46886606A31F
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 23:13:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46886606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=rjALWU4h
-Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-86103aaac12so1862822a34.0
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 15:13:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=qaR6pUNn
+Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-862b98b2e47so948753a34.2
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 15:13:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796512406; x=1797117206; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796512408; x=1797117208; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vr14ET77NgCheWpaVbCAmlaIFemyk4NTNfh2tLTJf6A=;
-        b=rjALWU4hsva8ByvyirDyhxm8cl79YWNV65+MxMaB4rDANVdivNyZhGVwvOXR3q+5tz
-         h8+vNi87GXbFRJyMm64vEa9ybxo3vc/dAEyRZx1ZaO7zrZnjV/gLzOpplQ11PKO79kR/
-         ExXJBCXo8L5bMR/E1MgoZGOmMnpqI/m47A/KJbx3vSddIoywr+wg0qw+4H49+Ojfwwh0
-         2Zsh6q8xnWq45TdMdiptfdhylAJr+zJKs7aON0nqJP4+L3i94IfDYVPLZjgs6EFpLQaj
-         NWiENa0PFREmhj4utlR/OEn1sTFlBDlTLVjoHb+j3gElbaEV/ZKsbyS0q1zI76KEtDWY
-         Fmeg==
+        bh=0gEJVlaWrP0ZAJwgYyEcUUwWufmMAiWbvBe5hH/b8GI=;
+        b=qaR6pUNn6Rftd9rWqEsmNEu4FXXXA+N9Tp/cb6l36OqMvmo1akgbAFQV1z7IPw/4zy
+         qNoXz1pUVE9oMFB93qYYDpKPI1MbE7MJ7OMGKSA0r25K9Oo8bSez/mpC7Hi6JfcSFhBD
+         Ltymhg1OX1GYAFnvccugd48IR/Ne2QXFQcnoPTqCXhZUoNs7INE5KBTw007skvccsZ3z
+         i/r4TKUGYoxi43Th3QCsNN4SFHk8YLI0piyp9nxxVNkm6m6dfWvqtINXkux18OMTu5km
+         lLLUg6fbTf2CfHyeQLL1EJ3qrbco11M8MTpaJBAxZE2AAW+yBhMb9QNQ9h4HkpRO9XtD
+         YtUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796512406; x=1797117206;
+        d=1e100.net; s=20260707; t=1796512408; x=1797117208;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vr14ET77NgCheWpaVbCAmlaIFemyk4NTNfh2tLTJf6A=;
-        b=Co6/CxOHVLOrQE0whI2cY+b4bmEijk00ndLMmJZw9XlZAHTbUDxtdPPJiPj0noIcsB
-         qx4OBTkHG5wlh+x/ejGge2Tcqwx7y7YVnct97RzRPzQV+r5uLlo5Gkw0DO9HO5PFEsNR
-         TkNtDBk8ebrfHRijm6vVzJxC26L1m04Z25pZbUNGjehUQZhcFFhwvWIjXyu3Tp5ZeHqB
-         fqpnUhQ6m/W9Ef6Rh+d2S7tJyhiotDkqGyLRv3ML88iUJG49/sQyiDmUGbR1StlCdNse
-         RYAOz+9TPxzeNKPcGqMMHpnm6VRFPdXTCCVmRKMErVklepbaljHQWw1k3qrH+BTr9cuM
-         69kw==
-X-Gm-Message-State: APuU4Z8WnlDL8jXRFPFMRfm7VNEg3Ith8o88YHrgBBuEvZ853Y9ct5Y/
-	aBZBm8+gVnDGfNnHkMJjlWh793cx5a/t/Gtb11smnjYqlo1+1bXi6JMfEDOwDz6cOyYu0BXL68s
-	mltaj6u8=
-X-Gm-Gg: AZFdTZcN0nYnzS3O2AdI4/2yn8fH45RvKsEPI3EiLppBc7KlY89FRFp2SbUOqD9+mgt
-	h+QHc4xAXgmVBzipGu/CktfcJ7ESKQCk9d8dVPF6C7lxmDNOHSEaqA9Zmpx4dS+7bs61wgWOLTa
-	/wGKD7jTPR8/fpbc6anWG9Dvqzbb2eTDKccx9eJBGifTk3l3QdirQt98BzEM+LSj/m0g+3bXnIX
-	3BaB5TiN+uUHApNHWSVzYTzKV7G4BZ44aJ1sbWJRagthlNqOiXCJAThm1RpldSlbe1EF+0rP6ZV
-	Vh9ADl6NsYxQLd6s+cjv2bPESzVeAP/KxMvUFclYwOj9F7BSCihX0J1WoPesVfajmN9Aq3cPRqa
-	i004pV8LUdMUsAWmqHyjWelqMei0dHr795boc5tsZLn7+M+1PTLiTDx4aJ/mC4x5pTZRHQmFhjB
-	miNRIJavGW+tFii+TXcHQGmjdpaAynq+4iDV37OMtWgTecRia0sH2M34pS7yfDx+jSxidfeMile
-	448iwxfia6cbr9xEVpZW2a+5qqNl5LjJy0333jXFmpUKLuVQkcjhbNaOqq8Yu652vVCpcVvFoPT
-	6ehNDrqEcAW05zj91gdbvETxc7NGe/e/+aA55GpjpVIdIzBok/VEpS7avkhHw0XkE+4NnEJtcYo
-	LH0gBG2q15/Pp5eAFDzcBQnigRJ7K0z0pfSirtf6rZkQWm9N25MWOBYFcNw==
-X-Received: by 2002:a05:6830:449f:b0:861:5924:c305 with SMTP id 46e09a7af769-863f89871a1mr5473524a34.3.1796512406282;
-        Sat, 05 Dec 2026 15:13:26 -0800 (PST)
+        bh=0gEJVlaWrP0ZAJwgYyEcUUwWufmMAiWbvBe5hH/b8GI=;
+        b=gUiBfdbKHgrww9tZCqqyorc6TO6WNtb2YOSCmqjePICMIzvdnfsgq4zLKRRCpELL/+
+         XppLExF1nxCGO2fhAn5+Q3nVJehx9N38d7O4EjHh2FG7+zTIyAcJKegdvAGKEYL42WVw
+         4rXdf/c0XHh3PnDNgGUQM6kdH0bc+8lfjlr0tOHRJ2nLNM0IkEdbD3FeO891E5VoDYhA
+         x2hQBl7/gfguxYBr6WlQfg67nTLRZwqSCMcFZQySoJrdwh9gNxeod4jT/DK9axX0Stci
+         rQIPJIiscleY28RhZxjdv15BMSJGQdVDjFD0TOe3y0hlLBEd2vEDlQR75o4LOYgmo6HO
+         XUeQ==
+X-Gm-Message-State: APuU4Z82qifpTm/49dVHT5NT+V+wfh34CIQbQjdELoQhZxKTBy+D/8h3
+	LCfuPPI7A98PAC1WQ10Zx9VFPDC+FoM1jkc9ZpUCLtIybvCUcHJH6QhVJIn9hxOYRmNvUn6zhjY
+	xIgBVPis=
+X-Gm-Gg: AZFdTZcmp6sgFjNPCh58LOseimoR5NhPDNEeYapP0RxUALetYFK16p/n/YlCkDdM4sU
+	zisIRYDwuLuBnyRf+r0LgzzGgwzMSs4V7HpxbNfJtCfJU314yLBie4hnWnLYoJEcgCgZo/u5TAt
+	6PhqDE1hZjfw9u/9tNo8JaGOyxMlYziImIH4gz5nZPvGU4WXCuCWhLZzOjiJqQkWG56su+miRJW
+	ns4p+/g3unwWroRA4FM6hRS1okVmvWK/TDHJ5Ot5n145RoKpKCx8Wtkh9EXMeeZ3cS/v25fCDwv
+	LqMotBwI08bbzcl7nrNRngHzutLZU41UwuoQTCwnaArJf3ZHk+Yta6P4DNe0yWyOG+Z72CLIsCf
+	rLaxgPb67HrO9l355i/6Zp16ftGrs1djkXq8BAUuy5J/bG4O9kkl2F0K0c/ur9XdDREgmr1uk1U
+	W+1J5PNFjSFj/iF8CuxQTXRlYwc7g3djUcfCsmnkxf500z10PaXsEm7opmd9cdO0cU8zMWuBFUm
+	iZYU8wDJiTXPWZAR3+aqjwHk1d42QMyR43uAjeCf5JngjamIEn2cJglrLrmsDU/0JptUal/jti4
+	+reFOTKgyCBHl0Js3cBKItP5nOXzKexYHc1ILUkSRHIVnv+p5dS7Zy29BiuVyhndulAsQTcTULe
+	fl0qAUanurgMA8YRGh1hqPFcCJ/bLzC63eRmt
+X-Received: by 2002:a05:6830:6412:b0:861:5c3d:4a97 with SMTP id 46e09a7af769-863f89c36c9mr6434713a34.19.1796512408354;
+        Sat, 05 Dec 2026 15:13:28 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8331ff6sm6269737a34.22.2026.12.05.15.13.24
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8331ff6sm6269737a34.22.2026.12.05.15.13.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 15:13:25 -0800 (PST)
+        Sat, 05 Dec 2026 15:13:27 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 7.3.y 10/15] io_uring/openclose: allow an empty path with O_EMPTYPATH
-Date: Sat,  5 Dec 2026 23:13:00 +0000
-Message-ID: <20261205231305.4158103-11-axboe@kernel.dk>
+Subject: [PATCH 7.3.y 11/15] io_uring/bpf-ops: validate loop_step before registration
+Date: Sat,  5 Dec 2026 23:13:01 +0000
+Message-ID: <20261205231305.4158103-12-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261205231305.4158103-1-axboe@kernel.dk>
 References: <20261205231305.4158103-1-axboe@kernel.dk>
@@ -100,61 +100,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Hengyu Liang <hengyul@cs.unc.edu>
+From: Sechang Lim <rhkrqnwk98@gmail.com>
 
-Commit 080434cbb0e9bf03e83f35ebc1cb339546ff6e1a upstream.
+Commit ba0084f1402bdf2946282290a3fb0af8f3544759 upstream.
 
-Commit 31cf44efa6df ("vfs: add O_EMPTYPATH to openat(2)/openat2(2)")
-made build_open_flags() accept O_EMPTYPATH and turn it into
-LOOKUP_EMPTY, so that openat(fd, "", O_EMPTYPATH) reopens the file
-behind fd.
+A struct_ops map with only ring_fd set leaves loop_step NULL. The
+struct_ops update path skips a zero program fd, and bpf_ring_ops does
+not validate the completed value. Without BPF_F_LINK, the update then
+calls bpf_io_reg(), where io_install_bpf() triggers a kernel warning
+before returning -EINVAL. With BPF_F_LINK, the warning occurs when the
+link is created.
 
-However, io_uring also uses build_open_flags(), but __io_openat_prep()
-still copies the name with delayed_getname(), which rejects an empty
-name with -ENOENT. As of now, IORING_OP_OPENAT and IORING_OP_OPENAT2
-accept O_EMPTYPATH, but fail on the empty path this flag is meant for.
+Validate loop_step before either registration path. Reject an incomplete
+value with -EINVAL so malformed userspace input cannot trigger the
+warning.
 
-Before 31cf44efa6df, both calls fail: it prints "openat: -1" and
-"IORING_OP_OPENAT: -2". After that commit (v7.2), the result is:
-
-    openat: 4
-    IORING_OP_OPENAT: -2
-
-Copy the name with delayed_getname_uflags() and AT_EMPTY_PATH when
-O_EMPTYPATH is set, as io_uring's statx already does for AT_EMPTY_PATH.
-
-Fixes: 31cf44efa6df ("vfs: add O_EMPTYPATH to openat(2)/openat2(2)")
-Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
-Link: https://patch.msgid.link/20261125180817.3682397-1-hengyul@cs.unc.edu
-Reviewed-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
+Fixes: 98f37634b12b ("io_uring/bpf-ops: implement bpf ops registration")
+Signed-off-by: Sechang Lim <rhkrqnwk98@gmail.com>
+Reviewed-by: Pavel Begunkov <asml.silence@gmail.com>
+Link: https://patch.msgid.link/20261119115942.3613868-1-rhkrqnwk98@gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/openclose.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ io_uring/bpf-ops.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/io_uring/openclose.c b/io_uring/openclose.c
-index 24cf3ce2e2bc..29fe31f16a2b 100644
---- a/io_uring/openclose.c
-+++ b/io_uring/openclose.c
-@@ -54,6 +54,7 @@ static int __io_openat_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe
- {
- 	struct io_open *open = io_kiocb_to_cmd(req, struct io_open);
- 	const char __user *fname;
-+	int uflags = 0;
- 	int ret;
+diff --git a/io_uring/bpf-ops.c b/io_uring/bpf-ops.c
+index 6c2a587fb1bf..dfa93144b090 100644
+--- a/io_uring/bpf-ops.c
++++ b/io_uring/bpf-ops.c
+@@ -157,6 +157,13 @@ static int bpf_io_check_member(const struct btf_type *t,
+ 	return 0;
+ }
  
- 	if (unlikely(sqe->buf_index))
-@@ -67,7 +68,9 @@ static int __io_openat_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe
- 
- 	open->dfd = READ_ONCE(sqe->fd);
- 	fname = u64_to_user_ptr(READ_ONCE(sqe->addr));
--	ret = delayed_getname(&open->filename, fname);
-+	if (open->how.flags & O_EMPTYPATH)
-+		uflags = AT_EMPTY_PATH;
-+	ret = delayed_getname_uflags(&open->filename, fname, uflags);
- 	if (unlikely(ret))
- 		return ret;
- 	req->flags |= REQ_F_NEED_CLEANUP;
++static int bpf_io_validate(void *kdata)
++{
++	const struct io_uring_bpf_ops *ops = kdata;
++
++	return ops->loop_step ? 0 : -EINVAL;
++}
++
+ static int bpf_io_init_member(const struct btf_type *t,
+ 			       const struct btf_member *member,
+ 			       void *kdata, const void *udata)
+@@ -269,6 +276,7 @@ static struct bpf_struct_ops bpf_ring_ops = {
+ 	.check_member = bpf_io_check_member,
+ 	.init_member = bpf_io_init_member,
+ 	.init = bpf_io_init,
++	.validate = bpf_io_validate,
+ 	.cfi_stubs = &io_bpf_ops_stubs,
+ 	.name = "io_uring_bpf_ops",
+ 	.owner = THIS_MODULE,
 -- 
 2.55.0
 
