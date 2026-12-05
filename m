@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464414;
-	b=Ce4/fTxAVvGxswJLJPYAgf/u11bGRKXyJ7poYh1FvN91MxZr24AvLPpiPd+1vuYS3kH4
-	 UFbjnb7srlb2ELSZv9aLTN/oY6mEZxNe32NrT2HzVZ8FexTIZUMxIUJ7M1Q9CL6WBBEUI
-	 sFs/ttEXbS9v5OMEa8ag7d7rK4KXkXn1Xuzv93d87b5YEbfJUqvWrCDtZ4lIiX1j4WXRl
-	 nasWGJYZZuE/2QVISWq3Y6vO0qjT0gOK8HWjH2mo/GJNnfMaDIIM7nvyEED1D3Lygxhjd
-	 4o6Z8oNxs2p9OKrMu45daevxvX2wJbeYfdp2A1Q7vcp+9N6z8FHOLrhDdRLaja8Butw==
+	t=1796464492;
+	b=FKnwivFKFCKZVEebyudwtYT+BRIQytNTiTbx3dZiYiaL6sGxlU1IbZjvWLF+Jbh8iXcA
+	 /k3FNtuXWlrIJSjTecwDz3GxXBDtNjFDSC+kdgU0CVzcBn5i/aMX9FfKgHyhOQrKwQvlL
+	 CjM9FmrTX7q6TX3/wV+xX82VTg+NGF3bqXyg25LPIvKS2SYha1ER9YVsXHXqxbticF0SD
+	 7f63HMEX3DEZwaiB5736sfRAA9JuFM40zUsw4QEX76krwztQ46Z3L3S6j3eyujywSq7Lb
+	 PGwNzOOb+U/2fRzLCNEA3YkzhFDRb0oSI5domBVyeGVSzuktI75hf7CLGzxtuWalXzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464492;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=3eEe0Mc7TqNSTXk4GK/Z3bxjKWAFeQN671fWbI5HftU=;
-	b=KAYCw/tnyuDdLsOKRVIigl1AhX7f5+90nb7pBj6bPIknrpW9NRC9pjC6Q6/iRgBi/deh
-	 2oA0b4OUtf+v4Z8wKfKAcYHrhPk1qykRjMaGo8EfZabi77c891iBZqdwqyqPmnT9Efrx7
-	 OD1MHE9pt7A1Ps39B99lAR06xCpLts0PREuQv3ckKpM0KrR7UcTffhdFhKssQHGIMsW00
-	 axYfEKb6ug/+oqvxMnmZrO5kTJwbrA060ICpS70gXHgRkqx34maYFhcUmNFCxM+P23ZUW
-	 qTsxv3rSp6s0M0/hELNggeiAFOPR1WNhelwdZHmS7wWrpkHwM2PpSGFqQ09ZF4uZeTA==
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=a7k9iMvANq9QIWcRxs+aaarV+e7khxH7itN/IRsLKH8=;
+	b=vPjuPjTHSE4DWfIIt4IwXEr+jhQQLU4N/kpBbH2KQy0Gce/qUM3wxoY5Jq5MyTNwQgIv
+	 CsS/YygqzTsjZLwJdEVcIJRuDSFPFYMH60qHwvgHqr0aAuG+4U3M+YP5kr9SoZY0X7/aS
+	 wcUxi2NDnZWvOBhJuGTtATqjANmVHl0BGEwKEcUTE2kXpmmDUuK2oBoq2Eqg/RmKdsAm+
+	 8FynodUxFqy5+qw+l9trZKRCgssEhJ6egPpB8uAX3fyEPIx3UjOPsGVxsql5PTnxNhf/b
+	 nubCLab/5Y9GnRN0RLipH0HAgk1SC8qQEXa94i9h9gdheCRacomDpVD6c27qiNvsrJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZXtCPJ2R;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 395E0606A322;
-	Sat,  5 Dec 2026 09:53:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 395E0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZXtCPJ2R
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=3e
-	Ee0Mc7TqNSTXk4GK/Z3bxjKWAFeQN671fWbI5HftU=; b=ZXtCPJ2RCJCnETwRqa
-	TNbUZS/N1NBFjUhO0g2Yw6IlQYOQYECb/EuUM1/HU3tpAq0xYRKtLvgGh0LjXHbE
-	7dgHJWY0MBatIUOoRWyIMDQv5/REMx8BOL6Y1i2qsxBlK03KnlNW9IVwqPwFuiJp
-	2YfV6tu51uALBOr8pWJXEkM8A=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3l8_13hNrgPwGNg--.10071S2;
-	Sat, 05 Dec 2026 17:52:54 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Jonathan Cameron <jic23@kernel.org>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>
-Cc: David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Arnav Kapoor <kapoorarnav43@gmail.com>,
-	linux@analog.com,
-	linux-iio@vger.kernel.org,
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AB6D1606A322;
+	Sat,  5 Dec 2026 09:54:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB6D1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=a7k9iMvANq
+	9QIWcRxs+aaarV+e7khxH7itN/IRsLKH8=; b=bxPnlonDDvIAfidmd4Fx7StE43
+	pLeeqa+fAJE0ba3N97Z1YGf6A7TZdmSKuMApTZsAuT4CR/ecegdeapDMEin5zpTU
+	Ph3/gI0QGSMoyzx9oHeMIi/48NnCbDR1uu+l3RInhxaKCiGGHMMJVRjbTvLphzRk
+	k0RJszI2W5I/WrFng=
+Received: from q.localdomain (unknown [113.200.174.40])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkDWFPpY3xNrhhaTAg--.19641S2;
+	Sat, 05 Dec 2026 17:54:41 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Ram Vegesna <ram.vegesna@broadcom.com>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
 	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH v3] iio: adc: ad7779: reject sampling frequencies below 1 kHz
-Date: Sat,  5 Dec 2026 17:52:52 +0800
-Message-ID: <20261205095252.18-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205010555.77-1-shxzhaosr@163.com>
-References: <20261205010555.77-1-shxzhaosr@163.com>
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] scsi: elx: libefc: Initialize the virtual port list lock
+Date: Sat,  5 Dec 2026 17:54:31 +0800
+Message-Id: <20261205095431.114279-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,60 +62,56 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3l8_13hNrgPwGNg--.10071S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uryfCFy5Zw4fuw17XF1DWrg_yoW8Aw4kp3
-	90934DGr1kAFs0k3Z5Jw4q9FyruanrC342gFy0kayUA3y5uF4Dtr4UWr1fKr13JrZ7KFn3
-	trsxGrZ8WFyvvF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRW89tUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7RaU0msT3vZMuwAA3a
+X-CM-TRANSID:BLQMCkDWFPpY3xNrhhaTAg--.19641S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7uFWxGFykZrykWF1rZF4kCrg_yoW8Gw13pF
+	4fGryjkF98Ga1xCw4DG3sa9rWjvan29FW2kayq9347ur98CFZa9Fn5t39F9F18tF97Aa95
+	tFyDtF1UJa98AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBjb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64
+	vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8G
+	jcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2I
+	x0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK
+	8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I
+	0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j8eOJUUUUU=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUSCWsS11p4HgAAsN
 
-ad7779_set_sampling_frequency() computes freq_khz = sampling_freq /
-HZ_PER_KHZ and then divides AD7779_HIGHPOWER_DIV by freq_khz.  Only upper
-bounds are validated; there is no lower bound.  Writing a
-sampling_frequency between 0 and 999 to the attribute therefore makes
-freq_khz 0 and the following division raises a divide error in the kernel:
+The virtual port helpers protect efc->vport_list with vport_lock, but
+efcport_init() initializes only the list head. The dynamically allocated
+efc object therefore contains an uninitialized spinlock. Taking it during
+virtual port teardown can trigger a spinlock debugging failure.
 
-  dec  = div / freq_khz;
-  frac = div % freq_khz;
+Initialize vport_lock alongside the list before any virtual port helper
+can use it.
 
-iio_write_channel_info() passes the parsed integer straight to
-write_raw(), so writing the attribute can trigger this.  The driver
-computes the divisor in whole kHz, so reject anything smaller than
-HZ_PER_KHZ up front.
-
-Fixes: c9a3f8c7bfcb ("drivers: iio: adc: add support for ad777x family")
+Fixes: fcd427303eb9 ("scsi: elx: libefc: SLI and FC PORT state machine interfaces")
 Cc: stable@vger.kernel.org
-Reviewed-by: Arnav Kapoor <kapoorarnav43@gmail.com>
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
 ---
-v3:
-- Rephrase the trigger: IIO writable attributes are mode 0200, so drop the
-  "unprivileged" wording.
-- Give "the driver computes the divisor in whole kHz" as the reason for the
-  1 kHz lower bound instead of claiming a hardware limit.
-- Add Reviewed-by from Arnav Kapoor.
----
- drivers/iio/adc/ad7779.c | 4 ++++
- 1 file changed, 4 insertions(+)
----
- drivers/iio/adc/ad7779.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/scsi/elx/libefc/efclib.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/iio/adc/ad7779.c b/drivers/iio/adc/ad7779.c
-index 79fb38d..537c281 100644
---- a/drivers/iio/adc/ad7779.c
-+++ b/drivers/iio/adc/ad7779.c
-@@ -278,6 +278,10 @@ static int ad7779_set_sampling_frequency(struct ad7779_state *st,
- 	if (sampling_freq > AD7779_SPIMODE_MAX_SAMP_FREQ)
- 		return -EINVAL;
+diff --git a/drivers/scsi/elx/libefc/efclib.c b/drivers/scsi/elx/libefc/efclib.c
+index ceec0e2a0266adb3b3474e080cf0f263a744c28d..94a0022b55ea6eea9b4a8baa7fe98bae595d62da 100644
+--- a/drivers/scsi/elx/libefc/efclib.c
++++ b/drivers/scsi/elx/libefc/efclib.c
+@@ -26,6 +26,7 @@ int efcport_init(struct efc *efc)
  
-+	/* freq_khz is a divisor below; it is zero for sampling_freq < 1 kHz */
-+	if (sampling_freq < HZ_PER_KHZ)
-+		return -EINVAL;
-+
- 	div = AD7779_HIGHPOWER_DIV;
- 
- 	freq_khz = sampling_freq / HZ_PER_KHZ;
+ 	spin_lock_init(&efc->lock);
+ 	INIT_LIST_HEAD(&efc->vport_list);
++	spin_lock_init(&efc->vport_lock);
+ 	efc->hold_frames = false;
+ 	spin_lock_init(&efc->pend_frames_lock);
+ 	INIT_LIST_HEAD(&efc->pend_frames);
 -- 
-2.53.0
+2.34.1
 
