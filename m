@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796493024;
-	b=BexI3MfUf3p7TdMKNCajwMo9z3mjkiPZqzkeBBoJER6pnxWO43yJZUwxAJTUqup9FWcU
-	 RBWZojvsaFqxMMo6L7Q7GX6Wskd90ItrE1Hwrj8p6II4keR7AE+G1VS3Q7sYIZLA5XMHW
-	 3f7sMsjydK0U/4Oj3KnjCx9s7ToecyJX8wOE3vcO9N10Pq3hc67zzqZyj2ksSWr/N4VPR
-	 7ESq6Js2Nx49Qk9BFy/AXVMGXAusSvYkmPdS4hxsMbZLKo4fDNfbXLkJyAx+y6I2CNZHc
-	 Mmx3s4NecFse1UeTj3MifxA542R5MX8GLzg7yXov5XV/ttIbPpkX8HnKpaYWzjazETA==
+	t=1796493284;
+	b=LPhajBTtZfHJsxnSPUsdkhxfMCkuLTAhWyUH15AiaUFwKA4TQEDnagkq9Cw/w6luepXJ
+	 jeAt1Am588o+OpZu33Wu5j99tnHwLTnk0UEABd5exD3UBZaowlDbS4Z9irw9NCAW97Kye
+	 DHOSXkL8m+fRG2BzkwOW5NHPW/NfrAQwrlv/GEHIGsmXHRZ5rLns+axBpGK+smcjo0cJd
+	 RnRQtox5gi3piESjsj/kGnCxLYn3pQppsaU+CPdsTZd09EUhMnI/UJGw44Nj4bf8teqyA
+	 Wtgm/kpf1bIFRoE726eNRb/Wvj0xP38YsVJgPHXs6QyTM3lBN/YUiexNXfeR4QlmaZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796493024;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=kParabjp9XZit1ShLw2/PDl/qVMt5RTBDC6vss9TqGc=;
-	b=GXJHac3gk9Vbu+ljJv7Ot+4M/iVZ20oYsEdf8/JY1LkrQaKtWTwevlWQxp6NQIS1KpGY
-	 vVPqOFrBSGuBeNc5RLafUlVlZMi93RrJFMWDXaMYkfVkwyUvbCSs8oJ7xvdguGYRva3AQ
-	 XJsSr18Nshgk+aqK8b0iRsG/eMIsHrhE5xf59xVywMWV4IYHTgBWY+x0sWRYT41iZz6Ds
-	 /a+ZXYzILDEhjztseEYqiME0QjplCjY271A6Fkmr6fJtkNNGBZyeq3RlD4STX2W8fcOty
-	 t45AUVAzku0Up9l/SvxoC82E89yYZZFnkn31ou+kt2ov8+x7pEWbdqY+gZkqCXA4+CA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796493284;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ek2BORJHv64Rwr21CH08EPcSg9jsuZMB05oYloDGnNk=;
+	b=3cR1RYfTwtJH9KsY+2cejvtsZZSSkEpPUHPefNJfP90vYXXzwiyxb7MfamGDfOsLYgMf
+	 YjI1j80TvFutDJrnsshb0z2pr3TpFf0mi8lvUxwy+NDcqIAOJN9UrnNEDXKIYS478PMF2
+	 M9GvEHvgLP4Y3t1R+SM6kzhyJL7IfHXzDDOhu57DoPzaoWoMf/PhkM4ZN8lILn9uZWIW3
+	 oAqGarFhqfWBoX5vmf75yW5WqVQfjLyg/wYd6aZB7fqUu9p+ox45H3RtluCOOoPLTlHrO
+	 2w+/t6ZXe04Qpk3Wd/W6i9Do2veLQJI1mtdArSG/kV6dZMb9+ONbLVap1i8GTa8eVoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4890606A322;
-	Sat,  5 Dec 2026 17:50:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4890606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=kParabjp9X
-	Zit1ShLw2/PDl/qVMt5RTBDC6vss9TqGc=; b=vzIfsR5aksvGntu/xQyBSFv41G
-	yI+TLUqtTiqL6T3FA/xbqFpu1gVKvsLX7OKT0IohZswumU/3Tt6QHK6/JWdzRAqr
-	FDiMHC3nNhQiDqzYSvnyWy/kCJYakAb8m5mrE5DOici/1WhK29U2GLlKvovZV5G2
-	KmAhP7bzOeVJi2tbM=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkAmSwHRThRrUUOVAg--.11045S2;
-	Sun, 06 Dec 2026 01:50:10 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Bernie Thompson <bernie@plugable.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>
-Cc: Helge Deller <deller@gmx.de>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v4 0/2] fbdev: fix udlfb shadow buffer and framebuffer registration
-Date: Sun,  6 Dec 2026 01:50:07 +0800
-Message-Id: <20261205175009.9119-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NY+ISkcp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49EE6606A31F;
+	Sat,  5 Dec 2026 17:54:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NY+ISkcp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45F4E1F0092B;
+	Sat,  5 Dec 2026 17:54:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796493283;
+	bh=Ek2BORJHv64Rwr21CH08EPcSg9jsuZMB05oYloDGnNk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NY+ISkcpr+txUnDLrrQ9VOFNo4qZaDbMvNdbF4Zo7ssROzzcTGBvEF7NeOy5hhHfI
+	 OOyXbQd7USmO3BskLxj6PoamW9ngOlyePUVxKiimGBTN/pvbsz5Wcfh6oOu8o+fIbQ
+	 i3/rG1wsRTL9xiYGAyNseYzPPARK76YjiluxLwwCMRuD0qh05qBGos7vnrGOMfI7+K
+	 jDxJF0G3ycJVLjy3kvznhI1unWn4gfD5Ft9bgcffa9BzutLPfWNNNOq6gwYTWF7UZv
+	 N42h9zF/XPdjjN/0VtSlZxzlMdKoBB1nj+bXTkENdXMHvhySNOuBubN3mhU2nDdNKY
+	 Ej9gPhf7PK5yw==
+Subject: Re: [PATCH net v3] pppox: drop queued packets on channel handoff
+From: netdev-bot+sashiko@kernel.org
+To: nicolas.dichtel@6wind.com
+Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ edumazet@kernel.org, willemb@google.com, andrew+netdev@lunn.ch,
+ jchapman@katalix.com, horms@kernel.org, qingfang.deng@linux.dev,
+ netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Sat, 05 Dec 2026 17:54:42 +0000
+Message-ID: <179649328278.3146.6698236366190635617@kernel.org>
+In-Reply-To: <20261201173520.3359805-1-nicolas.dichtel@6wind.com>
+References: <20261201173520.3359805-1-nicolas.dichtel@6wind.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,70 +63,159 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkAmSwHRThRrUUOVAg--.11045S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZF4DAr4DCw1UJr18XF17GFg_yoW8Zr18pF
-	W5Kay5tr4DGr17uFsrCF4fJF9Ykan7GFWUKFWDtw15Xr15WF1F9r48KFyUWFyIyrn2yr1j
-	9r4Y9F18Ca1DA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
-	Ij6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4l42
-	xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWU
-	GwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI4
-	8JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4U
-	MIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I
-	8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUk-eoUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUSD2sUKNsOQwAAsY
 
-This series fixes two independent problems in the fbdev paths used by
-the udlfb driver. Both were found while analyzing failures observed on
-a DisplayLink USB adapter; the changes are compile-tested only and no
-hardware testing was performed.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Patch 1 fixes an out-of-bounds read when the framebuffer is switched to
-a larger mode while the shadow buffer is disabled or its allocation
-fails. The driver kept the previous, smaller shadow buffer and
-dlfb_render_hline() used it to compare lines of the larger framebuffer.
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-Patch 2 fixes framebuffer registration reporting a failure after the
-framebuffer has already been registered. A failed console takeover is
-not fatal for the framebuffer itself, but drivers treated the error as
-fatal, freed the live fb_info and left a dangling entry in
-registered_fb[]; the next open then dereferenced freed memory.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Changes in v4:
-  - Patch 1: keep the change local to the driver and reuse
-    dlfb->render_mutex for publishing the buffers and the line length;
-    no local geometry snapshots.
-  - Patch 2: unchanged; the return-value cleanup of the fbcon hooks is
-    left for a separate patch.
+- [Medium] A deferred purge callback from an earlier binding can empty
+  the receive queue of a later, still-readable PPPoE connection.
+- [Medium] `po->purge_pending` is the only signal that `po->purge_rcu`
+  may be passed to call_rcu() again, but it is published without…
 
-Changes in v3:
-  - Patch 1: capture line_length and smem_len under dlfb->render_mutex
-    and use the captured values for the bounds check and for rendering;
-    publish the new line length under the same lock.
-  - Patch 2: drop the now unused return value from fbcon_fb_registered()
-    and do_fb_registered().
+--
 
-Changes in v2:
-  - Patch 1: publish the new buffers under dlfb->render_mutex and free
-    the stale shadow buffer directly instead of deferring it.
+pppox: drop queued packets on channel handoff
 
-Based on v7.3.5.
+This patch removes the synchronize_net() and the drain to ppp_input()
+from PPPIOCGCHAN. In their place it takes a socket reference and queues
+an RCU callback that purges the receive queue. If a purge from an
+earlier binding is still pending, PPPIOCGCHAN waits for a grace period
+and purges synchronously, and pppox_exit() now calls rcu_barrier().
 
-YuanZhe Liu (2):
-  fbdev: udlfb: fix shadow buffer handling when the framebuffer grows
-  fbdev: fbmem: don't fail registration when fbcon cannot take over
+> diff --git a/drivers/net/ppp/pppox.c b/drivers/net/ppp/pppox.c
+> index a6f72c813bef9..605054013a34d 100644
+> --- a/drivers/net/ppp/pppox.c
+> +++ b/drivers/net/ppp/pppox.c
+> @@ -64,6 +64,17 @@ EXPORT_SYMBOL(register_pppox_proto);
+>  EXPORT_SYMBOL(unregister_pppox_proto);
+>  EXPORT_SYMBOL(pppox_unbind_sock);
+>  
+> +static void pppox_purge_rcv_queue(struct rcu_head *head)
+> +{
+> +	struct pppox_sock *po = container_of(head, struct pppox_sock,
+> +					     purge_rcu);
+> +	struct sock *sk = &po->sk;
+> +
+> +	skb_queue_purge(&sk->sk_receive_queue);
 
- drivers/video/fbdev/core/fbmem.c |  8 +++++-
- drivers/video/fbdev/udlfb.c      | 44 ++++++++++++++++++++++++--------
- 2 files changed, 41 insertions(+), 11 deletions(-)
+[Severity: Medium]
+Can this callback drop frames that belong to a later connection on the
+same socket?
+
+pppox_purge_rcv_queue() empties sk_receive_queue every time it runs. It
+does not check whether the socket is still in the binding that queued
+the callback. Consider this sequence:
+
+1. connect(sid=A), then PPPIOCGCHAN. pppox_ioctl() sets PPPOX_BOUND and
+   purge_pending = true, then calls call_rcu().
+
+2. Before the callback runs, userspace calls connect(sid=0) and then
+   connect(sid=B). A PADT or flush that sets PPPOX_DEAD before the
+   reconnect works too. pppoe_connect() then does:
+
+drivers/net/ppp/pppoe.c:pppoe_connect() {
+    ...
+	if (stage_session(po->pppoe_pa.sid)) {
+		pppox_unbind_sock(sk);
+		...
+		synchronize_net();
+		...
+		sk->sk_state = PPPOX_NONE;
+	}
+    ...
+		sk->sk_state = PPPOX_CONNECTED;
+    ...
+}
+
+   pppoe_connect() never touches purge_rcu or purge_pending. Its
+   synchronize_net() also does not wait for callbacks queued earlier to
+   run. With CONFIG_RCU_LAZY, call_rcu() can wait several seconds before
+   starting the grace period.
+
+3. The new session is CONNECTED but not BOUND, so pppoe_rcv_core()
+   queues its frames with sock_queue_rcv_skb(). pppoe_recvmsg() only
+   returns -EIO for BOUND sockets, so userspace can read these frames.
+
+4. The stale callback then runs and drops the new session's frames.
+
+The purge_pending branch in pppox_ioctl() only helps when PPPIOCGCHAN
+is issued a second time. It does nothing for the window between the
+reconnect and the rebind.
+
+The new comment says the purge is meant to "drop the packets queued
+before the handoff". The commit message only describes the case where
+the socket is "reconnected and bound again within a grace period".
+
+Before this patch, the drain ran synchronously in the same PPPIOCGCHAN
+that set PPPOX_BOUND, so it could not reach a later connection. Is it
+intended that a pending purge can now empty the queue of a reconnected,
+still readable session?
+
+> +	WRITE_ONCE(po->purge_pending, false);
+
+[Severity: Medium]
+Is purge_pending ordered strongly enough to make reusing purge_rcu
+safe?
+
+rcu_do_batch() clears the callback pointer just before calling the
+callback:
+
+kernel/rcu/tree.c:rcu_do_batch() {
+    ...
+		f = rhp->func;
+		debug_rcu_head_callback(rhp);
+		WRITE_ONCE(rhp->func, (rcu_callback_t)0L);
+		f(rhp);
+    ...
+}
+
+When the queue is empty, skb_queue_purge() in pppox_purge_rcv_queue()
+returns with no barrier at all. When it is not empty, the spin_lock and
+spin_unlock pair does not order an earlier store before a later one. So
+the func = 0 store and the purge_pending = false store are unordered.
+
+The callback does not take lock_sock(). That means the socket lock held
+in pppox_ioctl() does not serialize against it. On another CPU, a
+PPPIOCGCHAN on a reconnected socket can run:
+
+		if (READ_ONCE(po->purge_pending)) {
+			...
+		} else {
+			WRITE_ONCE(po->purge_pending, true);
+			sock_hold(sk);
+			call_rcu(&po->purge_rcu, pppox_purge_rcv_queue);
+		}
+
+call_rcu() then writes head->func with a plain store in
+rcu_do_enqueue().
+
+On weakly ordered architectures such as arm64 or POWER, can the
+func = 0 store from rcu_do_batch() become visible after the new
+head->func store? That would leave a queued rcu_head with a NULL func,
+and the next rcu_do_batch() would call it.
+
+Hitting this needs a PPPIOCGCHAN, a reconnect through pppoe_connect(),
+and a second PPPIOCGCHAN that races with the running callback on
+another CPU. It cannot happen on x86.
+
+Would one of these close the race?
+
+  - smp_store_release() in the callback paired with smp_load_acquire()
+    in pppox_ioctl()
+  - test_and_set_bit_lock() paired with clear_bit_unlock()
+
+> +	sock_put(sk);
+> +}
+
+[ ... ]
 
 -- 
-2.34.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201173520.3359805-1-nicolas.dichtel%406wind.com
