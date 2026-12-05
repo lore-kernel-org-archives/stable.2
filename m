@@ -1,91 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442151;
-	b=rUNyObKH/Ucncju5evNRRcxSRydc9QbBSQCFJvmJIYaleClIRq8FR/XLl1J7++7bDa90
-	 De/NgC1H7Fatx7wghiWO9gk3kKglVb+5Gm57RVB3pJ2w3ZLcauBiPYPqQJ6wOyeC0fg/A
-	 QEmYaElN9IsYs7PvgbJA45QTUlOqNjNzKdGY+g02Zh5T3UuPfg+eC26t5C1jgsQivP0bG
-	 hw0J8ziMLDIlln76M4TUc+HWbHyX+L2OAG6Xwubb5rjqRa7eh0BpIAQyhjQW6rHeWF5dR
-	 Nw/0mUHSjNr21WYNQcAVWeVtqJ7BdLK1yWA2YxxAaaD6Xd/s9OUw/B37DPnUEEtsYUg==
+	t=1796442223;
+	b=kp1rye7ZNKwJHf5hQW8i7ZCtdSa8YcEGY0lrgn4c8htixqa+982dEo3znlIujMUZaS+4
+	 dHqYU/1d84lqePZRbnNv4gZ/mEuLUeUvDMfTx1fLRjB0LXZtBtMJe6jqGrxbIphgHQp96
+	 jd0CZKFA0jjll6xBNeUfscxdbRvYFWqy4CJ5zG35XwsCDiwanFMPa1p25nmBT4lz1rZ/X
+	 +lwUbiy/lvWxnoMw93gCeS/CZSrVlqwpixUyLBDuNvNoibUPGztyrZdqxTmjyNcq1R8x9
+	 vg6JojctX08/wo9O8CN7r/O0HTrRzWdeV9pj3lQkhsi7vAUWAbGJiq5iBN02s7XrcTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796442223;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=Majshw+4FBK2K91NabZlXWYMV+elZ+Mj1G248awohxQ=;
-	b=QzT7tmbF/xXkSYrqYr+3yGfLND8C0/avQTBgby6H8wK0kHE10XPxOKr936PCjOHxbh9z
-	 0x2xnGGSoZyaOBRvvoBgouzmH2NTo2keGcI/U6G/HXLOJFiz1O8exZofSrIbMULQXaXdE
-	 Abcf0ykmhBLKuSMzV1Qv7h8knvaB8nR/Kyp90utqjP7t+bF4OeB11C9KVreaRD+JpSKP4
-	 N/GeYcZgUkh4s+7wtgGwOy5PH9sflv4oqJLb0HgJhkddcSaWL2iBgvtd7Gve+hfKpDtgb
-	 hv2Mui0EpeAydpIEinFyvjoYS9m4MIuZ3jamt+qYMKQjlTYdiRMsdz31AHtSngtV8Cw==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BX0HFADOpa06Lj7cbuUJcjodoudMnlL/pnKF5CvCjNc=;
+	b=lHWmhoWXI3zw800dX9VpfBvkCCNoy+uw6LNC3d9JkUBwpxwnRDs9kZQ3g2NR97vn7KdL
+	 7n3AiNsp50s/+ov5hy3fWq7HMnrr6jITVh9hWJU+JLPNMNAEGVvfj37sGmWMF+p+8B1hH
+	 FG4BwkvbrGlQqYl6Z5evDhi5EBHsQwMbiR7bMmjNko4oZU9nQQcmPDgxqXlk0Z/LMo/Zi
+	 Gi6L6eY+t3OPtlizCWWx0Bk1LpT+PEDhj8oZW30j6FqPVSmTMpcwheRUrYCefkZ3cmZ/g
+	 Yy/tc8XFjNItAG96e6RUVCSM6Poz4gSVRhAqFoeCF1mOvqgoP1Eo66A5lpPuGmyOfIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="VX450/g0";
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JpIFKiZO;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9234606A322
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 03:42:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9234606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB29606A32D
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 03:43:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FB29606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VX450/g0
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4f4095a7aso13631537b3.0
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 19:42:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JpIFKiZO
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3282db206d3so1191124eec.0
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 19:43:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796442150; x=1797046950; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Majshw+4FBK2K91NabZlXWYMV+elZ+Mj1G248awohxQ=;
-        b=VX450/g0s8n6rogY0Of8NFbdi1zV093leIzuNB2qwF3x8YZbj7dxT+URSXRD1S2P2i
-         DbLcNpIFWnHHSTIC9Ina0C/UHNzv8fs7EnFB7in7PZdNogMbxmFwpiqBW6hUel0F6nJd
-         DX8sRVho2iVpo3ZxvX8YlqG4kL4q1Fn+O6i6hmZY21Soz2PslVpxvH/cyHN6MS21mIft
-         db4jZn+/z3L8Uf24J1rw+ZkDP8VY0Vl8Pa4PKUTlZSYGgQnEnnKwYqWo6sJgX8/kqTY6
-         cMYNROFz/Wb6CSTgn6aqw2jXCeI2m7Oqu8LjEnAxYiXteXDUrHdeY0t4Zy/6pwPgrKgR
-         50dQ==
+        d=gmail.com; s=20260707; t=1796442222; x=1797047022; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BX0HFADOpa06Lj7cbuUJcjodoudMnlL/pnKF5CvCjNc=;
+        b=JpIFKiZOZLHBxj2pR52TRFHhgb17zZguE6MGdnCYTZwmJYVVb4vJZNLK1YSjXtbGEj
+         l0lHMNXcXdvRMG/jzSg8fZPbczzZCkay4zV6mRB2xsWrsmDEwZK7PKvwLuzVwID3Me8i
+         sx6koM+Vn/DuMpFeXD5nHLRjTqWies8AdmO90mP0yCWD5DlFPerVzCtgkN8bgyEySRvb
+         nQUDhI7kTrs7yvNDNVexygvvnC3lTj+txMUnWz5vpeDkjwYQKWIdBbMXKIg1wGlW2u6r
+         bHZ4uESdTlRxC3u6y/l5jZf4UZiGGbERKyv7T1VHscFwrxk5lEAtlvTQUdGj6njYFE/n
+         zb8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796442150; x=1797046950;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Majshw+4FBK2K91NabZlXWYMV+elZ+Mj1G248awohxQ=;
-        b=tMHZ/aJ8pUFIWWclTUgi/yb6DQX6INEo7nIF8WS145nDSBUmUG9hlR0nJCkPcsSf9X
-         mxoT5TnabTUvfWSskhFLRyBjrhdXfcVOHm3dOQVHL43yUt6Zo1jtVWmBVyo4dVq2/Fh9
-         Eu4zV8uDZQnhIkI8j0QIct4UyE+sB/lC52cqaEZUV2qIVljXFIAc1MVI8RQF36SmEq9C
-         I122yXrZf4P5RMdupuSzCADI3/f8xKXKF0j65pigE2rMlN+yNOZCFgDq2ClKEVvMF/6G
-         nk+q7OHoOkxDPDcZpByLOSEDRPb1ihH386HMgaLiAwh8RcWojD0QvMo0QRZqvBMYnpM3
-         o9Hw==
-X-Forwarded-Encrypted: i=1; AL+hErHPfy5gTiqLqPWLIWYxB7FbbF94PYuzJV1NBL6F6oQz9lZiPUxcfUqLKZGy6zzzP13wtzgUYkI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1pwvvkDnFRm/d0YzqgKZxIGxVll82MFHaJI93XOv9n0BWsrJ4
-	KdzgDB+ciexnW/gZzDAGo8LVe/Q6aZ9WlmBeojL7egckZQN51AZV1uBD
-X-Gm-Gg: AZFdTZdtu+/jYQZ+S8WgoWsDid+M0cNBq/pUIrx8NmZz9BOfbCWiPBH3RDSZr4twdsi
-	0Fx0v8CiBP5/VcKJ4on66Lvto+qr7rv2UGB2V80syFyl0XJa63eqTcWAeHgxKUarQYHTI68/wyK
-	IcMq4LdAmDt7oOHxu3mJsNcVS8RtVgC8Qv09Odp2A+OOS2/CwB8BAyZLD/SbWnfyBLhZrJ55KP3
-	w1OZklIZTB1BGzI+52esRWA9yKq5qE2njuoMIQQLCsgWKKDLJdZ141UorUZ/KH33e4nEJHPuxCK
-	gAP7ncmyx7Dg8m3fjmIAHq857iTwAmwL4W61cG7+S5DICJPZBAIFDcv6DYjsAiVgmfgt3bsYADA
-	+qixr1HommBv8aHxTe2UNZF6SiE/c6gbXATkLpDWRaipaghIkku8lZoNaMfKCiICztSFxajJQrK
-	dx9sVkNvQQQv5wT5r/tA1iX3fVOW2BaXEhEmfXs5NeEfLhvpXMeMjgII7wecC3atnc5EGIRgnTJ
-	+ol0JLgyRf8jgR5XCorovgaOb2h5Hi7w+UpiPGDVEkx9J2dStaWOLFUxS1njFLHufovj09eVgqL
-	rfFiBfdX5r2pBKFn3FR0SKh+qKG4dQg5a2J3LQgrZLlMTaDH0WBl+T1QkzX480d+fWQGw8UZcw7
-	Z3/Cm4y8yzMcMugRRg/bIu2V+Oke5BE5wu4bwWssepAuKCswWPBvE5WFLay2QpjCvjtK9Zh9XIy
-	6qNlNRO0PUGuCueozYMjNkcnTPI/Y9NUQ6BsQZqBM=
-X-Received: by 2002:a05:690c:3512:b0:8b3:549:b07f with SMTP id 00721157ae682-8b660661318mr25153147b3.18.1796442150020;
-        Fri, 04 Dec 2026 19:42:30 -0800 (PST)
-Received: from localhost (107-220-129-194.lightspeed.chrlnc.sbcglobal.net. [107.220.129.194])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660866904sm18668787b3.15.2026.12.04.19.42.27
+        d=1e100.net; s=20260707; t=1796442222; x=1797047022;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BX0HFADOpa06Lj7cbuUJcjodoudMnlL/pnKF5CvCjNc=;
+        b=MFHT/W3BLwWpGRaBir5ySwJzgJWz4aQ97jWSbocgDKLomB91qZ+0o8W7XtsKyIm94p
+         49H+Z5hhl/L4m0E+O41FvazlN4gLQyedeGho+exH4lgpP0knjd6d5w7QBYeQfq56tvmO
+         KlumsMHxRLNKUrWauGD81E0SJCw5PDD6z8d/LrlZrwdCT3XxgSpzHTvbGzBFMCpSE8Ax
+         lS29dAXkrYjkmuCzwUPN4kC9wMCv2PZjGj3erb+vbf0RX6tSgInv8hv+pd9SD3PHEbK7
+         sJ8tLTD8AKGg+Ye9XbaKe853CERC4OvIOHxYBZYOSTABBLFIFpAJ+L81LRL8hP7jG069
+         XkQA==
+X-Forwarded-Encrypted: i=1; AL+hErHMOTJq2aIRaVhZxBFw/pW75StpesAnRodX/7ZmeKh75snDOftfjlBt9CfmhdvvXRSDnhbXJqg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/WILBI8eRFTz9KlFRiylFc1Xaz9RnFDAQqr+LqN0l0imELJj+
+	APr0Fs7pGRKEVvJcg5lSSiP12f70tCBwzkDXH5N+HkcbQ/VRPBjb2j/c03tH7JYFP9g=
+X-Gm-Gg: AZFdTZeDFqb0rSg+hVrouhlDHZPlV1YywRNuHgWP3rVBMjqzVq1oqoRoJNwpTBExYss
+	rKHAJaxHVepTj0zHqAB9G7CSnTbrSqQDERDqHvmb7UPezr1yvtGL9IyEN+YL13M4pu4aVJ893jg
+	ZqykIemU/cMvbXA2KQqwfde1KuZ3AyX8izeS5NUQFaRJzKu05DCR6udeBTBEWQE/f/8udVZHvJd
+	ao5iRpSPN7/x1eygvnhB/fp5OerLg+m7VSygVjJXaBqNIXllSJjqL+VJJBCVK83Gp7P9xem9E+a
+	E4kX/HhXI7ovduZ2t3lwwXYvop87WF9uI7q/KYTzWiDNN4cLzTvQ/yLdfIGOW9JvlDR0sIjcr0h
+	/ji9vBnNS4UDq1Xr7JICE/3TD3KOJ+DL+BbTp1+KhUKUU+nrJ3DpBzzYDvRv6HH9kg0TuDTXAx4
+	BAe30olUoD1krig495RAIjG+frLXlzZGPlkU8KW/E56HuYz/LqhXUPY9RM+ha/zCqxTc53e61Z/
+	6lUl/gPEzH/yF9pRzp02nMCV0wpRg1uIsYEkWVwuj8jbbtowZJF6jhlyJmUgG+kIJDVNilI+8df
+	t2K2jnvpMEHHpab+9ohEggxNVu2FdeQ2OPT+q3kz5y+V4ILpDxZ2OZh9IcqUa+KTp0m0Pdi8Sfd
+	kMdCXcHNptyN+kuittWXvNBjmBzUUNaYIxjkygrwCJ4eR+Q3VBEJYFql/M7c=
+X-Received: by 2002:a05:693c:8846:b0:387:48ee:d9e with SMTP id 5a478bee46e88-387520dbb31mr3469003eec.6.1796442221489;
+        Fri, 04 Dec 2026 19:43:41 -0800 (PST)
+Received: from ssslab.. (ssslab.skku.edu. [115.145.172.159])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm12602487eec.6.2026.12.04.19.43.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 19:42:28 -0800 (PST)
-From: Matt Turner <mattst88@gmail.com>
-Date: Fri, 04 Dec 2026 22:42:16 -0500
-Subject: [PATCH 5/5] parisc: Don't sleep with pdc_lock held when taking
- down a CPU
+        Fri, 04 Dec 2026 19:43:41 -0800 (PST)
+From: Jaegyun Lee <dreams200260@gmail.com>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: Jaegyun Lee <dreams200260@gmail.com>,
+	linux-input@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] HID: chicony: fix NULL dereference in ch_report_wireless
+Date: Sat,  5 Dec 2026 12:43:36 +0900
+Message-Id: <20261205034336.1300505-1-dreams200260@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,95 +97,163 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-parisc-lockdep-fixes-v1-5-6b0cdd3ead82@gmail.com>
-References: <20261204-parisc-lockdep-fixes-v1-0-6b0cdd3ead82@gmail.com>
-In-Reply-To: <20261204-parisc-lockdep-fixes-v1-0-6b0cdd3ead82@gmail.com>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- Helge Deller <deller@gmx.de>
-Cc: linux-parisc@vger.kernel.org, John David Anglin <dave.anglin@bell.net>, 
- stable@vger.kernel.org, Matt Turner <mattst88@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2495; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=e4uxixiKWZi9El0YdTkDUVjHCqjDTeNjgav3XlK27wM=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLKFO0Qas+dtPRs352btnFt6nzTXKZlnHv8UvXfz1Gf/1
- m+Ie3y8uuMjC4MYF8NMMUWWuPWKLLPadiz1OS39C2YOKxPIEGmRBgYgYGHgy03MKzXSMdIz1TbU
- MwQydIziIXJ6DBqZxcWlqUW6aQVFDnn5JYklmfl5xXr5Bal5BekFemmZaSUZGflFxalAI/TyUkt
- MXR3djAwNTCwdLcycLBxNTZydnQyd3BwdnV2djCzNTQycLR1NXC3NGbg4BWCucdZjZJj/3Ujs5f
- YZfJcSqmx85kr1eP1ffY4tPfNNL4/3PlGlN5MZ/vC0Zcw03bbQ884rjexj1zzicnSusdw/L/yuS
- eevxq+tbfwA
-X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
- fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
+Content-Transfer-Encoding: 8bit
 
-The firmware may need up to 8 seconds to move a CPU into the
-rendezvous state, and no other PDC calls may be made meanwhile. So
-__cpu_die() takes pdc_lock and arch_cpuhp_cleanup_dead_cpu() releases
-it after waiting with schedule_timeout(). pdc_lock is a spinlock, so
-this sleeps in atomic context, and when the task migrates while asleep
-the lock is released on a different CPU than the one whose preempt
-count it raised:
+ch_report_wireless() loads report->field[0]->hidinput->input before testing
+it, so the !input check never protects anything. ch_probe() sets
+HID_QUIRK_INPUT_PER_APP, and hidinput_connect() drops a hid_input that has no
+mapped usage, which makes hidinput_cleanup_hidinput() set field->hidinput
+back to NULL. A device whose Wireless Radio Controls application has only
+a constant input field therefore hits a NULL dereference on its first report
+from IRQ context.
 
-  BUG: scheduling while atomic: cr16-hp.sh/1660/0x00000002
-  ...
-  Preemption disabled at:
-  pdc_cpu_rendezvous_lock+0x38/0x4c
-  ...
-  Backtrace:
-   ...
-   schedule_timeout+0xd8/0x240
-   arch_cpuhp_cleanup_dead_cpu+0xc0/0xf4
-   takedown_cpu+0x2a4/0x3f0
-   cpuhp_invoke_callback+0x208/0x3d8
-   __cpuhp_invoke_callback_range+0xbc/0x19c
-   _cpu_down.constprop.0+0x368/0x5dc
-   cpu_device_down+0x90/0xe8
-   cpu_subsys_offline+0x30/0x44
-   device_offline+0x1a8/0x334
-   online_store+0xb4/0x274
-   ...
+Reproduced with a raw-gadget device (04f2:1123) whose descriptor has such an
+application with report id 0x11: send the report "11 00" via hidraw.
 
-  DEBUG_LOCKS_WARN_ON(pc - uval > pc)
-  WARNING: kernel/sched/core.c:6092 at preempt_count_sub+0xd0/0x15c, CPU#0: cr16-hp.sh/1660
-  ...
-  Backtrace:
-   _raw_spin_unlock+0x94/0xec
-   pdc_cpu_rendezvous_unlock+0x38/0x4c
-   arch_cpuhp_cleanup_dead_cpu+0xe0/0xf4
-   takedown_cpu+0x2a4/0x3f0
-   ...
+Log:
 
-The second warning turns lockdep off. On a C8000 that ran CPU hotplug
-in a loop, the machine later hung in smp_call_function_many_cond().
+[   40.751093][    C1] Oops: general protection fault, probably for non-canonical address 0xdffffc0000000003: 0000 [#1] SMP KASAN NOPTI
+[   40.752332][    C1] KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
+[   40.753190][    C1] CPU: 1 UID: 0 PID: 25 Comm: kworker/1:0 Not tainted 7.4.0-rc5-g007722b8211f #1 PREEMPT(full) 
+[   40.754222][    C1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+[   40.755124][    C1] Workqueue: usb_hub_wq hub_event
+[   40.755636][    C1] RIP: 0010:ch_raw_event+0x170/0x240
+[   40.756177][    C1] Code: 48 89 fa 48 c1 ea 03 80 3c 02 00 0f 85 bf 00 00 00 48 b8 00 00 00 00 00 fc ff df 48 8b 5b 78 48 8d 7b 18 48 89 fa 48 c1 ea 03 <80> 3c 02 00 0f 85 92 00 00 00 48 8b 6b 18 48 85 ed 74 61 e8 b8 f0
+[   40.758092][    C1] RSP: 0018:ffffc900001f8b08 EFLAGS: 00010016
+[   40.758695][    C1] RAX: dffffc0000000000 RBX: 0000000000000000 RCX: 0000000000000101
+[   40.759481][    C1] RDX: 0000000000000003 RSI: ffffffff8909b74c RDI: 0000000000000018
+[   40.760265][    C1] RBP: 0000000000000001 R08: ffffffff8909b73e R09: 0000000000000001
+[   40.761050][    C1] R10: ffff8880151c98e3 R11: 0000000000000001 R12: ffff8880151c8000
+[   40.761833][    C1] R13: ffff88804f645680 R14: 0000000000000002 R15: ffff8880151c98e0
+[   40.762616][    C1] FS:  0000000000000000(0000) GS:ffff8880e9481000(0000) knlGS:0000000000000000
+[   40.763503][    C1] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   40.764157][    C1] CR2: 00005636ecb1e5d8 CR3: 000000004ecbf000 CR4: 0000000000350ef0
+[   40.764945][    C1] Call Trace:
+[   40.765273][    C1]  <IRQ>
+[   40.765559][    C1]  __hid_input_report.constprop.0+0x31e/0x480
+[   40.766170][    C1]  ? __pfx_ch_raw_event+0x10/0x10
+[   40.766678][    C1]  ? ktime_get_mono_fast_ns+0x1c2/0x330
+[   40.767237][    C1]  hid_irq_in+0x38c/0x8b0
+[   40.767675][    C1]  __usb_hcd_giveback_urb+0x2e6/0x610
+[   40.768222][    C1]  usb_hcd_giveback_urb+0x39b/0x460
+[   40.768746][    C1]  dummy_timer+0x144b/0x35c0
+[   40.769218][    C1]  ? find_held_lock+0x2b/0x80
+[   40.769700][    C1]  ? find_held_lock+0x2b/0x80
+[   40.770176][    C1]  ? __pfx_dummy_timer+0x10/0x10
+[   40.770679][    C1]  ? _raw_spin_unlock_irqrestore+0x5a/0x70
+[   40.771267][    C1]  __hrtimer_run_queues+0x17f/0xa00
+[   40.771791][    C1]  ? __pfx_dummy_timer+0x10/0x10
+[   40.772285][    C1]  hrtimer_run_softirq+0x1c9/0x360
+[   40.772734][    C1]  handle_softirqs+0x20e/0x9e0
+[   40.773166][    C1]  __irq_exit_rcu+0x184/0x240
+[   40.773583][    C1]  irq_exit_rcu+0x9/0x30
+[   40.773967][    C1]  sysvec_apic_timer_interrupt+0xa8/0xc0
+[   40.774463][    C1]  </IRQ>
+[   40.774722][    C1]  <TASK>
+[   40.774987][    C1]  asm_sysvec_apic_timer_interrupt+0x1a/0x20
+[   40.775512][    C1] RIP: 0010:finish_task_switch.isra.0+0x366/0x1100
+[   40.776090][    C1] Code: 0a 00 00 41 c7 87 20 0e 00 00 00 00 00 00 0f 1f 44 00 00 49 8d 7f 48 e8 28 61 4e 0a e8 33 1b 3e 00 fb 65 48 8b 1d 92 e4 0b 14 <48> 8d bb 18 17 00 00 48 b8 00 00 00 00 00 fc ff df 48 89 fa 48 c1
+[   40.777757][    C1] RSP: 0018:ffffc900004cf420 EFLAGS: 00000202
+[   40.778291][    C1] RAX: 000000000003e761 RBX: ffff888040a98000 RCX: 0000000000000040
+[   40.778979][    C1] RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000000
+[   40.779662][    C1] RBP: ffffc900004cf470 R08: 0000000000000001 R09: 0000000000000001
+[   40.780351][    C1] R10: ffffffff924c939f R11: 0000000000000001 R12: ffff888047c55dc0
+[   40.781041][    C1] R13: 0000000000000000 R14: ffff888047c55dc0 R15: ffff88807ee3cc80
+[   40.781734][    C1]  ? __switch_to+0x7a7/0x10d0
+[   40.782156][    C1]  __schedule+0x13bb/0x75a0
+[   40.782561][    C1]  ? try_to_wake_up+0x161/0x18f0
+[   40.783002][    C1]  ? __pfx___schedule+0x10/0x10
+[   40.783436][    C1]  ? lock_acquire+0x1bf/0x370
+[   40.783853][    C1]  ? preempt_schedule_thunk+0x16/0x40
+[   40.784326][    C1]  preempt_schedule+0x5d/0xd0
+[   40.784741][    C1]  preempt_schedule_thunk+0x16/0x40
+[   40.785206][    C1]  __mutex_unlock_slowpath+0x6bf/0x910
+[   40.785687][    C1]  ? find_held_lock+0x2b/0x80
+[   40.786106][    C1]  ? __pfx___mutex_unlock_slowpath+0x10/0x10
+[   40.786641][    C1]  ? _raw_spin_unlock_irqrestore+0x5a/0x70
+[   40.787158][    C1]  ? lockdep_hardirqs_on+0x7d/0x110
+[   40.787618][    C1]  ? _raw_spin_unlock_irqrestore+0x41/0x70
+[   40.788136][    C1]  __device_attach+0x26d/0x4e0
+[   40.788557][    C1]  ? __pfx___device_attach+0x10/0x10
+[   40.789026][    C1]  ? do_raw_spin_unlock+0x147/0x1f0
+[   40.789485][    C1]  device_initial_probe+0xaa/0xe0
+[   40.789931][    C1]  __bus_probe_device+0x60/0x150
+[   40.790370][    C1]  device_add+0x1179/0x1950
+[   40.790771][    C1]  ? __pfx_device_add+0x10/0x10
+[   40.791204][    C1]  ? add_device_randomness+0xc9/0x110
+[   40.791681][    C1]  usb_new_device+0xd30/0x1ac0
+[   40.792111][    C1]  ? __pfx_usb_new_device+0x10/0x10
+[   40.792572][    C1]  ? _raw_spin_unlock_irq+0x23/0x50
+[   40.793037][    C1]  hub_event+0x2ed1/0x5000
+[   40.793438][    C1]  ? __pfx_hub_event+0x10/0x10
+[   40.793869][    C1]  ? process_one_work+0x90a/0x1dd0
+[   40.794322][    C1]  ? _raw_spin_unlock_irq+0x23/0x50
+[   40.794781][    C1]  process_one_work+0xabf/0x1dd0
+[   40.795224][    C1]  ? __pfx_hcd_resume_work+0x10/0x10
+[   40.795692][    C1]  ? __pfx_process_one_work+0x10/0x10
+[   40.796167][    C1]  ? __pfx_hub_event+0x10/0x10
+[   40.796597][    C1]  worker_thread+0x693/0xeb0
+[   40.797011][    C1]  ? __pfx_worker_thread+0x10/0x10
+[   40.797466][    C1]  kthread+0x390/0x4a0
+[   40.797831][    C1]  ? __pfx_kthread+0x10/0x10
+[   40.798238][    C1]  ret_from_fork+0xb0c/0xdb0
+[   40.798649][    C1]  ? __pfx_ret_from_fork+0x10/0x10
+[   40.799102][    C1]  ? __pfx_kthread+0x10/0x10
+[   40.799513][    C1]  ? kthread_affine_node+0x180/0x230
+[   40.799981][    C1]  ? __switch_to+0x7a7/0x10d0
+[   40.800394][    C1]  ? __pfx_kthread+0x10/0x10
+[   40.800800][    C1]  ret_from_fork_asm+0x1a/0x30
+[   40.801230][    C1]  </TASK>
+[   40.801498][    C1] Modules linked in:
+[   40.801845][    C1] ---[ end trace 0000000000000000 ]---
+[   40.802316][    C1] RIP: 0010:ch_raw_event+0x170/0x240
+[   40.802333][    C1] Code: 48 89 fa 48 c1 ea 03 80 3c 02 00 0f 85 bf 00 00 00 48 b8 00 00 00 00 00 fc ff df 48 8b 5b 78 48 8d 7b 18 48 89 fa 48 c1 ea 03 <80> 3c 02 00 0f 85 92 00 00 00 48 8b 6b 18 48 85 ed 74 61 e8 b8 f0
+[   40.802343][    C1] RSP: 0018:ffffc900001f8b08 EFLAGS: 00010016
+[   40.802351][    C1] RAX: dffffc0000000000 RBX: 0000000000000000 RCX: 0000000000000101
+[   40.802358][    C1] RDX: 0000000000000003 RSI: ffffffff8909b74c RDI: 0000000000000018
+[   40.802365][    C1] RBP: 0000000000000001 R08: ffffffff8909b73e R09: 0000000000000001
+[   40.802371][    C1] R10: ffff8880151c98e3 R11: 0000000000000001 R12: ffff8880151c8000
+[   40.802378][    C1] R13: ffff88804f645680 R14: 0000000000000002 R15: ffff8880151c98e0
+[   40.802386][    C1] FS:  0000000000000000(0000) GS:ffff8880e9481000(0000) knlGS:0000000000000000
+[   40.802396][    C1] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   40.802403][    C1] CR2: 00005636ecb1e5d8 CR3: 000000004ecbf000 CR4: 0000000000350ef0
+[   40.802411][    C1] Kernel panic - not syncing: Fatal exception in interrupt
+[   40.811135][    C1] Kernel Offset: disabled
+[   40.811512][    C1] Rebooting in 86400 seconds..
 
-Busy-wait with mdelay() instead. It keeps one CPU busy for the 8
-seconds (2 on 32-bit) given to the firmware, but any other CPU
-wanting PDC already has to spin on pdc_lock for that long.
+Report NULL hidinput instead of dereferencing it, and ratelimit the warning.
 
-Fixes: 88b3aac6228b ("parisc: Implement __cpu_die() and __cpu_disable() for CPU hotplugging")
-Cc: stable@vger.kernel.org # v5.18+
-Signed-off-by: Matt Turner <mattst88@gmail.com>
+Fixes: 859b510bb7fa5797 ("HID: chicony: Add Wireless Radio Control feature for Chicony devices")
+Cc: stable@vger.kernel.org
+Assisted-by: ZCode:GLM-5.4
+Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
 ---
- arch/parisc/kernel/smp.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+v1: https://lore.kernel.org/all/20261205032508.1267520-1-dreams200260@gmail.com/
 
-diff --git a/arch/parisc/kernel/smp.c b/arch/parisc/kernel/smp.c
-index a7c67032389b..2fbe4b96e96a 100644
---- a/arch/parisc/kernel/smp.c
-+++ b/arch/parisc/kernel/smp.c
-@@ -493,9 +493,8 @@ void arch_cpuhp_cleanup_dead_cpu(unsigned int cpu)
+ drivers/hid/hid-chicony.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/hid/hid-chicony.c b/drivers/hid/hid-chicony.c
+index 5776ec2..236e795 100644
+--- a/drivers/hid/hid-chicony.c
++++ b/drivers/hid/hid-chicony.c
+@@ -26,14 +26,17 @@
+ static int ch_report_wireless(struct hid_report *report, u8 *data, int size)
  {
- 	pr_info("CPU%u: is shutting down\n", cpu);
+ 	struct hid_device *hdev = report->device;
++	struct hid_input *hidinput;
+ 	struct input_dev *input;
  
--	/* set task's state to interruptible sleep */
--	set_current_state(TASK_INTERRUPTIBLE);
--	schedule_timeout((IS_ENABLED(CONFIG_64BIT) ? 8:2) * HZ);
-+	/* pdc_lock is held, so wait for the rendezvous without sleeping */
-+	mdelay((IS_ENABLED(CONFIG_64BIT) ? 8 : 2) * MSEC_PER_SEC);
+ 	if (report->id != CH_WIRELESS_CTL_REPORT_ID || report->maxfield != 1)
+ 		return 0;
  
- 	pdc_cpu_rendezvous_unlock();
- }
-
--- 
-2.56.1
-
+-	input = report->field[0]->hidinput->input;
++	hidinput = report->field[0]->hidinput;
++	input = hidinput ? hidinput->input : NULL;
+ 	if (!input) {
+-		hid_warn(hdev, "can't find wireless radio control's input");
++		hid_warn_ratelimited(hdev,
++				     "can't find wireless radio control's input\n");
+ 		return 0;
+ 	}
+ 
