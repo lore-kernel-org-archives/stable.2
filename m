@@ -1,96 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796452395;
-	b=VDuVvFutg9x2s9bluW0MPk3AqDKcsRlAtCgnas5lKPDFK1cRs/MEnp9SvHgsPmp6EvjX
-	 CPToYHmwfCqS9SkUT+o2z3F6kBP4nUzyaGUF2rep0YdADqzcJNaqKZIWr8VR4rmWgttPc
-	 KeMgRr7vyGZAB3TDTO5cxmOrHnZntqQ2hODdTHEHBKWb4qgCA/gfmKf1D7D/guoPYApgj
-	 UMobrh1x1xVCGfqGdtR23cKkcbT69BX4+vmQXxvjo9hc6exUwWKzRJTbAyelY+ZXsJx/U
-	 1mpS7qPKVYgvWM/wMbnicgaQJZAunc/IYRzMv4w/9M0DGSLQGjNoLHwGIWtvZHzwS9A==
+	b=B2SujYOGTlybD/hyEFqD+q0n+MPVwxrbjSOWGNRNoKH0n+vi+yiir1v8IGn+VFeEqKSj
+	 InCHXPUmxsuyK853hc6XQLrHBKTFZ7L0ePfRwmkaQKNxB4dXuUM95Sp64KGeR1FQiI/7L
+	 eQn3Shu3FJK7zjy3R+Ew0VPFfOZiI4TxHmSA94dktUOx/uoAqmguAIzQC/hUwt96w1w6R
+	 6wu1Ye9Ep9G7xod7fvLY3vwiTyk7KxD356sj5ldsOkjHKqOEvDMFPoxejToriXpuMNYL8
+	 Jj7J6tSoeVKz44EsDvAgiiTze7UwNlNY9hD/7MWk4vVOuyQG1O6+hH92aszPv1GUHDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796452395;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hdGZvvbU32EwVkqsqRK7xSwN2agPTcE0PhYG8e19bRM=;
-	b=19NtrNxPGSjc4iogq+KUdybEzXQNzaNslA8VFiKwb1+V27C+dFj66An7NBIR4MTWfr5o
-	 9418r7P7ImWlwfmU8aDRdIPVlFUcMhbgFlbDtyNptC9PM/bGeO+Woos1PFdjpiuLZ6FeL
-	 l4I9Cbp2cI2h5oOyej4D4ioUYLHSu5HAbsrOthLnhSWoOh3yLrDN1nio/gpjICwyyQTKn
-	 0l4MTE6D/YV3kUlSOTE228t11wMiY+cGzN8PQLeqs0wUgFiGuz2DPmXI3AnRYD/9rR9lX
-	 qmvT6DIBf7zIJ4zTrZzyKAZvhCsKv2Y7PSnBzEq1KiK7KmTKsLSO8K82oFOEUBCkr/w==
+	bh=RXaHg5gequXZnv6w8WU8o2pR0B/+2ycAEYltVIPhHd8=;
+	b=WJo1tWdXjO/qbxx776aocsL5e22E9biUIWlonuKmSCfERTteRpDkb/14CQIiUfvQwPB4
+	 e1oEfnzL7oCzRW+03SFL1EyhA/M1aBsbJZV68U/ll9dFbZ7sG1J5UgTCO2u0rJRMIsatf
+	 aIgn9pml2puKMi7Eiqkgg9E4orzlwNOX4Xb9wKxoHqbZxYH/AVmG8Uw1SnhWU5CFYxr1H
+	 ZbWM5lSvI7E0xsLWCrpzlTxxTMWi1QFmREVUSmRt9Hxk4KdGC4NmnHj+S2goaHmU7ZVaE
+	 OJp8bl/sWFZvAq1RxhYlpIefRSlp7fAgV9bR0di1KdEA8FST0GLorxVnLKguvHyWPMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GWvBToJa;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c5etL5+Z;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C0A606A33A
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 06:33:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2C0A606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 854FE606A689
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 06:33:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 854FE606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GWvBToJa
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1766597c88.0
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 22:33:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c5etL5+Z
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-387486ad5abso2648405eec.0
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 22:33:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452394; x=1797057194; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796452395; x=1797057195; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hdGZvvbU32EwVkqsqRK7xSwN2agPTcE0PhYG8e19bRM=;
-        b=GWvBToJaG3TXV+byArdwPhkRBDmVzoPiLZwl85yLeLxNl3D+sgUh64BQvIyJIFsnA/
-         W26eFhWR4SzlqxxNQF4hEnVvh7VTDPz5RMprWp1iNMRxKa234iQa/QwDwLreoJvv8LBk
-         d6EYOpIM7FUVxJid3AoXdv5XSzkUwop0ED1BzX9DboeM+ZFyRtqNvGQZAiUlYy1P1sfX
-         CKeErmitseNEFJvyIcjFuHf7kpF5nNLtEAzqN207VW1MfvURWU7bgc0qtc/z8PydlfTC
-         AvbiXUGy6+SB4RVClMNkGaYIBkaydRQnupqabLkHa73vnVjzQz1GYpxEbXDSSMK1MVIF
-         QvTw==
+        bh=RXaHg5gequXZnv6w8WU8o2pR0B/+2ycAEYltVIPhHd8=;
+        b=c5etL5+ZDljSQdxog8tgbX6oSHh6MqYcmBrWdrTVoLu6NGk2E/52679d2eSWW2hHwW
+         XJze8pVOujFXMv7ien69jBzz+Qw1hDbcc5YVk21+/l/rvbGfHb15+ScF6UGlkJ+XaYgc
+         viJhMhJNG83tProGTp7Le7hAmDJy8tLcsGMIwnc3ZR2JVemy2Qso1ib/uwzQXALUV3CB
+         EWq4kpRfbVVFDJ8YLGrqxMFaZvpjj6Y3KSjmiI4lQnx6ClTy9CcOrZ+K/MEUQstBaG1j
+         oHR4ckA0Ir6/N/UwOXmV3puiVvtF/QFcvgjsRiYts4Pwv8i3brFL/kDs5u+t63woTsqM
+         u8jg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452394; x=1797057194;
+        d=1e100.net; s=20260707; t=1796452395; x=1797057195;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hdGZvvbU32EwVkqsqRK7xSwN2agPTcE0PhYG8e19bRM=;
-        b=xSG/MyK652jqq7Bh36iHtsfvhzwI3U46IfujSNgiKK5WEbaQGtDQJH5BDQU8bs5/0W
-         IdpLomxsoLIDXvSA9jWpyxluL7tZmrBJnY8dfU8CZ/8b7jGpA0StQSMR2VSUXuSm3Pf3
-         7Asf1dm3gU8t/vaah8yBak3g36NhIOru5mCQSlyHAsLFmrWpFVQjbnRJKndBdUKEM5Ne
-         XVD5EcBKaTPzC7h0kLEq0zWqachKfYwgUXzS63ojDFS59b3rKWYWG/GydJB7/5tuh6WB
-         JtbmZ+sM8UDUXSQGtp3mGmNuCEm/feKr8z0gTbEA1f33YiuLELLM9oJgt+/A0R9vv3DI
-         sg+Q==
-X-Forwarded-Encrypted: i=1; AL+hErFF/bDjzmNF9EoHV/5UjNFx6/h0EL0jWGKLKVG1+vlzV94qI/P6Bx9yG0bX1/UfLfEYeNImsog=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/dq56IwHl++AoIvDpc0Vpyp+6aZjlKrDjfC5AfViOgCSVm0w1X
-	AOBTvRH0yp1+46z+bw0ArvQz2s/F2qSJcg2vsrF94xAG6DXaXOzs5PyU
-X-Gm-Gg: AZFdTZeUQ95ZoJpICqXDh5+WVVkJuRh4/cjvaVzUnw38/74iGO1zUfrrbZIdlt+jJqC
-	paOOfvT142bo0iTFVhLh1owFRAADZsWncMruXMJB4yrx0NDl8jcZZRoDKkYE8PlGApYTtZjCoC2
-	mjUbuirTYCWdE3RfXvGK+FgW7b+5UZQRxT3odM/GPmKevmnrG581zi5f6wK91J1y9FJ+Wau8iZG
-	wBqyjOi0Sn5xren7F+1+mBqUpBM/+xDiX+2eP7rsb26J4+H1PTCUTSBG1m3LNMGSMqXZTkUY8/M
-	J5ljVsfHYpbi7tetj+vfXhqRG8y5fYwlTCspZUaXGd87pkNKISJq/6xl5uFQKZ5I3xhXu9X39Kt
-	Vzxb6IJgEywFOL/+CvwD1QLu5+fvuqRJbYH3wUWy4H9ti+JdyHdOGdbdN7mHhpcgVfCx1tH3EQw
-	j5Es2sch8/fkYsK7h4hiNR8lmUicUAtQa3FHHWoreomR7g9DxcYWVbf08p10ME/gujHslBULvJ6
-	peu+I+DJxST4L0HBE04MKVwi33F+G6TSePKdUY0LAFrDSBrU/8RaKttN1Tuz/OryT9i37+ZbV2z
-	wf7GuYdZaoWMXjTP7rjhDsUj5s4tOe2u4x+gEZ9pFO8T7JW9m/Ns/neLmziymRO+jPg=
-X-Received: by 2002:a05:701b:2406:b0:1b5:3819:f8a with SMTP id a92af1059eb24-1b5d727793fmr3044469c88.38.1796452393852;
-        Fri, 04 Dec 2026 22:33:13 -0800 (PST)
+        bh=RXaHg5gequXZnv6w8WU8o2pR0B/+2ycAEYltVIPhHd8=;
+        b=M5FxsprZAVUCUEKPVAFPZxe+AsLTLITCScGq5xNTov1a4moKoalFeiV19XTlgHgRNl
+         Y4SED7Y9CCLLBrsYBzVmmn9QAn1aiPV3KLEiZgtD10bymjNafgtNX1rkXC29RwraTtf6
+         eILDtiXK6qsTB5Eoar2ZBAR3LePLv1btk9y/YLq9+9s8IxhQhkGPcD26ebR2Vtmo8dgW
+         nXa8ds9Cb/csDi3kXMWN4dKEcn51UTVIgb9gsBm3XD8HYv1mHEio/oS/TN7bWw1optIo
+         pL8F43Mno/czwPTz39q2LypxfO/vVoL3GSzDmOVRQPveh6tSm7lxgM0TD/wuutBv444c
+         f4Kw==
+X-Forwarded-Encrypted: i=1; AL+hErEhqXUDvzvpN1bi6RR5RBBDpwePKd+XBuKJtjXlf0yJZic0WJfaKHGAvvZDyG6oB652tcnS+/w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXC/OaaF5Hm4KGkzeNy4mHMIMWzvS9a28RFq2TAAgJggUsxA6J
+	f9lJP9al3FspFIOc98Ubh7tuMbUaX/xNsYX6/BmjQ9hWi59YCDDrMluqUSJbQMj3
+X-Gm-Gg: AZFdTZdVjBfKqubbm38an6Ox0c//GDQdTfFM5zyEfcv7F6tebsq7VK2KZ+vqDOSPjf8
+	qn3BtZchp7O/GwwZ69Qed7R44DlKF9jIxgRl9oIwFWEXyxUeMQbYVzqGpiJuUI6r7Q2GTh0Qmcl
+	62x7zaOcX0VAakcrCvDF3JrN8VPAXvHMhHVSbxCxD+XUUlkHyLsLgc5ymjDd+MqYCLNq/qpzzS3
+	15H4NQCKr9tXhisoIGvo4R1DcRw6e1XqsR00vZCRtm7w3kFqmcL2ggcvmaN//wyG5CXh6rWRAuU
+	PhcTkuz4nVBaag4uoAmZVhv7X/WbTWmwaTiTu0+4Mfr7Py6suGMlx1eMLmCnBNgQ2y2pDstnVTR
+	E+lcZe1/chWhMXYytjCP4GKR3LJbi6iJ9IoKjVUcZv1Dx7Rgv8QjdlD6tNorIJ1HOhq1Y9ZKzyt
+	65EwD9zIt3uQUmBhWfHKuNYHmmNWHRKLsv51dMLNYeTzSUJ37rnhl4P2NlwsqgIBrUrWhe04HYk
+	9VxvnTLmhiKUEYNVXSfnrhNPrFszRNhav+MsXHOdWGwqsdj0QvkA5HvgnYOthOMgD1YyJO7og66
+	MwOtM33CdXCwoSRGH9yprRsG4kpQEfDRgNmNFa/trcBCXf8YfD7PjK8xhoc11OLg76U=
+X-Received: by 2002:a05:7301:5158:b0:386:f868:8caf with SMTP id 5a478bee46e88-3875216043dmr3457284eec.8.1796452394709;
+        Fri, 04 Dec 2026 22:33:14 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm14612341eec.15.2026.12.04.22.33.13
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm14612341eec.15.2026.12.04.22.33.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:33:13 -0800 (PST)
+        Fri, 04 Dec 2026 22:33:14 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Nilesh Javali <njavali@marvell.com>,
-	Manish Rangankar <mrangankar@marvell.com>,
-	GR-ETH-Storage-Upstream@marvell.com,
+To: Sathya Prakash <sathya.prakash@broadcom.com>,
+	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
+	Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
+	Ranjan Kumar <ranjan.kumar@broadcom.com>,
 	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
 	"Martin K. Petersen" <mkp@kernel.org>
 Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org,
+	MPT-FusionLinux.pdl@broadcom.com,
 	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/9] scsi: bnx2i: Hold the session back_lock around iscsi_itt_to_task()
-Date: Fri,  4 Dec 2026 22:32:21 -0800
-Message-Id: <20261205063229.2518424-2-praneethb2002@gmail.com>
+Subject: [PATCH 2/9] scsi: mpt3sas: do not keep an enclosure pointer across a host reset
+Date: Fri,  4 Dec 2026 22:32:22 -0800
+Message-Id: <20261205063229.2518424-3-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261205063229.2518424-1-praneethb2002@gmail.com>
 References: <20261205063229.2518424-1-praneethb2002@gmail.com>
@@ -105,24 +107,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-bnx2i_send_iscsi_tmf() looks up the task to abort with
-iscsi_itt_to_task(), then reads ctask->sc and the command's data
-direction. iscsi_itt_to_task() requires the session back_lock, but
-bnx2i holds only the frwd_lock here. A TODO comment and an
-__assume_ctx_lock() annotation mark the gap.
+_scsih_add_device() looks up the enclosure node of the new device and
+keeps the pointer. Later it reads the node again: in the "device not
+ready" message after _scsih_wait_for_target_to_become_ready(), and when
+it fills in the enclosure logical ID and chassis slot of the new
+sas_device. In between, it sleeps in the readiness wait, in kzalloc()
+and in the config page request of _scsih_get_sas_address().
 
-The completion path runs under back_lock. It clears task->sc and
-completes the command. If it runs between the !ctask->sc check and the
-ref_sc load, ref_sc is NULL and the data direction read faults.
+A host reset frees every enclosure node and builds the list again in
+_scsih_create_enclosure_list_after_reset(). The reset can be issued by
+the readiness wait itself, when a SCSI command and then the target
+reset for it time out. It can also come from another context, such as
+the fault watchdog. _scsih_fw_event_cleanup_queue() does not wait for
+the running firmware event, so _scsih_add_device() keeps running and
+then reads freed memory.
 
-Take back_lock around the lookup and the two reads. libiscsi already
-nests back_lock inside frwd_lock, so the lock order does not change.
-Remove the TODO and the annotation.
+Copy the enclosure logical ID and chassis slot right after the lookup
+and use the copies later, as _scsih_pcie_add_device() does by reading
+them at lookup time.
 
 This was found by an LLM-based audit that checks code against the rules
 stated in kernel comments.
 
-Fixes: 659743b02c41 ("[SCSI] libiscsi: Reduce locking contention in fast path")
+Fixes: aee682fad6cd ("scsi: mpt3sas: Improve device discovery and readiness handling for slow devices")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
@@ -130,58 +137,107 @@ Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 Notes:
     This was found by an LLM-based audit, part of research at UCSB SecLab.
     An LLM turned a kernel comment into a rule, and three LLM votes checked
-    the code against it. The fix and changelog were drafted with GLM-5.3 and
-    checked against the source with Claude Opus 5.5. I reviewed the patch
-    and take responsibility for it.
+    the code against it. The fix and changelog were drafted with GLM-5.3,
+    then checked against the source and partly rewritten with Claude Opus
+    5.5. I reviewed the patch and take responsibility for it.
     
     Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
     clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
     reproducer. I do not have this hardware.
     
-    This is against linux-next, where the lock context annotations for SCSI
-    added the TODO. In mainline the same lookup has no TODO and
-    iscsi_itt_to_task() takes (conn, itt). The fix is the same there.
+    Jeff Layton's mpt3sas series (v5, 2026-11-30) rewrites the firmware
+    event handling in mpt3sas_scsih.c but not the enclosure lookup. If it
+    lands first, this patch may need a rebase.
+    
+    Before aee682fad6cd the pointer was also kept across kzalloc() and the
+    config page request in _scsih_get_sas_address(), but no readiness wait.
+    So the window existed since 22a923c315ba ("scsi: mpt3sas: Cache
+    enclosure pages during enclosure add.") and became much wider with the
+    readiness wait. The patch applies only on top of aee682fad6cd.
+    
+    The enclosure list has no lock. The kernel-doc of
+    mpt3sas_scsih_enclosure_find_by_handle() says the caller should hold
+    ioc->sas_device_lock, but neither the reset path that frees the list nor
+    the event that adds to it takes that lock. Other lookups use the node
+    right away without sleeping, so this patch only fixes the one pointer
+    that is kept across sleeps.
 
- drivers/scsi/bnx2i/bnx2i_hwi.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ drivers/scsi/mpt3sas/mpt3sas_scsih.c | 38 +++++++++++++++++-----------
+ 1 file changed, 23 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/scsi/bnx2i/bnx2i_hwi.c b/drivers/scsi/bnx2i/bnx2i_hwi.c
-index c22f1c981d02..70bc5e5f9b8b 100644
---- a/drivers/scsi/bnx2i/bnx2i_hwi.c
-+++ b/drivers/scsi/bnx2i/bnx2i_hwi.c
-@@ -405,13 +405,10 @@ int bnx2i_send_iscsi_tmf(struct bnx2i_conn *bnx2i_conn,
- 	switch (tmfabort_hdr->flags & ISCSI_FLAG_TM_FUNC_MASK) {
- 	case ISCSI_TM_FUNC_ABORT_TASK:
- 	case ISCSI_TM_FUNC_TASK_REASSIGN:
--		/*
--		 * TODO: hold session->back_lock around the iscsi_itt_to_task()
--		 * call below.
--		 */
--		__assume_ctx_lock(&session->back_lock);
-+		spin_lock_bh(&session->back_lock);
- 		ctask = iscsi_itt_to_task(session, conn, tmfabort_hdr->rtt);
--		if (!ctask || !ctask->sc)
-+		if (!ctask || !ctask->sc) {
-+			spin_unlock_bh(&session->back_lock);
- 			/*
- 			 * the iscsi layer must have completed the cmd while
- 			 * was starting up.
-@@ -421,6 +418,7 @@ int bnx2i_send_iscsi_tmf(struct bnx2i_conn *bnx2i_conn,
- 			 *       In this case, the task must be aborted
- 			 */
- 			return 0;
+diff --git a/drivers/scsi/mpt3sas/mpt3sas_scsih.c b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
+index 04255286a2a6..6b1d05385bb1 100644
+--- a/drivers/scsi/mpt3sas/mpt3sas_scsih.c
++++ b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
+@@ -8409,6 +8409,9 @@ _scsih_add_device(struct MPT3SAS_ADAPTER *ioc, u16 handle, u8 retry_count,
+ 	struct _sas_device *sas_device;
+ 	struct _enclosure_node *enclosure_dev = NULL;
+ 	enum device_responsive_state rc;
++	u64 enclosure_logical_id = 0;
++	u8 is_chassis_slot_valid = 0;
++	u8 chassis_slot = 0;
+ 	u32 ioc_status;
+ 	u64 sas_address;
+ 	u32 device_info;
+@@ -8463,9 +8466,23 @@ _scsih_add_device(struct MPT3SAS_ADAPTER *ioc, u16 handle, u8 retry_count,
+ 		enclosure_dev =
+ 			mpt3sas_scsih_enclosure_find_by_handle(ioc,
+ 			    le16_to_cpu(sas_device_pg0.EnclosureHandle));
+-		if (enclosure_dev == NULL)
++		if (enclosure_dev == NULL) {
+ 			ioc_info(ioc, "Enclosure handle(0x%04x) doesn't match with enclosure device!\n",
+ 				 sas_device_pg0.EnclosureHandle);
++		} else {
++			/*
++			 * A host reset frees the enclosure list and can run
++			 * while this function sleeps below. Copy the fields
++			 * instead of keeping a pointer to the node.
++			 */
++			enclosure_logical_id =
++			    le64_to_cpu(enclosure_dev->pg0.EnclosureLogicalID);
++			if (le16_to_cpu(enclosure_dev->pg0.Flags) &
++			    MPI2_SAS_ENCLS0_FLAGS_CHASSIS_SLOT_VALID) {
++				is_chassis_slot_valid = 1;
++				chassis_slot = enclosure_dev->pg0.ChassisSlot;
++			}
 +		}
+ 	}
  
- 		ref_sc = ctask->sc;
- 		if (ref_sc->sc_data_direction == DMA_TO_DEVICE)
-@@ -429,6 +427,7 @@ int bnx2i_send_iscsi_tmf(struct bnx2i_conn *bnx2i_conn,
- 		else
- 			dword = (ISCSI_TASK_TYPE_READ <<
- 				 ISCSI_CMD_REQUEST_TYPE_SHIFT);
-+		spin_unlock_bh(&session->back_lock);
- 		tmfabort_wqe->ref_itt = (dword |
- 					(tmfabort_hdr->rtt & ISCSI_ITT_MASK));
- 		break;
+ 	/*
+@@ -8497,10 +8514,9 @@ _scsih_add_device(struct MPT3SAS_ADAPTER *ioc, u16 handle, u8 retry_count,
+ 				    sas_device_pg0.EnclosureLevel, connector_name));
+ 			}
+ 
+-			if ((enclosure_dev) && (le16_to_cpu(enclosure_dev->pg0.Flags) &
+-			    MPI2_SAS_ENCLS0_FLAGS_CHASSIS_SLOT_VALID))
++			if (is_chassis_slot_valid)
+ 				ioc_info(ioc, "chassis slot(0x%04x)\n",
+-						enclosure_dev->pg0.ChassisSlot);
++					 chassis_slot);
+ 
+ 			if (rc == DEVICE_RETRY || rc == DEVICE_START_UNIT ||
+ 			    rc == DEVICE_STOP_UNIT || rc == DEVICE_RETRY_UA)
+@@ -8553,17 +8569,9 @@ _scsih_add_device(struct MPT3SAS_ADAPTER *ioc, u16 handle, u8 retry_count,
+ 		sas_device->connector_name[0] = '\0';
+ 	}
+ 	/* get enclosure_logical_id & chassis_slot*/
+-	sas_device->is_chassis_slot_valid = 0;
+-	if (enclosure_dev) {
+-		sas_device->enclosure_logical_id =
+-		    le64_to_cpu(enclosure_dev->pg0.EnclosureLogicalID);
+-		if (le16_to_cpu(enclosure_dev->pg0.Flags) &
+-		    MPI2_SAS_ENCLS0_FLAGS_CHASSIS_SLOT_VALID) {
+-			sas_device->is_chassis_slot_valid = 1;
+-			sas_device->chassis_slot =
+-					enclosure_dev->pg0.ChassisSlot;
+-		}
+-	}
++	sas_device->enclosure_logical_id = enclosure_logical_id;
++	sas_device->is_chassis_slot_valid = is_chassis_slot_valid;
++	sas_device->chassis_slot = chassis_slot;
+ 
+ 	/* get device name */
+ 	sas_device->device_name = le64_to_cpu(sas_device_pg0.DeviceName);
 -- 
 2.25.1
 
