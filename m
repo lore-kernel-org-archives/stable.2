@@ -1,115 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796476658;
-	b=FC2j/1ObV2NUM7A5uoESAuZKHQiyPPF+3P1pS7w/WF4H3yUj9DuCjWaIn1LI+fbUbaNb
-	 IgCDFKcigM7T0YH6G5QYLfGm3smRX5fyO1vRYDHSTmPqDCV1hh73043siCJqLEZNskWmL
-	 8IK1rR2u659Zy/RHTL3V818Rv4l4AphrdYluAiUJP4BaEewHkPgfH5JHHSdZgAnTZlVY3
-	 uwHQVQRxu5zCzS05Gt2ZOuJx/5+KXMCa76qB95w4fVPQQ00jTJ8d72RIAmg5mniI+KuEF
-	 KxK0btWYSlTAu0fLEnynSfBj1NmpkmEDafFJbZlY6Qv2nC9wTp+JVGJNf9zkVs0/tew==
+	t=1796477135;
+	b=RnEtvPmhMQ1Iz9Vf9nNvRudhEDwUycfMXboNVypW5/ErEovpAKl/PJd80x/9wdDWpJeK
+	 DSY+x5W6O1mI0kyXTkqPUMFLxaj3yU18h9B1YFa8SUDuyTEpPzNUGtbhOtFIUPC8B2DX3
+	 OGNnQIcA1UJ7tdE1SVTYwhIL4WBy5vvxz+AvMvBQ/yVt8o8zQqhIq+4PQdTFMsrb2jyzl
+	 S4WTz4dNCceIFEtZL2AI0avlfldX+ZTDh6NhlSyOyb1aK274G1kJSEINMup5MXUvxu2Ar
+	 ibyC1E80B589q86HTIYVTaN9vgqJ8To5xPHfW/xWWJGNI1jfq7hpwxkx0aYW0Zanlmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796476658;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Jwa1poKcGtCyrtCXdt2dTlOFfQnXYIYTzLDJ8OCHbW4=;
-	b=oOvYbNs7OFVSLzc2Nmx5NElbdpKt2N8eqZDcyHbLkIvsm68L5OvPlv1922Tu4lhS7+SK
-	 Zeg3qWkhkjUWXVGf/0fwN0v0vafexrlfYtVhvo+IysXeobHk8Pf6vHloOL/cLL9gILsCE
-	 6Ht8ZitnvvgD2ycdsH/X7oBtIwLL8mGfld0is1LKDf4le5Cb8hf3lUCmdRSeHWNXLYM43
-	 4dnHCQfWdqZchv0vvEqtUZG3I5WhqRQvxfev1Z259tJOaGPyxtL5FDqKHiUpcLn31ouQ+
-	 ZqXfT3z6Soh9vkH4yxyAV2DeqwiFJbcpS3lhNF/XsyI9WeorCYbgazkVLKhgOXhUVyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796477135;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6z61zASaNaHGf1YkHKEsgPbSy4wkBNIsS8PKI4iXfKQ=;
+	b=Pm/SLKVIRZI0cbUoJxZ1qfab29IT2h4vVmzoel+/b58bYpDGgEN/z+CEej7/6WBBNbCT
+	 02vddY27BjWr7DpjGVD22yHAOaykRLVYbcNksAQG7pKOygu8h/mpKoLCQnCx6u2kgwAB0
+	 CFV+68kpolKFUOq3KLxAKFUJCCkU/Tor4+SQccBfmtWNFjoFluG9WZTQgU3rgkoTLp/Ce
+	 Is5hsZCnvj9Vb5w8ZFcPTKdrd9ShN87WwwbCQgEJnLGZqU6gGdBD9uFUoBhy2YWEkOahX
+	 9G+z7UkfxQ5/WoCO6P8E6N2z1RPZKYaoTrz3xdax9umPdIWrGSqPx3ikTN2zThySKJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=sB5L9EJN;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xfOH3e0k;
-	arc=none smtp.remote-ip=202.12.124.158
-Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5CJOiuj;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9699606A339
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 13:17:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9699606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05AB606A330
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 13:25:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B05AB606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=sB5L9EJN;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xfOH3e0k
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 4819C7A0128
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 08:17:37 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Sat, 05 Dec 2026 08:17:37 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796476654;
-	 x=1796563054; bh=Jwa1poKcGtCyrtCXdt2dTlOFfQnXYIYTzLDJ8OCHbW4=; b=
-	sB5L9EJNjmgARTZpIVVerdOJDLJLk5QwXeIAZEvIMR7Z2IV/aP1l02vSut6/H8Ds
-	6z7ynorTj+Ha7URNNdO53wxlf7q6KYPukxi7tmykahpy0317dmfHxtL2KUYPDzN2
-	7OfyWKqDCeLFbOuffTXaVTzgXTHq4uEn4RY/ENiC+c4goTy4SEIsDi0wU7zimgrV
-	AVGjI4Hqd0r22v2dbRRvXfcTNTjCzWle0d+nTLcCQAWtMKl7BwizWGa08S01njQK
-	H7bHUL5CjwFzYDXh056AdrGuDujyiNnTO8uHlXYZVJnFwHon0MI3rXgRxz6dtUQ5
-	izhs9INGKh8NpCMAgVBtHQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796476654; x=
-	1796563054; bh=Jwa1poKcGtCyrtCXdt2dTlOFfQnXYIYTzLDJ8OCHbW4=; b=x
-	fOH3e0kNPogJWAIKOmA+/z6a4S5tAV3B4dfwJ53GBwMilFc44BZhi8wfEbNi4O4Z
-	j5iTE8a6K6o3UL7vZyr7RwvDBxNxBUnqwvUynJBiX5SX1pEyd13mjEk0piIEjScG
-	dTPQFGixv8lntYp9glOchRgRs7rAUXEELT4aMyex7Z2GZQnNuv6Kpbz+fOFszPwT
-	DEfBchqMbBC6ZfR6XrELJAhq0Pzx1B6LuyxHiIL5A+66kjO5ES2ssB5t+Y9umI5+
-	EpwWvcSFaFDyQ81on5bNno02jbwo+XOX35X2i1L3OT8U0SHssnylqX1vA8xXiFP+
-	2zN0xAP8Xd8SyY0whr4yg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796476654; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=; rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:lDblcvatYW6fHfeM02DgK7+Y4pA4+aMMcOu4CM466yiDwxL
-	EEa/aYRwo/UHfEC8VPrHTcEctRARNOYBvUEHWrfFPDsEUxQHfXg9wfls6vR/ckSd
-	GAN7xlvey9cSD6ge9YYr02LKCFrKladF8zCPRNosFsSieJ/uQqFgbfAv0Wcb2hCS
-	xHMXP9aSAdVVP36xBQb7/fvXdaTJNt7ERGZDHQerR4bzULJ2fBuAYjC+SomPlDZX
-	AbKeoAzeHi1ByUR7RM0UYNS+fIDUPTchSp2QM1LbzOwOJZAPypnCGP5Zt6J3xYbR
-	59MMqee2SkhQfmx1+nHU/Uth1NC9F9lRK40psEw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:L7OBGrOUVXfKhENSdn2+hSuBwWOx69MAulUKH8uoLW0=:SDTLpKWzkkBIoX0jM8+89mozLTqWxNLkDREhIkKaIXc=;
-X-ME-Sender: <xms:7Q4UaxT9-IffCL29iVXLfJjef5E1M7mQmpnSetTrGptaxJkQbmE5BQ>
-    <xme:7Q4Ua4Rpo27HvookfLR92B6ewQtcrbLpuBvZoVS8EZSZZdW5Ka-x3GCCsxIDrHALe
-    lZ7qF_S-1bcD5GKqeoZbwDQlBZ44cw5F3LvonG8HaR_JHLeQxR3_GY>
-X-ME-Received: <xmr:7Q4Uay6bhbTPvVaMrJ36wuSz-2jpFbeWjkJfXngqvjFjgQmyUiBCyNtp7GWcw-Fn7uYhPnybaXvXllDUtjqJ4Ez021LaD3LZ5iTTfg>
-X-ME-Proxy-Cause: dmFkZTEkpyEguLH2Wbna0yF3qqO1TOyBGCdvGjEm5S/2yx2BPCWTBrjmFNv2ZoG+ML2IO7
-    7TpFDAP9c+xpsMBOND5NM4kuzoqsUtjxObTaZ8OXCRNLOcB/dmX0FMV6NURuHWUCiDSrE4
-    8JMpmQIV9ZlfLf3bs8j3KDoR5bpNNhg249P9WXC8H1fwhKASheLK+NFmhnVQ31FAQekdAg
-    4QzKDXtMAsZpTpvm2m3qCpL9FNRCfM2UWdkQCjYmO+3tv11m7nm69sGkmBoHpmkUvsRkzz
-    iGYYF1me9Fsn1+BtanJgKC7uSuV47PQN8eOlAZnUIavrECURwGaajJeN6bzIXdT29gG6Sm
-    ttE2z0kKBw1/IynCh54uIFiwOLvZJaeo2/xptxPpoTiVMgbASZb12NejP9s23EqKS1j73b
-    4pf4/4Jbzlx1cobWRdsZUHECOxNLSEn7Idz+KCF3HVqGrrIwLTnn8dLIrfGbQf/13KNoJz
-    +ftQWESZPrifkoUcWllkCwolxeE/LZiW+2kOhh7W4Ybkm+nIR+aXKRXUXkdatsGKsrtN5L
-    T4dd6LhWaNPv5qkOivY6J8kKP4C0gBRqajuojficvIM9yZYr2OI+QWPzaJ9z71Kf3xLiu4
-    /OnkBvTvWTBR3QIO0oOZZllfjZKAKNcJF4UrJWGJeuzR7OvZ66274+RpdPVQ
-X-ME-Proxy: <xmx:7Q4Ua2ROJ3fnCxNx9A_kMuP0j0-PTl2WMY35IzJlcbFsqjp_PFfyqw>
-    <xmx:7Q4Ua9C5M6TzueuCdNVnIjVBLW7TkWeEA_Wzvm_g_K_Y56hTdA9EuA>
-    <xmx:7Q4Ua5K4VlxTqghQu39Aqcsv1B3Whxr5IkTdftuTPYJ4iTha5ZN9RA>
-    <xmx:7Q4Ua_9TkMzTqd5s8PlLl7trXghKydaTQgotH7PppFYfzgReYMa2mA>
-    <xmx:7g4Ua2ND2kNbjWWehN3nZrNggvYMO6vcgRSlhObNDZZHn9Psq41h3r3D>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 5 Dec 2026 08:17:32 -0500 (EST)
-From: Janne Grunau <j@jannau.net>
-Date: Sat, 05 Dec 2026 14:17:06 +0100
-Subject: [PATCH v4 1/5] rust: drm: gem: shmem: Do not use
- drm_gem_shmem_dumb_create()
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5CJOiuj
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e060f22dc2so48154b3a.0
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 05:25:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796477134; x=1797081934; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6z61zASaNaHGf1YkHKEsgPbSy4wkBNIsS8PKI4iXfKQ=;
+        b=W5CJOiujtK81xLnutm4j5ETcPQWDPZTxWLOJKv4/BWG9C5GWA3BX5FAWpi2gn+APvh
+         jm0td31C76tWxRPX1r821nA49+h/h4zlXi/Uhe9w2cDOv3dRLsOuj4tH4w3NH03qzcJ/
+         d4VJ/M8coobrHPfVGbStKvZ8tVG2qbts/mPoVTUfk+0uQLbLqlUT+tqV42fzD/86hFXV
+         cetgcKbxMosQVucE82SJskzxicssaY8Bpl2YHuoDmATVjwQIOsQpPyDU4xP4nTcHFUcr
+         uGiTfrKvSgcsznAOyPvZF5yCUQcp0oz77OaJsJEk1d9jT+r+SkwIAIAs7WxnbcgRhpPv
+         JAHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796477134; x=1797081934;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6z61zASaNaHGf1YkHKEsgPbSy4wkBNIsS8PKI4iXfKQ=;
+        b=e7nHr/NXwNCxQTnH/rGJBaRfAyp6iaPQFozvwDMYQT0zrDF0yYv2dOrsMLlbhDjJrA
+         wygln6nPDu0UYKk30YUVcbLDugnLBJZ7CVVSHrHSVtck1gj5cCzvw5aBGOgvUtRqZKqK
+         pa+m4Iq1wg7oleDSWN8L0ryxi9untA8x6LICI+Bjl0n2mK/YBWjDjzgJmAMMZjZGFYCJ
+         A8Y64yaRZPWPgAOFBjV5MGHAZx4I/RFSKK7eBGBE9/MbwygNpDrlhcEAO0xTMUO0ycFG
+         peRZD7+rP4KrMYABbnGZ6hdwXS773vAixtRc2vxdlodhNti189Nv3KmRxfYjhYk3WtLl
+         VSOA==
+X-Forwarded-Encrypted: i=1; AL+hErH4MaCKg5JMtVcum0BOKBjVPufwm9FqA+mA9HMdQTYQ3YEsISR+JQdqjejtnbY5ffoLFE4+YcU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHhvIYX26de2AG6o4gc0oHBeZPy3T7YKiIDn/TinPIksc62sGP8
+	SJKpiHOWUrcZdhHpUio9O9T30BvFrRpE3Shu1ffdmb2eFMDZyZbOobbt
+X-Gm-Gg: AZFdTZeP2dZoGRcBRItAETVUFpY3ghzyPG/3FWRSUJUHHG4rpfxVECvZYRkOE6zqEHa
+	sGLqg/I6Dh8vqa75UeQiWqwQ2mXm+AEQE6jHbrVSpBLMy895UDuxU4PkP1e79EwEigcCTAnobv/
+	Tm8cMJVX9GrbRavpKDPk0bAeM9gKIeMalgNcgdzwEA1tGYkJeufAND6f9Rl5EFdfarVitTxZrW+
+	pLKWSD7/fvbEuyI8O1QlJX1hoWTGDM7hD0o00UAsb7QTrQTPm1L3vA4lpFkF/1ysrgkn2hVuzAV
+	4joFkne5aFFgvvlS7QADF3PXi2Xb+VElEn2x+X8c7PkIVAK0WcGu5LOoKdbCLxnZls4tiKgM8y1
+	MhYf8Virs0lseZiUWk2vSSy8NXYS8y5rSLvZvcXEMCCqJkqzP/rJgZXb1PvNjIPY0/uZY70m0+l
+	BGI6R/z/9R8ZInlkOXOShLy8tJjcfyHLmcibVNBzmE6IXN7jFvpBBdH3QYyr9tYHB8oFWYZjdKI
+	zgDpRD01pSQyyNfFekGIuOl0/p6ILAWkWOBVOWQ/XpTpeXXEGsZvjfduazmZGcfj4SMhbdMB+C9
+	G7vyFAkrXEOCdiacX4gqTYkUoX1Fipv3MLjPj7w2qF+3
+X-Received: by 2002:a17:90b:3806:b0:3ad:3e8:12 with SMTP id 98e67ed59e1d1-3b5e064ab74mr3887200a91.48.1796477133652;
+        Sat, 05 Dec 2026 05:25:33 -0800 (PST)
+Received: from ustb520lab-MS-7E07.. ([123.124.147.27])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddb881bfsm8685034a91.1.2026.12.05.05.25.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 05:25:33 -0800 (PST)
+From: Jiaming Zhang <r772577952@gmail.com>
+To: Carlos Maiolino <cem@kernel.org>,
+	linux-xfs@vger.kernel.org
+Cc: "Darrick J. Wong" <djwong@kernel.org>,
+	Dave Chinner <dchinner@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	Jiaming Zhang <r772577952@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v1] xfs: stop buftarg shrinkers before draining buffers on teardown
+Date: Sat,  5 Dec 2026 21:25:24 +0800
+Message-ID: <20261205132524.3510711-1-r772577952@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -119,80 +98,126 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-rust-drm-gem-shmem-imported-sgt-v4-1-f6ccbdafbb76@jannau.net>
-References: <20261205-rust-drm-gem-shmem-imported-sgt-v4-0-f6ccbdafbb76@jannau.net>
-In-Reply-To: <20261205-rust-drm-gem-shmem-imported-sgt-v4-0-f6ccbdafbb76@jannau.net>
-To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Sami Tolvanen <samitolvanen@google.com>, Lyude Paul <lyude@redhat.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>
-Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, nova-gpu@lists.linux.dev, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- Janne Grunau <j@jannau.net>, stable@vger.kernel.org, 
- Deborah Brouwer <deborah.brouwer@collabora.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1666; i=j@jannau.net;
- s=yk2025; h=from:subject:message-id;
- bh=SDTLpKWzkkBIoX0jM8+89mozLTqWxNLkDREhIkKaIXc=;
- b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmwRvgf9UTYKiv4aYgn39/+f12LKfzCGOXdHTOSOr/N0F
- MMzLtt2lLIwiHExyIopsiRpv+xgWF2jGFP7IAxmDisTyBAGLk4BmEj6U0aGp5aX2Zx+L9u1ur9o
- x8yoykOzVTbM4PW2mbZE+Ud6OOeLgwz/zPtYfzVkf7/T/7aT+cx3s31B34teZJ0w/XyB+W/L4UV
- JHAA=
-X-Developer-Key: i=j@jannau.net; a=openpgp;
- fpr=8B336A6BE4E5695E89B8532B81E806F586338419
+Content-Transfer-Encoding: 8bit
 
-The existing gem::shmem using Rust GPU drivers (Ashi and Tyr) are render
-only devices which should not set the dumb_create callback. When a
-driver with KMS functionality is added it probably will not be able to use
-drm_gem_shmem_dumb_create().
-The Rust gem::shmem::Object<T> wrapper should be allocated and destroyed
-from Rust code. DRM drivers have a `gem_create_object` callback which
-could be used to allocate objects from Rust. The C code will "destroy"
-objects with `kfree(object)` on error paths which is unsound if the Rust
-object's DriverObject contains fields with a non-trivial `Drop`
-implementation.
+In XFS, every cached metadata buffer holds a reference (b_pag) to its
+allocation group until xfs_buf_destroy() frees the buffer.  During
+unmount and failed-mount cleanup, XFS drains the buffer LRU list via
+xfs_buftarg_drain() before freeing per-AG objects, assuming all cached
+buffers are gone once bt_lru is empty:
 
-Suggested-by: Alice Ryhl <aliceryhl@google.com>
-Fixes: 80df573af9ef ("rust: drm: gem: shmem: Add DRM shmem helper abstraction")
+	/* loop until there is nothing left on the lru list. */
+	while (list_lru_count(&btp->bt_lru)) {
+		list_lru_walk(&btp->bt_lru, xfs_buftarg_drain_rele,
+			      &dispose, LONG_MAX);
+
+Since commit 430cbeb86fdc ("xfs: add a lru to the XFS buffer cache"),
+each buffer target also registers a slab shrinker that stays active
+until xfs_mount_free() runs after xfs_unmountfs().  When reclaiming
+buffers, xfs_buftarg_shrink_scan() moves them from bt_lru to a local
+dispose list before calling xfs_buf_destroy() outside the LRU lock.
+
+If a shrinker scan moves buffers onto dispose, xfs_buftarg_drain() sees
+an empty bt_lru and returns while those buffers are still alive.  Then
+xfs_free_perag_range() logs a false corruption error for the non-zero
+refcount and frees the per-AG object via RCU.  If RCU finishes before
+xfs_buf_destroy() runs, xfs_group_put() writes to freed slab memory.
+
+This corrupts slab memory and triggers a KASAN slab-use-after-free
+report when unmount or a failed mount races with slab reclaim under
+memory pressure or /proc/sys/vm/drop_caches.
+
+Stop and wait on bt_shrinker via a new xfs_buftarg_stop_shrinker()
+helper before xfs_buftarg_drain() in xfs_unmountfs() and mount error
+cleanup, rather than inside xfs_buftarg_drain() which also runs on live
+mounts.  Keep the call in xfs_destroy_buftarg() (a no-op once NULL) to
+cover in-memory targets and early mount failures.
+
+Fixes: 430cbeb86fdc ("xfs: add a lru to the XFS buffer cache")
+Closes: https://lore.kernel.org/lkml/CANypQFY-+TvJ3Q47ExEwwAP1m9JJn5FFVmkA4-_M02oZRw6Xaw@mail.gmail.com/
 Cc: stable@vger.kernel.org
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-Tested-by: Deborah Brouwer <deborah.brouwer@collabora.com>
-Reviewed-by: Daniel Almeida <daniel.almeida@collabora.com>
-Signed-off-by: Janne Grunau <j@jannau.net>
+Assisted-by: Antigravity:Gemini
+Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
 ---
- rust/kernel/drm/gem/shmem.rs | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/xfs/xfs_buf.c   |  8 +++++++-
+ fs/xfs/xfs_buf.h   |  1 +
+ fs/xfs/xfs_mount.c | 12 ++++++++++++
+ 3 files changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
-index 2a07990ef366..901960d71673 100644
---- a/rust/kernel/drm/gem/shmem.rs
-+++ b/rust/kernel/drm/gem/shmem.rs
-@@ -389,7 +389,7 @@ impl<T: DriverObject> driver::AllocImpl for Object<T> {
-         prime_fd_to_handle: None,
-         gem_prime_import: None,
-         gem_prime_import_sg_table: Some(bindings::drm_gem_shmem_prime_import_sg_table),
--        dumb_create: Some(bindings::drm_gem_shmem_dumb_create),
-+        dumb_create: None,
-         dumb_map_offset: None,
-     };
+diff --git a/fs/xfs/xfs_buf.c b/fs/xfs/xfs_buf.c
+index 6c93b4f5629c..12ed5015197d 100644
+--- a/fs/xfs/xfs_buf.c
++++ b/fs/xfs/xfs_buf.c
+@@ -1633,11 +1633,17 @@ xfs_buftarg_shrink_count(
+ 	return list_lru_shrink_count(&btp->bt_lru, sc);
  }
+ 
++void xfs_buftarg_stop_shrinker(struct xfs_buftarg *btp)
++{
++	shrinker_free(btp->bt_shrinker);
++	btp->bt_shrinker = NULL;
++}
++
+ void
+ xfs_destroy_buftarg(
+ 	struct xfs_buftarg	*btp)
+ {
+-	shrinker_free(btp->bt_shrinker);
++	xfs_buftarg_stop_shrinker(btp);
+ 	ASSERT(percpu_counter_sum(&btp->bt_readahead_count) == 0);
+ 	percpu_counter_destroy(&btp->bt_readahead_count);
+ 	list_lru_destroy(&btp->bt_lru);
+diff --git a/fs/xfs/xfs_buf.h b/fs/xfs/xfs_buf.h
+index a4729253b56f..e509c1858b24 100644
+--- a/fs/xfs/xfs_buf.h
++++ b/fs/xfs/xfs_buf.h
+@@ -356,6 +356,7 @@ xfs_buf_update_cksum(struct xfs_buf *bp, unsigned long cksum_offset)
+ struct xfs_buftarg *xfs_alloc_buftarg(struct xfs_mount *mp,
+ 		struct file *bdev_file);
+ extern void xfs_free_buftarg(struct xfs_buftarg *);
++void xfs_buftarg_stop_shrinker(struct xfs_buftarg *btp);
+ extern void xfs_buftarg_wait(struct xfs_buftarg *);
+ extern void xfs_buftarg_drain(struct xfs_buftarg *);
+ int xfs_configure_buftarg(struct xfs_buftarg *btp, unsigned int sectorsize,
+diff --git a/fs/xfs/xfs_mount.c b/fs/xfs/xfs_mount.c
+index 60931cb00817..427ec42cd324 100644
+--- a/fs/xfs/xfs_mount.c
++++ b/fs/xfs/xfs_mount.c
+@@ -842,6 +842,16 @@ xfs_rtbtree_compute_maxlevels(
+ 				      mp->m_rtrefc_maxlevels);
+ }
+ 
++static void xfs_stop_buftarg_shrinkers(struct xfs_mount *mp)
++{
++	if (mp->m_logdev_targp && mp->m_logdev_targp != mp->m_ddev_targp)
++		xfs_buftarg_stop_shrinker(mp->m_logdev_targp);
++	if (mp->m_rtdev_targp && mp->m_rtdev_targp != mp->m_ddev_targp)
++		xfs_buftarg_stop_shrinker(mp->m_rtdev_targp);
++	if (mp->m_ddev_targp)
++		xfs_buftarg_stop_shrinker(mp->m_ddev_targp);
++}
++
+ /*
+  * This function does the following on an initial mount of a file system:
+  *	- reads the superblock from disk and init the mount struct
+@@ -1297,6 +1307,7 @@ xfs_mountfs(
+  out_inodegc_shrinker:
+ 	shrinker_free(mp->m_inodegc_shrinker);
+  out_fail_wait:
++	xfs_stop_buftarg_shrinkers(mp);
+ 	if (mp->m_logdev_targp && mp->m_logdev_targp != mp->m_ddev_targp)
+ 		xfs_buftarg_drain(mp->m_logdev_targp);
+ 	xfs_buftarg_drain(mp->m_ddev_targp);
+@@ -1379,6 +1390,7 @@ xfs_unmountfs(
+ 	 * the log and writing the unmount record.
+ 	 */
+ 	xfs_set_done_with_log_incompat(mp);
++	xfs_stop_buftarg_shrinkers(mp);
+ 	xfs_log_unmount(mp);
+ 	xfs_da_unmount(mp);
+ 	xfs_uuid_unmount(mp);
 
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.56.1
+2.43.0
 
