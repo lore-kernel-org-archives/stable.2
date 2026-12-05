@@ -1,96 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.87.244.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796499218;
-	b=QQgS5sPQLc+9Q0hav2U+jS3bD+XVhSdWXpYBXN5SMb+7ilZHh+feA4D0uQXBRGZ+fDnZ
-	 D585WqLnVK0nBIEFaVyW1oDtWf4xiGIztsrMmUoQiKr5czVLSVOUdrgHDnTX9rpEYRA8l
-	 fhg1Ttuf1C20n0GF7jIFBPvLlzsMpIEVCgysLKeW41Lu5TeUn2MPzQi3Tdy5CJ7ua613Z
-	 z54SJV+FCjDAGrvF7jpIuKOP7In7uc84s8hCLCua6nmHTarowud1cv2ftagtBC8M7l9ki
-	 54WkuGbRyrAteGKZBZSx522itdiVySDiS8MNAtqJkGYjpHp5PAPv3A3HFt6lTRANJJg==
+	t=1796500605;
+	b=V4ojMVFUtg0uCvUSQZyrzz0GMdxWUEnneb+FwSzbimW15w4dXB4BRdoyffteJfk0pR8P
+	 TN/XlPn2mA2oqIWM2Kx1zWDUhKmUQSCPtxwmilUXKNzO0wOxly3ZkolwJlU8Q3RK5g7KA
+	 I9dU5xw02vyGRbYdvGGtM10GO5Cq/5tFIPzw4BY2ejNzrQt7Z0l+W/u5FE6PeAblabu1p
+	 ZKCyk8bCDqIHDue8PJuapUA/5TdNJlTs3bME/OO9QVxGbMtY6eDmpTihEcSzYM/bKdMJx
+	 /2cF4xnIzbAQQcUAS+JYrsqz83CZgWmx3fNNqpPvsDNNp83UJgdibTDd3m+uLhd4j4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796499218;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lxPo49P1ArrViMR+OgPc9iF6pFe/T1jHnuRhCCtfUb8=;
-	b=gdybdXKgoay396uKSLix1wg1sYhpBm2XJ4tIEo6/vcVtzISGG1tX3UoZ6fI2iCzufeAo
-	 PPkLPjICxJpaKOdSPsvhl6lFbRjFKMi8Hkxt6JymKcpuTQhWgPsSG2PxZ79+x6LVLvWej
-	 2hlzZZ0R5nuqQMHAEW1H7alDavkuDbmXGCZvEPpF8eVrOpwCluAf8OjM/plNdj1/wX75L
-	 odBG/b6nZ9y6N0VqymCPQR/uqE9/w+yzmbutnPF3pO0XCaF1DZNSgn+2QXJQphgYiys7/
-	 jU6Sxm+xNzB3t4CYhI2tJN1uyGJSggAe22kpbAvCLteUvNwxnXhszfDWq1ueNTbWLkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796500605;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Z8n1F/ZlCDzXwRVJ/9mL8Jk/s0Idxg0N4gnCXO4/lI0=;
+	b=YTM72vIdJ//TztdEIebgNFAKUCHD3mdF5jjjcPUoAlunWALkEvGb7ZY+A7e8U+ngEgr6
+	 uf+z7/3j2TcVINoTVwf9NPol00DvlrxzO37NVUHTy2//Ci0poqOMnDNZITL30G5NJu1Rb
+	 mDg4r5+TOnbZLdWlu5it0GBLc1FLUaadUXbNcgt80vGUQjVlkMxTOE7C8z8DgZavUQbPO
+	 I3uRYL9IImeCXr/uVRYge+A96eOF7qwrScjJBTGn/ntygGm2J44b9Uf4THTi/2Ch9HGax
+	 fQwduk2wfo+83VATDxlROYXvxYsRutuNRaYN+40C5oJF3lGhpgIMEy3p2cU2jzrczRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U3CPrlLr;
-	arc=none smtp.remote-ip=209.85.208.177
-Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22343606A336
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 19:33:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22343606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U3CPrlLr
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b01c2f2aa1so1980521fa.3
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 11:33:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796499216; x=1797104016; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lxPo49P1ArrViMR+OgPc9iF6pFe/T1jHnuRhCCtfUb8=;
-        b=U3CPrlLr2fJJmVSSngRWfttv8nZlXxumsouY22tmqAvo2O5hm0xgSS73v7lUc3Rq15
-         1nZVlynD/R/S8vhxcZf1TX+qJzN1GrvcExobGWxwMVG9dApeMf5Wbr7EAIHl5jHUOu41
-         HPjd7LWvGq0AT7QWfKH/KXhRCeXyrihoKE50R699SPuuStsyxXy5g3/EQOhNsuz+hC40
-         J3mxde2EzdI/OTOXrfprsBjUtUlDZlbO++veoR1eCK1SOSgrMM4IEGm/f3DHvMoHs3Lx
-         DW6RYhiNoUee35cnwyfXvlwr4S+1I0YrdSaMS95cfLuG6ltq/zX/dHrQLg7yutr1pZ1j
-         VM1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796499216; x=1797104016;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lxPo49P1ArrViMR+OgPc9iF6pFe/T1jHnuRhCCtfUb8=;
-        b=c9gpNXjXdQKeD2BDkGLmBhaJy67iz4g0GtXwskKVcHK2zrIoS8qIPdZzaebLwxOiF7
-         Z5ioF9w0eNbmtzkGSj4rMFEpueFlxrWyrZYAJVdqgAGFT0PTIwEOb+fTUSFnoJfrr4d2
-         CwKWizMoObKflySxJKROCGqZTjXw9LO76txzSwbh9ja/0dDKx4Zc61StWURrE+BtLPmF
-         EINajxgz2xqHV51SL9R1QZ3QSpwm1SEDDk2Prodk7ZSZEodvWweHEuD1+Qie2MlEDkgB
-         +y0rPJQUbNTZSxOUu8idnLveLrXBcpRTz1nI8VQjTiGmMg71JjZ2F+VV3XCWNpzLpjgY
-         uYSg==
-X-Forwarded-Encrypted: i=1; AL+hErEnIZhk21Vif5D5zNmy1T4iv9NFtj7dyohOgO79PoXwAS8dCXTxCfQLdjMtDyr4NtjuowisH2o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0gwULgh6NmlX6uv/8Srr0q40Zo3ZmXrPqW/q9xvqCUkrHX/zx
-	gOjuggnFrVv6ZJBYpzn3j02i0P/WqzOk5CT4RZR3qNPWqel8nYedw5zA
-X-Gm-Gg: AZFdTZc9s6YeizECjF1PZ3hLwbekMcSzGhQ/ps7ZQp6oeWQZKrk7uJVSn7dkVAeV84R
-	ZLaa9IjNZd42KPPU/+hy6dVNFMKkkXz73DplTO3iBoHsa1x6kZH0/N2tj3TYPioOKODm0X7TGRO
-	VaqPpMjZzfOreQ9cv48gMBHAiMW4U8j0O0usEi3gwOja2hnhQT53i9dTEalvbX6u8qMd971whK+
-	hk5zcbaOx12t3rzxdmMh40DQ2Kjt2rhOhX1IEyBkUTg6sPk0hrcG6pI6ef1azSfuRndpmWXFQQn
-	Aut9NQJf/h+h0CxhkhnChBteomcHzeMD+AJa6J/Yoj3unqgCk+dlMw2NsZf0Y6Kp/8l3pdS0cSR
-	1dwPBoPgDm1MY9H3kmcvlx6d3tmBqIO3IWOvXiHcDWnNU/FUXolptpgTlQa19GhXc+hBwtOrlkQ
-	OlXGj9npf4gRAwvHTCSOtnjxkonHLf5NurbkhN8Tu3/KxHrvN9+yXvOND2dA/jD5uj2LdwXjp6R
-	ZBxiuBPR1sox01Bo1VGAMd/iuUmV6PrgpSsr6+YCo03f83gMHVwYXnohf4Wj3F1o1URMorHon/g
-	JadP4UjYscxQBrN/m9cQ6k9Qnq9uG5mmt5DjAUAWI1UdymNynKK3g6Kh2IjSNhBBXw==
-X-Received: by 2002:a05:651c:c006:20b0:3b0:bc6:da4 with SMTP id 38308e7fff4ca-3b00bc610dcmr7282141fa.27.1796499216268;
-        Sat, 05 Dec 2026 11:33:36 -0800 (PST)
-Received: from v-nix (static.209.21.27.37.clients.your-server.de. [37.27.21.209])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0035cd9cfsm19865031fa.0.2026.12.05.11.33.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 11:33:35 -0800 (PST)
-From: Lee Volkov <voilthuman@gmail.com>
-To: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Lee Volkov <voilthuman@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] ALSA: usb-audio: Reuse active sync endpoint format for implicit feedback
-Date: Sat,  5 Dec 2026 22:29:28 +0300
-Message-ID: <20261205192928.27775-3-voilthuman@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261205192928.27775-1-voilthuman@gmail.com>
-References: <20261205192928.27775-1-voilthuman@gmail.com>
+	dmarc=none header.from=arvanta.net;
+	spf=pass smtp.mailfrom=arvanta.net;
+	arc=none smtp.remote-ip=93.87.244.166
+Received: from fx.arvanta.net (93-87-244-166.static.isp.telekom.rs [93.87.244.166])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B0678606A32F;
+	Sat,  5 Dec 2026 19:56:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0678606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=arvanta.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arvanta.net
+Received: from air (m1pro.arvanta.net [10.5.1.11])
+	by fx.arvanta.net (Postfix) with SMTP id 60FC541E;
+	Sat, 05 Dec 2026 20:56:37 +0100 (CET)
+Date: Sat, 5 Dec 2026 20:56:37 +0100
+From: Milan =?utf-8?Q?P=2E_Stani=C4=87?= <mps@arvanta.net>
+To: Natanael Copa <ncopa@alpinelinux.org>
+Cc: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Viresh Kumar <viresh.kumar@linaro.org>, Nishanth Menon <nm@ti.com>,
+	Stephen Boyd <sboyd@kernel.org>, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Yixun Lan <dlan@kernel.org>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Shuwei Wu <shuwei.wu@mailbox.org>,
+	Aurelien Jarno <aurelien@aurel32.net>, spacemit@lists.linux.dev,
+	linux-riscv@lists.infradead.org, stable@vger.kernel.org
+Subject: Re: [PATCH] cpufreq: dt: Set the initial OPP to apply its voltage
+ constraints
+Message-ID: <20261205195637.GA35858@air>
+References: <20261111130430.10359-1-ncopa@alpinelinux.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,129 +53,110 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261111130430.10359-1-ncopa@alpinelinux.org>
 
-On devices where implicit feedback shares a capture endpoint with
-multiple altsettings (such as Solid State Logic SSL 12, where 16/12ch
-capture altsets support up to 96 kHz and 10ch Altset 3 supports up to
-192 kHz), opening capture on a non-first altsetting (e.g. Altset 3 at
-48 or 96 kHz) and then starting playback triggers a failure:
+Hi,
 
-snd_usb_find_implicit_fb_sync_format() scans subs->fmt_list from the
-first entry and picks Altset 1 because it also matches the rate and
-channel-agnostic check, ignoring that the shared sync endpoint is
-already open in Altset 3. snd_usb_endpoint_open() then rejects the
-mismatch in endpoint_compatible() and fails playback with -EINVAL
-("Incompatible EP setup for 0x81").
+[ sorry for late answer]
 
-Pass the caller's current subs->sync_endpoint (ref_ep) so we look up the
-live sync endpoint with snd_usb_get_endpoint() under chip->mutex and
-only reuse ep->cur_audiofmt when it is in use by another stream
-(ep != ref_ep || ep->opened > 1). This prevents a repeated hw_params()
-call without hw_free() from pinning the sync endpoint to the caller's
-own about-to-be-closed format.
+On Wed, 2026-11-11 at 14:04, Natanael Copa wrote:
+> The cpufreq core skips requests for the current frequency, so a policy
+> has no voltage constraint on its supply until its first frequency
+> change. Another policy sharing the supply can then lower the voltage
+> too far.
+> 
+> On the SpacemiT K1, both clusters share one supply and boot at 1.6 GHz.
+> When policy0 scales down, the supply drops to 0.95 V while policy4
+> still runs at 1.6 GHz, causing random crashes during boot.
+> 
+> Set the OPP for the current clock rate of all CPUs before registering
+> the driver.
 
-Fixes: 5d15f1eb4560 ("ALSA: usb-audio: Choose audioformat of a counter-part substream")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Volkov <voilthuman@gmail.com>
----
-Changes in v2:
-- Drop superfluous #include <linux/cleanup.h> (Takashi Iwai).
-- Pass subs->sync_endpoint as ref_ep from snd_usb_hw_params() and check
-  (ep != ref_ep || ep->opened > 1) before reusing ep->cur_audiofmt so a
-  repeated hw_params() call without hw_free() does not reuse the caller's
-  own about-to-be-closed sync format (Sashiko AI review).
+I tried to reproduce crash on banana pi F3 and spacemit musebook (K1 SoC
+both) with kernel 7.3 and 7.4-rc series without this patch but in all my
+tests clock works fine with different schedulers.
 
- sound/usb/implicit.c | 25 ++++++++++++++++++++++++-
- sound/usb/implicit.h |  6 +++++-
- sound/usb/pcm.c      |  1 +
- 3 files changed, 30 insertions(+), 2 deletions(-)
+I'm using mainline opensbi on these machines and not vendor (spacemit)
+one. Maybe because this all works fine in my tests.
 
-diff --git a/sound/usb/implicit.c b/sound/usb/implicit.c
-index bd4d569a8..755df2b1d 100644
---- a/sound/usb/implicit.c
-+++ b/sound/usb/implicit.c
-@@ -16,6 +16,7 @@
- #include "card.h"
- #include "helper.h"
- #include "pcm.h"
-+#include "endpoint.h"
- #include "implicit.h"
- 
- enum {
-@@ -459,10 +460,12 @@ snd_usb_find_implicit_fb_sync_format(struct snd_usb_audio *chip,
- 				     const struct audioformat *target,
- 				     const struct snd_pcm_hw_params *params,
- 				     int stream,
-+				     const struct snd_usb_endpoint *ref_ep,
- 				     bool *fixed_rate)
- {
- 	struct snd_usb_substream *subs;
--	const struct audioformat *fp, *sync_fmt = NULL;
-+	struct snd_usb_endpoint *ep;
-+	const struct audioformat *fp, *sync_fmt = NULL, *active_fmt = NULL;
- 	int score, high_score;
- 
- 	/* Use the original audioformat as fallback for the shared altset */
-@@ -475,6 +478,26 @@ snd_usb_find_implicit_fb_sync_format(struct snd_usb_audio *chip,
- 	if (!subs)
- 		goto end;
- 
-+	/*
-+	 * If the shared sync endpoint is already open by another stream in a
-+	 * compatible format, reuse that active audioformat instead of picking
-+	 * another altsetting and failing endpoint_compatible() later.
-+	 */
-+	scoped_guard(mutex, &chip->mutex) {
-+		ep = snd_usb_get_endpoint(chip, target->sync_ep);
-+		if (ep && ep->opened && ep->cur_audiofmt &&
-+		    (ep != ref_ep || ep->opened > 1) &&
-+		    match_endpoint_audioformats(subs, ep->cur_audiofmt,
-+						params_rate(params),
-+						params_channels(params),
-+						params_format(params)))
-+			active_fmt = ep->cur_audiofmt;
-+	}
-+	if (active_fmt) {
-+		sync_fmt = active_fmt;
-+		goto end;
-+	}
-+
- 	high_score = 0;
- 	list_for_each_entry(fp, &subs->fmt_list, list) {
- 		score = match_endpoint_audioformats(subs, fp,
-diff --git a/sound/usb/implicit.h b/sound/usb/implicit.h
-index 7f1577b6c..554f70a77 100644
---- a/sound/usb/implicit.h
-+++ b/sound/usb/implicit.h
-@@ -5,10 +5,14 @@
- int snd_usb_parse_implicit_fb_quirk(struct snd_usb_audio *chip,
- 				    struct audioformat *fmt,
- 				    struct usb_host_interface *alts);
-+struct snd_usb_endpoint;
-+
- const struct audioformat *
- snd_usb_find_implicit_fb_sync_format(struct snd_usb_audio *chip,
- 				     const struct audioformat *target,
- 				     const struct snd_pcm_hw_params *params,
--				     int stream, bool *fixed_rate);
-+				     int stream,
-+				     const struct snd_usb_endpoint *ref_ep,
-+				     bool *fixed_rate);
- 
- #endif /* __USBAUDIO_IMPLICIT_H */
-diff --git a/sound/usb/pcm.c b/sound/usb/pcm.c
-index 57a26492d..5f19cbf25 100644
---- a/sound/usb/pcm.c
-+++ b/sound/usb/pcm.c
-@@ -507,6 +507,7 @@ int snd_usb_hw_params(struct snd_usb_substream *subs,
- 		sync_fmt = snd_usb_find_implicit_fb_sync_format(chip, fmt,
- 								hw_params,
- 								!subs->direction,
-+								subs->sync_endpoint,
- 								&sync_fixed_rate);
- 		if (!sync_fmt) {
- 			usb_audio_dbg(chip,
 -- 
-2.55.0
+Kind regards
 
+> Fixes: 3b9c34556fc1 ("riscv: dts: spacemit: Add cpu scaling for K1 SoC")
+> Cc: stable@vger.kernel.org
+> Assisted-by: Claude:claude-opus-5-5
+> Assisted-by: Claude:claude-fable-5-2
+> Signed-off-by: Natanael Copa <ncopa@alpinelinux.org>
+> ---
+> Reproducer, booted with cpufreq.default_governor=performance:
+> 
+>   # echo 614400 > /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
+> 
+> buck1 drops to 950000 uV while policy4 is still at 1600000 kHz, which
+> crashed my board within seconds.
+> 
+> Tested on a Banana Pi BPI-F3 with v7.3.3 and v7.4-rc2. Without the
+> patch, v7.3.3 crashed on every boot with schedutil (three). With the
+> patch, the reproducer keeps buck1 at 1050000 uV, and five boots with
+> schedutil were clean on each kernel. Not tested on other SoCs.
+> 
+> Other OPP users that never set their current OPP have the same gap. If
+> you would rather fix this in the OPP core, I can rework it.
+> 
+> Found and fixed with the help of an AI assistant (Claude). I reviewed
+> and tested the result.
+> 
+>  drivers/cpufreq/cpufreq-dt.c | 26 ++++++++++++++++++++++++++
+>  1 file changed, 26 insertions(+)
+> 
+> diff --git a/drivers/cpufreq/cpufreq-dt.c b/drivers/cpufreq/cpufreq-dt.c
+> index eb15650f99bf..2646dda10aac 100644
+> --- a/drivers/cpufreq/cpufreq-dt.c
+> +++ b/drivers/cpufreq/cpufreq-dt.c
+> @@ -153,6 +153,30 @@ static struct cpufreq_driver dt_cpufreq_driver = {
+>  	.suspend = cpufreq_generic_suspend,
+>  };
+>  
+> +/*
+> + * Set the OPP for the current clock rate, so that its voltage constraints
+> + * apply before any policy can change frequency. Otherwise another policy
+> + * sharing the supply could lower the voltage below what this one needs.
+> + */
+> +static void dt_cpufreq_set_initial_opp(struct device *cpu_dev)
+> +{
+> +	struct clk *clk = clk_get(cpu_dev, NULL);
+> +	unsigned long rate;
+> +	int ret;
+> +
+> +	if (IS_ERR(clk))
+> +		return;
+> +
+> +	rate = clk_get_rate(clk);
+> +	clk_put(clk);
+> +	if (!rate)
+> +		return;
+> +
+> +	ret = dev_pm_opp_set_rate(cpu_dev, rate);
+> +	if (ret)
+> +		dev_warn(cpu_dev, "failed to set initial OPP: %d\n", ret);
+> +}
+> +
+>  static int dt_cpufreq_early_init(struct device *dev, int cpu)
+>  {
+>  	struct private_data *priv;
+> @@ -251,6 +275,8 @@ static int dt_cpufreq_early_init(struct device *dev, int cpu)
+>  		goto out;
+>  	}
+>  
+> +	dt_cpufreq_set_initial_opp(cpu_dev);
+> +
+>  	list_add(&priv->node, &priv_list);
+>  	return 0;
+>  
+> 
+> base-commit: 067c5c24cef23d913b67eaaf71ae67e7169a6620
+> -- 
+> 2.56.1
+> 
