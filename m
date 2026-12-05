@@ -1,80 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796479077;
-	b=u1ki/nP7dXV0KYxRmnj1GSnKO/YX0BvuKnpw/AJ13hAAQibpR3xvKeUU4hD+aiOfEMB4
-	 FHocE0jFWHjjKV2iQjgSuIE0qGA0ApEo9AVftuIVHMwzQ5DoHDq75x1XFu4cel9KiAxuQ
-	 bJ72z2ULI4+cmeKvhXIc6zEDouZ1ezZZTlkRfW1EowlI6oqh0ZJ/9patWqyUJwgR8PePy
-	 RZqsOCuhWXg93So+ewN10t2e8Iq7yVCJKZsZG+JW3K11exFqD6Rnk3G9B+0qHxb/GkxtS
-	 XBwiLZqq03AdPhX4ZqK8Z/V/XyNFobAg4Yg8jR/6+uTAAKnHOUd6F0VSBUPBySeYcSw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796479077;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:In-Reply-To:References:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=6g06CrrYb2LF/Xl5ueQRIeunMx2CSpx+VF39Ufzfkto=;
-	b=thrc3FC0hYYuPyOdaEbqIH0ZPvQvHFR07ua76Bur9nt1MWxDP3m1HoEhezsgs3vH8FDt
-	 FXMt9nZDoDQ80x06d67+q8YwiUwc6un8P1n+paD4d4MP2P5zdAWOihuHBgvS3Q9jTJ+i1
-	 v8FGetCPExjJWB91iqeaNX2huy3zEPe4y2jTw+BqFRox8zpGTFzJno3anfSZ4rOAVJeu6
-	 7CeaTdkY+/Mj/pyWOJHpgk2efh+xjqJC557Zd0z1+uK7BE5BwlZEAjrLR5CIrPALUirgt
-	 9TSsTdcz9qNTViI7RrZzLYfgebfd1Tx0rw8XPJsasccSYrzn3PFbLirENwEGXRRqiBw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwHcELCX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53685606A330;
-	Sat,  5 Dec 2026 13:57:57 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwHcELCX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796479076;
-	b=EQ/DXWgVqnFvgoRp3+pJljdjvWBKe1K1QHT3OMiAUBHhVPzQ5iLdiMKOGBn84lmgIfd7
-	 WMWbVR2czrAdmYZLooOPHCpXobQ9lPqN2U0Ry9Mw8W37ZzaoeK+QXjD22PKCbxfY1Od5W
-	 4M7UP6fpzrf9RcJ3N/6R2sA6Pg7BMjOdKdnP26Zt2aSkiyj8YSV0DW1N0oNMmFQeT9qlU
-	 Jr4Z94Amy1jMYUXVQVsgUP5+LYJAmAweERvKS+MSSC4BrqNNGmskQ7MaHfgevkHwCQFRu
-	 vZnjbabyenVkWQOnFwJRRAtgazYYS2Y85o4mH5zJvOoQiSHUYCopoSkCYjf3zl+OHFA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796479076;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:
-	 In-Reply-To:References:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=6g06CrrYb2LF/Xl5ueQRIeunMx2CSpx+VF39Ufzfkto=;
-	b=LAEO+Qf/PT5IzeSOpI3BREvJC4xKK/D0ykAy0tX1NU68vm7tEdh/17G2mAp+8qE4T2t1
-	 ItKxcHQRkLSir32NglgaQb6QcJYSGFKHf2L4ZKl9ZrgWfer10PRMI6VAskID/CVnsbzSS
-	 E+uxSUOp8I8XQsXlopYm+stTM1ZFyBmMTqooisojjyHJpNnMrWd+ob2rZZXCVYHxqdL/r
-	 p5IUJj+Fn/adz+oQg8Smg9eUA7P5qeceHcIGuKa/pSMC5vR1Fl1IO5UptHmVgHQOdkIDY
-	 qk9vDP1lHYwP1NZKlr0RpRzt2mcotLmt3Y879BuhUAdRsX4a/W5E2i2UoJGdHwRShRg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796479476;
+	b=kcqVcgQjz+60GB1soIJ/x51I4CG5uYtKrIL3hFpivlwHRVBQ9YhNvCCL8P13LTMbS9ef
+	 /VEIyZpXndoCmWr1I+MFMAmrRypz9OJNoTbuqaEdso7qUhT4txAD5jrjI4dr3BblOJPKA
+	 Qt3WMrDWs6svwq2Q0mL11vZq+zRP+Tpfy+dWzXbMxivI8qA65r2d5aEv054Q+sg3yIo4U
+	 26jnYEtP6jH+VcgKCpECiMN6J+esuOO76kSKMWt+IggtDcAC0iJn6iPFEJ8hTG3ubltYM
+	 bg2lftu4wH8QCkG30WAg0wCi8jUXaenh9cV26Mwc6w1+3j2nInBLl4GVevfFiVOIcAQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796479476;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=eNdAcfNRvcyZC7C9PwZ2bbdnsFCl/OTSkudfiFpjRBE=;
+	b=iBz5JwBp29W7sm76l5fESIT9C7Y2QBwuOY+yE6UzrKdVhrTZkOT6Qx8t0EqrOSaXT2vf
+	 xj5tQhYBMef5OFMsz/epKK3NPUmEevNnAcpS9QmLbQQxqMbx1TM8jof/QpU7YU8vGWiZh
+	 iMqcWAE7uShqFSNP1WpJCSQA0H62HQfj4mzhG1g75SZf1/SA5ydDlwAIWw+Q+wL+BtJWn
+	 BRw00r6f7ugWotbeyZdmLLvOHl+AnmqC1xY9Rwf54HINhSNr93QZo5YJx1wVRRmGuawnL
+	 EnC19cEd4KyLtSsrexbCY8tH6nSvK4HYY82VIoTt6bFdTjNjHoKPkLW3oIqtLNOeQ1w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jhL1GBWl;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5295B1F0092B;
-	Sat,  5 Dec 2026 13:57:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796479076;
-	bh=6g06CrrYb2LF/Xl5ueQRIeunMx2CSpx+VF39Ufzfkto=;
-	h=From:Date:Subject:In-Reply-To:References:To:Cc:Reply-To;
-	b=HwHcELCXi/tEuUKwVtsKXRbsi8kaXpGbhqXqDbS3uHUlE4YJua5VVLKoUmYMUDsT5
-	 OklcUBOfYUW0wSt5zBnilAuGbxofKHopuf5UfKaxzzRv9w19BE/GpQZuXZ+ap3CDtb
-	 RFpGGcbwUSYrteZvBiexTLcp0GI4cGVzc6o60/Wfkr6x7dKHT+QZlGfzf0Hv5j86vr
-	 pbeK9Y6WtTg0QixpdJKyCVPUeUDQoxDnthu+ggnCCUYIcPtAIidssEzdor2VOBS5zY
-	 ZANAvzrSNElpHZDQwrULNMYBaUO2XcFoitaqq6npQBmbimbz86oJtgJlf++gAGDyuG
-	 jFGsHQNbImPIA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D5AC55034B;
-	Sat,  5 Dec 2026 13:57:55 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Sat, 05 Dec 2026 13:55:20 +0000
-Subject: [PATCH 6.18.y] serial: core: fix NULL pointer dereference in
- serial_core_unregister_port()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B41A9606A330
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 14:04:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B41A9606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jhL1GBWl
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-387504e1934so2023203eec.1
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 06:04:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796479475; x=1797084275; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eNdAcfNRvcyZC7C9PwZ2bbdnsFCl/OTSkudfiFpjRBE=;
+        b=jhL1GBWlG6x/SHPKgIrOZ61ALY7QuUVxqsA6mdRyvxyDNabjMAPJI7Q/Ofj9Aj9K+U
+         OEZ/+k4CNSCP0J/zje1P72ke14r/EcBe6QBDj/w+TEImLyr1YlhqpFqZcuI5d7R61ng8
+         OpiXXUV2r5T3FM+kYUWLargjGbvpGJP+TqqvxqaPpP/ypqoZ6AAgJbDpGEJWTIoYEAzx
+         +yPzHkb6OUniw1ve5iZ4hrIva1X2lLDUPqpKPfptQR9pz1LhgJVsTkwa/QhL9eE8K4Uk
+         KNADRevWG2jAIpwXjLkUarQMmvi8P3nxCifUS1tHxJ2xTbAAMg3AC+qhJNnnqBm6TM5U
+         VRaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796479475; x=1797084275;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eNdAcfNRvcyZC7C9PwZ2bbdnsFCl/OTSkudfiFpjRBE=;
+        b=ONHUf9mvpulaHyShLDR4hiisoDzXDl1u1rld5TCweZrMnQNPTzjsPFuaSQx1xlDDLh
+         +ZS5Mkctsw9GXz9A2cbwvcW7M9pJTFQMssCCHxO2fFLU2KBhtHIlHm+MjfHFQePpMQoU
+         Lo/ClXGFso+nAZQdF7TiFvrLc4eQmivDIi0FFpPHkAdio65BONdikfvrFhHh7OnaBG8p
+         nn+N/U327srZyw28aP8NscpAKIlcp6Z2+QG3J5QK0xrPdUjh4Q70J6thbcGcKbU9ZC3X
+         q5zh5FWulwv5Q2zJ6oqqaVqnZsTyu34epWh7X6F4+Pv7buoIdKoFrBJZJzRDlqe/fShe
+         kc0A==
+X-Forwarded-Encrypted: i=1; AL+hErG4OZm0hSo6OczPLeNKgEJ4lUk2JQUd76qzfB8HExlxCuvYYLF5Yfor2AqUHg4Al7pokFukvKI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxyHU4GsVItgz0k53VdDvJ3Lass2Wq5my3ABvPjhlFHYvMu9Mp
+	y4J7txZqaUG3dRgrzYOblFfhAOH926lkmpSJxaIeijUWQzLKQDyEEDbNysyGgESlGAw=
+X-Gm-Gg: AZFdTZcCDHRg05KOIaDUeSWmHDmNdmngmAxwqsmBngh9ttCFl/EjZD5H2pNbYG0XnyW
+	inI2Ru3tf4m7YIEjzgbQmcppiC6jI86D3p5KAcCAMwhyLaPq7xfeYLxao54kUW6YJ9yZd/04fn8
+	7l9XsI3Tueb0qm6Nf/8aTuxceHQRMhTDYuesx9P7oNAAFXBHZzp97WhXW5kU5gH30raBWtbdcG4
+	lxav22IZCpwLXyQSTkRsPIUE0GERAQQbVcgiW6jc+UYBfgq2z/rZjbuKi4GuyDH6eTGcJ98j1gP
+	eniqy99X2jem5Pmyp8b+GK3UoVXLGa/Cp5xh5PKxYSKi4IoP+DkymF90BSAev5V6Y+/m6w8QZ+5
+	ETn9s4CJqy8toplHAq4OINAxXtq46R/z+05+FUfoizb7zIBPlaEYvkko2v1yYWGonfl1infu7Sh
+	wRf1hirnHgn2vDzAdmTSysTJ0RHgljdY3GB5f5D3NATF8Ndi266pzH34as55VnkNG1SMGPoP3Q0
+	+GdNCQmXnhH0rx3RjtnQWx70gS+Ey3vVsLUb8h0pghlQZXA/H0zLf1U2jh7grH6d4U9E3e/N2UC
+	UpZmsPo04cHo6hznFaDIkO3fH4zsZSC37WSrPqApOFwfnKOhum4tglJMGnRgdCmmugnQ+qZvfyM
+	sF832rNRz/1hbpkYdIPdfIHyryc8iMtXDeq/mxtlDJnhuewon
+X-Received: by 2002:a05:693c:62dc:b0:386:c960:278 with SMTP id 5a478bee46e88-38752154359mr5232182eec.17.1796479474686;
+        Sat, 05 Dec 2026 06:04:34 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm27548551eec.7.2026.12.05.06.04.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 06:04:34 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Cc: Mikhail Malyshev <mike.malyshev@gmail.com>, 
+ Felix Moessbauer <felix.moessbauer@siemens.com>, io-uring@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261205104926.1213768-1-hang.zhengyang1010@gmail.com>
+References: <20261205104926.1213768-1-hang.zhengyang1010@gmail.com>
+Subject: Re: [PATCH] io_uring/io-wq: don't change the io-wq CPU mask on CPU
+ hotplug
+Message-Id: <179647947389.12625.12311286934873329999.b4-ty@b4>
+Date: Sat, 05 Dec 2026 07:04:33 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,139 +102,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-serial-618-v1-1-ed1f370c3295@certik.com>
-X-B4-Tracking: v=1; b=H4sIAMcXFGsC/0WNzQ6CMBCEX4Xs2UVawoq+ivHQn1VqSCFdNBrCu
- 9vqweN8+WZmBeEUWOBUrZD4GSRMMQe1q8ANJt4Yg88ZdKNJ6abD4psRSfXIrT90RzItkYdcmBN
- fw+s7dgaqVV+/4fLj8rB3dktZKqY1wmiTiW4oSDj6ZZpGLHz/f4Bt+wDmfSr3oQAAAA==
-X-Change-ID: 20261205-serial-618-e3d7596a366d
-In-Reply-To: <2026100500-unmoral-shrunk-9a8e@gregkh>
-References: <2026100500-unmoral-shrunk-9a8e@gregkh>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Hugo Villeneuve <hvilleneuve@dimonoff.com>, 
- John Ogness <john.ogness@linutronix.de>, Lukas Wunner <lukas@wunner.de>, 
- Gerhard Engleder <eg@keba.com>, linux-serial@vger.kernel.org, 
- linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com, 
- Ruslan Valiyev <linuxoid@gmail.com>, 
- syzbot+9f57c1b2792029198fcf@syzkaller.appspotmail.com
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796478919; l=4002;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=nSM0U6zHApXfvWpqNs7KgWfXcBKW05PAM5iYMc274Fs=;
- b=EnsnIledAKxuJ+uk9HHwWqw04Ow/bx9p3Dvek4MRnzgnN5oHyvhLDhGTzsesxWTd8Mp8sq8Z9
- qJcFava2goKCETBxLKszINmUH0KzloQnBeZ1IjU6Z219KzWtboJfqEs
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+X-Mailer: b4 0.15.2
 
-From: Ruslan Valiyev <linuxoid@gmail.com>
 
-commit 499485a67fbacf4d9afbdb43522388c64f853428 upstream.
+On Sat, 05 Dec 2026 10:49:26 +0000, Hang Zhengyang wrote:
+> The io-wq CPU hotplug callbacks set a CPU in wq->cpu_mask when it comes
+> online and clear it when it goes offline, if the io-wq has a worker at
+> that time. Since commit 0659e44ce739 ("io_uring/io-wq: apply the current
+> cpuset to new workers"), that mask is the affinity registered with
+> IORING_REGISTER_IOWQ_AFF, or all possible CPUs. So CPU hotplug changes
+> the affinity:
+> 
+> [...]
 
-port->port_dev is NULL when no port device is installed: it is cleared
-on teardown, and never set if registration failed before
-serial_core_port_device_add().  serial_core_unregister_port() passes it
-straight to serial_core_get_ctrl_dev(), which dereferences it:
+Applied, thanks!
 
-  KASAN: null-ptr-deref in range [0x0000000000000040-0x0000000000000047]
-  RIP: serial_core_unregister_port
-  Call Trace:
-   serial8250_unregister_port
-   serial8250_remove
-   unbind_store
-
-Return early when there is no port device, and read port->port_dev
-under port_mutex.
-
-Also clear port->port_dev on the serial_core_register_port() error
-path, where the port device has already been removed.
-
-Fixes: 84a9582fd203 ("serial: core: Start managing serial controllers to enable runtime PM")
-Reported-by: syzbot+9f57c1b2792029198fcf@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9f57c1b2792029198fcf
-Cc: stable@kernel.org
-Assisted-by: Claude:claude-opus-5
-Assisted-by: Codex:gpt-5.6-sol
-Signed-off-by: Ruslan Valiyev <linuxoid@gmail.com>
-Link: https://syzkaller.appspot.com/bug?extid=9f57c1b2792029198fcf
-Link: https://lore.kernel.org/all/20260826073237.1377668-1-linuxoid@gmail.com/
-Reviewed-by: Tony Lindgren <tony.lindgren@linux.intel.com>
-Link: https://patch.msgid.link/20260826084654.1392851-1-linuxoid@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ adapted to 6.18.y: release the explicit port_mutex on early return ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-6.18.y takes port_mutex with mutex_lock() rather than guard(mutex),
-so the new early return unlocks it explicitly.
-
-Tested on v6.18.66:
-- x86_64 W=1 build of drivers/tty/serial/serial_core.o, base vs
-  patched, no new warnings
-- booted base and patched kernels under QEMU/KVM with a PCI 8250
-  port: unbind and rebind of the port and the tty_tstamp_update
-  selftest pass on both. The syzbot NULL port_dev path and the
-  registration failure path were not exercised at runtime.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
----
- drivers/tty/serial/serial_core.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
-index ae42a067f20d..8847ebdcca2c 100644
---- a/drivers/tty/serial/serial_core.c
-+++ b/drivers/tty/serial/serial_core.c
-@@ -3380,6 +3380,7 @@ int serial_core_register_port(struct uart_driver *drv, struct uart_port *port)
- 
- err_unregister_port_dev:
- 	serial_base_port_device_remove(port->port_dev);
-+	port->port_dev = NULL;
- 
- err_unregister_ctrl_dev:
- 	serial_base_ctrl_device_remove(new_ctrl_dev);
-@@ -3394,12 +3395,26 @@ int serial_core_register_port(struct uart_driver *drv, struct uart_port *port)
- void serial_core_unregister_port(struct uart_driver *drv, struct uart_port *port)
- {
- 	struct device *phys_dev = port->dev;
--	struct serial_port_device *port_dev = port->port_dev;
--	struct serial_ctrl_device *ctrl_dev = serial_core_get_ctrl_dev(port_dev);
-+	struct serial_port_device *port_dev;
-+	struct serial_ctrl_device *ctrl_dev;
- 	int ctrl_id = port->ctrl_id;
- 
- 	mutex_lock(&port_mutex);
- 
-+	/*
-+	 * A NULL port device means there is no registered port device to
-+	 * remove: serial_core_remove_one_port() clears port_dev on
-+	 * teardown, and it is never set if registration failed before
-+	 * serial_core_port_device_add().
-+	 */
-+	port_dev = port->port_dev;
-+	if (!port_dev) {
-+		mutex_unlock(&port_mutex);
-+		return;
-+	}
-+
-+	ctrl_dev = serial_core_get_ctrl_dev(port_dev);
-+
- 	port->flags |= UPF_DEAD;
- 
- 	serial_core_remove_one_port(drv, port);
-
----
-base-commit: 2c7bb1d0212c23234a9f85123eb7a36eecc76776
-change-id: 20261205-serial-618-e3d7596a366d
+[1/1] io_uring/io-wq: don't change the io-wq CPU mask on CPU hotplug
+      commit: 9eabb686b85ee4e59b988fa8a593e102e2cd2547
 
 Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
+-- 
+Jens Axboe
+
 
 
