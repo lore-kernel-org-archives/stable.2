@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796433077;
-	b=Lkme29kFwISSymBFTFsqzT8hRCIkWQEniZylTJBak/egjPNI8+Vgv4qTD8R8puicYPih
-	 PFf7BCSu17ifWA7PyWookYhtkmpU/Brp8mH/YbJ9GNMS8e8oHH2mi+C7E9roufrOH6BzH
-	 1pT/MNjnrjNEbDsFK4BlCp7m/fLBN/nRW4JurovvLPJl4nGwE53ACtVO0paHCPCPtl/AC
-	 XXUOHrVM0nG4usyfqRUZzBUqTRqFDoFECeTNUGuDiltP1Jb6L270ANWbCgFSc9i2St46L
-	 6DFtvVAdcny3uwlCbtJQwMeW7JG7wyDOXqndgqYTnTuukirTaBcI4GMGbIOA4dKyrlg==
+	t=1796433236;
+	b=tn4E97I9e6GPwy9+XW4V201y0/13lVsvmK3bnuvAuRhzJVdnuVP9aQJlrROr9Fj+BNvy
+	 VWdVAiXwyn7fsmGiKTHP/tZWSr+nmYV46YvmyhswS0NK0vs9yuNUJ1LUJTe5bygbg3qxJ
+	 iCukng1HAMnPZFF9zEB1mycBRczh7zBWXjuHKjtESFc2iDQIj7jp75kA4SdtU4dGzSE09
+	 T7BlyoksEdekchsbxU8wVaaMJPPWGmXUYtao2sIrPypfBVnDtG+y/vtJsHa+PTsq6xfqd
+	 r7/pE+XgpFawqaKVEGs6wZ3hkONmv1koP4FWv3i7LiiBnkJa9ShbSgajT9loOUl2ZYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433077;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=amNG0JOWn1o+naSUo0SirSLDqpbCOmi+2poCPmZuZRc=;
-	b=Kz6PW3Js3A8S32I8NcHhTY9xj4M4GHygu76hruORT4YDlMv2hFMZiyZ3iUIIaX5nBjvY
-	 w+bswqxePtQP7pafQait/lO4FV2495CP+K+ecu/b89+Oe6bIhtXHcJWtxEqkZWTxpEi+U
-	 BjONE8l/PMpJ2QdaaBkae2jSPxedHNJvrQZFCcCMCON7T3Gu0EUu1I0ibkSj61xN+qfig
-	 V7mv19hGwh47A9btr14sht9wytdadRfFUbfXiT9N98WQqcjI8NZTYIxWOnFnKZwOpNRCj
-	 458Og3pbzCjqgpFF4EPBsdeh+8jHXaqI3zShJm861ilOzqFzvOv5b15wNwt9Rq0dldg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433236;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:Reply-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=n//aIbxuR73bP8ChFElkGb/QWieobXYEpP6ei3PwUWI=;
+	b=sCJP6kEBD/FecFHsztwicdvQd5be/7edg7nBltFThjuB39dMgyfcR/3axHziaTfASLBN
+	 +fCvORMl+5V+pEvpdfMqqspFnQZSpUceFigLStIcVwFZR/QPuCeY69Yjktj379IWikrE6
+	 xxgY5v440FqJL+e+XgoCmGRd84hzjzlz4tiewasvDM0/sSvTjxQVMAUGc97tfqoBMkpts
+	 j/70S4nhwLi7o0LDNv+s4BPG2ApsndSW9WbK7WRUnWyUOEI3S8BHAnNC3C4/wJTOlOLtv
+	 zdrXyf/ghBBrFEATFKN+okML98Amyb86DXVB9LbUC45u2NG2isI441eRZfLbrBOO5qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XWxcn0l4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=m8m5bJ4G;
+	arc=none smtp.remote-ip=115.124.30.100
+Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B8A606A333;
-	Sat,  5 Dec 2026 01:11:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB08B606A322;
+	Sat,  5 Dec 2026 01:13:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB08B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XWxcn0l4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A24F1F00A06;
-	Sat,  5 Dec 2026 01:11:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796433076;
-	bh=amNG0JOWn1o+naSUo0SirSLDqpbCOmi+2poCPmZuZRc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XWxcn0l44PzQbbktWVXkigVr2FyKngkRQThgErjvzMu5ubAStIFD553nIgcYBInQu
-	 5ymc9t18Uj6KcCNDezfHG+us2oz8WGOdnODZ9wgCmNQZnF0hs+jiaDygEqrarTs0XL
-	 gJx8P/CIJw+d7qdnaTiSe7iiXsXz0xaleOsvZP8Ej0vjsWxnUGUZAwiiK8/LrrC7bu
-	 rBYFQmjkEc/Rjg13Ek67slcn1RYpCHiG0uJQliHQw+kmz3xD89OBV2X6+SuihldQFe
-	 ovSlTsKUApLQSjTECha8mAL/G8ky9LUEPQIXFvoQiefcS0FYhr0D1aY+A+AH4tJj/9
-	 kCvm6EWYarL7w==
-From: Yosry Ahmed <yosry@kernel.org>
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yosry Ahmed <yosry@kernel.org>,
-	stable@vger.kernel.org,
-	Ulfar Erlingsson <ulfar@google.com>
-Subject: [PATCH 1/3] KVM: nSVM: Update virtual LBR state/intercepts on KVM_SET_NESTED_STATE
-Date: Sat,  5 Dec 2026 01:11:05 +0000
-Message-ID: <20261205011107.2050815-2-yosry@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261205011107.2050815-1-yosry@kernel.org>
-References: <20261205011107.2050815-1-yosry@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=m8m5bJ4G
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796433227; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=n//aIbxuR73bP8ChFElkGb/QWieobXYEpP6ei3PwUWI=;
+	b=m8m5bJ4GXVIPFccZl61iJa9Cmvv1+TssevnR2l76NCaUXxDGF/t2cN7XimypwhXTNbOHMD9iFlTJ5uDB5icFqsGXLDNOrbytxWu8v3np6hR5+nXCJqCzUNdYH0G7K3aawUsllSM0pWsCOP59NNIKJY6eLfXUkQspFo6K/Kcm/5Y=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R301e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XGIMcHM_1796433225;
+Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XGIMcHM_1796433225 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sat, 05 Dec 2026 09:13:46 +0800
+Date: Sat, 5 Dec 2026 09:13:45 +0800
+From: Dust Li <dust.li@linux.alibaba.com>
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+	pabeni@redhat.com, alibuda@linux.alibaba.com, sidraya@linux.ibm.com
+Cc: hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org,
+	tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
+	netdev@vger.kernel.org, linux-s390@vger.kernel.org,
+	linux-rdma@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net v2] net/smc: unmap the sg table when a DMA map
+ coalesces entries
+Message-ID: <axNlSYZz7g_O8eo_@linux.alibaba.com>
+Reply-To: dust.li@linux.alibaba.com
+References: <20261204055639.228261-1-mjambigi@linux.ibm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,48 +65,24 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204055639.228261-1-mjambigi@linux.ibm.com>
 
-KVM calls svm_update_lbrv() to check if virtual LBR (i.e.
-SVM_MISC2_ENABLE_V_LBR) needs to be enabled in the VMCB and update the
-intercepts accordingly on nested transitions, and when
-MSR_IA32_DEBUGCTLMSR is updated.
+On 2026-12-04 06:56:39, Mahanta Jambigi wrote:
+>When a device coalesces the entries of a virtually contiguous buffer,
+>ib_dma_map_sg() maps fewer entries than requested. smcr_buf_map_link()
+>fails the link with -EAGAIN but only frees the sg table, leaving the DMA
+>mapping behind.
+>
+>Unmap the partial mapping in smc_ib_buf_map_sg() and return 0 or an
+>error, so the caller only has to free the table on failure.
+>
+>Fixes: b8d199451c99 ("net/smc: Allow virtually contiguous sndbufs or RMBs for SMC-R")
+>Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
 
-During live migration, if MSR_IA32_DEBUGCTLMSR is restored before nested
-state, and the vCPU is restored into guest mode, svm_update_lbrv() is
-not called again to recompute virtual LBR state after vmcb02 is updated
-(e.g. to account for L1 enabling/disabling virtual LBR).
+Reviewed-by: Dust Li <dust.li@linux.alibaba.com>
 
-Call svm_update_lbrv() after updating vmcb02 in the restore path to
-set up virtual LBR accordingly.
-
-Fixes: 8a4821412cf2 ("KVM: nSVM: Fix and simplify LBR virtualization handling with nested")
-Cc: stable@vger.kernel.org
-Reported-by: Ulfar Erlingsson <ulfar@google.com>
-Reported-by: Sean Christopherson <seanjc@google.com>
-Closes: https://lore.kernel.org/kvm/atpGGKVAL3bAnmnk@google.com/
-Signed-off-by: Yosry Ahmed <yosry@kernel.org>
----
- arch/x86/kvm/svm/nested.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-index 81d768ec82419..c5a572b58be07 100644
---- a/arch/x86/kvm/svm/nested.c
-+++ b/arch/x86/kvm/svm/nested.c
-@@ -2091,6 +2091,12 @@ static int svm_set_nested_state(struct kvm_vcpu *vcpu,
- 
- 	nested_vmcb02_prepare_control(svm);
- 
-+	/*
-+	 * Update virtual LBR state after setting up vmcb02's control area in
-+	 * case DEBUGCTLMSR was already restored.
-+	 */
-+	svm_update_lbrv(vcpu);
-+
- 	/*
- 	 * Any previously restored state (e.g. KVM_SET_SREGS) would mark fields
- 	 * dirty in vmcb01 instead of vmcb02, so mark all of vmcb02 dirty here.
--- 
-2.56.1.987.g2ec0ab4260-goog
+Best regards,
+Dust
 
