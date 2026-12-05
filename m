@@ -1,89 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796482376;
-	b=cgG2Bm8jBnJL3VFCSTNVF6TclblDlv+iJmAVO1uXjYbEqsLhs9anw29IJea1hjXxjjco
-	 ujqiSy38wNwysD8Bta8XIWRRehcJk3l/TkCSYu3d9ZikQAB+gSefEh9ZkvTEjAXnb6gnX
-	 DdajVHiq409skNbRaK8k43kNl+hyfzgOcfDGWG5728Oe20D8QOLvFz59OQ3/LTrY1ojJ+
-	 De1nw18f98NnpFgMYvbNGscOVeW6C0xFMyqdI+J464M+LjXXHIaEbS/gIbTAFGj8Qs+NN
-	 fII618aZpC6LfGL0P9bUpSjI19ioZlF/6icvOb4qAsBy+pJM94KjCMhdm7QfHmAgDWA==
+	t=1796482448;
+	b=UtreTzJBEwZMF9geHgija7lWls1/uvp1CYh7lD1IxFHrXOVg+mQD3ERbpC02KdiCs5mc
+	 GlBO1mawpdyZekctSnKcKVhnhIcHiCpDAWsQwnIUEtvVBnT67SXlfKrCnd3g6O1Q5Ub7o
+	 Xfr0BqYFuevWUdbKxQxQjoG4QrUxvPMxBlXWFqBP1MGedGdOkHEca2zNGnNzawEEa+Sdq
+	 x2ptrECCfdyct4TPBFw6ulTeb4/ssPaJs4MPVtP8HwBKUCwQnlWH8Vwds8YZBdm55u5pb
+	 SFwyxhG4/2/5payOSIHqVp2CQwF8npn6GYYXqQSisAMdUGBjX6K0FZUMCAqe6DlRWHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796482376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796482448;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=rezMs8Rwa2eGFnKC6aHjt0B4ewi9IUYb3y5/DrtYnhE=;
-	b=Q4tGHv19Z0UETgcQVgOfcJ1gVIAtvBxI6GBwL+mg3rFz/1rNcM5QTrh0GWKZM9dn0rBD
-	 XF5cEG80iJ9JtysPUta/RvGsWjRepiTSkuCsyEMAWD8RGeyVOZswtyqOq/ur81W3BpvZ0
-	 tieqQxCqKtxr2vLQ+oelGaOeeufF1pCKB1WiqnlANAAfARomOm74tU7sUTBnrPEFAubUs
-	 xnIG2k9kHNZtkh81//4tmW1pMb9rhMTQbJkbdhEiEFofRgYpC9N/7+OY0ZAWjMXCFEZEg
-	 Ff3OamCQsV6xhUeTark+1NhppOMYzJ7gUPfMivPmi9Gd2/c5he+hW55J4HlhvUhXYtw==
+	bh=WN1/Zn4jR6tVeiUcjnbbskzOB4jJs3UBikNvLonuaqw=;
+	b=HJG9YJZiVpjfQOoLjWX96NDAZn/F3q8GnfAtizNqe5Gyt7Z6cI8LAp+vzkQX4+fI6lZw
+	 GqxwKeP2ZQdtLcRrblvDR4Tvwmls7EhfiU1PxGbYpL2I6vvYfzmOAqzapX0uVrQgqdEmx
+	 yT4qqnLhKWxiu2J9XEya/G3WEaPy9df9FguaH/aAo+bwb1h81tUw1+FRQHxWMikyDpjdP
+	 J81XsvrquIMY8JZfpMYbT3HgZ/GE5n8e9haI9XzYrgh20xPhANIaVWDCLdZqBQxW0uFuE
+	 NczD0rPxEvGz9//dVwZW7/DSAkZv6zGKXHbvWQXIovneCahZ5b3ypArPdMloQzVsLVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cO5tx+6b;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m5uoFmDJ;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 937EB606A32F
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 14:52:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 937EB606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F81D606A322
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 14:54:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F81D606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cO5tx+6b
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f0464dd6b6so12884225ad.1
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 06:52:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m5uoFmDJ
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3874cf7625cso2379813eec.0
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 06:54:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796482376; x=1797087176; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796482447; x=1797087247; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rezMs8Rwa2eGFnKC6aHjt0B4ewi9IUYb3y5/DrtYnhE=;
-        b=cO5tx+6bYJzSXl0JYlssjYXkf1ddVMqAEqImTs1EPkuz1+xAZP4jWtOYG8e3qpBxig
-         It0WiuakqVnYiZ9sd5J6i9ALyt+9t0m53ArPJC/Fw7nQzffqSu42F1MffHU9r1XgrtVO
-         YplSh/aN84k2ZKVz4vNL0XuDD18hl4VR+emd2B0z8rgWwZ1QjYuo8i6bUphYvxl9nXOR
-         B0HtZHrVIgf3T+LBeQU7eFRKaHkiQ9fM5jgs17BOG8mNUv4BUefzzaiFUOwuHGyI6cOX
-         5/Lbw2Z8Z1b2g9nkkuu1neqXYvPiU6/Sd4pg1Fa/qqr6D0Sh+uTgw3CO2wtiLU240QVx
-         yXXg==
+        bh=WN1/Zn4jR6tVeiUcjnbbskzOB4jJs3UBikNvLonuaqw=;
+        b=m5uoFmDJ7NpMqSM15jVtzOUijMXv+w/pZny2zbSmI4Cb3XODCkighUNnTOeNOYHrjr
+         qK0SB8ohiT8NP/bOfOxTL/Lqs/x3u5004k1s/XPnep4debaPLufHq9jxZ60GfePju6gr
+         aehtIWnTmXHgXQyCE3yDbi0TC6PwCKdINdr7vQWmdU8NS+1B/SfruKta23FX3UOf7RDV
+         kdtsZj21Z90Htw8wbJvPW/ZtsiE+JgaslicbOgTwTZ+iJQy/AMk3LSaP39YDA5JRBews
+         UViyb5akIZzDAuCmflLgjbTRMpq62cHp9BmO6ETHaMtmZFq8a/KT4eK6MIt23v4K3LyG
+         Eyfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796482376; x=1797087176;
+        d=1e100.net; s=20260707; t=1796482447; x=1797087247;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rezMs8Rwa2eGFnKC6aHjt0B4ewi9IUYb3y5/DrtYnhE=;
-        b=ALYecPhADX+b4S+7rwT+7NxCHVr9PU6VfLlvxHov1dM744YUVJ49Dq71EUnJiILPjG
-         M/bH0RSLSCAoKj5UPRK+75qoDuevJkYQGYDNaiazVIyWFt9uHyO05qfjHdqVNvdq/kUR
-         PFkEDBWna+CulSHvPdps6ObmkcbtgXfTT+cHSPxV9lUQsZMVIoqJpTJ810oo7+eb5JWK
-         tOqR7FFrVsa8Mmlqp9+CVzkoM3EWb53O5W2JcjbBYKmX0H7QZ0HsoP+U7qCUr0Cp4C9A
-         1C/go9OuO1G4KTZpEVcFv19Coqy9LcY12RUn8q7JBss53a8+c6Y4IUHtVUfdvnLQd5p4
-         zxtw==
-X-Forwarded-Encrypted: i=1; AL+hErGe0aEpflXwjWLEU5cOFUxkmXWHQih+a0iMNSS+JvRMV7cDUwOa22zvGK70XpQ+lhC7OH0XBcA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH23O+DwlsgdPYB2UP4mcJboVoLcEPzbri3rGGWyvDxUprWPkdR
-	3pLyzVx3jtR6iCCNlUPVDY5rg2AoTtlGoJeDcbVv8bS5RVJHAHJwDKi+
-X-Gm-Gg: AZFdTZfauY4b6u1szfTnVt0j9kolfpRsYyk/6SxCQ2OApWZnwpgnDf/pPm4dn4BG7FN
-	I8HlrlxJOSJm+Wb5u0Wt7jczU89NDe/IOwxBSADvx5I1i0AB03PFMCg2NNJwA5lh8QsXdXUglyA
-	AZAReA75YJZfqW6EeRcKW4XOZbrwGR87n0FGKH6HQ2tA7xjyo+5QlSXM+mw8DVIG/KlZ5Bd2sn9
-	HsV2oFqK5RKIJMdAvbYQZckFDPq25V7QOoRJnMEHRav8pcVc5H36Y8tHiiAtQ/kS4ZxT9xycMqw
-	x9f3KbvUx4rsMdZfNUcm3qcz4kT6IFqBS0KrSNkNJc6+TduUk35e0p2mntBdUz1daJDa8HvnmHi
-	nHBqAfhHDY+KiVIAMWrYE0R2FhuoPn1Q7+zFHrU6CPYEnydp/syyvexFksYMoY7MxDTJuXvGbRm
-	kx12BducPD+Ez2Rq7+k0cI5KOTCBJszN0vEGo8cYjwtdcf+woU10/n72zLBzsAzn6iwvSi4zrNO
-	lzcPKPkUEU0IaRosKBFD7P8c8uB/x8iYm3hv3LWOnP7V9qCDXnBNJ61txukgPc3CjRzntp8Lxtm
-	7gXz4vcx7gU2yl/W4lA5wMKZG3yqe5OLaCLLMiMS8G8aRDm+dOSXlA==
-X-Received: by 2002:a17:902:f543:b0:2e5:4604:c375 with SMTP id d9443c01a7336-2f1ba1c9df0mr45826115ad.48.1796482375797;
-        Sat, 05 Dec 2026 06:52:55 -0800 (PST)
+        bh=WN1/Zn4jR6tVeiUcjnbbskzOB4jJs3UBikNvLonuaqw=;
+        b=conk/z9EF7z5mJYFjyKoib30S45D7DjuO1LVJ6ZdoR+GwXhOR7GySLS9ZXRBem54hs
+         lQg0WKQBJReci4NrDPB2RSwPajmH7WXDASrxFWNIjc+xL6/8F2XGecxhBasFRH06/hPh
+         TMlPoEkOY9J9szBTh6HbokOPZwJUcDUo4VQ2tYADYw4oVCjLALC0vLf0yZCAO6dbUnft
+         uSRPSRA5GQs0No5X9UqYqIbR13cL53bjd6A138KyAe5j7PL1lZyxhR+JxbPUpiC2SJBx
+         Tdd+iAuxLQ9467BmPa71uXxV4R8bHUOoTlgUew3Lhs9HG0t/1OyzOUiB7Mjg6l5emQtx
+         2+pg==
+X-Forwarded-Encrypted: i=1; AL+hErFI3POwjQ60evhzz7CfCq5iYUiFdXDbWWtc1o2QlAKrimieRA4qe+ZI2Rd5AlT/CqsGQXz1KUI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9LVIh6EWRnBBrdqJO+9olI0W7qgas3IadmuEP9TaTWt5f+SMbD
+	BzzC+ZsiO3oB6MBYheCksflfFZLFzOO8P+AovFsc6Zb0iHkhAp/m/5hsagE6g18LauI=
+X-Gm-Gg: AZFdTZcjYR7o/EaqbFhuHtS4P8OuW3W7c8f09PDcpwkGr5QBEyXuEXeAUYOzm280TTv
+	7MnikrEDKHsKStyHQqBVnvA62jOdyryIfoC0VDUSw5gOv31PbWehb5Y/N4hWIl7d8lVIhXmL5+U
+	iarvptXRymLnU4sEEXtZ2GihEG+3Cc/UVf0ESY0qBvrccGjEB5M/81TpJo+qPrZHdKBoyIGuYlN
+	gCj0ZoJR4HLKwLMWxvRfQM1U7qdX18zGxGQPQ9NEZJLNYFBbRsV+kJxt2OIHyxOlwBwI0Kor08b
+	PVxmxb0S/v+9M1bvEW3nhBNMVqzGHTvep93Dvx9PmhNT1sM+mUOHkaMoCraPdSoJP90S+AbcVjx
+	ApIvjY49yrZWzeM0ZEadYMrtEdL/lFN432gVtNDvt+0yHXb4PL3tDFuZxm/ASeK9jgb6KryjqUY
+	JlfZvkG13XH7NjIBQVS9IMmMLxTQGNsP3vTcrOqmLXH4hL42NXRhiD2TWCE0ZdCICZq9fX8xbvU
+	r8wnnwMEAuoOOH/prnIqT9MaTnKbDGp/odAdgXo0RMgNPd4U7NVPkLKwq5jovK1L/z6mYGmpOl5
+	3areyB5Wsc1dO0/nPv2s4aXfhamYphB7/sSdZyw9wY9+iVJINU+rtA==
+X-Received: by 2002:a05:7300:d0a1:b0:387:490c:a366 with SMTP id 5a478bee46e88-387521e4fedmr5455647eec.41.1796482447315;
+        Sat, 05 Dec 2026 06:54:07 -0800 (PST)
 Received: from dell (pdf8686c5.kngwnt01.ap.so-net.ne.jp. [223.134.134.197])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784d7b8sm27154375ad.10.2026.12.05.06.52.52
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm20256292eec.12.2026.12.05.06.54.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 06:52:55 -0800 (PST)
+        Sat, 05 Dec 2026 06:54:06 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Tatyana Nikolova <tatyana.e.nikolova@intel.com>
-Cc: linux-rdma@vger.kernel.org,
+To: Clemens Ladisch <clemens@ladisch.de>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] RDMA/irdma: clear push_wqe_mmap_entry on error in irdma_setup_push_mmap_entries()
-Date: Sat,  5 Dec 2026 22:52:47 +0800
-Message-ID: <20261205145247.1712139-1-0xbeac@gmail.com>
+Subject: [PATCH] ALSA: firewire-lib: clear protocol pointer in amdtp_stream_destroy()
+Date: Sat,  5 Dec 2026 22:53:51 +0800
+Message-ID: <20261205145351.1712358-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -96,57 +98,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In irdma_setup_push_mmap_entries(), iwqp->push_wqe_mmap_entry is stored
-upon the first irdma_user_mmap_entry_insert(). If the second
-irdma_user_mmap_entry_insert() for iwqp->push_db_mmap_entry fails,
-irdma_setup_push_mmap_entries() calls
-rdma_user_mmap_entry_remove(iwqp->push_wqe_mmap_entry) -- dropping the
-sole kref and freeing the entry -- and returns -ENOMEM without resetting
-iwqp->push_wqe_mmap_entry to NULL.
+amdtp_stream_destroy() guards against destroying an uninitialized or
+already-destroyed stream by checking if s->protocol is NULL, then frees
+s->protocol via kfree() without resetting s->protocol to NULL.
 
-Crucially, both irdma_modify_qp_roce() and irdma_modify_qp() ignore the
-error returned by irdma_setup_push_mmap_entries(). Consequently, either
-an immediate ib_respond_udata() failure or a later _irdma_destroy_qp()
-after an otherwise successful modify_qp calls
-irdma_remove_push_mmap_entries(iwqp) and passes the freed entry to
-rdma_user_mmap_entry_remove() a second time, triggering a use-after-free:
+All ALSA FireWire drivers using snd_*_stream_init_duplex() (bebob, dice,
+digi00x, fireface, fireworks, motu, oxfw, and tascam) register
+card->private_free (which invokes snd_*_stream_destroy_duplex() ->
+amdtp_stream_destroy()) before calling snd_*_stream_init_duplex(). When
+snd_*_stream_init_duplex() fails after initializing at least one stream
+(for example, when snd_efw_command_set_tx_mode() fails after tx_stream
+and rx_stream have been initialized in snd_efw_stream_init_duplex(), or
+on any mid-duplex stream or domain initialization error),
+snd_*_stream_init_duplex() calls amdtp_stream_destroy() internally and
+leaves s->protocol dangling. The driver's probe error path then calls
+snd_card_free(), invoking amdtp_stream_destroy() a second time on the
+already-freed pointer:
 
-  BUG: KASAN: slab-use-after-free in rdma_user_mmap_entry_remove
+  BUG: KASAN: double-free in amdtp_stream_destroy
   Call Trace:
-   rdma_user_mmap_entry_remove
-   _irdma_destroy_qp
-   irdma_destroy_qp
+   kfree
+   amdtp_stream_destroy
+   snd_efw_stream_destroy_duplex
+   release_card_device
+   snd_card_free
 
-Clear iwqp->push_wqe_mmap_entry to NULL after removing it in
-irdma_setup_push_mmap_entries() so subsequent cleanup via
-irdma_remove_push_mmap_entries() does not touch the freed entry.
+Clear s->protocol to NULL after kfree(s->protocol) in
+amdtp_stream_destroy() so a second call returns early at the NULL check,
+avoiding both the double kfree() and destroying s->mutex twice.
 
-Fixes: b48c24c2d710 ("RDMA/irdma: Implement device supported verb APIs")
+Fixes: 44c376b9596c ("ALSA: firewire-lib: suppress kernel warnings when releasing uninitialized stream data")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
-Compiled drivers/infiniband/hw/irdma/verbs.o with W=1 on x86_64
-(0 warnings, 0 errors) and verified on v7.4-rc5 in an x86_64 KASAN QEMU
-guest via irdma_modify_qp_roce() failing push_db_mmap_entry insertion
-followed by irdma_destroy_qp(): before this fix, KASAN reports a
-slab-use-after-free in rdma_user_mmap_entry_remove(); after this fix,
-10/10 iterations complete with iwqp->push_wqe_mmap_entry == NULL and 0
-KASAN, BUG, or WARNING diagnostics.
+Compiled sound/firewire/amdtp-stream.o with W=1 on x86_64 (0 warnings,
+0 errors) and verified on v7.4-rc5 in an x86_64 KASAN QEMU guest by
+triggering snd_efw_stream_init_duplex() failure followed by
+snd_card_free(): before this fix, KASAN reports a double-free in
+amdtp_stream_destroy(); after this fix, 10/10 iterations unwind cleanly
+with 0 KASAN, BUG, or WARNING diagnostics.
 
- drivers/infiniband/hw/irdma/verbs.c | 1 +
+ sound/firewire/amdtp-stream.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
-index 9cc1b65ee..a8ced7bd0 100644
---- a/drivers/infiniband/hw/irdma/verbs.c
-+++ b/drivers/infiniband/hw/irdma/verbs.c
-@@ -554,6 +554,7 @@ static int irdma_setup_push_mmap_entries(struct irdma_ucontext *ucontext,
- 					push_db_mmap_key);
- 	if (!iwqp->push_db_mmap_entry) {
- 		rdma_user_mmap_entry_remove(iwqp->push_wqe_mmap_entry);
-+		iwqp->push_wqe_mmap_entry = NULL;
- 		return -ENOMEM;
- 	}
+diff --git a/sound/firewire/amdtp-stream.c b/sound/firewire/amdtp-stream.c
+index 8e70da850..fd6d070cf 100644
+--- a/sound/firewire/amdtp-stream.c
++++ b/sound/firewire/amdtp-stream.c
+@@ -131,6 +131,7 @@ void amdtp_stream_destroy(struct amdtp_stream *s)
  
+ 	WARN_ON(amdtp_stream_running(s));
+ 	kfree(s->protocol);
++	s->protocol = NULL;
+ 	mutex_destroy(&s->mutex);
+ }
+ EXPORT_SYMBOL(amdtp_stream_destroy);
 -- 
 2.53.0
