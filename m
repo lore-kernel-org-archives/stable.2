@@ -1,65 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796533126;
-	b=NWBuzrYvLgUGw0ENekDCz4C1wIQwrmbZeCjouJuGCVHRRq8+mxC+r9RG9CmuVt0deORh
-	 xpy99mTBbWyi0HoprO7a/qWkjgHbufRZyG00s9ZyyOeKpcqoOj/BtB82H7/ziXsjDtKsd
-	 bnP1R1cZHvNSjD6bimuIHsz8YknlnODDz4ymsXC5NvYbSXt2kVAbAwAJ8ktW0mtj+5UkW
-	 cjXmSpd1Iv0exsm15/ruei2aLhow2DyWYZNo/9GHfwdTwzDi8YrlEC2lCUqwaJXEDflX2
-	 QDY7/Bqcxs6hMzGHmg0FG0/06tC3dLVpuWekJ3UfCe/9u9lq44hj6ti00oczUtKm1sg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796533126;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=Y8zeArnkAUZsrCRT45P1mGCu/rD+/eCU6ct7oGw3BqA=;
-	b=OMVdh/13KcNsIocjJsvQV/3k8YyLDWiuq3bXg+zJJRTfK1wQYShxANHMJKQwFKNmBdEv
-	 hYgVB1I9VaPnHLf2ua8jbIHeOThNlNQiYtzjkqVTh7NkEKWaLvDjqzI8x+r4RWoCEyG8m
-	 0K39IQnPYqvxG+8efeTxfczloecXcgLqWkGqtCMANuoiz2A0wUIzK1GqgCg/InHJjU6uT
-	 0Tz4t15MSAJdIdK+xNY6CTpiXMjjbVbnK/oFI4eKUMO1IXiKHvoxmIDXdkuhbMRA/R8oc
-	 6Lfy3W6KfwUm1q9QOhA3prVGFid07yz6PQtVwXHa0EpsydQxuT42IH0dp690T5HIoLg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="GyBKasN/";
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796533829;
+	b=QepUg5N0BKGikeATY/KpBS6yNthP2leyQUZ2QASyBUAyRKW1khEQafSUB4dMlJ+EM7ii
+	 uMB5jbbUgzGd1WOlm3vL5pHFu6R6MKZroVDmqpALj3cMZDCKM/ckvGVQlEoOIb/RhqvEg
+	 SyA0y/r1YUPzsT1aO9asZK0e0t3hIh4PUlMV0zsxiFaUHK5QaO8LTzYHyP1HI7tjG/fnb
+	 Sm2UnIHNGuFraaNKU/QXdETU24mLBz9xRT9/Pf2uZe1TDo5wr+z0SAPScM7VF0R0wzxTr
+	 r9smR+5VuNS5GZu8cUqaAzQmZbD+6o6GMqI5tJ1vCZ30jR7zGi6WoAczAovp7M2c1XA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796533829;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=EyNwRBrQvphFw7jEC3Lgip1XIf3oDcDUx/WU51zbBXg=;
+	b=OUvnuabnOUyQbDyPYP0j1S1g5T7VektnptM3jhSDfqFhjCs4VSVF5SPczOEPXIOyvdpE
+	 CpBS3A7/ESMuA+2Ufo6a2geJfI0nmq28/i5w9oiZQ/ZeClGxdrUZUmZ/MDewrD+UX6g/Y
+	 D2NjNJ7LbdsSgxt3cqO4oKqAWe3CWaaJoh9E2qEzHoJRhEjo/WDuM7IPCZ5tBLDVV2CD5
+	 57LN2aUq75kQJnBznTegIQ71+/wCeNpiKAMLrk/ar1O96kL12lmX7PFt/+WIG01rij6dr
+	 EXjZPCH6HSLcv0nqoBybPz4ewrQm9Zd9nnTkZP+WWBex4bZjhCcGIswaVbZcJR835Qg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAXZKsm7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15355606A31F;
+	Sun,  6 Dec 2026 05:10:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAXZKsm7
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796533828;
+	b=KZW0tHEpJDHZ2pCEXPzZLCN1a2ItuPQhbnWVpVivdYPzUaEdBaTz5wFfTmpZ4HfKfF8y
+	 caOL8HE/cVEvIcDB7Yi9ptPV4XeE+BqsYzUXwhBXoygSS1AVnwqqsf1R8ihl+D6fDqC3q
+	 umcnEZylRX8CI7a9QgP9aJrscZ8vCRHZeczUFBzzhMrhIcEiR8DHqzfZaibwO1Vepbwst
+	 1K/w8o4fD/Bg5ePDzAVqfDI/9cx0GRhfUAS81QHQyFU18puoEHZTCW9GEcY12dMKCJ5jg
+	 Jx7XO0JFKPKvtObfOF9ZQakdZA5MdjnykV62Pn62fa+VTU6wBroIuX0A3soQKfhUz+Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796533828;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=EyNwRBrQvphFw7jEC3Lgip1XIf3oDcDUx/WU51zbBXg=;
+	b=xHoMUfPBiLLyO/zRRHCpV7rdxxBJDwtU4onVobm1ui1qQlA+2dQ0uuhWI9b8xl2gQOeN
+	 yCZWh8Gzmexhoieff4NG3fdI08MZrpnSDgkrfFT+bobf25a6Ohp2/q4UXFclwoVD3/dw7
+	 5NQ39ScChFqCsonK3aHZf4HZlL4ArCOX+R/c6Sj+SazoR7qvLUW+fHl/uMWm0CUSD8KHC
+	 Ga3wrgfGNICGYSL5rra2F4/E0yHf+99ew5FpNCFZQgWEy/jwhd5BptDXG/y4P9DwdMXyv
+	 8DPNqfig/Azl3ep9IvK0gmGTndd8P7fmSeOoHUud9ffI+AAPAqpDBslNI9/bBDEUfMg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9193606A31F;
-	Sun,  6 Dec 2026 04:58:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9193606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GyBKasN/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Y8
-	zeArnkAUZsrCRT45P1mGCu/rD+/eCU6ct7oGw3BqA=; b=GyBKasN/eAyRtC9ebr
-	oPeDjOgIjwskYYkUNnOWDTUG8KXTBv9YBWxqwBnOpgSs8Kx1vUxmuPsdDipiGxUq
-	zN3XSMkJczDsWhK/nch7JY0anl7xGedcOzgMqi2Jx7wZSi8VnvEUmvYoE0ZprXvf
-	dMy6J/It6BUo8rzA573Krz9EM=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgBnvQ5U6xRrqa9WJg--.38909S2;
-	Sun, 06 Dec 2026 12:57:57 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-msm@vger.kernel.org,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH v2] drm/msm/dpu: avoid division by zero in plane bandwidth calc
-Date: Sun,  6 Dec 2026 12:57:55 +0800
-Message-ID: <20261206045756.18-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261206042720.42-1-shxzhaosr@163.com>
-References: <20261206042720.42-1-shxzhaosr@163.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 20D181F0092B;
+	Sun,  6 Dec 2026 05:10:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796533828;
+	bh=EyNwRBrQvphFw7jEC3Lgip1XIf3oDcDUx/WU51zbBXg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=lAXZKsm7y8q5TR9OQqCwsBcu1Wf/SlOl9ZgPZ2EdMCHbJ92SdfMR303+st305tMlb
+	 ZDfXSbjmVvsjhHCAxRY8KVKTLBg4WHU4XEMJJlhfHCUzv2HU4qtJB0pjEN6ViPkulc
+	 SdhXAvv3/qj/0xVf5FpMO32DDrP1fJqYD3WDDljgbKW3wJV1bLxSaGjoV6AeOGKoFe
+	 E6GJKmyIuJlG/wqfl0iiJkYEDUw0L9ft+GdOA6hwfbdt9btSpyfrgAXDVDbV4DQ/3t
+	 1aR8c78dmyOSb+NhkfJ+RoVa6H1X1G7xXcbqFrKPbfqAOLpM6A2qOJhrXf54f3FWUa
+	 1+LFiGUniZLcw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7448D505F7;
+	Sun,  6 Dec 2026 05:10:27 +0000 (UTC)
+From: Jakub Ludera via B4 Relay <devnull+jakub_ludera.tuta.io@kernel.org>
+Date: Sat, 05 Dec 2026 19:02:05 +0100
+Subject: [PATCH] drm/nouveau: fix NULL pointer dereference in
+ nouveau_abi16_ioctl_get_zcull_info
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,87 +83,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgBnvQ5U6xRrqa9WJg--.38909S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGF1UuFW8GFWDtF4UKFW5GFg_yoW5Aw1fpr
-	WxZFnxAw1DAayfAa48CF4Y9a1fua1I9FWDWrWqkr92ya4rt34rtF4YyFZIgFyjyrsFkw1U
-	ta4DAFn8CF4Yq3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zNsjbUUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7RbvLmsU61Zu3wAA3J
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-drm-misc-next-v1-1-c650fab79cf9@tuta.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBBA0avIrE1SjVq4ilhoOxiJkg4iEXdXL
+ N/i/wuEIpNAnV0Q6WDhJSQUeQZu7MJAyD4ZtNJVoZVBH2ecWRwGOjc01tveqtKUvoPUrJF6Pr9
+ f0/6W3U7ktncC9/0AniX2RXEAAAA=
+X-Change-ID: 20261205-drm-misc-next-5bdbfb0454da
+To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Mel Henning <mhenning@darkrefraction.com>
+Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Jakub Ludera <jakub_ludera@tuta.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796493743; l=1409;
+ i=jakub_ludera@tuta.io; s=20261205; h=from:subject:message-id;
+ bh=oEyV1chq+Lvx4mCrPalE+GjP4u/bq0bP27nUiJjFlfA=;
+ b=LJuamRgbxlyK/UwnqNYWrJ24pjC9jw4Dk9kunkldaQ8fvqWab3NRjZX1d/1OYNw8STzRsdiK7
+ 0DwBArx7SXgBr/FieLRVkJVYjnKTTiIGWy9e/B6PWAdJAecjE1+5HM3
+X-Developer-Key: i=jakub_ludera@tuta.io; a=ed25519;
+ pk=PUqucmFLe292OYjR65M4jI5TnRJKljObf0+4MHb+N7c=
+X-Endpoint-Received: by B4 Relay for jakub_ludera@tuta.io/20261205 with
+ auth_id=1760
+X-Original-From: Jakub Ludera <jakub_ludera@tuta.io>
+Reply-To: jakub_ludera@tuta.io
+Content-Transfer-Encoding: 7bit
 
-_dpu_plane_calc_bw() derives three vertical blanking intervals:
+From: Jakub Ludera <jakub_ludera@tuta.io>
 
-	vbp = mode->vtotal - mode->vsync_end;
-	vpw = mode->vsync_end - mode->vsync_start;
-	vfp = mode->vsync_start - mode->vdisplay;
+When the Graphics (GR) engine fails to initialize (for example, when
+the required signed firmware blobs are unavailable), nvxx_gr(drm)
+returns NULL. Calling DRM_IOCTL_NOUVEAU_GET_ZCULL_INFO from userspace
+then dereferences a NULL pointer when checking gr->has_zcull_info.
 
-and divides by one of them:
+Check that gr is non-NULL before dereferencing it so the ioctl cleanly
+returns -ENOTTY instead of triggering a kernel Oops.
 
-	hw_latency_lines = catalog->perf->min_prefill_lines;
-	plane_prefill_bw = plane_bw * hw_latency_lines;
-
-	if ((vbp+vpw) > hw_latency_lines)
-		do_div(plane_prefill_bw, (vbp+vpw));
-	else if ((vbp+vpw+vfp) < hw_latency_lines)
-		do_div(plane_prefill_bw, (vbp+vpw+vfp));
-	else
-		do_div(plane_prefill_bw, hw_latency_lines);
-
-Two divisors can be zero.
-
-First, drm_mode_validate_basic() only checks that vsync_start >= vdisplay,
-vsync_end >= vsync_start and vtotal >= vsync_end, so it accepts a mode
-where all four are equal.  vbp+vpw+vfp is then 0 and, as long as
-0 < min_prefill_lines, the second branch divides by zero.  Such a mode can
-be supplied through an atomic commit with a crafted mode blob, or through
-the legacy SETCRTC ioctl; dpu_crtc_mode_valid() only rejects modes that
-are too large.
-
-Second, sc8280xp_perf_data is the only catalog that leaves
-min_prefill_lines unset.  On that platform hw_latency_lines is 0, so the
-else branch divides by zero whenever vbp+vpw is 0 as well, and normal
-modes merely compute a prefill bandwidth of 0.
-
-Skip the zero-blanking case so it falls back to hw_latency_lines, and
-return plane_bw directly when min_prefill_lines is unset, since there is
-no prefill latency budget to scale against on such catalogs.
-
-Fixes: 0c3d3cc93811 ("drm/msm/dpu: consider vertical front porch in the prefill bw calculation")
+Fixes: 196b2b95fec4 ("drm/nouveau: Add DRM_IOCTL_NOUVEAU_GET_ZCULL_INFO")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+Signed-off-by: Jakub Ludera <jakub_ludera@tuta.io>
 ---
-v2:
- - Also handle min_prefill_lines == 0.  sc8280xp leaves it unset, so the
-   previous version still divided by zero in the else branch there, as
-   pointed out by Sashiko.  Return plane_bw early in that case instead of
-   scaling the prefill bandwidth against a zero budget.
+ drivers/gpu/drm/nouveau/nouveau_abi16.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+diff --git a/drivers/gpu/drm/nouveau/nouveau_abi16.c b/drivers/gpu/drm/nouveau/nouveau_abi16.c
+index edf867c1fdcb..2bd5fe874e3b 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_abi16.c
++++ b/drivers/gpu/drm/nouveau/nouveau_abi16.c
+@@ -340,7 +340,7 @@ nouveau_abi16_ioctl_get_zcull_info(ABI16_IOCTL_ARGS)
+ 	struct nvkm_gr *gr = nvxx_gr(drm);
+ 	struct drm_nouveau_get_zcull_info *out = data;
+ 
+-	if (gr->has_zcull_info) {
++	if (gr && gr->has_zcull_info) {
+ 		const struct nvkm_gr_zcull_info *i = &gr->zcull_info;
+ 
+ 		out->width_align_pixels = i->width_align_pixels;
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c
-index 1a471cd..eef8826 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c
-@@ -142,11 +142,17 @@ static u64 _dpu_plane_calc_bw(const struct dpu_mdss_cfg *catalog,
- 
- 	plane_bw = plane_bit_rate * scale_factor;
- 
-+	/* Some catalogs (e.g. sc8280xp) leave min_prefill_lines unset; there is
-+	 * then no prefill latency budget to scale against.
-+	 */
-+	if (!hw_latency_lines)
-+		return plane_bw;
-+
- 	plane_prefill_bw = plane_bw * hw_latency_lines;
- 
- 	if ((vbp+vpw) > hw_latency_lines)
- 		do_div(plane_prefill_bw, (vbp+vpw));
--	else if ((vbp+vpw+vfp) < hw_latency_lines)
-+	else if ((vbp+vpw+vfp) && (vbp+vpw+vfp) < hw_latency_lines)
- 		do_div(plane_prefill_bw, (vbp+vpw+vfp));
- 	else
- 		do_div(plane_prefill_bw, hw_latency_lines);
--- 
-2.53.0
+---
+base-commit: b5a1ab58fb6535064d79c26f3d53936e88769339
+change-id: 20261205-drm-misc-next-5bdbfb0454da
+
+Best regards,
+--  
+Jakub Ludera <jakub_ludera@tuta.io>
+
 
