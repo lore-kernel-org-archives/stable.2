@@ -1,106 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441244;
-	b=EhkERmTNdDy5sFZGzBbf9UKdGc3YUV5qSYVHSZY6IiFDzsSF8bbOUXkQ0+hb60diXLMe
-	 VNwUBt+7AozhQbakxBgxUYBvNUjhLKGuAH+y2jvT6+kCBa8CL2hSXv4fLoO6ZwdS02prZ
-	 Le6YECSSW9oDtaQKFH41SZQeEdkDwGoFgCCu8JU7TnhdE2B8/eimlJgKjJOTd+D8UvXNC
-	 fHviJeIItpbIFtMqfuqL9uDXG9lLd65JLdgGa9TOEZBS1WKab9UbXlZeuicUQBnaT7kVR
-	 UB2xXBZVUYSGIu+tXtOFZe/mI1QYv1IEPeIj5znHi3iy8rvTZtGv6RSrR8brjzXSafA==
+	t=1796442137;
+	b=i3aTb8ro7LD/1rJqtc5b9w3RNEaVixKSyVTLeLN6XUY+thcBNrdQR6P8cSbBFOeI/gT/
+	 Tp4L8Wy7iJ5fj3JiqrXhptAXK5e+XbD7ef28YdNXS/WpCYSvaLD4+wbG8UJxqcIjnaZG3
+	 /EXHU91Z5UF5ZcL0i7VHlWoN1O+wkGbVXY6avJXXN05p8Xb+x62EsaQXmknYk4KiQP+ze
+	 yrFfiTHvMI2hsVlbIg7mVhngjwr99H357zHpop5el3ZYjJQQOWwpZlz9qHyFFLXUN5vAu
+	 Vpbqyu1oA06ztQMxyV8F7VtJ7hWizBPo0WFNP6UHZXrt1A3tvpwhsFRy2I82xwCo0HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796442137;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+GYtAOK0Ss8P9Tji3SCuf8r7baFbOccdABwMHvgTe4Q=;
-	b=bkcmWsKvNCGxbUDpow94UjZljVpuMyYQYMZmjBEmq9UBHf16Jgkwo9sgn1H+YijJDwUs
-	 bWvdZn7DQEVyfUi5zFU2FG6QhcpJvb1V1Iya6yR66n5y/OGBvjj0qMVhRiAjW0yZgZZqw
-	 w7rCpFkD5o3CEV7BlhDjcVKY7Z5DPb9HK9D3kUalNBiunbNXCN1kcRtZWWR6C7dih6eTm
-	 5+g3gO6LTjnnyJbi7kCstca6IqezkRTCRWMY8845mFFPTBQ0x5webcBi7EYaMMpe034SV
-	 oaEqrv0f+VMuXQym20UUvw4uJaaS7bfx7t2sGH5nlXL4zT/4xUrh2ZmnN1VNMbffi0g==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=tVZ0Qgo0hkX+ka7h+msT9SdnF0YCZ2N6czq3Lvnylfs=;
+	b=fQ1xIndosDbkgizEk/QMcTLvOWJDctsnQHtwe+Ohen0PZE/Uv7COs7cypYveCfk+lyYK
+	 J5ST3pmy4YZoepgE8vPvSxSJ/TVBpN9vejUBAsD67TsWxA5ROrTiCMdFE6Qw/BhaP/Sy2
+	 fERGs71UlBt1BPB18X3irLx+WkLAo9Sn7/xhGZHSx9EQYeEi3uZfw2z1WhajJj5AaOECp
+	 EezkBVNklwKIRNXCsINk+tJ6rgzt+PJbjTXO11v3jNFoaw2RXLeHs63t2PhtvSHse2IzN
+	 DIebVh/uJNOyyq2rCvc5N2a7/eyE5aTkCozZO6lFY0kyWayA/E9XZ4yF9WqK/+bmiwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=V4WMv5yQ;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7pzNzmM;
+	arc=none smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26B0D606A6BC
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 03:27:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26B0D606A6BC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79D3606A32F
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 03:42:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C79D3606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=V4WMv5yQ
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f046b0adc0so11514175ad.1
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 19:27:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7pzNzmM
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4fb5d96b3so23991817b3.1
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 19:42:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796441243; x=1797046043; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+GYtAOK0Ss8P9Tji3SCuf8r7baFbOccdABwMHvgTe4Q=;
-        b=V4WMv5yQtEPwOpJaxGoaUluScfTTmY76KPkTF+NJs7fthFR6MYCXIsSxBzjbiTa51g
-         1pvwCbouZlWSVf8cMW8JoXo174DiY9wn2LBwAwwo7c0J013REre7JqNDyS0RZJNtSRrx
-         5ATQ5CS5dWvFsEEcrGIAcyGKo4zP87s81nHCX5e2Aet1OdXj/MMVVLaO7qcaQAxMVsfa
-         KTkEib7PnvZNggj3RBaXnD2Nde4eI3ZINyp5oAyIyeVCJ83k8w+RwExYzo1TkR7zshoU
-         iFgXF+CeR3+lRETuYAJ2ylJk4fPYILT1SdG6M8OLvnzJQEuRtLQFsP1GzYjtqCfrIden
-         LvSw==
+        d=gmail.com; s=20260707; t=1796442136; x=1797046936; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tVZ0Qgo0hkX+ka7h+msT9SdnF0YCZ2N6czq3Lvnylfs=;
+        b=B7pzNzmMUmhB7MhBQeMA+8H5v/NWFYcW1m3Qn8mDie1mswtIQt3noynUmYODrEZNDK
+         O2WvhkuEgNCEuwo/hwSTZ0NDIimEuRb+ZO88WCcJ6NxykraSEFPbaJ7qjgkzh4/6UTOw
+         r5oVRn/b+qvvexIMat3+oqlQAu9bw+ye6W7BdpEjy+/StsqQWUwe82MyFi5N5OQDZp1d
+         VFZmp+bH39iV+KlOhyRqyCw0Se6OSkd/MJZGYusE3eIx8Sg0oM9MWJCAT279L2mgnYsY
+         ojUPc0IPCtaZGLrM0Ii8H9FnrpiOG/7fwZjbpA4Uqws6lLLk2cmX1mbIKEwFcYA6USWj
+         elJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796441243; x=1797046043;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+GYtAOK0Ss8P9Tji3SCuf8r7baFbOccdABwMHvgTe4Q=;
-        b=s+EJpoWmfHPcZbFlUo1ppocTNXsGaBb4IEOlzUo73pFJlCdBC53v69kwa1zmIjflgm
-         mo2/o5gqmBTeKlXFwI7Z6+hFiKYXhgWhwSuiW/nQ9glm1oaNH4OU2pwg/0y7x2b/FXJ6
-         EKH2Y7YlUp7Ns51xMAbnhHxi4XNZnnwAHKR2VrPYRhYCAik4jhV1JLCT/Ui0VxFuJWSH
-         XGEIIVHR4wxdGDwilELhHglHCC4VkMNCIrFOYuCGqXVybMLiwrpej5VAUVxH/8GP58pm
-         T4s2Ks/BXAEmKidMZGKtvaRb9wMd7djgreM7Ery88Yjm8DX+eungE3TGKAq//8Y8H/NN
-         PZpg==
-X-Forwarded-Encrypted: i=1; AL+hErFjXRa9pP1zyHARo25JXl8pvXsSFHjElJynTiyyFhfrQnx25E2VI92kYGHWipWM9lO74uG6PQc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJiFe9jSQXlGdOgUoEMaTuCxJyKaoQ1KxyXK2fmIPIB+T/7dKs
-	fukbjHovvkX6lflzKYLss/5S/fX7k40rYV4NbD9L92bzfFwNJ9zKMy9y9va8WFRHhw0=
-X-Gm-Gg: AZFdTZcYjML9o/XjgY1HmUxE+op4HKQsEgQN7sn3C5meC0B2IjUT4qynH50qw4CUwjt
-	hi+Se2hv611yh1rUCPOyJok8iQ0GXMjPMOH7XJHKvqcUldsfAjcSmWSG43Nx/R454u85GZoFXUY
-	w0bChRnHApcS++3BrvfN6PxFltdc/S7S/GsBl18KD0Pj8dcn5/L1mBKD/4tYe7n6Farxo37bWY3
-	wxfLFo/2SwqaCPUKDBzgzqiSQ7P00kYn2K6NNuNt0HpT0CxL012qNbMf4h466pe58w8bAoljUOZ
-	/9wYbDnOgNT94M5NBue4nVK9FCw9sStlIx89uUeLq0TmLL7N+u9202bGnnuzOvK16z4yCMsTlgg
-	STxgiji/1JGyrlHXtzqN5gBuXWy5F1jyZmWc7qmjMc2QbJWiaBolGds6xE57o4PM6Pg9kljGao6
-	7HBO+BcNVESTEYo4XwWX0T67JbobTHWb/9JZIaH9r/q3QPgPMo6SrksKMb7p8Nch+FaLL/BeycK
-	p6dbx6VAGamq2MKDj+mKrReqhOMQHMBy07GxNtJqBY7I7ExDdVQx2V6q1O176zSd5NU1Xre/m8N
-	KQbulDQgZ9I7pxxo1fsWSE+f5+vfGev4l0BdHtSjUw4cVFlAW8SpvPI=
-X-Received: by 2002:a17:90b:35c1:b0:3b5:a3:4425 with SMTP id 98e67ed59e1d1-3b5e067eb26mr3148323a91.42.1796441243097;
-        Fri, 04 Dec 2026 19:27:23 -0800 (PST)
-Received: from G6L4RL2QG9 ([2409:8a00:1832:6900:bdaf:c63b:725e:ac60])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d06sm12774893a91.3.2026.12.04.19.27.17
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 19:27:22 -0800 (PST)
-From: Muchun Song <songmuchun@bytedance.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	David Hildenbrand <david@kernel.org>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
-	Pavithra Prakash <pavrampu@linux.ibm.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	linux-mm@kvack.org,
-	linuxppc-dev@lists.ozlabs.org,
-	Muchun Song <songmuchun@bytedance.com>,
-	Chris Down <chris@chrisdown.name>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 6/7] powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
-Date: Sat,  5 Dec 2026 11:26:26 +0800
-Message-ID: <20261205032627.4745-7-songmuchun@bytedance.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261205032627.4745-1-songmuchun@bytedance.com>
-References: <20261205032627.4745-1-songmuchun@bytedance.com>
+        d=1e100.net; s=20260707; t=1796442136; x=1797046936;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tVZ0Qgo0hkX+ka7h+msT9SdnF0YCZ2N6czq3Lvnylfs=;
+        b=REmEgJ1ORCFgEUoEqKle3b1jC2JepdeKGSh+vWW+tYO0po2rbMm0bAGLcndMR5bcW9
+         W8C+N3+GtJn0DrNzG01Gke2PcbFAfIjjn+rzU8aSVEbm/RIheGQ59M0IZOcM93KsbR2Y
+         ttOm2Aj/b38qVyqICt6BHcBC8G+ofEyq9ITgzcbTVfyX34QDOEM0+i15iZcbWdCXume7
+         mT/HkX+OE1uzDPDseTSw8ESE8okM7F1QFkfPILTg8pjFf539BMw+PG1KPPxA1HOmwria
+         04b6PNmbtadliuoNfBpm07Gt8DKGMZs65dROq5MiOv+qXuRKsmReJUFvJs4A8KreU1rq
+         5KlA==
+X-Forwarded-Encrypted: i=1; AL+hErFoUtC7kx32LegLcuMiCiz8JRxsSJMC/dHCS3U1uMS+EInZboL4aRu2Ou925Qz3ehsHlWpqREM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uECiXtQ0YaRXZRLyvWwRGmkm9CRoyQpBMD9AqGj07ZHJ6HiNEGx
+	kzuRDoUyf/abZWXN6a91lOCblf6BSXoP94haZqjiLZfV7tEeQ9BAcSG0
+X-Gm-Gg: AZFdTZdRhV3gTj7Ja45QNVLrcdCUhT6YOGG7GqEn0HdlC/ePP2ubEpvUOT7sTIhE0H/
+	H5kc5vvrDotSNhPBrmL0PX2e8OEhDSxqeEDODQz6ghf8i4TQqwRdyd6u2Te5g8cJNUFEY3MVUYo
+	ccD2q73QgHhBXZHFRakYsYTaZ/lMNDgreKrJy62ikDy5luPMn0Zdb82C829RK4DLj+v/nzKMWdW
+	VzXdwXw3oi2OhnkdRhfSVakug9LgMMKfK5X7vKLFwAjzjDIvQC1NPoKHp1WhEZ9JIJLmftZ2Fi5
+	+Ehz5FwvMPBQj/233SNjBpM957pgzVltPZfjXyyASUuqK1PEDXGp191oFNhzqGHq83KZsAKPjEm
+	R7R4tia3WBlbN9sq880jJeX2HEPkXlOum+2nTDvkldVczTh9zyTGw6Mb7zSFuT98fE0DQ9zgbpn
+	72jXpNEvKICHIC072dz++ls4NEj8/PvPRYca/z9dwmJEWMHsCNPi7+VIcsaQ71iwYUY3/pABoFv
+	8/XVjAOKLSYnRSwARcZtJVOVDNVYR2tTy+Vk4KGi7fN3qDB0fMaZIJvC8gIode0ouBsQrWpxKaM
+	3wa3U1hw6l6Khyio5MTuE80v9nqk+11Nd37vwaVIpu3HY/Z+SNsnLmC2aE4e+T0mx22l0UvCIWU
+	4sP5kAKtwJQqJvSrqnLWYQ53OG9UF81qWeQRZRZ48jKtjR9jmSmifterxUjlMCY1QKO4cV4q3Y6
+	B6jvVwH3M3InU8saQ4rPnMg7DEeo6jeRM4c4dreuY=
+X-Received: by 2002:a05:690c:6d01:b0:8b5:6339:20ce with SMTP id 00721157ae682-8b6606610ffmr19720607b3.12.1796442135661;
+        Fri, 04 Dec 2026 19:42:15 -0800 (PST)
+Received: from localhost (107-220-129-194.lightspeed.chrlnc.sbcglobal.net. [107.220.129.194])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d5c3desm18250597b3.23.2026.12.04.19.42.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 19:42:14 -0800 (PST)
+From: Matt Turner <mattst88@gmail.com>
+Subject: [PATCH 0/5] parisc: Fix lockdep warnings and hangs under
+ CONFIG_PROVE_LOCKING
+Date: Fri, 04 Dec 2026 22:42:11 -0500
+Message-Id: <20261204-parisc-lockdep-fixes-v1-0-6b0cdd3ead82@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -110,82 +95,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSw6CQBCE4auQXtPJMPEBXoWwmEeprQYm02BMC
+ Hd30OWXyl8rKbJA6VKtlPEWlWksaOqKwt2NN7DEYrLGnhprDpxcFg38msIzIvFVPlBuo7E4O9M
+ efUclTRm/oZT98Lcu/oEw71+0bV8AVOdleAAAAA==
+X-Change-ID: 20261204-parisc-lockdep-fixes-8d02e7a085b9
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ Helge Deller <deller@gmx.de>
+Cc: linux-parisc@vger.kernel.org, John David Anglin <dave.anglin@bell.net>, 
+ stable@vger.kernel.org, Matt Turner <mattst88@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1551; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=3TB+Xh2dW7Ajryy5iTiJ8OZan0AU/RE6Q5JUhF3loAQ=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLKFO4QndQiWJ+9d/5t/a9ldo/eXt0meTA7llBDrVPx0c
+ e1V3eigjo8sDGJcDDPFFFni1iuyzGrbsdTntPQvmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ EMjQMYqHyOkxaGQWF5emFummFRQ55OWXJJZk5ucV6+UXpOYVpBfopWWmlWRk5BcVpwKN0MtLLTF
+ 1dXQzMjQwsXS0MHOycDQ1cXZ2MnRyc3R0dnUysjQ3MXC2dDRxtTRn4OIUgLnGz5/hn3aA3fV9W3
+ uubb0zVZlVKOrxvW+zdNJOqO37/q2IT+E/RyDD/0Dmrle689ex8usbRl348WDhu3c9jKVfc25ov
+ dNdusOenRUA
+X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
+ fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-PowerPC radix vmemmap population can reuse an existing PMD mapping for
-a device DAX range marked HVO-enabled. The reused mapping is ordinary:
-its tail struct pages are not remapped to the shared tail page.
+Running a lockdep kernel (PROVE_LOCKING, DEBUG_PREEMPT) on a C8000
+turned up five bugs. The unwinder one hung the machine: a trace that
+started from an interruption from user space looped forever. The
+machine also hung after CPU hotplug, which sleeps with pdc_lock held,
+turned lockdep off.
 
-Leaving the section marked HVO-enabled makes memmap_init_zone_device()
-treat the range as optimized and skip initializing real tail struct pages
-that remain in use. This first triggers a zone mismatch warning, then
-faults while initializing the pageblock flags:
+Tested with lockdep on a C8000 (2x PA-8900), on top of my cr16 and
+HPMC series: boot, and 27 CPU offline/online cycles over 5 minutes with
+no lockdep or preemption warnings. Build-tested on 32-bit.
 
-  WARNING: mm/mm_init.c:600 at __init_single_page+0xd0/0xf4
-  Call Trace:
-    memmap_init_zone_device+0x164/0x430
-    memremap_pages+0x43c/0x93c
-    devm_memremap_pages+0x3c/0xa4
-    dev_dax_probe+0x264/0x3d0
-    dax_bus_probe+0x140/0x1c8
+Patch 1 needs a739c9192173 ("parisc: irq: Trace hardirq state in
+do_cpu_irq_mask()"), which is in v7.4-rc4.
 
-  BUG: Kernel NULL pointer dereference on read at 0x00001400
-    __set_pfnblock_flags_mask.constprop.0+0x34/0x160
-    memmap_init_zone_device+0x358/0x430
+The 8 second mdelay() in patch 5 is not pretty. It keeps the existing
+rule that no PDC call may run while a CPU goes into rendezvous.
 
-Without these diagnostics, the uninitialized metadata remains latent until
-userspace accesses the device DAX range and triggers a later panic.
-
-Mark the section non-HVO when reusing a PMD mapping so its state matches
-the actual vmemmap layout and core ZONE_DEVICE code initializes all real
-struct pages.
-
-The Fixes target predates the section-based vmemmap optimization
-infrastructure, so this patch cannot be applied directly to some older
-kernels. Older kernels instead need to pass the vmemmap bounds to a
-range-aware vmemmap_can_optimize() and reject optimization on PowerPC if
-a PMD leaf overlaps the range. This reuses the existing mapping normally
-and makes core ZONE_DEVICE code initialize all real tail entries.
-
-Fixes: f2b79c0d7968 ("powerpc/book3s64/radix: add support for vmemmap optimization for radix")
-Cc: <stable@vger.kernel.org> # see patch description, needs a different fix for <= 7.3
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
-Reported-by: Pavithra <pavrampu@linux.ibm.com>
-Closes: https://lore.kernel.org/r/97f85592bb78a273be8519e6897e7f9b9bd31469.1793070429.git.ritesh.list@gmail.com
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Tested-by: Pavithra Prakash <pavrampu@linux.ibm.com>
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
 ---
-v2:
-- Collect Reviewed-by from Chris Down and Lance Yang
----
- arch/powerpc/mm/book3s64/radix_pgtable.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Matt Turner (5):
+      parisc: Let RCU watch interrupts taken from idle
+      parisc: unwind: Stop at interruptions from user space
+      parisc: Use inc_irq_stat() for the FP assist and unaligned counters
+      parisc: Don't enable interrupts in ipi_interrupt()
+      parisc: Don't sleep with pdc_lock held when taking down a CPU
 
-diff --git a/arch/powerpc/mm/book3s64/radix_pgtable.c b/arch/powerpc/mm/book3s64/radix_pgtable.c
-index f8217de00bff..6558fc74483f 100644
---- a/arch/powerpc/mm/book3s64/radix_pgtable.c
-+++ b/arch/powerpc/mm/book3s64/radix_pgtable.c
-@@ -1229,7 +1229,16 @@ static int __meminit vmemmap_populate_compound_pages(unsigned long start_pfn,
- 			return -ENOMEM;
- 
- 		if (pmd_leaf(READ_ONCE(*pmd))) {
--			/* existing huge mapping. Skip the range */
-+			unsigned long addr_pfn = page_to_pfn((struct page *)addr);
-+			struct mem_section *ms = __pfn_to_section(addr_pfn);
-+
-+			/*
-+			 * Existing PMD mappings can cover the edges of a valid
-+			 * HVO populate range. They are ordinary vmemmap mappings,
-+			 * so the current section must not be treated as HVO-backed
-+			 * when its struct pages are initialized later.
-+			 */
-+			section_set_compound_order(ms, 0);
- 			next = pmd_addr_end(addr, end);
- 			continue;
- 		}
--- 
-2.54.0
+ arch/parisc/kernel/irq.c       |  4 ++--
+ arch/parisc/kernel/smp.c       | 11 ++---------
+ arch/parisc/kernel/traps.c     |  2 +-
+ arch/parisc/kernel/unaligned.c |  2 +-
+ arch/parisc/kernel/unwind.c    | 17 +++++++++++++++++
+ 5 files changed, 23 insertions(+), 13 deletions(-)
+---
+base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+change-id: 20261204-parisc-lockdep-fixes-8d02e7a085b9
+
+Best regards,
+--  
+Matt Turner <mattst88@gmail.com>
 
