@@ -1,92 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.59.229
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796482448;
-	b=UtreTzJBEwZMF9geHgija7lWls1/uvp1CYh7lD1IxFHrXOVg+mQD3ERbpC02KdiCs5mc
-	 GlBO1mawpdyZekctSnKcKVhnhIcHiCpDAWsQwnIUEtvVBnT67SXlfKrCnd3g6O1Q5Ub7o
-	 Xfr0BqYFuevWUdbKxQxQjoG4QrUxvPMxBlXWFqBP1MGedGdOkHEca2zNGnNzawEEa+Sdq
-	 x2ptrECCfdyct4TPBFw6ulTeb4/ssPaJs4MPVtP8HwBKUCwQnlWH8Vwds8YZBdm55u5pb
-	 SFwyxhG4/2/5payOSIHqVp2CQwF8npn6GYYXqQSisAMdUGBjX6K0FZUMCAqe6DlRWHA==
+	t=1796482549;
+	b=QyBsh3VatR5rvnwu/cW4LwOzYeIOou3dc7nM9QlsXy+ucH09ZVzp3d6jJ7EBdxphbT+E
+	 esdIejmf3taGsEHb5j0Rr5i1VIMy6hh2J9oMYgd9IL1Kn24vm25y83c/rJ/j7V8QNZWbg
+	 aZBHDnr8UcTOHQIrKdPS6wVN1a51egD/MCQcsfY96MnFvv7TJe5/VKP/aXKLO2sunfZ9S
+	 47plHF6gX2XqCjLIxhZikbcRWPF0JuDiHMHfIdokhr4U2bI3Ob+eSpaEZm4NhtdF1w6lm
+	 mpykPhqFS9NPSiCWKNqjRF5zeQuFgbYrTpaeEm9aeOYKzqEoDMbIknSf8V7GWIZH3Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796482448;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WN1/Zn4jR6tVeiUcjnbbskzOB4jJs3UBikNvLonuaqw=;
-	b=HJG9YJZiVpjfQOoLjWX96NDAZn/F3q8GnfAtizNqe5Gyt7Z6cI8LAp+vzkQX4+fI6lZw
-	 GqxwKeP2ZQdtLcRrblvDR4Tvwmls7EhfiU1PxGbYpL2I6vvYfzmOAqzapX0uVrQgqdEmx
-	 yT4qqnLhKWxiu2J9XEya/G3WEaPy9df9FguaH/aAo+bwb1h81tUw1+FRQHxWMikyDpjdP
-	 J81XsvrquIMY8JZfpMYbT3HgZ/GE5n8e9haI9XzYrgh20xPhANIaVWDCLdZqBQxW0uFuE
-	 NczD0rPxEvGz9//dVwZW7/DSAkZv6zGKXHbvWQXIovneCahZ5b3ypArPdMloQzVsLVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796482549;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=vt6wOAW6KXnc/ZGMEQchH2bcq2R/yj3whnxL93AbRws=;
+	b=CLPN+4e4f14aSoIPmvTHzdQIXHo4nF+xXWf1Uz98XKXTgW1nCbY+5T/NQd/X6vdlPlOP
+	 0fNVtlSMKE325pJZvNifnQCLGsuoCVyLyh2sE7NDD0yWJgEA5b7GWMuSk7iFzwDB7cdV2
+	 jLuZP2BSDvCgMYoJ5nYhcTFH44rbCktR+wm0eTPucCVpFWT10fPooLh/fNeOroldoyF0f
+	 Nvjujw2Sgn2IHes2Q3BJBwJ8ykW3TMLtTZJ+R1NYATSW6xcVwMDJGVqGU2jaALMPNk0Lh
+	 I/Wk3/IUapB/iX8rG8GxCoTvHuPDcHKKfzHECxjYpmk9ZEwTvf26Sp0NXtBi7nqEBBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m5uoFmDJ;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=1wt.eu;
+	spf=pass smtp.mailfrom=1wt.eu;
+	dkim=pass header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=dW8Netag;
+	arc=none smtp.remote-ip=51.159.59.229
+Received: from mta1.formilux.org (mta1.formilux.org [51.159.59.229])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F81D606A322
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 14:54:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F81D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D57CA606A322
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 14:55:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D57CA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=1wt.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1wt.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m5uoFmDJ
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3874cf7625cso2379813eec.0
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 06:54:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796482447; x=1797087247; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WN1/Zn4jR6tVeiUcjnbbskzOB4jJs3UBikNvLonuaqw=;
-        b=m5uoFmDJ7NpMqSM15jVtzOUijMXv+w/pZny2zbSmI4Cb3XODCkighUNnTOeNOYHrjr
-         qK0SB8ohiT8NP/bOfOxTL/Lqs/x3u5004k1s/XPnep4debaPLufHq9jxZ60GfePju6gr
-         aehtIWnTmXHgXQyCE3yDbi0TC6PwCKdINdr7vQWmdU8NS+1B/SfruKta23FX3UOf7RDV
-         kdtsZj21Z90Htw8wbJvPW/ZtsiE+JgaslicbOgTwTZ+iJQy/AMk3LSaP39YDA5JRBews
-         UViyb5akIZzDAuCmflLgjbTRMpq62cHp9BmO6ETHaMtmZFq8a/KT4eK6MIt23v4K3LyG
-         Eyfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796482447; x=1797087247;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WN1/Zn4jR6tVeiUcjnbbskzOB4jJs3UBikNvLonuaqw=;
-        b=conk/z9EF7z5mJYFjyKoib30S45D7DjuO1LVJ6ZdoR+GwXhOR7GySLS9ZXRBem54hs
-         lQg0WKQBJReci4NrDPB2RSwPajmH7WXDASrxFWNIjc+xL6/8F2XGecxhBasFRH06/hPh
-         TMlPoEkOY9J9szBTh6HbokOPZwJUcDUo4VQ2tYADYw4oVCjLALC0vLf0yZCAO6dbUnft
-         uSRPSRA5GQs0No5X9UqYqIbR13cL53bjd6A138KyAe5j7PL1lZyxhR+JxbPUpiC2SJBx
-         Tdd+iAuxLQ9467BmPa71uXxV4R8bHUOoTlgUew3Lhs9HG0t/1OyzOUiB7Mjg6l5emQtx
-         2+pg==
-X-Forwarded-Encrypted: i=1; AL+hErFI3POwjQ60evhzz7CfCq5iYUiFdXDbWWtc1o2QlAKrimieRA4qe+ZI2Rd5AlT/CqsGQXz1KUI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9LVIh6EWRnBBrdqJO+9olI0W7qgas3IadmuEP9TaTWt5f+SMbD
-	BzzC+ZsiO3oB6MBYheCksflfFZLFzOO8P+AovFsc6Zb0iHkhAp/m/5hsagE6g18LauI=
-X-Gm-Gg: AZFdTZcjYR7o/EaqbFhuHtS4P8OuW3W7c8f09PDcpwkGr5QBEyXuEXeAUYOzm280TTv
-	7MnikrEDKHsKStyHQqBVnvA62jOdyryIfoC0VDUSw5gOv31PbWehb5Y/N4hWIl7d8lVIhXmL5+U
-	iarvptXRymLnU4sEEXtZ2GihEG+3Cc/UVf0ESY0qBvrccGjEB5M/81TpJo+qPrZHdKBoyIGuYlN
-	gCj0ZoJR4HLKwLMWxvRfQM1U7qdX18zGxGQPQ9NEZJLNYFBbRsV+kJxt2OIHyxOlwBwI0Kor08b
-	PVxmxb0S/v+9M1bvEW3nhBNMVqzGHTvep93Dvx9PmhNT1sM+mUOHkaMoCraPdSoJP90S+AbcVjx
-	ApIvjY49yrZWzeM0ZEadYMrtEdL/lFN432gVtNDvt+0yHXb4PL3tDFuZxm/ASeK9jgb6KryjqUY
-	JlfZvkG13XH7NjIBQVS9IMmMLxTQGNsP3vTcrOqmLXH4hL42NXRhiD2TWCE0ZdCICZq9fX8xbvU
-	r8wnnwMEAuoOOH/prnIqT9MaTnKbDGp/odAdgXo0RMgNPd4U7NVPkLKwq5jovK1L/z6mYGmpOl5
-	3areyB5Wsc1dO0/nPv2s4aXfhamYphB7/sSdZyw9wY9+iVJINU+rtA==
-X-Received: by 2002:a05:7300:d0a1:b0:387:490c:a366 with SMTP id 5a478bee46e88-387521e4fedmr5455647eec.41.1796482447315;
-        Sat, 05 Dec 2026 06:54:07 -0800 (PST)
-Received: from dell (pdf8686c5.kngwnt01.ap.so-net.ne.jp. [223.134.134.197])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm20256292eec.12.2026.12.05.06.54.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 06:54:06 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Clemens Ladisch <clemens@ladisch.de>,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: firewire-lib: clear protocol pointer in amdtp_stream_destroy()
-Date: Sat,  5 Dec 2026 22:53:51 +0800
-Message-ID: <20261205145351.1712358-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=dW8Netag
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1wt.eu; s=mail;
+	t=1796482546; bh=vt6wOAW6KXnc/ZGMEQchH2bcq2R/yj3whnxL93AbRws=;
+	h=From:Message-ID:From;
+	b=dW8NetaglL1ElVGbDPx68lcu6yuBwwLIt3frsaHLT7w8ElpSSj37t3XFiNXgzYJP/
+	 EPX1vebUzXYtOG2KopMZiNOCCy4xkm9n36Nt6Bu0fRUq9B6AD2KbkoqxWn2QAbBgbB
+	 TBd+G5WoK4BdLmHLzUAenG0xoZiGt6rY4sEOz2KY=
+Received: from 1wt.eu (ded1.1wt.eu [163.172.96.212])
+	by mta1.formilux.org (Postfix) with ESMTP id CF5C8C000B;
+	Sat, 05 Dec 2026 15:55:46 +0100 (CET)
+Date: Sat, 5 Dec 2026 15:55:46 +0100
+From: Willy Tarreau <w@1wt.eu>
+To: Tanuj Sharma <ertanuj96@gmail.com>
+Cc: security@kernel.org, david@ixit.cz, stable@vger.kernel.org
+Subject: Re: [SECURITY] nfc: llcp: slab-out-of-bounds read in
+ nfc_llcp_recv_dm()
+Message-ID: <axQl8n7FN19H1isD@1wt.eu>
+References: <20261204215253.33907-1-ertanuj96@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,62 +59,111 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204215253.33907-1-ertanuj96@gmail.com>
 
-amdtp_stream_destroy() guards against destroying an uninitialized or
-already-destroyed stream by checking if s->protocol is NULL, then frees
-s->protocol via kfree() without resetting s->protocol to NULL.
+Hello,
 
-All ALSA FireWire drivers using snd_*_stream_init_duplex() (bebob, dice,
-digi00x, fireface, fireworks, motu, oxfw, and tascam) register
-card->private_free (which invokes snd_*_stream_destroy_duplex() ->
-amdtp_stream_destroy()) before calling snd_*_stream_init_duplex(). When
-snd_*_stream_init_duplex() fails after initializing at least one stream
-(for example, when snd_efw_command_set_tx_mode() fails after tx_stream
-and rx_stream have been initialized in snd_efw_stream_init_duplex(), or
-on any mid-duplex stream or domain initialization error),
-snd_*_stream_init_duplex() calls amdtp_stream_destroy() internally and
-leaves s->protocol dangling. The driver's probe error path then calls
-snd_card_free(), invoking amdtp_stream_destroy() a second time on the
-already-freed pointer:
+On Sat, Dec 05, 2026 at 03:22:52AM +0530, Tanuj Sharma wrote:
+> Hi,
+> 
+> I'm reporting a slab-out-of-bounds read in the NFC LLCP stack,
+> triggerable over NFC contactless without authentication.
+> 
+> ## Bug
+> 
+> In net/nfc/llcp_core.c, nfc_llcp_recv_dm() reads the DM reason code
+> from skb->data[2]:
+> 
+>     reason = skb->data[2];
+> 
+> However, the entry point __nfc_llcp_recv() only guarantees
+> LLCP_HEADER_SIZE (2) bytes via pskb_may_pull(skb, LLCP_HEADER_SIZE).
+> When a 2-byte LLCP PDU arrives with DM ptype, the read at offset 2
+> is 1 byte past the guaranteed length, causing a slab-out-of-bounds
+> read.
+> 
+> The same bug is also reachable through the AGF (Aggregated Frame)
+> code path at line 1499: a 2-byte sub-PDU within an AGF frame passes
+> the `pdu_len >= LLCP_HEADER_SIZE` check and is dispatched to
+> nfc_llcp_recv_dm(), triggering the same OOB read.
+> 
+> ## Remote trigger
+> 
+> An attacker with an NFC-capable device within contactless range
+> (~10 cm) can send a 2-byte LLCP PDU with DM ptype (or embed a
+> 2-byte DM sub-PDU inside an AGF frame). No authentication or
+> pairing is required -- this is reachable during the NFC-DEP/LLCP
+> link activation phase.
+> 
+> ## Impact
+> 
+> - 1-byte kernel heap information leak (slab-out-of-bounds read)
+> - Reachable over NFC contactless, pre-authentication
+> - The leaked reason byte influences socket state machine decisions
+>   (LLCP_DM_NOBOUND/LLCP_DM_REJ path selection), potentially
+>   causing unexpected socket state transitions
+> 
+> ## Affected versions
+> 
+> All kernels since commit 5c0560b7a5c6 ("NFC: Handle LLCP
+> Disconnected Mode frames"), 2012-06-26 -- approximately 14 years.
+> Confirmed still vulnerable in mainline v7.4-rc5.
+> 
+> ## KASAN proof
+> 
+> Tested on both x86_64 (kernel 7.3.6) and aarch64 (kernel 7.4-rc5)
+> with CONFIG_KASAN_GENERIC=y, CONFIG_KASAN_INLINE=y:
+> 
+>   BUG: KASAN: slab-out-of-bounds in trigger_llcp_dm_oob+0x1bc/0x220 [nfc_llcp_dm_oob_poc]
+>   Read of size 1 at addr ffff0000ce959442 by task insmod/1814
+> 
+>   Allocated by task 1814:
+>   [stack trace showing 2-byte allocation (kmalloc-8)]
+> 
+> The PoC allocates a 2-byte buffer simulating a DM PDU with only the
+> LLCP header (ptype=DM, no reason byte), then reads buf[2]. KASAN
+> reports a 1-byte read past the allocation.
+> 
+> ## Fix
+> 
+> Add a length check requiring LLCP_HEADER_SIZE + 1 (3) bytes at the
+> top of nfc_llcp_recv_dm(), before accessing the reason field:
+> 
+> ---
+>  net/nfc/llcp_core.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/net/nfc/llcp_core.c b/net/nfc/llcp_core.c
+> index XXXXXXX..XXXXXXX 100644
+> --- a/net/nfc/llcp_core.c
+> +++ b/net/nfc/llcp_core.c
+> @@ -1283,6 +1283,9 @@ static void nfc_llcp_recv_dm(struct nfc_llcp_local *local,
+>  	u8 dsap, ssap, reason;
+>  	bool connecting = false;
+> 
+> +	if (skb->len < LLCP_HEADER_SIZE + 1)
+> +		return;
+> +
+>  	dsap = nfc_llcp_dsap(skb);
+>  	ssap = nfc_llcp_ssap(skb);
+>  	reason = skb->data[2];
+> --
+> 2.43.0
+> 
+> Fixes: 5c0560b7a5c6 ("NFC: Handle LLCP Disconnected Mode frames")
+> Cc: stable@vger.kernel.org
 
-  BUG: KASAN: double-free in amdtp_stream_destroy
-  Call Trace:
-   kfree
-   amdtp_stream_destroy
-   snd_efw_stream_destroy_duplex
-   release_card_device
-   snd_card_free
+Please have a look at Documentation/process/submitting-patches.rst. It
+explains what's needed in a patch. Above, yours is almost correct (in the
+form, I'm not judging the contents not being a subsystem maintainer), but
+it lacks a subject, a description and a signed-off-by, so a maintainer
+will have to either spend time composing something from your description
+and commit it themself, marking you only as reported-by, or ask you to
+resubmit. Please always provide a patch in an applicable form (the output
+of git format-patch), making sure it passes checkpatch.pl. This will save
+some maintainers time and is the best way to see your work credited.
 
-Clear s->protocol to NULL after kfree(s->protocol) in
-amdtp_stream_destroy() so a second call returns early at the NULL check,
-avoiding both the double kfree() and destroying s->mutex twice.
-
-Fixes: 44c376b9596c ("ALSA: firewire-lib: suppress kernel warnings when releasing uninitialized stream data")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-Compiled sound/firewire/amdtp-stream.o with W=1 on x86_64 (0 warnings,
-0 errors) and verified on v7.4-rc5 in an x86_64 KASAN QEMU guest by
-triggering snd_efw_stream_init_duplex() failure followed by
-snd_card_free(): before this fix, KASAN reports a double-free in
-amdtp_stream_destroy(); after this fix, 10/10 iterations unwind cleanly
-with 0 KASAN, BUG, or WARNING diagnostics.
-
- sound/firewire/amdtp-stream.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/sound/firewire/amdtp-stream.c b/sound/firewire/amdtp-stream.c
-index 8e70da850..fd6d070cf 100644
---- a/sound/firewire/amdtp-stream.c
-+++ b/sound/firewire/amdtp-stream.c
-@@ -131,6 +131,7 @@ void amdtp_stream_destroy(struct amdtp_stream *s)
- 
- 	WARN_ON(amdtp_stream_running(s));
- 	kfree(s->protocol);
-+	s->protocol = NULL;
- 	mutex_destroy(&s->mutex);
- }
- EXPORT_SYMBOL(amdtp_stream_destroy);
--- 
-2.53.0
+Thanks,
+Willy
