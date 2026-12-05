@@ -1,95 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796469751;
-	b=DawOcGxJbgvhSYIfFkmhSCKEV73rrWHyAI2QyxwH27pWPpeH/63pLwYplywX8D0qBQL+
-	 sPneJq13FfLt0ZUFzcR2OonSisgCB6ty5OUCuURtwhjbXLzmYu5CD4X5mzKN+/7Gcerr8
-	 y8J/q5HqftP5P33l/KJNIwj/B7lWc8oPYESKVJy1coiIpPXP5hRh9lI/Z7yochjnIqHj8
-	 qfOJDN1S9Cg6Fd8IlsDAPBU48gdSuacagx+7MJEj/Y+v6rexY6U6ZOACmaC45fMs/loaP
-	 r6CbpO1h4HwE0Fv9dRyM3dcwJR1v3+1gkKO+lPr/JGSvCsk8eid16vgzaSX+Cd5t3MQ==
+	t=1796470144;
+	b=whqEmsvX7XZrZSWquyP4VHldk5a+2V/nvCfZ0E8v1J0xc62buZoKz+7RNsyCYV+zqSJD
+	 6evge4kQLtqxHrsEgZ0ek8PogM0TvpK+Fr7nHyOBjj0d7cVFeB32tY5ivAM9zPOy7HjGa
+	 8NRm/hFXZADkG+bTGNdPznB774Ck9b9ABMqzV8o6A2l/ey/HzrC/7PwYv+GjZ7+ZdPeIo
+	 llWJ4+rXKHai+oWE3hhqU236yQmk6Na+4cY4fXyYv3lxZ4iRfGVzIVBQ+CPppii9+Cykf
+	 3zR2P+KfXAG++yYQ3iO7S1uIeFMJgsRDhAcWttN2WIob06IXs5vKwe5NpiFMAolOGIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796469751;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=0P/1/n10kEkqiBR6G4j+siwJf27yu2tG3UqAjSp8rF8=;
-	b=2+FPPETCzGvvKjLjbx25UvuvLoz3DLlyy0Q1Hc2H+WBYQ9B/K8YX8rai95GYWEdVq2fB
-	 KBn8dqpEE9LzYdiupz2pp1oUABx4DJuFHJPwHx3YllCMQWbGx9ZDkCvXJRkNKkg/EJYxv
-	 QV2x5OQR35RpO8hRkSWEJ5mcbaCMdpcwafr7B/qjUNEW+U2FqIdUWP65bdNOKImfJhh8a
-	 6qM5Lf6nZFShEiQoPRsPCySbW2LXb/HexoIdejPkMaPvXX8+q3Ja5bMODvMsU0nIRsfyr
-	 oU5Q13N6CJix/D6Wx9Crx9WRSxiCdamit0oGTx+nYi5GvnVfcunhlmiyd8S/JCCFW5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796470144;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=KX0ZsKVrXd5/64lsCdEvH6K/U1nIOaMIRe0J8GeFous=;
+	b=Z2AhINXcEsyXDx0QDdHRzTlKEYOY+QUpok3Cmd/5sjier2f126NRz/svaEmVKOWk3OJS
+	 L8O8mKuXWCJEPseSZQ8xq8qBN4jq1+ipn5DS6Dq0B81H/BeK3Bglcgx1Do1RFLLJYWSDZ
+	 t9maxxpmTyBcL84g+1iVWX9c7Ase/lhlCPIYrGRB2tCt8ezoa+bFrruKjGLAdQmwzGgml
+	 F+84mBT1N8bT2Hw1JOgQaeJB2WRUr1k+fI2dtaFAh3M2vviR8Z08j5E86yLnWQr66XLlX
+	 Tjs6t3yEY2QrhdCTVwhg4yh3dKBi9zgcBigBQiOZPpNPeWE72CPTTei9P8pnEUqr42w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jxkbnxjb;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cbfPuVfj;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 303B0606A33C
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 11:22:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 303B0606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE5DD606A322;
+	Sat,  5 Dec 2026 11:29:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE5DD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jxkbnxjb
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b51a9606e8so1355589a91.3
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 03:22:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796469750; x=1797074550; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0P/1/n10kEkqiBR6G4j+siwJf27yu2tG3UqAjSp8rF8=;
-        b=Jxkbnxjb/Nk/8VnuLnKJdrZY0BCRW2XAn23mhzCp5wQxSxK7n7sgE0vQeF2lWb+IU4
-         GSWb8vJk5miau3vaIpTg+fpmOVvTCheGUsalvEWTBWDyflo9brZp7ms2yjmEn+pxjk3e
-         bhnjmd3Xz2T1GBdx7S5CNMQEojmDfEWT39faq3/xjZf5PJMJpK8pXRt3rUjBB5ur/09Q
-         Wh3ZvuDIbYZFKlwo0LkHiI95AOxAwM/aoYcWHHE8B4/LrqXFRoyvBUMwxABDA8rYONyr
-         LOGiVaqVHyHEfKkctw1TSBSmSZ7OPfwzRU7ygD5tTA2/jKGpVXxHaT6K63CtmVEAjuoN
-         6i3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796469750; x=1797074550;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0P/1/n10kEkqiBR6G4j+siwJf27yu2tG3UqAjSp8rF8=;
-        b=n66rZmnivTrW6o4ltiLuBdwzkH2OfVdr5ULlGYWWN4MUjYh0LRRRimo8+UcLZL00ij
-         OrZwt82HpZgd4zOhcIft6IO9vul7wCLxvGZKl4oYhpsoRyJHBAsTMqFGmeX2Us7RPO94
-         0tmzTIa7p5AV6NQfUX1eE1wtQnoQDh4yYW/dNmKKRKtUNwMhbyD48py2Hz3vPPjOfAgG
-         00++aW3MyUCVRSlrTNOpnbKAIrRxd++eCB9YKyoh5m/X4cI0YZXN4kinDIZ0QjVAMCbc
-         eWn/5UjxMiMjDQlwnga034ijxZIDBrD53+cA5NmANOoHSWnyMU+5w/oUtjJw7rJkQHos
-         rWRA==
-X-Forwarded-Encrypted: i=1; AL+hErG1Pw2AOm4mw1yvnlGCfgxboQekioW+qfc7VkWP6CSQGwTnJFK/6aeo7ETNMtT1O9s/XbpM/ik=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHw0TSDnTMdWw37oxrhkgks3Pj1bONlMj29huy5g0egWKpGP5dX
-	RntVMKE6EDAZuENDS3H8/iBoEzOoCgFSBMIKjCdE63A5wosMVMEzo0me
-X-Gm-Gg: AZFdTZf0TbeO6lTpAlVvG7miZ012Y/CApV+ehy8Qk1iTTkOIufDkOHzzVCRs9mDEtex
-	nbg5dUcWl3JpLXdeT+FAD6YZE8p17wmJntSmFlDilLJgaZJqye3yx32vI29Xtw5ueWPHjF70bS7
-	bVdbF7G8BctngIz7wzNvn2BYQC1O/Rf/28sL0CokOlXfoUx1nX3NufexI9dchCMdViZncVupu/P
-	fc7VEZN9KC4r3EUw4D2uznlAt1Cv1wN5SYhD6rIy/xJEI404B5zYgT6BtkLWpeP0O5BtOvPSk8X
-	pERe9SCZTFWSiwTnX7hh59RLDyIAP91m/V97GIq+0ibXUlyWQv5TSxicBS2Hw78Y7iTpNen29tD
-	tL4ZsxjY9p64E31xe7lYJulYuCasL8Yt50i6a0aJVu9iNKji7TPO8cG5PcxWilZedC1JuS3Sy09
-	52awba8ymwJ86x68fM1UxrEYh1iyG2R78Ncn79kY6xagjsL42oSj5fMptB1x1HukxlCHVOysoao
-	+TZQJUlCMEQ+9uVIfUsZDCOZZjq22d/t4DvFWGAEGGk9ce+KaV3IzYrH7NMHwXKae7ptbLfe7eA
-	ajakDOb7L2lBQ6nFYOyBZBP0mpEOLbl803cFrF+KfUwbWJm/SC6yGjugciyNnLP3HUiTEHF9VAn
-	ZSOwtPRNhxcjMTZGWuV8u5vTdc0RpB7pR1qcIEA==
-X-Received: by 2002:a17:90b:2682:b0:3a4:b0f3:6597 with SMTP id 98e67ed59e1d1-3b5e047a456mr4560489a91.0.1796469750538;
-        Sat, 05 Dec 2026 03:22:30 -0800 (PST)
-Received: from [127.0.0.1] ([140.232.64.5])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6168ca65bsm2052223a91.4.2026.12.05.03.22.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 03:22:30 -0800 (PST)
-From: yusuhao <ryusoohow@gmail.com>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Bingbu Cao <bingbu.cao@amd.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Tomasz Figa <tfiga@chromium.org>,
- Qingwu Zhang <qingwu.zhang@intel.com>, linux-media@vger.kernel.org,
- stable@vger.kernel.org, yusuhao <2025461029@korea.edu>
-Subject: [PATCH] media: ov2740: release OTP buffer after NVMEM removal
-Date: Sat, 05 Dec 2026 11:22:29 +0000
-Message-ID: <179646974929.118577.2587417512317364517@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cbfPuVfj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=KX
+	0ZsKVrXd5/64lsCdEvH6K/U1nIOaMIRe0J8GeFous=; b=cbfPuVfjOeF9vF3kIc
+	0zKCDvpmqsLx4H2Fwq9ygzt1pJfL5UqGzZ2x3Q9YlMNL8wv5eFXv0Jiefno+lDQ8
+	UGsq6niSCXxi2oq/ET7WOcDcuU5D0J9cu7BFfMB3q1SzSxzjkNw0wkLN9AzmMUxZ
+	YBbKnrO2Mtxw4mqdO77mH4GYM=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD334V49RNr0jwCMw--.36737S2;
+	Sat, 05 Dec 2026 19:28:57 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH] Input: rotary_encoder - default steps to 24 to avoid divide by zero
+Date: Sat,  5 Dec 2026 19:28:55 +0800
+Message-ID: <20261205112855.18-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,61 +60,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD334V49RNr0jwCMw--.36737S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tFWUKw17CF47ZF1xAFWDArb_yoW8WrWUpF
+	4rAFWrKr15Jr4xAw48Xr4YyFWYg345Z3W3K34jyws2q343CFWrtr9FyF1DWF1UCayavFWU
+	Cr1Dur45Way7Gw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piEoGDUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7hk7eWsT9Xl3KQAA3f
 
-From: yusuhao <2025461029@korea.edu>
+The driver reads the device-tree property "rotary-encoder,steps" but
+ignores the return value and applies no default.  If the property is
+absent (or explicitly 0), steps stays 0 after the kzalloc'd structure is
+filled, and the IRQ handler does
 
-The OTP buffer is allocated on the first NVMEM read and retained as a
-cache.  It is allocated with kzalloc(), while the containing nvm_data
-structure is managed by devres, so the buffer is not released when the
-sensor is removed.
+	if (encoder->rollover)
+		pos %= encoder->steps;
 
-Register a devres action before registering the NVMEM device.  Devres
-releases actions in reverse order, so the NVMEM device is unregistered
-before the cached buffer is freed.
+i.e. a modulo by zero when "rotary-encoder,rollover" is set.  The binding
+documented a default of 24; honour it and also treat a failing read as
+using the default.
 
-An AI assistant found this leak and drafted the fix.
-
-Fixes: 798f1a6b0efc ("media: ov2740: only do OTP data read on demand from user")
+Fixes: 80c99bcd2861 ("Input: rotary-encoder - add DT bindings")
 Cc: stable@vger.kernel.org
-Signed-off-by: yusuhao <2025461029@korea.edu>
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
 ---
- drivers/media/i2c/ov2740.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/input/misc/rotary_encoder.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/i2c/ov2740.c b/drivers/media/i2c/ov2740.c
-index 31513d1524a3..f0e984cfd68a 100644
---- a/drivers/media/i2c/ov2740.c
-+++ b/drivers/media/i2c/ov2740.c
-@@ -936,6 +936,13 @@ static int ov2740_load_otp_data(struct nvm_data *nvm)
- 	return ret;
- }
+diff --git a/drivers/input/misc/rotary_encoder.c b/drivers/input/misc/rotary_encoder.c
+index 6c932e4..440ac27 100644
+--- a/drivers/input/misc/rotary_encoder.c
++++ b/drivers/input/misc/rotary_encoder.c
+@@ -30,6 +30,8 @@ enum rotary_encoder_encoding {
+ 	ROTENC_BINARY,
+ };
  
-+static void ov2740_free_otp_buffer(void *data)
-+{
-+	struct nvm_data *nvm = data;
++#define ROTARY_ENCODER_DEFAULT_STEPS	24
 +
-+	kfree(nvm->nvm_buffer);
-+}
-+
- static int ov2740_start_streaming(struct ov2740 *ov2740)
- {
- 	const struct ov2740_reg_list *reg_list;
-@@ -1254,6 +1261,7 @@ static int ov2740_register_nvmem(struct i2c_client *client,
- 	struct nvm_data *nvm;
- 	struct regmap *regmap;
- 	struct device *dev = ov2740->dev;
-+	int ret;
- 	struct nvmem_config nvmem_config = {
- 		.name = dev_name(dev),
- 		.dev = dev,
-@@ -1279,6 +1287,10 @@ static int ov2740_register_nvmem(struct i2c_client *client,
- 	nvm->regmap = regmap;
- 	nvmem_config.priv = nvm;
+ struct rotary_encoder {
+ 	struct input_dev *input;
  
-+	ret = devm_add_action_or_reset(dev, ov2740_free_otp_buffer, nvm);
-+	if (ret)
-+		return ret;
-+
- 	nvm->nvmem = devm_nvmem_register(dev, &nvmem_config);
- 	if (IS_ERR(nvm->nvmem))
- 		return PTR_ERR(nvm->nvmem);
+@@ -191,7 +193,9 @@ static int rotary_encoder_probe(struct platform_device *pdev)
+ 
+ 	mutex_init(&encoder->access_mutex);
+ 
+-	device_property_read_u32(dev, "rotary-encoder,steps", &encoder->steps);
++	if (device_property_read_u32(dev, "rotary-encoder,steps",
++				     &encoder->steps) || !encoder->steps)
++		encoder->steps = ROTARY_ENCODER_DEFAULT_STEPS;
+ 
+ 	err = device_property_read_u32(dev, "rotary-encoder,steps-per-period",
+ 				       &steps_per_period);
+-- 
+2.53.0
+
