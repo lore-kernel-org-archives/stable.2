@@ -1,47 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796429412;
-	b=GlMXnaQnmycn8tB+hlO3DfkHVE3gMwG+th2pK2wwR407/XhXBJg7aCULkRKhvuycQVAC
-	 IIgxNTjyovObOA8AEd1yYyFqnp/jWxHNxYeJtmZDjeF9QdJ57bDAmOEJ6HFWBxeJK7Jhp
-	 PBYy06Ssnbs4H1yAQsO5tl6eD0WBLiWcdowF/l0CJFyqCC6cJEHRoeDGsdrC7gs/hPBqq
-	 TQJEf6/0iqZ0y6E1Dw4k7KbcoekFEapl6wbsRaV0CWSN2NAC0zbUKcp66r2D+Ql1oynWl
-	 OP6E2xgHLm8XSoub4zKOelMJ+iXmtxJFmmWLqkiJ7phYd1h/nJOVGCHMSXbDzV/8k+Q==
+	t=1796431226;
+	b=NFNQP0YHZ73IS/FC2odPEwjd0ewKXzz/mxNdquJGQAxFeIv9YzmHlgHq28cP5d3DPZqf
+	 NrDvwb2bU9Es85HZwlboaEoxZPVAspiQ5RetOllqVcYx3vX+ISv7gl4d+rPyLb4FoXAGJ
+	 taQ60lD5xD6v6f769Xuj5Mcl203+RcZOoQsALm/0n1su7/GrZMEmvfi+BT7gaE+IGFG7S
+	 6j2tTWcKKUkcumsY5hsO2R102Mgj1GSBJtp2VCy+cCRuugrcwElxgwVYWnnQhCzVNxus+
+	 R7pu0tdKxzqOU79S5THR20XOwxL0nLX9ycUoVGRsE0xi84EI7zWxBrcHTyPCwPOWrJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796429412;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796431226;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=EBXaa28wgnfJ3VU2ddqDGNhhYgW2UzqMN6emYD8irTc=;
-	b=GGzfsjguwtHfcz3BIG67a7GoYyzpWp19DYJMC2E6mqAXIpk1/YWZbhJLaWh0biUEtJsy
-	 1XSBmV/20GfoZCGbMvpG9HnX5z+GOyXW4weecLueQPqxiDqxeUHbT2Ke+6JtYqogyccfK
-	 big1vidlY5KivgYHaQTPsVnllvEJY0HAZQ0z9XcrFKx17DArkEEne6Cb5vQm5w9wpnj2W
-	 Q5pNlCJWaHWsUGvd3ZYyAPtKAInrzIKzPnJhi6SXNgy/PxlLiChAxtLRLIHmT3PLN8gKH
-	 uisd6nXuzOZka2ykB7AYXA8HSsrXf/hp9jfQvMETF8aVT2uM/5YA7T6fLF8BVm6u5vQ==
+	bh=4hvUbZaanJ7UCPGlTsx9sM3DNuUHcqNt2Fdtq2XknuU=;
+	b=JxjVXZvFeLnm0rYpM2o6wkc4b0kS9kUDRo0ywV/ZF6gTMlVmxNHSFrJrjyFjCLr5V+iT
+	 WNRkguCT2gwvPWB3S+YUCAJWGzCQUn+gXrjjpNNhfnw+vNWB7ceTYJs/LvV2sv+NXHPO4
+	 vbZSKWuCUW3IaFF8rWFUQFQJEta67fWM1a8hGnlzvoC9aWtK9txxtxdpRk4dlPTK22nOt
+	 PgrC1/bc1D3RBbd22oZFWVUp083l2eGwMVkGtGTJ4I4iuZTG8cEm6BlFyVcmg/ftrTw1w
+	 INK4auBO9SkP0yQHkRiWncBsbp18JFnwYHVO4nwqGb6aaQtn8PmYaK7pKeJYPqo0tTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esDw1coR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fRD5C3O3;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2AB606A322;
-	Sat,  5 Dec 2026 00:10:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6D64606A322;
+	Sat,  5 Dec 2026 00:40:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6D64606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esDw1coR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4495F1F0092B;
-	Sat,  5 Dec 2026 00:10:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796429412;
-	bh=EBXaa28wgnfJ3VU2ddqDGNhhYgW2UzqMN6emYD8irTc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=esDw1coR7wzO4rvZs7dLf8VEiB5Rf5EkSZHCdE3CXXmdktfcDRnygklXNUW+qt/vL
-	 R444oaRDGT6Vi+GntvAWtfUF4Vy0LH8oFPhq7oQAxyQ9QBObY8j50eNhM2+anuupNM
-	 BXQ/B5HpC+T2kb4Mf6FAo1qdDITGVgDCypGNU4Nv6pnp15/eGdUGA2WfyOQoaCITDb
-	 T9TVuGoU0dpKZNK1gDg3fu3ahxJyVg/r+6HTvw0OozCj5AaPBjnS1Be4pm3Wp7XfOE
-	 Ps8HUa/MB/kP6QfQQ+XBSmScaOCWx1A0P7Tqdcue3ff1+nDHh54mdjEO7A9PB4ltiw
-	 2gw7EIbg8JWYA==
-Message-ID: <2f0f7621-3f38-4836-82a1-1340f59224ec@kernel.org>
-Date: Sat, 5 Dec 2026 00:10:08 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fRD5C3O3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796431225; x=1827967225;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=4hvUbZaanJ7UCPGlTsx9sM3DNuUHcqNt2Fdtq2XknuU=;
+  b=fRD5C3O3khT+fwqtPdt8pI7G7IDOT8JrCAenLfHyiKKWizwQ8hE1QoSW
+   oS+y+f4b/acVScWuNNT403k3QukChrn1yFnl+G6KFdriBdX7FldrmHNr6
+   ML7nlE2EPRyrfy6ownI9RKlmu2/g/Anm7RjJ8n2KHY0Pr9Rfdk/1j8l+5
+   b5C8HEt5y3ryOR9uRQdX9V7YpTLOn/Rugt3qcdnsJ42Bhqn1bS0WXdmXk
+   I4N/XNQPN0Qtn3kI3umezhhaLLDRaQ8eQPDrgq1ZaZxB8C0qvUUQrkNHh
+   pK9K2BQ4vnQ48S0Y+gDO4s2DWOrSUyLlaUxBI6pUEHSKB+qkrXZi5baUO
+   A==;
+X-CSE-ConnectionGUID: bnObjfVZSGuA9oz5meeALg==
+X-CSE-MsgGUID: CXv6PzehS0C7TwFGInFbZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5308172"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5308172"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:40:25 -0800
+X-CSE-ConnectionGUID: CafBOGLGQ16GiOb2fTM6Qw==
+X-CSE-MsgGUID: EAkvqb7uQAm/oFD/m9rwxg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14766016"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:40:17 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>,
+	Matthew Brost <matthew.brost@intel.com>,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	amd-gfx@lists.freedesktop.org,
+	intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org,
+	Anthony Pighin <anthony.pighin@nokia.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 01/16] PCI: Release all resources before restoring them in BAR resize rollback
+Date: Sat,  5 Dec 2026 02:39:36 +0200
+Message-ID: <20261205003957.3304-2-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
+References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,98 +102,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] media: iris: Skip the IOVA reservation when the range
- is already reserved
-To: Kel Modderman <kelvmod@gmail.com>,
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261204235141.1264368-1-kelvmod@gmail.com>
- <p0Y8QxcKC-gxVlneR1jKaKMPDog5OPuZQ2r653WspVHIiwH01XYPNyReG_nC-4u7BLxCC85vUf41d-5UMYdBdg==@protonmail.internalid>
- <20261204235141.1264368-2-kelvmod@gmail.com>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <20261204235141.1264368-2-kelvmod@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 04/12/2026 23:51, Kel Modderman wrote:
-> "iommu-addresses" reserved-memory node, as the firmware device tree of
-> the Radxa Dragon Q6A does. 
+When BAR resize fails, pci_do_resource_release_and_resize() rolls back
+by releasing, restoring and claiming resource one at a time. A resource
+that has not been released yet can block restoring another resource into
+its original place, which leaves some resources unassigned.
 
-Not in upstream.
+Release all saved resources first and only then restore and claim them.
 
-grep iommu-addresses * -r
-
-arch/arm64/boot/dts/exynos/exynos7870-on7xelte.dts:			iommu-addresses = 
-<&decon 0x67000000 (1080 * 1920 * 4)>;
-arch/arm64/boot/dts/exynos/exynos7870-a2corelte.dts:			iommu-addresses = 
-<&decon 0x67000000 (540 * 960 * 4)>;
-arch/arm64/boot/dts/exynos/exynos7870-j6lte.dts:			iommu-addresses = 
-<&decon 0x67000000 (720 * 1480 * 4)>;
-drivers/iommu/of_iommu.c:		maps = of_get_property(it.node, 
-"iommu-addresses", &size);
-
-#( 12/05/26@12:08 )( deckard@sagittarius-a 
-):~/Development/qualcomm/qlt-kernel@linux-7.4-rc1-ife-v2✗✗✗
-    git show HEAD~9
-commit fd568e1139cc43b39fad1108463d1f7681d82ce2 (media-committers/next, 
-media-committers/HEAD, bod-media-committers/next, bod-media-committers/HEAD)
-Author: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-Date:   Thu Dec 3 21:51:50 2026 +0530
-
-     media: qcom: camss: Add Glymur-specific resources
-
-Fix your downstream DTS
-
+Fixes: 337b1b566db0 ("PCI: Fix restoring BARs on BAR resize rollback path")
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Cc: stable@vger.kernel.org
 ---
-bod
+ drivers/pci/setup-bus.c | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+index ed16ef7c26fa..b69041fbbd39 100644
+--- a/drivers/pci/setup-bus.c
++++ b/drivers/pci/setup-bus.c
+@@ -2449,16 +2449,29 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
+ 	 */
+ 	pci_rebar_set_size(pdev, resno, old);
+ 
++	/*
++	 * Release all resources first, otherwise a resource not yet released
++	 * could block restoring another resource into its original place.
++	 */
+ 	list_for_each_entry(dev_res, &saved, list) {
+ 		struct resource *res = dev_res->res;
+ 		struct pci_dev *dev = dev_res->dev;
+ 
+ 		i = pci_resource_num(dev, res);
+ 
+-		if (resource_assigned(res)) {
+-			release_child_resources(res);
+-			pci_release_resource(dev, i);
+-		}
++		if (!resource_assigned(res))
++			continue;
++
++		release_child_resources(res);
++		pci_release_resource(dev, i);
++	}
++
++	/* Restore parents before their children */
++	list_for_each_entry(dev_res, &saved, list) {
++		struct resource *res = dev_res->res;
++		struct pci_dev *dev = dev_res->dev;
++
++		i = pci_resource_num(dev, res);
+ 
+ 		pci_dev_res_restore(dev_res);
+ 
+-- 
+2.47.3
+
