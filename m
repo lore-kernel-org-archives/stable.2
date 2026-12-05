@@ -1,101 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796431790;
-	b=W8/P5JVUJg99fFor9N1pFtSKaVaageWlhjtPQFvE321N29SshyBbkgeuop//kGemXYHE
-	 TypkoE85ZCvoapzLUx/Bciyz/gr/PAsi5cmiNmUts3yRLR6iHCsfvSxR75kyZtHOvvWP4
-	 PzbebTv3s064LgF0Y92WfKXPGpHYacUZT9+r1R0L8wLBaCBGzgVban0VZ4WRJo0r2aps6
-	 PsabIXAWy5Bhljb5rja/ztlWtCO6dWW1L3PlYxf7BLNKCxHcV2z+GceOqBSFUc15JIQcG
-	 gDZR0VeyUikY5xibnMMK8i5XzX7LVobXWq9WyX9dm42QHx1DEVLvDe/HdQsVtnvTZAQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796431790;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SC+a+SN/QJldEgGlB3s9L4kzvlpxflZsPFJdRnuDZDk=;
-	b=yXNl1rvX+Wt7xgqaOgdpoh4khGJ5JGaSxD2in1br5BmIpsL3NTgwvXRuGJnf7L3xHM0P
-	 JoTopfW6YCmQpPbiIBmgkNbW+F6iqDa9boCVgi0eeZ+o26Z12H77OxvVrliIeVCUtL6XR
-	 1taqk8u+GEUVf5YjFqGFL/59ZRb9WQf8txrpP9iVbYXNNpHsCxqZq3T1AC22FtyfmDEpU
-	 LVgzOSOmPSqSDn4DaiY2pSkZx0jxUY1wDB+kAGDYijILCQunA2obixEckpchomc9ZOm1l
-	 zkltVnueB0n1wnEkwXXO8ys7764RaJhQeAU4paq7zIvEBo0xM2jaorCSAfTb2OfNaaQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bL1lh9lp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796432010;
+	b=Rk7I6ZdAYmk+zhBG25Ne6xRVUR6gPI/1xHeJNphsyfQBog02b51HVINqvN6TKFgLKBAe
+	 zgsc+T1a4V0/6wFXUayMXzcXitQ7cPfgighT8IYpOrFWkRlWxXczvw4wmWSXXnKcP5iCZ
+	 rQvCebg6BpCOOTCm3FX6TKWDbvNbEeuK0hgzsgqHdbvdFi/2K/WFh8dEvK1pj/zf7JGPD
+	 X9RQao/T0pZ2p/BOB040XcX09zh0vXjYCRQmWIVW7TeV8tPMW1tFkpbqq8kvyKLw6inO1
+	 AHo78GEHPfQCoQnuDq2vU0VyPMBPrYjFrmrJ/zW++2myznAIz18Iq3zR/VnH40IgXhQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796432010;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=RUCR6mNFo+23J1RJpovHWduqg6/Mn541V04gx0TumtA=;
+	b=eIXIJAc6ufC4xTI8AbNQ7a8zzOevrnIRiJjRLL/FHSIyNGRuU1YzuOCFqBDGLlBq45BM
+	 h1IiovtJuS/NkQSGZobS5iiKu+Pq7Y1z0YTq/kmZ7Z5rQG5Z2JIRKjquC35RZx9Ft5bQ5
+	 VFBusADLlH5iXDsuAt4EHekR4JTU8NcPp+MkYqjFR0jxE2pnIriA+5JrA/IYBt+syB2Ns
+	 7bCLA0uef0p6qt9Q0HjshPNJEtAsaNy45YUXkbvdWvLeLnjbb2N5ha2J0ijHsTGf7EiRo
+	 VglJfQouhtQLw8l8KdZB/0+61nVPpyfqQONb9UFgDhE7Q45sZgbUdMZOVvNfnjXDPRA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="3/5sB/Ny";
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2519606A32C
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 00:49:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2519606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2B6B606A32D
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 00:53:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2B6B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bL1lh9lp
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-55dc111ae86so11129861cf.1
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 16:49:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796431788; cv=none;
-        d=google.com; s=arc-20260327;
-        b=s19DSHzZ9R1TgsaJSZ/T5CrXWW5S3bw1xeeLPmPiRGp8+e6bQe5N5xi4Lu/jB9CU/3
-         IMNWCja3FoC6X8rqsIaoafScTDGymBwyP4WZX8VrzgKpsRwfaty9cbYxMlfCxgbAoefS
-         5paLqIw+L3g/x6L7mOXAWjlSE2JLdeEFSrzZVa/P6NQBzQ0Nslz76TZLlaRqY0aDM388
-         oZr3FodT/oXR4KB0bBbGl5xMGH3jxxJVcTvlfIp0tzgpIl9jwnubVYLrpVLOvt4e09kQ
-         4QvgE8cdsLI8R2JHBjgq1PkYH0z7SFAkd1dhTdtrdFJYM26bb080VkIV9MiLO0/yfxm6
-         c8dQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SC+a+SN/QJldEgGlB3s9L4kzvlpxflZsPFJdRnuDZDk=;
-        fh=9C3+3XSkBLld6oTWwWWFMHexNM0covlWzrQLarz+rUA=;
-        b=ILkpU+Z8GTRk6MtFiRXGujGrb2scegJW7MCkjX97jL6wj4YwWgBaO9NNktVY2o4EBZ
-         TLWmochDlYiaNiKC1/tsM9T6z8w5OUxFqLjeEcLq5pdyyy7Ysx8OWVsaXVRgSe1EgNaz
-         eVBhWXMgSHbFrndFymb1yE8nqfLw5rroa2BFwguRDtv0ASe/MYfaDgWP0cSf4Kxc89Jy
-         50OSn1Ffud/bUrdtIdajH2pEOjBz/0QRSIf3fqt0V9Egt2HwtDKRua4MuX6CvEpAJAvk
-         EJlJiELNIQYsM7m9LB1xxlMr1k9mGKTPbS+2GXRncGv9e9XNjnOJNPRjifS0EHS39I/p
-         X4Pw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796431788; x=1797036588; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SC+a+SN/QJldEgGlB3s9L4kzvlpxflZsPFJdRnuDZDk=;
-        b=bL1lh9lpc3sDvBe0PZLc2m1oNm7Cz+22SoQrOuHApTGFNNWCYSY4Elxn1wPDgKLvIX
-         BYIsvHtd4ItuQS8Qn8z4SZ8lQOZaOp6zOeGcxuSZPjjLS9I//kzyE6gCVOSOD6KTBeCS
-         Yt4CIw/hrC6FmxsUJq9s1CORqQ6DHvLz8EbtL6uNZ+sjGGy89N5xarXbRPu42I5TxKvW
-         xCawez6ltmnvE51UFKP1f+2zsYGKhMAsHnTib7NTmplwBTmaGea7Bvp25JooYJzqT5NM
-         FJBGCMHsKAd3u19mEfDQGOaoFZ3PRYZXqAniBFrz78gp2PCPOOyWk1PDznU8ZtJ9HGRc
-         Nt9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796431788; x=1797036588;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SC+a+SN/QJldEgGlB3s9L4kzvlpxflZsPFJdRnuDZDk=;
-        b=v25ObQ9LLCQweTRM8LZvR0EQWC3XVUKmUCDOwxEzEMfPbvTRgW9atF12F4yncpgwfC
-         G7PJIHoJ6FA22XMuX0pxAUC5rA1SLdjnUn1K8IfeHOrxET9nrBZ3e4wOdGu44VJe6q+S
-         Vr3kfjrOxobK0IldpV4LH6uUbGd+qIsBzuLR+UgVDmoFIynTcbU4K5KlEsUVfxxFjgZ/
-         +Bm/6Fc4B2yGIHkqIIgTTsWQJD1P6UnUxhx2ITXKmrNLaXS9oDxqVH8AbVuHxOWqpTRZ
-         JUZEzza1cFqW2ihNPfeekKvYKNBLJl9jnJeM9XD9wqatJoPhsscdj/1uIUIS2ZgkR46o
-         Ha2A==
-X-Forwarded-Encrypted: i=1; AL+hErEQbVK/dty2zSSGLVujzK4Zh7VHP7BsRWHpNd/infijehwN8GJFS9xdwBGeJ/HCCzxWtvg8KVk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/o476vPGh5IYEjlB3k1MJc74ubiGQYOYhuSkQQSt1HtiJwy80g
-	1AAMq38qffv4ykCgihkOBmkLNfnhk7TPfxbVVABtdLtfS01o4N5hz8WPze3MNaY0O0pYGIcUNzp
-	CyvGJ7ovTLxoDNs7+nVy4nCAeAXrYI+M=
-X-Gm-Gg: AZFdTZcylq+09FG9O9jkAm9QCSjw6Cb3S72YmmoQ+fHmn9GXACc4477/xiDQYdSn2qa
-	uxENjB6M7T59bK/i6ZP+ypvFXlx3IIAyC+Tpl9v0dlfk5LF4hGc06avpH62UaHROlq2hHK5KgUx
-	lHTz9+QzAKQ/W/94M3kZUoK3ssQcWijx8PvcyeW0boNfk0GP/Wv8fVnBHN5aG/Q36VDwaAZcurL
-	Nw/ChQ2Xa71bkVjvhWXproCKAmkO2oi7fof9/mWR8OCq3p+KqLWE5z66qPKPJggHHvVviSIGpQp
-	JiF4u8M8I3noQyOjp8GlvyWmIEO0D0fFiQT0dgYVTLDtiT0P0roHcRpMpzfxuRahb6NIUX4QsUu
-	Vcy/S1ClttZLFP1H+dB4b9Z/dXIxEcdAO0OHK92pmKN4zsLLWc/y+Blx0gII1DOomU6Ch8tU401
-	fsJo2e
-X-Received: by 2002:a05:622a:1a89:b0:55c:ec48:1999 with SMTP id
- d75a77b69052e-55e38d72068mr69258111cf.58.1796431788424; Fri, 04 Dec 2026
- 16:49:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=3/5sB/Ny
+Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
+	by cmsmtp with ESMTPS
+	id ZYVpxtA5L4vCDZe1oxqMA1; Sat, 05 Dec 2026 00:53:28 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id Ze1ox0EioI1BWZe1oxHCtH; Sat, 05 Dec 2026 00:53:28 +0000
+X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b136088
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=OGDEeycC5r07cdTVyPIA:9 a=CjuIK1q_8ugA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=RUCR6mNFo+23J1RJpovHWduqg6/Mn541V04gx0TumtA=; b=3/5sB/NyERlLRb4YFUTNjI33BT
+	gh/ugxOfF5schEuDVVjoxVwKbkG0t7eJX98uUnGqF/xpOXr5H4RTTyzma0SGtxEvrX5RfW9teM4NY
+	ReudKDhj0wfsyoP68iu5Wsr79bKZQuC7kiXfACczzuVI5pHFuZB3ja3jrCK7Flm8jpbkTFl2Z0d+d
+	XktGNtYrlm2IIuuirNcsx0BYKuRojt5nJfM4uUDMPhZAcm24LGzdwRdQFUmmzZl1CxbOYIhLf0Jp1
+	KDDKIqqo74ywEKhZ4oWiyXSM6UVZoD0pn0l6Skhte38f1L2nPJ64nU8RZ7+yay8aFdYKz8A8BuHfT
+	U9ZIy8bw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:48726 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xZe1n-00000001HZr-39ba;
+	Sat, 05 Dec 2026 06:23:27 +0530
+Date: Fri, 4 Dec 2026 16:53:27 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Praneeth Balasubramanian <praneethb2002@gmail.com>
+Cc: Jean Delvare <jdelvare@suse.com>,
+	Frank Crawford <frank@crawford.emu.id.au>,
+	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] hwmon: (it87) Lock the device while reading the
+ temperature sensor type
+Message-ID: <639d12ae-9600-46ef-a4e5-1c3f5f2b446d@roeck-us.net>
+References: <20261204205016.1788907-1-praneethb2002@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,69 +85,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204235141.1264368-1-kelvmod@gmail.com> <p0Y8QxcKC-gxVlneR1jKaKMPDog5OPuZQ2r653WspVHIiwH01XYPNyReG_nC-4u7BLxCC85vUf41d-5UMYdBdg==@protonmail.internalid>
- <20261204235141.1264368-2-kelvmod@gmail.com> <2f0f7621-3f38-4836-82a1-1340f59224ec@kernel.org>
-In-Reply-To: <2f0f7621-3f38-4836-82a1-1340f59224ec@kernel.org>
-From: Kel Modderman <kelvmod@gmail.com>
-Date: Sat, 5 Dec 2026 10:49:11 +1000
-X-Gm-Features: Aa3M54qI-DN8ht7fdNvMwpK28t9RPYGNRUQ4YsvGPLnRb4-k61_I8mlfDzW3Ugw
-Message-ID: <CAFcu4Sbys77t8KmKxTiCcF7ziJ7jHFADAV-uvESJRSnOg5OADA@mail.gmail.com>
-Subject: Re: [PATCH 1/2] media: iris: Skip the IOVA reservation when the range
- is already reserved
-To: "Bryan O'Donoghue" <bod@kernel.org>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Vishnu Reddy <busanna.reddy@oss.qualcomm.com>, 
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, linux-media@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204205016.1788907-1-praneethb2002@gmail.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xZe1n-00000001HZr-39ba
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:48726
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 1
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfH98AMi4RdGnIiMslrTxkPj3PIEP+QA88O8LIx2xQXTRQ/9mPsIkDSjm0w9CEENLrYAMc847wmaX7c9o1jDLvzUbD0zr9mwa80C5vRdzDKjB+Ni3ZI+z
+ xkGZupRNnc/TMHuvcPABbtviES66sj9AiUj9GRg4pjbXPzpkZ1omqimL/6KPnaAAfA9oh6uno/ROIKB9RLbDpl4tsqdYdNYgiMs2AmLLhe9joUv8uZre+NPp
 
-Cheers Bryan,
+On Fri, Dec 04, 2026 at 12:50:16PM -0800, Praneeth Balasubramanian wrote:
+> show_temp_type() calls it87_update_device() and then get_temp_type().
+> it87_update_device() drops data->update_lock before it returns. Since
+> commit 6593eac89920 ("hwmon: (it87) Add support to detect sensor type
+> AMDTSI"), get_temp_type() no longer uses the cached register values but
+> reads IT87_REG_IFSEL, IT87_REG_TEMP_ENABLE and IT87_REG_TEMP_EXTRA from
+> the chip. These reads therefore run without update_lock and with SMBus
+> access enabled, while the comment above it87_read_value() requires both.
+> 
+> it87_read_value() and it87_write_value() go through one address/data
+> port pair. If a read of tempN_type races with a sysfs store that holds
+> the lock, for example set_temp_type(), the address write of one side can
+> land between the address and data accesses of the other. The store can
+> then write its value to a different register, or the read returns the
+> wrong register.
+> 
+> Take the lock with it87_lock() around get_temp_type(), as
+> set_temp_type() does. get_temp_type() uses none of the cached values, so
+> also replace it87_update_device() with dev_get_drvdata(), again as
+> set_temp_type() does. This avoids taking update_lock twice and an unused
+> refresh of the cached registers.
+> 
+> The missing lock was found by a static check that turns the locking rule
+> in a function's comment into a Clang context-analysis requirement on its
+> callers.
+> 
+> Fixes: 6593eac89920 ("hwmon: (it87) Add support to detect sensor type AMDTSI")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 
-Thank you. I understand your position; and mine is that the upstream
-device tree, when configured outside of the manufacturers firmware,
-leaves me without a working display for now. I'll try to nudge radxa
-on the device tree issue and hope for the best.
+Applied.
 
-Thanks, Kel
-
-On Sat, 5 Dec 2026 at 10:10, Bryan O'Donoghue <bod@kernel.org> wrote:
->
-> On 04/12/2026 23:51, Kel Modderman wrote:
-> > "iommu-addresses" reserved-memory node, as the firmware device tree of
-> > the Radxa Dragon Q6A does.
->
-> Not in upstream.
->
-> grep iommu-addresses * -r
->
-> arch/arm64/boot/dts/exynos/exynos7870-on7xelte.dts:                     i=
-ommu-addresses =3D
-> <&decon 0x67000000 (1080 * 1920 * 4)>;
-> arch/arm64/boot/dts/exynos/exynos7870-a2corelte.dts:                    i=
-ommu-addresses =3D
-> <&decon 0x67000000 (540 * 960 * 4)>;
-> arch/arm64/boot/dts/exynos/exynos7870-j6lte.dts:                        i=
-ommu-addresses =3D
-> <&decon 0x67000000 (720 * 1480 * 4)>;
-> drivers/iommu/of_iommu.c:               maps =3D of_get_property(it.node,
-> "iommu-addresses", &size);
->
-> #( 12/05/26@12:08 )( deckard@sagittarius-a
-> ):~/Development/qualcomm/qlt-kernel@linux-7.4-rc1-ife-v2=E2=9C=97=E2=9C=
-=97=E2=9C=97
->     git show HEAD~9
-> commit fd568e1139cc43b39fad1108463d1f7681d82ce2 (media-committers/next,
-> media-committers/HEAD, bod-media-committers/next, bod-media-committers/HE=
-AD)
-> Author: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-> Date:   Thu Dec 3 21:51:50 2026 +0530
->
->      media: qcom: camss: Add Glymur-specific resources
->
-> Fix your downstream DTS
->
-> ---
-> bod
+Thanks,
+Guenter
