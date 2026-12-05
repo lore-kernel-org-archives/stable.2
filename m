@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796468947;
-	b=2elYYvh8USdezsQ4y4O1YKsRuo5KcuMcQhOUo4ty8JuX9mpSd1CLOywTPsbT9Q1QlWqT
-	 72yxlx3NQ3ninQbzB0D//4W5jMgFHi9K64+3FMITmm5s5tatyOtYlCv8RQqUH27YJOT9Y
-	 YEMQm5n7ZR5DVTC+5bIukQ5yEyEACiz4YDPjW5KDTDrXtVFbv30seJ9samLeeX2o8yLoh
-	 iYbCifKZIxU0iW+AkGSQXa8BUCpnqd645UxCpNM948UoDbzkC8zqoJ+AZQPto7eD+4o7q
-	 vdDj+D1OG0266KacTkgZlhmQRfgcv5yIAmErpV2tWQs29qVOm21WHb2tFtv6/ZFynqA==
+	t=1796468953;
+	b=JmMqVzJqDPjjUKGVuKoZ9CevV16tYr1Z7bTcLpKSilY2wojrezz37vo1Zjel7HOpMVXI
+	 Sau1uNvNX8blq69FxeWELCGJvt7boDmRwGVJiUb8wMWupYhYt2RPdw7Du5K5vlql3vX+t
+	 dcGm1o29usgigin6acD8x05tTHxGujhKbfaTOXb+mU7tFJOXS+6z2nkm2vwL3BhuU7Rmj
+	 prR1llbSnziKDo8jfwlqGUJw6vqiVsHLsS+Pv39nmS6UveNmL7V8eUHD+hrMc0Gh+k2Zu
+	 78c/lM9T0fkEeOzrBqHLkiB8uPoTBGYET4mnLff72G1jHIwGzEXMTUNpgte2MQTAvHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796468947;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796468953;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8oAdMivOnW0C2wGlbMj+WH4PzJuwZNEpxOILAYKvoqc=;
-	b=L/KBifLGJx4qyaedG8Pzol49BnghBzntMrYJkJQ83g5gT0frxDcYXp5Fw9V7qEIxwGuz
-	 JxC3Orc0rIulJ3P/F8e3yQSpkznh12DLNV3oT54aMujR9BG+I2Ic4hMFlXGlNQ2VL/MaO
-	 soHfQIr8qzntVyRV1cK74K8v2hBWLWVEkCL+5voyA9xxrcf3Qsgplw0J1Wy1Zg0GHk6Nx
-	 sKZ2U6vGBjra92yKjO7MhZJ8Oey9lrzmsf8y3ywY0FFSOOaxkfq5wTmAo1X521qUS9vxa
-	 005HMfmShaD5vsf9XwmOLllbe7LedOWkTP3boECwN7gjZiHmcL2mkBBxzRTGeoHGZYg==
+	bh=ooqGpx4b5t/yQLrKrO+0BQTG2qorjnat82scWjOCTpg=;
+	b=yB29LfentMpsShf/BErHqvWor1HoUWmdi8ceJZ3ntj1H0PgmiO/8SLoUQWkoBrPZoeGt
+	 KGk+ggpPD6BWlBl4o0TQQADiRU0piqBAr34KYLWRl2YjNsOEnLCtHVIkABqGm30pnSPR5
+	 dgjhsx2NdaC2fpUnE5geljEdyArH7FqnX2XzhkbjyZpBWSNfdN7KQlCu0Es8hy7dP1M0G
+	 8iMDA9tiD/aBiNtrO+i0I7PR8zH+FYAI68muRHezBZMLya2Fa8kX13AV+ESI3NBuX+d5/
+	 VLtz4rtdmkBo2v49zcxeT+pNxAPW3RF8JCv6WY/ipAIjeVRGQgNxUltnbA1tuX6iH2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jNK778jB;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="nka/HRLs";
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD12606A330
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 11:09:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAD12606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C35D606A333
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 11:09:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C35D606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jNK778jB
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33fb4680717so266896eec.1
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 03:09:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nka/HRLs
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386ab9ab619so2930562eec.1
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 03:09:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796468946; x=1797073746; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796468951; x=1797073751; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8oAdMivOnW0C2wGlbMj+WH4PzJuwZNEpxOILAYKvoqc=;
-        b=jNK778jBppmtsKPkqV7n7jqFVWIMBSFDVUzTy5VqBtQ8jlT1PINY33bL0peHolkdJM
-         kw2P39IJtjJeYx7r9TdLX9GwByiVeJfuWl1LGxS42Wb2SLv/NiOGOvG/QbpmidU8BhJS
-         eHbQE9PR9Wh/jbZdp2qbJQxm/XS8MXZELeT3CkorBp1yKUtrme/vA2Uc/9NNbbgXjzxT
-         OdUtxMuzfQxEWR08tk9saXmyj2KSF+RnmsIUBdPg5p029NSOGLobNWZso9beknNnbeP5
-         RfsfwlWxPhgRZOe7VXlZt2YMIK2PH7M8YKoHJaFgluVamlJd8p4E/jmBRlKAQaqfN1H6
-         W1MA==
+        bh=ooqGpx4b5t/yQLrKrO+0BQTG2qorjnat82scWjOCTpg=;
+        b=nka/HRLsjdqCvHU+V8WWwhTaE+G+OKxStWU07GBisFRUjiJUAODLv4mFqaaCUqjx4/
+         yL032RYN3M0zWyhpMxKwl28/ag3AZDV0jgKJo8aZQYxjBAQ/DDzexwxK2DQ4DzYEuDmK
+         l6uMhilr/7NXX/HYBFIJeB/uT0CX9C0zT/9PpPMt3CwOxybdZ4OlHCVxwqzFQq3W88WQ
+         uLIPIPp8/lI9+90aKYUn0Rqhtd2xMtZzzSg751Rm3mdJ82Cxg2ZYkoSL8cauktg/4JIx
+         xqLzNwFOlKwIdbzp7mz64HcCeGoMy/9Isi3pnnxqatwOlkHfPljDPzKBoQ82E6EXAoPM
+         tnsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796468946; x=1797073746;
+        d=1e100.net; s=20260707; t=1796468951; x=1797073751;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8oAdMivOnW0C2wGlbMj+WH4PzJuwZNEpxOILAYKvoqc=;
-        b=JOeUvr8H+doqcFCY8hG8zhrUDu/VS1ztbRqFPK24cNsRtheAzs/SNUIR6JqydaNBXF
-         gPPuGCFvr0bnj+XZwjENDWO04MNLM/aYmsvozGsayiKOHoQ/BD87lNpM1sXQn9/m+ocP
-         3ntsDl60MQxnALAlXoOeEMeJ6uU8SLosUnJ2C3cYOtOO+3yEnfxc+Da/GdF6OptlveoK
-         CWtVueANWnLWBLrd+UZWlQO/Mk83btES1WJW3BQkNcivYz0fvjnhWkcEd4xzd6sPBN3N
-         KYhB+oQcbu0L1ACW+3L9EHQrrVn6vZ+lu1A/Acy3pqRCvFLg19DelnEQY8hNsVZ+uE9l
-         x/Lw==
-X-Forwarded-Encrypted: i=1; AL+hErFBmGt/eLc/XPWW0sxw1XHDHUlV+jiRiGZh7vRO0wbW1Lati15GltfSi36uNRQUrOhYG4Bcqpc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1izGC69zXgZL5CMmf68IMmZOs92LxNnZyER9md5TLl2WbyCh6
-	08bemUQLeWebCPzMC1E1t6AtG+YdI1a0TUNQYw6ywAEHR19UM/HkgPTjcnN42Xnr
-X-Gm-Gg: AZFdTZdexBNW7JXi5136G+WfLuqJaDZO6rW6yPySSm562YVYygZktA/R3SOwGDgvuRm
-	e5i06Z7NcmENU4EeymvIPKkt4dKSSogBbrP9Y54QyeKTnmMvSNwAdGO38MZAUhz7WiL1IEWgYHe
-	X9jiDS6RX2i554yK2KveOXUDcbYmZaMkZCAWjXwWtzUtd1Fe4SdgEDctrCw7C4yi1DjE1sM3VQA
-	3egxS2iP3Wbqx9xbpKBlU5d40EBpo0yo2I3W4JaC5bG9NAj18K5d2TrxKD1fAvg+2BVzKWIN+bc
-	k0T+y3f6aElt1u7YgVNjJsyBfoR/Pjyyr8Xg7i5N5Aa+yUwObVBZS49ioPKOadxLsqOAQJtmXkY
-	5tSO7AWvPd98IU8ILWBYSzF5H66RkcYJjyT0KGuprJLVepUgZR3BMfqswr05oM4cB4vGCBntlK9
-	nCqF2SzrfkICSjwRpFdvu9Ch8JZyeorX92aZpVe4K75OntqqR/kxVo5nTlpE3Wc/+5RXUj2wmO6
-	yG28wTzJFlDEdBTSkoUmpXgNaXTfsKgv1PP10HpAoD1O+vbh7q+Id5hec9AEM2ChWslOJbhpUL1
-	7eOQyaZDSoXu/FkyLhGdWo8QGryw419RPke5/Ni2++s=
-X-Received: by 2002:a05:693c:894d:20b0:387:6059:8c31 with SMTP id 5a478bee46e88-3876059b51fmr2530084eec.21.1796468945881;
-        Sat, 05 Dec 2026 03:09:05 -0800 (PST)
+        bh=ooqGpx4b5t/yQLrKrO+0BQTG2qorjnat82scWjOCTpg=;
+        b=HWAVwSIhEjHougwygbeN2vOGIaWTBDS6OL7rEYHx3hwMFFrinKOedOkoxWalRl8pvk
+         dlSU1hKdcHrkr+0ijJhIjZ2lv7OMXQmRskXxyMnme/CQEkAhPi2qUrWyhrcyONeyCgTa
+         FJqUrh5smJX5zxKQWI8LOoFFieU1Ij2ylWe7fHqq6y3LSe4TluoX7ge4z0508oR4bF7q
+         OE5LuxpiKg0erKbcyNVjv33Dm7FW0IrzJvySXxWPE6jLWHZPsGt4g7S9kCFz7uEyp/T3
+         jItvC3YXXegkKZtdn1hNgF6ZJzbYDMtjL4tU2u+AnD/rGwtzLgWcjcNTmH8W7dawEzj0
+         /k2w==
+X-Forwarded-Encrypted: i=1; AL+hErHhYB6jmsEJUnGxRcYub0fCHE68KkTsl/FeMZTHqUjO3wMDUjCbU2OSePS8PsT2zImb4KnY3t8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF48oYEiPWsUK1f5YFMz62r7IxFpInwPYyV8v6NkZdAnmO+eHH5
+	I6gJ0g4Ze6noVyYIcZcRcIR77beTH6d8Thx+2aSwa+We9PGaAaqWg1C5
+X-Gm-Gg: AZFdTZdKHhjGEqDzC8kvPkgQfUwjpR7TfktVbxJGliQuKt6JpSEa+iMVZHMAsVjWyKH
+	ek1VcDvQEujwvMxlwDNTOMETCg/Ot3LcKoOmnSdScU0wNdGfP0ByQ/yjAebSyHdwZCgsIy7hqI8
+	gIPXlXO7tnjLtSvxHOjkA8QAnhxIHCY7tLmZjqvDOGonVmA1ybjkVawmkaf1suZzV/pA0FILAtL
+	NFdTAgrZreduTxLiX87y9i3oIixaA16KPa5GTzNuUO6tCHZKTdjXrNmyiWJBMURWNK5Mdryeh1K
+	jmbyfhuHWXSi7j4msFqKMhoR3Jm4bIRatOt691acSroF9BezH5VD9xknlfETadroHnmajLtK0q7
+	kBpLBdfdKIC53CNzcH/PYl5xJcj/BvJc69DSnvyCdWgMfdsEvaY2L8+jQO0gBHIHUukd2ns0ch7
+	pwVU5Fn+yJcG2YXRs2Z3Kb62F7h9K3y9pbWGGOF/l79G94fVlZTekRQb4Jtb4aArgsXZbhXffCz
+	xNPuVNLGZmhR+vxSqJ6pGZXZHWB+EubtzW09M7WMslZBR8hzFyZhElJ/Xv3nUyn7as2u3wxpSYH
+	VHsi/kwRKLSWrT4PBDbv7Xz5jiBk+kqoGoLi9Gm+uis=
+X-Received: by 2002:a05:693c:83da:20b0:385:cbc5:7eeb with SMTP id 5a478bee46e88-387520dc6a0mr4529699eec.15.1796468951074;
+        Sat, 05 Dec 2026 03:09:11 -0800 (PST)
 Received: from vineet-kernel.. ([115.242.144.166])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875226fa94sm16929678eec.29.2026.12.05.03.09.02
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875226fa94sm16929678eec.29.2026.12.05.03.09.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 03:09:05 -0800 (PST)
+        Sat, 05 Dec 2026 03:09:10 -0800 (PST)
 From: Vineet Thakran <vineet789thakran@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Neill Kapron <nkapron@google.com>
@@ -86,9 +86,9 @@ Cc: Ruslan Bilovol <ruslan.bilovol@gmail.com>,
 	linux-usb@vger.kernel.org,
 	Vineet Thakran <vineet789thakran@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/6] usb: gadget: f_uac2: use per-instance feature unit IDs in control requests
-Date: Sat,  5 Dec 2026 11:08:26 +0000
-Message-ID: <20261205110831.204588-2-vineet789thakran@gmail.com>
+Subject: [PATCH v2 2/6] usb: gadget: f_uac2: serialize bind with a mutex
+Date: Sat,  5 Dec 2026 11:08:27 +0000
+Message-ID: <20261205110831.204588-3-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261205110831.204588-1-vineet789thakran@gmail.com>
 References: <20261205110831.204588-1-vineet789thakran@gmail.com>
@@ -103,125 +103,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The class-specific control request handlers look up the feature unit
-IDs through the file-scope in_feature_unit_desc/out_feature_unit_desc
-pointers. These pointers are shared by every f_uac2 instance, but each
-instance allocates its own descriptors in afunc_bind() and
-afunc_unbind() frees them and sets the pointers to NULL.
+afunc_bind() sets up descriptors that are shared by all f_uac2
+instances: setup_descriptor() rebuilds the static fs/hs/ss descriptor
+arrays, and the feature unit descriptors live in the file-scope
+in_feature_unit_desc/out_feature_unit_desc pointers, which
+afunc_unbind() frees.
 
-So once one instance unbinds, every other instance that is still bound
-dereferences a NULL pointer on the next feature unit control request
-from the host. With two gadgets, each with a uac2 function on its own
-UDC, unbinding the first gadget and connecting the second to a host
-gives:
+Nothing serializes this between instances. configfs only holds the
+per-gadget lock while binding, and the UDC core drops udc_lock before
+calling the gadget driver's bind(), so two gadgets bound to different
+UDCs can run afunc_bind() at the same time, or one can run afunc_bind()
+while the other runs afunc_unbind(). Binding and unbinding two such
+gadgets in parallel loops gives:
 
-  Unable to handle kernel NULL pointer dereference
-  pc : afunc_setup+0x2f8/0x568
+  BUG: KASAN: double-free in afunc_unbind+0x4c/0x70
 
-afunc_bind() already stores each unit ID in agdev->params.p_fu.id and
-agdev->params.c_fu.id, which live as long as the instance. Make the
-USB_IN_FU_ID()/USB_OUT_FU_ID() macros read those per-instance values
-instead, and fill them directly from the descriptors in afunc_bind().
+Add a file-scope mutex, as f_midi2 does with f_midi2_desc_mutex, and
+hold it in afunc_bind() from the first write to the shared descriptors
+until it returns, and around the frees in afunc_unbind().
 
-This also means nothing uses the feature unit descriptors after bind,
-which a later patch in this series relies on.
-
+Fixes: 3fa4eaa6c082 ("usb: gadget: f_uac2: disable IN/OUT ep if unused")
 Fixes: eaf6cbe09920 ("usb: gadget: f_uac2: add volume and mute support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
- drivers/usb/gadget/function/f_uac2.c | 30 ++++++++++++++--------------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+ drivers/usb/gadget/function/f_uac2.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/drivers/usb/gadget/function/f_uac2.c b/drivers/usb/gadget/function/f_uac2.c
-index a5f3d4d6c34b..dca8c6d7640c 100644
+index dca8c6d7640c..7a3179ad8f97 100644
 --- a/drivers/usb/gadget/function/f_uac2.c
 +++ b/drivers/usb/gadget/function/f_uac2.c
-@@ -31,8 +31,8 @@
-  */
- #define USB_OUT_CLK_ID	(out_clk_src_desc.bClockID)
- #define USB_IN_CLK_ID	(in_clk_src_desc.bClockID)
--#define USB_OUT_FU_ID	(out_feature_unit_desc->bUnitID)
--#define USB_IN_FU_ID	(in_feature_unit_desc->bUnitID)
-+#define USB_OUT_FU_ID(_agdev)	((_agdev)->params.c_fu.id)
-+#define USB_IN_FU_ID(_agdev)	((_agdev)->params.p_fu.id)
+@@ -13,6 +13,7 @@
+ #include <linux/usb/audio.h>
+ #include <linux/usb/audio-v2.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
  
- #define CONTROL_ABSENT	0
- #define CONTROL_RDONLY	1
-@@ -1340,7 +1340,7 @@ afunc_bind(struct usb_configuration *cfg, struct usb_function *fn)
- 			sizeof(agdev->params.p_srates));
- 	agdev->params.p_ssize = uac2_opts->p_ssize;
- 	if (FUIN_EN(uac2_opts)) {
--		agdev->params.p_fu.id = USB_IN_FU_ID;
-+		agdev->params.p_fu.id = in_feature_unit_desc->bUnitID;
- 		agdev->params.p_fu.mute_present = uac2_opts->p_mute_present;
- 		agdev->params.p_fu.volume_present = uac2_opts->p_volume_present;
- 		agdev->params.p_fu.volume_min = uac2_opts->p_volume_min;
-@@ -1352,7 +1352,7 @@ afunc_bind(struct usb_configuration *cfg, struct usb_function *fn)
- 			sizeof(agdev->params.c_srates));
- 	agdev->params.c_ssize = uac2_opts->c_ssize;
- 	if (FUOUT_EN(uac2_opts)) {
--		agdev->params.c_fu.id = USB_OUT_FU_ID;
-+		agdev->params.c_fu.id = out_feature_unit_desc->bUnitID;
- 		agdev->params.c_fu.mute_present = uac2_opts->c_mute_present;
- 		agdev->params.c_fu.volume_present = uac2_opts->c_volume_present;
- 		agdev->params.c_fu.volume_min = uac2_opts->c_volume_min;
-@@ -1586,11 +1586,11 @@ in_rq_cur(struct usb_function *fn, const struct usb_ctrlrequest *cr)
- 				"%s:%d control_selector=%d TODO!\n",
- 				__func__, __LINE__, control_selector);
- 		}
--	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID)) ||
--			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID))) {
-+	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev))) ||
-+			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(agdev)))) {
- 		unsigned int is_playback = 0;
+ #include "u_audio.h"
  
--		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID))
-+		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev)))
- 			is_playback = 1;
+@@ -246,6 +247,9 @@ static struct uac2_output_terminal_descriptor io_out_ot_desc = {
+ static struct uac2_feature_unit_descriptor *in_feature_unit_desc;
+ static struct uac2_feature_unit_descriptor *out_feature_unit_desc;
  
- 		if (control_selector == UAC_FU_MUTE) {
-@@ -1675,11 +1675,11 @@ in_rq_range(struct usb_function *fn, const struct usb_ctrlrequest *cr)
- 				"%s:%d control_selector=%d TODO!\n",
- 				__func__, __LINE__, control_selector);
- 		}
--	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID)) ||
--			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID))) {
-+	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev))) ||
-+			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(agdev)))) {
- 		unsigned int is_playback = 0;
++/* Serializes access to the descriptors shared by all instances */
++static DEFINE_MUTEX(f_uac2_desc_mutex);
++
+ static struct uac2_ac_header_descriptor ac_hdr_desc = {
+ 	.bLength = sizeof ac_hdr_desc,
+ 	.bDescriptorType = USB_DT_CS_INTERFACE,
+@@ -1059,6 +1063,8 @@ afunc_bind(struct usb_configuration *cfg, struct usb_function *fn)
+ 	if (ret)
+ 		return ret;
  
--		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID))
-+		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev)))
- 			is_playback = 1;
++	guard(mutex)(&f_uac2_desc_mutex);
++
+ 	strings_fn[STR_ASSOC].s = uac2_opts->function_name;
+ 	strings_fn[STR_IF_CTRL].s = uac2_opts->if_ctrl_name;
+ 	strings_fn[STR_CLKSRC_IN].s = uac2_opts->clksrc_in_name;
+@@ -2306,6 +2312,7 @@ static void afunc_unbind(struct usb_configuration *c, struct usb_function *f)
  
- 		if (control_selector == UAC_FU_VOLUME) {
-@@ -1765,11 +1765,11 @@ out_rq_cur_complete(struct usb_ep *ep, struct usb_request *req)
- 		return;
- 	}
+ 	agdev->gadget = NULL;
  
--	if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID)) ||
--		(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID))) {
-+	if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev))) ||
-+		(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(agdev)))) {
- 		unsigned int is_playback = 0;
- 
--		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID))
-+		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev)))
- 			is_playback = 1;
- 
- 		if (control_selector == UAC_FU_MUTE) {
-@@ -1819,8 +1819,8 @@ out_rq_cur(struct usb_function *fn, const struct usb_ctrlrequest *cr)
- 			req->complete = uac2_cs_control_sam_freq;
- 			return w_length;
- 		}
--	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID)) ||
--			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID))) {
-+	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev))) ||
-+			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(agdev)))) {
- 		memcpy(&uac2->setup_cr, cr, sizeof(*cr));
- 		req->context = agdev;
- 		req->complete = out_rq_cur_complete;
++	guard(mutex)(&f_uac2_desc_mutex);
+ 	kfree(out_feature_unit_desc);
+ 	out_feature_unit_desc = NULL;
+ 	kfree(in_feature_unit_desc);
 -- 
 2.43.0
 
