@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796467298;
-	b=JeD92soVY/DGhSHNJ4fsOfu6IvXM0oiEIGsTGU8umjx3HoIVwuxNtKCIE+RzJz1SHRzX
-	 6LPmRGcj0hCivQ2Oo9SNXMWWsZ7LqbIolf+3C90cIJeP6CQf7ZOjKKihouc7gdpItbtnN
-	 dpcxmTBdKWFpd4wKjaBh3MTbKH8KKTnmA7Mp2VOy5jSdFKfbWt6KEYuetHqnLLQZbJ+CL
-	 cQafww95zLyEPwvuudJ+Nm30NfmlBSYPhzJ+wgucBa7XhCcelogVeLQKZ21V3omUz1mFE
-	 GkVbVl0DMujSDcK3Oi+efaFExtNpvlHylKTKZyCbhgqSDESD3nQDm70PraZmyHbTeQQ==
+	t=1796467305;
+	b=188lbtUltvREP0DrN8FScOp0nXNXXc2S98LKF+pMD0z8i3Qpxlq5yrYY3KJDrwzblb5I
+	 HAeHSuRyZ97YvmcHIx1Broe5hJH9PjfEGAPQ/AiF8XGvsUpI8qZ6gZVxMT7YddsJl3vP0
+	 VAbQOgJT3+/y6VytXNHnxrw5d28FH7yD0DOW7Y/2ElFUcXu3FUQib57zBvFN9UVBHacdm
+	 jkEVE9GB1Db5bWaswMq5ZkwMA6s6PYIUi96QARDX1NhrWqjEcof8vVS5UfqVqzEIDDAJ9
+	 HORKpjtOHUjtl83rVgBet660blqTDABfI+fYPhK+nODGKyPHbZCRXr/PCIOv7iD3ajQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796467298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796467305;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
-	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=0rdKqW0sCfQTzeS7yaWfn5FVJ9B8B+m8yQL3uSGULhs=;
-	b=GfD1wyuWkGWYad7/WNaVRNKrwzxguGmy6r7gLaa23YvEwj88r5Jm5UquQMRHBFpVwPX5
-	 0neKyFJUCEiMfwn/YdMaCSFj376PPNbjZKFdc0niD+6nLgHGCFwYpqxPpcNkC6nSXaZvX
-	 dKWjZ4eOGYcukvthhFWXWVz4Bf2FmIZPb1ar+tLBypnME4TMzNpKSAaDerG7M+kc0SXvX
-	 8v8NPeIugPAarQ4oClovk9QNSfh0RMh7q1XyMHAygTXbRdRPtFc9GuoavzgyFpgvnHjqf
-	 crq3L/Ef8iKqik6sgy60PxxQqrb7Z+yE4Eb4GaV7+mcQoJBtYroOXM2PlRNCnte79Vw==
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-SA-Exim-Connect-IP:
+	 X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=pZGgMVnIJ+Pgh4zV9SZpRnoecgGOzFOQCCbTB+aHhco=;
+	b=JiVHjtMcsIJuJcW/hA1uxp3+qaYiMI9GmDb2oKsI051obcdtk8CAKJSfl8c2LAxieNk5
+	 0mJiOw3CMYYidqXRuZHCubOjehMvl88wXlyuZ3Kpxii9y2jOenSkTkJ0pjcsR0+mvl5aX
+	 cBxJ7Iv8cprE1ITX/H3ygeuJl49hBbobbEe2BgO2Na+QwtGFZbfy6w5R7jVMJbAvd+IDP
+	 zyvK4pLWOi4s6NHV8E7ThwPYYa1xPy+jISjLdNiS+p+dgppT29VzhYnRSd8fuOh418+5s
+	 zoG+g1AYBDYkRY3cz/up7Hg8cnixvR+qm6KsUnAuNAF12bp+oE80anEj12SY+D+xHRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTCl4GUI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzbNRJvx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3173A606A69C;
-	Sat,  5 Dec 2026 10:41:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11AB7606A682;
+	Sat,  5 Dec 2026 10:41:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTCl4GUI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D45C01F00A10;
-	Sat,  5 Dec 2026 10:41:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzbNRJvx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0F381F00A12;
+	Sat,  5 Dec 2026 10:41:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796467297;
-	bh=0rdKqW0sCfQTzeS7yaWfn5FVJ9B8B+m8yQL3uSGULhs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QTCl4GUIDytChYfg5YdwpM7KYQ12vURVJjHrgX7T1IjRZdK1h1eYZJ96kS+xq8CLR
-	 sTJJ9JUaCsOXtbHTPad9nGyXFzgJgwY/6t1EsYwFJ77rAWlz5SEMmngng4/bI+PEkF
-	 KzUs4PLwZWBwWglgtod4chLN7tAC3BYoIw2O/s9zmhpTi6bnGBiPlrdx4zeYqxSIi1
-	 ELpFPuiEAN5PoZFOWrY1OwmtpsgYvvPs6SCGZXIaKIC6jSXyhKdT2z6WfRB4TXwHZ1
-	 W4EgHyDuyMr4e4wR0OASJeWBrYhlXt6lFBVJvJsE+7YjQyzH42BcSIDWViImIHqVD/
-	 6teogBDZvs7TA==
+	s=k20260515; t=1796467304;
+	bh=pZGgMVnIJ+Pgh4zV9SZpRnoecgGOzFOQCCbTB+aHhco=;
+	h=From:To:Cc:Subject:Date;
+	b=YzbNRJvxPBA47cDI0wQ2yfCMalzSi3RDwgUbuQP+eQdeww8TlFLBXbPybufj6GIF3
+	 HDSsF1S+m2cqBV6Q1ztgC3me16IqtcYjYgLroPZm58oF+HwHs8au38SjB94Xknu2k6
+	 dDIfng5o+DR9pk9NbVLaCkObHiCNOPAlumUacjRgAOEKoc8oML48c8KcIqaJDi4JUl
+	 E5bLCSWHhzsNmbG17YE5V9SaWUvvm5+WlwYIZcyXjY5vljBbJHdB5KMOZmoYv/uhRj
+	 bEFKy1FGNJBqn0IHVF0K/Syo1w1QcA9qVVglyjARqsRhdZlwUELWcjbq63z8ZU2Bjc
+	 Pv+fAbc8IE+dw==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xZnCx-00000007UT8-2YIA;
-	Sat, 05 Dec 2026 10:41:36 +0000
+	id 1xZnD5-00000007UWT-1AI2;
+	Sat, 05 Dec 2026 10:41:43 +0000
 From: Marc Zyngier <maz@kernel.org>
 To: kvmarm@lists.linux.dev,
 	kvm@vger.kernel.org,
@@ -59,12 +58,10 @@ Cc: Steffen Eiden <seiden@linux.ibm.com>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Paolo Bonzini <pbonzini@redhat.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 6.12.y 1/5] KVM: arm64: vgic-its: Stop the VM when handling MOVALL
-Date: Sat,  5 Dec 2026 10:41:27 +0000
-Message-ID: <20261205104132.1432014-2-maz@kernel.org>
+Subject: [PATCH 6.6.y 0/5] KVM/arm64 stable fixes
+Date: Sat,  5 Dec 2026 10:41:33 +0000
+Message-ID: <20261205104138.1432063-1-maz@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205104132.1432014-1-maz@kernel.org>
-References: <20261205104132.1432014-1-maz@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,56 +77,40 @@ X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-commit b31bce255a009b17c26bcada1f23c15ebc3fbff1 upstream.
+    - Make the ITS MOVALL command a full synchronisation point for the
+      whole VM, stopping it so that the command can execute withough
+      having to fight for locks.
 
-MOVALL is a royal pain, as it requires us to iterate over all the LPIs
-and move them around if they are on the correct source vcpu, and
-requiring locking for each of them.
+    - Bound PINTID during ITE table restore, avoiding the possibility
+      that the guest plants an out-of-range LPI INTID in its own
+      in-memory ITS tables prior to restore.
 
-This locking can result in contention for vcpus that enter and exit
-the guest, and hinders forward progress. In order to make sure such
-process is not contended, just stop the VM altogether.
+    - Do not blindly trust the vINTID field coming from KVM, and
+      reject anything that is out of the boundaries that the hardware
+      ITS is configured to support.
 
-Nobody in their right mind uses MOVALL anyway, as this is a rather
-braindead aspect of the GICv3 architecture.
+    - Add signal_pending checks to the scan_its_table() loop; device
+      table entries with num_eventid_bits = 16 (or 65536 EventIDs per
+      device) are valid but takes a long time to restore.
 
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
-Link: https://patch.msgid.link/20261015100539.1011760-8-maz@kernel.org
-Signed-off-by: Marc Zyngier <maz@kernel.org>
----
- arch/arm64/kvm/vgic/vgic-its.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+    - Remove quadratic complexity from the algorithm used to prune
+      IRQs sitting in the AP list has a quadratic complexity, and
+      simplify the locking while at that.
 
-diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-its.c
-index cff18e79a3ac5..b4bf9dc811e2f 100644
---- a/arch/arm64/kvm/vgic/vgic-its.c
-+++ b/arch/arm64/kvm/vgic/vgic-its.c
-@@ -1421,6 +1421,15 @@ static int vgic_its_cmd_handle_movall(struct kvm *kvm, struct vgic_its *its,
- 	if (vcpu1 == vcpu2)
- 		return 0;
- 
-+	/*
-+	 * Bulk operations such as MOVALL are a pain, as they can clash
-+	 * badly locking-wise with other vcpus entering and exiting the
-+	 * guest, should they be affected by it. Stopping the guest is a
-+	 * safer bet to ensure uncontended access and ultimately forward
-+	 * progress. Yeah...
-+	 */
-+	kvm_arm_halt_guest(kvm);
-+
- 	xa_for_each(&dist->lpi_xa, intid, irq) {
- 		irq = vgic_get_irq(kvm, NULL, intid);
- 		if (!irq)
-@@ -1433,6 +1442,8 @@ static int vgic_its_cmd_handle_movall(struct kvm *kvm, struct vgic_its *its,
- 
- 	vgic_its_invalidate_cache(its);
- 
-+	kvm_arm_resume_guest(kvm);
-+
- 	return 0;
- }
- 
+Marc Zyngier (3):
+  KVM: arm64: vgic-its: Stop the VM when handling MOVALL
+  irqchip/gic-v4: Contain VMAPTI vINTID to the expected boundaries
+  KVM: arm64: vgic: Linearise AP list pruning process
+
+Raghavendra Rao Ananta (2):
+  KVM: arm64: vgic-its: Bound PINTID during ITE table restore
+  KVM: arm64: vgic-its: Add signal checks in scan_its_table()
+
+ arch/arm64/kvm/vgic/vgic-its.c   |  19 +++-
+ arch/arm64/kvm/vgic/vgic.c       | 170 ++++++++++++++++---------------
+ drivers/irqchip/irq-gic-v3-its.c |   3 +-
+ 3 files changed, 107 insertions(+), 85 deletions(-)
+
 -- 
 2.47.3
 
