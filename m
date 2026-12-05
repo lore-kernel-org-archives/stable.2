@@ -1,93 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452908;
-	b=bG2dbvdWq1ml4FDG2UIzyEKc15dwbBzdE6bCyhPvNlCW60IiEno8TX5n9RBWqGZQcdFE
-	 cjaHwsNk3LaAWft4Tqvk8Ioe/mu8iFushmtigUvk7t+KlS5Yi7ViL81K1Vf3UIAkkSkCp
-	 ue0vzR/bpc/t3IfsAs20zHBQNfFXWEI/+Aayk2Pz5DZDxFFOV3qDeN5FurZI+Ws1jzVIY
-	 1Jz/2Q0TvmE9cL26EdSoxlK41R4ppHn595lhbTTGCfQEmOtq5l9m9pGZ/B9pHezarNJA0
-	 mU8T8aiFvEk9ttUkTnQ9CZjQ1S6OLP1MR8OnaFZUtyOjP9iW5XY685Ae7jsnvGkgMAw==
+	t=1796453082;
+	b=O8s1qLqILnutY5Ekj1RxLgxiLMJJhKBuOy5QT8TuoKO9GRi7VjI11Im+fpbMGtEtvJgD
+	 ioFZmpoRpesjFEpuAo6/5cmrsyEdclW0ONdQ+kgOAuEn5rowme9f0p8UsFZJQpS7X0dcE
+	 8hsFPJ8tJeCY/kXFv87OtRju4t0iFHqSemCs3HwWCnHWzfMCnsSV7kABGoNxGcgsRpJ4m
+	 Df/mVY5TvzL8BjG/z6WveZX5WHIoO5UljTv6a7ehsuLF9zv1KnrUMt7tHUwBIpdguiShV
+	 28AtWQ5N6Py6136+SzZxokNIkHgtrCVco6OhvOLu3yfE7p8hFj6O3DjCnZGPKzSXgBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452908;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Y2CYxdTEQlIYDJ/PO+onLHyNtK6R9J7wKImp/D719+M=;
-	b=hdZ5MbiZQ+K+awosAYh3X2isoBNIbBCGWw57enSbu5b+gdQywEipxijXLNh/lLElfCyT
-	 aEKeMlivJvuULu7KkAQN6mLz8R2FJmGV/6xRK0HSgywLyc/vIDJxSWsSYRdda0PiWIsti
-	 T30avNhlnBPRoP+tjzDbd8AWwNYHjHdk2mvl3Mt1Par5cvRKZFFPj4Htezwxe/KiaQ9ox
-	 z80Iqw/ssD+/ovMpBIcTg7uXctMLpmS3xInHDSfH+sFBf+4Xlb7GJ31f0OD3M1jy6b2Nl
-	 Oqr+H2tnGQsiwyrHpALbPPEZ+hc9aFp/zy92jCaxVLm9omM/GsM2SmhpU3cdEdJbSxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453082;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=vnVYEOrEIx+Oc5FKoI3mJ0b3BsLcSoRSPvN12pZWLuI=;
+	b=tD76LYMFMkciUMSud0shzwwjYB4eQoQW9BqLYI2w6SmqRltPvof8+vXBbMHiGUeXy/M7
+	 O26cWz6lWwlx5j160F82FfFqn3twteQ8QVQLeyWSXN/5vovBsC0IuSZSsdrWGOJdz48Ie
+	 LTuBRIw+SeTqWBSGjARKtcEqt5q2xUXRRYzIyxjn6xYPq0ANJFgRCuGEH9S3ksXALfK0x
+	 Y8zJ3RnZyFwqwh5GDrJzdNwoDHo8A9/ldcmvVYU7IuytJ2+nKgMSFQeqrXRrNKeWIXqd1
+	 xBohXNkjHzSrmf7BAEEO3eFxmOJ3JkzLN/x+NVyOR0pci1bd9iC5wQJZQKqs2UrcKjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rm+T20FY;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYv75avu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12CD1606A330
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 06:41:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12CD1606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C744606A33A;
+	Sat,  5 Dec 2026 06:44:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rm+T20FY
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3869f03af6aso2092544eec.1
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 22:41:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452907; x=1797057707; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Y2CYxdTEQlIYDJ/PO+onLHyNtK6R9J7wKImp/D719+M=;
-        b=rm+T20FYhhd4cWOdBQYEmbmlp4hPz2YC6I74unls1pXh7vYfTkbJYZ4/L4Tm0QjLtl
-         lJjLqnBYq5BFuPOuBJHHSQpl5eX4OSPvyYzSTM4n3lUiCgZgOrOwSoueBRirm+psPRG5
-         OSlcFv/pRc9mq1EAqX0Qxo0Rnccr+6/8dGJilL59thgcdcS0/inIVq7W+6BxIReDTHPM
-         T/uZ8zVRir6hIoskej7akoY1rAFchWs9JLL2KESht+EMEsXSWWyCznrR9Mee4/Hl8IXj
-         wWL59XW+lBxAOq4c4XskNwA2L/h1R8d2GZ+7qTwExiEeazq+IawRBr347kGG7N2PkI1k
-         eC8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452907; x=1797057707;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Y2CYxdTEQlIYDJ/PO+onLHyNtK6R9J7wKImp/D719+M=;
-        b=cuutjUbbMZIVKhhg/3RlcLhlaKE44KBuksdM8T+ozH6r/eGmv29XeylfhXSrz59naT
-         fI2GyntfpTNrDQRH75kMHaRfavTfMQ8IZ4W1ApRc9Recuv2OBwincoNmBx/a+6s+Rfu5
-         F3NhsORn05r7o92cALLkgY4aQzp88S5RI5eGI5G66uJFT799d0RMwFdKH94OfYDRvXmE
-         q42DbzbqcCcCgQSzHbP/lKbBM5FWrHbPYRt5gWa8SWyK/2TxtTZQwtvJrzOadzhDD8nf
-         KpQR3ehZIqtOfqK/yGHLMnB+aSGbd4imZVBnXipNs+nemdcuYVItrlh/JrzoYXiwLSW2
-         hpAQ==
-X-Forwarded-Encrypted: i=1; AL+hErGG/QuxDIscr0WjzV+peU5NHDS6sHzVfmQKtXsoKuEABZbhrsqckR+FsYfBvf6PmHIPA9FZs44=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8nR1benm5LMUo/80P9B39Tijata2SttkPNYtYqtnAur5WBN08
-	VYfxhlMAwEQZPWlEnF70nad9Qi277m3BXv76NdYLq28u0i9rSMfSjJid
-X-Gm-Gg: AZFdTZekeNff6t3I3sx8z1SrqOpVqcwbghUMQU9TD5pyA1olj4rmgDZ6iClM6Ey6rS+
-	xW+Md3+RN1ixE7IdBd1FaSJeLIYelUdH8jui91ZfRhvz5jJya4m1+EyIglP/Ylh+sF5v3IVPnQM
-	r25Zxx7t7tOcPE0SBZGEGaPf1TePspZxsGYJg5Ws0Dr+PHCOf6j2eA6Y0QWvnq56xzEbFJ0DryL
-	zmIWPTZVHHRj4CZBtS0e9dT0lJPIgxP2McqyOLksLSMgw6Sbs43cC2I3b0m/E7/bJHG/Ff8jnFP
-	EFfxOssPkFxR/fScxlkIV90MD1C4ROJsu/KKxik/Zh+7Gv0qbxZCGa6q+dKuRclY4DhxOLY48aP
-	pq/34ojumAhAOhKDtt0CKPpd0/0ATRbMY3nxuiFU9ZxzAmgTI+f3qP9o2nWE6XO7wurFVSvVkcz
-	bTG2pSy1US7zV75tyAeYkJhxYoDp/cPGq4cSEVVZUlSuQa73wSAszLbVK+NmB2fgvi7GsbLDo57
-	M2p/T7koWje0XL9ylcqk9fzAZuhpB40LvXVhFXgBrDwITJnLmadTyYs7Xy5UkPL/tjxVI9WP98N
-	dTVeF+UE1XCsZEVluqo2fMFvPElXFMsOMEPuFJj3h1WJVVimMcV1ol9PDRtYByIrGV4=
-X-Received: by 2002:a05:693c:820d:b0:386:ac78:a2c4 with SMTP id 5a478bee46e88-38742d8caf6mr7402295eec.17.1796452907110;
-        Fri, 04 Dec 2026 22:41:47 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207a50fsm14736951eec.1.2026.12.04.22.41.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:41:46 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org,
-	Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] dmaengine: ioatdma: fix the source count check for XOR validate via PQ
-Date: Fri,  4 Dec 2026 22:41:37 -0800
-Message-Id: <20261205064137.2527034-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYv75avu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C8221F0092B;
+	Sat,  5 Dec 2026 06:44:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796453081;
+	bh=vnVYEOrEIx+Oc5FKoI3mJ0b3BsLcSoRSPvN12pZWLuI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fYv75avu+EOiX3WpdGNR9BVCrtbxzzhOxOQCdSwbDaUANuahG543eQPrFJGgyc3u/
+	 BLfjwV+aqfnstOQD8xiQ2gMwB6dXWs6RwWBHX8KL1/vjBmBsfsCxYXzaK0/jyKUQlA
+	 aOeI4AM55V4SCG5tFPDVmstSFKUfR2vaFcs18C1HNDdWKA0BVtTYlXYpBh9zPWcDn/
+	 OHrMmntRuHuPn8VxLpM6GGg6BdVwcZSitLTI07Obw4s7fVxu901hBYCbr2llxJdAO6
+	 jOGdB6SnmwpxS6VjZ20zJVqQPTSN2Eb6Mv6RFj17QQ3uAwZz4x2ZpczYZXsTL2u0mY
+	 xHtckKKRhdGpA==
+Subject: Re: [PATCH net v2 2/2] nfc: rawsock: move nfc_deactivate_target() to
+ rawsock_release()
+From: netdev-bot+sashiko@kernel.org
+To: luob87709@gmail.com
+Cc: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, oe-linux-nfc@lists.linux.dev,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Sat, 05 Dec 2026 06:44:40 +0000
+Message-ID: <179645308074.3146.1852550158044237615@kernel.org>
+In-Reply-To: <20261204060651.488-3-luob87709@gmail.com>
+References: <20261204060651.488-3-luob87709@gmail.com>
+X-sashiko-severity: Critical
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,64 +63,144 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-When the channel has PQ but no XOR, XOR validation is done with a PQ
-validate descriptor. ioat_prep_pqxor_val() passes src[0] as the P
-result and the other src_cnt - 1 buffers as sources. But it picks
-the 16-source helper by looking at src_cnt, not src_cnt - 1.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-So a 9-source XOR validation reaches __ioat_prep_pq16_lock() with 8
-sources. That function only handles 9 to 16 sources. It allocates the
-smallest super extended descriptor for 8 sources, and
-src16_cnt_to_hw(8) wraps to 7 in the 3-bit field, which means 16
-sources to the hardware. The engine then reads source entries from
-memory past the allocated descriptor.
+Critical: 1 · High: 0 · Medium: 0 · Low: 1
 
-Choose the helper by the number of sources that are passed on, as
-ioat_prep_pqxor() and ioat_prep_pq() do. An 8-source validation then
-uses __ioat_prep_pq_lock(), which handles up to 8.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Only hardware with RAID16SS and PQ but without XOR uses this path.
+- [Critical] This patch moves nfc_deactivate_target() out of
+  rawsock_destruct() and into rawsock_release() in net/nfc/rawsock.c.
+- [Low] The commit's Author field has no real name: `luob87709@gmail.com
+  <luob87709@gmail.com>`.
 
-This was found by an LLM-based audit that checks code against the rules
-stated in kernel comments.
+--
 
-Fixes: 7727eaa4490b ("ioatdma: Adding support for 16 src PQ ops and super extended descriptors")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
----
+nfc: rawsock: move nfc_deactivate_target() to rawsock_release()
 
-Notes:
-    This was found by an LLM-based audit, part of research at UCSB SecLab.
-    An LLM turned a kernel comment into a rule, and three LLM votes checked
-    the code against it. The fix and changelog were drafted with GLM-5.3,
-    then checked against the source and partly rewritten with Claude Opus
-    5.5. I reviewed the patch and take responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
-    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
-    reproducer. I do not have this hardware.
+This moves the nfc_deactivate_target() call out of rawsock_destruct() and
+into rawsock_release(), where it runs after tx_work has been cancelled.
+The goal is to stop the synchronous NCI deactivate request from running
+on ndev->rx_wq when an in-flight data exchange drops the last socket
+reference. nfc_put_device() stays in rawsock_destruct().
 
- drivers/dma/ioat/prep.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> Fixes: 23b7869c0fd0 ("NFC: add the NFC socket raw protocol")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
 
-diff --git a/drivers/dma/ioat/prep.c b/drivers/dma/ioat/prep.c
-index 033d9f2b3e2a..0a255f28d903 100644
---- a/drivers/dma/ioat/prep.c
-+++ b/drivers/dma/ioat/prep.c
-@@ -694,7 +694,8 @@ ioat_prep_pqxor_val(struct dma_chan *chan, dma_addr_t *src,
- 	flags |= DMA_PREP_PQ_DISABLE_Q;
- 	pq[1] = pq[0]; /* specify valid address for disabled result */
- 
--	return src_cnt_flags(src_cnt, flags) > 8 ?
-+	/* src[0] is the destination, so src_cnt - 1 sources are passed on */
-+	return src_cnt_flags(src_cnt - 1, flags) > 8 ?
- 		__ioat_prep_pq16_lock(chan, result, pq, &src[1], src_cnt - 1,
- 				       scf, len, flags) :
- 		__ioat_prep_pq_lock(chan, result, pq, &src[1], src_cnt - 1,
+[Severity: Low]
+This isn't a bug, but the Author field on this commit is only the bare
+address "luob87709@gmail.com <luob87709@gmail.com>". It doesn't match the
+name in the Signed-off-by line above, and the SoB name also includes an
+affiliation string.
 
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+The previous patch in this series, "nfc: rawsock: serialize SEND_SHUTDOWN
+and write queue teardown", has the same mismatch. checkpatch reports it as
+a From:/Signed-off-by: name mismatch. It may come from the b4 web relay
+mentioned in the v2 changelog.
+
+Would a "From: Bin Luo <luob87709@gmail.com>" line in the body, plus a SoB
+without the affiliation, record the authorship correctly?
+
+> diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
+> index 291f509f07caf..e2a9a2b0bf5f9 100644
+> --- a/net/nfc/rawsock.c
+> +++ b/net/nfc/rawsock.c
+> @@ -78,6 +78,10 @@ static int rawsock_release(struct socket *sock)
+>  		__rawsock_write_queue_purge(sk);
+>  		spin_unlock_bh(&sk->sk_write_queue.lock);
+>  		cancel_work_sync(&nfc_rawsock(sk)->tx_work);
+> +
+> +		nfc_deactivate_target(nfc_rawsock(sk)->dev,
+> +				      nfc_rawsock(sk)->target_idx,
+> +				      NFC_TARGET_MODE_IDLE);
+>  	}
+
+[Severity: Critical]
+Can this deactivation now race with a data exchange from this same socket
+that is still in flight?
+
+cancel_work_sync() only waits for rawsock_tx_work() to return. It doesn't
+wait for the nfc_data_exchange() that rawsock_tx_work() already
+submitted, and that exchange holds its own sock_hold() reference.
+
+Before this patch, rawsock_destruct() could only run after
+rawsock_data_exchange_complete() dropped that reference. So deactivation
+always happened after the driver was done with the response.
+
+On pn533 the two sides look like this:
+
+close() side:
+rawsock_release()
+  nfc_deactivate_target()
+    device_lock(&dev->dev)
+    pn533_deactivate_target()
+      skb_queue_purge(&dev->resp_q);
+
+dev->wq side, without device_lock:
+pn533_wq_cmd_complete()
+  pn533_send_async_complete()
+    pn533_data_exchange_complete()
+      skb_queue_tail(&dev->resp_q, resp);
+      ...
+      skb = pn533_build_response(dev);
+
+Suppose the purge runs after skb_queue_tail(). Then resp is already freed
+and pn533_build_response() finds resp_q empty and returns NULL. After
+that, pn533_data_exchange_complete() does:
+
+	skb = pn533_build_response(dev);
+	if (!skb) {
+		rc = -ENOMEM;
+		goto error;
+	}
+	...
+error:
+	dev_kfree_skb(resp);
+
+Doesn't that free resp a second time?
+
+Chained (MI) responses can leave several skbs on resp_q. In that case
+pn533_build_response() walks the queue without the queue lock:
+
+	skb_queue_walk_safe(&dev->resp_q, tmp, t) {
+		memcpy(skb->data + tmp_len, tmp->data, tmp->len);
+
+Could a concurrent purge turn this into a use-after-free read and a
+corrupted list walk?
+
+This also looks reachable without privileges now:
+
+  - rawsock_create() checks CAP_NET_RAW only for SOCK_RAW.
+  - nfc_sock_create(), rawsock_connect() and rawsock_sendmsg() don't
+    check anything.
+
+Before this patch, deactivating pn533 during an in-flight exchange (pn533
+has no check_presence op) needed NFC_CMD_DEACTIVATE_TARGET or
+NFC_CMD_ACTIVATE_TARGET. Both are GENL_ADMIN_PERM. A second socket can't
+do it either, because nfc_activate_target() returns -EBUSY while a target
+is active.
+
+The unlocked resp_q handling in pn533 predates this patch. What's new is
+the trigger: an unprivileged SOCK_SEQPACKET socket can send one frame and
+then call close() while the response is still being processed on
+dev->wq.
+
+Could the in-flight exchange be waited for or aborted before
+nfc_deactivate_target() is called here? Another option is to avoid the
+destruct-time deactivation some other way that doesn't run it alongside
+driver completions.
+
+>  
+>  	sock_orphan(sk);
+
+[ ... ]
+
 -- 
-2.25.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204060651.488-1-luob87709%40gmail.com
