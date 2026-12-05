@@ -1,94 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796465215;
-	b=J8sc+eotc240i27KFiApxNvUG1W7SY4tgZGnUxVxT7piM6c9uk8ziZqdmjrupuGUH9ez
-	 8mTrxrsh1Ny8+T/hfqB2T8lpuq+6OQfva2VJAAkB9Bl/kT4nZflZaEaOwxZydNO9hg1Gr
-	 +/6qB4YVOEYopKmhmS6FVrnWYHgsytIsKLTDX75y471sh4evyBHOd4N25jlKLpHgcCyUh
-	 dWriJP4Uk0JmrbHqf8ZF5s8t5nCGmMMpH8qZC26F2k9iZoC8jt/yYwNlENHPlygaTfYai
-	 VMJ3UwU+T0Ju2F24V39BKfmQJ8CHBzFuep0p4PS/Qvkjt42ty73lX/3FhCjbjatyRdQ==
+	t=1796466113;
+	b=nn3X6putCnAAPf6x5AdIdWViqXWl32ztzVQQa0jA9MQIwTpl/Qyff05R9JbC89o9K/z7
+	 A0NhbCPIauBqt2Gm06Z/Xtk71SKLHAFvunKZ2m0ayt3EG64DFf/jhkRcr6Ar+uOFTfGy+
+	 Hhwk/abC1psayHOIGTbK340OMwXT/fi+XXhEeWYfGM1BB6j+C2QKzAay7n4uW+FPzANqI
+	 cL6IYl1Ra52P5wBElyrTgf1lUXbVl8d56ZdVINHQldbAxRI5LkhauHRfziEi+NvRbfw21
+	 IJHtlHuB5pWX08EmyTHguOMlvJpnt78LaqeZKFp4KZcl1cTWoZ/DKHKn85RetcEBT3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796465215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796466113;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=be2cYY1kcz4lTb32EB8lEH9cPT3LeL8YKYLRbuILN5k=;
-	b=4JJwuWADbhPABkxoD6QuG64cpGJ/9FnGeWpa+/49BcNw9TK3+u7sVMbNiVBRaZT31Js9
-	 HZuXcdI/ytXcVbQG/X192PxvhhtkWJODIPBmqmJp+1jqtySG4EzmgygwISYFfsR8pQsy5
-	 c5XHSAL3Vztgst9vTLNJQLdHCMGnGCxWxp9Ib8jxPCwkhQ9OsJEtv4rM0b5eUTbLICxjg
-	 M1n6aMmLTAlfazCKypm3XICAnyRDQNU2WtGE+72T1axaEJKCOohAvMU0uJhkvnHrU7WH6
-	 D+LuOKONID8teniK6II4r1ZZlcmlxJoEuDGWYw+1be/k/nj6e9K95SddEFrXVQlXJRw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=8G9u8/l18mWm01yRsxLA5iTtX3DIirGBz6bXb7KmbZI=;
+	b=ntf4lSIV3z4masrcmzGrwcC4sMIU2u8JAXwmAUObCnKKin92gY1578iU6MKDxRhrw+2X
+	 karLzImZmwN+a2g49yrnC0KxwdE9Fa1FMIL/XTSBI/2iRQD76hf6H8XrOxIdSUJKANkPA
+	 dWTLUA0UTq9CTYeH2sW0z9NunbbwHnsmDiulVNJfDr2q6xtlfHxTr/U0+QUtxsxD27sKx
+	 vD8jDQ3caKciIzwfow+BkNcvFMt4ni5tuJrXT0Tn2IpsKZIXSmEKmURyDCRKqh5cB9pJS
+	 GfgSpPZjKfRAf3PDYyRZkP6AEfXhUNQFpj2YfxqeQyOYcWDl+HNne0M4A1YJDOzjnYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DC2jq7DT;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	dmarc=pass header.from=e2b.dev;
+	spf=pass smtp.mailfrom=e2b.dev;
+	dkim=pass header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=V4rjYXWP;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CC66606A322
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 10:06:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CC66606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9F5606A32F
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 10:21:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD9F5606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=e2b.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=e2b.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DC2jq7DT
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cdd9d0c9bbdso1263849a12.1
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 02:06:54 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=V4rjYXWP
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so1341606f8f.1
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 02:21:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796465214; x=1797070014; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=be2cYY1kcz4lTb32EB8lEH9cPT3LeL8YKYLRbuILN5k=;
-        b=DC2jq7DThNXu5fqIJ+s6jgL6Ket/L+Sh/84cw6JdrAG61dikrDoc0L6uAIFXoGEhsl
-         hKeiIAVtIlMT1XYD0pDx5nOy7psMkwPGv8VA7YDrRTYieOxA8NDTB75J3cpqkWtO8l4N
-         nK7mg878W4Z5eD6ydKMmKx6ZwN7UE5KRw9eKzGU2wGoExIbjNfEOb0I27WuKFFA28I9g
-         YcS2Prp/9AN2gAupHNLAiInOTqCPL7Qx1k9nCUK390SeBYJg+HaDPSHiVEczhovc58fx
-         5Yz+DLfNsncsPGD/ZkAOcwCmQY1C1uk3HZNebA5ss10rNQaSSUZpfJ85OgLEHhzVJZ2t
-         NDog==
+        d=e2b.dev; s=google; t=1796466111; x=1797070911; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8G9u8/l18mWm01yRsxLA5iTtX3DIirGBz6bXb7KmbZI=;
+        b=V4rjYXWPM5Q5q2FrbIF0+CgZiNTvgGdDfdzyaMCMzshcmbY9rjlafv7q08pItQk+D2
+         KGioJudCJVJJESVrYwIB89EkNxcObwYzGtxgNr850Lc+BSTi6XCzoozwQVjt9FjycU+x
+         pYx7pt5k5Xl0J1r58V6+fB0aLsiGcdd9SsGhld7GorGHokzAtbm6mc+HnQqgdImhFdBU
+         CfBAnu8AGRQYKAScOfkTvJ+StrRR8aCOAfdygKg7weWnQUDF/eXfkNTpFnacFdUpq+jy
+         pg6uO4himjTmzAJHtWM5PWrcWcSj42XKJVoEhq68TOYpPIfT8ze/jMHrRVoredYlo0/O
+         D24g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796465214; x=1797070014;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=be2cYY1kcz4lTb32EB8lEH9cPT3LeL8YKYLRbuILN5k=;
-        b=DLE+U53ymVF+pRvRBanPMBCUdih6wkCa+urjNpvW37vHKTsnnGGHf0TfXKBGJV/XSw
-         Bq/kXlCgIQIytMJoN1TR/8db1z/Y0BCTs2lJYwz3FFILTv+AL5lJJVL7OsOiEOIqYQwY
-         0Bwuhqslub+1tccdHrxrRjZ2BmX5RM4rHzXkOggV8Ih5r/ONiJEUtlPJy/CfFO7MztJ+
-         LHR7a9tlogPogyh2lvF2wAJNneI3Zn7ZGFJizlAvHVxlY5ZVKcOCiugimi95ERat4aq9
-         EYok8JVZ7EVzk7aVwDvfdxG0KL0ZjAlcrNXCcDIYkR1pnZXwAKvHMm2/inwI5a+/Iv4j
-         jv4Q==
-X-Forwarded-Encrypted: i=1; AL+hErHc51OAjP45nT9ZET/SDdbh8v4zD3FqtEZMNktZ+lK+v9M57cQpgHJJT0MeAP6UXIeOR3HJ8lM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Lkcq+WY0nFI7Qso00+tbz+SsIwi8rij3ulj6iqabUNMZSOUlZ
-	b3YnLdxGESyO4EgPDXZRCIrO1GbE9f9CT6kToYcGPKckX3+TzxiQpYfs
-X-Gm-Gg: AZFdTZfFV6JWTsoL83XZtrtv+0cPdgy1lFHSx0gbaGwaYKbeBjPgIOxXX5+WW9q6qll
-	6AKS7hy9tqKTYOThw8ncAoFvc41bpVYr4Yj/e/dOEGXP/5Hi62Rvv28rrUxcv/F4fhui9QaT88b
-	wwW6gagsNTxclJiuPsaFlCechWdDgTAlMVZBtb2nnkeXGwZ2usS9Nb5/yaNuzON5TTyGF+7uXkk
-	1A4cBAqI/l54MLw3360ypEd/BHHlnR+Qd2XwF4KVrS8L9tXT6pUaA59+ikoIW32Fp3S4OnIc7PE
-	OIIGS7lEmlZ/jx1W/9KR8bCHEipseVarff/EFwMuSuQvGZZFEmyr0MBx8PEXov5MMHBSA/Lw/qD
-	paFLm1fXUanJ8m9Pd2rbkmdqBDTKB9q2ILLlecgov1z7/dZqQtUGQh297RHBU0Mp90BPG5ChTV2
-	ndVicy7CXvDlmjUd0SO8wj23s4VKvYJkjXVrAqLD2hBTM3rsdWkVp+WeLUwJMP74jTitOs26+ct
-	EhGz437O3Jti35UEe0Y8h1jj5AGYI2p9KsxSdCD6dOYnHEdwew3fUU2RgSWA/qyHVYEOjvM6wmx
-	I+KTj/uFWa9LYwcINoPyUXLANpQif/zK36vQhYzVaw==
-X-Received: by 2002:a05:6a21:8cc1:b0:3e2:ea7:618 with SMTP id adf61e73a8af0-41561745001mr4489394637.18.1796465213365;
-        Sat, 05 Dec 2026 02:06:53 -0800 (PST)
-Received: from ustb520lab-MS-7E07.. ([115.25.44.221])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237e81c0sm2656666a12.26.2026.12.05.02.06.49
+        d=1e100.net; s=20260707; t=1796466111; x=1797070911;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8G9u8/l18mWm01yRsxLA5iTtX3DIirGBz6bXb7KmbZI=;
+        b=X+dxqGsrsOtNpEF4nVOQHLbt6097yf55eWJiB3W1SOcyhCUjhopZTWVSI9CfZ4YT8i
+         FN69BnvlEagkrGBHNNYb6Tt6p4gaykoIWamAgIazCaAC2TFhrBbq2sv6OBFR0O87OSUT
+         kF2Dcai51QbDQVDrixsn9oudUcqGp28MGOkpr+QLih9ycxMzcirPzZSSbxBqQVV+90xy
+         FFgL6R8qtKveQ6nPAWqnpH5oQcZ+hpHPa0GZrFpdGYQGj31nCp59jGwiQlTuIgeNWgCZ
+         uGXyfQCLl770ZO6Y/9HwDUhCL2zqrnhOn1YTYPEFSoRZ4XG5iWk8q8RbmpO4JVZLUS5V
+         TW+g==
+X-Forwarded-Encrypted: i=1; AL+hErGLDnxiM51TSTjplGytpZj5/uFT/WZ6ak5sLeXctzpNxYG0LpicFI9JnWDXupAeIM5RNxiZRAI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Ah1c5RpOmoYMVy1BxRxewD/vWUvTNb4Zn4WFj0a7joIpYD821
+	T/JsDwUqr0rhV0itVYle15loo+iXbKWjTlzj36Kyr9SxIPkJQghGBscbpMUHgjrMpR0=
+X-Gm-Gg: AZFdTZd3DroBBxhwTOpYA1TMMyzF4glA0eQgdUKsp6OAPtbuPPmXITRGfbcS25MfdNM
+	Ou9fsawAhESttI9eRpp/91dmvFR+259ASg1ryk7qOoEEEfLvLi5SpSodGo7PDqgM2hCjoKTIy9H
+	91/DpH/uIv0yQHthiwJ3dQTmVxP1nbJ1nSjfwtiUqx3DgIh47lq5xAmBTl+nn9pqRt+FePwYpFN
+	QDRoI21HaOKFtD+snImjnGd+M8XRyGIIbRZfagmC4FTu5kPSmGHwBb6NDndx2NyXfxsOjHQP/2g
+	92fe9iMWPLgGwqrueBS6YG8qiIv+rcnWLVvxn54ylv9jIRL+UEh93wmS0q0iOHT79/gVwLx71Mq
+	gWLCgaqbJV/qN+CX39iQkxHLao/5GkLENJ/KV0lc6EebUQsDmKdiXYEB8C3qy6Qu3oWgayM/0O7
+	oe3IBRwK7fNxGmH0BOQcZCgP9WZZaC7VEpFqipFHJzuPnE+l1watoK69NUAsxXcmHW9HuDFk+Bv
+	CeLSB3sX/ceAiwjH8SvhMADMR4vv1DC8nRn4hy0XAwBcLrupUWWgeBmJQ6AwcI4nd1d6J1rwY9q
+	CygTKBO2zAKbwTA6X21LbPRs5qML525hvcEvJxDpt5emHsFusA==
+X-Received: by 2002:a05:600c:1d15:b0:4bb:5de1:e90f with SMTP id 5b1f17b1804b1-4bbeb8cf94cmr93510135e9.31.1796466111206;
+        Sat, 05 Dec 2026 02:21:51 -0800 (PST)
+Received: from fedora.sphynx-tuna.ts.net ([2a02:8308:397:e200:f9e9:8bad:f8cc:87a3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a089sm228075775e9.1.2026.12.05.02.21.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 02:06:51 -0800 (PST)
-From: Jiaming Zhang <r772577952@gmail.com>
-To: Carlos Maiolino <cem@kernel.org>,
-	linux-xfs@vger.kernel.org
-Cc: "Darrick J. Wong" <djwong@kernel.org>,
-	Eric Sandeen <sandeen@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	Jiaming Zhang <r772577952@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] xfs: exclude unlogged remote blocks from attr set log reservation
-Date: Sat,  5 Dec 2026 18:06:43 +0800
-Message-ID: <20261205100643.3353410-1-r772577952@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Sat, 05 Dec 2026 02:21:50 -0800 (PST)
+From: =?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>
+To: Jan Kara <jack@suse.cz>
+Cc: =?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Deepanshu Kartikey <kartikey406@gmail.com>,
+	stable@vger.kernel.org,
+	linux-ext4@vger.kernel.org
+Subject: Re: [PATCH 2/3] ext4: convert regular file inline data through the page cache
+Date: Sat,  5 Dec 2026 11:21:40 +0100
+Message-ID: <20261205102140.28450-1-petr.vanek@e2b.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <awfevpp6kch4sczxhpublixkaf75sfarvzso4t6rzv4xgyly2n@m56pcc6zn7zo>
+References: <20261126201258.1553196-1-petr.vanek@e2b.dev> <20261126201258.1553196-3-petr.vanek@e2b.dev> <awfevpp6kch4sczxhpublixkaf75sfarvzso4t6rzv4xgyly2n@m56pcc6zn7zo>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,114 +106,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In XFS, small local extended attributes fit inside a btree leaf block
-and are written to the journal.  Large values live in separate remote
-blocks written synchronously to disk without being logged, unless
-experimental log-assisted xattrs are enabled.
+On Fri, Nov 27, 2026 at 04:07:03PM +0100, Jan Kara wrote:
+> Nasty, thanks for analyzing this. How did you find the problem? I.e., is it
+> some syscall fuzzing, AI analysis, or real users hitting this?
 
-When checking the minimum journal size at mount time,
-xfs_log_calc_max_attrsetm_res() counts only the maximum local attribute
-size and omits remote blocks.  At runtime, xfs_attr_set_resv()
-reserves journal space for every block in args->total:
+Real users were hitting this.
 
-	.tr_logres = M_RES(mp)->tr_attrsetm.tr_logres +
-		    M_RES(mp)->tr_attrsetrt.tr_logres * args->total,
+> I have two comments regarding the solution:
+>
+> 1) We converted data using journalled data write to avoid loss of already
+> written data in case of crash before newly allocated block gets written
+> out. I personally never liked this much and agree this is asking for big
+> trouble (as your report shows) so I'm all for getting rid of this case. But
+> still we should explain the implications in the changelog - if we actually
+> don't use delayed allocation (which is what you did) and use data=ordered
+> mode, the data loss after a crash should not happen so I think we are fine.
 
-xfs_attr_calc_size() calculates args->total for disk space allocation.
-For a remote attribute it counts both metadata btree blocks and the
-remote value blocks themselves.  Using all of args->total here charges
-per-block metadata log space against every unlogged remote value block.
+Agreed, I'll explain it in the next version.
 
-On a 1KB block V5 filesystem with a minimum journal of 1,176 blocks
-(1,204,224 bytes), a 64KB attribute adds 68 remote blocks to args->total.
-Across XFS_ATTRSET_LOG_COUNT (i.e. 3) transactions with log header
-overhead, xfs_log_reserve() asks for 1,228,800 bytes, exceeding
-log->l_logsize and making xlog_grant_head_wait() sleep forever.
+> 2) Why did you implement new conversion function and didn't just use
+> ext4_convert_inline_data_to_extent()? I don't really want *another* inline
+> data conversion method so if there's some reason why
+> ext4_convert_inline_data_to_extent() cannot be used, let's discuss how to
+> make possible to use it...
 
-vfs_setxattr() holds the target inode's i_rwsem exclusively and freeze
-protection before entering XFS.  On a directory, the sleeping task
-blocks lookups (such as lookup_open()) and updates, prevents freeze and
-unmount, and triggers a hung-task report.
+The problem was its error path.  If mapping block 0 fails, it truncates
+the file with ext4_truncate_failed_write(), which takes invalidate_lock
+while page_mkwrite already holds it.  Changing that would have touched
+the buffered-write path, so I wrote a separate function that restores
+the inline data instead, as ext4_convert_inline_data_nolock() does.
 
-Triggering this requires a small-block XFS filesystem with a
-minimum-sized journal (CAP_SYS_ADMIN to mount an image, or unprivileged
-setxattr() once such a filesystem is mounted).
+Sashiko has since found [1] that truncating also loses data in the write
+path: the inline data has already been dropped, leaving the bytes only
+in the clean folio 0.  So the helper needs that change anyway: keep a
+kmalloc'ed copy of the inline data before dropping it, and restore it
+with ext4_restore_inline_data() if mapping fails.  The restore path has
+a stale checksum problem, which my earlier patch fixes [2].
 
-Subtract xfs_attr3_rmt_blocks() from the block count in
-xfs_attr_set_resv() for remote attributes when XFS_DA_OP_LOGGED is not
-set, leaving args->total unchanged for disk block allocation.  Mark
-xfs_attr_leaf_newentsize()'s args parameter const so xfs_attr_set_resv()
-can check whether the attribute fits locally.
+With that change, regular files can use the helper too, with no need
+for a new conversion function.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Closes: https://lore.kernel.org/lkml/CANypQFYgKv3Gs-sR1bO7W241rknGqx1byaP+sXQNiKMjQ6s=Sw@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Assisted-by: Antigravity:Gemini
-Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
----
- fs/xfs/libxfs/xfs_attr.c      | 11 +++++++++--
- fs/xfs/libxfs/xfs_attr_leaf.c |  4 ++--
- fs/xfs/libxfs/xfs_attr_leaf.h |  2 +-
- 3 files changed, 12 insertions(+), 5 deletions(-)
-
-diff --git a/fs/xfs/libxfs/xfs_attr.c b/fs/xfs/libxfs/xfs_attr.c
-index c4bb59633ce8..ef51158a1948 100644
---- a/fs/xfs/libxfs/xfs_attr.c
-+++ b/fs/xfs/libxfs/xfs_attr.c
-@@ -332,12 +332,19 @@ xfs_attr_set_resv(
- 	const struct xfs_da_args	*args)
- {
- 	struct xfs_mount		*mp = args->dp->i_mount;
-+	unsigned int			nblks = args->total;
- 	struct xfs_trans_res		ret = {
--		.tr_logres = M_RES(mp)->tr_attrsetm.tr_logres +
--			    M_RES(mp)->tr_attrsetrt.tr_logres * args->total,
- 		.tr_logcount		= XFS_ATTRSET_LOG_COUNT,
- 		.tr_logflags		= XFS_TRANS_PERM_LOG_RES,
- 	};
-+	int				local;
-+
-+	xfs_attr_leaf_newentsize(args, &local);
-+	if (!local && !(args->op_flags & XFS_DA_OP_LOGGED))
-+		nblks -= xfs_attr3_rmt_blocks(mp, args->valuelen);
-+
-+	ret.tr_logres = M_RES(mp)->tr_attrsetm.tr_logres +
-+			M_RES(mp)->tr_attrsetrt.tr_logres * nblks;
- 
- 	return ret;
- }
-diff --git a/fs/xfs/libxfs/xfs_attr_leaf.c b/fs/xfs/libxfs/xfs_attr_leaf.c
-index 82932b5c02fd..a0ef5c557ef2 100644
---- a/fs/xfs/libxfs/xfs_attr_leaf.c
-+++ b/fs/xfs/libxfs/xfs_attr_leaf.c
-@@ -2920,8 +2920,8 @@ xfs_attr_leaf_entsize(xfs_attr_leafblock_t *leaf, int index)
-  */
- int
- xfs_attr_leaf_newentsize(
--	struct xfs_da_args	*args,
--	int			*local)
-+	const struct xfs_da_args	*args,
-+	int				*local)
- {
- 	int			size;
- 
-diff --git a/fs/xfs/libxfs/xfs_attr_leaf.h b/fs/xfs/libxfs/xfs_attr_leaf.h
-index 72639efe6ac3..b74fcf3a3041 100644
---- a/fs/xfs/libxfs/xfs_attr_leaf.h
-+++ b/fs/xfs/libxfs/xfs_attr_leaf.h
-@@ -100,7 +100,7 @@ void	xfs_attr3_leaf_unbalance(struct xfs_da_state *state,
- xfs_dahash_t	xfs_attr_leaf_lasthash(struct xfs_buf *bp, int *count);
- int	xfs_attr_leaf_order(struct xfs_buf *leaf1_bp,
- 				   struct xfs_buf *leaf2_bp);
--int	xfs_attr_leaf_newentsize(struct xfs_da_args *args, int *local);
-+int	xfs_attr_leaf_newentsize(const struct xfs_da_args *args, int *local);
- int	xfs_attr3_leaf_read(struct xfs_trans *tp, struct xfs_inode *dp,
- 			xfs_ino_t owner, xfs_dablk_t bno, struct xfs_buf **bpp);
- void	xfs_attr3_leaf_hdr_from_disk(struct xfs_da_geometry *geo,
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.43.0
-
+[1] https://lore.kernel.org/linux-ext4/sashiko-outbox-240817@kernel.org/
+[2] https://lore.kernel.org/20261125143841.928615-1-petr.vanek@e2b.dev
