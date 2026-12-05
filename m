@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796433895;
-	b=E3pI6+lJN2FlvmpcEMjgHkLguZTLCj9+OBQrTD2PMCBadnbtSHwh8Jcn2TqgbNwhERm1
-	 JuOpq7laIECTeyPquQs2edgN/b06Q0RAF/cw7NS83/lBz7mtrgZFmupSpXx2IcDDFejQW
-	 E8LR2EJYWfVsDw1je2fnbrWrn2uJpJHi4eBLxDdVzuTicBVQFVa8Rz0XoZFP94pzbFrBg
-	 cMTbt2Pq8KfhIXKb0x9ljUEfLZAGuZU9BbNUIbrJr54PgEtWQCpGr4NsLWfwGSubFXcu0
-	 4URqzg2pO/unN4n4MefokWd2SncN6aONdyUbE+I/yIs4Pmib/MUm6pjpzn8JvOZM+rQ==
+	t=1796433906;
+	b=FynFQPf6RKBFo/vzqrCyWs0Hof8OwLCf1O9dn61dmfTRxPsd2D7Ml1o9J0OD1tqMWxYV
+	 yeQ/pmIRporc6NGEzkVrOMfq7KkTlS1UsqP+Jp+Ef6n1OJacJF1zTMf/zShQztMkk8N1X
+	 tU1mc/ZlIt9h4JXbV1VAGg+rvaSNx475bXRlhuhMTzAAx4oKTazGXd6I/41OTkDuTOJhv
+	 Wv6L9HgQ9Ny4uOhQ0VxzE6FY9wgB2GEm4FjgwO2m80wGZKmhKfEn/Y5ibws4kRqhnSVyC
+	 humnaH16JpKC1d9IHJE6ZzcXp0xmqvvByR/Rt/bUAHB+bMbpciPgCGWL84qi/Is6r1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433906;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=D2b6w9cra1GIX3eMJWfrt/0Ug1b8lZf4qCtmXW6JKQg=;
-	b=nwATD5E5o1sN1qoeySH/A5RyDpQCNrq4YXSQTmsrsN3W+UiiptKz/NG+zGyaZplI9HsQ
-	 y3eW2sJ8i004FaBn/6ehbNeWt40GAJo3K+owK6VaT5WPHWLi1Z73ofTMBfxXh+wKXd31A
-	 xUwmrYY9JWz6wndlRC4iU/psonXqNaXb77mQjzZZ4Y4D8xRG7z9fJ4kSppkT+ilReIHI8
-	 uwrLBAfAdnK5dWyxyt0pll516H6Kx5polo7dlzYZvxNTwk230xV+G0aUInQ/aA8evqRFU
-	 sHE6VA2wVuXhUfLZbEnuEdhsDGWNatUNFLwVYfLtDHdYFUFeZ4o96pJ8q0GrIB7xzrQ==
+	bh=H0vpOBAZb19f7tCbNV+4nyaZLVAG/NVK+89SMsbOawc=;
+	b=NBPzj6z3qYqqjGM+A8CfeFDOxQephazGBTv4wWMcxNFiuqsy2Mi8OGXlF5n7Lf9RwqR/
+	 DSeIeLm29C2sN1YVI9Jbc6HFZu92Bgfd0SoGaofj6LCAsdRkONbv8A/Y7c6Ufb7PW0TR7
+	 Jo7rYelOusqcScT1XeuNN7OdqXPh/G4MiKpaH85NvGzLZos+ZiZkNwNB0AvTl3V+345ug
+	 VDriD185V3vpo7lRR80ZZqvfDwFmiY+FIxx49LiQx7xZUntmHkjIbq38Fl8YSOf5Vi2kv
+	 W8hr8ZbJcpZ9eLbk1OtxrvM39Jq29TeMzxcO8xoVGIVjeCeO0cPcaTA0nnvkjiAPWMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YiKkebe+;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kyAqkDZl;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CA8D606A322;
-	Sat,  5 Dec 2026 01:24:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CA8D606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C647606A339;
+	Sat,  5 Dec 2026 01:25:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C647606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YiKkebe+
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kyAqkDZl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=D2
-	b6w9cra1GIX3eMJWfrt/0Ug1b8lZf4qCtmXW6JKQg=; b=YiKkebe+Gjz/4LnyHD
-	7MPyiBBrG94OLt+bl2uVamgN4+XN2RYV0QOC7iB7ou5Zqb/n2Y/Gpi90aW767Dg7
-	PEsv2c4CGM+UqEkmEBU/9pOlq+q/pScsqb5vyLNVzjR/grTbmkRMi8D0FVhXYA3d
-	PePFkBAd7I29ftKYlOd50deBk=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=H0
+	vpOBAZb19f7tCbNV+4nyaZLVAG/NVK+89SMsbOawc=; b=kyAqkDZlQS6JSkHg4v
+	V2bRzN4WMtAWoCUVAtvY8Iwxy1WL1y9oCi8UJnslCH7mhcWb5HMMTvidTVO5qnFk
+	UqJn+GLScIOu4g33mK6AlEOVjvUtByj3kOFcyVaUiaoyN+lFA4iWaCrDLtauS6Bv
+	XGsknoaPklk7elXqMESSJ5Scs=
 Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgAHDY7NZxNrYQ_9Jw--.26627S2;
-	Sat, 05 Dec 2026 09:24:29 +0800 (CST)
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wBXXZblZxNrtH68Lg--.58234S2;
+	Sat, 05 Dec 2026 09:24:54 +0800 (CST)
 From: Shirong Zhao <shxzhaosr@163.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Eric Tremblay <etremblay@distech-controls.com>,
-	linux-hwmon@vger.kernel.org,
+To: Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>
+Cc: Jacek Anaszewski <jacek.anaszewski@gmail.com>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
 	stable@vger.kernel.org,
 	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH] hwmon: (tmp513) fix division by zero when calibrating a large shunt
-Date: Sat,  5 Dec 2026 09:24:28 +0800
-Message-ID: <20261205012428.120-1-shxzhaosr@163.com>
+Subject: [PATCH] media: s5p-jpeg: reject zero-sized compose rectangle
+Date: Sat,  5 Dec 2026 09:24:52 +0800
+Message-ID: <20261205012452.160-1-shxzhaosr@163.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -62,61 +64,45 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgAHDY7NZxNrYQ_9Jw--.26627S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7CFy5ZFyUXF43tr48XF13Jwb_yoW8ur1fpF
-	sxGFW5t3s2qFn7Jr42y3W0qFyrtFyxXay2qry7C3yFq3W5tr9Fk3y2gFWFqFWqyFZ7XrnF
-	v3y2yr90gr1kJw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pMSoGUUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7g2s6msTZ83a1QAA34
+X-CM-TRANSID:_____wBXXZblZxNrtH68Lg--.58234S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7GryUKrW8Aw4ftw47WrWrAFb_yoW8JrWDpa
+	yfCr9rAFyDGw4kXr1UW347uFW5W3s8JFW0gF47u348J3y5WrnrAw1j9as8ZF1DXr1vkFWF
+	vay0vry3GFWqvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piTGQ3UUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7gay8GsTZ+bd8QAA3-
 
-tmp51x_calibrate() computes the calibration divisor as
+s5p_jpeg_s_selection() passes the userspace-supplied V4L2_SEL_TGT_COMPOSE
+rectangle straight to exynos3250_jpeg_try_downscale(), which immediately
+does
 
-	div = DIV_ROUND_CLOSEST_ULL(data->curr_lsb_ua * data->shunt_uohms,
-				    MICRO);
+	w_ratio = ctx->out_q.w / r->width;
+	h_ratio = ctx->out_q.h / r->height;
 
-and then does DIV_ROUND_CLOSEST(40960, div).  curr_lsb_ua is
-DIV_ROUND_CLOSEST_ULL(max_curr_ma * MILLI, 32767), so when the shunt
-resistor is large enough that max_curr_ma is below ~16 mA, curr_lsb_ua
-rounds to 0 and div becomes 0, making the final division a divide by
-zero during probe.
+A VIDIOC_S_SELECTION with a zero width or height therefore divides by
+zero in the kernel.  Nothing validates the rectangle before the divide.
 
-The shunt value comes from the "shunt-resistor-micro-ohms" device-tree /
-firmware property (tmp51x_read_properties()), so this is a device
-configuration issue, not a runtime userspace input.  It is limited only
-from above (shunt_uohms > pga_gain * 40 uOhm is rejected); there is no
-lower bound that keeps curr_lsb_ua nonzero.  For the default pga_gain of 8
-the trap triggers for shunt resistors from about 19.4 Ohm up to the 320
-Ohm upper bound, i.e. for perfectly ordinary shunt values.
+Reject a zero-sized rectangle up front.
 
-Handle div == 0 the same way as the existing shunt_uohms == 0 case:
-program the calibration register to 0 so the current and power engine is
-disabled instead of crashing.
-
-Fixes: 59dfa75e5d82 ("hwmon: Add driver for Texas Instruments TMP512/513 sensor chips.")
+Fixes: 3246fdaa0ac2 ("[media] s5p-jpeg: Add support for Exynos3250 SoC")
 Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
 ---
- drivers/hwmon/tmp513.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/hwmon/tmp513.c b/drivers/hwmon/tmp513.c
-index a3a4772..b7eb614 100644
---- a/drivers/hwmon/tmp513.c
-+++ b/drivers/hwmon/tmp513.c
-@@ -565,6 +565,14 @@ static int tmp51x_calibrate(struct tmp51x_data *data)
+diff --git a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
+index 7670cc7..2e8e13a 100644
+--- a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
++++ b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
+@@ -1703,6 +1703,9 @@ static int exynos3250_jpeg_try_downscale(struct s5p_jpeg_ctx *ctx,
+ {
+ 	int w_ratio, h_ratio, scale_factor, cur_ratio, i;
  
- 	div = DIV_ROUND_CLOSEST_ULL(data->curr_lsb_ua * data->shunt_uohms, MICRO);
- 
-+	/*
-+	 * A large shunt resistor can round curr_lsb_ua down to 0, which makes
-+	 * div 0 as well.  Just like the shunt_uohms == 0 case above, disable the
-+	 * current/power engine rather than dividing by zero.
-+	 */
-+	if (div == 0)
-+		return regmap_write(data->regmap, TMP51X_SHUNT_CALIBRATION, 0);
++	if (!r->width || !r->height)
++		return -EINVAL;
 +
- 	return regmap_write(data->regmap, TMP51X_SHUNT_CALIBRATION,
- 			    DIV_ROUND_CLOSEST(40960, div));
- }
+ 	w_ratio = ctx->out_q.w / r->width;
+ 	h_ratio = ctx->out_q.h / r->height;
+ 
 -- 
 2.53.0
 
