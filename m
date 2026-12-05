@@ -1,102 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796466113;
-	b=nn3X6putCnAAPf6x5AdIdWViqXWl32ztzVQQa0jA9MQIwTpl/Qyff05R9JbC89o9K/z7
-	 A0NhbCPIauBqt2Gm06Z/Xtk71SKLHAFvunKZ2m0ayt3EG64DFf/jhkRcr6Ar+uOFTfGy+
-	 Hhwk/abC1psayHOIGTbK340OMwXT/fi+XXhEeWYfGM1BB6j+C2QKzAay7n4uW+FPzANqI
-	 cL6IYl1Ra52P5wBElyrTgf1lUXbVl8d56ZdVINHQldbAxRI5LkhauHRfziEi+NvRbfw21
-	 IJHtlHuB5pWX08EmyTHguOMlvJpnt78LaqeZKFp4KZcl1cTWoZ/DKHKn85RetcEBT3A==
+	t=1796466213;
+	b=jACzRwGYz/5TaTkWmhG3YP1MbWg/f6z/vyhBP7IJ/xzvi8psKHHH0sUQ8Cqgzvg1NOYA
+	 F44zyVKRTcpLz8fJZ46FioO6Q9ULCjFKjFk/QhxVqS/EM8/wkTYQQx5CsM5eQzUpSIwXf
+	 nYkUTOs5CX6eCFgvEjKTl5P65go682WixIu7FrUEdjU8pPbYKngS9MY7EzPTPoyj40/v4
+	 JZ6Vnk1rCKWXf6HFrHPlknEUCxAhHL4BumxGWsvFB4mTAvQL50pKAp+4lC5TCC0UBvrdC
+	 jziGGroutP8a1SVyEM7dERylb/wWO4rs/OLr0ZbhZy0wEzu0ktFxqvB/jatGF3YE9RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796466113;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8G9u8/l18mWm01yRsxLA5iTtX3DIirGBz6bXb7KmbZI=;
-	b=ntf4lSIV3z4masrcmzGrwcC4sMIU2u8JAXwmAUObCnKKin92gY1578iU6MKDxRhrw+2X
-	 karLzImZmwN+a2g49yrnC0KxwdE9Fa1FMIL/XTSBI/2iRQD76hf6H8XrOxIdSUJKANkPA
-	 dWTLUA0UTq9CTYeH2sW0z9NunbbwHnsmDiulVNJfDr2q6xtlfHxTr/U0+QUtxsxD27sKx
-	 vD8jDQ3caKciIzwfow+BkNcvFMt4ni5tuJrXT0Tn2IpsKZIXSmEKmURyDCRKqh5cB9pJS
-	 GfgSpPZjKfRAf3PDYyRZkP6AEfXhUNQFpj2YfxqeQyOYcWDl+HNne0M4A1YJDOzjnYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796466213;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=O4ynKcPoy08XJr/x3VOrdIRsVeUHW8mBkjns0jJLSR0=;
+	b=gjAcL+9jwOakdprJwN9G2TGYFubuRbkvWbbvnFItAQBxsW6udvMzsPK2esEqP4UEwGTp
+	 l6ID52AeDNFCC74jrRrXjKWIfogtf3+iyrFewneWn2h4uYjIJy5IU/MaKAG1xIXpah017
+	 UatXgUYgNeoxyZDElCt5w2p+0y1WOTyVx161H5BxCZICyyYHKpHzfy7Tx5fZBqS28vmZr
+	 qbLhEqcz54hnQRcTHTGfY5UEwLPk0+W7h/jK02kmCHnzQrdAefL8invEmoEoFHK5K4j5V
+	 GXvsAv6R5FAOMIPeumpxWqMY6U1pPm1jf5FC9f86EL6+EWIdsY5mo+Tsi6y4STKl6yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=e2b.dev;
-	spf=pass smtp.mailfrom=e2b.dev;
-	dkim=pass header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=V4rjYXWP;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=alpha.franken.de;
+	spf=pass smtp.mailfrom=alpha.franken.de;
+	arc=none smtp.remote-ip=193.175.24.41
+Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9F5606A32F
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 10:21:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD9F5606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=e2b.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=e2b.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=V4rjYXWP
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so1341606f8f.1
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 02:21:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=e2b.dev; s=google; t=1796466111; x=1797070911; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8G9u8/l18mWm01yRsxLA5iTtX3DIirGBz6bXb7KmbZI=;
-        b=V4rjYXWPM5Q5q2FrbIF0+CgZiNTvgGdDfdzyaMCMzshcmbY9rjlafv7q08pItQk+D2
-         KGioJudCJVJJESVrYwIB89EkNxcObwYzGtxgNr850Lc+BSTi6XCzoozwQVjt9FjycU+x
-         pYx7pt5k5Xl0J1r58V6+fB0aLsiGcdd9SsGhld7GorGHokzAtbm6mc+HnQqgdImhFdBU
-         CfBAnu8AGRQYKAScOfkTvJ+StrRR8aCOAfdygKg7weWnQUDF/eXfkNTpFnacFdUpq+jy
-         pg6uO4himjTmzAJHtWM5PWrcWcSj42XKJVoEhq68TOYpPIfT8ze/jMHrRVoredYlo0/O
-         D24g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796466111; x=1797070911;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8G9u8/l18mWm01yRsxLA5iTtX3DIirGBz6bXb7KmbZI=;
-        b=X+dxqGsrsOtNpEF4nVOQHLbt6097yf55eWJiB3W1SOcyhCUjhopZTWVSI9CfZ4YT8i
-         FN69BnvlEagkrGBHNNYb6Tt6p4gaykoIWamAgIazCaAC2TFhrBbq2sv6OBFR0O87OSUT
-         kF2Dcai51QbDQVDrixsn9oudUcqGp28MGOkpr+QLih9ycxMzcirPzZSSbxBqQVV+90xy
-         FFgL6R8qtKveQ6nPAWqnpH5oQcZ+hpHPa0GZrFpdGYQGj31nCp59jGwiQlTuIgeNWgCZ
-         uGXyfQCLl770ZO6Y/9HwDUhCL2zqrnhOn1YTYPEFSoRZ4XG5iWk8q8RbmpO4JVZLUS5V
-         TW+g==
-X-Forwarded-Encrypted: i=1; AL+hErGLDnxiM51TSTjplGytpZj5/uFT/WZ6ak5sLeXctzpNxYG0LpicFI9JnWDXupAeIM5RNxiZRAI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Ah1c5RpOmoYMVy1BxRxewD/vWUvTNb4Zn4WFj0a7joIpYD821
-	T/JsDwUqr0rhV0itVYle15loo+iXbKWjTlzj36Kyr9SxIPkJQghGBscbpMUHgjrMpR0=
-X-Gm-Gg: AZFdTZd3DroBBxhwTOpYA1TMMyzF4glA0eQgdUKsp6OAPtbuPPmXITRGfbcS25MfdNM
-	Ou9fsawAhESttI9eRpp/91dmvFR+259ASg1ryk7qOoEEEfLvLi5SpSodGo7PDqgM2hCjoKTIy9H
-	91/DpH/uIv0yQHthiwJ3dQTmVxP1nbJ1nSjfwtiUqx3DgIh47lq5xAmBTl+nn9pqRt+FePwYpFN
-	QDRoI21HaOKFtD+snImjnGd+M8XRyGIIbRZfagmC4FTu5kPSmGHwBb6NDndx2NyXfxsOjHQP/2g
-	92fe9iMWPLgGwqrueBS6YG8qiIv+rcnWLVvxn54ylv9jIRL+UEh93wmS0q0iOHT79/gVwLx71Mq
-	gWLCgaqbJV/qN+CX39iQkxHLao/5GkLENJ/KV0lc6EebUQsDmKdiXYEB8C3qy6Qu3oWgayM/0O7
-	oe3IBRwK7fNxGmH0BOQcZCgP9WZZaC7VEpFqipFHJzuPnE+l1watoK69NUAsxXcmHW9HuDFk+Bv
-	CeLSB3sX/ceAiwjH8SvhMADMR4vv1DC8nRn4hy0XAwBcLrupUWWgeBmJQ6AwcI4nd1d6J1rwY9q
-	CygTKBO2zAKbwTA6X21LbPRs5qML525hvcEvJxDpt5emHsFusA==
-X-Received: by 2002:a05:600c:1d15:b0:4bb:5de1:e90f with SMTP id 5b1f17b1804b1-4bbeb8cf94cmr93510135e9.31.1796466111206;
-        Sat, 05 Dec 2026 02:21:51 -0800 (PST)
-Received: from fedora.sphynx-tuna.ts.net ([2a02:8308:397:e200:f9e9:8bad:f8cc:87a3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a089sm228075775e9.1.2026.12.05.02.21.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 02:21:50 -0800 (PST)
-From: =?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>
-To: Jan Kara <jack@suse.cz>
-Cc: =?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>,
-	Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	Deepanshu Kartikey <kartikey406@gmail.com>,
-	stable@vger.kernel.org,
-	linux-ext4@vger.kernel.org
-Subject: Re: [PATCH 2/3] ext4: convert regular file inline data through the page cache
-Date: Sat,  5 Dec 2026 11:21:40 +0100
-Message-ID: <20261205102140.28450-1-petr.vanek@e2b.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <awfevpp6kch4sczxhpublixkaf75sfarvzso4t6rzv4xgyly2n@m56pcc6zn7zo>
-References: <20261126201258.1553196-1-petr.vanek@e2b.dev> <20261126201258.1553196-3-petr.vanek@e2b.dev> <awfevpp6kch4sczxhpublixkaf75sfarvzso4t6rzv4xgyly2n@m56pcc6zn7zo>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1DBB606A338;
+	Sat,  5 Dec 2026 10:23:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1DBB606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
+Received: by elvis.franken.de (Postfix, from userid 10)
+	id 7255010045A; Sat,  5 Dec 2026 11:23:21 +0100 (CET)
+Received: by alpha.franken.de (Postfix, from userid 1000)
+	id B9DE4C0A20; Sat,  5 Dec 2026 10:37:08 +0100 (CET)
+Date: Sat, 5 Dec 2026 10:37:08 +0100
+From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+To: Imre Kaloz <kaloz@kernel.org>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-mips@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] MIPS: Octeon: don't mark octeon_pci_pcibios_map_irq()
+ __init
+Message-ID: <axPbRE9UL2ESO0wq@alpha.franken.de>
+References: <20261203101914.4558-1-kaloz@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,48 +51,49 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203101914.4558-1-kaloz@kernel.org>
 
-On Fri, Nov 27, 2026 at 04:07:03PM +0100, Jan Kara wrote:
-> Nasty, thanks for analyzing this. How did you find the problem? I.e., is it
-> some syscall fuzzing, AI analysis, or real users hitting this?
+On Thu, Dec 03, 2026 at 11:19:14AM +0100, Imre Kaloz wrote:
+> The function is called through pcibios_map_irq(), the host bridge
+> map_irq hook, from pci_assign_irq() when a driver binds to a device.
+> A PCI driver that probes after init memory is freed, such as a module,
+> jumps into freed memory and crashes.
+> 
+> Commit 19a8d6b7604d ("MIPS: PCI: Move map_irq() hooks out of initdata")
+> removed __init from pcibios_map_irq() and octeon_pcie_pcibios_map_irq()
+> for the same reason, but not from this function.
+> 
+> Fixes: 04c81c7293df ("MIPS: PCI: Replace pci_fixup_irqs() call with host bridge IRQ mapping hooks")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+> ---
+>  arch/mips/pci/pci-octeon.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/mips/pci/pci-octeon.c b/arch/mips/pci/pci-octeon.c
+> index 36d12cea3512..9f117c63b608 100644
+> --- a/arch/mips/pci/pci-octeon.c
+> +++ b/arch/mips/pci/pci-octeon.c
+> @@ -231,8 +231,8 @@ const char *octeon_get_pci_interrupts(void)
+>   *		 as it goes through each bridge.
+>   * Returns Interrupt number for the device
+>   */
+> -int __init octeon_pci_pcibios_map_irq(const struct pci_dev *dev,
+> -				      u8 slot, u8 pin)
+> +int octeon_pci_pcibios_map_irq(const struct pci_dev *dev,
+> +			       u8 slot, u8 pin)
+>  {
+>  	int irq_num;
+>  	const char *interrupts;
+> 
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
-Real users were hitting this.
+applied to mips-next
 
-> I have two comments regarding the solution:
->
-> 1) We converted data using journalled data write to avoid loss of already
-> written data in case of crash before newly allocated block gets written
-> out. I personally never liked this much and agree this is asking for big
-> trouble (as your report shows) so I'm all for getting rid of this case. But
-> still we should explain the implications in the changelog - if we actually
-> don't use delayed allocation (which is what you did) and use data=ordered
-> mode, the data loss after a crash should not happen so I think we are fine.
+Thomas.
 
-Agreed, I'll explain it in the next version.
-
-> 2) Why did you implement new conversion function and didn't just use
-> ext4_convert_inline_data_to_extent()? I don't really want *another* inline
-> data conversion method so if there's some reason why
-> ext4_convert_inline_data_to_extent() cannot be used, let's discuss how to
-> make possible to use it...
-
-The problem was its error path.  If mapping block 0 fails, it truncates
-the file with ext4_truncate_failed_write(), which takes invalidate_lock
-while page_mkwrite already holds it.  Changing that would have touched
-the buffered-write path, so I wrote a separate function that restores
-the inline data instead, as ext4_convert_inline_data_nolock() does.
-
-Sashiko has since found [1] that truncating also loses data in the write
-path: the inline data has already been dropped, leaving the bytes only
-in the clean folio 0.  So the helper needs that change anyway: keep a
-kmalloc'ed copy of the inline data before dropping it, and restore it
-with ext4_restore_inline_data() if mapping fails.  The restore path has
-a stale checksum problem, which my earlier patch fixes [2].
-
-With that change, regular files can use the helper too, with no need
-for a new conversion function.
-
-[1] https://lore.kernel.org/linux-ext4/sashiko-outbox-240817@kernel.org/
-[2] https://lore.kernel.org/20261125143841.928615-1-petr.vanek@e2b.dev
+-- 
+Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
+good idea.                                                [ RFC1925, 2.3 ]
