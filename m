@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453625;
-	b=rV0Gp136d+JxRuX9zHu+OLC/rjrz1JBjel+DoTNjUgSPhd6qqFyxLcLlTLoKvOaHeec2
-	 7frzHqs2cJJ3PdcizgbLSb/zf+f0OSN/z+1s9DN7ARD3+O6I+TM5PnjzR2Y3KQcHbdzFN
-	 201/Kl25lPpPqGW+vp10jozWyxJp+6AQ56hKUy5kkGL6dwowVPgWu5UvGH0r+A7s0JmmP
-	 KKLyPSpeu+jqsrXDK90ZKVAcQxpwYHBw/yIE19ByxlkqAp0UqHf+OXfmueJ51qixRlcbs
-	 oRj0QLhEsJTl5lwFjAq+VBfanpgRqqAWneapznw/3n5rSYjYhJaC3kgYlXv5jWgz5bw==
+	t=1796453627;
+	b=D759HDUPIpKiv2oa1N0+06yyMxXsx00GhNoo/67dkbA2p/30Zy3OjN513xrrY4FdFGfF
+	 prcuoIkmGeIhEgUf9fAZN8ud7ZaVsopUteDz+L9aQv2i0E4y93TeXf7uwIRKFs2cmtTFH
+	 1Tg/0HCHaDGEhkoofeYWaPunCUGYQLPAuV9PaXElmGx6uYpj6HZsqN1YFAfgyJzPt7xvH
+	 f75Dj9i9qqpTQHG7TD6L2Um5A2pariTrYGxFC7nldRz9Fo17bZZMaP8qPdvma+i4n2gm6
+	 F1OyDdyeENzYnErqE0DWmT2skyDoK87526uen2hAYyACQ/uirxqcwLhdiPzj7OlDevA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453625;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453627;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=n2Yx7vcDn/FT5s3Nw7QdK48m77ih/odroaZng2tYFOA=;
-	b=O2CJMauCxOE6yGbm2CzvtoNFL9TkRUPlLEnNzaLpt89SJY30fcfnETivwQyDCfhDqwPU
-	 foHLfHmWv5XRATjC3U+7IkRNaH7aut9Ucz/8U/fN1jZgMnzRy/zGoGio0s3+De8Pvd7no
-	 cHtoiL6Rz6FjAIq+MBupXLOrqlzYC4+9AOkGl/J6v1GBZpa9zxf6M3/90A54ijs17EWt+
-	 YweOdmfEYLWV+Am9YSYHEwogCpkm2gg35S6OPYTYZyYCdkc3nQbkYl2vkoALteMvYtyIz
-	 ni+pXp5kgICy4J0q26jdsOqbjrzBdx2jcXDf6h+EU3mHKbMSuVR8J+i0fQxqi3SWC2Q==
+	bh=MECUfGgcEd3mwb+q21PQRh4PK9kakqvDYX1Wo7faYYM=;
+	b=dIkcaEjEXyQVGUepCuBnAJ1HY1hyvDJoLfguFMWcLZzW1fPUYx5Y2a69vd3lrMHr++Ks
+	 hc0ixBDlDRMIVc1Sn5vQYJXtGG6TAxwXczKV94bmi4iRgHQvWzZFvCCw7ktoMKf2eiT6S
+	 90IPXsKiPwl59NRq2a6RPrT1QwNhQrgN8LHlKaOl62whwJMv9eX9h2ZR+5bTxdzLQxw/0
+	 ftNKkssGdQrjUTTGcpRr7GExPkwJRIyCS2IaF0BDxugcPxJ78Fp7j3cFveFRhAwXKgO6v
+	 GooLoE9txQmad9PWzq5hVPSjIQSOBN3HhzkqSq9EpCHOCVBjpNy1sZK8XotGuSMmPcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5j60Z3v;
-	arc=none smtp.remote-ip=209.85.167.178
-Received: from mail-oi1-f178.google.com (mail-oi1-f178.google.com [209.85.167.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UEVKS4a8;
+	arc=none smtp.remote-ip=209.85.167.180
+Received: from mail-oi1-f180.google.com (mail-oi1-f180.google.com [209.85.167.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E991C606A337
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 06:53:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E991C606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57B19606A33F
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 06:53:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57B19606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5j60Z3v
-Received: by mail-oi1-f178.google.com with SMTP id 5614622812f47-4ab8cb2a6e4so1034426b6e.0
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 22:53:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UEVKS4a8
+Received: by mail-oi1-f180.google.com with SMTP id 5614622812f47-4a451915d8aso1313690b6e.2
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 22:53:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796453624; x=1797058424; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796453625; x=1797058425; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=n2Yx7vcDn/FT5s3Nw7QdK48m77ih/odroaZng2tYFOA=;
-        b=w5j60Z3vFBzDg7pyOZlByUmRLRftiGzyPVRrWi8uJwg2Pt9jxU8n6ZCxP5svhN709R
-         9YjLY+PGrw9FSTX5O6miLZQ3yIC0pBKT9yzeCHkUUt+KAT5aRqjGj48i/EdbrS2iJ4zg
-         zUt+n408GglKg+a6hvJpQLqZo84BucGHlfF+ddXRoqSYADQVHgY6Z7yajGBwF0XGcy36
-         DQ9mq8J+hcTgDKpbBIWRCuF4yAuO7sQgEEVoFnZxtOR/pMs/BkqOXk8GKFd6sZmgM7h6
-         pOU4cH5EZfmqe4NeNVB+vdhHrsJFDh7gLiCHJjvQuNGLhbifVjWLoIQ9RbGG66khyrs5
-         lYRA==
+        bh=MECUfGgcEd3mwb+q21PQRh4PK9kakqvDYX1Wo7faYYM=;
+        b=UEVKS4a8tDEdUhd+V0yeNhnxmtrErVu4uKqUeh5RMZVUCZP569TT0bjhqAijAXo53q
+         PLqQbOKNnpMC/brKJAlvdGFE5DiT5iy4Me7Fi+rJULJuqs176NQjgZpZbbmBtPWN+wdH
+         Y+0IIstZpGiAsvrZ5JRR69ZjKPyO8iij1zr/sjvqF4E6Snx5zJAztJk5bUf0rIYi3y/q
+         90Z7iDV+najWPP355aDfY2RKLpQ1vCBzdI98v/hZ2lrZf+7xYWKQXPeOvpn/SE+R6KXZ
+         G45jNWlYgOHU73eq2UbNbSuEV/uSqtul2XGifAa1YaQ4RnESMMIRJ1r8HzMoVGWrOaTo
+         C+gw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796453624; x=1797058424;
+        d=1e100.net; s=20260707; t=1796453625; x=1797058425;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=n2Yx7vcDn/FT5s3Nw7QdK48m77ih/odroaZng2tYFOA=;
-        b=UVCR9Vxvq0oWOy0/8qNo8pnIQkfEmb8c3X/ubRtD30s5bNk0mo6kQ09I7BsWZ2jx+R
-         tG8kgfirOnGa0xE6SOuajNzvBPfjoArc70CBDIj+mV9ZsM4o/RLacJrUnVpZYFzlwWMy
-         JIJVapurgb89tAxR2HTNrdvotZ7qBY1O+7Kx64jlm8bIreAlqpqxOEYWZxShmPgsXJHh
-         lGlPQR3rJ/jpA2VtTb7ksm9k9C+8zt+yAITvu7k22xa/g4ka75A+h0aETBBu660EKoNO
-         G0MgAmu6b+iCrC+x9Xl+k9rbPdk+qHQcKcUQl2lXofGIQY7WRDjbjQK6fcA6BevmoZAS
-         FY9w==
-X-Forwarded-Encrypted: i=1; AL+hErFeRqbLfpEFD84bwdQWcukptZX9j7Koyp4xc1qpPAEHzKI3hP9AAzvaCtvFzEcoOziMQSlNf2U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8D5I0wmanofMnNdMtRjvjF4nTy7woxu5yl/f2klmZa7If7wxjT
-	BfBgoS5ATgVYjaF05hH38QShIhpu6C2W8qSH3bS6IXTnY0JcPyRGIYaf
-X-Gm-Gg: AZFdTZcmCzedWIksb9JkuA+FFuFETu/uDtXSp23UrtGkNTCHrmv6EJII3LlNgR8iyl8
-	PthRB1mzIjiMJ1yynj7bve3k9dn6B0L7hDI81pRCcZQt/mGd0ASb+kRSxjF2K6NBvB4oHl2+dfe
-	xM0356q3oIzbdSXcUrMBwXQtRKH10TOOV71fy2qvcGqezn0bslyDvS0vmsneJzLl5eH/fZIKZyY
-	Wmz7A4LvkQoz35tcJP5m63mNSX4FMLVJwqZMz890QvxciwU9tqi+95XPLzugx9FVg1bt5eNt+ga
-	9piBdKW79wVAxsweVpCji8R7mDx+PMCB+nfyk/KllOea+9FQ/UALIlFoGJ1WfFTA2v7W8XF5KVF
-	NVbs7fDhoKf1acDrDUMv+I3Imte82zRW3q9M1aolkybBjKlpOW3geG61mzM9HKdUW+/ZiaeMVrP
-	Fhkk71uS0DZgTTAPyux0X182phYQHAKes3OPS+F5WTgkqywFb+PSNHBv16GYPIAEoPvbGCXMXV1
-	r8QSQZQBhuzw55KfdZQEq4n+hV8uQGgH9eLt6QWBbSrIdc+k2PPnb8w4Lqj8bWjQYZ04xmFz7G+
-	pHg+dQwSXTo9m4eyjU+9ci6A4ScpkIJnw00hSi0QHA3kFz0xljYARVjkYRX71FQNC5IwuK4mn0i
-	4c6Pd5CGvgBe+unjzC0HIfRlAcDmLvsmThsHXsbOCDkT4jMzDjyWnlD56BelVJL1N3saSQ3VHjm
-	+wgoBNDhw+giFMjJuyKLHuCJb7PxTjYom/YVo38cdcv+MP5NXuLvRMGIE=
-X-Received: by 2002:a05:6808:4fca:b0:57e:78df:c210 with SMTP id 5614622812f47-57f2071beaamr5136363b6e.29.1796453623954;
-        Fri, 04 Dec 2026 22:53:43 -0800 (PST)
+        bh=MECUfGgcEd3mwb+q21PQRh4PK9kakqvDYX1Wo7faYYM=;
+        b=aTgumPc25BlHYlcWduYAGxXiy7NJ1IV4BkQ6Sookj80uyMcicq9/0UVjKbNmyPrC2/
+         Gs+lBTwRKLbxiVpqanLYro9SgWSmnW0SaiEce5KGRpCeCP3EfnKO0qvvalqNmNbJBxiy
+         NytVFk5wC2RcQXsS9Rqi/+pqX7iJusOSGvErjyWGB1zDc48tyu5lp+PFBX5Yo3iFUr7t
+         J6L38ArntPerEXWHGKtx+TS3YZk7hi1ZhcVicS99G6g/joDD/IuuB5cqHBEBru8BvBWo
+         k83wG707YMSdksSPbfLdEXKwzonoZxq2IzgwuHw5z4OXRjyXvEh0cHBIND3X5MT8/Mv1
+         pYtg==
+X-Forwarded-Encrypted: i=1; AL+hErEaHSsxLf6AlNW8sDDgZuolZHcQOPXGmjzR1Eni5/aoUH/iHEeWfMtuFuyASKhcaYEAW4Aidgs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9PBFdSMVFl5sv1+sMsTiZULtE8OgP3rRgCph/AOO+xneOYwilV
+	KB2KPcg4BYGUzhKzFZLQ1GM1pMZPva1M47TgGFdyu4Kl3ifzr2rPsibY
+X-Gm-Gg: AZFdTZdHrEzSup/aArzpbRdlR3X1J6u0IZgg5n7zOvi7Unq+ekcLe+diK2uhTF9jeBM
+	IsmjNr5u2gyuDZAbcwvgq+nlvZZ4SnB/ZA10rPvW0wXOgT7julNEpTiqrmwmn+2EDUdOT+OqSwP
+	R14X48tKBqSVPZKsoxNZZCOglFpPEwSnJXdL5G7BwplOJno800vQ56UsmllSKKZAUTBmKhQTGXa
+	T+MawyFdzWRw4ZEWysfpL3oJd8gucAJTTcG/SpZ0Smntp4cTiuJjLtbdkcEz5JE/S54uQV4OxJd
+	AD3NwiWOBjmTz/3t95pmFLBfcxuiVUpf3MSI2Z6fSoc1L+cCQqdYOsKsgUZnnBHhRoCzDreJxkI
+	pFWY3XS/Vp2zk6GZq2DHEsyTHm5D1u4HM7XcTbiC2rU0Q7P15GUWJ+xHOcecadmeaTJKEYOCYib
+	vkatCwmMmo124dsuYXDFKJpbhGZgQ+L7upB+Gl9Ldu1Yxe6zEmOTLBN/kOX+YXg10F8xtaZPqbR
+	efF8Ice+3CekfnY5R+0jY/AQTJ0SzgRyqnViYcLE+SNthalt70Z3uEJ32PJa+bCTizIEWSfCGqZ
+	8mRLuHj2HLMO+gn8E4s75TqU2gJco+0dCJxxgQVVwzSnQcl/V12LfOfrj9oO6WngQcJnQCk7/+C
+	svRJI3E3snuYvzSi2AEzZ865hv5fMV8cyFKmpQFITkGMGV/UqeiMFaWNjOQt6bBw2Rr+yjTefwP
+	zQLEHqmr9WP4rVfLyEeG8DZo0HLH+3yw/GKnAaAz6qrtql+nDj+5EB8B0=
+X-Received: by 2002:a05:6808:13c1:b0:54f:c850:fa53 with SMTP id 5614622812f47-57f20791eb4mr4491748b6e.17.1796453625146;
+        Fri, 04 Dec 2026 22:53:45 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e39ef2b990sm3049259fac.0.2026.12.04.22.53.42
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e39ef2b990sm3049259fac.0.2026.12.04.22.53.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:53:43 -0800 (PST)
+        Fri, 04 Dec 2026 22:53:44 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 04 Dec 2026 23:53:33 -0700
-Subject: [PATCH 1/2] mtd: onenand: limit the last spare-area read to the
- remaining bytes
+Date: Fri, 04 Dec 2026 23:53:34 -0700
+Subject: [PATCH 2/2] mtd: onenand: take the spare-area column from the OOB
+ request
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-submit-onenand-oob-fixes-v1-v1-1-6c68634d239b@gmail.com>
+Message-Id: <20261204-submit-onenand-oob-fixes-v1-v1-2-6c68634d239b@gmail.com>
 References: <20261204-submit-onenand-oob-fixes-v1-v1-0-6c68634d239b@gmail.com>
 In-Reply-To: <20261204-submit-onenand-oob-fixes-v1-v1-0-6c68634d239b@gmail.com>
 To: Kyungmin Park <kyungmin.park@samsung.com>, 
@@ -108,44 +108,308 @@ Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org,
  James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
 
-An OOB-only read spanning pages can copy and report a full spare area
-for a final partial page. Each iteration limits the transfer by the
-original request length rather than the bytes still outstanding.
+Reading spare bytes at an address in the middle of a data page can
+return bytes from the wrong column or reject a valid AUTO read. A
+combined write can likewise put the spare bytes in the wrong place.
+The data address selects the page; ooboffs selects the first spare
+byte on that page.
 
-Track the total in size_t and bound each copy by the remaining length.
+Use ooboffs only while spare bytes remain and start at column zero on
+subsequent pages. Read partial spare areas into the chip's existing
+buffer before extracting the requested bytes: an odd column is valid
+for MTD but not for a 16-bit BufferRAM read. Have the bad-block marker
+writer pass its word offset in ooboffs as well.
 
-Fixes: cd5f6346bc28 ("[MTD] Add initial support for OneNAND flash chips")
+Fixes: 8593fbc68b0d ("[MTD] Rework the out of band handling completely")
 Cc: stable@vger.kernel.org
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/mtd/nand/onenand/onenand_base.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ drivers/mtd/nand/onenand/onenand_base.c | 127 ++++++++++----------------------
+ 1 file changed, 39 insertions(+), 88 deletions(-)
 
 diff --git a/drivers/mtd/nand/onenand/onenand_base.c b/drivers/mtd/nand/onenand/onenand_base.c
-index bca5a3bebd41..810966b75aa4 100644
+index 810966b75aa4..cfd038b5e6cd 100644
 --- a/drivers/mtd/nand/onenand/onenand_base.c
 +++ b/drivers/mtd/nand/onenand/onenand_base.c
-@@ -1346,8 +1346,8 @@ static int onenand_read_oob_nolock(struct mtd_info *mtd, loff_t from,
+@@ -1042,21 +1042,34 @@ static void onenand_release_device(struct mtd_info *mtd)
+ }
+ 
+ /**
+- * onenand_transfer_auto_oob - [INTERN] oob auto-placement transfer
++ * onenand_transfer_oob - copy spare bytes from the current BufferRAM
+  * @mtd:		MTD device structure
+- * @buf:		destination address
+- * @column:	oob offset to read from
+- * @thislen:	oob length to read
++ * @ops:	OOB read request
++ * @read:	number of spare bytes already copied
++ *
++ * Return: Number of bytes copied from this page.
+  */
+-static int onenand_transfer_auto_oob(struct mtd_info *mtd, uint8_t *buf, int column,
+-				int thislen)
++static size_t onenand_transfer_oob(struct mtd_info *mtd, struct mtd_oob_ops *ops, size_t read)
+ {
+ 	struct onenand_chip *this = mtd->priv;
++	unsigned int column = read ? 0 : ops->ooboffs;
++	size_t len = min_t(size_t, mtd_oobavail(mtd, ops) - column, ops->ooblen - read);
++	u8 *buf = ops->oobbuf + read;
++
++	if (ops->mode == MTD_OPS_PLACE_OOB && len == mtd->oobsize) {
++		this->read_bufferram(mtd, ONENAND_SPARERAM, buf, 0, len);
++		return len;
++	}
+ 
++	/* BufferRAM is word-addressed; a spare byte can start at any column. */
+ 	this->read_bufferram(mtd, ONENAND_SPARERAM, this->oob_buf, 0,
+ 			     mtd->oobsize);
+-	return mtd_ooblayout_get_databytes(mtd, buf, this->oob_buf,
+-					   column, thislen);
++	if (ops->mode == MTD_OPS_AUTO_OOB)
++		mtd_ooblayout_get_databytes(mtd, buf, this->oob_buf, column, len);
++	else
++		memcpy(buf, this->oob_buf + column, len);
++
++	return len;
+ }
+ 
+ /**
+@@ -1117,20 +1130,15 @@ static int onenand_mlc_read_ops_nolock(struct mtd_info *mtd, loff_t from,
+ 	struct onenand_chip *this = mtd->priv;
+ 	struct mtd_ecc_stats stats;
+ 	size_t len = ops->len;
+-	size_t ooblen = ops->ooblen;
+ 	u_char *buf = ops->datbuf;
+-	u_char *oobbuf = ops->oobbuf;
+ 	int read = 0, column, thislen;
+-	int oobread = 0, oobcolumn, thisooblen, oobsize;
++	size_t oobread = 0;
+ 	int ret = 0;
+ 	int writesize = this->writesize;
+ 
+ 	pr_debug("%s: from = 0x%08x, len = %i\n", __func__, (unsigned int)from,
+ 			(int)len);
+ 
+-	oobsize = mtd_oobavail(mtd, ops);
+-	oobcolumn = from & (mtd->oobsize - 1);
+-
+ 	/* Do not allow reads past end of device */
+ 	if (from + len > mtd->size) {
+ 		printk(KERN_ERR "%s: Attempt read beyond end of device\n",
+@@ -1165,18 +1173,8 @@ static int onenand_mlc_read_ops_nolock(struct mtd_info *mtd, loff_t from,
+ 		}
+ 
+ 		this->read_bufferram(mtd, ONENAND_DATARAM, buf, column, thislen);
+-		if (oobbuf) {
+-			thisooblen = oobsize - oobcolumn;
+-			thisooblen = min_t(int, thisooblen, ooblen - oobread);
+-
+-			if (ops->mode == MTD_OPS_AUTO_OOB)
+-				onenand_transfer_auto_oob(mtd, oobbuf, oobcolumn, thisooblen);
+-			else
+-				this->read_bufferram(mtd, ONENAND_SPARERAM, oobbuf, oobcolumn, thisooblen);
+-			oobread += thisooblen;
+-			oobbuf += thisooblen;
+-			oobcolumn = 0;
+-		}
++		if (oobread < ops->ooblen)
++			oobread += onenand_transfer_oob(mtd, ops, oobread);
+ 
+ 		read += thislen;
+ 		if (read == len)
+@@ -1218,20 +1216,15 @@ static int onenand_read_ops_nolock(struct mtd_info *mtd, loff_t from,
+ 	struct onenand_chip *this = mtd->priv;
+ 	struct mtd_ecc_stats stats;
+ 	size_t len = ops->len;
+-	size_t ooblen = ops->ooblen;
+ 	u_char *buf = ops->datbuf;
+-	u_char *oobbuf = ops->oobbuf;
+ 	int read = 0, column, thislen;
+-	int oobread = 0, oobcolumn, thisooblen, oobsize;
++	size_t oobread = 0;
+ 	int ret = 0, boundary = 0;
+ 	int writesize = this->writesize;
+ 
+ 	pr_debug("%s: from = 0x%08x, len = %i\n", __func__, (unsigned int)from,
+ 			(int)len);
+ 
+-	oobsize = mtd_oobavail(mtd, ops);
+-	oobcolumn = from & (mtd->oobsize - 1);
+-
+ 	/* Do not allow reads past end of device */
+ 	if ((from + len) > mtd->size) {
+ 		printk(KERN_ERR "%s: Attempt read beyond end of device\n",
+@@ -1283,18 +1276,8 @@ static int onenand_read_ops_nolock(struct mtd_info *mtd, loff_t from,
+ 		this->read_bufferram(mtd, ONENAND_DATARAM, buf, column, thislen);
+ 
+ 		/* Read oob area if needed */
+-		if (oobbuf) {
+-			thisooblen = oobsize - oobcolumn;
+-			thisooblen = min_t(int, thisooblen, ooblen - oobread);
+-
+-			if (ops->mode == MTD_OPS_AUTO_OOB)
+-				onenand_transfer_auto_oob(mtd, oobbuf, oobcolumn, thisooblen);
+-			else
+-				this->read_bufferram(mtd, ONENAND_SPARERAM, oobbuf, oobcolumn, thisooblen);
+-			oobread += thisooblen;
+-			oobbuf += thisooblen;
+-			oobcolumn = 0;
+-		}
++		if (oobread < ops->ooblen)
++			oobread += onenand_transfer_oob(mtd, ops, oobread);
+ 
+ 		/* See if we are done */
+ 		read += thislen;
+@@ -1346,28 +1329,16 @@ static int onenand_read_oob_nolock(struct mtd_info *mtd, loff_t from,
  {
  	struct onenand_chip *this = mtd->priv;
  	struct mtd_ecc_stats stats;
--	int read = 0, thislen, column, oobsize;
--	size_t len = ops->ooblen;
-+	int thislen, column, oobsize;
-+	size_t read = 0, len = ops->ooblen;
- 	unsigned int mode = ops->mode;
- 	u_char *buf = ops->oobbuf;
+-	int thislen, column, oobsize;
+ 	size_t read = 0, len = ops->ooblen;
+-	unsigned int mode = ops->mode;
+-	u_char *buf = ops->oobbuf;
  	int ret = 0, readcmd;
-@@ -1380,8 +1380,7 @@ static int onenand_read_oob_nolock(struct mtd_info *mtd, loff_t from,
+ 
+-	from += ops->ooboffs;
+-
+ 	pr_debug("%s: from = 0x%08x, len = %i\n", __func__, (unsigned int)from,
+ 			(int)len);
+ 
+ 	/* Initialize return length value */
+ 	ops->oobretlen = 0;
+ 
+-	if (mode == MTD_OPS_AUTO_OOB)
+-		oobsize = mtd->oobavail;
+-	else
+-		oobsize = mtd->oobsize;
+-
+-	column = from & (mtd->oobsize - 1);
+-
+-	if (unlikely(column >= oobsize)) {
++	if (unlikely(len && ops->ooboffs >= mtd_oobavail(mtd, ops))) {
+ 		printk(KERN_ERR "%s: Attempted to start read outside oob\n",
+ 			__func__);
+ 		return -EINVAL;
+@@ -1380,8 +1351,6 @@ static int onenand_read_oob_nolock(struct mtd_info *mtd, loff_t from,
  	while (read < len) {
  		cond_resched();
  
--		thislen = oobsize - column;
--		thislen = min_t(int, thislen, len);
-+		thislen = min_t(size_t, oobsize - column, len - read);
- 
+-		thislen = min_t(size_t, oobsize - column, len - read);
+-
  		this->command(mtd, readcmd, from, mtd->oobsize);
  
+ 		onenand_update_bufferram(mtd, from, 0);
+@@ -1396,24 +1365,9 @@ static int onenand_read_oob_nolock(struct mtd_info *mtd, loff_t from,
+ 			break;
+ 		}
+ 
+-		if (mode == MTD_OPS_AUTO_OOB)
+-			onenand_transfer_auto_oob(mtd, buf, column, thislen);
+-		else
+-			this->read_bufferram(mtd, ONENAND_SPARERAM, buf, column, thislen);
+-
+-		read += thislen;
+-
+-		if (read == len)
+-			break;
+-
+-		buf += thislen;
+-
+-		/* Read more? */
+-		if (read < len) {
+-			/* Page size */
++		read += onenand_transfer_oob(mtd, ops, read);
++		if (read < len)
+ 			from += mtd->writesize;
+-			column = 0;
+-		}
+ 	}
+ 
+ 	ops->oobretlen = read;
+@@ -1799,7 +1753,7 @@ static int onenand_write_ops_nolock(struct mtd_info *mtd, loff_t to,
+ 	struct onenand_chip *this = mtd->priv;
+ 	int written = 0, column, thislen = 0, subpage = 0;
+ 	int prev = 0, prevlen = 0, prev_subpage = 0, first = 1;
+-	int oobwritten = 0, oobcolumn, thisooblen, oobsize;
++	size_t oobwritten = 0;
+ 	size_t len = ops->len;
+ 	size_t ooblen = ops->ooblen;
+ 	const u_char *buf = ops->datbuf;
+@@ -1824,8 +1778,6 @@ static int onenand_write_ops_nolock(struct mtd_info *mtd, loff_t to,
+ 	/* Check zero length */
+ 	if (!len)
+ 		return 0;
+-	oobsize = mtd_oobavail(mtd, ops);
+-	oobcolumn = to & (mtd->oobsize - 1);
+ 
+ 	column = to & (mtd->writesize - 1);
+ 
+@@ -1835,7 +1787,6 @@ static int onenand_write_ops_nolock(struct mtd_info *mtd, loff_t to,
+ 			u_char *wbuf = (u_char *) buf;
+ 
+ 			thislen = min_t(int, mtd->writesize - column, len - written);
+-			thisooblen = min_t(int, oobsize - oobcolumn, ooblen - oobwritten);
+ 
+ 			cond_resched();
+ 
+@@ -1851,7 +1802,11 @@ static int onenand_write_ops_nolock(struct mtd_info *mtd, loff_t to,
+ 
+ 			this->write_bufferram(mtd, ONENAND_DATARAM, wbuf, 0, mtd->writesize);
+ 
+-			if (oob) {
++			if (oobwritten < ooblen) {
++				unsigned int oobcolumn = oobwritten ? 0 : ops->ooboffs;
++				size_t thisooblen = min_t(size_t, ooblen - oobwritten,
++							  mtd_oobavail(mtd, ops) - oobcolumn);
++
+ 				oobbuf = this->oob_buf;
+ 
+ 				/* We send data to spare ram with oobsize
+@@ -1864,7 +1819,6 @@ static int onenand_write_ops_nolock(struct mtd_info *mtd, loff_t to,
+ 
+ 				oobwritten += thisooblen;
+ 				oob += thisooblen;
+-				oobcolumn = 0;
+ 			} else
+ 				oobbuf = (u_char *) ffchars;
+ 
+@@ -1985,8 +1939,6 @@ static int onenand_write_oob_nolock(struct mtd_info *mtd, loff_t to,
+ 	const u_char *buf = ops->oobbuf;
+ 	unsigned int mode = ops->mode;
+ 
+-	to += ops->ooboffs;
+-
+ 	pr_debug("%s: to = 0x%08x, len = %i\n", __func__, (unsigned int)to,
+ 			(int)len);
+ 
+@@ -1998,7 +1950,7 @@ static int onenand_write_oob_nolock(struct mtd_info *mtd, loff_t to,
+ 	else
+ 		oobsize = mtd->oobsize;
+ 
+-	column = to & (mtd->oobsize - 1);
++	column = ops->ooboffs;
+ 
+ 	if (unlikely(column >= oobsize)) {
+ 		printk(KERN_ERR "%s: Attempted to start write outside oob\n",
+@@ -2448,7 +2400,8 @@ static int onenand_default_block_markbad(struct mtd_info *mtd, loff_t ofs)
+ 		.mode = MTD_OPS_PLACE_OOB,
+ 		.ooblen = 2,
+ 		.oobbuf = buf,
+-		.ooboffs = 0,
++		/* Write both bytes of the word containing the marker. */
++		.ooboffs = this->badblockpos & ~1,
+ 	};
+ 	int block;
+ 
+@@ -2457,8 +2410,6 @@ static int onenand_default_block_markbad(struct mtd_info *mtd, loff_t ofs)
+         if (bbm->bbt)
+                 bbm->bbt[block >> 2] |= 0x01 << ((block & 0x03) << 1);
+ 
+-        /* We write two bytes, so we don't have to mess with 16-bit access */
+-        ofs += mtd->oobsize + (this->badblockpos & ~0x01);
+ 	/* FIXME : What to do when marking SLC block in partition
+ 	 * 	   with MLC erasesize? For now, it is not advisable to
+ 	 *	   create partitions containing both SLC and MLC regions.
 
 -- 
 2.53.0
