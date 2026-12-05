@@ -1,102 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796440373;
-	b=Z9mgReQJU0JUOxW2gRYGUGuS9o3AikCFkbjVg1zyFHwJwZ7inblJb8mIHcNkLexzMFJC
-	 SB9kKgX5jsiy2QAJnfp0zEVpbFE74u2D1ditZzWPIOU5z8HbE5uBbkTndcsknwmRo0NuO
-	 rjvS0h50/uGDDZ2Qh2N4FhGzbBfGFrbG7NMSUH8Q2ZD1nctDrujeOfbGdYLMypcws1B/y
-	 Um4fpPWXGAJ1bbsEE9SRRnLls7K7/DbKZCYpQoqRvJBj5x9gonL0sVyfpXNodXBgAhc1L
-	 jNMvmZHhA5MeFeVRa+GQVyDOKkCRK1KVcFTvFT+pw852SDC2JssgMqZBlfZ7hneGGpQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796440373;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=EmajhGSdpAGpR/jv5w+SkKhBS4xJYbESeDQ/WZRdpK8=;
-	b=er2glcNElaMTLGplAV5GIlSOPrUw6kp+eBIvZ/swslpRdy2AJC3Br1xxmKBOFg/wNwCW
-	 ToM5XR+iXcUVE1/G6n+bCgobaLvJvtGMQ2OBMQ/yCHNEV8E0Hyw7KrA8TqImyVUZHATQg
-	 rxPKhY4bGQlD4Y9aX3u+Zj3YPWcYwoYOD1gdrgRrqxE5vkgRcNApHwRaSt142gPNRVL5E
-	 WYrzBvXl4danKkkoneqlwjo6TWD4Dwwgadfhjh7QJI0KSNg7u7Ntie4lx+vE5IGKsn/PO
-	 JaaCw/chx+wbsRB/FYXRyLkGgO9WyCi8RP8QJ7qjTt28IaI3nKN7/vaZksw6wvqOU4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KG8u9+tI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796440539;
+	b=GFZqqIM6Crdra+RQFdFZGq1buLyfmZ6X7W4I6y2/vUHrlklpaNh2bVZOVm6kGu8Js/oc
+	 /o+TpuZ66vEcKfn3ej7bTsoI4BpR6+x2f/XTDzRBQqEZ+oNbCE5h5CSQKxLyAVqMvyMr9
+	 4oSIIJk8cjtZt7dAYavFv9kNh4xpReGFAI6XgNKxnXHKKIRqisQlRTmJClk2+oencnbH4
+	 eUaadenCqSZ8+JtS0Lyd9W0pVhaXW4D2XMtApKTZYovuRyfL7E/t/GRnaMb5HOB4/FZ5S
+	 FEhGveOBBP/FL9hfOCm7ifGJH4m+7xjnA2FV5CT6A1sYP6Eexz3EgnyXS6xPYDuXsbg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796440539;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=f6JAQc7eR1oekkBORFQ4H2Ek26Img2lYHvmKeLYmV1Y=;
+	b=TV9GHdUIxWi850j9znT5pCZh/z2peEF2bJB4ats2z/CN/p2RKQ0g2C4LibU/9ecmquTh
+	 ld2+RrYRTgnAv4RQrcbpZjKmhKL0B/296IZfyUhmA4Q/lPovU9wvpAe4WRlPlHieLk7bV
+	 NsUtw7Q9ZkoPITlmTImzQ+y1xcJttS6ueGZ7Q5+t9GJ2NQCpumrXmMem6FD0NtsW7OcKe
+	 K3QgDTMyj0LH65/F80GFHScrjGF8atOsc4jSA+Y16MLOPeivoGlD6gVUQjFyepxlWhuLM
+	 CO6GeQw9xOhfrlrg36CEpnj8PBteMNMkcGh9RE58f+TcsCJ93oDZNtxGFafH/eO03SQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="PpZ/JZP/";
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F4D606A322
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 03:12:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02F4D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D15E606A322;
+	Sat,  5 Dec 2026 03:15:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D15E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KG8u9+tI
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso4335807a12.0
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 19:12:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796440371; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AuaKth6V97pDpHTLp6NA0z0/LrrCKmN7UmnDDDtCGqcF+VUlNBn38r3q9uGFHrb2WT
-         d/1tXaIIvUT+46OvHOLosClZf/7oh3GxMAkCOD0sMpXdZx2d5ij92jdA0m+KV2Zv47uC
-         DDQCquav42UFluHJouN173Z2NsNjkTbiWXHi1wuL6U2wxZi2+vbN5eNX/m9YAQZMtqPq
-         DSQJcjkuWyAI7RdvzXXSw7lMibMVI4FpnrhlCd9q2AS+dwzHZ7MgMF2d0ryYPquN3nLA
-         iMviaczmH5VAHQXDzCq2ckKdLjdueXxQ75h8LrTVVRuCWIFD3FokKR9IK2dNtp2wL7kk
-         9zfA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=EmajhGSdpAGpR/jv5w+SkKhBS4xJYbESeDQ/WZRdpK8=;
-        fh=w4bzCRrYx4wn2GG29XJub3U+L+GLqxnFT2yQE7fAj8g=;
-        b=YXob/sQNptLeCZ05welaCM2Ilv9XIM884Bcidf5KmVc+EeUSjjhjiNHyCzWXr31gR5
-         irhqUOBWt6d1a8kSCvJjvDrDlryW8y6pAcOaoZBr//psYDT0ge750qcNWYry+LFk4RAA
-         VdHqGcUhwQ3oettTtuNrmsc5FHezzt8nTjhrCppYu769S0poyY+h4HK3i/wdTqyOHxMO
-         eaixNzh3V9QSfX48RU1eRM4qotO3+6yJAm3NJjFDRHZvJ3iENE6CctbYH86fqxxbbueb
-         PGyrhFoumcAV6+Dy6HsGoTFoFo93nwQn7PSsog1WJtLIDHIdvyy7e3tT8fNLidWERTtr
-         r4iA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796440371; x=1797045171; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EmajhGSdpAGpR/jv5w+SkKhBS4xJYbESeDQ/WZRdpK8=;
-        b=KG8u9+tIl8oY6J1j0WqpMBu7vUWSxFAfN1CU/bqxu/KSlC3JEpprYc3dNuoXQm0ghE
-         1kBGqVnj2NrzMFQoQsNBnlcHGoWqD6LLM+N6PSF3Lj8yROAKyZ5LPCvg/ImB7j7i2wFv
-         DJZyNNv9uGsJkPkTxfZ7mNP9+Z12rJX1/eghD2Gopp4+lzD02ZMch47nx5Y71z/gwIE/
-         zk9Pu5wr1BB7wxvMURuRb5sTFYeDIXOdZeML6BAwG3mh+Vez3BA/0rWoFLO6q0/lUw0+
-         nQ+dSJDLVqX0n3GMX9E+eoOt2wvXJtVM8sh+rUwKnoCgflcxT8sZDlg2Po13mVoRUD8f
-         zbtQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796440371; x=1797045171;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EmajhGSdpAGpR/jv5w+SkKhBS4xJYbESeDQ/WZRdpK8=;
-        b=lnO3jQERF62oNWttfIl2KUq1mvJek61v+xPZuxLE/yCGsXSnhc+4p9L+Rjizipwf+S
-         cQVcsRDrzNZA4iTV3kMRZmEPOirVvcBonEyviResqfdFcjEMz1kAa1+KbxpPae/5x7yT
-         r52BT8IH3bV2xqa0DgZdl5qPuuH/xP167Iq3tjTJ/4IqiT6IHN+dVQM9cUepZjiYwzVY
-         f0IF3Ngrnz17aSPEusLu6PHYGjq0a8TPs7RfuVKzV/GTPrn3JZNrwlXyKS2byjKoNx1I
-         vLYEc/3Qzm+X6XLNUEEwhp3rCTC90cHoS54zkeg2prNQS6RPwsMRu7jXPiesSgSQjf0G
-         vb7w==
-X-Forwarded-Encrypted: i=1; AL+hErH3D45tdaHvWM5U6/lRS1fl5DjIVD1pYButpWWGB6p+8VNJgi3GT4mEoJtObaEsqYYyqaWA2r8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMSi+hdcGq27Fmg8zCJAFSZoeGQ2DIkLNkVtc7hUuRJNAXUZe0
-	ym4/FIsj8pWpCbVBfyBcPIWUAIGty6P+9krMXJIZaMtOJs7ISD8G2A3U/mlUuwOZrfharfqScWv
-	huLEzqNbXwx2ZCLuS44v8AFDSOg3P3hDGIA==
-X-Gm-Gg: AZFdTZeh5uCsW8RMJN8aaRbvmRxcpCG5gqQtvlvfOjEMUwdnV9K0yUsK/pOvQYuftmP
-	92ZnQdglU1RIpT/hEVj7rRxizGITP7Kocc/SppmCzAYx1CJoab7udrVXdQsPt0wmw3lBhmuCXJe
-	1q130y3azYMWAJR6uYpNoeiw6DTAaOlQ1Od0KisfABuKZY8URJkwe9iXdWFEFN/tabrqCuLcgS+
-	KL57q1lufJEvYrctD6/sTzNbZIHso7CnbFEUMyFnUH8v2THlMAlSg9Aawhe+uPs3lbcFykdXEi3
-	Me7wgSJHjUftUjN+bTteqx9yvgPKZ3x67wNImbG/I5/95qOYU3e4imtuf/s8OdA5mUJbccdJ86e
-	obvhGx/oLcos2FRcY1WfdciL8i+Dg4xbHlYCTBxqpkXon/s5LGlrcvdl25lpB5wcjx9uj05rDa5
-	4ALCJbnYHZPLabjx17FNHec8ljp8G/txBYUnwRdFaEzr5fWqNX+K28zBtMJangGN+t4aIIT+SCh
-	1BCBtxehXkGU6oyAOJ1snvJjepRJPebpVK9Ch6Vx8Lqf6IZiQ==
-X-Received: by 2002:a05:6402:370e:b0:6b8:b0d6:53e4 with SMTP id
- 4fb4d7f45d1cf-6bcc0c2cab3mr2280750a12.3.1796440371308; Fri, 04 Dec 2026
- 19:12:51 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PpZ/JZP/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=f6
+	JAQc7eR1oekkBORFQ4H2Ek26Img2lYHvmKeLYmV1Y=; b=PpZ/JZP/i37pYdjBGF
+	u50yHxStMitYxIUC8m33vfRjUD0Iaedmh/3Pprix8iXl6eU4vSTIM/LLQGCgdXR5
+	R1yFiIRJnCoJmcCnd3McdfP+CgTVDjVMrT8YeQ0JiuvUJ6q5iuBAnbOlzBdmYxEw
+	MSTXkYmxmhAl7qtcZO11tNj6s=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDnL6asgRNr5uvRMA--.3510S2;
+	Sat, 05 Dec 2026 11:14:52 +0800 (CST)
+From: albin_yang@163.com
+To: akpm@linux-foundation.org,
+	chrisl@kernel.org,
+	kasong@tencent.com
+Cc: nphamcs@gmail.com,
+	baoquan.he@linux.dev,
+	baohua@kernel.org,
+	youngjun.park@lge.com,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	albin_yang@163.com,
+	albinwyang@tencent.com,
+	stable@vger.kernel.org
+Subject: [PATCH v3] mm/swap: skip devices without SWP_PAGE_DISCARD in swap_sync_discard()
+Date: Sat,  5 Dec 2026 11:14:49 +0800
+Message-ID: <20261205031449.319131-1-albin_yang@163.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,62 +68,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203205606.3905705-1-lee@kernel.org> <20261203205606.3905705-4-lee@kernel.org>
- <8d62ea51-d733-4720-b6ef-96ce81a3cbd6@lunn.ch> <CAKxU2N8KdVR34K7nM68D8m5UMHkE4bpsW4OkCfYJSAdGO2ns=A@mail.gmail.com>
- <765b6606-a22b-4a03-a308-f42336fef91f@lunn.ch>
-In-Reply-To: <765b6606-a22b-4a03-a308-f42336fef91f@lunn.ch>
-From: Rosen Penev <rosenp@gmail.com>
-Date: Fri, 4 Dec 2026 19:12:39 -0800
-X-Gm-Features: Aa3M54pEaX4wq2O5baBblMhmfaC9clj9ZAbMMYHKNYo-7zjTRdydCjTS6ZD0u04
-Message-ID: <CAKxU2N8ysHQPssqPfAsO3DNE9J_7g7KV8rN5nUr373PayMv94w@mail.gmail.com>
-Subject: Re: [PATCH 03/10] gpio: mvebu: Clear chained IRQ handlers on unbind
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Thomas Petazzoni <thomas.petazzoni@free-electrons.com>, 
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Arnd Bergmann <arnd@arndb.de>, 
-	Jason Cooper <jason@lakedaemon.net>, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnL6asgRNr5uvRMA--.3510S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXF4fAryDCFy5Zw47JF13urg_yoW5tw1kpr
+	s0gas0kw4UWrySkw4Uur4xWryrW3ykAa15Jr4UGw4avw17Gr13JrZIk342qryUKrZ3GFZ8
+	WF4qq3srAFWjkaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRdwI3UUUUU=
+X-CM-SenderInfo: pdoex0xb1d0wi6rwjhhfrp/xtbC7w4rzWsTga4EFAAA3A
 
-On Thu, Dec 3, 2026 at 5:17=E2=80=AFPM Andrew Lunn <andrew@lunn.ch> wrote:
->
-> On Thu, Dec 03, 2026 at 04:05:36PM -0800, Rosen Penev wrote:
-> > On Thu, Dec 3, 2026 at 2:11=E2=80=AFPM Andrew Lunn <andrew@lunn.ch> wro=
-te:
-> > >
-> > > On Thu, Dec 03, 2026 at 08:55:01PM +0000, Lee Jones wrote:
-> > > > mvebu_gpio_probe() installs chained IRQ handlers pointing to the
-> > > > devm-allocated mvchip structure, but neither sets suppress_bind_att=
-rs
-> > > > nor removes the chained handlers on unbind.  Unbinding the device t=
-ears
-> > > > down mvchip->domain and frees mvchip while mvebu_gpio_irq_handler()
-> > > > remains registered.
-> > > >
-> > > > Register a devm cleanup action after installing the chained handler=
-s to
-> > > > clear each bank IRQ handler before the IRQ domain, GPIO chip, and
-> > > > mvchip are torn down.
-> > > >
-> > > > Fixes: fefe7b092345 ("gpio: introduce gpio-mvebu driver for Marvell=
- SoCs")
-> > >
-> > > Does this bother anybody?
-> > The issue is, Sashiko is enabled in most places. If not merged, it
-> > warns on other unrelated patches, preventing merging for small
-> > obviously correct patches.
->
-> I'm not saying it should not be merged. I'm just saying it should not
-> be submitted to stable. The stable rules say:
->
->    It must either fix a real bug that bothers people or just add a device=
- ID
-Counter to this would be that it would get backported anyway as a
-dependency of some fix.
->
-> I expect this patch to be merged into gpio-next, or whatever it is
-> called in the GPIO subsystem, and then into -rc1. That should stop
-> Sashiko complaining.
->
->         Andrew
+From: Wei Yang <albinwyang@tencent.com>
+
+swap_sync_discard() walks swap_active_head and, for every device, drops
+and re-takes the global swap_lock and does a get/put_swap_device()
+round trip.  A device without SWP_PAGE_DISCARD can never make this
+function return true, because swap_do_scheduled_discard() is only
+reached under that flag.  For such devices all of that work is pure
+overhead.
+
+Skip them without dropping swap_lock.  A skipped device cannot affect
+ret or any global state, so folio_alloc_swap() behaves identically.
+Holding the lock keeps 'next' on the list (plist_del() takes the same
+lock), so the plist_node_empty() re-check below is unnecessary here;
+visited devices still unlock/relock and re-validate as before.
+The inner check after spin_unlock() is redundant, so drop it as well.
+
+We backported the upstream swap sync-discard changes into our 6.6-based
+kernel.  LTP/stress-ng swap stress testing then drove swap 100% full
+and triggered a hung_task panic: the vmcore showed 17 of 256 CPUs
+spinning on swap_lock here, with 25 active devices and none carrying
+SWP_PAGE_DISCARD, while the mmap_read_lock holder starved on block
+tags.
+
+With swap full, each failed folio_alloc_swap() on an order-0,
+non-swapcache folio walks all N devices, costing 1+N+N+1 global
+swap_lock operations plus N get/put round trips.  The walk is over
+swap_active_head, so an empty avail list no longer lets it exit early.
+The same code is present in current mainline.
+
+Measured on v7.4-rc4, strictly paired on the same machine (26 x 256MB
+swap devices, 16 concurrent workers, 512MB MADV_PAGEOUT chunks, swap
+100% full), unpatched vs patched:
+
+  folio_alloc_swap avg      32.745 us  ->  1.505 us   (21.8x)
+  allocations in 30s         916,734   ->  6,216,609  (6.8x)
+  per-page                   30.2 us   ->  4.0 us     (7.6x)
+  spinlock slowpath/alloc     27.1     ->  1.87       (14.5x lower)
+
+The per-allocation cost used to grow linearly with the device count
+and is now independent of it.
+
+Semantics are unchanged: swap stayed 100% full in both runs, so
+allocation outcomes were identical, and swap_do_scheduled_discard()
+had 0 hits.  A separate test with 25 no-flag devices plus one enabled
+with --discard=pages confirmed that flag-bearing devices still take
+the original path: swap_do_scheduled_discard() was called once per
+folio_alloc_swap() call, with no hung tasks or regression.
+
+Fixes: f9e82f99b377 ("mm/swapfile: fix list iteration when next node is removed during discard")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wei Yang <albinwyang@tencent.com>
+---
+Changes in v3:
+  - Drop the now-redundant inner SWP_PAGE_DISCARD check (Youngjun Park)
+
+v2: https://lore.kernel.org/r/20261204024446.3612318-1-albin_yang@163.com
+v1: https://lore.kernel.org/r/20261128134810.3203203-1-albin_yang@163.com
+
+ mm/swapfile.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/mm/swapfile.c b/mm/swapfile.c
+index 226230dda0aa..89abc9e09b27 100644
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -1509,10 +1509,11 @@ static bool swap_sync_discard(void)
+ 	spin_lock(&swap_lock);
+ start_over:
+ 	plist_for_each_entry_safe(si, next, &swap_active_head, list) {
++		if (!(si->flags & SWP_PAGE_DISCARD))
++			continue;
+ 		spin_unlock(&swap_lock);
+ 		if (get_swap_device_info(si)) {
+-			if (si->flags & SWP_PAGE_DISCARD)
+-				ret = swap_do_scheduled_discard(si);
++			ret = swap_do_scheduled_discard(si);
+ 			put_swap_device(si);
+ 		}
+ 		if (ret)
+-- 
+2.43.7
+
