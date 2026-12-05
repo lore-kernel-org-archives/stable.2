@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796462696;
-	b=DvzhFVVjCyfV6ZQbIkoGxCpovMECMiS0e5gKe/06whmieKSod7j/QjzdQbOwMp/1O2nx
-	 20SXNodh71wSMGE0/WUOK2ZtAc3pFM4QaEvJ1pf7dRrTiOLgJ/a1Jmd5V//pDN76DdYwm
-	 BHRmwzzc1Zj1Qqc0hr5IRq+5jcRklRiUNECgYxXQv+wqWXOgqmadRO3LHR6FFJyuacegd
-	 bzO7V+yVtbL673ca1HG/tJNsC6E8isAmcwZs5U9lPFvmUg2Lp/yJHs3sMLyDYlC8Q86GO
-	 dzHOmxc6OqWmxyNpga7BQ60lUsNQO51Hb5Yof217EM1ZZGvFndwktNEiaHBw4wiWE2g==
+	t=1796462789;
+	b=ERMPOHUtyBRdlWr3s9BcXxPG54Vz4iGJNtup/X2Kr8/SukjD0nSmXgFmgrSO4w0bUaug
+	 1AEwy/cpqFdV356kz85ZNWX1awbIccvg9IvxtdSnI1vJyOz0H3FhLtLIV7h9zCgiO42gB
+	 2hquHby6BeZ0cdHNIdBu+yJjeFUeOlq6e7Eq3qwBiTywrkU6zU/ErYIk89bw6494W2uoY
+	 /7y5KCKSB1fP8eR6J3SfCCSrbeLZ9oxUOZtS4XB+EoAg5YMPt03SX6Bjqjc7JAA2B+AHd
+	 eJvGTnF+qjV2xDF45wSehpLSwMWiNTg+vO27phCY7Dloi2FAUQ8Q1W3bPm5PFxZpgyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796462696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796462789;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nMKAQWVkWyPE5xveU6LkTpQSuLOw0pFobJWO68SYa+s=;
-	b=seIElE0IhDXiZ7k6kkNKUBbIOYlLwRZHS40aTAruCiQNo9w4ZeC9205bLBVfYgmNpvOo
-	 waXsVSeeydHpaFzbblvVjrnByUX9RyozXL3qX7X1QFVfcGC3pHKUVIdFle9yHgDwnYUT8
-	 SYygBJBH7M3REZl2dvfEaUa/GCaIazqlfrOgcxhvAvjwNhbFXSGuic41Esig+PttH3nW2
-	 4J6d0FvaX6dZGa0mI2duaBST3KfHx8dcjKdIYgx0MCTXxLzztO1jNInD0zLcGxU9HaG6F
-	 f43Q/+5WHQqN25LIzqK6wAqAB1nFjDbamVCAQOWQxmWGTzbTRZUtneNp4UDcRA1LfkA==
+	bh=z/Tpx5bug3bYkTKuSFu1vWzV4BqRMz3+QwS3c6sAsmw=;
+	b=Rb+QLyGuM0F0GtzlEAvBmFOXWn0bsxMRdVLprwxidcvvWGxzFKtNkcaqcVk7/h/GucA7
+	 y28wKFYUpHOZF9UgxBZEBa89rJKw++wFeZjK97F5iDWZee9F8m/knKzpqZ5JHcRoisqUI
+	 Y7rsJucKyrR5tXDcbyNjkwN4hec3a85QoydsdyBqgooIrkptcdTS1C7N0icX42LjcBwgY
+	 5TDOkI/b+GsqcC/B35E5NfE4iEV6vbSANg3D+0MwGH0Ymy32XZrGXfHq7IUGQNhMHEpYj
+	 zx52Ma6yHBlA0ihzEBiFA4uIkkOwO6x7kKGSZNnqotjoYKpYbm7kYduhsD8LfxD8/DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JdqnPHQz;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oy3N7kcs;
+	arc=none smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96DE4606A322
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 09:24:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96DE4606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E163E606A330
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 09:26:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E163E606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JdqnPHQz
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8df56ef2a1aso307315b3a.2
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 01:24:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oy3N7kcs
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3aff6fc403cso1395061fa.3
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 01:26:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796462695; x=1797067495; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796462787; x=1797067587; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nMKAQWVkWyPE5xveU6LkTpQSuLOw0pFobJWO68SYa+s=;
-        b=JdqnPHQzTQeRekRMk8diKBPHkh3sKuWA9C77NyrnvmhS7P9tU5GM2kiMNp/0pn1ahZ
-         XVISBjOM/IfSVPI73VObQEzw4ghwbBp2lSzMlk+nn/B+QHIjmPaaC5TBRj+0fmzxhrGZ
-         qEcn4Bt12ELoRMYwJjcu3NjLgIGCv3STCKBvw48OTwQ/qKEaaiU2PUyze/PdS9+YQzIC
-         /giIA5dpg8BFL8+ZmQTvn26Mf50+LfPg7LoD2Eq7sM6Da8ji7LhrcCD73MoqkcvSJDMe
-         yfdn2FMhKPFrfWLEiCMwsFYG2GH9uAC/htWAVaGfeWmsOs3n9DNHJR1VEuRGGJzXOy1L
-         kmwQ==
+        bh=z/Tpx5bug3bYkTKuSFu1vWzV4BqRMz3+QwS3c6sAsmw=;
+        b=Oy3N7kcs1V0IRTFtgdMUIdLj2O0fm1p1Bp+c1YDA1JaOYdatlpdwSciAhEoOdgAPSw
+         KIrDdf+3/SFtK05DkXrz9M3wyySl1s0pCBegXxjbE+XlTJ0zz86+kiRoJiz1bfdX2atL
+         CIBSbOFYmoj+8RCEjLC94oZrU/3c9WUneub2ukXxvwvYAd8Wmmi0zOIP/e9zAc02YX1q
+         TE2rzhOXU3BQ+3ZEQo4r7nr6MUz9vj+7LBUUyzELm3o0l5F1jIQ2OlPbMg0LVM75/oEd
+         ZtCAXKksnJGc92rN51SzeWZT2h47vFaM1nNqumjtSVYMHjNDIYvBNa6FQkAQJp4StCLC
+         i4Rw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796462695; x=1797067495;
+        d=1e100.net; s=20260707; t=1796462787; x=1797067587;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nMKAQWVkWyPE5xveU6LkTpQSuLOw0pFobJWO68SYa+s=;
-        b=NO2uc0G5qpZFWlYGdLJxlg40t1YeCIj5AaOAH4JkV7EjiWe0qUd4D8rTv5d7nsA6fB
-         sQnGuJAeY7lDc2Ofo0ZTlkf8PP4fx4cGfo1F7vV7QumMcvbwkr6LBlbVjrGKMmLSw2fO
-         ufNvuTpYEuPxggtRg3ipuLOUKzbjJRqGKan21tkFELLfv5kiXkk8NtEOT5GVNwZ4L66g
-         CqNVLISePaDQ8PPNQiO6QQTRKSj0TVLM+OODT/6G1VyK3hHPZdosWqhIEMD8MzbwNpU7
-         VIjvfAkB/2nIopSa/aCGv4RTbwI+ipoJ7LK1pkhD5uQV1jZo+QD8TAIlnF6HinUq1kCQ
-         TyuQ==
-X-Forwarded-Encrypted: i=1; AL+hErFrpFrRmUaC59ktie8chdbOSZGURyv60vigs/hr6tXgylHXC1oZ1UGuYYfJmLSImVooIV/ASaU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+e9j0KQ4gkx2ZiTwJj+WgakFsC+Q++kSGTLD5RQS3R1bz3J4Ev
-	6dLhRBZ100atBegxEs4A88d3Y9ReQNycQw4BbJz40WDvhDiaZKN37qYw
-X-Gm-Gg: AZFdTZf+AGf8+3IYVm8lnCbU4YGlmfb/QH65Q+FPmKAjk1AZp8eLus9qSQQOdi7MyYp
-	Bg9mgkpkPyk6xX3e6ZGOBluM+I2njSFIJl13AWlsrrGN+tSA/rLAYiLlebnnkGjubuhHq55bp+w
-	6cjk6i3ZCthj+ZlVfYvmzI2S5uK3rgYTdvYdpG1iKgliZ38gCty9zGqaeJUzcmY0FZlwYv5kAB8
-	YtdlTguaSzsOX21XK4g6PMc6JcawPGgOW4a8PL4k5SDfXrqTq3JjVbQTzBAYEC7+4SfS4cvConC
-	AscceqUDWsZSS4/o1dBhXaNCkWo9IRrbMtM6dEH32IbpOBZEi66Mnfl1LwXxzwJrdRqZ7VgWmC8
-	3htnampSKHvYYp08gI/YknAw+2FmqnLMANEvVyqcy7F5+pGq4AUD1A3OaZKY2F/kvpBSOHVqhZN
-	X3k0pSpcgPee/h3LIblly2BMtR+OHzd1hxZA+0RbpctpCzugzkLRunySfuXH9xbSPM+zaa834ji
-	fiC/gO7oAephbdXhsV9azlST6S6aCkGK1f6y40me5+CWxnBDIVNbLag5eK9kF+CaA317R3cd4/l
-	b2k54wKCPaLoA1rCIy4Tm3LFhSNxLwMVElEnoclKmF+H7g==
-X-Received: by 2002:a05:6a00:bd10:b0:8a3:df84:4c14 with SMTP id d2e1a72fcca58-8de2ebaf8e7mr3962943b3a.57.1796462694821;
-        Sat, 05 Dec 2026 01:24:54 -0800 (PST)
-Received: from osman.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12db32besm3221621b3a.34.2026.12.05.01.24.51
+        bh=z/Tpx5bug3bYkTKuSFu1vWzV4BqRMz3+QwS3c6sAsmw=;
+        b=1MWm/EdhICkcFXdxvjs6ISSkzqBFPzHjMpXd5MVUZbS0y4dhUVlr5896R5KCkhFZTH
+         AqQTgftFchPO7ZAAXBkrMHY4FGVQJDI/fwLdG6NXFMrA0kBmGzidXjDIlG5LuMk3Hv46
+         9vbr18f8sONJ62YgfxSXWMemUO9l5qumB26I+g4wyj49U5v873jZtbMNULyVWqfg2emd
+         Q+R8S68sMAKPIS8VvLk/KRhWYQE8DesR86AfalTMYXhcNyAmFwsKCcj2QXKn9B0LmNDQ
+         F1bC1ijFWvKWD7VUhqyNIBbgBEgLGRXLQ6rOhZ7ebn1AKIb5P402K0c5BxehP6sUPS4o
+         NAmQ==
+X-Forwarded-Encrypted: i=1; AL+hErG1mraPCnj8o27aeidjDTzR2TD5GabXSPEcnUhlq/M43Fg8HNWhKaLE2vo95ThXvtBsKuor0D4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqJLsc+D1ZuOmwkruCYPsEvtvZlZqz+SGtNy+Z4lwie5Pin733
+	ydASkO/7aH8WFJWoMiNlGn1Ui4VdakdF8rCjzeUOskHfEkXZg/rayNnxXoeyTUKFNLU=
+X-Gm-Gg: AZFdTZfTPjxzmjYpfeVHSTlodmBL85jjhp9mjK1mb437adDzFq7hQCXymW8w6yGaA2q
+	FAeZii2JvbTGRdANiilgzrfD7nI0KrUCSTLxq3B5TMu2S/Cws0yf4NHlHNSv5QaPmJ1eqa2GyMi
+	64qUgPr8gFDVzB6/QSh4uhQwkBX6rXv2Jvg+Q25ZUVuvtZQWpz8PJV51R7XGQTA0JknLg+KVmey
+	dqIzM/zkUu3gJ1iXELguuIjO/cjE8yW8imRi4fNBtuLRxaQkJDY28oeDud+wz7igU5WvVlUJeGX
+	F8GzlFo5ScFxjuPd6kKOCcswM/6h6rUdg12qFn7xD+k7aJ/v9Sa2gvxAmRvUmZLQ5kAqOG/VPq1
+	cv/X3qcq+U+mPSg8lSe71IE5hxKDhxr1FnBxEJO9nb+L7LlnKsbCs+pzhrKsb4RKVd0A9A4ETEl
+	SbzO7KRv3hHK6SaMWqy5q3gRhe6TJhHT1X3e3la29/CMSMCXvKSVO8RL1zmNj6DzUbFi2SfAMGy
+	7IiDsdVrhRaaTnYP4PCVm2abh5gJiZBtwPrHV4gKE/dOejoeDJYycVP5zO+DWQXSTKiC+3IYipm
+	hGtmIIbdjwpMYJn4L2Rg4BJW6stvpyOR2Y3A3sgb70FJ7hFocTJgDw9/Wupv6ayWVl7YsgQ2qpS
+	KGEev1Zm8OvEgEP9N3e2kYeRqN7R3juq1YV352kJ1y3soVKZye7VXmcMpYi7sIREHMKVjhxHoBy
+	GamER3CVAxgLqYK+FfyZLFGkrJvYPH8Rkc3/k6KD1cBaHODiTVh2QikUZNjLqHHeyETf4=
+X-Received: by 2002:a05:6512:61a4:b0:5bf:a48b:7827 with SMTP id 2adb3069b0e04-5c38ba42bd6mr719458e87.2.1796462786895;
+        Sat, 05 Dec 2026 01:26:26 -0800 (PST)
+Received: from DESKTOP-OSM01RO (82-181-175-194.bb.dnainternet.fi. [82.181.175.194])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384a720a1sm1290303e87.34.2026.12.05.01.26.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 01:24:54 -0800 (PST)
-From: Zhan Xusheng <zhanxusheng1024@gmail.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: liubaolin12138@163.com,
-	ernest.borowski.git@proton.me,
-	ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	zhanxusheng@xiaomi.com
-Subject: [PATCH v4] ntfs: zero up to a page that a shared mapping makes writable
-Date: Sat,  5 Dec 2026 17:24:48 +0800
-Message-ID: <20261205092448.3416486-1-zhanxusheng1024@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Sat, 05 Dec 2026 01:26:25 -0800 (PST)
+From: Ijtihed Kilani <ijtihedk@gmail.com>
+To: linux-btrfs@vger.kernel.org
+Cc: David Sterba <dsterba@suse.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Chris Mason <mason@kernel.org>,
+	Ijtihed Kilani <ijtihedk@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] btrfs: skip block groups lacking requested copies without a caching wait
+Date: Sat,  5 Dec 2026 11:26:21 +0200
+Message-ID: <20261205092621.5000-1-ijtihedk@gmail.com>
+X-Mailer: git-send-email 2.50.1.windows.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,212 +101,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+When find_free_extent() finds a block group without all the profile
+bits it asks for, and it asks for extra copies that the block group
+doesn't provide, it jumps to the loop label instead of skipping the
+block group like it does for every other mismatch. The code at that
+label waits for the block group to cache and jumps back to
+have_block_group if ffe_ctl->cached is false and
+ffe_ctl->retry_uncached is not set. That wait was added by
+commit cd361199ff23 ("btrfs: wait on uncached block groups on every allocation loop").
 
-A page fault that makes a page of a shared mapping writable moves the
-initialized size to the end of that page.  If the page starts past the
-initialized size, nothing zeroes the range in between, and the
-allocated tail of the cluster holding the old initialized size becomes
-readable with whatever the disk held before.  This needs clusters larger
-than a page.
+ffe_ctl->cached is only updated at have_block_group, so at that point
+it still describes the previous block group, and with the clustered
+allocator retry_uncached was cleared when that block group was
+released. If the previous block group wasn't cached yet, we wait for
+the mismatched one and then allocate from it, for example a DUP or
+RAID1 extent from a SINGLE block group, or, on a filesystem with the
+MIXED_GROUPS flag but no mixed block groups, possibly from a block
+group of another type, which
+commit 2a28468e525f ("btrfs: extent-tree: Make sure we only allocate extents from block groups with the same type")
+meant to prevent.
 
-For example, with 64K clusters, write 4K to a new file, map it 4M
-MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M
-through the mapping.  After msync() and a remount, [4K, 64K) reads back
-the old contents of the cluster.
+Since the MIXED_GROUPS commit, every block group with mismatched flags
+is skipped anyway, so the jump to the loop label gains nothing. Skip the
+block group directly.
 
-Zero the gap with ntfs_extend_initialized_size() before the fault takes
-the invalidate lock, as a write past the initialized size does.  Unlike
-a write, the fault does not hold i_rwsem, so an O_DIRECT read that has
-already flushed the page cache would read the gap from disk once the
-initialized size covers it: have the fault write the zeroes back first.
-mmap() of a shared writable range extends the initialized size without
-i_rwsem as well, so do the same there.
-
-A truncate can shrink the file between the fault and the zeroing, so
-have ntfs_extend_initialized_size() check the file size under the
-invalidate lock, or the initialized size ends up past the end of the
-file.
-
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+Fixes: cd361199ff23 ("btrfs: wait on uncached block groups on every allocation loop")
+CC: stable@vger.kernel.org # 6.6+
+Signed-off-by: Ijtihed Kilani <ijtihedk@gmail.com>
 ---
-v4:
-- Write the zeroes back only from the fault and mmap().  Writes hold
-  i_rwsem exclusively, which already keeps direct reads out, and with
-  v3, 200 one-byte writes 256K apart each waited for a write of zeroes:
-  199 write I/Os where ntfs-next does none (Sashiko).
-- mmap() had the same race with a direct read, also without this
-  patch; it now writes the zeroes back too.
-- If the write-back fails, the initialized size stays below the gap
-  and the fault gets SIGBUS (Baolin).
-- Not changed: the unlocked read of the initialized size can tear on
-  32-bit (Sashiko).  ntfs_attr_set_initialized_size() stores it without
-  size_lock, so the other unlocked readers have the same problem; that
-  wants its own change.
-- Not changed: dropping the faulting folio (Sashiko), as explained for
-  v3.  It only happens to a fault past the initialized size; faults in
-  order find the initialized size at their page.
+I found this by reading the code, with the help of an AI coding
+assistant (Claude), while looking into a syzbot -ENOSPC report. I
+reviewed the analysis and the change myself. I have no reproducer: I
+tried to get an allocation into a block group with another profile
+through this path, with a debug message on such allocations, but my
+setups never reached it, so the fix rests on code inspection.
 
-v3: https://lore.kernel.org/all/20261204035543.2835520-1-zhanxusheng1024@gmail.com/
-v2: https://lore.kernel.org/all/20261201125126.1651071-1-zhanxusheng1024@gmail.com/
-v1: https://lore.kernel.org/all/20261130030220.1100209-1-zhanxusheng1024@gmail.com/
+Tested on misc-next 4927a8fb7326 with KASAN and lockdep in QEMU: no new
+warnings with W=1; a balance convert to RAID0 of a 1G filesystem while
+a process creates and fsyncs files, and a mixed file workload, both run
+clean with btrfs check clean afterwards.
 
-Tested in a VM on ntfs-next 94ebffe9b5d7 with 64K clusters, all free
-space filled with a known pattern first.  Bytes of old data read:
+ fs/btrfs/extent-tree.c | 13 -------------
+ 1 file changed, 13 deletions(-)
 
-                                            ntfs-next  v4
-  the example above, [0, 64K) after remount  61440      0
-  direct read of [4K, 64K) racing the store  61440      0
-  direct read of [4K, 64K) racing mmap()     61440      0
-  direct read of [2M, 2M + 4K) racing the    4096       4096
-  store (see v3 notes)
-
-The races use a test-only 300ms sleep in ->iomap_begin() of the direct
-read, 3 runs each.  With 4K clusters the example reads 0 in both.  The
-truncate race of v2 still leaves 65536 for both sizes.  mmap, fsx
-(buffered and O_DIRECT), insert/collapse range, aio, partial O_DIRECT
-and the short write cases give the same results with and without the
-patch.  No lockdep or KASAN reports.
-
- fs/ntfs/file.c  | 21 +++++++++++++++++++--
- fs/ntfs/inode.c | 29 ++++++++++++++++++++++++-----
- fs/ntfs/inode.h |  2 +-
- 3 files changed, 44 insertions(+), 8 deletions(-)
-
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 31ff35176e05..4183e8cbf543 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -1135,7 +1135,7 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 
- 	if (NInoNonResident(ni) && !NInoCompressed(ni) &&
- 	    end > old_init_size) {
--		ret = ntfs_extend_initialized_size(vi, pos, end);
-+		ret = ntfs_extend_initialized_size(vi, pos, end, false);
- 		if (ret < 0)
- 			goto out;
- 	}
-@@ -1177,6 +1177,7 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
- 	struct inode *inode = file_inode(vmf->vma->vm_file);
- 	struct address_space *mapping = inode->i_mapping;
- 	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
-+	loff_t pos;
- 	int err;
- 	vm_fault_t ret;
- 
-@@ -1195,6 +1196,22 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
- 		file_update_time(vmf->vma->vm_file);
- 	}
- 
-+	/*
-+	 * Making the page writable moves the initialized size up to its end.
-+	 * If the page starts past the initialized size, zero what lies between
-+	 * first, as a write there would, or the tail of the last initialized
-+	 * cluster becomes readable with whatever the disk held.
-+	 */
-+	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
-+	if (NInoNonResident(NTFS_I(inode)) &&
-+	    pos > NTFS_I(inode)->initialized_size) {
-+		err = -EIO;
-+		if (!NVolShutdown(NTFS_I(inode)->vol))
-+			err = ntfs_extend_initialized_size(inode, pos, pos, true);
-+		if (err)
-+			goto out_error;
-+	}
-+
- 	/*
- 	 * Serialize against truncate/fallocate which hold the lock
- 	 * exclusively while invalidating pagecache and changing extents.
-@@ -1237,7 +1254,7 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
- 			   from + desc->end - desc->start);
- 
- 		if (NTFS_I(inode)->initialized_size < to) {
--			err = ntfs_extend_initialized_size(inode, to, to);
-+			err = ntfs_extend_initialized_size(inode, to, to, true);
- 			if (err)
- 				return err;
- 		}
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index 3aac1d7d310f..4a99d1c56168 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -2595,7 +2595,8 @@ int ntfs_show_options(struct seq_file *sf, struct dentry *root)
-  */
- static int __ntfs_extend_initialized_size(struct inode *vi,
- 					  const loff_t offset,
--					  const loff_t new_size)
-+					  const loff_t new_size,
-+					  bool flush)
- {
- 	struct ntfs_inode *ni = NTFS_I(vi);
- 	struct ntfs_inode *mrec_ni = ntfs_base_inode(ni);
-@@ -2634,6 +2635,18 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
- 					       &ntfs_iomap_folio_ops, NULL);
- 			if (err)
- 				goto out;
-+			/*
-+			 * A direct read that is not excluded by i_rwsem and has
-+			 * already flushed the page cache would read the gap from
-+			 * disk once the initialized size covers it.
-+			 */
-+			if (flush) {
-+				err = filemap_write_and_wait_range(vi->i_mapping,
-+								   old_init_size,
-+								   offset - 1);
-+				if (err)
-+					goto out;
-+			}
- 		}
- 	}
- 
-@@ -2645,12 +2658,18 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
- }
- 
- int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
--				 const loff_t new_size)
-+				 const loff_t new_size, bool flush)
- {
--	int err;
-+	int err = 0;
- 
- 	filemap_invalidate_lock(vi->i_mapping);
--	err = __ntfs_extend_initialized_size(vi, offset, new_size);
-+	/*
-+	 * A page fault or mmap() looks at the file size without the lock, so
-+	 * a truncate may have shrunk the file since: don't initialize past it.
-+	 */
-+	if (new_size <= i_size_read(vi))
-+		err = __ntfs_extend_initialized_size(vi, offset, new_size,
-+						     flush);
- 	filemap_invalidate_unlock(vi->i_mapping);
- 	return err;
- }
-@@ -4176,7 +4195,7 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 		 * invalidate lock.
+diff --git a/fs/btrfs/extent-tree.c b/fs/btrfs/extent-tree.c
+index d59289ce3294..55fb69ad48f7 100644
+--- a/fs/btrfs/extent-tree.c
++++ b/fs/btrfs/extent-tree.c
+@@ -4687,19 +4687,6 @@ static noinline int find_free_extent(struct btrfs_root *root,
+ 		 * for the proper type.
  		 */
- 		ret = __ntfs_extend_initialized_size(vi, pos + count,
--				pos + count);
-+				pos + count, false);
- 		modified |= ni->initialized_size != old_init_size;
- 		if (!ret)
- 			ret = ntfs_attr_fallocate(ni, pos, count, true);
-diff --git a/fs/ntfs/inode.h b/fs/ntfs/inode.h
-index 8c1929bebe44..622c89a021ee 100644
---- a/fs/ntfs/inode.h
-+++ b/fs/ntfs/inode.h
-@@ -381,7 +381,7 @@ static inline void ntfs_commit_inode(struct inode *vi)
- 
- int ntfs_inode_sync_filename(struct ntfs_inode *ni);
- int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
--		const loff_t new_size);
-+				 const loff_t new_size, bool flush);
- void ntfs_set_vfs_operations(struct inode *inode, mode_t mode, dev_t dev);
- struct folio *ntfs_get_locked_folio(struct address_space *mapping,
- 		pgoff_t index, pgoff_t end_index, struct file_ra_state *ra);
-
-base-commit: 94ebffe9b5d71d008bff5ff3c202d4980a6f2a55
+ 		if (!block_group_bits(block_group, ffe_ctl->flags)) {
+-			u64 extra = BTRFS_BLOCK_GROUP_DUP |
+-				BTRFS_BLOCK_GROUP_RAID1_MASK |
+-				BTRFS_BLOCK_GROUP_RAID56_MASK |
+-				BTRFS_BLOCK_GROUP_RAID10;
+-
+-			/*
+-			 * if they asked for extra copies and this block group
+-			 * doesn't provide them, bail.  This does allow us to
+-			 * fill raid0 from raid1.
+-			 */
+-			if ((ffe_ctl->flags & extra) && !(block_group->flags & extra))
+-				goto loop;
+-
+ 			/*
+ 			 * This block group has different flags than we want.
+ 			 * It's possible that we have MIXED_GROUP flag but no
 -- 
-2.43.0
+2.47.3
 
