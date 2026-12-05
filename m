@@ -1,47 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796501910;
-	b=o7saFnAzqawVqX+MNXEb+5mE1UW0H171QSa82z9N0dVe2cBG5J2w+C6B9XPZoJ+n7Uho
-	 dcr4YpEuaAiNOJFCezE5FAefi00215tAFVLPlJeua17V24oKkB5AVUgXyF+sNe1wWKLAd
-	 8naSp46qzXoN4a/V0d98ymkKpuT3e6xyy4sTqGTiD1I6vQTDmlOBxeUb0NWSokwNpmmJg
-	 jpTH/y96n2ZAQCOBuM7Bwug5eHjc/OSJk9vbyUPpUk8CezlkGHzHdHPYMtrFW9crlXLxZ
-	 HI1UHHdSC74Q0wozvVXnl3yEcc/ipMHLILZNXktwdOcd1W14JVVcoPHRIsnGdkTy22g==
+	t=1796503391;
+	b=UVjRIj4GVa9C3bpdBv959YgMonwsjr5nXudXCWu78zIgtgra0nw3z5S64bsvRl75WRmy
+	 kx+MjZ4HrUONhFKqVx2y44PGhHgUZKmCOb6QrhkhhSprE/1lHlP6nhLiUe75fNLRl/zJ5
+	 J6EwxIt1/KGT8AqkLqsjAE72m89Ym7p/omcC2xvcAhsV26ekV0NyI0EpleM/qW7KsSdCK
+	 Ek70gBseR31lbrKN2XpykGN+YYyizKpsdynteZabZtu7UuA60RkbVNllLf+FdYx02w2ao
+	 ejiVJEHYGwpRhJRKLroTXRJROE1YZGYdUGCYRQhbc1ew9qTY50PHNk9AlydavSkZuUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796501910;
-	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=916YZJWeJ3+jC5JN9fJqfXM1v1iQtKfibcb5dX9zbBU=;
-	b=V3GKhO9Njp89Qg04irx/wbOM+t8/ZKHpj24u818Kzl5HRldQ+bm9JlnrN5ukkXV6CozW
-	 uClnayJhaYJi8T47qhBjCvGi4YMP3E+fhdJdTALnbyd90/fB14VAt6RXmAeV2eEy0ep++
-	 NFhYIW3p53lezu7Sd72s5oNGD/pyKT6IyaonWSg6pmcrar6Rf2sIDvcPEVkrdvgGeIST5
-	 Lkz8iILS1aHuZqdE/vVST3PSfyCttcM2JcazQBqwdZxYM3x1NO17EmiiEk5OqwQ0RPb2m
-	 +pm6tMrCu+5OaDviE3x7tAfV0Wrx/qMWHHxrHOv4BAY1xtsbnYLz6UEP8VsErvqmKkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796503391;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JTCYXABDImmKqyCA2brtJzimkq8kvjvPcysR3jcIlcc=;
+	b=L0SFszxeEJcRtdMANJyc+KxE0nPXnuC9rmiO+74SGhcnAxTwS6NUQdnAyMIrDQ7umjeJ
+	 4V2csI1HbisEcY4b9JZGBTv3bvGefQ/p38fLwBOTdoKHoniDrpuT3zuiykEWr6BnlhQta
+	 13ZSllInxgfTrDdSdb66zxLzZfSX9sj9p+yeWCwqxtU9pLvOGOzfeWflElDt1drudUfZy
+	 g8feUs/uAlSp2zR+8s+u8plL5j8GAZoCOq65L2Bui+MHSoBiHLaGfusBvdgOdOTXj6tqb
+	 v5DJIZkYFYoi2rdiIGnXymC12UtjPCDqJmAdI1Q4UgKfQwowpf38jK0tg9IK+9YzT4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cCWom88F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D7D606A322;
-	Sat,  5 Dec 2026 20:18:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EB721F00936;
-	Sat,  5 Dec 2026 20:18:30 +0000 (UTC)
-Received: by venus (Postfix, from userid 1000)
-	id 965C818205E; Sat, 05 Dec 2026 21:18:28 +0100 (CET)
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Francesco Dolcini <francesco@dolcini.it>, 
- Sebastian Reichel <sre@kernel.org>, 
- Emanuele Ghidoli <ghidoliemanuele@gmail.com>
-Cc: Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261127145216.2058830-1-ghidoliemanuele@gmail.com>
-References: <20261127145216.2058830-1-ghidoliemanuele@gmail.com>
-Subject: Re: [PATCH] power: reset: tdx-ec-poweroff: fix return value on
- command failure
-Message-Id: <179650190859.266375.17341966148341457862.b4-ty@b4>
-Date: Sat, 05 Dec 2026 21:18:28 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39C6D606A681;
+	Sat,  5 Dec 2026 20:43:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cCWom88F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921E81F00A11;
+	Sat,  5 Dec 2026 20:43:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796503391;
+	bh=JTCYXABDImmKqyCA2brtJzimkq8kvjvPcysR3jcIlcc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cCWom88FBLG4P9O8ZVZ2ok2bpmSKQDN99VZUm5DTpEz7RY00GLOOu1u4vRdYk1tb6
+	 uj3nrc+w2Xyje+Dd0j2dzrS6fNxQAMDNsk3ygLcFFpFY1bFwJ6L5Z9HOpibWLHgAoo
+	 I4Z6oV90Duuo0yl+bWGaxdzPDkOPuVqg5WD+Nybo=
+Date: Sat, 5 Dec 2026 21:23:19 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Joe Finzel <joe@sudmix.de>
+Cc: Alexander Usyskin <alexander.usyskin@intel.com>,
+	Arnd Bergmann <arnd@arndb.de>, linux-kernel@vger.kernel.org,
+	Menachem Adin <menachem.adin@intel.com>, stable@vger.kernel.org
+Subject: Re: [PATCH char-misc v2] mei: me: Revert "mei: me: add adler lake
+ point LP DID"
+Message-ID: <2026120502-nativity-sensation-5e41@gregkh>
+References: <20261011-remove_adl_lp-v2-1-3da6f6f671e6@intel.com>
+ <c66f4c14-ff30-418c-b8d3-537d505d9839@sudmix.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,29 +56,14 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c66f4c14-ff30-418c-b8d3-537d505d9839@sudmix.de>
 
-
-On Fri, 27 Nov 2026 15:52:12 +0100, Emanuele Ghidoli wrote:
-> When the power-off or restart command cannot be sent to the embedded
-> controller, the handlers return NOTIFY_BAD. NOTIFY_BAD includes
-> NOTIFY_STOP_MASK, so the sys-off notifier chain stops and lower priority
-> handlers are never called. The system then halts instead of powering off
-> or restarting.
+On Sat, Dec 05, 2026 at 12:42:05PM +0100, Joe Finzel wrote:
+> Hi Alexander, Greg,
 > 
-> Fix this by returning NOTIFY_DONE in the error path too, so the next
-> handler can take over.
-> 
-> [...]
+> gentle ping: I can't find this revert in char-misc or mainline yet
+> (checked today). Is anything still missing for it?
 
-Applied, thanks!
-
-[1/1] power: reset: tdx-ec-poweroff: fix return value on command failure
-      commit: 3af5d3a4e5708b95c5fcad4f8d40f4f639d60e0e
-
-Best regards,
--- 
-Sebastian Reichel <sebastian.reichel@collabora.com>
-
+I see no context here to know what you are referring to, sorry...
