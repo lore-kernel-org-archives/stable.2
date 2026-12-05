@@ -1,47 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478171;
-	b=vjJFFMDYVBvCpTtXG/HO8NCq1Ty4LYzWHex/GT74oNYb0IXPwekZQDhPYiYhhlqvyYhk
-	 E2txg/Bqw5tnAHz0RMzGfktWFqNVIj1gvr/vaRrlp69bPQCi8hfbh1MtsA6L3WHXIpACf
-	 /U9mVYk3D/yNoo1pkkGnitIXNZjSJrE35cvpgsbqINziVeVuSbmeUTGU1Mt+h8eIaFmC0
-	 uDg2RbHQRtPaAbBkP4EPGlchRHLvpldtTlflLjfKfS1xO5/oDu4OLJU/+0vx3IOxxvP01
-	 mOHmUmELUOXpnJElv+kXfIqo6h94FI3H2cqhUKS2VrrnC2jdi1F6wCwVWmpizx2OhEA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478171;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=walKFoJeH61LulpqDKblXoQ6Ft7Rs/42LK/55vuMgOE=;
-	b=jf13K3jlGhL0UtuESXOtlTxweu2Vm1j744Qxvyr7x5MjkVtdH2bEhOA/J6eKWQsat7+h
-	 Ai6DJjn0EsPWeuA7EFpyVJnU088kXaokgcCOVx/z8r2XMqA/jtkqLhBmEBz2AS/ybF5ge
-	 VwZFpLS3vlga3f7jUp7Enxkc7wrD7zvuQGorDM1tm/zn8HQDRlvIQ261lfb8I1Xw7lOey
-	 ugPlHPXnYhH6z22ufmRYCq8Ut2Da6n9TvLCu37iUa7fMlfRiTol8MyJCA1Vv5Eb/wjcUx
-	 UiKKq+XEoeuNgjemsZSz2HPHzRba063syjjfG1NdcaXzX0tJR3rRNHe8jKxZh1U+48Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gsmh5fUz;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796479077;
+	b=u1ki/nP7dXV0KYxRmnj1GSnKO/YX0BvuKnpw/AJ13hAAQibpR3xvKeUU4hD+aiOfEMB4
+	 FHocE0jFWHjjKV2iQjgSuIE0qGA0ApEo9AVftuIVHMwzQ5DoHDq75x1XFu4cel9KiAxuQ
+	 bJ72z2ULI4+cmeKvhXIc6zEDouZ1ezZZTlkRfW1EowlI6oqh0ZJ/9patWqyUJwgR8PePy
+	 RZqsOCuhWXg93So+ewN10t2e8Iq7yVCJKZsZG+JW3K11exFqD6Rnk3G9B+0qHxb/GkxtS
+	 XBwiLZqq03AdPhX4ZqK8Z/V/XyNFobAg4Yg8jR/6+uTAAKnHOUd6F0VSBUPBySeYcSw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796479077;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:In-Reply-To:References:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=6g06CrrYb2LF/Xl5ueQRIeunMx2CSpx+VF39Ufzfkto=;
+	b=thrc3FC0hYYuPyOdaEbqIH0ZPvQvHFR07ua76Bur9nt1MWxDP3m1HoEhezsgs3vH8FDt
+	 FXMt9nZDoDQ80x06d67+q8YwiUwc6un8P1n+paD4d4MP2P5zdAWOihuHBgvS3Q9jTJ+i1
+	 v8FGetCPExjJWB91iqeaNX2huy3zEPe4y2jTw+BqFRox8zpGTFzJno3anfSZ4rOAVJeu6
+	 7CeaTdkY+/Mj/pyWOJHpgk2efh+xjqJC557Zd0z1+uK7BE5BwlZEAjrLR5CIrPALUirgt
+	 9TSsTdcz9qNTViI7RrZzLYfgebfd1Tx0rw8XPJsasccSYrzn3PFbLirENwEGXRRqiBw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwHcELCX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53685606A330;
+	Sat,  5 Dec 2026 13:57:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwHcELCX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796479076;
+	b=EQ/DXWgVqnFvgoRp3+pJljdjvWBKe1K1QHT3OMiAUBHhVPzQ5iLdiMKOGBn84lmgIfd7
+	 WMWbVR2czrAdmYZLooOPHCpXobQ9lPqN2U0Ry9Mw8W37ZzaoeK+QXjD22PKCbxfY1Od5W
+	 4M7UP6fpzrf9RcJ3N/6R2sA6Pg7BMjOdKdnP26Zt2aSkiyj8YSV0DW1N0oNMmFQeT9qlU
+	 Jr4Z94Amy1jMYUXVQVsgUP5+LYJAmAweERvKS+MSSC4BrqNNGmskQ7MaHfgevkHwCQFRu
+	 vZnjbabyenVkWQOnFwJRRAtgazYYS2Y85o4mH5zJvOoQiSHUYCopoSkCYjf3zl+OHFA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796479076;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:
+	 In-Reply-To:References:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=6g06CrrYb2LF/Xl5ueQRIeunMx2CSpx+VF39Ufzfkto=;
+	b=LAEO+Qf/PT5IzeSOpI3BREvJC4xKK/D0ykAy0tX1NU68vm7tEdh/17G2mAp+8qE4T2t1
+	 ItKxcHQRkLSir32NglgaQb6QcJYSGFKHf2L4ZKl9ZrgWfer10PRMI6VAskID/CVnsbzSS
+	 E+uxSUOp8I8XQsXlopYm+stTM1ZFyBmMTqooisojjyHJpNnMrWd+ob2rZZXCVYHxqdL/r
+	 p5IUJj+Fn/adz+oQg8Smg9eUA7P5qeceHcIGuKa/pSMC5vR1Fl1IO5UptHmVgHQOdkIDY
+	 qk9vDP1lHYwP1NZKlr0RpRzt2mcotLmt3Y879BuhUAdRsX4a/W5E2i2UoJGdHwRShRg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCDE4606A322;
-	Sat,  5 Dec 2026 13:42:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCDE4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gsmh5fUz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=walKFoJeH61LulpqDKblXoQ6Ft7Rs/42LK/55vuMgOE=;
-	b=gsmh5fUzjLDktn3SBjf8drYpac/x5YxF0b+uEsz8bSc9kcA5AnkqKM20WfyC+0
-	a8NlbDuL7XOoqCjrt8oY1sJuwlbtqYEkqU4HfxLT86H+c/WUHpd8QWMFFQzBT1mK
-	ajzFXg2OtsbJ8qU6D75uB5HKKT6sFKTmoVGnUiLUUkESg=
-Message-ID: <ff489dfe-9fae-4b52-aa8f-646ab5c27698@163.com>
-Date: Sat, 5 Dec 2026 21:42:06 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 5295B1F0092B;
+	Sat,  5 Dec 2026 13:57:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796479076;
+	bh=6g06CrrYb2LF/Xl5ueQRIeunMx2CSpx+VF39Ufzfkto=;
+	h=From:Date:Subject:In-Reply-To:References:To:Cc:Reply-To;
+	b=HwHcELCXi/tEuUKwVtsKXRbsi8kaXpGbhqXqDbS3uHUlE4YJua5VVLKoUmYMUDsT5
+	 OklcUBOfYUW0wSt5zBnilAuGbxofKHopuf5UfKaxzzRv9w19BE/GpQZuXZ+ap3CDtb
+	 RFpGGcbwUSYrteZvBiexTLcp0GI4cGVzc6o60/Wfkr6x7dKHT+QZlGfzf0Hv5j86vr
+	 pbeK9Y6WtTg0QixpdJKyCVPUeUDQoxDnthu+ggnCCUYIcPtAIidssEzdor2VOBS5zY
+	 ZANAvzrSNElpHZDQwrULNMYBaUO2XcFoitaqq6npQBmbimbz86oJtgJlf++gAGDyuG
+	 jFGsHQNbImPIA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D5AC55034B;
+	Sat,  5 Dec 2026 13:57:55 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sat, 05 Dec 2026 13:55:20 +0000
+Subject: [PATCH 6.18.y] serial: core: fix NULL pointer dereference in
+ serial_core_unregister_port()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,429 +84,141 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 13/13] ntfs: allocate delalloc clusters at writeback
- only for dirty folios
-To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
- Hyunchul Lee <hyc.lee@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
- "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
- linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>,
- stable@vger.kernel.org
-References: <20261204-b4-ntfs-delalloc-fixes-v5-0-1cd0267df2cd@proton.me>
- <20261204-b4-ntfs-delalloc-fixes-v5-13-1cd0267df2cd@proton.me>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261204-b4-ntfs-delalloc-fixes-v5-13-1cd0267df2cd@proton.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3n9WvFBRrHE9IMQ--.16483S2
-X-Coremail-Antispam: 1Uf129KBjvAXoW3ur45KF45Zr1kCw4fKw1UGFg_yoW8Ar15uo
-	Wftw4Yqr4vvryYyrW09ayDt347Wa909348JrnxAr48ZFsIqa48C3yaqwsrXFW7G3WruF1U
-	G34xXan8CFWftFyrn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUb5rcDUUUU
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hAR22sUFLCQAQAA36
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261205-serial-618-v1-1-ed1f370c3295@certik.com>
+X-B4-Tracking: v=1; b=H4sIAMcXFGsC/0WNzQ6CMBCEX4Xs2UVawoq+ivHQn1VqSCFdNBrCu
+ 9vqweN8+WZmBeEUWOBUrZD4GSRMMQe1q8ANJt4Yg88ZdKNJ6abD4psRSfXIrT90RzItkYdcmBN
+ fw+s7dgaqVV+/4fLj8rB3dktZKqY1wmiTiW4oSDj6ZZpGLHz/f4Bt+wDmfSr3oQAAAA==
+X-Change-ID: 20261205-serial-618-e3d7596a366d
+In-Reply-To: <2026100500-unmoral-shrunk-9a8e@gregkh>
+References: <2026100500-unmoral-shrunk-9a8e@gregkh>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Hugo Villeneuve <hvilleneuve@dimonoff.com>, 
+ John Ogness <john.ogness@linutronix.de>, Lukas Wunner <lukas@wunner.de>, 
+ Gerhard Engleder <eg@keba.com>, linux-serial@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com, 
+ Ruslan Valiyev <linuxoid@gmail.com>, 
+ syzbot+9f57c1b2792029198fcf@syzkaller.appspotmail.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796478919; l=4002;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=nSM0U6zHApXfvWpqNs7KgWfXcBKW05PAM5iYMc274Fs=;
+ b=EnsnIledAKxuJ+uk9HHwWqw04Ow/bx9p3Dvek4MRnzgnN5oHyvhLDhGTzsesxWTd8Mp8sq8Z9
+ qJcFava2goKCETBxLKszINmUH0KzloQnBeZ1IjU6Z219KzWtboJfqEs
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
+From: Ruslan Valiyev <linuxoid@gmail.com>
 
+commit 499485a67fbacf4d9afbdb43522388c64f853428 upstream.
 
-在 2026/12/5 02:40, Ernest Borowski via B4 Relay 写道:
-> From: Ernest Borowski <ernest.borowski.git@proton.me>
-> 
-> A buffered write into a hole maps its whole range as one delalloc run in
-> ->iomap_begin() and then copies the data folio by folio.  Writeback that
-> runs meanwhile (the flusher, sync_file_range(), fadvise(DONTNEED),
-> FIEMAP_FLAG_SYNC) asks ntfs_write_da_iomap_begin_non_resident() for a
-> mapping from the first dirty folio to the end of the allocation, so
-> ntfs_attr_map_cluster() allocates the whole run, also the clusters whose
-> data has not been copied yet.  Readers that do not take the inode lock
-> (page faults, splice()) then map those clusters, find no folio in the
-> page cache, and read what the reused clusters held before, data of
-> deleted files.  The stale folios stay in the page cache.
-> 
-> Reproducer: fill the free space with a marker pattern and delete it,
-> create a sparse file, and fill its holes with buffered writes of 1 to 8
-> clusters while other processes call fadvise(DONTNEED) on the range being
-> written and read it through new mappings and splice().  With 4 KiB
-> clusters the marker shows up within seconds, with 64 KiB clusters too.
-> 
-> Ask for a mapping only up to the end of the dirty folios that follow the
-> one being written back.  Clusters larger than a page are allocated
-> whole, so with those also stop before a cluster that is only partly
-> dirty, and when the folio's own cluster has folios below
-> initialized_size that are not dirty, zero it on disk before it is
-> mapped, as for a write fault.  In the usual case every folio of a
-> delalloc cluster is dirty, since the buffered write zeroes the parts of
-> its edge clusters it does not cover, so that zeroing only happens while
-> a copy into the cluster is still going on.  The scan for dirty folios
-> runs for every new mapping, so it stops at the end of the run being
-> mapped and after 16 MiB: scanning to the end of the allocation made
-> fsync of a fully dirty 1 GiB file of 4000 extents take 98 to 172 s
-> instead of 0.36 to 0.63 s; with the bound it takes 0.29 to 0.57 s (QEMU,
-> RAM-backed loop device, 3 runs each).
-> 
-> With clusters smaller than a page, a dirty folio can hold clean blocks
-> that the write in progress has mapped as delalloc but not copied into
-> yet: an earlier write dirtied part of the folio, and this write maps the
-> rest.  The first blocks of the dirty folios that follow can be such
-> blocks too.  The inode lock allows only one buffered write at a time, so
-> the write records its uncopied range in ntfs_inode; size_lock protects
-> the two fields.  ->iomap_begin() sets the range while it holds the
-> runlist lock, before writeback can see the new delalloc clusters.
-> ->put_folio() moves the start of the range past each copied folio, and
-> ->iomap_end() clears the range after the clusters the write did not
-> reach are punched out.  Writeback reads the range while it holds the
-> runlist lock, and stops the mapping where the range starts; the mapping
-> still covers the dirty blocks that iomap passes in.  Mapping only the
-> dirty blocks of each folio would also close the race, but then fsync of
-> a new 256 MiB file with 512-byte clusters took 1.31 to 1.56 s, compared
-> to 0.20 to 0.30 s with 4 KiB clusters in the same run.  With the
-> recorded range it takes 0.31 to 0.50 s, compared to 0.29 to 0.36 s with
-> 4 KiB clusters (QEMU, RAM-backed loop device, 5 runs each).
-> 
-> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
-> ---
->   fs/ntfs/inode.c |   2 +
->   fs/ntfs/inode.h |   6 ++
->   fs/ntfs/iomap.c | 176 ++++++++++++++++++++++++++++++++++++++++++++++++++++----
->   3 files changed, 173 insertions(+), 11 deletions(-)
-> 
-> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-> index ba00c09e1b..121f6fa718 100644
-> --- a/fs/ntfs/inode.c
-> +++ b/fs/ntfs/inode.c
-> @@ -558,6 +558,8 @@ void __ntfs_init_inode(struct super_block *sb, struct ntfs_inode *ni)
->   	ni->linuxflags = 0;
->   	ni->i_dealloc_clusters = 0;
->   	ni->alloc_seq = 0;
-> +	ni->uncopied_start = 0;
-> +	ni->uncopied_end = 0;
->   }
->   
->   /*
-> diff --git a/fs/ntfs/inode.h b/fs/ntfs/inode.h
-> index 9ccaf55682..79e7301de5 100644
-> --- a/fs/ntfs/inode.h
-> +++ b/fs/ntfs/inode.h
-> @@ -96,6 +96,10 @@ enum ntfs_inode_mutex_lock_class {
->    * @i_dealloc_clusters: delayed allocated clusters.
->    * @alloc_seq: bumped under the runlist lock whenever clusters are allocated
->    *   for a hole or delalloc run; a buffered write's ->iomap_valid() uses it.
-> + * @uncopied_start: start of the part of the delalloc mapping of the buffered
-> + *   write in progress that the write has not copied into the page cache yet;
-> + *   writeback does not allocate it.  Guarded by @size_lock.
-> + * @uncopied_end: end of that part; none when not above @uncopied_start.
->    * @target: symlink buffer.
->    * @linuxflags: Linux-specific file attributes loaded from the $LINUXFLAGS EA.
->    */
-> @@ -147,6 +151,8 @@ struct ntfs_inode {
->   	} ext;
->   	unsigned int i_dealloc_clusters;
->   	unsigned int alloc_seq;
-> +	loff_t uncopied_start;
-> +	loff_t uncopied_end;
->   	__le32 reparse_tag;
->   	__le32 reparse_flags;
->   	char *target;
-> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-> index 270bd41fa5..4fb82927b4 100644
-> --- a/fs/ntfs/iomap.c
-> +++ b/fs/ntfs/iomap.c
-> @@ -5,6 +5,8 @@
->    * Copyright (c) 2025 LG Electronics Co., Ltd.
->    */
->   
-> +#include <linux/sizes.h>
-> +#include <linux/workqueue.h>
->   #include <linux/writeback.h>
->   
->   #include "attrib.h"
-> @@ -15,12 +17,29 @@
->   /* iomap->flags: ->iomap_begin() turned a hole into this delalloc mapping */
->   #define NTFS_IOMAP_F_WAS_HOLE		IOMAP_F_PRIVATE
->   
-> +/*
-> + * A buffered write (the inode lock allows one at a time) maps its range as
-> + * delalloc before it copies the data folio by folio.  Record the part of the
-> + * mapping it has not copied yet: writeback must not allocate it, see
-> + * ntfs_writeback_run_end().
-> + */
-> +static void ntfs_set_uncopied(struct ntfs_inode *ni, loff_t start, loff_t end)
-> +{
-> +	unsigned long flags;
-> +
-> +	write_lock_irqsave(&ni->size_lock, flags);
-> +	ni->uncopied_start = start;
-> +	ni->uncopied_end = end;
-> +	write_unlock_irqrestore(&ni->size_lock, flags);
-> +}
-> +
->   static void ntfs_iomap_put_folio_non_resident(struct inode *inode, loff_t pos,
->   					      unsigned int len, struct folio *folio)
->   {
->   	struct ntfs_inode *ni = NTFS_I(inode);
->   	unsigned long sector_size = 1UL << inode->i_blkbits;
->   	loff_t start_down, end_up, init;
-> +	unsigned long flags;
->   
->   	start_down = round_down(pos, sector_size);
->   	end_up = (pos + len - 1) | (sector_size - 1);
-> @@ -61,6 +80,14 @@ static void ntfs_iomap_put_folio_non_resident(struct inode *inode, loff_t pos,
->   				    offset2,
->   				    folio_size(folio));
->   	}
-> +	/* [pos, pos + len) is copied, or zeroed, and dirty */
-> +	if (len) {
-> +		write_lock_irqsave(&ni->size_lock, flags);
-> +		if (ni->uncopied_start < ni->uncopied_end &&
-> +		    pos <= ni->uncopied_start && ni->uncopied_start < pos + len)
-> +			ni->uncopied_start = pos + len;
-> +		write_unlock_irqrestore(&ni->size_lock, flags);
-> +	}
->   	folio_unlock(folio);
->   	folio_put(folio);
->   }
-> @@ -521,17 +548,19 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
->   			ni->i_dealloc_clusters += max_clu_count;
->   		}
->   		iomap->validity_cookie = ntfs_alloc_cookie(ni);
-> -		up_write(&ni->runlist.lock);
-> -		mutex_unlock(&mrec_ni->mrec_lock);
-> -
-> -		if (lcn < LCN_DELALLOC)
-> -			ntfs_hold_dirty_clusters(vol, max_clu_count);
->   
->   		rl_length = ntfs_cluster_to_bytes(vol, max_clu_count);
->   		if (length > rl_length - vcn_ofs)
->   			iomap->length = rl_length - vcn_ofs;
->   		else
->   			iomap->length = length;
-> +		/* before writeback can see the new delalloc clusters */
-> +		ntfs_set_uncopied(ni, offset, offset + iomap->length);
-> +		up_write(&ni->runlist.lock);
-> +		mutex_unlock(&mrec_ni->mrec_lock);
-> +
-> +		if (lcn < LCN_DELALLOC)
-> +			ntfs_hold_dirty_clusters(vol, max_clu_count);
->   
->   		iomap->flags = IOMAP_F_NEW;
->   		if (lcn <= LCN_HOLE) {
-> @@ -576,6 +605,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
->   							      iomap->length, 0,
->   							      IOMAP_WRITE,
->   							      iomap);
-> +				ntfs_set_uncopied(ni, 0, 0);
->   				return err;
->   			}
->   		}
-> @@ -600,6 +630,8 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
->   #define NTFS_IOMAP_FLAGS_DIO		BIT(2)
->   #define	NTFS_IOMAP_FLAGS_MKWRITE	BIT(3)
->   #define	NTFS_IOMAP_FLAGS_WRITEBACK	BIT(4)
-> +/* Zero the clusters ->iomap_begin() allocates before mapping them. */
-> +#define	NTFS_IOMAP_FLAGS_ZERO_NEW	BIT(5)
->   
->   static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
->   		loff_t offset, loff_t length, unsigned int flags,
-> @@ -626,8 +658,9 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
->   	 * of a cluster that the folio does not cover has to be zeroed on disk
->   	 * before other readers can map the cluster.
->   	 */
-> -	zero_new = ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
-> -		   (offset | length) & vol->cluster_size_mask;
-> +	zero_new = (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
-> +		    (offset | length) & vol->cluster_size_mask) ||
-> +		   ntfs_iomap_flags & NTFS_IOMAP_FLAGS_ZERO_NEW;
->   	down_write(&ni->runlist.lock);
->   	err = ntfs_attr_map_cluster(ni, vcn, &start_lcn, &lcn_count,
->   			max_clu_count, &balloc, update_mp,
-> @@ -970,6 +1003,9 @@ static int ntfs_write_iomap_end(struct inode *inode, loff_t pos, loff_t length,
->   	    !(flags & IOMAP_FAULT) && written < length)
->   		ntfs_write_delalloc_release(inode, pos, length, written, flags,
->   					    iomap);
-> +	/* only a buffered write maps delalloc; what it did not copy is gone */
-> +	if (iomap->type == IOMAP_DELALLOC)
-> +		ntfs_set_uncopied(NTFS_I(inode), 0, 0);
->   	return written;
->   }
->   
-> @@ -998,17 +1034,135 @@ static int ntfs_dio_iomap_begin(struct inode *inode, loff_t offset,
->   DEFINE_IOMAP_ITER_NEXT_END(ntfs_dio_iomap_next, ntfs_dio_iomap_begin,
->   		ntfs_write_iomap_end);
->   
-> +/*
-> + * Longest mapping writeback asks for at a time.  With the end of the run
-> + * (ntfs_writeback_run_end()) it bounds the scan of ntfs_dirty_range_end(),
-> + * which runs for every new mapping: unbounded, a fully dirty file of many
-> + * extents is scanned once per extent.  It is the largest cluster size
-> + * (4096 sectors of 4 KiB), so a mapping can always cover a whole cluster.
-> + */
-> +#define NTFS_WRITEBACK_MAP_MAX		SZ_16M
-> +
-> +/*
-> + * Return where the mapping for the dirty blocks [@offset, @offset + @len) of
-> + * @folio can end, at most @end: at the end of the run holding @offset, so the
-> + * scan for dirty folios need not go further either.  With clusters smaller
-> + * than a folio, the clean blocks of a dirty folio, and the leading ones of
-> + * the dirty folios that follow, can be delalloc clusters that the buffered
-> + * write in progress has not copied into yet: stop where they start, but
-> + * always cover the blocks iomap passed in.  Larger clusters are zeroed or
-> + * copied whole before writeback can see them dirty.
-> + */
-> +static loff_t ntfs_writeback_run_end(struct inode *inode, struct folio *folio,
-> +				     loff_t offset, unsigned int len,
-> +				     loff_t end)
-> +{
-> +	struct ntfs_inode *ni = NTFS_I(inode);
-> +	struct ntfs_volume *vol = ni->vol;
-> +	struct runlist_element *rl;
-> +	unsigned long flags;
-> +
-> +	down_read(&ni->runlist.lock);
-> +	rl = __ntfs_attr_find_vcn_nolock(&ni->runlist,
-> +					 ntfs_bytes_to_cluster(vol, offset));
-> +	if (!IS_ERR(rl) && rl->length) {
-> +		end = min_t(loff_t, end,
-> +			    ntfs_cluster_to_bytes(vol, rl->vcn + rl->length));
-> +		/*
-> +		 * Read under the runlist lock: the write records the range
-> +		 * before it makes the clusters delalloc, and forgets it only
-> +		 * after it punched out what it did not copy.
-> +		 */
-> +		if (rl->lcn == LCN_DELALLOC &&
-> +		    vol->cluster_size < folio_size(folio)) {
-> +			read_lock_irqsave(&ni->size_lock, flags);
-> +			if (ni->uncopied_start < ni->uncopied_end &&
-> +			    offset < ni->uncopied_end)
-> +				end = min(end, max(round_down(ni->uncopied_start,
-> +							      vol->cluster_size),
-> +						   offset + len));
-> +			read_unlock_irqrestore(&ni->size_lock, flags);
-> +		}
-> +	}
-> +	up_read(&ni->runlist.lock);
-> +	return end;
-> +}
-> +
-> +/*
-> + * Return where the run of dirty folios that follows @folio ends, at most
-> + * @end.  A buffered write maps its whole range as delalloc before it copies
-> + * the data folio by folio, so writeback that runs meanwhile must not allocate
-> + * the clusters past the dirty folios: readers that do not take the inode
-> + * lock (page faults, splice) would map the new clusters and read what they
-> + * held before.
-> + */
-> +static loff_t ntfs_dirty_range_end(struct address_space *mapping,
-> +				   struct folio *folio, loff_t end)
-> +{
-> +	pgoff_t index = folio_next_index(folio);
-> +	pgoff_t last = DIV_ROUND_UP(end, PAGE_SIZE);
-> +
-> +	while (index < last &&
-> +	       xa_get_mark(&mapping->i_pages, index, PAGECACHE_TAG_DIRTY))
-> +		index++;
-> +	return min_t(loff_t, (loff_t)index << PAGE_SHIFT, end);
-> +}
-> +
-> +/*
-> + * With clusters larger than a page, a cluster can be only partly dirty while
-> + * a buffered write is still copying into it.  Return where the mapping for
-> + * the folio at @offset should end so that writeback does not allocate a
-> + * partly dirty cluster other than the folio's own, and set @zero when the
-> + * folio's own cluster has folios below initialized_size that are not dirty:
-> + * it then has to be zeroed on disk before it is mapped.
-> + */
-> +static loff_t ntfs_writeback_cluster_end(struct inode *inode,
-> +					 struct folio *folio, loff_t offset,
-> +					 loff_t end, bool *zero)
-> +{
-> +	struct ntfs_inode *ni = NTFS_I(inode);
-> +	u32 cs = ni->vol->cluster_size;
-> +	loff_t cstart = round_down(offset, cs);
-> +	loff_t cend = cstart + cs;
-> +	loff_t init = round_up(ni->initialized_size, PAGE_SIZE);
-> +	pgoff_t index;
-> +
+port->port_dev is NULL when no port device is installed: it is cleared
+on teardown, and never set if registration failed before
+serial_core_port_device_add().  serial_core_unregister_port() passes it
+straight to serial_core_get_ctrl_dev(), which dereferences it:
 
-Hi Ernest,
-    Thanks for the series.  I have a question about 13:
-> +	*zero = false;
-> +	if (cs <= PAGE_SIZE)
-> +		return end;
+  KASAN: null-ptr-deref in range [0x0000000000000040-0x0000000000000047]
+  RIP: serial_core_unregister_port
+  Call Trace:
+   serial8250_unregister_port
+   serial8250_remove
+   unbind_store
 
-    So for clusters up to a page, writeback never zeroes the cluster
-before publishing its mapping.
-    Is there a case where a dirty folio still has clean blocks below
-initialized_size here?
-    The case I'm thinking of is a short copy.
-    The rest of the cluster is then left to patch 10, which runs in
-  ->iomap_end(), after the folio has been unlocked again.
-Could writeback get to the folio before that and allocate the whole
-  cluster, writing only the dirty blocks?
-    Concretely, with 4 KiB clusters and 512-byte blocks: a 4096-byte
-write at a cluster boundary into a hole, with the whole range below
-initialized_size, and the copy stops after 512 bytes (the source buffer
-is readable for the first 512 bytes only, the rest is inaccessible).
-The folio had been read before, so it is uptodate and the short copy is
-accepted, and one block is dirty.
-If writeback then maps the whole cluster and writes those 512 bytes, and
-the folio is dropped after that writeback has completed but before
-->iomap_end() (DONTNEED, reclaim),wouldn't ntfs_dirty_cluster_tail()
-take the branch for a mapped cluster,find no folio and just return?
-The sizes don't change in that case, so the rollback wouldn't help
-either, and the tail of the cluster would keep its old contents.
+Return early when there is no port device, and read port->port_dev
+under port_mutex.
 
-    Could you help check whether this can actually happen?
-    If it can, maybe the zeroing could be decided for clusters up to a
-page as well, from the dirty blocks of the cluster instead of whole
-folios.
-    The zeroing you added to ntfs_attr_map_cluster() in patch 12 seems
-like a good place for that.  Just a thought.
+Also clear port->port_dev on the serial_core_register_port() error
+path, where the port device has already been removed.
 
-Thanks,
-Baolin.
+Fixes: 84a9582fd203 ("serial: core: Start managing serial controllers to enable runtime PM")
+Reported-by: syzbot+9f57c1b2792029198fcf@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=9f57c1b2792029198fcf
+Cc: stable@kernel.org
+Assisted-by: Claude:claude-opus-5
+Assisted-by: Codex:gpt-5.6-sol
+Signed-off-by: Ruslan Valiyev <linuxoid@gmail.com>
+Link: https://syzkaller.appspot.com/bug?extid=9f57c1b2792029198fcf
+Link: https://lore.kernel.org/all/20260826073237.1377668-1-linuxoid@gmail.com/
+Reviewed-by: Tony Lindgren <tony.lindgren@linux.intel.com>
+Link: https://patch.msgid.link/20260826084654.1392851-1-linuxoid@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ adapted to 6.18.y: release the explicit port_mutex on early return ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+6.18.y takes port_mutex with mutex_lock() rather than guard(mutex),
+so the new early return unlocks it explicitly.
 
-> +	if (end < min(cend, init))
-> +		*zero = true;
-> +	for (index = cstart >> PAGE_SHIFT; !*zero && index < folio->index &&
-> +	     ((loff_t)index << PAGE_SHIFT) < init; index++)
-> +		if (!xa_get_mark(&inode->i_mapping->i_pages, index,
-> +				 PAGECACHE_TAG_DIRTY))
-> +			*zero = true;
-> +	if (*zero || end < cend)
-> +		return min(end, cend);
-> +	return round_down(end, cs);
-> +}
-> +
->   static ssize_t ntfs_writeback_range(struct iomap_writepage_ctx *wpc,
->   		struct folio *folio, u64 offset, unsigned int len, u64 end_pos)
->   {
->   	if (offset < wpc->iomap.offset ||
->   	    offset >= wpc->iomap.offset + wpc->iomap.length) {
-> +		struct inode *inode = wpc->inode;
-> +		loff_t end = min_t(loff_t, NTFS_I(inode)->allocated_size,
-> +				   offset + NTFS_WRITEBACK_MAP_MAX);
-> +		int ntfs_iomap_flags = NTFS_IOMAP_FLAGS_WRITEBACK;
-> +		bool zero;
->   		int error;
->   
-> -		error = __ntfs_write_iomap_begin(wpc->inode, offset,
-> -				NTFS_I(wpc->inode)->allocated_size - offset,
-> -				IOMAP_WRITE, &wpc->iomap,
-> -				NTFS_IOMAP_FLAGS_WRITEBACK);
-> +		end = ntfs_writeback_run_end(inode, folio, offset, len, end);
-> +		end = ntfs_dirty_range_end(inode->i_mapping, folio, end);
-> +		end = ntfs_writeback_cluster_end(inode, folio, offset, end,
-> +						 &zero);
-> +		if (zero)
-> +			ntfs_iomap_flags |= NTFS_IOMAP_FLAGS_ZERO_NEW;
-> +		error = __ntfs_write_iomap_begin(inode, offset, end - offset,
-> +						 IOMAP_WRITE, &wpc->iomap,
-> +						 ntfs_iomap_flags);
->   		if (error)
->   			return error;
->   	}
-> 
+Tested on v6.18.66:
+- x86_64 W=1 build of drivers/tty/serial/serial_core.o, base vs
+  patched, no new warnings
+- booted base and patched kernels under QEMU/KVM with a PCI 8250
+  port: unbind and rebind of the port and the tty_tstamp_update
+  selftest pass on both. The syzbot NULL port_dev path and the
+  registration failure path were not exercised at runtime.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ drivers/tty/serial/serial_core.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
+index ae42a067f20d..8847ebdcca2c 100644
+--- a/drivers/tty/serial/serial_core.c
++++ b/drivers/tty/serial/serial_core.c
+@@ -3380,6 +3380,7 @@ int serial_core_register_port(struct uart_driver *drv, struct uart_port *port)
+ 
+ err_unregister_port_dev:
+ 	serial_base_port_device_remove(port->port_dev);
++	port->port_dev = NULL;
+ 
+ err_unregister_ctrl_dev:
+ 	serial_base_ctrl_device_remove(new_ctrl_dev);
+@@ -3394,12 +3395,26 @@ int serial_core_register_port(struct uart_driver *drv, struct uart_port *port)
+ void serial_core_unregister_port(struct uart_driver *drv, struct uart_port *port)
+ {
+ 	struct device *phys_dev = port->dev;
+-	struct serial_port_device *port_dev = port->port_dev;
+-	struct serial_ctrl_device *ctrl_dev = serial_core_get_ctrl_dev(port_dev);
++	struct serial_port_device *port_dev;
++	struct serial_ctrl_device *ctrl_dev;
+ 	int ctrl_id = port->ctrl_id;
+ 
+ 	mutex_lock(&port_mutex);
+ 
++	/*
++	 * A NULL port device means there is no registered port device to
++	 * remove: serial_core_remove_one_port() clears port_dev on
++	 * teardown, and it is never set if registration failed before
++	 * serial_core_port_device_add().
++	 */
++	port_dev = port->port_dev;
++	if (!port_dev) {
++		mutex_unlock(&port_mutex);
++		return;
++	}
++
++	ctrl_dev = serial_core_get_ctrl_dev(port_dev);
++
+ 	port->flags |= UPF_DEAD;
+ 
+ 	serial_core_remove_one_port(drv, port);
+
+---
+base-commit: 2c7bb1d0212c23234a9f85123eb7a36eecc76776
+change-id: 20261205-serial-618-e3d7596a366d
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
 
