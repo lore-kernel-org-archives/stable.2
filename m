@@ -1,55 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464507;
-	b=r1MKiGrMt4Kr9tCEGHVrqMBoZU9EZaF2QbTBTsmmS/6smPHOBsV4Z1mKzcyYzmJi2sf4
-	 Vv2GF9WUW0nW0tg28yL5HAEqfnCxWoBvSYb99JTLcDGvLBIfHveSCpgW6NOVpbgtYbK+1
-	 1wIQjmiF2R9RanPjbvcwdmTarMiWIKbRV9O4+wPkXV6lR0MQwDJbK7Dn7SNkgyAmKm/75
-	 FgPqOrZoh1riQjM72N/GLrPGUfkCfQsJSybMGiLMCom4inniYNLrRKctjN6oL0wpAy6GR
-	 Fs8p9BgCio49xu3r9NV6gnCmT6nUG2h2ZfuA2YFm/fOdxoqsUC89Y2Vv9oXen6Ufp1g==
+	t=1796464564;
+	b=D34Uc8NpUXeFYkI92Tvl2AMoXRydvcT6vpn3OpV2jUwYDa1NLcAdSnxFbq4dT58rL23s
+	 /eNLne9TRWK659FFRayZWQhq5QkHIctR5CsleBtf3l9xe1Lp6QTmksuusvuOJtGAJaFSI
+	 5aWRcoUm2vgeugFjoiJ8+dKrEsbWJ5MM++bcMEoiwyPXA6VPvaNF2iKwbRPxRpleUJcPK
+	 m2yMZeW8+ttNKNjCVj4MIujoZ4lfzP48ya99hyq2xvAOxoAZGGyrfPswX5wKYeDxnFzxr
+	 F82VX2wjLHvGwqFd6vNB5nJvQjH8g8SbUF6cVl3yOhesWn9LCCekm1bgnmVy3iPYL1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464507;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=GwUeCOb1f7Nr4h5gcMAXF36h+VfLuKGzRj2olnb4qlg=;
-	b=clHMnPb7yOSaYebSgP2CkSp8Jt9YIFyjpRI5eahKZmrAgenEp+Do42zEkaKdyuNhbNMh
-	 DoEPNoqzsTqSDY/F3y9w2jy4+dqQYud/0nflN3mj9g+3md5AhNXVLp7q4KhCRDvZyNLYJ
-	 WC+NM6l+mCT1IBvfu9VrjLPJ3qO3uN1K8CYWZJ86V52X8xSHwStXwBaHgHl3hgvuH3jKY
-	 9HKPPKrPINEvItG4R5JuGHlbkI9ekfv3pR8/T5lwe1RccYm7e8khBEKCodNz4m3BJ4y1N
-	 895JgGdezwDyx2vpQqWJbYAVWSk67O2hCBISBkRfIUAvxIxFNs6v38nRzZF19wwg4Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464564;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=tGoYMMflpR4+xAYkDO4Qn18e+eiGYY6mM6ikHbsYD5E=;
+	b=Fbqu3HWldZPnQsXb2r41A7i9ogvNBdqwpmnWun8/osNag0LLJt+yf2+K/1kiWnWA5a8D
+	 X1L4cNasZ/fnSkXzqyc8EsKldtOA+q9wHVf9ufSSdbruam16mCwHaedmvQYUPwRHnH7A7
+	 B41I7c0xWQUS1wMrBJgL72ix7c4AywGwDer7LCJ5mfbTILvlURIMYOabZkgaf5tQDpY5y
+	 +667xToF+Z12OPqI9WkfrqPahVvyrX60ha4Ed4JQ6fTm7L+o9+xbg96s+dk/cudh89w+2
+	 hc6Ub0fAQTLd9ivYWftqUTMvYnerf90chXYj+i2z/Qm5oI9J5TR+BULJf7fxKsrN1Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 77A81606A330;
-	Sat,  5 Dec 2026 09:55:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77A81606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l6xowcgS;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1627606A684;
+	Sat,  5 Dec 2026 09:56:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1627606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l6xowcgS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=GwUeCOb1f7
-	Nr4h5gcMAXF36h+VfLuKGzRj2olnb4qlg=; b=U+D7kCJ2XH1kvBhUUIVhTzJXVZ
-	C+DvMNYyLxxA/TtRXbE2PIiSaQ4xOPlh6RRxx03xs6thQyTB9ytVUkH0gwjYbna7
-	osCjbsTOKd9B8EgbQUJvGHvaZE+/dqW1DAAQaRMU5QDIhwPCNpi1UQ/4kapPYGc2
-	Ojvs1OsbAndkFAqII=
-Received: from q.localdomain (unknown [113.200.174.40])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkB2lPpv3xNr2gOTAg--.9331S2;
-	Sat, 05 Dec 2026 17:55:03 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] wifi: rtw88: Unregister all hardware state when PCI IRQ setup fails
-Date: Sat,  5 Dec 2026 17:54:54 +0800
-Message-Id: <20261205095454.114293-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796464564; x=1828000564;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=tGoYMMflpR4+xAYkDO4Qn18e+eiGYY6mM6ikHbsYD5E=;
+  b=l6xowcgS6ykwdIwFLPnjLPR0HpndECZQ2H8xRBqw9OJQFyZDQrxB6jIy
+   KNg+FfEsEz0nRIXaqrXkLwEo8nlKYwLc4+1uFdyzz/JIUuRe9V16NuwZk
+   xfGEuy4g4VoAJz5j31giktLVRKYf8UX/MUapnZqMzvvVMg1iM12aiwAfB
+   GNM12ds3ZRZFwJL40ZuUYdWuuAanklI7+bAKAYRx7ozLvIiRJ1v+VkDbS
+   NDGs4NuuHIfSJeSXsZSJWflrhVGwSsSwh7tDiRwT65j0idiGTwJD7BuCd
+   gJV0rsAP2dmZz3B3/+N6mZp2HYRzAJ5Q/L5g0blWCrEingbe4PYvSysDn
+   A==;
+X-CSE-ConnectionGUID: /8DVwgI+T3CrVFORNYyJUg==
+X-CSE-MsgGUID: jFBzxlt0TAyjFTJgdX8UYA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442121"
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="5442121"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:56:03 -0800
+X-CSE-ConnectionGUID: oyTm/HImQZqKc1iRxHPFrQ==
+X-CSE-MsgGUID: Uf5Go7R0T7uZO+8bDFtsIw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="14292174"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa007.jf.intel.com with ESMTP; 05 Dec 2026 01:56:00 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZmUn-00000001m2O-0rab;
+	Sat, 05 Dec 2026 09:55:57 +0000
+Date: Sat, 5 Dec 2026 17:55:50 +0800
+From: kernel test robot <lkp@intel.com>
+To: Franklin-Qi <yusq77@gmail.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Lyude Paul <lyude@redhat.com>, Miguel Ojeda <ojeda@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	FUJITA Tomonori <fujita.tomonori@gmail.com>,
+	Boqun Feng <boqun@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+	rust-for-linux@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>,
+	John Stultz <jstultz@google.com>, Stephen Boyd <sboyd@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Anna-Maria Behnsen <anna-maria@linutronix.de>,
+	Georgios Androutsopoulos <georgeandrout13@gmail.com>,
+	stable@vger.kernel.org, Franklin-Qi <yusq77@gmail.com>
+Subject: Re: [PATCH v4 2/2] rust: time: add KUnit tests for Instant Delta
+ clamping
+Message-ID: <20261205123820.8Vmtiora-lkp@intel.com>
+References: <20261204092910.253781-1-yusq77@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,59 +93,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkB2lPpv3xNr2gOTAg--.9331S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7KrWUZrW8try3WF4DWw45Wrg_yoW8XFyrpa
-	15Ca4YkasxKF4j9a1UZay29Fy8Ca97XryUuFy0yw15urnrXFySyr1YvFyDZ3WjyrWqyF4U
-	tFn0yr17Wa90kFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
-	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4fMxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8gBMtUUUUU==
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUSCWsS2c12oQAAsm
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204092910.253781-1-yusq77@gmail.com>
 
-rtw_register_hw() registers the LED class device and creates debugfs
-entries as well as registering the mac80211 hardware. If the following
-IRQ request fails, rtw_pci_probe() only calls ieee80211_unregister_hw()
-before freeing the hardware and its private driver state.
+Hi Franklin-Qi,
 
-The LED remains registered with callbacks that access the freed rtw_dev.
-Use rtw_unregister_hw() to undo the complete registration, including the
-LED and debugfs state, before releasing the allocation.
+kernel test robot noticed the following build warnings:
 
-Fixes: 4b6652bc6d8d ("wifi: rtw88: Add support for LED blinking")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
- drivers/net/wireless/realtek/rtw88/pci.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[auto build test WARNING on rust/timekeeping-next]
+[also build test WARNING on next-20261203]
+[cannot apply to ah-configfs/configfs-next rust/rust-next linus/master v7.4-rc5]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
-index 66d2e5f514447b9779d1f58f8fe9a4a647df7850..e6ee32d59c11ced61223d0f26523cf091aaf3bea 100644
---- a/drivers/net/wireless/realtek/rtw88/pci.c
-+++ b/drivers/net/wireless/realtek/rtw88/pci.c
-@@ -1897,7 +1897,7 @@ int rtw_pci_probe(struct pci_dev *pdev,
- 
- 	ret = rtw_pci_request_irq(rtwdev, pdev);
- 	if (ret) {
--		ieee80211_unregister_hw(hw);
-+		rtw_unregister_hw(rtwdev, hw);
- 		goto err_destroy_pci;
- 	}
- 
+url:    https://github.com/intel-lab-lkp/linux/commits/Franklin-Qi/rust-time-keep-Instant-invariant-when-adding-subtracting-Delta/20261204-172843
+base:   https://github.com/Rust-for-Linux/linux timekeeping-next
+patch link:    https://lore.kernel.org/r/20261204092910.253781-1-yusq77%40gmail.com
+patch subject: [PATCH v4 2/2] rust: time: add KUnit tests for Instant Delta clamping
+config: um-allmodconfig (https://download.01.org/0day-ci/archive/20261205/20261205123820.8Vmtiora-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205123820.8Vmtiora-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261205123820.8Vmtiora-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> warning: associated function `from_ktime` is never used
+   --> rust/kernel/time.rs:272:26
+   |
+   248 | impl<C: ClockId> Instant<C, Nsec> {
+   | --------------------------------- associated function in this implementation
+   ...
+   272 |     pub(crate) unsafe fn from_ktime(ktime: bindings::ktime_t) -> Self {
+   |                          ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+--
+   In file included from kernel/sched/rq-offsets.c:5:
+   In file included from kernel/sched/sched.h:28:
+   In file included from include/linux/cgroup_api.h:1:
+   In file included from include/linux/cgroup.h:27:
+   In file included from include/linux/kernel_stat.h:8:
+   In file included from include/linux/interrupt.h:11:
+   In file included from include/linux/hardirq.h:11:
+   In file included from arch/um/include/asm/hardirq.h:24:
+   In file included from include/linux/irq.h:20:
+   In file included from include/linux/io.h:12:
+   In file included from arch/um/include/asm/io.h:24:
+   include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
+   1209 |         return (port > MMIO_UPPER_LIMIT) ? NULL : PCI_IOBASE + port;
+   |                                                   ~~~~~~~~~~ ^
+   1 warning generated.
+   llvm-nm: error: rust/helpers/helpers.o: No such file or directory
+   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
+   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
+   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
+>> warning: associated function `from_ktime` is never used
+   --> rust/kernel/time.rs:272:26
+   |
+   248 | impl<C: ClockId> Instant<C, Nsec> {
+   | --------------------------------- associated function in this implementation
+   ...
+   272 |     pub(crate) unsafe fn from_ktime(ktime: bindings::ktime_t) -> Self {
+   |                          ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
 -- 
-2.34.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
