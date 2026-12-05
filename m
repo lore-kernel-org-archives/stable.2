@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796453468;
-	b=DvIgHNkdLHpEfcADepVstFqf/QDyrC0LjeknPaNPCRj3yBJ+z93dZUJ/QRRA8cZXZ3iP
-	 XS0AsFvYn69Ix/mMIxZhoSPt8twMaq+91625QWDWRsPEuzf+h1xQspjE/FK38Dh6CGkXE
-	 Kdu4CP5sszTsOXc/9czdIKhszZxxj8a7zTYZ6DddFGrln66AlerMfei02B8rk+EY55PC0
-	 F1YDMrVUB5QghvtU9dLKQg9cMspDsMPQJ7o4BvCKJ9txJ0USMO3fOOkoc6ZyUjMEeSkRa
-	 xL6ieMdTxG49YyZJ/0W1OqVTbKg2yIiVY4VRRcW+EbERbsayUpG2usEQcQ6z81bIHSA==
+	t=1796453487;
+	b=NMaHNLUutiFUL9gtPgzlfxBbSUZvJfKQku0IVdWPab4UXYo6tqm1wNCRc4sL1q+lujGd
+	 mYaXX+WPLJ/AlhwF/99rdYneKDZ+br312w/XjuIvxU3P368y3jlKCTcVJtByD8lZ54H2R
+	 SQlHOIZQjgZG4AHcl7vpGL51W3UBFWgXOkKokYTbTl7jjqu4BNJcqtFlajj9wkGypvJ0f
+	 /3TPDD5OjlF2R5oVNvsqc7e4Nr8ouwsL/zxVeBO+Oc4ePK8Fa9rzmRrPzscwlNUedLp5N
+	 jGoyiE3+pqc8kOp2diNDvUPrqMPtoar6wwx12Tq3+CqOcKW1evBl5k4hWUHQg5oRw7w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453487;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rJumSuMMY0syzt5or6Ovb1UPaUp1EAggpVUMpcanAwc=;
-	b=IK+UVcIIRPIhSLUGohBKsXcg2C6+Qkixlr7KgG22AxdVk01iouwpkBf2uvNax2F4GgSY
-	 DDnoljQePZvsBadlSIbBM5rRrdiEXxV9gjQr8/oJUPQHA/JC4r9/TH9uilnbOeKoKMNsg
-	 5vMqpJNlyWc9VED3Ye/w4cvU6l0/3BPmrXJPFHlb4L7g8Wt9eombaN7znd0Q0+jLL7sl+
-	 8UR2fUc115ci9FVELK+VfoEw13IX3XzjDHOKe+Fbc3OJnBNOodL6mdEd9iDQXH5R3Sdcg
-	 ipQ0VABF6ak23iSmcsRIFydIkQ8aJ0KPfO5rZUnur31+h09s4r8PkxNEAskDk4wLrhg==
+	bh=7XCr+AB8Wyt/T6nh/NfW64s7inyX1/OmGgJtK6XuKwA=;
+	b=jAZAEi59f9YevFKyViO4sWOnpW4H8x78kFMu81dv8yTDlw4oCdnV36tqL4tw5LJomGPA
+	 JoB2spOiGSC28FcVoMBhqxcT2kGteznPXTOU+CiYJTFIxIn1J3jKQaFfn6oT4Zbdmo1hr
+	 QOi5CpiRngoLI4p3XQc19uT2WfHVCL3+OjqDvOfZY88Uykoe+U97WXsC/B0mNAwYBAPSv
+	 msog80r89k6kYZ7hDslpTfcHuSdSIcn4Ug6jucfkFYQ3NlRWba4o5d2atCE3kAQUykaok
+	 tjLVC663iJEVRxmAOcA9862rFawudGWqc5kxSWJBjQhQt7vc/G+mgwlFi09tNm2cX7A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvdppGR6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToAPlU+6;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B3F606A68D;
-	Sat,  5 Dec 2026 06:51:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0813B606A33D;
+	Sat,  5 Dec 2026 06:51:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvdppGR6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToAPlU+6
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796453468;
-	b=YdkAqieRhCZSSVc0Sfccw31bC0i/phMFFf+9N26m8HadMz0FKji5zsM21E0TfrSBW1Q9
-	 tHaniA6nfEpWu2N0Gh4+hJhonWj9JH9v/ytUEs8JzvXcAMrg8/s30lqo5TqV969ep7V3j
-	 kC6GVox91jiDAmfL4YCtsbqZVsYncRYGEiBIRpSj0K3WIanp2BEWRlA2a6SPdGeqrAxBd
-	 6cDzsYgJ3OZefA/zIn8xrjTgPzUhK8qabO8gVzcN8FPfHnoc6JVqeCn7ILxZqBf9Cnu2r
-	 TxJ+N6ncSDrBgINyk8czbnUl+ji5BNdJXdaQANxaimRk6trwslJ01tPdviLxtx6Xb4w==
+	t=1796453486;
+	b=K8VsX2WPvrz38mB1QcZtrJPpql4oXZVZwHiEcxa2ucdquA74z4YXvqHTKHT/cLa//e0h
+	 4aE6A5aWH5G/6S7aJjLci1dAoknU1l2Ke8oaoqYUsB+L7E09/4DEJnAwPBuOoC7V1Z78m
+	 XqiioLw9H1bZoiUspjgrQnjdh8GVMvhGtkP3tdfmYwbpd4IhoV25H4trG9IJf1Y3wH+5K
+	 bKT6hYM5qe9mX5w4U0o3eBbAFnIKqa0ibBsrZ3FEslTVtEumCTKsy0LmL37fGYu6DBPUO
+	 FanjHcRwaNA6lEV+r8+TjiBymw0sWCZEzK6HXLcTji4Y18vy+DBL4ASs4N2iK8fkouA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796453468;
+	c=relaxed/relaxed; t=1796453486;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rJumSuMMY0syzt5or6Ovb1UPaUp1EAggpVUMpcanAwc=;
-	b=J2QPRJcxtXHCz+CSQfIDYUPt0k3hnQMpDRBPDit75jcuCw/qAg2rRSOfYJpMSLG32BPD
-	 vDZb/vT0KYaEj1+Jw/457x6xSHwWbO7wLMbxyQwYtcDnV8fYywB4Vh60GB2x4Ibnnmhaf
-	 WwPWs57GH1nyWiZiCH+LRxbwuXyK4J0Nql3JOXNR0//uVkKJhDtMVEnm0MTL95M4iyQ1M
-	 dq8H36+Ti18y2uK/QG57RgSBQkK5rfcykjdpUOjwJe249/EKRVhqYpj+Wfk7mo20YaS6V
-	 eAPBrU3gPEjCZTAurBC3l+FC2Fa46DEp9Myuqn/ljtjUOHUda7diPUWrvvhgVfkULfQ==
+	bh=7XCr+AB8Wyt/T6nh/NfW64s7inyX1/OmGgJtK6XuKwA=;
+	b=mNvZbp6rE/sExCBtG9HNybn/UhCku1tgLcn32Wpoep9b5VM8JQMf+CISsPXWWWONIjer
+	 UCTVnU6+90oU5N7gGbiWtZrHz2u3sxbxpwdOy56XcMktgoTrWVfXMslm0tVGpNknkrOni
+	 JsSQBLePCcVR4UUL5sKfdXyo8lEwIARBcOT6Clzvchx2Kn/zf9RN7cV8XWAdhTUchV53x
+	 X5batfXKx/rIiOMVaBFW/AdHzmTvy/8Onsp3Q5dmb463Ug3irJwIeBrfFdIGxQlIbO3mA
+	 UXh+H3uR2/eW1wiFgwSE5TAYEVhFFTQK8kd09jiEVVf5hPLuy9jy6jROKdp5fxDW8Gg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E8ADB1F00A12;
-	Sat,  5 Dec 2026 06:51:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id BDBE81F0092B;
+	Sat,  5 Dec 2026 06:51:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796453468;
-	bh=rJumSuMMY0syzt5or6Ovb1UPaUp1EAggpVUMpcanAwc=;
+	s=k20260515; t=1796453486;
+	bh=7XCr+AB8Wyt/T6nh/NfW64s7inyX1/OmGgJtK6XuKwA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fvdppGR6sgqrrIC6gzI3vZoo9KE5pCkaMmgUN/9uuGMr6RbkPMm7up9tisGcc8o6D
-	 J1QL/qMSLIfyKkvQdT79mzqdH83H1jzHrgFUaPgq3r2Qe7+G0ioFgs/M/TfLIbfuFK
-	 umWDfSrnIsg1Ph42bd0dJlFF3SN+04kCDGJKiUoIvITej+MeQWQioQJt5vpuPUIcAI
-	 ChjAWM9t1Tx2q/FF+38DI92vqeakSjThZiA9dXtaTTWDSZjG+CVZ4WfKCjQf5oRqZF
-	 Wc69j3F3KGeJmyhExAKZJj+/iMQAx3B0qy+l2PXSUExYOIGKXJkAxi80iXPzwMgd/S
-	 OaIvuFZVWDoGw==
+	b=ToAPlU+6gYO7xm61Fk3QFZe/PF2xCUDn02NE+y9PnTNEbZOOCwm5bEzYWR9M/kMPO
+	 GV8AHhpC4fZjHVCFsdA6m1m8nlpClli3TBjB06IgZzDdUDImtfEbHwemMFpSpoab4C
+	 UKg0zH0iHq8TvD7ZwXN2W1Wivavsa2qfoppfjpH1N+HsNCdzK3OSzNwVAaz6bU5zGx
+	 Esjme+7txGDT66u3DsfHYiY1ufXynt84qO/crGJV/j3DkM1/0Xa+7iNH2lLN0hmVwd
+	 Ftel06B8dVloN32tCkCGQ+w1d/pkEK+EbbT9mjVyh5aocGzh8j3vJGy3NEfVZU8R15
+	 s3n99ZPPgBlHQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 741D4501D9;
-	Sat,  5 Dec 2026 06:51:06 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 51BF7501DD;
+	Sat,  5 Dec 2026 06:51:25 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 06:51:08 +0000
-Subject: [PATCH v3 4/7] accel/rocket: Serialise core probe and removal
+Date: Sat, 05 Dec 2026 06:51:24 +0000
+Subject: [PATCH v6 1/2] media: verisilicon: Don't report VDPU2 decoder
+ errors as success
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,27 +84,25 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-rocket-fixes-v3-4-e5032fa408a3@gmail.com>
-References: <20261205-rocket-fixes-v3-0-e5032fa408a3@gmail.com>
-In-Reply-To: <20261205-rocket-fixes-v3-0-e5032fa408a3@gmail.com>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Matthew Brost <matthew.brost@intel.com>, 
- Igor Paunovic <royalnet026@gmail.com>, Midgy BALON <midgy971@gmail.com>, 
- Jiaxing Hu <gahing@gahingwoo.com>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+Message-Id: <20261205-vdpu2-errreset-v6-1-efd43e527e33@gmail.com>
+References: <20261205-vdpu2-errreset-v6-0-efd43e527e33@gmail.com>
+In-Reply-To: <20261205-vdpu2-errreset-v6-0-efd43e527e33@gmail.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, Jonas Karlman <jonas@kwiboo.se>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796453465; l=4067;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796453484; l=1243;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=Dz0yfsou6PyN5/7iDpu87UlwZy/uUZ/e89dP7/PCwZE=;
- b=i+BgF1dLPUr+dXPqWrJhR7B6BppggfXYVxFCy+R45MdyG+uJq3xwjhBxIcq30hVSz5kg5qRkt
- A34CGXMK3QXDgVNartdld7pSYis8+42jAr3LiA38cfGdcHHYvpHrIqQ
+ bh=okAdGBzDDvsWDal+BkwV5SPJdb9yOgolroK8C/ZQV9g=;
+ b=CQIxlZYoSh9QF8DiowJ+fZ5KlIcPIu4hXxMVv84XoTWE8zF+/uWbfTVstsu5tP5Mmer6bRVyP
+ 92vOIGoejp2CDygIBg5FA3cn2CEn2vaHriDbwpsSMde2hwDMx16uJVc
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -114,130 +113,33 @@ Content-Transfer-Encoding: 7bit
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Igor Paunovic posted the slot part in "accel/rocket: keep core slots
-stable across unbind and rebind" [1].
+The VDPU2 interrupt handler completes the job as done whenever the
+decoder raised an interrupt. DEC_IRQ is set for every interrupt,
+including timeouts, bus errors and stream errors, so failed decodes
+are returned to userspace as valid frames.
 
-rocket_probe() takes slot num_cores, and rocket_remove() leaves the
-slot's .dev set. Rebinding any core but the last probed one overwrites
-a bound core's slot, and find_core_for_dev() then matches the stale
-slot. rocket_open() uses cores[0].dev, which may be unbound. Two
-unbinds through sysfs can run at once and race on num_cores.
+Check the picture ready bit instead, as the G1 handler does.
 
-Take the first free slot, clear it at removal, open on a bound core,
-and serialise the three under a mutex.
-
-Link: https://lore.kernel.org/all/20260922080114.44662-5-royalnet026@gmail.com/ [1]
-Fixes: ed98261b4168 ("accel/rocket: Add a new driver for Rockchip's NPU")
+Fixes: 879dee56a40c ("media: rockchip/vpu: Add MPEG2 decoding support to RK3399")
 Cc: stable@vger.kernel.org
-Cc: Igor Paunovic <royalnet026@gmail.com>
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/accel/rocket/rocket_drv.c | 33 ++++++++++++++++++++++++++++++---
- 1 file changed, 30 insertions(+), 3 deletions(-)
+ drivers/media/platform/verisilicon/rockchip_vpu_hw.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
-index e45b3c22b31e..bf8d118b932e 100644
---- a/drivers/accel/rocket/rocket_drv.c
-+++ b/drivers/accel/rocket/rocket_drv.c
-@@ -10,6 +10,7 @@
- #include <linux/clk.h>
- #include <linux/err.h>
- #include <linux/iommu.h>
-+#include <linux/mutex.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
-@@ -26,6 +27,8 @@
- static struct platform_device *drm_dev;
- static struct rocket_device *rdev;
- static void *rdev_group;
-+/* Serialises core probe, removal and the use of a core's .dev in open */
-+static DEFINE_MUTEX(rocket_cores_lock);
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+index 614d54e3a8ef..5784140f729f 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+@@ -392,7 +392,7 @@ static irqreturn_t rockchip_vpu2_vdpu_irq(int irq, void *dev_id)
+ 	u32 status;
  
- static void
- rocket_vm_destroy(struct kref *kref)
-@@ -83,6 +86,7 @@ rocket_open(struct drm_device *dev, struct drm_file *file)
- {
- 	struct rocket_device *rdev = to_rocket_device(dev);
- 	struct rocket_file_priv *rocket_priv;
-+	unsigned int core;
- 	int ret;
+ 	status = vdpu_read(vpu, VDPU_REG_INTERRUPT);
+-	state = (status & VDPU_REG_INTERRUPT_DEC_IRQ) ?
++	state = (status & VDPU_REG_INTERRUPT_DEC_RDY_INT) ?
+ 		VB2_BUF_STATE_DONE : VB2_BUF_STATE_ERROR;
  
- 	if (!try_module_get(THIS_MODULE))
-@@ -95,7 +99,17 @@ rocket_open(struct drm_device *dev, struct drm_file *file)
- 	}
- 
- 	rocket_priv->rdev = rdev;
--	rocket_priv->vm = rocket_vm_create(rdev->cores[0].dev);
-+	rocket_priv->vm = ERR_PTR(-ENODEV);
-+
-+	scoped_guard(mutex, &rocket_cores_lock) {
-+		for (core = 0; core < rdev->max_cores; core++) {
-+			if (rdev->cores[core].dev) {
-+				rocket_priv->vm = rocket_vm_create(rdev->cores[core].dev);
-+				break;
-+			}
-+		}
-+	}
-+
- 	if (IS_ERR(rocket_priv->vm)) {
- 		ret = PTR_ERR(rocket_priv->vm);
- 		goto err_free;
-@@ -195,11 +209,14 @@ static int rocket_core_hw_index(struct device *dev)
- static int rocket_probe(struct platform_device *pdev)
- {
- 	int index = rocket_core_hw_index(&pdev->dev);
-+	unsigned int core;
- 	int ret;
- 
- 	if (index < 0)
- 		return index;
- 
-+	guard(mutex)(&rocket_cores_lock);
-+
- 	if (rdev == NULL) {
- 		/* First core probing, initialize DRM device. */
- 		rdev_group = devres_open_group(&drm_dev->dev, NULL, GFP_KERNEL);
-@@ -217,7 +234,12 @@ static int rocket_probe(struct platform_device *pdev)
- 		devres_close_group(&drm_dev->dev, rdev_group);
- 	}
- 
--	unsigned int core = rdev->num_cores;
-+	/* Cores can unbind and rebind in any order */
-+	for (core = 0; core < rdev->max_cores; core++)
-+		if (!rdev->cores[core].dev)
-+			break;
-+	if (WARN_ON(core == rdev->max_cores))
-+		return -EBUSY;
- 
- 	dev_set_drvdata(&pdev->dev, rdev);
- 
-@@ -229,6 +251,7 @@ static int rocket_probe(struct platform_device *pdev)
- 
- 	ret = rocket_core_init(&rdev->cores[core]);
- 	if (ret) {
-+		rdev->cores[core].dev = NULL;
- 		rdev->num_cores--;
- 
- 		if (rdev->num_cores == 0) {
-@@ -246,12 +269,16 @@ static int find_core_for_dev(struct device *dev);
- static void rocket_remove(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
--	int core = find_core_for_dev(dev);
-+	int core;
-+
-+	guard(mutex)(&rocket_cores_lock);
- 
-+	core = find_core_for_dev(dev);
- 	if (core < 0)
- 		return;
- 
- 	rocket_core_fini(&rdev->cores[core]);
-+	rdev->cores[core].dev = NULL;
- 	rdev->num_cores--;
- 
- 	if (rdev->num_cores == 0) {
+ 	vdpu_write(vpu, 0, VDPU_REG_INTERRUPT);
 
 -- 
 2.55.0
