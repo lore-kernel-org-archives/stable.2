@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796480639;
-	b=3Bb1FoNJK66fhRfWhNLwDS8Lkbc2XqT6GCoJMxxLDAxcZ6G24lZ6CmrKqvkOZr+rkt17
-	 27QrJPEdbLPDbKJW5SaS205YQdaTOCSdPbQ4oZVSE1x3lS2qkQJmKwYt0E8Ad/CuMeFaG
-	 jkr8k2bNyBiOZJpBpT4x8IUJ9uk63QdGfPsGXyzQtGVtBdTNeN7art7u0bXHz6Q1mzVc9
-	 LLtqRYAVTQ61NFKPF0wZT937fmI4+ytu4yOhppXUwR1jgnHQiLb7JfYXQOCaCUbXfW3o+
-	 H0omqjfuLqhsBWSK9Zo0K7HWU7GA7hewtsWMnNjkraBRGQTjoAHg2DlJMXunnmtEOvg==
+	t=1796481042;
+	b=ZJRRilTFAlI/BG0uI/RNYDW39CwqpGioeX5rZhgyVGRH6SECGNN228Apqy8Gu810IJl+
+	 HydeU0t+DQ2HyGQAY4MXEvgDOR+jK3QAkIgrBkk4v+V4YZT2IGCd7NcRD4LHXvuax2NHO
+	 s9Wd/HsVDrKAN8USlzz9R7AflJ46HKoOybSEtPTlwuvHB7ssohGNxrYOdNBc0rnfNWrBr
+	 sLiYjVFDSa15zwE7wtNS0ivesMk82qQRx3pbblq3IInf9abN3fLT1fykM+8zDFs+vBHNC
+	 +ffC22l0HtCc/VP7lM9G5NaNRal2aoD1kUyT5RMNUXanTkGnl5gNsgNamzCvvzPOyIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796480639;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=k0x0S5kkKH1nEKqm/IGhS5vU/qSHz9EIKjh2J89Rnas=;
-	b=bN4njq1LqLlV8Z3pD5vkYhnG4aaF+3qqn0/qMCyXt51iISnzD0+a6PrvogiK24dby+N2
-	 By9oOsuUjBQuyz3V9dWvejroUCSIjS4pIKWwgsN/bF0LHF629pTvFv5L99eOGP7/92zCb
-	 HlPDJO6dlyWX3J2zR5BhSFA21etA8xtUJdjtNpuROvu+/H9pCKNnCq3iWHkXqQMRgaIej
-	 T9F6lLb1KXN6SnkfhczpCP+L7PAFNwQaaXP7ihwVYfVV7x9V9SsKU51HGe/vAjZSlpXj0
-	 Nd46cBfmqs4+k29N04BaoPkutCsVZV8RtCcoe+Tew+CgnQGv/7ngPEzuvV9JCEeTtgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796481042;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=UPdK5F9JvzHdikAPv+DDFNAz0IlhsJun93BjVBnwvds=;
+	b=1jVJvNKlmdRgN06xi0UqjI8itLxaWEV+MJ03CiOcJfx6t0tLklpFJiDCq60HCnETSK6r
+	 KUh8YEE9RIl/d/6KcoVd75Z4OUaGJEV7vDOXSUph1ki8e2dYCpRGlX0mu4o3ALWq9zJ0J
+	 LBFJbclrYN+3pVCVQw5/TkThVu/l5O9pX1PRl5T5FIoU6tfQdl57d7h6795xSGgY0ESko
+	 f5eD2ts3wgyaALnmynnhDguLe3YP2m9biG2uZ0eXPmVyJix3MUy9mP2YE/N/ba9+42fxl
+	 MOsC6CqxE1Op5/teHBHmq7NnjNFoPqT+ki2TyYznmE2Gs2rxUUKXh1mg4Eh/tESZYdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qqS8b3Am;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1612606A322
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 14:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1612606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qqS8b3Am
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f037bc348dso14194805ad.0
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 06:23:58 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 089A7606A322;
+	Sat,  5 Dec 2026 14:30:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 089A7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796480638; x=1797085438; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k0x0S5kkKH1nEKqm/IGhS5vU/qSHz9EIKjh2J89Rnas=;
-        b=qqS8b3Am3iq7VMSJjAmJRvHlTj+7N7v7pbcJtuU1GeSo2qCp1ITDkc6t1jz0jfAmGK
-         OxfpdqQXoWf/HwOHfnWgxjUvWCpr7pfNGK1jrECnr6pFa6+921a8zYzmqBrbynlr7hcM
-         zeCo4XMQCEZ9JRWSCKfBgKhqcyL1Nfp/2P3L3vIPNwt7pWxA81X+7RfUcoURIULbFEMI
-         6EIxWhkntNRKYEuiddI5iSmUamaT7svqWtY6FNuW6AjKcmQ082Cb2HmEtB6LpxX59HlJ
-         YPLPRymnuETQtlUIiocjKWUD7K8953tkGHtdWjk4D+yISjW9qzPikmOXcEW1NjaXvjKx
-         5PgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796480638; x=1797085438;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=k0x0S5kkKH1nEKqm/IGhS5vU/qSHz9EIKjh2J89Rnas=;
-        b=i7mZt6bxjK4QJc32rM6OP3XiHljFSLx9D6TujDMCvfBdFh7BMqJ6bhhn6gyo6PYb4g
-         LvM1ySM7FMBFf/Ioalz3y0s9qgoiPUgzmeDIyFO2i2lTG5+MC0UGruH7yE5Wp4hQZc/k
-         PQ+Y3fjN3RnM4mS6RTIRv2qy/SVJrmDh5oCJJN177mz3olhcCSC1QcCc8EIuXmXp/hRF
-         FtHJcff36dPDXoRnVx3rdAjooxUG1VFY5UutRnNasU/nXkoyIaW3YoNfYxZLKcxfnAJH
-         au4IJiQi4cCVVVDDm1m4sHk+n5vLGdYk/vXoRVyMVrM2xManeFpO6dxS3+ZIzFT+UFgT
-         J7iw==
-X-Forwarded-Encrypted: i=1; AL+hErEJED+rX8aebK5ecD/OF4eQoX5n1Olcs0QLElsJNy12f6ZSW5KuY9oOLMj4EJYlZBMxFx9abaM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFsf3MsNC+7r5GmVTHizUdUvqdGm3z0DFC1Fuvu7AtbJBxNN2nd
-	oNMfclBWsdy40+KICTc/AFGiSTcVrgt5wis/DuQwzEfHgVdA3Vb0Zbei
-X-Gm-Gg: AZFdTZdQIxNqo9RVOBqmyCEege02pmZscMl7c2IR/+G4TUSci+8+b2C2ayI5HRbr+XV
-	mhTK+724Htgiqy8AskYj05rVddD86IRwmeEhQZQzJAK5ALkogHvpM+3JehiEADo0y6EBoNPXHm8
-	ZCk/hRjRZSOHhX0EoM/lfXDXEiSIblMc9pFuf2fP5Rfcv6t2R3dkAV9eLxXHk+3I9bDRpGFPoDn
-	wS3oCG8bzg52K5g2w3HRXV2XaXqQ+xzAwJ8Q06knCorbRRhprcIXyrZ3mhYac12NFy58mRN0ap4
-	ekRxWyAzM7Vjedg/ZpUKlUfae2Et9nfUPC3B8d1Wo2U7RcafRCBUAAPuDymWoAy29rccQBgmOhW
-	K84BRgHXPJ6jKqpbYKv1kH0rlzXkg7dHvOUWeUS0tnWRjtJnLm7Xgrd/scx4DlgI8dvcOQjLfKx
-	uC4/1EyIvT1W859LXSoNoZ4lVNTH9PqnhLUubhJsKu7ZK03WUXS93CXC+6ZkBJDiTpdxyCUrJgz
-	20uXkBYtrtHtQbkQ4JT1qPx83tpz9mjFXz5efvoIT7lXR/WMWiWqMyF/anbU/5ZVrk+6u0eb4Zs
-	Q05k6wQDKNQ4nljpdRq1Fa8E+Z+dKv14kThI3X0VZr8=
-X-Received: by 2002:a17:90b:4c88:b0:3a6:e901:e79b with SMTP id 98e67ed59e1d1-3b5e0649952mr4943076a91.15.1796480638283;
-        Sat, 05 Dec 2026 06:23:58 -0800 (PST)
-Received: from ustb520lab-MS-7E07.. ([123.124.147.27])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6166ab02esm2069600a91.2.2026.12.05.06.23.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 06:23:57 -0800 (PST)
-From: Jiaming Zhang <r772577952@gmail.com>
-To: Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	ocfs2-devel@lists.linux.dev
-Cc: Heming Zhao <heming.zhao@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=UPdK5F9Jvz
+	HdikAPv+DDFNAz0IlhsJun93BjVBnwvds=; b=MpxIJmGww6sVo/s7vftTxJvJvY
+	F6IgePY3nM10RtQcsN6VDYfrCADhKnWmRkWKkXwYdYSvBrDeNCK8G1LcnYlUFz3o
+	VJr6a9V2Nkm2XlHYeFIbMYztOZaeinPlTMfLPPZCiDvW+KSoN4qHMMKS8KenEaKB
+	KIIRKdf/FeWTuy6vs=
+Received: from q.localdomain (unknown [113.200.174.40])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkA2PQDkHxRrIquTAg--.47576S2;
+	Sat, 05 Dec 2026 22:30:05 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Ram Vegesna <ram.vegesna@broadcom.com>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Jiaming Zhang <r772577952@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ocfs2: release system inodes when loading system_dir fails
-Date: Sat,  5 Dec 2026 22:23:47 +0800
-Message-ID: <20261205142347.3563105-1-r772577952@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH v2] scsi: elx: libefc: Initialize the virtual port list lock
+Date: Sat,  5 Dec 2026 22:29:55 +0800
+Message-Id: <20261205142955.125562-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,64 +62,63 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkA2PQDkHxRrIquTAg--.47576S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7uFWxGFykZrW8Jr13JF43KFg_yoW8Ww15pF
+	4fJr1UCFZ8Jw4xCa1DJ34I9r4jvan2gFW2ka1j9345ury5AFWvvF1rtwsF9F10qFW7Aan5
+	tFyDtF1UJ3WDAF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUB0b7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64
+	vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8G
+	jcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2I
+	x0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK
+	8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I
+	0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU2jXdUUUUU
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUSCWsS2c12oQADsl
 
-During mount, ocfs2_initialize_super() loads the root directory, system
-directory, and global system inodes via ocfs2_init_global_system_inodes().
-Since commit a8a986db6493 ("ocfs2: ocfs2_initialize_super does cleanup job
-before return error"), it assumes none stay loaded if that helper fails,
-jumping to out_dlm_out past ocfs2_release_system_inodes():
+The virtual port helpers protect efc->vport_list with vport_lock, but
+efcport_init() initializes only the list head. The dynamically allocated
+efc object therefore contains an uninitialized spinlock. Taking it during
+virtual port teardown can trigger a spinlock debugging failure.
 
-	status = ocfs2_init_global_system_inodes(osb);
-	if (status < 0) {
-		mlog_errno(status);
-		goto out_dlm_out;
-	}
+Initialize vport_lock alongside the list before any virtual port helper
+can use it.
 
-In ocfs2_init_global_system_inodes(), ocfs2_iget() first loads the root
-inode at s_root_blkno, hashes it in the VFS inode cache under (sb, i_ino),
-and saves it in osb->root_inode.  If ocfs2_iget() then fails on a corrupt
-or unreadable s_system_dir_blkno block, the function jumps to bail without
-calling ocfs2_release_system_inodes(), never passing root_inode to iput().
-
-Because the mount fails before sb->s_root is set, generic_shutdown_super()
-skips its sb->s_root teardown and busy-inode poisoning, freeing sb while
-osb->root_inode stays hashed.  When a later mount reuses that super_block
-address, iget_locked() on the same inode number returns the stale OCFS2
-inode attached to the new filesystem's superblock.
-
-VFS operations on that file then run OCFS2 callbacks against the new
-filesystem's s_fs_info, corrupting foreign superblock memory or crashing
-the kernel (for example, openat() hits spinlock bad magic and an oops in
-ocfs2_permission() when locking osb->osb_lock).  Triggering this requires
-CAP_SYS_ADMIN to mount a corrupted OCFS2 volume and a second filesystem.
-
-Call ocfs2_release_system_inodes() when loading s_system_dir_blkno fails
-in ocfs2_init_global_system_inodes(), matching the cleanup in the global
-system inode loop below so failed calls leave no system inodes behind.
-
-Fixes: a8a986db6493 ("ocfs2: ocfs2_initialize_super does cleanup job before return error")
-Closes: https://lore.kernel.org/lkml/CANypQFYAkHt6ARjeVAEb7pBeAroaHhqVm_1BL6gqQdKV4rAv1Q@mail.gmail.com/
+Fixes: d7b71fd2195e ("scsi: elx: libefc: Emulex FC discovery library APIs and definitions")
 Cc: stable@vger.kernel.org
-Assisted-by: Antigravity:Gemini
-Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
 ---
- fs/ocfs2/super.c | 1 +
+
+Changes in v2:
+- Correct the Fixes tag to the commit introducing vport_lock and its
+  initialization function. No code changes.
+
+v1: https://lore.kernel.org/r/20261205095431.114279-1-23159100078@stu.xidian.edu.cn
+
+ drivers/scsi/elx/libefc/efclib.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/fs/ocfs2/super.c b/fs/ocfs2/super.c
-index d2021405d408..1a8ff5d0f560 100644
---- a/fs/ocfs2/super.c
-+++ b/fs/ocfs2/super.c
-@@ -449,6 +449,7 @@ static int ocfs2_init_global_system_inodes(struct ocfs2_super *osb)
+diff --git a/drivers/scsi/elx/libefc/efclib.c b/drivers/scsi/elx/libefc/efclib.c
+index ceec0e2a0266adb3b3474e080cf0f263a744c28d..94a0022b55ea6eea9b4a8baa7fe98bae595d62da 100644
+--- a/drivers/scsi/elx/libefc/efclib.c
++++ b/drivers/scsi/elx/libefc/efclib.c
+@@ -26,6 +26,7 @@ int efcport_init(struct efc *efc)
  
- 	new = ocfs2_iget(osb, osb->system_dir_blkno, OCFS2_FI_FLAG_SYSFILE, 0);
- 	if (IS_ERR(new)) {
-+		ocfs2_release_system_inodes(osb);
- 		status = PTR_ERR(new);
- 		mlog_errno(status);
- 		goto bail;
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+ 	spin_lock_init(&efc->lock);
+ 	INIT_LIST_HEAD(&efc->vport_list);
++	spin_lock_init(&efc->vport_lock);
+ 	efc->hold_frames = false;
+ 	spin_lock_init(&efc->pend_frames_lock);
+ 	INIT_LIST_HEAD(&efc->pend_frames);
 -- 
-2.43.0
+2.34.1
 
