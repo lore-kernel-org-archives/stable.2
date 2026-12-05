@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464799;
-	b=u8DRjoFjLb9OjVtgkqEgb+HCbfM8EOlX2EBxk3KgIbfjrJd6jLYzrgJuHI5hgS2QejGq
-	 MRg1lE+HbOyGigTEFPc4bcoIg0McV56r1DKV3ZVRza8/jhXOn5E+oFNMUEQxxeeoagyzW
-	 5tZcx/tmTu79eFPJimSqvfzELLWKg279GROK8hHJScxWNvZM32R2qsiBeL0XNPKrtC0a1
-	 XDcOvXXvAeddP9BbrfPek4l1HgwZJUqWUZw+rGeMGcXTWwAbj6JLFRkioc3PlQDxBhsrz
-	 HN4e4yyRz26CcXMSboGYzENGQDUa6UMeoRHj2ORF7Sv/uVwGd7jaGYpBiygXiZxG0iA==
+	t=1796464807;
+	b=CgAyawwA507bitugnhOLpM4vpv65GCqlmkfh1CrsTo9mg1YaSDp7xt/t+svvd6ax1GQa
+	 uVFfnInOfgGKUBvXttF2ZIi4UD6iGgv6cPUfzkuGFFO81TtH7Gbo+2U9Kq67vHucdbLc9
+	 +Fu9yjYjoOTpEHnLheuhBOsJ/M3C2uhscCk5IOty/dotbPCmHpNnQWLZQM+HZUVMc3oP/
+	 z3Ljmtw0D6YI6YPPgFsNEoBeuHR3gpWzVOuUfnAV9LXXWTeZtRs0WdoxxnvgFIfNvazDW
+	 jEFF/FDnw0TBM6vd/ZW8uxDnW2sUvAhfqcBRqx4LyKv7wPLm1ASw7ocY1kQOKqWcr8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464799;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464807;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fP2VhZXVZiTeWu52TQjBuobtymiCZsEjc4ieax2A4q8=;
-	b=qBy3xP+AGeuoaqU+7pyd4gAMNVOe0/zQHaJ4/AaSeQIzQkVoTOpYyQUAqmu9DAkBb2sP
-	 ucp5gKcGOa2FgGmJusPlZJ9g2AwjfvMB7MQwsPdq4CRbozppepqfDhLwPA8fzL0Hbg443
-	 kOnkG7ILgaOro/9DfNNi1R83pBCiFwFLtgezrcHIuxoVId/azDJvNR1DSr3G8GDqwZV8A
-	 l+4ybApLq0CRPk3hm5jTmGVExajpX1/QWTCi8Y5vwuY+CB9AXfq56c1y8KoPcZIV27cJR
-	 J0MrwopNABvjeVmFT2fkBmNtgT4ntplGxLmxIpAn4UB+uq9UqAqL1dsiypL4iX9jb3w==
+	bh=3eTpA7z0KgTNd95Da/o4CN/bEFaCEEHkMafjdm133JU=;
+	b=2AZ5N9guT7xzCNxF0MfjLtMlxx1KzEkRP+NCuxDmnalOhLYMFNDK3ijpuz0QTnr5svGr
+	 JmbJ2AD0Flv8+8h7iyODQtiUYnHbk5SDbvaOBhnz2z/J68iaLSuAN569xN7QmSo15/8rj
+	 3OsaPBv2z8xXvxnNEvMw44/DNSfx5tf+mPJYqhvpR0aLzYvTb27yXOy8TO+9Wt+l3adHX
+	 i8b04dpQsL7bzHH4gNe/ylMBAOjx2gWG9kR5YrWHML1T64CtH6s79ZDUV1qVteuFhFVvE
+	 hlxenn46tvIbi1k1MDS+AZ5UehNYPR0HQBt13KDe1NbuuFE2ZU4Za1Y0t14G8nRNCwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JS8OmNn9;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S2R+NDOn;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97206606A322
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 09:59:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97206606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40217606A333
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 10:00:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40217606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JS8OmNn9
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-385d8a00598so2454258eec.1
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 01:59:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S2R+NDOn
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so2036372c88.1
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 02:00:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796464798; x=1797069598; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796464806; x=1797069606; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fP2VhZXVZiTeWu52TQjBuobtymiCZsEjc4ieax2A4q8=;
-        b=JS8OmNn94YpmXKS5H8z5lmkonWuEo9hPBVMN6dLtsLtnf10Iy6A4qb4/nksK071dJJ
-         rKdmfmYk7UGrgonKiUQJwBvqluz/aSPVmGNWAeMt0ikbov02XD382E+XIaNV1CpNvioa
-         Ks/xZcTPtI/kJslNS4ItszHSXaKtGBonsX6cH21sVf7gNY5q9mpvSCiBYVy3V7rPDdJb
-         wLaL9PTbc+OmfDDLQ5q0P8lSAykZvXwYESSiaQg/1FC1vgtWOXYTRT0OKSnNM6hwjCIM
-         ZOqeGOtl2msEgIhUWFXnOCHdz3kmW492cJI1h29GoenFJD7Kg/bAkzrzMtcjWyQuaQKJ
-         XpoQ==
+        bh=3eTpA7z0KgTNd95Da/o4CN/bEFaCEEHkMafjdm133JU=;
+        b=S2R+NDOnZ+CIumakzXlNk5a4ijpRHoax+y4cHyC1DhE6Tg5e5NcyVuIjRK83XEOd1S
+         fNYWSEUT0CvgtPjoyH0a31Krlp4jf3sT0C/KABbEyITo35U8fFKSGP7p+mBCdiMRcE+P
+         beJMfsfscywFU0DVlpYXhdPfH9IiFvykoSZJsc2gMBFvGAa/dgJmpV3G5I6gxiF/5fMJ
+         6GAxK7dQS83BxFPCyscGUXK5Y+GkK5HeeOX17XtlrwMtqs7pMoFRP08jise/KIumG/QP
+         AtA/8KhJt8AJQLiVxA9vA9QZr9FNU4OfaRu00G10G9OoGVbE5o77XTJQxW9NK5AVg7gS
+         L3Xg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796464798; x=1797069598;
+        d=1e100.net; s=20260707; t=1796464806; x=1797069606;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fP2VhZXVZiTeWu52TQjBuobtymiCZsEjc4ieax2A4q8=;
-        b=eSBuS1AcnX8LnTyuZ3pRVP5UqYru66Wyw5ikr3WUhJ1W9JDoKKQR9q4SvOtUoMOV/8
-         AXVbaUbxDTb5ZucIIq/nyajQ89kE/gaRsbn/Dn+tK+wMDswALR6Ai1lPSa6OPJmEY2Bv
-         aCzDi3VWAqsBuQ8Y4sb392BQzxwMLzKASs/+LHa0UQMix9zg3qVFlaW4DFK6bbNEsyqC
-         6seIpjr6Xkb3Hh6Fd97QbdmA+jcFpOSF+IK/L+4oruzp7ncghzhKUZLfZq6riTtc9cQc
-         GXgUQlEi1NpbZM8Uf/HrO6bPy9b1OeOpioglEq9oS57TULVvwGm9XSq/v1j0h+atZifj
-         t6/w==
-X-Forwarded-Encrypted: i=1; AL+hErEXlHvuiMmHtCfJYPcoCtrBnmOoJJxXUc6TZxooVbIUyqnG69JQrlIjiSqUJxRsKAcsjpG9tJk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDunsz0AmZYIQWKsCIEZ6Pe96aZgJ/ygTRCBe5JGPzDX/Yl3+9
-	XHOuHV1IjOZ5JxLWhbYRIiz3uAhYutbKGLNxvKBgss/XwkWFHfKrCJRr
-X-Gm-Gg: AZFdTZf1tJtwkDZsYL9GDjq5QXlloyBTiAvgDc+MsffG7862r6bn+tqosb0/469FsO7
-	vfRKQWnEZFr4247iQlq0jOSitnwNdvDAawQggx2fZTs6ql1MBkZJizPVdEY7plAUcRGNZJ5T8b6
-	WIo/Pz7hxI5zvEwFUEjhtWEzhyvjaWB0AIXIxhJhBbEpwpLMqumBf/fa6nh3fMvTNwF6tmE+hkt
-	bU/eIYJ8GMORwEijGH3YYsXn1HLC7PktjAuBmEKuN5VUhDoWmj0dzlxtPd7qf1GpMsgJKpgNsFW
-	NN3QzGn0yxoKd9J5Y5YzjrhrO0qE7lgDyrcjAK/peXH2OTz4BCsPUJzi1/B87PJjJLcCzVhuiAa
-	Z/KkD+1KCOjVBhLnAu0WFaCf6ZUTfJ5kNsN6GoTgXpn0oF9sHGuBEFWQloagrBO4+3jCfud/61+
-	oiHTRENd0TrrrgKXq8myIYIPmMBTRQY80fVkZhZzIvoaJMjAg0c8TnCKEuM7ooesueCtcsE70n3
-	cr32pPi0ZTYnRaOZMhTSl13haSlBIq3E03Xmds7swIj+ScvEHFdpk48pBDGiqINx7PZUxGeIotj
-	UTZ3qxeMRN5XmtgWw+KUTTrkagtR7k9nRG40Kb7jc71vPHtmmKeNxHzDi71Mzg==
-X-Received: by 2002:a05:7300:f797:b0:386:a93c:a637 with SMTP id 5a478bee46e88-387521e7326mr4869494eec.34.1796464797633;
-        Sat, 05 Dec 2026 01:59:57 -0800 (PST)
+        bh=3eTpA7z0KgTNd95Da/o4CN/bEFaCEEHkMafjdm133JU=;
+        b=sAWtHnP1qGUc8LDBvC14mUFQZQh+k4TmjjyV0YowxLb8d4DSmrukskzh8zh0KrjXSb
+         s5Y4G93oF3G/z7F7m/Z3d2py3/ITQKpJWMQVq3ruqbu/0MA5jjrYPDOM8cP7LLWmIrKn
+         xUjHW9/CklZJOHSXdmCA2GyZwFb8ATRfgC8bgir7K1MXkmSS+eNYaM/edx3Yni07rKlK
+         HSp0DBrAmiM1CVUZUSzdsD5BFxCvkLFKczhOZ/MNnbyJumF9ydA1r+C8AqWwsUr2l7x5
+         zcEWL0oy5YnBOVHgTJldFVaReQWIFnlvvGBRDQYxs4e9+9WmEzagskK+6xDZ3Mjfl8Wi
+         eg5Q==
+X-Forwarded-Encrypted: i=1; AL+hErHBCxOAO423Nw/+vkJDkN7yM5LZClgWCrAp1BUUHdHfD7UMHxsrC3Gm+3zmJP6c30eL8fU91bA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/etCaFuxek7Y5hglS0XynrFbQeRxbPJp+NCIIi4ySuRd0I6ak3
+	No+u503MjZmy0t7c/ENf11vx/mNF1wEUKkY+Op+zRRa8RaNtwV1mUfRo
+X-Gm-Gg: AZFdTZeh8o5rtHxMyldzaQWc4a0hbNYCcSETw2K6dTBoQktuBBfk8XsG+dwjzlaKi4E
+	z8q5OesCw6dkX/zyn5WtQQNZt/gdEJi1UvU+ZdGR78SJy8zV0MxH+cyZJDWVONlBlbm7iD4S1Id
+	Oj30RA9JARfrp4AQqEyLP+PxdSbnZTpRvPDuCNLhEYBO/hYoZpeLXKesZ8zAv/PvE7yZYEcvskD
+	e9qNiPWsaeGrikYk9NobXtU2c0G2jUIf2KnI14K/V/v/sIqoxanTlgA+k8/AMebLDJZxRC/JPoB
+	2N8kOI/dTRe2dN19AfG3VF5cXkUWzLvVcaBAmJ+3e5pzdT0JfPtsS2c5a4I88CdyK25iLKjQXkr
+	15YBebsYvhX9NSKZF0t8CJXy5eL7kvEM+hWELaU/JUeYEKzlVINicaqo/xoJRTtRcfKinLbNEfa
+	UYMVm1SuqSQFxmcP37XFtQjf4MuX2nL0g1WcSJH+zpi94YP+BpkvaBZy+86d3uXvmKt4Sx7GLLp
+	r8CDj3cm4/bMJoZRrMM7O8ZAMam7nxFAwuTYhLJzkZQMdH4RG2figsIU4X2q0CiyHPTP7L1fbE7
+	OWHUKIdWylD44IfAzuCTJ7ZBWcOpnI9N36dRqWMD
+X-Received: by 2002:a05:7023:a4b:10b0:1b5:c8be:5dd8 with SMTP id a92af1059eb24-1b5d7248525mr4248416c88.38.1796464806128;
+        Sat, 05 Dec 2026 02:00:06 -0800 (PST)
 Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm16860064eec.15.2026.12.05.01.59.53
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm16860064eec.15.2026.12.05.01.59.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 01:59:57 -0800 (PST)
+        Sat, 05 Dec 2026 02:00:05 -0800 (PST)
 From: Vineet Thakran <vineet789thakran@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: linux-iio@vger.kernel.org,
@@ -88,9 +88,9 @@ Cc: linux-iio@vger.kernel.org,
 	Joshua Crofts <crofts@kernel.org>,
 	Vineet Thakran <vineet789thakran@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/3] iio: light: cm3232: serialize access to the cached command register
-Date: Sat,  5 Dec 2026 09:59:08 +0000
-Message-ID: <20261205095909.47225-3-vineet789thakran@gmail.com>
+Subject: [PATCH v2 3/3] iio: light: cm3232: reject invalid calibscale values
+Date: Sat,  5 Dec 2026 09:59:09 +0000
+Message-ID: <20261205095909.47225-4-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261205095909.47225-1-vineet789thakran@gmail.com>
 References: <20261205095909.47225-1-vineet789thakran@gmail.com>
@@ -105,100 +105,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The driver keeps a copy of the command register in chip->regs_cmd.
-cm3232_write_als_it(), cm3232_suspend() and cm3232_resume() update it
-with a read-modify-write followed by an I2C write, and
-cm3232_get_lux() and cm3232_read_als_it() derive the integration time
-from it, but nothing serializes these paths. The IIO core does not
-serialize read_raw() and write_raw(), so concurrent sysfs accesses can
-race: two integration time writes can leave regs_cmd out of sync with
-the value last written to the device, and a lux read that races with
-an integration time write can scale the ALS count of one integration
-time by the other. calibscale is updated and used in the same way.
+cm3232_write_raw() stores any value written to in_illuminance_calibscale
+and ignores the fractional part. A value of zero makes every lux reading
+zero. A negative value is converted to a large u64 when cm3232_get_lux()
+multiplies by it, so every non-zero reading is clamped to 0xffff. A
+fractional value such as 1.5 is silently truncated.
 
-Add a mutex that protects calibscale, regs_cmd, regs_als and the
-device register accesses, and take it in read_raw(), write_raw(),
-suspend and resume.
+Accept only positive integers and return -ERANGE for anything else. No
+upper bound is needed: the largest product in cm3232_get_lux(), with the
+shortest integration time, a full-scale ALS count and INT_MAX as
+calibscale, still fits in a u64.
 
 Fixes: b84894c7f088 ("iio: Added Capella cm3232 ambient light sensor driver.")
-Fixes: 1ec28ce66aa4 ("iio: light: Added PM support for Capella CM3232 ambient light sensor driver.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
- drivers/iio/light/cm3232.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/iio/light/cm3232.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/iio/light/cm3232.c b/drivers/iio/light/cm3232.c
-index 7e81b1c8ce9c..6f0ec4ce6207 100644
+index 6f0ec4ce6207..0b07c9522131 100644
 --- a/drivers/iio/light/cm3232.c
 +++ b/drivers/iio/light/cm3232.c
-@@ -8,8 +8,10 @@
-  * IIO driver for CM3232 (7-bit I2C slave address 0x10).
-  */
+@@ -270,6 +270,8 @@ static int cm3232_write_raw(struct iio_dev *indio_dev,
  
-+#include <linux/cleanup.h>
- #include <linux/i2c.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/iio/iio.h>
- #include <linux/iio/sysfs.h>
- #include <linux/init.h>
-@@ -67,6 +69,8 @@ static const struct cm3232_als_info cm3232_als_info_default = {
- struct cm3232_chip {
- 	struct i2c_client *client;
- 	const struct cm3232_als_info *als_info;
-+	/* Protects calibscale, regs_cmd, regs_als and the device registers */
-+	struct mutex lock;
- 	int calibscale;
- 	u8 regs_cmd;
- 	u16 regs_als;
-@@ -237,6 +241,8 @@ static int cm3232_read_raw(struct iio_dev *indio_dev,
- 	struct cm3232_chip *chip = iio_priv(indio_dev);
- 	int ret;
- 
-+	guard(mutex)(&chip->lock);
-+
- 	switch (mask) {
- 	case IIO_CHAN_INFO_PROCESSED:
- 		ret = cm3232_get_lux(chip);
-@@ -260,6 +266,8 @@ static int cm3232_write_raw(struct iio_dev *indio_dev,
- {
- 	struct cm3232_chip *chip = iio_priv(indio_dev);
- 
-+	guard(mutex)(&chip->lock);
-+
  	switch (mask) {
  	case IIO_CHAN_INFO_CALIBSCALE:
++		if (val < 0 || val == 0 || val2 > 0)
++			return -ERANGE;
  		chip->calibscale = val;
-@@ -337,6 +345,10 @@ static int cm3232_probe(struct i2c_client *client)
- 	chip->client = client;
- 	chip->calibscale = CM3232_CALIBSCALE_DEFAULT;
- 
-+	ret = devm_mutex_init(&client->dev, &chip->lock);
-+	if (ret)
-+		return ret;
-+
- 	indio_dev->channels = cm3232_channels;
- 	indio_dev->num_channels = ARRAY_SIZE(cm3232_channels);
- 	indio_dev->info = &cm3232_info;
-@@ -377,6 +389,8 @@ static int cm3232_suspend(struct device *dev)
- 	struct i2c_client *client = chip->client;
- 	int ret;
- 
-+	guard(mutex)(&chip->lock);
-+
- 	chip->regs_cmd |= CM3232_CMD_ALS_DISABLE;
- 	ret = i2c_smbus_write_byte_data(client, CM3232_REG_ADDR_CMD,
- 					chip->regs_cmd);
-@@ -391,6 +405,8 @@ static int cm3232_resume(struct device *dev)
- 	struct i2c_client *client = chip->client;
- 	int ret;
- 
-+	guard(mutex)(&chip->lock);
-+
- 	chip->regs_cmd &= ~CM3232_CMD_ALS_DISABLE;
- 	ret = i2c_smbus_write_byte_data(client, CM3232_REG_ADDR_CMD,
- 					chip->regs_cmd | CM3232_CMD_ALS_RESET);
+ 		return 0;
+ 	case IIO_CHAN_INFO_INT_TIME:
 -- 
 2.43.0
 
