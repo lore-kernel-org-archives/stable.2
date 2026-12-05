@@ -1,59 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796493284;
-	b=LPhajBTtZfHJsxnSPUsdkhxfMCkuLTAhWyUH15AiaUFwKA4TQEDnagkq9Cw/w6luepXJ
-	 jeAt1Am588o+OpZu33Wu5j99tnHwLTnk0UEABd5exD3UBZaowlDbS4Z9irw9NCAW97Kye
-	 DHOSXkL8m+fRG2BzkwOW5NHPW/NfrAQwrlv/GEHIGsmXHRZ5rLns+axBpGK+smcjo0cJd
-	 RnRQtox5gi3piESjsj/kGnCxLYn3pQppsaU+CPdsTZd09EUhMnI/UJGw44Nj4bf8teqyA
-	 Wtgm/kpf1bIFRoE726eNRb/Wvj0xP38YsVJgPHXs6QyTM3lBN/YUiexNXfeR4QlmaZg==
+	t=1796494190;
+	b=V9Rl1v1r0HOiz2Fh80kwyNQlAVAMIvCNsQdYIfmmr3ZfEUzYQgIqwAicn1QNoplhOVQU
+	 ZNZ+GiuT7zhSDMbjGEKM8O1X8SkjuEODBRNdAyypmb6gTNN7pPqNKVFFU3dj43iXol+KM
+	 AanOamDB26r5xL25RJ1mENnERPJpK1kq7/NOJE7FRJeEbLjGoMDQFCrkBfEJMaxo5YLug
+	 77XVIqoXN5HmiEOM5w45hNjkLXWeL9GhYEqHylDrOCVFfkDa4qTsuDBX3Gre+oq84VpmD
+	 +3Vxt5OpVbhNQE9XekIY/Zznbk4fhGMRR/Q/si5/BMSGiDhGUk3MDk/2tYiZytv+sNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796493284;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ek2BORJHv64Rwr21CH08EPcSg9jsuZMB05oYloDGnNk=;
-	b=3cR1RYfTwtJH9KsY+2cejvtsZZSSkEpPUHPefNJfP90vYXXzwiyxb7MfamGDfOsLYgMf
-	 YjI1j80TvFutDJrnsshb0z2pr3TpFf0mi8lvUxwy+NDcqIAOJN9UrnNEDXKIYS478PMF2
-	 M9GvEHvgLP4Y3t1R+SM6kzhyJL7IfHXzDDOhu57DoPzaoWoMf/PhkM4ZN8lILn9uZWIW3
-	 oAqGarFhqfWBoX5vmf75yW5WqVQfjLyg/wYd6aZB7fqUu9p+ox45H3RtluCOOoPLTlHrO
-	 2w+/t6ZXe04Qpk3Wd/W6i9Do2veLQJI1mtdArSG/kV6dZMb9+ONbLVap1i8GTa8eVoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796494190;
+	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=8ymEc9WFQZuKXTeTGgWlkYd55XftlYa8zAl2iCU22n0=;
+	b=gWk3lL8NciFKgx/Imnvhod3i0sopgnJAiR9InV+FZElPyX1PT6A4v6cI3Xim2MVeUuh0
+	 3SXPRefxoBCXRbYwi9gtSSLNaQOJsaozcu831CsxqrBc56GJDf5S8+UdU7pYQMcKvE/tl
+	 gHpRbk+6MCPUo9EbgwA6NGMr76vSGWWo/fwaSKzqXqksduGfy2Ho2fzE1ncciojb6ymBi
+	 mj4FD+nECqrvi7F8zYXM7lyleQVep0BNT5YW77Y57h72AliI/bDgOvfdMW8Dvc4et0vIs
+	 idcIYu2eXIsPb8pl0m21xX9BDT6FInCxoPeI+aVvkQoVQ0pHMwjehQg1TUA670fSovQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NY+ISkcp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49EE6606A31F;
-	Sat,  5 Dec 2026 17:54:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NY+ISkcp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45F4E1F0092B;
-	Sat,  5 Dec 2026 17:54:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796493283;
-	bh=Ek2BORJHv64Rwr21CH08EPcSg9jsuZMB05oYloDGnNk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NY+ISkcpr+txUnDLrrQ9VOFNo4qZaDbMvNdbF4Zo7ssROzzcTGBvEF7NeOy5hhHfI
-	 OOyXbQd7USmO3BskLxj6PoamW9ngOlyePUVxKiimGBTN/pvbsz5Wcfh6oOu8o+fIbQ
-	 i3/rG1wsRTL9xiYGAyNseYzPPARK76YjiluxLwwCMRuD0qh05qBGos7vnrGOMfI7+K
-	 jDxJF0G3ycJVLjy3kvznhI1unWn4gfD5Ft9bgcffa9BzutLPfWNNNOq6gwYTWF7UZv
-	 N42h9zF/XPdjjN/0VtSlZxzlMdKoBB1nj+bXTkENdXMHvhySNOuBubN3mhU2nDdNKY
-	 Ej9gPhf7PK5yw==
-Subject: Re: [PATCH net v3] pppox: drop queued packets on channel handoff
-From: netdev-bot+sashiko@kernel.org
-To: nicolas.dichtel@6wind.com
-Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- edumazet@kernel.org, willemb@google.com, andrew+netdev@lunn.ch,
- jchapman@katalix.com, horms@kernel.org, qingfang.deng@linux.dev,
- netdev@vger.kernel.org, stable@vger.kernel.org
-Date: Sat, 05 Dec 2026 17:54:42 +0000
-Message-ID: <179649328278.3146.6698236366190635617@kernel.org>
-In-Reply-To: <20261201173520.3359805-1-nicolas.dichtel@6wind.com>
-References: <20261201173520.3359805-1-nicolas.dichtel@6wind.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCDB7606A31F;
+	Sat,  5 Dec 2026 18:09:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED311F00A07;
+	Sat,  5 Dec 2026 18:09:50 +0000 (UTC)
+Received: by venus (Postfix, from userid 1000)
+	id 9A76718205E; Sat, 05 Dec 2026 19:09:48 +0100 (CET)
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Sebastian Reichel <sre@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ =?utf-8?q?Alexandru_Andrie=C8=99?= <alex.andries.aa@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ linux-pm@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261119-upstream-qcom-battmgr-fixes-v1-v1-0-ca83700c08c1@gmail.com>
+References: <20261119-upstream-qcom-battmgr-fixes-v1-v1-0-ca83700c08c1@gmail.com>
+Subject: Re: (subset) [PATCH 0/3] power: supply: qcom_battmgr: fix
+ SM8350/SM8550 units, acks, and negative temp
+Message-Id: <179649418861.224255.8535524055285202851.b4-ty@b4>
+Date: Sat, 05 Dec 2026 19:09:48 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,159 +53,34 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+On Thu, 19 Nov 2026 00:16:49 +0100, Alexandru Andrieș wrote:
+> Fix three issues in qcom_battmgr encountered while bringing up PMIC GLINK
+> battery reporting on a Xiaomi MIX 4 (xiaomi-odin, SM8350):
+> 
+> 1. Set battmgr->unit to QCOM_BATTMGR_UNIT_mAh on SM8350 and SM8550 so
+>    charge_full and charge_full_design stop returning -ENODATA.
+> 2. Complete &battmgr->ack on invalid payload length errors in both
+>    callbacks so callers receive -ENODATA immediately instead of stalling
+>    for 1s with -ETIMEDOUT and aborting power_supply_uevent().
+> 3. Change status.temperature and qcom_battmgr_sc8280xp_convert_temp() to
+>    int and cast SM8350 BATT_TEMP values to s32 before dividing by 10 so
+>    sub-zero temperatures do not wrap into large positive values.
+> 
+> [...]
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Applied, thanks!
 
-- [Medium] A deferred purge callback from an earlier binding can empty
-  the receive queue of a later, still-readable PPPoE connection.
-- [Medium] `po->purge_pending` is the only signal that `po->purge_rcu`
-  may be passed to call_rcu() again, but it is published without…
+[2/3] power: supply: qcom_battmgr: complete ack on callback payload errors
+      commit: cfbb37e60332cc8e47f13f0c63de4c0243874540
+[3/3] power: supply: qcom_battmgr: fix negative temperature values
+      commit: 1deea85dbbee9604bb17297178832399c43530b8
 
---
-
-pppox: drop queued packets on channel handoff
-
-This patch removes the synchronize_net() and the drain to ppp_input()
-from PPPIOCGCHAN. In their place it takes a socket reference and queues
-an RCU callback that purges the receive queue. If a purge from an
-earlier binding is still pending, PPPIOCGCHAN waits for a grace period
-and purges synchronously, and pppox_exit() now calls rcu_barrier().
-
-> diff --git a/drivers/net/ppp/pppox.c b/drivers/net/ppp/pppox.c
-> index a6f72c813bef9..605054013a34d 100644
-> --- a/drivers/net/ppp/pppox.c
-> +++ b/drivers/net/ppp/pppox.c
-> @@ -64,6 +64,17 @@ EXPORT_SYMBOL(register_pppox_proto);
->  EXPORT_SYMBOL(unregister_pppox_proto);
->  EXPORT_SYMBOL(pppox_unbind_sock);
->  
-> +static void pppox_purge_rcv_queue(struct rcu_head *head)
-> +{
-> +	struct pppox_sock *po = container_of(head, struct pppox_sock,
-> +					     purge_rcu);
-> +	struct sock *sk = &po->sk;
-> +
-> +	skb_queue_purge(&sk->sk_receive_queue);
-
-[Severity: Medium]
-Can this callback drop frames that belong to a later connection on the
-same socket?
-
-pppox_purge_rcv_queue() empties sk_receive_queue every time it runs. It
-does not check whether the socket is still in the binding that queued
-the callback. Consider this sequence:
-
-1. connect(sid=A), then PPPIOCGCHAN. pppox_ioctl() sets PPPOX_BOUND and
-   purge_pending = true, then calls call_rcu().
-
-2. Before the callback runs, userspace calls connect(sid=0) and then
-   connect(sid=B). A PADT or flush that sets PPPOX_DEAD before the
-   reconnect works too. pppoe_connect() then does:
-
-drivers/net/ppp/pppoe.c:pppoe_connect() {
-    ...
-	if (stage_session(po->pppoe_pa.sid)) {
-		pppox_unbind_sock(sk);
-		...
-		synchronize_net();
-		...
-		sk->sk_state = PPPOX_NONE;
-	}
-    ...
-		sk->sk_state = PPPOX_CONNECTED;
-    ...
-}
-
-   pppoe_connect() never touches purge_rcu or purge_pending. Its
-   synchronize_net() also does not wait for callbacks queued earlier to
-   run. With CONFIG_RCU_LAZY, call_rcu() can wait several seconds before
-   starting the grace period.
-
-3. The new session is CONNECTED but not BOUND, so pppoe_rcv_core()
-   queues its frames with sock_queue_rcv_skb(). pppoe_recvmsg() only
-   returns -EIO for BOUND sockets, so userspace can read these frames.
-
-4. The stale callback then runs and drops the new session's frames.
-
-The purge_pending branch in pppox_ioctl() only helps when PPPIOCGCHAN
-is issued a second time. It does nothing for the window between the
-reconnect and the rebind.
-
-The new comment says the purge is meant to "drop the packets queued
-before the handoff". The commit message only describes the case where
-the socket is "reconnected and bound again within a grace period".
-
-Before this patch, the drain ran synchronously in the same PPPIOCGCHAN
-that set PPPOX_BOUND, so it could not reach a later connection. Is it
-intended that a pending purge can now empty the queue of a reconnected,
-still readable session?
-
-> +	WRITE_ONCE(po->purge_pending, false);
-
-[Severity: Medium]
-Is purge_pending ordered strongly enough to make reusing purge_rcu
-safe?
-
-rcu_do_batch() clears the callback pointer just before calling the
-callback:
-
-kernel/rcu/tree.c:rcu_do_batch() {
-    ...
-		f = rhp->func;
-		debug_rcu_head_callback(rhp);
-		WRITE_ONCE(rhp->func, (rcu_callback_t)0L);
-		f(rhp);
-    ...
-}
-
-When the queue is empty, skb_queue_purge() in pppox_purge_rcv_queue()
-returns with no barrier at all. When it is not empty, the spin_lock and
-spin_unlock pair does not order an earlier store before a later one. So
-the func = 0 store and the purge_pending = false store are unordered.
-
-The callback does not take lock_sock(). That means the socket lock held
-in pppox_ioctl() does not serialize against it. On another CPU, a
-PPPIOCGCHAN on a reconnected socket can run:
-
-		if (READ_ONCE(po->purge_pending)) {
-			...
-		} else {
-			WRITE_ONCE(po->purge_pending, true);
-			sock_hold(sk);
-			call_rcu(&po->purge_rcu, pppox_purge_rcv_queue);
-		}
-
-call_rcu() then writes head->func with a plain store in
-rcu_do_enqueue().
-
-On weakly ordered architectures such as arm64 or POWER, can the
-func = 0 store from rcu_do_batch() become visible after the new
-head->func store? That would leave a queued rcu_head with a NULL func,
-and the next rcu_do_batch() would call it.
-
-Hitting this needs a PPPIOCGCHAN, a reconnect through pppoe_connect(),
-and a second PPPIOCGCHAN that races with the running callback on
-another CPU. It cannot happen on x86.
-
-Would one of these close the race?
-
-  - smp_store_release() in the callback paired with smp_load_acquire()
-    in pppox_ioctl()
-  - test_and_set_bit_lock() paired with clear_bit_unlock()
-
-> +	sock_put(sk);
-> +}
-
-[ ... ]
-
+Best regards,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201173520.3359805-1-nicolas.dichtel%406wind.com
+Sebastian Reichel <sebastian.reichel@collabora.com>
+
