@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796503633;
-	b=q3ZrK8V5IhUdJleJdpuNuYDrdfpr1RbMpo9IKXahd4sPMukyfalWt1gSxlXTD0hVi9SS
-	 XBYZc55hSmO7T3TR9tFAKZGBzt/lTk/Qwja51caV7pQpI0UDDKctOmXh4YHFlM/bF3ueI
-	 OBrcptXAMFVbHIJlBxE1INxJMJBnkpsRwjkJ+guTHipZ0eZlG8/koeS3r0+c8fIjC8Vpp
-	 DWa/X95vB3nT6GGFB8UWCfQmXlSB8rTacEWZCzhTtvrbEMGbTw6xjZgZSyWb0jrIVLIfi
-	 gq3O9dbPaGg1bzG2eSkRjQo9LsK842Lk4FNk3te5IO/hN9fCDZc2lI9WAK0gRdztUlQ==
+	t=1796503639;
+	b=jcyRNeTjEfBB9I20PK+g5kv7SX+pkx4PNA+tJTL6d/HIgGzlwIIKSlfEjKuvPFTY5y8n
+	 4cAIhYVUM4S0xoftwwvZ38kLWO/2N2pnrEFDRCekuxl1C8gaX4Ljjc8n8fYq8NNTFzqNO
+	 +kf1ZqL+IFSVPoC/uPG4gRL4oX6a3UP/gDThFbudcquIbf/r+EMsdPA3ITJATA9oiYpoA
+	 ealo9chXnKz4n8PlkPgba4XIidYrcJBEu/TIJYz27osfNse0wsyG3swst1hm5PKrQMvTq
+	 vlEMCruR59lAyh7uAaKzBi13jOZ/nzEzREWiOdq44/6/VrEMeYmNSs9f6BqUsHKPMIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796503633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796503639;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=w2mYcC2EBFsblBEE2/AGUwA6J6wGI7smG8t+A77iG6w=;
-	b=QcVNmz3LtUtnPCIqRDEmjT5KmcVDIDtX9CFl5DwyzLboJFyAbSsicOYRd6a2aStypdnj
-	 aS9MQS2Y2lJh8J8FVPzHZp0L+TZp82lth3YGlBnLQM1cbUpx/Yp/upkr7NtOZbDPLip7c
-	 2qSKnBIsgfon9Bs+P7oFmLpUY7jTEKleTZCFmWBrMgoTfjOMSOMvlu7Y2asoOabWx4RSr
-	 gcLYjXP1nTTvN2iQsClnUN+xHhr76ZlXiEvJzlbmvdl6k4qb8tC/ALwCPgLxlxNoJyFBg
-	 1kR/zDf6i+dRdVODtKGGa/cOXsdkBW4ITN3VeASQ4/LkF0ZLjjctbI75PzvCMqrMGVg==
+	bh=qz38PMY2FyD0I5PTOK3Ziu+04vxAORd+o70CRnBpMDk=;
+	b=HwoOVCcivmXHTH69wiRknvnntkJ+6NvjqAbkaZ8/eHnBpZV+yBStZzABT8lSP0D3eOIr
+	 YyG4Hi1+ty4Ll1N3BhrC8mkP4g5rEI4BsTBmUuzv8U31bN6jgtfXylC50/8hfMaNFmLMh
+	 H7kXRHU7UxX8lqFpwoFQkeBvTlHK3kExSmXGxiyvntz26nh9ujFjq5KaqO6xZOkl/Acst
+	 e7+FFw05DNWrbLdvogu4Nv6XvAyJitIc4I2b7uGYvinG2nnBT94dfloZH7LV8gMOWVakS
+	 iZHx3JmGEe4fHg9SY8rSzWcg4KjWuyRyWfSJYM/a1ko+YbqS2LCYP6Z6ysA1wodTHQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXhC2Gyt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdlpSK5s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D1F606A31F;
-	Sat,  5 Dec 2026 20:47:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27EC2606A322;
+	Sat,  5 Dec 2026 20:47:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXhC2Gyt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A02DF1F0092B;
-	Sat,  5 Dec 2026 20:47:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdlpSK5s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC1601F00A07;
+	Sat,  5 Dec 2026 20:47:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796503632;
-	bh=w2mYcC2EBFsblBEE2/AGUwA6J6wGI7smG8t+A77iG6w=;
+	s=k20260515; t=1796503638;
+	bh=qz38PMY2FyD0I5PTOK3Ziu+04vxAORd+o70CRnBpMDk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fXhC2Gytvbm2KaRxxIWhd+d0COEn3jeTcSIBo7qSXt1zdz+2Wtzi6+FHgYgBqux/y
-	 cK9ZKHU5urSUdpGFwb6AdQ5gxiikHDkbfHoP6syyW/srZEJU7j5RavYfs3FHjR1fXT
-	 bS/EHE+cMMx2xNzjGLo5RC/I0dzrE+3J2zP6fpI3EX3zJIPL5H7jrEMAW+5pyGK27K
-	 HjQzvHczhs1Amv61ETWgDwlw3KafqFEUgzbKxRhy1+KLgmguqVu1L+jd0Ccpt6AnyH
-	 b4PRw7qcY0flJeiclKfxKcQVG81/+pwP5D5x7ppFGXYi+yHR/glgARqnmvIOSurgDR
-	 smtYSVaoD+EFw==
-Subject: Re: [PATCH net v2 2/6] idpf: ignore Tx timestamp replies once removal
- has started
+	b=PdlpSK5sF15NCSYVLQ2lQE6/Sdc2FhxiDCkuaNlW4b0+m2xmpo6RSyP2M9c5asjWF
+	 l6elsHXiuq3duSTrBAIVedrwcXAoboyctqabCcRs3bVhX7tTeHNupxjoiaDXPrsMWG
+	 7rIYR1/HBtN4s6hsfQHgeuYJDDwCRGxu5Y8xq701Q2wINzxOX+xvRHxIxnMAxSyDIE
+	 NealizNpSLP8q9wIRlvRoU5n1pM7OKLBjdbMIajnmvFcs/7rhnyuWJfYVeHBOMHqgH
+	 0cTKMkGEByzWJNPNA8agmtBKFa0u3xIu2d6YeMEW9b/Wi/XUcIkKH3Oe8eKoNWte2g
+	 ZemhC1DmlsX3Q==
+Subject: Re: [PATCH net v2 6/6] idpf: release PTP before freeing vports on the
+ init task error path
 From: netdev-bot+sashiko@kernel.org
 To: anthony.l.nguyen@intel.com
 Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
@@ -50,11 +50,11 @@ Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
  luckilystar08@gmail.com, emil.s.tantilov@intel.com, richardcochran@gmail.com,
  milena.olech@intel.com, konstantin.ilichev@intel.com, stable@vger.kernel.org,
  Samuel.salin@intel.com
-Date: Sat, 05 Dec 2026 20:47:11 +0000
-Message-ID: <179650363113.3148.2771200929909107480@kernel.org>
-In-Reply-To: <20261204194642.3048406-3-anthony.l.nguyen@intel.com>
-References: <20261204194642.3048406-3-anthony.l.nguyen@intel.com>
-X-sashiko-severity: High
+Date: Sat, 05 Dec 2026 20:47:17 +0000
+Message-ID: <179650363738.3148.8011419031325451022@kernel.org>
+In-Reply-To: <20261204194642.3048406-7-anthony.l.nguyen@intel.com>
+References: <20261204194642.3048406-7-anthony.l.nguyen@intel.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -67,134 +67,136 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- [Low] idpf: Fixes tag cites 1a49cf814fe1 instead of 494565a74502
 
-- [High] This patch closes only one of the paths that use the Tx
-  timestamp trackers after they are freed on remove (and, once the later…
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch only
+  closes the PTP aux worker case.
 
 --
 
-idpf: ignore Tx timestamp replies once removal has started
+idpf: release PTP before freeing vports on the init task error path
 
-When IDPF_REMOVE_IN_PROG is set, this patch makes idpf_vc_core_deinit()
-wait for mbx_task to finish before releasing the PTP state. It then queues
-mbx_task again right away, so replies to synchronous transactions are still
-handled during vport teardown. It also makes
-idpf_ptp_get_tx_tstamp_async_handler() return early once
-IDPF_REMOVE_IN_PROG is set.
+This moves idpf_ptp_release() to the start of the unwind_vports error
+path in idpf_init_task(), so the PTP aux worker is cancelled before the
+vports are freed. That matches the order in idpf_vc_core_deinit(). It
+fixes a slab-use-after-free in idpf_ptp_update_cached_phctime().
 
-> diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-> index c89783966bae3..348c7875134ad 100644
-> --- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-> +++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-> @@ -3262,8 +3262,18 @@ void idpf_vc_core_deinit(struct idpf_adapter *adapter)
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+> index 38cb91beacd07..bf59d63bb7ec8 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
+> +++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+> @@ -1769,6 +1769,8 @@ void idpf_init_task(struct work_struct *work)
+>  	return;
 >  
->  	/* Avoid transaction timeouts when called during reset */
->  	remove_in_prog = test_bit(IDPF_REMOVE_IN_PROG, adapter->flags);
-> -	if (!remove_in_prog)
-> +	if (!remove_in_prog) {
->  		libie_ctlq_xn_shutdown(adapter->xnm);
-> +	} else {
-> +		/* The transaction manager stays up for the teardown below, so
-> +		 * async replies can still arrive. Wait for a mailbox task that
-> +		 * may be running an async callback; callbacks that run later
-> +		 * see IDPF_REMOVE_IN_PROG and leave the state released below
-> +		 * alone.
-> +		 */
-> +		cancel_delayed_work_sync(&adapter->mbx_task);
-> +		queue_delayed_work(adapter->mbx_wq, &adapter->mbx_task, 0);
-> +	}
->  
->  	idpf_ptp_release(adapter);
->  	idpf_deinit_task(adapter);
+>  unwind_vports:
+> +	idpf_ptp_release(adapter);
+> +
+>  	if (default_vport) {
+>  		for (index = 0; index < adapter->max_vports; index++) {
+>  			if (adapter->vports[index])
+
+[Severity: Low]
+Is the Fixes tag pointing at the right commit?
+
+The trailer cites 1a49cf814fe1 ("idpf: add Tx timestamp flows"). That
+commit added idpf_ptp_do_aux_work(), the ptp_schedule_worker() call and
+idpf_ptp_update_cached_phctime(). But its version of
+idpf_ptp_update_cached_phctime() only updated
+adapter->ptp->cached_phc_time and adapter->ptp->cached_phc_jiffies. It
+never walked adapter->vports[] or dereferenced a struct idpf_vport.
+
+The idpf_for_each_vport(adapter, vport) loop that reads the freed slot
+in the KASAN splat appears to have arrived with 494565a74502 ("idpf: add
+support for Rx timestamping"). That is also the commit the preceding
+patch in this series cites for a related problem.
+
+There is also a case for 4d792219fe6f ("idpf: fix error handling in the
+init_task on load"). That commit put the idpf_ptp_release() call at the
+bottom of unwind_vports, after the idpf_vport_dealloc() loop. That is
+the placement this patch corrects.
+
+This only affects commit metadata, not the code. Still, the Fixes tag
+drives stable backport selection. 1a49cf814fe1 would pull this into
+trees where the aux worker never touches vports.
+
+Could you check which commit you consider the root cause? Then update
+the trailer to 494565a74502, add 4d792219fe6f, or both.
+
+[ ... ]
+
+> @@ -1782,7 +1784,6 @@ void idpf_init_task(struct work_struct *work)
+>  		cancel_delayed_work_sync(&adapter->serv_task);
+>  		cancel_delayed_work_sync(&adapter->mbx_task);
+>  	}
 
 [Severity: High]
-The mailbox async handler is gated now. Are other users of the Tx
-timestamp trackers still live at this point?
+This is a pre-existing issue and was not introduced by this patch. Does
+mbx_task still have the same window that this patch closes for the PTP
+aux worker?
 
-idpf_ptp_release() still runs before idpf_deinit_task(). NAPI and xmit for
-the vports are stopped only later, in:
+On this unwind path, mbx_task is cancelled only after the
+idpf_vport_dealloc() loop has run, and only when IDPF_HR_DRV_LOAD is set.
+idpf_vc_core_deinit() uses a similar order: idpf_deinit_task() frees all
+vports before mbx_task is cancelled.
 
-idpf_deinit_task()->idpf_vport_dealloc()->idpf_vport_stop()
+While mbx_task is still running, it can reach:
 
-Neither idpf_remove() nor idpf_shutdown() closes or detaches the netdevs
-before this. So the datapath can still be running while
-idpf_ptp_release_vport_tstamp() does this:
+mbx_task
+  libie_ctlq_xn_recv()
+    idpf_recv_event_msg()
+      idpf_handle_event_link()
 
-	cancel_work_sync(&vport->tstamp_task);
+The only guard in idpf_handle_event_link() is IDPF_REMOVE_IN_PROG. That
+flag is not set on the init task unwind (driver load or after a reset).
+It is also not set on a function reset that goes through
+idpf_init_hard_reset()->idpf_vc_core_deinit()->idpf_deinit_task(). The
+handler then does:
+
+drivers/net/ethernet/intel/idpf/idpf_virtchnl.c:idpf_handle_event_link() {
+    ...
+	vport = idpf_vid_to_vport(adapter, le32_to_cpu(v2e->vport_id));
 	...
-	kfree(vport->tx_tstamp_caps);
-	vport->tx_tstamp_caps = NULL;
-
-Only the vport pointer is cleared. Each txq->cached_tstamp_caps, set in
-idpf_vport_init_fast_path_txqs(), still points at the freed object.
-
-On xmit, idpf_tx_tstamp()->idpf_ptp_get_txq_tstamp_capability() reads
-txq->cached_tstamp_caps->access. idpf_ptp_request_ts() then does:
-
-	spin_lock(&tx_q->cached_tstamp_caps->latches_lock);
-
-	head = &tx_q->cached_tstamp_caps->latches_free;
+	np = netdev_priv(vport->netdev);
 	...
+	vport->link_up = v2e->link_status;
+    ...
+}
 
-Can this take the lock and move list entries in freed memory?
+idpf_vid_to_vport() matches on adapter->vport_ids[], which is not cleared
+on dealloc. It returns adapter->vports[i] without holding a lock or using
+RCU.
 
-On Tx completion, idpf_tx_clean_bufs() calls idpf_tx_read_tstamp() for an
-skb that has SKBTX_IN_PROGRESS set:
+Meanwhile, idpf_vport_dealloc() frees the vport before it clears the
+slot:
 
-	tx_tstamp_caps = txq->cached_tstamp_caps;
-	spin_lock_bh(&tx_tstamp_caps->status_lock);
-	...
-		tx_tstamp_status->skb = skb;
-		tx_tstamp_status->state = IDPF_PTP_REQUEST;
-		...
-		queue_work(system_dfl_wq, txq->tstamp_task);
+drivers/net/ethernet/intel/idpf/idpf_lib.c:idpf_vport_dealloc() {
+    ...
+	idpf_vport_rel(vport);    /* ends with kfree(vport) */
 
-Doesn't this write into the freed tracker? It also queues tstamp_task
-again after the only cancel_work_sync().
+	adapter->vports[i] = NULL;
+    ...
+}
 
-If tstamp_task runs again, idpf_tstamp_task()->idpf_ptp_get_tx_tstamp()
-has no NULL or IDPF_REMOVE_IN_PROG check:
+If a VIRTCHNL2_EVENT_LINK_CHANGE is handled while a vport is being freed,
+can idpf_handle_event_link() read vport->netdev and write vport->link_up
+on the freed idpf_vport?
 
-	tx_tstamp_caps = vport->tx_tstamp_caps;
-	head = &tx_tstamp_caps->latches_in_use;
+This is the same pattern the commit message describes for
+idpf_ptp_update_cached_phctime(), but through a different worker.
+idpf_mac_filter_async_handler() only NULL-checks the returned vport and
+does not appear to be affected.
 
-	size = struct_size(send_tx_tstamp_msg, tstamp_latches,
-			   tx_tstamp_caps->num_entries);
-
-Would this oops on the NULL tx_tstamp_caps?
-
-Nothing cancels tstamp_task again before
-idpf_vport_dealloc()->idpf_vport_rel() frees the vport. Could a late run
-also reach the freed vport through container_of()?
-
-The commit message describes the bug as code that "reads
-vport->tx_tstamp_caps and takes its lock after
-idpf_ptp_release_vport_tstamp() may already have freed it". The new
-comment says later callbacks "leave the state released below alone".
-
-The xmit, Tx completion and tstamp_task paths reach the same object in the
-same window. The later patch in this series sets IDPF_REMOVE_IN_PROG on
-shutdown, so shutdown would be exposed to these paths too. This code is
-also unchanged at the end of the series. The order is still
-idpf_ptp_release() and then idpf_deinit_task(), cached_tstamp_caps is
-never cleared, and idpf_ptp_get_tx_tstamp() has no check.
-
-To trigger this, HW Tx timestamping has to be enabled (SIOCSHWTSTAMP) and
-SO_TIMESTAMPING traffic has to be flowing when the device is removed or
-shut down.
-
-Would it work better to quiesce Tx first, or to release the trackers only
-after idpf_deinit_task() has stopped the vports?
+> -	idpf_ptp_release(adapter);
+>  
+>  	clear_bit(IDPF_HR_RESET_IN_PROG, adapter->flags);
+>  }
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204194642.3048406-1-anthony.l.nguyen%40intel.com
