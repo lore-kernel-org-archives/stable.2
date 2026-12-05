@@ -1,65 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796506778;
-	b=I9rgGk3KePGrHbv+kfD51MO+AnTpfQ/OhndY+AsZlH287LntsSE3kHs6GUHhrdcHhMzH
-	 OpNOglbqlppSegxN7s/NBVPoN1h8jjV7MyHy33VfqhL7aQOyhBF91w1lAy6oHeQ1Zqdzt
-	 wUAoT9ueooe3AdnLvSFs3GaZX8puPaf+f6xv5Jgq35+Lpq4+rMLacSVlgg7Iol1FA4hLj
-	 dVWmUxo6DJoiV4zD0Ru4Jlbv7iWehNxcw07xHEFr7nlFsydJNwVK/T09nRF1mU4PuSRR7
-	 ymkn/d31SWbUZGfKpYMgz25erzVmk/o4pv4Fg3kQmLW6vnulDWBPc7JqbCxfwv0SG9A==
+	t=1796507749;
+	b=L0UBWz2fiHAEQeuqm3DhFyj9u/CQ6ZyOxCE/zm5kz9rwtfVe3liHxky6yXbyMHyc1Bpv
+	 XDCMmz1Ts5Xn39/H7tY/U7uBRZH5CDxGYJmkDc2d5TF0374ELM5Hw452VWhLZadcGriI+
+	 ILEfV5/zgUNIPXJh2XFiwgo5Y1OlBWV5c9iAV8mUUw6i+fnO4DJGBWazBcQX2+MFMLYRc
+	 QBwgGvmnmeG7k6/YUY+PA+gHkQCkP8vq+7r3EJNwHSJKQB4DpDsmqRvmW+1VyqKQv/A7K
+	 t7toGBP4ToJRn7cJNJ+EydqwqYCqwUD7sfS+2tzD48vs+IgpCO4zZCTHTBb9IpB6t/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796506778;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JNJ7LUYv/rx1BWHTw2HuRq2g/N0V+FHG+i1+cDBPjaE=;
-	b=P5FW8eQ2B6Ihrim3k2mHRkMEpBbDFZIQ5yqSkXC0HSLwdI0ckbK4wvuC8cVoyWIub2SK
-	 +DrmmMrve9EmtMVLpjK4Br7E561atcUHyMaTGdtCbd+qmLpcwZ0OrJqamuUXes57D9x7f
-	 VmOEa1r2ccMT/tVVMzN9BN+B41eMdQ8DWOCAr75L4qsMNwZKDh+KYFfNc91RqUyoAjMbI
-	 nL0i829f4jK4ze+kewT2YSYmYGrV3vP6adtyewxmfJWslZnXNeAQ/GjnpvIgyVGe4SkTG
-	 qPsZYrhRQmbGy7grBBXJ1IaJAz2+/jfseI1+D6WmUI4kFEjqi5lJ5CmNCHmBqUZ+fbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796507749;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=zX3cKYcRM3IaTop7nRYKWiqpYtsAGXDHxYYLQ+/HUWY=;
+	b=bJaEf16lNiALwTuBVxJVPnmVphb6fJP5O9ySONiVPojtgLCWP8erB/5EtXRrFgF8BBVV
+	 OEuaJLpX42hwahd41Me7jOqwz6ekrY6P9phLOpI/YGNTgWL2+GgDiUJ0XCfOZG4MFuanh
+	 nVKJKRo9ASs8pXo5d9Kq8Gjf0FSe8ZmckfslvteoZBrd9J5O4ymKQOFyBpVox6Fr8Z6OI
+	 tPmiY9iwpirbT3mPlPhD51a/+wboqnZ+2/BvAXl0jR1PVsC/5NPEelnAetaVSlA1Czz8k
+	 FSvI29nkYxbFNgKQhFepX+1fUXmuiYAjP3m37VFNgxAMOo32X85b4DL5kpbSuB+eKrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rpf51wvz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tb9QCbbz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A2B606A31F;
-	Sat,  5 Dec 2026 21:39:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB256606A31F;
+	Sat,  5 Dec 2026 21:55:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rpf51wvz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2464A1F0092B;
-	Sat,  5 Dec 2026 21:39:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tb9QCbbz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB95D1F00936;
+	Sat,  5 Dec 2026 21:55:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796506777;
-	bh=JNJ7LUYv/rx1BWHTw2HuRq2g/N0V+FHG+i1+cDBPjaE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rpf51wvzCGvQOXbK0+A/iwV/yoheP0YMuf2J/DJTGPIvu/Xb1VO05kzFEZ9D1V4H7
-	 V8Y893btve7Przf1h66GUErR8JwKHebIChk8w5Nb+WPsJsvhd/lGKL5wymqrAOkkXT
-	 gMt+Hx4iypD5jFxwXiGNFo+YFb3bVwBdZjCFJJaHJzdyaGxnkiBXH7yjfXFTKRj6WO
-	 srmmniifvFP/kZruVBOfFzb0bP7iIBo/omARGA0IxbyWKvhoG5MgR8fUMFbOJ9b+aO
-	 oJYhhd0qPPUo1qJviRyKrSuCTa70Q/qRmXzOwLJUmf3Qqwnch6ILyGQjZF1sCmxcXd
-	 rSzdP+Os+DI0w==
-From: Danilo Krummrich <dakr@kernel.org>
-To: Beomseok Kim <dilddream31@gmail.com>
-Cc: nouveau@lists.freedesktop.org,
-	lyude@redhat.com,
-	dakr@kernel.org,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] drm/nouveau: Clear fence channel in no-signaling path
-Date: Sat,  5 Dec 2026 22:39:31 +0100
-Message-ID: <20261205213931.7581-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260928081450.19340-1-dilddream31@gmail.com>
-References: <20260928081450.19340-1-dilddream31@gmail.com>
-X-Patch-Reply: applied
+	s=k20260515; t=1796507749;
+	bh=zX3cKYcRM3IaTop7nRYKWiqpYtsAGXDHxYYLQ+/HUWY=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=Tb9QCbbzFYE70o2OD2HRPfvbPLLZShD4dRx9O+fnWZEhBMoI7ae1+3P5TzqanKlA+
+	 aU6ZTExK9mMWHQ5rN5Edqon2FzfiVxp0GzwoB3Fm97FrQSY7bo8FbqteN7kmcktkfr
+	 bLU8/I9w+LFpDAlHW2TXYEtnUd5kNz2f9ZaQd7SEEQ/mj0ctM3L2F/VxLdRvTlggSF
+	 aZFqzjbMcJYS9Pb9H/GzQViNtgJAqzvLxRTVs8nr4H7K3n1rsaBPb28Ovy7kd0Yq2F
+	 EfblPGcg1+vpG+bONOpOcSRPAQ6UAD+8TJ1NmBnuGMhtLZ93rm0pzLLLdsmxRhf3RP
+	 5oBtHRGN1xoug==
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,22 +48,69 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Sat, 05 Dec 2026 22:55:46 +0100
+Message-Id: <DND4UH9CTGQ7.2D2OXLOYJCI9O@kernel.org>
+Subject: Re: [PATCH v2] drm/nouveau/therm: mask the update bit when reading
+ back the fan PWM duty
+Cc: "Lyude Paul" <lyude@redhat.com>, "Martin Roukala"
+ <martin.roukala@mupuf.org>, <dri-devel@lists.freedesktop.org>,
+ <nouveau@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
+ <stable@vger.kernel.org>
+To: "Alex" <xnderv@yandex.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261029130012.21738-1-xnderv@yandex.com>
+In-Reply-To: <20261029130012.21738-1-xnderv@yandex.com>
 
-On Mon, 28 Sep 2026 17:14:50 +0900, Beomseok Kim wrote:
-> [PATCH] drm/nouveau: Clear fence channel in no-signaling path
+On Thu Oct 29, 2026 at 2:00 PM CET, Alex wrote:
+> Fixes: cb9fa62671ac ("drm/nv50/pm: add support for pwm fan control")
+> Fixes: bc79202f4c8f ("nvd0/therm: implement more appropriate pwm fan cont=
+rol functions")
 
-Applied, thanks!
+<snip>
 
-  Branch: drm-misc-fixes
-  Tree:   https://gitlab.freedesktop.org/drm/misc/kernel.git
+> diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf119.c b/drivers/=
+gpu/drm/nouveau/nvkm/subdev/therm/gf119.c
+> index 684aff7..f56e763 100644
+> --- a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf119.c
+> +++ b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf119.c
+> @@ -74,7 +74,11 @@ gf119_fan_pwm_get(struct nvkm_therm *therm, int line, =
+u32 *divs, u32 *duty)
+>  	else if (indx < 2) {
+>  		if (nvkm_rd32(device, 0x00d610 + (line * 0x04)) & 0x00000040) {
+>  			*divs =3D nvkm_rd32(device, 0x00e114 + (indx * 8));
+> -			*duty =3D nvkm_rd32(device, 0x00e118 + (indx * 8));
+> +			/*
+> +			 * Bit 31 is the update trigger set by pwm_set();
+> +			 * it can still read back as set after a write.
+> +			 */
+> +			*duty =3D nvkm_rd32(device, 0x00e118 + (indx * 8)) & 0x7fffffff;
+>  			return 0;
+>  		}
+>  	} else if (indx =3D=3D 2) {
+> diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/nv50.c b/drivers/g=
+pu/drm/nouveau/nvkm/subdev/therm/nv50.c
+> index 9cf16a7..9272256 100644
+> --- a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/nv50.c
+> +++ b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/nv50.c
+> @@ -72,7 +72,11 @@ nv50_fan_pwm_get(struct nvkm_therm *therm, int line, u=
+32 *divs, u32 *duty)
+> =20
+>  	if (nvkm_rd32(device, ctrl) & (1 << line)) {
+>  		*divs =3D nvkm_rd32(device, 0x00e114 + (id * 8));
+> -		*duty =3D nvkm_rd32(device, 0x00e118 + (id * 8));
+> +		/*
+> +		 * Bit 31 is the update trigger set by pwm_set();
+> +		 * it can still read back as set after a write.
+> +		 */
+> +		*duty =3D nvkm_rd32(device, 0x00e118 + (id * 8)) & 0x7fffffff;
+>  		return 0;
+>  	}
 
-[1/1] drm/nouveau: Clear fence channel in no-signaling path
-      commit: 91b0c2dc7d3b
+Those should be two separate patches, can you please split this one up and
+resend?
 
-The patch will appear in the next linux-next integration (typically within 24
-hours on weekdays).
-
-The patch is queued up for Linus's tree and should land in the next -rc release.
+Thanks,
+Danilo
