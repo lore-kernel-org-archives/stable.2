@@ -1,60 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481911;
-	b=zib0ST1u9m1aIy5s6rzXUrVkqqSV0b+LApFPRgPY5mFYeznU3x5DLEKnWOBFBRBjp+2q
-	 31A92m3DrySBkIcFWjPxmyoPmZGKkpj1MRBDa/uFL5YXZ1HyvrYhJ2Ls1WD6xsAtczohA
-	 U3TJryqaLWV3gOetP09St7XkVnNhMIqRWYZwIyGHRnL229JCyI3hRAUr/67zGx0Sj9EWY
-	 gONn0fjxsi19hERL63mlYg0KRju9XqGtSrtGi2wvRfD99pdXO5YcVGrokG5Zy72BHfFpd
-	 Na03w4lMXjxsYjsA5L6QRYAcLKiJ8fBFaPBekqiFDJFsIxIMMcZqGAMlkDxbIlazzrg==
+	t=1796482353;
+	b=l8EZIRgtybb0QbURPNmIhZYNzMlzAr/mIg1mlCp42ZjM715hz3Lhvcuak/l9mnyk+xof
+	 VuNS74rmCbaN6WieAEwDiO0HEf/gUTVPZtTpUHZPxUz+st5jeui0RgE8gk5RCXaAjkus9
+	 wZncsmaF58lqmtql1+qqZcWfe8/+a3CEPsEOgfdf3ffCtLbUgnKbwn2WO1mXS/aOPT571
+	 sH/BjnYtITLleTKy3cTu5gHv2KIrmWZ/Ucat4Zr9VN/NNhdeAxOeBmjqkSwwOF4T8pC19
+	 198XktMS7r0T5OaBUn06WePq/+buZ4Xp6vjjqDApe80lTCMowjroL8/a+0IgfjlBkWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481911;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=WRCoKbEVA6eJBTstZ5GwVycCoaeLiTAR9JWgUTEy2ps=;
-	b=K8NhChmp9HT9G1mTqK7WteWZqE1MZSy79z08FebDr3HmmY4b5TWqW5cbjd7WfeZsJ8c6
-	 DHjdJCDiXDwKMx5NLSVRg+Puv1yKOAbCi+RumXTgB0dqGYXpQySxGxfOVxc34jcbJg+Xs
-	 H7AlqBjfge7l5DWJ+XNpQxC0mz0uzozPfS29G9R9LMC4IY1udNAxXsShhJHfhvOnuhjBh
-	 nmNgSQ1OXwQQ6bGMWQfA0Q9BHHJNp0SzYGqx3BoZPpur8nPSOdGfp6FOe+Nq5AI7dZP0q
-	 xFKfgLe8wZe6BAKetlhAPAHBsafSq+57j70vucPctMLB0a7q2MHY/w4b9rY6REF5/Mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796482353;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TcH4JiGsolz2iaBgHHXip085RjEpNdSHulDXw6QCOZ4=;
+	b=FAMPB7JmzSQD+2z5kzQkW+kGDenxulB2wr3KGPsIvNFjnTT7BAp8oWMAs0GhcgAZ0Kx1
+	 33CzCgDq2Ifs6CaNfuJ+EHvdQdDE2aquymvPWmiFLnxqi+kH/HQGNMHEVnXuhPJeaJYlM
+	 1Zlz8QcZc02+L99r48kfkyN4a13EVR7VKQSmCAis7XJ9YtU3iGpCR4LF49Lg9qvML65EJ
+	 Aq7THb9k8gBSCRMcTTBOidoOjp/bBC0WP9oRSdtbsneu3hENi1hUbucP4mVK/vfxGnIxb
+	 JUjAZqPZyzbIz5nOqraofVBKkeI/vIuRSbWQFjvhiKoh8abM1/cwsG1J9s/mJwdPRnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=UnPKxJC8;
-	arc=none smtp.remote-ip=79.135.106.102
-Received: from mail-106102.protonmail.ch (mail-106102.protonmail.ch [79.135.106.102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zq5RLKtg;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B5E606A336;
-	Sat,  5 Dec 2026 14:45:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54B5E606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D55606A32F
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 14:52:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39D55606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=UnPKxJC8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796481908; x=1796741108;
-	bh=WRCoKbEVA6eJBTstZ5GwVycCoaeLiTAR9JWgUTEy2ps=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=UnPKxJC8qziyIUDapj5amWM/3d5n/FaPd6Dn8mPml3O8f9EdkubsPF97J8Vw4698z
-	 hS8p2UVmsYZuP9gTAgkX9cLXfuo7qXr7QwZ3ZkbTd3AthNZIvRfidJpvtl77oNQBmI
-	 +TQIhPneyj/zX6C29qxbgAO5QZFAj18EeWkYV7fSKnTV6Hv6dO7sK+6/vCyFkazfgw
-	 9J/Q16IKpea8bpqzOxtXzYMpxvGKH04kMD9nL8xw4CqvP0I55egWyZ0sXYxs/1uV9U
-	 SYmLaX8d4Xoqrw4PuEEtkyGC73Fv5Cbmt78vXc7RONdhL01QTZJ2BsTkxajJEhnbeh
-	 nErRW/c3eIWyg==
-Date: Sat, 05 Dec 2026 14:45:01 +0000
-To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Xin Long <lucien.xin@gmail.com>, "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
-From: "Shu Takahashi (Velcore Consulting Inc.)" <kq5y@proton.me>
-Cc: "linux-sctp@vger.kernel.org" <linux-sctp@vger.kernel.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: [PATCH net 2/2] sctp: admit remote error notifications like received data
-Message-ID: <20261205144434.28458-2-kq5y@proton.me>
-In-Reply-To: <20261205144434.28458-1-kq5y@proton.me>
-References: <20261205144434.28458-1-kq5y@proton.me>
-Feedback-ID: 166749768:user:proton
-X-Pm-Message-ID: d89df1c418ee7f7e23b6f9acc427668a83621def
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zq5RLKtg
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cde84cb8803so751358a12.1
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 06:52:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796482352; x=1797087152; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TcH4JiGsolz2iaBgHHXip085RjEpNdSHulDXw6QCOZ4=;
+        b=zq5RLKtgJg8frXSkndL9sMSrbF6F1m2QHrks+CQmsIlaTs8tyPkApjrTJOLA8Jp19X
+         eoPpZsFcUHSswmgAmg7H60y+TCNxK2RT8scoT7Grn4ee+w+WEFJ1vBo+/nij/sTpahWN
+         tzOkuemNi4q26LCwmBMaNS4rjgEh/NzokUEw1Z7GaOVRx+HrtWcQxfazNgtAjiB/mYRj
+         NOY5KW7CtGVCQVYttLNqY8j4JZCxC3kPmvVy9ARdj0NpNLktL0xQ+DHMvRc8FLf9FaD5
+         zm1TeFCh2R0OftWV39PY3IhGsDA8R+ZPpvT2ncQS8Thzg4zUt2mh4u9f7QQfHMEqCXiT
+         9Psw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796482352; x=1797087152;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TcH4JiGsolz2iaBgHHXip085RjEpNdSHulDXw6QCOZ4=;
+        b=E6/4cRIDHoAdJpCBdjwHM8oRD7KLttX2SD6Fz7zBGB37cc5AlWpqPLcBnU2nyQB+jA
+         bZKJ54cQwEKrAahGMVWep2aU7G+U8YtH+1I9rTH8iSexbTpdRTOOApTJZ5gsvRd/X6n/
+         vI1nj3moUomyNubWRDc157gUVvpbfwbJQoAVXWjLuKam3MYOLR6lUmSfXvpF+ZynHhJK
+         1+Qy+7jv5YFY/mkBur63NPImDdiYZDH0KHBOnBK+lVdgI9P5Jt4Bk84TwmHSR0YimZwC
+         Pjp+DHDDw1SnAFNu9879M8NH5MbLEhRlPhy4BmeQANs6f/28Lx2jJV1o0Z7r3e+uQHLP
+         6bkQ==
+X-Forwarded-Encrypted: i=1; AL+hErHH6a5BCPNtdE38hishhTz8d90zZ5mQ/YRD1d/1DmEGgXhsTMlQJbgEYE1R2uyhfXYqfv5GcgI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8a2CN0I4p48AuZSTMunzJNHvE1Hp+oBAKhMgjEbe9yLg7bQoyl
+	v4FDqLymyDZCnv2Xurba9b32ClEhU/sghVWYzwrEsHLAULBt+QQanDJS
+X-Gm-Gg: AZFdTZeM66QoYcy8wQcqu7dDplXLQMmb4yW5+zrMJp3La8hC2/5bJWqfbWmav6D+Qxj
+	3XgM/QgG+jv7/XbKodL52SzxWK+cK1BxQJKMCp6XjfOgjd4tzLl9MkcRZ0CNw5qobJhRWm/ymzl
+	1ZWi8pmX8JB1ysyhnrO0v2xJoES/cpUkV6eL9b4CnoW5iMjz1A2Rc+vA7D8mKq7fGCAX+PVahTp
+	EblPDkzRZz7jfD9NCnh9C9ODqoeZSvchkmzEPGx7NsdtKZPig55R/S+oQHy6mjdKxZpmFIph1F8
+	d+l/Jtpwoy6D4nSidty8GzRKV0vyj8kPPNz657AQWd5luR8UcGXE3oPz/p/JkMceY4aNPK7SI6Z
+	lTWPOf3a8GG98yJ+VMOh5CQwHDjDozO8qIMHwHln6Z08GFz2cRz3f2LEk6bBjb6PWyTp9ao3OkP
+	9HB8G0C0hXAH+OtoPkX7S83Cde+dk8EA4N7MSUGOkeKSWgmz8ZSt4nq8OgFgeBxQl2VUAUcycJD
+	GLQzYKndsV8RFyu3W8nToMtlPYpMJysVVxhLx3oU4UHHsft66LqmZGfMwPH7mtC2RpD3yxV17zz
+	i9ytQG13Q+Go9bBwyHYcudZgNEne4reHWUSLQMM2eYc4yiNMsxz6KqE7RP3dpM87AgiCCb9QB/Q
+	=
+X-Received: by 2002:a05:6a21:8801:b0:3e2:47cf:17f1 with SMTP id adf61e73a8af0-4156241cc53mr4453595637.51.1796482352438;
+        Sat, 05 Dec 2026 06:52:32 -0800 (PST)
+Received: from dell (pdf8686c5.kngwnt01.ap.so-net.ne.jp. [223.134.134.197])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237e1730sm3010036a12.23.2026.12.05.06.52.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 06:52:32 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Selvin Xavier <selvin.xavier@broadcom.com>,
+	Kalesh AP <kalesh-anakkur.purayil@broadcom.com>
+Cc: linux-rdma@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] RDMA/bnxt_re: clear sq->swq pointer on error in bnxt_re_setup_qp_swqs()
+Date: Sat,  5 Dec 2026 22:52:20 +0800
+Message-ID: <20261205145220.1712012-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,138 +96,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-From: Shu Takahashi (Velcore Consulting Inc.) <kq5y@proton.me>
+In bnxt_re_setup_qp_swqs(), which only runs for kernel QPs
+(!qplqp->is_user; user QPs return early at the top of the function), if
+rq->swq allocation fails when !qplqp->srq after sq->swq has already been
+allocated, the error path frees sq->swq via kfree(sq->swq) without
+resetting sq->swq to NULL.
 
-sctp_cmd_process_operr() queues one SCTP_REMOTE_ERROR notification for
-every error cause of an ERROR chunk. The notifications are charged to
-the association and the socket when they are queued, but unlike DATA in
-sctp_ulpevent_make_rcvmsg() they are never compared with sk_rcvbuf and
-their memory is never scheduled with sk_rmem_schedule(). A socket that
-subscribed to SCTP_REMOTE_ERROR and does not read its notifications
-therefore keeps every one of them, beyond its receive buffer and outside
-the SCTP memory limits.
+Both callers, bnxt_qplib_create_qp1() and bnxt_qplib_create_qp(), destroy
+the firmware QP and propagate the error back to bnxt_re_create_qp(),
+whose free_hwq unwind label calls bnxt_qplib_free_qp_res(). Because
+qp->sq.swq is still non-NULL, bnxt_qplib_free_qp_res() calls
+kfree(qp->sq.swq) a second time on the already-freed buffer:
 
-Admit each notification as DATA is admitted: drop it when the receive
-buffer is full or when its memory cannot be scheduled. A dropped
-notification is lost, as one already is when its allocation fails.
+  BUG: KASAN: double-free in bnxt_qplib_free_qp_res
+  Call Trace:
+   kfree
+   bnxt_qplib_free_qp_res
+   bnxt_re_create_qp
 
-sctp_cmd_process_operr() also stopped at the first notification that
-could not be built, which skipped the handling of the remaining causes,
-such as an unrecognized ASCONF chunk. Keep walking the causes instead:
-sctp_ulpevent_make_remote_error() now pulls each cause off the chunk
-whether or not it builds a notification.
+Clear sq->swq to NULL after freeing it in bnxt_re_setup_qp_swqs() so
+subsequent cleanup via bnxt_qplib_free_qp_res() is safe.
 
-OpenAI Codex and Anthropic Claude assisted discovery, source analysis,
-patch preparation, and validation. The submitter reviewed the code and
-results.
-
-The complete series was runtime-tested with one-to-one and one-to-many
-sockets, multiple receive-buffer sizes, both rcvbuf policies, and active
-and non-reading subscribers. The retained-memory reproducer completed
-without OOM, and notification bytes were unchanged when admission did not
-drop an event. On current net, focused W=3D1 net/sctp builds under
-allyesconfig and allmodconfig completed without warnings. Full W=3D1 builds
-were attempted but GCC 14 stopped in unmodified lockdep, x86 callthunks,
-and CODA code before completion. No upstream SCTP selftest covers
-remote-error notifications; kernel selftests were not run.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 13f9a813eee5 ("RDMA/bnxt_re: Refactor bnxt_qplib_create_qp() function")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shu Takahashi (Velcore Consulting Inc.) <kq5y@proton.me>
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- net/sctp/sm_sideeffect.c |  6 ++----
- net/sctp/ulpevent.c      | 27 ++++++++++++++++++++++-----
- 2 files changed, 24 insertions(+), 9 deletions(-)
+Compiled drivers/infiniband/hw/bnxt_re/qplib_fp.o with W=1 on x86_64
+(0 warnings, 0 errors) and verified on v7.4-rc5 in an x86_64 KASAN QEMU
+guest via bnxt_qplib_create_qp() failing on rq->swq allocation followed
+by bnxt_qplib_free_qp_res(): before this fix, KASAN reports a
+double-free in bnxt_qplib_free_qp_res(); after this fix, 10/10
+iterations unwind cleanly with qp->sq.swq == NULL and 0 KASAN, BUG, or
+WARNING diagnostics.
 
-diff --git a/net/sctp/sm_sideeffect.c b/net/sctp/sm_sideeffect.c
-index 35f540fb15fc1..d855049cf2048 100644
---- a/net/sctp/sm_sideeffect.c
-+++ b/net/sctp/sm_sideeffect.c
-@@ -987,10 +987,8 @@ static void sctp_cmd_process_operr(struct sctp_cmd_seq=
- *cmds,
-=20
- =09=09ev =3D sctp_ulpevent_make_remote_error(asoc, chunk, 0,
- =09=09=09=09=09=09     GFP_ATOMIC);
--=09=09if (!ev)
--=09=09=09return;
--
--=09=09asoc->stream.si->enqueue_event(&asoc->ulpq, ev);
-+=09=09if (ev)
-+=09=09=09asoc->stream.si->enqueue_event(&asoc->ulpq, ev);
-=20
- =09=09switch (err_hdr->cause) {
- =09=09case SCTP_ERROR_UNKNOWN_CHUNK:
-diff --git a/net/sctp/ulpevent.c b/net/sctp/ulpevent.c
-index da899e8168d91..394f776c71d13 100644
---- a/net/sctp/ulpevent.c
-+++ b/net/sctp/ulpevent.c
-@@ -375,11 +375,13 @@ sctp_ulpevent_make_remote_error(const struct sctp_ass=
-ociation *asoc,
- =09=09=09=09struct sctp_chunk *chunk, __u16 flags,
- =09=09=09=09gfp_t gfp)
- {
-+=09struct sock *sk =3D asoc->base.sk;
- =09struct sctp_remote_error *sre;
- =09struct sctp_ulpevent *event;
- =09struct sctp_errhdr *ch;
- =09struct sk_buff *skb;
- =09__be16 cause;
-+=09int rx_count;
- =09int elen;
-=20
- =09ch =3D (struct sctp_errhdr *)(chunk->skb->data);
-@@ -389,16 +391,29 @@ sctp_ulpevent_make_remote_error(const struct sctp_ass=
-ociation *asoc,
- =09/* Pull off the ERROR header.  */
- =09skb_pull(chunk->skb, sizeof(*ch));
-=20
-+=09/* One notification is queued per cause.  Admit it to the receive
-+=09 * queue as sctp_ulpevent_make_rcvmsg() admits DATA.
-+=09 */
-+=09if (asoc->ep->rcvbuf_policy)
-+=09=09rx_count =3D atomic_read(&asoc->rmem_alloc);
-+=09else
-+=09=09rx_count =3D atomic_read(&sk->sk_rmem_alloc);
-+=09if (rx_count >=3D READ_ONCE(sk->sk_rcvbuf))
-+=09=09goto drop;
-+
- =09/* Copy only this cause into the notification, not the rest of the
- =09 * chunk.
- =09 */
- =09event =3D sctp_ulpevent_new(sizeof(*sre) + elen, MSG_NOTIFICATION, gfp)=
-;
--=09if (!event) {
--=09=09skb_pull(chunk->skb, elen);
--=09=09goto fail;
--=09}
-+=09if (!event)
-+=09=09goto drop;
-=20
- =09skb =3D sctp_event2skb(event);
-+=09if (!sk_rmem_schedule(sk, skb, skb->truesize)) {
-+=09=09kfree_skb(skb);
-+=09=09goto drop;
-+=09}
-+
- =09sre =3D skb_put_zero(skb, sizeof(*sre));
- =09skb_put_data(skb, chunk->skb->data, elen);
-=20
-@@ -414,7 +429,9 @@ sctp_ulpevent_make_remote_error(const struct sctp_assoc=
-iation *asoc,
- =09sre->sre_assoc_id =3D sctp_assoc2id(asoc);
-=20
- =09return event;
--fail:
-+drop:
-+=09/* Pull off the cause so that the caller moves on to the next one. */
-+=09skb_pull(chunk->skb, elen);
- =09return NULL;
+ drivers/infiniband/hw/bnxt_re/qplib_fp.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/infiniband/hw/bnxt_re/qplib_fp.c b/drivers/infiniband/hw/bnxt_re/qplib_fp.c
+index 5301e4f21..aee7407dc 100644
+--- a/drivers/infiniband/hw/bnxt_re/qplib_fp.c
++++ b/drivers/infiniband/hw/bnxt_re/qplib_fp.c
+@@ -832,6 +832,7 @@ static int bnxt_re_setup_qp_swqs(struct bnxt_qplib_qp *qplqp)
+ 	return 0;
+ free_sq_swq:
+ 	kfree(sq->swq);
++	sq->swq = NULL;
+ 	return rc;
  }
-=20
---=20
-2.56.0
-
-
+ 
+-- 
+2.53.0
