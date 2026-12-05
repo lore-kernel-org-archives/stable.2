@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796449779;
-	b=b2Lg6Uzt3tS+up0znIJ57YqHR1SWE3zxDYVLMI3Gq7CJsNqjOWp1QH7u7j5MesdtGwvE
-	 4lVeZZLHuGJ/5zst3DWXfxtFnhB1UuFB5xhcoxtHt15SIIG7Nc2kerD7Goj4vkzAoo+pH
-	 Yz9vHns7Jkv9zWNcH3PZ0Wm+5Bw69r1T5hPJowVvyXngP2e19MfU1m+HmVwED47B8G7+g
-	 +9SJtVyC9wf8n6kE3Soto9iDxB+v2j2pWdAjAmIYzKSR8aAr1BEC24WCNQIxyPL69JV/v
-	 PeQfl5k8SLC3M8Ozr+GiMa8hh0b86UFgFpV+sXDn6xCnIzZsoAwjRWyW/wmAvpkxIeQ==
+	t=1796449781;
+	b=CcyXhab3ylcG4okuS25B8cFjVupf+wAGzkrZoTg5LpA4EoMekpU2zfGxWufsNTJpDwhC
+	 NO3PdqseuSMjr3/OdY0jy9p11tZC6gKIq3Dqegvfw5KuExGAR4/lgfsBWKyv2zRLM3MZQ
+	 qVWqO/oReQ70si1Y7MG28YVsfr5+npYZaP+c6tyLLbEymMU0WDJ073MiINH0AfHKEI3ng
+	 hqdOfk1ZJtXDZvkmFsHcKbnWWRHn8SlrVHWKPS/jvgarJUvYGrrakmI+JjyEdh2qqVz4Z
+	 lUFcErT5Twz1rvspXa+ZTVbbsVEYTVEQ/ZGXgPwko1NZP5b3YTlUpvxa46e5KEzo8FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796449779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796449781;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=Tde75sz3jnw8ROO19AkzKLCynjD/zEtBxzxxxq1DF9w=;
-	b=IFa82/pIioo/3P7BcZKm+xuGUqsrY1/xx/5Nj55Dnnr7z01CPQl9OnOe596AX4KuKitF
-	 F1+KB2Dzk2N4MiolTn2IG4NIWKnL/k+2BM3oVbKltvJk8lRnUfQL8+E1C3PR/6a33SEgd
-	 sp/liiAKRPMQVvTjlpCgkZXQp9AtISHFmKxWDeMNiWsbpsvn074d7a6t54XAuLp/YJl3A
-	 H8t0utKs45HlCyg8PGYk8D6uBzxdEc526ZiSx9HfXlnbgxRUIMOSHYZ/pwFYJnUaojcQg
-	 1LdrNPFga2Slcpr9YXvzl1MxHXCu3Ej6MgCwaOP1fdAZ+WR60gTL4dfaTPacMc8ZnRw==
+	bh=G5EFJsMPXbxpt+gBkuW0tfzKEPntQlgHApOhU+vX4KA=;
+	b=VTR/+vN4CuYkO3Y9QVIBpdQHY/Svdgnc2PzGRGS+crPWvVgPZFF9n90nxcnbrcC6Fcu+
+	 nn3dfHALnwRL4hJbEYzIqrIOC63HrGNZ2MxIjD4/8ap+yw/iE0n3mMhtIeT1fnGs70Tzq
+	 ODd9opsvf9flLQISecQOXdwaSXZqHuwdUI13Y+03AnIdVO6vXg0qRX9uWT3KbKyOX8+2a
+	 JqYOZf3LpcUWioyJyaQ3l0cGclzQueq7EpM73DhW5ZK+IFO3BN3fsgZXkpD0c45/A9iHl
+	 /tTVqNaPZdmPHi1t8WuHQXL69h/YqjbZE7vuerxbp7FofnjBgOgl+F7x2jaTevqf8sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FJZ363nj;
-	arc=none smtp.remote-ip=209.85.210.50
-Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nNPp0UXv;
+	arc=none smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5131A606A32D
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 05:49:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5131A606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2F82606A692
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 05:49:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2F82606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FJZ363nj
-Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-843b6f8e2c7so2476001a34.1
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 21:49:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nNPp0UXv
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-8470d7d430fso886682a34.3
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 21:49:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796449778; x=1797054578; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796449780; x=1797054580; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Tde75sz3jnw8ROO19AkzKLCynjD/zEtBxzxxxq1DF9w=;
-        b=FJZ363nj7Rb0e6DfgsoyVR65monA4FQW1xJtrTjV9/+KcQeZrgFazTzDt0XxbVqN19
-         tldY4P1oxotALsRu215cmn26TLlEoOZSUKyU3nnxUcAELr87u10uOkScm023GH1g8+l8
-         0t5dufeqCZlWE/4EA+dlerjPQB51DsJNKTrp8yKR0dtt+SQS6ldDrr27b8mQDRqp0xzP
-         8KtMFzgWbpoLr6qyicWJ7B4CsctY/itoI8wbG3sXk2KI9wxydfH2VTy+3SkuUK5g+44c
-         GBkhA2UOuGspXeXGXrcJ3c0M6AqHb/Mdlko0giKIlQ/0yYze0CcPT4jKLsFfUKAfWBm8
-         jnuQ==
+        bh=G5EFJsMPXbxpt+gBkuW0tfzKEPntQlgHApOhU+vX4KA=;
+        b=nNPp0UXv3RbOxgV7uycITEN8CCsU8DvxwVfa8JpCbL78Qj1a0EbI0Ah2gFMqxYcLsT
+         eEke2VtcEp/2CHS/5X10ILYO5fieCxbBO6pEMl1m7Y89EJDB20W/1/J7oVVCvO7t/pdf
+         zBA1mJeNI4PQY5GezXB83tpz8w+Mi2FE0wyLIxM1CEi3AYHKC7weRd6RC/SE4hfInA4G
+         DP43/mSXksshjH2iH5EN/o0fYffayWQzyCy4ox1cFue4ZJcnC/lSL/8zsnZYj2D3dD/p
+         4zzi1D+KLEDxRuzlTDwceYQdR0LauB79oYsUDisqR2kYH6upczyOaXmzgh0Cq3Bu1X83
+         LEVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796449778; x=1797054578;
+        d=1e100.net; s=20260707; t=1796449780; x=1797054580;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Tde75sz3jnw8ROO19AkzKLCynjD/zEtBxzxxxq1DF9w=;
-        b=oo/+Sl7Fy2uVcJYk1VokhaanM3iAWTlJPA+wSG9sETdApa6urj9whRVvlc3PUwi+Yw
-         uzcS9Z8ehKjY7vnZr0tlyP2UWIUO/nnYqUYuTE4jJNhKjb1jYJQRvtd6XKdO1o4k80g/
-         oUAGfZ0D6WmRPvkWLPgcUoqeT6BM8v+QCRRVtsiH60xmk8LIp4lG2/FtHlVlH4wUvzGA
-         jRYfUi1RHWd9nYa75ri2qZXk+/Cyb6VbTFlHj4ZtGyPfxLGVOaNOaMsvrssnqb2ns95K
-         EhcLoDGFGOz2d1WZkAUWpfIl4ugpgn40WjWq0hRjRn8RD0AGtkhEM9wPT8SVDWJ3AB60
-         ThjA==
-X-Forwarded-Encrypted: i=1; AL+hErFa59gQSCfhdm5v9PM6jap34WKYtOLRWpHjYrw7A3mn4lV3ItLAxMqPqXGxpFdR0h3laxqC8Y4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9RBI8tthNFH9ENlEyDtUzWeyjzmpQFwq2aIAc1Ef1qgA7H7C+I
-	hfIE05PKLywUKyNO6qRncci9802yRCBApdJFDPdjeJdt0cu0e9+63mWp
-X-Gm-Gg: AZFdTZdVnh/h2BZDq+NVM3K3bjiU9om/62/CYoZJDOBxYp+0mFdwn9Ae7L5xt+kqi4g
-	RjkUi0DsWZKd68M3ZG/L3oSVS0ZAoi2UASQjKtlhZ3FdneyG9a1z22ItfGwkTmDZ9OYPYQJb1ot
-	5zmuS0pa8ccJEIaJkmWZBAAD+Nn/gLXm3UiDIjJAz5yAmiADRXOGxT63RESLv2hgx9Hebuagcds
-	6tsphvldORBK2ohxDzFhGT7hxgd8CqUBFk3ZQA7t6+Y1mdxzC5vkBXo7iwKih1Se5by+sBUR5ZH
-	aWBXFKZ6sQYzlRM/baPsBV/zRjRq/2zDOAUF2vVUAbPHIITDL2mURY62JJNUhSnlxWrQTRwQ5bb
-	fqUyCta/dVZMR3Rh6b41AWTuGBZCQq/N/wciGtLZbgc/feHGoGdvD7z1q3zrn8mw/fwnk+Y6ggC
-	TT9iG5a/DWJPo5I8iDBFbKKmd4BPMOJUdjzq77fDk2vcvczSyi2gDpRNyalT1bXnFfkSBS3ha2V
-	2dlWT3Ltwixn7GO5iHzOxX9Yn3ExsDRH8FnTeLqp9zghmPHDzeJcR50sNuWlQhVBYUFGKbesYtG
-	QvktQs/zTuxnpFzWs8ftXwsoTYsiQy6Tj6bhiRjavexATdLSNhtvm6runS6Q3BzhPZ2hfrmc8do
-	T4oYfWwSKrEOfIAetr6+hccACaFcQMrujBY7cr1sIFn3GmwGJQaCapWp9H7UBmRrHowYFnGSG0o
-	Mlsd7GIa+TNHcKEfOTYWbHYyCuHW6dNNbnRrcRzLCGrgZZ371LcV1+OyI=
-X-Received: by 2002:a05:6830:4391:b0:80c:4d85:9aae with SMTP id 46e09a7af769-863f89a52bcmr4959921a34.15.1796449778289;
-        Fri, 04 Dec 2026 21:49:38 -0800 (PST)
+        bh=G5EFJsMPXbxpt+gBkuW0tfzKEPntQlgHApOhU+vX4KA=;
+        b=ELjjt6LLhF497wXLOlvcolxQ6m5dunoOTEsAdUvO/j2X4qvojRdFwszi2KElFfA+BT
+         wthr495zM+eCVMdc6Vx5j9vJM0Awv4k/SI0TTZSswy9owg4z16d7Uolb6BNnUFINtjpe
+         trYoaQHsf+/sop+vKFj9lPf+dlYNMoMR5vrfuRvurlkztvYVWQnJ2pmRHxwG8QQ9C5PG
+         8K1qGXsFVBtUxoRfQPBVN8z/fxx8PH+RX+10VGeN54huWHAJM2yKlVzFMv2ki8q9+djv
+         EadXhzQ5pNq5Ke2S0Y6PrMPM0gbhXCe0+Vp+ICzP/pCo/0eRi5v7nDGj5qsBTXXIG/Rk
+         u71w==
+X-Forwarded-Encrypted: i=1; AL+hErG66WAATdkpC1I4vU4QdggmTYyL23Ze8mX0E+rTdcApBun0onXot3yE93EQlXa+rusgUj32AYw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rPax8CYTSpyM9rcxtKtlItqOjfd7UyEOufq2oPWw6ZX+QRtYb
+	bLyLYegZvWf+LGbtcY2XVj7hyLR+cYlXHTXvrkfzgBNpERXEGvnxN7WN
+X-Gm-Gg: AZFdTZf6/tlTItTcFA1DJTH7hGcC0pPHM6KrYaPMuYBiZrDxtSVwa5pPbX5ZCKmWXyJ
+	BO1/vVTiKij3wro3X7h1lWBzIpxyvURkK74XoRfcT6R+QobRGIpv5m/lr2BZe4XIjWsGxH2+NZ6
+	ZTunD2XMse0/+jnYtcywwCPACwCe5Rp89e7vfsBJ0cQIKwUkGWBB3h8TJDFkzalAuAzRC++RlfW
+	kJ0WEjQ3P/1iIe1szFq9PYyLyx061PhZUwnYZ2P5a1boxw+etvr62iq0OCGDZki6zjuINdfgZ02
+	MiwNMtEyRuoXXKbmITfE/Hy6fnIi1AH720RcNqV9v0ijtw1mWdFL7816jUunz0rjrsFy4iBHmzL
+	gvjdDySa/DZAlkuuTGQHSO0FMeA0/xH+cfQ8lLTk5Qic70cEEvdhKwXG17rqZzcZMc68DVGPf2s
+	t1vipqpVueWFCDegDJWfr3nIEOch3vdXYKfGkxr8Gfm31ZTduSA7t6rqBRzrmh554DEaxJw1EzU
+	s9ah117scbBdrcyx32o1V9Cf6tvuvsKOU043znftwYQ8SY87KUBNWAdXoRu2Tix2lxWoQf/9+8Y
+	EkwZ/3n1pdPbXvQv0TMQOaYqKNlXHLhuKduW+B94Mh5WNvnsoPSALOVVnZutiVmr4X0JpYEfllw
+	zo5WNUdLtKGw5DRJhJzjDYUrRfGqu+9kKPgSoEjkZH4ds/Gfv+Xf1Y4iIbQRtDQNBxL/PW48cxA
+	epS2wVJNxQU3IcUPw7OqTJTPnSfqWv2mGYCydEkmXsKmL9v330+SI0pTw=
+X-Received: by 2002:a05:6830:2705:b0:862:a48e:24d7 with SMTP id 46e09a7af769-863f8a15c5dmr5030126a34.23.1796449779632;
+        Fri, 04 Dec 2026 21:49:39 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8331d0csm3931160a34.21.2026.12.04.21.49.37
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8331d0csm3931160a34.21.2026.12.04.21.49.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 21:49:37 -0800 (PST)
+        Fri, 04 Dec 2026 21:49:39 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 04 Dec 2026 22:49:29 -0700
-Subject: [PATCH 3/5] mtd: docg3: correct BCH errors in the buffer holding
- the affected byte
+Date: Fri, 04 Dec 2026 22:49:30 -0700
+Subject: [PATCH 4/5] mtd: docg3: return the requested spare bytes in the
+ selected OOB mode
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-submit-docg3-oob-fixes-v1-v1-3-ea0bf6c535ca@gmail.com>
+Message-Id: <20261204-submit-docg3-oob-fixes-v1-v1-4-ea0bf6c535ca@gmail.com>
 References: <20261204-submit-docg3-oob-fixes-v1-v1-0-ea0bf6c535ca@gmail.com>
 In-Reply-To: <20261204-submit-docg3-oob-fixes-v1-v1-0-ea0bf6c535ca@gmail.com>
 To: Robert Jarzmik <robert.jarzmik@free.fr>, 
@@ -111,137 +111,143 @@ Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org,
  James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
 
-A full-page read can report a corrected error in the spare area while
-returning the wrong byte. The BCH codeword covers 512 data bytes and
-eight spare bytes, but all corrections are applied relative to the
-separate data buffer. A spare correction therefore writes past the
-page data instead of fixing the spare byte.
+An AUTO read of eight bytes should return the seven page-information
+bytes and the final free byte. DiskOnChip G3 instead requires reads in
+multiples of 16 and copies physical spare bytes, including ECC. PLACE
+reads also apply the spare offset to the destination instead of the page.
 
-Apply each correction to the appropriate buffer before copying the
-requested spare bytes. Leave the stored BCH parity outside the data
-correction range.
+Read the physical spare area into a local buffer. Keep the chip's read
+and drain phases, including the NOPs issued by an empty phase. Copy
+AUTO bytes from the free regions and PLACE or RAW bytes from the
+requested physical offset. Apply the offset only to the first page and
+reject unknown modes before accessing the chip.
 
-Fixes: d13d19ece39f ("mtd: docg3: add ECC correction code")
+Fixes: efa2ca73a7bc ("mtd: Add DiskOnChip G3 support")
 Cc: stable@vger.kernel.org
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/mtd/devices/docg3.c | 48 ++++++++++++++++++++++++---------------------
- 1 file changed, 26 insertions(+), 22 deletions(-)
+ drivers/mtd/devices/docg3.c | 52 ++++++++++++++++++++++++++++++---------------
+ 1 file changed, 35 insertions(+), 17 deletions(-)
 
 diff --git a/drivers/mtd/devices/docg3.c b/drivers/mtd/devices/docg3.c
-index 5b03a596e100..5c1d667c8f8b 100644
+index 5c1d667c8f8b..c00693aba84a 100644
 --- a/drivers/mtd/devices/docg3.c
 +++ b/drivers/mtd/devices/docg3.c
-@@ -620,16 +620,14 @@ static void doc_hamming_ecc_init(struct docg3 *docg3, int nb_bytes)
- /**
-  * doc_ecc_bch_fix_data - Fix if need be read data from flash
-  * @docg3: the device
-- * @buf: the buffer of read data (512 + 7 + 1 bytes)
-+ * @buf: the main data of the page
-+ * @oob: the physical spare area of the page
-  * @hwecc: the hardware calculated ECC.
-  *         It's in fact recv_ecc ^ calc_ecc, where recv_ecc was read from OOB
-  *         area data, and calc_ecc the ECC calculated by the hardware generator.
-  *
-- * Checks if the received data matches the ECC, and if an error is detected,
-- * tries to fix the bit flips (at most 4) in the buffer buf.  As the docg3
-- * understands the (data, ecc, syndroms) in an inverted order in comparison to
-- * the BCH library, the function reverses the order of bits (ie. bit7 and bit0,
-- * bit6 and bit 1, ...) for all ECC data.
-+ * BCH protects the main data and the first eight spare bytes. Apply each
-+ * correction to the buffer containing the affected byte.
-  *
-  * The hardware ecc unit produces oob_ecc ^ calc_ecc.  The kernel's bch
-  * algorithm is used to decode this.  However the hw operates on page
-@@ -637,10 +635,10 @@ static void doc_hamming_ecc_init(struct docg3 *docg3, int nb_bytes)
-  * requiring that the bits be reversed on the result.  Thanks to Ivan
-  * Djelic for his analysis.
-  *
-- * Returns number of fixed bits (0, 1, 2, 3, 4) or -EBADMSG if too many bit
-- * errors were detected and cannot be fixed.
-+ * Return: The number of bit errors reported by the decoder, or -EBADMSG
-+ * if the errors cannot be corrected.
-  */
--static int doc_ecc_bch_fix_data(struct docg3 *docg3, void *buf, u8 *hwecc)
-+static int doc_ecc_bch_fix_data(struct docg3 *docg3, u8 *buf, u8 *oob, u8 *hwecc)
- {
- 	u8 ecc[DOC_ECC_BCH_SIZE];
- 	int errorpos[DOC_ECC_BCH_T], i, numerrs;
-@@ -654,12 +652,15 @@ static int doc_ecc_bch_fix_data(struct docg3 *docg3, void *buf, u8 *hwecc)
- 	if (numerrs < 0)
- 		goto out;
+@@ -852,6 +852,12 @@ static void calc_block_sector(loff_t from, int *block0, int *block1, int *page,
+ 		*ofs = 0;
+ }
  
--	for (i = 0; i < numerrs; i++)
--		errorpos[i] = (errorpos[i] & ~7) | (7 - (errorpos[i] & 7));
--	for (i = 0; i < numerrs; i++)
--		if (errorpos[i] < DOC_ECC_BCH_COVERED_BYTES*8)
--			/* error is located in data, correct it */
--			change_bit(errorpos[i], buf);
-+	for (i = 0; i < numerrs; i++) {
-+		unsigned int byte = errorpos[i] / 8;
-+		u8 mask = BIT(7 - (errorpos[i] % 8));
++static bool doc_oob_mode_valid(unsigned int mode)
++{
++	return mode == MTD_OPS_PLACE_OOB || mode == MTD_OPS_AUTO_OOB ||
++	       mode == MTD_OPS_RAW;
++}
 +
-+		if (byte < DOC_LAYOUT_PAGE_SIZE)
-+			buf[byte] ^= mask;
-+		else if (byte < DOC_ECC_BCH_COVERED_BYTES)
-+			oob[byte - DOC_LAYOUT_PAGE_SIZE] ^= mask;
-+	}
- out:
- 	doc_dbg("doc_ecc_bch_fix_data: flipped %d bits\n", numerrs);
- 	return numerrs;
-@@ -870,6 +871,7 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
+ /**
+  * doc_read_oob - Read out of band bytes from flash
+  * @mtd: the device
+@@ -871,6 +877,7 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
  	u8 *oobbuf = ops->oobbuf;
  	u8 *buf = ops->datbuf;
  	size_t len, ooblen, nbdata, nboob;
-+	u8 oob[DOC_LAYOUT_OOB_SIZE] __aligned(2);
++	unsigned int ooboffs = ops->ooboffs, oobavail = mtd_oobavail(mtd, ops);
+ 	u8 oob[DOC_LAYOUT_OOB_SIZE] __aligned(2);
  	u8 hwecc[DOC_ECC_BCH_SIZE], eccconf1;
  	struct mtd_ecc_stats old_stats;
- 	int max_bitflips = 0;
-@@ -917,20 +919,20 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
+@@ -885,12 +892,9 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
+ 	else
+ 		ooblen = 0;
+ 
+-	if (oobbuf && ops->mode == MTD_OPS_PLACE_OOB)
+-		oobbuf += ops->ooboffs;
+-
+ 	doc_dbg("doc_read_oob(from=%lld, mode=%d, data=(%p:%zu), oob=(%p:%zu))\n",
+ 		from, ops->mode, buf, len, oobbuf, ooblen);
+-	if (ooblen % DOC_LAYOUT_OOB_SIZE)
++	if (!doc_oob_mode_valid(ops->mode) || (ooblen && ooboffs >= oobavail))
+ 		return -EINVAL;
+ 
+ 	ops->oobretlen = 0;
+@@ -900,10 +904,12 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
+ 	mutex_lock(&docg3->cascade->lock);
+ 	old_stats = mtd->ecc_stats;
+ 	while (ret >= 0 && (len > 0 || ooblen > 0)) {
++		unsigned int spare_len;
++
+ 		calc_block_sector(from - skip, &block0, &block1, &page, &ofs,
+ 			docg3->reliable);
+ 		nbdata = min_t(size_t, len, DOC_LAYOUT_PAGE_SIZE - skip);
+-		nboob = min_t(size_t, ooblen, (size_t)DOC_LAYOUT_OOB_SIZE);
++		nboob = min_t(size_t, ooblen, oobavail - ooboffs);
+ 		ret = doc_read_page_prepare(docg3, block0, block1, page, ofs);
+ 		if (ret < 0)
+ 			goto out;
+@@ -919,16 +925,16 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
  		doc_read_page_getbytes(docg3,
  				       DOC_LAYOUT_PAGE_SIZE - nbdata - skip,
  				       NULL, 0, (skip + nbdata) % 2);
--		ret = doc_read_page_getbytes(docg3, nboob, oobbuf, 0, 0);
-+		ret = doc_read_page_getbytes(docg3, nboob, oob, 0, 0);
- 		if (ret < nboob)
- 			goto err_in_read;
- 		doc_read_page_getbytes(docg3, DOC_LAYOUT_OOB_SIZE - nboob,
--				       NULL, 0, nboob % 2);
-+				       oob + nboob, 0, nboob % 2);
+-		ret = doc_read_page_getbytes(docg3, nboob, oob, 0, 0);
+-		if (ret < nboob)
+-			goto err_in_read;
+-		doc_read_page_getbytes(docg3, DOC_LAYOUT_OOB_SIZE - nboob,
+-				       oob + nboob, 0, nboob % 2);
++		/* Both spare-area phases issue NOPs, even if one is empty. */
++		spare_len = nboob ? sizeof(oob) : 0;
++		doc_read_page_getbytes(docg3, spare_len, oob, 0, 0);
++		doc_read_page_getbytes(docg3, sizeof(oob) - spare_len,
++				       oob + spare_len, 0, 0);
  
  		doc_get_bch_hw_ecc(docg3, hwecc);
  		eccconf1 = doc_register_readb(docg3, DOC_ECCCONF1);
  
- 		if (nboob >= DOC_LAYOUT_OOB_SIZE) {
--			doc_dbg("OOB - INFO: %*phC\n", 7, oobbuf);
--			doc_dbg("OOB - HAMMING: %02x\n", oobbuf[7]);
--			doc_dbg("OOB - BCH_ECC: %*phC\n", 7, oobbuf + 8);
--			doc_dbg("OOB - UNUSED: %02x\n", oobbuf[15]);
-+			doc_dbg("OOB - INFO: %*phC\n", 7, oob);
-+			doc_dbg("OOB - HAMMING: %02x\n", oob[7]);
-+			doc_dbg("OOB - BCH_ECC: %*phC\n", 7, oob + 8);
-+			doc_dbg("OOB - UNUSED: %02x\n", oob[15]);
- 		}
- 		doc_dbg("ECC checks: ECCConf1=%x\n", eccconf1);
- 		doc_dbg("ECC HW_ECC: %*phC\n", 7, hwecc);
-@@ -944,7 +946,7 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
- 		    (eccconf1 & DOC_ECCCONF1_PAGE_IS_WRITTEN) &&
- 		    (ops->mode != MTD_OPS_RAW) &&
- 		    (nbdata == DOC_LAYOUT_PAGE_SIZE)) {
--			ret = doc_ecc_bch_fix_data(docg3, buf, hwecc);
-+			ret = doc_ecc_bch_fix_data(docg3, buf, oob, hwecc);
- 			if (ret < 0) {
- 				mtd->ecc_stats.failed++;
- 				ret = -EBADMSG;
-@@ -956,6 +958,8 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
+-		if (nboob >= DOC_LAYOUT_OOB_SIZE) {
++		if (nboob) {
+ 			doc_dbg("OOB - INFO: %*phC\n", 7, oob);
+ 			doc_dbg("OOB - HAMMING: %02x\n", oob[7]);
+ 			doc_dbg("OOB - BCH_ECC: %*phC\n", 7, oob + 8);
+@@ -958,15 +964,28 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
  			}
  		}
  
-+		if (nboob)
-+			memcpy(oobbuf, oob, nboob);
+-		if (nboob)
+-			memcpy(oobbuf, oob, nboob);
++		if (nboob && ops->mode == MTD_OPS_AUTO_OOB) {
++			int err;
++
++			err = mtd_ooblayout_get_databytes(mtd, oobbuf, oob,
++							  ooboffs, nboob);
++			if (err) {
++				ret = err;
++				goto err_in_read;
++			}
++		} else if (nboob) {
++			memcpy(oobbuf, oob + ooboffs, nboob);
++		}
  		doc_read_page_finish(docg3);
  		ops->retlen += nbdata;
  		ops->oobretlen += nboob;
+-		buf += nbdata;
+-		oobbuf += nboob;
++		if (nbdata)
++			buf += nbdata;
++		if (nboob)
++			oobbuf += nboob;
+ 		len -= nbdata;
+ 		ooblen -= nboob;
++		ooboffs = 0;
+ 		from += DOC_LAYOUT_PAGE_SIZE;
+ 		skip = 0;
+ 	}
+@@ -1316,8 +1335,7 @@ static bool doc_oob_write_valid(struct mtd_info *mtd, u64 to, struct mtd_oob_ops
+ {
+ 	u32 avail = mtd_oobavail(mtd, ops);
+ 
+-	if (ops->mode != MTD_OPS_PLACE_OOB && ops->mode != MTD_OPS_AUTO_OOB &&
+-	    ops->mode != MTD_OPS_RAW)
++	if (!doc_oob_mode_valid(ops->mode))
+ 		return false;
+ 	if (to % DOC_LAYOUT_PAGE_SIZE || ops->len % DOC_LAYOUT_PAGE_SIZE ||
+ 	    (ops->ooblen && (ops->ooboffs || ops->ooblen % avail)))
 
 -- 
 2.53.0
