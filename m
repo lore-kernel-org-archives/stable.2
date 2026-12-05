@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796456726;
-	b=jqn+GXwAEMw+s9Igi23iar3iPEJ1K+rRCFJf8fbjFgnQzdCHKsmtLAaz6+QKtWORVu31
-	 5PpXFvOgV7R2u/+W9koGfM8qxjAj9FPelkuDAc9pfoiHke+O3Tq4qdSOmasZSy+INDNJZ
-	 NwTMv8SrgaeM4MJ5qaevdEo+2EI5IU4+6YmG1F5scUdBTPeVnfUmhwcYvFjrQDudFLNjf
-	 HUbKKEZ44f9q8EJa/G81RhOcfjc9mW7Z1sY4/6/Xt6qTKhHu/uOLcHn7lXx1zPXFCRWQK
-	 Jp3URQKQyy3a9fdiKY+k0OkRAR7pgL83d8YqpKnQnlKUqv1znqboMEOaY6ogFcuZtgA==
+	t=1796456740;
+	b=prtVHsEum7lrY8uFhwBF9yUzo4kxkkNx/maJ3Atn13JNNrYnYhwHioFSI86beuH8Pu86
+	 AfizfVGpjPBAFqPWbsv9QpiJvr8WZfXFGZxxx8ZYrSZOZ1iJh0tVCJ8I2ZZvYSAY5eeYc
+	 hgvhT/EQWAdxh4up728twlkxX8vUrO0TGIDDNh6EmJIhsScFSB/DPQc4sQqoeg7YEeD6X
+	 A8V0GuSXcwZ8vwxCriHSriShNtrC8B3p8bYHkRoJBEQTwKRfuVH87ThHGbi79qKVDydEp
+	 ++z9CNTFZ+pmJH/CtZ7QheA3Qk3QIE1dhFvQH7qqm3GjZFM90KRqXc7vqWJUF/BkFzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796456726;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796456740;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=uJoRdcAzKr811hf/dPMBJHL1UYcRxKq4WF2hbkjpw/4=;
-	b=5hob5HtevRl+NDIuEiWHwP87BO6h4y1KqYCpLUTbD4KvgiXsyukQV4ZitVLDuLZMToBi
-	 R2tKYAoi1DKdf1CaNFRmXBFLeog7Z2tF/DfagHZGedfcFqgKzlJVf5L538cDQZuUQ0in5
-	 yuScmsIbKU0gvi2X1ArsD/V30Hh2ysBknz6tzfl6GdATh3lIclAC9AUZlhu/jo7RyQI1y
-	 s7gi2TCKAzfkGhcglJ27+6h/qGPUVyp5DAA5IhMgTHwEvoaAG+AJK+KvhV5xIwgc4hTKj
-	 uoqPFoyPmxWenKssO3GoY7khseZSr8KVRaviqJ0nxQe7OVkls8Y0rHKyQdgI4PCOisQ==
+	bh=g6mQUz+L/SYPA4IrBox/OG7D0BSTT0CZwhMinaDdV/M=;
+	b=JzHoyb+FJOz+g2hMdvOSvzv3wRAliIcmVfb4bmyc237M+i4eWSsljLqQO2TCVUyfqyDx
+	 Sq8xHlTD0fRQK9c+96B5bOKh4JVw3gNowqHekujGlzkEOJbjk0R/EJIuZZJqEVW7KYMjG
+	 ek9zqlagNfgzcj/rXPQq0kJHxlJ82q/8BW1rSK/jqpx0VJxv6U4kiC1sz/tXZ3foZAydV
+	 3dhA+zU9qL+wwH4p6kv0crNpl3LeLLE2Bm6v9AVkXSYsRTKkq1X5SP7d935Da0u7B3Gia
+	 nrqNz9QsS4C2SvfUcVaHwinL+TEpwSpJDdC0GZgFx2LoI6YuaRigCA2lqHFybD95qGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kbkkx3M0;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LSlP4nNL;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A1E606A322;
-	Sat,  5 Dec 2026 07:45:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55A1E606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF560606A322;
+	Sat,  5 Dec 2026 07:45:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF560606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kbkkx3M0
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LSlP4nNL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=uJ
-	oRdcAzKr811hf/dPMBJHL1UYcRxKq4WF2hbkjpw/4=; b=kbkkx3M0dEOwl0meXF
-	2Gn6z3SlcCaukXB9ojgTjKheXaWjdYOBlfiEFEZnUw6jJansYG6m+AEiPaHvbTVm
-	8qUfAP0WQiDxf+RWM37+M5nSbZ2Ea8prItj/2Ca7i1wfgc1Iwu5wHn4YA+id2cGE
-	3rmZzCq8KAaBmkfhgU1FYxGHQ=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=g6
+	mQUz+L/SYPA4IrBox/OG7D0BSTT0CZwhMinaDdV/M=; b=LSlP4nNLGvW9JvkJA0
+	XU9Eu6VMUyAf5RYMxYqRPZsXN+DgV8gbfwxhRt5d68q0fJNcy1jW9PevC6EH9GeY
+	YoyyODspsI6fFQU2UQF0K3g5pJ0x/KTVS4PLp4BHXM6trTQpUU/I7FbUvsgzfRkI
+	mntJch/+YSowWjKVD/YZ5C66w=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDnT0n6wBNrs7LfMg--.7662S2;
-	Sat, 05 Dec 2026 15:44:58 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDn93cZwRNrkFITMQ--.48817S2;
+	Sat, 05 Dec 2026 15:45:29 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Justin Tee <justin.tee@broadcom.com>,
-	Paul Ely <paul.ely@broadcom.com>,
-	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K . Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
+To: Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>
+Cc: dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] scsi: lpfc: avoid post-loop iterator use in lpfc_sli_process_unsol_iocb()
-Date: Sat,  5 Dec 2026 15:44:57 +0800
-Message-ID: <20261205074457.84293-1-zihengw03@163.com>
+Subject: [PATCH] dmaengine: pch_dma: check active_list before pdc_first_active() on error
+Date: Sat,  5 Dec 2026 15:45:29 +0800
+Message-ID: <20261205074529.84411-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -64,49 +62,44 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnT0n6wBNrs7LfMg--.7662S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Zryktw4ftw4fWr48AF4ktFb_yoW8Gw13pF
-	Z3G3W7Cwn7AF4SyF4fKr45u39IyayxAFWakFy2ya4a9F4kJFZIyrW3tr93ZF98AF4FqFyr
-	t392gr98W347GrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jMD7-UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hoOXmsTwPqw+QAA3v
+X-CM-TRANSID:_____wDn93cZwRNrkFITMQ--.48817S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7JF15Wr4UKFy3Gw4xGr1ftFb_yoW8Jr45pF
+	9xJ39xCry0qF1ftF4UAa4Uury5Za13JFWjgrWDu3WfZa17Zw4Iv3s8G34YgrW5Gry5ZF1Y
+	va1Ut3s8uFsrCw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jkjjgUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RkWZmsTwRmopgAA3q
 
-In lpfc_sli_process_unsol_iocb(), if list_for_each_entry() does not find
-a matching XRI on pring->iocb_continue_saveq, iocbq points to a type-
-confused container_of() address derived from the list head. When
-saveq->iocb.ulpStatus != IOSTAT_INTERMED_RSP, the code still executes
-list_del_init(&iocbq->clist) and assigns saveq = iocbq, corrupting the
-list head and dereferencing invalid memory.
+pdc_handle_error() calls pdc_first_active(pd_chan), which wraps
+list_first_entry() on pd_chan->active_list, without checking whether
+active_list is empty. If active_list was drained before the error
+tasklet runs, bad_desc points to an invalid descriptor derived from the
+list head and list_del(&bad_desc->desc_node) corrupts the list.
 
-Set iocbq = saveq when !found so the final-response branch unlinks and
-processes saveq itself.
+Return early in pdc_handle_error() if pd_chan->active_list is empty.
 
 Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-Fixes: 9c2face68782 ("[SCSI] lpfc 8.2.4 : Fix Unsolicited Data items")
+Fixes: 0c42bd0e425e ("dmaengine: Driver for Topcliff PCH DMA controller")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/scsi/lpfc/lpfc_sli.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/dma/pch_dma.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/scsi/lpfc/lpfc_sli.c b/drivers/scsi/lpfc/lpfc_sli.c
-index 9173263c8..8bf28619d 100644
---- a/drivers/scsi/lpfc/lpfc_sli.c
-+++ b/drivers/scsi/lpfc/lpfc_sli.c
-@@ -3566,9 +3566,11 @@ lpfc_sli_process_unsol_iocb(struct lpfc_hba *phba, struct lpfc_sli_ring *pring,
- 				break;
- 			}
- 		}
--		if (!found)
-+		if (!found) {
- 			list_add_tail(&saveq->clist,
- 				      &pring->iocb_continue_saveq);
-+			iocbq = saveq;
-+		}
+diff --git a/drivers/dma/pch_dma.c b/drivers/dma/pch_dma.c
+index 88baf7ffe..3c897797c 100644
+--- a/drivers/dma/pch_dma.c
++++ b/drivers/dma/pch_dma.c
+@@ -369,6 +369,9 @@ static void pdc_handle_error(struct pch_dma_chan *pd_chan)
+ {
+ 	struct pch_dma_desc *bad_desc;
  
- 		if (saveq->iocb.ulpStatus != IOSTAT_INTERMED_RSP) {
- 			list_del_init(&iocbq->clist);
++	if (list_empty(&pd_chan->active_list))
++		return;
++
+ 	bad_desc = pdc_first_active(pd_chan);
+ 	list_del(&bad_desc->desc_node);
+ 
 
 base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
