@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442148;
-	b=cstER17pb5pe214m2nYpTEZYybESrf++8UyycpTIX/axn/P9XeZtfAxV9cmEFKi2c12W
-	 le55eeA5IPqA8rLKIsIuLwhwHA8YbjUMuSCOtP/fODCdESgxdcUALhVKKxomQvf/i/W8k
-	 DmFOjrrH6z3lj3U6ZA7KBO56KeI6Icg49r+ENBSRdWCBxJIf6L6KAdNr1A2gp6yVBYE8y
-	 +jqkpQG6IhvdtCoM9K+lj4Eb9zpi3hYSWJ3My++PoFtGOIOkw4HuJY6//0z93ZSEM7RFB
-	 EPj0caPgkOWNjPQ+5p0W/IvXVRAXeCz6iTeMv86zvAe2jXNzDIGD68nwcYSzm01rk6A==
+	t=1796442151;
+	b=rUNyObKH/Ucncju5evNRRcxSRydc9QbBSQCFJvmJIYaleClIRq8FR/XLl1J7++7bDa90
+	 De/NgC1H7Fatx7wghiWO9gk3kKglVb+5Gm57RVB3pJ2w3ZLcauBiPYPqQJ6wOyeC0fg/A
+	 QEmYaElN9IsYs7PvgbJA45QTUlOqNjNzKdGY+g02Zh5T3UuPfg+eC26t5C1jgsQivP0bG
+	 hw0J8ziMLDIlln76M4TUc+HWbHyX+L2OAG6Xwubb5rjqRa7eh0BpIAQyhjQW6rHeWF5dR
+	 Nw/0mUHSjNr21WYNQcAVWeVtqJ7BdLK1yWA2YxxAaaD6Xd/s9OUw/B37DPnUEEtsYUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442148;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796442151;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=/lmzOmWjWAZ0PvRTEBIU4gy/0JnSrxROhU4BdiZmTCo=;
-	b=oyt3VXhgLVAiM4pHbfXQqkAsbIUCwvsyiiIfC5LMjImtMIotaUoZe9bncjgxFHoblXgx
-	 0thiYNT+shSpn6o/TNRX5+tV0hZKAt1OabCsAwRhSuK2vIMRgCJymdc3lSp3APX1iJ+B4
-	 /fyLPsLY+7xkhVhOil9yPE8KK58PZ+sa8EKVny/CfT5muYUM+cMEUYGlqE0YffnAliB9Z
-	 FMSbzIk8AM8IJFla95jFLFcF0zbPH3k4t4r7lCV6KhdWhF9fRuwsCml1cIvTO+Hd/UD9L
-	 9H7+IJJLz7hiWImK6b6yEmCs/NaJWsBBIfro0odWaWIjplLhhHSpsv02SkrDWJUcDMg==
+	bh=Majshw+4FBK2K91NabZlXWYMV+elZ+Mj1G248awohxQ=;
+	b=QzT7tmbF/xXkSYrqYr+3yGfLND8C0/avQTBgby6H8wK0kHE10XPxOKr936PCjOHxbh9z
+	 0x2xnGGSoZyaOBRvvoBgouzmH2NTo2keGcI/U6G/HXLOJFiz1O8exZofSrIbMULQXaXdE
+	 Abcf0ykmhBLKuSMzV1Qv7h8knvaB8nR/Kyp90utqjP7t+bF4OeB11C9KVreaRD+JpSKP4
+	 N/GeYcZgUkh4s+7wtgGwOy5PH9sflv4oqJLb0HgJhkddcSaWL2iBgvtd7Gve+hfKpDtgb
+	 hv2Mui0EpeAydpIEinFyvjoYS9m4MIuZ3jamt+qYMKQjlTYdiRMsdz31AHtSngtV8Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YmqB6Mru;
-	arc=none smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="VX450/g0";
+	arc=none smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DD23606A322
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 03:42:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DD23606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9234606A322
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 03:42:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9234606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YmqB6Mru
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4fb5d96b3so23992527b3.1
-        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 19:42:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VX450/g0
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4f4095a7aso13631537b3.0
+        for <stable@vger.kernel.org>; Fri, 04 Dec 2026 19:42:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796442147; x=1797046947; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796442150; x=1797046950; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/lmzOmWjWAZ0PvRTEBIU4gy/0JnSrxROhU4BdiZmTCo=;
-        b=YmqB6MruqsxE0ST+P1cTl/TK4gMDPJFBzFxdUMXM/WjF59QDNzVoA7fgew75bUoqkA
-         exsNGXO+dqXo5yLuSwYUHdBA6619p9Xi91P+0DMhH07/3dfm8Zp2jQqEnPcG2/8ByE4z
-         sVY5AZD8v0f7a3VImZNljLOxoWo8pvXfZ4NlwyT4FeUp4yrqSu/CEf/wiGLaC6xlOx1+
-         j5vY2j7Dbwr6xwe//9it4uf8rgv6WoVDn4yj6h+uBZf3gtcXH3HyadH4vwMj0MhsmC4V
-         /VhDlJ9Yy+krQOJBozNkbzNYa5iKsnL/myq2RJwhTuNpJbOTmkxql+nbviUsmV62nrbt
-         YGBw==
+        bh=Majshw+4FBK2K91NabZlXWYMV+elZ+Mj1G248awohxQ=;
+        b=VX450/g0s8n6rogY0Of8NFbdi1zV093leIzuNB2qwF3x8YZbj7dxT+URSXRD1S2P2i
+         DbLcNpIFWnHHSTIC9Ina0C/UHNzv8fs7EnFB7in7PZdNogMbxmFwpiqBW6hUel0F6nJd
+         DX8sRVho2iVpo3ZxvX8YlqG4kL4q1Fn+O6i6hmZY21Soz2PslVpxvH/cyHN6MS21mIft
+         db4jZn+/z3L8Uf24J1rw+ZkDP8VY0Vl8Pa4PKUTlZSYGgQnEnnKwYqWo6sJgX8/kqTY6
+         cMYNROFz/Wb6CSTgn6aqw2jXCeI2m7Oqu8LjEnAxYiXteXDUrHdeY0t4Zy/6pwPgrKgR
+         50dQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796442147; x=1797046947;
+        d=1e100.net; s=20260707; t=1796442150; x=1797046950;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/lmzOmWjWAZ0PvRTEBIU4gy/0JnSrxROhU4BdiZmTCo=;
-        b=0PCNLW1wc+/uR93EAo3x7QHDsmg+sMZzi5PExycCJGJpL8tHA7HLrFCqZAIXjew/lY
-         Xu8qjKTF+f/BH85R7qCAYKGwnkdYtNyF/4hnd8ggcUHPMHQ6qZ1LLDFVeFOT7qLvoD6i
-         MSqFebwA2Q4DvuFZZXI6+s/Ru9DJqHiSLnKpyZOzI1u/LmP5Iwopn/TKW1wJ6RrFY+to
-         Yb60gvayE+y5bRrOjpU04ucLu+TBMxhfuT+chB6pOp4ZabGhdeB0BgRs6wcKh1FjZyVA
-         vi3lk84iORh8Oz37ZelCCjiVb/WdizghALCPO03kZsSVNcYGWgqgLgE7yPqiWfLTC2TH
-         2jiQ==
-X-Forwarded-Encrypted: i=1; AL+hErEwyHfByUSOtR+3MltF3emQ+grkBP6A4TrlOjxTZN6rW5L1+1hjjtWK8PLSHnMB1kTK/CroIf4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHkQrgTL7UBpdfdkbMKsw1RMshpPXgzsgAOQOoUKRNRhwZik2Rk
-	OEpDMKsw2S2Uuqj+m7yY92aaKodT/FZXoOtQCH8SSDLH6v1yUuYOWWV2
-X-Gm-Gg: AZFdTZfbS7LEbIC1iACfKgZTImR6a8uuXMwSJ/eCxebd0buIORNsMvmyqCr+QIg63/L
-	P3q2I/zkwwDyi0INASedNru+liO7mOn36UcibUqoAmOvpiugB1rdue2hhKPAOIy+9jcWqRQmW7n
-	45NM0ifWTn9qc3WfY10ZqXLD/FBBQ1pVbk04p+xcUuJWe38XG8OlOLRkzj2Cp/VgoedicDSJCos
-	RzoO8hCRuo8Ole2y0R54DKSA5762EZSyAWlvWqMoO/A6vmc7kmbyXW48B4mOcrfGe2qGrm4arDx
-	s5Lq9GUVJDnK1QKBGPqOG+rmAvd5vLr4A2cXLGBBgGpcSI0SC7b0EaQJP44Xw/cOMsaKaUCiJzq
-	fpSV2KF7fFgPJNxMmb3bgy+zGi8+ezNm+vZ0EKrUb8nk6MCl8n3MAgEgbyMZXpLy89+/fzyKhMV
-	6qpHxxN6mGlM/GrdMx/yTrCHhXzVpyKtNs5QRe2QusbXZPTDXVldZzmcWvKpEGbilXW3FelVU4a
-	fEg8anDVmO9XY5xrRDLP3nHLGhp9dpYOFJsS/xyDjwPfrt7rClp9LYJmr8YNgY+rKgow/1cc0W+
-	5V1mGRlSTsfFvPjuSAomKX8RO8+FsnSrGZJBb1xcbwXMKr0hbrXdFNpv0XRS2txmCOpMzT6ArEP
-	TW4mSdQ2kI1wqb644tRNhTw2ks6OM2LgHF8ePIjeV9HV6ooQGOqr9F3vZqGcw84DoEVLE78YVXC
-	X+iM8uCo7FNExYo2O7gPJeVDT0MgZIGEn4d6pFMe2/
-X-Received: by 2002:a05:690c:660b:b0:8b4:deb1:4b0b with SMTP id 00721157ae682-8b5f635077dmr35019207b3.30.1796442147246;
-        Fri, 04 Dec 2026 19:42:27 -0800 (PST)
+        bh=Majshw+4FBK2K91NabZlXWYMV+elZ+Mj1G248awohxQ=;
+        b=tMHZ/aJ8pUFIWWclTUgi/yb6DQX6INEo7nIF8WS145nDSBUmUG9hlR0nJCkPcsSf9X
+         mxoT5TnabTUvfWSskhFLRyBjrhdXfcVOHm3dOQVHL43yUt6Zo1jtVWmBVyo4dVq2/Fh9
+         Eu4zV8uDZQnhIkI8j0QIct4UyE+sB/lC52cqaEZUV2qIVljXFIAc1MVI8RQF36SmEq9C
+         I122yXrZf4P5RMdupuSzCADI3/f8xKXKF0j65pigE2rMlN+yNOZCFgDq2ClKEVvMF/6G
+         nk+q7OHoOkxDPDcZpByLOSEDRPb1ihH386HMgaLiAwh8RcWojD0QvMo0QRZqvBMYnpM3
+         o9Hw==
+X-Forwarded-Encrypted: i=1; AL+hErHPfy5gTiqLqPWLIWYxB7FbbF94PYuzJV1NBL6F6oQz9lZiPUxcfUqLKZGy6zzzP13wtzgUYkI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1pwvvkDnFRm/d0YzqgKZxIGxVll82MFHaJI93XOv9n0BWsrJ4
+	KdzgDB+ciexnW/gZzDAGo8LVe/Q6aZ9WlmBeojL7egckZQN51AZV1uBD
+X-Gm-Gg: AZFdTZdtu+/jYQZ+S8WgoWsDid+M0cNBq/pUIrx8NmZz9BOfbCWiPBH3RDSZr4twdsi
+	0Fx0v8CiBP5/VcKJ4on66Lvto+qr7rv2UGB2V80syFyl0XJa63eqTcWAeHgxKUarQYHTI68/wyK
+	IcMq4LdAmDt7oOHxu3mJsNcVS8RtVgC8Qv09Odp2A+OOS2/CwB8BAyZLD/SbWnfyBLhZrJ55KP3
+	w1OZklIZTB1BGzI+52esRWA9yKq5qE2njuoMIQQLCsgWKKDLJdZ141UorUZ/KH33e4nEJHPuxCK
+	gAP7ncmyx7Dg8m3fjmIAHq857iTwAmwL4W61cG7+S5DICJPZBAIFDcv6DYjsAiVgmfgt3bsYADA
+	+qixr1HommBv8aHxTe2UNZF6SiE/c6gbXATkLpDWRaipaghIkku8lZoNaMfKCiICztSFxajJQrK
+	dx9sVkNvQQQv5wT5r/tA1iX3fVOW2BaXEhEmfXs5NeEfLhvpXMeMjgII7wecC3atnc5EGIRgnTJ
+	+ol0JLgyRf8jgR5XCorovgaOb2h5Hi7w+UpiPGDVEkx9J2dStaWOLFUxS1njFLHufovj09eVgqL
+	rfFiBfdX5r2pBKFn3FR0SKh+qKG4dQg5a2J3LQgrZLlMTaDH0WBl+T1QkzX480d+fWQGw8UZcw7
+	Z3/Cm4y8yzMcMugRRg/bIu2V+Oke5BE5wu4bwWssepAuKCswWPBvE5WFLay2QpjCvjtK9Zh9XIy
+	6qNlNRO0PUGuCueozYMjNkcnTPI/Y9NUQ6BsQZqBM=
+X-Received: by 2002:a05:690c:3512:b0:8b3:549:b07f with SMTP id 00721157ae682-8b660661318mr25153147b3.18.1796442150020;
+        Fri, 04 Dec 2026 19:42:30 -0800 (PST)
 Received: from localhost (107-220-129-194.lightspeed.chrlnc.sbcglobal.net. [107.220.129.194])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6604050d7sm18059607b3.5.2026.12.04.19.42.24
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660866904sm18668787b3.15.2026.12.04.19.42.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 19:42:25 -0800 (PST)
+        Fri, 04 Dec 2026 19:42:28 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Date: Fri, 04 Dec 2026 22:42:15 -0500
-Subject: [PATCH 4/5] parisc: Don't enable interrupts in ipi_interrupt()
+Date: Fri, 04 Dec 2026 22:42:16 -0500
+Subject: [PATCH 5/5] parisc: Don't sleep with pdc_lock held when taking
+ down a CPU
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,7 +97,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-parisc-lockdep-fixes-v1-4-6b0cdd3ead82@gmail.com>
+Message-Id: <20261204-parisc-lockdep-fixes-v1-5-6b0cdd3ead82@gmail.com>
 References: <20261204-parisc-lockdep-fixes-v1-0-6b0cdd3ead82@gmail.com>
 In-Reply-To: <20261204-parisc-lockdep-fixes-v1-0-6b0cdd3ead82@gmail.com>
 To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
@@ -104,66 +105,84 @@ To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
 Cc: linux-parisc@vger.kernel.org, John David Anglin <dave.anglin@bell.net>, 
  stable@vger.kernel.org, Matt Turner <mattst88@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1683; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=0cTdmD+CYElRnAlpy0KcH72ObEzsuZdK7ptX2JEcvw8=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLKFO4Rd/5m6dqwMPF/bkLY35Wp7Vv+BqU18sfu3iwRO3
- uSltmRGx0cWBjEuhpliiixx6xVZZrXtWOpzWvoXzBxWJpAh0iINDEDAwsCXm5hXaqRjpGeqbahn
- CGToGMVD5PQYNDKLi0tTi3TTCooc8vJLEksy8/OK9fILUvMK0gv00jLTSjIy8ouKU4FG6OWllpi
- 6OroZGRqYWDpamDlZOJqaODs7GTq5OTo6uzoZWZqbGDhbOpq4WpozcHEKwFzj0Mjwz84sOoOX8e
- nmx45bZXPqFkt8mP71SmV28YQVBmemLQkQzmBkOBTTqHap7PfTW29WrOk70LLvm6Uj30TZ3hO96
- 9ednO0TxwAA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2495; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=e4uxixiKWZi9El0YdTkDUVjHCqjDTeNjgav3XlK27wM=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLKFO0Qas+dtPRs352btnFt6nzTXKZlnHv8UvXfz1Gf/1
+ m+Ie3y8uuMjC4MYF8NMMUWWuPWKLLPadiz1OS39C2YOKxPIEGmRBgYgYGHgy03MKzXSMdIz1TbU
+ MwQydIziIXJ6DBqZxcWlqUW6aQVFDnn5JYklmfl5xXr5Bal5BekFemmZaSUZGflFxalAI/TyUkt
+ MXR3djAwNTCwdLcycLBxNTZydnQyd3BwdnV2djCzNTQycLR1NXC3NGbg4BWCucdZjZJj/3Ujs5f
+ YZfJcSqmx85kr1eP1ffY4tPfNNL4/3PlGlN5MZ/vC0Zcw03bbQ884rjexj1zzicnSusdw/L/yuS
+ eevxq+tbfwA
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-ipi_interrupt() briefly enables interrupts between IPI operations to
-"let in any pending interrupts". That dates from commit 7085689ed135
-("[PARISC] Allow nested interrupts"), before commit e58aa3d2d0cc
-("genirq: Run irq handlers with interrupts disabled") made every
-handler run with interrupts disabled.
+The firmware may need up to 8 seconds to move a CPU into the
+rendezvous state, and no other PDC calls may be made meanwhile. So
+__cpu_die() takes pdc_lock and arch_cpuhp_cleanup_dead_cpu() releases
+it after waiting with schedule_timeout(). pdc_lock is a spinlock, so
+this sleeps in atomic context, and when the task migrates while asleep
+the lock is released on a different CPU than the one whose preempt
+count it raised:
 
-Enabling interrupts in hardirq context lets other interrupts nest on
-the IRQ stack, and lockdep rejects it:
-
-  DEBUG_LOCKS_WARN_ON(lockdep_hardirq_context())
-  WARNING: kernel/locking/lockdep.c:4448 at lockdep_hardirqs_on_prepare+0x378/0x490, CPU#0: systemd-sysctl/993
+  BUG: scheduling while atomic: cr16-hp.sh/1660/0x00000002
+  ...
+  Preemption disabled at:
+  pdc_cpu_rendezvous_lock+0x38/0x4c
   ...
   Backtrace:
-   trace_hardirqs_on+0x108/0x2dc
-   ipi_interrupt+0x268/0x448
-   __handle_irq_event_percpu+0x10c/0x95c
-   handle_irq_event_percpu+0x34/0xc8
-   handle_percpu_irq+0x10c/0x154
-   generic_handle_irq+0x64/0xb0
-   execute_on_irq_stack+0x88/0x100
-   do_cpu_irq_mask+0x408/0x5c8
-   intr_return+0x0/0xc
+   ...
+   schedule_timeout+0xd8/0x240
+   arch_cpuhp_cleanup_dead_cpu+0xc0/0xf4
+   takedown_cpu+0x2a4/0x3f0
+   cpuhp_invoke_callback+0x208/0x3d8
+   __cpuhp_invoke_callback_range+0xbc/0x19c
+   _cpu_down.constprop.0+0x368/0x5dc
+   cpu_device_down+0x90/0xe8
+   cpu_subsys_offline+0x30/0x44
+   device_offline+0x1a8/0x334
+   online_store+0xb4/0x274
+   ...
 
-Handle all pending IPIs with interrupts disabled.
+  DEBUG_LOCKS_WARN_ON(pc - uval > pc)
+  WARNING: kernel/sched/core.c:6092 at preempt_count_sub+0xd0/0x15c, CPU#0: cr16-hp.sh/1660
+  ...
+  Backtrace:
+   _raw_spin_unlock+0x94/0xec
+   pdc_cpu_rendezvous_unlock+0x38/0x4c
+   arch_cpuhp_cleanup_dead_cpu+0xe0/0xf4
+   takedown_cpu+0x2a4/0x3f0
+   ...
 
-Fixes: 7085689ed135 ("[PARISC] Allow nested interrupts")
-Cc: stable@vger.kernel.org
+The second warning turns lockdep off. On a C8000 that ran CPU hotplug
+in a loop, the machine later hung in smp_call_function_many_cond().
+
+Busy-wait with mdelay() instead. It keeps one CPU busy for the 8
+seconds (2 on 32-bit) given to the firmware, but any other CPU
+wanting PDC already has to spin on pdc_lock for that long.
+
+Fixes: 88b3aac6228b ("parisc: Implement __cpu_die() and __cpu_disable() for CPU hotplugging")
+Cc: stable@vger.kernel.org # v5.18+
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- arch/parisc/kernel/smp.c | 6 ------
- 1 file changed, 6 deletions(-)
+ arch/parisc/kernel/smp.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/arch/parisc/kernel/smp.c b/arch/parisc/kernel/smp.c
-index 36be17e32948..a7c67032389b 100644
+index a7c67032389b..2fbe4b96e96a 100644
 --- a/arch/parisc/kernel/smp.c
 +++ b/arch/parisc/kernel/smp.c
-@@ -181,12 +181,6 @@ ipi_interrupt(int irq, void *dev_id)
- 					this_cpu, which);
- 				return IRQ_NONE;
- 			} /* Switch */
--
--			/* before doing more, let in any pending interrupts */
--			if (ops) {
--				local_irq_enable();
--				local_irq_disable();
--			}
- 		} /* while (ops) */
- 	}
- 	return IRQ_HANDLED;
+@@ -493,9 +493,8 @@ void arch_cpuhp_cleanup_dead_cpu(unsigned int cpu)
+ {
+ 	pr_info("CPU%u: is shutting down\n", cpu);
+ 
+-	/* set task's state to interruptible sleep */
+-	set_current_state(TASK_INTERRUPTIBLE);
+-	schedule_timeout((IS_ENABLED(CONFIG_64BIT) ? 8:2) * HZ);
++	/* pdc_lock is held, so wait for the rendezvous without sleeping */
++	mdelay((IS_ENABLED(CONFIG_64BIT) ? 8 : 2) * MSEC_PER_SEC);
+ 
+ 	pdc_cpu_rendezvous_unlock();
+ }
 
 -- 
 2.56.1
