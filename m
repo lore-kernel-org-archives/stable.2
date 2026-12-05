@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.2.82.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796512809;
-	b=Z0VCtwpPqMXijqGOumrbX1JaE+tu+Xk1yAYO2F24LCD5bNy+fetM5yrNxx16NVBQ1O8j
-	 XJ6lJlMZCOM7Q7Q8DKt2crEyzSuAQzx2dyuaz0QHtzc1XNXkdeXpGuuINmy1qa5RRNx2U
-	 VZRPemEzSge2JIUiV+oEmg7OvcpCit2rbb9y23uQZiOXGKRWDObk4ybSxBEciW4mcRGDA
-	 koBGQ1zE+uZ3Rj0nkpR0k5Nbep7anP6N6sE7ttQE9GsT1NiLHsQwgN1G9W1h0jZGbB7vk
-	 uLbj21VrvQySCyHsH5D/I2pJsK1pPQNziOp3uPin7THzOCXVlnh4GRXGB2DNM+O/1Sg==
+	t=1796512906;
+	b=lnTQoA6c15Bm0XYwwd/n7TIQ93CGavLS/d6xX6aq/9c0cMPFv3507U9yzp031DRN7hWh
+	 nCMGCxZyggL1SipScCdC2HWtFN4QdI7hd4trzTowL7DPjjC/T7Z3Du/4nY9+1+0PziMC5
+	 ySpiFd/a3eVva9yGAjynKZlp+9vj8F4MzCMZKSXZKbvQ+C5Cfn/gSJd+CgTaBN/Y97f5c
+	 8EDYdt4VpXbmAaeVgS0DReL7kfiOW/skTaX6FBYvilzkLc+vp7SV/uH2NMBgINZQfqngN
+	 ahKmjUSb560IFiUD5wua8sLNERFZE7F6mkvfD/h2+Zx5k58aCHlUOIfkhQLCDuBUzcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796512809;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 References;
-	bh=O33SX3F2Cw4jO2di7stWx8hw+Jpdrwr2XhWlqzrCufE=;
-	b=2K6O0P87sKftwYMjYg0NoZvD3E3B48tBqLgImjK65YHFuyFmVJpzqdMzUKjAsJ+8A1P7
-	 kNRwCCAaM50WDszzabLE2gLqO6OTR1e1QfmVqiJMsTNa9THnW1HcNMaNlQmYY7NCJr7oa
-	 jJFV1emec+mwDphRL72/hxm6Z2jnkxgW1Jtq0KWvhpTbGOEBZPvaKBcNcu20AWeFGvMNK
-	 T0okOq1L0u3fSsivsiuZSfjkjKuq26ujhK8yzphBHNkMpFwsWAvRxzR7mg+IR/8q7aUNS
-	 +Xk9X8wzzo1ovdGyujcV5t9FHf+KVL9VaVgztnw1qeKEc7Z0Sg+vIuB7yfTQ1NNJ2Iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796512906;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cj4O8t4Efd1Jyu1yXEauFalIQUwCac+uDLZ4aIxkRfI=;
+	b=D/pK2/GQWt5uqo/PYnJGT95d+4vVcrSn/pZl28AwnmMkf8u9zZE7Ia6mnhKdidR5PXur
+	 DRHq/s7LD0k1iZfKlUlkADzs5d5SKYcb+pJb/IzR8oyO/KLo5bpWYOqwkbYP529Zlu3x8
+	 GKmXBCr5+Dl2UHAfloieVfW7IDYxAmEBkM6vjFfVoePvTMs7YhH5ofY7ferH/yBtv+oTN
+	 ASDUVSDbevNmv9SbHzDXAHZsB6ecYs7tBr0ElFBLzSqGQY4kZrdB7ApjT+4ZTncBRzk3R
+	 anuNBu+Y0VxUApF5IzAh0ij2/P+iNxFKghTujN9EaT4R/XGFD41rmg3PA2rMR95AF2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.pl;
-	spf=pass smtp.mailfrom=yahoo.pl;
-	dkim=pass header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=jsQOvMkJ;
-	arc=none smtp.remote-ip=34.2.82.16
-Received: from sonic.asd.mail.yahoo.com (sonic-euwe1-0017.asd.mail.yahoo.com [34.2.82.16])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTvIuTrn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB5D606A31F
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 23:20:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AB5D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49747606A31F;
+	Sat,  5 Dec 2026 23:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=jsQOvMkJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.pl; s=s2048; t=1796512806; bh=O33SX3F2Cw4jO2di7stWx8hw+Jpdrwr2XhWlqzrCufE=; h=From:Date:Subject:Content-Type:To:Cc:References:From:Subject:Reply-To:Content-Type; b=jsQOvMkJfM4kdfzP2wq1fC8ttye7fzmV7wCxJiwKiwYoVQoZHGCDZEJSJK6uauvorAZYjEtYEZhMxyVI+Jqu5+whYNbYtQBJbVuS9V3tn9rs62f9EbsAu7YUytEjcxILXidlU9Ncdm2x8f0E/WqoJbKLASfaOSSfT+8Y+q+0yjn0PfM7EOSx72MrFmu65bWFrNV3b7BcrzMtf4YiFT3jtmEfwRawrVSFkKSbLl52Dz9ChfonFilApLh2wBGF5n44RLW/9qlcfjNJOAuwKcEbvRA/QuCM91CjAoPLw0gJSU/8tTCI3B2lRH6pRDKPuXrT4XyzYZGqMFcB6zDdAs65ww==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796512806; bh=s3z5gGC/+zZmuI6DzMr0S0NYZsdpyHux60+JkhECtYK=; h=X-Sonic-MF:From:Date:Subject:To:From:Subject; b=f+vesob7fqNEeytydyODHcu4KSw/Apm5+KM89pp2UFDCTiseLRrAFSkWoqDtGRfJ9i4WHTHQ9+h7kgCkxrQunaCvNwa6/LtQad7PSOkf6aKP+MxymgnIQa/bRcIA++2m7kqfKELSP/xYQa1lXa6BBnwk7fDBv5MDYIrUVUohYeRYlgPDm2/oTTUxZPipX+0cLCoZ2/8KPUT1uQ+4wHpUggeZvydqa2WLpc52nBwuJ8CPTGb2xbzvxjalMHyFmCOuB5i6nM5Ou0L/QAUCUeOHMYgoTZ81unHd5EGWbqfjzwes3FEL87eXlOt8qq4mvQTnf7O/GZK3mwKVEiMolMJVQw==
-X-YMail-OSG: HB9V.NcVM1l3NZHvtJpUzBofxt8.LHfWLmqKlR3.zNAfnR0U5OTV4TaeW6zHO0T
- Y1cQFiPmfOVYdXUsc_Md3MVIoCv8Phf5_CQuEEpeSpisDBzM3VzIImlcAL.y.tgAU2ZmmUz6Lr4U
- mI9gqAZnz_RQFghDcD7yluyGZ1GvQt8.ug8_OKRGQdTNaEBj3Csnw1b2J5ULsYY9WJV8Sj7V8Q3c
- 1BjcUzW.xgOeC3Uq3NOCkeZjf8jN_iwKA7y2o0Wia1srx8kMFVNL7g4J4Dcq8sqVBGoNaw.dSvIv
- NKHqwKCjBxd5whDD8RH6n5jQR6YnguI6Cx3ktw2mRytXQvJWl76OTDC2hs4P_nvOXXUCRPuRtpis
- LC8UcbtOyBnQgaZbscWBRNpx7hCxF23pCGRgIqriMuQdlaXRCEqsp58wyHeqRNNlpNLgj7PdfESe
- 2_DqDROgR_dPA_797y6_AWIz7By58gcF9tdz53Eh1V_feTR2p9rBPTLPXxnKxmAo3wXMLdxGm_SV
- O.OoQmTC5pDY30eqE65E_KgBWv4AfltkrTwn9o1UAzgsLnHPIMc1tEAOgsJGwaLicYOYpJhgtNpE
- 9FbGC7IyFSdkisTd0qfx9tvbxr0yM1VUE3s4eZDYZyfN1bwUsd4z7d_8JzXymSQUExpgIpTSB.1a
- VHut8w285_qCa63fjMSgHeQCvXGMFuoFyIdOr9lMY6So5x1ENA2qrlVhfxHY5Zir9XElTO0FT6KP
- F3aC3X9O_cM.SIyCW2sabRjHlALoVA6nzT.BoXyvsG7LEbAyR6EmOHQCI6b87tWH5Lt9bHk6IsSD
- tr4Baauf2EUJaEz8j5Y24F5LqHow.reBqE9lEGWxkRh1ITBio2kvq9uxn_Afvdmdc6UCyAxoJBNX
- 2tbi17__3XVlifVGCTzUclVg3OdDjH2KX63XW.WuL2bbSoE3bWMgb5biJvhB3FdvEjy.L3jc04il
- 9Jp_UAigQkFO0nMTAlgumv4FahNG9_1m90G9K08AWKKRUTdmBT5gY_xQFa9Kq_hzoU6B.Mn0azzY
- tsBJlRxCkeRhWW15KpYGYbGGy9AJimZV53mY62x11wnT5Fz4aVkGSLuOGZzDF_JA0xVp4vS3E2_8
- aro1PsVjEnpKaWSStTrI2cYqKh71PbOtoHs1PDgH7ILAknbqDScZh7wwSREsG09CoXaEerMhTELq
- jLZqYsjp1DPZiLbyiFPMsk9lIknvbVygH2Mv2k.YeK_kdUEbOpbKGvmWnDU2t27FA5XMlS2yTW8x
- SqCw5T0eUJXo9pCAsYEyCDE44Y1Vtv.43PcxxrZU2rFiGCIBNHZoqEM5GuO6xI3KcNYRFJogPCF9
- z9y6S1aE9dqeq6_ApKQ0P6vqKO8of74.Pdd4TzmURw27dG.sreXnTCNe9rP6JA742p_F.WRRF5pO
- OF8FtNK3My8e..HEZ48Vq7lAqoIgsUdFsbEeslmW8e_.EBPcXqfW2mL8_OaZgjnm3MOyBokuvfVl
- QksqkhK1NpFYhmq9xs2JhPRFW7owDXw9yCIMJweqHuYNn7tpUPZcevRXjcDOnRW9gjxxhfMoXZYV
- HPC1uCyBquCfrYC8ek3NhRz1.JeP7GKKTT31uz0RoNZUuN0lyNarfynoiAvDQq2wQp.j0nAfJf88
- fVo6y43CaGu9vzstmUYMlsqRMGWdYtXXsCYN2IhQfXehYksDVzUeGWl2NqAdYYEvg6EzbgT.5oKK
- AOa7jasmtZEkSaxnWVjHKY2nQvx.E7BjigKDWoF65E_J_v3XfdhQjt4_5ylwZPOFkeaQqwCMW_c8
- irWek5Umdl41c3wFVBmU1Dusz_sug1lD8A4L.erucB86ee_RNa5gPs1djUfKQUtYRX8ottCWOrRY
- gEUTUg02h_4yRFTewoIwCmVA8MXlT.0y93Z5monZ0B1LPCAuvjVOeW1LzZ1Su1Vf.q.TJRcZ.Qq7
- jCZOXy4ednoKdXcWTlzH6lF8KBQtbi9LhnKgM48XCZ5Opj7bfLAucMNp01rze8ICW_JvNyXLjGUg
- wvXFAA88FnU1vLlAPYfROWewgjk8FRbNIsUiF1OKZYKr8
-X-Sonic-MF: <tomasz.unger@yahoo.pl>
-X-Sonic-ID: ef8e87f2-ac47-4c55-a6a9-50134ea62d8e
-Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe1-prod-sonicconsumer-svc-101 with HTTP; Sat, 5 Dec 2026 23:20:06 +0000
-Received: from dip93.lsn.ir2.yahoo.com ([87.248.99.102])
-          by hello (SMTP) with SMTP ID 6a4be35f22516e81450d62fc8b985929;
-          Sat, 05 Dec 2026 23:20:05 +0000 (UTC)
-From: Tomasz Unger <tomasz.unger@yahoo.pl>
-Date: Sun, 06 Dec 2026 00:20:04 +0100
-Subject: [PATCH] greybus: gb-beagleplay: Validate received frame lengths
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTvIuTrn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D25F71F0092B;
+	Sat,  5 Dec 2026 23:21:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796512906;
+	bh=cj4O8t4Efd1Jyu1yXEauFalIQUwCac+uDLZ4aIxkRfI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=kTvIuTrno+qleV/HLTeB2sfHP3+QkoPHMbVvfEjcwCmMn42/H9KETyPyjW6uVe2jq
+	 jDZoHHQtmD70A9YQfOLW1GPden38YfP2YrCbHbTlBmAReZDSAHTEAbR0rzppWZUu+M
+	 VY6PYMAl0rOHYw1XG6+SOVbha0WrZ/O+lGhaZK5lilh3uBG2BkpbvpVBR36cjghvEI
+	 e3AN1Detvzd6solDv/99H/rmW1XkdfqNHxRiDWaX0hSceUxyglrGfA4xnuFOh5r6Ye
+	 9J5HpzXnlpjBZ1p/lltEugAnVARWNMv3ZYxtLvNN6bmdH83hHAydLTmqWlweE5howg
+	 qeYT15HK6QGDw==
+Date: Sat, 5 Dec 2026 17:21:44 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Anthony Pighin <anthony.pighin@nokia.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+	x86@kernel.org, linux-kernel@vger.kernel.org,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
+	David Laight <david.laight.linux@gmail.com>, stable@vger.kernel.org,
+	Lukas Wunner <lukas@wunner.de>,
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
+Subject: Re: [PATCH v3 1/2] x86/PCI: Work around AMD erratum #1146 on Family
+ 17h root ports
+Message-ID: <20261205232144.GA1152559@bhelgaas>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,121 +61,112 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-gb-beagleplay-rx-frame-len-v1-1-141a2ef60955@yahoo.pl>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ7CIBAF0Ks0s3YSICmpXsW4APqLYxAbUFPT9
- O5FXb7NW6miCCqdupUK3lLlkRv0oaNwdTmCZWwmo4zVRlmOnj1cTJiT+3BZeCruDk7I3A9GDcH
- C9fpILZgLJll++fnyd335G8LzO9K27b6509p+AAAA
-X-Change-ID: 20261206-gb-beagleplay-rx-frame-len-58208c6ea519
-To: Ayush Singh <ayushdevel1325@gmail.com>, Johan Hovold <johan@kernel.org>, 
- Alex Elder <elder@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Ayush Singh <ayush@beagleboard.org>, greybus-dev@lists.linaro.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Tomasz Unger <tomasz.unger@yahoo.pl>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796512804; l=4028;
- i=tomasz.unger@yahoo.pl; s=20260311; h=from:subject:message-id;
- bh=qSCzKZayQkomw1Eu67N8KN7zTxdBJ+q8pJDAI0o2z0U=;
- b=SjwhmyVeMxtdJxJ8ARpMem8q++59nZKg/NuQJq9PqOOIGbLNQ56tNq+9Jx0hCYdX7wAc7l+jR
- 1YsoXj7l5BUAx/SbLcGVnFmZy+gzurK4VGu9bF5UTFV4FAU9Y/ds/nH
-X-Developer-Key: i=tomasz.unger@yahoo.pl; a=ed25519;
- pk=EPPsO91uz/0J2cTQ6ol+dgxYaieEc9dKSXWUb51n46c=
-References: <20261206-gb-beagleplay-rx-frame-len-v1-1-141a2ef60955.ref@yahoo.pl>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203145647.707695-2-anthony.pighin@nokia.com>
 
-hdlc_rx_greybus_frame() passes the size field of the received Greybus
-header to greybus_data_rcvd() without comparing it with the number of
-bytes actually received. A frame that carries only a header but claims
-a larger message makes the Greybus core copy up to 1024 bytes out of
-the 259 byte receive buffer:
+[+cc Lukas, Sathya]
 
-  BUG: KASAN: slab-out-of-bounds in gb_connection_recv+0x1b0/0x1188 [greybus]
-  Read of size 1024 at addr ffff0000127e0171 by task kworker/u8:0/13
+On Thu, Dec 03, 2026 at 09:56:46AM -0500, Anthony Pighin wrote:
+> AMD Family 17h Models 00h-0Fh processors are affected by erratum #1146,
+> "PCIe DPC RP PIO Error Reporting May Not Function Correctly". The RP PIO
+> SysError register in the DPC Extended Capability has inverted enable
+> bits, so its zero reset value enables System Error reporting of RP PIO
+> errors on every root port, and the processor may mishandle such a System
+> Error.
 
-hdlc_rx_frame() also computes the payload length as rx_buffer_len - 4
-without checking that the frame has at least four bytes. For a shorter
-frame the length wraps and the header is parsed from stale buffer
-contents.
+By "processor may mishandle", I guess you mean Linux doesn't have the
+code required to recover from it?  Or is there another erratum in how
+the CPU itself executes whatever the SysError causes?
 
-Drop HDLC frames shorter than address, control and CRC, Greybus frames
-shorter than the cport id and operation header, and messages whose size
-field is smaller than the header or larger than the received payload.
+> No fix is planned. The documented workaround is to program bits
+> [18:0] of the register to 0x7_0707.
+> 
+> With the register at zero, a config read to a root port whose link is
+> down (e.g. after Link Disable or during an endpoint reset) completes
+> with an RP PIO error that is escalated even when all RP PIO errors are
+> masked.
 
-Fixes: ec558bbfea67 ("greybus: Add BeaglePlay Linux Driver")
-Fixes: 08b3485540d9 ("greybus: gb-beagleplay: Remove use of pad bytes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tomasz Unger <tomasz.unger@yahoo.pl>
----
-Reproduced in QEMU (virt, arm64, KASAN) with a ti,cc1352p7 node on the
-PL011 and a script on the host side of the UART playing the CC1352: a
-frame with a 10 byte Greybus payload and hdr.size = 1024 gives the
-report quoted in the commit message. With this patch the frame is
-dropped and KASAN stays quiet. A 3 byte frame and frames with hdr.size
-0 and 7 are dropped as well, a header-only message is still accepted.
+I guess this config read would be to a device *below* the root port?
+It should be perfectly fine to do config accesses to a root port even
+if the link is down.
 
-Verified on a BeaglePlay with the same frames. The CC1352 firmware does
-not send malformed frames, so they were fed to gb_tty_receive() through
-a test-only debugfs hook. A kprobe on greybus_data_rcvd() shows
-len=1024 for the 10 byte payload without this patch and no call with
-it. SVC pings answered by the real CC1352 keep working.
+> When that coincides with MMIO to an endpoint behind another root
+> port of the same PCIe controller, the system takes a data fabric sync
+> flood and resets. With the workaround, the same reads return all-ones
+> and are logged by AER as Advisory Non-Fatal errors.
+> 
+> Apply the workaround to affected root ports that implement the DPC RP
+> Extensions, at enumeration and on resume, since the DPC state saved
+> across suspend does not include this register.
 
-An AI coding assistant (Claude) helped find the bug and draft the fix;
-the change was tested as described above.
----
- drivers/greybus/gb-beagleplay.c | 26 ++++++++++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
+Maybe this is a clue that the DPC state saved across suspend *should*
+include this register?  And also the mask and severity registers, as
+pci_save_aer_state() does?
 
-diff --git a/drivers/greybus/gb-beagleplay.c b/drivers/greybus/gb-beagleplay.c
-index 13cbd8c5e9d4..e703e5e482aa 100644
---- a/drivers/greybus/gb-beagleplay.c
-+++ b/drivers/greybus/gb-beagleplay.c
-@@ -204,8 +204,23 @@ struct cc1352_bootloader_crc32_cmd_data {
- static void hdlc_rx_greybus_frame(struct gb_beagleplay *bg, u8 *buf, u16 len)
- {
- 	struct hdlc_greybus_frame *gb_frame = (struct hdlc_greybus_frame *)buf;
--	u16 cport_id = le16_to_cpu(gb_frame->cport);
--	u16 gb_msg_len = le16_to_cpu(gb_frame->hdr.size);
-+	u16 cport_id, gb_msg_len;
-+
-+	if (len < sizeof(*gb_frame)) {
-+		dev_warn_ratelimited(&bg->sd->dev, "Greybus frame too short: %u bytes\n", len);
-+		return;
-+	}
-+
-+	cport_id = le16_to_cpu(gb_frame->cport);
-+	gb_msg_len = le16_to_cpu(gb_frame->hdr.size);
-+
-+	if (gb_msg_len < sizeof(gb_frame->hdr) ||
-+	    gb_msg_len > len - sizeof(gb_frame->cport)) {
-+		dev_warn_ratelimited(&bg->sd->dev,
-+				     "Invalid Greybus message size %u in %u byte frame\n",
-+				     gb_msg_len, len);
-+		return;
-+	}
- 
- 	dev_dbg(&bg->sd->dev, "Greybus Operation %u type %X cport %u status %u received",
- 		gb_frame->hdr.operation_id, gb_frame->hdr.type, cport_id, gb_frame->hdr.result);
-@@ -428,6 +443,13 @@ static void hdlc_rx_frame(struct gb_beagleplay *bg)
- 	u8 ctrl, *buf;
- 	u8 address = bg->rx_buffer[0];
- 
-+	/* address, control and two CRC bytes */
-+	if (bg->rx_buffer_len < 4) {
-+		dev_warn_ratelimited(&bg->sd->dev, "HDLC frame too short: %u bytes\n",
-+				     bg->rx_buffer_len);
-+		return;
-+	}
-+
- 	crc = crc_ccitt(0xffff, bg->rx_buffer, bg->rx_buffer_len);
- 	if (crc != 0xf0b8) {
- 		dev_warn_ratelimited(&bg->sd->dev, "CRC failed from %02x: 0x%04x", address, crc);
+> Link: https://docs.amd.com/v/u/en-US/55449-PUB-1.21
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Anthony Pighin <anthony.pighin@nokia.com>
+> ---
+>  arch/x86/pci/fixup.c | 24 ++++++++++++++++++++++++
+>  1 file changed, 24 insertions(+)
+> 
+> diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
+> index 795d81c7a4de..d8ea0e5292ae 100644
+> --- a/arch/x86/pci/fixup.c
+> +++ b/arch/x86/pci/fixup.c
+> @@ -1180,3 +1180,27 @@ static void quirk_tuxeo_rp_d3(struct pci_dev *pdev)
+>  }
+>  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x1502, quirk_tuxeo_rp_d3);
+>  #endif /* CONFIG_SUSPEND */
+> +
+> +/*
+> + * AMD erratum #1146 (Family 17h Models 00h-0Fh Revision Guide 55449). The
+> + * DPC RP PIO SysError register has inverted enable bits, so its zero reset
+> + * value escalates Root Port PIO errors to a System Error that the processor
+> + * may mishandle. Write the documented value to disable the escalation.
+> + */
 
----
-base-commit: 75ac49dbd67ae4054bc6e9ec7174b1fa9f0372b2
-change-id: 20261206-gb-beagleplay-rx-frame-len-58208c6ea519
+I think it's good to have the background here.  We can always dig out
+the commit log later, but it's a bit of a headache to do it.
 
-Best regards,
---  
-Tomasz Unger <tomasz.unger@yahoo.pl>
+> +static void quirk_amd_dpc_rp_pio_syserror(struct pci_dev *dev)
+> +{
+> +	u16 dpc, val;
+> +
+> +	dpc = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC);
+> +	if (!dpc)
+> +		return;
+> +
+> +	pci_read_config_word(dev, dpc + PCI_EXP_DPC_CAP, &val);
+> +	if (!(val & PCI_EXP_DPC_CAP_RP_EXT))
+> +		return;
+> +
+> +	pci_write_config_dword(dev, dpc + PCI_EXP_DPC_RP_PIO_SYSERROR, 0x00070707);
+> +	pci_info(dev, "AMD erratum #1146: disable DPC RP PIO System Error escalation\n");
 
+We never write PCI_EXP_DPC_RP_PIO_SYSERROR anywhere else, so I guess
+we currently run with the default value or whatever firmware put
+there?
+
+This quirk will disable SysError generation on RP PIO errors
+regardless of whether CONFIG_PCIE_DPC is set, and regardless of
+whether firmware has granted DPC ownership to the OS.
+
+Is that what we want?  If not, I think checking dev->dpc_cap would do
+this only if CONFIG_PCIE_DPC is set and the OS owns DPC.
+
+I think sashiko is right that we should read/modify/write to preserve
+the RsvdP bits in the register.
+
+It would also be nice to complain only once at boot-time instead of
+every resume.  If we save/restore the register across suspend, that
+should take care of that part and remove the need for the
+DECLARE_PCI_FIXUP_RESUME_EARLY(), right?
+
+> +}
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio_syserror);
+> +DECLARE_PCI_FIXUP_RESUME_EARLY(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio_syserror);
+> -- 
+> 2.43.0
+> 
