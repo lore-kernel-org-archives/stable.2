@@ -1,76 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796558421;
-	b=BtMUCpyMKXaly6prcLTEbMx+j6J3cODM8zCaCoGeOdqIAxKl5Xox08EzLDfWh7qmkDp/
-	 6NCeIMK3jpGAWWBsccn5djR348w5HDTRMwAXEIagRdjZhwHL3Am7owRjlSVpS3ACqLe9h
-	 tiihwJbLL58HbhHXGs3hPOCipzxVeqhKb/NzKNu+OBamIO2zAnsspuAh45O5tij8jMFM1
-	 gF2pnndUt3V8wlAgYoulmevqZ0mYi75qwXAmVB73LQHIX/bi4JMcHYHHfZH8QEs2+zJn4
-	 xc4fkW/pgytvLh3dWavwAVGopNa//W3U61dyLDvJ4RylH3rTvm14Zjy1H0n+HhFxShA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796558421;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=7Pe9ayN7besmmz2k2wkQixS9YtkeSkcEKsXYF1CtOsQ=;
-	b=TrZDon9U2xaVfh7S+7Y67SwyJnHg7isLufjKEnni8poy0DkzJow5GR5yN5AgFHkhzLo3
-	 HMD76cJa4EF17IU3aKZuiZCLjrNffI9MUPZLqPF29+TnNbEwZcpaRuFIP5NAKEy3XITQK
-	 Df0UuYuJZG0OuZuUFQi+ivZmSRNfCVyCL0wDw9bx2a9DGV0U4sjLu9VqOuEzdjt0SPObZ
-	 T5rIoc9+uniY3dHR8PU6810eL+SFtqA3x0Z9UZrrQqMO1e1o1xFN9mmWMKkg1OzgwDuvj
-	 Ju76YA6ReRdVbXgZzPh83eyCsXaeBWSgLSo0wmCFPW3j2NnSFa8oq/2gQGBPbE5QPJQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgqGylKP;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796558599;
+	b=GkbNHmBHbqxLUqrlGfNwsclhhYHi3uE3bOi8WXhFLNnFVmJG80GONbhwwAkZXNDNrqCS
+	 focFx3X8Pib/Ozb2FD4TL2DkVbwTkvJfErsFu25Fo8WnscrkBLoDLncgbuqrgf0gDEQMt
+	 03Ccbvjo5tzT/zwwsbVceyFhwc3GOxnCK5suFqHKlkIjhXzyslGuXtkr/subI8FjeTZuo
+	 Zs9LLhWw/s1hBqVSvuvYfNTI5TlrQpQ+eeAHxVOslwz/8Ev/CMdGS3cKeLxhO9mu8e6Mz
+	 8SOTnGvnIFykv+02lMIw1+gNKJzHUCQ2ME0SSt0PIoFmDMUq9g1odZN/uLBGPqSqOaQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796558599;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bUxe3FfwASAkc4BlwttVNx9AQs6TM3sv3wqjZW/Jao8=;
+	b=V0t7cCs6w1U2N3rmdJjCwHvIYdfkpOmpLlOqv4qhqiwO8Gz5JsAP/+5UMQ2ZE57IdMAD
+	 KJd93VOwa3hMJTzX7mOfodyPoo/xjDuAJYTsw/jMpN8e84DSSY1c2f/wydb+Tyru4S0JB
+	 GPelaWIhsFcWU4O+zah3YctsXYTgoUCyh++2ZAAbFsHra40Pt/MnbLwyrSI6mwoCR+9Ig
+	 qiSuXqZfLhIFs/0AkGyY3/DzRye10k4GaYiFx3ZQ4SG996miPHw95b8sKMpKu+ZMwuI5F
+	 JP9EHKXnBNCZIf8am6k8CpjGV8p61MDDt2PCnhTi/MozmTPmgI776aY2LEwQcJXmGUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQHsnYC9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 355D4606A31F;
-	Sun,  6 Dec 2026 12:00:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51DD2606A337;
+	Sun,  6 Dec 2026 12:03:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgqGylKP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 062CB1F0092B;
-	Sun,  6 Dec 2026 12:00:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQHsnYC9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796558598;
+	b=DW29z/DRoz4Z4Ioo9d8EieD91nQMj0ek7BvzfPTll2RgBGHzXMvd22As2KOIZQgG7jDu
+	 c8pOs0qkxq3HOqmzr7+rks+BhTwHjODHUBChH4amZTU2Hi8mCS4UbqYl4meztJ8IkfYXJ
+	 Yy16TQJN9Wy5aUQ4QpO2miub1L1dhujKLlEJQTz3zoI0VvZJFwFxcn8pIEC8xgfe5a8y3
+	 kl9INj2UHK94asJnvg0A42JXZzih7rtSdjCEXNXhqIosFbTutaHJtgjDfgBUGebi/NNJ1
+	 F+ebrKLm1Wp43Bw16HNdAjTvN0cXAl2sbxK81FIezawFZ5GG+pS4Sf4RSyz46lkh7dg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796558598;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bUxe3FfwASAkc4BlwttVNx9AQs6TM3sv3wqjZW/Jao8=;
+	b=znDVUB4UaHkPyWL/tAGnirtUdqMwh0ofihzzjetjNeyaBQC5+5xAFyiGQNmpJMp6gZ9g
+	 9XlQfjHdkfYiQJ7N4IQV68oKOlQhjuRA68G7LgHJ+Diba7se2Oyn58+uBrHT0F2iGC/ze
+	 N6JQjkbMG98bZ17HrOK+0SBVQXv4kPAvzdzng6vSiaI+5kru7jvWcrC0zCEuGVF09veXH
+	 78RB4fgHKYr84IgqNSgOoXNA57S317foU/L4h9c6MK+SOqZ9YxAVjhj907EEZdmPKDTag
+	 HBFEP9kR3SOKm3jqRLbjcsl1IxgVn4rRAw7zTLHTsZATUXWFNTAmX9q6ZMVgujFfTDA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 524FA1F0092B;
+	Sun,  6 Dec 2026 12:03:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796558421;
-	bh=7Pe9ayN7besmmz2k2wkQixS9YtkeSkcEKsXYF1CtOsQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=UgqGylKPBn0Ir2Whi/aydcW9CpqDv/jNkzp0VCDyfukTqNxk4aGibdsuM8bJJXG4G
-	 RDYIZ3FPlBGbhWrrdek7RB4J2WXB8oxh2iBCbh7/Z80n1GtcktvgxUQFZi40mkmvK5
-	 RQZRgBJnW9WtMhGEMmW3mBAuJph8tQ5fAwvCF/fOXWFI/oxkBbNOO4okaXUdI8T1zt
-	 YOUZI9be2D/1nr1+XPYbFt9KxH8knGX27iQ5xhStNDwzM6qwWwbTpZUwnMe/7GIme5
-	 DgL31/c0g+wIWMwNUCOdGePTxxsgi3iQAHvtWRdhTtJu8t1/yF09VB3IlmeQ4NPnPi
-	 48CPh7zZ0sKfQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xaAug-00000007kJI-1bLz;
-	Sun, 06 Dec 2026 12:00:18 +0000
-Date: Sun, 06 Dec 2026 12:00:17 +0000
-Message-ID: <86ld62wre6.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: Oliver Upton <oupton@kernel.org>,	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,	Zenghui Yu
- <yuzenghui@huawei.com>,	Catalin Marinas <catalin.marinas@arm.com>,	Will
- Deacon <will@kernel.org>,	Mark Rutland <mark.rutland@arm.com>,	Marcelo
- Tosatti <mtosatti@redhat.com>,	Rusty Russell <rusty@rustcorp.com.au>,	James
- Morse <james.morse@arm.com>,	Eric Auger <eric.auger@redhat.com>,	Sebastian
- Ott <sebott@redhat.com>,	Paolo Bonzini <pbonzini@redhat.com>,	Sean
- Christopherson <seanjc@google.com>,	Shuah Khan <shuah@kernel.org>,	Karthik
- Bhargavan <karthik@pereq.eu>,	=?UTF-8?B?Q2zDqW1lbnQ=?= Blaudeau
- <clement@cryspen.com>,	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,	linux-kernel@vger.kernel.org,	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,	stable@vger.kernel.org
-Subject: Re: [PATCH v4 4/9] KVM: arm64: Discard a pending SError when resetting a vcpu
-In-Reply-To: <20261204-double_exception_v4-v4-4-523921511673@pereq.eu>
-References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
-	<20261204-double_exception_v4-v4-4-523921511673@pereq.eu>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1796558598;
+	bh=bUxe3FfwASAkc4BlwttVNx9AQs6TM3sv3wqjZW/Jao8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=aQHsnYC9J0/eKl5mnuLqKcG8P3UKhoHOVvMHluzXkxsb1pUwq2n3+tNQGUvxmI/R4
+	 pbk6qLIRlt5ddMXTPNi1ZhQCOJUEpYavLUmJku0wl4k4auhM8/CZlyYIrlfWg5zGFq
+	 6YOHfPUF3GSLcIJ0tcdWtAoKI3O7Xpi1rmtbzf4TrCKnD3yAZhHfGO0yrehSC8ySBM
+	 f9MY9ha+8PFH0q8f/v8irmNd3FN3YkqqmbiPr9SPJ2bIVZsvkdwi/59Wded2oRysPA
+	 ABP0XKy4J5MkVxOCPwrBJMoMseuktqDdX2PFR7zy4P4kjG9ndYuOwYP2x5/irLflVx
+	 8v6ZT0J9G1q6g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id ABF815075B;
+	Sun,  6 Dec 2026 12:03:17 +0000 (UTC)
+From: Phil McSwiggan via B4 Relay <devnull+GitMcSwig.gmail.com@kernel.org>
+Date: Sun, 06 Dec 2026 12:03:13 +0000
+Subject: [PATCH v3] ALSA: hda/realtek: Fix woofer bass on Dell Inspiron 16
+ 7640 2-in-1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,59 +82,168 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: dan@pereq.eu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, mtosatti@redhat.com, rusty@rustcorp.com.au, james.morse@arm.com, eric.auger@redhat.com, sebott@redhat.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, karthik@pereq.eu, clement@cryspen.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-dell-7640-woofers-v3-1-dc3629986aba@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NQQ7CIBCF4as0sxbDUATjynsYF0CnLUlbDBjUN
+ L27tKsujMv/JfPNDImipwSXaoZI2ScfphL1oQLXm6kj5pvSILhQKLhkDQ0D00py9gqhpZgY1sZ
+ KFE47q6HcPSK1/r2Zt3vp3qdniJ/tRcZ1/adlZMhkrVSDXEsu8dqNxg9HF0ZYtSz2wumXIIrAr
+ aKzVWg12r2wLMsXDdbpR/QAAAA=
+X-Change-ID: 20261204-dell-7640-woofers-13ab412c7cb7
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Phil McSwiggan <GitMcSwig@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796558597; l=6015;
+ i=GitMcSwig@gmail.com; s=20261204; h=from:subject:message-id;
+ bh=IBHOsvqRi1MIEhhjBs6fENSMraRmQ8teiB673aB1t4E=;
+ b=eikEOMX3ByYgSt5K3CuWIefFS5d0AahI0t23mx2IhaTMUf77BAb2WtTVyn2Im6UzDHWwImrXx
+ JG4OQcxwpfXDdix9g36ca33KKW4zdPnnUGdob4fYsflhhuNB6iqOA9x
+X-Developer-Key: i=GitMcSwig@gmail.com; a=ed25519;
+ pk=jlzhjRcoT66PkdXooHn7jApHBhMrIYPnioybYJ7wup4=
+X-Endpoint-Received: by B4 Relay for GitMcSwig@gmail.com/20261204 with
+ auth_id=1745
+X-Original-From: Phil McSwiggan <GitMcSwig@gmail.com>
+Reply-To: GitMcSwig@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, 04 Dec 2026 08:48:08 +0000,
-Dan Carpenter <dan@pereq.eu> wrote:
-> 
-> Resetting a vcpu with the KVM_ARM_VCPU_INIT ioctl keeps a pending
-> SError.  We used to rely on vcpu_reset_hcr() to clear the SError but
-> commit f1ff3fc5209a ("KVM: arm64: unify code to prepare traps") changed
-> it to only reset HCR_EL2 before the vcpu's very first KVM_RUN.
-> 
-> If we reboot a guest while there is a pending SError then KVM delivers
-> it to the freshly booted guest.
-> 
-> Clear HCR_EL2.VSE in kvm_reset_vcpu().
-> 
-> Fixes: f1ff3fc5209a ("KVM: arm64: unify code to prepare traps")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
-> Signed-off-by: Dan Carpenter <dan@pereq.eu>
-> ---
-> v4: no change
-> v3: no change
-> v2: new patch
-> ---
->  arch/arm64/kvm/reset.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/arch/arm64/kvm/reset.c b/arch/arm64/kvm/reset.c
-> index 26081d273408..4b1917b48edc 100644
-> --- a/arch/arm64/kvm/reset.c
-> +++ b/arch/arm64/kvm/reset.c
-> @@ -204,6 +204,9 @@ void kvm_reset_vcpu(struct kvm_vcpu *vcpu)
->  	/* Reset system registers */
->  	kvm_reset_sys_regs(vcpu);
->  
-> +	/* Discard a pending SError */
-> +	vcpu->arch.hcr_el2 &= ~HCR_EL2_VSE;
-> +
+From: Phil McSwiggan <GitMcSwig@gmail.com>
 
-It isn't obvious to me why that should be the case.  SError can be
-level-triggered (see R_KTWMT), and therefore keeps being asserted.
-I also don't see a requirement in the architecture for an SError to go
-away, even if it is edge-triggered (as it would when it comes to the
-memory subsystem).
+The Dell Inspiron 16 7640 2-in-1 (SSID 1028:0c96) drives its woofers
+from pin 0x17 through two TAS2781 amps, next to the main speakers on
+pin 0x14. ALC295_FIXUP_DELL_TAS2781_I2C chains to ALC289_FIXUP_DUAL_SPK,
+which ties pin 0x17 to DAC 0x02 together with pin 0x14. The woofers
+play, but with all four speakers active the bass between roughly 130
+and 200 Hz is clearly weaker than with pin 0x17 fed from DAC 0x03. With
+the main speakers muted both routings sound the same, so the two paths
+presumably partly cancel when they share DAC 0x02.
 
-Thanks,
+Add a fixup that keeps the TAS2781 binding, puts the main speakers and
+the headphone on DAC 0x02 and the woofers on DAC 0x03, and orders the
+speaker pins so the controls come out as "Speaker" and "Bass Speaker".
+Also replace the "Dell Polaris 2in1" codename with the model name.
 
-	M.
+Tested on 7.3.6 with level-matched tone sweeps (woofers alone and all
+four speakers, in both orders) and a blind, randomized A/B of the two
+routings, where the new one was picked as fuller in 10 of 10 rounds.
+Speakers, volume, mute and headphones with speaker auto-mute work.
 
+The issue was investigated and this patch drafted with the help of an
+AI coding assistant (Claude).
+
+Fixes: ec8f26092e52 ("ALSA: hda/realtek: Add ALC295 Dell TAS2781 I2C fixup")
+Cc: stable@vger.kernel.org
+Signed-off-by: Phil McSwiggan <GitMcSwig@gmail.com>
+---
+Tested only with PipeWire and the UCM HDA profile; setups without UCM
+are untested. 1028:0c94 ("Dell Polaris 3 metal") uses the same original
+fixup and may be affected too, but I have no way to test it.
+---
+Changes in v3:
+- Fix the comment above alc295_fixup_dell_tas2781_bass_spk(), which
+  still said the woofers only get audio from DAC 0x03 (Sashiko review).
+- Link to v2: https://lore.kernel.org/r/20261205-dell-7640-woofers-v2-1-0b6e8b61b71b@gmail.com
+
+Changes in v2:
+- v1 said the woofers stay silent with the current routing. That was
+  wrong: my early tests used tones below the woofers' range. They play,
+  but lose bass when they share DAC 0x02 with the main speakers; the
+  commit message now describes what was actually tested.
+- Use a dedicated fixup with pin 0x14 as the primary speaker instead of
+  reusing ALC295_FIXUP_DELL_INSPIRON_TOP_SPEAKERS, as suggested by the
+  Sashiko review. The headphone now shares the primary DAC and the
+  woofers show up as "Bass Speaker".
+- Drop the no_shutup setting that came with the reused fixup.
+- Use my real name.
+- Link to v1: https://lore.kernel.org/r/20261204-dell-7640-woofers-v1-1-4366d1074041@gmail.com
+---
+ sound/hda/codecs/realtek/alc269.c | 45 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 44 insertions(+), 1 deletion(-)
+
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index a4b433387..ad5a0305f 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -3952,6 +3952,35 @@ static void alc295_fixup_dell_inspiron_top_speakers(struct hda_codec *codec,
+ 	}
+ }
+ 
++/*
++ * Main speakers on NID 0x14 share DAC 0x02 with the headphone. The woofers
++ * behind the TAS2781 amps on NID 0x17 go on DAC 0x03, as sharing DAC 0x02
++ * with NID 0x14 loses bass.
++ */
++static void alc295_fixup_dell_tas2781_bass_spk(struct hda_codec *codec,
++					       const struct hda_fixup *fix, int action)
++{
++	static const struct hda_pintbl pincfgs[] = {
++		{ 0x14, 0x90170150 }, /* speaker */
++		{ 0x17, 0x90170151 }, /* bass speaker */
++		{ }
++	};
++	static const hda_nid_t conn[] = { 0x02, 0x03 };
++	static const hda_nid_t preferred_pairs[] = {
++		0x14, 0x02,
++		0x17, 0x03,
++		0x21, 0x02,
++		0
++	};
++	struct alc_spec *spec = codec->spec;
++
++	if (action == HDA_FIXUP_ACT_PRE_PROBE) {
++		snd_hda_apply_pincfgs(codec, pincfgs);
++		snd_hda_override_conn_list(codec, 0x17, ARRAY_SIZE(conn), conn);
++		spec->gen.preferred_dacs = preferred_pairs;
++	}
++}
++
+ /* Forcibly assign NID 0x03 to HP while NID 0x02 to SPK */
+ static void alc287_fixup_bind_dacs(struct hda_codec *codec,
+ 				    const struct hda_fixup *fix, int action)
+@@ -4594,6 +4623,8 @@ enum {
+ 	ALC287_FIXUP_ASUS_ALLY_X_SPEAKER,
+ 	ALC287_FIXUP_ASUS_ALLY_X_I2C,
+ 	ALC295_FIXUP_DELL_TAS2781_I2C,
++	ALC295_FIXUP_DELL_TAS2781_BASS_SPK,
++	ALC295_FIXUP_DELL_TAS2781_I2C_BASS_SPK,
+ 	ALC245_FIXUP_TAS2781_SPI_2,
+ 	ALC287_FIXUP_TXNW2781_I2C,
+ 	ALC287_FIXUP_TXNW2781_I2C_ASUS,
+@@ -6312,6 +6343,18 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC289_FIXUP_DUAL_SPK
+ 	},
++	[ALC295_FIXUP_DELL_TAS2781_BASS_SPK] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc295_fixup_dell_tas2781_bass_spk,
++		.chained = true,
++		.chain_id = ALC269_FIXUP_DELL4_MIC_NO_PRESENCE
++	},
++	[ALC295_FIXUP_DELL_TAS2781_I2C_BASS_SPK] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = tas2781_fixup_tias_i2c,
++		.chained = true,
++		.chain_id = ALC295_FIXUP_DELL_TAS2781_BASS_SPK
++	},
+ 	[ALC294_FIXUP_ASUS_GU502_PINS] = {
+ 		.type = HDA_FIXUP_PINS,
+ 		.v.pins = (const struct hda_pintbl[]) {
+@@ -7769,7 +7812,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1028, 0x0c4d, "Dell", ALC287_FIXUP_CS35L41_I2C_4),
+ 	SND_PCI_QUIRK(0x1028, 0x0c90, "Alienware x16 R2", ALC289_FIXUP_DUAL_SPK),
+ 	SND_PCI_QUIRK(0x1028, 0x0c94, "Dell Polaris 3 metal", ALC295_FIXUP_DELL_TAS2781_I2C),
+-	SND_PCI_QUIRK(0x1028, 0x0c96, "Dell Polaris 2in1", ALC295_FIXUP_DELL_TAS2781_I2C),
++	SND_PCI_QUIRK(0x1028, 0x0c96, "Dell Inspiron 16 7640 2-in-1", ALC295_FIXUP_DELL_TAS2781_I2C_BASS_SPK),
+ 	SND_PCI_QUIRK(0x1028, 0x0cbd, "Dell Oasis 13 CS MTL-U", ALC289_FIXUP_DELL_CS35L41_SPI_2),
+ 	SND_PCI_QUIRK(0x1028, 0x0cbe, "Dell Oasis 13 2-IN-1 MTL-U", ALC289_FIXUP_DELL_CS35L41_SPI_2),
+ 	SND_PCI_QUIRK(0x1028, 0x0cbf, "Dell Oasis 13 Low Weight MTU-L", ALC289_FIXUP_DELL_CS35L41_SPI_2),
+
+---
+base-commit: 9cef9067672e1bdd71b397264d03515ffed099f7
+change-id: 20261204-dell-7640-woofers-13ab412c7cb7
+
+Best regards,
 -- 
-Without deviation from the norm, progress is not possible.
+Phil McSwiggan <GitMcSwig@gmail.com>
+
+
