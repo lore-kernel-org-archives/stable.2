@@ -1,94 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796589478;
-	b=z3Nk1uu3sAjhO9iytbTehME9G6fe423xkautyeeyz/h1R9ygsZU+R+220IRFeXeZGHQd
-	 GVOjBd60K+2GGU7eI0QFUYc193wJXTFemRpBNv6k7q497GluGkGNWzylZit4t7FfiaaIc
-	 B1GIBH+7o8dj3xtF/3BkuBmb6rxUXUduBLMnfojpOGM9QfUIpTxgFgr+1ByNSHquFXKZ+
-	 whv5Ns76+GNGhk55ahtdYtmk4FuwgFfT9orN+MuwLW+/cMELNvUnWcBpXliw5JFaM2a+t
-	 YUQkEFlaf7y76D4KtbzuY6XNalyqHKbZMDYo8k4NDre+JgOXXjrZrBpKVx4RovhCsMg==
+	t=1796591109;
+	b=C7aOgzGSQcia05tIPGfZPlw2sY5sd2JkU8f1WJaZ7yiPJOQqBVrYK/8Lmjg6g9MoaiAK
+	 4Mj/Ybh6hYSra5vSSMn06l+qYZwUJcmqOhLUAI0QzlkzN6MouBxzf14lxBQnWmz9hhS8p
+	 VWlAoHe8HsGhZKvxTpYPBf8PrOT+J7hcFd1iOiCjfgdiEsO6jPPKsSie3i/4Bq/VS+wgM
+	 6JH+4baZFBfYjSvytpvim6T70nvnEZtEpDq4RYSoWTzgmBWi54UsqNOptz+G6dst0qndI
+	 La9e8r6QDnEK93GG/CuGCw/Uxretyw++jL0TnF0DJzVn4buM0Z0p9OTHK/x3Xab0iCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796589478;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gWkxCSRtbrTkMY/EPM1Chzm/DwDntiymX/yXto0U6fo=;
-	b=oTYTrJ/zHBTJ5TZuntxeqWSC53BxSONzN6nK39jBGx6yQ7SJj68dT4jjXVxKDFOWsSbS
-	 LYxE7V8CDc0F1/QtKBCLnVpMXb5u5nFI7re01mEHBxMcNipFeIhYYgC8/J2us6nn/p+GG
-	 yN1z/Vp4BdWzuo1JQfen4gB0C3rmBoXlZZP2yKhfZxPcwN153w6ktCyUu943Kzenof+DS
-	 iigau5NMJfWuaWGfUvv/jSkoBSIRC1+z0XZVzc9LrDmITiS/sSOku8etuAPknXPQb2g/G
-	 igfYeptN4TrqDdvZ0c26zdi1P9TN6CTcRUkwnIVJTvBbgtzZBHT5vSQ1JsQTyo+7yHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796591109;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=eKHZYYNARtnVKvWpjfJqJyetxypaXQBKXFSf1vaxFLo=;
+	b=uX5E51R0+YP92DQdnU1DuOBRJoAITdFR7OTZ99UQIm8is+mK4poVR8FrKV6q2MvoH6Df
+	 KjKMahWY7CYFinQqkGspzfjlkZAO/1MtLBxAn2BQEya9mgI0B2+X6hq8IdJYpk3rTVuvU
+	 kN1wyRDKbkabeaes2c0c3JQvIu4ix9uaAmABDYFXVaPhQxLnobjIS09EGbjv949Mwkdka
+	 a6E9XUKvCbcmjn6nONsC+uW0rhdgEdCVP6QxYLDKl9Q5l0J0Hh9VTl9ZaFXIM+c89lvkt
+	 ninFF3I89AqrLU2fAYZrk2gUcrLq05DrpGn6C5q0wGNw9Eg2Bmv0uDi0y/WXfb5ArXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nyl7sH2K;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XxPCj5zR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1DD5606A31F
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 20:37:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1DD5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE63C606A31F;
+	Sun,  6 Dec 2026 21:05:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nyl7sH2K
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1592083f8f.1
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 12:37:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796589476; x=1797194276; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gWkxCSRtbrTkMY/EPM1Chzm/DwDntiymX/yXto0U6fo=;
-        b=nyl7sH2KYdpEXU/LQ30hGdTRf9ogueT9Iz6PxBNIqDub1ceoYKBJhPLCVFIQ7MfLNu
-         jBujnHJgpgswacWJUvQpXWzRNv5c611TTnZ72yDfK2QzTwry+519EOt/icdHl59CDRnR
-         ZDFOoZ+ychG/AY8XkyVM6cmi0xmzYrKyA9ATLoL4FCb3UxsOji4achWHVYaIkIXeY4cC
-         lfUrV0JqstSevj6A5tCOqJeVEyDjdCaJwTi8BKkyn40gGLld4bWADMKYErYe5O39iGPi
-         9yk3RJOJbAZR+JaVK94IRYpfyNf+iHHHFfhroZDeHknmj7kdvUR+F/zuhKoijooabiyH
-         qN3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796589476; x=1797194276;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gWkxCSRtbrTkMY/EPM1Chzm/DwDntiymX/yXto0U6fo=;
-        b=RSBWizkp3zbtl7Nl8xeIMTpZKdClYhkKyVgQ0ZI26SfVMAhQilI+dWDNnKTN+nkFoQ
-         yHUVWfD8CYF5gYVdLnVAyqz0YqG9bdkjtySFejNejF9DPq+2zm4iItmTHJtii0rn7MiA
-         szKlnP6BmDVKuMZIYWQOqGjoF+tSM4LZi03o/SSmlDrZsWu7rpth0okd/a8WCNVPUYbP
-         sWwfryKUoT9YjTzPnyRiauB/aVcjxs+y/zAFXppxXqkCSpgM8Rq9/rKO6xzFyuQZkKbA
-         VNHqIYlLBxYrI0QsKVJ1nLBlFpRvMPzLeZJiYJuJJBClLBfxPF63d0eleVnIi24lG6Xh
-         ehug==
-X-Forwarded-Encrypted: i=1; AL+hErH1JSVwS50k9Q08lBVOP2UO/u1fKAQT5froTGs8J7o+Z/Fxt+M534Q3ZHwG6lu0lIkklJqxAYA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzrk7StcxITFe50Oq/auXADlDVW4xL4JcWCw87+ewR4UTcaPd4
-	wTMNcnKKR3yJAzDcvSJydJbdI2/OFGhTImHoPqnTluGCduh4Bsj4k8I=
-X-Gm-Gg: AZFdTZceQVp8Nn9gJLXADnFgoIjDq7tJ4S/yCvMuOmbX8xglQn6Vcx5vOxE4DC/vSf7
-	K2LNtx5Vj22apgfB5g5++aevC7QqGuGoHaH3mYhw0PSRXNgdJjEIc5R7UkZKOHA4CrriZIGATxm
-	1yUTujrkc/iCtJRLF8Et7cDjejixGUvZnmYufNskslfiovwJcl9kKM6qyzxCfJ21JGU4kN1XpvD
-	b287a1RzT8Tlo9+QvW91jYjuxiOdkHAZjfaUUhQCaUDai/0VWdkVJGcoDVzjKgfQ8JV8E9LiKK4
-	S85/kUGTipJ+zkkvsqVjGq0TjPdsv+etYiM6d16ZQahtCDYhIm+9YMyAk9ax01sL6T6CxH38Ke8
-	T/4jzQwSRhje6gJ/RxT3HCUo+anNreCJFDZyElw/Zqf/8gAalj7Q8ig+5EbUKO4oofgx5atrcIM
-	ANgAhnus3WARjX2cxD4BxERsDs6X8KsR74bn2s9S+j1EjKgk045f8iLCl3EwRZVV9MVYDWRyCuR
-	RojsXgItjQ7EOTFjBxK7yGNmno7Hav16RiQciBn7Cf/NhN4riL5r0TfBG89gZmYvid1Wi5zQH1G
-	HTulSLHzpVZOZIGVyv9Vu5iW4wMeUYLXPvmg
-X-Received: by 2002:a05:6000:2f87:b0:490:71a7:6f51 with SMTP id ffacd0b85a97d-4d1ea5a8a51mr16275197f8f.45.1796589475809;
-        Sun, 06 Dec 2026 12:37:55 -0800 (PST)
-Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435dbccsm20098173f8f.47.2026.12.06.12.37.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 12:37:55 -0800 (PST)
-From: Tristan Madani <tristmd@gmail.com>
-To: David Woodhouse <dwmw2@infradead.org>,
-	Richard Weinberger <richard@nod.at>
-Cc: KaiGai Kohei <kaigai@ak.jp.nec.com>,
-	linux-mtd@lists.infradead.org,
-	stable@vger.kernel.org,
-	Tristan Madani <tristan@talencesecurity.com>,
-	syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com
-Subject: [PATCH v5] jffs2: skip inode cache deletion when xattr refs are present
-Date: Sun,  6 Dec 2026 20:37:46 +0000
-Message-ID: <20261206203746.3410073-1-tristmd@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XxPCj5zR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F32051F00A07;
+	Sun,  6 Dec 2026 21:05:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796591109;
+	bh=eKHZYYNARtnVKvWpjfJqJyetxypaXQBKXFSf1vaxFLo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XxPCj5zRYO5r7phWLnmZq4wQpYHGhUYOZ/ojtXxZGLJI7pfqQ22SgVU4QDYHnQi8A
+	 7d8B5u6B+SrqmAFVokVUdudefOqX+W0OuUL0mTo1Cb3v37WQiS0B3FAU3nZz5Hv9yK
+	 k3Xz4jAML0V+C9CObEq2B47AbHcIPhHwucm2pJEY=
+Date: Mon, 7 Dec 2026 06:05:04 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Sudip Mukherjee <sudipm.mukherjee@gmail.com>,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>, Cheng Wen <wencheng@xidian.edu.cn>
+Subject: Re: [PATCH v2] char: lp: fix use-after-free when a port is removed
+ while open
+Message-ID: <2026120701-jacket-overarch-4d01@gregkh>
+References: <20261206162659.2950-1-25031212351@stu.xidian.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,95 +56,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206162659.2950-1-25031212351@stu.xidian.edu.cn>
 
-From: Tristan Madani <tristan@talencesecurity.com>
+On Mon, Dec 07, 2026 at 12:26:59AM +0800, YuanZhe Liu wrote:
+> lp registers one pardevice per port when a parallel port is announced
+> and keeps it in the static lp_table[] array.  The character device is
+> destroyed when the port goes away, but a file that was already open
+> keeps using the same entry.
+> 
+> lp_detach() unregisters the pardevice, and device_unregister() frees it,
+> leaving lp_table[n].dev dangling.  Closing the still-open file then runs
+> lp_release(), which calls lp_claim_parport_or_block() and writes
+> dev->waiting in parport_claim_or_block(), touching freed memory:
+> 
+>   BUG: KASAN: slab-use-after-free in parport_claim_or_block
+>   Write of size 8 at addr ...
+>   parport_claim_or_block
+>   lp_claim_parport_or_block
+>   lp_release
+>   __fput
+> 
+> The same dangling pointer is used by lp_write(), lp_read() and the ioctl
+> paths.
+> 
+> Keep the port device registered until the file is closed: lp_detach()
+> clears LP_EXIST and, when the minor is busy, leaves the unregistration
+> to lp_release(), which is what ppdev does for the same problem.  The
+> port and the low-level driver stay referenced until then, and
+> parport_remove_port() installs dead_ops, so a file that outlives the
+> port only reaches no-op operations.  lp_wait_ready() and lp_read()
+> return -ENODEV instead of spinning on a detached port.
+> 
+> lp_release() drops the port claim before taking lp_mutex, and lp_detach()
+> takes the same lock, so a close cannot block behind an open that is
+> waiting for the port this close is about to release.  lp_attach() skips
+> a minor that still owns a deferred port device, otherwise re-plugging
+> the adapter before the old file is closed would overwrite
+> lp_table[n].dev and alias the state of the old and the new open.
+> 
+> ---
+> v2:
+>  - Do not hold lp_mutex across the port claim in lp_release(), so it
+>    cannot deadlock with lp_open() waiting for the same port.
+>  - Drop LP_PARPORT_CLAIMED when the port is gone, so it cannot leak into
+>    the next open of the same minor.
+>  - Release the low-level driver's module reference when the deferred
+>    unregister happens; port->ops->owner is already NULL by then.
+>  - Report -ENODEV from a read or write that outlives the port instead of
+>    spinning on it.
 
-jffs2_del_ino_cache() triggers BUG_ON(old->xref) when an inode cache
-entry still has xattr references.  This can happen during unmount:
-generic_shutdown_super() calls evict_inodes() before put_super(), but
-jffs2_evict_inode -> jffs2_do_clear_inode -> jffs2_xattr_delete_inode
-only clears xrefs when pino_nlink == 0.  For inodes with nlink > 0
-at unmount time, xrefs survive past eviction, and the subsequent
-jffs2_del_ino_cache() hits the BUG_ON.
+No, please slow down, and really, just stop for a while.  You are
+flooding us with obviously untested, and broken, patches.  I've now
+added you to my "do not take any patches from" list, and odds are other
+maintainers are about to do the same thing.
 
-Rather than freeing the xattr ref slabs at this point (which would leave
-dangling raw_node_refs reachable by GC), skip the inode cache deletion
-entirely when xrefs are still attached.  The inode cache and its xrefs
-are then torn down together by jffs2_free_ino_caches() during
-jffs2_put_super().
+Please learn how to do kernel programming well first, don't rely on a
+LLM to do this for you.
 
-Add a jffs2_ic_has_xrefs() helper that checks ic->xref when
-CONFIG_JFFS2_FS_XATTR is enabled, so the check compiles cleanly in
-both xattr and non-xattr configurations.
-
-Reported-by: syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=44664704c1494ad5f7a0
-Suggested-by: Richard Weinberger <richard@nod.at>
-Fixes: aa98d7cf59b5 ("[JFFS2][XATTR] XATTR support on JFFS2 (version. 5)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
----
-Changes in v5:
-- Instead of freeing xattr ref slabs (which leaves dangling raw_node_refs
-  for GC), skip the inode cache deletion when xrefs are still attached
-  and let jffs2_free_ino_caches() tear down both at unmount.  This avoids
-  both the stale raw_node_ref issue and the sleeping-after-state-change
-  race identified in v4 review (Richard Weinberger).
-
-Changes in v4:
-- Move jffs2_xattr_free_inode() call from jffs2_del_ino_cache() (which
-  can be called under spinlock) to jffs2_do_clear_inode() (which holds
-  only the inode mutex), avoiding sleeping-in-atomic (Richard Weinberger).
-- Use Haris Iqbal approach of placing the call just before
-  jffs2_del_ino_cache() inside the nodes-exhausted check (Haris Iqbal).
-- Dropped patches 1/3 and 3/3 from the original series; this v4 is a
-  standalone single patch replacing the entire series.
-
-Changes in v3:
-- Replace BUG_ON with jffs2_xattr_free_inode() call (v2 downgrade to
-  WARN still triggered syzbot).
-
-Changes in v2:
-- Downgrade BUG_ON to WARN_ON_ONCE (dropped in v3).
- fs/jffs2/readinode.c | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
-
-diff --git a/fs/jffs2/readinode.c b/fs/jffs2/readinode.c
-index 1caabff9dc910..5516779270255 100644
---- a/fs/jffs2/readinode.c
-+++ b/fs/jffs2/readinode.c
-@@ -1410,6 +1410,20 @@ int jffs2_do_crccheck_inode(struct jffs2_sb_info *c, struct jffs2_inode_cache *i
- 	return ret;
- }
- 
-+/*
-+ * xrefs point to their inode cache and GC reaches them via the raw node
-+ * refs, so an inode cache with xrefs has to stay until
-+ * jffs2_free_ino_caches() tears down both.
-+ */
-+static bool jffs2_ic_has_xrefs(struct jffs2_inode_cache *ic)
-+{
-+#ifdef CONFIG_JFFS2_FS_XATTR
-+	return ic->xref;
-+#else
-+	return false;
-+#endif
-+}
-+
- void jffs2_do_clear_inode(struct jffs2_sb_info *c, struct jffs2_inode_info *f)
- {
- 	struct jffs2_full_dirent *fd, *fds;
-@@ -1439,7 +1453,8 @@ void jffs2_do_clear_inode(struct jffs2_sb_info *c, struct jffs2_inode_info *f)
- 
- 	if (f->inocache && f->inocache->state != INO_STATE_CHECKING) {
- 		jffs2_set_inocache_state(c, f->inocache, INO_STATE_CHECKEDABSENT);
--		if (f->inocache->nodes == (void *)f->inocache)
-+		if (f->inocache->nodes == (void *)f->inocache &&
-+		    !jffs2_ic_has_xrefs(f->inocache))
- 			jffs2_del_ino_cache(c, f->inocache);
- 	}
- 
--- 
-2.47.3
-
+greg k-h
