@@ -1,90 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796544140;
-	b=jEk73QMeVH8e3Lr2TPVDuepBAfLm0zijbC4XZh7w0t+H67gqFwT8njM7fUtP7fLGvyez
-	 zARjAtXZKPW1Ot9qNDToMyDYPLlKqYTPej6xtS2RQcexwC5qHRrLsCDCWww9TEFi67NYr
-	 tZk0TrXPRbX+/LHuS2nQKIA82VWB1e161Cn3IuI8j838Fb4gi9TbfoH3fiWRccvBdj13K
-	 AgqAVUsnyzLK9xM8VgEojcOTKLWoVgN5VvFNeb3szhtygp0Xxd7IlgRCuGUQxKkHd+Gau
-	 G0ttNcclTucciLRdGYuQ+FqSzHoukGlf0Z7QiX1tlHTxfiPIz0QMnVXj40Nn1pO3NTw==
+	t=1796544234;
+	b=CYFYjvU8dGnruzxDZuZv/wzQBP8yHSNEDu4lu05W3ww3ZvjFEGoIIyFB5Mvz36doLcfN
+	 49EyZlDf9hv+meN8a4hd6Kq5xP3qYrYo7699Ex2Anm+s+PcJU7Bn7pRpYnHWnEg7Afa5V
+	 4/Ij/e3NMWSJBSTqXp/SPib1HUMYt5y3JrPQCcSSuUCr/aUqqDQ3wH6IADp+u+kIqWU2h
+	 pcLHkRBCzs8rhmAhpF2+5fil9Jhmx11wZXlDg1DLFzYcBrBGB9jQoju1K60NKqpDR6zvM
+	 Qo/X/Gx1fvDNbEvrTawk64lAgixEcR6i9FSm0Ugw33pNT7EY/uy9t7qGtr49fWWiweQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796544140;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=zxYCJSptGp/WXFvzOtSRTZFZNWjw9S9/clEVirW1JLA=;
-	b=qNJiLkCR4/eY2cWUC5XKemwdRVzPRWl2IWjOKcoOdFSOKgkxhgVJi7ERIHkDms9R+AVy
-	 uiwf/c/QB7uBfV3vgnD8+CGjNkJ1g6MOHfNL4CQWZ8txTE7iiS/GZQT52qEU33w9smsaU
-	 8ZIhe518khZJF5WTR+sOHwmFi7Ns7YhvosdR0KT6HUOTMUwc5E9IKZBTEd8heWpvYo4y3
-	 P9yZO02IxTzH9oxztEOEpL359NJSBF/3klnxwAeozuiwE8q7C72au0M1tucWA+hbT6iF0
-	 fTmUgk2CDE6g068OfxfN2j9W/NX0xDUEfPYu6Tf78Mu6zxzE9c5cAJ42MbkDhExIdZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796544234;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=5ky1EXY8GTR+61MVgDwq6UGMcMqEU+mOEwOrSn1IkyA=;
+	b=GUISsPw6qdNCc1FGWLPJ5V2ToEfEpY+E+qt8n9vVJZi5/j3lTnXcm9HEIM1Alew7BBK+
+	 GAyIE4otUrVuQ7/d6xIxtzKIF8i/Ar8DCk4axRy75JsecB+aI2mIOr35KcFiGMKEH+hcH
+	 p5Iq0fQOhEJDfzdmvX9MX+gYyx5WB67xvf8kE1nbonXxvPQlMvuD78FSkbhEte83bGxpk
+	 YWlZ/+wLow1i/I39EFxvrfYksJN5GSB3uOkJhrgqhRK4lFG0qUn/1Qfo2fOvKLk2WaI7Q
+	 M8eTWFGriz5/iqvtUDQY8c1EtdUjVu1pa4Ruz6thF7u/COGptKHMQWDRbNUHykNjsDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQxnO8n4;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JQr4CSL4;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A58B9606A31F
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 08:02:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A58B9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A6E1606A31F;
+	Sun,  6 Dec 2026 08:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A6E1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQxnO8n4
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so17590045e9.0
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 00:02:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796544138; x=1797148938; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zxYCJSptGp/WXFvzOtSRTZFZNWjw9S9/clEVirW1JLA=;
-        b=aQxnO8n4SDx69aggz9L7p2Po8SCwodcuqZjMHP56utrqTrljy/mbs//zZzlMtOX9S5
-         S4FnqsXdcFO+9PRNoC5VkGjODkjpjR59R9wC4HfM1nq+GMrZ3hi/MTjNfAVmaT4FhOVy
-         ofow3bD7nXRyYDIfnilE//ye7TdZB+QQCpbCfu7JN0h5/tUGMRNwLksKSHVvI7W0N4He
-         Q2pJ5N60tumTMpXr5tLc+gsfQAvklY0n/mWt0ERTUla5m3CPOMn4YSPaeNwmqWVgePPa
-         SnuuwNrmV80azTn+28NB4QyGZK+eZxpOeIamf7aGaDJpIqUJrCQuj751RTiUuLXA2H9c
-         2KJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796544138; x=1797148938;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zxYCJSptGp/WXFvzOtSRTZFZNWjw9S9/clEVirW1JLA=;
-        b=HSOdKep3cGcrBtPNX4uaRz39R5oaOhFkcsaM0izby1deKm+6MmYPL++0nBvgFcQtMD
-         sVzH14nqBHWTchExx0EZmb/+hq1Oqyj15rdMzhRGA7UGOQ+mBU1sua07EPWHZGTAmNAC
-         GI/g4Uyw/kbZ5SZhSdTaHLrG2GenBLeAaOr54+rqUezy7epwKwOqd8YTx9etCR8F/sFA
-         9YWkRGCy5V6Hi7V+uv+KjhqPRe5O01J9p8WR1yDYR6CHW6RyOT0fMwT0j5JCxhZgAgdA
-         EFiDbyzCe7GM8rcrmcHHkoEIDRaxyJBeXngHmwc7uyYfyyB0+CHGHNefqPMnUSvXinIQ
-         DErw==
-X-Gm-Message-State: APuU4Z8Q3WbpmP+E48xhuIUaEF0GM6QU/P1iyqqL/IyG9sqB/TCMKQRw
-	mYuE3FCioQY9I05OXCzHgwoTVP/JWQhEme8NVgGxkp6qMyeDI20Wag36LSx4gaPF
-X-Gm-Gg: AZFdTZeDKIJLxDcz4quePR5zw5KAXyMhz70tqYmI0NURlpsovZdhvMvMgE0jk+SWjiw
-	/+L0jNLrJRKbqyWpNpIg68bIecmGqoTjYEfPNitgZhxRIGwnnQaKjlsghMJTcoXa8Lt0zvYPdYg
-	20VTJ4QiNalHwY7hh6hq61u3anK/YZHz5Y1s0q0UaWppjuGOkQNksBJFajQtboiGPUV+6lGEsY+
-	vtW6Tv7YX6wBfhaQ9FvG8tICHEhlAAoxJUTKEDvcEeMneL45tJtYK81wJPDcXJn0IJJlZA/qpHF
-	US/Xx0aYbnGmQ3JsbQVaI/UKkGsHCrKuzVbs34rfS4ETM4tAx9eAmlNp80TVxzqHGvQNgLtOP/p
-	EvGIE2HddWs5cL+Vn/YKU7ML2vE0VNX32QuPiEkWn8zCad1dmCpLQLfQcR+lg1G6kBI3ZIQdzr8
-	nNyULPgWwT4ojPINPRsiQ2zzXs2u7lNEcrn5KNZpXrcINn3OVQ6H7xCBVetu3a60nPsXfeuvt5m
-	uuFvedcFaBSCe34lKu4H31e3VouOs4R0HnmjIRWxclpUjV4XCf6367UAT3a3K1wMckj120Qx77i
-	8TmhpyvlDhjGDNrn/4yo+FNiUuyY06DyvGM/hsbEENk358V0i6LYuFVItbf0rp85f0Rz1CrUyp/
-	mJEDiBhHqwOvKwUAsUKQn0oD4WhlI0wOAEV4rfo6bIkzU6Y5Fvo7jpdr7lzlT0PJKxDSYXHVVP8
-	8Gsh5RI6Ots89PJ1bKJxgbUoXOvmOnTWiMPoYZ+xE+pEdefT71Hq66fg==
-X-Received: by 2002:a05:600c:1f8d:b0:4bb:f0eb:cfe with SMTP id 5b1f17b1804b1-4bbf0eb0d1cmr96094015e9.29.1796544137754;
-        Sun, 06 Dec 2026 00:02:17 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-2d0b-e46f-9c83-5136.ipv6.o2.cz. [2a00:1028:8388:a84e:2d0b:e46f:9c83:5136])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2ac245sm167029245e9.13.2026.12.06.00.02.17
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 00:02:17 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: stable@vger.kernel.org
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	linux-wireless@vger.kernel.org
-Subject: Please apply four rtw88 commits to 6.18.y
-Date: Sun,  6 Dec 2026 09:02:16 +0100
-Message-ID: <20261206080216.41371-1-pepe.schlehofer@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JQr4CSL4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=5k
+	y1EXY8GTR+61MVgDwq6UGMcMqEU+mOEwOrSn1IkyA=; b=JQr4CSL4owuuGFU4B3
+	PfmL/geK6s29vCIPfB/sNaTfr5dnyav9FAKprXpGBesRMaCYwEvlx62Gd+1TsxX8
+	VtwCC+zV+BKnCF3IGMZsD8QzNqHIps95JCrnmMq56NSYIQmpP1LIHRr7lyVrbTqK
+	6+u7VYAuaegx87xVULvHYHvZc=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3d4zHFhVr6oHGMw--.27282S2;
+	Sun, 06 Dec 2026 16:03:20 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Harry Wentland <harry.wentland@amd.com>,
+	Leo Li <sunpeng.li@amd.com>,
+	Rodrigo Siqueira <siqueira@igalia.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Cc: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/amd/display: use kvfree() to free kvcalloc() DTN log buffer
+Date: Sun,  6 Dec 2026 16:03:18 +0800
+Message-ID: <20261206080318.94419-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -96,39 +68,59 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3d4zHFhVr6oHGMw--.27282S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uFW3JFW5Cr4UurWftw17GFg_yoW8Cw4xpw
+	s5Jr15XryUZFnFqa47C3WruFyUGa93XFWjkrWUCw1avw15Arn8J3s8C3y0gr9rWFZrCa13
+	XFZrJay29Fyq9w7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j6CJPUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QjXKGsVFsi6fAAA38
 
-Hi,
+dm_dtn_log_append_v() allocates log_ctx->buf with kvcalloc(), which may
+fall back to vmalloc() for large DTN logs.  Both dm_dtn_log_append_v()
+on reallocation and dtn_log_read() on completion free it with kfree()
+instead of kvfree(), which corrupts allocator metadata if the buffer is
+vmalloc-backed.
 
-please consider these four commits, in this order, for the 6.18.y stable
-tree:
+Use kvfree() in both places, matching amdgpu_dm_helpers_test.c.
 
-  bf14367719fa ("wifi: rtw88: validate RX rate to prevent out-of-bound")
-  aa7d92e83811 ("wifi: rtw88: Add more validation for the RX descriptor")
-  658e3c836969 ("wifi: rtw88: coex: Ignore BT info byte 5 from RTL8821A")
-  8adb609f645b ("wifi: rtw88: Add BUFFALO WI-U3-866DHP to the USB ID list")
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-They are in mainline since 7.1, 7.2, 7.1 and 6.19. The second one
-needs the first to apply. All four apply to v6.18.66 in this order with
-offsets only, and rtw88 builds without a warning (arm64 defconfig with
-every rtw88 driver enabled, W=1). This is build-tested only.
+Fixes: 46659a83e466 ("drm/amd/display: Support reading hw state from debugfs file")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c | 2 +-
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Some RTL8821CE cards return bursts of garbage RX data
-(https://bugzilla.kernel.org/show_bug.cgi?id=221286). 6.18.y passes it
-on to mac80211 and to the C2H handler, which gives the "Rate marked as
-a VHT rate but data is invalid" WARN in ieee80211_rx_list(). The NULL
-pointer crash from that report is already fixed in 6.18.53 by
-d5e6f353ce1e. Together the first two commits drop such frames.
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
+index 36f32ed4b..9c3346bd5 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
+@@ -4279,7 +4279,7 @@ static ssize_t dtn_log_read(
+ 		}
+ 	}
+ 
+-	kfree(log_ctx.buf);
++	kvfree(log_ctx.buf);
+ 
+ 	return result;
+ }
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
+index 52c084f3b..5881cc0a6 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
+@@ -587,7 +587,7 @@ void dm_dtn_log_append_v(struct dc_context *ctx,
+ 
+ 		if (buf) {
+ 			memcpy(buf, log_ctx->buf, log_ctx->pos);
+-			kfree(log_ctx->buf);
++			kvfree(log_ctx->buf);
+ 
+ 			log_ctx->buf = buf;
+ 			log_ctx->size = total;
 
-The third fixes Bluetooth audio dropouts on RTL8821AU, which 6.18
-supports. The last one adds a device ID.
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
-AUTOSEL picked the first and the third for 7.0-6.18 in April, but they
-did not make it into a release.
-
-I only ask for 6.18.y. RTL8821A support starts with 6.13, and the two RX
-patches would need a real backport for 6.12 and older. I noticed the gap
-because OpenWrt 25.12 takes its wireless drivers from 6.18.y through
-backports.
-
-Thanks,
-Josef
