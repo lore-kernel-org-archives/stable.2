@@ -1,74 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796523740;
-	b=SEcKHvSSEwCe87aUUGEPIWDSaRpFFDjpN9ujPziep6VFCNBlFSs0WAXng7L6oR6Dvdxq
-	 sVYvmVR0E5EHXg3Y1ebXpScHbr11U4BMrHl25pqfme58PRdi4JjM/uXQZ4UG/SI6iBMC1
-	 2NEk9CIkrE5c5nxZZr+wYbhq3FtuPjk9UnxkOz6bZGbTN0UdolU9j2NGFFydkKi4Bqxq1
-	 aFm2o85gulWgpgPbHPjM1N1YYBTURsg1GLZKvXsI0QNSlzCQCI2XdRCO+AN85EbCixs9G
-	 VeqeNG0FX8LG7BZmxW8UmUgDgUVRQcdxu/eyB14DxhSzfAlfauRjdLx29KBuCPj9InQ==
+	t=1796523986;
+	b=ASq+9K2+3VzSZXQeXtbHTsskoShnjurZv7H6JQy1eRCYXXJxmmYNiFUd1YGVxCeuMXJa
+	 F7UPnnX+JV9lYIyCOBXfJDcBdCpwSyf4eWQYtnqsY4NRbnZ/NVzWNFJEwu90mLI/mfM2Q
+	 bpnpZz7F2WiWw2Pd0gJTQglyTJ9vckDY+dMv774GyJbbUXyU8gMd4r2ymAnOvpa+4TvCG
+	 cPy4WJcBKQ6KT1NQBv1panXD0dEL8qELF3p/nRDzKBkTS3qCMv3OcXbxNtsqBO1rzy6XE
+	 fmHx5j+K6dHqaJe7AyMITLPXApnZ0zN5VBsA0ee3rs5QcqsoHpO7oxsuhKDLb8hxKTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796523740;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=AF3jkXs2PMZWuNmC3gQQJOJMTRkC259ui5cSmCWSwcE=;
-	b=l3zrG/6mt0AndPgenbc/DnXcOH/7NhFeS7FIfz/a/IPBHmJ88LUAxEOnGc3ME/51gQPN
-	 5sSxcWMkOikl3M6H5jvB01RD42lBtVro2QkpfxA/HJIi69goVh+6ucFxpIvaYmTScjS6X
-	 6DbKGJq6zr4RCDr1KE5AmcNHLqunAOCfZhRVxW+sW6+bI/fbIphGj+lGh0zzUW5+YzNSM
-	 17d2qlj4THH9g3Kct7eKDbWqEKctKyxYKsyOrMDEfxDd17VoHBhW9DZxYjFWDewI/dZYu
-	 iiyL6vN+qoY/NJ5SNE5+H4f/wWFBcOGjaoFX58gjD6YZaRaRVL6TDZny+b72B/wpW/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796523986;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=iMz1Oa4ntTfX61+F479jiTR7vC4nkyCGGn60qRfta3M=;
+	b=1o8OFArfQtYHb0rKZ0S0EtVDPt0p6liYJUhMdumHcDwrRMg2tQsyDQOSZ3asGsTSB3XL
+	 fu33+CLNpGVKHoPwAyKklGWWG4vbOXP8UHpBAFBc4kNXx0TrwlXOTRnvS6YqHLwSXX6Hu
+	 HCwbRN2CD/0SFfLUmH/RX4ZPW/eq6/MuSHO6GXPR06GhE+s12frTRL9rwYwewMdhxs3si
+	 iZlKK2z6bh3cosO9fyVQUFAaxTT3CC4AtIY/d8cjReFkfMADmTClan9KUL/e/c/7vWSUO
+	 QoILIvaUwIRh8oUoiDQfV9u2l05Oqmp+wHDaVLySB5u0V6/GYl8MhJcd3l7Wb6CElkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WZQ0nnuo;
-	arc=none smtp.remote-ip=209.85.219.71
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="fbO/g7tx";
+	arc=none smtp.remote-ip=95.215.58.102
+Received: from mta1.migadu.com (out-102.mta1.migadu.com [95.215.58.102])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C6EF606A31F
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 02:22:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C6EF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79DB606A31F
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 02:26:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C79DB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WZQ0nnuo
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-92106c98714so45938326d6.3
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 18:22:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796523738; x=1797128538; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AF3jkXs2PMZWuNmC3gQQJOJMTRkC259ui5cSmCWSwcE=;
-        b=WZQ0nnuo1nEhcPN4noGoelRJcwf2HiuSOgaJ4Hda4jIlkwStw+Qp5guMWad2tdOCTd
-         OQEscwAwKzMEaJG8wDfn8RCNw7aRZ6I2oB4H7BZ5cca6VdGmdALLHA6KZ6UJtqpnH1e4
-         YnP1gxOCegwn0X7cLBEbhN6FiOzLXM0859dLMXF1McFUXhoH/JPlhOnwAgst1ThRGISr
-         ZEs3ksmhv0xthvbeB//z+vsmwtmlPEMaiEcg/gsJ2wUA0nl+JwpDLvD5VS9ugwb7OSKj
-         l4X8YqThn3cK67jLCIRRNHIJLO3yscofFIE8aoweKE/cEriqL/vLbgsp5zpYIwOHuO18
-         Th7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796523738; x=1797128538;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AF3jkXs2PMZWuNmC3gQQJOJMTRkC259ui5cSmCWSwcE=;
-        b=ZU8FKMkJ2kRcQYnbSSBpjm4x0DxHIPylgmPCOQi5W1TgKmW6Pa3pWS5dIBClLEt3iO
-         qSOpddR1rXzAC9oQr9lEK1FzSS9w764skrtDdPv+qncn6cd+SOAFDk5NAsA2XIABaRit
-         UeSona7GJXR4Af18KDbV9JhfHXJyeyWJLwossWHJ2Pcc/zA+BIODNtQwO29caumRUtFh
-         GriVQV+efTOoKH7qXOSsUYTY7kELHJPKxR6iMmMd7KI8sfhISeom3PzRRwK9SP25FXS0
-         1F/Yt2eOABQkPdCkoJeEcDqyGHEkerQniJkxCZcVRuWS2y5srWTaAk0S5BWyRJpVpuqu
-         lDvA==
-X-Forwarded-Encrypted: i=1; AL+hErFq1JqDAwOU73mqNa2jEXai17DQCgNczCRWB3G9EUf24Iab+mQBrj1pBQjNszMSGmIGYqGvF8U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEaOc8FV+hecpHa0utPBjXS901pHc0IbW+LykrwnPd11EkT1NmV
-	PPHjLje+BRJS7bdpvY4M8Ilzm4xeN9Gt4UmLyYaH7dLhefafjSukxhJaakbWrBCvU36BQG2yi7T
-	0E3iX5CVw7A==
-X-Received: from qvqd2.prod.google.com ([2002:ad4:50a2:0:b0:921:6405:b9a0])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:2b81:b0:921:d305:b4fa
- with SMTP id 6a1803df08f44-921e26878b6mr101110246d6.48.1796523738053; Sat, 05
- Dec 2026 18:22:18 -0800 (PST)
-Date: Sat, 05 Dec 2026 21:22:17 -0500
-In-Reply-To: <20261127-igb-skb-pad-v1-1-7e069eaf16d7@aweta.nl>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fbO/g7tx
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=AmLhGLm4DaWVnnu4lImx/4akIwLkrwpNNReGlINdlxs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796523982; v=1; x=1797128782;
+ b=fbO/g7txxXBk+w+6/o/NQdj19k4+lA1WFXpW6KScR5NOz8Yvt/3SRzCMcAeI3IgJEqE+zFSo
+ Oa+KMxrgBPLcuRWDL0RGoeKVi/cC57qc0NL2Jeg2aO/rUp/fZJYl/a7HqcTblzdUynPBWDBdZPY
+ orBOG00+quwJ5T4bzxy30UaY=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id faa71b1fc85788c5;
+	Sun, 06 Dec 2026 02:26:22 +0000
+X-Mizu-Trace-ID: faa71b1fc85788c5
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,185 +57,228 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261127-igb-skb-pad-v1-1-7e069eaf16d7@aweta.nl>
-Message-ID: <willemb.100da25edad7b@google.com>
-Subject: Re: [PATCH net] igb: leave room for the Rx timestamp header in 2 KiB
- build_skb buffers
-From: willemb@google.com
-To: Tjerk Kusters via B4 Relay <devnull+tkusters.aweta.nl@kernel.org>, 
-	Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Sven Auhagen <sven.auhagen@voleatech.de>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
-	bpf@vger.kernel.org, stable@vger.kernel.org, 
-	Tjerk Kusters <tkusters@aweta.nl>
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v3] mm/memory-failure: fix races when handling free
+ HugeTLB folios
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261205173355.b23201f43437ce8a182a7d27@linux-foundation.org>
+Date: Sun, 6 Dec 2026 10:26:05 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Muchun Song <songmuchun@bytedance.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ Miaohe Lin <linmiaohe@huawei.com>,
+ Mike Rapoport <rppt@kernel.org>,
+ David Hildenbrand <david@kernel.org>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ Joao Martins <joao.m.martins@oracle.com>,
+ linux-mm@kvack.org,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <E5A4AC14-C85D-4FF6-8C1B-878AF16F5E16@linux.dev>
+References: <20261205121205.83068-1-songmuchun@bytedance.com>
+ <20261205173355.b23201f43437ce8a182a7d27@linux-foundation.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-Tjerk Kusters via B4 Relay wrote:
-> From: Tjerk Kusters <tkusters@aweta.nl>
 
-> On 2 KiB build_skb Rx rings (PAGE_SIZE < 8192, legacy-rx off),
-> igb_skb_pad() places the DMA start so that exactly
-> IGB_MAX_FRAME_BUILD_SKB bytes (1536 on x86_64) are left before
-> skb_shared_info, and RLPML, or the PF pool limit in VMOLR when VFs are
-> allocated, is set to the same value. With Rx timestamping on, 82580 and
-> later MACs write a 16-byte timestamp header in front of the frame, so a
-> frame of more than 1520 bytes (without FCS) runs into skb_shared_info.
-> napi_build_skb() then zeroes the start of skb_shared_info, which holds
-> the last bytes of the frame, and __skb_put() moves skb->tail past
-> skb->end.
 
-> The MAC has checked the TCP or UDP checksum before that, so the payload
-> is delivered with its last bytes zeroed and without an error. Any
-> sender on the link can trigger this with frames of 1525 to 1536 bytes on
-> the wire, for example double-tagged frames or a peer with a larger MTU.
-> Any Rx timestamp filter is enough, as these MACs then timestamp all
-> packets. With XDP_TX, or XDP_REDIRECT to a device or CPU map,
-> xdp_update_frame_from_buff() hits the "missing reserved tailroom" WARN
-> for each such frame and drops it.
+> On Dec 6, 2026, at 09:33, Andrew Morton <akpm@linux-foundation.org> =
+wrote:
+>=20
+> On Sat,  5 Dec 2026 20:12:05 +0800 Muchun Song =
+<songmuchun@bytedance.com> wrote:
+>=20
+>> try_memory_failure_hugetlb() does not hold a folio reference when
+>> get_huge_page_for_hwpoison() returns MF_HUGETLB_FREED, but it still
+>> locks the folio and may clear its HugeTLB HWPoison state after =
+dropping
+>> hugetlb_lock.
+>>=20
+>> A concurrent pool shrink can dissolve and free the folio during this
+>> window. Locking it can race with the page allocator's free checks and
+>> cause a bad-page report and a leak, or modify a page that has already
+>> been freed or reused.
+>>=20
+>> ...
+>>=20
+>> Perform free-folio filtering and HWPoison cleanup in the same
+>> hugetlb_lock critical section that identifies and marks the folio.
+>> This prevents concurrent dissolution and vmemmap restoration during
+>> cleanup.
+>>=20
+>> Only lock in-use folios, whose lifetime is pinned by a reference.
+>=20
+> I did A/B testing of this.
+>=20
+> : A test paused memory-failure handling after it found a free HugeTLB
+> : folio.  Pool shrink then freed that folio to the buddy allocator.  =
+On
+> : A, memory-failure handling resumed and locked the freed folio, =
+despite
+> : its zero reference count.  On B, the same ordering occurred, but the
+> : patched code returned without locking the freed folio.  B's =
+injection
+> : returned EBUSY, so the result confirms the lock safety fix, not
+> : successful page recovery.  Neither run showed reuse of the freed =
+page.
+>=20
+> Tested-by: Andrew Morton <akpm@linux-foundation.org>
+>=20
 
-> Before commit 9cbc948b5a20 ("igb: add XDP support"),
-> IGB_MAX_FRAME_BUILD_SKB left room for the header. That commit fixed the
-> frame size at 1536 bytes and gave the rest of the 2 KiB buffer to the
-> headroom. Reserve the header again in igb_skb_pad(). IGB_SKB_PAD is the
-> same for all build_skb rings, so the headroom goes from 192 to 176 bytes
-> on x86_64 for 2 KiB and for 3 KiB rings, and XDP programs have 16 bytes
-> less for bpf_xdp_adjust_head() and metadata. It was already below
-> XDP_PACKET_HEADROOM. The frame limit, the buffer size selection and the
-> MTU range for XDP do not change. IGB_2K_TOO_SMALL_WITH_PADDING already
-> counts the header, so the headroom stays at least NET_SKB_PAD.
+Thanks for your testing.
 
-> That commit also took the header out of igb_rx_bufsz(), which is the
-> length of the DMA sync when a buffer goes to the hardware. Add
-> igb_rx_dma_len() for the two syncs. igb_rx_bufsz() itself stays as it
-> is, because it is also the frame size limit for XDP.
+>=20
+>=20
+> I hit another issue while testing.  Please check the proposed fix:
+>=20
+>=20
+> From: Andrew Morton <akpm@linux-foundation.org>
+> Subject: mm/memory-failure: don't leave a filtered HugeTLB page =
+poisoned
+> Date: Sat, 05 Dec 2026 14:50:00 -0800
+>=20
+> When hwpoison_filter() rejects an error in a HugeTLB page,
+> memory_failure() returns -EOPNOTSUPP but leaves the page marked as
+> poisoned.
+>=20
+> The filter rejects a page when a tester has used the hwpoison-inject
+> module's corrupt-filter-* debugfs files to limit a memory failure test =
+to
+> one filesystem, one memcg or pages with certain flags, and the page is =
+not
+> one of those.  Nothing else registers a filter, so only such tests are
+> affected.  Found by reading the code.
+>=20
+> Depending on where the error was, the folio stays poisoned, or a tail =
+page
+> still has PG_hwpoison set when the folio is later freed to the page
+> allocator.  free_pages_prepare() only refuses a PG_hwpoison page at =
+order
+> 0, so that page goes onto the free lists.  When it is later allocated, =
+a
+> kernel with page checking enabled (CONFIG_DEBUG_VM, init_on_alloc,
+> init_on_free) quietly discards the allocated block and retries, so the
+> memory is lost.  Other kernels hand the page out with PG_hwpoison set.
+>=20
+> A/B testing result: the same hwpoison filter rejected injections into
+> four distinct HugeTLB folios on A and B kernels.  On A, injections =
+into
+> the head of both a free and a mapped folio left KPF_HWPOISON set.  On
+> B, the head flag was clear after those injections.  Tail injections =
+did
+> not leave the head flag set on A, so the observed A failure concerns
+> the head cases.
+>=20
+> Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism =
+of raw error pages")
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 
-> Tested on an I350 with kernel 7.3.1 (igb in net is the same apart from
-> the treewide kmalloc_obj conversions) at MTU 1500, with the Rx timestamp
-> filter set to ALL. A peer sent UDP datagrams of 0xff bytes in frames of
-> 1521 to 1532 bytes (without FCS). Before this patch they were delivered
-> with their last 1 to 12 bytes zeroed, starting 1520 bytes into the
-> frame, and pings with a 0xff pattern of those sizes failed. With this
-> patch all of them arrive intact, also with an XDP program attached.
-> Frames of 1533 bytes and more are dropped by the MAC, as before. With
-> the timestamp filter off, and at MTU 3000 (3 KiB rings), nothing
-> changes. Frames that a VF sends to the PF, of up to 1536 bytes, arrive
-> intact with and without this patch; the MAC does not put the header in
-> front of them.
+LGTM. But some nits bellow.
 
-> This was found by the Sashiko AI review of another igb series.
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-> Link:  
-> https://lore.kernel.org/all/179551973551.3135.7270095499525377709@kernel.org/
-> Fixes: 9cbc948b5a20 ("igb: add XDP support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tjerk Kusters <tkusters@aweta.nl>
-> ---
-> The Sashiko AI review reported this on v4 to v7 of my igb Rx timestamp
-> series; it is older than that series. Most recently:
-> https://lore.kernel.org/all/179551973551.3135.7270095499525377709@kernel.org/
+Thanks.
 
-> This patch is independent of that series and applies on its own.
+> Cc: Miaohe Lin <linmiaohe@huawei.com>
+> Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+> Cc: Muchun Song <muchun.song@linux.dev>
+> Cc: Oscar Salvador <osalvador@suse.de>
+> Cc: David Hildenbrand <david@kernel.org>
+>=20
+> mm/memory-failure.c |   36 ++++++++++++++++++++++++++++++++++--
+> 1 file changed, 34 insertions(+), 2 deletions(-)
+>=20
+> --- =
+a/mm/memory-failure.c~mm-memory-failure-dont-leave-a-filtered-hugetlb-page=
+-poisoned
+> +++ a/mm/memory-failure.c
+> @@ -2003,6 +2003,38 @@ static int hugetlb_update_hwpoison(struc
+> 	return ret;
+> }
+>=20
+> +/**
+> + * hugetlb_undo_hwpoison - undo hugetlb_update_hwpoison() for a =
+filtered error
+> + * @folio: the hugetlb folio which hugetlb_update_hwpoison() marked
+> + *
+> + * hwpoison_filter() rejected the error for which =
+hugetlb_update_hwpoison()
+> + * returned 0.  @folio was not poisoned before that call, so all of =
+the
+> + * HWPoison state which it has now came from that call.  Remove it.
+> + *
+> + * folio_clear_hugetlb_hwpoison() must not be used for this.  It is =
+for a
+> + * folio which is being freed to the page allocator: it moves =
+PG_hwpoison to
+> + * the raw error pages, and it does nothing if the folio's vmemmap is
 
-> At MTU 1500, iperf3 TCP and UDP from a peer run at line rate (938 and
-> 950 Mbit/s) with and without this patch, with the Rx timestamp filter
-> off and on, and the receiver's CPU load does not change measurably
-> (6 runs of 10 s per case, the differences are within the spread).
+I think these comments were generated by AI, so they're not very =
+concise. I feel
+we should rewrite them.
 
-> The patch and its description were prepared with the help of an AI
-> coding assistant (Claude). I reviewed them and ran the tests described in
-> the commit message on my test bench.
-> ---
->   drivers/net/ethernet/intel/igb/igb.h      | 21 +++++++++++++++++----
->   drivers/net/ethernet/intel/igb/igb_main.c |  4 ++--
->   2 files changed, 19 insertions(+), 6 deletions(-)
+This information is suitable for commit message, but it seems a bit too =
+clunky
+to put directly in the code.
 
-> diff --git a/drivers/net/ethernet/intel/igb/igb.h  
-> b/drivers/net/ethernet/intel/igb/igb.h
-> index 8c9b02058cec..74e441a140c1 100644
-> --- a/drivers/net/ethernet/intel/igb/igb.h
-> +++ b/drivers/net/ethernet/intel/igb/igb.h
-> @@ -153,9 +153,9 @@ struct vf_mac_filter {
+> + * optimized.  Here @folio stays a hugetlb folio.  Only its first =
+four struct
 
->   /* Attempt to maximize the headroom available for incoming frames.  We
->    * use a 2K buffer for receives and need 1536/1534 to store the data for
-> - * the frame.  This leaves us with 512 bytes of room.  From that we need
-> - * to deduct the space needed for the shared info and the padding needed
-> - * to IP align the frame.
-> + * the frame, plus IGB_TS_HDR_LEN for the timestamp the hardware can  
-> place
-> + * in front of it.  From the rest we need to deduct the space needed for
-> + * the shared info and the padding needed to IP align the frame.
->    *
->    * Note: For cache line sizes 256 or larger this value is going to end
->    *	 up negative.  In these cases we should fall back to the 3K
-> @@ -190,7 +190,7 @@ static inline int igb_skb_pad(void)
->   	if (IGB_2K_TOO_SMALL_WITH_PADDING)
->   		rx_buf_len = IGB_RXBUFFER_3072 + SKB_DATA_ALIGN(NET_IP_ALIGN);
->   	else
-> -		rx_buf_len = IGB_RXBUFFER_1536;
-> +		rx_buf_len = IGB_RXBUFFER_1536 + IGB_TS_HDR_LEN;
+The number "four" here is hardcoded, which isn't ideal. We probably =
+don't need to
+mention HVO details, since this function doesn't actually manipulate any =
+related
+data structures.
 
->   	/* if needed make room for NET_IP_ALIGN */
->   	rx_buf_len -= NET_IP_ALIGN;
-> @@ -421,6 +421,19 @@ static inline unsigned int igb_rx_bufsz(struct  
-> igb_ring *ring)
->   	return IGB_RXBUFFER_2048;
->   }
+> + * pages are written and those are never in the shared vmemmap tail =
+page.
+> + *
+> + * The rejected error was not added to num_poisoned_pages, so it is =
+not
+> + * subtracted here.
+> + *
+> + * Context: The caller holds mf_mutex, and either a reference on =
+@folio or
+> + * hugetlb_lock.
 
-> +/* Number of bytes the hardware can write to an Rx buffer. On 2K  
-> build_skb
-> + * rings the frame is limited to IGB_MAX_FRAME_BUILD_SKB, and the  
-> timestamp
-> + * header comes in front of it.
+We usually use lock-assert. We only use comments when the code can't =
+express it.
+
 > + */
-> +static inline unsigned int igb_rx_dma_len(struct igb_ring *ring)
+> +static void hugetlb_undo_hwpoison(struct folio *folio)
 > +{
-> +#if (PAGE_SIZE < 8192)
-> +	if (ring_uses_build_skb(ring) && !ring_uses_large_buffer(ring))
-> +		return IGB_MAX_FRAME_BUILD_SKB + IGB_TS_HDR_LEN;
-> +#endif
-> +	return igb_rx_bufsz(ring);
+> + 	struct raw_hwp_page *p, *next;
+> + 	struct llist_node *head;
+> +
+> + 	head =3D llist_del_all(raw_hwp_list_head(folio));
+> + 	llist_for_each_entry_safe(p, next, head, node)
+> + 		kfree(p);
+> + 	folio_clear_hugetlb_raw_hwp_unreliable(folio);
+> + 	folio_clear_hwpoison(folio);
 > +}
 > +
->   static inline unsigned int igb_rx_pg_order(struct igb_ring *ring)
->   {
->   #if (PAGE_SIZE < 8192)
-> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c  
-> b/drivers/net/ethernet/intel/igb/igb_main.c
-> index 131df3e09ba1..67fd24d71746 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_main.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-> @@ -5084,7 +5084,7 @@ void igb_clean_rx_ring(struct igb_ring *rx_ring)
->   		dma_sync_single_range_for_cpu(rx_ring->dev,
->   					      buffer_info->dma,
->   					      buffer_info->page_offset,
-> -					      igb_rx_bufsz(rx_ring),
-> +					      igb_rx_dma_len(rx_ring),
->   					      DMA_FROM_DEVICE);
+> static unsigned long folio_free_raw_hwp(struct folio *folio, bool =
+move_flag)
+> {
+> 	/*
+> @@ -2076,7 +2108,7 @@ static int get_huge_page_for_hwpoison(un
+> 	 * and reuse.
+> 	 */
+> 	if (ret =3D=3D MF_HUGETLB_FREED && hwpoison_filter(page)) {
+> - 		folio_clear_hugetlb_hwpoison(folio);
+> + 		hugetlb_undo_hwpoison(folio);
+> 		ret =3D MF_HUGETLB_FILTERED;
+> 		goto out_unlock;
+> 	}
+> @@ -2164,7 +2196,7 @@ retry:
+> 	folio_lock(folio);
+>=20
+> 	if (hwpoison_filter(p)) {
+> - 		folio_clear_hugetlb_hwpoison(folio);
+> +		hugetlb_undo_hwpoison(folio);
+> 		if (migratable_cleared)
+> 			folio_set_hugetlb_migratable(folio);
+> 		folio_unlock(folio);
+> _
 
->   		/* free resources associated with mapping */
-> @@ -9225,7 +9225,7 @@ void igb_alloc_rx_buffers(struct igb_ring *rx_ring,  
-> u16 cleaned_count)
->   	bi = &rx_ring->rx_buffer_info[i];
->   	i -= rx_ring->count;
 
-> -	bufsz = igb_rx_bufsz(rx_ring);
-> +	bufsz = igb_rx_dma_len(rx_ring);
-
->   	do {
->   		if (!igb_alloc_mapped_page(rx_ring, bi))
-
-> ---
-> base-commit: cc7fe6e741730fef549e484379281736d32746f0
-> change-id: 20261127-igb-skb-pad-8d96ea0a6e05
-
-> Best regards,
-> --
-> Tjerk Kusters <tkusters@aweta.nl>
-
-This probably targets intel-wired-lan
