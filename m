@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796574305;
-	b=Aua/RWXeVDVu+NgfVhrQ6A7M+RjtHX8ESqbsJDj0EVmxw7P5bIu3v3OlJmxhE6T04PtM
-	 5SFdvDR4XWHxfXXa4DiWc0lRc8i1ghLMrlgzI51QG6rPpvIJllk/hvghU261KNEZFmCPB
-	 NUs9+RXXSHYy/YlXY+GHiF+9b9Fd1v+Cty+5bRcl8laUJfVa0tlLjoKLfAziMp4ToBkr5
-	 w9OFAK7uyUmHmDtKCc7Duko9IwC8MJv4y8PUeIPNaGlM1nxWeMnVsgkbTmnCURSC2zXlf
-	 egZK6oi5sD2VU3q/u3hSCNatJCTUWISSvk6nvx6OW1sF2TbU6Sb4kL8NWneIm3gwpLg==
+	t=1796574424;
+	b=Ou+1ccg+I/++NiKEc7jSc/LXKlrawwcvFTQUUaxsANpCWh2kojkyPV1DtBZAp1sOGpoI
+	 FcuIaMEFdd2hap1Z0g1G5LG6/11xPsSaCDE+yOEStlDzn0oNF3GIufCSu17vidqdXE2fv
+	 2lK8zehOiEDgssIhfftOvi3yd78n6QjRQUwNlhOnXsdM/SAnBj5yk7V0KCAVporSRGjg+
+	 1y/G0T00znNSH0F97DmD9j7NEu5yAIakA0EXE49qtpc0Z91VDXvC1TXHxP+ZFUIrrNpz5
+	 QHlaggMJEw9z+C6Qa1AymXVrkGMHJlL8m11QJ+pk1mFZSza/UneI/uIZ08cDZOkJL3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796574305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796574424;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=uz+gW5dXkWlZe7SjmpK6ZcJEcGgDSJqACG8tiC8rshc=;
-	b=y53TXpa5RgBNNxjulvXJy+L/+MZQbBHfdsEYE+ABiJOlF25EtlxOa2pybBSCICmSImva
-	 uYwGvZkwzerJGo29L+eowwyBHr0085RuKeX7sKL9UXZXDcplrbtm8MUu577zj0Jyitydx
-	 v1RG1E93E2x5I75bY8NWWJ/cLov/EmLB6PnjoqhB7/T/aJcBpxOhXvjrfSmi0bZS+abrE
-	 /gKyHdd7sybx8g/BCgfqsZ4OF0DT5SLnFO+sZFoRtTrIR29RdA1cMB2iP8K7QvOT0IMOE
-	 a0uxteZ1kBZJ/RIJic0WH7j30qzByPoet5gnAYdJVxjIlbmZY+6Er3WCfijTiz4gLDw==
+	bh=9tngMWxbkQ9KUV1JzMDnkl64b56eh0P5IK0BZ2vNuro=;
+	b=IeLfG4j0wSiD3kUC6VTLgdGLAnQe2XJGEvDYAbG2S40Q0JlhqQK3H7MZCHcYmHddE8s/
+	 jhUtZz7GakX1kmK8AsIt9nIYdyNL2kywl+8mbnNqQoSvXSyiKlJmM/ygHMaDjzaJY+3mn
+	 bTL3wtIe15SV0dh0wV3k4dRlceaiPxI+BU+VhYCGs9Dbs9flj9sGSWc2KL87BaRagLcNS
+	 sDvh7e8mSDKRlikw2iin9wlGOIXrpP5d6Ep14sudZOWxrcaEIh7FtHprZbM7Q3JCzj7AC
+	 IcgyFsAKq9nJb5wLb8Y3Jbjeln6j8JdYYlvBXug58emrqcZX7Q9AQXzEomu4FOmURfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.xidian.edu.cn;
 	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
 	arc=none smtp.remote-ip=162.243.164.118
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 574A3606A31F;
-	Sun,  6 Dec 2026 16:25:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 574A3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE94D606A31F;
+	Sun,  6 Dec 2026 16:27:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE94D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=uz+gW5dXkW
-	lZe7SjmpK6ZcJEcGgDSJqACG8tiC8rshc=; b=SZw3mRx+J2cHO5hU1/PthpMr8M
-	KiJYxYy/mvYeRlwV95BXtUMoG1Ymtd4FUp8GfN6EbLakBJ9qOZnnj8toTCVzj+a2
-	/XALENxPo7mkDaImldq1av4N/S1iTW+kR7g8X/8+iRR/nULuLC6b8VrC2ykEThTQ
-	bRLIB5ZJsjZYMTxhE=
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=9tngMWxbkQ
+	9KUV1JzMDnkl64b56eh0P5IK0BZ2vNuro=; b=YYsP9qPfF5qVzYhaLRwIBN34iD
+	uua0ZvSltGUntECiGIwwmhUYeZ/HPUZXiTMZB+5pMDXGaD5dMeM9USp3iqL45G47
+	z5swerIaiiZq7Ck6fGrfTgDblnicIl+SGlOW3HtnuSxcYBt/Qf9NTLGD7Jxo4f6f
+	avxDLASuEYODvWpq8=
 Received: from user-virtual-machine.localdomain (unknown [113.200.174.72])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAWO5FcjBVrK3EAAA--.386S2;
-	Mon, 07 Dec 2026 00:25:01 +0800 (CST)
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAWPJLTjBVrenMAAA--.389S2;
+	Mon, 07 Dec 2026 00:27:00 +0800 (CST)
 From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org,
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Arnd Bergmann <arnd@arndb.de>
+Cc: Sudip Mukherjee <sudipm.mukherjee@gmail.com>,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	Bin Yu <byu@xidian.edu.cn>,
 	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v3] USB: serial: mos7840: fix use-after-free in write path
-Date: Mon,  7 Dec 2026 00:25:01 +0800
-Message-Id: <20261206162501.2655-1-25031212351@stu.xidian.edu.cn>
+Subject: [PATCH v2] char: lp: fix use-after-free when a port is removed while open
+Date: Mon,  7 Dec 2026 00:26:59 +0800
+Message-Id: <20261206162659.2950-1-25031212351@stu.xidian.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -59,10 +59,10 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkAWO5FcjBVrK3EAAA--.386S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxtFWUurW8Xr15uFW3GrWxZwb_yoW7Kr1Dpa
-	y5Kw4UtryDJw4UGw1DJan0va1UKa1rXFW7ur17t39xZr1Sy34S9wn7Cr90yF1UZr97KFyf
-	tr1vvrZI9r1UJr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:BbQMCkAWPJLTjBVrenMAAA--.389S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3Ar1rXrykCF45uw43XF17Awb_yoW3WF1kpa
+	1Fg3s8trZYqF17ua9rCa1q934Yyr1xJF1xAanrKa4Iywn8GrWYva9rtasI9Fs5Cry8AFW5
+	XF4jga4UCayUJF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
 	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
@@ -76,29 +76,55 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxtFWUurW8Xr15uFW3GrWxZwb_yoW7Kr1Dpa
 	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
 	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
 	IYCTnIWIevJa73UjIFyTuYvjxUk9mRDUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUTD2sVd14JDAAAsJ
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUTD2sVdX8JuwAAse
 
-The write URB pool is allocated at open() and freed at close(), but the
-TTY line discipline can still invoke the driver write() callback after
-close() has returned.  tty_release() calls the driver close() before it
-cancels the flip-buffer work, so a port that is still processing
-received data can flush pending echo characters to the driver and
-dereference the freed URBs.
+lp registers one pardevice per port when a parallel port is announced
+and keeps it in the static lp_table[] array.  The character device is
+destroyed when the port goes away, but a file that was already open
+keeps using the same entry.
 
-A KASAN slab-use-after-free was observed in mos7840_write() while
-reading the transfer buffer of a freed urb, followed by an "urb
-submitted while active" warning when the same freed urb was resubmitted.
+lp_detach() unregisters the pardevice, and device_unregister() frees it,
+leaving lp_table[n].dev dangling.  Closing the still-open file then runs
+lp_release(), which calls lp_claim_parport_or_block() and writes
+dev->waiting in parport_claim_or_block(), touching freed memory:
 
-Allocate the write URB pool at port probe and free it at port removal,
-after the URBs have been killed, so that the URBs live as long as the
-port does.  The write callback can then run at any point up to port
-removal without touching freed memory.
+  BUG: KASAN: slab-use-after-free in parport_claim_or_block
+  Write of size 8 at addr ...
+  parport_claim_or_block
+  lp_claim_parport_or_block
+  lp_release
+  __fput
 
-The issue was found by exercising the driver with a virtual USB device
-during automated testing.  The change has only been compile tested; no
-physical device was available for runtime testing.
+The same dangling pointer is used by lp_write(), lp_read() and the ioctl
+paths.
 
-Fixes: 3f5429746d91 ("USB: Moschip 7840 USB-Serial Driver")
+Keep the port device registered until the file is closed: lp_detach()
+clears LP_EXIST and, when the minor is busy, leaves the unregistration
+to lp_release(), which is what ppdev does for the same problem.  The
+port and the low-level driver stay referenced until then, and
+parport_remove_port() installs dead_ops, so a file that outlives the
+port only reaches no-op operations.  lp_wait_ready() and lp_read()
+return -ENODEV instead of spinning on a detached port.
+
+lp_release() drops the port claim before taking lp_mutex, and lp_detach()
+takes the same lock, so a close cannot block behind an open that is
+waiting for the port this close is about to release.  lp_attach() skips
+a minor that still owns a deferred port device, otherwise re-plugging
+the adapter before the old file is closed would overwrite
+lp_table[n].dev and alias the state of the old and the new open.
+
+---
+v2:
+ - Do not hold lp_mutex across the port claim in lp_release(), so it
+   cannot deadlock with lp_open() waiting for the same port.
+ - Drop LP_PARPORT_CLAIMED when the port is gone, so it cannot leak into
+   the next open of the same minor.
+ - Release the low-level driver's module reference when the deferred
+   unregister happens; port->ops->owner is already NULL by then.
+ - Report -ENODEV from a read or write that outlives the port instead of
+   spinning on it.
+
+Fixes: d6318c0e8318 ("char: lp: detach the device when parallel port is removed")
 Cc: stable@vger.kernel.org
 Co-developed-by: Bin Yu <byu@xidian.edu.cn>
 Signed-off-by: Bin Yu <byu@xidian.edu.cn>
@@ -106,154 +132,196 @@ Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
 Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
 Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 ---
-Changes in v3:
-- Drop the close()/open() poisoning added in v2.  No other usb-serial
-  driver poisons private URBs, and usb_serial_generic_close() only kills
-  port->write_urbs, so gating post-close writes is not the driver's job.
-  This also removes the window where a failed open left the pool
-  unpoisoned.
-- Keep the pool lifetime change and the uninitialized status fix.
+ drivers/char/lp.c  | 79 ++++++++++++++++++++++++++++++++++++++--------
+ include/linux/lp.h |  3 ++
+ 2 files changed, 69 insertions(+), 13 deletions(-)
 
-Changes in v2:
-- Point Fixes at the initial driver commit, which already allocated the
-  pool at open and freed it at close.
-- Set status to -ENOMEM before the new probe error jumps.
----
- drivers/usb/serial/mos7840.c | 72 +++++++++++++++++++-----------------
- 1 file changed, 39 insertions(+), 33 deletions(-)
-
-diff --git a/drivers/usb/serial/mos7840.c b/drivers/usb/serial/mos7840.c
-index ef803e74ab4b..b2ce3ee80338 100644
---- a/drivers/usb/serial/mos7840.c
-+++ b/drivers/usb/serial/mos7840.c
-@@ -500,30 +500,12 @@ static int mos7840_open(struct tty_struct *tty, struct usb_serial_port *port)
- 	struct moschip_port *mos7840_port = usb_get_serial_port_data(port);
- 	struct usb_serial *serial = port->serial;
- 	int response;
--	int j;
--	struct urb *urb;
- 	__u16 Data;
- 	int status;
- 
- 	usb_clear_halt(serial->dev, port->write_urb->pipe);
- 	usb_clear_halt(serial->dev, port->read_urb->pipe);
- 
--	/* Initialising the write urb pool */
--	for (j = 0; j < NUM_URBS; ++j) {
--		urb = usb_alloc_urb(0, GFP_KERNEL);
--		mos7840_port->write_urb_pool[j] = urb;
--		if (!urb)
--			continue;
--
--		urb->transfer_buffer = kmalloc(URB_TRANSFER_BUFFER_SIZE,
--								GFP_KERNEL);
--		if (!urb->transfer_buffer) {
--			usb_free_urb(urb);
--			mos7840_port->write_urb_pool[j] = NULL;
--			continue;
--		}
--	}
--
- /*****************************************************************************
-  * Initialize MCS7840 -- Write Init values to corresponding Registers
-  *
-@@ -699,13 +681,6 @@ static int mos7840_open(struct tty_struct *tty, struct usb_serial_port *port)
- 
- 	return 0;
- err:
--	for (j = 0; j < NUM_URBS; ++j) {
--		urb = mos7840_port->write_urb_pool[j];
--		if (!urb)
--			continue;
--		kfree(urb->transfer_buffer);
--		usb_free_urb(urb);
--	}
- 	return status;
+diff --git a/drivers/char/lp.c b/drivers/char/lp.c
+index 24417a00dfe9..e7896d92b839 100644
+--- a/drivers/char/lp.c
++++ b/drivers/char/lp.c
+@@ -182,7 +182,27 @@ static void lp_release_parport(struct lp_struct *this_lp)
+ 	}
  }
  
-@@ -751,14 +726,6 @@ static void mos7840_close(struct usb_serial_port *port)
- 	for (j = 0; j < NUM_URBS; ++j)
- 		usb_kill_urb(mos7840_port->write_urb_pool[j]);
- 
--	/* Freeing Write URBs */
--	for (j = 0; j < NUM_URBS; ++j) {
--		if (mos7840_port->write_urb_pool[j]) {
--			kfree(mos7840_port->write_urb_pool[j]->transfer_buffer);
--			usb_free_urb(mos7840_port->write_urb_pool[j]);
--		}
--	}
 -
- 	usb_kill_urb(mos7840_port->read_urb);
- 	mos7840_port->read_urb_busy = false;
- 
-@@ -1521,7 +1488,9 @@ static int mos7840_port_probe(struct usb_serial_port *port)
- 	struct usb_serial *serial = port->serial;
- 	unsigned long device_flags = (unsigned long)usb_get_serial_data(serial);
- 	struct moschip_port *mos7840_port;
-+	struct urb *urb;
- 	int status;
-+	int j;
- 	int pnum;
- 	__u16 Data;
- 
-@@ -1542,6 +1511,23 @@ static int mos7840_port_probe(struct usb_serial_port *port)
- 	mos7840_port->port = port;
- 	spin_lock_init(&mos7840_port->pool_lock);
- 
-+	/* Initializing the write urb pool */
-+	for (j = 0; j < NUM_URBS; ++j) {
-+		urb = usb_alloc_urb(0, GFP_KERNEL);
-+		if (!urb) {
-+			status = -ENOMEM;
-+			goto error;
-+		}
-+		mos7840_port->write_urb_pool[j] = urb;
-+
-+		urb->transfer_buffer = kmalloc(URB_TRANSFER_BUFFER_SIZE,
-+					       GFP_KERNEL);
-+		if (!urb->transfer_buffer) {
-+			status = -ENOMEM;
-+			goto error;
-+		}
++/*
++ * Drop the busy flag and unregister a port device that lp_detach() had to
++ * leave registered.  Called with lp_mutex held.
++ */
++static void lp_put_minor(unsigned int minor)
++{
++	if (!(LP_F(minor) & LP_EXIST) && lp_table[minor].dev) {
++		/*
++		 * port->ops is dead_ops by now, so the reference
++		 * parport_unregister_device() would drop through ->owner is
++		 * already gone; release the one taken at registration here.
++		 */
++		module_put(lp_table[minor].port_owner);
++		lp_table[minor].port_owner = NULL;
++		parport_unregister_device(lp_table[minor].dev);
++		lp_table[minor].dev = NULL;
 +	}
-+
- 	/* minor is not initialised until later by
- 	 * usb-serial.c:get_free_serial() and cannot therefore be used
- 	 * to index device instances */
-@@ -1696,6 +1682,13 @@ static int mos7840_port_probe(struct usb_serial_port *port)
++	kfree(lp_table[minor].lp_buffer);
++	lp_table[minor].lp_buffer = NULL;
++	LP_F(minor) &= ~LP_BUSY;
++}
  
- 	return 0;
- error:
-+	for (j = 0; j < NUM_URBS; ++j) {
-+		urb = mos7840_port->write_urb_pool[j];
-+		if (!urb)
-+			continue;
-+		kfree(urb->transfer_buffer);
-+		usb_free_urb(urb);
-+	}
- 	kfree(mos7840_port->led_dr);
- 	usb_free_urb(mos7840_port->led_urb);
- 	kfree(mos7840_port);
-@@ -1706,6 +1699,19 @@ static int mos7840_port_probe(struct usb_serial_port *port)
- static void mos7840_port_remove(struct usb_serial_port *port)
+ static int lp_preempt(void *handle)
  {
- 	struct moschip_port *mos7840_port = usb_get_serial_port_data(port);
-+	struct urb *urb;
-+	int j;
-+
-+	for (j = 0; j < NUM_URBS; ++j)
-+		usb_kill_urb(mos7840_port->write_urb_pool[j]);
-+
-+	for (j = 0; j < NUM_URBS; ++j) {
-+		urb = mos7840_port->write_urb_pool[j];
-+		if (!urb)
-+			continue;
-+		kfree(urb->transfer_buffer);
-+		usb_free_urb(urb);
-+	}
+@@ -287,6 +307,8 @@ static int lp_wait_ready(int minor, int nonblock)
+ 	}
  
- 	if (mos7840_port->has_led) {
- 		/* Turn off LED */
+ 	do {
++		if (!(LP_F(minor) & LP_EXIST))
++			return -ENODEV;
+ 		error = lp_check_status(minor);
+ 		if (error && (nonblock || (LP_F(minor) & LP_ABORT)))
+ 			break;
+@@ -447,6 +469,10 @@ static ssize_t lp_read(struct file *file, char __user *buf,
+ 	}
+ 
+ 	while (retval == 0) {
++		if (!(LP_F(minor) & LP_EXIST)) {
++			retval = -ENODEV;
++			break;
++		}
+ 		retval = parport_read(port, kbuf, count);
+ 
+ 		if (retval > 0)
+@@ -525,24 +551,24 @@ static int lp_open(struct inode *inode, struct file *file)
+ 		lp_release_parport(&lp_table[minor]);
+ 		if (status & LP_POUTPA) {
+ 			printk(KERN_INFO "lp%d out of paper\n", minor);
+-			LP_F(minor) &= ~LP_BUSY;
++			lp_put_minor(minor);
+ 			ret = -ENOSPC;
+ 			goto out;
+ 		} else if (!(status & LP_PSELECD)) {
+ 			printk(KERN_INFO "lp%d off-line\n", minor);
+-			LP_F(minor) &= ~LP_BUSY;
++			lp_put_minor(minor);
+ 			ret = -EIO;
+ 			goto out;
+ 		} else if (!(status & LP_PERRORP)) {
+ 			printk(KERN_ERR "lp%d printer error\n", minor);
+-			LP_F(minor) &= ~LP_BUSY;
++			lp_put_minor(minor);
+ 			ret = -EIO;
+ 			goto out;
+ 		}
+ 	}
+ 	lp_table[minor].lp_buffer = kmalloc(LP_BUFFER_SIZE, GFP_KERNEL);
+ 	if (!lp_table[minor].lp_buffer) {
+-		LP_F(minor) &= ~LP_BUSY;
++		lp_put_minor(minor);
+ 		ret = -ENOMEM;
+ 		goto out;
+ 	}
+@@ -569,13 +595,20 @@ static int lp_release(struct inode *inode, struct file *file)
+ {
+ 	unsigned int minor = iminor(inode);
+ 
+-	lp_claim_parport_or_block(&lp_table[minor]);
+-	parport_negotiate(lp_table[minor].dev->port, IEEE1284_MODE_COMPAT);
+-	lp_table[minor].current_mode = IEEE1284_MODE_COMPAT;
+-	lp_release_parport(&lp_table[minor]);
+-	kfree(lp_table[minor].lp_buffer);
+-	lp_table[minor].lp_buffer = NULL;
+-	LP_F(minor) &= ~LP_BUSY;
++	if (LP_F(minor) & LP_EXIST) {
++		lp_claim_parport_or_block(&lp_table[minor]);
++		parport_negotiate(lp_table[minor].dev->port,
++				  IEEE1284_MODE_COMPAT);
++		lp_table[minor].current_mode = IEEE1284_MODE_COMPAT;
++		lp_release_parport(&lp_table[minor]);
++	} else {
++		/* The port is gone; drop a claim left by an earlier write. */
++		lp_table[minor].bits = 0;
++	}
++
++	mutex_lock(&lp_mutex);
++	lp_put_minor(minor);
++	mutex_unlock(&lp_mutex);
+ 	return 0;
+ }
+ 
+@@ -929,6 +962,7 @@ static int lp_register(int nr, struct parport *port)
+ 						      &ppdev_cb, nr);
+ 	if (lp_table[nr].dev == NULL)
+ 		return 1;
++	lp_table[nr].port_owner = port->ops->owner;
+ 	lp_table[nr].flags |= LP_EXIST;
+ 
+ 	if (reset)
+@@ -971,9 +1005,13 @@ static void lp_attach(struct parport *port)
+ 			return;
+ 		}
+ 		for (i = 0; i < LP_NO; i++)
+-			if (port_num[i] == -1)
++			if (port_num[i] == -1 && !lp_table[i].dev &&
++			    !(LP_F(i) & LP_BUSY))
+ 				break;
+ 
++		if (i == LP_NO)
++			return;
++
+ 		if (!lp_register(i, port))
+ 			lp_count++;
+ 		break;
+@@ -981,6 +1019,8 @@ static void lp_attach(struct parport *port)
+ 	default:
+ 		for (i = 0; i < LP_NO; i++) {
+ 			if (port->number == parport_nr[i]) {
++				if (lp_table[i].dev || (LP_F(i) & LP_BUSY))
++					break;
+ 				if (!lp_register(i, port))
+ 					lp_count++;
+ 				break;
+@@ -1002,14 +1042,27 @@ static void lp_detach(struct parport *port)
+ 	}
+ #endif /* CONFIG_LP_CONSOLE */
+ 
++	mutex_lock(&lp_mutex);
+ 	for (n = 0; n < LP_NO; n++) {
+ 		if (port_num[n] == port->number) {
+ 			port_num[n] = -1;
+ 			lp_count--;
+ 			device_destroy(&lp_class, MKDEV(LP_MAJOR, n));
++			LP_F(n) &= ~LP_EXIST;
++			if (LP_F(n) & LP_BUSY) {
++				/*
++				 * Still used by an open file; lp_put_minor()
++				 * unregisters it when that file is closed.
++				 */
++				wake_up_interruptible(&lp_table[n].waitq);
++				continue;
++			}
+ 			parport_unregister_device(lp_table[n].dev);
++			lp_table[n].dev = NULL;
++			lp_table[n].port_owner = NULL;
+ 		}
+ 	}
++	mutex_unlock(&lp_mutex);
+ }
+ 
+ static struct parport_driver lp_driver = {
+diff --git a/include/linux/lp.h b/include/linux/lp.h
+index be8a07eb2083..87af45e2ee64 100644
+--- a/include/linux/lp.h
++++ b/include/linux/lp.h
+@@ -43,8 +43,11 @@ struct lp_stats {
+ };
+ #endif
+ 
++struct module;
++
+ struct lp_struct {
+ 	struct pardevice *dev;
++	struct module *port_owner;
+ 	unsigned long flags;
+ 	unsigned int chars;
+ 	unsigned int time;
 -- 
 2.34.1
 
