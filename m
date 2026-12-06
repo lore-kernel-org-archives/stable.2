@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796543983;
-	b=z4ft1DjspX1kshaEUjb09POLRmTepPsj73lIFl9pA/cq2WMky/zkPWBYtyb686/o55D1
-	 EFjFggtwmWH9sjQk+E9aOcPz2XJ52i7KlbIWUzJ9QkYyIbbRJkgnPQai4FyicN0o1Djqw
-	 S7R48hSAv6X7wyVKvPebxu4KeGgzwQUL+iac79q4nk4XoDJbmAGVetSkdbdKRCrRTvyE9
-	 Ix4z5hiqWE6DKz7tfkFTmAzzfY5Aj1OQaaZ36+ZX4L5wgPFYDcjdPGPC/NB/eBTetcGMd
-	 3TyYQeFg0vArRf2ugzAGkMMubp14K3gnzdQC07SlyKhxAvoAd2tTb03D+P4TYwlC77Q==
+	t=1796543994;
+	b=3+KjZ6SBE9d0K/wmRSlvPVnn/kURTpgyY0tub6/7Srma1DAmqsAZIY/mO/G57pp2Mn6w
+	 5Arc7VND6A02DEe3RBqjyJJEMkRZesktLy3oWyaJ/2h9vjOwlc9QSsdZmhSCeTvOHjXfA
+	 w0+eGS8FTIHRI295z6UbyRecpLyyLWCs95I2fgGaVGUyaQlCr7IcdKrnOGlqmd2xPbUGT
+	 Bbc8UoEElMmLhM3uZWxp7QlKqlSMqgyV+ayDDpS9k6iqReMWZYZlPGR7mlfzOGiQjafO2
+	 09VHQ1qpc3He/wecdGg77EpXbHOglPy954c/PFaSwZRxADDVn983miY14Cj2hjCHrjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796543983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796543994;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=xV2flfx3e+vjJ3stIux3YxHXdxPM0z2WkXMjnWh6anE=;
-	b=2cuqfvvcNoMyBRqg77An/7OESuFpDoQVwPqfgYLSwo6Ekj63fH/n4DN/2jY85YMk9/S9
-	 hrbbeIJDr/KKOBbcsJIowyRbUchKHT6X3MLtKt6Rgkd6DabuaoaqlLKkjYUtUqPP4aetj
-	 Jmhbeq3yk9O9Zez7TXkXmEADtT+3hp8/AvN+Vqa4eNW7H4M5OzT9yKgbBPo92+a/NxyNf
-	 XiQOriROpbpYMqXOSOtYyFi4zi6oK/LrVjPmH+Uo6EBTatEMmjZyL2+vWilLISyeYRqPe
-	 m6KtQz4Cx2mm0tq2C8/z9/KdpqnGEBvm902CNKvYdveEZJJiHY2gHDCatT7WS/oLHvg==
+	bh=btNA1hGOYuXuQaZJs9/XoVCZStfrS42Hr6UH5JJxqBw=;
+	b=fd+LzzlxZaFIXM9qhggs2yUlFogJ2QFb2/M7z2iQDsB13v/PF586IVlMRtWn95ZW3lFm
+	 92CgHPQVccXicLyMNZTbV/JBdA+ChLh8s8w+TCoCj7y/rahi9I9TnbAnNJqtBEfYZo/WP
+	 sZeRKX4jxEwc8rEO2zo2tzVGzc2g7+4G+BfAi5NhrMwFssYyrRTWSWRAO8LYspZPrLrlc
+	 5un0pr5jrz5hLur7D3fFT9HS/l2kJZyA66XW/TowJAMmWK9ORpJvRsJWzxNm8npZ4RDa3
+	 8uxhAh1d87xvv602n8aeBVkvT0Ig6x/E9T8iG4BjBaL/7A2tUepeQHuXPl+uCczkkVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foxmail.com;
 	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=PlYaMTxl;
-	arc=none smtp.remote-ip=203.205.221.231
-Received: from out203-205-221-231.mail.qq.com (out203-205-221-231.mail.qq.com [203.205.221.231])
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VZLURBKw;
+	arc=none smtp.remote-ip=203.205.221.209
+Received: from out203-205-221-209.mail.qq.com (out203-205-221-209.mail.qq.com [203.205.221.209])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17D39606A322;
-	Sun,  6 Dec 2026 07:59:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17D39606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7B1606A31F;
+	Sun,  6 Dec 2026 07:59:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F7B1606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=PlYaMTxl
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VZLURBKw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1796543974;
-	bh=xV2flfx3e+vjJ3stIux3YxHXdxPM0z2WkXMjnWh6anE=;
+	s=s201512; t=1796543984;
+	bh=btNA1hGOYuXuQaZJs9/XoVCZStfrS42Hr6UH5JJxqBw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PlYaMTxlLTf2gDHdEJE0AjJiUxvSIy7hHOrkHijeCizSnkAHGqCvcCjfKUPrvCZ0y
-	 TObGwKqJFdxHgIypq+Kb1ldpZcdNmn/xopjgKSPiN8qbD6cfY3+DhjwVnkeqU+GJoK
-	 f77viVIZf8BX7S5hg6Am/3zYl9cgRlbF29wRt6bc=
+	b=VZLURBKwolsVJ/F92A4hb+jfqidgu1GmzxvH5JAmIjpATQ52YAaTrclJKHsD+eMCw
+	 qyzqeisQ9eCxLL51AzRihYgabvsgOwnjE501lTWuIay71tmHoZ4cik6yuTLR6Vz4g+
+	 /e5LaqlxEEztYNctTsy+VWg3AilrSZBVorLmZrOU=
 Received: from localhost.localdomain ([240e:3bb:3030:71a1:74f5:677:abaa:2669])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id EE00924C; Sun, 06 Dec 2026 15:59:32 +0800
-X-QQ-mid: xmsmtpt1796543972tymdiie54
-Message-ID: <tencent_36A647948CD791B60C962519DE290C80A609@qq.com>
-X-QQ-XMAILINFO: N/WmRbclY25GV2strXrWIBU/4w4rPENE6YQaOc0s09G6v0zrljVS8nbjvQFXZZ
-	 zR+R5wX83uOgLhJcw1Zd1d8gAB3zp8MzFY8i7xfhNfzT1BOI8uSaU+JcFwdGiQT62r/uLsAkl8Wx
-	 LDqUbAOBBXn/MprE8N8kwsTd2tBMLAYbE7IS1uNmwFVWig3gIxA8sSJTbF/dhpQKlMv0wd/Por+y
-	 ED2P1RqA2E/HhxHaJUTr2xP/9z5ShcuZEGOQMi83iUqPbRq03tY4NJRvPUuuOU7luzYNAVNsnrsA
-	 ecQwrTNR87+MXZZRQ3Fi4tEveOT+zMyFkqa3rwpzdZP1w6ROVTmbd7q8vIeqMaE5gCJuF9wCq8bA
-	 r7qaq062pGcPgRBctK1/xxCfT5VCwxPYrWOdC+PtbU58lYFe0KInXwb+0SD66mXltyJZq6f3HuOg
-	 QvHt1XFA8Hl+Ida3K0fwIOR8oCDIvzHIY5k0GsHVFQj/fJjCIAfzx7g8i6jz6CaoqSiquiQo6NE9
-	 pTQLZzXDgLJ33u9TmqT8IytkotbRP793v6lqkX93STsm3SbuEguE/Rza9bjMKm0jsIn2leicT7FA
-	 IaPh/b3jwGC7oVJbWeohm9RdtPZ9vjoXJpqG5XL3FRr+vf3ehyTlGwhg6V2ofDd3vsyxPZZJk4hN
-	 lG6L38/mtSuvo6HDoxkCeTRjPJYtp1iOdqN1NQoQ6x86yN4E/QcVMdCSZAr7/tubnEQY87J6SvHj
-	 vetqOZj0mi6p2g7cOjaNWcQt9MJqDiOvt+Y+qDVuvXAFdQh3bdSaQGekvTEnnyQovkN7iJ9qihID
-	 eGYhegawVjaHpJgo5UppGtCPpLaqlq0qFi/aeSRYYH3aIo9ZaWWIIyJ+5qHHkNLDvK/TGv5vebwZ
-	 uHaQ2haRXoOwtTwUTRLv6JqiS8lFK2+9W3eDQcKWxT+tbEHvewmoVZL9vg/xcEk05WXGl6g87/Z0
-	 fGNowhrb9P22DvCyPgZU696FRq33z3SDfcujwPF3+qoAaU59BVVSG1KbCJ8G2f3aI1O0CPiJe3A0
-	 cp2NP/9YcxhpyjzGT52wAe6tSFfohe7xDcX7elCBHC6cyFRu1QXdL4nx03cA792iMyMEGLSkUW9l
-	 2kGwBLLT0yKUHgFW0=
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id EEA16688; Sun, 06 Dec 2026 15:59:42 +0800
+X-QQ-mid: xmsmtpt1796543982tmwzgw57g
+Message-ID: <tencent_F02B853290E4B48612FCBAD796ECB20BC306@qq.com>
+X-QQ-XMAILINFO: Mh8zSn5h7V45YugSEsKv8rhfVpaeUdDEZm+sQMLj41aQSdYnc/lER/bEEybW3C
+	 U3unDrBX4hP59pZh5YqLnDkyNQcSVyGskyZMLq+yVE8Jmu8f0mvTKklc8/K/eNDMQVmALHVp2pOl
+	 Boam0jOSV5qlJj7wDbTEWVW+JXeUWxPNtHRYCb+itbMi/G79FpLnCL/MoFh5LvJ3zW0uXwixcqSU
+	 X5PB3AIL0lw6UE354IHllaeiwqmOrXH2h6RXGVX+hno1MBKohCtho1pbFkPD4Y9wbUsgqgCcASBh
+	 Ge2vRNAn/GdpBKQTKYr80lfEjFtMHThsM1gEZ/NXdI9esfhVrj189gAO+t+0G9Up21GTfNKEAoGU
+	 oNEYW1T3/fbUeCxVmqZ8ul49SWtdEWVVTDs9PXsnNqTIWRE2hQJ6gsqLDYzcUtsf8tbgXDgP4iQj
+	 K8lgNhW1jnqE9uQKemgXWHi7TF28PS8gRNtG0Wt9coO5V0MVp1ISAMU2SX+Bk6UW0wCi4PWo3YEv
+	 c6TzodiDcqLA9ODNj1NsXF4/2J3pS5mUMev5Th+6zbryhCwFvm/uN0Kev3gu4dSnUue2wduMwLbO
+	 3sBhyPShqccBRnUw4i18XqTuxw/YHtplo7ThSlDjx6n5zszg4maIwGjBMiXAzjt7//AbIxPbD40o
+	 9EkuACMzFPaIiiH+AnugcCvHB1NZFvyuYgb6ja68Qh4EdlhDJjatFI7e8CBL2c2lEmfFsLkfMVPh
+	 L6dH58740HSdUXacT9JemkdqG2eYmKQymLLImK5an5bjriHBO0xmldSk/FO8PcTybST5rfUOpr6I
+	 KG9ejYAZoLemqLflC+dGHuzj3tf36nzirRKU4Tg/DjqjOqwG9s0PLzR/5fGND90oseFGZmF5t6LD
+	 RBWFtGjQholH4lehu3rwk3Tyj79KFo8PaPoTxW0Y20ShzYhlHUuVy/+rVYghs8yFjoXJitP6sgS/
+	 tv8JRvq8pRvtMkeUGTpD3GEXp6sP5N1C7tOHuTWCNoVps4PpGZsAQW6CZkGjiqidjTH26QGO+rYl
+	 o71jEDqf+zUOd5yjUZbO7EQarzUroOyXhPbazXbJsHkXZOuPT9Y3MBcj9T0uctDMt0SWBrjXHtht
+	 SsCWd3UaCeVJ8omex+d0UCtmphHA==
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
 From: memoriaru@foxmail.com
 To: heikki.krogerus@linux.intel.com
 Cc: linux-usb@vger.kernel.org,
 	badhri@google.com,
 	gregkh@linuxfoundation.org,
 	stable@vger.kernel.org
-Subject: [PATCH usb v5 0/2] tcpm: make responder Soft Reset channel-aware and fix SOP' MessageID handling
-Date: Sun,  6 Dec 2026 15:59:31 +0800
-X-OQ-MSGID: <1764988800.0.cover.tcpm-v5@foxmail.com>
+Subject: [PATCH usb v5 1/2] usb: typec: tcpm: make responder Soft Reset channel-aware
+Date: Sun,  6 Dec 2026 15:59:41 +0800
+X-OQ-MSGID: <1764988801.1.tcpm-v5@foxmail.com>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <aw2IyJVORX2mavpJ@black.igk.intel.com>
-References: <tencent_443620EAE95525A375BB2D8A653406630A07@qq.com> <awBIRnc9lBkdVhEK@black.igk.intel.com> <1795204201.patch.tcpm-v4@foxmail.com> <aw2IyJVORX2mavpJ@black.igk.intel.com>
+In-Reply-To: <1764988800.0.cover.tcpm-v5@foxmail.com>
+References: <tencent_443620EAE95525A375BB2D8A653406630A07@qq.com> <awBIRnc9lBkdVhEK@black.igk.intel.com> <1764988800.0.cover.tcpm-v5@foxmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -88,32 +88,88 @@ Content-Transfer-Encoding: 8bit
 
 From: Zhang Hewei <memoriaru@foxmail.com>
 
-Hi Heikki,
+The PD spec (6.3.13) targets a Soft Reset at a specific entity
+depending on the SOP* packet type: it resets the MessageID counters of
+that entity only and must be answered on the same channel.
 
-On Mon, Nov 30, 2026 at 03:31:36PM +0100, Heikki Krogerus wrote:
-> It sounds like this patch needs more work. Please take your time,
-> and prepare a complete solution.
+The responder side does not honor this. tcpm_pd_handle_msg() has no
+SOP* type parameter, so the SOFT_RESET state cannot tell which channel
+the reset arrived on: it always resets the SOP counters
+(message_id/rx_msgid), always sends PD_CTRL_ACCEPT on TCPC_TX_SOP, and
+always tears down the explicit contract with the port partner.
 
-Here it is, as a two-patch series.
+For a Soft Reset received on SOP' this means the ACCEPT goes to the
+port partner instead of the cable plug, the prime counters stay stale
+so the cable's next message with MessageID 0 gets dropped as a
+duplicate, and the SOP power contract is torn down even though the
+reset did not target it.
 
-While preparing it I found that the responder side of Soft Reset is
-mis-handled beyond the duplicate check my v4 targeted: a Soft Reset
-received on SOP' resets the SOP MessageID counters, sends
-PD_CTRL_ACCEPT on TCPC_TX_SOP, and tears down the explicit contract
-with the port partner -- none of which targets the cable plug.
+Track the receive channel in struct tcpm_port before entering
+SOFT_RESET (mirroring the existing tx_sop_type field), and handle the
+two channels separately in run_state_machine(), mirroring
+SOFT_RESET_SEND:
 
-Patch 1/2 fixes that by tracking the receive channel (mirroring the
-existing tx_sop_type field) and handling the two channels separately
-in the SOFT_RESET state, so the responder now mirrors the per-channel
-handling that SOFT_RESET_SEND already has.
+- SOP': reset message_id_prime/rx_msgid_prime, answer with
+  PD_CTRL_ACCEPT on SOP', and return to the ready state without
+  touching the power contract.
+- SOP: keep the current behavior.
 
-Patch 2/2 is the v4 duplicate-check exemption, unchanged in content,
-rebased on top of 1/2.
+Fixes: 6bd181ba60e1 ("usb: typec: tcpm: add control message support to sop'")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhang Hewei <memoriaru@foxmail.com>
+---
+Changes from v4:
+- new patch; v4 exempted SOP' Soft Reset from the duplicate check but
+  left the SOFT_RESET state handling SOP-only, so a cable-initiated
+  reset was accepted on the wrong channel with stale counters.
 
-Both are needed for a cable-initiated Soft Reset over SOP' to work end
-to end. Each patch lists its changes below the scissors line. Both are
-build-tested with CONFIG_TYPEC_TCPM=y.
-
-Best regards,
-memoriaru
+diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+index bf7fd63..4c161f0 100644
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -682,6 +682,12 @@ struct tcpm_port {
+ 	 * the tx_sop_type is set accordingly.
+ 	 */
+ 	enum tcpm_transmit_type tx_sop_type;
++	/*
++	 * rx_sop_type records which SOP* channel a received Soft Reset is
++	 * targeted at, so the responder can mirror the per-channel
++	 * handling of SOFT_RESET_SEND.
++	 */
++	enum tcpm_transmit_type rx_sop_type;
+ 	/*
+ 	 * Prior to discovering the port partner's Specification Revision, the
+ 	 * Vconn source and cable plug will use the lower of their two revisions.
+@@ -3996,6 +4002,7 @@ static void tcpm_pd_ctrl_request(struct tcpm_port *port,
+ 		break;
+ 	case PD_CTRL_SOFT_RESET:
+ 		port->ams = SOFT_RESET_AMS;
++		port->rx_sop_type = rx_sop_type;
+ 		tcpm_set_state(port, SOFT_RESET, 0);
+ 		break;
+ 	case PD_CTRL_DR_SWAP:
+@@ -6197,6 +6204,21 @@ static void run_state_machine(struct tcpm_port *port)
+ 
+ 	/* Soft_Reset states */
+ 	case SOFT_RESET:
++		if (port->rx_sop_type == TCPC_TX_SOP_PRIME) {
++			/*
++			 * PD 6.3.13: a Soft Reset on SOP' targets the cable
++			 * plug only. Reset the plug's MessageID counters and
++			 * answer on SOP'; the power contract with the port
++			 * partner is unaffected.
++			 */
++			port->message_id_prime = 0;
++			port->rx_msgid_prime = -1;
++			tcpm_pd_send_control(port, PD_CTRL_ACCEPT,
++					     TCPC_TX_SOP_PRIME);
++			tcpm_ams_finish(port);
++			tcpm_set_state(port, ready_state(port), 0);
++			break;
++		}
+ 		port->message_id = 0;
+ 		port->rx_msgid = -1;
+ 		/* remove existing capabilities */
+-- 
+2.39.5 (Apple Git-154)
 
