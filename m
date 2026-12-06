@@ -1,126 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796556008;
-	b=sptzp0rDxvbdsqipHp5XSiPGJ8gsn5pdOlCY1NROHtUBperuowlTEP1b1JwcA/iW1SZq
-	 zzVsgRsTd9ZgAgdgwAzVJ8jj54a4vHsljsZ8cPMDJm4XlbTZ/lKn3dkeHJQ7UxQDmSFL2
-	 ALVLbP3E+ccF61Ebrzc4qCaTya3PL3NTXqgoWZJJEBqX+xoSnN0mkx8Ystk7qn1RujYJW
-	 zqZn1vA9d61zB+IsU+nYlcl9b++Bvw2O8FGV25jmnql4h7Ao017ja7d2DjgEfU/hI10oA
-	 KELZvtiOp98VM/7aFJgvijerC/eLk/4ijvnGUsCJiLN7pioEbO7lBaY2MfrKJZrtzrQ==
+	t=1796556303;
+	b=IK0eWxg+K4PyHchPqUIg7IDwXJ6scXZ4I0kePpzAPOfD0+OMW7aqPvjWBsdMuifxl/hA
+	 94nC4pzlIw/zzIw3TRhFEmceRZxsc4T+2RKx2VOFQE8IFy0VM99JiO38M403gVXQBHvzR
+	 03aXJpsDHRavRnMJKhhWw/Kak3vV0nFNc2tue9xfbiUMX7cJXlBxCuC/tmxly/WCO22ff
+	 tR3dXrqRI0Xu8hYD9/UxTet7mP5wFO6O5RtFjIgl9dwCdUJ3EVECHpxKT/dS/g02m9uve
+	 IhgeqMWEbsHmGzJaaobd6VpCtcHyPpUzna7W1Q4ep37+YDkcHW7uqk95NfZ5t/XG0xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796556008;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=j3ni14EphtIH8RqD6SKvNxnIUkVv4I2TrJYMBryAUGA=;
-	b=tFXdOQtiBbQ1sBCV2XbGaWNUqIvwgdD6WLk3c5lnsM1sHKvedm3NpZHvaWwbzZeW+Spt
-	 KuHNFR7Y3tcdcafVLLD1D3qPwdfWAYR4a0dECsDYc9KKxua7JMY/3FRBJmcY+lvmeWxf2
-	 QYwvZcJ6ebP3gnqq1KLlK3eg4GYZ1thXmbQmUNURmq6+8yBpyOUxHL2JpFJCXqn4VChRI
-	 IO9ZmG/Y0qeFYQXzZTw1gipMBgrD7I7vBkkwLFQDK7Dz8IEG4K589CG96rvu0mawltTbK
-	 NwJIPRb/obG2sM5lck2eZLBBFTH3q7IURtk/FWu7StnH9l5YK1/YFmLgRmiwprDNJig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796556303;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=VfsolVH79Cm6N6y37RvWwxRxTDv1uR+T01nudIvHhLc=;
+	b=1GWWbKG5xDpNoSVqW+/zfgZWHaY8eIOG/DfOcW19496ibLBVh0JN7/VRsaZFaUFsAM3g
+	 euLOYsTBqLtHtEwnUG9APo/rpnnCCDJ4RHJCteYcPa4sayd1dlfiAZfFKs7ZE4aGTVEMn
+	 bGZBDl6Gy9ymUqDoJUWSwE7TaOsG4CYq+lp79Y5SJ1LOvZdoRWpGbITONq+Ce0pwCiJ36
+	 b2Rre9xLAyF+12KGseSCaBiFDqRIoMajZA8/VTHcE+dEysliB2eTQNFMrmmxLB2+YmxWM
+	 rD4ufZwjP++a+R4pyh5Yz4cJ3R1Yo7WXAfNjnR7vZ1Bgo4CUPNnwiY09JwqXe3jEISw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IREGWpP3;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fAKhRzxh;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=G0vR7yj+;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E35B606A321
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 11:20:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E35B606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44089606A31F;
+	Sun,  6 Dec 2026 11:25:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44089606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IREGWpP3;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fAKhRzxh
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B6AMTMO3926751
-	for <stable@vger.kernel.org>; Sun, 6 Dec 2026 11:20:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=j3ni14EphtIH8RqD6SKvNxnI
-	UkVv4I2TrJYMBryAUGA=; b=IREGWpP30FAAa9g6TqUWbvm+IT7tKHVY22ZN23UA
-	KukuC6YDCHdur2Zv/TpGW0jf1lDCBC67g8lx2JDZWrJ9X8Z+UCY3FwUu0l+zGqFW
-	uqE3cqjTKFZylscyDl8aiVyUpmIkmkvqAUUSddEwkSRfTlV5q2VwswZzySBDzrZK
-	NMd/3E6UASFIrqTx1+aJhbLZrIkzulxXsCjuiZwMCZ5N1tMYlV6aXQM45Mb92c3O
-	QAkvKgpz09Fc8O9gafNtq5q6QYCywpg/NIVVq+CNi5Z25HS8ERJqXXl0zF7q70Su
-	brOvZvKZJ5u8K714TnUIeDx9JwEaWIg1xe1sUFUNi94gcQ==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjs3dwe-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Sun, 06 Dec 2026 11:20:06 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f5844e383so412144685a.1
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 03:20:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796556005; x=1797160805; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=j3ni14EphtIH8RqD6SKvNxnIUkVv4I2TrJYMBryAUGA=;
-        b=fAKhRzxhHckcO5m7IUxRBsRJ8qmERxOziwfbfAQxncIOUaQ6e+Vg/rMXjgUcZcCJAX
-         rqqejMbKokFbO2g9q+bBRrN08++0mOEuxLBc1R3BZCX5DR50sLHJYNenucB/ZxX0Uw6P
-         wRCrDGtd/KI6Vu8i8L4JpWKmKmd5R9b3YtjztVW1CviSr33l6/RzkqaY09k0QfAAs2dk
-         iMDyEXS99rtxPW3qD56vWt4fnId0hZgFg3pgciaY+BSUd+LlUpBxmTlhY5C4j2+uzYln
-         stW2qTJuBX4uiuC8/RUzcjMELkJpRcg2ufTPRXWqhceI+j8IS+IiPmkqSqQGo61LSs3b
-         J1Gw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796556005; x=1797160805;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=j3ni14EphtIH8RqD6SKvNxnIUkVv4I2TrJYMBryAUGA=;
-        b=PHEobiy0ETsDlK/rr+b3SmtyItU2Zo7JrrNcUGJLsHxJv0geGdWk596d+Sr++zIpFR
-         UcmqUqoN8gvP+g1stwliCw0wLbkKQFn7jNA0MvOZkhMCC35AAyfdh2Vx2vr36ePQFD7n
-         G9nJs52HmJR2iQ7bNHl0XXkVRB8WfIweIBWC5RldoP10oXiiEZCtUVlvd+JNcG+SxFet
-         6FpOzyb6PQZGr6SgDimP/SoBfw8QtTqc3mGtT7fCF+Nh0VqvJE/8+DjxqqjTv7YXlG9E
-         b0c8cRiOE9n0g3jsQbGwwZRNgYKEdViHH0ah9Z2LfT08m4xU1bhbZsJ89EMKRYK+v9ac
-         VjXQ==
-X-Forwarded-Encrypted: i=1; AL+hErHUSpy53Ek/R8mQoCUnpskU/45RK6Vzy4bEjomwkVjCpgRnzcbKyNKEyO1n7EIoOicorUhhYKw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8okRbYDlknjVHUwa3TZNqe2q4z4qlu3tD8zeT+HYJStgp1vstH
-	0z8RD0Cml7z4Axfj6MY/jz6qPaTQ/wRLk27n3Hv7xxNX/UtZtQuihp7ze//ug9HpJDCPv4pCgRy
-	oCUIArzTpH9vrV0BdNS7GnkmooPD3NxYf0KUc7xSrKCpD1CV7ajZ02PgsYas=
-X-Gm-Gg: AZFdTZcqXCqMQ31yrtxYed4wUVjYTgQFG7uvCeeMbS/Qfd0TE7AR2GYt9EGffx7jqDo
-	3ouH+qzVsuFSVtHYFVURtvcxFz6uUsg5YP+Ob+DNwvOWH+g5W0zIXPgchkV4cpZSTrSwOQg3xtC
-	edPHs1B8tCr6AxrbCWnzfmXG4Q30f6XXMMuCviKjTu3coLDLemoXDMl/2PVvUvJyo0bJsNB+7r0
-	N6XHxR9focsuGUtE2sTefQzSv6FcHph3+KtcOukAXj/Hx2P0gxsAlkyNQeoTt0i2JWgcucD2/R5
-	RDoyFAUEOfep75LitnHpe8Bdo2RaDW6g6F7HQuprz/9OAtGGEYEFYycLwhK2+kBQ9dAYNUMAqCo
-	43uASPnJ2fnDkzOoeuU/h4vXogYJhFIb8KQABQjXFri5IGSMe8AMs1P/bt4mOiMFqS8qPOP0j/G
-	6YoDcoSk1OXqXnP+uTDDyWrGyG/Mamn1JGpaY9qTs5POEwKiM5opuSEjDzTsgb
-X-Received: by 2002:a05:620a:46aa:b0:93c:7f48:8f46 with SMTP id af79cd13be357-94a82692fd3mr1107524785a.4.1796556005406;
-        Sun, 06 Dec 2026 03:20:05 -0800 (PST)
-X-Received: by 2002:a05:620a:46aa:b0:93c:7f48:8f46 with SMTP id af79cd13be357-94a82692fd3mr1107521785a.4.1796556004949;
-        Sun, 06 Dec 2026 03:20:04 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037de54bsm26455361fa.31.2026.12.06.03.20.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 03:20:02 -0800 (PST)
-Date: Sun, 6 Dec 2026 13:20:00 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: "Beat M. Liechti" <beat@softbase.tech>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Federico Amedeo Izzo <federico@izzo.pro>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-        stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] drm/msm/dpu: don't reassign resources on color
- management changes
-Message-ID: <tpfngokuaxjf7ivmjjlempirti3huclhhhscennuz4j3nqz6ji@3ovpkvfujlu2>
-References: <20261101095754.33840-1-beat@softbase.tech>
- <20261101122943.8155-1-beat@softbase.tech>
- <20261101122943.8155-2-beat@softbase.tech>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=G0vR7yj+
+Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B6ALSOr1947738;
+	Sun, 6 Dec 2026 03:24:55 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pps82601-s2048-2026-q3; bh=VfsolVH79
+	Cm6N6y37RvWwxRxTDv1uR+T01nudIvHhLc=; b=G0vR7yj+fvTegav7PsolprsUX
+	1Uw5YD50DsfPV0O8Kb8latW27D7mSkItgj6UBaBzOncgS/QQM2JAF/Yf07BfZWTU
+	IH3esA4bqqAUB26TqdT33yIKzU1M+DvQiBsOHKyqq2+CALWjYQMQXE5eUJNfz/Jq
+	7GXCLaKSmt6UgB0iSJlt2VGHDGLZ/NL7iJX/4Wv44dgoqbmoge2cLjQc0I52C5er
+	Hfydbsy/xIR+JAGTuFEoAE1npxEp4NyfNMgsq3SuLEjhi9RG/giRtSVnKdlVabKA
+	9XqV6Uis3RfhRR3IF+M36h7fwtcTQCX4gX2ZiwGlqWD+ztssl1EbgGwU2IaUg==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jch61kjbt-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Sun, 06 Dec 2026 03:24:55 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::150d) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Sun, 6 Dec
+ 2026 11:24:54 +0000
+From: Tahsin Erdogan <tahsin@meta.com>
+To: <netdev@vger.kernel.org>
+CC: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
+        Kuniyuki Iwashima <kuniyu@google.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>,
+        Willem de Bruijn <willemb@google.com>,
+        Simon Horman
+	<horms@kernel.org>, Ray Zhang <sgzhang@google.com>,
+        Joe Damato <joe@dama.to>, <stable@vger.kernel.org>
+Subject: [PATCH net v2] tcp: fix scheduler starvation in tcp_sendmsg_locked()
+Date: Sun, 6 Dec 2026 03:24:32 -0800
+Message-ID: <20261206112432.2391601-1-tahsin@meta.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -130,171 +81,154 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261101122943.8155-2-beat@softbase.tech>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAzNSBTYWx0ZWRfXyjncQcHCOpV3
- oQez1XzO4jKsvN9XIKvAdMl0w+uKBinQFpWHqq1FRymI0AnqxGitgPlPHYnG2uIVdO/4KtbYi2v
- o23SdqxPsAXYLRZTV0rU11y6V2oUWsLfg6nStyjDYOl5OdNh0kCM7u4SU7na0f9BkzdtWt9W/11
- BnCeJwYYy6hQiBLmRLG8uUM/tJom2BV/QGU1ro6wfqEhWUHN6F1vrdmiV6sDpPSBjZ5p4CjrjqB
- 1p7Elg5/3iDRptEkCslStdnX1B5ep2KxOmVjDEoBalPnFOrcF1fAzgJ3FRTggt1fhOaOdcCahEK
- 0g5d2T4zVE+L/3Hf8bxptn5YxeYl01oqHUHfpoT5z1hbwSh7BeE5Eym6G4wol8MNWF3THep44FR
- gwk0HyWuQ6mxngejbIzsMKX0ERmQDm8p5RA47rfIL1er0Ub/YnsrgxwANRUc0FnsQDsdG9jIb5L
- Kp4kof/VsMhymaCQX4w==
-X-Authority-Analysis: v=2.4 cv=OqzaWC/t c=1 sm=1 tr=0 ts=6b1544e6 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
- a=e5mUnYsNAAAA:8 a=jVVUZ_fNmEkmwnTE8U4A:9 a=CjuIK1q_8ugA:10
- a=IoWCM6iH3mJn3m4BftBB:22 a=Vxmtnl_E_bksehYqCbjh:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAzNSBTYWx0ZWRfX4ISid5ViUnoF
- zipyi/dU1HrQQKnPlBq+hJT9gqPudjamT6ddPsYT/d6mP/PLcHxB9rJ1um2a2cMuM9naAomTerE
- g+slXEa2KZXs7GavaWPiosJACVy6x3E=
-X-Proofpoint-ORIG-GUID: ZrNBwfCZEQtT-guwzWC49ufnqffzQ1Jj
-X-Proofpoint-GUID: ZrNBwfCZEQtT-guwzWC49ufnqffzQ1Jj
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAzNiBTYWx0ZWRfX/iLiuHWSqMcx
+ 5jmit3ADj6diQJ4ylll4SBB8J3N3nG8SvdpCIFu8JtzLdu+C7XteyfwvpKrrGXT+v8hz/Wkk54A
+ lr+xMZDtuzsVO5mc5mM4ACrRlaMs7++MXmSQvZ+r5WO58kpZqBohArRb1woYEeHJE87xcPr7XDt
+ k+bf2kC2VefUXM8XSvNI96t1MF5JrnQO+Nwa2vOTTeWzyfPtkjAPeJOk8h0cI2h7rNQ91q8DWMl
+ /DHU6C8fLkqnIzLU/FGV3/8zGoGBCA3hRnsw8mcuALKqzcAkhZf4SvgypikVqOx47gST+Ku/bQL
+ n920dVlDuzBY7V4BpFIAMstCXFWBo53X6Z16DnjNCQ354jDzxGKafn1awx0uAIQBqyqH1lXRX86
+ B0xLucAmdGmB9WMHs8Obqgeac4vcMI1ZzG/DBQq/qeTXieSk4236PyTgUODzubrmEUnKmQ/ku/Y
+ vU4SIkGddqUUe9B0TwQ==
+X-Proofpoint-ORIG-GUID: dU_CdV0YVjvrSqhArTlAh_8GTMhyuTn_
+X-Authority-Analysis: v=2.4 cv=aoQnmiZV c=1 sm=1 tr=0 ts=6b154607 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
+ a=PAz_-FQ8hEVmOPYdF0yf:22 a=VwQbUJbxAAAA:8 a=VabnemYjAAAA:8
+ a=ri9ty9hU3IgYE5wOy2wA:9 a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAzNiBTYWx0ZWRfX+XwmW259v+Ed
+ NTi0vO/Sqb23V/ZZafGaljVJ9HPsSOQAMVVv0vSoKaYdqGEh9Of2VfTnikQs6lQpZhkZxEahWZt
+ Nm4HCELlYa+q76v7HITbMApCGy+A0nY=
+X-Proofpoint-GUID: dU_CdV0YVjvrSqhArTlAh_8GTMhyuTn_
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-06_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 suspectscore=0 lowpriorityscore=0
- spamscore=0 clxscore=1015 bulkscore=0 phishscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612060035
 
-On Sun, Nov 01, 2026 at 01:26:57PM +0100, Beat M. Liechti wrote:
-> Since commit 39a750ff5fc9 ("drm/msm/dpu: Add DSPP GC driver to provide
-> GAMMA_LUT DRM property"), dpu_crtc_atomic_check() releases and reserves
-> the hardware blocks of a CRTC whenever color_mgmt_changed is set, not
-> only on a modeset. A commit that merely replaces the GAMMA_LUT or CTM
-> blob of an active CRTC can therefore move that CRTC to a different
-> CTL/LM pair without disabling and re-enabling the pipeline, and the
-> hardware keeps scanning out through blocks the driver no longer
-> considers in use.
-> 
-> This is easy to hit with GNOME/mutter on a laptop driving an external
-> display: closing the lid disables the eDP CRTC, and in the same atomic
-> commit mutter sets new color blobs on the still active HDMI CRTC. With
-> drm.debug enabled, dpu_rm_reserve() moves the HDMI CRTC from CTL_1 to
-> the just released CTL_0 while its encoder is neither disabled nor
-> re-enabled. A few seconds later the display SMMU reports context faults
-> at the refresh rate and the external screen fills with garbage. Opening
-> the lid again leads to a stream of "vblank timeout" and "frame done
-> timeout" errors and the machine has to be power cycled.
-> 
-> Color management affects the topology in only one way: DSPP blocks are
-> requested when either CTM or GAMMA_LUT is set. Handle that case in
-> dpu_crtc_check_mode_changed() by requiring a full modeset when the
-> presence of CTM/GAMMA_LUT changes, and stop reallocating resources on a
-> bare color_mgmt_changed. Don't set allow_modeset here: if userspace
-> did not allow a modeset, the atomic core rejects the commit instead of
-> the CRTC being silently moved to other blocks.
-> 
-> Fixes: 39a750ff5fc9 ("drm/msm/dpu: Add DSPP GC driver to provide GAMMA_LUT DRM property")
-> Cc: stable@vger.kernel.org
-> Assisted-by: LLM
-> Signed-off-by: Beat M. Liechti <beat@softbase.tech>
-> ---
-> 
-> Notes:
->     Changes in v2:
+On a non-preemptible kernel, a large TCP send can keep a CPU executing
+within tcp_sendmsg_locked() long enough to trigger the soft-lockup
+watchdog:
 
-Please don't send new iterations as a response to the previous one.
+  watchdog: BUG: soft lockup - CPU#0 stuck for 22s! [repro:139]
+  Call trace:
+   skb_free_head
+   ...
+   virtnet_poll_tx
+   __napi_poll
+   net_rx_action
+   handle_softirqs
+   ...
+   __local_bh_enable_ip
+   __release_sock
+   __sk_flush_backlog
+   tcp_sendmsg_locked
+   tcp_sendmsg
+   ...
+   __sys_sendto
 
->     - Don't set allow_modeset on behalf of userspace; only set mode_changed
->       and let drm_atomic_check_only() reject commits that did not allow a
->       modeset (Dmitry)
->     - New patch 2/2 removes the CTM-only allow_modeset hack from
->       msm_atomic_check(), which is redundant with this check (Sashiko review)
->     - Link to v1: https://lore.kernel.org/r/20261101095754.33840-1-beat@softbase.tech
->     
->     Testing: ThinkPad T14s Gen 6 (X1E78100), GNOME 50 / mutter on Wayland,
->     LG 4K60 monitor on the HDMI port (DP to HDMI bridge), logind set to not
->     suspend on lid close while on external power. Without this patch every
->     lid close reproduces the corruption and hang described above. With it,
->     closing and opening the lid produces no SMMU faults, vblank timeouts or
->     frame done timeouts, and both displays keep working.
->     
->     v2 was retested on the same kernel with both patches applied: lid
->     close/open, Night Light toggled repeatedly with the lid open and closed,
->     and a color profile change. No SMMU faults or timeouts, no visual
->     problems, and with drm.debug=0x16 no commit was rejected for requiring
->     a modeset, so mutter is not affected by the stricter check.
->     
->     On msm-next the patch has only been compile tested (W=1, no new
->     warnings), not run.
->     
->     The RFC "drm/msm/dpu: Force modeset if new CTLs have been reserved"
->     (https://lists.freedesktop.org/archives/freedreno/2025-March/036824.html)
->     addresses reassignment without a modeset in general. This patch only
->     removes the color management trigger.
->     
->     The root cause analysis of the drm.debug trace, the fix and the
->     changelog were developed with an AI coding assistant (Claude by
->     Anthropic). I reviewed the change and tested it on the hardware above.
-> 
->  drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 25 +++++++++++++++++++++---
->  1 file changed, 22 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-> index 42d0a529b..cfcc3556a 100644
-> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-> @@ -1516,6 +1516,19 @@ int dpu_crtc_check_mode_changed(struct drm_crtc_state *old_crtc_state,
->  	    (!clone_mode_requested && clone_mode_enabled))
->  		new_crtc_state->mode_changed = true;
->  
-> +	/*
-> +	 * DSPP blocks are reserved only when CTM or GAMMA_LUT is set (see
-> +	 * dpu_crtc_get_topology()), so enabling or disabling color management
-> +	 * changes the hardware topology. Changing resources on an active CRTC
-> +	 * requires a full modeset; otherwise the CTL/LM blocks get swapped
-> +	 * underneath a running pipeline. If userspace did not allow a modeset,
-> +	 * drm_atomic_check_only() rejects the commit.
-> +	 */
+Every 16 newly allocated SKBs, tcp_sendmsg_locked() calls
+sk_flush_backlog(). Incoming ACKs processed there release enough send
+memory for the send loop to continue, but flushing the backlog does not
+guarantee a scheduling point.
 
-Drop over-verbose comments. Ask your LLM to remove comments if they are
-better suitable for the commit message.
+Commit 16c610162d1f ("net: call cond_resched() less often in
+__release_sock()") reduced the cond_resched() checks from every backlog
+SKB to once every 16 SKBs, but left two gaps. First, the final SKB of
+each backlog pass was not counted. A pass containing a single SKB
+therefore did not advance the counter. Second, the counter was local to
+one __release_sock() invocation, so separate invocations that each
+processed fewer than 16 counted SKBs could not call cond_resched().
 
-> +	if (new_crtc_state->enable &&
-> +	    (!!(old_crtc_state->ctm || old_crtc_state->gamma_lut) !=
-> +	     !!(new_crtc_state->ctm || new_crtc_state->gamma_lut)))
+Commit c4e4056b2135 ("net: count last skb of each sk_backlog pass in
+__release_sock()") fixed the first gap by counting every SKB across all
+passes within one invocation. However, the counter still resets between
+separate sk_flush_backlog() calls. If each call processes fewer than 16
+SKBs, none reaches the 16-SKB count needed to call cond_resched().
 
-Disabling CTM / gamma should not require a modeset (it's fine to
-continue using DSPP-enabled LM even if it's not necessary). Only enabling any of
-them requires a DSPP.
+Repeated calls that each consume a short backlog can avoid cond_resched()
+indefinitely. Fix this in __release_sock() by calling cond_resched() at
+least once for every non-empty invocation without restoring the old
+per-SKB frequency. If the first backlog batch contains fewer than 16
+SKBs, call cond_resched() when that batch ends and use its SKB count to
+space subsequent calls 16 SKBs apart.
 
-> +		new_crtc_state->mode_changed = true;
-> +
->  	return 0;
->  }
->  
-> @@ -1534,9 +1547,15 @@ static int dpu_crtc_atomic_check(struct drm_crtc *crtc,
->  
->  	bool needs_dirtyfb = dpu_crtc_needs_dirtyfb(crtc_state);
->  
-> -	/* don't reallocate resources if only ACTIVE has beeen changed */
-> -	if (crtc_state->mode_changed || crtc_state->connectors_changed ||
-> -	    crtc_state->color_mgmt_changed) {
-> +	/*
-> +	 * Don't reallocate resources if only ACTIVE or color management
-> +	 * values have changed. A change in DSPP requirements is turned into a
-> +	 * modeset by dpu_crtc_check_mode_changed(). Reallocating on a plain
-> +	 * color_mgmt_changed would move an active CRTC to different CTL/LM
-> +	 * blocks without a modeset, leaving the hardware scanning out through
-> +	 * stale CTL/LM state (SMMU faults, corrupted output, vblank timeouts).
-> +	 */
+Keeping this policy in __release_sock() covers all backlog-draining
+callers and keeps cond_resched() at the existing point where the socket
+spinlock is released and bottom halves are enabled.
 
-The same.
+We have observed this soft lockup repeatedly in production and reproduced
+it on demand on arm64 hardware. It is also reproducible on v6.18.66 with
+CONFIG_PREEMPT_NONE in an arm64 QEMU guest using two TCP connections over
+separate virtio NICs. A single 1.5 GiB send runs on CPU 0 while the second
+connection continuously sends from CPU 1. RX interrupts for both NICs are
+delivered to CPU 0, and the QEMU peers ACK every received segment. The
+watchdog reports CPU 0 stuck for 22 seconds, with 84-85% of its time spent
+in softirq context. Since v6.18.66 includes the backlog-pass fix, this
+confirms that fix alone does not prevent the lockup. With this change, the
+1.5 GiB send completes without triggering the watchdog.
 
-> +	if (crtc_state->mode_changed || crtc_state->connectors_changed) {
->  		rc = dpu_crtc_assign_resources(crtc, crtc_state);
->  		if (rc < 0)
->  			return rc;
-> -- 
-> 2.53.0
-> 
+PREEMPT_NONE is unavailable on arm64 starting with v7.0, so this arm64
+reproducer does not apply to current upstream. The fix remains relevant to
+affected stable branches.
 
+Fixes: 16c610162d1f ("net: call cond_resched() less often in __release_sock()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tahsin Erdogan <tahsin@meta.com>
+---
+v2:
+  - move the fix to __release_sock(), avoiding cond_resched() from
+    BH-disabled tcp_sendmsg_locked() callers
+  - guarantee at least one call per non-empty invocation, then space
+    subsequent calls 16 SKBs apart
+  - update the commit message to describe the new policy
+v1: https://lore.kernel.org/netdev/20261205012134.1218271-1-tahsin@meta.com/
+
+ net/core/sock.c | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/net/core/sock.c b/net/core/sock.c
+index 5ed63d2d8976..8dfe80ed7f6c 100644
+--- a/net/core/sock.c
++++ b/net/core/sock.c
+@@ -3334,8 +3334,12 @@ void __release_sock(struct sock *sk)
+ 	__acquires(&sk->sk_lock.slock)
+ {
+ 	struct sk_buff *skb, *next;
++	int last_resched_nb = 0;
+ 	int nb = 0;
+ 
++	/* Call cond_resched() at least once per non-empty backlog drain.
++	 * Space subsequent calls 16 SKBs apart.
++	 */
+ 	while ((skb = sk->sk_backlog.head) != NULL) {
+ 		sk->sk_backlog.head = sk->sk_backlog.tail = NULL;
+ 
+@@ -3350,10 +3354,22 @@ void __release_sock(struct sock *sk)
+ 
+ 			skb = next;
+ 
+-			if (!(++nb & 15))
++			if (++nb - last_resched_nb == 16) {
+ 				cond_resched();
++				last_resched_nb = nb;
++			}
+ 		} while (skb);
+ 
++		if (!last_resched_nb) {
++			/* The first batch had fewer than 16 SKBs, so
++			 * cond_resched() was not called. Call it now to ensure
++			 * at least one call, even if the backlog is not
++			 * refilled.
++			 */
++			cond_resched();
++			last_resched_nb = nb;
++		}
++
+ 		spin_lock_bh(&sk->sk_lock.slock);
+ 	}
+ 
+
+base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
 -- 
-With best wishes
-Dmitry
+2.56.1
+
