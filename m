@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796570036;
-	b=jFGYPKY8n8kC3F/+42KJnvPttEb3DFUnM/6K2c/iI36Sc5gV5pwxJvEzXqWsNayOZtTa
-	 YjqQ1Y7iDFHzIgHd1lNEV+wkfjUh4hAuMujy+jwDe26N/uaepnPmBch9+FA74Gwtx0iak
-	 hqI8u49T8xIP3PFint1Sa+YE2clpX+vapYvFo417A8T1R3sUn6eIfamdFr289c4Kodnt0
-	 5OipbJuzA4x9sWgPEPle+dGxX+hLpiOx9Eicu6OSWDm8DeikRm56EKXqu6Q4ugcLwkRZ9
-	 881F2lGwOyQR6cb8LR27VADFdci7DrmzRkb0cUFSMr7cRSEj3PYClGpPMuxzxPf2szw==
+	t=1796570294;
+	b=ig1TV/wSt2mr/MW8MuvOs7/NUiDqiBlIHtXJP8JF5aqlzjzB8VOLM64aMHT2LUC3Plca
+	 5GB0/LLCbqVG77LqjKLSiJOpFf7pykbg5ZXgEBGtAStMMXnFozvRszrHs3+Zk/7auhfYa
+	 Cu6AClouLFWPVe4U75lmDqW9dKdbN94DBTgHkZ5k+2kyEjQVp48L+sLoFyhFBBGqy0GsW
+	 nDT96QRGDRcCiNJz1FKM9tNNtY8jkL8uBz0feofPlqt4+4vQZd1jx+Vyfms7kSMXsEfEt
+	 WkWnO0mcRIGKo33UkjBZO3/oXNGmhuIF1ZvGBA4jkXocz3vkItrAL3BQVgwwXESKJNg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796570036;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=/ngCU5xOLNM8XayBuA0kaY8+07eKPo1JVYUhZcXy4sI=;
-	b=CuB9BLBWlzuvEFfJcIamozjDparK4nbgZX17zxhvlpC57ifNgOmOKbZEqjFr/+0IXiFd
-	 TE8WYOG8A3Rf81/VShCIDYAusMPlyi6pQJ7fIFQAbx4Ttc4nhLMmHp+YUd9OuQ4LyMWhU
-	 v9S6U6w6Et7/2BibmpTtqQemqHDUAVExCbcGFmSLcYB7Y99Kmt0zpNsoIHKJEy7y34sYy
-	 Dam12dTyeusjwt8ifzUhthV6/XEuy65s3iEMhOCjsISgigOO26ZsIfRk2qHOvhFbM75Va
-	 RQH/7qsEwM1FGRhZKK9FaNa7UK+dybvP6aAVqIViKHZoxG5GZ6I3r3P0XAco5eUWf0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796570294;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+Sd9ym6T6P2wVC4a0Q571Opd+erOZcRpF9hzePvR0po=;
+	b=siSoQKgP/UcTJhL6qCkz3vgLqJ+sQTFSQj0SLEyKpxQ9NRertAq8vZ6pWZTMxuwJQPGo
+	 ll67TIz7gtnkCP5bbEfPaIml94EWBGa02YYJWBMZUXO7EPw5aewF5fUIUxRPE6n4eywas
+	 0RpZ4TVbOeu4BQOFvRhaltnzqA0Nndyf0r1nXGPwGguQcH4nEguw7+ByvN7J4nX5ifgJi
+	 EyJmUOpp2TdHn3P087GiBMLC3kMvNQJi1f5YlNKD/xRQONvW3A3CmKJbeKQwrIvYZpX5t
+	 w/FBUQTdwFfCbpQY+6bvRy7M5uP4WzPpsAAKeBFOzj9S2m736Ihzs9i8DN0iNsKhVXg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mFKkEu8M;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WmCtVk9q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEBAD606A321;
+	Sun,  6 Dec 2026 15:18:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WmCtVk9q
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796570294;
+	b=tKLe1ra4l/58ZtMvFyBAzEjJUyZzPxe8sBSmJV9vO9+5lck4ezUz8OkogvTY1JfgZ03Q
+	 sz8mmXLNPWDnfzHp+kHY0bbOxX/0RzMgBX//RG7Ehmi4ndT2IygSaqWf2CehmMJp0z2D0
+	 GQepPyHNeWtwMZnXlKtc9AJd4doj1nIX8KZ+cgH9CmNSuWleDBHe1iBXsn9kYVTQqYw0E
+	 iZLqqfcirwDUrp90fioo+/FopKO12IB6lQ60wScBlxAwH7U/+iOdAftV/4Jsqza+WDs3j
+	 iPToQNGoptueEKaC4xQypwTjThtwuekGc+qdp6WIq5wYlhLPsKCacorBeYXXRM5ZTeg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796570294;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+Sd9ym6T6P2wVC4a0Q571Opd+erOZcRpF9hzePvR0po=;
+	b=iVO2eZK8qLZpxMs/fcZ5EHRWO2gm9FWTMLHZg5lOvpctGfd6OCxKM5tw6dzq7zGfejnR
+	 B0xtWitbbSmkIX+0VpYxgVdf3Qz18BfnJ1yt2GiEY4DmznLZb7e3YL+54ePsGzcwFDDzi
+	 zF9uykZqi+r7MnJ4JAeRfkfKotdcRyCaBp20BPc9bVBTT6ffzAf6P623kj1CKEDO4fkn8
+	 ackJKl/PqrHTE3S+mQkbVdO6B15NijDA5ACUIja6AzTfEZucBJFRqkbvfeWo9tzpDH4Hj
+	 gjXTQ/4J5apQbzRGbpJerJb+P/knJIFsRX9cQwi1QQ25hOBllDGMMelg5dvUHYSEWPQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4A7606A322
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 15:13:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE4A7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mFKkEu8M
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55d2b4a99d4so25829881cf.1
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 07:13:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796570035; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EUpwIrqPGrZtbHR1dSF3M8vrJeaeoZVkQFEPTrVsQ6EjIjbdHUHUyPRn5kwLFwurir
-         enRafzB0jrrg8QL2izDfOEEJqd+omrOJNWeOyJ4W/KfzC0nFobJTtPRNzOrPO1dJG+kC
-         jDI6hUQw3W5eIui2PhjwiuzK9crFNOyZomYkS+4rXXg0lp7pEImfLTbYXv7IwtdNiDqn
-         Lag8Yx9Vz/jj0BzsBiO4xcpIb64M51xBJO90PTxi+eZBcrHuyD6lxLKijLVP2JumB/3W
-         PTR9uIMIjPF4PuDpRETK3L9+jrsKC/AMOnZ4Nblg/pvp2dBKqRXU8F+vod5W68D6vHSm
-         gLHw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=/ngCU5xOLNM8XayBuA0kaY8+07eKPo1JVYUhZcXy4sI=;
-        fh=5htyTnXPzYwLao/wVE/IIVLFyODeyVzsB5Uw9E91QqU=;
-        b=kbGLlJ3N63/9cNLcqFwcOnXa6FuZqSrDTBHQk5Jdc6CDnTThEEl9QP9oDU59rnabTS
-         8FLt0MOKXijdoJ/M5xffTcaKkA7ZJldbrYYNMuqwFu/7+z4p2CngqFK1aBYfKUpX5Qta
-         Ik8Bw4oLv+WV9zYXTmaEjkoiLIuXu0Fsz7j9m3mCqS+kVWZ9E7Y2EQ40sXfeKNobIZE2
-         enZkDQpgY+9mTBxJT+DMgnt0RGCccfvnzr+HjP/r1mMTuDTSMUuGIW2T4uN4rsIA8cIn
-         ro0QTFZN+8bS5uJtgJu89Jyq3PcxgoO5u+A88fqT+k+nQnMdKD0/OdpPMddkmQ++hnrM
-         /T6w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796570035; x=1797174835; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/ngCU5xOLNM8XayBuA0kaY8+07eKPo1JVYUhZcXy4sI=;
-        b=mFKkEu8MmxoLnCx5+PvPRHxl1P4/wp3zK4JB1zWGAlG2Y9cq9kJ9RVoGIyhZQTWBl+
-         z+1S/gAUnyAB0oT3b4k9dn+uAOmgDGdk3XZiULJAOPO65O8Z/KWW80LhHvF3ffVB9tKW
-         MxfMPojsM7slhSnNnF5osjuBUiDwat2Yy9fzS17bisnbnAPeoTgyNALI2lJDpk4KucbC
-         Jz2EFvo9/G4OojFyIDFd4hhjCU6tC5spYdZCWiYQjqB2+awAO4ne2aqkY5dXrRkbcbqy
-         HVP4hTB+aaT/EcseztwTKQvpSo2KHKmPOyYdXeZVxh/NFP8YeznUdXTMueqJ+7cog+7z
-         sxnA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796570035; x=1797174835;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/ngCU5xOLNM8XayBuA0kaY8+07eKPo1JVYUhZcXy4sI=;
-        b=HGev3rUxsn0NQj4PuFd+8oI+i5utk1p0y/JOq/18/PepkFGsg3sjjjm9K9mzAiIe8E
-         /rK5oqB9EKFT09xKJ7VYDjzyPyAT+aMPXtSvQCyytw3ZDDP0zRO6mxFQzmvWgK6f96WI
-         hni9Fwm8v21xoRrfSKmgR+8mYTmTnBvImC7ZQIGzUjUR6ukiW4UpKgzeBShxeEMWvX+2
-         fBF4ue/0EoHqv8CvtT4veqRlV/mIR1KBCkD1bXuX7AEHzovT4Z+yHrF+v+5o7U+8ExI9
-         HF8Ad/htVXlBwI1lj9EGwC3B9rpcSeF98qRhHo7k2Erh/Tx0uS6djpMf4C5IOhxhwZkx
-         SI4g==
-X-Forwarded-Encrypted: i=1; AL+hErET8zG7bqv/WjW+8StOFYBIwTVXmFTMJbkj0AsqMe4g7ecmbMwOmm8pbP8A0WWu4DtFUKSa1Kk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Ofh1tLksk+2n2RTVrMnBtmDSG2eXzEwP9wGpguiLtIS/D5U9k
-	7xAAxL0rIiQkf0+6nXe6e+1us9mUGfWJOlw8oA4a3OzgXVIXz6kl3OFomNgjdseUHbzXMORh27g
-	HsNUT5EktPUmGX0XbquPriyAl3IFyiEA=
-X-Gm-Gg: AZFdTZfGDZ4B72bChfbHqHX2agyBssFtAkKaOsOBumXIBA1y0CEAPMF3SXNgvaiequU
-	IYwjIel7nCjLEzbJBBMt70FDN2VhHxzGu7I4IkcUKWqCzUvj6+QZuyoHkboAx0crWSjCvnJ7g3Z
-	qAMeCvCQntQ37mDd12SweAEu1q4I96sTD1lBQo9tWiN84AyJl5Pns/SHK3GZ4EEyUxXugPz+W0e
-	SeeR5NCrRKLqjMVtt/DGEsi9D1bYa4yV1gjns7vdcWhWpgYUiFZuiosTAPycYuVbgMrFQerYUGL
-	UKirFBbLRIyv1mivAPLtAoR8Zah5u6sJQz91rSF/CkL0Q/Sb1Qt/kVKI9u0irsDyECPXD7GjiVD
-	Paz5I3Va6j9wRa7nM6kDp4Lid998j/4VqXo8+P9v6zRkND0B3b+pIQS1xYWRRLpOA44uYWITDev
-	hjkeOmbPJsm4fQyN/1kA==
-X-Received: by 2002:a05:622a:5e0c:b0:533:972d:ff91 with SMTP id
- d75a77b69052e-55e3895bf9emr113567881cf.26.1796570034554; Sun, 06 Dec 2026
- 07:13:54 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 003AF1F0093B;
+	Sun,  6 Dec 2026 15:18:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796570294;
+	bh=+Sd9ym6T6P2wVC4a0Q571Opd+erOZcRpF9hzePvR0po=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=WmCtVk9q8bcH2J8ZH5na1WHz2css65uNdQDMsgbjr34a9hRzXMwBUShn2uChy6QaQ
+	 oNFLgYy+AMBxSXF9Y3jlD4SZ9HyhgldBe/SgmGD47lQF2mRI6gE+HYhKXuTEFk+h7T
+	 dt2h9Qv3bOobHxKlhk6oMeC2Qxc5SRgMPsw5nmJbqVdtooMfJhD3g9Mwox2MUF+h7N
+	 cZeK+GagkRTSN48b1KQa48r/p3gIrNEzZtoDvNxO/iA9SwcTlWyGppsUuGnhN1vs/m
+	 CnW1dRejTfFYTihr8k/r47EYRzD0fIKghHxQbyOsJkRaT7dfhBl6qJKpzilDM3UqzU
+	 u5tm0iobcmpcA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6ABB8507CA;
+	Sun,  6 Dec 2026 15:18:13 +0000 (UTC)
+From: Ruidong Han via B4 Relay <devnull+rdhan.smu.edu.sg@kernel.org>
+Date: Sun, 06 Dec 2026 23:18:13 +0800
+Subject: [PATCH 6.1.y] wifi: brcmfmac: shut down the coexistence timer on
+ detach
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,54 +83,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: ukw2d <kromerx@gmail.com>
-Date: Sun, 6 Dec 2026 18:13:43 +0300
-X-Gm-Features: Aa3M54oYmKV12ZkKTBR-4FxY1wUHTsbvLfUWhq6rnsmUeYFio1z8WHkrrqL-ULY
-Message-ID: <CA+hdmUN2TB8N2aOyZ7fk-q58ON79+W=k6zFkOpg0mHWsM6DNKg@mail.gmail.com>
-Subject: Re: [PATCH v6 3/3] drm/xe: Implement Wa_22016122933
-To: talesam@gmail.com
-Cc: matthew.brost@intel.com, thomas.hellstrom@linux.intel.com, 
-	rodrigo.vivi@intel.com, daniele.ceraolospurio@intel.com, 
-	jani.nikula@intel.com, julia.filipchuk@intel.com, stuart.summers@intel.com, 
-	Navon John Lukose <navonjohnlukose@gmail.com>, intel-xe@lists.freedesktop.org, 
-	dri-devel@lists.freedesktop.org, regressions@lists.linux.dev, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-brcmfmac-6-1-v1-1-f56ad0e483f0@smu.edu.sg>
+X-B4-Tracking: v=1; b=H4sIALR8FWsC/yWMQQ6CMBQFr0Le2t/QVhr0KsYFLR/9JqBplUBI7
+ 07V5UwysyFxFE44Vxsiz5LkORXQhwrh3k03JukLw9TGaVM78jGMw9gFcqSpsb49Nf3RtNaiJK/
+ Igyy/3QVOabXi+tfp4x8c3t8Vct4BGqGruHcAAAA=
+X-Change-ID: 20261206-brcmfmac-6-1-53b895d42833
+To: stable@vger.kernel.org
+Cc: linux-wireless@vger.kernel.org, brcm80211-dev-list.pdl@broadcom.com, 
+ SHA-cyfmac-dev-list@infineon.com, aspriel@gmail.com, 
+ franky.lin@broadcom.com, hante.meuleman@broadcom.com, duoming@zju.edu.cn, 
+ rob_garcia@163.com, Ruidong Han <rdhan@smu.edu.sg>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796570292; l=2124;
+ i=rdhan@smu.edu.sg; s=20261206; h=from:subject:message-id;
+ bh=5vL9vkI2z8k5VkndCm0Orb+dv7fGcxVyWHXdSMwVp4I=;
+ b=G14MY+YZhVsaWIDwXnBng2kmjXixTtNi2Cl7kh5wQmCmFbgQseY4nrJ+P/26ai1xoPwv/h5oq
+ glYUFRV0H++C/oCoQ1+i1K2l1+VfFQnV+xkwtP6l4VeEbwSXuMvQYjT
+X-Developer-Key: i=rdhan@smu.edu.sg; a=ed25519;
+ pk=fIIMTvwLojwKL077x9p9rc5yWTqMT45WhfJMPkjDiSk=
+X-Endpoint-Received: by B4 Relay for rdhan@smu.edu.sg/20261206 with
+ auth_id=1766
+X-Original-From: Ruidong Han <rdhan@smu.edu.sg>
+Reply-To: rdhan@smu.edu.sg
+Content-Transfer-Encoding: 7bit
 
-Hi Tales,
+From: Ruidong Han <rdhan@smu.edu.sg>
 
-This patch makes every s2idle resume on my Arrow Lake laptop (Arc Pro
-130T/140T, 8086:7d51, GuC 70.53.0) about 2.1 s slower. The time is
-spent in xe_guc_ads_populate() for the media GT, which per the
-function_graph tracer takes ~2.08 s on each resume:
+[ Upstream commit 9cb83d4be0b9b697eae93d321e0da999f9cdfcfc ]
 
-  $ 2075722 us } /* xe_guc_ads_populate [xe] */
-  $ 2096977 us } /* xe_guc_upload [xe] */
-  $ 2145782 us } /* xe_gt_resume [xe] */
+This patch targets linux-6.1.y. The detach path in v6.6.164 and
+v6.12.121 already uses timer_shutdown_sync().
 
-None of the functions it calls takes 50 ms or more, so it looks like the
-memset/fill of the ADS through the new uncached CPU mapping, not a wait
-on the hardware.
+The 6.1.y backport made timer deletion unconditional in
+brcmf_btcoex_detach(), but kept del_timer_sync(). This waits for the
+timer callback to finish but does not prevent a concurrently running
+brcmf_btcoex_handler() worker from rearming the timer with mod_timer()
+before cancel_work_sync() returns, leaving the timer pending after
+kfree(cfg->btcoex) and causing a use-after-free. Clearing timer_on
+does not prevent the worker from calling mod_timer().
 
-xe pci_pm_resume, vanilla kernels, 3 resumes each:
+Use timer_shutdown_sync() before cancel_work_sync(), matching the
+upstream teardown. The timer shutdown API has been available in 6.1.y
+since commit 59b82a2e0c168 ("timers: Provide timer_shutdown[_sync]()").
 
-  v7.3 311-314 ms
-  v7.3.7 2420-2432 ms
-  v7.3.7 + revert c760e6b0cb7c 315-325 ms
+The difference was identified by comparing the upstream and 6.1.y
+implementations.
 
-The stable backport (c760e6b0cb7c) is in 7.3.y since v7.3.4, so stable
-users see this too.
+Build-tested before and after the change on v6.1.194 with W=1:
+x86-64 (GCC 13, built-in brcmfmac), arm64 (Clang 18, brcmfmac.o), and
+i386 (GCC 13, btcoex.o and timer.o).
 
-Your commit message says a CPU-WC mapping was equally effective against
-the stale G2H reads. That might avoid the slow ADS writes. I'm happy to
-test patches on this machine.
+Fixes: ae58f70bde04 ("wifi: brcmfmac: fix use-after-free when rescheduling brcmf_btcoex_info work")
+Signed-off-by: Ruidong Han <rdhan@smu.edu.sg>
+---
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/btcoex.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Details, logs and trace:
-https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9921
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/btcoex.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/btcoex.c
+index f46e40900..8a3141693 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/btcoex.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/btcoex.c
+@@ -392,7 +392,7 @@ void brcmf_btcoex_detach(struct brcmf_cfg80211_info *cfg)
+ 	if (!cfg->btcoex)
+ 		return;
+ 
+-	del_timer_sync(&cfg->btcoex->timer);
++	timer_shutdown_sync(&cfg->btcoex->timer);
+ 	cfg->btcoex->timer_on = false;
+ 
+ 	cancel_work_sync(&cfg->btcoex->work);
 
-#regzbot introduced: d5b0bf3f37f1
-#regzbot title: drm/xe: s2idle resume ~2.1 s slower on ARL since
-Wa_22016122933 (uncached ADS)
-#regzbot link: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9921
+---
+base-commit: 4560fa720c48d7341a248bbd0d722db71ba6b421
+change-id: 20261206-brcmfmac-6-1-53b895d42833
 
-Thanks, Vlad
+Best regards,
+--  
+Ruidong Han <rdhan@smu.edu.sg>
+
+
