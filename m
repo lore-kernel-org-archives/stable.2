@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796526516;
-	b=h1K7jKRFjdoUAk/5uqzwkWO7TaI9ha9pQor7e0j3SZ84QJUaDRC3LNG7ir3n802FMhqc
-	 rruAoh0bxgLcqnLSrtjYs25VieLVlqc7E0stMGyapN05n8yrJKXdaSKtAo8Oe1qmg9j6+
-	 Tk5agDkzYhfFbjd9gaX1IstQ04AwnfrN0ZWnaJbDevukBzkbbPngHAS9ua3sfFhRFb+s/
-	 MwsiVKquiBKdGqPaycK2vIduQ25cL4qQxMvjUAIfkEOj/hnfuBL5rAEIGHZsHew4MGI4I
-	 gkSTK9HbubS1wog6OYIiSNctFo6cWaN1y+0I4GFZ5ArDxPPdcoABYm5+vwTxqUSk12A==
+	b=gXiZtgkSB+4ctj4pHPdhOk04Twj6TXw+YORgI1r4F5CJLQvYU8EpSXtiVP8RtCd1xW4U
+	 Zu+PQjjT4Nwh5jdtyBZfcipBgTsvYvfxghOQ7Nlhq8amo1bLTfZCV8k0zzchQpnKQRqIx
+	 yFFGo4JKsQ+3VSFqWCBPwXhb2OoQ5Fje5g4OaMwCKMchvUbVqgYgwPecWWxrB5NF+PaDp
+	 pDJB0lnki7uVeIrkrsH22Sv93dP/W5/9q3LUarKz6TsL3A3Zcv6JQ5AbW5Gkluo7nhv8I
+	 OD0d35/hSS312KhjGApGc/VvmVPUQ25AhqLh84xEeZSeY7L8BY7U0/RZdLD/DH8SwWQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796526516;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=9bNmEcz7syZ99FQxiwFTXuY0kt7VxTN8y0oH3h7OPig=;
-	b=NfLIe8KnH9c8/M0uUWZieI3gmjHgcafHm04topOoHtgq6+mX4mLMYkWHv6XQJQtLPh5s
-	 MsMCQTNCgd3Pr00w1PPEoqfWq0xey5xeZl/iyVzxx6pIZITd4ozHa1iHcmMju9rQLHF0R
-	 Mf0PVOi1a00FlkqkWUJZFgOfFaAs5q91CAe+Nlg3Jrq202mEW5Gn4R/OjhBc31odlyQcx
-	 B8LHXETtKK3O1i/rM23Sn09mQNsXaQaNsalAv7P/W8iDFzBvZVAEc5UvHRPebHj7CpOEj
-	 JWLGz/Q9xSadBr1bXGUBhn/bgoade53ekbud/Lr3TqBFE2GfISwDbG+JwCn4XrWhFIg==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jSOORgnd4XfrgJ4LmYU9qQO/EU5qznZhWbcj4ofWnfY=;
+	b=4dQt5maMqfETbWpPtmkJA3ADPpUGquLuFWFYPVtRHCyPoo9f7xa4Q3iTJI0O41wC0aXq
+	 ExYMmKJwdQLZCpBxujdli39jn1AidIUJhYRjU/54Doggga8dt9WLjgw4J/RHGWzZoU/To
+	 SGiV/BI7OInJqTQceyBZ9ZVZVXiIX68oDOtL5qqOSIAaOjyq8qvkzAhUXvtpDIEcyU1Fp
+	 MomqvVgWMkir6xzS5ozLTWIgoJPDj/5zPBccGTBxpNni07Obe1gcdcsUh8jZOWesibexA
+	 8gI3b3GnpYFcAdfKSiMwCrbXGkoMUwv40Gqdc2HE7uZEGYsOq3qEhZ96byyMW5rJcGQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwOJr+dX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lt0zk9Nt;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05984606A31F;
-	Sun,  6 Dec 2026 03:08:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69EBE606A332;
+	Sun,  6 Dec 2026 03:08:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwOJr+dX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lt0zk9Nt
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796526515;
-	b=YVsauzhi9K8NTlZ9d2w8itSei+ekdztFXvErxHeRkXDV7HB27r2kNY7l7fBopD97xDZ+
-	 4+RvpcONmylutl5sRe0HzSfgamAFKl0C0IqxmraAnjb7dyiFEQMl7EmMTnWSJsrqkcX9q
-	 maEQNnfJdtdixbsaew3I9GRvJAMQAq2vMPOf2+NDOV+uPHytohALCtBLOIhkFXy+jY0o+
-	 0u292mLrWpSU+O8vCLqKctkTTVUxKia2+0zQo1M94Dlrro6PpeC8JpwJdvbOVdHBpKyYS
-	 KkUIxrDUE21rZs3AJXoXnNm9d4Exe7vKTLqVM02c1qqc+lpE/VKXTs4F23JhIsUNdEA==
+	t=1796526516;
+	b=m55lMT8fZx3KJLw6w9LNCXEj06hzP7tF6iF8Zr7WfUyQddJgd/ICWc5I4PsUMAr4dSEs
+	 orZikxFjWMXNsdCQCqSM2ab4kmHRrrgXYBn8mRslS79Jyu0Ai2QeIuDRC0B7ihW6TqyX4
+	 eSbnXp2hs61xzWoXSMYSpCFvkqx0vVE+YcKDlGHP0X7A0PZoZZxpd+3UXcG8XdxttU6sw
+	 2S652y6xeT8sUXL572BpEB7cN7RDOFO3iRK01OHvPx50tikAA8mkTS9g7WrpFvJWBjFaY
+	 KLh1CkgtubIQ+L4swsC5UVNs8imlelV09CwruEqhBjW8byXtvxkcb8hH8R5jjUWUJuQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796526515;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=9bNmEcz7syZ99FQxiwFTXuY0kt7VxTN8y0oH3h7OPig=;
-	b=fuSQb4R52tRzI4Fff8WqL7xfQkhqegsxH2rbgYacsqrNtz2/uudg0XsL1cpRw8hWgsL0
-	 UGw+2MuxohHegYR3L9WHtbNZr4Vh3LeEk/y9s33vPo1jzFyccu9qLe0v1C4GDms2LWSCD
-	 pvP5jNtXyo2ZJ2G0c7p3xVOzEh51Ho2JlEs8LhZCDfgXKesNg5G4FVl4m8u/ebJnIeA9H
-	 h+kiD/wFJL8Yu7CZm6FjafBfxCHi610NCn+icWrNiID2FUPgDDVoczqQ/02VUZKxO6c2P
-	 gihlm5o7f6Mtjh4/WHyrYWhEq45o4JHaXpxBtnUgjb4q4bGw6cY0L25t1rzbp67p+jQ==
+	c=relaxed/relaxed; t=1796526516;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jSOORgnd4XfrgJ4LmYU9qQO/EU5qznZhWbcj4ofWnfY=;
+	b=IGqIqoUPEygo1t6X/IbHswh8SvPTlkR346y4+bGFnBScaNz8CFxRbkPzJrRdkNZjktD/
+	 yo0NiZvtBSP7SML5RNXQ2n1+ZPQwcEqS+78oFSKxyDxdmisUIet2t+6okMNO+MSwqBq/1
+	 k4WKzXl00rxAWGHmOygebvVieDvNUD/M7pAU+f0Y/NdBdiJZ5Ji8IZ3qAWVmReGiidJJB
+	 19gJgUAxhFowR5JdoWKqEFcYyhm8kZQPS3r3ZpMkAsGHuyMlS1K1BfpkFeY/WOUKifWbA
+	 CSXQcsoV+Q18wfDxzYzy1bzu8z/88OG3Z7MhWRLK2rpg/XqSp6kYzLSDRhCCfx8WgYA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 167191F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8CCA91F0093B;
 	Sun,  6 Dec 2026 03:08:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796526515;
-	bh=9bNmEcz7syZ99FQxiwFTXuY0kt7VxTN8y0oH3h7OPig=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=TwOJr+dX8SrnRErkGC5V3Do7ZvuQ/Hhv+v8G5XzHwjXfkzL+q4Lr5fBTWz/227EFo
-	 aUOScCOLJzxjA6g+rSaDogH5//5LE4UzjBZKDTPBnUbiXPKNpnm8AVwECCYIWCLq93
-	 ++hOX1ggqkdrgmO3Y3TAXqC/NPpOT/U8CzEz3seW5WzWP93FiVpyWJsG98RAeI+qRj
-	 0lMgpud4eXFSnY+cn508WmGhArTbCNhKbNY78+hqghjGTscu6quIgcUNFOS+M3MPhf
-	 HAr6jHw327JY0WrEJNyYqrgyKZ7KrUA3Ic21nsznP8jfJwZcUtSwY3yFuapzeVOqs3
-	 /Hbaoa2Gq4Tyg==
+	s=k20260515; t=1796526516;
+	bh=jSOORgnd4XfrgJ4LmYU9qQO/EU5qznZhWbcj4ofWnfY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Lt0zk9NtlwNN/uNRpR8DY+NI7o0hTzRdcFddyUW6CyYvv7DFv8bo3mn5y0KkQrKGB
+	 eQ4XemH2H+bGGXG8F1PMzQQp9e2gt1s8nhNAkfvhkAS9sqh0GUmgOYych0JGRmUu/Q
+	 o/bj+bzZ1T/IOW1DA7M1aHKC9/Ocd9yO2d1SKhUg1XDAeNKR7nf8bvoaaLvduBipX0
+	 b0/ocGXEPPDRNsEmfXMw4CZASV1caDXrNFhF2c84VAJd4dGRTfkf3dc0Nea/3lSLnD
+	 HdWKXibUefcCsof55fdp5ijVBppvfWsYqNTK5xV+jlWtPbQkQlGq+ByHmVe8wepvdF
+	 xqU5B3BDTlohw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8521B50584;
-	Sun,  6 Dec 2026 03:08:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1901550558;
+	Sun,  6 Dec 2026 03:08:35 +0000 (UTC)
 From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9_via_B4_Relay?= <devnull+matemolnar88.gmail.com@kernel.org>
-Subject: [PATCH 0/5] drm/rockchip: Add RK3126/RK3128 LVDS support
-Date: Sun, 06 Dec 2026 04:08:31 +0100
-Message-Id: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
+Date: Sun, 06 Dec 2026 04:08:32 +0100
+Subject: [PATCH 1/5] drm/rockchip: lvds: Do not override the panel bridge
+ funcs
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,11 +84,9 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAK/RFGsC/yXMTQ5AMBBA4avIrDVpK6pcRSz8DAZBOohE3F2x/
- BbvXcDoCBmy4AKHBzEts4cKA6j7cu5QUOMNWmqjtDTCjZHSVkxHwyKySZyatrSxkuCL1WFL53f
- Li9+8VwPW27uA+34AEG3z6m8AAAA=
-X-Change-ID: 20261206-rk3128-lvds-387596fa8510
+Message-Id: <20261206-rk3128-lvds-v1-1-09543f8e1e9f@gmail.com>
+References: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
+In-Reply-To: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
  =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
  Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
@@ -105,67 +103,100 @@ Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
  stable@vger.kernel.org, 
  =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <matemolnar88@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796526513; l=2383;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796526513; l=3139;
  i=matemolnar88@gmail.com; s=20261206; h=from:subject:message-id;
- bh=LYY8S8Sv0XsFJ+zsBIMuRX4mfXtNPb2c3ugxLN6wsUU=;
- b=tkgxyRoNP8lCXuUHWG2hR2AZvWhDBolKHbzA0ogpeVeYiPwz1SXfQDD3F7aUIvK/a+GplyblI
- U8leuTPedH7CdpIMTsfJckB+Xi/uMjsFkrCal6g0rRzce4kZKtBMfaY
+ bh=W+c+AijGARjG3a7OkdRjhZFcajKjxytreUxicQFqjkA=;
+ b=PhIMrYf9DXZ4cLKKRrgTnMJNQLNywGXI5yuGI9JH2frZKBRdDhfELjO9tsgIjtrMGZvMaWYRd
+ ulvYoIXXFMSBmA0dBtnBHY7Og/wp56lcFAG/HvGpAnna8uuaEoBIhI1
 X-Developer-Key: i=matemolnar88@gmail.com; a=ed25519;
  pk=o0eaP3d+Tu4uOuWOIB+3z9PU2PVp44IJx39jgd4q4F4=
 X-Endpoint-Received: by B4 Relay for matemolnar88@gmail.com/20261206 with
  auth_id=1759
 X-Original-From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <matemolnar88@gmail.com>
 Reply-To: matemolnar88@gmail.com
+Content-Transfer-Encoding: 8bit
 
-This adds LVDS output for the RK3126/RK3128. The LVDS serializer on
-these SoCs is part of the shared MIPI/LVDS Inno D-PHY, which is already
-supported for DSI, and the remaining setup is a few GRF bits, so the
-encoder side is close to the PX30 one.
+From: Molnár Máté <matemolnar88@gmail.com>
 
-Patch 1 is a fix for the existing driver and is independent of the
-rest: since the panel reference handling changed, rockchip_lvds keeps
-overriding the panel bridge funcs while lvds->panel is NULL, so no one
-powers the panel up any more. This affects the RK3288 and PX30 panels
-too, hence the stable tag.
+rockchip_lvds_bind() wraps the panel in a panel bridge and then replaces
+that bridge's funcs, ops and driver_private with its own, which only
+implement get_modes() through lvds->panel. Since commit b71a623598d3
+("drm/panel: of_drm_find_panel() return a counted reference"), lvds->panel
+is cleared right after the panel bridge is created, so:
 
-Patch 3 matters on its own as well: the RK3126 VOP has separate LVDS
-output enable and dclk polarity bits, and driving LVDS through the RGB
-bits leaves the LVDS dclk non-inverted. The panel then samples on the
-wrong edge, which shows up as stray dark pixels at 0x7f/0x80
-transitions.
+ - the panel bridge's own pre_enable/enable/disable/post_disable are
+   gone, and nothing calls the panel's prepare/enable any more;
+ - the drm_panel_prepare()/drm_panel_enable() calls left in the RK3288
+   and PX30 encoder hooks now get a NULL panel and do nothing.
 
-Tested on next-20261201 on a Denver TAQ-10162 tablet (RK3126, 1024x600
-LVDS panel, panel-lvds) with Phosh on top: without patch 1 the panel
-supply is switched off as unused and the screen stays dark, with it the
-picture is clean. The board DTS will follow in a separate series once
-the remaining pieces (AXP192 bits, touchscreen) are ready.
+The panel supply is never enabled and the panel stays dark. On an RK3126
+board with a panel-lvds panel, vcc_lcd is switched off by the regulator
+core's unused-regulator cleanup while the CRTC is active.
 
-I used an AI coding assistant (Claude) to find the panel bridge bug,
-draft the patches and commit messages, and run the hardware tests; I
-have reviewed and tested every patch myself.
+The panel bridge already provides modes, atomic state handling and the
+panel power sequence, so drop the override and the now unused
+rockchip_lvds_bridge_funcs.
 
+Fixes: b71a623598d3 ("drm/panel: of_drm_find_panel() return a counted reference")
+Cc: stable@vger.kernel.org
+Signed-off-by: Molnár Máté <matemolnar88@gmail.com>
 ---
-Molnár Máté (5):
-      drm/rockchip: lvds: Do not override the panel bridge funcs
-      dt-bindings: display: rockchip,lvds: Add RK3128 LVDS
-      drm/rockchip: vop: Use the RK3126 LVDS output bits for LVDS
-      drm/rockchip: lvds: Add RK3128 support
-      ARM: dts: rockchip: rk3128: Add LVDS node
+ drivers/gpu/drm/rockchip/rockchip_lvds.c | 26 --------------------------
+ 1 file changed, 26 deletions(-)
 
- .../bindings/display/rockchip/rockchip,lvds.yaml   |  5 +-
- arch/arm/boot/dts/rockchip/rk3128.dtsi             | 31 +++++++
- drivers/gpu/drm/rockchip/rockchip_drm_vop.c        |  6 ++
- drivers/gpu/drm/rockchip/rockchip_drm_vop.h        |  2 +
- drivers/gpu/drm/rockchip/rockchip_lvds.c           | 99 ++++++++++++++--------
- drivers/gpu/drm/rockchip/rockchip_lvds.h           |  6 ++
- drivers/gpu/drm/rockchip/rockchip_vop_reg.c        |  2 +
- 7 files changed, 114 insertions(+), 37 deletions(-)
----
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
-change-id: 20261206-rk3128-lvds-387596fa8510
+diff --git a/drivers/gpu/drm/rockchip/rockchip_lvds.c b/drivers/gpu/drm/rockchip/rockchip_lvds.c
+index 6b51fab44..231258974 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_lvds.c
++++ b/drivers/gpu/drm/rockchip/rockchip_lvds.c
+@@ -60,11 +60,6 @@ struct rockchip_lvds {
+ 	struct dev_pin_info *pins;
+ };
+ 
+-static inline struct rockchip_lvds *brige_to_lvds(struct drm_bridge *bridge)
+-{
+-	return (struct rockchip_lvds *)bridge->driver_private;
+-}
+-
+ static inline struct rockchip_lvds *encoder_to_lvds(struct drm_encoder *encoder)
+ {
+ 	struct rockchip_encoder *rkencoder = to_rockchip_encoder(encoder);
+@@ -105,23 +100,6 @@ static inline int rockchip_lvds_name_to_output(const char *s)
+ 	return -EINVAL;
+ }
+ 
+-static int
+-rockchip_lvds_bridge_get_modes(struct drm_bridge *bridge, struct drm_connector *connector)
+-{
+-	struct rockchip_lvds *lvds = brige_to_lvds(bridge);
+-	struct drm_panel *panel = lvds->panel;
+-
+-	return drm_panel_get_modes(panel, connector);
+-}
+-
+-static const
+-struct drm_bridge_funcs rockchip_lvds_bridge_funcs = {
+-	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
+-	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
+-	.atomic_create_state = drm_atomic_helper_bridge_create_state,
+-	.get_modes = rockchip_lvds_bridge_get_modes,
+-};
+-
+ static int
+ rockchip_lvds_encoder_atomic_check(struct drm_encoder *encoder,
+ 				   struct drm_crtc_state *crtc_state,
+@@ -618,10 +596,6 @@ static int rockchip_lvds_bind(struct device *dev, struct device *master,
+ 	}
+ 
+ 	if (lvds->bridge) {
+-		lvds->bridge->driver_private = lvds;
+-		lvds->bridge->ops = DRM_BRIDGE_OP_MODES;
+-		lvds->bridge->funcs = &rockchip_lvds_bridge_funcs;
+-
+ 		ret = drm_bridge_attach(encoder, lvds->bridge, NULL, DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+ 		if (ret)
+ 			goto err_free_bridge;
 
-Best regards,
---  
-Molnár Máté <matemolnar88@gmail.com>
+-- 
+2.43.0
 
 
