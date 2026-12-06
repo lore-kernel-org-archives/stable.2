@@ -1,64 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592257;
-	b=A6RqRffHW5sG0yke1mWVTV1z9D7lK3gk1zu1HciSIh67t2ySopjgVLsSkd2XexShZfXI
-	 UVxFtgnRWFwplB6lJBUhGreR5SrBlnA8n8z/BS8CpqmQoQq+9Amsf2vYxgoF19r6HwJuP
-	 Z1ih7Znu43CDpiSNebJEcBbKH3Kjg+Ms9aSpoqodN+VVjtn1tJQt8DDFYGjz/kmstumpV
-	 DenYFl+1FJcrW7IWt81P8EqcL1+07883mCNw+L2nWavzGO0KhrUvOIijg4Smwlx8eZRn+
-	 izNWMX2BMpxQ/9J3R3DU5Dq2YkqwGAdC3HaoR2GT0fEBJm1f82x01u9rFW+HdtrxPew==
+	t=1796592262;
+	b=Du5ip3avQu94u8x1t5bnmj0RppCMH4uj8hz0lhg6+GuZktNeDxncjkM4jYmaBmluqhPQ
+	 wKq0EVwJsjN/bTSP+7FYzeDZV7GFmSmsIC/j2k1V6fmERJpPQsWF+53iX2jJfIqyA5V6K
+	 XcYLCctmfAzXhzUL9KVER3uWcOlwHNsRn1S49QTHdZnGCf4wDuCo57x9HMRANNCSgSjdE
+	 2hoUJHfu36DLm6+UdD/VO8jYD8cn+s0VlJJR5m3gCij7MN+oKhnNLvgFwWeOgUNGwL8g3
+	 MQVHIIjUasvFnqvMxZT4r4alLA+0FdrztO2ADSSlZJFRSdnT6KJ6T/E6uQgJBPLGLNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592262;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=3vqMOEvSdtlL8E/o9H9HuIsTBjxGi+7/F/0W4usYJvY=;
-	b=DSJvzpD7667NeY63DCnwe7GZ3InlhgcpUclwIzFKMMTnziYLjIs4wSz0tRFCw1PIFhzB
-	 q8wxnej7OutWrRIzXPm+6wsju3wx3D9cwuNuIvc6vNSZfDzrSTZVkymstJ/M5NhjhtSXn
-	 /y1fszxzffALBy9NrLM7r+1YevsnbgH9XHkd1OEItQ6g5RIPghFtG+k8dKW4cEt0356vv
-	 ThD8w38UNi9KbV9gbEs66COip8do3ahpV60G3tj6j7p+jfNe9N8g8t3ud3M4UUP8fnOjU
-	 /VCuYM4zqDORCsBUEORUQAU2q5UKqxRoh7AtPiWvD4tcqoyQBmqo4gnmsdoxzd/DiVw==
+	bh=+MOm7rPq+5yOe72OZMsraq+toZqAQrPeVoYVUXQ2gQw=;
+	b=kelIw5HjM3jJMEaR4CLeZRn/lBzSpQwOlEJAMdFCi4zjFH9TUroqLMfuJsC92ikbI61j
+	 vaZCsA4iPISN9oengNBNJ76OsNAklHcgtZEVieo24YRVLhSnoPv/KpN2Cap/wouqvzDgE
+	 +8WFY5Xp69tzQ5lsw1woscnoEuIH7LzWa392z6lQHjaHVVAg8TlOSbqsA62yEAhihivnk
+	 aipddU4BrJiXB3zzBloiGpQdAHhXcruwl3dDLIJ1aTzBswgxrvkDJWCE9EGjPjpnHoaOY
+	 EJrK+tCkr+tZuQSw/PdsXcNqf9Ch3tHjaY+U9RzOV69Gwm3YwEFIw2V18X9aHaZqr9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PpG2D8u/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgyVJRcb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15028606A333;
-	Sun,  6 Dec 2026 21:24:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 284DA606A322;
+	Sun,  6 Dec 2026 21:24:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PpG2D8u/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9773E1F0093B;
-	Sun,  6 Dec 2026 21:24:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgyVJRcb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C6131F00A10;
+	Sun,  6 Dec 2026 21:24:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796592256;
-	bh=3vqMOEvSdtlL8E/o9H9HuIsTBjxGi+7/F/0W4usYJvY=;
+	s=k20260515; t=1796592261;
+	bh=+MOm7rPq+5yOe72OZMsraq+toZqAQrPeVoYVUXQ2gQw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PpG2D8u/Mysr2ydNVRqjUTjxlrYKjJLfXJscJjCrC39uNCoUOlUMui+IRfDJ0JyY+
-	 vBYk6uI580XLZsSKekgA/yV8cOuLJ9Eg/u3rrcN/tRBNuZ7fPefImvKubz5ImSqtQV
-	 4oXql2koCWR4NofQvdElkg4Ca33ybLBGyBlf32Ru3scFsFlakXJmladn7AioVZF0Rk
-	 sCrsqFHOUl9tzOwuUK1D0oZZzxV0XpmwCrQSLOLA2ekzv6Y4z1qRtkGCSUlL0ojTew
-	 1/5N3QLDBPEbtPpuPopJ/LBbbZMVlqj+tmtnC8BmJ5GoewaBDFdIhm4WisfXrlIIqJ
-	 E0rDSGWdEvr8A==
+	b=UgyVJRcb3rQyISOJYq8ADy4v16XHbCPNCmFQ0xtBrPB1rrHHADsGfSu0ii3LEMnbZ
+	 7sEFnxqOuTdlAbu1ziLTtl3sZBhkdhmCHODtT/HW/CBaufnqFx4Shs7rtlrcoo9rKI
+	 NNVvQatyzQipAxY9OaNXJGo71UCc7JBxTFSimsbt7X4E7cgZWJBo9A4u+2YjKtz1N1
+	 /5AsKLFJDRRlhspsG24pv+03IlWQl46OkPAyaBDJtNj1M6qZtOGG/V2Ap4Xmok3qad
+	 ov2H3Q+WCzxmIJfuowOG4+Xo9krKDbn0kjdfwD6c2fB2rDG7D33/KOk2fvw08pZK5L
+	 HxIZvrPGa9Hyw==
 From: Sasha Levin <sashal@kernel.org>
-To: kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	stable@vger.kernel.org,
-	Marc Zyngier <maz@kernel.org>
-Subject: Re: [PATCH 7.3.y 0/5] KVM/arm64 stable fixes
-Date: Sun,  6 Dec 2026 16:23:56 -0500
-Message-ID: <2026-12-06-1-daily-reply-0005@kernel.org>
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Tony Lindgren <tony@atomide.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Hugo Villeneuve <hvilleneuve@dimonoff.com>,
+	John Ogness <john.ogness@linutronix.de>,
+	Lukas Wunner <lukas@wunner.de>,
+	Gerhard Engleder <eg@keba.com>,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzkaller-bugs@googlegroups.com,
+	Ruslan Valiyev <linuxoid@gmail.com>,
+	syzbot+9f57c1b2792029198fcf@syzkaller.appspotmail.com,
+	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
+	Dickson Wu <dickson.wu@certik.com>
+Subject: Re: [PATCH 6.18.y] serial: core: fix NULL pointer dereference in serial_core_unregister_port()
+Date: Sun,  6 Dec 2026 16:23:59 -0500
+Message-ID: <2026-12-06-1-daily-reply-0008@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205104117.1431915-1-maz@kernel.org>
-References: <20261205104117.1431915-1-maz@kernel.org>
+In-Reply-To: <20261205-serial-618-v1-1-ed1f370c3295@certik.com>
+References: <20261205-serial-618-v1-1-ed1f370c3295@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,11 +74,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
->     - Bound PINTID during ITE table restore, avoiding the possibility
->       that the guest plants an out-of-range LPI INTID in its own
->       in-memory ITS tables prior to restore.
+> Return early when there is no port device, and read port->port_dev
+> under port_mutex.
 
-Queued the series for 7.3, 6.18, 6.12, 6.6 and 6.1, thanks.
+Queued for 6.18, thanks.
 
 -- 
 Thanks,
