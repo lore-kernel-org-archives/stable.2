@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796575004;
-	b=FI0KFDZGOCeqknghS81lNS+LnbWZjjXPTZAyxyoHvKXH2o7hZRPGQpqMq2qEO81C5950
-	 rLUsnjtCd7oLAvogyO8Sxw3l0pFtEW81nNl6rmjoqV9aA1tecYdBvVpy6DoR2JMFaDZNp
-	 3KF9A0jL67dlOn44CH7yBXHfHbMEhZS71NEOzQzDfn+E5iGb5nG9qusCZcqY/iTFd4mM3
-	 RAni6l0XU/qrNWg1WHspWrROLJORWq9tX4lXY5AqcOLJcBdeA/CtzTP+tyzWnrpxyEph5
-	 5AIp1aZBt7QV1pOrW2TvgXBWZsz5DPo/2L47mHUzU+7SzkqOb50rAxo0uz+Li9gPveQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796575004;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796575805;
+	b=igwabMTKaEpV/lsxLHB5rJ2kibaImz6SQz+EIzzJ8UKHSDIVQPoadqi0A9gyuGiZyjlf
+	 xgu43Fjd0f+rAMRgQK5eDGRTbG2OsIt62U7B5NtjdbVA5gafynZ8fLwGR74j3y0gaCca6
+	 pBJ/Xeghqnf1nKrWR4ecXnNAul2+KtVgGAp/w6h0B3vi4pfqI3w/PPGzr1GCKJT+Z0+5N
+	 bVRDq6qNJnaGRMI6VYoweNY6r1UDnBsnCATh4n/zB7GMfjWuBKPcSCvM/B8/L+DS+EW1r
+	 F9qbXLq6U6toVGNRqBna0ULOU1aOS3cDkIPyrCF6u1f4vpFD3IgNIdyiOUFuRC31Bog==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796575805;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Gjhy9FW3XStjtvTZrBimKDYPiuWrOtKJzNHm4I8DCbQ=;
-	b=Mo2TEh9CJnsriREZeI5iT8vyyWBZHd+52m22pQDl+pm0ePBXI66xDlIgpES7QuLoYfCu
-	 LPv9uSFgfEWOve8LiWc0kwARX03mIGBG1VgwoRCrfDD7cNdStRRY8aakUgRFsU8IiR78h
-	 L3TCNQusetD5kvdotHwMGr/NB7n/hH16grZ10SlH7hSgg/A4HoKcLKTSIbEO32iBOwZOk
-	 a/ZRnCuiDXft/SxX2t0gl138bh6VKYBPT3GBF43D/mIKckLtFBZVopuXBGagUwZcg+h2g
-	 U3iYqIv7y2Frx/tRDXvGB3N5M+aDl1GH9hShOb9fApEoDgkax+DwensfjzWJmamS96g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=S7JV8bVrGccJfCPGi0dEZDjWWEvmXrjOrdXdYDt/ajI=;
+	b=ypxfsToTsY4dXaybNarCEFzKz9LI1fP8JtSuqvskfPhZmqTiCwi/grQ735r5OGiJoSXx
+	 /RWt9IW2Zoay66lbtll6U2ZFklHPPy1c2TYvbLd3Y49KR6aJJiPl6en7Ofaq9ozmThni9
+	 1pdVj6444KPAbpWZDWGoxfni8SNuB+9WV6SX29WgNbt5me/aFIey6zdCkrtTk7foWU6EF
+	 08Z51YYxImIF/hOO2vqYpW2fKqARDeB+MCIvEnPl/qdlzzoLuhM3tOXTlYDTK5ExsdS/5
+	 fUR9aAuXg+Neos2ft1vwUPAtxHEa5fna9hfeiCyWoQ77fwH39gmd3aUP65SG9fygT9w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TicLu5iI;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x9ELPtf3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 207F7606A321
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 16:36:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 207F7606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A63F8606A321
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 16:50:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A63F8606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TicLu5iI
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38190551625so3134948eec.1
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 08:36:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x9ELPtf3
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5273da69b9so278853966b.0
+        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 08:50:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796575803; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HbrLeRa1tST9DOljDlwn9zM1c5gjq3tB/O/Sq/+YjNU3NhG3kxxj0CapIH69ZQZ8mS
+         Z38x1tR/MxVj3CDNC92mhVsYVQ54b8k+pqnFBeKLtL9CmvvWaDlmeLG/TACDunIGaAX2
+         3YZTtin56s6lROLb+ekttMrl5IwDEl2v8R7oW1vVZnnMvkY1pE5qZmEMZdsDIxKiENkj
+         7K6PabA1eO0KH2oJM7ubd1dTKKV7xfpBhh+7E+Tz9jq1jNwLpVADNUoHPO9t8vhEBUym
+         KKyuq1MhzRI1gqMU7aGa3fPOTcp6pvKIw3OCbmcIu0B/T3dp9iDGB2Wo6jXmAlbgPSrN
+         ou9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=S7JV8bVrGccJfCPGi0dEZDjWWEvmXrjOrdXdYDt/ajI=;
+        fh=RxDrUYM0WixIYwvLNLNF+yAioWTcidOCyGzLSHTSTNw=;
+        b=b6BrXjksWiIGFU6ATc0M/kCFDtyuV9QTLAFVDwkdOi7O4FpXbmraf6B9ocE3dNfasZ
+         8ftDsleFSQX8qCay1ONc8ZrJiILPPv/I+e/fsQcPJs+9dttVuN6Ljw92lSW7qOyMJqjw
+         Znv66X07CqjnzkDI2EbZxkR6HWiWtcN2twm/IOvV4Luf1XyGN/Y/SakctFf5H5GqcFa+
+         DvKQgnsTKVG/uXWm9adXl9L6A7rFcMeX3c9Y7PcYtyhZ7mlX6tuKrJo4tafBOdY16zln
+         WNMS+wtt9wGDphkDHH+gQiqESO6dXH+LtTZ6aKkV7Qd7WarUZAYQG10fDLaEsnfd87Xb
+         AR8w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796575003; x=1797179803; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Gjhy9FW3XStjtvTZrBimKDYPiuWrOtKJzNHm4I8DCbQ=;
-        b=TicLu5iIeUSnBVkXv9MqkOdQ0AdkQrxDgU96aCMCVnWE2i/tjwxY3KqIQ2xozsxBq0
-         brQjRNmTRZc1MXQa8yPt/5qQN2k3+lfn0dQs/WJbaYW7Ntf+N6F9ME1dC2JQo8jK3XOn
-         LExz+vJXR8j40RDA7Q8nAFyfXgrymHIaPbgZexr1JBG91CN488J0ymPXrv7/7aQ8A/sg
-         /Yoy0i/RZ+9Q0GMQ+GJhAR0+OJYEKPVG6Kmdwuo8rh6opf0Uyo6GrFbgHq9kspziOXbF
-         xVIftGxeziDIVbWozMxV1zFmox6hTcpAXwDWQ28+4hF2SEKvYiWmVleDQoJXY8sNpUE7
-         I4Yw==
+        d=gmail.com; s=20260707; t=1796575803; x=1797180603; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=S7JV8bVrGccJfCPGi0dEZDjWWEvmXrjOrdXdYDt/ajI=;
+        b=x9ELPtf37Q0n+VF0CZ4kMU09BaHgOtAtlN9Poxh1RLhhak7djcqxK5MP4VByjKWkIA
+         upjXU6yiW3bbeSryvjpD+kIZLJ2rBuDWW0wOe8OXFK/IYsPqXJ3qTLllqdi+UT6WcEpT
+         waOeSTWeGvJoL4ACwGoNcyok5myY0UExevQwr9OXuz2O0y+n/Ju+6YjWdCen0igqYHrp
+         i1ikoEvIMEK8s31cUNt2R38b5mrUhBHFZrsX/rYp3h62ELSwwVLEMaU2/P1pRq+qKQ0M
+         IjxxZ04YaWqn7oiB4m+YUnipya3BtyD3zCs6EEbQcF9T1XY0FwFK9pGbcJ+vrrOgf8d0
+         xOeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796575003; x=1797179803;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Gjhy9FW3XStjtvTZrBimKDYPiuWrOtKJzNHm4I8DCbQ=;
-        b=o93GHTbryKQW/zS46cdCJw94TaSPwhBA0/2gpZqkCEE1iuc63ZjylacpElt+NcxBDf
-         mkdjla9Br38DMWlbeQ0oGlV17eo2083oWZYs8ORxznibsnXul5sYNkdYZuRW8OSQLO4A
-         ftirkU9MFR2FSGFq4ZSQTxDhlZ7eo9OOf9DmBq/3gkq4Jl5ZP4v99hyi16XO3bXevuar
-         yP0w48IiYn0cHrD6T7z0+JI6d72NuApLKkb7pltqd6lxyIKTmIETzTqsEAUC5lbftAQR
-         g1KPlYkLc63SuvMpHFMOBXopgxI1UdZCxG16ld6H83ixQ4ssuPf1DQtYfhJe+LLq3g6y
-         M85w==
-X-Gm-Message-State: AB4q+uEYzMCXWbbfl4RkzTbM0LcHcHd6ov4YyjCORJw2fupg2JukbEzx
-	wwJCg4vF/XLzPx7Rk+/+afzwLRB6aLXKcQQu39poPiWbUDfwpDH/HBKK
-X-Gm-Gg: AZFdTZdzYjlv7tK13xcjVJlIIkVo3NiIynScRJ5ETf4a0XAse3IobSzUdbukKFU9Ki8
-	YLlgkBkhn1y0+lMS1PqXkZ7F++JBFGitTBUB8dHAQgNkrWVtkmLjI7suhT5ddZM58yoQdQzBKP4
-	zpDtJGnQmvOkcR7b4ZOG3VTbTvtsFUsgNbaNkCFDk9TpJCX30nZhZtE61+kKpXTerLEFgn5XQBX
-	pAQq5vTiPkf6euLl8mYgPzia3ZR4rpsI+k9bWbCWIt4S0t71zMW9FoiTEAl/Hq84yh/QUffnsce
-	aT39/3aqSL+CSc9g55mCR0Ss0x5OAUlOcJWc+hkBlwZmJ8jLpvPn8L92SuY+4fyAYaM35SFsSMN
-	y5U0OAgUfrmJCQJcJxHrXnm4m8U4ovrScWbUy81nAzk2S50LgzZuhgW8GbTSsbmxpjPsrdivMVM
-	4WtwIYTWOUtEJj8i3n/Ix+hGioltatAayaGQgf6d/65IePD61lTHa88x436HAHhedWkUd97ZdgE
-	24QwDxpgW0AiTJR9TWdoeAiWwk3FIulUWQt2lELeH9j1qwhSMNcpbe9MdsRsjtlxkhhWpj7M2g5
-	eDM8w5dtFS2wNkXsteUGplhjfuXgNngeQw==
-X-Received: by 2002:a05:7300:802:b0:386:b745:ac60 with SMTP id 5a478bee46e88-3875218d975mr9280434eec.18.1796575003027;
-        Sun, 06 Dec 2026 08:36:43 -0800 (PST)
-Received: from fedora ([103.169.241.122])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm33310278eec.8.2026.12.06.08.36.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:36:42 -0800 (PST)
-From: Bharat Dev Burman <bharat.singh7924@gmail.com>
-To: Takashi Iwai <tiwai@suse.de>,
-	Zhang Heng <zhangheng@kylinos.cn>,
-	Damien Dagorn <damien.dagorn29@gmail.com>,
-	Kailang Yang <kailang@realtek.com>,
-	Eric Naim <dnaim@cachyos.org>,
-	Matej Sochan <matej.sochan@gmail.com>,
-	Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
-Cc: stable@vger.kernel.org,
-	Bharat Dev Burman <bharat.singh7924@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Denis Yakovlev <mfthesun@vivaldi.net>,
-	linux-sound@vger.kernel.org
-Subject: [PATCH] ALSA: hda/realtek: Enable mute LED on HP Pavilion Gaming 15 dk-2xxx
-Date: Sun,  6 Dec 2026 22:06:16 +0530
-Message-ID: <20261206163627.87681-1-bharat.singh7924@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1796575803; x=1797180603;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=S7JV8bVrGccJfCPGi0dEZDjWWEvmXrjOrdXdYDt/ajI=;
+        b=EShOEWWpa+EP+eEsNn6/ZUk+Ar10w1fRpF5BlZSHhTuBrLGA/2vIhHZPIu1TpNrmyv
+         VFv3aIf3nBAIkHE8si8yRhIoKgY65ioKkCMdE0G5gMtaQ88VfRXL/chaxcWlpulo8yxM
+         xnREDPflLvZBfMynDZDDmtHHed26O1BuUd9gZUZzSyOJ2ILSOQE4JakvFUv+37AHiW6L
+         b23dK6zZaIw5/W8qMSZx/E3TYmY8UhYZW66tbS2Xa4kQ33Jb89mY84dUX3VS4kZ0MWpF
+         1HvEbf+zuZ82gpnIw7wuOc9iohgQaT6WJvoGulYD0FUvvAC2351ZUKLZ8unFfhLOvhXw
+         hjPg==
+X-Forwarded-Encrypted: i=1; AL+hErFdMvFTSjkwxMTotiofumlXxv2DvrFIkfzrK3fm40ZpKr1DHEKW1bemTlWBjg28w0ObDbfSp48=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9PJyp4kWtIuCC35G6mGT1iC4G9F0yovwqyG7yU4OglHATHQMYY
+	xnw8G2CLKV42eCfc90WXQ8SMTg3orpkgAVVMbVGEczHwHfeoGgTwjCXWOeOiqW8/ymocxzpsiQw
+	HyOC2G1qt6sGt9VZ24H13hqw7ph9zI20=
+X-Gm-Gg: AZFdTZcE1P1hBBF2vsm4kNitkKTFvQh9/tjF4vHYI08lOLsXO1umxx4X0kJhlgpHYC7
+	rNWv8goybtHEafFiPbWTpHcY3A0dfpAlBoBo3+3mDU045R3vhyOWJvDVKSulBBgjfaXvBsJGaFo
+	j0ackpTDmwNBttLw63uSXEp5YIT5OyyXENo7NB681E9uT38KySL0781cp2RHmYmV8idwIV0ztPA
+	7jmRtKS8EPBJG4J1vcOZUsLorOWLwUf5F8s1EoZ90pLPd7cKHmwkLgcldPqDVKG/yqSiO8tMFxm
+	nsxApgoTE7lhfrPZB9u40TatotBAsBzSlMwacU00kv+++cFjWc6zaT+gkTT7NRy5BNf8lJZJez6
+	pkpJTJ4oQrNdHC83nMWv1aA3T97r6+nAKKKFiwg==
+X-Received: by 2002:a17:906:f106:b0:c55:36c9:5907 with SMTP id
+ a640c23a62f3a-c5536c95b78mr164137566b.10.1796575802733; Sun, 06 Dec 2026
+ 08:50:02 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,33 +104,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261206045505.4051381-1-r772577952@gmail.com> <20261206052221.GDaxTxDWpaZvC_TQlg@fat_crate.local>
+In-Reply-To: <20261206052221.GDaxTxDWpaZvC_TQlg@fat_crate.local>
+From: Jiaming Zhang <r772577952@gmail.com>
+Date: Mon, 7 Dec 2026 00:49:25 +0800
+X-Gm-Features: Aa3M54oOdWDXSmS7c_blQ8K1T_w50QJnSuFuQJQfOuXubb5s0ezRdF0RM_OsZ5g
+Message-ID: <CANypQFZLOLsk0Y+SHmMvnD1gxNJvHa09mpkMqpb+DrVFU0y1oQ@mail.gmail.com>
+Subject: Re: [PATCH] x86/fpu: Disable shadow stack when xstate support is missing
+To: Borislav Petkov <bp@alien8.de>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Rick Edgecombe <rick.p.edgecombe@intel.com>, 
+	Eric Biggers <ebiggers@kernel.org>, "Chang S. Bae" <chang.seok.bae@intel.com>, 
+	Andrei Vagin <avagin@google.com>, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The mute LED on the HP Pavilion Gaming 15 dk-2xxx (PCI SSID 103c:88e5)
-does not work out of the box.
+Borislav Petkov <bp@alien8.de> =E4=BA=8E2026=E5=B9=B412=E6=9C=886=E6=97=A5=
+=E5=91=A8=E6=97=A5 13:22=E5=86=99=E9=81=93=EF=BC=9A
+>
+> On Sun, Dec 06, 2026 at 12:55:05PM +0800, Jiaming Zhang wrote:
+> > On a CPU or VM guest advertising SHSTK without XFEATURE_MASK_CET_USER
+> > or XSAVES
+>
+> If this is a contrived qemu CPU model, we don't care.
 
-Add a quirk entry to map this device to ALC245_FIXUP_HP_MUTE_LED_COEFBIT,
-which was verified to control the mute LED properly by a laptop owner
-via hda-verb testing.
+Just to clarify that I didn't use a contrived qemu CPU model. During
+the reproduction I ran qemu (8.2.2) vm on ubuntu 24.04 (linux
+7.0.0-43-generic) with Intel i5-13600KF, and below is detail of qemu
+command (mostly follows syzkaller's qemu command) :)
 
-Signed-off-by: Bharat Dev Burman <bharat.singh7924@gmail.com>
----
- sound/hda/codecs/realtek/alc269.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index a0fbcae31971..40442c19ccaf 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7977,6 +7977,8 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x88d0, "HP Pavilion 15-eh1xxx (mainboard 88D0)", ALC287_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x88d1, "HP Pavilion 15-eh1xxx (mainboard 88D1)", ALC245_FIXUP_HP_MUTE_LED_V1_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x88dd, "HP Pavilion 15z-ec200", ALC285_FIXUP_HP_MUTE_LED),
-+	SND_PCI_QUIRK(0x103c, 0x88e5, "HP Pavilion Gaming 15 dk-2xxx",
-+		      ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x88eb, "HP Victus 16-e0xxx (MB 88EB)",
- 		      ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x88ed, "HP Victus 16-e0xxx (MB 88ED)",
--- 
-2.56.1
-
+qemu-system-x86_64 \
+    -m 2048 \
+    -smp 2,sockets=3D2,cores=3D1,threads=3D1 \
+    -chardev socket,id=3DSOCKSYZ,server=3Don,wait=3Doff,host=3Dlocalhost,po=
+rt=3D27617 \
+    -mon chardev=3DSOCKSYZ,mode=3Dcontrol \
+    -display none \
+    -serial stdio \
+    -no-reboot \
+    -device virtio-rng-pci \
+    -enable-kvm \
+    -cpu host,migratable=3Doff \
+    -device e1000,netdev=3Dnet0 \
+    -netdev user,id=3Dnet0,restrict=3Don,hostfwd=3Dtcp:127.0.0.1:2324-:22 \
+    -hda "$WORKSPACE/image/debian/trixie/trixie.img" \
+    -snapshot \
+    -kernel "$WORKSPACE/kernel/linux/arch/x86/boot/bzImage" \
+    -append "root=3D/dev/sda console=3DttyS0 ftrace_dump_on_oops"
