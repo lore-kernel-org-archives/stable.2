@@ -1,107 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796554204;
-	b=0Y7A6VNcoHLZDYfvsMOoiyRhsjdggtF2vP3c3DJNasdS/CT3E31u7JXhwJNh30+xke3U
-	 QhcwCM79cwGDSA3cDt3Cv83maqonJxDAyqvtNf2UZ+hNMqfZSakT4eB+IHAKtSIiiFfjz
-	 lOrpccoi7/iMcKiOsFMQsltYjDw1fgtco1KU2QSTi2sx+wU43qwMVJzXlXpHKTWnOyKMB
-	 DmfqU3wN5RF8Pw290Ok1qDrDnfHgf3efwCVh9UpuftXM0R6un7+8TD/pNiohC0Wd734CN
-	 Em8eCGKPickEU7PBhdAGhaQCCnWHEiOptRChv85f7OgFReRMZ70ygthLKT28pkClHRw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796554204;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=qRnFAIULOpbJGk0BAdTEwKouyMnGdQxPxf7znW/45oI=;
-	b=rPpfxo9ZcWuH7uCnt+sKHCC8I9vmU1Sm9QFYlJHyDZ/sbVdvsNk0pwo0eQVMRpf9KsKQ
-	 DjjW8Gs94lESo/+z55WyRB1mDw7XyO7kMXUXO8bMOJQWKixLDsR/isV77PaoiaugpfROf
-	 LaCI9pFzsQ+0cKpPJNY/Lpy6TVo/jxHmis8bkhBGOY45jfMnHxhC/toUuAPbPLTokKE5L
-	 YTG/Nqw3nG9GyAGbWsc9vRVVRyXojZDwF5rwfu4aKlOb653j+o7U+2fsTavxkItF7C9yy
-	 Pw3lzpHFgOB4l39zYjYoatpiOIkS2YhSMHM1943TDGWS1dvwWaTC1UyNjmDmrG8egoA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sWPX3ion;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.44
-Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796554333;
+	b=hAriJgyvmfQ545RwOErRauOmenj0E0j/fxTDCTktO0UzX8J1+TbR6xdGw2ps8zMwpGN+
+	 J+s+h3ULC1W98siZOs+k8WxsGe7mbUfrhzUne4vbiv6tU67+hrZuiLCZaVwtk3q/vJETd
+	 wW4PEPj6d8Af2qLusVpQ2mszIvnT0/Xc8uHbAbabTV9vYiIsuIJ2/OjNVoCSrOI97pwl4
+	 TNhTbeVEnTcrlnoXAMiVTV/nGvVQUC3UC7NV88ZrMieO+rRKaAbwU8rppqiy+UYRbbSSY
+	 1ldqntJ6rUeweiC6gsGf7tUzRwjYYzDJFESd8ApiTpuBXinXB6O06pz2PgvDSTVjz8Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796554333;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=47bd7hwbM7Pb2Dv5D8DH7/DBG+HbZhKhbXst9eJt7Vo=;
+	b=EBwDH4xGQ1MGyTmd3jRPzgFdKQybjWAH/T5J2TKoU+Xc+H8C1R5hBnGCwNBy/jOu6vZm
+	 LRZsVpTuU10EVVr/IfVLdzKDGRBz1Btfq9OuKvP88uTJjdkCGO5b1KfdgYtWNcQmYu85t
+	 V1Q1tM3JE0QwIoTCs3rTtlBNDlr8pfuj4w+5cH9B2va8O3MkmQa+jmlFogyxTpSK1Oh3y
+	 3lh7s5QOiXprdggX3KN8F2JoGOe+Xx2yd1/F28JQrUCrpt/BDqlBL+K1C8E7wGByd/DdM
+	 ja7HjZhMcdnZqUuSZixi2HpMXCWCVDNQKzThfSraAQ4y5j3YOQWJ7gLPh09F+ANpI3A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PLD5ZJa1;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA132606A324
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 10:50:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA132606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DF10606A321;
+	Sun,  6 Dec 2026 10:52:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DF10606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sWPX3ion
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c39c3bb0d3so112335e87.2
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 02:50:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796554202; cv=none;
-        d=google.com; s=arc-20260327;
-        b=npizyBm69zdLI4Snxk+Y6pxt9h2qF83wcqXQmruHvP5aPVlGdv+bGdeX6vGWvH5f2V
-         l6BLVVKe040RYTKlJYyhYoAAgDVyV/inv3vQ2Yns496wNdWgl0GAsUFhYUwV2gZ/SnQm
-         cHUWW8kEhIuPYWerqhdrkOnHG9308ULAsOwmyRsQi1m/RODJDXu3RAOBTSPWkgQnT+U/
-         JxmiDM2qJHmYm6bFEeoNMPLpOgZLzQ+VgXQd9GWzGxCgZkVY2DxpfIT4Cpr+qdz22+IL
-         DZhKliIQWzWYCs7GuvDtRBcPHzQOTNqMcAGzxC9EYN3bewJjlNiDdGD/xJyestqyvHGJ
-         rWYQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=qRnFAIULOpbJGk0BAdTEwKouyMnGdQxPxf7znW/45oI=;
-        fh=cuO4zXmhkYEnBDWOcNYegdjr1sbCHey5jmrj6L/P2dQ=;
-        b=jsubqb5F73jPtySAmJpjWYifZWcLojlctCd8+hflPgVc69FFOlp2sTLXy1AV57JNuC
-         oz3SjO7IrGd7gvT9c6iM7kLVD7cLZ6G7wunW4QmtLQlbfiJ9wp3/vgfk5P9K3VtQHFcL
-         fmBynJXQqdJmMDx5/s/MHX99BxNwFyL8hGwwT+JH5Fgkh6Tj+nS5wWYrhVyXBDXkCMhJ
-         AOwHO+7ArJMvEy4IpqEb+TQMQhDjV9heyxcsNkwQ8b2JTn8IZ8b7xPOSvg8wo3SFay3o
-         BB9j54xd/wylPH38y1tOUALTbPhq8QabsgY9TktndLV0r31yNizewzgCL7XlDdwaH6Zq
-         ndlQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796554202; x=1797159002; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qRnFAIULOpbJGk0BAdTEwKouyMnGdQxPxf7znW/45oI=;
-        b=sWPX3ionwngPQGe9Oz8gYID/Fue2M1c7TDuXrqIRTOB36oIhcL/MRHXL75aXnBcHUi
-         fsXLb57nz8Xlpl6TLQ6E8ZhfycW0hd/Ifc9CHTs7bPYb8rEJfDlFgmQk0gabINCDMChO
-         8RqPIrABtzNryHvQ34abpxnyouN+nInQ8vhknVZKKYFy61yWA/o/5ICQzjUDr4yvnDY9
-         CAPk4ZxoXa1pT9119a3bu7EpBCObTqohe7dt5GlWDsS7WLxaJyFCBFmxI6qBwX6K0frh
-         DOfO1JoZTl0zsSiJLHnih1qxQbsxf1snNKPb6Y+gaYcRKt1iWZNtaEhPW1olYYi6OsWd
-         pUBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796554202; x=1797159002;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qRnFAIULOpbJGk0BAdTEwKouyMnGdQxPxf7znW/45oI=;
-        b=F2cC67Rq7HIbb7zJRycFXGkSBTv7a3Y5Bra2iJbh1/2kWe3o8A7HQhlYBbqAUNvWFZ
-         nad4zxmGKxr6SqipH/3wcClkF1cTBL5yOHq2SgEk1bly54D5Vtd+WtV/akP3QFHtq2UV
-         Y3M/exVQh1GaAjhbCOA47TXEK1q4Y9i1lzT2I35cVhc9hwBhIxwr20rbo6bSDqeLC+Z/
-         wSEUTHmE6Z1xHUFA/BbSm6ubXWmtWnUnHPm6wuO4DDmOMvzIvjjEM/4vQ6MwkABUxYwJ
-         Ryj2kTqcvTOzUPRnewLigrxEDvt2G8lTalyasBxPFkr9X4HNbuO5XEWxbkicIKu6QL2X
-         wN+Q==
-X-Forwarded-Encrypted: i=1; AL+hErHH8U8TtB2wPeyrVQcS7CRBs+IwUaXio11MeaBR1aNTsOnM/nA8BZ5K4DOCzoaQKq7Ovg3jUt8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6UrxfuI+q6KmkqjB+h4Ef2r42b+RVvCDZWi0mkSykkNgSXFn0
-	zXb2pi9P7K2Nsuy9Ei6zVUa+esS9OgFN6hqxNJLyF6j3c7U/MSsl92Xbg+Xu1ftXz326SDiwqgH
-	TjpdJBS++np0CrCuad5aZg/mmewkBe0Y=
-X-Gm-Gg: AZFdTZdv0lQ+7hCNiAuCpz2IOBl3Gimg8LajfW6Wt9Tc6+zrkpcy9Ldf8B81KOetiKA
-	w0UiG4xm6/KoX4XIwqqanjbdAw/XBoHihjEnhivoVUaTTjYtNkPV2D/6vQngBm/SBpXDYBBL5Yj
-	7s+9st9zMFfDi9kbpJ0NZQikyVUIZsKRXTvyu/BTGzCA1lR877R5yVvcmY3J4syM+K6kSv4dpee
-	Pl+ByPYLrZED0V54RkLnJ+3NBuUKAffEarcNBN9qS/Z9deVJ/iq4PSwm67xw06km6uWbxe/eONG
-	7/UbPHPDFWmT/xCh0uOAoJy+j0qUqWy4/TkFyTqp478+bSuJmqBJNYlN69dw4fTG/erSOfd7MTh
-	5aGEtng/tq326vJ1Etk4wHk4WRep7GVTm60ylp66BuUoztc5fdeo2seDSv5B3Z0hKSDGZktOlAY
-	qC9Ci5b4RC5jES0JvGP/4Nh7g5YTeF2jLADnDVNH84L726oKtsSQcfR27BfQbTKASeOBDvBYYhX
-	w06dKiaDvbc+QRDpTSgpQ==
-X-Received: by 2002:a05:6512:619:b0:5c3:98ac:32a9 with SMTP id
- 2adb3069b0e04-5c398ac33bbmr270860e87.0.1796554201752; Sun, 06 Dec 2026
- 02:50:01 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 6 Dec 2026 05:50:00 -0500
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 6 Dec 2026 05:33:35 -0500
-In-Reply-To: <179645308074.3146.1852550158044237615@kernel.org>
-References: <20261204060651.488-3-luob87709@gmail.com> <179645308074.3146.1852550158044237615@kernel.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PLD5ZJa1
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id BEC0EC026F7;
+	Sun,  6 Dec 2026 10:52:21 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D5AF8604C0;
+	Sun,  6 Dec 2026 10:52:08 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C21C911EA1870;
+	Sun, 06 Dec 2026 11:52:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796554327; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=47bd7hwbM7Pb2Dv5D8DH7/DBG+HbZhKhbXst9eJt7Vo=;
+	b=PLD5ZJa10Em3ZYZwaLd6Als9BMrdMlKHa6Cljgt9SzHF7bqKhE4YffHGTqWdGGLd2GgD2r
+	y+zaYLSlZpDNMlR3BrFMqppRQ0pzjpRVc7OVZ0Eb1kMtTOHN0nNEaJBut0GBn/YWHTvqXh
+	jXMFwlb57TdeE3uLf6iiSeUrdRaUYXNi2UfxHwJiweOtI7Wte1nTTUqKTyImIx+dmtaQD4
+	HL2uVQPoG7MIGVSaMy+0nTQGF37/uqIS1LX/Kux5R91rBB7VpGMKM0uNBUxLqkL+Flyzwq
+	oM/HkUAjJY2kePh19qe+21l82qAoXTMzptHKICwIlXHdk3xfcF6zI+oZf5RcNw==
+Message-ID: <2067aeab-87bc-440f-bed0-d3e20087c129@bootlin.com>
+Date: Sun, 6 Dec 2026 11:51:59 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,40 +62,135 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bin luo <luob87709@gmail.com>
-Date: Sun, 6 Dec 2026 05:50:00 -0500
-X-Gm-Features: Aa3M54qz8TYwtYCNRmdNmhI6hTDCFnb2GjGGNiqf8XAhgqEN_gLSHH3Jc3ueSK8
-Message-ID: <CALa7h7G2=CmS=KnQGfN6cp3N7GcstpLx4s9L5LvdUvppikiAcg@mail.gmail.com>
-Subject: Re: [PATCH net v2 2/2] nfc: rawsock: move nfc_deactivate_target() to rawsock_release()
-To: netdev-bot+sashiko@kernel.org, luob87709@gmail.com
-Cc: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org, oe-linux-nfc@lists.linux.dev, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v1 1/1] r8169: disable EEE on RTL8168h/8111h
+To: Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: Andrew Lunn <andrew@lunn.ch>, nic_swsd@realtek.com,
+ Heiner Kallweit <hkallweit1@gmail.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Dennis Piecha <d.piecha@ymail.com>, stable@vger.kernel.org,
+ kernel@pengutronix.de, linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+References: <20260925071040.2137178-1-o.rempel@pengutronix.de>
+ <33b49886-7cfb-47af-9e71-3014ba1b39cc@bootlin.com>
+ <axU4o2GTunolflVr@pengutronix.de>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <axU4o2GTunolflVr@pengutronix.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for the thorough review.
+Hey,
 
-All of the reported issues are legitimate and I will address them in v3:
+On 12/6/26 11:27, Oleksij Rempel wrote:
+> Hi Maxime,
+> 
+> On Sun, Dec 06, 2026 at 08:09:02AM +0100, Maxime Chevallier wrote:
+>> Hi Oleskij, Dennis,
+>>
+>> On 9/25/26 09:10, Oleksij Rempel wrote:
+>>> Force EEE off on the RTL8168h/8111h (RTL_GIGA_MAC_VER_46) at PHY connect
+>>> with phy_disable_eee().
+>>>
+>>> Commit 202fef9bbbf5 ("net: phy: realtek: fix EEE advertisement write on
+>>> the internal PHY MMD path") made EEE actually advertise on the generic
+>>> Realtek PHY; the write had been a no-op before. On the RTL8168h that
+>>> un-masks a latent defect: once EEE negotiates, RX silently stalls after
+>>> ~7-20 minutes. The carrier stays up, no counter or dmesg moves, and only
+>>> "ip link set down/up" recovers it; disabling EEE keeps the link stable.
+>>>
+>>> Root-causing the RTL8168h LPI/RX path needs hardware not available now, so
+>>> disable EEE for this version. Use phy_disable_eee() rather than dropping
+>>> the version from rtl_supports_eee(): the latter also skips
+>>> rtl_enable_tx_lpi(), whose disable branch clears the MAC TX-LPI bits (ERI
+>>> 0x1b0[1:0]) on link up. rtl_hw_start_8168h_1() does not clear them (the
+>>> RTL8402/RTL8106e init does), so a warm reboot from an EEE-active state
+>>> could otherwise leave TX-LPI asserted while the PHY no longer negotiates
+>>> EEE. Keeping the version EEE-capable preserves that clear path. This also
+>>> covers the RTL8168M, which shares RTL_GIGA_MAC_VER_46.
+>>
+>> I recently got a bunch of quad-ports RTL8168h/8111h cards with the same version
+>> info that you report, and I'm using these to test EEE kselftests I'm planning
+>> to upstream next week.
+> 
+> Thx for diving into it!
+> 
+>> I tried to reproduce this issue with multiple peers :
+>>  - Intel i350 (igb driver)
+>>  - mvpp2 + marvell 88e1510 PHY
+>>  - mvneta + 88e6341 switch and its internal PHY
+>>  - mvneta + 88e6176 switch and its PHY
+> 
+> I would recommend to use some device having a LPI counter, which report
+> amount of transactions to the Low Power Idle mode (and/or reporting time
+> spent in the LPI). For example LAN7850 support it.
 
-1. In Patch 2/2 (Critical): moving nfc_deactivate_target() into
-   rawsock_release() without waiting for an already-submitted in-flight
-   nfc_data_exchange() opens a race with driver completion paths such as
-   pn533_data_exchange_complete() on dev->resp_q. In v3, I will ensure
-   deactivation only runs after any in-flight data exchange completes
-   (and never synchronously from ndev->rx_wq).
+It does enter LPI, running with devices that have counters show that we're
+basically entering LPI after every frame
 
-2. In Patch 1/2 (Medium): setting sk->sk_err after
-   __rawsock_write_queue_purge() can wake writers via sock_wfree() before
-   sk_err is visible. I will set WRITE_ONCE(sk->sk_err, -err) before
-   acquiring sk_write_queue.lock and keep sk_error_report() after
-   unlocking.
+> Otherwise, you will need to attach oscilloscope and measure signal on
+> the MDI side. Active EEE will be visible without any advanced equipment.
+> 
+> See:
+> https://youtu.be/jfm0GoPu3jM?si=wHtlgta6Qt2zeJM3&t=1185
+> 
+>> I tested multiple loads: just pings, high-throughput tests with iperf3, mix of
+>> UDP + TCP +  random delays, this has been running for multiple hours each with
+>> this patch reverted, and I didn't reproduce any of these stalls.
+> 
+> The combination of tx-timer configurations and link-speed should be correct.
+> In the 1000Mbit mode, the link will be switched to the LPI , only if
+> both timers on both link sides are agree. Means, if peer A has short
+> tx-timer and other side has long or infinite timer, then LPI well be
+> never activated. Active EEE do not mean active LPI.
 
-3. I will also remove the inaccurate rawsock_release() mention from the
-   race 2 description, update the second Fixes tag to 23b7869c0fd0, and
-   fix the From:/Signed-off-by: author metadata in v3.
+Yeah in my case I have 12µs on the realtek side, and 0 on the other end
 
-4. Regarding the pre-existing lockless dev/state race in rawsock_sendmsg(),
-   I will address it in a separate follow-up patch so this series stays
-   focused on the teardown fixes.
+> 
+> In 100Mbit mode, we will get separate LPI behavior on each pair. And
+> may be higher chance to trigger something.
 
-pw-bot: cr
+Ah, haven't tried at 100M, maybe it will show a different behaviour !
+
+> 
+>> Any chance the original problem was on the link-partner side maybe ?
+> 
+> It can be very high chance.
+> 
+> Other questions is, if the system has external or internal PHY. If
+> external, do it has active SmartEEE?
+
+good question, I haven't considered these phy-side EEE with SmartEEE
+or grEEEn stuff.
+
+> 
+>> What was the partner's HW (PHY + MAC) in that case, and what kind of traffic
+>> did you use to trigger that ?
+> 
+> I guess, any traffic with measurable LPI effects. If you can measure
+> MAC+PHY power consumption (or at leas system wide power) it will be
+> great.
+> 
+> Except of this, I can imagine that cable length and/or injected noise
+> can trigger some of issues.
+> 
+>> It's not very urgent on my side, I have enough i350 ports to run the stmmac CI and
+>> the eee tests when they land, but TBH the realtek cards are cheaper, and if I could
+>> use these in my setup to test EEE that'd be awesome :)
+>>
+>> In the meantime, I'll keep running long tests with this patch reverted, see if I can
+>> reproduce that...
+> 
+> Probably you will need to monitor link drop counts and any kind of
+> packet drops (corruptions too).
+
+I'll test with even more peers, speeds, LPI timer configs and see if I can
+see anything then, thanks a lot for the tips,
+
+Maxime
+
+> 
+> Best Regards,
+> Oleksij
+
