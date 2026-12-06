@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592269;
-	b=Juks/XmVOlRnTs3uQEd4FPgPEOxyZWZB1k3vt4ARxMwDrK6ZRBQ7q7ahcsIfC9HYiQgi
-	 o/mAVuBxbvG69TvjPSic+oKY6D8NGMRDXOZR5rUlOQsd3prcTPiNLJntT8zPJSBESB5gB
-	 1yyCYrrRlRkzoumiMb08c7RbyhI16N9csX/gtH7u3+FIl+ceWALBxzeZdtcDE2ZPrWa83
-	 rQvwkIBHAwNPtQ8APSDEWS7ZPKgXx/Q2gt5fs4sn8Z16RPVAwoHhggomsE5CtH4017+jW
-	 FjWYio1No1laTJHSWXjWUkdC0Y/ZFMkc3u/gj0CLqeG0a6eRjoU22eL/MwC6vkkJBlQ==
+	t=1796592468;
+	b=SkfbH9G+PaoTfCOArzl6lxytZOzouYPQGZ8wtJROvoN66mB0JF+xeyTod1lJwbu7NHiF
+	 uuy5AhSoeNSG+jn9LXLC+Xvdu81gwfF8IsTcxR6PzRKLqMjNkvC/7FV57VtnN/3oftI78
+	 v1lRWxasgsSTldw/daxkk2GraNLQ0ATN7pPtMEv4pPXv3z6WoLDj+zkUbh9/ykcXlSokY
+	 eU1DAeOlFWJUzGtCBbTEYqT/LRc8RBjHH4glSU9+OAPpfLoNi3LixESwNeUK0TwRJVETn
+	 rjIn/pvBhA+iUzhE/N0Wvsa9640jY8KCBMGM74DJPonSA00DrEpgYUHXPURKx7k6g2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592269;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=K58lQ/MmQZDMvNtXDYCFN2O0eWpbAVwLb4u1wyKnseo=;
-	b=vyPuBxMu+tvogYgxZHZ/7JluHwq4U53r3/4mpxuaeVzQpA+likXrgI+KXEwZGSJVePFn
-	 TjWijHu+Um5YqPqLKytUPQskB26Q4L6D5GOdQlG5EMMNdZe/hOlEoiIUtFOAX1wXoderP
-	 D4jdOY/ZBWLN8wW/nEVLtT1+BbGklGXrkfNVKRvJ466Em/F4CeCAWJg0hPQPW2z2OSPRu
-	 nQB2q0QALphOFL2W8Ir8uHisGyA6ksYjregbvcS4T6fjJdnTT/Zi5aRg+OwLhyW+G9Mtq
-	 xmNKM2UrcxMnXil4k9oaHCjioduIV1LqYQPzRw/7Hw927FAmBWzlvNPnayHzDKWew+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592468;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3X1AEkp2S30QmZzlwD5sqmmYyr6ON+n52XC1gjcQR0g=;
+	b=p9JFj7PjSXFw/geZqU8ui+xMk1y5VuVmqhNjixH5EuU8c5Ptqwl0ENjeQyrHPRWwXXTQ
+	 owCvqcI4Ahw8R78zIw5YKE1k4nT/f/YbQWGfSCFFeLk4Pe1CNCV9F4YRdCELnVmcCxf8K
+	 gSZmN8B4Z+In1ygELqChRTOZfNiw+grpvAtzVKJ2cLmFGrOW6OgEsDumKPnNQM+iVKz1i
+	 hF0Ew5Si8TaKB3lPVg69rNvGMn1kRtJL+2zQDoC+j1KN8pVVU9eUrgagI64mimMk2/lqp
+	 jkAMMmpOW6il8DyvuKCRGWUAWK2t6GR0qxKJUMCGjyrw/DxdFH1y3CWVYy3JTtpM8cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyV8Yzym;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YztzWAHg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE6DF606A324;
-	Sun,  6 Dec 2026 21:24:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CCB606A31F;
+	Sun,  6 Dec 2026 21:27:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyV8Yzym
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53E61F0092B;
-	Sun,  6 Dec 2026 21:24:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YztzWAHg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CE501F00A07;
+	Sun,  6 Dec 2026 21:27:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796592269;
-	bh=K58lQ/MmQZDMvNtXDYCFN2O0eWpbAVwLb4u1wyKnseo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nyV8YzymrRZg6ma3vyP/Zm/5uw7Lo0tk6QVe+3Bz1OsEGKDm5tORYNYlvofvSMVqn
-	 CUB0mznjACQkuDxZ15hk4pZ2BweiGu+XpHS0YhDBw9SjdJnQyUQbpw1UgA0QyjyuhG
-	 0Bqtv7+CE9u4mzL+djdw8kJu7+SHLu++3CYNK/Po9vHB0Blb6QyMVCqdRg1elSTBfY
-	 OmmuYmQaTlWq2DLusmcHt7dxK2mZy6Qdu2pg9gPjdSVD5HfgHS2VH8WVzD9S4DDoPs
-	 z3CDqWtl0ld7osGBoc/XQ+pdQ1TmaXNSAVsSVjCsiNpvr6UOlC497OJxzwrxtvah1H
-	 QJnyeHJa+pLRA==
-From: Sasha Levin <sashal@kernel.org>
-To: gregkh@linuxfoundation.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org,
-	kuba@kernel.org,
-	linux-hams@vger.kernel.org,
-	Bernard Pidoux <bernard.f6bvp@gmail.com>
-Subject: Re: [stable request] ROSE memory-safety fixes for 7.0.y and earlier (merged out-of-tree in linux-netdev/mod-orphan)
-Date: Sun,  6 Dec 2026 16:24:06 -0500
-Message-ID: <2026-12-06-1-daily-reply-0015@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAFAa3YDcY=0ot8sfXqOjPVJ1sCy=qCEErD6FV43meU8rpDvOEw@mail.gmail.com>
-References: <CAFAa3YDcY=0ot8sfXqOjPVJ1sCy=qCEErD6FV43meU8rpDvOEw@mail.gmail.com>
+	s=k20260515; t=1796592467;
+	bh=3X1AEkp2S30QmZzlwD5sqmmYyr6ON+n52XC1gjcQR0g=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=YztzWAHgDck70hrHrPH8R93Eh0Jt2iaOqOSH6PugAWdz4HVtWl9MHVcFNRTpD83dF
+	 EsCb7B944x3VEVjb/q00z1nqI5uGgUdM9DQxbaTYRo/+e5LAZwHfjCWgnaIPfacuGS
+	 jAUxjV7E2La10Lz6zxw6uX0ug7NY2ryLG4yRqwWPCDldX50Wc5j0Fn2lqJI2qDO1s9
+	 0N8mHDzM5T5c/bnEzF+0Zn23XOqJyK6zeAVDNa7VkwM8VcaftcKrC6pM59bg4FR6x4
+	 omdgnBcLv2XoYFkxYtnLfwelX6HYRl2Ydm7YV/sPtXlADyaXYmRpmY5vmfZe4+Ymjp
+	 VfbTqSk+ghidw==
+Date: Sun, 6 Dec 2026 21:27:42 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Vineet Thakran <vineet789thakran@gmail.com>
+Cc: linux-iio@vger.kernel.org, Kevin Tsai <ktsai@capellamicro.com>, David
+ Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH 1/3] iio: light: cm3232: unregister the device before
+ powering it down
+Message-ID: <20261206212742.5a688294@jic23-hlaptop>
+In-Reply-To: <20261203165254.135545-2-vineet789thakran@gmail.com>
+References: <20261203165254.135545-1-vineet789thakran@gmail.com>
+	<20261203165254.135545-2-vineet789thakran@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,25 +63,59 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-> - recvmsg() on a socket that is not connected looks at the skb at the
-> head of the queue, and returns -ENOTCONN when it is empty or when
-> skb->sk != sk, the test the *_destroy_socket() functions use.
+On Thu,  3 Dec 2026 16:52:52 +0000
+Vineet Thakran <vineet789thakran@gmail.com> wrote:
 
-The rose patch (3/3) drops the TCP_LISTEN test from the recvmsg guard, and
-rose_recvmsg() doesn't take lock_sock(). So a recv() on a listener that races
-accept() can pass the queue check, sleep in skb_recv_datagram() (a TCP_LISTEN
-socket is allowed to wait there), and then dequeue the next Call Request. That
-leaks the child socket and its backlog slot.
+> cm3232_remove() shuts the sensor down before calling
+> iio_device_unregister(), so the sysfs attributes stay live for a
+> window after shutdown. A read of in_illuminance_input in that window
+> reads the ALS register of a sensor that is shut down, and a write to
+> in_illuminance_integration_time rewrites the command register from the
+> cached regs_cmd, which does not have CM3232_CMD_ALS_DISABLE set, and so
+> turns the sensor back on after remove has shut it down.
+> 
+> Unregister the IIO device first. Once iio_device_unregister() returns,
+> the sysfs attributes are removed and no IIO callback can run, so the
+> sensor stays shut down.
+> 
+> Fixes: b84894c7f088 ("iio: Added Capella cm3232 ambient light sensor driver.")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 
-AX.25 (1/3) and NET/ROM (2/3) hold lock_sock() across the guard and the
-dequeue, so they're fine.
+I prefer that we just use devm for this.  You will just need one driver
+local callback passed to devm_add_action_or_reset()
+and to move to devm_iio_device_register()
 
-Could you send a v4 that keeps the "sk->sk_state == TCP_LISTEN ||" term in the
-rose guard, next to the head skb test? Fixing it in mod-orphan PR #111 first
-would be best.
+This also resolves what looks to be a second bug related to this one
+where we leave the power on if iio_device_register()
+returns an error and probe fails.
 
--- 
-Thanks,
-Sasha
+Jonathan
+
+
+
+> ---
+>  drivers/iio/light/cm3232.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/iio/light/cm3232.c b/drivers/iio/light/cm3232.c
+> index 5f25452633f2..7e81b1c8ce9c 100644
+> --- a/drivers/iio/light/cm3232.c
+> +++ b/drivers/iio/light/cm3232.c
+> @@ -358,10 +358,10 @@ static void cm3232_remove(struct i2c_client *client)
+>  {
+>  	struct iio_dev *indio_dev = i2c_get_clientdata(client);
+>  
+> +	iio_device_unregister(indio_dev);
+> +
+>  	i2c_smbus_write_byte_data(client, CM3232_REG_ADDR_CMD,
+>  		CM3232_CMD_ALS_DISABLE);
+> -
+> -	iio_device_unregister(indio_dev);
+>  }
+>  
+>  static const struct i2c_device_id cm3232_id[] = {
+
