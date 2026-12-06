@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796545808;
-	b=xs4+3fm0P7rJ5CwfFsTF8DEp4PAshJgtwl7YhJKFqEoyqeghq37gOj4U59MnUTuEYuRT
-	 1u3Onu6D6vKq3dUC34Y+A1mgnQxG/jOUnNaQrqNDuuEg8qd6Q4g3MMUl3LTa73ZgWMbwf
-	 llsYrgN+n0JlPgbeBk023DDb+w9wAQ7RsKqw8SDkshc1c0cFBMkkcBGtqCFD+zGTVkHYM
-	 NmT+cCcaFkeJ/egk7jbLg8/Z6Ozir8kDPLkvNmLrNf9ChxRhgWUmTCpYq3xEAFP3sbMid
-	 irCcZkW8LUezznrpR/sLpD+HUeQO7qiaSbvEaG1SMU9pCqpLsme2dKnzc4OlQ/quU5g==
+	t=1796546437;
+	b=EgQfFGIunC+j7Jo5qJnP9wcUDk98GaEG0XH/vJ0BzCwY5ht8cPhG/oZ6p1dy2dZ0i8RQ
+	 GVFDouy9/ssPp769W9dHAVRjQwt2kF0EtFcQJZxwvubffRpu8VLE4yEcyIncYW+FIcISw
+	 P7WMrMKY+LTb4LjdRYUTTlvUAGfhGgKyKCnlHl/+IUvIPBMxN3jpFRMWLiR+c51ZhWrkC
+	 r5eRiyUFOLz79w71tPL1R0wxudPe1IsyPDojvpOfm6RGc0oXX63DFJXRz8x+Vk5hIFLfh
+	 d2lF/saZuoq9BNmENIV/VMnJJ+m3QGjNOvvHWrEiCu6/XvIIa+6l+9hBiD0a5p2/umw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796545808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796546437;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=gctpWWajVFSF6pO/zzIUD0rqVlVvyjs3K6MCIujOEsQ=;
-	b=WyozC+2cY22K+NhIDpS8GE9NjLxZazzJuaf/j9kABc3AwccZEKtLY7CKSKWsl1HVlukC
-	 KvCfSmrOJPtbzmSKWOsMMX7lhgk7dA3s7zt3JnE6rN/iSsFPyjlFlsZG6eQuBglaJr5KP
-	 4hhwNRlqtdN0Q/Pu1LKx/gQBHwnPnWS+dFik1s4Om6i0e5BkbsCQoYdrmyNLWboIKUEr9
-	 nU8s2CCSQyArFTRJ/uW1RGOiMhc2BHfYK5OoP5eh2hyZ5lVHsjNS5rrZOtlhV67NOA7bo
-	 4IyjTFEDYooHFshtC35j53sPAD5g0/FD3/ScTV7FOvHfrT8tBDSzouws6GcpwAh58ag==
+	bh=eZFC4W+aGc+UYKB1zfU798/IBAINguBThfzqqpzatps=;
+	b=ujvpVt80gy8AgIGhUIM6wwCZb7qb3bwiwwWwVR7owStKF/Or3iBv0ohUdQE4XYqck7S/
+	 ZHp/atH5R2LLrabTP2DHrfFS8ZgwbNkfmZwMh/K1omYjZ3AWHKkh6GwFnRuth0rhyARmO
+	 qvLHil70T+1Sa2RRRI4E8vtIvbIdv1VAimachmrHY1BoAnjHw8HDSdfcnFdaK3rhKozDQ
+	 hoGneleVncuhIc9m6Wff6xoM9eD01H4sLNG202z2kgJrWyZgXZiFotZLEbksleUNAnMIq
+	 OEjzkH2baWIldBwk6NY4i5WUzgmcCDQHZQsUkBsVV1Sa5GDovwM5PzSlS26dnnb3mLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Qj/M1UTo";
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DU4Bl21D;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C952B606A330;
-	Sun,  6 Dec 2026 08:30:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C952B606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F2B606A31F;
+	Sun,  6 Dec 2026 08:40:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F2B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qj/M1UTo
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DU4Bl21D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=gc
-	tpWWajVFSF6pO/zzIUD0rqVlVvyjs3K6MCIujOEsQ=; b=Qj/M1UToA1+4akWu/A
-	s+XlDet1onv56CAiu3qyHIT/hGWhSjpXDBCnitVQVCp5Vx2rQDXDNpWOmYAr1Bay
-	SVTZmDxXwQy7ZyuLGyTMYlolVRokndLiu8RosvpSgQ46FRDMuPIThV9Gkxp3w4LA
-	kyOl8oRNT2/iiRsmpfF5b6lZY=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=eZ
+	FC4W+aGc+UYKB1zfU798/IBAINguBThfzqqpzatps=; b=DU4Bl21DpCgyyZ1Act
+	RyLzCKjc7MiPGdk5sWfXOcrLCXkObjrJ93nofwjMq/bh1bUanuQLEP/uiMcBKgu9
+	a4F5kXqu/H/RAA5LiHNIMDWdAMxyPF7TP+f8+QWwXvwxNdmCsewX/U3nzIFB4Mzh
+	//TeR93GYOHfQW377K+rtheok=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgDH2pT2HBVrjJOvKA--.30494S2;
-	Sun, 06 Dec 2026 16:29:43 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgCXipR0HxVrl+awKA--.30940S2;
+	Sun, 06 Dec 2026 16:40:21 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Manivannan Sadhasivam <mani@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Kishon Vijay Abraham I <kishon@kernel.org>
-Cc: Frank Li <Frank.Li@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	linux-pci@vger.kernel.org,
+To: Cheng Xu <chengyou@linux.alibaba.com>,
+	Kai Shen <kaishen@linux.alibaba.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] PCI: endpoint: check epf->epc and epf->sec_epc under locks in pci_epc_add_epf()
-Date: Sun,  6 Dec 2026 16:29:42 +0800
-Message-ID: <20261206082942.1296-1-zihengw03@163.com>
+Subject: [PATCH] RDMA/erdma: free common IRQ before destroying CMDQ and AEQ
+Date: Sun,  6 Dec 2026 16:40:19 +0800
+Message-ID: <20261206084019.4331-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -65,82 +64,99 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgDH2pT2HBVrjJOvKA--.30494S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAr4fXryfGr18AF13Gw17KFg_yoW5GF17pr
-	13JFy8Gr1kGw4xXw4UXw4DuasxZw1kWFy09w1xG3ZIkF1avF4IkF1Yv3WI9FyrtrsxXa17
-	tF43K343ZrWUA3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jKdgAUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hdktGsVHPeVgQAA3o
+X-CM-TRANSID:QCgvCgCXipR0HxVrl+awKA--.30940S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZryUKr18tFW5Kr47Jr45GFg_yoW5XF4fp3
+	ZxG3WfKryktrs8Wr47Ca109FyUJas3t3y7G3yUGw13XF1Yyws0vF18tryxCa4UJa9xA3Wx
+	tFy5tF1rCwn5XaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jmlksUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RUFVWsVH3XuYAAA3y
 
-pci_epc_add_epf() checks epf->epc and epf->sec_epc before acquiring
-epc->list_lock or epf->lock.  Concurrent calls binding the same EPF via
-configfs can both pass the unlocked check, allocate two function numbers,
-and call list_add_tail() twice on the same list_head, corrupting
-epc->pci_epf.
+erdma_remove_dev() and the error unwind path of erdma_probe_dev() call
+erdma_cmdq_destroy() and erdma_eq_destroy(dev, &dev->aeq) before
+erdma_comm_irq_uninit().  Because erdma_hw_reset() does not wait for an
+already in-flight erdma_comm_irq_handler() to finish, freeing the CMDQ
+and AEQ DMA rings before free_irq() can cause a use-after-free in
+erdma_cmdq_completion_handler() or erdma_aeq_event_handler().
 
-Acquire epc->list_lock followed by epf->lock (matching the lock order in
-pci_epc_linkup() and the other EPC notification helpers) before checking
-and updating epf->epc and epf->sec_epc, and hold epf->lock symmetrically
-in pci_epc_remove_epf().
+Similarly, erdma_probe_dev() requests the common IRQ before initializing
+the AEQ and CMDQ.
+
+Request the common IRQ after initializing the AEQ and CMDQ, and call
+erdma_comm_irq_uninit() before destroying the CMDQ and AEQ in both
+erdma_probe_dev() error unwind and erdma_remove_dev().
 
 Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-Fixes: 5e8cb4033807 ("PCI: endpoint: Add EP core layer to enable EP controller and EP functions")
+Fixes: d55e6fb4803c ("RDMA/erdma: Add the erdma module")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/pci/endpoint/pci-epc-core.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ drivers/infiniband/hw/erdma/erdma_main.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/pci/endpoint/pci-epc-core.c b/drivers/pci/endpoint/pci-epc-core.c
-index 831b40458..14deff2cb 100644
---- a/drivers/pci/endpoint/pci-epc-core.c
-+++ b/drivers/pci/endpoint/pci-epc-core.c
-@@ -797,13 +797,15 @@ int pci_epc_add_epf(struct pci_epc *epc, struct pci_epf *epf,
- 	if (IS_ERR_OR_NULL(epc) || epf->is_vf)
- 		return -EINVAL;
+diff --git a/drivers/infiniband/hw/erdma/erdma_main.c b/drivers/infiniband/hw/erdma/erdma_main.c
+index 62dc22388..49dd79e7f 100644
+--- a/drivers/infiniband/hw/erdma/erdma_main.c
++++ b/drivers/infiniband/hw/erdma/erdma_main.c
+@@ -295,22 +295,22 @@ static int erdma_probe_dev(struct pci_dev *pdev)
+ 	if (err)
+ 		goto err_uninit_device;
  
--	if (type == PRIMARY_INTERFACE && epf->epc)
--		return -EBUSY;
-+	mutex_lock(&epc->list_lock);
-+	mutex_lock(&epf->lock);
+-	err = erdma_comm_irq_init(dev);
+-	if (err)
+-		goto err_free_vectors;
+-
+ 	err = erdma_aeq_init(dev);
+ 	if (err)
+-		goto err_uninit_comm_irq;
++		goto err_free_vectors;
  
--	if (type == SECONDARY_INTERFACE && epf->sec_epc)
--		return -EBUSY;
-+	if ((type == PRIMARY_INTERFACE && epf->epc) ||
-+	    (type == SECONDARY_INTERFACE && epf->sec_epc)) {
-+		ret = -EBUSY;
-+		goto ret;
-+	}
+ 	err = erdma_cmdq_init(dev);
+ 	if (err)
+ 		goto err_uninit_aeq;
  
--	mutex_lock(&epc->list_lock);
- 	func_no = find_first_zero_bit(&epc->function_num_map,
- 				      BITS_PER_LONG);
- 	if (func_no >= BITS_PER_LONG) {
-@@ -830,6 +832,7 @@ int pci_epc_add_epf(struct pci_epc *epc, struct pci_epf *epf,
+-	err = erdma_wait_hw_init_done(dev);
++	err = erdma_comm_irq_init(dev);
+ 	if (err)
+ 		goto err_uninit_cmdq;
  
- 	list_add_tail(list, &epc->pci_epf);
- ret:
-+	mutex_unlock(&epf->lock);
- 	mutex_unlock(&epc->list_lock);
++	err = erdma_wait_hw_init_done(dev);
++	if (err)
++		goto err_uninit_comm_irq;
++
+ 	err = erdma_ceqs_init(dev);
+ 	if (err)
+ 		goto err_reset_hw;
+@@ -322,15 +322,15 @@ static int erdma_probe_dev(struct pci_dev *pdev)
+ err_reset_hw:
+ 	erdma_hw_reset(dev);
  
- 	return ret;
-@@ -855,6 +858,7 @@ void pci_epc_remove_epf(struct pci_epc *epc, struct pci_epf *epf,
- 		return;
++err_uninit_comm_irq:
++	erdma_comm_irq_uninit(dev);
++
+ err_uninit_cmdq:
+ 	erdma_cmdq_destroy(dev);
  
- 	mutex_lock(&epc->list_lock);
-+	mutex_lock(&epf->lock);
- 	if (type == PRIMARY_INTERFACE) {
- 		func_no = epf->func_no;
- 		list = &epf->list;
-@@ -866,6 +870,7 @@ void pci_epc_remove_epf(struct pci_epc *epc, struct pci_epf *epf,
- 	}
- 	clear_bit(func_no, &epc->function_num_map);
- 	list_del(list);
-+	mutex_unlock(&epf->lock);
- 	mutex_unlock(&epc->list_lock);
- }
- EXPORT_SYMBOL_GPL(pci_epc_remove_epf);
+ err_uninit_aeq:
+ 	erdma_eq_destroy(dev, &dev->aeq);
+ 
+-err_uninit_comm_irq:
+-	erdma_comm_irq_uninit(dev);
+-
+ err_free_vectors:
+ 	pci_free_irq_vectors(dev->pdev);
+ 
+@@ -358,9 +358,9 @@ static void erdma_remove_dev(struct pci_dev *pdev)
+ 
+ 	erdma_ceqs_uninit(dev);
+ 	erdma_hw_reset(dev);
++	erdma_comm_irq_uninit(dev);
+ 	erdma_cmdq_destroy(dev);
+ 	erdma_eq_destroy(dev, &dev->aeq);
+-	erdma_comm_irq_uninit(dev);
+ 	pci_free_irq_vectors(dev->pdev);
+ 	erdma_device_uninit(dev);
+ 
 
 base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
