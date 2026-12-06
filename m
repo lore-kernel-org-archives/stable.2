@@ -1,60 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592273;
-	b=GfNKRhrr3wy0jb2cZJfIMxVL/oCFAFJ37/D2XiTa0GWQ7PRajZHvVawzAHWLDRPt7f9a
-	 m6GDL6P1fieLlnXFFZ9FS+3dlidXVEb5b+uVoTdTBAnmethPuHnit1E5uDNF4muGciSDa
-	 NK06UzZ1CconTCr0l83IpxHdMotQvizDR9zFkxQA9zb7BO9HNNCGtOg+U/glZstFVB54K
-	 8h6crdTmN6tth5CPX3WAvNNZim33377+OtadPIf438g7Q/RDFSRtZ4tMpeXSH81Bvt8Hh
-	 nxvVeBJj9/P8GzOHzNrSY/y//hDLP/ZDMdt6p5GOmJ8ze7gvUJYkiH/pyHNRe4mYOhw==
+	t=1796592268;
+	b=1h6QMi+oIYD2N8d208uTjAtCpJjuFHpNl7CVLPh1md6FqUSLzl520W5hok0eCrsSwAo4
+	 jo6CYVGRO3TZOBX46yAPO+kVlhkM9hs56/t6VReZvV+eYkINaIwnj4JdUErQVH07EQrZ1
+	 Uvj7kug86eUYORvnE1/MQvEdnFvsg7FwT8AjAuLBlA/IzbHqxgjqcsBdbqkH3GV0Nwkut
+	 mezrHn660vamR+S08x+awTJaPmW7DDIUSGz4L1I4GNQob7nSIsG8AuSYe/y67kM9/58Ek
+	 HCEwIT46Sm91wMiTmx3qhQQbhs7kmG08jT0VjsuPV2lIF3ACwJuThkFhVR4Pm7htUiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592268;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6OPYt/DkaGrKz4cDqzZv/BNCfxHYiufKZHua84Sw804=;
-	b=wPmZiye2Owk8ANw156tMjaqXPO8ELWtW9FjAePfG2SFxlMDx5l3ywC/dWT+R7kTWi41A
-	 bHUuWVvc1HAvj4nw13DVdSXBc/ykx/V0RoKS0QnQD90ukmgQ6QpyF/MpnbtM7PFQT66nS
-	 HWqdovKp82t1YUil2WZ7y/9BR+srMuFIIi72GcNT3fpadn+P0k7X0G/BnxB49usQYKx0F
-	 3km1BGWcOXdw/wpbVjfNXb7zFXrb0vSPQkr0QBaQUEX+LhokVuzGWPIFlCzqVYbZLVPOr
-	 8UCb4juG+AMR3E21cwaL2VrGswhHGFvzof2RR+/GZUDVOrRIT5A7v0SYViBFN77aQHQ==
+	bh=g4bYvR9bm15+oRO6i6VyTowTV0canm3jSOTmiIvXj2U=;
+	b=OpJbRzh++8Fah398ZOifMDnU7v7lmclDjFrYU1qCr4BdkoR2iFsttfNg+il54aEKjZ9e
+	 2wJXBe9WiDmUBWP24rY5f2eYzo1e0wTz8slJ7FoRZALyx83djXGr9bZ2Dom6z2zDh2Qby
+	 qAYZUuMV1DwUvn31KpjEpNL7gl8GX58vShzEDQUieJ7C2ftX4TOC4axTu3+Du5yzPX2iP
+	 UQNTLzd4GeR1lKxz39qaxSR5TvNpc5tMz+IKPoZm6Jd1XK3E90F+PSd13aXicwDAcIc4V
+	 yHArlSRpWYEAePKaljeUh5j2LRPGlSmwKHujeOd5c5+QYtAagVZvlWEH/AoXPwxgjnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOArZMop;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZH197ZC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 520C9606A322;
-	Sun,  6 Dec 2026 21:24:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6640606A31F;
+	Sun,  6 Dec 2026 21:24:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOArZMop
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 389521F0092B;
-	Sun,  6 Dec 2026 21:24:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZH197ZC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46D661F0093B;
+	Sun,  6 Dec 2026 21:24:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796592273;
-	bh=6OPYt/DkaGrKz4cDqzZv/BNCfxHYiufKZHua84Sw804=;
+	s=k20260515; t=1796592268;
+	bh=g4bYvR9bm15+oRO6i6VyTowTV0canm3jSOTmiIvXj2U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZOArZMoptn+MxjX+BJo/k7+EbVk6xpW7+tpZ9G88arQc5/9n73FdB4+Cs9xTGEBs6
-	 0efkV+6EJGnfIbFCaWQ+NUyyXvOU2WLp2F4psZf3oiptrFsCnhHKnomMu7VyEY+tXE
-	 EQwYfp7enZsjyzw6OAeZmVdfYIND+ZNjQcXo/Nwb+yPpH5Lbc/UV70dSfmpAlOFvEt
-	 eJX93o7dGGSTTV9vb5fthzyoGwp/sUZ/IddSEHbBE4vMG4kYScYbJFtnn8aDmPuhxt
-	 Nx6ydr1ulC8wqxSOPED/Q45nYk78hsHyTum4upt7QFYtQuptS3hSW3999LlqHDG0ja
-	 C7rsWFKbUBaZA==
+	b=HZH197ZCmDMU5IGbjH/mDDAsnAFhV+YKrV4FFwuDme0jLrOt6BlRqefdvx9aGIs/a
+	 XmLMDT8rB6ClxRgPRp4T6quSrLLLT69VDNPJf1q5yU4pbyfmVxqLDjIQZZJ3o93+Io
+	 SJqczxl4gacXJP9aF5cWWYHIt4QI7j6rUWmH/DIglxabMexCkQe9ZpCs/9GpWXxNmJ
+	 75y27pH7O808HlupFVJIfczW6nFN4dpyAbOYcQfvahMBpU7yzojWgY4Mm0mPBoTNkZ
+	 0mt3UpBRDyqiIdk2AYL3LLZAOlWxJytQxMUzsRYw7D+DzcYEm8273pFn7QjsFaEi1h
+	 5I47QDy9l1o5A==
 From: Sasha Levin <sashal@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	stable@vger.kernel.org
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	patches@lists.linux.dev,
-	=?utf-8?b?VmlsbGUgU3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
-	Mika Kahola <mika.kahola@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	regressions@lists.linux.dev,
-	"Barry K. Nathan" <barryn@pobox.com>
-Subject: Re: [PATCH 7.3 338/742] drm/i915/cdclk: Ignore SWF18 in SKL CDCLK sanitization
-Date: Sun,  6 Dec 2026 16:24:09 -0500
-Message-ID: <2026-12-06-1-daily-reply-0018@kernel.org>
+	Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>,
+	Shiraz Saleem <shiraz.saleem@intel.com>,
+	Mustafa Ismail <mustafa.ismail@intel.com>,
+	gustavoars@kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Guangshuo Li <lgs201920130244@gmail.com>,
+	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
+	Dickson Wu <dickson.wu@certik.com>
+Subject: Re: [PATCH 6.12.y] RDMA/irdma: avoid use-after-free in icrdma_remove
+Date: Sun,  6 Dec 2026 16:24:05 -0500
+Message-ID: <2026-12-06-1-daily-reply-0014@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <1909629e-0e1e-4642-93b1-1996459f7616@pobox.com>
-References: <1909629e-0e1e-4642-93b1-1996459f7616@pobox.com>
+In-Reply-To: <20261205-irdma-612-v1-1-1be6ab2e9d8c@certik.com>
+References: <20261205-irdma-612-v1-1-1be6ab2e9d8c@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,19 +70,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> git bisect says:
-> # first bad commit: [39fdc94eced6f42fd25c21e7344012262dc743c2] drm/i915/cdclk: Ignore SWF18 in SKL CDCLK sanitization
->
-> When I revert this patch on 7.3.8, the splat no longer happens.
+> [ adapted to 6.12.y: save the VSI number and keep filter removal order ]
 
-Ville posted a fix for this, "drm/i915/cdclk: Ignore the DPLL0 override
-bit on SKL/derivatives":
-
-https://lore.kernel.org/all/20261204231720.922-1-ville.syrjala@linux.intel.com/
-
-It isn't in mainline yet. Could you try it on top of 7.3.8 and see if
-it fixes the splat on S3 resume? I'd rather take that fix for 7.3 once
-it lands than revert this one.
+Queued for 6.12, thanks.
 
 -- 
 Thanks,
