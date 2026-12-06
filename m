@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796597471;
-	b=3xJJhEn+VvmuS/xQTK3+cQsKOJZ1aryAnlwoYiUTEHQ/GSJ/x376ccZmAYZRwocmd/j6
-	 b2ayTfHvTmD7aZeA0Pfk8XyOGovC1jm1oXU0nDVdy5AAiT9W0H9VoiqkZM+a83xQE21In
-	 Sz5s8A5jlgzqvCfX/fyeVqFojYPNNUYgXQddbzXuo1GFItze4uOuesc+y7TQBEeA00FUx
-	 TwLbxSHWumKL441pIPafIwYPgMDql5rX8VG+psKbNyvarCnu7q0YLlE1LqG0L8R4vMBFT
-	 6nHIssR0I6j77xSvzXsx7NOWRUZk0SZYWsZjxLAumimTzGS9cFxhfDrxsrZocpSnwoA==
+	t=1796597884;
+	b=3qtO5e5ZAu+360/IsxthSE9WD9BdUoYaLQCpMRM7C/JUesZXJ5KbX+63DQIPxKznIhwF
+	 Wwq2nSkX9M8cNi4D/04WEYYw1GnZPbvd8lN0O4dOeTiiRswBmIeJ/dLikCXFcRmFkNXKc
+	 z5tS4TXjm8j7knTP/hfek8yZamK9o/bYlg7WITKNWhafumXnnpt/9qJyAVeTV3Rmx5b/r
+	 tx5W/llIDZSkWwP2t7M0ljc3AiEp5eFGAzS5fVkQChahrJVFSsZKiDzLhm5w41yrKSxHa
+	 n8DYIwnzqnusSeXA0OyfLHYJep/5TKe1k/CWLuJU2tjDCr1v14vLRDKTWJaziTXw1Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796597471;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=HGA2wLwpuyK/chldPup/LE1X8IIXoWSRtWNJrE0COmQ=;
-	b=0apXlnP1WX9EwWD8GITwUTfnFyqIbV7AcYPlHkOzxOpC6LirKIi9yx/d2WNhbCcA2nF6
-	 XFGQJBYMUMktvu67+Mom6x2Ac3DvtqIF0zZLf4U40QzCZ36Znhrd8nip9y2SEXq0nNECd
-	 qr/93bD0cSx89M1EfTW64U1JQR3so9lhM9yYsN/WHfGxQqOYGJNmyJvAHnHOZsAlFkZBK
-	 Z6JtSg28r12L2LBzFYfQ3ebFVcOB2MJ0tuWbkIK+WBIRUKMCjttZK2CHfEQAVv/EeZkt+
-	 PP2UAuNvsfBZq61vPaqOQDAeIt3WDC5zl53qwnxaqx++9ODiTAww28d3juzVI0hMr4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796597884;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=jqgbv4j4H78EXxnbxpNe7b6zawr/+zmWBjdeUQGhfM0=;
+	b=TZ+cGqp6gGWnAH6uWvIEowEZFcro1SxT5dpBdVgakZCmxJlUD/o/rb9zsuVwXT+WJ8Y+
+	 LdafpidYTPwHvxVQn36lApL+Ezyc17Bbmb3BBGD2Y7iB2ODx78tBWFkABYMxS82NzwSHw
+	 r5re0BCM+u3D/iUZNbia69HhMx+Bs2P6FqbgTwChhkOpzYm64DjhbLmCev8uUg3CjIJnD
+	 H8bvSiZTwh48C3FM2HOAlYM6/taXxsT0CRaVcOFGhQj5rC4yide9HI4wIuZCbSDDu1MzW
+	 FqXmwItx/eBF/ZXyDc+BrG5VVJraqNRE0ERXCYG7p6vNkVRwKQXjtliL5M0CaT0Fcag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgKUBIuv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A1hUUFaY;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEAA606A33E;
-	Sun,  6 Dec 2026 22:51:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C67E606A31F
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 22:58:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C67E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgKUBIuv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9D661F00A15;
-	Sun,  6 Dec 2026 22:51:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796597471;
-	bh=HGA2wLwpuyK/chldPup/LE1X8IIXoWSRtWNJrE0COmQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lgKUBIuvwTtXiqA/oBjPwsbRuuZoOyPBlTPOKsiQgeZVB2/bwYivnYcPNjQDnRGHB
-	 X040HRxegipwI7HOPcqKo2ROTazhPn07VxRu1SXjCxcb7WwsccXtiyv1rQZfHMF8vk
-	 fQZdLD2X7o78KkMQUxROr9sbrxGn9s24i82PgHfvzFJGzcHEYUwuotxRQlaOzqgxvU
-	 IWELn3t91HfvMe6+9eZVnLk3i7HyQHYn00kuWKERt2rihhxKshnh48rOGKLgOZ9wcN
-	 2nVaUyMS1iXgJH7N6MtLCYs9lAkiwTPikqm+obGB/ITC26OX3Qk0G8OWxUOCjCylVg
-	 Na5PQ3ng3ctLA==
-From: Christian Brauner <brauner@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Christian Brauner <brauner@kernel.org>,
-	stable@vger.kernel.org,
-	Lee Seong Hyeon <ihopenre@gmail.com>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Oleg Nesterov <oleg@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: [PATCH 4/4] selftests/landlock: add a TSYNC test with a sibling in vfork()
-Date: Sun,  6 Dec 2026 23:49:16 +0100
-Message-ID: <20261206-tricksen-pfade-alufolie-ea2543b74c72@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261206-work-landlock-tsync-v1-0-c735a72bbf27@kernel.org>
-References: <20261206-work-landlock-tsync-v1-0-c735a72bbf27@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A1hUUFaY
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e0efd1bd5aso199759b3a.3
+        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 14:58:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796597884; x=1797202684; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jqgbv4j4H78EXxnbxpNe7b6zawr/+zmWBjdeUQGhfM0=;
+        b=A1hUUFaYo4PBtSAsB3YDBn/ibslj/UVaRtQloaxjW+2NlrMVXW7gXja9KmSHmHVhYj
+         YU4zAhn9LYXflMTY5WXT7w0PmN4Wdt4b+Le6EjK68M0yS+g23FYiYqj/x3yEii1wwBF2
+         8OWyZ32xUr1G9S8XdNjgEx6/5qZKLaPzP5Nzpl/Ron8Pe9aK//uTaOQRsunlHGRcwwvI
+         BE4wG0SrkF6C1QtEVR4Woc/JwiAoMCdBrTBkongcifdnCwif1Ywbny+FDtFXnO0gaCnT
+         IaDXCrf1UgPcugP2En6SWRE62DM5vR3vRXEkpYGRJY7kGqk6W1DfQr045u02ODdd1tPB
+         c/vQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796597884; x=1797202684;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jqgbv4j4H78EXxnbxpNe7b6zawr/+zmWBjdeUQGhfM0=;
+        b=jLrxAU+00GQmJ5WFc2ytrSUtdAeQlGCiXc3REbdLgUamK/fmFm9TKBf2wAPDNqGWIb
+         i15YNBqUAu5wTry/bgIRNUVWm4tauNlr5OoPm9xG9xKQdX4KKq+gGK37E7rjfPBNG5ya
+         syE7RXj4GgV88+eZWmB53z7LiovyidJqWeS5gdbMCyCWvvCayC34j/pNrKtRSYDD+7oL
+         V33IkZPWahzJfOg54637kCaijhGbFRuEgnI651r2y8qnf6mb6G1YKvNXp3SCWKHgU1EI
+         xMtayDsck3Folpfa2GQkNGqWwvQAsXuya96wVJIQUCJTI7Jaj53M7OvUvcSltefwbXR7
+         CwKA==
+X-Forwarded-Encrypted: i=1; AL+hErHXJBRkbSmbvFLsuZW2CSTn9xoj6Xmh1GNARSNytpFs3rAUKx0BiVzjBU15p6AUKcHq5QDYWX8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjU06ccmsqSi5I3v5aQb9cAu4juitRSk2ZgOhuykHeUFVVuHMY
+	BIsERZIy0+QTcrv32GlNUtQ4EwXyoXvwzTXdfxwsLH9EmEz0HjvLgqgZ
+X-Gm-Gg: AZFdTZdvjd8hMi4GhMKehZi7PQue90k+GOkthHyAqHFL+j4pcbBLuLYwb4Lx8pp4fWG
+	uIefWwHkjYZc3saAD2+2XGgn6HetNQIVK5shm0eyHOa6WDkAcQLrGk53uibrp6R3RrgG+1Aw2Dc
+	davesKJUg8jIKF5QcLmAb+QIrFzoc0kHI8n6T+fDRqUj3Vn1BAv2XlXsTzXSslnDLxoMLLzJO4z
+	1wvc23x/+MnDeYkWKnejxM5kP5FTwIGDJK32GlwDu68O1nR1jb2ROTPPq2sc0uL3zkiwlPkHoIn
+	r3HQPgRMtT92/JsPBaCM2iP+Ve167k7pdRkwHj3d6wVCQHtXTnzWyt+io0Tst6NCq4oHVZ3VXn8
+	JAxpjjd0kfn25jkvra0mqErHfC1jvJLG+hvGnxTFa3vJUEOg8FQ8GK+6hD2Bl7EQqpc68o8fwm4
+	2w56N8E8xCYNoNOkaJKaTlK34pw+A3NqKk+F/WJ5sCiDgHEzQ47sMCYxYvBZCywSkEujLjzr05N
+	9X1jYv714JAbp94ZDWZ+jah9Jom3HbKsnEoAiDSFuArNhAjemNDgn5lqK1hI8EvhBDM5aXU66n4
+	VpOvU0pTrMupZs6nO8zniDvSOtAHnqi3QXAeVGdbDZR2r5ntFW4BTlTRNRwpYLlup9B4xYmTjoH
+	MJg/YaVksC481n2pI/BiUmFWvJ+5DcQSmEHtBxPNTuzcpKKx7cJCtTO0dvA==
+X-Received: by 2002:a17:90b:380c:b0:3ac:9599:a689 with SMTP id 98e67ed59e1d1-3b5e0622a36mr6945781a91.34.1796597883486;
+        Sun, 06 Dec 2026 14:58:03 -0800 (PST)
+Received: from localhost ([153.61.198.253])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5de04dbbasm13497184a91.6.2026.12.06.14.58.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 14:58:03 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 06 Dec 2026 22:58:02 +0000
+Message-Id: <DNE0SPAE1M31.FXO0BT6E7OH@gmail.com>
+Cc: "Kaitao Cheng" <chengkaitao@kylinos.cn>, "Kaitao Cheng"
+ <kaitao.cheng@linux.dev>, "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii
+ Nakryiko" <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, <bpf@vger.kernel.org>,
+ "Zhenwen Liang" <zhenwenliang@google.com>
+Subject: Re: Request to backport cb339ac61d72 ("bpf: refactor __bpf_list_del
+ to take list node pointer") to 6.18.y and 6.12.y
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Sasha Levin" <sashal@kernel.org>, <stable@vger.kernel.org>
+In-Reply-To: <2026-12-06-1-daily-reply-0017@kernel.org>
+References: <20261205185145.681529-1-zhenwenliang@google.com> <2026-12-06-1-daily-reply-0017@kernel.org>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,152 +104,14 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3971; i=brauner@kernel.org; h=from:subject:message-id; bh=2bNwl5vHOHOZzZUqk1HLLM4t9pkm6OWaccbUiX/Rupw=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFeZxYFuLcCdg1etqRIUMyfpHDt0ofipXnV1D6 eDsW70Frb2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxXmcQAKCRCOsFbVPuyx LfquD/4yVxYBkotjZwnM/CL7T16nyxJ65/8X8mS2mORR7VYtB96TpSfPmi6d+F05Ydl0/9trPfA Y6k5i+P2eY85EYgY9ytZ4EBMrIt3R57hHIJJAri0H+/P0OI7LlLJY0fYGLRBQwu6/1r1CFG4QrU TE/hh0SbJAe9QnXsui/61FCAQPlP6T8m6FzRVZxcV2Iogk+K1zqj5CRzv1mXpjCNZ/oGrIS3HyB jGcdZqmM+5tBmlQf1vTL1mRHFnTO7bNgu17afXVHmZhCLt/hCZEXrQxF6YCiKrNfBxxnWB5XDn8 ydiGmozRfXOt2VTb2m2b7FW+0fQ3Bcxd5uWCQiOoMTgl1seOmLaGnk1oQQUmadpyRMdtFe0ygAc AFfnUqmKIvdW2kTDnwLWgnWmKGBISLeBN0ZjfhIFmZyYhTvWZwV5mzHvCZ2mAnYnrJp3a+oW1aM /YMfTy+q5R9DPUHdcouV8HEODETHVGN2tjQLirKV2eBh7PoIZo1IAT2+fuBgFkDWch3A8dYAevY 5PkzVggkBnFnHupGXzCyD6qv9u5k12mUvaTtH/XfNK8fSzv/mqfJaUZbBVt9bl6OS0GA9nsknEP SqxC+Z6s+vJOJN6Gm3d7cgpNSuMxesuP+ANGrCpKQCdadl7z5sqtX9IvPcC6/klk7yPNxkzn0XF w/BLKJtza0
- skdog==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
 
-Add a test where a sibling sleeping in vfork() holds up a TSYNC
-operation:
+On Sun, 6 Dec 2026 16:24:08 -0500, Sasha Levin wrote:
+> Ugh, why do we need it?
 
-- the operation waits until the vfork() child exits
-- another process can read /proc/<pid>/stat in the meantime
+We don't.
 
-The second check fails as long as TSYNC holds exec_update_lock.
-
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- tools/testing/selftests/landlock/tsync_test.c | 103 ++++++++++++++++++++++++++
- 1 file changed, 103 insertions(+)
-
-diff --git a/tools/testing/selftests/landlock/tsync_test.c b/tools/testing/selftests/landlock/tsync_test.c
-index 2b53596c986e..554ce41cff59 100644
---- a/tools/testing/selftests/landlock/tsync_test.c
-+++ b/tools/testing/selftests/landlock/tsync_test.c
-@@ -6,10 +6,12 @@
-  */
- 
- #define _GNU_SOURCE
-+#include <fcntl.h>
- #include <linux/landlock.h>
- #include <pthread.h>
- #include <signal.h>
- #include <sys/prctl.h>
-+#include <time.h>
- 
- #include "common.h"
- 
-@@ -319,6 +321,107 @@ TEST(tsync_interrupt)
- 	EXPECT_EQ(0, close(ruleset_fd));
- }
- 
-+/* How long a sibling in vfork() holds up a TSYNC operation, in ms. */
-+#define VFORK_STALL_MS 2000
-+
-+static long long now_ms(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return ts.tv_sec * 1000LL + ts.tv_nsec / 1000000;
-+}
-+
-+/* Sleeps in vfork() until the child exits; the child signals @data first. */
-+static void *vfork_sibling(void *data)
-+{
-+	const int *ready_fd = data;
-+	const struct timespec stall = {
-+		.tv_sec = VFORK_STALL_MS / 1000,
-+	};
-+	pid_t child;
-+
-+	child = vfork();
-+	if (child == 0) {
-+		/* One for the TSYNC caller and one for the reader. */
-+		if (write(*ready_fd, "..", 2) != 2)
-+			_exit(1);
-+		nanosleep(&stall, NULL);
-+		_exit(0);
-+	}
-+	if (child > 0)
-+		waitpid(child, NULL, 0);
-+	return NULL;
-+}
-+
-+/*
-+ * A sibling in vfork() holds up a TSYNC operation until its child exits.
-+ * Readers of the process must not have to wait for that.
-+ */
-+TEST(sibling_in_vfork)
-+{
-+	const int ruleset_fd = create_ruleset(_metadata);
-+	long long start, tsync_ms, read_ms;
-+	int ready[2], result[2], status;
-+	pthread_t sibling;
-+	pid_t reader;
-+	char c;
-+
-+	disable_caps(_metadata);
-+
-+	ASSERT_EQ(0, prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0));
-+	ASSERT_EQ(0, pipe2(ready, O_CLOEXEC));
-+	ASSERT_EQ(0, pipe2(result, O_CLOEXEC));
-+
-+	reader = fork();
-+	ASSERT_LE(0, reader);
-+	if (reader == 0) {
-+		char path[64], buf[4096];
-+		int fd;
-+
-+		/* Waits for the vfork() child and for the TSYNC call to start. */
-+		if (read(ready[0], &c, 1) != 1)
-+			_exit(1);
-+		usleep(200 * 1000);
-+
-+		snprintf(path, sizeof(path), "/proc/%d/stat", getppid());
-+		start = now_ms();
-+		fd = open(path, O_RDONLY | O_CLOEXEC);
-+		if (fd < 0 || read(fd, buf, sizeof(buf)) <= 0)
-+			_exit(1);
-+		read_ms = now_ms() - start;
-+		if (write(result[1], &read_ms, sizeof(read_ms)) !=
-+		    sizeof(read_ms))
-+			_exit(1);
-+		_exit(0);
-+	}
-+
-+	ASSERT_EQ(0, pthread_create(&sibling, NULL, vfork_sibling, &ready[1]));
-+	ASSERT_EQ(1, read(ready[0], &c, 1));
-+
-+	start = now_ms();
-+	EXPECT_EQ(0, landlock_restrict_self(ruleset_fd,
-+					    LANDLOCK_RESTRICT_SELF_TSYNC));
-+	tsync_ms = now_ms() - start;
-+
-+	ASSERT_EQ(sizeof(read_ms), read(result[0], &read_ms, sizeof(read_ms)));
-+	ASSERT_EQ(reader, waitpid(reader, &status, 0));
-+	ASSERT_EQ(1, WIFEXITED(status));
-+	ASSERT_EQ(EXIT_SUCCESS, WEXITSTATUS(status));
-+	ASSERT_EQ(0, pthread_join(sibling, NULL));
-+
-+	/* The TSYNC operation waited for the sibling... */
-+	EXPECT_LE(VFORK_STALL_MS / 2, tsync_ms);
-+	/* ...but reading /proc/<pid>/stat didn't wait for the operation. */
-+	EXPECT_GT(VFORK_STALL_MS / 2, read_ms);
-+
-+	EXPECT_EQ(0, close(ready[0]));
-+	EXPECT_EQ(0, close(ready[1]));
-+	EXPECT_EQ(0, close(result[0]));
-+	EXPECT_EQ(0, close(result[1]));
-+	EXPECT_EQ(0, close(ruleset_fd));
-+}
-+
- /* clang-format off */
- FIXTURE(tsync_without_ruleset) {};
- /* clang-format on */
-
--- 
-2.53.0
-
+The only fix in there is smp_store_release() in __bpf_list_del().
+It closes a race on arm64: one prog pops a refcounted node while another
+prog adds it to a different list. The race is theoretical.
+Similar "fix" went into bpf-next recently.
+Not a candidate for backport either.
