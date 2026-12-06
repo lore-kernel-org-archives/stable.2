@@ -1,60 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796586218;
-	b=lT7vdLRJzLfreewBl+msEH7rmFeLDR2J5Mj5Of5/PR7YDSaCEffZ3l0jGubBHfdBMimh
-	 KguZu3RP5z/n7Mo94QTKeLdt0yjwlwvY3SNGeIm9cwMLvRwgm62tQCX3Y/Z8TBC5x2NNx
-	 2uFEFa40Ey3m5uH0UOd8hq9o/G8qReMgWQu6p9GgicQwl79D6hhy3dqK1bewlCaTF85IT
-	 SyWY5Lg0QpsgrgopLiZRLAeyw8b7abjbCQJFf7XT3uWRNZg23UsP1QrVmLSyPX1rvhIbI
-	 qrCZzXeorsZN1c9JWPwVYF50XiiX+h1VNONKNoJ/g/KaOebWR/17e1yD36HzHrExhWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796586218;
-	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
-	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=bqNlFbMJ6rxn+MV9NQZjpwcZ/X+tJ23WBT/ZYjMcb5E=;
-	b=GGOw5IndaTsniTLZA2apaZye5i3Ndafz69d/VLiKRiCpbe9nNraO7UfPgrT7tGWKXjkP
-	 LJJDpg+5Ne3ZUYxRdhlbZaZHHeLIodrSbBq997u+Cp83Y3g2wmUmTpdQhW1XPOQbXIjbR
-	 NWpf5xcDx8HwRSbNof8R/7UMkkXXqrmO7Xgv+xYSyJp6ehyywywEoW0o8AYRaZquvVxL8
-	 gJNDOfoa6SC2w896lcGeRNid1iRypEqYBwsZguuVI0OgJdDQxBiBc46ehOBq72euQbaRW
-	 P2Yw+5b82D3H5ZOSPGVklUPeejTqZtW/ropJpSe4sE1aAgP562iglDSabde0ej3ulvA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X/kLBvi9";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796588687;
+	b=S3hZtnOWvOq79GlKQqkVhmtTC+KCr2qJf3Cpje4uC3UA8UxGl7jZq0FafV2znymamuiA
+	 Q8dbnBXJDHbjz1nbASQbi1+2Eo90n801TiCgvXGSd67Hx9UwLHcr+8BzvZTfikaceZ3fN
+	 HTgkcyAoDu1kqhYRG+TtqpmO7MvIDo3ZEj0GrWvW1Wcz5NMbiOCuXAFDqEdfPmWkYOGX7
+	 VjZ7wO4AHsPvjy1CAId96TuWNNHTFDVCSqouRrNwHf+OAsb50sNopWU1OQkpFANU5MW5c
+	 uVBPXITk6h8F5tXaL1VsQO55BJi0gPoAIIIM91/9qRTU33fDiKXafThBlYgXzQ4PboA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796588687;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=NdhTgLJDAfhUkV/epzA3qqZXZYmzYzhOMhV+/mDI8oA=;
+	b=BwUYDVte767T4seVON0jGdxHcX3YsvM/prhfKqIlf3Xos2S5UNHaDtBNWc3U4hKlyzma
+	 4/d1Dn7KSrgYgRM5F9g0WjJSGNVZBO0c/R3iw6XYQ8wePbP+zg6uaBaP1unCZFgYLc4Pl
+	 7HovS+TfVn7lxW92PTy7s8RGgorjD3g3eSWVXhQNeDxGTFzgClJw6eurGcfCAmOC8s4ER
+	 k/artmq9iZRwR0IRQVqkow6jj5zhC2b0sKMZx8j+5tNgJ6Tov6aLoZQupasj/EuCibQvM
+	 rdIqlc0MmsUI+p9R64FhmCTScxeBGuK6pCEfClUjR/S4KkLroO0k14eMGMCr2QTkTYQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED+iYUpN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 056F9606A322;
-	Sun,  6 Dec 2026 19:43:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F1D606A682;
+	Sun,  6 Dec 2026 20:24:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X/kLBvi9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4C801F0092B;
-	Sun,  6 Dec 2026 19:43:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED+iYUpN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796588686;
+	b=Rrgc1QUjxFPkSEEVazEoP2N0IUOvVA6A9Me+zN2AAIdUDeuxGp38V4Wh9NXg4wQILusW
+	 Vm+OXU0U4AsibPlNuEGP/Kw+cW0yRLiX5ZlkGG4QcmvzuI7RA/phHFpEFi+SNROwKPz7L
+	 73Ej0YD9PWTiE3LpRxQm2o/vAhqHNO+Z5DONgFFjo87U/7xSldbSLQnQj8WnEZB9q31Si
+	 uakFLbN3PPbmKQLESkIQuImJXt7WGzURWku9Jn4nJ3LU0g12lxIgoeJZQgRRif6tm3U8j
+	 KiH7vNNLU9NyesBbqv8a8PcaEnxcCwrAS2LmnSniExy5oXH+YeHk+bolDAvvd+Hjyiw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796588686;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=NdhTgLJDAfhUkV/epzA3qqZXZYmzYzhOMhV+/mDI8oA=;
+	b=GCNrXv74bgb+d1koE//tS9bTvs34Peq5q3Tc//ULrN4H7LYdb0fluX+iXu/mHk0rg6D7
+	 lAg7/h0lTZByy1XNYq7/aRb7LNlwCAzjTlpgGwqCX1idgYB8fOHdaPhdi8x1bieAMQSh5
+	 l6OQStm6n8uwjbJRHHLb97KGUV3jLbM9hBjdw+ImMDGjSZNM+iMCOu/r/FUEqPhol4KDj
+	 sAxJR41N/b79e9HFHYsmK77jzU/C6hv+HvC3MoY2KpxT+tvNXmjkk++gZgWiP0R+bXD4E
+	 x1yUwk+hQTz0uapXz+v7u9IR3ov3GThDtUdAlFRXCJZCXqU3oU50cC8SMIpuehgTWSA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id ECE511F00A1A;
+	Sun,  6 Dec 2026 20:24:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796586217;
-	bh=bqNlFbMJ6rxn+MV9NQZjpwcZ/X+tJ23WBT/ZYjMcb5E=;
-	h=Date:From:To:Cc:Subject:References;
-	b=X/kLBvi9ynjksW5kAjXCekbZH5b/HBJ08mq/GBwVK5XBtnwoGsXMgos7EMCASS23u
-	 1b8hQf5j/kueJLbKdOgn9SwuktqueEU6nuOy1HqmnEZC8QwJVAnZQ/lmytYMRWbZzV
-	 EJPlZ4HxIw16sY8WHe7MTIWab75pv0ijSkg9GKaketW8V8icAGEutQYwTwxDyynq3I
-	 Nvwuvzjqf3rj4jz584SHJ95dgK0+dqYGmuRKA6UYNpcp+oOj3pT08dY6MryRmTl5Fs
-	 SS5MK2VEf7ZWZvuQfF8X9tjpKM4LcXjEubjoicR6cEobMuSz1UaCKUpsi0RDde6Sdc
-	 3lbMxdgrO8B6g==
-Received: from rostedt by gandalf with local (Exim 4.100.1)
-	(envelope-from <rostedt@kernel.org>)
-	id 1xaI93-000000009VC-0qQz;
-	Sun, 06 Dec 2026 14:43:37 -0500
-Message-ID: <20261206194337.013631135@kernel.org>
-User-Agent: quilt/0.69
-Date: Sun, 06 Dec 2026 14:43:17 -0500
-From: Steven Rostedt <rostedt@kernel.org>
-To: linux-kernel@vger.kernel.org
-Cc: Masami Hiramatsu <mhiramat@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- stable@vger.kernel.org
-Subject: [for-linus][PATCH 4/4] tracing: Fix deadlock and UAF when rmdir races with backup autoremove
-References: <20261206194313.417562191@kernel.org>
+	s=k20260515; t=1796588686;
+	bh=NdhTgLJDAfhUkV/epzA3qqZXZYmzYzhOMhV+/mDI8oA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ED+iYUpNuAfO8eRofLQVBN9W2Ux/YjwLYlweeIAHSO3I+kTK4n62nUp41f1/DcYg0
+	 KxeqSjtq098xaAK0BWdxUU0u3RPxkXP5lpDYvHtI2G4fyA4Uqf+RGhaSXMBRg1utwp
+	 mFq9jsl3voh79kadByr+Ah/oa1O0QEyWsJPsaO35pQqq48bGX896pnVbCgtQryZxPx
+	 u59s7Xuz3F0moDq3vRp2xNgBVTsBo5dym/pqOe5w0ZF3V1gjPiHBFZahVbW76+osV4
+	 Gq9mxXYCSDIjqpwiQks6h2Lx+0W4oVH5uFWtUMUav/29sYMHva5FESWfkADUmo8eOT
+	 CgO/0WhSQ75qQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7D54B5090C;
+	Sun,  6 Dec 2026 20:24:45 +0000 (UTC)
+From: John Iliopoulos via B4 Relay <devnull+jxftw2424.gmail.com@kernel.org>
+Subject: [PATCH 0/3] HID: amd_sfh: Fix MP2 v2 cold-boot and companion
+ response handling
+Date: Sun, 06 Dec 2026 22:24:40 +0200
+Message-Id: <20261206-hp-envy-15-eu0xxx-v1-0-1a989fda86e5@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,189 +84,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQrDIBAF0KsMf50BR6igVyldpHGazMYEpcEiu
+ Xsh7wBvoGk1bUg0UPW0ZntBIpkIyzaXVdkyEsE7H8S7wNvBWs4fy4P163rvHOeYYxZ556CYCEf
+ Vj/X7fL6u6w+l+Ro1YwAAAA==
+X-Change-ID: 20261206-hp-envy-15-eu0xxx-9a9d9d11bd6e
+To: Basavaraj Natikar <basavaraj.natikar@amd.com>, 
+ Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Shyam Sundar S K <Shyam-sundar.S-k@amd.com>, 
+ Nehal Shah <nehal-bakulchandra.shah@amd.com>
+Cc: Basavaraj Natikar <Basavaraj.Natikar@amd.com>, 
+ linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ John Iliopoulos <jxftw2424@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796588684; l=2999;
+ i=jxftw2424@gmail.com; s=20261206; h=from:subject:message-id;
+ bh=cfObVUS+9cfK9Okoa9FV/W84DAaquTLVC+0RFG6QUhA=;
+ b=sr4Ta7+JsYpQrkJZHWhzuR4AW4aSucelVGpdWYn4hRd+R+DKHsBZy8olIENTPzTKguzFRG5Vt
+ d2dy2m338OiBkgZrOmpNhgOBQ/zOldXI/353ZYrBiORcrlowZ4GpktC
+X-Developer-Key: i=jxftw2424@gmail.com; a=ed25519;
+ pk=kokTwlnFtTcpG8liv3lGUg+Y2tGGGteb56/A5axd8ps=
+X-Endpoint-Received: by B4 Relay for jxftw2424@gmail.com/20261206 with
+ auth_id=1770
+X-Original-From: John Iliopoulos <jxftw2424@gmail.com>
+Reply-To: jxftw2424@gmail.com
 
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+On an HP ENVY x360 Convertible 15-eu0xxx (Ryzen 7 5700U / Lucienne,
+BIOS F.18, MP2 1022:15e4), automatic screen rotation fails on cold boot
+(accel_3d missing until amd_sfh is reloaded), gyroscope and tablet-mode
+detection (amd_sfh_tabletmode) intermittently fail to initialize, and
+driver unload/suspend can stall for 10 seconds.
 
-__remove_instance() is called with event_mutex and trace_types_lock held
-and calls trace_array_cancel_autoremove(), which invokes
-cancel_work_sync(&tr->autoremove_work) when work_pending() is true.
-However, trace_array_autoremove() calls trace_array_destroy(), which
-acquires event_mutex and trace_types_lock.
+Tracing AMD_P2C_MSG(0)/(1) during sensor enable/disable shows three
+underlying bugs in the MP2 v2 command path of amd_sfh_pcie.c:
 
-When a manual rmdir (or trace_array_destroy()) races with a queued
-autoremove_work, this creates two bugs:
+1. amd_stop_all_sensor_v2() writes uninitialized stack bits in
+   cmd_base.ul to AMD_C2P_MSG0.
+2. MP2 v2 firmware auto-enables/disables internal companion sensors
+   (sid 0x15 with gyroscope sid 0x1; sid 0xd with operating-mode
+   sid 0xf) and overwrites the single AMD_P2C_MSG(0) register, causing
+   10-second timeouts that drop gyro_3d / amd_sfh_tabletmode or stall
+   unload/suspend.
+3. On cold boot, MP2 v2 latches the first ENABLE_SENSOR command
+   (flipping discovery status from 0 to 3 in AMD_P2C_MSG(1)) but leaves
+   AMD_P2C_MSG(0) at 0 until a second C2P doorbell arrives, causing a
+   10-second timeout and missing accel_3d.
 
-1. ABBA deadlock: if the worker dequeues autoremove_work between
-   work_pending() and cancel_work_sync() and blocks on event_mutex,
-   instance_rmdir() blocks forever inside cancel_work_sync() while
-   holding event_mutex and trace_types_lock. Lockdep also flags the
-   circular dependency:
+Rather than adding model-specific DMI quirks, this series fixes the
+MP2 v2 command/response handling directly.
 
-   WARNING: possible circular locking dependency detected
-   repro_rmdir/89 is trying to acquire lock:
-   ((work_completion)(&tr->autoremove_work)), at: __flush_work
-   but task is already holding lock:
-   (trace_types_lock), at: instance_rmdir
+Testing & QA (HP ENVY x360 15-eu0xxx, BIOS F.18, on hid/for-7.5/amd-sfh):
+- True power-off cold boot: all four sensors (accel_3d, gyro_3d,
+  magn_3d, amd_sfh_tabletmode) initialize cleanly in ~3.5 s (2 s
+  cold-boot retry + ~1.5 s MP2 completion).
+- Warm reboot: all four sensors active; screen rotation (monitor-sensor)
+  and SW_TABLET_MODE verified via libinput and Hyprland.
+- Suspend/resume (s2idle): 0.166 s device suspend (no 10 s hang) and
+  clean sensor resume.
+- 20/20 consecutive modprobe -r / modprobe reload cycles passed,
+  including verified recovery from a live 0x000d0348 companion-sensor
+  overwrite.
+- Build & static checks: clean with checkpatch.pl --strict --codespell,
+  sparse (W=1 C=1), KCFLAGS=-W, checkstack.pl, and
+  CONFIG_AMD_SFH_HID={y,m,n}.
 
-   Chain exists of:
-     (work_completion)(&tr->autoremove_work)
-     --> event_mutex --> trace_types_lock
+Tooling disclosure (per Documentation/process/generated-content.rst):
+An AI coding assistant was used during register diagnosis, patch
+drafting, and commit message/cover letter editing. All register traces
+and hardware tests were run on the real device, and all code has been
+reviewed by the submitter.
 
-2. Use-after-free / ABA race: if autoremove_work has already been
-   dequeued (so work_pending() returns false) and is waiting on
-   event_mutex, trace_array_cancel_autoremove() skips cancellation and
-   __remove_instance() frees tr while the work item is still executing
-   in the worker. If another trace_array is later allocated at the same
-   address before the worker acquires event_mutex, trace_array_destroy()
-   could also destroy the wrong instance.
-
-Remove trace_array_cancel_autoremove() and let trace_array_autoremove()
-exclusively destroy tr once tr->autoremove_queued is set. Consolidate
-trace_array_destroy() and instance_rmdir() so that if tr->autoremove_queued
-is set, they release the locks, wait for autoremove_wq to flush, and
-return -ENODEV (avoiding double dentry removal in vfs_rmdir()).
-
-Fixes: eca33fdab47b ("tracing: Remove the backup instance automatically after read")
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/179636442838.1289712.13795618409820116708.stgit@mhiramat.c.googlers.com
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: John Iliopoulos <jxftw2424@gmail.com>
 ---
- kernel/trace/trace.c | 82 +++++++++++++++++++++++++++-----------------
- 1 file changed, 51 insertions(+), 31 deletions(-)
+John Iliopoulos (3):
+      HID: amd_sfh: Zero-initialize cmd_base in amd_stop_all_sensor_v2()
+      HID: amd_sfh: Handle MP2 v2 companion sensor response overwrites
+      HID: amd_sfh: Re-trigger stalled first MP2 v2 enable command on cold boot
 
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index 918cc463b23f..bfe405f1fbe9 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -575,11 +575,14 @@ void trace_set_ring_buffer_expanded(struct trace_array *tr)
- 	tr->ring_buffer_expanded = true;
- }
- 
-+static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
-+				 bool from_autoremove);
-+
- static void trace_array_autoremove(struct work_struct *work)
- {
- 	struct trace_array *tr = container_of(work, struct trace_array, autoremove_work);
- 
--	trace_array_destroy(tr);
-+	__trace_array_destroy(tr, NULL, true);
- }
- 
- static struct workqueue_struct *autoremove_wq;
-@@ -594,16 +597,6 @@ static void trace_array_kick_autoremove(struct trace_array *tr)
- 	}
- }
- 
--static void trace_array_cancel_autoremove(struct trace_array *tr)
--{
--	/*
--	 * Since this can be called inside trace_array_autoremove(),
--	 * it has to avoid deadlock of the workqueue.
--	 */
--	if (work_pending(&tr->autoremove_work))
--		cancel_work_sync(&tr->autoremove_work);
--}
--
- static void trace_array_init_autoremove(struct trace_array *tr)
- {
- 	INIT_WORK(&tr->autoremove_work, trace_array_autoremove);
-@@ -8947,7 +8940,6 @@ static int __remove_instance(struct trace_array *tr)
- 			set_tracer_flag(tr, 1ULL << i, 0);
- 	}
- 
--	trace_array_cancel_autoremove(tr);
- 	tracing_set_nop(tr);
- 	clear_ftrace_function_probes(tr);
- 	event_trace_del_tracer(tr);
-@@ -8977,39 +8969,67 @@ static int __remove_instance(struct trace_array *tr)
- 	return 0;
- }
- 
--int trace_array_destroy(struct trace_array *this_tr)
-+static int try_remove_instance(struct trace_array *this_tr, const char *name,
-+			       bool from_autoremove)
- {
- 	struct trace_array *tr;
- 
--	if (!this_tr)
--		return -EINVAL;
--
-+	/* Making sure trace array exists before destroying it. */
- 	guard(mutex)(&event_mutex);
- 	guard(mutex)(&trace_types_lock);
- 
--
--	/* Making sure trace array exists before destroying it. */
--	list_for_each_entry(tr, &ftrace_trace_arrays, list) {
--		if (tr == this_tr)
--			return __remove_instance(tr);
-+	if (name) {
-+		tr = trace_array_find(name);
-+		if (!tr)
-+			return -ENODEV;
-+	} else {
-+		list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-+			if (tr == this_tr)
-+				break;
-+		}
-+		if (list_entry_is_head(tr, &ftrace_trace_arrays, list))
-+			return -ENODEV;
- 	}
- 
--	return -ENODEV;
-+	if (!tr->autoremove_queued || from_autoremove)
-+		return __remove_instance(tr);
-+
-+	/* Return positive to flush autoremove work queue */
-+	return 1;
- }
--EXPORT_SYMBOL_GPL(trace_array_destroy);
- 
--static int instance_rmdir(const char *name)
-+static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
-+				 bool from_autoremove)
- {
--	struct trace_array *tr;
-+	int ret;
- 
--	guard(mutex)(&event_mutex);
--	guard(mutex)(&trace_types_lock);
-+	if ((!this_tr && !name) || (this_tr && name))
-+		return -EINVAL;
- 
--	tr = trace_array_find(name);
--	if (!tr)
--		return -ENODEV;
-+	ret = try_remove_instance(this_tr, name, from_autoremove);
-+	if (ret <= 0)
-+		return ret;
-+
-+	/*
-+	 * Wait outside event_mutex and trace_types_lock for
-+	 * trace_array_autoremove() to finish destroying this instance,
-+	 * then return -ENODEV so vfs_rmdir() will not run d_delete_notify()
-+	 * on the dentry already removed by tracefs_remove().
-+	 */
-+	flush_workqueue(autoremove_wq);
-+
-+	return -ENODEV;
-+}
- 
--	return __remove_instance(tr);
-+int trace_array_destroy(struct trace_array *this_tr)
-+{
-+	return __trace_array_destroy(this_tr, NULL, false);
-+}
-+EXPORT_SYMBOL_GPL(trace_array_destroy);
-+
-+static int instance_rmdir(const char *name)
-+{
-+	return __trace_array_destroy(NULL, name, false);
- }
- 
- static __init void create_trace_instances(struct dentry *d_tracer)
+ drivers/hid/amd-sfh-hid/amd_sfh_common.h |  2 +
+ drivers/hid/amd-sfh-hid/amd_sfh_pcie.c   | 88 +++++++++++++++++++++++++++++---
+ 2 files changed, 84 insertions(+), 6 deletions(-)
+---
+base-commit: a7d5d1e3925598724aa63b64d25c1bbff718b081
+change-id: 20261206-hp-envy-15-eu0xxx-9a9d9d11bd6e
+
+Best regards,
 -- 
-2.53.0
+John Iliopoulos <jxftw2424@gmail.com>
+
+
