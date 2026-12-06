@@ -1,75 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796554551;
-	b=5Tb9yYfeL46O0SpqUlp3RLVvZati0m54C2AvBPqoYAvZJ69+jBfw16yW5UAxSF1iVHcL
-	 vwXbafZ0CoBZnNTfcDob9Gp0qAPeiClZDQlEKYlBjBca8vVGzjY+uHkJgKNWdGsY9KPjM
-	 wvUihQqrR/uhPWI82oj+reXYLmD7eTACvni0w3jqbaQkpjyJwZpUy/1X8mFDx/Okh57dt
-	 NJJocqBcgWuYSaQ9y12BqXT7Vc14nG9bzg0IP14DnYiHGNNr3GqFTZ6FIEOPGdQcKxMqH
-	 ClAAT+aKuxNMsUd5kqyanvdRtPz0XoNWOBaXGMdUrlQYx35UIfuAOJ6EuV9hr0s4VFQ==
+	t=1796554627;
+	b=H9LISZy/Gu+lT4fbGDNlc32oMrFO628l9eajTK9jIFuzTJc0T6V//EO/IqrDq6kku8mY
+	 O+sRBl/C22a9QsEeC/+aya6RKZQTWp6Bno7rfLRsavspgK8pyb4JL8zIpi/Tc7ZS9KLRU
+	 pJ7LPC8Bx0hpo/Nn+HMBgmnoHL8Kaqpif/MHJLw8vfhn6iQLL7oxbdJDDVE/3uVPCzOwk
+	 Gl3ixDtS5wjL7LK909s9TJ14ZhSY+KB0UoGq7myYGiEOoBEybbEpbnNVx3jl3gskGeImx
+	 F/vFE+0J88mn5znPTxGRMOrIsYttF/+IGJAZd6XTHD25iDswsFfykHprMICktYZg+6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796554551;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=JBH2NFM4X+ZxRgPmJZDc/7lTNIaX6A4Kh4iA6q3tkXw=;
-	b=AUElnCQPDpVYVv4Ph+uv0R3xRzytoLX2Jx+01pJdPRoTKDrm2XRzZ7REZFgw7FMU6Gki
-	 NTYYh7DutbQwRBh8dlu1fJnY7tcdTBj6OHXKyW1xwmmPNFAvGaAcZ0ye6NL2Pe9+LfCMj
-	 JYoya7zcJNEkie7t+n0YODi+1TkPT5CgAJcl/ymQFz8TQRlLEW7tZE/heTEk5EaAqY728
-	 CTYZVQXByn/JNctumkz7o9gk45ww6byHjzh2w6MkLMf677t0MRKrfxD96UYpCb4RfqWNO
-	 MVfGzhVY2a/SUwzaXiuaiXYi9yruD6UAdNfeZ4XpPRReDI7yrFZDw2rLb9kfaIMkdkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796554627;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	b=o/1I5TWBoP/Mb2IE9yWPqgaYCHdpNwIUGUZHsQFhCn3K9p0YIlw+QoxfTFdmwSCc63Xl
+	 xABT6HU4DrIFwWFoPrzDn8lxlsOjy5XWtBTlIO9WMjAkT+lhMOt60tUFffq+n9HpIvdUi
+	 z0hfSxbOuc817wgxfXYA80/v20mHe0mEtKh1PpuB1rbMunhREInZLKZIhhPBIlR5HFnf9
+	 LcK7dAglctImkPQGYmzSRF2iV3mRsgp/SZa2z1psh73uSfmLBasTDyOVpDiZXJ6fRSYs9
+	 wKUFeuILu/k6K1WxPdpl1Ke3Dm8D3thwEo3sIL5NsPwR2ycebmwca5JWvWAm36oQL8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=FuQ52u2M;
-	arc=none smtp.remote-ip=188.68.63.170
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.170])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0Cd8RwF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4582606A321
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 10:55:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4582606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F98606A31F;
+	Sun,  6 Dec 2026 10:57:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=FuQ52u2M
-Received: from mors-relay8203.netcup.net (localhost [127.0.0.1])
-	by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jj2Fn4LkMz8qs0;
-	Sun,  6 Dec 2026 10:55:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796554541;
-	bh=ilucCQSgDSV4H3mTOJnVzguTKnuScxCQfZENrFIdfAs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=FuQ52u2MXLjxyTKcGmDA0+L2sDLDIp4kDe2CmAjm9B56SSybjjMwbgQOu/UqH19cq
-	 2a60GbeORYwjIEIP8CKyoHviEehNeQoHWuKaw7QFYb9mjgqNfDXHx5MQRMXmoterby
-	 KiAcm9MZvz5B/2vfXZJkQO/lhGFozAh9J7YWbwUlim6tygObFdc2DMDk8VOk+y7DAo
-	 ES684N76F0yb4SUkJqoWnTXu0O7h+GV84dtlAVR73iat9JEFJMz557GW8Tse8Sqs2R
-	 H3PRDiu8yx7aThG6UH0Q+9+dB3FuXEvd4L+W9WPHlm1/am1ZIRn3YC3ehcgnidTPDt
-	 PNDo2GazxdopA==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jj2Fn3fjlz8qmS;
-	Sun,  6 Dec 2026 10:55:41 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.899
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jj2Fl26YHz8v1w;
-	Sun,  6 Dec 2026 11:55:39 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 5FE155F8B3;
-	Sun,  6 Dec 2026 11:55:34 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <589ace3e-5c10-400c-8273-159bf92d8b56@leemhuis.info>
-Date: Sun, 6 Dec 2026 11:55:32 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0Cd8RwF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0C711F0092B;
+	Sun,  6 Dec 2026 10:57:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796554627;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=G0Cd8RwF4oPWCwfNjI31+uuwSyT3+ypCQ85iJDmfz/UvomEAwXNCUGEdH0QsSwdaF
+	 e/cKwHczawhQC3hFPhtNMv21Y9ID+IsUCUE/OH/HbF4L8pu2IMuwEn+fCoNHcN0Shi
+	 4st/O9Cd+ZPLj269egsSrvJEveGvRW+BVjrVrDiXwnXfGvEdNlENVP4bzHInP8Lo+C
+	 sNpDlsmygza7ebiWdiw7FSE0zlauRGX7Ysaz9mj111foJMON9s93y72ae4L8crZCf4
+	 dO8SwjuYA3phQKOn6uxVF/h1d+jkbz2pPe/m5MJ2KsurR2TAlvYOGwg5X80XX6+BIG
+	 jlZNtAcZ0rfqg==
+From: netdev-bot+sinfo@kernel.org
+To: Bin Luo <luob87709@gmail.com>
+Cc: David Heidelberg <david@ixit.cz>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>, oe-linux-nfc@lists.linux.dev,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net v3 0/3] nfc: fix LLCP, nfcsim, and digital teardown
+ ordering races
+Date: Sun, 06 Dec 2026 10:57:06 +0000
+Message-ID: <179655462622.3307.9541314615601036808@kernel.org>
+In-Reply-To: <20261206105215.479-1-luob87709@gmail.com>
+References: <20261206105215.479-1-luob87709@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,116 +65,22 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] Suspected amdgpu graphics regression on Ryzen 9
- 7950X since 6.18.58
-To: Jeroen Beerstra <jeroen@beerstra.org>, amd-gfx@lists.freedesktop.org
-Cc: stable@vger.kernel.org, regressions@lists.linux.dev
-References: <729A37E1-250D-469B-B89D-E24DFA4CABE6@beerstra.org>
- <33652FC5-C83F-44F1-9339-E8DFCC417953@beerstra.org>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <33652FC5-C83F-44F1-9339-E8DFCC417953@beerstra.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: <179655453465.1628396.4255455077903958718@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 5FE155F8B3
-X-NC-CID: Wsq1vagsDzHgPhAcAMqKVRnFMlW/ZZLREKEFL3gzd8CJ7ctaykc=
 
-On 12/5/26 23:30, Jeroen Beerstra wrote:
-> It turned out 6.18.57 is also good.
-> 
-> I did a git bisect, good was defined as:
->     • 
-> Able to boot into run level 5 with gem
->     • Able to start a GNOME 40 session
->     • Able to reboot the system cleanly form GNOME
->     • Able to start and run a Windows 11 kvm/qemu guest with the NVIDIA card in passthrough mode via vfio
->     • Able to cleanly power off the Windows 11 cvm/qemu guest from within Windows
->     • Able to start the Windows 11 guest again after that
-> Bad as anything else.
-> 
-> According to git bisect the first offending commit is:
+Hi!
 
-hmmm, a xfs commits is a bit odd, but definitely possible. Just to be
-sure: could you first verify if latest 6.18.y is still affected and if
-reverting that commits there fixes the problem (you might need to revert
-later xfs changes that touch the area to do that, if there are any).
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Ciao, Thorsten
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-> commit 4b963fddf470fc55838349bdca5e86e816e68df0 (HEAD)
-> Author: Long Li <leo.lilong@huawei.com>
-> Date:   Tue Mar 17 09:51:54 2026 +0800
-> 
->     xfs: factor out xfs_attr3_leaf_init
->         [ Upstream commit e65bb55d7f8c2041c8fdb73cd29b0b4cad4ed847 ]
->         Factor out wrapper xfs_attr3_leaf_init function, which exported for
->     external use.
->         Reviewed-by: Darrick J. Wong <djwong@kernel.org>
->     Signed-off-by: Long Li <leo.lilong@huawei.com>
->     Signed-off-by: Carlos Maiolino <cem@kernel.org>
->     Stable-dep-of: b854e1c4eff3 ("xfs: close crash window in attr dabtree inactivation")
->     Signed-off-by: Sasha Levin <sashal@kernel.org>
-> 
->  fs/xfs/libxfs/xfs_attr_leaf.c | 22 ++++++++++++++++++++++
->  fs/xfs/libxfs/xfs_attr_leaf.h |  3 +++
->  2 files changed, 25 insertions(+)
-> 
-> Logs are attached. Furthermore I verified that this particular problem does not seem to exist on 7.4-rc5 which was current at the time I ran these tests.
-> 
-> If more information is required I am willing to provide that. I realize this problem is probably very specific and not very common but it has been bugging me for some time now and these days it is just a matter of time before some critical CVE appears that would leave me vurnable and unable to update now.
-> 
-> 
-> 
-> 
-> Regards,
-> 
-> Jeroen Beerstra
-> 
->> Op 17 nov 2026, om 13:46 heeft Jeroen Beerstra <jeroen@beerstra.org> het volgende geschreven:
->>
->> I am experiencing graphics problems on AlmaLinux 9 using the
->> integrated graphics of an AMD Ryzen 9 7950X.
->>
->> Last known good: Linux 6.18.56
->> First known bad: Linux 6.18.58
->> Still affected: Linux 6.18.63
->>
->> The symptoms vary between affected versions:
->>
->> I first noticed a hard lockup when I powered off my Windows 11 kvm session where graphics are rendered to a dedicated Nvidia RTX 5080.
->> So the first suspect was either the Nvidia hardware or kvm/qemu. Later the problem got worse and I was unable to boot into run level 5 where my onboard AMD graphics for my Ryzen 9 7950X gets activated. At some point it appeared my system even needed a cold boot to get in a usable state as there were hardware errors unrelated to the graphics at booted that prevented the boot to continue that disappeared after a complete power off. I think this was with 6.18.59 and 6.18.60 but not completely sure. Currently with 6.18.63 the problem is: hard lockup when I power off my Windows 11 kvm/qemu session with the RTX 5080 in passthrough mode and hard lockup when I end my Gnome session in Linux that uses the onboard AMD graphics, so my primary suspect is the amd driver. Because of the hard lockups nothing gets logged, but I’m sure there are ways around that.
->>
->> Steps to reproduce:
->>
->>    • Boot into run level 5 on AMD graphics
->>    • Reboot
->>    • Lockup
->>
->> I currently use 6.18.56, which does not exhibit the problem.
->>
->> These kernels are built using rpmbuild from unmodified upstream
->> sources, without additional source patches. The RPM spec is based
->> on ELRepo's spec, with local changes for Secure Boot signing.
->> Secure Boot is enabled.
->>
->> I haven’t changed the kernel config or firmware in between.
->> My setup is:
->>    • AlmaLinux 9
->>    • A custom build 6.18 kernel with secure boot but without patches or other modifications
->>    • I have kernel modules via dkms for: zfs, nvidia and anbox. However the nvidia modules are currently completely disabled at boot.
->>    • System has 128GB RAM, a Ryzen 9 7950X and Nvidia RTX 5080. On the Linux side I run the standard Gnome that comes with AlmaLinux 9: 40 on the onboard graphics for the 7950X and at the same time Windows 11 via kvm/qemu on the RTX 5080.
->>
->> Willing to provide further details if required or perform further debugging.
->>
->>
->> #regzbot introduced: v6.18.56..v6.18.58
->>
->> PS second attempt, didn’t ment to send a HTML message :( 
->>
->> Kind regards,
->> Jeroen Beerstra
-> 
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
