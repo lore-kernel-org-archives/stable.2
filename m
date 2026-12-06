@@ -1,90 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796541052;
-	b=YqsIeU3kNnGork7cbQJejFeorKsBocsZ8cw37GxjSkipY2nzk42XzS97+5BIgXcSQAOW
-	 pXqB6UE4ct2/vre2IBvftQly7PvaakfQuA94/oqeEiVcC6tGuzrzX2OnULDIyDJ91zlkI
-	 tu5Lp2tz97rs9cEuMOM76QC8vubjLR9cUK9LqYQM04iC0yVI1IVRTmRzxqOMsA2Dx6C9N
-	 uUXTmI4u6w+1Inw5L+r5RDu5D2WrKifnOfcZiqvwDEu9VgRIan6AglNw9lOJBV4kIyiNF
-	 Limj0yO7S8EdDOBDkf0X59skQRQepNXBflP/vLJYQIBONrcaJx9P+ld/eJXGK+lkMZQ==
+	t=1796541311;
+	b=f7T5Bo19YI5I/d8ns8+qJaRxyTUB4DE/rr4eqZufl9t9OswgUj48I9Q2iZWWYW5hqIBA
+	 HfXU+sKIcktW23XN/w6wWpcksqYDmhJDX+4rLlqpE6htoUlPKYUNpYHoK36k0aFN8t8Yo
+	 ooP4BFNtGWlsFwpt0Cn7uafUlrK10/AVjYZ2DbXfS6vyM0jkC/+HV58bFfPJhTOzLM+mF
+	 xU3a8FqyhFKg2nyQaLtiq+YTNDDM0elrPZIqqsyEQhPAvGRxDA/JIwNznaiusv9GbSz5r
+	 Wn2V7XkdFYRsM21nuu5T9Yp/Iw5MYHgqrpsZalc3NpDAJTax/+19ssz2/+QI/mX9sFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796541052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796541311;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=rWT71xjvGxewsWLAKfPuEN+E2TaI6tkjfVbWEtnGXwQ=;
-	b=OsgR5op2IZxRHm/IpHYsq2fQXjjr48LSWNM64ErcSjuiKI9GZpGhE9XbAf7k8mf60oxY
-	 eGIMUuYDrtab+wiVMDhlHfxE+uX7CBF6zp/7UH964ABG4cFQQLzCJtsVU72Y0u2EiR4AZ
-	 lidrMISIDZ1C7yoehPEHgiHoMONTXSQ7sCcsbAx2xHK2OE/Wy5TiAE3+k89XiEXIhX3Tu
-	 SQX5q7mWvQYav30LnUJoi68uHtzgYs815EvxRN4JFLIKFPfCUd3g2pRpzmhIgrpK1eHbo
-	 afztkI4+681GyYoVNgM/5VWeTYgLvyTYSODH/uUFj5ZWoq6XubytUzHMHKFc8u/U/JQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=krkPukOkgNaN4F60op3UfTa4DX7y0CgkTDlTQgV4Oyo=;
+	b=u8RBaKbhVdkMLsKEC1fCN+40xajZYGEXcC1iIwG6QokOAOz4QTNgDCVJTK1hDNj4A149
+	 yC/ptoCwicyZUHOjuCWqnhH+tuZVEY89jlit1TMGMqJX8jHdu0drhGzfK3eT3qyfqHezn
+	 Unwavicb5zNLJTNSBicpPXQjR61/oD/IjO8vSOjS33kwBd/fK3AKlg52tcBdympLhWm/3
+	 tEIK2kEzLyddpqsHM7TTxyz3oKXmbCrMWH+8y7VtjVE+zEtR5ifmde5aMHhfckBYh5ldj
+	 nDxpw7elmoD7oIrvGJFWSST7ajeOgPMnxi5kpj9iUhZ3KekRbj6H9XKePKq7lviBUUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VuNSkb1O;
-	arc=none smtp.remote-ip=209.85.161.49
-Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xFf7lVYu;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D09BD606A335
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 07:10:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D09BD606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C0A4606A330
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 07:15:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C0A4606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VuNSkb1O
-Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-70b875f6f13so1937423eaf.0
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 23:10:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xFf7lVYu
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so23278075e9.1
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 23:15:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796541051; x=1797145851; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796541310; x=1797146110; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rWT71xjvGxewsWLAKfPuEN+E2TaI6tkjfVbWEtnGXwQ=;
-        b=VuNSkb1OEbOggeB+3gPMxtprBgTrrJq0Z+ePUr2mntV9SajpX1VaVSG3WeulYdPmbz
-         5bOJSAI6Uo9LLwZwwvmPp7PU2qKYAatlIF9gQw1rfHg8x3Jj3GlvAfGoe5VyvauNhFJL
-         lmCLpVMrPuSKEtt5e+8d8qtSZq3VCFc401yZwgVc9yTZaCjwsQ7h2ZTJJSmMJJu8Wbsa
-         q6tb+oMiMF0B+mcPkQAgsFPQVbLBN0+UdlDtnhVOBoGklaCJUf5sMkQzL8sy1b5o6jJn
-         g11dQI+1q5nbjxN5qyZ7rwWz6kCelWwWyCQa2ni6FjW2u0RabEV0hlArH6XaagYVQgED
-         YZqg==
+        bh=krkPukOkgNaN4F60op3UfTa4DX7y0CgkTDlTQgV4Oyo=;
+        b=xFf7lVYugRj7L8XtG46Tgf+WuEv1SLSIyXwLMvb8rB+eo698/+SfFVf2P4b4z0gZg0
+         sOnIifphad+J35ODYWjT/Rz+UcM2t8lXnT0cHogULyHCMGCvVh1sV2OTHldHldkCaEzA
+         Ad7NQXC7R2GqsUY5Kg/M+svb2YXwD4FiB/mAsl1fH0bhlillZ4QBTYrgkLRsWSMwk/c7
+         FpQvVkFq82/aRgqB7p2GSjsx3wOmM8PYib7T4NjAoc84IOevWCaxIsz6SkdTDBYG48Jj
+         k9wEADaPPfsB805GTVtCS5aOnHgIZdzzhDIRqAd5DERiPojHrH9h+nqxmn0Of15alQ7U
+         Dg4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796541051; x=1797145851;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rWT71xjvGxewsWLAKfPuEN+E2TaI6tkjfVbWEtnGXwQ=;
-        b=DJgZZSkFgk5OFsm8kehjiHIMLLwudV+epNDwciYyhu+DKee1XdnfqOwIjIBweB2+qe
-         WXUMG2MPy2CBh5oYXUzP1WAZRSfL/KBitGxhoiIIebdusED5aZq509FPHUMsUHQ6orcY
-         9u04rlFMCRQeEL5Cy6MyRvatMetonZC/cu9NCF92ibyKnoA8JWfHNU1N1YVT6teUH2Ud
-         oWgybC0eMq+8+aNJvqiMvkKzt7rhWeds0qlKoR0VM6sCtdfbR7y2IBj6K+ziyTAO6//B
-         GGrSn3YXm66eoWYJ0mdmqGIcVmcyKHpo2T0FbmH6BFfHiokQo0MHPJxbK3KfaQ8nXDwu
-         zy7A==
-X-Forwarded-Encrypted: i=1; AL+hErFEaOroyOLSgojuTOGOfLsbcsN54DWDK+arlOIxlBQ6GqzsCwipmnHBtKuHd6xux/1FLRtLJ+I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9VVSHLYG0zOkOy1pmL43aFCc96KZZT9fnCTditqnZwPGMY+zyL
-	UWZW7+OYNMtcIbQ0gU2nNnBHWHBREKWJVhJey8t77BHPgMoOUOK0egzx
-X-Gm-Gg: AZFdTZfG9HjXilHEs2rYhYFkMLKeakzGGlVbUowi0qSgj7uCkhsZaCczHiQZzLyPzcx
-	x7CXnUs1Cs9Shu9x+axloMCj0mcmvLcWgcAQDuPA3XcUgHUGHjL/Nhu+3Herb3wY46QmMHW4ajk
-	3ioCSVV3dVAIYVESxjgnG/LYjfsPnTOtMpoy5B/m+bw6zHbi90fY09yM5eIveQB0+ER4ETgLaG4
-	qb6WnO2Yb9nUui1fqXTZa1Z+q74clro0drI5OQm7EOEMhYRT2B3xzfh51hzCiy3oMT/7vgvOzqJ
-	b/e4EI2NZJh2xXocRZd4bst2RboukkZnS9sozWYmr9Cp2xpUKFLzKcGUVPxJiG5rGsBBSqorKjy
-	e3buD4KDE2NN2vzMknZRFIFemMBYXeydx4DnVngo28729O+dGNBm8D0LTjzolL8MUZdy+t8r4J0
-	kk8CCjKS0hJp/9YNDZFpRt1Yn2AO5TIxMB7ktH78OHO+k+QwgyKqMr7frweQRMwsFVb0vKRu4EG
-	gRGaP/zf9J6DlVVGvq2JjceuzXV3yUrhIlPCHGYUicQ0HDTpYrHrtrK63FFUQl9otNyNeTj0eQz
-	oidyF6WKJT6/qsU2WQwHAiQCjWU+etoz+IBCBmOMRkU11lVDVHgGMOLiQwMNs4XVXi58gkCUoGK
-	2CMVxsaTFuHAfdc2tQAMYC10z3yAGNtObp7beyph66YGQr99QgKHMSTWWYlzTf+gp7H71VMCMRv
-	z3sBWX9qd6CwQwhcLC2a3RbMBom0FJItzp5qHVICjhlJzvCrXnpEkrWss=
-X-Received: by 2002:a05:6820:1518:b0:716:c04a:4771 with SMTP id 006d021491bc7-71bf203da86mr5905492eaf.24.1796541050740;
-        Sat, 05 Dec 2026 23:10:50 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313082sm7217226a34.16.2026.12.05.23.10.49
+        d=1e100.net; s=20260707; t=1796541310; x=1797146110;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=krkPukOkgNaN4F60op3UfTa4DX7y0CgkTDlTQgV4Oyo=;
+        b=2ns5nJ2jvTa1GM8GXRbXYg9IzqMGfNNqhTIF3iFzMKkiX7uDIRt2dOetDwI4t6vW+1
+         zN2/O7HWV4bOgCO10enE3YLkMMbgdrrVytonhlQXkjNRooTXHZZzwt7PQwobLYkKuRBx
+         aD2Y+VK1xJqZEJQ9uZUSTXkuL/zYnqs05h3TukIJDzqDfvj0crFG9SUcnkjyDYC+uCbT
+         T78xvnRWbNt5ex3CpH7zSLuKXzhwo4DT6RG3GTOUb3jqXkAZJbFd4XXZpbT6HTdgFhDN
+         jyuQzRBWPFOc7eojxMZfltgFY9+mxXD45ZHfoNeRAnAeIOjbDqh0XCqfOYeAMAohR5Cx
+         JGjQ==
+X-Forwarded-Encrypted: i=1; AL+hErHWXWNkO2mr2JSX6/e/rhCV0dGDpDo+3rU/P6PSshSEMJ5hHT4nusyIOO7pgirT2gqLYdrzgGU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+xrgm87CXOJ2lWab5+iYFwT5eaiUUAM9U/RSorDpZIwshdIhgg
+	y8HNr2mp+7b6ZNVzcxVfZ+6IrtmbkEiXkPfSvzFXiOn4TKGviwdYpy9/
+X-Gm-Gg: AZFdTZea3mNEs5d7MJBBTs4MFA03fzaIT9UnslfvFNeha5E7S1dkKiheOCgsPjn807B
+	SKe4f0h6O6xv38EO/z/j99yLcOhviFn+frOTwDnqXUPOi7eyJ3+6FhlLbZ7dvtY9JIuVYUFjYsj
+	pn7h5GpLnuGvwz+55Z//cobzQsWbb3iEwUSgmIJSgbQkB7+PNO0vJfdL4/vmPaKAPKuscvCVukF
+	oogvac+GkW4Me+TmowFcDLXZCaaTv2OhJtuTtEdo5QuuZ6JQdsX7D6oXZ2qqTMvTIF8o7orTW4P
+	PD7IFKLVmSlRgqtvlXwPtCv3VW1+JiZDPRIVJINH71vyz8JHU+N1fZk6ZLfys3nC0TrJxEbEIbm
+	WM+ReS6cgTGxzRapUJuWG1qu0sA/653ZvBj5a1upSBWgQfLF9/ELbcvWoAnD853MYfldnAPOE0G
+	oBfYJTiAolYbcBLBKxUzaFBVNHNEnt1fUdEeoLopCnUcYGmS4mTALkWKoW2u1mQ5s02fFbn38AH
+	sCERMYTNdAauVU9+8oazRayk4TZ7YqMVEdeG7F8nWu6A5mqXVrfj2TGFQ7rENZ8QLYqDgM5qH0k
+	K0tcqOgDiOxv6+7DchsKPelKCz+YaClGDxXYGhCDhcGsJsWszxsYR5Z3nxVoGxh80NLZ42WSPD1
+	f5uAGfIIIPTE44bYywUGi/l5L8NMDdEM7WUc0rdPtENH7QpdEjTJph1HEj0CZ3TWsWdw0lAMI58
+	btVRES8ZLOc5C9
+X-Received: by 2002:a05:600c:a4d:b0:4af:c210:5b3f with SMTP id 5b1f17b1804b1-4bbeb8c92b2mr133792125e9.24.1796541309925;
+        Sat, 05 Dec 2026 23:15:09 -0800 (PST)
+Received: from localhost.localdomain ([31.223.101.75])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17d428asm109475935e9.4.2026.12.05.23.15.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 23:10:50 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sun, 06 Dec 2026 00:10:38 -0700
-Subject: [PATCH v2 5/5] mtd: docg3: report the maximum bitflip count across
- read pages
+        Sat, 05 Dec 2026 23:15:09 -0800 (PST)
+From: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
+To: Koichiro Den <den@valinux.co.jp>
+Cc: Jon Mason <jdmason@kudzu.us>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Allen Hubbe <allenbh@gmail.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Logan Gunthorpe <logang@deltatee.com>,
+	fuyuanli <fuyuanli0722@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Nicholas Bellinger <nab@linux-iscsi.org>,
+	Joey Zhang <joey.zhang@microchip.com>,
+	ntb@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
+Subject: Re: [PATCH v4 00/15] NTB: ntb_transport: Miscellaneous fixes
+Date: Sun,  6 Dec 2026 10:15:01 +0300
+Message-Id: <20261206071501.10871-1-kaynak.oguzhan0@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261127020533.2481725-1-den@valinux.co.jp>
+References: <20261127020533.2481725-1-den@valinux.co.jp>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,86 +110,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-submit-docg3-oob-fixes-v1-v2-5-3b0c523d750c@gmail.com>
-References: <20261206-submit-docg3-oob-fixes-v1-v2-0-3b0c523d750c@gmail.com>
-In-Reply-To: <20261206-submit-docg3-oob-fixes-v1-v2-0-3b0c523d750c@gmail.com>
-To: Robert Jarzmik <robert.jarzmik@free.fr>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Ivan Djelic <ivan.djelic@parrot.com>, 
- David Woodhouse <David.Woodhouse@intel.com>, 
- Mike Dunn <mikedunn@newsguy.com>, 
- Brian Norris <computersforpeace@gmail.com>, 
- Artem Bityutskiy <artem.bityutskiy@linux.intel.com>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-A clean last page can hide earlier bitflips in a multi-page read.
-doc_read_oob() tracks the maximum number of bitflips in any page, but
-sets its return value to zero each time it starts checking another page.
-An MTD caller can therefore miss the indication that the read crossed
-the device's bitflip threshold.
+On Fri, Nov 27, 2026 at 11:05:18AM +0900, Koichiro Den wrote:
+> This series attempts to fix miscellaneous issues in ntb_transport.
 
-Return the maximum after the last successful page. Also record it in
-the request statistics so a later failing page does not erase it.
+Tested on x86_64/KVM: two guests joined by an emulated NTB device
+(qemu-ntb [1]), ntb_netdev over ntb_transport, use_dma=0 and 1,
+ntb-next 0aa2e6bc39f1 with KASAN and lockdep.
 
-Fixes: edbc4540e02c ("mtd: driver _read() returns max_bitflips; mtd_read() returns -EUCLEAN")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/mtd/devices/docg3.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Without the series I hit (matched to the patches by their changelogs;
+the leak and the transport-context use-after-free under patch 15 also
+checked with patches 1-14 only):
+- patch 1: debugfs "already exists" on rebind
+- patch 4: the link_work/link_cleanup deadlock (lockdep + hung task)
+- patch 10: KASAN in ntb_transport_rxc_db() during unbind
+- patch 13, step 3-(B): KASAN in ntb_qp_link_down_reset()
+- patch 15: KASAN in ntb_transport_tx_free_entry() (via the DMA
+  completion callback), an RX skb leak (below), and a use-after-free
+  of the transport context in ntb_transport_link_cleanup_work()
+  during rmmod
 
-diff --git a/drivers/mtd/devices/docg3.c b/drivers/mtd/devices/docg3.c
-index aa43f4b9862b..4b2d635616ec 100644
---- a/drivers/mtd/devices/docg3.c
-+++ b/drivers/mtd/devices/docg3.c
-@@ -861,13 +861,13 @@ static bool doc_oob_mode_valid(unsigned int mode)
- /**
-  * doc_read_oob - Read out of band bytes from flash
-  * @mtd: the device
-- * @from: the offset from first block and first page, in bytes, aligned on page
-- *        size
-+ * @from: byte offset in the device
-  * @ops: the mtd oob structure
-  *
-  * Reads flash memory OOB area of pages.
-  *
-- * Returns 0 if read successful, of -EIO, -EINVAL if an error occurred
-+ * Return: The maximum number of bitflips in any page read, or a negative
-+ * error code.
-  */
- static int doc_read_oob(struct mtd_info *mtd, loff_t from,
- 			struct mtd_oob_ops *ops)
-@@ -960,7 +960,6 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
- 			if (ret > 0) {
- 				mtd->ecc_stats.corrected += ret;
- 				max_bitflips = max(max_bitflips, ret);
--				ret = max_bitflips;
- 			}
- 		}
- 
-@@ -989,6 +988,8 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
- 		from += DOC_LAYOUT_PAGE_SIZE;
- 		skip = 0;
- 	}
-+	if (ret >= 0)
-+		ret = max_bitflips;
- 
- out:
- 	if (ops->stats) {
-@@ -996,6 +997,7 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
- 			mtd->ecc_stats.failed - old_stats.failed;
- 		ops->stats->corrected_bitflips +=
- 			mtd->ecc_stats.corrected - old_stats.corrected;
-+		ops->stats->max_bitflips = max_bitflips;
- 	}
- 	mutex_unlock(&docg3->cascade->lock);
- 	return ret;
+The leak: unbinding ntb_transport while ntb_netdev is bound logs
+"Freeing item from non-empty rx_pend_q" 100 times per unbind.
+ntb_transport_free() frees the queues before ntb_bus_remove() removes
+ntb_netdev, and ntb_transport_free_queue() frees the entries but not
+the skbs ntb_netdev posted, so ntb_netdev cannot take them back with
+ntb_transport_rx_remove(). SUnreclaim on that side went from 39 MB
+before the first unbind to 589 MB after 41, about 13 MB per unbind.
+With patches 1-14 it still grows (39 MB to 309 MB after 19 unbinds);
+with patch 15 it does not. This is not in the patch 15 changelog;
+maybe worth a line.
 
--- 
-2.53.0
+With the series:
+- patch 1 test and step 3-(B): pass, 11 of 11 runs for 3-(B)
+- unbind under load: 100 rounds with use_dma=0 (SUnreclaim stays
+  between 61 and 72 MB), 667 with use_dma=1 (in 10 runs; 3 of them
+  stopped early on the link-up race below, 2 on a stall of the test
+  script that has since been fixed)
+- load/unload churn: 150 rounds with use_dma=0, 100 with use_dma=1
+- no KASAN, lockdep or hung task report in any of these runs
 
+While testing I also hit an older race, not caused by this series: the
+link sometimes does not come up after both sides load ntb_transport,
+when the link cleanup queued at probe time runs after the peer's
+link-up. I am handling it separately, details and an RFC in [3].
+
+Tests and the failure reports: [2]
+
+[1] https://github.com/oguzhankynk/qemu-ntb
+[2] https://github.com/oguzhankynk/qemu-ntb/blob/ntb-transport-teardown/docs/transport-teardown.md
+[3] https://lore.kernel.org/r/20261206070959.8519-1-kaynak.oguzhan0@gmail.com/
+
+Tested-by: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
