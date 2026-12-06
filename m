@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796534396;
-	b=oH+t+FQMnBboyI2FVZ/h1e7SkHg8y9gVn0i4zJmIw7lFX5cxzM0KaM2mrgci/65l9FDQ
-	 Ahn2zJb9W5xfLyZZoizLGhWlkZNVU7IMIZdsi2qLL+JgKtCQlsPedjsl7IPmZABOJ0p5u
-	 b9E26Y8FdT3ZlUa0YK0p7lNzwALBwn1yclaz5HdIZI92XoS+5d5w5LuFlOKdsy0Rs7XzZ
-	 7nmAjJViHsRzgjWxwA9d1GlJtszsMo5lH20Rmswc1hEAbZyA5Jz95HLhVipXLeyXPLrjQ
-	 iMSw7HdPvWgE1BV03gHoPcm4A5MeOpS5DNTkEwUFjtTB3wxgX3g0VjY19VGSB12N8uA==
+	t=1796534428;
+	b=TBd30tKmYQrEA1tQYfy0MNq6DiNyploBUoA/slizvpWCXr7uMpJifgM6z5eYMm29om/1
+	 b3ojI9xZ9k31i7YHfUnRNz2GVPRL5qdXP2NRsQoWN2dvghJYE1v20HscrJAeKtfURA3md
+	 MRmrhEDHJc+ljKu21Tj9fqaxFRchSoXB+9NU60ccQp/0R7klN8GE2hdSatITA8zUpbJnj
+	 Y2QsiettWxqRPTXCm7R7n/eXFCdk/Nt8J/FNlflX6bX3Ia+nUnatJ4vgnfV6Fbxgp63Rv
+	 7rPZ3yMwajnipJsWmTpltLUDdMXzJH1A1QtIQ420WQFt8jyXVaXOEixmgnzcUD8Y5tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796534396;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=z2n8bisgUHpbE07sJiM4cSEvDstxhCkwM0pC0+2/IzY=;
-	b=g9PEVD0pM4KHKk2vDhjjxAegUMg+S33n8BVIiEmb+ok11+LU4nyjegNNv1vpImrQ1dGk
-	 MJuBDL1ZVaiMsXA228GWU5qr+Uy4PuN22980N32J88kZiQg8+0VbZDBrtZ1L3q5qHqdNA
-	 Lw25MOprsDTYFy9kLeAtpXleWdInhriCH4/5GYqVhTU/TLQOhDoNXtsls8brLCCi69Wmx
-	 7HRBIEsVJ5CADRzhfrJZiqSmAp4dKegcEGweCNmn5ojYautY3vqnVc8ELa4Yzfk6Hzopz
-	 x7F+Zlbne8UULEKGUfjyLs9xwMX4Bgg4RDgyeRbf0D+E+cTKfLt7h8FwEQ0tEL/me+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796534428;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=z61KKZIpKM82vY3Ln7U2F0/R7llA/Ws6vu3CMBZgivM=;
+	b=TaX6lYqxp3uCVhpN6KH6ZNVhDt1dMMEP/DmPUpb6H78phn8I4r3Ac5xm/dUBPgbet7K/
+	 DXCmHTMhVw+3f5XF8lnWe48ZzRBhGwT/c7pzsrb0Iy9gmFy+kVFlQ2m5nrayNrLqsIo5Y
+	 mHyMyaU7rz28ytXBKpbKm7mdA6uJckqz+rnFVAF1eYg7PDsQrThCKvVpVkwDlaeDxIweI
+	 /DHRks6SzYS2WuukgSOW5ksfFv5zXB03okd8LPn40mY9uUBiaFyzaVO80X4V30Wz+fDoF
+	 Y5PgqA26kO4cr7WiNSkXlpWZdtRuSJWGBWPqpTenwf/spZxiCBBTYCGii53Qx6wl6pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nJMlnknw;
-	arc=none smtp.remote-ip=91.218.175.38
-Received: from mta0.migadu.com (out-38.mta0.migadu.com [91.218.175.38])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8kBhnV9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D21AA606A31F
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 05:19:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D21AA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A307606A31F;
+	Sun,  6 Dec 2026 05:20:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nJMlnknw
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=1NAwP1qrqlPkx8jMlAvAm3yuu86n2mYtE69rDssvJ0o=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796534391; v=1; x=1797139191;
- b=nJMlnknwg6acYa4R1hOBwby2ydS4z3d2wtALyY0nm3exarBkxRiM5x5fmAqwhgBt4rcO4fQn
- 0yVo2zOR5tOt69lN+kPYb9RPnPZUnD5s6F1MhiPmkK2Gaoe/N1Rs7iCAh2DMRkfDdw+5Ym1loaF
- bFfdzdBnnA5Kml2NUnlKS/XY=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 79b1d70ccccfb465;
-	Sun, 06 Dec 2026 05:19:51 +0000
-X-Mizu-Trace-ID: 79b1d70ccccfb465
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8kBhnV9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D41D1F0092B;
+	Sun,  6 Dec 2026 05:20:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796534427;
+	bh=z61KKZIpKM82vY3Ln7U2F0/R7llA/Ws6vu3CMBZgivM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=d8kBhnV9z14hsg4fA69uH54l65f7uHQg0REPs2SSwLiO/L2myKT1mu8tDPEKHcUOQ
+	 lWryltqPZnDN8ylPlSyygJhCdd8SvYuM6/w75kdHT1nnLvqEgnhwNj2Qxck/aY9Osc
+	 bv/W267/XvoYVQ/wV7tk+4JIAcG85Oq/qKzrrzi5zPCddaB4drqZ7Bet1gQJ65tLRd
+	 lnOKW2W4MJwIR4u2SqIGSeXUJXlop5+1nom+H0fi9YCvu9cfqG0M4z/sp/aAdcYqFS
+	 3Cb1RVpD4EvIbFfvVu6+WbgTPEB+3UOfGV9nZHlMohqsSGzDd0hb3OCQZbr5cH9tYh
+	 E+owvz2eY0saQ==
+Date: Sat, 5 Dec 2026 21:20:26 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Jiaming Zhang <r772577952@gmail.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	"Chang S. Bae" <chang.seok.bae@intel.com>,
+	Andrei Vagin <avagin@google.com>, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] x86/fpu: Disable shadow stack when xstate support is
+ missing
+Message-ID: <20261206052026.GA2051@sol>
+References: <20261206045505.4051381-1-r772577952@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,123 +62,58 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v3] mm/memory-failure: fix races when handling free
- HugeTLB folios
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261205191252.7d9d0b3b2d15b00cef8aefe0@linux-foundation.org>
-Date: Sun, 6 Dec 2026 13:19:35 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Muchun Song <songmuchun@bytedance.com>,
- Oscar Salvador <osalvador@suse.de>,
- Miaohe Lin <linmiaohe@huawei.com>,
- Mike Rapoport <rppt@kernel.org>,
- David Hildenbrand <david@kernel.org>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- Joao Martins <joao.m.martins@oracle.com>,
- linux-mm@kvack.org,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <689A1C20-5A59-43B2-97AD-3A66226A30F6@linux.dev>
-References: <20261205121205.83068-1-songmuchun@bytedance.com>
- <20261205173355.b23201f43437ce8a182a7d27@linux-foundation.org>
- <E5A4AC14-C85D-4FF6-8C1B-878AF16F5E16@linux.dev>
- <20261205191252.7d9d0b3b2d15b00cef8aefe0@linux-foundation.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206045505.4051381-1-r772577952@gmail.com>
 
+On Sun, Dec 06, 2026 at 12:55:05PM +0800, Jiaming Zhang wrote:
+> On x86-64, user shadow stacks keep their settings and stack pointer in
+> supervisor registers saved across context switches via XSAVES under the
+> XFEATURE_CET_USER xstate component.  Callers reading that state, such as
+> ssp_get() on core dump or ptrace(), expect XFEATURE_CET_USER to be
+> enabled whenever a task has shadow stacks on, and call get_xsave_addr():
+> 
+> 	if (WARN_ON_ONCE(!xfeature_enabled(xfeature_nr)))
+> 		return NULL;
+> 
+> During boot, however, identify_boot_cpu() runs before
+> fpu__init_system().  Since commit 0dc2a76092d9 ("x86/cpufeatures: Enable
+> CET CR4 bit for shadow stack"), setup_cet() sets X86_FEATURE_USER_SHSTK
+> from X86_FEATURE_SHSTK before fpu__init_system_xstate() reads the CPU's
+> XSAVE state mask from CPUID leaf 0xD.
+> 
+> When fpu__init_system_xstate() checks that mask, it disables AVX and
+> AVX-512 if their xstate bits are missing, but leaves X86_FEATURE_SHSTK
+> set when XSAVES or XFEATURE_MASK_CET_USER is absent.  Also, cpuid_deps[]
+> lacks a dependency from X86_FEATURE_USER_SHSTK to X86_FEATURE_SHSTK, so
+> clearing SHSTK or XSAVE later leaves X86_FEATURE_USER_SHSTK enabled.
+> 
+> On a CPU or VM guest advertising SHSTK without XFEATURE_MASK_CET_USER
+> or XSAVES, any unprivileged 64-bit task can turn on shadow stacks via
+> arch_prctl().  Context switches then neither save nor restore the
+> shadow-stack MSRs, leaking them to other tasks, while core dumps, thread
+> clones, or ptrace() hit the warning in get_xsave_addr().
+> 
+> Record X86_FEATURE_USER_SHSTK as depending on X86_FEATURE_SHSTK in
+> cpuid_deps[], and clear X86_FEATURE_SHSTK in fpu__init_system_xstate()
+> when XSAVES or XFEATURE_MASK_CET_USER is missing, matching the AVX and
+> AVX-512 checks.  Placing this check before the xsave_cpuid_features[]
+> loop also masks out XFEATURE_CET_KERNEL if present.
+> 
+> Fixes: 0dc2a76092d9 ("x86/cpufeatures: Enable CET CR4 bit for shadow stack")
+> Closes: https://lore.kernel.org/lkml/CANypQFbh+s+dORvfGnJ=Wp-2VDQPCJ7_wFWiVkVacdJA_U=6Ww@mail.gmail.com/
+> Cc: stable@vger.kernel.org
+> Assisted-by: Antigravity:Gemini
+> Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
 
+I already had an almost identical diff in a stack of patches that I
+hadn't had a chance to send out yet.  I've gone ahead and done so:
+https://lore.kernel.org/all/20261206051225.298193-1-ebiggers@kernel.org/
+I updated the commit message of the first one to include your
+Reported-by and the scenario you mentioned, though I had written the
+diff earlier before seeing your report since it was needed anyway.
 
-> On Dec 6, 2026, at 11:12, Andrew Morton <akpm@linux-foundation.org> =
-wrote:
->=20
-> On Sun, 6 Dec 2026 10:26:05 +0800 Muchun Song <muchun.song@linux.dev> =
-wrote:
->=20
->>=20
->>=20
->> LGTM. But some nits bellow.
->>=20
->> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
->=20
-> Thanks.
->=20
->>=20
->> I think these comments were generated by AI, so they're not very =
-concise. I feel
->> we should rewrite them.
->>=20
->> This information is suitable for commit message, but it seems a bit =
-too clunky
->> to put directly in the code.
->=20
-> ok.
->=20
->>> + * Context: The caller holds mf_mutex, and either a reference on =
-@folio or
->>> + * hugetlb_lock.
->>=20
->> We usually use lock-assert. We only use comments when the code can't =
-express it.
->=20
-> yup.
->=20
-> From: Andrew Morton <akpm@linux-foundation.org>
-> Subject: mm/memory-failure: don't leave a filtered HugeTLB page =
-poisoned
-> Date: Sat, 05 Dec 2026 14:50:00 -0800
->=20
-> When hwpoison_filter() rejects an error in a HugeTLB page,
-> memory_failure() returns -EOPNOTSUPP but leaves the page marked as
-> poisoned.
->=20
-> The filter rejects a page when a tester has used the hwpoison-inject
-> module's corrupt-filter-* debugfs files to limit a memory failure test =
-to
-> one filesystem, one memcg or pages with certain flags, and the page is =
-not
-> one of those.  Nothing else registers a filter, so only such tests are
-> affected.  Found by reading the code.
->=20
-> Depending on where the error was, the folio stays poisoned, or a tail =
-page
-> still has PG_hwpoison set when the folio is later freed to the page
-> allocator.  free_pages_prepare() only refuses a PG_hwpoison page at =
-order
-> 0, so that page goes onto the free lists.  When it is later allocated, =
-a
-> kernel with page checking enabled (CONFIG_DEBUG_VM, init_on_alloc,
-> init_on_free) quietly discards the allocated block and retries, so the
-> memory is lost.  Other kernels hand the page out with PG_hwpoison set.
->=20
-> The filter paths undo hugetlb_update_hwpoison() with
-> folio_clear_hugetlb_hwpoison().  That function is for a folio which is
-> being freed to the page allocator: it moves PG_hwpoison to the raw =
-error
-> pages, and it does nothing if the folio's vmemmap is optimized or
-> HPG_raw_hwp_unreliable is set.  Add hugetlb_undo_hwpoison(), which =
-removes
-> what hugetlb_update_hwpoison() added, and use it at both places.
->=20
-> A/B testing result: the same hwpoison filter rejected injections into =
-four
-> distinct HugeTLB folios on adjacent A and B kernels.  On A, injections
-> into the head of both a free and a mapped folio left KPF_HWPOISON set. =
- On
-> B, the head flag was clear after those injections.  Tail injections =
-did
-> not leave the head flag set on A, so the observed A failure concerns =
-the
-> head cases.
->=20
-> Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism =
-of raw error pages")
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-> Cc: Miaohe Lin <linmiaohe@huawei.com>
-> Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-> Cc: Oscar Salvador <osalvador@suse.de>
-> Cc: David Hildenbrand <david@kernel.org>
+Fixes and Cc stable may be debatable, as this would be a hypervisor bug.
 
-LGTM. Thanks.
-
+- Eric
