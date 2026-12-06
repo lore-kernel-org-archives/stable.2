@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796593518;
-	b=WW7czlpRaZN1k7IYULx2nBajDYuu5Toz7EUrEmXNxqdhuTK/xbFvO9dawiXcDbXf3dlE
-	 we5+dIAX9ogmBaPKqntiqlT0W53jdNnGpQuF0KjFYE+od/U4A+gpua6Udn8jP7Evxu5e5
-	 5DHQueH3yORRm/WJfRSNSAqhkQIlT+qbkSFKLOwrgczIJQbqlLfrv0ZDcKnGtIJqhtu5g
-	 fGlz7xoExPpvvLPqppS4PgAiK3KLuwOGULUArwi+E9a1nPYsWlGXJ5SpxP7VseaFMRI9K
-	 8VyV4P+igQ9gm8NSAeBSF6UHsNswhvQyQhJCl/w9weatXF3IOH3xHeB7PyQtXGqsirQ==
+	t=1796593537;
+	b=fdeVVphOygUQGpHMVK99viAZZF4jtSIVQIk4IneLFHHC8Y6I3Kax8LjFhByNlctcLAvP
+	 18/sd9MMxz+SvzHAfScV82gEvclBzagCr8LuxlDcwE9AijjW9TMvPcOMYin5nd5GccSne
+	 Dofql9SGAmQdiYoGbLGtkBvvPOk38td1YXJhg86ekjB1KXhmX7ivhKHEdN5kWxmHh8KbO
+	 n14rZ/xvZoVqH/V9AUHlgKEMFBIQ1UA2j9mhPzMe93NET9jgm0plVTjpWOrp+T3A/Xea8
+	 Q4UQycIjJ0Wl/mJBHriD8j/rwyywJYtG+mAEIfkRNZZQxpgTT94kwOoL9iwHgvQVF5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796593518;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=deiFWOByzPiA1oTqfxpexhZxWoZnvVimVblwdSFKhe4=;
-	b=h+UszXOSOeU26dhS7qvFO/LHrYPrfJqhXmFQWBDxSNKCTCyA9asOwZjPtZd4A3qFMFQX
-	 BMvcM9ZKMWt5EJaUSPCG/WgJePOwlydL80j4BWrGMf5GoZ40+r/8vD6fjDu1CJGiY4EIO
-	 CD9G0u6NfFwi/2P5UNTER2OHaKZJQQce7a49/nQnVyVxrjNLZrjAXEsg26pKLRFYeyOch
-	 jXd2MNrjF+UN5VUkjyZdcG73awuOrPgRgom0fjjnpayOnXTdIEwwud4Ae/NPXC7Rm6otP
-	 cqNBFmLbsMFN2axP85HSy1iTsRDRhMNPPQ2s8713Zs7sWBujPdrt4WMS7X91kwMqaLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796593537;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4uHVFYwEl557RvNrQW/AfYNlMWzeqtd8ffH60dkz9gM=;
+	b=yrzpnoevXoX8v+Z2ZC78Fu/zW/IaJhyROvSl90AaghDzHjTbdIRGH2QFtuXi8h/CCRG6
+	 GhWAnevSw7exKVpJhY2tAAhe2+lKChhIiPJz2cQOuyrG1dk/07VQnuwzpX+pu0a6VdSg6
+	 h5uDwrCGavGECFO8Nwqdz/bBfkSWYQ+fgqgNMtnqeA4k1N+URRdWLy0j2E5ZQ67oZcE/J
+	 +U5fFg3aCPsThiC4+anYagUPY1pDkrq2llGZ5D5xQJdOf/uNURo86fU8Hf6vqNd5P3SpP
+	 nxeIQL6zsaX4TQdQ3RdW/WtAsIAeGBxussbud+5M/UYMisBB4yNjpxACekvXtaj4UWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1zc6wek;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltVzOf1C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E99606A333
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 21:45:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F24606A31F;
+	Sun,  6 Dec 2026 21:45:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1zc6wek
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96D9D1F00A18
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 21:45:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltVzOf1C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8DDC1F0093B;
+	Sun,  6 Dec 2026 21:45:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796593517;
-	bh=deiFWOByzPiA1oTqfxpexhZxWoZnvVimVblwdSFKhe4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=g1zc6wekm668QoxDbL+FS3yerhJf5ylkStPl/yM/1meuNbC6bjqrg1qFVtnRydR+e
-	 Acp7X4m2mRi39UZ+31xLjPZZUHblmnO4Wk9v3r7ey2OQaPaRG8g3VE/hdpxZrvYBl6
-	 EB+USKwI2X/umW4e74eD+XDx+BkpsfV13QcbvnkbNZgvZ3VEIb+C+6vpPZ32/wH7m7
-	 L4NRhVHKMM2fT3a9dBTixQ1+ASR7ApWmQTyxefSVSi+K1sH/aUwImytxWxkz4/Pi8u
-	 NwqYWUU1iDCDZuywnCi3wf5lTNq6D7cOFGyXrgu5zVNNdw5XfBE3Qnpnt+/gaS8nqy
-	 I/l6gPzaG7P5Q==
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b008db1662so22112011fa.1
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 13:45:17 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHtVpdPXehkWXv77E8VuEMQmZqh7AeFwMZZ+lTWo7BiP+OWmzMFy3ejVhwW/xzcAX5z4Q+AOSc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHp4WEYfDCzsQASPNVEr8BfLTg/S/rpSkz04+X/ankzyhdePKV+
-	6HrSKTx1SsXVMVhqBhlnG0wkuw8gfujRLxn5iT8fVtfQeFXKkb+t+B7J3mY0DqkOamS1dWn6K/H
-	2QR9dI/ZfxDeOZG17QwClopxvOcKWpy8=
-X-Received: by 2002:a05:651c:a322:b0:3af:b27a:e9c8 with SMTP id
- 38308e7fff4ca-3aff0e55e0dmr21692631fa.10.1796593516004; Sun, 06 Dec 2026
- 13:45:16 -0800 (PST)
+	s=k20260515; t=1796593537;
+	bh=4uHVFYwEl557RvNrQW/AfYNlMWzeqtd8ffH60dkz9gM=;
+	h=From:To:Cc:Subject:Date;
+	b=ltVzOf1CEOqJyD6+hjHxspTqUmbsTdiCKbXt2zvEMnwGC9xyD3FRI8JlRyX9k3/fp
+	 nMjzcyOr4yQ6YSGDGtES9+xLh7J1zXtq4Y+KTzwMdBwNDZzGxngDcgtvR8vO6VIXSu
+	 ByDD5a8pjF5W0wXede9QkIf/cKppvq5MXcxl9N9dm9MvUauoHCivIAN1qtb+j/7Umi
+	 02FZZ83oO4t7lZ6MFVfxy9CHqPsMG75AFKOHDCJ9agUQwQkrKq0NnkiBsiaUfiIG/z
+	 dsD+uctBCZuE/7kRjgxL40Voql8HuSpW7pepQWHOci5hrTj3CGwJRX78GLbNPj0GjE
+	 fo3mjPJSiODOA==
+From: SJ Park <sj@kernel.org>
+To: 
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Quanmin Yan <yanquanmin1@huawei.com>,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	stable@vger.kernel.org
+Subject: [RFC PATCH mm-hotfixes-unstable] mm/damon/paddr: return only valid address from damon_pa_phys_addr()
+Date: Sun,  6 Dec 2026 13:45:18 -0800
+Message-ID: <20261206214519.85869-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,115 +60,88 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206-btrfs-cow-dio-extent-split-v3-0-cb9e447989c9@proton.me> <c8977978-218c-4b76-af55-c0116e22bd9d@suse.com>
-In-Reply-To: <c8977978-218c-4b76-af55-c0116e22bd9d@suse.com>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Sun, 6 Dec 2026 21:44:39 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H5b7B933pfu8bj3WkEU7-d2ey-AGn8Hx3t0VNLOVH6=9Q@mail.gmail.com>
-X-Gm-Features: Aa3M54ppK-WkiYacQgb8aJs-SeilvGKw6TliHIBho8-l7RCA3W2eZaxmIEKCXps
-Message-ID: <CAL3q7H5b7B933pfu8bj3WkEU7-d2ey-AGn8Hx3t0VNLOVH6=9Q@mail.gmail.com>
-Subject: Re: [PATCH v3 0/3] btrfs: fix two nbytes over-counts, do not split
- COW direct writes
-To: Qu Wenruo <wqu@suse.com>
-Cc: ernest.borowski.git@proton.me, linux-btrfs@vger.kernel.org, 
-	David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, Filipe Manana <fdmanana@suse.com>, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 6, 2026 at 9:41=E2=80=AFPM Qu Wenruo <wqu@suse.com> wrote:
->
->
->
-> =E5=9C=A8 2026/12/7 04:44, Ernest Borowski via B4 Relay =E5=86=99=E9=81=
-=93:
-> > v3 adds two nbytes over-count fixes before the direct IO patch of v1
-> > and v2. Both make "btrfs check" report "nbytes wrong" and date back to
-> > commit 2766ff61762c ("btrfs: update the number of bytes used by an
-> > inode atomically").
-> >
-> > Patch 1: a reflink whose source starts with a hole drops destination
-> > extents across several transactions; the bytes dropped in a
-> > transaction that inserts no extent were never subtracted.
-> >
-> > Patch 2: a shrinking truncate failing with -EDQUOT can leave extent
-> > items past EOF, and a later write past EOF then over-counts nbytes.
-> > btrfs/232 failed 11 of 360 runs without it and 0 of 384 with the
-> > series.
-> >
-> > Patch 3: the direct IO change from v2, updated as listed below.
->
-> I didn't see any logical relationship between patch 1~2 and 3.
->
-> Don't add unnecessary patches to an unrelated patch.
+DAMOS action handling functions for the physical address space, such as
+damon_pa_pageout(), walks folios of the given region.  The walk uses pfn
+of a given physical address to find the folio.  PHYS_PFN() is used for
+the address to pfn conversion.
 
-Yep, it doesn't make any sense, as there are no dependencies and they
-are about different problems...
+In some systems, pfns and physical addresses could use different types.
+On 32-bit systems having Physical Address Extensions, a pfn is 32 bits
+(unsigned long) while a physical address is 64 bits (phys_addr_t).
 
-Sashiko also found problems with these, plus the fstests patchset:
+If users set a region of addresses that are extremely high, the address
+to pfn conversion could wrap around the ULONG_MAX.  The wrapped pfn
+could again be used for next address calculation.  Because the loop end
+address is calculated in phys_addr_t without such wrap, the folio walk
+loop could infinitely continue.
 
-https://sashiko.dev/#/patchset/20261206-btrfs-cow-dio-extent-split-v3-0-cb9=
-e447989c9%40proton.me
-https://sashiko.dev/#/patchset/20261206-btrfs-dio-cow-rewrite-v2-0-0cf467e5=
-a845%40proton.me
+The issue will not happen in real use cases.  Real sane users ain't have
+such a setup.  But the consequence is bad: infinite loops.
 
-From a very quick and superficial glance, the review comments seem valid.
->
-> >
-> > Tests on fstests@: btrfs/366 (patch 3), btrfs/367 (patch 1) and
-> > btrfs/368 (patch 2). Each fails without its patch and passes with it.
-> >
-> > Tested on btrfs for-next 14c2fa7e3d in QEMU with KASAN, lockdep and
-> > CONFIG_BTRFS_ASSERT: 953 tests (the quick group without btrfs/142 and
-> > 143, which hang here, plus btrfs/366 to 368) across 16 VMs. Only
-> > btrfs/366 to 368 differed between the kernels; no KASAN, lockdep or
-> > assertion reports.
-> >
-> > A COW write still stops at a compressed extent and falls back to
-> > buffered IO. A full-block write does not read the old data, so it
-> > could extend past compressed extents. Is that worth a follow-up?
-> >
-> > ---
-> > Changes in v3:
-> > - New patch 1: update nbytes in every round of
-> >    btrfs_replace_file_extents().
-> > - New patch 2: do not enforce qgroup limits on truncate transactions.
-> > - Patch 3: cap a COW mapping at fs_info->max_extent_size.
-> > - Patch 3: after a short allocation, cap the later mappings of the same
-> >    write at that length (a 128 MiB rewrite into 4 KiB free space holes:
-> >    35318 extent map lookups, against 294169 in v2 and 32768 unpatched).
-> > - Patch 3: cond_resched() in the extent map walk.
-> > - Patch 3: extent counts instead of throughput in the commit message.
-> > - Link to v2: https://patch.msgid.link/20261205-btrfs-cow-dio-extent-sp=
-lit-v2-1-03c41b39af5b@proton.me
-> >
-> > Changes in v2:
-> > - Fixes: points to f85781fb505e instead of e9b7b9d9e78e (Qu).
-> > - Shorter commit message; no code change.
-> > - Cc: stable stays at 7.3+ (the patch uses extent map helpers renamed
-> >    in 6.16).
-> > - Rebased onto for-next 14c2fa7e3d.
-> > - Link to v1: https://patch.msgid.link/20261204-btrfs-cow-dio-extent-sp=
-lit-v1-1-7d0b7e2b2bc6@proton.me
-> >
-> > ---
-> > Ernest Borowski (3):
-> >        btrfs: update nbytes for every round of btrfs_replace_file_exten=
-ts()
-> >        btrfs: do not enforce qgroup limits on truncate transactions
-> >        btrfs: do not split COW direct writes at old extent boundaries
-> >
-> >   fs/btrfs/direct-io.c | 83 +++++++++++++++++++++++++++++++++++++++++++=
-+++++++--
-> >   fs/btrfs/file.c      | 14 +++++++++
-> >   fs/btrfs/inode.c     | 12 ++++++--
-> >   3 files changed, 104 insertions(+), 5 deletions(-)
-> > ---
-> > base-commit: 14c2fa7e3ddfa035a7c1521050bd8d94c3d37f05
-> > change-id: 20261204-btrfs-cow-dio-extent-split-a6f0dab10bdd
-> >
-> > Best regards,
-> > --
-> > Ernest Borowski <ernest.borowski.git@proton.me>
->
->
+Fix the issue by limiting the physical address to the highest address
+that is available for the given system.  Calculate the upper limit using
+the max_pfn.  Apply the limit to damon_pa_phys_addr(), which is the
+single function for all core address to physical address conversion.
+
+With the fix, a slight behavioral difference under certain rare setup is
+introduced.  Let's suppose the user sets monitoring target address
+ranges beyond max_pfn.  Then, DAMON will effectively map every
+beyond-max_pfn memory to the last (max_pfn - 1) page.  The last page
+could be monitor-sampled multiple times in a single sampling interval.
+DAMOS actions could also be applied multiple times to the page in a
+single DAMOS apply interval.
+
+The impact is that DAMON could be suboptimum on the specific and rare
+setup.  But it is much better than the infinite loop.  Sane users ain't
+make such a setup after all.  One possible workaround is using an
+invalid but safe address as the limit, e.g., PHYS_PFN(max_pfn).  But it
+makes damon_pa_phys_addr() return an invalid address sometimes.  It
+could require callers to take care of it.  For code simplicity, allowing
+the suboptimum behavior under certain unrealistic setup is a reasonable
+tradeoff.
+
+Signed-off-by: SJ Park <sj@kernel.org>
+---
+damon_pa_phys_addr() was introduced by commit d8096848e73e
+("mm/damon/paddr: support addr_unit for access monitoring").  But the
+infinite loop issue has started from the adoption of it, starting from
+that for DAMOS_PAGEOUT.  Hence setting the DAMOS_PAGEOUT adoption as the
+Fixes:.
+
+Closes: https://sashiko.dev/#/bug/linux-05c97aa2-c84c-453e-936d-ddab87da4f5b
+Fixes: 85246435b249 ("mm/damon/paddr: support addr_unit for DAMOS_PAGEOUT")
+Cc: <stable@vger.kernel.org> # 6.18.x
+Signed-off-by: SJ Park <sj@kernel.org>
+
+mm/damon/paddr: infinite folio walk fixup
+
+ mm/damon/paddr.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
+index 2cfdc356b415..41bbd47fb415 100644
+--- a/mm/damon/paddr.c
++++ b/mm/damon/paddr.c
+@@ -5,6 +5,7 @@
+ 
+ #define pr_fmt(fmt) "damon-pa: " fmt
+ 
++#include <linux/memblock.h>
+ #include <linux/mmu_notifier.h>
+ #include <linux/page_idle.h>
+ #include <linux/pagemap.h>
+@@ -19,7 +20,7 @@
+ static phys_addr_t damon_pa_phys_addr(
+ 		unsigned long addr, unsigned long addr_unit)
+ {
+-	return (phys_addr_t)addr * addr_unit;
++	return min((phys_addr_t)addr * addr_unit, PFN_PHYS(max_pfn) - 1);
+ }
+ 
+ static unsigned long damon_pa_core_addr(
+
+base-commit: 1bf8555f485409fa2e71c110155a355c07664f94
+-- 
+2.47.3
