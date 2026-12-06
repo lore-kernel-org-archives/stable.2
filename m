@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.253
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796586064;
-	b=b0RJCHyCfkUnO471h0T7P6EbaOl0wxQd+iCFfeWfjM6rZAupBTWz3SDaHmKfSFYEXC0P
-	 i2iaee1DZt0KeWh8qCiXuUCETCxn6ohPmoeBEAdW1M/vRdJEDAA/wG/wkoII5InYVV+r1
-	 +WyiUoJOL3Ab6b5NNY/R506vEUc/QbV1N+g5QuYnvoLssIxGnhZw1Oyhw9mOWxgCRra2I
-	 b8uea/6677k+KAjrB7z4GpPTVMDh+aCJqaw6kfp6LeR7iazMbdUlVhSR+w5mrdWzNLSHS
-	 VG9hPsp2zPgc45Uc6J7ezguBsawEmLwHC4v09Wqui/KL68cOsee20dEZW5K6DTniMeA==
+	t=1796586217;
+	b=X+8M8jJUfUDC4PqqkY4/cLbkNzKPbTPqR3m4P4QLZg/bsI+A7pInDDOSQ2vVfRmX8CD4
+	 I26yVhNKmC/GJ4FQYJPDwYCuiZMe/ElY88CqRxDLxRX3xL3FKk6cWO84sv4+wEVSlpOeA
+	 QCcN9n+28snBcRZmy5p4kx7T5hA/z+PMRiHuXXHzco1BpZyIgcL670jFJnMOQqD3e7n3e
+	 EnCn/pzj23jMiJi2htGXA/G3AKDnCRg1YII83hGuPRXvQCvPakow2o3Ixu8t+3BYwwq8v
+	 Mo0UqORs7XqWZaX0lZOutVFNsf3Az3+2bxrusvZgLC1R+40/SyBsPBLhgwdn8MX83/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796586064;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VYxhqYugsmgDE68XViUA70I6CdmrkcT7PO84Y8oXmWc=;
-	b=EWkhZIPr+bXA6KKiRYZnXILWJsDmRjQGtzu4DFKwT1q5LM5JXbhRx5VCZ6Un6ndKAUBH
-	 +CSEkE8WW5SintmOWv2ZI/+PdjWFvtqZShSFrfZE0e0VFx5k9MMydnD1cubXahXHWSQ2w
-	 YliONy08DYLci+V9c1lXDFGwQtdpsmd5c5KkOnwUswo5B/vtZ/dhlyy5SBQ4KcrqLnIpv
-	 6+Ko0DcSAY7wKdASeABpcWjenhwISe0LVDybM55pJ3oTd6/hiIUvRox3c2VUQY4E21cre
-	 OLKb4BBcZqEWZ8zT6C5W8+hk7Plbxfh6HfVLVBZ3NMJFwMxsVwzke6kNNRaEGRxLHgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796586217;
+	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
+	 Cc:Subject:References:MIME-Version:Content-Type;
+	bh=EkpRfTBO0zWJvxMa90oiUek967ZtUiSGgzQxyfBZZPI=;
+	b=f4trS/e6FncAnQcYNMLPgZKnH1yIbjkbBkCfQwIbxis0DmIvKqLO52PTkt9wvoO0am1l
+	 gzB+IBdKkuu3rjiCdmxyNWIhhDF8ERCRjgh0neQ7IQ4TQ6/Mds2QtfJML574niNgDAs/g
+	 TRzWJ/bFE3wEcbY6coJxvNAv3TqK5vKLcMJL0niDLH47iFeZWQ/vrg3ZQost3U2wcgch+
+	 BFDqwaX2foPRkavlQuVoC+bbGLXLBdPsMmahlhGhBh505h1JSpvdzdxhZjKCJYAcSpmoG
+	 uqVTZjLhr46W2lWOGb5VVhJiKXBHHSFFW4SVRvT+pvozElMvvGr6V3wD/qVOY3+YZ3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TEOOm8KY;
-	arc=none smtp.remote-ip=91.218.175.253
-Received: from mta0.migadu.com (out-253.mta0.migadu.com [91.218.175.253])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DnxsfdiU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB83E606A322
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 19:41:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB83E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA30606A339;
+	Sun,  6 Dec 2026 19:43:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TEOOm8KY
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=4c32oRo9iZQZQIeF/z0DimaCf49CBSQmWPQu0c0PUEs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796586060; v=1; x=1797190860;
- b=TEOOm8KYgEcWobHkcYq42wnHRc5s4CfKQMuBUznu0xp4CK5L2pSiwMBspiTB6SLp0h3zlwfQ
- TK+aZ9aLGavRWxgGTCzln72WT33IIsFiLulRFvD0xuMIJi+W4iBnc9BWn2AYa3eRDRrD9ofo/XS
- VrOKZ+xaXDcJ7UyV2eels5q8=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 89913b8bf3d4066c;
-	Sun, 06 Dec 2026 19:41:00 +0000
-X-Mizu-Trace-ID: 89913b8bf3d4066c
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <02d2d545-7acd-447d-bd2d-3182d43bc77b@linux.dev>
-Date: Sun, 6 Dec 2026 20:40:55 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DnxsfdiU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77A911F00A11;
+	Sun,  6 Dec 2026 19:43:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796586217;
+	bh=EkpRfTBO0zWJvxMa90oiUek967ZtUiSGgzQxyfBZZPI=;
+	h=Date:From:To:Cc:Subject:References;
+	b=DnxsfdiUMwx00AvD8nmiqyJyvS/1QT7bqd7o599gy7PNJnVWMLsKpPHKZ64LbhtT+
+	 kR+k/muNWvnIgJrXVayK2ucmr7lBJFmz/6oxPMYQU9Eu1olqm4wJ4ulbSL9wnx3cnk
+	 uWdIibByH79g98vT+X0ICyVGN52uNi6QsAw//y+6bZq1rvZUSLuh0HpCtvRXMUEWPB
+	 21MfxPVH9VpiGDxnMcoq/I9oCmeJrIXIgSolzw80t1M4LvjYSx8xlaQW3BdUQcHFgg
+	 ljyhoM0sWNP0xA1rcIE4tfcmCE9c4GeA96dqNIgOWKvkMvLYW3J1mDCJ2MbWcP1lQ0
+	 zzrdCViRr/KIw==
+Received: from rostedt by gandalf with local (Exim 4.100.1)
+	(envelope-from <rostedt@kernel.org>)
+	id 1xaI92-000000009U6-3I4t;
+	Sun, 06 Dec 2026 14:43:36 -0500
+Message-ID: <20261206194336.593007197@kernel.org>
+User-Agent: quilt/0.69
+Date: Sun, 06 Dec 2026 14:43:15 -0500
+From: Steven Rostedt <rostedt@kernel.org>
+To: linux-kernel@vger.kernel.org
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ stable@vger.kernel.org
+Subject: [for-linus][PATCH 2/4] tracing: Hold file reference in splice buffer_ref
+References: <20261206194313.417562191@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,109 +64,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] RISC-V: KVM: Flush TLBs before dropping mmu_lock when
- yielding
-To: Anup Patel <anup.patel@oss.qualcomm.com>,
- Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
- Atish Patra <atish.patra@linux.dev>, Andrew Jones <andrew.jones@linux.dev>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Anup Patel <anup@brainfault.org>,
- kvm@vger.kernel.org, kvm-riscv@lists.infradead.org,
- linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
- Kyle Zeng <kylebot@openai.com>, stable@vger.kernel.org,
- Sean Christopherson <seanjc@google.com>
-References: <20261206132617.1644596-1-anup.patel@oss.qualcomm.com>
-Content-Language: en-US
-From: Clement Leger <clement.leger@linux.dev>
-In-Reply-To: <20261206132617.1644596-1-anup.patel@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
 
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 
+tracing_buffers_splice_read() stores a raw pointer to
+iter->array_buffer->buffer in each struct buffer_ref attached to the pipe
+buffers, and buffer_ref_release() later dereferences ref->buffer in
+ring_buffer_free_read_page() when the pipe drains or closes.
 
-On 12/6/26 14:26, Anup Patel wrote:
-> From: Kyle Zeng <kylebot@openai.com>
-> 
-> When unmapping a GPA range, flush TLBs for the processed GPA range *before*
-> dropping mmu_lock. The ENTIRE point of holding mmu_lock is to ensure other
-> MMU operations will either see the present stage-2 PTEs, or can rely on any
-> references to the old PTEs being fully zapped.
-> 
-> E.g. if a MMU notifier invalidation event runs while the zapping task
-> has dropped mmu_lock and yielded, then the MMU notifier task observe
-> the missing PTE and return without issuing its own TLB flush, resulting
-> in a use-after-free (if the to-be-invalidated page was freed or moved).
-> 
-> Fixes: 60aa6734f542 ("RISC-V: KVM: Batch stage-2 TLB flushes")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kyle Zeng <kylebot@openai.com>
-> [sean: rewrite changelog and drop the comment]
-> Signed-off-by: Sean Christopherson <seanjc@google.com>
-> [anup: updated kvm_riscv_mmu_iounmap()]
-> Signed-off-by: Anup Patel <anup.patel@oss.qualcomm.com>
-> ---
->   arch/riscv/kvm/gstage.c | 9 ++++++++-
->   arch/riscv/kvm/mmu.c    | 5 ++---
->   2 files changed, 10 insertions(+), 4 deletions(-)
-> 
-> diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
-> index 241f4c19ca18..8e011fe74977 100644
-> --- a/arch/riscv/kvm/gstage.c
-> +++ b/arch/riscv/kvm/gstage.c
-> @@ -480,8 +480,15 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
->   		 * If the range is too large, release the kvm->mmu_lock
->   		 * to prevent starvation and lockup detector warnings.
->   		 */
-> -		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < end)
-> +		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < end &&
-> +		    (need_resched() || rwlock_needbreak(&gstage->kvm->mmu_lock))) {
-> +			if (flush) {
-> +				kvm_flush_remote_tlbs_range(gstage->kvm, start >> PAGE_SHIFT,
-> +							    (addr - start) >> PAGE_SHIFT);
-> +				flush = false;
-> +			}
->   			cond_resched_rwlock_write(&gstage->kvm->mmu_lock);
-> +		}
->   	}
->   
->   	return flush;
-> diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
-> index e92d564f9c77..aa42876ce487 100644
-> --- a/arch/riscv/kvm/mmu.c
-> +++ b/arch/riscv/kvm/mmu.c
-> @@ -94,11 +94,10 @@ void kvm_riscv_mmu_iounmap(struct kvm *kvm, gpa_t gpa, unsigned long size)
->   
->   	write_lock(&kvm->mmu_lock);
->   	flush = kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
-> -	write_unlock(&kvm->mmu_lock);
-> -
->   	if (flush)
->   		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
->   					    size >> PAGE_SHIFT);
-> +	write_unlock(&kvm->mmu_lock);
->   }
->   
->   static bool need_topup_split_caches_or_resched(struct kvm *kvm, int count)
-> @@ -211,10 +210,10 @@ void kvm_arch_flush_shadow_memslot(struct kvm *kvm,
->   
->   	write_lock(&kvm->mmu_lock);
->   	flush = kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
-> -	write_unlock(&kvm->mmu_lock);
->   	if (flush)
->   		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
->   					    size >> PAGE_SHIFT);
-> +	write_unlock(&kvm->mmu_lock);
->   }
->   
->   static void mmu_split_memory_region(struct kvm *kvm, int slot)
+However, struct buffer_ref does not hold a reference to the source file
+(and thus the owning struct trace_array). If the trace_pipe_raw file
+descriptor is closed while spliced pages are still sitting in the pipe
+and the trace instance is then destroyed (via manual rmdir or backup
+instance autoremove), ring_buffer_free_read_page() dereferences the freed
+trace_buffer, causing a use-after-free.
 
-Hi Anup,
+Store a get_file(file) reference in struct buffer_ref for each spliced
+page and release it via fput() in buffer_ref_release() after
+ring_buffer_free_read_page(). Holding the file reference keeps the
+trace_array (including tr->trace_ref, so tracer switches and instance
+removal return -EBUSY until the pipe drains) and its ring buffer alive
+without taking trace_types_lock on the splice data path.
 
-LGTM,
+Cc: stable@vger.kernel.org
+Fixes: 73a757e63114 ("ring-buffer: Return reader page back into existing ring buffer")
+Link: https://patch.msgid.link/179636441309.1289712.3872630578310009929.stgit@mhiramat.c.googlers.com
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+---
+ kernel/trace/trace.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Reviewed-by: Clément Léger <clement.leger@linux.dev>
-
-Thanks,
-
-Clément
-
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index f153ffedb9d2..e657b01fca37 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -42,6 +42,7 @@
+ #include <linux/init.h>
+ #include <linux/panic_notifier.h>
+ #include <linux/poll.h>
++#include <linux/file.h>
+ #include <linux/nmi.h>
+ #include <linux/fs.h>
+ #include <linux/trace.h>
+@@ -7228,6 +7229,7 @@ int tracing_buffers_release(struct inode *inode, struct file *file)
+ }
+ 
+ struct buffer_ref {
++	struct file			*file;
+ 	struct trace_buffer		*buffer;
+ 	struct buffer_data_read_page	*rpage;
+ 	int				cpu;
+@@ -7239,6 +7241,7 @@ static void buffer_ref_release(struct buffer_ref *ref)
+ 	if (!refcount_dec_and_test(&ref->refcount))
+ 		return;
+ 	ring_buffer_free_read_page(ref->buffer, ref->cpu, ref->rpage);
++	fput(ref->file);
+ 	kfree(ref);
+ }
+ 
+@@ -7357,6 +7360,7 @@ ssize_t tracing_buffers_splice_read(struct file *file, loff_t *ppos,
+ 			break;
+ 		}
+ 
++		ref->file = get_file(file);
+ 		page = virt_to_page(ring_buffer_read_page_data(ref->rpage));
+ 
+ 		spd.pages[i] = page;
+-- 
+2.53.0
