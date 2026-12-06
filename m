@@ -1,56 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796593537;
-	b=fdeVVphOygUQGpHMVK99viAZZF4jtSIVQIk4IneLFHHC8Y6I3Kax8LjFhByNlctcLAvP
-	 18/sd9MMxz+SvzHAfScV82gEvclBzagCr8LuxlDcwE9AijjW9TMvPcOMYin5nd5GccSne
-	 Dofql9SGAmQdiYoGbLGtkBvvPOk38td1YXJhg86ekjB1KXhmX7ivhKHEdN5kWxmHh8KbO
-	 n14rZ/xvZoVqH/V9AUHlgKEMFBIQ1UA2j9mhPzMe93NET9jgm0plVTjpWOrp+T3A/Xea8
-	 Q4UQycIjJ0Wl/mJBHriD8j/rwyywJYtG+mAEIfkRNZZQxpgTT94kwOoL9iwHgvQVF5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796593537;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4uHVFYwEl557RvNrQW/AfYNlMWzeqtd8ffH60dkz9gM=;
-	b=yrzpnoevXoX8v+Z2ZC78Fu/zW/IaJhyROvSl90AaghDzHjTbdIRGH2QFtuXi8h/CCRG6
-	 GhWAnevSw7exKVpJhY2tAAhe2+lKChhIiPJz2cQOuyrG1dk/07VQnuwzpX+pu0a6VdSg6
-	 h5uDwrCGavGECFO8Nwqdz/bBfkSWYQ+fgqgNMtnqeA4k1N+URRdWLy0j2E5ZQ67oZcE/J
-	 +U5fFg3aCPsThiC4+anYagUPY1pDkrq2llGZ5D5xQJdOf/uNURo86fU8Hf6vqNd5P3SpP
-	 nxeIQL6zsaX4TQdQ3RdW/WtAsIAeGBxussbud+5M/UYMisBB4yNjpxACekvXtaj4UWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltVzOf1C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796593564;
+	b=ww6+yCpiStAB+zMm96c9S2INgJmrPali7F1dzVhyLN3ThumcTxryqpdI48eLNjaTjAG1
+	 B7JnJCl1vFtHu56Du/Axq9JEvaWGF/bc81cKEHQ5+yIZegP5I0b/TXY7XuFYSEfE8bOL0
+	 2JL3Fw3tWFhm+tTk9zu9szgqRXcOyQNnaYX7xtBagp4M1iM3WPDpWRQlr0V7bIHwKnbkQ
+	 UoHSr0GMiikC8gQy9mpptby6wQxEivrvC5R8TMNQjas/J9RVQcB+AwNmHKCo2F/O6kLdG
+	 MpMHV7WDk091uAwOPoQocTef6iPeP+Fg7c70OM2XgnrWmcDtVtQBNKl/Y+eQj4i7tXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796593564;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=dHjByWK5h2TJ66qBE/6VEeS9ykDOftdrdtmrMUXUnSg=;
+	b=CMqJSsnxZ8+Ce8Yzju7r9ketETOTLq5iVsCVlCv0REHXCzuf9xYiq5E6C0WB1FHYIIGt
+	 ntRpDiLlVmRXgk54dq2muChScUPHWs2cwatpdhl+ge9KNatoMRxaGBXO9YnT2eIs1UA+I
+	 5cqp07id0AiC/KLiGX6I3AQr0Qd64CtYcZhtXFcjbhYjvvLKv/alwTZVzzHoxCA0STU5W
+	 TWv4F7gHRkbm0b7g8UGzyNh3Xg5OtJXEtS/wXkHRQ6Bq3qz4SiGVHvX4ddFKaudbP/Qt9
+	 1CEHlpO5LE5Og5Jn8+G0/f0atulyU9wJutZBGPK2zFm4MGdy/mUrF9WiMy2503Mi1+g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Fr9Rdfwz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F24606A31F;
-	Sun,  6 Dec 2026 21:45:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A91606A326;
+	Sun,  6 Dec 2026 21:46:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50A91606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltVzOf1C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8DDC1F0093B;
-	Sun,  6 Dec 2026 21:45:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796593537;
-	bh=4uHVFYwEl557RvNrQW/AfYNlMWzeqtd8ffH60dkz9gM=;
-	h=From:To:Cc:Subject:Date;
-	b=ltVzOf1CEOqJyD6+hjHxspTqUmbsTdiCKbXt2zvEMnwGC9xyD3FRI8JlRyX9k3/fp
-	 nMjzcyOr4yQ6YSGDGtES9+xLh7J1zXtq4Y+KTzwMdBwNDZzGxngDcgtvR8vO6VIXSu
-	 ByDD5a8pjF5W0wXede9QkIf/cKppvq5MXcxl9N9dm9MvUauoHCivIAN1qtb+j/7Umi
-	 02FZZ83oO4t7lZ6MFVfxy9CHqPsMG75AFKOHDCJ9agUQwQkrKq0NnkiBsiaUfiIG/z
-	 dsD+uctBCZuE/7kRjgxL40Voql8HuSpW7pepQWHOci5hrTj3CGwJRX78GLbNPj0GjE
-	 fo3mjPJSiODOA==
-From: SJ Park <sj@kernel.org>
-To: 
-Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Quanmin Yan <yanquanmin1@huawei.com>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	stable@vger.kernel.org
-Subject: [RFC PATCH mm-hotfixes-unstable] mm/damon/paddr: return only valid address from damon_pa_phys_addr()
-Date: Sun,  6 Dec 2026 13:45:18 -0800
-Message-ID: <20261206214519.85869-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Fr9Rdfwz
+Received: from pengutronix.de (p20030102af17cb002bab8040d808c877.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:2bab:8040:d808:c877])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id AA0C3201ACF;
+	Sun, 06 Dec 2026 22:46:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796593561;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dHjByWK5h2TJ66qBE/6VEeS9ykDOftdrdtmrMUXUnSg=;
+	b=Fr9Rdfwz8lIiYxiU+2BXjXfXethNbcEfuWfYC3EKrtF/yOL5yEa0+ZDuIcxWYXuuYfGbpS
+	nkie0RzNGPcyOSU2+iePuv7XM1JE/iRXSwWxk9pzcaB6aA0SX/r4G6jp7YpjDb/bem333R
+	WFxu8dpWuQ1xivsmgjXRnKb6HvE8dAB515sO2mULogwxBwfkDjbDevz9vzJ4i4hN8Gat90
+	MyAkajrtQWoYpCSKb1E2STXujw7jcjTbT28OSRlH3t6vkybTv2f2hTWF9r9et/V7g5ugfr
+	qRL6II6z9ahTn8v+Y97w0QAh/YxZlCBikkc960uU0wJno6IcE4cVpvqq0HHdkw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796593561;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dHjByWK5h2TJ66qBE/6VEeS9ykDOftdrdtmrMUXUnSg=;
+	b=Qyssn2wnrt5a3Qb68iny3NpvGIR/bfmbVfQ3bq/FKKSRBnW1PmDVVZAsT7lyVDl7ZOQb+g
+	VR3pwPbiMRU6FMZEm05AU7lDtIMcwfrWO6kI3n7nJjKY4XTMvsSR3Xh89bCjv2HSWNh1cQ
+	BzaPxJ3cu7rqCzMWI98GnkiHyw4MpCoAIoGcNgeW8g8ooLIS7Ddle9J8JOj9q3M3MOVoe/
+	pwhAb+p/1OrSDGI0rPiar6fRyyllDE0W/YY60UkYaRANX1Z/Eo6pqnEoAgvcCciXKq2IBa
+	DW2xJydAI1ABT4JA9cy3qfAIRaBVvrMDHqPmul816zhYBnZG+tUxjLZQxd2Ttw==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796593561; a=rsa-sha256;
+	cv=none;
+	b=PupmjbFw/a9Qz48pW6S4sJ9Js+nOmbnOO+dNbH6cHnlOUco9tU+defJfrb8x8M9tR6355o
+	TqKmPMS8U9IT4F5MHEk4G0bc5rOMH9ZlCwXeaA0bk3c9IrUyzTScDK+1afQqB9D9waTBha
+	MSjYyB2K29d+82H2d6h6JzrY6kBOglsrrJR1k/sazUk56waPiE/cdziDFtBBq/FmzoGeJp
+	BE+xpKkJ9TM78Mo8xwGnxvBYt+ZhgXqr340zw8DeATmd+tDsRDxXeVIK1SOjJGC7vnw9r+
+	Xh9Jk4eg8oAkD2Yo4b3rb5pK/ksqG9aqQgdMzLWzMfW1IZYSfcPrLVs1cXTJuA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+Date: Sun, 06 Dec 2026 22:45:47 +0100
+Subject: [PATCH can-next v5 4/4] can: bittiming: can_fixup_bittiming():
+ reject too high values for prop-seg/phase-seg1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,88 +84,67 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261206-bittiming-fix-conversion-v5-4-ad91d197836f@pengutronix.de>
+References: <20261206-bittiming-fix-conversion-v5-0-ad91d197836f@pengutronix.de>
+In-Reply-To: <20261206-bittiming-fix-conversion-v5-0-ad91d197836f@pengutronix.de>
+To: Marc Kleine-Budde <mkl@pengutronix.de>, 
+ Vincent Mailhol <mailhol@kernel.org>, 
+ Oliver Hartkopp <socketcan@hartkopp.net>, 
+ Wolfgang Grandegger <wg@grandegger.com>, 
+ "David S. Miller" <davem@davemloft.net>
+Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1603; i=mkl@pengutronix.de;
+ h=from:subject:message-id; bh=86A4qPJqj4Y7hGabOFL5j9PdcARiSqmwyv6eHLq6gKk=;
+ b=owGbwMvMwCV2xirl17qZay8xnlZLYsgWvT7Nqdjunws/u+OBnYl+fY+La5zelEe8nGMo/r+L6
+ 6/m/dLkjlIWBjEuBlkxRZalP04oCgQ6lPa+TJgEM4eVCWQIAxenAEzE6D0jw4fT5lL+X05yW8ns
+ CrVaIvlYou733utfQ9c6SHO8lX52bjPD/xjjlnX/v1R9Dny6yGxzuLPlgd7WnNBtlqx9H/5+V3y
+ +khkA
+X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
+ fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
-DAMOS action handling functions for the physical address space, such as
-damon_pa_pageout(), walks folios of the given region.  The walk uses pfn
-of a given physical address to find the folio.  PHYS_PFN() is used for
-the address to pfn conversion.
+In can_fixup_bittiming() the sum pf `bt->prop_seg + bt->phase_seg1` is
+calculated. These are user space supplied values, and the sum can overflow
+and still pass the following tseg1_min and tseg1_max checks.
 
-In some systems, pfns and physical addresses could use different types.
-On 32-bit systems having Physical Address Extensions, a pfn is 32 bits
-(unsigned long) while a physical address is 64 bits (phys_addr_t).
+Refuse too high values for bt->prop_seg and bt->phase_seg1 by using
+check_add_overflow() to calculate the sum.
 
-If users set a region of addresses that are extremely high, the address
-to pfn conversion could wrap around the ULONG_MAX.  The wrapped pfn
-could again be used for next address calculation.  Because the loop end
-address is calculated in phys_addr_t without such wrap, the folio walk
-loop could infinitely continue.
-
-The issue will not happen in real use cases.  Real sane users ain't have
-such a setup.  But the consequence is bad: infinite loops.
-
-Fix the issue by limiting the physical address to the highest address
-that is available for the given system.  Calculate the upper limit using
-the max_pfn.  Apply the limit to damon_pa_phys_addr(), which is the
-single function for all core address to physical address conversion.
-
-With the fix, a slight behavioral difference under certain rare setup is
-introduced.  Let's suppose the user sets monitoring target address
-ranges beyond max_pfn.  Then, DAMON will effectively map every
-beyond-max_pfn memory to the last (max_pfn - 1) page.  The last page
-could be monitor-sampled multiple times in a single sampling interval.
-DAMOS actions could also be applied multiple times to the page in a
-single DAMOS apply interval.
-
-The impact is that DAMON could be suboptimum on the specific and rare
-setup.  But it is much better than the infinite loop.  Sane users ain't
-make such a setup after all.  One possible workaround is using an
-invalid but safe address as the limit, e.g., PHYS_PFN(max_pfn).  But it
-makes damon_pa_phys_addr() return an invalid address sometimes.  It
-could require callers to take care of it.  For code simplicity, allowing
-the suboptimum behavior under certain unrealistic setup is a reasonable
-tradeoff.
-
-Signed-off-by: SJ Park <sj@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-afe8ea64-0e1f-42a4-a82c-6275ddeeaebc
+Fixes: 39549eef3587 ("can: CAN Network device driver and Netlink interface")
+Cc: stable@vger.kernel.org
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
-damon_pa_phys_addr() was introduced by commit d8096848e73e
-("mm/damon/paddr: support addr_unit for access monitoring").  But the
-infinite loop issue has started from the adoption of it, starting from
-that for DAMOS_PAGEOUT.  Hence setting the DAMOS_PAGEOUT adoption as the
-Fixes:.
+ drivers/net/can/dev/bittiming.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Closes: https://sashiko.dev/#/bug/linux-05c97aa2-c84c-453e-936d-ddab87da4f5b
-Fixes: 85246435b249 ("mm/damon/paddr: support addr_unit for DAMOS_PAGEOUT")
-Cc: <stable@vger.kernel.org> # 6.18.x
-Signed-off-by: SJ Park <sj@kernel.org>
-
-mm/damon/paddr: infinite folio walk fixup
-
- mm/damon/paddr.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
-index 2cfdc356b415..41bbd47fb415 100644
---- a/mm/damon/paddr.c
-+++ b/mm/damon/paddr.c
-@@ -5,6 +5,7 @@
- 
- #define pr_fmt(fmt) "damon-pa: " fmt
- 
-+#include <linux/memblock.h>
- #include <linux/mmu_notifier.h>
- #include <linux/page_idle.h>
- #include <linux/pagemap.h>
-@@ -19,7 +20,7 @@
- static phys_addr_t damon_pa_phys_addr(
- 		unsigned long addr, unsigned long addr_unit)
+diff --git a/drivers/net/can/dev/bittiming.c b/drivers/net/can/dev/bittiming.c
+index 8f82418230ce..40a571f6f939 100644
+--- a/drivers/net/can/dev/bittiming.c
++++ b/drivers/net/can/dev/bittiming.c
+@@ -51,11 +51,17 @@ static int can_fixup_bittiming(const struct net_device *dev, struct can_bittimin
+ 			       const struct can_bittiming_const *btc,
+ 			       struct netlink_ext_ack *extack)
  {
--	return (phys_addr_t)addr * addr_unit;
-+	return min((phys_addr_t)addr * addr_unit, PFN_PHYS(max_pfn) - 1);
- }
+-	const unsigned int tseg1 = bt->prop_seg + bt->phase_seg1;
+ 	const struct can_priv *priv = netdev_priv(dev);
++	unsigned int tseg1;
+ 	u64 brp64;
+ 	int err;
  
- static unsigned long damon_pa_core_addr(
++	if (check_add_overflow(bt->prop_seg, bt->phase_seg1, &tseg1)) {
++		NL_SET_ERR_MSG_FMT(extack, "prop-seg + phase-seg1: greater than tseg1-max: %u",
++				   btc->tseg1_max);
++		return -EINVAL;
++	}
++
+ 	if (tseg1 < btc->tseg1_min) {
+ 		NL_SET_ERR_MSG_FMT(extack, "prop-seg + phase-seg1: %u less than tseg1-min: %u",
+ 				   tseg1, btc->tseg1_min);
 
-base-commit: 1bf8555f485409fa2e71c110155a355c07664f94
 -- 
-2.47.3
+2.53.0
+
