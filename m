@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.117
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796568137;
-	b=vYn/GaTksVrs9Gu872eHMxBMgGbFyPnyfeaAxTVG35GqBqmhfgYtK4yMH3rNiQ4nye6u
-	 lTxTXYKujJWdiFCWjacUgfWGV46HG//hpKZ825WVIoG3GYXEuMpG4oXeDdz8qfSq2RUEQ
-	 wefKXlBfXP+9jO0CRJmD7F4fYvtTxc7XWHXzr6P7cUjAOfH2j8pTqqNSZVbhz6TRI1C4a
-	 Y4H2UorPAg/vqVi4etHSgbPmhCUfIRBgP9AejROeHfjtLz+pR06FG2ewQmHt83odGNQtR
-	 bOmlmJlHYO0zBiSKEAVsoNZlJMLhETygxqhyqBdxmRLhTTxNy5omn5m7zGxuLqLu76g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796568137;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=jSnd4SKjfpiAufpNi2F9PswTY068UpBY1DA8Fs0AZuw=;
-	b=kpGiL717GP3gSklviRSevWE5ND/wG1CQr4jToC8QJK7sYYLfp+lbwR/QmdtEfFmy+3oH
-	 bfF7IJF4xaNQlOfli+P3c4qX4D3ZqyvLg1PtXK3BaMB4ffrWJ1+iKXJrPCaYORqw2bQXq
-	 yy2wOdnfgei3g0VvIh4KGLHaIYO9VrsbbDwkIvwwxm7vhuGD8kcW/pQ14wSF8UMXfDd/i
-	 XQEbedr4PVukj6fM8qM4/Sbdzxb+tGroBmcL2eYxtk3GEjkD7xEWja8D4D6QIV/Q0kx6W
-	 MY7BxH26iopaHV8FVo0qKmH4oIqVZFg89p6rteRZ5f1u5gJO8qjySpUjT5qWbsSeBtA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SQ+hlZ6C;
-	arc=none smtp.remote-ip=91.218.175.117
-Received: from mta0.migadu.com (out-117.mta0.migadu.com [91.218.175.117])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796568194;
+	b=S/z7mJuyzUMTHzTFeCuLemJ0mNWEK3VUiJWKyQ1A38FoGVaAvtQz1H7qBrqyvZgdaCLR
+	 mT5tr5bGnvdz/VlBC7AgZd8DEe5W8Rc36TV3C0Aq3eVju0ZFd4bNHNokInM9Sl2mEup0d
+	 g9dj88g/o4xbzdtuP8ywbbVHy9uuRCsTASM8W4e81YnXuOtKuM+NzDjujLFivwfrEXpAM
+	 Qoiu7Bfz+Im+NZbVxb/C0BnoooGbtOAj9uH/HblS/WqikPPSe4ytN+7B60rRiTZQE1vtJ
+	 bR3YZsAYtbFJUDsNEodFSZj24+WI07HoC68HZwEHUgEaUPXLpIAASCZ4eCVvtZ0Xccg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796568194;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=2UcjLzZydRnGt3vEc/o+esIn0CM/yNJv/kpdqU37miQ=;
+	b=VAMNKuxUvpHtBvng/9OmQaxfygHumT+fI4s7Wk7MDEp0U7H1BTFxK1tFOhMZJ+JHKKoJ
+	 hVqcOVGvaCBvFRNFW5k2eYNe/x9nrzUu+CEIbofPZlEu3EF+abKcIUFyTGPbux7NiptBy
+	 JfQUUDL+/6BZ1aUGc2CwgN0WDF/Rcw85mjdfHVa5slDxm8SWqex94WLbWcDu8XmNR1Y4/
+	 V3TiFTqvkgEDKXwW7T7KUCVwzJ2oNgeb0nuGC9NTQBSA0NLqM31Il6ubHO7lNBTPdk5JW
+	 dBhOnXkj/NqOytsLNRJ7/0inP+fEOCVGXTKPhcJEQOa2IK90eiG6gmC+BShhiwrJDcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=k8tURcH3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 858F3606A31F
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 14:42:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 858F3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DAFD606A321;
+	Sun,  6 Dec 2026 14:43:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DAFD606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SQ+hlZ6C
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=jSnd4SKjfpiAufpNi2F9PswTY068UpBY1DA8Fs0AZuw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796568134; v=1; x=1797172934;
- b=SQ+hlZ6CmohGsJtUdiaxkyato/Kwhy3tKWqpKLBLcjA3rBZoX3/z3wRB4ibt3Tfxj34wBndS
- ljZ7BWmXNwGW3PB9KDEtFOeteZZ5REDL8Fr/WQOoV9LowjxdhNqVO3p+QJK7+saJm9x9pMf+9M5
- 8yNMRSbSi98f3cS3wnnxLEQI=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4fcd14aa57465c50;
-	Sun, 06 Dec 2026 14:42:14 +0000
-X-Mizu-Trace-ID: 4fcd14aa57465c50
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c344fc3e3aso7613e87.0
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 06:42:13 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGz4rl+OO0rkHJG8vAQ0+Jehz6lj6640+UnRwquRgEAC+/9UYktGgJFQ2gSbN9fUBVZpBbKqXY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uELR7M/B9op3zfcEJT87s1qaoKHtNsMZ5Fojd0sLrke9Ch9Zoko
-	aCXh2rHhqz0AiMDV0QP5b6o/hl51UDoEAOUKyCSSOWU2dfeV4kZMTBdrjsfSRbsNVXes70zZUIk
-	WxdZrQ8EKxQvF0romKOpjaMMLJkYNM1eG+32EPTFu
-X-Received: by 2002:a05:6512:15a2:b0:5c3:9e8a:9619 with SMTP id
- 2adb3069b0e04-5c39e8a9918mr4489e87.33.1796568131038; Sun, 06 Dec 2026
- 06:42:11 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=k8tURcH3
+ARC-Seal: i=1; a=rsa-sha256; t=1796568176; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=hDtBhk/Q8Zg+aAVSYJR0fCmEWiYeHl+eACrfPdtyl8Oythi3dL7ha2AIyXi2ipIGCUTkiEzDlfv4lhs1Pouq4nAXVQTcCAwpO6LYzz7LRlUZYlF4AEMBs3SL1oIl9jgG6ylo2mrjdwFoF9kLaRYWao1ZiC5sT1D2eGO/bshaTKs=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796568176; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=2UcjLzZydRnGt3vEc/o+esIn0CM/yNJv/kpdqU37miQ=; 
+	b=FQMoxinmtHk15+YLRQOXUBG7wq2jp8zhuG7ifKOBsYw3yRc0BAuGWLgjoyto0Hryg6gk6KfSDTqcLRRwWmFZjOlSCYKn+C1fiIcVlFy/3K/L0TqpWkZvOJQOYvkmJIJBFbtnphdIhBsxWlw1ejWZFbKTA3ds/CP7dNKGDCoNvWU=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=benjamin.gaignard@collabora.com;
+	dmarc=pass header.from=<benjamin.gaignard@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=k8tURcH3e3ijqzzKGrLfaFM1gQoMQosJ34fYJfR5JR7E8PnQB48zxqHUir1qVODyjTFRG/ygR3Ka7VmOfzHilt1p1uTiJS2G1EFG3ESCIp5g1+D3VoJBsa0N1a6jGhMwzSc7WL68lY5jvgA+W1tIEpNTttyo4u/StwBW3bGz4KA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=2UcjLzZydRnGt3vEc/o+esIn0CM/yNJv/kpdqU37miQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796568173655195.08523261636594;
+	Sun, 6 Dec 2026 06:42:53 -0800 (PST)
+Message-ID: <aa19d9be-5490-46df-89a6-b203fc38eb6a@collabora.com>
+Date: Sun, 6 Dec 2026 15:42:50 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,38 +58,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204091225.775137-1-sesame_h@qq.com> <tencent_D220D7CF2E1652BC42B9CA0D60E9DD43C908@qq.com>
-In-Reply-To: <tencent_D220D7CF2E1652BC42B9CA0D60E9DD43C908@qq.com>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Sun, 6 Dec 2026 14:41:34 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
-X-Gm-Features: Aa3M54qVv2_ww_UW3VkmlDf3fq40yZSaUk94TdV3EjMyRenu7exDcO1CobNwEDc
-Message-ID: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
-Subject: Re: [PATCH 1/2] KVM: arm64: Trap RAS error records whenever the host
- has RAS
-To: Minhang Zhang <sesame_h@qq.com>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Joey Gouly <joey.gouly@arm.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Cornelia Huck <cohuck@redhat.com>, Christoffer Dall <christoffer.dall@linaro.org>, 
-	Dongjiu Geng <gengdongjiu@huawei.com>, James Morse <james.morse@arm.com>, 
-	Ben Horgan <ben.horgan@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	kvmarm@lists.linux.dev, Minhang Zhang <zhangminhang@kylinos.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: verisilicon: av1: Set the monochrome flag
+To: aiyengar1990@gmail.com, Nicolas Dufresne
+ <nicolas.dufresne@collabora.com>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner
+ <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261205-av1-mono-flag-v1-1-ed0773444996@gmail.com>
+Content-Language: en-US
+From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+In-Reply-To: <20261205-av1-mono-flag-v1-1-ed0773444996@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hi Minhang,
 
-On Fri, 04 Dec 2026 09:12:24 +0000, Minhang Zhang <sesame_h@qq.com> wrote:
-[...]
-> That capability is only registered when CONFIG_ARM64_RAS_EXTN is enabled.
-> On a RAS-capable host built without this option, accesses can reach the
-> physical error record registers instead of KVM's emulation.
+Le 05/12/2026 à 13:18, Arun Iyengar via B4 Relay a écrit :
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+>
+> The decoder's monochrome flag is always cleared, so a 4:0:0 stream is
+> parsed as 4:2:0 and decodes to garbage. Set it from the sequence header.
+>
+> Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 
-Can you please fix the VDISR_EL2 save and restore as well, in a separate
-patch? It's also keyed on ARM64_HAS_RAS_EXTN. With HCR_EL2.AMO set,
-guest accesses to DISR_EL1 are redirected to VDISR_EL2, so a vCPU can
-read what a vCPU of another VM wrote.
+Nack.
+If you want to improve monochromatic support you should add a grey pixel format
+before and make sure the driver only enumerate it when V4L2_AV1_SEQUENCE_FLAG_MONO_CHROME
+is set.
 
-Cheers,
-/fuad
+Regards,
+Benjamin
+
+> ---
+> Tested on an Orange Pi 5 (RK3588S) with fluster av1-1-b8-24-monochrome
+> and av1-1-b10-24-monochrome: luma is bit-exact (was wrong). The chroma
+> planes of NV12/P010 are not written; a GREY format follows separately.
+>
+> Developed with Claude (Anthropic), which wrote the code and the commit
+> messages. I reviewed every change.
+> ---
+>   drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+> index f143df99cdb5..6c8c3f7de2dc 100644
+> --- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+> +++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+> @@ -1259,7 +1259,8 @@ static void rockchip_vpu981_av1_dec_set_parameters(struct hantro_ctx *ctx)
+>   		hantro_reg_write(vpu, &av1_force_interger_mv,
+>   				 !!(ctrls->frame->flags & V4L2_AV1_FRAME_FLAG_FORCE_INTEGER_MV));
+>   
+> -	hantro_reg_write(vpu, &av1_blackwhite_e, 0);
+> +	hantro_reg_write(vpu, &av1_blackwhite_e,
+> +			 !!(ctrls->sequence->flags & V4L2_AV1_SEQUENCE_FLAG_MONO_CHROME));
+>   	hantro_reg_write(vpu, &av1_delta_q_res_log, ctrls->frame->quantization.delta_q_res);
+>   	hantro_reg_write(vpu, &av1_delta_q_present,
+>   			 !!(ctrls->frame->quantization.flags
+>
+> ---
+> base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
+> change-id: 20261130-av1-mono-flag-d6f4a2a921be
+>
+> Best regards,
+> --
+> Arun Iyengar <aiyengar1990@gmail.com>
