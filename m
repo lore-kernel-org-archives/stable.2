@@ -1,63 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796595480;
-	b=IYZBJZcmO0X2tsisICf7E6GYaUvCKX/QcBrRF1Af+msfWWyy2a637gjirEMySfRqujIg
-	 YeN4HLKjeMhEYKCx4VIHypLYweolkSqtzVimfVQa0imOenjbRSufBdBGI/wZ2IsrblVdy
-	 B4067ZJ6EqDVI8KcSRFI2vvNi74g2QaRPR8pUwGutDHLrSzBZmzsLyTZZQ8cExab5Q3UX
-	 VxnJ0VXJxs7DpfuBexkVGp9K9DvXii7hPEutJ+f9jHyMIYpRqplcAhvEuVlpFiG5EN9dy
-	 S3HaoaUrEAam66M93D2UCYNUUkfndVY87x35T+RZiuIw9KcTw4BjKeLJC0CydkOEU+g==
+	t=1796595759;
+	b=4fBq5W1gjiTbPxlOsbD16NHGRcLyEFyJvQal+gPgO5SHyxsoB8+98GJaKaoF2irsaaSM
+	 6fuRStBM0zhg0obOOB4+CrxdiYlEPfxAcB28+24VcxQPtThytcPwcA3V0My6mMjAg4dXH
+	 AGtbpnJQliFnvotanVSP01eQCdjpXs1B738fHMm7/gZVolOf+cqHiaeMijd5WiQj6+d9M
+	 Fypbq5WUSmBiiwK4gkLWkWPeyrb2NkkBodcmm57kKfzZmKtWAoOaQ16OyH1cciuuYV9LZ
+	 7+qV4H8fmgWsMyLQkDM5h+BL/qLFXdNErxpMU25Yuvgr6VWMfhao02XdQXK85nmIcqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796595480;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Last-TLS-Session-Version;
-	bh=M0DdyRp6TjL2jcPCBImk44Rj3b6x3kwqSCQo53iE4FY=;
-	b=BuG0WpHLvBqEevYCgr41jX2MWhUSazVKnWTLRyZK3QHe7GPA258NfgLwje4qwy1qUZ1O
-	 Fu1PcB9o99xd+m6kIPwmzVwem1bTp5apugaWZdDNjmp1ekDb14ayluntqRPtFlzZhbEdo
-	 gmv4QurriYvMGa731CLacO08yiYwYvwu94mg5eTV8gcMnwBzPdg/XPxeFWDqA1y3+17dG
-	 2VOSh6ounSFRWQxIhtBNvbMcq5taLxGv4OeJSX2sO0I2Z9FEqBF5SS4s1NhR885BzOCZC
-	 PbX9E2CX7lYq4/RYM97Dwx9WOpcvHTjrYEwzdHD4FhHusKl63ODpiRmLE+QaRpLgszg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796595759;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kr4Iaj6fhf8v/iTqZEf5zgy0YauKHYdlHuBnJ8+s4X4=;
+	b=j3KzxPP4nyFFgdSfe1SP5Cb6tuR/xVrP0ooX3YXrPYULaVqnj64UDCK25yAda2Vaz+jd
+	 Njjo4D6o+dAxivVyO45d+HEHbIYdQ+LFHcCBJjpOapRYoxj8NMkR2elWg10DluHfCZDO2
+	 N9l2SJbLFIHvXwPZ6YxxMz59luVTgef+quZyHZhAePJ80GHa6fMmRZTBu4n4ufyVfPRqs
+	 36bz/0sq8m1cYesoqf5ctd80pxVzJyWzrCLTxChYvhSUmEq5JckCXNPhaFWD7DcnVWSHJ
+	 qRLTf8lAILKb0/QpdmsXeJo+Meulyd5G0pVJKybmDU7bTiWB/XPW7cQL/SnE2snsDNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nabladev.com;
-	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=JR42XWVK;
-	arc=none smtp.remote-ip=178.251.229.89
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I7zz0K93;
+	arc=none smtp.remote-ip=91.218.175.193
+Received: from mta0.migadu.com (out-193.mta0.migadu.com [91.218.175.193])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75378606A31F;
-	Sun,  6 Dec 2026 22:17:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75378606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C38D8606A321
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 22:22:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C38D8606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=JR42XWVK
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 23051110505;
-	Sun, 06 Dec 2026 23:17:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1796595473;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=M0DdyRp6TjL2jcPCBImk44Rj3b6x3kwqSCQo53iE4FY=;
-	b=JR42XWVKO9apZf3HYNTr8C6yVA4y0bZYlorr9a8fM+24Dp92hBe2CdeSh0wg3XGub9FYOZ
-	HhzVjG+CEdO3tW6OuoDQ2pw+JQNvLXyD2lB0Olvnvs+JMXb67ccL6xfi4PL2iPfl2uKabP
-	EOacXw6yDqJEOkVMGIiT5RXPvqSCEa+jqkHwKMNxKE4ts0Qboly+THoew+5LzTE9Q1YxlM
-	zaXyOchp5dxxj6CINm2VPxbqG7FannKNZDXFFRNMk19u4OPNV2nYs0e0a+mHuqisr0lScT
-	02vajMrr+5wuqQcP9sDXUo/yznFxBg5YbXuH4zDDlxXDrJks5CZlwe1uif/P3g==
-Date: Sun, 6 Dec 2026 23:17:51 +0100
-From: Pavel Machek <pavel@nabladev.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
-	patches@kernelci.org, lkft-triage@lists.linaro.org,
-	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
-	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.6 0000/1167] 6.6.164-rc1 review
-Message-ID: <axXfD1S6WMqYGO07@duo.ucw.cz>
-References: <20261204100702.047403948@linuxfoundation.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I7zz0K93
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=1oqy1rBQ0CP3/Emq3ODMjon0Tz+IzbKcNmGBEeJq3vM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796595756; v=1; x=1797200556;
+ b=I7zz0K93RZEzMMsoDNWZhNIext574sLN9E3+5pTRzaZHWH2WK3PqwViucWZYG8AZ3J2w5iqZ
+ gcohkH8si01xnCVPv6kZ+c07IGQO63aIqHKssHf69j7b7OJYiRGkkHcR4aluWFbrAa538q4Vy9X
+ tAkSZ+Dn6NfufjU56V2HxuBk=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e0a9cfb183a1331d;
+	Sun, 06 Dec 2026 22:22:36 +0000
+X-Mizu-Trace-ID: e0a9cfb183a1331d
+X-Migadu-Flow: FLOW_OUT
+Date: Sun, 6 Dec 2026 14:22:35 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Tejun Heo <tj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, 
+	"T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, 
+	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 02/12] cgroup: kill a child forked while cgroup.kill
+ runs
+Message-ID: <axXfOVnjZMvCOqEH@linux.dev>
+References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
+ <20261204184041.1489976-3-shakeel.butt@linux.dev>
+ <1ad048b68bbbc3d89b6cc388190e2ed3@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,41 +72,40 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="0WKUlLUybuDrYBa4"
-Content-Disposition: inline
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-X-Last-TLS-Session-Version: TLSv1.3
-
-
---0WKUlLUybuDrYBa4
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <1ad048b68bbbc3d89b6cc388190e2ed3@kernel.org>
 
-Hi!
+On Sun, Dec 06, 2026 at 04:44:21AM -1000, Tejun Heo wrote:
+> Hello,
+> 
+> On Fri, Dec 04, 2026 at 10:40:31AM -0800, Shakeel Butt wrote:
+> ...
+> > @@ -7208,7 +7220,8 @@ void cgroup_post_fork(struct task_struct *child,
+> >  		 * child down right after we finished preparing it for
+> >  		 * userspace.
+> >  		 */
+> > -		kill = kargs->kill_seq != cgrp_kill_seq;
+> > +		kill = kargs->kill_seq != cgrp_kill_seq ||
+> > +		       (kargs->kill_seq & 1);
+> 
+> Odd while the walk is in progress and a reader that fails if it was odd
+> or changed is a seqcount. Can this use one instead of open coding it?
+> Something like:
+> 
+> 	/* __cgroup_kill() */
+> 	raw_write_seqcount_begin(&cgrp->kill_seq);
+> 	/* walk the tasks */
+> 	raw_write_seqcount_end(&cgrp->kill_seq);
+> 
+> 	/* cgroup_css_set_fork() */
+> 	kargs->kill_seq = raw_seqcount_begin(&dst_cgrp->kill_seq);
+> 
+> 	/* cgroup_post_fork() */
+> 	kill = read_seqcount_retry(&cgrp->kill_seq, kargs->kill_seq);
+> 
 
-> This is the start of the stable review cycle for the 6.6.164 release.
-> There are 1167 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+Thanks for taking a look. Will switch to seqcount in next version. I will wait
+for your take on remaining fixes before sending out the next version.
 
-CIP testing did not find any problems here:
-
-https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/tree/linux-6.6.y
-
-Tested-by: Pavel Machek (CIP) <pavel@nabladev.com>
-
-Best regards,
-                                                                Pavel
-
---0WKUlLUybuDrYBa4
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaxXfDwAKCRAw5/Bqldv6
-8msgAJ49wRHAvrBqgWe4NMMz11lXPGDCeQCeO6ru2UOFCy8Y+0Si/qHWu2p/Pss=
-=H4Cz
------END PGP SIGNATURE-----
-
---0WKUlLUybuDrYBa4--
+Shakeel
