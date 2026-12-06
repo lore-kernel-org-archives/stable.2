@@ -1,103 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796530921;
-	b=jnv0Vu9IJg1fvkguchCwz6GQXtF5cUdCW9UeoQzbpNeS1jctHotkDixUKXNOMgGWPGdD
-	 QYEl4WBf/AQTxSmOMH6phLtrd8MQ8IraK0DuQTMmcC6lM8/vxKhUMAtclyiKYybW7jRYY
-	 jV5T4jvmhdrJOzyq8s9Wn6AMYOCbP8jpwGhucSe4NNBF1eKwL2dpGJLIJ8aZbbgoxvhBa
-	 Mvt1p6DWA2lWrqtZdeiZz4VJKwoeS0q06B+Sr4T1KYqjhu3UxlekoIWmO9DeBkpEyciYI
-	 2LphW5rKzZqor8c2kdgWv507K+qYbCt8xTAjpEFiePNCzlpBwZkMwdV2S91I75kl9Vg==
+	t=1796531302;
+	b=Iw2Pffz+L9Tm23t5jLAxhUTmPUFWyT+8arqu2X0PvkTNPfHB+9NuoOOQ/FhKLZrwit03
+	 K+VI7zQ/4le1hK3S2ykhqshvvI6q8qxY7SZKYr2P/A/RXOrmEfkx2SotLmJbSvQJiNBTr
+	 AeSiSdWA0RgvUEtnQ1Ar9qPmsh4N39CMAnwhLhF9W56ng4a2HthX4KMvin+pYhzfeq/4g
+	 C9/JLbbmS3e6LX8cMoXdbwPps3KAoSLRuVleTpfjGbrPUS9tUrQ8XkhBzvUfY2e06bsoN
+	 LYhFZudAZktkjeV5UVNpA5y2BHZ79whE3SSiqvdTz721+3hxHB4Vb9/zT4ozy++acww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796530921;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=In3nX5z1wvHGAvaNUEckwqhLuN+HB57cm3BNVay8CtU=;
-	b=Hp6yHHw6FB2Ml3w9xcQ+15fURQcCAy1oWHrEGj1zP6QL9zbY3kPdrgZvzyysccOk3WnY
-	 zigWDw6eyqVTPXPuDrxT/yinUqYuqhuVq1UoYCdNzVX7C7CPVJGGJ97GZrqUd1DRc65Hm
-	 xY7axSIewJPNgCkTItUg0BrsacHoXIFBGKf4jMQsL/XbmAlqyDGVj7AYfuQ2wGWHmkcno
-	 h4nDNqeE1AG/1Wde8eMEbttFjiO7qbuWGlePakLUrIRzZ6rHD7t6SOdZSLn8Uqto5gBrm
-	 f2iCQ7Mzsh3rCEaQIEnK6pVPz5ywHar+b9sCT72z0FZ8HMYTRiqHC0WK9OOez1/lzcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796531302;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=ANXw4iq0N8WtZeS516phdpRQONSAD5XXnsOoiBITheY=;
+	b=Kh7hwM9tnh2K4Wxs09OlX9k23xFYZFEH59OO0Ly8rwYJQAStC1rbMhzZJMJPdBFPzJPB
+	 aWgY/WD8PA5A9gD5bNUlMWxQ0m3WRrR2e6YHORQJkC4QSPaWUk1Wk2oxrIZ7VwVpQ8mQy
+	 lMkflmpMGMgi9G3zXXQrWfP92MNEx6y3STj9r0K2vi5w8+/+PRuy+2Nrify9t5s+BlLjs
+	 VOTpgCPdG0N70bS/2RR7uWnveyuvM5fg4yXQ2mQom6rNt6eyjDqpFsS9h9USK5/qIbzjl
+	 paAZ+xJ6lXkGXZ1ApYudCtuNEVY/tA9tyzpHzKyUM/2htAlN/kecdZ1AA2FdUbFL7Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jeyNdBSV;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Sts/DPvM";
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 926E0606A321
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 04:22:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 926E0606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 945DB606A31F
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 04:28:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 945DB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jeyNdBSV
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38747f42472so3680253eec.0
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 20:22:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796530921; x=1797135721; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=In3nX5z1wvHGAvaNUEckwqhLuN+HB57cm3BNVay8CtU=;
-        b=jeyNdBSVPSC3TsOUHCMVh6MV7BEfUkFK+9TvxDQuW1wFPf5/dCUHlzGmV7pFbZ8zyl
-         BwhILV6H3+aBD+Uh6PzXdyEMj7IhUCUSoXKHiIVahzhlQgeuVOJH69TFMnJzKJWfcLAm
-         bRzRcuE2oedap5zniNWqDQq9epAtHtGYjx90IwjZsARtngRaemYEITCFpTisczOcGrmC
-         2r7LEwA6CI+IC1dZ5K5Vf2x7t2aqkWivnSlPzvJGj0PLMOggs7/zKiRmCPZH1mqWbObr
-         4Sr+mlSGaXti2238+flgmA2KdYhbRkl0Q7vQvTATP54G1EG8q8iTumN5P1fKDRvZtn05
-         9U/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796530921; x=1797135721;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=In3nX5z1wvHGAvaNUEckwqhLuN+HB57cm3BNVay8CtU=;
-        b=2PIumTi4tLDOzdtGLqNXtuO1jly0r/eqm4kTwzQ0ifV9N7dzm9EpCyTUV2M1bEHIhK
-         9GFdlFRp+DZOWXOqXWTyQtiFtMN7GPtIg8tYAHfKNLGYvVUaJknBkP9SfehG/ADJUVHW
-         KQO4Sc+Sy5GqP84mDha6xWwx0PVKXolZIwXLIxrnDDvozmnszQ8St7fwbO6KMsYZKhCp
-         D8YmrysyT/RsyvURqYmJ6Y7HRNRl21wTUW+C91WPRnevh2OgMAWoeJlcsIYHkn348nx1
-         YokvZOXpUrhTdyP9a4IrdNf/Ykj2HPDnE4veJ6vIbyNkZNgZHXYtk8185+2VzeT6lhV+
-         rlqA==
-X-Forwarded-Encrypted: i=1; AL+hErH7KgcXW7K3eskvlIIW9H+XzQrmz2ogMx/te+6JT477wGZm1R2cI0qMQek8/FGbtNAgvqARNCc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0WYT5wyxobzijFfc9cva8ap1OJohaRgOaKfmYHudrxWmG8uHA
-	tKt9l6sUy6vmZcZ40cGXJuYsR3szs5mWUFL4S7SbNkLam/JTYvE8ZyZy
-X-Gm-Gg: AZFdTZdR+olDrRenQymdvStv/8p8AjtFXaDyA/k0wK+B2RYIouuabbE/A2NjW6EtQVP
-	zOGbZhjK25EhcJ0rl1LWybjgYpLg37gQGOyMI7ZOS+qSJIEFtLZum9bysrwp7Cn+iazP3i2VCfb
-	MYSYBdkDqfQydnQn61UjB5ciUXFUbv8Jo8IFkN5UKT64MfWHjH0H9WaoXX8ManZpHJPILz79EHS
-	+/BkBRiXOBnE8lUpXTPx4slsENInF/Ykk0mWCEoKaOtp7yfsUoyzTH9C5+vtB4J8/HJd4hTfWIa
-	Yei7CMzxoWR2bjX6lVp9Q1LKtvckIr7yoNQeDyJm+Qj+cgdRhSu5wWHjY3DtKUdeCCP/srt8pk7
-	+tIG+SgIGQDLFPioSTlec/7G4iKijgphrv4sH51y/cj8n0V7rYfl/ko/i539ddojYkdS2zUKMkm
-	hBF5hZA/+AyKG95X2oiDSQ+bHnwA96KLau9oMHBSor38H1RCpiLX1UUqFS4AiLb78p2xCJhaGHE
-	3vfKWfWYdRGZBmhFk4QL+bgdQpV9wdXxLTStiq7DCbRdo7VvbXklZ6/pbxfOOZM4bItHdKp0R5b
-	zoVVvCdclywuZBrZVoakivA7aVTryOmdKUpJu4fphzM5uhVF9bzoPoXU4XFll0wjjg==
-X-Received: by 2002:a05:7300:e116:b0:386:b429:fe0 with SMTP id 5a478bee46e88-387521656bcmr7441758eec.16.1796530920508;
-        Sat, 05 Dec 2026 20:22:00 -0800 (PST)
-Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207adecsm28661760eec.3.2026.12.05.20.21.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 20:22:00 -0800 (PST)
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>,
-	David Hildenbrand <david@kernel.org>,
-	Jann Horn <jannh@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Kairui Song <kasong@tencent.com>,
-	Kefeng Wang <wangkefeng.wang@huawei.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] mm/mincore: check each page's own swap slot in a large shmem entry
-Date: Sun,  6 Dec 2026 04:21:54 +0000
-Message-ID: <20261206042154.2023282-1-hang.zhengyang1010@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Sts/DPvM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=AN
+	Xw4iq0N8WtZeS516phdpRQONSAD5XXnsOoiBITheY=; b=Sts/DPvMvbE8YVkN/u
+	StK6mIEzzRKmi8PLhDru/mT6pnjRBW+eClcEut7MY4EuO7E769xDKbxY1eK6Q8TU
+	Y2Nks2lqENstDOewNid9lf7yxAZPclrzIwAG3jkjHRIqJJIrluVADO6r7cs9ogd7
+	fd05qKjgazUD+yeLnUC5+tUpw=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDnT9hM5BRrBZe6Ng--.39036S2;
+	Sun, 06 Dec 2026 12:27:57 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Lyude Paul <lyude@redhat.com>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: dri-devel@lists.freedesktop.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH] drm/nouveau: reject zero/one-sized overlay destinations
+Date: Sun,  6 Dec 2026 12:27:55 +0800
+Message-ID: <20261206042755.38-1-shxzhaosr@163.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -109,105 +62,62 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnT9hM5BRrBZe6Ng--.39036S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uF13uF18ur4rAF45Xw4rGrg_yoW8CF47pa
+	1fGa4a9w45Jr4I9w48AF4YyFW5uanYgF4agry5Cw1Sq34FyF1Yvr4I9w1a9r43Jry7Ww1f
+	JFs7tr9xZr1xCa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piQeO7UUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7Q0samsU5E1+lQAA3b
 
-When a large shmem folio is swapped out, the page cache holds one
-multi-index swap entry with the swap slot of the first index.
-mincore_page() gets this entry for every index the entry covers and
-looks up that first slot in the swap cache, so every page of the entry
-gets the answer for the first page.
+The pre-nv50 overlay planes compute
 
-The swap cache can hold some slots of a large entry but not others.
-MADV_WILLNEED on shmem reads in only the first slot of a large entry:
-once a 2M tmpfs huge folio has been swapped out and has left the swap
-cache, MADV_WILLNEED on its range makes mincore() report all 512 pages
-resident, but touching page 255 or page 510 still takes a major fault.
+	nv10: NV_PVIDEO_DS_DX = (src_w << 20) / crtc_w;
+	nv04: NV_PVIDEO_STEP_SIZE = ((src_w - 1) << 11) / (crtc_w - 1);
 
-Add the page's offset in the entry to the swap slot, as
-shmem_swapin_folio() does, after checking that the entry is still
-there.
+crtc_w/crtc_h come from the legacy SETPLANE ioctl.  __setplane_check()
+only bounds crtc_w/crtc_h from above, and verify_scaling() compares with a
+strict '<', so crtc_w == 0 (nv10: 0/0) and crtc_w == 1 (nv04: x/0) reach
+the divisions.
 
-Found, fixed and tested by Claude Code, I handled the review process.
+Reject a zero destination size in verify_scaling() and a destination
+smaller than 2 pixels in nv04_update_plane().
 
-Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+Fixes: 515de6b27f96 ("drm/nv10/kms: add plane support for nv10-nv40")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
 ---
-Tested on mm-unstable 2d2d9f22c9c7 in a KVM guest with KASAN and
-lockdep, swap on a loop device, zswap off and a huge=always tmpfs. A 2M
-file is swapped out with MADV_PAGEOUT and memory.reclaim, then gets
-MADV_WILLNEED. In three runs on each kernel, mincore() reports 512 of
-512 pages resident without the patch and 1 of 512 with it, and touching
-page 255 or 510 first takes a major fault on both. With huge=never both
-kernels report 512 of 512 and take no major fault, and the mincore
-selftest passes on ext4 on both.
+ drivers/gpu/drm/nouveau/dispnv04/overlay.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-This only tests that pages whose slot isn't in the swap cache are no
-longer reported resident. I couldn't get a slot other than the first
-into the swap cache while the entry stays large: MADV_WILLNEED reads
-only the first slot, and with swap on a loop device a fault on a later
-page splits the entry. So a later page being reported resident from
-its own slot is untested.
-
-This leaves MADV_WILLNEED as it is: it still reads only the first slot
-of a large entry. The patch applies down to 7.3; 6.18 and 6.12 need
-their own versions, which I can send.
-
- mm/mincore.c | 33 ++++++++++++++++++++++++++++++++-
- 1 file changed, 32 insertions(+), 1 deletion(-)
-
-diff --git a/mm/mincore.c b/mm/mincore.c
-index 0fe50f8a7e62..249078990071 100644
---- a/mm/mincore.c
-+++ b/mm/mincore.c
-@@ -85,6 +85,36 @@ static unsigned char mincore_swap(swp_entry_t entry, bool shmem)
- 	return present;
- }
+diff --git a/drivers/gpu/drm/nouveau/dispnv04/overlay.c b/drivers/gpu/drm/nouveau/dispnv04/overlay.c
+index 214d511..6261fa0 100644
+--- a/drivers/gpu/drm/nouveau/dispnv04/overlay.c
++++ b/drivers/gpu/drm/nouveau/dispnv04/overlay.c
+@@ -94,6 +94,11 @@ verify_scaling(const struct drm_framebuffer *fb, uint8_t shift,
+                uint32_t src_x, uint32_t src_y, uint32_t src_w, uint32_t src_h,
+                uint32_t crtc_w, uint32_t crtc_h)
+ {
++	if (!crtc_w || !crtc_h) {
++		DRM_DEBUG_KMS("Zero-sized destination: %dx%d\n", crtc_w, crtc_h);
++		return -EINVAL;
++	}
++
+ 	if (crtc_w < (src_w >> shift) || crtc_h < (src_h >> shift)) {
+ 		DRM_DEBUG_KMS("Unsuitable framebuffer scaling: %dx%d -> %dx%d\n",
+ 			      src_w, src_h, crtc_w, crtc_h);
+@@ -383,6 +388,12 @@ nv04_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
+ 	src_w >>= 16;
+ 	src_h >>= 16;
  
-+/*
-+ * A large shmem swap entry holds the swap slot of its first index. If the
-+ * entry at @index is still @radswap, return the slot of @index in it;
-+ * otherwise return the slot @radswap holds.
-+ */
-+static swp_entry_t mincore_shmem_entry(struct address_space *mapping,
-+				       pgoff_t index, void *radswap)
-+{
-+	swp_entry_t entry = radix_to_swp_entry(radswap);
-+	XA_STATE(xas, &mapping->i_pages, index);
-+	int order = 0;
-+	void *cur;
++	if (crtc_w < 2 || crtc_h < 2) {
++		DRM_DEBUG_KMS("Destination too small for scaling: %dx%d\n",
++			      crtc_w, crtc_h);
++		return -EINVAL;
++	}
 +
-+	if (!softleaf_is_swap(entry))
-+		return entry;
-+
-+	rcu_read_lock();
-+	do {
-+		cur = xas_load(&xas);
-+		if (cur == radswap)
-+			order = xas_get_order(&xas);
-+	} while (xas_retry(&xas, cur));
-+	rcu_read_unlock();
-+
-+	if (order)
-+		entry = swp_entry(swp_type(entry), swp_offset(entry) +
-+				  index - round_down(index, 1 << order));
-+	return entry;
-+}
-+
- /*
-  * Later we can get more picky about what "in core" means precisely.
-  * For now, simply check to see if the page is in the page cache,
-@@ -109,7 +139,8 @@ static unsigned char mincore_page(struct address_space *mapping, pgoff_t index)
- 	if (xa_is_value(folio)) {
- 		if (!shmem_mapping(mapping))
- 			return 0;
--		return mincore_swap(radix_to_swp_entry(folio), true);
-+		return mincore_swap(mincore_shmem_entry(mapping, index, folio),
-+				    true);
- 	}
- 	present = folio_test_uptodate(folio);
- 	folio_put(folio);
-
-base-commit: 2d2d9f22c9c7ae457ba93480ba82ebf57cbf0df8
+ 	ret = verify_scaling(fb, 0, src_x, src_y, src_w, src_h, crtc_w, crtc_h);
+ 	if (ret)
+ 		return ret;
 -- 
 2.53.0
 
