@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592272;
-	b=IO1x2NF7p3ZpWcWjK00Fj4dk1WsG3r2IZqu35H4M1m00JwV4AgKPULs2YOASsgZch99k
-	 EcSvCxxREJvQd0KryjI8wJOjQdz+wAQEBbsD3aHE9m88b1iMzpkySQCQrG3uY4nPqwTn4
-	 bz1af5VrG8FOHGI45rBKscsrHzhJEaHytm9d12hXJHLvhzyPcB0DsxM756JaZu+2YlL8N
-	 d3gM4ULny9sXvFSuVAJtuO8j/J/ogRjHN9DOMj8s6SOyT0lTFTAY2U/h2xRvvxZG85VIo
-	 SBB/Ro8O0CuDZMejCu3WWHOxAQZXFVii1gfHTZzhSY/MCiZfYH9JN+Z7/pse72sg4lQ==
+	t=1796592273;
+	b=GfNKRhrr3wy0jb2cZJfIMxVL/oCFAFJ37/D2XiTa0GWQ7PRajZHvVawzAHWLDRPt7f9a
+	 m6GDL6P1fieLlnXFFZ9FS+3dlidXVEb5b+uVoTdTBAnmethPuHnit1E5uDNF4muGciSDa
+	 NK06UzZ1CconTCr0l83IpxHdMotQvizDR9zFkxQA9zb7BO9HNNCGtOg+U/glZstFVB54K
+	 8h6crdTmN6tth5CPX3WAvNNZim33377+OtadPIf438g7Q/RDFSRtZ4tMpeXSH81Bvt8Hh
+	 nxvVeBJj9/P8GzOHzNrSY/y//hDLP/ZDMdt6p5GOmJ8ze7gvUJYkiH/pyHNRe4mYOhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592273;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=oYyVYyr4AOtTSPlpBcGisAU5ji4IwiFrpYV9xup2kp0=;
-	b=Gdamqga0WunD2M4rJJdvBPNZstBHG/4VkUutcSOuLF7+qBrWlqqwDop77y7KPQsW+3O+
-	 ga8y+/gROL5bLANbsBCrWHicacakxP7SaTp7wglQ+BfxZjl2Gfr55kd2cXklM5o1fGceH
-	 oest+NPj+a04ZWyolqJMKD+jKpK3X2ljSy0d++ZPDuMQmTHAkCiqwhEGGoPYUM0ePK50W
-	 kuxElHJWpbBgOoGlOHtfU4TvTFIvqW7J7m3IGCzMQVmp+Nek6kYEx6JblJvq3nUck8e86
-	 rtiUkBt7xyVIZKSgUD8Ef1CxsLJOB0pzgj/QXlU0Zdi4JLKNND+kxuBcNovP14+i+CQ==
+	bh=6OPYt/DkaGrKz4cDqzZv/BNCfxHYiufKZHua84Sw804=;
+	b=wPmZiye2Owk8ANw156tMjaqXPO8ELWtW9FjAePfG2SFxlMDx5l3ywC/dWT+R7kTWi41A
+	 bHUuWVvc1HAvj4nw13DVdSXBc/ykx/V0RoKS0QnQD90ukmgQ6QpyF/MpnbtM7PFQT66nS
+	 HWqdovKp82t1YUil2WZ7y/9BR+srMuFIIi72GcNT3fpadn+P0k7X0G/BnxB49usQYKx0F
+	 3km1BGWcOXdw/wpbVjfNXb7zFXrb0vSPQkr0QBaQUEX+LhokVuzGWPIFlCzqVYbZLVPOr
+	 8UCb4juG+AMR3E21cwaL2VrGswhHGFvzof2RR+/GZUDVOrRIT5A7v0SYViBFN77aQHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcgefcAQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOArZMop;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C219606A322;
-	Sun,  6 Dec 2026 21:24:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 520C9606A322;
+	Sun,  6 Dec 2026 21:24:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcgefcAQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5A9F1F00A12;
-	Sun,  6 Dec 2026 21:24:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOArZMop
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 389521F0092B;
+	Sun,  6 Dec 2026 21:24:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796592271;
-	bh=oYyVYyr4AOtTSPlpBcGisAU5ji4IwiFrpYV9xup2kp0=;
+	s=k20260515; t=1796592273;
+	bh=6OPYt/DkaGrKz4cDqzZv/BNCfxHYiufKZHua84Sw804=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PcgefcAQztzMEBCB6NHIXtcr6WnX/IIaiq7GwaG4dAuhicVmxmDAKt/c8SPHNDMYS
-	 ofGZ2FORuD04TGAOu6xdQ6zlbe5KkcEaFj213gKJOU1iSPGFSjYO2K0LqtTO84C0AJ
-	 qYtn9tXCH2Dkqnb/8XZi1v/yonUkQQTxn/9u9osuHRZgT2HK6eMyINXH2hB42pgsDD
-	 VSSo96W0ex809dPwFhxSwR6ggvOLvy6xy6mSV344zDz+C79z31HJg+jH/yEAckuClz
-	 sE2x8OAACytAO2VTJSsGcZqyHucCaGSxz2fglLD4OliqXTYissQv6uMJ1u+lFeG45z
-	 1u42R1eSGWwdA==
+	b=ZOArZMoptn+MxjX+BJo/k7+EbVk6xpW7+tpZ9G88arQc5/9n73FdB4+Cs9xTGEBs6
+	 0efkV+6EJGnfIbFCaWQ+NUyyXvOU2WLp2F4psZf3oiptrFsCnhHKnomMu7VyEY+tXE
+	 EQwYfp7enZsjyzw6OAeZmVdfYIND+ZNjQcXo/Nwb+yPpH5Lbc/UV70dSfmpAlOFvEt
+	 eJX93o7dGGSTTV9vb5fthzyoGwp/sUZ/IddSEHbBE4vMG4kYScYbJFtnn8aDmPuhxt
+	 Nx6ydr1ulC8wqxSOPED/Q45nYk78hsHyTum4upt7QFYtQuptS3hSW3999LlqHDG0ja
+	 C7rsWFKbUBaZA==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Kaitao Cheng <chengkaitao@kylinos.cn>,
-	Kaitao Cheng <kaitao.cheng@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	bpf@vger.kernel.org,
-	Zhenwen Liang <zhenwenliang@google.com>
-Subject: Re: Request to backport cb339ac61d72 ("bpf: refactor __bpf_list_del to take list node pointer") to 6.18.y and 6.12.y
-Date: Sun,  6 Dec 2026 16:24:08 -0500
-Message-ID: <2026-12-06-1-daily-reply-0017@kernel.org>
+	patches@lists.linux.dev,
+	=?utf-8?b?VmlsbGUgU3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
+	Mika Kahola <mika.kahola@intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	regressions@lists.linux.dev,
+	"Barry K. Nathan" <barryn@pobox.com>
+Subject: Re: [PATCH 7.3 338/742] drm/i915/cdclk: Ignore SWF18 in SKL CDCLK sanitization
+Date: Sun,  6 Dec 2026 16:24:09 -0500
+Message-ID: <2026-12-06-1-daily-reply-0018@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205185145.681529-1-zhenwenliang@google.com>
-References: <20261205185145.681529-1-zhenwenliang@google.com>
+In-Reply-To: <1909629e-0e1e-4642-93b1-1996459f7616@pobox.com>
+References: <1909629e-0e1e-4642-93b1-1996459f7616@pobox.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,11 +66,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Please consider backporting this upstream commit to 6.18.y and 6.12.y:
+> git bisect says:
+> # first bad commit: [39fdc94eced6f42fd25c21e7344012262dc743c2] drm/i915/cdclk: Ignore SWF18 in SKL CDCLK sanitization
 >
->   cb339ac61d72 ("bpf: refactor __bpf_list_del to take list node pointer")
+> When I revert this patch on 7.3.8, the splat no longer happens.
 
-Ugh, why do we need it?
+Ville posted a fix for this, "drm/i915/cdclk: Ignore the DPLL0 override
+bit on SKL/derivatives":
+
+https://lore.kernel.org/all/20261204231720.922-1-ville.syrjala@linux.intel.com/
+
+It isn't in mainline yet. Could you try it on top of 7.3.8 and see if
+it fixes the splat on S3 resume? I'd rather take that fix for 7.3 once
+it lands than revert this one.
 
 -- 
 Thanks,
