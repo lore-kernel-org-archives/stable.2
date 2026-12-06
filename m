@@ -1,58 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796554333;
-	b=hAriJgyvmfQ545RwOErRauOmenj0E0j/fxTDCTktO0UzX8J1+TbR6xdGw2ps8zMwpGN+
-	 J+s+h3ULC1W98siZOs+k8WxsGe7mbUfrhzUne4vbiv6tU67+hrZuiLCZaVwtk3q/vJETd
-	 wW4PEPj6d8Af2qLusVpQ2mszIvnT0/Xc8uHbAbabTV9vYiIsuIJ2/OjNVoCSrOI97pwl4
-	 TNhTbeVEnTcrlnoXAMiVTV/nGvVQUC3UC7NV88ZrMieO+rRKaAbwU8rppqiy+UYRbbSSY
-	 1ldqntJ6rUeweiC6gsGf7tUzRwjYYzDJFESd8ApiTpuBXinXB6O06pz2PgvDSTVjz8Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796554333;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=47bd7hwbM7Pb2Dv5D8DH7/DBG+HbZhKhbXst9eJt7Vo=;
-	b=EBwDH4xGQ1MGyTmd3jRPzgFdKQybjWAH/T5J2TKoU+Xc+H8C1R5hBnGCwNBy/jOu6vZm
-	 LRZsVpTuU10EVVr/IfVLdzKDGRBz1Btfq9OuKvP88uTJjdkCGO5b1KfdgYtWNcQmYu85t
-	 V1Q1tM3JE0QwIoTCs3rTtlBNDlr8pfuj4w+5cH9B2va8O3MkmQa+jmlFogyxTpSK1Oh3y
-	 3lh7s5QOiXprdggX3KN8F2JoGOe+Xx2yd1/F28JQrUCrpt/BDqlBL+K1C8E7wGByd/DdM
-	 ja7HjZhMcdnZqUuSZixi2HpMXCWCVDNQKzThfSraAQ4y5j3YOQWJ7gLPh09F+ANpI3A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PLD5ZJa1;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796554335;
+	b=n2BjePnS+OMTL7doMqCq2z5ARg9a/0EAUJBIPVl6joYcQxiKgEmB+vpnljyPL2bPSsYZ
+	 lGE9Mm9p3/UEjh+ZNjRPZ1DeWgPL9OL8nRMxNV1W06KWxuTdSKLfwhJ6px+iDcyvfUEZO
+	 WnMR4EwoEwGQRn/h5/Tj3muRR+7YtMSbVH6ntLpmz30hSU8IAdMF680rsjTJIzBwuLhKx
+	 3add6kxkap1objJ8BnQ31jK397/3FTt3mXuDwNjtqXZWufE5KRU/t0ZGSjbdT+Byqyux1
+	 PWFjq5C+yQLnJVlp3hHoVKV38gI8gtdD3RcSnN/cEXGV1tc5WzVtI7e0CESllzUV7XA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796554335;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ovayCl5TGtoogx6hl7AZZ7Xy4bhEyCd0WkUHYykv9F0=;
+	b=qBsJSkFs2Bx5WJjrzlxJ9Oiw/zcl8JQyWQdC+blkQsZvn2X0eG7tDWDXVWBjY4OOv3xv
+	 chG/Vc3QgJEPxIY66qxSv+DMrczth9RDDi9f93AonnpP7ZN5NgkWMybRMl1mDGXCj6XdC
+	 1TxtFNgNN7Ag3UV0D+L49XlUbsqoU+4Lfq+qcrgiGkYlTg5/xV3etZQGq6gchwoo7mrn5
+	 VWdyA2na9JbIZWzRsgDy7rWmJ/otdt73JQ+CTvnVpX6b+IDXVxJ7xeueX89jhLF9TLyrg
+	 kwAipBe7wXTcPsGN/Tm5qcVB41Cywtj01H+9TUKVxmrVQM2qSMbWocY9Y2TIitZlZ5Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BH431A0U;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F535606A33C;
+	Sun,  6 Dec 2026 10:52:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BH431A0U
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796554334;
+	b=lmOtJVv6MwF0mrAKpJk2O6VZ7NL//86fZDaZndNkhnSeXgCVHJQUgC9MeXEJBBxZUslu
+	 ZvA++6o04AUqZhPcmken0wliRz6vC8cuySvf9c81TmbAZt4UXLbcbsuEmyOLhoTLdhyHa
+	 mbHWLeu9wlHhSll8MBhb3KwCuGUh0gRxBcU87NK1x3W56VO8JoJpfjuZbj3hCIVJ5mDaU
+	 LIo3tx5s/t0frXNslaOqSQETjAjQCFX7GXCi+sPIQ0vTSW7Z631kb/yB3YSHCoEvgY6wH
+	 MoPEuQ95/VQOAAI5g5WQu5XIYfFb7KQxdI2S7I2oKR2Kz+SE/5XpXU29q6/K55dW4Lg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796554334;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ovayCl5TGtoogx6hl7AZZ7Xy4bhEyCd0WkUHYykv9F0=;
+	b=2Ea8s1m8n0oGSKqNTHUbS89gz0fxRwS9yi0bkeuETIKSCmjQ9r+B1RePK6kp7qtp62Ri
+	 9betnQUAm+ZsVUybubzwR0HUjPjewrLAZIn1r/nbgNtd+LkguGeDX5JxYHFis741kbiAA
+	 pkfB/SfIl7yHnO+mgeve8HhZHlzT8TISSJlbWCV35Oh0/vzV0/B9IPdqDP9iQMGcP80xu
+	 ZQLhI2Zssx/plw+shbxv0/xe56CFf36yUtLrz8QGil8QAS+Lz7k9sMt3UvX50wWKgndvZ
+	 NFcs3uG/QdwkObMYgiX7uUVAskTf+7ggmxJNJyGEiEK90YaSH1NarcFGar5ZbfBoiDg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DF10606A321;
-	Sun,  6 Dec 2026 10:52:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DF10606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PLD5ZJa1
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id BEC0EC026F7;
-	Sun,  6 Dec 2026 10:52:21 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D5AF8604C0;
-	Sun,  6 Dec 2026 10:52:08 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C21C911EA1870;
-	Sun, 06 Dec 2026 11:52:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796554327; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=47bd7hwbM7Pb2Dv5D8DH7/DBG+HbZhKhbXst9eJt7Vo=;
-	b=PLD5ZJa10Em3ZYZwaLd6Als9BMrdMlKHa6Cljgt9SzHF7bqKhE4YffHGTqWdGGLd2GgD2r
-	y+zaYLSlZpDNMlR3BrFMqppRQ0pzjpRVc7OVZ0Eb1kMtTOHN0nNEaJBut0GBn/YWHTvqXh
-	jXMFwlb57TdeE3uLf6iiSeUrdRaUYXNi2UfxHwJiweOtI7Wte1nTTUqKTyImIx+dmtaQD4
-	HL2uVQPoG7MIGVSaMy+0nTQGF37/uqIS1LX/Kux5R91rBB7VpGMKM0uNBUxLqkL+Flyzwq
-	oM/HkUAjJY2kePh19qe+21l82qAoXTMzptHKICwIlXHdk3xfcF6zI+oZf5RcNw==
-Message-ID: <2067aeab-87bc-440f-bed0-d3e20087c129@bootlin.com>
-Date: Sun, 6 Dec 2026 11:51:59 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 519451F0093B;
+	Sun,  6 Dec 2026 10:52:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796554334;
+	bh=ovayCl5TGtoogx6hl7AZZ7Xy4bhEyCd0WkUHYykv9F0=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=BH431A0Urbltq3a55Gwah1qO/NVTuuwRd89Zh8M2yDVr4LHP02u2H06aXt/eKuKcx
+	 xw3INFyN1tL0bvFK2iljZAvvcdwIZIsY3Lsu3gUkSZy4W8amxdcaYvTRLXO67qwZiS
+	 8sQWCGK4RfJPktHs8QoxyfeS/uc9fjK5hnLD+6SlPJiuBnHRA9knPh4pWKSbQokxCe
+	 Qb+tdoaCSL1IsYZm1e123/iKCSYhgTJ6WppxMqmViF6dk8RQjivLLg++hQ4XJ9iXrk
+	 8TarRCj54DBegxvV/ZQkzHnRSF+lDniuelDgqgR09ZaIcu3ndToqew0hWKHcMi9Mph
+	 /pMl4V2Ftv3Xg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A97E850713;
+	Sun,  6 Dec 2026 10:52:13 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: David Heidelberg <david@ixit.cz>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH net v3 0/2] nfc: rawsock: fix teardown races and
+ destruct-time deactivation deadlock
+Date: Sun, 06 Dec 2026 10:52:11 -0000
+Message-ID: <20261206105211.379-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,135 +92,52 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v1 1/1] r8169: disable EEE on RTL8168h/8111h
-To: Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Andrew Lunn <andrew@lunn.ch>, nic_swsd@realtek.com,
- Heiner Kallweit <hkallweit1@gmail.com>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Dennis Piecha <d.piecha@ymail.com>, stable@vger.kernel.org,
- kernel@pengutronix.de, linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-References: <20260925071040.2137178-1-o.rempel@pengutronix.de>
- <33b49886-7cfb-47af-9e71-3014ba1b39cc@bootlin.com>
- <axU4o2GTunolflVr@pengutronix.de>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <axU4o2GTunolflVr@pengutronix.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796554331; l=1479;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=hjWlfkU+U6LerXq1sm/iWlv/x7SMvY4LsqvldqwxZRk=;
+ b=e5k1gdA+xsc+qEd7HmW7ej6Q0HE+EcKAar6i8xtJ64TbcKjukX/cCR6aNJZTVwkBeD3cIOBOW
+ z7TjQ8yytdzDE30NTAz7VrupN0Um3stAeShuubu7yda2RF2DSC/qKF2
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-Hey,
+This 2-patch series fixes socket teardown races and a 30-second
+ndev->rx_wq self-deadlock in net/nfc/rawsock.c:
 
-On 12/6/26 11:27, Oleksij Rempel wrote:
-> Hi Maxime,
-> 
-> On Sun, Dec 06, 2026 at 08:09:02AM +0100, Maxime Chevallier wrote:
->> Hi Oleskij, Dennis,
->>
->> On 9/25/26 09:10, Oleksij Rempel wrote:
->>> Force EEE off on the RTL8168h/8111h (RTL_GIGA_MAC_VER_46) at PHY connect
->>> with phy_disable_eee().
->>>
->>> Commit 202fef9bbbf5 ("net: phy: realtek: fix EEE advertisement write on
->>> the internal PHY MMD path") made EEE actually advertise on the generic
->>> Realtek PHY; the write had been a no-op before. On the RTL8168h that
->>> un-masks a latent defect: once EEE negotiates, RX silently stalls after
->>> ~7-20 minutes. The carrier stays up, no counter or dmesg moves, and only
->>> "ip link set down/up" recovers it; disabling EEE keeps the link stable.
->>>
->>> Root-causing the RTL8168h LPI/RX path needs hardware not available now, so
->>> disable EEE for this version. Use phy_disable_eee() rather than dropping
->>> the version from rtl_supports_eee(): the latter also skips
->>> rtl_enable_tx_lpi(), whose disable branch clears the MAC TX-LPI bits (ERI
->>> 0x1b0[1:0]) on link up. rtl_hw_start_8168h_1() does not clear them (the
->>> RTL8402/RTL8106e init does), so a warm reboot from an EEE-active state
->>> could otherwise leave TX-LPI asserted while the PHY no longer negotiates
->>> EEE. Keeping the version EEE-capable preserves that clear path. This also
->>> covers the RTL8168M, which shares RTL_GIGA_MAC_VER_46.
->>
->> I recently got a bunch of quad-ports RTL8168h/8111h cards with the same version
->> info that you report, and I'm using these to test EEE kselftests I'm planning
->> to upstream next week.
-> 
-> Thx for diving into it!
-> 
->> I tried to reproduce this issue with multiple peers :
->>  - Intel i350 (igb driver)
->>  - mvpp2 + marvell 88e1510 PHY
->>  - mvneta + 88e6341 switch and its internal PHY
->>  - mvneta + 88e6176 switch and its PHY
-> 
-> I would recommend to use some device having a LPI counter, which report
-> amount of transactions to the Low Power Idle mode (and/or reporting time
-> spent in the LPI). For example LAN7850 support it.
+1. Patch 1 serializes SEND_SHUTDOWN updates/checks, write-queue purging,
+   and tx_work scheduling under sk->sk_write_queue.lock, and ensures
+   sk->sk_err is written before purging so woken writers observe the NFC
+   error rather than -EPIPE.
+2. Patch 2 removes synchronous nfc_deactivate_target() from
+   rawsock_destruct() (which deadlocks when called from ndev->rx_wq) and
+   tracks tx_in_flight under sk_write_queue.lock so close() deactivates
+   synchronously when idle or defers deactivation to a dedicated unbound
+   rawsock_wq work item once the in-flight data exchange completes,
+   preventing any race with driver completion handlers (e.g. pn533
+   resp_q).
 
-It does enter LPI, running with devices that have counters show that we're
-basically entering LPI after every frame
+Changes in v3:
+- Address all Sashiko AI review comments: defer deactivation until after
+  in-flight driver completion finishes (Critical), set sk->sk_err via
+  WRITE_ONCE() prior to write-queue purge (Medium), fix race 2 commit
+  description and Fixes tag to 23b7869c0fd0 (Low), and normalize
+  From:/Signed-off-by: author metadata (Low).
 
-> Otherwise, you will need to attach oscilloscope and measure signal on
-> the MDI side. Active EEE will be visible without any advanced equipment.
-> 
-> See:
-> https://youtu.be/jfm0GoPu3jM?si=wHtlgta6Qt2zeJM3&t=1185
-> 
->> I tested multiple loads: just pings, high-throughput tests with iperf3, mix of
->> UDP + TCP +  random delays, this has been running for multiple hours each with
->> this patch reverted, and I didn't reproduce any of these stalls.
-> 
-> The combination of tx-timer configurations and link-speed should be correct.
-> In the 1000Mbit mode, the link will be switched to the LPI , only if
-> both timers on both link sides are agree. Means, if peer A has short
-> tx-timer and other side has long or infinite timer, then LPI well be
-> never activated. Active EEE do not mean active LPI.
+Bin Luo (2):
+  nfc: rawsock: serialize SEND_SHUTDOWN and write queue teardown
+  nfc: rawsock: avoid synchronous target deactivation in
+    rawsock_destruct()
 
-Yeah in my case I have 12µs on the realtek side, and 0 on the other end
+ net/nfc/nfc.h     |   3 ++
+ net/nfc/rawsock.c | 115 ++++++++++++++++++++++++++++++++++++----------
+ 2 files changed, 95 insertions(+), 23 deletions(-)
 
-> 
-> In 100Mbit mode, we will get separate LPI behavior on each pair. And
-> may be higher chance to trigger something.
+-- 
+2.43.0
 
-Ah, haven't tried at 100M, maybe it will show a different behaviour !
 
-> 
->> Any chance the original problem was on the link-partner side maybe ?
-> 
-> It can be very high chance.
-> 
-> Other questions is, if the system has external or internal PHY. If
-> external, do it has active SmartEEE?
-
-good question, I haven't considered these phy-side EEE with SmartEEE
-or grEEEn stuff.
-
-> 
->> What was the partner's HW (PHY + MAC) in that case, and what kind of traffic
->> did you use to trigger that ?
-> 
-> I guess, any traffic with measurable LPI effects. If you can measure
-> MAC+PHY power consumption (or at leas system wide power) it will be
-> great.
-> 
-> Except of this, I can imagine that cable length and/or injected noise
-> can trigger some of issues.
-> 
->> It's not very urgent on my side, I have enough i350 ports to run the stmmac CI and
->> the eee tests when they land, but TBH the realtek cards are cheaper, and if I could
->> use these in my setup to test EEE that'd be awesome :)
->>
->> In the meantime, I'll keep running long tests with this patch reverted, see if I can
->> reproduce that...
-> 
-> Probably you will need to monitor link drop counts and any kind of
-> packet drops (corruptions too).
-
-I'll test with even more peers, speeds, LPI timer configs and see if I can
-see anything then, thanks a lot for the tips,
-
-Maxime
-
-> 
-> Best Regards,
-> Oleksij
 
