@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796573910;
-	b=FpK5Ss7HTamxQMlL91bivprYN+NbQ1tZO4htul2YLAG8LNZEwF8Phs4g+2xnELaQTIvL
-	 ziuVg6rHdWswnrfK6ODV67koqFgsfSM09Wz0m/DXFBCPz5NomRN4+Dd1Rc5inrJSVT0mc
-	 9eUaDsjuIZBT71BI6iQuBD89ke0TK9jn5xhLfekHHnqQe/mWKF3mbZIwGWgPxO+tHBgSM
-	 59NuVc8OBDtGqKbI/LakwkjTy4AufDPjE6JgdUOI5mheBS0+zLB0rznweEU+G9xp0UBWa
-	 F2jeWs/jo4uFaCCzM8YoeKlMSvJBud8ZPo4OAGw2FpTDiUOEzys+hr+p8C9p/MqjyBA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796573910;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=167OY019TCsOYPVKm5qajN5ivhxIUkY4aX+zJQ8EO8k=;
-	b=5tbHg7U250pE89iyVofke2S6dUxnTZuDqWtt+Xhk4ePK7bA0EeMx2YtI1ofdRAD3Yt7U
-	 5kq5PIB0h9nX+lmq2YnvIJY3P21s2+e2QQnV1WaJ4NVHqjKETqWsdkWOiVqzY7MYNjYga
-	 SEJEJ3ES0aHhX/uEVQkGuGINZ/bZo5sn4uQp+9ZlK33flnEsBLtKy3a4iilfBgcfonIX4
-	 aJruJuT5PGYOQbIrEeRt7xnTJrPmjEI4NSk+koiwVQhsQuVKNd9dR/TQks28wJ34716ba
-	 Vw2sg8wHY1/chy1WneyOEJRkxhwpizHPGXPwXflhwPfMlqO3bnktLVzj5ffZfPugIBg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TahMFigz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96109606A681;
-	Sun,  6 Dec 2026 16:18:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TahMFigz
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796573910;
-	b=ZofFEzrQMIoC49FXam+fhLxRwKbTKqT46SpZlARm2Ce4irJRINTd6eEigNP4LVspy55E
-	 MMVrOWaoc9BwUgEPwBUTcilWXKr5OcT7WYyCadZmT6BNv7EYe9XLsaqNFkAACqghjRI19
-	 /reEZg9zltfIQSK58h8IywUbwIfgGd2E2z1AAY7+/vcR8Q3X7KMyQHRh9Tf0vwwIAxUPl
-	 7vUA85M4TBocG5N/PW5G522x9yZG6L8P1jwe8IDFi+Mfmsduuk+mtT6340NA4twJC9OlT
-	 B+mNhpwUDQUpdjTA207+Fm+eqDenfTEvLqeoNgj/x8qxmkltywnvNlyy/LLRKep2yeg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796573910;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=167OY019TCsOYPVKm5qajN5ivhxIUkY4aX+zJQ8EO8k=;
-	b=jLL2DQFIrLHVnwnYxSfLaSL28VJgZUh+dOhvY4FPCtUiXs/tsCnECNM3TUOpTO2xYgCI
-	 pwGxCEte3vBF0/zwRkWpN3Tr76mKo8wISAYUZ0e8SBhEVYgXK+phdHNa+ZMWAwBR/SAeJ
-	 r+yQoZLllJ9XpKXOY4WwDdmhbldpyLEbyowOeiv1vJtZsTD0kiUNliI2H4WblrZX0Ylqh
-	 Yp5Iu/rDeli+cnDX1ZrQ+RaQ8zbepoFYQtQNrtbYVj+WBGaB+xxRJMjlxzrKmiY+pXPIC
-	 +KuU0G1W5xn+4IdkP7aayDDYXpp3go98TSlIsfxpwY+2zoMR1EKCG3YqOBA4VmBuyyQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BFA371F00A13;
-	Sun,  6 Dec 2026 16:18:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796573910;
-	bh=167OY019TCsOYPVKm5qajN5ivhxIUkY4aX+zJQ8EO8k=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=TahMFigz7bAieTbLYsoO7bLECvSjnleSU0M6J2mZ/Z/HTCigaF7Oi9OF6Qg+uQERu
-	 l2SsZsdJmDJkbU5//ZJuVu6wMAyc2jFuRJEaSoknwWiknAUfbSe2Mbx5DW4dpBq6bX
-	 x9zijLYIhHPjjhHxIvYruaTeL7imJlUB2TPIWQVCWKYkcGJ2kX7d9P/93r6dcRV9lv
-	 JgtKvag4mk5p+VE4b/DK5oBt4E5ZMhDs1LtjjD8GDoOsdZKjkcctcheIpoJscG8hw2
-	 bPHVStYjhEHq6F2snW7VrTTvITQ1DmpVL6p98Y4ry1ATKl6jDBT/DY9WaYnZ6Lx1SG
-	 gdci1pKmF+kGA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4EBA6507EE;
-	Sun,  6 Dec 2026 16:18:29 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Sun, 06 Dec 2026 16:16:46 +0000
-Subject: [PATCH 6.12.y] power: supply: Use
- power_supply_external_power_changed() in __power_supply_changed_work()
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796573944;
+	b=5I3nTt/508uVaxZYTVCNjQwJ6vmpmwo4atadhXdmIui8spP9wxSzyYUM19DnXC3KfO6Y
+	 1pJJAlX8WRFFeDwLhYrz1/TTn0QZdD0rffSdKYAgW2Nb4gUQJspbG+xKs6bLg1vZB+1p5
+	 kHGK1lHuZtWY5+C2CFcnJBIgTZhLGZCppfqJTG5WzJGs5e+Bcp1owubjyofRQV21v1lsN
+	 mBtsQ6TqyE1KH26QU9WEho2pVE2uQLK4XIdx5DCOGKKG76jvuW3kekgD5wVJxN3x8TqdN
+	 jOn/C5n4YReiDl1Ihq1pCrXlU5EC56BGBdnxFnPryLJT39fgPDhwXXKc/GY4iRVyudQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796573944;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=gJieGWgNwQvFih+6h3PMCH3ne3owCp1w2szKYxU0voo=;
+	b=cJVmdmG7HpdYfWwyaDK0NdPvW7XYPLnnqoK98TZBQfeq5NuiHg/BhO3JxoSy1oF+qU9d
+	 7Lz2r8sHjsL7m70JM1OowbiHNTW16QX9rxXzwYM2COOkYYSo4vZxOHVJgD1/P+HasnyFb
+	 0Daiap85HBv1IK9mtl0DWy2sl6azzq8nd9JhkQmp0hqmXwulupg/59HfcX3M18DZ370Sj
+	 fedQT1xtH73MttdOKYnKFaBPIyuqDpgwuyZ5p5AexeFsX02eZb4rtYD5JNqYrBZkGTJxZ
+	 U0nVMlOwi5r9dgzcxj4HGhilTblqWJswzjoRUW61yzOVWhYX+adD/2m+F1ew783LlJA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5E0DB606A31F;
+	Sun,  6 Dec 2026 16:19:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E0DB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=gJieGWgNwQvFih+6h3PMCH3ne3owCp1w2s
+	zKYxU0voo=; b=UUedxi0udwj7c4XiZs72Fc6RB/zS1nFXjWeljxIBX89OCSwynN
+	HieyPkQ0IvOyZu7rO3ktGYnQgQfugqttPx/CrgHpYQOnjAkC09YMSIRX5C8LHCet
+	0QRBsMWHg5O7HxkSJcx8JS9eioD/VSZ8fM6Hf8KjFC7L8qJeX70Nc9PFg=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.72])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAGLJL0ihVr0mUAAA--.288S2;
+	Mon, 07 Dec 2026 00:19:00 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Brian Norris <briannorris@chromium.org>
+Cc: Francesco Dolcini <francesco@dolcini.it>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2] wifi: mwifiex: fix NULL RX URB deref in firmware init error path
+Date: Mon,  7 Dec 2026 00:18:59 +0800
+Message-Id: <20261206161859.18151-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204161922.17414-1-25031212351@stu.xidian.edu.cn>
+References: <20261204161922.17414-1-25031212351@stu.xidian.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,104 +61,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-psy-guard-612b-v1-1-81b8efd7bc14@certik.com>
-X-B4-Tracking: v=1; b=H4sIAG2KFWsC/1WNTQ6CMBBGr0Jm7SCtSUWvQly00xFqTCEdMBLC3
- W115fK9fD8bCKfAAtdqg8SvIGGMGdShAhps7BmDzwy60UbpxuAkK/aLTR4zO9SOqG1PZ2suBLk
- 0Jb6H93ewA1MrXa9w+3lZ3INpLmsl6awwumQjDUUJRz+P4xOLP/6/wL5/AJsH7k+pAAAA
-X-Change-ID: 20261206-psy-guard-612b-2bcc8837a69c
-To: stable@vger.kernel.org
-Cc: hdegoede@redhat.com, sebastian.reichel@collabora.com, sre@kernel.org, 
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796573805; l=3224;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=BWoJdpFBm3Jn217IONsIx8mUkSmWIBKbWslmOli6CZk=;
- b=TtVHOnQA3u1j6Ao2mTVuRvkrrq24L9UCZg9QwRP3GA2Mv0dnY+kgEfCqO1HHF3uZZxo8itfRm
- kvTIqyAluRNAxIMWNERN60E1GMLWGug+xAxt7y/MbNeGpqzmsQna1P3
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkAGLJL0ihVr0mUAAA--.288S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJw4UJFWfuFykKw4xWFy8Xwb_yoWrAw47pF
+	Z8W3s5trWvgr4ak39xJF48XFyDKa1rtrWUCr48Gw1rCr15JasYvrW0g340gry8X34vva42
+	yryDX3y8ua45J3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JF
+	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxUs6wZUUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUTD2sVdX8JPwAAsa
 
-From: Hans de Goede <hdegoede@redhat.com>
+When a command sent during mwifiex_init_fw() fails, the command response
+handler recycles the command node.  mwifiex_insert_cmd_to_free_q() wakes
+the thread waiting in mwifiex_send_cmd() before mwifiex_clean_cmd_node()
+invokes the cmdrsp_complete() callback.
 
-commit 04d9741493e7a1d17d2109f4c9ea21f3314666b4 upstream.
+The woken firmware callback thread returns an error from mwifiex_init_fw()
+and takes the error path in _mwifiex_fw_dpc().  That path calls
+if_ops->unregister_dev() before mwifiex_terminate_workqueue().  For USB,
+mwifiex_unregister_dev() calls mwifiex_usb_free(), which frees
+card->rx_cmd.urb and sets it to NULL.
 
-The power-supply core is designed so that power-supply driver callbacks
-such as get_property() and external_power_changed() will not be called
-until the power-supply's parent driver's probe() function has completed.
+If the main workqueue thread has not yet reached mwifiex_clean_cmd_node(),
+the subsequent cmdrsp_complete() callback,
+mwifiex_usb_cmd_event_complete(), resubmits the command RX URB.  Since
+rx_cmd_urb_pending is already zero and the URB context still has a valid
+skb, mwifiex_usb_submit_rx_urb() passes a NULL urb to usb_fill_bulk_urb()
+and the write of urb->dev faults in the workqueue.
 
-There is a race where power_supply_changed() can be called for a supplier
-of a power-supply which is being probed after the device_add() in
-__power_supply_register() but before the parent driver's probe() function
-has completed. Hitting this race breaks the power-supply core's design
-to not call power-supply driver callbacks before probe() completion.
+Order the teardown so that nothing can touch the RX URBs after they have
+been released, without destroying the workqueue while URB completion
+handlers may still queue work on it:
 
-This problem is caused by __power_supply_changed_work() calling
-the external_power_changed() directly rather then going through
-the power_supply_external_power_changed() helper which correcly checks
-psy->use_cnt .
+ - set MWIFIEX_SURPRISE_REMOVED so newly queued main work returns early;
+ - cancel_work_sync() the main work, draining a mwifiex_main_process()
+   that could still resubmit the command RX URB;
+ - shut the firmware down and release the command buffers, which may also
+   recycle a pending command while the URBs are still valid;
+ - unregister the device, which frees the URBs and, for PCIe/SDIO, tears
+   down the interrupt;
+ - destroy the work queues last, after every completion handler has been
+   quiesced by the device unregister.
 
-Switch to using power_supply_external_power_changed() to fix this race.
+The failure was observed when the firmware returned an error for an
+initialization command during probe.  This change is compile-tested only;
+the race window was not reproduced on demand.
 
-Signed-off-by: Hans de Goede <hdegoede@redhat.com>
-Link: https://lore.kernel.org/r/20241215172133.178460-2-hdegoede@redhat.com
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Fixes: f8c095f67962 ("mwifiex: handle race during mwifiex_usb_disconnect")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 ---
-This is a prerequisite for the CVE-2026-99444 fix 5c1c602463d5
-("power: supply: sbs-battery: disable polling before supply teardown"),
-whose 6.6.y backport needs it. 6.12.y already has the SBS poll-work
-fix (3146e3774517), but its core still calls external_power_changed()
-directly from __power_supply_changed_work(), so a supplier event can
-reach a supply that is still probing (use_cnt still 0) and queue SBS
-polling. 6.18.y and 7.3.y have this commit; 6.12.y does not. Clean
-cherry-pick.
+v2:
+ - Keep the work queues alive until after unregister_dev() so that URB
+   completion handlers cannot queue work on a destroyed workqueue; drain
+   the main work with cancel_work_sync() and destroy the queues last.
+ drivers/net/wireless/marvell/mwifiex/main.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-Tested on v6.12.120 (no power_supply changes in v6.12.121):
-- x86_64 W=1 build of drivers/power/supply/power_supply_core.o, base
-  vs patched, no new warnings
-- booted base and patched kernels under QEMU/KVM: an sbs-battery on an
-  i2c-stub bound, reported status and unbound cleanly, and the
-  power_supply kselftest on test_power gave 17 passes, 16 optional
-  property skips and no failures on both. The probe-time race itself
-  was not reproduced.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
----
- drivers/power/supply/power_supply_core.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
-index 9610ea1c341d..0e113f40ff96 100644
---- a/drivers/power/supply/power_supply_core.c
-+++ b/drivers/power/supply/power_supply_core.c
-@@ -70,10 +70,8 @@ static int __power_supply_changed_work(struct power_supply *pst, void *data)
- {
- 	struct power_supply *psy = data;
+diff --git a/drivers/net/wireless/marvell/mwifiex/main.c b/drivers/net/wireless/marvell/mwifiex/main.c
+index c8df3edff675..a3982af50855 100644
+--- a/drivers/net/wireless/marvell/mwifiex/main.c
++++ b/drivers/net/wireless/marvell/mwifiex/main.c
+@@ -655,13 +655,9 @@ static int _mwifiex_fw_dpc(const struct firmware *firmware, void *context)
+ 	if (adapter->if_ops.disable_int)
+ 		adapter->if_ops.disable_int(adapter);
+ err_dnld_fw:
+-	mwifiex_dbg(adapter, ERROR,
+-		    "info: %s: unregister device\n", __func__);
+-	if (adapter->if_ops.unregister_dev)
+-		adapter->if_ops.unregister_dev(adapter);
+-
+ 	set_bit(MWIFIEX_SURPRISE_REMOVED, &adapter->work_flags);
+-	mwifiex_terminate_workqueue(adapter);
++	/* Wait for a main process that may still resubmit the command RX URB. */
++	cancel_work_sync(&adapter->main_work);
  
--	if (__power_supply_is_supplied_by(psy, pst)) {
--		if (pst->desc->external_power_changed)
--			pst->desc->external_power_changed(pst);
--	}
-+	if (__power_supply_is_supplied_by(psy, pst))
-+		power_supply_external_power_changed(pst);
+ 	if (adapter->hw_status == MWIFIEX_HW_STATUS_READY) {
+ 		pr_debug("info: %s: shutdown mwifiex\n", __func__);
+@@ -669,6 +665,17 @@ static int _mwifiex_fw_dpc(const struct firmware *firmware, void *context)
+ 		mwifiex_free_cmd_buffers(adapter);
+ 	}
  
- 	return 0;
- }
-
----
-base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
-change-id: 20261206-psy-guard-612b-2bcc8837a69c
-
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
-
++	mwifiex_dbg(adapter, ERROR,
++		    "info: %s: unregister device\n", __func__);
++	if (adapter->if_ops.unregister_dev)
++		adapter->if_ops.unregister_dev(adapter);
++
++	/*
++	 * Destroy the workqueue last: URB completion handlers queue main work,
++	 * so it must stay alive until the device has been unregistered.
++	 */
++	mwifiex_terminate_workqueue(adapter);
++
+ 	init_failed = true;
+ done:
+ 	if (adapter->firmware) {
+-- 
+2.34.1
 
