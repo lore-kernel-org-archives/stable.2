@@ -1,62 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.237
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796570359;
-	b=NmjNG3eZlsxDwIgturXUVdhCcibG59LapRDIKrEkx25Ugf6cTeKkP/LiX0GtC45xfM3l
-	 krLTCq2zLZJEDOuuVFytQFLlGZr8eJbtjTPBvNDpuvmwZor7iNR3UvNCTtALuA9fxNSvy
-	 bfKpS3nY5MifYDnJOLPr4Y/aoGFdEaMqUM3cIaTLae5or7LOFkKdW36tN7Yy8cf+PimhW
-	 eb8Ro8KGnjUQhaD55y/Gyv5CcydHbvdxB0HhUXGZGTcLClejjxm9J15thqeUUoxJtarf6
-	 9SYgGxfsHQEeazH/k75wu1LMrZ2x4hqkS4p49FJCQF3G7MF8VRt7EI1tDsHyjiY+pBQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796570359;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=VjeF4szM/Li9JmeKPubrepgLQQ1LzW+z0zcbJ1YhCzQ=;
-	b=mrGOoZdly2XUbApXcYb2Tht6ndOQ5dKulfbP0rZ8Hq2mtJr9TaSfH2K/6qsZBcIKGm55
-	 Ov6ZwU5hNTDXDxsLRiV1/2Er2W2ngNxEsqQH2U6nQpME4kAyeZdLppRxvjSUoxWOtZTpb
-	 eGnINC8lLd9NhElEwEGJYuCHDnuzVoqJhvbOB6DZ0vL7xpr8ENrKMKXxoviCUXQHBoDj2
-	 KZqHEVBk9tXs1Ribb3Y+K0jrpDn4UxuWfMYNasirLUzRGwofNT0Ucm+Ze3J50x0koi1YR
-	 mHer2xV1MVeIJo7flJCjpM7CmfQfveDyPfFo1LZ9s3DRTeZbk+JOFT12A8qgsdu8P8A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OkEv27xg;
-	arc=none smtp.remote-ip=95.215.58.237
-Received: from mta1.migadu.com (out-237.mta1.migadu.com [95.215.58.237])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796570678;
+	b=Zq00w/QomzFmguT7bzONgQlsgSLEsky90IcVsX5FK3NsHqWJn4qs5bh6bbfT0TB2yUZk
+	 KehgKVhzbQbWfYST58WUJU+InIX0v5ZblSJmiK3ogZo2rHJqjxhQXo3f71MYnMWQIOguJ
+	 tZbe0eDPmFeK2kaxjHDoWoncdxqGVkBYnvXRMDrW8rzblUph2dtOUvzO7RxzOIKuRampo
+	 zXZtW8eX9ufCdAypYz2RNwGuAjV07J6ME1HEAdQWx4vA7GbKiJ7gQOapr5SOidJdLLaOQ
+	 yyETXRdRtLEGy9gvK9tz8KRyHCvV3syilF0mLJDwiuSUdA6T0kVgDOfYcoTzbAlvwTg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796570678;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xTLgsWK+xTSDd9KuYT6hxzhtorYjkXXDSQBf2EXZHpI=;
+	b=0TWhvf9tH8wC/Z4GMKEfh2L9pzowF0YvAzBAgqQgfTNXoDTRI8UKaLLry3CxAAjlGfoo
+	 oPHPiZEqVELSgsl4Kr3iNFeJsj4m1680XjGYbLXk4zCsmWCUtdhN8L5yTFqzaiXIryCvp
+	 OGY31FQqOpNnJgWhG/Ms3Gz/+SUZZ7YFX+5b/CbH6Y5vgO1d0Pit7MKzRaZdcO3j3Q5zU
+	 oq00G7GHok6Z4nDxTIu+k+wf53UfVFqipWpitYlhBzpuQCavydnFl0u7+RXDRr0bSE8uG
+	 4/qzkSO5PkOjG8OjD6mI7ZmPbAnL3iWfnOc6TgC7iZU88uS1zuAxPsVwaPTR8p+cCGQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyugGIfE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7CE606A31F;
+	Sun,  6 Dec 2026 15:24:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyugGIfE
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796570678;
+	b=WZuOVbZxiBACg46Dc0doZsh7mblURyeQ27IyLwDlsz2BlUoU+x+pRqoSA6cIfIP/pYno
+	 whpnFgcZDhW/61UaGX5kq3EOMsO8h3smFErf4TN7y9nJ6p3bWfHKTEOdGZKqSZ2Hq8X90
+	 RaDdClbTkv41SnoqfouZ3SW1ZPrTNXdgevVqqEVm14pOMsvK/ryEtYZoSmN+7lX4mS/jO
+	 dYsVlDAgKk35lWXAMsM28XbSDmth9nZ4M6PYOdgcS+sjMJNn3M6a+nQqbPnIfgYE0c8bZ
+	 Blpta+k5gtwK0RUkJ2kwR+lPPE2rKZvYw+0KWT0Z3nlTSblsbTSSo9Va9VrqZvoF2Uw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796570678;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xTLgsWK+xTSDd9KuYT6hxzhtorYjkXXDSQBf2EXZHpI=;
+	b=Ke4BMQSbiA5Z0GzROympUw2siPcuUCgY7rcBxg10WPyCSfOuPb0LAJdPKZH1alSAq32b
+	 3I/lgdkWO793YDzY4Y6lrFIdMyEivXQiDHm/DmpxtKpEo04a+ytGhS+3keFg7DZmv9dnV
+	 51EftD8NiSdgwgFsenXZybDfrTGZ/xCcJR/UBkAsWCnBgc33gSLeb5EOC/StNgIGGkyNi
+	 ju3PbE9+ShOSqD815AjTKZjW4yO4FCxh38f+Cr+yBuO743aZYoJNMjRqO4uz/CdchYRh2
+	 aePmHVBgFnrkibDgulzarI85kOZFL8z5/ZMheQ456/msfVl5QpzaPUPwGOX40N3yd3w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09570606A31F
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 15:19:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09570606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OkEv27xg
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=VjeF4szM/Li9JmeKPubrepgLQQ1LzW+z0zcbJ1YhCzQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796570355; v=1; x=1797175155;
- b=OkEv27xgC1Vg2hRb5tcc0IoizSVtppOPKPCBaJO1V5Nm/442oP/vRFQy1XKMQPY5odbacGq6
- l6ogjM4pnLW43duTb/p9ogyMcYDD7Ae3/s0SIsdQMOa6v+3hSp0BZrDQwd1EIR6noUA1Mu7mtR9
- WrGDjCbV7qa4hpRZWdnk/DAQ=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6f3d8160e019157e;
-	Sun, 06 Dec 2026 15:19:15 +0000
-X-Mizu-Trace-ID: 6f3d8160e019157e
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c35549daeaso6120e87.0
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 07:19:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHCs1XOXcJj/7aiDioqbx38OMn0nNvoHEF5JCMAl779uD8w4KJsEtgMydHp7bj/m0yKbGAu2bQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEKSMsrQdzrVFz0MoTBcnKFIO+9mgs8Prjg9B7LPUhDgl4i0Sof
-	VYfo9SeqhCdZxkrDxYpjBaVfVYuGbcryup4dg+x1P42iQBZyuTE/H2EW7LhRDcOboyK07yKr++H
-	bFvIMWdMvcNZ0bPJvrrYgGdptYb8i3ZuuPLanx+P2
-X-Received: by 2002:ac2:51d0:0:b0:5c3:a01c:2da6 with SMTP id
- 2adb3069b0e04-5c3a01c2f35mr56e87.22.1796570354739; Sun, 06 Dec 2026 07:19:14
- -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id D8B6A1F0093B;
+	Sun,  6 Dec 2026 15:24:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796570678;
+	bh=xTLgsWK+xTSDd9KuYT6hxzhtorYjkXXDSQBf2EXZHpI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=QyugGIfEjEZ9HXXqD2Qx6a2hajz4y8avA/1nVqSRY6L9T7AIxD4ANgcXYrBAglgU3
+	 j4oM2V3AUdD3LEkFVJCQOLlH5l0C6tC2cgqKVQsqXDmTgFAT2yRZJfg8HBCUVQHbqe
+	 vpPWbxyLJBOSTcOuSgiJB8cGptFRyxrEdZR6Jgtv6bx25gSpNHkEcUOBfHzuND/mYw
+	 e68uGsTSI6aJPZOyNsXi+0E597RpiTMenyWX2hFPIIjwV4TbzXMzDZnvpqiZddcVRv
+	 t3Sb17X0bEjXJ33zLOUyEKAP/yPhK1yInss5/q1HFhRLvWwk5I3ZYWjQsIcXIliZrd
+	 lMhliLr6ffHtA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3701A507CA;
+	Sun,  6 Dec 2026 15:24:37 +0000 (UTC)
+From: Ruidong Han via B4 Relay <devnull+rdhan.smu.edu.sg@kernel.org>
+Date: Sun, 06 Dec 2026 23:24:37 +0800
+Subject: [PATCH wireless] wifi: mac80211: fix 32-bit CSA deadline
+ calculation
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,42 +83,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204091225.775137-1-sesame_h@qq.com> <tencent_489D5738F7A00121BD68A81804E299C2C205@qq.com>
-In-Reply-To: <tencent_489D5738F7A00121BD68A81804E299C2C205@qq.com>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Sun, 6 Dec 2026 15:18:00 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTxr-8Pm=e5AC+kYWmbkNv==rFJMJJ6NhQeZ2FJQU9P+Xw@mail.gmail.com>
-X-Gm-Features: Aa3M54qqyL5v2glmsUtrP512gOX88p7M2UK7dSrg1u9AeGQLHOH1EgGrpWoff9k
-Message-ID: <CA+EHjTxr-8Pm=e5AC+kYWmbkNv==rFJMJJ6NhQeZ2FJQU9P+Xw@mail.gmail.com>
-Subject: Re: [PATCH 2/2] KVM: arm64: Only clamp MTE_frac when the VM has MTE
-To: Minhang Zhang <sesame_h@qq.com>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Joey Gouly <joey.gouly@arm.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Cornelia Huck <cohuck@redhat.com>, Christoffer Dall <christoffer.dall@linaro.org>, 
-	Dongjiu Geng <gengdongjiu@huawei.com>, James Morse <james.morse@arm.com>, 
-	Ben Horgan <ben.horgan@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	kvmarm@lists.linux.dev, Minhang Zhang <zhangminhang@kylinos.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-mac80211-csa-deadline-v1-1-c355824d8c3a@smu.edu.sg>
+X-B4-Tracking: v=1; b=H4sIADR+FWsC/yWMyw7CIBBFf6WZtUQgkbT+inExwNCOaalhfCVN/
+ 13Q5bmPs4FQYRI4dxsUerHwmiuYQwdhwjyS4lgZrLbOWO3UgqHX1hgVBFUkjDNnUm6gAftTSto
+ lqN97ocSfn/cCby40kwhc/408/Y3Co2nb1qOQ8gVzmFq0Fh45HxfkDPv+BZSfLu6hAAAA
+X-Change-ID: 20261206-mac80211-csa-deadline-69e9a85ff06f
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org, Benjamin Berg <benjamin.berg@intel.com>, 
+ Miri Korenblit <miriam.rachel.korenblit@intel.com>, stable@vger.kernel.org, 
+ Ruidong Han <rdhan@smu.edu.sg>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796570676; l=1640;
+ i=rdhan@smu.edu.sg; s=20261206; h=from:subject:message-id;
+ bh=RsDg4+4Uxoq47ac0XD8HGTRPs5Tb/CYDzP/seccBHpU=;
+ b=d8z8nVuUknF0Vb29Fsf1gxQpjbW1rcz7min7K58hKbfus7mSa+jU9VcIe9UIYMfkZnZZ5P2p4
+ 4nzF0fL1cvcCWRhne2L1fm4h/kUnKfAWnbJReAp6Pvb4uA/7+9DzPOF
+X-Developer-Key: i=rdhan@smu.edu.sg; a=ed25519;
+ pk=fIIMTvwLojwKL077x9p9rc5yWTqMT45WhfJMPkjDiSk=
+X-Endpoint-Received: by B4 Relay for rdhan@smu.edu.sg/20261206 with
+ auth_id=1766
+X-Original-From: Ruidong Han <rdhan@smu.edu.sg>
+Reply-To: rdhan@smu.edu.sg
+Content-Transfer-Encoding: 7bit
 
-Hi Minhang,
+From: Ruidong Han <rdhan@smu.edu.sg>
 
-On Fri, 04 Dec 2026 09:12:25 +0000, Minhang Zhang <sesame_h@qq.com> wrote:
-[...]
-> Use the MTE field from KVM's sanitised ID register, which includes both
-> the VM's MTE capability and the nested virtualisation restrictions.
-> Only apply the compatibility rewrite when that field reports MTE2,
-> leaving MTE_frac at zero for VMs where KVM hides MTE.
->
-> Fixes: fe21ff5d4b46 ("KVM: arm64: Make MTE_frac masking conditional on MTE capability")
-> Signed-off-by: Minhang Zhang <zhangminhang@kylinos.cn>
-> Cc: stable@vger.kernel.org
+On 32-bit kernels, ieee80211_tu_to_usec() can wrap in unsigned
+long before us_to_ktime() converts the delay to nanoseconds. The
+resulting deadline can cause mac80211 to switch channels too
+early when it handles the switch in software.
 
-As you note in the cover, this doesn't depend on 1/2, so it doesn't
-need to wait for a respin of that patch.
+Cast the delay to u64 before multiplying by 1024 to avoid the
+32-bit overflow, and calculate the deadline with ktime_add_us().
 
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+A standalone arithmetic test checked the new conversion on i386
+and x86-64 for every delay from 0 through 16,645,890 TU. Built
+mlme.o with GCC and W=1 on i386, x86-64 and ARMv7.
 
-Cheers,
-/fuad
+Fixes: fbc1cc697309 ("wifi: mac80211: use wiphy_hrtimer_work for csa.switch_work")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ruidong Han <rdhan@smu.edu.sg>
+---
+ net/mac80211/mlme.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/net/mac80211/mlme.c b/net/mac80211/mlme.c
+index b5efc6ccc..d6389001e 100644
+--- a/net/mac80211/mlme.c
++++ b/net/mac80211/mlme.c
+@@ -3478,7 +3478,7 @@ ieee80211_sta_process_chanswitch(struct ieee80211_link_data *link,
+ 	/* we may have to handle timeout for deactivated link in software */
+ 	now = ktime_get_boottime();
+ 	csa_time_tu = (max_t(int, csa_ie.count, 1) - 1) * link->conf->beacon_int;
+-	link->u.mgd.csa.time = now + us_to_ktime(ieee80211_tu_to_usec(csa_time_tu));
++	link->u.mgd.csa.time = ktime_add_us(now, (u64)csa_time_tu * 1024);
+ 
+ 	if (ieee80211_vif_link_active(&sdata->vif, link->link_id) &&
+ 	    local->ops->channel_switch) {
+
+---
+base-commit: 2dcd468aff400f859d8e520e41814e7fd35e35aa
+change-id: 20261206-mac80211-csa-deadline-69e9a85ff06f
+
+Best regards,
+--  
+Ruidong Han <rdhan@smu.edu.sg>
+
+
