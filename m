@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796516587;
-	b=nRKnrVIGyu/ooYod1/JTb3MsgHgChOElzhYvDoIm7dIknxpqf/jQRGK6X6DtTJV4cPFY
-	 GMJ6/O61Eb7YsvpxBYIl9gzL3aG4EcvVfnCw7Cq1mWC7GHmR4ikTMRbiSAytuwpXaNw7a
-	 2iaeaujE6tPEtiM64h9yNRHqwS6/oT7WFfBQzweZIbWEskQERUQwL4Vh+0yyUD8XckiE1
-	 48eK9bIQtTkEseoGLz4UuSSluzGkbiRWSHH3KD+Xp76wGiYBr50UxSJzGeOvjGOsuidMh
-	 dv3dUF6UwVvuGhfMWMe2QabtsR5VPm/3uzdXhEId4mPvN2aSV36gYFzPBhECJ7PI3Ng==
+	t=1796516588;
+	b=o80/MxwRXMBhWqydS0YIp3omARD8lUANsv00sbzMpgFjoO92IlJDRFAgwGLJ9hGz62fF
+	 MIWq9Ve6iKp+l1IKW3hYnb3N2FNualeefiXUJH+Ra33sh0q2WnCsD4iEpyaBoXTo92CR/
+	 Hj1GoXfhAvOe+gs9m8nEmu7O9jUyHuO+p29rRMRgHRFJkw0pUyJh50q952uoIWZYGsgqO
+	 9qIgJRJ+v07M+ObY7hQi0a/8hakS614lKJyIcYySX/DExD9jfLYOGKEaLhOsu1lRCdIqp
+	 B0SNMHFNaZh2AFph5N5PFSoxcwZQfWTc56F7AV7gZMCYANZRBCMvrncCNem6xFJyJuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796516587;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796516588;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ZMS+UzxPnlXXPcW91DSBic6tFiIjN7mjZq9s7xq0vvI=;
-	b=V8NTnFniAUd11aXOdy4AeS/clTDd1KYoDN7TBg5xibbdE76fGrZth1MENBdXicrP0rsy
-	 Dj1RRrERz8xo02wVAYt5q5c7PndU5UvC14WhVlO5Jz4Lx3RI3WCVpxpTjXVCliwBPUKZA
-	 OmvgZgrhkz99Qqe/xV19yx/EBqJi4rqvVxlu4IQNJajUWJMYuxJ7Mvh4TfaSnk/LtuQCV
-	 lQwPWz2HWu/8dCuWdMuTJNIBO0FgGYrcrYQqMVJV3zywZbTz8Y6bJLeFvCV6b8OM+y1PI
-	 wpDmdj3Nfg27DD7Te2uqayl/fKtb47CRZYBc+92ArNWbYBS4BNkbepRU7cXdYWqY9Ww==
+	bh=tRx3qwj5dMwwOlwErHi2YOwXnel30Vw7siietJUl+rE=;
+	b=WsJUFF5R9tlaChLBmYwIRPmtkxTx7F56wTxRxHeYF2cd8Q0heRODzbduZCzyyuF5dbJX
+	 wk4M2g18mDr4tDdtiKwq1WtGt7s2cQ+DhzIyQ68B1yTRq2UBKA1mTr6NVviNmjVX+6wZp
+	 Fi917c8GxMX8lj4RdX20tbAH4YHT0VHeZPSiVFl8U8kJGQlfavA2k2EePZeN9cqaAmyzx
+	 Gs13FCvXEZsJDMnTg4r0wClmFEa7PWcmLBXiGtwNwRYzvQlV+oRJpcllZOSZCqWeGxYsr
+	 BBV8XvYaERGzTNbYtmRWLzgIbtrk93UvhfwkbMCEIg5HhdnmLA43vwtRKfhTxU0+r7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+T1zglg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQUVJv3E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B5E9606A31F;
-	Sun,  6 Dec 2026 00:23:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40762606A338;
+	Sun,  6 Dec 2026 00:23:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+T1zglg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EC501F0093B;
-	Sun,  6 Dec 2026 00:23:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQUVJv3E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43E091F0093B;
+	Sun,  6 Dec 2026 00:23:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796516586;
-	bh=ZMS+UzxPnlXXPcW91DSBic6tFiIjN7mjZq9s7xq0vvI=;
+	s=k20260515; t=1796516587;
+	bh=tRx3qwj5dMwwOlwErHi2YOwXnel30Vw7siietJUl+rE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=L+T1zglgGH72Hgp+RNfk7C5qGPmKbIX+OXnIdxvuh924WkCXCQAc/ykDhDLoWKfQL
-	 VmSKA1K67IaispSl5ePEcdtz+mJYryhu8zl0dFAT5v1onYczt+zPXIk/twcVzIdGSM
-	 5DiJ2dE4dtAl8zMeni4BhLXOEkRPsiZFV3ttdUlwXryKARDPwQly4HSAc4a5zyxZup
-	 v1d+bJkOyyEDro17ceCW16Pt383SFF7MLJhAnP/3Xojla0w29jH6LWATr4hAkBPmKF
-	 p/2kT+iZDL+HTx6BDBRzPo5Imm1OQzckl1MMu8xacc/IFO2ZBrCV+Ho1H2jCcc7EJe
-	 Zg31XF1Mh09Jw==
-Subject: Re: [PATCH net v3 3/9] tls: device: don't let the NIC encrypt
- fallback output again
+	b=QQUVJv3EimnS+6ZhPQ9KDhkrR7cmBQgfnKQx5ElDfWjt2Uk97AD/dkuvwh0dymkgE
+	 w0thBKmTx3rOpy5yWZqAAGoJh76oUR3jpBrmhWrclR/VXzRxU0F6D9p2RRGtuuNiIZ
+	 9DzuR4WiRw3PVqDUR/K4KQXvXkk+dKMII9LtGpH+SKCHMmEaP7J2tBnKWwhkTxU5H8
+	 sHe7SM18uthKOLrR71C0BwRViNKegnNyJFiFw8E3QLTzmzrSaDnpPNEVI9usjrKbd0
+	 bCQb92HZd5tLXX+/xE8pDajrEmhK7ZLZFIyCUvnx1VZBXOBjugmYiLU6PqXMpTHFMb
+	 fhO5j0zCZs82g==
+Subject: Re: [PATCH net v3 4/9] tls: device: remove the dead start marker
+ bypass in TX fallback
 From: netdev-bot+sashiko@kernel.org
 To: rjethwani@purestorage.com
 Cc: netdev@vger.kernel.org, stable@vger.kernel.org, john.fastabend@gmail.com,
  kuba@kernel.org, sd@queasysnail.net, davem@davemloft.net, edumazet@kernel.org,
  pabeni@redhat.com, willemb@google.com, horms@kernel.org,
  alice.kernel@fastmail.im, tariqt@nvidia.com
-Date: Sun, 06 Dec 2026 00:23:05 +0000
-Message-ID: <179651658560.3148.13961391786370944844@kernel.org>
-In-Reply-To: <20261204235642.36653-4-rjethwani@purestorage.com>
-References: <20261204235642.36653-4-rjethwani@purestorage.com>
+Date: Sun, 06 Dec 2026 00:23:06 +0000
+Message-ID: <179651658685.3148.5418160875152343674@kernel.org>
+In-Reply-To: <20261204235642.36653-5-rjethwani@purestorage.com>
+References: <20261204235642.36653-5-rjethwani@purestorage.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,156 +71,122 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] On its own, this patch does not fix the headline case it claims
-  to fix: NIC re-encryption of tls_sw_fallback() output, e.g. after a…
-- [Low] tls_is_skb_tx_device_offloaded() is also used for TX queue and
-  bond-slave selection, not only to decide whether the NIC encrypts.
-- [Low] This patch makes tls_is_skb_tx_device_offloaded() true only when
-  skb->decrypted is set, but the in-tree descriptions of the helper were…
+- [Low] The comment this patch adds in tls_sw_fallback()
+  (net/tls/tls_device_fallback.c:393), "Its record was acked and freed:…
+- [Low] This patch edits the '*sync_size < 0' branch of fill_sg_in()
+  (net/tls/tls_device_fallback.c:239-252) and removes the…
 
 --
 
-I found three low-severity issues in this patch. The code itself looks correct within the series. All three findings are about the commit message, tags and in-tree documentation, plus one change to how two drivers pick queues and bond slaves.
+tls: device: remove the dead start marker bypass in TX fallback
 
-tls: device: don't let the NIC encrypt fallback output again
+This removes the start marker bypass in tls_sw_fallback() and its special
+case in fill_sg_in(). The reasoning is that pre-offload skbs now return
+early from tls_sw_fallback() before record lookup, and TCP will not merge
+them with decrypted data across the start marker. The commit message says
+there is no functional change.
 
-This commit adds a skb_is_decrypted() check to
-tls_is_skb_tx_device_offloaded(). With it, skbs from an offloaded socket
-that are not marked for device crypto skip the driver's TLS TX path. That
-covers software fallback output and data queued before TLS_TX was enabled.
-
-> Require skb_is_decrypted() in tls_is_skb_tx_device_offloaded().
-> Fallback output then takes the ordinary TX path, as does data queued
-> before TLS_TX was enabled. Backport the first three fixes together,
-> in order.
-
-[Severity: Low]
-Does this change alone make fallback output take the ordinary TX path?
-
-complete_skb() copies the headers group, which includes decrypted, from
-the original skb:
-
-net/tls/tls_device_fallback.c:complete_skb() {
-    ...
-	skb_copy_header(nskb, skb);
-    ...
-	/* Ciphertext now: don't encrypt it again */
-	nskb->decrypted = 0;
-    ...
-}
-
-The nskb->decrypted = 0 line comes from the previous patch in the series,
-"tls: device: keep tls_sw_fallback() from encrypting its own output".
-Without it, nskb keeps decrypted=1, so the new skb_is_decrypted() check
-still returns true for fallback output. The macvlan reroute case would
-then still go like this:
-
-  macvlan xmit
-    validate_xmit_skb()->tls_validate_xmit_skb()
-      dev != ctx->netdev, so tls_sw_fallback() runs; nskb keeps decrypted=1
-  lower NIC xmit
-    validate_xmit_skb()->tls_validate_xmit_skb()
-      dev == ctx->netdev, so the skb is returned unchanged
-    the driver sees tls_is_skb_tx_device_offloaded() == true and encrypts
-    the ciphertext again
-
-Could the commit message name the prerequisite commit? It could also say
-that this check depends on complete_skb() clearing the mark.
-
-"Backport the first three fixes together, in order" will not mean much
-once this is in git history. This patch has Fixes: e8f69799810c and a bare
-Cc: stable. The prerequisite has a different tag, Fixes: c55dcdd435aa.
-Would a prerequisite annotation help here, like the one the previous patch
-uses?
-
-  Cc: stable@vger.kernel.org # x.y.z: <prereq sha>
-
-That would stop stable trees from picking this patch up without the
-previous one.
-
-> diff --git a/include/net/tls.h b/include/net/tls.h
-> index 0b001b8ab1c3b..9998b55820919 100644
-> --- a/include/net/tls.h
-> +++ b/include/net/tls.h
-> @@ -365,7 +365,8 @@ static inline bool tls_is_skb_tx_device_offloaded(const struct sk_buff *skb)
+> diff --git a/net/tls/tls_device_fallback.c b/net/tls/tls_device_fallback.c
+> index 42afbe7e60b56..da875fdf5b546 100644
+> --- a/net/tls/tls_device_fallback.c
+> +++ b/net/tls/tls_device_fallback.c
+> @@ -237,8 +237,6 @@ static int fill_sg_in(struct scatterlist *sg_in,
 >  
->  	return sk && sk_fullsock(sk) &&
->  	       (smp_load_acquire(&sk->sk_validate_xmit_skb) ==
-> -	       &tls_validate_xmit_skb);
-> +	       &tls_validate_xmit_skb) &&
-> +	       skb_is_decrypted(skb);
+>  	*sync_size = tcp_seq - tls_record_start_seq(record);
+>  	if (*sync_size < 0) {
+> -		int is_start_marker = tls_record_is_start_marker(record);
+> -
+>  		spin_unlock_irqrestore(&ctx->lock, flags);
+>  		/* This should only occur if the relevant record was
+>  		 * already acked. In that case it should be ok
+
+[ ... ]
+
+> @@ -250,8 +248,6 @@ static int fill_sg_in(struct scatterlist *sg_in,
+>  		 * on TCP to retransmit a packet that doesn't contain
+>  		 * already acked payload.
+>  		 */
+> -		if (!is_start_marker)
+> -			*sync_size = 0;
+>  		return -EINVAL;
+>  	}
 
 [Severity: Low]
-tls_is_skb_tx_device_offloaded() is not only used to decide whether the
-NIC encrypts. It also drives TX queue selection and bond slave selection.
-Is the change in those callers intended?
+This isn't a bug, but should the comment above be updated along with this
+change?
 
-After this patch, every unmarked skb of an offloaded socket goes a
-different way at these two call sites. That includes pure ACKs, bare FINs,
-pre-offload data and retransmits, and fallback output.
+As far as I can tell, tls_get_record() can only produce a negative
+sync_size by returning the start marker record. The marker has len == 0,
+so it skips the between() range check:
 
-drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:cxgb4_select_queue() {
+net/tls/tls_device.c:tls_get_record() {
     ...
-		if (xfrm_offload(skb) || is_ptp_enabled(skb, dev) ||
-		    skb->encapsulation ||
-		    tls_is_skb_tx_device_offloaded(skb) ||
-		    (proto != IPPROTO_TCP && proto != IPPROTO_UDP))
-			txq = txq % pi->nqsets;
+		/* send the start_marker record if seq number is before the
+		 * tls offload start marker sequence number. This record is
+		 * required to handle TCP packets which are before TLS offload
+		 * started.
     ...
 }
 
-When netdev_get_num_tc(dev) != 0, every skb of a TLS offloaded socket used
-to be kept on the normal NIC queues. Now only decrypted=1 skbs are. The
-unmarked segments of the same flow can end up on the mqprio ETHOFLD queues
-and be shaped there.
+Records are contiguous, because tls_push_record() sets each end_seq to
+tp->write_seq + record->len. A seq inside a record that was already acked
+and removed by tls_tcp_clean_acked() fails the between() check, so
+tls_get_record() returns NULL. The earlier !record branch handles that
+case.
 
-drivers/net/bonding/bond_main.c:__bond_start_xmit() {
+Before this patch, the is_start_marker check showed in the code that this
+branch covered the pre-offload case. With the check gone, the branch can
+only be reached through the start marker, but the comment still says it
+is the "already acked" case.
+
+Would it be clearer to rewrite the comment to describe the start marker
+invariant, or to replace it with something like DEBUG_NET_WARN_ON_ONCE()?
+
+[ ... ]
+
+> @@ -394,12 +390,9 @@ static struct sk_buff *tls_sw_fallback(struct sock *sk, struct sk_buff *skb)
+>  	sg_init_table(sg_in, sg_in_max_elements);
+>  	sg_init_table(sg_out, ARRAY_SIZE(sg_out));
+>  
+> -	if (fill_sg_in(sg_in, skb, ctx, &rcd_sn, &sync_size, &resync_sgs)) {
+> -		/* bypass packets before kernel TLS socket option was set */
+> -		if (sync_size < 0 && payload_len <= -sync_size)
+> -			nskb = skb_get(skb);
+> +	/* Its record was acked and freed: drop it */
+> +	if (fill_sg_in(sg_in, skb, ctx, &rcd_sn, &sync_size, &resync_sgs))
+>  		goto put_sg;
+
+[Severity: Low]
+This isn't a bug, but is this new comment accurate for every way
+fill_sg_in() can fail?
+
+fill_sg_in() returns -EINVAL from three places. Only the !record case from
+tls_get_record() matches "acked and freed".
+
+The *sync_size < 0 case can only be reached through the start marker
+record. That record is live, not acked and freed.
+
+The last case happens after a live record has been found and its frags
+referenced with netmem_inc_ref():
+
+fill_sg_in() {
     ...
-	if (tls_is_skb_tx_device_offloaded(skb))
-		return bond_tls_device_xmit(bond, skb, dev);
+	if (skb_to_sgvec(skb, &sg_in[i], tcp_payload_offset, payload_len) < 0)
+		return -EINVAL;
     ...
 }
 
-Only marked skbs are now pinned to the TLS lower device. After an
-active-backup failover, or a slave array change in xor mode, unmarked skbs
-can leave on a different slave from the one carrying the TLS records.
+__skb_to_sgvec() can return -EMSGSIZE when the sg table runs out or the
+recursion is too deep, or -EINVAL when the length is short. In that case
+the packet of a live record is dropped because the scatterlist conversion
+failed, not because of an ACK.
 
-Can this split one TCP flow across hardware queues or ports? That could
-reorder ACKs, FINs and pre-offload retransmits relative to the TLS data.
+The drop and the put_sg cleanup are fine for all three paths. Could the
+comment say something like "drop the skb on lookup or sg setup failure"
+instead?
 
-This may be harmless, since none of these skbs need device crypto. The
-commit message mentions the "ordinary TX path", but not the queue
-selection or bond steering changes.
-
-[Severity: Low]
-Should the in-tree descriptions of this helper be updated as well?
-
-tls_set_device_offload() in net/tls/tls_device.c still says:
-
-	/* following this assignment tls_is_skb_tx_device_offloaded
-	 * will return true and the context might be accessed
-	 * by the netdev's xmit function.
-	 */
-	smp_store_release(&sk->sk_validate_xmit_skb, tls_validate_xmit_skb);
-
-After this patch the helper returns true only for skbs built with
-MSG_SENDPAGE_DECRYPTED. Pre-offload skbs and fallback output now return
-false.
-
-Documentation/networking/tls-offload.rst still tells driver authors:
-
-  TX offload being fully initialized does not imply that all segments passing
-  through the driver and which belong to the offloaded socket will be after
-  the expected sequence number and will have kernel record information.
-  In particular, already encrypted data may have been queued to the socket
-  before installing the connection state in the kernel.
-
-Those segments still reach the driver. However, the shared helper now
-keeps them out of the TLS TX handlers in mlx5e_accel_tx_begin(),
-nfp_net_tls_tx(), fun_tls_tx() and the cxgb4 ULD tx_handler path.
-
-Neither the comment nor the documentation says that the helper now
-requires the skb mark as well as the socket state.
+>  
+>  	nskb = tls_enc_skb(tls_ctx, sg_out, sg_in, skb, sync_size, rcd_sn);
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204235642.36653-1-rjethwani%40purestorage.com
