@@ -1,90 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796554335;
-	b=emLDeeYCrOsb/kjgtvfBv5XLlhKZY3ekkrlpYyi4tqpR8IcUyQ6rSbkqqIPUHcy1QRT1
-	 ydHvLgvYlRTr6W0U4UCBgy2OxPhwLg3V5i9zJ804p1mirRe0nrRKPLslBmVESedXJ9QJO
-	 LoFsBuRzYTWaXsXRSN/uCdWYrp8x5pglLlX+ZWoE1Fx9aXz2PLzhzC0djk6IqsWslaqvF
-	 W6tbBnFUxeyL7ub230+nbHjliJ+vuX6E7CI33PjcUqdoMmcgGkyBJ/m7AubMO+dc1RYhb
-	 ue+ne7d8xq09Dsmy9/knHVtsLYiITCWvP10Rvv6WzIzMV56vfb6Rwg3lLrQGAlhCx6A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796554335;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=2G2AdcmQevCrGxUK8ZuC2Pc2JqjYHtXsdeJTvNw94ns=;
-	b=3KSKgufH4HNbLiTzUFUAf8Dr+toeR/zNnUFdhBfWnql0kPJG3rCmzdsWMFhm2OiyRDZ9
-	 AvHOPVIFuQxAePpuovwBQf+RYVLmoLVgQVHTVVu/MBr7IXez3DveESbDRtjf9zg3uLiSv
-	 dzZTXfisGZKjsAYvTPm4hjK9wcKxaNvkcxEj0kiM1llwaI0VDjamdAOHK5gTd0tF9RqDh
-	 eGim5DlSPsO6Vw+8e96xEBI9PuqsWrf6gLJbaXKmD2ixUWfVH3v+5bhYWgYmMhgCAM90C
-	 btoTsaD35tVBkGd2JjQuHW2xFyL0mcu582T/4i91yYJdr7ZV1euPSOdWc+C275bwKjw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RmEq5azZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38959606A33A;
-	Sun,  6 Dec 2026 10:52:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RmEq5azZ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796554335;
-	b=2eLB4O0J+BK6sUh/nVZu4hH2ZF9kuSQF6tKZsNIs6LctG5BFrPUgQIOM/rEwH/qJcSUs
-	 FP2PSFgBeXTUuzaK4hggAlM1IAP+0pTuyPokPpp1MSf/SrbuY7jc+iEj32HnJJp4nFTbG
-	 x/noSMxyYLxCezLdSuPvx+5HlkQKQwuUfm706lKfF1y1cKqFks172uAmVYRmWkTpKJKes
-	 /YMCPS/EzBaDWcF4TTUmqRIcLZs+CcsDw6tv9tC3yXym2MHrJ2aLI8GWiJPFADCYgleM3
-	 6CWtooTKlO1UAztVoWs/sH/rN7BvkQwKMg/vkxjmrhTlueMpWE8QIAxBCJDsXnnBlXw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796554335;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=2G2AdcmQevCrGxUK8ZuC2Pc2JqjYHtXsdeJTvNw94ns=;
-	b=1Y4TsTO0rKOJ52csPsXth0f3rqhK0ClrylBjUY/jEi4XkrgEBiFK05SDL7e7M1q7Dz+Z
-	 nd7EHMIyNzA1dQoRsfPD0vLrqycWCshbaoFM9Gr/qUpyzpAgXQjvbAqqorfCoTgArS8tU
-	 t327mkRekpk0fE/3Ea0KGCPMTeOqfHDu4EPg7utgMkVr7lfytD3FoPgVH5WE/00wBikd4
-	 8VdLTvs3q1+rYO7zhROAsbMstm2WuCup1l0IgFyYhyIR2FQ0mH8LFAteckSBTxgb1GqHr
-	 J5mue+8+B5njoewfXd6YrCMVzwOY2ElssUKmBoE87XCyNSY4L6xUr9sIWoDROwd9+uA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.170
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796554551;
+	b=5Tb9yYfeL46O0SpqUlp3RLVvZati0m54C2AvBPqoYAvZJ69+jBfw16yW5UAxSF1iVHcL
+	 vwXbafZ0CoBZnNTfcDob9Gp0qAPeiClZDQlEKYlBjBca8vVGzjY+uHkJgKNWdGsY9KPjM
+	 wvUihQqrR/uhPWI82oj+reXYLmD7eTACvni0w3jqbaQkpjyJwZpUy/1X8mFDx/Okh57dt
+	 NJJocqBcgWuYSaQ9y12BqXT7Vc14nG9bzg0IP14DnYiHGNNr3GqFTZ6FIEOPGdQcKxMqH
+	 ClAAT+aKuxNMsUd5kqyanvdRtPz0XoNWOBaXGMdUrlQYx35UIfuAOJ6EuV9hr0s4VFQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796554551;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=JBH2NFM4X+ZxRgPmJZDc/7lTNIaX6A4Kh4iA6q3tkXw=;
+	b=AUElnCQPDpVYVv4Ph+uv0R3xRzytoLX2Jx+01pJdPRoTKDrm2XRzZ7REZFgw7FMU6Gki
+	 NTYYh7DutbQwRBh8dlu1fJnY7tcdTBj6OHXKyW1xwmmPNFAvGaAcZ0ye6NL2Pe9+LfCMj
+	 JYoya7zcJNEkie7t+n0YODi+1TkPT5CgAJcl/ymQFz8TQRlLEW7tZE/heTEk5EaAqY728
+	 CTYZVQXByn/JNctumkz7o9gk45ww6byHjzh2w6MkLMf677t0MRKrfxD96UYpCb4RfqWNO
+	 MVfGzhVY2a/SUwzaXiuaiXYi9yruD6UAdNfeZ4XpPRReDI7yrFZDw2rLb9kfaIMkdkQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=FuQ52u2M;
+	arc=none smtp.remote-ip=188.68.63.170
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F00C1F00A07;
-	Sun,  6 Dec 2026 10:52:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796554335;
-	bh=2G2AdcmQevCrGxUK8ZuC2Pc2JqjYHtXsdeJTvNw94ns=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=RmEq5azZthS5mnn42vjYHkAeFQvPT+KC07TEMfTDNaImuq9FUZOxIusREaWdfMCou
-	 RjLiN6iKBrhPSsQD3DlWEnJA+DsWKhsp6QddZ1yCuZ5jQuFjO3mUWeEb1dUrV8hBK+
-	 a3OlWGpFtsgU1tUbHQh386ty8SH9D75nHIWtWwpryG6IxYy+XqRdGQH8cFlAQB423Q
-	 ja2qW9kFrMQjfJf8mO+nCmt+G1Qddfg7dUWNwZpxAzAo5dbOs7D9qU08pQjN8dXiPo
-	 EALvzjz4RI+1SXV8DPAOj8dpqW22Oy/7b6m3wlE/70fidtntPYVJ5TjM40oYGUa6bH
-	 PRg9lfV/GJbHQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E309250711;
-	Sun,  6 Dec 2026 10:52:13 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: David Heidelberg <david@ixit.cz>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH net v3 1/2] nfc: rawsock: serialize SEND_SHUTDOWN and write
- queue teardown
-Date: Sun, 06 Dec 2026 10:52:11 -0000
-Message-ID: <20261206105211.379-2-luob87709@gmail.com>
-In-Reply-To: <20261206105211.379-1-luob87709@gmail.com>
-References: <20261206105211.379-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4582606A321
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 10:55:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4582606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=FuQ52u2M
+Received: from mors-relay8203.netcup.net (localhost [127.0.0.1])
+	by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jj2Fn4LkMz8qs0;
+	Sun,  6 Dec 2026 10:55:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796554541;
+	bh=ilucCQSgDSV4H3mTOJnVzguTKnuScxCQfZENrFIdfAs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=FuQ52u2MXLjxyTKcGmDA0+L2sDLDIp4kDe2CmAjm9B56SSybjjMwbgQOu/UqH19cq
+	 2a60GbeORYwjIEIP8CKyoHviEehNeQoHWuKaw7QFYb9mjgqNfDXHx5MQRMXmoterby
+	 KiAcm9MZvz5B/2vfXZJkQO/lhGFozAh9J7YWbwUlim6tygObFdc2DMDk8VOk+y7DAo
+	 ES684N76F0yb4SUkJqoWnTXu0O7h+GV84dtlAVR73iat9JEFJMz557GW8Tse8Sqs2R
+	 H3PRDiu8yx7aThG6UH0Q+9+dB3FuXEvd4L+W9WPHlm1/am1ZIRn3YC3ehcgnidTPDt
+	 PNDo2GazxdopA==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jj2Fn3fjlz8qmS;
+	Sun,  6 Dec 2026 10:55:41 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.899
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jj2Fl26YHz8v1w;
+	Sun,  6 Dec 2026 11:55:39 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 5FE155F8B3;
+	Sun,  6 Dec 2026 11:55:34 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <589ace3e-5c10-400c-8273-159bf92d8b56@leemhuis.info>
+Date: Sun, 6 Dec 2026 11:55:32 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,186 +79,116 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796554331; l=6253;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=7kKs4me/YaEe+82gueCvQi+XZk7KKEIQ9SvaRv2+Td8=;
- b=M2urcPniecGmuX8zoOP5l6pCUPceqWeE+U4wqLmdECCBpsSuhwC/1xPcOfXg/u4hg3Olf28Vv
- CKxVEw4fpqDBAYCMickp07jiavUQBBas7b1b6y76WTVNBqU1g4M49r4
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] Suspected amdgpu graphics regression on Ryzen 9
+ 7950X since 6.18.58
+To: Jeroen Beerstra <jeroen@beerstra.org>, amd-gfx@lists.freedesktop.org
+Cc: stable@vger.kernel.org, regressions@lists.linux.dev
+References: <729A37E1-250D-469B-B89D-E24DFA4CABE6@beerstra.org>
+ <33652FC5-C83F-44F1-9339-E8DFCC417953@beerstra.org>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <33652FC5-C83F-44F1-9339-E8DFCC417953@beerstra.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179655453465.1628396.4255455077903958718@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 5FE155F8B3
+X-NC-CID: Wsq1vagsDzHgPhAcAMqKVRnFMlW/ZZLREKEFL3gzd8CJ7ctaykc=
 
-From: Bin Luo <luob87709@gmail.com>
+On 12/5/26 23:30, Jeroen Beerstra wrote:
+> It turned out 6.18.57 is also good.
+> 
+> I did a git bisect, good was defined as:
+>     • 
+> Able to boot into run level 5 with gem
+>     • Able to start a GNOME 40 session
+>     • Able to reboot the system cleanly form GNOME
+>     • Able to start and run a Windows 11 kvm/qemu guest with the NVIDIA card in passthrough mode via vfio
+>     • Able to cleanly power off the Windows 11 cvm/qemu guest from within Windows
+>     • Able to start the Windows 11 guest again after that
+> Bad as anything else.
+> 
+> According to git bisect the first offending commit is:
 
-Commit d793458c45df ("nfc: rawsock: cancel tx_work before socket
-teardown") set SEND_SHUTDOWN and called cancel_work_sync(&tx_work)
-before rawsock_write_queue_purge() in rawsock_release().
+hmmm, a xfs commits is a bit odd, but definitely possible. Just to be
+sure: could you first verify if latest 6.18.y is still affected and if
+reverting that commits there fixes the problem (you might need to revert
+later xfs changes that touch the area to do that, if there are any).
 
-However, two races remain on tx_work and sk_write_queue:
+Ciao, Thorsten
 
-1. rawsock_release() sets SEND_SHUTDOWN without holding
-   sk_write_queue.lock and purges sk_write_queue only after
-   cancel_work_sync().  Meanwhile, rawsock_data_exchange_complete()
-   checks !skb_queue_empty(&sk->sk_write_queue) without checking
-   SEND_SHUTDOWN and schedules tx_work without holding a socket
-   reference.  If an in-flight completion runs between
-   cancel_work_sync() and rawsock_write_queue_purge(), it reschedules
-   tx_work while rawsock_release() proceeds to drop the final socket
-   reference, leaving tx_work queued on a freed sock.
-
-2. rawsock_tx_work() checks SEND_SHUTDOWN without sk_write_queue.lock
-   and then passes skb = skb_dequeue(&sk->sk_write_queue) directly to
-   skb_get_kcov_handle(skb) and nfc_data_exchange() without checking
-   for NULL.  If rawsock_report_error() purges sk_write_queue in
-   between, skb is NULL and dereferencing it crashes.
-
-Serialize SEND_SHUTDOWN updates/checks, write-queue purging, and
-tx_work scheduling under sk->sk_write_queue.lock:
-
-- In rawsock_release(), set SEND_SHUTDOWN and purge sk_write_queue
-  under sk_write_queue.lock before calling cancel_work_sync().
-- In rawsock_data_exchange_complete() and rawsock_sendmsg(), refuse to
-  enqueue or schedule tx_work once SEND_SHUTDOWN is set.
-- In rawsock_tx_work(), check SEND_SHUTDOWN and dequeue skb under
-  sk_write_queue.lock, returning cleanly if the queue is empty.
-- In rawsock_report_error(), record sk->sk_err with WRITE_ONCE() before
-  acquiring sk_write_queue.lock so any waiters woken by sock_wfree()
-  during queue purging observe the NFC error rather than -EPIPE, then
-  call sk_error_report() after unlocking.
-
-Fixes: d793458c45df ("nfc: rawsock: cancel tx_work before socket teardown")
-Fixes: 23b7869c0fd0 ("NFC: add the NFC socket raw protocol")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
-Changes in v3:
-- In rawsock_report_error(), write sk->sk_err with WRITE_ONCE() before
-  acquiring sk_write_queue.lock so waiters woken by sock_wfree() during
-  write-queue purging see the NFC error instead of -EPIPE.
-- Drop the inaccurate rawsock_release() mention from the race 2
-  description and fix the second Fixes tag to 23b7869c0fd0.
-- Normalize From:/Signed-off-by: author metadata.
-
-Changes in v2:
-- Resend cleanly via b4 web relay and include both dependent rawsock
-  patches as a threaded series.
-
- net/nfc/rawsock.c | 46 +++++++++++++++++++++++++++++++---------------
- 1 file changed, 31 insertions(+), 15 deletions(-)
-
-diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
-index f7d7a59..2fa0f05 100644
---- a/net/nfc/rawsock.c
-+++ b/net/nfc/rawsock.c
-@@ -34,25 +34,25 @@ static void nfc_sock_unlink(struct nfc_sock_list *l, struct sock *sk)
- 	write_unlock(&l->lock);
- }
- 
--static void rawsock_write_queue_purge(struct sock *sk)
-+static void __rawsock_write_queue_purge(struct sock *sk)
- {
- 	pr_debug("sk=%p\n", sk);
- 
--	spin_lock_bh(&sk->sk_write_queue.lock);
- 	__skb_queue_purge(&sk->sk_write_queue);
- 	nfc_rawsock(sk)->tx_work_scheduled = false;
--	spin_unlock_bh(&sk->sk_write_queue.lock);
- }
- 
- static void rawsock_report_error(struct sock *sk, int err)
- {
- 	pr_debug("sk=%p err=%d\n", sk, err);
- 
-+	WRITE_ONCE(sk->sk_err, -err);
-+	spin_lock_bh(&sk->sk_write_queue.lock);
- 	sk->sk_shutdown = SHUTDOWN_MASK;
--	sk->sk_err = -err;
--	sk_error_report(sk);
-+	__rawsock_write_queue_purge(sk);
-+	spin_unlock_bh(&sk->sk_write_queue.lock);
- 
--	rawsock_write_queue_purge(sk);
-+	sk_error_report(sk);
- }
- 
- static int rawsock_release(struct socket *sock)
-@@ -73,9 +73,11 @@ static int rawsock_release(struct socket *sock)
- 		 * before the socket is orphaned to avoid a race where
- 		 * rawsock_tx_work runs after the NCI device has been freed.
- 		 */
-+		spin_lock_bh(&sk->sk_write_queue.lock);
- 		sk->sk_shutdown |= SEND_SHUTDOWN;
-+		__rawsock_write_queue_purge(sk);
-+		spin_unlock_bh(&sk->sk_write_queue.lock);
- 		cancel_work_sync(&nfc_rawsock(sk)->tx_work);
--		rawsock_write_queue_purge(sk);
- 	}
- 
- 	sock_orphan(sk);
-@@ -168,7 +170,8 @@ static void rawsock_data_exchange_complete(void *context, struct sk_buff *skb,
- 		goto error_skb;
- 
- 	spin_lock_bh(&sk->sk_write_queue.lock);
--	if (!skb_queue_empty(&sk->sk_write_queue))
-+	if (!(sk->sk_shutdown & SEND_SHUTDOWN) &&
-+	    !skb_queue_empty(&sk->sk_write_queue))
- 		schedule_work(&nfc_rawsock(sk)->tx_work);
- 	else
- 		nfc_rawsock(sk)->tx_work_scheduled = false;
-@@ -195,12 +198,20 @@ static void rawsock_tx_work(struct work_struct *work)
- 
- 	pr_debug("sk=%p target_idx=%u\n", sk, target_idx);
- 
-+	spin_lock_bh(&sk->sk_write_queue.lock);
- 	if (sk->sk_shutdown & SEND_SHUTDOWN) {
--		rawsock_write_queue_purge(sk);
-+		__rawsock_write_queue_purge(sk);
-+		spin_unlock_bh(&sk->sk_write_queue.lock);
- 		return;
- 	}
- 
--	skb = skb_dequeue(&sk->sk_write_queue);
-+	skb = __skb_dequeue(&sk->sk_write_queue);
-+	if (!skb) {
-+		nfc_rawsock(sk)->tx_work_scheduled = false;
-+		spin_unlock_bh(&sk->sk_write_queue.lock);
-+		return;
-+	}
-+	spin_unlock_bh(&sk->sk_write_queue.lock);
- 	kcov_remote_start_common(skb_get_kcov_handle(skb));
- 
- 	sock_hold(sk);
-@@ -239,14 +250,19 @@ static int rawsock_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- 	}
- 
- 	spin_lock_bh(&sk->sk_write_queue.lock);
--	__skb_queue_tail(&sk->sk_write_queue, skb);
--	if (!nfc_rawsock(sk)->tx_work_scheduled) {
--		schedule_work(&nfc_rawsock(sk)->tx_work);
--		nfc_rawsock(sk)->tx_work_scheduled = true;
-+	if (sk->sk_shutdown & SEND_SHUTDOWN) {
-+		rc = -EPIPE;
-+		kfree_skb(skb);
-+	} else {
-+		__skb_queue_tail(&sk->sk_write_queue, skb);
-+		if (!nfc_rawsock(sk)->tx_work_scheduled) {
-+			schedule_work(&nfc_rawsock(sk)->tx_work);
-+			nfc_rawsock(sk)->tx_work_scheduled = true;
-+		}
- 	}
- 	spin_unlock_bh(&sk->sk_write_queue.lock);
- 
--	return len;
-+	return rc ? : len;
- }
- 
- static int rawsock_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
--- 
-2.43.0
-
-
+> commit 4b963fddf470fc55838349bdca5e86e816e68df0 (HEAD)
+> Author: Long Li <leo.lilong@huawei.com>
+> Date:   Tue Mar 17 09:51:54 2026 +0800
+> 
+>     xfs: factor out xfs_attr3_leaf_init
+>         [ Upstream commit e65bb55d7f8c2041c8fdb73cd29b0b4cad4ed847 ]
+>         Factor out wrapper xfs_attr3_leaf_init function, which exported for
+>     external use.
+>         Reviewed-by: Darrick J. Wong <djwong@kernel.org>
+>     Signed-off-by: Long Li <leo.lilong@huawei.com>
+>     Signed-off-by: Carlos Maiolino <cem@kernel.org>
+>     Stable-dep-of: b854e1c4eff3 ("xfs: close crash window in attr dabtree inactivation")
+>     Signed-off-by: Sasha Levin <sashal@kernel.org>
+> 
+>  fs/xfs/libxfs/xfs_attr_leaf.c | 22 ++++++++++++++++++++++
+>  fs/xfs/libxfs/xfs_attr_leaf.h |  3 +++
+>  2 files changed, 25 insertions(+)
+> 
+> Logs are attached. Furthermore I verified that this particular problem does not seem to exist on 7.4-rc5 which was current at the time I ran these tests.
+> 
+> If more information is required I am willing to provide that. I realize this problem is probably very specific and not very common but it has been bugging me for some time now and these days it is just a matter of time before some critical CVE appears that would leave me vurnable and unable to update now.
+> 
+> 
+> 
+> 
+> Regards,
+> 
+> Jeroen Beerstra
+> 
+>> Op 17 nov 2026, om 13:46 heeft Jeroen Beerstra <jeroen@beerstra.org> het volgende geschreven:
+>>
+>> I am experiencing graphics problems on AlmaLinux 9 using the
+>> integrated graphics of an AMD Ryzen 9 7950X.
+>>
+>> Last known good: Linux 6.18.56
+>> First known bad: Linux 6.18.58
+>> Still affected: Linux 6.18.63
+>>
+>> The symptoms vary between affected versions:
+>>
+>> I first noticed a hard lockup when I powered off my Windows 11 kvm session where graphics are rendered to a dedicated Nvidia RTX 5080.
+>> So the first suspect was either the Nvidia hardware or kvm/qemu. Later the problem got worse and I was unable to boot into run level 5 where my onboard AMD graphics for my Ryzen 9 7950X gets activated. At some point it appeared my system even needed a cold boot to get in a usable state as there were hardware errors unrelated to the graphics at booted that prevented the boot to continue that disappeared after a complete power off. I think this was with 6.18.59 and 6.18.60 but not completely sure. Currently with 6.18.63 the problem is: hard lockup when I power off my Windows 11 kvm/qemu session with the RTX 5080 in passthrough mode and hard lockup when I end my Gnome session in Linux that uses the onboard AMD graphics, so my primary suspect is the amd driver. Because of the hard lockups nothing gets logged, but I’m sure there are ways around that.
+>>
+>> Steps to reproduce:
+>>
+>>    • Boot into run level 5 on AMD graphics
+>>    • Reboot
+>>    • Lockup
+>>
+>> I currently use 6.18.56, which does not exhibit the problem.
+>>
+>> These kernels are built using rpmbuild from unmodified upstream
+>> sources, without additional source patches. The RPM spec is based
+>> on ELRepo's spec, with local changes for Secure Boot signing.
+>> Secure Boot is enabled.
+>>
+>> I haven’t changed the kernel config or firmware in between.
+>> My setup is:
+>>    • AlmaLinux 9
+>>    • A custom build 6.18 kernel with secure boot but without patches or other modifications
+>>    • I have kernel modules via dkms for: zfs, nvidia and anbox. However the nvidia modules are currently completely disabled at boot.
+>>    • System has 128GB RAM, a Ryzen 9 7950X and Nvidia RTX 5080. On the Linux side I run the standard Gnome that comes with AlmaLinux 9: 40 on the onboard graphics for the 7950X and at the same time Windows 11 via kvm/qemu on the RTX 5080.
+>>
+>> Willing to provide further details if required or perform further debugging.
+>>
+>>
+>> #regzbot introduced: v6.18.56..v6.18.58
+>>
+>> PS second attempt, didn’t ment to send a HTML message :( 
+>>
+>> Kind regards,
+>> Jeroen Beerstra
+> 
 
