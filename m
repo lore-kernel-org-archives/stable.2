@@ -1,53 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796568263;
-	b=5OmPZ+Te/I0DgHAdrtEMyzrxBtID/EZVsKapRvBb3pjsJFi9N1r2Luf9i2GLcC7tAkLz
-	 z2ss+jhLD9XMrVBUt8G3SJvNZGJUDbmBc6+H0pt4fmdVaRJNpn9KDgbM86/aqs+5FqJs8
-	 rsgdf4kl1eWfEwJwdrV4OssKCH698055BGFVrnJ9F68YHiiYHoeS1iyWOHe6Uepx2y4Fn
-	 K05eKcbarYL0g2Q4BH16c5vAklwG67x1tYxmD7ddestc+CvBQS2mugasUNO0Q6e9mR3d4
-	 FFVzpEAP6qPkcQ8ofPug1Hv0IIYG9qUWdf3ztC/FQ1FjMX34etJyR+32LNCvy0s0I5g==
+	t=1796569369;
+	b=m1A8TkmPfNdYv2H4HtehLCXHi615IK0v9+x6Yq8J8xdOSBBBNouBwsQmi4LOoWdGcXgs
+	 qcaz6xcHIufeh8IDaDEL6f8DP0BIghbNeG0FXTdM2bn0o7+4BWZt2/nA0Ac2t3CUfWAb5
+	 3tqtTpGyr+g1EbNO5bF51xAyeJ2jjGwe2AAggDobpGy0aTWceJHWrwrbJqNmVXsHwjUFp
+	 HdtMr8aXDRv/JC8+m25m4SFJ3Jx/dS6xbAZuCwLBu2ZJiTlwbG1cnb5AbLDTnlCUi6X3b
+	 BvfaWvEmNvLgPgCCk+Yn2KcBENZmaVW+Szi/j5jLMG9IaS3S+n2x+kkA4uNzU4icACw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796568263;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=P8ewx5qsxZmYDqp2Ci75iE+Jb+C2Nwyx+wAL+2tnss4=;
-	b=xwxCx7RL+JfICadLfYInoaXQ+iON75RzELpYT4MhYG5AAcIsZUM+yBqttV0KeHHanP3n
-	 LJi46hZ6awFKEg3FxGbPMh5gBrNjYirDFaU6AaUIU/r0hBVAkDKzmksrLvMirLAmenHdb
-	 hyXIVoGBC7bNJOtindMeZISGGODIno4KwRC76NkeMDZoW9PnV5bwHdSITbRkZQV0dU8WS
-	 iasGK/YWDHL8mrpEwc4bap3onn9bNOnrFwNmyIbYqpwezCK7RU3nF6j2cRWPto92+hEeA
-	 k5RSJ4xzDNppdOXcp+7yqGedsxMOe2YeyKM6TtsrNbE7WGgRde0BwLjw3h5O6Y/Y3Pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796569369;
+	h=DMARC-Filter:DKIM-Signature:Date:Cc:Mime-Version:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:Message-Id:To:
+	 Subject:From:X-Lms-Return-Path;
+	bh=ijCdWMatcCXnwXY7j72Ddd7fk+69sNeaiMHocKII3fQ=;
+	b=eaJ4ob1jafq+ZjeA/jhkAp05m7V8Ta3iKOwx5MqZxU0Hv3VZZNO2en8k3hyObvZoIr2o
+	 qrcUECNszoZPcUeu4mbpr+SPi6aVT/hs3U3xqA3kBvE07gaCGzNIz/w7UpZ3cY3wNh5Jb
+	 Is0S6Jkr2osg1+yU2Zbv6I5Bkfh8RVf9N+AbUMJ3A+HJY91N0k0i4WrmK+osk3/k+TRO0
+	 YB5coWUIInNZQxrA1oNoXa6U9XCcBll2HwIl2nU5dNyX1pcn8SJL8yJK9OIug4fCcABgV
+	 gCIkHCoVBxkbN5LvlBbLxMHMWUEJVsWO9us5Q4awQ2JUItXs1ZRXjcYPNLDLfyJwqtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDrbbTEE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=bT7r5wNF;
+	arc=none smtp.remote-ip=209.127.231.115
+Received: from va-2-115.ptr.blmpb.com (va-2-115.ptr.blmpb.com [209.127.231.115])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F537606A31F;
-	Sun,  6 Dec 2026 14:44:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B14E606A321
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 15:02:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B14E606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDrbbTEE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9AD01F0092B;
-	Sun,  6 Dec 2026 14:44:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796568263;
-	bh=P8ewx5qsxZmYDqp2Ci75iE+Jb+C2Nwyx+wAL+2tnss4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lDrbbTEEL5N2yiJs63fPc8mwJrpWSFFoIfVRlPy9N0mEMP1XhWAdnVyj2LrGwW5ml
-	 FHmaGXSKLNwjd3BOCc01MSJg2A3YdOA7TCe/UqkQLXucwSDv7e0mbndGISUTQcuPPz
-	 52Y7n6j7IlDjjJ0kQU7YRI/e4mgzcKfCVDqk6cidC3KdccLuYUy73c680Os2X76Y0y
-	 BbtqHtOBgI/6OwWHQVMjU2sy1kgUZXnSVUIiZm99O0BVRd+hjrAHyhd1IvWnyIX4pl
-	 pcdKwC9/s0Zlrs3jiV+MzpPkPHPeojsfUH8dkVRbipItKDBXPpWGuqhFLnVIb2GF2R
-	 uP8WQ8cNhk9NQ==
-Date: Sun, 06 Dec 2026 04:44:21 -1000
-Message-ID: <1ad048b68bbbc3d89b6cc388190e2ed3@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 02/12] cgroup: kill a child forked while cgroup.kill runs
-In-Reply-To: <20261204184041.1489976-3-shakeel.butt@linux.dev>
-References: <20261204184041.1489976-1-shakeel.butt@linux.dev> <20261204184041.1489976-3-shakeel.butt@linux.dev>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=bT7r5wNF
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796569363; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=ijCdWMatcCXnwXY7j72Ddd7fk+69sNeaiMHocKII3fQ=;
+ b=bT7r5wNFRCPpqk6QCIceOl0PVGOxkbU/aYbLBIJDAOUkjp/F39CeLvkgsrL3apJaCBcaZH
+ 4PBahj7fFz1cZlHzKhnOCaK4wVb1lWO5Z4sLBk5fbQz1yeuwtNnkxStHcclawE+I44xTOH
+ DxWa53i//MapDHxhuR9QBleRujA/K4a3BPUDzQj8fbufcqMJ9cnpn54VXP6TNFs8Q6OHfy
+ GdD6wCV8Jkvbr1T/FW/2oxCyJ8kn63t0IkjE2IWDOeSrOGz69eo4t5/XK3xoWWm5Btu7dT
+ kHo9MhFsUol8i8Pb/wW+iaL7dPhDBnGHNMLd/VBFcfTIy6NXaF0MqHWksqLB3A==
+Date: Sun, 06 Dec 2026 23:02:39 +0800
+Cc: "Dan Williams" <djbw@kernel.org>, 
+	"Vishal Verma" <vishal.l.verma@intel.com>, 
+	"Dave Jiang" <dave.jiang@intel.com>, <nvdimm@lists.linux.dev>, 
+	<linux-cxl@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	<stable@vger.kernel.org>, "Guixiong Wei" <weiguixiong@bytedance.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,38 +57,128 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+In-Reply-To: <axDSOfkSmZk6QBl8@aschofie-mobl2.lan>
+References: <20261030050639.3462-2-weiguixiong@bytedance.com>
+	<axDSOfkSmZk6QBl8@aschofie-mobl2.lan>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <451788d5e97cba38274e663d2b7952c593e959be.e19995c7.8d63.48de.b345.af14b396801b@bytedance.com>
+To: "Alison Schofield" <alison.schofield@intel.com>
+Subject: Re: [PATCH] dax/bus: avoid deadlock when reading mapping attributes
+From: "Guixiong Wei" <weiguixiong@bytedance.com>
+X-Lms-Return-Path: <lba+16b157911+7bee6b+vger.kernel.org+weiguixiong@bytedance.com>
 
-Hello,
 
-On Fri, Dec 04, 2026 at 10:40:31AM -0800, Shakeel Butt wrote:
-...
-> @@ -7208,7 +7220,8 @@ void cgroup_post_fork(struct task_struct *child,
->  		 * child down right after we finished preparing it for
->  		 * userspace.
->  		 */
-> -		kill = kargs->kill_seq != cgrp_kill_seq;
-> +		kill = kargs->kill_seq != cgrp_kill_seq ||
-> +		       (kargs->kill_seq & 1);
+> From: "Alison Schofield"<alison.schofield@intel.com>
+> Date:=C2=A0 Thu, Dec 3, 2026, 10:22
+> Subject:=C2=A0 Re: [PATCH] dax/bus: avoid deadlock when reading mapping a=
+ttributes
+> To: "Guixiong Wei"<weiguixiong@bytedance.com>
+> Cc: "Dan Williams"<djbw@kernel.org>, "Vishal Verma"<vishal.l.verma@intel.=
+com>, "Dave Jiang"<dave.jiang@intel.com>, <nvdimm@lists.linux.dev>, <linux-=
+cxl@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <stable@vger.kernel.o=
+rg>
+> On Fri, Oct 30, 2026 at 01:06:40PM +0800, Guixiong Wei wrote:
+> > Reading a mapping's start, end, or page_offset attribute takes
+> > dax_region_rwsem while holding a kernfs active reference. When
+> > size_store() shrinks a device, it holds the rwsem while unregistering
+> > mappings. Unregistration waits in kernfs_drain() for active references
+> > to be released, so a concurrent attribute read can deadlock:
+> >=C2=A0
+> > =C2=A0 Reader =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 size_store()
+> > =C2=A0 kernfs_get_active()
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0down_write(dax_region_rwsem=
+)
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0device_unregister(mapping)
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0kernfs_drain()
+> > =C2=A0 down_write(dax_region_rwsem)
+> >=C2=A0
+> > Setting range_id to -1 before unregistering does not break the cycle
+> > because get_dax_range() checks it only after acquiring the rwsem.
+> >=C2=A0
+> > Use down_write_trylock() and restart the read on contention. Returning
+> > from the show callback allows kernfs to drop the active reference, so
+> > mapping unregistration can finish. Keep active protection throughout
+> > the callback to preserve the existing teardown synchronization.
+> >=C2=A0
+> > The same inversion existed with the region device lock before it was
+> > replaced by dax_region_rwsem, so the problem dates back to the
+> > introduction of mapping devices.
+>=C2=A0
+> Hi Guixiong,
+>=C2=A0
+> Thanks for tracking this down. The change breaks the deadlock you describ=
+e,
+> but I=E2=80=99d like to see a revision before taking it. IIUC the trylock=
+ and
+> syscall restart can spin whenever the global dax_region_rwsem is contende=
+d,
+> even during ordinary reads of unrelated mappings. AIO and io_uring can al=
+so
+> turn the restart into -EINTR, so contention that previously caused a read
+> to wait can now appear as an error.
 
-Odd while the walk is in progress and a reader that fails if it was odd
-or changed is a seqcount. Can this use one instead of open coding it?
-Something like:
+Agreed. I will drop the trylock and restart_syscall().
+>=C2=A0
+> Please look at the approach in 79c61899b5ee ("net-sysfs: remove rtnl_tryl=
+ock
+> from device attributes")? It uses `sysfs_break_active_protection()` so th=
+e
+> callback can wait for the lock without blocking attribute removal. Would
+> that work here with the lifetime of the mapping device and its parent, an=
+d
+> the range_id check under the rwsem? If the callback needs to retain activ=
+e
+> protection, please explain what it protects. Does get_dax_range() need th=
+e
+> write side of the rwsem?
+Yes. get_device() on the mapping while the kernfs active reference is
+still held, then break that reference, then take dax_region_rwsem for
+read. The read side is enough. range_id is checked under the rwsem,
+and the range fields are copied out before it is dropped. range_id < 0
+returns -ENXIO, the existing error from get_dax_range().
 
-	/* __cgroup_kill() */
-	raw_write_seqcount_begin(&cgrp->kill_seq);
-	/* walk the tasks */
-	raw_write_seqcount_end(&cgrp->kill_seq);
+The extra device reference keeps the mapping, and the mapping's
+reference to its parent dev_dax, alive across put_device() in
+unregister_dax_mapping(). That reference is dropped after the rwsem.
+The callback does not need to keep the kernfs active reference.
 
-	/* cgroup_css_set_fork() */
-	kargs->kill_seq = raw_seqcount_begin(&dst_cgrp->kill_seq);
+>=C2=A0
+> There also seesm to be another instance of the same lock inversion-
+> unregister_dev_dax() holds the rwsem across device_del() and that can dra=
+in
+> a size, mapping, or align store that is itself waiting for the rwsem. Cou=
+ld
+> you confirm that path and say whether it can use the same fix or should b=
+e
+> handled in a follow-up?
+Confirmed. device_del() drains those stores while dax_region_rwsem is
+held, and the stores are waiting for that rwsem. The same sequence
+applies there: pin the dev_dax, break active protection, then take
+the rwsem. I would handle that as a follow-up. Please say if you want
+it in this patch.
 
-	/* cgroup_post_fork() */
-	kill = read_seqcount_retry(&cgrp->kill_seq, kargs->kill_seq);
+>=C2=A0
+> Please include how you reproduced the hang and tested the fix.
 
-Thanks.
+=C2=A0 daxctl reconfigure-device --mode=3Ddevdax --force dax0.0
+=C2=A0 daxctl disable-device dax0.0
+=C2=A0 daxctl reconfigure-device dax0.0 -s 1G
 
---
-tejun
+Readers looped on mapping0/{start,end,page_offset}, which is what
+daxctl list -M reads. size_store() returns -EBUSY while device_dax is
+bound, so the device was disabled first. This then hung:
+
+=C2=A0 daxctl reconfigure-device dax0.0 -s 0
+
+=C2=A0 daxctl:=C2=A0 size_store -> devm_release_action -> device_unregister
+=C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 -> kernfs_drain
+=C2=A0 readers: start_show / end_show / pgoff_show -> device lock
+
+Thanks,
+Guixiong
