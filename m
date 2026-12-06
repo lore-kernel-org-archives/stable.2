@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592266;
-	b=iZ1XS0AiwP8YI7JCFi+zt978QJLT5Mvp40O/w0zYp4ADuMaNDMyIACpEkJy7hEmbD44s
-	 85hq4rY+vn2gxaynbyxvUJBLf78eSkPr6vNkpGpBJvVxEONEmo4pZrF6fkfcv2DCguqQj
-	 QQUIBZfFD6nKZFvHV7fW0Ysp6bpVLtMLPFmIybmEmYvlw3JZI0iAVCkGMVi9saqhfy4mV
-	 KKHbaXbru397qO8rDUsKRtGr4LJSFkSzJEk+Siikjw4WsvXY8slyjpZozcRXmVyBuMXjG
-	 w8LQqq0dOmNk++bqHbNW6RPee9kwohVRk9MswyBBkBOquz0d+4yZmHj/8Q0ZJPN+Avg==
+	t=1796592272;
+	b=IO1x2NF7p3ZpWcWjK00Fj4dk1WsG3r2IZqu35H4M1m00JwV4AgKPULs2YOASsgZch99k
+	 EcSvCxxREJvQd0KryjI8wJOjQdz+wAQEBbsD3aHE9m88b1iMzpkySQCQrG3uY4nPqwTn4
+	 bz1af5VrG8FOHGI45rBKscsrHzhJEaHytm9d12hXJHLvhzyPcB0DsxM756JaZu+2YlL8N
+	 d3gM4ULny9sXvFSuVAJtuO8j/J/ogRjHN9DOMj8s6SOyT0lTFTAY2U/h2xRvvxZG85VIo
+	 SBB/Ro8O0CuDZMejCu3WWHOxAQZXFVii1gfHTZzhSY/MCiZfYH9JN+Z7/pse72sg4lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592272;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mzE8BLjwWXRLKD0cGCOd1+ZMdvumqHtIhr4Gvzbfv8E=;
-	b=h7rABgihKqlmxLqHeTZFPdsl8HKQqJEOVn3rHyBwUpBcpcXmXc0ymIP4C2FR99AauUN/
-	 /b++q+E9h0/M42GqpevT3AQ+LhvSOSD4qhMd7S0pjRSYRsjPU80T/KbfER85PrQ5W5vpJ
-	 UQzlfHV2xWywT55JjlwQ49V7Rl/gVI7/gU9qtTh5jN+9+gzITNhKzgChVsyYUYkN6yqdf
-	 uoymyI6v84lOskYkGCuERsjD0rTm7TS297SXuBE/8vFbnBMlMnJHSH/AHbCZHw8XBYjMb
-	 C62cICu64QYGaXGdWUpIIS2IbDxd6xp2UswfSySEhopOt/DtyLTjfP/bHbOJklOelMQ==
+	bh=oYyVYyr4AOtTSPlpBcGisAU5ji4IwiFrpYV9xup2kp0=;
+	b=Gdamqga0WunD2M4rJJdvBPNZstBHG/4VkUutcSOuLF7+qBrWlqqwDop77y7KPQsW+3O+
+	 ga8y+/gROL5bLANbsBCrWHicacakxP7SaTp7wglQ+BfxZjl2Gfr55kd2cXklM5o1fGceH
+	 oest+NPj+a04ZWyolqJMKD+jKpK3X2ljSy0d++ZPDuMQmTHAkCiqwhEGGoPYUM0ePK50W
+	 kuxElHJWpbBgOoGlOHtfU4TvTFIvqW7J7m3IGCzMQVmp+Nek6kYEx6JblJvq3nUck8e86
+	 rtiUkBt7xyVIZKSgUD8Ef1CxsLJOB0pzgj/QXlU0Zdi4JLKNND+kxuBcNovP14+i+CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDNv+o1H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcgefcAQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 201D5606A330;
-	Sun,  6 Dec 2026 21:24:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C219606A322;
+	Sun,  6 Dec 2026 21:24:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDNv+o1H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 426951F00A13;
-	Sun,  6 Dec 2026 21:24:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcgefcAQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5A9F1F00A12;
+	Sun,  6 Dec 2026 21:24:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796592266;
-	bh=mzE8BLjwWXRLKD0cGCOd1+ZMdvumqHtIhr4Gvzbfv8E=;
+	s=k20260515; t=1796592271;
+	bh=oYyVYyr4AOtTSPlpBcGisAU5ji4IwiFrpYV9xup2kp0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hDNv+o1HMiXV3DHi1Yl1w4Tb2crkm/ebTUkuTayGwCHcDgC7lLHsHPHZmwaYFUThn
-	 WPd9TZsFgZMrvXgHm4mMv0E7sA/b6ma7sL2DqvvLt/Up8EmHBfVwn79KTeaoixNxQT
-	 9VZJZkrQ4jpE/nEJE1Eb4N0LF8ScdtOaXu5SCU6kW4aihLdzT960siAKX663pUCv48
-	 KebgH9b3c/yIxqZN14Bu+kYmOUjBLciPCA2gW5icixtjHwTjLI0ptGBy3+Zl1rnoKi
-	 fTycN3Q0zjxF6ScZkxUSxGAfHdxjxClr9qBb3QdSQpZvF8ermfLsOJQocOZlFyMDW+
-	 v3cD/U66CbH6g==
+	b=PcgefcAQztzMEBCB6NHIXtcr6WnX/IIaiq7GwaG4dAuhicVmxmDAKt/c8SPHNDMYS
+	 ofGZ2FORuD04TGAOu6xdQ6zlbe5KkcEaFj213gKJOU1iSPGFSjYO2K0LqtTO84C0AJ
+	 qYtn9tXCH2Dkqnb/8XZi1v/yonUkQQTxn/9u9osuHRZgT2HK6eMyINXH2hB42pgsDD
+	 VSSo96W0ex809dPwFhxSwR6ggvOLvy6xy6mSV344zDz+C79z31HJg+jH/yEAckuClz
+	 sE2x8OAACytAO2VTJSsGcZqyHucCaGSxz2fglLD4OliqXTYissQv6uMJ1u+lFeG45z
+	 1u42R1eSGWwdA==
 From: Sasha Levin <sashal@kernel.org>
-To: stable <stable@vger.kernel.org>
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	"almaz.alexandrovich" <almaz.alexandrovich@paragon-software.com>,
-	ntfs3 <ntfs3@lists.linux.dev>,
-	linux-kernel <linux-kernel@vger.kernel.org>,
-	=?utf-8?b?44G+44Gg5pil44KS5b6F44Gk?= <1691565877@qq.com>
-Subject: Re: [BACKPORT 6.18.y] ntfs3: fix OOB write in attr_wof_frame_info()
-Date: Sun,  6 Dec 2026 16:24:03 -0500
-Message-ID: <2026-12-06-1-daily-reply-0012@kernel.org>
+	Kaitao Cheng <chengkaitao@kylinos.cn>,
+	Kaitao Cheng <kaitao.cheng@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	bpf@vger.kernel.org,
+	Zhenwen Liang <zhenwenliang@google.com>
+Subject: Re: Request to backport cb339ac61d72 ("bpf: refactor __bpf_list_del to take list node pointer") to 6.18.y and 6.12.y
+Date: Sun,  6 Dec 2026 16:24:08 -0500
+Message-ID: <2026-12-06-1-daily-reply-0017@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <tencent_67C566122EF5FC0064BEA77899BB87B04908@qq.com>
-References: <tencent_67C566122EF5FC0064BEA77899BB87B04908@qq.com>
+In-Reply-To: <20261205185145.681529-1-zhenwenliang@google.com>
+References: <20261205185145.681529-1-zhenwenliang@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,9 +68,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Please consider backporting 859d777646b5 to 6.18.y and 6.12.y.
+> Please consider backporting this upstream commit to 6.18.y and 6.12.y:
+>
+>   cb339ac61d72 ("bpf: refactor __bpf_list_del to take list node pointer")
 
-Queued for 6.18, 6.12, 6.6 and 6.1, thanks.
+Ugh, why do we need it?
 
 -- 
 Thanks,
