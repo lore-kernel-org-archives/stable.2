@@ -1,55 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796599179;
-	b=II1Zm+MYQ+/to7UGh9aVHgWe1k6I7c8DuEIsQzoePWV3AS7wDqXJutNba7GeSJ119VAA
-	 EXD6U95a5BM07ich8Xvejb3juVqJs3iRGtR13ntxCF+wWt7j+0eFHYnMt80Ef9z4fm1u2
-	 puqtJCFk2ZJYX0tRch13zGzUyXqu1zyNZdYLg56F+Cv/2alef/ikqta7S9bTxq4EpjC1z
-	 57o3WyZRcux9nf9diD6JkH/jDXYV3E6KxNkk3Rk/URxrtqKtIsKFhUT2udk8snPddwJZl
-	 JDHIa5Z9MsEcIL5oyWjrHNziTvEejsMgN1z8CYYhSXJ5VvW2OqUpMceLEkFVNWgmdDg==
+	t=1796599682;
+	b=Kv9Hbet1u0XZxcpUWXYFXJue5x52zw1XqV0yBy+w09p2Knh1WGO6rstQoX1aSZHmrnCy
+	 tF/lI0+MQwP9/6f5gmUFdd07gHCgW3JVNuzXLQk/lDBq4o7ib/03GNhuzeNRL8TAw/1zh
+	 su3JkQnUW31w3Z3kHvW39QDRL0SqEroxAuayZ5na8T6YSLthgg6d0irJjfE32e659ItnT
+	 Hosd/sX++IthEK2uryzIKdDcw3+QIfJOgkyWTzK5EVdZzKRMne/e5201+HI922CEJtVLT
+	 GYASkElmmtyrUbmn9OBENSF2TZktoQh386S6ctyvMDkpUz7HOPH+4qEPoT4Bl4SOziA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796599179;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nZDKGV1sl1/1iniCn9PGWPAmEVnpxqsUJHwphLT0cP0=;
-	b=XVCql7Qwnn5kFlGsAuXvkvkHzZ7XSAe2EMHZYAXUB636pBcmXyrbwelPgcHyE9MYjBOu
-	 FG3a6LxLY51q38Zj00aCoSsbUqLkfOJqVN+IfWOrzGQq+CyXGplIdZntpoUsedXpbrC/S
-	 Lg1JVtDS1XJfvpKWmW++N91+YCczyRaN6+YJLpZVd08EWwmjMagQfqvZJK2uBRKhHWGr/
-	 N95J4XMzqDvM1qslotvOrsJAoQdBU8EBvtZRK0ppKcs+5cJQedlwQV20iQ3Wvr8ln14rU
-	 6UeNIWu9pjCicLe6onjZB49ABnG6Mf4uYD+eFiXf00BRdk7T35rRIRPA4TQPENaVMEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796599682;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=hQUK7CWtWZIbkhRDLHZkSfIeE+swcQODAF1hHT1DY78=;
+	b=qAC666YOnYz5bmgljSrbn5GYAYdR0bcMkTM0E3RdHyBAsVYMeCz3BrXFM2NjO7x899qr
+	 4DsLXoL9ZKuVYtVB+91Ae6svXViIMJMSujqSaRK9JGSXaEd8GSDWkus7qhGA4wY4SZTdj
+	 yzuEV0sk4wudUCzxgfKYooa7rU60XKoO2exXo7jFSG44WYVCrzEHT5peFUSVmQkGZT4Xe
+	 PTFzgzcC5yE03oYXhhZQDrJLooWtUrTGWtnZcPCVwC48D8ZvS3P967Zh60CCZTc9lu8xV
+	 yVTCsMZbka9Zge3UZoUPub1YYTwO8wwh+ExEUOMmsH5RGTjZbdv3CPM2XGvBeRm9uMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GURCFJiE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b="h/0rkhja";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0Rtpwc4I;
+	arc=none smtp.remote-ip=202.12.124.148
+Received: from fout-b5-smtp.messagingengine.com (fout-b5-smtp.messagingengine.com [202.12.124.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4CAF606A31F;
-	Sun,  6 Dec 2026 23:19:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3BB1606A31F
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 23:28:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3BB1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GURCFJiE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 709B11F0092B;
-	Sun,  6 Dec 2026 23:19:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796599179;
-	bh=nZDKGV1sl1/1iniCn9PGWPAmEVnpxqsUJHwphLT0cP0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GURCFJiEyaIVM3MjTshyxWiFYsFvbS1OUqlh8NNnGDBiAfOqYcsn+FDN7wtkW5WCx
-	 CRfhshJR+MHzl2gMlanZvpDvk9rtlJHWW4dFMbf3hch8eXp20wEgTFz0iNy7nLh8Qv
-	 agKjZ6khJ5owYHrpmju7UhaidCNRU+jgg6WYDLAoZHlDIw9AJD5kdWTC4jXFqZqdlU
-	 TR/zOG4iMxxogYO4KCwkBiSF+T5uWCoas8jmpYt96vMiP8R73O/iJw2G5i6fXU/c0Q
-	 sJju/UkGstKqLwPDnZ1cSj/3QplVtr6JjlhlTLrqI+9cbxUm5j8lYRiDnWVOAGJyJe
-	 oELcx13zBXKxQ==
-Date: Mon, 7 Dec 2026 00:19:34 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: stable@vger.kernel.org, Lee Seong Hyeon <ihopenre@gmail.com>, 
-	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
-	Oleg Nesterov <oleg@redhat.com>, linux-kernel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 0/4] landlock: serialize TSYNC without exec_update_lock
-Message-ID: <20261207-hobel-westen-hochphase-2378b3cbee8e@brauner>
-References: <CAHk-=wiFpAs8A23FZs3hTExauwPd4d-Bvuu-Y-oA-2NDKut+Cg@mail.gmail.com>
- <20261206-hasst-kalium-vergolden-0c5b7efcf7bd@brauner>
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=h/0rkhja;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0Rtpwc4I
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.stl.internal (Postfix) with ESMTP id 5820C1D00161
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 18:28:01 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-01.internal (MEProxy); Sun, 06 Dec 2026 18:28:01 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1796599680; x=
+	1796686080; bh=hQUK7CWtWZIbkhRDLHZkSfIeE+swcQODAF1hHT1DY78=; b=h
+	/0rkhjaTsyUEmsWbLQ+8MCR6gimr5aiV/3A8lB1gjCMm9lh51E55KSh3SfrMiIEl
+	utBexgcMdvkK55oaiMegkn79HmwYrMu0ZdnhdeTGbytXpN67caHo9VsBOEJhnOe/
+	C2SJxaPWOUJiDUyFRnuvCkKn/IQ6n8t3tUwMFWKXpy/soL3hQBVRrWMdAdKZoSEn
+	aoelifQf51j6LxJVgLEobKPT4L8eUS+SW98Z/uj6zNijE9tgnzvkXWhuBS3ZgiMA
+	Htj0sbtSyggvSq5NZnT3LMqO83D8cbyesoAZ1yB3U8hSsOylZN5DT9p0CBCWFsmD
+	i/NRbyZD9WlMiIRhtCFeg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1796599680; x=1796686080; bh=h
+	QUK7CWtWZIbkhRDLHZkSfIeE+swcQODAF1hHT1DY78=; b=0Rtpwc4IRTDA5B4nQ
+	TIYQRz1M6gY+xedmJUmUD+cWKgd0BYukF1tjYNNzFL6jQJPINsrmjmax5Dah5hH6
+	j+5ZIpxChqb6znPKYz9Qb834kXrFarijAH591nNwU2JBhR7s6nZj8jTiPbrt3MKB
+	iOdI14e4f72EEyjHvurbFLBdcGxMfqpfUV38AL3Ze/v4uMnqxYbcG5cMgSMXRSJV
+	FVL9kbz3iJ+AgJepqvVW8p7fdGZO2/B6G+Xq/wH5yLaslggS1kUUyQXCdXW35WWT
+	it70w3dVWgojgmMpucnts07TOjUnHYHjROGDQImNjFvcwsP2bn8Qp2f5C0ZDVqEF
+	raGDQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796599680; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:Tdz2hx+kYqtMLwbAsV9bvJOEX7ql/EO4TWRrRh1+u3AEzKS
+	aJBlpScpO5Tq92/6BQMx6Y2fsGJvw6s56v7Dabuz4+gI9xFiugFR/PodevgYTXbe
+	Tk4H9i+rvCRv2jUW09so2Iptr/xX7wb5NheMJ/x8AiFpSHqx2GXEsin6+GUAFT1W
+	WY2R7PTW6VDWoLCOofAO9cJnCl8/FPoFQJf0Ks0KGdirl9ewi0yZFk37U9N1U/bf
+	Xk3tv7CmP5sm4qpF9deDIy7CXDFgyFsdDf9FXdimsj1MoCPKBrH6C0S2xOuXmDgD
+	ozQxeUeeW1g1k64hzxO5fpNCfBKeM0CnTwrw5xQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:uuiPEngrYXvMl6QA1SRNUfarRufHp+MQ1jdLtE0pixo=:OPHQ7Ppk+cQXE9C1265A2fzN34jkXpdpOOdsNAU3PtQ=;
+X-ME-Sender: <xms:f-8VaxHPjmL7gnSQL5tv-HcpMrfJlkqGrYbXOCVr1HUqqQVRrvTKNg>
+    <xme:f-8VawWObFtz9-yKFUmSEZTjYuuPAS00VVjwrlm1-FF1q5H_XhUcdA0O3-fa92S4n
+    yJIzakVI0N5-J6T2R8cDRKqHWtIq-MtG_khkQtS1CJc-so9v8f_sqU>
+X-ME-Received: <xmr:f-8Va5yEq9_dZkutLMi5Nc4dJKZIgGme_3ZRQtGVSUws8Bkic14L028hZRoozHj3>
+X-ME-Proxy-Cause: dmFkZTGgIQEUTurfEIagBDO0d7KSq1EScd300Fm5wuVh5KNqeF7mc1mT2TcMJYVgbUfKf7
+    cW6DSKyMixwhDTc2/hHYffX/UT5G4A4a/w10RonAKNxr5i6UBQCy7Ub3ezz4GeXKjkLMj7
+    xtYhE1ormIQWWVW/J1XGW9zBcWwf4rPkyZGyixtjDvkNzj/z3LEnwLHnjI3MrJWZqO8DWr
+    zif9BhhnjR+t/4rT4vZZboln8XmzJVZefT7gN9Qc9Uro2ju1JCv6hWAu+KZrS487SmJhpV
+    bKlCU8nHIiXIsXA4i0jMFZA6f2tCGbu1v/uXwmeeow+6TG7hWUbHYssAe09Coe5qjfo6ZN
+    jbuzgj/zQWs/r4eanUZad3VyoeFY2dp5HURIzzt+N8wOYoWpVMHSjZwk4WVca6FueQPnz9
+    ohb5gab2U76m5Hsq6aNGjIVjKjJqnCuheDRsSTTIu/s6xjQJvZWFMdl7vC0i7S+9m0OvPJ
+    Gnodv8U6GWHVVPCypWKAGTnRMygS2qQvmYQNcv762GRgFQzq0T+t3XieKJIj88xWFEpBoc
+    SulhpZPRTeNvDjLJfkkQdLapOLAqWPpqe6dWPFapfjZuLRDRVNrPivu6Fo5Lo0gJtOE2ay
+    /XMqSDb5mcA85Z5Hdg9IOReEOUTtXc6K2c3n3wJxuY2f9ik6f2PT3AKsHQlw
+X-ME-Proxy: <xmx:f-8Va1Scs70Hf69yOKga4a-9ubjazAnVj3Isu7svn5oC19a5_B2KdQ>
+    <xmx:f-8Va1hYIJwlofRGbNcj4vZKTsDwM3AiXoC8ga2853n4ZC2ANZ-GXQ>
+    <xmx:f-8Va8mN-HzDAe7zW-I95_AnosazCpOiZ3MmSGqKbBBp_22GzTEj5w>
+    <xmx:f-8Va4vJoA_lZEQcOCc2xXFiDLU4jSEZMTzm1jS5nOAAgBaP2J1y7Q>
+    <xmx:gO8Va7JpiZ_W298UYXa8KUIa1ChoJNjTPl_yCPedEhlE6jGsVDm4bsae>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 6 Dec 2026 18:27:59 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	Gael Blivet <gael.blivet@gmail.com>,
+	linux-cifs@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 1/4] ksmbd: check the rename share access without a handle reference
+Date: Sun,  6 Dec 2026 17:27:47 -0600
+Message-ID: <20261206232750.2157914-2-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261206232750.2157914-1-icb@fastmail.org>
+References: <20261206232750.2157914-1-icb@fastmail.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,9 +130,221 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261206-hasst-kalium-vergolden-0c5b7efcf7bd@brauner>
+Content-Transfer-Encoding: 8bit
 
-Great, I managed to send the cover letter but the actual patches aren't
-replies to it. Lovely. Sorry about that.
+A rename can deadlock when the client closes a handle of the parent
+directory at the same time.
+
+ksmbd_vfs_rename() locks the parent directory and then looks up an open
+handle of it, to check the share access of that handle. The lookup
+takes a reference, and the rename drops the reference while the
+directory is still locked. If the client closed the handle in between,
+that reference is the last one, and dropping it closes the handle.
+
+That close can need the lock that the rename holds. Closing a
+delete-on-close handle of the directory removes the directory, and
+closing a handle of a stream of the directory can remove the stream.
+The rename then never finishes, and the directory stays locked. The
+close also takes write access to the mount. That can wait for a freeze
+of the file system, and the freeze waits for the rename.
+
+The check only reads the access and the share mode of the handle. Read
+them under the lock of the handle list, without a reference. The check
+can then never be the last user of a handle. It looks at the same
+handle as before, and at none if that handle is being closed.
+
+Fixes: 74d7970febf7 ("ksmbd: fix racy issue from using ->d_parent and ->d_name")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Bridges <icb@fastmail.org>
+---
+v3: New patch.
+
+ fs/smb/server/smb2pdu.c   |  2 +-
+ fs/smb/server/vfs.c       | 21 ++++-------------
+ fs/smb/server/vfs.h       |  3 +--
+ fs/smb/server/vfs_cache.c | 47 +++++++++++++++++++++++----------------
+ fs/smb/server/vfs_cache.h |  2 +-
+ 5 files changed, 35 insertions(+), 40 deletions(-)
+
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index a7bf61a6fd6a..7363fe350e4c 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -9028,7 +9028,7 @@ static int smb2_rename(struct ksmbd_work *work,
+ 	if (!file_info->ReplaceIfExists)
+ 		flags = RENAME_NOREPLACE;
+ 
+-	rc = ksmbd_vfs_check_rename_share(work, &fp->filp->f_path);
++	rc = ksmbd_vfs_check_rename_share(&fp->filp->f_path);
+ 	if (rc)
+ 		goto out;
+ 
+diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+index dd0b4ee549a6..776c711f04b7 100644
+--- a/fs/smb/server/vfs.c
++++ b/fs/smb/server/vfs.c
+@@ -741,30 +741,17 @@ int ksmbd_vfs_link(struct ksmbd_work *work, const char *oldname,
+ 	return err;
+ }
+ 
+-int ksmbd_vfs_check_rename_share(struct ksmbd_work *work,
+-				 const struct path *old_path)
++int ksmbd_vfs_check_rename_share(const struct path *old_path)
+ {
+-	struct ksmbd_file *parent_fp;
+ 	struct dentry *parent;
+ 	int err = 0;
+ 
+ 	parent = dget_parent(old_path->dentry);
+-	if (!d_inode(parent)) {
+-		dput(parent);
+-		return 0;
+-	}
+-	parent_fp = ksmbd_lookup_fd_inode(parent);
+-	dput(parent);
+-	if (!parent_fp)
+-		return 0;
+-
+-	if ((parent_fp->daccess & FILE_DELETE_LE) ||
+-	    (!parent_fp->attrib_only &&
+-	     !(parent_fp->saccess & FILE_SHARE_DELETE_LE))) {
++	if (d_inode(parent) && ksmbd_dir_blocks_rename(parent)) {
+ 		ksmbd_debug(VFS, "parent dir blocks delete sharing\n");
+ 		err = -ESHARE;
+ 	}
+-	ksmbd_fd_put(work, parent_fp);
++	dput(parent);
+ 	return err;
+ }
+ 
+@@ -853,7 +840,7 @@ int ksmbd_vfs_rename(struct ksmbd_work *work, struct ksmbd_file *old_fp,
+ 		goto out3;
+ 	}
+ 
+-	err = ksmbd_vfs_check_rename_share(work, old_path);
++	err = ksmbd_vfs_check_rename_share(old_path);
+ 	if (err)
+ 		goto out3;
+ 
+diff --git a/fs/smb/server/vfs.h b/fs/smb/server/vfs.h
+index a6a42e979022..7d522aa65786 100644
+--- a/fs/smb/server/vfs.h
++++ b/fs/smb/server/vfs.h
+@@ -91,8 +91,7 @@ int ksmbd_vfs_link(struct ksmbd_work *work,
+ int ksmbd_vfs_getattr(const struct path *path, struct kstat *stat);
+ int ksmbd_vfs_rename(struct ksmbd_work *work, struct ksmbd_file *old_fp,
+ 			 char *newname, int flags);
+-int ksmbd_vfs_check_rename_share(struct ksmbd_work *work,
+-				 const struct path *old_path);
++int ksmbd_vfs_check_rename_share(const struct path *old_path);
+ int ksmbd_vfs_truncate(struct ksmbd_work *work,
+ 		       struct ksmbd_file *fp, loff_t size);
+ struct srv_copychunk;
+diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
+index 373a619530f9..216a924a44f9 100644
+--- a/fs/smb/server/vfs_cache.c
++++ b/fs/smb/server/vfs_cache.c
+@@ -693,8 +693,8 @@ static void __ksmbd_remove_durable_fd(struct ksmbd_file *fp)
+ 	idr_remove(global_ft.idr, fp->persistent_id);
+ 	/*
+ 	 * Clear persistent_id so a later __ksmbd_close_fd() that runs from a
+-	 * delayed putter (e.g. when a concurrent ksmbd_lookup_fd_inode()
+-	 * walker held the final reference) does not re-issue idr_remove() on
++	 * delayed putter (e.g. when another holder of a reference dropped
++	 * the final one) does not re-issue idr_remove() on
+ 	 * an id that idr_alloc_cyclic() may have already handed out to a new
+ 	 * durable handle.
+ 	 */
+@@ -1464,30 +1464,39 @@ struct ksmbd_file *ksmbd_lookup_fd_cguid(char *cguid)
+ 	return fp;
+ }
+ 
+-struct ksmbd_file *ksmbd_lookup_fd_inode(struct dentry *dentry)
++/*
++ * Returns whether an open handle of the directory @dir blocks the rename of
++ * an entry in it, because the handle has DELETE access or does not share
++ * delete. Only the first handle of @dir on the list is checked, and none if
++ * that handle is being closed. No reference to the handle is taken, so the
++ * check cannot close it and can run under the locks of the rename.
++ */
++bool ksmbd_dir_blocks_rename(struct dentry *dir)
+ {
+ 	struct ksmbd_file	*lfp;
+ 	struct ksmbd_inode	*ci;
+-	struct inode		*inode = d_inode(dentry);
++	struct inode		*inode = d_inode(dir);
++	bool			ret = false;
+ 
+ 	read_lock(&inode_hash_lock);
+-	ci = __ksmbd_inode_lookup(dentry);
++	ci = __ksmbd_inode_lookup(dir);
+ 	read_unlock(&inode_hash_lock);
+ 	if (!ci)
+-		return NULL;
++		return false;
+ 
+ 	down_read(&ci->m_lock);
+ 	list_for_each_entry(lfp, &ci->m_fp_list, node) {
+-		if (inode == file_inode(lfp->filp)) {
+-			lfp = ksmbd_fp_get(lfp);
+-			up_read(&ci->m_lock);
+-			ksmbd_inode_put(ci);
+-			return lfp;
+-		}
++		if (inode != file_inode(lfp->filp))
++			continue;
++		if (lfp->f_state == FP_INITED && atomic_read(&lfp->refcount))
++			ret = (lfp->daccess & FILE_DELETE_LE) ||
++			      (!lfp->attrib_only &&
++			       !(lfp->saccess & FILE_SHARE_DELETE_LE));
++		break;
+ 	}
+ 	up_read(&ci->m_lock);
+ 	ksmbd_inode_put(ci);
+-	return NULL;
++	return ret;
+ }
+ 
+ bool ksmbd_has_other_nonposix_open(struct dentry *dentry)
+@@ -1924,9 +1933,9 @@ static void ksmbd_scavenger_dispose_dh(struct ksmbd_file *fp)
+ 
+ 	/*
+ 	 * Drop both the durable lifetime reference and the transient reference
+-	 * taken by the scavenger under global_ft.lock.  If a concurrent
+-	 * ksmbd_lookup_fd_inode() (or any other m_fp_list walker) snatched fp
+-	 * before the unlink above, that holder owns the final close via
++	 * taken by the scavenger under global_ft.lock.  If another holder
++	 * took a reference to fp before the unlink above, that holder owns
++	 * the final close via
+ 	 * ksmbd_fd_put() -> __ksmbd_close_fd().  Otherwise the scavenger is
+ 	 * the last putter and finalises fp here.
+ 	 */
+@@ -2003,9 +2012,9 @@ static int ksmbd_durable_scavenger(void *dummy)
+ 					__ksmbd_remove_durable_fd(fp);
+ 					/*
+ 					 * Take a transient reference so fp
+-					 * cannot be freed by an in-flight
+-					 * ksmbd_lookup_fd_inode() that found
+-					 * it through f_ci->m_fp_list while we
++					 * cannot be freed by another holder
++					 * that found it through
++					 * f_ci->m_fp_list while we
+ 					 * drop global_ft.lock and reach the
+ 					 * m_fp_list unlink in
+ 					 * ksmbd_scavenger_dispose_dh().
+diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
+index 7498167c6734..bc5b4ff101f1 100644
+--- a/fs/smb/server/vfs_cache.h
++++ b/fs/smb/server/vfs_cache.h
+@@ -234,7 +234,7 @@ ksmbd_lookup_fd_app_instance_id_next(char *app_instance_id, int *cursor);
+ int ksmbd_close_fd_app_instance_id(struct ksmbd_work *work,
+ 				 struct ksmbd_file *fp, bool *closed);
+ struct ksmbd_file *ksmbd_lookup_fd_cguid(char *cguid);
+-struct ksmbd_file *ksmbd_lookup_fd_inode(struct dentry *dentry);
++bool ksmbd_dir_blocks_rename(struct dentry *dir);
+ bool ksmbd_has_other_nonposix_open(struct dentry *dentry);
+ bool ksmbd_has_nonposix_open_child(struct ksmbd_file *old_fp);
+ unsigned int ksmbd_open_durable_fd(struct ksmbd_file *fp);
+-- 
+2.47.3
+
