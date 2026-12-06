@@ -1,60 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796535051;
-	b=oVJhmm6vtuycd+iqwHtE96mTNbzQ/THcmN269egtxXzAlL2iLHBS4uvBr6I1hWWHF+MC
-	 xwAXALYYsPTod/LTuJ4OTpVb8CoeVM09F+GfocZcVQ3oAIO8rPKIuf2Z58kNU35Rbny0k
-	 sP75bwWw7TVqFfXZ8hpKCMvVqRPygp9BC6PracQ/muHKP8iMUf7ImlxR6dCqr+MFLmod1
-	 8FM0m3CmNsvCDIXiAwlaSxvvYCvU18LZX00BeWkExrgyV0afuXFygLt6bLlzBobCNOqtm
-	 jsm/ojOedymhUOSuG7is2NtdULL1tRejls69mAFeuqNYL0p1muufl79+yryQzaFwiiQ==
+	t=1796535067;
+	b=xujoEnqZLB9LYhOxK/pt0CwbEKQkWZTxpTu90zT4YKbaONCAEDUgySJS0idhTzyufdqA
+	 FB7NHhyvWHfyHlH1yuPZSsnPD5CsmwYojH5XTbYWf4yadGU2Dtw5hZbJHcM4/gJX8nXIb
+	 0q5Dm2zU9TBBf3U6MGD2AFtFytZbvbamRjak5FnHNOQSu2obUV2fDbAp8Gkb/V5veQ16O
+	 4tIokP+FW8VzHCZhUhysadQ2hLtG5XCAwsnMYsJZY6jAtGcPK6TCon/Qt8FHeY/4q2qyW
+	 xqMLSrNvFw4yM9un9caj7pwvRV4iFd7f6t9KZ4yBA1X3UKdXnUIJJbn2rBBi8GE+WgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796535051;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5z+UZKOCObiFjdz8vS5VTxG3iTqEqOjwwpTNos8Fgpc=;
-	b=eaOBESxT53ndo6r1SE6ndwchPTxj89ymRLRpfq29Gqdf4jG2Nh4y2rMsYrsO3+nH9aFY
-	 y/5ViSSfPLe7rm4rNkpN+ge4KHHKJRktXLmjpkYd/A+C0uHBLVsNsk0tatw9BY90Yd4iy
-	 kc29i7aAwWwipjnPdH5trjuR3ifoN9P4PNpNiMki8LrIdq/UV2qJsdlqRaO2VM6A+7LCJ
-	 Lf6cd64X8YWQv9IFiDi5XSB27ABwuy6iRnkLtwEWddLO95u7ff0swIg1FM7IbktmfEsKs
-	 viUhT1vyTbMKknqZaVbzXT9kaZeVW5A6HYvKH+7Gzz05RllC2sF7mLjP6F0SavIiHuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796535067;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=npEuSUMSrjzh89PJ1whczHZIDV3XXTzt5/fAdFM7Pt4=;
+	b=Yd6+emNTK9Z2gmoTgne/yEjrCuiTbdhqpSxbQGAC0Hrryo3cCJgIZMnknWa3IO3nyg8m
+	 +jeGEr2ubcJnd1LxpqZuJybYbIWfMuXVD2/QPZmX/OLvZ05l2Qli7Ta+nLYRaUo+OQrER
+	 /RQuZFU+kB3vw8mIeY00d8J1r+kyhV4BcTg09ebYnpClLmpMr39TMQQK6EmsbTq6gqY5/
+	 75/QY/D1vLxYgX4KlIqozUowr4ZJNHdVMY0Ua9dscGKT46iQ+ji8HWkYHn/KESVBrX5yW
+	 Hy5cdtuSIXnzy60QkymrZ/b3MEN0m8XmGa3ZuCEMsAmGQeaf2SMq6uNDeXUOnLjbS4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6+QVK7j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="QOTjVMQ/";
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C36D606A321;
-	Sun,  6 Dec 2026 05:30:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6478A606A31F
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 05:31:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6478A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6+QVK7j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77ABC1F0092B;
-	Sun,  6 Dec 2026 05:30:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796535050;
-	bh=5z+UZKOCObiFjdz8vS5VTxG3iTqEqOjwwpTNos8Fgpc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=O6+QVK7jp29/c9oFk+WbavKIf+eNYiNSt63rgcUQTb4HolYwYkMbM1YtMNkTm2ylP
-	 RINfqxkWp3izqglDjnPb6RFqBWlswTi3WRy+BorpINNC6NFGZq46ynTSdMXvS1yHwb
-	 17ByPDebGqgWQwv1DGSNIGNeaFyyqJ4Ib/C+1JL6HjW70EwMPUg/TNcnQmq0LsXNMN
-	 ZLPTTYRHREdlS2IfexWe1rVVrtnpmgPewcYCQJZ29yk3vhCNbZ+kWn+ZY28r9mdE2o
-	 lIPeKg1fJKnIxhUk307N+StZIgJ79y2bIqv/H7ck1FHEVW2tDLrevTxcDgQ3xWsTnL
-	 2Q/EqamFWTUPA==
-Date: Sat, 5 Dec 2026 21:30:49 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Jiaming Zhang <r772577952@gmail.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	"Chang S. Bae" <chang.seok.bae@intel.com>,
-	Andrei Vagin <avagin@google.com>, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] x86/fpu: Disable shadow stack when xstate support is
- missing
-Message-ID: <20261206053049.GB2051@sol>
-References: <20261206045505.4051381-1-r772577952@gmail.com>
- <20261206052026.GA2051@sol>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QOTjVMQ/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=np
+	EuSUMSrjzh89PJ1whczHZIDV3XXTzt5/fAdFM7Pt4=; b=QOTjVMQ/uGz7VD7qXk
+	OGwfjG1dqaP17ggWo9rfrCK1yRIasmg3sUOuZGWbYtoEZF8bAGsFi5HLMK+MABoY
+	NeLuQ0TAEwMfmW+hDYK6/YwnqqKp8IQAytJL/t+NW2EfIhr3qreYoHr+V43BGE/h
+	cQKdzjzjgBJ+woluX9h3Y3IHg=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3nx7w8hRritHTMg--.61012S2;
+	Sun, 06 Dec 2026 13:30:25 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>
+Cc: Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	dri-devel@lists.freedesktop.org,
+	linux-sunxi@lists.linux.dev,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH v3] drm/sun4i: reject zero-sized layer
+Date: Sun,  6 Dec 2026 13:30:23 +0800
+Message-ID: <20261206053023.18-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205023430.19-1-shxzhaosr@163.com>
+References: <20261205023430.19-1-shxzhaosr@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,62 +67,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206052026.GA2051@sol>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3nx7w8hRritHTMg--.61012S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KF1UKw48CrW5Ww4xJrW3GFg_yoW8Ar4kpr
+	Z3CFyF9F1kJF1Ygrs7Aa4jqrn8Ga18Wrn7G34DAFs3Jrn8tFyFgryUKa43Kry5GrZ3Jw47
+	tw1UCr98KasIkaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi7GYPUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7hHYF2sU8vFo8gAA3W
 
-On Sat, Dec 05, 2026 at 09:20:26PM -0800, Eric Biggers wrote:
-> On Sun, Dec 06, 2026 at 12:55:05PM +0800, Jiaming Zhang wrote:
-> > On x86-64, user shadow stacks keep their settings and stack pointer in
-> > supervisor registers saved across context switches via XSAVES under the
-> > XFEATURE_CET_USER xstate component.  Callers reading that state, such as
-> > ssp_get() on core dump or ptrace(), expect XFEATURE_CET_USER to be
-> > enabled whenever a task has shadow stacks on, and call get_xsave_addr():
-> > 
-> > 	if (WARN_ON_ONCE(!xfeature_enabled(xfeature_nr)))
-> > 		return NULL;
-> > 
-> > During boot, however, identify_boot_cpu() runs before
-> > fpu__init_system().  Since commit 0dc2a76092d9 ("x86/cpufeatures: Enable
-> > CET CR4 bit for shadow stack"), setup_cet() sets X86_FEATURE_USER_SHSTK
-> > from X86_FEATURE_SHSTK before fpu__init_system_xstate() reads the CPU's
-> > XSAVE state mask from CPUID leaf 0xD.
-> > 
-> > When fpu__init_system_xstate() checks that mask, it disables AVX and
-> > AVX-512 if their xstate bits are missing, but leaves X86_FEATURE_SHSTK
-> > set when XSAVES or XFEATURE_MASK_CET_USER is absent.  Also, cpuid_deps[]
-> > lacks a dependency from X86_FEATURE_USER_SHSTK to X86_FEATURE_SHSTK, so
-> > clearing SHSTK or XSAVE later leaves X86_FEATURE_USER_SHSTK enabled.
-> > 
-> > On a CPU or VM guest advertising SHSTK without XFEATURE_MASK_CET_USER
-> > or XSAVES, any unprivileged 64-bit task can turn on shadow stacks via
-> > arch_prctl().  Context switches then neither save nor restore the
-> > shadow-stack MSRs, leaking them to other tasks, while core dumps, thread
-> > clones, or ptrace() hit the warning in get_xsave_addr().
-> > 
-> > Record X86_FEATURE_USER_SHSTK as depending on X86_FEATURE_SHSTK in
-> > cpuid_deps[], and clear X86_FEATURE_SHSTK in fpu__init_system_xstate()
-> > when XSAVES or XFEATURE_MASK_CET_USER is missing, matching the AVX and
-> > AVX-512 checks.  Placing this check before the xsave_cpuid_features[]
-> > loop also masks out XFEATURE_CET_KERNEL if present.
-> > 
-> > Fixes: 0dc2a76092d9 ("x86/cpufeatures: Enable CET CR4 bit for shadow stack")
-> > Closes: https://lore.kernel.org/lkml/CANypQFbh+s+dORvfGnJ=Wp-2VDQPCJ7_wFWiVkVacdJA_U=6Ww@mail.gmail.com/
-> > Cc: stable@vger.kernel.org
-> > Assisted-by: Antigravity:Gemini
-> > Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
-> 
-> I already had an almost identical diff in a stack of patches that I
-> hadn't had a chance to send out yet.  I've gone ahead and done so:
-> https://lore.kernel.org/all/20261206051225.298193-1-ebiggers@kernel.org/
-> I updated the commit message of the first one to include your
-> Reported-by and the scenario you mentioned, though I had written the
-> diff earlier before seeing your report since it was needed anyway.
-> 
-> Fixes and Cc stable may be debatable, as this would be a hypervisor bug.
+sun4i_frontend_update_coord(), reached through the frontend path, computes
+the scaler factors as
 
-Note: I didn't check for the X86_FEATURE_XSAVES dependency not being met
-in mine, since it's already listed as a dependency in cpuid_deps[].
-Yes, cpuid_deps[] is non-enforcing, but that's the x86 kernel policy.
+	(luma_width << 16) / state->crtc_w
+	(luma_height << 16) / state->crtc_h
 
-- Eric
+state->crtc_w/crtc_h are the userspace atomic plane destination size.  The
+DRM core only bounds them from above, and nothing in the sun4i backend
+rejects zero, so a commit with a zero destination size divides by zero.
+
+Reject zero-sized layers in sun4i_backend_plane_is_supported().
+
+Fixes: 96180dde23b7 ("drm/sun4i: backend: Add a custom atomic_check for the frontend")
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+v3:
+ - Point the Fixes tag at 96180dde23b7, which wired the frontend into the
+   atomic check path and made sun4i_frontend_update_coord() reachable from
+   an atomic commit, instead of dd0421f47505, which only added the
+   frontend driver.  Suggested by Sashiko.
+
+ drivers/gpu/drm/sun4i/sun4i_backend.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/gpu/drm/sun4i/sun4i_backend.c b/drivers/gpu/drm/sun4i/sun4i_backend.c
+index f01ab79..0b6505d 100644
+--- a/drivers/gpu/drm/sun4i/sun4i_backend.c
++++ b/drivers/gpu/drm/sun4i/sun4i_backend.c
+@@ -442,6 +442,13 @@ static bool sun4i_backend_plane_uses_frontend(struct drm_plane_state *state)
+ static bool sun4i_backend_plane_is_supported(struct drm_plane_state *state,
+ 					     bool *uses_frontend)
+ {
++	/*
++	 * sun4i_frontend_update_coord() divides by crtc_w/crtc_h, and the DRM
++	 * core does not reject a zero destination size.
++	 */
++	if (!state->crtc_w || !state->crtc_h)
++		return false;
++
+ 	if (sun4i_backend_plane_uses_frontend(state)) {
+ 		*uses_frontend = true;
+ 		return true;
+-- 
+2.53.0
+
