@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796526517;
-	b=HwmGsmiDmK8QYZ4XZdlo5L43RivyNvKLnt2H+X4vMtjnwvjQHTS+i0WMPwNwmVFEKszv
-	 yG/4VM81dZQUxwl8qEa/WJs25E49+3Cufbd9J4F+Lv689d1ufFPyv9ucBAFZoGtwL5qAF
-	 hjvVwH/jT7rPu/lAgdta+Yf6RTfeCzxxlePjA5R/IjGrLPF6zHAtXcitPh+LIfDuYEabu
-	 QvvxWj2rHCO8c2uvjtD38LAvsQrm/wXijpWe/ePWlY4mgNN6TYqbuqDLCNAdJZsOK/iWf
-	 tUoaikpU2aGEyJ9zOTTvswUyeHKlmBn3jGIJCZ7LUWE9H9KnRSthyAR/y9PArDRO41g==
+	t=1796526570;
+	b=hNmz7EqiThl1PO5okqneo0ThEfrAyA4m9alz6V+nPo1uTMnufU0rIvGASnjqL0kwsCHA
+	 UKgbkA5YGzIrRrDMdUkpZ5RO+tWeTtpGNrnEHdmn7NraAik9kb7Q7xkhxqoJ8AFu2z7d8
+	 LpOx7INZVn7ukZmx5HDm83+uZ021gVMNguoFO/6/pAbgUEevs21Fs6phmS+Fm5kuiac47
+	 VoX3gY4K77crXMTU3atirspGFkX2naVZ+x1LlZQsWIhUA3R8r/W0J5ksaw9LnWZBn8Tt6
+	 YI8clBmQuqVsPmPzK0rsU9e7I3hcnfft4LGAS7MqJjPirokNUwzBgoHkYy7Eg6kn1NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796526517;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
-	b=ntenilP23OLozewZZWuXPaVwGEHOMLmb8J/8d/FYTtoew+p5l1p0IbgyCFdRVIcleK04
-	 9UIDuXoKLpDijn0yK2I4TShiMmLlivijGjEwtegRBbbfZYqa3KvreGTzTEiJ2bup2NLiT
-	 GXkyaHGC5dBd+Lr3VrOFRS2kRoUFS710BvaB0HxO/MPzJbudxVrpD/uyex4qax6olWNrn
-	 LDnullTyscczO69OdvJqyF/pz684pfRoIaf+LVBI90t4cs+BoXO4V/X3iLpo2hIKFnJrP
-	 YLBuMP7QRYcEOMNY8ow282KFc0HCTJWlcoGFBTX8kl05s2EnC8LFdElfeCUrxFzdz7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526570;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=m9IAq6d/s6dhHrzoo6NsYnJh5oGED3IPT27pivs53Oc=;
+	b=uS1vvMOQfzRWB6S0p8XeWnli4jV8BZPnzbOWtsYTYtfifIb227rwYFE0JQwYVfk/iQdL
+	 JwpefwYe1VkLvJwOMhrqIsUX5VtI7areXx7BvFJMpDgzGBHF07zzt2XnWx1ek5wskcldt
+	 +o59zT6zMXhfzBvCYUZtfAH/bzGghVPf638sKQFihhW4MFZxvxGVkrBFvwF9CpaKys7KD
+	 nK18b6Neqe9Geiu+RKh9G7buDlHLYuiZpRUIcxX9PuWyj7FkfrXRCmAIWoVlYsFiL/Y5S
+	 IY/Y8i3gaPQ7iBzkjdFEYuMvfyv480ALNiEkKliAD+oyKT5CYMOSuSeJaSIw9c7bNIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJooiUSl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTWVhGoV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64404606A68A;
-	Sun,  6 Dec 2026 03:08:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E34606A31F
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 03:09:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJooiUSl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE2DF1F0092B;
-	Sun,  6 Dec 2026 03:08:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTWVhGoV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6036A1F00A12
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 03:09:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796526517;
-	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LJooiUSlH4dzbCfGdfwRQ5YBa+FxOAnvj8CpYnwX1MTQzKpK2h25XCWO/+Q6l45mu
-	 yRxsWkUHSG4zunSwFxHYiu2D4rx7ltVTMlk3kY0gi5yIJKcD8O5VVooj+wTMb99Uj/
-	 oUFW1CbPMYeefCo4PW9wygUWVq/c84NByABdJ39G2fQSCHtj19dO9LRyugy5ml+KKN
-	 SKbVHP7Ix0aRjDOhSmeWrIi0Pz1Ea6SZ2DQJURgF0MKTXMlhn4cDM2UOWTZQ8yBE4s
-	 BRB4dzcE9PysyPW4ldXb0XOSFIk5m/yGM67sATqtpPP4DLSwmlDq3W1UfuWMG/DHJG
-	 jOGMsKy15YD2A==
-From: netdev-bot+sinfo@kernel.org
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: Marcin Wojtas <marcin.s.wojtas@gmail.com>,
- Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: mvpp2: clear rxq->descs after
- dma_free_coherent() on init failure
-Date: Sun, 06 Dec 2026 03:08:36 +0000
-Message-ID: <179652651620.3307.1355683994831636144@kernel.org>
-In-Reply-To: <20261206030518.2273300-1-0xbeac@gmail.com>
-References: <20261206030518.2273300-1-0xbeac@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1796526570;
+	bh=m9IAq6d/s6dhHrzoo6NsYnJh5oGED3IPT27pivs53Oc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=kTWVhGoVFpoFbPxfohHIooLGsNZ7JJWApXZ50QMxsBVKU5EME46uTAV4nXszq+5kb
+	 lX56Rj1F0b8xLLM+5anqsYfKvqm9GmFpF7vBHT03O6ooSyKvc5sSJeDkdAOzEqLwMy
+	 deognm+/FupY27HmZm/Sncn1RznUzEKKDVM+Ye/OKGx9quUEOF+zv59wIrNQKhq6pp
+	 +XX47mAYdiY1LfVQGtsRcUGDvv8HdDNicm3bv57vE+Ym06tgRSvVg5YHZcNEA2FrPC
+	 jjS1N9XkjKWyNN0i3bNdvCPw/lb4A3uTQLtWqDqcuatjBjB1WqrldmmVLTy/C64KZr
+	 Ds4nDNNzzLsjA==
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5336a72359so131683766b.2
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 19:09:30 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGxtdPrN9/hiTlJ0P17BrCyrSADesNEfv1ZA4Xwee0g/LXikL57qbqI3dsDN/RTpxS0JTg2n4A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+4sm1PjhYa6s92V29ACpP+Q3zzHg6LwFCZp+ox/75/GM4h76C1
+	/94kVAPUR7wuYj2yvfmBSF9RFbjO/X8wzH29wXkzUlZeXaK+fLnof1gNPJZkP7ptgYzQ2WHTWie
+	2TMmtTz+JxMRcvwOGnfV5wVPgAT7gulM=
+X-Received: by 2002:a17:907:9281:b0:c52:4214:1de with SMTP id
+ a640c23a62f3a-c52626a15e8mr431100266b.45.1796526569082; Sat, 05 Dec 2026
+ 19:09:29 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,26 +59,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261205-smb-lz77-be-match-len-v1-1-7482ced37d0a@gmail.com>
+In-Reply-To: <20261205-smb-lz77-be-match-len-v1-1-7482ced37d0a@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Sun, 6 Dec 2026 12:09:15 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd8ZndfQZ1bpEBvGz_eE0fvT=aEYEhO=jj3o5_uRsRMPbw@mail.gmail.com>
+X-Gm-Features: Aa3M54ph3agMZmaHb6UIL293nSfIXimsLMcpvfiQOyooSbkOc7dr2MpW-W5Fedk
+Message-ID: <CAKYAXd8ZndfQZ1bpEBvGz_eE0fvT=aEYEhO=jj3o5_uRsRMPbw@mail.gmail.com>
+Subject: Re: [PATCH] smb: common: compress: fix LZ77 match length on big-endian
+To: abdullahamjaduae@gmail.com
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, Paulo Alcantara <pc@manguebit.org>, 
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>, Shyam Prasad N <sprasad@microsoft.com>, 
+	Bharath SM <bharathsm@microsoft.com>, David Howells <dhowells@redhat.com>, 
+	Steve French <stfrench@microsoft.com>, linux-cifs@vger.kernel.org, 
+	samba-technical@lists.samba.org, Enzo Matsumiya <ematsumiya@suse.de>, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi!
+On Sun, Dec 6, 2026 at 10:16=E2=80=AFAM Muhammad Abdullah via B4 Relay
+<devnull+abdullahamjaduae.gmail.com@kernel.org> wrote:
+>
+> From: Muhammad Abdullah <abdullahamjaduae@gmail.com>
+>
+> lz77_match_len() XORs two native-endian 64-bit reads and uses
+> count_trailing_zeros() on the result to find how many leading bytes of
+> the two windows are equal. This is only correct on little-endian. On
+> big-endian the trailing zero bits belong to the last bytes in memory, so
+> the function returns the number of equal bytes at the end of the 8-byte
+> window instead. That number can be smaller than the 4 bytes the caller
+> has already verified to match.
+>
+> A length below 3 underflows in lz77_encode_match() ("len -=3D 3") and is
+> encoded as a maximum-size match token of 9 or 10 bytes, while srcp only
+> advances by 0 to 2 bytes. smb_lz77_compress() does not bounds check @dst
+> because the output is assumed to never exceed
+> smb_lz77_compressed_alloc_size(). That assumption no longer holds, so on
+> big-endian the compressor writes past the end of the destination buffer,
+> and the stream it produces is corrupt.
+>
+> ksmbd calls smb_lz77_compress() to compress SMB2 READ responses for any
+> SMB 3.1.1 client that negotiated LZ77 and sets
+> SMB2_READFLAG_REQUEST_COMPRESSED, on every architecture. A client that
+> can read a file whose contents it controls can therefore trigger the
+> out-of-bounds write on a big-endian server.
+>
+> cifs.ko reaches the same code for SMB2 WRITE requests when
+> CONFIG_CIFS_COMPRESSION is enabled and compression was negotiated for
+> the mount.
+>
+> Read the windows as little-endian, so that the least significant byte is
+> always the first byte in memory. Generated code is unchanged on
+> little-endian.
+>
+> The problem was found by building lz77.c unmodified for s390x and
+> running it in user space under qemu-s390x, with the destination buffer
+> sized by smb_lz77_compressed_alloc_size(). A structured input of about
+> 50 KB caused more than 200 KB to be written past the end of the
+> destination, and most pseudo-random inputs failed to round-trip through
+> smb_lz77_decompress(). With this patch the same tests show no
+> out-of-bounds writes and every compressed buffer round-trips, on s390x
+> and on arm64. The fix has not been tested in a running big-endian
+> kernel. A reproducer is available to maintainers on request.
+>
+> The LZ77 flag accumulator is also shifted by its full width on 32-bit
+> builds. That is a separate problem, reported in the Link below, and is
+> not addressed here.
+>
+> The analysis, the test harness and this patch were produced with the
+> help of an AI coding assistant (Claude Code).
+>
+> Fixes: 94ae8c3fee94 ("smb: client: compress: LZ77 code improvements clean=
+up")
+> Link: https://lore.kernel.org/linux-cifs/20260709173019.36808-1-acharyala=
+xman8848@gmail.com/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Muhammad Abdullah <abdullahamjaduae@gmail.com>
+The same issue had already been reported by someone else, and the
+following fix has already been applied.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+https://git.manguebit.org/linux.git/commit/?h=3Dcifs-next&id=3D9b62aa64ed00=
+237526f4ac67358d742e192c7a00
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
-
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Thanks.
