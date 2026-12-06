@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796534370;
-	b=Flu9NVT/ZkwXrytlO/Q+DLO4GdpY/I+iBM+CTfRjv+xL1yiJ+Na0loPaH6Zgep2LjET7
-	 hrGdr7EWmjjoZzH5YQfYcO5W/hfb80P4PtwJDcCshxukSW3lcdWSY8okqHZ0dZJrv1J2k
-	 /SIhAgmrbmUC0VR3Z5UE1T739bcG67cefFgk8uygcMKI2SDBZaIoPhMUIq6sJxnY0EbHD
-	 LT/yDWUttLX504kHu20Mj0k7K/RxvWDD2RYr9zDwyz1gPsonJ4W2BVicd7KsQpxSrH/WY
-	 vUw3mQ2NaAC+px56UTAoh7CnQoIsBXVUy2n1Ej6eBhhd0cPeP6nXhj35N2ovCj1XRZw==
+	t=1796534396;
+	b=oH+t+FQMnBboyI2FVZ/h1e7SkHg8y9gVn0i4zJmIw7lFX5cxzM0KaM2mrgci/65l9FDQ
+	 Ahn2zJb9W5xfLyZZoizLGhWlkZNVU7IMIZdsi2qLL+JgKtCQlsPedjsl7IPmZABOJ0p5u
+	 b9E26Y8FdT3ZlUa0YK0p7lNzwALBwn1yclaz5HdIZI92XoS+5d5w5LuFlOKdsy0Rs7XzZ
+	 7nmAjJViHsRzgjWxwA9d1GlJtszsMo5lH20Rmswc1hEAbZyA5Jz95HLhVipXLeyXPLrjQ
+	 iMSw7HdPvWgE1BV03gHoPcm4A5MeOpS5DNTkEwUFjtTB3wxgX3g0VjY19VGSB12N8uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796534370;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=aVMfnWMPQyvv4pS/7T5bkWdDgDNa3xFxz9zMoORxDxE=;
-	b=j+YGnj2Hd/6/+XaZprL6w8TdJdUtUq1cldJ1JeB/JKVpNosxYBHJBcbvYiSa9R2uxRYD
-	 odkEq0IBOCT4eHcSm8+1vo/yVo5W6l0BrjOMwOG5H5GsvpSyyHfe3qyHfEyeuyOKFRt+N
-	 0xn45LOXBvuZuTk2fW2mExoZvjLHgbkaDyP78jaaTy5iBQnAYDGWJbWpgpsM/0CHA9irw
-	 6b7GHGMrRCNXUgI/RRMRI75btxBlP2tbHD8zWwhvJMQ5dxc6tpmgZ0NLZMYP0ljckR4bQ
-	 qqDNBhw0GoO7AhwgQuXGRf0kkzw8bbKljSjzVvhWZZd3XX+oIQEQnf2ZcpkUi8uY+Ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796534396;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=z2n8bisgUHpbE07sJiM4cSEvDstxhCkwM0pC0+2/IzY=;
+	b=g9PEVD0pM4KHKk2vDhjjxAegUMg+S33n8BVIiEmb+ok11+LU4nyjegNNv1vpImrQ1dGk
+	 MJuBDL1ZVaiMsXA228GWU5qr+Uy4PuN22980N32J88kZiQg8+0VbZDBrtZ1L3q5qHqdNA
+	 Lw25MOprsDTYFy9kLeAtpXleWdInhriCH4/5GYqVhTU/TLQOhDoNXtsls8brLCCi69Wmx
+	 7HRBIEsVJ5CADRzhfrJZiqSmAp4dKegcEGweCNmn5ojYautY3vqnVc8ELa4Yzfk6Hzopz
+	 x7F+Zlbne8UULEKGUfjyLs9xwMX4Bgg4RDgyeRbf0D+E+cTKfLt7h8FwEQ0tEL/me+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aqqi3HQZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nJMlnknw;
+	arc=none smtp.remote-ip=91.218.175.38
+Received: from mta0.migadu.com (out-38.mta0.migadu.com [91.218.175.38])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA143606A31F;
-	Sun,  6 Dec 2026 05:19:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D21AA606A31F
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 05:19:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D21AA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aqqi3HQZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9ED171F0093B;
-	Sun,  6 Dec 2026 05:19:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796534370;
-	bh=aVMfnWMPQyvv4pS/7T5bkWdDgDNa3xFxz9zMoORxDxE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aqqi3HQZHN0dHEWyCi5i/sBM2kbkBmYy1aC7wXfl0LpV3B7FVLxPocXro/cZBO7T4
-	 Ba7di/KJp+9IKv9r9n0MB64KkKSNfdlp9iAk3CrKU12CJtKKSzXtdruBBJEeRuxhVI
-	 nSWV4ZpEBqIGbanQmipD+I8bg9cemUzR2DcQk1aQCh0ytyqHtSAr8eGmT7LuVZB2Fn
-	 JWD9Q28waoSJGkfZ/XwE1RgniUzqUCGq7NsGOF/wrnLk4RkSos8/vwakkKW6imdTQB
-	 Q5G9xAFX4DNQG/wPv5eqgaTJYpYQTbHE5yQlBqEee5ltzK/7sSkX5yiW24/hY4MrM5
-	 /x7J9S3jO6m2A==
-From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-To: James.Bottomley@HansenPartnership.com,
-	John Garry <john.garry@linux.dev>
-Cc: "Martin K . Petersen" <mkp@kernel.org>,
-	linux-scsi@vger.kernel.org,
-	bvanassche@acm.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v4] scsi: core: Clear cmd->flags for terminal queuing error
-Date: Sun,  6 Dec 2026 00:19:20 -0500
-Message-ID: <179653416728.1235537.17084384023878497575.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130075402.113855-1-john.garry@linux.dev>
-References: <20261130075402.113855-1-john.garry@linux.dev>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nJMlnknw
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=1NAwP1qrqlPkx8jMlAvAm3yuu86n2mYtE69rDssvJ0o=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796534391; v=1; x=1797139191;
+ b=nJMlnknwg6acYa4R1hOBwby2ydS4z3d2wtALyY0nm3exarBkxRiM5x5fmAqwhgBt4rcO4fQn
+ 0yVo2zOR5tOt69lN+kPYb9RPnPZUnD5s6F1MhiPmkK2Gaoe/N1Rs7iCAh2DMRkfDdw+5Ym1loaF
+ bFfdzdBnnA5Kml2NUnlKS/XY=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 79b1d70ccccfb465;
+	Sun, 06 Dec 2026 05:19:51 +0000
+X-Mizu-Trace-ID: 79b1d70ccccfb465
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,26 +57,123 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v3] mm/memory-failure: fix races when handling free
+ HugeTLB folios
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261205191252.7d9d0b3b2d15b00cef8aefe0@linux-foundation.org>
+Date: Sun, 6 Dec 2026 13:19:35 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Muchun Song <songmuchun@bytedance.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ Miaohe Lin <linmiaohe@huawei.com>,
+ Mike Rapoport <rppt@kernel.org>,
+ David Hildenbrand <david@kernel.org>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ Joao Martins <joao.m.martins@oracle.com>,
+ linux-mm@kvack.org,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <689A1C20-5A59-43B2-97AD-3A66226A30F6@linux.dev>
+References: <20261205121205.83068-1-songmuchun@bytedance.com>
+ <20261205173355.b23201f43437ce8a182a7d27@linux-foundation.org>
+ <E5A4AC14-C85D-4FF6-8C1B-878AF16F5E16@linux.dev>
+ <20261205191252.7d9d0b3b2d15b00cef8aefe0@linux-foundation.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-On Mon, 30 Nov 2026 07:54:02 +0000, John Garry wrote:
 
-> If a request can't be queued in scsi_queue_rq(), then we error out with
-> a blk_status_t code. Such a scenario may be the scsi_device has its
-> transport offline.
-> 
-> For BLK_STS_RESOURCE or BLK_STS_DEV_RESOURCE, the request may be requeued
-> in the block layer. For other errors, the block layer ends the request and
-> so we won't see it again (until recycled).
-> 
-> [...]
 
-Applied to 7.4/scsi-fixes, thanks!
+> On Dec 6, 2026, at 11:12, Andrew Morton <akpm@linux-foundation.org> =
+wrote:
+>=20
+> On Sun, 6 Dec 2026 10:26:05 +0800 Muchun Song <muchun.song@linux.dev> =
+wrote:
+>=20
+>>=20
+>>=20
+>> LGTM. But some nits bellow.
+>>=20
+>> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+>=20
+> Thanks.
+>=20
+>>=20
+>> I think these comments were generated by AI, so they're not very =
+concise. I feel
+>> we should rewrite them.
+>>=20
+>> This information is suitable for commit message, but it seems a bit =
+too clunky
+>> to put directly in the code.
+>=20
+> ok.
+>=20
+>>> + * Context: The caller holds mf_mutex, and either a reference on =
+@folio or
+>>> + * hugetlb_lock.
+>>=20
+>> We usually use lock-assert. We only use comments when the code can't =
+express it.
+>=20
+> yup.
+>=20
+> From: Andrew Morton <akpm@linux-foundation.org>
+> Subject: mm/memory-failure: don't leave a filtered HugeTLB page =
+poisoned
+> Date: Sat, 05 Dec 2026 14:50:00 -0800
+>=20
+> When hwpoison_filter() rejects an error in a HugeTLB page,
+> memory_failure() returns -EOPNOTSUPP but leaves the page marked as
+> poisoned.
+>=20
+> The filter rejects a page when a tester has used the hwpoison-inject
+> module's corrupt-filter-* debugfs files to limit a memory failure test =
+to
+> one filesystem, one memcg or pages with certain flags, and the page is =
+not
+> one of those.  Nothing else registers a filter, so only such tests are
+> affected.  Found by reading the code.
+>=20
+> Depending on where the error was, the folio stays poisoned, or a tail =
+page
+> still has PG_hwpoison set when the folio is later freed to the page
+> allocator.  free_pages_prepare() only refuses a PG_hwpoison page at =
+order
+> 0, so that page goes onto the free lists.  When it is later allocated, =
+a
+> kernel with page checking enabled (CONFIG_DEBUG_VM, init_on_alloc,
+> init_on_free) quietly discards the allocated block and retries, so the
+> memory is lost.  Other kernels hand the page out with PG_hwpoison set.
+>=20
+> The filter paths undo hugetlb_update_hwpoison() with
+> folio_clear_hugetlb_hwpoison().  That function is for a folio which is
+> being freed to the page allocator: it moves PG_hwpoison to the raw =
+error
+> pages, and it does nothing if the folio's vmemmap is optimized or
+> HPG_raw_hwp_unreliable is set.  Add hugetlb_undo_hwpoison(), which =
+removes
+> what hugetlb_update_hwpoison() added, and use it at both places.
+>=20
+> A/B testing result: the same hwpoison filter rejected injections into =
+four
+> distinct HugeTLB folios on adjacent A and B kernels.  On A, injections
+> into the head of both a free and a mapped folio left KPF_HWPOISON set. =
+ On
+> B, the head flag was clear after those injections.  Tail injections =
+did
+> not leave the head flag set on A, so the observed A failure concerns =
+the
+> head cases.
+>=20
+> Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism =
+of raw error pages")
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Cc: Miaohe Lin <linmiaohe@huawei.com>
+> Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+> Cc: Oscar Salvador <osalvador@suse.de>
+> Cc: David Hildenbrand <david@kernel.org>
 
-[1/1] scsi: core: Clear cmd->flags for terminal queuing error
-      https://git.kernel.org/mkp/scsi/c/ef6c90a59d5c
+LGTM. Thanks.
 
--- 
-Martin K. Petersen
