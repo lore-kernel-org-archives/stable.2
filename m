@@ -1,69 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796535109;
-	b=pLa5Jl7U769bRpNk9RLqlDERfBM2iKdZf1Ik0WxWsRdjaDyZwN5qmEgqkXlrVSuqEXh9
-	 A3eEyESf1Kgyw1TuSnG26mMNLx1Vtqu4FZHhW00myCrWnwXhDUHe+5sZ0I+g4ePM9ByRY
-	 iuysBAa7bckpgMSokDi3LhRkppcr5Ptud3XB8K4l2UmjEWXTYeGdOb8s+v5yhn7WY/B/A
-	 kOYcPg7ZhO15xyg9mzKfB454MzGZgyJjDZhJ8ncroYCh1gzbsJnN8LtRuGLdwb+VjR9q8
-	 BIJ0N4NCgPxYJkqsGOhUFHLrB4KpdMPrDXOEmHT/fWYfyjVK5NX0ug27Nm7VxayZ6jg==
+	t=1796535155;
+	b=mUb1e1lLYPbO7nUiEinw7mFvqxW3qyu4818baZOoP+N48fGHnNxUdUucHsroVtGOip05
+	 VGXm6Y6jUlMr9dvKj4gxsQoIoCAsGtcyy2D+B4o5pZWNHpUynQCY+AMJouYhxx14NSA71
+	 8/sktuzWhT6B+2g/ZjUMcyAbcBdZ+oVPKkjTycSQNg0Tl3l1agXnzmwWNSm9uL6BLCZTu
+	 qwcvhf5g5bZBicV0G9qMbeXSjdMK6Vv2y5Jgl0lihsTHQy5IckDCyHsRTF+uLqRLxK3w+
+	 mrzKZkXoI3FmXKVYtveDavRe420G0hfMq3EyGHo974b5QSN6tzcjRg1lX2SalKYLu5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796535109;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=wB3sqcFsQ26xgSz6JmnV9FS0QxEeW0iNk/PIzRmAuyM=;
-	b=zZqoP0KhKpYcV8ZcnVGnYCBDPQNNPEBnPq7ZJ+mUR+FYpxnBdbljoy4BJ9xUa2IDTnys
-	 pmTMh9qiktk4B+bMa7YmjvJEQ+t67CUcKAwu6p6QV1VDCSevSQVoamYu+JFLPg13CUvCU
-	 dVOce5GDcB0O+5rejPXeijAkUAbIUxvlLSfnI2Sbtl7gIipakumMndz7Y6RBoi0qhMD7V
-	 TiAig8pPXkHzEMEbQc2ULn63yXMwFbD05s9mrVkxzxi7TweZkKi3/TTyZYCgU3588GtGw
-	 0gRbwC52JNMa/u3PD2xGqDGB8VVtCsTpalhfAkp5wAGR/ogwA3Y5Vz13COAGve7liLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796535155;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=l50nNNcQUIDEwBnbIYtOULdZbbYsfYrc+vrKlLpWWIk=;
+	b=LvHEwNmrZYR3x/9HTm/drmgPc6X2mLLOzO6NF1q3FGI0xU5li8Rsb6iw8vprqTOdfH0Z
+	 9fFvRHXqBSPvRpufJ0yTRiSkiTx/ICMurU1UXpS5Brf2bSVGTM0+GkWG6B7Dj5WdnFJPd
+	 w6+/yn4lDZ8/AUFSxBlKTRnuSDIZnhxT79j6Oos+HAPjjeyouJxDXIeHEGVC5x01iiMjN
+	 A5qGH2dlHJsVRZ5zlrjePKrAUvgilNX4YnHA9H8qHqNgGsaqD4Kg7AN4+81Qy8wIYrsVz
+	 hnos0JOHSxXZkcKYxDR8FWP/KhLGdrsEzA/b7vBh2D68IIzkyXxxdu8RByuOW4naJZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vqGJPBHQ;
-	arc=none smtp.remote-ip=91.218.175.86
-Received: from mta0.migadu.com (out-86.mta0.migadu.com [91.218.175.86])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i3yQ8y2e;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A92606A32F
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 05:31:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1A92606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 125E3606A32F
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 05:32:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 125E3606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vqGJPBHQ
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=KAc3C0j7JdTH7DqF3wkSvgl2lwyJmY02vAG/zr3fV2Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796535106; v=1; x=1797139906;
- b=vqGJPBHQiwgqNwb7yTprY/ZjX805WUa1fqu44Xza8ObFGCG0h6IFikozMLj2c3uJYdrvqpOL
- +qqa/xPsHBJs2aIVxCy2FmmdxOXnauuTMFqi3AkJ3P3KVnRb4zQl4ySby246umzQ0gGlrJQSzCz
- AwQZKa+k7v1M3pyt9QOKLObg=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3a7baa14cb44dc3a;
-	Sun, 06 Dec 2026 05:31:46 +0000
-X-Mizu-Trace-ID: 3a7baa14cb44dc3a
-X-Migadu-Flow: FLOW_OUT
-From: Tao Cui <cui.tao@linux.dev>
-To: chenhuacai@kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	kernel@xen0n.name,
-	hejinyang@loongson.cn,
-	zhangqing@loongson.cn,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	stable@vger.kernel.org,
-	cui.tao@linux.dev,
-	Tao Cui <cuitao@kylinos.cn>
-Subject: [PATCH] LoongArch: ftrace: Fix return address offset in graph tracing
-Date: Sun,  6 Dec 2026 13:31:33 +0800
-Message-ID: <20261206053133.302153-1-cui.tao@linux.dev>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i3yQ8y2e
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f04e3bf46dso20943005ad.2
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 21:32:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796535154; x=1797139954; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=l50nNNcQUIDEwBnbIYtOULdZbbYsfYrc+vrKlLpWWIk=;
+        b=i3yQ8y2eBue8u7tnBZQXfttmWVHN4xNUgX765GiKnQzdK2PCivsayIwBAB+t5sAa6C
+         G27MbG6wqNwltWYzv2HGwhx01qkFLUoj5AaS7VFnaTBJ4RXEoUKYqusJNH5MzPFf+6eH
+         0qG9n4/qrWYROg8Jz16qgBQBt8Ecu4EKT6FMrGi9GF7JchCbQWzGxl/Qq2+ktKWXHpot
+         X151wkd+UnixdGrQzNb22GzF4lXG5nmfKICLBlYiAEzJhnitbR9TIZO/9gP+qaDarcRF
+         Rz9y5GXBzmpfYJRGubckKVBugyn29lo0aemI62XU/26FKFBehDr4yf7aG0FIDLn302v9
+         9cSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796535154; x=1797139954;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=l50nNNcQUIDEwBnbIYtOULdZbbYsfYrc+vrKlLpWWIk=;
+        b=L4Otb2QP/+0yaRXKScDdcQBMiW5xhArUsFUHE8g6L+tMJTChrRjp7Ip6MlJ2K0F1+y
+         aB4M4C+Uo5b/t2ayaA+nqbqhSW6mYb87DGugSmdhMTXkCPrjuokZ8fZuRMChoz/6KWvr
+         0+l9RW1L31p17qAavKfWwYrSAlhurrEsU18NDMHK59pYR1aqEMhR8XkignTcnlLmyElU
+         eO516S9+WWXgfp8Zs4cJXTshutKWmhu4Ra1sQnBd545nPprYFbJE0Z3Dk/WF7YOT4PsU
+         C202OzeCZieOHl2xc6895qA/WtA/eSnUSJHYxPDScX0+8H886iby4is35ZjDSpuDfR2o
+         NosA==
+X-Forwarded-Encrypted: i=1; AL+hErGCxhjvKWCdYtpoaF66h0KQWsYTMqUu9KKPCyX3lAeNGiBzffC3vFFWnHnZynX5pa7i/3b5fpE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUwyWWhyxtYyhT6vAQIYTEmWhHBS+YelnoNthNYyZfW4c/U1/h
+	6SLbn27rGxHnzC0i+2EeaAiQhdCRxrd7XXbBK4C/OHvxHLj5zGBRBLT/
+X-Gm-Gg: AZFdTZcI6XURtJO7vsEJPA5kxtYYUs9YU0LLaeIDtu35CyMN6o4XufRlGdyB23IM2xP
+	nVnsg981rlI7/v4WNP5iwZC1OdCRTC0QjhS5CHwhwzar8p7YRtuN+G4YrRmk4+veSUG80jNYMUf
+	USTqfkUBQN721I5bwKb5PUVH0yHJ0Mi86HbosyNHxV0GQVFvDVTKTX/+PYlwB9WF/QtJq4VxZXy
+	tQfkkl/uv6TyMeupPXGHNud/wKLS998chBYbc5io4bcU+UaCdrhhMqFoVJhUbUElL/arpSDa12V
+	ZrXHGGalkdgo5YQ5ICWNaXOvAPIlckJiapERmJWjUI9QIMHWukafwwDAHy4rw9V2aKONRyp0QQN
+	Bp+h4vLbHtaUjPD2G/2Ll7hqlKgB0rXwiOQzPfpRzJkQwkqZLTJuK0738hhT8gRcFTI2N1vwyVS
+	Kggc71+3hZ4oUs1BYD87OWG3OXNG5JuwfLudfXLrSuqCp4/2ruXQhFKTPqnMlGRNCWlE8776rgS
+	yPUeY0Tmgmd+dHuY83r2i21ibC/u0pZXQIZEuRYGEwKT4XmGzrf9h+2qO2xT/YAWC+1oBd7Yk12
+	cstYc1ndTOeQoAm+Js7hl8Ivy3QQlTuYS5HmBPUv6/cvtTuFyNd9U8URYAFLPIzsv6Cr62hNIaY
+	veyiY/tN9Fnrj1lYscoA=
+X-Received: by 2002:a17:903:2286:b0:2ed:3e3d:f0ea with SMTP id d9443c01a7336-2f1ba131ac2mr77760555ad.20.1796535154258;
+        Sat, 05 Dec 2026 21:32:34 -0800 (PST)
+Received: from LDYT9Q2G2M.fudan.edu.cn ([2a09:bac5:cad4:154b::21f:db])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78faa28sm32811875ad.19.2026.12.05.21.32.30
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 05 Dec 2026 21:32:33 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
+	Srinivas Kandagatla <srini@kernel.org>
+Cc: Zhiqi Zhang <zhiqizhangg@gmail.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	dri-devel@lists.freedesktop.org,
+	driver-core@lists.linux.dev,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] component: release match data on add failure
+Date: Sun,  6 Dec 2026 13:32:26 +0800
+Message-ID: <20261206025500.37999-1-zhiqizhangg@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261206024833.37825-2-zhiqizhangg@gmail.com>
+References: <20261206024833.37825-1-zhiqizhangg@gmail.com> <20261206024833.37825-2-zhiqizhangg@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,66 +111,25 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tao Cui <cuitao@kylinos.cn>
+Thanks for the review.
 
-Enabling the function graph tracer on LoongArch breaks tracing: the
-recorded call tree does not match what the traced function actually
-calls, and set_graph_function cannot scope the trace to the requested
-function.  With set_graph_function set to vfs_write, the tracer
-records a bogus vfs_write frame whose children are unrelated IRQ
-handlers:
+The double put would happen if the older per-codec match allocation
+patches were applied on top of this core change, but v3 supersedes those
+per-codec patches.  This v3 series is based on current master, where
+pm4125, wcd937x and wcd939x do not drop rxnode/txnode after
+component_match_add_release() failure.
 
-  0)               |  vfs_write() {
-  0)               |    irq_enter_rcu() {
-  0) ! 130.380 us  |      irqtime_account_irq();
-  0)               |    handle_cpu_irq() {
-  0)               |          hrtimer_interrupt() { ...
+So the submitted v3 series does not introduce that double of_node_put().
+The old per-codec patches should not be applied together with this core
+fix.
 
-Worse, for shallow frames the tracer writes 8 bytes below the thread
-stack, and LoongArch has no VMAP_STACK, so neighbouring kernel
-allocations get corrupted.
+I agree that documenting the ownership rule would make the contract
+clearer: once compare_data is passed with a release callback,
+component_match_add_release() owns releasing it even when adding the entry
+fails.  I can send a v4 with a kernel-doc clarification if preferred.
 
-The offset of the saved return address is computed by
-ftrace_get_parent_ra_addr(), which scans the function prologue for the
-"st.d ra, sp, imm" instruction.  is_ra_save_ins() only accepts a
-non-negative imm, so the slot is sp + imm, but the offset is evaluated
-as -((1 << 12) - imm), i.e. imm - 4096: the tracer reads the parent
-address from, and stores its return hook 4096 bytes below, the real
-slot.
-
-Compute the offset directly from the encoded immediate.  The graph
-tracer then records the scoped subtree:
-
-  1)               |  vfs_write() {
-  1)               |    rw_verify_area() {
-  1) ! 125.050 us  |      security_file_permission();
-  1)              |    }
-
-This path is reached only through the function graph tracer; plain
-function tracing passes the parent address in registers.
-
-Fixes: dbe3ba3018ec1fc5 ("LoongArch/ftrace: Add basic support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
----
- arch/loongarch/kernel/ftrace.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/arch/loongarch/kernel/ftrace.c b/arch/loongarch/kernel/ftrace.c
-index 8c3ec1bc7aad..acdd5f1f8426 100644
---- a/arch/loongarch/kernel/ftrace.c
-+++ b/arch/loongarch/kernel/ftrace.c
-@@ -36,7 +36,7 @@ static int ftrace_get_parent_ra_addr(unsigned long insn_addr, int *ra_off)
- 		limit--;
- 
- 		if (is_ra_save_ins(insn))
--			*ra_off = -((1 << 12) - insn->reg2i12_format.immediate);
-+			*ra_off = insn->reg2i12_format.immediate;
- 
- 	} while (!is_stack_alloc_ins(insn) && limit);
- 
--- 
-2.43.0
-
+Thanks,
+Zhiqi
