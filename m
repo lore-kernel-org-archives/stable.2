@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796526773;
-	b=pdGRLZfY7WNFAY4hCOL8zuSmsgx8BMJrhH7Vnr5HOsUxgLGbvb/t2Gdk9ZS0W71eTqDH
-	 CeAE54DLcrTBWxtBByLJrsSbB2HW29gimYIU5HOOASiacBqSgb+VE0z9pA+hyyvDAJrEG
-	 hsi42a0sWH/K/gHugWxnjDjiIBRzse622aVz0xjXAG+L3BOj8y/o1sDfg5nYf20jw5+bm
-	 fdTI9UoqTy8lxfvVkkSgTgucldbysIPS72u24w90baobd4rAf3CN8nBlHs5TD2WiU+CtG
-	 uoqUqA20+EAGcdruZXkxi4Jsv7Rmgg2K0+21MS3aag7xnmMVHFI/6EkJT6BxIdHvzwA==
+	t=1796526874;
+	b=WpHxIv2y7LafAvAtswgr9Z6MiKD0uvQsu6wV9EioPAH1XaRo23e2fCLTRV2plkApUMk1
+	 wD6t4k6fDsgN9kBzkc6t58uXxxIwul9ai4D3devFQClZW50cUCBA8MwGFqmGkml8+IRiC
+	 j4LVEB3kK7Spo/MecndCBMAlp0owCnkQYITsRfuU2f5/7XvScuo8U5PQs2g9dlTTCzgo/
+	 y0u3j8HspEjnAWAyGTHsXmz15vn2K7bmHHk1JJTtppvlsf6q3tYsrghTuVCRwGjmFVImj
+	 bcfHou7g1YldSjQwIVAgODAeWfp/jegloZinvy40u3r2lOb+euGXln9DlNjEJBqj6Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796526773;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=K+ijP5UvnJ2URJxdknv+uMbAqHTSeLTexWYkAeBR3hM=;
-	b=1DYjcOjjzFc3FVlegQiK5+FGuFXe9eyOckQVsJ3x/2mFiR6NtvXtoRN+2h1dnGRpEh67
-	 9iRtPu0m4Zeus598SHUlbbypOgBWrLVvfsswcHvDRNKXCXT0yxGBpKE5M28pfALS111ee
-	 MFYKnZkIQQcEymEIwJKcGFvPYJVSo2YZEWxlxvQjpx60nuuYvJgzkpPi6dnNF1MTIf0w8
-	 6vOZm+J1rdniV0HRZukoKbTpjdIywRnAFFbDEiN3pizdl1ZgEK24K/BOXM2I42V6+jt2u
-	 LNMg+RVQRzgW5tqxgzyU+SB6EFrR8AUyg3AaWAaeFaTKVLjx2UK98Ymz2+8v3AHl1gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526874;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=mlTIqMXYwOP9/c8927Ils8X2K5q7k827BRbann/4mSc=;
+	b=VEACTSGHZ//XDb/ArsMZQt8ztv2M+XOuVYBCU85GLp73miBL4cSUW+jhicolKSEowPIr
+	 fyf+ULZZ1yj6qbY38oR33Q6Wf2vXse4nXqxCyWDU0KqyP+9+q/iJ3Oh4grPQubQi0wSuU
+	 j8omEz3Ci3xZZNIi4XgfiNNUGIlNfzRo3ZOshTxtTc4NtGVqfuEDPkDEtQddoKyF3rGiF
+	 7sEWw6hHZaMNqrpU2LIfz1vesrzBEFF6oAZYBNbWD30GWLao2qjosRM4JKS1jtMeskcD+
+	 1Y6UE5u04HvCh8v0HkkmyxvkCGXLLhOnKe2V8LY5ZhUBCaTHJJ8emzMTOQZHHKNIUDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=rsl5O1IR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="gqfiFnY/";
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79172606A31F
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 03:12:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E72B606A31F
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 03:14:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E72B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=rsl5O1IR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E88A01F0093B;
-	Sun,  6 Dec 2026 03:12:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796526773;
-	bh=K+ijP5UvnJ2URJxdknv+uMbAqHTSeLTexWYkAeBR3hM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=rsl5O1IRTx4nRl5lHSO8Ch+GGB5BG1DBfvwmvAjwE9oXZYUltwNHeknmcr/hEFS2q
-	 CSD85ISoLTDpshMr+GE0c0QW8eSqCpKIgrBCF2zxMTcft5IVoxnE8ZYgRVGAmHdAfG
-	 8mUuDp0pLUz5FxfIdc0ybaXeLC8XO1vGUdC/qDlo=
-Date: Sat, 5 Dec 2026 19:12:52 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Muchun Song <muchun.song@linux.dev>
-Cc: Muchun Song <songmuchun@bytedance.com>, Oscar Salvador
- <osalvador@suse.de>, Miaohe Lin <linmiaohe@huawei.com>, Mike Rapoport
- <rppt@kernel.org>, David Hildenbrand <david@kernel.org>, Naoya Horiguchi
- <nao.horiguchi@gmail.com>, Joao Martins <joao.m.martins@oracle.com>,
- linux-mm@kvack.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3] mm/memory-failure: fix races when handling free
- HugeTLB folios
-Message-Id: <20261205191252.7d9d0b3b2d15b00cef8aefe0@linux-foundation.org>
-In-Reply-To: <E5A4AC14-C85D-4FF6-8C1B-878AF16F5E16@linux.dev>
-References: <20261205121205.83068-1-songmuchun@bytedance.com>
-	<20261205173355.b23201f43437ce8a182a7d27@linux-foundation.org>
-	<E5A4AC14-C85D-4FF6-8C1B-878AF16F5E16@linux.dev>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gqfiFnY/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ml
+	TIqMXYwOP9/c8927Ils8X2K5q7k827BRbann/4mSc=; b=gqfiFnY/Upqmziatm4
+	WsQBUFaaDKF4IGC6j1CSX6K049A0H0Cnyz3OGX5jBIWZEnVk/6gz71J3YktPf+mF
+	FBzKCmpKl6ScFcZhb7hMW+xpjBi/CNcHLCXHjMQSGPmZK4dudJDvWm10edNIBaTo
+	af5jfJkezXD1cwfvBK6BLfMEM=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgAXQTX20hRr2LwiKQ--.59141S2;
+	Sun, 06 Dec 2026 11:13:59 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	dri-devel@lists.freedesktop.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH] drm/omapdrm: avoid zero output height for interlaced planes
+Date: Sun,  6 Dec 2026 11:13:58 +0800
+Message-ID: <20261206031358.80-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,128 +62,59 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgAXQTX20hRr2LwiKQ--.59141S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ZrW8Cw45KFy3Ar17ZrWrZrb_yoW8XrWfpF
+	Wjka1Du3ZrGF4IqrW7Z3ZYya45uwn3AayFgr17Cws7u3W5Z39xArWUJa9xZFykur4fKr4x
+	XFsrt3sxZF1Skw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0z_FApDUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7RfREGsU0vfnUwAA3V
 
-On Sun, 6 Dec 2026 10:26:05 +0800 Muchun Song <muchun.song@linux.dev> wrote:
+For an interlaced manager dispc_ovl_setup_common() halves out_height:
 
-> 
-> 
-> LGTM. But some nits bellow.
-> 
-> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+	if (ilace) {
+		...
+		out_height /= 2;
+	}
 
-Thanks.
+A one-pixel tall destination (crtc_h == 1) is accepted by the atomic
+check but halves to 0, and dispc_ovl_calc_scaling() then divides by
+out_height:
 
-> 
-> I think these comments were generated by AI, so they're not very concise. I feel
-> we should rewrite them.
-> 
-> This information is suitable for commit message, but it seems a bit too clunky
-> to put directly in the code.
+	decim_y = DIV_ROUND_UP(DIV_ROUND_UP(height, out_height), maxvdownscale);
 
-ok.
+raising a divide error.  The earlier
+`out_height == 0 ? height : out_height` sanitizer runs before the halving,
+so it does not help.
 
-> > + * Context: The caller holds mf_mutex, and either a reference on @folio or
-> > + * hugetlb_lock.
-> 
-> We usually use lock-assert. We only use comments when the code can't express it.
+Keep out_height at least 1 after the interlaced halving.
 
-yup.
+The interlace halving predates at least
+commit 0c6921de3710 ("OMAPDSS: DISPC: pass pclk & lclk to calc_scaling")
+and likely further; the true origin could not be determined at reasonable
+cost, so this carries no Fixes: tag.
 
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mm/memory-failure: don't leave a filtered HugeTLB page poisoned
-Date: Sat, 05 Dec 2026 14:50:00 -0800
+Cc: stable@vger.kernel.org
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+ drivers/gpu/drm/omapdrm/dss/dispc.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-When hwpoison_filter() rejects an error in a HugeTLB page,
-memory_failure() returns -EOPNOTSUPP but leaves the page marked as
-poisoned.
-
-The filter rejects a page when a tester has used the hwpoison-inject
-module's corrupt-filter-* debugfs files to limit a memory failure test to
-one filesystem, one memcg or pages with certain flags, and the page is not
-one of those.  Nothing else registers a filter, so only such tests are
-affected.  Found by reading the code.
-
-Depending on where the error was, the folio stays poisoned, or a tail page
-still has PG_hwpoison set when the folio is later freed to the page
-allocator.  free_pages_prepare() only refuses a PG_hwpoison page at order
-0, so that page goes onto the free lists.  When it is later allocated, a
-kernel with page checking enabled (CONFIG_DEBUG_VM, init_on_alloc,
-init_on_free) quietly discards the allocated block and retries, so the
-memory is lost.  Other kernels hand the page out with PG_hwpoison set.
-
-The filter paths undo hugetlb_update_hwpoison() with
-folio_clear_hugetlb_hwpoison().  That function is for a folio which is
-being freed to the page allocator: it moves PG_hwpoison to the raw error
-pages, and it does nothing if the folio's vmemmap is optimized or
-HPG_raw_hwp_unreliable is set.  Add hugetlb_undo_hwpoison(), which removes
-what hugetlb_update_hwpoison() added, and use it at both places.
-
-A/B testing result: the same hwpoison filter rejected injections into four
-distinct HugeTLB folios on adjacent A and B kernels.  On A, injections
-into the head of both a free and a mapped folio left KPF_HWPOISON set.  On
-B, the head flag was clear after those injections.  Tail injections did
-not leave the head flag set on A, so the observed A failure concerns the
-head cases.
-
-Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism of raw error pages")
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
-
- mm/memory-failure.c |   23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
-
---- a/mm/memory-failure.c~mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned
-+++ a/mm/memory-failure.c
-@@ -2003,6 +2003,25 @@ static int hugetlb_update_hwpoison(struc
- 	return ret;
- }
+diff --git a/drivers/gpu/drm/omapdrm/dss/dispc.c b/drivers/gpu/drm/omapdrm/dss/dispc.c
+index 2a23b4c..a5cf867 100644
+--- a/drivers/gpu/drm/omapdrm/dss/dispc.c
++++ b/drivers/gpu/drm/omapdrm/dss/dispc.c
+@@ -2624,6 +2624,9 @@ static int dispc_ovl_setup_common(struct dispc_device *dispc,
+ 				in_height /= 2;
+ 			pos_y /= 2;
+ 			out_height /= 2;
++			/* a 1-pixel tall interlaced plane halves to 0 */
++			if (!out_height)
++				out_height = 1;
  
-+/*
-+ * hwpoison_filter() rejected the error which hugetlb_update_hwpoison() just
-+ * recorded.  The folio was not poisoned before that, so clear all of its
-+ * HWPoison state.  The error was not counted in num_poisoned_pages.
-+ */
-+static void hugetlb_undo_hwpoison(struct folio *folio)
-+{
-+	struct raw_hwp_page *p, *next;
-+	struct llist_node *head;
-+
-+	lockdep_assert_held(&mf_mutex);
-+
-+	head = llist_del_all(raw_hwp_list_head(folio));
-+	llist_for_each_entry_safe(p, next, head, node)
-+		kfree(p);
-+	folio_clear_hugetlb_raw_hwp_unreliable(folio);
-+	folio_clear_hwpoison(folio);
-+}
-+
- static unsigned long folio_free_raw_hwp(struct folio *folio, bool move_flag)
- {
- 	/*
-@@ -2076,7 +2095,7 @@ static int get_huge_page_for_hwpoison(un
- 	 * and reuse.
- 	 */
- 	if (ret == MF_HUGETLB_FREED && hwpoison_filter(page)) {
--		folio_clear_hugetlb_hwpoison(folio);
-+		hugetlb_undo_hwpoison(folio);
- 		ret = MF_HUGETLB_FILTERED;
- 		goto out_unlock;
- 	}
-@@ -2164,7 +2183,7 @@ retry:
- 	folio_lock(folio);
- 
- 	if (hwpoison_filter(p)) {
--		folio_clear_hugetlb_hwpoison(folio);
-+		hugetlb_undo_hwpoison(folio);
- 		if (migratable_cleared)
- 			folio_set_hugetlb_migratable(folio);
- 		folio_unlock(folio);
-_
+ 			DSSDBG("adjusting for ilace: height %d, pos_y %d, out_height %d\n",
+ 				in_height, pos_y, out_height);
+-- 
+2.53.0
 
