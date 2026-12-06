@@ -1,63 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.238
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.227.220.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796515052;
-	b=X/tKiWUOmlb+G0U8CVV7tLPs2ji26YbEFPQjEEyTRLgq0KXTVaOEhMIDJAlRVG/+EhhL
-	 a65YyNGetVPvJrxPclDAXUJV2r7xhO9/Iw3SAwcMNxHl8KLFdS5mDpxMHJAVDBSjha6lL
-	 bkGCDWPhYwGidq+VWCiBx3a74f9gewg4sha+KJwQZYE48s5a1fvRVG3AJYohbxcbDFxX1
-	 i3oyQMvL+t83e7wvuXCWkTZ5OJtkANPb/BaraHiWbkj5FLa2kYEuHQ/kOvl09h++ARLf9
-	 aiSShzM4zhwXmwRj9N2KyPG3JamAAHAFqoVcxEZLKpZqgq2rn+5O3h7Hw5ZKIfV/66g==
+	t=1796515372;
+	b=Q6LZg+/bLLgXdHrr7XYAQHFEsgsMBgvi00eRBNY7Gy4CowD0CS2f6fxdbOVLPn7qpvNe
+	 d3ra8zyWDBEi3hmUGD+dBIqxiNG8LuyoeK5157KM22OMPBVKUwdlGrwJ+VPTbbnapjzq9
+	 GNjD2mPQAn5qBVG/nHZks2qo3gT90W5p/9oVXe20wOlx1U9Rh1ziTJpx12PNb86vqa6Az
+	 4nHQTYT4NAw0Tg2KVfQbmhgaTccEqu6QGlnnz3b7spfCLmH83LNlTW8DDB28oRRxGq53d
+	 EMvRQ/oZVtNjg8SJnDoxX6Jve8dArRb9pDnj5KnxUZBaKP/uQLOVSlR8QHmE/6kLt3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796515052;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=nPQMcjwzm1yr464B6GlfSf2eAMnMA0pZTiqsFV+xkXg=;
-	b=bcMs9d5d7Hi8uQeMz2IuTDxv9HlqSpd5fooTs6G0IlHYiUxF3MbvGQcanHQExCDWOc/J
-	 se/UuvWXQrRDpwXWVMuxPbUGKsh8ITv2TUcr99kbUHgPYnCkW7LjRzFJ6NWoD15xOTLHQ
-	 2n0EIWKWTdZO+NEL6ansCOqRg+GvNNzD5yRxq31KtJcjQn9IPrWWjsho3UkNZUG9/DPfg
-	 OKDhR5h1Wzeg3zqyEV7JoCQLHFQ9o2EhIOA8ovIbax0JSDKZVDFeLWZVjIlKbmMSwMgXb
-	 4GDw4mFJniLrEr5bYZlUqszpEzL3oh9WfYJt2RQEvFniL+uT6NGoEtdSBoJ8PJCJMGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796515372;
+	h=DMARC-Filter:Date:DKIM-Signature:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=o0sYHCr62BK61BWzHVpNrG3YDf7msBSh3y7fpD56G+E=;
+	b=sBlkFQWsjdRUuPfZFo1kokttzieD7/WgaBL9hsM+oNjqaWEoYdjF8WFuPqXndB3JOTcV
+	 BnpnF7hKJnmbVbloobh64GNGg+J0HnW4t2tGeTmaK62rIU2yfl1UZymz+MzcSgqRrlPCn
+	 XFDfqUVkrjP6VIM6GQVLoyYOhdJIXYIvn6nDgZYzOKqjhvXSO7G/xI/fxx+g0hJoabwJn
+	 /jrqFbU0AZaMei2m36jen2bL8YjlDIxRpaxbTy/wZiWdMUi2ryBvpIF468dNcT/DVd3tS
+	 s/lkMBihlBcRzYPmKYv0Pr1ZUEfP9GdMqjet5m9+14I+18/HHwhOVhFaY8SFmhyd6kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iQ7WFqik;
-	arc=none smtp.remote-ip=91.218.175.238
-Received: from mta0.migadu.com (out-238.mta0.migadu.com [91.218.175.238])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mareichelt.com;
+	spf=pass smtp.mailfrom=mareichelt.com;
+	dkim=pass header.d=mareichelt.com header.i=@mareichelt.com header.a=rsa-sha256 header.s=202107 header.b=LcCpOXkQ;
+	arc=none smtp.remote-ip=91.227.220.155
+Received: from mail.antaris-organics.com (mail.antaris-organics.com [91.227.220.155])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 097E9606A322
-	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 23:57:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 097E9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 066D7606A31F;
+	Sun,  6 Dec 2026 00:02:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 066D7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mareichelt.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mareichelt.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iQ7WFqik
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=81oNLO6BNeVqm3k/n5HStgKdNTdS4Vntcw2ow7HCUAk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796515049; v=1; x=1797119849;
- b=iQ7WFqikT4XLiE8n2bFKpOHgCG4+eK2pue5TURfRAvmvmjSSRvBP+7wUyW/1g2c+k2UZOqPm
- cOrxRDrpJuiqT+UK4ZntQ1bzqlv0Kz89JMKruOGSO6p2PKhtEvcZwhOwzs1DE6mekyNkMduLEUd
- Kdz/+EBZd4BYGIAKvkdClv2g=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3e333329df7f3c18;
-	Sat, 05 Dec 2026 23:57:29 +0000
-X-Mizu-Trace-ID: 3e333329df7f3c18
-X-Migadu-Flow: FLOW_OUT
-From: Luka Gejak <luka.gejak@linux.dev>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Kalle Valo <kvalo@kernel.org>,
-	Yan-Hsuan Chuang <yhchuang@realtek.com>,
-	linux-wireless@vger.kernel.org,
-	Luka Gejak <luka.gejak@linux.dev>,
-	=?UTF-8?q?Pablo=20Mart=C3=ADnez=20R=C3=ADos?= <pabloriosmartinez@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH rtw-next] wifi: rtw88: fix coexistence setup for 5 GHz authentication
-Date: Sun,  6 Dec 2026 00:57:16 +0100
-Message-ID: <20261205235716.66066-1-luka.gejak@linux.dev>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=mareichelt.com header.i=@mareichelt.com header.a=rsa-sha256 header.s=202107 header.b=LcCpOXkQ
+Date: Sun, 6 Dec 2026 01:02:41 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mareichelt.com;
+	s=202107; t=1796515363;
+	bh=o0sYHCr62BK61BWzHVpNrG3YDf7msBSh3y7fpD56G+E=;
+	h=Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:date:
+	 author:from:to:subject:message-id:in-reply-to:references:
+	 mail-followup-to:openpgp:mime-version:content-type:
+	 content-transfer-encoding:author:from:subject:date:to:cc:
+	 resent-author:resent-date:resent-from:resent-sender:resent-to:
+	 resent-cc:resent-reply-to:resent-message-id:in-reply-to:references:
+	 mime-version:content-type:content-transfer-encoding:
+	 content-disposition:content-id:content-description:message-id:
+	 mail-followup-to:openpgp;
+	b=LcCpOXkQuN7moePNCZuO+1g0Cw5cEiBUTCZPhNsBtgnuPJ5+EaEUYsL6tUPZX7ork
+	 ZFGDr8c/iWYHRKeu29K74+onpBJEf72jL9S1E81M96YLyPNURHhSVljQ9bXYS/FbZM
+	 Vl+fBLkd01IaquE92UvSE0Xeh/5rmJ05rD0Ny5/Uljri0vMny6B6WpK9k8a6RRT0dG
+	 po+KecPD3PnTJvVI+ADsSyp2HCKqA3pibj9nNN9rI/FIrj45Gtvjavc9fCTXXXsOAR
+	 yS6UGAuDN13EpTwwgCC62w1TUUxia6GnIMz6fqnccFZLiPo+Pr/S+Wgq1rhgO6rLnP
+	 oS5zmVDRmRtPA==
+From: Markus Reichelt <lkt+2023@mareichelt.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 7.3 000/742] 7.3.8-rc1 review
+Message-ID: <20261206000241.GB2942@pc21.mareichelt.com>
+Mail-Followup-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+References: <20261204100635.034361255@linuxfoundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,39 +84,22 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 
-rtw88 selects the 2.4 GHz coexistence path before authentication even
-on 5 GHz. This can prevent authentication, as seen on an RTL8822BE.
+* Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
 
-Select the coexistence notification for the current band.
+> This is the start of the stable review cycle for the 7.3.8 release.
+> There are 742 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Sun, 06 Dec 2026 10:05:01 +0000.
+> Anything received after that time might be too late.
 
-Fixes: 4136214f7c46 ("rtw88: add BT co-existence support")
-Reported-by: Pablo Martínez Ríos <pabloriosmartinez@gmail.com>
-Closes: https://lore.kernel.org/linux-wireless/CALTviDkEWERPrtc51WFB1K3Sn7wLdt6YhB=_Ck4PwBPdLcojBQ@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
----
- drivers/net/wireless/realtek/rtw88/mac80211.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+7.3.8-rc1 compiles on x86_64 (Xeon E5-1620 v2, Slackware64-15.0),
+and boots & runs on x86_64 (Xeon Gold 6142, Slackware64-current).
+No regressions observed during boot & my custom tests.
 
-diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
-index 0e4970d65958..69e8cb09b2c5 100644
---- a/drivers/net/wireless/realtek/rtw88/mac80211.c
-+++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
-@@ -731,7 +731,10 @@ static void rtw_ops_mgd_prepare_tx(struct ieee80211_hw *hw,
- 
- 	mutex_lock(&rtwdev->mutex);
- 	rtw_leave_lps_deep(rtwdev);
--	rtw_coex_connect_notify(rtwdev, COEX_ASSOCIATE_START);
-+	if (rtwdev->hal.current_band_type == RTW_BAND_5G)
-+		rtw_coex_connect_notify(rtwdev, COEX_ASSOCIATE_5G_START);
-+	else
-+		rtw_coex_connect_notify(rtwdev, COEX_ASSOCIATE_START);
- 	rtw_chip_prepare_tx(rtwdev);
- 	mutex_unlock(&rtwdev->mutex);
- }
--- 
-2.56.1
-
+Tested-by: Markus Reichelt <>
