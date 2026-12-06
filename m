@@ -1,55 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796526570;
-	b=hNmz7EqiThl1PO5okqneo0ThEfrAyA4m9alz6V+nPo1uTMnufU0rIvGASnjqL0kwsCHA
-	 UKgbkA5YGzIrRrDMdUkpZ5RO+tWeTtpGNrnEHdmn7NraAik9kb7Q7xkhxqoJ8AFu2z7d8
-	 LpOx7INZVn7ukZmx5HDm83+uZ021gVMNguoFO/6/pAbgUEevs21Fs6phmS+Fm5kuiac47
-	 VoX3gY4K77crXMTU3atirspGFkX2naVZ+x1LlZQsWIhUA3R8r/W0J5ksaw9LnWZBn8Tt6
-	 YI8clBmQuqVsPmPzK0rsU9e7I3hcnfft4LGAS7MqJjPirokNUwzBgoHkYy7Eg6kn1NQ==
+	t=1796526745;
+	b=byGDh1jfPbUgPKpPzUzHBsP9nxdzwBX2Ozv3+9De+4JOCjIgJ6CfsJh52JY9lrok7CBM
+	 hElhGBawkrmOsJmT94GDJQbY2PfEVXRc3szn20pAbaFIsBN8qkIXzFPZHgqHNCWlnbs8c
+	 rIxBOq70KpizKwuHwXfx+eovVnckIDQHH6uuHZuDdbGVFwu5doAGvkkXRY0JTA2jGDPGO
+	 WiYzm/QkX8N4CYxqZ96eJqmM6nwSc3MwVJZhRaPsYdNcJmJM5kpswMyaqqyXL3QV6+o9E
+	 mYCcqrxLltW1BrZHu5HFtLrCLe48hnq97WkQe6pUX8KxNpvJF/DjPPQw0tUBwBEdx9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796526570;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=m9IAq6d/s6dhHrzoo6NsYnJh5oGED3IPT27pivs53Oc=;
-	b=uS1vvMOQfzRWB6S0p8XeWnli4jV8BZPnzbOWtsYTYtfifIb227rwYFE0JQwYVfk/iQdL
-	 JwpefwYe1VkLvJwOMhrqIsUX5VtI7areXx7BvFJMpDgzGBHF07zzt2XnWx1ek5wskcldt
-	 +o59zT6zMXhfzBvCYUZtfAH/bzGghVPf638sKQFihhW4MFZxvxGVkrBFvwF9CpaKys7KD
-	 nK18b6Neqe9Geiu+RKh9G7buDlHLYuiZpRUIcxX9PuWyj7FkfrXRCmAIWoVlYsFiL/Y5S
-	 IY/Y8i3gaPQ7iBzkjdFEYuMvfyv480ALNiEkKliAD+oyKT5CYMOSuSeJaSIw9c7bNIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526745;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=L4hN3RkbV3E7gnW8rPfMNppLM9apMnZ1YvjcdOVlV90=;
+	b=fJbJxEWY7FJ6OrNKyjwdYz2Rl1vOSqwdfaj4KbJztg3qF7sIf8cpIaoEFRJA2q1Lcwu2
+	 PYeY1bxDPGTHBuVYnLDlDmwZUsgCFnaxR/FCRgvyEEwdF9oagfsK7jOLir8+0oG6FB86L
+	 NSpSfFPGqceL8ZaxjFQzjtaX6BQDnibZwsdSix0jHCAc7bTHNEI3NT8ZskqQKZegtvKDZ
+	 VfyE434wHEV+RDI4VE9VwwkyZY1Jw4cXu/LOOcOBNPGOWBo4VagK0zwM1eHhOFNNbzCyw
+	 ZgqduL5oDrPss6reGfCOlF1+AI+6YoxFjh4Or0isDjrPKysIpaNiU7CsRwOID/B6UQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTWVhGoV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZGHVuxm1;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E34606A31F
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 03:09:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07638606A31F
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 03:12:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07638606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTWVhGoV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6036A1F00A12
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 03:09:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796526570;
-	bh=m9IAq6d/s6dhHrzoo6NsYnJh5oGED3IPT27pivs53Oc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=kTWVhGoVFpoFbPxfohHIooLGsNZ7JJWApXZ50QMxsBVKU5EME46uTAV4nXszq+5kb
-	 lX56Rj1F0b8xLLM+5anqsYfKvqm9GmFpF7vBHT03O6ooSyKvc5sSJeDkdAOzEqLwMy
-	 deognm+/FupY27HmZm/Sncn1RznUzEKKDVM+Ye/OKGx9quUEOF+zv59wIrNQKhq6pp
-	 +XX47mAYdiY1LfVQGtsRcUGDvv8HdDNicm3bv57vE+Ym06tgRSvVg5YHZcNEA2FrPC
-	 jjS1N9XkjKWyNN0i3bNdvCPw/lb4A3uTQLtWqDqcuatjBjB1WqrldmmVLTy/C64KZr
-	 Ds4nDNNzzLsjA==
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5336a72359so131683766b.2
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 19:09:30 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGxtdPrN9/hiTlJ0P17BrCyrSADesNEfv1ZA4Xwee0g/LXikL57qbqI3dsDN/RTpxS0JTg2n4A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+4sm1PjhYa6s92V29ACpP+Q3zzHg6LwFCZp+ox/75/GM4h76C1
-	/94kVAPUR7wuYj2yvfmBSF9RFbjO/X8wzH29wXkzUlZeXaK+fLnof1gNPJZkP7ptgYzQ2WHTWie
-	2TMmtTz+JxMRcvwOGnfV5wVPgAT7gulM=
-X-Received: by 2002:a17:907:9281:b0:c52:4214:1de with SMTP id
- a640c23a62f3a-c52626a15e8mr431100266b.45.1796526569082; Sat, 05 Dec 2026
- 19:09:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZGHVuxm1
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2558817c88.0
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 19:12:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796526744; x=1797131544; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L4hN3RkbV3E7gnW8rPfMNppLM9apMnZ1YvjcdOVlV90=;
+        b=ZGHVuxm1QlWjAyTFbuanH/cm3SNXMRPl/ZTVoBjDOHXzW5tmdhl7BaQEjYwsRdnSrM
+         VD9KMsC7UQtG8avIiBEZxM3QHXrz2jCr8OEgRZPKzsakZI8FVPaN1mnN+1Stb9381+yN
+         xhjBbzz5wUyTAHb93DcYLSeVGDhOsqx3aLifwm30F/38+CJU6t+bE+WvLMNeS1lTmJZz
+         Xq5BgLJGdVu2mN9j5CdOS5384x016JYjsQjkFVv2/vybGHDOgW70er/ZHoyLIiaGK7Kt
+         l9cjrZ57vGpPw018SkyHCh8zE3r6HFWVtVYKWmxqFX/MgMPJfF4ONcwhRMbjOZK8Etbh
+         u6Lg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796526744; x=1797131544;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L4hN3RkbV3E7gnW8rPfMNppLM9apMnZ1YvjcdOVlV90=;
+        b=W04JORW4Fsfq3BlLjGpJ597OLtmSNumpNY9I9p5ivUgig7ucuq6/7x/4mM5E5dauBs
+         /OO5AOr6wL+Lr3xAzJaYp47C8LlhAiO2UlbqZlE/BtHFwxgMqh67s/RkslvlbFY5FmGv
+         Kuv8Ts0LHIH648Y/2rLvhvnJ0phxxJqFM7pQYd80QUIVUTj7UPV1WIlzsoIdylnTXES6
+         3QQEjiIbxYzehLtCyiM8widewTynUj+shyBB5dXSIP7PexCwSkfN94QwbaSu1NkS3wNw
+         iAEQUc608RvSjBF4x35wA4nEzw6sHaN4VRXhq3qeYAi6eFqsHVne859iaVmF8eaDIJZf
+         elBg==
+X-Forwarded-Encrypted: i=1; AL+hErF1XJ3Hi0UtHAiEA+CbKw6px2PFeOBwdw3LqnF/Bl5W0QmQrenuqK5Vv8dbXWifdYqMsCWLR9k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+8V70V9xfK7k2M3DYJK8p/aTG82+NR/gZTbeukygfB4UqWQANT
+	UcXtAMZQcfX6Mqgbc69mygVa5WF29iMWep0pDol4QICFy1dMRd+qPEVz
+X-Gm-Gg: AZFdTZelMieNzaYN20EbAgZ1xli1mBctPXx1yrVAXSPtwde0STh7jYPGsG7dFtkucZY
+	nkFL1RG7g7DrHi07eoth6JIPiBk8Fau4AxkAaKqzPq8xqyV8K33vji+zS4x96EqCSCkWfdsH9qP
+	6KUSL5GPiqtEu6m+h6gbL9SvUKQjrsxxapIwTOv5iveiFhb+3xawhQcuGW4BmmtCAQxjn0iZUmg
+	xx185U/VmLWVVH2uSVq0iL4ywSYAOK2ftmhHBd4SLEOwpQbNg26coht5DnHpqVaJEqZBtuh31Bn
+	Ja1N7GtyKyVvo/KWNygs4D/apZWiBrGyDpmSba3q8IfZWwPnOK3uvX5cdw2Hz13NKGtReAzYdsU
+	CYefw6n6PQuL6oJus+AAbzW2LBaIYrHm7H6d1Ua14elHR3Pb/VjBuworUwGkpCHue8lHxXcD7Dq
+	4hOMxqOsDsafbgTvr6uPRCzPJcO+0bntvXSb/TSeQq1lI8z+qT8eE0CYKMNmwI0DC4dTL1sEHJy
+	g1P4d2P8OV8FcNeDatn7oy5ILaYGOZFahowiVprRdATjk9VbEnBYT9yn8ut9MnCoiE/4LLXMtXg
+	E/Dd9ImLxU1kHCDuwgp0VMekfUP0VXvOyUZUPyyU2qEgDg==
+X-Received: by 2002:a05:7022:150a:b0:14d:c7ae:85dd with SMTP id a92af1059eb24-1b5e6645a46mr1515038c88.7.1796526743903;
+        Sat, 05 Dec 2026 19:12:23 -0800 (PST)
+Received: from dell (180-92-19-142.tlp.ne.jp. [180.92.19.142])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642de41sm19899995c88.3.2026.12.05.19.12.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 19:12:23 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] igc: clear tx_buffer_info on setup failure and check ring setup errors
+Date: Sun,  6 Dec 2026 11:12:15 +0800
+Message-ID: <20261206031215.2280320-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,87 +101,118 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205-smb-lz77-be-match-len-v1-1-7482ced37d0a@gmail.com>
-In-Reply-To: <20261205-smb-lz77-be-match-len-v1-1-7482ced37d0a@gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sun, 6 Dec 2026 12:09:15 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd8ZndfQZ1bpEBvGz_eE0fvT=aEYEhO=jj3o5_uRsRMPbw@mail.gmail.com>
-X-Gm-Features: Aa3M54ph3agMZmaHb6UIL293nSfIXimsLMcpvfiQOyooSbkOc7dr2MpW-W5Fedk
-Message-ID: <CAKYAXd8ZndfQZ1bpEBvGz_eE0fvT=aEYEhO=jj3o5_uRsRMPbw@mail.gmail.com>
-Subject: Re: [PATCH] smb: common: compress: fix LZ77 match length on big-endian
-To: abdullahamjaduae@gmail.com
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, Paulo Alcantara <pc@manguebit.org>, 
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>, Shyam Prasad N <sprasad@microsoft.com>, 
-	Bharath SM <bharathsm@microsoft.com>, David Howells <dhowells@redhat.com>, 
-	Steve French <stfrench@microsoft.com>, linux-cifs@vger.kernel.org, 
-	samba-technical@lists.samba.org, Enzo Matsumiya <ematsumiya@suse.de>, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 6, 2026 at 10:16=E2=80=AFAM Muhammad Abdullah via B4 Relay
-<devnull+abdullahamjaduae.gmail.com@kernel.org> wrote:
->
-> From: Muhammad Abdullah <abdullahamjaduae@gmail.com>
->
-> lz77_match_len() XORs two native-endian 64-bit reads and uses
-> count_trailing_zeros() on the result to find how many leading bytes of
-> the two windows are equal. This is only correct on little-endian. On
-> big-endian the trailing zero bits belong to the last bytes in memory, so
-> the function returns the number of equal bytes at the end of the 8-byte
-> window instead. That number can be smaller than the 4 bytes the caller
-> has already verified to match.
->
-> A length below 3 underflows in lz77_encode_match() ("len -=3D 3") and is
-> encoded as a maximum-size match token of 9 or 10 bytes, while srcp only
-> advances by 0 to 2 bytes. smb_lz77_compress() does not bounds check @dst
-> because the output is assumed to never exceed
-> smb_lz77_compressed_alloc_size(). That assumption no longer holds, so on
-> big-endian the compressor writes past the end of the destination buffer,
-> and the stream it produces is corrupt.
->
-> ksmbd calls smb_lz77_compress() to compress SMB2 READ responses for any
-> SMB 3.1.1 client that negotiated LZ77 and sets
-> SMB2_READFLAG_REQUEST_COMPRESSED, on every architecture. A client that
-> can read a file whose contents it controls can therefore trigger the
-> out-of-bounds write on a big-endian server.
->
-> cifs.ko reaches the same code for SMB2 WRITE requests when
-> CONFIG_CIFS_COMPRESSION is enabled and compression was negotiated for
-> the mount.
->
-> Read the windows as little-endian, so that the least significant byte is
-> always the first byte in memory. Generated code is unchanged on
-> little-endian.
->
-> The problem was found by building lz77.c unmodified for s390x and
-> running it in user space under qemu-s390x, with the destination buffer
-> sized by smb_lz77_compressed_alloc_size(). A structured input of about
-> 50 KB caused more than 200 KB to be written past the end of the
-> destination, and most pseudo-random inputs failed to round-trip through
-> smb_lz77_decompress(). With this patch the same tests show no
-> out-of-bounds writes and every compressed buffer round-trips, on s390x
-> and on arm64. The fix has not been tested in a running big-endian
-> kernel. A reproducer is available to maintainers on request.
->
-> The LZ77 flag accumulator is also shifted by its full width on 32-bit
-> builds. That is a separate problem, reported in the Link below, and is
-> not addressed here.
->
-> The analysis, the test harness and this patch were produced with the
-> help of an AI coding assistant (Claude Code).
->
-> Fixes: 94ae8c3fee94 ("smb: client: compress: LZ77 code improvements clean=
-up")
-> Link: https://lore.kernel.org/linux-cifs/20260709173019.36808-1-acharyala=
-xman8848@gmail.com/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Muhammad Abdullah <abdullahamjaduae@gmail.com>
-The same issue had already been reported by someone else, and the
-following fix has already been applied.
+In igc_setup_tx_resources(), if dma_alloc_coherent() fails after
+vzalloc() has allocated tx_ring->tx_buffer_info, the err path calls
+vfree(tx_ring->tx_buffer_info) without setting tx_ring->tx_buffer_info
+to NULL, unlike the symmetric error unwind in igc_setup_rx_resources().
 
-https://git.manguebit.org/linux.git/commit/?h=3Dcifs-next&id=3D9b62aa64ed00=
-237526f4ac67358d742e192c7a00
+Additionally, igc_request_irq() ignores the return values of
+igc_setup_all_tx_resources() and igc_setup_all_rx_resources() when falling
+back from MSI-X to MSI interrupts. If ring allocation fails partway
+through, igc_request_irq() proceeds without aborting and returns success
+or unwinds into __igc_open()'s err_req_irq label (or a later
+igc_close()), which invokes igc_free_all_tx_resources() and
+igc_free_all_rx_resources():
 
-Thanks.
+1. Calling igc_free_tx_resources() on the failed Tx ring enters
+   igc_disable_tx_ring() -> igc_clean_tx_ring(), triggering a vmalloc
+   use-after-free in memset(tx_ring->tx_buffer_info, ...), a
+   NULL-pointer dereference in memset(tx_ring->desc, ...), and a double
+   vfree():
+
+     BUG: KASAN: vmalloc-out-of-bounds in igc_clean_tx_ring
+     Write of size 32768 at addr ...
+     Call Trace:
+      __asan_memset
+      igc_clean_tx_ring
+      igc_free_tx_resources
+
+2. Calling igc_free_rx_resources() on an Rx ring whose setup already
+   failed (or was rolled back by igc_setup_all_rx_resources()) invokes
+   xdp_rxq_info_unreg() again on a ring already in
+   REG_STATE_UNREGISTERED, triggering WARN() in
+   xdp_rxq_info_unreg_mem_model().
+
+Clear tx_ring->tx_buffer_info to NULL after vfree() on the error path of
+igc_setup_tx_resources(), make igc_free_tx_resources() and
+igc_free_rx_resources() safe for re-entry when buffer_info and desc are
+both NULL (checking xdp_rxq_info_is_reg() before unregistering XDP
+state), and check the return values of igc_setup_all_tx_resources() and
+igc_setup_all_rx_resources() in igc_request_irq().
+
+Fixes: 13b5b7fd6a4a ("igc: Add support for Tx/Rx rings")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Compiled drivers/net/ethernet/intel/igc/igc_main.o with W=1 on x86_64
+(0 warnings, 0 errors) and verified on v7.4-rc5 in an x86_64 KASAN
+QEMU guest via failing dma_alloc_coherent() in both
+igc_setup_tx_resources() and igc_setup_rx_resources() followed by
+igc_free_tx_resources() and igc_free_rx_resources(): before this fix,
+KASAN reports a vmalloc out-of-bounds write and null-ptr-deref in
+igc_clean_tx_ring() followed by a vfree() warning; after this fix,
+10/10 iterations unwind cleanly on both Tx and Rx paths with
+tx_buffer_info == NULL, rx_buffer_info == NULL, and 0 KASAN, BUG, or
+WARNING diagnostics.
+
+ drivers/net/ethernet/intel/igc/igc_main.c | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
+index 1fb5f3cbe..8dd5a7196 100644
+--- a/drivers/net/ethernet/intel/igc/igc_main.c
++++ b/drivers/net/ethernet/intel/igc/igc_main.c
+@@ -281,6 +281,9 @@ static void igc_clean_tx_ring(struct igc_ring *tx_ring)
+  */
+ void igc_free_tx_resources(struct igc_ring *tx_ring)
+ {
++	if (!tx_ring->tx_buffer_info && !tx_ring->desc)
++		return;
++
+ 	igc_disable_tx_ring(tx_ring);
+ 
+ 	vfree(tx_ring->tx_buffer_info);
+@@ -384,6 +387,7 @@ int igc_setup_tx_resources(struct igc_ring *tx_ring)
+ 
+ err:
+ 	vfree(tx_ring->tx_buffer_info);
++	tx_ring->tx_buffer_info = NULL;
+ 	netdev_err(ndev, "Unable to allocate memory for Tx descriptor ring\n");
+ 	return -ENOMEM;
+ }
+@@ -501,9 +505,14 @@ static void igc_clean_all_rx_rings(struct igc_adapter *adapter)
+  */
+ void igc_free_rx_resources(struct igc_ring *rx_ring)
+ {
+-	igc_clean_rx_ring(rx_ring);
++	if (rx_ring->rx_buffer_info || rx_ring->desc)
++		igc_clean_rx_ring(rx_ring);
+ 
+-	xdp_rxq_info_unreg(&rx_ring->xdp_rxq);
++	if (xdp_rxq_info_is_reg(&rx_ring->xdp_rxq))
++		xdp_rxq_info_unreg(&rx_ring->xdp_rxq);
++
++	if (!rx_ring->rx_buffer_info && !rx_ring->desc)
++		return;
+ 
+ 	vfree(rx_ring->rx_buffer_info);
+ 	rx_ring->rx_buffer_info = NULL;
+@@ -6150,8 +6159,12 @@ static int igc_request_irq(struct igc_adapter *adapter)
+ 		err = igc_init_interrupt_scheme(adapter, false);
+ 		if (err)
+ 			goto request_done;
+-		igc_setup_all_tx_resources(adapter);
+-		igc_setup_all_rx_resources(adapter);
++		err = igc_setup_all_tx_resources(adapter);
++		if (err)
++			goto request_done;
++		err = igc_setup_all_rx_resources(adapter);
++		if (err)
++			goto request_done;
+ 		igc_configure(adapter);
+ 	}
+ 
+-- 
+2.53.0
