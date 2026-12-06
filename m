@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592265;
-	b=I7mzwQl5rIKgEOnWFHN5PYUoQ02Etc7kjfwlr4JZlYlW9ZJTawABefbEjZIuQVDR2TuL
-	 hZjCzcXIf9NXSwXKVDvtbL4B7qBnx/yFRFtfMFiQmJAfl3sAL3Fb6XA1VVQtWEcHY9Gth
-	 twU2b43YO5EICdshKNjQyxw3mqLPMGhUtAerMAWTJMwCCmt4TImfTUp69s1V4iE4xWpb2
-	 14gOcVPTXzKo5934pWwz63X5w4+MG6hq30ACpPJSkzkZnTwMKdUQAq4LLXEXd9uhA1JFZ
-	 YjoP+spsqRtcLS01kh9amf6AX6mOfD4yklAxQliJtRTt8Md4CLerotKxlp0eTldLV6w==
+	t=1796592267;
+	b=0tHq5NQiKb/pfEsDe7TijvSb6M1m2Pt0DE2csOfoxjB87AcTkRrT+x3+ZFmxCQvVglkd
+	 iSixJ4I+mMuBwHCY/TzUlkdMrLl7I42vnNGKKXQmeoUze+YANnDqbzq81yFn1lN/UsLoK
+	 4i6rhAmnFfIX+/KjrCpHKvOHHzSln1w32HxFOyTgosjNm+zAEFQcSb0t+hBEVA70bv9gW
+	 4AoXYt43PXp7RO8kvyAtNl442NvL/XJGxf0XdPhHQUUKaLEUAX2CPpWx0pJ9/o7hDjJpC
+	 HugWnPDGCf+1AJrBkOwYZD3jp/wdmqyxLWTIOwqDk5u0VpRWYan3vvNX53ZQvDUrgqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592265;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592267;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pEikZta99kKeVvvw7Iw/ryOIBcno8cNKKn1ZneW/M0U=;
-	b=l+cVMORejhTJbaaW5UXX01NMZl/8iHQhec2ooyz+mYE/m13dn4sNM2NdPIvLHYXOoBbz
-	 R7udmATfCI392vAy/0lI95LTOeC84sr7Fu7ksT3aD5fqlBxfwMgGqLIK91wsJN9EOpwjF
-	 ahkvTNO2b4JdhHGsufdUjYfJhZNQx2Zsk1HBq+EP6oTRYYMq/s9deo54MQDysR5kdbsDQ
-	 /vXAtCM4LLafy6Piqgk3oKSZXOy+aLp2Mn0SIgset+Buc7HlMMAmgxrGaqxiyZ+bZXhY7
-	 Yvs+UgCBhPmU5s2zFttq3JSIoS/JkH8cPW4tgbeG5Z7uQyyi2NOz1l8KFHI5TReBzRA==
+	bh=YRaf17heYzjXNxdSU6cvka4hTSJx72dQLnerijqA0hk=;
+	b=rxvSsvupk4OfATy/j/0Ba1TY3ZdC0GqjLzQeU5i7LPDHR5gKdW55Qw2EfbC+I+9HUQj8
+	 YX1c5EtpKlwxrP70h1IDAdhcwOVM9q6ybOdyLLJ4CcBrA+00GihQOwTVCfPB7u0s+AmbO
+	 XWxWsPNglG9RZzNi/G381p9YCW60byft6OvDIWi4ukfUecjCr1/0Hf+dVSJOmmVW7p+DP
+	 VjWu8lqbQ/BCu1O0LQdh2sdP2VWNu/FLhUPg1rjyMtAbmMdpNkj2YlP/NRm8E0Fdq+7uH
+	 cCBq+hnvTvckAEyPbyONPfwiusEP2Tisvl9opGmQhatVxfKGftOHKYvfcSSsnHbojnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3Em4V1d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=frZBRoZq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 218D8606A321;
-	Sun,  6 Dec 2026 21:24:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25E66606A333;
+	Sun,  6 Dec 2026 21:24:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3Em4V1d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 484151F0093B;
-	Sun,  6 Dec 2026 21:24:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=frZBRoZq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 389E01F00A07;
+	Sun,  6 Dec 2026 21:24:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796592265;
-	bh=pEikZta99kKeVvvw7Iw/ryOIBcno8cNKKn1ZneW/M0U=;
+	s=k20260515; t=1796592267;
+	bh=YRaf17heYzjXNxdSU6cvka4hTSJx72dQLnerijqA0hk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M3Em4V1drW9sxEvHeEyNroMtHlP4ARw6PsKACjbvRenir6f8Z5D7iHxyihT4nG0pm
-	 H2R6asTVsJIzN+nVnyWPDel83CGnXQJeD+q2qnBvSRSX64kqIHBcbKbXr7jkoEiyr9
-	 hsb6YiyRvJ3by4rvutt3PgRaKrfjL5bQdBhfZkLxKj/JLg+zM1oX9BzgAkmlO86OIX
-	 OmbuKAlYUxI9bm332LMgNCVDKYR7Me96YOFTjMGm7bNfVwoi0iTkrkaIo5OOH7i2Ff
-	 QV7zHmflA9ehjOveAAH8VTD9H9B/yxp+JFkZEJSxVbQRKh/kSYXWUxXNfEepG8YvUq
-	 pTSv8g0ZXBbsA==
+	b=frZBRoZqbXqsQPK16YjJX1ulATywH6mN8UcnDvUQW5tA6xe74+NbEdZpc/9wxtA2j
+	 HQRMlU6M+mw4mn8ZPDgChqEdjHA0ZIkQWfq9wqcq3SLOXlmwQ0lfkXf9tDwre6NRaC
+	 KEHLbnHUQtDWaycHKUk7anhleyw2ARmOkybifB/pzg4oEt5pd8w5nnOhjvPDmuXWVQ
+	 ShYxF3Ikh5qYf83NcRjWy/BgQNl9jvkGqUfRlZEc4s9MZ8q0HSmGwIgb6hhveSdk1X
+	 vQ2n24G+PKTqdskScRdd3Trp377kuvTFce0Oc6Y3XAGgDNZkH4emYvHH89gR26rIR5
+	 Wsd/kbFVSwwAA==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
+To: gregkh@linuxfoundation.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Ping-Ke Shih <pkshih@realtek.com>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	Josef Schlehofer <pepe.schlehofer@gmail.com>
-Subject: Re: Please apply four rtw88 commits to 6.18.y
-Date: Sun,  6 Dec 2026 16:24:02 -0500
-Message-ID: <2026-12-06-1-daily-reply-0011@kernel.org>
+	stable@vger.kernel.org,
+	kuba@kernel.org,
+	linux-hams@vger.kernel.org,
+	ertanuj96@gmail.com,
+	Bernard Pidoux <bernard.f6bvp@gmail.com>
+Subject: Re: [stable request] ROSE memory-safety fixes for 7.0.y and earlier (merged out-of-tree in linux-netdev/mod-orphan)
+Date: Sun,  6 Dec 2026 16:24:04 -0500
+Message-ID: <2026-12-06-1-daily-reply-0013@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261206080216.41371-1-pepe.schlehofer@gmail.com>
-References: <20261206080216.41371-1-pepe.schlehofer@gmail.com>
+In-Reply-To: <CAFAa3YD-wgZPTJ6PbtNHwMG1TUwgnG91z1RT_SVas+zqPJYA5w@mail.gmail.com>
+References: <CAFAa3YD-wgZPTJ6PbtNHwMG1TUwgnG91z1RT_SVas+zqPJYA5w@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,10 +64,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> please consider these four commits, in this order, for the 6.18.y stable
-> tree:
+> Here are three more ROSE fixes merged in mod-orphan, for 6.12.y and
+> 6.18.y.
 
-Queued all four for 6.18, thanks.
+Queued all three for 6.18 and 6.12, thanks.
 
 -- 
 Thanks,
