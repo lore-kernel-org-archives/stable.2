@@ -1,54 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796523986;
-	b=ASq+9K2+3VzSZXQeXtbHTsskoShnjurZv7H6JQy1eRCYXXJxmmYNiFUd1YGVxCeuMXJa
-	 F7UPnnX+JV9lYIyCOBXfJDcBdCpwSyf4eWQYtnqsY4NRbnZ/NVzWNFJEwu90mLI/mfM2Q
-	 bpnpZz7F2WiWw2Pd0gJTQglyTJ9vckDY+dMv774GyJbbUXyU8gMd4r2ymAnOvpa+4TvCG
-	 cPy4WJcBKQ6KT1NQBv1panXD0dEL8qELF3p/nRDzKBkTS3qCMv3OcXbxNtsqBO1rzy6XE
-	 fmHx5j+K6dHqaJe7AyMITLPXApnZ0zN5VBsA0ee3rs5QcqsoHpO7oxsuhKDLb8hxKTA==
+	t=1796524652;
+	b=rGOdBgw3ic0nZNlkKR6nlAvDCKgq5FXX+vvxRvv7NFZ5NCBDeoA1Pao7t9iSFmCUKrf1
+	 oEO8drT7pnihsXrWnoVvpLmsBeOGvmVX7uiyIPZFYjO7nRaxbS5QVSsfLuN2MNyHjXQbZ
+	 EqeSuQEE0Sh6hv12MkQWllr2T/aOjQZE1JS6P0xGVDc3Z4ManK02GHW4lL7WYYuj5NYd0
+	 0rSyzwCcnDaP7o44akjcongyWJkcPw9K4Bcp2628bvSWpFbcqriFp2948bHQTKQKs6i5k
+	 S/+3oRbCcw5Gy0AKTwNG/DgKrO8AgTgs/tYTIpPKWe1srfcr0hB8Ds9s+C+8pOA7UaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796523986;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=iMz1Oa4ntTfX61+F479jiTR7vC4nkyCGGn60qRfta3M=;
-	b=1o8OFArfQtYHb0rKZ0S0EtVDPt0p6liYJUhMdumHcDwrRMg2tQsyDQOSZ3asGsTSB3XL
-	 fu33+CLNpGVKHoPwAyKklGWWG4vbOXP8UHpBAFBc4kNXx0TrwlXOTRnvS6YqHLwSXX6Hu
-	 HCwbRN2CD/0SFfLUmH/RX4ZPW/eq6/MuSHO6GXPR06GhE+s12frTRL9rwYwewMdhxs3si
-	 iZlKK2z6bh3cosO9fyVQUFAaxTT3CC4AtIY/d8cjReFkfMADmTClan9KUL/e/c/7vWSUO
-	 QoILIvaUwIRh8oUoiDQfV9u2l05Oqmp+wHDaVLySB5u0V6/GYl8MhJcd3l7Wb6CElkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796524652;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=d8JLzYDDCfXuipyaaE0qVQJkLreq6xQZbPNTm8GZmA8=;
+	b=AxhI56SFFDJUlL9ly2yf5wmx8LBZ4QYWJzpkNh6m+4FNojoJY/3tlSbezorStknOPXQA
+	 axVI77hxOo7gPTesY9TE5bdb95I8Ch4Eo+pG5NnSQVjkjzxzTQjedUAScGxAzjwpVGoRx
+	 Wj+ReW5F1seilJboNn3ghysCg6rf7fpg1OZ4zqGFPcAMKB/Po75x5T3sm+2vDuUM/jQ9A
+	 qU9aaoRDnfXzpeTeNHPAS+LE4OwcNt12mVIJYGE7gGxyOEg5e6bV7QMEycT+gZpsVsU8W
+	 Oy3Ray278169AdH0+njaJDnz9Pjfzbu7WZhyR2JWN+k0PC2JEg+9H4PZ9c67y0KqUfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="fbO/g7tx";
-	arc=none smtp.remote-ip=95.215.58.102
-Received: from mta1.migadu.com (out-102.mta1.migadu.com [95.215.58.102])
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=I4pB00hL;
+	arc=none smtp.remote-ip=74.125.82.225
+Received: from mail-dy1-f225.google.com (mail-dy1-f225.google.com [74.125.82.225])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79DB606A31F
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 02:26:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C79DB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D69B606A321
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 02:37:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D69B606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fbO/g7tx
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=AmLhGLm4DaWVnnu4lImx/4akIwLkrwpNNReGlINdlxs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796523982; v=1; x=1797128782;
- b=fbO/g7txxXBk+w+6/o/NQdj19k4+lA1WFXpW6KScR5NOz8Yvt/3SRzCMcAeI3IgJEqE+zFSo
- Oa+KMxrgBPLcuRWDL0RGoeKVi/cC57qc0NL2Jeg2aO/rUp/fZJYl/a7HqcTblzdUynPBWDBdZPY
- orBOG00+quwJ5T4bzxy30UaY=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id faa71b1fc85788c5;
-	Sun, 06 Dec 2026 02:26:22 +0000
-X-Mizu-Trace-ID: faa71b1fc85788c5
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key, unprotected) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=I4pB00hL
+Received: by mail-dy1-f225.google.com with SMTP id 5a478bee46e88-38699cf08dfso3197871eec.1
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 18:37:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=andrii.net; s=gmail-2025; t=1796524651; x=1797129451; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d8JLzYDDCfXuipyaaE0qVQJkLreq6xQZbPNTm8GZmA8=;
+        b=I4pB00hLLX7ZWYQWM3p+mNA2Cjacnw/pfgN/xGufxA12GvpdiPjN/sFerqg7f1t8nA
+         1gB/KaJ/ZswheYa+T/wJSLvpCldHtR1J0PGNaoNL6McubC2BWXCQ6IPsTlyn7M1ttSOA
+         IK6JuG+biQvku1r0ZXrz0jUHxPS8nOnl2oegfgb9QYpUW4QlQj33B72SPONjjFrnfbAr
+         gj4JpV2WbP2S7PQKa0XF2hBxhxDhTjNGNH1i3IkLe0tbOfd1YQeJCoXynXaLDY8Hduph
+         EZTNSeueD94Y7+7u/eZHADGQMp1LCGugPUMMIz15gOR5Fcq95kODIt4UdFN+bTXoGKTK
+         f+yw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796524651; x=1797129451;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d8JLzYDDCfXuipyaaE0qVQJkLreq6xQZbPNTm8GZmA8=;
+        b=Xnjuv6iYCc+r9MUZtwWwYo8lMGLS4VdZszJuwPPgjqZrc2EXLhkJa603yktQphX548
+         pBMguruw8vGibM1XcXA1KmgSTUIzdH7QBcL1sf5OJ2DwzEFygyVo1oBeBr6cCmU5FAVT
+         wy7j0+7bCRybLL0SprShgos4Y8cgbik7+1O1tDlaTpEH0oxiTdfk8pt7jnKPxstgv0Vi
+         1ZPJDAhKHkyRinCrhmrMZZh/eNVOK6EiqYke4QEGd1/Lus5AkGUYHZJlWi0a6B0YoQs1
+         Ia8h0r4a/0JM0ETReN6uWQ4XQ/shj0cXJCZWXfHpsev3CgjuMuvhfLzOlrLfYBvLhS69
+         gR2Q==
+X-Forwarded-Encrypted: i=1; AL+hErFuEm0j0y0mjIlCsycx0jw8xw5g2z60yJ5c0DqFsf/Jtd1aZVY5TT2G51juk6vu1EuZOMlv08g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH6tfCk+8IkcRuMQ8is9LdOGc6ufcf7sHzKP3fuemaZPKG5yLvE
+	2DIqlsPA46fPHadOMxjn+nEDa96P7AMPj+0rIlrvqHmdjzFIV2Cbhmn0ZVCx0tl33eLnUVESwUR
+	LlLRH9Hs0nN0JBYzHsCPsdfCi5VIpgj0QWcHHLwLOiot32wFAxFva
+X-Gm-Gg: AZFdTZepKIiZUxUTGDJmDQwsZ9JpAGvcTDArkMsbDbu/my5r+NnQAL3rjgSPhRwSo4O
+	3H8yi3f2szRUA86ki95sNSKJPOzqtgb44pU9ETL6tKVLsK+1mejPcDOn5ukIaDXKSm9IxTxkrpR
+	ySEIopAKhPSWu79LyqWDQxytonBVrjP3HWyiZ2ogJ2o0G6l99FfXMQVw62s3yVh7Ax5+7kE0DeP
+	NxO1aei8xVZHbiUhRue1VgTwVfenkr3PQ0L1psA1kPMU2f4qWbS3RzjKLtDPBZaTkLhbkkb8t4P
+	VfjpB5YZU12LEZZQbUwobt61CqtjxMaPEtcSNST8XIYKlPmBEJCROxdS0yeFFEpgq88Nbzzu5Cn
+	Gl5syVfxhyGblRpySAfSEpx+3ibY=
+X-Received: by 2002:a05:7300:104:b0:384:3123:a0cb with SMTP id 5a478bee46e88-3875216a3cbmr6485813eec.27.1796524651288;
+        Sat, 05 Dec 2026 18:37:31 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38752172ab1sm1087871eec.7.2026.12.05.18.37.29
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 05 Dec 2026 18:37:31 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH ipsec] xfrm: don't encrypt two copies of an ESP packet under one sequence number
+Date: Sat,  5 Dec 2026 18:37:28 -0800
+Message-ID: <d55acc67-0062-44e8-98df-69592dbeeade@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,228 +100,245 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v3] mm/memory-failure: fix races when handling free
- HugeTLB folios
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261205173355.b23201f43437ce8a182a7d27@linux-foundation.org>
-Date: Sun, 6 Dec 2026 10:26:05 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Muchun Song <songmuchun@bytedance.com>,
- Oscar Salvador <osalvador@suse.de>,
- Miaohe Lin <linmiaohe@huawei.com>,
- Mike Rapoport <rppt@kernel.org>,
- David Hildenbrand <david@kernel.org>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- Joao Martins <joao.m.martins@oracle.com>,
- linux-mm@kvack.org,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <E5A4AC14-C85D-4FF6-8C1B-878AF16F5E16@linux.dev>
-References: <20261205121205.83068-1-songmuchun@bytedance.com>
- <20261205173355.b23201f43437ce8a182a7d27@linux-foundation.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
+A copy made after xfrm_output() shares the original's secpath and
+so its ESP sequence numbers; both copies then encrypt under one
+nonce. That exposes the XOR of the two plaintexts under any
+sequence-derived nonce (AES-GCM and the other seqno-nonce AEADs),
+and yields GCM's authentication key; CBC and NULL only drop the
+replayed copy.
+Give a still-shared copy a private secpath and new numbers before
+encryption, and each GSO segment its own secpath.
 
+Fixes: fca11ebde3f0 ("esp4: Reorganize esp_output")
+Fixes: 383d0350f2cc ("esp6: Reorganize esp_output")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+---
+The reuse needs a qdisc copy (e.g. netem duplicate) or forwarded
+GSO traffic. In testing, a packet forged with a recovered key was
+accepted by the receiver. A copied segment's numbers run into the
+following packets', which drop as replays, so sustained
+duplication may stall the connection. Present since v4.12 (both
+Fixes: tags).
 
-> On Dec 6, 2026, at 09:33, Andrew Morton <akpm@linux-foundation.org> =
-wrote:
->=20
-> On Sat,  5 Dec 2026 20:12:05 +0800 Muchun Song =
-<songmuchun@bytedance.com> wrote:
->=20
->> try_memory_failure_hugetlb() does not hold a folio reference when
->> get_huge_page_for_hwpoison() returns MF_HUGETLB_FREED, but it still
->> locks the folio and may clear its HugeTLB HWPoison state after =
-dropping
->> hugetlb_lock.
->>=20
->> A concurrent pool shrink can dissolve and free the folio during this
->> window. Locking it can race with the page allocator's free checks and
->> cause a bad-page report and a leak, or modify a page that has already
->> been freed or reused.
->>=20
->> ...
->>=20
->> Perform free-folio filtering and HWPoison cleanup in the same
->> hugetlb_lock critical section that identifies and marks the folio.
->> This prevents concurrent dissolution and vmemmap restoration during
->> cleanup.
->>=20
->> Only lock in-use folios, whose lifetime is pinned by a reference.
->=20
-> I did A/B testing of this.
->=20
-> : A test paused memory-failure handling after it found a free HugeTLB
-> : folio.  Pool shrink then freed that folio to the buddy allocator.  =
-On
-> : A, memory-failure handling resumed and locked the freed folio, =
-despite
-> : its zero reference count.  On B, the same ordering occurred, but the
-> : patched code returned without locking the freed folio.  B's =
-injection
-> : returned EBUSY, so the result confirms the lock safety fix, not
-> : successful page recovery.  Neither run showed reuse of the freed =
-page.
->=20
-> Tested-by: Andrew Morton <akpm@linux-foundation.org>
->=20
+Tested at ipsec master 23e2765f3805, ksft config (ESP and ESP6
+offload, netem): every case fails without this patch and passes
+with it, packet cases and live forgery both ways, xfrm_policy and
+xfrm_state green, no splats under KASAN + lockdep. NIPA GREEN.
+Uncopied traffic is unaffected: the unshare early-outs when the
+secpath is not shared, and only GSO ESP transmit pays per-segment
+secpath allocation. No hardware offload device was tested
+(software path only).
 
-Thanks for your testing.
+Jeremy Jean's pending ESP IV/ESN series
+(https://lore.kernel.org/all/20261108142652.1330952-1-Jeremy.Jean@oss.cyber.gouv.fr/)
+fixes nonce reuse in the output path without any copy; this patch
+covers copies made later, at the qdisc. Disjoint sites, no
+ordering needed. Applies to 7.3.y and 7.2.y as-is; 7.1.y and
+older need the header hunk placed by hand.
 
->=20
->=20
-> I hit another issue while testing.  Please check the proposed fix:
->=20
->=20
-> From: Andrew Morton <akpm@linux-foundation.org>
-> Subject: mm/memory-failure: don't leave a filtered HugeTLB page =
-poisoned
-> Date: Sat, 05 Dec 2026 14:50:00 -0800
->=20
-> When hwpoison_filter() rejects an error in a HugeTLB page,
-> memory_failure() returns -EOPNOTSUPP but leaves the page marked as
-> poisoned.
->=20
-> The filter rejects a page when a tester has used the hwpoison-inject
-> module's corrupt-filter-* debugfs files to limit a memory failure test =
-to
-> one filesystem, one memcg or pages with certain flags, and the page is =
-not
-> one of those.  Nothing else registers a filter, so only such tests are
-> affected.  Found by reading the code.
->=20
-> Depending on where the error was, the folio stays poisoned, or a tail =
-page
-> still has PG_hwpoison set when the folio is later freed to the page
-> allocator.  free_pages_prepare() only refuses a PG_hwpoison page at =
-order
-> 0, so that page goes onto the free lists.  When it is later allocated, =
-a
-> kernel with page checking enabled (CONFIG_DEBUG_VM, init_on_alloc,
-> init_on_free) quietly discards the allocated block and retries, so the
-> memory is lost.  Other kernels hand the page out with PG_hwpoison set.
->=20
-> A/B testing result: the same hwpoison filter rejected injections into
-> four distinct HugeTLB folios on A and B kernels.  On A, injections =
-into
-> the head of both a free and a mapped folio left KPF_HWPOISON set.  On
-> B, the head flag was clear after those injections.  Tail injections =
-did
-> not leave the head flag set on A, so the observed A failure concerns
-> the head cases.
->=20
-> Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism =
-of raw error pages")
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+An AI coding assistant was used to write this patch; I reviewed and
+tested the result.
 
-LGTM. But some nits bellow.
+A reproducer is available to the maintainers on request.
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+ include/net/xfrm.h      |  2 ++
+ net/ipv4/esp4_offload.c | 10 +++++++---
+ net/ipv6/esp6_offload.c | 10 +++++++---
+ net/xfrm/xfrm_device.c  | 78 +++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 98 insertions(+), 2 deletions(-)
 
-Thanks.
+diff --git a/include/net/xfrm.h b/include/net/xfrm.h
+index 445223a8dc6f1..b6d3d5a88942a 100644
+--- a/include/net/xfrm.h
++++ b/include/net/xfrm.h
+@@ -2145,6 +2145,8 @@ void __init xfrm_dev_init(void);
+ void xfrm_dev_resume(struct sk_buff *skb);
+ void xfrm_dev_backlog(struct softnet_data *sd);
+ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t features, bool *again);
++int xfrm_dev_seq_unshare(struct xfrm_state *x, struct sk_buff *skb, bool hdr);
++struct sk_buff *xfrm_dev_segs_unshare(struct sk_buff *segs);
+ int xfrm_dev_state_add(struct net *net, struct xfrm_state *x,
+ 		       const struct xfrm_user_offload *xuo,
+ 		       struct netlink_ext_ack *extack);
+diff --git a/net/ipv4/esp4_offload.c b/net/ipv4/esp4_offload.c
+index abd77162f5e75..ee6669beb0971 100644
+--- a/net/ipv4/esp4_offload.c
++++ b/net/ipv4/esp4_offload.c
+@@ -212,6 +212,8 @@ static struct sk_buff *esp4_gso_segment(struct sk_buff *skb,
+ 	netdev_features_t esp_features = features;
+ 	struct xfrm_offload *xo = xfrm_offload(skb);
+ 	struct sec_path *sp;
++	struct sk_buff *segs;
++	int err;
+ 
+ 	if (!xo)
+ 		return ERR_PTR(-EINVAL);
+@@ -221,6 +223,11 @@ static struct sk_buff *esp4_gso_segment(struct sk_buff *skb,
+ 
+ 	sp = skb_sec_path(skb);
+ 	x = sp->xvec[sp->len - 1];
++	err = xfrm_dev_seq_unshare(x, skb, false);
++	if (err)
++		return ERR_PTR(err);
++	xo = xfrm_offload(skb);
++
+ 	aead = x->data;
+ 	esph = ip_esp_hdr(skb);
+ 
+@@ -245,7 +252,8 @@ static struct sk_buff *esp4_gso_segment(struct sk_buff *skb,
+ 
+ 	xo->flags |= XFRM_GSO_SEGMENT;
+ 
+-	return xfrm4_outer_mode_gso_segment(x, skb, esp_features);
++	segs = xfrm4_outer_mode_gso_segment(x, skb, esp_features);
++	return xfrm_dev_segs_unshare(segs);
+ }
+ 
+ static int esp_input_tail(struct xfrm_state *x, struct sk_buff *skb)
+diff --git a/net/ipv6/esp6_offload.c b/net/ipv6/esp6_offload.c
+index 22895521a57d0..8cbb74651354f 100644
+--- a/net/ipv6/esp6_offload.c
++++ b/net/ipv6/esp6_offload.c
+@@ -252,6 +252,8 @@ static struct sk_buff *esp6_gso_segment(struct sk_buff *skb,
+ 	netdev_features_t esp_features = features;
+ 	struct xfrm_offload *xo = xfrm_offload(skb);
+ 	struct sec_path *sp;
++	struct sk_buff *segs;
++	int err;
+ 
+ 	if (!xo)
+ 		return ERR_PTR(-EINVAL);
+@@ -261,6 +263,11 @@ static struct sk_buff *esp6_gso_segment(struct sk_buff *skb,
+ 
+ 	sp = skb_sec_path(skb);
+ 	x = sp->xvec[sp->len - 1];
++	err = xfrm_dev_seq_unshare(x, skb, false);
++	if (err)
++		return ERR_PTR(err);
++	xo = xfrm_offload(skb);
++
+ 	aead = x->data;
+ 	esph = ip_esp_hdr(skb);
+ 
+@@ -283,7 +290,8 @@ static struct sk_buff *esp6_gso_segment(struct sk_buff *skb,
+ 
+ 	xo->flags |= XFRM_GSO_SEGMENT;
+ 
+-	return xfrm6_outer_mode_gso_segment(x, skb, esp_features);
++	segs = xfrm6_outer_mode_gso_segment(x, skb, esp_features);
++	return xfrm_dev_segs_unshare(segs);
+ }
+ 
+ static int esp6_input_tail(struct xfrm_state *x, struct sk_buff *skb)
+diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
+index f153bf695b9dd..61d43141f27eb 100644
+--- a/net/xfrm/xfrm_device.c
++++ b/net/xfrm/xfrm_device.c
+@@ -15,6 +15,7 @@
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
+ #include <net/dst.h>
++#include <net/esp.h>
+ #include <net/gso.h>
+ #include <net/xfrm.h>
+ #include <linux/notifier.h>
+@@ -112,6 +113,75 @@ static inline bool xmit_xfrm_check_overflow(struct sk_buff *skb)
+ 	return false;
+ }
+ 
++/* A copy of the skb made after xfrm_output(), such as a qdisc's duplicate,
++ * shares its secpath and so the sequence numbers in xo->seq. Two different
++ * packets encrypted with them would reuse the nonce. Give a copy that is
++ * still shared a private secpath and new sequence numbers, and its ESP
++ * header the new number if @hdr (GSO segments take theirs in ->xmit()).
++ */
++int xfrm_dev_seq_unshare(struct xfrm_state *x, struct sk_buff *skb, bool hdr)
++{
++	struct xfrm_skb_cb *cb = XFRM_SKB_CB(skb);
++	typeof(cb->seq) seq = cb->seq;
++	int err;
++
++	if (x->xso.type == XFRM_DEV_OFFLOAD_PACKET ||
++	    refcount_read(&skb->extensions->refcnt) == 1)
++		return 0;
++
++	if (!secpath_set(skb) || (hdr && skb_cow_head(skb, 0))) {
++		XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTERROR);
++		return -ENOMEM;
++	}
++
++	spin_lock_bh(&x->lock);
++	err = xfrm_replay_overflow(x, skb);
++	spin_unlock_bh(&x->lock);
++	/* It also set XFRM_SKB_CB(skb)->seq, which overlaps SKB_GSO_CB(skb). */
++	cb->seq = seq;
++	if (err) {
++		XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATESEQERROR);
++		return err;
++	}
++
++	if (hdr)
++		ip_esp_hdr(skb)->seq_no = htonl(xfrm_offload(skb)->seq.low);
++	return 0;
++}
++EXPORT_SYMBOL_GPL(xfrm_dev_seq_unshare);
++
++/* The segments of an ESP GSO packet share its secpath, and ->xmit() hands
++ * them its sequence numbers in turn. Give each its own secpath and numbers
++ * instead, so that a copy of one segment is seen by xfrm_dev_seq_unshare().
++ */
++struct sk_buff *xfrm_dev_segs_unshare(struct sk_buff *segs)
++{
++	struct xfrm_offload *xo;
++	struct sk_buff *seg;
++	u32 low, hi;
++
++	if (IS_ERR_OR_NULL(segs))
++		return segs;
++
++	xo = xfrm_offload(segs);
++	low = xo->seq.low;
++	hi = xo->seq.hi;
++	for (seg = segs; seg; seg = seg->next) {
++		if (!secpath_set(seg)) {
++			kfree_skb_list(segs);
++			return ERR_PTR(-ENOMEM);
++		}
++		xo = xfrm_offload(seg);
++		xo->seq.low = low;
++		xo->seq.hi = hi;
++		low += skb_is_gso(seg) ? skb_shinfo(seg)->gso_segs : 1;
++		if (low < xo->seq.low)
++			hi++;
++	}
++	return segs;
++}
++EXPORT_SYMBOL_GPL(xfrm_dev_segs_unshare);
++
+ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t features, bool *again)
+ {
+ 	int err;
+@@ -155,6 +225,14 @@ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t featur
+ 		return skb;
+ 	}
+ 
++	/* A segment's transport header is not the ESP header yet. */
++	if (xfrm_dev_seq_unshare(x, skb, !(xo->flags & XFRM_GSO_SEGMENT))) {
++		kfree_skb_list(skb);
++		dev_core_stats_tx_dropped_inc(dev);
++		return NULL;
++	}
++	xo = xfrm_offload(skb);
++
+ 	if (skb_is_gso(skb) && (unlikely(x->xso.dev != dev) ||
+ 				unlikely(xmit_xfrm_check_overflow(skb)))) {
+ 		struct sk_buff *segs;
 
-> Cc: Miaohe Lin <linmiaohe@huawei.com>
-> Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-> Cc: Muchun Song <muchun.song@linux.dev>
-> Cc: Oscar Salvador <osalvador@suse.de>
-> Cc: David Hildenbrand <david@kernel.org>
->=20
-> mm/memory-failure.c |   36 ++++++++++++++++++++++++++++++++++--
-> 1 file changed, 34 insertions(+), 2 deletions(-)
->=20
-> --- =
-a/mm/memory-failure.c~mm-memory-failure-dont-leave-a-filtered-hugetlb-page=
--poisoned
-> +++ a/mm/memory-failure.c
-> @@ -2003,6 +2003,38 @@ static int hugetlb_update_hwpoison(struc
-> 	return ret;
-> }
->=20
-> +/**
-> + * hugetlb_undo_hwpoison - undo hugetlb_update_hwpoison() for a =
-filtered error
-> + * @folio: the hugetlb folio which hugetlb_update_hwpoison() marked
-> + *
-> + * hwpoison_filter() rejected the error for which =
-hugetlb_update_hwpoison()
-> + * returned 0.  @folio was not poisoned before that call, so all of =
-the
-> + * HWPoison state which it has now came from that call.  Remove it.
-> + *
-> + * folio_clear_hugetlb_hwpoison() must not be used for this.  It is =
-for a
-> + * folio which is being freed to the page allocator: it moves =
-PG_hwpoison to
-> + * the raw error pages, and it does nothing if the folio's vmemmap is
-
-I think these comments were generated by AI, so they're not very =
-concise. I feel
-we should rewrite them.
-
-This information is suitable for commit message, but it seems a bit too =
-clunky
-to put directly in the code.
-
-> + * optimized.  Here @folio stays a hugetlb folio.  Only its first =
-four struct
-
-The number "four" here is hardcoded, which isn't ideal. We probably =
-don't need to
-mention HVO details, since this function doesn't actually manipulate any =
-related
-data structures.
-
-> + * pages are written and those are never in the shared vmemmap tail =
-page.
-> + *
-> + * The rejected error was not added to num_poisoned_pages, so it is =
-not
-> + * subtracted here.
-> + *
-> + * Context: The caller holds mf_mutex, and either a reference on =
-@folio or
-> + * hugetlb_lock.
-
-We usually use lock-assert. We only use comments when the code can't =
-express it.
-
-> + */
-> +static void hugetlb_undo_hwpoison(struct folio *folio)
-> +{
-> + 	struct raw_hwp_page *p, *next;
-> + 	struct llist_node *head;
-> +
-> + 	head =3D llist_del_all(raw_hwp_list_head(folio));
-> + 	llist_for_each_entry_safe(p, next, head, node)
-> + 		kfree(p);
-> + 	folio_clear_hugetlb_raw_hwp_unreliable(folio);
-> + 	folio_clear_hwpoison(folio);
-> +}
-> +
-> static unsigned long folio_free_raw_hwp(struct folio *folio, bool =
-move_flag)
-> {
-> 	/*
-> @@ -2076,7 +2108,7 @@ static int get_huge_page_for_hwpoison(un
-> 	 * and reuse.
-> 	 */
-> 	if (ret =3D=3D MF_HUGETLB_FREED && hwpoison_filter(page)) {
-> - 		folio_clear_hugetlb_hwpoison(folio);
-> + 		hugetlb_undo_hwpoison(folio);
-> 		ret =3D MF_HUGETLB_FILTERED;
-> 		goto out_unlock;
-> 	}
-> @@ -2164,7 +2196,7 @@ retry:
-> 	folio_lock(folio);
->=20
-> 	if (hwpoison_filter(p)) {
-> - 		folio_clear_hugetlb_hwpoison(folio);
-> +		hugetlb_undo_hwpoison(folio);
-> 		if (migratable_cleared)
-> 			folio_set_hugetlb_migratable(folio);
-> 		folio_unlock(folio);
-> _
-
+base-commit: 23e2765f3805a334b6b6dda454df2ff7b7cb1889
+-- 
+2.53.0
 
