@@ -1,66 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.252
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796543978;
-	b=No58FSe+Tfl6h1SFbaIm//6e4fRSHMY+4tee33vLn4y+Fv0hKF/EET2SYyt36VXyNNUM
-	 Y2GSEDOg2Wn1U8++N9uoPZh6di5PeL14zTntRIXHl3naJYL6bDn5yJ/KzOeYRSlwHhXea
-	 3UGcyxLNl9lxI/UOOJu8VpxfZ3Vc1lh0ynLp8BDfRPdEF2rky5z90B2S5VdAdZkVfNWgQ
-	 8Zf4QcVHS/K58iYWU28SAPi/Fs1bWFU4zWJCImFnsTnJqDgM3PMW+7PY3/PcZC/+eNd8F
-	 qkQM2BIXnJrstuPTPWhjdGKFcIIKdy5lLQJsrYIFAZvEU23Y06epVlJcB/26sYp+5oA==
+	t=1796543983;
+	b=z4ft1DjspX1kshaEUjb09POLRmTepPsj73lIFl9pA/cq2WMky/zkPWBYtyb686/o55D1
+	 EFjFggtwmWH9sjQk+E9aOcPz2XJ52i7KlbIWUzJ9QkYyIbbRJkgnPQai4FyicN0o1Djqw
+	 S7R48hSAv6X7wyVKvPebxu4KeGgzwQUL+iac79q4nk4XoDJbmAGVetSkdbdKRCrRTvyE9
+	 Ix4z5hiqWE6DKz7tfkFTmAzzfY5Aj1OQaaZ36+ZX4L5wgPFYDcjdPGPC/NB/eBTetcGMd
+	 3TyYQeFg0vArRf2ugzAGkMMubp14K3gnzdQC07SlyKhxAvoAd2tTb03D+P4TYwlC77Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796543978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796543983;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
 	bh=xV2flfx3e+vjJ3stIux3YxHXdxPM0z2WkXMjnWh6anE=;
-	b=xueov3zrwKetNXyOyw97vdxlf8eg9qh8glBl/pWmfoyr09a2VqmaLU8CfZ0HbOwSB+8t
-	 uSCPvupJR+NrIZI3SSCdv7HaFjc3DCm65g27QFUp02gbKnRmekwHX3+HybEbPYqy9WmL0
-	 SJP8d18lddPnbiWonhFBvr2SaVHs6f+0AFe+va+8r98yRJcIfYRMcEqpV9Nvi+oMqjjcM
-	 6e45qDx1xo+Ljwhi2iDGjog4gc1WlQ8Ly7BczVXerem9tiYCBl1nogRVJZuJlTjOXc2i3
-	 Sg8xViweRA6ZVHALQzmB1bIpLczKkx5vWGfwPdP8dNOcLxmTNl2F9ji1f5tdtnc2y6g==
+	b=2cuqfvvcNoMyBRqg77An/7OESuFpDoQVwPqfgYLSwo6Ekj63fH/n4DN/2jY85YMk9/S9
+	 hrbbeIJDr/KKOBbcsJIowyRbUchKHT6X3MLtKt6Rgkd6DabuaoaqlLKkjYUtUqPP4aetj
+	 Jmhbeq3yk9O9Zez7TXkXmEADtT+3hp8/AvN+Vqa4eNW7H4M5OzT9yKgbBPo92+a/NxyNf
+	 XiQOriROpbpYMqXOSOtYyFi4zi6oK/LrVjPmH+Uo6EBTatEMmjZyL2+vWilLISyeYRqPe
+	 m6KtQz4Cx2mm0tq2C8/z9/KdpqnGEBvm902CNKvYdveEZJJiHY2gHDCatT7WS/oLHvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foxmail.com;
 	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=d5yBRr5E;
-	arc=none smtp.remote-ip=162.62.57.252
-Received: from out162-62-57-252.mail.qq.com (out162-62-57-252.mail.qq.com [162.62.57.252])
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=PlYaMTxl;
+	arc=none smtp.remote-ip=203.205.221.231
+Received: from out203-205-221-231.mail.qq.com (out203-205-221-231.mail.qq.com [203.205.221.231])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD99606A335;
-	Sun,  6 Dec 2026 07:59:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD99606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17D39606A322;
+	Sun,  6 Dec 2026 07:59:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17D39606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=d5yBRr5E
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=PlYaMTxl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1796543961;
+	s=s201512; t=1796543974;
 	bh=xV2flfx3e+vjJ3stIux3YxHXdxPM0z2WkXMjnWh6anE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d5yBRr5E57ugxYXty7w/iUoWeLgkXfpYqxGBUT7yvwgbpIwmyn64QcJ/4+uEcTmGb
-	 ZhDtNIwDFPDo/GuT8fYbgFH78dCSAkIEix0toSgqUTapZsrUMDNSIYQrC+CbG2ppHf
-	 SMHOulcK3XpSOEx407UDZfFCwcHh3WPCO3KUmZtg=
+	b=PlYaMTxlLTf2gDHdEJE0AjJiUxvSIy7hHOrkHijeCizSnkAHGqCvcCjfKUPrvCZ0y
+	 TObGwKqJFdxHgIypq+Kb1ldpZcdNmn/xopjgKSPiN8qbD6cfY3+DhjwVnkeqU+GJoK
+	 f77viVIZf8BX7S5hg6Am/3zYl9cgRlbF29wRt6bc=
 Received: from localhost.localdomain ([240e:3bb:3030:71a1:74f5:677:abaa:2669])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id ED303885; Sun, 06 Dec 2026 15:59:19 +0800
-X-QQ-mid: xmsmtpt1796543959t32smab8u
-Message-ID: <tencent_8912E27AD716E972044336053C90E3348606@qq.com>
-X-QQ-XMAILINFO: M2SvzgchpLqfINDVfsdB16ppL0VDHVGW2qshP6iOJ5suQja/t5zLQYwYVHxIsE
-	 ZQofCnoBlRM5jOwlUlDoSTBR/PIqtHXIoEeHXqx52PBgh6YtCDWe7+fxPWEhkSAeQgL8UzAeDdYX
-	 RPFMOe1+mqxvYjiHG7cxeqUFhq3nKTK+RHDBB4O+s2E3EeSZpEX6hITemrPd7K7ZvABPuKauCdXW
-	 rFxkVnqufs9QZEt91SyyoF7JMw5UsAbrrgGz2PKe1ZJp4Lm0lefaHVh8Yyck+9eWhzQopOrCsxHi
-	 NYiykYMWX5W1Y2JMy2QRJCB2s/ZP0GYOt9wEswUw4TofilTAmhilHmFAaemQ5CCnIIjHrRWmpwun
-	 SmQECEX9JMwFVL609fXX8ix/P1DActz/GIN5rMJ/AYO+56qbS+kG/M8ovOlGKKPT1AbISqWgXB8U
-	 WNBWHZ+z4xtTBKUjB6vFw10eQm5tMeRG2kH9CeSYDi7bxlh32SOhIZC/qExQTk6UtyWj+xlWrW5V
-	 ISsnM0yo2kMtsRC+YEyhCKR9Hyp8WB3SNY+Utu0PGTafDRwl5Cmb42tV1AupE8ipDLgrzAS8ocHj
-	 01o39R58fAsG/gvTnENquF2ieJzi+rrRRVbU4ZAlqE4PluyLqV6DLiEh99R/mv12fy+IZcUBXoPr
-	 pGBv78vTdWW1LaAe+FZfUQpP3aLKjIhtwUvA4HBft9h2G+nEN5O1beYuzM16JhDaYNKBKuxBqpM6
-	 HGOlh0T1oY0np+FjE1Ek8oXbBO7uezuBawS1/8+3nRwYlY7vpv0+iTQLNwRW8CWOKHG8Vt61e0/+
-	 8S7o9YNmw9Ew0ZceFzVNryAcAtRvNDmi62f/PcRQZJmK+g0prFN+M4hW2FEajstyVQ4LZCD+Lxox
-	 HV4DdKZeHkb8EVoZB0yzoWNsnGRN/+mh95M5WDpY3QcAHvNJmAanud9tdGe+ixAqHsY9oaR+/iNL
-	 OyF0cGB0qL/c86TB4YcVCC8mjlxJVa9cy5Pag/F9H3VXPiEZEPfbWifCGYzPgMuHvDidR/FT9QWJ
-	 6m/YEgOJAIaXfWu89yBYiicwYyxrE=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id EE00924C; Sun, 06 Dec 2026 15:59:32 +0800
+X-QQ-mid: xmsmtpt1796543972tymdiie54
+Message-ID: <tencent_36A647948CD791B60C962519DE290C80A609@qq.com>
+X-QQ-XMAILINFO: N/WmRbclY25GV2strXrWIBU/4w4rPENE6YQaOc0s09G6v0zrljVS8nbjvQFXZZ
+	 zR+R5wX83uOgLhJcw1Zd1d8gAB3zp8MzFY8i7xfhNfzT1BOI8uSaU+JcFwdGiQT62r/uLsAkl8Wx
+	 LDqUbAOBBXn/MprE8N8kwsTd2tBMLAYbE7IS1uNmwFVWig3gIxA8sSJTbF/dhpQKlMv0wd/Por+y
+	 ED2P1RqA2E/HhxHaJUTr2xP/9z5ShcuZEGOQMi83iUqPbRq03tY4NJRvPUuuOU7luzYNAVNsnrsA
+	 ecQwrTNR87+MXZZRQ3Fi4tEveOT+zMyFkqa3rwpzdZP1w6ROVTmbd7q8vIeqMaE5gCJuF9wCq8bA
+	 r7qaq062pGcPgRBctK1/xxCfT5VCwxPYrWOdC+PtbU58lYFe0KInXwb+0SD66mXltyJZq6f3HuOg
+	 QvHt1XFA8Hl+Ida3K0fwIOR8oCDIvzHIY5k0GsHVFQj/fJjCIAfzx7g8i6jz6CaoqSiquiQo6NE9
+	 pTQLZzXDgLJ33u9TmqT8IytkotbRP793v6lqkX93STsm3SbuEguE/Rza9bjMKm0jsIn2leicT7FA
+	 IaPh/b3jwGC7oVJbWeohm9RdtPZ9vjoXJpqG5XL3FRr+vf3ehyTlGwhg6V2ofDd3vsyxPZZJk4hN
+	 lG6L38/mtSuvo6HDoxkCeTRjPJYtp1iOdqN1NQoQ6x86yN4E/QcVMdCSZAr7/tubnEQY87J6SvHj
+	 vetqOZj0mi6p2g7cOjaNWcQt9MJqDiOvt+Y+qDVuvXAFdQh3bdSaQGekvTEnnyQovkN7iJ9qihID
+	 eGYhegawVjaHpJgo5UppGtCPpLaqlq0qFi/aeSRYYH3aIo9ZaWWIIyJ+5qHHkNLDvK/TGv5vebwZ
+	 uHaQ2haRXoOwtTwUTRLv6JqiS8lFK2+9W3eDQcKWxT+tbEHvewmoVZL9vg/xcEk05WXGl6g87/Z0
+	 fGNowhrb9P22DvCyPgZU696FRq33z3SDfcujwPF3+qoAaU59BVVSG1KbCJ8G2f3aI1O0CPiJe3A0
+	 cp2NP/9YcxhpyjzGT52wAe6tSFfohe7xDcX7elCBHC6cyFRu1QXdL4nx03cA792iMyMEGLSkUW9l
+	 2kGwBLLT0yKUHgFW0=
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
 From: memoriaru@foxmail.com
 To: heikki.krogerus@linux.intel.com
 Cc: linux-usb@vger.kernel.org,
@@ -68,7 +69,7 @@ Cc: linux-usb@vger.kernel.org,
 	gregkh@linuxfoundation.org,
 	stable@vger.kernel.org
 Subject: [PATCH usb v5 0/2] tcpm: make responder Soft Reset channel-aware and fix SOP' MessageID handling
-Date: Sun,  6 Dec 2026 15:59:17 +0800
+Date: Sun,  6 Dec 2026 15:59:31 +0800
 X-OQ-MSGID: <1764988800.0.cover.tcpm-v5@foxmail.com>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 In-Reply-To: <aw2IyJVORX2mavpJ@black.igk.intel.com>
