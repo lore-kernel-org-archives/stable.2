@@ -1,110 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796555466;
-	b=uJ6AEB+YVtsz79CZn6PV4tY7LNCOZzex/mmQy5ecHyOTLoFKqocwz8CsRp4IuEz+LzSd
-	 juazY1gmWjiRGuIeRB1obVxktnVe1zEKh0H7A5RJMqwqMVeEZdKEqqEhXoDSnDttYLNs1
-	 jNn1DOCffFVDrA3xsam0KtVT0pQ0kN+hlKkyA4NP7ex5k+BzIJQJWh+Ny84BoQd3ZsXGT
-	 dYZj0oRoNHHU5OqXeoW/RDpe3wgX8FwLjFpW2dEszDXccx9vZsXqI/XDV2CEJpd+F+OVy
-	 WtmFZ++8S00wuEzX5ejTvyaeFVYBUDZdxb/VgenfxHIjO1LMwK5vEPSeyIYBTgTFX7w==
+	t=1796555927;
+	b=16N04LZCO4IV3vbzkuGBtt8I5YObvnUni9MG/BiNYzX6ycINDSdetTGoPpLS9ZQjdtjq
+	 0dOegxsTzVQPnLNSxy1u7uZOl7rjUD3vuADn/5lMN2GoPv6N/svkapAvyyeJIgqo4ZVul
+	 51Cmx3dBhJ6BhvWVIYqaOQ51qOyMb92/bxytFxxU7XqxbIbV5nNToKjEsIGGeQa/zfKg/
+	 rC0mUWZK6myRTII8Od8j4ecG2wLFjgulvztcRXun/0a9nyhacUMglEXah/3JZR8u/dx9L
+	 sx4O2hPUcf/t0RA8UN2cqTLEDcGvaeoWXyB8EQ8EJSofr5/F5f9qT8iRwhudsyUOByg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796555466;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=wINipkHlYSkvHOk5QjUtAlFHt6XnK2mdQyKQzAVGHDA=;
-	b=aDaKAKsA7qtbVNNd6g4rvVEvTRcVNhgETndZW4pGJFFPgkXBZSPcoNsfaHK/USb62vtN
-	 WDaHoPNJy72wPQhYH9YPg+xwp1JQ/HxEU9PHZNVQkCuB3OK9hVvxRrJ++tL9uhSKdBUjU
-	 tIKFSL+qkx/klenIgZS6s8RL0yuktXEDoFtmuEUlQq8Vjq1tw0rVzERk0R6NFin4aGO8J
-	 NTY+YjJKoAAv+qxGy4NzX6zF6pBF8kqtndN+OvAds7fYur+0Px2numGI54KdDxltDBk7C
-	 fvjOCn70aBO5PF9goiCL9g3N9j82WRBOG8L9t7+smIlxTKhTGg5x69OUu39DN80gOvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796555927;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=yV5H1GGC/nu1kX2NWd9S27kh6u7i4N4QXS7zGb2Jvhw=;
+	b=N8AEzhW+LDfe4pWubIrL8lQaordRXnLI9+bLx/LjHlqLC23sQ/dxVsml19tnVMd3oeoS
+	 P9Lf4+8xGEud4F+/FxiwzbRc4NwuzXS3OkQcdWu8D+A1d5L1omi+ALX9Gljw/PlNFrYNJ
+	 CNbLqcoTKbJGwyaMQiwIE7VikLYVeSbILIsVzXJyvznS4VgipUzb55OcA2Zp3UgHvH1Nr
+	 T864k5PWhm8GyM/tse0KG07DR05VVQTEQVin+gzJopXPooEKzhCzT9d/HbkQ5/N9yD4FF
+	 3HcovLZsdnF6rKQMoviA52Lo8ebk5yXejcYIDr/PD6jEtxjLV3NSjzp/96W5f0VGAxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=y5MBL4yQ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=l0JFiE9A;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1yuAafPp;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="aL3BHd/H";
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mawJgStN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15644606A31F;
-	Sun,  6 Dec 2026 11:11:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15644606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C41606A31F;
+	Sun,  6 Dec 2026 11:18:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=y5MBL4yQ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=l0JFiE9A;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1yuAafPp;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aL3BHd/H
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 721CA20D7E;
-	Sun,  6 Dec 2026 11:11:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796555464; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wINipkHlYSkvHOk5QjUtAlFHt6XnK2mdQyKQzAVGHDA=;
-	b=y5MBL4yQkr0cE2hXc9DW1S6uXQc2FcMXjlmFj9UR6zb6kyUBGuqWrpJvM/ew2Y4xamF3dY
-	Dr1lUhPSVBTyn8U1PzySKhzKz9JLDexroiz+PIUQ+ub9dzMRwf+AfM35JGFwovynk+RkkK
-	OpBiS8TsAcrdP3cCjuMgxhkX4lscIPc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796555464;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wINipkHlYSkvHOk5QjUtAlFHt6XnK2mdQyKQzAVGHDA=;
-	b=l0JFiE9AA0dfW+91RK1TatP5CxI3cdXey9Hs/gq+1EHoCVdxLITXZPpOaD4dSr2jTow/kG
-	KsaMxcQtwmMAfQBg==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796555463; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wINipkHlYSkvHOk5QjUtAlFHt6XnK2mdQyKQzAVGHDA=;
-	b=1yuAafPpjPLFpi60Ixi65tQ/11OwUbsLrLH3qxCksrtne28HdaBqTih3rszHTyuQWAGPpe
-	IRf5ampA1/aq2pNu65fXnCnKR8GajH6Qc0i/vl2fIUW86bmkCaZczzklfQ/laKsQ4w7quv
-	Q08kgBZOvNDDPh3bfKepRHz7Fua1Ooc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796555463;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wINipkHlYSkvHOk5QjUtAlFHt6XnK2mdQyKQzAVGHDA=;
-	b=aL3BHd/HkK2QhP9SiCPzu6Q1qFlMmN8MYIrOYImQWWIECPsDnNItvAk9h8e+4OywA4TOPV
-	qZFMkwyAaBfd/4Aw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 179FA1352B;
-	Sun,  6 Dec 2026 11:11:03 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id cmFIOcZCFWvoAQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sun, 06 Dec 2026 11:11:03 +0000
-Date: Sun, 06 Dec 2026 12:11:02 +0100
-Message-ID: <877bhmslyx.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Cc: Takashi Iwai <tiwai@suse.de>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ALSA: line6: Fix endless MIDI transmit loop on closed substream
-In-Reply-To: <20261204161327.16858-1-25031212351@stu.xidian.edu.cn>
-References: <20261204161327.16858-1-25031212351@stu.xidian.edu.cn>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mawJgStN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CD221F0092B;
+	Sun,  6 Dec 2026 11:18:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796555926;
+	bh=yV5H1GGC/nu1kX2NWd9S27kh6u7i4N4QXS7zGb2Jvhw=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=mawJgStNdkPbLGzbI+1m/fMAx1GTMD6M/BxWk/55WNEZYVHbHgnfM4iqwFXyPBnaJ
+	 wG10eUlQhQ3Z6WRRmqv14vxTIvKT9ZDiT0oKwjhlYI8kbieM+wLweUMrReRZuaRhq1
+	 J98COJggdAhGI67KRdoaJ0c6CxoGZpCyDdwN9emAZQgSHWOzJYiTwpryI5GCS2zLHV
+	 cRGmcaf1jughYpeX/9u0dxy+ewkq0Wt3Lno+rJCFHmfzdtKoFnXxlPX1NBzxbAjIos
+	 pAF1aLYvB8M0ZBxbooXRQE8exn+qk4HPfuG7JcJ2VLnMxmuq6HjdFdJbCrzznJQe1G
+	 5NyVNna4xM1/w==
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -113,73 +48,71 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[8];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] crypto: tegra - Fix empty message check on cmac
+ final()
+From: Thierry Reding <thierry.reding@kernel.org>
+To: Bruno Meneguele <bmeneg@redhat.com>
+Cc: linux-crypto@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, herbert@gondor.apana.org.au, 
+ akhilrajeev@nvidia.com, thierry.reding@kernel.org, jonathanh@nvidia.com, 
+ thuth@redhat.com, stable@vger.kernel.org
+In-Reply-To: <20261204022632.462133-1-bmeneg@redhat.com>
+References: <20261204022632.462133-1-bmeneg@redhat.com>
+Date: Sun, 06 Dec 2026 12:18:35 +0100
+Message-Id: <179655591562.255673.13069165356010184266.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1390; i=treding@nvidia.com;
+ h=from:subject:message-id; bh=xxbaFiLKshT0O68S5CRHkRwIbRBTfEkBd0dpsfTOM1o=;
+ b=owEBbQKS/ZANAwAKAd0jrNd/PrOhAcsmYgBrFUSQFSNRnPbgvaP4Q+W8FP5wGhG1wvNqQTn5g
+ LopbbHe9EOJAjMEAAEKAB0WIQSI6sMIAUnM98CNyJ/dI6zXfz6zoQUCaxVEkAAKCRDdI6zXfz6z
+ odWyEAC3uGHK7jywpw44JB5tyYv5Q6/va4B/14Rer5hKhGF4HmU5QebiWYosvA8TNcx/jrOOS4D
+ JmpnHtWPE1eyBcufoW8LU4VgNEeEO+xQjkBPXkpnTkQ9r8jHE1gzr0fPPs5/xmX4gStRH0mlxWc
+ eh36u2FD4zDQaN8yWMBRNyXGZ7p6W/lvFMoXvh5aocuM8PexWmMc2AQX6qXYpzlYZzpmAZ7CEid
+ BSGPZCpXxVfHHsBxzPMSGPIcOMscBnnrP+hfww1V/e7TM0Fk2WzbEF/naLxGGJXJeyd9rEm+na/
+ g1h3Nk0K2z2AgZUCTVrfVywAT2/d3GD3K2DG/GCCSC9OPfoLCvS65Ko3ccLA34+PxQmeEsNXuLK
+ J6xtNJUW4VgocBu7ed9wsyG5ww4aU2toMKCHkG1+IG2YK74jQxk/VUOcUf+KXvkySdsBfIRcdmd
+ fCGskCMyabSwEaoFt77BK6xaS7uTBtpByHmB8fySZP6dLBYb+7iDcYIMbeZ5clR9ODTWcqjnQ5f
+ onesUtHlzr9r4IfiOeqxpws2TtIz8Xjm7wvnBjuA/zpc/bP1kcGRGGy1CK6HvlnFqbSc8+tCP3q
+ ZVWXdtckewe/rXuxr0qBNTnscz5hBFgxI4WukHPRZIt0pgEGLo0aQkaTw3Me1XavgG4hEUzki0W
+ AOS8QavzSVZW+oA==
+X-Developer-Key: i=treding@nvidia.com; a=openpgp;
+ fpr=88EAC3080149CCF7C08DC89FDD23ACD77F3EB3A1
 
-On Fri, 04 Dec 2026 17:13:27 +0100,
-YuanZhe Liu wrote:
+> The fallback tfm is being called on tegra_cmac_do_final() with the assumption
+> that the message with nbytes == 0 is empty, however tegra_cmac_do_update()
+> always keeps the last block of the message, full or partial, in the residue
+> buffer for tegra_cmac_do_final(), while req->nbytes is always set to 0 by
+> crypto_ahash_final(), meaning we have a request with nbytes == 0 but
+> residue.size > 0.
 > 
-> line6_midi_transmit() moves data from the rawmidi output buffer into the
-> driver's MIDI buffer in a loop:
+> Checked on a NVIDIA Orin IGX system during its self-test:
 > 
-> 	for (;;) {
-> 		...
-> 		done = snd_rawmidi_transmit_peek(substream, chunk, req);
-> 		if (done == 0)
-> 			break;
-> 		line6_midibuf_write(mb, chunk, done);
-> 		snd_rawmidi_transmit_ack(substream, done);
-> 	}
+>   alg: ahash: tegra-se-cmac test failed (wrong result) on test vector 1,
+>        cfg="init+update+final aligned buffer"
+>   alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=-22)
 > 
-> snd_rawmidi_transmit_peek() returns -EBADFD when the substream has been
-> closed or its runtime released, but the loop exits only on a zero return.
-> line6_midibuf_write() turns the negative length into a no-op and
-> snd_rawmidi_transmit_ack() fails without advancing the buffer pointers,
-> so the loop spins forever.
+> And no self-tests failures after the patch applied. From /proc/crypto:
 > 
-> That state is reachable when userspace closes the rawmidi output while a
-> MIDI URB is still in flight.  snd_rawmidi_drain_output() skips the
-> driver's drain callback when the wait is interrupted by a signal, and
-> line6_midi_output_close() does not stop pending URBs.  When such an URB
-> completes, midi_sent() calls line6_midi_transmit() for the already closed
-> substream, and the CPU stays in the URB completion softirq without ever
-> reporting a quiescent state.
+>   driver       : tegra-se-cmac
+>   module       : tegra_se
+>   ...
+>   selftest     : passed
 > 
-> Break out of the loop on any non-positive return, treating a negative
-> error as "no data left", as was already done for the receive path in
-> commit d683469b3c93 ("ALSA: line6: Fix endless MIDI read loop").
+> This commit changes the check to use the residue size instead of req->nbytes and
+> also free the residue buffer on the fallback path, which was being skipped,
+> leaking it on every CMAC of an empty message.
 > 
-> Fixes: 463a20fd3481 ("ALSA: rawmidi: Check stream state at exported functions")
+> Fixes: 0880bb3b00c8 ("crypto: tegra - Add Tegra Security Engine driver")
 > Cc: stable@vger.kernel.org
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+> Suggested-by: Thomas Huth <thuth@redhat.com>
+> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
 
-Applied to for-next branch.  Thanks.
+Seems fine:
 
+Acked-by: Thierry Reding <treding@nvidia.com>
 
-Takashi
+-- 
+Thierry Reding <treding@nvidia.com>
