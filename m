@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796541435;
-	b=YL7+NVzXMojxrJ30Erq8USCobJlvsZg8y2P5FOtsFpWR93o0RHB8XV3c+yCJsTt/C6rS
-	 hd0qNWxHGRXUHv1wdjZ/qnA2xj36xVJBFMk6lz8lAVLL4HGyEgGIL9caJ8GTvF1LQCg6H
-	 xS2yPGfrHucFsi/hi67TBDNBSUYAIEWGyxN82eXIaZxT3IsClj6bhGDk9hdfLmdjFJGmj
-	 LmMtYBhUo9SkbNZOZ51SRuCMWmebYtFyI4Mmc1u3JnPgCzqmWhY5GwfpdTJjfrUplJiiu
-	 +2/a9VGrOgDjrznqZmKH836IErCQbAeQeo/yYcptAEC7oJgENWVkhB+bQf5fz4RACMQ==
+	b=IBf6WRsAe+WNT662NN+wU1FDDWho4tDRtoedxWIE4Nc+oTsWRH+2Wk9PisuO7VrBHhwV
+	 w/hVoFKXu14bh/kTTo7jg8Ej5LnZtvuhwIOY91XKM7n6xFrbnVAPBIz2YRxncmkzRM5Bb
+	 qhasKPbUr+/yT+qH/SDdC7A212SnnqPhtO73T6XzaysuE71GQAhaF2mLFxxDqyaaWdqQ5
+	 vzeCrpCw9uowxZ9giclqgWmAGD3rGs0d5dVO0W5fDzrozx6Gog306knTEKRoNFg5oRLz9
+	 VQHQk5jOAtN7js3yV5ZY5HCF8C5utNiaopOemT7cZMbVDFX2bIuM74M8Ml0oxemYKvg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796541435;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LBNlOnyj+ds1VsvmsrZTwxGoq8+x6ANtoupaXEJgf/w=;
-	b=JXHkajWiBqex3NFekJqUVCZggxG10MF4+w7iJEBrsktZ+eowWYFe9CSsBnsezMC4ojdJ
-	 nQsZZ3ZpOlf7T0mkVqstnLbH+M8A/xVrhbO5aQaGVPx2POpvlLDhj4zwJpZgWrKYhpBaR
-	 RMkIOauAgLlPREYyzUe7dJrtH1NoRqeAwMV8UFGyLS6Wp3/V+HFeDHAXn+SU2Xl308OJ8
-	 JsjKChVtUu4u/LI8yBobZp5du2xC5xGqyd51w1ImzpfO35zvEBHyAJe4a4mYbrZjbZKP3
-	 Y8p0qeBRRF20PoN/BPcRzg3bjCAY7c4xb3CcjQkuotSdB86OjXXqV+NnNasrDQ7RpBw==
+	bh=5nuARzoPpPv8TSNGfPMIfw4sFIMfsDdN0qi4PJ+yULk=;
+	b=gKGbqMRi9aI8zttEi3woTOy4fLALDujJUcaxFV2g8LoOvOIQHl6TKzAiWIc6hs2bqN2x
+	 x0j2FsPoF2e8H1qfqpedLHFpVqtUDLoup2FOvSAEQpaATolplWFpP4WPS1iJSygojwLb3
+	 zB8zSusAv09jmCHqrSotZ9C4Qf91lz/dvNsekv2Imvq3vCYLgq8RJHsJqUjRdFyCy5rKB
+	 VtJkTPc8VFReRPO/V5insMVP41cmvjT9NY4jiAfpYFzWNAknhZxqKh/EF8Tdyfi0lYEVu
+	 5xv832Iv51pria/dAi5G6zaFxpDqKb+j5QhNiEQcoGvjOKmKYGekawdc2CZmR1ZJhLQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJcnxO8O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CiKM/7Hl";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71656606A338;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C48606A6A2;
 	Sun,  6 Dec 2026 07:17:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJcnxO8O
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiKM/7Hl
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796541435;
-	b=BlR2vaXk0x+Scz4eqrx+z2bZtnCrRhdeUAsU8LpYAHM1DXTwWVb88j/67CcQlxBcB+B0
-	 X8fdWxMtqn74nUcFI0cElE9TZF93DYChWMDX7Oon0oHNChKUrAnYhsJvv+ZjqKcwagkdI
-	 lOPbt1SuJTR9nj0SXAK6QmNqcvGONNtZhDxFWO2ece4QWn6Z8QTheboxbFfQBK2jRU+FU
-	 o/Djib88L1n+Xfo+OuWHHhT+lXz7XcIy1yK3ae5T7uwMCZoQYzHTeWQMySFyl7z0FPxwf
-	 SIx8F+YH+bt7Z8NXMr8aIvgv4bmO8QgOrXJTjOYY07O/xt/Tp84CskM6F0tWKHwnhow==
+	b=cC3IEE6YiiefsIl97Prz8Zi/G1KeOOhwmkdfgiN+UL56YivcCF7yleQL+pd76HWne8VD
+	 KqdLwm9Eav7WatTyW8ztMfX2umtfkJoJDpOft8kfAgRDpBC0L9C3pxa0Cjpi8T7E4Xr32
+	 11x7jzpa5HlzWMAhJpMBtbjoM+qEw2zWeQRvdrsHtnG0CZTMFm83BraU+Wv3OeiNuYtfX
+	 h/Ohxh7Ut8REF+C8QKcdZVGgzx4kvNHe3gJvMN3iJ2A7Ho2CyNyyARYk5/+/tjdCzNKjP
+	 gxcEXguMOw3WQO453unAcbq5+Z4pmRoTUl8gfFenv1WFFmNUJ/qIcs6jTMPIFahq+dA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796541435;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LBNlOnyj+ds1VsvmsrZTwxGoq8+x6ANtoupaXEJgf/w=;
-	b=UBWD+Ehk/fhAdiSL8OTN1EZQ1dw14wpD1Q8DtlfamrdyJY4tgdy7oPi3GNxzxNAgqM6d
-	 M00nTdDNbQilSdfq+oCu6dJC1vBTU82U0XKMRI61Q1JbujMEVj0o4UuWHljteonGfY6KH
-	 KBfZ6tySYzJ79vhVm/n3slF/oGYhmy46LLxOHy+leEGPfD+cWlafEgzwYCTmEsx2xYNrT
-	 xGsZ1GtPLDQE3kFb0nQvSCN1PVZGqo9tzZYlY7D636f/5I1jDRrosy9Gfb+BzdDDfON/w
-	 uNU4FqHDMNS9rQCVStXBalOlrYVFrP2VG4XeJ/SnXgWRTpOVM2NYRaMjRHaKWSzEWgw==
+	bh=5nuARzoPpPv8TSNGfPMIfw4sFIMfsDdN0qi4PJ+yULk=;
+	b=a/mNWHMl5Eav87JhvzDJdJcSJLz+TkENpatyCZk0aaEhjkuh8dD3MwCA9P21LCfvyV7m
+	 qzXLvnc5TfXRLsnGfhp4pB+ZuSGIlxoLN74w3K9VKZTW3W8Z3zDujoOXl3qq/TuRXjzEN
+	 WZcv8wnh0Ng+DuYbOY06txW/27FbUVa263P7Lt/EuVOOtQF9lQH0PxRgd3fgWamgYRK+6
+	 FQk6emJeRXEjQRnulv8+B/M1xgBy6p8IaVHYID6XLpZ3e6QzUwXZP6MpFHyMqPe3uPPer
+	 6DWE1ELAmgkwD6Ui3Jijrq4B3kqOZVchyap2Jp3up9dCDFdsaQL9KYyqphR0/PZKTIg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 633481F00A11;
+	by smtp.kernel.org (Postfix) with ESMTPS id 675C31F00A1A;
 	Sun,  6 Dec 2026 07:17:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796541435;
-	bh=LBNlOnyj+ds1VsvmsrZTwxGoq8+x6ANtoupaXEJgf/w=;
+	bh=5nuARzoPpPv8TSNGfPMIfw4sFIMfsDdN0qi4PJ+yULk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mJcnxO8ONGudhSNHggWgU7n1ltoc3dYp9trSn2PWWyw7kIFjkdiEB9kqMCIzDNznd
-	 fMuTFIBRtoi3qLCrgLl8eWaimT9hiy7DX2Gvg0IXGmlmU/DsBB3LJLlfug6lyzab7Q
-	 hJh2YzvL6kJkF3YRwX4rKlyb5tlvvAUSHuB8437I4mAxFNRdVJFDL9vTTzUeqM7KiN
-	 boqMTgxzFRkcXeUwJA5gonRH2+Dd3JiRsyXuAVwLe+wdme4vrI8aPBfTvnQJjeh4XY
-	 JE0fDmx3HZfzEisVaa2EOSmjNAh+PAUAuHckhUtxhdWihvtmfQ38Dt8hmCbVFXuTt2
-	 ejdcxsdh6FTlA==
+	b=CiKM/7HlvDBOxenbqjFHx472/2KXM6dj27AhoK4coEz3qKNVyGgg8mriXYcpReXGw
+	 py/JY9XZbEtpUp09huWAyLa1u6rI936YyRbhEJCNzMjc6GlbT5Uu6qHrBhKd12NfUF
+	 vP7vF6LF+jUn9376s8uLrz/JhKUYrG9tnLTkLcbTu3Y4uqjk8UxYHfxk/plGYAkXJ2
+	 XPIS0VUVXHdeoB/leFchne5dmaXrbBOxlzZUkHyCXRuESOqokdJhAq3zgVjavnhElX
+	 aWmIm8h2eKeMV1cD3TK2S8J7Mebw+mWQaT+4LGT2YiZUodzXBV6B4iaNsYI3mf+AKf
+	 LvLwgUxF0jnCg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 644AE50685;
+	by lkml.kernel.org (Postfix) with ESMTP id 8FFEC50689;
 	Sun,  6 Dec 2026 07:17:13 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 07:17:16 +0000
-Subject: [PATCH v4 5/7] accel/rocket: Reset the core at unbind
+Date: Sun, 06 Dec 2026 07:17:17 +0000
+Subject: [PATCH v4 6/7] accel/rocket: Free the jobs left at scheduler
+ teardown
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-rocket-fixes-v4-5-75a6279bce98@gmail.com>
+Message-Id: <20261206-rocket-fixes-v4-6-75a6279bce98@gmail.com>
 References: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com>
 In-Reply-To: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com>
 To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
@@ -99,11 +100,11 @@ Cc: Heiko Stuebner <heiko@sntech.de>,
  linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
  stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796541431; l=3110;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796541432; l=1482;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=gGPGAXvcHdZGCVDGnFTs/b73ZyqcJhBpqURt4NX1v5E=;
- b=IQa2MzmAqcL4SAzLwaUH0PRWOrzcQFVOURl4uohIfqufuOXIptclYBEa0D7hgYRXjkF1FZEEa
- +maU+dcuMUYAv/AxDB6QwLWaXJpSuefOlsBKGVs7Bjpkkhh2xb3ozlN
+ bh=5kZ4MpAmtvWlprM5EFd3rAXkRjAIDGSJpjNTScCiMeg=;
+ b=ctgSfhCS0oDT+m+gmaSCz4Z0/ZiPRRaee4VMsVJ7H5SAgSTKgn0EJlkgookCv76G42icu7iqT
+ K1hxhBWowcBAXZ3WbwGJT7rVkFlLkwOWV/nBH6kF3ITNxvhRrjzuTrh
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -114,92 +115,46 @@ Content-Transfer-Encoding: 7bit
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-drm_sched_fini() leaves the job on the NPU running. If it completes
-before devres frees the interrupt, rocket_job_handle_irq() detaches
-a NULL IOMMU group. If it hangs, its fence never signals and a file
-close waiting for it blocks forever.
+drm_sched_fini() frees the jobs still on the pending list only if the
+driver has a .cancel_job callback. Rocket has none, so a job pending
+when a core is unbound leaks with its BO and VM references.
 
-Reset the core before stopping the scheduler, as on a timeout, and
-do not start jobs after that. Timeouts from then on leave the core to
-that reset, so none restarts the scheduler during drm_sched_fini().
+Add .cancel_job: signal the job's hardware fence with -ECANCELED.
 
 Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
 Cc: stable@vger.kernel.org
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/accel/rocket/rocket_core.h |  2 ++
- drivers/accel/rocket/rocket_job.c  | 17 +++++++++++++++++
- 2 files changed, 19 insertions(+)
+ drivers/accel/rocket/rocket_job.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
-index 0b7e82ae7ef2..6bbdba221e9e 100644
---- a/drivers/accel/rocket/rocket_core.h
-+++ b/drivers/accel/rocket/rocket_core.h
-@@ -64,6 +64,8 @@ struct rocket_core {
- 		atomic_t pending;
- 	} reset;
- 
-+	bool removing;
-+
- 	struct drm_gpu_scheduler sched;
- 	u64 fence_context;
- 	u64 emit_seqno;
 diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index d83306eaeb86..b44101800f85 100644
+index b44101800f85..53f0751d7a1e 100644
 --- a/drivers/accel/rocket/rocket_job.c
 +++ b/drivers/accel/rocket/rocket_job.c
-@@ -330,6 +330,9 @@ static struct dma_fence *rocket_job_run(struct drm_sched_job *sched_job)
- 	if (unlikely(job->base.s_fence->finished.error))
- 		return NULL;
- 
-+	if (READ_ONCE(core->removing))
-+		return ERR_PTR(-ENODEV);
-+
- 	/*
- 	 * Nothing to execute: can happen if the job has finished while
- 	 * we were resetting the NPU.
-@@ -453,6 +456,10 @@ static enum drm_gpu_sched_stat rocket_job_timedout(struct drm_sched_job *sched_j
- 	struct rocket_device *rdev = job->rdev;
- 	struct rocket_core *core = sched_to_core(rdev, sched_job->sched);
- 
-+	/* The reset work queued by rocket_job_fini() resets the core */
-+	if (READ_ONCE(core->removing))
-+		return DRM_GPU_SCHED_STAT_NO_HANG;
-+
- 	dev_err(core->dev, "NPU job timed out");
- 
- 	atomic_set(&core->reset.pending, 1);
-@@ -466,6 +473,7 @@ static void rocket_reset_work(struct work_struct *work)
- 	struct rocket_core *core;
- 
- 	core = container_of(work, struct rocket_core, reset.work);
-+	atomic_set(&core->reset.pending, 1);
+@@ -477,10 +477,21 @@ static void rocket_reset_work(struct work_struct *work)
  	rocket_reset(core, NULL);
  }
  
-@@ -514,6 +522,7 @@ int rocket_job_init(struct rocket_core *core)
- 	int ret;
- 
- 	INIT_WORK(&core->reset.work, rocket_reset_work);
-+	core->removing = false;
- 	spin_lock_init(&core->fence_lock);
- 	mutex_init(&core->job_lock);
- 
-@@ -553,6 +562,14 @@ int rocket_job_init(struct rocket_core *core)
- 
- void rocket_job_fini(struct rocket_core *core)
- {
-+	/*
-+	 * drm_sched_fini() leaves the job on the NPU. Reset the core on the
-+	 * timeout queue, after any running timeout; that cancels pending jobs.
-+	 */
-+	WRITE_ONCE(core->removing, true);
-+	queue_work(core->reset.wq, &core->reset.work);
-+	flush_work(&core->reset.work);
++static void rocket_job_cancel(struct drm_sched_job *sched_job)
++{
++	struct rocket_job *job = to_rocket_job(sched_job);
 +
- 	drm_sched_fini(&core->sched);
++	if (job->done_fence && !dma_fence_is_signaled(job->done_fence)) {
++		dma_fence_set_error(job->done_fence, -ECANCELED);
++		dma_fence_signal(job->done_fence);
++	}
++}
++
+ static const struct drm_sched_backend_ops rocket_sched_ops = {
+ 	.run_job = rocket_job_run,
+ 	.timedout_job = rocket_job_timedout,
+-	.free_job = rocket_job_free
++	.free_job = rocket_job_free,
++	.cancel_job = rocket_job_cancel,
+ };
  
- 	cancel_work_sync(&core->reset.work);
+ static irqreturn_t rocket_job_irq_handler_thread(int irq, void *data)
 
 -- 
 2.55.0
