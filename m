@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592468;
-	b=SkfbH9G+PaoTfCOArzl6lxytZOzouYPQGZ8wtJROvoN66mB0JF+xeyTod1lJwbu7NHiF
-	 uuy5AhSoeNSG+jn9LXLC+Xvdu81gwfF8IsTcxR6PzRKLqMjNkvC/7FV57VtnN/3oftI78
-	 v1lRWxasgsSTldw/daxkk2GraNLQ0ATN7pPtMEv4pPXv3z6WoLDj+zkUbh9/ykcXlSokY
-	 eU1DAeOlFWJUzGtCBbTEYqT/LRc8RBjHH4glSU9+OAPpfLoNi3LixESwNeUK0TwRJVETn
-	 rjIn/pvBhA+iUzhE/N0Wvsa9640jY8KCBMGM74DJPonSA00DrEpgYUHXPURKx7k6g2A==
+	t=1796592527;
+	b=a9YTQ56DCsiodzKg41VJ2+UKMfEHx0RsBUsy1wcgEZZWs1TM5wpueoCfva+9F/JU8ko1
+	 uXXnluelqcUz27Ko9dkguBh/Co7b+WmNPIsO5Jy0vNgj9ZdRNtHuldtFoOwSJPagIpBXp
+	 CRqIyreFG3VxkEMXl3R11KhqO2+xa8VIqCZ/Pv17sKGNoqXbTQ8t4uJCdCS1+R1XRlcgR
+	 bZRaYLTJD4yTPkYbUDEQUmI49jAnqYBVOIgvmYVxDzBDroAvNxsrVvRgjOfk0DqgUX5iy
+	 7dZxIkms5lGn+1FqEnXR9giHP/zPEkY5Lr9EWs0T6UwzUNr9vd3LV2BZHv0oJPSL9gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592468;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3X1AEkp2S30QmZzlwD5sqmmYyr6ON+n52XC1gjcQR0g=;
-	b=p9JFj7PjSXFw/geZqU8ui+xMk1y5VuVmqhNjixH5EuU8c5Ptqwl0ENjeQyrHPRWwXXTQ
-	 owCvqcI4Ahw8R78zIw5YKE1k4nT/f/YbQWGfSCFFeLk4Pe1CNCV9F4YRdCELnVmcCxf8K
-	 gSZmN8B4Z+In1ygELqChRTOZfNiw+grpvAtzVKJ2cLmFGrOW6OgEsDumKPnNQM+iVKz1i
-	 hF0Ew5Si8TaKB3lPVg69rNvGMn1kRtJL+2zQDoC+j1KN8pVVU9eUrgagI64mimMk2/lqp
-	 jkAMMmpOW6il8DyvuKCRGWUAWK2t6GR0qxKJUMCGjyrw/DxdFH1y3CWVYy3JTtpM8cA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592527;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ixQ6QxbZJY7TTXpdwqeh5x8Hc0aaxK5p9JfRBB5NFDE=;
+	b=Y3gHVCtbQ/jHYLWE1/LzFp+hbd9+/PObiXouxFZGn1xPoeyaXiULCwAe5zUIU4aZs6iI
+	 hQB7ZzhgoPNZYyxX+79fTPRodp16uM+BuIjpUmGOr4H0G8evxEEauLy5Ch702akwJkWA0
+	 wMgY8C2iUvUX9M/CMeDjw4MpHLfPxTMzXAwGw7TBW+is3FAjRQyrJLLApHhxmpXVXqiW9
+	 I+n9MZySzIMQH/gIs4005yfTs4UMMH5iFzSDY0CBbjW2XAZITPlgSO++8xoYw+hVehNyo
+	 gOClDJWyJDAG47hYcnvFS044LfBaG2c0O2Ybo6paUC7y1DU6bk3Kvg2937m8sW4dnJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YztzWAHg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=lScNSHd2;
+	arc=none smtp.remote-ip=109.224.244.30
+Received: from mail-24430.protonmail.ch (mail-24430.protonmail.ch [109.224.244.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CCB606A31F;
-	Sun,  6 Dec 2026 21:27:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B122A606A326;
+	Sun,  6 Dec 2026 21:28:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B122A606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YztzWAHg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CE501F00A07;
-	Sun,  6 Dec 2026 21:27:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796592467;
-	bh=3X1AEkp2S30QmZzlwD5sqmmYyr6ON+n52XC1gjcQR0g=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YztzWAHgDck70hrHrPH8R93Eh0Jt2iaOqOSH6PugAWdz4HVtWl9MHVcFNRTpD83dF
-	 EsCb7B944x3VEVjb/q00z1nqI5uGgUdM9DQxbaTYRo/+e5LAZwHfjCWgnaIPfacuGS
-	 jAUxjV7E2La10Lz6zxw6uX0ug7NY2ryLG4yRqwWPCDldX50Wc5j0Fn2lqJI2qDO1s9
-	 0N8mHDzM5T5c/bnEzF+0Zn23XOqJyK6zeAVDNa7VkwM8VcaftcKrC6pM59bg4FR6x4
-	 omdgnBcLv2XoYFkxYtnLfwelX6HYRl2Ydm7YV/sPtXlADyaXYmRpmY5vmfZe4+Ymjp
-	 VfbTqSk+ghidw==
-Date: Sun, 6 Dec 2026 21:27:42 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Vineet Thakran <vineet789thakran@gmail.com>
-Cc: linux-iio@vger.kernel.org, Kevin Tsai <ktsai@capellamicro.com>, David
- Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- stable@vger.kernel.org
-Subject: Re: [PATCH 1/3] iio: light: cm3232: unregister the device before
- powering it down
-Message-ID: <20261206212742.5a688294@jic23-hlaptop>
-In-Reply-To: <20261203165254.135545-2-vineet789thakran@gmail.com>
-References: <20261203165254.135545-1-vineet789thakran@gmail.com>
-	<20261203165254.135545-2-vineet789thakran@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=lScNSHd2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796592523; x=1796851723;
+	bh=ixQ6QxbZJY7TTXpdwqeh5x8Hc0aaxK5p9JfRBB5NFDE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=lScNSHd2aAsFVgzVdgdynXaM+VOcTukknqTc5aAnnvCJESbga0AC665or2CvUmR/v
+	 JqFiv7JSeatRVD5babHfeo7PfK7VighifjG5YXW+3Y3S4Uq3JDEEzSLCEYh2hRhOxp
+	 5E/QWEVnY45FhJWUK6cUBTtqB6kT1ta0LiO/0dew4IjRPM7FlCH7FBa+lkz6AGzpUb
+	 qlo1sEGHNiSh+wQxxKvwrh1sM0mGhRKMQ43Bv1nhgDKanxU/ykVNOPKCSeJO/aCxoU
+	 gXjcQ+ofYTgub6xTj3Tf5QkW92wBVnE5o0PcNGV5B63yf8AhpNeJMJD4ds+5+Ft20Y
+	 muVXxtIKywVRw==
+Date: Sun, 06 Dec 2026 21:28:36 +0000
+To: liubaolin <liubaolin12138@163.com>
+From: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v5 13/13] ntfs: allocate delalloc clusters at writeback only for dirty folios
+Message-ID: <179659250917.314560.10343915917186372645.b4-reply@b4>
+In-Reply-To: <ff489dfe-9fae-4b52-aa8f-646ab5c27698@163.com>
+References: <20261204-b4-ntfs-delalloc-fixes-v5-0-1cd0267df2cd@proton.me> <20261204-b4-ntfs-delalloc-fixes-v5-13-1cd0267df2cd@proton.me> <ff489dfe-9fae-4b52-aa8f-646ab5c27698@163.com>
+Feedback-ID: 236360163:user:proton
+X-Pm-Message-ID: f8daaa59d24faaeb1331397b20f542a33c9d7d0a
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,59 +64,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Thu,  3 Dec 2026 16:52:52 +0000
-Vineet Thakran <vineet789thakran@gmail.com> wrote:
+Hi Baolin,
 
-> cm3232_remove() shuts the sensor down before calling
-> iio_device_unregister(), so the sysfs attributes stay live for a
-> window after shutdown. A read of in_illuminance_input in that window
-> reads the ALS register of a sensor that is shut down, and a write to
-> in_illuminance_integration_time rewrites the command register from the
-> cached regs_cmd, which does not have CM3232_CMD_ALS_DISABLE set, and so
-> turns the sensor back on after remove has shut it down.
-> 
-> Unregister the IIO device first. Once iio_device_unregister() returns,
-> the sysfs attributes are removed and no IIO callback can run, so the
-> sensor stays shut down.
-> 
-> Fixes: b84894c7f088 ("iio: Added Capella cm3232 ambient light sensor driver.")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+On Sat, Dec 05, 2026 at 09:42:06PM +0800, liubaolin wrote:
+> Could you help check whether this can actually happen?
 
-I prefer that we just use devm for this.  You will just need one driver
-local callback passed to devm_add_action_or_reset()
-and to move to devm_iio_device_register()
+Yes, it can, at every cluster size larger than the block size, which is
+the sector size.  For clusters up to a page, ntfs_writeback_cluster_end()
+does not zero at all.  For larger clusters it checks the dirty tags of
+whole folios, so a folio with one dirty block counts as dirty.  With
+clusters smaller than a folio, ntfs_writeback_run_end() stops the
+mapping at the dirty blocks, but ntfs_attr_map_cluster() still allocates
+the whole cluster.
 
-This also resolves what looks to be a second bug related to this one
-where we leave the power on if iio_device_register()
-returns an error and probe fails.
+I tested it with a debug patch that pauses ->iomap_end() after a short
+copy, while another process runs sync_file_range() and fadvise(DONTNEED)
+on the range.  The copy stops 512 bytes into the last page of the first
+cluster, or 512 bytes into the cluster with 2 KiB clusters.  On v5, once
+the write returns, fsync and drop_caches show the rest of that cluster
+with its old contents: 1536 bytes at 2 KiB clusters, 3584 bytes at 4, 16
+and 64 KiB.  512-byte clusters pass.
 
-Jonathan
+There is a second window.  iomap marks a folio dirty before
+->put_folio() moves uncopied_start past the copied bytes.  If writeback
+of the previous folio runs in between, it sees this folio dirty and maps
+its cluster too.  When the copy into this folio is short, that cluster
+is not zeroed.  The debug patch also pauses ->put_folio() to hit this.
+The test is in [1] and the debug patch in [2].
 
+> If it can, maybe the zeroing could be decided for clusters up to a
+> page as well, from the dirty blocks of the cluster instead of whole
+> folios.
+> The zeroing you added to ntfs_attr_map_cluster() in patch 12 seems
+> like a good place for that.
 
+Agreed on the zeroing in ntfs_attr_map_cluster().  I would decide it from
+the uncopied range that patch 13 already records, though.  iomap does not
+show a filesystem the dirty blocks of other folios, and the range also
+closes the second window.  ->put_folio() already moves uncopied_start
+past the copied bytes, and ->iomap_end() clears the range only after
+patch 10's zeroing.  ntfs_writeback_run_end() would check the range at
+every cluster size, not only below the folio size:
 
-> ---
->  drivers/iio/light/cm3232.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iio/light/cm3232.c b/drivers/iio/light/cm3232.c
-> index 5f25452633f2..7e81b1c8ce9c 100644
-> --- a/drivers/iio/light/cm3232.c
-> +++ b/drivers/iio/light/cm3232.c
-> @@ -358,10 +358,10 @@ static void cm3232_remove(struct i2c_client *client)
->  {
->  	struct iio_dev *indio_dev = i2c_get_clientdata(client);
->  
-> +	iio_device_unregister(indio_dev);
-> +
->  	i2c_smbus_write_byte_data(client, CM3232_REG_ADDR_CMD,
->  		CM3232_CMD_ALS_DISABLE);
-> -
-> -	iio_device_unregister(indio_dev);
->  }
->  
->  static const struct i2c_device_id cm3232_id[] = {
+- a mapping that starts before the cluster holding uncopied_start stops
+  at that cluster;
+- if uncopied_start is inside that cluster, past its start, a mapping
+  that starts in that cluster covers only that cluster.  It sets
+  NTFS_IOMAP_FLAGS_ZERO_NEW when the cluster is larger than a block and
+  starts below initialized_size.
+
+Without the first rule, the second window still fails at 4 KiB clusters.
+
+After a copy of whole folios, uncopied_start is on a folio boundary.  So
+with clusters up to a page, writeback zeroes a cluster only while the
+copy is inside it.  That happens after a short copy, or before the first
+copy of a write that starts inside a cluster.  With the change, the test
+passes at all five cluster sizes in both windows.  I'll fold it into
+patch 13 for v6.
+
+Thanks for finding this.
+
+Ernest
+
+[1] https://github.com/xerrni/linux-ntfs/blob/master/tests/short_copy_wb_dr=
+op.c
+[2] https://github.com/xerrni/linux-ntfs/blob/master/patches/debug-short-co=
+py-delay.diff
 
