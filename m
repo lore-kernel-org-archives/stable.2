@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796580850;
-	b=MjrswcXnHJk0G/fRisf1F6cEFSQmCeP3xTCmWFwxyLj72yOkh7buLAAMaYChBgGnmWI3
-	 C0TOSPrKm729L0SUEI/Z8g6MisWpdvPJNXC0gxXJYgP9T6P3gbZ8dn/SNRyfpYR+VtelM
-	 Hhm/lJzjlYBGidVBHWCz0emvglS5IusOQHYrygkFQLxQsKGaS5x491UEhYrpbyUorF7Xf
-	 Cjd3mB8CpVW7j7swrmN/ssj7O3MpE0Y7KVvmMWC6muinhe/mM5kxJrGENxVPkg/1TmyiH
-	 gpR+jfusdtKLfb+tqJ6ixAvh2MqBLLo9CC1rRvpqciSWeAD7kujmyRfO4MVLTAn1WLQ==
+	b=zpd7hwNR82jU1tSe6BBcI2BHu2rAEGKegE/jmJ4axY+54cHoYS+ZvMmOSZpueufnsza2
+	 mBelLzeNL1QYx7hEVRggMcuwCa6lF+EfRjoXcPiuiH5P3tr3pgLy3zXBVmy14+SUczCTR
+	 bQsINdOa/Oe8AO5c9HIJFpv3dUOC50eJHkL4+Gso+Cf2WMsKwnA2eZRoHWxpgPA20n0ME
+	 n3D+Q5HTF/nW9uyyWbmxmd9mJUoRbIwbVgOBVmrFCa+l8Tmtorshmy0PrsnIUgBBEr7kD
+	 2sR7EB2c8jQjSC6mO+/8ZblbsvBVl2ZGNnf6w+FRxYVcQNq8CkwipaG3K7aeAzZQlbQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796580850;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gw+ILwARPE1Ui1QEhK9FQ+01qwAnRImbcTd+1DjC0mQ=;
-	b=FSPuM4z/6qUz4f/7yQHjgIFYDJKhCcTGKGTlqpQezJ8pfB5bTOiCgjmkHLDFKCbvJKWG
-	 xgqHYHJMnCclXEy/C7YYBeLF8OD/zlFgoC1VdJSegDVjx8EUEmdLIqurb6cBy+UwPa/Re
-	 VKDZ9QlCyJFP24d4HRdnStMkPTxl06oRRTrBtH9Bn4SfzbwvYcM8Y5CeQLS0F3BX+5YmT
-	 UoBF/Z+MCHJY8TQoKf7wbQfq0pMgM/M/iluWVfM57tBfVBD977Yo68T5gaWGBmzgpyVSG
-	 HJMplnGduErxKUAak7PBvNom4Vnbc4YkMSwoTZ8klmQq1ETkp04pTZYU0/v+lke+/9g==
+	bh=hhQA5vklcp0rgYmToACcjGyR8UOJmnZW7NRO+/p4y5M=;
+	b=rVedVguG2EAFKIB7eKJfVPbqJg/OXq0cFnBotY7B/6ZFkY6offgMWzn+Skwa34ntGUNC
+	 SZUkc/Q34CtQoLXs7X7u3icKqD3uJT1LiftIvNGMdakgB+O20I3cjvJ2IdUw9IzEnyLB1
+	 9Hvo+i18RwAOiJ49oHGst6h0cf+SzxlJcnIlyblJQLoUad7Le7hkSyWhomMulrRqAZh7f
+	 2lKyZS5a7fOddrB7gvZAkK2IiJ+tJkTsO+gU67gF182jqzdX/YrZTwAJ1l+f0IizYLTAx
+	 klX6BusuEP6J0J3p9heOsB8j8UI/Wu3UxLtjjaWx8L/wxkObxY+ebRN/FfDixmbGnZA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=flhKJFCR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FJYR/VFt";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F488606A337;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E2FD606A338;
 	Sun,  6 Dec 2026 18:14:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=flhKJFCR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJYR/VFt
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796580850;
-	b=j9ytpRr9HoPVVCaPRi1d2m3aAPCt77+bSCt8K6VQie3oWNrYuwtQ4SqFEAl9Qk9roYQ9
-	 I+/SEZiuXSGl8XolzApwRLPmzlPpBM1P49ZXsCFBNYVn8yxn6FQVI4rHgZWZt8fyceoBu
-	 GieCvuzWsTbjJwGH3ZsnNCBvU6kRE3HmAk6ijTvOGCSVzoD2SXg8ESolrBOC5NQ+6HUME
-	 4RmzQbbL86wgCb7Tc4hoMlDDAGLYTD+L+kPUpAu5s3oMOux4WyLuw9BzGowRRhAY3bmuE
-	 Oz5psOWKreTyZje47akXACpGrUtckgSAsgnkfgxQyXB1HycbQeNY0v8v/iMcwIDUfnQ==
+	b=q9Xz0hqRm6uIPqPrxwZarXU03mqILF8Eo2N0rZxZ0NE/21zHU00ENg0KaSsCOAuYjcjd
+	 wjvpEEEAuFSUh/Ma5EewJYdnf5Y06JQBnjGg/LRumfmkkCJOfLjc63bE242KpShiTOZNh
+	 fv7GfblxPTC92foVeNRR0g1vbZgpCMNed+LjzDFx0Z1PKdiB7QDwBeobI2rJCxiwk0hRx
+	 BQwBkxea2UB45+Cx0RUU1aflB6nBGadsg994kb7pLGjm7J1j6CEXwLW8lvDLLXBQYoVvn
+	 8tpD+Iceeq43WRIT0ioUCnjPsppc8KdAVnN1tjJqP6Ijz+GpEaD6XD3yqM+s+aiHdwQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796580850;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gw+ILwARPE1Ui1QEhK9FQ+01qwAnRImbcTd+1DjC0mQ=;
-	b=Bplv87jMOQ61NuJUvMmGAO4t6sV9S7bnYU8IFz/1SY1ybHaNIT2bmnS+SkqrH4IvtiT2
-	 NZ+esrgFmXneW1CLvzVMIhGv8ZG0gHBzaRRwzX8and1TUkQVGkfwVGuwZ4G9hF8j8kq/g
-	 FjRMv+c6Q1LLtCDqks95jyLFgnMurFPuNI6JMh8R9UmIOL0spRDIdyXlpD6f3I1Y642Fi
-	 Oz7iitQA4z3rT/CMex1pbahuuQs/TEL+muc4qY/dpg/xPSZ4qJ/9vNV0aJQ4y6E4pZnX2
-	 quljZUiY0mifFrGzThVjmBA3yrFjE3TP7ky7Sx3YjHMZS75WNHUR32WcqPLw16mqKmg==
+	bh=hhQA5vklcp0rgYmToACcjGyR8UOJmnZW7NRO+/p4y5M=;
+	b=eoSDbxzm2I9rxtThduM5IkGzMUXnsP/BPIWf5E87F8nT0fFixE2c/Az8tuBZ50wu1bST
+	 Vt798XgfIHVM+CUEp/Pb2DFINTERBgvVt5DRcnWukUijEJUUCbpT3YbDSLV2VWd1wvcbQ
+	 /5Q3QwVTCVni1ufUNXVAWRzuarRYa3WoG1/jg2mRoFF8aTe5w/FUElC1ZrC01V7WOPz/q
+	 SvLLd3ZSmxm9PLDI2bUEQbsOJYhIuF8Mn8yjMsGk3LDlxeZyKJqXm4T1HSGqyxdQd18Hu
+	 UJTcHqh+SrSNN2ddS5bT1JX7JtE2Z8Lg+S14wmyqAFdDhh2uI2Wb2bMJ7PnlBb9CPvQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 928D81F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 637101F00A10;
 	Sun,  6 Dec 2026 18:14:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796580850;
-	bh=gw+ILwARPE1Ui1QEhK9FQ+01qwAnRImbcTd+1DjC0mQ=;
+	s=k20260515; t=1796580849;
+	bh=hhQA5vklcp0rgYmToACcjGyR8UOJmnZW7NRO+/p4y5M=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=flhKJFCRc1RzsKxQXuioJV25p2GEbAKN4bJZCNElvN5RsCaxHNWuhdgqyycVwX0c7
-	 PkbRGgcMVpq9X0Ky/8Z1rXuBbuWFFTOngjzGl0sonCy9OcFt2btncIL5j9n3dqhX9Y
-	 9C0HG05/rmv+4DlBNadcy90CC6CE7WRZTtyB+dBUA11KopwqAcYnEwaftG9OwrDrhb
-	 oAmrQGjAf8QU72wABuxyu0Ui5NCa+zbwms0wWRRngO/v25QVwwDzB7FWjPLyfg2EBZ
-	 GrE3xemrdovrOwa0vNVCrvRxFxG9v2mluWdzKyNIcX3eimrh5s95BrVOQRO8u9LtZw
-	 eihW1b+d+BDYQ==
+	b=FJYR/VFtJ7jWgxGu5dEJ1/3ILouU3LIDooiOEbH0xALfJzyHf9SYLlpng16QOZPjf
+	 jBem9nEZaLCzzbUMYvrKmh/eTEK/x7nSygsNkJgWqwBN0kZJoC3494gLMpsdxc1hQT
+	 1gilOWbuxM1TULmx+z5YpT0dLC+sr8GsLgKgkFoN8Vi0mk13mBz4Yc6CSXj4HGisYw
+	 /L1Vc+Mvu3ydcv5l8AzbcGZPyGk8Ld/cJ5jaupIQwA4usGguUX0fjV7sXCDuC8MbzN
+	 MRo3xigfUBP/MLh5SJacapVimDZBTuzEkPRIQGGGwOOWcj68uXMSFkZpJ1Zk3Fgw8l
+	 y3Xl0+EsPWgTA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1DE1A50849;
-	Sun,  6 Dec 2026 18:14:09 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E721750845;
+	Sun,  6 Dec 2026 18:14:08 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Sun, 06 Dec 2026 19:14:09 +0100
-Subject: [PATCH v3 3/3] btrfs: do not split COW direct writes at old extent
- boundaries
+Date: Sun, 06 Dec 2026 19:14:08 +0100
+Subject: [PATCH v3 2/3] btrfs: do not enforce qgroup limits on truncate
+ transactions
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-btrfs-cow-dio-extent-split-v3-3-cb9e447989c9@proton.me>
+Message-Id: <20261206-btrfs-cow-dio-extent-split-v3-2-cb9e447989c9@proton.me>
 References: <20261206-btrfs-cow-dio-extent-split-v3-0-cb9e447989c9@proton.me>
 In-Reply-To: <20261206-btrfs-cow-dio-extent-split-v3-0-cb9e447989c9@proton.me>
 To: linux-btrfs@vger.kernel.org
@@ -92,13 +92,13 @@ Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
  Qu Wenruo <wqu@suse.com>, Filipe Manana <fdmanana@suse.com>, 
  stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6580;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3168;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=KTAcZNzfSCMlQNci1svQtT2mvq/yNVbxBWdMZ/6/sDE=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzRpe8bsgJPRc2WMpsX7LQ/VPdJU1Iwn/lCyzIHT+fT/
- Mv82D50lLIwiHExyIopsnT8vxHiE/Lt07I4rT6YOaxMIEMYuDgFYCJxqowMt5e688lsKzkpsOny
- 5/1x0zXUhY992OTxJ+HO7+upclpi/xgZrlRKM/V/0p1+KfhsR+fxE47tu++xbIwQE7CbkuY6W86
- NGQA=
+ bh=FkuwKfdtCSW1a3eOXhfKPJ+3ISwHyXlVW974t4ruCic=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzRpe//BFfZvLG29bzifOkmC+uWhDk3Yzj4d3nNvh/d9
+ WXDp21aHaUsDGJcDLJiiiwd/2+E+IR8+7QsTqsPZg4rE8gQBi5OAZgI0zmG/9EbWBwN4i/73Agt
+ Y/V36w14uDONy3FxiFu43XbTC9lf+xn+iv/yvTGb3dGS906ejhvvLvOgpe/Va39cubl6M9/VO3u
+ 4mAE=
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -109,171 +109,75 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-btrfs_dio_iomap_begin() caps every mapping at the end of the extent map
-that contains its start. Reads and NOCOW writes need this, but COW
-writes allocate a new extent for the whole mapped length. A sequential
-direct IO rewrite of a fragmented file therefore allocates one small
-extent per old extent, and pays for an extent reservation, an ordered
-extent and a bio each time.
+btrfs_setsize() calls truncate_setsize() before btrfs_truncate().
+btrfs_truncate() then writes back and waits for the ordered extents at
+and past the new EOF, whose completion calls
+btrfs_inode_safe_disk_i_size_write(inode, 0) and lowers disk_i_size to
+the new i_size. If btrfs_start_transaction() then fails with -EDQUOT
+near a qgroup limit, no extent items are dropped, yet btrfs_setsize()
+resets i_size to the lowered disk_i_size. The inode is left with extent
+items past EOF and no BTRFS_INODE_PREALLOC flag.
 
-Commit f85781fb505e ("btrfs: switch to iomap for direct IO") introduced
-this limit. Checksummed files avoided it from 6.15 to 7.2 through
-commit 968f19c5b1b7 ("btrfs: always fallback to buffered write if the
-inode requires checksum"), and hit it again in 7.3 through
-commit e9b7b9d9e78e ("btrfs: use IOMAP_DIO_BOUNCE flag instead of
-falling back to buffered IO").
+btrfs_set_extent_delalloc() and btrfs_dirty_folio() assume such an
+inode has no extents past EOF and mark writes past EOF with
+EXTENT_DELALLOC_NEW without searching the tree. Since commit
+2766ff61762c ("btrfs: update the number of bytes used by an inode
+atomically"), buffered COW completion adds EXTENT_DELALLOC_NEW bytes to
+nbytes without subtracting the extents it drops, so "btrfs check"
+reports "nbytes wrong" (seen in 11 of 360 btrfs/232 runs).
 
-Allow COW writes to extend their mapping across the following extent
-maps, stopping at preallocated, compressed or inline extents and at
-fs_info->max_extent_size. After a short allocation, cap the later
-mappings of the same write at that length, so fragmented free space
-does not cause repeated extent map lookups and failed allocations. Keep
-the single-extent limit for reads, NOCOW writes, and writes without a
-data space reservation (NOWAIT or no space left).
+Like unlink, truncate frees space and should not fail on qgroup limits.
+Start the truncate transactions with
+btrfs_start_transaction_fallback_global_rsv(), which skips qgroup
+enforcement and falls back to the global reserve. Rarer failures (an
+ordered extent I/O error or an exhausted global reserve) can still
+leave extent items past EOF.
 
-Rewriting a 256 MiB file fragmented into 65536 extents with 1 MiB
-direct writes allocates 256 data extents instead of 65536 (257 file
-extent items afterwards instead of 65851).
-
-Fixes: f85781fb505e ("btrfs: switch to iomap for direct IO")
-Cc: stable@vger.kernel.org # 7.3+
+Fixes: 2766ff61762c ("btrfs: update the number of bytes used by an inode atomically")
+Cc: stable@vger.kernel.org # 5.11+
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- fs/btrfs/direct-io.c | 83 ++++++++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 81 insertions(+), 2 deletions(-)
+ fs/btrfs/inode.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
-index ca0311e352a..b09a442eba7 100644
---- a/fs/btrfs/direct-io.c
-+++ b/fs/btrfs/direct-io.c
-@@ -22,6 +22,12 @@ struct btrfs_dio_data {
- 	bool data_space_reserved;
- 	bool nocow_done;
- 	bool updated_isize;
-+	/*
-+	 * Length of the last COW allocation of this write that came back
-+	 * shorter than its mapping, 0 if none did. It survives the reset of
-+	 * the other fields for each mapping, see btrfs_dio_cow_write_len().
-+	 */
-+	u64 cow_len_limit;
- };
- 
- struct btrfs_dio_private {
-@@ -339,9 +345,11 @@ static int btrfs_get_blocks_direct_write(struct extent_map **map,
- 		}
- 		*map = em;
- 		len = min(len, em->len - (start - em->start));
--		if (len < prev_len)
-+		if (len < prev_len) {
- 			btrfs_delalloc_release_metadata(BTRFS_I(inode),
- 							prev_len - len, true);
-+			dio_data->cow_len_limit = len;
-+		}
- 	}
- 
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index 906b1cf3860..42a6d3ce06b 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -7877,8 +7877,14 @@ static int btrfs_truncate(struct btrfs_inode *inode, bool skip_writeback)
  	/*
-@@ -371,6 +379,61 @@ static int btrfs_get_blocks_direct_write(struct extent_map **map,
- 	return ret;
- }
+ 	 * 1 for the truncate slack space
+ 	 * 1 for updating the inode.
++	 *
++	 * Like unlink, a truncate frees space, so do not enforce qgroup limits
++	 * and use the global reserve if needed. Failing here would leave the
++	 * file extent items past the new size in place, while btrfs_setsize()
++	 * resets i_size to a disk_i_size that the ordered extents we waited
++	 * for may have lowered to the new size.
+ 	 */
+-	trans = btrfs_start_transaction(root, 2);
++	trans = btrfs_start_transaction_fallback_global_rsv(root, 2);
+ 	if (IS_ERR(trans)) {
+ 		ret = PTR_ERR(trans);
+ 		goto out;
+@@ -7928,7 +7934,7 @@ static int btrfs_truncate(struct btrfs_inode *inode, bool skip_writeback)
+ 		btrfs_end_transaction(trans);
+ 		btrfs_btree_balance_dirty(fs_info);
  
-+/*
-+ * Return how much of the range [@start, @start + @len) a COW direct write can
-+ * map in one go, given the extent map @em that contains @start.
-+ *
-+ * A COW write allocates a new extent for the whole mapping, so it does not
-+ * have to end where the extent map at @start ends. Ending there makes the new
-+ * extents copy the boundaries of the old ones: a sequential rewrite of a file
-+ * that was fragmented by small random writes allocates one small extent per
-+ * old extent and stays as fragmented as it was.
-+ *
-+ * The mapping still ends before a preallocated extent, which the write must
-+ * fill instead of allocating new space, and before a compressed or inline
-+ * extent, for which btrfs_dio_iomap_begin() falls back to buffered IO.
-+ *
-+ * It also ends after fs_info->max_extent_size, the largest extent a buffered
-+ * write allocates, and after dio_data->cow_len_limit once an allocation of
-+ * this write came back shorter than its mapping. Free space is fragmented
-+ * then, and a longer mapping would only cost extent map lookups and failed
-+ * allocation attempts. Neither limit ends the mapping before the end of @em.
-+ */
-+static u64 btrfs_dio_cow_write_len(struct btrfs_inode *inode,
-+				   const struct btrfs_dio_data *dio_data,
-+				   const struct extent_map *em, u64 start,
-+				   u64 len)
-+{
-+	u64 limit = inode->root->fs_info->max_extent_size;
-+	u64 cur = btrfs_extent_map_end(em);
-+	u64 end;
-+
-+	if (dio_data->cow_len_limit)
-+		limit = min(limit, dio_data->cow_len_limit);
-+	end = min(start + len, max(cur, start + limit));
-+
-+	while (cur < end) {
-+		struct extent_map *next;
-+		bool stop;
-+
-+		next = btrfs_get_extent(inode, NULL, cur, end - cur);
-+		/* The next mapping will look up the extent map again. */
-+		if (IS_ERR(next))
-+			break;
-+		stop = (next->flags & EXTENT_FLAG_PREALLOC) ||
-+		       btrfs_extent_map_is_compressed(next) ||
-+		       next->disk_bytenr == EXTENT_MAP_INLINE;
-+		if (!stop)
-+			cur = btrfs_extent_map_end(next);
-+		btrfs_free_extent_map(next);
-+		if (stop)
-+			break;
-+		cond_resched();
-+	}
-+
-+	return min(cur, end) - start;
-+}
-+
- static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
- 		loff_t length, unsigned int flags, struct iomap *iomap,
- 		struct iomap *srcmap)
-@@ -386,6 +449,7 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
- 	u64 len = length;
- 	const u64 data_alloc_len = length;
- 	u32 unlock_bits = EXTENT_LOCKED;
-+	u64 cow_len_limit;
- 
- 	/*
- 	 * We could potentially fault if we have a buffer > PAGE_SIZE, and if
-@@ -443,7 +507,9 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
- 		}
- 	}
- 
-+	cow_len_limit = dio_data->cow_len_limit;
- 	memset(dio_data, 0, sizeof(*dio_data));
-+	dio_data->cow_len_limit = cow_len_limit;
- 
- 	/*
- 	 * We always try to allocate data space and must do it before locking
-@@ -512,7 +578,20 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
- 		goto unlock_err;
- 	}
- 
--	len = min(len, em->len - (start - em->start));
-+	/*
-+	 * Reads and NOCOW writes (into a preallocated extent or an extent of a
-+	 * NODATACOW inode) use the existing extent and must stay within it. A
-+	 * COW write gets a new extent and can go past it. It needs the data
-+	 * space reserved above: without it (a NOWAIT write, or no space left)
-+	 * only a NOCOW write can succeed, see btrfs_get_blocks_direct_write().
-+	 */
-+	if (dio_data->data_space_reserved &&
-+	    !(em->flags & EXTENT_FLAG_PREALLOC) &&
-+	    !(BTRFS_I(inode)->flags & BTRFS_INODE_NODATACOW))
-+		len = btrfs_dio_cow_write_len(BTRFS_I(inode), dio_data, em,
-+					      start, len);
-+	else
-+		len = min(len, em->len - (start - em->start));
- 
- 	/*
- 	 * If we have a NOWAIT request and the range contains multiple extents
+-		trans = btrfs_start_transaction(root, 2);
++		trans = btrfs_start_transaction_fallback_global_rsv(root, 2);
+ 		if (IS_ERR(trans)) {
+ 			ret = PTR_ERR(trans);
+ 			trans = NULL;
+@@ -7963,7 +7969,7 @@ static int btrfs_truncate(struct btrfs_inode *inode, bool skip_writeback)
+ 					   inode->vfs_inode.i_size, (u64)-1);
+ 		if (ret)
+ 			goto out;
+-		trans = btrfs_start_transaction(root, 1);
++		trans = btrfs_start_transaction_fallback_global_rsv(root, 1);
+ 		if (IS_ERR(trans)) {
+ 			ret = PTR_ERR(trans);
+ 			goto out;
 
 -- 
 2.56.1
