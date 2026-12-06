@@ -1,90 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796551164;
-	b=K9fUldM44fBnReVx4DvdlYgODxi3abnNDF23EydRQZmMvzcJkFGcdaowlbY1M8z6/a3c
-	 nOEtsYQiWcybHnD2T5+IbrjcZAV8XexgMGQIgWbxqEK/v2e/wAGGfB7ZqDFdW07GgElC0
-	 gY+vpAotvKUN7up8GN+xDIxuQ0TFv4fSsoCR3Vhz6Co8SEhnqAaarRBwxkz7JpIteYRCe
-	 SGfeu0PW9NGYLpAu1ed35m0UsS0YdJZIFu0oXN9EY6AJiAS2YOrs7mUPtlh6Un9eV197p
-	 henT5kWi4kvJwEH88KGmTv0x+FNnVV4ekY/MhtMYO1rWDeKBYyS2s3g33LTu3C1QuIA==
+	t=1796552490;
+	b=TRxjrs2nsRuo/Zq/YHU28+AI0uL8eAO9cEdpWdVgK3GnOV7yiBfCNUMf19r8VZrXG/7P
+	 Y8l0BqSJHZEx1BiNKH7ohk3uv88PcDDl6bS7hcNdrkBYmz3ywkZnVp5JtFNTD5Fzwx18E
+	 1xB2VHzGMm5BwOuNUQel9kTwpt9gl9JA9mMQwozK1dyN+NAgniabgiQ61c/T/lO/gSAi/
+	 XYg0p7OYd6Cj8BmvJPI095q1xiKBDmgHXCz/g3uaoiR766dm9hR+hqygEViv7XK9P+RAH
+	 D4rSolDUIlIfUFjxNZitUjqLCxWuU3JfI1uFLx7OeaXCczFhwlQpobHO1C5yBWt91Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796551164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796552490;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=fXYHOmI7mHkPbv3QgfJkdwBepOfw1UVkqfT/TnHaEiY=;
-	b=0TXeKwQQ3B18D8h8EkqYPcUYFy1LiwMrsg1Z3BJp94N5EXoRIR3XITLctmByAg8Of+Z6
-	 WxDatuIr2Af+T4riNKh4XYX+laJaLLAX8eHJmTAIcmPsbS/XffJ9WQHRmLSlj1gHdCwqU
-	 8Fd9Czr1jxC5YeKC9+UZjMmvAVm7VIMzYl+mJVR5R2n8SWH7VUW4LvDIn50Yn0xCFPe6v
-	 hrLWB7FzA1I7vbrtpe/0VXMngFnPMcuOeFauj4ui/USZaI38vNSJzXGotM3xKvTyaEywV
-	 ZqttY0C7ZATScxxczU7I8wo9bteADEEhI9JOuSc9a8GpDhY+zg16BeR+Tgzan3Fwx7w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=AfTva0BWATQ9LBe7yJyAZHPohKTsqjsMdNJcs8E5x90=;
+	b=mHPKuvzeOVCmJwjEfWmqzSaWNQuxzpHrhx276vX7RZz9iHzuqAFjQe7WXdd8kr52YrfP
+	 jI6QqFkcTV1IGbfV5ziMtB8QKDZp93i6X5zNhYQ5Mb9hScQV1l2rpbBG5tiekqiitEnGg
+	 6GVqyb44OE4G+uo6Dhovp4zmtf5v0ZK4/+0zozNeYNPRI7Oy+sVU4CWrl8jNsw+NceY5a
+	 gsvL+S6KINhS1kKkFYr/kg1cvBuONPbOaGZWXCd5a2F7RKctY476iTNsxL7yPexbvrhO1
+	 vdCy+L6UOQhLaa/JAsRdEn7tb0zwx8WmTjqWBWpaNhaL+x1MsTJWdj4RkrBG7QdsFjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MFQNZt+w;
-	arc=none smtp.remote-ip=209.85.210.44
-Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VOrp3NJX;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3AFC60A2635
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 09:59:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3AFC60A2635
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2446B606A31F
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 10:21:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2446B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MFQNZt+w
-Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-843b6f8e2c7so3644122a34.1
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 01:59:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VOrp3NJX
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38699cf08dfso3500459eec.1
+        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 02:21:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796551163; x=1797155963; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fXYHOmI7mHkPbv3QgfJkdwBepOfw1UVkqfT/TnHaEiY=;
-        b=MFQNZt+wet4gEDg0rkelUWOr+CvawmRYm50WBMJKAPR2AQzDVX7QSM6bkHm8I34Pi5
-         Hpfe6BhrLgIzMIZEPUs6w9Bs0+IXmHhzNCJpS5BmzBQhEoMeopzNE+AdHkoJTvnoVUec
-         /mTQLFbhq94ZdERfXryzH7TUdXhyaztjrNXSjkQc+AmfJ9Tg1G18SO8QzgLhWuWv1IvY
-         oaSYHb+E3qMLic05RMt9BtCTYbBo6iaap5g9C8YtbUT/7KWRSoySbkIQ2e7O7faG1v8g
-         kDAD9voNLd1dmM+ELdyNUiX1Jk8LkpGH4LIdVm63CmaynBV828ogiccm6MYCknPd4WoH
-         jZuw==
+        d=gmail.com; s=20260707; t=1796552489; x=1797157289; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AfTva0BWATQ9LBe7yJyAZHPohKTsqjsMdNJcs8E5x90=;
+        b=VOrp3NJXU9r8eopFTX0kv3ntHPZYbjOsEP+/vyQWvUxvWYAvFe707QM3ySrtxbFh2m
+         rTBO/3Ov4kqHbuSD/JUWvdOA/ZdTY0LFCXj6HqR5EATbi9IoeU1vm1XTy/NGaDWuhhWR
+         FkTbidIw7zqlHRZjOwEqkT06ez2BJa3NRiHrHx5ynYfrJ3vFkq91Ktq+r+TOhDuIBAxg
+         xV+HMjsDI10o9w6H77fEffv2OFsHZQ9PAO4o7eMCCc6b8Of85eftlJev62nxXvsE9iXP
+         2tg/kf3DgjynaEbcWPa9KCzlYet6DGa6VaFNlS2CGLSUpLTswA/a3Y51JSEpd7pBvp1z
+         TIqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796551163; x=1797155963;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fXYHOmI7mHkPbv3QgfJkdwBepOfw1UVkqfT/TnHaEiY=;
-        b=Z/HICLot9HY4Z5fOhiwhKeQt/GQnp5Pt9Tpo2iMwll7inbFKYYzL7hEzrjO4spo0ET
-         1LB5/MXKf5uyBzsf/J3B0yNCwjcibtJk4CP9Eoi93XgWwIxjAN97sIr/Huy2wA3223kj
-         hrOEjm5u8p21OklsCKEJGSQpBNxTrNAvc6Z8A4+YqMx13fNzvKriBdMB8S8RupRfTEW8
-         z937lbhBdqHc+o3ECHlIcVSvdBRwjRZ4xpPhdqvXzzbPnK7Bp64dceKUG+gh4aSGk+lO
-         SpRANKSItoIhqkqgCiV2+0n9XUjlMJf0JcvggnzvsaOuX4V8MUw6BEgBvSrUwJyp4AwM
-         s0Tw==
-X-Forwarded-Encrypted: i=1; AL+hErEfojMOY8mdJeD0+ActXREm+QoDAMv0LvMALpm4FoFszHz6Fx9NZurdRpO8ZFUulKMkjqCJBf8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+JWMkxIuGqnZzpt0nKXvhN2lB7lHwTTFfoRjPrqEyMu63BVvGd
-	92aIeP3mqaG06XoEPfqAwHEjQejESPci1NynbNOPB+cug0M/6dM/3JgE884OOTll
-X-Gm-Gg: AZFdTZeSC/fXfb+pUcfyGG53l0E0AScrCOVmXsCxo4zaBnueWv7ik6wLz/BcqrlvPH3
-	pAcrudtk17y+yU1gUTBCDytPoy+tykTmTa4z8QXO/4WAYiQhfey+eSkec1H4tJjlM3JUOTbKcma
-	zNqAV98MMc0ktkN53LxydiDu6XtsV39ts26OpXsdDdawA7cNvmNYxjH3FHJrmQVUsBOVDDQBnCh
-	nmkGwfl73Sn6VuqLjrt4nzUsHYX8dPXDTW5Q46J6nawOuakNDoyIxNVo2dzXCBMoU66ubHeDg+5
-	JUN8kaFhwGS9eTMG36o3sfLSlZdc00t5hbheimtin75IKPonq1x74JVGWRDY+0c190LWY/Hyi6Q
-	LIrAJ7Gr506WrHf4gMs15wsNKbhn9fJAZyP6WQVu+Wl4pVuveMiPa0X5pWuAM4HYzxBSZXbTsDn
-	8EdZOVELpaunxtmjJdilFwRh7Dl9+oVckvUXHI5DQWL63NEl4V/hWYohjTnnNoj+OJ1yWrzlWCe
-	ItLyJoDzHTpQ2TVVc88jcrteyLv8RJCQZ7w9bZHGd+ZLWt7oa5ZjnMEGAld9wag1EcGpbT2Oq23
-	JyzKXfgFbWVzbnCYfWgJzRJtY3zKCYsAVyut1m9Qih1BzXr6tQlmoxUabawoDE8fb8x19NGxmtT
-	D9XUUKqLvnoc2AEWXLFy0amcU3XSM58SEVu09CN+uQ0FXZEJBC9iNOFHImxU75vPQ/C8axcJV7n
-	LuiILBupQCShCa+vBai0A+x8cQkqqd3VuQG+hVCkZZQKRNxOI2HRxcSx6QQAbLaror7e4K/9+bH
-	vWY
-X-Received: by 2002:a05:6830:349a:b0:863:afce:26b6 with SMTP id 46e09a7af769-863f891432bmr7025501a34.2.1796551162784;
-        Sun, 06 Dec 2026 01:59:22 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8351063sm7633211a34.23.2026.12.06.01.59.21
+        d=1e100.net; s=20260707; t=1796552489; x=1797157289;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AfTva0BWATQ9LBe7yJyAZHPohKTsqjsMdNJcs8E5x90=;
+        b=L8UQT4ia6JIgSadfq9C89tfo75t6gFyQ9/+WBjq/TWYmy5vUdy9CAcClgdd/+TuPvJ
+         VwGQUExazrvtDwTzB98ohqrA3RHU1pnz3/ZAcJ+5iMRCgw99NWC0sE1iwmXhzoS5OnXB
+         IWo8vxPOX3RLNK9+uiWUl5bJpxyB7oNGp+n4+Aur+KeszVcsHe5fMJ+kgcwqtfnxFL2Y
+         luK4JyrvwLgcvjw9CsMzPwR3pYsdz5MEhGb+xuaXzVmV91yPR5bGzR2wbma+ax98EGNU
+         Yw7OgZb0N4bu2CcEuQUzeO76rNVzhYaPA0QrBbKSAzVaH6YogmU2wXbTLKU2TIVDmpnf
+         9euw==
+X-Forwarded-Encrypted: i=1; AL+hErGSY8nLdUFsNnDqBdNeKP0pI/V1cZO4FbxUQamz0C25YgoFtU8gs/47Wqov4fVg/UQuZiMDNrY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFiWzFNy5yDDbxvIqCFUhuT7fu4cQ/Uu2+b4aoVa1gpIp894sd
+	HeA8pkcrKWeCiZI3Xu1Cu3yV4g/OaYiKG6Ikw+qOCksmbK6rzdT1ojo=
+X-Gm-Gg: AZFdTZdgIk7+NA/+u41KOU3oVGqsYw1CTrVj2xw0zKP7O/Lbcrb0JQkWpZJyao5r8zm
+	380ud7RWuIGkBtvReixTU5octc2W3TAndypjkPqS4gYqguUEu5LiY9PswiJ67OrTgakg8DbrK1K
+	MH/WlnPkHenGdeKcQh8K4x8E55/W7EoXlvyccCp7tJI426p9SC/HNQca02DPb1Q4bTL7Ad1wpfV
+	Ke5CXDmBJTGdW1np2OWKordc8xYD+fD+9DmggA02fxx0z8Jz2AX2v0f+LI2wJF9mUbN8sdZuQMV
+	eBF2Tfrde0ylw2eF0geueaRGePuduaH1bVG/x6MoZxnctzw/gLQ2kpUoGksdu6sftqoVnAFY2nK
+	3o7j9k1BZpGSFB5tBUV351sW6AkYMEvNrBTgHF7UtBdA+5GXYnu+NbV8qW7UZ+BTsAPIWbWV0fz
+	TwrgXflJkzsqUNZ2VlDH3nKxwLf7Okt7uVbmpSu3EIiFjzDQIe0U3aDaO+iBSKhXEO9mo0YSvHS
+	fd0SwIzaJioMOLAhw7Oe+jNF/4N02qsSq8D2Rxrsu5gCvYgUQSlTFpVGUUXLyTZAbswBWXbh+kI
+	vh24xZbUSrqgWukFt9Or03UQ5iZL/z9JlmDxMF45BIBBTafm/g==
+X-Received: by 2002:a05:7301:7d0e:b0:386:b0f2:fb1a with SMTP id 5a478bee46e88-3875211c05fmr6790703eec.18.1796552489264;
+        Sun, 06 Dec 2026 02:21:29 -0800 (PST)
+Received: from DESKTOP-6A237H8.localdomain ([106.219.180.164])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm32452355eec.14.2026.12.06.02.21.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 01:59:22 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sun, 06 Dec 2026 02:58:54 -0700
-Subject: [PATCH v4 9/9] mtdchar: retain ECC errors across MEMREAD chunks
+        Sun, 06 Dec 2026 02:21:28 -0800 (PST)
+From: Harsh Parmar <kaii02ctf@gmail.com>
+To: amd-gfx@lists.freedesktop.org
+Cc: christian.koenig@amd.com,
+	alexander.deucher@amd.com,
+	gregkh@linuxfoundation.org,
+	security@kernel.org,
+	Harsh Parmar <kaii02ctf@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/amdgpu: use disable_delayed_work_sync() for hang_detect_work teardown
+Date: Sun,  6 Dec 2026 15:51:21 +0530
+Message-ID: <20261206102121.403566-1-kaii02ctf@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,78 +98,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-submit-mtdchar-page-chunking-v1-v4-9-5b23c7487d38@gmail.com>
-References: <20261206-submit-mtdchar-page-chunking-v1-v4-0-5b23c7487d38@gmail.com>
-In-Reply-To: <20261206-submit-mtdchar-page-chunking-v1-v4-0-5b23c7487d38@gmail.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- =?utf-8?q?Micha=C5=82_K=C4=99pie=C5=84?= <kernel@kempniu.pl>, 
- Thomas Gleixner <tglx@cruncher.tec.linutronix.de>, 
- Robert Jarzmik <robert.jarzmik@free.fr>, 
- Kyungmin Park <kyungmin.park@samsung.com>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-A clean read at the end of a MEMREAD request can hide an earlier
-uncorrectable error. The ioctl reconstructs the final status from
-per-request counters, which need not describe every ECC error returned
-by the backing device.
+amdgpu_userq_destroy() cancels hang_detect_work before detaching the
+queue's doorbell from the IRQ-visible xarray.  A fence completion IRQ
+firing in this window can find the queue via xa_load() and call
+amdgpu_userq_start_hang_detect_work(), which re-queues the work via
+queue_delayed_work().
 
-Remember the worst ECC status across backend calls, including errors
-reported only through their return value. Keep the actual counters and
-let a later I/O or user-copy failure take precedence.
+The race window spans mutex_lock() (contention-dependent) and
+amdgpu_userq_wait_for_last_fence() (blocks on DMA fence, potentially
+seconds).  After kfree() the re-queued work fires and dereferences freed
+memory.
 
-Fixes: 095bb6e44eb1 ("mtdchar: add MEMREAD ioctl")
+Replace cancel_delayed_work_sync() with disable_delayed_work_sync()
+which atomically prevents any future queueing, closing the window
+without reordering teardown.
+
+Fixes: 38f4fe785b5d ("drm/amdgpu: cancel hang_detect_work before taking userq_mutex")
 Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Harsh Parmar <kaii02ctf@gmail.com>
 ---
- drivers/mtd/mtdchar.c | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/mtd/mtdchar.c b/drivers/mtd/mtdchar.c
-index 5ff2702d3ac1..c453b199e2c6 100644
---- a/drivers/mtd/mtdchar.c
-+++ b/drivers/mtd/mtdchar.c
-@@ -792,7 +792,7 @@ mtdchar_read_ioctl(struct mtd_info *mtd, struct mtd_read_req __user *argp)
- 	uint8_t *datbuf = NULL, *oobbuf = NULL;
- 	size_t datbuf_len, oobbuf_len;
- 	size_t orig_len, orig_ooblen;
--	int ret = 0;
-+	int ret = 0, ecc_ret = 0;
- 	u64 from;
- 
- 	if (copy_from_user(&req, argp, sizeof(req)))
-@@ -864,6 +864,11 @@ mtdchar_read_ioctl(struct mtd_info *mtd, struct mtd_read_req __user *argp)
- 
- 		ret = mtd_read_oob(mtd, from, &ops);
- 
-+		if (mtd_is_eccerr(ret) || stats.uncorrectable_errors)
-+			ecc_ret = -EBADMSG;
-+		else if (!ecc_ret && (mtd_is_bitflip(ret) || stats.corrected_bitflips))
-+			ecc_ret = -EUCLEAN;
-+
- 		req.ecc_stats.uncorrectable_errors +=
- 			stats.uncorrectable_errors;
- 		req.ecc_stats.corrected_bitflips += stats.corrected_bitflips;
-@@ -908,12 +913,8 @@ mtdchar_read_ioctl(struct mtd_info *mtd, struct mtd_read_req __user *argp)
- 	 * adjust the final return code to ensure it accounts for all detected
- 	 * ECC errors.
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+@@ -556,9 +556,10 @@ amdgpu_userq_destroy(struct amdgpu_userq_mgr *uq_mgr, struct amdgpu_usermode_qu
+
+ 	cancel_delayed_work_sync(&uq_mgr->resume_work);
+-	/* Cancel before taking userq_mutex: cancel_delayed_work_sync() waits
+-	 * for any running instance, which itself takes userq_mutex.
++	/* Disable before taking userq_mutex: disable_delayed_work_sync() waits
++	 * for any running instance, which itself takes userq_mutex, and
++	 * atomically prevents the IRQ handler from re-queueing the work.
  	 */
--	if (!ret || mtd_is_bitflip(ret)) {
--		if (req.ecc_stats.uncorrectable_errors > 0)
--			ret = -EBADMSG;
--		else if (req.ecc_stats.corrected_bitflips > 0)
--			ret = -EUCLEAN;
--	}
-+	if (!ret || mtd_is_bitflip(ret))
-+		ret = ecc_ret;
- 
- out:
- 	req.len = orig_len - req.len;
+-	cancel_delayed_work_sync(&queue->hang_detect_work);
++	disable_delayed_work_sync(&queue->hang_detect_work);
 
--- 
-2.53.0
-
+ 	mutex_lock(&uq_mgr->userq_mutex);
+ 	amdgpu_userq_wait_for_last_fence(queue);
+--
+2.47.0
