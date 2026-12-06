@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796541048;
-	b=Tyv+DNYezx6s6cUkrURL3hu4pDYZysdu8uSskjW/H0s38RnAD2YWaaNSP3AZtkWKAbLC
-	 3nnOASPZvRnHxDkcnb6U79O3gMNcfgRu5fU8cS0aBOMdPzIZ0BhC8WZpZGjyCIMZsdbQ5
-	 4JZTteB7cFC4vnq/mpSG6NDEmyk6bfUQpN+WPGGSTuymdYatv5x1PoG5uBhRUJXAN9397
-	 DBVHOPPjg1R9daXP5g87PABqaEQw0Pm8mFfd8G9l+IA2/2YDxmuxWFgppIi8hvWYuzQ31
-	 JMEXpan1C21pO1NUahtvvZ4Sm7Rlzu8snqmhGcMN0jdZtUJjQi/Rfjl6g2jxIOIUF2g==
+	t=1796541049;
+	b=JbOKLpEWX+AiZ8Vshs8XLQVYcs7FqUzQWMLEGqDzOizf2uRy5GVi0p1vE/vuBmhBhzz9
+	 iJR+ptx7C6Z36mU3lWVooTUZ3gVtbM+L49XEOu70PR8xS36XRiA/Lbzcd9u3ScXeK23eS
+	 VEqHU3fw3qLRxBZPM0TJNrlmklJnx4+cEjrItQueM+81uZLAHdjA/HFlzCskCaTjHxwax
+	 jKRIZZQ5XasnOz+Qkh++xdB/mss2bCuiG2xDGcrKtSO62ns8GeKzhRpT4OYNmB/txLQAB
+	 BPXCPHkqjwWXEXY9PLQg2z2Qeh9JT2FQxl97+iQVR4FqRte8BZADPbQkordkOtcrWWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796541048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796541049;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=DzYCK0e6DQ6lofgpYs1k7qFDreSzd/lNbpWNeFSvRMA=;
-	b=yP+C1TISyepWzCjnCv+KWnP4meAG2w9j3ZiyhbQhcNgUzi7Mxu0Tw9IXXYUS3fnBf1HT
-	 QuxDVAujwqbZKHitCbuId0/7JGo59KvxjWJ3iJvIe6MZKJQNp1Kd/DrZFFvCSjjbFRqUL
-	 C6RiEqLqFhSCXJH12wDDtHbHwchryDDZkPyvcEnuYgD/n7N60Q9INZTdlNWzHf7SQnblV
-	 hQ3E1GQ87NNvmnrQmT8CWp0BVmFkkKcHrUhnDahsXgLVhYudjrabCabfD6Zync2eKQSfv
-	 8Q1oDt314VfmO4vQXMmdl+/GvH2WLcJWvuPjLc1qd21J3lcS9vcmEK8idUvIEDe12kg==
+	bh=7eA23uHlKBTo6BrM2OvXcPSYpJl+m6RnxndjA94fCOM=;
+	b=Viy7WbKdCIZoPrK0Hc3IIZCWMFxrfKsYOME7yASTXIjJlvv5cuZ9j2BsdXBkPHohzgq9
+	 aXC184QvXFut4R5M2aYtw6b9hpGEwxzD1ojb+iGtEW0aBt3ZIA4jeZ2XnNMx9w35tQ9Qf
+	 OxfWpKN16k1qE5nB6nGQx3dTrjKEJl7gSeZVzDDwMeeM2zCzsaAahe1zmrkf1T4Zaj/mG
+	 x+oHpBoomTeo81atauQyU0pt43S5G1+j3SsNemYQ7Xc9SrOR32IJmqxGY3cXi3fgVDBwa
+	 z7fOxsNi4AbK1NvnIvFmSV2352sNTimLQlOJcU3AiHpRcCWgWHBVMpd4UwepdDLMjMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BGOPNqS9;
-	arc=none smtp.remote-ip=209.85.161.47
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hJSbjQ45;
+	arc=none smtp.remote-ip=209.85.210.50
+Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EDC1606A680
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 07:10:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EDC1606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 021F8606A33A
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 07:10:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 021F8606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BGOPNqS9
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-71ad1db7e31so2196791eaf.1
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 23:10:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hJSbjQ45
+Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-8479f46ecd8so1055241a34.0
+        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 23:10:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796541046; x=1797145846; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796541048; x=1797145848; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DzYCK0e6DQ6lofgpYs1k7qFDreSzd/lNbpWNeFSvRMA=;
-        b=BGOPNqS9DbHV5/nknX+K2+pkU8mk4mzIk5mEI4OlEJHaEEHgV2xBOMqEQqGFkeYAYC
-         EbIvWyeNQhbOKzpmPsdHl/IqNu7+CIUnXRizYJ1I5sEB740mgkytCqkYGvh88KWJLSGt
-         pCpi3RKlJlrpuR8vBEf8YLUVnv2a5eAdT/Yb8hHNNTrFslwo8BDfxaqk0Zl+qwbHL64T
-         dPdElCR5KofZ4wVMM1alSFj2+8xeLmSIzd1a4S5bfYJefIiumMafhbqWh96J/4hjNVLX
-         OHh/j3FR52eCGydIPncpwoA6zQ8DIrekgPC+RaiB76xTJC8BYVJn9DsjmWcXGeesi2b/
-         wNKA==
+        bh=7eA23uHlKBTo6BrM2OvXcPSYpJl+m6RnxndjA94fCOM=;
+        b=hJSbjQ45XygYgoODnwSvFpVU3L5+A+i2Fr6VWxKkSN/3N0XtCVmNzy+gutzFiFlQ3s
+         QrBjx7UrOH54vrw2iOWMzUfHpAVmG/4zZ4I6JwSrEh2VftWgVOV9nmL6X8piMmaywcmc
+         1dsSXKGa3oqoFRQOgah231xscOLo3Cp6rj9l8ZF1NaXz9X9exg6JU5+nh3yKldBuVFco
+         9tjG6kCy4+8s3sN5+R4VUwF4MA15mcGnfGl0fo4F3yyGLU9SOCIiFNHScA8Lq7h9xZ36
+         CIaWlzjiMtF7MHPX7xJfyeoXvuzYPrMks0U5uKYuhCKi2hOxddY61LHN44dlpflSIUXj
+         Ghog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796541046; x=1797145846;
+        d=1e100.net; s=20260707; t=1796541048; x=1797145848;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DzYCK0e6DQ6lofgpYs1k7qFDreSzd/lNbpWNeFSvRMA=;
-        b=Pd+a2nAyD2AppBGASA0agppX5111BHoYFEfcM1FNWee2SHQZg9Mh/msqTN+Z0LORE0
-         g6pE3ujJNmWl2bZGe2UrrCLUgrRdqxNcTBhUXPWq2CfcDWzPZUOpDaUmjDZTuXY0JnUP
-         p0Qp6wNsTM4BYDIq0Dh7+Q98ejQzpQcny0+V/uGMvqV7c0fNT6BOx3asdeZ13BeguW+1
-         7Z1le2eO5EGstiv9OvH3AjXCHzUbDM0fPRjFnTWt9E8JuQGracdRxIDcD4lSNHPcBMY+
-         DkJ/AD7H4kcziD4000JwyHZfq0AAW2GU4gp1sxLwwl++23HCzIdxyG5VEzg/+Tm31S+C
-         zRYQ==
-X-Forwarded-Encrypted: i=1; AL+hErFq6oXCHmzSDOGWZ+k+5kOzrjNNIvQMl016uXyWQ0RCzIu/QephOeQV/g+LmZokp2v+hY40lnQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/7fUYfBzmmQvHsi3GuqjhL7ncuf4oQpnNTFnthboOfvCClodqj
-	ApAhZG/XS5y+qrs33+i6b01oAV0sGUdxzlfz62dj442GYEJhoPaWIt0T
-X-Gm-Gg: AZFdTZfCVAi2+zxXGrhssbN2MrTPjN8zyeKIwq00fQF2Jn34XEwGFpQfPFjnm8cr8F5
-	6b7j1amiUdYcu+Db2rNrgEbqDSck5t684N/kmP+Hal4WUDJ97fvtwk+P8h66F4VqyIMIrsEvBaZ
-	5C7XHRM9FHg/McVvYAnGcr5UlDn3mfD9xO44U5jlbg/xnFHcHCh2rOBhVvrvQ3tRYoSmThwfU1h
-	fPKhXR2rXumUDCsPJDA9/BzOzf75fILJSpzbD9PT76iyjyjwz8X09+VO4M+7LoYVYGFXAOioFZ5
-	7UdA75DsDJ9uoVqI7r/pRFLJa2T8quFFnALaV5QuS+Ae57iWtcfmREv2+7+EgBmkUaujv3ldnzf
-	SDuFuBbhbEpgqmmJi27VIF3CDricIZcgp7ww5rnUGJ2Zat9potitsKWLQ9t8u9U6qXkSOYLnMPa
-	D8B7p7ZDJHGcf5X9HWb9K8PVk8SgX/u3ArcEaY1kldLo3Ft2WoFqWyIH1//b2kdMrfjOn0BIwSN
-	5PsQCP0VlqGpnknTZuTLXSq0+U96hVkFs+KGErve/TJxwhLWLCFVVQw1MvRRjLQxnHZOZszVPrx
-	La9+a0520ySMOAou97q3RH33a7ouE1VQF0wn39G5mvKoGcMa6TulSx+kYRB1YJgwpQCsfO0/B+Y
-	8M/xigXjAXok93io9nYe9WbXGAKMoD/jPxh8SStGkM4FMuDPK14RH4Up54noLwRsDL28q1grn7w
-	u6UuZwFJYG3fVAUuV21uwPtjQg6T7R09ISCLyAEUFkqlIopyZCSwyOW2+I6AVXiQicca/XKeOpK
-	eE=
-X-Received: by 2002:a05:6820:1809:b0:70b:8cd5:8925 with SMTP id 006d021491bc7-71bdf63f75amr7079618eaf.12.1796541046528;
-        Sat, 05 Dec 2026 23:10:46 -0800 (PST)
+        bh=7eA23uHlKBTo6BrM2OvXcPSYpJl+m6RnxndjA94fCOM=;
+        b=qW2i7hqJN3/5Ew0KhDKCmVF444SUNfP+4S65KCS2lvLtiRsQQoGycs+1geRToXODAq
+         mS9215BlMJvzaZ4MVhPDs2vCpzWW+7tdLfTIZ27CWbqh9g27gB9tekCY/mhhkEjxxrQk
+         j3qElvxZU+Gg4qQw+7Uj+L3CargtkSjNqTZDBCg39DJIPQManONbjNmlVGcgiB/dZOMw
+         FyhiNzg4oZ5q/bgpz1JPZaXsfNWlfgYrhmv5JaWmUJcmtOwIcr/WFwMiPICCc/rbIXY5
+         ILZmkL+MFxFdU2/4Ih+c3GjLMfsoSu30L+nYvbe0sYC9/xIUPFr6UMQK3q3v5CP+F1Cj
+         CRvw==
+X-Forwarded-Encrypted: i=1; AL+hErGokkksCXolqXVUXvRZRBFvxCW/FkjZ2uOQD+EXoCZ9lfcjyVvX+ISQ86bTPGgpVZQX24X4tMM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8rJxPEhaxcawNAC1c3trz7vau9sLFvwojQBO1TgS0sxhiLWDEp
+	tOxzI7WsNDn+Xd2ZTQby3ZTpqwOxdexPc31RDeGGwmMnyDPoM/syLvK3
+X-Gm-Gg: AZFdTZfg6wYX1RkFpVCof5YK3enoM3UmSqzGXdL/RthqMQk/uC4zuuBVnlKKzh4VbUC
+	3PgVoRgQ74vesRYvx8o0bQC9hGfB3x2ruGX1xuVSVojiVThcnADgvxfHqjj7nkU7zkz4wtgTNKU
+	6iOemk7WLFdW0zSsqvLDkU9pV3UVkSu89VvbFajI9tC4zsSMF5Zh/oGaZUSPAEWKRYcXb+OnNtH
+	8GmE4kTJTG6VDmsY8ljT4HYa1Xq6fbPAjtqDZn2d6492fngQ+TRlw8nx6PM8SIJDVFVH16CoL7w
+	1xxG9o0RL+s51Vwfm7aBTOQDf7wG6wlf4ogRZu+C6LHRRW4ynZJ3HeiiwgVTSNhSGYzpJqAYtA7
+	Ljpn457oQgrIDLYXF2qI9+XJJjb9W3tBtC7Vah/MN2A6gb+31D/N0g3sJolJpvj0yEFIUC4Sz3Z
+	uSlZQ+gyDs/CZo3vnHvNQKUcnnqjBByyHGS9aASCJUNm8HJVjx2SRlpZ72+MXfAUfqW+qofJBba
+	p0kigtsPPHcgEpyfj965F6X8VQTZ6mRt+be/hwosuzngPhl4gZOxJTx16SX1uPZF3lwO4uKUctt
+	LbcwHXVQyz1V3FI0f72xW5rXIxtAB06EtlFT7a+lxCNQlO19DZsv7eXwfq7HpxtnFhnC3ddEOVm
+	UB61gh5CDBfC54skppJDPlidjPg4qcBLOTsWgB0aRk0WCowNR7NoHDsqQstPqtMfPLxQmE0HrWR
+	UkaFM4CjbdQ29y4y3vmav/swi24tZXDALoeQ4PXwYeW92ACwTXbLMHUw==
+X-Received: by 2002:a05:6830:411a:b0:862:9993:2d27 with SMTP id 46e09a7af769-863f89f9bfdmr6598634a34.20.1796541047996;
+        Sat, 05 Dec 2026 23:10:47 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313082sm7217226a34.16.2026.12.05.23.10.45
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313082sm7217226a34.16.2026.12.05.23.10.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 23:10:46 -0800 (PST)
+        Sat, 05 Dec 2026 23:10:47 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sun, 06 Dec 2026 00:10:35 -0700
-Subject: [PATCH v2 2/5] mtd: docg3: invalidate staged OOB on page write and
- block erase
+Date: Sun, 06 Dec 2026 00:10:36 -0700
+Subject: [PATCH v2 3/5] mtd: docg3: correct BCH errors in the buffer
+ holding the affected byte
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-submit-docg3-oob-fixes-v1-v2-2-3b0c523d750c@gmail.com>
+Message-Id: <20261206-submit-docg3-oob-fixes-v1-v2-3-3b0c523d750c@gmail.com>
 References: <20261206-submit-docg3-oob-fixes-v1-v2-0-3b0c523d750c@gmail.com>
 In-Reply-To: <20261206-submit-docg3-oob-fixes-v1-v2-0-3b0c523d750c@gmail.com>
 To: Robert Jarzmik <robert.jarzmik@free.fr>, 
@@ -112,175 +111,137 @@ Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org,
  James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
 
-A data-only write can reuse spare bytes from a page's previous program,
-even after its block pair has been erased. The slot also starts out
-looking valid for page zero, and a concurrent spare-only write can
-replace its contents while the page is being programmed.
+A full-page read can report a corrected error in the spare area while
+returning the wrong byte. The BCH codeword covers 512 data bytes and
+eight spare bytes, but all corrections are applied relative to the
+separate data buffer. A spare correction therefore writes past the
+page data instead of fixing the spare byte.
 
-Start with an empty slot. Hold the cascade lock while staging or using
-the spare bytes and their ECC mode. Retire the slot after a successful
-program of the matching page and count only pages actually programmed.
+Apply each correction to the appropriate buffer before copying the
+requested spare bytes. Leave the stored BCH parity outside the data
+correction range.
 
-Invalidate the slot when issuing the erase command for its block pair.
-A timeout or a failure on one plane does not establish that both blocks
-are unchanged. If the reset fails before the command, or the erase never
-reaches that pair, keep the staged bytes.
-
-Fixes: fb50b58e488d ("mtd: docg3: add write functions")
+Fixes: d13d19ece39f ("mtd: docg3: add ECC correction code")
 Cc: stable@vger.kernel.org
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/mtd/devices/docg3.c | 65 ++++++++++++++++++++++++++++-----------------
- 1 file changed, 41 insertions(+), 24 deletions(-)
+ drivers/mtd/devices/docg3.c | 48 ++++++++++++++++++++++++---------------------
+ 1 file changed, 26 insertions(+), 22 deletions(-)
 
 diff --git a/drivers/mtd/devices/docg3.c b/drivers/mtd/devices/docg3.c
-index b72b2eab5a9a..06de6d43fe32 100644
+index 06de6d43fe32..c9fdd84353d7 100644
 --- a/drivers/mtd/devices/docg3.c
 +++ b/drivers/mtd/devices/docg3.c
-@@ -1133,13 +1133,15 @@ static int doc_write_erase_wait_status(struct docg3 *docg3)
+@@ -620,16 +620,14 @@ static void doc_hamming_ecc_init(struct docg3 *docg3, int nb_bytes)
+ /**
+  * doc_ecc_bch_fix_data - Fix if need be read data from flash
   * @docg3: the device
-  * @block0: the first block to erase (leftmost plane)
-  * @block1: the second block to erase (rightmost plane)
-+ * @clear_oob: whether the staged spare bytes belong to this block pair
+- * @buf: the buffer of read data (512 + 7 + 1 bytes)
++ * @buf: the main data of the page
++ * @oob: the physical spare area of the page
+  * @hwecc: the hardware calculated ECC.
+  *         It's in fact recv_ecc ^ calc_ecc, where recv_ecc was read from OOB
+  *         area data, and calc_ecc the ECC calculated by the hardware generator.
   *
-  * Erase both blocks, and return operation status
+- * Checks if the received data matches the ECC, and if an error is detected,
+- * tries to fix the bit flips (at most 4) in the buffer buf.  As the docg3
+- * understands the (data, ecc, syndroms) in an inverted order in comparison to
+- * the BCH library, the function reverses the order of bits (ie. bit7 and bit0,
+- * bit6 and bit 1, ...) for all ECC data.
++ * BCH protects the main data and the first eight spare bytes. Apply each
++ * correction to the buffer containing the affected byte.
   *
-  * Returns 0 if erase successful, -EIO if erase issue, -ETIMEOUT if chip not
-  * ready for too long
+  * The hardware ecc unit produces oob_ecc ^ calc_ecc.  The kernel's bch
+  * algorithm is used to decode this.  However the hw operates on page
+@@ -637,10 +635,10 @@ static void doc_hamming_ecc_init(struct docg3 *docg3, int nb_bytes)
+  * requiring that the bits be reversed on the result.  Thanks to Ivan
+  * Djelic for his analysis.
+  *
+- * Returns number of fixed bits (0, 1, 2, 3, 4) or -EBADMSG if too many bit
+- * errors were detected and cannot be fixed.
++ * Return: The number of bit errors reported by the decoder, or -EBADMSG
++ * if the errors cannot be corrected.
   */
--static int doc_erase_block(struct docg3 *docg3, int block0, int block1)
-+static int doc_erase_block(struct docg3 *docg3, int block0, int block1,
-+			   bool clear_oob)
+-static int doc_ecc_bch_fix_data(struct docg3 *docg3, void *buf, u8 *hwecc)
++static int doc_ecc_bch_fix_data(struct docg3 *docg3, u8 *buf, u8 *oob, u8 *hwecc)
  {
- 	int ret, sector;
+ 	u8 ecc[DOC_ECC_BCH_SIZE];
+ 	int errorpos[DOC_ECC_BCH_T], i, numerrs;
+@@ -654,12 +652,15 @@ static int doc_ecc_bch_fix_data(struct docg3 *docg3, void *buf, u8 *hwecc)
+ 	if (numerrs < 0)
+ 		goto out;
  
-@@ -1159,6 +1161,8 @@ static int doc_erase_block(struct docg3 *docg3, int block0, int block1)
- 	doc_setup_addr_sector(docg3, sector);
- 	doc_delay(docg3, 1);
- 
-+	if (clear_oob)
-+		docg3->oob_write_ofs = -1;
- 	doc_flash_command(docg3, DOC_CMD_ERASECYCLE2);
- 	doc_delay(docg3, 2);
- 
-@@ -1186,6 +1190,7 @@ static int doc_erase(struct mtd_info *mtd, struct erase_info *info)
- 	struct docg3 *docg3 = mtd->priv;
- 	uint64_t len;
- 	int block0, block1, page, ret = 0, ofs = 0;
-+	int staged_block = -1;
- 
- 	doc_dbg("doc_erase(from=%lld, len=%lld\n", info->addr, info->len);
- 
-@@ -1194,13 +1199,19 @@ static int doc_erase(struct mtd_info *mtd, struct erase_info *info)
- 	if (info->addr + info->len > mtd->size || page || ofs)
- 		return -EINVAL;
- 
-+	mutex_lock(&docg3->cascade->lock);
-+	if (docg3->oob_write_ofs >= 0)
-+		calc_block_sector(docg3->oob_write_ofs, &staged_block, &block1,
-+				  &page, &ofs, docg3->reliable);
- 	calc_block_sector(info->addr, &block0, &block1, &page, &ofs,
- 			  docg3->reliable);
--	mutex_lock(&docg3->cascade->lock);
- 	doc_set_device_id(docg3, docg3->device_id);
- 	doc_set_reliable_mode(docg3);
--	for (len = info->len; !ret && len > 0; len -= mtd->erasesize) {
--		ret = doc_erase_block(docg3, block0, block1);
-+	for (len = info->len; len > 0; len -= mtd->erasesize) {
-+		ret = doc_erase_block(docg3, block0, block1,
-+				      block0 == staged_block);
-+		if (ret)
-+			break;
- 		block0 += 2;
- 		block1 += 2;
- 	}
-@@ -1323,25 +1334,23 @@ static bool doc_oob_write_valid(struct mtd_info *mtd, u64 to, struct mtd_oob_ops
-  * @to: the page offset in the chip
-  * @ops: the OOB size and buffer
-  *
-- * As the docg3 should write a page with its OOB in one pass, and some userland
-- * applications do write_oob() to setup the OOB and then write(), store the OOB
-- * into a temporary storage. This is very dangerous, as 2 concurrent
-- * applications could store an OOB, and then write their pages (which will
-- * result into one having its OOB corrupted).
-- *
-- * The only reliable way would be for userland to call doc_write_oob() with both
-- * the page data _and_ the OOB area.
-+ * Some applications supply spare bytes before writing the page data.
-+ * Another spare-only write can replace those bytes between the two calls.
-+ * Callers that need the data and OOB to stay together can supply both in
-+ * one write.
-  */
- static void doc_backup_oob(struct mtd_info *mtd, loff_t to, struct mtd_oob_ops *ops)
- {
- 	struct docg3 *docg3 = mtd->priv;
- 
-+	mutex_lock(&docg3->cascade->lock);
- 	docg3->oob_write_ofs = to;
- 	docg3->oob_autoecc = ops->mode != MTD_OPS_RAW;
- 	if (ops->mode == MTD_OPS_AUTO_OOB)
- 		doc_fill_autooob(docg3->oob_write_buf, ops->oobbuf);
- 	else
- 		memcpy(docg3->oob_write_buf, ops->oobbuf, DOC_LAYOUT_OOB_SIZE);
-+	mutex_unlock(&docg3->cascade->lock);
- 	ops->oobretlen = ops->ooblen;
- }
- 
-@@ -1352,11 +1361,10 @@ static void doc_backup_oob(struct mtd_info *mtd, loff_t to, struct mtd_oob_ops *
-  *       size
-  * @ops: the mtd oob structure
-  *
-- * Either write OOB data into a temporary buffer, for the subsequent write
-- * page. An OOB-only write supplies one page in the selected mode. If a data
-- * buffer is provided as well, issue the page write.
-- * Or provide data without OOB, and then a all zeroed OOB will be used (ECC will
-- * still be filled in if asked for).
-+ * An OOB-only write stages one page's spare bytes. Use them only for a
-+ * matching write without an OOB buffer. MEMWRITE retains its OOB buffer
-+ * in later chunks after the last spare byte; those pages use a zero-filled
-+ * spare area and the requested ECC mode.
-  *
-  * Returns 0 on success or a negative error code.
-  */
-@@ -1387,15 +1395,23 @@ static int doc_write_oob(struct mtd_info *mtd, loff_t ofs,
- 	autoecc = ops->mode != MTD_OPS_RAW;
- 
- 	mutex_lock(&docg3->cascade->lock);
--	while (!ret && len > 0) {
-+	while (len > 0) {
-+		int page_autoecc = autoecc;
+-	for (i = 0; i < numerrs; i++)
+-		errorpos[i] = (errorpos[i] & ~7) | (7 - (errorpos[i] & 7));
+-	for (i = 0; i < numerrs; i++)
+-		if (errorpos[i] < DOC_ECC_BCH_COVERED_BYTES*8)
+-			/* error is located in data, correct it */
+-			change_bit(errorpos[i], buf);
++	for (i = 0; i < numerrs; i++) {
++		unsigned int byte = errorpos[i] / 8;
++		u8 mask = BIT(7 - (errorpos[i] % 8));
 +
- 		memset(oob, 0, sizeof(oob));
--		if (!ops->oobbuf && ofs == docg3->oob_write_ofs)
--			memcpy(oob, docg3->oob_write_buf, DOC_LAYOUT_OOB_SIZE);
--		else if (ooblen > 0 && ops->mode == MTD_OPS_AUTO_OOB)
-+		if (!ops->oobbuf && ofs == docg3->oob_write_ofs) {
-+			memcpy(oob, docg3->oob_write_buf, sizeof(oob));
-+			page_autoecc = docg3->oob_autoecc;
-+		} else if (ooblen && ops->mode == MTD_OPS_AUTO_OOB) {
- 			doc_fill_autooob(oob, oobbuf);
--		else if (ooblen > 0)
--			memcpy(oob, oobbuf, DOC_LAYOUT_OOB_SIZE);
--		ret = doc_write_page(docg3, ofs, buf, oob, autoecc);
-+		} else if (ooblen) {
-+			memcpy(oob, oobbuf, sizeof(oob));
-+		}
-+		ret = doc_write_page(docg3, ofs, buf, oob, page_autoecc);
-+		if (ret)
-+			break;
-+		if (ofs == docg3->oob_write_ofs)
-+			docg3->oob_write_ofs = -1;
++		if (byte < DOC_LAYOUT_PAGE_SIZE)
++			buf[byte] ^= mask;
++		else if (byte < DOC_ECC_BCH_COVERED_BYTES)
++			oob[byte - DOC_LAYOUT_PAGE_SIZE] ^= mask;
++	}
+ out:
+ 	doc_dbg("doc_ecc_bch_fix_data: flipped %d bits\n", numerrs);
+ 	return numerrs;
+@@ -870,6 +871,7 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
+ 	u8 *oobbuf = ops->oobbuf;
+ 	u8 *buf = ops->datbuf;
+ 	size_t len, ooblen, nbdata, nboob;
++	u8 oob[DOC_LAYOUT_OOB_SIZE] __aligned(2);
+ 	u8 hwecc[DOC_ECC_BCH_SIZE], eccconf1;
+ 	struct mtd_ecc_stats old_stats;
+ 	int max_bitflips = 0;
+@@ -917,20 +919,20 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
+ 		doc_read_page_getbytes(docg3,
+ 				       DOC_LAYOUT_PAGE_SIZE - nbdata - skip,
+ 				       NULL, 0, (skip + nbdata) % 2);
+-		ret = doc_read_page_getbytes(docg3, nboob, oobbuf, 0, 0);
++		ret = doc_read_page_getbytes(docg3, nboob, oob, 0, 0);
+ 		if (ret < nboob)
+ 			goto err_in_read;
+ 		doc_read_page_getbytes(docg3, DOC_LAYOUT_OOB_SIZE - nboob,
+-				       NULL, 0, nboob % 2);
++				       oob + nboob, 0, nboob % 2);
  
- 		ofs += DOC_LAYOUT_PAGE_SIZE;
- 		len -= DOC_LAYOUT_PAGE_SIZE;
-@@ -1730,6 +1746,7 @@ static int __init doc_set_driver_info(int chip_id, struct mtd_info *mtd)
- 	if (docg3->reliable == 2)
- 		mtd->erasesize /= 2;
- 	mtd->writebufsize = mtd->writesize = DOC_LAYOUT_PAGE_SIZE;
-+	docg3->oob_write_ofs = -1;
- 	mtd->oobsize = DOC_LAYOUT_OOB_SIZE;
- 	mtd->_erase = doc_erase;
- 	mtd->_read_oob = doc_read_oob;
+ 		doc_get_bch_hw_ecc(docg3, hwecc);
+ 		eccconf1 = doc_register_readb(docg3, DOC_ECCCONF1);
+ 
+ 		if (nboob >= DOC_LAYOUT_OOB_SIZE) {
+-			doc_dbg("OOB - INFO: %*phC\n", 7, oobbuf);
+-			doc_dbg("OOB - HAMMING: %02x\n", oobbuf[7]);
+-			doc_dbg("OOB - BCH_ECC: %*phC\n", 7, oobbuf + 8);
+-			doc_dbg("OOB - UNUSED: %02x\n", oobbuf[15]);
++			doc_dbg("OOB - INFO: %*phC\n", 7, oob);
++			doc_dbg("OOB - HAMMING: %02x\n", oob[7]);
++			doc_dbg("OOB - BCH_ECC: %*phC\n", 7, oob + 8);
++			doc_dbg("OOB - UNUSED: %02x\n", oob[15]);
+ 		}
+ 		doc_dbg("ECC checks: ECCConf1=%x\n", eccconf1);
+ 		doc_dbg("ECC HW_ECC: %*phC\n", 7, hwecc);
+@@ -944,7 +946,7 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
+ 		    (eccconf1 & DOC_ECCCONF1_PAGE_IS_WRITTEN) &&
+ 		    (ops->mode != MTD_OPS_RAW) &&
+ 		    (nbdata == DOC_LAYOUT_PAGE_SIZE)) {
+-			ret = doc_ecc_bch_fix_data(docg3, buf, hwecc);
++			ret = doc_ecc_bch_fix_data(docg3, buf, oob, hwecc);
+ 			if (ret < 0) {
+ 				mtd->ecc_stats.failed++;
+ 				ret = -EBADMSG;
+@@ -956,6 +958,8 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
+ 			}
+ 		}
+ 
++		if (nboob)
++			memcpy(oobbuf, oob, nboob);
+ 		doc_read_page_finish(docg3);
+ 		ops->retlen += nbdata;
+ 		ops->oobretlen += nboob;
 
 -- 
 2.53.0
