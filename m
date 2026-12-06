@@ -1,92 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.199.235.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796583051;
-	b=vzxcVFleD7dnSL97Q7laR1uvT9RxLQadFoXFY61NB+0sso5sJimHx2GgJ/Q7s7TUGpZd
-	 p2uoIylmKui/EFmKZHhO/tEV2dpxRHDRiOsKdc91zdV2q0jOzaxUEmi/GlpMHeotML3Vq
-	 sCBhjIms7ubfJn/Be+m4J359JMUC6KjYHpmQg/xjCRLFgfyN5McD7XPTkyl6jAnKrtz1I
-	 oKG47XfmNSuktGbzjCmoSqGBIxZnHCK/SQKgH1VArWkz1cek8gkdodi7TYmwtC/inPkzl
-	 JcgNdw0z+glxbm79yFgmw0rwm2mYD7lmxDBvcSeefTxOxHpR4ObrOYMjQw+36tsXyYw==
+	t=1796583614;
+	b=fuK26/FXcmPdZ7Re5NgzXHly83Hn1H7j/HPxKBO2q+s4O0hYPQpKJ6UqpqrxCSW0v4MS
+	 oJTRnLh9hKragZ3JY2YqwL9dsemqSZ1ZqYZ/63RjUXtGOxvwTdF6ye7KqptaMkDdaU5nH
+	 6BFYQ9BxG0PGZYM8ySdU5whLvJ1lzhL8Ha0S2RMJJj6TR8/YyOvRDOOw2eMppuBy8wFMH
+	 mLKmB5JkU8ZFyEVQTdxBirNOK4WohPMH4es88szhB54PkYlMhQwGu3cqZMRwSlKECuS2X
+	 0YKLEafunxEHqCu/lmGYzqx0PDujocxq0Yz3iYntD0dp98oxkc1OxAufkpDshZUpClw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796583051;
-	h=DMARC-Filter:Received:Received:DKIM-Filter:DKIM-Signature:
-	 X-Virus-Scanned:Received:Received:Received:Received:DKIM-Filter:
-	 DKIM-Signature:X-Virus-Scanned:Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=5fNskGVSJO4wFJvDX87oJRSCKtHmu6zrUY7l7EY31rs=;
-	b=hYsbHSdo+DnbIFk5yDlJTYvFrT3rGm5ZnnDS/PZz9990GcrD4yG37UN370BkY0/zZiDm
-	 PpmNUPfQad607fnHcjV4XGw7zlpUWhdjWgAoSdvF4qV+s5U6V+ewd1lVUaLq6HhfsuFuX
-	 cVaTpRi/oAQgmqdm8rR3Mc/ODCuE2t7HP/Ek1CH35gTu4bE5vC+VhiHe4gvMjqDIOhvOZ
-	 N/DfN5namuflzskZv2u0yGF7HVy2Wr2WOnyfyQx8lroTsSn5KftpVnUU2k6QB59EjQmOp
-	 crPpT5lti6gnJ83/waGDc5UNe51S9wNaJNf5MeG8hBUN94PJiDK/MUYpw2H1T6SX7Xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583614;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=4ufybe+JHFu/XYq897XTn7L1KDPm4Y3KNMj+U2WTlw4=;
+	b=G6kxtoEbN2VCaXqt6gD6La9zAlw6vFMfm6Bn1xktURTtaAz7asEY6/B4JtHPCm3yH6to
+	 TKUGz7tMqFNRmI1rapr9hm8fTE9kdh+ll7StM2TJhGDesvgUUv1RJW0xzQfEKQqr+dKUK
+	 BJ/GPJ+sg3F3xhBRVTFxRmbGYL33ShIAcywChNvtRotGivhVpmKePSeAzm/H8wAnhwmHF
+	 i+h0z2iDjTEwCVUo6tuDmhQwWRPY/Uej+rD9UYo2RPc/Df5w8w218DrXIjXTz21aSGViy
+	 OmNjdOWAGRdO3eKmt/yhvQwlsJ18aECz/IDJMfzFzTkjZ9GyTCcmW9+JB/ciR6N4qXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cirad.fr;
-	spf=pass smtp.mailfrom=cirad.fr;
-	dkim=pass header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=HNbsAOyl;
-	dkim=pass header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=WNIjp5N3;
-	arc=none smtp.remote-ip=194.199.235.221
-Received: from retz.cirad.fr (retz.cirad.fr [194.199.235.221])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZlaX+O2K;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=CeSpdD7s;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70430606A31F
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 18:50:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70430606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cirad.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cirad.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 454F860A2605;
+	Sun,  6 Dec 2026 19:00:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 454F860A2605
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=HNbsAOyl;
-	dkim=pass (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=WNIjp5N3
-Received: from retz.cirad.fr (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTPS id 6C67D20DD91E;
-	Sun,  6 Dec 2026 19:50:42 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTP id 45D6C20DD90E;
-	Sun,  6 Dec 2026 19:50:42 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr 45D6C20DD90E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
-	s=573E3878-7916-11F1-BF4B-F68474317960; t=1796583042;
-	bh=5fNskGVSJO4wFJvDX87oJRSCKtHmu6zrUY7l7EY31rs=;
-	h=Message-ID:Date:MIME-Version:To:From;
-	b=HNbsAOylV7hTt25kc8MPmQBPOSQqDF4mE1DKXhEEBnweImXxh9gcTeakjJu9l/6D5
-	 3Jb6yP7uJcOrLt8ogzidi1RtbMMB5aYnSLw64BB1kFW9s3kCPWrP6hTWyIVayycOJW
-	 huDja0Wlh4vsO/jlmjaJRNYjVHtiwbX/brxgWqEK/ju1QJZYBXYktpKkdP/9lw2wIZ
-	 e7grxaJPAbf8nQzWZ1fXO/Poa0b2voS6AHZ5aiDU5luN7crN/Z7spsLvvFCTDIsi6X
-	 N4fSmuC/EA/IdPIj170WkTSxo2anafyQRWMziPIM89ka3hDjVx0+lwhvvbNqg4ueyQ
-	 oAc02kAGeWhGg==
-X-Virus-Scanned: amavis at retz.cirad.fr
-Received: from retz.cirad.fr ([127.0.0.1])
- by localhost (retz.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
- id bWTnX70dzrmh; Sun,  6 Dec 2026 19:50:42 +0100 (CET)
-Received: from pourlet.cirad.fr (pourlet.cirad.fr [195.221.175.82])
-	by retz.cirad.fr (Postfix) with ESMTPS id C821320DD91E;
-	Sun,  6 Dec 2026 19:50:41 +0100 (CET)
-Received: from pourlet.cirad.fr (localhost [127.0.0.1])
-	by pourlet.cirad.fr (Postfix) with ESMTPS id B6BB940E8442;
-	Sun,  6 Dec 2026 19:50:41 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
-	by pourlet.cirad.fr (Postfix) with ESMTP id 9424C40E846C;
-	Sun,  6 Dec 2026 19:50:41 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.10.3 pourlet.cirad.fr 9424C40E846C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
-	s=573E3878-7916-11F1-BF4B-F68474317960; t=1796583041;
-	bh=5fNskGVSJO4wFJvDX87oJRSCKtHmu6zrUY7l7EY31rs=;
-	h=Message-ID:Date:MIME-Version:To:From;
-	b=WNIjp5N3ADmrBSXogeixPrApXMC0IqF8ofgNX5cSUv+dZTYM1E6UjMOFfoHmN15vx
-	 8tDnM6XWsY7guyidQJK112SzEb49RqDlB3ZlEJDtUnXu2odHn2HbiitsNbPzJMFLWH
-	 DKBQc7mf1mvpYKJMWjN+6ZTZKEDcGLM34tIX7WdM67/Ci77QCT83APkwmohUX0/Dcr
-	 TOgH2rr7HYzXdznM+uP5sCQSfAA4AJGOlEBz8kksqcrV14cuU9oscJErYt62jp8Meu
-	 YmXXD4RxaGHShMBjcvk+dYovhexQ+zW5sR9/87zznDhTr4dIG9jCM4EzOD16vicF7Q
-	 i/ciEHYuSTEKQ==
-X-Virus-Scanned: amavis at pourlet.cirad.fr
-Received: from pourlet.cirad.fr ([127.0.0.1])
- by localhost (pourlet.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
- id 1o7-GMMLLMIo; Sun,  6 Dec 2026 19:50:41 +0100 (CET)
-Received: from [0.0.0.0] (pcbatk-192.cirad.fr [194.254.138.192])
-	by pourlet.cirad.fr (Postfix) with ESMTPSA id 420B940E8442;
-	Sun,  6 Dec 2026 19:50:41 +0100 (CET)
-Message-ID: <730145bf-b0d6-4cfe-8ab1-3eab4d71c2f8@cirad.fr>
-Date: Sun, 6 Dec 2026 19:50:40 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZlaX+O2K;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=CeSpdD7s
+Date: Sun, 06 Dec 2026 19:00:10 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796583612;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4ufybe+JHFu/XYq897XTn7L1KDPm4Y3KNMj+U2WTlw4=;
+	b=ZlaX+O2KPSb5FvJOiF9VNMDOmrDLYOL7WFrHfx3uJfdm/VKJDqKw3m1YmERP1BEObB06Se
+	X2aJq6Qa7+RG/Z1DIp1b4Yq01NqiEiVFbp6H/UojOg/6kadGwKMPWDj8IHmUKP9zBU58bN
+	UAZ45zSl9cJTpKevAShCqhXj3nMnCBRCS1YRHQcKSPElWMjtG4AR/7EzEq37F9Vmlw3v/E
+	c4Hvhe5C3snzloZHTo2RbSY2xwDP3pZccIYPojfnz7HKHrg5XSCxjpScT3bA54BTBXKRbN
+	KLkiFHQhx8OgRwVlLWMCC3QTOlUeX36TeR6f/i3tz7F1kVvYA2mdiU9yjM9d7Q==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796583612;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4ufybe+JHFu/XYq897XTn7L1KDPm4Y3KNMj+U2WTlw4=;
+	b=CeSpdD7sOiq3TOMO27RQafgVWFTanwn3SHx3aDSIN1auLj7aydbY3JmXLO3k9C+0M0ICzE
+	d+6jZVgz6I3FP8CA==
+From: "tip-bot2 for David Woodhouse" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject:
+ [tip: timers/core] timekeeping: Allow tick_length changes to apply mid-tick
+Cc: Jie Wang <jie.wang@intel.com>, David Woodhouse <dwmw@amazon.co.uk>,
+ Thomas Gleixner <tglx@kernel.org>, Yuan Wang <yuan1.wang@intel.com>,
+ John Stultz <jstultz@google.com>, stable@vger.kernel.org, x86@kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261106030856.2538039-2-dwmw2@infradead.org>
+References: <20261106030856.2538039-2-dwmw2@infradead.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,99 +80,145 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/nouveau/fifo/gf100-: reset the faulting engine
- even if it switched channels
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Lyude Paul <lyude@redhat.com>, stable@vger.kernel.org
-References: <20261127113005.981725-1-frederic.mahe@cirad.fr>
- <DND62B27W9NO.1M2Q9ZJY393GP@kernel.org>
-Content-Language: en-US, fr-FR
-From: =?UTF-8?B?RnLDqWTDqXJpYyBNYWjDqQ==?= <frederic.mahe@cirad.fr>
-In-Reply-To: <DND62B27W9NO.1M2Q9ZJY393GP@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Message-ID: <179658361090.2286038.8648144972308508090.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-Le 05/12/2026 =C3=A0 23:53, Danilo Krummrich a =C3=A9crit=C2=A0:
-> On Fri Nov 27, 2026 at 12:30 PM CET, Fr=C3=A9d=C3=A9ric Mah=C3=A9 wrote=
-:
->> When an engine reports an MMU fault, recovery flags the faulting
->> channel group and nvkm_runl_rc() resets only the engines whose current
->> context (cxid) belongs to a flagged group.  On Fermi the fault can be
->> reported after GR has started switching to another channel: the engine
->> status then reads e.g. 0x01140003 (not busy, chid 3) while channel 4
->> faulted, so GR is not reset, stays stalled on the fault, and the
->> runlist update never completes:
->>
->>    fifo: fault 01 [WRITE] at 0 engine 00 [PGRAPH] client 0f [GPC0/PROP=
-] reason 02 [PAGE_NOT_PRESENT] on channel 4
->>    object-namespac[1768]: channel 4 killed!
->>    fifo:000000:00[      gr]: 01140003: busy 0 save 1 unk0 0 unk1 0 chi=
-d 3
->>    fifo:000000:00[      gr]: cxid not valid
->>    WARNING: drivers/gpu/drm/nouveau/nvkm/engine/fifo/nv50.c:228 at nv5=
-0_runl_wait+0xe8/0x100 [nouveau]
->>    fifo: SCHED_ERROR 0d []
->>    WARNING: drivers/gpu/drm/nouveau/nvkm/engine/fifo/runl.c:251 at nvk=
-m_runl_preempt_wait+0xf7/0x110 [nouveau]
->>
->> After that no channel makes progress: the whole GPU is dead until a
->> reboot, and processes using it hang in D state.
->>
->> Record in the channel group which engines reported a fault for it.  Th=
-e
->> recovery pass that takes the group from pending to running collects
->> that mask, and resets those engines regardless of what their status
->> says.  Resetting GR may discard the context being switched in, but tha=
-t
->> is far better than losing the GPU.
->=20
-> I think this was already the case before commit 4d60100a23ec ("drm/nouv=
-eau/fifo:
-> add common channel recovery"), but now this would also affect Kepler GP=
-Us,
-> right?
+The following commit has been merged into the timers/core branch of tip:
 
-You are right on both points. Checking against the code that=20
-4d60100a23ec removed:
+Commit-ID:     725d3ec94c3441c8c1a2adb55089d5d6da42404b
+Gitweb:        https://git.kernel.org/tip/725d3ec94c3441c8c1a2adb55089d5d6da4=
+2404b
+Author:        David Woodhouse <dwmw@amazon.co.uk>
+AuthorDate:    Thu, 05 Nov 2026 19:08:50 -08:00
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Sun, 06 Dec 2026 12:07:38 +01:00
 
-- Fermi: before that commit, gf100_fifo_recover() always reset the=20
-engine that reported the fault, without checking its status.=20
-4d60100a23ec replaced this with a check on the engine status, and that=20
-is what broke Fermi. On Fermi, the patch brings the old behaviour back.
+timekeeping: Allow tick_length changes to apply mid-tick
 
-- Kepler and later: before 4d60100a23ec they already reset only the=20
-engines whose status named the faulting channel, the same check as=20
-today. So there the patch is *new behaviour*, and it has never been=20
-tested on any Kepler-or-later card.
+When the NTP tick length changes, timekeeping_apply_adjustment() applies
+the accounting for the new rate to ntp_error retrospectively for the
+partial tick which is currently in progress. So the ideal line of the
+clock conceptually changes from the moment of cycle_last (which can be
+almost a full tick ago), and ntp_error grows to show the difference
+between that and what userspace actually saw already.
 
-- Which chips it reaches: all pre-GSP chips from gf100 on (gk104/gk110=20
-gk208/gk20a, gm107/gm200, gp100, gv100, tu102 and ga10x without GSP).=20
-The changed function is shared by all of them, and so is the recovery=20
-code in runl.c. The v2 notes below the --- said this ("also used by=20
-gk104, gm107, gv100 and tu102 (non-GSP) ... feedback welcome").
+Commit c2cda2a5bda9 ("timekeeping/ntp: Don't align NTP frequency
+adjustments to ticks") removed the equivalent alignment term from the
+old accounting in 2018, precisely so that a new frequency took effect
+at the time of the update. Commit b7befd6d9120 ("timekeeping: Account
+for monotonicity adjustment in ntp_error") effectively reinstated the
+alignment, because *some* accounting is needed at that point =E2=80=94 the
+same retrospective mult change also carries the dither and skew
+components, whose divergence genuinely does belong in ntp_error.
 
-- Exceptions: faults nouveau triggers itself to recover from a=20
-CTXSW_TIMEOUT still take the old path. An engine on a different runlist=20
-from the faulting channel is not added to the reset list.
+This can lead to a significant value (10s of microseconds) landing in
+ntp_error which can take *days* to drain through the natural mult =C2=B11
+dithering.
 
-I can run tests on a Pascal GPU (GP108) during the winter break, but=20
-Kepler/Maxwell/Volta/Turing cards are untested.
+The slow-draining ntp_error then applies a consistent bias to that =C2=B11
+dithering, meaning that the precision of the effective frequency
+requested by userspace is limited to integer 'mult' values, since the
+dithering is no longer effective to achieve the fractional parts.
 
-Thanks for your feedback,
+Jie Wang reports that this makes phc2sys take minutes instead of
+seconds to settle CLOCK_REALTIME after a step of the PHC it follows:
+the servo slews at up to 10% and then backs off by several percent per
+second, charging tens of microseconds to ntp_error on every update. On
+a gPTP setup (ptp4l + phc2sys on back-to-back i226 NICs, PREEMPT_RT),
+the time for the phc2sys offset to settle below 100ns after a 1s step
+of the grandmaster's PHC rose from ~32s to 200-400s or more. Yuan Wang
+measured this patch alone restoring it to 32s across three consecutive
+steps, with the steady-state lock (~8ns rms) unchanged.
 
+Fix this by allowing the rate change to be conceptually applied at
+'offset' into the partial tick, rather than the start of the tick.
+This means that the amount of delta which gets accumulated into
+ntp_error remains low.
 
---=20
-Fr=C3=A9d=C3=A9ric Mah=C3=A9
-b=C3=A2timent K, bureau 122
-=C3=A9quipe MicroQuar
-UMR PHIM
-CIRAD - TA A-120/K
-Campus International de Baillarguet
-34398 MONTPELLIER CEDEX 5
-France
+Rather than factoring this into timekeeping_apply_adjustment() which
+already makes my eyes bleed, pre-correct it when the rate changes, to
+adjust the 'intended' clock position according to the delta between
+old and new tick lengths (but leaving skew as it should be).
 
-T=C3=A9l : +33 4 99 62 48 27
-Fax : +33 4 99 62 48 48
-https://umr-phim.cirad.fr/
+Fixes: b7befd6d9120 ("timekeeping: Account for monotonicity adjustment in ntp=
+_error")
+Reported-by: Jie Wang <jie.wang@intel.com>
+Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Tested-by: Yuan Wang <yuan1.wang@intel.com>
+Acked-by: John Stultz <jstultz@google.com>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261106030856.2538039-2-dwmw2@infradead.org
+Closes: https://lore.kernel.org/all/20261105032150.1763572-1-yuan1.wang@intel=
+.com/
+---
+ kernel/time/timekeeping.c | 34 ++++++++++++++++++++++++++++++++--
+ 1 file changed, 32 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
+index 4f11708..be44700 100644
+--- a/kernel/time/timekeeping.c
++++ b/kernel/time/timekeeping.c
+@@ -2444,6 +2444,7 @@ static void timekeeping_adjust(struct timekeeper *tk, s=
+64 offset)
+ {
+ 	u64 ntp_tl =3D ntp_tick_length(tk->id);
+ 	s64 skew =3D ntp_get_skew_delta(tk->id);
++	u64 dividend;
+ 	u32 mult;
+=20
+ 	/*
+@@ -2455,6 +2456,8 @@ static void timekeeping_adjust(struct timekeeper *tk, s=
+64 offset)
+ 		/* Revert to the base mult rate. */
+ 		mult =3D tk->tkr_mono.mult - tk->ntp_err_mult;
+ 	} else {
++		u64 old_ntp_tick =3D tk->ntp_tick;
++
+ 		tk->ntp_tick =3D ntp_tl;
+ 		tk->skew_delta =3D skew;
+ 		/*
+@@ -2462,8 +2465,35 @@ static void timekeeping_adjust(struct timekeeper *tk, =
+s64 offset)
+ 		 * scale it back up to the full per-tick rate for the mult bias.
+ 		 */
+ 		skew *=3D NTP_INTERVAL_FREQ;
+-		mult =3D div64_u64((tk->ntp_tick + skew) >> tk->ntp_error_shift,
+-				 tk->cycle_interval);
++		dividend =3D (tk->ntp_tick + skew) >> tk->ntp_error_shift;
++		mult =3D div64_u64(dividend, tk->cycle_interval);
++
++		/*
++		 * In timekeeping_apply_adjustment(), the mult_adj value is
++		 * retrospectively applied as if it had come into effect at
++		 * the *start* of the current tick.  Any discrepancy due to
++		 * the fact that time has *actually* been counted at the old
++		 * mult rate between the start of the tick and now ('offset'
++		 * cycles into that tick) is dumped into ntp_error.
++		 *
++		 * When tick_length is changed by a large amount, that can
++		 * lead to tens of microseconds of ntp_error being accrued.
++		 *
++		 * Fix this by conceptually applying the tick_length change
++		 * now (at 'offset'), rather than the start of the tick.
++		 *
++		 * That means calculating what 'mult' would have been with
++		 * the old ntp_tick length (but the *current* value of skew),
++		 * and pre-adjusting ntp_error to compensate.
++		 */
++		if (tk->ntp_tick !=3D old_ntp_tick) {
++			u64 old_dividend =3D (old_ntp_tick + skew) >> tk->ntp_error_shift;
++			s64 old_base_mult =3D div64_u64(old_dividend, tk->cycle_interval);
++			s64 mult_delta =3D (s64)mult - old_base_mult;
++
++			tk->ntp_error -=3D ((s64)offset * mult_delta)
++					 << tk->ntp_error_shift;
++		}
+ 	}
+=20
+ 	/*
