@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796578783;
-	b=5gFHwN/Mg/OF7ESmLK+fox02yQrZ0sKecB4bIW2wjs9AuuHWoK3NfLCUIjjvE411Z9GW
-	 3E27nWyuY6L2zZwagt8yRLQ4dtcnNj8Rk+kZnLqcNXpMLrDE7XsZUkL7Oaa9vsDcuqTs7
-	 lGSfaItjBzSag1FkzIfenzao5NmcUwXOtaKjk5BinYZRaZOT8u3q3H/SuYP9tVwTA1dUS
-	 BYqMlr3aTFC6GETmMoZ4+XXfOlTt+qssEaqD2jkLRaL5vJpBdOXkLWiewbgdmApVuWHHP
-	 N5Ee0v9uXPV3DjrX4Xku1SdloZmNS24fJZykcxLo6KB3wiN3JQv+qIQgugj+Vcq4cIA==
+	t=1796578782;
+	b=FjQkg1/b6uKDbVC7kqrKNsQEpibp8nnRidAjb0eLMHy6465hY/sWzzBCZwtm25ysvejn
+	 /BmukEa2AQwxp54ccFgJJvJhx1pnko3NcQmHnSKBbimziixdMRR8SYzm4yObX/32fXZa+
+	 jEu9czxhukJ3RgNbBXqURuAteXTaziJB2OMESPQAAZxH9NRF2XwMlgxtTdcgAqgOARmAC
+	 yE/H4zFM6o6x8T2/XCJIC3GPknq7h5aQqHWuMVK4DvIIbLWo1gr+yzOfzWSIabjy5CWIC
+	 GCDnKj+vFaXjQJZuNlm7MMHNmpUpsqZdBwbP4FDT0l3bj3rKjYZoqpo+3Zhd6mSz4+A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796578783;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796578782;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=DUDJn/NRt9kOpjJf5Sw9fDyuVVfgsTAbMDtSn8XvIHk=;
-	b=ITBlAUmDsoLE9U5W4NXZiGHEWIjv9mp2FuDONIx8/kWrHnHi5Mt0Y70zjUe0+kl7HtBh
-	 aq1c/zLfXEtm425MBfyoH6OcQRTboYuLdtHKrMHRqQdQJFuisfGdQnB2azHb611+FZm7N
-	 zLL0c9jogp4OsPMELcpFqh1VBpOlq9Yc3umunABPQB5N1eW1pQE8HJZNKf6ZiVuSZyx+q
-	 7LeId0RmScJO9lkR9iBMT0rKCQR9rbDlczu/s+NOQopyav/tlQnuAp+CeRiDX8+/E2F2Y
-	 lcXf0ARc3HEq9yLwo3xQxIQuhMgnZ+AGXzSdiTj6+lGe60X0KsBBTG99+V2P61q62Pw==
+	bh=0kKzJ52bouFlTWNxN7p/vcAIQ8zGEFrnn6ugbjvkeG8=;
+	b=FS0mimCVNZ4wWfm2/qUBYzertyjE0d7sFgpHzjrlcvL5Q7RlM8Tr5kqariphvwqQ8SEq
+	 cdzd9BnD2GFUL9c3sSB4GeysGVNBkl9ejcca2c66OkOrtTgM2vLeZgKigaYcCafsR+tlv
+	 btktCaQRG7cmaYtWCvjPny7ex8dccnXObgRu3lrfYxUweEhRQi6ynHfqyWUfsr7wOQgOJ
+	 gKR192WTgXrngomI9cKF3FNhgIdZbyJFeON7Zrn7AFGrb3C8+5P26XxaE6dSUxmY72m7u
+	 BL7WUrCFYCJPL5h3eISsdk7LyCjJRugHPT3LmGJ0bI2KUdBvF9YAdAz80lUgkPhzbkQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QH6UDxS4;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=PCpSlvRX;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE448606A6A0;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B369606A336;
 	Sun,  6 Dec 2026 17:39:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE448606A6A0
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B369606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QH6UDxS4
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=PCpSlvRX
 Received: from pengutronix.de (p20030102af17cb00de37061c349f40a6.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:de37:61c:349f:40a6])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 63B1A2008E8;
-	Sun, 06 Dec 2026 18:39:38 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 67AD8205C22;
+	Sun, 06 Dec 2026 18:39:37 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796578778;
+	s=20260414; t=1796578777;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=DUDJn/NRt9kOpjJf5Sw9fDyuVVfgsTAbMDtSn8XvIHk=;
-	b=QH6UDxS4zEwemg0bDSq4lD//80+pQw5h8nUGXNncZ6wH9Pi9zhxFeOEjw6ArRDerdCobdl
-	2akuEpCJ+wEs2kXu/sxvljA2gFsueJypGAmsrB+EuubwPJFBpmREhSTBDTNeNZXkvlaN9H
-	sHiOiEXqMc4TjdpU2zLMU2qbI9aNceTkMeuRxHOs8908q6Iu02ji2GSqY+ECluK1zqkuFJ
-	vNq6zIDDr8XcJDZpZ0n2jvYuFt3x/c0dxmoENggjq1CxUzJrTs8VmQ1Rjc6Q47fFw90n0V
-	N1KAn9vOX9gJ83fpl4XkAATH/EYze7ppwCAo91eTDtlOBoZaHc/CqgFves0p7Q==
+	bh=0kKzJ52bouFlTWNxN7p/vcAIQ8zGEFrnn6ugbjvkeG8=;
+	b=PCpSlvRX1m683Q0DrZGFS5A6G9+ujGksDECNnSaQZw5RFT56I9D8SI7impFtdXcxCjUZZX
+	nTPfejllsUDiF3Aw29JP4qjwqBX9QZu7pEob+Iz9XZHk+Ax0fYVQNOOh4Rdfa/7Kqtxk6S
+	ybw5j6KpNxknFbGCXfm7QTYENEjL0qfbW2wRkCFEq+9kEmDKI8wWBwa5KaCe6NdddpmyFb
+	BLJto1qG6ZfkNG+vIOwUSN+OAJyhVOQW0k+Ny+DgP3IvnmbWRsMEENZx9zBZAD6CQv1m6u
+	0kKmi94qBxhbnGjydf5ApY10UzVg+2ylHic3MtFFqw6AUvfH+X1IkICBRSB+SA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796578778;
+	s=20260414; t=1796578777;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=DUDJn/NRt9kOpjJf5Sw9fDyuVVfgsTAbMDtSn8XvIHk=;
-	b=GKJWXkBeDDyS7AYp60RoJohcsPcMh6/jkbtMXTF+Fpl6MIZJQ1zr/Fm+D2PGYNUzf+F+Gr
-	ELjZWhJQDr/BXQwOBvMfIRSFJadCIgrRVfFjwU3pfB4K+t2eqRA2mUamzbrylri4lelDgQ
-	nXAXkysCVjEV7KqbgBYUGeehChIKhqU8NUqFeB9Pha2zPxBll03pFCh16zVvWJfRsXmVd2
-	LfiLfsEr+EGbkWlenULiy1SOQXeWRR6MgOsV2w1S1pJgnuNFVxuT65GMLCXhOWuVRe5HB3
-	48mJhQgjbKdvnATfvTSbDRefZ0Ojo0vAv4Uh1FgsPEEvzkQzJeOqbUM4PbzvZw==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796578778; a=rsa-sha256;
+	bh=0kKzJ52bouFlTWNxN7p/vcAIQ8zGEFrnn6ugbjvkeG8=;
+	b=BSx02cckvXiKplVg29BW3KWTN8C4JE/GntEeUKbJ8Qu8zWyXBvODrgKGsZsAAPw/azhteF
+	iGvQSJXQ2UkSlBiILhPvBpxVE4w47LWjSmNM3cktDf+MueELqn+w2QtxBmVZTARGy22ngY
+	iV7FGJw+wWoM1KOYl8KjHYaKcr95xguQw6jcmxOm8g8Sg2enpG219n2XI1DAh2IqkJJSk4
+	OUbG+5/uj/ySDTYHOzXmnvCyefzgULdgyTagKGODGC97fwRHk/dG8UsSbOdSZxGIwVWBb0
+	rfcEM+ksRzV0R4/uarUABVS6MbwoYH7prIAUMsauKAO9JiHAg7SC3GGvDN6c2w==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796578777; a=rsa-sha256;
 	cv=none;
-	b=AQcftbThjlcAphqm/xXacRy1tPQHBBqNM/NRaE3lHocdPnGmPHWyqKE3GK63YfK+3/VhvO
-	hZCdSxLisulXfUUv5p5fXZZAMo9bbuSs8pm5T2iPyNc30G7r6ikcTQj2ufQ2DVpCOw6jxS
-	jwBlPeVVzq2nCl7qS18fO5sc/q+T26LExOzdBhjO0kfxnPBlwzc1f4gN69q7k6vTBeGgFT
-	moXsSTzQTe798ZFu/VTL4piXgBCrsilftAhx1Fcpwz9G4pc8kY7wmDdlJYtiqZTT3K6lex
-	9X35D5/xdDbEEZx3cgLxWUMuc2QzsiJSy9FEN7sBeuOPB4LulsN5dD0/by9zCA==
+	b=ZibVezZ3ohmlLRuAC9vNkq/L8JWku8PlVq+aXAzF3ZTyw1BPEZU0xTwiDawCcYlwKIAtOu
+	JO8Ry8T/hQxmMIyyT4ubbUQYPdNtsBTPegNHepmYlsxz6XamrvH2BjGS6Cfj91E+5Rilge
+	k9lHKCNhDe/eyCfAwMDJOS1tH7+Pbv4/m/v7gqpV+IOvH4LICE8a2MnS00EzAvvBMojmH4
+	scXEXRgsmGIDmw84L2qe+E1/jHwcX7q8jjN/mR+Ci5f0TNWRV1u/xgVOgZuBN0NbULTjkL
+	aq1H1GYlWxgWV8jcI/cDDGL2uZT6m3ywui7fTITxfSewWnCoT4f2Jkdiru6Zdw==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
@@ -80,9 +80,9 @@ Cc: davem@davemloft.net,
 	=?UTF-8?q?St=C3=A9phane=20Grosjean?= <s.grosjean@peak-system.fr>,
 	stable@vger.kernel.org,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 23/24] can: peak_usb: don't send uninitialized stack bytes to PCAN-USB devices
-Date: Sun,  6 Dec 2026 18:37:28 +0100
-Message-ID: <20261206173931.2992820-24-mkl@pengutronix.de>
+Subject: [PATCH net-next 18/24] can: peak_usb: validate the data length of PCAN-USB Pro CAN records
+Date: Sun,  6 Dec 2026 18:37:23 +0100
+Message-ID: <20261206173931.2992820-19-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206173931.2992820-1-mkl@pengutronix.de>
 References: <20261206173931.2992820-1-mkl@pengutronix.de>
@@ -100,51 +100,70 @@ Content-Transfer-Encoding: 8bit
 
 From: Stéphane Grosjean <s.grosjean@peak-system.fr>
 
-pcan_usb_send_cmd() copies the PCAN_USB_CMD_ARGS_LEN (14) bytes of the
-args[] array of its caller into the command buffer, and sends the whole
-command to the device.
+The PCAN-USB Pro decoder takes the data length of a received CAN frame
+from the 4-bit DLC field of the record, i.e. 0 to 15, and copies that
+many bytes from the record into can_frame->data. This length is checked
+neither against CAN_MAX_DLEN nor against the size of the record, which
+depends on its type: RXMSG8, RXMSG4 and RXMSG0/RXRTR records carry 8, 4
+and 0 data bytes. pcan_usb_pro_decode_buf() only checks that the record
+fits in the URB, according to its type.
 
-pcan_usb_set_bittiming() only sets the first two bytes of its args[]
-array, and pcan_usb_set_can_channel_id() only the first one. The other
-12 or 13 bytes of these uninitialized stack arrays are thus sent to the
-device each time the bitrate or the CAN channel ID is set.
+A faulty or malicious device can therefore make the driver:
+- copy bytes located beyond the record into the frame, i.e. stale bytes
+  of the RX buffer or, when the record ends the 1024-byte buffer, bytes
+  beyond it, and deliver them to the CAN sockets;
+- write up to 7 bytes past can_frame->data[] with a DLC of 9 to 15;
+- deliver an RTR frame whose len is greater than CAN_MAX_DLEN.
 
-Zero-initialize both arrays, as the other setters of the driver do.
+Convert the DLC with can_cc_dlc2len() and reject a data frame whose
+length exceeds the number of data bytes of its record type, as the
+other malformed records are.
 
 Found by Sashiko AI review.
 
-Fixes: 46be265d3388 ("can: usb: PEAK-System Technik PCAN-USB specific part")
-Fixes: e7a7b3d22503 ("can: peak_usb: allow flashing of the CAN channel ID")
+Fixes: d8a199355f8f ("can: usb: PEAK-System Technik PCAN-USB Pro specific part")
 Cc: stable@vger.kernel.org
 Signed-off-by: Stéphane Grosjean <s.grosjean@peak-system.fr>
-Link: https://patch.msgid.link/20261126-canfd_check_channel_idx-v9-13-abe0099b4585@peak-system.fr
+Link: https://patch.msgid.link/20261126-canfd_check_channel_idx-v9-8-abe0099b4585@peak-system.fr
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/usb/peak_usb/pcan_usb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/can/usb/peak_usb/pcan_usb_pro.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/can/usb/peak_usb/pcan_usb.c b/drivers/net/can/usb/peak_usb/pcan_usb.c
-index fccec53b8440..53fd449c7986 100644
---- a/drivers/net/can/usb/peak_usb/pcan_usb.c
-+++ b/drivers/net/can/usb/peak_usb/pcan_usb.c
-@@ -274,7 +274,7 @@ static int pcan_usb_set_led(struct peak_usb_device *dev, u8 onoff)
- static int pcan_usb_set_bittiming(struct peak_usb_device *dev,
- 				  struct can_bittiming *bt)
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_pro.c b/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
+index 9e2f48683a9d..38307d452a5a 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
++++ b/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
+@@ -534,6 +534,7 @@ static int pcan_usb_pro_handle_canmsg(struct pcan_usb_pro_interface *usb_if,
+ 				      struct pcan_usb_pro_rxmsg *rx)
  {
--	u8 args[PCAN_USB_CMD_ARGS_LEN];
-+	u8 args[PCAN_USB_CMD_ARGS_LEN] = {};
- 	u8 btr0, btr1;
+ 	const unsigned int ctrl_idx = (rx->len >> 4) & 0x0f;
++	const u8 len = can_cc_dlc2len(rx->len & 0x0f);
+ 	struct peak_usb_device *dev;
+ 	struct net_device *netdev;
+ 	struct can_frame *can_frame;
+@@ -543,6 +544,12 @@ static int pcan_usb_pro_handle_canmsg(struct pcan_usb_pro_interface *usb_if,
+ 	if (ctrl_idx >= ARRAY_SIZE(usb_if->dev))
+ 		return -EINVAL;
  
- 	btr0 = ((bt->brp - 1) & 0x3f) | (((bt->sjw - 1) & 0x3) << 6);
-@@ -405,7 +405,7 @@ static int pcan_usb_get_can_channel_id(struct peak_usb_device *dev, u32 *can_ch_
- /* set a new CAN channel id in the flash memory of the device */
- static int pcan_usb_set_can_channel_id(struct peak_usb_device *dev, u32 can_ch_id)
- {
--	u8 args[PCAN_USB_CMD_ARGS_LEN];
-+	u8 args[PCAN_USB_CMD_ARGS_LEN] = {};
++	/* the number of data bytes depends on the record type */
++	if (!(rx->flags & PCAN_USBPRO_RTR) &&
++	    len > pcan_usb_pro_sizeof_rec[rx->data_type] -
++		  offsetof(struct pcan_usb_pro_rxmsg, data))
++		return -EINVAL;
++
+ 	dev = READ_ONCE(usb_if->dev[ctrl_idx]);
  
- 	/* this kind of device supports 8-bit values only */
- 	if (can_ch_id > U8_MAX)
+ 	/* reject records for a channel that is not (or no longer) set up */
+@@ -556,7 +563,7 @@ static int pcan_usb_pro_handle_canmsg(struct pcan_usb_pro_interface *usb_if,
+ 		return -ENOMEM;
+ 
+ 	can_frame->can_id = le32_to_cpu(rx->id);
+-	can_frame->len = rx->len & 0x0f;
++	can_frame->len = len;
+ 
+ 	if (rx->flags & PCAN_USBPRO_EXT)
+ 		can_frame->can_id |= CAN_EFF_FLAG;
 -- 
 2.53.0
 
