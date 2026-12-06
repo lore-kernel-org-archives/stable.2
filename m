@@ -1,89 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796585721;
-	b=f6O9VTGiPxZdDJACOA2i5dG68IrF8Ty7tnuufWdyU7C3LMYWQpbLOC2Sgj0/2t5BT0Io
-	 kruwwsO7V6KOB2QrTlsR9t5ZOZ2X+89XmrRDjw2YHTjko0vmuGLjRHAG+/c6mAjwWi6UP
-	 2zH0AIXzlFFkoxiznGqcp7o2jmD7ogM/4Hhls1Ki68piuwHCWKPzxngwF7LQIRw6F7/id
-	 vq3qw4vVgwbRqYuQoBI3hbeNxzqq+MupBzhy3RY/C6mjio6SOYtRY+ZJRk39HOUx0ptCU
-	 TdSjh/NRB3A95XH7tQr7xr5loTjUQk27UY1RFWG7ICcSbjhYX4zIVzboMuyMfmRtYwQ==
+	t=1796585852;
+	b=E33cZ7uI7vJGVBEQxPl214kMEFoMKY6B94Yt0N06y7n8VfLI7MNU02n9mC2OsCwIM/ed
+	 V2PZ0RCiF1+/cjLtmkIBaayHbxQTjY4CWsx1SreOHgMergnFmzYyUeuXVLwSUyW/WxwHa
+	 rc/aeNXOIEVQZKYgi41V8EYcjErRObuMxbIa9Y8Qbfp9yWTb99UbjE1tb75MQ+rF/njti
+	 VFfVsKoNfLMgQcEYYBABl604uT5KZqFLY7owimquS6l3N+6EvFuaRYHKfamCig2CRiPHd
+	 ZVdHR+mHaTrNha7X6DkgYCvpt5Nmt6+1pqTvAc/C24QUPjMfBI4F+MhjyQ/z92Fuybg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585721;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=RJ+gNJLpOK5rCoYGvK2bumoi1zPSl+hZ9ADn8x/kUms=;
-	b=Lc6VyOMPp1g7zYK2TvXv8ZDgEmzVY2tWMf9Zuo8Ugr8NT3AZXM8MCX1MAxf54va8deCN
-	 FmqZPbd5L9ECd7cE6YVoV//kKzpbtyrF9/A4Bp4p1RiQbT95+Crqy9dkc86VckezuzY/0
-	 NjKiMDvhJujL1NWJnYLB3gT6py4Atgcry73DrNF/mYYIcZTNgWDXHs/OWgDXmfjUO1kLh
-	 EKDhwOj6oYdQK/JuwjK1k9z5Q0mablXo7fxMt/6Nl+xN/xiT3H75RTrmemGX7quMHgksq
-	 Tx91hN/pF41IvsRwpna57fnFO/AymLhmMwpopdHHZfoKGp1dfzqVdj+eV5fABPd1mog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585852;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=twrtOfMe4P5OY/FRh9QwNXhlFrTZSRrR0fHoDLsAev4=;
+	b=gWBshdO3yW9tzZwVof+sD4IQgQIS4qHKgRUoko+YngQ0dbNbGzUezGzq9TTX6UanIpxG
+	 smazYsT0sLZ5Ewv01TiHwI4aX0ZNKQZTqJFygCC4hCymKro/OrNyxtn1UImZzi1SHYpbj
+	 QGOi/mJpyPbf9Fa8aB2AsXmSHWHFEQ6nj0TPsjfytJrJvwKF+NioFi2sk/jbChfsGEy80
+	 GZnEn790IrQfabgszSgRfExYjjKkeTFvD50JFuoglLyZnwTMNPmYU1b0cVI0uP7A6ZCmb
+	 FXr5u4F7E7GGX6py9N9att+ZiUOK1NXpaK7rk/o/pDpwoG4ShcvpdUPSm5pBAH2sNBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z6dDWYqV;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPTB0CQt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD21606A324
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 19:35:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAD21606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE19606A322;
+	Sun,  6 Dec 2026 19:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z6dDWYqV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796585720;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=RJ+gNJLpOK5rCoYGvK2bumoi1zPSl+hZ9ADn8x/kUms=;
-	b=Z6dDWYqVQJdQbIWsY7r6Gn8K+bmyKiNRTAwHILHw4wdYV97xVQdGBMH9tpZWZbifsrTRaS
-	n/UTGDm2xA05riOw7b6ffQaE/HlVvRTgMYnQ1DZbYznQcKTwtEMofyGrivC874acsSCKjy
-	3O58txaWAluCm8vDztW7yxAiOtnYuQQ=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-664-rL_GtSbwPMOjzjuBH9JIFw-1; Sun,
- 6 Dec 2026 19:35:15 +0000
-X-MC-Unique: rL_GtSbwPMOjzjuBH9JIFw-1
-X-Mimecast-MFC-AGG-ID: rL_GtSbwPMOjzjuBH9JIFw_1796585713
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 37CB01954198;
-	Sun,  6 Dec 2026 19:35:12 +0000 (UTC)
-Received: from tokka.mynetworksettings.com (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 366DD1955F05;
-	Sun,  6 Dec 2026 19:35:08 +0000 (UTC)
-From: Thomas Walsh <thwalsh@redhat.com>
-To: parri.andrea@gmail.com
-Cc: bernhard.thaler@wvnet.at,
-	bridge@lists.linux.dev,
-	coreteam@netfilter.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	fw@strlen.de,
-	horms@kernel.org,
-	idosch@nvidia.com,
-	kuba@kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPTB0CQt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DDE01F00A10;
+	Sun,  6 Dec 2026 19:37:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796585852;
+	bh=twrtOfMe4P5OY/FRh9QwNXhlFrTZSRrR0fHoDLsAev4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=dPTB0CQtMf+i46If+X6sKrAC91u8SeR2oYhqX8ijQ0SQmkgSXJdLnY/rw6ZKlMeYx
+	 HMkUbN4c6tMNNCyli2pglr4bVXJwxWLHk4UlazKhosM4vcxeFaEed6+NSzn8L4zSov
+	 tCHhvRgPfI8aRawOX5/7XI7Cl05dTTLu9R6EFXPXXYCgDyf3aPeabfmGc08tqIzeGl
+	 i7plxDyJz5YiviNpQ06F4hDnkedbO/Rm3kJfsq5t4fBXarFKsT9icplDkGaHlF12bg
+	 PnFKJ/gR/nKbqz9tDqSH/udyBA5+8qmvIHeOnwOL+weDu7kc2xphr5poaZV0UlILZB
+	 FYN6wfb6keLrQ==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Yige Jiang <yigejiang86@gmail.com>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	netfilter-devel@vger.kernel.org,
-	pabeni@redhat.com,
-	pablo@netfilter.org,
-	phil@nwl.cc,
-	razor@blackwall.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH nf v2 2/2] netfilter: br_netfilter: clear stale VLAN tag on refragmented packets
-Date: Sun,  6 Dec 2026 14:35:04 -0500
-Message-ID: <20261206193504.256703-1-thwalsh@redhat.com>
-In-Reply-To: <20261004212429.3648-3-parri.andrea@gmail.com>
-References: <20261004212429.3648-3-parri.andrea@gmail.com>
+Subject: Re: [PATCH] soc: qcom: llcc-qcom: Unregister the EDAC device on unbind
+Date: Sun,  6 Dec 2026 13:37:24 -0600
+Message-ID: <179658584171.2764422.12885292387026692695.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202233909.fe2f84b3eae2.llcc-edac@gmail.com>
+References: <20261202233909.fe2f84b3eae2.llcc-edac@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,31 +62,28 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-Hey all,
 
-Apologies for the duplicate reply; I didn't realize my previous reply 
-accidentally broke threading, so I am resending it properly attached to 
-this thread.
+On Thu, 03 Dec 2026 03:15:46 +0800, Yige Jiang wrote:
+> qcom_llcc_probe() registers the qcom_llcc_edac platform device but
+> keeps the returned pointer only in a local variable. Nothing unregisters
+> the child when the LLCC driver is unbound.
+> 
+> The child's platform data contains pointers to the LLCC device's
+> managed regmaps. Those are freed on unbind while the EDAC device
+> remains bound, so its polling work or interrupt handler can access
+> freed memory. The remaining child also prevents its replacement from
+> being registered on a subsequent bind.
+> 
+> [...]
 
-I wanted to provide further justification and testing feedback for this
-patch.
+Applied, thanks!
 
-This has been tested in an environment facing issues with packets > 1473 
-bytes.
+[1/1] soc: qcom: llcc-qcom: Unregister the EDAC device on unbind
+      commit: 1e5bbf63105d0b367efc6df0bf87c7fde0f91995
 
-Prior to this potential commit, when bridge-nf-call-iptables=1 and 
-bridge-nf-filter-vlan-tagged=1 are set, the first returning fragment 
-was untagged, while subsequent fragments contained an 802.1Q tag.
-
-Since the IPv4 fragments are forwarded through an untagged bridge port, 
-they must be transmitted without an 802.1Q tag so the destination 
-namespace can successfully reassemble the packet(s).
-
-This proposed commit solves that issue and we observed no issues during 
-testing with this change.
-
-Tested-by: Thomas Walsh <thwalsh@redhat.com>
-
+Best regards,
+-- 
+Bjorn Andersson <andersson@kernel.org>
