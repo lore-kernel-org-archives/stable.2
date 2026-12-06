@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796574809;
-	b=lnOdozvt+L2OFOdQS8yZANVq3yMnqQVBfVPkxCKd94ElbgAzL5Cl5LG9DgX2S3mrAVPr
-	 58A/OUl2XKroHlPDyGgwOLP8DDBsanJHaeUvGHXdur4ZTonSEr2JdSwULdQDOypsqGal5
-	 V0fYiMG51/efGXsl+Gw1b8QQULIRqiHDx+KZhvgRn3cmtzYyE23oc1W7LykD987uDNrUl
-	 EAeIIMAKzJqNUP2YCDLUzMFklMcdw/0aA18aeT3bmGQmehD6zAuqcb65wGZt/jvSi+5Tn
-	 MP6vt3Y4uy4O8kZosHHq85VflTtoh7l2cEt/V5DzvVprEkvTqVBIr1My7t0LGczCRuw==
+	t=1796574972;
+	b=uH4xEPR7170djvoLKbTPAM4RRshOdBers9x9Up3RzXeWzLZ9IwftHQ28or48Cavz5Wt/
+	 /uxu+053eIRC0lpLyCNJTfmlKtsY3iC36oXW/Uzstor94G2583V3JCpCZu/y2cp1ttLBr
+	 u0kpiZmbNcqQHKH9uwgLZytioGoTvR0EAaHmhKbP+M8Ejd6P91lmIm3d6Em2B9CG4cA3N
+	 TgJPUaFt4zsWbXkoMTjDC+JeIhV4VSPOplX4AfbeEK8HKZC3C4DR1YRrpdKe9Sfh6OALf
+	 apT71mchubjupMt52MQTANJ1wgHVPNdLvmQCOQ2ZR4OFwHoqUGJmklkdU4DTKENoHhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796574809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796574972;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=xibqGFDmQ3rULu1cE9qxDq/Pc0nZWI6qSRQgmEVYBHA=;
-	b=WpYuIV+onMGuuf0wBKBIJ1efZzTpGkhfexHeFf3+yohUigVEAhOB8iOOuwHHXb4dJ5fO
-	 rmjdflonZPYfvd02zZ5ZBrCFiR7yRxl1l/hSttxm5xDlrl9VQgmNqxeGdx8MV5CCsdGll
-	 K0T04ns+S+KVZIlBffXd9iQ3hWTjU4TAREwYJvMYDt8EzrCuCURUQ8J1443vyTf4DyhlI
-	 V6qF6jzNWWMG/q3URlkvOi4Yvq5D9R1UYcaoqMob0smVkhgkuqkzO6o7skKR4VZ1ABCvp
-	 cQBquu57mRbhlqvEWkN0NXt+7kr38f6Wua3d6IbJL8fboUtq7Fbo/hSWHJpVLvqDCdw==
+	bh=tbtluP4rnTOK+lv1EallxLcMruW4YsWi4Tby4iJDCRo=;
+	b=2cO8m+SwM9KQKG9xcCqtb1/TkV6xka3QjlbIAcsxO2UCQ7iq0vBKhFnyt07hjm4ycDvw
+	 8+MIMs20MLsLMABLc2LP6C7HJMEuCWzQ4wvHiRJcSALQsrk3xhQoyKc8C5OSGwD7fvWcK
+	 OeE6v3/ccT80C5aJZ/UG3Bo1ZKLWoqvhtP4ZCYcBOjbR30Jg5icus7Kk8VwsrhY4EMe02
+	 u6pcjX6iM/auDs3FmeK1z60addfoHLWnDUsfLCt+7i+qV5qH58wD1aDGViOYDpklLTTs6
+	 Q3kskZDpmG3oZ/jdYPmR/gruPXFRXzpnjpxhvpRY8o28gG/KyUFZqeymI5FVzFYZz1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.xidian.edu.cn;
 	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
 	arc=none smtp.remote-ip=162.243.164.118
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C11BE606A31F;
-	Sun,  6 Dec 2026 16:33:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C11BE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AF3EC606A680;
+	Sun,  6 Dec 2026 16:36:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF3EC606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=xibqGFDmQ3
-	rULu1cE9qxDq/Pc0nZWI6qSRQgmEVYBHA=; b=Vm2UdgjuRckugqXGZLfZdmxZFF
-	Akv7yF5DgRdGjgKd37a91K1RUjzQsYgqC5tGtYI91Xsv7Pd2i1aH8DK0l23IZ5ZY
-	PEXrSEjyzwgXuK16fgRK1A8VSv0zL6StpMTeZaWHfE2E5FCK1ZoQGAnFXh8bbwkL
-	usqLMORgZXRtJ2Rhc=
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=tbtluP4rnT
+	OK+lv1EallxLcMruW4YsWi4Tby4iJDCRo=; b=yskdIFkkog5jKaJBb9eDtgpiZG
+	vdLp+shfY9npQJ83PIqyRrXH8XpjHhgiNP0OXk62JsUvdotsknf20G1Rpy/Qzka9
+	eHjBtDCzgSrqyPQiFJ9h9tqysq37VEZKft1MCJ29jQrgyAAGrSJapc9WeOO5C2Sj
+	83oOK+ylGhimAJmrU=
 Received: from user-virtual-machine.localdomain (unknown [113.200.174.72])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkD2u5JUjhVrC38AAA--.515S2;
-	Mon, 07 Dec 2026 00:33:24 +0800 (CST)
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAWPJL2jhVrn4AAAA--.471S2;
+	Mon, 07 Dec 2026 00:36:06 +0800 (CST)
 From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>
-Cc: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
-	linux-media@vger.kernel.org,
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	Bin Yu <byu@xidian.edu.cn>,
 	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v2] media: stk1160: keep the payload inside the buffer
-Date: Mon,  7 Dec 2026 00:33:24 +0800
-Message-Id: <20261206163324.3371-1-25031212351@stu.xidian.edu.cn>
+Subject: [PATCH v2] USB: serial: cypress_m8: fix write URB double-submission race
+Date: Mon,  7 Dec 2026 00:36:05 +0800
+Message-Id: <20261206163605.3589-1-25031212351@stu.xidian.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -59,10 +59,10 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkD2u5JUjhVrC38AAA--.515S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxXF4kJFWrCF1UCr47CrW3KFg_yoW5WF18pF
-	W5trWDtFWDtF47Gr1kJa1fC3Z0va97JryUGr47u3ZIyr15XFnYvFW3Kr109w15Jr1xCasr
-	tF4qg3sxuFWj9aUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:BbQMCkAWPJL2jhVrn4AAAA--.471S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxCw1UXFW7Jr48tw47tw4kXrb_yoWrWF43pF
+	WSkaySyaykZr4jvwsxJr4jqr4UA3Z8Xry3Cry8G395AwsxA34UKw1Skr90gFy5Jr9aq3yY
+	vF4qvrW8C3yUArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
 	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
@@ -76,30 +76,43 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxXF4kJFWrCF1UCr47CrW3KFg_yoW5WF18pF
 	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
 	JVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
 	IYCTnIWIevJa73UjIFyTuYvjxU3b4fDUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUTD2sVdX8KMAAAsW
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUTD2sVd14JzgAAsL
 
-stk1160_buffer_done() reports buf->bytesused as the payload of the
-frame, and bytesused is a running total of the bytes copied into the
-buffer.  The total only matches the frame while a frame consists of
-exactly two fields: stk1160_process_isoc() restarts the field at every
-0x80 and 0xc0 marker by resetting pos, but it leaves bytesused alone,
-and stk1160_copy_video() then writes the new field over the very same
-lines.
+cypress_send() is called from both the tty write path and the
+interrupt-out URB completion handler.  It uses priv->write_urb_in_use to
+ensure that only one write URB is in flight, but the flag is checked in
+one critical section and set again in another, after the shared
+transfer buffer has been prepared.
 
-A stream that repeats the 0x80 marker therefore copies a third field
-segment over lines that were already written, while bytesused keeps
-growing.  Each segment can fill half of the buffer, so bytesused
-reaches 1.5 times the plane size and the WARN_ON_ONCE() in
-vb2_set_plane_payload() is triggered; a long enough stream can even
-wrap it.
+Two concurrent callers can therefore both observe the flag as clear and
+submit the same URB twice.  The host controller then tracks two
+transfer descriptors for one URB and the second urb_priv overwrites
+urb->hcpriv.  When the first transfer descriptor completes, the
+giveback frees the second urb_priv while its transfer descriptor is
+still queued on the endpoint ring.  The next submission then writes
+through the stale ring entry:
 
-Account for the part of the buffer the frame actually covers instead
-of summing every copy.  Setting bytesused to the end of the copied
-range keeps it within buf->length by construction, so the reported
-payload stays valid even when the device repeats a field marker, and
-the videobuf2 check keeps catching real accounting mistakes.
+  BUG: KASAN: slab-use-after-free in prepare_transfer
+  Write of size 8 at addr ffff888012dd1908
+  ...
+  prepare_transfer
+  xhci_queue_bulk_tx
+  xhci_urb_enqueue
+  usb_hcd_submit_urb
+  cypress_send
+  cypress_write_int_callback
 
-Fixes: 9cb2173e6ea8 ("[media] media: Add stk1160 new driver (easycap replacement)")
+The stale transfer descriptor later causes a general protection fault
+in xhci_td_cleanup().
+
+Keep priv->lock across the in-use check, buffer setup, and draining of
+the write FIFO, and only set write_urb_in_use when a transfer is going
+to be submitted.  Data and line-control updates are queued under the
+same lock, so a concurrent cypress_send() either makes it into this
+transfer or sees the flag clear and submits the data itself; no wakeup
+is lost, and the URB can no longer be submitted twice.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Co-developed-by: Bin Yu <byu@xidian.edu.cn>
 Signed-off-by: Bin Yu <byu@xidian.edu.cn>
@@ -107,40 +120,75 @@ Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
 Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
 Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 ---
-v2:
- - Fix the accounting in stk1160_copy_video() instead of clamping the
-   payload in stk1160_buffer_done().  The clamp only silenced the
-   videobuf2 warning, which already clamps the value by itself, and
-   left bytesused counting bytes that were written twice.
- - Drop the claim that gspca_frame_add() does the same thing.  It drops
-   overflowing frames per packet and only trims page-align padding.
- drivers/media/usb/stk1160/stk1160-video.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+v2: Keep priv->lock across the in-use check, buffer setup and FIFO
+    drain, and only set write_urb_in_use when a transfer is going to
+    be submitted.  Setting the flag before draining could strand data
+    or line-control updates queued by a concurrent cypress_send().
 
-diff --git a/drivers/media/usb/stk1160/stk1160-video.c b/drivers/media/usb/stk1160/stk1160-video.c
-index 020b75fc5b2d..e93b0a739cfd 100644
---- a/drivers/media/usb/stk1160/stk1160-video.c
-+++ b/drivers/media/usb/stk1160/stk1160-video.c
-@@ -167,7 +167,8 @@ void stk1160_copy_video(struct stk1160 *dev, u8 *src, int len)
- 
- 	memcpy(dst, src, lencopy);
- 
--	buf->bytesused += lencopy;
-+	buf->bytesused = max_t(unsigned int, buf->bytesused,
-+			       offset + lencopy);
- 	buf->pos += lencopy;
- 	remain -= lencopy;
- 
-@@ -212,7 +213,8 @@ void stk1160_copy_video(struct stk1160 *dev, u8 *src, int len)
- 		memcpy(dst, src, lencopy);
- 		remain -= lencopy;
- 
--		buf->bytesused += lencopy;
-+		buf->bytesused = max_t(unsigned int, buf->bytesused,
-+				       offset + lencopy);
- 		buf->pos += lencopy;
+ drivers/usb/serial/cypress_m8.c | 24 +++++++++++-------------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
+
+diff --git a/drivers/usb/serial/cypress_m8.c b/drivers/usb/serial/cypress_m8.c
+index 78fb1389b34c..560f25866d28 100644
+--- a/drivers/usb/serial/cypress_m8.c
++++ b/drivers/usb/serial/cypress_m8.c
+@@ -703,13 +703,11 @@ static void cypress_send(struct usb_serial_port *port)
+ 		spin_unlock_irqrestore(&priv->lock, flags);
+ 		return;
  	}
- }
+-	spin_unlock_irqrestore(&priv->lock, flags);
+ 
+ 	/* clear buffer */
+ 	memset(port->interrupt_out_urb->transfer_buffer, 0,
+ 						port->interrupt_out_size);
+ 
+-	spin_lock_irqsave(&priv->lock, flags);
+ 	switch (priv->pkt_fmt) {
+ 	default:
+ 	case packet_format_1:
+@@ -730,17 +728,18 @@ static void cypress_send(struct usb_serial_port *port)
+ 	if (priv->cmd_ctrl) {
+ 		priv->cmd_count++;
+ 		dev_dbg(dev, "%s - line control command being issued\n", __func__);
++		priv->write_urb_in_use = 1;
+ 		spin_unlock_irqrestore(&priv->lock, flags);
+ 		goto send;
+-	} else
+-		spin_unlock_irqrestore(&priv->lock, flags);
++	}
+ 
+-	count = kfifo_out_locked(&priv->write_fifo,
+-					&port->interrupt_out_buffer[offset],
+-					port->interrupt_out_size - offset,
+-					&priv->lock);
+-	if (count == 0)
++	count = kfifo_out(&priv->write_fifo,
++				&port->interrupt_out_buffer[offset],
++				port->interrupt_out_size - offset);
++	if (count == 0) {
++		spin_unlock_irqrestore(&priv->lock, flags);
+ 		return;
++	}
+ 
+ 	switch (priv->pkt_fmt) {
+ 	default:
+@@ -751,13 +750,12 @@ static void cypress_send(struct usb_serial_port *port)
+ 		port->interrupt_out_buffer[0] |= count;
+ 	}
+ 
+-	dev_dbg(dev, "%s - count is %d\n", __func__, count);
+-
+-send:
+-	spin_lock_irqsave(&priv->lock, flags);
+ 	priv->write_urb_in_use = 1;
+ 	spin_unlock_irqrestore(&priv->lock, flags);
+ 
++	dev_dbg(dev, "%s - count is %d\n", __func__, count);
++
++send:
+ 	if (priv->cmd_ctrl)
+ 		actual_size = 1;
+ 	else
 -- 
 2.34.1
 
