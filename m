@@ -1,78 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796519794;
-	b=yGI8atb4jKWNy5+IWj/Y3JbscOUIj93a+/ogE/vH++z5VehszghBDyUMfJHFOgBjkLuH
-	 EcYEpTi1lx/JXlLE0Hi+BMTG6uuDexUiQFStqDRXOIanRJSplX0e4X9f0PJQyRIGOm/Zf
-	 E5Rh8C6y9XQOyYK0VBdiN/xLu4Q7ygRBKDmGP/vfWXY0pxQLOpaZMNuAqZ4DqT8DgvWEs
-	 CdcNZT0cUuaUVdxnbmsRHgv4JdZ3sq0HlwYAp5vmTNk3+Jxh02PtxfPRVQS2ikVdfF9Wd
-	 38ydzOVUgAGHHy7355aVe+0mihhvkOaLnTbAOOaidB9u1gKqeDnW+MPVmEKHUlh0Llg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796519794;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zTmeLb9R/sJDB247F0QanD1urk/3O/7EA/6emhC65eU=;
-	b=sKTvEbAJK2FXRPwRXhWg7tFlRx0aDtqrozLavKN9nIv4ZvKE0ww928zmKdfdrmUULvey
-	 /ezBAOwSNmpUBsMbMzLM+r35wtgWKM+1FXYvVVp5yz/GSIx97iWKNg5kvGkSgj+CNQLnd
-	 vDHu7ttewlxkYurfBdmNgdVOFxjUDetMSBl5JUo/M0X5RZhs72qCA6fntGjElM/QfP/jg
-	 kk9cOCHkEqOQkPPq9aLfsnxSfdMiCyG8ACFtiF4jIMbhbIhq2/ld0swj4E3bMRsEdYtDu
-	 6QAkyugL131qUl7vQ3FCuvKlvgVR2/vgr5/UMfHFO/WEBVWABVqV6uwo4jSBq9zFKbQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LVL8y31D;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796520473;
+	b=T2/OmoE2TJglfttVflpzVJDoRbdeGKwZiz1hOwJe/JyNA4WABx9UnpZKzT/h2FH2Y8uq
+	 zWC0XMn0g/5bFgNskEhasA8x8X7KR6PlEU7K2TcCqOdY367O1c7bZcBsGnewFoEe2sDtm
+	 JbOuYXEhEu/5ye5aWA9YWIriwieuyarxsDOIxx1c12ONEMuy2avLpd+oEnrKZfeYgryZI
+	 PzTDUtNxs2D2ZimEDwPwza8QplPbeh15ssEp/rUGehxEYwzi4eUhTzJwi76v992N1AR44
+	 PcaSoAmBt/kUa89zxpj02Gn6cqyEGZN1Nnpl+25TyXNjxr27UVWnqWz5+oY/5328mLw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796520473;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=jqj1Ud0U9nXChcjlmvWTlEQNiZPcWzMTUS+SXxZc5dE=;
+	b=5qCARFBwtEMFajpAVvfP0olHob488/F8XkdZ6n0qwJdQJWgwEMh5jwqvUQnN27T4mPVM
+	 6AMWMbUSlQU4rOMwFpDaOsCcuEePIUKAR1VVj7fHZp59CQGFeXwfshMuG3/aizJPP4aAY
+	 jyDSoD+qzN3V1mTMe9gqeubWw8i2OD2i3IxpNhDyu4MKux8vB+i+niV9T9HrLG8zwut4E
+	 b3q1Iwl/6Oa6dkC4NR6BLuJFi/PEwYpYiMfcYuWxAyjMMnlIo4NnFA1Jwz0UxiV8jaKZX
+	 8VjLP29y0PAmlFhlo6nsNgkuiyImMe25flUHEg+qVS4bllgGRAp2MORoS5KEC1cyGPg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=seanlyon.dev;
+	spf=pass smtp.mailfrom=seanlyon.dev;
+	dkim=pass header.d=seanlyon.dev header.i=@seanlyon.dev header.a=rsa-sha256 header.s=fm2 header.b=jyCAEsXb;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=l9gOKtD2;
+	arc=none smtp.remote-ip=202.12.124.144
+Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87AEC606A31F;
-	Sun,  6 Dec 2026 01:16:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB48E606A321
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 01:27:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB48E606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=seanlyon.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seanlyon.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LVL8y31D
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796519794;
-	b=SRpJfyrybxpcQPTpKpvT0b7odEKheYEDY/sokwcN9B21Ih35c1P8DgLiV6UlDaVwNsBK
-	 LJ4/6tBAzR1ZThbVTHDq6dF+/VkQswtEKSwK7UQS9ZOlpQewWHFdUMB01adNPyISHFs5f
-	 h84ScP8hKPhp34XCoeZuVNtc7/Gvzv139K4IOCO0HUpsDDLWGYpzlJ6zW4kAl8Sd599fa
-	 L3/46iVMme2Ou8elfhfClImQWCzvs6ZCa9wHKN7UEFXWt/dLCJK+5ZI8XDX066l7kzg6Z
-	 f+GYb1k/STbGR8n7Ed28s0AqBa9rVdDJAi5feLWpIn/g/VGnpkbkobC+XmbeMfsqGGA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796519794;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zTmeLb9R/sJDB247F0QanD1urk/3O/7EA/6emhC65eU=;
-	b=e5qoGfUyOQsFDWEs0FtFzsjbFp1XaYAL9A1qnGrKAKq+3zRp4/A6FqoiO+VTes8R1Y4y
-	 iJmmWybZqRIhQe3lYlLo7TpmrDf1/otu3+LAODR8+AXbegZCtSRnbBbZ7lBOex5qtNGaZ
-	 6UMmdek0MvRtehmsUS+qQQ3wsFaenPFLU00eTWozUxUgRfxsVhr9Mhl8FBrXmEKailAK4
-	 9mRTFKOD0rxvofNptxOLb9uGqvsazk1HuxvgHuvvC0KE34sztJAm/f0uYZ1OFfAI5Mh1R
-	 o8btZELwg5lCiJSktYF4hZWdlUJKfK5SpHYaocrNV5xNxOCA/3qoda7Dm+qqD/w98qw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7947B1F0092B;
-	Sun,  6 Dec 2026 01:16:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796519794;
-	bh=zTmeLb9R/sJDB247F0QanD1urk/3O/7EA/6emhC65eU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=LVL8y31DD3LAC2MtMhEuwx6zx476jqqJLurE+QBorTi+SMXcjTGhXeUVQp/GBx9dR
-	 1Rm86B4so9x5z4ig+VdluFZTDfbMFupnAmiU+88sdtzg3c0lBaXP28Q3Lrh6X8YDnv
-	 iZ+4BqCrGjv5uAVaF2yT/Kdjw4RvW0WM8g6QAeWJexnStzySESPG8cXIEwkYZzrP4n
-	 kdTZ4NJI14NuWGA54FYdrB5q8IjQy1j3X4l3eCEESxOAcCL5YRTQeDrkXkxCtdhNX7
-	 aKAkmsbXgffBvZ5LHgMD1mX51Lv4zgy40MQlV8iYH+ewizx+5iJ8d1E036NrKnv9iE
-	 PsBCVmlgZiz0A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EBA6F5053D;
-	Sun,  6 Dec 2026 01:16:32 +0000 (UTC)
-From: Muhammad Abdullah via B4 Relay <devnull+abdullahamjaduae.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 20:16:29 -0500
-Subject: [PATCH] smb: common: compress: fix LZ77 match length on big-endian
+	dkim=pass (2048-bit key, unprotected) header.d=seanlyon.dev header.i=@seanlyon.dev header.a=rsa-sha256 header.s=fm2 header.b=jyCAEsXb;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=l9gOKtD2
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.stl.internal (Postfix) with ESMTP id 0F3781D000ED
+	for <stable@vger.kernel.org>; Sat,  5 Dec 2026 20:27:52 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-03.internal (MEProxy); Sat, 05 Dec 2026 20:27:52 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=seanlyon.dev; h=
+	cc:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm2; t=1796520471; x=1796606871; bh=jqj1Ud0U9n
+	XChcjlmvWTlEQNiZPcWzMTUS+SXxZc5dE=; b=jyCAEsXbSvjwh2DvTVrXB15w3D
+	TFvqGLCrCT1u3jTct9NcRXZR3OZfZx97U9VTda6iU1oBA96heybb64WnSCi//i+J
+	fWvCxmpcVHyaFtirR8JTJ1VDq1y09vpXD46Yst9izlYPf1iyCNBzejIolstrj9T1
+	AJzK8oHo9mUsBFMigyYfFofHkvpsZYvwVYXOXyvWMRsAOACWRMWYItM1G+lIpdbp
+	1iQ63NZ30cSLD0J31zGpfCWelYCjE0y9iSxRGMhq77nDfvp2GO5cgCvIo2t62TAn
+	RL1Zaw3jKog2Jkk80g4uXNc0UH+ov8qQX+fMt3c01XBPOd3IJ0uK5LRPtV1A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796520471; x=1796606871; bh=jqj1Ud0U9nXChcjlmvWTlEQNiZPcWzMTUS+
+	SXxZc5dE=; b=l9gOKtD2KUfxOp9wVc8d3WLGlD8YrO4FSK6RFnW3axAyaoAPYN7
+	Qe682WbJkbbmnax2hRsA7FkkfnWnWVwffgDrxUr7Pd2t7mNKy9yB1VluFaSUdeXX
+	Hrryas0BGRdCHuDjMCtKtb6mtV2zRqZgT+FvGnZXXclWqWkIAxfaUccFcWjpc9Sy
+	nWrG0LLfedYTNE9zzOFxt5xUCg9/PCojtnD2qCumSjMNrP2c6RSFoa+1wj9ISW3m
+	tZyzYd26VD+ySKFnW12znVGNOxPxAO0XF+2H/od9qtbkaxmf++W/UprC7um56OyC
+	hBoA1empnElfVZZJbB7pojR6jWh3NclLA0A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=seanlyon.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796520471; d=seanlyon.dev;
+	mf=PHNlYW5Ac2Vhbmx5b24uZGV2Pg==;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:g0LoqP70s984K1pHZ39tURJ3ADOq+OPSA+QENQs4/lW9na8
+	Tjas8jBcEmjbuhPhU9Xo2KCs9vqKQAdsx4YALWzxHyupuBqUTlVAeLF/XADUyew0
+	apJdQsDvU3uzr8zf4tSHJMI7yiQ6wbNpFly3HDBsKPnkuEoySyA477Vwx2tQgf3N
+	GMGDqz/nbPhs0M4z1Z4dyjUpyCYL6Qbkpos61Hulna8kOiK0d4oFf6J9tJDxBG4k
+	z0+D95bhY5N+Ht1W5N9Is9I1gJJdD9981AhYS0RvUAAe6+zQVOxe8WLlN/yOVZ8X
+	Q8xklLAxYqabai4pzmOBeYraD5lbDG+KUGPjgBA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:qAI46TlCNa0EktMjVR0ccjyUpiBv9jOleLRgv3R/5yo=:qHBBR+F2E9kxhOPdvoB7IPf9VxKSQB62n7yOZKcNkws=;
+X-ME-Sender: <xms:FroUa9DpsQhB9N8GfCyzNEgvS5iLuEH1AcNmLOWNoGk4B1qTTQlq4A>
+    <xme:FroUa3a8lFOGM7jEdOwCHun6QHA_QRNjTlQs9QteGeAfmqOxchentgeTQ7gs5B3kw
+    akXRlGRbixmy67l-jMwFRtdFcKiyGxJ4plo0PPhVizKDo70nqi4ZXjp>
+X-ME-Received: <xmr:FroUa0EpglHWdvlEf0L-X2mTXntpecSUQJrfUCOINB1uor5fYTp8cRf0kVDkShfI9wXik2-tJllkMVYCHsw09Q02On8>
+X-ME-Proxy-Cause: dmFkZTGOpFPkMaODXLNdpCSJyEbYX2VFl0ink43sVjl7Wpcd1VOjUxoRBLBS1VP9PsXkZF
+    WgnjWsf3LHfDE6vGnyc3zQtw+hdlEaVQXyP/3cbgk0DvGyqcNP9UWNk0d5ndydxoLFmGRb
+    bFReiwcvuGkh9IFpABeG+ejxnJUfdb51xMfnx94YBQXvHkvwlsuuV1tAIpFEEzLQuDrFu9
+    uFBYpMaedWWioFZc93VRo14OXzCzoS24M+P8FQaYSKeKd++OCc8AVl9AGJXI3xbOsJp92T
+    TadmGhTbT+W8oq8CHXS2g2yHjTGSVwkpuOWe//I/DPuSjPC+e4BPNpnpZ8AK6mV8qSn6H/
+    8hJimIur7QefpL2PtXfZYF0v4dtCxACuB7V6h1CZN5ywcgAOK0RCHuESZhnNn4lnwAHsk+
+    xhdQLgSwazSZ8wXaOEfNlec77lG+Pf+LD5oeVZJRlTDfNCoYPy4zpab0QP7Ay/0URHerx6
+    en+Aw5z+XgvotK/pSG4K8LERKX4zQkEZDZrb3cYE/QO37hJMBLxsk1YhNN0SSOjOnLn/0m
+    dhhO3piRkVcWHY14KcRu5uDYJ/qnt5fYPMrZCdHx73Av1qroVVCvgjvG2CoYYk7Hfao/i+
+    APns/DLC5eJ0i7nKNCve6j4QaiFrK+OMbQWuMiuRFrAcvs84sAYMFIfnqxig
+X-ME-Proxy: <xmx:FroUa7vg2l5EYAxGpUqNPIGZI3O2k7VKYQ0bDUYfB2TioxqE9jsebQ>
+    <xmx:FroUa6Jq6drFzUjhKXkur1S9X-MEF8_adzbmsqLlsmzATrxLuHVS_w>
+    <xmx:FroUa5OJ43Q6iClTeyv_GaCldKHQnSyobZcb-ppRNyPeFOE5v2fCtw>
+    <xmx:FroUaybHyYmUemFH1e8KlAsU8n2zULC74xhj-OVV-l6gwAARBLfGew>
+    <xmx:F7oUa0WbIJjjTH-lXkhr7aatE5g99tE0jKkdm_wid6KFtE7UbkWHyT67>
+Feedback-ID: i07c64b5b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 5 Dec 2026 20:27:50 -0500 (EST)
+Date: Sat, 5 Dec 2026 20:27:49 -0500
+From: Sean Lyon <sean@seanlyon.dev>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 7.3 000/742] 7.3.8-rc1 review
+Message-ID: <axS6FUGfvOj4rBsU@ncase>
+References: <20261204100635.034361255@linuxfoundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,119 +127,24 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-smb-lz77-be-match-len-v1-1-7482ced37d0a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQqAIBAAvxJ7biEXSugr0cF0ywWz0Igo+nvSZ
- WAOMw9kTsIZ+uqBxKdk2WIRVVdgvYkLo7jiQA11ipoW8zphuLXGiXE1h/UYOCIZS2YuUNpBaff
- Es1z/dxjf9wOFC59NZwAAAA==
-X-Change-ID: 20261205-smb-lz77-be-match-len-2ac2afac217d
-To: Namjae Jeon <linkinjeon@kernel.org>, 
- Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
- ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
- Paulo Alcantara <pc@manguebit.org>, 
- Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
- Shyam Prasad N <sprasad@microsoft.com>, 
- Bharath SM <bharathsm@microsoft.com>, David Howells <dhowells@redhat.com>, 
- Steve French <stfrench@microsoft.com>
-Cc: linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, 
- Enzo Matsumiya <ematsumiya@suse.de>, stable@vger.kernel.org, 
- Muhammad Abdullah <abdullahamjaduae@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796519792; l=3645;
- i=abdullahamjaduae@gmail.com; s=20261205; h=from:subject:message-id;
- bh=EU1O/DLWiw94V8f6+hIJ4x70r0SRhD55eQNrtt4K4u0=;
- b=FLCF5H8Zl9iMIyU8Ec89AQ43yfvuAYp1OyaBtV8s2u/kYDs2UidWut6cfqrX4uPKSz+Ae2AsI
- xJHYyzoEL+xC/ez+Xn8KkWAfjZ5mbZcx8HUfWi+EcEGAPiNqr/gw7Ma
-X-Developer-Key: i=abdullahamjaduae@gmail.com; a=ed25519;
- pk=ciHWxWm/8OnINg1pprAtCvXKv2Qn3wsuv3UxsnfA078=
-X-Endpoint-Received: by B4 Relay for abdullahamjaduae@gmail.com/20261205
- with auth_id=1758
-X-Original-From: Muhammad Abdullah <abdullahamjaduae@gmail.com>
-Reply-To: abdullahamjaduae@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 
-From: Muhammad Abdullah <abdullahamjaduae@gmail.com>
+On Fri, Dec 04, 2026 at 06:57:44PM +0900, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 7.3.8 release.
+> There are 742 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
-lz77_match_len() XORs two native-endian 64-bit reads and uses
-count_trailing_zeros() on the result to find how many leading bytes of
-the two windows are equal. This is only correct on little-endian. On
-big-endian the trailing zero bits belong to the last bytes in memory, so
-the function returns the number of equal bytes at the end of the 8-byte
-window instead. That number can be smaller than the 4 bytes the caller
-has already verified to match.
+Built, booted, and tested on hardware for x86_64:
 
-A length below 3 underflows in lz77_encode_match() ("len -= 3") and is
-encoded as a maximum-size match token of 9 or 10 bytes, while srcp only
-advances by 0 to 2 bytes. smb_lz77_compress() does not bounds check @dst
-because the output is assumed to never exceed
-smb_lz77_compressed_alloc_size(). That assumption no longer holds, so on
-big-endian the compressor writes past the end of the destination buffer,
-and the stream it produces is corrupt.
+- AMD Ryzen 9 5900X, Nvidia RTX 3080 (nouveau)
+- Intel N100
 
-ksmbd calls smb_lz77_compress() to compress SMB2 READ responses for any
-SMB 3.1.1 client that negotiated LZ77 and sets
-SMB2_READFLAG_REQUEST_COMPRESSED, on every architecture. A client that
-can read a file whose contents it controls can therefore trigger the
-out-of-bounds write on a big-endian server.
+No regressions found.
 
-cifs.ko reaches the same code for SMB2 WRITE requests when
-CONFIG_CIFS_COMPRESSION is enabled and compression was negotiated for
-the mount.
+Tested-by: Sean Lyon <sean@seanlyon.dev>
 
-Read the windows as little-endian, so that the least significant byte is
-always the first byte in memory. Generated code is unchanged on
-little-endian.
-
-The problem was found by building lz77.c unmodified for s390x and
-running it in user space under qemu-s390x, with the destination buffer
-sized by smb_lz77_compressed_alloc_size(). A structured input of about
-50 KB caused more than 200 KB to be written past the end of the
-destination, and most pseudo-random inputs failed to round-trip through
-smb_lz77_decompress(). With this patch the same tests show no
-out-of-bounds writes and every compressed buffer round-trips, on s390x
-and on arm64. The fix has not been tested in a running big-endian
-kernel. A reproducer is available to maintainers on request.
-
-The LZ77 flag accumulator is also shifted by its full width on 32-bit
-builds. That is a separate problem, reported in the Link below, and is
-not addressed here.
-
-The analysis, the test harness and this patch were produced with the
-help of an AI coding assistant (Claude Code).
-
-Fixes: 94ae8c3fee94 ("smb: client: compress: LZ77 code improvements cleanup")
-Link: https://lore.kernel.org/linux-cifs/20260709173019.36808-1-acharyalaxman8848@gmail.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Muhammad Abdullah <abdullahamjaduae@gmail.com>
----
- fs/smb/common/compress/lz77.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/fs/smb/common/compress/lz77.c b/fs/smb/common/compress/lz77.c
-index c915b114a..03836a140 100644
---- a/fs/smb/common/compress/lz77.c
-+++ b/fs/smb/common/compress/lz77.c
-@@ -56,7 +56,12 @@ static __always_inline u32 lz77_read32(const u32 *ptr)
- 
- static __always_inline u64 lz77_read64(const u64 *ptr)
- {
--	return get_unaligned(ptr);
-+	/*
-+	 * lz77_match_len() counts trailing zero bits of the XOR of two reads to
-+	 * find the number of equal leading bytes, which requires the first byte
-+	 * in memory to be the least significant one.
-+	 */
-+	return get_unaligned_le64(ptr);
- }
- 
- static __always_inline void lz77_write8(u8 *ptr, u8 v)
-
----
-base-commit: 28a23309c8e40d651faf4cc3cc9b71458a11b987
-change-id: 20261205-smb-lz77-be-match-len-2ac2afac217d
-
-Best regards,
--- 
-Muhammad Abdullah <abdullahamjaduae@gmail.com>
-
-
+Thanks!
+Sean
