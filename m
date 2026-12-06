@@ -1,78 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796596832;
-	b=dBLO6JRhP29elgq5k0BnK8hCkb2NTnur3+kTx4Z8dgOU+zI6VO16ZG5730XSU8F7a082
-	 3pZpQMgb5pLY9HHwMn0TTGwxosZmhzen3lmJ7nTFpcAVI+gPHAXYK1hoMGhUuP22e+iVS
-	 7UpFfeP960p5pOg1k6LwEvA63Plwn1hIdVx5ordcvDszbkfvQDS5Nr5ZgcLWmFAsy5Ihh
-	 Ph+ooT4IPZPFmHQTGiOpIsOfc/vRGSAiEVTB1Kpz8fz6/ohOoxy5q5ryIA/3664LwxJlI
-	 gChTgGPPwsf5hoXxToCa095JqV9LJDB6tlQxfOVNOk3qVKyzCdwJP0q6uXEhp1n0EJw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796596832;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NDviQnJRelJl3MV5qVZ+CP/v+sMgXjpCzLJ/0dccYm0=;
-	b=dSp/+7YyR6yYHiqazcyOHT6OaeNIB+a+aWvC1WSmcsSRg+hY4Qn/MMJk73h45W+y2BBB
-	 iZnNzqNwgYShtQkkZcL+TDPl6pulGdnN2aNe2KAQH2MXXW2UfsrWPFAPRPzpKuZ38Gg3c
-	 eiGw64siGsG2MM36lQj8Sd9BmC6KQgbwKq/BybTFoLC+VFoXovnFtMtxg0fnnAslFtZf2
-	 5wW4vGPaTxGZVdAYU7DRC3yrLb/OtsT5RpvWKio+JuG/m+7jIMEP5BmHiILxG/W2EMSA8
-	 mEPPTjq7BcyVoORFPbeVqJbPJKiZ8GfXhL75pmXNk6x18hnPDLShSIpMG613J0KLnrw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMEn5B3W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796597458;
+	b=uNYcpwBMvF1D+z3ctmQ05uLTQbb/3JB+Xxqj90rErhqLvW0xahHez9WivfjoFFLCV9+8
+	 MalBHhEsX1sSTn7XOi3tElU4AWH/fUG/L7mPZRWqF4U1SJC0Umnc0L7sYNH9G+GJx2A4g
+	 I8zRoIx/fZ/OmEdc7F+KCDPcd+oJhVFLbJzdj1QHNd580O/vcgKR6Ar0zIyBt9NoW+HmA
+	 zfzOksSCZ5WHJ0Xa1PT02uX45aZu0dDOVwa3Ara7j+XoUBgq1qHdThAUpH5V+A64KvYet
+	 f5fONK2CxHKqStcGYff5Vg3yEfxSgHsDPRiL6jVYyukHjLrnIlRwhZ8ZdMh1IbxUhOA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796597458;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Change-ID:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=jIIKuGT0DyU0O4OkWHhZ50NB9zHxWPFSsSGsRSyULCg=;
+	b=QFrLNwqm8Sm6RXvtj2NHWugt0PK0fnAAVQc8AaewmZwKk/L6pG25wuYqBOSvmrGcy3k7
+	 OG6AgWGNIkdph92uqF/qOK9RY9YlZKE2NvtOTlqGruCYB2nZ5SLn3LkI2by3aqblANgWG
+	 KH2azjdKs1V7V4Z8d/RwoUndF9wMhYGwLix0M6ST7JJv7QGKc465tOCVoca1VEh7ZG/Ap
+	 X0a/Bg7FTxD6fOohT+HMxi10x4yADCw0hit6/ipRjRt8/pHWZaEx8hLqGElvd1QdyH9kB
+	 LI1tRLakKB7faAq9gjehp9uYjOJmnVFSZ6ISOk92vWequefOYGsF+HhwzhOFTWa1f1w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PFLf8LVz;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA7EF606A31F;
-	Sun,  6 Dec 2026 22:40:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02019606A31F;
+	Sun,  6 Dec 2026 22:50:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMEn5B3W
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796596832;
-	b=BwVW43oiOXLagHSYCB/cHq4grDQhBvheOyNCG8ER9Ug/qt+7psV7oUuKXn+BuUZWM8OG
-	 BCIBhMbtMK3Bv7f97nY++T0th04yIaMc16Wdd0St2Q9jQUoDt5/Kw3fMLnaVJfcDRqWT0
-	 Q0qoKHRLR1JuUGz1kUtQVnjBthAOCs6okIHiJhL2y3Fif3xdfbeKJfh7ewghQcB78P8vv
-	 6tfwmZ7LBgxhk5QRORjfn7qpwMyiSiwSt9XqIvPhf2zE5qWNtPWLheAdLsopQUHSsbrTW
-	 DPnNzc6JYIbV1govQnh3ycNwXLnV3pIwDet05uV74nQOh5NcZ841Z1noTIhBNOz64+A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796596832;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NDviQnJRelJl3MV5qVZ+CP/v+sMgXjpCzLJ/0dccYm0=;
-	b=FPTAJqfcwtvFQOqhEzw7AswoeQid+rWJP+ww3jsau4XHv5aFrk38iusKkPmPhff2UnAX
-	 rMpqrr3tJrMoBYqrYGFjJAZXZuD+0zGCx0OerInIfoYaO7rlfUFEQpXAQDRtfn9+rxdz0
-	 AiwUFOiAbjSwnP5WT997rUaWnV3NVTSPkKVT4CN4aBY4Y4PJxsYCQMjOygNqVsq8EXeTz
-	 Gms5T2AeFP4ix2tTZSc/6cMIztzotfhEldg8dCyVxH4sx8klu0f9a2uD3sq6Da5KAgeqV
-	 4bSEzSgaXG9QZvsBO2L+hvnn0SnYOlRls8L08Pd1R64QxG87FpICIEv50tO0N+1xH9A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9F0911F0093B;
-	Sun,  6 Dec 2026 22:40:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PFLf8LVz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D98B1F0092B;
+	Sun,  6 Dec 2026 22:50:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796596832;
-	bh=NDviQnJRelJl3MV5qVZ+CP/v+sMgXjpCzLJ/0dccYm0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=AMEn5B3WRDi0bcLF4CDYxN/g8ixD/bJ7/tv4UPKwqY+oV3ZNoRIRV8NVYU6NCxUcy
-	 nckmCZhmWw1N/c7ALyVn831+XY3x2m58Fx/xDWLA8sNNXYVlqZOl0unkPQ5B+lCwwx
-	 qKSzOcTQUw5XUfgzdYY4hbX6eDyBUIwwWGenDpsgMPTVsNWP5aBw30dW+govGOXnTA
-	 gf1OygJFOgXt1kqkan5E1gfFUwt93gLBW9+OZSaXd3BtPbs9P2utCECpRWs2wl37Of
-	 XC6gCtJV1iAA6fVgNISx14Zc7fBkQ6JB98dQrBWMY5/lTz+EsWC8Lget9zT2mfYmR2
-	 caykWjyEg8yjA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 033215098B;
-	Sun,  6 Dec 2026 22:40:31 +0000 (UTC)
-From: Yihan Yang via B4 Relay <devnull+yihany5.illinois.edu@kernel.org>
-Date: Sun, 06 Dec 2026 16:40:31 -0600
-Subject: [PATCH] apparmor: fix NULL dentry deref in policy_get_link()
+	s=k20260515; t=1796597457;
+	bh=jIIKuGT0DyU0O4OkWHhZ50NB9zHxWPFSsSGsRSyULCg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=PFLf8LVzJC1PxrZqLUfrIImC/mfHGy7LksxUPVsx18ZhXw8xD71z6McjPfTB6eIpS
+	 1EBRD7r6gCh1tCZ3gbUXbZ/5ROAVCZjydZwqfSy3p3yfI7We1I6gqJerllAHSPenos
+	 ItQNvKz8afTxRH/8qhu57MyIWVgqY1jgt04quK28R5qxvLP74aWXHQqBuAfclcNJ4m
+	 59vyVELfsVKyOc/Xd+dMt4R19Bv1/LHCbAYv0igu/KJvXxnlF8zgKhpSYRwVBe/w/+
+	 OGXRZEN006L3whks2NT6ltoIDwyLRV0r6zR5Ly8aoLu9PVh6Cn0HhBsHv3rAETkToF
+	 CyLBveIeNnUCQ==
+From: Christian Brauner <brauner@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+	stable@vger.kernel.org,
+	Lee Seong Hyeon <ihopenre@gmail.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Oleg Nesterov <oleg@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH 0/4] landlock: serialize TSYNC without exec_update_lock
+Date: Sun,  6 Dec 2026 23:49:12 +0100
+Message-ID: <20261206-hasst-kalium-vergolden-0c5b7efcf7bd@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CAHk-=wiFpAs8A23FZs3hTExauwPd4d-Bvuu-Y-oA-2NDKut+Cg@mail.gmail.com>
+References: <CAHk-=wiFpAs8A23FZs3hTExauwPd4d-Bvuu-Y-oA-2NDKut+Cg@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,112 +66,87 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-kbug-l1060-apparmor-v1-1-9e7c13239775@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAF7kFWsC/yXMQQqDMBBA0avIrB2YRBDsVcRFEkcdWzVMaimId
- 2+qy7f4/4DEKpzgURyg/JEk25phygLC5NaRUfpssGRrY8ng0+8jvgzVhC5Gp8um6N3Q9L6yVaA
- GchmVB/le17a7nXY/c3j/V3CeP4GB/3Z3AAAA
-X-Change-ID: 20261201-kbug-l1060-apparmor-baf9db323c09
-To: John Johansen <john.johansen@canonical.com>, 
- Georgia Garcia <georgia.garcia@canonical.com>
-Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
- "Serge E. Hallyn" <serge@hallyn.com>, 
- Seth Arnold <seth.arnold@canonical.com>, apparmor@lists.ubuntu.com, 
- linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Yihan Yang <yihany5@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796596830; l=3092;
- i=yihany5@illinois.edu; s=20261202; h=from:subject:message-id;
- bh=j3bQ/0Q8W5qpdMMzJc0VtIXR7X3Gsm/wSZ06nfw5U0k=;
- b=AJz2qkyzcreS1lgbYLgDXOb893yf3HWM6Yp+qu0lynogBbudS0jUw0XkYcErIB6HZILxiaeQ+
- ctANSJPyCwgAFZdwPZ4vazLsMeOrwwkDdaEfQ8xvwIanP/+xX26Qy5D
-X-Developer-Key: i=yihany5@illinois.edu; a=ed25519;
- pk=ARRu2uE58lMxOa0a0T9PhX70oHN1wkRQMsWDfHrM3tE=
-X-Endpoint-Received: by B4 Relay for yihany5@illinois.edu/20261202 with
- auth_id=1716
-X-Original-From: Yihan Yang <yihany5@illinois.edu>
-Reply-To: yihany5@illinois.edu
-Content-Transfer-Encoding: 7bit
+X-Change-ID: 20261206-work-landlock-tsync-d2f45db3e76a
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4940; i=brauner@kernel.org; h=from:subject:message-id; bh=rsA4j39p6XOufhdI3vZjxppmg7opjLPUQSKYLgiL0p8=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFeZqGaAyQpVdG6nJsjcdsoXz5zJS0fpb7PMYV GjGv658+6+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxXmagAKCRCOsFbVPuyx LcsuEAC/167j4MuKmJo7Wwi4DJsE+Iio+ofmj+UgNzxtWGThWc4gCIIqN60r7ilbx+ykAuC8qru 8PUMrFB4+08IwbndENxRlHoJ7kWAB0dqshzovze2tXiG8IkVhvxKIYEtbY54vhTn9rNuoicP0hk R9WE8bOOCxhsbKun7D8q+S6ybfnxnkAA2ooIwWKQu+/R9gFPjphbJ2v//LZbPEqGeAMperDxVQQ 3KwWBGTHOCOPFg9bZ55fqrp0OVLLJd3V1NGWFnkI6ERwC6n9GKf+I1D6eRVeGpYUxG0EiVMW94S GNrTPBq4EeydY0xCv/H5fjO3c16uBYu9jDEgI784jiJBhikbBeaMiq8VI3GBbECI0Yk25D4cI4I W45jdIz2GLhjPcGx2MuRV/VxauE5wUDp2glzYJnU6G17SUByJgfByxV+6XMmJm70hNOkQXHxfde Ju5ZEjiiYgKZOe9/O/Hg7vr4bdVDb4ShW2EURmNCdiazauMAzQ2udGUMmk49XgEnbhZGOylwHqB jI1eQr2Bw5fVlRONAu1hxEljCNxtr6Mv0+IOtioEbI3kvAmkebNJnAsrl3OIBDwomRyXWqRxzkp cYG7bozQ7SVGMtA3LklyOFpmgPmZnhlZwvIJnHie/9u1s/WXxogu9aFwDDX5huUfomoP/y6+9o9 PEEiisdwrF
+ Uln3Q==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
 
-From: Yihan Yang <yihany5@illinois.edu>
+Landlock's TSYNC holds exec_update_lock for writing until every sibling
+thread ran its task work. That can take forever and in the meantime
+every reader of exec_update_lock blocks. The current implementation
+is suboptimal and so are the other proposal as Linus pointed out.
 
-policy_get_link() jumps to the directory of the caller's policy
-namespace with dget(ns_dir(ns)), without holding ns->lock and without
-checking the result. When a namespace is removed, __aafs_ns_rmdir()
-clears ns->dents[] under ns->lock, so a task whose label still
-resolves to the removed namespace gets a NULL dentry here.
-nd_jump_link() then dereferences path->dentry->d_inode and the kernel
-oopses on a lookup of the apparmorfs "policy" link.
+So here's another option. The loser doesn't have to spin. TWA_SIGNAL
+wakes TASK_INTERRUPTIBLE sleepers and signal_pending() reports
+TIF_NOTIFY_SIGNAL. So the loser can sleep interruptibly and get kicked
+out once to run the winner's task work and then go back to sleep until
+the winner is done. That's no different from an execve() that gets
+interrupted in prepare_bprm_creds().
 
-This happens without any race with nested namespaces: destroying a
-child namespace redirects its unconfined label to the parent's, and
-aa_get_newest_label() follows only one proxy hop, so a task labelled
-in the removed child resolves to the removed parent, whose dents have
-been cleared. It can also happen when the lookup races with the
-removal.
+The whole serialization mechanism doesn't need to be visible outside of
+Landlock. The TSYNC operations in flight are tracked in a small
+hashtable keyed by the signal_struct. The entry lives on the caller's
+stack so there's nothing to allocate.
 
-  KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
-  RIP: 0010:nd_jump_link+0x15b/0x320
-  Call Trace:
-   policy_get_link+0xd3/0x1a0
-   pick_link+0xa4e/0x1390
-   step_into_slowpath+0x77f/0xf10
-   path_lookupat+0x480/0xa70
-   filename_lookup+0x1d1/0x560
-   vfs_statx+0xb3/0x340
+I looked at cred_guard_mutex as well. It works but ptrace_attach() takes
+it. So strace -p and friends would wait for a TSYNC that may never
+finish and a debugger that stopped one sibling before attaching to the
+caller deadlocks. And seccomp takes it killably for its own TSYNC so a
+sibling doing that would never run Landlock's task work. So no.
 
-Read ns_dir() and take the dentry reference under ns->lock, and fail
-the lookup with -ENOENT if the namespace directory is gone.
+While looking at this I noticed that the siblings wait for the commit in
+TASK_UNINTERRUPTIBLE. That trips the hung task detector as soon as a
+sibling sits in vfork() for long enough. I'm fixing that too while at
+it.
 
-Found by a static analysis tool.
+So I've testted this with lockdep and KASAN kernel agains
+(1) mainline
+(2) the other proposal
+(3) a cred_guard_mutex variant
 
-Fixes: a481f4d91783 ("apparmor: add custom apparmorfs that will be used by policy namespace files")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yihan Yang <yihany5@illinois.edu>
+                                |    base     |    v3    | cred_guard_mutex |  This Series    |
+--------------------------------|-------------|----------|------------------|-----------------|
+ root's /proc/<pid>/stat,       |             |          |                  |                 |
+ pidfd_getfd, process_vm_readv  | block 4.5 s | ≤0.3 ms  | ≤0.3 ms          | ≤0.3 ms         |
+ during a 5 s TSYNC             |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ TSYNC while kcmp+userfaultfd   | spins, 2.7  | 0.1 ms   | 0.1 ms           | 0.1 ms          |
+ holds the lock 3 s             | s CPU       |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ realtime loser, default fair   | ~950 ms     |          |                  |                 |
+ server                         | spin per    | same     | sleeps           | sleeps          |
+                                | round       |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ realtime loser, fair server    | livelock    | livelock | completes        | completes       |
+ off                            |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ hung-task reports              | yes         | yes      | yes              | none            |
+--------------------------------|-------------|----------|------------------|-----------------|
+ debugger stopped a sibling,    | ok          | ok       | deadlock         | ok              |
+ then attaches to the caller    |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ sibling already in seccomp     | ok          | ok       | deadlock 5/5     | ok              |
+ TSYNC                          |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ 5000 threads, 64 concurrent    | 42–45 s     | 46 s     | –                | 2.4 s           |
+ callers                        |             |          |                  |                 |
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
-Tested on next-20261201 (x86_64, KASAN, QEMU): with :foo: removed while a task
-confined in :foo//bar: stats /sys/kernel/security/apparmor/policy, the unpatched
-kernel hits a KASAN null-ptr-deref from policy_get_link() and panics; patched,
-stat() fails with ENOENT. A control run without the removal is clean on both.
+Christian Brauner (4):
+      landlock: don't sleep uninterruptibly in the TSYNC task work
+      landlock: wait for the TSYNC siblings in TASK_IDLE
+      landlock: serialize TSYNC without exec_update_lock
+      selftests/landlock: add a TSYNC test with a sibling in vfork()
 
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
-
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  security/apparmor/apparmorfs.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
+ security/landlock/setup.c                     |   2 +
+ security/landlock/tsync.c                     | 147 ++++++++++++++++++++++++--
+ security/landlock/tsync.h                     |   3 +
+ tools/testing/selftests/landlock/tsync_test.c | 103 ++++++++++++++++++
+ 4 files changed, 247 insertions(+), 8 deletions(-)
 ---
- security/apparmor/apparmorfs.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/security/apparmor/apparmorfs.c b/security/apparmor/apparmorfs.c
-index a99366467217..a4bbd47613c8 100644
---- a/security/apparmor/apparmorfs.c
-+++ b/security/apparmor/apparmorfs.c
-@@ -2872,8 +2872,15 @@ static const char *policy_get_link(struct dentry *dentry,
- 		return ERR_PTR(-ECHILD);
- 
- 	ns = aa_get_current_ns();
--	path.mnt = mntget(aafs_mnt);
-+	/* ns->lock serializes against __aafs_ns_rmdir() clearing ns->dents */
-+	mutex_lock_nested(&ns->lock, ns->level);
- 	path.dentry = dget(ns_dir(ns));
-+	mutex_unlock(&ns->lock);
-+	if (!path.dentry) {
-+		aa_put_ns(ns);
-+		return ERR_PTR(-ENOENT);
-+	}
-+	path.mnt = mntget(aafs_mnt);
- 	error = nd_jump_link(&path);
- 	aa_put_ns(ns);
- 
-
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261201-kbug-l1060-apparmor-baf9db323c09
-
-Best regards,
---  
-Yihan Yang <yihany5@illinois.edu>
-
+base-commit: 5dff0c81e94cd72d52bdfbb6044462c1be10f8d0
+change-id: 20261206-work-landlock-tsync-d2f45db3e76a
 
