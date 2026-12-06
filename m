@@ -1,94 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796552490;
-	b=TRxjrs2nsRuo/Zq/YHU28+AI0uL8eAO9cEdpWdVgK3GnOV7yiBfCNUMf19r8VZrXG/7P
-	 Y8l0BqSJHZEx1BiNKH7ohk3uv88PcDDl6bS7hcNdrkBYmz3ywkZnVp5JtFNTD5Fzwx18E
-	 1xB2VHzGMm5BwOuNUQel9kTwpt9gl9JA9mMQwozK1dyN+NAgniabgiQ61c/T/lO/gSAi/
-	 XYg0p7OYd6Cj8BmvJPI095q1xiKBDmgHXCz/g3uaoiR766dm9hR+hqygEViv7XK9P+RAH
-	 D4rSolDUIlIfUFjxNZitUjqLCxWuU3JfI1uFLx7OeaXCczFhwlQpobHO1C5yBWt91Lg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796552490;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=AfTva0BWATQ9LBe7yJyAZHPohKTsqjsMdNJcs8E5x90=;
-	b=mHPKuvzeOVCmJwjEfWmqzSaWNQuxzpHrhx276vX7RZz9iHzuqAFjQe7WXdd8kr52YrfP
-	 jI6QqFkcTV1IGbfV5ziMtB8QKDZp93i6X5zNhYQ5Mb9hScQV1l2rpbBG5tiekqiitEnGg
-	 6GVqyb44OE4G+uo6Dhovp4zmtf5v0ZK4/+0zozNeYNPRI7Oy+sVU4CWrl8jNsw+NceY5a
-	 gsvL+S6KINhS1kKkFYr/kg1cvBuONPbOaGZWXCd5a2F7RKctY476iTNsxL7yPexbvrhO1
-	 vdCy+L6UOQhLaa/JAsRdEn7tb0zwx8WmTjqWBWpaNhaL+x1MsTJWdj4RkrBG7QdsFjA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VOrp3NJX;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796552878;
+	b=vQDcUDIvbAIG7ucWOSVVjuujPJkA7JnWu3W1oahbgin/71nhr9LuuTvZnj/DOJt4gqi0
+	 vBsdTgMC4eBYVhiOLHDPgdukjN7z3TGfmMGEe5kGjPGX3pI5ESJjOVxKoGL1YNtVbProx
+	 EA1eZNZouj+Ycobe1QyxeVBsEHlB0op/xhs7IDayGBhW28YhRAhOs9g55HCInRxgN0+D1
+	 wpo5L9OhfZj68iTF5fOl8b/ZSgApPZgiSw6Avfrm/8E1teBDSF9CY8qcwWxpwAfPjJjUW
+	 N7OhpNZhyfY1P8+LlwQ7JkzP/NuBiO7hBSJw30DfTyrIJZYbDXiunsTWtMqrcCmPwIA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796552878;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=6A18uOZg4wFc2EkB9XZKklrSeD+BMyLY0Dxw4qx6KhU=;
+	b=BLl48nKXkves6djP2P9iaAW26jPLJaJ+wk3wr+bv6QVyuSqFTDgWrdrxksaJJo4E55Ro
+	 P/OGSL8eZbqs5LOHeKqEqSnkrbVdHTvCvQBD+V1yFjAsHBcgLD0ZDg9Y55pfnL19h8DHB
+	 0Me19++agmPFr/Al1PcBJlRva6l4v3NFld8bK2Lb3i7cRIWarhzVX4ZuRd/LsluASFvxA
+	 i8f03So7AcfBFD5PIGig4myalorsZbwwUQ8AQNYHdO6RbpRSXvo0FiI8mCPkmfBghvfm2
+	 CdttKDMa6FqluWejdD5oFHztHU6nm366ouFSw43slbeyY9IfaXlAoCmh+eEc6x9t6MA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UT2Zh9Eu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2446B606A31F
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 10:21:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2446B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD40606A31F;
+	Sun,  6 Dec 2026 10:27:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AD40606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VOrp3NJX
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38699cf08dfso3500459eec.1
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 02:21:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796552489; x=1797157289; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AfTva0BWATQ9LBe7yJyAZHPohKTsqjsMdNJcs8E5x90=;
-        b=VOrp3NJXU9r8eopFTX0kv3ntHPZYbjOsEP+/vyQWvUxvWYAvFe707QM3ySrtxbFh2m
-         rTBO/3Ov4kqHbuSD/JUWvdOA/ZdTY0LFCXj6HqR5EATbi9IoeU1vm1XTy/NGaDWuhhWR
-         FkTbidIw7zqlHRZjOwEqkT06ez2BJa3NRiHrHx5ynYfrJ3vFkq91Ktq+r+TOhDuIBAxg
-         xV+HMjsDI10o9w6H77fEffv2OFsHZQ9PAO4o7eMCCc6b8Of85eftlJev62nxXvsE9iXP
-         2tg/kf3DgjynaEbcWPa9KCzlYet6DGa6VaFNlS2CGLSUpLTswA/a3Y51JSEpd7pBvp1z
-         TIqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796552489; x=1797157289;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AfTva0BWATQ9LBe7yJyAZHPohKTsqjsMdNJcs8E5x90=;
-        b=L8UQT4ia6JIgSadfq9C89tfo75t6gFyQ9/+WBjq/TWYmy5vUdy9CAcClgdd/+TuPvJ
-         VwGQUExazrvtDwTzB98ohqrA3RHU1pnz3/ZAcJ+5iMRCgw99NWC0sE1iwmXhzoS5OnXB
-         IWo8vxPOX3RLNK9+uiWUl5bJpxyB7oNGp+n4+Aur+KeszVcsHe5fMJ+kgcwqtfnxFL2Y
-         luK4JyrvwLgcvjw9CsMzPwR3pYsdz5MEhGb+xuaXzVmV91yPR5bGzR2wbma+ax98EGNU
-         Yw7OgZb0N4bu2CcEuQUzeO76rNVzhYaPA0QrBbKSAzVaH6YogmU2wXbTLKU2TIVDmpnf
-         9euw==
-X-Forwarded-Encrypted: i=1; AL+hErGSY8nLdUFsNnDqBdNeKP0pI/V1cZO4FbxUQamz0C25YgoFtU8gs/47Wqov4fVg/UQuZiMDNrY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFiWzFNy5yDDbxvIqCFUhuT7fu4cQ/Uu2+b4aoVa1gpIp894sd
-	HeA8pkcrKWeCiZI3Xu1Cu3yV4g/OaYiKG6Ikw+qOCksmbK6rzdT1ojo=
-X-Gm-Gg: AZFdTZdgIk7+NA/+u41KOU3oVGqsYw1CTrVj2xw0zKP7O/Lbcrb0JQkWpZJyao5r8zm
-	380ud7RWuIGkBtvReixTU5octc2W3TAndypjkPqS4gYqguUEu5LiY9PswiJ67OrTgakg8DbrK1K
-	MH/WlnPkHenGdeKcQh8K4x8E55/W7EoXlvyccCp7tJI426p9SC/HNQca02DPb1Q4bTL7Ad1wpfV
-	Ke5CXDmBJTGdW1np2OWKordc8xYD+fD+9DmggA02fxx0z8Jz2AX2v0f+LI2wJF9mUbN8sdZuQMV
-	eBF2Tfrde0ylw2eF0geueaRGePuduaH1bVG/x6MoZxnctzw/gLQ2kpUoGksdu6sftqoVnAFY2nK
-	3o7j9k1BZpGSFB5tBUV351sW6AkYMEvNrBTgHF7UtBdA+5GXYnu+NbV8qW7UZ+BTsAPIWbWV0fz
-	TwrgXflJkzsqUNZ2VlDH3nKxwLf7Okt7uVbmpSu3EIiFjzDQIe0U3aDaO+iBSKhXEO9mo0YSvHS
-	fd0SwIzaJioMOLAhw7Oe+jNF/4N02qsSq8D2Rxrsu5gCvYgUQSlTFpVGUUXLyTZAbswBWXbh+kI
-	vh24xZbUSrqgWukFt9Or03UQ5iZL/z9JlmDxMF45BIBBTafm/g==
-X-Received: by 2002:a05:7301:7d0e:b0:386:b0f2:fb1a with SMTP id 5a478bee46e88-3875211c05fmr6790703eec.18.1796552489264;
-        Sun, 06 Dec 2026 02:21:29 -0800 (PST)
-Received: from DESKTOP-6A237H8.localdomain ([106.219.180.164])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm32452355eec.14.2026.12.06.02.21.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 02:21:28 -0800 (PST)
-From: Harsh Parmar <kaii02ctf@gmail.com>
-To: amd-gfx@lists.freedesktop.org
-Cc: christian.koenig@amd.com,
-	alexander.deucher@amd.com,
-	gregkh@linuxfoundation.org,
-	security@kernel.org,
-	Harsh Parmar <kaii02ctf@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/amdgpu: use disable_delayed_work_sync() for hang_detect_work teardown
-Date: Sun,  6 Dec 2026 15:51:21 +0530
-Message-ID: <20261206102121.403566-1-kaii02ctf@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UT2Zh9Eu
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3EC462027D6;
+	Sun, 06 Dec 2026 11:27:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796552868;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6A18uOZg4wFc2EkB9XZKklrSeD+BMyLY0Dxw4qx6KhU=;
+	b=UT2Zh9Euc8oiPILviI9MvbRkhpuHUaSpOHPwCJ0wKTbXWyONj6I88hYJTEkh7BuJIONsFT
+	mkhFQHlTJn9nljPlj76Fcy7cHwZI125mgSQ/I8aEklFvn+XmGLqWfyBxIu4C2onwyOTaE5
+	xQXZo9uk1uA4wKdUt9Uuc7YoV8bQ1xhBK0jfB2UVK4pwHeZlLpqTVYEI9B34QS0VtJfvbq
+	N02YBFC/Es9w+0/ZSzSuyztJHGQEoEHINjQDZFgG8R+T54k/3+qDcY88hLXLpz1cRcfrE2
+	qctdi5ueF/tXBwzGH6CDf/CrpAcCpEi0tROZYj+mHnzY5YcSsnNUXblDwV/s8w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796552868;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6A18uOZg4wFc2EkB9XZKklrSeD+BMyLY0Dxw4qx6KhU=;
+	b=cLthAtB4kcO/QeNDGEdDtO7JbS7DXNqr2p1RbVxTWF3GQP6xJxpwxlkA8kj0Ki7MbW67jk
+	9MD0BQ/4V9Wk9BK581+Y2en9O9C0F84+n3hfGwxKjEhDWS85PNY09aYGyuOXMbmwURJBqF
+	497fYkh8VkwOGypOjwQqxHpEaiGkr7YEiYhBTr+DJmha+3z2H8Z4M46mKFSoe3s79Epm3g
+	Ppyww/bIoLHQM7W+PdUhLCnHSve6SzFDuyMNerGzkI4pppvG71Frc0OhfAygocxsTeDK96
+	lvqLmL//bkHwCkXpAWuTZbGN3w4f3C/JbmbLILqihA8uT7utVi8M+vNDm/I/Mw==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796552868; a=rsa-sha256;
+	cv=none;
+	b=DU09CM7ckvdSZYJqevfda0Eu3CKXSL+yj7Re5nG0UWGjDI+iPJ2Cm3BBofEGtP4nUpgz6Y
+	LvT2j6XJPw8wBy0j1g2Sqj2tLD9ZTEVkDEubcOcA1NAZ8BrNws2vZGbiqeDPdiWJilcsRK
+	tVpBxP8AohjvShdo6zxuZ6UjiQxtouK4sFvqbGadfI7vt/WfzZ2nSkbuQWBNkTTq2XKAiw
+	OajxT3arkN6Pao6gOV3NRZ9FPkYQISeBPu1jIKM8xGtW3poxKowYsxjWIF0jShwsE8s3bQ
+	q3PQ1a8mMP2EKg7KYTDrK+1QF43c+SfoQCPyIbAwkf5LXgilzC4Ym7tsqS6dnQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
+	id 0A15E1BFAB5; Sun, 06 Dec 2026 11:27:47 +0100 (CET)
+Date: Sun, 6 Dec 2026 11:27:47 +0100
+From: Oleksij Rempel <o.rempel@pengutronix.de>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, nic_swsd@realtek.com,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Dennis Piecha <d.piecha@ymail.com>, stable@vger.kernel.org,
+	kernel@pengutronix.de, linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net v1 1/1] r8169: disable EEE on RTL8168h/8111h
+Message-ID: <axU4o2GTunolflVr@pengutronix.de>
+References: <20260925071040.2137178-1-o.rempel@pengutronix.de>
+ <33b49886-7cfb-47af-9e71-3014ba1b39cc@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,46 +95,97 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <33b49886-7cfb-47af-9e71-3014ba1b39cc@bootlin.com>
 
-amdgpu_userq_destroy() cancels hang_detect_work before detaching the
-queue's doorbell from the IRQ-visible xarray.  A fence completion IRQ
-firing in this window can find the queue via xa_load() and call
-amdgpu_userq_start_hang_detect_work(), which re-queues the work via
-queue_delayed_work().
+Hi Maxime,
 
-The race window spans mutex_lock() (contention-dependent) and
-amdgpu_userq_wait_for_last_fence() (blocks on DMA fence, potentially
-seconds).  After kfree() the re-queued work fires and dereferences freed
-memory.
+On Sun, Dec 06, 2026 at 08:09:02AM +0100, Maxime Chevallier wrote:
+> Hi Oleskij, Dennis,
+>
+> On 9/25/26 09:10, Oleksij Rempel wrote:
+> > Force EEE off on the RTL8168h/8111h (RTL_GIGA_MAC_VER_46) at PHY connect
+> > with phy_disable_eee().
+> >
+> > Commit 202fef9bbbf5 ("net: phy: realtek: fix EEE advertisement write on
+> > the internal PHY MMD path") made EEE actually advertise on the generic
+> > Realtek PHY; the write had been a no-op before. On the RTL8168h that
+> > un-masks a latent defect: once EEE negotiates, RX silently stalls after
+> > ~7-20 minutes. The carrier stays up, no counter or dmesg moves, and only
+> > "ip link set down/up" recovers it; disabling EEE keeps the link stable.
+> >
+> > Root-causing the RTL8168h LPI/RX path needs hardware not available now, so
+> > disable EEE for this version. Use phy_disable_eee() rather than dropping
+> > the version from rtl_supports_eee(): the latter also skips
+> > rtl_enable_tx_lpi(), whose disable branch clears the MAC TX-LPI bits (ERI
+> > 0x1b0[1:0]) on link up. rtl_hw_start_8168h_1() does not clear them (the
+> > RTL8402/RTL8106e init does), so a warm reboot from an EEE-active state
+> > could otherwise leave TX-LPI asserted while the PHY no longer negotiates
+> > EEE. Keeping the version EEE-capable preserves that clear path. This also
+> > covers the RTL8168M, which shares RTL_GIGA_MAC_VER_46.
+>
+> I recently got a bunch of quad-ports RTL8168h/8111h cards with the same version
+> info that you report, and I'm using these to test EEE kselftests I'm planning
+> to upstream next week.
 
-Replace cancel_delayed_work_sync() with disable_delayed_work_sync()
-which atomically prevents any future queueing, closing the window
-without reordering teardown.
+Thx for diving into it!
 
-Fixes: 38f4fe785b5d ("drm/amdgpu: cancel hang_detect_work before taking userq_mutex")
-Cc: stable@vger.kernel.org
-Signed-off-by: Harsh Parmar <kaii02ctf@gmail.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> I tried to reproduce this issue with multiple peers :
+>  - Intel i350 (igb driver)
+>  - mvpp2 + marvell 88e1510 PHY
+>  - mvneta + 88e6341 switch and its internal PHY
+>  - mvneta + 88e6176 switch and its PHY
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-@@ -556,9 +556,10 @@ amdgpu_userq_destroy(struct amdgpu_userq_mgr *uq_mgr, struct amdgpu_usermode_qu
+I would recommend to use some device having a LPI counter, which report
+amount of transactions to the Low Power Idle mode (and/or reporting time
+spent in the LPI). For example LAN7850 support it.
 
- 	cancel_delayed_work_sync(&uq_mgr->resume_work);
--	/* Cancel before taking userq_mutex: cancel_delayed_work_sync() waits
--	 * for any running instance, which itself takes userq_mutex.
-+	/* Disable before taking userq_mutex: disable_delayed_work_sync() waits
-+	 * for any running instance, which itself takes userq_mutex, and
-+	 * atomically prevents the IRQ handler from re-queueing the work.
- 	 */
--	cancel_delayed_work_sync(&queue->hang_detect_work);
-+	disable_delayed_work_sync(&queue->hang_detect_work);
+Otherwise, you will need to attach oscilloscope and measure signal on
+the MDI side. Active EEE will be visible without any advanced equipment.
 
- 	mutex_lock(&uq_mgr->userq_mutex);
- 	amdgpu_userq_wait_for_last_fence(queue);
---
-2.47.0
+See:
+https://youtu.be/jfm0GoPu3jM?si=wHtlgta6Qt2zeJM3&t=1185
+
+> I tested multiple loads: just pings, high-throughput tests with iperf3, mix of
+> UDP + TCP +  random delays, this has been running for multiple hours each with
+> this patch reverted, and I didn't reproduce any of these stalls.
+
+The combination of tx-timer configurations and link-speed should be correct.
+In the 1000Mbit mode, the link will be switched to the LPI , only if
+both timers on both link sides are agree. Means, if peer A has short
+tx-timer and other side has long or infinite timer, then LPI well be
+never activated. Active EEE do not mean active LPI.
+
+In 100Mbit mode, we will get separate LPI behavior on each pair. And
+may be higher chance to trigger something.
+
+> Any chance the original problem was on the link-partner side maybe ?
+
+It can be very high chance.
+
+Other questions is, if the system has external or internal PHY. If
+external, do it has active SmartEEE?
+
+> What was the partner's HW (PHY + MAC) in that case, and what kind of traffic
+> did you use to trigger that ?
+
+I guess, any traffic with measurable LPI effects. If you can measure
+MAC+PHY power consumption (or at leas system wide power) it will be
+great.
+
+Except of this, I can imagine that cable length and/or injected noise
+can trigger some of issues.
+
+> It's not very urgent on my side, I have enough i350 ports to run the stmmac CI and
+> the eee tests when they land, but TBH the realtek cards are cheaper, and if I could
+> use these in my setup to test EEE that'd be awesome :)
+>
+> In the meantime, I'll keep running long tests with this patch reverted, see if I can
+> reproduce that...
+
+Probably you will need to monitor link drop counts and any kind of
+packet drops (corruptions too).
+
+Best Regards,
+Oleksij
