@@ -1,93 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796584928;
-	b=nHawCZz8t9aRwXPOrW6mBuhGUP1nrtbOVNVADWsd+eHyO7/JDBrcXWlXnpyqN3ebRD+q
-	 bTVO5TfGMRjowfEk5JqMHrZKGL7SkCijOWiDPo+YZ+mQ8BPb6/SwKPcSgBIJpoO0tvvq6
-	 X5Gn6sTQBLYy3KrS9ovOljKDauw/+XxSNjweg3PcNLboiC1UodcLNu25sSOCSmN1bsVg0
-	 FNQfsx+1CGYkLw0QbZdKKMwmkedLiPLp/JJtQD8mJvQXD9PhcWjfdWgWVb4adzmL57KiD
-	 xKWLNQQ5o5JjSInISvaXHH3AgIh47xZQ5ZOFfn9INYyf9jlAUAM+Ua2DTTdnybH6EOg==
+	t=1796585721;
+	b=f6O9VTGiPxZdDJACOA2i5dG68IrF8Ty7tnuufWdyU7C3LMYWQpbLOC2Sgj0/2t5BT0Io
+	 kruwwsO7V6KOB2QrTlsR9t5ZOZ2X+89XmrRDjw2YHTjko0vmuGLjRHAG+/c6mAjwWi6UP
+	 2zH0AIXzlFFkoxiznGqcp7o2jmD7ogM/4Hhls1Ki68piuwHCWKPzxngwF7LQIRw6F7/id
+	 vq3qw4vVgwbRqYuQoBI3hbeNxzqq+MupBzhy3RY/C6mjio6SOYtRY+ZJRk39HOUx0ptCU
+	 TdSjh/NRB3A95XH7tQr7xr5loTjUQk27UY1RFWG7ICcSbjhYX4zIVzboMuyMfmRtYwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796584928;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3TFw35xWbduCPfUTdiLGbNxn3l9+JTDjv+aU/5yo48s=;
-	b=awwrNg7KIoZURJ6Z2sEGh4ekvJplZ4A3lmXS09thJLAwi5vfIC+RyU+c/5GICDsP5ntF
-	 ZLz6ym8eebJzP+905KlmGjecN/imSYzfLQI4pl5ZENAQ056irSEYkYHodADhH5JDZuu4M
-	 0I7/bZq8cWlNFABlvGHu7RAg4kCItClFU1H8cIRRk/guE0y1BGDaIKLEXWH1AyrHoP8ZJ
-	 1sK1KhU2KmVRWgE8PenQ1vkDfKMjloGlCw/ZM91XKqrLEvj4LOIBJw41GTas7mJHbaxX8
-	 7202/5MTRFAGxenzqOaNixnIkUN8rTtyc/3dVyR3gWtP5mKg9SKGpN6mA7xeX87m6ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585721;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=RJ+gNJLpOK5rCoYGvK2bumoi1zPSl+hZ9ADn8x/kUms=;
+	b=Lc6VyOMPp1g7zYK2TvXv8ZDgEmzVY2tWMf9Zuo8Ugr8NT3AZXM8MCX1MAxf54va8deCN
+	 FmqZPbd5L9ECd7cE6YVoV//kKzpbtyrF9/A4Bp4p1RiQbT95+Crqy9dkc86VckezuzY/0
+	 NjKiMDvhJujL1NWJnYLB3gT6py4Atgcry73DrNF/mYYIcZTNgWDXHs/OWgDXmfjUO1kLh
+	 EKDhwOj6oYdQK/JuwjK1k9z5Q0mablXo7fxMt/6Nl+xN/xiT3H75RTrmemGX7quMHgksq
+	 Tx91hN/pF41IvsRwpna57fnFO/AymLhmMwpopdHHZfoKGp1dfzqVdj+eV5fABPd1mog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="TBLw/t9o";
-	arc=none smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z6dDWYqV;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A1C8606A336
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 19:22:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A1C8606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD21606A324
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 19:35:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAD21606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TBLw/t9o
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so23055141fa.2
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 11:22:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796584925; x=1797189725; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3TFw35xWbduCPfUTdiLGbNxn3l9+JTDjv+aU/5yo48s=;
-        b=TBLw/t9oeFIRberi4CLI3VnlFCxru/4skVdgICDmIo+CFKA0EUCkdN7CSyxpe6VZlc
-         ALpyiGLx6A3/443SRALUowzYuVYL4U6i8RreQlUgvrqbl4Q9MvxvrgrAajztRVXF5plI
-         PDXxN3fbSx6cWCEUKzzUjlnOJ5+FnOIy2ygIACfA7d2CHtOdpNOBV04DYEXimK1Wn9mL
-         wUsoi84jgqinSAvzWdFD7+34/P3sfdYU4YbVRuPuidG6sH7xo7bKigJTh7yfXMfMk6kS
-         Y3MNzo8TtzpMPgOokDS6TWqfVIntXaiLf4Xy5VINJOnPMWsyoPM41LUpTXT39Xgug49N
-         GiOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796584925; x=1797189725;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3TFw35xWbduCPfUTdiLGbNxn3l9+JTDjv+aU/5yo48s=;
-        b=1J2nZxfUOMn84FGnIJnYcU4EVFtZoSMtkcL996fu4KJcnJ82/2tpHJ9GXtBnnTHCII
-         1t+XVQxJ4fSmkVNIJPr6p6rUZIciPUvZjZ5rcKM77cG0JWrehIfuNOc3zfLsXfwW6eQN
-         QCI1vzWrwKyA9SW1y2wO8wWJbfQWwQ9upOoXJL/hHa/Dgw6ThW1/LVUPapktzWO6W+yN
-         O6795ZVozNK1oRmds+NsJPXbP21hVcdp8fhO0vVYnvjG5cMjC4CASuojGQZT4CMu7DWI
-         ArUo6TfVCX3wdhZgAItcwEuYALC4n2uefopHpAhiMketBuP6oFLinnvIWLiMK9HpaatU
-         +JOw==
-X-Forwarded-Encrypted: i=1; AL+hErFmtKQdlLqcLz6VBKNA1Kf6O1+BL0w9N32VHdUzEYSRS/yTBojTttQ76XmbkiDszcjlQlSkfhE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEC3RGog4d397RN9KwThlPxASc0CuR5hC588Hm8idKX5MloMaC9
-	x+h2DGH0TNGW2KIVfDpyZUAVzQqTivwGX+4fBpwjZSFqw0qkk0QT01Kr
-X-Gm-Gg: AZFdTZf06r/WbiGyYX+L2l4Pdw1fMLw+biqGQwYvOfC6Z8hyBNlmAs1uigJODRqsmQL
-	IzC7qAYr23WBOZb7zh17ePocc1uhYUN7/9hJCtfJ259NsJ6VkbVJrQUB5rx+8C3bGr8ppJ2c+ZQ
-	gnqEjcqQxuuXcMMViMZaaw6dG29VSfx+eQSbzKou/v2n8jLMQo6yp+fNxZ2ntTQuWHR8CLfe/Kj
-	gNoMa4X5n0EBmPoWlyAkYc5/SL1SQQCzoP9Gxbe21Gdl7iXCIzi4IMEeyXNfXoHP5vNzeFspGLw
-	d1DDy30w+Y5YLI/UXCkOv4d/Bt/+9QUnvGjWhUUBplsxjN8WVtKp+sQ/Son0Ne4Q70gXHQZG3ni
-	i4G0ONnfXfP85V1RjorjOA3PDdS63MHZdH437w+sWPSRl0psv00scQSytk8z2H9/Zj9zLB/CeOy
-	CNuDomjwSQm4qClXfL3Rkf6j4MCsKjZcxELWwN2aUdp4txOdKZDms0MlnBWF17wcG5sRm6HqvAH
-	G6UDm8yHl0HfwZcvoGluh5k+vh+BSY/fCHHKtTiqg0EgYMTgC56or5q0tFgaDf8FBLcdpNv63kg
-	tBqMAxgXp2GeTg4Qt28klW/C3ZnhqSQbpCnOeytut/aPHZO51fyqkebLVOKyCsHgqwHlURiuXQ5
-	ZeQ==
-X-Received: by 2002:a2e:ae1a:0:b0:3b0:2508:20bc with SMTP id 38308e7fff4ca-3b025082880mr3243971fa.15.1796584925190;
-        Sun, 06 Dec 2026 11:22:05 -0800 (PST)
-Received: from Thor.lan (nb6bp2luucgh1ubvhqb-1.v6.elisa-laajakaista.fi. [2001:99a:a58:9b00:9119:221d:45f0:de83])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037d8608sm29446781fa.30.2026.12.06.11.22.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 11:22:03 -0800 (PST)
-From: "Maxin B. John" <maxin.john@gmail.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-gpio@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z6dDWYqV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796585720;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RJ+gNJLpOK5rCoYGvK2bumoi1zPSl+hZ9ADn8x/kUms=;
+	b=Z6dDWYqVQJdQbIWsY7r6Gn8K+bmyKiNRTAwHILHw4wdYV97xVQdGBMH9tpZWZbifsrTRaS
+	n/UTGDm2xA05riOw7b6ffQaE/HlVvRTgMYnQ1DZbYznQcKTwtEMofyGrivC874acsSCKjy
+	3O58txaWAluCm8vDztW7yxAiOtnYuQQ=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-664-rL_GtSbwPMOjzjuBH9JIFw-1; Sun,
+ 6 Dec 2026 19:35:15 +0000
+X-MC-Unique: rL_GtSbwPMOjzjuBH9JIFw-1
+X-Mimecast-MFC-AGG-ID: rL_GtSbwPMOjzjuBH9JIFw_1796585713
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 37CB01954198;
+	Sun,  6 Dec 2026 19:35:12 +0000 (UTC)
+Received: from tokka.mynetworksettings.com (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 366DD1955F05;
+	Sun,  6 Dec 2026 19:35:08 +0000 (UTC)
+From: Thomas Walsh <thwalsh@redhat.com>
+To: parri.andrea@gmail.com
+Cc: bernhard.thaler@wvnet.at,
+	bridge@lists.linux.dev,
+	coreteam@netfilter.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	fw@strlen.de,
+	horms@kernel.org,
+	idosch@nvidia.com,
+	kuba@kernel.org,
 	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	netfilter-devel@vger.kernel.org,
+	pabeni@redhat.com,
+	pablo@netfilter.org,
+	phil@nwl.cc,
+	razor@blackwall.org,
 	stable@vger.kernel.org
-Subject: [PATCH] gpiolib: fix kfree() of an error pointer in for_each_hwgpio_in_range()
-Date: Sun,  6 Dec 2026 21:22:01 +0200
-Message-ID: <20261206192201.389134-1-maxin.john@gmail.com>
-X-Mailer: git-send-email 2.47.3
+Subject: Re: [PATCH nf v2 2/2] netfilter: br_netfilter: clear stale VLAN tag on refragmented packets
+Date: Sun,  6 Dec 2026 14:35:04 -0500
+Message-ID: <20261206193504.256703-1-thwalsh@redhat.com>
+In-Reply-To: <20261004212429.3648-3-parri.andrea@gmail.com>
+References: <20261004212429.3648-3-parri.andrea@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,46 +94,30 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-gpiochip_dup_line_label() returns ERR_PTR(-ENOMEM) when kstrdup() fails
-to allocate memory for a line label.
+Hey all,
 
-In for_each_hwgpio_in_range(), the loop increment unconditionally passes
-_label to kfree(). When an allocation fails, _label holds an error
-pointer, resulting in a crash as the iterator advances. Because
-for_each_hwgpio() and for_each_requested_gpio*() are both implemented on
-top of this helper, callers of both macro families are affected.
+Apologies for the duplicate reply; I didn't realize my previous reply 
+accidentally broke threading, so I am resending it properly attached to 
+this thread.
 
-This was reproduced by forcing the kstrdup() to fail with CONFIG_FAILSLAB
-while a pinctrl driver using for_each_hwgpio() dumped its GPIO lines.
+I wanted to provide further justification and testing feedback for this
+patch.
 
-Commit dae739137441 ("gpiolib: don't report -ENOMEM for a requested line
-without a label") fixed the case where unlabelled lines returned an error
-pointer, but a genuine kstrdup() failure under memory pressure can still
-return -ENOMEM.
+This has been tested in an environment facing issues with packets > 1473 
+bytes.
 
-Don't pass an error pointer to kfree() in the loop increment.
+Prior to this potential commit, when bridge-nf-call-iptables=1 and 
+bridge-nf-filter-vlan-tagged=1 are set, the first returning fragment 
+was untagged, while subsequent fragments contained an 802.1Q tag.
 
-Fixes: 6fd9c9933475 ("gpiolib: use gpiochip_dup_line_label() in for_each helpers")
-Cc: <stable@vger.kernel.org> # v6.8+
-Signed-off-by: Maxin B. John <maxin.john@gmail.com>
----
- include/linux/gpio/driver.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Since the IPv4 fragments are forwarded through an untagged bridge port, 
+they must be transmitted without an 802.1Q tag so the destination 
+namespace can successfully reassemble the packet(s).
 
-diff --git a/include/linux/gpio/driver.h b/include/linux/gpio/driver.h
-index 4077dc678cae..dd5a8b9bd3dd 100644
---- a/include/linux/gpio/driver.h
-+++ b/include/linux/gpio/driver.h
-@@ -556,7 +556,7 @@ DEFINE_CLASS(_gpiochip_for_each_data,
- #define for_each_hwgpio_in_range(_chip, _i, _base, _size, _label)			\
- 	for (CLASS(_gpiochip_for_each_data, _data)(&_label, &_i);			\
- 	     _i < _size;								\
--	     _i++, kfree(_label), _label = NULL)					\
-+	     _i++, kfree(IS_ERR(_label) ? NULL : _label), _label = NULL)		\
- 		for_each_if(!IS_ERR(_label = gpiochip_dup_line_label(_chip, _base + _i)))
- 
- /**
--- 
-2.47.3
+This proposed commit solves that issue and we observed no issues during 
+testing with this change.
+
+Tested-by: Thomas Walsh <thwalsh@redhat.com>
 
