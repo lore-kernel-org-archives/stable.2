@@ -1,59 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796546437;
-	b=EgQfFGIunC+j7Jo5qJnP9wcUDk98GaEG0XH/vJ0BzCwY5ht8cPhG/oZ6p1dy2dZ0i8RQ
-	 GVFDouy9/ssPp769W9dHAVRjQwt2kF0EtFcQJZxwvubffRpu8VLE4yEcyIncYW+FIcISw
-	 P7WMrMKY+LTb4LjdRYUTTlvUAGfhGgKyKCnlHl/+IUvIPBMxN3jpFRMWLiR+c51ZhWrkC
-	 r5eRiyUFOLz79w71tPL1R0wxudPe1IsyPDojvpOfm6RGc0oXX63DFJXRz8x+Vk5hIFLfh
-	 d2lF/saZuoq9BNmENIV/VMnJJ+m3QGjNOvvHWrEiCu6/XvIIa+6l+9hBiD0a5p2/umw==
+	t=1796547823;
+	b=Q8viZnrUz6jWoXVMJBGiXiu1EeveZCKCk+H3n6m2Wys+T3Imz2HqD2GAByut4wwdHY/a
+	 LCMvODfppFSAtpj5hqOJObl2so6RlyqlK9UnVWgBkacLKSdOWUkCs1vM2owybrDwHjiBX
+	 oQe0w7iS5ZERCh6P0ZVIrDvjxzbgSwCL7oSwsAO71u5wG3FV5/sxIs/dL0MzgQQ2+sgoi
+	 EH0qHenoPGtUN3kWSt5+8SPylSl+qTwaJ2Wg9LoZ+QVtFRPbrP2YnR/Kfjr0Wonh0V0Ma
+	 aaMuSt5FYZzjhk6vBaN46v9yoCAskFTI5dbrrMei5UqhHl36RRDt+c+7QXGDJjQId+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796546437;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796547823;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=eZFC4W+aGc+UYKB1zfU798/IBAINguBThfzqqpzatps=;
-	b=ujvpVt80gy8AgIGhUIM6wwCZb7qb3bwiwwWwVR7owStKF/Or3iBv0ohUdQE4XYqck7S/
-	 ZHp/atH5R2LLrabTP2DHrfFS8ZgwbNkfmZwMh/K1omYjZ3AWHKkh6GwFnRuth0rhyARmO
-	 qvLHil70T+1Sa2RRRI4E8vtIvbIdv1VAimachmrHY1BoAnjHw8HDSdfcnFdaK3rhKozDQ
-	 hoGneleVncuhIc9m6Wff6xoM9eD01H4sLNG202z2kgJrWyZgXZiFotZLEbksleUNAnMIq
-	 OEjzkH2baWIldBwk6NY4i5WUzgmcCDQHZQsUkBsVV1Sa5GDovwM5PzSlS26dnnb3mLQ==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=k7RbpFowNjFfUU5d8gBsvzAu1VDKEQ1XED9I8htqrGo=;
+	b=otF1R7X2jpy382jDh8zgB81KF3QnxpI2n8th8OtgVLfOfig4gU+hkLy70584K/W+Fuy8
+	 EowMAQvOQgt8Ohqt5WZ2d4+k3/YR5E8G2sXsVtj0dO1GX6XHHnc5dAehPWpxo+T6FM4Sg
+	 jij5a4a3T/EUIkZ4xjHrCG3r0GNl8xDICraeFwiVHqOFrW1YJDuLu38dGbsqRhMPF3eUy
+	 g+Qrk5Xqe31N5P6LL9Oepdnybe+KbD8kwxMEVl8QYtgdtm1JbMIM6Bl9gALBWFhydsv30
+	 tVbgIGUn6AcqJPdeOA26VurJj4LVWZfB/jU8HUKcfj7GMHch31Ps3/Nc8OkwSX7UliQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DU4Bl21D;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Pv0EKyGm;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F2B606A31F;
-	Sun,  6 Dec 2026 08:40:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F2B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 117A0606A31F;
+	Sun,  6 Dec 2026 09:03:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 117A0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DU4Bl21D
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Pv0EKyGm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=eZ
-	FC4W+aGc+UYKB1zfU798/IBAINguBThfzqqpzatps=; b=DU4Bl21DpCgyyZ1Act
-	RyLzCKjc7MiPGdk5sWfXOcrLCXkObjrJ93nofwjMq/bh1bUanuQLEP/uiMcBKgu9
-	a4F5kXqu/H/RAA5LiHNIMDWdAMxyPF7TP+f8+QWwXvwxNdmCsewX/U3nzIFB4Mzh
-	//TeR93GYOHfQW377K+rtheok=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=k7
+	RbpFowNjFfUU5d8gBsvzAu1VDKEQ1XED9I8htqrGo=; b=Pv0EKyGmogxGCSldtH
+	U2Ri3Kd2Lp5ghamqUs5FiTi/SUKmux/9VmGdqtai/kR+EXxoYfmdq3U0Vbq0SfmB
+	KExKEs4YjWwQuZSaQdlyGW4T9DlbFfOt10lL+ZUVW7hOIB+6wwDJrvyj8754C1Bm
+	PbIoAWgT1vsl7aUgvWcEbZ8PE=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgCXipR0HxVrl+awKA--.30940S2;
-	Sun, 06 Dec 2026 16:40:21 +0800 (CST)
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgB3fxTSJBVr1WlzJg--.40955S2;
+	Sun, 06 Dec 2026 17:03:15 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Cheng Xu <chengyou@linux.alibaba.com>,
-	Kai Shen <kaishen@linux.alibaba.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org,
+To: Paul Ely <paul.ely@broadcom.com>,
+	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K . Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] RDMA/erdma: free common IRQ before destroying CMDQ and AEQ
-Date: Sun,  6 Dec 2026 16:40:19 +0800
-Message-ID: <20261206084019.4331-1-zihengw03@163.com>
+Subject: [PATCH v2] scsi: lpfc: drop orphaned continuation IOCB in lpfc_sli_process_unsol_iocb()
+Date: Sun,  6 Dec 2026 17:03:13 +0800
+Message-ID: <20261206090313.10315-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261205074457.84293-1-zihengw03@163.com>
+References: <20261205074457.84293-1-zihengw03@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,99 +66,104 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgCXipR0HxVrl+awKA--.30940S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZryUKr18tFW5Kr47Jr45GFg_yoW5XF4fp3
-	ZxG3WfKryktrs8Wr47Ca109FyUJas3t3y7G3yUGw13XF1Yyws0vF18tryxCa4UJa9xA3Wx
-	tFy5tF1rCwn5XaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jmlksUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RUFVWsVH3XuYAAA3y
+X-CM-TRANSID:PSgvCgB3fxTSJBVr1WlzJg--.40955S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCF4DKF1DJF4rZFyxXrW8WFg_yoW5tF15pF
+	4rC345CwnrAF4ftFsIvr48Zw1ay3yfu3yj9a9Fy3yjkF1DtFWIyrW3AFnru3s8AF4rKFy3
+	tFs2gFs8W34UXFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jy89NUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RRermsVJNSaNQAA3o
 
-erdma_remove_dev() and the error unwind path of erdma_probe_dev() call
-erdma_cmdq_destroy() and erdma_eq_destroy(dev, &dev->aeq) before
-erdma_comm_irq_uninit().  Because erdma_hw_reset() does not wait for an
-already in-flight erdma_comm_irq_handler() to finish, freeing the CMDQ
-and AEQ DMA rings before free_irq() can cause a use-after-free in
-erdma_cmdq_completion_handler() or erdma_aeq_event_handler().
+In lpfc_sli_process_unsol_iocb(), if list_for_each_entry() does not find
+a matching XRI on pring->iocb_continue_saveq, iocbq points to a type-
+confused container_of() address derived from the list head.  When
+saveq->iocb.ulpStatus != IOSTAT_INTERMED_RSP, the code still executes
+list_del_init(&iocbq->clist) and assigns saveq = iocbq, corrupting the
+list head and dereferencing invalid memory.
 
-Similarly, erdma_probe_dev() requests the common IRQ before initializing
-the AEQ and CMDQ.
+Reaching the non-intermediate branch with !found only happens for an
+orphaned CMD_IOCB_RCV_CONT64_CX continuation IOCB whose sequence head is
+missing from pring->iocb_continue_saveq, so it should not be dispatched
+downstream as a sequence-start IOCB.
 
-Request the common IRQ after initializing the AEQ and CMDQ, and call
-erdma_comm_irq_uninit() before destroying the CMDQ and AEQ in both
-erdma_probe_dev() error unwind and erdma_remove_dev().
+When !found and saveq->iocb.ulpStatus != IOSTAT_INTERMED_RSP, free the
+receive buffers retrieved for saveq (and any chained HBQ entries on
+saveq->list) via lpfc_in_buf_free() and return 1 so the caller releases
+the orphaned IOCB.  When !found and ulpStatus == IOSTAT_INTERMED_RSP,
+queue saveq onto iocb_continue_saveq and return 0 directly.
 
 Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-Fixes: d55e6fb4803c ("RDMA/erdma: Add the erdma module")
+Fixes: 9c2face68782 ("[SCSI] lpfc 8.2.4 : Fix Unsolicited Data items")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/infiniband/hw/erdma/erdma_main.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+v1 -> v2:
+- Drop orphaned CMD_IOCB_RCV_CONT64_CX continuation IOCBs by freeing
+  their receive buffers and returning 1 instead of setting iocbq = saveq
+  and dispatching them downstream as sequence-start IOCBs (flagged in
+  Sashiko v1 review).
+- v1: https://lore.kernel.org/r/20261205074457.84293-1-zihengw03@163.com
 
-diff --git a/drivers/infiniband/hw/erdma/erdma_main.c b/drivers/infiniband/hw/erdma/erdma_main.c
-index 62dc22388..49dd79e7f 100644
---- a/drivers/infiniband/hw/erdma/erdma_main.c
-+++ b/drivers/infiniband/hw/erdma/erdma_main.c
-@@ -295,22 +295,22 @@ static int erdma_probe_dev(struct pci_dev *pdev)
- 	if (err)
- 		goto err_uninit_device;
+ drivers/scsi/lpfc/lpfc_sli.c | 37 +++++++++++++++++++++++++++++++++++-
+ 1 file changed, 36 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/scsi/lpfc/lpfc_sli.c b/drivers/scsi/lpfc/lpfc_sli.c
+index 9173263c8..b22ab26e6 100644
+--- a/drivers/scsi/lpfc/lpfc_sli.c
++++ b/drivers/scsi/lpfc/lpfc_sli.c
+@@ -3417,6 +3417,35 @@ lpfc_sli_prep_unsol_wqe(struct lpfc_hba *phba,
+ 	}
+ }
  
--	err = erdma_comm_irq_init(dev);
--	if (err)
--		goto err_free_vectors;
--
- 	err = erdma_aeq_init(dev);
- 	if (err)
--		goto err_uninit_comm_irq;
-+		goto err_free_vectors;
- 
- 	err = erdma_cmdq_init(dev);
- 	if (err)
- 		goto err_uninit_aeq;
- 
--	err = erdma_wait_hw_init_done(dev);
-+	err = erdma_comm_irq_init(dev);
- 	if (err)
- 		goto err_uninit_cmdq;
- 
-+	err = erdma_wait_hw_init_done(dev);
-+	if (err)
-+		goto err_uninit_comm_irq;
++static void
++lpfc_sli_free_unsol_iocb_bufs(struct lpfc_hba *phba, struct lpfc_iocbq *saveq)
++{
++	struct lpfc_iocbq *iocbq;
 +
- 	err = erdma_ceqs_init(dev);
- 	if (err)
- 		goto err_reset_hw;
-@@ -322,15 +322,15 @@ static int erdma_probe_dev(struct pci_dev *pdev)
- err_reset_hw:
- 	erdma_hw_reset(dev);
- 
-+err_uninit_comm_irq:
-+	erdma_comm_irq_uninit(dev);
++	if (saveq->iocb.ulpBdeCount != 0 ||
++	    !(phba->sli3_options & LPFC_SLI3_HBQ_ENABLED)) {
++		lpfc_in_buf_free(phba, saveq->cmd_dmabuf);
++		saveq->cmd_dmabuf = NULL;
++	}
++	if (saveq->iocb.ulpBdeCount == 2) {
++		lpfc_in_buf_free(phba, saveq->bpl_dmabuf);
++		saveq->bpl_dmabuf = NULL;
++	}
++	if (!(phba->sli3_options & LPFC_SLI3_HBQ_ENABLED))
++		return;
 +
- err_uninit_cmdq:
- 	erdma_cmdq_destroy(dev);
++	list_for_each_entry(iocbq, &saveq->list, list) {
++		if (iocbq->iocb.ulpBdeCount != 0) {
++			lpfc_in_buf_free(phba, iocbq->cmd_dmabuf);
++			iocbq->cmd_dmabuf = NULL;
++		}
++		if (iocbq->iocb.ulpBdeCount == 2) {
++			lpfc_in_buf_free(phba, iocbq->bpl_dmabuf);
++			iocbq->bpl_dmabuf = NULL;
++		}
++	}
++}
++
+ /**
+  * lpfc_sli_process_unsol_iocb - Unsolicited iocb handler
+  * @phba: Pointer to HBA context object.
+@@ -3566,9 +3595,15 @@ lpfc_sli_process_unsol_iocb(struct lpfc_hba *phba, struct lpfc_sli_ring *pring,
+ 				break;
+ 			}
+ 		}
+-		if (!found)
++		if (!found) {
++			if (saveq->iocb.ulpStatus != IOSTAT_INTERMED_RSP) {
++				lpfc_sli_free_unsol_iocb_bufs(phba, saveq);
++				return 1;
++			}
+ 			list_add_tail(&saveq->clist,
+ 				      &pring->iocb_continue_saveq);
++			return 0;
++		}
  
- err_uninit_aeq:
- 	erdma_eq_destroy(dev, &dev->aeq);
- 
--err_uninit_comm_irq:
--	erdma_comm_irq_uninit(dev);
--
- err_free_vectors:
- 	pci_free_irq_vectors(dev->pdev);
- 
-@@ -358,9 +358,9 @@ static void erdma_remove_dev(struct pci_dev *pdev)
- 
- 	erdma_ceqs_uninit(dev);
- 	erdma_hw_reset(dev);
-+	erdma_comm_irq_uninit(dev);
- 	erdma_cmdq_destroy(dev);
- 	erdma_eq_destroy(dev, &dev->aeq);
--	erdma_comm_irq_uninit(dev);
- 	pci_free_irq_vectors(dev->pdev);
- 	erdma_device_uninit(dev);
- 
+ 		if (saveq->iocb.ulpStatus != IOSTAT_INTERMED_RSP) {
+ 			list_del_init(&iocbq->clist);
 
 base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
