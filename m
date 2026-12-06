@@ -1,106 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796518021;
-	b=vjEQWIXYAChN8HvQuppCIAsbI9pbfy1KKsUmalSgT1/oDPgS5hZSpB7uKmTRbIgWK3aP
-	 9ydWXM6PrJIHOi1Js4wlepkVs47lFu8yPY4UM0OoRr5j/4rGHs2fqz91aBHiPZZosZARC
-	 T9tJ+RPFMK87WwbmM1ilBGr8uQxOrrmfGB7eskzDiVFX54DE9IVRD4R67Sz0u4qhnuv6r
-	 xnX1KG12GblGxp7BqKJu3Q8P58HY1CVqSSrp3BzQWr2mK/mlgT2MlnQ3Hq+Nk1T5N/N1E
-	 2RpAM4/4LXR4TvcOpDrKYSDtLoNUsBG3gXTM0o7mFQNv61yGC25Ab2kHKlr9HI7NIpg==
+	t=1796519794;
+	b=yGI8atb4jKWNy5+IWj/Y3JbscOUIj93a+/ogE/vH++z5VehszghBDyUMfJHFOgBjkLuH
+	 EcYEpTi1lx/JXlLE0Hi+BMTG6uuDexUiQFStqDRXOIanRJSplX0e4X9f0PJQyRIGOm/Zf
+	 E5Rh8C6y9XQOyYK0VBdiN/xLu4Q7ygRBKDmGP/vfWXY0pxQLOpaZMNuAqZ4DqT8DgvWEs
+	 CdcNZT0cUuaUVdxnbmsRHgv4JdZ3sq0HlwYAp5vmTNk3+Jxh02PtxfPRVQS2ikVdfF9Wd
+	 38ydzOVUgAGHHy7355aVe+0mihhvkOaLnTbAOOaidB9u1gKqeDnW+MPVmEKHUlh0Llg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796518021;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5Sc/E0TrbdqIjNGPWsedWcDPZStbgrjZT5szI9Rmkho=;
-	b=ANbIJfz8ICLIIONkcNrxfl7w5vhhwVWdioVpUyKzhd0UkmZFsHsKJP9Sl7yHuW8Eq2Hy
-	 uMARqaeiqOORlVdyh45g6AZZQQ2e+UtjRzz+UtEtoan8JVYRxT7PWRCYB2HR3gt54CM23
-	 P3cLywLTCvDSGZUBCL3cOWbM5D+jk1VA1AbO5nNUeCq9Qh+lsRAJ+Yk6R5VgZeJOCp+8w
-	 b/9gUfKWTEJ0OzNNcgQmIZlggSmNHFcIoO1+SSR1DVes+WpuOumbaQzbSFPXgN3MvF6Pw
-	 NzgryncOUqBrXm3YCg6bLlWWWg+b/VTy2m0GhP1/5GJGLbq26EtZWDbysUC50ljME1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796519794;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zTmeLb9R/sJDB247F0QanD1urk/3O/7EA/6emhC65eU=;
+	b=sKTvEbAJK2FXRPwRXhWg7tFlRx0aDtqrozLavKN9nIv4ZvKE0ww928zmKdfdrmUULvey
+	 /ezBAOwSNmpUBsMbMzLM+r35wtgWKM+1FXYvVVp5yz/GSIx97iWKNg5kvGkSgj+CNQLnd
+	 vDHu7ttewlxkYurfBdmNgdVOFxjUDetMSBl5JUo/M0X5RZhs72qCA6fntGjElM/QfP/jg
+	 kk9cOCHkEqOQkPPq9aLfsnxSfdMiCyG8ACFtiF4jIMbhbIhq2/ld0swj4E3bMRsEdYtDu
+	 6QAkyugL131qUl7vQ3FCuvKlvgVR2/vgr5/UMfHFO/WEBVWABVqV6uwo4jSBq9zFKbQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bolyki.eu;
-	spf=pass smtp.mailfrom=bolyki.eu;
-	dkim=pass header.d=bolyki.eu header.i=@bolyki.eu header.a=rsa-sha256 header.s=google header.b=Q06W71Ta;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
-Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LVL8y31D;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87AEC606A31F;
+	Sun,  6 Dec 2026 01:16:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LVL8y31D
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796519794;
+	b=SRpJfyrybxpcQPTpKpvT0b7odEKheYEDY/sokwcN9B21Ih35c1P8DgLiV6UlDaVwNsBK
+	 LJ4/6tBAzR1ZThbVTHDq6dF+/VkQswtEKSwK7UQS9ZOlpQewWHFdUMB01adNPyISHFs5f
+	 h84ScP8hKPhp34XCoeZuVNtc7/Gvzv139K4IOCO0HUpsDDLWGYpzlJ6zW4kAl8Sd599fa
+	 L3/46iVMme2Ou8elfhfClImQWCzvs6ZCa9wHKN7UEFXWt/dLCJK+5ZI8XDX066l7kzg6Z
+	 f+GYb1k/STbGR8n7Ed28s0AqBa9rVdDJAi5feLWpIn/g/VGnpkbkobC+XmbeMfsqGGA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796519794;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zTmeLb9R/sJDB247F0QanD1urk/3O/7EA/6emhC65eU=;
+	b=e5qoGfUyOQsFDWEs0FtFzsjbFp1XaYAL9A1qnGrKAKq+3zRp4/A6FqoiO+VTes8R1Y4y
+	 iJmmWybZqRIhQe3lYlLo7TpmrDf1/otu3+LAODR8+AXbegZCtSRnbBbZ7lBOex5qtNGaZ
+	 6UMmdek0MvRtehmsUS+qQQ3wsFaenPFLU00eTWozUxUgRfxsVhr9Mhl8FBrXmEKailAK4
+	 9mRTFKOD0rxvofNptxOLb9uGqvsazk1HuxvgHuvvC0KE34sztJAm/f0uYZ1OFfAI5Mh1R
+	 o8btZELwg5lCiJSktYF4hZWdlUJKfK5SpHYaocrNV5xNxOCA/3qoda7Dm+qqD/w98qw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7CDC606A330
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 00:47:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7CDC606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bolyki.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bolyki.eu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bolyki.eu header.i=@bolyki.eu header.a=rsa-sha256 header.s=google header.b=Q06W71Ta
-Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-679aeeddc6bso1967064d50.2
-        for <stable@vger.kernel.org>; Sat, 05 Dec 2026 16:47:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796518020; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fQEEo3HMcidfB8so/Ts7eRpuq1WasCS6cpmhFTr7J1mp6LFU2HXfXgzHayAN/ULFsO
-         6Oghiq7h4933bsrCw3eLKPUwMibayR/OG2pEmSGvJoEK8ALj+p6gkRl48AqKEA1c5yEF
-         1ci4ancHoPz1h1BQMiv4Ij5JU1JeGwAaj+WCw4ltZzebX/AJSSCxpnZ8YMtcYz0bfnj9
-         TCzgtsdmgCdHfsS082JUpx842Q+k/n8tOd95lOMQi5LtDKYvDfmpFYvBdavkSIAxD+RS
-         6btdRKffMZdye95/LrsopIN6dgNUDFSmOR3/TeAND26UENaN8SIJJ0fu/zEPRy43Ye2A
-         /1Xg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date
-         :mime-version:references:in-reply-to:from:dkim-signature;
-        bh=5Sc/E0TrbdqIjNGPWsedWcDPZStbgrjZT5szI9Rmkho=;
-        fh=wCaPe9tienHiN+pLhwEaAm0dOhLnCXwVsRR+4wfnP/g=;
-        b=FUzlihxWBt0KlME/vsYW02oaFTT5kRvzRRhNDOQ+m0fJf5T3GGnz4BmSRfd3E3xkOz
-         2BIEjVT5cXYovfNtIo7e6Di0tknGUggwynCImpF09MhjmA7lQr6ZRaNY0gxE/dV365fB
-         TDoL5h40cbB5mbxAK+mXIxVSehHd25HlatthsjmR1Vl0yZ1AlWNBPpnzXLBEwqYPVooW
-         WLVlJhovjtnOcc1wll/2uxq52ypiN3k9wBQshsOc84ILv55zjEkxZVBQ6IE6tFXziA1V
-         sskqKyejdaLfsratsdxuRlr4U/08JSOjKyAnJ5rq7kCnBw5aScFM0HiaVFcWCswDGb7P
-         oygg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bolyki.eu; s=google; t=1796518020; x=1797122820; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5Sc/E0TrbdqIjNGPWsedWcDPZStbgrjZT5szI9Rmkho=;
-        b=Q06W71Tak2cPxuj0mZcTfmtvqm4HxIs+ufnhxHj6u35OaX0ldieFALQ1234RoL06Ev
-         7Ti/oLQ6lms7af5KQ735w+tFrBx1GZ32DydnuRcVmNTfS4vUmO6PaSg6bysTly9Fz1Fc
-         mUCXxx7F27aozmvaemtc3wiAP13hs1scuU0PfHHlaKLAOkPLrXqAN3DkP0EGiw5sKXWm
-         KAsHlC/Lpej3cSrhzsnzw5DGWjGx/Zc4SlLiLP16Igq/vHtbPvZOXoziw7Bb4Jn9z6BQ
-         PaPbV+/Q+68vmSRCN91+Ue5dKcbj8fB+BpxNhhzNbce8WclS1j3qgALTgR9JOe8g1mJ8
-         sQgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796518020; x=1797122820;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5Sc/E0TrbdqIjNGPWsedWcDPZStbgrjZT5szI9Rmkho=;
-        b=pUHfEun1RdUEfQ5ouuqnseqdhY8+qFe3vq89ZXXVJEVZvqy5hrcaqo76KKZ8rVzfwA
-         46jQgvVTt9hSnvlDI6Fu2oXlDKmR5RQdbSLMSbkgonwCU50ljeJyR6MwDQhIMcSQGefc
-         d8vP/CCcWfaFnWCh86r4YDqLHFgIl56yEAzJOm/A8tA3eQ6ZieZD6D1KoIvGEhnNc3FU
-         8xUHE/mV1e0DYA9itsM3Lp0WyfrtmCs2pqKHHgK45G6hj005JU5kAWbNlcKz+VNnOJho
-         UVVRtQ8NilT3z30LjEJVW2639bMk4obJcVZhEiawXeAHSKeOsu9RgpGgO1qlGHf1xxC9
-         2QJw==
-X-Forwarded-Encrypted: i=1; AL+hErFBkkB5k44tuSPdRDFtbPaUUjljVolUbW0+aFi9tyt/l/vw1J874Z5vewRo5nVpGeJGYbYl5jY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxuE24NZDAv2Ts9te1O7zXtt0Fr0AX9fS2gpfKjBTXetuZiVsr
-	y2614kdKxbmuM5Fnjc238v3poOCWtqpVVJ8CC9cD+EVM0h737mPVtvQeMB9IG9RaAwGyBjkyDCn
-	VhUYMMgOI+QKb06sIPEDVNd6wSplwx3I8kdWRfNE4zq4=
-X-Gm-Gg: AZFdTZdzGQWfc2uYRROb/+3CabIObYHuXI2NTrwr8O66+qnfJF1hsIsx79iHUvbk+7O
-	Vc7Bd9RVe66Xut88+VwffyaA31dDbXiKlVgzFYDQaRoK6x8tdE254Vxi3Bg8pI+AP3KjzVjLPUH
-	nqEA05ewRjrXgJg5ClEm/st88vxvQ0riQFbP6PKvEsWhObY0m2LFO3u8+2c5zawa1eVFBA0DY1w
-	iLqb0uLymz0euhbmQzXtPcP3T0gYBAbG/9KY9wTl67jwe2yWUeB+5gcwEWmvLdwOg7dtkbR55GG
-	rDRglmu6Nn31CvXIM2bQvRHoPDTAzVtevXuTyK4AbqmC9YJQps/i11jwrOs9vdwC1xojqvW6O26
-	BEJa8R+r9tx/7w9hYktu1dyJC9ZIWsCQkKA8D7prZvqufkF8nod6JcsIqSNCazeAfulWpd3u6bq
-	7Ye/wTRJEpk40WtWfe
-X-Received: by 2002:a05:690e:a47:b0:67d:ab75:a921 with SMTP id
- 956f58d0204a3-67f6ec7b2e7mr2623593d50.34.1796518019821; Sat, 05 Dec 2026
- 16:46:59 -0800 (PST)
-Received: from 726680399651 named unknown by gmailapi.google.com with
- HTTPREST; Sat, 5 Dec 2026 16:46:59 -0800
-From: =?UTF-8?Q?Gy=C3=B6rgy_Bolyki?= <bolyki@bolyki.eu>
-In-Reply-To: <20261106200423.37769-1-ampr.mhd@gmail.com>
-References: <20261106200423.37769-1-ampr.mhd@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 7947B1F0092B;
+	Sun,  6 Dec 2026 01:16:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796519794;
+	bh=zTmeLb9R/sJDB247F0QanD1urk/3O/7EA/6emhC65eU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=LVL8y31DD3LAC2MtMhEuwx6zx476jqqJLurE+QBorTi+SMXcjTGhXeUVQp/GBx9dR
+	 1Rm86B4so9x5z4ig+VdluFZTDfbMFupnAmiU+88sdtzg3c0lBaXP28Q3Lrh6X8YDnv
+	 iZ+4BqCrGjv5uAVaF2yT/Kdjw4RvW0WM8g6QAeWJexnStzySESPG8cXIEwkYZzrP4n
+	 kdTZ4NJI14NuWGA54FYdrB5q8IjQy1j3X4l3eCEESxOAcCL5YRTQeDrkXkxCtdhNX7
+	 aKAkmsbXgffBvZ5LHgMD1mX51Lv4zgy40MQlV8iYH+ewizx+5iJ8d1E036NrKnv9iE
+	 PsBCVmlgZiz0A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EBA6F5053D;
+	Sun,  6 Dec 2026 01:16:32 +0000 (UTC)
+From: Muhammad Abdullah via B4 Relay <devnull+abdullahamjaduae.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 20:16:29 -0500
+Subject: [PATCH] smb: common: compress: fix LZ77 match length on big-endian
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -110,114 +82,119 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 5 Dec 2026 16:46:59 -0800
-X-Gm-Features: Aa3M54qeGJmRGC_N2ElAygu9XNKl-q26pS9r5tdZI0p_oi2BgDblRjspBeUT6BA
-Message-ID: <CADaX-_YCryTykEXffhL7oN7OGN2KfzpapuqvPBRQrscyFzUHww@mail.gmail.com>
-Subject: Re: [PATCH v2] pkcs7: Return -EOPNOTSUPP for data-taking algorithms
- in pkcs7_get_digest()
-To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, 
-	Ignat Korchagin <ignat@linux.win>, Mimi Zohar <zohar@linux.ibm.com>, 
-	Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-Cc: Muhammad Mahdi Amirpour <ampr.mhd@gmail.com>, Bruno Meneguele <bmeneg@redhat.com>, 
-	Eric Snowberg <eric.snowberg@oracle.com>, keyrings@vger.kernel.org, 
-	linux-integrity@vger.kernel.org, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-smb-lz77-be-match-len-v1-1-7482ced37d0a@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQqAIBAAvxJ7biEXSugr0cF0ywWz0Igo+nvSZ
+ WAOMw9kTsIZ+uqBxKdk2WIRVVdgvYkLo7jiQA11ipoW8zphuLXGiXE1h/UYOCIZS2YuUNpBaff
+ Es1z/dxjf9wOFC59NZwAAAA==
+X-Change-ID: 20261205-smb-lz77-be-match-len-2ac2afac217d
+To: Namjae Jeon <linkinjeon@kernel.org>, 
+ Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+ ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
+ Paulo Alcantara <pc@manguebit.org>, 
+ Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
+ Shyam Prasad N <sprasad@microsoft.com>, 
+ Bharath SM <bharathsm@microsoft.com>, David Howells <dhowells@redhat.com>, 
+ Steve French <stfrench@microsoft.com>
+Cc: linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, 
+ Enzo Matsumiya <ematsumiya@suse.de>, stable@vger.kernel.org, 
+ Muhammad Abdullah <abdullahamjaduae@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796519792; l=3645;
+ i=abdullahamjaduae@gmail.com; s=20261205; h=from:subject:message-id;
+ bh=EU1O/DLWiw94V8f6+hIJ4x70r0SRhD55eQNrtt4K4u0=;
+ b=FLCF5H8Zl9iMIyU8Ec89AQ43yfvuAYp1OyaBtV8s2u/kYDs2UidWut6cfqrX4uPKSz+Ae2AsI
+ xJHYyzoEL+xC/ez+Xn8KkWAfjZ5mbZcx8HUfWi+EcEGAPiNqr/gw7Ma
+X-Developer-Key: i=abdullahamjaduae@gmail.com; a=ed25519;
+ pk=ciHWxWm/8OnINg1pprAtCvXKv2Qn3wsuv3UxsnfA078=
+X-Endpoint-Received: by B4 Relay for abdullahamjaduae@gmail.com/20261205
+ with auth_id=1758
+X-Original-From: Muhammad Abdullah <abdullahamjaduae@gmail.com>
+Reply-To: abdullahamjaduae@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi,
+From: Muhammad Abdullah <abdullahamjaduae@gmail.com>
 
-The bug this patch fixes is a kernel stack overflow, not only a wrong
-digest, so I would like to see it merged and sent to stable soon.
+lz77_match_len() XORs two native-endian 64-bit reads and uses
+count_trailing_zeros() on the result to find how many leading bytes of
+the two windows are equal. This is only correct on little-endian. On
+big-endian the trailing zero bits belong to the last bytes in memory, so
+the function returns the number of equal bytes at the end of the 8-byte
+window instead. That number can be smaller than the 4 bytes the caller
+has already verified to match.
 
-With signed attributes and an ML-DSA signer, pkcs7_get_digest() returns
-the whole attribute set and its length. IMA copies that into a 201-byte
-stack buffer in ima_eventdigest_init_common(). The length comes from
-the file, and no key is needed because the measurement is taken before
-the signature is checked. I reproduced it on v7.3.7 and on mainline
-0fbf78feb38a (7.4-rc5). With v2 applied the overflow is gone on both.
+A length below 3 underflows in lz77_encode_match() ("len -= 3") and is
+encoded as a maximum-size match token of 9 or 10 bytes, while srcp only
+advances by 0 to 2 bytes. smb_lz77_compress() does not bounds check @dst
+because the output is assumed to never exceed
+smb_lz77_compressed_alloc_size(). That assumption no longer holds, so on
+big-endian the compressor writes past the end of the destination buffer,
+and the stream it produces is corrupt.
 
-I also have an IMA-side bound, below. A reproducer is available to
-maintainers on request.
+ksmbd calls smb_lz77_compress() to compress SMB2 READ responses for any
+SMB 3.1.1 client that negotiated LZ77 and sets
+SMB2_READFLAG_REQUEST_COMPRESSED, on every architecture. A client that
+can read a file whose contents it controls can therefore trigger the
+out-of-bounds write on a big-endian server.
 
-Details
--------
+cifs.ko reaches the same code for SMB2 WRITE requests when
+CONFIG_CIFS_COMPRESSION is enabled and compression was negotiated for
+the mount.
 
-Affected: v7.0 and later (f3eccecd782d "pkcs7: Allow the signing algo to
-do whatever digestion it wants itself"). Tested: v7.3.7 and
-0fbf78feb38a (7.4-rc5), ARCH=3Dum, GCC 13.3, KASAN. Not affected: 6.18 and =
-older.
+Read the windows as little-endian, so that the least significant byte is
+always the first byte in memory. Generated code is unchanged on
+little-endian.
 
-Path: finit_module() or kexec_file_load() of a file with an appended
-PKCS#7 signature -> ima_read_modsig() -> ima_collect_modsig() ->
-pkcs7_get_digest() -> pkcs7_digest(), which for algo_takes_data with
-authattrs sets sig->m_size =3D sinfo->authattrs_len
-(crypto/asymmetric_keys/pkcs7_verify.c:118). m_free is true, so
-pkcs7_get_digest() returns it. ima_collect_modsig() stores the size
-unchecked (security/integrity/ima/ima_modsig.c:115) and
-ima_eventdigest_init_common() does
+The problem was found by building lz77.c unmodified for s390x and
+running it in user space under qemu-s390x, with the destination buffer
+sized by smb_lz77_compressed_alloc_size(). A structured input of about
+50 KB caused more than 200 KB to be written past the end of the
+destination, and most pseudo-random inputs failed to round-trip through
+smb_lz77_decompress(). With this patch the same tests show no
+out-of-bounds writes and every compressed buffer round-trips, on s390x
+and on arm64. The fix has not been tested in a running big-endian
+kernel. A reproducer is available to maintainers on request.
 
-	memcpy(buffer + offset, digest, digestsize);
+The LZ77 flag accumulator is also shifted by its full width on 32-bit
+builds. That is a separate problem, reported in the Link below, and is
+not addressed here.
 
-into u8 buffer[201] (security/integrity/ima/ima_template_lib.c:322).
-Unknown attribute types are accepted, so the set can be any length.
+The analysis, the test harness and this patch were produced with the
+help of an AI coding assistant (Claude Code).
 
-Needs: CONFIG_IMA_APPRAISE_MODSIG=3Dy, an appraise rule with
-appraise_type=3Dimasig|modsig and a measure rule with a d-modsig template
-for the same hook, for example "ima_policy=3Dtcb|secure_boot
-ima_template=3Dima-modsig" on the command line (the module path is what I
-ran). The powerpc secure and trusted boot arch policy has the same pair
-for KEXEC_KERNEL_CHECK, and for MODULE_CHECK when CONFIG_MODULE_SIG is
-off; I have not run powerpc. The caller needs CAP_SYS_MODULE or
-CAP_SYS_BOOT, so this only crosses a boundary where IMA appraisal or
-lockdown is what stops root from running its own kernel code.
+Fixes: 94ae8c3fee94 ("smb: client: compress: LZ77 code improvements cleanup")
+Link: https://lore.kernel.org/linux-cifs/20260709173019.36808-1-acharyalaxman8848@gmail.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Muhammad Abdullah <abdullahamjaduae@gmail.com>
+---
+ fs/smb/common/compress/lz77.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-KASAN (0fbf78feb38a (7.4-rc5), 702 bytes of signed attributes):
-
-  BUG: KASAN: stack-out-of-bounds in ima_eventdigest_init_common+0x1c2/0x25=
-b
-  Write of size 702 at addr 00000000610af408 by task init/1
-   ima_eventdigest_init_common+0x1c2/0x25b
-   ima_eventdigest_modsig_init+0x126/0x151
-   ima_alloc_init_template+0x1fb/0x298
-   ima_store_measurement+0x169/0x22c
-   ima_post_read_file+0x179/0x19b
-  [48, 249) 'buffer'
-
-Not tested: a non-UML x86_64 or a powerpc kernel, kexec_file_load(),
-and builds with FORTIFY_SOURCE or a stack protector.
-
-Proposed follow-up (can be sent as a proper patch)
---------------------------------------------------
-
-ima: do not trust the digest size returned by pkcs7_get_digest()
-
---- a/security/integrity/ima/ima_modsig.c
-+++ b/security/integrity/ima/ima_modsig.c
-@@ -114,6 +114,19 @@ void ima_collect_modsig(struct modsig *modsig,
-const void *buf, loff_t size)
- 	/* Ask the PKCS7 code to calculate the file hash. */
- 	rc =3D pkcs7_get_digest(modsig->pkcs7_msg, &modsig->digest,
- 			      &modsig->digest_size, &modsig->hash_algo);
-+
+diff --git a/fs/smb/common/compress/lz77.c b/fs/smb/common/compress/lz77.c
+index c915b114a..03836a140 100644
+--- a/fs/smb/common/compress/lz77.c
++++ b/fs/smb/common/compress/lz77.c
+@@ -56,7 +56,12 @@ static __always_inline u32 lz77_read32(const u32 *ptr)
+ 
+ static __always_inline u64 lz77_read64(const u64 *ptr)
+ {
+-	return get_unaligned(ptr);
 +	/*
-+	 * The 'd-modsig' template field and the blacklist check expect a real
-+	 * digest.  Do not trust the size reported by the PKCS#7 code: drop
-+	 * anything that is not exactly one digest of the reported algorithm.
++	 * lz77_match_len() counts trailing zero bits of the XOR of two reads to
++	 * find the number of equal leading bytes, which requires the first byte
++	 * in memory to be the least significant one.
 +	 */
-+	if (rc || modsig->hash_algo >=3D HASH_ALGO__LAST ||
-+	    modsig->digest_size !=3D hash_digest_size[modsig->hash_algo]) {
-+		pr_notice_once("modsig digest unavailable or malformed\n");
-+		modsig->digest =3D NULL;
-+		modsig->digest_size =3D 0;
-+		modsig->hash_algo =3D HASH_ALGO__LAST;
-+	}
++	return get_unaligned_le64(ptr);
  }
+ 
+ static __always_inline void lz77_write8(u8 *ptr, u8 v)
 
-This closes the overflow on its own and keeps IMA safe whatever
-pkcs7_get_digest() returns in future, including after Bruno's RFC.
+---
+base-commit: 28a23309c8e40d651faf4cc3cc9b71458a11b987
+change-id: 20261205-smb-lz77-be-match-len-2ac2afac217d
 
-Found with the help of Mythos 5.2 (AI-assisted code analysis); every
-claim, the PoC and the patch were verified by hand on real builds.
+Best regards,
+-- 
+Muhammad Abdullah <abdullahamjaduae@gmail.com>
 
-Gy=C3=B6rgy Bolyki, Magrathean UK Ltd
+
