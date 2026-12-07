@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651036;
-	b=m+j7bvy6R7lJXi/lxfeBlmBPHkgLXp+1FOYZnnG23cPXD1Gj7cefdEV6T1N1WmWndSos
-	 pMyBsu57fDhp6SQ429SQcOBhbOKVWbtEL2pYILFxDTVbem1RviEF/B1oH/bqvbeYvaEGO
-	 Cy/b1UxOH5ueB8zH1e5Pmz33mL2sxD5f4xxrvpl/NZvAkdaJ4XfAIF6xeFo8Ny8T1JnwT
-	 WlEcXeGgYlYeO+chhzsU+yROcVnAMucYF7uwYgEtIWZqW1GhnvSQbBbISq+3svFTBqifV
-	 zYdut0pg52RmFoFiWrYdiZVCNurWfj/7qXKlH0vGx6p5fETs0KOnAdTEXjn0NLQNYXw==
+	t=1796651106;
+	b=3qFOkYafu9NJbtNcqmdf2foOFDfO6s1uwispzJWpCd6pTkmch30bPkwbjwTXZ/dObd7p
+	 bD/IuytaU5Qyyh891B43JSGpoYfE77ZpUCU6STS4d58gJWvjMgle2+6I9tajhe5qhDj6U
+	 MwdHpSBVS2mN8wl5kBCGGcZkREUJq1jrJlz6leaAoN77I14e/PztKfae0naKIh4HmkL9l
+	 FEX9Zl4Ziv5DQ8g8TpEYGD+RcDgTnZNurjkfdVVl0+6zQg25WbC4JZYRPbnR+y7GRhmTm
+	 H8AbbUV7jVsRwIeWPFeoLtoAc22ouKKkSbWulXKG8RyKA6Du1ycL6FU3efFkDmVaVPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651036;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=i8i4SWzjax+j8G5LPEZuAI0HBF+ShywGNef+ZLCzBAg=;
-	b=UAoHGSf4oTFJEPJzMVb3UecHTapmVBSEN/PSgRgFcETmm0f46Hf7wtXGEirMcVWSpmIF
-	 Qz55/PUBAen5gnI6H/P5YBqYBx159KS3S1KVdRgq3tgaAKdMQIKYVavFDl98/FQCeAQay
-	 rWNkXILBldtlpGzOWOaMHG3sQC4TzGO/30sKPagPRwXG5cQ2HnmkVxnwJGiB54mZSoWly
-	 EJ5u3cEo6w+jpSLfUYJB3WiTUFxbnFZnVGb4mg0HI0nmUebhh8j+rnachbUnBdh+QcAXQ
-	 7w1Equ2uC1cjpxy3TObHRrPR4VirQPMIlMqN2WO0JGChD6wwKRYlfyEpwre67GZOT4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651106;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7Wp2jb+8gruoF0hKN407lDz3KxRzoZDwi+CITSfPCBM=;
+	b=Rd0PI7MrSxH1lGSdTm8XW34nKoo8OyGhlwZnZuz1pYcjegD1GTAqK+qpYFzJPHbaHaMu
+	 FUy0A+BDF6IkLR1to0p4oIOqDFMy740ym5He2oC3x2AumOeUYIk5Rezn9SlXLMYbiGVnx
+	 21zUqNUCDfdZlN9DoPEfOEQgppKerlzvWRLW8nn75SEC++YRmz4UVvn/Tp/RhbIkGS+J+
+	 R0sPyVL3hVp9aTKO909xKPqw1I7oal6ITxv6/Lasqc3MXk5VjlfYUX7OMTQid3jpUVdvS
+	 Z3flDwCa9NjLiMj4gWmcGbojPX+gwoXRgouUAP6lvO/w2b6C5z34KY96EWnqTJNnFAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RJUkVNpu;
-	arc=none smtp.remote-ip=79.135.106.118
-Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNmv78ZK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31429606A683
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:43:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31429606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BABF3606A334;
+	Mon,  7 Dec 2026 13:45:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RJUkVNpu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796651033; x=1796910233;
-	bh=i8i4SWzjax+j8G5LPEZuAI0HBF+ShywGNef+ZLCzBAg=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=RJUkVNpuqNKgQC1yQyooBfLIb1L4Be6zKnLLxdfsjmH9CC/rTy2OQBDxxUa5dfKZX
-	 TdUzD03IsJR7oHU2t4Xte4eOih+d73ngpYoy0E9iPf6DvWS/UvkpX6gLT1ILEFbYMc
-	 KewQZzi1FZ1RWWGJY8Vzd/FJyhaGsw+w1hYQDLVOMPXmGRTmpa1ZvdnZHATj8lM/PF
-	 PlXVvPAv75uIy4vqTCIBhYDCo9l/8ji2sScr47ivrJSSWnyW2a7bVzFMtID1nQtLls
-	 P9YRFf/iziogXi08k21k3MUVxXTxBugP8jsoUWtsXUb3H6XLUI8IHs9nfG/1fC0dW8
-	 ih/Fp9z7zB3Ww==
-Date: Mon, 07 Dec 2026 13:43:45 +0000
-To: Herbert Xu <herbert@gondor.apana.org.au>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
-Subject: [PATCH] crypto: drbg - don't use the jitter RNG's output buffer after a failed read
-Message-ID: <20261207134331.952105-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: 366d2cd60739b54bad6a7c5be1fcf029dccdbb17
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNmv78ZK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99F641F00A12;
+	Mon,  7 Dec 2026 13:45:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796651106;
+	bh=7Wp2jb+8gruoF0hKN407lDz3KxRzoZDwi+CITSfPCBM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NNmv78ZKfG+++M+gOLYawiaTkwoO7Jkj4CyYPSHjIJbWYjqqUOCruF6qXhC98DD5b
+	 PI3pb4x0+AfB5/GTTrm5oaVbFG63OjBXF5Rvel6a0q0Lo4zsg2fiwOsopiaZIX4eB+
+	 1OLEntO4W9PeyFum305ItorHawzps498/bWxXl+49b79uQL0JBtxpfYSIwuahLrs3g
+	 cDI0Lbav2qeLaCiLeoR6xldvYx0V2Y+13kWtjsRyM30a43bdJbN6COMmZ4W9jrLMHI
+	 3rKkURR8q6+sBOqeF5+Q9s4GG4R8cgzhHWMQtAcQdVPMlNCtKoahxZYPXPICdBFt9/
+	 ws9cXiYTduVNQ==
+Date: Mon, 7 Dec 2026 13:44:59 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, David Hildenbrand <david@kernel.org>, 
+	Jann Horn <jannh@google.com>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Kairui Song <kasong@tencent.com>, 
+	Kefeng Wang <wangkefeng.wang@huawei.com>, Usama Arif <usama.arif@linux.dev>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] mm/mincore: check each page's own swap slot in a large
+ shmem entry
+Message-ID: <axa36Dv1duMN1rOH@gremlin>
+References: <20261206042154.2023282-1-hang.zhengyang1010@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,63 +63,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206042154.2023282-1-hang.zhengyang1010@gmail.com>
 
-drbg_seed() asks the jitter RNG for entropylen bytes into the second
-half of entropy_buf. When that read fails and the failure is
-tolerated (non-FIPS mode, or a transient -EAGAIN during a reseed),
-the code still doubled entropylen and fed the full range into
-drbg_hmac_update(), even though crypto_rng_get_bytes() never wrote
-anything into that second half. jent_read_entropy() returns early on
-a health-test failure before copying any bytes, so the region holds
-whatever was previously on the stack.
+On Sun, Dec 06, 2026 at 04:21:54AM +0000, Hang Zhengyang wrote:
+> When a large shmem folio is swapped out, the page cache holds one
+> multi-index swap entry with the swap slot of the first index.
+> mincore_page() gets this entry for every index the entry covers and
+> looks up that first slot in the swap cache, so every page of the entry
+> gets the answer for the first page.
+>
+> The swap cache can hold some slots of a large entry but not others.
+> MADV_WILLNEED on shmem reads in only the first slot of a large entry:
+> once a 2M tmpfs huge folio has been swapped out and has left the swap
+> cache, MADV_WILLNEED on its range makes mincore() report all 512 pages
+> resident, but touching page 255 or page 510 still takes a major fault.
+>
+> Add the page's offset in the entry to the swap slot, as
+> shmem_swapin_folio() does, after checking that the entry is still
+> there.
+>
+> Found, fixed and tested by Claude Code, I handled the review process.
 
-get_random_bytes() already fills the first entropylen bytes
-unconditionally and meets the seeding requirement on its own, so
-this doesn't appear to weaken the DRBG output. It's still reading
-uninitialized stack memory as entropy.
+Thanks for acking that. But...
 
-Fixed by only doubling entropylen when the jitter RNG read actually
-succeeded.
+>
+> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 
-Fixes: 8f7977284331 ("crypto: drbg - ignore jitterentropy errors if not in =
-FIPS mode")
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
----
-Verified with a standalone reproducer of this control flow under
-Clang MemorySanitizer. The unpatched version reports a
-use-of-uninitialized-value when the jitter RNG read fails in
-non-FIPS mode; the patched version does not.
+...You are flooding the kernel with patches, 11 series across 4
+subsystems over 23 hrs:
 
-AI Disclosure: An AI assistant was used to assist with the
-analysis and testing. I have verified the issue, the fix, and the
-test results myself and take responsibility for this contribution,
-per Documentation/process/coding-assistants.rst.
+https://lore.kernel.org/all/?q=f%3Ahang.zhengyang1010%40gmail.com
 
- crypto/drbg.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Don't do this thanks.
 
-diff --git a/crypto/drbg.c b/crypto/drbg.c
-index d66c7211d6bb..f706a54561af 100644
---- a/crypto/drbg.c
-+++ b/crypto/drbg.c
-@@ -296,9 +296,11 @@ static int drbg_seed(struct drbg_state *drbg, const u8=
- *pers, size_t pers_len,
- =09=09=09=09=09goto out;
- =09=09=09}
-=20
--=09=09=09entropylen *=3D 2;
--=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy\n",
--=09=09=09=09 entropylen);
-+=09=09=09if (!ret) {
-+=09=09=09=09entropylen *=3D 2;
-+=09=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy\n",
-+=09=09=09=09=09 entropylen);
-+=09=09=09}
- =09=09}
- =09}
-=20
---=20
-2.51.2
+I'll take over the patch.
 
+Will give Reported-by/Closes credit.
+
+--
+Cheers, Lorenzo
