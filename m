@@ -1,74 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612544;
-	b=JrgnT1CBv/MqvAEHUqbCNBcrE9xmknf+omKY5Ey2SCuOQF/5GU5TJcaiYXAUsCGmUslP
-	 YK/7pRuEZJc4Kj7UpzjYHrrq986nmSoITKvjLAo2gE3wIFR2GdNeNkDmYgn3uEOP/IF0c
-	 +eX8n25T9Nqo5ZTkRSL4p2r5BLXtcOK9MVstLc1ZdzcPBn4HAvvPBY36Kom/6OtbPdVM7
-	 2EOwNGma4/i/TfdmME4NfMJUOMT8I+T8Pkye5KguANoA7am+XFUW9q2kUqiYZrHCxwqZV
-	 xuEM/LKv3+sZoQ8acaWcESrJfwDguaHcp24MgKoRPeJsFnFrrWNa+AEQoh0srgIAX7w==
+	t=1796612646;
+	b=tF9T/FuLgbgB2u+a5iUXil0rdW/DdNA5Xu9q9zU+hiwAnHnQwGpaw7iTwlqL94PWIxOW
+	 tQYFy4g15QX/O8XTLML7/laYImtrcP87IkUW5zbRyN+GAb09gfifwhEYCTn9SzYojaQjN
+	 yfXNuW3qrg97OlEt5OCZO+vaHhUUhXc7Ls2uTPyn68XCJncwme3TJ3O9IjxwmypfTc5JT
+	 wDMULjB5YUXALXet6ZonFlkbJMo61nqUyw+iABJ8EebzpGisRYBz4vgYspS8eiOUF1c53
+	 ssJ6lWzXD94tRRGo9tflAbmndV0Q5HmwC13QVXsMp7F9P0EjVDwrs9cqrypXT2o7HCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612544;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=XYt7i8Wjkmj+uieb1mb/ZOjitcwqBJZCs/NnX87GYlg=;
-	b=vjcVDMSPnJH9wW/nAGhFlcIGfBplPf0RtzQxxtQ2m//KtyjkqMQYazTs4djJUo55PfuW
-	 67NwnCUUndyfd7oDNctywvyEkHpubz/oozMb2lnduXT0T3VzwPIsOmofWTc7gBTqCoq71
-	 8XQkO7Zj4NVLXKoegiGqwE3LbalxdKdMUKclNK9FIvSA7KJdr3BCzVuc/TM9oUIQmVqsm
-	 nshbqkH4qM1dxNbDRmSz9fqv3jXroJSgslt8pZZCdnZHiPa3DQD6c3LhZqM7YTHf0bOZR
-	 8iHYUKwVEcNFQEAuqZxYg5axy3LhTwvNuDFxA46BIeW3CjyuN1hyMLKpc5DSnowJmsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612646;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DeD7syo+HMHk5hGpsA9/ZkKk/13RAfxT5wTc8QsnaW8=;
+	b=oKGODtSXlgzvhW2UyHmEAelSvirHeUoP+2zNoK48Y1kLmqvZFB2xrVd0OMCFqLBSCsQP
+	 NsJ0ecLh0PMIrFM8wd3ftBVxSE3OBUK/8E8Lcb8OvgcMfVXO0PiQ4mySbnY9OrnvFKeZf
+	 c2gbWbYS+E4Yq5M/6ytb21j/Q+sD+GAeRspJltsyag3DXYWEJOqjC51B96tkbwUSX2MzZ
+	 oQoIbly06u8NvwwSZVcXoLlZUfUuG/zuZgiynDYduvgqIOQE09IlwA4mlta+hLA7zhvbc
+	 F7sIS010ovYwj2FbJyq/2qPB+1l+X6E0pSLxv1sCR5Wwz4g8B0XLcpu939oHoW2+yYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=A15u4YuJ;
-	arc=none smtp.remote-ip=209.85.219.72
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iF6Wvgat;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E18D606A339
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 03:02:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E18D606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2026B606A31F;
+	Mon,  7 Dec 2026 03:04:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=A15u4YuJ
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-91c6c1e082bso64670326d6.0
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 19:02:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796612543; x=1797217343; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XYt7i8Wjkmj+uieb1mb/ZOjitcwqBJZCs/NnX87GYlg=;
-        b=A15u4YuJ9XiqJwK7qftgV8Z1QSL3Hoi9GQCz/C/dLEByz4XqevFchd7Y+5Wpn/o2o1
-         qSa5WFGTgktKATRH6oix59VRxcONR7nrEed/GxdcD4sU4KScc2lUmPJS0bQqlxBvnD2V
-         aeGgZw++APweowM+TwTKy8jQeyg75IbZOzMlxLH2QDlIY0ME9m7vg7svWIuzoBA9jOdI
-         f5k8gQLcPb5Y+vvdF55VKMf0uaYD0K+BxWfk5WOuk5N9yThL5P2EXghkveVcxejodzhl
-         xAN4uqAHgeFmIfKmCPvSKnWKkvKOe3Wsbjrco4lTHFlxvfSlRP/mcaqP6CFt7gP5wdRT
-         AQUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612543; x=1797217343;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XYt7i8Wjkmj+uieb1mb/ZOjitcwqBJZCs/NnX87GYlg=;
-        b=W1RZddC3sH+uqKMtDnAFd8C3JdPwR2CySZkVS7cNn1ghTkX3iF0dIsIHZutmaQ3Xp1
-         8B2i6d+eDpKYhja+39Pn1nIk/mwqB4poROXOJcm21QZ4BPUfZzMTJBThrOcgAd7yd3E3
-         fS3OCgtSx23McapafJJfDnvOlz3eDWleDQEsz/hRzisp5W4MFCbIcmEb04nkjsy8eJrc
-         Gy4CsIkmoGznqI1DuLEci4OtwDm1f2tzAifop8GfgcUmz0WKwJLW37SwetauqHqK1++l
-         SLMVtYpVvgnEzqNuP1KlAF5RmDIfzrwoo1VqQ3EWfv1Mq4WKmkaV+blNYV8JAohV+Mlm
-         xz9Q==
-X-Forwarded-Encrypted: i=1; AL+hErF+0MVdQ98NYptanOSP/dieEbtnWItmn9OLjd/lIBSxZdeVr8/g4qCIhASKfD/0JS+ApjYfK/A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8hmcOg7H7wjAUQDlLLofUT0gUgBYGcpr0uw6VuGwJxm2Ki5wwE
-	4rPeKhl88HeShqQuQD1bWrrk88TgO8H0Cek65XCFjzODxmpScx/aL285zVC7yEfujHI9p1YgkEH
-	VSxq+AO+LWw==
-X-Received: from qkbec47.prod.google.com ([2002:a05:620a:486f:b0:945:c41b:315e])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:1b82:b0:946:1dc:a276
- with SMTP id af79cd13be357-94a722cf5b8mr1763149085a.18.1796612542831; Sun, 06
- Dec 2026 19:02:22 -0800 (PST)
-Date: Sun, 06 Dec 2026 22:02:22 -0500
-In-Reply-To: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-0-a3dcbe04967d@jannau.net>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iF6Wvgat
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D85C1F00936;
+	Mon,  7 Dec 2026 03:04:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796612645;
+	bh=DeD7syo+HMHk5hGpsA9/ZkKk/13RAfxT5wTc8QsnaW8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iF6WvgatE+y6ep10U7oHeBr1EvCl8ytvIYXeiiaTSUP7lACF2soYV5Fk7jO0gZBYM
+	 Z5SNEjGVdjdrfp9SxwqJlwsOOAYJsb25vnO3heEp+b8Shko6y7Bbx4yfBw85crTbzK
+	 UQM8MLXmZQ1nkoHLjhS5FataI+c1TAIB3gIjG9OA=
+Date: Mon, 7 Dec 2026 12:00:22 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
+	Christian Gromm <christian.gromm@microchip.com>,
+	linux-staging@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH] staging: most: dim2: fix IRQ and release use-after-free
+Message-ID: <2026120757-dividing-aspect-4765@gregkh>
+References: <20261207020945.3094752-1-0xbeac@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,101 +53,60 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-0-a3dcbe04967d@jannau.net>
-Message-ID: <willemb.104953c13b466@google.com>
-Subject: Re: [PATCH v4 0/3] net: atlantic: AQC113: Fix regression on Apple
- silicon systems
-From: willemb@google.com
-To: Janne Grunau <j@jannau.net>, Sukhdeep Singh <sukhdeeps@marvell.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Janne Grunau <j@jannau.net>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207020945.3094752-1-0xbeac@gmail.com>
 
-Janne Grunau wrote:
-> Hej,
-
-> commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter
-> slot, MAC address") broke data transmission on Apple silicon systems
-> with integrated AQC113. The commit uses the queried filter caps from the
-> firmware which may result in using L2 filter slots starting from
-> `l2_filters_base_index`.
-> hw_atl_b0_hw_packet_filter_set() is not aware of this change and enables
-> /disables L2 filter slots starting from index 0. When the firmware
-> reported `l2_filters_base_index` is high enough (9 on Apple systems) it
-> will likely disable the L2 filter for the NIC's own MAC address
-> resulting in a complete loss of data transmission.
-> Another issue is that the number of available L2 filter slots might
-> smaller than AQ_HW_MULTICAST_ADDRESS_MAX (32). This is the case on Apple
-> systems with `l2_filter_count` == 29. To avoid -EBADRQC when L2 filters
-> run out query the number of filter slots from the hardware.
-
-> The fixes in this series restores Ethernet data transmission on an Apple
-> M1 Max Mac Studio and supersedes my previous "fix" in [1].
-
-> Link:  
-> https://lore.kernel.org/r/20261024-net-atlantic-aq113-apple-regression-v1-1-b8305415a8b1@jannau.net  
-> [1]
-
-> Signed-off-by: Janne Grunau <j@jannau.net>
+On Mon, Dec 07, 2026 at 10:09:45AM +0800, Yuansheng Yang wrote:
+> dim2_probe() allocates struct dim2_hdm with kzalloc_obj() and frees it
+> either on probe error or in dim2_release(), yet it registers the AHB
+> and MLB interrupt handlers with devm_request_threaded_irq() and
+> devm_request_irq() against &pdev->dev alongside devm-managed I/O mappings
+> and clocks.
+> 
+> Because devres_release_all(&pdev->dev) runs only after dim2_probe() or
+> dim2_remove() returns, two lifetime inversions arise:
+> 
+> 1. On late dim2_probe() errors or during normal dim2_remove(),
+>    dim_shutdown(), disable_platform(), and kfree(dev) execute before devres
+>    unregisters dim2_ahb_isr/dim2_task_irq and dim2_mlb_isr, causing an IRQ
+>    use-after-free if an interrupt arrives in that window:
+> 
+>      BUG: KASAN: slab-use-after-free in dim2_mlb_isr
+>      Read of size 4
+>      Call Trace:
+>       dim2_mlb_isr
+>       __handle_irq_event_percpu
+>       handle_irq_event
+> 
+> 2. If a concurrent mostbus lookup (such as get_channel() calling
+>    bus_find_device_by_name() on a configfs or sysfs write) holds a
+>    transient reference on dev->dev across dim2_remove(), dim2_release()
+>    runs after devres_release_all() has unmapped dev->io_base and freed
+>    the platform clocks, and after driver core has cleared pdev's
+>    drvdata, causing unmapped MMIO writes and NULL dereferences in
+>    disable_platform().
+> 
+> Use non-devm request_threaded_irq()/request_irq() with matching probe
+> error unwind, factor hardware/IRQ/kthread/platform teardown into an
+> idempotent dim2_hw_cleanup() helper called synchronously in dim2_remove()
+> while holding a temporary reference on &dev->dev across
+> most_deregister_interface(), and retain dim2_hw_cleanup() in
+> dim2_release() for early cleanup if most_register_interface() itself
+> fails.
+> 
+> Fixes: d445aa402d60 ("staging: most: dim2: use device release method")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 > ---
-> Changes in v4:
-> - clamp fw supplied l2_filter_count to 1 - HW_ATL2_MAC_MAX -  
-> l2_filters_base_index
-> - simplified min_t to plain min()
-> - fix 0 vs. 1 based indexing error in hw_atl2_hw_packet_filter_set()
-> - rewritten commit messages
-> - Link to v3:  
-> https://lore.kernel.org/r/20261127-net-atlantic-aq113-apple-l2-filter-slots-v3-0-b5efbc124dcc@jannau.net
+> Found by code review; not tested on MediaLB hardware.
+> Compiled with W=1 on x86_64 (0 warnings) and verified on v7.4-rc5 with
+> CONFIG_KASAN=y using an OF overlay and simulated IRQ fired on dim2_remove()
+> return: pre-fix triggered slab-use-after-free in dim2_mlb_isr(); post-fix
+> passed 10 unbind/overlay cycles with 0 errors or warnings.
+>  drivers/staging/most/dim2/dim2.c | 43 ++++++++++++++++++++++++--------
+>  1 file changed, 33 insertions(+), 10 deletions(-)
 
-> Changes in v3:
-> - fix off-by-one error in hw_atl2_hw_packet_filter_set()
-> - ensure hw_atl2_hw_packet_filter_set programs only valid L2 filter slots
-> - validate firmware provided l2_filter_count
-> - swap order of changes to avoid introducing temporary issues with the
->    main fix
-> - rename added hw ops function and switched return value to unsigned int
-> - fix typos and rewrite commit messages
-> - Link to v2:  
-> https://lore.kernel.org/r/20261108-net-atlantic-aq113-apple-l2-filter-slots-v2-0-0b988d031c78@jannau.net
-
-> Changes in v2:
-> - Leave atl_b0 as is and copy hw_atl_b0_hw_packet_filter_set to hw_atl2
->    to adapt it
-> - Enable L2 filters for multicast addresses correctly
-> - Query the number of available L2 filter slots from HW to avoid
->    -EBADRQC if it exceeds `l2_filter_count - 1` and use promiscuous mode
->    instead in aq_nic_set_multicast_list()
-> - Link to v1:  
-> https://lore.kernel.org/r/20261026-net-atlantic-aq113-apple-l2-filter-slots-v1-0-d72e99b69583@jannau.net
-
-> ---
-> Janne Grunau (3):
->        net: atlantic: AQC113: Clamp L2 filter count to [1, 38]
->        net: atlantic: AQC113: Limit multicast filters to available slots
->        net: atlantic: AQC113: Fix hw_atl2_hw_packet_filter_set for L2  
-> filter base index > 0
-
->   drivers/net/ethernet/aquantia/atlantic/aq_hw.h     |  2 +
->   drivers/net/ethernet/aquantia/atlantic/aq_nic.c    |  9 +++--
->   .../ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c  |  7 ++++
->   .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c  | 11 ++++-
->   .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h  |  3 --
->   .../ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c   | 47  
-> +++++++++++++++++++++-
->   .../aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c   |  4 +-
->   7 files changed, 72 insertions(+), 11 deletions(-)
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20261026-net-atlantic-aq113-apple-l2-filter-slots-6342515c5318
-
-> Best regards,
-> --
-> Janne Grunau <j@jannau.net>
-
-
-atlantic maintainers, PTAL
-
-
+Please read:
+	https://lore.kernel.org/r/2026080354-skater-urgent-31b2@gregkh
