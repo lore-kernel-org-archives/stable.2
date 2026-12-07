@@ -1,64 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.204
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628762;
-	b=z0yLbynA4niUdlOhWbeDDPUZXvF2FdrdZhb9Vp5KqNEs/63Wv9IYn9tFNb0dNyj7Zj/8
-	 z1XltK0wJjtZFR9ELH/DdnitBaHjfeCQkEE3ptnkCMIBi+ukA9tIxjSvY6Z1yl2g+70Pr
-	 I+XcGLoTRefAgJzTWYrz1Xf9KlbMPMnxJNB8rCQlmEOJmAmAQL0CRiI1AQWc8Y3jpVFeu
-	 2GUlaqmTV32+1eP3uVVOn9jdPrPPksK+gaHdaqnhd3Pbf6/YqZysVCTXcMvjurPGrvaSA
-	 lymtfwCbZhhXdEWlOyyiNhFKTWBoJcWxaih1IlYBdrryJpONS/gLsej5CAsjIdg7y2g==
+	t=1796628839;
+	b=FXMEhBYPIRaoIoMvwrdSCRve87GqLe6YpPngdGLOQLBYJX8IbNV08b1jZ7e8ybH9aZv6
+	 6aatAzLUSx6BDA6iWt6v452DrJ2oJUz4W4nxwJaHxJ0Wr5fvieFIIxWTWN/92BqXqdWOB
+	 ebGGn0l1uVDlO98IeAjC5DcOYcSyn1oTLqUIEJdMoVXj9RTwJf+tWx/To/EWEPrHVDt7T
+	 Ny2LyxE9qHjQ0u79a2/o6b4GtOoAedc0Ub5NfvuAXizzdfy1jvmy9yBEVWSuFfjg8hpk7
+	 kDmYachK1+21CHar8MPLjJBC0uPo4Jj5JkM90iwGyq5aVt73PaYAmNzh7/rnyaMhHXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628839;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1wXn5YToBgcpWJiWMAWkuZyhShHcNGCQGeVD0R9801I=;
-	b=4BG0mOHMe+2OIGLxiTYFTt6tPPeXEfq1tONXo+r0Rm6e9iykE8g+d2EI6hMmXPm9TBSA
-	 RydGj7TfZjU7FJ9UQedxwic7vaCCQqd+31h2mz2vakOmUiKY+2IBZaRfHA+H6rWowx4Jh
-	 cKJNG/EvNpJIlcMKqxTIrKhSIhJl1z1ZYGK1E8r1bRrcHjH5zkuNE4mOnX9ghPB9akgCz
-	 avHdI7Gys9MYub8wYmGzsxcJRPd97cnIVucWe/tQM87GYN8BYNuaHt0NnotdKzNY1PHV4
-	 y/o0eN/AJlD8C+8aGUktatNcpmfiM63s1TiNxR4j0uoqspetmjvMSiLID1hpoPgtZhA==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=DpXFNd18WjWg/CYUNOo0ht++Jz45vEAxRRh/DjhnIFA=;
+	b=FQwY7M1oxqcNEmLwmGlo5Yj0D4n7xRmfdMxhdqyzbN6y8UFgWr5aePd415rQG2eBxey+
+	 3Yw9pOgu4oRfrlqd1Jz/H9C4NGcY6b6rhr56Ha5Gqda8dYNW0ePlSLtc27dVkTdUa+U0n
+	 PjUY+uUDCbpxFyvnpHpYUmLQhAUGZRIQjZhitxh5JRLACGLDwXrA8skbUgNeGIsrgscxn
+	 3qeqCrJ04mjAa9mcRQD84A8hjgMeN8DemThjnkC7UcEfG9Oub/X7G/Xmthp0xI7zL5tCI
+	 K6kM8YdCvRmWKKgUnjntv7ihd6xDauBf2vonvRpOYlxdiINMEIl3P9NaZ+aESpS3MzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="gDkuV4/3";
-	arc=none smtp.remote-ip=95.215.58.204
-Received: from mta1.migadu.com (out-204.mta1.migadu.com [95.215.58.204])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PZXiq98q;
+	arc=none smtp.remote-ip=91.218.175.13
+Received: from mta0.migadu.com (out-13.mta0.migadu.com [91.218.175.13])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD5A606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 07:32:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DD5A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D252606A321
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 07:33:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D252606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gDkuV4/3
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PZXiq98q
 X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=tbI9Xdt31bLQauOV3LsVyE4exzW3uYTtGvv6GKDaOF0=;
+DKIM-Signature: a=rsa-sha256; bh=iNqaa/tyJoTHm34LSOKH8eiLa+22gL7mfXjImj+nTt4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796628759; v=1; x=1797233559;
- b=gDkuV4/3BO6oOsU5WVPkeorAvDYs1dQ/NNkZFajvLazDBVD0o9OTZ7fso5+W5tmYTtBjMMiT
- R+KnNk0Wj4Kj8LR4cNoB2nIXkJHsGjmm3XVZ59V4wT6hfFw7n48p63h8eUnymywJS49YTLSLlkg
- gndk/5vj2bsb+esMOlW+/Sk4=
+ t=1796628836; v=1; x=1797233636;
+ b=PZXiq98qmjoIB5weujkovpi529Sij2GVYR5FGlf6vmqp+omwm0/qFgMmTUj+aScKlDbq+QHz
+ DKqNCTcS3Z9MFV1HJs1jdQXaVvUxxcM8CG+FFEhniVAcqh6LdgVgKtcE4ZruP6g+g6m1x8UgEjl
+ zvPAI3vKRy46m35EEWb9FQ7s=
 X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3267bf5bf0df176c;
-	Mon, 07 Dec 2026 07:32:39 +0000
-X-Mizu-Trace-ID: 3267bf5bf0df176c
+Received: by smtp.migadu.com with ESMTPS id ecf12eb88d55bc9d;
+	Mon, 07 Dec 2026 07:33:56 +0000
+X-Mizu-Trace-ID: ecf12eb88d55bc9d
 X-Migadu-Flow: FLOW_OUT
-Date: Mon, 07 Dec 2026 08:32:33 +0100
 From: Luka Gejak <luka.gejak@linux.dev>
 To: Ping-Ke Shih <pkshih@realtek.com>
-CC: Kalle Valo <kvalo@kernel.org>, Yan-Hsuan Chuang <yhchuang@realtek.com>,
- "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
- =?ISO-8859-1?Q?Pablo_Mart=EDnez_R=EDos?= <pabloriosmartinez@gmail.com>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: =?US-ASCII?Q?RE=3A_=5BPATCH_rtw-next=5D_wifi=3A_rtw88=3A_fix_co?=
- =?US-ASCII?Q?existence_setup_for_5_GHz_authentication?=
-In-Reply-To: <c55a5937d06e4d5390e65a6f5bbb722b@realtek.com>
-References: <a373bc703fcf4ffab74861176117cd4e@realtek.com> <20261206094821.143089-1-luka.gejak@linux.dev> <c55a5937d06e4d5390e65a6f5bbb722b@realtek.com>
-Message-ID: <9A3FECA0-B4C0-476D-A80C-6EE88805DE1D@linux.dev>
+Cc: Kalle Valo <kvalo@kernel.org>,
+	Yan-Hsuan Chuang <yhchuang@realtek.com>,
+	linux-wireless@vger.kernel.org,
+	Luka Gejak <luka.gejak@linux.dev>,
+	=?UTF-8?q?Pablo=20Mart=C3=ADnez=20R=C3=ADos?= <pabloriosmartinez@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH rtw-next v2] wifi: rtw88: fix coexistence setup for 5 GHz authentication
+Date: Mon,  7 Dec 2026 08:33:51 +0100
+Message-ID: <20261207073351.774514-1-luka.gejak@linux.dev>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,31 +67,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On December 7, 2026 2:41:50 AM GMT+01:00, Ping-Ke Shih <pkshih@realtek.com>
-wrote:
->Luka Gejak <luka.gejak@linux.dev> wrote:
->> Hi Ping-Ke,
->> 
->> On December 6, 2026 2:57:42 AM GMT+00:00, Ping-Ke Shih
->> <pkshih@realtek.com> wrote:
->> 
->> > For the FINISH case, should it add COEX_ASSOCIATE_5G_FINISH?
->> 
->> I don't think so. COEX_ASSOCIATE_FINISH passes COEX_RSN_2GCONFINISH
->> to rtw_coex_run_coex(), which checks the current band for that reason.
->> So on 5 GHz the existing finish case already selects the 5 GHz antenna
->> path. Since it also clears the connection flags, I'd keep the patch
->> as posted.
->
->Okay. Can you add the description to commit message? I think it'd help
->people who see the enum in the future (weirdly). 
->
+rtw88 selects the 2.4 GHz coexistence path before authentication even
+on 5 GHz. This can prevent authentication, as seen on an RTL8822BE.
 
-Sure.
+Select the start notification for the current band. On completion,
+COEX_ASSOCIATE_FINISH clears the connection flags and runs coexistence
+with COEX_RSN_2GCONFINISH. That reason uses the current band, so the
+finish path already selects 5 GHz coexistence on 5 GHz.
 
-Best regards,
-Luka Gejak
+Fixes: 4136214f7c46 ("rtw88: add BT co-existence support")
+Reported-by: Pablo Martínez Ríos <pabloriosmartinez@gmail.com>
+Closes: https://lore.kernel.org/linux-wireless/CALTviDkEWERPrtc51WFB1K3Sn7wLdt6YhB=_Ck4PwBPdLcojBQ@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
+---
+ drivers/net/wireless/realtek/rtw88/mac80211.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
+index e2fe5e303bae..0349fc5bc5cd 100644
+--- a/drivers/net/wireless/realtek/rtw88/mac80211.c
++++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
+@@ -771,7 +771,10 @@ static void rtw_ops_mgd_prepare_tx(struct ieee80211_hw *hw,
+ 
+ 	mutex_lock(&rtwdev->mutex);
+ 	rtw_leave_lps_deep(rtwdev);
+-	rtw_coex_connect_notify(rtwdev, COEX_ASSOCIATE_START);
++	if (rtwdev->hal.current_band_type == RTW_BAND_5G)
++		rtw_coex_connect_notify(rtwdev, COEX_ASSOCIATE_5G_START);
++	else
++		rtw_coex_connect_notify(rtwdev, COEX_ASSOCIATE_START);
+ 	rtw_chip_prepare_tx(rtwdev);
+ 	mutex_unlock(&rtwdev->mutex);
+ }
+-- 
+2.56.1
+
