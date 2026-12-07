@@ -1,145 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.33
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796635171;
-	b=RlpY9Cb3H4OdYO3RKLGGJV1xC7Z8fkh2E6BDPbfXdYBfMBG0nFKUDCYumZRoxaWNM60o
-	 drAJzzSIRAlo2/AQKlxiQMMI0V2nqnKph5oraF7WRRPduP9kQC2EBCNlcim//YpcdmfVn
-	 d8B+ecg5gtE2sVUF11rN9jOdxtdfcBU+Pe/k4hSlqOGA5JLjVP7gHzNbWt/J7KbweYn+b
-	 0InaI6QZvxr/0RbYaWYnu74tZW5dLUNUjPm04SvmGvOw5lL8dQSWwZt5BbjV/isk1Bjov
-	 DJG3f3IU1AKaVjz+OiDHcbaNuksxn3L1Bplvg3EhfUEM3x24Lz6W7xptj4qSx8XXfdA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635171;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4VurrupmUf+Kf5J52R28NwSgHB4qdMM2Gb0EXYIunjI=;
-	b=z/2zBqKEW9m5d1ZelDdHviB6cqbAkZEkj45XviakKGNL5UKL/AZQAj5biw7mOIjNPkgH
-	 OGA5XxFzrFj4L0KY0MfSxeiSIcjiFzfcQqjNFR1prYIg6/JVEq47eLAN0g1aTNZF2PmOo
-	 qdqnAawBoxjHdV5xG3D2pB3nUp3tdmXvfXrO7A0Wmh8OMAUoQ8kV63AGu0l6NlXdcI/Sg
-	 /RTiabXfOV4hhpZtOdDwwaBrq5ZPqU/eAOP0AtJ6NCLGqiyYkr2L7AIDj2KmEu3Ykl4JH
-	 9ZEEMhixluYvp7yxtddBFg8pWKIFJukBfrAzhDijXTmVTw4OsYsoH3Rt5IZQREneG3A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=widBFVJu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.33
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011033.outbound.protection.outlook.com [40.107.74.33])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796635240;
+	b=fZ5pwcN5tZfApYg3UuJhzQzhChFxZari27sc69TnjCReIHjlSPQW2zo9u3xkVNaFxHqA
+	 H7I4ZLmV13XI3QnC1uEofrxCXnUI9m2NyK+eTnmUddHaBLkRiUa8rIMxFL+4Moba1xI3y
+	 mSS/rsdHT5ESmmFvyeAU3uyfm+gZJhpsGEwOJvrjjGmQ1TvkzaPyuV6KGzDfJYvKOIRAY
+	 83YCWWzbY81F/pn77845LQS7IAp0SqZGZDeugiIWSTkye7tZLb85iyfN8Wnmj9hZttJTE
+	 CPVtGDQWt0+UN7QO0uXggsyWx+2dQ6p4OGvCc9eLyoTLauUCpm3Xdzuk6LG9i6l7xVg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635240;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=J1IxQKebQpOwi7L9THCsAQwjMJ/+Y4lwV4zcTYeB97g=;
+	b=suYOCZNYHr3fvskkEPdMzn9K0+bvJbY6Cy07sYJVTXWy/janTub4AsXa/hS78/zjFFCj
+	 rEfwQUGsrnNwpwtaTAtNYP4hzdJMeoRYA0gUSROkhP1Ofwc3omRU00CsvJrsnd89NL/lJ
+	 p/4zsZS6JY2Pk/3O4U+zwGuJNJuzkSDDAlZThXHArmLVmoM6HQ4zIZ4SngS2E5eCSH1Tl
+	 LbyEt2LLv+naYhKynxvwrc4EMX00VXhh8smOVoHsppofAZwYCB+sn+F/4ZWxtKR/OjgHh
+	 FEIwDm/7vQtT9Q/n+cK3ENfw7wSuuoPl8i0SIGUyNklG8Dtzhz6FoLLbTC6fx3ida1Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KDSaN0Oj;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gqsJ05b1;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F17FB606A31D;
-	Mon,  7 Dec 2026 09:19:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F17FB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B9C2606A326
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 09:20:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B9C2606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=widBFVJu
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=x0u5N3aU++x+oiBZOWUCJzFHDPmXgc4eOcfaRvTsMhUbAFl7b54kwmtgQ7wiZ6P6i3DoFRwDPTw9e8l4Ob0IxKSBdD97y3yLtHyaXgiFyXCfYXhxyKqhl3r3VsnZNLSs4iRc+/Q+pD6f82IjCWDujM/1MRTbknIWaZ18pHX+3UDpAOd6f9QMtGfwRAPjIP21modqMLrVKf6+v3cln/oZoGDfoGGwKPxYX+7XFph58BqMNac8IoCJohRfdvEx9QRbM0LhX2bS9koRPksIfn4BwomdugQ01bGzM0/Y8RfYszRZ5grKRHW0r8vQjcATUjNdLGwkCdhtrNA+cQ5QZtAWkQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4VurrupmUf+Kf5J52R28NwSgHB4qdMM2Gb0EXYIunjI=;
- b=co1FXkJ4iQgPpQhwm4TX9Vqe/G/CqgB6Z6GJOa2J6HW2XzFhTbFIbVp+EVGqo43VvN9FOxVP8SvL0IJ5RkiSewUEG6BAw2dJcJ0wcKeufxskEkx7gjVsCRgtoyGZx3BV2NbpEXuw/cruladyPy3Lp/Od79SekSSed+9abD6bXoFi5PJR8KvyONlhRP/NG4FTzt7wK8DSnh5L6b1Js4b5xNs58SlRaYAfgS3Rt0lSXHgpm5t9z1uNErZqHtFZ/Zx05IgHR9mX52tmirXNRI3zwrM1QEq/3clbuT7HXqk4S+Hew/dupYcl+LIK2EfCm7iWeCQKAWKekcCEOp2i+M+yaQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4VurrupmUf+Kf5J52R28NwSgHB4qdMM2Gb0EXYIunjI=;
- b=widBFVJuQ8IQX0pfn6jy2NybFR7E/qT3tgFlIZd30tQhR3+SQ5oMBZB2SLvzrxEqd+6Z7dwkFXwd2SnJkb1ynD4qqH3dstFkCm15U1XAMhQKB3f7HiiBzlRUsXPFGsiK2fma2b0gSza+deOG5AXxkAt1zbgCGWZWXSMnUW31TpU=
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
- by OS3PR01MB10171.jpnprd01.prod.outlook.com (2603:1096:604:1e2::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 09:19:27 +0000
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.011; Mon, 7 Dec 2026
- 09:19:25 +0000
-From: Biju Das <biju.das.jz@bp.renesas.com>
-To: Yuansheng Yang <0xbeac@gmail.com>, jacopo <jacopo@jmondi.org>, Mauro
- Carvalho Chehab <mchehab@kernel.org>
-CC: "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
-	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: RE: [PATCH] media: renesas: ceu: fix IRQ use-after-free in
- ceu_probe() and ceu_remove()
-Thread-Topic: [PATCH] media: renesas: ceu: fix IRQ use-after-free in
- ceu_probe() and ceu_remove()
-Thread-Index: AQHdhfAIWt4PcoLpIk6brCNRuPZWxrdRS3NA
-Date: Mon, 7 Dec 2026 09:19:24 +0000
-Message-ID:
- <TYYPR01MB6603F6A201A4A5311F26A77986572@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-References: <20261207020931.3094639-1-0xbeac@gmail.com>
-In-Reply-To: <20261207020931.3094639-1-0xbeac@gmail.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|OS3PR01MB10171:EE_
-x-ms-office365-filtering-correlation-id: c6427bf6-2414-408a-ba43-08df54432fdb
-x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|11063799006|6133799003|261009223027099003|261021123027099003|261021121427099003|22082099003|18002099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|10067099003|38070700021;
-x-microsoft-antispam-message-info:
- qcq5t+GVchj5Acqfm0qrfUl7AYH+dn/SVy9OKpqYArvSWgOV1iLsRJ52NWLteAmT/DH3W90WytcWSxNzP5zSy2RzakypjtXNMamnCy60WGIdkFkA94KzOcQd7NyvpgTd7VpCrMiFMf/Ienen0lnKHNxHF+CS/DVgTTsqz4jGxpWOeo+RO+Lyg5BuSQkCHN7eqnbN3OK4nGxiQttZ8yfzWjEaS6DIBvQ34846Wnho3cJzmblI+nIvM516vM9sY15aYu65CJ+AMLxgaMv5AmJSwg5ekHbWorcq0YjnmxW65M18B4AD1ATfUQ/iyT9Zlvfy521a0pDpoJjDOZ/cuVtCKlb01TK60LPK2ZVa8mXa71tIAwcu6Rxr7KZlBSy+EAtAnvLNdsWQ2km2WVBcOXRQ0DVC1Chcs7BWLog+Z4RfTvIMPfLa+pF8PMC/Gwn5ntwWeiRiQjZ0Ktp5kcZ+f/hUIOsAfKpKfWoNNuIr1ttvqEWYSFlFNXk3qyWpUAcDZFg+lRmvfJyqFC40+tA1eSEc7KTa7VNzqg/Ie8UkMbqVqQ/Ta9MR5GMhNBm7/pDwpuiuVoacmC1Sp978h9iB3bpMLqLdWHsbqlxNnycZxlmFnXCxVNBIIWp3ufOoC00iB2GJVCUIP9GUCYXV6qyI5rEwQ+bOQMN5XFTRlscAbeMcqYl8BQOvN+s1zN9bB9NCwl8T4GfouuL1jATFzbs7iOuMuiEhwzZnFq5T9ETcB33lI2s=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(6133799003)(261009223027099003)(261021123027099003)(261021121427099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?2M26c6D2pXentag/QyST3lPHJDR7KyTSdIjimz8olJaNKDemIOMpYYb7S8I+?=
- =?us-ascii?Q?yL62Ouuuqi2jgATGvKKCpRq4XYUtdDRCeXrdPwWw//0ARsFMYJQ1d2FXyZDT?=
- =?us-ascii?Q?1W2RAxVrZ1mU5WY6lDr+7OE+WnOOO0XnRdpmgk2hlqhHi6ETqwVs2uoHopaJ?=
- =?us-ascii?Q?VijigR5byiZygirJR32ydZ4/Lub6g5BAP34lUi7IuCJ8GH2VoDSiEBk4FPWZ?=
- =?us-ascii?Q?knKV3YAvqkcqQsaIUFydwvY1xh66N9YyqWNqYGpdKcajVQ11BVxACkj68X39?=
- =?us-ascii?Q?nzyPVNxmR9gV4eGdVilYAgCa3jJ5Weyha5KKRHI4hAOlc15U/sC69wihpBc1?=
- =?us-ascii?Q?AbzAQYURjijsbSL4dRiMe+LVBPETbNEFBMSiYR52+kQ+022IWok9A8xRjAuB?=
- =?us-ascii?Q?6reRrPQmqWg8mNpvtRXgMWW7Y5Qsti9asTHjikOM6MGZUoN7AOGZ9HTUyAqb?=
- =?us-ascii?Q?MVBsxdpjs59m1IVjsoM0lBKw+yJXnptZ2ak81/6n9q2ubKhr1y1of7/6uwtJ?=
- =?us-ascii?Q?d0iJWgoQCf1EOI+s49DI7Ye8TvpvhEtDANqg5o7Tw1oQzdxvJbMOh769N2w+?=
- =?us-ascii?Q?8L5msAsdPyZVEpWs48mUgQvMy9XDcqYV2whtDnuTQYl1kxxzlLGYK+ggqPtV?=
- =?us-ascii?Q?HXRRAqnYfDN5ho18Xb34AG2Eh1P9rn6K5Vg755sASQJZzrD3G83/m5OvBBWq?=
- =?us-ascii?Q?5n3vwfhUycOr+9huKDp3cPEsrIJZQGmQdpzGgFioyt9HlXk53TkLamydKIIs?=
- =?us-ascii?Q?PGTkP8AL38iB1J9hfXNaQa439Rli7DWEyAKhRlisF/6MrRu3xMx8c74fM2SK?=
- =?us-ascii?Q?fvfydDDu2VQimGmN6Qq+56Fig5e57IPYMLf9TYEMyig2rhAm4vzr19SXs2v2?=
- =?us-ascii?Q?kDdj8GEpMp7SOL/1yOSE9dDg/3WyhgfsU9Ae9xEX37bd9afEt9dP+TkPPGTm?=
- =?us-ascii?Q?PuqB/mnrfzvOwmXiDQUY0YGT5CNHJajc0YdRP5kSqN/H9qWsJEaRWsRsZo7f?=
- =?us-ascii?Q?mLGAHuHFuFC9b5pTuQP/L6qy9BAvw3lz287ss2Ee/J9KxgjujoitCctJL23k?=
- =?us-ascii?Q?FPtUCf2PxLo7Zg9tyOi//XeWi22DQonEzpjtp3CHx2Sk1z7nelhh/FLin0Jy?=
- =?us-ascii?Q?XW+qF2u+wLWssOn1TJNZjWHCZ1IAtVIbssHdFm7LAEYvGzSGB6zGhiBdgR++?=
- =?us-ascii?Q?9xjiqW07czflGg57djver5hY0etItj9GJysWP83s5/+bbad+CtEOkMRDzneY?=
- =?us-ascii?Q?0PsZFpgSuoqhlrDljczmuKXIvMBfUyhmF1vFxEKFtabXCC3OUBf0uzygu60P?=
- =?us-ascii?Q?0wgUSUscqWAMKhAre0vLG5iGVdnCxNdVT+KtK1K68UIzvseDBSIQGhmev2l7?=
- =?us-ascii?Q?0NCFBVuV1fW+l3l8EzGUYS0CLUrFfgqRXH0DwrK2D/+PP2TAPv7Drp1CfbQq?=
- =?us-ascii?Q?P2noCdB+PJ8KuzlapMWIzJFRh4bkYRueoIaMrGZuVjFbvfJKR4c6/Msm/M05?=
- =?us-ascii?Q?MFC1Iljahvzar4lIHllscXdf5imS30V0oO0i9aU57sLaYnagxmb/IaHYvLIZ?=
- =?us-ascii?Q?hLPmv99qVGceupxxF93NPv6QJ6zd1ARB4QC1p6JXTLhxQ5vDyW/GG8ybouZx?=
- =?us-ascii?Q?Vx3jZwbTS/9MmIykvodvJXru6XGWN4E+nhSt2hEQVSdRuTGOEte58ys9l0HA?=
- =?us-ascii?Q?OkuxcPu9dIRIpWoNZIl1b7L0VSYOEkYY7pVddMqRZyU6uYBKFw+U9GStvNAT?=
- =?us-ascii?Q?nJjH8DG63g=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KDSaN0Oj;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gqsJ05b1
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76jusG2321806
+	for <stable@vger.kernel.org>; Mon, 7 Dec 2026 09:20:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	J1IxQKebQpOwi7L9THCsAQwjMJ/+Y4lwV4zcTYeB97g=; b=KDSaN0OjGfcmaWMo
+	82Wkswihuv22Cxi+e9bw8efAMopywyr+B/gMzhucuOLbGyL2EBy1ERQPzTjLuPjD
+	Ul36HzOnpBGjuqN4ufc8th2zXJO2Rya3HnxS4erovGbUEZkVrPmfF6j8X96ZQ1vo
+	I/gy7Ofz3GsFwtzdII/fKm6QO89z4DBDqjTf7Wa+JTeFPHJ0361ISXNldpHui2tP
+	mfBvnjNQU5tHFdBHWwZ19hScJf9y0E95k8EIDSch3nH2zAI9tlpkCE+M0yagisFt
+	P74NP9cG1sIHbsonYCOassvaqDPcP2B90vO/XKI04etQQ80LsBf0kpTP8l9t2Sa3
+	Ox696A==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjs6qa8-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Mon, 07 Dec 2026 09:20:39 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-949b0d3232fso441787785a.1
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 01:20:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796635237; x=1797240037; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=J1IxQKebQpOwi7L9THCsAQwjMJ/+Y4lwV4zcTYeB97g=;
+        b=gqsJ05b1UoL1tcRCFvujxHcJP8Xjsx/+xRvjWcS/LcqJqSn7pPDhT0EgWjOUDiR6Ei
+         UVVbxSIJxtIj/6CeXas9fHcAulARZfObZqRHvhXoPbMfOZrlh3STjub90dmLZOJE6Atn
+         YqfrIO5nSEZgaHHo3+RBAduq+RWRHPaqjecegRwEti0XkP1FpioXy5qwc9YlMrnCwX0A
+         7mHd0qHWjwb3u+ZJ1LMi4tMyc6lNfDT1+apYUUBJtbbBFYWI6ZUAaVbPaYahVQ2+DpQR
+         4of1jsH37px8liLT0jBzWe1ChrXChvYV/JLft3I08X2GjR09JzGf8vp7ecEat3D4Ax5K
+         6yig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796635237; x=1797240037;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=J1IxQKebQpOwi7L9THCsAQwjMJ/+Y4lwV4zcTYeB97g=;
+        b=RtOoFhU2+lTrjf2HkeI1NV6SRF/eh5H8zqBbM22KXgcz1Vue+VzGK1LhoOGypXCRxj
+         imY9tdylEvQo/eLTGBLxUsIJBiTuwXRPiLrRh1O7goChlPAS53VeXgATYiYk5BQ45x0d
+         6VYrU+9OCD8g6DAw6IN+U7VKVKng0/0lf+R8p1WGq4Ai78KGKeZXMICxCDLjRBmUE8mM
+         F6p5xA2h4+ngNT61LlLJtsNUKHvoyypaVu4Pu5dfqfu/muMKUsQ4HUG7H0lGjeN0Rn0v
+         bonQouTRhEnYtVHmyHmzR4yDK6RystK/QfOdvb9l1SD8pAIJRywOweT+uprDHWaybZQn
+         6UAQ==
+X-Forwarded-Encrypted: i=1; AL+hErHNX2U7kLQrgR4X/vWgyCRXoMf7tXt7Z9vU497vg8V96RgtOv82sD/qEquAD8goMTA2JLoNsdQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/yr0qsrSQfwjv3OAXpy/Fa2ikhD+4+pMtSFk+jrlMabPGG0YiA
+	3Uz5EgGHUlUTLyiCPoA9j+lWf4C4GAdETGElzcL93tIXghFyzfnoK7KqLA6LF0S06MCDilyTgwL
+	CIuLVsFXPgW/Y2tAuP0lpDOPuJ53nQrlOCnP+qGEgqcQaJdr/MxZ/wb8UAzY=
+X-Gm-Gg: AZFdTZfPvhs4haaIHWBB2EXcxpM4xXZHcSgR5WkvSiPAYwGexlsEyzsJgydjyG7MJGD
+	jBIshqmgajTXzY7m60/0lZVXrOkITfcMkoIagms+PUJnN9NhHaD94fmeL656sqacYopv8ewoRe9
+	CigndHO7q7NyQBj49AOatv2PfEi2xtVZl0cmH6kYP84tvnN1RnT5PhJilimOQBW74Y+4dv8CpHJ
+	EOSeFpQbeBY6XQeR44hOiPwYT7XSwErWTV9wPRu7ColZKQQ3ugCtU0N7488mBEiYXV1LRRpsNZo
+	QH1b3myJeYBdl7kQNR176e5BNkz339a+WAbac76E+ynY8FF/g+iyfI+2x7DEPXz3rzp3dO/bXZ0
+	/h9F+Vir9ZxcpitCwygxEIXthwQdaKjHjBep7c4zCV4f9KNYnLkUERuvtq51rk+VZVlBCWQSVuw
+	JRQ3xiQLAbmmGlme9eQZi4yKUCVre6hCrpNwu9LE2yeuWt1pbINBpCoYRuxjxYAQ==
+X-Received: by 2002:a05:620a:4503:b0:93f:2eaf:64cd with SMTP id af79cd13be357-94a82e06d1emr1330042385a.50.1796635237504;
+        Mon, 07 Dec 2026 01:20:37 -0800 (PST)
+X-Received: by 2002:a05:620a:4503:b0:93f:2eaf:64cd with SMTP id af79cd13be357-94a82e06d1emr1330039085a.50.1796635237018;
+        Mon, 07 Dec 2026 01:20:37 -0800 (PST)
+Received: from brgl-qcom.home (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe21895edsm414718865e9.15.2026.12.07.01.20.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 01:20:36 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+        "Maxin B. John" <maxin.john@gmail.com>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org
+Subject: Re: [PATCH] gpiolib: fix kfree() of an error pointer in for_each_hwgpio_in_range()
+Date: Mon,  7 Dec 2026 10:20:34 +0100
+Message-ID: <179663520849.10240.7190331176264017051.b4-ty@oss.qualcomm.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261206192201.389134-1-maxin.john@gmail.com>
+References: <20261206192201.389134-1-maxin.john@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -149,129 +124,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c6427bf6-2414-408a-ba43-08df54432fdb
-X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 09:19:25.1292
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 3vY3MkIv8+17+2Jx+EszxFvupQqJEskPobmz4z1z6H5HFYk2TNyTxkvAjxiSNxJTHxWSw9Fl9wajWnwjI9c5GmsKbZ9Ri4tHi7uWq62YhUA=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS3PR01MB10171
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNiBTYWx0ZWRfX/QF0n77EF13k
+ r221842gd+BuEfqUtWS9Ga7xQlt597F35KSF9KhTYv44m8y6mUaMEzJJvSMkoj8QarA0MRR0iB+
+ p4OFm0Pjk/bLGspoUfYD508aWE+cSXVYCasajg208kLmvZaKLLBMN3aoxmgyI8nmwmUEzO9X+ez
+ CLc0Hpvuir+JpyjBv2PcDiknQ3dhSW6cUizDOfRdsBXHzEdFxsPwvyYCXNMsWkbIjddl2NROtEE
+ VLMZQoGCgihVbsfZx/At7e7/qPveYIXyeNzb8e7wQMsIags8G40Zk0/VGntDGowmrOP3Vw8Q+B2
+ DBPXk3NxoXgCYyeSpx7KGrfa1QRMTLN0VH1xuecJuMlLF6htwrsNA7y2idASWLCk2syzi8g0Q0Y
+ nNQk0R6hlSMAzulZym86bAVS3OqpvfkC5qW5vrcEiL1+duowSXA6lEZ4huTKWd+SqNpgWhhd64W
+ HtQPg1TQM7ldBe1fbYQ==
+X-Authority-Analysis: v=2.4 cv=OqzaWC/t c=1 sm=1 tr=0 ts=6b167a67 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=dYhnL3_TdsOY0o5dF1oA:9 a=QEXdDO2ut3YA:10
+ a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNiBTYWx0ZWRfX6R+kYvR2v7Xu
+ M+cSSMoOtm1a/iOrjgsjjBYW99ceTS+E58FGTezOjYUkC5rTYBJuf5A+bQBOhw2bnNxatlqWRaq
+ ns519X4QUm5SqOHty/q2gNEmn8OrMXM=
+X-Proofpoint-ORIG-GUID: 4mzmfM-_2RrNoo2VbObEYP8EVu7i62At
+X-Proofpoint-GUID: 4mzmfM-_2RrNoo2VbObEYP8EVu7i62At
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 suspectscore=0 lowpriorityscore=0
+ spamscore=0 clxscore=1015 bulkscore=0 phishscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070026
 
-Hi Yuansheng Yang,
 
-> -----Original Message-----
-> From: Yuansheng Yang <0xbeac@gmail.com>
-> Sent: 07 December 2026 02:10
-> Subject: [PATCH] media: renesas: ceu: fix IRQ use-after-free in ceu_probe=
-() and ceu_remove()
->=20
-> ceu_probe() allocates struct ceu_device with kzalloc_obj() and registers
-> ceu_irq() via devm_request_irq() with dev_id pointing to ceudev.
->=20
-> Because device-managed IRQ resources are released by devres_release_all()=
- only after the driver
-> probe() or remove() callback returns, freeing ceudev before returning lea=
-ves ceu_irq() registered with
-> a dangling pointer:
->=20
-> 1. On probe failure after devm_request_irq() (for example missing OF/pdat=
-a
->    endpoints or v4l2 registration failure), error_free_ceudev calls
->    kfree(ceudev) before ceu_probe() returns.
-> 2. In ceu_remove(), video_unregister_device(&ceudev->vdev) may drop the
->    last reference (when the video device was registered after async
->    notifier completion and no file handle is open) and synchronously
->    free ceudev in ceu_vdev_release() before ceu_remove() returns.
->=20
-> Any interrupt arriving in that window triggers a use-after-free in
-> ceu_irq():
+On Sun, 06 Dec 2026 21:22:01 +0200, Maxin B. John wrote:
+> gpiochip_dup_line_label() returns ERR_PTR(-ENOMEM) when kstrdup() fails
+> to allocate memory for a line label.
+> 
+> In for_each_hwgpio_in_range(), the loop increment unconditionally passes
+> _label to kfree(). When an allocation fails, _label holds an error
+> pointer, resulting in a crash as the iterator advances. Because
+> for_each_hwgpio() and for_each_requested_gpio*() are both implemented on
+> top of this helper, callers of both macro families are affected.
+> 
+> [...]
 
-The issue you reported is on probe failure. Is it possible to trigger
-an IRQ in probe() unless the bootloader is configured for enabling ceu.
+Applied, thanks!
 
-Is it possible for you detect this in probe() bootloader is configured
-for enabling ceu and adjust the code accordingly?
+[1/1] gpiolib: fix kfree() of an error pointer in for_each_hwgpio_in_range()
+      https://git.kernel.org/brgl/c/a507e6f0eccd40263a05b2f64f885050836c81d6
 
-Cheers,
-Biju
-
->=20
->   BUG: KASAN: slab-use-after-free in ceu_irq
->   Read of size 8
->   Call Trace:
->    ceu_irq
->    __handle_irq_event_percpu
->    handle_irq_event
->    handle_simple_irq
->=20
-> Store the IRQ number in ceudev->irq, switch to request_irq(), and call fr=
-ee_irq(ceudev->irq, ceudev)
-> before kfree(ceudev) in ceu_probe()'s error path and before video_unregis=
-ter_device() in ceu_remove().
->=20
-> Fixes: 32e5a70dc8f4 ("media: platform: Add Renesas CEU driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
-> ---
-> Found by code review; not tested on CEU hardware.
-> Compiled with W=3D1 on x86_64 (0 warnings) and verified on v7.4-rc5 with =
-CONFIG_KASAN=3Dy firing a
-> simulated IRQ on ceu_probe() error return:
-> pre-fix triggered slab-use-after-free in ceu_irq(); post-fix passed 10 it=
-erations with 0 errors or
-> warnings.
->  drivers/media/platform/renesas/renesas-ceu.c | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/media/platform/renesas/renesas-ceu.c b/drivers/media=
-/platform/renesas/renesas-
-> ceu.c
-> index 28c2e6a01..8a7aba792 100644
-> --- a/drivers/media/platform/renesas/renesas-ceu.c
-> +++ b/drivers/media/platform/renesas/renesas-ceu.c
-> @@ -178,6 +178,7 @@ struct ceu_device {
->  	struct ceu_subdev	*sd;
->  	unsigned int		sd_index;
->  	unsigned int		num_sd;
-> +	unsigned int		irq;
->=20
->  	/* platform specific mask with all IRQ sources flagged */
->  	u32			irq_mask;
-> @@ -1637,9 +1638,9 @@ static int ceu_probe(struct platform_device *pdev)
->  	if (ret < 0)
->  		goto error_free_ceudev;
->  	irq =3D ret;
-> +	ceudev->irq =3D irq;
->=20
-> -	ret =3D devm_request_irq(dev, irq, ceu_irq,
-> -			       0, dev_name(dev), ceudev);
-> +	ret =3D request_irq(irq, ceu_irq, 0, dev_name(dev), ceudev);
->  	if (ret) {
->  		dev_err(&pdev->dev, "Unable to request CEU interrupt.\n");
->  		goto error_free_ceudev;
-> @@ -1687,6 +1688,7 @@ static int ceu_probe(struct platform_device *pdev)
->  	v4l2_device_unregister(&ceudev->v4l2_dev);
->  error_pm_disable:
->  	pm_runtime_disable(dev);
-> +	free_irq(ceudev->irq, ceudev);
->  error_free_ceudev:
->  	kfree(ceudev);
->=20
-> @@ -1705,6 +1707,8 @@ static void ceu_remove(struct platform_device *pdev=
-)
->=20
->  	v4l2_device_unregister(&ceudev->v4l2_dev);
->=20
-> +	free_irq(ceudev->irq, ceudev);
-> +
->  	video_unregister_device(&ceudev->vdev);
->  }
->=20
-> --
-> 2.53.0
->=20
-
+Best regards,
+-- 
+Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
