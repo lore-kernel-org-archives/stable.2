@@ -1,66 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667307;
-	b=i23nFfDNK/sIxiSU7ruSLN10/dVIcXsJ8fLtvD1rBsXLllHE0yyOknG2hFNmJ/Ne+311
-	 sVVhTSaAs+W0HcwDnelOAKX3aW/GtPSTx098jd0g0S7HCM9uAECpUqHpt6UXluvH/qh1i
-	 WDUxF41JPz3fX2CnaIHL9TEawTJZB7BRlombazWhVTIYllZK/5xm6QjUF8MX4FWRe+JIx
-	 BO6ChotNAcSmzH7VyoI/WZe7KvKn0hDzUEE0sHaJrefAixYXeYZDiiPmD2Bs3hSvV0YlJ
-	 8gkLXWEt8bbBxaLP6pObmT4PSw9A+Mv2sWdVW3eCCwQQxypnVZYZkNzmpUxQYizB5tg==
+	t=1796667342;
+	b=PR+50sDJ9cTi6W12TOQQCwVRrqnEMEm6FVMQSKNzDsTeHCsQYw5OMVW2Z0XgffM95rQ6
+	 /fW1Bc/BGNGWDGpfhNJ6zm3S5GHy8VbW/VmqEWNBpCwg8f9besslG+30dQPJPWEMlaERd
+	 OMC88cGItVO69UpXheeXIyJ3DaBFqLcHuZ41dtVMH3nW8GZ1pVtlNBfSi1zrGW4s2k+un
+	 4eP19zYc1RYYIat0Mt5oklKzPe7iZm3r1dOJRxB1TumiSLS5DmHE7y+2rSGYvHROTjhE8
+	 t3I2nAQd7RNM7zrMHxQfdZYyhxmCMpgIkdoMREwonoKDgFDy2WOMCcUCtMtIyl3CSXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667307;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667342;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=L0Cxt9fW5b7XO4JV8OlrkxeSwyjMH3XfLh7siTPKQ5g=;
-	b=fL5N1RXAyLw/TRBT6b59Dn2S7cTEJv23d9l4xzhrudHDPW1C55LQA8baRhj357gjkA3X
-	 4qvIIuWd6aoj7h6WefXPjTqcmloxBsB7dPuxl/DM2T0L2LWFWIS05H/zcutL0/L700KQE
-	 3DJPOljJWGEf+DECR0f0ZzeXQ1D1C+k8EH0TPCu+VHobU0Km4l0QQPPaijG+TzsvC4GMp
-	 llSM4fs4THnfb1Bo8K4UzE3mvR2nkh7IPijGttHNmFFPm/36zpQo3T36d2MwFCXYYYOob
-	 kGyxEkxyXTWpG42WgPTtHdRJBAzLYAOPGK3rYpBciUV1p6kGmkOlyo+2wdo3979gqGA==
+	bh=oXHB6SXxxW5vwDV2TvmJxFMUc2a1yd2SGEHM2Mi1h7E=;
+	b=22E2v5ezfYzTW92X59gvK+FzViItG5p4MNz+BI82GOdfZxmSBtsFr66F6u8HeSUaXCIF
+	 Jc7zvv5ki+8xnZ4DmuLby81xPgXfbALf6vxnceRjbQi/3PEUZYzhCFCJr5R42Zm+vRGzN
+	 wOQtHkbw/FWOSPwNe520mJbhyU7Dtgqb+hx0UuAEdSSaXwwo7peZaNYeL5KDvCp+ZdLkZ
+	 eVAjPYXRqXoE9mxd+BrGIWFBijV60FoD6KgqBZ3i5E/wWi43+jiUqVqGi8z/tJC3Zfxlm
+	 tLmII6llYVc51BfuJbmQOQuHdNsLdU3Z1mmxzCXnfs6QCiobmRGa982+DRvVSPKkPsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex.com;
-	spf=pass smtp.mailfrom=yandex.com;
-	dkim=pass header.d=yandex.com header.i=@yandex.com header.a=rsa-sha256 header.s=mail header.b=XFAxDf4Q;
-	arc=none smtp.remote-ip=93.77.172.69
-Received: from forward105e.mail.yandex.net (forward105e.mail.yandex.net [93.77.172.69])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="mIF+/MMH";
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE01E606A338;
-	Mon,  7 Dec 2026 18:15:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE01E606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C04D1606A330
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 18:15:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C04D1606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex.com header.i=@yandex.com header.a=rsa-sha256 header.s=mail header.b=XFAxDf4Q
-Received: from mail-nwsmtp-smtp-production-main-27 (mail-nwsmtp-smtp-production-main-27.yp-c.yandex.net)
-	by forward105e.mail.yandex.net (postfix) with ESMTPS id F0ACBC00E3;
-	Mon, 07 Dec 2026 21:14:57 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-27 with ESMTPSA id fEVX6A1Xba60-ggmV964i;
-	Mon, 07 Dec 2026 21:14:57 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.com; s=mail;
-	t=1796667297; bh=L0Cxt9fW5b7XO4JV8OlrkxeSwyjMH3XfLh7siTPKQ5g=;
-	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
-	b=XFAxDf4QyQ/9dQ+NRiFVXF26ZjNREU7kvXBeCfGLNDDqOu6IlgKRPnHKaDHVUleu2
-	 OOTqK2IW8g1LjLXkAwqCRDzyPvNGcRtG3oVg5wv8I18VFAZLaTfGz3FZME9MXdOrOl
-	 x7Jzpq6PP8UB74WsBxcXBFqkNoc5WIpORTgBN4fo=
-Authentication-Results: mail-nwsmtp-smtp-production-main-27; dkim=pass header.i=@yandex.com
-From: Alex <xnderv@yandex.com>
-To: Lyude Paul <lyude@redhat.com>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: Martin Roukala <martin.roukala@mupuf.org>,
-	dri-devel@lists.freedesktop.org,
-	nouveau@lists.freedesktop.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mIF+/MMH
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so6030781c88.1
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 10:15:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796667341; x=1797272141; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oXHB6SXxxW5vwDV2TvmJxFMUc2a1yd2SGEHM2Mi1h7E=;
+        b=mIF+/MMHD4Ea5xjrfR+l2M+l4JTIY23KWVhXsQwQwrQWjSEpyGmX+gR+Ftkjcy41NK
+         sf7/FvmtYMUiELtnF1v7GSzUIadgsWNXVUybzZ05ocEfcZNGaJIRCHCHQ9AvbE3rO5t3
+         X1aH07XcLuJoN8+6FVvYhuF+jPAl4fcmMOmtmbxQftY0lYprHuKI+4e8BO16mgzvrcja
+         Pwg+JW642TCRdh+swNTMidGQslA4cD+Zp9kBNgQRz9SH57WU0y+zELkFhXM/lWA0Bjya
+         sFxi6FiIGsMEezybtF6DhQ4M6a97+GmjvGzeKop6bKV/M3dgPRMZs5QnxveTdY36AvDz
+         85Pg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796667341; x=1797272141;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oXHB6SXxxW5vwDV2TvmJxFMUc2a1yd2SGEHM2Mi1h7E=;
+        b=MnagXBdHfEbvxW8OALZ5adDGFXuFuis02DhHDgMqKDZygrjglV83UM0KQNdNvDAPUY
+         Li+AYguPZYxiWRrrCZOvirFXAZ4dIbUo0aSS1AN9hE6XvP2TE4usflLjnwz20bIbQBB4
+         +0if6nbJQVitWtUXDihv9vK1oDRP7ugOuw8bru0jYI9qg9EXs9UytyszbGjMNPPSNL84
+         ReSRrJrtJq8uqsrVXYQDQ4Op6RyR53zWYwfROOhqP+6IGUtnTS/8fJwraRqg/46UStxg
+         9StjJtd6iSsmoICt44kkHJ6ATahMaIHOclTujVC45mBCl8Y9RaJSS5xSqF4AOQws68dl
+         hptw==
+X-Forwarded-Encrypted: i=1; AL+hErGC6psrfyJ/k6Iz2rsEn/46WfSF+szqGtsYDv5YiWNjsjIPnYQNedoaygHiP/GiEgnlQSOvl2Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z99u6UtS0s8iHGAMctIoDcK2IDF5jjqIEmJNR9g6uTRWaJCtMa0
+	ZgSOYidkqdxQ6XkE3LuhEeB3F29ymhkpv8qBAu7i9HDDe2i7789dS+xf
+X-Gm-Gg: AZFdTZe6SE+kvQi0t96+2Q0t5aQrF/1ShkzyxwNZJ3C7SzLske7c8nfR6rkdATUy/uj
+	hmwPVKujgVFpr6H5KSoHiWEqJtDi4cT1A73MV+k4kDK6h6qGcQBR06Jrbg4CQ1lS/uXCYmE+IoZ
+	sp0cJAUy5Pf2e53HR2eR5bhlBwUZl+AzUIQ0ddrOt7fRidgCxvAU+A534skRTWlaRv2iGdS7LVD
+	+qvW8UX2pUmLECskpu5z14fI8zE/uC8f1QAkVtsmVZx8c37ZkCqF+S5kZxIEwwXrLwk1MIvaIEk
+	4VyDi2a1kauagPWH4V6NjPL8jailjeTh7i8CY89aURiOIId4zj4Dyfc7MBlUryTTYSQ9hF0V3YF
+	nKVdYL698Mh6jJ3Muicg1SisxORrZ9I33Lnh5wFiceDJpz0XpIqgzJjcSuLQeBan+JjPMtz+kIM
+	GxHDCRuKlCXHiH/GVICjfj3U9qdhEryyaZcDswb1t/3qePrQ0ildaFfN+owQQscpH2S4xEjGu4F
+	RwvMbrRhVsW4zOv5OxgS3ySwFKxMR7HOZCylHMcWa3o0sRFtvX2Y6M3SsFTiv8Kr81cMBmbDBhz
+	gd3WOn8mCDhj4XkCS3aiEvChPdI7YpWj5JE+9RG7s9Oy+bFYXNZZ2ZqE1jNsJiR8MDw=
+X-Received: by 2002:a05:701b:281c:b0:1b5:1a41:f3b6 with SMTP id a92af1059eb24-1b5d70647c7mr9785279c88.4.1796667340621;
+        Mon, 07 Dec 2026 10:15:40 -0800 (PST)
+Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6487115sm35471925c88.15.2026.12.07.10.15.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 10:15:39 -0800 (PST)
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+To: Hans de Goede <hansg@kernel.org>
+Cc: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Alex <xnderv@yandex.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] drm/nouveau/therm/gf119: mask update bit in fan PWM duty readback
-Date: Mon,  7 Dec 2026 21:14:38 +0300
-Message-ID: <20261207181439.45501-2-xnderv@yandex.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207181439.45501-1-xnderv@yandex.com>
-References: <20261207181439.45501-1-xnderv@yandex.com>
+	stable@vger.kernel.org,
+	linux-usb <linux-usb@vger.kernel.org>
+Subject: Re: [RFC PATCH] Bluetooth: btusb: Try the device lock when the CSR quirk re-enables autosuspend
+Date: Mon,  7 Dec 2026 10:14:57 -0800
+Message-Id: <20261207181457.3668122-1-praneethb2002@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <3a36f24f-c7a4-4b9e-b35d-7f046ddf4717@kernel.org>
+References: <20261204185010.1687331-1-praneethb2002@gmail.com> <3a36f24f-c7a4-4b9e-b35d-7f046ddf4717@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,55 +103,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-gf119_fan_pwm_set() writes the fan duty cycle to 0xe118 with bit 31
-set, the same way nv50_fan_pwm_set() does, and gf119_fan_pwm_get()
-returns the register unmasked.  If the bit still reads as set shortly
-after a write, the duty cycle comes back as 0x8000xxxx,
-nvkm_fanpwm_get() computes a fan speed of 0% from it (duty * 100 wraps
-around in u32), and nvkm_fan_update() steps the fan up from 3%.
+On Mon, Dec 07, 2026 at 12:17:58PM +0100, Hans de Goede wrote:
+> usb_enable_autosuspend() is just a wrapper for pm_runtime_allow(&data->udev->dev);
+> something which the btusb_setup_csr() function already does a few lines
+> up without locking and you are not fixing the locking there.
+[...]
+> Arguably the whole comment on usb_enable_autosuspend() needing to lock
+> the device is bogus and should be removed.
 
-Mask bit 31 when reading the duty cycle back, as the PTHERM path of the
-same function and gm107_fan_pwm_get() already do for their registers.
+You are right. pm_runtime_allow() does its own locking, so the comment
+asks for a lock the code does not need, and the patch fixes nothing.
+Checking the code behind the comment was my job, not yours. Sorry for
+the time it cost you. Please drop this RFC.
 
-Fixes: bc79202f4c8f ("nvd0/therm: implement more appropriate pwm fan control functions")
-Cc: stable@vger.kernel.org
-Acked-by: Martin Roukala <martin.roukala@mupuf.org>
-Signed-off-by: Alex <xnderv@yandex.com>
----
-v3: split into one patch per file, as Danilo asked; the sentence on the
-AI assistance moved from the commit message to these notes; code
-unchanged.  Martin's Acked-by was given on the combined patch and is
-kept on both halves.
-v2: https://lore.kernel.org/nouveau/20261029130012.21738-1-xnderv@yandex.com/
-v1: https://lore.kernel.org/all/20261025101640.49779-1-xnderv@yandex.com/
-
-Found with the help of an AI assistant (Claude); reviewed and tested by me.
-
-Testing: not tested on GF119 or later hardware.  The effect was observed
-and the same change tested on a GeForce GTX 560 Ti (GF114), which uses
-nv50_fan_pwm_get() (patch 1/2); this hunk changes the same register in
-the same way.  Builds without warnings.
-
- drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf119.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf119.c b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf119.c
-index 684aff7..f56e763 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf119.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf119.c
-@@ -74,7 +74,11 @@ gf119_fan_pwm_get(struct nvkm_therm *therm, int line, u32 *divs, u32 *duty)
- 	else if (indx < 2) {
- 		if (nvkm_rd32(device, 0x00d610 + (line * 0x04)) & 0x00000040) {
- 			*divs = nvkm_rd32(device, 0x00e114 + (indx * 8));
--			*duty = nvkm_rd32(device, 0x00e118 + (indx * 8));
-+			/*
-+			 * Bit 31 is the update trigger set by pwm_set();
-+			 * it can still read back as set after a write.
-+			 */
-+			*duty = nvkm_rd32(device, 0x00e118 + (indx * 8)) & 0x7fffffff;
- 			return 0;
- 		}
- 	} else if (indx == 2) {
--- 
-2.53.0
-
+The btusb series "Use a PM reference during QCA memory dumps" relies on
+the same comment, so I am withdrawing it as well.
