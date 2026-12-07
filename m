@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649645;
-	b=ol7w5zSrT1e771gdTzL8bwWgjZlQzhgtmq4K/nvXCth/s4dcsU1sEndfoKQd8bmYTUjo
-	 BLbD+Dr/B8zCSeeXU0tkaQdjm4CPlYlV6H6Me9IFjC65lB2QAzfo4CYBmCz6M3fvU2o6W
-	 R2WgCQa/jItM45yn60xS0knjZXwBzzIWF97GdNprZAbJy+fMGEsYTucSarI0FR6L+BZce
-	 QbZ6Z8AV3ETsrH8CurpKsH4jWLmDKC2GSp4wQd7WrD9nUDMySedS4oTl/rUbVOVwn5b2i
-	 hrg33vXXNjYtPYfM0KmJ3iDwb0xrDecvK2E/f+LHgi6kWmFrEInIVDtUZZMHSfFeCAw==
+	t=1796649654;
+	b=5T1j33qhQDy++2XP3q9ukpcgWBj7xkrAPCHQ6n8F9IuANsKbM/Af6Bu7Jxayi6wLsGuL
+	 AgBieeB0mTT6++RucA4hP1MWh97EFKepmhA6+VtTOMYq8jhWRuGiTd390RSt41WnzhslK
+	 OLcTh6qMXhMFh3XanR8WGaw+BGuwN1ulMIZEj0T+j+ugVepNJ0iHH/E2UOVdDioBbz/86
+	 5zZsJ0U20+dQqqoOK2JmAC3yVBHEcT/oCOISgpcb1o4fbfS93OOBcbL6upuk35xSbVHZL
+	 G/3K43cbZYRAtAxZiKL6u4aiS0mlMJEHlix27fbCJ+85dvZ7ADDlW4UN1R6RNFDQUoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649654;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jFGg1lJ5ZwZjW/3dC3ZH83HB3CT49DGWadtpdLKRljY=;
-	b=hePqLOyG2TB9cYoDb9fAij/yF9H3Lc+/7cSAqEAN3j86xf0sbmJdBzrRnW5e5Q5IQFRk
-	 QAKMe0hpg4elTIwOrvgNKTv2GzX4VfoKX8zllyD0lZ3e68//qEX1bXH7JJTBO3fP2p6PR
-	 m6lUEOIkQYP9YWdf3/Qd4dI8Qj8ZUZbBb0yyAPA0+1BVCEBFucGrst61JuXpizHiGtnvl
-	 m5MFgKxN8eUQJjCuwPVKjGL+s32hySuyLPv2BgKqA8v++SRdTTeyXPJABYESqENbbSLO8
-	 X6ayKIhc6K7e/QqoEu9fZEbc5sUZd0j+Cry8Vq6Pt6/kZV9enPLzzjCO4eIxhc67t+w==
+	bh=Kz+RtBDxBXO7TFOsxlGpH8Ovo0Qxs49B2hif7Ijlczc=;
+	b=DQnGq0C21LKDk+u3NMoga/FuvW6FtGBy+457V8aQnLq399mXPqcXHzyNjpHnG9EGTwIL
+	 jIPku3fnmfMRwltUtPB/gqVmYJggx88tAXSFMkCdbCN70Pf7U+NEi497oGZCC4Wt+LzeK
+	 +KPv9DKbwYRkag2/l7QEzikg6mmhA0T3sRSX7qAqH2rqDr1LApdYy4/9p9FA7ZhYqAFQj
+	 NzV7W5aTzFUOlK8jm6nDuH7QMM22mkEx2fMEOXzgl1eqqnjQ2alEulMriRi1MiDIXX7q/
+	 B8tf4i//ytqRfOLs6jg/4oYPFevP2joctjPpQmef4H48VJL2bKqo8P2MLLjQYg+rnEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dYcos29f;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WYH4GgGJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B964606A692
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:20:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3729606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:20:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dYcos29f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E11F21F00A12;
-	Mon,  7 Dec 2026 13:20:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WYH4GgGJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C9B11F00936;
+	Mon,  7 Dec 2026 13:20:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649645;
-	bh=jFGg1lJ5ZwZjW/3dC3ZH83HB3CT49DGWadtpdLKRljY=;
+	s=korg; t=1796649653;
+	bh=Kz+RtBDxBXO7TFOsxlGpH8Ovo0Qxs49B2hif7Ijlczc=;
 	h=Subject:To:Cc:From:Date;
-	b=dYcos29fmBGtSflnheqre+K/YVkzyKYxNjCrQMIUiK5Ks3HW+3yZXP2CRNG/y1SRY
-	 X0RKI8FquIB0KATDiKdkimt1+cnfGbHUblXHlEVNHWu0Qvla81KCbhieOCvVPOZYmu
-	 JpXB2k9h2QR3rxzWsw34XDPxFv+77qESQZb8zws0=
-Subject: FAILED: patch "[PATCH] mm/vma: drop mm asynchronously in vma_start_read()" failed to apply to 6.12-stable tree
-To: ljs@kernel.org,akpm@linux-foundation.org,ast@kernel.org,bsegall@google.com,david@kernel.org,dietmar.eggemann@arm.com,jannh@google.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,liam@infradead.org,mason@kernel.org,mgorman@suse.de,mhocko@suse.com,mingo@redhat.com,peterz@infradead.org,pfalcato@suse.de,puranjay@kernel.org,rostedt@goodmis.org,rppt@kernel.org,shakeel.butt@linux.dev,stable@vger.kernel.org,surenb@google.com,vbabka@kernel.org,vincent.guittot@linaro.org,vschneid@redhat.com
+	b=WYH4GgGJNHu+slIRKUSN8q/eEQLje3UnW+DxndVlKynfelgbryOWrxlesGGqJbosV
+	 gZf0DdfczBXZyvNf1hnQ/j4724wtvAJA5vfyy2D7zLfNofn2KQCX0oTwd2ZYzUWRD+
+	 X7wmg7m0y0Q8M/wGXYBXAYSuEVA55GVaAGk2JsIY=
+Subject: FAILED: patch "[PATCH] mm/vmscan: flush deferred writable TLB entries before" failed to apply to 6.18-stable tree
+To: david@kernel.org,azpijr@gmail.com,hannes@cmpxchg.org,vbabka@kernel.org,ziy@nvidia.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:20:43 +0900
-Message-ID: <2026120743-relight-kept-1fec@gregkh>
+Date: Mon, 07 Dec 2026 22:20:51 +0900
+Message-ID: <2026120751-lair-luminance-fca1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 44926897b6c21a5fc2ab034bf0b72d358309655c
+git cherry-pick -x ca13678be3c2a07a903210d92c1ad8f4a9bf1c66
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120743-relight-kept-1fec@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120751-lair-luminance-fca1@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,198 +79,71 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 44926897b6c21a5fc2ab034bf0b72d358309655c Mon Sep 17 00:00:00 2001
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Tue, 24 Nov 2026 12:26:19 +0000
-Subject: [PATCH] mm/vma: drop mm asynchronously in vma_start_read()
+From ca13678be3c2a07a903210d92c1ad8f4a9bf1c66 Mon Sep 17 00:00:00 2001
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Wed, 18 Nov 2026 10:20:37 +0100
+Subject: [PATCH] mm/vmscan: flush deferred writable TLB entries before
+ unlocking the folio
 
-Commit bee9ef4a40a2 ("bpf: switch task_vma iterator from mmap_lock to
-per-VMA locks") open-codes a lock_next_vma() implementation that does
-roughly the same thing in bpf_iter_task_vma_find_next(), only without
-fallback to an mmap_lock.
+try_to_unmap() with TTU_BATCH_FLUSH transfers the PTE dirty bit to the
+folio and defers the TLB flush.
 
-This is because bpf_iter_task_vma_find_next() can be called from
-non-sleepable contexts.
+Reclaim must flush the TLB before unlocking the folio, otherwise stale
+writable TLB entries might be left behind temporarily: writeback started
+by other mechanisms (e.g., fsync) will not find any mappings in
+folio_mkclean(), so it will neither write-protect nor flush anything.
 
-However, lock_vma_under_rcu() gave no guarantee as to which contexts it is
-safe to be called from, and indeed it turns out this assumption is unsafe.
+A write through a stale TLB entry after the folio was cleaned gets lost
+once the folio is reclaimed.
 
-Since commit 9bbffee67ffd ("mm: fix a UAF when vma->mm is freed after
-vma->vm_refcnt got dropped"), this call chain is possible on x86:
+However, reclaim currently does not flush the TLB if the now-dirty folio
+does not get written back (e.g., gets activated or kept instead). Fix it
+by flushing right after try_to_unmap() if the folio is dirty, which makes
+the existing flush before pageout() unnecessary.
 
-lock_vma_under_rcu()
-  -> vma_start_read()
-    -> mmdrop()
-      -> __mmdrop()
-        -> mm_free_pgd()
-          -> pgd_free()
-            -> pgd_dtor()
-              -> spin_lock(&pgd_lock)
+For dirty page-cache folios that reclaim activates, we will now flush the
+TLB immediately after unmapping them instead of batching the flush, which
+is the right thing to do. Performance-wise, it shouldn't really matter
+much, because folios with dirty PTEs are usually young and reclaim won't
+even try to unmap them.
 
-Thus, a plain spin_lock() can occur when lock_vma_under_rcu() is
-called. Since bpf_iter_task_vma_find_next() can be called in softirq
-context, this can deadlock, for example:
+Fixes: d950c9477d51 ("mm: defer flush of writable TLB entries")
+Cc: stable@vger.kernel.org
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Link: https://patch.msgid.link/20261118-file_folio_flush-v1-2-e9e739ed14e0@kernel.org
+Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-pgd_alloc()
-  -> spin_lock(&pgd_lock)
-    <softirq>
-    bpf_iter_task_vma_next()
-      -> lock_vma_under_rcu()
-        ...
-	  -> spin_lock(&pgd_lock) [ DEADLOCK ]
-
-Alexei Starovoitov also pointed out that a BPF program attached to
-trace_contention_end() can similarly cause a deadlock:
-
-  pgd_alloc()
-    spin_lock(&pgd_lock)
-      queued_spin_lock_slowpath()
-        trace_contention_end()          <- pgd_lock is held
-          tp_btf/contention_end prog
-            bpf_iter_task_vma_next()
-              lock_vma_under_rcu()
-                vma_start_read()
-                  mmdrop(other_mm)      <- last put takes pgd_lock again
-
-Resolve the issue by having vma_start_read() use mmdrop_async() instead of
-mmdrop() so the work is deferred to a work queue.
-
-Make mmdrop_async() an internal mm function, defined in mm/internal.h, to
-avoid abuse elsewhere (kernel/fork.c includes this header, so still retains
-access).
-
-Commit 0b16f8bed19c ("mm: change vma_start_read() to drop RCU lock on
-failure") accounted for the fact that the RCU lock had to be dropped for
-this operation, which is no longer applicable.
-
-For the sake of a backported fix, retain this behaviour, however drop the
-RCU lock last and remove the now irrelevant comment.
-
-[akpm@linux-foundation.org: tweak comment, per Lorenzo]
-  Link: https://lore.kernel.org/awXHR007d8MlhJUC@gremlin
-[akpm@linux-foundation.org: comment fixup, per Suren]
-  Link: https://lore.kernel.org/CAJuCfpEmFEX5iqLw_c94a97rVrC+xBWpKnO4rVpeDgkUfAPq7Q@mail.gmail.com
-Link: https://patch.msgid.link/20261124-vma-read-lock-mmdrop-async-v1-1-257f99f551de@kernel.org
-Link: https://lore.kernel.org/all/DN267JUKDRNS.2VMV07CQ58R4X@gmail.com/
-Fixes: bee9ef4a40a2 ("bpf: switch task_vma iterator from mmap_lock to per-VMA locks")
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Suren Baghdasaryan <surenb@google.com>
-Acked-by: Pedro Falcato <pfalcato@suse.de>
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>
-Cc: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>
-Cc: Benjamin Segall <bsegall@google.com>
-Cc: Mel Gorman <mgorman@suse.de>
-Cc: Valentin Schneider <vschneid@redhat.com>
-Cc: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Kees Cook <kees@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Jann Horn <jannh@google.com>
-Cc: Puranjay Mohan <puranjay@kernel.org>
-Cc: Alexei Starovoitov <ast@kernel.org>
-Cc: <stable@vger.kernel.org>
-
- kernel/fork.c  |   16 ----------------
- mm/internal.h  |    3 +++
- mm/mmap_lock.c |   25 ++++++++++++++++++++-----
- 3 files changed, 23 insertions(+), 21 deletions(-)
-
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 77d6c8fc38c6..e9e52fa81c9d 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -744,22 +744,6 @@ void __mmdrop(struct mm_struct *mm)
- }
- EXPORT_SYMBOL_GPL(__mmdrop);
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 6a1af9b92349..053f8e437bdd 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -1455,6 +1455,12 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+ 				flags |= TTU_SYNC;
  
--static void mmdrop_async_fn(struct work_struct *work)
--{
--	struct mm_struct *mm;
--
--	mm = container_of(work, struct mm_struct, async_put_work);
--	__mmdrop(mm);
--}
--
--static void mmdrop_async(struct mm_struct *mm)
--{
--	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
--		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
--		schedule_work(&mm->async_put_work);
--	}
--}
--
- static inline void free_signal_struct(struct signal_struct *sig)
- {
- 	taskstats_tgid_free(sig);
-diff --git a/mm/internal.h b/mm/internal.h
-index 96cb55d7816b..7f360bb2b6ab 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -1692,4 +1692,7 @@ static inline bool can_spin_trylock(void)
- /* char-mem.c */
- bool file_is_dev_zero(const struct file *file);
+ 			try_to_unmap(folio, flags);
++			/*
++			 * Flush deferred writable TLB entries before we could
++			 * drop the folio lock and others could start writeback.
++			 */
++			if (folio_test_dirty(folio))
++				try_to_unmap_flush_dirty();
+ 			if (folio_mapped(folio)) {
+ 				stat->nr_unmap_fail += nr_pages;
+ 				if (!was_swapbacked &&
+@@ -1496,12 +1502,6 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+ 			if (!sc->may_writepage)
+ 				goto keep_locked;
  
-+/* mmap_lock.c */
-+void mmdrop_async(struct mm_struct *mm);
-+
- #endif	/* __MM_INTERNAL_H */
-diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-index 834bbf86e004..9f2c66df0a89 100644
---- a/mm/mmap_lock.c
-+++ b/mm/mmap_lock.c
-@@ -300,17 +300,16 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
- err_unstable:
- 	/*
- 	 * If vma got attached to another mm from under us, that mm is not
--	 * stable and can be freed in the narrow window after vma->vm_refcnt
-+	 * stable and can be reused in the narrow window after vma->vm_refcnt
- 	 * is dropped and before rcuwait_wake_up(mm) is called. Grab it before
- 	 * releasing vma->vm_refcnt.
- 	 */
--	other_mm = vma->vm_mm; /* use a copy as vma can be freed after we drop vm_refcnt */
-+	other_mm = vma->vm_mm; /* use a copy as vma can be reused after we drop vm_refcnt */
- 
--	/* __mmdrop() is a heavy operation, do it after dropping RCU lock. */
--	rcu_read_unlock();
- 	mmgrab(other_mm);
- 	vma_refcount_put(vma);
--	mmdrop(other_mm);
-+	mmdrop_async(other_mm);
-+	rcu_read_unlock();
- 
- 	return NULL;
- }
-@@ -560,6 +559,22 @@ void __mm_reset_vma_seqcounts(struct mm_struct *mm)
- }
- EXPORT_SYMBOL(__mm_reset_vma_seqcounts);
- 
-+static void mmdrop_async_fn(struct work_struct *work)
-+{
-+	struct mm_struct *mm;
-+
-+	mm = container_of(work, struct mm_struct, async_put_work);
-+	__mmdrop(mm);
-+}
-+
-+void mmdrop_async(struct mm_struct *mm)
-+{
-+	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
-+		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
-+		schedule_work(&mm->async_put_work);
-+	}
-+}
-+
- #ifdef CONFIG_LOCK_MM_AND_FIND_VMA
- #include <linux/extable.h>
- 
+-			/*
+-			 * Folio is dirty. Flush the TLB if a writable entry
+-			 * potentially exists to avoid CPU writes after I/O
+-			 * starts and then write it out here.
+-			 */
+-			try_to_unmap_flush_dirty();
+ 			switch (pageout(&ctx, mapping, folio, folio_list)) {
+ 			case PAGE_KEEP:
+ 				goto keep_locked;
 
