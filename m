@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672958;
-	b=D8ZQ0t4PSEv3i4RBzt0zndkKMFcLgBWVqMwhldS+wAtmeU7fom1QuZXa4+DtvoL7YVoi
-	 y2zYO1EZfj0HatQSNPIF614r98zDRgtE8uXOahb1tivdVBOE2GHNuj/YgIla+0ps1KKbV
-	 vWsvAvts7CcQF4r1hWW0E1xoo6i/R9+3QUNcfN0xQvh/4R6TIr1IJHJaaGGFYxBTkZboW
-	 sB2Id/IzooYVtdha9CClC7EYHI8WSMKiREWidQw5EqTWneiLQah8BG//g8TeJA3ZTGNTG
-	 s27XCR8UopsQjDI3ODyLJ9iqF0oKU/mUOvaEQ1ywNl+oHXS5EZmd4rNRfRdZdYs06GA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672958;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=73ZsxSf5Gm5Eg9mxgdlplWT4RvdMp3ZytZE2lZVT7Cs=;
-	b=4SoQ5L51/+/2n/2VcIel+2e/APO/cLW6+rj5BNt2phLpyGuj7q9sNtXGHvtQfBEWTzkZ
-	 uIPoA6D5+SmLXLMgP0DgNCitTxl6a3gFyC1PYsMIEVXrYsrds0Y5LBRrLTgb1AEHHYbvd
-	 USVkutHRZjILVj2hpitqFCr2fHNi9uoo0uhJys2XYzx0jbEUVG8uhpluUBHpFEDSh2p8S
-	 Fp2wH5OWgMM17SWnkyg4/vNFnJfYSIbF5rji1q7DOGKdAM/+x+gBfveHHZ46mFoc8tasM
-	 a7153sR3pgc5tp2aaHT5h7geZ6tbFOLGPzYrEL/vHq++43Dz7DIcBerb7EFLgdzsrIQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ty5oQb1n;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796673438;
+	b=UJ0qcQijiRX3sh7s5pquffWfAlJhjz0rCz3ExJ2vz65YfOz2PgC0xScph3Q9xj/lE0x9
+	 gdH6xfAhfE8wkANcVrvZQI0h847bS5Ja9RrCqt0ALs/X/0oCqMknSghNAQjvMXQJYosno
+	 jJqoHwFP5pf7grjsNCAwHDJg3tlx4f8VNMkq/9+F1YVMkHsy2Ur3qjbz6rOPBOJQrmcAo
+	 pqHJUJjxbOL+oeyiC8/Owbh6XABJR03CF8wYWnkknjdxCylR/WLvS/hnoQqgBTVVcZmxp
+	 bhlx5un2Zj9yRTV6hV4xtSojCE1M8mKNz32sDPDRquWgCGGx3NooLn+ea3r1YSRycXQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673438;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2myN82oCQL4y2MuseLndgzGHVQu6YPCzlr148aLbORU=;
+	b=iSLU7J+2tnI6NHJw74djnpOYuLB0Tb2xEyIXyx6GdtyoUTSlyOf+lY6z+FSLJlO3B9Q4
+	 GsSsMXnDPqZIzSEIZb2Y1/nyqbpGu3mc8wDKPJkVv8zaih77yzxpmIDWdQrE4mhzPY2rC
+	 ITxRhncOLnMUHviaE3bld/M7KsYIee7/9AkJ8pxSMjdhRSAzOG7i2tMzjvpLpmUv7jmyc
+	 2zxqGiyYjw7Fp/dqEpTMGnJ2y5nE5epnJZFNmoDNwrUKlsp4Nt9X1KH/NBftqziPIh5DH
+	 APopelq9ZRLZMYQ50EFLSKk95kNO70rJ202yAs2sfTSTF+4HSDSgpLNLM3i1Aghx1ng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TO6tijy2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A7A606A31C;
+	Mon,  7 Dec 2026 19:57:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TO6tijy2
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796673437;
+	b=IAcSOZvIgPwY43nyufuKjvU1lurAjnK7Ie1qVrJimJEONlPjzLZceaC9cvs4i0X6QEfn
+	 RNee8iFCCUkMMfPgRbEEmuir8V+DfgdFyd3SFWGHMw1Pu509m17L24tXjYAXul9f2ZwAP
+	 Lwk7oLqAjwFKFSOjNSf/SxUkWBxkbXyPgt9yKJ8NOMuxOWzVYP0p3D0COw6QIHN2rqBEm
+	 t02RTE5OqzBAhLqI8newUiFadiMamxgO4YSHwh/IANN8ngNN4CaOYNK3jCpuDyztrKXXP
+	 KNHTvKjfxq3a+d1F6nkoJtrSyUX3f2qURaiS5cAgg2hWdJRNAYuFIknCIeGEJx6PL6g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796673437;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2myN82oCQL4y2MuseLndgzGHVQu6YPCzlr148aLbORU=;
+	b=WZxmaGe00GcrH1YCEj3ysTrkK2b91ivNq0EJ3e0AhuTEH+NQp2zdInRlUa3c3DNq45Mh
+	 CfBlROO32EUHAYvKV3doWZB4t0QtM4Ubnn79VQdyIq0OkKzJQKXQGD9LNzR03Ry6bb5Ua
+	 b6HHB5LPqW/v4anAv0z1mxePRhtgQpYtcxmOzPkczMJAzrG74Of+N8NB6EVXKwa9lJ2G9
+	 +Z1S5VVWo0JWIhB7jAJCl4XC2g6qbowlrOzQlWQPJZH38dko9CJsLQDWo8dLgvGN1DZxW
+	 IGrpOURC90fOKXL9yfNSj4ip+ZQiCfaNW/M3biJHlfxCPsQAxpq7vMe9LmeGzAwfq9g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A1C0606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 19:49:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A1C0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ty5oQb1n
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-385c497bf94so3077501eec.1
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 11:49:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796672957; x=1797277757; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=73ZsxSf5Gm5Eg9mxgdlplWT4RvdMp3ZytZE2lZVT7Cs=;
-        b=ty5oQb1nSoduqNXMwVvKgksy5FhNt9kiE4PiR/5rJYYXrV60soEppaIlzzJh4kTwvB
-         yBbDF2Uelb/VOQ6zF9rvipdaDBYrHSgdmSJizfnxhdfMgzEGUqFLOGBSJChppQXgvP3G
-         CEgkHeIMhz699xbkA52Y/p96xmjFsuH2CKHA23bV4AlM/6zTJGfDau6LpDTV8WkingEB
-         ZlIMb1NwtqjyCRgdu3iy7OpRrp4fpnQt7cV0r7X6U/RnbPJspn/lqPOMsbMEBaRKuIrd
-         GY/JKcSDpVyhKbCiAeXNZC8v4EKbLm27pKe2KqFdhjonPeKPtCjWQOuwXLzLEcOXrvhi
-         E54Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796672957; x=1797277757;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=73ZsxSf5Gm5Eg9mxgdlplWT4RvdMp3ZytZE2lZVT7Cs=;
-        b=s/X0uihZTQZ78IUrXT071bcRylDMKMJwhjrVRId0Nx9d5LUN2XHDJ4fw9Htj6Rzlxs
-         m3dt2aOnVnP9FZ3MwAu2+xdrJqolOQ7EdI6g4GhiI8UeTm7f5yk+iPgxXl6pZEeVZBCr
-         WXYQyV6d4UDqPZhXf51j+JNvz+nFcYiEHJSK6Ox5MvB7g/EW+vNBVxAU4+YIOgXqQMP8
-         YCJzA2BCzhiUrCLHY9cKbHrnV16DRARGtbPSHLAiHCbi7A3NWv/GDZUTuma4gpM+pNr5
-         eWgw/4Lii5sRXbtw5smEaZ4VbqiONTe1dtzM95ZvU69efrDfpolIcc4/sW5xIqn+YDGi
-         ZekQ==
-X-Forwarded-Encrypted: i=1; AL+hErFXX8bw93io0tBY0VBbBl1RiK6LedomHOUsLDRcC41hwM1RwLATNsqr2Wyp85GfftNmxdlyzsw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFT46MX/yz2vdlP3hvILx2P3A/d51F9aC7Ce3KvDjHmselZDtms
-	hyce4fFQKyoXtQ4ixc6y/APX71IImduXGs3DBHa/zrCdHmQrIa9LP7cT
-X-Gm-Gg: AZFdTZdHtrwCcL736K8ZbVSCKHY0z6ldYbourszZy34uMHsvrZXX8/zKJ9B8gsn4TZF
-	55QzkfhkJbfAc64I34l6sKnwahDnc+ZeSJU3GCd78CHIlqKfG+y26mKBoKDqR4phOyDsf0PGrEO
-	WuGqnJ0CaOU6xaDQhJ6ClDV839QtJYvt3FaBG7M5rP785tmcduYwL8yJNhr3if8yeX14mSBoZ/5
-	Mhh+sSC9bUg1fSPXf7o2N/ONmVPHYyieUUkdRI3g/JhewHIaL87QfkRtKWUeMpbFke+5zJuC805
-	OsA9q6aPgQTlRGqEOhv5UDpm1Ajjax7otobsok4y+08az+cY/ebxS6CnbJfWkdehNW1j7QQH7kw
-	Dsy0Huzb2sHC3YBzkkBYSBHlX7sOlKpZz6Doqi9u+ghgyGouV6r6LfZH9XEv28tupekoH8bG//7
-	r+OkLINXxPwQCNifZD7Xh9UD7K1vyFe6+8EmHka3qPJs+ioUVffQ1A9jN/L4qIks7jHdLSMxZsF
-	A8cS6dE+HbIq6gSNd3Iqa6nkRBfgTOooj+jNo7ziyDfo7G6zl+0tFKKQI16JNG4287ksriBf0Sn
-	x/aAmXfm9v8Z3UNNqQQ3CoV3d/cDwBNcPwWal0BWLvzQB/iCrQ==
-X-Received: by 2002:a05:693c:60c6:b0:385:774:fb23 with SMTP id 5a478bee46e88-38752169a4fmr11664092eec.6.1796672957002;
-        Mon, 07 Dec 2026 11:49:17 -0800 (PST)
-Received: from Mac.lan ([2409:40d2:10e5:5fa9:c8f6:b74a:12ee:e81d])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875220c35asm46561908eec.22.2026.12.07.11.49.14
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 11:49:16 -0800 (PST)
-From: Tanuj Sharma <ertanuj96@gmail.com>
-To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-Cc: Kalle Valo <kvalo@kernel.org>,
-	linux-wireless@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] wifi: ath9k: fix out-of-bounds read in ath9k_hif_usb_rx_stream()
-Date: Tue,  8 Dec 2026 01:19:10 +0530
-Message-ID: <20261207194911.67934-1-ertanuj96@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <87v755sznc.fsf@toke.dk>
-References: <87v755sznc.fsf@toke.dk>
+	by smtp.kernel.org (Postfix) with ESMTPS id 526311F0093B;
+	Mon,  7 Dec 2026 19:57:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796673437;
+	bh=2myN82oCQL4y2MuseLndgzGHVQu6YPCzlr148aLbORU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=TO6tijy2Ef3VNZ+GfLbo916on+RiN74zRdP84xhisITVxbasWXULDoEWd66F6jfE6
+	 Gfl4+JUqE7LhLWWEFCNer7ZQx0v+Mw+uMLV8qPGU7/GlZ4clchUBtkEGnXryvOZ0Ze
+	 y1cY1CMLPQMN49B1pidAIoDeRZsyXG1SP07taICTBBgBPCJVTkLWAPfWwac1/VtH3W
+	 tKQeQxCg0iMVa/dCGT5oT6oSMRQzTJwEWUXzLd9Og7Zv0Hw7Su0e4MPBimDxtD478B
+	 Nt+/QRXEudqpUtJazGZaAIuOFIDHnMeLiTiWV6zuTDG49jJQLgbxt47vhQaHxR+nWJ
+	 gekb/Zvi1FsLg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AB14350EB9;
+	Mon,  7 Dec 2026 19:57:16 +0000 (UTC)
+From: Phil McSwiggan via B4 Relay <devnull+GitMcSwig.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 19:57:11 +0000
+Subject: [PATCH v4] ALSA: hda/realtek: Fix woofer bass on Dell Inspiron 16
+ 7640 2-in-1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,51 +83,183 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-dell-7640-woofers-v4-1-f7146e97bf60@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33N0Q6CIBTG8VdxXEfjAB2sq96jdQGIyqbSoFnN+
+ e6hV665Lv/fdn5nIslF7xK5FBOJbvTJhyGHPBTEtnpoHPVVbsIZR+BM0sp1HVUoGX2FULuYKAh
+ tJHCrrFEk3z2iq/17NW/33K1PzxA/64sRlvWfNgIFKgViBUxJJuHa9Np3Rxt6smgj3wqnPYFng
+ Rl0pUEwCsyvILYC7gkiC5UVyM/nErXRW2Ge5y/4lgaFNgEAAA==
+X-Change-ID: 20261204-dell-7640-woofers-13ab412c7cb7
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Phil McSwiggan <GitMcSwig@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796673436; l=6811;
+ i=GitMcSwig@gmail.com; s=20261204; h=from:subject:message-id;
+ bh=hudkyZynXSeJhm4iuh7+Ecbdw3SDSt/Oy5faFwIpCsw=;
+ b=C3kFCW5NRj6eXngTsvC+VD2yDDVaK38R58rHFpcliDEAQlkjRjSyOzOnYIrftj7qqqySROwWR
+ rRMKzqXM6eND8Eh1T6RhBb7KLch0mtqtJzXoQGWlWXPUNHqVDH44AtD
+X-Developer-Key: i=GitMcSwig@gmail.com; a=ed25519;
+ pk=jlzhjRcoT66PkdXooHn7jApHBhMrIYPnioybYJ7wup4=
+X-Endpoint-Received: by B4 Relay for GitMcSwig@gmail.com/20261204 with
+ auth_id=1745
+X-Original-From: Phil McSwiggan <GitMcSwig@gmail.com>
+Reply-To: GitMcSwig@gmail.com
+Content-Transfer-Encoding: 7bit
 
-In ath9k_hif_usb_rx_stream(), when reassembling a fragmented USB
-transfer, the code copies rx_remain_len bytes from the new skb into
-remain_skb without first verifying that the new skb actually contains
-that many bytes.
+From: Phil McSwiggan <GitMcSwig@gmail.com>
 
-If a short USB transfer arrives, the memcpy reads beyond the end of
-skb->data, causing a slab out-of-bounds read.
+The Dell Inspiron 16 7640 2-in-1 (SSID 1028:0c96) drives its woofers
+from pin 0x17 through two TAS2781 amps, next to the main speakers on
+pin 0x14. ALC295_FIXUP_DELL_TAS2781_I2C chains to ALC289_FIXUP_DUAL_SPK,
+which ties pin 0x17 to DAC 0x02 together with pin 0x14. The woofers
+play, but with all four speakers active the bass between roughly 130
+and 200 Hz is clearly weaker than with pin 0x17 fed from DAC 0x03. With
+the main speakers muted both routings sound the same, so the two paths
+presumably partly cancel when they share DAC 0x02.
 
-Add a bounds check to verify skb->len covers the expected
-rx_remain_len before copying. If the new frame is too short, discard
-the stale remain_skb and account the drop in the RX stats.
+Add a fixup that keeps the TAS2781 binding, puts the main speakers and
+the headphone on DAC 0x02 and the woofers on DAC 0x03, and orders the
+speaker pins so the switches come out as "Speaker" and "Bass Speaker".
+As DAC 0x02 also feeds the headphone, rename the two DAC volume controls
+like alc285_fixup_thinkpad_x1_gen7() does, so that PulseAudio and
+non-UCM PipeWire leave them alone and use Master only.
+Also replace the "Dell Polaris 2in1" codename with the model name.
 
-Fixes: fb9987d0f748 ("ath9k_htc: Support for AR9271 chipset.")
+Tested on 7.3.6 with level-matched tone sweeps (woofers alone and all
+four speakers, in both orders) and a blind, randomized A/B of the two
+routings, where the new one was picked as fuller in 10 of 10 rounds.
+Speakers, volume, mute and headphones with speaker auto-mute work.
+
+The issue was investigated and this patch drafted with the help of an
+AI coding assistant (Claude).
+
+Fixes: ec8f26092e52 ("ALSA: hda/realtek: Add ALC295 Dell TAS2781 I2C fixup")
 Cc: stable@vger.kernel.org
-Signed-off-by: Tanuj Sharma <ertanuj96@gmail.com>
+Signed-off-by: Phil McSwiggan <GitMcSwig@gmail.com>
 ---
+Tested only with PipeWire and the UCM HDA profile; setups without UCM
+are untested. 1028:0c94 ("Dell Polaris 3 metal") uses the same original
+fixup and may be affected too, but I have no way to test it.
+---
+Changes in v4:
+- Rename the DAC 0x02/0x03 volume controls to "DAC1"/"DAC2", so that
+  non-UCM setups don't zero the headphone's DAC when switching to
+  headphones (Sashiko review). Speakers and headphones retested.
+- Link to v3: https://lore.kernel.org/r/20261206-dell-7640-woofers-v3-1-dc3629986aba@gmail.com
+
+Changes in v3:
+- Fix the comment above alc295_fixup_dell_tas2781_bass_spk(), which
+  still said the woofers only get audio from DAC 0x03 (Sashiko review).
+- Link to v2: https://lore.kernel.org/r/20261205-dell-7640-woofers-v2-1-0b6e8b61b71b@gmail.com
+
 Changes in v2:
-- Added RX_STAT_INC(hif_dev, skb_dropped) to the error path to
-  account for the dropped frame in the RX statistics, as requested
-  by Toke Høiland-Jørgensen.
+- v1 said the woofers stay silent with the current routing. That was
+  wrong: my early tests used tones below the woofers' range. They play,
+  but lose bass when they share DAC 0x02 with the main speakers; the
+  commit message now describes what was actually tested.
+- Use a dedicated fixup with pin 0x14 as the primary speaker instead of
+  reusing ALC295_FIXUP_DELL_INSPIRON_TOP_SPEAKERS, as suggested by the
+  Sashiko review. The headphone now shares the primary DAC and the
+  woofers show up as "Bass Speaker".
+- Drop the no_shutup setting that came with the reused fixup.
+- Use my real name.
+- Link to v1: https://lore.kernel.org/r/20261204-dell-7640-woofers-v1-1-4366d1074041@gmail.com
+---
+ sound/hda/codecs/realtek/alc269.c | 52 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 51 insertions(+), 1 deletion(-)
 
- drivers/net/wireless/ath/ath9k/hif_usb.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index a4b4333878..aa41aa81f0 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -3952,6 +3952,42 @@ static void alc295_fixup_dell_inspiron_top_speakers(struct hda_codec *codec,
+ 	}
+ }
+ 
++/*
++ * Main speakers on NID 0x14 share DAC 0x02 with the headphone. The woofers
++ * behind the TAS2781 amps on NID 0x17 go on DAC 0x03, as sharing DAC 0x02
++ * with NID 0x14 loses bass.
++ */
++static void alc295_fixup_dell_tas2781_bass_spk(struct hda_codec *codec,
++					       const struct hda_fixup *fix, int action)
++{
++	static const struct hda_pintbl pincfgs[] = {
++		{ 0x14, 0x90170150 }, /* speaker */
++		{ 0x17, 0x90170151 }, /* bass speaker */
++		{ }
++	};
++	static const hda_nid_t conn[] = { 0x02, 0x03 };
++	static const hda_nid_t preferred_pairs[] = {
++		0x14, 0x02,
++		0x17, 0x03,
++		0x21, 0x02,
++		0
++	};
++	struct alc_spec *spec = codec->spec;
++
++	switch (action) {
++	case HDA_FIXUP_ACT_PRE_PROBE:
++		snd_hda_apply_pincfgs(codec, pincfgs);
++		snd_hda_override_conn_list(codec, 0x17, ARRAY_SIZE(conn), conn);
++		spec->gen.preferred_dacs = preferred_pairs;
++		break;
++	case HDA_FIXUP_ACT_BUILD:
++		/* DAC 0x02 also feeds the headphone; keep PA on Master only */
++		rename_ctl(codec, "Front Playback Volume", "DAC1 Playback Volume");
++		rename_ctl(codec, "Bass Speaker Playback Volume", "DAC2 Playback Volume");
++		break;
++	}
++}
++
+ /* Forcibly assign NID 0x03 to HP while NID 0x02 to SPK */
+ static void alc287_fixup_bind_dacs(struct hda_codec *codec,
+ 				    const struct hda_fixup *fix, int action)
+@@ -4594,6 +4630,8 @@ enum {
+ 	ALC287_FIXUP_ASUS_ALLY_X_SPEAKER,
+ 	ALC287_FIXUP_ASUS_ALLY_X_I2C,
+ 	ALC295_FIXUP_DELL_TAS2781_I2C,
++	ALC295_FIXUP_DELL_TAS2781_BASS_SPK,
++	ALC295_FIXUP_DELL_TAS2781_I2C_BASS_SPK,
+ 	ALC245_FIXUP_TAS2781_SPI_2,
+ 	ALC287_FIXUP_TXNW2781_I2C,
+ 	ALC287_FIXUP_TXNW2781_I2C_ASUS,
+@@ -6312,6 +6350,18 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC289_FIXUP_DUAL_SPK
+ 	},
++	[ALC295_FIXUP_DELL_TAS2781_BASS_SPK] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc295_fixup_dell_tas2781_bass_spk,
++		.chained = true,
++		.chain_id = ALC269_FIXUP_DELL4_MIC_NO_PRESENCE
++	},
++	[ALC295_FIXUP_DELL_TAS2781_I2C_BASS_SPK] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = tas2781_fixup_tias_i2c,
++		.chained = true,
++		.chain_id = ALC295_FIXUP_DELL_TAS2781_BASS_SPK
++	},
+ 	[ALC294_FIXUP_ASUS_GU502_PINS] = {
+ 		.type = HDA_FIXUP_PINS,
+ 		.v.pins = (const struct hda_pintbl[]) {
+@@ -7769,7 +7819,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1028, 0x0c4d, "Dell", ALC287_FIXUP_CS35L41_I2C_4),
+ 	SND_PCI_QUIRK(0x1028, 0x0c90, "Alienware x16 R2", ALC289_FIXUP_DUAL_SPK),
+ 	SND_PCI_QUIRK(0x1028, 0x0c94, "Dell Polaris 3 metal", ALC295_FIXUP_DELL_TAS2781_I2C),
+-	SND_PCI_QUIRK(0x1028, 0x0c96, "Dell Polaris 2in1", ALC295_FIXUP_DELL_TAS2781_I2C),
++	SND_PCI_QUIRK(0x1028, 0x0c96, "Dell Inspiron 16 7640 2-in-1", ALC295_FIXUP_DELL_TAS2781_I2C_BASS_SPK),
+ 	SND_PCI_QUIRK(0x1028, 0x0cbd, "Dell Oasis 13 CS MTL-U", ALC289_FIXUP_DELL_CS35L41_SPI_2),
+ 	SND_PCI_QUIRK(0x1028, 0x0cbe, "Dell Oasis 13 2-IN-1 MTL-U", ALC289_FIXUP_DELL_CS35L41_SPI_2),
+ 	SND_PCI_QUIRK(0x1028, 0x0cbf, "Dell Oasis 13 Low Weight MTU-L", ALC289_FIXUP_DELL_CS35L41_SPI_2),
 
-diff --git a/drivers/net/wireless/ath/ath9k/hif_usb.c b/drivers/net/wireless/ath/ath9k/hif_usb.c
-index 7d2f292e20c5..3f1c57453055 100644
---- a/drivers/net/wireless/ath/ath9k/hif_usb.c
-+++ b/drivers/net/wireless/ath/ath9k/hif_usb.c
-@@ -568,6 +568,14 @@ static void ath9k_hif_usb_rx_stream(struct hif_device_usb *hif_dev,
- 		if (remain_skb) {
- 			ptr = (u8 *) remain_skb->data;
+---
+base-commit: 9cef9067672e1bdd71b397264d03515ffed099f7
+change-id: 20261204-dell-7640-woofers-13ab412c7cb7
 
-+			if (skb->len < rx_remain_len) {
-+				dev_kfree_skb_any(remain_skb);
-+				hif_dev->remain_skb = NULL;
-+				hif_dev->rx_remain_len = 0;
-+				RX_STAT_INC(hif_dev, skb_dropped);
-+				spin_unlock(&hif_dev->rx_lock);
-+				return;
-+			}
- 			index = rx_remain_len;
- 			rx_remain_len -= hif_dev->rx_pad_len;
- 			ptr += rx_pkt_len;
---
-2.53.0
+Best regards,
+-- 
+Phil McSwiggan <GitMcSwig@gmail.com>
+
+
