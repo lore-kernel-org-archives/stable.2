@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662348;
-	b=Y71jl8ytpvhM+QOzhw+TFEIfn+gWRArNpEs4523hjHU7rECtgWF2ne6UkQAtc6hPYh/x
-	 Nx/h2VE4eWgZUXTTj8vo0SNEZvLRrP1VWU7QlCOcj0IkQTLEpaS2QzkSEetzLowplTzn7
-	 95+0ccbQzQBWsuq1YHkSq981XH1msF0fS3xZb3WVmHh0bhEjW6dqA2kWQOHrIFF0ZMRoy
-	 LhtWEhO0czCD9sfmopOPUhAt5F+fSS+5aDxFtcOnBz62Xffp+CW4EJgi8lXsC0xzH8cGw
-	 Pcgjuy+raMqhhZ7wCk+lFoMWLYGyme6COTSoao7jzBrjD7JBeej16iPac/kyahI6nxw==
+	t=1796662358;
+	b=f9NKRlF0GmiqT/KrhtMzznXLypPQkTUchaMTHK/f9hASiYAcpJjyPqKHc4AYD3g751OA
+	 A3R0dlEX6uUDn5wnlxmkeOvqm8oXdnAvKGeXR1dvckedFLHpc/CjVcGlkYJTmOkQ7euRo
+	 EPCfwae2qKyEtyuM9gNxplMfqmamCsKlQM234GW7z/EPJa/IP6j9Q9MgpQM7pb7KCIDoZ
+	 GeHUYF4ulSHVuJXtfUFpyfCIpeQS/2aNph1y08N2QbuG9UDnMW/M/ZOldrattak20lKFj
+	 anWxD+dN52LFifDEgUU0VcXNVVdMiLxFA67fi/6D8J2IALsVhPC46Yk+4rx89OytMnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662358;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=qbJQhk7SD8pj1PGIMD2CII3WcRLbRvHlRpCGmsharYk=;
-	b=d06PNYwNgHivS/FxKJUvJdDQzSopLBoRf8Adz4Rwag/AMKHF2lLrvTuF73upeE9vh17O
-	 rWfaDPmjEJPWajQ1Iu8nMiRWGkdSdVpYbOkHDCrG2h7hDWhO/nlPyXvhTd2BDt4jIGddW
-	 RlNaa98gnIV2B97ZzeNjSUrYglPhWXAPC8ecGHRUi0QAqOHtmqDfz5e0sL1vuLZRtzyTf
-	 3CfoC1FubM3KqFNf9KNaSuBtYLaI6lP/psTsIPybTAI5tkSgJ/njFnL9Z11gIqW7ijivS
-	 GPYbeVCnJYU7glKF/Q+lbeEsHI4xAKJVJT1uZZolY+DBl3OpYCIfHqayDTymUBDaeOA==
+	bh=ug0QdFSDZva/WVgqiM+dqZn+n5a0BQs9p577CWWDvYs=;
+	b=wAP1le6OV2mCoAtHq5c6DI83g/EkQ+DlFbEA6UK7g/Nn97LUpxaHYBRnJi8l6yM6uckC
+	 1hnQVHm1MoQ7HV8VD0P1SvqprPWIJdi7S+v3ikkZDaQyRdbirQqRU7RSaMG7RaP38oZHC
+	 a2ZQKqNCzC2Hg/8LpuUAyAmOKysjoeM9Uy3NZiKhahx3S8cA/StFqhQ4OTsqX3aEQxPnH
+	 iZw/onhYG0WRylhM16tk1cD6xXDFVwPL9d7Ki0kY0IAPgTCP5/qboCu0nNX55+ktO/2rl
+	 ubd8visuQ6QsCUQK8QYV1Fd7mEs1MlE9GNx1t/GpfW/T+R0V1FXvI20xO/X5CgQRQig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kYmZtef0;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pqKRG72i;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9367B606A322
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 16:52:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9367B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 304B860A2601
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 16:52:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 304B860A2601
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kYmZtef0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pqKRG72i
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 54B9D1A19C1;
-	Mon,  7 Dec 2026 16:52:25 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id D70CB4E418F6;
+	Mon,  7 Dec 2026 16:52:36 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2A7A260435;
-	Mon,  7 Dec 2026 16:52:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C337911EA15EC;
-	Mon, 07 Dec 2026 17:52:23 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AC2F060435;
+	Mon,  7 Dec 2026 16:52:36 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A3B5111EA15FB;
+	Mon, 07 Dec 2026 17:52:34 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796662344; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796662355; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=qbJQhk7SD8pj1PGIMD2CII3WcRLbRvHlRpCGmsharYk=;
-	b=kYmZtef0zI+f8NYvuLQ2ZmMAxgMsWXrJMiZcBpz5sFKo69bcbCKVfKqK9Egq5rz0Y/6vNl
-	78Sgaln2GdQ1o478EgEdzqFHa0lBSAnp52MO0a7hutiBSwrgKClYFYkTxliIafPiix3ix4
-	wmTbRMwdZMmdq7uzl9OMdwiNfJjhcdfUvzgdf3q+dConvLF38ldIg0c6Nxj/I+xqVrSvJH
-	Yt7nROY34tsTnXhed5DPKREiv+lQEcEO7zAAzEwnGkszl8ONsGGBRXZ9poC6JD1Gf9+y2A
-	we7NCY/SulG8e+bPx8EydpR0l0PyjAlssAbgEGtdmSP5zAByz1RPJRVRi9c45Q==
+	bh=ug0QdFSDZva/WVgqiM+dqZn+n5a0BQs9p577CWWDvYs=;
+	b=pqKRG72i4RdQEr3RwcDY55hMgAdvhYYJVg7FxlwJEH1FVD83Xa8MB/IFTBVFsCzky1Yxmj
+	VoTINcy4MkKOtUmqeUGu7D8NVjfZnlyisFTPW0rnICUxHV1XkLA1G69gZV+zdGRIC2kGxO
+	pWRmXpar0rBUDOX5Mb8U7QbzU7v0Gdf1TiY4xzy49ylyyOuVKPjdSBgevMbJXrjn7Yaleu
+	pdi62+9UqjhJmbcca93xTAiQrXY6Xae9xSRTuZi4Ak2lQefcdzt9+sBlLSFmoRSgXSpU/a
+	e5OIBeKu8t1np2fokuufde+h+wnuKKEXMkAykArekEUd9/3LgHIHDYGtTWJPsg==
 From: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
-Date: Mon, 07 Dec 2026 17:51:58 +0100
-Subject: [PATCH v9 01/11] mfd: cgbc: Fix use of negative error code as
- valid session handle
+Date: Mon, 07 Dec 2026 17:52:08 +0100
+Subject: [PATCH v9 11/11] i2c: cgbc: Fetch the status of a write transfer
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-cgbc-i2c-storage-devices-support-v9-1-4fa27a0815d3@bootlin.com>
+Message-Id: <20261207-cgbc-i2c-storage-devices-support-v9-11-4fa27a0815d3@bootlin.com>
 References: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
 In-Reply-To: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
 To: Lee Jones <lee@kernel.org>, Andi Shyti <andi.shyti@kernel.org>
@@ -74,42 +73,79 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
  Werner Gartner <Werner.Gartner@congatec.com>, mfd@lists.linux.dev, 
  linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org, 
  "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>, 
- stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+ Markus Haberlander <markus.haberlander@rosenberger.com>, 
+ stable@vger.kernel.org
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-The cgbc_session_command() return value was directly cast to u8 and used
-as session handle without error checking. Casting a negative error to u8
-produces a valid-looking session handle. So check if return value is
-positive before to cast and use it.
+From: Markus Haberlander <markus.haberlander@rosenberger.com>
 
+A write transfer sends the I2C command to the board controller and
+returns without reading the controller's I2C status, while a read polls
+the status until the controller is no longer busy. The status of a write
+is therefore never fetched:
+
+- the write reports success before the bus transfer has finished, and
+  an error such as a NAK is only reported by the next transfer;
+- the controller keeps the status of the last write pending. On a
+  conga-PA7 (BIOS PA70R026, board controller CGBCP032), a board reset
+  with a write status pending does not power the board up again: after
+  a reboot that follows a write on the general purpose bus, the board
+  stays off until it is power cycled.
+
+Read the status after a write as well, as the read path does: poll until
+the controller is no longer busy, return the error it reports, and treat
+any state other than idle as an error.
+
+Tested on a conga-PA7 with v6.18.64 and "i2c: cgbc: Propagate hardware
+errors when polling read status": without this patch, a write to an
+absent address returns success, the next read fails, and a reboot after
+a write does not come back. With it, the write itself fails, the next
+transfer succeeds, and 14 reboots, each right after an acknowledged or a
+NAKed write, all came back.
+
+The patch and this changelog were drafted with the help of Claude
+Opus 5.5 and reviewed and tested by me.
+
+Fixes: 6894f640b8f3 ("i2c: Congatec Board Controller i2c bus driver")
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20260713-cgbc-core-fix-cgbc-remove-v1-1-79274ad62b3a%40bootlin.com?part=1
-Fixes: 6f1067cfbee7 ("mfd: Add Congatec Board Controller driver")
+Signed-off-by: Markus Haberlander <markus.haberlander@rosenberger.com>
+Reviewed-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
+Tested-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
+[Thomas: Use USEC_PER_SEC]
+Reviewed-by: Andi Shyti <andi.shyti@kernel.org>
 Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
 ---
- drivers/mfd/cgbc-core.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/i2c/busses/i2c-cgbc.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/drivers/mfd/cgbc-core.c b/drivers/mfd/cgbc-core.c
-index d1dee7b411fd..837f2eb3aa9f 100644
---- a/drivers/mfd/cgbc-core.c
-+++ b/drivers/mfd/cgbc-core.c
-@@ -103,7 +103,12 @@ static int cgbc_session_request(struct cgbc_device_data *cgbc)
- 	if (ret)
- 		return dev_err_probe(cgbc->dev, ret, "device not found or not ready\n");
- 
--	cgbc->session = cgbc_session_command(cgbc, CGBC_SESSION_CMD_REQUEST);
-+	ret = cgbc_session_command(cgbc, CGBC_SESSION_CMD_REQUEST);
-+	if (ret < 0)
-+		return dev_err_probe(cgbc->dev, ret,
-+				     "failed to start a session with the Board Controller\n");
+diff --git a/drivers/i2c/busses/i2c-cgbc.c b/drivers/i2c/busses/i2c-cgbc.c
+index c936b650a2d7..cf4a55506148 100644
+--- a/drivers/i2c/busses/i2c-cgbc.c
++++ b/drivers/i2c/busses/i2c-cgbc.c
+@@ -254,6 +254,22 @@ static int cgbc_i2c_xfer_msg(struct i2c_adapter *adap)
+ 		ret = cgbc_command(cgbc, &cmd, cmd_len, NULL, 0, NULL);
+ 		if (ret)
+ 			goto err;
 +
-+	cgbc->session = ret;
- 
- 	/* The Board Controller sent us a wrong session handle, we cannot communicate with it */
- 	if (cgbc->session < CGBC_SESSION_VALID_MIN || cgbc->session > CGBC_SESSION_VALID_MAX)
++		ret = read_poll_timeout(cgbc_i2c_get_status, status,
++					status != CGBC_I2C_STAT_BUSY, 0,
++					USEC_PER_SEC, false, adap);
++		if (ret)
++			goto err;
++
++		if (status < 0) {
++			ret = status;
++			goto err;
++		}
++
++		if (status != CGBC_I2C_STAT_IDL) {
++			ret = -EIO;
++			goto err;
++		}
+ 	} else if (i2c->state == CGBC_I2C_STATE_READ) {
+ 		xfer.write = 0;
+ 		xfer.read = len;
 
 -- 
 2.53.0
