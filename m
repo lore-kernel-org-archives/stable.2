@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796678676;
-	b=MXHiC6g9LdDSXVLmYsTlhz2GTvteqgT1fmFZ3JbL9+GkRVhKlVSAo8of44UYZJKDtEqs
-	 qeGaXyJ19gBCxwoAFgepvoKgrmfddrY7lgX6Iw0UI/m7rX4gtqaXqAML47z+D8zktZzLR
-	 8SQ3j/gby9KO4SUxOzffEujytO4EZfkegGZwE2MLGqHs1RTmy92EyRbw8/8o4ptACCWiN
-	 +BeDJPf1wDHE49Mlshj8+hc10w5yy21aCCbgEHfHRK0FjP4rhWu4qtvGuKMaNBPSqU06U
-	 HSfdQF4h1SevgXffbYotG5oA5fG9+PVr/bpllPuXrjUsu6pgn0UWdgKN8t6bSCQ0bRQ==
+	t=1796678923;
+	b=smB3HLLfnU1kxFPicHl7o7EMUawM7fh61IEVJqFq6xCC6/MWFXhtzbP9In7v/KmsAhFB
+	 Ie3Thi8Lyo2598e4cGsz470ziYti6jdRYX2my5hNkghq6OImG+AvnzUm5eW4jZqeZrPZg
+	 TYOrUzZP/YAplisBpZWrBnRxa4XTRQFMMykWWcSjsmv3t+Tomdzf/EsNBX4+zFc6KsSrv
+	 9iNZJJR9KI6UUNSq7cS3BROgjhAZwx0XNCv5iZEDuf1+cIunteo3KhQ1mPhTUwk8uCT83
+	 D5A5qUkn6bWQcd7SlTHTOqGHSSobjdJtw6LKLMy862xtVWQbKAGJHF3jiaHtSLOQtGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678676;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=AzEFqHWMpCQhfbKM04sBABG0tQMatXVyPEWyxTvd8SE=;
-	b=AWXIUt2QFvdT2jvwpjMD7wrO76pm22X6VejoxLcj9Rm4iGpOmmqyYlnuh3gfHnNohVmb
-	 9FrIRrIyv7DEi2zNx2eE1LhMm3a+Q+0ItD8Zhg/C/UzqWSvIcXm/hvGoKT66xYsN5VedE
-	 BeTwa4JIKy+PzEyzlbmWNmM9bZZCBGEHp4WoFphzbft91MMk4Fix89tm/kJlTILPSEh81
-	 Acgx1iO9499q5TnVM08Oyz27I9pBLLNcqac6GcnxCtY+fx2QECqLww5A52V6F6lcP+T2l
-	 +SU2tymkcfVSVmeKbWW4pvILlwz8P7lSjuMcS4FFXU86W2457XkLQXg/3PPen6j5cfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678923;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=dJarFmKXpdkDw7KOkMkCNvKQUNQrzzdrmEJo7XfAI7Y=;
+	b=m1u1nyNCBF5pWAVhSW/roFxcnV767bHSCi1eZjpgV0148k4ARhKT6HWfk2gCdz4R95X6
+	 p5xADT0AtuIugMGP13BnGQaJ/QuckgMzRAzlmE0UKufk4sovPCnyTVZjgrLpqhnjWsf9y
+	 uhzXfWLVF1eM6noLNLmCu3Vuq+MbfL64yoTu18jAVO9PgtzTluQigH14Ai6RuoFmfvWoO
+	 wXto50R67Z1+6eoo9ARv6ZuRZ4vGzDBTgLpgEZCt6X63X5K2//pIfgIiBOGBntDCEGRzQ
+	 C9uZxdvHTfDUtCr37yqiLLzwvGcPua7ErmLoQR88gPiY5fcK+TopO1QCgHgjTjLbVhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZTBTgO8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=fGMTb6VN;
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42550606A31C
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 21:24:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA395606A338
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 21:28:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA395606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZTBTgO8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20B141F0093B
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 21:24:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796678676;
-	bh=AzEFqHWMpCQhfbKM04sBABG0tQMatXVyPEWyxTvd8SE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mZTBTgO8CzY1F+PSCu5z1hfAtOYlzwZ5dcqaVEt9gORiYWN2YHq3t89Z1em2Oqr09
-	 qR8GhlpTlIFfHoM6YDkjEmwmk5pwxZ+MptPI+2jfdQEnrz8+s0UsWq6Rd+VSCb9hfj
-	 mGxvU+V7epw4ZSnVCZbRcxvzaF/p1/Uh6pWZHwEBzTC5mJZJAVXfoIDmcueg0CrfLc
-	 lt2A/H0LWGrFie8e4RXJNgiBP7YbsadIG8co6OmZXDdMb9muwRAM5nKSNXpR0tnCmQ
-	 8EmRFln9ss1pcdcZkawC6Ngkq+hx56gqxpW44Ptjm5M0+0bj7GFYqkzZ7jVtZWsytT
-	 X3oEgStGKaZ9A==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so4300628e87.1
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 13:24:36 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFKggz2/2yl+8oh8Y9h49lShRZXybM/Pu4m8GefG+IztFquRmJnsjZZDsj2TyykLOzDjjjxNQc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGaKMqSrACB3pD1HrEAKAj2rAQHubScCH79EAeL93VcTSNkayQA
-	kntsRE+ASHPDwxBXPJT/SCCbEAyQquSB0/XuEksdugxZs27G38+5xua3uPdoz+TvKEDoqtcPTGd
-	MBJqve8yse1YFIZO9+C1pZJVLvXcbnkg=
-X-Received: by 2002:a05:6512:308c:b0:5c3:8271:7387 with SMTP id
- 2adb3069b0e04-5c38617e067mr3041162e87.39.1796678674556; Mon, 07 Dec 2026
- 13:24:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=fGMTb6VN
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=dJarFmKXpdkDw7KOkMkCNvKQUNQrzzdrmEJo7XfAI7Y=; b=fGMTb6
+	VNT6YR19zI0Lts5C4dhDvZEihW+ieabIHDzud/kMbY3y6V0z2OeIOFxNKkKSaJtVdfrRp6+9iAdge
+	pT1fJ6Os6Dbcp0s+++w0oL0ERPykSYiBoIzukTIzFfQjfS5TH6q/NPa5uIOMPdqaFa2ij8gpPaZ3i
+	LOJjvm71JHkUrr0aplEw86Zi0aZnIY/RklJCBPlFvAqB8Xmx3jK7X1xls/M2lI62/He32o8LZcg5P
+	U0PT3dYQkP0+2iD7RElcKSdu9i1NULNVj96XUYSuw2aKCTd99PGg4TK1NGbpxjc3pqxtGMo01T8LM
+	y3rEVbpJxbLcpLplHiUeQYl6umQA==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xagFS-00000003D9d-2Ov7;
+	Mon, 07 Dec 2026 21:27:50 +0000
+Message-ID: <ef05f74cbd98a30415b939d9d7e60c33be291f16.camel@surriel.com>
+Subject: Re: [PATCH] mm/mincore: use correct swap entry for large swapped
+ out shmem folios
+From: Rik van Riel <riel@surriel.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Hugh Dickins
+ <hughd@google.com>,  David Hildenbrand	 <david@kernel.org>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka	
+ <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato	
+ <pfalcato@suse.de>, Jann Horn <jannh@google.com>, Andrew Morton	
+ <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, Hang Zhengyang <hang.zhengyang1010@gmail.com>, 
+	stable@vger.kernel.org
+Date: Mon, 07 Dec 2026 16:27:50 -0500
+In-Reply-To: <20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org>
+References: 
+	<20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,97 +102,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
-In-Reply-To: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Mon, 7 Dec 2026 22:24:22 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
-X-Gm-Features: Aa3M54pmTslfFE541vOAoXdRzcBYcojrbtqZb8W8ZekbTZ3ocsNEpt2EA4N1pjY
-Message-ID: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: =?UTF-8?Q?Christian_P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, linux-acpi@vger.kernel.org, 
-	linux-usb@vger.kernel.org, regressions@lists.linux.dev, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 7, 2026 at 9:43=E2=80=AFPM Christian P=C3=B6tzsch
-<christian.poetzsch@kernkonzept.com> wrote:
->
-> Hi,
->
-> since 6.12.119 the USB-A ports of my ThinkPad T480 (20L50000GE, BIOS
-> 1.56, EC 1.22) lose their 5V supply. 6.12.118 works, 6.12.121 (latest
-> 6.12.y) is still broken. Kernels are the Debian trixie builds
-> 6.12.118+deb13-amd64 and 6.12.121+deb13-amd64. Mainline not tested yet.
->
-> Symptoms on 6.12.121:
-> - As soon as a USB-C power source (the Lenovo charger or a dock) is
->   connected, both USB-A ports on the PCH xHCI (8086:9d2f, 00:14.0) stop
->   working: devices do not enumerate and a phone does not charge.
-> - The kernel logs nothing at all, no connect, no error.
-> - The ports stay dead after the charger is removed, until a full
->   power-off.
-> - In the BIOS setup screen both ports supply power.
->
-> The xHCI's ACPI companion uses PUBS for D0-D2 and wake (DSDT excerpt,
-> PUBS is the only power resource it references):
->
->     Name (_PR0, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
->     Name (_PR1, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
->     Name (_PR2, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
->     Name (_PRW, Package (0x03) { 0x6D, 0x03, \_SB.PCI0.LPCB.EC.PUBS })
->
->     PowerResource (PUBS, 0x03, 0x0000)
->     {
->         Method (_STA, 0, NotSerialized)
->         {
->             If (\H8DR) { Local0 =3D HUBS }
->             Else { Local0 =3D (\RBEC (0x3B) & 0x10) }
->             ...
->
-> sysfs on 6.12.118:
->
->     \_SB_.PCI0.LPCB.EC__.PUBS in_use=3D1
->     \_SB_.PCI0.XHC_ state=3DD0 real=3DD0
->
-> sysfs on 6.12.121 (on battery and with the charger connected, also
-> after writing "on" to /sys/bus/pci/devices/0000:00:14.0/power/control):
->
->     \_SB_.PCI0.LPCB.EC__.PUBS in_use=3D0
->     \_SB_.PCI0.XHC_ state=3DD3hot real=3DD3hot
->
-> Evaluating \_SB.PCI0.LPCB.EC.PUBS._ON with acpi_call on 6.12.121
-> brings both ports back immediately, also with the charger or the dock
-> connected.
+On Mon, 2026-12-07 at 20:16 +0000, Lorenzo Stoakes (ARM) wrote:
+> A swapped out large shmem folio is stored in the page cache as a
+> single
+> multi-index entry, which however contains the swap entry of its first
+> page
+> only.
+>=20
+> mincore_page() as a result incorrectly looks up this entry for every
+> page
+> in the folio's range and checks the swap cache for the first entry
+> only,
+> thus misreporting residency.
+>=20
+> This is an issue as the swap cache may contain only some of the
+> folio's
+> pages if it is partially swapped in.
+>=20
+> For instance, madvise(..., MADV_WILLNEED) could read in only the
+> first page
+> of a folio, after which mincore() reports the entire range as
+> resident.
+>=20
+> Fix this by introducing shmem_swap_entry() and using it in
+> mincore_page().
+>=20
+> This function looks up the entry and its order under the i_pages lock
+> and
+> offsets the swap entry to that of the page at the specified index.
+>=20
+> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+> Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+> Closes:
+> https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@g=
+mail.com/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+>=20
 
-So something is amiss because the power resource should be turned on
-when the xHCI is resumed.
+Reviewed-by: Rik van Riel <riel@surriel.com>
 
-> Reverting these two commits on top of 6.12.121 restores the 6.12.118
-> state:
->
->   5b9a6f177d60 ACPI: PM: Avoid initializing power management for
->                absent devices
->                (upstream b91ad39f29ce, 6.12.121, fixes the one below)
->   4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
->                (upstream 2f4ddf2bd1ba, 6.12.119)
->
->     \_SB_.PCI0.LPCB.EC__.PUBS in_use=3D1
->     \_SB_.PCI0.XHC_ state=3DD0 real=3DD0
->
-> and both USB-A ports keep working with the dock connected.
->
-> Before 2f4ddf2bd1ba, the extra reference described in its commit
-> message seems to have kept PUBS on permanently on this machine. Now
-> the xHCI companion is in D3hot, PUBS has no user, it is turned off,
-> and the EC cuts the port power once external power is connected.
-
-Keeping the power resource always on should not be necessary for
-things to work though.
-
-Please send a dmesg boot log from 6.12.121 on this system with
-dyndbg=3D"file device_pm.c +p; file glue.c +p" in the kernel command
-line.
+--=20
+All Rights Reversed.
