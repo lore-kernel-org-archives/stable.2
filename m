@@ -1,104 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796672029;
-	b=Ug0MtGcqmO5V4fT7iaH7znr2rLiAGYqpKtxYJEimBNTS2i07ksx6D7V/MwfO8qshBybo
-	 kqzvmlOGjYo3Z9t7mGxGFD9A/moFjORMfGax7uh1jWZ8UG1QUIOQrO3vCLIZ6Jrp3fQPs
-	 C2oiblfRJPxlE6AfewgcfSdsuFxweqDT/umki/tOYiX1a++Lm0UdYv4TDj73BrCFmPapY
-	 nYne0Bqcb9pdJgb0O+mYt7cXssuvduHJae5iyB0uhA0Q/PA+aJv5cyhaghU0SNDzoMSeO
-	 tLyU16y3+WKQC8KHo5+Q3RiaBbaCDB0AeetFs6gZGQRGtRSUDFy+jWyjzIl1mFP79CA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672029;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:From:In-Reply-To:References:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=UpK+ZWDE2p1c+tHgbw+pf1VzOXaGO0D+HDmIyPzTlTA=;
-	b=nnIICaUo2UK7qJFrgW8FM3q75kLvszFEV/ZUqRaDCU5+GsK7m7sc8/GuETm263Pdym+e
-	 PCx6jWhq4fP0WTnWouj0SLWcD6LS5U330Kw5UvfxAYswgVuKblyDOveJnTC3lBVLKV2Ha
-	 fC3Pn21kza5XEAGu/Ch2C4ECh2sHqQDF0DMjhtfB02Lt/+YmDbsWxfU7a2UsUSkciHfcr
-	 JzuU7vRMTjxvNUHSGma6OjZIjRC/NaVVm/1HC2vl8nDSNaa6nwqkjMZwl+dyN6+dlXbcL
-	 P9Hpo/a34uf60i+iK4tB5MnEpUduGM7Si1Rfbt9NGSmzPwoT0Luo+G95uPR/jl9pDrw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ikotaslabs.com;
-	spf=pass smtp.mailfrom=ikotaslabs.com;
-	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=EJr72IvF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.182
-Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com [209.85.167.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.123
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796672323;
+	b=27CPtj9QrjKfvHnei8jR0uTQ2qAImorjS6Bd+PRK+KankYgvgDCmh+PpAaDQwHplYSNr
+	 czAV2iATj6SrFbgiieARW/NF/QYEJR7a8isuBjfnFzOH9XKXpjIQyrADGAsvP/6k2XXkM
+	 NoMVDd8rjFO71ZddUf0AVk5LB3B98iIJ/av6riMlynAAWbCaO3f7ebp6jILBnn+midhNK
+	 hpio0CeKNXtddv+PwNvDw9/af1HU03FoHSKEcN75pAhdMCxLevsJfFf+MEygc8XafEW4N
+	 qYzxxR+ru01G2/5xySsZKcXANKRBVByKSGh3lA75vGuacnUFoYTp5zjqxLSatgVHsBg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672323;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UxNDAesM5txinpYCSKbJdPZpg2mSuPKRnsfx02su5PI=;
+	b=IV1+rToe+mBEU7Tn0+5GKoNV6scH2w3N3keO+qm+QW7SS9ua3D92ukgYP2+zvsXTF9Wf
+	 xUqqaK64KpC5foxA49aaljxuzglgtILeQlaD7BkDWo2OEDSpQHb91mPhtljTb0xA5aQoT
+	 MMWG+Qdx/r7rbznskV76xdokUBWw1dK7dRNGuA+TkNbkzh79lTtYscbi/YEyBy8QoxdgC
+	 fjv7ffLz5GSIFOTKWXRhuBfgZrAKaa/moPf2PUENure8Et48hYcKIuHpA7eFuT1idfeQK
+	 8q8Xqb8NJu0hfsEty1VxRGNlN0s4uy4TyGTDcgVVcSm6vfOnzkH7JIt6t/KJSDVnm3Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=dvJ11ety;
+	arc=none smtp.remote-ip=109.224.244.123
+Received: from mail-244123.protonmail.ch (mail-244123.protonmail.ch [109.224.244.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79086606A31C
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 19:33:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79086606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 751E2606A31D;
+	Mon,  7 Dec 2026 19:38:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 751E2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=EJr72IvF
-Received: by mail-oi1-f182.google.com with SMTP id 5614622812f47-57ed36fe639so1608053b6e.2
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 11:33:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796672028; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jvm+imSvwMGiHyQDTIHNeZRy99v08+NZAV9Fam3Nf/qh8kOm+CD3BBhKLWQ/hvJFK7
-         +2DCLNPIllhlvk0kBXZyUU3i8LsRUge8c37T2Z17jTJBHgX4tazzdaOEsHqQ9PBwy7lE
-         pWR2VdlrOpEWeELpxNtv6y6GO+Yds30h0TsRd/e0XVxiutT9K7Ecj83rmotsvDZAXPzc
-         2QT/F8NnDP6JDDoAtiwRieH0zv3hJGEbD9OA0ZDH5y9EPxK9Vh7T0WvXzJS/seUPOkbj
-         u48vx92bKFXiKgse+IXCQegXmj5cUJsMkZXU/IXh1+ZVmGyzhWLdnv7nCv3rSy2EQEDz
-         c5xQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:in-reply-to:from
-         :mime-version:dkim-signature;
-        bh=UpK+ZWDE2p1c+tHgbw+pf1VzOXaGO0D+HDmIyPzTlTA=;
-        fh=VI09FXe4l0RTalj/Wl172OkIJ7bQz0/tW9T1eMpgPNE=;
-        b=YpvzRca5zzzOxlqedBt4Pb+7x7giGn9Ksf29vUyEe/PvB+UFLQvxmN8spVWum/TzbV
-         31/CL/TEhL8u01j7Mul5idfpXCXCK84sZ1v/I/fcqeF2UXK3qrNml7V/a1O1vkaRLuEm
-         bIzyT5i/fvhjea9gRVtuLF+T5ZDv85OT2DFdI2WCaui4VmY2FkVhiNFW1+QnOzWtECJ/
-         23Jvyjd/VwkxOnrUiPz4/7uyhxTrfDSCaAKl+J15E/JIr2ISSL5nMC9+PHU4TLfhWt0p
-         zmpteMnikRd7qY8ScikRsy7DWUvK4vThwcZft0+GHr+NG/WI86LXDvT5asHpA7c8tjQT
-         dXOg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ikotaslabs.com; s=google; t=1796672028; x=1797276828; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UpK+ZWDE2p1c+tHgbw+pf1VzOXaGO0D+HDmIyPzTlTA=;
-        b=EJr72IvF0/QGYibjy7CT5lW2iUVW33CX9V6jBzZ3H0JOT7CEws8bflnwn0fW953hcz
-         36c+0Gt3Q8X2rQAk8VpLi7wihDKvWGOxMMA5ZVzOUOuZCBoeHq6l9bUmYBZLQJCArCKk
-         TeSUC2n1JawlU7vKiQNvCeMl50LIzQsXjsOfHRvFdpcBdBvCf6pmEPBNIdUjfKb2RR4X
-         bBWgTuWRZfleAVlTMEN7SdHSGYrvHLNAB4X6qwd3tqfgG5h+1kdR68of/tXL00wjnQSC
-         4YNiXTwnOv8ZHq33dGrlFrg1kwWqTKw/dzRSORNPIlr35qwp315KrD+N8b36R7k8MXZJ
-         P44g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796672028; x=1797276828;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UpK+ZWDE2p1c+tHgbw+pf1VzOXaGO0D+HDmIyPzTlTA=;
-        b=luG9QGzPTs6JpsWUAggeK0Me66/9zknuirvnWw+fIGIf9Pe9vTA6ZNjCqBcMSxQAxU
-         JipQiL4gAvDnW02cR/pzh+VWES7DoLZRfJrgz83BdGrEHWymqz14Pokw5HtvFe+jmmlI
-         ipVrGzYIwDKNqtykBnimX27XNTm81k05EHWR51thiF9IIaffmjCdsAqOdUFf3u333O0E
-         sF4dPsJVSVediywQKuT0eFYH3OE8m4jN9lf+Z/9Zk1WRWHJTTmflo0SI0eTyn/gut7Lc
-         PGYlFb+kAvozRYSCNIhLdSljHl/EUtSx58EU2+tWXecVGAhFaqxabvzE+Bk7fMOPkVRL
-         casA==
-X-Forwarded-Encrypted: i=1; AL+hErEp/kEBakrq8MXsYqe5QtqKGAwJ1AodNjk2iyQQmlCKYRdZ8/BVK2fRMQ/yqqYoCcx2/rnXEx4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/iOou2avxQWQVr71sOpmhGII6r++DDL8laLbNBvfb+dYU6Lpqe
-	Cb77RuixVzsBrp5kruulIihp1OD0kuea4+4uGPVTrslC6jHZE+770iylvuZT2IFNseRc8uA86xe
-	acGxR+2jcU9JS2K+7h+cBCw3hvvyUrIYKfYc5qivZIrI=
-X-Gm-Gg: AZFdTZepjtIrDwJgyzHOa152/80jOBSjs/m89H0X24RUsD3e17mo+CJTFSXq7bsxDpe
-	4sDJKFeZu+pJJAAfhAL6xo6NzCReN/x4dNtGzqymLWwpvqun90mj9kiDUWbn7j2Q/11rbLEAdjf
-	wQDzu1JTvV0KA/RKseOVZbo8WJivyFURawPYuObLn3w3e0y3wVzyiAY1yRbS0bduIx5uFttA+Fj
-	czPsZs76k5Ch3jOdsm35N2ZR0kSINvZWmF7deY7j6zTYvi8FUDIEd0LaIDIIs1N0YA2u4RF08wz
-	kzolPk+ulmn9ZtwfGqeZkO7mnmmFztKXNf6XumhRAK13m931o1XbV5Y7JvvB2bm5Y8SxsURm86x
-	w4hu0vxV/a1KtRmNXL1xGFoOTsXfC9X4r2BK6IRdOmqpe8bWWnhUcMTDRlwyvrWIt36BmA0Dtu7
-	8C7ccGdOHUqA1/vEbTAQ46hYy40fhMyZQcpPbTzemVq0lAGuHs/zvo
-X-Received: by 2002:a05:6808:1811:b0:567:c9d6:b2b2 with SMTP id
- 5614622812f47-57f20806496mr9520324b6e.47.1796672028384; Mon, 07 Dec 2026
- 11:33:48 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 7 Dec 2026 13:33:47 -0600
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 7 Dec 2026 13:33:42 -0600
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=dvJ11ety
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796672319; x=1796931519;
+	bh=UxNDAesM5txinpYCSKbJdPZpg2mSuPKRnsfx02su5PI=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=dvJ11etymSBTW69UcvvqO6vEpyxjL/AqBJyU4SrFcC0xdjNIZZftcvztjtGNLpni9
+	 ZxoOq9OdgPLKwoZbWQrxhG4bpadh4RCU1X/GyAmaOPSrDMLjSkQApx8Sg5JS6AAL1R
+	 m1JkjwytTkm10mVV63PmxMrYaUOCPmyHeXXzsjsr9oP7TUuP3TdkzcUsdtxjtjpnNf
+	 1k0Locr6C26+2vqpz1PyM2DuWS9PoKq4YNVUj/TVavztxUGjUVc0hjdu2BNp+6ukEo
+	 iRDvSuz+XFiUlgNr3z6w3mWPGoLTP1ajoL5g+EsqMHKHdavFWgur+kSOeTehqbsdLQ
+	 dm8MZbqbhTZfA==
+Date: Mon, 07 Dec 2026 19:38:32 +0000
+To: Herbert Xu <herbert@gondor.apana.org.au>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
+Subject: [PATCH v4] crypto: drbg - don't use the jitter RNG's output buffer after a failed read
+Message-ID: <20261207193820.990842-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: 495cada9c767f0bdf225ff94dcd4de0a10bf5871
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,66 +61,89 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 7 Dec 2026 13:33:28 -0600
-From: ryosuke@ikotaslabs.com
-In-Reply-To: <axacyZjVlwiXcSE1@chamomile>
-References: <d648a02b8a1928708125e07b.nf-v3-ryosuke@ikotaslabs.com> <axacyZjVlwiXcSE1@chamomile>
-Date: Mon, 7 Dec 2026 13:33:47 -0600
-X-Gm-Features: Aa3M54oemB05c46U3dzBH_0iegSO-ebSKmKpoAZYW4J_iO6E3CBxkaGWa8RHeRA
-Message-ID: <CAN2NGG71p+tjvaRpO30RrduiUTAn1-H14y-ufrWDgAyrjHJrtg@mail.gmail.com>
-Subject: Re: [PATCH v3 nf] netfilter: nf_conntrack_reasm: fix IPv6 transport
- header offset
-To: Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: fw@strlen.de, Phil Sutter <phil@nwl.cc>, netfilter-devel@vger.kernel.org, 
-	coreteam@netfilter.org, stable@vger.kernel.org, n.fellner@logics.de, 
-	yudai@ikotaslabs.com, satoki@ikotaslabs.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Pablo,
+drbg_seed() fills the first entropylen bytes of entropy_buf from
+get_random_bytes(), then asks the jitter RNG for another entropylen
+bytes right after them. When that second read fails and drbg_seed()
+tolerates the failure instead of bailing out, crypto_rng_get_bytes()
+hasn't written anything into that second region, since
+jent_read_entropy() returns early on a health-test failure before
+copying any bytes. The code still fed the full, doubled range into
+drbg_hmac_update(), mixing in whatever was previously on the stack.
 
-On Mon, 7 Dec 2026 12:47:21 +0100, Pablo Neira Ayuso wrote:
-> Would it be possible to stop mingling with the transport offset?
->
-> ie. just adjust if it is set, to remove the frag_hdr.
+get_random_bytes() already fills the first entropylen bytes
+unconditionally and meets the seeding requirement on its own, so
+this doesn't appear to weaken the DRBG output. It's still reading
+uninitialized stack memory as entropy.
 
-Not touching skb->transport_header would definitely be cleaner, so I
-tried two local variants along those lines, but both ran into issues.
+Fixed by only doubling entropylen when the jitter RNG read actually
+succeeded, and logging the single-length reseed on the
+tolerated-failure path instead of staying silent.
 
-> if (skb_transport_header_was_set(skb))
->         skb->transport_header += sizeof(struct frag_hdr);
+Fixes: 97f2650e504033376e8813691cb6eccf73151676 ("crypto: drbg - always see=
+ded with SP800-90B compliant noise source")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+v4:
+ - Fixed the drbg_seed() description. (Sashiko's automated review.)
 
-Always adding sizeof(struct frag_hdr) when skb_transport_header_was_set()
-is true left transport_header at 48 instead of 40 for IPv6 -> Fragment ->
-UDP on OVS, since memmove() only shifts bytes before the Fragment header.
-OVS re-parses the packet so delivery still works, but the offset is off.
+v3:
+ - Corrected the description of when the tolerated path is reachable.
+   jent_health_failure() only reports a failure in FIPS mode, so this
+   is FIPS mode plus a transient -EAGAIN during a reseed, not
+   non-FIPS mode as v2 said. Also dropped the claim that
+   8f7977284331 widened this to non-FIPS failures, since there's
+   none to widen to. (Sashiko's automated review, and confirmed while
+   auditing jitterentropy.c further.)
 
-    if (!skb_transport_header_was_set(skb) ||
-        skb_transport_header(skb) < (u8 *)(ipv6_hdr(skb) + 1))
-            skb_reset_transport_header(skb);
-    else if (skb_transport_header(skb) <= (u8 *)fhdr)
-            skb->transport_header += sizeof(*fhdr);
+v2:
+ - Corrected the Fixes tag: 97f2650e5040 is what removed the original
+   unconditional bailout and made the fall-through possible;
+   8f7977284331 only widened which failures take it.
+ - Added a pr_devel() log on the tolerated-failure path instead of
+   leaving it silent.
+(Both found by Sashiko's automated review.)
 
-Limiting the shift to when transport_header is at or before the Fragment
-header, with a reset fallback, fixed that OVS case, but caused port-match
-misses on egress tc (act_ct) for IPv6 -> Destination Options -> Fragment
--> UDP, where transport_header stayed on Destination Options instead of
-UDP. I also saw port-match misses on a Linux bridge when Destination
-Options or Hop-by-Hop preceded Fragment.
+Verified with a standalone reproducer of drbg_seed()'s actual branch
+structure under Clang MemorySanitizer: the tolerated-failure case
+reports a use-of-uninitialized-value in the unpatched version and
+completes cleanly in the patched one. The bail-out case correctly
+avoids touching the buffer in both versions.
 
-For the same IPv6 -> Destination Options -> Fragment -> UDP packet,
-native IPv6 input needs transport_header to stay on Destination Options
-after reassembly, whereas egress tc (act_ct) expects it on UDP.
+AI Disclosure: An AI assistant was used to assist with the
+analysis and testing. I have verified the issue, the fix, and the
+test results myself and take responsibility for this contribution,
+per Documentation/process/coding-assistants.rst.
 
-Would it make sense to keep the caller distinction from v3 and
-simplify the offset handling, or do you have another approach in mind?
+ crypto/drbg.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-In the v4 changelog, I'll also credit Artemii Mashanov for reporting the
-v2 Destination Options regression, as his name was missing in v3.
+diff --git a/crypto/drbg.c b/crypto/drbg.c
+index d66c7211d6bb..959e87d605f0 100644
+--- a/crypto/drbg.c
++++ b/crypto/drbg.c
+@@ -296,9 +296,14 @@ static int drbg_seed(struct drbg_state *drbg, const u8=
+ *pers, size_t pers_len,
+ =09=09=09=09=09goto out;
+ =09=09=09}
+=20
+-=09=09=09entropylen *=3D 2;
+-=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy\n",
+-=09=09=09=09 entropylen);
++=09=09=09if (!ret) {
++=09=09=09=09entropylen *=3D 2;
++=09=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy\n",
++=09=09=09=09=09 entropylen);
++=09=09=09} else {
++=09=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy, jitter =
+RNG unavailable\n",
++=09=09=09=09=09 entropylen);
++=09=09=09}
+ =09=09}
+ =09}
+=20
+--=20
+2.51.2
 
-Niko, thanks for testing v3. Since v4 will have code changes, I'll drop
-your Tested-by for now, and I'd be glad to add it back if you get a
-chance to test v4.
-
-Thanks,
-Ryosuke
