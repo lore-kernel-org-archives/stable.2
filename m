@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649482;
-	b=RqHzaxev/I7zUpqLFlkqQbTcOicKrUHa9wVcMv0+5SWVDvaeCP1xeH7xvymLKHg+V9vM
-	 FPjmDjhFwvbXeT3EtS7kpU6sd9DkZL73pLc+JAWu2TA6OHEoz7s1Cm6+f5MGIT+DUnq9L
-	 3dITPh1tmfL5z92yvWBtq1645WKXaONHpCIyUfuNEHIIBgGs6ukcdAVlt1o/g5lfiohPX
-	 WI8kd5/J+AjO7xrzBTow6XeY1T9E/3ZOKZfDdkRvwNVAIQ9ik5nfrqIGPn90CIJkB+MWC
-	 Ve1Wq4gxEkLvGJ0asVWr6qbBb/3eMdtyNm3UtzfdIKOQJI/6/Czt7d5tpt7eSDay8Vg==
+	t=1796649484;
+	b=rkPCGWNUuUJRMhXiwsHhfRRHl30OXimZ6Y7CZHsE8cOZcCxEt9k0pvssSalW54rMAwFP
+	 8n8VQPHxAqZAJa02kSPAUbAZ6QY+7Yii7h+oWDNX/npx/Eww3NMJS3afGnS6IGJQqvV5f
+	 Kq5MThHEbxDxvMBJn4cesy+MLb2220KLPYChX79/Pc/wf/RKeJRh3vF224kst1CeWgOxX
+	 xMMxStNpB6J9jUC7jF2S6zRPMf/hDLYE2hUYSntL7z6UunY0WeFvPwTDXCBnn/suh4qlq
+	 IJn+5PFw7FysVo5hBCz59hp6YVryaWNrGv3DnJR0P6uejvlrvl/QB5fMEh8S8ed329w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649484;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=bFY/ywYsAxN1aTrBeDdhJZx/7Hp7sIcADVRQvp1JEhQ=;
-	b=OD5Zrw45FGKXOmTZboVdYjf8D+vdipSMvfw6wV8ev7wVD701q2pJ8Y1EnU58bBIco7br
-	 MmDwJLdEVTz9+Mz01TA8u92xt4yz+zA1zB98keVTfdgsjcNMc9S+5pKzxM/UQZ3kSu49l
-	 yQQK4/8N4g2Tt9Dy/plFp+TbnJqPRSU7u370xIiCSbF4MTKyc/dJcAVdROo9HoXag1zHk
-	 c24NXYDgQ/aCM+fuT+a4ih3Q2VszTsDi0D8WiPQw0Iq/EUwYzPWo6/FzISEfodAOwHjod
-	 ngQCW14nSBqjjamEHiaaSKBIjZYSHOgKj1y2KOl1rZ4RsG41TaFGMdBE2EdgLop/x0A==
+	bh=G2dvRVjtMlUQlkVtLZ9vU1CYiAceutg7g2XZ3ElDR8I=;
+	b=moTMvbtKL3cvKE26TV37coTr41va6isIhgaZmUKu34rjA3f+YGpFy562dA1iXRz/Bc6V
+	 DkoPcZRcOAepEwx7amrP2zArwxp4mvAYcQX8qKk8CinzldtTbIK9rn7q3TF7WjAWutIp9
+	 6nSFg673eCzz15CsPrGXC4LYoocSQjlmtgZGWn4Vw8JI+AT3Yzk9Z7GGWCSIk8Dw7to5W
+	 6pflEREJWjwtU7opwjMxcYmQ9bKH5CdJboJJan/CA7goRt3NqK4Gjfyr11h/1q7LnMvzf
+	 kA67n/n6x9PgQX+hd6gfUWw8xwq86nSKXgsM3qctuqwSnzBAXTP4YOQwqkBQmh+kk8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="j5VgwZN/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="AYaLgk/g";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D859606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3133B606A321
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:18:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j5VgwZN/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DCBD1F00936;
-	Mon,  7 Dec 2026 13:18:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AYaLgk/g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B1D31F00936;
+	Mon,  7 Dec 2026 13:18:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649481;
-	bh=bFY/ywYsAxN1aTrBeDdhJZx/7Hp7sIcADVRQvp1JEhQ=;
+	s=korg; t=1796649484;
+	bh=G2dvRVjtMlUQlkVtLZ9vU1CYiAceutg7g2XZ3ElDR8I=;
 	h=Subject:To:Cc:From:Date;
-	b=j5VgwZN/gYbVIWjR18EQ/eMqRRdjm2mCft6VZD/znWSOYZkzeSQItWWy98uFiUydQ
-	 TDBPseSf+AHWGlhgdSHLj1mx1lumFnfRFThVxhRfh9nNiGMxOU6iIRKXhzTJ31gEiy
-	 65NdwpFrxkSuNGwjZaxkuJ3nrNAOeAdhCbTz6gdw=
-Subject: FAILED: patch "[PATCH] namespace: allow bind mounts of ephemeral procfs files again" failed to apply to 6.6-stable tree
+	b=AYaLgk/gxecD8hSNnb/UQPFWtzYb54KAKaiaeZtPrAVLQz7oa63SReNAJMJERoPd0
+	 XtlG9nVyf/1h12hZjktBSrG5QFWjdXP849e/UzXp0YVUInzdRo+OHxGJdweVjRL0QS
+	 Hvb4RqAb+MZOfKuhVrA5ZZ87RL71ig/rWPULFyME=
+Subject: FAILED: patch "[PATCH] namespace: allow bind mounts of ephemeral procfs files again" failed to apply to 6.1-stable tree
 To: brauner@kernel.org,alex@amutable.com,cyphar@cyphar.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:17:51 +0900
-Message-ID: <2026120751-thesaurus-mashed-0e98@gregkh>
+Date: Mon, 07 Dec 2026 22:17:52 +0900
+Message-ID: <2026120752-ferment-blunderer-6d00@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x aad0a8ec0312234fb5d52598399c5cb7a2ad1a3b
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120751-thesaurus-mashed-0e98@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120752-ferment-blunderer-6d00@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
