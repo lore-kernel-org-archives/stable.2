@@ -1,97 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.224.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796617451;
-	b=zxNOl3tgUooJ52hMFojNme9Fy27HCalxr5cqV+Rary/OIP7lU0pdAB4SUVxIXytBDsfO
-	 g6jgYQVruqtJ1l2du0CAMs9p3lKwG52Z/2p5os9DB7RO+We6Pxffz2tvqUqFSPE/YLQXf
-	 L8dultSdWlzfyL5Df7MDUYxGH+4lSNBOOSS3cM4p4ojpZH/ba1h87djwbWxAaz6v/K6ue
-	 abwPj7uNISkYzqUYBWcfdmo7x2eOjVt4uahu2UoIJuobwPngakn0ps3NGxZpnB3a+zjjY
-	 GZpCSu5vi1moXc0gHQs4fUuibv0Q4+KZxc4rf0PvJanRunBKScRdyaU3lqkycTobdzw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617451;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796617976;
+	b=3ShBocjSyEh+sqipLHHelTBdJ1gnyowwHDL+5CXmqVVdmmCEr7UvIjbYCFxlKAh+vQA0
+	 EOgqu8EVZO/hyn0RbWInKyLijuAG6Zntym880Vrx9GFhwfRrxj4z7RUvimKJ2ULhK1MFr
+	 17C0ALEgmI+kfcCLi0H8CWHeMiTL54PJuV5mY4nRGravjDLDn6MOFDXxLS/aNSkIN92Rl
+	 hjHpeQOMKCBAsU+Umcic1dD1ZozdoJL+jN2+Hq1IMX1zoUDzmOtdD6e6gdXa2pdE9f9P6
+	 guyBMG2I41C51wlPRO4O9gUzX492fL78l26OFkXlmUwv1OsIm8OsmbzrF7AY5000u8g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617976;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GS9hCuZYj42ktKqkQvKUwIBXW003yZEpQ4YeHjDFvJ8=;
-	b=e0wwJ3ci+EFV/PDY4lMEOuQTNtJ5bqFL1Rha6a9re4ay8orhZt0Y22kSO+wFXt/scAbp
-	 WKWJf/pORUutmxp0WlCSQC+8VcvAMWaWFNyRbPTXNayPM8yTaG6CQ6aZ/1XTFqKVru4Fg
-	 EHVT8WO98UDWNdZhszAZLWHHnzC/Cyc6o5PmsqkcwxYH6DNL53wHnnuN9sX8UuiLvvSca
-	 pchM9kKpchyuTvw2TvS1r4pIUkJHmRkOu1ebllKVqyj2LIzw8+N7Bndr/sytoUS70LDLH
-	 oUHYlgwIka399ERy7hAvGksovUsUqbbdD7oIbVRHdEAufApBfhQGQvybBe/Ll5bXCsw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=kiN9aYH5;
-	arc=fail smtp.remote-ip=74.125.224.46
-Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=i/8ZHIm9FoETjkCww44pkFnEfaqG9uUF5x0ZzECRHGA=;
+	b=KMIXwZ3M/oq7KbK9ULb3VQxIjjVn/7VRZFNzq1SbKO6/TsTEva4yuS7P84ZK0RQxIw5/
+	 cX1q8YWGCDeqd/RhpH9l4bhTqdOizZjCyO3nidSxBbqkRcgU0yTjfxCFcPl3awgZCrr+p
+	 WG6lFqefjzZDRxqVis4mYdWaEiJY1rtteU26+YgQCg/WAGdsSPiMMPsiOvp/EudwxLwyr
+	 JMwFBajRH7put7y/SvKHHovoAKIZpIRu0rqQPjIAfIwCE4dRPElJ657M5OAIfbENecA00
+	 T/nfXWv5lniyUhRkaKErsEsDjaRoHjv+ynfhQ6XpcMNo/pjnqybM80hH52CB/ILOaEg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=cutsKcTV;
+	arc=none smtp.remote-ip=209.85.216.99
+Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D9D7606A31F
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 04:24:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D9D7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A33B7606A31F
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 04:32:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A33B7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=kiN9aYH5
-Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-6767d92cde6so2612323d50.0
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 20:24:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796617450; cv=none;
-        d=google.com; s=arc-20260327;
-        b=U2vHdP8XRxm117keCjpJp6NfhbpqCl3akLJ9CXAvOZVcZkOtS4uKeo2eCtSDD4F0VD
-         MhDjBmBLxsdetVOidwTkV0/BUeZQuziz4bll9ZGKCfZKvDgaGk53vqxrCbj0s+Objqhv
-         0nbajWq1EQ6I1vhqO/I4JUuReTi2NHWbyWS80fzLheApz5PYsmMAGjo+dXrrkTFHRRYJ
-         IVxQJZDTwygB/kF72v8656nFe5yVrgwxPMovHQ931A+20sd6Zr7lp5zbg3239OFMDd1W
-         o63uoA3W6oq+pT3Qolglru95n2BlGPq5y+bJYmcFZhKBwZ2CRjOqnml9Y+xTPHJEInf8
-         f1vw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=GS9hCuZYj42ktKqkQvKUwIBXW003yZEpQ4YeHjDFvJ8=;
-        fh=dev8YZI4sVBrXH5u1lgobEuFpzqO4W4dAPzNyQlnILk=;
-        b=T6nm/sFB9B1q5XOYwaot5DezhbjQ1Ux8m861kYBra9wpM6vMn7Spy8uKAzRWYrT+vi
-         zFRndkSDVINdr90p8Dwt1pI2FJcPcFKTIb4dh52pS8VCluTZ/KGxcsTX0hJJ1r0XMFgu
-         13+1QBOIo7/0x1fEvoLAPEGyUfBwIVwncPS7oHjaDgSMqNPW0Ig2R4MtS2/84BOCpNCZ
-         cuPIsuxtW2zr3+vhfpYE5lvphY+Tx0RgDihhfKlI1jqcoJ37rONOLadQ34IBXiDj+Raf
-         kYsOXviX2ziINTbIBkYMUtosBJXpAsQSgVmzcibRkRWn/TySjSgqiKDxrDl1LtcpGjNX
-         genw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=cutsKcTV
+Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3b5e1644e2fso1095354a91.2
+        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 20:32:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796617450; x=1797222250; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GS9hCuZYj42ktKqkQvKUwIBXW003yZEpQ4YeHjDFvJ8=;
-        b=kiN9aYH5TcFgwARR1cVplILPJq6PFwGF3mQDAnlAgwHt7F7B5K0QhFVyVJTIdRpwAt
-         NMdty2ZwZivOcQYAbprjRk5J1ELsZb0OZmCU5eRo2PdUW5RMq5nsZ4BAVAjfu4OiVavQ
-         GWLrf77hIb0KaZNtbWb4opaJcjbiGOPpjrC1U=
+        d=andrii.net; s=gmail-2025; t=1796617975; x=1797222775; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i/8ZHIm9FoETjkCww44pkFnEfaqG9uUF5x0ZzECRHGA=;
+        b=cutsKcTV6PeaicDyOWejpLGTdjMp8tr2P6VE7Svhdxji95vHmrp06RtCdPIJ0B/ZSd
+         e0dOY/W7LxdGZKsR27KqmMwePVV/DTeLFsSrRFR/kVh5/nj+rb7hRFPxhAOOuPFNxqUD
+         8TJM5PfkE/d1ua2Q5DJyQXNprI82XGY15St8ZPNnHWFHww69Up8NUE08OMl64lRQ8tJ4
+         wp/HStP/Q+NsdDQRJyWpZde+wprAcqZC8qWT392/IAYWsHles7f2u4okduxZK/VjUNVS
+         ZZOnqRjzSPxencrktNichGKpG5hqHqXi5LVZcSP7ZauLcev+vwl6HKd5sbZvgp4RsMvR
+         lggQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796617450; x=1797222250;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GS9hCuZYj42ktKqkQvKUwIBXW003yZEpQ4YeHjDFvJ8=;
-        b=RHqM3XmFvllO7mrOh9blBEFIrKrZRZoNXBes7k3KrKbsStZmrfzLe+Y4/15n+4Gg1h
-         fCYYW1UMOCEmUOm+GfNEDQ/dreqXoexi4WfwWSEAI8YX+YE9BBb2odGEftLbiCwZzaov
-         SHHtGP/W+8HHGAes8ORQZJIqc5NEID7//fXqLBnyzdxkOePKUZlutD06750Gi4FStjDI
-         +sq/oR0m6wIGJtHFxTcsvz7Z3yhWwAc09UOz9EnRz9447YYTSuY263usCY7/8xZXWh+Z
-         hwZs+TGNkozsLX4DtVngzSOlH1pvAUBp/Ah7eWyOBvgFimKaGTMg2+ptxObDWpxHmaz1
-         LNdg==
-X-Forwarded-Encrypted: i=1; AL+hErHtxj3ufeHvvUU6ogfLSYBVihuqMYSDrPiVfySsYITllmHFjO7x5WLC77QlWcxQRJep5wULHIM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEL/sFLOY1SegiGS+vMBDksV0e5PLQBbBBDiPnXOfUiiLagmhqw
-	MKHBb1tPDZp6DxpZ9/CVYJmU1PA2xyUPRi6nkvUlCKeFRq104k1VDxRt/TAeqvIAZwozO6lcEth
-	8PL9FWSZAB6tKg0Ix5Td4C3SXVWocA3CbxYI2ur/z
-X-Gm-Gg: AZFdTZfIK+4EUQsYDqYo1F2e9ixWt0ADLBCSy66lr9s3jZdfo33l9jTTDHR+lYs/nl8
-	AlN2m004kxw865VlWMPXrMZpGepgNiz2cslj8NRWO4jBCjixlG+7MjmxwMFoGGm5qzplwSfSzBA
-	+cm7fzvBGaS1HIk/NFx7NihosIkC+13uVe6xKkb16jw1rXLlYE7TREbX2RWdfAfTVpMBdWAw0AF
-	Resyb04tGbmu4RKcNiPvVzGjwBG9IBE8reG6exX+b0UzJVUzMY2PHl5Sugfw0s0BZH6tmJmEqr9
-	JxG2lrE5JEP+xd4kuRNLw2Jocv+LeixgiBuTqFY1jsgHRCNd7ZjqtS4/oW8xxHPPiyFOPwMMVwv
-	mH+LBmSojXrYMrlGcxLWtNgP1DtfgHoDTTVvK
-X-Received: by 2002:a05:690e:4006:b0:67d:ab26:f8d9 with SMTP id
- 956f58d0204a3-67f72411eacmr4688611d50.56.1796617450218; Sun, 06 Dec 2026
- 20:24:10 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796617975; x=1797222775;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=i/8ZHIm9FoETjkCww44pkFnEfaqG9uUF5x0ZzECRHGA=;
+        b=1LRZM8Z6dpYllB8SDNYRfQSr02ZyksowUUR1c3+ZFDeboRzoZyp5ybp2IZBCHCMncV
+         SyR5UdbEs1uI4U3Gnx/D/zr5h1zPD/8FP5lruruRhNRuS6VwhDqeqHBgZzBDLPGfgUGC
+         Df1mZPrXglkvHjVgUJotu3iP28HU2R00sg299mPfLxWQfrRkOqtIG9d9+ixVkxZmtDew
+         XB16HwlNcGTT9UYa0OAukDYnLyUGdbiPKxqFs0CtTLBlImo3picCwOb5qNi7b2PDFGmB
+         kqUASHkz01qMaYyVR5/J0jVkp89nfdADWCN1NnRRR6ASvVt0kMJb415a0IdsGp3vFvzg
+         8/BA==
+X-Forwarded-Encrypted: i=1; AL+hErGljqDBldnr7DfKgK6EgskczK+Klvsx+wI22D1rOo1WZtWLyNo1ZXAAs3uQucL/mCZXQRrRJ/k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdjCjMXoSrjNWaY/btn0epdx8eTFbh9CIoEpgbf/Nxwe6NKTSb
+	TWqLwQwy3b+7P5GRnE6Y6LjXiaiUCNDFWtnDLPHH8ihmAf3fN0Zx4iKKP2xsvgIflMA1vuY14Zq
+	i7uJaDr87oGdXQRjuI4Z2+oyZva1jiXnG+IqU5XP4zpZJzW7C1B4p
+X-Gm-Gg: AZFdTZed17MeTZgaZ13Rli8Nj5Dd1SHMfq3p7KR03CEz5os7UjHnct4IH7JARf0EFBc
+	b6cO6E9LJycmEks5r/TwivFQBSS/BitaRZbuNPBZwvlDrWY2X8iH1RiUPByEUIp4Ro7N7CmNI8j
+	PYBiJawL712Ekyba3gKVu6n4ReaTQHRvB5dTkHEvU57O9nOD1wMePqqitz932uX0p9YrzSrVAq5
+	lyjcMAoVPJ/jTymiQNDZzk3nXTvnDhilGMfq4cjBf1syZwwnHMUazkJJz+IidljkFKJXNbVq3Z/
+	3OwAMBS9+nVzMrP242FBhjMz0m5QdU1SCq/YnmXnFbBzi8Hrn6IqB0kTPy752bBuEl494VKYN0n
+	vzGhHRl5FK9V9nN+7MqqSMAyGw6w=
+X-Received: by 2002:a17:90b:2804:b0:3b4:1877:8d35 with SMTP id 98e67ed59e1d1-3b5e063d909mr8929952a91.52.1796617974849;
+        Sun, 06 Dec 2026 20:32:54 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b616ce05fdsm2484643a91.5.2026.12.06.20.32.54
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 06 Dec 2026 20:32:54 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: netdev-bot+sashiko@kernel.org
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Christian Hopps <chopps@labn.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH ipsec 1/3] xfrm: iptfs: don't let the inner MTU wrap around
+Date: Sun,  6 Dec 2026 21:32:54 -0700
+Message-ID: <6ba19831-fe37-40f2-adf5-15b071c58025@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <179601434170.3146.9884657168587090352@kernel.org>
+References: <10ceac4a-a93a-4ed9-9ea5-356c931664fe@mid.andrii.net> <179601434170.3146.9884657168587090352@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,53 +107,35 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-gl9763e-lpm-ordering-v2-1-85e6bfac7f62@chromium.org>
- <TYZPR01MB42608E41EAF3CEFF8C611B7FD74B2@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
- <CAMdUbCNRWm6RTmAF3Hj319ri1Sg_pnoHku_BTzEZwiz9SBr6qA@mail.gmail.com> <TYZPR01MB426037CC656711F45A2818EED7572@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
-In-Reply-To: <TYZPR01MB426037CC656711F45A2818EED7572@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
-From: Athira Palliprath <palliprath@chromium.org>
-Date: Mon, 7 Dec 2026 09:53:57 +0530
-X-Gm-Features: Aa3M54prCGcuXtMGXA71XnIpFmMtyJljYEnmINFIIhNtRZGSsFktP2xcJTUDegM
-Message-ID: <CAMdUbCPA4uk-ZyRGaKJZwLvpBtpJEdjkYZD0qwUF7EPTci8D=Q@mail.gmail.com>
-Subject: Re: [PATCH v2] mmc: sdhci-pci-gli: GL9763E: Fix LPM ordering and
- restore hw settings on resume
-To: =?UTF-8?B?QmVuQ2h1YW5nW+iOiuaZuumHj10=?= <Ben.Chuang@genesyslogic.com.tw>
-Cc: Adrian Hunter <adrian.hunter@intel.com>, 
-	=?UTF-8?B?U2VhbkhZQ2hlblvpmbPlrqPku7Bd?= <SeanHY.Chen@genesyslogic.com.tw>, 
-	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>, Sven van Ashbrook <svenva@chromium.org>, 
-	Tomasz Figa <tfiga@chromium.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"stable@vger.kernel.org" <stable@vger.kernel.org>, Seth Coulter <seth.coulter5@gmail.com>, 
-	Ulf Hansson <ulfh@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 
-Hi Ben,
+Sashiko (netdev AI review) wrote:
+> Only iptfs_get_inner_mtu() raises the new 0 return value to 1.
+> iptfs_get_cur_pmtu() is the other caller, and it passes the raw value
+> through:
+[...]
+> Would this put an MTU of 0 in the ICMP FRAG_NEEDED and PKT_TOOBIG
+> messages and in the socket error queue? For the same SA,
+> xfrm_state_mtu() reports 1.
+[...]
+> The packets are dropped either way, so only the reported value differs.
+> Should iptfs_get_cur_pmtu() or iptfs_is_too_big() use the same "?: 1"
+> floor so both paths report the same MTU?
 
-Thanks a lot for the review and for pointing out PCIE_GLI_9763E_MB (0x888)!
+Yes. With dont-frag and an outer MTU that leaves no room for data,
+iptfs_output_collect() hands the 0 to iptfs_is_too_big(), which reports
+it, while the get_inner_mtu callback gives 1 for the same SA. In v2
+iptfs_is_too_big() reports the same floor. iptfs_get_cur_pmtu() has to
+keep returning 0: without dont-frag, iptfs_output_queued() drops only
+on the 0.
 
-On Mon, Dec 7, 2026 at 8:54 AM BenChuang[=E8=8E=8A=E6=99=BA=E9=87=8F]
-<Ben.Chuang@genesyslogic.com.tw> wrote:
-> One more thing: I think mailbox register 0x888
-> (PCIE_GLI_9763E_MB) may also need to be restored when resuming from
-> D3cold.
+> This isn't a bug, but the kernel-doc above iptfs_get_inner_mtu() still
+> says:
 >
-> Other than that, I have nothing else to add.
+>  * Return: Correct MTU taking in to account the encap overhead.
+>
+> The function now also returns 1 when the outer MTU can't carry any data.
 
-Since the driver currently only reads PCIE_GLI_9763E_MB during
-gli_probe_slot_gl9763e() (to check CMDQ_OFF / ERP_ON) and does not cache
-any per-slot saved register state yet, would it be okay to handle saving
-and restoring 0x888 in a separate follow-up patch on top of this one?
+Right, v2 will say so.
 
-To make sure I implement the follow-up safely, could you confirm:
-1. Should the driver cache the value of 0x888 read during probe and write
-   it back inside the GLI_9763E_VHS_REV_W window on resume?
-2. Is writing the saved 0x888 value back on a D3hot resume (where power
-   was not lost) safe, or does 0x888 contain any write-1-to-clear /
-   action-trigger bits?
-
-Also, if you're happy with v2 as-is, would you be okay with adding your
-Reviewed-by or Acked-by tag?
-
-Best regards,
-Athira
+Andrii Tereshchenko
