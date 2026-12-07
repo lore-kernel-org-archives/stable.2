@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649578;
-	b=ccy2cDLnq3bdoKuGBPrS/zamBcvweNG6OXmwpUBF70fs67WKB1oEcxEeEji236/tS7u6
-	 Q99/IeQZ3ZvnCFAaMpH1asMRyIY2oekfaZrk0Gch+mewMkjOOZHzEGFoEv3ncrmDjHjNO
-	 xRAkw0nNrxZch5R3sE0M8aJq1Ia358DEu0gPntq/jFZrs338Mlaa+szjq1+vGWgH4nEs1
-	 ctnXF74+fJxfiM3roJjoHY1g3b8L+CQ+sDG5UjJ/eTmwSQz2JNvW3TbZnJtgB/wvS8PHj
-	 bfSJhUNssOwy2Y5IlbBUqI6bEQM8rDJFOmSgZSI9Le0YyUaAcOuWmPEuInpmXfjeCyQ==
+	t=1796649580;
+	b=A5SpSPqMHY/C4sUJ9W8O0FZCoV9n1YSZ7ckSdA+N8ZHJLhaaeSf/85jioQUwC14DFOk1
+	 pEPdm8F+AkDBo5tjjiboXNOQpU8doH0WBlx3GKl+bYPU2Rh0YRKIIGFhBzZgepIarlJ4N
+	 RsOE+8oG2ayTmFuuGBlLgcj8OD8IgI/tqgN5oAvxH1wlxl/W11EGauTnvKJ+lttn/q9mI
+	 /vVd57lGsz4ZD52iCpl0bpac4vU6fviyRmsIK1UYZdxGWewhIJJ3YZnOK1lEeK0TEJ9BW
+	 1Jd6ZlWLUvT8U+2AIsSsSkYjKf3eaNHTpZfNE/hVedCBEDrTvqxz2ZQiVfFg77mwhAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649580;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=lRKsAQU4YDIT2Qv/+CDZfh89N7/x+I2GsX5xcTo6O5s=;
-	b=anWjXALVcrpZ/ckrGqVLnmB2JSBblEMLLigjmvqYGWOkkmolXDc7Mii4HyhoDdONHyPF
-	 GobqpXTQa8gziuyzplrBDNLQj9TdpxtZyK1S2U6U6Vbv97cwNrIw9fa4kK8x4Yla2JmPz
-	 Ln0wHBEolC9TT07bNHJET2Ifo/N9RAeozKHD0c2iGpNKEWlveoskL0CoFlVr65AWKe9rC
-	 eZdb2jWFpAYZR+qgL1jbWJpJrum0zUZjEzoWFoP4a8rDDcVETn1n8EZQyGcZVBOBdtlg7
-	 hcyGQ2BG16cpRNPXcgeKFq6TZLbUu3zvazYDBGgwhSYPZkluELEV5ujxujzqwf30dpQ==
+	bh=NLZ3fDFYeYHq6u3bYQvHAy8BKm8+y08JJLLQTtDGNus=;
+	b=uZYP6vyh78056t7gZPVMGlMviCL5HqQzZeUcHo+OHv1gp3gDPGUhmAGDxIUs8yMr11Uu
+	 snMglzZD0JSp+ZdKPlv0RRLCfo7jBB/svz9WqeoQi+x1/bIYLLlDXsNKi6E80evuvGxo2
+	 9El9UW4uott3a3T8e0ENHa0WaK7t3NpWLAQzomxu88BiuO1LogdR+E9OQl1L9s/vuuA+G
+	 XBR2OmmMVH5d4pJlQzbwGWBGG8ILzH4IQAUvtAE9yDpPa/VFT+umo9fnxfY+XKlNFqI9/
+	 bQwXa5k4NR0V2XGJE7dHon2SnNSuuFsBuGvHf/s4W/6yIfKKzzCaX0jsu2Ijt049UQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZzjyeP7q;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QVJz6uNK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 634CF606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:19:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB7B606A31F
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:19:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZzjyeP7q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6701F00936;
-	Mon,  7 Dec 2026 13:19:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QVJz6uNK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5F7D1F00936;
+	Mon,  7 Dec 2026 13:19:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649578;
-	bh=lRKsAQU4YDIT2Qv/+CDZfh89N7/x+I2GsX5xcTo6O5s=;
+	s=korg; t=1796649580;
+	bh=NLZ3fDFYeYHq6u3bYQvHAy8BKm8+y08JJLLQTtDGNus=;
 	h=Subject:To:Cc:From:Date;
-	b=ZzjyeP7q6WIg84cKpMUhljUCQe3Gzmp7Am/chEPPfbe/NO2aeT/ZTvthua5yFefrA
-	 k5sa+ZCT+cwyh35CIRvWg07N6nz1yyMiZRb/2vA8bawtBXVYqOI3Cz5ws36oE+8XJt
-	 xOo81ebXRI9XXAGWpTTkmbyYwHc3y4tXknTWj1M8=
-Subject: FAILED: patch "[PATCH] mm/madvise: fix MADV_FREE handling for PMD-mapped THPs" failed to apply to 6.6-stable tree
+	b=QVJz6uNKuSHP07bnHuiQQL63Z6sBz+nj7FUBKarp/EJx0QOMn+QO0loIbnwALgC4P
+	 HhGBF+yNFhHexH2cdZhbVlXT1X7I7vaPonz/WkXZA35y5xcuJpJw6ntmZ9EezV9Aev
+	 Xt+1BcCXTuW58xTrfLO/mdQZZ3HFfymdr9IYZu+g=
+Subject: FAILED: patch "[PATCH] mm/madvise: fix MADV_FREE handling for PMD-mapped THPs" failed to apply to 6.1-stable tree
 To: david@kernel.org,baolin.wang@linux.alibaba.com,mason@kernel.org,mhocko@suse.com,sashiko-bot@kernel.org,usama.arif@linux.dev
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:19:26 +0900
-Message-ID: <2026120726-backshift-abrasion-f5d8@gregkh>
+Date: Mon, 07 Dec 2026 22:19:27 +0900
+Message-ID: <2026120727-daunting-unsteady-414d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 18d1998802d770b29ec112175e0608f6c4bb0bdb
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120726-backshift-abrasion-f5d8@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120727-daunting-unsteady-414d@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
