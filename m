@@ -1,80 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653758;
-	b=kY5PVP4QeGIQ19xAxbYxdYq4vz0UdlijPbW3lg9LOMpZsWFZUushicmiQLMcl1He9swL
-	 m/l2Zph2iMyzYtVDj9yigz1j5Fk5g6MqyuT0ID4HTWChiY17AeYLu80WQyNlsaLK1ZMyC
-	 0EB5MBY1XkBcWGWb6ZBfySxJ0e67yg4LX7O91IPMmuLFKW3Qx2Ji++Rsy+x8DVRKjTJAH
-	 5+Mrn8T2jLe3QQ5OdxXo6x0yvadnos7qDLF93BgyX/JedAjCsvjjjanm/cXgSNMlC1gIq
-	 OlFlQ+A2L3Lm+i9QCWtxXvOFhuQP/l+80Kh/V+3UHOyi3ujenuN0SUd9z14k3rMfoNA==
+	t=1796653797;
+	b=osxYOUlvvROWw0BeHTKjxoagctYnvLvupQS6WZXsq5W5mmd5fwP45VJ5C7a4bSPoMcVA
+	 cfpb2nF0xOXwY/LxJVKJXZ5e8/B9Lxr9t68kv6xo6fPTcxGaLbCRdplaAvjn8AcEYyWSO
+	 LFxKZ4Nbarx235kbZR95DQ2t0C8oGe1kRQhxYrLN9tm/U3sS7ixx5f8DXFcat888DdtYe
+	 Fn2tg3Vl+foRmbsz0gY1nMCgzNYxZPkBoqo1dxYh9mhYhMD39VyTmYxRGGrlgCgE+FBa5
+	 uljpQ2kZ+b2vOkphZvJemfThCqH9euGro0Exc4c1se3vxfMl0lE7FKMnXRCnxusprBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653758;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=U8ELMVbfMJ/3dUc3FJ1YhcSB7ZEAElyqOuZFCpAeGaU=;
-	b=NOytasTdOCAMXiFGg0q81iroVmifkqJnBM5FKLac7HHv6IELGFAr0WXivoJAYauGpXSQ
-	 oaRPqxqvyy1ILCMxWiB4p9dwZVhBFSZtzCQkllbT+AvnnGb3jTsJimYqR5GUqDQDN5Fr2
-	 fIE4hWztB5LOyWm3236xmtn26NKahYz5q3ERwe/uv+LrEluufYbY88adV6NqObNb9HFF5
-	 LwwDIdKhw8Myq0sGwCiusalpPUNZUvDCNkNjrmaIYPMSoqhxXJ8zNtd59654GZtM5oOkL
-	 5lyfeFewKf824JfjqxG1SNkhpAp/GwPmBzCOZ8srQQKnNf6Zl2uY57A2ap1h+e1HR4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653797;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=LPFBTEJ945nD06AVt/DOJYzvEMi8Nz3oOR71jp61uPQ=;
+	b=uPfYAgoyecP434ikmBd5CTa8aLVI8kUHv/tIPnpe62xuOa+yUc2EH6NTiyprU7A3Y3L8
+	 Jy+kKCRzx2W5QZMW8GOqOA7StP49CHm2w2GVvx1CNakv5K1YYuQSouuQWbM9ENI2xdyRH
+	 sdZXBuLIQU9HMIGI1qNUlRJeYmrytu6nFi7/spDIKqEVA1nivJxL6mtSV3cPwEO1TI2O1
+	 jQenEmQlKiX2WNSrwUVEsV1O66sHGlqB93sLT68+jJ9ueEXGsAGYVb0AaoOdhrnpBb2qJ
+	 wAGWBS4BmCB1V0uwEXw9oJ4SS14L3Tx0b4VvHerMhyJb75ohXH3/W7Ziu5Tz4wJvHcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CHXic2rw;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3B83E606A321;
-	Mon,  7 Dec 2026 14:29:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B83E606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bv7pe/xc";
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 547CC606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 14:29:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 547CC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CHXic2rw
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C64AD1477;
-	Mon,  7 Dec 2026 06:29:13 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 501373F7B4;
-	Mon,  7 Dec 2026 06:29:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796653756; bh=j58ZOVtNLFZf4912U8OFBtYqCZuR24n7QY1e7ZeoSV4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=CHXic2rwC1lX7D5yg8pkm+pM3bbuJLuZpUY259Av1/smsbLP6OP7IBO3jWuzvuwRb
-	 G/umHy+OIEkzUHncBGJtPAF7FQJ49aAwUC4BmwQRPc5Uil5RMhpXhzYTrl6u+RxGog
-	 C3tY4pjCYh8K76ndZZfQrc2+FD8UjOnxh9cK6EFk=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>
-Cc: nd@arm.com,
-	Jia He <justin.he@arm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Dan Carpenter <dan@pereq.eu>,
-	Yao Yuan <yaoyuan@linux.alibaba.com>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 1/3] KVM: arm64: Initialise vCPU state before vcpu_load() in KVM_SET_VCPU_EVENTS
-Date: Mon,  7 Dec 2026 14:28:49 +0000
-Message-Id: <20261207142851.3709151-2-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261207142851.3709151-1-justin.he@arm.com>
-References: <20261207142851.3709151-1-justin.he@arm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bv7pe/xc
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so23478375e9.2
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 06:29:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796653796; x=1797258596; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LPFBTEJ945nD06AVt/DOJYzvEMi8Nz3oOR71jp61uPQ=;
+        b=bv7pe/xcjXGjPhdWcDo0yR2Ow0ADScwiiw6KRbPI7J11J9LUt+TY/AKPXX3tI2usMg
+         hU87uHbCdkLFa8Myt2BfTgoqjl/aHO+lEPcmlIsbJ4Ie8jwN+R8dajpx5blMnI8LPMwv
+         6T9bBPkIk4rZsRYjtyIXjYg7fKqSiyp2o9A73Ay3J3gKUhUQPSlqGKWEXiYMxjpwNN3C
+         2PFOFVhd4fKf2p8LQ9khSF9eiuzOAq6rVzyw1A/kW8iJOp20Es+fCQEI97AVFsjDyYCO
+         xt5BBTpiBcyBgrVpFLeGU2nPSENSMQabVR4z2FefDFbUtcEpIFE/2m/uaEtSJzlPWLKZ
+         dHgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796653796; x=1797258596;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LPFBTEJ945nD06AVt/DOJYzvEMi8Nz3oOR71jp61uPQ=;
+        b=SnNz4BnU2r5ysoLnx+ckv00e3+oz/9MmlyOBD7OzWxPgoj39GHbztNY03woQDoAveI
+         nh5ua2lQMuvzOosaabfiWYH9tw6HiP5KVISnhzeUjW0dru/ZlaVFfrNcTzMK6X15rbga
+         9Iv0lWxQCaVzEdFCnlWH/+1hRXEV5f/QNJUn+8j05FsQSswvsFYDiybBbWRr+dyj1Ax7
+         gycAtkFfBZ3a7LZIX8HvODRVfz0TQ03iSGEV+ciE5bsv6EKjazhuXMY5svwPpHLixlvV
+         E+aFfkM23MoH/5aQrg79Hntlh7k0+uPi/YyswRbUcl8Tw2y2XKnltUkk2zNy7tDySMx0
+         3UXg==
+X-Forwarded-Encrypted: i=1; AL+hErG5vvZoZ8w9Oz8rS9pDiEM4QY5U8trb/UZvv+B83PFuLDzhbBHYH+V3rlVM3ErL14ZmKT2CNwg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8gtJKD+3Kg08/SQSm9hHXnhG8Y8v4OFZiQ1Rh62/LHRPuDwuJ+
+	b5i2relCRb5MtBf0ugctntjRQQGGubTlteR+hCPpxULvw9eKkzjbdgfk
+X-Gm-Gg: AZFdTZdFBJLjULFFDXBh3aXVLZuL/hbv+hhGn0mTI1ZITEVpQyoFu5dhKH315FRoeJe
+	Eqa5HK0ZZk1imb+FUahnWjchitjrMhlIXb5eaRDAzxhW9hXC3OiI6TQEvgX+XpKlSTR3HmLicOw
+	33tNlNCVsz4oxunpR9bYagkml0nB4J/sSKHkBWIkfF5tJH9fGhoKN/40ZopMVgMauPgLqCQJHni
+	z8kR5kMoBp/yTMxkHsVlP4tuw9d3DXRwXEPmWdH/lzw7oOWDkQIREqAVxg/hcys278PpbrcAOyv
+	bBsT08TLCPmB0YNBiURo2hsFrFrSyjTiKCCcLsEu7E5x7cVAHqwVyPtORkhrLQpo7K/AhFS1GXA
+	VqCLRhowTQr7wmNVRWbtze58av/wF5mHtyVlJJPyP342RTneXk79mvPCRecMJcfG4MRxWLoWn9Y
+	+eLV4ogGWvbAVOynjairDlhkrpTe5ZFTFu7LYv8dteTd/6s9G1Jr1lBHG3aCTnMCz40y+B/1BRY
+	sHb0RjdI/+b7fuzkrlxk1E9mHIECxdMWQSNI+YBk+/07iGP4j+poDqsdT7uQ52FHTzssfCgdSSZ
+	6ds0iSw6ctfBS7mJRRr8WDolqU6MAvAkDTQ=
+X-Received: by 2002:a05:600c:8b10:b0:4a3:5a98:c279 with SMTP id 5b1f17b1804b1-4bbeb8bd9famr223219785e9.8.1796653795673;
+        Mon, 07 Dec 2026 06:29:55 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00daf7fsm428537995e9.13.2026.12.07.06.29.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:29:55 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+Cc: Dmitry Antipov <dmantipov@yandex.ru>,
+	Kalle Valo <kvalo@kernel.org>,
+	Navid Emamdoost <navid.emamdoost@gmail.com>,
+	Qiujun Huang <hqjagain@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	lvc-project@linuxtesting.org,
+	stable@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: Re: [PATCH] wifi: ath9k: fix memory leak in ath9k_wmi_cmd() again
+Date: Mon,  7 Dec 2026 15:29:54 +0100
+Message-ID: <20261207142954.3575931-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <871p7tuqc9.fsf@toke.dk>
+References: 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,235 +104,15 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-KVM_SET_VCPU_EVENTS calls vcpu_load() before the first KVM_RUN, whereas
-arm64 only initialises sysreg_masks, trap configuration, vncr_tlb,
-nested vGIC state, timers and PMU on the first KVM_RUN in
-kvm_arch_vcpu_run_pid_change().
+Toke Høiland-Jørgensen <toke@toke.dk> writes:
 
-Running vcpu_load() before then reads unsanitised guest sysregs and
-touches uninitialised nested state. For instance, if userspace clears
-ID_AA64MMFR4_EL1.NV_frac to 0 (so vncr_tlb is never allocated), sets
-HCR_EL2.NV=1 at EL1 and calls KVM_SET_VCPU_EVENTS,
-kvm_vcpu_load_hw_mmu() queues KVM_REQ_MAP_L1_VNCR_EL2. The first
-KVM_RUN then dereferences a NULL vncr_tlb in kvm_map_l1_vncr() with
-preemption disabled and kvm->mmu_lock held for read:
+> So this was the second patch, right? In which case, please resend as a
+> proper patch.
 
-  [   73.636014] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000078
-  [   73.801972] pc : kvm_map_l1_vncr+0x48/0x2d0
-  [   73.884820] Call trace:
-  [   73.887253]  kvm_map_l1_vncr+0x48/0x2d0 (P)
-  [   73.891422]  check_nested_vcpu_requests+0xb8/0x168
-  [   73.896200]  check_vcpu_requests+0x2a0/0x428
-  [   73.900458]  kvm_arch_vcpu_ioctl_run+0x2d8/0x6d8
-  [   73.905062]  kvm_vcpu_ioctl+0x388/0xaf0
+Yes, the ATH9K_HTC_NONE check from Dmitry's reply, not the first one.
+So a new proper patch is required.
 
-In addition, for nested vCPUs, KVM_SET_VCPU_EVENTS evaluates exception
-routing against unfinalised sysreg masks if called before the first run.
-
-Extract the one-time initialisation from kvm_arch_vcpu_run_pid_change()
-into kvm_vcpu_first_run_init(), tracked by a dedicated VCPU_HAS_RUN_ONCE
-flag rather than vcpu->pid (which is only set by KVM_RUN). All existing
-vcpu_has_run_once() users check whether this one-time initialisation has
-completed rather than relying on vcpu->pid.
-
-In __kvm_arm_vcpu_set_events(), return 0 early when no exception is
-pending, validate the input before running the one-time init, and only
-run kvm_vcpu_first_run_init() and vcpu_load()/vcpu_put() for NV vCPUs.
-Non-NV event injection does not switch EL1/EL2 contexts or need loaded
-hardware state; for protected VMs, running kvm_vcpu_first_run_init()
-early would call pkvm_create_hyp_vcpu() and make pkvm_filter_vcpu_ioctl()
-reject subsequent KVM_SET_ONE_REG/KVM_GET_ONE_REG/KVM_ARM_VCPU_INIT
-calls with -EPERM.
-
-Fixes: 5651590be08a ("KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jia He <justin.he@arm.com>
----
- Documentation/virt/kvm/api.rst    |  6 +++++
- arch/arm64/include/asm/kvm_host.h |  6 ++++-
- arch/arm64/kvm/arm.c              | 21 ++++++++-------
- arch/arm64/kvm/guest.c            | 43 +++++++++++++++++++++++--------
- 4 files changed, 54 insertions(+), 22 deletions(-)
-
-diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.rst
-index e95c9cda085d..6cb904943722 100644
---- a/Documentation/virt/kvm/api.rst
-+++ b/Documentation/virt/kvm/api.rst
-@@ -1331,6 +1331,12 @@ See KVM_GET_VCPU_EVENTS for the data structure.
- Calling this ioctl on a vCPU that hasn't been initialized will return
- -ENOEXEC.
- 
-+For a nested virtualisation (EL2) vCPU, injecting a pending exception
-+performs the one-time VM and vCPU initialisation normally done on the first
-+KVM_RUN, so VM and vCPU configuration must be completed beforehand. It can
-+return the same errors as the first KVM_RUN, including marking the VM dead
-+(-EIO on subsequent ioctls) if vGIC resource mapping fails.
-+
- 4.33 KVM_GET_DEBUGREGS
- ----------------------
- 
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index c75b0c623824..9e5a71718867 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -1143,6 +1143,8 @@ struct kvm_vcpu_arch {
- #define VCPU_SVE_FINALIZED	__vcpu_single_flag(cflags, BIT(1))
- /* pKVM VCPU setup completed */
- #define VCPU_PKVM_FINALIZED	__vcpu_single_flag(cflags, BIT(2))
-+/* First-run initialisation completed */
-+#define VCPU_HAS_RUN_ONCE	__vcpu_single_flag(cflags, BIT(3))
- 
- int kvm_arm_vcpu_finalize(struct kvm_vcpu *vcpu, int feature);
- bool kvm_arm_vcpu_is_finalized(struct kvm_vcpu *vcpu);
-@@ -1361,7 +1363,9 @@ void kvm_arm_resume_guest(struct kvm *kvm);
- void kvm_pause_vcpu(struct kvm_vcpu *vcpu);
- void kvm_resume_vcpu(struct kvm_vcpu *vcpu);
- 
--#define vcpu_has_run_once(vcpu)	(!!READ_ONCE((vcpu)->pid))
-+#define vcpu_has_run_once(vcpu)	vcpu_get_flag(vcpu, VCPU_HAS_RUN_ONCE)
-+
-+int kvm_vcpu_first_run_init(struct kvm_vcpu *vcpu);
- 
- int handle_exit(struct kvm_vcpu *vcpu, int exception_index);
- void handle_exit_early(struct kvm_vcpu *vcpu, int exception_index);
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index 21cd872ea394..1403ab447919 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -1043,11 +1043,10 @@ static void kvm_init_mpidr_data(struct kvm *kvm)
- }
- 
- /*
-- * Handle both the initialisation that is being done when the vcpu is
-- * run for the first time, as well as the updates that must be
-- * performed each time we get a new thread dealing with this vcpu.
-+ * Perform the one-time VM and vCPU initialisation required before the
-+ * hardware vCPU state can be loaded.
-  */
--int kvm_arch_vcpu_run_pid_change(struct kvm_vcpu *vcpu)
-+int kvm_vcpu_first_run_init(struct kvm_vcpu *vcpu)
- {
- 	struct kvm *kvm = vcpu->kvm;
- 	int ret;
-@@ -1122,11 +1121,17 @@ int kvm_arch_vcpu_run_pid_change(struct kvm_vcpu *vcpu)
- 
- 	mutex_lock(&kvm->arch.config_lock);
- 	set_bit(KVM_ARCH_FLAG_HAS_RAN_ONCE, &kvm->arch.flags);
-+	vcpu_set_flag(vcpu, VCPU_HAS_RUN_ONCE);
- 	mutex_unlock(&kvm->arch.config_lock);
- 
- 	return ret;
- }
- 
-+int kvm_arch_vcpu_run_pid_change(struct kvm_vcpu *vcpu)
-+{
-+	return kvm_vcpu_first_run_init(vcpu);
-+}
-+
- bool kvm_arch_intc_initialized(struct kvm *kvm)
- {
- 	return vgic_initialized(kvm);
-@@ -2007,7 +2012,7 @@ static int kvm_arm_vcpu_get_events(struct kvm_vcpu *vcpu,
- static int kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 				   struct kvm_vcpu_events *events)
- {
--	int i, ret;
-+	int i;
- 
- 	/* check whether the reserved field is zero */
- 	for (i = 0; i < ARRAY_SIZE(events->reserved); i++)
-@@ -2019,11 +2024,7 @@ static int kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 		if (events->exception.pad[i])
- 			return -EINVAL;
- 
--	vcpu_load(vcpu);
--	ret = __kvm_arm_vcpu_set_events(vcpu, events);
--	vcpu_put(vcpu);
--
--	return ret;
-+	return __kvm_arm_vcpu_set_events(vcpu, events);
- }
- 
- /*
-diff --git a/arch/arm64/kvm/guest.c b/arch/arm64/kvm/guest.c
-index b7d36c2abfdf..693e29b51bc1 100644
---- a/arch/arm64/kvm/guest.c
-+++ b/arch/arm64/kvm/guest.c
-@@ -790,8 +790,12 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 	bool has_esr = events->exception.serror_has_esr;
- 	bool ext_dabt_pending = events->exception.ext_dabt_pending;
- 	u64 esr = events->exception.serror_esr;
-+	bool need_load = vcpu_has_nv(vcpu);
- 	int ret = 0;
- 
-+	if (!ext_dabt_pending && !serror_pending)
-+		return 0;
-+
- 	/*
- 	 * EL2 injects an external abort only to complete a forwarded abort.
- 	 * SError injection is forwarded.
-@@ -799,6 +803,27 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 	if (vcpu_is_protected(vcpu) && ext_dabt_pending)
- 		return -EPERM;
- 
-+	if (serror_pending) {
-+		if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN) && has_esr)
-+			return -EINVAL;
-+
-+		if (has_esr && (esr & ~ESR_ELx_ISS_MASK))
-+			return -EINVAL;
-+	}
-+
-+	/*
-+	 * Nested exception injection switches between EL1 and EL2 contexts
-+	 * via kvm_arch_vcpu_{put,load}() and evaluates routing against the
-+	 * finalised sysreg masks.
-+	 */
-+	if (need_load) {
-+		ret = kvm_vcpu_first_run_init(vcpu);
-+		if (ret)
-+			return ret;
-+
-+		vcpu_load(vcpu);
-+	}
-+
- 	/*
- 	 * Immediately commit the pending SEA to the vCPU's architectural
- 	 * state which is necessary since we do not return a pending SEA
-@@ -809,17 +834,8 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 		commit_pending_events(vcpu);
- 	}
- 
--	if (ret < 0)
--		return ret;
--
--	if (!serror_pending)
--		return 0;
--
--	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN) && has_esr)
--		return -EINVAL;
--
--	if (has_esr && (esr & ~ESR_ELx_ISS_MASK))
--		return -EINVAL;
-+	if (ret < 0 || !serror_pending)
-+		goto out;
- 
- 	if (has_esr)
- 		ret = kvm_inject_serror_esr(vcpu, esr);
-@@ -832,6 +848,11 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 	 * to inject more exceptions for some strange reason.
- 	 */
- 	commit_pending_events(vcpu);
-+
-+out:
-+	if (need_load)
-+		vcpu_put(vcpu);
-+
- 	return (ret < 0) ? ret : 0;
- }
- 
--- 
-2.34.1
-
+Mehmet
