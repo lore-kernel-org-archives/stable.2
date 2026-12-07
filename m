@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649402;
-	b=rFq1Eb5gAUPt7UU/x1cVbdAjA3zV63SK1nwtZ9n3TMpOT+BRb/QSzU5Fnon7EEL0kjQ4
-	 CcC+IdSyJqdaMTY2X5rdnldlMURAUkXhze6tC24T76WaIDPQThxrZczv7LrUSYADyIhhA
-	 9Qdur8rdeUqne99alYCLmx1UNLM+OOc2gziDhtfyvgZ4VlP02LkVDRacP3SEjAehZnjnN
-	 g63c4AiTljnuVje2dsjJTd53ye3AdwaSsE/QN7Z+u2FMv1Jk12nPucaj9J9hDrnwtZFYs
-	 M32SwQiK0JqmkV/0WfecgbRWJtxQ9/cELp7zIqDjPrTG+LNE7wYI5yncwF5acgLHCHg==
+	t=1796649410;
+	b=jaTZzzvCUGb0GYyX6YmG4pm761HPTTi42BBTso6CEfHsHlWefeFNeOhVY3mNA3OmQLXo
+	 Gyg63d4gglvu2BWS1OK7O8Uhn3PhdB2dAk1tTVjGBipd3YwtWSbCrsw8IEmX9PhKCZia9
+	 gsPDEfxi2+c5jCfxNLiIWoU/x0DetGdD9L4M1z+9iqhYeY95keGBJrDAmN/apZpbruA1Z
+	 mjk9RPIo9nL5Ls2/qlpwWFSiiCy9SdYr5n09YH2ujYD0UBMp8k6SiZ13lL9fnqahmqrDk
+	 2HwXKhtnpVzP8OWBh2CjUexIJifJpQ0hN1jjIzdOSn7MdnYy3kMP/06R8rDtGQ5WwIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649410;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3SdBodaznNbeYV+kGzQqsqZwVQ3/dKH6qOXleNa3pWQ=;
-	b=OpkQsn2YSEAbtUqzUcfVu4aebGGH2ZykoegvDjawRzsEV/iJ0syyr+txWqzOiQJwpMYV
-	 gR8+8Utc4FERFzapmhJd9wX5O01K8cKPwbFF8FNjyUAHRN5nKNIb/ANOeVl01+mlehqSW
-	 CKXllGqIYWJVAqGmSgUan1nAeCY+ebkBnMqwwFoWxb2QMMOvaTig2nDEmU9rIBQSwncrR
-	 fOGDC4VZKzXnR69/AIfAMK+bsU7rx3YDSEod7sSMIJoFH5TCiMS8JfBXcYO92r9IvV3KU
-	 0/IwjwWaGDRb12v18p34KPTQ18sXcwf7Zdlm3GY9qOQozWTREC5k1WwZVp7yf3ClLkA==
+	bh=mUgwKnV36ZUtWTuLIF2K9zsg+GrauFDDIx2uuE0U6Hs=;
+	b=tER7X9Z4McytR9HL61NPAYFd4Nhl7LSbDX29DaXEXgiZHRC4T+Ffb9zNSvL431E69/tk
+	 Dp6BFx0AFMZPAizpbEZGQrAvR/WoomaAn7eK6QlYmrFs6OzOy6stXHSdJcnGAtUTCgry6
+	 CasswZBl2XjTkIYIhD59G3lywqvfnHtfnjh8MIwYIyb8P6dEizmr2vMa+OB0jvlKdRCoK
+	 2sI64RXwell6HHW0N/wzIlXtHP8HOzyEdJFRBbKyL4Oe9r3iioM5TVpPng+qApZhXUXL/
+	 6dLgJFe6+DsJxUb/o0RlNAN7gXzJ+nMJyIawspoFpznmIfqgmeq7syQWLlLb9JgiVwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=psrGUrg0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LqGQjThK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41345606A31F
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:16:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4C6606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:16:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=psrGUrg0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59D251F0093B;
-	Mon,  7 Dec 2026 13:16:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LqGQjThK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BCD11F0093B;
+	Mon,  7 Dec 2026 13:16:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649401;
-	bh=3SdBodaznNbeYV+kGzQqsqZwVQ3/dKH6qOXleNa3pWQ=;
+	s=korg; t=1796649410;
+	bh=mUgwKnV36ZUtWTuLIF2K9zsg+GrauFDDIx2uuE0U6Hs=;
 	h=Subject:To:Cc:From:Date;
-	b=psrGUrg0qbZzGRURG7D7yoIReXh78r3Kj0BFEHTaN5zLfxmrP4oIu5We+SJVmTaKZ
-	 mAQETiR7+eHooYbJ5SLrtmptebsXRN3vsJiSZ1DFWLZlfYfWQlGLRSNZYJISrd0L46
-	 0FcwGjrUMcJ8zspHDgStpenBQCEivVU3by/yoluI=
-Subject: FAILED: patch "[PATCH] net: hinic: Don't fail probe when firmware lacks" failed to apply to 6.12-stable tree
+	b=LqGQjThKWDYDId3liyJLv7aBRgLwROZ6fX7nYDNrIm1Z382+yilm/tlHFzXcwGp3t
+	 bhZk568fXIgItPozCAl1Y7qgaXEWTbszz6uS8E9BgofTIf9shRfP3tnrXwOFJ48DMS
+	 FRBspbXdSSfHVpp8v1rosJ9rX87bh1ZuXzG+oPmw=
+Subject: FAILED: patch "[PATCH] net: hinic: Don't fail probe when firmware lacks" failed to apply to 6.6-stable tree
 To: ruanjinjie@huawei.com,pabeni@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:16:39 +0900
-Message-ID: <2026120739-sincere-unloved-6a28@gregkh>
+Date: Mon, 07 Dec 2026 22:16:40 +0900
+Message-ID: <2026120740-defiant-lisp-bf8a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x c712df600d056cc35ef7621e43c8e12513bae886
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120739-sincere-unloved-6a28@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120740-defiant-lisp-bf8a@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
