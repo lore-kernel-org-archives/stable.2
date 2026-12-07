@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644237;
-	b=SuSrDVezHJCLh5Wjlo0zW1PqQSDmQafhCDnQzZZPiGgbpD8H35bPUgFkXovE0FjNqnaw
-	 ezFmPET2FF7OWHyFe6GrdscoVohl4jhAhw9Vi0+FHZsWLURRgR2MMXTt/okn5I1bTlCnJ
-	 Uai0IP6iGyoDuvCyq1NQt7K/uGsbbxOHHvA56Tr/ACtvbVKkusll4+uNcdAB+5jvBJwtZ
-	 0rFbQZld8yiISJaE2VM1d6UiaX+CCgNvgSIXyWb0UCp+JzZDTwR3a1hYCOaVWui2NgbAk
-	 PZ7gLtNR/iOrsKTiX79TzTqwNWa1A14aPCVMw473Z/dpr0Ocv7FCiAtnOqd2h3sJ1cg==
+	t=1796644241;
+	b=kHMY4yeOcGtaaTvdJ96f/MRxEs2zxUv33hbSuW+H02NOSr6BLl/QPkbrgcMC8zABgkUo
+	 sqstDel9rZkH0QkrPrtIB8qM+jv5itGrSh73wMr8EgoaPlMWAz78K6SPmAx9rrWdI/KEv
+	 Lb7Acl/fgd/GaS0T4WZqRm23+SgqM9tEgBBPjIYAKVxa8OGrGTG9dDSqSUOt0iaiahW4z
+	 vkxce53sIr3aO8oFsHIQx09CHE6qftrtRVExp/bLUislh+fhPe7F35ICF/RjpaWvulm12
+	 /kMYOTfKO2TYB7Z4YpsYQvC+d8LiZ35pjCafnS//waukb6ZRNnaKGhPVdMvsA29W/5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644241;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ke47XFKMnMnBFasq5zXRxOlQebpOwvS9LVBXFuf72M0=;
-	b=jpii90Y30uvvw1UQ/fUAwNWWdOisCYCo1vHxgNkszxAyjPDjCOiqpmgFk9c0oU7+PRYl
-	 S3GfmS05ag7uRXeK4rxNijkxEKUeJyAb6v0mMxhZ7gBXPcDIHaabldD2o3VlOLCgB20jM
-	 u3r7sPRpkfnVy7xcesBZIf9p7UJ7HoZIP0uyxBp8BWv92fAsaMHlkGShJiD2SxIAdxFsC
-	 I3ic0PdiDMd1DuaFWHpHVLsqwzLvzjQon1/s6JkmMZuRRTbUtU9FRQXuACvBtNlTsuQrc
-	 8ScdxEP7WoqUOFVzh/M9h7cpOwc+4jKTixmyNn1/+BCJ+tn1SC7Q3b4LYO5uTYYKAeA==
+	bh=ivn3hRxasrSsHkpOf8G5mRu7xWQUhkX9DlgkMEHk1o4=;
+	b=eQNngE3J/JSy9eZrgDbfLRmsbiz45YJjPYufC/Cb8kLzYKKYxpCOpzZTfOMuQAkKUaA+
+	 cvgGS6EO4L89juzlGWrkWhAMeyTz0/PvYvM9RAZwWcolrtZRcMZEiC236hnhQAJUfOAJd
+	 wnJ9TlKhTzlpzn6HOfPi7L3Is0pbQVni9EzY+BeW+3xqeLa/XMC4hz/4P6ryzYRyzkb5h
+	 xm/UEJqxP/Vsk5yvrKR6f8mce7oWlRcqQyKsPAN2+/5edo/zgiPJ7vqI1scq1gCV4e9Z8
+	 KueHY7dRzNe8e3cQ1HzzePHaouDXnQsLZVibTlDbtt47BYLhcnnVJi6sQE41WG8SNrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvgxlI54;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JqlI/beq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD3F606A321;
-	Mon,  7 Dec 2026 11:50:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D740606A31D;
+	Mon,  7 Dec 2026 11:50:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvgxlI54
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB7811F00936;
-	Mon,  7 Dec 2026 11:50:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JqlI/beq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031741F00A10;
+	Mon,  7 Dec 2026 11:50:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796644237;
-	bh=ke47XFKMnMnBFasq5zXRxOlQebpOwvS9LVBXFuf72M0=;
+	s=k20260515; t=1796644240;
+	bh=ivn3hRxasrSsHkpOf8G5mRu7xWQUhkX9DlgkMEHk1o4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FvgxlI54/EfLvKOkzDXC+j7RHOfGrR9MwV2lThqqzbHV5issR2zqGu82nBypU2nGS
-	 YfptXZTZIlwPpNwb6p6HAo6Hhl2CTcT2KckuutDHtLSw+bMHNVychY8iusU9/KI9yq
-	 jVrP3vALm6rCX//a1K3F7O+TaEVnh1Wpju9l4N3acQOzm/g0E5bDEMgm3qDyrQ+fT/
-	 Sr0n1YY+sP/oCv4MSbrN8D/FIxErXvjNKeGFj1/zEb/NRyjovQj42bdRahJ1afA1fD
-	 vhcBKF6Cz4OGaZ09F0OgOLmn5jJ2UGU9CTZNnTuAKClewamTiiG6IWFAt+iEcN7XB6
-	 tAvLBMLb/bgCg==
+	b=JqlI/beqvXdoha9Q9jqf4WcKUjpm43bymseTCkw1GTE9jvSVcRNhI5TfDFmI1c2EP
+	 Kt/Y9gIMhbLQVhGBMan/NFHH8QfpdY9xCqweahk2V72ZIVyeQr+xgVSJv4TwQrXPTa
+	 2TjOJ73CMxycC2z4yqBZQnPJF4HMVZKkZ6AXu6MceP8gOlsgvH9eZgrViNnRE5OCC3
+	 AqOFmk7vf8ScQwdI+ihOdm7sp4jcI8X5Roo1ZjeGh8gy03kpFHc3/5zbXlogsJF9vV
+	 HIb/Rb0hTo3czrzPdQoWqoDMJKyvyQ0lBUyh+eJ7r2lQV+oRQRnswLHKB7ITXXCzjh
+	 834HqT6+QDLVw==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	netdev@vger.kernel.org
@@ -49,9 +49,9 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	Paolo Abeni <pabeni@redhat.com>,
 	linux-mips@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net-next v3 08/13] net: sgi: ioc3-eth: allocate the RX refill before consuming the skb
-Date: Mon,  7 Dec 2026 12:50:00 +0100
-Message-ID: <20261207115005.32526-9-kaloz@kernel.org>
+Subject: [PATCH net-next v3 09/13] net: sgi: ioc3-eth: stop the queue when an error reset fails
+Date: Mon,  7 Dec 2026 12:50:01 +0100
+Message-ID: <20261207115005.32526-10-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207115005.32526-1-kaloz@kernel.org>
 References: <20261207115005.32526-1-kaloz@kernel.org>
@@ -66,52 +66,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ioc3_rx() calls skb_put() and eth_type_trans() before allocating the
-refill, so on failure the skb is recycled with skb->data moved and its
-descriptor read from frame data.
+When ioc3_error() cannot allocate RX buffers, it leaves the chip stopped
+but the queue running, so ndo_start_xmit fills a dead TX ring and the
+watchdog fires only once it is full.
 
-Allocate first; check the byte count before skb_put().
+Stop the queue, so the watchdog retries the reset.
 
-Discovered by an AI code review agent; without this change, injected
-refill failures stall an SGI Fuel's RX until an overflow reset.
+Discovered by an AI code review agent; tested on an SGI Fuel by
+injecting the failure.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Fixes: 850d2fed5bce ("net: sgi: ioc3-eth: refactor rx buffer allocation")
 Cc: stable@vger.kernel.org
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- drivers/net/ethernet/sgi/ioc3-eth.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ drivers/net/ethernet/sgi/ioc3-eth.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/drivers/net/ethernet/sgi/ioc3-eth.c b/drivers/net/ethernet/sgi/ioc3-eth.c
-index 35917de1a4d4..b6708c219677 100644
+index b6708c219677..c4c2647656d2 100644
 --- a/drivers/net/ethernet/sgi/ioc3-eth.c
 +++ b/drivers/net/ethernet/sgi/ioc3-eth.c
-@@ -382,11 +382,9 @@ static inline void ioc3_rx(struct net_device *dev)
- 
- 	while (w0 & ERXBUF_V) {
- 		err = be32_to_cpu(rxb->err);		/* It's valid ...  */
--		if (err & ERXBUF_GOODPKT) {
--			len = ((w0 >> ERXBUF_BYTECNT_SHIFT) & 0x7ff) - 4;
--			skb_put(skb, len);
--			skb->protocol = eth_type_trans(skb, dev);
--
-+		len = ((w0 >> ERXBUF_BYTECNT_SHIFT) & 0x7ff) - 4;
-+		if ((err & ERXBUF_GOODPKT) && len >= ETH_HLEN &&
-+		    len <= RX_BUF_SIZE - RX_OFFSET - 4) {
- 			if (ioc3_alloc_skb(ip, &new_skb, &rxb, &d)) {
- 				/* Ouch, drop packet and just recycle packet
- 				 * to keep the ring filled.
-@@ -397,6 +395,9 @@ static inline void ioc3_rx(struct net_device *dev)
- 				goto next;
- 			}
- 
-+			skb_put(skb, len);
-+			skb->protocol = eth_type_trans(skb, dev);
-+
- 			if (likely(dev->features & NETIF_F_RXCSUM))
- 				ioc3_tcpudp_checksum(skb,
- 						     w0 & ERXBUF_IPCKSUM_MASK,
+@@ -516,6 +516,7 @@ static void ioc3_error(struct net_device *dev, u32 eisr)
+ 	ioc3_init(dev);
+ 	if (ioc3_alloc_rx_bufs(dev)) {
+ 		netdev_err(dev, "%s: rx buffer allocation failed\n", __func__);
++		netif_stop_queue(dev);
+ 		spin_unlock(&ip->ioc3_lock);
+ 		return;
+ 	}
 -- 
 2.47.3
 
