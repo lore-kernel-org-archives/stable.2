@@ -1,78 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679488;
-	b=MUJioLdU7ToiMKz6CPL/RyQaSnZ4uNxkh+MpEXgWbENUtOGzSFVOVOzQZ2eBRf4CsI1P
-	 lnxNyp2oEfS/Nx3kyFbK3HZxHCoqm0jdnrRRzOPJgwcYODUDgGZirfgVP4obI/ehvR14+
-	 msXX/PyJK4C4cIJs8YLd+XmDa1tgZ0vvnHutFabf8ZZO9HrWfWpK52xzPIbcKtgMQeRhk
-	 6uvSbcZFVwf5bqxZHOn9hkOqHzXZ1F4LyDRMCRCZuFDnK2ydDfF+AtcHF4sszwN3op+5X
-	 4BWYJxOzqFoNpTRjbn6jrV+eFX/tAlV9fR3DfapuP6Bf52LlVymqV9fGzx8WZ1xBaOQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679488;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=0W9XJ8wqV1/wfhh9bmfn3Rmhmh5SMi9NevkmQaM5nOY=;
-	b=BYIVaufitjWrgs4prGzphIEAdPI2Ptt6hHuOhZQrluQEaHRIc8YyehwXd6NUP9dsiwcr
-	 MQ+3iIVyQEM8xdvCc9JqQqa02mYXtQ20Zd5T0JxopvRaTWUuSxHj3wJ3RFaPcQ4Q5JJoW
-	 KwvPSVEW2QKGJm2AJ1KHnCiDy+cfRbxP75Ncfix6FODptUj56kiN1QuIIJ1MSPMq3hR4p
-	 kGxnMPUO0t6YKvWItz3hdNiNxXtc3OCBB6U9rlxXCxqi7oBeJdoaQw/002zXbqkHDFrLu
-	 j6w2p6DZyi1j1Mi8Kd745KElZ4enzzjL/1U5ZSVHG+Mt12eq1brjR7hMR7VvECHssHA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JxjQ7+dl;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.32
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796679527;
+	b=WFGJRyZwx7VRLw0uS7meLmnZBmiGoPKW9v1wYRwIT6IvSQT74fc1P36Z68t8bqNuePzE
+	 J67bvGNDrrjMeD4jDB0XDsbQIUZCPjFAPPg4a7mvIZgMHEE36vc4J8CIpiOCe1QJQRnnI
+	 qv/zXASk+SExWXDq+RtHEfTTT5fj9T7P+/RrQg+Fy5lV5bbXDx1I23eCkUEBwjn795eNH
+	 mnCrNtUcD7cP1NMKNIDwVFiMIPytaBiOK1Hvehj4SjqwF5pnVL+GdCJxRUf4IfqhigXq7
+	 PliOJRp21jC+zhfulr0H14VKfAUP4qDixpAAs2Jv0T43/yhfEm9qPStoy9yL2vmdlGA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679527;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=lti0Nn0uB9N6McuCuVSTOls4C31sGGPc/s9fl7bOmGI=;
+	b=qDhf0z4Ym1viy5iTKjs8rJTqJJ5ams9ED4Uzk0tM+mbC4XIXUiWrqBt4lJRf+RsQvQyt
+	 MnRKpe1dcBQbyynR8JLXCSYMHfK1WI2mS3VyyJkpQY1alfpO+GMnj1lHThS6vWmKvhxqv
+	 PPeIKQEPq0Z8ENaztRDdbUNMRurpGlX9lah0bmmDg5L3kZ2oPHHRANTW908Ny1gkYeEZm
+	 V7GjEs1hQGbjDWYmdvgZDZTVrNgLUAJKKeTbsSXkelTGBYh5GeXbdWCZ6/zbb9wu31vQZ
+	 4CIrtEf1bq3u6pb8yX/S+avIYHaQAx8HYsI1ikQPRkVuspnnjVSxuL9fS5Dnc6DnO9g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=a2oDpaTa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.32
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011032.outbound.protection.outlook.com [52.101.57.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07E9606A31D;
-	Mon,  7 Dec 2026 21:38:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A07E9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D062C606A330;
+	Mon,  7 Dec 2026 21:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D062C606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JxjQ7+dl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796679487; x=1828215487;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=0W9XJ8wqV1/wfhh9bmfn3Rmhmh5SMi9NevkmQaM5nOY=;
-  b=JxjQ7+dl3hzgwR37/ahH52Rc7f4OcfH0vcDcJ+qQMcq6/fpGRxCWo88M
-   wESrfkc/xSLK9cmlYIrzwQ1QHn2tk1mXB2ic2hmA5e+soJMabH3mSIfgv
-   +vDyE8bYc4+4MpR7h1fbisjUJXscdkseotx7Pr3rM7NaSKbMUrUdHey43
-   5dlAijHvRKrTIjgfC8dwldUX7A16IEfrMCeHIpS0GPvfJoFOvCGHyX9al
-   d4oMprzlvunsD2hwgFucAFJNwpdkOxWGpuASoAEeUJXBQZ1BXMgO7l4fv
-   KJU1MsOTg6dB5gZrSfXvMSpl8nbmxhNegdeB8t5LEEhGMWMXQqu52Vk/+
-   g==;
-X-CSE-ConnectionGUID: Py5/jHRUQ0uqwh/HrV7QWw==
-X-CSE-MsgGUID: mzX9rhilQRufiv8L8v4HzA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5617849"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5617849"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:38:07 -0800
-X-CSE-ConnectionGUID: OWuis2o4ToaFmLbKPk5CBw==
-X-CSE-MsgGUID: h5WFmvY3SCeUVhWrR0jjTw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14946060"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.41])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:38:04 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-	linux-pci@vger.kernel.org,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH 1/7] PCI: Fix double counted I/O size in optional I/O window sizing
-Date: Mon,  7 Dec 2026 23:37:40 +0200
-Message-ID: <20261207213748.2954-2-ilpo.jarvinen@linux.intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207213748.2954-1-ilpo.jarvinen@linux.intel.com>
-References: <20261207213748.2954-1-ilpo.jarvinen@linux.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=a2oDpaTa
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BYa5QTQ1vG5mMpwQoyYhBjJDTiihpdQnRoeJFRlCi+9Pxm6yeyn8TiFvrj/jIHlU4e5dJ9YtXlHw13g9gSwN7Fm6IP1CVbtoFc5kGiqxBD1gsYUFhBernCwEhs21bNZ4SKE8eu7j2INfXJnZEzWqsY9gHSsNXqsD7Uy63FBwtPGn0Qq6whtkIgVBL9lBUHhCIcm9VGHzlHYttgm+NeLvvAdusLcz2t7ZJX4Tqeu7aNbnugf6vmiAUIcYoe+mUHIwW84Gb6O3IfEn26ok7Q4ygFYL60FK8HukjIz4O08XR0z15Ydo8uDmkNjOmtY9fRcgE/E5R5LPpzk6F7u6ktC92A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lti0Nn0uB9N6McuCuVSTOls4C31sGGPc/s9fl7bOmGI=;
+ b=OH4V4m12e8rs6P6mvuOT+jQCe8wiXzaFzm9eMjf3W9044dx9SiF3gNrwcBdFOX9/cSNKLg7J9zGpkbbfXYVWuz5lzTA7UW3RgOONqnPNutnI7AfURgUfQ7TjDeG9uo+H9vVw19SwxhXzFvTAYdLuiYVkxKwNeHZA7OBwKlz3DDGutD3x9nxuwF1OFr2lF/DYpfOON443Z8Cx9+U4gEKiGV4Z3JAip+mEQGgmVd/KxzbTxObMGUbcbnSM0vmt8TLWsU2FyDj18TsdN7j3V1P4BjejkyUDqe9nXkBRyXaeHva6DWDxtpMI3Au185CNCNX7DJtrW//hJUDPywFZulTPwg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lti0Nn0uB9N6McuCuVSTOls4C31sGGPc/s9fl7bOmGI=;
+ b=a2oDpaTadV8YQ0eNY1dnaLryaTnGBqIQvm+ORE6DXOc9WEjumSlyT2FndMqwZcisC5JGHGUDLR7QnS3XvaUDPRRfX9Tfq9ch9dVqoMJTs6AsJu2DNwkQyAevQr386KggiigJHLl0Sx8xF/I4jmAXBgUrhR02SeUhuyU2EVkor1n6ySJpJJQeZ3GRKsQzcJ6LyM4Yfe7/eE8kj6Yf5kwfg1mVyk2lzEAyGtYaXIwX24EjAmmRGr95uBhlFNPD0Ft9gV/n9H5f4Kf4pcGzPhTuxZgqmuZ6J7WHUfvDKH0jOfWuXdwf41iWFkm9Be7AgVELeS/O+/RdBC/qrLKMc5MK/w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by DM4PR12MB5844.namprd12.prod.outlook.com (2603:10b6:8:67::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Mon, 7 Dec
+ 2026 21:38:35 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 21:38:30 +0000
+From: Zi Yan <ziy@nvidia.com>
+Date: Mon, 07 Dec 2026 16:38:03 -0500
+Subject: [PATCH v3 02/10] powerpc/book3s64/mm: don't count invalidated PMDs
+ in page table check
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-anon_vma_uaf_fix-v3-2-1f2bc85c5583@nvidia.com>
+References: <20261207-anon_vma_uaf_fix-v3-0-1f2bc85c5583@nvidia.com>
+In-Reply-To: <20261207-anon_vma_uaf_fix-v3-0-1f2bc85c5583@nvidia.com>
+To: David Hildenbrand <david@kernel.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ Zi Yan <ziy@nvidia.com>, stable@vger.kernel.org, 
+ Madhavan Srinivasan <maddy@linux.ibm.com>, 
+ Andrew Donnellan <andrew+kernel@donnellan.id.au>, 
+ Rohan McLure <rmclure@linux.ibm.com>, 
+ Pasha Tatashin <pasha.tatashin@soleen.com>, 
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Shrikanth Hegde <sshegde@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: MN0PR03CA0002.namprd03.prod.outlook.com
+ (2603:10b6:208:52f::31) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,38 +114,139 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|DM4PR12MB5844:EE_
+X-MS-Office365-Filtering-Correlation-Id: 936a76a2-746e-4a68-ed6a-08df54aa6f32
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|23010399003|1800799024|366016|11063799006|261009223027099003|921020|22082099003|18002099003|56012099006|261026121527099003|261021123027099003|261102123227099003|261021135927099003|261022105027099003|261021121427099003|261022075727099003|261026140227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	i3MoRncEsya8s+1SLTkUx0XsN1SVQTlu/WPfQ+eSBf42B2x9nJdh5fVihzsZMNMfPID4cs+1ek8E7i5QbMXwGTuqtJ8Tkc42YzvZL5P6pUP4PjpTlJwEEjKYJrHoY1wQsKFNn7OvdfmoTglzph9bbJSO0LxiNbfvTKN2MzDoO/Vfyr0YBH7X8aLJ6Qd5Jcjo2R8rRiZl8zPqVYlzyRfuNdXLSkuGYXv+nl4sWjRL8/R1F3qn0cWuzCD5Qd9BYBboNzg7smt0cl8h07KB+O2BlQ0IivULkrgCQ5FsU9jzpABMLjRHrAiXPKvHDvBvrVdExLBbTu0vx7lVBca1slItJSky87EWZk88Q5ni3Csj+HIQ43LZ/HTUhHxI1CHXd9b2GeunPywqVC88JBHVn5pbTKDBdknV8bgmOyYbpC2WZeQkRG6NIvvknMtqEb4Ko53b5yEPlMbJtyfwzgW0yRq+qXrIe7e/iB8rlYXC2CUHo8OaDgWyAWIrUXSslAZbm8QBzTzjYc9D1I0E4GDvIFXVZRC7y9yqunxLJGACqKqiMZWr9PbgBLv9BGTxAcPJyu4YHfNNHCR74mZVT95X4obYyqueBcWk7xuaggg7VRc4hvg9Rm+JxOCCZGgxzp4OFh0rQt3kXxmozUlb822h+olu3wnwnDjFeZ7+t69qGOCOYtT7WvwnRLh1VcEme+sGYNgQP7YDF4APipbvujlkhsRCzQ==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(1800799024)(366016)(11063799006)(261009223027099003)(921020)(22082099003)(18002099003)(56012099006)(261026121527099003)(261021123027099003)(261102123227099003)(261021135927099003)(261022105027099003)(261021121427099003)(261022075727099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cnYrblI3SzNqbnBBZDJjT1lURU1hdnV3cStrRkdOVHdXSXVUY3JXemhoWHJN?=
+ =?utf-8?B?cTNJUVZFMzBpK2x0VXNvV0RvdTRoUS9CT2xBNXc3WUdXMnFqSUVVTVNlV0hN?=
+ =?utf-8?B?Zlh6SHkyZDZ3dFFxenhQN1ZqZjR2SUs4UThOQmpCUTY0ZnB0NVNVMk5BdDUz?=
+ =?utf-8?B?d2VLaVU5MERXcjlDbmlrSVdQRnl0akpSU3U5YmFFSFptYzNMdFZxc3VTaTlk?=
+ =?utf-8?B?ZmxEMGtodG9uNFFpczhUT25TQnJ5RnN0MWZ1YzgrQmhsWVdQQTlYN3NQQTlH?=
+ =?utf-8?B?UlFiWjRQT1JGblNHRE1kYUEvdkNoaE04NkdwdDRUazI1QXVId3lncDRRSm0r?=
+ =?utf-8?B?THRjYzluZ2hsa2hvMzBHUFphMFFmcHpSVllheG1SWnZGdnhuU1JubjhUaVpv?=
+ =?utf-8?B?bnpVUHVBYUJ4NEtWOXhQYXlNbjBUVVFwUURRNE9DeEQyNVEvK1ArL1h0UUdU?=
+ =?utf-8?B?VUhxblFjNlhTRnYrUGtWMGgwdEJUeDdSRHZkQUFJWDRrZXhuZkJUSEdNQWNK?=
+ =?utf-8?B?OEllS3BkbVU0eHczTExFd3ZpaFRKWmRBbHJYYzlwb2JLMVkvQXFyL0RMckN4?=
+ =?utf-8?B?SThSdHVGdEhPY1lZc3lkQlpiK2sveU05MkVHWnUvNnU2RWdXZVpyamhBUDFG?=
+ =?utf-8?B?OEE1TlVpTE9RNVdGZzB2YzhMaksrTlluakc4d3FZQ09EdW9IeTljTzVkT0h3?=
+ =?utf-8?B?dDBoNlVOM01uVDN1cWlSNDh5MTh0RUpwTURqQU5ReDFjUVp4WWVPRzI3VXlt?=
+ =?utf-8?B?WnFnMzJybVRKWkxVNEJJSlZKWWozODA1VEd2ZmxVeXk3dTdDaHhXd1JMUGs1?=
+ =?utf-8?B?MmdxNE1JM0JHUHVuY2gwYkdTbjh1bE9VMVRpVXFuWmJybW4vY2xsVlNrWWR0?=
+ =?utf-8?B?Wk9obk1UZTdWQnhsNjBIb1hnRGkxanhZQ1JBak5OaGRTdjZxRkRsQkgyOTRC?=
+ =?utf-8?B?V3ViRUZ5UUtTSkpuT0xYYk1OODk3SHRvTjFINHVNaENabVpSemE1NjZyTkdY?=
+ =?utf-8?B?RGphb0g5S3hRbFpXbWRvQ3lnWDRTWUMrckdLUmJPcy9DMUhhV29BZklIQkRF?=
+ =?utf-8?B?Q05vd3orOXY5ZTc5bnNSOFE4S0s3cS9SUi9jbmY1TDg5TDB0UGR4TEw0dkdu?=
+ =?utf-8?B?QTdwdzZMV1RYRmY4R0ZzY2RCMXVPbFZBbklDWGNQRWswTXlRMzErSWxGUE9U?=
+ =?utf-8?B?WFFhdERzWmU3S2NucE9VUGorOEd6YTNoUjd0M090REVGYzNWNkR3Y1JiRXZE?=
+ =?utf-8?B?Q1V6UEk3VTFGaERsdkRodnZXaGNlS09tWmRaWitkUHR4eTdYdkN3WXlSSHMy?=
+ =?utf-8?B?VUM0OVY3ZFNhN0dLVkp1enZNb3dTbTduZjFPNis2NUFWeHFDK0hCOHpZWVVt?=
+ =?utf-8?B?LzVrL2tvTnUvQ1k3Qjg1TkpneVdJU1FNK3hodFlLUC9pVkRIZEZuQ3ZTWWVK?=
+ =?utf-8?B?QUIzR2dqbmtQQTVPalg5ZnVwcWtJUVZhNzlOTmhkY2ZhOTNTbXo1K0RKRFA5?=
+ =?utf-8?B?cWs1N3Y1Smd2Vnc1NHpqSFY5TTdXaHZiZmJIR055aFR2NGJyTmVlb3BNRHps?=
+ =?utf-8?B?ajIzUGxkeVc3Qy95VUJ5eXViRzc5bHRmMjhLNVB0OFp4b2JpdHlwU3RSL2gr?=
+ =?utf-8?B?bzEyUkJHU2Z3dndyY0kveDFJWG94NkFJQ0Zlcmt4UlphbkFWUEl0bFUxSjQ3?=
+ =?utf-8?B?RnVJWkRjR2d2WlF2RW5iZyt4ODBBK3gvOEJ2SCtsYXV1Z3NwWVBUVU80NW16?=
+ =?utf-8?B?M0ZsbjJqcU5qUWk3OUN1OHR0S2xRVU9tWldNTXVnVEpVMkVaVEloMUpRaTgz?=
+ =?utf-8?B?L1o5WWZHT2RyMEN2WDNsRjhpa2JldXg4TkRKeTVSTmp2aVhIRWkxdzJTcGJl?=
+ =?utf-8?B?UHVrQTFyWENYRjdSWG4yQWNiYm96UEdIRkpkRktRR0x4Qm5Zcm1WL2xaWHZB?=
+ =?utf-8?B?MVJMRnZCb0trM2sxbW5lVXNrOWJpZVVyWXcvL05GVDVmL1RKaDlBQ3QrMnNp?=
+ =?utf-8?B?VDZQRldJRDVSNlV4aEE4cjZHdy8vcGZwRnFKc0tTREFuVWUwU1VpTTZCU3hL?=
+ =?utf-8?B?SWNRaG1oNCt2R1pEZ0V3aEZvZU1LeWVIVmkwS3dXdGVGRFdSdkpGM1dSaExM?=
+ =?utf-8?B?RS92ZUZmcHppK3Y0RmJiV2Q1WkR0TEFqMDVjMHJOSkpFZlZUY0l2MmNVM2tX?=
+ =?utf-8?B?ZW5KNTNGMFNYWm92VmF1RC9uckZ3NElTZFFrb29GNG1ramhUVk40RjJ1WEo1?=
+ =?utf-8?B?UURzUUNsRkZud3FEMVM1SHVQTE1wRjF6T3o1SzUxL3U0YzIySi9NMVhQeFgr?=
+ =?utf-8?Q?/x7wsXn2GdLOXmG6Wa?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 936a76a2-746e-4a68-ed6a-08df54aa6f32
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 21:38:29.8047
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: rGDHDi35iwxLlmWLqPt1QjSLqTo0hXlNKxSZBQmyaBVDifZHI7wO4cgnVGpHfe5J
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB5844
 
-pbus_size_io() accumulates the sizes of I/O resources of at least 1k
-into size1 and passes it to calculate_iosize(). The optional size
-calculation reuses size1, but size1 is overwritten with size0 before the
-calculation. As size0 already includes all I/O resources, the I/O
-resources smaller than 1k are counted twice and the optional size of
-the I/O window ends up too large.
+pmdp_invalidate() replaces a huge PMD with an invalidated one
+(_PAGE_PRESENT cleared and _PAGE_INVALID set) and calls
+page_table_check_pmd_clear() on the old entry. This decreases the page
+table check map count. When the invalidated entry is later replaced with
+set_pmd_at(), page_table_check_pmds_set() in set_pmd_at() decreases the map
+count again because pmd_user_accessible_page() still counts it as a live
+user mapping. The same happens when it is cleared with
+pmdp_huge_get_and_clear(). Then the map count underflows and hits BUG_ON()
+in page_table_check_clear().
 
-Remove the assignment as size1 only matters when the optional size is
-calculated.
+Found by code inspection and confirmed in QEMU (pseries, POWER9, 64K
+pages, CONFIG_PAGE_TABLE_CHECK_ENFORCED=y): MADV_COLD (before v7.4) or
+mprotect() on an anonymous THP hits the BUG_ON() with both the radix and
+the hash MMU.
 
-Fixes: a55bf64b30e4 ("PCI: Simplify size1 assignment logic")
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Fix it by only counting entries that are hardware valid, so an
+invalidated entry is skipped, as commit bdda2887cbf39 ("riscv: mm: exclude
+invalid THP PMDs from page table check") did for riscv.
+
+While at it, update the comment in pmdp_huge_get_and_clear(): remove the
+migrate_vma_collect_huge_pmd() item, since set_pmd_migration_entry() no
+longer clears device private PMDs, and add move_huge_pmd(), which clears
+a non-present PMD when mremap() moves it.
+
+Fixes: 641d47d4c963 ("powerpc/mm: support page table check")
 Cc: stable@vger.kernel.org
+To: Madhavan Srinivasan <maddy@linux.ibm.com>
+To: Andrew Donnellan <andrew+kernel@donnellan.id.au>
+To: Rohan McLure <rmclure@linux.ibm.com>
+To: Pasha Tatashin <pasha.tatashin@soleen.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: linuxppc-dev@lists.ozlabs.org
+Cc: linux-kernel@vger.kernel.org
+Acked-by: Usama Arif <usama.arif@linux.dev>
+Signed-off-by: Zi Yan <ziy@nvidia.com>
 ---
- drivers/pci/setup-bus.c | 1 -
- 1 file changed, 1 deletion(-)
+ arch/powerpc/include/asm/book3s/64/pgtable.h | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index ed16ef7c26fa..272d43b96022 100644
---- a/drivers/pci/setup-bus.c
-+++ b/drivers/pci/setup-bus.c
-@@ -1119,7 +1119,6 @@ static void pbus_size_io(struct pci_bus *bus, resource_size_t add_size,
- 	if (size0)
- 		b_res->flags &= ~IORESOURCE_DISABLED;
+diff --git a/arch/powerpc/include/asm/book3s/64/pgtable.h b/arch/powerpc/include/asm/book3s/64/pgtable.h
+index dff8790a047db..b1f0448362b99 100644
+--- a/arch/powerpc/include/asm/book3s/64/pgtable.h
++++ b/arch/powerpc/include/asm/book3s/64/pgtable.h
+@@ -1091,7 +1091,8 @@ static inline bool pmd_access_permitted(pmd_t pmd, bool write)
+ #define pmd_user_accessible_page pmd_user_accessible_page
+ static inline bool pmd_user_accessible_page(struct mm_struct *mm, unsigned long addr, pmd_t pmd)
+ {
+-	return pmd_leaf(pmd) && pte_user_accessible_page(mm, addr, pmd_pte(pmd));
++	return pmd_leaf(pmd) && pte_hw_valid(pmd_pte(pmd)) &&
++	       pte_user_accessible_page(mm, addr, pmd_pte(pmd));
+ }
  
--	size1 = size0;
- 	if (realloc_head && (add_size > 0 || children_add_size > 0)) {
- 		size1 = calculate_iosize(size, 0, size1, add_size,
- 					 children_add_size, resource_size(b_res),
+ #ifdef CONFIG_TRANSPARENT_HUGEPAGE
+@@ -1334,8 +1335,7 @@ static inline pmd_t pmdp_huge_get_and_clear(struct mm_struct *mm,
+ 	 * entries. This can happen at 2 places:
+ 	 * - When the address space is being unmapped zap_huge_pmd(), and we
+ 	 *   encounter non-present pmds.
+-	 * - migrate_vma_collect_huge_pmd() could calls this during migration
+-	 *   of device-private pmd entries.
++	 * - When mremap() moves a non-present PMD in move_huge_pmd().
+ 	 */
+ 	if (!pmd_present(*pmdp)) {
+ 		old_pmd = READ_ONCE(*pmdp);
+
 -- 
-2.47.3
+2.53.0
 
