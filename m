@@ -1,100 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796623128;
-	b=eIqB553nrXeWX84X65sl0QuiKcCofNPuq0Lqe5+XSvlhrcD4b1UdFpBfzfnOAOTl2Xhd
-	 v6VZlk9104iDHcy4TIWL4AjHJFRwvmhcsc725Fh1vzgukYG94rTMNIegseh/h4wzZFeWp
-	 SIdVVLZoazZ0rh1yjpYzLfgZELvb7j7Rkz0YubTJHysCIlEDegdY8lB1yAXcfkb3Uh0+T
-	 IFiZbqFMDnAsjpY+3TCff2huoA0f3lXyuLtQ4naDea4J0rJpMmqvNswYrkrNAz6XzjYxg
-	 XkPI/QCXRsD2PTff771+quIghkIfbfyQhpHSah9LtV8vc3rGxOxzXlOP5Vdqe53T8Mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796623128;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=DU4zCPf7LCQNw2db6eJj9EeRzfP9jzWe9aWoR6rvYio=;
-	b=IRAbpf1wVmVoK2YAaRakIlJ5JXd/2my0yqOjUPDT/XQuHRhSsXY4KSJ4Fzx7+a4xxwfR
-	 LA6zN8uE6PSXFeDiPehPJWgCPQmIPdgvU67PyTTSFQllPUscJycsqwvaGuWmGXxoFlLv/
-	 hXbdu3WbjOzCOSEdfqUqG8Fe08MhMAuQtkdADD6u2sX5ionw7Ja6Q4rlbKqNHjX210fxT
-	 U38CFALhjQw0dVCLNOyOG178R42Me7b1tIKKnZhUzdLAg9Ziet2XoZyE/u/BAxTkJgetJ
-	 v4s8DdOX6OZ1fwbXt2x7yUx498zfGAJdsiHS+id+oFvcxEJEj/d2FSP/XyxXtkXE6fg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lB/Il5Xq";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796623257;
+	b=kru1UcFxtPzrmq+CnMg7srDgZVW7UcGPXcqKZf2Vych4NJf1WBGBW019w6HcBCTVYi1t
+	 lk5ComQSDmsBAobNrJhRcrbovXPnsoimhP3yQg5KWevZSskHdejfXllSpCDqY85Oas7va
+	 r6lh8HIIZL0m9yySUQx+1EOADNbCfD+r5N2ZrnsbLPvrZHPvzGHaCdll6aDK5NdJj3gGl
+	 gHwGbLdDB8vIv99ab604rbxQYPOgXsqR8x3vrWBWkhN5zE+vqqOrJbZD3G8GLS+yxdf43
+	 pQ0L/Y8OGkP3qfisoJZ0ksqGS8QY4x0RzMttZ00jyCkjxW0Hh7+97W6MMEplCzbLhuw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796623257;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=R5h443m9htFyNnluq05rDW5sp3XorBBdgcvTA+YMlFE=;
+	b=igxv4nZT29CK9Ee0sYBawl5iCTEioSaaZTQWPazfhaIsQaFoSaMs3rhrWW3MQHYVsgzp
+	 WeemdI9jMkK9tHgbfZLC6pEoTAxYqwZoVvkP/Y/btgKqGA7pKmZDtSKGmGXmG7VsK1Vyp
+	 XwNaltkHXnhmCivs/F5UCBuzwf37bJ3z4LAAgNeJLf1GwKxPC6A1iqXlTNpKajSotwyYJ
+	 JazrI9Xg37YQEaRbnl576zE07ARZNyMERV7K3A28CCPwsUS5Zw52sLzf3R6vpMocXjj/Q
+	 fyZsaF7yEJEUp80Zmj+QSsz9KtL2VBhmepD49WtDzHp7tVKgSYz/QE8h5brjvvDC7yw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jptl85eF;
+	arc=none smtp.remote-ip=115.124.30.118
+Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EF51606A321
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 05:58:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EF51606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77572606A31F;
+	Mon,  7 Dec 2026 06:00:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77572606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lB/Il5Xq
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5545be03b2so180025466b.3
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 21:58:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796623127; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YmnobxWzm8gVFmn0ZDr78m3nQv9jFBhevREtAuVNw/KUoO7yjMrHkdV5v4V0GeoHRh
-         Z+fVz8G7SRUvBVihtIymWs3XOL3Yohvcv5J2PMqF8PnK4AFPyBPs7Q+DLa47J1Vlz+pr
-         /VTu2q+GqrGkl+4b1xt2r8TGGxe5PHI/+RRhI/IJNInu7IERXf/ZB8oI4HqY3kb8WX7m
-         v3UqoYOzJfldbHYU9ubjeGksSFe9PxMGV7oS+2C9rQ9FdnKK3wYygVTW1Gi4Yiq4KTdN
-         g4g+tGm2WWFhjlmUwSL+Xjq0I+PZ6ukmxsN4F9TuudGVhWs/s4FWLF29abEpp8izKJ+9
-         X7Bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=DU4zCPf7LCQNw2db6eJj9EeRzfP9jzWe9aWoR6rvYio=;
-        fh=ImICf/qsnlRoVruq/s1MiP6C1v8KgUHEp6i9f0PxLM0=;
-        b=OqzanVWP675YESqKoMxJ82ToVQIl4PpEjZiU0lyX7yL/uynbVBc2oX+TFpOdqEIDI/
-         0D2zbxIVmVDZ8cFAVzoeDwZdbgEPDP6zhOLXE10dVEaqBfk2E/PLleh8zgWZuLIY7T4r
-         W27L3zq3QctU6W9EZQXxOHMM/05I9Iycu27Sslls4E4uNHqOPnzGO8CViRGQJzCsM9VH
-         UhBj4kpua6BS7LCvh2h3/xfl1RnLf+eU+/MEBs0y4gUMD22BEX/21Naj4yivLMC3vAMY
-         NZvsUxKtSCKB9QaLrFiUHXURqOVq6VnIjcq+UTfXVNA/p8TwlgZY/8PhE5f8VS3RV4WS
-         zbkQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796623127; x=1797227927; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DU4zCPf7LCQNw2db6eJj9EeRzfP9jzWe9aWoR6rvYio=;
-        b=lB/Il5XqvG6aXEivl9zctZnktrHll5SrORMvLcK0ylh07/fDoGitp4MR93R25ykiTS
-         pg8W53czMK9/LjX/ZTJf+0rIE5vRzyJtHVDmlS89iiag/E7U8uAk0D25yhzXxB2J3jzD
-         rIipO85EYSzxsx2xS4Kypgy8OgDzy8FHG5gsQ0RnHrG3CE7I9u53EveuQ5H4Y0E2CgVT
-         9Qo05/jD/fpdSRsZdQ/RKlUWvl5MN87aPkB+pxqzFiaqdZKd2wAwqRQNAAwJWnBrgbt7
-         faKl5HshHE3++fl95Y9JiR9/mBK2bhBdRKlfiEQ9YxWiA5ObhwUBH4QTwXh+7scrHSTZ
-         vwBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796623127; x=1797227927;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DU4zCPf7LCQNw2db6eJj9EeRzfP9jzWe9aWoR6rvYio=;
-        b=MkfvH/gzf4cbVmkoxui+FJFH7P9gnx9Hn7QI3Pi2skJ55mY2n81cb2/XIo2wSHWJGu
-         dex8Fb0oX309CcEEsPWuFUmYInKoUOwkXWlKmGh31SqmwgNToe1Bjc1cdFgvJzk/UYn/
-         S0AaGppYWimyGXQcX62fQy+nE7646Jnmvq5SdNvqORqSm5ULpUdx+wffAEv/jEJJGnkD
-         oRTH2EPgzckj4cXGbR9kLg7ho41+/lxvz5WS8OD2c1LNA8cw6v+BKV5NhZEj5oIm+F9a
-         s/LIK6UFZI5O0DEldiio6md3bvFwdVkWy/GgEdss6iKC62zkOwFuSUE9vRWCSdsbzKW2
-         mq7w==
-X-Forwarded-Encrypted: i=1; AL+hErGj+w33L+RxwnLZ6Phmp0/paUaKiwZtQ0c3goYk6fAVmRjMX8Jht/WcyCp+qkTtyrpw+knG8I8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/4bjUQ/CIgjsmsxLVa42/5+0BetPow6JZnlZ0IPfZkSzdFT61T
-	DBxSre0s1ayQjtUxONZHc07AyFynEFi/ygF8SWanx6sHRuqgOLICsE2n8Ca5mZeUQG1ivoINAGX
-	fnkY/xh4qq/9K4kRtKIDUBQT4w/rints=
-X-Gm-Gg: AZFdTZcMSd0ZbSynMD9UI3YIsrOf5q/w/VXFstHALdao1fxzQR1xMP5H6cLOf1/PSSM
-	QStuujQVwIJPyN177QbaT1s6U70kywQZKTvNyf//3D+iOX7XnTgHWuR+DvrLbTzmZ+8esNvnNnA
-	d0juoUVlvp8b1WyJ7CEbYRmmP8m9QCG/djH8k6X1GWIZ0F99CFK2v86edsuFKDfdG2I8MfOIftp
-	R/7XgRl2XhRJr9motp0eaF1vaU2jli4n7y6rG1UGIQRZYXXm/SOPwwrZ/WPOglN7LAd4Y+Rl6N+
-	7x82JeTP71+XX4d0p0B6jooCuozwjsFoVOP2lbgzFw6q/mCwzF4QSLhVfLahbslI7h7LjCCGlpe
-	enBwaIYelpZ+6ZUON7Buoo1JNkfd9kW/51wSyMw==
-X-Received: by 2002:a17:906:d555:b0:c51:24a7:deb7 with SMTP id
- a640c23a62f3a-c52619f67b3mr577663266b.3.1796623126657; Sun, 06 Dec 2026
- 21:58:46 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jptl85eF
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796623246; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=R5h443m9htFyNnluq05rDW5sp3XorBBdgcvTA+YMlFE=;
+	b=jptl85eFrLvGQOog+GSMrbAlJNpB6cS718u28ugr8cWEra0OcTZJ7JcN85OnUVGUbCU96tKAk6JKAOnT2gzhv3PNW1imcWoPdUjCpDXd15mUsP6UGST/nl2RJ6tmh+Z46BWiWxg8Je3OkYigQGf0ovniR6gGioIu1uvdz+7Se5E=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R661e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=82;SR=0;TI=SMTPD_---0XGOyQBW_1796623235;
+Received: from 30.74.144.138(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGOyQBW_1796623235 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 07 Dec 2026 14:00:41 +0800
+Message-ID: <9a082986-860c-4b46-9f87-00b04cd670e7@linux.alibaba.com>
+Date: Mon, 7 Dec 2026 14:00:34 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,34 +53,119 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206141144.713822-1-r772577952@gmail.com> <179656663468.3307.11499309691064967391@kernel.org>
-In-Reply-To: <179656663468.3307.11499309691064967391@kernel.org>
-From: Jiaming Zhang <r772577952@gmail.com>
-Date: Mon, 7 Dec 2026 13:58:09 +0800
-X-Gm-Features: Aa3M54oQdyP8xEGn82c2iF8aUnCS37qFcS5Zdzb6h8meydVLUzE4ShGGuukCfMQ
-Message-ID: <CANypQFYZ9o1h=cucM6On=NMk9uLRFsBoQ7SOJ1v_DPPe+xGM6A@mail.gmail.com>
-Subject: Re: [PATCH] netdevsim: bound port_count and num_queues in new_device_store()
-To: netdev-bot+sinfo@kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, Simon Horman <horms@kernel.org>, 
-	Cong Wang <cong.wang@bytedance.com>, Peilin Ye <peilin.ye@bytedance.com>, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 12/31] mm/khugepaged: check PMD support with the folios
+ locked
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org,
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-12-9aad65727632@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261204-fixes_core_3-v2-12-9aad65727632@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-<netdev-bot+sinfo@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=886=E6=97=A5=
-=E5=91=A8=E6=97=A5 22:17=E5=86=99=E9=81=93=EF=BC=9A
->
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
->
 
-The issue was found by fuzzing and the reproducer is created manually
-with assistance of LLM.
+
+On 12/4/26 8:50 PM, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> A collapse that races with chattr +j on an ext4 file can store a PMD
+> folio in a mapping whose maximum folio order no longer allows it, as
+> the maximum folio order can change once the page cache is empty.
+> 
+> ext4_change_inode_journal_flag() empties the page cache and then lowers
+> the maximum folio order under the invalidate_lock. But collapsing only
+> checks early, in file_thp_enabled() under the mmap_lock, and
+> collapse_file() merely has a VM_WARN_ON_ONCE() that the same race
+> triggers:
+> 
+>      madvise_collapse()                ext4_change_inode_journal_flag()
+>      ==================                ================================
+>      mmap_read_lock()
+>      file_thp_enabled()
+>      mmap_read_unlock()
+>                                        filemap_invalidate_lock()
+>                                        truncate_pagecache()
+>                                        ext4_set_inode_mapping_order()
+>                                        filemap_invalidate_unlock()
+>      collapse_file()
+>        page_cache_sync_readahead()
+>        xas_store(new_folio)
+> 
+> Consequently, on a nodelalloc mount, a write fault on that PMD folio runs
+> out of journal credits, resulting in SIGBUS and an ext4 file system error.
+> 
+> Let's fix it by checking again once we have the page cache folios locked,
+> stabilizing the maximum supported folio order. A MADV_COLLAPSE that loses
+> the race now fails with -EINVAL, like one that starts after the chattr.
+> 
+> While at it, drop the shmem related TODO+comment and just check shmem
+> as well, as proposed by [1]. This change was made possible by
+> commit eb92d97f7e6a ("Revert "tmpfs: don't enable large folios if not
+> supported""), which went into 7.2 along with the commit we are fixing.
+
+Thanks for the cleanup. :)
+
+> 
+> This has low urgency, as chattr +j requires CAP_SYS_RESOURCE.
+> 
+> Link: https://lore.kernel.org/all/12bac4614aa4b37490e92051d484f4f2cb215076.1789701677.git.baolin.wang@linux.alibaba.com [1]
+> Fixes: 8a088263a097 ("mm/huge_memory: remove READ_ONLY_THP_FOR_FS from file_thp_enabled()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: rework code; adjust comment and description ]
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> Reviewed-by: Zi Yan <ziy@nvidia.com>
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+
+LGTM.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
