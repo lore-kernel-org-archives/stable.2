@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649665;
-	b=qul1K2KKrcHxxpQwnbiwgMJjGwkYcDf84gP3xe52xqJEZpNirSrxMyuDezUrObSpfUYx
-	 n4tQybJ2EzHpQU3CluBxk8PBi80zt2phyBKIBa4aMqtexDx53vb5woqY7geW4JIR9cxzL
-	 q5I/x+Y/vnzjHZIJ/XpkOHKnr6TK7C0sSfyMsF217Fqiq49xdcXCgVo5mSMyy87laC34A
-	 t59/k5PIERg51wGWSU2DFNJDs1e9fh5uA+V9dVKADRyshk6d14602qNklqA3g4arEGCtm
-	 NPtDCssEs/QDHvm3yFp2fAD2gMFPl7PVhlzKic7kFB2OVJkO4im3ZlB0Fxd9VXqC+lg==
+	t=1796649667;
+	b=sO+VtzSQUC+NXL3rRM/5QaKDPpS6iZGXFYyqDRIUvmuuRwNsXoNr+ZpoTfSjVAJERPRg
+	 sNVRoSn4Ku9eyU9kHzCoN1P621Uhey4FuTeDG8mrqmp6H8hIGJdf7vR4Ais5kesCLoqDC
+	 ZpuqcYhQ7oKqM0zy6mKyx7cbB/c7auOV6KQr1oNyD/S+/aYgCwophTLnC3mSLBeekoz0W
+	 2lhT/AXmUNxjS3BbwZEfa+jFkw0xN5SXVL3RCwb+BlgVuRweQa7RCZduXL8Y4IMx+nkUP
+	 8MBHkmc4IT0f0zZ0X+m0xdsvjrPrnK+paA6mW3jCdqkykNjnOUMJZ1Emvz/g7imMQjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649667;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NTpaNDBAqhaOXJP5XREffuKNTqKYBijAYVtCkansaNQ=;
-	b=1VLIx44JQi7nwz0rW075Mad3QSdijs+xNpwVwPKYZCFUFnk1HZxgwGNU0Tzs+NDF/Paf
-	 89VGbkTkD0YBD2wUesCxxSerc54+rT3VpkjHiVFZ+gYHmvhlo75teKONZiTLuNrVsxK1u
-	 1BK7BOwTcRQ0HV5wdByOJBTXzIFkZA8dUi3In6Cgi5DAy7VyQ5NXebXmc0qCt0uuKQWUd
-	 f2BSmf7Td2FL3NgPZs/IFMLo8/WePxyufPllmx/3nR4PN2FSDgvwbWvGFf/nFWCx6j+EZ
-	 QSgxUwb50GMtEMiC2/ojBfIFmTTwfMxDPp/nH/hHtoN+RwUMiwT/zjGs7NIYRVKj1MQ==
+	bh=QHmQSG0CHSCLfYBcAsnyoYwsM0qTniVJoEbKq81M94Q=;
+	b=Z4RdECeoBMAq9PmwPmfEnp0VABnzEqKhpfOj0wOD5rReG7KUxqGo7L+7G1/cCBMyiJ85
+	 tl8CgNuD71d2qLrpJgmvXisqmygj+NCqGLtJtsulT5tcSzJeXkHVNjrADoKuqZIaA0n6W
+	 Fr27HrrvEb2oxomWnNIrmgcPQIJPJWa2KRuyAPZfciJ837G3YbCokmv7KZsB5u5qhilLF
+	 VqrejSp2ChuBXqf9P6Oqf+5/uLWPDZtQqResM8Yh14B+8qNR/pwujDiG8ZzewhngBVBE2
+	 ZIJ9xVBU88Gh7mUa7yFHEJg4eqg18ViCWGLJmDJw0ze11RmZXFz21XThyLPLjeOVK0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J3a8gEUw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m3BKcAgl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B7A606A322
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:21:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F47606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:21:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J3a8gEUw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1D021F0093B;
-	Mon,  7 Dec 2026 13:21:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m3BKcAgl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BEA51F00936;
+	Mon,  7 Dec 2026 13:21:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649665;
-	bh=NTpaNDBAqhaOXJP5XREffuKNTqKYBijAYVtCkansaNQ=;
+	s=korg; t=1796649667;
+	bh=QHmQSG0CHSCLfYBcAsnyoYwsM0qTniVJoEbKq81M94Q=;
 	h=Subject:To:Cc:From:Date;
-	b=J3a8gEUwFP7oGz5HeOqKSnZkYKoYfu87hPT0kKhueGrKV/UxuovL9wHYhqdtNnKy7
-	 BKFsjC8n6YXfPDj/af5CMbOqnWK8LiN1W5TpIqXA0A0m6zXdWnRAKKbXZEi+l+tpvs
-	 HY47TcISIQDtsk+SrsGP1B9auevCVghHuK0wm5MY=
-Subject: FAILED: patch "[PATCH] mm/vmscan: flush deferred writable TLB entries before" failed to apply to 6.1-stable tree
+	b=m3BKcAglRub0lc+ox2IJQGk2Dw+hQIqdkZFUuS1tF3/SA8bLCqaEkFacTh3Fnnu+z
+	 E26iVRKy7Uil9njAUH1b9A1WWr8FrIfnNN5db2h8n9uqkalxhUt2JCRSUyR5SpFkbF
+	 QEvUNFN8BWbKCWuMynC7RAHNuOsbj8eN8H75h2/U=
+Subject: FAILED: patch "[PATCH] mm/vmscan: flush deferred writable TLB entries before" failed to apply to 6.6-stable tree
 To: david@kernel.org,azpijr@gmail.com,hannes@cmpxchg.org,vbabka@kernel.org,ziy@nvidia.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Mon, 07 Dec 2026 22:20:53 +0900
-Message-ID: <2026120753-slacker-corner-e557@gregkh>
+Message-ID: <2026120753-handstand-submersed-2890@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x ca13678be3c2a07a903210d92c1ad8f4a9bf1c66
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120753-slacker-corner-e557@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120753-handstand-submersed-2890@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
