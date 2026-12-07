@@ -1,71 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651303;
-	b=2oZhbAyEPQimfxA+7acb1mbtCka+NT7WVt12TNx153qA4trn25xnfzz7sSHYstDOOXSL
-	 qFbv5X9M/6Fishr1T6wyJ/hqQUmhJW6GayMLbf3W+zjpwsgBa3WATH98R2XI6p0Al9w+F
-	 349JHgqtzsdMFo/eHpMb1qm/sHGR1QrI+QHG0K2R5SgdYi1S1WkKpBAuIUW9PKN9FYGwb
-	 0prdbUhQXE1iT3hwmukEweCRKpSbFVm9opdivNtMUyOKy4l5QOWVuW/G1RY1eHG0Ms1h/
-	 ijc1OkuOqij9BWXYYShDbUedTvbfqA50vkWCYjVifc4HUBKpeTXyYxSPLQY8GkWpDWg==
+	t=1796651382;
+	b=FsQHbOOqI18yA7dBUvKRSEEPn7AAJ13HwssLvw3kuq3U+dTOwXPHwj5r1Yn1jihmAbqx
+	 5Qh7kxoFbaJeaqkpEW/3KuO+gFaL1PaCMKR9H9NlPwBEL6IQpTkGkKtHDJBbA5EqPjnzD
+	 fGog5Noycs6DqKafBX5xGD2YD0stYWcH+tmCbtT3+X3d+so6shbjgJtkTgZk+BItcW3hn
+	 GWCjYxs5wZD6lZrGY622tfSFFthziAE3Q/YC5g9Eri9/k5i4ZJFqfeoQJYJCNJ2VW1abq
+	 nlazF6gut2Qc1vzU93fz/e/1WcH3nRRInEGLmSAf18jIcwZ51u2nHvcQ+gzPn0B4Veg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651303;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=5Pcl4QtCsaUMmF2UR8l+0uESIkvYAnkp7Urvnhk7jLw=;
-	b=sWCyCCbfHSOg90fLfltdsvdURuRC7Jd/mXs8VvpEbmDBEwgCbw/FaDF7Vwp++o0Y2ryJ
-	 0AK3CEVXbaFda+Nxo1KRgH6g/Oorlu/bO2bL72/MYZ4RKvEQklTLoAiKtLRifa0dIOwLX
-	 HH3trS/sLE0tI74e0ehA5NZnxJq7glZAe9hiRufy84XX9ULktN4tiq7ca3Eh3wyHqOwwJ
-	 Ef5X7r/c+hP3oCMlfCOUJtAhVpASmrNh5L33aYlMumEdyZ2ErBzlO+DjB1KtcH6PPVZxa
-	 ylB5uPaEJ7H3zlIKUV9/2AW/QHk0oGbBzAoqJYZhxTeatAMLR9XZDw+jQM8FGRRcofQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651382;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Da7ycG9csMP+fpUjRosdOWWteH8STFbXKXMfhRXfdNw=;
+	b=x32KW+QJ2cDYxGuCuZYPYdkGDrqmLfrsnodssYdHLGpJJ91CIFXnK0wVJqCKOeh3u9o3
+	 ZeiErL8nb4unxz57Ou9XUittnDbR9bQDBaW+8BnYJ5vMdZ7vrr0z7FtzIDScDnuUliwY3
+	 Kxdj0WtXsljGQX4nLYujkfbjG00Zm+HQd+e3IRbe6J/WGDIXQGdb5mSdazxoDapUuOciU
+	 05ORBuQwFPOH4B/MrY1Ug+MpDOGLIJRmKIodYoYo5iFP046HszoEuZaSOQWXPxKZgjIMC
+	 LHkYf+9tTfZSTEaXphXXKeFSZWLVtQkRVoteLuHp3TQpZUPbcQubLkSnU3LTHLJ+53w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XoJt6UyB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDpHddic;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A734606A31D;
-	Mon,  7 Dec 2026 13:48:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6806D606A32D;
+	Mon,  7 Dec 2026 13:49:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XoJt6UyB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA5C51F00A07;
-	Mon,  7 Dec 2026 13:48:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDpHddic
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA5251F0093B;
+	Mon,  7 Dec 2026 13:49:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796651303;
-	bh=5Pcl4QtCsaUMmF2UR8l+0uESIkvYAnkp7Urvnhk7jLw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=XoJt6UyBw/vONSmGauBkLBtQScVggAzBXgUN19B09YoqbZBjr9/IFsqWllV8IGi0b
-	 FQjDYRg0y9Oetjv0aqYgFhYlkmICercZiH5VH8y8mWRLyLwfISOAjgnFBJc4U7HcSG
-	 YvBPNXPpyYpUa5v9I9tjqJZ/Qa2qT4fB0L9TZsb74HU6bsS02crmXf56iXfyt082hQ
-	 ZAcZ2DFu+DbcazLL0C//TuP3zA9JD1usaOiBCT7lHKZ+QnGJmk0lqbfwqIJBpXaBim
-	 f9uYzVO/zcf0KSZWtkPSBsh97BgHcjF1cjqROVjN/aI1gqVldXOe06/RbOuknwf1s5
-	 iGFJd6zI3Moww==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xaZ4m-00000008AlP-1X6F;
-	Mon, 07 Dec 2026 13:48:20 +0000
-Date: Mon, 07 Dec 2026 13:48:19 +0000
-Message-ID: <86ecbtw6ak.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: Oliver Upton <oupton@kernel.org>,	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,	Zenghui Yu
- <yuzenghui@huawei.com>,	Catalin Marinas <catalin.marinas@arm.com>,	Will
- Deacon <will@kernel.org>,	Mark Rutland <mark.rutland@arm.com>,	Karthik
- Bhargavan <karthik@pereq.eu>,	=?UTF-8?B?Q2zDqW1lbnQ=?= Blaudeau
- <clement@cryspen.com>,	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,	stable@vger.kernel.org
-Subject: Re: [PATCH v4 2/5] KVM: arm64: Load no-access permissions when S1PIE or S1POE is hidden
-In-Reply-To: <20261202-nv-tcr2-v4_send-v4-2-6baf9cfdae8e@pereq.eu>
-References: <20261202-nv-tcr2-v4_send-v4-0-6baf9cfdae8e@pereq.eu>
-	<20261202-nv-tcr2-v4_send-v4-2-6baf9cfdae8e@pereq.eu>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1796651382;
+	bh=Da7ycG9csMP+fpUjRosdOWWteH8STFbXKXMfhRXfdNw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kDpHddicn3OaeZkrxboJ0iSGjWdHjDJYxYLdOBJqR0BsKY73Q6QqyiA6AZOqQYzBB
+	 xBGOWNAoI88WRRZH5AE6w58MfedTPeGxcjSFFhn6jhUtcP3GHraRwGTFeFXqRDIrV4
+	 fVZomyQmbteqjbK8RobrlhMPgUb/NuXZ7FDLuLiG5Xa17PJetyPvUm7qCQTo8mNjpe
+	 CpTw0V8wsL6+FuBg2iaVjqM6OeCus25VJMx1uobdJa+wvul6KpVc5ZmR6PYA6/6LqV
+	 tf69zLf6ck1JjcXLVAvU+SlaoHqJvPlbBK7D+E5oKXkprbquRJ/Hq8GwmaCXfI5Ntb
+	 jf8aaG3Cvrz0A==
+Date: Mon, 7 Dec 2026 13:49:40 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, kernel-team@meta.com, linux-mm@kvack.org, 
+	cgroups@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH mm-hotfixes] mm: memcg: move nr_pages on reparenting even
+ when MGLRU is turned off
+Message-ID: <axa5F__BzAO1J3nu@thinkstation>
+References: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
+ <axY59QWm-COPkVam@chrisdown.name>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,175 +65,27 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: dan@pereq.eu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, karthik@pereq.eu, clement@cryspen.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axY59QWm-COPkVam@chrisdown.name>
 
-On Wed, 02 Dec 2026 10:08:57 +0000,
-Dan Carpenter <dan@pereq.eu> wrote:
+On Sun, Dec 06, 2026 at 08:45:41PM -0800, Chris Down wrote:
+> Hi Harry,
 > 
-> A VMM can offer FEAT_TCR2 to a guest but hide FEAT_S1PIE or FEAT_S1POE,
-> for example to keep the VM migratable.
+> Thanks, I see the warning in lru_gen_exit_memcg() and the skewed nr_pages
+> left behind on the parent and have verified that this fixes both.
 > 
-> But the complication is that the guest can still write to the PIE, POE
-> and E0POE bits in TCR2_EL1, and when those bits are set the CPU uses
-> the permission registers.  So the guest runs with the permissions that
-> another VM left in PIR_EL1, PIRE0_EL1 and POR_EL1, or with the VMM's
-> POR_EL0.  By checking which accesses fault, the guest can work out
-> another VM's permission settings.  This is a kind of small information
-> leak.
+> As such feel free to add:
 > 
-> Currently, KVM doesn't save or load PIR_EL1, PIRE0_EL1, POR_EL1 and
-> POR_EL0 for a guest where S1PIE or S1POE is hidden.  After this patch,
-> KVM switches these registers whenever the CPU has the feature, even for
-> a guest that doesn't have it: PIR_EL1, PIRE0_EL1 and POR_EL1 when the
-> vcpu is loaded and put, and POR_EL0, which the VMM uses, on every guest
-> entry and exit.  For a guest that doesn't have the feature, KVM loads 0
-> instead of the guest's value.  A permission of 0 allows no access, so if
-> the guest sets PIE, POE or E0POE anyway, the accesses all fault and the
-> information leak is gone.
-> 
-> Fixes: 58627b722ee2 ("KVM: arm64: Make PIR{,E0}_EL1 UNDEF if S1PIE is not advertised to the guest")
-> Fixes: b86c9bea6349 ("KVM: arm64: Save/restore POE registers")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Dan Carpenter <dan@pereq.eu>
-> ---
-> v3: Load no-access permissions instead of trapping TCR_EL1 and TCR2_EL1
->     writes, as Marc suggested.  This also covers nested virtualization, so
->     the follow-up patch for it is gone.
-> ---
->  arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 40 ++++++++++++++++++++++--------
->  arch/arm64/kvm/hyp/vhe/sysreg-sr.c         | 15 +++++++----
->  2 files changed, 40 insertions(+), 15 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> index 4a008c8a696b..ca9c2f6ae5da 100644
-> --- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> +++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> @@ -17,6 +17,7 @@
->  #include <asm/kvm_mmu.h>
->  
->  static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt);
-> +static inline u64 ctxt_s1poe_val(struct kvm_cpu_context *ctxt, u64 val);
->  static inline bool ctxt_has_accdata(struct kvm_cpu_context *ctxt);
->  
->  static inline struct kvm_vcpu *ctxt_to_vcpu(struct kvm_cpu_context *ctxt)
-> @@ -60,7 +61,7 @@ static inline void __sysreg_save_common_state(struct kvm_cpu_context *ctxt)
->  	*ctxt_mdscr_el1(ctxt)	= read_sysreg(mdscr_el1);
->  
->  	// POR_EL0 can affect uaccess, so must be saved/restored early.
-> -	if (ctxt_has_s1poe(ctxt))
-> +	if (system_supports_poe())
->  		ctxt_sys_reg(ctxt, POR_EL0)	= read_sysreg_s(SYS_POR_EL0);
->  }
->  
-> @@ -117,6 +118,21 @@ static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt)
->  	return kvm_has_s1poe(kern_hyp_va(vcpu->kvm));
->  }
->  
-> +/*
-> + * A guest can turn on TCR2_EL1.PIE, POE or E0POE even when the feature is
-> + * hidden from it.  Give it permissions of 0, which allow no access, instead
-> + * of whatever another context left in the registers.
-> + */
-> +static inline u64 ctxt_s1pie_val(struct kvm_cpu_context *ctxt, u64 val)
-> +{
-> +	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : val;
-> +}
-> +
-> +static inline u64 ctxt_s1poe_val(struct kvm_cpu_context *ctxt, u64 val)
-> +{
-> +	return ctxt_is_guest(ctxt) && !ctxt_has_s1poe(ctxt) ? 0 : val;
-> +}
-> +
+> Reviewed-by: Chris Down <chris@chrisdown.name>
+> Tested-by: Chris Down <chris@chrisdown.name>
 
-I'd rather we leverage the concept of effective value for a register.
-It is basically what you have here, only taking a register number
-instead of a raw value. I came up with the following hack, which I'm
-happy to squash into the patch if you're OK with it.
+Thanks a lot for quickly reviewing and testing it, Chris!
 
-Thanks,
-
-	M.
-
-diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-index 2a99b1cec8baf..459f89620863f 100644
---- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-+++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-@@ -114,14 +114,14 @@ static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt)
-  * hidden from it.  Give it permissions of 0, which allow no access, instead
-  * of whatever another context left in the registers.
-  */
--static inline u64 ctxt_s1pie_val(struct kvm_cpu_context *ctxt, u64 val)
-+static inline u64 ctxt_effective_s1pie_reg_val(struct kvm_cpu_context *ctxt, enum vcpu_sysreg reg)
- {
--	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : val;
-+	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : ctxt_sys_reg(ctxt, reg);
- }
- 
--static inline u64 ctxt_s1poe_val(struct kvm_cpu_context *ctxt, u64 val)
-+static inline u64 ctxt_effective_s1poe_reg_val(struct kvm_cpu_context *ctxt, enum vcpu_sysreg reg)
- {
--	return ctxt_is_guest(ctxt) && !ctxt_has_s1poe(ctxt) ? 0 : val;
-+	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : ctxt_sys_reg(ctxt, reg);
- }
- 
- static inline bool ctxt_has_ras(struct kvm_cpu_context *ctxt)
-@@ -218,8 +218,7 @@ static inline void __sysreg_restore_common_state(struct kvm_cpu_context *ctxt)
- 
- 	// POR_EL0 can affect uaccess, so must be saved/restored early.
- 	if (system_supports_poe())
--		write_sysreg_s(ctxt_s1poe_val(ctxt, ctxt_sys_reg(ctxt, POR_EL0)),
--			       SYS_POR_EL0);
-+		write_sysreg_s(ctxt_effective_s1poe_reg_val(ctxt, POR_EL0), SYS_POR_EL0);
- }
- 
- static inline void __sysreg_restore_user_state(struct kvm_cpu_context *ctxt)
-@@ -257,15 +256,12 @@ static inline void __sysreg_restore_el1_state(struct kvm_cpu_context *ctxt,
- 		write_sysreg_el1(ctxt_sys_reg(ctxt, TCR2_EL1),	SYS_TCR2);
- 
- 		if (cpus_have_final_cap(ARM64_HAS_S1PIE)) {
--			write_sysreg_el1(ctxt_s1pie_val(ctxt, ctxt_sys_reg(ctxt, PIR_EL1)),
--					 SYS_PIR);
--			write_sysreg_el1(ctxt_s1pie_val(ctxt, ctxt_sys_reg(ctxt, PIRE0_EL1)),
--					 SYS_PIRE0);
-+			write_sysreg_el1(ctxt_effective_s1pie_reg_val(ctxt, PIR_EL1), SYS_PIR);
-+			write_sysreg_el1(ctxt_effective_s1pie_reg_val(ctxt, PIRE0_EL1), SYS_PIRE0);
- 		}
- 
- 		if (system_supports_poe())
--			write_sysreg_el1(ctxt_s1poe_val(ctxt, ctxt_sys_reg(ctxt, POR_EL1)),
--					 SYS_POR);
-+			write_sysreg_el1(ctxt_effective_s1poe_reg_val(ctxt, POR_EL1), SYS_POR);
- 	}
- 	write_sysreg_el1(ctxt_sys_reg(ctxt, ESR_EL1),	SYS_ESR);
- 	write_sysreg_el1(ctxt_sys_reg(ctxt, AFSR0_EL1),	SYS_AFSR0);
-diff --git a/arch/arm64/kvm/hyp/vhe/sysreg-sr.c b/arch/arm64/kvm/hyp/vhe/sysreg-sr.c
-index b06d85cb085a3..457785d9b53a6 100644
---- a/arch/arm64/kvm/hyp/vhe/sysreg-sr.c
-+++ b/arch/arm64/kvm/hyp/vhe/sysreg-sr.c
-@@ -138,15 +138,12 @@ static void __sysreg_restore_vel2_state(struct kvm_vcpu *vcpu)
- 		write_sysreg_el1(__vcpu_sys_reg(vcpu, TCR2_EL2), SYS_TCR2);
- 
- 		if (cpus_have_final_cap(ARM64_HAS_S1PIE)) {
--			write_sysreg_el1(ctxt_s1pie_val(ctxt, __vcpu_sys_reg(vcpu, PIR_EL2)),
--					 SYS_PIR);
--			write_sysreg_el1(ctxt_s1pie_val(ctxt, __vcpu_sys_reg(vcpu, PIRE0_EL2)),
--					 SYS_PIRE0);
-+			write_sysreg_el1(ctxt_effective_s1pie_reg_val(ctxt, PIR_EL2), SYS_PIR);
-+			write_sysreg_el1(ctxt_effective_s1pie_reg_val(ctxt, PIRE0_EL2), SYS_PIRE0);
- 		}
- 
- 		if (system_supports_poe())
--			write_sysreg_el1(ctxt_s1poe_val(ctxt, __vcpu_sys_reg(vcpu, POR_EL2)),
--					 SYS_POR);
-+			write_sysreg_el1(ctxt_effective_s1poe_reg_val(ctxt, POR_EL2), SYS_POR);
- 	}
- 
- 	write_sysreg_el1(__vcpu_sys_reg(vcpu, ESR_EL2),		SYS_ESR);
+I'd keep the tags with Qi's suggestion adjusted (as it's a trivial
+change).
 
 -- 
-Without deviation from the norm, progress is not possible.
+Cheers,
+Harry / Hyeonggon
