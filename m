@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650802;
-	b=GW7ULPUITGJi0GZu6/6qkcAvt9xmDijAEHurvbpS9tbrRlCfCt5ykYvMsSEFyOgng6sA
-	 mv3sdciO0q/+FB9MCDVqFgohMMb7eZt+aiJI32wFMYy1GnKMSbC1mg/nYt3xXS9KXXrZk
-	 SdxiPu5mR+Yr18zpnIpv3xfjtKw1RnpJl0PQRMQ0B1+LIh+rx5nHBVon9AoMvIdTVVIgQ
-	 30WzsjgwnYr0d6BFQc9Eh6+33lcX8Q7+IrxYQmRiQhhN2gEABLFwU8+B9jdoeE0S8M7JW
-	 ndmQcSgFkHVWy/FsPuf9C98esu6r2J7bvRV77QDwgh0CgyOxXOETebhaL7qeow3Xu5w==
+	t=1796650808;
+	b=JGb9JBxQgTdFbW0bZL+CByLLIb8nqHnSdTTsoZhYK+lviOnuI5cbFOqO6BrW+3aN51h/
+	 48uXKL+yht+qugGGmenCxwPbk9gaJffmNYvYPoDSSZbcF92SDIy+ZUQvC6hRQzeLcWA0q
+	 OWK8w5LgiORR/7zhL2x9l2aDasIxkWaBwCPN46iGqmA5IjzbyfyU980GLrkwr404FfPfA
+	 /hHNAKeKbeQrUDWavxB/Sbyh/5kdeMnHurSwBal398xOllsHRbJ6KH2JzWoPd+SIfGs4k
+	 /x8G1sEIVb1Hy0tajfd6foRiMxpK3y8ULqeIaWj3JhE9yCPYdYhMl9gr6du9y6T9aQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650808;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=uwcjz3Bmz7b54GFkQpO9jxUh28aWX7bIPh6Gqc1yDk8=;
-	b=huerTipUAH6FJ+oSY/S3O3KZ39T6rFVXPpJWIoA0wbMrbK0z9FnNvEQdbsuVxr2QX98r
-	 E4STVY5MPFxZ3oQoPqiZVKO56O/spEiStsQ5SHBSZ9RTRKNq6Ge6b4kZzdjEScDhw7VwC
-	 Fzlp1AwtCR85TDh8BP5UlGkCUTFIeUzdPoMdOY4/YTE8ii5hadC2CmoDCSCTvBHoUMu03
-	 WpRmKs9YsHK35LtaQK/f/0QELdNk8ad0W7Ycdi+pvZHPintYYzsMmqwSe++ERUsh11fsH
-	 9J/dLc3lDCcpZGVA1Jmrf3mi9ev3wS6FyRxgU4poflb182yF0wkI34bhMkLG+7D/3Ew==
+	bh=3qWo7PoukdayVdUQlBPapDabBkZ12SJ48tH6bnPsZuQ=;
+	b=p5S9pLYo+Rd8vs1IAByrfT56kNF4eleA9r0FAKDtOtnqQwAUyKUaLcVsaiwUhwo5cfO0
+	 2UNcu7AGE54eKuwJdV21i4H+Bksh9IEvck66g+l+xN0VaMR0hQBIOQdxOqEgWYCmp80gQ
+	 mkhiAS5W8FZP7ujXUgOG4QhR83jPyov35DfWX3PZYqAQpof30oTwP0j+G2pzTT4kvIr4W
+	 N8hMJAwaqdvR4U9t34Az55L8Z0QNFRU7d3JWVktGNXEg6+ZSq2jMOTqeTbTPRF/GhJgys
+	 RBnjMoVeFTwIQQHTe9yKLw1gPzG65j0Oj63kmVBwnkFXdVPqWObepCDsaTq3luVY2yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxQeCBv3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOKndukZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79DB9606A31F;
-	Mon,  7 Dec 2026 13:40:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A65BA606A33F;
+	Mon,  7 Dec 2026 13:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxQeCBv3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 508C01F00A07;
-	Mon,  7 Dec 2026 13:40:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOKndukZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA9121F0093B;
+	Mon,  7 Dec 2026 13:40:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796650802;
-	bh=uwcjz3Bmz7b54GFkQpO9jxUh28aWX7bIPh6Gqc1yDk8=;
+	s=k20260515; t=1796650808;
+	bh=3qWo7PoukdayVdUQlBPapDabBkZ12SJ48tH6bnPsZuQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AxQeCBv3fcO3ZsaRVp//EZeAXcZBu6ZZE4svmofrfo4Vgf43WOfxyD1FBiBrvgISQ
-	 dGrlKHbXQsJyREO10VKqipW7h+eu4vW0DZl0HMGRwj3P4/nxzqnZBX8XDyZ+yggkqk
-	 KKxrCM0B8X7ZEc8YcMftBWMRPMxKa9/2vdK2svBqPnOAh3y7YKSvdItJq7CWU5t4AS
-	 oepG4pGgeiqR8bIhopKQxvRaBnLV4NdvExO+5p7C4p8OG5Av4ggEdmT5g9TP9JGCPg
-	 G8kZ9w9GPB8lcfW8RQJjVaeKzAMuVIVCD17pQlMhh5vWdxv/jQgFtbsAKWT6zoKIzh
-	 qhIAhpYUIKzyw==
+	b=AOKndukZ+FotAfURcdo+nafcdMhgxSws90WajrxnI8bySF6/Dpqm4d+aFXhR5Oray
+	 1+P64FBgeiffI8MImHMF1otmK9+C34BdcxRCqMyL2qm9zYMfbMDANUe4igWb0AqlVv
+	 xS3nLGt3Sv3kdrRrJNfwcu5YN7RfG9wzm/KZI8oBbF9C1cXnzuq60UvSbN9favmp6V
+	 IkHogd+AzI6/WGXHjAsSmKp1q6X4WWRoTXAMWYPMTX/hcVwFF3Ub4HxyGyxsAN6r3t
+	 i3ONVbWldzYWuq7/8Mn+L/lBi/3MUWi5evZkfzPQUPvt60WvM9Mk99Vu+Tuz77D7R4
+	 wsHSu8uAoJaOw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Harvey Hunt <harveyhuntnexus@gmail.com>,
 	Paul Cercueil <paul@crapouillou.net>,
+	Harvey Hunt <harveyhuntnexus@gmail.com>,
 	Miquel Raynal <miquel.raynal@bootlin.com>,
 	Richard Weinberger <richard@nod.at>,
 	Vignesh Raghavendra <vigneshr@ti.com>,
-	linux-mtd@lists.infradead.org,
-	linux-mips@vger.kernel.org
+	linux-mips@vger.kernel.org,
+	linux-mtd@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 01/10] mtd: rawnand: ingenic: Fix BCH_BHERRn register offset in jz4725b_correct()
-Date: Mon,  7 Dec 2026 13:38:54 +0000
-Message-ID: <20261207133948.3527519-2-lee@kernel.org>
+Subject: [PATCH 02/10] mtd: rawnand: ingenic: Return corrected bitflip count in jz4725b_correct()
+Date: Mon,  7 Dec 2026 13:38:55 +0000
+Message-ID: <20261207133948.3527519-3-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207133948.3527519-1-lee@kernel.org>
 References: <20261207133948.3527519-1-lee@kernel.org>
@@ -67,35 +67,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Each 32-bit BCH_BHERRn register holds two 13-bit bitflip indices, so
-the even-iteration branch in jz4725b_correct() reads one register per
-two errors.  Using BCH_BHERR0 + (i * 4) advances by 8 bytes per register
-instead of 4, reading the wrong BCH_BHERRn and adjacent interrupt
-registers for i >= 2 and corrupting NAND data.
+After correcting bitflips in jz4725b_correct(), ret still holds the 0
+returned by jz4725b_bch_wait_complete(), so the function always returns
+0 instead of the number of corrected bitflips.  This prevents the MTD
+core and UBI from tracking corrected bitflips and scrubbing degrading
+blocks.
 
-Index the error register at BCH_BHERR0 + (i / 2) * 4.
+Assign ret = errors after completing the correction loop, matching
+jz4780_correct().
 
 Fixes: 3e6ac2ad90b3 ("mtd: rawnand: ingenic: Add support for the JZ4725B")
-Closes: https://sashiko.dev/#/bug/linux-b26b7ca0-2e90-4e2c-8a1d-90642d1ffb85
+Closes: https://sashiko.dev/#/bug/linux-5dc2808f-fde8-49c6-bb9d-c4a5661ec11e
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/mtd/nand/raw/ingenic/jz4725b_bch.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/mtd/nand/raw/ingenic/jz4725b_bch.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c b/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
-index f2e048efe91c..7e0e4c9c43b0 100644
+index 7e0e4c9c43b0..d8a1305426e2 100644
 --- a/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
 +++ b/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
-@@ -255,7 +255,7 @@ static int jz4725b_correct(struct ingenic_ecc *bch,
- 		if (i & 1) {
- 			bit = (reg & BCH_BHERR_INDEX1_MASK) >> BCH_BHERR_INDEX1_SHIFT;
- 		} else {
--			reg = readl(bch->base + BCH_BHERR0 + (i * 4));
-+			reg = readl(bch->base + BCH_BHERR0 + (i / 2) * 4);
- 			bit = (reg & BCH_BHERR_INDEX0_MASK) >> BCH_BHERR_INDEX0_SHIFT;
- 		}
+@@ -266,6 +266,8 @@ static int jz4725b_correct(struct ingenic_ecc *bch,
+ 		buf[(bit >> 3)] ^= BIT(bit & 0x7);
+ 	}
  
++	ret = errors;
++
+ out:
+ 	jz4725b_bch_disable(bch);
+ 	mutex_unlock(&bch->lock);
 -- 
 2.56.1.915.g69d5ec7298-goog
 
