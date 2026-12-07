@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662203;
-	b=wI/e1oXJdgkIxvOglFwxO09K2o6XctPBcwgcs7YHI4SZY7Ta6NVoXLEkSpBSTZ2PsIe1
-	 eP3swITmbX3+71zpcz94PCc+9ibyAuLPutQ+6wRQaUfoQgwzygpLU7d4mYElCcGbhN9zu
-	 P5BXKS4Nc2GMJdfB3tOmGrnG2KdWZkVLfTXFHa+DQzCQKGzcbvQSLMiwCz/01G2TOyYgv
-	 T/6rQSKJyKYtY9tZp4x4DkTx1JFDi90xSHpAepKB5+Bgbe3Ev2idGvgedW2SSTimJulNM
-	 qIwJWFOuTkwdhe3qtgGPgEvZ3O9/OOnotOIWBCF6Wumx50mMiMN2jNC1hwSyA/ZKKRA==
+	t=1796662206;
+	b=4RiS2xvvcjUQNRYLVVEJm9Iv+CJnGiK1tp6kD+wMn5dClV35HRY9zWwLH7kGFIQj/Kzc
+	 MQfNYm1W88fkotFUicFaEPHNUuiI43SrIq1MmqpO8ehy/iopxahE/xRfxu2WDBHxXHeL7
+	 1AL91Y0WDb0VqMdOjxti4jr8Y6VtM5elmspl7J/cqmW4ydNN9BtmhQd3YolhPbnj+2sKd
+	 JBVOjxV/cu5vNwGPUIprAWm8HV6p3vN6DFNZL7AnmZlfuOFCEVWg4CVv0zN9rwXWQbDqk
+	 YXGuuiqUz6rScM0I+SQWfBlG3oJxzqaa5wxDA5ANlLVRd1HuzixiWBS/qm/tSE8i+/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662206;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=GuFADAX54CiKM6Wx2nDVZIMr5CavPX+EVGnTAkiAwm0=;
-	b=ZXMNIcpB0Y8J0RH4JwRpbXzkIEjODRScio1WcNbKhbvfverOgBq1EebTcZk0Sp/0xqea
-	 4otDS9zTMPsJbB4WT0oYOYcY4eM9zy0A95TCwFQFsj525UU63fCTAiSq7FjzH75TdWkq4
-	 ZAW/ly73+CGL9i7HqOzVd+Yz5o+ASUXgIK4gon4zQpzlPwNCydZ69MRvJa2KvvuqqW1Ir
-	 K0AIjSe6iegCzlYBGPW/wy6TtWSykvAr0e+yl9oYvLYUQS7CK+s+iQbziRrYe+YXWrogl
-	 JUjyyk2rPe+yboOm/Lz+ADaMOEMsnGD9Hj27ik6MlufAGVa63GCP9++9akPeCQgXVRA==
+	bh=z0Z/UpmKKUqENmWbulhRf2VIx/LfypHjLzEZWEkIwPg=;
+	b=iymw2N27ef1G08cmnfaDvUDqS/lXaT02EHxAtIkNICTTvGJ+a0IIx53UNoa9ZBNRQbCr
+	 B1YoSLk6xNMx7U4i/Biz4mfelHMwqYRpsXrxCdFCCYAoRnmB0iclgrCgHQJEZ7skx4VhC
+	 9nsSlE7WoC5Cq3PevO1akL+tiWaytfMKJButaQ+41ergyCF4qP7YekTT9aJ3kmm4ksTuv
+	 b7/CPfmB3dZIhsGigaK9CQlsVWEMhSSp4YmsHYgmvPUKIIAZkc2HWmBIQy2I1JMS14/wl
+	 r6iW35DcnnVZFqvxnd7aHFbIwzsau8T6YCCXWsinkack+4SM/5PjyP1EaxhU63vNBew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+RrHxYq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kq2eS+sf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DE772606A321;
-	Mon,  7 Dec 2026 16:50:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 534F1606A326;
+	Mon,  7 Dec 2026 16:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+RrHxYq
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 45FEC1F0093B;
-	Mon,  7 Dec 2026 16:50:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kq2eS+sf
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9FAA61F0093B;
+	Mon,  7 Dec 2026 16:50:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796662203;
-	bh=GuFADAX54CiKM6Wx2nDVZIMr5CavPX+EVGnTAkiAwm0=;
+	s=k20260515; t=1796662206;
+	bh=z0Z/UpmKKUqENmWbulhRf2VIx/LfypHjLzEZWEkIwPg=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=C+RrHxYqiHoh8NEWBQ3WFnYmLHnR13wohQ+RlP0LMNygGGvXlWnusKpUwE0fjZNl2
-	 TlNW1HieRGm+EsgRTgd1rRIcXA4+nrNFSiCEbMUkTqZOvGi2fT+CPS16RBRmA3gtFi
-	 AhC8fEFDKW1/ShSoZeQuceFhvSsTTGf5OItOBfT5KRldnzQfMpDOzLYlSbctd0HeRw
-	 xncWAGkz3dRsQgHmH4SvuXgxa/kYr3V4/9NjuxqMtZP5qMBCqfRaxwY3AcaJ1e7jlI
-	 6vQyX7j0eKQvnT3dOFWqVj5Z/+IKjKpfqCMumf4sfFq//wIk1Rrz0M/IPMedRjafOu
-	 etUYZksYNsxPQ==
+	b=kq2eS+sf3rcJ42K3NRQLDwnRjIHpZF9gU+7bTPAU3LvSecv0kIWhx5z4pFPmjroF+
+	 sK7UEb1s0d1FH+zYF3cyFNQQsrprLbkxe1LZVORYT/u6THFS7YqQIdw1RLzGJDuQhY
+	 SXab+6xbreVZMHcn34K01w4gG/iCIn0S+RmyPoTiikJxNTQVPF48n5Uzz1vpO1D4Dk
+	 sTPTqt0EzAOT5LZEMmRofpDn99v74HQajAgGdn0JeCsOpl7AzAUmSJbR+59wH65jqK
+	 0/Z3A2rqe6T5vSF15uahcAKeKDfCtDQmFn886ZbHwXFaT7IER7jQglEXHVY7rRUZ6+
+	 wNqG4jovieOSA==
 From: Nicolas Schier <nsc@kernel.org>
 To: Nathan Chancellor <nathan@kernel.org>, HONG Yifan <elsk@google.com>
-Cc: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>, 
- Masahiro Yamada <masahiroy@kernel.org>, Richard Weinberger <richard@nod.at>, 
- Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
- Johannes Berg <johannes@sipsolutions.net>, linux-kbuild@vger.kernel.org, 
- linux-um@lists.infradead.org, linux-kernel@vger.kernel.org, 
+Cc: Masahiro Yamada <masahiroy@kernel.org>, linux-kbuild@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, kernel-team@android.com, 
  stable@vger.kernel.org
-In-Reply-To: <20261204232102.1380500-1-elsk@google.com>
-References: <20261204232102.1380500-1-elsk@google.com>
-Subject: Re: [PATCH] kbuild: avoid recursive make headers when HEADER_ARCH
- is set
-Message-Id: <179666028251.634644.11000162281106441279.b4-ty@b4>
-Date: Mon, 07 Dec 2026 17:18:02 +0100
+In-Reply-To: <20261203191820.2576904-1-elsk@google.com>
+References: <20261203191820.2576904-1-elsk@google.com>
+Subject: Re: [PATCH] kbuild: serialize scripts after scripts_unifdef
+Message-Id: <179666029019.634644.7658809424373409366.b4-ty@b4>
+Date: Mon, 07 Dec 2026 17:18:10 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,31 +62,31 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-96b3f
-X-Developer-Signature: v=1; a=openpgp-sha256; l=736; i=nsc@kernel.org;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=710; i=nsc@kernel.org;
  s=20250924; h=from:subject:message-id;
- bh=55VE46ndIiNHYhjsUznvKi7Tn79UOrtkJ9kuKJxB6rY=;
- b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrFtw9H1CoHIGZQuRSkaF5HuQATAxJQy6N9wFIE
- DrlHPPjfpiJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCaxbcPQAKCRAHUgpwFiYS
- aco2EACeqY7S0jqbkCFm8bkNw6C4egWheS1GHY+0aVPtzY8uF9RrDtU+1d5qaXi/iBLJnXTfdrC
- vBmBdX15kJx/E+Ekj5qgd0La6kT/8VQfuxwJmASniu80MRb+v73CVE6I6BBIQX7TiPjHkrGL+S8
- U/5Co4XAsSoMLBCwF10zMCdLgWPzeL+Qg1t9XW5rdIMHqlJxAM2TbqXJgXbsx9zh5g5PTLB06cH
- NY13d8qKy69Wt4MUxJ0FY4V0nVLoC1TB/4kvFFMU9jF3dvYjzfdGgUj3Bmzs6Ik9cZHuaL9RiWP
- N6PikvlFGKePGSCT43GpVqrj/42LRG3SU3LpbZd6EaS2Fb5Sed9i/MxepWQ9IvdJ4eI+HEkm4jQ
- z2Yie7Yk0bp3s2V4liZmE1BbtDxR0KtxCFmDsOt3DAJu1E7NBdYfLomWtoepJjJgrfRLGZk739n
- s6btiTUMwU2ywNL1Lm+9YNA9HI8Igf0y3CxrU3w0NcNqYYJazjD1Ef4/QF/sxdH2jE9PuP1DosX
- xIdln99NrYtSEEp+82Tvyzm8B8Ha2fyBhD210rjp7+NLsQ/kQWonwzUoQk3yG7zO1/vMuIYzkeG
- 428EJVie2k7fLoCRuMkurLjANXAh67pMADmHv5DdRNFNY5cKXYx4YtG6wnC3ia9nJ29MzMwxDW3
- HSBvWU3yS3clDsQ==
+ bh=APkGEHZby9NdJDnBe+pxpMW/0UUaSqowb6bD5V1AG6E=;
+ b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrFtxDYEAUcbgyTRMBd8ssi5CVDZY9cIt7eav4Y
+ gzAg96aiUqJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCaxbcQwAKCRAHUgpwFiYS
+ aWK3D/9br23wVazoBlGqUWYvWa1ChSUApa6GECt/c3FneQl5waDbAfj+HEei38uF3bW+qfjKGOo
+ k9DktztGVUYKhWDNIJHRV4ZBLBAdPuSmE/v9BDWsmyQAJIFIgpBTCXYyzmaYcGdLzm9Tqj6QERs
+ XtKv3JNwlusBSY1Zn9GuU4HyEr5DNUQYxR0wet9hczL2IbYxcSd+n1duQ+xWmra92Kc4ZutE9Ux
+ U/RWUIKXuVXkEjRU67dabNZXymOavqY9wNfxoSolUG8j65Lhg1tSY1O2b3jRFaJHvXzM200hC+o
+ ZwU+fouawlHWoTaMWXqad/u+Q7kA7E2GU4oA1Pf0lVfC9y9IHVu5c1sxXNi/OV6rUirSpLMt4CE
+ 4G2Hf+uajghmOsVGEOw9k+UGXo6AUUlbAeBk0pcUojQiUkWSUVzrfiUZU8jiMKve3QXQkpKzb7/
+ BK92lQIPQ9cJJvJeEof9dycTaJqUSn2f/dINizZG7leBhW8bMnQn30hkbmt9d7QBf9mm/GQL9dQ
+ wQlHv4CwZIMqEib1Npe1g94mDA6sPdJSrOPWFoPLBq5zlkZznDX37Y9C1PnZUiFOsVkWNt/Iys8
+ 4tGAT3ne5++kLlvL0mZ9TbuAX2O7mf7BlJDU+JYGaGWsblgl7jHoF1nmKco0DrGSKWSoYZIEtwy
+ OeF/Ej9FuluEIEQ==
 X-Developer-Key: i=nsc@kernel.org; a=openpgp;
  fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
 
-On Fri, 04 Dec 2026 23:21:02 +0000, HONG Yifan wrote:
-> kbuild: avoid recursive make headers when HEADER_ARCH is set
+On Thu, 03 Dec 2026 19:18:20 +0000, HONG Yifan wrote:
+> kbuild: serialize scripts after scripts_unifdef
 
 Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
 
-[1/1] kbuild: avoid recursive make headers when HEADER_ARCH is set
-      https://git.kernel.org/kbuild/c/5c07d041
+[1/1] kbuild: serialize scripts after scripts_unifdef
+      https://git.kernel.org/kbuild/c/8d730c7b
 
 Please look out for regression or issue reports or other follow up
 comments, as they may result in the patch/series getting dropped,
