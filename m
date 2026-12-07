@@ -1,85 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677989;
-	b=Gm/GFTbKd3Ps9t2R9BsUy/aSkAAkOcCYQpJ3wLhhNZgf3NL/sK9u/T/3ZvsZstDXUlPm
-	 if8CFLkY/OAOCig0DmN9ed4ktSk0DgDwNuIpYjEvjKTs7rB9IR4mApIcyCqV4jG11REno
-	 WhJ7QCUGCf/5MquWWoJGvu0xaE6ZUviMqY2o7kZ8YjaAepdvqAPSx7KkOOFivgLSMp0vz
-	 vY1ga4kKBZIpQ+BfhgBPIYbo1iKUjnWAbxo3TVEVoasihmM2WFxTohbdvcyR6M2Cf3ifG
-	 3czC0eo6wlK5WxFoPVJ4eVVHHyS9VPUEv1JEz+Oc1QBDrKJ4gj6kqyhBPmTxK2CAXgA==
+	t=1796678315;
+	b=OFQu+PINzolp7SWHzFgtlAm1y16NWnOUnEJHyV/u5NeL7S5TYQ6aDOaqV6xitHHWf6vM
+	 OqPk7iEKn9YqoOJoASE76+EseMGHMLx1ZYIR0w/GwmiCObW4Si+JFK9WSC6Cjq0toPVVi
+	 jariI1kKt1w2GMwkq8iSngpVEa97bNYHgKjKho6ILLPGOfvqndWrcgiqlUHbWRuLxb1f1
+	 EV8M5Yi/GcpDbPVjWIymZcI/BGm2W3iF8AnOvlTIVV162BxfeUS+Nv+Sq7iavtYr/kW3X
+	 c9s9ma6VIH6vyBPtxxAl6RBeUjr4klWhKz+9zxVIBWPn7OeHvf/16Bp+5yMcf0+/xgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677989;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=XVud3irW58y5skojF+Gr9RDdZARoXnI3W9gZ+Ky/+Wc=;
-	b=s46JXx+eT/PBFf7XcozOMMR5tYSIsof7OXFKGjC8WDxt2EbgnjblJiKoOvTvdLnKnaPI
-	 RgPLpNW4VSIA8BNe7Tozn5V59bg5fEDousjqMrJJ9oxjG4T485dkGUOFaQxZUnBVL7vhg
-	 IWCFGBjGe41TAJUmYJW4FTbJkHsNqOpEOOvd7vzaWr4Mxvg2vODEtYZdTV4JOowAZYTyF
-	 u3Bd8mrbFlyqz//rigADaZdVRCYIGtQ3ATceLduIamd6Kzi9rfBn0Fhu/Rj86iEKm9vwg
-	 Cq+3D+TxtbdRBSv+E/Bw06AOWqWuBndKdk45qUGfrJPXHGBdGwZ+vfk4ndZOvKLcbSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678315;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=aypaXZxhnQBKQqN/fiMiHcb1Cq29UwfD0tTLTr+oSAY=;
+	b=LoZ/DJ8acU0aLKWZ+saZD9/30JHWxzZDevr6NoHCX0ncZOUb3QbATP6SDQDzerVrmwns
+	 BdG25HRpU8A5Wca17GDsMSmNFzs/gXhU1eL5MRKu5XJQDYcygWg0bUHLP20LOyGQsfMqM
+	 2wUP03UdTaFrafixmAE5hbh/zOrH8CHFqm0gBjAnwoBTzYrCC0LZhc3GJZsZ6aZVDWs6e
+	 GFq7FlePDtzwH3pmm1wEmf9Ha4k6fkSLFHDjPFQKmQLqNhw9ioewhTEmcEzm/oAAFvV/l
+	 tuhvIjmC0HkXnvPT4wIZDJzEfic9qpBwNMgK8ROhTnmJRwP78ogQCrTrW9OxNRQoS1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=idkmanager.com;
-	spf=pass smtp.mailfrom=idkmanager.com;
-	arc=none smtp.remote-ip=209.85.222.41
-Received: from mail-ua1-f41.google.com (mail-ua1-f41.google.com [209.85.222.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d957KqQH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCF9C606A31C
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 21:13:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCF9C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=idkmanager.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=idkmanager.com
-Received: by mail-ua1-f41.google.com with SMTP id a1e0cc1a2514c-99b49d6a5caso824333241.2
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 13:13:08 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677988; x=1797282788;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XVud3irW58y5skojF+Gr9RDdZARoXnI3W9gZ+Ky/+Wc=;
-        b=F4vtU40toyacnN4qtmPKyZX7A/nGw8couwnUII+4hG5YpqLzM3j3AFO+U94BlfQlZU
-         Addq+mbmCYAlfLTVVkh/DKCb9awFUrzdUGNJvXzlWXVsWgE7gCS7tgGKMpxM06q373r4
-         SYMEtZ3CvWTTg6OV6juFbNGmDk3og9I6STiUFpPmCRD9FE9qKOsNkAWvB7sH6fBTPhPn
-         RVhqZEc/9Pfnk6XfKt5g8v679Zqp6CYVcU9d2DQiu8fywjkxwAnVoYQj6Z2YOI/gONUK
-         T3OQEzTRFn0rhdvAPiO9jr3zSinpVwp9QfomMdD/IkmcsVzt5oh4VUhiWCoHv8ZywcKV
-         m39A==
-X-Forwarded-Encrypted: i=1; AL+hErEnOIq3TZ64fE47hPFonN8GEdaHqNx8diGAf14WUMkzPevuETZfKpKr4fLqAMo7qXrHJQhw9Y8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQYJiOEY6j41W0mAsnRuSd6uq7eJ8IxrJ161dwHiRgb5eFHid0
-	6AopDM6nwBtwjGl2Y7deZAtKgMnQUpPr8V65up/4RIh6Q9pGl2A4+YcNg8pZlrrp4Xw=
-X-Gm-Gg: AZFdTZemPBeKzWrB7Oki7IptiZmLClib8tY1FbrmLEGcrCFPz8cNsz7l9Ihjw/h5tHc
-	90z9X9+jgzPJY9kfsKDwAb0NFsT9Mis/AbqR+w47OuDKEGROBA0kUmfpWyJYUuv32wUXBCn0kvT
-	A3abIrb3KxDwOdw0ToCQ2GKGzk8q82gmL23k4Xgm0qqS9JSwtHNRzpL6bUxFw5l/H/HfFqmKex5
-	h3FRZLfJEj9tFAcfwMhio1TqR1sakbgpvMT8tu43XhdADZiSxuKYu0qWUE1cTqS24HnDU4W3Npn
-	54Vfwtq/hQqcnXv8HtDR7jDNxVB4Gh7iDZvtMjF5tJOiBATYgDlShRf0Oy+26+IqYS9FJKW3uBr
-	voaEFdmNanPtouptLghGRxuZAUUhiNmqhxgABL11YXbkVcT4R7Li7/YIumEUkdNnyNdvVg5eTp8
-	4wcuk1bY469CRqOLZRzPEhtpSyIWTaYeJHmwG2iwbB9FrOCYAYoSepee8JPMsU4IhV+nKCzDUxr
-	bBIRPvgO+zSLm4bzdRBEo2fAyzNu62IR2jIa4DCKc4qyq0RQq8sSc8KCfIhcUsjXNAJM4dK7kQj
-	eW9OwKUtJVcAV/vLLFNrK57XEMS71o4PdAOp7KHPaeoeAPVkpfKc/KzoEj3PUmmBEuigRxvR6E/
-	OgPVTfv+7
-X-Received: by 2002:a67:f744:0:b0:7db:e27:8a72 with SMTP id ada2fe7eead31-7db0e278e3cmr3836499137.1.1796677987686;
-        Mon, 07 Dec 2026 13:13:07 -0800 (PST)
-Received: from [190.160.10.70] (ip-59-153-47-212.alfanet.net.ec. [59.153.47.212])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a0ca311063sm4804862241.1.2026.12.07.13.13.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:13:07 -0800 (PST)
-From: Ing. Alfonso Kuen Arroyo <gerencia@idkmanager.com>
-To: Kenta Akagi <kenta.akagi@linecorp.com>
-Cc: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Ibrahim Hashimov <security@auditcode.ai>,
- Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
- linux-kernel@vger.kernel.org, mlombard@arkamax.eu,
- Kenta Akagi <kenta.akagi@linecorp.com>, stable@vger.kernel.org
-Subject:
- Re: [PATCH v2 1/2] nvmet-tcp: fix stale comment on NVMET_TCP_MAXH2CDATA
-Date: Mon, 07 Dec 2026 16:13:03 -0500
-Message-ID: <179667798311.11076.9677961671772748297@idkmanager.com>
-In-Reply-To: <20261207102116.70518-1-kenta.akagi@linecorp.com>
-References: <20261207102116.70518-1-kenta.akagi@linecorp.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC36F606A338;
+	Mon,  7 Dec 2026 21:18:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d957KqQH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA4D11F0093B;
+	Mon,  7 Dec 2026 21:18:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796678314;
+	bh=aypaXZxhnQBKQqN/fiMiHcb1Cq29UwfD0tTLTr+oSAY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=d957KqQHwAMLABJH14TSKd2yTJyNhYp0dObLlppgxi7pQWMKyiCm1Hdd/efjV3+Tp
+	 llUqGcJPyVdo3QewhazjAMF1le2w0h1+Oioy/VO4GpzPrM0s1Ozt0lIUcEbJlmAWwO
+	 HA7wp1gPfPFzKsjTcOF2U1P7s/4NVCZWhs4JAVJJhRKxs+BKFSyfooUtYwEd5xGG+6
+	 7btx8+ff9qzzNuoHWrLm+DIQYtMmfvQGqRXUObS0ZXK4nhsmXzS4RV5OH4OkCNktmW
+	 ia9+Ul1Qp/JZbdvDUMy977b6ynvHFAXL5bP3pZ/5YLI066YAWBAhqsyr7IAIkKuMPZ
+	 FKFQhMfKSHLMw==
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 3B17B198003A;
+	Mon,  7 Dec 2026 16:18:15 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Mon, 07 Dec 2026 16:18:28 -0500
+X-ME-Sender: <xms:liIXax2Tqfti6CATtYMCHnMhYKWF4dYvu5db0nijzdGYjIGZObjiUw>
+    <xme:liIXa-q53bbw5KJUJNBTCofl4d46_HPRdVNpjSTZc4gfuUPaGCNmopj76-YvQpjmn
+    r9Dms4YRDcs7xhYdux7UCcn5CrslFmFBdl30uWCWjL6DOuwKfWq1tF0>
+X-ME-Received: <xmr:liIXa2yN4fP8p2xK0LX6Y_4OEI6tKLnMtCG1xjsJnxssfQr_RsGu1r6PeB0>
+X-ME-Proxy-Cause: dmFkZTF00xgAEeSQij2oKVj18sqII+SFoIaZxI9b/MiHiKnPkPUjdzCnzXUsW7rm3Wpk6j
+    uYKHGqx5FLjSyCxrUmH25SGpraBXJcLbQUVY1LBpOHBo6eaPUsThiqt1AgJovZzKr8DFRJ
+    m4gJpRv7uiEZkgluX5lhDx1FKJ8xyiK8h3HohNKuIgMNAXtq4JrDYyFf9bq4BF2gW3qYrO
+    zl5+HSFel87PVrU7H06tJkXumuiX0F6IZ5y1pPBFI0DOlJXaJRz8fW7QzpxkNGm2LSAVai
+    Hrm+WHVB2na/qjCAdtxXCgzJv8+P9kejlgup74HJVOeaqozHCfLx4PJgSjMPIKwOE5MPf8
+    VcDFSv7Ob+lwEgNO50GxSqWkymnpYrvfnPKgW4msC6ywKuw8doa9Y3Q1ZyRn5U+mBMvrya
+    KBdtmCAPjjYIGQmQzQlhhNkB+HH5pqDWljkuElV+j4WH0mdqZSNnn34CMgWOcvEHRa4eoy
+    T4oaEQYxBpYmpLS5YcZA444c3tGjgy33/RarGLUi+YDsoGjPKsKpkfLZRFwq/0Jw3c12iK
+    fdY3MDKudrgFVxHfKBiSZhBTJLEL/J1UOu1uf8bb47gCmTVIqHfIjjkvrZPaSStBf1IVYe
+    Y+RVukOLv45eQ5NUisWphHDroJ13bsPpmG/2ixvpXuBkUa8ukNrD9msb8Bdw
+X-ME-Proxy: <xmx:liIXa1JJqnCdOtK8DALKHHfUYa1oyosBBOqd1_kD7z7m4-3byxNSCQ>
+    <xmx:liIXa2_GZ75HzeYWf_lHNJYttHcGaSlJz8DpR23tnirRw3Okhr50Pg>
+    <xmx:liIXaxSliU7j8KEZS-ai2YDmxGc2r8DdlTFp3ZdY2zkhfQ_5SgaQQA>
+    <xmx:liIXa8Ln_mnBqveozute-Uh6arOEkdgnwd1A0uwCY74jwHAEHZdDJw>
+    <xmx:liIXa6WHXMuyTqiinDMIE4CrNsNQQOji8u-6MeEcOT42w43u3AxGDTa4>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 16:18:10 -0500 (EST)
+Date: Mon, 7 Dec 2026 13:18:09 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Re: [PATCH v2 03/31] mm/shmem: reject userfaultfd fills during hole
+ punch
+Message-ID: <axcgU_-Fxl0pmi6y@shutemov.name>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-3-9aad65727632@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,14 +121,171 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-fixes_core_3-v2-3-9aad65727632@kernel.org>
 
-On Mon, Dec 07, 2026, Kenta Akagi wrote:
-> The constant is 0x400000, 4 MiB, but the comment next to it said 16M.
-> Use SZ_4M instead of a value and a comment that can drift out of sync
-> with each other.
+On Fri, Dec 04, 2026 at 01:49:54PM +0100, David Hildenbrand (Arm) wrote:
+> While punching a shmem/tmpfs hole, regular page faults in the range wait
+> for the hole punch to finish, but UFFDIO_COPY, UFFDIO_ZEROPAGE and
+> UFFDIO_CONTINUE keep mapping pages into it. The hole punch must then
+> repeatedly walk the file's VMAs to unmap these pages, while holding
+> i_rwsem.
 
-Thanks for carrying this. SZ_4M == 0x400000, so the limit and its users
-are unchanged, and including <linux/sizes.h> directly keeps the backport
-self-contained.
+The patch looks okay, but read faults have a very similar gap through
+fault-around. ->map_pages() runs before ->fault(), so a read fault on a
+page the hole punch has not reached yet maps it without going through
+shmem_falloc_wait():
 
-Reviewed-by: Alfonso Kuen <gerencia@idkmanager.com>
+  do_read_fault()
+    do_fault_around()
+      filemap_map_pages()
+        next_uptodate_folio()        /* uptodate and unlocked */
+        filemap_map_folio_range()    /* VM_FAULT_NOPAGE for vmf->address */
+    return                           /* ->fault() is never called */
+
+  reader                             fallocate(PUNCH_HOLE)
+  ======                             =====================
+                                     i_private = &shmem_falloc
+                                     unmap_mapping_range()
+  load at index i
+    filemap_map_pages()
+      maps the window around i
+                                     shmem_undo_range()
+                                       truncate_cleanup_folio(i)
+                                         unmap_mapping_folio()
+                                           walks every VMA over i
+  load ahead of the scan again
+    ...                                ...
+
+All it takes is read access and a MAP_PRIVATE mapping, same as with
+UFFDIO_CONTINUE.
+
+Do we want a custom ->map_pages() for shmem that serializes against
+hole punch the same way? It could bail out when the fault-around window
+overlaps the range being punched and let ->fault() wait in
+shmem_falloc_wait().
+
+Something like this (only build-tested):
+
+diff --git a/mm/shmem.c b/mm/shmem.c
+index 72f5dd2986a3..5717e0c2180a 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -2983,13 +2983,28 @@ static int synchronous_wake_function(wait_queue_entry_t *wait,
+ 	return ret;
+ }
+ 
+-static bool __shmem_faults_blocked(struct inode *inode, pgoff_t pgoff)
++static bool __shmem_faults_blocked(struct inode *inode, pgoff_t start,
++				   pgoff_t end)
+ {
+ 	struct shmem_falloc *falloc = inode->i_private;
+ 
+ 	lockdep_assert_held(&inode->i_lock);
+ 	return falloc && falloc->waitq &&
+-	       pgoff >= falloc->start && pgoff < falloc->next;
++	       end >= falloc->start && start < falloc->next;
++}
++
++static bool shmem_faults_blocked(struct inode *inode, pgoff_t start,
++				 pgoff_t end)
++{
++	bool blocked;
++
++	if (likely(!READ_ONCE(inode->i_private)))
++		return false;
++
++	spin_lock(&inode->i_lock);
++	blocked = __shmem_faults_blocked(inode, start, end);
++	spin_unlock(&inode->i_lock);
++	return blocked;
+ }
+ 
+ /*
+@@ -3017,7 +3032,7 @@ static vm_fault_t shmem_falloc_wait(struct vm_fault *vmf, struct inode *inode)
+ 
+ 	spin_lock(&inode->i_lock);
+ 	shmem_falloc = inode->i_private;
+-	if (__shmem_faults_blocked(inode, vmf->pgoff)) {
++	if (__shmem_faults_blocked(inode, vmf->pgoff, vmf->pgoff)) {
+ 		wait_queue_head_t *shmem_falloc_waitq;
+ 		DEFINE_WAIT_FUNC(shmem_fault_wait, synchronous_wake_function);
+ 
+@@ -3077,6 +3092,18 @@ static vm_fault_t shmem_fault(struct vm_fault *vmf)
+ 	return ret;
+ }
+ 
++static vm_fault_t shmem_map_pages(struct vm_fault *vmf, pgoff_t start_pgoff,
++				  pgoff_t end_pgoff)
++{
++	struct inode *inode = file_inode(vmf->vma->vm_file);
++
++	/* Leave the hole being punched to shmem_fault(), which waits */
++	if (shmem_faults_blocked(inode, start_pgoff, end_pgoff))
++		return 0;
++
++	return filemap_map_pages(vmf, start_pgoff, end_pgoff);
++}
++
+ unsigned long shmem_get_unmapped_area(struct file *file,
+ 				      unsigned long uaddr, unsigned long len,
+ 				      unsigned long pgoff, unsigned long flags)
+@@ -3508,19 +3535,6 @@ static struct folio *shmem_mfill_folio_alloc(struct vm_area_struct *vma,
+ 	return folio;
+ }
+ 
+-static bool shmem_faults_blocked(struct inode *inode, pgoff_t pgoff)
+-{
+-	bool blocked;
+-
+-	if (likely(!READ_ONCE(inode->i_private)))
+-		return false;
+-
+-	spin_lock(&inode->i_lock);
+-	blocked = __shmem_faults_blocked(inode, pgoff);
+-	spin_unlock(&inode->i_lock);
+-	return blocked;
+-}
+-
+ static int shmem_mfill_filemap_add(struct folio *folio,
+ 				   struct vm_area_struct *vma,
+ 				   unsigned long addr)
+@@ -3531,7 +3545,7 @@ static int shmem_mfill_filemap_add(struct folio *folio,
+ 	gfp_t gfp = mapping_gfp_mask(mapping);
+ 	int err;
+ 
+-	if (shmem_faults_blocked(inode, pgoff))
++	if (shmem_faults_blocked(inode, pgoff, pgoff))
+ 		return -EAGAIN;
+ 
+ 	__folio_set_locked(folio);
+@@ -3573,7 +3587,7 @@ static struct folio *shmem_get_folio_noalloc(struct inode *inode, pgoff_t pgoff)
+ 	struct folio *folio;
+ 	int err;
+ 
+-	if (shmem_faults_blocked(inode, pgoff))
++	if (shmem_faults_blocked(inode, pgoff, pgoff))
+ 		return ERR_PTR(-EAGAIN);
+ 
+ 	err = shmem_get_folio(inode, pgoff, 0, &folio, SGP_NOALLOC);
+@@ -5656,7 +5670,7 @@ static const struct super_operations shmem_ops = {
+ 
+ static const struct vm_operations_struct shmem_vm_ops = {
+ 	.fault		= shmem_fault,
+-	.map_pages	= filemap_map_pages,
++	.map_pages	= shmem_map_pages,
+ #ifdef CONFIG_NUMA
+ 	.set_policy     = shmem_set_policy,
+ 	.get_policy     = shmem_get_policy,
+@@ -5668,7 +5682,7 @@ static const struct vm_operations_struct shmem_vm_ops = {
+ 
+ static const struct vm_operations_struct shmem_anon_vm_ops = {
+ 	.fault		= shmem_fault,
+-	.map_pages	= filemap_map_pages,
++	.map_pages	= shmem_map_pages,
+ #ifdef CONFIG_NUMA
+ 	.set_policy     = shmem_set_policy,
+ 	.get_policy     = shmem_get_policy,
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
