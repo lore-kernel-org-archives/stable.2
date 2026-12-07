@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634059;
-	b=l3IlG43TRvgNhXT8HAFWgOeQQZTr7w5fNBY4xe9F1PCbqZLvhXOt6Jxza0OsTPQ9VIxn
-	 A4Up0oCOB6YeIl7GRX1GSPpg+MsNAcEuqVtkHt1YmbTOip6ewIZuo5CV8Akmt/7qBcLgG
-	 oBhmG+DBCiCAnRGS9eHvvhfG4RV4IEEAK61KYc0ChwIpOlapxzJXjrWiUq4AcJFiDdp7A
-	 h5V1tWjyR9cPtLC602a4neH/vAfW9Ek4RQVVFI5Azt7mh8s/tNNgz4Ll2cJ7Ev6cmqniQ
-	 FPN7x2fcEBkjc/eTI2aa7kWwMzccz3yEyJJzK8RD2Co1OSMuQuxYsmE2zdSigY2kQ7g==
+	t=1796634085;
+	b=VQBMnyoFEakDP8mwaY81AKKfpcxIJbR3yblOSFLQd93IvJzsmebEfoOQzCjP+kfhx/xx
+	 B+/aDUrxfEUMa6RtZlobiIpZmpox7l22FnPr/dcxlzrBTw50ipM4bl8wOIX3bUWN9wNiJ
+	 uLMLMlKSuzYEY5nmjJAW+vDsGWwL3favukM3SFpYOqdsKGmBbtsT+KFAWyPyUCu0wwhse
+	 /hLuBpZ/pm36EMYu3NRCv9W2CCigRfJv2pkOPG6v3O+3MlSCgujsMITY0zRLoI03VtO5Y
+	 4mA+NqHMJeZrp47rSvD6pR+FXLhcuPVEehS4vahmE/ozdvpBxjquo5qqCjT4hekBTPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634059;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=INlLCdyixkBSxsqPS75gMAGVzpEqbGbxcI1TH4g0/MA=;
-	b=cPZDQYm8+zpU3LJVqD1mRwNKx+A2UXig9FQf+m8mg+fuOO8dP63GBjaaE8nwXrHs0fXT
-	 XH8U+vwMMG+9vtEC25YTOfEM6XzG9YvKl/RW320+Nm25WUPpjcT0r7m5eGj/KmANP3x/6
-	 HpTLixTtwoXuOAoHWkHm2cfBVB/3iOYyuTyMez5ULYTO/qMsm5Jjb77nmRA1WTb5sbEkX
-	 Eqig1o5gDZ4ici9Fz4AAL/blcjLGFneQ86umRqMVgALJkI9qCpmK2g2vSf2WPQRILFS3j
-	 Tb5D7HF/vYHhoRKC2aFxaqRN2xb22nWHgeVkxLS7eovbELg+1XrycEDWShkS8EHXWUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796634085;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
+	bh=Zqk9kk7GxC/6Un9vIWzYphggGUUbq0kicmBZEWX5t2o=;
+	b=wLm5d93tbYDqMSGbpFnq6JU1tZAQsgBYSO7GxmSIvP5PGF7e/JSzQ9gzlwd6dWU7Casw
+	 lg4LMarySNlXlSQ1NkP4Kl0NktxxjpH1oiPkG82yZre/TuT46iMQyVjeh++IyLnJyn0jY
+	 cCOdC96H09ynoEhaGiwMVfMt91X1DtwpMWnLDmgukTfsqHRV7GsSw6K+plgXNo3ZszeMW
+	 nWddBVU80rEtSAIF8815Onokr4YF57ellI5ndOwgs1s2oJk/NrRhtrnEiuqRkc6KsJDt+
+	 FnJxEEeC6WDvMHDiIjukAM0S7QgZXxJ0AO4EVcP+gmr3GPTSVAqNm1q/b0qxAozQ1lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jt7gnl+i;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SK2I263K;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E3A2606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 09:00:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E3A2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B2D4606A31D;
+	Mon,  7 Dec 2026 09:01:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B2D4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jt7gnl+i
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso6962183eec.0
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 01:00:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796634058; x=1797238858; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=INlLCdyixkBSxsqPS75gMAGVzpEqbGbxcI1TH4g0/MA=;
-        b=jt7gnl+iFdr9L7w+TSFeZ2A+1hC3w7V6Eza30ToT12oQ8/wCz4ea79RRHNKhslrxTy
-         ygJSAHZHIOnggR/GDEnYAdTYOCzKZgTXtFQPC0iTd84AZ+Z6mnDmJr0HlVXmxQireugd
-         RPd+/uC76Xoiv3Hw6EcQkfMXlg/y05FEMskR56zZB/d4x9rBoACqsfbmsCzBnxxWYpLU
-         7woBqXEn3oIYiEEDSl2PJbhiBW9jEy0TIW5zJtI/JD5tKazZ3e7X4uzxVPGxl5jjtdc1
-         AiFijhzIzJe+CdzNJnG+SfoatLd3opNdbZNkHvs3sLsPEKQeyO0XREIwbR2luwqFSn80
-         K1zA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796634058; x=1797238858;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=INlLCdyixkBSxsqPS75gMAGVzpEqbGbxcI1TH4g0/MA=;
-        b=CNaPy04mxGPonL+3qnfZbEqWkYHRscMfjEgtS0plEJRPmLW/1vdsrgIKViwhbY8Zyb
-         13uR8VBXZmEonNJjH0S6LAT9Bp9zsydiuP8cPdtdZUflgZ2jfiYMNHqcfnDjA73nNxdZ
-         +hFessYnbp/r16dN5McJFwLhoHEgw6nNfi6sQ7HqFJD+mn/FTa7ygw6HO4O4gAtBEJ+p
-         LuwaGqMRtU2QLNDDRbSjmW42/YqQAcwdZVoS7ct8IB3eJjOPe3GawKcoVk79TSjoNfC3
-         URM5D375hWY1ewzB7ez/aXyt6+TeA9wlBNDHI1Ay6iX886pe87u5W5Reqmh5FhXODl9y
-         9pvg==
-X-Forwarded-Encrypted: i=1; AL+hErGQObehPx8wr4QRc64zBgv10nH2cBAjMCnNjzNY4rxwq1lWhelhDx7zGHf4X7XLa/YtNmewZ5g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDOk2Vpeot49u/WDBoOwLobSJD+2uI7+SSzJhMKENGb91iFn0h
-	xmYqvk3Il9g0f6ztJQf0ki+0IRwH37MWxR9ezTfm2hWg1y6oXGZHv081
-X-Gm-Gg: AZFdTZeQdUQabUdqF3eHt+gumLSNzVtvtap5mWfLv7WgA+v/uSOxYPWguOAIQQ81Avu
-	tMncSG5ejhXCqXHlbEeSZ1/dQYx2Kd37c9DFgCSir1XGD5vBOuGjTSvmw725s2hE7Dkf0DFTSoE
-	zObhWQhROKtRFZRmCvkIkhbhz+e2UyjdPWMbDU8X5EORKzjsnalUDobfCWvZx7oTjhbbfjgu9FD
-	M8t7VZUOkTLvi4EUmIYRG3Ag5RpMYMA2il9htylhTIAhUCETAxFGRPU49RbiRxZ8nRC5IHWTHhM
-	PoK8eoWBeGEUZSR3NVfka3pA21V6e4eImZGDbVqlaOukbWEpO3BLu+MPt+SFhGRM6McujvQtaoe
-	afZZ8qlhA/7fHNP7chX87P87YMwy44O2cdO1ymYEFhKqOCuFsihu7w8LG2zv18hpceeJBCTnHTN
-	y/dZncXh38iFAEfx/MGvEw/KbSr7pN/Ub/Mk9lW6ykgSuNkaQsbbr6916nQ4StmEqaNioq3E3oC
-	bO4EuD1EQMjLOA21NJ7d+XJnDEQbWtN8fcyC2vroUE8AjEpGRExcoxT/5v0t7FDYcdkA41AVdZS
-	+mM6oXJZ0W67l3OtJq4s82AL3kYTWAkWHbRdjmus2tV6CfozG4KoWfGpHp6mhYhNOLRia0bsF6f
-	lBmf//Sp2DI9kWWxtssdQAVOo
-X-Received: by 2002:a05:693c:638e:10b0:378:314:4042 with SMTP id 5a478bee46e88-387520d0588mr10391122eec.14.1796634057567;
-        Mon, 07 Dec 2026 01:00:57 -0800 (PST)
-Received: from 135vml.. ([121.152.194.236])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm36496431eec.16.2026.12.07.01.00.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:00:57 -0800 (PST)
-From: james <james010kim@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Matt Porter <mporter@kernel.crashing.org>,
-	Alexandre Bounine <alex.bou9@gmail.com>,
-	Dan Carpenter <error27@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	James Kim <james010kim@gmail.com>
-Subject: [PATCH] rapidio: mport_cdev: fix use-after-free on repeated RIO_FREE_DMA
-Date: Mon,  7 Dec 2026 18:00:27 +0900
-Message-Id: <20261207090027.619224-1-james010kim@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SK2I263K
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id D9E0E1A19B6;
+	Mon,  7 Dec 2026 09:01:22 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A7C53602E2;
+	Mon,  7 Dec 2026 09:01:22 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 202C811EA1531;
+	Mon, 07 Dec 2026 10:01:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796634080; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Zqk9kk7GxC/6Un9vIWzYphggGUUbq0kicmBZEWX5t2o=;
+	b=SK2I263KwsymMIAABInP+Aa3uVCshggTCAsKHJiVIBShvkC18M1ki4DaVSNMjZAxGTsIo8
+	w+/vOrw02hefotw1hEqJhEKE/yf8FiTV62JWnmJizi5jfN3JE5gXwYGd3ytTHFtWiAHZWy
+	aIBL1A+L6UdokrdEysokgYNmD1AVARc+FiX5wN7S+QKM6oTAalwU00G6VGQgFlezDZB1J4
+	VNBL0PhxkRQCTIM9iYUF5F/OfEoqn5V49FVJ8CtxzBV75tMZAoextE7QWb+3Rz5Sw8I/Hm
+	UsS3QIvF6hjFTylnUiMixVSKF9PYRVZUxrwuFoDKdQnSmMC2jkc2++43Q5ZN1w==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+To: Swapnil Kashinath Jakhade <sjakhade@cadence.com>,
+ Milind Parab <mparab@cadence.com>
+Cc: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>,
+ "thomas.petazzoni@bootlin.com" <thomas.petazzoni@bootlin.com>,
+ Chintan Vankar <c-vankar@ti.com>, Abhash Kumar Jha <a-kumar2@ti.com>,
+ Thomas Richard <thomas.richard@bootlin.com>,
+ Gregory CLEMENT <gregory.clement@bootlin.com>,
+ =?UTF-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>,
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+ "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "linux-phy@lists.infradead.org" <linux-phy@lists.infradead.org>,
+ Dmitry Guzman <Dmitry.Guzman@mobileye.com>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject:
+ Re: [PATCH v2 06/22] phy: torrent: fix `RX_DIAG_NQST_CTRL` register address
+Date: Mon, 07 Dec 2026 10:01:08 +0100
+Message-ID: <1Gxpa8K2QaG14Y43brM5XQ@bootlin.com>
+In-Reply-To: <h4JgwitLRBSdcLppi-K_Xw@bootlin.com>
+References:
+ <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+ <DS0PR07MB11686704DF7F405A563D54C1FC54A2@DS0PR07MB11686.namprd07.prod.outlook.com>
+ <h4JgwitLRBSdcLppi-K_Xw@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,69 +100,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: James Kim <james010kim@gmail.com>
+On Friday, December 4, 2026 at 3:00=E2=80=AFPM, Benjamin Robin wrote:
+> On Friday, December 4, 2026 at 12:50=E2=80=AFPM, Swapnil Kashinath Jakhad=
+e wrote:
+> > > From: Dmitry Guzman <Dmitry.Guzman@mobileye.com>
+> > >=20
+> > > The address of register `RX_DIAG_NQST_CTRL` is defined as 0x01E5.
+> > > According to the datasheet, the correct address is 0x01E6.
+> > >=20
+> > > Fix the register address value by replacing `0x01E5` with `0x01E6`.
+> > >=20
+> >=20
+> > Could you please clarify which datasheet is being referenced here? The =
+earlier register
+> > offset is correct (as per cdn_sd0801_t16ffc_pmaspec_r130_v0.24.pdf) for=
+ the Torrent (SD0801)
+> > PHY implemented on the T16FFC process node.
+> > Register offsets may differ slightly across implementations based on di=
+fferent process nodes,
+> > so, this may need a proper handling.
+>=20
+> I have the following versions, provided by Mobileye:
+>  - cdn_sd0801_t5g_intgrguide_r130_v2.9.pdf (IP Rev: R130 - Doc Rev: V0.11,
+>    June 01, 2023)
+>  - cdn_sd0801_t5g_pmaspec_r130_v0.14.pdf
+>=20
+> I have not checked, yet, with Dmitry Guzman why this fix was made;
+> I'm going to ask him.
 
-rio_mport_free_dma() drops the owner's reference on a DMA mapping but,
-unlike rio_mport_obw_free() and rio_mport_inbound_free(), leaves
-map->filp set.
+After verification with Mobileye, the Torrent PHY integrated in their SoC
+is an SD0801, TSMC-5, rev 100 (verified by reading the identification
+registers).
 
-The initial reference taken by kref_init() belongs to the file that
-created the mapping, and map->filp is the only record that this
-reference is still held.  When something else also holds a reference (a
-vma set up by mmap(), or a DMA transfer that is still in flight), the
-mapping survives the first RIO_FREE_DMA, stays on md->mappings and still
-matches the caller's filp.  A second RIO_FREE_DMA on the same handle
-then drops a reference the caller does not own:
+In their SoC, both `block_offset` and `reg_offset` are equal to 1.
 
-  RIO_ALLOC_DMA    kref_init()                      ref = 1
-  mmap()           mport_mm_open() -> kref_get()    ref = 2
-  RIO_FREE_DMA     kref_put()                       ref = 1
-  RIO_FREE_DMA     kref_put()                       ref = 0
-                     mport_release_mapping()
-                       dma_free_coherent()
-                       kfree(map)
-  munmap()         mport_mm_close()
-                     map->md                        <-- use-after-free
+The value 0x0b98 is read at offset 0x103cc with this version of the
+Torrent PHY, which means that the correct address for `RX_DIAG_NQST_CTRL`
+is 0x01E6 for their SoC.
 
-The coherent buffer is released while it is still mapped into the
-process, and mport_mm_close() later reads map->md and drops map->ref on
-the freed object.  With a DMA transfer holding the extra reference, the
-same happens in dma_req_free().
+Do you know when the register layout changed for at least these
+registers: `RX_DIAG_DFE_AMP_TUNE_4`, `RX_DIAG_REE_DAC_CTRL`, and
+`RX_DIAG_NQST_CTRL`?
 
-Fix this by clearing map->filp before dropping the owner's reference, as
-the outbound and inbound free paths already do.  A repeated
-RIO_FREE_DMA then no longer matches and returns -EFAULT, and
-mport_cdev_release() skips mappings whose owner reference is already
-gone.
+In other words, what is the correct logic to follow for these
+three register addresses?
 
-The bug is reachable from userspace via the RapidIO mport character
-device interface.
+Could you also confirm that the register address of
+`RX_DIAG_SIGDET_TUNE` has not changed?
 
-This was reported as a pre-existing issue by the Sashiko AI review of
-the dma_req_free() fix [1].
+> Right after receiving your email, I checked on the J784S4XEVM
+> (TSMC-16, rev 130). The address 0x050783CA (register offset 0x01E5)
+> returns 0x0B98, which is the default value of RX_DIAG_NQST_CTRL.
+>=20
+> So it looks like the previous address for RX_DIAG_NQST_CTRL was right
+> I will drop that patch (at least in its current form) in v3.
+>=20
+> I tried to check the default values of the surrounding registers,
+> but most of the expected values do not match. Was the
+> RX_DIAG_DFE_AMP_TUNE_4 register dropped?
+>=20
+> Do you know whether a more recent version of the user guide can be shared?
+> I will ask Mobileye (again), but they previously said that it is the late=
+st
+> version they have for integrating the Torrent PHY in their SoC.
 
-Link: https://lore.kernel.org/20260723235220.588424-1-james010kim@gmail.com [1]
-Fixes: e8de370188d0 ("rapidio: add mport char device driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Kim <james010kim@gmail.com>
----
- drivers/rapidio/devices/rio_mport_cdev.c | 1 +
- 1 file changed, 1 insertion(+)
+=2D-=20
+Benjamin Robin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-diff --git a/drivers/rapidio/devices/rio_mport_cdev.c b/drivers/rapidio/devices/rio_mport_cdev.c
-index 40d2953a9..90f037060 100644
---- a/drivers/rapidio/devices/rio_mport_cdev.c
-+++ b/drivers/rapidio/devices/rio_mport_cdev.c
-@@ -1140,6 +1140,7 @@ static int rio_mport_free_dma(struct file *filp, void __user *arg)
- 	list_for_each_entry_safe(map, _map, &md->mappings, node) {
- 		if (map->dir == MAP_DMA && map->phys_addr == handle &&
- 		    map->filp == filp) {
-+			map->filp = NULL;
- 			kref_put(&map->ref, mport_release_mapping);
- 			ret = 0;
- 			break;
--- 
-2.34.1
+
 
