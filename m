@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649059;
-	b=PKZZ6sOlo1+JxnQ9ebhfcfQvllMuyR+hjTyX4GfL0+XiEjQIdhxpS6/18qMbWerba6jl
-	 mUENcst9/IPxGeonB1anRhL5da96ZZ5YMMKCobu48wgSsRJcDdr6reDh6XIR2bGHGnsi0
-	 3dLCCK7K5k6RId6glCnaYOw/wZ8JHVO0D0KwPt9xvKiJ4bZfXY5y782R17uGvJjuHDpEv
-	 FA3atdJ7ubL0RGCsA/tmtJ9CXMui/L0PUTA0gvRLW50pApNQo0tEa+w96T/nML61qEQ9s
-	 WSPwVMLH77fuUZTXPTSTQ9NXh2Nxwt7YzhFV+RNi9YgS/1Cgm+4dtEpM5pbnf2xVvNw==
+	t=1796649066;
+	b=fKeVTA8MK+xdDKZcAmkCoFovfxd+Waqri3hrUWxtxNh81mdscokrkOm78XP44FWWaH19
+	 w31ZF887yJHcYAuzSUl1ERg7yqFuMFCk0zfXwmOfjuYsh2J8kzcxuz2BiHSp+HmzuMHeS
+	 xR+/EXhd4RlgERpI5Z6N25iYn8RQY7HYTqvLgsd1O0YBHSByGSeVYzQ+Ki0V9L2D/LA+z
+	 7+jur3TCATJBNYYfi7LsCxk5FlwbO4p+JBt5h1JqRigNeMlOHxNepQxdzaowETzWUXWyf
+	 PakW5Ef5Nsf4jimIKco4ld7jHpo33zCsxHsRdyeh6fcwAHebd0nEQNRReUyUpJiyvSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649066;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=SpU5BKpTfbTACVrcYRBsn9OWLLbM4RyI8b2sWADhFQ4=;
-	b=CGA5zuM+cEBgmKkHbsnFSjD1OrstuACflubXwaACOUjkqdMrBWRoHaAJGZjtAU+BULtJ
-	 Vrq8pK1JRCQiQz9z3uZ4Iqm4knBKlQBiD4NDhqdU9+xknwNcZuRkV/eSimmcJ5NW2eOwm
-	 ctz9Allu8md7Di5k3uYezoM6BNtmT8sjLbOE379jp+IUeuUaupF6Pz/HPb+uy8OB/d7P/
-	 xyA0B7v8uOrGX1JWVallZgeZfny7VHIvSUv72CazCRROd33iw+hX+hlCE/k9CPR20nVvg
-	 8p/bspxmFsb/s08aOweWyjKHeU0kQKwS61RT0SYIvJ/17Afku7rT0+jgw0qukaH7jmg==
+	bh=pRMQMwS9hPAw3DFZRqr+CtamnguBnXQNCMQiToikn8Y=;
+	b=2zqjBXZVSkVxg1oSSn+8U6nyAB4CQpA53TZy3xVkQyBjxbmqXexVKb44cJgp/oUxxS0C
+	 kNmASafnBqBKapqxE6r8WoBvtOnBdttWrNzF17ZsfmMZTwq9Q42uIgx8zXLhkNP6nPV0w
+	 eBPS2KyKASoN8Db3MSip5+tCht+c9eQGJQilHN9IDmDM2wis9lM3l4UQCbpwmgkvRcdFF
+	 CWSkBGt7fiqFE6lWCwZvqH5wX4FDupvV7Y0kP3vBa+KHhMZOr9fZZsFhBvAkLTOB7gu3e
+	 4NUeXsyBg2CjkHoqcpuOPUYd5/dFxUzADm2RpH9Qj09s5Is9g9CKqDkwWetLvQluf/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SX7DCsG8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CWJe0DAT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3748A606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:10:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3446606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:11:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SX7DCsG8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A81911F0093B;
-	Mon,  7 Dec 2026 13:10:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CWJe0DAT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33EC51F0093B;
+	Mon,  7 Dec 2026 13:11:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649059;
-	bh=SpU5BKpTfbTACVrcYRBsn9OWLLbM4RyI8b2sWADhFQ4=;
+	s=korg; t=1796649065;
+	bh=pRMQMwS9hPAw3DFZRqr+CtamnguBnXQNCMQiToikn8Y=;
 	h=Subject:To:Cc:From:Date;
-	b=SX7DCsG8uIyPwVWbTGt8sHLWMH5A/91i6jku38Xsik0FMhfKI5RN5fd6jub1jTmUL
-	 T3eu0IcVpNm2Ro8eCrrUok4cDgrBQyyhQBgRQK5i3GnlFNICmoua6BGgmYKYb9pVdP
-	 e4/YQrKL7r0vwOv/oqNNoeLzQt0f2O1YTMiV0xdo=
-Subject: FAILED: patch "[PATCH] tcp: drain the queues of a listen() that fails" failed to apply to 6.1-stable tree
-To: mason@kernel.org,kuniyu@google.com,matttbe@kernel.org,pabeni@redhat.com
+	b=CWJe0DATPs81qHWaSXINYmajA4/gPj9fYKKlu9DFgSkl8EzR1UkQC14oGnBh+FrbX
+	 exBT0z1KzFK+0ebNocCLa++2khMnkKsIKi+jgIknxJ8NVo02PazXU/XkJCvtVcZ0mk
+	 vymJXGkOmL77iSXdjBgMYAOt/9khWZ+Yk8ymq400=
+Subject: FAILED: patch "[PATCH] ptp: vmclock: keep the device state until the last file is" failed to apply to 7.3-stable tree
+To: ca@modelmiser.com,dwmw@amazon.co.uk,pabeni@redhat.com,shuangpeng.kernel@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:10:47 +0900
-Message-ID: <2026120747-prism-fondling-100c@gregkh>
+Date: Mon, 07 Dec 2026 22:11:03 +0900
+Message-ID: <2026120703-ascension-champion-1768@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x 90fecf4749729166fc823ffe101d27e595cb5fde
+git cherry-pick -x e6474ead54b8acecb8b0462dde2d77f46d2b7dc1
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120747-prism-fondling-100c@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120703-ascension-champion-1768@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,83 +79,201 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 90fecf4749729166fc823ffe101d27e595cb5fde Mon Sep 17 00:00:00 2001
-From: Chris Mason <mason@kernel.org>
-Date: Mon, 23 Nov 2026 14:24:49 +0100
-Subject: [PATCH] tcp: drain the queues of a listen() that fails
+From e6474ead54b8acecb8b0462dde2d77f46d2b7dc1 Mon Sep 17 00:00:00 2001
+From: Chad Aldreda <ca@modelmiser.com>
+Date: Thu, 19 Nov 2026 06:15:26 +0000
+Subject: [PATCH] ptp: vmclock: keep the device state until the last file is
+ closed
 
-If listen() fails on a TCP socket that has listened before, the sockets
-of connections from the earlier listen() can leak, together with their
-network namespace.
+vmclock_probe() allocates struct vmclock_state with devm_kzalloc_obj()
+and maps the shared page with devm_memremap(), so both are released
+when the driver is unbound, but an open /dev/vmclockN keeps using them
+through its file state. After an unbind, read() runs on the freed
+struct and reads through the released mapping, and a poll() in
+progress sleeps on a wait queue in the freed struct. KASAN reports a
+slab-use-after-free in vmclock_miscdev_read(). In testing, the same
+read() faulted on the unmapped page once the device had been bound
+again.
 
-inet_csk_listen_start() sets TCP_LISTEN before it calls get_port() and
-hash(), and its error path sets TCP_CLOSE again, then purges the Fast
-Open RST queue since commit 342e62fd34c2 ("tcp: purge Fast Open RST
-queue when listen() fails"), but not the accept queue. Pending request
-socks outlive an earlier listen() and still point to the socket, so in
-TCP_LISTEN, inet_csk_reqsk_queue_add() adds them to the accept queue,
-with their new child. These entries, and the sockets that they hold,
-are never freed, since close() drains this queue only in TCP_LISTEN and
-the next listen() stores NULL in rskq_accept_head.
+Allocate the state with kzalloc_obj() and map the page with memremap(),
+and release both on the last reference: open() takes a reference and
+release() drops it, and a devm action drops the device's own reference
+after vmclock_remove() has called misc_deregister(). misc_open() calls
+open() with misc_mtx held, and misc_deregister() takes misc_mtx, so
+open() always runs while the device's reference is held.
 
-The fix used here is to call inet_csk_listen_stop() after the error path
-sets TCP_CLOSE, which also purges the RST queue, except for an MPTCP
-subflow, which needs mptcp_subflow_queue_clean() first: only its RST
-queue is purged here, and mptcp_listen() has to drain its accept queue,
-which is done in the next patch, "mptcp: drain the queues of a listen()
-that fails".
+vmclock_remove() now marks the device as removed and wakes every waiter
+on the wait queue. A read() or mmap() on a file that is still open fails
+with -ENODEV once it sees the mark. On a device that supports
+notifications, poll() returns EPOLLHUP | EPOLLERR, including a poll()
+that was already waiting; it tests the mark after poll_wait(), so it
+cannot miss the wake-up. The wake-up uses wake_up_interruptible_all(),
+because no later notification will reach a waiter that the remove-time
+wake-up skips, such as a second epoll instance that registered the file
+with EPOLLEXCLUSIVE. Without notifications poll() already returns
+POLLHUP.
 
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch,
-run as an unprivileged user: listen() failing with EADDRINUSE in a loop,
-while the connections of an earlier listen() complete. Without this
-patch, sockets were leaked, and network namespaces too when each round
-was in its own one, without any message from the kernel:
+Separately from the report below, the bug was also found by a
+Coccinelle script that reports device nodes in devm-allocated memory,
+posted at
+https://lore.kernel.org/r/20261106193517.3267013-2-ca@modelmiser.com,
+and reproduced in QEMU 10.2.4 with -device vmclock. There is no access
+to EC2 hardware with this device, so the fix has only been tested in
+QEMU. QEMU's device has no notifications, so the poll() path was tested
+with a local change that lets poll() wait without them.
 
-  result: request socks: 10000 made, 2535 left. Sockets: 33373 made, 5070 left
-  [...]
-  result: namespaces: 1000 made, 694 taken down, 306 left
-
-Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comments. Commit message: how the issue was found, and its
-  symptoms. On top of commit 342e62fd34c2, with a Fixes tag for the
-  accept queue. ]
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-1-278042217e8d@kernel.org
+Fixes: 205032724226 ("ptp: Add support for the AMZNC10C 'vmclock' device")
+Reported-by: Shuangpeng Bai <shuangpeng.kernel@gmail.com>
+Closes: https://lore.kernel.org/all/178144969601.60470.14493569608271069160@gmail.com/
+Cc: stable@vger.kernel.org # 7.0+
+Signed-off-by: Chad Aldreda <ca@modelmiser.com>
+Reviewed-by: David Woodhouse <dwmw@amazon.co.uk>
+Link: https://patch.msgid.link/20261119061517.1142436-2-ca@modelmiser.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 
-diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-index aa0678a1823d..b219aa8fbb6b 100644
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1383,8 +1383,8 @@ int inet_csk_listen_start(struct sock *sk)
+diff --git a/drivers/ptp/ptp_vmclock.c b/drivers/ptp/ptp_vmclock.c
+index 7f25fe6c2ce2..3e32a9030661 100644
+--- a/drivers/ptp/ptp_vmclock.c
++++ b/drivers/ptp/ptp_vmclock.c
+@@ -17,6 +17,7 @@
+ #include <linux/io.h>
+ #include <linux/interrupt.h>
+ #include <linux/kernel.h>
++#include <linux/kref.h>
+ #include <linux/miscdevice.h>
+ #include <linux/mm.h>
+ #include <linux/module.h>
+@@ -51,6 +52,8 @@ struct vmclock_state {
+ 	enum clocksource_ids cs_id, sys_cs_id;
+ 	int index;
+ 	char *name;
++	struct kref kref;
++	bool removed;
+ };
  
- 	/* There is race window here: we announce ourselves listening,
- 	 * but this transition is still not validated by get_port().
--	 * It is OK, because this socket enters to hash table only
--	 * after validation is complete.
-+	 * This socket enters to hash table only after validation is
-+	 * complete, but reqs of an earlier listen() may queue children.
- 	 */
- 	inet_sk_state_store(sk, TCP_LISTEN);
- 	err = sk->sk_prot->get_port(sk, inet->inet_num);
-@@ -1402,9 +1402,13 @@ int inet_csk_listen_start(struct sock *sk)
+ #define VMCLOCK_MAX_WAIT ms_to_ktime(100)
+@@ -369,6 +372,9 @@ static int vmclock_miscdev_mmap(struct file *fp, struct vm_area_struct *vma)
+ 	struct vmclock_file_state *fst = fp->private_data;
+ 	struct vmclock_state *st = fst->st;
  
- 	/* A Fast Open child accepted before a previous shutdown() of this
- 	 * listener might have queued its request in rskq_rst_head while
--	 * we were transiently in TCP_LISTEN state.
-+	 * we were transiently in TCP_LISTEN state. The accept queue of an
-+	 * MPTCP subflow is drained by mptcp_listen().
- 	 */
--	reqsk_fastopen_purge_rst(&icsk->icsk_accept_queue);
-+	if (sk_is_mptcp(sk))
-+		reqsk_fastopen_purge_rst(&icsk->icsk_accept_queue);
-+	else
-+		inet_csk_listen_stop(sk);
- 	return err;
++	if (READ_ONCE(st->removed))
++		return -ENODEV;
++
+ 	if ((vma->vm_flags & (VM_READ|VM_WRITE)) != VM_READ)
+ 		return -EROFS;
+ 
+@@ -398,6 +404,9 @@ static ssize_t vmclock_miscdev_read(struct file *fp, char __user *buf,
+ 	uint32_t seq, old_seq;
+ 	size_t max_count;
+ 
++	if (READ_ONCE(st->removed))
++		return -ENODEV;
++
+ 	if (*ppos >= PAGE_SIZE)
+ 		return 0;
+ 
+@@ -450,6 +459,10 @@ static __poll_t vmclock_miscdev_poll(struct file *fp, poll_table *wait)
+ 
+ 	poll_wait(fp, &st->disrupt_wait, wait);
+ 
++	/* After poll_wait(), so vmclock_remove()'s wake-up is not missed */
++	if (READ_ONCE(st->removed))
++		return EPOLLHUP | EPOLLERR;
++
+ 	seq = le32_to_cpu(st->clk->seq_count);
+ 	if (atomic_read(&fst->seq) != seq)
+ 		return POLLIN | POLLRDNORM;
+@@ -466,6 +479,12 @@ static int vmclock_miscdev_open(struct inode *inode, struct file *fp)
+ 	if (!fst)
+ 		return -ENOMEM;
+ 
++	/*
++	 * misc_open() calls this with misc_mtx held, and vmclock_remove()
++	 * calls misc_deregister(), which takes misc_mtx, before the device's
++	 * own reference is dropped.
++	 */
++	kref_get(&st->kref);
+ 	fst->st = st;
+ 	atomic_set(&fst->seq, 0);
+ 
+@@ -474,9 +493,22 @@ static int vmclock_miscdev_open(struct inode *inode, struct file *fp)
+ 	return 0;
  }
  
++static void vmclock_free(struct kref *kref)
++{
++	struct vmclock_state *st =
++		container_of(kref, struct vmclock_state, kref);
++
++	if (st->clk)
++		memunmap(st->clk);
++	kfree(st);
++}
++
+ static int vmclock_miscdev_release(struct inode *inode, struct file *fp)
+ {
+-	kfree(fp->private_data);
++	struct vmclock_file_state *fst = fp->private_data;
++
++	kref_put(&fst->st->kref, vmclock_free);
++	kfree(fst);
+ 	return 0;
+ }
+ 
+@@ -649,9 +681,20 @@ static void vmclock_remove(void *data)
+ 	if (st->miscdev.minor != MISC_DYNAMIC_MINOR)
+ 		misc_deregister(&st->miscdev);
+ 
++	/* Files still open now fail, and a poll() in progress returns */
++	WRITE_ONCE(st->removed, true);
++	wake_up_interruptible_all(&st->disrupt_wait);
++
+ 	dev->driver_data = NULL;
+ }
+ 
++static void vmclock_put(void *data)
++{
++	struct vmclock_state *st = data;
++
++	kref_put(&st->kref, vmclock_free);
++}
++
+ static void vmclock_put_idx(void *data)
+ {
+ 	struct vmclock_state *st = data;
+@@ -665,9 +708,15 @@ static int vmclock_probe(struct platform_device *pdev)
+ 	struct vmclock_state *st;
+ 	int ret;
+ 
+-	st = devm_kzalloc_obj(dev, *st);
++	/* Open files can outlive the device, so st is not devm memory */
++	st = kzalloc_obj(*st);
+ 	if (!st)
+ 		return -ENOMEM;
++	kref_init(&st->kref);
++
++	ret = devm_add_action_or_reset(dev, vmclock_put, st);
++	if (ret)
++		return ret;
+ 
+ #if IS_ENABLED(CONFIG_ACPI)
+ 	if (has_acpi_companion(dev))
+@@ -686,13 +735,11 @@ static int vmclock_probe(struct platform_device *pdev)
+ 			 resource_size(&st->res));
+ 		return -EINVAL;
+ 	}
+-	st->clk = devm_memremap(dev, st->res.start, resource_size(&st->res),
+-				MEMREMAP_WB | MEMREMAP_DEC);
+-	if (IS_ERR(st->clk)) {
+-		ret = PTR_ERR(st->clk);
++	st->clk = memremap(st->res.start, resource_size(&st->res),
++			   MEMREMAP_WB | MEMREMAP_DEC);
++	if (!st->clk) {
+ 		dev_info(dev, "failed to map shared memory\n");
+-		st->clk = NULL;
+-		return ret;
++		return -ENXIO;
+ 	}
+ 
+ 	if (le32_to_cpu(st->clk->magic) != VMCLOCK_MAGIC ||
 
