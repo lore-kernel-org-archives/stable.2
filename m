@@ -1,116 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=64.215.233.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796671330;
-	b=BLbjQCel7ww4XmOf8Bx9lsXWAHancpRmJzcXLhSkk6fZAkmCsEy3143Dnrld+rR6turA
-	 oHAGqD2dHDCdakFY/qg+mImyWFFcNBg+3KAxua2el3em6h40lzpMrZyPEQ4A5QojqUxyn
-	 2pzLpYuTCdp23OOHDJI5GA8I8/yjJVglcOJus78v/I/E45i56Ks8dZbisGX9MULgesggF
-	 emcKtxmqLW3D4BlkfVBNbYwjhWnYRvicjnxlOborZEbvebI10LSlW60wNE4WCSEFWfpK9
-	 5bMHwbW4JRaLD5MXVDhvdZ4as8woSGCQxpS4dwcQPp+Nq5AnusaKiHpzoJ78LUy6jgw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671330;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796671669;
+	b=0gLXIuSoC2eXMXdZgFzbQ6X3LuXp2HPIVJrUPQ+bNKUU+o1GYCgK5FgkwGPjHBFszFIt
+	 eOWH64LiMA41VW691hPbXdtVBZMJp0R/teTzoiLIBGXFqKXSzxn/2siyOPRYFRISZ/fku
+	 4ka6fqTJmrhcSzZm9ql/M76jiECT0TXd98vr2Lo5AXvb8KHJyPfxVDfPkKjv05r5v6Hu6
+	 wELeJ4JoeDrCBifHuBDAvQmu3dLVjencrdEulii3DzCDbktwH5baZwYsuPcqLLmN2s+0i
+	 1cG8iTw5vbneyWMdpZYMAPIuk0Mb9Mp+uZtZdQhseg3Y6DydUpO09QeaDwDuk662VxQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671669;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VW+8PxVTq4aPg4xO2Sm+CKRs3RKR/wzQGmaghvt5FOQ=;
-	b=aLpoZxnEpkRY3kFoIcLK+IHLwinsLF5tZTj4vCuquk5hz2lrhnw9hkST2bFtiKLwXUeK
-	 eDqenougJobxd0PaVEUJpnhd8ybu4yMXG8Zm3TNd4T246/naU0upE5yi0BiSmAll8UXoa
-	 Pbum6/vXoY2fTajSdZzN3fZMza6U2Omc1xjcJKKO1Bp2d+gOw7q7vhpAaH7j1Cc1gOy8h
-	 994TPLm2T+/7gg6S+CxojLs1W8KBuVS1llet9x+yUbfi1XjnYWniKm2VzeiyWz0H5blmm
-	 69GnKCA7R9xX/kiRB6ePZZf2mJt8OukLMVcAujWayixr1HtU0iB+eEniE7/3ZokFrzg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=janestreet.com;
-	spf=pass smtp.mailfrom=janestreet.com;
-	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=y+ZBs8DO;
-	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=google header.b=S1t2sDzy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=64.215.233.18
-Received: from mxout5.mail.janestreet.com (mxout5.mail.janestreet.com [64.215.233.18])
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=PffLEQmF4+Lj1l73U3VS4GC5izEjXQI3jlOM3dIPFtA=;
+	b=n1x7ORn4+jM6/XWTvxN04FjRP2tSGXpf4RouMJnRQyDacU1XrcJmkOmuNC0olKbhUlux
+	 gBrySjkokCNUZttjOrS1g6ABj5OJCrzwqtj/PIy2o/pUARwHl/KlBy4c7ClzSohX9pw30
+	 qjV/T5EOkEbuASIWqcY5xIInYZQ1MDVqdPncH6wmGqVZiH5r54bk1waORPZJU2WOOA94L
+	 XWvhND+/sF97LdQ+S5Rm+npov3UzuPNNH24ur+/XpTT6tEwuI7apwe4MzSkMwjWsPnI3e
+	 DmHQB8BXYVTQ30fcMno9g09VHnsivoKUvPnorb93mjaav9cz/qAVeorsYKkgAqumQdQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=squebb.ca;
+	spf=pass smtp.mailfrom=squebb.ca;
+	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=OA1CULb0;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HO7kNPc+;
+	arc=none smtp.remote-ip=202.12.124.152
+Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32F97606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 19:22:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32F97606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=janestreet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=janestreet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 271EC606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 19:27:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 271EC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=y+ZBs8DO;
-	dkim=pass (1024-bit key, unprotected) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=google header.b=S1t2sDzy
-Received: from mail-ej1-f71.google.com ([209.85.218.71])
- 	by mxgoog2.mail.janestreet.com with esmtps (TLS1.3:TLS_AES_128_GCM_SHA256:128)
- 	(Exim 4.100.3)
- 	id 1xaeHj-00000006L8k-0Hlt
- 	for stable@vger.kernel.org;
- 	Mon, 07 Dec 2026 14:22:03 -0500
-Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c525afa7494so260781566b.1
-         for <stable@vger.kernel.org>; Mon, 07 Dec 2026 11:22:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796671322; cv=none;
-         d=google.com; s=arc-20260327;
-         b=REWxfQJVuVWxB9+TNdOmXArpjs6/gSi8cnFoXM3aFFlVK8f2VqQSIsjoZMx2jNuSIY
-          WAoFpsotBJ73EhiGK57kSfw4/QWXFLsk7JfSldZHw8WXZbx3n3dvoX2qIZ9Lt6IotxI6
-          oRdaJmh4u3Cc41NiaOxzhP7as4wpgPziAIzVlpxoHIBB2S9qTXP0cSPZXicweUpPadEe
-          xWrP9muAtaB2DCCkHbDIQtSKbeoa151zbyFqHB+jItH1grPFHJHlwGE4gp/mKcQ6oSoS
-          oekRa6sBWGibV/H8zZ4CPqXXH+EQfZF3PVNsjjXRHnXrPN69lCcyADlTF/W0gj6elaAK
-          GHgg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-         h=content-transfer-encoding:cc:to:subject:message-id:date:from
-          :in-reply-to:references:mime-version:dkim-signature;
-         bh=VW+8PxVTq4aPg4xO2Sm+CKRs3RKR/wzQGmaghvt5FOQ=;
-         fh=HHV3PBLE1Hj155fhM3SoG881N04Z6VI1XfieFB2/t0w=;
-         b=jy1sP7SnaN2vdKAMwxNFqmWsjNE9b3xNwPZt4ryHT9tR9UMlUryAb87FSl65CEc97b
-          hwST+hTJF80c/reGqB9ukC1BvEc1libaAEsCMCot+uRFMkMbjCjTM2nQqeJRU7nOoyGs
-          d/8EBAh8qaYJOYKK+IcMEBRWQzPBlUwhFy7yMgqyRNTMPqrw8ldIF2VFk6eVPjFc3LaB
-          U8istJgtMZzD3kCgOVDrYj5tdsYeksa3UlQ61zyb+kiURZEoBmKXzaMu2bSLHrDVOyP/
-          h9Gbm2t1uoVPd3hsbnVHFcMmwLeAj6RTbVCtyQnObjX4v5if3c9h1yG1TD3sUipgEXsm
-          JEQg==;
-         darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=janestreet.com;
-  s=waixah; t=1796671323;
-  bh=VW+8PxVTq4aPg4xO2Sm+CKRs3RKR/wzQGmaghvt5FOQ=;
-  h=References:In-Reply-To:From:Date:Subject:To:Cc;
-  b=y+ZBs8DO3NWm0WMxBPdrk8lCwJcXPz67UNMMcZzkdFnTJD3xtk2T53oBwgBF/ra5z
-  i3w9x9HhIXmlOVEZkXDq+wQo1X2U8Fjkwrhyf6o3aA5+prv0VU7zpaIPqo4S2yAh8F
-  hndrnOqjN8RrIMuHUGm5pXRb4iv5zLsZRy8e64yrj7aHW6OWEX9PtBotcO8uNNBkeo
-  J+B7xU7iIX//cCSTGlgKtCLXuSDMX6iOlzpr9ziBrIH6M185/NWTKBaJKacl3nICFW
-  QEf1TalB26kUly7JWD9j6DKO1TwKLScP4zvUYjn6RNWh1Ra9T5rNzwtQsQTJ8F1qT7
-  Twg8I+hBUYSMg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-         d=janestreet.com; s=google; t=1796671322; x=1797276122; darn=vger.kernel.org;
-         h=content-transfer-encoding:content-type:cc:to:subject:message-id
-          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-          :date:message-id:reply-to:content-type;
-         bh=VW+8PxVTq4aPg4xO2Sm+CKRs3RKR/wzQGmaghvt5FOQ=;
-         b=S1t2sDzyFmCtlB92XmWWRUXj0XGu4h2/BANHs0OBnSl2xh2HfYwEGkeo6pBl31ByHU
-          +rNltyLYBAVCq/7clzxSJdrTH0kpFOEsMf4R9PwhAUf6kr+/6N5rKQNZ3VaWRx7+ZLWo
-          21d16dySQ9k5CKe6QQUW7/mjzfhNrJHo0UTLA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-         d=1e100.net; s=20260707; t=1796671322; x=1797276122;
-         h=content-transfer-encoding:content-type:cc:to:subject:message-id
-          :date:from:in-reply-to:references:mime-version:x-gm-gg
-          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-          :content-type;
-         bh=VW+8PxVTq4aPg4xO2Sm+CKRs3RKR/wzQGmaghvt5FOQ=;
-         b=nbgAcycFVJApHRMLSKr3I05KQE7EvFV8nadqQlSVgIuo/y9uoxUJ2/I+R6YfxDqtqy
-          /QFPndUhJsqPn7QQ7MjN66yrwEcml68QuWK6IQfcJG9REPNz60ofII/hb0LPAqoiaPRj
-          2EERSl3ClzM2JSdnmhxs4w814heufx4WQHrsDOIDkcX8IliawxyDYbzsP5NpU1wix2MT
-          zuA43/qgMcwDl0rDmtzKui7I9jrGEHpCyFlf+q9oAV8EUQNzEC01j1Hw0YA9W8ksP7kM
-          yxsMoyFxBhK1dAu3pcx2TQ25wRul2co+YI5PBPLdvYrGoGeKxAaioJ56H4dN/hxeUo+j
-          Sgnw==
-X-Forwarded-Encrypted: i=1; AL+hErHeWxUTAuZbLFn2k4UcXyrnjtCENQv5bAxkZ+UerAgTHmjCxQV5exQtjriIqmGFOV6Xnh8go40=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/JWefecGmx6/KTinKe7AuvYjxDRYfhfA2BM2LSwRkFA3LU06Aq
- 	3HO4+EW0CU9vMEWcErklIwJ6hiF5CPWQMmfO4mVH3UVAyuC7kKphIH7sNxVqYCF1OjnouEv37gd
- 	6Plrdm1jKPoGsDypjvRItayCQ8sB6okxn9r0qSGdWj+CCu7tDv1iJ67PnyzoV9jiZ+ATV7FDQMW
- 	KIqE7gjgy1FX2uAAS6mJ6HJooUBj2zDSI=
-X-Gm-Gg: AZFdTZdOytNksXsGlLYjBuSskIVTJta3OLSVu6k6pRDGp0pfGNpytJha9Nn3p/ManRa
- 	pFMv0hn0sp5UuBqJqXaTS8DQYYKILeDol8sTUObtnvJF1O9XXhdAPUCy9uyBAKACrkSEFHccdW9
- 	r7NTIsBCz4+ZLAGxwzeFHTyRjv1Ng0YKo4q/et1Q8aOIMB7yywWeWyh2zN
-X-Received: by 2002:a17:907:7289:b0:c4d:28ba:f221 with SMTP id a640c23a62f3a-c52624d20a6mr728675666b.42.1796671322134;
-         Mon, 07 Dec 2026 11:22:02 -0800 (PST)
-X-Received: by 2002:a17:907:7289:b0:c4d:28ba:f221 with SMTP id
-  a640c23a62f3a-c52624d20a6mr728675066b.42.1796671321855; Mon, 07 Dec 2026
-  11:22:01 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=OA1CULb0;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HO7kNPc+
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 99E457A02F0
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 14:27:47 -0500 (EST)
+Received: from stl-imap-02 ([10.204.2.93])
+  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 14:27:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796671667;
+	 x=1796758067; bh=PffLEQmF4+Lj1l73U3VS4GC5izEjXQI3jlOM3dIPFtA=; b=
+	OA1CULb0M4nWuMv1vgQpzN3Y+SYqA8ELHhAiOz/t1X0g9/x8txTLqE8sQ0IEq510
+	sM77RVM0goqh6sxzXIVaz8bVKIEwSp6O/WdweAKdCodmUOiOX2QkOqvjbYs0DPqw
+	Izbp8TSH5MexNCWJ4BQYqnVkY4VSfKwlf3qNHAcROJn+w9ZcpPSiULBMNIz0Ouu4
+	rrknZcOVtRT0rXYGy7Vm9MAOKrn9VmgS+xgNqaEvthbSR05OOziF85z8caV/g/BX
+	IaPDCEG25j/TZI6aO6r7jJwoVV9MVxo7F1GHglA+WD8Hx+6Mf+5IouO9zvQ7xPW0
+	eHuqmih9RrzQ7SFDWFc3UQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796671667; x=
+	1796758067; bh=PffLEQmF4+Lj1l73U3VS4GC5izEjXQI3jlOM3dIPFtA=; b=H
+	O7kNPc+UUCsrneJcAM/AIPp1Bpq0WAxa0PxXUEYaHasfj5aF4YNm0m/rBB/9Hjc9
+	uM9jbA2tCLzbJxdAIITam22dlU9ugULoTjs9KQflV5BWbnHbCb4LBIQ7QSEClCOh
+	NNo8YKE+3vYKyusB2OEmdR+9ts8VLyl6gB1LA5wzgX0JBMU7kzbH/dADIgS2gLUl
+	d+CRAQI2JiS+dbTsuMOAzpZNj2MQpX3Th1vaWCsU+0JSa23tU/MqvWY1ggYzrNQ8
+	5hQhgiSUypFfUhJ1xqOycX57BvkAptCIVozVK/epa7gpAYkBaaaLPspNYlEWGkvz
+	9qMYxxXO6JisK1/Ol8Z6A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=squebb.ca a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796671667; d=squebb.ca;
+	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:eHCV7iUMTegxWNhqcfnttM8kUSurBUWd/B+48IbIOMc5z3w
+	qgfClf3UrU57HO+Mja3IpvUTo1fGekovT+e3pXkfWmHdE5Y8wurjFl+CYIg7VGlL
+	MJI48YeHTAadN35URaOZsEky73svqglaEVUbsuLjVxFzPzE7pPFWYv5w/pZKfzTr
+	CpAvLerq82No8n5WaFNfwiiQjPzJTGHTw7KvjZhAG/BVvuz0YaPmvvZqOfAH/vxC
+	49ErExl/VOgHNMLGn1ENqSqTRNs3yW/hQ/Q3cnew2SPBhZXqm/uwtAjZnfcNthiG
+	Gslv96YrbN4+SZqGkB3clsPRkKPQDJtmYmg7mFA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:iKCRTjgVJ/0hUbyns3FW457LsI5NIM2EcOSFOyOgaQo=:ICVVDZfut2nS8QidOzu/fonjZsMLcB7CBLveIrXWxho=;
+X-ME-Sender: <xms:sggXa-m_LKNrHJ98g-Yg_s8WPGqkWIv0i5TYYCWrUBKHxhWOnqaOAg>
+    <xme:sggXawrg04LhBNmEsfNes5YKF_FD_oiOb6BgL4osadOgzHfPQqB3CtGSShCLyp6JK
+    kvWbiVDB4ZaLdt18vN-beY59RHrAMeI0cKpgAaoMJyB_CZPF6MXvA0>
+X-ME-Proxy-Cause: dmFkZTFajopDcFEU7rBFXITGGxNGhGHW1V1dAFXbcPOSCeIkYphlmC4cwQO/vOSkdq1YKA
+    /VGNYEhRbxPmRllUX2wDApkvf4XFBoD9ITCyAhnGA9KJqF+reiOZHPl+VnnLtOV1CTS0mQ
+    6ZpmmrUVKxXHu/+XM3BY96Vk6wBW53dzgaNHkDIS+8HxN4iXrG7S6za5MGpK1hWhDXqO6V
+    vErztXyq0PlozHaVEL2zwTb5RrjfkmKxou9lkMitEFcqHnWJ1nRt1i0vj3pg+f8nxS+xz1
+    XT9kWVJO6yGECmK/QYZ3Z/J23eBKdtU/q1Ub3TiUHj46TkmRFy/UBY4HWfBhXcEqU7wkmm
+    qwCvCDrXShcXu8uzQvGlMEbzMuILwtFUHy9mimsp6Ch4BnTaeyOrOLShM1Js8+Tzbx8N1N
+    0c5iMvaIT1RqCIARD0j4Hy9s3EbFtNgtDCYznwvPHUiR/z47tRs4xrHJTFtc79xrxMotGx
+    glQDNdkXXqtdoKdTNlIDAraril9PWZixkRSWnOvsGTtY3RSEQDdBojbQk3ZBaIgKBJe1be
+    qNuZrz77ybTu3cSk6w0Sb8DudLsLyYgKxozj+m78IhHgncnDmpWZnw2Lx5N5B37paJh/ch
+    rklNhzfq7qldO8T3+MHhmJc6RVYx6bjjc2aqedxEw/VeLjDw0eXlSH0ZvobQ
+X-ME-Proxy: <xmx:sggXa3CAaHlzcqrxU-qmfVDTbS1970vtLWci1J5QP8W2XuOOwjm-kQ>
+    <xmx:sggXaycFsCnSt2EB2RXfcC_8dJJoxPys-7I7OY3iXdBokEUeRsBqKg>
+    <xmx:sggXa21rB_jn3ASoFMBliqYYxk4vD7rlXDSXxfNgjx8u-I6xC-DUfw>
+    <xmx:sggXa5hhyuX8r5eAekFYAMj5oPdZUagUDQXHfsPgf-sYjLmpanZlrg>
+    <xmx:swgXa1mB3Ax3CQvmQ3VBejCrGGa7nr_fywfQ3bmZffvQoZngCHIl1AMW>
+Feedback-ID: ibe194615:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id AE8C72C00085; Mon,  7 Dec 2026 14:27:46 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -120,40 +115,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130193139.1401044-1-ehagberg@janestreet.com> <9831f184-7a57-4c99-8871-79f555389f24@leemhuis.info>
-In-Reply-To: <9831f184-7a57-4c99-8871-79f555389f24@leemhuis.info>
-From: Eric Hagberg <ehagberg@janestreet.com>
-Date: Mon, 7 Dec 2026 14:21:50 -0500
-X-Gm-Features: Aa3M54o42sBIIQy7LiFJVS7gaL-u_qKl2jECDciqXuEDzDSjyXvWFVyReymu51Q
-Message-ID: <CAAH4uRDndufn49akadOF7Mx_NyOUM5N_WFMTnW+s6St-Oe0WDQ@mail.gmail.com>
-Subject: Re: [REGRESSION] md/raid10: far-layout member left with stale data
-  after bitmap re-add (6.11+, 6.12.y, 6.18.y)
-To: Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: linux-raid@vger.kernel.org, Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>, 
- 	Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>, stable@vger.kernel.org, 
- 	regressions@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: AbWEvnCc_ZmJ
+Date: Mon, 07 Dec 2026 14:27:26 -0500
+From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
+To: "Lee Jones" <lee@kernel.org>,
+ "Derek J . Clark" <derekjohn.clark@gmail.com>, "Rong Zhang" <i@rong.moe>,
+ "Hans de Goede" <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <224c8830-c42f-4b62-8102-80e26961d4a7@app.fastmail.com>
+In-Reply-To: <20261207175250.1097664-9-lee@kernel.org>
+References: <20261207175250.1097664-1-lee@kernel.org>
+ <20261207175250.1097664-9-lee@kernel.org>
+Subject: Re: [PATCH 08/10] platform/x86: lenovo-yogabook: Request IRQ after
+ yogabook_probe()
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 7, 2026 at 4:35=E2=80=AFAM Thorsten Leemhuis
-<regressions@leemhuis.info> wrote:
-> Usually the stable team prefers to stay close to mainline, so they
-> likely prefer "backporting 7435b73f05fb together with the patches it
-> depends on". But note the "usually" and "likely": if that would mean
-> huge changes then the other option will likely be preferred.
+On Mon, Dec 7, 2026, at 12:42 PM, Lee Jones wrote:
+> yogabook_pdev_probe() requests data->pen_touch_irq before calling
+> yogabook_probe(), which initialises data->work.  If the interrupt fires
+> before yogabook_probe() runs INIT_WORK(&data->work, ...),
+> yogabook_pen_touch_irq() calls schedule_work() on an uninitialised
+> work_struct.
+>
+> Call yogabook_probe() before requesting the IRQ and unwind with
+> yogabook_remove() if request_irq() fails.
+>
+> Fixes: 6df1523fa0b7 ("platform/x86: lenovo-yogabook: Add platform 
+> driver support")
+> Closes: 
+> https://sashiko.dev/#/bug/linux-6e425505-27f9-4ff2-a77c-95aac646b6f5
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>  drivers/platform/x86/lenovo/yogabook.c | 16 +++++++---------
+>  1 file changed, 7 insertions(+), 9 deletions(-)
+>
+> diff --git a/drivers/platform/x86/lenovo/yogabook.c 
+> b/drivers/platform/x86/lenovo/yogabook.c
+> index 102f078f168d..877cf9c07fce 100644
+> --- a/drivers/platform/x86/lenovo/yogabook.c
+> +++ b/drivers/platform/x86/lenovo/yogabook.c
+> @@ -496,24 +496,22 @@ static int yogabook_pdev_probe(struct 
+> platform_device *pdev)
+>  	}
+>  	data->pen_touch_irq = r;
+> 
+> +	data->set_kbd_backlight = yogabook_pdev_set_kbd_backlight;
+> +
+> +	r = yogabook_probe(dev, data, "yogabook::kbd_backlight");
+> +	if (r)
+> +		goto error_put_devs;
+> +
+>  	r = request_irq(data->pen_touch_irq, yogabook_pen_touch_irq, 
+> IRQF_TRIGGER_FALLING,
+>  			"pen_touch_event", data);
+>  	if (r) {
+>  		dev_err_probe(dev, r, "Requesting pen_touch_event IRQ\n");
+> +		yogabook_remove(data);
+>  		goto error_put_devs;
+>  	}
+> 
+> -	data->set_kbd_backlight = yogabook_pdev_set_kbd_backlight;
+> -
+> -	r = yogabook_probe(dev, data, "yogabook::kbd_backlight");
+> -	if (r)
+> -		goto error_free_irq;
+> -
+>  	return 0;
+> 
+> -error_free_irq:
+> -	free_irq(data->pen_touch_irq, data);
+> -	cancel_work_sync(&data->work);
+>  error_put_devs:
+>  	put_device(data->dig_dev);
+>  	put_device(data->kbd_dev);
+> -- 
+> 2.56.1.915.g69d5ec7298-goog
 
-Thanks, Thorsten.
-
-That is what we plan. While testing the backport we found that
-7435b73f05fb alone makes interrupted recovery worse on 6.12.y and
-6.18.y, and that mainline has related bugs. We posted three mainline
-fixes, written by Jason Chu, on Friday:
-
-https://lore.kernel.org/linux-raid/20261204174621.3475573-1-ehagberg@janest=
-reet.com/
-
-Once they are merged we will send 6.12.y and 6.18.y backports of
-7435b73f05fb together with them. Both are tested on bare metal.
-
-Thanks,
--Eric
+Looks good to me.
+Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+Mark
