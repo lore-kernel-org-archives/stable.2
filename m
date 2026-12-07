@@ -1,70 +1,101 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667880;
-	b=n5NOh4kYz1hXcL7R6eWZc5YUs/NrUh0QF37Sj2PGLByiu8Cj8lkYaZ++uI2yFOuL5YzW
-	 ZsPximVre1xUfp6h+/NPycEtYq2AYFN0OigIgWe16wI6Zz9hh6PCjtdbyGixjNDZcp/DR
-	 ttdECpwUySFfrKZrePpIRlFdPwNAW4OWu8ISSFuQpZ20kBQMe8eQ+9mX7yehXwzXoSply
-	 Wd6HCk50ojBXVnoMD11NMouSOEFFOuL1x8PrwXgE+L2J3nzBjsjrZBEAXdlHKnJFTDY6D
-	 CdItelRJ3D7FU3idVeRcBEr4SMtCmfepHlh9SdXFLkTkvaLSNTtqo7pSDq6j/oC6W8w==
+	t=1796667894;
+	b=1cORisRYh7fCQoN4PJsB6Xnawar+Uil83zbNq9HkL6fhSoYWA5Fkre/6bKe0EzLwEp98
+	 2H6K469QRDgS2OSX3GY5TUvRIEgXzJZSN3YEOHcZz5ZSOqJLWfPp2svChtsVgTwkUMOOV
+	 qFKQ++qSTanRRdFXXwOpJlNPfbjh39Lsx5NIK+kMqiNZtExNqGpL9AqNrgiMxdMDnQz5a
+	 A9FRycI/9cnR4m2WUeF03vsZeSYPDsLCk/5C2SnHE9UkyRXUyqVUpq5mCwh4Use8Lh3KF
+	 J3/kopt3W7Jejxi4msF6L6glERT8svC0LtQc39+OIeLXqosf9qgqRs0bJmr9hha+NLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667880;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=1pE5ocm/kcJ233OhdwpsQ+ft+tqNoEB76RGmTolthFI=;
-	b=G6vVnP7sLYr3ayJgYU+YtgAF9tDdck/iTXW+1D1MFB5x5WSLDGVEv9kkamzg6qdn87F5
-	 +VIaCRsygmBnuyqS449Uc88r1XhLGPMWQXngoRvRkK9l+gPkE8ppzCRu4PLauMfbRhy1T
-	 1HUrTHvdeYOtOqdVOXQcuXln0CfCUnWXUbsBYGj7hQnCB64xreDCYOj66Kl+h6FC35+zX
-	 VWmwrw1q2x6IMG7cGpXeF4xyw0VWie1msHul9QGC18uzNnV4DzkYq86MGo6TnkXSzOPpW
-	 jfABeyC/EyDHhh4PnNDYOkWFv61aEFaIg8UwXEWMI21PP5J3/LSylLmGRRP9xsgpECw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667894;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kYXt5ael6U1Vse9Uvdts8Ij+RhE/xzqUvlhTtpM/7j0=;
+	b=VR7+Jxyz7NHcIknizUuZluxNH55bhWGs9ufxYJ+v/fjvIUX41BTBAR+E/WOgYyBAdB2h
+	 8OcK+Up3INKm0p4VoKg4di+ZhogKZZiXUMEs6p0atp4UHa/EafSwnmGvmZ4rWp21Zny1q
+	 FHLZHfJSMIccrQPWObUwSU79aTEurGq+GIq/7NKT/zndFalgIrmPjFaO+V9f5Zm3bA2D8
+	 c6gAEGBB4RLfqCxSizAw+uzzTnDunNjZDTNQY0mfBl4nrFhGAKzO/xHyVlDyXPOvhcuFB
+	 hMnVFWZKr2X/KLa0T3PZAJoX0/axRJzV1V3cfTNtKjuELhBb7O5WdbVL8oQhXKcYtEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4MEEAje;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Co5deZhT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE80606A682;
-	Mon,  7 Dec 2026 18:24:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F9E606A686;
+	Mon,  7 Dec 2026 18:24:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4MEEAje
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 879631F00936;
-	Mon,  7 Dec 2026 18:24:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Co5deZhT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 659EF1F00A07;
+	Mon,  7 Dec 2026 18:24:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796667880;
-	bh=1pE5ocm/kcJ233OhdwpsQ+ft+tqNoEB76RGmTolthFI=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=h4MEEAjeUmanmIIin56Jw5QjdGQDQ2G8ATRPp+AuafIrKytlxaXA4y4I5fG/0mefe
-	 vUaimewE2nlCSC8lK3jcef1ZoVSJdYrckD1dM4x6200fKu8z+Yoy9vGGti96sSaxPq
-	 M4stSzw3KtdCj2urUPSGtD2KIeHqn5TsUg5Unn6S83lUqT2XStW3XlYGp1oFRc/H1n
-	 siOAmaGl+uWLGFQpfuaMHw/pNGZV3Vp+22JbOb99gSaVX3MmzrzJTOGaotteR5NPH6
-	 GlV8bIEUD3f3Ui1hWJTZfgGZMVnMsvHGkyTFYNJ12enZs63701cO+4lWV0wNZxXshp
-	 U16el4kta1diA==
-From: Brian Masney <masneyb@kernel.org>
-To: Junhui Liu <junhui.liu@pigmoral.tech>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
- Michal Simek <michal.simek@amd.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Paul Walmsley <pjw@kernel.org>, 
- Samuel Holland <samuel.holland@sifive.com>, 
- Emil Renner Berthing <kernel@esmil.dk>, 
- Hal Feng <hal.feng@starfivetech.com>, Nathan Chancellor <nathan@kernel.org>, 
- Kees Cook <kees@kernel.org>, Ben Cressey <ben@cressey.dev>
-Cc: Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
- linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
- linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, 
- Changhuang Liang <changhuang.liang@starfivetech.com>, 
- stable@vger.kernel.org, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
-References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
-Subject: Re: [PATCH 00/11] clk: Set __counted_by counts before filling the
- arrays
-Message-Id: <179666785718.22468.13806506557105409951.b4-ty@b4>
-Date: Mon, 07 Dec 2026 13:24:17 -0500
+	s=k20260515; t=1796667894;
+	bh=kYXt5ael6U1Vse9Uvdts8Ij+RhE/xzqUvlhTtpM/7j0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Co5deZhT9S4wgz55jsJX4+2lnsqAR5DZdQ1O6IJEV1jEaoZOlZgjGiRdYRjHna0jY
+	 zuxhtzqeeMGlrYHy5lPNZsPkVbwtaVdFbfyoN15Fjh8N5vAcnobHQ440pcvgoVkC5G
+	 KYJ9GwWsR5H4hXt8vE8dAkHhLbxIJkQOgc0LrKLWxg8jR35ioF0hBbuDuftjM1DuyT
+	 DwU86abUvJkkbdkrxKOujQOkiRvldYQm0evCE5UNCtjKps+JGULwTziLSiqzm38OT7
+	 QBVW4QS+FVBQky7N+zNT9olX6tOyH1er8J+swqwX7hwKAe4DF88xHxvEuPXxtyeDAc
+	 z4GivuBjJ8W4g==
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 28D9C1980050;
+	Mon,  7 Dec 2026 13:24:49 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-11.internal (MEProxy); Mon, 07 Dec 2026 13:24:50 -0500
+X-ME-Sender: <xms:8PkWa8whcrFiW805tps_4eGjaZi2ImpQz7KASouTGa8yqJh8L-N-4Q>
+    <xme:8PkWa3VCYegPP7lvJCgZzYQCaBQ5quJpworlx6POpXSsU2pGIr9_920IiON0X8arX
+    d_x8Ipx9vEVRwZH-mg9ZFwKZv6_9xl4tH8f3MUxiCnUqNx35oi3Fw>
+X-ME-Received: <xmr:8PkWa2CLxBYsaNrXhESU5iJrWgH1BXuiomkc0OLG4JtPGHynrejw2jyVago>
+X-ME-Proxy-Cause: dmFkZTGHLteeIfMdQaOEoRs1djUYLTc5Wiw4rifZlpmbfK9/fzuD57n9HaglYHqkxM/c8v
+    BE97eU7pXO6hUs04m1ho2X2OcpxfsR6T3ntnscoe2V3JOCp/7g5NPQXGUXO65QOb6sp6An
+    4gPY+kqiuFZpy1VHPL6/gITGTAXYf8x0xe/kHxFCfKU2JR9DsUFpErQEMa70078WUEJq0e
+    85Ng++L103Dhxy15Ps89B3GewD0iYLxP7qljZnekSsfxY9vW9YfIYSFonxc4CWf3P5lXBW
+    zKypAcSpcE4ddrQCX/prMZ01C5i0ung7dXIN09Bkd6iAcvMQaEI8bn7Np90LeSWCufEQkJ
+    WcVBwPL7ghHdzth/02R70GcP9Z0gIAIbBR7DyOcFP8IFG/XGLlAbV9HWDRd8cUNHxfk29o
+    R6hGky+CesqIuAsMmFULLjQBlCyDir/ZXe1xzwpmPr8MsIo4Fhs98PxbwI1wtTUcyDyy0m
+    VeLcr/XHuA6M9gErJ0n8mdF9XQ3SsYPsoe66b4S7tLntYDm4AGejURhk93mbVZOLReNf1L
+    HyjByXW8zj7n7bUEKmx/AKM4q2DdGIRP7CkDMDgPSyLn89zfFuoaM/M3/jlL2atlMIzDAP
+    RxE0N6q7663Vdhld+8/GAA5DUsqYr8yIHwT7S/nRi05fL0qquEjOf4PP6wiA
+X-ME-Proxy: <xmx:8PkWaw5Mds3ztNRDTCo07PrPVbPoID98vflhHYOp7SHgSBEb5i7T8A>
+    <xmx:8PkWa6sDVYMP2rUAOa4B2o20AqvNuapTnkvuSQjpJbCY-Q858eB-vg>
+    <xmx:8PkWawzj85Xl3yWt28n-e7XsnwuB4Ogsbgmzsw5ptp6AL8QYAnK2CQ>
+    <xmx:8PkWa6Z4E0mVEfYsYpGZOylOT8Pi9A9vY-quaTChv0JLPDqUtTqssg>
+    <xmx:8PkWa34qc3MdmVsSWVrAFGHVLRVJ7UgwkmhlzmtSMeNAIvuuiCYGBSfR>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 13:24:47 -0500 (EST)
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Vlastimil Babka <vbabka@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Zi Yan <ziy@nvidia.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Rik van Riel <riel@surriel.com>,
+	Qi Wu <shijing.wuqi@linux.alibaba.com>,
+	Harry Yoo <harry@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Mel Gorman <mgorman@techsingularity.net>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	kernel-team@meta.com,
+	stable@vger.kernel.org,
+	"Kiryl Shutsemau (Meta)" <kas@kernel.org>
+Subject: [PATCH 1/4] mm: page_alloc: do not capture HIGHATOMIC pages
+Date: Mon,  7 Dec 2026 10:24:36 -0800
+Message-ID: <20261207182441.2810512-2-kas@kernel.org>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261207182441.2810512-1-kas@kernel.org>
+References: <20261207182441.2810512-1-kas@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,58 +105,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1900; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=xk3BneG8jBehn2FSQT8DGuNTcW5C2Knknxorv0ye4xc=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFfj4MlmI5HLBx4T6Xypzr9wJ+bnibFvTHoNpxW7l7y
- NoPGVHmHaUsDGJcDLJiiixLco0KIlJX2d67o8kCM4eVCWQIAxenAEzEo47hf+qmT3eW+tjyz7TK
- rLv85YfLzo3LqoxU3x7zOhiq9p/nlQsjw72L1RIODrcsG0V8pu9eOX+XKp/NppIgnpBNl3a/t+s
- vYAMA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Content-Transfer-Encoding: 8bit
 
+From: Qi Wu <shijing.wuqi@linux.alibaba.com>
 
-On Thu, 03 Dec 2026 16:15:38 -0800, Ben Cressey wrote:
-> clk: Set __counted_by counts before filling the arrays
-> 
-> Ten clk drivers access an array annotated with __counted_by while its
-> count is still zero. CONFIG_UBSAN_BOUNDS reports those accesses, and
-> CONFIG_UBSAN_TRAP can stop the boot or the probe on them. In v7.4-rc5,
-> this affects Clang 20 and 21, where CONFIG_CC_HAS_BROKEN_COUNTED_BY_REF
-> keeps the flex allocators from setting the count. Nine of the drivers
-> are also affected in older releases.
-> 
-> [...]
+compaction_capture() filters CMA and isolated pages but not
+MIGRATE_HIGHATOMIC. A captured page bypasses the buddy freelists, so it
+escapes the ALLOC_HIGHATOMIC check in rmqueue_buddy() and the
+nr_free_highatomic watermark accounting: a plain blocking allocation
+can consume a page reserved for atomic allocations. HIGHATOMIC pages
+reach the hook through PCP drains, which re-read the pageblock type
+before calling __free_one_page().
 
-Applied, thanks!
+The gap has existed since capture was introduced; commit 7e8756d7ad22
+("mm: page_alloc: fix non-movable reclaim storm in defrag_mode")
+widened it by sending non-movable order-0 allocations through direct
+compaction when defrag_mode is enabled.
 
-[01/11] clk: anlogic: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/030c937f04ae
-[02/11] clk: lmk04832: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/0afa6e042a3d
-[03/11] clk: mmp: audio: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/596dbd3b9aff
-[04/11] clk: sifive: prci: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/03055ff0c726
-[05/11] clk: visconti: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/5dd7c951e1a2
-[06/11] clk: clocking-wizard: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/a771252e184c
-[07/11] clk: clps711x: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/5a066b745ef5
-[08/11] clk: starfive: jh7100: Assign .num_reg before accessing .reg
-        https://git.kernel.org/clk/linux/c/2d0f3d949796
-[09/11] clk: bm1880: Size .hws by the highest clock id
-        https://git.kernel.org/clk/linux/c/04141c525fce
-[10/11] clk: bm1880: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/da3420a12bbb
-[11/11] clk: zynqmp: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/c61eff6c2f1e
+Refuse HIGHATOMIC pages like CMA. The page then enters the freelists
+and the allocation falls back to get_page_from_freelist(), where the
+reserve checks apply.
 
-Best regards,
+Found and drafted with AI assistance (Qoder). Reproduced on 7.3.7 with
+defrag_mode: order-0 GFP_KERNEL allocations in direct compaction captured
+18 HIGHATOMIC pages, freed from a hardirq timer, in 300 seconds. None are
+captured with HIGHATOMIC refused.
+
+Fixes: 5e1f0f098b46 ("mm, compaction: capture a page under direct compaction")
+Cc: stable@vger.kernel.org
+Reviewed-by: Dev Jain <dev.jain@arm.com>
+Signed-off-by: Qi Wu <shijing.wuqi@linux.alibaba.com>
+[kas: replace "build-tested only" with Qi's reproduction]
+Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+---
+ mm/page_alloc.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 02ea9361dd6d..0d637b993df0 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -735,6 +735,10 @@ compaction_capture(struct capture_control *capc, struct page *page,
+ 	    is_migrate_isolate(migratetype))
+ 		return false;
+ 
++	/* HIGHATOMIC pages are reserved for atomic allocations. */
++	if (migratetype == MIGRATE_HIGHATOMIC)
++		return false;
++
+ 	/*
+ 	 * Do not let lower order allocations pollute a movable pageblock
+ 	 * unless compaction is also requesting movable pages.
 -- 
-Brian Masney <masneyb@kernel.org>
+2.54.0
 
