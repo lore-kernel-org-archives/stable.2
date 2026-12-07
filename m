@@ -1,91 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796625426;
-	b=AmjFkJdWhmRwvsFaww8+3NpQWGybOnRNpkUkRaESrtP1UItG+vcp+GBEAvEmUreY4fIo
-	 zb1u5D4dh3taR2/YAIC3qoQ7TS6rjIiI8h5T7ejBWZcImDwthrF9f564FXNzmB1GywNAX
-	 LafYojhuPHZtmj6oqk/p0VMDxZm7rmNVT0pzd1VOUuwZUzRVUF0sSwX5zyNuLx+S3d4QA
-	 jEEworpIxkvW3CwYfF1tyf65P2uaXhXtF5dn9HnY4JM2su7kn19XboKb7Gx40rcqiBDv+
-	 8k7GL9+wgsb8Mjfrt1e0rQmtXO5Y0tuBuiDw05luNpHweyGPGUAbJK3n6Wi+Xs7bydA==
+	t=1796625679;
+	b=18lRdl+v6cwKfOb4WvgVVwm7eVqt+eSAjRTcq+DKGdbtwPX3212DIQPIIjR7ZkMvrUJI
+	 LA0G2IM4TX26IRR/N2VolfTzJEyIc0LYzKOAv7EXSc+mpQ2/f3sdtRRbFeHCZ5nz9yNJy
+	 MhO0WGNx9ZAxJf0Vuosnb3XJeUqLyycrcAgDVRsS5z54lDjpOTrYuh1Nj8y4G8rjQ2JSk
+	 ngm4PUJMi0ZueK4vP+JVMG6eeOtyRFvxvq76/16D0tjs9ifMqTcSJZCOW8xIiWJ2itg3+
+	 GQBtR3IECQ0JQ8gaTa+6iBD6Nh3ojdtYd+lHPrZOXPoBzdAosgw9oYgiyE1frjw5KTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796625426;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796625679;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=WnMpyEe5etSiIEevT7MYR9Ul05jRYNYYbLMSTYr3+M8=;
-	b=ifTEqRfBI7fzZvmPHejk9g4bXdLkRQupXqBIb4Xn+1g2pCD4aWwQOzAjQAE2k3dlC/Bo
-	 jZ1I1v51XnMqqYuBcf36L7hSfJFAAetUjKh5kJT+NHrF04pZ3KU/E4KbsEsOUH5u/JSYY
-	 4v8Kah3NqyAWTtIZL4eVUL+zztYRYdA9fi3bFAKcLGppMAecWBbc/CKFomVkIIsi440uY
-	 Q3tYJaoRG38P+lTftudmC+yrqRO4wVA3VDbB8wSFETBmdu97Pvx4uAP8130dlBh1ebnIN
-	 IP0nV/aBPsQ8tqYKTQRK6ccJLGCQcF9VRmtAv5IfJvva69Nkm1KcznXJiulCKeOZKdg==
+	bh=2O8/aoxXvSj93YJp8grBdvq5jA69Vs6ED/iuNRtzmhY=;
+	b=LrG0PiT6rjKEXs3aMmbNncVj8Np06pp+crvGJEbL7tY+tFHiUmo/f2ksiLiyw2vqNkkr
+	 XJzpukZse0AKQfP5APyYzfd5URf3cOEpHafJSFHwOjvVzfwGUtSdY0kylHzxtYWRUhLfy
+	 tgtOBBVURM+S3Zm42Ecl1O47/LcNURn1U9WBVW4uhy9ocBfuVdC9ZbRBSadhWo65dhyFp
+	 EVgHqYWNmj9VbmNM+TDrUy4TLv0cmeS1/hl/46eH+IMnzSzaF0b9C9b0PSzOZGA1RTJcU
+	 E1zXRokrWmDamGKgzhk3K4Hi6crjJbH78qV4MzDEcgLN5ayXwSPn0AeVHF/DEqYOVyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0o++yBFu;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h9zUQQgS;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 062A8606A321
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 06:37:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 062A8606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A63EF606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 06:41:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A63EF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0o++yBFu
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3874cf7625cso3747594eec.0
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 22:37:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h9zUQQgS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796625425; x=1797230225; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WnMpyEe5etSiIEevT7MYR9Ul05jRYNYYbLMSTYr3+M8=;
-        b=0o++yBFud+T6YjHGQqbAl56QPtts3NwYJhN/orWTrY49bopf5d75XP+0drU4EMEArA
-         76kIgmA6Yre4wF1LFhGoxYCtLtutx5Fe5Wse1gihM8wYKNcAIsf26ttAok/2vgYvcOSL
-         rHeZ7pvGXeQFjTZB1d7BgJ4ISG5retQvkiJrt61XE6WkwqBA2mssrt5Wlci5nzVwf4Yi
-         kziXTV+ygar3FUctnmAXbGOzAJdJ7lUAP6t+Hetc3FRXHr0kPNWVah+2CBf2yWDTtIL8
-         qxaU/irfLqTnMtGXmNpl9tKEesNzpoQnVYHUGSMHRWL+6znXt09Yn53V63N/iao4Our4
-         bVag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796625425; x=1797230225;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WnMpyEe5etSiIEevT7MYR9Ul05jRYNYYbLMSTYr3+M8=;
-        b=nIP2nc50ZUPkR60oJ4uZBhTiujzyN+yarvSsbMG7itvnVxK5IfpvWEFFyXivb94/Bz
-         h0wUM2v0cU9844uE20y0EYhB4W7V7gIr2LZtiyfv86pDpnilpo6jhhLwpPg2I6+P1CM5
-         hVElQHDaGjYVEk0xdIcGp8iWceVeT/W0NAXiRh0Dbj1JBCcmQIrSIeuKMu+WW3apxNsS
-         iQduE3UOkamKRePb6Uy51/yfuiNrQgQ2nsm8pDhPTFBHuGLKUogEeXmjtbmiVDjagBNq
-         rkmlGBoPQ+tY1IsWX0a8WUUvrrWlVuARqCWTiYlIt6lwmwGM5co3SkjSyp1vTalui5at
-         EbQg==
-X-Forwarded-Encrypted: i=1; AL+hErHxSyu11mNU+Oqb7wYBo9njCEpTl8i+FwkGxdg6lNWXGCnXAhXaceEpDpJaqJXpHK4S1WH6mVc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEIjqOzUZCBr8Mp4ogo0/TaSf/rJ/h7wXu3BqY38BKBEEi6E22
-	oJ/scMUWRDAI9oZjkRXdEZTYkrLkzLHllj1Kl4z1YIWoCEUGxShuj3QDDfcSX43PEOg=
-X-Gm-Gg: AZFdTZeML4o9Zs8Hb0AvRU7MLepQ3ejISuaZyhGNClrgggVbkezPKGA6DZqBeBb1HpY
-	wbdOfTjoh8yO+btidSOCx+liSrg+a7esQFt0Y9C49lmUA9OI+J+F6Jb57qtBt8Cy4Nax/4/70eR
-	DBMQh55BVhUndqPq6I36oTpK2If6CDxoVOtcY+lllMxKM3VhlsuY+ktAUyhYaPgpXd9RrKRJpfV
-	VZ4qvdeY7Nr/zAmRNMqhR6lkfO1sZ9n8LirqGhHdyh9PLy3K5XAWT9+2fPaMHO3oYYRs2R/hIuO
-	tFJIMHMw69XFtWb1Y2D0L7QyMBo+J70BjBEwgByqHDKm6i9yi74hInrNLH9brto22An9YqKoA8I
-	3F2Fx5dYK6SVu++Li8hcJ0EZ11cc30JTwSq6XMmwmukU48tXos/rPAKxDoTKUTc9wLIDSU8Lif7
-	E+dOk/4CMCtN6WTchwEGbmEYiB6eI2OVYRzjGvc1zP0guG1l3Yua045CSc8ABMQlPfRl9wVX1SM
-	36ZiD9EXc7VvZxZzssAwJaIeHxSDIGo1oTn2jBSSakqGx/R4C1cIDKnYi1kZPE1nd7umEMQZTDw
-	kMpc9+AYmLjzWD7IQuUzkTACNHXXQ33ZQd+Qtr1pQbf4fEM4UyRmiQlyNGWCHIl4JA==
-X-Received: by 2002:a05:7300:d0a1:b0:387:490c:a366 with SMTP id 5a478bee46e88-387521e4fedmr10131003eec.41.1796625424779;
-        Sun, 06 Dec 2026 22:37:04 -0800 (PST)
-Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387522491dasm40823102eec.28.2026.12.06.22.37.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 22:37:04 -0800 (PST)
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] io_uring/net: cap a non-bundle multishot recv per invocation
-Date: Mon,  7 Dec 2026 06:36:59 +0000
-Message-ID: <20261207063659.2460527-1-hang.zhengyang1010@gmail.com>
-X-Mailer: git-send-email 2.53.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796625679; x=1828161679;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=2O8/aoxXvSj93YJp8grBdvq5jA69Vs6ED/iuNRtzmhY=;
+  b=h9zUQQgSvmuBD/MpdwKEsk3QEyo0TzcXpcFIAdp9/pHaQcgfS7eqzrt+
+   pPOJ8LonvFAlzc77x9g0ecVcp6ZRkxYwVyWJ/Muxbel9jca+ms+woov5G
+   +bdeoWVFxlZvPfrIeRO6llwXnkUWxYZG3IvN9VQvmH9jL4bEhB9tRTNkP
+   Idw+CFVYuTAA97FwknY7S7Ys1PM/Imi79Lquz3TS3Fj/q6IuCHcq78Klz
+   nLezzuxx8q1i9VtsFKKhOp60Se7xewhP2NgWMv6A5qAyIL0+OTaB/RW39
+   J/aaWpo/NLJuguER1VA4w/Uk+QdsvTa21YMk+WXDU/X54TFZPCQ6Cl47f
+   A==;
+X-CSE-ConnectionGUID: 7H0DpX/mQf2eNXGBvlaWTA==
+X-CSE-MsgGUID: s9aI8Ex5TKekj8tJTugWTw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5437405"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5437405"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 22:41:18 -0800
+X-CSE-ConnectionGUID: zPlV6MW0SW+UddTYrNP1pw==
+X-CSE-MsgGUID: RlTZOuLeT52ImdfM1KBFdw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14954770"
+Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
+  by fmviesa006.fm.intel.com with ESMTP; 06 Dec 2026 22:41:16 -0800
+From: Suraj Kandpal <suraj.kandpal@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: arun.r.murthy@intel.com,
+	Suraj Kandpal <suraj.kandpal@intel.com>,
+	stable@vger.kernel.org,
+	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
+Subject: [PATCH] drm/i915/backlight: Convert GOP PWM level to nits for VESA luminance
+Date: Mon,  7 Dec 2026 12:11:02 +0530
+Message-Id: <20261207064102.1508207-1-suraj.kandpal@intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,73 +81,67 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A non-zero sqe->len caps how much a multishot IORING_OP_RECV receives
-per invocation, but only the bundle path sets IORING_RECV_MSHOT_CAP to
-requeue the request once the cap is reached. Without bundles, the
-request keeps retrying while the socket has data, up to
-MULTISHOT_MAX_RETRY times. With sqe->len 1024, 4096-byte buffers and
-four TCP sockets with data queued, each socket gets 33792 bytes in a
-row before the next one gets any.
+The panel target luminance is only meaningful when the panel is in
+DPCD backlight control mode. When GOP leaves the panel in PWM mode we
+read it as 0 and enable the backlight at 0 nits, leaving the screen
+black until userspace restores the brightness.
 
-Count what the invocation has received on the non-bundle path and set
-the flag once that reaches sqe->len; one receive fills one buffer, which
-may be smaller than sqe->len. Also clear the flag when an invocation
-starts, as io_recv_finish() leaves it set when the cap is reached just
-as the socket runs empty.
+Read the luminance from DPCD only in DPCD mode. Otherwise convert the
+current PWM level to nits, falling back to max if the PWM is off.
 
-Found, fixed and tested by Claude Code, I handled the review process.
-
-Fixes: 6a8afb9fff64 ("io_uring/net: allow multishot receive per-invocation cap")
-Cc: stable@vger.kernel.org # v6.17+
-Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Fixes: 8d502933ac20 ("drm/i915/backlight: Setup nits based luminance via VESA")
+Cc: stable@vger.kernel.org # v6.18+
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/15671
+Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
 ---
-The liburing test is sent separately as "[PATCH liburing]
-test/recv-mshot-fair: run with buffers smaller and larger than the
-cap".
+ .../drm/i915/display/intel_dp_aux_backlight.c | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
- io_uring/net.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/io_uring/net.c b/io_uring/net.c
-index a062593e9ba3..e7791a87b0b1 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -1236,6 +1236,7 @@ int io_recv(struct io_kiocb *req, unsigned int issue_flags)
- 	int ret, min_ret = 0, consumed = 0;
- 	bool force_nonblock = issue_flags & IO_URING_F_NONBLOCK;
- 	bool mshot_finished;
-+	unsigned int mshot_bytes = 0;
- 	size_t len = 0;
+diff --git a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
+index dc2f0f3088a9..2dc30cc96e58 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
++++ b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
+@@ -534,6 +534,20 @@ static void intel_dp_aux_vesa_disable_backlight(const struct drm_connector_state
+ 						    intel_backlight_invert_pwm_level(connector, 0));
+ }
  
- 	sock = sock_from_file(req->file);
-@@ -1250,6 +1251,9 @@ int io_recv(struct io_kiocb *req, unsigned int issue_flags)
- 	if (force_nonblock)
- 		flags |= MSG_DONTWAIT;
- 
-+	/* the cap is per invocation, the last one may have left it set */
-+	sr->flags &= ~IORING_RECV_MSHOT_CAP;
++static u32 intel_dp_aux_vesa_level_from_pwm(struct intel_connector *connector, enum pipe pipe)
++{
++	struct intel_panel *panel = &connector->panel;
++	u32 level;
 +
- 	if (req->flags & REQ_F_IMPORT_BUFFER) {
- 		ret = io_import_reg_buf(req, &kmsg->msg.msg_iter,
- 					(u64)(uintptr_t)sr->buf, sr->len,
-@@ -1322,6 +1326,13 @@ int io_recv(struct io_kiocb *req, unsigned int issue_flags)
- 	else
- 		io_kbuf_recycle(req, sel.buf_list, issue_flags);
- 
-+	/* a non-bundle receive fills one buffer, which may be below the cap */
-+	if (sr->mshot_len && ret > 0 && !(sr->flags & IORING_RECVSEND_BUNDLE)) {
-+		mshot_bytes += ret;
-+		if (mshot_bytes >= sr->mshot_len)
-+			sr->flags |= IORING_RECV_MSHOT_CAP;
-+	}
++	if (!panel->backlight.pwm_enabled)
++		return panel->backlight.max;
 +
- 	sel.val = ret;
- 	if (!io_recv_finish(req, kmsg, &sel, mshot_finished, issue_flags, consumed))
- 		goto retry_multishot;
-
-base-commit: b5d802b5bcca3350851e18b3c1a1442affee24e3
++	level = intel_backlight_level_from_pwm(connector,
++					       panel->backlight.pwm_funcs->get(connector, pipe));
++
++	return level > panel->backlight.min ? level : panel->backlight.max;
++}
++
+ static int intel_dp_aux_vesa_setup_backlight(struct intel_connector *connector, enum pipe pipe)
+ {
+ 	struct intel_display *display = to_intel_display(connector);
+@@ -584,8 +598,13 @@ static int intel_dp_aux_vesa_setup_backlight(struct intel_connector *connector,
+ 			panel->backlight.max = 512;
+ 			panel->backlight.min = 0;
+ 		}
+-		panel->backlight.level = intel_dp_aux_vesa_get_backlight(connector, 0);
+-		panel->backlight.enabled = panel->backlight.level != 0;
++		if (current_mode == DP_EDP_BACKLIGHT_CONTROL_MODE_DPCD) {
++			panel->backlight.level = intel_dp_aux_vesa_get_backlight(connector, 0);
++			panel->backlight.enabled = panel->backlight.level != 0;
++		} else {
++			panel->backlight.level = intel_dp_aux_vesa_level_from_pwm(connector, pipe);
++			panel->backlight.enabled = false;
++		}
+ 	} else if (panel->backlight.edp.vesa.info.aux_set) {
+ 		panel->backlight.max = panel->backlight.edp.vesa.info.max;
+ 		panel->backlight.min = 0;
 -- 
-2.53.0
+2.34.1
 
