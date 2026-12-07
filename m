@@ -1,62 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.102
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636956;
-	b=OJ2JsPSvj6Hfb7hqvAbc5Q+4JmsKNDiKVBPYrNcT2I5pSAX+NDXKwbrHsyLwUQxUxVkU
-	 qLKvpiSrhFxZ6k7brPKOQjzue+xOs648LfZuzE47NU41nMORgxFjZOuFfHZHgVnnkKPKR
-	 vnwKdVFc2tOcefjVuRE15wiXdbPmhGLyKh/8yo591oNeq7uf59RfNRNRXSevJbjvqRR3q
-	 OEHcVNyu0pDBDvQmeEcvJoZFDAI7F5ngTQf97g1zGWtVI7MgtzntECIXpG9PBa535cDsD
-	 q8QQwwvEA1HUM6VUULm7MKlqI099EVhpjdVkIyruBY7ZIsWuIdVEV39G2/1NEUEMk8w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636956;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rmZCzTudq+2BD2x4tiG/ZpLVpnP1Ao3wUf5D1EuFL6g=;
-	b=EkIDHhZ0yiOU4+2S+19Q6O0CcIlK3Cg8AwfMH4M76rz5LYH9UgOMnVp4R4MM7uljc/uU
-	 MgqgtEVsDss3PeMBCt2+i8Z2yIZz5Kemab0o/mpfs+4PqmjBNMD/72rGM1vjMCuRkryTk
-	 f6mGEEs1K48YhiZNoGKONtlHRrgkefTF6di2ag5ekuqn3295VEYO0++xnuh1F3GHnV6zp
-	 XYA7wWsymDAOUpN91r5PsBdXiWlyA/JOYAuPeyA+z6YQ77ocQgqLt2EqgF6We3QfHkX2V
-	 zow1JpgwdXycXevX9tDlfAhsAJKSSyhUyHPmSCcF5/r3M2NoGy766ALk4LAkdXV2Ksw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=quZfMIcv;
-	arc=none smtp.remote-ip=91.218.175.102
-Received: from mta0.migadu.com (out-102.mta0.migadu.com [91.218.175.102])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.32
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796636962;
+	b=P8tZidiV0B1Un33oMklftIba270Z5bfwhUvdlXaMaFzO48+FE6BfVV1WT67RQYjai0Di
+	 oI6FbUJmBlK6IeU1FszCKbEiZ0o1q9N1fL2v3/KVOnlryKvpa0y3fidGgzupLE7FkGAa0
+	 igZ3vl+RfuMCTiqBO4KZXuriSGsJGXNFvLXrykRH/VkCqdnSM3peP0BXWR6ZzL/iK2I67
+	 HYt1qqXFCvR1sWJfn2V4E8X3e+ZpOratabv3ZCMzFD5tV0tlWJRrgZNHL9QxB78mAP6BX
+	 4PjFjNleCY5LzCWwcQ0GKnc+tQ9wvTDpvk9agm5vOYwQwZSq/tNxl9JvXBDt9v+BgYg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636962;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=nZTF6NrWwo0UFV2kKeCsmS2mEXLnw943vr/1Xx3pYg0=;
+	b=tXeRYrwXxqZZKUesfTyRD2h4HpKZb8Sl8aNKO7InnubieA29ZE54HQBPXu3vofr2JPpE
+	 5N7z44kM3fzZfqbelD1MMrN0LnCmQebxRsYCkW04wqJPerclRHCJIffAD0mtyL2Pq2K8W
+	 GlSjORZlymRvgirvo58JcHWU2gZVIIth013dgkG7KYtIfRywjybw+zMtInZyLkCGhlvDI
+	 UZxSiF0Xu7OqOJiLoCJUVffbZePygdLIpcaIEuMpu2sLHQ99ebd1jJK+438d7ODbxfMXq
+	 FI+j1o1mcBTQknwcjVZ52egjOdvfjTl0dA/YRgEvQFmSlI0YgTrWVoY/Np8MloETCFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qvxsugpq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.32
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011032.outbound.protection.outlook.com [52.101.65.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DF5C606A33F
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 09:49:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DF5C606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CA21606A336;
+	Mon,  7 Dec 2026 09:49:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CA21606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=quZfMIcv
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=o7AEi6Cd8WuCBJ3CiTDAA9RTbccXEv3RKnavDEprqig=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796636948; v=1; x=1797241748;
- b=quZfMIcv3Hv9dW+AV6uoHWVRF/GDSMw7wI5drvTCMuemUsJd5JGnKquatvWe/M/UAQmJ59KC
- tgQT4uE/ytPMhQsyhA7IVJakH6go3WQMpATrg6QP+6hvNL4Z+2cmPrbZ8wJNtGBA8loXEzttXXz
- zyJYN6R+w31W46fsj7N499j4=
-X-Envelope-To: stable@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id bad14448baef1107;
-	Mon, 07 Dec 2026 09:49:08 +0000
-X-Mizu-Trace-ID: bad14448baef1107
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 7 Dec 2026 17:49:00 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: albin_yang@163.com
-Cc: akpm@linux-foundation.org, chrisl@kernel.org, kasong@tencent.com,
-	nphamcs@gmail.com, baohua@kernel.org, youngjun.park@lge.com,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	albinwyang@tencent.com, stable@vger.kernel.org
-Subject: Re: [PATCH v3] mm/swap: skip devices without SWP_PAGE_DISCARD in
- swap_sync_discard()
-Message-ID: <axaBDLDp1wgbaNW_@fedora>
-References: <20261205031449.319131-1-albin_yang@163.com>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qvxsugpq
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cLeNxSCGRVydg79uai9ij3pOWcu0PSayaA6CS8YSxUjJn6HHHslXruDsUlvEXrPYX9QNPxa4q0mqvJ6cSlIYZqtELD1zYJ8IBv2c2GRWUp9SA3zgzngmOeLzEr0BpcMmDuqcpcFm+LfeC0e+9IPmgrRm455eFigglcI0f2Vnjxb/pbG/GaKn91qaeYfg4+H4u5mOKfTGXxe8AdCoP0uhpVVs0KRAQfOXM7RE7xecdyXNvNlDPQQD9IGXiR1quFpp2CcifYpbo6iK+sXpbkjMFpJYZpL6OVP/oAJRrJ1xecti8mKcfxpo2HwbL+J5WAEQHBYAFB9jh/kSyNEgEkHa9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nZTF6NrWwo0UFV2kKeCsmS2mEXLnw943vr/1Xx3pYg0=;
+ b=MwLQH0jvYQVLfTx+98tP0UsETbjuBnsQAuCSRWE2JttPi7/kTH4Fd2oOl46dYpMp5v8L+rrznHYkfHoXfR1Jrb1jcDCveYqbp9BQSPOE+X8AdlW6HBKbPHOgPE6hJD6SZGFlsk9gzabdSnU7rsBWYSz4jt2/lugCjeKbNmPWP0OFT0pYc3A8FvVssB0TmN2CHQ2kawb/tgvOgqhpvbTBYsglyVhQiTMAkZ1qyreqBXbFKRQLd1UT1qPH3XcvRhmQPMDodNK5CvLsy3F4f0/oGZkGkI5Vlxrd0Fefjv7QawnEct9zng+EKAAh09/diXaYdXPwYCC08p9FOC+y49Lr0A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=nZTF6NrWwo0UFV2kKeCsmS2mEXLnw943vr/1Xx3pYg0=;
+ b=qvxsugpqf/y70CA22Qu5oWfc0YMJ/54mjw7o0UZyRhaYd80+PVvWXMCgJ19xQvk0CS6oVvzgmW69vKmG9VyPQQjODKVIiK8DRcplf/dUfUanh1LTVt+srXNBVk+sfXbSk9YcmTOm+eWhOS5di25P+SyHwYktwCRAkmsf3Zdob/hvb0R7xx8TmJDHuTcTYdof2evUDefea3e3ufCvQbAynIgsj02G0BR+gceMnQ1z/Zapcfd1D2Ph+Oq4K5M1UyYq2bMXg4WhHZ0tsmDXKudj92Wa8TqOQ5sZQlnsVeK9NaME0I5+AesOwZTdjBQVXDfMU04yfl7uya4cq5Odu1UyEw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from GVXPR04MB12316.eurprd04.prod.outlook.com (2603:10a6:150:2c6::8)
+ by AS4PR04MB9362.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
+ 09:49:12 +0000
+Received: from GVXPR04MB12316.eurprd04.prod.outlook.com
+ ([fe80::fc6e:ca22:f065:def4]) by GVXPR04MB12316.eurprd04.prod.outlook.com
+ ([fe80::fc6e:ca22:f065:def4%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 09:49:12 +0000
+Message-ID: <428dc1af-8def-46cf-8d4e-2aa33f794f45@oss.nxp.com>
+Date: Mon, 7 Dec 2026 11:53:01 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/4] arm64: dts: imx95: Add fsl,max-link-speed to PCIe
+ EP nodes
+To: Stefan Ghetu <stefan.ghetu@nxp.com>, Richard Zhu <hongxing.zhu@nxp.com>,
+ Lucas Stach <l.stach@pengutronix.de>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas
+ <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>
+Cc: Rob Herring <robh@kernel.org>, Shawn Guo <shawnguo@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, linux-pci@vger.kernel.org,
+ devicetree@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, LnxRevLi@nxp.com,
+ stable@vger.kernel.org
+References: <20261207094559.2858121-1-stefan.ghetu@nxp.com>
+ <20261207094559.2858121-3-stefan.ghetu@nxp.com>
+Content-Language: en-US
+From: Daniel Baluta <daniel.baluta@oss.nxp.com>
+In-Reply-To: <20261207094559.2858121-3-stefan.ghetu@nxp.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR2P281CA0028.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:14::15) To GVXPR04MB12316.eurprd04.prod.outlook.com
+ (2603:10a6:150:2c6::8)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,95 +111,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205031449.319131-1-albin_yang@163.com>
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: GVXPR04MB12316:EE_|AS4PR04MB9362:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 38c35af2-6170-40b2-8091-b1c31f5d4b83
+request-id: 6010e443-8fd8-4b45-860d-08df544758d7
+X-MS-Office365-Filtering-Correlation-Id: 6010e443-8fd8-4b45-860d-08df544758d7
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|19092799006|366016|23010399003|7416014|376014|22082099003|18002099003|56012099006|261026121527099003|261022113327099003|261022075727099003|261021121427099003|261102123227099003|10067099003|261009223027099003|4143699003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	/UyoHQ21mL89WQIxBA14XX6DVIDomHDB3U7A4+HiDVee3rcR2gqIk4UnEs0FUX7t4a+v+r116ibaGGXNtcNoxXKFNldhYNDS+i85YUf+ECv6yp/faechcoPQfSRNmQBl7x8i1noVPtNbmgRUmSPWAYkigvqd1TJnoX2znBVdvKhxIwscHL2TNrJP90Wii1aLgt6Xft3ghPbOde89gQP2+kJKkbh1VsHN3pnA6i7z1cfVulwsIkeEsmneYvWDuTgNqynxLWxsnL+QSZH8k+2pQRBvtBxFETao1YWNudVYsxHr1vAFa6WySkVKZP7UIdWOstk5+YPXTD2np/7M9hUGHF0UrOZeKmua/Aa+7Ejro0Q4w4iIcqZum1nvUTOWyleJjTey3qxjeceZrILS+DMDgY1syZPnEyBnFAjWt2roeo25eYG30HpFGYpCzy/Fv0pwHWNMoaqyJ35PQ/0DOZtPUmUgPh4e2WSz6ZSMFSiJJB2Q2pGB7OS4Ntyzaoc2zqUuoyNM7YZ5dqjgUwEKXSp2SZHM4AUJLVChIe79f80O4dPsAGPhGC63J9e8b9FlCM+unPTrpwCNS7a8LWCfylIFAwqhZ3B6wglZt9I6GUiPYsRnohcYhEf6O4dyP0877hSCRQAfWIXARjwve+TG1Y5twsC4nNYlcu2FryMEOQBYeCA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(366016)(23010399003)(7416014)(376014)(22082099003)(18002099003)(56012099006)(261026121527099003)(261022113327099003)(261022075727099003)(261021121427099003)(261102123227099003)(10067099003)(261009223027099003)(4143699003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TEhZZnNJTmtua1F2WWM4NXlVOXcxeEI2SnJ6dG1CbnJCaVR3SEp6aGxqZlVy?=
+ =?utf-8?B?L0E0czFtV3Q5YXZLVXFjTWpsbWR1WWNmaE5LSmFoWDQ0MlNQWjF0VUYxa0Iv?=
+ =?utf-8?B?Yjk2L0FPcnVqR3hweWwxWFJ2TnM3NFcydHh2K05qVXBJZSttZ0ozb2ZrZjE2?=
+ =?utf-8?B?ckRITXZweENnY3FDV3Q2bi9rV1Z6dlRBRVYrWjd1TlRMOGRxMzdjQnRjSklC?=
+ =?utf-8?B?RGxxeGxQUzNuWXB1SDQ5QVZlN1dVVkF3VTRtTjBlL2wxUTliYTVmSTl6ZHd5?=
+ =?utf-8?B?dURhNHpWeUVDblBid3hkN3RQa1RETTFqNXpvWWUrb0gzeGJ0My9tOEpjdXR6?=
+ =?utf-8?B?aS9FUXpiQVVUeUV6REovbjh2VURYeW55M3hiNVI1UU9Sc1VSVG1Jb2FjTzNm?=
+ =?utf-8?B?b1ZtdForNzVxZW1uVktnZHZBSnAvN2tWZDZDMk5hYk1uaGJuOHpKaGZCZGJp?=
+ =?utf-8?B?RGZ4SW5Fa1JxczlLVmlxNkJ5ZjlyNk5UdEdiUVVyUElrbUphd3EwSEZTWC81?=
+ =?utf-8?B?VmZYTnd1czNnRk1PVSt5eDlZbE5jZDEvSk1rdU5WZUV5QkIvN2wwZWxlN0hM?=
+ =?utf-8?B?d1AxV2RreDdVeTl2bHlqMDFiaURsa0tsNnZyZFZOQnRoVkxjb2J5cXJ0cGhH?=
+ =?utf-8?B?TUJ6UWsvWUlxWkNTV3pDbkpmQWNxNDRLNUEzUlRsZ3IyRm0wTkV6TElPQ1pY?=
+ =?utf-8?B?bzVGUHNKM1EwTTAxZkZOaVhSczhJeXNVQ0hUTUtTOFVrOFRhbEpPMFdoWE10?=
+ =?utf-8?B?ZHMxSnNGbDFQNGJtNkltbk15VXpOZlFjN2FlVUplaFNNcU14VkRtbmJBVktT?=
+ =?utf-8?B?ek9YejI5SEtyeGxtWGxxcHBhQUJtLzVGTVNEcGpJTVk3K1BrLzVhUFFSTlJQ?=
+ =?utf-8?B?VlNTUEE3MXNyaHNndGduQUhHL3p3U2lCQkJxa0dnQVNZbmZMM0FQNDRJeXJq?=
+ =?utf-8?B?a3NvaUg1SVFkZnhhOWpmUXh5N3JpdkRRdlRBMVlRcnFaQ1dtQys5bmJBUmEw?=
+ =?utf-8?B?VWhmbWoxMjBnWkRBVGw0c0V4TXpaVEdIOW5tc3JPdUhZQ1lVSHVDSmZhUWJn?=
+ =?utf-8?B?emV1TFYyN3RZS05WeEVtM3ZjbER6aFVhYy81eVhUVFZxU3Back5JdGxyTnZj?=
+ =?utf-8?B?Qzl0cG42dEVuY05MMjlaYkZwVFl3dUlUcmZJNXQ4QWlqRDAwS2gxWlB6WG10?=
+ =?utf-8?B?aXBoemVrZFRGeGp0L2V4YnF1ell4S1c5U3F4YWFNcS8xb3lmTit4MmxGV0pQ?=
+ =?utf-8?B?VytIb3FDYzRkODNQTzd2MGRZRXg5eXcxL095Q2NWVzAvc1V5ZExBWnF5QXVY?=
+ =?utf-8?B?T1ZyUktqdWlUdUdyOHpyd2JtWko4cTdzdU9EMDFvRXFuS2Nmdm82Q3RDcVFr?=
+ =?utf-8?B?azV2Q29JRW5YYUFnMkw4VDQyVXZFQUZYZndKOHVDelYwZHlVWTIyTFRuam44?=
+ =?utf-8?B?b2VVaytEcktFMzhEVkRoMlUvaHRMRG9ITXNqbGtuRkdZbmJDOVU3YU5PcTZ3?=
+ =?utf-8?B?em5uYi9wS2NhZ1NjdXkreEdBS3BTblk4dDdEai93QkZ1dEUvN3BBbW5WS1VJ?=
+ =?utf-8?B?VXpJenRieTkyY0dGOCtyR3NtSHdROVlEOFlvTUdVMkFKSzBHdEhiNXc1a1N2?=
+ =?utf-8?B?RU5tZXVKS241cG1NdXU0Y2Q0ei82MkYxMDlqaXFwMnRxcVhmMjY5RnBQMEdG?=
+ =?utf-8?B?RlpaOXRjQnZJbFFhc1pmQ0ZiS0s0ZTRuRTUwVkZjS3BPOXhmZlZBcXhMMUFl?=
+ =?utf-8?B?K0tvZE9LdG42S25sUmZnb3loYVdwdWFiMnFiWkV6b1RRbmFhMUhIcWxZS0Ja?=
+ =?utf-8?B?eFJkUE45NG9VR0RTYjdML3dxb0prRHJvLzMweW1vQmZWV01VcDJGK3A3ei9r?=
+ =?utf-8?B?cEtiNzNnekpUZjVRWnpUUVdUUkpFU2hSVjhyd1EyWDVzeFpIQ0hBMVFXUmxw?=
+ =?utf-8?B?SitnOVlDbE9sOEcwdytZN1ZidXE5ZWdHTkFQV1pEK0RRZytLU2tpSWU2OUN4?=
+ =?utf-8?B?cXJTekxXN2ZiVGswc2ZQbVlUREoyaGc5V3Rwc1VXbEI0VThsTG02dU96UGdi?=
+ =?utf-8?B?TEhiSkFiNWVUdlQxSDNIaTA4OC9KY2dkZ05YUHQ5YXJZMjlBdlh6RnZVV3Zi?=
+ =?utf-8?B?VVNSZFl1TU03VU04N1I0WTVtTHlwcU9PZ1hpNzVqVmVuSnlTZUlBWTVDbGhu?=
+ =?utf-8?B?djJsK2FJeTkzbHhlcnVLUXcxRGZoUW50T2ZFMVJQeS9QYmRzNVozN3pWQW84?=
+ =?utf-8?B?T3M4dm1xZGlyUllQQUNqbjVxVkhKNUhlK2hwUTBnK21MK21yU3hJS1hpQVZx?=
+ =?utf-8?B?ZG55M2huS0ZwdWtZKzdHSnRFbS9BMmZWK3FGTWZHb09xR0QxZEp2UT09?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6010e443-8fd8-4b45-860d-08df544758d7
+X-MS-Exchange-CrossTenant-AuthSource: GVXPR04MB12316.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 09:49:12.2435
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4uAXkknskWWAgBGZu8glnrH7ZIGWOa9LKHhB1zoXOYWAdAD7R6Y2RG/mMu4Sr+4uTTZrXvWVI/zdiwooVWxYqA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR04MB9362
 
-On 12/05/26 at 11:14am, albin_yang@163.com wrote:
-> From: Wei Yang <albinwyang@tencent.com>
+On 12/7/26 11:45, Stefan Ghetu wrote:
+> From: Richard Zhu <hongxing.zhu@nxp.com>
 > 
-> swap_sync_discard() walks swap_active_head and, for every device, drops
-> and re-takes the global swap_lock and does a get/put_swap_device()
-> round trip.  A device without SWP_PAGE_DISCARD can never make this
-> function return true, because swap_do_scheduled_discard() is only
-> reached under that flag.  For such devices all of that work is pure
-> overhead.
+> The pci-imx6 driver initializes pci->max_link_speed to 1 and only
+> overrides it from the fsl,max-link-speed property. The i.MX95 PCIe EP
+> nodes do not set this property.
 > 
-> Skip them without dropping swap_lock.  A skipped device cannot affect
-> ret or any global state, so folio_alloc_swap() behaves identically.
-> Holding the lock keeps 'next' on the list (plist_del() takes the same
-> lock), so the plist_node_empty() re-check below is unnecessary here;
-> visited devices still unlock/relock and re-validate as before.
-> The inner check after spin_unlock() is redundant, so drop it as well.
+> During endpoint initialization, dw_pcie_ep_init_registers() calls
+> dw_pcie_setup() through dw_pcie_ep_init_non_sticky_registers(), and
+> dw_pcie_link_set_max_speed() then programs PCI_EXP_LNKCTL2_TLS and
+> PCI_EXP_LNKCAP_SLS to 2.5 GT/s. As a result, the endpoint is limited
+> to Gen1.
 > 
-> We backported the upstream swap sync-discard changes into our 6.6-based
-> kernel.  LTP/stress-ng swap stress testing then drove swap 100% full
-> and triggered a hung_task panic: the vmcore showed 17 of 256 CPUs
-> spinning on swap_lock here, with 25 active devices and none carrying
-> SWP_PAGE_DISCARD, while the mmap_read_lock holder starved on block
-> tags.
+> The RC nodes of the same controllers already set
+> fsl,max-link-speed = <3>. Add the same setting to the pcie0_ep and
+> pcie1_ep nodes.
 > 
-> With swap full, each failed folio_alloc_swap() on an order-0,
-> non-swapcache folio walks all N devices, costing 1+N+N+1 global
-> swap_lock operations plus N get/put round trips.  The walk is over
-> swap_active_head, so an empty avail list no longer lets it exit early.
-> The same code is present in current mainline.
-> 
-> Measured on v7.4-rc4, strictly paired on the same machine (26 x 256MB
-> swap devices, 16 concurrent workers, 512MB MADV_PAGEOUT chunks, swap
-> 100% full), unpatched vs patched:
-> 
->   folio_alloc_swap avg      32.745 us  ->  1.505 us   (21.8x)
->   allocations in 30s         916,734   ->  6,216,609  (6.8x)
->   per-page                   30.2 us   ->  4.0 us     (7.6x)
->   spinlock slowpath/alloc     27.1     ->  1.87       (14.5x lower)
-> 
-> The per-allocation cost used to grow linearly with the device count
-> and is now independent of it.
-> 
-> Semantics are unchanged: swap stayed 100% full in both runs, so
-> allocation outcomes were identical, and swap_do_scheduled_discard()
-> had 0 hits.  A separate test with 25 no-flag devices plus one enabled
-> with --discard=pages confirmed that flag-bearing devices still take
-> the original path: swap_do_scheduled_discard() was called once per
-> folio_alloc_swap() call, with no hung tasks or regression.
-> 
-> Fixes: f9e82f99b377 ("mm/swapfile: fix list iteration when next node is removed during discard")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wei Yang <albinwyang@tencent.com>
-> ---
-> Changes in v3:
->   - Drop the now-redundant inner SWP_PAGE_DISCARD check (Youngjun Park)
-> 
-> v2: https://lore.kernel.org/r/20261204024446.3612318-1-albin_yang@163.com
-> v1: https://lore.kernel.org/r/20261128134810.3203203-1-albin_yang@163.com
-> 
->  mm/swapfile.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
-
-LGTM,
-
-Reviewed-by: Baoquan He <baoquan.he@linux.dev>
-
-> 
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 226230dda0aa..89abc9e09b27 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -1509,10 +1509,11 @@ static bool swap_sync_discard(void)
->  	spin_lock(&swap_lock);
->  start_over:
->  	plist_for_each_entry_safe(si, next, &swap_active_head, list) {
-> +		if (!(si->flags & SWP_PAGE_DISCARD))
-> +			continue;
->  		spin_unlock(&swap_lock);
->  		if (get_swap_device_info(si)) {
-> -			if (si->flags & SWP_PAGE_DISCARD)
-> -				ret = swap_do_scheduled_discard(si);
-> +			ret = swap_do_scheduled_discard(si);
->  			put_swap_device(si);
->  		}
->  		if (ret)
-> -- 
-> 2.43.7
-> 
+> Fixes: 3b1d5deb29ffd ("arm64: dts: imx95: add pcie[0,1] and pcie-ep[0,1] support")
+> Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>
+> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+>
+Do we still need this patch after newly introduced patch 1/4?
