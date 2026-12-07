@@ -1,66 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640678;
-	b=tIsIRWh9reVT04s8Te+36gkmgwbR6YXda4nyqTXllPVBH9NLOyd2cLE+4KTbJUW7Sqkn
-	 cFfIe5cniECMTI4jxtt/uWupg/V+wRsMBZ6nyWC8hnVMaLWwy7NxKZJLhrIWU8PODew5G
-	 +wJuANEctBRZez5si9Kcty6WNB0UkOpPpLGSHKFCpwGqpVyflpKQXwpnD1cYfwyGJDiXZ
-	 PELammUwz2CpXsGVU0t/3r4H+u1nz32BUV8ab5p2vB8ayo8b5SLk/9vUPHRkhljyNY4Xa
-	 huWlKnJrJLzsKf7ZKa1Y9+yCdQ+LqGh++qjHZ3GxtKUkgoRRARB5Ij+SpPO6O+C03fw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640678;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=gtthNV8hgmf+X3vIocBgZuj0lMd6CReGK9rG/bWD8jE=;
-	b=HUJG7BsEYe4XDa6Fgq2jZpTLtAV7kfyjN5g/plqAswByOPf8K/ImLtisqPIVMnM+TTMg
-	 O/aqkHvcV88EraKnsl17D46AIp+hZF2BMpPpeumxX9fNqZAUVQ8WwjyV4YfpMnYAGvK5i
-	 lV7GZPnoc+A5iE4A553B4hWUSwGFmapvb92bf+ClcsWqWdrfeUp8sqLMAfvT1BFzLXLki
-	 0ELPO5WdUApl0yno9PeXysWW4n4ruuDqReW2D2WJldMxTkp7LkA+cQZJlMsiHA6OhOfrW
-	 vltOd1kqfEodeB81zdIjfrNWOGjvacR2wQTczLojDytf8BX5MPVLqIHw6m/BdgZBIZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="K/OeCQna";
-	arc=none smtp.remote-ip=113.46.200.222
-Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796640882;
+	b=oiIqHZBUrUaU2griKo5wGlXacjR/A7P2rkH8Ei6kSNVRlE6iZ2JmgHDR1ntLITlnIiqY
+	 Xehg+yRCgFxSrfa+ft8YcMSsHTbjJ/PPilRuDduP6qPsYSnLCGrCTEJv+8y+pyyljfCIZ
+	 iqETcKqd6gZYUFo9JICbZiRwFkUlV0UIqg+LKo3WTXij+vzemTuxe5ik5CRbLNwkIFezv
+	 Q2SYqmU9+crKZxasY4xEue8ymw7olC0L7KfjcLASEm2XSlAJUw714gZz6pLAsCj4t5vvJ
+	 klHUSXGSmidvsJjwY2BbdmYsVw9hoBVPNfYrJtdbL0CJC+QzphG5cr+e0XFUo32ABdQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640882;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=MXWuJjEIt4xW6FSQI9KySe0ILXJDyJ7KA1qFhaDlOeo=;
+	b=VV+CfEx7bnISPPOAUuElqkhk9czRlfyqS/gK1MiLAp98EoVtFjZAWG4mZnucLCV5sFFn
+	 g4HzLCSVY/hjL9wgE3JXXGtKJtyaKA1Ulgf2Ikn7EAGJXhx/7X4M9+GIn6EqMLBqgKJ+W
+	 FalyWWak1wH3oeKA6BeFe1k7BynRV6zqQH3yWGkoZLfsDxfSAN9gzOejGyQvT8Y+VMA8M
+	 G/fMc9SiR7KILnv33R8i2u8eu1N2YePLnQCfuFily9B1wzyYzkp3KRFYR/+WIbA6V/FGC
+	 Yqx9BlfMC3INCpMsxh5DDydMXcGEMU3yz6t4iExEJS/+mkvdu3WKEpCH6hB2PibA21A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f2ewQil/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA97606A322;
+	Mon,  7 Dec 2026 10:54:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2ewQil/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796640882;
+	b=blxhjDIcXX5IOgRIz/0ZknDVE6W2JAEAu4zX7PwVBRgIGAs1rtzNrhqRaR9w4Umw2ZWO
+	 PnH0xZaDclhqrLpvfixBZQKPS6z+DSoRfhSGVNUkXoJZMja/PaEJG4UzAKOXUv4jk3/Yf
+	 1v/8zsYG3/MumR7vcQWQBvChCARAinFYBuZ4QZqs6YoWTS+I2cYoC6ze6RVYLp3NqdJ4G
+	 4oiaK2a/ARLFGt+7H54mtqy+zF2Yq1bhxVb9+IdfadWTuZu0PHuJRkkVBGTDceXX7/N26
+	 eaqFeY5zpXcTkzut6yRgL1dTDJ1WgIS5iHCfuVgb1mWx8DnUuRuW7njUzEfNQf7w9SQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796640882;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=MXWuJjEIt4xW6FSQI9KySe0ILXJDyJ7KA1qFhaDlOeo=;
+	b=Cfk3Pu0MeKFF/90qWAixU+ZWKamsuSvbAO69H8OpnyKTonZVPZWeo1iefkdig9ZeIehz
+	 ZngX2ZKyk7nVj7mng8VI2dMdNPrc9XEqnVCkzhTJ9DCfoCSVm72gC2amncWKBmQfr1OKf
+	 wLmPTnj2L362IkKr7D96pu+U/lXXLtpKdgsP3y09/5DRKWZZi5KvBtFMmnJjTZNO4YV2M
+	 IVZh7EZrt/v8Ci3vLUypScHN0PzUH2lqWuc4mPXFRKgW8uG1YQpKBquowTxsbBjkevNRx
+	 BL5gJhbdExsMzOBFIffh0VKMFW8zxzZqPcHniHlA7z+/0a8Hh6dXHSGBaifSi+MfWbQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6033D606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 10:51:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6033D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=K/OeCQna
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=gtthNV8hgmf+X3vIocBgZuj0lMd6CReGK9rG/bWD8jE=;
-	b=K/OeCQnaGwhjMHbj+fxh2n01jkaxsPYbqto7c20BQq20Et73s2VnYqO094YnqpIEw0+Gd84GG
-	dQDUsuh/IX7VyhwtrizAs3fDf/u1uYQ4Y7e41XUTnb+BLTVd/RM3r4vNjwQU0f3Wp2PaTd5oqRz
-	cV7Begic1cGGmY8aNVLhLCk=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jjf436Z4kzLlvj;
-	Mon,  7 Dec 2026 18:49:23 +0800 (CST)
-Received: from whupemk300003.china.huawei.com (unknown [7.152.185.49])
-	by mail.maildlp.com (Postfix) with ESMTPS id 3076340586;
-	Mon,  7 Dec 2026 18:50:57 +0800 (CST)
-Received: from huawei.com (10.50.87.204) by whupemk300003.china.huawei.com
- (7.152.185.49) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 7 Dec
- 2026 18:50:51 +0800
-From: Zhang Yuwei <zhangyuwei20@huawei.com>
-To: "Michael S . Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>, Xuan Zhuo
-	<xuanzhuo@linux.alibaba.com>, Viresh Kumar <viresh.kumar@linaro.org>
-CC: <virtualization@lists.linux.dev>, <stable@vger.kernel.org>,
-	<chenjun102@huawei.com>, <zhangyuwei20@huawei.com>
-Subject: [PATCH 1/1] virtio-mmio: free the IRQ before tearing down the virtqueues
-Date: Mon, 7 Dec 2026 18:48:33 +0800
-Message-ID: <20261207104833.1048288-1-zhangyuwei20@huawei.com>
-X-Mailer: git-send-email 2.22.0
+	by smtp.kernel.org (Postfix) with ESMTPS id AC1FA1F00A07;
+	Mon,  7 Dec 2026 10:54:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796640882;
+	bh=MXWuJjEIt4xW6FSQI9KySe0ILXJDyJ7KA1qFhaDlOeo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=f2ewQil/DrgQ5Kbu8s0oYZra4yCz4SpgzUidheE/2mRGxghKb8GWcNc4obE7ptuSZ
+	 Uw1yiwv/yM2uc9f0XqUHboIkKcn/mbwM0uTv98ViQuYOJhlDoJ7LaLYvqTD/mZSOQV
+	 4NrFDHdDPbpy+3T6p2lSu/zDZ2lIACnkQmWlGWoQea+nEqsz+hZpMkejj2WuzfB8b5
+	 azsFaJQchj4vUdLLdLHwf76sJWT/nIaU+IY7oQx06JUlKZJLwUJV9N8QqCgI8ue78x
+	 FpQocfqkB9ibv5DkWwcHF4PAAwG9MVrCSjKPizNd3skS3mu7OJOreg1wzptU3y9gFa
+	 3rWfPWHYHNyag==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3BFA650C5B;
+	Mon,  7 Dec 2026 10:54:41 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: bleung@chromium.org, tzungbi@kernel.org, abhishekpandit@chromium.org
+Cc: jthies@google.com, akuchynski@chromium.org, groeck@chromium.org, 
+ chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH 1/3] platform/chrome: cros_typec_altmode: drop lock before
+ typec_altmode_vdm()
+Date: Mon, 07 Dec 2026 18:54:40 +0800
+Message-ID: <20261207105439.380-2-luob87709@gmail.com>
+In-Reply-To: <20261207105439.380-1-luob87709@gmail.com>
+References: <20261207105439.380-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,84 +92,97 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- whupemk300003.china.huawei.com (7.152.185.49)
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796640879; l=2832;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=+w4h5hmEWDxaBHjEykGHrLpBAUHvp+tVFip1+MJutQA=;
+ b=10tfVU4IWFLxrYnihK8V+g+Vs3CVn201PiVms4PVbVRtmG4AVyVdT28bgOGMfWHRDMFuo/+sP
+ HI4c5H179T+CG1C2RczkoH5bzagPwgWOr9JRaaZVNI5y02ZipkwN7sp
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-vm_interrupt() walks vdev->vqs without any locking to dispatch
-vring_interrupt() for every virtqueue of the device.  The virtqueues,
-however, are unlinked from that list and freed by
-vring_del_virtqueue(), which only takes vqs_list_lock against other
-users that also take it; the lockless interrupt handler is not
-serialized against them.
+From: Bin Luo <luob87709@gmail.com>
 
-Since vm_del_vqs() frees the IRQ only after deleting all virtqueues,
-the interrupt line stays enabled for the whole teardown.  If the
-device raises an interrupt while another CPU is in vm_del_vq(), the
-handler can iterate over a list entry that is being unlinked, or
-dereference (and call the driver callback of) a virtqueue that is
-freed underneath it, resulting in a use-after-free:
+cros_typec_altmode_work() holds &data->lock across typec_altmode_vdm(),
+which invokes the partner altmode driver's .vdm() callback (e.g.
+dp_altmode_vdm()) and acquires &dp->lock. Meanwhile, dp_altmode_work()
+holds &dp->lock when sending a VDM via dp_altmode_configure_vdm() ->
+typec_altmode_vdm() -> cros_typec_altmode_vdm(), which acquires
+&adata->lock.
 
-  CPU0 (vm_del_vqs)              CPU1 (vm_interrupt)
-  vm_del_vq(vq)
-    vring_del_virtqueue(vq)
-      list_del(&vq->list)
-                                 list_for_each_entry(... vdev->vqs ...)
-      kfree(vq)
-                                 vring_interrupt(irq, vq)  // UAF
+This creates an ABBA lock inversion between &adata->lock and &dp->lock,
+caught by lockdep in QEMU KVM KUnit testing with typec_displayport bound:
 
-Before commit 564a69ad90d1 ("virtio-mmio: Remove virtqueue list from
-mmio device") this traversal was protected by vm_dev->lock, taken by
-both the handler and the deletion path; the removal of the private
-virtqueue list dropped that protection.
+  WARNING: possible circular locking dependency detected
+  kworker/3:2/60 is trying to acquire lock:
+  ffff88800a577cf8 (&adata->lock){+.+.}-{4:4}, at: cros_typec_altmode_vdm+0x2cb/0x650
+  but task is already holding lock:
+  ffff88800a5774b8 (&dp->lock){+.+.}-{4:4}, at: dp_altmode_work+0x96/0x7e0
+  -> #1 (&dp->lock):
+         dp_altmode_vdm+0x64/0x5b0
+         cros_typec_altmode_work+0xd4/0x270
+  -> #0 (&adata->lock):
+         cros_typec_altmode_vdm+0x2cb/0x650
+         dp_altmode_configure_vdm+0x144/0x1f0
+         dp_altmode_work+0x60e/0x7e0
 
-Fix this by freeing the IRQ (and dropping the wake setting) at the
-top of vm_del_vqs(), before any virtqueue is deleted.  Once
-free_irq() returns, vm_interrupt() can no longer run, so the
-lockless traversal cannot race with the teardown anymore.
-synchronize_irq() alone would not be sufficient as the line would
-stay enabled and new interrupts could arrive right after it returns,
-and taking vqs_list_lock in the handler would deadlock against the
-non-irqsave spin_lock() users in the virtio core.
+Snapshot header, vdo_size, and the single VDO word (when vdo_data is
+non-NULL) under &data->lock, clear the fields, and unlock &data->lock
+before calling typec_altmode_vdm().
 
-Fixes: 564a69ad90d1 ("virtio-mmio: Remove virtqueue list from mmio device")
+Fixes: dbb3fc0ffa95 ("platform/chrome: cros_ec_typec: Displayport support")
+Fixes: 3b00be26b16a ("platform/chrome: cros_ec_typec: Thunderbolt support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Zhang Yuwei <zhangyuwei20@huawei.com>
+Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
- drivers/virtio/virtio_mmio.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ drivers/platform/chrome/cros_typec_altmode.c | 22 ++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/virtio/virtio_mmio.c b/drivers/virtio/virtio_mmio.c
-index c403a025006e..def2f11b3b4f 100644
---- a/drivers/virtio/virtio_mmio.c
-+++ b/drivers/virtio/virtio_mmio.c
-@@ -341,15 +341,22 @@ static void vm_del_vqs(struct virtio_device *vdev)
- 	struct virtqueue *vq, *n;
- 	int irq = platform_get_irq(vm_dev->pdev, 0);
+diff --git a/drivers/platform/chrome/cros_typec_altmode.c b/drivers/platform/chrome/cros_typec_altmode.c
+index 0d06fb2..a93f80f 100644
+--- a/drivers/platform/chrome/cros_typec_altmode.c
++++ b/drivers/platform/chrome/cros_typec_altmode.c
+@@ -41,18 +41,28 @@ static void cros_typec_altmode_work(struct work_struct *work)
+ {
+ 	struct cros_typec_altmode_data *data =
+ 		container_of(work, struct cros_typec_altmode_data, work);
++	u32 header;
++	u32 vdo_data = 0;
++	u8 vdo_size;
++	bool has_vdo;
  
--	list_for_each_entry_safe(vq, n, &vdev->vqs, list)
--		vm_del_vq(vq);
+ 	mutex_lock(&data->lock);
 -
- 	if (vm_dev->wake_irq_enabled) {
- 		disable_irq_wake(irq);
- 		vm_dev->wake_irq_enabled = false;
- 	}
- 
-+	/*
-+	 * vm_interrupt() traverses vdev->vqs without locking, while
-+	 * vring_del_virtqueue() unlinks a virtqueue from that list and
-+	 * frees it. Free the IRQ before tearing down the virtqueues so
-+	 * that the handler cannot observe (or be running against) a
-+	 * virtqueue being freed underneath it.
-+	 */
- 	free_irq(irq, vm_dev);
+-	if (typec_altmode_vdm(data->alt, data->header, data->vdo_data,
+-			      data->vdo_size))
+-		dev_err(&data->alt->dev, "VDM 0x%x failed\n", data->header);
+-
++	header = data->header;
++	vdo_size = data->vdo_size;
++	has_vdo = !!data->vdo_data;
++	if (has_vdo)
++		vdo_data = *data->vdo_data;
+ 	data->header = 0;
+ 	data->vdo_data = NULL;
+ 	data->vdo_size = 0;
+-
+ 	mutex_unlock(&data->lock);
 +
-+	list_for_each_entry_safe(vq, n, &vdev->vqs, list)
-+		vm_del_vq(vq);
++	if (!header)
++		return;
++
++	if (typec_altmode_vdm(data->alt, header, has_vdo ? &vdo_data : NULL,
++			      vdo_size))
++		dev_err(&data->alt->dev, "VDM 0x%x failed\n", header);
  }
  
- static void vm_synchronize_cbs(struct virtio_device *vdev)
+ static int cros_typec_altmode_enter(struct typec_altmode *alt, u32 *vdo)
 -- 
-2.22.0
+2.43.0
+
+
 
