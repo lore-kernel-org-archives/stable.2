@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649671;
-	b=JkqhZ0GMiyOvxNxA4cq943NApLxX/4EQhdlG2Y9zdoeonU2m4Ag8jUqgXO7yExO4ZjVj
-	 5VsuSqHYPOdD6GN9klTM+rN4ckJkxH5+5AsFXM0FfW6SlUsBdWHayq0am0/FB26503R5+
-	 hQ1qZaohAQReox+55U9uJQ21I3z1ljX80ABRKxAeL71e3G7NxhagWGKKlwQJwzcGrRjgI
-	 /n1NtMtG52yM20Tb2iDTId3fap7SF0XQ+UnFFa8MlGBD6QvF8/jY6BbicVU5IIKgSkLRT
-	 E1orfpgUPdu+8w+HgMF9ICZFyrM+Y+SzfmqbrQniESxMtQI1qz+dOWPCpByOeDRshEg==
+	t=1796649674;
+	b=BvW9B5qfj0lEIANv0U4vxEM2g2ZNw0UkCFqvST+CNu1RnDQBzUP4xgTG2HGMwnefMCwn
+	 huTwTZQjYae/0XTI0IP1bnQmptrBZxtyj9J/bLMcZJV4GG7wZz5yZ/YxGrbsoDXofE+PG
+	 QrwY5jrZI2u0gxiEVuHMl8e9xKsqMmDQuoP2Ji/ktcLpUbl37Z1G/AvF8DAGFDmjPsk/l
+	 AzEsffsusTKPgiLa9DDUlOL7e80ouMWya3p/O2cYzCMnnt0Z7RPM7xI0USzvtf8WxbfrV
+	 UROg4Kk56CbR1cp5bahK5tpdAAuMI/GT7WdE3HrEQg94rVFUfTVWcIXBMpbqgDqVP8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649671;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649674;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=AUciuTbWqAfksVmfesQvsjQtcmlep17ucD0QsWJ+vik=;
-	b=4+6hwtimKRAh26LAixlt0ZzxgTykv0tzVvHkbfv+GR3n+jlvyEiyxaJhoU9n6pNed2pw
-	 aDtEGiMIXr8pEsLHYoJljC6uTvKndkWoCRYp1p73HoA53a+KRorJjIOeXoCjue3Ld/6iH
-	 v4zw997iItpqQ7USpOBuwJcZFXDmjQQvbzo3plxSh6Mmvt04lPxHGh9LJ5hieAJAqC/5T
-	 UtVzsojipWL7Fpd4YUIuI/CeNlvaR2e7a1EszJO04/2oJpj7ukhYOGXqJuTanoJkrjkJo
-	 lWd7my0YiM5iDw3ALZR4csHINSsJoHDXj6CP7lkzRRJsi03mOMSR95DqYqDNt9amw7Q==
+	bh=DPsxXApe8llErVPzGnnUn5R+ioNJGRvwH0GtG9pV6rE=;
+	b=JpmLnLRjeNbA07qVN05fyk9ddUYDTkfodQOakq6ThEMmjG7fYAXJiH0uThjcyq27O6S1
+	 6aI5dLjrLK8Unk8Qxilpm0kIReUsa0bYD7jG9y2e40MnBvq+tbR5VAKpUNUqwQlm829GX
+	 t3IjsG6PJ82HqM3nN4PA8t6M6Tp16WV9AmnkQSuKdzn3Y4PcQbrGJxNewdXqoPzGHYt9D
+	 z3PEtxJoDh3WHIQjIagJzwZPEVQMvHnqpd+pQ8FWbYuRbcOf28cDxOuTnx9s2j6yqnia9
+	 aX/khFkwaYHa4y1bzSpRVcZxFpGJckFZMMAenxjSc2VOsZil75x/YtbRcbczSjKN96w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="aS/Kla14";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hCmqmOkF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEB2B606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:21:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87185606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:21:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aS/Kla14
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C3E61F00936;
-	Mon,  7 Dec 2026 13:21:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hCmqmOkF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1FD41F00936;
+	Mon,  7 Dec 2026 13:21:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649671;
-	bh=AUciuTbWqAfksVmfesQvsjQtcmlep17ucD0QsWJ+vik=;
+	s=korg; t=1796649674;
+	bh=DPsxXApe8llErVPzGnnUn5R+ioNJGRvwH0GtG9pV6rE=;
 	h=Subject:To:Cc:From:Date;
-	b=aS/Kla143SkHjC3WfI9eELpy3mjg9XDoX0TCVjAzFE7DzJEYjnSiWEx7Ubja1NIrS
-	 SNGrAk5GsMgNckn8HPDaHW+frRJ1Eytd9sViMaLKccFZhVNN2Pc/u9NYlwTKVSMnJQ
-	 JKQwHUd/8Uufk1rSTX7V087jsPIj3mkCevg3u2ZY=
-Subject: FAILED: patch "[PATCH] mm: flush stale TLB entries before installing a CoW'ed folio" failed to apply to 6.6-stable tree
+	b=hCmqmOkFnHU7RnnhWhwBsHnCkH/PlgeptnxhjdBre/5/wtTKOctqi1WAtRkNREPbw
+	 uKKACJjZme2M1J3RppKPLkZmIQlp7iJi7ON9xJaroIROLhg8qnfho581Ays7i4hag/
+	 Oopap4K338kltmKyRHdFmUGZnWEgnA68vHkbGk44=
+Subject: FAILED: patch "[PATCH] mm: flush stale TLB entries before installing a CoW'ed folio" failed to apply to 6.1-stable tree
 To: david@kernel.org,azpijr@gmail.com,cenk@deepfinresearch.com,vbabka@kernel.org,ziy@nvidia.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:21:03 +0900
-Message-ID: <2026120703-remote-eggshell-9283@gregkh>
+Date: Mon, 07 Dec 2026 22:21:04 +0900
+Message-ID: <2026120704-worry-crispy-22a6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x a643a82e27eeb681cff6f8c1270eb565579d6157
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120703-remote-eggshell-9283@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120704-worry-crispy-22a6@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
