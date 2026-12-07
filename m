@@ -1,63 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633258;
-	b=ss8X35MJyFT1+VTEHtaf3imu1O9vc9DSbeXl2fZOeHpZhl5Z1gOfuU7ZyJipD9hYGfAl
-	 EOrhOc15nYmQzsinzLzIq9pfLEiXfEh9O0/40r7EN0YyG1Xjjma3ZnEBkuyutkr1CEz8M
-	 U3ziAZ3YAk6DdQjTdzqce5XgSUiFSehDgsiSNNkDALPr5lOgGtuvfolQmCN7QUULnz0rj
-	 hm3aBqhdXO7QjcQeC60U20wZxQuoR4QylKpLq4IHRUD/bKrY1uJzeTttJuZYuIYMu2hkb
-	 tDxMhhOMk9guHmCXXxv1BA1qIyOv8E2uchwvE9cLxT5zzDKFyJwgNKUnWEO+D2RR3IA==
+	t=1796633405;
+	b=iOcBN4kEAX18QHVW8eZVfdr3EC4XQSeU+b5ko+PCuarNl9rzesALani8ERVUMd3jl2+K
+	 32KgjOzY5PyujiwwJSsefhNHJLZrt7PakiDJwlxE7/FdexA80fM48bt+P9GwNA0hXKi+Z
+	 CO2Lc9dhX1JumTwt8YsiqkNCCWRqI/Lv9pFixXJFGESWAWzXdPKQQTn9nEzV2pgGXrhnr
+	 cVvokSGuBHbaPrqHxXLUnRr27YXSLMjd5418nvyPJ+MOmAjLat36Dxcpj05dk5b3Z4upL
+	 FZbTTqsC1OHsOD5ZHboko2fzZFSr7ghFHrxududyEGXimRyxT4TSr7xeqqFh27p/+Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633258;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=IW+wrJyBSRTIqJtShc3QOu4G65AU4yTV9VvzDBYInqU=;
-	b=hUmWo23/WjZg7MlSU6Mo+1CtRjzIA29Fmy1zkS4SIumsBysCU2AbQnD4bgbhFxsUJenH
-	 4bvASq7ccTX2ddTF3MUltNU7h0fnWcER+O8fFprSAvPcsSVRbhnC2QMkLV3Ne25W9oB2n
-	 SxQEtAQktHL3kKnrsqBM6s0HCDeb6REX/hoNjZxBYUmojVvWzx7xvxY2IIP3OZYx57017
-	 tfadYd+nNnig/9TVadMFTcmCjLHdr9bqII6b1JPCS5G+bpvTiNcfbS8iIc82GviqH+Lak
-	 wXT+WXdeZTMnqM/vOVa2yg+5R/r4+btdpuJfU+nC92SIerLik/ytzHrJaRGdyJcQqfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633405;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=DlnS5+pZMkYPUkLf3NzQa/Bazq2twFt+9rXOWoQRV2c=;
+	b=HknllM5ybnNMnd1ro5cIFPsTsnWL7bn1sFk8eRN8uqWEkMHPYtfuEBED38KsmsE5pJmK
+	 Qlo7TZg2D5372gfNFNZDuO8bK6nd3t3wxEN/tsYZS9Yfkdl4pptmGoFFl7Spreuu2+OhX
+	 ujPwS/paLx3U2TIHy6zFrLop5u8FIwhGzYcb4jOnW5FRWpWzmmHoslSsymWLdm3liaQEn
+	 OFSLbuc3b3WvvYqp/Kri9eFFvSAi5LWlyTr/+K3PAwzxuo1Yg8lgg+jrSnN3waL0bqK0c
+	 NPaKDeLkmIa2sjsGg4NC/A41bY3CGL96arSC47RjaQQcZpMyY7jNHPBIZemikv7+MiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PKXIIAdB;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YI1NXtkB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DACCB606A31D;
-	Mon,  7 Dec 2026 08:47:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DACCB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E9F606A31F
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 08:50:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PKXIIAdB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=IW
-	+wrJyBSRTIqJtShc3QOu4G65AU4yTV9VvzDBYInqU=; b=PKXIIAdBB60p8Ox6dn
-	mLk8mMGK75Itw0KtX5vPjOPzR1nyqiYUjrUsuBXVB7+ntcSe2S/RvEElkGooimdQ
-	92xyfvcpQVbaYq6pBhlH+JIgxEfqMr7Yf70tPMsDyi1oGjjySYIki6ax1XfgyrGk
-	2PD8hy03NPuzT8/3sR28fiZF8=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgCX+TWHchZr3KwVKg--.21949S2;
-	Mon, 07 Dec 2026 16:47:04 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>
-Cc: Naohiro Aota <naohiro.aota@wdc.com>,
-	Christoph Hellwig <hch@lst.de>,
-	linux-btrfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] btrfs: clear BTRFS_ORDERED_TRUNCATED on non-truncated split head
-Date: Mon,  7 Dec 2026 16:47:02 +0800
-Message-ID: <20261207084702.10238-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <9c8816c8-fcbd-4d1d-b78d-93c17bdb0d9d@wdc.com>
-References: <20261205071730.77541-1-zihengw03@163.com> <20261205071730.77541-2-zihengw03@163.com> <9c8816c8-fcbd-4d1d-b78d-93c17bdb0d9d@wdc.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YI1NXtkB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EAA51F00A07
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 08:50:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796633405;
+	bh=DlnS5+pZMkYPUkLf3NzQa/Bazq2twFt+9rXOWoQRV2c=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=YI1NXtkBvCOqnsGv/XR5MLb1X2R5mrzqReRprhdZvehKmQPTUuCt/v2+j3NF1tN92
+	 fGMRE7D3GcEBqLVsOF+fZZwF0vbEHyW+kz/gL1xSrTL3gSrWSxjBM/K/fqjphdk7kW
+	 vbkWxQH82oNprhaOJX7o4bV6a8ZW6aSCQFGCkk9iHRPTtp0ie7Li8sNw0VSOJWFlB7
+	 xjepfjW2l2lONqPhAC4cVd3DHEtJMwKBqwvbir3kqUjdBo7ZNQLVcgfS/rxql9cj35
+	 +PUW0mqBW+dobNmEAVtKpvvzDx/G9PBbUOQO5SWHB2p8+NOzA8qgEXXgQoUaNN4lJJ
+	 TT/oQOG9HY6nA==
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5198302d38so501599566b.0
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 00:50:05 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGbI3m0xdNFniYKwFoEBihjRAedFZPZ486XUINsngRsTdlqWwo0uIJG3piHfwterf+DmgfgAF0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGW6GaI24vpwXNZobF7D/RQ+nOXaoh1tjs0MdjLhAoZ1y02zgIv
+	2pYP2hfo06b6LV2WHqWbSLNDUqTTD+J1B8p6I64f18FQ0mLJc0lHxdjhtlfGPygX0K1z0yCn3XY
+	aPSnb/wRzdsUCR7OZIxYyCsKEDpuiuXA=
+X-Received: by 2002:a17:907:1c87:b0:c31:9a1c:de76 with SMTP id
+ a640c23a62f3a-c52624e5626mr570333866b.14.1796633404012; Mon, 07 Dec 2026
+ 00:50:04 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,66 +59,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgCX+TWHchZr3KwVKg--.21949S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7trWxKrWUtFyfWrWUtw1UJrb_yoW8KFW5pr
-	1akrWftF48Jw1kKr4qv3WrJr1fK3Z7AF17AFy5Krn5Za45Ar1jyFyIkrWFk3y7XrykZF42
-	qr1qqFZFqr1DJaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jOJ5rUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7ggfb2sWcojVlAAA3Q
+References: <20261206232750.2157914-1-icb@fastmail.org> <20261206232750.2157914-5-icb@fastmail.org>
+In-Reply-To: <20261206232750.2157914-5-icb@fastmail.org>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Mon, 7 Dec 2026 17:49:51 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd__Jo0BV4aJ8_9LL_sox+SO49WK_sM819eqj6zdmSNmFw@mail.gmail.com>
+X-Gm-Features: Aa3M54olk_FmlEr20UZQtmm49KJ8zJ6dt8sO4D_AgbhueAnnsxZkau6flGBLwEk
+Message-ID: <CAKYAXd__Jo0BV4aJ8_9LL_sox+SO49WK_sM819eqj6zdmSNmFw@mail.gmail.com>
+Subject: Re: [PATCH v3 4/4] ksmbd: delete only the stream whose handle has delete-on-close
+To: Ian Bridges <icb@fastmail.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, Gael Blivet <gael.blivet@gmail.com>, 
+	linux-cifs@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 07, 2026 at 09:06:43AM +0100, Johannes Thumshirn wrote:
-> On 05.12.26 08:17, Ziheng Wei wrote:
-> > When ordered->truncated_len > len, the split-off head [file_offset,
-> > file_offset + len) is completely before the truncation offset, yet
-> > BTRFS_ORDERED_TRUNCATED was left set on new with new->truncated_len
-> > still equal to (u64)-1.
+On Mon, Dec 7, 2026 at 8:28=E2=80=AFAM Ian Bridges <icb@fastmail.org> wrote=
+:
 >
-> This paragraph doesn't parse in my head sorry. Maybe s/completely/completed?
+> A delete-on-close open of a named stream sets a flag on the inode, not
+> on the handle. The next stream handle of the file to close takes the
+> flag and deletes its own stream, with its own credentials. So the wrong
+> stream can be deleted, and a user who cannot write the file can make
+> another user's handle delete it. A stream that is marked with
+> FileDispositionInformation is also removed when the marking handle
+> closes, while other handles of the stream are still open.
+>
+> Keep the deletion mark on a stream object that all handles of the
+> stream share, as MS-FSA does. A delete-on-close handle marks the stream
+> when it closes. The last close of a marked stream removes it, with the
+> credentials of the handle that marked it first. A new open of a marked
+> stream fails with STATUS_DELETE_PENDING, and an open that must create
+> it still fails with STATUS_OBJECT_NAME_COLLISION.
+>
+> The stream object is kept per file name, like the other state of an
+> open file. So a handle opened through another hard link does not see
+> the mark. A new mutex orders the opens of the streams of a file against
+> the removal of a stream, and against an overwrite that removes them.
+>
+> Because the mark now belongs to the stream, some other behaviour
+> changes with it.
+>
+> - A failed delete-on-close CREATE no longer deletes a stream that
+>   existed before it.
+> - A delete-on-close open of a stream no longer closes the disconnected
+>   durable handles of the file, since deleting a stream never removes
+>   the file.
+> - A stream handle reports DeletePending when any handle marked the
+>   stream, not only when it marked the stream itself.
+> - A delete-on-close or disposition request on a stream fails with
+>   STATUS_ACCESS_DENIED when the file permissions do not allow the
+>   removal. Before, the request succeeded and the removal failed at
+>   close.
+> - A stream can be removed while it has handles, by an overwrite of the
+>   file, through another hard link, or outside ksmbd. Its mark does not
+>   pass to a stream that a later open through the same file name
+>   creates. That open is not refused, and the handles of the removed
+>   stream do not remove the new stream.
+>
+> Fixes: f44158485826 ("cifsd: add file operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ian Bridges <icb@fastmail.org>
+I have applied 0001 ~ 0003 patches to #ksmbd-for-next.
+Sashiko reported several issues on patch 0004. Could you please check
+if these are false alarms?
 
-I meant the byte range, not completion.  When ordered->truncated_len > len,
-the truncation point lies after the split point:
+https://sashiko.dev/#/patchset/20261206232750.2157914-1-icb%40fastmail.org
 
-  |<---------------------- num_bytes ---------------------->|
-  |<------- len ------->|<-------- num_bytes - len -------->|
-  |<------------ truncated_len ------------>|<-- truncated ->|
-  ^                     ^                   ^
-  file_offset      split point       truncation point
-
-Thus, the split-off head new covers [file_offset, file_offset + len) and
-lies entirely before the truncation point; only the remaining tail ordered
-is truncated.
-
-However, alloc_ordered_extent() initializes new->truncated_len to (u64)-1,
-and new inherits BTRFS_ORDERED_TRUNCATED from ordered->flags.  On the
-normal COW completion path, insert_ordered_extent_file_extent() then uses
-(u64)-1 as the file extent item's num_bytes.  The extent-map cleanup also
-sets logical_len to (u64)-1, resulting in:
-
-  unwritten_start = file_offset + (u64)-1
-                  = file_offset - 1 (mod 2^64)
-
-So this is not merely a stale flag: both the file extent length and the
-extent-map cleanup range are computed from the uninitialized sentinel
-value.
-
-The ordered->truncated_len == len case is separate: the else branch sets
-new->truncated_len = len and keeps BTRFS_ORDERED_TRUNCATED set, so the
-cleanup computes unwritten_start = start + len = end + 1.  We directly
-hit this case in QEMU while testing patch 2/2:
-
-  WARNING: fs/btrfs/extent_map.c:820 at btrfs_drop_extent_map_range+0xbb9/0x14c0
-  RDX: 0000000000000fff RSI: 0000000000001000 RDI: ffff8880063324d8
-  Call Trace:
-   <TASK>
-   btrfs_finish_one_ordered+0x554/0x1d90
-   btrfs_finish_ordered_zoned+0x298/0x970
-   btrfs_finish_ordered_io+0x10c/0x150
-   btrfs_work_helper+0x175/0xcd0
-
-Here RSI is start (0x1000) and RDX is the inclusive end (0xfff), matching
-unwritten_start == end + 1.
-
-I'm happy to send a v3 with this clarified explanation and trace in
-patch 1/2's commit message if you prefer.
-
+Thanks.
