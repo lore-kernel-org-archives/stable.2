@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648965;
-	b=RVpS6a2KkPBPkBQyEjWaiBVkrZjEGxGvGrkNgvynWlRyLMSDsVVLft0xQ2Y0UNXllghq
-	 3rNxmfnLmHOd9TUnxP044NbBA777vX8x9AuUou5a/+jat6qKiAT7Fu1ZtkxECSkCaLvP7
-	 Ye1He/tCatmj8NXGUTAWs0NoCnMpKa3+vChB0oExPPWO8hMyZcS6wCZeAoBEI+5wqRaKZ
-	 2yaAuDcwBzX8I9Gyjzm6V6EUoaM81wI/pNn6A67yXCOe+e3/URGIMaOX4xIRSXvxvGNiZ
-	 ztQjI6vni5XCf8RULmwrk0jYYzCvmpq7eYTHyWg8rRK7y5+VEiRmqEPm4/c3QUDr2BA==
+	t=1796648969;
+	b=NF7SgUR0dk64qYSZ/Zf3SmuJfvSW+PIigpmFwpo0NG4MbrC5ldSfJWlUBRfHAYj+Xv/x
+	 y/Ibz/n+Q/27QAO+1vNkFqO22Dcbh/WObE5QfwYcy0HBhwmtA41soazV5UrbHn3xc/ss2
+	 77TfTMxQlt3poQG9vO5xay64mHomgv1GPz/20P34fiaYi1LJhs1SuLPudEh1b3SwnUwn/
+	 RrSN6Sd8RIGgbKonu2bxUn+xaPbTEv8US16GquvxI9cpwRMgtVLLDvQjVASwCXuO9ntWl
+	 3cZRzPkXaAsCZ4KZLDQp1c+Xddn37n8XVJ+Ged4+QMWN3hb6grhptZLATG9kdTtjOig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648969;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3zaAjxUlR3d3KZ10+Bdw53f6XgcF+8GJ17TqGyV+8nY=;
-	b=P674A+Fn+h491Khoj3bg5L51wCB2gZMNXqDUf4ZZZ0kQVf1y4AXGPl9/UnvLRVnOVu1m
-	 Mr4M7VkxZoHbcmvnuXWGsBX2S4FrvUgindHfvgaTITCsFRKtASTD50ds3icLuztaDF2Nr
-	 MFstcWApPUzKe0Al8qh7UXrN/AYe7JoOfxoHJE2K2uLwE880pVQyl7oYOBbpx5plRM8kV
-	 O1/PkZPzSLx+mfmndmvr2AO9yeu4QVTk07l3Y7GdyY0wOrwrW6yZIzDSEWZCy9LUOrndb
-	 WF3xdz34ZOjIL1i5At0yq+HxHwX/IWPhPHYmixGIc15ayoh88YXa5o6rUZVnXELoBLg==
+	bh=xp6m2sYP8YeFSv+Z/m+H9xFBZh7Y+zJJ6gEHEb3xOM8=;
+	b=w/qZ4jZnVDAX69QbjQqc0zktY280WypMq2qqem6qLB+cPLwJfKETSwZnQ72Gf6+D2q4u
+	 5bCEsHFVfBpqM33f/r2Q1xbnAaS6+HvF8g9LX47Y3AtAFZPn6SignTbj2O5q/+kz+TtaU
+	 f2gjZWL+r3TzvlA1kANA8C7xfAbwB5TKC+r32FxykSbF/oBOqBcsKuXKiIKy+oRwouMrk
+	 RBnccda8vKONo55RBUfbxmvrgENolk+hggH92ljNtI+5ga3CNDejUrPW4QiecQi9eAzoR
+	 R2KIvuE4Anmn1Xmt7eLLCWsXhix9mnHnFJ5renHU3/JzHit04uVN5kX9P2YVZmpcOpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vx1rzHiS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KtSfIyfP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B87FB606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:09:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C786606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:09:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vx1rzHiS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8CFA1F0093B;
-	Mon,  7 Dec 2026 13:09:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KtSfIyfP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15BFA1F00936;
+	Mon,  7 Dec 2026 13:09:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796648965;
-	bh=3zaAjxUlR3d3KZ10+Bdw53f6XgcF+8GJ17TqGyV+8nY=;
+	s=korg; t=1796648968;
+	bh=xp6m2sYP8YeFSv+Z/m+H9xFBZh7Y+zJJ6gEHEb3xOM8=;
 	h=Subject:To:Cc:From:Date;
-	b=Vx1rzHiSHuOzPcadHRk4vjS5r/uKbv9p6YMMD+nZNJCtSBATH+pJSGnmvWaIs0F1M
-	 Awq2xYYqmNVd9U8RJ45yuWV/0IjJkzcoSPOo2wUEiMRXWlZzHV5cOw+C1AMkKHqCBB
-	 eRM6StOU/UE+RtIj42G8zQYSw0kfl3fMeMic5Ycc=
-Subject: FAILED: patch "[PATCH] bootconfig: Exclude alignment padding from bootconfig max" failed to apply to 7.3-stable tree
+	b=KtSfIyfPyg0Drg/ftoaRN1a/LQs567GslRHYSUaZtq2POxeGGo/B0bvywD7I0rdoC
+	 +2UMnaQXn+Q7E8S9a3OBURk5VZdAOJgpDXASBGszZfibo91X0yPk6kExDsqmYmtcHz
+	 W1wPmOCbcXERWJiDcSwh2kFWx3hA2FcReqza/KI8=
+Subject: FAILED: patch "[PATCH] bootconfig: Exclude alignment padding from bootconfig max" failed to apply to 6.18-stable tree
 To: mhiramat@kernel.org,leitao@debian.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:09:22 +0900
-Message-ID: <2026120722-lapel-smugness-459f@gregkh>
+Date: Mon, 07 Dec 2026 22:09:23 +0900
+Message-ID: <2026120723-musket-unsliced-393e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x a89ca0d6e5c03f1b9fcd076fa0cef2c2505b6aab
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120722-lapel-smugness-459f@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120723-musket-unsliced-393e@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
