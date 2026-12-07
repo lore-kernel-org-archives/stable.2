@@ -1,108 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640190;
-	b=XvTliLt+IsHn+gzYUhUfbNpQd7s99JszBXOV7CNvWbOXu16rEcGWwf8roux8Yvgyyi+1
-	 lJ/GiStvFgM6gDE1pbOJ1UhxBdiVOGo9qjsmSQvcwAwFhiPND0cJzuJlk5oP9DzDZDiUt
-	 T3OBnwwZVTdaCbDJlz+KoN/JcP9iXtNUUA7GbBCbbY26mNE6yBC0z1/fMvzVaV0roj6C+
-	 Z+kJrnMer0srRTkBb10pxXPB5RKt0IlST4f0k3IMXmlyazRSkKIa3/vmzYI1z+sNt+u2w
-	 saw62Tkp0mT51DX1NSh5KfpkqJ9GBNAPZB79LBpAPKR+gNFT+wwCW8d+LEwwiLRV5WA==
+	t=1796640467;
+	b=wRWgJs5IYjXD6wvIa8Jaz9l3MYGQkhGSYhJQoGaA9lztZ5dv/zGA03Z5OUkB3F4jMzJY
+	 WsCX5w/VXToK2ISaMcVm25nO1cNkpY1m8GGebrXmXAOUMwNV0+8GqvMCg/opBP8Akzq25
+	 OHB9oJXxgexI5aj2khSFS9rfIxB3WJILFBf2JOPhUr6/nK3uI4KRFsDZxDXBDfLOzXRTf
+	 UfcwMYSQlcG5Fe2vZ7x7XrQmeIrjyC6DSGqsWtKGevUUcX4x1J7tfuMdmRfyFKIXLvW/j
+	 mIk7MW7Lv3/e0MNSOWvrWbWb/c5H6OPcufi0AXXNjwVKToR2zWmIOp8M/5V1mxLX+gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640190;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VVhzPHxipLBvvGDMTva/Nys3orQp+lBMNrSR5NkqT4g=;
-	b=fNIaFpYAy/lTjPkwMLLWV91eXsbq6tR9jf3gnySCMFF8u6nMzpuN7D85BOAS+1+IvB0g
-	 GIajGJWqOxBEFyJKCbML0xx7jTioZJ4X0zxL8QEukEAZL+SpbJ0LbQpB2jAUKmMLaO4rf
-	 8KFAKFGrIzwC/itwz63bFJ5zjCNCYaWUXmYIWyinIDFMz8HjmFDerOS6RO3sSi4Rqr9ON
-	 dPo5TOHzR/eY7CB4g8aTChr5AZrB/UIQdissq6HdKWofMxvWXvIyj8MAkl97tA41+Rtrw
-	 wNEC6OmHo3oLiOqCW/lGRTBzenbVhH2sF7vyrGWdF//tmXUmvzN9N5R6AK0YCh5vp3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640467;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version:X-Virus-Scanned:X-Virus-Status:
+	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=YsnlzlzxeW4qIs9XXOZS+0nI4MkXqvYmr5fH9mMORtg=;
+	b=gWLb0tkKDu6L7TaDFSQ4cIKDwu0xQUHdONarSEKGB6qpUIKn44s1BYT8M3LBeWS2Iut2
+	 pTtHmX2jgGNUmLPxYuwV5vvt397p667fo/XSGRGXnYRwM+vwY5cQW8n4L0ApdO/rUGApx
+	 +jQT46J6QkgpnpF3vwhNEJRkfcJHp42QVx5VC7nJQg/LzDq00yIsPPPMJfUU+5sUE/mbg
+	 FjVK52ltxxCAOMjTR8FG4rH//dHWkKPe56f2ufQ6XY0QaFtgz3G3LAGVc2AeJ8i0+ZQDA
+	 XmPjNrFlK6n4jhaUbSTuDb5RN+WzFf07Hl6BwnkM3HdSj1xQmArOPkS5OIYS6x/ddNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M0F+jIvR;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=P09eAimk;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=morknet.de;
+	spf=pass smtp.mailfrom=morknet.de;
+	dkim=pass header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=urDUsqG9;
+	arc=none smtp.remote-ip=212.227.17.10
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.17.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFE38606A322
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 10:43:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFE38606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE82606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 10:47:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DE82606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morknet.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morknet.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M0F+jIvR;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=P09eAimk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796640188;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=VVhzPHxipLBvvGDMTva/Nys3orQp+lBMNrSR5NkqT4g=;
-	b=M0F+jIvRKPffiNzwbzBi45Z61YDx4iO1KLuITYNMNcICuuNPCE+f5YlHQWgmeL9tjWOrVX
-	uRC1GxKMn1llgWHP6OeQbcxeheudaBQL3cPybBN4+6BKtN4Gd1mYBUgz5qzE98mLh6PieM
-	tg8ojpN5sPouVKNAvJy2WMmKa2RllF8=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-536-cub74ODcNU2t8QkajbS0iw-1; Mon, 7 Dec 2026 10:43:06 +0000
-X-MC-Unique: cub74ODcNU2t8QkajbS0iw-1
-X-Mimecast-MFC-AGG-ID: cub74ODcNU2t8QkajbS0iw_1796640186
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a1f03f2e8aso23089515e9.1
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 02:43:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796640185; x=1797244985; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VVhzPHxipLBvvGDMTva/Nys3orQp+lBMNrSR5NkqT4g=;
-        b=P09eAimktjABLpcfxKTFyuf37AaPMypJmmdZRmEGJdVWJhadqMpDyDb8cBAlVm7y9m
-         pzGhyQlX4ZMl9bhCTfFbZM3if6mOFXjRuRidKirHxrEGGh1OOYTTrwJmacix6Yj91lul
-         SyIsbfy6smESjVmV5XIGMDxCtebnuMRY8wQlt+PL7xXvswmA7B7mpKMcmPHpGjxLA4d1
-         Wk5InkCQWt/7mMYat1OCPHSjAqV7lzP++eqO+YDUMq+8wXvsTe3l2cTjWDELP1mzn3nb
-         oRFBQUYuFSE1vhINHn94AmlNpEnr34Y6xauJ0gJlWxVJNQmsBe+Yo9VitZSlilPDf0ix
-         8bsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796640185; x=1797244985;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VVhzPHxipLBvvGDMTva/Nys3orQp+lBMNrSR5NkqT4g=;
-        b=Dm1znZvLp8ocEXTallBuW8aWC0Gi8kB47qSCxG1XQukOrmcbEwOUf6nMQFdO8ipUzA
-         tJjZb5aCX1sq7K5pb5+ax1mZQNOPwUSk+MIS8Sbo6y0oaA0G5sWYRDzieB2uiziPuUNJ
-         8Ke3pv8YXDXrp3Se/K+maTFIRHBTx9It3gfX4bgQ41V5TCZtYvOwRFPjuIkhLIGR1U1e
-         h7Mp14gXmqBljVkQLn5aAqe+k4Yat190VKWgoLRO22J2Ze9FghD3s3+cc1+qYwi2pz7A
-         IRgaAGfJ0Hdlf2+w/9lVXJ2ZO+iwoUKVGMaNrWdM2ZGydQHfONfTr54DsWYOxaqVa88R
-         kojQ==
-X-Forwarded-Encrypted: i=1; AL+hErGGorPgR6nZvHUsxPnMGIy+uyRKHDp+M9X5bABBejiOcl7YT5nv9bV8vJpqsHzKum0kCOnpcKM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8iTOjD/1sYWSYyDTZU2buqww4D6IRcx7fp8M9eIov4eu/JMK3D
-	OU6Ge4akJkY3PvE1N31nfFS3QQPjRCXQ7CaeuxFr+ermSFzx7/N7xpoFpPZsZn2JwplvCJJECVQ
-	Y3Nk8kxQzx+UhWhvTkoMs/5Qf9WeUWT+Tb3gZWVdH1tj3OKC4X+3eUHOcycRCHOM3YA==
-X-Gm-Gg: AZFdTZdgkH0K7jjSx6V9kP03qLePoo5DQgwsVMOclzkYFRwOVB7pvv0LwaD4edlpIji
-	LqlaQI/Ap48f7tjDP3ONUYLIMJTZBxXJd0fDrxQoCi9je3Q9zs2PaPazO2LJ/8+Nd2YHxkkynGE
-	H7prcB61ocmMVoX+pBhhEHSATpEgCxEiPWZ4GYfr5pSJXIfiqqsPp8ttKxhL9uyuGzpGkWDp7CA
-	UwgsSir4jCSIUOhtaJvlNoUsiBJAVnz2iKf86YWQlVnRxqFHeW0ZJ7in22cfYNF7fX0SVnhtSWW
-	Ts71KmhFI/XSxvJvzlj4dR2RtWtLa69wi8cG6yBiVYrgpPFiidd2Hc4S8Hbm7qP/6AboPl9O4jm
-	IKeClb+i7Ebvsqo57BUe0DgdROSBR/pdLUi/6Gw2TOjQ/O8/+eUjdF4d96l4PqicNFbHieiaWcP
-	7rd6xwMV/tNzX/x1bTMvlbyIlqxktOIogrvqU5AOtIgCU=
-X-Received: by 2002:a05:600c:4f0f:b0:4bb:9a6c:8712 with SMTP id 5b1f17b1804b1-4bbecdd6bf2mr250399745e9.12.1796640185571;
-        Mon, 07 Dec 2026 02:43:05 -0800 (PST)
-X-Received: by 2002:a05:600c:4f0f:b0:4bb:9a6c:8712 with SMTP id 5b1f17b1804b1-4bbecdd6bf2mr250399245e9.12.1796640185148;
-        Mon, 07 Dec 2026 02:43:05 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b07dsm22815066f8f.30.2026.12.07.02.43.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 02:43:04 -0800 (PST)
-Message-ID: <ab0137f3-f892-423b-b73a-34186dc07588@redhat.com>
-Date: Mon, 7 Dec 2026 11:43:03 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=urDUsqG9
+DKIM2-Signature:  i=1; m=1; t=1796640464;
+ mf=PGxpbnV4LWRldkBtb3JrbmV0LmRlPg==;
+ rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+ d=morknet.de;
+ s=s1-ionos:rsa-sha256:Io9moG4ozjiQagyNJUIikYWbL8jP
+   dR7N0QQtFfgDZERPxKxSUXxZD4mqiCIAU8CLfN6rMUxR0Ke/7zL4hM227md5S6Mgy+lUnn5eFFv
+   D75D93QZyOOqSDTZsNcDnOAOqPde5gwlJjKX/Bw1hEN11qSPWqV/JqxCR/ZIm40fnL3a5/BjxjT
+   pGWGJMLsH2pqF9vuXzNMR25Ug8PnaPC5Oya6OLxxvpiRN7kw8skmofAgcO7IeuqjZsb8QfC0pRl
+   faFkIgCQjzyEj55TcH8341cG7jvrv9qhj+He3cLsEDYVW0x0R6Fnwf1AhfalYXX18PjOxcRAHbG
+   LLZqpLX1OFov0g==;
+Message-Instance:  m=1;
+ h=sha256:
+   XEUdkqUWsJXX6WIfBvrW7vlzAA3Tqx1xs7VmIno3uB8=:
+   FBU3gAW3isTqNUe2vpJJW/FgcPLdrxTqWlY/7W5fv/s=,
+  sha512:
+   faDmw7TA7fzDWTYkvASwTwHv6YSFtSz08vvYAsAikf9EptaR4t4u4cUmyQJtzoGq2Xbu5/es6uJjPJkbMT5O7g==:
+   WPJHzcdg1cKBJ1SA+RKS9HoeGoLLy+Gg1y4akisMQOnmnctJapQnqEMnV91fW+5EtwhPKiRZq/mTAlg5cKkmgQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=morknet.de;
+	s=s1-ionos; t=1796640441; x=1797245241; i=linux-dev@morknet.de;
+	bh=YsnlzlzxeW4qIs9XXOZS+0nI4MkXqvYmr5fH9mMORtg=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=urDUsqG9AhTD7fYOAtxPk8fdX6vH1VZjcXXxcdTmWnOyjA5WtCxmxK8MmrfLfbgg
+	 aSYzZAbUMNXyOgdgQzeg3pUI/dvZmv1sayQpvTh4LGyyzXIOtGaCbg1+zxnyn+cJm
+	 Or0FPdj/izFWSxfI9mYbZ8BTOHz+dza0VWri7exsr4X6OE2D5BsVAq/IKiCqLLDvn
+	 jKeyX93M6f8Dt5+Oh+55aDG/uNBylW+tdQSUxqRnRn3auNZQ+gs9Pisa8hEe3JqMO
+	 nA9p/9J3+aildLc+w5T0QvXn5028NkAgj2Xw56ajhST+wdHDKz59/53NrWNxAUowC
+	 TtJ2fvHC/Qz66xsyVQ==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue109
+ [212.227.15.183]) with ESMTPSA (Nemesis) id 1MhUDl-1y4v7L3XoB-00k0rQ; Mon, 07
+ Dec 2026 11:47:20 +0100
+Received: from sagittarius.morknet.de (sagittarius.morknet.de [192.168.19.11])
+	by mail.morknet.de (8.18.1/8.18.1) with ESMTPS id 6B7AlJkt3326285
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Mon, 7 Dec 2026 11:47:19 +0100
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	by sagittarius.morknet.de (8.18.1/8.18.1) with ESMTPS id 6B7AlJrM610523
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NO);
+	Mon, 7 Dec 2026 11:47:19 +0100
+Message-ID: <c74bd1b7-4a54-4ad5-ad91-42130291bd54@morknet.de>
+Date: Mon, 7 Dec 2026 11:47:19 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -113,120 +91,165 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/3] net: atlantic: AQC113: Fix
- hw_atl2_hw_packet_filter_set for L2 filter base index > 0
-To: Janne Grunau <j@jannau.net>, Sukhdeep Singh <sukhdeeps@marvell.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-0-a3dcbe04967d@jannau.net>
- <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-3-a3dcbe04967d@jannau.net>
+Subject: Re: [PATCH v2] input: amikbd: fix scancode to key code conversion
+To: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org,
+        linux-m68k@vger.kernel.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org, Debian m68k <debian-68k@lists.debian.org>
+References: <20261201164021.1170152-1-linux-dev@morknet.de>
+ <99f5d4890e592841187d73efeb7f4fa5@gmail.com>
+ <0679839b-d603-49a3-a065-9f16f1bbaffd@morknet.de>
+ <CAMuHMdVYemmm9Lz--acnXCQr20_nvtJhV6MjdaoUt7dEM=9_ow@mail.gmail.com>
 Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-3-a3dcbe04967d@jannau.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+From: "Steffen A. Mork" <linux-dev@morknet.de>
+Autocrypt: addr=linux-dev@morknet.de; keydata=
+ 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
+In-Reply-To: <CAMuHMdVYemmm9Lz--acnXCQr20_nvtJhV6MjdaoUt7dEM=9_ow@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: clamav-milter 1.5.4 at scorpius
+X-Virus-Status: Clean
+X-Provags-ID: V03:K1:n+Ofe+/2FfnQVo9Ju79fl/o5NGOv3Q9m+CFpvvB3Z5UuBdtKyS0
+ wdP65niSXSmaxDuRdWfyO6D8yWAqUjgtQSW8tenrutHHgQ4GX0Omk6EammUDHJBEagrEmCl
+ 3ehK/kBjbfkHzW0TCvFUh4RSzgLGbsRqof2HlXrg1bKBw6UxCga2tpYajhiDrXs2J3P7nct
+ Jx++p3RL5XgMZPJgwgSlA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:hKZKZ1P3rfg=;qHvbNpnzdYLT78zJq3+f6NQZRrI
+ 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
 
-On 11/29/26 18:32, Janne Grunau wrote:
-> hw_atl2_hw_packet_filter_set() wraps hw_atl_b0_hw_packet_filter_set()
-> which has no concept of `l2_filters_base_index` and enables/disables
-> filters from `HW_ATL_B0_MAC_MIN` (1) to `HW_ATL_B0_MAC_MAX` (33). After
-> commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter
-> slot, MAC address") this may result in disabling filters set in
-> hw_atl2.c including the l2 filter for the MAC address. This results in
-> broken networking on Apple silicon systems with AQC113. The firmware in
-> this systems report `l2_filters_base_index = 9`.
-> Copy the formerly wrapped `hw_atl_b0_hw_packet_filter_set()` and modify
-> it to handle this additional complexity on atl2 hardware.
-> 
-> Fixes: 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter slot, MAC address")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Janne Grunau <j@jannau.net>
-> ---
->   .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c  |  4 +--
->   .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h  |  3 --
->   .../ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c   | 36 +++++++++++++++++++++-
->   3 files changed, 37 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
-> index 639ec472aa0d..608ebad669c5 100644
-> --- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
-> +++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
-> @@ -1038,8 +1038,8 @@ int hw_atl_b0_hw_irq_read(struct aq_hw_s *self, u64 *mask)
->   
->   #define IS_FILTER_ENABLED(_F_) ((packet_filter & (_F_)) ? 1U : 0U)
->   
-> -int hw_atl_b0_hw_packet_filter_set(struct aq_hw_s *self,
-> -				   unsigned int packet_filter)
-> +static int hw_atl_b0_hw_packet_filter_set(struct aq_hw_s *self,
-> +					  unsigned int packet_filter)
->   {
->   	struct aq_nic_cfg_s *cfg = self->aq_nic_cfg;
->   	unsigned int i = 0U;
-> diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h
-> index 5298846dd9f7..35c43762c35a 100644
-> --- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h
-> +++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h
-> @@ -69,7 +69,4 @@ int hw_atl_b0_hw_irq_enable(struct aq_hw_s *self, u64 mask);
->   int hw_atl_b0_hw_irq_disable(struct aq_hw_s *self, u64 mask);
->   int hw_atl_b0_hw_irq_read(struct aq_hw_s *self, u64 *mask);
->   
-> -int hw_atl_b0_hw_packet_filter_set(struct aq_hw_s *self,
-> -				   unsigned int packet_filter);
-> -
->   #endif /* HW_ATL_B0_H */
-> diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-> index b6d16ea1e670..ddfec0fc9306 100644
-> --- a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-> +++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-> @@ -759,9 +759,43 @@ static int hw_atl2_hw_ring_tx_init(struct aq_hw_s *self,
->   static int hw_atl2_hw_packet_filter_set(struct aq_hw_s *self,
->   					unsigned int packet_filter)
->   {
-> +	struct aq_nic_cfg_s *cfg = self->aq_nic_cfg;
-> +	struct hw_atl2_priv *priv = self->priv;
-> +	u32 base_location = priv->l2_filters_base_index + 1;
-> +	unsigned int num_l2_filters = min_t(unsigned int,
-> +					    HW_ATL2_MAC_MAX - base_location,
-> +					    priv->l2_filter_count - 1);
-> +	unsigned int i = 0U;
-> +	u32 vlan_promisc;
-> +	u32 l2_promisc;
+Am 06.12.26 um 17:33 schrieb Geert Uytterhoeven:
+> Hi Steffen,
+Hi Geert,
 
-Please respect the reverse christmas tree order above. Also avoud the unneeded
-`i` initialization.
+> On Wed, 2 Dec 2026 at 16:53, Steffen A. Mork <linux-dev@morknet.de> wrot=
+e:
+>> Am 01.12.26 um 23:10 schrieb Dmitry Torokhov:
+>>> Commit 5fa28ea42f28 was an intentional change in 2006 to keep 2.4 Amig=
+a
+>>> console keymaps working, and Roman Zippel pushed back against switchin=
+g
+>>> to standard Linux keycodes when this came up again in 2007:
+>>>
+>>> https://lore.kernel.org/r/d120d5000705031217h64db0644qb1e8bc8d8af6e78c=
+@mail.gmail.com
+>>>
+>>> It has been the driver's behavior for 20 years now and changing it wil=
+l
+>>> break setups still using existing Amiga keymaps. Unless Geert wants th=
+is
+>>> change, we should leave the driver alone.
+>=20
+>> IMO we should rethink the 20 year old behaviour since there is no
+>> scancode mapping in evdev and X11. So X and espacially xterm is unusabl=
+e
+>> with the actual amikbd.c
+>=20
+> Unfortunately currently I am not in a position to test this.
+> This definitely needs synchronization with the distro people, as
+> recovering from broken keymaps is never fun.
 
-> +
->   	hw_atl2_hw_new_rx_filter_promisc(self, IS_FILTER_ENABLED(IFF_PROMISC));
->   
-> -	return hw_atl_b0_hw_packet_filter_set(self, packet_filter);
-> +	l2_promisc = IS_FILTER_ENABLED(IFF_PROMISC) ||
-> +		     !!(cfg->priv_flags & BIT(AQ_HW_LOOPBACK_DMA_NET));
-> +	vlan_promisc = l2_promisc || cfg->is_vlan_force_promisc;
-> +
-> +	hw_atl_rpfl2promiscuous_mode_en_set(self, l2_promisc);
-> +
-> +	hw_atl_rpf_vlan_prom_mode_en_set(self, vlan_promisc);
-> +
-> +	hw_atl_rpfl2multicast_flr_en_set(self,
-> +					 IS_FILTER_ENABLED(IFF_ALLMULTI) &&
-> +					 IS_FILTER_ENABLED(IFF_MULTICAST), 0);
-> +
-> +	hw_atl_rpfl2_accept_all_mc_packets_set(self,
-> +					       IS_FILTER_ENABLED(IFF_ALLMULTI) &&
-> +					       IS_FILTER_ENABLED(IFF_MULTICAST));
-> +
-> +	hw_atl_rpfl2broadcast_en_set(self, IS_FILTER_ENABLED(IFF_BROADCAST));
-> +
-> +	for (i = 0; i < num_l2_filters; ++i)
-> +		hw_atl_rpfl2_uc_flr_en_set(self,
-> +					   (cfg->is_mc_list_enabled &&
-> +					    (i < cfg->mc_list_count)) ?
-> +					   1U : 0U, base_location + i);
+I know what you mean. ;-) I'm using Debian/Sid since it is the only
+currently supported m68k distro. Based on the pc105/de keyboard layout,
+I've adjusted the Amiga keys, which differ from a standard PC keyboard,
+on both the VT and X. It's a lightweight workaround that should be easy
+for the distro maintainers to merge.
 
-Too much duplicate code WRT hw_atl_b0_hw_packet_filter_set(). Please
-factor out common shared helper.
+> BTW, which X server are you using?
 
-/P
+I'm still using fvwm on my Ubuntu/x86 machines, so it's straightforward
+to use Xorg/fvwm on my Amiga 2000 as well.
+
+> AFAIK there is no more support for non-packed frame buffers in recent
+> Xorg releases.  XF68_FBDev was removed ages ago.
+> Same for KDrive/Xfbdev, which gained non-packed frame buffer support
+> just before its early retirement.
+
+Xorg/fvwm works fine with a BSC FrameMaster true-color gfx card running
+the resurrected fm2fb driver.
+
+> Gr{oetje,eeting}s,
+Greetings
+
+>                         Geert
+=2D-=20
+Steffen
