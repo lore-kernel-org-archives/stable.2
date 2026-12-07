@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649330;
-	b=KHnaYylJmds2yIgoPi5UllcHE0RYT3IZSpjKmELVQemcwe22MVCKIsYbZBR/G1JGtj/N
-	 lQV00vLUKCubyzN1ZEh7WhAix5R6XX7AC0Rx4WVUmJhZERmP06fotcKj/PRI4qBfOGJ27
-	 GsgEadNxNIqSkDp/USEtQ2qp5EzU5Z6toM/KHhzOFfJG0yeYVq/GbGSDssCU2T9Jd4YGv
-	 3Mk9x59CiR0nYQFiDNZP+oL60HJwy6r9JVNBlTz+m0Fg+rB7rk+iyhTh0tI1BdUZXGtF3
-	 YsgizB1pzoHdFdL3siNiV8kBty72eXpU/e8lWMBkm9+b1zTP3yDjjsc5XzyIj1jRgIA==
+	t=1796649332;
+	b=EA9NNmItWNztxwsAiRSaQpQCFSaj9R9s7V6Ty2ylBK6hdb4ZRaInXGAd/sy13HNGCabl
+	 4OuHcvc9fEWTnTae+HYg3yvSZhs8sFKC7qvTItkDLMTj55mGTTJ1Mf4KyHxg7U3QXPmO0
+	 TzyJPlNnpq7XrSlWAP1iNSbieyLSMUUKDf7RQvFLml7PbaHkFy0VlsHbldX8MUIwjeAf+
+	 ZVSf40AjVLWOeTNvoU6Ikd9VJKar1dtPB/wa+81OV8nT7JYcxyl88j8KRpY2W6Wggjon6
+	 t/LtZPl2CHCPF7iGS5fmzvdc0Frx30WkLFVO8ROuGHiS3vAORa4Dim+8D21wj+YnLAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649332;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=m8Kth10BPqMH0Tv4tmX1TpJQf2sfaUkl2xT1FojG5b8=;
-	b=2QTAhaQsEz2Ec1CHMt3VX/5Ckm2w1qRdIJW1FgfmP+iHbsikcG3Vb71CBQ+wbjwBOFmW
-	 AhVm27291CUZJLQL8D9srYnOYh2Mz9uE9nX7fZnS+90vZImyUHIpOtLTIzuerpPAoJmqS
-	 pKcAEAURtSWO39H8MYH2AGZzRqgGTZ2irKbA1rdNIssHxj85UbJ2HrJudGAwQuTXberGT
-	 eX8mtxq4nqN2NU0q6MnJZZKRFRjVE/PUBJrc4l5E/bwEkOzWOMxnJNmQwwp2tPsGbjeDf
-	 plMF8RWVpo7HR6H6EzRJJpWbMI2+/ssKBiq4jc3YWdNNZyNZwMFVuxFUULNaPhVN+iw==
+	bh=0HK+PYX226XdGdEpgBaG4WPnAJ8eYho7hd8/FH84bvM=;
+	b=KrURtokCFcWQQAkkkjjYvHwMGePT/f23F4D4le4qmkbG/l7e9Z+w1KGzDPlNtqQAsQ9u
+	 FnFNTT+ger+tS76WeuPFs6vwLu00Krslk2QHoxrulRyXC/p7lfTsqRTDYdwH4MJ244XQf
+	 wjg+E8AHRmkmJ6eH/kwaIFReLm7NZUvsswuZCvJz3zD6xD4PM0xWlu5zSOvYNXzZQ6jvR
+	 pdMg4mb4OQtRf+TQVrzwZgMbCxhzMti7tmDb06Jt0sLhOiUS/OrP/iMofnDqVl+vpm51K
+	 CteC+M2vQ4hUp6/+jBeYcaOnpVrE+eBEfFvTrODoi+2gBRSQEzxfEIt+s2jLt9+Xymw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OsVBoSTG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GRv6t7Go;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB4AD606A31F
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:15:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8C69606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:15:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OsVBoSTG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CBE01F0093B;
-	Mon,  7 Dec 2026 13:15:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GRv6t7Go
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41B1C1F00936;
+	Mon,  7 Dec 2026 13:15:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649330;
-	bh=m8Kth10BPqMH0Tv4tmX1TpJQf2sfaUkl2xT1FojG5b8=;
+	s=korg; t=1796649332;
+	bh=0HK+PYX226XdGdEpgBaG4WPnAJ8eYho7hd8/FH84bvM=;
 	h=Subject:To:Cc:From:Date;
-	b=OsVBoSTGJNVGekD1xXK/h/06ffbRXR+MwgYmmRSRItnwx54kIdaU2FJGwPZLs21+G
-	 Fw+wm0z0aXNtnSSd2KG18ROliKpOMyTXH53EsXMOADv4n4qlEK8wUBL/s/G51z0uiT
-	 g+WJrPnQs0gQp+sxNuhoqMOb8OpymI6XmrZdbDsk=
-Subject: FAILED: patch "[PATCH] net: initialize sk_peer_lock in cloned sockets" failed to apply to 6.6-stable tree
+	b=GRv6t7Go79xeflRctInc0+hRlj+CvCCbvhr8k+uSnmWxmThHK0ed9Hj6rfmOUb0tJ
+	 h/kNbvOz3ZfR/2kfo153nfwYVDqD/U13igVEnSUeqZYBZqlW3EgJzWuvsJI8cDMJOC
+	 d3CWw4SCk3ODOPDV/yoZ6s+tqa8L5csKEwkoiyhA=
+Subject: FAILED: patch "[PATCH] net: initialize sk_peer_lock in cloned sockets" failed to apply to 6.12-stable tree
 To: bsdhenrymartin@gmail.com,edumazet@kernel.org,kuba@kernel.org,kuniyu@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Mon, 07 Dec 2026 22:15:20 +0900
-Message-ID: <2026120720-tropics-obtain-4b11@gregkh>
+Message-ID: <2026120719-exposure-useable-9d6e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x ff73a2bb558f1279aa7d9c83285f93d2d644e558
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120720-tropics-obtain-4b11@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120719-exposure-useable-9d6e@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
