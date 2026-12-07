@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796677791;
-	b=WubyAb9FlIALK8nl/3uZIvQdAblJFtXpJ5kfpW0QF5/Ld3ReroMkNL//si3zoDo4cZgG
-	 y4BB2/QHw6PW3jNjj8UnB1rwshm9YZcDq5KjrzVW29Dt97ZQ6UEMs7UASpMMePgw1v+Ex
-	 br90wQyVeJESOTc3hYWWn8uEOl+Ytvo7JCnmQbr4aPDlACKRr+SSD2a1AAnuQE7jmbiVW
-	 DMm8KyFklWFVtKpmh1zmbXDn/aB+fScIMWeI5rXdRVCcyxwiwjuTdyoiZgj3L6gwjSyq9
-	 QR4x5ntPz755zlrtlRMiuWn5G45e89vGQLixkEfLdclRFUwOKomrFePJ/6yjkSYUnKg==
+	t=1796677828;
+	b=aer0utk/TAGQL5rJeXPgtLctLtdsOAsugNDcSXBv3Am2vsDhz6EPryh6V79+SPxQd7rS
+	 tZN9fu2ydIw+k6rBR4/pXJa6R3IZiTDVZfMz+sbh5Np8ib3kN8/MnkkCJ3+PGbFZQ0xNO
+	 d1ocGYyzMrAvkVWUUvDVGOjtko4Y7tqydD4thcOLdGpcjE0UtiSg2cGbPkeIpOp+p5dKn
+	 BkOo2TYfq8L/9tPI+oBgfaHUkfOcVqE7v8z3RuDPdYB0u5eXGl5naetbraV5J9LV8Y1Vy
+	 msLCAY7aK9Otivd2Az2d7uKNsHPVYYcmMqE3A7rkibgletbDmtHBKEv+4RQQ6SQOelw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677828;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/NzH1rhZXryKqAIW3xYaYmK2h9uNsZm4h5YpkrUrUOI=;
-	b=0vAe5OcAE0N5PW2i8fOQrcw15Lg6fwNMbxTdAyG8KOH+n//dOkUWTK/hn4F2RPu6mK5y
-	 fjfR6Iwi4Q7M20gTlULMAYIc3X64jYbXQI3MSsD0depXQb15M0utAu875C+2xQm9ekZzg
-	 2b6LNKniJf3B/XgXGttu/SgQIFrlghbPZeqsyqusqNP59J4iF/8yX0IVZDxyIyJJ90Xrq
-	 JbfgSiDH1bKwMLiZiRfeLe4kosSqFnzX44sxrTfKpS+OQgH2B+eHZxvDsTArxeJDOzAd+
-	 6k/Kywuor9R/A+nm1IDGZ9rJT+ZLdeVr/mRrybNWsvfMirz7bCeNZtyOa1bx8zLBVVA==
+	bh=nzvcVEAqpu4qX+8zXlPprQUAAgnahrM4fFSq+YJgs9Y=;
+	b=d+G4s5b7OJoBcJshSC6xx/JC+C9S5/pztU4fKt/PNqoK52fZJYbuNwQ72E5APj6GWQVS
+	 cjTTfsgVkfr1lyTt97f3RNEeSIZBGfuffCdSDbeePQm4YP0hcn+YURdwfJL6IUhnQISlS
+	 XhCp2hBmGJA5YuyRcouQu4Ma3XC5S4XXgau/UEZ/+/SfW0+B+/exm5TIrGV61ti57vyBk
+	 pGXzKUr7fT6TGX/DXgSlOn3BGhBdlGTabKstyUxQ/1zUr3zAvEvKc/9OTOoSiO9XTqrll
+	 Eizyvi8rdwNjFo5KxVIFnTEjyPFVV5IBabjlyu9MtDGbIoQgCElWoje0kHmtfMsD9sw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCbPheOi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5Ts7U0c;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D04606A32D;
-	Mon,  7 Dec 2026 21:09:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98272606A31C;
+	Mon,  7 Dec 2026 21:10:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCbPheOi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5Ts7U0c
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796677791;
-	b=BB4Jm0z32Lj896RiidMhYmwiX6BcxztCjr5gNatTmz6BFV/6hx8zlAK2siK41uUtAR3m
-	 zAlmnE+EPKdDDLrxn2B/FcvPS7wmB+ZESWdgQ24OgtsvElylpOilJxy3sBeo/ljGAQv+c
-	 M1QolO+Vu8afL6JIidofR8BHLHC/ZNEdtdEUjywD/gTRCtLAcifaPmGD4qEj+UTuK1LSE
-	 ozXopCBBJg6rfZONnd1sbHxQmWRl3LR6ezx62wabHKTB4/Srdry7dzd6io4TiYp1R0fsW
-	 8I6kwyyNaxDQGLTvQJuKBxmXE+nAu4IlO4OhKPoEmJrbKdT5Koo2SneiTRoam/q019A==
+	t=1796677828;
+	b=h4h19qaJ83MQTddotTYcUMXn3gaG98WqRavys+jbGa0TlFM6ol/lnbCZNBN+cFr4uVsR
+	 KjuUUXVA47Abu0L9tX+5h8eslxkLgUXQ+UXIY0DKKhB6ValICggHYRJg18VnW/H14B+++
+	 yufRysMaA/HE5Jf5Ka43NZJnQnfcJ5aB5UaXTIDRKXgg4rfUqCEOXves5QjXVDbTkrcVB
+	 oFFIp0JHHia3H2UZdb7bPUcg8tjOsFyFl+crjhYpy4Ji8rJgokUM2bboGljXrn8YLl+XE
+	 QVb5RMFfhu3/zxcu7wMlT1nLkSYKuHYPirmCXhTsdBnKUK2gkQtm5owlCc2Yay8C4Bg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796677791;
+	c=relaxed/relaxed; t=1796677828;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/NzH1rhZXryKqAIW3xYaYmK2h9uNsZm4h5YpkrUrUOI=;
-	b=o0mY6PgYeyxcbmoH7XcimHXdMX5JsubKA/Ro3LmVI1VmjGUyUB6Ugen1BLBcFOyyx1wQ
-	 UWNEWsW5/E5TYZDswxGEEbKHx4uir3kPy+IbLDQK6cWe9QuFKvU8JbzZrLOy8qytHBgzB
-	 STFf4yTB0zyGLRYLm8tB4NGnq+f+M/xbEVKXh5NHpFguZhht8dLIUlpvpl/kE5VpLQ1ci
-	 rBcEgz90Mzc2LG0EXJ03LvIgfteagr2lxIrgcgaYdQA0W8mp3kvxg/MVGYQZJ4u0kwzlE
-	 555Mhf5UTjOOiQNjye+3o6hxCnWBra0gcuRN1Uim2fsfdpCYLpxmAszMCsQqrso8bAQ==
+	bh=nzvcVEAqpu4qX+8zXlPprQUAAgnahrM4fFSq+YJgs9Y=;
+	b=IK/T1tfUrIblz+1X0kXhWhkbPmzaYDqDfkKEb4WLEX3bHPGGJ6wAAXSeCvtGYcNHG6Q3
+	 A+rEGYYNvO08dAxSt0iUtoZGExrRSD2hFuGVOZ2ZAokvxDMnK9OR7y4N93n7wHSrtDVuu
+	 MKr/QSRqz/iEiUEnaTb7vJ2nzgivdiyY8NzeQYkT7848/Kc225iIz1bH7SNmSX2tq+j4K
+	 KU0Cprgvos0yznRgJIUMPV5lvvjeEu3bkMA+7oo4dq/Eyqj0Wp4gvYOUQP18yEdxbOC7v
+	 vS4SrBioGb3r3C7JSmOSJnAQq3/4TAOf4XWX10yUs56QYpO3V0iGSkqOL2CvCp8jXZQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A1A161F00A06;
-	Mon,  7 Dec 2026 21:09:50 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A82351F00936;
+	Mon,  7 Dec 2026 21:10:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677791;
-	bh=/NzH1rhZXryKqAIW3xYaYmK2h9uNsZm4h5YpkrUrUOI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YCbPheOiOsBWb5LQ/8vKg+N+IrDGMim6NbsfTLZv4fxmpCf9oeVUdNi/YOVOBv8ZO
-	 W8ucsbmsgP6BiDru1qMP1zk1Eh4s6n2RGz2XBcqhofeeS6EwCOR2pB5FiDxvnWQcir
-	 Lf4A0fFer4/v4Rrsk7YxjQqVZJtCNCjDsAOUMuuCVcOCrWuYOxvn2DRL4TdeUHo6Zi
-	 25SQGuDCS9kMKGwNG3nLb6vvAOtHFj22nHG3kRDD8ECUMkviHFN6+zgINRWtmQrTE+
-	 HiJLKvYyXsq1S/+MJff0KquV0eZIEjNA2qH1+fkkrpEI7B5uHboGOPVr83rxeZ3Hmm
-	 3t5W9uKByPIfQ==
+	s=k20260515; t=1796677828;
+	bh=nzvcVEAqpu4qX+8zXlPprQUAAgnahrM4fFSq+YJgs9Y=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Q5Ts7U0ctjszaktZGGLCC48j1eqos0d/C5OaU0kEa4jEVo3Z9aZUftkX7zJ4FCAQ2
+	 jSBN0pjql4nnJiI73SAA3ZyNL77C3x94BhkCGiI13bSl8varuDDLwgtBpKi9JL5Aoc
+	 az8y3iv2pLDRhCTpNlNcuJPeYKqTkLDhZxtc5faCOF6qK2No7sLzBXuAHfo/37tD4x
+	 XS0yZyDolGXFPEu7oirO3MMn1hykrUKGG62V6kq146zYZY+XFpiXOVFtMHwtv7VcFK
+	 rdL/YhKXdsnB7DjaGy+i61frwiYqJbYOYmO/6nUnVBtV/NYFjWtbNFx3mp5obLqd6K
+	 z1dEHo8gDoJlg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 32C5A50F0B;
-	Mon,  7 Dec 2026 21:09:50 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3DC4350EF6;
+	Mon,  7 Dec 2026 21:10:27 +0000 (UTC)
 From: Malcolm Macdonald via B4 Relay <devnull+malcmacd.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 08:09:46 +1100
-Subject: [PATCH 2/2] usb: dwc2: gadget: return to L0 on resume when no
- low-power state was entered
+Date: Tue, 08 Dec 2026 08:10:24 +1100
+Subject: [PATCH] usb: gadget: u_ether: Clear stale is_suspend flag on
+ connect
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,19 +84,21 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-dwc2-gadget-fixes-v1-2-1568b806b095@gmail.com>
-References: <20261208-dwc2-gadget-fixes-v1-0-1568b806b095@gmail.com>
-In-Reply-To: <20261208-dwc2-gadget-fixes-v1-0-1568b806b095@gmail.com>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, Marek Szyprowski <m.szyprowski@samsung.com>, 
+Message-Id: <20261208-u_ether-stale-suspend-v1-1-b761db6bfda5@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTsJtIDGqxhjCvzAGFNJpzUmh
+ LtbYfkt3ltJEQRK12KlgI+ovH1GdSqon52fwDJkkylNW5nywumBOCOwRvcCa9IFfmAL1M62jcV
+ 4ptwuAaN89+/tflhT90Qf/zPath8Szvm+eQAAAA==
+X-Change-ID: 20261208-u_ether-stale-suspend-3ee4a3653ef7
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Neill Kapron <nkapron@google.com>
+Cc: linux-usb@vger.kernel.org, Elson Roy Serrao <quic_eserrao@quicinc.com>, 
  stable@vger.kernel.org, Malcolm Macdonald <malcmacd@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796677788; l=3012;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796677826; l=3675;
  i=malcmacd@gmail.com; s=b4-relay; h=from:subject:message-id;
- bh=3MWdi8EP8qJAuhUv7aPoVdKPkvykgVkiGRcg+g2Hj+8=;
- b=TUvTdbBtPEmMHt+k6Yjci8mCQMvEWEIswAfAlE5syg0pPhy7BWUiAdjLIcH8pEyyzeZXP1u3y
- rr0glSm+uBWAsmpltD87JdX6IvnXXeGjvKJjsILCOsTSJdH6eAJ+O/X
+ bh=2Scqv89xOLVbxaTNEUgtVFAdl4/iVEeYTMNsK3LZLDA=;
+ b=Oi8TK9MNzA4/AYOPmLK1KdPbkB9WiMtHQ29qK5L73Mlz2EDqMXCtgRpluK+5V3qJgYlNPdKJm
+ 88sMoXuowmeA7RyOO3zN/qVJgIQj1Lr7mOyNkeiqNTGcxeWDCpBnJ+H
 X-Developer-Key: i=malcmacd@gmail.com; a=ed25519;
  pk=lNfzs8hyfkJEtisQEVZrLloLvayK2UW73syodewlHPE=
 X-Endpoint-Received: by B4 Relay for malcmacd@gmail.com/b4-relay with
@@ -107,73 +109,84 @@ Content-Transfer-Encoding: 7bit
 
 From: Malcolm Macdonald <malcmacd@gmail.com>
 
-Since commit c4a0f7a6ab54 ("usb: dwc2: Skip clock gating on Samsung
-SoCs"), a core with power_down = DWC2_POWER_DOWN_PARAM_NONE and
-no_clock_gating set (the s3c6400, rk and socfpga-agilex params) enters
-no low-power state on USB suspend: dwc2_handle_usb_suspend_intr() sets
-lx_state to DWC2_L2 and calls the gadget's suspend, nothing more. But
-the wakeup handler leaves L2 only by exiting partial power down or clock
-gating, so on these cores lx_state stays DWC2_L2 after the host resumes
-the bus, and the gadget's resume is never called.
+gether_suspend() sets link->is_suspend on every bus suspend, also while
+the link is down, and only gether_resume() and gether_disconnect() clear
+it. f_ecm calls gether_disconnect() from ecm_disable() only when the
+data endpoints are enabled, that is, only when the host had selected
+alternate setting 1 of the data interface.
 
-In L2, dwc2_hsotg_ep_queue() refuses every request with -EAGAIN. The
-reply to the GET_STATUS the host sends after the resume fails:
+So if the bus suspends while the data interface is at alt 0, and the
+host then resets the device instead of resuming it, the flag survives
+the reset. When the host enumerates the device again and selects alt 1,
+gether_connect() starts the link with is_suspend still set.
+eth_start_xmit() then stops the queue and returns NETDEV_TX_BUSY for
+the first packet, and the wakeup it requests cannot help because the
+bus is not suspended: the gadget sends no network traffic until the
+host happens to suspend and resume the bus.
 
-  dwc2_hsotg_send_reply: cannot queue req
-  dwc2_hsotg_process_req_status: failed to send reply
-  dwc2_hsotg_enqueue_setup: failed queue (-11)
+This is the normal sequence when the host computer boots with the
+gadget attached: the firmware enumerates the device without using the
+network, the bus goes idle during the hand-over, and the OS resets the
+device. It can also be reproduced on a running Linux host by unbinding
+cdc_ether (which selects alt 0), letting the device runtime-suspend and
+toggling the port's "disable" attribute.
 
-and u_ether keeps its tx queue stopped: gether_suspend() set
-is_suspend, which only gether_resume() clears. A Linux host recovers by
-resetting the device after the failed GET_STATUS; a host that does not
-reset is left with a gadget that does not work until it is reconnected.
+The host selects the alternate setting with a control request, so the
+bus is active whenever gether_connect() runs. Clear the flag there.
 
-When neither exit path ran, set lx_state to DWC2_L0 and call the
-gadget's resume, in that order, so that the resume callback can queue
-requests.
+Tested on an out-of-tree board (Apple A5, dwc2 at high speed, ECM + ACM
+composite gadget) running 6.12, whose u_ether code is the same in this
+area: with the reproduction above, the network stayed dead (0 of 10
+pings answered) until a bus suspend and resume; with this patch it
+answered at once (10 of 10).
 
-Reproduced on an Apple A5 (iPad mini, DWC2 2.72a, out of tree, with the
-same params) by runtime-suspending its USB device from a Linux host.
-Also reproduced on a Raspberry Pi Zero 2 W (bcm2835 params,
-power_down NONE) with no_clock_gating forced on, Raspberry Pi OS 6.18.60
-kernel: the errors above and a host reset after 3 out of 3 resumes
-without this patch, none in 3 with it. With the board's own params,
-which use clock gating, both pass.
+Also tested on a Raspberry Pi Zero 2 W (dwc2, ECM + ACM configfs gadget)
+with the Raspberry Pi OS 6.18.60 kernel and the same reproduction: the
+network stayed dead 4 out of 4 times without this patch (the kernel's own
+module and a rebuild of the same source), and answered 3 out of 3 times
+with it.
 
 This change was developed with an AI coding assistant (Anthropic's
 Claude, run through Hermes Agent): it traced the bug, wrote the fix and
 this changelog, and ran the tests described above on the hardware.
 
-Fixes: c4a0f7a6ab54 ("usb: dwc2: Skip clock gating on Samsung SoCs")
+Fixes: 0a1af6dfa077 ("usb: gadget: f_ecm: Add suspend/resume and remote wakeup support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Malcolm Macdonald <malcmacd@gmail.com>
 ---
- drivers/usb/dwc2/core_intr.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Not done: runtime tests were on 6.12 (Apple A5, out of tree) and
+6.18.60 (Raspberry Pi OS on a Pi Zero 2 W), not on usb-next. On usb-next
+(d6ed2c3c5bb6) the change was only compile-tested: x86_64, W=1, no new
+warnings. USB 3 function suspend (func_suspended) is not tested: both
+boards are high speed only.
+---
+ drivers/usb/gadget/function/u_ether.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/usb/dwc2/core_intr.c b/drivers/usb/dwc2/core_intr.c
-index e7bb9709c..6af790acc 100644
---- a/drivers/usb/dwc2/core_intr.c
-+++ b/drivers/usb/dwc2/core_intr.c
-@@ -447,6 +447,16 @@ static void dwc2_handle_wakeup_detected_intr(struct dwc2_hsotg *hsotg)
- 			    DWC2_POWER_DOWN_PARAM_NONE && hsotg->bus_suspended &&
- 			    !hsotg->params.no_clock_gating)
- 				dwc2_gadget_exit_clock_gating(hsotg, 0);
-+
-+			/*
-+			 * No low-power state was entered on suspend (power_down
-+			 * NONE with no_clock_gating): leave L2 here, before the
-+			 * gadget's resume, which may queue requests.
-+			 */
-+			if (hsotg->lx_state == DWC2_L2 && !hsotg->in_ppd) {
-+				hsotg->lx_state = DWC2_L0;
-+				call_gadget(hsotg, resume);
-+			}
- 		} else {
- 			/* Change to L0 state */
- 			hsotg->lx_state = DWC2_L0;
+diff --git a/drivers/usb/gadget/function/u_ether.c b/drivers/usb/gadget/function/u_ether.c
+index 1e93cbdfa..648a202ab 100644
+--- a/drivers/usb/gadget/function/u_ether.c
++++ b/drivers/usb/gadget/function/u_ether.c
+@@ -1179,6 +1179,12 @@ struct net_device *gether_connect(struct gether *link)
+ 
+ 		spin_lock(&dev->lock);
+ 		dev->port_usb = link;
++		/*
++		 * The host has just selected this link, so the bus is active:
++		 * drop an is_suspend left by a bus suspend that came while the
++		 * link was down and was followed by a reset, not a resume.
++		 */
++		link->is_suspend = false;
+ 		if (netif_running(dev->net)) {
+ 			if (link->open)
+ 				link->open(link);
 
--- 
-2.56.1
+---
+base-commit: d6ed2c3c5bb60dc173b2edf38044695b6aefedd2
+change-id: 20261208-u_ether-stale-suspend-3ee4a3653ef7
+
+Best regards,
+--  
+Malcolm Macdonald <malcmacd@gmail.com>
 
 
