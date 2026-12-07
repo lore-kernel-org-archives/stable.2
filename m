@@ -1,49 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677150;
-	b=AbNrwV4aMeJQSCwHF5iLxD2/3w5dwPKxoVrgXk2gIXNKUqCVAqFHAN+5chFixrDbsd6V
-	 ROzJ1UUFlN87BDsRe87CX+sS3hBiZHM5B4BVzc3HKcbbTxi4+0iw932x8es9S6i7GSncc
-	 KfUv9MhPKHLcVh7l64r09LdGUab74Y5q14Vno3OwZidYFabueiy5rvQrvUjz4jx+cDRGg
-	 yOTscUCQd/4vihPMnogTG4sUsif4UtFjTFdIpoS/8Ur7990WXH1/CPkMG3pJxxjoURLnW
-	 ZtpoE9iL7xOrsdg4djdOQXDWG0xktycTdUwM6MAZYVTlU7RvBWcX2lAeAkzBcIC0ldw==
+	t=1796677185;
+	b=Hh24Enul2Gewl9KgWxssDse4tRvV75+A2La6c6QKB5No0GQ4DsUUgq/fUlvpacMTCkRg
+	 P4rZn4wPmO2xI/s4q1K6qh+VSpmdFBA10FL3pEBiXsrkB34aynPLUp7jhqcR4OwZXf+hN
+	 Cdkhy9TPiavkyejLhaGOUFjx7KsO+QBxffF0o4Z/5XmLQNVzREHgOqgfJUU6GBlJYI7sq
+	 bZfWoilMexC8iWqmwR6cmzKFLlfUtSdSKs21lcsjDi6ztVA6ghpVK3OTJ5i11lCxKyh2J
+	 eejd1TjVnq1osSW2f8ItM2RvTF4+BrWgzS/4gyZ1c5R3c34OsvZpWwIiRH+gzSymMVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677150;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=u7jfm+AOK05lgyKDjZVcNePMiNXtb8z3FPiXFJdGVvo=;
-	b=OozGzKlmMCteJyqYKyzIYmDHnc3JEo8FCJihALOPOE5KzlEXMJ8YGgfoInYgymrGU04C
-	 haM1+zuzNpoNzSl+y9MzEx8znkx3lTjlIGUTxK/A1j4AJ8tZ4t7RzcfueQUvfMrRQ29MM
-	 /p6NiUGiY67wb13TosZ0kPJm7NW9PV+qX5b8SZIkPKI0AtrZOUhbvSQSqsQA29JIu9pk2
-	 jnp4OT+LETQkfs3hDZNr/kH4aQOFQrfniuOWNpqXuTdzVlwKPLtLcO5nY9E0ayuCfhLCU
-	 pivQ7cX/nMf6V5WYkvpKMBQHhMUlGI20U6Hynixu3Hj+QuRB60LhnNh+4ZLZetKrILg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677185;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=YwzRFw01aUUKzDKph2DJnp8F+ELxOxhnzaYMt/TJTJM=;
+	b=MEmRyd+siW1jxxah3LizTw0WcKIAiphDD0c7WN3cm0AEGqK4fDwtFgPSaKKF9kQBjmGo
+	 Vrm2X0JFgL3THPPPeOzOQOUvSX2Dbgkt9roF9WDE64Q7a0fq9ZGPIZFVFSYj8ma68Sx+g
+	 DS93x3hc/VTsOPjIRc5kYSuInqqBWMY5pf7Vle6yH7Zn1oyVrjxqjjcFfR4vS5W918Nua
+	 KJRwm8my6sgR+MRB1Om0Vpg77BwyjkqmIgsWo+6vhnRNOa/MBnOpOUF0B/4vdY8xEIT3J
+	 C4m0AO4DuCYRRbN3HVe3NqeilU0O6bwmihL7egTlH3QQojHN5GsniFFKSXSEbjEtzuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNIzakho;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ENG2x41I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42009606A32D;
-	Mon,  7 Dec 2026 20:59:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAE5606A32D;
+	Mon,  7 Dec 2026 20:59:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNIzakho
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14F4E1F00A04;
-	Mon,  7 Dec 2026 20:59:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ENG2x41I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED27A1F00936;
+	Mon,  7 Dec 2026 20:59:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677150;
-	bh=u7jfm+AOK05lgyKDjZVcNePMiNXtb8z3FPiXFJdGVvo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=mNIzakhowrluTuS1oO7QfvsydbBpUGtjqjtRJzGUuyyKU4SeBbTUJf+gm+ZfvBhJB
-	 SclWqIDA5nSFCPqxULohT5ep+qb2DV1XR7KNcklZlAAT6Q2Z+GG/AuOSNzUMZ9uXRi
-	 9dN7L36j8krkYIcHxIkYkqt/9BlY006CNgAcQzaGzHdBTWlSTOE28K02qn9tlE9oLP
-	 NUUl92Ku2Iv4L1GE8PjHRQysIt0sfR5PnliAnTRyY8O2Bk7zST+CLDST/BhoS9Q7MY
-	 /ROXGb0zim89cc7KoUlhD+Jrch98iZY9LGpb+YBhuVjLkXkOMijn5zrgExFiTx0nNg
-	 ooVBYfwsfiJCA==
-From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 07 Dec 2026 21:57:18 +0100
-Subject: [PATCH RFC v2 13/21] apparmor: revalidate inherited files before
- taking exec_update_lock
+	s=k20260515; t=1796677185;
+	bh=YwzRFw01aUUKzDKph2DJnp8F+ELxOxhnzaYMt/TJTJM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ENG2x41IAVMWKMljOmmUq5by/dWiTOcd7ymZJb4il7cENC3p3K2wpfOSntWLmCoEx
+	 HbTPUc9FOf8n5XpuxuVgRJ5Sc9jahDmRUEBoOMT4bJTcOPZ2uq10BKTpBjAJb0ZerB
+	 XlTOFpKjXUmudeAKFLcstQ4iyxL9Y4GWuMbfeUL0MS5QK436qbuWA7gRsJy8jgHuf3
+	 Y3KBfDgUco8V6H+an4udZWNa7aT2J543LneGq+wRD+fkodXscVrzVoid8OdKSxZtQ5
+	 F+GsyP/jh7Kv/3GiETL15DcfCr0bix021tgLCT0yZbaIE94SL9BEUldRv2GAd/XBVP
+	 n6H4FhAOlponA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xafoE-00000008MlT-2FYh;
+	Mon, 07 Dec 2026 20:59:42 +0000
+Date: Mon, 07 Dec 2026 21:03:36 +0000
+Message-ID: <87bj6wolav.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Dan Carpenter <dan@pereq.eu>
+Cc: Oliver Upton <oupton@kernel.org>,	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,	Zenghui Yu
+ <yuzenghui@huawei.com>,	Catalin Marinas <catalin.marinas@arm.com>,	Will
+ Deacon <will@kernel.org>,	Mark Rutland <mark.rutland@arm.com>,	Karthik
+ Bhargavan <karthik@pereq.eu>,	=?UTF-8?B?Q2zDqW1lbnQ=?= Blaudeau
+ <clement@cryspen.com>,	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,	stable@vger.kernel.org
+Subject: Re: [PATCH v4 1/5] KVM: arm64: nv: Fix AT emulation for TCR2_EL1
+In-Reply-To: <20261202-nv-tcr2-v4_send-v4-1-6baf9cfdae8e@pereq.eu>
+References: <20261202-nv-tcr2-v4_send-v4-0-6baf9cfdae8e@pereq.eu>
+	<20261202-nv-tcr2-v4_send-v4-1-6baf9cfdae8e@pereq.eu>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,169 +74,252 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-work-exec-update_lock-v2-13-74de97910ece@kernel.org>
-References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
-In-Reply-To: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: Jann Horn <jannh@google.com>, 
- Linus Torvalds <torvalds@linux-foundation.org>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
- selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
- linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
- David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4838; i=brauner@kernel.org;
- h=from:subject:message-id; bh=wzjR94Hub3Ga49h4K7kNMGoLn6JtRoSnUegf9Fujy2o=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFx3QIuiuWwfgjI3nyLLB8JlP3cZjX27wyWGYY
- Yx7XqFPImiJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxcd0AAKCRCOsFbVPuyx
- LRnSD/0e1NCq2Ew1GotF4GFTqM9Xe9N3D2OZT5CWEK0CBwzqNZStMuHtCb8QVPL44RlmPbKwT8E
- Re1e4oBEy4awr1GU58mMKFmIk7lKOjeacPjQ0nGdCPLW8HEPgK4n5KCKWRBHKfhXWj0iG94wph2
- fuACgAzz8BaUi57onZkbZpzNICA/QtU0QWYTZbRUjlsds7Vb028AUbQMepuDkDqGsQER0QTaaU3
- iz7N9LCKutm4amFNqEx8qBBt0cFIpe+XwvF4fcYBgyA5k3727e9E1kefLMjAr0nhfs6Nq95Do2C
- Js22uUADz0PVUKIeh2J/tXwmaKKGNT+JCDmaGxx0tzhBhs5rXom0O0EBKrv9wfV5wwsvvb8uW4R
- uzOdrirDb/BtebVDdNHNaRof9DTlyeMt/eyB65Le7IO3d/+60G7fzSI1UVOq6WTUSKC10GAzFzU
- OxgCR8avU7qnWjUb2zkacwgD/aqlWvt8svltY8Mi8rR7J3b1VIDSZQTsWibz5Y9JYbggHHQlcEV
- o+fpICdItT7w2pXkcekNicEXFJSTseNeJ0zqOoNNgKbJlK4uOntYvyS5Sp0LafkivYhZXFvAtPR
- dX/Yqpf07bllvshXSfv9byrS0zXu+fP/tQFZ+m3BKYWZCi+BPpsOz6Dt4jTNvpGiKju0oxopR0V
- feOIY33fLAdrmWw==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: dan@pereq.eu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, karthik@pereq.eu, clement@cryspen.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-When an exec changes the profile aa_inherit_files() revalidates the
-controlling terminal and the inherited files against the new label.
-Everything the new label isn't allowed to use is taken away from the
-task. This is done from apparmor_bprm_committing_creds() which runs with
-exec_update_lock held for writing.
+On Wed, 02 Dec 2026 10:08:56 +0000,
+Dan Carpenter <dan@pereq.eu> wrote:
+> 
+> Arm provides an AT instruction that translates a virtual address the way
+> the MMU would and returns the result.  We emulate this instruction by
+> setting up the state and calling the actual AT instruction.  There is a
+> bug in how the TCR2_EL1 permission bits are handled.
+> 
+> The TCR2_EL1 register has bits which turn on permission indirection (PIE)
+> and permission overlays (POE).  When these bits are set, the AT
+> instruction reads the permissions stored in permission registers PIR_EL1,
+> PIRE0_EL1, POR_EL1 and POR_EL0.  If you have the right features and
+> permissions then the return value from the AT instruction has bit that is
+> 0 if the access is allowed or 1 if it would fault.
+> 
+> The bug is that the current code assumes that if the VM doesn't have
+> the feature then the host doesn't have it either, and isn't necessarily
+> true.  The host can have the features but disable them for a guest.  The
+> way the current code is written, if the VM doesn't have the features then
+> KVM doesn't bother to load the TCR2_EL1 or the permission registers, but
+> uses whatever was left there previously.
+> 
+> The impact of this information leak is very small.  It's hard to imagine
+> how knowing someone else's permission bits is useful to an attacker.
+> Claude suggests that potentially two guests could set up a secret
+> back channel where they communicate by flipping their permissions on and
+> off.  :)
+> 
+> Fix this by clearing the PIE and POE bits in effective_tcr2() when the
+> VM doesn't have those features, and load the result into TCR2_EL1
+> whenever the CPU has TCR2, not only when the VM has it.
+> 
+> When the AT runs on the guest hypervisor's own registers, in
+> __kvm_at_s1e2() and __kvm_at_s1e01_fast(), use the new load_guest_tcr2()
+> function to load the guest's TCR2_EL2 for the AT and restore the
+> original value afterwards.  If the VM doesn't have the PIE and POE
+> features, those bits of TCR2_EL2 are RES0 because
+> kvm_vcpu_apply_reg_masks() clears them.
+> 
+> There is a closely related bug in __kvm_at_s1e01_fast().  Here the issue
+> is that KVM is performing an AT command for a guest hypervisor but the
+> POR_EL0 isn't loaded, so we use the VMM's.  This bug is triggered when
+> the guest hypervisor runs with HCR_EL2.{E2H,TGE} = {1,1}.  Fix this by
+> loading the guest's POR_EL0 before the AT and restoring the VMM's value
+> afterwards.
+> 
+> Fixes: 477e89cabb14 ("KVM: arm64: nv: Add basic emulation of AT S1E{0,1}{R,W}")
+> Fixes: 23e7a34c8397 ("KVM: arm64: Add AT fast-path support for S1PIE")
+> Fixes: 846c993df982 ("KVM: arm64: Add POE save/restore for AT emulation fast-path")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Dan Carpenter <dan@pereq.eu>
+> ---
+> v3: Re-write commit message
+>     Add a new fix for the guest's POR_EL0 when HCR_EL2.{E2H,TGE} = {1,1}
+>     and add a new Fixes tag for that.
+> 
+>     Btw, Marc the zeros in the load_guest_tcr2() don't come from the
+>     reset value, they're actually set in tcr2_el2_feat_map[] so that
+>     should re-assure you.  :)  Update that comment.
+> 
+> v2: Restore the original TCR2 at the end as pointed out by Sashiko.
+>     Cleanup the code based on Marc's review.
+>     Clear the guest's TCR2 in effective_tcr2().
+> ---
+>  arch/arm64/kvm/at.c | 55 ++++++++++++++++++++++++++++++++++++++++++++++++++---
+>  1 file changed, 52 insertions(+), 3 deletions(-)
+> 
+> diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
+> index 30d8f062b2c2..893bf88f2f75 100644
+> --- a/arch/arm64/kvm/at.c
+> +++ b/arch/arm64/kvm/at.c
+> @@ -91,11 +91,18 @@ static enum trans_regime compute_translation_regime(struct kvm_vcpu *vcpu, u32 o
+>  static u64 effective_tcr2(struct kvm_vcpu *vcpu, enum trans_regime regime)
+>  {
+>  	if (regime == TR_EL10) {
+> +		u64 val;
+> +
+>  		if (vcpu_has_nv(vcpu) &&
+>  		    !(__vcpu_sys_reg(vcpu, HCRX_EL2) & HCRX_EL2_TCR2En))
+>  			return 0;
+>  
+> -		return vcpu_read_sys_reg(vcpu, TCR2_EL1);
+> +		val = vcpu_read_sys_reg(vcpu, TCR2_EL1);
+> +		if (!kvm_has_s1pie(vcpu->kvm))
+> +			val &= ~TCR2_EL1_PIE;
+> +		if (!kvm_has_s1poe(vcpu->kvm))
+> +			val &= ~(TCR2_EL1_POE | TCR2_EL1_E0POE);
+> +		return val;
+>  	}
+>  
+>  	return vcpu_read_sys_reg(vcpu, TCR2_EL2);
+> @@ -1384,6 +1391,23 @@ static int handle_at_slow(struct kvm_vcpu *vcpu, u32 op, u64 vaddr, u64 *par)
+>  	return 0;
+>  }
+>  
+> +/*
+> + * Load the guest's TCR2_EL2 and return the original TCR2 so we can restore
+> + * it after running the AT command.
+> + */
+> +static u64 load_guest_tcr2(struct kvm_vcpu *vcpu)
+> +{
+> +	u64 orig = read_sysreg_el1(SYS_TCR2);
+> +
+> +	/*
+> +	 * TCR2 features are not always exposed to the guests.  If they
+> +	 * aren't exposed then the bits are RES0.
+> +	 */
+> +	write_sysreg_el1(vcpu_read_sys_reg(vcpu, TCR2_EL2), SYS_TCR2);
+> +
+> +	return orig;
+> +}
+> +
+>  /*
+>   * Return the PAR_EL1 value as the result of a valid translation.
+>   *
+> @@ -1397,7 +1421,9 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
+>  {
+>  	struct mmu_config config;
+>  	struct kvm_s2_mmu *mmu;
+> +	bool swap_tcr2 = false, swap_por_el0 = false;
+>  	bool fail, mmu_cs;
+> +	u64 orig_tcr2, orig_por_el0;
+>  	u64 par;
+>  
+>  	par = SYS_PAR_EL1_F;
+> @@ -1437,8 +1463,9 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
+>  	write_sysreg_el1(vcpu_read_sys_reg(vcpu, TTBR1_EL1),	SYS_TTBR1);
+>  	write_sysreg_el1(vcpu_read_sys_reg(vcpu, TCR_EL1),	SYS_TCR);
+>  	write_sysreg_el1(vcpu_read_sys_reg(vcpu, MAIR_EL1),	SYS_MAIR);
+> +	if (cpus_have_final_cap(ARM64_HAS_TCR2))
+> +		write_sysreg_el1(effective_tcr2(vcpu, TR_EL10), SYS_TCR2);
+>  	if (kvm_has_tcr2(vcpu->kvm)) {
+> -		write_sysreg_el1(vcpu_read_sys_reg(vcpu, TCR2_EL1), SYS_TCR2);
+>  		if (kvm_has_s1pie(vcpu->kvm)) {
+>  			write_sysreg_el1(vcpu_read_sys_reg(vcpu, PIR_EL1), SYS_PIR);
+>  			write_sysreg_el1(vcpu_read_sys_reg(vcpu, PIRE0_EL1), SYS_PIRE0);
+> @@ -1452,6 +1479,17 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
+>  	__load_stage2(mmu);
+>  
+>  skip_mmu_switch:
+> +	if (!mmu_cs && vcpu_has_nv(vcpu) &&
+> +	    cpus_have_final_cap(ARM64_HAS_TCR2)) {
+> +		swap_tcr2 = true;
+> +		orig_tcr2 = load_guest_tcr2(vcpu);
+> +	}
+> +	if (!mmu_cs && vcpu_has_nv(vcpu) && kvm_has_s1poe(vcpu->kvm)) {
+> +		swap_por_el0 = true;
+> +		orig_por_el0 = read_sysreg_s(SYS_POR_EL0);
+> +		write_sysreg_s(vcpu_read_sys_reg(vcpu, POR_EL0), SYS_POR_EL0);
+> +	}
+> +
 
-Taking a file away closes it and so calls its ->flush() method which can
-block waiting on the filesystem. So a hung filesystem blocks everyone
-who needs the exec_update_lock of that task. And a FUSE server that
-looks at the task it serves the flush request for deadlocks:
+I think it'd make more sense if this was moved up on the !mmu_cs path
+that leads here, so that any MMU context switch is done upfront.
+Toying with this patch, I ended up with the following diff on top of
+your patch. If that works for you, I can squash it in.
 
-  exec                                 FUSE server
-  begin_new_exec()
-    exec_mmap()
-      down_write(exec_update_lock)
-    security_bprm_committing_creds()
-      aa_inherit_files()
-        replace_fd()
-          filp_close()
-            fuse_flush()
-                                       do_task_stat()
-                                         down_read(exec_update_lock)
+Thanks,
 
-With a FUSE server that reads /proc/<pid>/stat of the task that sent the
-flush request the exec hangs until the server is killed:
+	M.
 
-  task:aa-target       state:S pid:98
-  Call Trace:
-   __schedule+0x53e/0x13f0
-   schedule+0x36/0x100
-   request_wait_answer+0x1a9/0x320
-   fuse_chan_send+0x110/0x250
-   fuse_flush+0x1af/0x1f0
-   filp_flush+0x33/0x90
-   filp_close+0x12/0x30
-   aa_inherit_files+0x191/0x2a0
-   apparmor_bprm_committing_creds+0x61/0x90
-   security_bprm_committing_creds+0x19/0x30
-   begin_new_exec+0x6dc/0xf90
-   load_elf_binary+0x12a/0x1990
-   bprm_execve+0x39d/0x870
-   do_execveat_common.isra.0+0x165/0x180
-   __x64_sys_execve+0x38/0x50
-   do_syscall_64+0x110/0x600
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-  task:aa-fuse         state:D pid:97
-  Call Trace:
-   __schedule+0x53e/0x13f0
-   schedule+0x36/0x100
-   schedule_preempt_disabled+0x11/0x20
-   rwsem_down_read_slowpath+0x186/0x5f0
-   down_read_killable+0x78/0x1b0
-   do_task_stat+0x87/0x10c0
-   proc_single_show+0x67/0xe0
-   seq_read_iter+0x11c/0x480
-   seq_read+0x127/0x1c0
-   vfs_read+0xd8/0x4a0
-   ksys_read+0x7c/0x110
-   do_syscall_64+0x110/0x600
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-The flush is a forced request so the exec can't even be killed while it
-waits for the reply.
-
-This is the same problem that commit e780259b54e6 ("exec:
-do_close_on_exec() before taking exec_update_lock") fixed for
-close-on-exec files.
-
-Fix this by moving the revalidation into the new bprm_revalidate_files
-hook which is called before exec_update_lock is taken.
-
-Fixes: 6650527444da ("proc: protect ptrace_may_access() with exec_update_lock (part 1)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- security/apparmor/lsm.c | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
-
-diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
-index eaebc3c60c5a..e40619b0f4ba 100644
---- a/security/apparmor/lsm.c
-+++ b/security/apparmor/lsm.c
-@@ -951,10 +951,13 @@ static int apparmor_setprocattr(const char *name, void *value,
- }
- 
- /**
-- * apparmor_bprm_committing_creds - do task cleanup on committing new creds
-+ * apparmor_bprm_revalidate_files - revalidate inherited files on exec
-  * @bprm: binprm for the exec  (NOT NULL)
-+ *
-+ * Called before exec_update_lock is taken as closing files may block in
-+ * the filesystem.
+diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
+index 8fe5e912c63dd..10b7330e4c6ed 100644
+--- a/arch/arm64/kvm/at.c
++++ b/arch/arm64/kvm/at.c
+@@ -1419,11 +1419,9 @@ static u64 load_guest_tcr2(struct kvm_vcpu *vcpu)
   */
--static void apparmor_bprm_committing_creds(const struct linux_binprm *bprm)
-+static void apparmor_bprm_revalidate_files(const struct linux_binprm *bprm)
+ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
  {
- 	struct aa_label *label = aa_current_raw_label();
- 	struct aa_label *new_label = cred_label(bprm->cred);
-@@ -965,6 +968,21 @@ static void apparmor_bprm_committing_creds(const struct linux_binprm *bprm)
- 		return;
++	bool fail, mmu_cs, tcr2_cs, por_el0_cs;
+ 	struct mmu_config config;
+ 	struct kvm_s2_mmu *mmu;
+-	bool swap_tcr2 = false, swap_por_el0 = false;
+-	bool fail, mmu_cs;
+-	u64 orig_tcr2, orig_por_el0;
+ 	u64 par;
  
- 	aa_inherit_files(bprm->cred, current->files);
-+}
+ 	par = SYS_PAR_EL1_F;
+@@ -1445,8 +1443,18 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
+ 	 */
+ 	mmu_cs = (vcpu_has_nv(vcpu) &&
+ 		  !(vcpu_el2_e2h_is_set(vcpu) && vcpu_el2_tge_is_set(vcpu)));
+-	if (!mmu_cs)
++	if (!mmu_cs) {
++		tcr2_cs = vcpu_has_nv(vcpu) && cpus_have_final_cap(ARM64_HAS_TCR2);
++		if (tcr2_cs)
++			config.tcr2 = load_guest_tcr2(vcpu);
++		por_el0_cs = vcpu_has_nv(vcpu) && kvm_has_s1poe(vcpu->kvm);
++		if (por_el0_cs) {
++			config.por_el0 = read_sysreg_s(SYS_POR_EL0);
++			write_sysreg_s(vcpu_read_sys_reg(vcpu, POR_EL0), SYS_POR_EL0);
++		}
 +
-+/**
-+ * apparmor_bprm_committing_creds - do task cleanup on committing new creds
-+ * @bprm: binprm for the exec  (NOT NULL)
-+ */
-+static void apparmor_bprm_committing_creds(const struct linux_binprm *bprm)
-+{
-+	struct aa_label *label = aa_current_raw_label();
-+	struct aa_label *new_label = cred_label(bprm->cred);
-+
-+	/* bail out if unconfined or not changing profile */
-+	if ((new_label->proxy == label->proxy) ||
-+	    (unconfined(new_label)))
-+		return;
+ 		goto skip_mmu_switch;
++	}
  
- 	current->pdeath_signal = 0;
+ 	/*
+ 	 * Obtaining the S2 MMU for a L2 is horribly racy, and we may not
+@@ -1483,17 +1491,6 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
+ 	__load_stage2(mmu);
  
-@@ -1860,6 +1878,7 @@ static struct security_hook_list apparmor_hooks[] __ro_after_init = {
- 	LSM_HOOK_INIT(cred_transfer, apparmor_cred_transfer),
+ skip_mmu_switch:
+-	if (!mmu_cs && vcpu_has_nv(vcpu) &&
+-	    cpus_have_final_cap(ARM64_HAS_TCR2)) {
+-		swap_tcr2 = true;
+-		orig_tcr2 = load_guest_tcr2(vcpu);
+-	}
+-	if (!mmu_cs && vcpu_has_nv(vcpu) && kvm_has_s1poe(vcpu->kvm)) {
+-		swap_por_el0 = true;
+-		orig_por_el0 = read_sysreg_s(SYS_POR_EL0);
+-		write_sysreg_s(vcpu_read_sys_reg(vcpu, POR_EL0), SYS_POR_EL0);
+-	}
+-
+ 	/* Temporarily switch back to guest context */
+ 	write_sysreg_hcr(vcpu->arch.hcr_el2);
+ 	isb();
+@@ -1527,17 +1524,17 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
+ 	if (!fail)
+ 		par = read_sysreg_par();
  
- 	LSM_HOOK_INIT(bprm_creds_for_exec, apparmor_bprm_creds_for_exec),
-+	LSM_HOOK_INIT(bprm_revalidate_files, apparmor_bprm_revalidate_files),
- 	LSM_HOOK_INIT(bprm_committing_creds, apparmor_bprm_committing_creds),
- 	LSM_HOOK_INIT(bprm_committed_creds, apparmor_bprm_committed_creds),
+-	if (swap_tcr2)
+-		write_sysreg_el1(orig_tcr2, SYS_TCR2);
+-	if (swap_por_el0)
+-		write_sysreg_s(orig_por_el0, SYS_POR_EL0);
+-
+ 	write_sysreg_hcr(HCR_HOST_VHE_FLAGS);
  
+ 	if (mmu_cs) {
+ 		kvm_arm_vmid_update(&vcpu->arch.hw_mmu->vmid);
+ 		config.vttbr = kvm_get_vttbr(vcpu->arch.hw_mmu);
+ 		__mmu_config_restore(&config);
++	} else {
++		if (tcr2_cs)
++			write_sysreg_el1(config.tcr2, SYS_TCR2);
++		if (por_el0_cs)
++			write_sysreg_s(config.por_el0, SYS_POR_EL0);
+ 	}
+ 
+ 	return par;
 
 -- 
-2.53.0
-
+Jazz isn't dead. It just smells funny.
