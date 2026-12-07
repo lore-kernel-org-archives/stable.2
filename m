@@ -1,93 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609411;
-	b=2RoLE2CNdWZF1Wbq47Ld3VBOv15hlOkl/ksB4GaMPm0D8TbEWAXWlBHrrBtXJ0q9r7fu
-	 5g2St2YeI2dq3sZxWWuwsEMWazRiGcTm3/ZJHZYGJ6YKh8vhaU+etz3/CSIsGkxDkqKdX
-	 XPXBtmYEzjYCtH6+f8/v50h5RFMUwowRUOMK++3y7Smro+sihUk4Cek59wi0IWbZwi73x
-	 pCM0/XTv7nIFzROzYwaQwbkk/ctAxLNMiJfTUe5Pr2FAu16gCB3gYvY2evUjsVoEW01Wz
-	 WuDh8wPle2tyVtp4mfruIvMVr8b341rXeXOANflPuGCOml9nIUgKW1oKqRHS78Dhyrg==
+	t=1796609550;
+	b=coaL4t1r/3LATeNCk8gNw0KP9WsMFaA2KR86K+sUKC5mbTMP8s5HZXkiMgfHC6FE2Jjs
+	 iY9IvDYaw5e5VxXZ1+JasXLAc3gq++ITmZnh29KIzowndCbLBtDsKdboqOTi7wNDhDaA0
+	 3MEhpmfRlDLUX/YYgc9iHJfwLDMgHx/Q0IjITIoza3R5vjxwMcehEN93n5L88Vz2rxXVm
+	 4IpRJDHEzSoJz3qdycDs30yEPhrcIv98Ws5V5uRGtpGodTeILJfZFEe2+xUkZvoPobI2c
+	 8gNGsxz9IJj542eqr/M1ANV/NEfJ41ma6bC0CXfedGXIa/VPz/ApEYFZIN90OuoeLVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609411;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MQXwx+vrQOAwkKBusn6JzHY614XRW2x8/L1eQ2czkyA=;
-	b=N2oMa2wVcL2SruDWbdtTilLxOR2099fk1IA93XllBvOrJsYNZc7B9L5uzTyyppjn+ZwP
-	 i1l79zqsHkuOZQ1nEmU7IJsOWSFoJ/KQEAeHKQgVrN/xKO+3zYygSzoc1m1I+3QgyOkf8
-	 fWpHaG2feTxo9O0jSeNgXdMRmVg7FTMClXD4K/TQZpQkl9zNeQg6ly1BLx5K1DFSlRD/2
-	 uk39984b6tYHYZzJJFdkYgvFp5G/vyjHfqY+eNwRemXmEGuzUyM2lVzje0YUOqVIcCUvD
-	 f3iCGgaEau6aQG218RxV1P01chtkjLvsY1huATQJG9iTFtPdkAUgHHcoZYbtmhR3Xlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796609550;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=925EvjJ1Xin6SHZ0KfsviRDWtLVOeDAZDRVcCI1xrP0=;
+	b=SMyqxWoAmfyuacefA2IkT3LvEcp2YVF9vVnuVY+tDQbet10yJ1uCXCHvxQsUggDa+fPH
+	 3MDfAtGhRUY1ZWJHFE7hxjU/rJ++6Wl0ywPf+d3WLsX+fKYGFm8jxdzozBQLHppbioRsI
+	 y+rVNGFjhZH3/Yp5qJGMLbb8CDpTnITxD+98NV5Lxn/21Oy+r6ii6tR9oKFOl0kni+ha1
+	 y5MyTea1GNmtA2vQcNT6EnBitV9U0zLcOLysoBrzKupxeIolr3B4QHVsD3OqnJyXec/Hb
+	 GZgrOcN2kitQkWi27lH20ZdJZwbKK3bAW8ZIXiaazewAgxtuSIfpfQxfhPo9V/n9+6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZGbzkI4x;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=HnS6Rpkd;
+	arc=none smtp.remote-ip=54.92.39.34
+Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91739606A322
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 02:10:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91739606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5EBE606A326;
+	Mon,  7 Dec 2026 02:12:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5EBE606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZGbzkI4x
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b546061d58so6480935c88.1
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 18:10:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796609410; x=1797214210; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MQXwx+vrQOAwkKBusn6JzHY614XRW2x8/L1eQ2czkyA=;
-        b=ZGbzkI4xLHGy28u/2uuxSF/X4gly1MEXpQ1yvk81LjzWkuz3Mh7aR/7VUphB4Kw/UU
-         jahCvk25GAxLW1l9GXNkcjrNG4+o7hR7//fGtDD9LFvJCfNKd0UM3qQC/m8v+xLRpZiM
-         q7smTwIGSKKOY/RmxxIITGjWkvIoE71xChMgF1wTlPUJJWiPql3R1xOXCfJs9QpRT6da
-         jxH8157isDNWuUJUuhWZuOqqhXHb+4spChMMyDp4pHgiz4YrbhE5wmCbep0OtNGt/XFe
-         OPYnHRg6Pz8Rh8x5RKWiawHmC2C62f7sm80VAlhcuUzPB/5AigWPWcEauD8hM5i8zzWp
-         5jDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796609410; x=1797214210;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MQXwx+vrQOAwkKBusn6JzHY614XRW2x8/L1eQ2czkyA=;
-        b=aWyN1E3h4HZENz4dicp0HD7KsXHDypXTjUaqg15gSjK45iR7mfV1xqa2szuXXKsitg
-         nApJ192KZfGTuptitRUPqfxYZ/44/EdOj2vy3Nw/W8tzjb1EDBmLNd9XGJ1eX9qEbqMm
-         HzgFv7h36zmIzM+QoiMGd6T4whZGxuuQb1hpEF8Ah6YoIyMTDk++Tu1UevOj+pVp2Pme
-         u/BTsmvirLTi1j491ZJg0VmdmQMqb1Zg8ayL8JolZFpHGDxksy+M657/UdQ2Cihuccy7
-         jCgjkBBO2Sbl2/LEcew1C02PbPUgJk/3mdzNFweRgu5eb8BY8bQKLWt+p5wY1tDvhYWy
-         U/Og==
-X-Forwarded-Encrypted: i=1; AL+hErGhQT4VwxeeXI+T/dZ5T4UuN4nYvn4P36780EDued3QdJfiyc8an55PGKNid1E17gsx3U8X55U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ofHebnO5HaQLo32fVjZRm3nvcsDWy2fzyuxN/laT34kEGs8pI
-	Rqx68BcSjx7EfsEK8Ar3j0eF3ws9JNS+ezecalYQqF1FK3/2QAZuXIFC
-X-Gm-Gg: AZFdTZeYoc4bNuc13DGq7W8ULyRT3pkt12PwL6g5D+t+gaopm05+B/UFFJ5g+gtz6e/
-	gcxTSOeBCK1c/Mh7DG6sjg/+7rZ+0wF4qYn/2XoUPLZtRiKkko5FFLdZiMEcbIIxSSlxDJumXm8
-	WUwbsvHJMSLoLOqDQrarpoi+9K1+X2hwTSVygTZhwYAYMd0tHFiGPv9DpcWgYUgf63YpkSAGMHX
-	ovgbUDqK1RY2i86EFosFbZRyWZrH5es6UZ4JD6X8HjwYT0bArN3DoWPKcEfAO2SnkLoM2eszYbL
-	mpduaj+6rVnTc1vJ+6XHJWhQUu4YrJxN0ubb6mmXEhky7b538kdOX8CSGNv/cAyG2YdvVfYEB/1
-	NMwCNtsrc6vZI7ev6XPz0+HfbjS5vbJYXe/+8C4OEuSZQfsVu2r1B5JRxxcJQCquXHeNlj0ISqr
-	aeY45U09Zj4D7Nw3/f5/3yZimS1+/ahYAEI01qmX5UHUM4C+p/sFZ64aytCWCDw5lM1217CrJh/
-	AbLG9ELl2p+i/TzL7Lfvj3Uvzzv2no39Ww6OvRDuN1oxvRyYOXIVl5Hqk4a6RcT+wDkgtwdeGGI
-	MpG77JjipURYFIKr68PU/IJ6D3gm6+iboWF1r1ODAOkf9mnY4gHHKUIbzUUE
-X-Received: by 2002:a05:7022:b148:20b0:1b3:a8a3:c6de with SMTP id a92af1059eb24-1b5d705a135mr9172654c88.5.1796609409495;
-        Sun, 06 Dec 2026 18:10:09 -0800 (PST)
-Received: from dell (133-32-177-1.west.xps.vectant.ne.jp. [133.32.177.1])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d643dbd2sm30857333c88.6.2026.12.06.18.10.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 18:10:09 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
-	Christian Gromm <christian.gromm@microchip.com>
-Cc: Johan Hovold <johan@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=HnS6Rpkd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1796609166;
+	bh=925EvjJ1Xin6SHZ0KfsviRDWtLVOeDAZDRVcCI1xrP0=;
+	h=From:To:Subject:Date:Message-Id:MIME-Version;
+	b=HnS6Rpkd1P1+8jCMV/J3fBvFrB8s7EoKsrbu6uZS4yHMc0hNkOpCOORMWeprN4m4h
+	 UR5mW3KSeHBM0Oq3pGD3JPxzz5KSLCKUol2igPMlTW7oIfTdTqDCqbUtQHdDsWC760
+	 gtY1QbJvqpGEJVs0nvVvpyZJpH6EtJGrPePHbYZw=
+X-QQ-mid: esmtpsz18t1796609054t2a453f7f
+X-QQ-Originating-IP: cFrFs3GbkD4fP/fHOk6BhuJ82tD5vnjxxgT8PmDzkF0=
+Received: from localhost.localdomain ( [124.126.19.250])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 07 Dec 2026 10:04:11 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 4420668697731237456
+EX-QQ-RecipientCnt: 6
+From: xuehaolin@uniontech.com
+To: aahringo@redhat.com,
+	teigland@redhat.com
+Cc: gfs2@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] most: usb: stop link_stat_timer and poll_work_obj on late probe failure
-Date: Mon,  7 Dec 2026 10:10:01 +0800
-Message-ID: <20261207021001.3094853-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	stable@vger.kernel.org,
+	xuehaolin <xuehaolin@uniontech.com>
+Subject: [PATCH v3] dlm: fix out-of-bounds read triggered by short rcom messages
+Date: Mon,  7 Dec 2026 10:04:09 +0800
+Message-Id: <20261207020409.1423117-1-xuehaolin@uniontech.com>
+X-Mailer: git-send-email 2.20.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,85 +70,167 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: MIGBBOK2RQC48W3b349eeHhY7SiOY9hxdVs8gZUXhvo9guBWZyStwpbC
+	ZxsOMYZn4z3ggrNaqW90q5NWILLJBz0rhqmH85JvmUQNRfrZTLiGu4WU//VCb0Lm3Tvo9nZ
+	HkULcAijGcU5sNNBDksMpTJjXYAIUIZPxUPTrpyiJ7AULjI/dO8aYQGv3xzJzBFI+2GmTsP
+	hKjwjU71fBpn8jP5hM3dPApmQ3s3QDckGcxHTPuxc/UYnDQU1zQEhSwPgNtesTR7ZM3x2vC
+	h2AuEXGdJg3yAZcvPc50Su1LsXQYPbo16BBmIGrSeeaiMHnfACdvkZwDWESTl2b27nYHgnc
+	YFV+VZE6N/LPR54F3xZYsWiaYS86JwwBJc6uo/1VntnioMCQAhCQSLxsQMvxNOHMoFKkUSi
+	nXq1ee20lgXHoWhd6ivhWUHyUrnsdFs6R7We2H5QQI4Yg6kzN1DgsppFKlGkF6ObkO/rkp/
+	f+sD86hM+n5t07JaIIV5i6Y1Fa/Yl5CO3hSgMDO/q/7VUfYJOa6E0JgfkdPWfwTqtUesjn3
+	jGYOY3uNEKcG/Q6Sds8JdLUWC476dtW4fhMY6vS15aL3PBeJds2XfXTT810EMuC6XqYIge1
+	zhWx4un+ltLgZKMwiBd8uArojkif4FMmmjpNB+gsvtqOJyiFvCEATUV0pi399/tyZwr0xex
+	bpmSjWjOmNtBca/3vmkug6NhvcJNn7EDOShwk87XkekCC/19gpprftqcIs980bLBS6dFGqn
+	xGxhDGnHbIbZq3jEfMTr90b3CQVlKJYbfddJn4bDVkIqNx4TN32FsKfCpAQRgOEM/DQ7Oqu
+	4aN4Y+akxfbC1O9MZ1hXENMpyyP+BVM8mJNKvKh0cx8FTggFWVKSAUlHSTkxhVe8iSX80Ui
+	QturGezpRBoR1CgSfZ1kBJWEArXIAjb1HkpAQ4fYKmaLNruZYvAHtRplQ3g40s72iKRvMbx
+	N+HrXkfiigL/rxFg5xROfA1ugvv5tQo0hMQS24cw5I6LPfLrQMm8zowTMdKQbPy/fZDqJ6U
+	JjIknm+krqRASsE0xKtzILRFaVY7BjBlqn+qeIGA==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-RECHKSPAM: 0
 
-hdm_probe() registers &mdev->iface with most_register_interface() before
-allocating and registering the optional DCI device. Once registered, MOST
-components such as most_net can open the interface and invoke
-hdm_request_netinfo(), arming the self-rearming mdev->link_stat_timer
-which schedules mdev->poll_work_obj.
+From: xuehaolin <xuehaolin@uniontech.com>
 
-If allocating mdev->dci or device_register(&mdev->dci->dev) subsequently
-fails, hdm_probe() calls most_deregister_interface(&mdev->iface) and
-returns -ENOMEM. While component teardown calls hdm_request_netinfo(...,
-NULL), that only clears mdev->on_netinfo without stopping link_stat_timer
-or cancelling poll_work_obj, so release_mdev() frees mdev while both remain
-active:
+The dlm_validate_incoming_buffer() in midcomms.c only checks that
+received messages are at least sizeof(struct dlm_header) (16 bytes).
+It does not verify that rcom messages meet the sizeof(struct dlm_rcom)
+(48 bytes) minimum.  A malicious cluster member can send a DLM_RCOM_LOOKUP
+or DLM_RCOM_NAMES message with h_length set to 16, causing the payload
+length calculation in receive_rcom_lookup() / receive_rcom_names():
 
-  BUG: KASAN: slab-use-after-free in link_stat_timer_handler
-  Write of size 8
-  Call Trace:
-   link_stat_timer_handler
-   call_timer_fn
-   __run_timers
+  len = le16_to_cpu(rc_in->rc_header.h_length) - sizeof(struct dlm_rcom);
 
-On late DCI failure, shut down link_stat_timer with timer_shutdown_sync()
-so concurrent hdm_request_netinfo() calls cannot re-arm it, flush
-poll_work_obj with cancel_work_sync(), and then call
-most_deregister_interface(&mdev->iface) so release_mdev() runs only after
-the timer and work are quiescent.
+to produce a negative value (16 - 48 = -32).  In the LOOKUP path, the
+negative len is passed to dlm_master_lookup() -> _dlm_master_lookup(),
+where the signed comparison "len > DLM_RESNAME_MAXLEN" (-32 > 64)
+evaluates to false, allowing the negative length to reach
+jhash(name, len, 0); promoted to unsigned for jhash it becomes
+approximately 4 GB, triggering an out-of-bounds read and kernel
+oops/panic (CWE-125, remote DoS).  In the NAMES path, the negative
+inlen reaches dlm_copy_master_names(), where the signed "inlen > 1"
+check misroutes it — a logic bug rather than an out-of-bounds access.
 
-Fixes: a4198cdf0c34 ("Staging: most: add MOST driver's hdm-usb module")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+Fix this by restoring the sizeof(struct dlm_rcom) length check in
+dlm_midcomms_receive_buffer_3_1() and adding it to the DLM_RCOM case of
+dlm_midcomms_receive_buffer_3_2() before the rcom type is read: the
+DLM_MSG case validates its message size, but the DLM_RCOM cases lost
+this check when the midcomms receive path was restructured, leaving
+only a stale "length already checked" comment.  Without it, short rcom
+messages reach dlm_receive_buffer() and the recovery layer, where
+fields beyond the validated header are read and, in the lockspace
+not-ready path, echoed back to the peer.  Additionally, guard the
+entry of dlm_receive_rcom() with the same check as defense-in-depth
+covering all rcom entry paths, using a rejection log that references
+only the validated header fields, and harden _dlm_master_lookup() in
+lock.c by adding a "len < 0" guard to the existing bounds check, in
+case other call paths bypass the rcom dispatch validation.
+
+Found by an internal automated security research pipeline (static
+analysis scan with automated triage and audit).  The fix was drafted
+within the same pipeline and is submitted after review by the human
+signer.  Reproduction was confirmed on a test VM with a kernel module
+demonstrating the out-of-bounds read.
+
+Fixes: 63e711b08160 ("fs: dlm: create midcomms nodes when configure")
+Signed-off-by: xuehaolin <xuehaolin@uniontech.com>
 ---
-Found by code review and verified on v7.4-rc5 (x86_64) with CONFIG_KASAN=y
-using dummy_hcd + OS81118 gadget and a MOST component arming
-request_netinfo() and failing DCI registration: pre-fix hit
-slab-use-after-free in link_stat_timer_handler() and wq_netinfo();
-post-fix passed 10 iterations with 0 KASAN/timer faults.
+Resent to gfs2@lists.linux.dev (previous submissions were not delivered
+due to not being subscribed).
 
-Aligns with Josef Bacik's pending disconnect fix ("most: usb: don't use a
-NULL device on disconnect") by using timer_shutdown_sync().
- drivers/most/most_usb.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ fs/dlm/lock.c     |  2 +-
+ fs/dlm/midcomms.c | 15 ++++++++++++---
+ fs/dlm/rcom.c     |  6 ++++++
+ 3 files changed, 19 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/most/most_usb.c b/drivers/most/most_usb.c
-index 6437733af..6e59df112 100644
---- a/drivers/most/most_usb.c
-+++ b/drivers/most/most_usb.c
-@@ -1065,8 +1065,7 @@ hdm_probe(struct usb_interface *interface, const struct usb_device_id *id)
- 		mdev->dci = kzalloc_obj(*mdev->dci);
- 		if (!mdev->dci) {
- 			mutex_unlock(&mdev->io_mutex);
--			most_deregister_interface(&mdev->iface);
--			return -ENOMEM;
-+			goto err_deregister_iface;
- 		}
+Changes in v3:
+ - also restore the sizeof(struct dlm_rcom) check in the DLM_RCOM case
+   of dlm_midcomms_receive_buffer_3_2(): 63e711b08160 dropped the check
+   for both protocol versions, and a short 3.2 rcom message reaches the
+   same stale-commented rc_type read; it can also reach the lockspace
+   not-ready path in dlm_send_ls_not_ready(), which reads rc_id/rc_seq
+   past the packet and echoes them back to the peer
+ - drop the stale "length already checked" comment it replaced
+
+Changes in v2:
+ - restore the sizeof(struct dlm_rcom) length check in
+   dlm_midcomms_receive_buffer_3_1(); the DLM_MSG case kept its check
+   when the midcomms receive path was restructured, the DLM_RCOM case
+   lost it, leaving a stale "length already checked" comment
+ - stop dereferencing rc->rc_type in the short-message rejection path
+   of dlm_receive_rcom(); the guard now logs the validated h_length
+   only, since rc_type sits beyond the 16 bytes that
+   dlm_validate_incoming_buffer() guarantees
+ - point Fixes at 63e711b08160, the commit that dropped the midcomms
+   length check, instead of the original DLM import
+
+diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
+index c715e171bab7..56ec68e28f93 100644
+--- a/fs/dlm/lock.c
++++ b/fs/dlm/lock.c
+@@ -1270,7 +1270,7 @@ static int _dlm_master_lookup(struct dlm_ls *ls, int from_nodeid, const char *na
+ 	int our_nodeid = dlm_our_nodeid();
+ 	int dir_nodeid, error;
  
- 		mdev->dci->dev.init_name = "dci";
-@@ -1076,14 +1075,19 @@ hdm_probe(struct usb_interface *interface, const struct usb_device_id *id)
- 		if (device_register(&mdev->dci->dev)) {
- 			mutex_unlock(&mdev->io_mutex);
- 			put_device(&mdev->dci->dev);
--			most_deregister_interface(&mdev->iface);
--			return -ENOMEM;
-+			goto err_deregister_iface;
- 		}
- 		mdev->dci->usb_device = mdev->usb_device;
- 	}
- 	mutex_unlock(&mdev->io_mutex);
- 	return 0;
+-	if (len > DLM_RESNAME_MAXLEN)
++	if (len < 0 || len > DLM_RESNAME_MAXLEN)
+ 		return -EINVAL;
  
-+err_deregister_iface:
-+	timer_shutdown_sync(&mdev->link_stat_timer);
-+	cancel_work_sync(&mdev->poll_work_obj);
-+	most_deregister_interface(&mdev->iface);
-+	return -ENOMEM;
+ 	if (from_nodeid == our_nodeid) {
+diff --git a/fs/dlm/midcomms.c b/fs/dlm/midcomms.c
+index 045431524494..bc52c43b0700 100644
+--- a/fs/dlm/midcomms.c
++++ b/fs/dlm/midcomms.c
+@@ -700,9 +700,13 @@ static void dlm_midcomms_receive_buffer_3_2(const union dlm_packet *p, int nodei
+ 		/* these rcom message we use to determine version.
+ 		 * they have their own retransmission handling and
+ 		 * are the first messages of dlm.
+-		 *
+-		 * length already checked.
+ 		 */
++		if (msglen < sizeof(struct dlm_rcom)) {
++			log_print("rcom msg too small: %u, will skip this message from node %d",
++				  msglen, nodeid);
++			goto out;
++		}
 +
- err_free_ep_address:
- 	kfree(mdev->ep_address);
- err_free_cap:
+ 		switch (p->rcom.rc_type) {
+ 		case cpu_to_le32(DLM_RCOM_NAMES):
+ 			fallthrough;
+@@ -815,7 +819,12 @@ static void dlm_midcomms_receive_buffer_3_1(const union dlm_packet *p, int nodei
+ 
+ 	switch (p->header.h_cmd) {
+ 	case DLM_RCOM:
+-		/* length already checked */
++		if (msglen < sizeof(struct dlm_rcom)) {
++			log_print("rcom msg too small: %u, will skip this message from node %d",
++				  msglen, nodeid);
++			return;
++		}
++
+ 		break;
+ 	case DLM_MSG:
+ 		if (msglen < sizeof(struct dlm_message)) {
+diff --git a/fs/dlm/rcom.c b/fs/dlm/rcom.c
+index be1a71a6303a..fe23b92a3faf 100644
+--- a/fs/dlm/rcom.c
++++ b/fs/dlm/rcom.c
+@@ -586,6 +586,12 @@ void dlm_receive_rcom(struct dlm_ls *ls, const struct dlm_rcom *rc, int nodeid)
+ 	uint32_t status;
+ 	uint64_t seq;
+ 
++	if (le16_to_cpu(rc->rc_header.h_length) < sizeof(struct dlm_rcom)) {
++		log_error(ls, "rcom message from %d is too short (%u bytes)",
++			  nodeid, le16_to_cpu(rc->rc_header.h_length));
++		return;
++	}
++
+ 	switch (rc->rc_type) {
+ 	case cpu_to_le32(DLM_RCOM_STATUS_REPLY):
+ 		reply = 1;
 -- 
-2.53.0
+2.43.0
 
