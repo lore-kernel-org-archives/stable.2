@@ -1,95 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659170;
-	b=EJ1KqrMfFQN0+FUsLT2D7lor1l1PfAoX4c9nOIB7M+wI3Cl2YhlK/cVQcis6kLuIsTZl
-	 9Hvzvy+w0e4EXKKDFPKAIfPLg7iEQX0yvcS14eKM2eNc240PejrXq6rkf7zHXJPLDYxy2
-	 sgLqW2fZ8L04bmo+0tmBnSeUIyGl9D9LKQiRi+ZBsgJvOpQjCkeOlMvjtQj79batYNpll
-	 EtyniXZEb9TOO+8x+qcJR0zOgsTAXgXLO+HwgOQlwuxx8Epdjl+x03OdO7Pd/2Iwu9m84
-	 o60kbYhpkn0D71A60sgGsH817NB2rcgeJs0vdEaInNQThTfcJ/WpyDbYtlfva3Pr3Hg==
+	t=1796659230;
+	b=vRx9ngu3nE5qt/pKoDIS0uMjbDfy0UgH4oONeD7nvIk10mYw2Novi4hF7+OwThqrlMN2
+	 EyZ+8SbmmJyZR03OavWPoI+wWdeS2TwsNAdh81E3jmZl7/8ndcoBwqjfcl2eHt/XsMMFp
+	 38EsD1mTeaO4z57dXPtlz7hQOXD5JgkVTF9BTI/nsuy5x+AGX7TzkVq5Tko0LMFwudHCA
+	 RnAgZgWRqTyGcwAulOmaHD0v+UHRw3uPtFd98rD6K55sX0TSSNqS8D5gA+61XmatZFhoy
+	 quVupCxnKyK1wXJzVBz6/ydWD1KrL8POcB7PJ34SIKBaVwsOD7lEndvjKmXpygEryQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659170;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659230;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=t784VcgdA+mVShxcDdXrA4C+Kf1wuiA2I9153MrTPAk=;
-	b=FVNJqfXwitVYwfr5DSq9G49oVbY3VGMuoVzniVdokSOfkEpMQPEhrhGq6DGoDrglP3QI
-	 wGulNvNpa3JJVXL0gdIRdV1UIjg/JdRvnWGDnlhwRYypzmyQV3PBFqP0B/bQhbCM3X75K
-	 QRbMUC3sOpYonIMHi4mIyxqoacVjpUCSYUAILIS1aVlWGkhOgX8v2v07X76a8n1IBa8/q
-	 RSFzkLxVcCdTkREomqpiaKo/iMpF43fGU2+oXvrIIRrTO9Xnre7y7oCeG7K42ajZq7NsX
-	 fSN6nG9C8V9Go9s4pWLtnz4hKUQAHWJprMNIKJmtDnoqZGQOogNqEl9Ye0GclfjeUiA==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=Zr9/fUj+S4qysDwFye9feSTrgKT0+ZmOJ14EmpGbaDs=;
+	b=BjSQKXdBx44Qv1ceVK+c8zLmXk2oVQzQ75fCdYuc3bHZel3VII45TO+F/mjtvzRjH4Th
+	 gUobDYaPLVDkRjXN/EBLZs7WrJFS8f93ob2pf7+dCUFjzKOlk94nvsPiPW+mE+TJlSp9i
+	 fEIGzi4mR7o1ZefySh9UDJzQRqhZLdGZyfGR+cmiJS3LJTCpdUp+b8bM0VdcElwIOgXuu
+	 7J+Q0c3dSdEHmOYvjuIXFsrQXk3JT5wfvNuCcnTet1EELLcgp1N0qewMQL6Ca3VYKZyz8
+	 +lGUZS6Dr/ZYae2StCExHrvkaNJD87rVJf6nqwhmir3mYZYMXTwX39ayseA7G+Fl6SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i+eJmF6l;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Stc4E7lk;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE78606A332
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 15:59:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFE78606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD02606A324
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 16:00:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DD02606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i+eJmF6l
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so2957690f8f.0
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 07:59:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Stc4E7lk
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so35366025e9.3
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 08:00:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796659168; x=1797263968; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=t784VcgdA+mVShxcDdXrA4C+Kf1wuiA2I9153MrTPAk=;
-        b=i+eJmF6lmt8pu1y2Aqs+lYzCxsCXFeqSuHClqMQbO4YN7qxvzLQ6d/oFkIYxVQ2LMn
-         /sZbOFkqeNq0tQzoUVVETT8y697cjf/Q3vCIYEZdvWTYjZ6dRcWUngDTeNODSOPVbMDI
-         PQWGCbvoFYj9F6rGzFp2E3s856JxbcL6GShyeEWdxI403hXSbCBXo5GTFgzgIu0+OR8Q
-         Y3IHJQLm22/8AwiNn058IvoSZy0tUnjTjlys6FQb9FFK78wY159NiOPxyXE6GrEmGGcP
-         NrtFtjQF6DrMx+b3ziKIl2Z8vXWJ5WjPXUKB5cND8mH3ds85tvx3lObxJPojIxU4eH+B
-         EpAg==
+        d=gmail.com; s=20260707; t=1796659228; x=1797264028; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Zr9/fUj+S4qysDwFye9feSTrgKT0+ZmOJ14EmpGbaDs=;
+        b=Stc4E7lkIVDMpgiU8kKZgEsjxsrwPSC18BI5YULuhYldGUvRqoCrRwxQTpZxGmlmrx
+         i/3YerGezQqGSt+RqV/1YY6SI/UjRSQfDuGIMRmvpWWm2OLyAn+TnFpMi8BfxbBhRii2
+         iOYVl7+73nBDmY3rQmLb0aVj6rEEsxlcxkDaFrxQXzKzGMnF8drxmyrmM/XatW54Si3H
+         WtsP942zTNjcyBtcclNw16vb05Okrzsvol+KCXZRMSWBz/9AmIXSSOO8XYK7rdu8HXpK
+         Il/1BLlKyximgrN0xLlKYFJPAO9uOfbuiqCy1xlt/Z9tfNzKPUWVJeWtwlD8uiD8hhpl
+         x4zg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796659168; x=1797263968;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=t784VcgdA+mVShxcDdXrA4C+Kf1wuiA2I9153MrTPAk=;
-        b=pJe3ij2Z1pXj94D1C9Bf7/oeC+zfEbbGoh0qk/bhRtrJ+JFDym0PWb85/vzPCS0sSp
-         7DzPPKWMEFB7PPMs4T3Q6ab2ebHJik7fjgFFuhzpY6iNQ2/s26EIMFXX/EX4jDIcK6FT
-         4HJ60DmCc7fjyzUPAQevRGlVyP6TOHOUHb6Zvp4Nyiah2ibrwxfn9rWy9RAfDJAzBiCV
-         IoyPyrd6L943cKBdtlqMN7OBEB1UH7v4mTXCdFzT9vVr+EB1WhzRxKaERdUUnUs/1e1J
-         zcvqVGAdZ45W5HZjj2oY3rG+8QOaruclVSFh/DJMvx6dL/8U7jJnynevg/F8OrcvMqGb
-         nv9Q==
-X-Forwarded-Encrypted: i=1; AL+hErE9eCdE3zKwi8e5+E19OpvXZG5Giuy2lSFqdTAMqXbb0Y8/beipS/l6K+8LCAXpRHfm82Lxry4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+/hRl5UFMKt1DhVjdNO/xSsQyBHUFCyrNHrDPStVBqoCH3XpfL
-	B188OEEnLzR2J9425gtYaZ2vzVsjEac+zpLU1gxijIsY5IZW8kSTA71A
-X-Gm-Gg: AZFdTZd3XW3Y600Cj4nEkk+sBuTzSdN1Z9VlaxownFpgmgR+1BYr1SFVauUjNkiTPtt
-	IWp6yUjsBXNcRwl4NhCD3XGLCTaU1nmF4F8Wn11jdWs5sjf7qvRF/ZxQlwDXlQsg4Bey0DXWZcp
-	jbQcayTqhHpLm7Gl+76SR+a80YGk2U3hvvhE0hvY3L/0/XmV8yntGfVv7dqqARW/ErHlv5wLqHl
-	atGgpK6opAjwK5OXcJLEvBf88C/1xyJijMqUn78d4N9x2rCZ4EcfmaPPw2XyHQvy1aoQygpxhy0
-	U0Xu6BkGOYW/8YVoYIi1etDQ0FTlThFcmR0x4py25T3z77Pu3RWP7Xg1+k3zPkOgKgm/qko1Xtq
-	vztGfskWuswr+FwWHLUz8E54I2e4+xFcy7qTzgcdB4M3eLTmLLs770Y9D/6fNGgd1HVn9/85MOi
-	8f1RLKW405Z2K1j+Ji1xZLqWcMS+2uVpxB6FNWXEAhWvBArijgFLAwAR09ke3BFlzpq7/xNp6oF
-	6H3SbFyffP+PP0A7QAhiXR+h+J8seRt7fldhkgXZRJ6J5464uQURUZTfw/FYBca7bRUiUht+nRa
-	ox9yGku3I67vgmo8Y/xqSFPRY8noqtZNPt+qm5yWKSwW2Gyj8m69s2WUPRyMNmi4rPKpgx9YD9h
-	heHKaLq/md8sd06RI421p9Ci2NknJSRTvXcxfb+T+c6mH0Z4GZiBiiIUvxifsUQtBGxGzOYpR4X
-	Vuog==
-X-Received: by 2002:a05:600c:3f0c:b0:4b8:d17e:da27 with SMTP id 5b1f17b1804b1-4bbeb8ecc6bmr221765755e9.27.1796659167871;
-        Mon, 07 Dec 2026 07:59:27 -0800 (PST)
-Received: from MYL150-3871.localdomain (57.11.28.93.rev.sfr.net. [93.28.11.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00dafdfsm391112145e9.12.2026.12.07.07.59.27
+        d=1e100.net; s=20260707; t=1796659228; x=1797264028;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Zr9/fUj+S4qysDwFye9feSTrgKT0+ZmOJ14EmpGbaDs=;
+        b=mPYBBrfz8a5G4OUfFJ1vosNCftuY8GCPRA15WOZrnoOUVo9g498K+j5PRA2r78YqYI
+         1RDE+65eLW4K1EFSOCWU/0rBAqHaN16yBpdI3+XNAjIlPOUrzrcGvL6oUgYGhvubNGFb
+         CuG+wv7HJdvrNrbVV9iLUkuy9fk5RcGs04PZ/Apm3X+vlnzAFRoiIsUza8J+YncZIQcR
+         YHCs0jlyjp5PmucJBuIfG1Jlx7uzSAP45LI3h8bOKWneEyuwwMmZYKXVINbfWfB02Rh5
+         dGhv8vXRhhOOrlVd2Udi3Ca9QSEy4R2vVxLP1DM9WgFBbF5b3gzu+xuV8i+5WJr6bvsw
+         WHPA==
+X-Forwarded-Encrypted: i=1; AL+hErE3AoJwytHSMTlWD9NfIeH3VjzwRaGsUl8N2F+9rUPHKeH3Q1vmMVroPePQNZ0FfjxJAT/kfQg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Hvgs4zCU+XUprJCf5hOx+LO+M3RvB/nJ5Hi7fzdaWHXzRtKML
+	TTMeyJxnP5kTqYSSN+9JVzKy4gpBXLtS9XDYOp+evjj7IakodP7wSUnD
+X-Gm-Gg: AZFdTZfcdN+rhPV+N9VAEY9+/rqXCXL0FYvgQ89AuamZKUn/gdJ4Gb+yxIUfvVgvWu/
+	JtcdRn2B39pKFdoZgMfytwDalYw0CrCxFKEQR4NzcuvP1cV/fOz/pseTOf98pf3siTFX64qqxk5
+	2RNAMBd3DEoJgg8BP0QacAFz7dqluj7MYNWhZ4Pw2ORhcFLA0cyqpJmkx81G7MON6hmqqUnJWqd
+	psgucJjL1eEI7erqPc1KusPXr4YPcMFIETI6yitpKZSMqbD8fZnZ2nC27qTNU9k6HljfFEHtI8o
+	WG6P2L77661DwJhp3F9Fc84wLz5i1+J6veNFNhv9p8ocuUb1Nz5W1zHjrX4UeGcdUupyj1N4VGk
+	aIISKCZa6JcYOTuxjKBvoz5mwNqcgpL4r/GCqj/0X1HWgbD/Wyx4gMnYuiFlslXR359AKm1IU2W
+	XwbBpli0rewGaNmfN57L21TA+Oy/agfC+uYbnWn6JeSrtIBhV4hR84OZnit31U7wftzJT1Eiprz
+	hBzVjhLsGmoDFIXBDGwV0zZ7znTGjdu0LaIHnU3lwJKTGFXaqaw4eep2cJciCt13ERPm/7gVELV
+	F1MbSK6pIEC1im++f2Eyj/RRupU96NZ+fuRTYHs8lk2jkqGAsNknJg5/WL/kawhJ8k21YnJ7rMB
+	lkzI/tMB1oQ/w72BW0grqUd0OY1IuK2irzA==
+X-Received: by 2002:a05:600c:a48:b0:4a1:da58:1ee with SMTP id 5b1f17b1804b1-4bbeb8ef5ebmr238135515e9.31.1796659227019;
+        Mon, 07 Dec 2026 08:00:27 -0800 (PST)
+Received: from pc.tail250202.ts.net ([87.110.86.243])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm429126225e9.3.2026.12.07.08.00.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:59:27 -0800 (PST)
-From: Nicolas Thibert <nithibert@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Heiko Schocher <hs@denx.de>,
+        Mon, 07 Dec 2026 08:00:26 -0800 (PST)
+Date: Mon, 7 Dec 2026 18:00:26 +0200
+From: Janis Edvarts Lacis <janislacis06@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com, 
+	jasowangio@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, peterpenkov96@gmail.com, maheshb@google.com, 
 	stable@vger.kernel.org
-Subject: [PATCH v3] serial: 8250_of: set UART_CAP_NOTEMT for the RS485 emulation
-Date: Mon,  7 Dec 2026 16:59:24 +0100
-Message-Id: <20261207155924.1192573-1-nithibert@gmail.com>
-X-Mailer: git-send-email 2.34.1
+Subject: Re: [PATCH net v2] tun: reject iterators that are not user backed in
+ NAPI frags mode
+Message-ID: <xbpww6b3teovtyuf7ehldkfs2ehzjlfyngvpdqjjzrindn7pei@cvqvqhaidwkz>
+References: <20261204152303.1731917-1-janislacis06@gmail.com>
+ <179648532908.3146.9858580034054402326@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,74 +102,191 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <179648532908.3146.9858580034054402326@kernel.org>
 
-Since commit 0c11b88883db ("tty: 8250_of: Use software emulated RS485
-direction control"), 8250_of uses the software RS485 emulation (em485).
-At the end of a transmission, em485 releases the direction line only
-once the transmitter is empty (TEMT). A 16550 has no interrupt on TEMT,
-so when the last THRE interrupt comes before the shift register is
-empty, __stop_tx() returns and nothing releases the direction line
-later: it stays asserted and the board cannot receive the answer from
-the other RS485 node.
+On 05 Dec 15:42, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] tun: -EOPNOTSUPP in tun_napi_alloc_frags() triggers io_uring
+>   EAGAIN retry loop
+> 
+> Pre-existing issues:
+> - [High] tun_napi_alloc_frags() can still build a malformed skb after
+>   this patch.
+> 
+> --
+> 
+> tun: reject iterators that are not user backed in NAPI frags mode
+> 
+> This commit makes tun_napi_alloc_frags() reject iterators that are not
+> user backed, returning -EOPNOTSUPP. The reason is that the fragment loop
+> reads the iterator segments as struct iovec, and an io_uring fixed-buffer
+> write uses ITER_BVEC. Both early error paths now go through the free
+> label, so any skb cached in napi->skb is released.
+> 
+> Link: https://lore.kernel.org/netdev/willemdebruijn.kernel.3587ccd7685e2@gmail.com/
+> 
+> > diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+> > index ae05b1e58abaa..f0e254a194c8a 100644
+> > --- a/drivers/net/tun.c
+> > +++ b/drivers/net/tun.c
+> > @@ -1502,9 +1502,16 @@ static struct sk_buff *tun_napi_alloc_frags(struct tun_file *tfile,
+> >  	int err;
+> >  	int i;
+> >  
+> > +	if (unlikely(!user_backed_iter(it))) {
+> > +		err = -EOPNOTSUPP;
+> > +		goto free;
+> > +	}
+> > +
+> >  	if (it->nr_segs > MAX_SKB_FRAGS + 1 ||
+> > -	    len > (ETH_MAX_MTU - NET_SKB_PAD - NET_IP_ALIGN))
+> > -		return ERR_PTR(-EMSGSIZE);
+> > +	    len > (ETH_MAX_MTU - NET_SKB_PAD - NET_IP_ALIGN)) {
+> > +		err = -EMSGSIZE;
+> > +		goto free;
+> > +	}
+> 
+> [Severity: Medium]
+> Can returning -EOPNOTSUPP here cause trouble for the io_uring path this
+> patch is aimed at?
+> 
+> tun_chr_open() sets FMODE_NOWAIT, so io_write() makes the first attempt
+> with IOCB_NOWAIT set. If ->write_iter() fails with -EOPNOTSUPP while
+> IOCB_NOWAIT is set, io_write() turns it into -EAGAIN:
+> 
+> io_uring/rw.c:io_write() { ...
+> 	if (ret2 == -EOPNOTSUPP && (kiocb->ki_flags & IOCB_NOWAIT))
+> 		ret2 = -EAGAIN;
+> 	/* no retry on NONBLOCK nor RWF_NOWAIT */
+> 	if (ret2 == -EAGAIN && (req->flags & REQ_F_NOWAIT))
+> 		goto done;
+>     ...
+> }
+> 
+> For an IORING_OP_WRITE_FIXED or IORING_OP_WRITEV_FIXED write to an
+> IFF_NAPI_FRAGS queue, that leads to three different results.
+> 
+> With RWF_NOWAIT, userspace gets -EAGAIN. That looks like a temporary
+> condition, but the write can never succeed.
+> 
+> Without RWF_NOWAIT and with the device IFF_UP, the request goes to
+> io_arm_poll_handler(). tun_chr_poll() reports EPOLLOUT at once, so the
+> request is requeued and fails again in the same way. This continues
+> until apoll->poll.retries runs out (APOLL_MAX_RETRY is 128) and the
+> request is punted to io-wq. There the last attempt runs without
+> IOCB_NOWAIT and finally returns -EOPNOTSUPP. Every attempt also passes
+> through the drop label in tun_get_user(), so one rejected write adds
+> 129 to rx_dropped.
+> 
+> Without RWF_NOWAIT and with the device down, tun_napi_alloc_frags() is
+> still called, since the IFF_UP check in tun_get_user() comes after skb
+> allocation. The error is rewritten to -EAGAIN as before, but
+> tun_sock_writeable() needs IFF_UP, so tun_chr_poll() returns 0. The
+> request then waits for EPOLLOUT instead of failing, and can stay stuck
+> until the interface is brought up.
+> 
+> The function already returns -EINVAL for a bad segment layout. Would
+> -EINVAL, or some other errno that io_write() does not rewrite, be a
+> better choice for this check?
 
-8250_dw solves the same problem by setting UART_CAP_NOTEMT, which makes
-__stop_tx() release the line one frame time later instead. Do the same
-in 8250_of.
+I reproduced the retry behaviour using the original reproducer, observing
+129 calls to tun_get_user() for a single write. I will change the error
+from -EOPNOTSUPP to -EINVAL.
 
-Set it after serial8250_register_8250_port(): serial8250_set_defaults()
-applies the default capabilities of the port type only when
-capabilities is 0, so setting it before would drop UART_CAP_FIFO on
-ports without a fifo-size property.
+I'm not sure if I'm missing the meaning of -EOPNOTSUPP, but this
+io_uring error handling seems questionable to me.
 
-UART_CAP_NOTEMT is only used by the em485 stop path, so ports without
-RS485 are not affected.
+> [Severity: High]
+> This isn't a bug introduced by this patch, but can the same "sum of the
+> fragment sizes does not match skb->data_len" symptom still happen with an
+> ITER_IOVEC iterator that passes the new check?
+> 
+> Nothing here checks that len matches iov_iter_count(it). In tun_get_user(),
+> when msg_control is set (vhost-net zerocopy TX, TUN_MSG_UBUF), copylen is
+> cut short and zerocopy is set before the frags branch:
+> 
+> drivers/net/tun.c:tun_get_user() {
+>     ...
+> 	if (msg_control) {
+> 		...
+> 		copylen = min(hdr_len ? hdr_len : GOODCOPY_LEN, good_linear);
+> 		linear = copylen;
+> 		iov_iter_advance(&i, copylen);
+> 		if (iov_iter_npages(&i, INT_MAX) <= MAX_SKB_FRAGS)
+> 			zerocopy = true;
+> 	}
+>     ...
+> 		if (!zerocopy) {
+> 			copylen = len;
+> 			linear = min(hdr_len, good_linear);
+> 		}
+> 
+> 		if (frags) {
+> 			mutex_lock(&tfile->napi_mutex);
+> 			skb = tun_napi_alloc_frags(tfile, copylen, from);
+> 			...
+> 			zerocopy = false;
+>     ...
+> }
+> 
+> zerocopy is only cleared after the call, so the copylen = len reset is
+> skipped. tun_napi_alloc_frags() then gets copylen (128, or a hdr_len the
+> guest picks) while the iterator still covers the whole frame.
+> 
+> Inside tun_napi_alloc_frags(), linear is the length of the first
+> descriptor:
+> 
+> 	linear = iov_iter_single_seg_count(it);
+> 	err = __skb_grow(skb, linear);
+> 	...
+> 	skb->len = len;
+> 	skb->data_len = len - linear;
+> 
+> With a single 1500 byte descriptor, skb->len becomes 128 and
+> skb->data_len wraps to about 0xFFFFFAA4. skb_headlen() wraps back to 1500,
+> so the head copy and pskb_may_pull() both succeed. For a TAP device the
+> next step is:
+> 
+> tun_get_user()
+>   eth_type_trans()
+>     eth_skb_pull_mac()
+>       skb_pull_inline()
+>         __skb_pull()
+> 
+> That pull leaves skb->len below skb->data_len, and __skb_pull() calls
+> BUG().
+> 
+> Could a guest crash the host this way, just by sending a frame of 256
+> bytes or more in one descriptor with a zeroed vnet header?
+> 
+> A second case: the first descriptor is shorter than copylen and more
+> descriptors follow. Then data_len = copylen - linear, but frags[] gets the
+> full lengths of the later descriptors. That is the mismatch the commit
+> message describes, and the iterator is a valid ITER_IOVEC.
+> 
+> Reaching this needs vhost_net loaded with experimental_zcopytx=1, plus a
+> TAP queue created with IFF_NAPI_FRAGS (CAP_NET_ADMIN). vhost can still
+> attach to such a queue through tun_get_socket().
+> 
+> Would it make sense for frags mode to use copylen = len (or never set
+> zerocopy) in tun_get_user()? Another option is for tun_napi_alloc_frags()
+> to reject len != iov_iter_count(it).
+> 
 
-Tested on a QCA9531 board (ns16550a UART, no fifo-size property) with a
-CA-IS2092A RS485 transceiver whose DE/RE pins are driven by a GPIO
-(rts-gpios, linux,rs485-enabled-at-boot-time). Without this patch the
-GPIO stays high after the first transmission and no answer is received.
-With it, the GPIO goes low after each transmission, the answers are
-received, and rx_trig_bytes still shows the FIFO trigger level.
+I will try to reproduce the issue. If I'm successful, I'll send a second
+patch.
 
-The problem was analysed and this patch written with the help of an AI
-coding assistant (Claude, Anthropic); the tests were run on hardware.
-
-Fixes: 0c11b88883db ("tty: 8250_of: Use software emulated RS485 direction control")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nicolas Thibert <nithibert@gmail.com>
----
-v2: https://lore.kernel.org/r/20261202111032.981532-1-nithibert@gmail.com
-
-v3:
-- Set UART_CAP_NOTEMT after serial8250_register_8250_port(), so that
-  UART_CAP_FIFO from the port type defaults is kept on ports without a
-  fifo-size property (reported by the Sashiko review).
-- Set it for all ports, not only with rts-gpios: em485 also drives the
-  native RTS signal (reported by the Sashiko review).
-
-v2:
-- Rewrite the commit message.
-- Drop the code comment.
-- Put Signed-off-by last.
-
- drivers/tty/serial/8250/8250_of.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/tty/serial/8250/8250_of.c b/drivers/tty/serial/8250/8250_of.c
-index b41ca604083f..bc7c19f92db8 100644
---- a/drivers/tty/serial/8250/8250_of.c
-+++ b/drivers/tty/serial/8250/8250_of.c
-@@ -298,6 +298,9 @@ static int of_platform_serial_probe(struct platform_device *ofdev)
- 		goto err_dispose;
- 	}
- 
-+	/* Set after registration, so that the port type defaults are kept */
-+	info->uport->capabilities |= UART_CAP_NOTEMT;
-+
- 	info->type = port_type;
- 	platform_set_drvdata(ofdev, info);
- 
--- 
-2.34.1
-
+pw-bot: cr
