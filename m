@@ -1,99 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796686809;
-	b=5k800txBZkuzVHGCP245l85fM+Uur+Qg1lSlgJeGTNSjti0f5+DyjGnSbIEVsgbsBhnm
-	 ntTY1kpJjJGfG6DARE6pK2zzyWJ8PxeTlJhdE0qgitumEh8jK2Z5JBGGFs8UursvHOdtU
-	 RF+gP3puMI5HkeMEBkh2/xyQ+GqcMtrjLa/QyCLJUYiwLmlImmOiwa+rn5AMIMAUwjqkd
-	 SwrLzKrKQMnI22CdZFnU0aHBXeEGbZSKEoP/rOLGSCkaaa+uF3WKh0rxJYsiIkc5ke46r
-	 SdJNX727Z05vzyPubLkTr/7DB2TFSHVbtD2wFCVPyUBLPNHn9wpAc4TViWjZGQBPmbA==
+	t=1796687076;
+	b=nZVMecjFAmkPgR4cOO2W3VqZrv6F3QEX6PCeBIf0ebK1IyEEFWaBRnUkbEPP3Nk8MVMX
+	 pYrltCN7E4i+G67baYWhjLXslEu0ll6ZwHW26cfG0cGrixQyImk2VpWUr0D/9VZjujA6A
+	 xXCPnD3BwzetggmC4Z74GPVw8Om5vjHNz1bNeLnh4C3EIMrjKd1LY7pyP04pKp32rLG4l
+	 mj3hOR35VteQQzvaxLZopBz1TCgTM3st/jLH8GS8dfNlj+kiaI73KLirQr7M1bpg0xOG0
+	 mu5QuHd2It5W4Jxy4w07vsv4HuXABEv/f3DKefFpGAbhXHihKah4dH0gjaot4zIt4Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796686809;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=shR1WDWchNzLZ719UC6S/ElGBorFie4OjyRstJzoPaM=;
-	b=xD14mNXoPofmt1xoWh0Dx+Q6T7/JdIP55r1myaxvNP6EzdwzVFNJxum489cSEWgl995p
-	 tuTNI7PfOpiv7IYTvhCj5ulUkgWqZAUBXXkb7FhoTT3ifBVkyrHIEDST4D6gIfdOl8cOt
-	 VNNmZX6/QGjpUSTVceOTsBXHBgE2j0mKuiymvSU7yBj0cPULTaW17TX1PVKse/mvq6/Lh
-	 0eTXf5Nszf+ad7uPcc7TVjstMEeHCak9IQycQ0wHtkBGZy+cr5O27RY8fxe+Za/MLhFXv
-	 uq/jrR8HlgsmLYeRc/3UcdBR+rcQBUkzysl+kI1qe2Qgiu5mL9NF7HmYxa4uXamz36g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796687076;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=dJS2G0KvEahGTxx1I4WW8+dP9EeK70BfJA+QLkOwzNw=;
+	b=puJCBZXBVjoEi1TtC3a2fAa/fhTRX6Kf2k8QGn59d9QJoZfmzFoT70WrJ4z3R2WUADrt
+	 9orr1CFIO5jex5dgwe+jjlvuRbWwGXficuwKnew2JXiYvXoZJbkf7vFgAq6q3bws8pVNt
+	 l1lyVhKSqGWCa/TcCVfOEECuSZO63Nc+vwkjEFkfzeele896q/jM8WvVYfuFGKaG1ceRk
+	 CDtXcoHbxjgrmsPu7y8AzfXwfS1bJp+F1R4J+1oUR6yysnUtuJ/Js2dKotnduFGvV5Ncw
+	 rqKpQHY9NdzgjjiNiDfnaiJu8FU5QctMfUuZX3rgedN4M1T9kqiPmuOwXBXAfSL2Z0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xdKEqHND;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3KYC5Ul;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A650E606A32D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 23:40:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A650E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D2A606A31D;
+	Mon,  7 Dec 2026 23:44:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xdKEqHND
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6bc48670259so4326697a12.0
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 15:40:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796686807; x=1797291607; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=shR1WDWchNzLZ719UC6S/ElGBorFie4OjyRstJzoPaM=;
-        b=xdKEqHNDMH+maFvZjyMXoRBcRdhifJYOHeaFSO+g18sKGR3h3kAyV7BR9HDScNRaCx
-         XM2UQMoqyGnYkgZewI7Po90SAUAEaoiDdJeLkAQtfLEjBb3ktNvSaePrTztlU3/qmilS
-         Ov380ia3pY3q+kz6iveVMVCCggXoNTQcqsJXngKH6D0KROgS9ykVhyH/9MOCmtQ0NOrc
-         g8QvLUPLEfeTlDzYb+MsPoUye1gf1VdW3Wj9qgulUffGUcxcSCfO5AqNEl8B5w6nZUyK
-         To04b9eGClqzOGOTO9GWdmnD7K83QJNu4weSZrbUE6mJgp2CkPLadBESJYJE0iNa4Yr0
-         K1BQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796686807; x=1797291607;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=shR1WDWchNzLZ719UC6S/ElGBorFie4OjyRstJzoPaM=;
-        b=iwllajqGu+CEcXguBy9GSNSMR/iDk1zg/XizWO1mlwroVBRwBs1hAnj+EQSOt9Fzm0
-         enz8AU7uKo4A8B8Jzs8E8heZ3KaNdhpo+QvCJUg3+iwhFnS4q0Z1KNIqoU31Zk36mvg2
-         YJwSiIZFUXd5LBCpbmKmubUHjBe57BJjkxZjXpnfla1DsIZb2thuoQIyxAuEkVzfdAlY
-         3Voal5ek8q4kZl/2xacu04Q/GcgQats0loQTbk+Z/VKnnQRNEv9C7WZFSnIDHesTYqqM
-         Z3Kfnk/F4BQpbAObMnRfO6b81wsYPLVMhseFmGSm84cyJ5CLtdhbZIeiynLOcsAQ8lVN
-         Y4IA==
-X-Forwarded-Encrypted: i=1; AL+hErEnobZutsnPu0QrTAb07gITJG3uBo0SMw5YPR6WUUptGghymn8CKiedfV22Cuj86u0Jxyd2+ic=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/SSl397DngGEdX6R2JMRgW3R2kuQI6CXCuaz5FtqmzQ5Nu0XRE
-	PXcc8o11ils5DIVwyh3EJFsaXWGcpvCcurdHS853sF2rEBj/gufFpp56mtOUXweV
-X-Gm-Gg: AZFdTZcYsueBEGrrqFCv6Vqm8GpcLcPfsOS8ZNB6zkg/JRhYp95bpKx3/r/NDs2S/LI
-	06shB3jsd+vVLN+Ia6YnWNwzvks5BBgqYXClaKigc0y87hrXrucKr1sSNbpBOvDBxQAudhdVjnc
-	PAXi7k7Y2Vr11fbnB0jbVtd/bMcK5bFcJojk/lJ4k6p0/6EeNMuhh2FNy6r0z/GYtxTPGkse/Fx
-	Y5xNrc1ZhlfCS970+uZUeAvy7rjSs5WnaFRrYkDiVm9Uwe9RVboqHFPvgBfxKJni6B96mO5pdZP
-	tRgaoQyGH9geXq/EzwMJMDaX+NadA9f/H3q6u76QkJY6OK16DwYs+rXJaH2opRNhOPRAx1FqXmu
-	BQ/Y5XXMpaSGfutbylJWBSE5WZ/iswsAg1lqSq1qjE6Uye46lAgKlWR2x9ALejiWcn5/4iLJ1O6
-	xurAZVGg5Pf8dzJ9sYHuszSESEH+sUv3qtnp8Jtb+wWMGJZ/Pz0tBLbKChjr45F5gGnnwJBdeRU
-	mXrAHFXVqx+L6qw/lBqUozJJv/M2tx6SQjjPW+m4Yjzat5pnS3UDZ5mg2ALOOGrek/5sRYhO0qD
-	nXpdw22e12QU/x7Agkk3s3aihbjWZP/yAxT30DjEh+epkQr2oWLRdh29KOXolJj8mpeKhIHO5Wc
-	n/D2GzuDGqk8UL+Sl0unCQvA1ZHCtwES8DGyWOctekQf2fo0yA/82DBBJA5gu
-X-Received: by 2002:a17:907:3cca:b0:c51:3cb6:5b11 with SMTP id a640c23a62f3a-c52625e3e32mr800272866b.49.1796686806702;
-        Mon, 07 Dec 2026 15:40:06 -0800 (PST)
-Received: from localhost.localdomain (ip-80-113-117-72.ip.prioritytelecom.net. [80.113.117.72])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b825csm467171666b.43.2026.12.07.15.40.04
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 15:40:05 -0800 (PST)
-From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-To: icb@fastmail.org
-Cc: linkinjeon@kernel.org,
-	senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	gael.blivet@gmail.com,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v4] ksmbd: delete only the stream whose handle has delete-on-close
-Date: Tue,  8 Dec 2026 00:40:03 +0100
-Message-ID: <20261207234003.5659-1-mike.michalo@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261207170958.3058447-1-icb@fastmail.org>
-References: <20261207170958.3058447-1-icb@fastmail.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3KYC5Ul
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4F551F00A04;
+	Mon,  7 Dec 2026 23:44:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796687076;
+	bh=dJS2G0KvEahGTxx1I4WW8+dP9EeK70BfJA+QLkOwzNw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Q3KYC5UlkpHpLxWjyyz+UOsNzrAaXSjRrKowmd/vdMKL0vnCju184tx54w0wpW/IX
+	 YIg+CgeJRucjbQui+x6TLs+8WcAoeDNifMkpeLrzgDjBHJ5i30MAe2BytDcRD6GKGA
+	 ON0uD2fgSMLnZvLgNSK8RyBYzLdbW7QoMA2K80D6d8GD21iZpOeg15Ya5MV76bCMb2
+	 2kJpw/vMNlMD87ssWJ//lVkQ+/L7yc5J7KAAWMBSr9tKZq/MOXuS33XGiCvS6dagii
+	 dmcBqYDyaHM+CZHSpOYXwT4Zen+O2M5cwwIBBHitAA1i8wIYWk7LBOB5OBfvj2qUU0
+	 q45sasGQJb+Pw==
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 7DE06198004A;
+	Mon,  7 Dec 2026 18:44:15 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 18:44:28 -0500
+X-ME-Sender: <xms:zkQXa3zps5fDswar0nLSD-0o9Jes-wQUB0NrKB0CZE3bhvrfpgEpzA>
+    <xme:zkQXa9tW5gdBnRkz0X3cdQX8WnPsX5PB85VEJqWvyhfPZD9jydHVZpbB0WdSOyKvq
+    -5ZTJpLbJeJhWSjNjv-1C9uN-hmlYKgd98Hvoz90lI_Oc5LX-dme2T6>
+X-ME-Received: <xmr:zkQXa4DRe6xYmyX8n4jwU7ijVEsy9nFnAw5S3NDQZSC9d-AxniKtAACkwkk>
+X-ME-Proxy-Cause: dmFkZTEmPx1IE8Arm8eAWMwP6gD31fOGx9kdZz9oRYrLlL1eDy1A/9JMZXHOpsAVL3q/Ym
+    8EWsahI9RuIwG3Wnxkm3us7WQpCHaFy1I0KV42TXvpPRtIegfy1UwrvLXKiVeQ/eM/XU2R
+    4+pItGTXqc7sI+LVoCCRddsL8aygqSb5K412mtuotTpzA3/nDRL6v5UyO6xzvUA7mu2plc
+    2iQbtxkPUjV/js+B3I374omJN1WfHcVR71q3m6NXrabLOPhsDPNqfkM3AVxsyJfoaOQlt8
+    i1l+5r/br0LLHnYc73NKTZYEsur1b4l3lkGtgXZP7mUjlfa+crFK5dAjf33i1ExtSFudna
+    vsdF2Gx/5RFjSaZrwnKcshnN5dLclo2LIQ4kny4n62Dg1+oED5WTrLUy5WjeGQ0Syo2x6h
+    6019o9gJxiQQI20y25OWbFYN/kw/RWRd+s2uOnRZpeVUCx4U83uF+PEZmIQAOZ2wcsViGX
+    cH45vX8vJWBNgBZoFycrfVbUS+C1YUY2MyZ1JKq5V/Oj1F65QJgfYtWo+9HUSDAUfaCgEH
+    wtW/A4xwmwjBEwEOsiXuMPau7MYlbWx2OnKn/MraqLNF9QIwpfHgiXvthgD4wG9O3ZpPoe
+    1mHsyI5vy/4gkO2g5iW3rbtS5ZVIaDNklQj2ImVCv/KkurdO+8i7pz0Q6Rew
+X-ME-Proxy: <xmx:zkQXa38AnoS3UStCznlrIjXURJ_mnEVfTybVD8dGcYjOk7AhhGu-hA>
+    <xmx:zkQXa6RYjnPGY3zwZlfm70dZQn0NpfEIN7u346CdOn3gPY_l_v5w5A>
+    <xmx:zkQXa54-KJm8oW__W6B8C69JPy1D6rRPZyzgdoJqBtmAqo-EyHrTfA>
+    <xmx:zkQXa5ynDgk6TmtJJAL0tbMCBP4Uad-S24PjS99KuKjwe0Icyjw9eA>
+    <xmx:z0QXa_FnEubI9sr7NhoFzvkIoMt6lUJY_ZRHJY1tAfNCJNPRZQz7mBCY>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 18:44:11 -0500 (EST)
+Date: Mon, 7 Dec 2026 15:44:10 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
+	stable@vger.kernel.org, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Re: [PATCH v2 12/31] mm/khugepaged: check PMD support with the
+ folios locked
+Message-ID: <axdEuGt_f7MKnayb@shutemov.name>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-12-9aad65727632@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,60 +121,62 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-fixes_core_3-v2-12-9aad65727632@kernel.org>
 
-Hi Ian,
+On Fri, Dec 04, 2026 at 01:50:03PM +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> A collapse that races with chattr +j on an ext4 file can store a PMD
+> folio in a mapping whose maximum folio order no longer allows it, as
+> the maximum folio order can change once the page cache is empty.
+> 
+> ext4_change_inode_journal_flag() empties the page cache and then lowers
+> the maximum folio order under the invalidate_lock. But collapsing only
+> checks early, in file_thp_enabled() under the mmap_lock, and
+> collapse_file() merely has a VM_WARN_ON_ONCE() that the same race
+> triggers:
+> 
+>     madvise_collapse()                ext4_change_inode_journal_flag()
+>     ==================                ================================
+>     mmap_read_lock()
+>     file_thp_enabled()
+>     mmap_read_unlock()
+>                                       filemap_invalidate_lock()
+>                                       truncate_pagecache()
+>                                       ext4_set_inode_mapping_order()
+>                                       filemap_invalidate_unlock()
+>     collapse_file()
+>       page_cache_sync_readahead()
+>       xas_store(new_folio)
+> 
+> Consequently, on a nodelalloc mount, a write fault on that PMD folio runs
+> out of journal credits, resulting in SIGBUS and an ext4 file system error.
+> 
+> Let's fix it by checking again once we have the page cache folios locked,
+> stabilizing the maximum supported folio order. A MADV_COLLAPSE that loses
+> the race now fails with -EINVAL, like one that starts after the chattr.
+> 
+> While at it, drop the shmem related TODO+comment and just check shmem
+> as well, as proposed by [1]. This change was made possible by
+> commit eb92d97f7e6a ("Revert "tmpfs: don't enable large folios if not
+> supported""), which went into 7.2 along with the commit we are fixing.
+> 
+> This has low urgency, as chattr +j requires CAP_SYS_RESOURCE.
+> 
+> Link: https://lore.kernel.org/all/12bac4614aa4b37490e92051d484f4f2cb215076.1789701677.git.baolin.wang@linux.alibaba.com [1]
+> Fixes: 8a088263a097 ("mm/huge_memory: remove READ_ONLY_THP_FOR_FS from file_thp_enabled()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: rework code; adjust comment and description ]
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> Reviewed-by: Zi Yan <ziy@nvidia.com>
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-I tested v4 on ksmbd-for-next 5144810f9d77, built with KASAN,
-PROVE_LOCKING and DEBUG_LIST and run in a QEMU VM. The share was on
-ext4 with streams_xattr, with two users.
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
-A small reproducer covered three cases:
-- a delete-on-close open of one stream, while a handle of another
-  stream of the same file closes first
-- FileDispositionInformation on a stream that has a second handle
-  open
-- a delete-on-close open of a stream by a user who cannot write the
-  file, while the owner closes a handle of another stream
-
-Without the patch, all three cases fail. With v4, only the marked
-stream is removed, at its last close. The other handle reports
-DeletePending, a new open gets STATUS_DELETE_PENDING, and the second
-user gets STATUS_ACCESS_DENIED. NumberOfLinks stays 1 on both
-handles.
-
-smbtorture smb2.streams and smb2.delete-on-close-perms give the same
-results with and without v4. KASAN and lockdep reported nothing.
-
-Tested-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-
-One issue not caused by this patch, but in the same area: the stream
-branch of smb2_rename() writes the target xattr with flags 0, without
-m_stream_lock and without looking at m_streams. So:
-- a rename onto an existing stream succeeds without ReplaceIfExists,
-  and also onto a non-empty stream with it. smbtorture expects
-  STATUS_OBJECT_NAME_COLLISION and STATUS_INVALID_PARAMETER.
-- the source stream is never removed, so the rename is a copy.
-- it can overwrite a stream that is marked for deletion and still has
-  handles. With v4, that rename still succeeds, and the renamed data
-  is removed when the target's last handle closes. The data survives
-  only because the source is not removed, so a fix that only removes
-  the source would turn this into data loss.
-
-smbtorture's checks for the first point only run with
-torture:samba4=false, and against ksmbd the test stops before
-reaching them, with and without v4. That may be why it went
-unnoticed.
-
-I can send a fix on top of v4 that does the rename under
-m_stream_lock, or you can fold it into your series if you prefer.
-Let me know which works better.
-
-A minor point on v4: ksmbd_vfs_may_remove_stream() follows
-xattr_permission() and may_write_xattr(), but not
-security_inode_removexattr(). An LSM that denies the removal still
-fails only at close. That may be fine to leave as is.
-
-Thanks,
-
-Michail
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
