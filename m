@@ -1,73 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651207;
-	b=5hjbtxQyyNis5h7AvWVpzrveBXlu316Wq7Cqkjc0M6ABunPQwGRoxkDIy5JtLXJBv0xX
-	 h7UuYXDrW/3ZCJuQYlByF/m+Rvr+I7d392dZSOfx8JCPA3/YGGVY3yICoZ21iRIBP0Nmc
-	 W6wkFVox+KdwTa/HzN5gxao29UEvwgMcgp7qK0ihHVn2CcOHWtPeTimIZoSvUWWCtioPx
-	 3xieVunu/mGrMx7LP6IPLbMTrt3SfET8+sCwQOiSqS1/O3z4zG/BJwm8YojxcEIr0bwqj
-	 QcJMfr6g36V3v26UoB/H0vQSGZcGRAe41+7OUUxb2E8VxEKMbO7iSZKKmf2k9+l0CEA==
+	t=1796651266;
+	b=ULmtW1/SxzomHovbd2qpu3y0BP25sHm1miWQH4rRk+ktas8HKMJoXK/uPPUuUF0f1++u
+	 GXnmtPlAWHz38Go+y8wxkV9l3HHjVAi1QX1Hs2bXYOknORj/jc4Xj0pjDVvrQbRkNv179
+	 PHn1kwldYZi8DJAaYMu5Af2buc80nAryxuErw6pNuAmeYviLeH0dc0S5PyW+v6BJFGwxe
+	 WpRZDTDASF+gZ0YwEx/CRFP65VymFPGYgCS/Dsz66qM/BB3nD9qucPf+PVCGWRI/kjBK7
+	 7go4F3Q5WBY04IjUjb1mvkwpnqGpTj+aOzbOZAOpTAKTJQPl2f8+B4QF+xKJkfdhxtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651207;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Message-Id:Subject:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sU9iHZpI+Vg1keqnqUSE/Lfw1CT3igKMpdHu36gOSvs=;
-	b=QpN0uSNP9y0JecEdwQkOWX6QvML2kMaagxf/lsuXvqYDB7lEFxzBZkvT7XpDIB1NGE+C
-	 y4snG9N5js4NujXpumkpfN9gT94eZOFslfmfm8XdACBaTfJTmtrH4/7aChgymBY8eayLg
-	 NxkwpMN4CCGuVTV3WgxVo/9OR4fbQy9sJGWKlky1ZHg4mW5GuF94A2I2SeQil8MT7IHSy
-	 v8P/QfdqjdZCVkF9a3+pRf3LqIVaTA6K98pl3hs+XO1URC4MGV//aMIcHlxrwREtONM1m
-	 fAOtlptIXve+15/SqHIqWdF/cN/KNnDDPN6uzVHPBa96Te8K1XGP2xyHcVvmLdDTHZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651266;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=y4nAB9uZ8Iec/W4yFOP5Go1AGeoktrQQ/PIHNTmHPK0=;
+	b=dwPGJDdQ2GkB33DzZQhbCnQqJMwG5+KnIGC1sCAUdp3xdRNmR0Nfz2LxtEO4gIRukg18
+	 vcblCLjP+anfRaOdt3stdQ05wYT4+kfZVFBhbi7+f0JhZJNW2bdnxWn/p7Xd2i+tq0bgC
+	 x15ZzwDCXrRWWSgiKX1/0PBCQtGwI9Qqj+d8CTLL456P4TKzFOPCZNdgkgx82kR66phq4
+	 rKeWCNRoTGXrLi9pJLZ2gOj+S2x4uWpFnRnszVFHOf3ae8C69HqCNR/LRbo4YgaPTrPFE
+	 IctR7zDU1xXUKZJzyhQPECcH9EIZIc8d/6xgH69abvaNX/pk76RPGt9G5PKkr5bYWnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQe+yEiK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KT7u5wgZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 393FE606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:46:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CB75606A31D;
+	Mon,  7 Dec 2026 13:47:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQe+yEiK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B89561F0093B
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:46:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KT7u5wgZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B182E1F00A07;
+	Mon,  7 Dec 2026 13:47:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796651207;
-	bh=sU9iHZpI+Vg1keqnqUSE/Lfw1CT3igKMpdHu36gOSvs=;
-	h=Date:From:To:Subject;
-	b=QQe+yEiKTZvp1pMquPVFe3vdIyiG8JMrj+BfWdcXHrQ6p6UlvXQNBFHWs1Ipv1UGD
-	 1fkk466G1IWHesv1HzV/DOHUGwXGDcun3R+BpUbKk3bhBknwBt4WXSGHWOa/iKyD0u
-	 uFGNEY7Twuw/k2XnG7jHoM3LtU3nmmDI+SGNy87cHBHzTCrk+CUWLMJ75vEd5fFwx3
-	 7POUSSL4a5lpleRW3v2AJf1aQ4skICeb4zERiDP2XDXJNvTXD/RRRzHtWApBuKu3cn
-	 IOR4jqRYwyt0sD9xPsPnEErPRuFOPaotfATwyk7QUk5d/lAdRoZlHkFwFXRVbTlHvG
-	 h4ELyAShrWltg==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 269A91980047
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 08:46:45 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 08:46:45 -0500
-X-ME-Sender: <xms:xLgWaxLn5ACsYKk7hl7R3fV_SKzNkrIAU6Z5QT1P7GrI_GrUs4TLPQ>
-    <xme:xLgWa39iN4WpNCLmvxeQoJljNlYt1QtwSx20qYn9ZFKmsKk-1s4yPxY5acnhdkpZC
-    Sew6uSD287SppUgjjX2yHLuMMLc8qAx0QlvnVqm0tJm71nRMES3Zrdq>
-X-ME-Proxy-Cause: dmFkZTGBRY03BsX/ZB6k07QIFFMDG0sE7mf6FFWPSPkywGbPJe71INI4F59tfwj0pgCB18
-    x+c1E/q07VgIFmLWsf0TQ+R+6goHVtmNuDO+jIc+heLi0zPQo6eJSVmquyCvtZjDDzXxXi
-    2jfZZb27WROs/n7V1TILigNmqJqAZ3kPCE56qViCrS4T5u6c+wlHkUh8hQ3tyMfQrRgiEA
-    RoM6fDH9/nfALCxrQRHbqsyaUod4SZG09/teRHJU4HLYRpNCIK/paEWQhgOWJw7tB9NWeF
-    HAKsRr+3ZiBXPWNNh1HO+uOrwK8Pw4vNjhd4xwP9okjJromfkxCSYN7fb6GidCerqy0Qh3
-    HyStDgPvXLx6F6V8ElFRXWOKdjB+n4YGTZUQK/syV7FFXKSnFZfak1lrpTkt0ybJe2U734
-    nU6BE/jen+LG5acmtyrxV3m7x0f88FWhFAxjjsFJSkQwmAMaO2yrEqAVERYDnxvIYLr4q8
-    Ow5GUG2IbfG+30Jk99OxouRVq7+ADvvzhPSwt2pD1oSLpNg6vRisVuejQq7J+CJNkJa/An
-    WATWlv9v26OaiTuIYLtr6Nbh02Oc8J5rDq/FhfkjKX02Fq2Sz8cmeCkGWiPde1ExNcHeBA
-    N9XxNhebmSqV2NebuI689lBLYx5YS2l+xED91OHxqzdtNF2+ams5tGrXvgfw
-X-ME-Proxy: <xmx:xbgWa3bFy6tiWHxiNZAzOz1inxnT-DlY5mGhdRxWCDuXPjz3vCMmYA>
-    <xmx:xbgWa2WYaP5oczxntuonWG4Jg5Z3nhZ9-qRZ07LrjBHS4uHDp3LC2w>
-    <xmx:xbgWa22WtP_WdphzNJjunq4XIzzUJGU_T5kwD59HLK3w_ELX65qK1Q>
-    <xmx:xbgWa1bnMBNyKUTs-Dc_D4-P2YEsgVnAJ-vT-8bHDezo08nVHGn1CQ>
-    <xmx:xbgWaxrN8AGi_LUldAAKJ5lL8c2cerEExlKJx287qwRF5juA-1CKkO6E>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 1E961F80093; Mon,  7 Dec 2026 08:46:44 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796651266;
+	bh=y4nAB9uZ8Iec/W4yFOP5Go1AGeoktrQQ/PIHNTmHPK0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KT7u5wgZBReQXggS4rmwke5TWt3njP8UL/doBEWrb3k9A3vXwwpWPXytvT6Obwt36
+	 DaP06KwDQZwzqOMhdAFElLUMVWpDtEMhJFRjuwaUaspit0gayUM7gaW93AX4J+Ffrk
+	 c2+ldXhsUDq5UxZGSDeQBLamsMj3rKtMhVKiInKO1BAChMDWsdfLh2XXBXOt8k6gob
+	 pXtJnQRI1Dp3+tfEizvq93UEud086T7jbj2VtVtrvwZ5JQNoTohVhsxMvyqGq+KmmT
+	 wmOdEL9wlQLzIjN8UyqTe3wOwgF6OdVZEgaaUr5v7tWFXEXycax6UxbSqZaiCt7lk9
+	 xxvTXu3k4JCPQ==
+Date: Mon, 7 Dec 2026 13:47:44 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Qi Zheng <qi.zheng@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, kernel-team@meta.com, linux-mm@kvack.org, 
+	cgroups@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH mm-hotfixes] mm: memcg: move nr_pages on reparenting even
+ when MGLRU is turned off
+Message-ID: <axa4dcVBWx0jZZoK@thinkstation>
+References: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
+ <5373ceb5-3a9c-49ca-b738-7fcb13530f27@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,20 +66,52 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 07 Dec 2026 14:46:23 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: stable@vger.kernel.org
-Message-Id: <8d53eecb-7ca4-45e5-aa7b-9a9c5d4e3cd8@app.fastmail.com>
-Subject: missing backports for 6.12.y
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <5373ceb5-3a9c-49ca-b738-7fcb13530f27@linux.dev>
 
-The following patches were backported all the way back to 5.10.y but were
-omitted from 6.12.y inadvertently. Please add them there as well.
+On Mon, Dec 07, 2026 at 10:53:05AM +0800, Qi Zheng wrote:
+> Hi Harry,
+> 
+> Thanks for fixing this!
 
-aaf3ed0f4629 efi/libstub: Don't replace an existing LINUX_EFI_MEMRESERVE table
-4c86b5f3fa78 efi/libstub: arm64: Don't use the platform register x18
+Hi Qi, thanks for reviewing!
 
-Thanks,
+> On 12/7/26 10:15 AM, Harry Yoo (Meta) wrote:
+> > diff --git a/mm/vmscan.c b/mm/vmscan.c
+> > index a44cdbb30569..63bdf6900aff 100644
+> > --- a/mm/vmscan.c
+> > +++ b/mm/vmscan.c
+> > @@ -4725,6 +4725,32 @@ void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
+> >   	}
+> >   }
+> > +static void __lru_gen_reparent_size(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
+> > +				    int zone, int type)
+> > +{
+> > +	struct lru_gen_folio *child_lrugen, *parent_lrugen;
+> > +	enum lru_list lru = type * LRU_INACTIVE_FILE;
+> > +	int gen;
+> > +
+> > +	child_lrugen = &child_lruvec->lrugen;
+> > +	parent_lrugen = &parent_lruvec->lrugen;
+> > +
+> > +	for (gen = 0; gen < MAX_NR_GENS; gen++) {
+> > +		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
+> 
+> Do we need:
+> 
+>                 if (!nr_pages)
+>                         continue;
+> 
+> With that, the common "this memcg never had MGLRU pages" case is a pure
+> read, and the redundant lru_gen_is_active() evaluations in the loop go
+> away as well.
+
+I wonder how much we care about performance here, but this seems trival
+enough. Will adjust in v2.
+
+Thanks again for reviewing, Qi!
+
 -- 
-Ard.
+Cheers,
+Harry / Hyeonggon
