@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649700;
-	b=gk6E5ajc7IXcZAYHS+8KjxtMUuZ0SfZTkbTRuOx0mPTK55NOuGnPGZAEcfuQ+b8Wy7Ov
-	 Cm0o1zhorRAC24+242XBmJUJTOBremuIcNbbNvShCSuTTYRzgrcffePJn8TJz7A1WF3xI
-	 Z2PelnG6WZqpy+qWOCxQ5TQIhPQwf7J8+udNaMBKZaw9KBJhYF8Z9342W3+iIG+KPdnug
-	 FxTZdCUIJTftD4HuNT7GjOs898wxW+jMIDUbgjeGwcXVIBU6787Foflo4Ms4BwDWir7mH
-	 +oLnjRK7bUBZVh5qisj1nOkW/BxTVuVOZbbFMKWxcwMhISLisQFIyg9V2zRw945AxaQ==
+	t=1796649703;
+	b=grxBVg3Mdd7UrVOC0Ga6gvXI6L2AeAOwia9A9yvA3p+1551QF+pK00R4sxAkwiZ5nhBt
+	 8ceVOO0SiCke7zTOQoBiowfDvuncaTISRR75pzyA7sd2wT357VEaJal0/np2wEBXNH8dj
+	 jG3Hdlqfzdtqy6jswXBIKurkRbzkuFmokz85QLetFKqDtYatTnde5Fb8nNPxjFYb9twj+
+	 HK3c4jTCA2xQtXAuiXEEoiSH0U7n+G7zjqEyR8U1rAiXblollQquOYqu/Un2aZxhgZSZd
+	 jcYYZuNOVMHG9/pQmP4fY6xd1Bpitj/oBKTWG9vk4QuuHq/77L5HsLmekATl8f9NqxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649703;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JVn9c4YJYefz4+036GZDTv/q8/HTIuA6VrlcCroSIo4=;
-	b=IwGkc2lQZX9k7SnZnldJ4rB8NzUEoXEsI6i8ymlwkBd47UKrD64C3xLu4D+CmvP9xkMT
-	 03ney5v2NAamHTJTn7r3A0wJqTibBOuR074y4rlTKR4+g10ZXXL8N+A3x3KBRRsjlZ/k0
-	 LwyG3FLRJSkZ3CLfh09+CA3XB+xh1RwB2NMIRmWFhjY6A7oQ6ANBPXtFqngdnpXuo0LM0
-	 FB0Oruawx70tnf16e1QP1SpcYBIeBzL5ichBuFaO30bVgSEs54zVcaUegJs4CmtGUJb4i
-	 CY9xnGSYfeeylLGajZjqXuUmE31HrvlJ9vO+SpLsXms4BgylPH9k7vPgBrCsa7m3A9Q==
+	bh=9+npZqHMEor5qVuxqpPWjarOfWxYLN4modJ9cmEBa94=;
+	b=BUfL+Uc8jNtneQaJv96xhlKSHpgEsPMlJO1i3+QKEhaxJfLfgr9BhCYY1g/vzyVrKNwj
+	 8UKK8BPUYMAnhh5aldVeEral3SpRhUT0edJGUR2U8m3tnTp0dvU7aDOyPmXON/2ZC8zga
+	 z0B9DrMcjdQCWcB2loBtaQ9t1Ql3PcLlUZyjaikucOkwH4XIjHY2Q9qdJv2HA3bND76qe
+	 MgWPqHDUvPmhoqFMXJGr9pX+FF2QFwwgrCBdlgHLyRWwwE6sWutmwRSVqnFqsYvgyeYl8
+	 OcnCJoJJsWsLy4rGrjjzi45G+hZHc4UWujULWCvzgjC+P9ZBUGzQmgj7/PmtK5qqI8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zfg8z8tB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vFyvwlsI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C2BA606A33D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:21:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524B7606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:21:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zfg8z8tB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E71E1F00936;
-	Mon,  7 Dec 2026 13:21:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vFyvwlsI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9691F0093B;
+	Mon,  7 Dec 2026 13:21:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649700;
-	bh=JVn9c4YJYefz4+036GZDTv/q8/HTIuA6VrlcCroSIo4=;
+	s=korg; t=1796649703;
+	bh=9+npZqHMEor5qVuxqpPWjarOfWxYLN4modJ9cmEBa94=;
 	h=Subject:To:Cc:From:Date;
-	b=zfg8z8tBEi+Mcxng5BB0cy/e8PpaVVCAqA7gxabhe5TyMoijD99eXE3U7DSsDlzE7
-	 QVtIJmDLB6qIhLVJGggRlLkDTg5UsymgUBmc3/TK4mehnOensqkIeJF4hsPCMW37EX
-	 mxectYZ2r/dGgCNIXOIYqLpnPxnF8c8iy9Y7yIDc=
-Subject: FAILED: patch "[PATCH] mm/huge_memory: flush dirty file PMDs before removing rmap" failed to apply to 6.18-stable tree
+	b=vFyvwlsIUqhUZ1zZA+jQzz12KHs5X1UOCvu05RQHO2s2htpPnEw5Te6jf9qTg63dB
+	 4CaV+nQ9Hfm3hbok9i0qhauHTCZFS4OtqaE/BLEnglP1EY7eUM0qquzeokA0omDkrS
+	 BN7LYZ+bssk+/SSGoM7ILvkC4WcTmHE+V1/g83qQ=
+Subject: FAILED: patch "[PATCH] mm/huge_memory: flush dirty file PMDs before removing rmap" failed to apply to 6.12-stable tree
 To: david@kernel.org,baolin.wang@linux.alibaba.com,kas@kernel.org,lance.yang@linux.dev,ljs@kernel.org,mason@kernel.org,usama.arif@linux.dev,ziy@nvidia.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:21:37 +0900
-Message-ID: <2026120737-ocean-stump-7872@gregkh>
+Date: Mon, 07 Dec 2026 22:21:38 +0900
+Message-ID: <2026120738-seducing-relay-1091@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x c818150bf00b0b42ff02bffc6a2c36d4f0ff7a52
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120737-ocean-stump-7872@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120738-seducing-relay-1091@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
