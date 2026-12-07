@@ -1,98 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796627623;
-	b=pPVCBmccY0f9nUATKOqaUzgQEVwSakoux1lI0PlEbSwwRkSslNd+8rHjcLVFH7PCDm1I
-	 KOQsrjfIVwugQq2h8hN6+e6EfZ+17zgOV0G4L1oqPdI1hAAVRiiRfgZSPWTWd1Y5S5Be5
-	 D4KbdDn7WyBul1skyaOTNRAYY3DP568+kwcnxkGmFVeM6eOfids8lvqrUUzHMvMznxqBA
-	 uSkK4o+uhPLEiwkEYulDqXp4QWZ/7UOAl3KXrSpkoqjVIQFgE83LmK2rQM+ztC9QIKu7V
-	 kd8wIEbWE6u8IaAtSIxxhkfxHNPaRvXuNYaafygll/EtzHlevhFry5bduXnXpf4mOdQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796627623;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=0Scy+AeUen72M8B8D3h24H1mxUnhtQxNbiWsdxyExrc=;
-	b=giWk3KpQ8OX2RUJ8kNc4fYVeqkLzLMOqjwS5zfoElQzeKrfOyZK+H2o4X+9iYT/Rn0p5
-	 wD8VA6Nd3XdQHhfpmWJXW3loGn4DHKgnWY9l/enEbW6z0EIAWhke9Ij6WVhrpg7FrjGAG
-	 I1MHBGXB2c5ksmbLM05Lc62aOcsAWuubPcuPQredZQnqtjIMgboKF7LC92MJsrEwHmA0r
-	 bvPd2HTuqFj4qBoEwfhsT/rJiIYMbwwvTVizgpLHKJz7lgJIJO1/688aGnt5OdAbeVFQ0
-	 x6+MNjEdUrpxu43Yuzf275UHA78EIR1P2ZHKj2rPw302730WRNUE5Sgn7b9dSUpg4RQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="BqwN4Wp/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.97.212.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796628153;
+	b=JdSzL/IKRV9ST5PDjuTuvfOZXRa3rF2UloqFxsltXdFsY277oiAMFSslkaVcuLL3Dl4m
+	 mcddKSOcrM0x05+vUB5/W7n8QmviUkHIqIlK12u2p8mvV7uydR41Jrj34V4OtlpZqnCQF
+	 fvRlZZQHb1FvqxlWtjP3pPJVKJwxw42WMDZ5QgZr8FM9w29NX0fYnpETaDWyvAlF25k+9
+	 oi1awsFFrIluWNZXup/jLYQfOD/CBcYy7Wl4cK7eqpmgc+VAT0QSpbll9xg13MzBkeaPt
+	 sj54kh9X5dPUH+q4yFVbsqK7ZTF/Z68E+xdrs5PXIeibsm1m1+PoqFsE5Krfsca2vaw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628153;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Reply-To:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:X-FN-MUUID:
+	 X-Scan-TS;
+	bh=xvNWlCnSDS6O5YLhhV83Z977RKDviZ/1lIduxe0eOMc=;
+	b=cpij1ZS5XiSq1s/jbGAxlheptx1KMSCp9e/r1zJfah+THtt2TswJnGeobUcXwqHAIbgg
+	 Y5WxQcZSmMkh/LnRWLbiWRqOcYlywUWvfs+qtEU3mjhQloDTWBSzOlXz5jZPUM80qxQgX
+	 rVqm7YNaskcBmw3vmrwtpvTgo5qMFbZXPU+Y9CouBLlIACoXQt0EMjR47rJaYPOi6BIKo
+	 GlBQO20pBeWha23d9+iEuJXHry/54wf5u4bDmIAJdM2k27705BtH6+0MwpWKc7a+NV/Tw
+	 CcQq1bfFN+ZMXTICZkgTwrFIS3dZoFwMLmNuZiCybRLqhGqeudi6csvhZtRNDw62mtA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=freenet.de;
+	spf=pass smtp.mailfrom=freenet.de;
+	dkim=pass header.d=freenet.de header.i=@freenet.de header.a=rsa-sha256 header.s=mjaymdexmjqk header.b=vt78BPH3;
+	arc=none smtp.remote-ip=194.97.212.11
+Received: from mout.freenet.de (mout.freenet.de [194.97.212.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF87606A31F
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 07:13:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DF87606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDAD9606A31D;
+	Mon,  7 Dec 2026 07:22:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDAD9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=freenet.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=freenet.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BqwN4Wp/
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5273da69b9so346260366b.0
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 23:13:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796627622; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DqXI4YCe2HZYSCWb6iA51vqXza9AIqrWwpUpQjtG81tVS6+MZiZdHfRDsgg2S2V/rl
-         pm29TGXd8yEYNMFpDm8yWBCTB0qphJetXiAVYVhBi2A98KF6bmUIAY4UfozwpTORvH7C
-         3IuSjvKne4ddcbeqkO09JXYq8pILKgBGV+iINc/Dk5tHNJS7oJiVGOsOnKu3WR5shU2P
-         VVZ1kexMjhcxabQX3Q7ONN284kVxoIZrjAl/Q4c7J03K3arXfxjV4gC1beECtqRb1DC6
-         DuoxFR1vLn8ypxLnwMYB4yYcE+j1SZKvZtSD0phXXIKEfFkQ9tkAxAOHPEEzpccjuJir
-         2UGg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=0Scy+AeUen72M8B8D3h24H1mxUnhtQxNbiWsdxyExrc=;
-        fh=KwtLwrXKgQNotnoXTrhqtRvgZOcde+jGZ4rllfKfTdM=;
-        b=bFTiNes6n2Fu/1BvBw/7fkojGhyeylkyDN27uypOK7f/6vjwyNiqWjR+sVFUf3GVc3
-         7PSkk+TSsFtJ6SkJ6I8YYVMkSRCZzBxwQm8pgG120baVnKpQ2T+poYsmHiNQNSX4Wpjs
-         BRTvOeHvzUkt8x2D6kPiY4ND2V3Cn9bpatxy3lKsY054PrTrPWOAr3268EwCilI1lUG7
-         1IyrSTr6bSol8b5tsoBs2eocXCy2wUms5IZHgmxZKiWEYjH8cov3u0H0HKtMVDDI2Tp1
-         pzvwvQanHzf19qH+YKxKBLFEfpvmn8JgH0yoClLEWDCSGPr26AGB9a6bNJE9scwptcYL
-         VAYg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796627622; x=1797232422; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0Scy+AeUen72M8B8D3h24H1mxUnhtQxNbiWsdxyExrc=;
-        b=BqwN4Wp/RVLmG8HsvOzVadCzEIy3Ic9CvCPAqHuT0xCYVPwSG04JQBCc9mRRHg6kOc
-         Guht5U3BxrGydu1IA/vRYKIRG7IMME9u5PsFtvM32AFWGmKL6/rFqfuZqif82AHjgNnK
-         UPfVWVrqrzQf/L8ji6bXF9diSQVdn9Hs/bhhEp+BSaST7P9PEOS9rU7iPVc2Nqt+5td2
-         oMfvI8zHSx5XYAlvryz1kE4g/GQ2AUQCxWiOK2ToVlqdPUwe47DhZcDMFxAWWGePPVS9
-         jbVDi59TBjUc0u4NY2fg8sHHys9OnuJXF6FKEZftKOz5sYyZT9Z4YxNUD61A95Gu8QXZ
-         uHCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796627622; x=1797232422;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=0Scy+AeUen72M8B8D3h24H1mxUnhtQxNbiWsdxyExrc=;
-        b=0l24jeZtL56UAYG+BQTCdFQ/bSSrnkseu0u3QGARLC8CZkCphK0R2Pn9OwFuRuRQHZ
-         +gB+vpCC18dFn4/yNwLtltc+iMx8WUaPJGBcRUCfXIZx4+Z5bHynG0uMeFfMnD9W7IZM
-         pq5n52NYnyFoDPtBJTDxTV5qeFcyRK95sovodz43+7+ZLuJRkGU18JCmiR82caniNuff
-         tB2Pg2x5xYIXh0/NxWz69MZfAvval5zSL7GSsZ4kqDLNhexLZ1olJuNyXUXaQOT8VTPa
-         JkV7CVkmHTwstuyK0zHfPvw8nNGNjJHHayqEEOKmdALa8Flj9TUKSAop5KbbUmaCHEhU
-         l/+w==
-X-Gm-Message-State: APuU4Z8m6UqMbvgi9D1rbmR7VWfqojH0pkBkSf6ZZQE+YKsRx+BLBVbm
-	pGvhSrzs6OzG4FhqJ8ElwYlFkacpbZJniH+Ekure1W6dY1oxFke0gGnTMrXdJyTd6fvdYWFYxJL
-	ZgyR6sVTdLHD7FhJL8O68WVymPBpRFflgvw==
-X-Gm-Gg: AZFdTZcWFWDtUgVexc83JCgrPKXnERubFTUB0u4yPKzMxccD8EHViTNyTmyzuVzbJU9
-	91/2uC79jUVLbVzLuHADlYZx/0vvyBh0Rsv23SJAeX1Kru6XYLw3W5HhZR/ZhffjHY0Q3Xfwwp3
-	59+qEl6OIPAqRkJQU8H6nx0v7UNPFnY++/BIZ4KwdtOagZZLLbjDtSsmNUcWJ0iikUQyUNBE0Bb
-	VHcDAUC2pUNupOo8IWSFp2K1EF/tKOdan1PTEOhDlKbmCGBWJQILAVZ2wOMsAOW9m8gAQ3bBeAz
-	5N2vDUeVfFOuYiPYY1XNLKsj2zznpaNcEEjfzEUcYMKLzav34l/W9vDghH/1jiY3U0d5Spl0i3E
-	6qN+8y0pCAXJWdLD0KUNtXlZZJsQT7+/3KwhglAhhtPbyGJfJnuvXkIQPgZ12HRN1fccva/RJfT
-	IUi7BbBQ==
-X-Received: by 2002:a17:907:944f:b0:c49:9383:a28 with SMTP id
- a640c23a62f3a-c526247038dmr600562266b.35.1796627621888; Sun, 06 Dec 2026
- 23:13:41 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sun, 6 Dec 2026 23:13:40 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=freenet.de header.i=@freenet.de header.a=rsa-sha256 header.s=mjaymdexmjqk header.b=vt78BPH3
+Received: from [2001:748:400:2319::4] (helo=sub5.mail.fnrz.de)
+	by mout3.mail.fnrz.de with esmtpa (ID hraschke@freenet.de) (port 25) (Exim 4.98.2 #2)
+	id 1xaT3F-0000000Dndb-3U8O;
+	Mon, 07 Dec 2026 08:22:21 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=freenet.de;
+	s=mjaymdexmjqk; h=Content-Type:In-Reply-To:From:References:Cc:To:Subject:
+	Reply-To:MIME-Version:Date:Message-ID:Sender:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID;
+	bh=xvNWlCnSDS6O5YLhhV83Z977RKDviZ/1lIduxe0eOMc=; b=vt78BPH3QyYU3AL89zAWt0hRwv
+	/NeES2cBDZvzL/DJgq6wKTE8tueLEE/AkAgIsMuZGaoKoKMUAEfdvxPcTDLaZRtkyjum2b0rRa0tr
+	WEpQSPYSC4S8T/KwpuSO0rZrfodRNDYwxqj7nJZNReoR/Aywj2kDvDr7Gm4hj/HZf5LmV0mBQLVxF
+	j5qjQGtefunVwav6Ld4QbVEbUuiT3lofbzslQHnFl7GK4ejN8PEh4jHXygRMQy9e0dLtweF+v5FZu
+	JHLqF89IuK2dMibbcjbvnk9pM0SOmvVRbwUZPVuTpIxGodWtzajAb0LwysODdZrjW/KAkuKzYZA2b
+	C8CDe6Qw==;
+Authentication-Results: freenet.de;
+	iprev=pass (ip-109-41-112-111.web.vodafone.de) smtp.remote-ip=109.41.112.111;
+	auth=pass (PLAIN) smtp.auth=hraschke@freenet.de
+Received: from ip-109-41-112-111.web.vodafone.de ([109.41.112.111]:34596 helo=[192.168.178.20])
+	by sub5.mail.fnrz.de with esmtpsa (ID hraschke@freenet.de) (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (port 587) (Exim 4.98.2 #2)
+	id 1xaT3F-0000000DUE1-2P6E;
+	Mon, 07 Dec 2026 08:22:21 +0100
+Message-ID: <c204f41b-0f43-478b-8607-2accbad09f59@freenet.de>
+Date: Mon, 7 Dec 2026 08:22:17 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,102 +67,167 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: zhiyuanzhang912@gmail.com
-Date: Sun, 6 Dec 2026 23:13:40 -0800
-X-Gm-Features: Aa3M54r4EHX36Hdk6jAFrNzxa0t7HXd7LOzKoMdCDqiDE1zX-pViAmZB1GjFf-8
-Message-ID: <CAPzyDVDR2shzd8EZH6bqso=5P13Rb46basYij_3_FCgAeo4Xag@mail.gmail.com>
-Subject: [PATCH 6.6.y v2] ocfs2: fix kernel BUG in ocfs2_page_mkwrite() when
- write_end fails
-To: stable@vger.kernel.org
-Cc: sashal@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Reply-To: hrprv@freenet.de
+Subject: Re: [PATCH 7.3 338/742] drm/i915/cdclk: Ignore SWF18 in SKL CDCLK
+ sanitization
+To: "Barry K. Nathan" <barryn@pobox.com>, Sasha Levin <sashal@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?=
+ <ville.syrjala@linux.intel.com>, Mika Kahola <mika.kahola@intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ regressions@lists.linux.dev, hrprv@freenet.de
+References: <1909629e-0e1e-4642-93b1-1996459f7616@pobox.com>
+ <2026-12-06-1-daily-reply-0018@kernel.org>
+ <09aed2a3-bf4e-43b0-822b-f0dffaa86207@pobox.com>
+Content-Language: de-DE
+From: "h.raschke" <hraschke@freenet.de>
+Autocrypt: addr=hraschke@freenet.de; keydata=
+ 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
+ enBkuYbi4WcN/fiwEsdKKQ==
+In-Reply-To: <09aed2a3-bf4e-43b0-822b-f0dffaa86207@pobox.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------cV4O21Qn4KdaEvyTCe0jE9Dw"
+X-FN-MUUID: 17966281410BCEC745A55AO
+X-Scan-TS: Mon, 07 Dec 2026 08:22:21 +0100
 
-commit 5158f371faceb185235ba42882e67a840cfd7f48 upstream.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------cV4O21Qn4KdaEvyTCe0jE9Dw
+Content-Type: multipart/mixed; boundary="------------X2U3aXBH02nCD10oApeqi0Fi";
+ protected-headers="v1"; hp="clear"
+Message-ID: <c204f41b-0f43-478b-8607-2accbad09f59@freenet.de>
+Date: Mon, 7 Dec 2026 08:22:17 +0100
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Reply-To: hrprv@freenet.de
+Subject: Re: [PATCH 7.3 338/742] drm/i915/cdclk: Ignore SWF18 in SKL CDCLK
+ sanitization
+To: "Barry K. Nathan" <barryn@pobox.com>, Sasha Levin <sashal@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?=
+ <ville.syrjala@linux.intel.com>, Mika Kahola <mika.kahola@intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ regressions@lists.linux.dev, hrprv@freenet.de
+References: <1909629e-0e1e-4642-93b1-1996459f7616@pobox.com>
+ <2026-12-06-1-daily-reply-0018@kernel.org>
+ <09aed2a3-bf4e-43b0-822b-f0dffaa86207@pobox.com>
+Content-Language: de-DE
+From: "h.raschke" <hraschke@freenet.de>
+Autocrypt: addr=hraschke@freenet.de; keydata=
+ xsDNBGeTQAoBDAC4fut7xSV9IhAp6qnfyEhytdDHoQ5Vl5Nt76MjzZpi6UVHLqQzf6JESfDz
+ GtYZdUJFYGdkVdfSDjdpe1A+5Aav47eOxsmez4T3oBrWUDL/BMAwgMgwUhqy93FLSISn0rCc
+ y/V66lIbi2pYNhBXYW2aAwMEgGzWdtcDtFT5tXGZ4uQt+KA3UT9LD+gabgLdqhBgyMxZielj
+ 2qRKtRoFuFPwfMwi5zQDpWe+od10mhrecSn17uv3u8a8wWxAbbNm9YN31lDoFHZC6hWUAd6z
+ nlaFZHaBTlabtIdKI8VINP67OOdaLMcs+hGHGtlo/4ctAITAEvJv8owhszhPHXM2AMPon8rN
+ jegeI1Jtl3/gObsg46XS/UJjv/pZSxGA503exRXRNWE2aLMb884E7SeYb0nw1ap2UtLbtXsv
+ K7CWosEwT6sZO9RUwz45HQVpC7uxgf4Dssqn62PI9N76CQaWcEf+ZEayiiVufCKr4qwdPd/6
+ ZO5xJ6lk94exHP6sEDq2OcMAEQEAAc0faC5yYXNjaGtlIDxocmFzY2hrZUBmcmVlbmV0LmRl
+ PsLBDQQTAQgANxYhBM0kG8/Jwi/vc/sG8pMeNLgoP581BQJnk0ALBQkFo5qAAhsDBAsJCAcF
+ FQgJCgsFFgIDAQAACgkQkx40uCg/nzVKPgwAqAZ9Yhqi3/xhe6ICt4lgJHvglz3JopbaFJGt
+ r8wOdRHffSB3QRFmG4LgdcIHkr6nSXtSW1Nho66Vw0hxtsnM8kkO+pmvwuKUzJMEbe3UcXT3
+ +dRJBNb/ojwf5kOgUbuDCmXc8by2dLjqBW2qBh9JWPihANUoNXYE0DCP3+xk67O0YchxxUM7
+ 1KSdtb5I3NHR587HUtU3uzSXUUe4nsPAi7w0d0TnisgCkb3YWS2AOYp6oKZ7tKikysO1I0nb
+ 52XUjLR+kwLPkQrTRuNgcjM19zR1fWhQyycAs4/vL8VPaYhjF/Il50kY3+bbdUJj2mLXbBEa
+ 6o6VYYd9w8xXsk/rO/FWArE/Xr5qBKB5AhtxbjLvAZU7uPa74O6o7h4Tk8y4ZAM+nbywxq57
+ XM4u9K7hLLHPAFMsjt73I0tizqq/ithVDrVP+newttIdct8OMoYiCtjIDBvr+wkjviWgS0PT
+ zlFSM8d44tInLlxIni0iuxXn3dyes/tJdzQC9W3T4qGnzsDNBGeTQAsBDADmEXE8DrMr1k+4
+ NIvAL8iQ2pV6zPEsuiL/inphw1KcQEMrQ81bX3kCoR+CRI0nm6HgFo+dMumG4yt9zLqvjVri
+ YaMQm9F+SNsjoSaiUNe581JgSud2qT8xKeiB/NxdHBwYr42o+5Ja7I1MogEl6e7fEQEZ/Vz1
+ phXQXRfvNoQhYHuTnUCYSSvrvuhTsYimLnxa1cCJiZlpUHPQLwasxGfIQY9TrqSSwYdO7tSv
+ Qvu2w9xa0A/SzhQ1Xq+4JXPTsf0mRCAV5k0vFsaY/ICqvpgUqkTG9nuEOu7HkVPB0LijsDjM
+ QYW9YrB4nxUMa+AjQkgb2/905ZlyHO0AzMPcZE1iQNvwgiM+03VzPbZHHIhG1UMRONBVXxF8
+ MdVLJz381JwiZZg+T83h6Em53qzU6Xfdev3uoKwMKfrqfkgm/EEQzWsauEPtf8lULDiOY/4f
+ 4OJu67BPrymVF5TkUryeows0I+6GWEIf79vkcdYHPNjfUNjSMuVi8BXkOdzCD8vDGrMAEQEA
+ AcLA/AQYAQgAJhYhBM0kG8/Jwi/vc/sG8pMeNLgoP581BQJnk0AMBQkFo5qAAhsMAAoJEJMe
+ NLgoP581DlML/jemAoOuPuQCa84N9EPeF5QE2LpE7o42OBWBMvntJwFNC8DC37O6Hbjvaivq
+ qbJB0lW4xeNNBRISHb1sMsZJqhbrGyj9JshfDKZWaMuolc47I3uGbxZoy2IbG+4sQVgkepkC
+ 1iwHWQ+tA9emUeans0SqDmj4PVg1p8B4Z1sc+CRyzAECX4JnR+ePE5iPJOf9Dzp/FkiMY78h
+ 39bNceR+F9uGjruVHJXodb8R/XlKLR8XBaewKYlgPf/J7zqfL9OJkxnhexwXBwj3Nn2iHLhi
+ O/K1dtagScS2yhAMEv2LMdbvYWII4bEkhESVeJmh15PHw5YfITWqLJum4OjnuAu1URC75aPy
+ KN6pEdcLzFt+oNBxiBldHLWIDuZW02+GrnqwF41dZguvfa5uQ6DA8QL+uJ+ZRf7Kg/vBaKeS
+ l1DD/alOK4bS6IQ39Yzd5tlX///3KIztywpEwpzvpWidWCn7bQIe9bzVXJGGwovKZj+hgp0C
+ enBkuYbi4WcN/fiwEsdKKQ==
+In-Reply-To: <09aed2a3-bf4e-43b0-822b-f0dffaa86207@pobox.com>
 
-syzbot reported a kernel BUG in the ocfs2 write fault path:
+--------------X2U3aXBH02nCD10oApeqi0Fi
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-  (syz.0.17,5578,0):ocfs2_write_end_nolock:1945 ERROR: status = -30
-  kernel BUG at fs/ocfs2/mmap.c:106!
-  Call Trace:
-   do_page_mkwrite+0x147/0x310 mm/memory.c:3879
-   do_shared_fault mm/memory.c:6145 [inline]
-   handle_mm_fault+0x1a53/0x3750 mm/memory.c:6943
+SSBhcHBsaWVkIHRoaXMgcGF0Y2ggb24gdG9wIG9mIDcuMy44IGFuZCB0ZXN0ZWQgaXQgb24g
+bXkgTGF0aXR1ZGUtNzQ4MCANCihTa3lsYWtlIGk3KS4NClRoZSBpc3N1ZSBpcyByZXNvbHZl
+ZCBhbmQgbm8gcmVncmVzc2lvbnMgb2NjdXJyZWQgZHVyaW5nIHN1c3BlbmQvcmVzdW1lIA0K
+KHMzICYgdW5wbHVnZ2luZyBhbmQgcGx1Z2dpbmcgd2QxNSBkb2NrIHZpYSB1c2ItYykuDQoN
+ClRlc3RlZC1ieTogSG9sZ2VyIFJhc2Noa2UgPGhyYXNjaGtlQGZyZWVuZXQuZGU+DQoNCkFt
+IDA3LjEyLjI2IHVtIDAzOjUwIHNjaHJpZWIgQmFycnkgSy4gTmF0aGFuOg0KPiBPbiAxMi82
+LzI2IDE6MjQgUE0sIFNhc2hhIExldmluIHdyb3RlOg0KPj4+IGdpdCBiaXNlY3Qgc2F5czoN
+Cj4+PiAjIGZpcnN0IGJhZCBjb21taXQ6IFszOWZkYzk0ZWNlZDZmNDJmZDI1YzIxZTczNDQw
+MTIyNjJkYzc0M2MyXSANCj4+PiBkcm0vaTkxNS9jZGNsazogSWdub3JlIFNXRjE4IGluIFNL
+TCBDRENMSyBzYW5pdGl6YXRpb24NCj4+Pg0KPj4+IFdoZW4gSSByZXZlcnQgdGhpcyBwYXRj
+aCBvbiA3LjMuOCwgdGhlIHNwbGF0IG5vIGxvbmdlciBoYXBwZW5zLg0KPj4NCj4+IFZpbGxl
+IHBvc3RlZCBhIGZpeCBmb3IgdGhpcywgImRybS9pOTE1L2NkY2xrOiBJZ25vcmUgdGhlIERQ
+TEwwIG92ZXJyaWRlDQo+PiBiaXQgb24gU0tML2Rlcml2YXRpdmVzIjoNCj4+DQo+PiBodHRw
+czovL2xvcmUua2VybmVsLm9yZy9hbGwvMjAyNjEyMDQyMzE3MjAuOTIyLTEtdmlsbGUuc3ly
+amFsYUBsaW51eC5pbnRlbC5jb20vIA0KPj4NCj4+DQo+PiBJdCBpc24ndCBpbiBtYWlubGlu
+ZSB5ZXQuIENvdWxkIHlvdSB0cnkgaXQgb24gdG9wIG9mIDcuMy44IGFuZCBzZWUgaWYNCj4+
+IGl0IGZpeGVzIHRoZSBzcGxhdCBvbiBTMyByZXN1bWU/IEknZCByYXRoZXIgdGFrZSB0aGF0
+IGZpeCBmb3IgNy4zIG9uY2UNCj4+IGl0IGxhbmRzIHRoYW4gcmV2ZXJ0IHRoaXMgb25lLg0K
+Pg0KPiBJIGp1c3QgdGVzdGVkICJkcm0vaTkxNS9jZGNsazogSWdub3JlIHRoZSBEUExMMCBv
+dmVycmlkZSBiaXQgb24NCj4gU0tML2Rlcml2YXRpdmVzIiBvbiB0b3Agb2YgNy4zLjggYW5k
+IGl0IHN1Y2Nlc3NmdWxseSBmaXhlcyB0aGUNCj4gc3BsYXQgZm9yIG1lLg0KPg0KPiBUZXN0
+ZWQtYnk6IEJhcnJ5IEsuIE5hdGhhbiA8YmFycnluQHBvYm94LmNvbT4NCj4NCg0KX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXw0KDQpEaWVzZSBF
+bWFpbCBpc3QgT3BlblBHUCBzaWduaWVydC4NCg0KDQoNCg==
 
-__ocfs2_page_mkwrite() calls ocfs2_write_begin_nolock() and then
-ocfs2_write_end_nolock(), and uses BUG_ON() to assert that the latter
-returns the full length.  But ocfs2_write_end_nolock() can fail: since
-commit 7f27ec978b0e ("ocfs2: call ocfs2_journal_access_di() before
-ocfs2_journal_dirty() in ocfs2_write_end_nolock()") it gets journal
-access to the inode buffer again, because the handle may have been
-restarted since ocfs2_write_begin_nolock().  That fails with -EROFS or
--EIO once the journal has been aborted or jbd2 has seen write errors
-on the device.  The syzbot reproducer gets there by shrinking the
-backing loop device to zero with LOOP_SET_STATUS while writing to a
-shared file mapping.
+--------------X2U3aXBH02nCD10oApeqi0Fi--
 
-Handle the failure instead of crashing.  ocfs2_write_end_nolock()
-leaves the mmap folio locked, because ocfs2_unlock_folios() skips it
-when w_target_locked is set so that it can be returned with
-VM_FAULT_LOCKED, and do_page_mkwrite() does not unlock it either when
-->page_mkwrite() returns an error.  So unlock it and fail the fault;
-the faulting task gets SIGBUS, like for the other errors in this
-function.
+--------------cV4O21Qn4KdaEvyTCe0jE9Dw
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
-For an mmap write ocfs2_write_end_nolock() returns either len or a
-negative errno: inline data has already been converted to extents by
-ocfs2_write_begin_nolock(), and copied is equal to len.
+-----BEGIN PGP SIGNATURE-----
 
-The BUG matters for local mounts, where the filesystem is expected to
-go read-only and keep running after a journal abort.  On clustered
-mounts ocfs2_abort() panics the node anyway as soon as it notices the
-aborted journal.
+wsD5BAABCAAjFiEEzSQbz8nCL+9z+wbykx40uCg/nzUFAmsWXqkFAwAAAAAACgkQkx40uCg/nzXL
+UgwAjb9ysCT4ESghsnzKQCbJn8QFrK58H6obFBO3Hyu2oA8+le1RnojRfHL/46kCTQOv3y0xyhrk
+dlhy1A847wVlEbcsakH/Tn0zVP6ZKlCGDZk9v2rw6AUiD45sJIFrIrOm00oL3JWs3FFQ5Qj/0nEg
+WOz5ldw4bcp31nkv9EB0zGp6cYRUtS4LP2/3BVHQhoY2Ho84/HF2v3YocwapxVHCPa79ET1eTtlC
+l+F2sJRQgrsfvGkwZpweZRwg//ixHLxkVmn4nUbv3ZE5LlVyYtk/y4zlB82twp11b7rvCJ7DHZUy
+NPKNumVjdPRCaajqk8pPKXE0rYcLjEzgPWJvkltpnChZlZaxkEwN2kC93vIq4xrH2ZMfZP7aqPue
+bJ+HJaUsSaSfCaJes9dW4NKbINaGwumAE7vZ1qWhOmOF3Tmeq90yIoaMXu/s0SlcqSi5ATzogu5Y
+wfyp0OSgILkZpGQ/etxTxoM/Ua9Lr1jiSAu4xvuMEWD7Et70kjxZ9nU8zAO9
+=XH3w
+-----END PGP SIGNATURE-----
 
-Link: https://lore.kernel.org/20261111023444.22688-1-zhiyuanzhang912@gmail.com
-Fixes: 7f27ec978b0e ("ocfs2: call ocfs2_journal_access_di() before
-ocfs2_journal_dirty() in ocfs2_write_end_nolock()")
-Signed-off-by: Zhiyuan Zhang <zhiyuanzhang912@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: <syzbot+42984127d45ad96219de@syzkaller.appspotmail.com>
-Closes: https://syzkaller.appspot.com/bug?extid=42984127d45ad96219de
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Reviewed-by: Heming Zhao <heming.zhao@suse.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: yangwenfang <vicky.yangwenfang@huawei.com>
-Cc: <stable@vger.kernel.org>
-
-[Backport note: use unlock_page() instead of folio_unlock() on this branch.]
-
-Signed-off-by: Zhiyuan Zhang <zhiyuanzhang912@gmail.com>
----
-Based on v6.6.163. Built and booted on x86-64. A MAP_SHARED write
-test on local OCFS2 passed sync, unmount, remount and readback.
-Error returns were checked with a userspace stub of write_end and the
-page lock. A live journal-abort test was not run.
-
- fs/ocfs2/mmap.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ocfs2/mmap.c b/fs/ocfs2/mmap.c
-index b9c4d3813563..5978c34ea43c 100644
---- a/fs/ocfs2/mmap.c
-+++ b/fs/ocfs2/mmap.c
-@@ -103,7 +103,17 @@ static vm_fault_t __ocfs2_page_mkwrite(struct file *file,
- 		goto out;
- 	}
- 	err = ocfs2_write_end_nolock(mapping, pos, len, len, fsdata);
--	BUG_ON(err != len);
-+	if (err != len) {
-+		/*
-+		 * ocfs2_write_end_nolock() keeps the mmap page locked so
-+		 * that it can be returned to the VM with VM_FAULT_LOCKED.
-+		 * On failure nobody else will unlock it, so do it here.
-+		 */
-+		unlock_page(locked_page);
-+		mlog_errno(err);
-+		ret = vmf_error(err);
-+		goto out;
-+	}
- 	ret = VM_FAULT_LOCKED;
- out:
- 	return ret;
+--------------cV4O21Qn4KdaEvyTCe0jE9Dw--
