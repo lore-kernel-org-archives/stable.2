@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796623056;
-	b=qUM/U6ITz47pU1+UOPtPonhxC3KD5cc7K+DYcpJCA1YlhXqPGI5xcE8vLJuG2XV5+lql
-	 r5jsQXzdKSZNUnyIX1OVAIWIMqIGlYXTUjwUG6qOkZwHXdxoadNWsi607qM8jAUZgap7m
-	 Mfd9xxiA5LkY8G3HITvMzfXoC9HiKHDwhUu6SKQ9An0UhTEQUd0GFQzL1uOhedhR9/hg+
-	 aB0P4oLuatJDel/L5ZUypcT97FUT6Tciproox8F+6kFAuiwWkM/cudquUwIkix5hHKskL
-	 PgKEtzUS3U+4JGVM8c0ql5+X12HqGuiFCmknvZ1WsElNKAdEQ3i6CsDJAthi76c+RTg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796623056;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:CC:Subject:To:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=Qs1E2+m1imML3P/4TQrW/lS5whJ+DZS6yMWCY8M6P1A=;
-	b=e1/kt1Bw/zxDDwn16I0W+aTzLCstFTHAxpU5g1MrRlAqGNyBlrpYuEPmmGYTnfoANaeT
-	 b+tkR+OaYkxcXsllETo7Qm4hEvmSb++GccxXa31xhWLkKxmmPPj/xgruscDq0D251Tk0f
-	 TH7qLecoNk1dQfvWyqhUVuw+G1T/OeOjjSjCGH03Co3oidgUldpz9jGFnTYyg4hzQqvd7
-	 /x0ybm73BtBZV7/eDAXzh+J/9+qb78F/xImJMqKcBfg2NdaCLq22mtxbQasiMPcjsK/TV
-	 4wQvOeCsxIduDK/v7AmzIEGM+JnpPpsqsWC1AYeCuoPD6JA9PMt7oi7foAI/OSuadiw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=k2jhHqD5;
-	arc=none smtp.remote-ip=113.46.200.221
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796623128;
+	b=eIqB553nrXeWX84X65sl0QuiKcCofNPuq0Lqe5+XSvlhrcD4b1UdFpBfzfnOAOTl2Xhd
+	 v6VZlk9104iDHcy4TIWL4AjHJFRwvmhcsc725Fh1vzgukYG94rTMNIegseh/h4wzZFeWp
+	 SIdVVLZoazZ0rh1yjpYzLfgZELvb7j7Rkz0YubTJHysCIlEDegdY8lB1yAXcfkb3Uh0+T
+	 IFiZbqFMDnAsjpY+3TCff2huoA0f3lXyuLtQ4naDea4J0rJpMmqvNswYrkrNAz6XzjYxg
+	 XkPI/QCXRsD2PTff771+quIghkIfbfyQhpHSah9LtV8vc3rGxOxzXlOP5Vdqe53T8Mg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796623128;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=DU4zCPf7LCQNw2db6eJj9EeRzfP9jzWe9aWoR6rvYio=;
+	b=IRAbpf1wVmVoK2YAaRakIlJ5JXd/2my0yqOjUPDT/XQuHRhSsXY4KSJ4Fzx7+a4xxwfR
+	 LA6zN8uE6PSXFeDiPehPJWgCPQmIPdgvU67PyTTSFQllPUscJycsqwvaGuWmGXxoFlLv/
+	 hXbdu3WbjOzCOSEdfqUqG8Fe08MhMAuQtkdADD6u2sX5ionw7Ja6Q4rlbKqNHjX210fxT
+	 U38CFALhjQw0dVCLNOyOG178R42Me7b1tIKKnZhUzdLAg9Ziet2XoZyE/u/BAxTkJgetJ
+	 v4s8DdOX6OZ1fwbXt2x7yUx498zfGAJdsiHS+id+oFvcxEJEj/d2FSP/XyxXtkXE6fg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lB/Il5Xq";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B5A9606A31D;
-	Mon,  7 Dec 2026 05:57:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B5A9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EF51606A321
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 05:58:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EF51606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=k2jhHqD5
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=Qs1E2+m1imML3P/4TQrW/lS5whJ+DZS6yMWCY8M6P1A=;
-	b=k2jhHqD5fIMQ0bTIKbpGmUU6eCpAvNjP2plvNwNGEibBw8DmqWi/YmSfzyJhVMx8+KpvtsK2t
-	gJOaB1RQSpMVKlTEH+NrB8b0u4YwEbD8EW+OOaQd6H0A1lClgKKkEOE9gg1XnPlDY9zxmwzVydd
-	YxjJTnOG+dS7nnpj0VUlXpQ=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jjWYV1vX6zRhRy;
-	Mon,  7 Dec 2026 13:55:58 +0800 (CST)
-Received: from kwepemo500018.china.huawei.com (unknown [7.202.195.199])
-	by mail.maildlp.com (Postfix) with ESMTPS id E6EB640537;
-	Mon,  7 Dec 2026 13:57:25 +0800 (CST)
-Received: from [10.67.121.233] (10.67.121.233) by
- kwepemo500018.china.huawei.com (7.202.195.199) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 7 Dec 2026 13:57:25 +0800
-Message-ID: <78a075ba-2810-49df-b9ef-b12fb0708122@huawei.com>
-Date: Mon, 7 Dec 2026 13:57:24 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lB/Il5Xq
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5545be03b2so180025466b.3
+        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 21:58:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796623127; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YmnobxWzm8gVFmn0ZDr78m3nQv9jFBhevREtAuVNw/KUoO7yjMrHkdV5v4V0GeoHRh
+         Z+fVz8G7SRUvBVihtIymWs3XOL3Yohvcv5J2PMqF8PnK4AFPyBPs7Q+DLa47J1Vlz+pr
+         /VTu2q+GqrGkl+4b1xt2r8TGGxe5PHI/+RRhI/IJNInu7IERXf/ZB8oI4HqY3kb8WX7m
+         v3UqoYOzJfldbHYU9ubjeGksSFe9PxMGV7oS+2C9rQ9FdnKK3wYygVTW1Gi4Yiq4KTdN
+         g4g+tGm2WWFhjlmUwSL+Xjq0I+PZ6ukmxsN4F9TuudGVhWs/s4FWLF29abEpp8izKJ+9
+         X7Bg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=DU4zCPf7LCQNw2db6eJj9EeRzfP9jzWe9aWoR6rvYio=;
+        fh=ImICf/qsnlRoVruq/s1MiP6C1v8KgUHEp6i9f0PxLM0=;
+        b=OqzanVWP675YESqKoMxJ82ToVQIl4PpEjZiU0lyX7yL/uynbVBc2oX+TFpOdqEIDI/
+         0D2zbxIVmVDZ8cFAVzoeDwZdbgEPDP6zhOLXE10dVEaqBfk2E/PLleh8zgWZuLIY7T4r
+         W27L3zq3QctU6W9EZQXxOHMM/05I9Iycu27Sslls4E4uNHqOPnzGO8CViRGQJzCsM9VH
+         UhBj4kpua6BS7LCvh2h3/xfl1RnLf+eU+/MEBs0y4gUMD22BEX/21Naj4yivLMC3vAMY
+         NZvsUxKtSCKB9QaLrFiUHXURqOVq6VnIjcq+UTfXVNA/p8TwlgZY/8PhE5f8VS3RV4WS
+         zbkQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796623127; x=1797227927; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DU4zCPf7LCQNw2db6eJj9EeRzfP9jzWe9aWoR6rvYio=;
+        b=lB/Il5XqvG6aXEivl9zctZnktrHll5SrORMvLcK0ylh07/fDoGitp4MR93R25ykiTS
+         pg8W53czMK9/LjX/ZTJf+0rIE5vRzyJtHVDmlS89iiag/E7U8uAk0D25yhzXxB2J3jzD
+         rIipO85EYSzxsx2xS4Kypgy8OgDzy8FHG5gsQ0RnHrG3CE7I9u53EveuQ5H4Y0E2CgVT
+         9Qo05/jD/fpdSRsZdQ/RKlUWvl5MN87aPkB+pxqzFiaqdZKd2wAwqRQNAAwJWnBrgbt7
+         faKl5HshHE3++fl95Y9JiR9/mBK2bhBdRKlfiEQ9YxWiA5ObhwUBH4QTwXh+7scrHSTZ
+         vwBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796623127; x=1797227927;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DU4zCPf7LCQNw2db6eJj9EeRzfP9jzWe9aWoR6rvYio=;
+        b=MkfvH/gzf4cbVmkoxui+FJFH7P9gnx9Hn7QI3Pi2skJ55mY2n81cb2/XIo2wSHWJGu
+         dex8Fb0oX309CcEEsPWuFUmYInKoUOwkXWlKmGh31SqmwgNToe1Bjc1cdFgvJzk/UYn/
+         S0AaGppYWimyGXQcX62fQy+nE7646Jnmvq5SdNvqORqSm5ULpUdx+wffAEv/jEJJGnkD
+         oRTH2EPgzckj4cXGbR9kLg7ho41+/lxvz5WS8OD2c1LNA8cw6v+BKV5NhZEj5oIm+F9a
+         s/LIK6UFZI5O0DEldiio6md3bvFwdVkWy/GgEdss6iKC62zkOwFuSUE9vRWCSdsbzKW2
+         mq7w==
+X-Forwarded-Encrypted: i=1; AL+hErGj+w33L+RxwnLZ6Phmp0/paUaKiwZtQ0c3goYk6fAVmRjMX8Jht/WcyCp+qkTtyrpw+knG8I8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/4bjUQ/CIgjsmsxLVa42/5+0BetPow6JZnlZ0IPfZkSzdFT61T
+	DBxSre0s1ayQjtUxONZHc07AyFynEFi/ygF8SWanx6sHRuqgOLICsE2n8Ca5mZeUQG1ivoINAGX
+	fnkY/xh4qq/9K4kRtKIDUBQT4w/rints=
+X-Gm-Gg: AZFdTZcMSd0ZbSynMD9UI3YIsrOf5q/w/VXFstHALdao1fxzQR1xMP5H6cLOf1/PSSM
+	QStuujQVwIJPyN177QbaT1s6U70kywQZKTvNyf//3D+iOX7XnTgHWuR+DvrLbTzmZ+8esNvnNnA
+	d0juoUVlvp8b1WyJ7CEbYRmmP8m9QCG/djH8k6X1GWIZ0F99CFK2v86edsuFKDfdG2I8MfOIftp
+	R/7XgRl2XhRJr9motp0eaF1vaU2jli4n7y6rG1UGIQRZYXXm/SOPwwrZ/WPOglN7LAd4Y+Rl6N+
+	7x82JeTP71+XX4d0p0B6jooCuozwjsFoVOP2lbgzFw6q/mCwzF4QSLhVfLahbslI7h7LjCCGlpe
+	enBwaIYelpZ+6ZUON7Buoo1JNkfd9kW/51wSyMw==
+X-Received: by 2002:a17:906:d555:b0:c51:24a7:deb7 with SMTP id
+ a640c23a62f3a-c52619f67b3mr577663266b.3.1796623126657; Sun, 06 Dec 2026
+ 21:58:46 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,54 +104,34 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-CC: <shaojijie@huawei.com>, Frank <Frank.Sae@motor-comm.com>, Chukun Pan
-	<amadeus@jmu.edu.cn>, <netdev@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH net] net: phy: motorcomm: Take the MDIO bus lock in the
- YT8521 LED callbacks
-To: Praneeth Balasubramanian <praneethb2002@gmail.com>, Andrew Lunn
-	<andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King
-	<linux@armlinux.org.uk>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>
-References: <20261204184945.1687040-1-praneethb2002@gmail.com>
-From: Jijie Shao <shaojijie@huawei.com>
-In-Reply-To: <20261204184945.1687040-1-praneethb2002@gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemo500018.china.huawei.com (7.202.195.199)
+References: <20261206141144.713822-1-r772577952@gmail.com> <179656663468.3307.11499309691064967391@kernel.org>
+In-Reply-To: <179656663468.3307.11499309691064967391@kernel.org>
+From: Jiaming Zhang <r772577952@gmail.com>
+Date: Mon, 7 Dec 2026 13:58:09 +0800
+X-Gm-Features: Aa3M54oQdyP8xEGn82c2iF8aUnCS37qFcS5Zdzb6h8meydVLUzE4ShGGuukCfMQ
+Message-ID: <CANypQFYZ9o1h=cucM6On=NMk9uLRFsBoQ7SOJ1v_DPPe+xGM6A@mail.gmail.com>
+Subject: Re: [PATCH] netdevsim: bound port_count and num_queues in new_device_store()
+To: netdev-bot+sinfo@kernel.org
+Cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, Simon Horman <horms@kernel.org>, 
+	Cong Wang <cong.wang@bytedance.com>, Peilin Ye <peilin.ye@bytedance.com>, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-on 2026/12/5 2:49, Praneeth Balasubramanian wrote:
-> ytphy_read_ext() and ytphy_write_ext() access an extended register by
-> writing its number to YTPHY_PAGE_SELECT and then reading or writing
-> YTPHY_PAGE_DATA. Their comments say that the caller must hold the MDIO
-> bus lock, so that no other access to the PHY lands between the two
-> steps. yt8521_led_hw_control_set() and yt8521_led_hw_control_get() call
-> them without it: phy_led_hw_control_set() and phy_led_hw_control_get()
-> only hold phydev->lock.
+<netdev-bot+sinfo@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=886=E6=97=A5=
+=E5=91=A8=E6=97=A5 22:17=E5=86=99=E9=81=93=EF=BC=9A
 >
-> Another user of the bus, for example a WoL query through
-> ytphy_read_ext_with_lock() or a register access from the MAC driver, can
-> then change the selected extended register in between. The LED
-> configuration is then written to a different register, or read from
-> one.
+> Hi!
 >
-> Use ytphy_read_ext_with_lock() and ytphy_write_ext_with_lock(), as the
-> rest of the driver does outside locked sections.
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
 >
-> This was discovered by a static analysis tool: Clang context analysis
-> checking the locking rule in the comments of ytphy_read_ext() and
-> ytphy_write_ext() (an LLM was used to turn the comments into rules). The
-> netdev AI review later pointed out the same problem as pre-existing on
-> the YT8521 led_brightness_set series. The issue was not triggered, and
-> the fix was only build-tested.
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
 >
-> Fixes: 355b82c54c12 ("net: phy: motorcomm: Add support for PHY LEDs on YT8521")
 
-Thanks,
-Reviewed-by: Jijie Shao <shaojijie@huawei.com>
-
-
+The issue was found by fuzzing and the reproducer is created manually
+with assistance of LLM.
