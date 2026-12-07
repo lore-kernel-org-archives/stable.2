@@ -1,47 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.145.95.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668689;
-	b=uzIPYJU/4JRU47LbaT5dNcDfJPqQx8saQa2PAJG3e7cC0SUbCm2rhSqwOljZGIqWgMWc
-	 7yg8lvTy3NA0/KW/YczknHYRA18KKvl+XvYFba/2dyMtRTOdbLjpJJqHwFNG8xn3Qb1uJ
-	 vC+8lzw+GV4HpsyYnSjrTrXfH6RuBGRWTGXu6K77Q80oo5sJu6/Ipuj0ol72ZY3lv3XS/
-	 ioAUT++/i+4GWxy5D+5bIp7V90Wrj9os8sClKm0XoK18iAuhInfWkKxuZNkYb6JZnvKP6
-	 Sfb8Jk6pUO7W7X5Xqg40lVU8L/+yvS6+mLKHyxiDrNGhATVi2rZw+wSa3oD2naxsJgw==
+	t=1796668812;
+	b=zH8qN8NXfIZYcrGTNA/CwTfptb2tm5FaRMf8dd3gmoI4HWE/urtJofs54ddIIGjoceo+
+	 kv3iZx9Hhw3Bk2e3hNzfoLaLFVoHcq0x0KsG8o0n5bFFav3N7c5KukXKS/W9OKm4BG4U7
+	 Oq91NMimNQn8gTXJiJDr4pLM+0F4mOUKo4Kbr13fAij6JF5K0xiKvUGAs1p41SCBwPQ5F
+	 ib3wBBf8UzXB1iMOJS4xY5Fxgh8bnQblacGHtOnIpCpE1p4HJH1Jxz5Xz07J0JFoc6OA+
+	 hpkShp+wTIRA87R3VxQEYXUAgAUOSr/LnH368f3yyKwkV43SYFteY2z9psGsb3HWx0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668689;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zfkZxN/1uYN+ty5q1CcRfX/rJc+RbeBmkLQF7uBOtkk=;
-	b=Mxo+1Zb1dYdPuxtDvOO8DDvntTqzkK2wPBoODSr4vsGzAvtZvUqzT/SlryDNOO1LfWav
-	 VSWEyFISD0p0oae/oboPcMbgqE+wSpJhIfhlV0igWkNewsZK0aulXGTcW8U5fCNcX9hsC
-	 yA64j5HndBRCQabhIhseg/qbwAfY02KZ1OfpF6k49McNZyE/x2pU6SZ/lqlTgOm5Ej47C
-	 YKFJLs1/ssShLq3AX+RaxFIo0mn2VzKHFyCt5VbPOGnYbUq5C4XqDkShL/oZlJj63WBCH
-	 ffqXBjYj9//UmXzXmxr0dQNvXFjjuLCqnIfpdyzhJoj2r9OoS+QTZP+ZBKwzSBSdXig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668812;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:X-Clacks-Overhead:Message-ID:MIME-Version:
+	 Content-Type;
+	bh=NGsfCaxqYK5CGyetS8tSkh6naIabNkCSyNjbJG8iujI=;
+	b=KfirWQ37iERqeSVMf2Eva5ktU/HXZ8e6cPMQ0+sjSxHmkOMO53KiRRjJxly1v/OFhZlf
+	 QWGsBKVlDt81rK8JOhyuS80+EChOvK8uY5RHyF8wvCmtb5ZnjU75FZGFFQnnlpD7EfOR8
+	 GWBUzHQ/Hd3bcurZf390Lk/V4VvUUqZnPzxQGzxhnY5E1m5veHS1pc0e1P4D0EbgVfCzC
+	 Ym5Z2JT0+nV54WvE9RP2jupfmTv1SRgtG3zTdFNCBUKlpzOwH8UISJozKho/0KucWK+Rr
+	 ud8JiH22U0r40trJ9doTLu1jAm7ppGglImpAKokyLo6NXxcgxrFOF3todsgxffUCzcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9XpDdp1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=toke.dk;
+	spf=pass smtp.mailfrom=toke.dk;
+	dkim=pass header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=TY6sp2Fm;
+	arc=none smtp.remote-ip=45.145.95.4
+Received: from mail.toke.dk (mail.toke.dk [45.145.95.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F9F9606A31D;
-	Mon,  7 Dec 2026 18:38:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480CC606A32F;
+	Mon,  7 Dec 2026 18:40:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 480CC606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=toke.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toke.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9XpDdp1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 183881F00936;
-	Mon,  7 Dec 2026 18:38:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796668689;
-	bh=zfkZxN/1uYN+ty5q1CcRfX/rJc+RbeBmkLQF7uBOtkk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=D9XpDdp1IDG33zn8ZOnxUmX2ZmKP02S53xppqWmrc2wjQO01bYNyrX0D1N5CQIV0W
-	 nhM++Ys9yWFqXx/V/Mpgt2ycH082X9RISmEqURRxQtO3h3qpMwaVC7+9Ms5TRj91Ni
-	 +jNFFNS4ujogN6LBNKLMIewHssrYk8/5t8T50oZAiPUZO03334VKdUpYbHPasCsbLM
-	 fd8oi+WAzfdrhXY/hSkZI6oGKNZzQ4TO23WOaTKJHkukFfqCPL8fI4gu0E+1dRa7Qi
-	 ghUB8m1NwTit5MG6yCjv7/Fx9depU1aVUJr00UF4mqdqs/RtYRMhQCrAeSJe3Ca0hG
-	 GwBlSbzs4z98g==
-Message-ID: <85ce8435-6a5a-4470-a717-bc3c5c12ed46@kernel.org>
-Date: Mon, 7 Dec 2026 19:38:06 +0100
+	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=TY6sp2Fm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
+	t=1796668808; bh=6EFrp6PGF66cKz6/kKuD5ryNEqU9mwNLPinVXD5GJz4=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=TY6sp2FmtiQU6Aoxa3pCSPv3LMB1uvUhlgCoFN1ZLSoAwR1C/nncjHEBONE/zA8U0
+	 9Pdf1ghiTpNYpn0vJ2JOXrsDg7B01Iy0FqPINL5woyJmmuyy73SXmCUm6KQnHLUE5u
+	 gDlBOMDSNnOZokaRKzheK3h3vJwTTs21+I0xcVifUb/WWBtUS8S9gtW8d/GWPzmJwQ
+	 M2xNcwLyHsCALzd6giI35M4ka9o492lK38o4Q3ShYZ9+hz2+FevXwYGZmlw+v04cwK
+	 9REbnMoKXg4LEMC16gYK64qcAmAQEsiLV7kz+HRNKR8Kx/N2F3RkRXW9gOwVfNCfL7
+	 q9wkTjakOW3YA==
+From: Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+To: Tanuj Sharma <ertanuj96@gmail.com>
+Cc: kvalo@kernel.org, linux-wireless@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] wifi: ath9k: validate skb length in USB HIF rx reassembly
+In-Reply-To: <20261130212414.85571-1-ertanuj96@gmail.com>
+References: <20261130212414.85571-1-ertanuj96@gmail.com>
+Date: Mon, 07 Dec 2026 19:40:07 +0100
+X-Clacks-Overhead: GNU Terry Pratchett
+Message-ID: <87v755sznc.fsf@toke.dk>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,71 +60,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 09/10] platform/x86: x86-android-tablets: Avoid
- use-after-free of adap->dev on error
-To: Lee Jones <lee@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>, platform-driver-x86@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261207175250.1097664-1-lee@kernel.org>
- <20261207180715.1252401-1-lee@kernel.org>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261207180715.1252401-1-lee@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-Hi,
+Tanuj Sharma <ertanuj96@gmail.com> writes:
 
-On 7-Dec-26 19:07, Lee Jones wrote:
-> x86_instantiate_i2c_client() calls put_device(&adap->dev) before
-> passing &adap->dev to dev_err_probe() when i2c_new_client_device()
-> fails.  Dropping the reference first allows the adapter device to be
-> freed before dev_err_probe() dereferences it.
-> 
-> Release the reference on &adap->dev only after dev_err_probe() returns.
-> 
-> Fixes: 55fa3c9665bf ("platform/x86: x86-android-tablets: New driver for x86 Android tablets")
-> Closes: https://sashiko.dev/#/bug/linux-8607e323-594a-4510-b7a4-286d861948ea
+> In ath9k_hif_usb_rx_stream(), when resuming a partial packet from a
+> prior USB transfer, rx_remain_len bytes are copied from the current skb
+> without checking that skb->len >= rx_remain_len. A short USB transfer
+> following a large packet header causes memcpy to read past the skb data
+> into adjacent slab memory.
+>
+> Add a bounds check before the reassembly memcpy to ensure the current
+> skb has enough data. If not, discard the partial packet and return.
+>
+> Fixes: fb9987d0f748 ("ath9k_htc: Support for AR9271 chipset.")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-
-Thanks, patch looks good to me:
-
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-
-Regards,
-
-Hans
-
-
-
+> Signed-off-by: Tanuj Sharma <ertanuj96@gmail.com>
 > ---
->  drivers/platform/x86/x86-android-tablets/core.c | 12 ++++++++----
->  1 file changed, 8 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
-> index 2c262f117235..5cd200489ee2 100644
-> --- a/drivers/platform/x86/x86-android-tablets/core.c
-> +++ b/drivers/platform/x86/x86-android-tablets/core.c
-> @@ -224,11 +224,15 @@ static __init int x86_instantiate_i2c_client(const struct x86_dev_info *dev_info
->  	}
+>  drivers/net/wireless/ath/ath9k/hif_usb.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+>
+> diff --git a/drivers/net/wireless/ath/ath9k/hif_usb.c b/drivers/net/wireless/ath/ath9k/hif_usb.c
+> index 7d2f292..79396ac 100644
+> --- a/drivers/net/wireless/ath/ath9k/hif_usb.c
+> +++ b/drivers/net/wireless/ath/ath9k/hif_usb.c
+> @@ -570,6 +570,14 @@ static void ath9k_hif_usb_rx_stream(struct hif_device_usb *hif_dev,
 >  
->  	i2c_clients[idx] = i2c_new_client_device(adap, &board_info);
-> +	if (IS_ERR(i2c_clients[idx])) {
-> +		int ret = dev_err_probe(&adap->dev, PTR_ERR(i2c_clients[idx]),
-> +					"creating I2C-client %d\n", idx);
+>  			index = rx_remain_len;
+>  			rx_remain_len -= hif_dev->rx_pad_len;
 > +
-> +		put_device(&adap->dev);
-> +		return ret;
-> +	}
-> +
->  	put_device(&adap->dev);
-> -	if (IS_ERR(i2c_clients[idx]))
-> -		return dev_err_probe(&adap->dev, PTR_ERR(i2c_clients[idx]),
-> -				      "creating I2C-client %d\n", idx);
-> -
->  	return 0;
->  }
->  
+> +			if (skb->len < rx_remain_len) {
+> +				dev_kfree_skb_any(hif_dev->remain_skb);
+> +				hif_dev->remain_skb = NULL;
+> +				hif_dev->rx_remain_len = 0;
+> +				spin_unlock(&hif_dev->rx_lock);
+> +				return;
+> +			}
 
+We should increase the drop counter as well when dropping:
+
+RX_STAT_INC(hif_dev, skb_dropped);
+
+-Toke
+
+pw-bot: cr
