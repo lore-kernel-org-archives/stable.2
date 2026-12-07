@@ -1,54 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.249
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611994;
-	b=IwPDXGeiRCREuB0ur2gMwojUmZaUBn8ACOrUEJSuNsRVYUy/RNXkvnzRVkXDlx+77Dtv
-	 io6BKzGHi+Bh+xmvDbWcQ8BkPX2TCsgG7SZaXwGo2hsmGoNFDFE2niIgm4gaa1NmgJEhA
-	 sfjvT+p3otQjqkS+8mtmbFzqU+ouHfSUoaINBbtSWrYHWsedxHZSFOqr8xNl8XlzbcIf1
-	 KPcgGqGhbWxQPKgVdtf3MawXk8Z3Qk9XGMf2JyBtQ2Xm0fqpzWlr5DvTuM67LQdEUsrE0
-	 9TmdA+Un4k/Pg3PGI1CwhQqWJSX9HPyNOmG882glLl0Sw74WMvmcczMO4jb5J7SKIxw==
+	t=1796612221;
+	b=i601M8Irvzgv9SpBtew2e6WMaZCu+H1Ghdl9bvXo9G6/qpWfrLDjHnYvvHTeewU+ZQKX
+	 SgflQCPq+09VKaW0EeyYC5mSj1KPKJJGu+0W+PU/6bIaocZauwH7Bus5qL33E/ST/rXz7
+	 tTVLczCdAhAlXyEul4shFsLShrycq92Oh7p35oFZiZEgAuTwrR3arTtOG8PUhuiCC8AK5
+	 gb8HHvSGjRFAxiE991r28clXJ7hCAQoNC8TAdD+57GJ64ZHQdi7o65iwVaQ8NomG23ic1
+	 8WEPbqOrBoIGqvSX0qLTDhIU1Ftai5B/c6PIhwDtMRqTceUFnBa1bxlttyD94COGWkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611994;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612221;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=IMMQpYJQgKL/wyFwkHUE8Y35CJ5wDb9OnWcrhnNxtK4=;
-	b=g9ujScTsW2Wkxl+tbdentcuMYvwx7Niz32VapyYWNeCgxd3JjTf699ZNLHIzTLTQOzyK
-	 TPq3o3eksJP/1+bmJXXbDmaiU9jTmA8O5RdNKrwA/JrffxlQstE6s8andlTfQrGmBIrRZ
-	 vMdwDJieXXfK1P625KwgmXhSWSBQvRbrg4o/k/mLqJ7MN49QxzQGWCzmpBx9fprTN7goo
-	 AkGH3sLY/oGo3T2qV/60OtItADwi2HzxDFlahAEpNoBQ8vAxyssb0mXqodl7Qrl/7cL78
-	 98TFKQL0aVab3eyAecT5x9683US7/MiuRHVpdJs5817FRv9Nr9zh+5vc7k+mYKcFq9A==
+	bh=y6xcHP42M/bMgNMNbFCyElYe2vdTTvQOrMK4AFbTc0k=;
+	b=xFzkurnF+Xm1GkzJPDaILS0aqQEXTNCF9Se3UtLP23nLRLj1zq8KKUDT/ClTvNdrXuj9
+	 qj7NLMFw784Vjfp0SrgT77YR7DTSgwVRPxzQOlNW7yt6n3SUKOUoXIcYx9ChmsCzyHVqm
+	 sotAcbgMSctfahetXN/JpMXSC4pRXrDwg2zqTlp3+rrFEvrg4DaDyblvxXy4doADpFR6z
+	 4DElnoGxkAlRNw1dQygCt6VmKGY53cvV4apeThHFmAf+SriWKxjGeMrGhcLz3aVz5CBjN
+	 VcyJNAsmjA0hGYmaUwsbMq45Hh8jr3FJ+qqItS/OTcpc4g8n0y/Ckh+luiLU3Knt6hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cUGqnFlE;
-	arc=none smtp.remote-ip=91.218.175.249
-Received: from mta0.migadu.com (out-249.mta0.migadu.com [91.218.175.249])
+	dmarc=none header.from=jakejoyner.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A2FC606A321
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 02:53:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A2FC606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cUGqnFlE
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=V5AvP5IJH2YAQbbd3lwe3UndmlXBYIshAXL/oXv8n20=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796611991; v=1; x=1797216791;
- b=cUGqnFlEW7+1ipcUif37qj6CA2z8rH97W1XYzOxmIUOoCT0xldX4wyy630dqefyxysxQ5lCZ
- yM9qQ2yKcufL9ElgyUyj7qIr0gnsnmy/MpYqLjqCo0p+0C9NFalwqb2PlvqMRdqPRJD9BiIPIl5
- KQiSEje6zcAdY9FqEgX0BQkI=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 272a7f10e42a433e;
-	Mon, 07 Dec 2026 02:53:10 +0000
-X-Mizu-Trace-ID: 272a7f10e42a433e
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <5373ceb5-3a9c-49ca-b738-7fcb13530f27@linux.dev>
-Date: Mon, 7 Dec 2026 10:53:05 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66145606A321
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 02:57:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66145606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jakejoyner.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-35159e0092aso290671eec.2
+        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 18:57:01 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796612220; x=1797217020;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y6xcHP42M/bMgNMNbFCyElYe2vdTTvQOrMK4AFbTc0k=;
+        b=dydff8Y3CPQW4Yyfa2uTR/XVxdKkk87SdrbHGGSLGuKKpeWqca20lWQ4zl121pmUlb
+         iXLwtcqhVzi5/ok2/yc/mhP1Xs5Z0YRNthwPZwuJjquM4WLJoPN7KsmbfH065twnkCGc
+         KvPZ2NoJ3OUFE3dI72BvpoxC9P+E6itXDNq4YWY3STr709rJQ+gDBbpj57a2SDMJ6JWR
+         lNO8OI3S4u2T/AUVXpBzW0NUiZ1Iuw+nsCpw/mA15bJ9ECuUazDGlavJgnuU8GBwodM8
+         SBJ0p380TPz583naqRhs/R8L5Qbo7kbHD/SozPARNXcxIkrOKso8mIKvPWoVxHO0ewTh
+         ZJ0w==
+X-Forwarded-Encrypted: i=1; AL+hErEQX2qY9ozYjIXrKUacRruQopdB307pDsjzFXRZFuQf64TxnPaoOr1OntFDHi3/ZcNDyV17Bi8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFl6pVWGaL8Nqm1iW3q03gfXdOuCqr7ltXB40sGAATof1GZo31U
+	O/A21FZ3wa2/CXsfU7pNrib7m4vzPTtE1RCKtx+kKpDikxIxam5Mj0yDL5EB1hXZ0cs=
+X-Gm-Gg: AZFdTZdcKVV7WWi8jhXZgAsI4iG8NBdiv58dzIIFDsN/Tr5MCifPlsuXhJOPknkt5zV
+	DzzkK+8+H1yvPLfH20FLWYjwUyMdJWWtJYii+GIkzjxtNBjMC5uaQ7fjbvDqRYf6RvovwaT2LXK
+	Jhj+VMVpGlkQxfAHv0Fawsn/n1SD0ckO8blq8s+VAcKM6Sum3F3lI4bah+7HMvArfvDQHdaSB6d
+	rgCQC41F/skcqYGXx4ClN6y8t6fUvPERQn/GSikQ0hOly54WoToCFlTEQcIm0IFuJ5ZdGgTT8It
+	zfQasdK543vG3EcKiobVfooCMNLJarPgnnjFgKvtYJvVwEQGBrmVuipMjRXPD24tod8n8hKyN7O
+	2qKU6m1rHbjxB+xV0ijrcLaZRc8BdFSa/+PQaNVL7LmUY9+OKVj8n7Y8WuARf6msyinzGk/bvjR
+	bmdqbgIGaRACP6WOrgmfivdbtoCpy20XRLokEGckTV7Bcuwfj1pO5a4+eEDHbbwhFsx2EzhnjaR
+	f8xemm+pGFjKtO3zQjzzZ5jtZWHU+oQNXJJjRJb9zUqdR7VdE05WxhfrfY4i9Owp/aWV/gaouZp
+	JbOBZYWySFhQle4Ee0MkDvxQiT8OhIGUpwiaf1lMi7MxuDyvH8DJlYN4nw==
+X-Received: by 2002:a05:693c:41c2:10b0:385:1a45:47b3 with SMTP id 5a478bee46e88-387606e248bmr10897988eec.1.1796612220467;
+        Sun, 06 Dec 2026 18:57:00 -0800 (PST)
+Received: from localhost ([47.156.153.166])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm40544464eec.19.2026.12.06.18.56.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 18:56:59 -0800 (PST)
+From: Jake Joyner <jake@jakejoyner.com>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
+ Mikulas Patocka <mpatocka@redhat.com>,
+ Benjamin Marzinski <bmarzins@redhat.com>, dm-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org,
+ syzbot+3f8f5b65af8de862dcec@syzkaller.appspotmail.com,
+ stable@vger.kernel.org, Jake Joyner <jake@jakejoyner.com>
+Subject: Re: [PATCH v2] dm-verity: fix shift-out-of-bounds and overflow in
+ hash level sizes
+Date: Sun, 06 Dec 2026 18:56:58 -0800
+Message-ID: <20261206185658.83253.reply-1-jake@jakejoyner.com>
+In-Reply-To: <20261129233042.GD2118@sol>
+References: <20261123210544.196717-1-jake@jakejoyner.com>
+ <20261129233042.GD2118@sol>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,150 +88,17 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH mm-hotfixes] mm: memcg: move nr_pages on reparenting even
- when MGLRU is turned off
-To: "Harry Yoo (Meta)" <harry@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>,
- Barry Song <baohua@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Muchun Song <muchun.song@linux.dev>
-Cc: kernel-team@meta.com, linux-mm@kvack.org, cgroups@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
-From: Qi Zheng <qi.zheng@linux.dev>
-In-Reply-To: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-Hi Harry,
+On Sun, Nov 29, 2026 at 03:30:42PM -0800, Eric Biggers wrote:
+> The commit message is awfully verbose, but this looks correct.  It would
+> be a bit simpler to write it as the following, though:
+>
+>     s = (verity_position_at_level(v, v->data_blocks - 1, i) >>
+>         v->hash_per_block_bits) + 1;
 
-Thanks for fixing this!
+Thanks. Mikulas had already applied v2, so I sent this as a follow-up on
+top of for-next:
 
-On 12/7/26 10:15 AM, Harry Yoo (Meta) wrote:
-> When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
-> updates after memcg reparenting") made the MGLRU page table walker apply
-> its deltas to the first non-dying memcg to make sure they are not lost
-> on a child memcg whose memory might have been reparented already.
-> 
-> This implies that the parent of a dying memcg may have inconsistent
-> lrugen->nr_pages[] until the child is reparented. The deltas are applied
-> to the parent first, and then the child's folios and nr_pages[] are
-> moved to the parent at memcg offlining, so the stats become consistent
-> again.
-> 
-> However, if MGLRU is turned off after the deltas are applied to the
-> parent and before offlining the child memcg, nr_pages[] stay
-> inconsistent and will never recover. This also leads to inconsistent
-> Active/Inactive LRU statistics.
-> 
-> This shows up as a warning in lru_gen_exit_memcg() when freeing the
-> child (it triggers even when MGLRU is off) due to a non-zero value
-> in lrugen->nr_pages[]:
-> 
->    WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
->    Workqueue: cgroup_free css_free_rwork_fn
->    RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
->    Call Trace:
->     <TASK>
->     mem_cgroup_css_free+0xc0/0x190
->     css_free_rwork_fn+0x121/0xfa0
->     process_one_work+0x98b/0x18b0
->     worker_thread+0x4e6/0xdb0
->     kthread+0x314/0x3f0
->     ret_from_fork+0x5dc/0x770
-> 
-> Split __lru_gen_reparent_memcg() into __lru_gen_reparent_folios() and
-> __lru_gen_reparent_size(), and add lru_gen_reparent_size() to move only
-> the sizes. Call it during reparenting even when MGLRU is turned off at
-> runtime.
-> 
-> Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> ---
-> This was found while testing Kairui's MGLRU-FG v8 series. The series did
-> not introduce the problem but patch 7 made it much easier to reproduce
-> the problem as it exposes a new path (folio_mark_accessed()) to the race.
-> ---
->   include/linux/mmzone.h |  6 +++++
->   mm/memcontrol.c        |  1 +
->   mm/vmscan.c            | 68 +++++++++++++++++++++++++++++++++++---------------
->   3 files changed, 55 insertions(+), 20 deletions(-)
-> 
-> diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-> index 72ffb2959c4f..81d751ce2466 100644
-> --- a/include/linux/mmzone.h
-> +++ b/include/linux/mmzone.h
-> @@ -680,6 +680,7 @@ void lru_gen_release_memcg(struct mem_cgroup *memcg);
->   void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid);
->   bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid);
->   void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
-> +void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
->   
->   #else /* !CONFIG_LRU_GEN */
->   
-> @@ -731,6 +732,11 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
->   {
->   }
->   
-> +static inline
-> +void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
-> +{
-> +}
-> +
->   #endif /* CONFIG_LRU_GEN */
->   
->   struct lru_cost {
-> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> index ec5acc3f8303..37cfb0620849 100644
-> --- a/mm/memcontrol.c
-> +++ b/mm/memcontrol.c
-> @@ -313,6 +313,7 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
->   			lru_gen_reparent_memcg(memcg, parent, nid);
->   		} else {
->   			lru_reparent_memcg(memcg, parent, nid);
-> +			lru_gen_reparent_size(memcg, parent, nid);
->   		}
->   
->   		objcg = __memcg_reparent_objcgs(memcg, parent, nid);
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index a44cdbb30569..63bdf6900aff 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -4725,6 +4725,32 @@ void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
->   	}
->   }
->   
-> +static void __lru_gen_reparent_size(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
-> +				    int zone, int type)
-> +{
-> +	struct lru_gen_folio *child_lrugen, *parent_lrugen;
-> +	enum lru_list lru = type * LRU_INACTIVE_FILE;
-> +	int gen;
-> +
-> +	child_lrugen = &child_lruvec->lrugen;
-> +	parent_lrugen = &parent_lruvec->lrugen;
-> +
-> +	for (gen = 0; gen < MAX_NR_GENS; gen++) {
-> +		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
-
-Do we need:
-
-                 if (!nr_pages)
-                         continue;
-
-With that, the common "this memcg never had MGLRU pages" case is a pure
-read, and the redundant lru_gen_is_active() evaluations in the loop go
-away as well.
-
-Thanks,
-Qi
-
+https://lore.kernel.org/r/20261207024157.75198-1-jake@jakejoyner.com
