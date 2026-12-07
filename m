@@ -1,93 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.126.93.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796607376;
-	b=1+RkOMxpXsNwYIFjkyVJpdI8sIZbWyxncMW2ga2LZ4zuKyYUYo4nNXcY/ilpjlnm01Uj
-	 GNJMmxcVbbpnVUWuymAWsRawdbsCOiSVIaIwI21KHtTV3Y8mB1Hvt/Fhhkr/siHXLyBlP
-	 Dj/+TVjPRca1aoTviIGVIvU8IqKk/a2dR5zYepUcR7WyPBuURyAm7k9PbyEIAGziW9SpR
-	 DXzwll74JPYBFIfB/npzS/BcLjCWTktxf6u05uWm8nEwlkLMsm7fmeeWEyeDB5BrQVaPE
-	 6uxo6MzuFGA1NeIFcnvQzlK8gnFNMbIUhtqfnaDRQKpake0uV8RJs5OBvG/l9HoBmtw==
+	t=1796607462;
+	b=W4Y10guTTGnSJwuyoUf35lPQAA/1EJbSK4Shyy7a1vrtxk0o/k+AE3zRYlXrD9msM3wl
+	 VEfSqGsTarmYnudEYPvNA//+xVwEadNIjkKLG6JQGBBMe9wT+4RK5vs7H4sIDIjKLOcaw
+	 8OwG3XYILUtzOSKGhNAG2GWh6C5/PQhjawXyd63MWoxgiUO/NdF7Q4t4vS85z3rLbGtzY
+	 WmFXz7CiO1DhYIwt0kmu8xiDBN7U0svyA5KlsjdYcFZCe8M7H7kVuCIY0s/8zBm8guKk0
+	 Jq1dGm9vlBRvBX0ZSDtqr/7RbMzKRKmJNWBVlkIlVIog3sB783JLPMbXgvOKR+f0l3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796607376;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
-	bh=hg8kw9U8R5TgtcMW+oBL0pFVDVyHjFc8ukm7ruSj70I=;
-	b=JPp/Jm80ExThmuEjI/K28Zc55tJulSi57nekXHmvhO9t0DdXPy/DSMa4PMrX3c1Ie4s9
-	 37mjRLhV7rIbBVNa7pvaG54Pr7gPCINJiuD++u7597gdpzlp8CIfuAjUoTw1u9I29OO7e
-	 0QNs/UTem+3rOlFD4+wY5eerbjATzwZIbKqB0ABTj4ixKDPLxaZY0+6FZW69CZQ7BSwPi
-	 JBsS213Zrn31u8TbgaZa4t7//4X8m9+JfESwijKP2d3qTHxmWNvdIi+SAzuq+M479MVbm
-	 PCnBYUBXPa0ELyfyzlksf1g4YqAzIXfYVJZFqZFpeLjrnjJV1/HeN5t9davbRi7S9sA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796607462;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=6lfgOQ0QhjD6TBri7qRxhaiAWv+H+tDYQL1LKF3dNYM=;
+	b=DKDmBho7PMJ94MORou5dPduLOrQOMNwLB/x0fbXTdg3yvtZ8HGo8XwiPNWLj5D94E/DT
+	 bh0p8HFZ9AOzpPrh5e7s/p6f9l11LSVaKsR1XPe7X27Ey4/0JgspWmJZVarue0ScxYFGV
+	 uB2tFkNgoyJg5FuY+752XcJ3ZrqoEoskEUrugsi+w6FnEMC5vn081gRz19VN7UObrsRVL
+	 Vtny4npmXZJ1pP2iIwDzHVolaJJ9HVpl2ccATibtEw/YnTWleyO+TTZhOKo6rgxFMDaUw
+	 Hw5ZKjhHtLRG7f18MUNlGtZat0NopU3tYJca7XmmW3gACLRqsaUQ3j5I9gWJGrHBQPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E56ihBeC;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=CJxf+Oj8;
+	arc=none smtp.remote-ip=103.126.93.99
+Received: from mail-m9399.xmail.ntesmail.com (mail-m9399.xmail.ntesmail.com [103.126.93.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 733C0606A33E
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 01:36:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 733C0606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A7A606A324;
+	Mon,  7 Dec 2026 01:37:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41A7A606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E56ihBeC
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so1469403a91.0
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 17:36:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796607376; x=1797212176; darn=vger.kernel.org;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hg8kw9U8R5TgtcMW+oBL0pFVDVyHjFc8ukm7ruSj70I=;
-        b=E56ihBeC+J4L16TB7xWNOXMHnPgc2Vp4H1H5NGIW94x08JcjsGfXxv5aX59x1UfJcZ
-         yWi1A1ccqxd/2VfVYsozx1BoNR5cYjxcwJ0QLe2km4TpQZugR/XZQNQ3BzA543cyCCLC
-         3IuveedGxZo6anLqYtlTJYCgVjvoW/jgjYdOwGNsHv1RtGDSVsU2QWpOBSFy6voCNh6s
-         YMX5WsR0Qnu1i0DTCqr0Zhm5Gk3kx1ADT1pkeNDYEo4PP4vWyhb1BTOknfXli+ZnnK6u
-         Zg8hgqen5lFncyC3NaNW9KOw1OvYfdv4fMp1QphkYMDWXN3pi1Wasa+D0Nc0PBYpXnfO
-         wDQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796607376; x=1797212176;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hg8kw9U8R5TgtcMW+oBL0pFVDVyHjFc8ukm7ruSj70I=;
-        b=oV9+7rasETFrANOxXVAPPpwXDmfY48wHL8YGaiaaQkIn5qbO1S9ZAlxz5QcLsxeEUu
-         kmfd8AFCSLjcg7BLksuCVecBIdiw++wjVbYk+ejGT5Q3Q8HnRIej666HEAMNCLGP4Ix3
-         nrMbG6jgUR3/ULvH2ZOqCgXa93wy5tbLSPsIEuuO7XYqgu/UF6y/3X29ruosU2y3NP52
-         yC/XTAYBQx4LhTyk3nL+OQaNtWN+27yrK5c1jx0ikpCkEc+v7SpEY4k2djwyJyfR8o40
-         i76H0hP0xXbDEmX+kPbqfDLy97P6mkf3texLZ6oTCvmnO+VkrZXafBnvl41NedxlSBa0
-         C1kQ==
-X-Gm-Message-State: AB4q+uHc8cuasbbU4AGIWE8NlX+rgKQ/FcJ5tJKNH8XX6qO+CyL2lU1Q
-	UkrdLcqRWI6pyhvZSPBeRG9dePX4QtY0X2y+vdvblPHbDFhv6uoLpE0=
-X-Gm-Gg: AZFdTZf6yvYbUTdnpaZ7+UPkKPb0zyWtP2xvVP7vLe94WZRXJg4JTfmFduZVIWyWoYR
-	fAwG8pckuhJi+Jta264/DhtEPmuKgkt5wCvI9SM4u6PZx64z8zDJbtfG+7e5rIrMFe1BMMtzBng
-	V6WthhilDNtWey0oKkB+iSQ4DPIrSJQV7xrI539MnCOYJN07m+sAnZ88tOclew574RrzO0vuy+3
-	v5/OsJBKo0XtZ14An656kOgB4RkkaSQPvRFm6HFcVXYsJT66ZgJSsgrsYvZfBGi/AFGgwPGbui8
-	STEAz8JN5qLFwCEh6EzlsbZ7YJ5CbInW2i+qGzBWreTGaqjyRx06+jZMg7PmkzQkMEVEFLHBn1r
-	XL69m3/CCDkYc/4QPkvkSvX38aekpW57Fn9aqYUnhQf457/BpxdLYsQ/i2JKPbucbjmPyZD+t5s
-	FhlRbeA79odwHFmKSESAmAmIRoWEAJR0NMn4lIvvZfPg8LYyfI+LTupNiUxOgxW8pHHS0r3Bz6o
-	qcwW1v+Rjb5J/xsbOagxZwWmlwK1RCqZlbEfYQFCqEYtUFeXm1u5nFHfh9Lzb8TgU1tGxRbZhop
-	XcmSNG5pW/I8/pfV+fSbi/N4zBcy2YJUvaUK/ok0Qb+gMUaZQuMYc89zafJuEkryu8MHTULTA7z
-	GlktbjTagjAysgjXU88UNoq/n05NBzPI=
-X-Received: by 2002:a17:90b:5608:b0:3b4:12a9:2d8 with SMTP id 98e67ed59e1d1-3b5e056752emr7514325a91.2.1796607375553;
-        Sun, 06 Dec 2026 17:36:15 -0800 (PST)
-Received: from [127.0.0.1] (ec2-184-36-114-135.us-west-2.compute.amazonaws.com. [184.36.114.135])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d2cec5sm19567448a91.4.2026.12.06.17.36.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 17:36:15 -0800 (PST)
-From: Ibrahim Zain <zeroxjacks@gmail.com>
-To: gregkh@linuxfoundation.org
-Cc: stable@vger.kernel.org
-Subject:
- Re: [PATCH] HID: logitech-hidpp: request stable backport of e606d8329be1
-Date: Mon, 07 Dec 2026 03:36:14 +0200
-Message-ID: <179660737459.37219.11969578786527599502@gmail.com>
-In-Reply-To: <2026120711-cozy-catapult-54fb@gregkh>
-References:
- <CAH+LAqS-AV_sSM4fFNmHdgnQOKWH3uf80EtcmSukaZ1kyhffaQ@mail.gmail.com>
- <2026120711-cozy-catapult-54fb@gregkh>
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=CJxf+Oj8
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 6fe9fa295;
+	Mon, 7 Dec 2026 09:37:31 +0800 (GMT+08:00)
+Message-ID: <8b64b7ae-71db-4df8-9f1d-16321e762ae7@rock-chips.com>
+Date: Mon, 7 Dec 2026 09:37:28 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,112 +48,125 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="===============3447980334037688962=="
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/5] drm/rockchip: lvds: Do not override the panel bridge
+ funcs
+To: matemolnar88@gmail.com
+Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
+ <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org, Albert Esteve <aesteve@redhat.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
+ <20261206-rk3128-lvds-v1-1-09543f8e1e9f@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261206-rk3128-lvds-v1-1-09543f8e1e9f@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa24e26203f03a7kunm8563840b41ed97
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGRkfVkgdQ0pDSh9CGBlIGFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=CJxf+Oj8DMqcG7x4IYBwJZk/BhS97XNeOn4GSDBFHZZuAN6koj72m+ilNFZsiGtGE4ePkINIPve4Z72D9x5UjjTwTl+Ad45l7YdNfkK4RWod0uF7GkNm8+sznrJmbpxQUXL3oDfpAgHjHAY28IsEcaq8HfelRLpb0y7/dLOfoZU=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=6lfgOQ0QhjD6TBri7qRxhaiAWv+H+tDYQL1LKF3dNYM=;
+	h=date:mime-version:subject:message-id:from;
 
---===============3447980334037688962==
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+On 12/6/2026 11:08 AM, Molnár Máté via B4 Relay wrote:
+> From: Molnár Máté <matemolnar88@gmail.com>
+> 
+> rockchip_lvds_bind() wraps the panel in a panel bridge and then replaces
+> that bridge's funcs, ops and driver_private with its own, which only
+> implement get_modes() through lvds->panel. Since commit b71a623598d3
+> ("drm/panel: of_drm_find_panel() return a counted reference"), lvds->panel
+> is cleared right after the panel bridge is created, so:
+> 
+>  - the panel bridge's own pre_enable/enable/disable/post_disable are
+>    gone, and nothing calls the panel's prepare/enable any more;
+>  - the drm_panel_prepare()/drm_panel_enable() calls left in the RK3288
+>    and PX30 encoder hooks now get a NULL panel and do nothing.
+> 
+> The panel supply is never enabled and the panel stays dark. On an RK3126
+> board with a panel-lvds panel, vcc_lcd is switched off by the regulator
+> core's unused-regulator cleanup while the CRTC is active.
+> 
+> The panel bridge already provides modes, atomic state handling and the
+> panel power sequence, so drop the override and the now unused
+> rockchip_lvds_bridge_funcs.
+> 
+> Fixes: b71a623598d3 ("drm/panel: of_drm_find_panel() return a counted reference")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Molnár Máté <matemolnar88@gmail.com>
+> ---
+>  drivers/gpu/drm/rockchip/rockchip_lvds.c | 26 --------------------------
+>  1 file changed, 26 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_lvds.c b/drivers/gpu/drm/rockchip/rockchip_lvds.c
+> index 6b51fab44..231258974 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_lvds.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_lvds.c
+> @@ -60,11 +60,6 @@ struct rockchip_lvds {
+>  	struct dev_pin_info *pins;
+>  };
+>  
+> -static inline struct rockchip_lvds *brige_to_lvds(struct drm_bridge *bridge)
+> -{
+> -	return (struct rockchip_lvds *)bridge->driver_private;
+> -}
+> -
+>  static inline struct rockchip_lvds *encoder_to_lvds(struct drm_encoder *encoder)
+>  {
+>  	struct rockchip_encoder *rkencoder = to_rockchip_encoder(encoder);
+> @@ -105,23 +100,6 @@ static inline int rockchip_lvds_name_to_output(const char *s)
+>  	return -EINVAL;
+>  }
+>  
+> -static int
+> -rockchip_lvds_bridge_get_modes(struct drm_bridge *bridge, struct drm_connector *connector)
+> -{
+> -	struct rockchip_lvds *lvds = brige_to_lvds(bridge);
+> -	struct drm_panel *panel = lvds->panel;
+> -
+> -	return drm_panel_get_modes(panel, connector);
+> -}
+> -
+> -static const
+> -struct drm_bridge_funcs rockchip_lvds_bridge_funcs = {
+> -	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
+> -	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
+> -	.atomic_create_state = drm_atomic_helper_bridge_create_state,
+> -	.get_modes = rockchip_lvds_bridge_get_modes,
+> -};
+> -
+>  static int
+>  rockchip_lvds_encoder_atomic_check(struct drm_encoder *encoder,
+>  				   struct drm_crtc_state *crtc_state,
+> @@ -618,10 +596,6 @@ static int rockchip_lvds_bind(struct device *dev, struct device *master,
+>  	}
+>  
+>  	if (lvds->bridge) {
+> -		lvds->bridge->driver_private = lvds;
+> -		lvds->bridge->ops = DRM_BRIDGE_OP_MODES;
+> -		lvds->bridge->funcs = &rockchip_lvds_bridge_funcs;
+> -
+>  		ret = drm_bridge_attach(encoder, lvds->bridge, NULL, DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+>  		if (ret)
+>  			goto err_free_bridge;
+> 
 
-Hi,
+Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 
-Backports for both series are attached, compile-tested against the tips:
+-- 
+Best, 
+Chaoyi
 
-- linux-6.6.y 5988c32aec6c (6.6.164): patch applies, hid-logitech-hidpp.o com=
-piles clean with W=3D1 on x86_64 defconfig, and the drivers/hid subtree build=
-s.
-- linux-6.12.y 9d1a0a88d90a (6.12.121): same.
-
-Not boot-tested - there is no HID++ force-feedback hardware here. The hunk is=
- identical to what mainline has carried since April; the only differences in =
-these files are the base index line, the hunk offset, and the pre-existing "d=
-estoyed" spelling in both series, which the patch keeps so the diff stays one=
- hunk.
-
-Thanks,
-Ibrahim Zain
-
---===============3447980334037688962==
-Content-Type: text/x-patch
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="hidpp-ff-destroy-bounds-linux-6.6.y.patch"
-MIME-Version: 1.0
-
-RnJvbSBkZjUxMzgwYTYxMzRlYWI5YzY1NjViNjM2ZmE2NjgwZmI5Mzk4ZWQzIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiA9P1VURi04P3E/Rz1DMz1CQ250aGVyPTIwTm9hY2s/PSA8Z25v
-YWNrQGdvb2dsZS5jb20+CkRhdGU6IFR1ZSwgMzEgTWFyIDIwMjYgMDc6NDA6NTEgKzAwMDAKU3Vi
-amVjdDogW1BBVENIIDYuNi55XSBISUQ6IGxvZ2l0ZWNoLWhpZHBwOiBDaGVjayBib3VuZHMgd2hl
-biBkZWxldGluZwogZm9yY2UtZmVlZGJhY2sgZWZmZWN0cwpNSU1FLVZlcnNpb246IDEuMApDb250
-ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgKQ29udGVudC1UcmFuc2Zlci1FbmNv
-ZGluZzogOGJpdAoKY29tbWl0IGU2MDZkODMyOWJlMWUxOWI3ZWIzZTBjNmM3MmE3M2NiYmIyNWFl
-M2QgdXBzdHJlYW0uCgpXaXRob3V0IHRoaXMgYm91bmRzIGNoZWNrLCB0aGlzIG1pZ2h0IG90aGVy
-d2lzZSBvdmVyd3JpdGUgaW5kZXggLTEuCgpUcmlnZ2VyaW5nIHRoaXMgY29uZGl0aW9uIHJlcXVp
-cmVzIGFjdGlvbiBib3RoIGZyb20gdGhlIFVTQiBkZXZpY2UgYW5kIGZyb20KdXNlcnNwYWNlLCB3
-aGljaCByZWR1Y2VzIHRoZSBzY2VuYXJpb3MgaW4gd2hpY2ggaXQgY2FuIGJlIGV4cGxvaXRlZC4K
-CkNjOiBMZWUgSm9uZXMgPGxlZUBrZXJuZWwub3JnPgpTaWduZWQtb2ZmLWJ5OiBHw7xudGhlciBO
-b2FjayA8Z25vYWNrQGdvb2dsZS5jb20+ClJldmlld2VkLWJ5OiBMZWUgSm9uZXMgPGxlZUBrZXJu
-ZWwub3JnPgpTaWduZWQtb2ZmLWJ5OiBKaXJpIEtvc2luYSA8amtvc2luYUBzdXNlLmNvbT4KU2ln
-bmVkLW9mZi1ieTogSWJyYWhpbSBaYWluIDx6ZXJveGphY2tzQGdtYWlsLmNvbT4KLS0tCiBkcml2
-ZXJzL2hpZC9oaWQtbG9naXRlY2gtaGlkcHAuYyB8IDE1ICsrKysrKysrKy0tLS0tLQogMSBmaWxl
-IGNoYW5nZWQsIDkgaW5zZXJ0aW9ucygrKSwgNiBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS9k
-cml2ZXJzL2hpZC9oaWQtbG9naXRlY2gtaGlkcHAuYyBiL2RyaXZlcnMvaGlkL2hpZC1sb2dpdGVj
-aC1oaWRwcC5jCmluZGV4IGViMzA2NmMuLjQzNDRiNjggMTAwNjQ0Ci0tLSBhL2RyaXZlcnMvaGlk
-L2hpZC1sb2dpdGVjaC1oaWRwcC5jCisrKyBiL2RyaXZlcnMvaGlkL2hpZC1sb2dpdGVjaC1oaWRw
-cC5jCkBAIC0yNTMwLDEyICsyNTMwLDE1IEBAIHN0YXRpYyB2b2lkIGhpZHBwX2ZmX3dvcmtfaGFu
-ZGxlcihzdHJ1Y3Qgd29ya19zdHJ1Y3QgKncpCiAJCX0KIAkJYnJlYWs7CiAJY2FzZSBISURQUF9G
-Rl9ERVNUUk9ZX0VGRkVDVDoKLQkJaWYgKHdkLT5lZmZlY3RfaWQgPj0gMCkKLQkJCS8qIHJlZ3Vs
-YXIgZWZmZWN0IGRlc3Ryb3llZCAqLwotCQkJZGF0YS0+ZWZmZWN0X2lkc1t3ZC0+cGFyYW1zWzBd
-LTFdID0gLTE7Ci0JCWVsc2UgaWYgKHdkLT5lZmZlY3RfaWQgPj0gSElEUFBfRkZfRUZGRUNUSURf
-QVVUT0NFTlRFUikKLQkJCS8qIGF1dG9jZW50ZXIgc3ByaW5nIGRlc3RveWVkICovCi0JCQlkYXRh
-LT5zbG90X2F1dG9jZW50ZXIgPSAwOworCQlzbG90ID0gd2QtPnBhcmFtc1swXTsKKwkJaWYgKHNs
-b3QgPiAwICYmIHNsb3QgPD0gZGF0YS0+bnVtX2VmZmVjdHMpIHsKKwkJCWlmICh3ZC0+ZWZmZWN0
-X2lkID49IDApCisJCQkJLyogcmVndWxhciBlZmZlY3QgZGVzdHJveWVkICovCisJCQkJZGF0YS0+
-ZWZmZWN0X2lkc1tzbG90LTFdID0gLTE7CisJCQllbHNlIGlmICh3ZC0+ZWZmZWN0X2lkID49IEhJ
-RFBQX0ZGX0VGRkVDVElEX0FVVE9DRU5URVIpCisJCQkJLyogYXV0b2NlbnRlciBzcHJpbmcgZGVz
-dG95ZWQgKi8KKwkJCQlkYXRhLT5zbG90X2F1dG9jZW50ZXIgPSAwOworCQl9CiAJCWJyZWFrOwog
-CWNhc2UgSElEUFBfRkZfU0VUX0dMT0JBTF9HQUlOUzoKIAkJZGF0YS0+Z2FpbiA9ICh3ZC0+cGFy
-YW1zWzBdIDw8IDgpICsgd2QtPnBhcmFtc1sxXTsKLS0gCjIuMzQuMQoK
-
---===============3447980334037688962==
-Content-Type: text/x-patch
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="hidpp-ff-destroy-bounds-linux-6.12.y.patch"
-MIME-Version: 1.0
-
-RnJvbSBhYjE5NGNjZWQyYTEzNDliNjdlMWM1MTMwMDUyOTMwMmQzMzEwYmRmIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiA9P1VURi04P3E/Rz1DMz1CQ250aGVyPTIwTm9hY2s/PSA8Z25v
-YWNrQGdvb2dsZS5jb20+CkRhdGU6IFR1ZSwgMzEgTWFyIDIwMjYgMDc6NDA6NTEgKzAwMDAKU3Vi
-amVjdDogW1BBVENIIDYuMTIueV0gSElEOiBsb2dpdGVjaC1oaWRwcDogQ2hlY2sgYm91bmRzIHdo
-ZW4gZGVsZXRpbmcKIGZvcmNlLWZlZWRiYWNrIGVmZmVjdHMKTUlNRS1WZXJzaW9uOiAxLjAKQ29u
-dGVudC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PVVURi04CkNvbnRlbnQtVHJhbnNmZXItRW5j
-b2Rpbmc6IDhiaXQKCmNvbW1pdCBlNjA2ZDgzMjliZTFlMTliN2ViM2UwYzZjNzJhNzNjYmJiMjVh
-ZTNkIHVwc3RyZWFtLgoKV2l0aG91dCB0aGlzIGJvdW5kcyBjaGVjaywgdGhpcyBtaWdodCBvdGhl
-cndpc2Ugb3ZlcndyaXRlIGluZGV4IC0xLgoKVHJpZ2dlcmluZyB0aGlzIGNvbmRpdGlvbiByZXF1
-aXJlcyBhY3Rpb24gYm90aCBmcm9tIHRoZSBVU0IgZGV2aWNlIGFuZCBmcm9tCnVzZXJzcGFjZSwg
-d2hpY2ggcmVkdWNlcyB0aGUgc2NlbmFyaW9zIGluIHdoaWNoIGl0IGNhbiBiZSBleHBsb2l0ZWQu
-CgpDYzogTGVlIEpvbmVzIDxsZWVAa2VybmVsLm9yZz4KU2lnbmVkLW9mZi1ieTogR8O8bnRoZXIg
-Tm9hY2sgPGdub2Fja0Bnb29nbGUuY29tPgpSZXZpZXdlZC1ieTogTGVlIEpvbmVzIDxsZWVAa2Vy
-bmVsLm9yZz4KU2lnbmVkLW9mZi1ieTogSmlyaSBLb3NpbmEgPGprb3NpbmFAc3VzZS5jb20+ClNp
-Z25lZC1vZmYtYnk6IElicmFoaW0gWmFpbiA8emVyb3hqYWNrc0BnbWFpbC5jb20+Ci0tLQogZHJp
-dmVycy9oaWQvaGlkLWxvZ2l0ZWNoLWhpZHBwLmMgfCAxNSArKysrKysrKystLS0tLS0KIDEgZmls
-ZSBjaGFuZ2VkLCA5IGluc2VydGlvbnMoKyksIDYgZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEv
-ZHJpdmVycy9oaWQvaGlkLWxvZ2l0ZWNoLWhpZHBwLmMgYi9kcml2ZXJzL2hpZC9oaWQtbG9naXRl
-Y2gtaGlkcHAuYwppbmRleCA0MWRhYTQyLi45YWY3MmFkIDEwMDY0NAotLS0gYS9kcml2ZXJzL2hp
-ZC9oaWQtbG9naXRlY2gtaGlkcHAuYworKysgYi9kcml2ZXJzL2hpZC9oaWQtbG9naXRlY2gtaGlk
-cHAuYwpAQCAtMjUyOSwxMiArMjUyOSwxNSBAQCBzdGF0aWMgdm9pZCBoaWRwcF9mZl93b3JrX2hh
-bmRsZXIoc3RydWN0IHdvcmtfc3RydWN0ICp3KQogCQl9CiAJCWJyZWFrOwogCWNhc2UgSElEUFBf
-RkZfREVTVFJPWV9FRkZFQ1Q6Ci0JCWlmICh3ZC0+ZWZmZWN0X2lkID49IDApCi0JCQkvKiByZWd1
-bGFyIGVmZmVjdCBkZXN0cm95ZWQgKi8KLQkJCWRhdGEtPmVmZmVjdF9pZHNbd2QtPnBhcmFtc1sw
-XS0xXSA9IC0xOwotCQllbHNlIGlmICh3ZC0+ZWZmZWN0X2lkID49IEhJRFBQX0ZGX0VGRkVDVElE
-X0FVVE9DRU5URVIpCi0JCQkvKiBhdXRvY2VudGVyIHNwcmluZyBkZXN0b3llZCAqLwotCQkJZGF0
-YS0+c2xvdF9hdXRvY2VudGVyID0gMDsKKwkJc2xvdCA9IHdkLT5wYXJhbXNbMF07CisJCWlmIChz
-bG90ID4gMCAmJiBzbG90IDw9IGRhdGEtPm51bV9lZmZlY3RzKSB7CisJCQlpZiAod2QtPmVmZmVj
-dF9pZCA+PSAwKQorCQkJCS8qIHJlZ3VsYXIgZWZmZWN0IGRlc3Ryb3llZCAqLworCQkJCWRhdGEt
-PmVmZmVjdF9pZHNbc2xvdC0xXSA9IC0xOworCQkJZWxzZSBpZiAod2QtPmVmZmVjdF9pZCA+PSBI
-SURQUF9GRl9FRkZFQ1RJRF9BVVRPQ0VOVEVSKQorCQkJCS8qIGF1dG9jZW50ZXIgc3ByaW5nIGRl
-c3RveWVkICovCisJCQkJZGF0YS0+c2xvdF9hdXRvY2VudGVyID0gMDsKKwkJfQogCQlicmVhazsK
-IAljYXNlIEhJRFBQX0ZGX1NFVF9HTE9CQUxfR0FJTlM6CiAJCWRhdGEtPmdhaW4gPSAod2QtPnBh
-cmFtc1swXSA8PCA4KSArIHdkLT5wYXJhbXNbMV07Ci0tIAoyLjM0LjEKCg==
-
---===============3447980334037688962==--
