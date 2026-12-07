@@ -1,52 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.101.131.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635294;
-	b=BL6LezinIru4ioijOZtxq7RXE+NxEepIJnPByB6Q6NpEOV5QTpDw229FofkfZvoP8Yp7
-	 Nss/gCub9327bSCaRvGSMV7rmY8FjjXWxd0OdbOhc2mdwTao6aKCdQJn+Hkgub7fIu1VV
-	 eAMCsoQeTRq9dbmGnGpiHxyvQikCDMhRCbEH09bgBTnf0ytwFlzGNh8x/0/KrCIfx59q4
-	 vaEOXtkpSTjlmvznqUjd/bUN7B0YAHKI8PFkCvBR84pcS4j/SKBB/GC8Ux1IDksGychBA
-	 D59TxiDsPKLqMsDkwvikYC7lcpuA3ue0I5LKBWbOdO+pU09SCx3VYqwpFK19iEOU4yw==
+	t=1796635471;
+	b=Wa7+dbHyV23lC5NgbTVBrHsSheEIDDOE7zOb8k2P5QFxRQoOLau+nUb0XxdkL45RRdNE
+	 baOPAXE13a0C6XQq6FxYJyDcOpFxRdeyhYj0pKJnK5MHVVD6ON5jCiCdvrk/xVD6kIEb+
+	 N+wIK07xp9f1G/QUkM1hAWlNr9NnQfO3s01UfFx+sayd/zC7xy9EL1lURRJ5artaJrt/j
+	 W4A0+Gh/Ej+2a55A3pehH77DTi5fexqxMv+54At7zQdlbr+HdvgkRqrlpngqk6PtEPX9S
+	 ZBnTieq00nwuXfmwIUqReUe5yoV4p+C+6jx8ed23+/Ne8vIxJVZXRR3btIKfEegE2VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635294;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=c9tiU4bW8mwrPwKwgNbvhFYNJvK1us/q/7LEhfTZWME=;
-	b=yNSy4c+i+3+GDIAG+rGCQgtgUFMclWXg0W7Vsea97KgGx3guBW6DQgLP1c4nrXMS4bYO
-	 ufN+5YCDBoJuglkQmNAh90I+eR17nYk3VHT/CkyreYhj35KNKm8PUaR+9mLDE3X+UCYOi
-	 Y0e/k4G8pzMoghlopAQu0iIDw1N1MuhmoOoOh51LU60lkCBjCH0MB65+QYUSO2ZFZCKoT
-	 nxkhvbaz0c1N2OwT6FDRikvjN8xjHw6nmvk6OS2QFf91XHszGzsphnp8a2TZcCb18oU1y
-	 xUYd4CItASD3h0pfC2hxFfbnwCoDxHIXA4JM6HeYYTBHLJuLa1sozM05rfaQuG6yKag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635471;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=OVv0bUZ+5CbvUwqoXjS+4tuKkUwf4hjwspukeZETyok=;
+	b=wLp7en7QShPf/8detfS0oxmvkP5sXx1nFDG0k+5ENJmyYIAdEmBvFkrTt5pa4NHmytpY
+	 cxGJK0AWcL651G7/cFl/cFv8DD3I1cjjKBCF86aKgSUcAbphT/OLeLDB4K3SwkeXJOShR
+	 zi6rYyrG0Y0ZqGCjMxJDiNBiXUSfLCgupYAyXCkkT/fhbyo5zmbTH2JhzAb0pIM2JMDQ+
+	 Oj7CbCidAOkEpWrehR2qRVt2ejpiFD2+7vyYKVAfB00jIWtCgFhnSI6RVzBJkrKHVae/Q
+	 MOXSBXpvMJYSjjH7uBsnGIWex/3BEGNhLPyrlHrUioA2o6oaphBbY0ejUdZ2lumfzlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=citrix.com;
-	spf=pass smtp.mailfrom=citrix.com;
-	arc=none smtp.remote-ip=160.101.131.9
-Received: from na1pdmzitismtp02.tibco.com (na1pdmzitismtp02.tibco.com [160.101.131.9])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=U2e+8ZbJ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=mk4W8zj3;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HGpTShK3;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9dV43iWG;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18D9606A31D;
-	Mon,  7 Dec 2026 09:21:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E18D9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
-Received: from mewpvdipd1070.citrite.net (unknown [10.113.40.46])
-	by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id 135D183FA8F6;
-	Mon,  7 Dec 2026 04:19:29 -0500 (EST)
-From: Mark Syms <mark.syms@citrix.com>
-To: stable@vger.kernel.org
-Cc: Mark Syms <mark.syms@citrix.com>,
-	linux-cifs@vger.kernel.org,
-	Steve French <sfrench@samba.org>,
-	Paulo Alcantara <pc@manguebit.com>,
-	David Howells <dhowells@redhat.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH v2 6.6.y] smb: client: don't truncate the file when punching a hole
-Date: Mon,  7 Dec 2026 09:21:24 +0000
-Message-ID: <20261207092125.61137-1-mark.syms@citrix.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261204103838.830548-1-mark.syms@citrix.com>
-References: <20261204103838.830548-1-mark.syms@citrix.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484D1606A31D;
+	Mon,  7 Dec 2026 09:24:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 484D1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=U2e+8ZbJ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=mk4W8zj3;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HGpTShK3;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9dV43iWG
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 2A6EA3F457;
+	Mon,  7 Dec 2026 09:18:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796635123; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OVv0bUZ+5CbvUwqoXjS+4tuKkUwf4hjwspukeZETyok=;
+	b=U2e+8ZbJbaLzk+uvcy6HVoy7JfpFgy5Cp2yh9Rv6eA8Wy3EtDeSCUff7PlN1Hwa3cMtXVF
+	wLX0XTKFt7OeajhHmd54b8Gx4rlKvwS4fgsptACA5goygctP4bsmt9KeMEb52+vnyIbuFk
+	o0koklB/gAP2LUXDepQpWPyB+mgPOm0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796635123;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OVv0bUZ+5CbvUwqoXjS+4tuKkUwf4hjwspukeZETyok=;
+	b=mk4W8zj3n6lw0nWjU2w85fTXsul+mrUdK3xonfKIibuXBfhwm0wE/C9DNZl7Ns5CpxUbOY
+	FDhUchNQkKs6b8Ag==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796635122; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OVv0bUZ+5CbvUwqoXjS+4tuKkUwf4hjwspukeZETyok=;
+	b=HGpTShK36FHPaT+/5qyDC8aKrsWUaf5psdmXLEoeqlxL4KwFFkErOiv6BPvLE5Pf67MKLi
+	S8YfclZOeebHJTFTisUZW2LY5FM6S7P/sUCLLecbCpYSPtAKhW/fg2Tl/ChCzaHGmzKoYC
+	gYWu55tu1J1zejaU++POQCySarRwzew=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796635122;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OVv0bUZ+5CbvUwqoXjS+4tuKkUwf4hjwspukeZETyok=;
+	b=9dV43iWGWbMzGAXjsuLuqudIxIErv3RMt9mmu8oKTsaKnKOhGtdT6aZiplkf0LFqFssrOC
+	zqaPCQfd5y+k4zAA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id BC2451352B;
+	Mon,  7 Dec 2026 09:18:41 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id W3zFIvF5FmvcJgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Mon, 07 Dec 2026 09:18:41 +0000
+Date: Mon, 07 Dec 2026 10:18:41 +0100
+Message-ID: <87pkvdqwi6.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: ivan@novikov.lv
+Cc: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] ALSA: hda/realtek: Fix headset mic and buttons on Acer Predator PT315-53
+In-Reply-To: <20261204-acer-pt315-headset-v1-1-de691e4afff5@novikov.lv>
+References: <20261204-acer-pt315-headset-v1-1-de691e4afff5@novikov.lv>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,93 +111,102 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[6];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,novikov.lv:email]
+X-Spam-Score: -12.30
 
-After the hole is zeroed, smb3_punch_hole() moves the server's EOF out to
-cover dirty data whose size update the local hole punch dropped, and
-decides whether to from the netfs remote_i_size. In 6.6, cifs tracks the
-server's EOF in cifsi->server_eof and never initialises or maintains
-remote_i_size; only this function writes it. So the "extension" sets the
-EOF from a meaningless value, and for a file larger than the hole's end
-it truncates the file there:
+On Fri, 04 Dec 2026 05:27:49 +0100,
+Ivan Novikov via B4 Relay wrote:
+> 
+> From: Ivan Novikov <ivan@novikov.lv>
+> 
+> The Acer Predator Triton 300 PT315-53 (ALC295, SSID 1025:1540) leaves
+> the combo jack mic pin (0x19) unconfigured in the BIOS, so a TRRS
+> headset plugged into the combo jack has no working microphone.
+> 
+> Configuring 0x19 as a headset mic is not enough on its own: the pin's
+> presence detect only reports a plugged mic once the jack has been put
+> into headset mode, and the driver switches the jack to headset mode
+> only while the headset mic is the selected input.  With auto-mic
+> enabled the internal mic therefore always wins and the jack stays in
+> headphone mode, which records nothing but noise.
+> 
+> Expose 0x19 as an always-present headset mic, disable auto-mic so the
+> input is chosen by the user (selecting the headset mic switches the
+> jack mode and runs the CTIA/OMTP detection), and enable the headset
+> key detection so the inline volume buttons work.
+> 
+> Tested with a 4-pole CTIA IEM headset: the mic records with headset
+> mode active, volume up/down keys are reported, and the internal mic
+> keeps working when selected.
+> 
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ivan Novikov <ivan@novikov.lv>
+> ---
+> ALC2XX_FIXUP_HEADSET_MIC, used for several Acer Nitro models with the
+> same codec, is not enough on this machine: it configures the pin but
+> never switches the combo jack into headset mode, so the mic records
+> only noise.  The new fixup follows alc287_fixup_legion_16iax10h_aw88399(),
+> which combines alc_fixup_headset_mode_no_hp_mic(), alc_fixup_headset_jack()
+> and suppress_auto_mic in the same way.
+> ---
+>  sound/hda/codecs/realtek/alc269.c | 31 +++++++++++++++++++++++++++++++
+>  1 file changed, 31 insertions(+)
+> 
+> diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+> index a4b433387..30c09842d 100644
+> --- a/sound/hda/codecs/realtek/alc269.c
+> +++ b/sound/hda/codecs/realtek/alc269.c
+> @@ -3993,6 +3993,30 @@ static void alc2xx_fixup_headset_mic(struct hda_codec *codec,
+>  	}
+>  }
+>  
+> +/*
+> + * Acer Predator PT315-53: the BIOS leaves the combo jack mic (0x19) unconfigured.
+> + * Its presence detect only works once the jack is switched to headset mode, which
+> + * the driver does only while the headset mic is the selected input, so auto-mic can
+> + * never pick it.  Expose it as an always-present headset mic with manual input
+> + * selection (selecting it switches the jack mode), and enable the inline buttons.
+> + */
 
-	truncate -s 64M f; fallocate -p -o 1M -l 512k f	-> 1572864 bytes
+Could you reduce the comments to a more concise one?
+If it's given by AI, instruct so.
 
-qemu passes guest discards through as punch holes, so a guest's first
-discard cuts its image short and every block allocated above the hole is
-lost.
+> @@ -9136,6 +9166,7 @@ static const struct hda_model_fixup alc269_fixup_models[] = {
+>  	{.id = ALC285_FIXUP_HP_GPIO_AMP_INIT, .name = "alc285-hp-amp-init"},
+>  	{.id = ALC236_FIXUP_LENOVO_INV_DMIC, .name = "alc236-fixup-lenovo-inv-mic"},
+>  	{.id = ALC2XX_FIXUP_HEADSET_MIC, .name = "alc2xx-fixup-headset-mic"},
+> +	{.id = ALC295_FIXUP_ACER_HEADSET_JACK, .name = "alc295-acer-headset-jack"},
+>  	{.id = ALC245_FIXUP_BASS_HP_DAC, .name = "alc245-fixup-bass-hp-dac"},
+>  	{.id = ALC256_FIXUP_HONOR_MRB_XXX_M1020_AUDIO, .name = "alc256-honor-mrb-xxx-m1020-audio"},
+>  	{.id = ALC287_FIXUP_LENOVO_LEGION_AW88399, .name = "alc287-lenovo-legion-aw88399"},
 
-The extension has nothing left to protect: commit 216e46958605
-("smb/client: flush dirty data before punching a hole") writes the dirty
-data in the range back before the page cache is dropped, so any size
-change it carries reaches the server first, and dirty data beyond the
-hole is left for writeback to extend the file as usual. Remove it.
+We don't need a new model string unless it's inevitably required.
+Usually user can apply the existing quirk with ID alias XXXX:YYYY,
+instead.
 
-Only 6.6.y needs this. The extension came with the 6.6.49 backport of
-commit 416871f4fb84 ("cifs: Fix FALLOC_FL_PUNCH_HOLE support"), which
-upstream builds on commit 966cc171c8be ("cifs: Share server EOF pos with
-netfslib"). That commit made remote_i_size the maintained server EOF, so
-mainline is correct. It was never taken into 6.6.y.
 
-Fixes: 288d398df80c ("cifs: Fix FALLOC_FL_PUNCH_HOLE support")
-Assisted-by: Claude:claude-opus-5-5 checkpatch
-Signed-off-by: Mark Syms <mark.syms@citrix.com>
----
-v2:
-- Remove the EOF extension instead of re-reading the server's EOF before
-  it. The v1 query needs read access the handle may not have, adds a round
-  trip, and races extending O_DIRECT writes, which do not take the inode
-  lock (sashiko review). The extension is redundant once 216e46958605
-  flushes the range first.
-- No longer depends on 74f39fa28286.
+thanks,
 
-v1: https://lore.kernel.org/r/20261204103838.830548-1-mark.syms@citrix.com
-
-Tested on 6.6.138 with the 6.6.158-163 smb client fixes applied: the
-reproducer above keeps 67108864 bytes, and a qemu-io discard/zero-range
-pattern test verifies clean, both O_DIRECT and buffered.
- fs/smb/client/smb2ops.c | 20 --------------------
- 1 file changed, 20 deletions(-)
-
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 84acf669f88a..e985247fe077 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -3363,7 +3363,6 @@ static long smb3_punch_hole(struct file *file, struct cifs_tcon *tcon,
- 	struct inode *inode = file_inode(file);
- 	struct cifsFileInfo *cfile = file->private_data;
- 	struct file_zero_data_information fsctl_buf;
--	unsigned long long end = offset + len, i_size, remote_i_size;
- 	long rc;
- 	unsigned int xid;
- 	__u8 set_sparse = 1;
-@@ -3406,25 +3405,6 @@ static long smb3_punch_hole(struct file *file, struct cifs_tcon *tcon,
- 			sizeof(struct file_zero_data_information),
- 			CIFSMaxBufSize, NULL, NULL);
- 
--	if (rc)
--		goto unlock;
--
--	/* If there's dirty data in the buffer that would extend the EOF if it
--	 * were written, then we need to move the EOF marker over to the lower
--	 * of the high end of the hole and the proposed EOF.  The problem is
--	 * that we locally hole-punch the tail of the dirty data, the proposed
--	 * EOF update will end up in the wrong place.
--	 */
--	i_size = i_size_read(inode);
--	remote_i_size = netfs_inode(inode)->remote_i_size;
--	if (end > remote_i_size && i_size > remote_i_size) {
--		unsigned long long extend_to = umin(end, i_size);
--		rc = SMB2_set_eof(xid, tcon, cfile->fid.persistent_fid,
--				  cfile->fid.volatile_fid, cfile->pid, extend_to);
--		if (rc >= 0)
--			netfs_inode(inode)->remote_i_size = extend_to;
--	}
--
- unlock:
- 	filemap_invalidate_unlock(inode->i_mapping);
- out:
--- 
-2.56.0
-
+Takashi
