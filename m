@@ -1,58 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663111;
-	b=oRiGUjiicJj+RkdQD6c6r651o0u7Y0bVngTtGxGdqeot28uWxNw5R/ntlCazMdm5gjzw
-	 EuKvBgLdVEDeI9VQ8PqbR+R67EXhO3dN5Zne3v8822lQdtaVfsRqLuAr7dTLZajG8pW54
-	 qw71jGnI7g3lwkuYe0BJBfu6XhsPh9ILGjTuENW24Vge1hTN/NU0UvcTRw7vc9P36qWsw
-	 Me8HlRl3uLbcu5aAijeSRIrAVEfrqBo3YkovJQsLZbGqLUI5CE23kW0tbQn7rk4oxO1Dd
-	 n14NNu8OxQ3fN9T9oGLVvj4TYqriRyA69qgOaS4xwbkyEvvcVWSvIEEdAPQqYKVkItg==
+	t=1796663250;
+	b=NAWyRZMLsPdH+xnLjCp+XItsY4AeqPAQpJ5D3bXfKr26ou7+qKcQpH+5uM21qpKOcXGQ
+	 eSLzyHh4VXuYIU/cqlDiuws3aRuOKvDATLJD/ORrjKDzPweikSdwFfxR+mY51FcyDLxaX
+	 WctFBJzb5iaanEJ+tv5Kbazb29ack+0lG45eCRefA4hEIk5uNuS3Tlp+8NVjtq6ShXALc
+	 J0sr4DVfhLaWxegzcM/DuFQm+Y7uRdlL1EbA8MTv/KovTHybH5U9ewORpJ0m4YwmMSLL+
+	 /3fmG9541kV4maSKLoXTAiG7sS1CF+B3ltKtpGXHMaJQ0TqtXENYZ8ry5iAiyUcz+1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663111;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=DlXSQG9ch7WN9eDbHFtKdNwOiQkgBeGJ5dHB8eduTfk=;
-	b=lfGMo+ghclXWij5g3kMEu+8xHnNvyk73aLq9CvzFQJV/pUWsDFRxYJQWECVMEIbyzVfP
-	 yN5uUBnKlqxxtyNboRxPTZO7JQzliVEVx36NdBK8rfsN5VG12T1WJ3VITF/NXBiDhVwbX
-	 l9HsyVBaj/Rh/0fx8m0Y/0DppwsLLZnjUsHerFAhL+IPD7uOaeXbRCsGY7NHMIQAJj87R
-	 U82hhY+crSdVSkaz75Z5jAHuiJy80vY972JK3RoTuTx11ijwcnFWsCS/UitsVM4QUodjz
-	 KMG004+EDzyZsDUFRTxBvAE56LFdS/44RwETzItGwSLz8NIGWSpJybxJPt3mZIpuIQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663250;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=Cb5p8vQQjS7T+xEzS21tBOSLT1eXPM/nkcT8N2KFuu4=;
+	b=OqndDK8Nq2gm0JOXSaiqPAZhmZiiXmt9Ujftr2el3I+30MAmdPV8LfnlkXTWthb4dRFi
+	 4Mdl8IIftoUSLUFcnpPDNgU/CpXYl957w0J3HWS2U3EbU1TIwC/AGpACoDY/lzsrjznKD
+	 qqhzU43VSmNnAzzWZiT7ruk5s4Ga5jajCzGn0lulvIbIFKanOLt0QnM04J260wY/buxIH
+	 oeWIIO3hEn6Zv2oIMKTB0KXD9FPJjxF1xZtjHK9SORvXbHKvuwYxxNzGcQGYf51URNJS4
+	 97HYLkI4NQittn3uiov1zaaP3hTxgvFol00PE4pHY6ntHpsNuAFNooKiRyu2/6EKJsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1GWbrdqK;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b="A5vzA/2l";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="qvoZ/rZ4";
+	arc=none smtp.remote-ip=202.12.124.159
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E641B606A31F;
-	Mon,  7 Dec 2026 17:05:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E641B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39DF6606A322
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 17:07:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39DF6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1GWbrdqK
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 44FFC4E418F5;
-	Mon,  7 Dec 2026 17:05:09 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1277960435;
-	Mon,  7 Dec 2026 17:05:09 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id ABC5811EA15EB;
-	Mon, 07 Dec 2026 18:05:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796663108; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=DlXSQG9ch7WN9eDbHFtKdNwOiQkgBeGJ5dHB8eduTfk=;
-	b=1GWbrdqKpqkZHLdkKy1XTPzRvER4BfcmsHdKtppuYK9zpUl9kaiCPs+3x2Lf0sBgFvqyh2
-	0YnfXTfrbLJZNFX/V/T3AH69zvcqW7dFzXRK/CQ07LcobBf+3VJedgw2h35mov54nVjbKs
-	h2W3/lTxVtnjqx+N97Zn72U1NyGkpHqRFloItpOGpVbZjNYjxqvoz47eAt1XORr5Rj8/Nr
-	Em2hGZ1yy1fTqNO6puRxlR7gpnL+glfXLonzCfFT7oI+EA2PepkxRviaYxnt3YfZBZp22n
-	cFiKLC1pfkgg79u0zNRB+FikPVV6qke+s3/Gyo4oN0xzcCKrc75sbk3PSc9Ptg==
-Message-ID: <d7233cae-fa5d-4464-8d71-01e5cb45c478@bootlin.com>
-Date: Mon, 7 Dec 2026 18:05:07 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=A5vzA/2l;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qvoZ/rZ4
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 85EDC7A029E
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 12:07:29 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-11.internal (MEProxy); Mon, 07 Dec 2026 12:07:29 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1796663248; x=
+	1796749648; bh=Cb5p8vQQjS7T+xEzS21tBOSLT1eXPM/nkcT8N2KFuu4=; b=A
+	5vzA/2lKWX8UX44YEDNX44jzFucfnjNgRT7Y5KRkTgzoCT4k5S11fFpvWBbrfjzH
+	+dHZml0nMB+7dizAdGfmSz/dStCDkQEHLehp0jii9ueEMWJ57tfXojNe6MViGyJ/
+	SX7RR+qxjbOwQP+U6vxbe06S+DcFc47U4R0UdCxiSrOjWNsbmHxGSrPRWJqTK4bb
+	zTMXxG22q5KQzlqUwNWNOvlSEqrin+Go3mU5zlY7AA26K+j52SN+DiwhOl3T1pey
+	ViX7GegFRWI73YdtT8WH0iwGhLIoZJe8xGFwWmFVPN1J3cEppDrb306UqKRMuvvg
+	eMvtL3IJWqxggaPt4n0iQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1796663248; x=1796749648; bh=C
+	b5p8vQQjS7T+xEzS21tBOSLT1eXPM/nkcT8N2KFuu4=; b=qvoZ/rZ46dP41aQJj
+	6dElzi1DiiBBYsoCD1kodxzU7jkOW9USHs4XGuC8jpreV77wuGfddoBsd6DF0sCJ
+	d6G2q3SCvqbnWfXeSooBlTgWpds4FvEHBxCRwelpg1ARSm/UExgNqUFS4lfCWKMZ
+	+XS1DNh3IH27wrzoAjSfLOGThUpxHaBOynK+zj15mmyb0P6Qq9k7JLquPCHWFFrT
+	ZMJ1pxSraffC5khx+uBCvtoYjy1WEHVKKaadVStMEN6Nvnw2cJ1qOMfwgOZEN7li
+	Jma+gfDzGUvX9cO5/dhVXczWBsjVVxr196svQD1RuHOBpyAKW/IqNePaIaA674pU
+	1Y9HA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796663248; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:tcRWnm1fBqz+y3yWR05CPioIeNwgrcB8ocGSDu8sNweh0Dp
+	9p1QsbDi3RjJhjvmjzPz/dPKA8Kx34t2HrItVa8U6ouYJT6Jedx43ceiMR9kBRzE
+	aluMlfChHwNhMHQ4HB7Tb9VC2al/QlzFtZ1eyXNw4stKC/H7wGWrUdgx/LB+qLKb
+	UlShW0YBoZ+m8JlOd/tYV31IEDW/77ljDlIz0dFjTpc0PqpsHZcAr0Z+AzjxSQqY
+	u/DTIkwiAb1D7old+UlsQSSI2SuHlJwRLWYmmXvyETbN7Sz67sSMHM13cNHb7x8l
+	/KQ+WWiVQwSc/WhR6I/c+EORsW/4bS7pkKHZFwQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Xy4CbRMZyIMm6wL+uq8rcCkAnYPUrI2aR49rES+5lWk=:+YBqw0j6ol0BRuWTr4aryBxX9FzTcSAe+E1dilPIFdg=;
+X-ME-Sender: <xms:z-cWa_211FBIa3zfh7G37dmKdfyP67TkrPZfIVrYCfE38p25q_JWgw>
+    <xme:z-cWa4HoNya0vuHI0OY4v3RdTshFUvJqLoww_WRELFB28WoSqkmlfqXUkc1DCCDgM
+    ZuR2_lhiPAIpRTaBgxMIwlRLjzSaU4aMRKQX7f8MH-WxtQongJnOg>
+X-ME-Received: <xmr:z-cWa2hz3N2k65Wu60W-4V61lfh5FKZPuf7SOeue5ByvaQoFe-RrAyP1K3IM7ftF>
+X-ME-Proxy-Cause: dmFkZTGoBLX3RmduuB0RheW5uD7kqMukD8poGXUjhBpao007iDZEUE6Mera+DbUGesOzKL
+    xxcIFmyS5+m2uAan3kLB0gf/YysnUQO7IVYC9401x6rYf3+9I6FFiXSosI5UGTtiNglKNW
+    t199HRiAIHzrv1ipUx+YvREeWo3TLJonpar8VZiab6zEyvLxUAw7pj9Rfag9q7GtXhsKY0
+    weX5bW4T9GuLiNkltuKXD2VTTBL+ATakZAJ7hHX5RJp5ljhjgvSL9h6X+ojD+5hTHgihhX
+    d5esLoL3ezleD/TAw6ACq+i7JQo57aRtM/Mf/tqm9v9wsNS/tTZbplE4LqfMXogpx6PqS3
+    veFZGNPduyYcsf714TQMZGD9bBi5PYhOT+8gs9DJwktyybywhCDvzfrI4Pb53ZacGcb6S1
+    PDT7PQZXKv3eKpS+4ztyoK7GS3c6sCx2SV2co32Xqea7RG6qUD+hz3Ex4psPF1OA2US3Eh
+    X1dnJZVG2Dc7Qye2YCWSM3JJZkSEwXNs6lDSS5low6r2mKReVsnrUEzQAHgdQFCFffZ8ag
+    rpfZaq5w+HOyjORVs5FvlFk/iiOWb/BYpC8bl2MQw4+v+ArCbLj40f1WdFImpSmCGQYFBx
+    Yw4Ak8lSt7wSoTSxdnGOQdVd+YWo8hxafqyXpo6ImKWdKuCnAzmW3nt8UfDw
+X-ME-Proxy: <xmx:z-cWazCRJPvmac2YVO1nDI_Zia2x5zJhTRbVc2OCNW0VKDz9KFeLsA>
+    <xmx:z-cWawRCBsTF1Uonm6_RWiPLh5TZrguHzdFeZuB07sH1r0LKdNEFIg>
+    <xmx:z-cWawWUXZyxC8lHhokzTtpP_Ln-ANuw-pR6biwnYGf8RhwhIVM_CQ>
+    <xmx:z-cWaxdZjvhN-MqlhfjFXZofQ0AR7K_d08ZID5cgWVPlOuoov69LWQ>
+    <xmx:0OcWa37RERwWHhWHIbaz6K9Is1Erclu1czarf9XROj72LVLA8Ix-WKDZ>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 12:07:26 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	Gael Blivet <gael.blivet@gmail.com>,
+	linux-cifs@vger.kernel.org,
+	stable@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>
+Subject: Re: [PATCH v3 4/4] ksmbd: delete only the stream whose handle has delete-on-close
+Date: Mon,  7 Dec 2026 11:07:18 -0600
+Message-ID: <20261207170718.3058202-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <CAKYAXd__Jo0BV4aJ8_9LL_sox+SO49WK_sM819eqj6zdmSNmFw@mail.gmail.com>
+References: <20261206232750.2157914-1-icb@fastmail.org> <20261206232750.2157914-5-icb@fastmail.org> <CAKYAXd__Jo0BV4aJ8_9LL_sox+SO49WK_sM819eqj6zdmSNmFw@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,36 +130,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mfd: cgbc-core: Add support for conga-PA7
-To: markus.haberlander@rosenberger.com, Lee Jones <lee@kernel.org>
-Cc: mfd@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261202-cgbc-conga-pa7-v3-1-5964985b95c3@rosenberger.com>
-Content-Language: en-US
-From: Thomas Richard <thomas.richard@bootlin.com>
-In-Reply-To: <20261202-cgbc-conga-pa7-v3-1-5964985b95c3@rosenberger.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-On 12/2/26 5:06 PM, Markus Haberlander via B4 Relay wrote:
-> From: Markus Haberlander <markus.haberlander@rosenberger.com>
-> 
-> The conga-PA7 is a Pico-ITX board with an Intel Elkhart Lake SoC, like
-> the conga-SA7 SMARC module. Its board controller is of the same
-> generation and is accessed through the same I/O ports, so the existing
-> driver works with it once the board is matched.
-> 
-> Match the board vendor and name.
-> 
-> Tested on a conga-PA7 (board revision A.2, BIOS PA70R026): the core
-> driver loads through its DMI alias and adds its GPIO, I2C and hwmon
-> cells.
-> 
-> Cc: stable@vger.kernel.org # 6.13.x
-> Signed-off-by: Markus Haberlander <markus.haberlander@rosenberger.com>
-Reviewed-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
+> Sashiko reported several issues on patch 0004. Could you please check
+> if these are false alarms?
 
--- 
-Best Regards,
-Thomas Richard
+The four findings describe things that can happen. In my opinion, only
+finding 2 below needs a change. I will send a v4 of this patch that
+fixes it.
+
+1. An open that races with the close of a delete-on-close handle
+
+The sequence can happen. It does not come from this patch. The
+clearest case is an open that breaks the oplock of the delete-on-close
+handle. The client that holds the oplock can answer the break by
+closing its handle. That close marks the stream. The waiting open then
+succeeds on the marked stream. The removal is not skipped. The stream
+is removed when the new handle closes.
+
+The waiting open was attached to the stream before the mark. So it
+shares the stream, like every handle that was opened before the mark.
+ksmbd does the same for a file today. Without the patch, that close
+removes the stream at once. The waiting open still succeeds, on a
+stream that no longer exists. Whether ksmbd should refuse such an open
+is the same question for files and for streams. It is not part of this
+fix.
+
+2. The permission check of a delete-on-close open comes after the
+   oplock break
+
+This is true, and it comes from this patch. It is the finding that v4
+fixes. In v4 the check runs before the share mode check. An open that
+is refused then breaks no oplock. An open that fails both checks gets
+STATUS_ACCESS_DENIED.
+
+3. Another handle can clear the mark
+
+This is true. It is new with this patch, and it is intended.
+FileDispositionInformation can set the mark or clear it. Both need a
+handle with DELETE access. MS-FSA lets every such handle clear the mark
+of the stream. ksmbd does the same for a file.
+
+Setting the mark asks for the stream to be deleted at its last close.
+Deleting the stream needs write permission on the file. So a request
+to set the mark fails when the user may not write the file. Clearing
+the mark cancels that request. The stream stays, so there is nothing
+more to check.
+
+4. The per-handle flag can differ from the shared mark
+
+That is true. The flag now decides only the name check at durable
+reconnect. The patch does not change where the flag is set or cleared.
+So that check gives the same result as without the patch. The removal
+of the stream uses only the shared mark. So does DeletePending in the
+query replies.
+
+Thanks,
+Ian
