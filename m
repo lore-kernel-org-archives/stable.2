@@ -1,62 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611204;
-	b=K1JBChKo3HayuXClp0m4JdI0WLofVaBm8NeFPbtEMJBIQaV+k28jIjCprHiLXhxRHMWy
-	 ViXxvLQ7TMFtsXRRWP7aGwJ4ugJkTEPj+xYbXTpcSVswFGkc8rT6kWJ95ipdTBwV/hfzB
-	 /Gyo2nPtO/YsLfIRibxdRhh4AyBGWQkF8v8vjMbYAWmApVB/w6CNELsVj9aWGc7+5Jb74
-	 LWxxU2gpABpRJrSm/OSEFNEb8TvGM7Povc+opAiZH8s47OxILNxlQHGzCfto16DCPO+H8
-	 amlKHJbvbR8rCk1mQxAkJsNhrdWyoGvktNfTcq12y1vyZp6r+lm39F/NfadDlm0jPKg==
+	t=1796611834;
+	b=OLXJDAEGIrSPYua6YlO+kGa8Iqt66T1KhsSw5NSogFOX4gJix5EUS2Jt0+bwyWkXzshB
+	 ExpjmtNzlOLxZ3yByZW3so8XdbUANQ0TfdnGEZa9uJm7qwkSAChk97Swq2pX3ftJvdcku
+	 neE5X68LSIp63DtLA48nUjqo6ZbWkKPGsUKWiWls+fSeESyfvpytSwhdBBNfhvlWXugSD
+	 Nz/UVdPKZGzIv+jl6VwR6VGcF2VgwjbIofyQjuZLsmIhVXJOFFWsKDIPt8BAyYjpW04lR
+	 KKFW9fBop71wupoxlSOtiZVKqySXJ5q/ucnuAsCJAgMNDljDyARAIti28h0gCHBb8nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611204;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ZdgmcO34H81umYOuDsrDHGLEFaix1MreARgOFVYPZ5w=;
-	b=2K1tStxhhhZOKy7UX47tSIvmT5UmdMLj2aZd6l0uXWLeWkmfllcQJ6VGXOrp72omx3Yv
-	 Y+qKthX/7XHi1T1DR4B2rmgfjPhVTm3QHKFSqhCPjL2CH/i1elNxJWk/Kpb2T1TbwM+l3
-	 5VRewqsCuUt57bKlT/fR+rwUwY1/FfuQMyC3ptzRfbU//d+NOFYbTLuxeo38+/MKHuaaQ
-	 KOY+ovXyuK0VGymVFfWrrL6hKXg1hcgOs24QwUQripv6eAU0AzREDPHHUX0eEMuMozfhO
-	 Qzku2fPAWSVkdlFVQGG+2Br7/e0B0VlTFr45lhaunBt9hlcSxvQIX4BD1tsXR6j5RSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796611834;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NL58EAgyIT6wWZ3YdtHSEJBccw9moXZIQVNVlYMB320=;
+	b=g9yNqd4gyJJIM2/k35DQc2e4ya0WAy7ZZjh9pZXW+nfzmxW3XIcpCDhVFHOHBBizAhv9
+	 sMVQVTpiqtMIU5qgTlNck3dah812kMAu0xiCrsJ9+bmeWdXfCNIltr6ytRQ/oW59BA4Fb
+	 KYMlUU3G0PH/fqGQl7ewOqnIBwmC9TlNRvYoOFAj5extDCggE1nOYnpsN3KaNYGvFHEpu
+	 SQK4x23kSRsgnafE17V/l8UHJdhs/+sonXIMssrUBs1XLpInUHolKGHMsUu3ovePTGxhi
+	 gfFhiJxIW9plKfwa0kI/CBeLSOJTjeAdcDMRKTA0SUslJ9GZyw/NKz+XHlXVZeLxlpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=YuOoQ3D4;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=kYqJWjdf;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lbjnXfEp;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90FA1606A33C;
-	Mon,  7 Dec 2026 02:40:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90FA1606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C6FD606A326
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 02:50:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C6FD606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=YuOoQ3D4
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=ZdgmcO34H81umYOuDsrDHGLEFaix1MreARgOFVYPZ5w=; 
-	b=YuOoQ3D4UjnW4Z7cAQ23xOT5mr3Dvj6LkxYd5+LTsQCJqBsTQgjmL3A47/TAexcG4iLbL7HeLol
-	cqcDdFeJXXmvlXbzxEHFzXTooOQ8uLK4aRHF9R1sr9k66kU7vAtIzaI6figs66h62xwNJIIgz1dBy
-	drqy07UUmHm3iIQ0SuZSrlCqLiul1qPyNQWo/T4mL+8xX7e3ljQEcqTvqTFfvjyEI4EYCaOrzWcn2
-	b7s7x1dAvEFj1qgf4MepJn6LdhcPXfWZj+G6y90wtFprmqaPAbBktFwWXPhYAiD0gKDLT84pfyiYu
-	pd4QUGCuPjl8Iy5Iz9eTRfey/lxeSD+4v0BA==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
-	id 1xaOe0-000000067vz-0LCV;
-	Mon, 07 Dec 2026 10:40:01 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Mon, 07 Dec 2026 10:40:00 +0800
-Date: Mon, 7 Dec 2026 10:40:00 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Elkin Cruz <elkin@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	irogers@google.com, stable@vger.kernel.org
-Subject: Re: [PATCH] crypto: sa2ul - fall back to software when assoclen
- exceeds u8 enc_offset
-Message-ID: <axYcgKtzWDaHGHO0@gondor.apana.org.au>
-References: <20261125222503.1445426-1-elkin@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=kYqJWjdf;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lbjnXfEp
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id F28977A0294
+	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 21:50:32 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-10.internal (MEProxy); Sun, 06 Dec 2026 21:50:33 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796611832;
+	 x=1796698232; bh=NL58EAgyIT6wWZ3YdtHSEJBccw9moXZIQVNVlYMB320=; b=
+	kYqJWjdfBwpMVdhbZoEUuolg+GSBQNXsSmCSHEqsPu9reiLVO9aGEr7hXQP2Ktbs
+	zE6vH7N6ZkGbG0sjB5ik3pkHseB/ARaU7bxP+T6qFFewxw1KW1/CeZxl7NaVs7PG
+	TfmpwhE0WUKfkFToUIAnXkzpIsAuwv5henNVOagyKiIg2fiXFWBMiRXJHCZfNf9d
+	hoBt42T8jkg6GhbVUIS61mj8vicMfAQeg5FLM/1AFkYm7yD/iE0b0obPj6zMfsCb
+	ds+2dBllPnim89XoUxiiNALQwgZCeK+nkvhCyHazkHCUJmIF5mBnTXmlBLWcTFuW
+	tPiGhjc/ddESgNmuB+5RjQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796611832; x=
+	1796698232; bh=NL58EAgyIT6wWZ3YdtHSEJBccw9moXZIQVNVlYMB320=; b=l
+	bjnXfEpP7ZpVgKq/uzGCq10OnJRGWWibIwz9k4RFGPD9QnymtujflhFU5I5jyOV2
+	UJt1pnrLwpnp64rhwLjruQw3jXebrFH7ZRAoNGCcgFLhKgL8WEzli1pi4sdLKXDn
+	SYzyH+q/OAIW4NNKIncjadcUKdFO61ZDF4zTy9MSgo0M+FOsFhHVIVI+1Xr1wSL2
+	0EW9yr7+FUFXSrR733/vGoab62LsjO3nDGLZzOVRKRmvlfuNTzU/SHTJvLiwmWEy
+	1Z3usnhOykpjWScrGlPN7Df6pRdli+ep2y8agtr/FRmE70/3BN35PYnqdwsKnJM/
+	KPDydTE2r/3IvSkUs3kUQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796611832; d=pobox.com;
+	mf=PGJhcnJ5bkBwb2JveC5jb20+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:TVY+8E+oJHuadfBB/HdXCo6BluNbLtWuXc4pUrnZyWuOh8Z
+	Y/P1Ih1RVRogWK8pQmavyJ2hN/uLJ8KqVOVjakUwYHeTnCoOZkldjL7O+wenaX9F
+	mUBtpjTL4M6oJmn3Slb2hP6fYVobc4InfVCdzDjbKnyjoD/Q2wd6uIaYxQ5XogH3
+	CpY3jZ7KntPr76E1MpUDFPr1/jUVJDZhOg7LbsrUvNxg9dGNRZwkJcdydWGeguhq
+	iy3s9BB3c6YyeR0OsVI2Q1GRxyM5J0B/yW0Za4Rs7DYjuS3TUyL9ndoapRibu77b
+	tp2ATdNJta12lnu8Wu4Xr1RjxZfmIslFUnPZ6mg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:8m21ZVjkTivKgEJHIPQtdQXkDAQzHlwGLX5hRCQwHIs=:+IyneYqFnsPiFskK1SDCZ76MpKioqxgOLPWoYMBNuWo=;
+X-ME-Sender: <xms:-B4Wa15zXD_zjru1Jmws15yMWZbTI_rkbgMy9UsSt20gAxiawk1R1Q>
+    <xme:-B4Wa1-UIBnyFbo4ig3T3jxGt7q5LJwqdX4KrmAXfL-ZCQUBSFwApIYj3H8VWwptp
+    SoiosVKDkze2U1TM_vdyetjad_q7H3OnBY9fVzHSRqgqiWN4xR1meQ4>
+X-ME-Received: <xmr:-B4Wa3Fe3n1pgXm7Odq7_vHS7mqG29wScwkeeriksRnRUiH6VHj0jp4S6qtEMRMr-AM39p6q5wayKzNwF6Xqt07i16Qtf92g>
+X-ME-Proxy-Cause: dmFkZTFVkQ3BTAK2RzogRSh1cij7v2wob+AfMCMZX2H7Y/BrKJ1n/N8ksrxrw885rYh90R
+    rzsqRYBjmAVDblO44W0d/567qNkevv9ZqGNr2Dtk1OAU2QNJcWzxUIpxUiP+9M/5k+5lnX
+    w6CYNzgxKL8+yfw90Ieb51QIQuZyugO6LpvgrX3AL+ra5Df/PhOQg9+U6rGHnTqH2PmYkg
+    OXw92AAY5P6EOfLPri8qgFCBIY/8A2PupQvrgqebUO0X5MbjUocUll4BxEsiMz9xSOZBOt
+    fFammey8fIv6s5jslpnSIynaoBx+hqwAi2Bo4J9oDhctKELeOmHXSBnV031+tqX6nQNerQ
+    NQVzX9pk3pFCnmIlcCcICTXA6YzJDl58v9+XklhRG90Mm7i8wqaAkuR8LUCM/YrKC0aGnn
+    keEHQ6Q/nwVDPfA/BZXhbiRLrz240jqsrLO2/G18HeJeNCpHi2qoRulCuC+GWpQRrW9nmZ
+    6lK7mFE22Wjszte7d5lJG/28mRhP4L+5EnKe1xtUwTWevasooLzKJP9Sb6x8FIN9raWDAE
+    ZJNPk541udMj4hTCPyrd4CDo/FSuHzDOMXF0WBSzkT3a08dtRTp0wdWUNxh3iTbnVww0rl
+    Vse3GRt18T62eoCqFuzD9iUXaOMccnDc/7wBUrzSio0oMWvTowcX9cGM5lKA
+X-ME-Proxy: <xmx:-B4Wa6Uztkfnerz2MV166QR7Xo7xRbWE9mz6fVruuf_SBEthxrjtxw>
+    <xmx:-B4Waz-k1oCf1oUm4f25h44f_IB8MREIjQMzFbxAQhhJElcuShaauA>
+    <xmx:-B4Wa36ZeoELp3n1G9oA04RrcAwuMpuT39ueu950I1Il9IfW1pd7_g>
+    <xmx:-B4Wa8lQvZTwfvKkfVVrw3OTgNDRir1DEboDGQXTjnNp9ISuUjOASQ>
+    <xmx:-B4WawIIeAUL2EYQuLFgOo_SCRk-xxR8SyB-KPCc9R_Sisno8ij7x1Pl>
+Feedback-ID: i6289494f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 6 Dec 2026 21:50:30 -0500 (EST)
+Message-ID: <09aed2a3-bf4e-43b0-822b-f0dffaa86207@pobox.com>
+Date: Sun, 6 Dec 2026 18:50:29 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,41 +119,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125222503.1445426-1-elkin@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 7.3 338/742] drm/i915/cdclk: Ignore SWF18 in SKL CDCLK
+ sanitization
+To: Sasha Levin <sashal@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?=
+ <ville.syrjala@linux.intel.com>, Mika Kahola <mika.kahola@intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ regressions@lists.linux.dev, hrprv@freenet.de
+References: <1909629e-0e1e-4642-93b1-1996459f7616@pobox.com>
+ <2026-12-06-1-daily-reply-0018@kernel.org>
+Content-Language: en-US
+From: "Barry K. Nathan" <barryn@pobox.com>
+In-Reply-To: <2026-12-06-1-daily-reply-0018@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Nov 25, 2026 at 10:25:03PM +0000, Elkin Cruz wrote:
-> In sa_aead_run(), req->assoclen (unsigned int) is assigned to
-> sa_req.enc_offset, which is a u8 field corresponding to the 8-bit
-> SA_CMDL_SOP_BYPASS_LEN_MASK hardware command-label field. The existing
-> fallback check only tests auth_size against SA_MAX_DATA_SZ (65535) and
-> the unsafe [240, 255] packet size window, allowing requests with
-> req->assoclen >= 256 to silently truncate enc_offset modulo 256 and
-> corrupt encryption/authentication offsets in hardware.
+On 12/6/26 1:24 PM, Sasha Levin wrote:
+>> git bisect says:
+>> # first bad commit: [39fdc94eced6f42fd25c21e7344012262dc743c2] drm/i915/cdclk: Ignore SWF18 in SKL CDCLK sanitization
+>>
+>> When I revert this patch on 7.3.8, the splat no longer happens.
 > 
-> Fall back to the software AEAD implementation whenever
-> req->assoclen > U8_MAX, and compute auth_size in u64 to avoid 32-bit
-> size_t addition wrap-around.
+> Ville posted a fix for this, "drm/i915/cdclk: Ignore the DPLL0 override
+> bit on SKL/derivatives":
 > 
-> Fixes: d2c8ac187fc9 ("crypto: sa2ul - Add AEAD algorithm support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Elkin Cruz <elkin@google.com>
-> ---
+> https://lore.kernel.org/all/20261204231720.922-1-ville.syrjala@linux.intel.com/
 > 
-> I am trying out new Clang static analysis checks for kernel bug
-> classes, and they flagged this code as possibly buggy. The findings
-> were triaged/fixed and commit descriptions were drafted with help of AI,
-> then checked against linux-next (not runtime-tested on hardware).
-> 
-> Thanks,
-> Elkin
-> 
->  drivers/crypto/sa2ul.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
+> It isn't in mainline yet. Could you try it on top of 7.3.8 and see if
+> it fixes the splat on S3 resume? I'd rather take that fix for 7.3 once
+> it lands than revert this one.
 
-Patch applied.  Thanks.
+I just tested "drm/i915/cdclk: Ignore the DPLL0 override bit on
+SKL/derivatives" on top of 7.3.8 and it successfully fixes the
+splat for me.
+
+Tested-by: Barry K. Nathan <barryn@pobox.com>
+
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+-Barry K. Nathan  <barryn@pobox.com>
