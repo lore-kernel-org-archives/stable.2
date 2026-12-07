@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649751;
-	b=BzN/UfwHX4qlXhvH9hsujWttqNERk59bgdsELvr3O6WyCU8eEVUvzgm7dj6Gknn+8j9e
-	 ihiy+9srW3lNBL0xEUnqBRvaDQ/r7qPg9OklZ06h2Rr6vSrfbx2JwTVSO94Q959tySXQR
-	 K/n9SME8VJ0aOUctiJpMH9HiXSB/3yf0X0yM69CtaxYVuM12FSzKe93yrxLzUP+wirBEw
-	 RQbIUZF4AiJ94g5Wvv9HCQ9HIypsEUDbicCSY5yDv2BDEs9tjS+ketaVb8e8lvf6igK0K
-	 v2HZvnhe9A/5PfJRdDGR7K1TX4aNUGIBtb71MFqelumug0s7tHKqW8nwXrvwM7MdpwQ==
+	t=1796649760;
+	b=qZTnGviV8LxU1VG6cOed7bl5tutgYNpF9TJ+K5oj6UXouTGxiIu09ktUcIzNhTClALbM
+	 vDTlMJ+uwIE9zJ2t6c1KUSzNJFwyQpjl5XVHkNUPlJmkKHWrFjLvEu75tBkf3btTro+Zo
+	 3OjydeVmNCQK71A2N1n92qBIHyarBnDp9u9KMkexWexMt+lAfP3Y6tLSmNyUteFBa/xls
+	 laW57dUzkbMdyUSf2PJalfUNaUH/T16YPP4AZrNYVpMmfKaBTgFNuXzbnkW45sQ5u1AcL
+	 LkoX0cH6csfj0okspVy4amiq35zIzDKr/ZW0+etAOxHJ4XcB/XqPoze7W2JyCzYOe+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649760;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=uYSsQqwhemH06fv1EnRgxtYK0pT6bmIhverljnXKemM=;
-	b=c2HRpeUy0p6xZrc4EnSJxa26cHRUjegQHrV7+zHIKjTC3/qiUhzi6NS4Y0bUi0oavNDN
-	 s8Wbj5HHEKUPDsYmd0xVSJQf7hk4L/pYkTckBNLIyHoTJdXuFwrGmLhr2esPhYW9X1yTt
-	 FAROXXp7JWRV22+a7BA1pPcunPc5P8APreQ8ARs9P0F8YilEAhWzW1xMkxYHkZIwP6EAc
-	 bsRLmjabjQ9A3TJ3dBwQTblU0cLn8JcNNsJB4E5WeFRnPrKkn1yZykAmOYsv/w+bWTZG0
-	 oOLIzfsCNFJP2zzM7BZvtq2C+0YexeDsoMEYJGNvj7xLQmb+znhG6GjR7e+TNP+z3/A==
+	bh=q5dbbHTfcCPYqmaB7BlpH2gV2gmw451UkkGq3Ete+tk=;
+	b=co4YjHPO3KkPD5x15al7SCcOYNXZsZifaI6FDu6Ugs+GL1pJfzgkkOdPGE8700kyODUs
+	 ABnY6Fs3Qtfx4K0uLWIH4lmKRkBQ3yuZ3QHP4VynM9d3behJz3JNELPH0b33BjcFrMigu
+	 Zk6IlyQVJf4XFg4bOWB/yhMjd6Uk0rTbQd37Nss+/YM2nDR36qnKJtXB1RFBtr1ORvULd
+	 I7EL5Sre9E2eUswGl8J88itHrr46YPGbjPdYFAIziK8hwG9utz2cFpeePBS8Lf/N8Av3l
+	 E8gJuzzSRC4Z3v2gD8Da4Ye/2tD3yFLgUWpwP8aUY2qnm55oVZ3/OURmyMP3bhssfeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fOcammot;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pfu8KxxD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C644F606A689
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:22:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CEF4606A692
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:22:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fOcammot
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5B351F00936;
-	Mon,  7 Dec 2026 13:22:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pfu8KxxD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1521F00936;
+	Mon,  7 Dec 2026 13:22:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649751;
-	bh=uYSsQqwhemH06fv1EnRgxtYK0pT6bmIhverljnXKemM=;
+	s=korg; t=1796649760;
+	bh=q5dbbHTfcCPYqmaB7BlpH2gV2gmw451UkkGq3Ete+tk=;
 	h=Subject:To:Cc:From:Date;
-	b=fOcammotF8lACW/Yit3bfnY8wiTMIEStRAT5X1L62ncgHkxXt2Q+kDU3H3BgHaiG3
-	 0yNg7o4p7pnG86WhVQP7TA4epM3Mi+ZXO3AXbAftmLK2xtwsy7BV8gR+LrRPgwvRgH
-	 EvCuKaAVCv4WWYp4GU8t4YFD/hrXWh/ig/LK6QPk=
-Subject: FAILED: patch "[PATCH] mm/migrate_device: fix ksmd oops on a migrated KSM page" failed to apply to 6.6-stable tree
+	b=Pfu8KxxDwrYwPQT1HHmIAD2M+meTa0x3nQLyGqFTWRJubYCGHRaXGHK3oP6GD1y/2
+	 dUKJFbB3ehnc35I/cJEHekhuO0+AGUQ3WiRrkz8WmCuQCld/5IRSYE4e0EWfIP3mG3
+	 nu2rF/8IWEW7bTCS0YY8iLq+E1Fm1dI3HFInFNx4=
+Subject: FAILED: patch "[PATCH] mm/migrate_device: fix ksmd oops on a migrated KSM page" failed to apply to 6.1-stable tree
 To: mason@kernel.org,apopple@nvidia.com,balbirs@nvidia.com,chris@chrisdown.name,david@kernel.org,gourry@gourry.net,ljs@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Mon, 07 Dec 2026 22:22:29 +0900
-Message-ID: <2026120729-simple-heave-3d4c@gregkh>
+Message-ID: <2026120729-stump-graves-060c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 0f41c57aae7fb679e77e8a36f22acc34bc097fe8
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120729-simple-heave-3d4c@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120729-stump-graves-060c@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
