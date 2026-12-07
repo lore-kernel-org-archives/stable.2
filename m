@@ -1,91 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609380;
-	b=fGdGsMWaptVIalt8qUJR8mbJzYnGpsCW/23bEOInA9nropzCodPLp+FeMpASU8GmiF/g
-	 x/v96FB4t9v7Z+P7lUwoqHaveqqLqiq7DnV+td6DzFjvLixuLQuj+9bGyU5E75RO8d5bN
-	 f+XClNbqHOE8ge1XtnPEMAoA27dSqYpt4LtE1y+mhFev4Ptcx+BXHzAW1j6dHQzOxTjLF
-	 H2LYgbnz1lVtffDkGJsFbEEMkTCBCPavjvLLbsXvHwSbYCXPuJ2pme2DX4n3cuKkhhPhu
-	 aRQ8d4dR6JN6zbPu870DQbR/7W0gLdYmAEIdRxufEz8a+9Gu362IKiovWMAoP1EkLPw==
+	t=1796609394;
+	b=mNEGvZNxGq58vsRUi+gegx0LszXUEKmYFmI2Xb0PSrat4yZ1qsZhpYidsof4T9sPDuA+
+	 WAdkG5wtYjrI7S381ZYN0Tmi2YyfL23jrIKu4q9pgHOnUHmDN/UUgOwm5TyDm2ZH6FBff
+	 6SmHZ//V3RRMDCoZKiAmMS2MHISc0m27CbaqxWBGiVFR02GOczCTnBQWXt8+gz7zB1nsy
+	 CxAw58bNwbXtTUz4aV5HFzCAJ8SONVZpzwzfVFt+hFqFy4lo4SwwYTczMsOiKWI4iZ3f3
+	 EHHYeemXc+bwZi1d7JMtVNs7RmVMAajC4EbJHQLDHiYuHpQ6nRiYd2J2fZU1wm4K/1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796609394;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wZesMm5kslCqfAinubjR1KEKgzaU2Fib70Mnz3HUA0c=;
-	b=BcLumr1ataHmp/uHLERcEAEhrVyrhJOEqkrC+9ki+NxCjYWuh5qG9tnqgf1R9XX3C6K/
-	 m6yjKYSitQDM+tF50EO0ba429X5Eeiq+NS1GM882014g0fx/gMAwQToMQoKNOL8Q7ot4z
-	 BQXYYVnBXnf08EY0qYtJLKkl722tovaDK7k5XNDaIBMveorBMRcMrl1WE21OGODTE6bPM
-	 VU7Gcfk1TGSPpqYrWg+g7WaN1ptO1l3LNnfb7kmLM33Au8yBhLqB1oIhisetvaw1a/gBE
-	 VCeUXqy/TyTFap4z2WVCVMPs4l/uWhI/ocz+wtHhnUHKzAGJ0sGVNN1C8D08j1ZMDLw==
+	bh=bHD2WInf/RktpxnOGBQMXgaQnV+b+pxTV2wfyKtwUmc=;
+	b=eCXWNTWhRWp9b4OX5YIk9KV3ecY0GbxcVxDWMewKApGg/l84X/2Xf/LYY+nvRAOxkCZv
+	 pM4hayBxCZ/VOuF9puLHDGN2A710lItgkm1PIRBjiFK/Yws8fo8R0P81W+vZIunfF0C7Y
+	 E3L1Fwc7cKQyqxNL3RPXXksxrgWY7/yVXgUap7EXsS829QtcsJPwyiTJNwVWK92UFXtWQ
+	 wM7jLvs1dafOybODrOnIF+SuKYYlArbBC0muuNljMdcHcod23n7TiKD4C6EAt8cH0lVGb
+	 xPkUAYNvf/yDLiHgE41nntehOSWCyFpPuy0/MYpedK10EdO0l7ZEvafMWoOpeKXEC+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="pUwa/azD";
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u1IH6i54;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DAF606A322
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 02:09:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95DAF606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D84B606A321
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 02:09:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D84B606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pUwa/azD
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b546061d58so6480295c88.1
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 18:09:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u1IH6i54
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-170135e43c7so7049495c88.0
+        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 18:09:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796609379; x=1797214179; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796609393; x=1797214193; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wZesMm5kslCqfAinubjR1KEKgzaU2Fib70Mnz3HUA0c=;
-        b=pUwa/azDsLpZmzsYSoILzMEbGbkL4H9J66WZlhzHWPQHiSh9FFaWU6q6oVXja9xcJo
-         f8kXdP/Ri64tI2DTYDZwznjJXLFs6ZVmez2XTr2JO3QFowS9nbBgOao4cFkc4r1pqB2a
-         pOxGkmbIPF/gh2PbdxC0hXgGfHjECUHmmuTgcmPt+RrEtJfHZxad/AW0nGA+gUbD8a/B
-         XrM3cJvFnfykZSUz7/Aj+c8fLSiiakY2WLNL4q9fAMtZB1TABL9+VvI1KuU6a7VKesA8
-         T/0qjoU9p/p7pN0nh5h4ZtdRMj6SmRLdypOoXGbzj+8cZfPiuGWmp+wXGeGqTwW+HhQq
-         AwMQ==
+        bh=bHD2WInf/RktpxnOGBQMXgaQnV+b+pxTV2wfyKtwUmc=;
+        b=u1IH6i54QRxSzEDhelmi3tWewC+SNTKI5+xhWYt5YnJHVkkROHNEz436nm51Hzz2Xw
+         xT9YDVepc20atc3NhHW/bAr6IDnul6B1aZ1NVb7vj2MWi2lcDniERaAf2RPnE9ncv/Bn
+         brp3ldvdKevv9jsnV5OBVxVxv7f3xIFbTnWbL9PafLBI3V8ASWwphniVAzWAgx2bybKZ
+         kWlCAoM5A/MGFoYhjmJl6dHIYGWR9d8SrhS6I0DNEyJYp53oOe9c/h+fdfOoqWmPdHkK
+         OQ34Cy6krGEaRXbT/WWTGpMzJNxAbQB6BLXVsVDjPJqNI7h2cp2BU708NCyklUrms6/c
+         HUhg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796609379; x=1797214179;
+        d=1e100.net; s=20260707; t=1796609393; x=1797214193;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wZesMm5kslCqfAinubjR1KEKgzaU2Fib70Mnz3HUA0c=;
-        b=E1IpfPcMWH4dj6E4w0nJ2+pwLETBBly+q/XuoCYTxnv2w5SzT+99o+LTNUV+0bGbsb
-         me4OW4a/5uLuPBSy7xpS1fEp0yBp7rkIUDzvVA/Qtxke0hYLd4v0Yhn0bEh1nAZWASfq
-         /Q1B2XwqpzthThfUp87nrYGTbvm9CgJkMddcIyWIscWLnenn1yq3ZO25+cKh1ioADc3K
-         BDNNwMwyVuOayisVmsCZiPMBD/qG3zAFqhu7uLc03EP/YE93VIGsgPbGx6rI9RzkZc2v
-         bo8Yvr1538+qjr8TDW9YJd7RxogTH3rG7hzb/HnIaF591AEBrsaIysH9CHVnnnS66l5V
-         m10g==
-X-Forwarded-Encrypted: i=1; AL+hErGO52DOd3xKSBf1oP81TWD1IhERxkB0/iUfxF4bCPCIi2DSJ3DUBjdPQ6sm+jjv7faO1btlvAc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9FL0KeQkOxLfFFDTLtLxGNFpmHlxbGGL4cSfoCRjvPqHraoEkg
-	qTY5erKGmOcrM3hKBJiCRXVGtTlTm+9CYZ219ksQUJOSWOawQtfQaGMiT3OhaSSl53mToA==
-X-Gm-Gg: AZFdTZdTk5/nVZy9yXMGWh2kV8aHl1UgtOasxMfOL+Ol7BgFapATNVKYWeFRfxP7Ibk
-	Z33Pj9ULKKI+UaWlmhrIFXEJLYkb/YA4A5gx2vMZkkcVENIFA0hnMf+1tEF0DkWyZzLfLoAkIKF
-	Qn3N2zTCLVcO3NNCVoyzach5Oy0BLr8tux1zh/hJH+t49SczyaEv+RYBgh68PhgxKuR7GTdbgVM
-	ojbx0ksy53hw3plD1COV/QGeZYKr5QG2jnOalyWbxpFUBH7OS5xdty3Ze3WdibufrZ7yyGOHPyS
-	s/1DsHUc9NfcM/stw7tRsuWhBCpd8gxQNpdkgqCunpisPIU02hDeryrXBNlJm+SkR0OYabExOFu
-	h32P5bNgs7PCIePGUX5RZDKbf1NPO1WCbxjz2j0GLyTfSON6hFKqgLQSgXecxluDGylwo8Oje2W
-	bUZSsGGvq+A4ZW2fFhjvzas9pkfbwmJ7kVBQcBDVCtu9cpUq2IfJNLTkUHMkZ/GoAmJbBT5Ay2J
-	TpJptRUuaUhFHS0ops6LC514+P4noWQUkWKQIu1iSnMfqm9fxEhP4qgWA+MfB7gvYvHO1jpmIPZ
-	sb9k/lNRGZe2bYsn3mF9wVBHhawJ/ej3i8XGL/kYSVhLgMAwXaERjQGTaTFi
-X-Received: by 2002:a05:7023:e62:10b0:1b5:d170:5d37 with SMTP id a92af1059eb24-1b5d70e0832mr9631958c88.14.1796609378600;
-        Sun, 06 Dec 2026 18:09:38 -0800 (PST)
+        bh=bHD2WInf/RktpxnOGBQMXgaQnV+b+pxTV2wfyKtwUmc=;
+        b=t87obse7Tsh2TJD4UcHDZLVVzzueOPDdfKc2s80pPtLBRYxop2MroiNx+RtYddgxyS
+         XfIYVDOU80A3fqqcoSzzM4z2YV/Yg0oNoBOfX5YypL4Cx/FOqXyHfcAR32JCW8+WRYvZ
+         quBDJEpUipz8fIh9Zf3pU0Fa62KIV2VFwnK4Vqkpd/70C6U8JnRb5pHyo9TD9cT/EImm
+         yZl1fEgleRNPmRjkZE/bLoXqYdkshCYuWhMtyRMQAD1VZvnzE/u8neKOpWVZW4FYXf+2
+         9Y6Z6GXNoUG7u56XvoQmB+4793eszMW7ror+5ltJ++Qf+A8IGtWWmIDIjNj9g9x1b3OF
+         br+Q==
+X-Forwarded-Encrypted: i=1; AL+hErFvMdaHR0BbM77g26/EhhOyda1Ue+NUrIckFmDDeCIyJHBzHWAnp1fZWtxpcc+8C+hGVc+5ud0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9UU3PYP56V29Stvl/50ZRswoV9WukSihUnljHC0gqGngAIxRqp
+	qHmv+MFuvoSOtSa2skCHAynIg/ZRUJXbHhfN1mmI4C4mGXhGLXWhroZ01eWkFNhs0RdxLg==
+X-Gm-Gg: AZFdTZcgYVVN9vFz40rda9EfBEyTMbbGmHhtllRKX/7j7wpJ4ZO6DNfQy+Ism8BkfQP
+	KBpYWVz80W1LOO274HbljoYPO9Uc/5s4utkIT6BLLo7b0FfPh5oTdd+8a/Ik5A87EBZGzbJu4T8
+	2zcYoNktCGeyFtK6HUnkI1Oc6eeysgerqJNx8ZHJTtEpUGBdi6OLLeV06IBrZW1RW+lAFjxG1oz
+	HQnXlCOTvqKckn7V/tg8b1Rb3JP3WyczMonVLlsrZwX+MOmssJL6RbpSUCz7lzjrhMcl7fAUYe4
+	8AM/aCYFb9qWEYrDEHBFw8SjncUT+8rVccBeDua3edmUSek/fe2JSONDwshXFN/W+U7jcLozyCV
+	olVN0ko4x0nFob3JtjvyHymmtW/jZjfIBpuZoR8DzKoS2s7EW62sq3il6fMUf336ReaMYuL4mxw
+	srCdemndB3OaFsbZ3FnYA5N75iYQynuOFYZr6xM88KN40HabzeOGQStAE4WxlPB3pHJJq0HPEgP
+	bNpcpoJgearUU2LWUmto0iyzsQuTYMA4BV3u4PZxUIBxpP7RFDZy7Hjl0xKZ3g8QMWvyomR58iE
+	N/XkLG19jlLSkBmclPGGvy844QiihWoTlcXm/wggA4jaWzXQFZl+nYxFRZqSHsDA5zOpn2DjLK/
+	HQHZ7uw==
+X-Received: by 2002:a05:701a:cc95:20b0:1b5:b713:5863 with SMTP id a92af1059eb24-1b5d70f9515mr8834703c88.20.1796609392520;
+        Sun, 06 Dec 2026 18:09:52 -0800 (PST)
 Received: from dell (133-32-177-1.west.xps.vectant.ne.jp. [133.32.177.1])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d04e7sm30699357c88.1.2026.12.06.18.09.35
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d643dbd2sm30855276c88.6.2026.12.06.18.09.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 18:09:38 -0800 (PST)
+        Sun, 06 Dec 2026 18:09:52 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Jacopo Mondi <jacopo@jmondi.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
+To: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
+	Christian Gromm <christian.gromm@microchip.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-staging@lists.linux.dev,
 	stable@vger.kernel.org
-Subject: [PATCH] media: renesas: ceu: fix IRQ use-after-free in ceu_probe() and ceu_remove()
-Date: Mon,  7 Dec 2026 10:09:31 +0800
-Message-ID: <20261207020931.3094639-1-0xbeac@gmail.com>
+Subject: [PATCH] staging: most: dim2: fix IRQ and release use-after-free
+Date: Mon,  7 Dec 2026 10:09:45 +0800
+Message-ID: <20261207020945.3094752-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -98,89 +99,168 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ceu_probe() allocates struct ceu_device with kzalloc_obj() and registers
-ceu_irq() via devm_request_irq() with dev_id pointing to ceudev.
+dim2_probe() allocates struct dim2_hdm with kzalloc_obj() and frees it
+either on probe error or in dim2_release(), yet it registers the AHB
+and MLB interrupt handlers with devm_request_threaded_irq() and
+devm_request_irq() against &pdev->dev alongside devm-managed I/O mappings
+and clocks.
 
-Because device-managed IRQ resources are released by devres_release_all()
-only after the driver probe() or remove() callback returns, freeing ceudev
-before returning leaves ceu_irq() registered with a dangling pointer:
+Because devres_release_all(&pdev->dev) runs only after dim2_probe() or
+dim2_remove() returns, two lifetime inversions arise:
 
-1. On probe failure after devm_request_irq() (for example missing OF/pdata
-   endpoints or v4l2 registration failure), error_free_ceudev calls
-   kfree(ceudev) before ceu_probe() returns.
-2. In ceu_remove(), video_unregister_device(&ceudev->vdev) may drop the
-   last reference (when the video device was registered after async
-   notifier completion and no file handle is open) and synchronously
-   free ceudev in ceu_vdev_release() before ceu_remove() returns.
+1. On late dim2_probe() errors or during normal dim2_remove(),
+   dim_shutdown(), disable_platform(), and kfree(dev) execute before devres
+   unregisters dim2_ahb_isr/dim2_task_irq and dim2_mlb_isr, causing an IRQ
+   use-after-free if an interrupt arrives in that window:
 
-Any interrupt arriving in that window triggers a use-after-free in
-ceu_irq():
+     BUG: KASAN: slab-use-after-free in dim2_mlb_isr
+     Read of size 4
+     Call Trace:
+      dim2_mlb_isr
+      __handle_irq_event_percpu
+      handle_irq_event
 
-  BUG: KASAN: slab-use-after-free in ceu_irq
-  Read of size 8
-  Call Trace:
-   ceu_irq
-   __handle_irq_event_percpu
-   handle_irq_event
-   handle_simple_irq
+2. If a concurrent mostbus lookup (such as get_channel() calling
+   bus_find_device_by_name() on a configfs or sysfs write) holds a
+   transient reference on dev->dev across dim2_remove(), dim2_release()
+   runs after devres_release_all() has unmapped dev->io_base and freed
+   the platform clocks, and after driver core has cleared pdev's
+   drvdata, causing unmapped MMIO writes and NULL dereferences in
+   disable_platform().
 
-Store the IRQ number in ceudev->irq, switch to request_irq(), and call
-free_irq(ceudev->irq, ceudev) before kfree(ceudev) in ceu_probe()'s error
-path and before video_unregister_device() in ceu_remove().
+Use non-devm request_threaded_irq()/request_irq() with matching probe
+error unwind, factor hardware/IRQ/kthread/platform teardown into an
+idempotent dim2_hw_cleanup() helper called synchronously in dim2_remove()
+while holding a temporary reference on &dev->dev across
+most_deregister_interface(), and retain dim2_hw_cleanup() in
+dim2_release() for early cleanup if most_register_interface() itself
+fails.
 
-Fixes: 32e5a70dc8f4 ("media: platform: Add Renesas CEU driver")
+Fixes: d445aa402d60 ("staging: most: dim2: use device release method")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
-Found by code review; not tested on CEU hardware.
+Found by code review; not tested on MediaLB hardware.
 Compiled with W=1 on x86_64 (0 warnings) and verified on v7.4-rc5 with
-CONFIG_KASAN=y firing a simulated IRQ on ceu_probe() error return:
-pre-fix triggered slab-use-after-free in ceu_irq(); post-fix passed 10
-iterations with 0 errors or warnings.
- drivers/media/platform/renesas/renesas-ceu.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+CONFIG_KASAN=y using an OF overlay and simulated IRQ fired on dim2_remove()
+return: pre-fix triggered slab-use-after-free in dim2_mlb_isr(); post-fix
+passed 10 unbind/overlay cycles with 0 errors or warnings.
+ drivers/staging/most/dim2/dim2.c | 43 ++++++++++++++++++++++++--------
+ 1 file changed, 33 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/media/platform/renesas/renesas-ceu.c b/drivers/media/platform/renesas/renesas-ceu.c
-index 28c2e6a01..8a7aba792 100644
---- a/drivers/media/platform/renesas/renesas-ceu.c
-+++ b/drivers/media/platform/renesas/renesas-ceu.c
-@@ -178,6 +178,7 @@ struct ceu_device {
- 	struct ceu_subdev	*sd;
- 	unsigned int		sd_index;
- 	unsigned int		num_sd;
-+	unsigned int		irq;
+diff --git a/drivers/staging/most/dim2/dim2.c b/drivers/staging/most/dim2/dim2.c
+index 0e2512d16..a8824d1bb 100644
+--- a/drivers/staging/most/dim2/dim2.c
++++ b/drivers/staging/most/dim2/dim2.c
+@@ -97,6 +97,9 @@ struct dim2_hdm {
+ 	void (*on_netinfo)(struct most_interface *most_iface,
+ 			   unsigned char link_state, unsigned char *addrs);
+ 	void (*disable_platform)(struct platform_device *pdev);
++	int ahb_irq;
++	int mlb_irq;
++	bool hw_stopped;
+ };
  
- 	/* platform specific mask with all IRQ sources flagged */
- 	u32			irq_mask;
-@@ -1637,9 +1638,9 @@ static int ceu_probe(struct platform_device *pdev)
- 	if (ret < 0)
- 		goto error_free_ceudev;
- 	irq = ret;
-+	ceudev->irq = irq;
- 
--	ret = devm_request_irq(dev, irq, ceu_irq,
--			       0, dev_name(dev), ceudev);
-+	ret = request_irq(irq, ceu_irq, 0, dev_name(dev), ceudev);
- 	if (ret) {
- 		dev_err(&pdev->dev, "Unable to request CEU interrupt.\n");
- 		goto error_free_ceudev;
-@@ -1687,6 +1688,7 @@ static int ceu_probe(struct platform_device *pdev)
- 	v4l2_device_unregister(&ceudev->v4l2_dev);
- error_pm_disable:
- 	pm_runtime_disable(dev);
-+	free_irq(ceudev->irq, ceudev);
- error_free_ceudev:
- 	kfree(ceudev);
- 
-@@ -1705,6 +1707,8 @@ static void ceu_remove(struct platform_device *pdev)
- 
- 	v4l2_device_unregister(&ceudev->v4l2_dev);
- 
-+	free_irq(ceudev->irq, ceudev);
-+
- 	video_unregister_device(&ceudev->vdev);
+ struct dim2_platform_data {
+@@ -724,11 +727,16 @@ static int get_dim2_clk_speed(const char *clock_speed, u8 *val)
+ 	return -EINVAL;
  }
  
+-static void dim2_release(struct device *d)
++static void dim2_hw_cleanup(struct dim2_hdm *dev)
+ {
+-	struct dim2_hdm *dev = container_of(d, struct dim2_hdm, dev);
+ 	unsigned long flags;
+ 
++	if (dev->hw_stopped)
++		return;
++	dev->hw_stopped = true;
++
++	free_irq(dev->mlb_irq, dev);
++	free_irq(dev->ahb_irq, dev);
+ 	kthread_stop(dev->netinfo_task);
+ 
+ 	spin_lock_irqsave(&dim_lock, flags);
+@@ -736,8 +744,14 @@ static void dim2_release(struct device *d)
+ 	spin_unlock_irqrestore(&dim_lock, flags);
+ 
+ 	if (dev->disable_platform)
+-		dev->disable_platform(to_platform_device(d->parent));
++		dev->disable_platform(to_platform_device(dev->dev.parent));
++}
++
++static void dim2_release(struct device *d)
++{
++	struct dim2_hdm *dev = container_of(d, struct dim2_hdm, dev);
+ 
++	dim2_hw_cleanup(dev);
+ 	kfree(dev);
+ }
+ 
+@@ -815,9 +829,10 @@ static int dim2_probe(struct platform_device *pdev)
+ 		ret = irq;
+ 		goto err_shutdown_dim;
+ 	}
++	dev->ahb_irq = irq;
+ 
+-	ret = devm_request_threaded_irq(&pdev->dev, irq, dim2_ahb_isr,
+-					dim2_task_irq, 0, "dim2_ahb0_int", dev);
++	ret = request_threaded_irq(dev->ahb_irq, dim2_ahb_isr,
++				   dim2_task_irq, 0, "dim2_ahb0_int", dev);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "failed to request ahb0_int irq %d\n", irq);
+ 		goto err_shutdown_dim;
+@@ -826,14 +841,15 @@ static int dim2_probe(struct platform_device *pdev)
+ 	irq = platform_get_irq(pdev, MLB_INT_IDX);
+ 	if (irq < 0) {
+ 		ret = irq;
+-		goto err_shutdown_dim;
++		goto err_free_ahb_irq;
+ 	}
++	dev->mlb_irq = irq;
+ 
+-	ret = devm_request_irq(&pdev->dev, irq, dim2_mlb_isr, 0,
+-			       "dim2_mlb_int", dev);
++	ret = request_irq(dev->mlb_irq, dim2_mlb_isr, 0,
++			  "dim2_mlb_int", dev);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "failed to request mlb_int irq %d\n", irq);
+-		goto err_shutdown_dim;
++		goto err_free_ahb_irq;
+ 	}
+ 
+ 	init_waitqueue_head(&dev->netinfo_waitq);
+@@ -842,7 +858,7 @@ static int dim2_probe(struct platform_device *pdev)
+ 					"dim2_netinfo");
+ 	if (IS_ERR(dev->netinfo_task)) {
+ 		ret = PTR_ERR(dev->netinfo_task);
+-		goto err_shutdown_dim;
++		goto err_free_mlb_irq;
+ 	}
+ 
+ 	for (i = 0; i < DMA_CHANNELS; i++) {
+@@ -895,6 +911,10 @@ static int dim2_probe(struct platform_device *pdev)
+ 
+ 	return most_register_interface(&dev->most_iface);
+ 
++err_free_mlb_irq:
++	free_irq(dev->mlb_irq, dev);
++err_free_ahb_irq:
++	free_irq(dev->ahb_irq, dev);
+ err_shutdown_dim:
+ 	dim_shutdown();
+ err_disable_platform:
+@@ -916,7 +936,10 @@ static void dim2_remove(struct platform_device *pdev)
+ {
+ 	struct dim2_hdm *dev = platform_get_drvdata(pdev);
+ 
++	get_device(&dev->dev);
+ 	most_deregister_interface(&dev->most_iface);
++	dim2_hw_cleanup(dev);
++	put_device(&dev->dev);
+ }
+ 
+ /* platform specific functions [[ */
 -- 
 2.53.0
 
