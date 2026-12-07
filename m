@@ -1,47 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649187;
-	b=u5q+BCR2TTOwU0tCipXFMk/UMAiatKecHkJQzpAAZPZRrvlbqjdDid80BMcPgc1sLrVy
-	 UserxPqn3ArfnrwE8wwOUFNWrZGLAjhShfkWz+4dkKs9D3yKfYyggN/L+gN7oMLy1u5ZN
-	 6SNcfvOBNLToPsAuhJjjcJ8ugzrks+nAjn1nXN6rWBHCPWhsvd6v1vBxZdREYwyCAMFG/
-	 I29thKNDbBRchzUwtErFlKfhvryk8MpMpy3xRUzWAdaJIImDxKSij/f0BqSnHgJ8Ed3il
-	 89ebwqgrX+Lc/wYDcs7Ax0JEV6D8Y3VZXlqAsPXqxmUs0OLHr9c+yBlx2WhC5Io6gAw==
+	t=1796649188;
+	b=KSPrCXxTEhUfz2Y8zBdSJNvUpRlsrpuvh5R3/v7Zx7+Rdmb86FAmhneIn9dB4GGxNUNs
+	 lEmPQjIppJUJ6qAMY7wBxJwdbaW97FkC/5YZV9DlqLulpO1eqYBv23k6WvzTe6n948+Hm
+	 uvgwLsqRO/RTfIfQahPzULjJ5ljuCkRIPc/G/J3fhUTZLt55X5f0GWEuduE49853OE2jq
+	 cgZFcOCbKl2/OU1UAOm8ib/QHChRKDlrA/hkHv5QTFUY49U0Kv0GvoupZrSO8Y3ghQvmj
+	 Km2GT5PZth9P7/N08j6GTmYO7KD8Wt6HAN+jfSiaQekq+b5Q79UcibWVTfPf0gDIPeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649187;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NBeSgpyBCAANFLb+acs/ABkFhOlH8eT8IQjkfdHO12A=;
-	b=daZgCIcUlTvfLv9jGKhxABIMEGufVH6HqKRtT7IOWE6pB7H5eI/h473grjCbbwynsAmS
-	 bTH8rNcAfCDvBpSO5COwouPvQVeROevtFcJm1xt/HNsq1aBVoyFPM4Ld+tDn7axnB8XGN
-	 5b1tqupr/ZHvo4QVT91AP+cnXCoehEZl0cwxCrEPpz6S3kEuFbq9sqBY1CB8NaqRHFvW6
-	 mUAxNSNVNC3rFUxJxJfjqe2lEnJWftIHNA/VE8dJxCqi7afWOAEe3pncznZWdQAUNfyfc
-	 zpP8svz+ba6qzPD6getYZ/eUmCESGzxtmo6fPs2pTQMNRxFzEs1knE6QF1gJ2hIQlBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649188;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3Cs0kU7o+H0kOGgXdFHLgFiyWxgDdBcV8ppHMgqvo84=;
+	b=YIQJO9aktQdP4iCVufxzThO5k5/teVKbaUbOFbPhQDJb/pMb56MQvxpi8yA4XlcZZc/W
+	 +ytiFtA187jBYWLsUptHC3MZe4xPw6/eZPofBIyRti1/ZqVp+kqqw4O80WVtFfSYwAU+R
+	 hGiulle2M2BrlDhjfYZt0dP4APHTTfPfOml+4YFZDw2/CbsIrsApXjqRwcCuw3fKt8yBn
+	 EQvq4W3qfixPQc8KfnODxlUCZTxRfC0sz+/Zowwdl6S8qpsinDzyDrKtQHgU5MGxtquyx
+	 7Tzq2hn6xmvowfg8aX8ziGFN9qfCODpWem9ME3OLAT9AYKIo9kIkD4kid2sKtgLDxbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EaiW7YCC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YyKxDjSk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B688606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:13:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B5B606A31D;
+	Mon,  7 Dec 2026 13:13:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EaiW7YCC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 910AC1F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YyKxDjSk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 634331F0093B;
 	Mon,  7 Dec 2026 13:13:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649187;
-	bh=NBeSgpyBCAANFLb+acs/ABkFhOlH8eT8IQjkfdHO12A=;
-	h=Subject:To:Cc:From:Date;
-	b=EaiW7YCCuJlXrXI4q6dSHKCbNuq/aQizLjP5ySWXU/tJtjMdZlyo/hxZP7iaQmCBH
-	 XdnWXmrt68eKUg/KuNm4KC6QGkK9rT5y1hmiYsIOfSEMB/M3C+kHLmSR1JeNJh1iwA
-	 uxdRjW1ZFmOZWc8Ubrx58rxvyXidQz5gcgbeEaoI=
-Subject: FAILED: patch "[PATCH] nvmet: bound zone append to BIO_MAX_VECS segments" failed to apply to 6.1-stable tree
-To: kanie@linux.alibaba.com,hch@lst.de,kbusch@kernel.org,nilay@linux.ibm.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:12:55 +0900
-Message-ID: <2026120754-unnerve-wise-f4e7@gregkh>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796649188;
+	bh=3Cs0kU7o+H0kOGgXdFHLgFiyWxgDdBcV8ppHMgqvo84=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YyKxDjSkp9knTajy8DTr9JfB1RCwR6u+OvtSIewT8roOnxqzFYFrfIJlIWZI7s3sU
+	 aU0lnaqxnPjjH4XZCxeA3/wi/MpQFQZ2xUcj9EP3kgy3ZbG6jp8WSBpDT9OMzo/gAa
+	 DyK984rAkwPfPvC5zqxvkQaT75t+PvC1ruSkrG/E7gr2z/jODWGzirfk69YM2+5LKa
+	 95fwVvf6kJycFGYXv4aR8aUZ1c+HOaDQhXFp65dPWE4VwyRmglfIl+ilnDYgiMyjR2
+	 C9zc70cI5KhqDdvzSw6GGvh/dvBtse7titjz5zGqixFOXLJLQQZR3rzkGRz9TXVwQe
+	 /HtNq2r9f66WQ==
+Date: Mon, 7 Dec 2026 21:13:04 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Benson Leung <bleung@chromium.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	Stephen Boyd <swboyd@chromium.org>, patches@opensource.cirrus.com,
+	linux-gpio@vger.kernel.org, chrome-platform@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 1/6] gpio: arizona: Fix firmware node reference count
+ underflow
+Message-ID: <axaw4ArLyNK9HtVe@tzungbi-laptop>
+References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
+ <20261202-gpio-arizona-fwnode-fix-v1-1-3899179bf9d1@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,89 +64,27 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202-gpio-arizona-fwnode-fix-v1-1-3899179bf9d1@gmail.com>
 
+On Wed, Dec 02, 2026 at 10:45:46PM -0800, Dmitry Torokhov wrote:
+> arizona_gpio_probe() attaches the parent MFD device's firmware node to
+> the child platform device using device_set_node() without taking a
+> reference. On teardown, platform_device_release() drops a firmware node
+> reference and removes any attached software node, underflowing the
+> parent's reference count and prematurely tearing down a parent software
+> node.
+> 
+> Pass the parent device's firmware node directly via gpio_chip.fwnode
+> while keeping the platform device as the GPIO chip parent for runtime
+> PM. This avoids mutating the registered platform device during probe,
+> preventing re-probe reference leaks and platform_device_set_fwnode()
+> warnings on software or secondary nodes while remaining backportable to
+> older stable kernels.
+> 
+> Fixes: 6dbe6c07f94f ("gpio: Propagate firmware node from a parent device")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-The patch below does not apply to the 6.1-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
-
-To reproduce the conflict and resubmit, you may use the following commands:
-
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
-git checkout FETCH_HEAD
-git cherry-pick -x 7c1b4ba4988fb8c2f28a8d3ddc92686f25c24225
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120754-unnerve-wise-f4e7@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 7c1b4ba4988fb8c2f28a8d3ddc92686f25c24225 Mon Sep 17 00:00:00 2001
-From: Guixin Liu <kanie@linux.alibaba.com>
-Date: Tue, 1 Dec 2026 16:34:55 +0800
-Subject: [PATCH] nvmet: bound zone append to BIO_MAX_VECS segments
-
-nvmet_bdev_execute_zone_append() builds a single bio with req->sg_cnt
-entries. A fabric host can submit a zone append whose data length
-exceeds BIO_MAX_VECS pages, and bio_alloc() then hits the BUG() in
-biovec_slab(), killing the target. Unlike the read/write path, zone
-append cannot be split into multiple bios.
-
-The ZASL advertised to the host is derived from the backend device
-limit without accounting for this, so even a host that respects the
-advertised limit can trigger the BUG.
-
-Cap the advertised ZASL at BIO_MAX_VECS pages, mirroring the passthru
-mdts cap, and reject commands with more segments than a single bio
-can hold with Invalid Field.
-
-Fixes: aaf2e048af27 ("nvmet: add ZBD over ZNS backend support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-
-diff --git a/drivers/nvme/target/zns.c b/drivers/nvme/target/zns.c
-index cea05b4bc740..3575047dd0c2 100644
---- a/drivers/nvme/target/zns.c
-+++ b/drivers/nvme/target/zns.c
-@@ -34,7 +34,12 @@ static int validate_conv_zones_cb(struct blk_zone *z,
- 
- bool nvmet_bdev_zns_enable(struct nvmet_ns *ns)
- {
--	u8 zasl = nvmet_zasl(bdev_max_zone_append_sectors(ns->bdev));
-+	/*
-+	 * Zone append is submitted as a single bio, so limit the ZASL
-+	 * based on BIO_MAX_VECS as well.
-+	 */
-+	u8 zasl = nvmet_zasl(min_t(u32, bdev_max_zone_append_sectors(ns->bdev),
-+				   BIO_MAX_VECS << PAGE_SECTORS_SHIFT));
- 	struct gendisk *bd_disk = ns->bdev->bd_disk;
- 	int ret;
- 
-@@ -565,6 +570,12 @@ void nvmet_bdev_execute_zone_append(struct nvmet_req *req)
- 	if (!nvmet_check_transfer_len(req, nvmet_rw_data_len(req)))
- 		return;
- 
-+	if (req->sg_cnt > BIO_MAX_VECS) {
-+		req->error_loc = offsetof(struct nvme_rw_command, length);
-+		status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
-+		goto out;
-+	}
-+
- 	if (data_len >
- 	    bdev_max_zone_append_sectors(req->ns->bdev) << SECTOR_SHIFT) {
- 		req->error_loc = offsetof(struct nvme_rw_command, length);
-
+Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
