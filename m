@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.43
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796631904;
-	b=MsPpKNAA6miB/2gfdqBmHUS5qu3eI1MlssIAreLPzUu0VvAwR3BWny0++3XBO6x/U0O1
-	 hjy8feCRLKED/Ic9WWQoZkz9CRfp9a7NllRbWLXxUOw6AKRysENV38jFUdAt3cJZm9/DB
-	 /L7HO5ME6lraAI9/F+EU0FUj70gKfBh3ggWTupIZZfj6rvmhGMUjDhUcRMQ+lAuCAEkqV
-	 1k2MbvHTVV6IjdXVhAHNZ3u+AFm/0VmlQWC4hpl1WdcZd+TXJn3LTSO/2TMrobJAAw0rz
-	 CVa5CDCn13gf9eSFwvwJVeEE2+9bVkXVgxrgIY+rWGFu3kQGXvqrEMyZdpZy4dT4v6Q==
+	t=1796631999;
+	b=FZOomihpDzmwE9goa99Y3h5dIt3lB5GGZQljbXbOcl4Rmxe1heL9XZGFBd0IgbtQx6/1
+	 HbtaEx187N3530T1t6syI55WfA+KMM7+IPGyN9s/DiR1M1rAD2lzq044heLJe29MpOcxP
+	 xQ9TJKAYD/P5/46yAcLvkL8HkJEK0RMHaTl7a5zO6XwVjMysNAexH9jQb4y6Xok17ErHo
+	 nyICnvpJG/44/82tiRRJCMY+qR7rRm1pIje+hmU2ugmjiiLX/e6/xtsPMoxdePTdSM8ca
+	 sHwwU2gh64ln+fyDcUquCxpKv0wpaHpEtcPNOv9cR75WUfXpn8uIKDI20uueJKR1IrA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631904;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lcyvK9faYukGgBALsY8vjJkCZaJ/2NalY15JZAhFqc8=;
-	b=mXTz3nX4QrJyHrrHM9ztJlXH6OxqquITy3dL6nOQeTogcBTOGkc547IO9HezQR8HcKU3
-	 JLBlMp6K3iOiM2H6H+jiUw9OctECcb81Nca44WVdCrVUrkyhlH5dQYSouT/7aaPnzJ9k1
-	 AH9512il+uN5y8Is7ewmk3Zuv/MgTHbPKiJ+rop4x0DGjGhDHg+bZBouucKW0wIQiM+Et
-	 VeYRQOL6TVOnV3oQTcCRSvKXunM5ngFcsapzwA/7vAu4Wx1Klzovc8wkFeStxkaT0UAmA
-	 2mYpFFa4UP7QIqp5HDYXa6R0duE2Sa3MXEWvr2rUw9YSebOWI7pADCP41PNcwqTAJ4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631999;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=En9lftB87gVagcDuLYvgKlwaPD3dvcpsOib9BUeFhOM=;
+	b=bU39hvgpc5o8+pipC7FazDMg2yjudPl2nlShBMKFrraE/4b/SVu8h0GrE+cOfMEO+T0F
+	 QIh8x5fhSoutXPT5CgW/+GrVxgZG8R5HqrIQ/LrmApBA9wAp1tRx7u9UEsa9+BTAGPYEY
+	 56AZd0mNJH6JQ/WclPGw9meF3rmm3MnQuqMPuFLKca4StJIyiJkOFQnXwlmTXU8wpdCws
+	 CnEJZ2uuOiNg3cecGKTiPl7NNebuqTb6mSUNYw2vngzcQkQS4gBqs7wjjNJizVaT2gTX5
+	 J4paH+7edvxeuacvkWTCEC1daO8srnaJdgNWTiE5/lsklKVM7+ykJ2Wo37nbuSQOBrA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eiPGo0uZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.43
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010043.outbound.protection.outlook.com [52.101.56.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ChHExibH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E210C606A31F
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 08:25:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E210C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 336D8606A31F
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 08:26:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 336D8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eiPGo0uZ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mUelcMOOi1/oAK/sKVFLAGlgtxzFZuE5tKhboClpzUt/dCBJTIhrbQC0TZ5kFFVuzZ0Vi2SB9DsWD0aAfSvZTjtXmeWzCul0f2dEpR/3PcuWc0JmAozPEfrTKFtnkdu4tqdXX07k0lCZWKJ93hkwfobWSqkSFfLG/okkT7ronCnPZwUj1NOkbiGQoSuSQfsoQ1TOE7jmVuwpipZdl3gFrDMxDnQ7v7U0b9QroUjJTtnNouhMINDgJ7GTr13Ji9ULpfJCgpNA9MfW5Ka3aOh3rY0lgGKkLdmWTlRh8EOm5eTP+VGEckc8tMmOPL3oWQ5wzR9Q+SywI42P6CK1dBr8YQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lcyvK9faYukGgBALsY8vjJkCZaJ/2NalY15JZAhFqc8=;
- b=btHt1leQREoyV8/ds/m1dQZwpDNcUWVLKp6REg40N4DmzUgIqZbtk9DdVzN9AjYsvBL/P5JLlDK3ljxCWwLF8XiuCKpnLP0bTsxe7jcPqwJVmkQFwQriNtiGTn6fyfkJro38SUZ3F5BMUMpBIc8JyEuLbvY5N5EDj6WPpnSmn8dIEx7zgevQn56DYjefxSFjvK5t1BPwTxuZJ1Q8owgOaoPupsrFirbx+V2iyZyNX7w6ncc3FSGXWRagw64Hspuumg6v9BIeygrDBPIIkpTbedLXT7yH2VWHtu8dnynIXhsaBGaRh27qngE3L1wIPnVum4dP9NFDsZ5kqw4zpgvX+Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lcyvK9faYukGgBALsY8vjJkCZaJ/2NalY15JZAhFqc8=;
- b=eiPGo0uZgp86XovvMXPyQ4VMh4gyxP3Q1bkSvedKD4s6cyNtdekFHYcvAHGFhrjREmOmHF1wJGz7O8l8Zj9Ti6EFUO6Vt8uZmBdyyLb1mKIM2baLG79Eb03ygzBpkWW9VtcsJWsfZhGH+iqpTNBvylvBpXTyicxQpy0AtD5wE2k=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by CY3PR12MB9579.namprd12.prod.outlook.com (2603:10b6:930:10a::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 08:25:00 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 08:25:00 +0000
-Message-ID: <c07206c0-bf5c-459a-b4e1-529dc9ca1cf2@amd.com>
-Date: Mon, 7 Dec 2026 09:24:54 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Revert "drm/ttm/pool: Try harder for beneficial orders"
-To: Rogerio Lucas <rogeriolucas@gmail.com>,
- Natalie Vock <nat@pixelcluster.dev>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Matthew Brost <matthew.brost@intel.com>
-Cc: Huang Rui <ray.huang@amd.com>, Matthew Auld <matthew.auld@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, regressions@lists.linux.dev,
- stable@vger.kernel.org
-References: <20261205024457.1581691-1-rogeriolucas@gmail.com>
- <20261205024457.1581691-2-rogeriolucas@gmail.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261205024457.1581691-2-rogeriolucas@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR3P281CA0062.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:4b::11) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ChHExibH
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so4058112a12.1
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 00:26:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796631998; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JY1HkQFUHR6Y9Tu2FR6+hcGlCI7qCZnkymI6E5KW3YWUROytDixw66vNIq/7FOikcC
+         O/7GY9yqA4oEy/b3X4VARuFPaNaX+wOTd0TAJYFFMKxIthUfO8AkFziSOVt1w21CNJCg
+         T2Vpb3DVoJ+XxD8dLJxMuvGX2UngYcnSirF40F/p2I3hsZQagZSxHuZd/x+bsPQlxERl
+         3ZMwRSoi//P62AjB77xDcGWuUWUag6Erf5MSJm95/dtJgz9yiFVVdlmYJNIkz6WDFNaw
+         ztPwV4eghaeHxkOuqgsqlPPVxrYrva8C5F9QrrSZCYDMmx7F5EwF6f8o8Y2+XZZGz6g3
+         KfQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=En9lftB87gVagcDuLYvgKlwaPD3dvcpsOib9BUeFhOM=;
+        fh=KlNSAa8PHdAYBp5R05W3/AHG/NBSB+X517fGG/yYskI=;
+        b=W2X53g37z20xGQDHJGiHZNlLqV+r3oxn1sTCymEAK5FmEnBhzB5gZEnCaWjGOdO3aU
+         TPKJqNyU+QPxu1b+U+K7u54xIlKdnPbCYU21QpOCXdyAbKt5x5osbH2/ANjz0P4Sb8Hb
+         XPVnQu3sJOJ6OfsomHmyosGMeEIVH2x8Bi5NgDVq1ofUcm7Vmn8XMk8kJYhhmCKNUecA
+         IAGjsc33MrYJxa8nMNb0GlzzWaVN3ITCdD5bHA/ipVGTh1MCkiCbV5RPqgrxcGOKvfQ7
+         DbRlJtS704l0NDBpzzGLTLuOb6FIBg6bPXuZ6pBb6Rj4wFaS7T8QfugJEXd1UqRgFbqA
+         anQQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796631998; x=1797236798; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=En9lftB87gVagcDuLYvgKlwaPD3dvcpsOib9BUeFhOM=;
+        b=ChHExibHtba+ZIcXuW5DwqwW5QTR9ErXfDduHdQcGlv6GMjw1Hd4c7ccLp4EEJeR1T
+         w8TJw/lZZBM6N9CAaN/FfNNrY2S3fs+PWRVMzurS6NhtzQ5udEnMYQ77dcUE/koRcI53
+         OzDPIBI+klaKSsYiV9AYqPqSmNPFPQ1Qmv0z7ueXf3M2nnUY+ImUTgpQ+D8O7BqRDjAJ
+         q5chtN1dPjaqmQTORggn8DnpICLCudnrhEJwKmiXE9DfH8Z2uRJnH46g4gqT/r8rsrhN
+         p+Vy+NsRhnOpuRPwQGyVyUAJSxiXOZrDjIIaXgweyfksZ5Qw8buGTOOMeaB7KsclIcUk
+         74NA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796631998; x=1797236798;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=En9lftB87gVagcDuLYvgKlwaPD3dvcpsOib9BUeFhOM=;
+        b=yJLOPJQl4x8EMcQWsEQpH91S+5FoQW7cDDSE6PQABHuYJRz9C251XST5kQsQwWRAsq
+         vyKkJfhQekTBr1qsbiNzmhTut7M6cYMC8YVPgnGcK5Ypl+Vg2QK+1hLd1kTPx9wX7ovo
+         bsVfvhKqfnpzHOvU5P9q6q2GXvofQg69sH2dTCdu/IXVzEsaU6coNfI7n1EY8yYB0lUL
+         SMs9c7tSwuceyFvLTci+jDqgta9yFpmXci3DokCoaEtHRCmdDVlnJOAm83tYQ9uZCcBI
+         NX8/Y3E12xF+OAEu1vTPoLixqhyXiFZw6gh38CsK4K4r5xXbhsXN7cld+Y7i1bWnVxew
+         on4Q==
+X-Forwarded-Encrypted: i=1; AL+hErH8cMSwvVBb+pZpM9ZW5RMKuxA5uslUPGZ7id9qaSe/wJOLZ+mIR0OuRceLCI2Hycm6Qmikg6c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcyqjw+oTsAjVQ1n5/+WW1aIMrEIcUlyC2pRGhTHPL9XJFweqA
+	rJZWF5UisN3/WwsPbD24gKp9t0Fr/v67L6LZZf1WBWGUy5RDK64Rg6DSUef6Pbv7Qe7QsIp71CT
+	Ke9NOkmTVmGR2tbnQeL7j2NRklH0mUK8=
+X-Gm-Gg: AZFdTZd4/vNwHNInc3xzD2P2dbsEzE+/zjgd36BGzQ9SOHMJS1nmE/YBIeSW/OlAynJ
+	V1WrRGkLbRuJ57qQTvIoJmKY98nlmz38Wwxx/CZHkFR/fAWj4fNuJOqjpiJSWCsPf5G4XaHQpgI
+	UBe4CHfuFUA5zP36EN1uYJRS/YHRl3DcgwkkNcU0I2CL+LZpTm9S0/LuX3AAWrLl6JKMPFJMM3m
+	ghymbG0T3UlQPPt0WU5fgJuk4yodhrffJnNheZ1GdjFz+OEgvim0bWM/GfDEvJ52XrcTVBK3BqV
+	ehPriQBiVeHEOI76kVxU8LxA0cBhE6jcHb2qUZFGoAIHXRyYFRyPEBzvlSTxNcEDsjcc9LfTNIL
+	Z/zzEFd0FO9dwJmyStb5Fa1nZk+WQtqa9+vIp9BP7kB8YY5aufWw2Zw0FYf0sbEWSpl0f
+X-Received: by 2002:a05:6402:510e:b0:6bc:91a2:2d24 with SMTP id
+ 4fb4d7f45d1cf-6bcc1643a4cmr7350501a12.11.1796631997334; Mon, 07 Dec 2026
+ 00:26:37 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,132 +104,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|CY3PR12MB9579:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3f43c01d-691d-4727-ce1a-08df543b9595
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|22082099003|18002099003|10067099003|261102123227099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|261009221227099003|261009223327099003|261009221727099003|261009220027099003|261009223027099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	faMTfpoY/VeLpkMUziRR8g2Z5V94MzqLSXmtn9yxLCg36f9q+yhzCbE1aa+4JXvzMfZt5jCnWHUo1hUQJztJ1aUj3wgPSMFw8b3kMM/TxYjYj7V4zQ27P2X5buA2QR6de9vIZLIT//OIGikmNhyVfVOO5B3+r5ST+tjpbnX1gCPQIhYEZMPMZuNwTx42ZIq5iwGCeIsIrHj+nWnCWGGGYjb8N1w91HDruMJm3QyKNNeevHsW05U2H0ZtN5KNu08R/7gHa9QWSewk8co84cRWBhZFPxdCg3vYUOECiEqCak4kfA4In/uqKtf2sp0a5PSaxze+m2efeb2wwiYEEpy3V5trWAMacBA0thc1AXnnvvFpMLHPLU+9lpJUkAKv7hKx3EdLNgQnFmTcTW9KFrslZZ3iVW3xclCclTpCaOOuab/Dd0hLxlh7FgcVUNGu6KG35NSAer1evAP9duCDDCB/SMyYCM9r84eFKjteVI8KGm0FmbIQY40tZ2a0+8cpjGcbCBRRXzaTbRHo3Tpvofu8k9EBB67odBXH4wJ7j6bhmEMkKqucSS1AwYKmxv5ffI/Q5IDoY1DU7ti3fwvfkSn+mBQw9Vej4n3svi/0Ac6mgsMnvFii1Tb2stgyU2D5qE4nqEBXwquI4/cud3XYyy+zSQP5V+z+6lc/Fn8mh8SN9aY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261009221227099003)(261009223327099003)(261009221727099003)(261009220027099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SmJqclYrc3BEaytmMDY2cDJIblhZRlhLNGxPMFR6TjVqRjJLTlJ2eGdtUUp4?=
- =?utf-8?B?VDJqU05JVTc2RUdsUlJkWTdHcjhlSEd6cmVnTHRIMGphZFBlZHVjUWpFK2s0?=
- =?utf-8?B?RkxhU2Z4YWdPUHdBSjRqMmFuaklFa3Y4cWdzdVhuVXVLV2tRdFQzbVpHL1Va?=
- =?utf-8?B?aEZrS1FtcFA5MEU5SFZhVEFCdTVrWEthalJqYmtGd3Z3SklhWDgvWjdhWjRu?=
- =?utf-8?B?ckhORTBBUjhWZHZFZ1F5MTg2TjhaM1dNUFNpZklkenJEczBnZlF5dERSaWVm?=
- =?utf-8?B?YkRVTUtiNUplU2JLei9CQ0RxdHdoM0hvOEduQzhsMkQ2MlBkdC9jVzBjRm9s?=
- =?utf-8?B?U25IVzZ1bkJ4aDA2c3pTeEJ3RmpkbVByWExNUDZHRGdBTnZqZ1RkN1NVcUMz?=
- =?utf-8?B?MzNuY1h3RzdTSFFlRkUrVzBldnNLRkdUZ0NtZkVlemduWGVRK2hEWVgxbEJZ?=
- =?utf-8?B?eC9UOGdjaFJyVXVyVEM2U2JHQzFId1JObmpxNHF6bmEzS2dMeUJQMk95MEdv?=
- =?utf-8?B?WC9ZNzZkcTJSZ3lUSjJBNGpDeHdIL1hqMzVzSDBva2tqc1h1azZ3alp0NVpE?=
- =?utf-8?B?V3pJSXNUY0NGUUtGWEFkQndFd3p0dWVPR2s5ZndPOTVJRFVXWURndStjZUhJ?=
- =?utf-8?B?T0dNVnVHejE0UVVlbUpaTkllNEZrMmJKQSs4SUZwK1NINEdvMkwwTURlTG5u?=
- =?utf-8?B?RnNzWU1lV0dVeHVLd2g0TjYyU2J3QWRtcWhuMXJwSTlnYjFqTUpWR1d0RDRm?=
- =?utf-8?B?cU81UnVDeFIvMHM1Nm44d2J1YlN2aXZmUlM4aFdVUDUzSFd4cUNPY2NtVjEv?=
- =?utf-8?B?eWkyMVo5cEpkUG93b1BxSG5IWmJncE5XTFdFTEVuMGRuQmY2NHJBL0tRdi9H?=
- =?utf-8?B?Nk0xSEZFeW45L1BRcmlFWWloS0wrRW9BSk1RWHRMVzhwWm9uNWl3cDB6SWdK?=
- =?utf-8?B?UG03MWh3SENvTFRwWXVmUUM3ZXY0L1h5MzhWOFo2VFRnYVZFeWFqQlYrb1p1?=
- =?utf-8?B?YlBZckE0MXdHMHU4NUxTTkI3MGsyZ1ZSVFMwVXJBOGtKYUZlTkRwYTlrd0pI?=
- =?utf-8?B?V09vdVVRbGdvK1JVVjVLQmw4UEhkSWE3d0x4SDR5SHR2OW5rei9aL1VwRmNZ?=
- =?utf-8?B?ZnRKZE5Gc0NWNFhQdThQaGhYcTRJL3l4ZDNON1pFK0VzYXhDUzIyemdsUlFp?=
- =?utf-8?B?ZU5Xc1J1OThMd3E2Z200NWQvVnlKdVo1QlZPSStBNkVtaUVUY29uTU9yRGNp?=
- =?utf-8?B?dFdTN283NXdSNWpwampsZ24rMUVIOXAwYk9yeXlBdEU2cXdVOUhFajkzYXpL?=
- =?utf-8?B?SDRUNmtvVzNGZy9LKzVHMHdoUlFQODlsM2QxSnRVRnNRWmk5b0xWM2VlcmVq?=
- =?utf-8?B?NENPdnJNMVRIeDlieUdTV1VIL29BOUJ4cUh0UGZhb0NVSFFFaHRYTVNjSytq?=
- =?utf-8?B?dHhJWEcrclM0ZkhDaHlUWTlQVHZQSDgybWdCU2VDdUZITjk1NjZQVkZRTWxr?=
- =?utf-8?B?eTdOZ0J3UGdrQTUyazF6ajg0U2c3UUxqZE9IbXowWXJZd0VQU2ZBT3ZueUw5?=
- =?utf-8?B?bjdVYVVIY0c5NGwrNzY3WmxyQk5zdEdhRWxLVmF0VXJnYngrSmZFUjB6QXoz?=
- =?utf-8?B?ZkRPSWo3TXRodmJQYmpGTlhScDlBeWJNMzZpaGFNL1REM1lzeFpLemo5OVQ2?=
- =?utf-8?B?WDNpRHEzdTFGUTNaYUQ4clVMcmpaM3hld2crZU5GUVd4Tkd6Y1lTUDhUbEoy?=
- =?utf-8?B?T0VwZTYxWEdtdk9EQWFXS2ZvL0JGUTU1b1FRaVhsYVVZZ3VrZFFVRUJ6NEhU?=
- =?utf-8?B?M1ZsamFxQmxYelFHZWZ2ZHpmZFphU3lRVCtFRDlwUnRZZW9FNHZYbmg2WmFB?=
- =?utf-8?B?Uy92d0dQYmhjZ3J0WEZ6enIweTY0UnY0VXNmUzNSSVA2QndTZ05GckRUVEND?=
- =?utf-8?B?RC8zYnBFOXh0cmdJTDhBZmNHdUhWSEJkVG5heDB0aTBxejE4OXp6QlBWRi9w?=
- =?utf-8?B?VnZqWTR0SzlJOWc4bDYxTE8wRmRRR2UyNlh4K2hsczRnRFpOS2JwaEV0emY5?=
- =?utf-8?B?UlpFUUg0S2E3eWM4TXladDAxNVUxbVdwUUg5V0h1UFZRNW5IL213THFCeXZo?=
- =?utf-8?B?b2gvSGlROCtTc3RBTXZUQ1hqOGhPcURrcUpJVWNFU0dKUkEzR0E3YmoxOGdT?=
- =?utf-8?B?eGo5aWhLSnFXalQ1VkZuZkRXT3VLT0s3c2p1RS9HMzdKdGROQUxuUVNCeVdW?=
- =?utf-8?B?cHpJdW1JYmNxck94Nzdvc25vZG9oMzU1Z2NyYkRCYzVXeUxsRkorK2xTU0tG?=
- =?utf-8?Q?cnyqqs9ci5enuFTNVU?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3f43c01d-691d-4727-ce1a-08df543b9595
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 08:25:00.2800
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lOLnDdkoMb0qWzs2FqP3lWMcU26DwjlEqPWOapq0LuKZMwxHOTjllc6Pvd1KXvV6
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY3PR12MB9579
+References: <20261203141140.1480089-2-cassel@kernel.org> <b1a52a13-02d0-415f-9964-63445431f896@kernel.org>
+In-Reply-To: <b1a52a13-02d0-415f-9964-63445431f896@kernel.org>
+From: keyborad hero <xiaoshifeng521@gmail.com>
+Date: Mon, 7 Dec 2026 16:26:23 +0800
+X-Gm-Features: Aa3M54qkic7jSMio4z3NV5cIBnlXXjtmqjNh_vgZ6hPZJlvzJx2RURlbTRnXGgE
+Message-ID: <CA+Yw5VLfBjfM=XMg90uJzKJSDXd_yJiXeCsXGbh8TGmuuO0x6Q@mail.gmail.com>
+Subject: Re: [PATCH] ata: libata-core: Quirk INTEL SSDSC2KB480G8 max_sectors
+To: Damien Le Moal <dlemoal@kernel.org>
+Cc: Niklas Cassel <cassel@kernel.org>, John Garry <john.garry@linux.dev>, 
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>, "Martin K. Petersen" <mkp@kernel.org>, 
+	Hannes Reinecke <hare@suse.de>, stable@vger.kernel.org, Jens Axboe <axboe@kernel.dk>, 
+	linux-ide@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/5/26 03:44, Rogerio Lucas wrote:
-> This reverts commit dd8dde5745eaf7509d5565d539d0c0bf4148bfe7.
-> 
-> With __GFP_RETRY_MAYFAIL instead of __GFP_NORETRY, an allocation at the
-> beneficial order no longer fails fast when compaction cannot form a
-> block. It enters direct reclaim and the reclaim/compaction retry loops,
-> for every chunk of every new BO.
-> 
-> amdgpu sets the beneficial order to 2 MiB, and on APUs most BOs are
-> system memory. On a Radeon 610M with fragmented memory, the compositor
-> enters direct reclaim at order 9 from amdgpu_gem_create_ioctl(), and the
-> cursor and window switching stall. Seen on distribution kernels, with
-> kwin_wayland and plasmashell on 7.3-rc4 and with gnome-shell on 7.3.5:
-> 87 direct reclaims in 15 s, all order 9 with gfp_flags 0x386dc2, the
-> gnome-shell cgroup spending up to 514 ms of each second stalled on
-> memory with its main thread running in reclaim and compaction rather
-> than blocked.
-> 
-> With one page pinned per pageblock on 7.3-rc6, 64 order-9 allocations
-> with the TTM flags took 12 ms at the median and up to 321 ms with this
-> commit, against 0.1 ms without it. Each run reclaimed about 280 MiB
-> directly, pushed about 0.4 GiB to swap, and the retries got one 2 MiB
-> page in 128 attempts.
+Hi all,
 
-Clear NAK from my side. This is perfectly intended behavior for amdgpu.
+> - { "INTEL SSDSC2KG480G8", "XCV10120", 8191 },
+> + { "INTEL SSDSC2K[BG]480G8", "XCV10120", 8191 },
 
-Regards,
-Christian.
+Looks good -- the glob is the right call, the -KB part is the same drive
+with a different form factor.
 
-> 
-> Fixes: dd8dde5745ea ("drm/ttm/pool: Try harder for beneficial orders")
-> Cc: stable@vger.kernel.org # v7.3+
-> Cc: Matthew Brost <matthew.brost@intel.com>
-> Cc: Christian Koenig <christian.koenig@amd.com>
-> Cc: Huang Rui <ray.huang@amd.com>
-> Cc: Matthew Auld <matthew.auld@intel.com>
-> Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> Cc: Alex Deucher <alexander.deucher@amd.com>
-> Cc: dri-devel@lists.freedesktop.org
-> Cc: amd-gfx@lists.freedesktop.org
-> Signed-off-by: Rogerio Lucas <rogeriolucas@gmail.com>
-> ---
->  drivers/gpu/drm/ttm/ttm_pool.c | 5 -----
->  1 file changed, 5 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-> index 1bf37023..48a7d5b6 100644
-> --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> @@ -183,11 +183,6 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
->         if (order && beneficial_order && order != beneficial_order)
->                 gfp_flags &= ~__GFP_RECLAIM;
-> 
-> -       if (beneficial_order && order == beneficial_order) {
-> -               gfp_flags &= ~__GFP_NORETRY;
-> -               gfp_flags |= __GFP_RETRY_MAYFAIL;
-> -       }
-> -
->         if (!ttm_pool_uses_dma_alloc(pool)) {
->                 p = alloc_pages_node(pool->nid, gfp_flags, order);
->                 if (p) {
+I can't give you a Tested-by for this one: this is the boot disk of a
+production box under change control, and I can't boot a self-built kernel
+on it. What I can confirm on the running kernel is the boundary: 4096 KiB
+reads time out (Emask 0x4, hard resetting link), 2047 KiB is clean over
+long runs, no throughput cost (383 vs 388 MB/s).
+
+One thing you may not know: 6.17.13 only has maxsec128/1024/lba48, so this
+isn't expressible there -- it needs the generic table. So I'd expect to
+retest this on a 6.18/7.0 based kernel rather than 6.17.
+
+Don't hold it on my account; I'll follow up with a Tested-by when it
+reaches a kernel I can actually run.
+
+Thanks,
+XZY
+
+Damien Le Moal <dlemoal@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=884=E6=
+=97=A5=E5=91=A8=E4=BA=94 15:44=E5=86=99=E9=81=93=EF=BC=9A
+>
+> On 12/3/26 23:11, Niklas Cassel wrote:
+> > Commit 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP") increas=
+ed
+> > the default max_sectors_kb from 1280 KiB to 4096 KiB.
+> >
+> > INTEL SSDSC2KB480G8 with FW rev XCV10120 times out when sending I/Os of
+> > size 4096 KiB:
+> >
+> >   ata1.00: exception Emask 0x0 SAct 0x7fdcf806 SErr 0x0 action 0x6 froz=
+en
+> >   ata1.00: failed command: READ FPDMA QUEUED
+> >   ata1.00: cmd 60/00:08:00:70:5c/20:00:01:00:00/40 tag 1 ncq dma 419430=
+4 in
+> >            res ... Emask 0x4 (timeout)
+> >   ata1: hard resetting link
+> >
+> > INTEL SSDSC2KG480G8 with the same FW rev has the same problem, and is
+> > already quirked with ATA_QUIRK_MAX_SEC, with value 8191 (sectors).
+> >
+> > Instead of adding new entries, extend the existing SSDSC2KG480G8 entrie=
+s
+> > to also match the SSDSC2KB480G8. The SSDSC2KB480G8 keeps
+> > ATA_QUIRK_ZERO_AFTER_TRIM, which it previously got from the "INTEL*SSD*=
+"
+> > entry.
+> >
+> > Reported-by: keyborad hero <xiaoshifeng521@gmail.com>
+> > Closes: https://lore.kernel.org/linux-ide/CA+Yw5V+C-Ok0OHWV-9AfbSf+EejH=
+54Z=3D0aSQgmmcGKjie5KM6w@mail.gmail.com/
+> > Fixes: 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Niklas Cassel <cassel@kernel.org>
+>
+> Looks OK to me.
+>
+> Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+>
 > --
-> 2.56.1
-> 
-
+> Damien Le Moal
+> Western Digital Research
