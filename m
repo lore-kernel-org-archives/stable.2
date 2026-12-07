@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655302;
-	b=HEJ9HcWXpGsaqYuNttG6YOMP8Je4iV//yw4VCWvsuHfp8kOBc0QEytKMGTveX+N3nGGI
-	 TyyVuxEqJIH/wfIycsN3r/XT8gzT8/kkIZ5D7yM+tSBq9e02lVZ0qFz6h87FgS6aolTjQ
-	 V7UorC7z3E2+b4lY2bNQ8y849O0UpPxKjy+5K1VfMN8mtEQdwJSqUM5pRTknaa1B8xjSC
-	 tnrLtcGR5qzNhN7NSatl4gXhcxOkZggoWrEORt0AZIO23i+hsvbuDykyLu2j+3GfSsAHJ
-	 ETmaSA0BTwmM/AF84gUbQkTu6oss4vpSZqHyGkuZBQ6JRVbHRrY1cNODRWvR2Vlov4Q==
+	t=1796655308;
+	b=Vo6tQ9Iqp+lIJV5M9PcShG1otyflYfmMaW3G3//NMcnNjudq8/lnFYmKOQ4pJWqxTJNx
+	 C3DDf3kTFZ5N8xUAdCdTBJZbkCDJ5n1rlAkv3AYr0g2kkzP5230zy2Z3zMW2JBWVwP7Nl
+	 6gebRdNWLWi2iSgHx0BRH54HsX9/A/fJBfOhsFrSuHyeEVwRl8sCzvILnhik0zMAIY6ny
+	 bP8jOWfpnokHQnSsf5pa+lkzHdcV+P8BInrr4qITVN+cWn/eAWWiUhnevY++YwzvaeDQs
+	 NGQwAWHy/MlyF8hU0Gzq29PUMRUsv6hAwH/gPWVnrMF1GgPESSMawB3daI2GXiN/8/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655308;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2XW62VV0URK7bOkEckkJpBsK3XHJ3YT/WLg51kiBmWM=;
-	b=vKrgDb5U2/aw4xQmWR7YLAAEFQ8G3fm1SX/THkKXAAdmKrqeY7SSjWba+GnbZUSIX5XC
-	 NJTleLXGis3iTK/IRG2OnMZ1k1GCiBDMSqxMf/L4mflVNPwVAS2kAlA7uXmpiLl6Nidqn
-	 pdRalxPKSGshRBho4D/brYstEdi+0syKYRch7aGJRQ3Rex7QetfroScUxv2TBO0KpAIr/
-	 N8s8l6tnmuz2naCipZvnvhDgFVe9aAkDjWBnnce8ylzVc2V7AYU5JWksrzsWf2XFlkM0u
-	 oZPo2hSzybQN2kpH0cS+STlNzxdIOmWgSbUnhkP3XqaikHAaNSZ6LVbAn1SIBNvWaHQ==
+	bh=8H1iJkZMCMSz9njT/Z/OwBLJg05rvvaaX6FH8HARD0s=;
+	b=UqoZTQkMizXWA8YHkVhDQuWPxvdPXttRpGk8R5qlM4oSK1F85f0n9TSHaJg8N5qvghYD
+	 iNr0wnU83UohYaoNpRm93AWANnMIkg+U/jEda/XDAusp5eIbDliGTTIjfFBL4xBuf5t6N
+	 ycd8JPKQZVUKskgQJkpztdHV6dvs1d/mHqlDTFrBQ3Sx+K410Qv9kjYBJUnnkyXSVNK+9
+	 Y/r63SlcTprJzntK7FVaL72/RceRlWFJK7AYI1CC7M2gJQOKKAV/1u1Y69Jx+TEsfhjM3
+	 Z4pNQ/0ZQopAkleI8FNwf6K8UJYzp8ZNsJQ/wZATqjeS4Y27V40nFnARop8++x14/sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/bVlswU";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eXP8Co6z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94BD1606A6B1;
-	Mon,  7 Dec 2026 14:55:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D898B606A6A7;
+	Mon,  7 Dec 2026 14:55:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/bVlswU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1DD81F00A15;
-	Mon,  7 Dec 2026 14:55:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eXP8Co6z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB0281F00A13;
+	Mon,  7 Dec 2026 14:55:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655302;
-	bh=2XW62VV0URK7bOkEckkJpBsK3XHJ3YT/WLg51kiBmWM=;
+	s=k20260515; t=1796655308;
+	bh=8H1iJkZMCMSz9njT/Z/OwBLJg05rvvaaX6FH8HARD0s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A/bVlswUL2YHwMZWysmaxlvp364FEQa2ZI5SmKFIPpeHQGxN5aLmFY3RO5lshdod7
-	 JlZqEZEsXqJIT2RElFDDIBtRB1fwEAVI6/j3te1FY2/rEdRr51OcA/zcWBZFtKuLeb
-	 FQa9AZdypfraaAypqLZvQRoqgmtVgcrbMtV6QGE8RLYt1DGARsDln7S3vbwVH9MaIL
-	 /3Y+tV1eQfBhk2iZu0jYGLFQQFUJbhu6o9YY0CwkK3CQ5okp0xsYlOrOzxVUp/XL1J
-	 XpwMLJkpSqjrePjJacUogrJa58R6jhgMr0RDhkYG8iXJ6VmIISfGCLwuUNuzW/eB9X
-	 gHoEN5niYmsvg==
+	b=eXP8Co6z5rrbo3rp7ULsAwF4mr42h3Yk0/R3ue7kPKpH7ZjnfQX6tgBfWdADaYNsA
+	 fyM8BOLzqdcRUXyR6a3Wxvb83pmF9RLKMjbIyclLQwE8rq9U2U2UkY4enYtHvpsVsP
+	 +/tMFcUWW+D8yVmVMtAa2C2QgwiM0DXehHzb94rtK9TwVD2WDzEeglltU1PLvpb+bJ
+	 ieBzkfBECpv+lrrGRMbF1QnpGAKZT4/xvtPLZ7MVlLrTzd9dXVdjeiX14c8rnzdJe0
+	 O0m4/5+/f+6bRGuc1iFznK2OyevMqJk/vPEsxrL86KmFcy//CYkUdF1WmgG2E18Kl5
+	 nEyHgf0i7+htA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Hannes Reinecke <hare@suse.de>,
 	Christoph Hellwig <hch@lst.de>,
 	Sagi Grimberg <sagi@grimberg.me>,
 	Chaitanya Kulkarni <kch@nvidia.com>,
+	Nilay Shroff <nilay@linux.ibm.com>,
+	Logan Gunthorpe <logang@deltatee.com>,
 	Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
 	linux-nvme@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 06/10] nvmet-auth: Reject empty DH value when DH group is negotiated
-Date: Mon,  7 Dec 2026 14:53:26 +0000
-Message-ID: <20261207145416.3697979-7-lee@kernel.org>
+Subject: [PATCH 07/10] nvmet-passthru: Free request and run effects before completing
+Date: Mon,  7 Dec 2026 14:53:27 +0000
+Message-ID: <20261207145416.3697979-8-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207145416.3697979-1-lee@kernel.org>
 References: <20261207145416.3697979-1-lee@kernel.org>
@@ -67,36 +67,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nvmet_auth_reply() only computes the Diffie-Hellman session key when
-dhvlen is non-zero.  If a DH group was negotiated (ctrl->dh_tfm is set)
-and the host sends dhvlen == 0, the DH step is skipped and
-authentication proceeds with an empty session key, bypassing the DH key
-exchange.
+nvmet_passthru_execute_cmd_work() calls nvmet_req_complete() before
+blk_mq_free_request() and nvme_passthru_end(), and
+nvmet_passthru_req_done() calls nvmet_req_complete() before
+blk_mq_free_request().  Once nvmet_req_complete() runs, the transport
+can immediately free or reuse req (and req->cmd) and drop passthru->ref,
+causing use-after-free in nvme_passthru_end() and blk_mq_free_request().
 
-Return NVME_AUTH_DHCHAP_FAILURE_INCORRECT_PAYLOAD when dhvlen is zero
-and ctrl->dh_tfm is non-NULL.
+Free rq and run nvme_passthru_end() before calling nvmet_req_complete().
 
-Fixes: 7a277c37d352 ("nvmet-auth: Diffie-Hellman key exchange support")
-Closes: https://sashiko.dev/#/bug/linux-7531dbf0-44f0-49fe-9d48-917996e69355
+Fixes: c1fef73f793b ("nvmet: add passthru code to process commands")
+Closes: https://sashiko.dev/#/bug/linux-edfb937b-2137-43a5-8064-6ec6c3085e5a
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/nvme/target/fabrics-cmd-auth.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/nvme/target/passthru.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target/fabrics-cmd-auth.c
-index 34c2e14d0bd9..f2e479c23fdd 100644
---- a/drivers/nvme/target/fabrics-cmd-auth.c
-+++ b/drivers/nvme/target/fabrics-cmd-auth.c
-@@ -179,6 +179,8 @@ static u8 nvmet_auth_reply(struct nvmet_req *req, void *d, u32 tl)
- 		if (nvmet_auth_ctrl_sesskey(req, data->rval + 2 * data->hl,
- 					    dhvlen) < 0)
- 			return NVME_AUTH_DHCHAP_FAILURE_DHGROUP_UNUSABLE;
-+	} else if (ctrl->dh_tfm) {
-+		return NVME_AUTH_DHCHAP_FAILURE_INCORRECT_PAYLOAD;
- 	}
+diff --git a/drivers/nvme/target/passthru.c b/drivers/nvme/target/passthru.c
+index 6b67880c7bb2..438b536eef88 100644
+--- a/drivers/nvme/target/passthru.c
++++ b/drivers/nvme/target/passthru.c
+@@ -248,11 +248,12 @@ static void nvmet_passthru_execute_cmd_work(struct work_struct *w)
+ 		status = NVME_SC_INTERNAL;
  
- 	response = kmalloc(data->hl, GFP_KERNEL);
+ 	req->cqe->result = nvme_req(rq)->result;
+-	nvmet_req_complete(req, status);
+ 	blk_mq_free_request(rq);
+ 
+ 	if (effects)
+ 		nvme_passthru_end(ctrl, ns, effects, req->cmd, status);
++
++	nvmet_req_complete(req, status);
+ }
+ 
+ static enum rq_end_io_ret nvmet_passthru_req_done(struct request *rq,
+@@ -260,10 +261,11 @@ static enum rq_end_io_ret nvmet_passthru_req_done(struct request *rq,
+ 						  const struct io_comp_batch *iob)
+ {
+ 	struct nvmet_req *req = rq->end_io_data;
++	u16 status = nvme_req(rq)->status;
+ 
+ 	req->cqe->result = nvme_req(rq)->result;
+-	nvmet_req_complete(req, nvme_req(rq)->status);
+ 	blk_mq_free_request(rq);
++	nvmet_req_complete(req, status);
+ 	return RQ_END_IO_NONE;
+ }
+ 
 -- 
 2.56.1.915.g69d5ec7298-goog
 
