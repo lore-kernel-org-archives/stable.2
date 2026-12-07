@@ -1,93 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618938;
-	b=OAZjR41FW5rTVap0mV2/DefrTejbMa+zWDWMH/Pu9YAw4ezksmhn2HnBGCxUw1c7PAAm
-	 WfzqENIqTDOC1+LDPHWAuh6gkG9+QFK9VdPWO+1CTKFry5tm2VLgnF5JX46lqeKzm70ym
-	 caCjZ4uXjTHzmtBZvU+gIo1qiJKzdVcLou1WzFlB5i7EtZJpXpwiuDjV0SPJ5skZ726Ic
-	 y1cSM4x1VKo+hnnxY2TCC8IvZK3AJPueqKHELH3XoRY3yhaw+SveeEFnVVXcXO3n7JTEH
-	 AkFl0vmerNNZ/TwZQdsCPlasb51Eq+dK1HjXvw1TgggGPIdTd9eYtexNt+kdoTqCY5Q==
+	t=1796620508;
+	b=fwzqlCfMab/e4KVeT/XliBrzrwkh8ZxEMl2UezKP3d+4jhjg5mvRaQW3VtZT/CQ29wf4
+	 6eS+xbKjmdQk2nRuS8lnRHVqzdGHbAvLNm8uAKxpP5azeTqSmir7WFE4iGj5SbEGcmglX
+	 eeQ74MRcz/PoXBum2tKhaP7HEgBmsqb3F7bJW7ehKz9Vmtv3W1GZf1/Du8x+w/x1uonvL
+	 T9qK1AZQLej2pqig7HknMmp4aWDfc07MNz0dQC69V81ZOPaEazNKwLZNHetCzlnWzw0sU
+	 OxGS3kwGA5COshbwQ0Zd9CpL0CgGErexJlWpbwz+YmqiZPRnJ3tUA+eb+KxNMks4LjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796620508;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/3y2G2MvXoTYBYBVI0bU1DxhZaTy2+WkZUONltJrwyo=;
-	b=NEuEZwzxPXsKu/a7pcn6kV/PXR+eaR8AFeItOT1K3PoK4i6QH6PR7iOZCl0dxSRpll4Y
-	 4MEz8giBu7T9nD5sE0YPpA1WIaaQOPW1OaadyZJas1u3+3r5ZUpT6qRMcDmZtE2xkK+3I
-	 PG1XHxjQ421r4BCjZntTWjSBK6Gaar39lDGfZj0j1YUCvk7ZWHvpcHemTVXCiYN2Gw3Aj
-	 SrzbO7MXflolYDwpI/ffaJN8Rxrjuniskqq3Bnab48BSD017cfh4YatymFjRDjFliOkR+
-	 sbGcLRjyppf0mDnj10NyA6OhvdNcAazmZItL7044vGJQKiGs+6K/AF8dCOuCvsyu1zg==
+	bh=WXcKY2cZ41+q1H2htt1qlntM4AkeA/nKfEYXxtE+aLA=;
+	b=Rsr0ilNDMDTZrmfUaf9xJxX21J4Z95eiQjmMPk1Zl02ScOpJJAAQ0lacEeW8U3L4cJjI
+	 XSs5RwnNcXSKtqjOjgWeI7EpMYg51ueHXItfD3UwNy86puW0BE0eXWY3beKTT/FHK9ta1
+	 KkUthCPMZfFLzCAszEbx8U/dhfSWlG55TJ7mVBENAn+akzu35gRhR2Q1h5jOCr3N4T0S3
+	 9hn6LfZ/wyld+MMOQCtFcY6u8GzCvXrW/8uc+efR8cVWj62Yproa7kHXODnGHN87T1LJI
+	 abobXClfoNH20bmCfYqQSrvmCLYcgGBKxPxU5gCdGVNo5RdghtFJbqTAqBjqESa3p+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cs.unc.edu;
 	spf=pass smtp.mailfrom=cs.unc.edu;
-	dkim=pass header.d=cs.unc.edu header.i=@cs.unc.edu header.a=rsa-sha256 header.s=google header.b=GnJPAsve;
-	arc=none smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
+	dkim=pass header.d=cs.unc.edu header.i=@cs.unc.edu header.a=rsa-sha256 header.s=google header.b=J+ysdIq3;
+	arc=none smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E02B0606A321
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 04:48:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E02B0606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E799606A338
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 05:15:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E799606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cs.unc.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.unc.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cs.unc.edu header.i=@cs.unc.edu header.a=rsa-sha256 header.s=google header.b=GnJPAsve
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-679aeeddc6bso2508324d50.2
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 20:48:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cs.unc.edu header.i=@cs.unc.edu header.a=rsa-sha256 header.s=google header.b=J+ysdIq3
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b10d24345dso22978767b3.3
+        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 21:15:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cs.unc.edu; s=google; t=1796618937; x=1797223737; darn=vger.kernel.org;
+        d=cs.unc.edu; s=google; t=1796620506; x=1797225306; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/3y2G2MvXoTYBYBVI0bU1DxhZaTy2+WkZUONltJrwyo=;
-        b=GnJPAsve98qrmNsdwxCiqb3UHs+uzG39z/rzU2vPDNJS0znXftCrYcja8uOcMiBXKc
-         rcfyK3PHZ4yJ97geGkHLqID4mI/i8MWNREjKwN15nyv9Pgv/Nmjwnunc4ADEaLJQVLVQ
-         BbGkx/TQKIT+xC8OShMAvA6Ss9WOT3DA9wqoFvnruj6MWf/GW1ZenpFCbwOizcXPKFck
-         2Hu6V38AVD5uvqRvhUPmM83XoZ09S1oJS2Mc4+RgDl8iurrxTfoFVmYPozuYeL6EGc4G
-         VlYQEitGOLg7rZCVv1AerWQ+L2UfOyHLme//aPdGkXeW+6Ihh/mgDniu2ZBEWOgiBvOS
-         9zVw==
+        bh=WXcKY2cZ41+q1H2htt1qlntM4AkeA/nKfEYXxtE+aLA=;
+        b=J+ysdIq33M2HQzelByeLOM/Z29Ts5kJB82cv5SzJjsp/IbhN/1pErIa5L/Nw6ULp+z
+         bd1BP1UmA2C9f7cmXYVzkQLsx/wBZBuCfyrJmJ5O/GjLKEOdYYVFDB1mfhGhwDkp9i1H
+         YTiJYK+UQIx+nzzGrGUiyRV+bxRcxjbsTqeACpWFNmhDdtsHbhFQb1FxHfFiVD9/f02T
+         jeQxstX+vFeAXNRrOMkjoropqED2PojkraMEMlQWvOy0JEZ0X9l2e+Nlurbr6p3kV6N8
+         i5o0DZVzaGvawhWt5Gx5Ln+T05xq71AmTZS6MAhfcTOU4/wrNF6N/vk8hHW6Y31HVWtw
+         20Yg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796618937; x=1797223737;
+        d=1e100.net; s=20260707; t=1796620506; x=1797225306;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/3y2G2MvXoTYBYBVI0bU1DxhZaTy2+WkZUONltJrwyo=;
-        b=I162temyO7+9Rpyw8kNIXQNSh0qASWHsvHj+O/D+EfSHlpcXrhv1HOuOedu06duvVA
-         ig0Ia/IyvQuBj4iJ677FbHYpdYWCc2mc+EeXOf8kwd3KuXI4CYtZCiK+aaOCO7ejW+S7
-         mi5Pr665AymMvzj9UYujhB1j8YE1nObdnT/SxpkRkw+uityjvDoNWY0EpIai2RXHH+eF
-         Bvbi2ZdzAWBGZw6pzOlqmFosKKUT05X0SxFuvzr+n7oUmNOzH1NNy7AXrj1oJDEIi+bf
-         V9MA0afwdoH/WajcmTu3cRMois2ZviPPb0QD8EIbJdYZuIP0ltGZZkgG0oFOjFKDyPnM
-         M2hA==
-X-Forwarded-Encrypted: i=1; AL+hErE02Lkc7ku1qKnM9fiHVe+3+TD3t/bKFTVnkgvztrQCYqYrNlBPC/4HKkiXrLWBXexdZSbS3U4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlsr2+olCfAY06L3pf6W3D2jHnpDp68XoSKUyS1TLaGtoJNBnG
-	etP6BEX1hHaK/b/Ka3/71c17BFPey1WQoIg1FnOOjVu0gXUdKjS4m0Kf4T+cz6fmXg==
-X-Gm-Gg: AZFdTZdDkMbAqwX9I7xKH2HfYqqUdunsf/hcKyzQKxw5tglx0Ru6RVnKBlmkMFxnAJV
-	y60PwXDU/3A17h7JdDt0fUPPDUDVFlwAxHy5TUTCwOGJYicRgyp9dEllLSaC0IG3WLDDrlo9Z4A
-	ATxsM6XrQ15905K3AYUs7MUhflZFgxGeCsKCl0FmqkA8WtUds7oT0JUCS9F/xMWGJufa+pSaiVJ
-	yOERib/m8Gd5GTRU21JZEbnLemHHg318DGn4CkniAzOgO3iKABaHBgJ9FqtTOhlY/u0VjvzpIV7
-	LWF1JDbYN/4njZT3q2a2fWTSYWwgyJ0QNoeJZVsBndc3H1tqV7mdrE47RnPQwT3RNWQ4MBWGWSt
-	wZmFAK8lMfTh/P9o7AY1sMGaloKvuowKoaFnSCq23W5WbeITI2pLmfuT7CtmnR7RZYF9hgXOjAQ
-	kuvO3+fqQl4lwXeR8a8a38HvCiIGL4IIbdOejkugd4rZd645e+Q/2eT+f03Pc0jedws0q506a2X
-	9kmn59PHA0K8RtZU+RxEqKs4KeCnFUXAocK1YR8/zDH69AUirA5V2LeoZghm+5PkTvoQDbXn4fu
-	pgbq3k2YlhrD8aFx9A6DbcJcWIh+lxh5BmAlG7SUGY0IOSHZsvLmNK0bRGFpLjHHk+EJejiu
-X-Received: by 2002:a05:690e:a47:b0:67d:eb6d:7451 with SMTP id 956f58d0204a3-67f6ec7ac55mr3600257d50.33.1796618937004;
-        Sun, 06 Dec 2026 20:48:57 -0800 (PST)
+        bh=WXcKY2cZ41+q1H2htt1qlntM4AkeA/nKfEYXxtE+aLA=;
+        b=pC5rEKp38K5YBWYzvzYAGT9pqLW8elrGvzRQMsOF7h0CVv1kl5UYSgYka6Cbj0trZW
+         haoht459pKEQxqRAuCoVJ7lZ8uxHEUm5ZT9HvdJhdEUMAZ6o2HT2ae6TfmOU4fqPcHOM
+         4hEu1KGEd4hIWGA6C0lwzsf0/KqRqW9033HAQJAM2NNr88njx/URX2+oJSzc2wL/grnK
+         bVUDyA+cMf1947ufc8Xn5fRv2w3vDbs7WkePvXBZvQEwee5OXwooWHaBQ1WHlrwMs6FD
+         QodwtLG7VaIabTm72jlDso0oP8+mHdEDbYftmMVQPr7+GdndskHd9CzAhyUU4kq3vuCe
+         1Agw==
+X-Forwarded-Encrypted: i=1; AL+hErG6LnZcU/F/LT/rlaWbEBcgmS8WugJw7dF9KgTuhQ83nMF4+TO71Nv48cj3I0P0INE+1ySRUxU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGm5Grc98ZMnJT6CEq6EMZT9Omah7V4PihgmUKnvAgxPMRsagXS
+	ce6nX1Nw4p0lhQdrm3Yh581Z9+4FtLkcS3djny7KN/nHKQzfGWYRgsLaY7JXhU2O/g==
+X-Gm-Gg: AZFdTZfIvGIlGb4fpz5C7lpaKVaEYS2F4vSLdD2BTFtQV1AqOZkZ/QohiKAaEcsVAer
+	r/J1xeVqjcCdDdPBcQ0m8j/eUYLMvVVRpgwzP5+Jz9u3UXQEDQhE/rmIdbpvzVwM8nZhhxtcdzB
+	f5ZThZkRrBbsybutZx6MGsD1GjUiScSh+1tp3ZHjqs0so0li2qtsZ9oXHJz5iIWWdyQWy8p5ALr
+	xVbDPfwQLDpGnxkyEG0yhdxnMsy7vVBY0RsIH0riVIhp2zauf6cepZNDJwi6OEmDud7G9hUJfsW
+	9YkvnFQt4zm7DkDSCx0yOiEhFDpQ8hwBpk31LyAMNUHAwK+DccC/qXA52KIbLgcCU/za3RiN5vr
+	Jm1UlFKWzSFN75R67nMZ/e8P/jbYFHok6Q3NLaeju8hZxeRTX4OQZboE+SHKqL1GR5N66EZt8Gj
+	Al+tq/TxgV4llJ4pgIC9uhaGa2XL1HpUCpMlZ4QRaJCjEff/QZQ+Y88p5QI8c3Cnordru3damSi
+	LeNBuaFh9LZkOSaU24ejDU7R6keRHMHbn3Jrg6BvvYslTE8KPzTGC9RYmIADRB42DMq0J19Fh5h
+	gxwwCBH82fXUX5BnTLiFkU6OyoLkwwDlU7T90VnbvCPXevnAaSDL
+X-Received: by 2002:a05:690c:61ca:b0:8b4:f787:a170 with SMTP id 00721157ae682-8b660637f8cmr46375077b3.13.1796620506441;
+        Sun, 06 Dec 2026 21:15:06 -0800 (PST)
 Received: from cobra01.cs.unc.edu (cobra01.cs.unc.edu. [152.2.130.143])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd2afc5sm4107583d50.19.2026.12.06.20.48.56
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6604050e5sm41218937b3.1.2026.12.06.21.15.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 20:48:56 -0800 (PST)
+        Sun, 06 Dec 2026 21:15:06 -0800 (PST)
 From: Hengyu Liang <hengyul@cs.unc.edu>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	Sungjong Seo <sj1557.seo@samsung.com>
-Cc: Yuezhang Mo <yuezhang.mo@sony.com>,
-	Ethan Ferguson <ethan.ferguson@zetier.com>,
-	exfat@lists.linux.dev,
+To: Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Heming Zhao <heming.zhao@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Edward Adam Davis <eadavis@qq.com>,
+	ocfs2-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] exfat: do not change the volume label of a read-only mount
-Date: Sun,  6 Dec 2026 23:48:45 -0500
-Message-ID: <20261207044845.814798-1-hengyul@cs.unc.edu>
+Subject: [PATCH] ocfs2: do not reject an inline punch that ends past the inline area
+Date: Mon,  7 Dec 2026 00:15:00 -0500
+Message-ID: <20261207051500.949104-1-hengyul@cs.unc.edu>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -100,83 +102,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit d01579d590f7 ("exfat: Add support for FS_IOC_{GET,SET}FSLABEL")
-added the FS_IOC_SETFSLABEL ioctl to exfat.
+Commit bc0a2f3a73fc ("ocfs2: pass u64 to ocfs2_truncate_inline maybe
+overflow") made ocfs2_remove_inode_range() return -EINVAL when the range
+ends past the inline capacity of the inode. However, the data of an inline
+file ends at i_size, and a range past that is normal. It works on extent
+files and on the other filesystems.
 
-However, exfat_ioctl_set_volume_label() does not ask for write access
-to the mount. As of now, the ioctl changes the label on disk when the
-volume is mounted read-only, and when it is called through a read-only
-bind mount.
+As of now, fallocate(FALLOC_FL_PUNCH_HOLE) and madvise(MADV_REMOVE) of a
+block or more on a small file fail with EINVAL and leave the data as it is.
 
-The issue can be reproduced with:
+The issue can be reproduced on a default 4K volume with:
 
-    mkfs.exfat -L OLD /dev/vda
-    mount -o ro /dev/vda /mnt
-    xfs_io -r -c "label -s NEW" /mnt
-    xfs_io -r -c "label" /mnt
+    xfs_io -f -c "pwrite 0 3000" -c "fpunch 1000 4096" /mnt/f
 
-The result is:
+Before that commit, the call returns 0 and zeroes 2000 bytes. After that
+commit, it returns EINVAL.
 
-    label = "NEW"
-    label = "NEW"
+This patch limits the range to i_size and returns early when nothing is
+left. Both ends then fit in the unsigned int arguments of
+ocfs2_truncate_inline(), so the syzbot issue stays fixed. i_size of an
+inline inode is already checked against id_count when the inode is read.
 
-On xfs, the same commands give:
-
-    label: Read-only file system
-    label = "OLD"
-
-This patch will call mnt_want_write_file() before the label is
-written, as FAT_IOCTL_SET_ATTRIBUTES does.
-
-Fixes: d01579d590f7 ("exfat: Add support for FS_IOC_{GET,SET}FSLABEL")
-Cc: stable@vger.kernel.org # v6.18
+Fixes: bc0a2f3a73fc ("ocfs2: pass u64 to ocfs2_truncate_inline maybe overflow")
+Cc: stable@vger.kernel.org
 Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
 ---
- fs/exfat/file.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ fs/ocfs2/file.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/fs/exfat/file.c b/fs/exfat/file.c
-index 5b67bbf81186..a4e1ae686d91 100644
---- a/fs/exfat/file.c
-+++ b/fs/exfat/file.c
-@@ -632,9 +632,9 @@ static int exfat_ioctl_get_volume_label(struct super_block *sb, unsigned long ar
- 	return 0;
- }
+diff --git a/fs/ocfs2/file.c b/fs/ocfs2/file.c
+index 82c88fa8e98f..08f701b3f34f 100644
+--- a/fs/ocfs2/file.c
++++ b/fs/ocfs2/file.c
+@@ -1824,16 +1824,15 @@ int ocfs2_remove_inode_range(struct inode *inode,
+ 		return 0;
  
--static int exfat_ioctl_set_volume_label(struct super_block *sb,
--					unsigned long arg)
-+static int exfat_ioctl_set_volume_label(struct file *file, unsigned long arg)
- {
-+	struct super_block *sb = file_inode(file)->i_sb;
- 	int ret = 0, lossy, label_len;
- 	char label[FSLABEL_MAX] = {0};
- 	struct exfat_uni_name uniname;
-@@ -658,7 +658,13 @@ static int exfat_ioctl_set_volume_label(struct super_block *sb,
+ 	if (OCFS2_I(inode)->ip_dyn_features & OCFS2_INLINE_DATA_FL) {
+-		int id_count = ocfs2_max_inline_data_with_xattr(inode->i_sb, di);
++		u64 byte_end = min_t(u64, byte_start + byte_len,
++				     i_size_read(inode));
  
- 	uniname.name_len = ret;
+-		if (byte_start > id_count || byte_start + byte_len > id_count) {
+-			ret = -EINVAL;
+-			mlog_errno(ret);
++		/* Both fit in the unsigned int of ocfs2_truncate_inline(). */
++		if (byte_start >= byte_end)
+ 			goto out;
+-		}
  
--	return exfat_write_volume_label(sb, &uniname);
-+	ret = mnt_want_write_file(file);
-+	if (ret)
-+		return ret;
-+
-+	ret = exfat_write_volume_label(sb, &uniname);
-+	mnt_drop_write_file(file);
-+	return ret;
- }
- 
- long exfat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
-@@ -678,7 +684,7 @@ long exfat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
- 	case FS_IOC_GETFSLABEL:
- 		return exfat_ioctl_get_volume_label(inode->i_sb, arg);
- 	case FS_IOC_SETFSLABEL:
--		return exfat_ioctl_set_volume_label(inode->i_sb, arg);
-+		return exfat_ioctl_set_volume_label(filp, arg);
- 	default:
- 		return -ENOTTY;
- 	}
-
-base-commit: bed2920b29eb46b884f8b8330e3e903a218ee672
+ 		ret = ocfs2_truncate_inline(inode, di_bh, byte_start,
+-					    byte_start + byte_len, 0);
++					    byte_end, 0);
+ 		if (ret) {
+ 			mlog_errno(ret);
+ 			goto out;
 -- 
 2.53.0
 
