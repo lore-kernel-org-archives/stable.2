@@ -1,88 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636227;
-	b=0PrgZvgGPXh3FBkx8boaD8Rw2Jg4B239apoFzpGBUiSzn79dwN8/zN9IeXKVRMfv6kA9
-	 4VkIImatC5P6VvN2FNa4s+qBHW7z1DNejo3NuPSxo9hkv0jBggHdDkMQ0oJSlJjQmA650
-	 KMNISFzS3ErB3zbkpuBQANpAjsYzwwXEjFBCmI4y3vlrEBl4VsStHzArKDRBl5GMny3Z5
-	 DJN8fA9TviOWRSvWjzi3wDOgEo91K+UnjkpfpgRH/BfHPCn1+iQ+a+yzZfWyn/7xcNIbg
-	 0HTcB0mElfgFjs20xFD3wDMGB8nfowRzy2AVtAmmhnVg0Jc8yu3Q5deIFAJcAF8ugWg==
+	t=1796636338;
+	b=a8eR5NvNhze5hNZs8iKAeAiT1EdoDtKzANrojmqoezc6oUdHheYPOa85UtyYJPLKfjMk
+	 xh6HIXQDtEKNXsFofxUSLr90yu2PVJckLCC4eBjN3bC6mm8wpKUzkNoCGCjPMYlcHveye
+	 W5Y2bGH+MdHUHWMW9gWlz3oBVEJRTUlvwZdvbNpNV45ZSUF3LtYT/EZnFJQ1YCgpnls7E
+	 +60r/h0CukWZnUocknvA1TV3EkEMFcpP2682Y+eYJm0BVYBkaLyFhAoM8hIADejzQKM8V
+	 eBEd7Z5aoTU1PJI9woVYx+h9KfPTF963LvcrCS5bUmyIH0goJzUr9onPsbTtmu94qog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636338;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MFSJmgzlilS301Lws5+nJd2DxqT5Rrt5+d8yy6+Fl3c=;
-	b=u0Tylhfdpc1gcOGGOVyG3IJEgFqsW77j8Jda4Yg/3sLA7l1I5kujQe7RiTxTlzzLObEn
-	 wCXVC5yF0k1Dx2JWMp/BcCWCoCI1MmRkeO/7kd+QiyjyC4aN3+AkIHWoDUO0R/VChlQ9n
-	 LOHePsj5GtBspk/eSfXZcta+zzvvxzyT2qB8MjOBtV9ZRLGMUaF/W1jQYd+ffDnxnrGLK
-	 jOfDPEP1onah/LV9JIpwOUGSNNdN9FsMGREsJ3eHO6/5Rm8eOUT94vRVQAfbbnDpo7flZ
-	 TucdUGD2va+e5eEKiF5n/p4xfdGcHiX0P8OfKx/Z6UMvJ90hvI+O36HP9/KsF2shYAQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=3SHniAtyMEK6kgwudJCyYEkzEh+1lEg50tSVqeIdrPI=;
+	b=gP4/vRDp09uPMBs7v/GtOB7/1lJFFJUOlSFiRqFt00HBrVamlXq/d6Olmtm3cymG3cCq
+	 gabyvSk3vBA3dONjIeCs5vcmDdPRoOpIn+nHP3SZybqnzf7TEDNoo0gfRes+aT4S5a5ks
+	 ejMVh/EqPKlzXMamYqZVR4ImruWjPDdg47vqEjRNRxpAkk3YkcnUrqsrFkV1scpoLBieu
+	 NactKq2XIDvnFV+QASNP4jug4V9ExV4WG9fxOxUfPJLBIrLZdZSDKHnfoqHx8Y83TtjdY
+	 FqwomFVb+cfeKwpwfzXQA2OebTEIRg/u/Vb1dtbmb1yb522/p9+c3n4COuwvpPAl1ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gByaD0yl;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hF2TvFdo;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B816606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 09:37:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B816606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDAC606A31F
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 09:38:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DDAC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gByaD0yl
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1878461f8f.1
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 01:37:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hF2TvFdo
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so882884b3a.0
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 01:38:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796636225; x=1797241025; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:from:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=MFSJmgzlilS301Lws5+nJd2DxqT5Rrt5+d8yy6+Fl3c=;
-        b=gByaD0ylWrFCRr3upPK5tiM+gl6CzpXVbDqEyOiK2nGiEMEctJBiCkjoMvTTYxKCn9
-         id0kOSkHXklPLOdBS5C2NdziGSSI6GpapYB9j+b+OiTZXQvJWGczlFfO5547/vjox3S6
-         9+P052ZU3+c0th2OI3cq+rBwgPACgHM5PLjUdhDmct09wDg9DMwUeVXmm2JAUQk7Xmcr
-         xDCnnvTRDWdhsIudS0OebJli82qKKWf6y3A+559M7bzUr2Qf33HNh0gho/NPYiIILgR5
-         7nWlykMUbKVgvCwjkHLR/bq22KMgCO9d/5xV+Gz49FxvGZPyG8fyHuBkfo9r5rCWOFHG
-         QcOA==
+        d=gmail.com; s=20260707; t=1796636338; x=1797241138; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3SHniAtyMEK6kgwudJCyYEkzEh+1lEg50tSVqeIdrPI=;
+        b=hF2TvFdoG2YGvsWdoLliTWXbIqqeElTy2p+J+BwoTkXy5ZO5hgc2/zqhLmZbteqKPC
+         N6G8DkDApRlRf/IM61RlOdHt3s0ep40LNqfYzBGAt+9xco92ZY49FZr0iBSmLEjoQ4bC
+         WDrkuzffqJs5vh3d3wo6OY8nGLoRjIEjd6M2lsP5ZUdJOIDlfbz5apTrs56FlfhCeZA6
+         Iw7OhDDUI0SxF4Ou++nZLUhmLc9ZUFvIBuLuvVc+D2oqo6PrY6W8U8UatZLr7Oi84NFP
+         3H2JX+wecy8rE/cihknei3TF1LdM6UBWBRsUpQ2W9kZ4XCL57fnRJkF2yJDIv7rjgcLU
+         dUYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796636225; x=1797241025;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:from:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=MFSJmgzlilS301Lws5+nJd2DxqT5Rrt5+d8yy6+Fl3c=;
-        b=xJYloOIqLVpqjTosiQ1QkvhSmnh2EsfnSoSBdEnQ91cnFAxuhxF3K/wnvBCODJYWWQ
-         bv/jj+09oLqpPnG9bR7Z2bL59kNEMcFnAnIgBlVvNcsHgVG3r93nZet7Cf6eCXp7FEVN
-         2RkkTDAOtbFbkz3LSE9NKm+ajQo/aHlWhUO8NiB0AoPgmAX4grbnM2eRinMHCVPPeS1/
-         0v0aLpk1Xn9Kxdy0wwffIJkv8ro6oFy9fDuvn5LmTYovL/5HNOF4yTwJkN7rvg/Spdf3
-         N7B3rAM9XdW+BUq0BO6boCBkZMYnc/fRXTDHJKMMlsoSAc8jw51sGp8otqtShAFGzLIH
-         6XwQ==
-X-Forwarded-Encrypted: i=1; AL+hErHtWX49Hm3eoqX14Tsxl+ThoVdyPq8QtkQZ72r+UMkY9dOhyrZKPbGj9c0Pimt/uFfXznXTTaU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE3TjNVuozLgSLSIuEZqM/5vZbCy5SfF9U/p9F7wAbA14SioBXr
-	1Rdnhbb2+A5d8LLKE9Xu48P30YrcmrjflVpLwQApn9MikgsGiMw0fmm+YSi4VUtvpO8=
-X-Gm-Gg: AZFdTZcG7wg8lrFFBlG3/RStQO32cJJXj3PiTtG3ifrJHhcEyt2HPrusgnoUWgeXGDd
-	EwZ9IRoKYjm6y0I6d/GcMA4pfyQKjUkWeaX45KVbVnrg72Hr/2K8zj0KFDRHZrkcloWg2LNAkde
-	3++gXrzvdiWPhAau45EnjiO/HU91OsPR+Tolw30D/59Re+DlReBFhbCHfvYpD33gBovw8dJrNFF
-	IwARa2jhXvLzIG+2E97ODkxqAqaNjePoybIZS8MLZTr3QvOAkoM0ZKV+wXmbRpK8J7wKs8ZvgN+
-	bb9ynhB8e+PTzvEwR4ebvlIf4BCbliivJkKeyp/xoTuz0eYEyT6lBvzcLlAAiTNZmhFj5+dyv/v
-	6QPA85e8nmWk+nVsgKyqCKWzqshofLAzk+QAN2Vi58Ek/LK6OEpsSwkx+t/0PYDIl++2jWHTep8
-	iw4VnCeRszugHea1IQvwCsh7oFa8dpuE3K2/ByCQeqMg3T6WllZz97ONYPQf2503MkhcXLsNHEU
-	c/QGyluphsjt/movTmv/VKT4favfZG2n4U9Ho4G13W06L7hgt173gvd9pnT17WbvTdftr1aHNAe
-	NdHQSCiG6ztLDgjbrAfOZmlNgnG6+Kv0JOztnwI7gUbyD2xK933v
-X-Received: by 2002:a05:6000:2313:b0:4a7:ed95:7c9f with SMTP id ffacd0b85a97d-4d1e909a62bmr17522345f8f.22.1796636225085;
-        Mon, 07 Dec 2026 01:37:05 -0800 (PST)
-Received: from [192.168.0.20] (nborisov.ddns.nbis.net. [85.187.216.251])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm24970049f8f.41.2026.12.07.01.37.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 01:37:04 -0800 (PST)
-Message-ID: <56acde72-5432-463a-ac88-e8ccb9630c2a@suse.com>
-Date: Mon, 7 Dec 2026 11:37:03 +0200
+        d=1e100.net; s=20260707; t=1796636338; x=1797241138;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3SHniAtyMEK6kgwudJCyYEkzEh+1lEg50tSVqeIdrPI=;
+        b=O7ITZGax9cujnDjpFTiVvQMPTbS2qiKovgWd2fs5Y0cJnOy1F5R1jON4IGSrE3wJXc
+         oz1Fxkjo82bHWWgjDcOYH7rhKViEhnPaJ6JQUsPZovaHsf8PLtUX0CgKFePsBBUgpiWx
+         /3mgjUdiyELPl4+rz+u2jWiLCDaQRS9T4mk7DREQ7rR9yv45R/yPJytJeENDC1cO4h/X
+         I1gjvsxXfeby0j2WbM58Ico4jMU1zOkeE8fEEE/o+7YWC9iR9E9yBKGh6iJSaS3kpkdy
+         0YzASNsxHRmlZ18oXwJN0JjdXmeu/2NB9GZDLAwRCB5yoZQYLT5sDePXTcscPAWCvkqp
+         0i/Q==
+X-Gm-Message-State: AB4q+uENMK37op868GE1r7pwtvH51NNZrkXyVCdeK2l2BVTloxt8B0Bx
+	i3/fzjoUD20x0IWxP4QWY++jwu/mlt+MGwZBDaynetBHy4fCIV+L6SvaKdXpjzs=
+X-Gm-Gg: AZFdTZe4oyaJqVu+plhYVL8xKrkR+EX+uiFxb7UQpqgmWVmgJCbNCNXI3Sifngs4pSU
+	718MOszlB/GfwF6p7yodj9Bi2YkvrDr1Io7JtN2l487lNC1okJ75bTvk6Qut7R+V53o42iLtTnK
+	odN4RDVBLfPWHsHpLYFXRQ/j2cRHF5QbXG43YL5WcAjgbRQFJBMhTdGWStuYClVHzBUVevx/h15
+	c9UyEIYddowNMJV5dODBUQrp6bK/KdZuhW+jUM/ldvAxEc8ZPxWtu2OXcXHnnsdMXHdm5IV+uTP
+	m9aWEb35pDiCY4mYjSgM/DoBwa/ysWWowqxzinkvomMahjpm6+V6xw+mxVg3soRJK0Y6Utkxtso
+	pd41XRz2h+Y39fBck3G1k5LkZHt71tbeRUzXaRKfTIuUb1xACVfGxFwCdXGKXAncqaFvRf9g3+A
+	0UbWJMUObJdlJ1IOxkeHm2YlZ+nUuiemzcsVhTfvj3YqhNzI52SNqw5p0qHUscImQvqoB7+n+ZW
+	U8w1fOgobuy5QboBn6t+Gn2Sm5OqL/SH0Qu+gukj1dIoauFEVii4xnLNh7M7CK2EPoTGxzw9rV6
+	lu100p94zA2xnr8OsW8NHUhqpbhM7Mh+DzgTEl74x8IBuG1vCWlqQ8aZgPmUYITxnnx2H2AHWQA
+	htU8m
+X-Received: by 2002:a17:90b:4a84:b0:3b0:ce1c:e74f with SMTP id 98e67ed59e1d1-3b5e0636945mr9369350a91.27.1796636337636;
+        Mon, 07 Dec 2026 01:38:57 -0800 (PST)
+Received: from [127.0.0.1] (ec2-35-94-41-109.us-west-2.compute.amazonaws.com. [35.94.41.109])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de135933f6sm5343478b3a.50.2026.12.07.01.38.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 01:38:57 -0800 (PST)
+From: Ibrahim Zain <zeroxjacks@gmail.com>
+To: stable@vger.kernel.org
+Cc: gregkh@linuxfoundation.org,sashal@kernel.org,linux-usb@vger.kernel.org
+Subject: [PATCH 6.12.y] Backport request:
+ de92fb3fc2bd20ac9ad267af4dfb075b8e792fbc ("usb: gadget: f_tcm: Track BOT
+ command kref")
+Date: Mon, 07 Dec 2026 11:38:56 +0200
+Message-ID: <179663633694.1167.1315164612529986188@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,89 +96,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] x86/devmem: Drop /dev/mem access for confidential
- guests
-To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "x86@kernel.org" <x86@kernel.org>
-Cc: "kees@kernel.org" <kees@kernel.org>, "mingo@kernel.org"
- <mingo@kernel.org>, "gregkh@linuxfoundation.org"
- <gregkh@linuxfoundation.org>, "Annapurve, Vishal" <vannapurve@google.com>,
- "suzuki.poulose@arm.com" <suzuki.poulose@arm.com>,
- "naveen@kernel.org" <naveen@kernel.org>, "arnd@arndb.de" <arnd@arndb.de>,
- "mpe@ellerman.id.au" <mpe@ellerman.id.au>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261130120003.136771-1-nik.borisov@suse.com>
- <72e1cc61ffc87dbae62a56681803af0b6c1ccc4a.camel@intel.com>
-From: Nikolay Borisov <nik.borisov@suse.com>
-Content-Language: en-US
-Autocrypt: addr=nik.borisov@suse.com; keydata=
- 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
-In-Reply-To: <72e1cc61ffc87dbae62a56681803af0b6c1ccc4a.camel@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
+Commit de92fb3fc2bd20ac9ad267af4dfb075b8e792fbc ("usb: gadget: f_tcm: Track
+BOT command kref") is in mainline since v6.14 and is in no stable tree.
+Please consider picking it up for linux-6.12.y and linux-6.6.y.
 
+Why it should be applied:
 
-On 4.12.26 г. 1:08 ч., Edgecombe, Rick P wrote:
-<snip>
+The BOT command path in f_tcm submits its command with flags 0, so the
+target core keeps no reference for the fabric. For a read command the
+core's completion queues the data phase and drops the last reference in the
+same pass:
 
-> 
-> At a high level the history of /dev/mem, is that various issues were found. To
-> prevent breaking userspace they were fixed behind optional Kconfig options,
-> which became kind of the default config over time. Right? Now another issue was
-> found with the BIOS range and mmap(). The proposal here is to remove the
-> /dev/mem altogether for coco VMs, in a potentially backward incompatible way
-> (offline Nikolay suggested this is not likely. I can see it). But this makes
-> coco special mandated behavior, removes possibly working cases, and doesn't fix
-> the issue for non-coco VMs.
-> 
-> Why not fix the mmap issue in the same way as the other /dev/mem lockdowns?
-> 
+  target_complete_ok_work()
+    usbg_send_read_response()   queues the data request, buf = cmd->data_buf
+    target_put_sess_cmd()       refcount reaches zero
+      usbg_release_cmd()        kfree(cmd->data_buf)
 
-Actually, the issue being fixed with this patch applies only to CoCo so 
-I don't see what non-coco problems are being left on the table?
+The request is still queued on the IN endpoint when its buffer is freed.
+The commit adds TARGET_SCF_ACK_KREF to that submit, which is what the UAS
+path in the same file already does, so the fabric holds the reference until
+the status phase completes.
 
+Reproduced on vanilla linux-6.12.y at
+9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4 (kernel 6.12.121) with a KASAN
+build and dummy_hcd: a host that binds usb-storage to the BOT interface and
+sends a plain INQUIRY during enumeration produces
 
->><snip>
+  BUG: KASAN: slab-use-after-free in dummy_timer
+   usbg_send_read_response
+   target_complete_ok_work
+   usbg_release_cmd
+   target_release_cmd_kref
+   target_put_sess_cmd
+   target_complete_ok_work
+
+with the buffer allocated in usbg_send_read_response() and freed in
+usbg_release_cmd() on the same worker pass. No malformed CDB and no fuzzing
+is needed; the report appears 1.4 seconds after the gadget is bound.
+
+How it was missed: two sibling commits from the same series,
+c225d006a31949d673e646d585d9569bc28feeb9 and
+3b2a52e88ab0c9469eaadd4d4c8f57d072477820, carry Cc: stable and are in both
+trees as backports (929b69810eec and 0c3d544b61c6 on linux-6.12.y).
+de92fb3fc2bd20ac9ad267af4dfb075b8e792fbc carries no Cc: stable, so only the
+BOT reference fix was left behind.
+
+Versions requested: linux-6.12.y, linux-6.6.y.
+
+Thanks,
+Ibrahim Zain <zeroxjacks@gmail.com>
