@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667545;
-	b=d6Lhe7UmcZ29AQhl3+/cPNLaFIb9Y0y2aa530ZqsfgdDrWydzOJcbsUsonn9O5HVcaF5
-	 jEGbiQ8JIktf4/wiRbWjZnuKkvihv3dwXo/pxR6PC5xouzVrqSS2Y/CiUAY0A7UdvrqU5
-	 Cd+Lkm4Q7mUgm88KPPx1N/TpAbJ1LWdve0nuCe5PsISo5EqdEdhDwJpLL2peJLawLe1Hx
-	 UEstDaOw62jjuAE+HoMwFRac2JKz5WqNQhbcpF7p3oXdLYWAtL8INisRw3YG64yWfagHb
-	 87HU0p+Ad0RuWonPUHd/QupDEI8JfyXzS7R/e0DYPCc161Qb5eMIbofQaf0YnyzaaYQ==
+	t=1796667731;
+	b=DBPfUXroijtgq9G3fncnQ9sA0VSvVMV48bi8/EGkJHu1ZRc+S9QkStItw4XhY2bUVvtN
+	 xTJqUJ3ieukc0scXRmcXoBYJYBUvl+owNYRJrZGXORFTyxNwjUzkVZeK644zxB7VyUBGI
+	 imQBw7Drhu4FbPKDlS/BYpu7arJppUC7tlWUpTpedG859mq2QcNPrIYvu+9yiwVCupYaJ
+	 FYIu+7CXRyHfQEkau/XUmVle4eZO6yvua875U+SsBgK0E7ZyKzUUugcbttsGeCxgVCt3t
+	 IdreYFTbrMbhbKEWV9UhwJXdX3nOkGCm0A7ghDDpeSi71+2tkn9jVCZgOXtidA0iJxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667545;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=HFeUNXqY9e0qZFws3EmaSFUPXepeRaG6go8xhDYaLXA=;
-	b=WO6EnnOmfHQTA1FW/4NJyUGaFeDFwEe2cYpgcE4CwmvRo2nmVpAz1p9CtOmfO0AVbSJ0
-	 OkrWlfm3PMVSdzyWSvTFZQlJ0hozG/f6Ft/H3wKpxV+wok5elpLfw+qmD5sNyPiMeEC5H
-	 +ow6cgCcYCenjsrlrildqPSXtM49/Wv/BpRj1y0CunqqYi8KPgi9hqkC3auCUn3Ulam11
-	 U/sFGzWq8lUgfPk+JpZTgPBrFF9A39LDpJ8yp1XIz/lyx3iWBNMzyBjcuY22vvJKjS17H
-	 J3N+CN/McyWQc3kT4scwA3Ozi/joVqTqR3bEcIikSSMYrA0EH42tTJYiwdnE+3r1Vrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667731;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=e/lQHSI4jrkr4ePNbF0lR7oVjmsWAMfSvTgrXSalZMw=;
+	b=3PXHctUbZQ2SNQa61iDJUdTC5nQ6j6+c/TluIaDqBWC0DFhFcQc2iMetiyuX49NQ/m6w
+	 krnAsZkaIuUMJx2tkvem0PF4i/B2sZD8qnrifkqfyGDG2Ei+UhFxzbo0fMGyy+LuLU1m2
+	 36dV+O8ullGG+0bHUTW0pqc6vbp8gEVqPX1UTMPzh4PcG4DZL4KNOJJ4Z6AdNPsfUmUZH
+	 ZpX7nN9+BGH2w2k22otlA5kqgsloqIlw4T0HNaskLSRaTRC/O65ZzzeJjxMk30Zurxfl6
+	 Bq+LIzvCUNAD9i2DZcZjtSw79cYaLYb9Ff10uAwI8vP5lHYz1OKJ7RKdAKA4sK+I66w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iS0Q2W2M;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=W0CjyXVj;
+	arc=none smtp.remote-ip=79.135.106.30
+Received: from mail-10630.protonmail.ch (mail-10630.protonmail.ch [79.135.106.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0076606A68D;
-	Mon,  7 Dec 2026 18:19:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D28606A32F;
+	Mon,  7 Dec 2026 18:22:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8D28606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iS0Q2W2M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA4881F00A06;
-	Mon,  7 Dec 2026 18:19:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796667545;
-	bh=HFeUNXqY9e0qZFws3EmaSFUPXepeRaG6go8xhDYaLXA=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=iS0Q2W2MBqlQli1QBd543G5nytjQPwxAvpUJ+4L/XsH1tGZQ17zDDdFmxrv6TkrEs
-	 ST1POxZtwqoXNFSYpLPiV/LYoqo+dnBT8kIToBdudqOyOY3dw5B2/1uw9e+JYkTyXw
-	 wYpS7ll1OIhOZqA7oMQEBt3r80Op/+FKDmFKDE4mgFE6RhrUbMkJeEisy6E+i6Orzh
-	 1MKe3I7RVmx1x2hspYV4yuQR4VoEB+oZXXUjYtBnInmTYNQweLYqYOPBiFnYE5iYuE
-	 b6yiWoYv4oIdo+sa5I3EpMGNF5QWoKbTscRv+lHlpZTPwE9jAD4F3a6xSk+LNBo2qo
-	 8yPDirgLEH8nw==
-From: Mark Brown <broonie@kernel.org>
-To: Yuwei Chen <2522445001@qq.com>
-Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Padmavathi Venna <padma.v@samsung.com>, 
- linux-sound@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <tencent_D3981478EA93B70D92D9B37ACACD5DB75108@qq.com>
-References: <tencent_D3981478EA93B70D92D9B37ACACD5DB75108@qq.com>
-Subject: Re: [PATCH] ASoC: samsung: smdk_wm8994: fix device node leak in
- probe
-Message-Id: <179665191772.222727.11878503740160860831.b4-ty@b4>
-Date: Mon, 07 Dec 2026 13:58:37 +0000
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=W0CjyXVj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796667728; x=1796926928;
+	bh=e/lQHSI4jrkr4ePNbF0lR7oVjmsWAMfSvTgrXSalZMw=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=W0CjyXVjdukhjFvJrsy7H/u5IwY0yFjWu96c19ef5g/0TXZGvcMSYYjlNZJq6MLPo
+	 UsxKuGk1eDlzl+J4gzr32boMkPg3mqwFJ2ughYsVuzf5nETcW4LVnbPA2R+Uos9hyj
+	 fLvTmul7YK1ZpPWXtYqFnIq3WSpBY1bHSMQCLFoTRRrocbbWzy4PbUls1cTusiQ4Af
+	 Xa2xNlDX0w/EQVR9h/j9z8HnFdBpnRmiPFnj4ZtxVAX5ecbfz2rGTew0+zfPQDotfY
+	 HFFbEjF1ZdS5VLWcf90imIkFdks0dSMHKddl9wkPl2hF87cadzFiKwD9vm19Uk0Rah
+	 x/YDTzbfWsxYQ==
+Date: Mon, 07 Dec 2026 18:22:05 +0000
+To: Herbert Xu <herbert@gondor.apana.org.au>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
+Subject: [PATCH v2] crypto: jitter - fix permanent health failure flag using &= instead of |=
+Message-ID: <20261207182130.979842-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: 4a1e8df7296c630737716655b006d81be81704a8
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,46 +61,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1130; i=broonie@kernel.org;
- h=from:subject:message-id; bh=DwBm54NNhkdAhtHvLHB8GIXrGtppPDU/bA+8DLdRPvk=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFfkxza9Tu6bviJ71A7mrfwZqpa3Z8NO/NF8iSlN03J
- c5Zo+xhRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACZircXw37G/X3p3L8Pf7dML
- X9xJWXavPF3RmHv/Gp12S6me/eHvvzAy/O9dt95/h9hh0Y+sG2p81ka6mbqEicV1BaVf9lx5Xyu
- OHQA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 01 Dec 2026 01:12:09 +0800, Yuwei Chen wrote:
-> ASoC: samsung: smdk_wm8994: fix device node leak in probe
+jent_read_entropy() is supposed to permanently retire a jitter RNG
+instance once its startup retest confirms a health-test failure
+wasn't transient. The line meant to record that uses &=3D instead of
+|=3D. &=3D can only clear bits already present in health_failure; it
+can't set the permanent bit on its own, which is backward from what
+"mark the permanent error" needs.
 
-Applied to
+In the common case this line runs with only an intermittent bit set,
+so the &=3D clears health_failure to 0 instead of setting the
+permanent bit.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+jent_health_failure() only reports a failure when fips_enabled.
+There, jent_kcapi_random() panics on this same call's -3 return
+before any later call could observe the incorrectly-cleared state,
+so the bug has no observable effect today. It would matter again if
+the panic-on-failure behavior ever changed, or if this code were
+reused by a caller that doesn't panic on -3.
 
-Thanks!
+Fixed by using |=3D to set the permanent-failure bits instead of
+clearing everything else.
 
-[1/1] ASoC: samsung: smdk_wm8994: fix device node leak in probe
-      https://git.kernel.org/broonie/sound/c/a4c1d1dab182
+Fixes: cf27d9475f37 ("crypto: jitter - use permanent health test storage")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+v2:
+ - Corrected the description of this bug's impact.
+   jent_health_failure() only reports a failure in FIPS mode, and
+   jent_kcapi_random() panics on that same -3 return before any
+   later call could see the incorrectly-cleared state, so this
+   doesn't let entropy generation resume from a failed source the
+   way v1 said. (Sashiko's automated review.)
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Verified with a standalone check mirroring the exact bit values
+(JENT_RCT_FAILURE =3D 1, JENT_RCT_FAILURE_PERMANENT =3D 1 << 16, etc.):
+the unpatched line reduces health_failure to 0 starting from an
+intermittent failure; the patched line correctly preserves and sets
+the permanent bits.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+AI Disclosure: An AI assistant was used to assist with the
+analysis and testing. I have verified the issue, the fix, and the
+test results myself and take responsibility for this contribution,
+per Documentation/process/coding-assistants.rst.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+ crypto/jitterentropy.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+diff --git a/crypto/jitterentropy.c b/crypto/jitterentropy.c
+index b024bff7024a..3f2fe61c25f4 100644
+--- a/crypto/jitterentropy.c
++++ b/crypto/jitterentropy.c
+@@ -628,7 +628,7 @@ int jent_read_entropy(struct rand_data *ec, unsigned ch=
+ar *data,
+ =09=09=09 */
+ =09=09=09if (jent_entropy_init(0, 0, NULL, ec)) {
+ =09=09=09=09/* Mark the permanent error */
+-=09=09=09=09ec->health_failure &=3D
++=09=09=09=09ec->health_failure |=3D
+ =09=09=09=09=09JENT_RCT_FAILURE_PERMANENT |
+ =09=09=09=09=09JENT_APT_FAILURE_PERMANENT;
+ =09=09=09=09return -3;
+--=20
+2.51.2
 
