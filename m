@@ -1,100 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796679802;
-	b=q8jzXfApxHYB+O53yfP1AHlqpu21gsDXa6DeAdJ7g5Wfw0W1NU7nn8L+SnPphMUzPnJm
-	 5oldUkyeeb9qX2/4D78+LCxTuFgKE8x6yt8dTJN64ErADDqKj9yrmFU9zQufI6i19eWrJ
-	 qNBs8Ru6CktrRkwM0g4fmvvHGv2lWXJHqW/EtrxcUbKpEIxuQljuhUZ7vGNn9vLuxIcFW
-	 +d9eEx0A4ERoAGTsj4iZaWr/6KgJl9NmagPVaGg/pLBo1I9tT//cat1VCyzNNYST8VOMq
-	 OhBaDRmsgRJZ8/92O441o0P03pCvsjrFAGcCWPvKdJVCtyxQcSOS6Gvx6esU+vje+3Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679802;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796680085;
+	b=Ow6cmZ5EkAhKccH8R670yiFh7zmY5HbmUzNQaDWWxrPtJC+2LNd+yCEojVfo38tSM9us
+	 7B7/qM/mYwIcowBUam6M6SKLSQcjLuGiQFvZAABFumySIcg8QgWtAVc8z11RqHfod4g3q
+	 +4/TqCotlieFeKcIkeAVO/2DiL101CgMs1H9RCLJsOH2I25md6Og2+XP67rQROAZZEanS
+	 Z3nlqe6vSxqOyZ6fgrWv1Zd0mUk9BZH9JWf7hsydA5JcF5ncywNVzXE4K1ubxB9WaMzQ/
+	 nVrZFUz+C7j4d1Qgk7y675I7O04tX1wUEEsrv/9UHy3qyZzmGhaYKxLvUm5Ut6sbJFg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680085;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=d3zI4nYwslf44pPY3zPjjoBBYEefFwKBWjITCxLeQ3A=;
-	b=oG7o5Sv7H5DOE1ml/GzaeVeMl8CMEReJfNvFaIp3RP5oNJHAnel1S/eo8RQ1f0neDbVc
-	 fkM6kp4xrZ8FI5h4AVuaafmW9pBHbc7SWQJIFNrzwS9Y2G40Aj9o4XSW+arRhGLrqZwl4
-	 cSTbWSwveZxeYawdgBCMLlHX6r0M823Xs10j5PDtIXKconAyjPeaelO7LYI9B3kXf0C+f
-	 Dr+FIx7ju+zyjLDYNcM8sj3vgqm5hLhNr7lVYDBu+8JPxP+vcYqnNbPC/nDLe29BBTNSC
-	 dUvJWd9RSAjiw9pHaAZEVV/F+2jERA8n+hS7+TEH0w7O5DKldcOSIsPCEcN4NGnK/+Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UARyRJvK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=39jF48mh66FpMc99MdK0wITGmtU2QGG81ENFjZRUDms=;
+	b=GFhkt/TtK/RBfbT/dgqoaHNTvR+MAPmpoeVt4UqzOHAG+QAku8HWvKLsrSNmLl4hNaFD
+	 ISNLnJtAUtDGBj0i8+hEssENyDJiDZE8ma+J0I1zJuqw6FtVK/kkckivltZU1x0VwyKSU
+	 kbr/zRxpVu48iOZtGDa26e9gZXaQU8lRPq4pSEhfDlZ/nBRYe152WIoAt3Sfixr+uXzKB
+	 EwBRt9qqZIHhHg/VPZvulo1N0vZQmrkf3Lhsw826S8zS/OLGcWRhcy+8biNtTzGgeUxMl
+	 0ddVMvOrinVM73S2ZUWPb7IMPeKOYZFs03Jny36Fj3E8vTVAxRPcIKeEL0TvmViIUlQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eY7XOhNV;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48992606A31C
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 21:43:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48992606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B99606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 21:48:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B99606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UARyRJvK
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-71aea92f666so2166330eaf.2
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 13:43:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796679801; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ovRSeSMvLcixmWKM7VuygK8k4pLjZb26bLQGB/l8USEQEWZeXxosL0XwiH2mW04hoZ
-         TlpWpgv0eklFjPNWADP2YUUe59Q0qkgJOp2mhF6BovYwsuOPk31CqGCI1r7xKRMOdyKF
-         YLTPSGAx+1HSPvlFQCGSEU2aR7RKpgBhEaGOIkN5iBxI4iMOJum+L46bkkvtqXwlu0G5
-         AzennlcPIBcOE0BHE5B6rpjEaP4fEv+lXSOTaO10jn/I4HdyXi8jQ6OjuLN4oyHLFKuS
-         588PvYHLi6wnVVClwyQtTCIlc7PcG/NYXfmracvZa0xRRu7H2u+nhnYYu2Phj0qHj0MN
-         tooQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=d3zI4nYwslf44pPY3zPjjoBBYEefFwKBWjITCxLeQ3A=;
-        fh=XVjzf7HeDZRcIfHHBjQDDPcxMvAzkYXR/9D15oK9o2w=;
-        b=M7kfFbO8qRHrQGaPNeYe4rhVoD18hoxQ7EvD1viscBEHXQq2k+at17nhtJ9h18qBOl
-         E679j7p97fU1TmOZIs9ZZhnXoaCi9noz5QeCUiFD3ihdmC0VHB5t8gKKusHGAB8OJ0iw
-         DTIwob+hQlkaU7SlvevEg0DZigAN75LEGndPlRm6MiUQVYDAYvps9zGCEhpnq1Jtou2G
-         x+IeyFrfAADH/km/sKB66Vfu9fz2Wv5kJVq+GtBKcjFNRLbhrWDwiMMIYRRtLqNoXNnw
-         +Z6NYS4byKCrRSwvoWGEQXN3QwuENR7xL1Cxa9YX2fdnF0cgKElVvZAt7J3WBPKodvw6
-         bPgA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eY7XOhNV
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso3943505f8f.0
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 13:48:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796679801; x=1797284601; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d3zI4nYwslf44pPY3zPjjoBBYEefFwKBWjITCxLeQ3A=;
-        b=UARyRJvKKBn/0+YKNm4GgPAhBM8ZaKZclvXKWRUl4Y5zMmevJEDaoTfl9dp6+So80x
-         ysjQZWVzLM0MaaZ2QsrfGv1YS2NYczfsWJZ3r6otLBXT3iLNZhG9/0c8YvOzEBeAVuUt
-         ESE+4aqm3zmClxJ3Revq+0dimbzmZ9ARZlY9kUlVOnoBNTc++yVFAHmU7NXZlGoEwuPk
-         wY7920LUrF14NCizdXgig0SBn8J7DINl1Xe1zLJXc5vISufyN5x2b+hSUu9ErRHMoha9
-         xBc+liovLjb/fISjbVV0F/FeNh33ImwFU8tQ6AYjiKTa5TF1AeaamyCNJhgijSUJAeps
-         J7Aw==
+        d=gmail.com; s=20260707; t=1796680084; x=1797284884; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=39jF48mh66FpMc99MdK0wITGmtU2QGG81ENFjZRUDms=;
+        b=eY7XOhNVzhiduscDjptIpk52FiJO/qwU0LmlGLzTW1wRk2GPonpR2OISxr3Pf+HGM/
+         XFGBALPgbtNlq0fkYkavea4pUEUNk9kpDiCzKyis3Qg435vYdvXGpKsC1Vj7wi4v8GVO
+         skflgrPyjqIEa7YgpIBQWvEZqvAPuOf38cMpaFGMXemktinquLVRDf3/vgB/v54DeK6L
+         5wYHUntK2dm+PGWVaAbyMPtzfnIL0CnqMJbq+7Agzsd0C9AYziSZR4O4bN+5Lvc/6KSw
+         0Jz5ajLH+gOIeww8v0p844sFSyU3f1GylW6LP1xMWoeYLb+V21zOgkqGMnky/VlhazI8
+         Nyxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679801; x=1797284601;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=d3zI4nYwslf44pPY3zPjjoBBYEefFwKBWjITCxLeQ3A=;
-        b=uNGzdI0pWcZQhuXrWN1extigTWGY6G3CVEp50hNyzkkABC0Jr0CQDRVnw1sgkwtDWc
-         o8N2sjaAJkTubCSnKNdGJCN0RTegTuwNHQ5230jsFDrEoqjg7CiMpkb+69tjM/D5k1aF
-         cRXRxab6WaB8bkbjjQ9GXyUTlhOzcrCGFJWVgvLzoM1OMwbfN2a9NQdSCRoVcwQTLT6m
-         LjRZoa1+rBmNBHEeyeaEkkKMc3OemglOdr+ylpIWE+W2P+90G2m2fnl390IfYhJ4LoxS
-         E/s3j5fDZ9cvHUrmpYfblmlDJdr+LZgo/WsMg/QhhD7OTmJp3MRnpDNPeAW4C6dyvvU4
-         9SFg==
-X-Forwarded-Encrypted: i=1; AL+hErGma6Cd2SCjZyurxgDKIv+8G8D2Efw2avWk8KxxJwhL99jxBv5JMhS5yiCPEk+dk6IxDOuUIYA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6LJm/7ruLLYTVIFlDxylYA2/8sI5zEpDqRULhHHUA3fQZqAs+
-	a7OGUrBIrUOoAqFpz/fUJNB+YrNCfH8KakgoMEhpbZqOGLLywbD50fTiogiKPAuW0UJ0KjrFCeE
-	iFGvPWEmCg0RL5n23PcQCbTvAAfcp2A8U+ktrunfN
-X-Gm-Gg: AZFdTZdl/mL7OeiGvKbxEQx5i8PuQ8Ls7LZsUaHWpPddT/MwJfFGhmruucAXSg/tiSh
-	S8tP7jggiHjYM2gWsPCBO11ME9Weo6VSTc28mcHMzEEHGE7awlUamTmJkZDTWOx2fFCQN60Zqk9
-	CjmK2Yl9PcrrZbLBKhC0n+91+SgV4fUOfGsO4F5n/qVVnQmoVfDy/mU0PgT1gXq7SEb/PFnq0Ft
-	PU+IF7hm0C1gDv0iUCQoNcZA8lmfOcumiWvtsA/w4eePBA7M+AZxcEdjQ/P/7FOyXhgRffCvWgj
-	NiXWYdNi8nJ0k90DpBHRB1xSISeP/NqGXXhADwv01MAHV7tk9zIMNBbiAtfVKavfFo144fnpibn
-	KHzjdIxlKNUjDaZHkUPZ+Zy4g4BfHFw5W8IRuBcTyWXb9edwsm78P9tI4hTJWebochQ3z/oKOAu
-	mvnHWGAg==
-X-Received: by 2002:a05:6820:1504:b0:71b:77ba:bdfa with SMTP id
- 006d021491bc7-71bf20aa492mr9002344eaf.76.1796679800770; Mon, 07 Dec 2026
- 13:43:20 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796680084; x=1797284884;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=39jF48mh66FpMc99MdK0wITGmtU2QGG81ENFjZRUDms=;
+        b=EcFGmefqgDP5BKQuTjX0aZHYkjFtcGt8uu6F9qQxk+HKwbJMgGOM5S0yYiqXyesvDB
+         M3Okdyh98SxbDhYuM0MxT+08Vk/pq87iD4Px4virLupdB5Xslbay/b2ygt8CeXUjREf0
+         erTfVqNLrR/48JpMR7QUnEhLqmdlClezKaBWBs1K7PbhX50Z80f+1Kuk5R6bSeWwz+n+
+         01PdxPXNBfdCWHvw9gsMPVHBeoOSoYL0YJpkBmHJYn0SWjjzjXtjXDPm5SuwW3kGcusG
+         XvoeomtNRNbtK49jcPx1Y+StjYnuBrV8/AkwNFwtefgXv+zyxTVyGSjmAk5Z3F3uyft9
+         R53Q==
+X-Forwarded-Encrypted: i=1; AL+hErEVaAWd4C/A69FVYRVH72gx6+Ibr9tnIB9ShcdBSWb6l1he+NOMYhl3oKN5OSH9Vb+U1fCASKg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHoa8o257MDwr6RONkHvlG5GXF280ev25N1M66EwXga9MwVQk0H
+	Bt61+4jjK5pTM0xhwc5aBjRKxL1VBDe3W2nwPaIuPRjxfVK2mCY4niXG
+X-Gm-Gg: AZFdTZfL+0MrZI2lfpVedrsj7lABkHnN8hC6w413PBvI5cXI+pkKYhUJSyHyB6FUxZJ
+	YAegRymY6rWsyn0dhXp7228SL9BOxj1HqszTiYOkowoGAFVeBhlN7gu77M9VAKifjdg9kZMK+In
+	YWuL2GhV10uE2n1xNB+eRg++nz1zWdLg/VFeZdaksOwAjl0UP7owAcR/IHHEe50cIA0RG9R9eAM
+	PGm6CIWdzfN7GViyeeWehy9J2ZLmIgEdutX72QNbuXNnW8c0OliBaxQxr4zpH+b0oDLl5VLNfwC
+	/6DgtE5efImFuE8ifgFOQB/s+C91ugpyu96wpHT4hL2BGvGlmb35LyyUP5+/XQzTXmKYMw757zN
+	bM3yYpIr3c7XbYNu9ym7xCDu6Ujw/YSY2ercYxlKaZUz6eXF/Sw6qfKoH21iiPdcqWk+Xvm3llX
+	6+LoqBJFUfmA+aP1DIsCFF98iB6mwdwNs4PRwkvpMw0ly8iZKO72uRQeX7+1/R7Rvpk6133wi/x
+	GIMWRgBus/B6/l9EigRjIPJ2gC9XlxgLJvSGDlTMtKfiAsFqCNFDbXYbWHIv4IzjSmM5g9Rwa9O
+	LaO+m2ObjeqQ8zGWGqU65BFENYdU7SnhGPvLgYW5bwLl7NpThyW4Fl+iOBsBSa7dQ09S4JSEqA=
+	=
+X-Received: by 2002:a5d:6f1b:0:b0:4a9:760f:1832 with SMTP id ffacd0b85a97d-4d1ec16d4abmr23251802f8f.45.1796680083670;
+        Mon, 07 Dec 2026 13:48:03 -0800 (PST)
+Received: from [192.168.1.100] ([2a00:1370:81aa:2314:1396:2b87:c9e9:eea6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ace05sm29207381f8f.12.2026.12.07.13.47.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 13:48:03 -0800 (PST)
+From: Alexander Letuchiy <asalde.le1@gmail.com>
+Date: Tue, 08 Dec 2026 00:47:57 +0300
+Subject: [PATCH v2] clk: mediatek: Fix memory leak in
+ mtk_clk_register_mux()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,28 +92,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205145247.1712139-1-0xbeac@gmail.com>
-In-Reply-To: <20261205145247.1712139-1-0xbeac@gmail.com>
-From: Jacob Moroni <jmoroni@google.com>
-Date: Mon, 7 Dec 2026 16:43:08 -0500
-X-Gm-Features: Aa3M54qdMLxrW5CvQ3-NxQ-G0xB5umowRLYsUV3QatEWSDyPpQwo_44U-DX-ceE
-Message-ID: <CAHYDg1T3YvhziRsx+O4R3ssrocU6XamhZoYgJ7TP+m2P3HYvTw@mail.gmail.com>
-Subject: Re: [PATCH] RDMA/irdma: clear push_wqe_mmap_entry on error in irdma_setup_push_mmap_entries()
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: Tatyana Nikolova <tatyana.e.nikolova@intel.com>, linux-rdma@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-clk-mtk-mux-leak-v2-1-94586f36f797@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNzQ6CMBCEX4Xs2Zp2BamcfA/DodYFVv5MCwRDe
+ HcLxpOHOXzJzDcLeHJMHrJoAUcTe+67AHiIwFamK0nwIzCgxLNCmQrb1KIdQsZZNGRqcTESUcp
+ Ep4mEMHs5Knjelbf8y368P8kOm2drVOyH3r33z0ltvZ9e/+snJVT4IB3rOMFToa9la7g52r6Ff
+ F3XD8xvEETCAAAA
+X-Change-ID: 20261207-clk-mtk-mux-leak-9a0220058750
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Laura Nao <laura.nao@collabora.com>, Chen-Yu Tsai <wenst@chromium.org>, 
+ =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>
+Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-Hi,
+When a mux uses the hardware voter ops but the hardware voter regmap is
+missing (e.g. the "mediatek,hardware-voter" phandle is absent from the
+device tree), mtk_clk_register_mux() returns an error without freeing
+the mtk_clk_mux structure allocated earlier.
 
-The fix itself looks correct to me, but all of this push page code
-is unreachable today from what I can tell (which is a separate issue...).
+Free clk_mux on this error path.
 
-iwdev->push_mode is never set to true anywhere, so push_idx is
-never allocated and irdma_setup_push_mmap_entries() is never called.
+Fixes: be8999925937 ("clk: mediatek: clk-mux: Add ops for mux gates with HW voter and FENC")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
+---
+The same leak in mtk_clk_register_gate() is already fixed in
+linux-next by commit 187ab4ed5c13 ("clk: mediatek: Fix memory leak in
+mtk_clk_register_gate()"); this is the matching fix for muxes.
 
-Given that, I don't think this needs Cc: stable. It should probably go to
-rdma-next, provided push mode gets plumbed in rather than just removed.
+Build-tested only (arm64, W=1); the error path was not hit at runtime.
+---
+Changes in v2:
+- Add the missing Signed-off-by (sorry for that).
+- Link to v1: https://patch.msgid.link/20261208-clk-mtk-mux-leak-v1-1-9ae8484523f8@gmail.com
+---
+ drivers/clk/mediatek/clk-mux.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Thanks,
-Jake
+diff --git a/drivers/clk/mediatek/clk-mux.c b/drivers/clk/mediatek/clk-mux.c
+index 5f4b07e7c757..d4c23a8ec510 100644
+--- a/drivers/clk/mediatek/clk-mux.c
++++ b/drivers/clk/mediatek/clk-mux.c
+@@ -290,10 +290,12 @@ static struct clk_hw *mtk_clk_register_mux(struct device *dev,
+ 	init.parent_names = mux->parent_names;
+ 	init.num_parents = mux->num_parents;
+ 	init.ops = mux->ops;
+-	if (mtk_clk_mux_uses_hwv(init.ops) && !regmap_hwv)
++	if (mtk_clk_mux_uses_hwv(init.ops) && !regmap_hwv) {
++		kfree(clk_mux);
+ 		return dev_err_ptr_probe(
+ 			dev, -ENXIO,
+ 			"regmap not found for hardware voter clocks\n");
++	}
+ 
+ 	clk_mux->regmap = regmap;
+ 	clk_mux->regmap_hwv = regmap_hwv;
+
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261207-clk-mtk-mux-leak-9a0220058750
+
+Best regards,
+--  
+Alexander Letuchiy <asalde.le1@gmail.com>
+
