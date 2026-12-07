@@ -1,47 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649897;
-	b=obAFNzOfUsEeQo92dTY2SwUe5HcyU6xBi2snstnPSXfeme2Vt0v9SwE5MR8n1ASJH9Zf
-	 q1PmqtjX13nhRK1MtXzke5cSx4DwHHb6Qoq30lDkU5fgi0YsVepZkpMZeoij0bM23gNl6
-	 PHcTfDH18p0jdKTlHRic/IfqSpA7Zz/cm/kHsjdAMEswyjjvWEstfGGcT10XDp5IgUMU0
-	 VG5sGJWc68PnIf85c2c5x4JY00lhdRcTv6POTusZLeO3ellcaGPedgvp72IGovL7nvhaY
-	 b3K7oC8Mcu4vXAXpexI0zN7jnMNJttGqEVP3zSM/CpVUPtT6pLm4rNXKbozgfKwqfHQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649897;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tppIWqfWkvSKAG5c3rhim+dZZNeoZpC4Y/xIjLbXLdg=;
-	b=zmkUYph6Gd7AuohUvqOEyIepJbNkeNi2CCMrVGv6Sdw6kTjO8Gx2+ikAoVdTAgdZklgQ
-	 L6ucznPyDv51UFpfkbGz9YLuS19AoXTEZrg4ZIpl4b87QFkx64VYVtm1uN9DbtOle5wbB
-	 R22OSJwJLFUE7d3itkxiX5T0IHud42ieP26yBUXceAGyu9KpIqm8eUA/P24gXct0t+Z1v
-	 5umwO3U9uJ/hYk8r/4JkDQ/fwh5wlhMU07sCK84l5fzcva+9wivQcLp5Dzsf8jV6McApK
-	 zMZzCqsKjRTWQadQ/i10lJz1gQTP4z3W4o4sIxLp0fECMWz4E6vFUuponvU43BBPTog==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O6x3O6Q8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796650131;
+	b=Opu4CvbdmRI2s5XYXJ6HSlogHhitiitRBTMW1u7mwQyv1FqI9py/1CZ2zitMK8ynOcF3
+	 8xXA+lAKAuT6PiKZOmS1AGwFSrMlJNfWUAlx+vgkfU7IWdVTxwFyBrxTCnCOnO75McMJe
+	 fL8AASwsxzR3em8JzvxvKzSiBx7eXSzN8j0teLKjAgDH7FpRzXKwkX++6Wf8eAUrvyfnb
+	 TVKSjRS2Y3UCC5HcOGVtpVfQ0B0NuqPwQwqMFKNU+gabcJJ9pFm0PWz5AmiQH3SSEQiXn
+	 8/r+rzUfJZGvNLKdQmVTfjQ/8M+PJBgr/OPgrzChjeOb1871RnEnvCdY3umt4tcX+/w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650131;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Dcmchcqhqx8lxx4DfUTUwpG9uxNZT9iaNxgR9nVDFJU=;
+	b=XNYXslhbIDUxEcmR4pE9kSbzMIFETts1qPUKdRlLypebZh17AMh+W9AybyYqBJxc4Nn8
+	 EiYFqns/bOOqVR1gN6JcgS5pMY8E7l+S76RZ/cRlfgmulBHgZaEFnACDDoNPHyq48wjdl
+	 RfbxjJDgBuTQBp7qs4dbRt4UBQyq76gsJidBlaSJ3Y5m/VhLdwTd8HkUCtExroE+WAG6V
+	 Wfwg6YUzupaZdPugI7N7KRcxtj+Jc6pW/IwvMLp2Q3rMYCwZ7b6q+VI4BiuV/02Nrfb2d
+	 81FXL1TToCXNVsKr1ILyPXJmVjx55vPEEiU+cONbiY1E+Dl1UjLjAOd1X/+eZXUqUlQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J6RhwC1b;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
+Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D57606A324
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:24:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5FF606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:28:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD5FF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O6x3O6Q8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE8211F0093B;
-	Mon,  7 Dec 2026 13:24:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649897;
-	bh=tppIWqfWkvSKAG5c3rhim+dZZNeoZpC4Y/xIjLbXLdg=;
-	h=Subject:To:Cc:From:Date;
-	b=O6x3O6Q8qrmWUOzVS6UDtG7/nt6hVu+02vx5I2mUnUnbLYhhN6ffgV67wHuu/BA2B
-	 75IzjohEAs2rDEq6oJopofCW8NX9qbystAAUnvX7SaDnOncMIHh5EnFsViDKTX2/k3
-	 dHkqcoyg4cH0mqRHjOyP57RsSeNPWEEJl5GXZeWA=
-Subject: FAILED: patch "[PATCH] net: skbuff: limit folio refcount when rearranging skb frags" failed to apply to 6.1-stable tree
-To: david@kernel.org,pfalcato@suse.de,willemb@google.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:24:40 +0900
-Message-ID: <2026120740-slander-removing-6d92@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J6RhwC1b
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c335ff4666so167938e87.2
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 05:28:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796650128; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Y247p8OzKAwg74zTo/k4DKZFYel9JZE0umHsbr7/+UkvxlB3UrobJ+h9gxoHrv32Lw
+         DfQqPvBRK8ZhboLJFcPv/Id8UfFrtZDFaEhfGBFkZOqazpV2mENbd/7sbrSLQzW/7O2R
+         UeFdg2VhWbuBAY7qJ+MfxMTR3peNL9pDtdU5OnMJzIexbML5fZqBSPOHS6dRTPTvSneC
+         RN65vvOOnx/KXfa0tXYqrtwlVcpkfnstJ7RbeAUFpXxkIH2KmVNkl5gMWfAZmPBBF7wr
+         xPoch+dvW+kyR7i8v6kgOrvB5p4TkrQLPnfdQwg4BbOSe5mvjoDUDZWU53OeB+KbESC2
+         3ixg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Dcmchcqhqx8lxx4DfUTUwpG9uxNZT9iaNxgR9nVDFJU=;
+        fh=0+O5GK32lmIKPl513PeZzmJ5FeYgSB6rt1NKvz2xJWk=;
+        b=QDngzF4kF2tx24Zr/LQgXHidgHbxZxdAyxqAVmjsKADGNIKtmngL7TsdsqI/uYjb97
+         l0NBOqG/33cZjkS57V+t8r/VKkRNdKfMrXKAEbfBDqScxBui3hyVGlhGlROMSAPpO8nY
+         6Om6WmIbzXbhazEciejXha3FjLVK7G45Z3bmmS7KQwEKHlbj5N7VMhS/tsDolTl6c9ga
+         uVGHs4J1yMOg8mM9XPPAvP9MCuPTYqw4QOCJbEeZzaSCIDW4WFrNO+zNayQxaziEykqZ
+         5l86Rpatj8zaxl6snqxYEX6c+6bjl7ddmMXIV8YKRG5ZRxZsncbv4puPXB5qMw7o1f+Z
+         TVyg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796650128; x=1797254928; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Dcmchcqhqx8lxx4DfUTUwpG9uxNZT9iaNxgR9nVDFJU=;
+        b=J6RhwC1bE17lE9zhl5nnogFxq0NTL3ymNpZHRgQNR1QVyosGFCJIz9UGl0leJHjxp4
+         0nNZlkmeU4on02rgBHGt2w9bAULO3T8c7YiQYICdPu0RixcDbmAZKaT6ASJ5wr3Bzw/a
+         FDSkEFKzUmaCyNtD/B3oUN2wunf9nLuZPTXMLT+RNY7BYUX2nko96ZTlGBOBbvlVVxlm
+         VslbpA9zYIu3kXVnIG/wW/t6cNnb+Y4YRbyhTXWab/1jddbPZaw8lHzJ0U5iGFYWuuVN
+         YprjjSp2znCP9700xG37kiXKULeE9jjeF4D6flBPfuEXh46vNtBREk38evvd/EIg1tBE
+         OsPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796650128; x=1797254928;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Dcmchcqhqx8lxx4DfUTUwpG9uxNZT9iaNxgR9nVDFJU=;
+        b=ssrcAatXCyyss0vyQcUbsCGYN9nf3fLXWjHU0qIK47/ow4RIXW3qZneXIqn+nfMxy+
+         yS55YY1QP/fvGdzpPvcRxGSo2CwHHqBoheIOAAZDyyp8lQSYtN9+xgR9luXEiAeD8pQr
+         Ph4cqClM2oAbMKzKQiFplssP8RNNHHtNpxQFb50Z5XQigcV+mPMC01avdFCtd9TnCjWG
+         V3Tp7DOFuUeHDJ93a8lWxXF49842Krizlhq3NNzqZjaKczY6Vkhy8dQZAs5zMoNxtN0R
+         r+Xn4MqtMVFrDFxzT1dTas+V9Tu346iyP+gJqbrApI+t69WqYEgIlUlEVk3gNPoUaG/n
+         dH3g==
+X-Forwarded-Encrypted: i=1; AL+hErGPMDh2meA2+9hszOsJI3yFB3nyvQd/4OG9ROMvJianF9zMb9URaQxaz5k04sBkHxxPqgxoaww=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgtC0T3IlYCSNC4bxlpVb16e9s5vuA0WjwiFKMaTkR7hEHHW6M
+	xaDNVSUy75qghmh2chIkiy29ync3Y15hZavotR4HZa0HiI5J71OH+8kf7c0icewpyRM9EF9gZ5S
+	/uJH3ooaq5lOLOHy0Pj6JQc+Wsg9vr3o=
+X-Gm-Gg: AZFdTZfJdwuEclILLxrN0J4Q8VWAhpOH1s70P7lqedx80kIJPW9is7mjAPbmsr0KGgj
+	OBPWiIBkOyyB1jhsypU5h0RG/CNNa1KKL2fCf99viYtJsDnQrDYHF6cTtJOQTkmEiSGcc1vyTJ9
+	68FjfxvUl9LURyc8JqXKK6NoOpIYDALS+Sd1FhwLTAn4eDt+eDFMVB1pAPyR/8+P88w6sJliV2W
+	46i83XTVCiNg0qffEaqG/4/wCcsfwmCB0jrzZO2HvfMgQ7vdGuLK/oYUGm7j8dhE2+7lI/EOgNz
+	kA07yRHL/97ztoMyHPbAXeBa8g3S5jF5SIO1fH33ZrClSDTpCu/bOUeSwX0IQimCQWkrg6GaWMr
+	ixiv1/nmbMUqEbwkA2JD3chHKAg4Gk9BL6jBmwBarUDdMDfYDNNzZI7d8yRCdc2iC2zHNhUPlhX
+	9SfdBXMQ+X6dHEEOBGOjkfEDfLq8bI4JTykAmvmh4UnouxrGQzDUehIy2fqqztxguhw7AgfIJQb
+	WR5e8BTkMcAnfjGqi3IPy1zRJp8WCetXIU1XLZguLM9cuMnUY7DZrHFVOUzrLhYBLpVWR6T
+X-Received: by 2002:a05:6512:114a:b0:5bf:a66f:e5e with SMTP id
+ 2adb3069b0e04-5c38b9330b6mr2412859e87.0.1796650128241; Mon, 07 Dec 2026
+ 05:28:48 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,168 +106,40 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+References: <20261203104241.101453-1-yusq77@gmail.com>
+In-Reply-To: <20261203104241.101453-1-yusq77@gmail.com>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Mon, 7 Dec 2026 14:28:36 +0100
+X-Gm-Features: Aa3M54rnr3kTzN1o_kGSoMYa7JhFbmZqvRXZonbizn1GN-m_yJDr05C8or4JDzI
+Message-ID: <CANiq72=2wOWxjnvhMFR=e-cg4POq38R50S9atH9fuSBWw6j3MA@mail.gmail.com>
+Subject: Re: [PATCH] rust: pwm: remove unsound Device::chip helper
+To: Franklin-Qi <yusq77@gmail.com>
+Cc: Michal Wilczynski <m.wilczynski@samsung.com>, =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <ukleinek@kernel.org>, 
+	Miguel Ojeda <ojeda@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	linux-pwm@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Thu, Dec 3, 2026 at 11:43=E2=80=AFAM Franklin-Qi <yusq77@gmail.com> wrot=
+e:
+>
+> Signed-off-by: Franklin-Qi <yusq77@gmail.com>
 
-The patch below does not apply to the 6.1-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+By the way, since we will also apply other more complex patches with
+your Signed-off-by: just to confirm, this is your "real name" and the
+hyphen is part of it, right? (sorry, we are required to ask and/or to
+know the identity...)
 
-To reproduce the conflict and resubmit, you may use the following commands:
+  https://docs.kernel.org/process/submitting-patches.html#sign-your-work-th=
+e-developer-s-certificate-of-origin
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
-git checkout FETCH_HEAD
-git cherry-pick -x c4c0e59c6b75b620af0bbfd09417c4b314cf658f
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120740-slander-removing-6d92@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+Thanks!
 
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From c4c0e59c6b75b620af0bbfd09417c4b314cf658f Mon Sep 17 00:00:00 2001
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 26 Nov 2026 22:18:38 +0100
-Subject: [PATCH] net: skbuff: limit folio refcount when rearranging skb frags
-
-Various networking features take additional references to frag pages
-that are still referenced elsewhere when rearranging skb frags, for
-example software GSO segmentation, TCP receive coalescing of clones, SACK
-shifting and MTU probing. This is an effective way for multiplying folio
-references held by an skb, allowing for exceeding folio refcount limits.
-
-This is not specific to large pagecache folios, but with them it is a
-lot easier to reach the refcount limit, as page table mappings can cheaply
-create many references.
-
-Let's use skb_frag_try_ref() and skb_frags_try_ref() in skb_segment(),
-skb_try_coalesce(), skb_shift() and tcp_clone_payload(). All of these can
-already fail, and their callers handle that.
-
-skb_split() can still add one reference when splitting a frag. But each
-split also allocates a new skb that is charged to the socket, reaching
-the refcount limit that way would require a lot of socket memory, and the
-references go away once the data was acked, so it's not that relevant in
-practice. Making skb_split() fail is more involved, so let's leave it alone
-for now.
-
-Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
-Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
-Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
-Cc: stable@vger.kernel.org
-Acked-by: Pedro Falcato <pfalcato@suse.de>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-2-a6f600a5634a@kernel.org
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index b8e99900ce47..2ac85b472e0a 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -4338,7 +4338,8 @@ static int skb_prepare_for_shift(struct sk_buff *skb)
-  * the length of the skb, from skb to tgt. Returns number bytes shifted.
-  * It's up to caller to free skb if everything was shifted.
-  *
-- * If @tgt runs out of frags, the whole operation is aborted.
-+ * If @tgt runs out of frags, or we cannot take an additional frag reference,
-+ * the whole operation is aborted.
-  *
-  * Skb cannot include anything else but paged data while tgt is allowed
-  * to have non-paged data as well.
-@@ -4421,7 +4422,9 @@ int skb_shift(struct sk_buff *tgt, struct sk_buff *skb, int shiftlen)
- 
- 		} else {
- 			skb_frag_page_copy(fragto, fragfrom);
--			skb_frag_ref(tgt, to);
-+			/* Nothing has been committed yet. */
-+			if (!skb_frag_try_ref(tgt, to))
-+				return 0;
- 			skb_frag_off_copy(fragto, fragfrom);
- 			skb_frag_size_set(fragto, todo);
- 
-@@ -5164,7 +5167,10 @@ struct sk_buff *skb_segment(struct sk_buff *head_skb,
- 			if (!skb_shinfo(nskb)->nr_frags)
- 				nskb->pp_recycle = frag_skb->pp_recycle;
- 			*nskb_frag = (i < 0) ? skb_head_frag_to_page_desc(frag_skb) : *frag;
--			skb_frag_ref(nskb, skb_shinfo(nskb)->nr_frags);
-+			if (!skb_frag_try_ref(nskb, skb_shinfo(nskb)->nr_frags)) {
-+				err = -ENOMEM;
-+				goto err;
-+			}
- 			size = skb_frag_size(nskb_frag);
- 
- 			if (pos < offset) {
-@@ -6305,7 +6311,8 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
- 		      bool *fragstolen, int *delta_truesize)
- {
- 	struct skb_shared_info *to_shinfo, *from_shinfo;
--	int i, delta, len = from->len;
-+	int delta, len = from->len;
-+	bool cloned;
- 
- 	*fragstolen = false;
- 
-@@ -6378,6 +6385,15 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
- 
- 	WARN_ON_ONCE(delta < len);
- 
-+	/*
-+	 * A clone keeps referencing its frags, so we need our own references.
-+	 * Nothing was added to @to yet: we only steal the head of @from above
-+	 * if it is not locked, and the head of a clone is always locked.
-+	 */
-+	cloned = skb_cloned(from);
-+	if (cloned && !skb_frags_try_ref(from))
-+		return false;
-+
- 	memcpy(to_shinfo->frags + to_shinfo->nr_frags,
- 	       from_shinfo->frags,
- 	       from_shinfo->nr_frags * sizeof(skb_frag_t));
-@@ -6385,15 +6401,9 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
- 	if (from_shinfo->nr_frags)
- 		to_shinfo->flags |= from_shinfo->flags & SKBFL_SHARED_FRAG;
- 
--	if (!skb_cloned(from))
-+	if (!cloned)
- 		from_shinfo->nr_frags = 0;
- 
--	/* if the skb is not cloned this does nothing
--	 * since we set nr_frags to 0.
--	 */
--	for (i = 0; i < from_shinfo->nr_frags; i++)
--		skb_frag_ref(from, i);
--
- 	to->truesize += delta;
- 	to->len += len;
- 	to->data_len += len;
-diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index cf3ddc055d48..043838d99640 100644
---- a/net/ipv4/tcp_output.c
-+++ b/net/ipv4/tcp_output.c
-@@ -2710,10 +2710,12 @@ static int tcp_clone_payload(struct sock *sk, struct sk_buff *to,
- 	}
- commit:
- 	WARN_ON_ONCE(len != probe_size);
--	for (i = 0; i < nr_frags; i++)
--		skb_frag_ref(to, i);
--
- 	skb_shinfo(to)->nr_frags = nr_frags;
-+	if (!skb_frags_try_ref(to)) {
-+		skb_shinfo(to)->nr_frags = 0;
-+		return -ENOMEM;
-+	}
-+
- 	to->truesize += probe_size;
- 	to->len += probe_size;
- 	to->data_len += probe_size;
-
+Cheers,
+Miguel
