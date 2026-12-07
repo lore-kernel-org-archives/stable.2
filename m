@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649777;
-	b=GKR2XAolAjnkUi7SHMzfQf0yWcBdboc/m4Y0zz+r9Dkr6x2axcLh0fshsRtDeg8Rj9sr
-	 Z4eDNO1+r/rvcV+prsCx4IksEEy6uob4Hyrqjrz5CLXATFqX7FFswUSCIvnPux76mgt1h
-	 AZRs6TfeLHH7KRvfyfEWceF4kAzwKtpOPGL7WPXI/V2BSc6op9lb5Gk0tAV8VJChBVVN5
-	 5OkdeXQir8UlIHI51S7s8wiQQTwPjuHRtuofxifWuCKgNc8qhydrCkd+reoNVahQx/+yt
-	 pP/EDsW9PmrxjiOEg6x2EMVvQBold+fmOk2rj1/TBErFlKb5tZdyyf5aN68zfquFazg==
+	t=1796649787;
+	b=JRyhacVool5sK9N5v6diTC1KDj0wlQtwPyA9glR7Bp7dljX5/YVbM63rdqc1/SYHhn/w
+	 PqQhiWGhb2bmeK/TeBChU+69n84BjxBN3S9ta6Vvj6zMjK8BSP4ZmbvlmcclLCH6Kq+os
+	 7yi4Jvz64SU28nl+u5zwpf3v+rU4aNQNACv+QLz9oO39W+q9uw163E5fAGJNXcC0TBIzS
+	 g0g94cfrO+IIuj1JF+/ScG9+QUYP7k7c+Op7zguPrL1wqHPdRpJ5E48KV9iyGFT7WaWWK
+	 /h9KwRO0AenI6fa4TB/AMeyWphT7E11FJ15HdKE8d6lQiU9/kC1xi0ryllgpBxDR9Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649787;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=D0QgOtyp4BNAU5zAPdfaDSn3xjtdYRcfH+Xut2CZsOQ=;
-	b=XyFvKOn98KQYGbambuCgTN8C8DLBi/YQ9TKCQ6YNAv2mIJqlfaaOjnX8H8mM1XnVw6NZ
-	 +7IFdYBY66dcNNOSIS9dRX8C1h+iZgkbxS1F95SIkehAvKORm2zO/ypkMUQbb/RE0GipK
-	 q75XV3MJiYNVCrRu9Z1TtilcpVlMjE2mMWmHguI5I+3ax86OQ0bTOIHd18ETD8QuczgrV
-	 Ur4/zM03bGuswAn7jDX5ozPOjg5dT7771MrggjUCTrGoG1+AG08sLfOXzv8yeUx+H2aRP
-	 RVmN+mSeW1yZ+66MA3W8zcbYAh1DjEULfRcNyLKL1gE73v/oJILSm3RlJe5I/ih1lNw==
+	bh=0Dui7do7DaCEp5l7So1bNcBFO2JnTvT8boy78Mc19qo=;
+	b=vBjSFzXSRLy38SnaI4Notqqb5J6wEX33R+ZCkuwOysQbI0ricOLizFEIr/09jG7plEpK
+	 jaY0MJhQaoQt1nk+8kf232mC26UTkr5am6w4FsI9PhdtZ4wokPeWvcq3QD0jdArYlEgLC
+	 +xe5cojeYOeySZ3k2BO1g+Vc6ugUG2XcLhsBKa6DvV+HTIr8Rg0QQyzumGRn0JdTiduMY
+	 E28Ks2BsNX9as74tDmHgZmU4ma8gY+exJXHtXGIoNBbpn9k7ccHTqm5NlRaz3R3AI59Sg
+	 EKpPOIjBGGvlez3pWlctGV3gXcr0nl566Vs85QoTTuUI7VrLJErK2NAAqhgcIYJuqpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Eh8UyJbd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y38AjHHo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B204C606A32D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:22:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7B2606A33D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Eh8UyJbd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 282641F00A12;
-	Mon,  7 Dec 2026 13:22:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y38AjHHo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF24F1F00A11;
+	Mon,  7 Dec 2026 13:23:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649777;
-	bh=D0QgOtyp4BNAU5zAPdfaDSn3xjtdYRcfH+Xut2CZsOQ=;
+	s=korg; t=1796649787;
+	bh=0Dui7do7DaCEp5l7So1bNcBFO2JnTvT8boy78Mc19qo=;
 	h=Subject:To:Cc:From:Date;
-	b=Eh8UyJbdY3Uc4aD9j4dqVY/5jeeccPfCkGvaVnlbDWO48AvlYymYkF4aAWnilM027
-	 HoPkq4XBkFg17a1KVV1loHvhbKrJ+edS+Uc1DZ59iFd4i/gdoK4rI9ytWtdPXt9bn6
-	 1D1u3UK7wHku5mSU+RvhkHx8IDUyrsLIBPHVPrRM=
-Subject: FAILED: patch "[PATCH] mm/migrate_device: fix use-after-free of the anon rmap" failed to apply to 6.1-stable tree
-To: ljs@kernel.org,apopple@nvidia.com,chris@chrisdown.name,david@kernel.org,gourry@gourry.net,mason@kernel.org,ziy@nvidia.com
+	b=Y38AjHHoBz0jwpEvmFvv6P2WKJQcfe6J5JVG0WFwgBh+Rj5NMSP4XfNF/7Hfp65U3
+	 gwPiOgiUDhZntDtLOiIpLrxjS9LFFcS+VOQs/Kq7cgKBCGOOHzhM6fOQgTXSrY/DHQ
+	 qxGIoH9crZTUUUvwSMupPLASi+ICQYby3n0FZjc0=
+Subject: FAILED: patch "[PATCH] mm: use PFN_PHYS() in phys_mem_access_prot()" failed to apply to 7.3-stable tree
+To: ivanrwcm25@gmail.com,akpm@linux-foundation.org,david@kernel.org,jannh@google.com,liam@infradead.org,ljs@kernel.org,mhocko@suse.com,pfalcato@suse.de,rppt@kernel.org,stable@vger.kernel.org,surenb@google.com,vbabka@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:22:44 +0900
-Message-ID: <2026120744-rebuilt-unknown-3aa2@gregkh>
+Date: Mon, 07 Dec 2026 22:23:05 +0900
+Message-ID: <2026120705-icky-dotted-7cb5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,23 +51,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x 11990871862e699dd41f16a77cd5bcefe33883db
+git cherry-pick -x fe7e4ee305cf62f86e2545b7f657949399af8aeb
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120744-rebuilt-unknown-3aa2@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120705-icky-dotted-7cb5@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,166 +79,55 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 11990871862e699dd41f16a77cd5bcefe33883db Mon Sep 17 00:00:00 2001
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Fri, 13 Nov 2026 21:45:27 +0000
-Subject: [PATCH] mm/migrate_device: fix use-after-free of the anon rmap
+From fe7e4ee305cf62f86e2545b7f657949399af8aeb Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>
+Date: Fri, 13 Nov 2026 16:38:12 -0300
+Subject: [PATCH] mm: use PFN_PHYS() in phys_mem_access_prot()
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-A munmap() of anonymous memory can result in a use-after-free of the
-anonymous rmap if a concurrent device memory migration occurs and the
-migration runs without the mmap_lock held.
+phys_mem_access_prot() stores "pfn << PAGE_SHIFT" in a phys_addr_t.  The
+shift is evaluated as unsigned long, so on a 32-bit kernel with
+CONFIG_PHYS_ADDR_T_64BIT an address above 4 GiB is truncated before
+uncached_access() compares it with __pa(high_memory).
 
-This can occur for a long-term pin of device-coherent memory, or a driver
-evicting its device memory by PFN.
+mmap_mem_prepare() already shifts in phys_addr_t, so the mapping is
+accepted and then left cacheable.  PFN_PHYS() casts before the shift.
 
-Consider:
+On a MIPS32 XPA Malta guest, mmap of /dev/mem at 0xf00000000 without
+O_DSYNC used the boot CCA.  The same mapping with O_DSYNC was uncached.
+With PFN_PHYS() both are uncached.
 
-    eviction                        munmap()
-    ========                        ========
-    migrate_device_range()
-      migrate_device_unmap()
-        try_to_migrate()
-                                    zap the migration entry
-                                    unlink_anon_vmas()
-                                      last VMA: free the anon_vma
-    migrate_device_finalize()
-      remove_migration_ptes()
-        /* locks and walks the freed anon_vma */
+Link: https://patch.msgid.link/20261113193812.1239880-1-ivanrwcm25@gmail.com
+Fixes: 7e6735c3578e ("/dev/mem: use phys_addr_t for physical addresses")
+Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Jann Horn <jannh@google.com>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: <stable@vger.kernel.org>
 
-If munmap() runs before try_to_migrate() instead, the folio is no longer
-mapped and gets no migration entry. The walk still runs, and follows the
-stale folio->mapping to the freed anon_vma.
+ mm/char-mem.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Resolve this by pinning the anon rmap of each folio which possesses one in
-migrate_device_range(), migrate_device_pfns() and
-migrate_device_coherent_folio() before its PTEs are replaced, and
-unpinning it once the walk is done.
-
-A folio which is no longer mapped cannot be pinned and has no migration
-entries to remove, so skip it rather than migrating it.
-
-Reported-by: Chris Mason <mason@kernel.org>
-Fixes: e778406b40db ("mm/migrate_device.c: add migrate_device_range()")
-Cc: stable@vger.kernel.org
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Alistair Popple <apopple@nvidia.com>
-Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-9-50a2ed382b61@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-
-diff --git a/include/linux/migrate.h b/include/linux/migrate.h
-index 78424b3824c2..c6cce7925b9b 100644
---- a/include/linux/migrate.h
-+++ b/include/linux/migrate.h
-@@ -136,6 +136,7 @@ static inline int migrate_misplaced_folio(struct folio *folio, int node)
- #define MIGRATE_PFN_MIGRATE	(1UL << 1)
- #define MIGRATE_PFN_WRITE	(1UL << 3)
- #define MIGRATE_PFN_COMPOUND	(1UL << 4)
-+#define MIGRATE_PFN_ANON_RMAP	(1UL << 5)	/* mm internal */
- #define MIGRATE_PFN_SHIFT	6
- 
- static inline struct page *migrate_pfn_to_page(unsigned long mpfn)
-diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-index 141d60d27e90..b4660eeb975a 100644
---- a/mm/migrate_device.c
-+++ b/mm/migrate_device.c
-@@ -552,6 +552,27 @@ static bool migrate_vma_check_page(struct page *page, struct page *fault_page)
- 	return true;
- }
- 
-+/*
-+ * Pin the anonymous rmap if present to allow migration entries to be safely
-+ * removed. Returns true if the pin succeeded or no pin is required, and false
-+ * if the folio is no longer mapped.
-+ */
-+static bool pin_anon_rmap(struct folio *folio, unsigned long *src_pfn)
-+{
-+	if (!folio_test_anon(folio) || folio_test_ksm(folio))
-+		return true;
-+	if (!folio_get_anon_vma(folio)) /* Pin the anon rmap. */
-+		return false;
-+	*src_pfn |= MIGRATE_PFN_ANON_RMAP;
-+	return true;
-+}
-+
-+static void unpin_anon_rmap(struct folio *folio, unsigned long src_pfn)
-+{
-+	if (src_pfn & MIGRATE_PFN_ANON_RMAP)
-+		put_anon_vma(folio_anon_vma(folio)); /* Unpin the anon rmap. */
-+}
-+
- /*
-  * Unmaps pages for migration. Returns number of source pfns marked as
-  * migrating.
-@@ -633,6 +654,7 @@ static unsigned long migrate_device_unmap(unsigned long *src_pfns,
- 
- 		folio = page_folio(page);
- 		remove_migration_ptes(folio, folio, 0);
-+		unpin_anon_rmap(folio, src_pfns[i]);
- 
- 		src_pfns[i] = 0;
- 		if (fault_folio != folio)
-@@ -1331,6 +1353,7 @@ static void __migrate_device_finalize(unsigned long *src_pfns,
- 		if (!folio_is_zone_device(dst))
- 			folio_add_lru(dst);
- 		remove_migration_ptes(src, dst, 0);
-+		unpin_anon_rmap(src, src_pfns[i]);
- 		if (fault_folio != src)
- 			folio_unlock(src);
- 		folio_put(src);
-@@ -1380,6 +1403,7 @@ EXPORT_SYMBOL(migrate_vma_finalize);
- 
- static unsigned long migrate_device_pfn_lock(unsigned long pfn)
+diff --git a/mm/char-mem.c b/mm/char-mem.c
+index c5761ddedbd7..53ce0034a4c1 100644
+--- a/mm/char-mem.c
++++ b/mm/char-mem.c
+@@ -272,7 +272,7 @@ static pgprot_t phys_mem_access_prot(struct file *file, unsigned long pfn,
+ 				     unsigned long size, pgprot_t vma_prot)
  {
-+	unsigned long src_pfn = migrate_pfn(pfn) | MIGRATE_PFN_MIGRATE;
- 	struct folio *folio;
+ #ifdef pgprot_noncached
+-	phys_addr_t offset = pfn << PAGE_SHIFT;
++	phys_addr_t offset = PFN_PHYS(pfn);
  
- 	folio = folio_get_nontail_page(pfn_to_page(pfn));
-@@ -1391,7 +1415,13 @@ static unsigned long migrate_device_pfn_lock(unsigned long pfn)
- 		return 0;
- 	}
- 
--	return migrate_pfn(pfn) | MIGRATE_PFN_MIGRATE;
-+	if (!pin_anon_rmap(folio, &src_pfn)) {
-+		folio_unlock(folio);
-+		folio_put(folio);
-+		return 0;
-+	}
-+
-+	return src_pfn;
- }
- 
- /**
-@@ -1427,6 +1457,7 @@ int migrate_device_range(unsigned long *src_pfns, unsigned long start,
- 		nr = folio_nr_pages(folio);
- 		if (nr > npages - i) {
- 			if (src_pfns[i] & MIGRATE_PFN_MIGRATE) {
-+				unpin_anon_rmap(folio, src_pfns[i]);
- 				folio_unlock(folio);
- 				folio_put(folio);
- 			}
-@@ -1470,6 +1501,7 @@ int migrate_device_pfns(unsigned long *src_pfns, unsigned long npages)
- 		nr = folio_nr_pages(folio);
- 		if (nr > npages - i) {
- 			if (src_pfns[i] & MIGRATE_PFN_MIGRATE) {
-+				unpin_anon_rmap(folio, src_pfns[i]);
- 				folio_unlock(folio);
- 				folio_put(folio);
- 			}
-@@ -1505,6 +1537,11 @@ int migrate_device_coherent_folio(struct folio *folio)
- 
- 	folio_lock(folio);
- 	src_pfn = migrate_pfn(folio_pfn(folio)) | MIGRATE_PFN_MIGRATE;
-+	if (!pin_anon_rmap(folio, &src_pfn)) {
-+		folio_unlock(folio);
-+		folio_put(folio);
-+		return -EBUSY;
-+	}
- 
- 	/*
- 	 * We don't have a VMA and don't need to walk the page tables to find
+ 	if (uncached_access(file, offset))
+ 		return pgprot_noncached(vma_prot);
 
