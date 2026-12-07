@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650815;
-	b=LwHtkHIY6rfEOmLZvPjcndxn8Co3uBrSv0u20YnIOg4ETKX1trBpVemRawDEoXkJwNQC
-	 jekN7yrFzhFAX13lef2xHgAa2F0O51zV87RFtUEsRz/lJYmRzo94qRSgk2OtjrfgUozj6
-	 zuNoVXVAJMl9kKQ6IrgQLB47RgUAdF4gQiDut9P58EKztC2y1v1OIE3atGfY94uqsuD8Y
-	 mDkcaNqTAuexmXZfVgHn9Ky5M8c0QHEMoz1R9Ba4Aplr1+jfbgiqFA/FTbkLpIJEv1p43
-	 SsQBhT/2Ry6oQ/zAorzPwshY3pDsQUscDIgqSfTWRFWw7abBlYe71jVHlGTmvr9suGQ==
+	t=1796650822;
+	b=Zkk+Sda4bbd7R7RloaIKVedji5oVyugog3Oyb4+K4R1Q/fFrQ0nPxR9Gm1jMQdE9uuXb
+	 0SsRAMDIy80aLkhav3mo334lI8IaBgVjfwwD7P73OXBp6qs0zTtfu5NCU2DBySo0my1e8
+	 tCeS9pItmfSha4AGVmbVH2sYlNXam+e0z7M5VZEbw4mg+vocco6/23u7ihsUPHfW2TDCo
+	 H/7GYwA1cBlWhx2qiccV2SK6YuJVS4ptX6cEe3l5aImKxnql2Id7u7kRbHG7qNcoIJWDx
+	 OstdtzmubzxWOsN+CMLAqhbSqIohRspNeDySU+hlDRXkXbP6tiSXA9d4y2pC8PnJKuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650822;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Qwtvrv4CbJrQvD3PY3zL3/XuxbVvuB6P3z/43bXlbRc=;
-	b=4TYWnbZXbB9CscCgbjQ4TMzbh+yHq68QWp4xY3UtBym6lhdtQX+FC1DfEhgoEKhLJJeL
-	 S1ydQ2eM72THiRK0c4WQLc7CEfQtGvb55/4YB4JdNGSDZMcSfbYnNQo/+Tmekk1ZANzwh
-	 4iHU700ZQxTkj4p0KWChnHojNSbmRjbmCvDJ38X2l4c1Kv1F/HR3wxcjt2bEsksmPJsWm
-	 B9SEZrvrwS6mKAzdcyBWX6ByRfRFcsfGPcNfC7dOM6MyXWH2F+zNDmInd8T1n2ya7zk6B
-	 fkNcYA90D6wniy5+T9wu4qowQNQPshpDBgs6CxIH90SVFe2dbhhca6a286dFXgDG4pQ==
+	bh=8xQiAaIXWc5qbViBt2lnV4u4gXRwus5TRPtsz/UqnMs=;
+	b=md0ItN8i/iR3HAWm3TekBqLRwx28HV6I7HJwqg5t/p9lIAj5jZBQd3szxOtcb1r5gF+u
+	 W7k16p9dae9O82XOgGvVC7/iHRDRjzh0rSaKKQiv9hQQ/e2MOVy40G8WGf8rYhc7onIuG
+	 yOhuXvEq7M4wfPFCVygESc1u3GWhMAANaikoh2f0/QTgxftqGV9wnbGQiHieJMA19aaMP
+	 XJkpWl/68KefvESeRuCr1HBTl+OMxEJzK5HCtSvVW4j217x8xhXe7PENLhHKiRej5RrBE
+	 wVh3x7Cowo1tDp4QfyTeF4XCKpAKHFOp7AOet0oZ5m6y6PgPvPxheP0LzEQz02FRIWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRslgBep;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fBAqHfgY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 756B6606A69F;
-	Mon,  7 Dec 2026 13:40:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48276606A33A;
+	Mon,  7 Dec 2026 13:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRslgBep
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A2FA1F0093B;
-	Mon,  7 Dec 2026 13:40:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fBAqHfgY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0492C1F00936;
+	Mon,  7 Dec 2026 13:40:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796650815;
-	bh=Qwtvrv4CbJrQvD3PY3zL3/XuxbVvuB6P3z/43bXlbRc=;
+	s=k20260515; t=1796650821;
+	bh=8xQiAaIXWc5qbViBt2lnV4u4gXRwus5TRPtsz/UqnMs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TRslgBepYyxUddEVVAfZbYUqKIAcjTbVAq7YpUhprxN/8scn91FkOM+AZsi8D7C+b
-	 bHSfN3CE1RqZ3LXuDjKCiY0D4luTjbKBMKzSE3C/rylHNa1F8NYFImeBuwyFyXieg8
-	 Eg1tSmN0EO7h2v3Kyl22Zm18ULNs0uBzKIhLZ5+7jEPC838jN5vxUu3/JKDfZp9gXT
-	 C8iVltqiem44H9Il4L8N4TxDK+vIXv5De2JPmcbn+/b/QneC0oU6nj7E2waFczQeZS
-	 aCLdX7aMK08WSfZkPUiv7bHiZp32NU7rh2U5uz/TioyYi0hjvHSwehuT0lPOn0cBQy
-	 VU3IXL+Kr5H6Q==
+	b=fBAqHfgYA+7MlbeQgRCr+aofFJwxVG4gVlB9TOa07WaNFMNfmZxKXtzvwFwRwRfvo
+	 fM5r455y1jUtBcENpEEOVBqzzuUxxFhzTTeo4P7zUuyQ9JZONJSpdtMsxcTBhnAKyD
+	 XnPnI13WHWlO5w5hvHmMIPfi4GSsvK4j2sAVvypECAY3XS4cX7bRfEHsQSXW6ZdkJW
+	 XYF5b5F+5eW8Bc7E3nb21tO2baX47k/o+xv1O6cfs6uQZiKSE9piIvCGXugLOVncz+
+	 axwH+9UZkvR+kACtBd7MuZQeDStOJNgHHcpFuZJeg2+cyr/rysexObHX8PYXnqbFVM
+	 sk856MbyT8IGA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Paul Cercueil <paul@crapouillou.net>,
-	Harvey Hunt <harveyhuntnexus@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
 	Miquel Raynal <miquel.raynal@bootlin.com>,
 	Richard Weinberger <richard@nod.at>,
 	Vignesh Raghavendra <vigneshr@ti.com>,
-	linux-mips@vger.kernel.org,
-	linux-mtd@lists.infradead.org
+	Gabor Juhos <j4g8y7@gmail.com>,
+	Archit Taneja <architt@codeaurora.org>,
+	Md Sadre Alam <quic_mdalam@quicinc.com>,
+	linux-mtd@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 03/10] mtd: rawnand: ingenic: Bound byte offset in jz_nand_correct_data()
-Date: Mon,  7 Dec 2026 13:38:56 +0000
-Message-ID: <20261207133948.3527519-4-lee@kernel.org>
+Subject: [PATCH 04/10] mtd: rawnand: qcom: Pass raw_cw to nandc_set_read_loc() on raw reads
+Date: Mon,  7 Dec 2026 13:38:57 +0000
+Message-ID: <20261207133948.3527519-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207133948.3527519-1-lee@kernel.org>
 References: <20261207133948.3527519-1-lee@kernel.org>
@@ -67,70 +69,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-jz4740_ecc_correct() compares the 9-bit Reed-Solomon symbol index
-against params->size before jz_nand_correct_data() converts the symbol
-index into a byte offset via index += (index >> 3) and accesses both
-buf[index] and buf[index + 1].  For symbol indices 455..510, the scaled
-byte offset reaches or exceeds params->size and reads and writes past
-the end of buf.
+On QPIC v2 controllers, qcom_nandc_read_cw_raw() overrides raw_cw to
+ecc->steps - 1 and passes raw_cw to update_rw_regs() and
+config_nand_cw_read() so the BAM DMA engine reads from
+NAND_READ_LOCATION_LAST_CW_0..3.  However, nandc_set_read_loc() is still
+called with cw, populating read_location0..3 instead of
+read_location_last0..3 for non-last codewords and leaving stale last-CW
+location registers programmed for BAM DMA.
 
-Pass params->size into jz_nand_correct_data() and validate both index
-and index + 1 after computing the byte offset.
+Pass raw_cw to all four nandc_set_read_loc() calls in
+qcom_nandc_read_cw_raw().
 
-Fixes: a0ac778eb82c ("mtd: rawnand: ingenic: Add support for the JZ4740")
-Closes: https://sashiko.dev/#/bug/linux-69d03736-6f5e-4da8-ae81-27eab029e783
+Fixes: f60f5741002b ("mtd: rawnand: qcom: Update code word value for raw read")
+Closes: https://sashiko.dev/#/bug/linux-1421b1a7-4ab3-4baa-b487-1c580db141ae
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/mtd/nand/raw/ingenic/jz4740_ecc.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ drivers/mtd/nand/raw/qcom_nandc.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/mtd/nand/raw/ingenic/jz4740_ecc.c b/drivers/mtd/nand/raw/ingenic/jz4740_ecc.c
-index 54e377754a6c..9f91ac150945 100644
---- a/drivers/mtd/nand/raw/ingenic/jz4740_ecc.c
-+++ b/drivers/mtd/nand/raw/ingenic/jz4740_ecc.c
-@@ -96,22 +96,26 @@ static int jz4740_ecc_calculate(struct ingenic_ecc *ecc,
- 	return 0;
- }
+diff --git a/drivers/mtd/nand/raw/qcom_nandc.c b/drivers/mtd/nand/raw/qcom_nandc.c
+index abca02f54d74..e3e5fcec8166 100644
+--- a/drivers/mtd/nand/raw/qcom_nandc.c
++++ b/drivers/mtd/nand/raw/qcom_nandc.c
+@@ -373,16 +373,16 @@ qcom_nandc_read_cw_raw(struct mtd_info *mtd, struct nand_chip *chip,
+ 	}
  
--static void jz_nand_correct_data(uint8_t *buf, int index, int mask)
-+static void jz_nand_correct_data(u8 *buf, int size, int index, int mask)
- {
- 	int offset = index & 0x7;
- 	uint16_t data;
+ 	if (nandc->props->supports_bam) {
+-		nandc_set_read_loc(chip, cw, 0, read_loc, data_size1, 0);
++		nandc_set_read_loc(chip, raw_cw, 0, read_loc, data_size1, 0);
+ 		read_loc += data_size1;
  
- 	index += (index >> 3);
-+	if (index >= size)
-+		return;
+-		nandc_set_read_loc(chip, cw, 1, read_loc, oob_size1, 0);
++		nandc_set_read_loc(chip, raw_cw, 1, read_loc, oob_size1, 0);
+ 		read_loc += oob_size1;
  
- 	data = buf[index];
--	data |= buf[index + 1] << 8;
-+	if (index + 1 < size)
-+		data |= buf[index + 1] << 8;
+-		nandc_set_read_loc(chip, cw, 2, read_loc, data_size2, 0);
++		nandc_set_read_loc(chip, raw_cw, 2, read_loc, data_size2, 0);
+ 		read_loc += data_size2;
  
- 	mask ^= (data >> offset) & 0x1ff;
- 	data &= ~(0x1ff << offset);
- 	data |= (mask << offset);
+-		nandc_set_read_loc(chip, cw, 3, read_loc, oob_size2, 1);
++		nandc_set_read_loc(chip, raw_cw, 3, read_loc, oob_size2, 1);
+ 	}
  
- 	buf[index] = data & 0xff;
--	buf[index + 1] = (data >> 8) & 0xff;
-+	if (index + 1 < size)
-+		buf[index + 1] = (data >> 8) & 0xff;
- }
- 
- static int jz4740_ecc_correct(struct ingenic_ecc *ecc,
-@@ -151,8 +155,9 @@ static int jz4740_ecc_correct(struct ingenic_ecc *ecc,
- 		for (i = 0; i < error_count; ++i) {
- 			error = readl(ecc->base + JZ_REG_NAND_ERR(i));
- 			index = ((error >> 16) & 0x1ff) - 1;
--			if (index >= 0 && index < params->size)
--				jz_nand_correct_data(buf, index, error & 0x1ff);
-+			if (index >= 0)
-+				jz_nand_correct_data(buf, params->size, index,
-+						     error & 0x1ff);
- 		}
- 
- 		return error_count;
+ 	config_nand_cw_read(chip, false, raw_cw);
 -- 
 2.56.1.915.g69d5ec7298-goog
 
