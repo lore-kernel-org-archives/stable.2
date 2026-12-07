@@ -1,45 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665767;
-	b=uLpmPcVuuk4yFrnY2tp+jluX4k8XhILay3ZL6LFaaRsfmGJgfYFUdWb2AAhsHLdBO/XS
-	 jf1GaEPyYCiulS6uX+V/EH0YVcUV8ztB0xByaRjaXxlb1lK3ObyBadLlZxChEVux5Gmn/
-	 7X7RUUcVZfz+0VAaOJQWiiZAaHdhh+p2tc9MYk9Gqk3i3vMUdKu6aQXvSbiZPYxAX48Pj
-	 FLf44o7VbP/lQ3Ya7wFYnuB45N96pnHQ0pRngIRaE/X+A7p9l9phDNHXBGVf2/R4Ub8Sm
-	 ANq+8xgmEFe7F/jadaEGOpNi/wRNlZcju4gXvCamsTXDlxRXQcxPqWdJP2/knxYWLig==
+	t=1796666043;
+	b=CX/+QNNEPt+bhWAfvorxuL01uW5UDTKH7C/HDJCPviC3gyZy9Z5ZH2MntXamV6U/wpIS
+	 7xWga4WeKlUPLL3yJj1rL8Y1/VIw//YXYHddaNvk3rFZz1lKqEdSOfRiILHfCdd6tVgxu
+	 PHtaj0NgwymGIRykA7Lrxdj17MXBld2Ma9AKtH7EC4hCYzOSB/89FdSU0UzTY9ekuYwNp
+	 hb9suJXNww72C1fTr0YhhqLgeK339/9IzdBSbJeEniA4Pp0QnWdg6Mefal2STH70mWuJI
+	 e/38v06hc8MNrihJ+oSau21yxce7MNygJHyBkJtRCDPL0QZJptiDUSKoE3uXiz9T22A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665767;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=w2eIdSrCycVDWsniDUAgfCnZ90MMQG8HV77/1Bf2Lgw=;
-	b=bQA7OOCm3O7AfiUsXvb5PjWErKQR2F5x8YIWjtY+lXvTaGFAcZ0nUQyBjSp4i2U1Mw7N
-	 l5swdhAWO4TLwZiMANLrFXbkIZcjUbduqpVkUV62MOa8PkC+IPeJC1Cqzl8G+PYUzqbwM
-	 zjbga95Hif4SZg8+479rQjzD+En8SC8Jc2x+30pkmCuJnLIy0aNUndpBLJbVsu+wnuMVP
-	 rCOLx6+Grp5q15SfrlrpEQBicnipwRhCFB1QFdR8omvnYI2fhQRWsXVqWpNuRHJ31qNok
-	 pg82lJ04zWZjKpN1trLyCJaeeuTypy+1Hjg756H5JszdADfgVURQXkCyw/8BfuD715A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666043;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=UWH/7FOKFKiNeWLsEM3WkHE0fL8Vs7qWg24XGU0xXF0=;
+	b=ur2C57JEh21ij7/HZ5AlF6S/evwr3nXomIJ8F+6ZS/bIijgq9OqLAewyP13JIiSlOscS
+	 wLNzP8rZG/A/Zo2MCQ51YrHAxGd66t1IlCQhIXhl2W5NNQDljCkcxe9aI5aG3V7G5hsce
+	 cUBuT4RA3aPZpcHDAiiDbZyhcD8m+rQMISlmwfx9QLSakwPkuuvv6qgvljCLRzeNOxwAB
+	 Q31k80/zrdetxjC1eaZ8cbQALCzXbH8+BXVIMn3Gf3cfu8nkFFD8fNJLoBgenLBY7tN2X
+	 VNlnoUe1iQupQFhIYDKSl2oScXRKRJJRno5zYz3gkZHUl5hOhelooD4Ha5StRNBSSvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h78FwWD5;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5lOSBpw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCF0606A31D;
-	Mon,  7 Dec 2026 17:49:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FCF0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD26606A31D;
+	Mon,  7 Dec 2026 17:54:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h78FwWD5
-Received: from smtpclient.apple (unknown [219.143.180.254])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7008ffa5f;
-	Tue, 8 Dec 2026 01:49:20 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5lOSBpw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FE161F00936;
+	Mon,  7 Dec 2026 17:54:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796666043;
+	bh=UWH/7FOKFKiNeWLsEM3WkHE0fL8Vs7qWg24XGU0xXF0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=f5lOSBpwRN/WyIbZWnKr8M716pIExugV+wU7pss2n8PQROeiU62ELCRN+65n+xNtk
+	 c7Ld/t+wW1qMsXz2ad3c6b/ox4cJ4+1dtmNNXFt+5DBL5d2urnDI70Gt5aQitbCHOF
+	 agb/8iWwoyLD01gYoTC/2kvroVRJmS3q4AMHEmH+pnTf6ToMt8DvXEbvJbcmAknmCB
+	 ZNeOvDVKtFJ1WiIkYBAVlK5/PgVEqn5xCZ9UyRJu9KLqg20QlDchEjNEKmcUqh0J6R
+	 79anGBL87YUOMPvFFgvc95ZyUhBG4nxw8+h7fq6STaeskAb8zhf3hES7Tn+DvaBgy5
+	 8p2t4GbUrxvaQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 01/10] platform/x86/amd: pmc: Release devres group before pci_dev_put()
+Date: Mon,  7 Dec 2026 17:42:48 +0000
+Message-ID: <20261207175250.1097664-2-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+In-Reply-To: <20261207175250.1097664-1-lee@kernel.org>
+References: <20261207175250.1097664-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -48,138 +64,42 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] power: supply: ds2760_battery: init monitor work before 
- registering
-Message-Id: <5384F193-5A90-4F10-AAD2-D119D3E80C9A@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 01:49:10 +0800
-Cc: linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: linux-pm@vger.kernel.org,
- Sebastian Reichel <sre@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa2519fdbe203a1kunm44fc6887123b78
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHUsYVh5DQkhCT0pOS0xOTVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSkJVSk9IVUpDS1VJTk9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
-	JDQ0xVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=h78FwWD5rmtyV8CybWt5O6ogUZuA0pNVDP3kJ3cHmFzlRScrdm1kma93C8Wx2E4iiMH5rvcM2pjwh2p4CblXXWnevjtxiLycPTVPZIKumBe4Ej8GguHLBgiLzv0d8waRl52yAxvCzFiBA2+8YWZwqS/UKvoVJRq9VS4MTXOYyCI=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=w2eIdSrCycVDWsniDUAgfCnZ90MMQG8HV77/1Bf2Lgw=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-w1_ds2760_add_slave() registers the battery with
-devm_power_supply_register() before it calls INIT_DELAYED_WORK() on
-di->monitor_work and assigns di->monitor_wqueue.  Once
-__power_supply_register() has incremented use_cnt,
-ds2760_battery_external_power_changed() is reachable: a
-power_supply_changed() on a supply that the battery is declared to be
-supplied by runs it on the system workqueue, and it calls
-mod_delayed_work(di->monitor_wqueue, &di->monitor_work, HZ/10).
+amd_mp2_stb_deinit() drops its reference on pdev with pci_dev_put(pdev)
+before calling devres_release_group(&pdev->dev, mp2->devres_gid).  If
+that put releases the last reference on pdev, devres_release_group()
+operates on a freed struct device.
 
-If that happens before INIT_DELAYED_WORK(), __queue_delayed_work()
-warns twice and the timer is dropped because it has no function yet,
-so the notification is lost.  If it happens after INIT_DELAYED_WORK()
-but before di->monitor_wqueue is assigned, the timer is armed with
-dwork->wq =3D=3D NULL and, HZ/10 later, expires into __queue_work(),
-which dereferences it:
+Release the devres group before calling pci_dev_put(pdev).
 
- BUG: kernel NULL pointer dereference, address: 00000000000001c0
- RIP: 0010:__queue_work+0x96/0x970
- Call Trace:
-  <IRQ>
-  call_timer_fn+0x125/0x3b0
-  __run_timers+0x30f/0x560
-  run_timer_softirq+0xa7/0x120
-  handle_softirqs+0xf8/0x570
-  </IRQ>
- Kernel panic - not syncing: Fatal exception in interrupt
-
-The window is short, but it is open on every attach of the battery:
-whenever a w1 bus search finds it and whenever this module is loaded
-for an already attached battery.
-
-Set up the delayed work and allocate the workqueue before registering
-the power supply, so that the callback always finds both in place.
-The error paths are unchanged.  If the registration fails, the
-workqueue is released by w1_ds2760_remove_slave(), which the w1 core
-calls when the slave is detached, whatever add_slave() returned.
-
-Fixes: fe0e3153acfe ("[BATTERY] 1-Wire ds2760 chip battery driver")
+Fixes: 2dc77993cb5e ("platform/x86/amd/pmc: Add AMD MP2 STB functionality")
+Closes: https://sashiko.dev/#/bug/linux-65ffb871-dbdb-47e2-bb32-23c9d818b68a
 Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
-Tested on v7.3 in QEMU (2 CPUs, KASAN, lockdep, DEBUG_OBJECTS_TIMERS)
-with an out-of-tree w1 bus master stub that presents one DS2760 and a
-charger power supply whose supplied_to names the battery.  The probe
-thread was held with a kretprobe while power_supply_changed() was
-called on the charger from the other CPU:
+ drivers/platform/x86/amd/pmc/mp2_stb.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
- held after devm_power_supply_register():  WARNING at
-   kernel/workqueue.c:2606 and :2608 before the patch (4/4 with an
-   8 s hold, 2/2 with 80 ms); none after (4/4, 80 ms hold)
- held after alloc_workqueue_noprof():  NULL deref and panic before
-   the patch (4/4); none after (4/4)
-
-With an 8 s hold after devm_power_supply_register() the patched
-driver oopses in ds2760_battery_work() instead: the hold also stops
-the probe thread before the store to di->bat, and the monitor work,
-which runs HZ/10 later, then finds di->bat =3D=3D NULL.  A notification
-after the probe has finished is harmless with or without the patch.
-On master the patch was only applied and checked with checkpatch.
-
-A reproducer is available privately on request.
-
-The conversion to devm-managed resources posted in August
-(Message-ID: 20260813004113.29943-1-skunkolee@gmail.com) keeps the
-registration ahead of the delayed work and workqueue setup, so this
-ordering is not changed there; the two patches touch the same lines.
-
-On the unmodified driver at v7.4-rc6 (292ac9b693fa) the bug still
-reproduces: 6 of 9 QEMU runs hit the target signature (WARNING at
-kernel/workqueue.c:2715 in __queue_delayed_work), using the in-tree
-ds2760_battery.ko from that master tree unchanged.
----
- drivers/power/supply/ds2760_battery.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/power/supply/ds2760_battery.c =
-b/drivers/power/supply/ds2760_battery.c
-index 49184fce26ea..1c5a2bba4846 100644
---- a/drivers/power/supply/ds2760_battery.c
-+++ b/drivers/power/supply/ds2760_battery.c
-@@ -692,6 +692,13 @@ static int w1_ds2760_add_slave(struct w1_slave *sl)
- 	if (current_accum)
- 		ds2760_battery_set_current_accum(di, current_accum);
-=20
-+	INIT_DELAYED_WORK(&di->monitor_work, ds2760_battery_work);
-+	di->monitor_wqueue =3D alloc_ordered_workqueue(name, =
-WQ_MEM_RECLAIM);
-+	if (!di->monitor_wqueue) {
-+		retval =3D -ESRCH;
-+		goto workqueue_failed;
-+	}
+diff --git a/drivers/platform/x86/amd/pmc/mp2_stb.c b/drivers/platform/x86/amd/pmc/mp2_stb.c
+index 293cb4602fef..dd8283183717 100644
+--- a/drivers/platform/x86/amd/pmc/mp2_stb.c
++++ b/drivers/platform/x86/amd/pmc/mp2_stb.c
+@@ -213,11 +213,11 @@ void amd_mp2_stb_deinit(struct amd_pmc_dev *dev)
+ 		if (mp2->mmio)
+ 			pci_clear_master(pdev);
+ 
+-		pci_dev_put(pdev);
+-
+ 		if (mp2->devres_gid)
+ 			devres_release_group(&pdev->dev, mp2->devres_gid);
+ 
++		pci_dev_put(pdev);
 +
- 	di->bat =3D devm_power_supply_register(dev, &di->bat_desc, =
-&psy_cfg);
- 	if (IS_ERR(di->bat)) {
- 		dev_err(di->dev, "failed to register battery\n");
-@@ -699,12 +706,6 @@ static int w1_ds2760_add_slave(struct w1_slave *sl)
- 		goto batt_failed;
+ 		dev->mp2 = NULL;
  	}
-=20
--	INIT_DELAYED_WORK(&di->monitor_work, ds2760_battery_work);
--	di->monitor_wqueue =3D alloc_ordered_workqueue(name, =
-WQ_MEM_RECLAIM);
--	if (!di->monitor_wqueue) {
--		retval =3D -ESRCH;
--		goto workqueue_failed;
--	}
- 	queue_delayed_work(di->monitor_wqueue, &di->monitor_work, HZ * =
-1);
-=20
- 	di->pm_notifier.notifier_call =3D ds2760_pm_notifier;
---=20
-2.43.0
+ }
+-- 
+2.56.1.915.g69d5ec7298-goog
 
