@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649224;
-	b=FjpzTwZMKuXDwC/nKoV+cGWW+wvSTw6tTdIzUzdxMGl3aQA3U71vBu9Fh65H+aTTl2hl
-	 c+JmrWt0d2P7ohSodjdRFQtjB7qEXSSQQZNLBpvpOa0OsaLigz696UhxatL7HIXVL4Xvk
-	 fb+e4t91xr7gaAi8khvAJARKLc4SEl5NYmMmne97PXwH/eFJjn5V29n8KFVnq9e0Kqhrj
-	 8XKVJLb69ezPj+08/893OU4KgzSZS+LRAXeWteknH4FCOj6Byt0onL1ydfEeaNlWkM0pw
-	 E4odXlvEHXdlbbpQpqsAjWmk9Lfp+VkPO4zoSO95VGb0Mfws4L70lKrKJBxPab97imw==
+	t=1796649226;
+	b=ORNzWeA4dwwTODYrt+s3ksHcZV2/e7T6cHypN33oJf/0e6A0tyjzlp1TxpaM3sU9l3XV
+	 kvFnaq0zxNabiEFWuWIaV+e9ua+V/7fhf0eRNl5ocRuNN/VvAFa/+ySJYsaToK2LF/yDk
+	 YGcHH+aRVet1vaP7Jqit/YmlNoMNfzNsZ/i+EL6SPJyqwSBH3ZPz6ew4yypKDfPYeuWGu
+	 skN2RbOcchFbT3bK9Z814TtHUe1pGlAy6GQA74aiXDMR0s44wRymzFtm4jkuSbvmE4Ump
+	 3j8Ih2auditIhIhSgWPsE9cHv8HH2EjVYQXe6oBJP4wVIWrja4P3KZNPLW7RbGSGUrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649226;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=VBlPP5dzilrRaeec3Ec4iX9MAIPqZ/GAyXo1o78ALw4=;
-	b=LdK2t40SuOrJCRsmUl9gOrMhuoVgCQuOHjnSQwGUojHBBn4mZCIDF39ib4l6/8Gt2qgv
-	 dP6tGdit7q/j/4ZPi0h19RMROpkollYqAZZjkOPOG3ur9ji4K8rdB9JYzT11zrfN65xVx
-	 ovB//IMJa6Hq7fflRKb5FUSoQGEbvE+1Ue8XgJSiFxg/1sOeCqS4QYLhSEMrlz56KHJgl
-	 eGFj6xQnAPBzL1PLWq+aM/anTNIrj3UA3P5W3ex0ryMms1vDhD2B+VitpAHjPt2y0Fcvl
-	 qZj1438MpcGDRBNT5AaRkFWMNut3ZADrY2BueOSAuMsTc2ogNulOOzGMXoSYyF31gGw==
+	bh=RIDl1jURG695Y0PBamYzsXv8J67ezvYgYoSHSMaRrLo=;
+	b=Mnn+hWiJ+5xJ4Px8KcaO/jOySxtdT00tWfPxt/C0XW/fdDXdW3hkUu8fnMUPBrYDWYMq
+	 fDhEBCxXjN8AaU+l67BaGjxOjLnAfuP3X9CTDw0XSO9s2jZqbuaXihF8G3utz4JZgRYpK
+	 FNzASmwsi1Lb4nRRQMOwPg8RPpvsXM2JXs2ETrN9tBDVxMV9a39NkhiKWDEMfPA0XsF+L
+	 z7QDHOUHGuVMQ9MzP110EEfWciSqPZhC/KKMIuyjStJIylsMGVkAtXbxu1tgPQaMFOjxa
+	 PDmtnYvoER/zoGAxFO9yYivIkQNgTZVstdcmYgRKy1TpY22HdYPuD7GVNl6i2/Lqeww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mZsJKM3T;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GJ6MjKiS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF3D2606A324
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:13:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E015606A321
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:13:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mZsJKM3T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 376151F00A07;
-	Mon,  7 Dec 2026 13:13:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GJ6MjKiS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 649801F0093B;
+	Mon,  7 Dec 2026 13:13:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649223;
-	bh=VBlPP5dzilrRaeec3Ec4iX9MAIPqZ/GAyXo1o78ALw4=;
+	s=korg; t=1796649225;
+	bh=RIDl1jURG695Y0PBamYzsXv8J67ezvYgYoSHSMaRrLo=;
 	h=Subject:To:Cc:From:Date;
-	b=mZsJKM3T7Te/EJ/znaoZocrxP/a8SnrPAZaX9I3xj3MsG2FAgXYFhEdCiENwneY/e
-	 cFgEbLcZzjBti/dLY3QA667SdcY8tzP8dW1oSX6tpL+IuLzXoNeR7M525wAF7M9n2W
-	 XBoA1gd2NFHTYRnUsXNcPoRPBzAv9R50nbqlBnMM=
-Subject: FAILED: patch "[PATCH] nvmet: fix one-byte overflow in configfs string show" failed to apply to 6.6-stable tree
+	b=GJ6MjKiSm/ybgto1TLRk4e9FB8VqorWOTFOfkgyhxgDJAw8nbNLI8V5XRzIrlKz9N
+	 8xHlsvvuWVcxC5e5YpYjB4SXbAZ8jk0vjGpYsSNTeSOq1RdA3RcIXqT5m2MIwJCevB
+	 rsHwr2WNV5HHe9d5aWyDNgN3xiTr1W6ntk0iCSYg=
+Subject: FAILED: patch "[PATCH] nvmet: fix one-byte overflow in configfs string show" failed to apply to 6.1-stable tree
 To: rongh7426@gmail.com,kbusch@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:13:37 +0900
-Message-ID: <2026120737-apostle-maternity-4d29@gregkh>
+Date: Mon, 07 Dec 2026 22:13:38 +0900
+Message-ID: <2026120738-luckily-coauthor-84a3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x da4d3b7a809a62d230d05aea80272f7682e890e2
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120737-apostle-maternity-4d29@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120738-luckily-coauthor-84a3@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
