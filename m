@@ -1,79 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640122;
-	b=Vd21+yz/6T3TYMmrASft07BInV7tlrbtk5uCgnYakFvUZ9zHtSX5ixDWlaV1FX0RhJ2D
-	 LoEx+GJvjhksMUe/6V8ivcbH5WqLD8Bmgsnn5U/VXZYuPE7Io4adgT5iqUsuw54/PN1yz
-	 SMFDKLl+lvpatUFwkJdlubU4sCdQ8kx9KxrqEFZAbpuqFFEUfahDtg3hODmwitZIOWsbA
-	 yInVMhL+I0pm3YFUwXcfWjmKwPHCS/yoV7ckSp0jwSCFaR+Do043stMmwGuTx8XV7Eg6/
-	 EOoeZN7Ao5cZj+AHEjwJCr/sb4VJbGnB3bR5ym18ns0oIXsNX5RA5N4sYy7D5p7N7OA==
+	t=1796640124;
+	b=E75O5i/4FXKNYXrBnrfer8uxkmRyJy+TfEBjbG21JL/H/3M9CzHDCs5ccg4M0S8ZTXI/
+	 QzN3l2B0TIscXRhUisP68p71gyhlwHOK4J0cOuE6hWRAEjaGHAXWzbl9xevn9X7BSqMLW
+	 m8dVrmj404rIQ+aaT0GlNM4cQgC19+SbKOdI8S3Ri7qRHRLU2+0AQS4HRR+ZumsdtTQGn
+	 5Qbn+s9650WHi5gtqOx0PT9cpGk3wogF11ytgl/wwgyezFuDEmka2yTer/lFkR0V1Z51V
+	 N8V1o2pSHpsS+XfTwTMEnrJEz+5kDCXyhVwsMyfdcjCyxqsFy3udDCA+5uVJE5V6ctw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640124;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=LN1e3CHRb88iAOdCiPvRlcQVtuQZTR31d+RfejbCswE=;
-	b=hdf5TT/Fr8N5IAp7rkhUBf9Flg6oY3n2NsFfRgnR8Uj8u9dcX0BVRoFXR3nKr4z+Qp83
-	 9vN9X2x2L/6UbPbVvdLlnvgysuI4UR2eajVqT1yUUO7BlBy7JgqNdPCryhTP9u3YzBQFC
-	 a44VIanyEsyNLT/iOUuP2tcgI7weKn9cQE3vbiPVsihblciYi4Vfh39krKORRMVMp5L8E
-	 SxzWeCYhiz4HXr25yVXr/pI6zcr6mUTAcPqCgEHyKBd5Uf7oonJhDLUyemPp5VwESlB5y
-	 bNiSeTqsiGrBtkKYzDAzt5g6jctKjomkSKhmk6BH1KR366IVsIx5+bOKCl1pWVyMIcA==
+	bh=A4vJoUTbNTo/5crNqkWcNQoKzSRdLE1R9oN9a7tq1wY=;
+	b=s5F4/L+xKKLfhKCtA+A31QFD7RA+j3r3QKJnaEqlu7ezBd/lq0aQ+QPc0Ui4E3SPXNRK
+	 OSRTr3OPOLc7+PJf39si6eVIfa1O7ye8wWAcvzrfrwPmFH3Mt1xdrwJjnIaSUZbPW+EaH
+	 60pKx7n1aLsn2RPvzfmhP/oI0BbA4TvwDTS6mqjq8z6rChgbCtmE64IKHs0Z5oQ4UFtsY
+	 FSNxK8AcPK2T7gQGj0SYnTSpMnPwBvYmj9TEp0MqyvCFeNXFkTioFA0mnMyz6kewDYzLc
+	 9qPfvwVXE3n9AlzI+W+yHbwg5pzGzQPH/dytA+/GWkkpQ5k+ZOA1VUmgQOhTKSRB60A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=EHvgNETp;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+Xl6mnem;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=EjMZvDdt;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=48sBRI6C;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E2D9606A339;
-	Mon,  7 Dec 2026 10:42:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E2D9606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8516606A68F;
+	Mon,  7 Dec 2026 10:42:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8516606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=EHvgNETp;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+Xl6mnem
-Date: Mon, 07 Dec 2026 10:41:58 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=EjMZvDdt;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=48sBRI6C
+Date: Mon, 07 Dec 2026 10:42:00 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796640120;
+	s=2020; t=1796640121;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=LN1e3CHRb88iAOdCiPvRlcQVtuQZTR31d+RfejbCswE=;
-	b=EHvgNETppRudivAr0tfLTgUqqepwctqAoSO9bPtb0u0WFG35ocZlcJPeyOMnXXkN9qEsIZ
-	H3dVaBKFVYQFuUvZkgLkHx6PBpFc1vpqPXLjQUMtcQ0Y0wGdSnhkaH0fAqzFRVHDKFTBoG
-	jGcSAqxQVjwQuCP8+Zq8D3WyOByzeTfLV45xDgWEMwRafqF6N9aaSvjX8dvdJzErktewyL
-	gICD+fHBP8OPsZdKfDBh9x9l0FyUIAP2eqAurLcWefE3QUvHy01c8mGidrXcSKpl7nT2UH
-	O+ZiC1BEcqe17pji0fv3PoXA8N+5Qi1AcHQVavl4F3fJ8iie6QaDWR5vb/H5og==
+	bh=A4vJoUTbNTo/5crNqkWcNQoKzSRdLE1R9oN9a7tq1wY=;
+	b=EjMZvDdtD6NNorCTRnkjbCj3AJVp3RnxjclXox7AqRRoQ2JtvPkmf2W4KqaZxZ9ijBODD7
+	GvylyCYlAUsjgDW2UZXbfohUF/I07QJNv/OJtTDFN96IJZY8nvFE5GLBLTVU7nzo49qlNB
+	4b7M/SYv7Fze8SE7yju+1OxHZdHEVbCvHqZeAjScIl7OM/VkTWfxdZu559YkBUwYgPKVpk
+	ym1GfTv4jG9KvJQ5NydJNLqGGmh8GuAqiz/d5klB4vPDL0j7mu3e2wmbgS/7WcVmZ5WcdO
+	c65DZz/gWeGd6g+J5vHRP+xd697swI1OCcDTMXobs2BO2qMolSDoFc50rE8jtQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796640120;
+	s=2020e; t=1796640121;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=LN1e3CHRb88iAOdCiPvRlcQVtuQZTR31d+RfejbCswE=;
-	b=+Xl6mnemHEsL4RdhvLNwFmAr6gm2PviB3P19GvwTxrUeTKTx7IgQCts7Qxlugnccf9m8Fx
-	Ybfkjfg7kpgJpuBA==
-From: "tip-bot2 for Andrea Parri" <tip-bot2@linutronix.de>
+	bh=A4vJoUTbNTo/5crNqkWcNQoKzSRdLE1R9oN9a7tq1wY=;
+	b=48sBRI6CNi4gUHYEXnAiX2Sqz8rGYb5L3IS3sTrOicRR7rFMjiFh0WQ5Nodentl6164gRo
+	wAPgJz8plupRnPCw==
+From: "tip-bot2 for Mathieu Desnoyers" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject: [tip: sched/core] sched/deadline: Check SCHED_DEADLINE affinity under
- the rq lock
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Andrea Parri <parri.andrea@gmail.com>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+Subject: [tip: sched/core] sched/deadline: Fix this_bw when a task is changed
+ during a remote wakeup
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
  "Peter Zijlstra (Intel)" <peterz@infradead.org>,
- Ingo Molnar <mingo@kernel.org>, stable@vger.kernel.org, x86@kernel.org,
- linux-kernel@vger.kernel.org
-In-Reply-To: =?utf-8?q?=3C75fb6786e1ccc9ce5326ba8d0089f34ee77bd86b=2E1795115?=
+ Ingo Molnar <mingo@kernel.org>, Juri Lelli <juri.lelli@redhat.com>,
+ stable@vger.kernel.org, x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: =?utf-8?q?=3C889a2d8f954eca0c6651d3859e45ec3078f86201=2E1795115?=
  =?utf-8?q?075=2Egit=2Emathieu=2Edesnoyers=40efficios=2Ecom=3E?=
-References: =?utf-8?q?=3C75fb6786e1ccc9ce5326ba8d0089f34ee77bd86b=2E17951150?=
+References: =?utf-8?q?=3C889a2d8f954eca0c6651d3859e45ec3078f86201=2E17951150?=
  =?utf-8?q?75=2Egit=2Emathieu=2Edesnoyers=40efficios=2Ecom=3E?=
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -84,7 +82,7 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179664011834.2286038.14051120267311575958.tip-bot2@tip-bot2>
+Message-ID: <179664012008.2286038.17987679835101512188.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -94,152 +92,203 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the sched/core branch of tip:
 
-Commit-ID:     9072cd3028f7bc8ccdf74e571e29657a3358242c
-Gitweb:        https://git.kernel.org/tip/9072cd3028f7bc8ccdf74e571e29657a335=
-8242c
-Author:        Andrea Parri <parri.andrea@gmail.com>
-AuthorDate:    Thu, 19 Nov 2026 14:07:11 -05:00
+Commit-ID:     0cb6b49247b786d5733977dd63df8f71887a9e8b
+Gitweb:        https://git.kernel.org/tip/0cb6b49247b786d5733977dd63df8f71887=
+a9e8b
+Author:        Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+AuthorDate:    Thu, 19 Nov 2026 14:07:10 -05:00
 Committer:     Ingo Molnar <mingo@kernel.org>
 CommitterDate: Mon, 07 Dec 2026 11:33:04 +01:00
 
-sched/deadline: Check SCHED_DEADLINE affinity under the rq lock
+sched/deadline: Fix this_bw when a task is changed during a remote wakeup
 
-A task can end up SCHED_DEADLINE with an affinity narrower than its root
-domain when sched_setaffinity() and sched_setattr() race on it. Both
-calls succeed, although each fails when made after the other:
-sched_setattr() with -EPERM, sched_setaffinity() with -EBUSY.
+The this_bw of a runqueue is the bandwidth of the deadline tasks
+assigned to it, running or not. GRUB uses it to compute the inactive
+utilization of the runqueue. When a task wakes up on another CPU,
+migrate_task_rq_dl() takes its bandwidth off the old runqueue. The
+enqueue adds it to the new one.
 
-__sched_setaffinity() calls dl_task_check_affinity() before
-__set_cpus_allowed_ptr() takes task_rq_lock(), whereas
-__sched_setscheduler() runs its admission test and switches the policy
-under a single task_rq_lock(). So both calls can pass their checks:
+Between these two steps, no runqueue counts the bandwidth.
+try_to_wake_up() can leave the enqueue to the wake list of the new CPU,
+and return before it runs. task_cpu() already points at the new CPU. A
+change of the task in that window gets this_bw wrong.
 
-  CPU 1: sched_setaffinity(p, cpu0)    CPU 2: sched_setattr(p, DEADLINE)
+In this example, T is a deadline task. S is another task. It changes
+the bandwidth of T from "old bw" to "new bw":
 
-  dl_task_check_affinity()
-    !task_has_dl_policy(p): return 0
-                                       task_rq_lock()
-                                       admission test passes
-                                       p->policy =3D SCHED_DEADLINE
-                                       task_rq_unlock()
-  __set_cpus_allowed_ptr()
-    task_rq_lock()
-    p->cpus_mask =3D cpu0
+  CPU 0                               CPU 1                       CPU 2
+  T blocks
+  this_bw of CPU 0 counts T
+  <timer> try_to_wake_up(T)
+    set_task_cpu(T, 1)
+      migrate_task_rq_dl()
+        sub_rq_bw(): CPU 0 drops T
+    T on the wake list of CPU 1
+    return
+                                                                  S: sched_se=
+tattr(T)
+                                                                    task_rq_l=
+ock(T): CPU 1
+                                                                    T is not =
+queued
+                                                                    dl_change=
+_utilization()
+                                                                      this_bw=
+ of CPU 1:
+                                                                      - old b=
+w + new bw
+                                      sched_ttwu_pending()
+                                        enqueue_task_dl(T)
+                                          task_contending()
+                                            add_rq_bw():
+                                            this_bw of CPU 1:
+                                            + new bw
 
-The window includes CPU 1 spinning on task_rq_lock() while CPU 2 holds
-it. With one thread narrowing a sleeping task to CPU 0 while another
-makes it SCHED_DEADLINE, 923514, 959547 and 983997 of 1000000 rounds
-ended with both calls succeeding on three boots of a 4-CPU guest.
+CPU 1 then counts the new bandwidth twice, less the old one. Repeated,
+this makes this_bw drift until it underflows. If T left the class in
+that window, switched_from_dl() would take its bandwidth off CPU 1 the
+same way. A task that enters the class in that window would be counted
+twice, by switched_to_dl() and by the enqueue.
 
-Move the check into __set_cpus_allowed_ptr_locked(), next to the
-PF_NO_SETAFFINITY re-check, under the same lock as the admission test.
-Whichever call takes task_rq_lock() second then sees the other's
-result: sched_setaffinity() fails with -EBUSY if p is already
-SCHED_DEADLINE, and sched_setattr() fails with -EPERM if p's affinity
-is already cpu0.
+This needs a wakeup that moves the task, so a root domain of more than
+one CPU, with busy CPUs. CONFIG_SCHED_PROXY_EXEC=3Dy makes such wakeups
+more common. In testing, a task sleeps and wakes in a busy two-CPU
+partition root, and another CPU changes its runtime. The kernel warns
+within a second in each of 8 VMs:
 
-A new SCA_DL_CHECK flag selects the check, and only
-__sched_setaffinity() sets it, so sched_setaffinity() and
-relax_compatible_cpus_allowed_ptr() keep the check and other callers
-stay unchecked. restrict_cpus_allowed_ptr() already does its deadline
-check this way.
+  WARNING: kernel/sched/deadline.c:352 at dl_rq_change_utilization+0x71/0x2e0=
+, CPU#0: wake_race/109
+   __sub_rq_bw(): this_bw underflow
+  WARNING: kernel/sched/deadline.c:316 at task_contending+0x244/0x260, CPU#6:=
+ swapper/6/0
+   __add_running_bw(): running_bw overflow
 
-__sched_setaffinity() clears SCA_DL_CHECK before the second
-__set_cpus_allowed_ptr() call it makes after racing with a cpuset
-update, so the cpuset mask still wins there, as it does when
-cpuset_update_tasks_cpumask() narrows a deadline task. SCA_CHECK stays
-set for the PF_NO_SETAFFINITY re-check.
+Fix this with a new bit, dl_bw_oncpu, that tells whether a runqueue
+counts the bandwidth of the task. add_rq_bw() adds the bandwidth only if
+no runqueue counts it. sub_rq_bw() takes it off only if one does.
+dl_change_utilization() does nothing while no runqueue counts the
+bandwidth. The enqueue adds the new one.
 
-With this applied, the same test ends with both calls succeeding in 0
-of 1000000 rounds on each of three boots, and sched_setaffinity()
-fails with -EBUSY whenever it loses.
+With this patch, none of the 8 VMs warns. deadline_bw_test, added later
+in this series, tests this in params_waking. The Sashiko
+AI review of this series found the double count, and a bit that the
+first version of this patch left set.
 
-The race was reported by Sebastian. The fix was written with the help
-of an LLM.
-
-Fixes: 332ac17ef5bf ("sched/deadline: Add bandwidth management for SCHED_DEAD=
-LINE tasks")
-Closes: https://lore.kernel.org/20261103081149.DuyWNhVe@linutronix.de
-Reported-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
+Fixes: 8fd27231c330 ("sched/deadline: Track the "total rq utilization" too")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/75fb6786e1ccc9ce5326ba8d0089f34ee77bd86b.17951=
+Link: https://patch.msgid.link/889a2d8f954eca0c6651d3859e45ec3078f86201.17951=
 15075.git.mathieu.desnoyers@efficios.com
 ---
- kernel/sched/core.c     | 11 +++++++++++
- kernel/sched/sched.h    |  1 +
- kernel/sched/syscalls.c | 12 +++++++-----
- 3 files changed, 19 insertions(+), 5 deletions(-)
+ include/linux/sched.h   |  5 +++++
+ kernel/sched/deadline.c | 39 +++++++++++++++++++++++++++++++++++----
+ 2 files changed, 40 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 12baf88..4d63530 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -3208,6 +3208,17 @@ static int __set_cpus_allowed_ptr_locked(struct task_s=
-truct *p,
- 		goto out;
- 	}
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index aad923b..4b592b2 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -706,6 +706,10 @@ struct sched_dl_entity {
+ 	 * contributes to the root domain's total_bw. Only meaningful for server
+ 	 * entities (@dl_server =3D=3D 1). Allows toggling the reservation on/off
+ 	 * without losing the configured @dl_runtime/@dl_period.
++	 *
++	 * @dl_bw_oncpu tells if the this_bw of a runqueue counts the task's
++	 * @dl_bw: add_rq_bw() and sub_rq_bw() set and clear it, under that
++	 * runqueue's lock. Not for servers, which keep @dl_bw_attached.
+ 	 */
+ 	unsigned int			dl_throttled      : 1;
+ 	unsigned int			dl_yielded        : 1;
+@@ -718,6 +722,7 @@ struct sched_dl_entity {
+ 	unsigned int			dl_defer_running  : 1;
+ 	unsigned int			dl_defer_idle     : 1;
+ 	unsigned int			dl_bw_attached    : 1;
++	unsigned int			dl_bw_oncpu       : 1;
+=20
+ 	/*
+ 	 * Bandwidth enforcement timer. Each -deadline task has its
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index bb63a1b..33fea0c 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -259,18 +259,35 @@ void __sub_rq_bw(u64 dl_bw, struct dl_rq *dl_rq)
+ 	WARN_ON_ONCE(dl_rq->running_bw > dl_rq->this_bw);
+ }
+=20
++/*
++ * @dl_se->dl_bw_oncpu tells whether the this_bw of a runqueue counts the
++ * bandwidth of @dl_se. add_rq_bw() adds the bandwidth only if no runqueue
++ * counts it. sub_rq_bw() subtracts it only if one does.
++ *
++ * A wakeup on another CPU takes the bandwidth off the old runqueue. The
++ * enqueue on the new CPU adds it back later. A change of the task in
++ * between must not count the bandwidth twice, nor take it off a runqueue
++ * that does not count it.
++ *
++ * The servers track their bandwidth with dl_bw_attached. They call
++ * __add_rq_bw() and __sub_rq_bw() directly.
++ */
+ static inline
+ void add_rq_bw(struct sched_dl_entity *dl_se, struct dl_rq *dl_rq)
+ {
+-	if (!dl_entity_is_special(dl_se))
+-		__add_rq_bw(dl_se->dl_bw, dl_rq);
++	if (dl_entity_is_special(dl_se) || dl_se->dl_bw_oncpu)
++		return;
++	__add_rq_bw(dl_se->dl_bw, dl_rq);
++	dl_se->dl_bw_oncpu =3D 1;
+ }
+=20
+ static inline
+ void sub_rq_bw(struct sched_dl_entity *dl_se, struct dl_rq *dl_rq)
+ {
+-	if (!dl_entity_is_special(dl_se))
+-		__sub_rq_bw(dl_se->dl_bw, dl_rq);
++	if (dl_entity_is_special(dl_se) || !dl_se->dl_bw_oncpu)
++		return;
++	__sub_rq_bw(dl_se->dl_bw, dl_rq);
++	dl_se->dl_bw_oncpu =3D 0;
+ }
+=20
+ static inline
+@@ -339,6 +356,14 @@ static void dl_change_utilization(struct task_struct *p,=
+ u64 new_bw)
+ 	if (task_on_rq_queued(p))
+ 		return;
 =20
 +	/*
-+	 * Check under the same lock that __sched_setscheduler() holds for
-+	 * its admission test, so that p cannot become SCHED_DEADLINE
-+	 * between this check and the mask update below.
++	 * The task is waking up on another CPU, and no runqueue counts its
++	 * bandwidth. The enqueue adds it, with the new parameters that
++	 * __setparam_dl() sets right after this.
 +	 */
-+	if (ctx->flags & SCA_DL_CHECK) {
-+		ret =3D dl_task_check_affinity(p, ctx->new_mask);
-+		if (ret)
-+			goto out;
-+	}
++	if (!p->dl.dl_bw_oncpu)
++		return;
 +
- 	if (!(ctx->flags & SCA_MIGRATE_ENABLE)) {
- 		if (cpumask_equal(&p->cpus_mask, ctx->new_mask)) {
- 			if (ctx->flags & SCA_USER)
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 32f7655..c633741 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -3010,6 +3010,7 @@ extern struct task_struct *pick_task_idle(struct rq *rq=
-, struct rq_flags *rf);
- #define SCA_MIGRATE_DISABLE	0x02
- #define SCA_MIGRATE_ENABLE	0x04
- #define SCA_USER		0x08
-+#define SCA_DL_CHECK		0x10
+ 	dl_rq_change_utilization(task_rq(p), &p->dl, new_bw);
+ }
 =20
- extern void update_group_capacity(struct sched_domain *sd, int cpu);
-=20
-diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-index 92cc2da..ebf21f8 100644
---- a/kernel/sched/syscalls.c
-+++ b/kernel/sched/syscalls.c
-@@ -1243,11 +1243,7 @@ int __sched_setaffinity(struct task_struct *p, struct =
-affinity_context *ctx)
- 	cpumask_and(new_mask, ctx->new_mask, cpus_allowed);
-=20
- 	ctx->new_mask =3D new_mask;
--	ctx->flags |=3D SCA_CHECK;
--
--	retval =3D dl_task_check_affinity(p, new_mask);
--	if (retval)
--		goto out_free_new_mask;
-+	ctx->flags |=3D SCA_CHECK | SCA_DL_CHECK;
-=20
- 	retval =3D __set_cpus_allowed_ptr(p, ctx);
- 	if (retval)
-@@ -1276,6 +1272,12 @@ int __sched_setaffinity(struct task_struct *p, struct =
-affinity_context *ctx)
- 			if (empty)
- 				cpumask_copy(new_mask, cpus_allowed);
- 		}
-+
-+		/*
-+		 * The cpuset mask must win here, as it does when
-+		 * cpuset_update_tasks_cpumask() sets it on a deadline task.
-+		 */
-+		ctx->flags &=3D ~SCA_DL_CHECK;
- 		__set_cpus_allowed_ptr(p, ctx);
- 		retval =3D -EINVAL;
+@@ -2789,6 +2814,11 @@ static void migrate_task_rq_dl(struct task_struct *p, =
+int new_cpu __maybe_unused
+ 		 */
+ 		cancel_inactive_timer(&p->dl);
  	}
++	/*
++	 * set_task_cpu() points task_cpu() at the new CPU next. The runqueue
++	 * of that CPU counts this bandwidth only once the enqueue there adds
++	 * it. Until then, no runqueue counts it, as dl_bw_oncpu now says.
++	 */
+ 	sub_rq_bw(&p->dl, &rq->dl);
+ 	rq_unlock(rq, &rf);
+ }
+@@ -4089,6 +4119,7 @@ static void __dl_clear_params(struct sched_dl_entity *d=
+l_se)
+ 	dl_se->dl_defer			=3D 0;
+ 	dl_se->dl_defer_running		=3D 0;
+ 	dl_se->dl_defer_armed		=3D 0;
++	dl_se->dl_bw_oncpu		=3D 0;
+=20
+ #ifdef CONFIG_RT_MUTEXES
+ 	dl_se->pi_se			=3D dl_se;
