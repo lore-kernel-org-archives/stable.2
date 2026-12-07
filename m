@@ -1,63 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650830;
-	b=1aKbzObDQm566Ln8GfASOyWbg8zdSk6tAIB1YM08RgPsimFF2UhGRaRYTDrf8xIHxpqE
-	 5mQnMG/jWPkJXsMzcY9fDdwypEyrelBaDatpWh2PptpWHJ4bFWKImoSyoHCWT8ckQUr1p
-	 2lnrFJ6DQzFPAHVIIrKARtxY5FwuK0g5AQAAiloOUPaTYu0AXSPs0+hzzAx0/23VFh1Ge
-	 lPvLmukDbr6FE8qDxOcyKsEkQZffCVE5Q6UorjmFHEcQpwqSnhHUtPZ2te7t9ZDic/l9w
-	 dLiJGXWdaDLvDs5bhqCruOaSJ895SW4jPD3c0zRgJBRJMifpC+r4Bo0gbg8JlGa/5rA==
+	t=1796650836;
+	b=iclL9rwZt8lnvzKgnMsHn+p0NrM42xE8lZjUhJmOL+902cn6eq7vyJCdl9QafJoJzqUf
+	 IyMpLnR5CbA5vVhBpvhNgncrGfqn3XgRu6XeOYJppcqIbwExrgmexRNDVdYvCvkrYG6Yf
+	 IKE2jWklXlSFMFlno3NFqe85Gvx2PiHJ3DaRuaifhdLFJSogaJqrVb2KNhocAcKUWY/EY
+	 peBNftEnXqepZBWam9riIHriixnOsxyJLetzFm3LbUspnJdlWq5u4YTNE23gMeIKGlHEC
+	 /H6/3InjL9yKx3Z50H4J3pV4oVnsOndTX84XyyWN0huLlLlCbAYkbjKkO2eBnwxqAig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650836;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+GMLPyjeThfcOStxVHQR7j1NXBarNlf60btdGutVz9Q=;
-	b=N42Y1CUwhdo4l7DBWe7a/bOHfH5Gg3/rMsxDup6JWFeoHNpvAEyDSKvBh94Tf2kiBN7G
-	 43mRkB2IOnVLElZV5Q4vMvMdH7nCvUEgceQPMlJfGc7Q9CrdF5jWvhLnocuKe/AbXtSZr
-	 YXyYWTF62rueO4BHuenwyF5I0ZgU/TOlRnLuEZca+gUh2DCTukyjFsKl8pOv/nhoFqBdS
-	 dE69MRym0K9SV7hT/1LcVgablviEiS6LbnL9LbYwl5vbbyf5djcUeUCaeYXaqvCGudqJX
-	 /Gn5dijjOx+vQIaiDmR96B0UnGNTOuqHDK1RM6q/fAkL0Fcnr2lK9oBblTC82AHgFMg==
+	bh=xvFouyX/n14KBLI65MysT39+hCGkkkPPFFUk9XbcNjU=;
+	b=Z6lvBy940NM7OpRGzFQ2ACJuUa91bzmj7jFNlI7Vujo7BK2YIY5mVltoNyvWHgxoo0dd
+	 BQDEFHAA5rE9WNGM/2S1wv63gohocI68bmFkstVWKuljflLBhvg33eqNpLSBhXweSRJZP
+	 fDAAdtGfJ9YBZ8pW0QQfR/Zwr6PtrXr9ViuPdonIm4mlDoCjaiKElF67AnNBLmyoizMkL
+	 ayjXgca07KCMhVdX5Pk1ZeljW/fKbkVFE2zozxJkEwkhoS/+S8jSvWcrn9GYnYuQHCLFq
+	 JCrsGkNoNgoMs4om8sVHC2eL+tL95krYWlUrjaQeQDDPOi/sM6ngq/RoJbw+gBNDo0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VaJcgjHC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImoPZBJX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2394606A330;
-	Mon,  7 Dec 2026 13:40:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7685B606A68B;
+	Mon,  7 Dec 2026 13:40:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VaJcgjHC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21DE31F00A11;
-	Mon,  7 Dec 2026 13:40:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImoPZBJX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FC171F00A12;
+	Mon,  7 Dec 2026 13:40:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796650829;
-	bh=+GMLPyjeThfcOStxVHQR7j1NXBarNlf60btdGutVz9Q=;
+	s=k20260515; t=1796650836;
+	bh=xvFouyX/n14KBLI65MysT39+hCGkkkPPFFUk9XbcNjU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VaJcgjHCwL0XlXMFrrEe35aodeQqO9nl+3Ff8k0iFuqWJe8G3ei0y/IMgiTdiz2CL
-	 zUVXZ00cwm+NOh9dMNY8vvnPT/XKLNZvI8XFwjmB65MV4//HP+La+0pHwKlngH4YzH
-	 pACk2yZsBkSBF1gAyZ0TYlRHqqSwe2YzE0vvAQaozmpbdgGZvkLNUGhgWh44+u93eL
-	 7bibRFXoBvGUDvm8fXzT/bi/5TT6CYDFGxO+R2bjInikMjZbeMdZstohAOZezHt1AT
-	 ZS3iuAVyCbAWIFVpyZF+L8YJXsI6FWmljjO596X9tRGEZlkFEAUpwV9nbZwsQCEAf/
-	 YZn6D0GKjFkOg==
+	b=ImoPZBJX0GQBWx2IvWJ91ty+o7dmwctUMINcZsxwsfAykQIsxnQDE7sdoSZKSQYsK
+	 CcraE+vr19RPvPqrcBNVc9+oTX7WOGE6aC3mJg4HJ70mC9GPwX1jNeLqPvOuH50JTT
+	 PzJkYis8/ZsE4x2fPX6oPdY5r+XuoF1sn/MMf4QdBiGOy045PLagR/OmuOhEmRxd9/
+	 6mCz7uhSdgXrH4j4zDON0RNXSpv4lAlKBJcqDsJmN6ddWj7t5eNb6yemAYE9zEqQan
+	 KO2cS3bRsFeMGuHTa0eOo5jergp1hp3lHv3FdgBAuVtyPvsbMG33CgJxGZfU5IFukz
+	 xT4QSIF3BcjKw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Manivannan Sadhasivam <mani@kernel.org>,
 	Miquel Raynal <miquel.raynal@bootlin.com>,
 	Richard Weinberger <richard@nod.at>,
 	Vignesh Raghavendra <vigneshr@ti.com>,
 	Gabor Juhos <j4g8y7@gmail.com>,
-	Archit Taneja <architt@codeaurora.org>,
-	Brian Norris <computersforpeace@gmail.com>,
-	Stephen Boyd <sboyd@codeaurora.org>,
-	Andy Gross <agross@codeaurora.org>,
-	Boris Brezillon <bbrezillon@kernel.org>,
-	linux-mtd@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org
+	Kees Cook <kees+treewide@kernel.org>,
+	Abhishek Sahu <absahu@codeaurora.org>,
+	linux-mtd@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 05/10] mtd: rawnand: qcom: Propagate read errors in qcom_nandc_block_bad()
-Date: Mon,  7 Dec 2026 13:38:58 +0000
-Message-ID: <20261207133948.3527519-6-lee@kernel.org>
+Subject: [PATCH 06/10] mtd: nand: qpic_common: Clear and validate last_cmd_desc before submission
+Date: Mon,  7 Dec 2026 13:38:59 +0000
+Message-ID: <20261207133948.3527519-7-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207133948.3527519-1-lee@kernel.org>
 References: <20261207133948.3527519-1-lee@kernel.org>
@@ -72,59 +67,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When copy_last_cw() or qcom_nandc_check_flash_errors() fails in
-qcom_nandc_block_bad(), the error path jumps to err and returns bad
-(initialised to 0), silently masking I/O failures and reporting
-unreadable blocks as good.
+qcom_clear_bam_transaction() resets last_data_desc to NULL but leaves
+last_cmd_desc stale.  If no command descriptor is prepared for a BAM
+transaction (for example after an earlier command descriptor preparation
+error), qcom_submit_descs() dereferences a NULL or freed last_cmd_desc
+when installing the completion callback.
 
-Return the error code directly from both failure paths.
+Clear bam_txn->last_cmd_desc in qcom_clear_bam_transaction() and verify
+it is non-NULL before submitting descriptors in qcom_submit_descs().
 
-Fixes: c76b78d8ec05 ("mtd: nand: Qualcomm NAND controller driver")
-Closes: https://sashiko.dev/#/bug/linux-5c98cd9b-9ee0-4378-82b8-df32f8eeaf66
+Fixes: 6f20070d51a2 ("mtd: rawnand: qcom: wait for desc completion in all BAM channels")
+Closes: https://sashiko.dev/#/bug/linux-94a08e6e-a8e6-46e6-8946-06cefc85646a
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/mtd/nand/raw/qcom_nandc.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ drivers/mtd/nand/qpic_common.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/mtd/nand/raw/qcom_nandc.c b/drivers/mtd/nand/raw/qcom_nandc.c
-index e3e5fcec8166..cf6409280f6a 100644
---- a/drivers/mtd/nand/raw/qcom_nandc.c
-+++ b/drivers/mtd/nand/raw/qcom_nandc.c
-@@ -1030,7 +1030,7 @@ static int qcom_nandc_block_bad(struct nand_chip *chip, loff_t ofs)
- 	struct qcom_nand_host *host = to_qcom_nand_host(chip);
- 	struct qcom_nand_controller *nandc = get_qcom_nand_controller(chip);
- 	struct nand_ecc_ctrl *ecc = &chip->ecc;
--	int page, ret, bbpos, bad = 0;
-+	int page, ret, bbpos, bad;
+diff --git a/drivers/mtd/nand/qpic_common.c b/drivers/mtd/nand/qpic_common.c
+index 72796d612d51..19acc60c2d48 100644
+--- a/drivers/mtd/nand/qpic_common.c
++++ b/drivers/mtd/nand/qpic_common.c
+@@ -88,6 +88,7 @@ void qcom_clear_bam_transaction(struct qcom_nand_controller *nandc)
  
- 	page = (int)(ofs >> chip->page_shift) & chip->pagemask;
+ 	memset(&bam_txn->bam_positions, 0, sizeof(bam_txn->bam_positions));
+ 	bam_txn->last_data_desc = NULL;
++	bam_txn->last_cmd_desc = NULL;
  
-@@ -1045,11 +1045,12 @@ static int qcom_nandc_block_bad(struct nand_chip *chip, loff_t ofs)
- 	qcom_clear_bam_transaction(nandc);
- 	ret = copy_last_cw(host, page);
- 	if (ret)
--		goto err;
-+		return ret;
- 
--	if (qcom_nandc_check_flash_errors(nandc, 1)) {
-+	ret = qcom_nandc_check_flash_errors(nandc, 1);
-+	if (ret) {
- 		dev_warn(nandc->dev, "error when trying to read BBM\n");
--		goto err;
-+		return ret;
+ 	sg_init_table(bam_txn->cmd_sgl, bam_txn->cmd_sgl_nitems);
+ 	sg_init_table(bam_txn->data_sgl, bam_txn->data_sgl_nitems);
+@@ -578,6 +579,11 @@ int qcom_submit_descs(struct qcom_nand_controller *nandc)
+ 			if (ret)
+ 				goto err_unmap_free_desc;
+ 		}
++
++		if (!bam_txn->last_cmd_desc) {
++			ret = -EINVAL;
++			goto err_unmap_free_desc;
++		}
  	}
  
- 	bbpos = mtd->writesize - host->cw_size * (ecc->steps - 1);
-@@ -1058,7 +1059,7 @@ static int qcom_nandc_block_bad(struct nand_chip *chip, loff_t ofs)
- 
- 	if (chip->options & NAND_BUSWIDTH_16)
- 		bad = bad || (nandc->data_buffer[bbpos + 1] != 0xff);
--err:
-+
- 	return bad;
- }
- 
+ 	list_for_each_entry(desc, &nandc->desc_list, node)
 -- 
 2.56.1.915.g69d5ec7298-goog
 
