@@ -1,94 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665258;
-	b=ns4qSEA/HpF1PP20rYG/IAkvO94HXT1V99+UlnB9MfUwYCOQcT+38ybUtW850E80Qy/A
-	 xvkjvvvNrPYV7cWTaYlEC+3FJ9D8ewYKIsacGgqNI9oCfRrHRPY1iWqEpvS9S9P+wd1Wg
-	 IDfqloCDIdHo6KAs0CbjGCS27FVj8fmphxpZsF4Uuz4Zlu+2UxzeEp6uuOUGwHtED30bm
-	 KLiEPRF6yZvgFGqkuhc8F39VbAvs/r8iAxc/yITCKurgRUD7K5KetfKEzW/zC86E67tr4
-	 TbXh5VW0tSm9zte4t40Zy9htwgkCgu3FRdMKKLEMw3/YTAUS2Hr+j8HuGbjOKXn+++Q==
+	t=1796665767;
+	b=uLpmPcVuuk4yFrnY2tp+jluX4k8XhILay3ZL6LFaaRsfmGJgfYFUdWb2AAhsHLdBO/XS
+	 jf1GaEPyYCiulS6uX+V/EH0YVcUV8ztB0xByaRjaXxlb1lK3ObyBadLlZxChEVux5Gmn/
+	 7X7RUUcVZfz+0VAaOJQWiiZAaHdhh+p2tc9MYk9Gqk3i3vMUdKu6aQXvSbiZPYxAX48Pj
+	 FLf44o7VbP/lQ3Ya7wFYnuB45N96pnHQ0pRngIRaE/X+A7p9l9phDNHXBGVf2/R4Ub8Sm
+	 ANq+8xgmEFe7F/jadaEGOpNi/wRNlZcju4gXvCamsTXDlxRXQcxPqWdJP2/knxYWLig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665258;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=w/JXDBBoH3ry7Tr8sRDVKWWuMyrgLa4obYShBI8ssfQ=;
-	b=ldK4bl66wFr3L1szYZRxgDkhsy0GvELs3e3L9dNmTcD8jUiE4bzfyK8vLQinfdg9kIHS
-	 nX/NWM0sNgqStkbUvwahQ5K4YMUbXtqDf8EVlSNF0jDbGdC6cgigkAOyJ69DKAMB1sRGU
-	 fSHyL7lzck2JBVcWfyJ9iskNfMjEXayAZGTRTtRYYiEMnOoWaR/DiQnurxRN5RvQW8SsW
-	 rhnLN9PRlKiQW0ftzPgWkr9/bt4IoqixWTr4ODKrh6XaNdsf8glZ435Gdy2ymFooV2DOA
-	 /DKlyY7nF1WhCuqtkswoLELf3Pg5M9VdcvRZrsCei0yJecaeGpq4Le/bvoAIT8y1zuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665767;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=w2eIdSrCycVDWsniDUAgfCnZ90MMQG8HV77/1Bf2Lgw=;
+	b=bQA7OOCm3O7AfiUsXvb5PjWErKQR2F5x8YIWjtY+lXvTaGFAcZ0nUQyBjSp4i2U1Mw7N
+	 l5swdhAWO4TLwZiMANLrFXbkIZcjUbduqpVkUV62MOa8PkC+IPeJC1Cqzl8G+PYUzqbwM
+	 zjbga95Hif4SZg8+479rQjzD+En8SC8Jc2x+30pkmCuJnLIy0aNUndpBLJbVsu+wnuMVP
+	 rCOLx6+Grp5q15SfrlrpEQBicnipwRhCFB1QFdR8omvnYI2fhQRWsXVqWpNuRHJ31qNok
+	 pg82lJ04zWZjKpN1trLyCJaeeuTypy+1Hjg756H5JszdADfgVURQXkCyw/8BfuD715A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ft6ukUx5;
-	arc=none smtp.remote-ip=209.85.214.226
-Received: from mail-pl1-f226.google.com (mail-pl1-f226.google.com [209.85.214.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h78FwWD5;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A20A606A32D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 17:40:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A20A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCF0606A31D;
+	Mon,  7 Dec 2026 17:49:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FCF0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ft6ukUx5
-Received: by mail-pl1-f226.google.com with SMTP id d9443c01a7336-2f03f3631b2so22739465ad.2
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 09:40:58 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796665258; x=1797270058;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w/JXDBBoH3ry7Tr8sRDVKWWuMyrgLa4obYShBI8ssfQ=;
-        b=uQYNExy2Wnze9y8489CFqI5wFNPWRdT/fKaTmIQ+fe27nfqnTCJhN/ASPHRWvSv5i6
-         Or9c6bU+JVGVyyVyUlPQmOd71HE6lN9/WXaRdhax2Kyg0afYNLr3BVgl7DI2zWIu9n10
-         kfR6pqkIeOKS0iQc3+qnbkachIGpkhfPkuKcpPm7uyX6cBu82oXTi6XT6FvuJWPFG7EB
-         OGYJiEiR2Z4668cgaU2TY6WtqW/EztbF9iugY36QiyHwp/bjZJd0l20teVzM/tVxAgZc
-         6VWN0g4P6GdJQ7nHWihveB5HLC5MRp9SMN7JKOGi9XEWsZzOSeEdRoDXMgcxrrJS9Rav
-         LJ7Q==
-X-Forwarded-Encrypted: i=1; AL+hErHOd1RlOO+LFqZOUwi7K8M12ODrFZgPpn60Kqag/4qbHfDjjfm8mnqzx6X8cCaMU5VmU+n72CA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPqW4MmGoZ3gbkd7XO3jUAllVVL7hRgt7ntVFqDh29Aj8os77K
-	NbtOnK1bSnWsqAo9oLn2lcNZVsANn4WMuLHC9xLMVaRlA94+/hCdsgg/kmUFWCwrdBxO8i1aPNq
-	ZF/xsoUfAzrvH0bMMznNPfjtDJ2Cnmo72QoRIpwTUzPlQ9hftv5GPDxB7AnR6QxVYKG9fqTRzhE
-	uS4t/YQltd2CALHgpxeGnbvqdOWEN2O5dITy4PQTuuPB/OWGgtPLEK1h4pJnBhSOf+6MhAYYp/p
-	qJMxgCC+zef
-X-Gm-Gg: AZFdTZfLhhEHwlFb3LZbHPOvSvRNT98q3reVaA+XgCO9KiM8nYI/Gbl9/Gv3VqyA79s
-	1zC2PtqqxLhSjoLWkUSn3QXAUxD4iW4QNjeYzbx1Ui9oLGlvN/gs1SNaYl7hsjS5MYnYLZIIwvU
-	eHn6c4oDG60B9TKvE6dN8ZRVU38ASodw03L53WFbY26fX7swmfQhRdl4BU/XFS+bXd2h28uuuPZ
-	GNi5XeI+b33wBGf2zSm3HnwJv1u3ez5IUGPmm0K2VrGrUtXsx6u5THWAH1wJ7CkeDSSuPofVA6w
-	JniISjQCR/R/VLWl+xXKu3JFfyfHshcPIAXfyEabB2y49uSSseaTdkj7wSJjCfeb/8ginRhamzA
-	JtTr3S+B+lsF1NIrCmZHGvdLUqD8AJZ12b+y+XnO8QuZLo8vIlPoY2jggxCKfBOE4yLBEk056Lz
-	YmFiFRhe3QxGTrDmNP647lKPs71UY9UFmjYbunVAA=
-X-Received: by 2002:a17:90b:3886:b0:3b5:728d:2d22 with SMTP id 98e67ed59e1d1-3b5e0622ca4mr8997549a91.31.1796665257610;
-        Mon, 07 Dec 2026 09:40:57 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b84bd644acsm93340a91.8.2026.12.07.09.40.57
-        for <stable@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 07 Dec 2026 09:40:57 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-862a2ece202so4089036a34.2
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 09:40:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796665256; x=1797270056; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=w/JXDBBoH3ry7Tr8sRDVKWWuMyrgLa4obYShBI8ssfQ=;
-        b=ft6ukUx524xrGkNZZaL1ktmGRCxsJIqwVngA553x1gVYt3jYR7sEI57N09jw1/pBoZ
-         mFW3NHvjxL6ONn9urIutsc8svnG1NXYAWR5X0nIvjCz/w5mbjVsaPYxzMUkOEWEJJG7Q
-         5Bl5MY2d+wrGzt/PQ0u09kRx03KbuqWVMx+L8=
-X-Forwarded-Encrypted: i=1; AL+hErHVzT4XCFgmWW5LoKZ0dpsqsn7Esy0kd5F5F4kogtxJdRsXgROAei0guM/XpSgH56r4sBBArjE=@vger.kernel.org
-X-Received: by 2002:a05:6820:1c87:b0:6f9:4f1b:3987 with SMTP id 006d021491bc7-71bf208be87mr8520632eaf.59.1796665255949;
-        Mon, 07 Dec 2026 09:40:55 -0800 (PST)
-X-Received: by 2002:a05:6820:1c87:b0:6f9:4f1b:3987 with SMTP id
- 006d021491bc7-71bf208be87mr8520620eaf.59.1796665255477; Mon, 07 Dec 2026
- 09:40:55 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h78FwWD5
+Received: from smtpclient.apple (unknown [219.143.180.254])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7008ffa5f;
+	Tue, 8 Dec 2026 01:49:20 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,176 +48,138 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261207115153.2995616-1-lee@kernel.org> <20261207115153.2995616-2-lee@kernel.org>
-In-Reply-To: <20261207115153.2995616-2-lee@kernel.org>
-From: Selvin Xavier <selvin.xavier@broadcom.com>
-Date: Mon, 7 Dec 2026 23:10:43 +0530
-X-Gm-Features: Aa3M54rEDxWehQXE4wTEdTf65QAxU2WAsrfFxAay7j6uW70WyGPhRa42Yu0SZ1o
-Message-ID: <CA+sbYW3q49U0_RZp_MM4bK3qweYkjHAiy-4o-iO4Zd2zus_qXQ@mail.gmail.com>
-Subject: Re: [PATCH 01/10] RDMA/bnxt_re: Validate SGE count in bnxt_re_post_srq_recv()
-To: Lee Jones <lee@kernel.org>
-Cc: Kalesh AP <kalesh-anakkur.purayil@broadcom.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	Leon Romanovsky <leon@kernel.org>, Devesh Sharma <devesh.sharma@broadcom.com>, 
-	Doug Ledford <dledford@redhat.com>, linux-rdma@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="000000000000647a3906620ebabe"
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] power: supply: ds2760_battery: init monitor work before 
+ registering
+Message-Id: <5384F193-5A90-4F10-AAD2-D119D3E80C9A@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 01:49:10 +0800
+Cc: linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: linux-pm@vger.kernel.org,
+ Sebastian Reichel <sre@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa2519fdbe203a1kunm44fc6887123b78
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHUsYVh5DQkhCT0pOS0xOTVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSkJVSk9IVUpDS1VJTk9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	JDQ0xVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=h78FwWD5rmtyV8CybWt5O6ogUZuA0pNVDP3kJ3cHmFzlRScrdm1kma93C8Wx2E4iiMH5rvcM2pjwh2p4CblXXWnevjtxiLycPTVPZIKumBe4Ej8GguHLBgiLzv0d8waRl52yAxvCzFiBA2+8YWZwqS/UKvoVJRq9VS4MTXOYyCI=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=w2eIdSrCycVDWsniDUAgfCnZ90MMQG8HV77/1Bf2Lgw=;
+	h=date:mime-version:subject:message-id:from;
 
---000000000000647a3906620ebabe
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+w1_ds2760_add_slave() registers the battery with
+devm_power_supply_register() before it calls INIT_DELAYED_WORK() on
+di->monitor_work and assigns di->monitor_wqueue.  Once
+__power_supply_register() has incremented use_cnt,
+ds2760_battery_external_power_changed() is reachable: a
+power_supply_changed() on a supply that the battery is declared to be
+supplied by runs it on the system workqueue, and it calls
+mod_delayed_work(di->monitor_wqueue, &di->monitor_work, HZ/10).
 
-On Mon, Dec 7, 2026 at 5:22=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
->
-> bnxt_re_post_srq_recv() copies wr->num_sge entries into the fixed-size
-> stack array wqe.sg_list without validating wr->num_sge against
-> srq->qplib_srq.max_sge.  Posting an SRQ receive work request with more
-> SGEs than supported overflows the kernel stack.
->
-> Reject negative or oversized wr->num_sge values with -EINVAL and set
-> *bad_wr before calling bnxt_re_build_sgl(), matching bnxt_re_post_recv().
->
-> Fixes: 37cb11acf1f7 ("RDMA/bnxt_re: Add SRQ support for Broadcom adapters=
-")
-> Closes: https://sashiko.dev/#/bug/linux-226287cf-d29a-408d-acc1-de866781e=
-4c7
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/infiniband/hw/bnxt_re/ib_verbs.c | 7 +++++++
->  1 file changed, 7 insertions(+)
->
-> diff --git a/drivers/infiniband/hw/bnxt_re/ib_verbs.c b/drivers/infiniban=
-d/hw/bnxt_re/ib_verbs.c
-> index 92d8995b5895..2237d6d37280 100644
-> --- a/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-> +++ b/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-> @@ -2394,6 +2394,13 @@ int bnxt_re_post_srq_recv(struct ib_srq *ib_srq, c=
-onst struct ib_recv_wr *wr,
->                 /* Transcribe each ib_recv_wr to qplib_swqe */
->                 wqe.flags =3D 0;
->                 wqe.num_sge =3D wr->num_sge;
-> +               if (wr->num_sge < 0 || wr->num_sge > srq->qplib_srq.max_s=
-ge) {
-> +                       ibdev_err(&srq->rdev->ibdev,
-> +                                 "Limit exceeded for SRQ Receive SGEs");
-> +                       rc =3D -EINVAL;
-> +                       *bad_wr =3D wr;
-> +                       break;
-> +               }
-Similar changes were done in 7.4 cycle (commit 1894ed9a664d). Only the
-wr->num_sge < 0 is missing in the commit. Can you update?
+If that happens before INIT_DELAYED_WORK(), __queue_delayed_work()
+warns twice and the timer is dropped because it has no function yet,
+so the notification is lost.  If it happens after INIT_DELAYED_WORK()
+but before di->monitor_wqueue is assigned, the timer is armed with
+dwork->wq =3D=3D NULL and, HZ/10 later, expires into __queue_work(),
+which dereferences it:
 
->                 bnxt_re_build_sgl(wr->sg_list, wqe.sg_list, wr->num_sge);
->                 wqe.wr_id =3D wr->wr_id;
->                 wqe.type =3D BNXT_QPLIB_SWQE_TYPE_RECV;
-> --
-> 2.56.1.915.g69d5ec7298-goog
->
+ BUG: kernel NULL pointer dereference, address: 00000000000001c0
+ RIP: 0010:__queue_work+0x96/0x970
+ Call Trace:
+  <IRQ>
+  call_timer_fn+0x125/0x3b0
+  __run_timers+0x30f/0x560
+  run_timer_softirq+0xa7/0x120
+  handle_softirqs+0xf8/0x570
+  </IRQ>
+ Kernel panic - not syncing: Fatal exception in interrupt
 
---000000000000647a3906620ebabe
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+The window is short, but it is open on every attach of the battery:
+whenever a w1 bus search finds it and whenever this module is loaded
+for an already attached battery.
 
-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
-zJH6Ivyz2skA36zh/px/UmF2ORX4Y0CY6GtU8/vxuN2j4rd2medlyifwALUm+KI3SsD782IwKLCf
-8bNhYGiw4YxsbyX7dV7O4SNQc5U9ktrSKH3D4SuTnK/xdjca5PiNI2NTcBVmP7+u2bvVLdRqISop
-9dpRkJ6xxhGJjxakljIxHdcZLXltxX4YM0Onf3agcjY3boIqnVlDjBwSZX674ZU+YVrcIlcRcqs/
-W83e6PmIRFwpkKOhuLNKSpW5mZoEQdpnxGwE9U7qLGECAwEAAaOCAd4wggHaMA4GA1UdDwEB/wQE
-AwIFoDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDov
-L3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5Bggr
-BgEFBQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUG
-A1UdIAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUF
-BwIBFiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDag
-NKAyhjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJQYD
-VR0RBB4wHIEac2VsdmluLnhhdmllckBicm9hZGNvbS5jb20wEwYDVR0lBAwwCgYIKwYBBQUHAwQw
-HwYDVR0jBBgwFoAUACk2nlx6ug+vLVAt26AjhRiwoJIwHQYDVR0OBBYEFJA9fV7cOoiN64ws5XPC
-J5qtayo5MA0GCSqGSIb3DQEBCwUAA4ICAQBFCIF4AxAiXVz6gX5YfFEbIYtbGFifcfe+QGc5cfac
-CSzIrQWUPXAYAef3G5WouD2AKwa2tPGJgK2L7n1r2W4NIvr93588EDVnGgfMfWaFsB8VlLsPlH8Y
-fLfaTdN3OQPnFFp54yK9wv8AtTIiTQcailMw7QX5x5GE6HVZElxf0V0Ljc2NrUQLoYzHzAU+sysl
-6JQzomxjIfuXiIiUfmnWQdhO95kQchRdOUAaguLTV+RRfPZ1p54dRmgGEpJtzjGLdsrLkZ2rCN5j
-cOTTXyxJmvlgm9jfT0Uy5SOPHdq1jtZbQyXrNT4fQ07Odmq3xQCUTi+a59IiC+6V7nFJ8zyCSk+p
-n/iGouvun/owYzTmFxB6sVLWZcaWz2Ufcm7b6nOYV+pwUS/n6+6oFRKmGLrl0CRCF0AOph5p81aV
-kgKuS5oXBoDefJfjKHuu5lJVelBx3n++iMGMW9FWFmXErCHy2d+L42Raai5X2PL8jAmh+lpPRDX4
-CT9jL6xWM5QkCBtxyVKuxGxxUY2wczmVcQ1nGh9mGghI04Scs4OtE8Qh9LMOe2PXzxcV6lpF+yay
-B3fwJWxl7miwNFjWuu9M6Z+rcjm3JF5srcAu2fp/VzQD4AE5Kq7ywukMvlU4Y3X2t+D2eU1DH8pk
-c8mM1CtQWfWUboaoLABVmYmYfihDvTURkzGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAX
-BgNVBAoTEEdsb2JhbFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1F
-IENBIDIwMjMCDDy76dRYp65lyF2c4zANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQg
-D18A8WhNiwdxpGoCk0qt1z3hFxB6v6AMEdCalym5hq8wGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEH
-ATAcBgkqhkiG9w0BCQUxDxcNMjYxMjA3MTc0MDU2WjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFl
-AwQBKjALBglghkgBZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzAL
-BglghkgBZQMEAgEwDQYJKoZIhvcNAQEBBQAEggEAtCe2BWHHPt3MDtdO53KBX66rWY2VROab2xnx
-88mTGZ6xGc7rhgTTA7uGBCyoidPcVEjLPk16O+0e2I77dk3e8Y0Kl6r9/nYcFpfZPdLhcXNTQ4tb
-OjdgP593NL+URqEf38afMFH7NYprWg3i0lOsC+7RU65+2hTm/3J+z+yhr9RLOLG48nv73K5s11Y/
-rAB+MOj3WiGZ9ml678bcDUWWpCAqkkt2esruIXvC+BEob0SKnp9EjFZkEFkMWDpL7z6XVuXhHGZu
-aMjLtDVxTbdu9pb2AeFXSbKVbSIlFG7Xb75Eqqwlc6+0wTtkgN/NqP41GYKxXSwYKSyiYvn51MQG
-oA==
---000000000000647a3906620ebabe--
+Set up the delayed work and allocate the workqueue before registering
+the power supply, so that the callback always finds both in place.
+The error paths are unchanged.  If the registration fails, the
+workqueue is released by w1_ds2760_remove_slave(), which the w1 core
+calls when the slave is detached, whatever add_slave() returned.
+
+Fixes: fe0e3153acfe ("[BATTERY] 1-Wire ds2760 chip battery driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested on v7.3 in QEMU (2 CPUs, KASAN, lockdep, DEBUG_OBJECTS_TIMERS)
+with an out-of-tree w1 bus master stub that presents one DS2760 and a
+charger power supply whose supplied_to names the battery.  The probe
+thread was held with a kretprobe while power_supply_changed() was
+called on the charger from the other CPU:
+
+ held after devm_power_supply_register():  WARNING at
+   kernel/workqueue.c:2606 and :2608 before the patch (4/4 with an
+   8 s hold, 2/2 with 80 ms); none after (4/4, 80 ms hold)
+ held after alloc_workqueue_noprof():  NULL deref and panic before
+   the patch (4/4); none after (4/4)
+
+With an 8 s hold after devm_power_supply_register() the patched
+driver oopses in ds2760_battery_work() instead: the hold also stops
+the probe thread before the store to di->bat, and the monitor work,
+which runs HZ/10 later, then finds di->bat =3D=3D NULL.  A notification
+after the probe has finished is harmless with or without the patch.
+On master the patch was only applied and checked with checkpatch.
+
+A reproducer is available privately on request.
+
+The conversion to devm-managed resources posted in August
+(Message-ID: 20260813004113.29943-1-skunkolee@gmail.com) keeps the
+registration ahead of the delayed work and workqueue setup, so this
+ordering is not changed there; the two patches touch the same lines.
+
+On the unmodified driver at v7.4-rc6 (292ac9b693fa) the bug still
+reproduces: 6 of 9 QEMU runs hit the target signature (WARNING at
+kernel/workqueue.c:2715 in __queue_delayed_work), using the in-tree
+ds2760_battery.ko from that master tree unchanged.
+---
+ drivers/power/supply/ds2760_battery.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/power/supply/ds2760_battery.c =
+b/drivers/power/supply/ds2760_battery.c
+index 49184fce26ea..1c5a2bba4846 100644
+--- a/drivers/power/supply/ds2760_battery.c
++++ b/drivers/power/supply/ds2760_battery.c
+@@ -692,6 +692,13 @@ static int w1_ds2760_add_slave(struct w1_slave *sl)
+ 	if (current_accum)
+ 		ds2760_battery_set_current_accum(di, current_accum);
+=20
++	INIT_DELAYED_WORK(&di->monitor_work, ds2760_battery_work);
++	di->monitor_wqueue =3D alloc_ordered_workqueue(name, =
+WQ_MEM_RECLAIM);
++	if (!di->monitor_wqueue) {
++		retval =3D -ESRCH;
++		goto workqueue_failed;
++	}
++
+ 	di->bat =3D devm_power_supply_register(dev, &di->bat_desc, =
+&psy_cfg);
+ 	if (IS_ERR(di->bat)) {
+ 		dev_err(di->dev, "failed to register battery\n");
+@@ -699,12 +706,6 @@ static int w1_ds2760_add_slave(struct w1_slave *sl)
+ 		goto batt_failed;
+ 	}
+=20
+-	INIT_DELAYED_WORK(&di->monitor_work, ds2760_battery_work);
+-	di->monitor_wqueue =3D alloc_ordered_workqueue(name, =
+WQ_MEM_RECLAIM);
+-	if (!di->monitor_wqueue) {
+-		retval =3D -ESRCH;
+-		goto workqueue_failed;
+-	}
+ 	queue_delayed_work(di->monitor_wqueue, &di->monitor_work, HZ * =
+1);
+=20
+ 	di->pm_notifier.notifier_call =3D ds2760_pm_notifier;
+--=20
+2.43.0
+
