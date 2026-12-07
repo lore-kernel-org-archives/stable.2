@@ -1,60 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648380;
-	b=hBRTu053lsCOnDZI2bs3ne0n4F+Bc3clGI+twlRB9qO/HHBOph6m8Hu+9HDZ+Ywe91Sb
-	 3n/ucMLbBy1k6uKk0JF9SGyi0DFvLVBfkv38sDxlBGgfp79/QeCRSIGafXbiSggGYpd9o
-	 W1xEV+cR+0apFZrgWcWnvesI979Y5+2h+uxbMaUQhLxYfynLudx+ukKfTI+RjplbuZ89k
-	 IK81nB9HL4E5jwEekK2iA0pC65c2Q01XxPm8xiQFUgyIBT+UabIGJpRxAkxSdcMtnroHs
-	 O5dvbUDWxNRXaWmP5E9IJxOjVJu94boBgv8q95/H/C7+v10HhDL9xwD1eU8kV6PQnMg==
+	t=1796648519;
+	b=NTM+JDCqUw2Il3RtofoWR1cnfNabfRsHDPZTrcIhBqIAaolwUctb20Eo+77KfE8OZQrq
+	 /XYbRwDrpOtsg6Ift0bjbl3cWeyGH7dWBozQEY/dnmBQITDjpGI0QsklibliN13B16WwD
+	 op8Dbo/XBexAdUzoSHy/0nMOUltyfMwD9Vwt/OKp6Dpw5QfptMv4HvmdHOd8Ah3yos6bb
+	 uHkac+LroK4wYJN5voj4oprlcUjtXRIJ1wi4pPFmBtWKnA6Sf9pxoTuvPxL3thPsXcpKQ
+	 YzqyeL5ec9u9amjkgXILokIgt7QEvZAhyN5lLcPcuIgpU7ndP5ZPRkx9eUDrUL9uLCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648380;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=KMFHwpZQDfaEFOu6NeD78l/blGUI6M5rPlFmTTQEP8o=;
-	b=vUylH08xnVlTCu9zjgl0dms1XWqBICR5RcUehxG9CmW0hSoyeLCf9E7kg0AU7U+5Yosj
-	 CqBL/0BndtJsLPwdYZidSweHHDQfB6hcMsGfqU/xg2mMy1eSeGMKoLzQzfDmXbP62DpDi
-	 EiPYJHjxqv1BsbcpzeSbo+nr6e7rujCoeaHua1osYN6RYViPUSFrbVqWAvcfyAju1SEWR
-	 xjlEuUbyPOEZZA2KtrNd67VFQyAbbKl4Z8JPlYbEErJL7c7CT/3av6V/WBbIVsGECxuRq
-	 kfOfWZc9irksP7Q1itCx2svQ9tkjUoqmdfN9pyO1MAeOHNN20+CGVnRQpws+BCUCQTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648519;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
+	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=YvmzW1AKbIitbY4s8oJGdS6oIqQ4h81zPlAQH1XghDo=;
+	b=WxEiA3gNiJrDg5nPIVmgZsYQfpoaKAnIuV9qbzXO8VuicjDLNLPL8o9fSjsYe4cjTCA8
+	 2xm/a/49zO9GQ71JdYqXefFdQEpwwln/gAKlY6dJcv+EtcQKPxFZckdX9XEwBdMWJx3wn
+	 ND8WIuRI7bY7S433Ckl3OQ5/jnW+9DzTCW0J4zKINtw+Q68S73DHOgPQ454tD51qOpN4A
+	 pCgP+k5p8bdVCf4YWgGLRot38EcwkyjZNGaEbt/kL3q/5sVTqTQPjeq3MAqqaRpdfocLC
+	 n3fjWpkuYuxBERT3Iuw4GWnuQgf/l4mqeYyz7/+qECBSNoJuaScsa+eTdK9ldglxB+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h/Faf9CB";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EdGEniab;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92FEF606A31D;
-	Mon,  7 Dec 2026 12:59:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF798606A31D;
+	Mon,  7 Dec 2026 13:01:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF798606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h/Faf9CB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A093A1F00936;
-	Mon,  7 Dec 2026 12:59:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648380;
-	bh=KMFHwpZQDfaEFOu6NeD78l/blGUI6M5rPlFmTTQEP8o=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h/Faf9CBcvSGYZXxDxmCN/YZnNOrO/LzD6POI5XEjeLQPPn74XQLzlbIfEC1Pl2yn
-	 L2TsIXiUtbvu7XB6aDHP2k94hjVdKgUB80ShbDZY58JHdHRFOdufHLJPnnqKGjVHNG
-	 TqoNxfk8VFRCG+Tq6rTWW+J8LMtNUAmBVjofGsj+VapH2zlYqRwU3evrBufhbIRoH+
-	 K8GatU7KtshL+mROkhJG4AHCfBj1XESqqXMbtz6rJXnXdDJHYEiewqKMhDjrzTpCSf
-	 STbK2Icdb1oBnh88MvoQSsIg8eEJA+yi5WTT2A31VqZ/PuOThQGDW0CuyA7ihblbgB
-	 RZH3j200Y8jRQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Abramo Bagnara <abramo@alsa-project.org>,
-	Benny <benny@hostmobility.com>,
-	report to <alsa-devel@alsa-project.org>,
-	linux-sound@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 9/9] ALSA: cs46xx: Validate capture hw_params before binding hw_buf
-Date: Mon,  7 Dec 2026 12:57:39 +0000
-Message-ID: <20261207125829.3434236-10-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-In-Reply-To: <20261207125829.3434236-1-lee@kernel.org>
-References: <20261207125829.3434236-1-lee@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EdGEniab
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796648519; x=1828184519;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=YvmzW1AKbIitbY4s8oJGdS6oIqQ4h81zPlAQH1XghDo=;
+  b=EdGEniab+oNsL1gHiYENm5HLig9Uy4OxQabL28jXy4ithg5IY23hnIG6
+   fS23K35CArJhek/MYtPXY7yXyn4TFv6r/qmAgD+vRLR3Wdp21X+yEos1u
+   BYMgGdRtuA8kjHpbwTSeBPTBXoyBiRP9xtcwRywSP8JYQ13/88ZALIdEQ
+   RCJd0X9BpcYCytmoCd5OnaD6uCF4ZBjoLKmDCna35ttpmIiWB1WmKhXeT
+   g3RfV3Ma4LWuGKe1mL25wPiFnTw3u6z+vbDzOvlknpnHFrvN5yd7CF2FG
+   pFBevp1IgfCLZWRqgmSoH0xwypQ6Kz+EESgpW8Xw4eJnV37DCqm+F6DK+
+   A==;
+X-CSE-ConnectionGUID: 0kRdslgqSX+GH2y6358MzA==
+X-CSE-MsgGUID: ZpYCDtO5Rj+08aztsNDtDw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5447331"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5447331"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:01:42 -0800
+X-CSE-ConnectionGUID: +Lr51EXFRoeWZlfq2k9SXQ==
+X-CSE-MsgGUID: fSmEmQmDRSKgbAOFGvAqcw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14714373"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.228])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:01:40 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+	by kekkonen.fi.intel.com (Postfix) with SMTP id 3D94511F8C5;
+	Mon, 07 Dec 2026 15:01:38 +0200 (EET)
+Date: Mon, 7 Dec 2026 15:01:38 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: yusuhao <ryusoohow@gmail.com>
+Cc: Bingbu Cao <bingbu.cao@amd.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Tomasz Figa <tfiga@chromium.org>,
+	Qingwu Zhang <qingwu.zhang@intel.com>, linux-media@vger.kernel.org,
+	stable@vger.kernel.org, yusuhao <2025461029@korea.edu>
+Subject: Re: [PATCH] media: ov2740: release OTP buffer after NVMEM removal
+Message-ID: <axauMmPpvliIKysF@kekkonen.localdomain>
+References: <179646974929.118577.2587417512317364517@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,47 +85,36 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179646974929.118577.2587417512317364517@gmail.com>
 
-snd_pcm_hw_params() invokes the driver's hw_params callback before
-updating runtime->periods.  snd_cs46xx_capture_hw_params() tests the
-stale runtime->periods instead of params_periods(hw_params), allowing a
-reconfiguration from 2 periods to a larger buffer to remain bound to the
-PAGE_SIZE hardware buffer and read out of bounds.
+Hi,
 
-In addition, snd_cs46xx_capture_open() does not constrain
-SNDRV_PCM_HW_PARAM_PERIODS to an integer, so a fractional period count
-in (2, 3) still reports params_periods(hw_params) == CS46XX_FRAGS while
-requesting a buffer larger than chip->capt.hw_buf.bytes.
+On Sat, Dec 05, 2026 at 11:22:29AM +0000, yusuhao wrote:
+> From: yusuhao <2025461029@korea.edu>
+> 
+> The OTP buffer is allocated on the first NVMEM read and retained as a
+> cache.  It is allocated with kzalloc(), while the containing nvm_data
+> structure is managed by devres, so the buffer is not released when the
+> sensor is removed.
+> 
+> Register a devres action before registering the NVMEM device.  Devres
+> releases actions in reverse order, so the NVMEM device is unregistered
+> before the cached buffer is freed.
+> 
+> An AI assistant found this leak and drafted the fix.
 
-Verify that params_periods(hw_params) == CS46XX_FRAGS, that the buffer
-size equals CS46XX_FRAGS whole periods, and that it fits within
-chip->capt.hw_buf.bytes before binding chip->capt.hw_buf.
+You'll also need to review the output before posting a patch.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Closes: https://sashiko.dev/#/bug/linux-b7b15499-bf4f-4fd2-888f-56e326b8dbd2
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- sound/pci/cs46xx/cs46xx_lib.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> Fixes: 798f1a6b0efc ("media: ov2740: only do OTP data read on demand from user")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: yusuhao <2025461029@korea.edu>
 
-diff --git a/sound/pci/cs46xx/cs46xx_lib.c b/sound/pci/cs46xx/cs46xx_lib.c
-index 7d96a2b15946..8dfd30174bfd 100644
---- a/sound/pci/cs46xx/cs46xx_lib.c
-+++ b/sound/pci/cs46xx/cs46xx_lib.c
-@@ -1254,7 +1254,10 @@ static int snd_cs46xx_capture_hw_params(struct snd_pcm_substream *substream,
- #ifdef CONFIG_SND_CS46XX_NEW_DSP
- 	cs46xx_dsp_pcm_ostream_set_period (chip, params_period_bytes(hw_params));
- #endif
--	if (runtime->periods == CS46XX_FRAGS) {
-+	if (params_periods(hw_params) == CS46XX_FRAGS &&
-+	    params_buffer_bytes(hw_params) ==
-+	    params_period_bytes(hw_params) * CS46XX_FRAGS &&
-+	    params_buffer_bytes(hw_params) <= chip->capt.hw_buf.bytes) {
- 		if (runtime->dma_area != chip->capt.hw_buf.area)
- 			snd_pcm_lib_free_pages(substream);
- 		snd_pcm_set_runtime_buffer(substream, &chip->capt.hw_buf);
+Is that how your name is spelled?
+
 -- 
-2.56.1.915.g69d5ec7298-goog
+Regards,
 
+Sakari Ailus
