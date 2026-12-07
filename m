@@ -1,111 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.57
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796652283;
-	b=U/JG6cj83g93kJbkE26xa4m4qiaKLuxHhqmx9ELEpOMx12Bgz0bubw5hu1qO548OoARl
-	 u0BUZ1ijjk+X7UvbNTlFkNuS1fLNF/vV7GkGGherY6WVNrXXqsS1I6MFbf6D7ZJKoApzQ
-	 7VcPVl0OdhUJBgH7QODIpdpWCTvNVcQ0wHB6wk1dR3GTgW669Ucyb19U4PE4d+4fo//Lh
-	 Bbh14biCTtHdZI/APd0MMWVGuYULEWqDW+PKCwBBNPr0fyfoiCL69Ay8gY5BbcfUv+aG+
-	 GcA0c7RkvYvDe9GSXEUrDHldbQpSYuTbrLm0E52a8qiLA6oSz0mD9+T1baVT82LkckA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652283;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=titXRTOKTPr50gcAr9kWJRdhaapJ2ONIZbQkXl/+7FQ=;
-	b=VM7endWBGa6inAqKyMjqaaXuHZg3b32p0f+mqsDVGqTacWpDRE/MJi6fy+MfxoVO9Hj/
-	 6Rk3cgD9zMyx0fdj9hby/wiSuyNiwnFEfPNR/OSvQ/3zgA64C5E0F/mIwnr4YDuA21Z2L
-	 raSDVnqMO6oYSyFDgs+OAayWwbfBlHoCVqrwBLnfdxpZIG8p8cFdlRiHJAkveZIjHm7A1
-	 r00YfzYMbfFhmYixli82MvLyOlAbvqN/TIDPXvVUWk1vn9MX4+8V7XL3LUI0j+LgKNrf8
-	 WHpqSBB4fwIFzwGk0LHV8bkeeza9j6EFQ9sZoOIFefB52TyIbCkNapmgC+LHh6pTDqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="JCgirVs/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.57
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012057.outbound.protection.outlook.com [52.101.53.57])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796652581;
+	b=racdnJKxOkoREBuIbhNy0hVjoiiB1r90M4ApXoFfD+BMznl8q8WEYFhXDV1mbPGmz2Ws
+	 qyfFwUI0paQksE946ATM139kKejjsfEa+CRx5AvKZ8ycEn63EQUC6XOQ7HltipTI4F8bF
+	 8oynDeRjSK+rQwjuwgmw9F0507779P+jr6xXAnzziTAQKUFVOIBw+S0zPgexVuNVMlvW9
+	 3ongP2fY6eTGquLzv06fToTBGD6ji7L8P6KEM70qxV26eXz+dVc+eCGfScf0zq8iG2h99
+	 2WhcXuJOhvPg4BKZTtkeG5P517pREyQw0/h2KLFvR6mX6GCCmSS65nLiHSfLn0C4fVg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652581;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=JhU8Hrfka6fMZi0e+3XsHa1DL9q3WKzCDWrXOBPYVMw=;
+	b=XHAfE5cBXXhHFwlAuaKNg637iAFiSr7YLwbDPsx+/8pBfk3byClVheKRyKUs71evOaNt
+	 joWO7N5+8cD9fXCf95jjvCRZd7kQ7O93orJ5XKar33I6MaGb1ouza9zRuLB/fwyd1YndA
+	 P3YBEEJxys0ToQGuj2HzoNkrG2KQ58DGHf0F8iOC58uRQDErWPGFuN8Vvfp1FMBHhbv+z
+	 lE+W9qLgcixtalyzuLl2Ah25/8WSy99jMXJ2PvZrwiwEO3NZ/AKXllyuJIWqM8d/EmNKa
+	 8PqB7JIAVMoKfaiHQE0hhWeZUBbBw7Gn/s65A54vSnL5ikdSZ6toKm2tROT2Vhc5l4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mCs0sOGe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F267B606A322;
-	Mon,  7 Dec 2026 14:04:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F267B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C33606A31D;
+	Mon,  7 Dec 2026 14:09:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JCgirVs/
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OKQQg6NsypmMoDirhC/Ghghgfz856x/71FnvY+v/+nWtxOrXn0N4HKIyciYCTEDE+WP1OaiArCM/NFBqEpxE6c6BpMPm1/WEApwwj+UJJ76nrp2rfsg8aAZg0qp1rESiGjo4po5d73UxMuWX2z94VDIuS4qn8zi2yq4z/ol8R0VGiB2Di9rQnnDU3IgfYrh6SwX/H6JzDczq3D6acHaXRxoinquruO1zQc+LR/9HwgtloJ70kK+38K7avpSIrvm4P7f/ASSkBOSUeism8q9itxZg2dmt2CfDEow0jMWpORc8F0RM/tAGnxoqp8Dj+YjHzMfE16rxzY5ieu40gHV2Nw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=titXRTOKTPr50gcAr9kWJRdhaapJ2ONIZbQkXl/+7FQ=;
- b=h9twov18YVPLoF2nfhGmzss9jBCJBFnp8wxPSonUqaS8i0UZeY6kpvpo50egbBVUP1g5uWdLEndrjb3nTUxpxrlFLkKW1LxSeKwg+eKvvdE+plAEJn9YiLfX9/QfMnKbkqDqa8Mgudyui0nTmIKdZqncAcswLCgwtG39VEYaPqjvvg7O6/FFL3YwCftZpHM5u2lZC7wC6cxni1oXQXiB300cUvwrRTdqo2CEjBoE3zDro6mytPJlbUuKM6oECWGCrUsWxTuTgOk6AjG7Dx8fP97cdFaekv/R3EUbgG9FiRAHv2WDGomscXyq5VakozUp+gZDpO0A7x8tj/7wqjQUng==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=titXRTOKTPr50gcAr9kWJRdhaapJ2ONIZbQkXl/+7FQ=;
- b=JCgirVs/5V7rdWZu6zV46rC1p2Nih9AoaWf5HO4LSC0wOhlXQYUn0kTv2+nmJ+UN5g/sY9BPjohe/WqBcDHZRIctZPdoFR64vWXb57pQJmHCIGvllyKevjwhnVtvzU/MxA1sm2sfIJGY+ygDhOOnfURS8Scj7UXp9QKcdJzY8aSPjld5RLpp2x0vjDhLi0fNMTAZ6dee07UKXF6qO2C8Js+WnCNbTcfWQ7fKWAP2Z1PgWEFauyPx/M2CQ2iXSF0HrVKaKP/IZq7n9ZrpVTXO99oprJ3/+XEGow2XKFYGnFTvrXKACYIygf9ekREBgrUEUtcTgv/9rMqTHNi9il2nSA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
- by CH3PR12MB8186.namprd12.prod.outlook.com (2603:10b6:610:129::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 14:04:35 +0000
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0%3]) with mapi id 15.21.0688.011; Mon, 7 Dec 2026
- 14:04:35 +0000
-From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-To: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Corentin Chary <corentin.chary@gmail.com>,
-	"Luke D. Jones" <luke@ljones.dev>,
-	Denis Benato <denis.benato@linux.dev>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	David Lee <david.lee@trailofbits.com>,
-	Rong Zhang <i@rong.moe>,
-	James Ye <jye836@gmail.com>,
-	Armin Wolf <W_Armin@gmx.de>,
-	Dominik 'Disconnect3d' Czarnota <dominik.czarnota@trailofbits.com>,
-	linux-input@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 3/3] leds: trigger: Do not attach a trigger to an LED being unregistered
-Date: Mon,  7 Dec 2026 15:04:17 +0100
-Message-ID: <20261207-leds-unregister-v1-3-aambrozewicz@nvidia.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
-References: <20260709101210.104975-1-david.lee@trailofbits.com> <20260709103011.60FE51F000E9@smtp.kernel.org> <20260723112813.GA3363113@google.com>
- <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TL2P290CA0009.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:2::10) To PH7PR12MB5974.namprd12.prod.outlook.com
- (2603:10b6:510:1d9::19)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mCs0sOGe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4113F1F00936;
+	Mon,  7 Dec 2026 14:09:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796652581;
+	bh=JhU8Hrfka6fMZi0e+3XsHa1DL9q3WKzCDWrXOBPYVMw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=mCs0sOGeqKWW8vrNhbXfCoHRtpR5PCw1yWAxFhWGy5NeJhoJykQxXdWmqKK05+eDu
+	 iLDursRSJ8pyXLCU7qvGNFrALu/Eo+tZZYxfO8qC/ZmLev25B4YGKrddPzfc0AYA0K
+	 0FhQRCeqqbjhyRcfHJLJnsbtiLruTG1yZv/5qNvDf71E8/HZlDEIfOgvYF5za0f9aj
+	 /GwDyGaSQ2Kk4nTo82GcBlMVIPDNOtaTBqzrn/KC8xZQfkWF1OEB8P1rSGzqLbMxvI
+	 voCh3OkSi6DfDUcqpa57C6dQsnbXzYcftxWxQ7wXraDyY6cY1p9B8usvLvumMPDzX5
+	 XPeRsddGO1DBg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xaZPO-00000008BJR-45lD;
+	Mon, 07 Dec 2026 14:09:39 +0000
+Date: Mon, 07 Dec 2026 14:09:38 +0000
+Message-ID: <86cxrdw5b1.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Dan Carpenter <dan@pereq.eu>
+Cc: Oliver Upton <oupton@kernel.org>,	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,	Zenghui Yu
+ <yuzenghui@huawei.com>,	Catalin Marinas <catalin.marinas@arm.com>,	Will
+ Deacon <will@kernel.org>,	Mark Rutland <mark.rutland@arm.com>,	Karthik
+ Bhargavan <karthik@pereq.eu>,	=?UTF-8?B?Q2zDqW1lbnQ=?= Blaudeau
+ <clement@cryspen.com>,	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,	stable@vger.kernel.org
+Subject: Re: [PATCH v4 2/5] KVM: arm64: Load no-access permissions when S1PIE or S1POE is hidden
+In-Reply-To: <86ecbtw6ak.wl-maz@kernel.org>
+References: <20261202-nv-tcr2-v4_send-v4-0-6baf9cfdae8e@pereq.eu>
+	<20261202-nv-tcr2-v4_send-v4-2-6baf9cfdae8e@pereq.eu>
+	<86ecbtw6ak.wl-maz@kernel.org>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -114,112 +75,127 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|CH3PR12MB8186:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2857fc8a-dda2-4832-2a3d-08df546b066f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|7416014|23010399003|366016|11063799006|4143699003|6133799003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261009223027099003|261026121527099003|261021121427099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	jtJex8dAl1vkAFG8/Xg1HBrboQESu+nlIIkf68XS6Qr76WBAlqYI4cLujPL0FIUBhLTEtJl0t2DPW7gGuJuIgBr/qG2BiitzWD3QEpl0RpmlU9dKRZoOYQtBzEesqpkbRa0z0pGwhWjC3AsPVEdzS+fFDJ2HRYyrUWN8IGiOzzfYuCgUMj41RtZxe9XBeiiog9bJ2Mukl4mwWEBqFh+XRioJw4GzjvQXYui02L4i1JaP2SHHiLNMKnIasgzSueob41EDoJ1iTIcf0mWU0rwFCRT4WgZ5Utuv7g126tIX+gyP/g9iq9irH6eWVLulWyZBEiN5DALH5us8bvDOpXe9/U0ppyOfsBwCJ0fn4tuBXkhDk1NHmh9uS3AF2PRrc0xdxpiSJwym/ddbL52qRptwhfrZH0tBdRJM5Cx+j/p3xrJdw3keHpH37otD2EZK75gwMbkpQq5j9r4KITSYE8RL/sg8XXdWFz2Vki71FaUXTNLghmeQpqfIkhvWJIATwbYi2NJIvTQ8vyg2GPMivW4JOUrlBDnSyKlcZnC2eCLXgW5DTY2MMYQpI+Yrlq3lZGtAtxIcLkEeVktQ21IZpRqk0kwwBTCImb6tFRhD+fYqicfyyGzcjfeKzJcalIn5ObthhyJEdo/iRkT5RtwTFWDD1eD4DnXHVgWr7+xgrxj8FWk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(7416014)(23010399003)(366016)(11063799006)(4143699003)(6133799003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261009223027099003)(261026121527099003)(261021121427099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?5RYDsr8smTGtAvr8XQy+dwW4LQ8Ijd39PbPxS8NXRkXErSlQ6PJcIAW4zKq2?=
- =?us-ascii?Q?ggAxpSVYI2prwxc7oMiDY7JCKnVpoi2xv9MR/QM4qP81MCEcTbF3GZagIDU9?=
- =?us-ascii?Q?zopDLI207L434pR1sJTllGo6T8cJ8MwrPG8DR/tZmpTnP3q1r8CH+BEb1FZc?=
- =?us-ascii?Q?aGeLS1NbHpSBvqafEAzp96A40K5Pq4Rgsm+8MNoTreF6Ba90vnfVLfCQKeB3?=
- =?us-ascii?Q?e3boYu9M24gmRYjMQ6gHb4xSP3JgsNDL0WwD11lnNF88Dl7gSInNsZJLQD1v?=
- =?us-ascii?Q?UYajR+hHWwiM1COV7QbpMMhVjMbC/Nbtcoq4KgowL+Jwh47QxfoC7NlGxIBp?=
- =?us-ascii?Q?LKHYRKrQrlMVa+y1hC+0C+1pSVXEv1nWf2kBeUtaE+4lIaQ5bPV/Xe5/Or9s?=
- =?us-ascii?Q?yFsdbAVbK+jE1mrx64UV7CFVERdhuVt6zRg3hxrD2pOf0Krvwbgyvtzb6rAg?=
- =?us-ascii?Q?m1UdJb9mzFpp2/MAEr4VNOzAW5onh/5Kahhj3MfrUPaZUYD7Vw2b7kzWG6pB?=
- =?us-ascii?Q?neR9l2zc7qGAPLaTZXMM4Td892ot0wVX0wgau9BTWjIZ4pgLFRypdXpzEsay?=
- =?us-ascii?Q?gPhL6uJBj0sZbd/ILEeMnMo4y2AZJGTwGrplEZPEHORXwXDENlNIYSs5ZMzU?=
- =?us-ascii?Q?cEyDal9LJvV7qhhQuDz3/JCVN9kI9ANNK2J67OvrgIyyAKYZWweU4Lpv+gOZ?=
- =?us-ascii?Q?M1jGyrY4COadOvvza79ZLO4L/UXU2H5AIrRm9Fjo5efCFJZKegWor+eQJK+O?=
- =?us-ascii?Q?pqVlPRraWyZEbSVaK1vAVp4wGhAqwIiES64WkI0qbK+LTDoFtuEBMLgKgaGj?=
- =?us-ascii?Q?1oiOBPZ0C72jd7w0haXMua9NGeC5Xlo9CtZKKRQBwDtr3d82MtrAC2f1+bY0?=
- =?us-ascii?Q?+Sy9oT48r/lbjm4fYRzn57JrQTVUZqqVqdtI6hV0li7PjTy9ZcCMwxclYJUf?=
- =?us-ascii?Q?wxbn9orGvgq8VAPBgYQ3T8fcPk1fsUBAnmzQyHDaxvvSF/jsFFCseJ8W+9/P?=
- =?us-ascii?Q?JvcJk0hp0nwnZdWWFLnIf9D5wsQQFVTxbZHLwtWCsRdU4GdH9qUwe6dKVu7t?=
- =?us-ascii?Q?HWBhKeMUD7iJ+1yJHd/x95L+pEuo4oFVvSAupBySc3vTgMI9Aobjv+kppx6E?=
- =?us-ascii?Q?ExWg245eGweyksn9AF0uVk6Vbi7nEwaaBKGqri5ip+H7Itxa8gGVvL+gSrMj?=
- =?us-ascii?Q?MlAbgpUx8HgehLHEyS7/h0aFRdNfyMjqta/hBuvK5RxV9DDL+vvoD6QWmrWX?=
- =?us-ascii?Q?GocQhgVLM9yX6+ksRG0LZh2Ts30iHVnHOB1KJcOIQTpxQ0llyH982P3vlZ6Q?=
- =?us-ascii?Q?8GcZRwOO8obpLSRzVczUHkbjrMwVZUs4BThGj4DMcriEuMDI3tdxZfgzxcZf?=
- =?us-ascii?Q?YtVaMJaKwNqgiYDWMoKvXKX10msj4KSPM6ozV790PXH01Wm5kM8kKyHl5b7c?=
- =?us-ascii?Q?neC90YB0cnL9sRI5LxRnB59JhPcp9iudPtqx5xNJy64ejS4YOymgg2BmP2uT?=
- =?us-ascii?Q?pw/94aaK1vI0GNCZtbYc14RR11Ln/kqLlgziPITnNNbfbn6WqnvsEUEv4TGM?=
- =?us-ascii?Q?LOil0T+OZfKALOUA2yzNrNR9sKj8FqZwSZEURxWpuVo1X/9QepO1iUbdcVbR?=
- =?us-ascii?Q?0RumCR5hER2xGVRbelITvjtXo6LReoOtfcpAjc46xDIB6YGtNx1vSKpgen4D?=
- =?us-ascii?Q?ZtJUJ5pNf9A0lFCILDBJhG/8lS4UT8yt09aIxo5iMTYDHJs/BOVHd3B6DMwy?=
- =?us-ascii?Q?enPIY9Zviw=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2857fc8a-dda2-4832-2a3d-08df546b066f
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:04:35.7608
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: mA/HUD1X4MHEiz2AToJajZSLnL6NREoLUTk7YsPod8TaqrlHXMZcwOLH99R5TSM8RJhwpcmf6pdzNm3aL5MSIA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8186
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: dan@pereq.eu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, karthik@pereq.eu, clement@cryspen.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Registering a trigger can attach it to an LED on leds_list with a
-matching default. led_classdev_unregister() removes the LED's trigger
-before taking it off leds_list, so a trigger registered in between is
-attached to an LED about to be freed and never detached.
+On Mon, 07 Dec 2026 13:48:19 +0000,
+Marc Zyngier <maz@kernel.org> wrote:
+> 
+> On Wed, 02 Dec 2026 10:08:57 +0000,
+> Dan Carpenter <dan@pereq.eu> wrote:
+> > 
+> > A VMM can offer FEAT_TCR2 to a guest but hide FEAT_S1PIE or FEAT_S1POE,
+> > for example to keep the VM migratable.
+> > 
+> > But the complication is that the guest can still write to the PIE, POE
+> > and E0POE bits in TCR2_EL1, and when those bits are set the CPU uses
+> > the permission registers.  So the guest runs with the permissions that
+> > another VM left in PIR_EL1, PIRE0_EL1 and POR_EL1, or with the VMM's
+> > POR_EL0.  By checking which accesses fault, the guest can work out
+> > another VM's permission settings.  This is a kind of small information
+> > leak.
+> > 
+> > Currently, KVM doesn't save or load PIR_EL1, PIRE0_EL1, POR_EL1 and
+> > POR_EL0 for a guest where S1PIE or S1POE is hidden.  After this patch,
+> > KVM switches these registers whenever the CPU has the feature, even for
+> > a guest that doesn't have it: PIR_EL1, PIRE0_EL1 and POR_EL1 when the
+> > vcpu is loaded and put, and POR_EL0, which the VMM uses, on every guest
+> > entry and exit.  For a guest that doesn't have the feature, KVM loads 0
+> > instead of the guest's value.  A permission of 0 allows no access, so if
+> > the guest sets PIE, POE or E0POE anyway, the accesses all fault and the
+> > information leak is gone.
+> > 
+> > Fixes: 58627b722ee2 ("KVM: arm64: Make PIR{,E0}_EL1 UNDEF if S1PIE is not advertised to the guest")
+> > Fixes: b86c9bea6349 ("KVM: arm64: Save/restore POE registers")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Dan Carpenter <dan@pereq.eu>
+> > ---
+> > v3: Load no-access permissions instead of trapping TCR_EL1 and TCR2_EL1
+> >     writes, as Marc suggested.  This also covers nested virtualization, so
+> >     the follow-up patch for it is gone.
+> > ---
+> >  arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 40 ++++++++++++++++++++++--------
+> >  arch/arm64/kvm/hyp/vhe/sysreg-sr.c         | 15 +++++++----
+> >  2 files changed, 40 insertions(+), 15 deletions(-)
+> > 
+> > diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> > index 4a008c8a696b..ca9c2f6ae5da 100644
+> > --- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> > +++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> > @@ -17,6 +17,7 @@
+> >  #include <asm/kvm_mmu.h>
+> >  
+> >  static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt);
+> > +static inline u64 ctxt_s1poe_val(struct kvm_cpu_context *ctxt, u64 val);
+> >  static inline bool ctxt_has_accdata(struct kvm_cpu_context *ctxt);
+> >  
+> >  static inline struct kvm_vcpu *ctxt_to_vcpu(struct kvm_cpu_context *ctxt)
+> > @@ -60,7 +61,7 @@ static inline void __sysreg_save_common_state(struct kvm_cpu_context *ctxt)
+> >  	*ctxt_mdscr_el1(ctxt)	= read_sysreg(mdscr_el1);
+> >  
+> >  	// POR_EL0 can affect uaccess, so must be saved/restored early.
+> > -	if (ctxt_has_s1poe(ctxt))
+> > +	if (system_supports_poe())
+> >  		ctxt_sys_reg(ctxt, POR_EL0)	= read_sysreg_s(SYS_POR_EL0);
+> >  }
+> >  
+> > @@ -117,6 +118,21 @@ static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt)
+> >  	return kvm_has_s1poe(kern_hyp_va(vcpu->kvm));
+> >  }
+> >  
+> > +/*
+> > + * A guest can turn on TCR2_EL1.PIE, POE or E0POE even when the feature is
+> > + * hidden from it.  Give it permissions of 0, which allow no access, instead
+> > + * of whatever another context left in the registers.
+> > + */
+> > +static inline u64 ctxt_s1pie_val(struct kvm_cpu_context *ctxt, u64 val)
+> > +{
+> > +	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : val;
+> > +}
+> > +
+> > +static inline u64 ctxt_s1poe_val(struct kvm_cpu_context *ctxt, u64 val)
+> > +{
+> > +	return ctxt_is_guest(ctxt) && !ctxt_has_s1poe(ctxt) ? 0 : val;
+> > +}
+> > +
+> 
+> I'd rather we leverage the concept of effective value for a register.
+> It is basically what you have here, only taking a register number
+> instead of a raw value. I came up with the following hack, which I'm
+> happy to squash into the patch if you're OK with it.
+> 
+> Thanks,
+> 
+> 	M.
+> 
+> diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> index 2a99b1cec8baf..459f89620863f 100644
+> --- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> +++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> @@ -114,14 +114,14 @@ static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt)
+>   * hidden from it.  Give it permissions of 0, which allow no access, instead
+>   * of whatever another context left in the registers.
+>   */
+> -static inline u64 ctxt_s1pie_val(struct kvm_cpu_context *ctxt, u64 val)
+> +static inline u64 ctxt_effective_s1pie_reg_val(struct kvm_cpu_context *ctxt, enum vcpu_sysreg reg)
+>  {
+> -	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : val;
+> +	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : ctxt_sys_reg(ctxt, reg);
+>  }
+>  
+> -static inline u64 ctxt_s1poe_val(struct kvm_cpu_context *ctxt, u64 val)
+> +static inline u64 ctxt_effective_s1poe_reg_val(struct kvm_cpu_context *ctxt, enum vcpu_sysreg reg)
+>  {
+> -	return ctxt_is_guest(ctxt) && !ctxt_has_s1poe(ctxt) ? 0 : val;
+> +	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : ctxt_sys_reg(ctxt, reg);
 
-Refuse a non-NULL trigger in __led_trigger_set() with -ENODEV once
-LED_UNREGISTERING is set. Callers hold trigger_lock, under which
-led_classdev_unregister() sets the flag before removing the trigger, so
-an earlier attach is removed there and a later one refused. Also clear
-LED_INIT_DEFAULT_TRIGGER, which led_match_default_trigger() set, so a
-re-registered LED does not pass it to a later activate().
+Grmbl... this should obviously be ctxt_has_s1poe() here...
 
-This patch depends on patch 1 of this series. Before v7.4, apply only
-after a backport of "leds: class: Refuse sysfs writes once unregistration
-has started" setting LED_UNREGISTERING under led_access and trigger_lock
-before removing the trigger, and clearing it on registration.
+	M.
 
-Rong Zhang's series had this check [1], dropped before merging.
-
-In QEMU on a v7.4-rc1 based tree, unbinding a test driver while loading
-and unloading its LEDs' default trigger module gave 1533 KASAN reports in
-300 cycles; none with this series.
-
-Fixes: c3bc9956ec52 ("[PATCH] LED: add LED trigger tupport")
-Cc: stable@vger.kernel.org # see patch description, needs "leds: class: Refuse sysfs writes once unregistration has started"
-Suggested-by: Rong Zhang <i@rong.moe>
-Link: https://lore.kernel.org/linux-leds/20260821-leds-trigger-hw-changed-v5-8-3e00d6c4a936@rong.moe/ [1]
-Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
----
- drivers/leds/led-triggers.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/drivers/leds/led-triggers.c b/drivers/leds/led-triggers.c
-index f16603b5ff4..8cd85f7ebca 100644
---- a/drivers/leds/led-triggers.c
-+++ b/drivers/leds/led-triggers.c
-@@ -245,6 +245,13 @@ static int __led_trigger_set(struct led_classdev *led_cdev, struct led_trigger *
- 	const char *name;
- 	int ret;
- 
-+	/* A trigger attached while unregistering could outlive the LED. */
-+	if (trig && (led_cdev->flags & LED_UNREGISTERING)) {
-+		/* No activate() will consume it. */
-+		led_cdev->flags &= ~LED_INIT_DEFAULT_TRIGGER;
-+		return -ENODEV;
-+	}
-+
- 	if (!led_cdev->trigger && !trig)
- 		return 0;
- 
 -- 
-2.43.0
-
+Without deviation from the norm, progress is not possible.
