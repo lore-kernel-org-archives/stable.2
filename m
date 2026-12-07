@@ -1,77 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796608136;
-	b=xktemm7XDt13kMTc5EyaUEFH6Ds954p8+C/zPtZIxf/L1I+FGYCKuzSPxh8a0GnW/S6k
-	 X6na4Bx+hi19yK/UpNQ54YmnWJ2vaaz7/z2UIzazi/Y3q9yEZ7zvFbAD20sXvwwC1ZoGy
-	 29PFKDRTXtxz4te1IQ2OXALCas6UCLTCLk1Aa9/ercoIn0fwOiLL5U3d4Mc2uPHqReLsS
-	 gqAkNwpHigtJYXm7w5vSqJ3HwNIssroZGtoqf4nzgGb2pMGThp1B8SN7cC1Ol9v9ydaOI
-	 +75foTqhRcNENX21GCfM6TiZ4UUVsq645pKgqX9B8N/l4LRZXuy4NJfmLFStP7IdT3Q==
+	t=1796608747;
+	b=me3rlmcHwtlQmxw2SnEc39DTUhHxvUd7aySNEczDfLds5+Wo3b7SAMR9Wf0JNpAbvsxj
+	 04ZCpo5dBHqmyxO08YJhVScFSc4Z6uijoxapM+Dt1P2TPHBQrIc9/ddkAGn5uiXgo2f2V
+	 pGqFJPbt1Qd0eCn/S4NcRuRwf7e4egsOMZM6dU12vvrXgtt6jOlhtkoui6czdpLu1mrAd
+	 8IYoOIDmW/4iD/KBvXQT2KKycMQ8lOHUYUqzr6vyfAoslpAk6G/KpEko2PxtXGkYdCyB5
+	 rIU0sPCKQMVJXvs7eJ08izvYxAaQ6oYb71KUG+nGrc+/4xOQAKqsC2H1W/qVn+xkwwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796608136;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2O8/aoxXvSj93YJp8grBdvq5jA69Vs6ED/iuNRtzmhY=;
-	b=ai1+GNdnMEUmJdTiFt+mGNKOzNmaPgVC87Oh44sP4/LYGFgPr2ziDPrabR6Fiq4XOhxW
-	 M0Su5PduZfDJlhobYk74wcshJ2XTmCsIP1a0PswGA1XKsJxQmqkH80UkIIhCKaWyx34Vf
-	 4CCrta1G09WRxRXoRVplE9Kv6EdiCoZjqIW+85n5D1vMHyuciu1LXV3gOY21KCARnwy/v
-	 ZoACYPYJ+u8Pit5dDdVF9Wcb1hddN8QgP7vTrw7MaWLoEuNR6lkkhQ/O77TYGZlYvvSVN
-	 cxKzThnlSinuVW+muSUyxoD4uiOtWm107W4M26b1+Dd3ROFHFm7eoM45V3mXTvM9Gnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796608747;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:Sender:
+	 X-CM-SenderInfo;
+	bh=LEfvYbIHVrHIfOJK6o4O0XYCJ3vd7WJfgkshyAgPU4U=;
+	b=Oy4QdGm+NwE8OrDINKoymFj+sm4NAV4asjaROlIi0onNfL4SpNUkugxv+b7PvH71b1Fu
+	 E/fxUceXijsXCBxtg3RNX0x075bt8YaqvuMZD7s9NfIzaKeo4RDEI7OAYy/X3aeTSOqhL
+	 qj23lTerncpQShBzr1sgzZGMjRf5Rd21fuWnRV7tU4wNaAKgxcp6WPh0BR/GPsXHBGMDC
+	 VVC4dA8+mvS+07Lm+lAFwHm1Rr9im8e1QP6YF+29I8LeQFgbl4/kJbA8xRp5D57tYPpLt
+	 b3coYAL+iBWE5KdV6sFy4C+MLd1Kbct2mIIxWzud5OKSQMo2ROMIA8/40ZDIvJ//pkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n783LxoX;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QpEVOl5+;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D6B1606A326
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 01:48:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D6B1606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F84606A31F;
+	Mon,  7 Dec 2026 01:59:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F84606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n783LxoX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796608136; x=1828144136;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=2O8/aoxXvSj93YJp8grBdvq5jA69Vs6ED/iuNRtzmhY=;
-  b=n783LxoX6NWZavhKQRX5A67RAQtFp+Vj+hoRmNjUXsdvMXLSJEVm6CuZ
-   mp1Gr43Tf6FF0fDlRJ5OloQohy57sxeQaRCKbG2snEHwygBr1k8MitV8N
-   cty4je2rIneCGOa7LzFSOOOywP4NKxuORGD/TMa+FUS4GH3qA5y7pOjdq
-   42Jxh5+Npu+OLe5cZqeMkW/IRRGrMb9gzekNlPfv/2iGDhcEDzcqqnq19
-   1y1e7UTu7W8yh7K1PDYO4pk7DwXEf1jgkw/DvoQU/5J+/L1P0M/wzvCL0
-   n7Ps7VaUN2UpYcHx5hlGI2STEZX/oVSz7uI7P+W11PLmsKpJp7YAXS4TO
-   Q==;
-X-CSE-ConnectionGUID: Wlg/R1vNRhiTqzITxo/vWQ==
-X-CSE-MsgGUID: PllGuy8VRRmhJ4h2m+hTiA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5413378"
-X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
-   d="scan'208";a="5413378"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 17:48:55 -0800
-X-CSE-ConnectionGUID: coaNSDrQQ0qJoNn/QZrFnQ==
-X-CSE-MsgGUID: 6UITj/dDRbqZnmzlwtRGig==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
-   d="scan'208";a="14870971"
-Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
-  by fmviesa007.fm.intel.com with ESMTP; 06 Dec 2026 17:48:52 -0800
-From: Suraj Kandpal <suraj.kandpal@intel.com>
-To: intel-gfx-trybot@lists.freedesktop.org
-Cc: arun.r.murthy@intel.com,
-	ankit.k.nautiyal@intel.com,
-	Suraj Kandpal <suraj.kandpal@intel.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QpEVOl5+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=LE
+	fvYbIHVrHIfOJK6o4O0XYCJ3vd7WJfgkshyAgPU4U=; b=QpEVOl5+lscoY9k7lS
+	1qwfzzY/FJQVsy88X5rYHQhhVmDUEDRzzmLkQt7AwBjrqYP/7UO9D9iUZOeQJlst
+	O5iPWmwQ0PuyhAOIjOk8EyjjQpkQV7Q5zNxUdbTf+X6xxfDwGO3mXDAy54OHBhOE
+	BGGuBPu/q7Tkq6xasQ7GfdIJQ=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3nx6+EhZrFs6MMw--.22654S2;
+	Mon, 07 Dec 2026 09:58:23 +0800 (CST)
+From: Yang Xiuwei <yangxiuwei@kylinos.cn>
+To: hang.zhengyang1010@gmail.com
+Cc: axboe@kernel.dk,
+	io-uring@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
-Subject: [PATCH] drm/i915/backlight: Convert GOP PWM level to nits for VESA luminance
-Date: Mon,  7 Dec 2026 07:18:40 +0530
-Message-Id: <20261207014839.1433207-1-suraj.kandpal@intel.com>
-X-Mailer: git-send-email 2.34.1
+	Yang Xiuwei <yangxiuwei@kylinos.cn>
+Subject: Re: [PATCH] io_uring/futex: don't fail a cancelled futexv wait that got woken
+Date: Mon,  7 Dec 2026 09:58:18 +0800
+Message-Id: <20261207015818.196777-1-yangxiuwei@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261206042101.2023015-1-hang.zhengyang1010@gmail.com>
+References: <20261206042101.2023015-1-hang.zhengyang1010@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,67 +65,20 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3nx6+EhZrFs6MMw--.22654S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUeuWLUUUUU
+Sender: yangxiuwei2025@163.com
+X-CM-SenderInfo: p1dqw55lxzvxisqskqqrwthudrp/xtbC6h8UpGsWEr9UzgAA3P
 
-The panel target luminance is only meaningful when the panel is in
-DPCD backlight control mode. When GOP leaves the panel in PWM mode we
-read it as 0 and enable the backlight at 0 nits, leaving the screen
-black until userspace restores the brightness.
+Hi Zhengyang,
 
-Read the luminance from DPCD only in DPCD mode. Otherwise convert the
-current PWM level to nits, falling back to max if the PWM is off.
+On Sun, 6 Dec 2026 at 04:21, Hang Zhengyang wrote:
+> Mark the request failed when it completes, based on the final result.
 
-Fixes: 8d502933ac20 ("drm/i915/backlight: Setup nits based luminance via VESA")
-Cc: stable@vger.kernel.org # v6.18+
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/15671
-Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
----
- .../drm/i915/display/intel_dp_aux_backlight.c | 23 +++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+Reviewed-by: Yang Xiuwei <yangxiuwei@kylinos.cn>
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-index dc2f0f3088a9..2dc30cc96e58 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-@@ -534,6 +534,20 @@ static void intel_dp_aux_vesa_disable_backlight(const struct drm_connector_state
- 						    intel_backlight_invert_pwm_level(connector, 0));
- }
- 
-+static u32 intel_dp_aux_vesa_level_from_pwm(struct intel_connector *connector, enum pipe pipe)
-+{
-+	struct intel_panel *panel = &connector->panel;
-+	u32 level;
-+
-+	if (!panel->backlight.pwm_enabled)
-+		return panel->backlight.max;
-+
-+	level = intel_backlight_level_from_pwm(connector,
-+					       panel->backlight.pwm_funcs->get(connector, pipe));
-+
-+	return level > panel->backlight.min ? level : panel->backlight.max;
-+}
-+
- static int intel_dp_aux_vesa_setup_backlight(struct intel_connector *connector, enum pipe pipe)
- {
- 	struct intel_display *display = to_intel_display(connector);
-@@ -584,8 +598,13 @@ static int intel_dp_aux_vesa_setup_backlight(struct intel_connector *connector,
- 			panel->backlight.max = 512;
- 			panel->backlight.min = 0;
- 		}
--		panel->backlight.level = intel_dp_aux_vesa_get_backlight(connector, 0);
--		panel->backlight.enabled = panel->backlight.level != 0;
-+		if (current_mode == DP_EDP_BACKLIGHT_CONTROL_MODE_DPCD) {
-+			panel->backlight.level = intel_dp_aux_vesa_get_backlight(connector, 0);
-+			panel->backlight.enabled = panel->backlight.level != 0;
-+		} else {
-+			panel->backlight.level = intel_dp_aux_vesa_level_from_pwm(connector, pipe);
-+			panel->backlight.enabled = false;
-+		}
- 	} else if (panel->backlight.edp.vesa.info.aux_set) {
- 		panel->backlight.max = panel->backlight.edp.vesa.info.max;
- 		panel->backlight.min = 0;
--- 
-2.34.1
+Thanks,
+Yang Xiuwei
 
