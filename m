@@ -1,57 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657924;
-	b=jeebCmZVbGJSmIawcyn1M+T1AeDgpgtyo2BoczY5cXXwX1w2jb7lLVVAGl6ka2dTk/RJ
-	 MJ8yyU+Nfxoa1A5Lm2YWOtycq+SNxcLWJh9ZOJ2qaoJuQqa4F3dauQXQCWcmogp8bo+b2
-	 0TVRcOVV7QArXNIdJYrCOXAkUo1a6qW+dUpw9sVRE0Zk0WdG1iCtYMEnElY52yxtjFnPO
-	 cQsRvlrNSF1X2T8/Nx6/3FvYgHSzHI7aKMe+SnqeX3x6hVsV/abHwGCxwJgbo08B+ne5Y
-	 DhqqRFgoucx/t9KAJQcwb4/XLJPGPM2L3thfwmp6pANiTBDJ5y0iMX1kUduy4/6f5EA==
+	t=1796658505;
+	b=jMlDKfpsQ9eF6fMOrzaAHvvFa4OQL0fENB9cNqZT6DbUSnfbFfmTO8N4uyGVfRv0UTzB
+	 4PSm5xrY9i96Mwu+CcstgMfoUfmpyBKI30pQecFqYbc16c0D8tz9ZQt3lgDEZBiFoNwxT
+	 rAEX03BZRXqmVfAyVqukQsrp6twaH6Eot5ofvjfWqPXmcUyMRE4jyuTsaxOBflqZqqdjp
+	 ofp2Pg9lH/r9s//fb7aSa+NfKLtKMQq4UzBNl6bdi3HBv05UA/nSdVwIuEcVaz6zJ9ffT
+	 U6psNLAyXC2UWPKbqdeO1dWEA6xthvX6SSnUPDDeCcGbUb1IYFcMmEK9RZ4WscLokSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657924;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2uhJOFtz6eQRobMg9ZvsSCZWWy3kKVGOEMQ0tds38Mc=;
-	b=toFMb+0MTdxmEaO8IKxVL3+RDu5LCX9jgjU+Br593s2bdNhF/uz8fDhOUgziK0GQjGZw
-	 4mz2cVEN4BsOhNimnsgbH1NtNbBZc/+UbcqXbdK5f4wzoq114QLNK2w3jhD8i2DLFWVL8
-	 XldngfkbbBF5wdtOmblVei+KcXfw6UWweDkrMRBOTzAMEZgCJjUR/4jQFQM6dL4rtjCci
-	 q2t/DKQaK6NF+UITGnDjiSn1HIwVQ5TeUgGCCVDbMAYsM7o8mj5oKhSOyTmEl4qG3/NK6
-	 xc+nMEjkKndL6UOUny4xgA/9tlgKR8HNbBRiqjRU4nSnSa94NyLo0p6xBkoWh8W4DGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658505;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=o1JfKZP+vkYD2mDM689auNU4X73duKGeQI1I0iq2bCQ=;
+	b=cYTCoZ1mnlcuSpN6hcODZL0tnAY0uedBEGWc4tFObHzbxjLOZpAGZe7tPzxdK8Ox6EWF
+	 8XWjh6bVbU8bpQ9bpnQQZfUZOsxnh0yYql6Y3sASuO5uxqvCMn0lgvjY7KEBsjo/lSdN4
+	 eL1iG4RSR1qxfd2wLPS0HP3/nbk6OV02WJK+tw099shTnjZyzV8kK3POMa0CdlkIY1duJ
+	 lkySJCvMtl7pZCKWl1cq2A79rrij9MhT+wtC6d3ZuzV2rlOwoWTtemx3TJXTWg3MsSq8c
+	 1w+ofKw6opg6G/B1u38v6clpUx/6OHsdgN+2XztlrUiCXYlb4c9El+C/hpFDSTDKBSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZ5yzZmq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="qslo7+u/";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=53+TBvp9;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF34606A333;
-	Mon,  7 Dec 2026 15:38:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4D9606A31D;
+	Mon,  7 Dec 2026 15:48:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E4D9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZ5yzZmq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5050A1F00A11;
-	Mon,  7 Dec 2026 15:38:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796657924;
-	bh=2uhJOFtz6eQRobMg9ZvsSCZWWy3kKVGOEMQ0tds38Mc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nZ5yzZmqBsYpw13XwvGQ7wkxSV+As6G5pmKPntE/si9Eq0Cd4KD/ZbGi7b5AhKxrf
-	 jb6dmsk+vido4oKp6DV3o3+rZVVSd4e0jC4TyAdCd3x7ENnCSPHFYfQkVMjzgGeOM/
-	 QS0YDaXhkhIqKuO2N3fLq4/010NoHoiEjwwif+dDTjPAG3F/OWmO7bnD/YIglx21GP
-	 uTOsRNjzNdumw3ZGXIMeb70E5OSIZbrlyn40Q/RKluFNPIHV0ZPTdLidblgPyNkPsF
-	 OltL8vGGEKCJQErzezxN9pe7UbuYvAEk7V4S0aQ6iEAG25sdmFAq00zWrJ8Bn+MZMv
-	 dWb4JLvu9mtYg==
-From: SJ Park <sj@kernel.org>
-To: 
-Cc: SJ Park <sj@kernel.org>,
-	stable@vger.kernel.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: [RFC PATCH mm-new v2 2/2] mm/damon/paddr: return pfns covered address from damon_pa_phys_addr()
-Date: Mon,  7 Dec 2026 07:38:28 -0800
-Message-ID: <20261207153830.92070-3-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207153830.92070-1-sj@kernel.org>
-References: <20261207153830.92070-1-sj@kernel.org>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=qslo7+u/;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=53+TBvp9
+Date: Mon, 7 Dec 2026 16:48:20 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796658502;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=o1JfKZP+vkYD2mDM689auNU4X73duKGeQI1I0iq2bCQ=;
+	b=qslo7+u/MOLNmZGlV0Ur8AZA16LcAxrXBGQVny7LkhwioBZvU85P6oHH+hro9FyGhURBdB
+	4XniW38k1/OMTe0m+J1FZW18x0QuZ9I0IbHfNzucYNx0PEsUw+orSvy3j6ykRl8Qyskjhp
+	sUV3pnEvC2RLyC7r9k2P5xBJ/Ph8g+BxUWlo/P24ERJOL6/3MoJIFkashpBUEYYLH/SKiB
+	BC1xjeqr8vueJLDMdzHCJ75zrdaN1MlGtbNbGo8RkkCOabm4pX0W4m5i9Ad77hEjdFMoNR
+	3FPISb5pNVvkGbHXL7Ole2L0b8rVoDFD7QkfdLbLBVw2daVNLbo9eD9UqEhSxQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796658502;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=o1JfKZP+vkYD2mDM689auNU4X73duKGeQI1I0iq2bCQ=;
+	b=53+TBvp91dsbVUe9PtfYAULjJP10/to1Im1l9nBCNo1hc4EQSBhSaCJ/ozfhxrWMYHW9BT
+	+iN9x06A1TtubfCA==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Florent Carli <fcarli@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org,
+	Toshiaki Makita <toshiaki.makita1@gmail.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] veth: disable preemption between the NAPI mark and
+ its wake-up
+Message-ID: <20261207154820.nKzjBDHm@linutronix.de>
+References: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
+ <20261204092007.CKM9zFQP@linutronix.de>
+ <CAJuRqcAyCDyxi3ijhPvpJQth85BnEzD7PWRcnOtV5FRcxp3L1A@mail.gmail.com>
+ <20261207093623.1JEfL_Wn@linutronix.de>
+ <CAJuRqcBR=HpZ+ExWe485JFzuXMU=XzY2raPZEO6hS-HC8J9aDQ@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,89 +88,52 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAJuRqcBR=HpZ+ExWe485JFzuXMU=XzY2raPZEO6hS-HC8J9aDQ@mail.gmail.com>
 
-DAMOS action handling functions for the physical address space, such as
-damon_pa_pageout(), walks folios of the given region.  The walk start
-and end addresses are calculated entirely in the phys_addr_t.  To
-retrieve the folio in the loop, it converts the current walking address
-to pfn.  To advance to the next folio, the pfn is again converted to the
-physical address.
+On 2026-12-07 11:31:15 [+0100], Florent Carli wrote:
+> > veth is not real hardware. Why not have two interfaces, one for low and
+> > one for high priority.
+> [...]
+> > This part I don't follow.
+> 
+> I agree that the two should be separated, and two interfaces help. They
+> leave a case open, which I explained badly. I also got one thing wrong
+> in my previous mail: on PREEMPT_RT, the backlog runs in the
+> backlog_napi threads only for packets queued from another CPU. For a
+> packet queued locally, ____napi_schedule() goes to use_local_napi, and
+> the task that runs NET_RX on that CPU handles it.
 
-In some systems, phys_addr_t and pfn may have different types.  For
-example, in 32bit systems having Physical Address Extension, phys_addr_t
-is 64 bits while pfns use 32bits (unsigned long).  In such systems,
-converting a high physical address to pfn may lose some information. The
-physical address that is converted back from the information-loss pfn
-could be lower than the original address.
+This is enqueued on a remote CPU due to RPS?
 
-As a result, the walk loop can continue infinitely.  The user impact is
-bad.  From the user's perspective, DAMON stops doing the expected work.
-The kdamond fully consumes the assigned CPU.  The kdamond does not
-respond to any user request.  Users cannot stop the infinite loop, until
-the system is rebooted.  The issue is not likely to happen on real
-usages. The real users would not set such extremely high address
-regions, and test their setup before deploying to the production.
+> With two interfaces, one of them for RT traffic only:
+> 
+> 1. An ordinary task B, which only sends on the other interface, is in
+>    process_backlog(). The RT sender A preempts it, on the same CPU.
+> 2. A sends. Its packet first crosses a veth without NAPI, so it goes
+>    to the backlog of this CPU. B already owns that backlog
+>    (NAPI_STATE_SCHED), so A only queues the packet.
+> 3. A sleeps. B continues, finds A's packet in the backlog, forwards it
+>    and calls veth_xmit() on the RT interface.
+> 4. B is preempted again, between napi_schedule_prep() and
+>    __napi_schedule(). The RT packets that other CPUs send to the RT
+>    interface now wait for B.
 
-Fix the issue by setting an upper limit of the physical addresses.  The
-limit is set to the highest address that pfn-based conversion can be
-done without the information loss.
+The part that both use the same backlog device is probably subject to
+delays.
 
-Closes: https://sashiko.dev/#/bug/linux-05c97aa2-c84c-453e-936d-ddab87da4f5b
-Fixes: ac733f921d4f ("mm/damon/paddr: respect folio end for DAMOS_STAT")
-Cc: <stable@vger.kernel.org> # 7.4.x
-Signed-off-by: SJ Park <sj@kernel.org>
----
- mm/damon/paddr.c             | 8 +++++++-
- mm/damon/tests/paddr-kunit.h | 3 ++-
- 2 files changed, 9 insertions(+), 2 deletions(-)
+> > If it is contained with the nested version then it wouldn't even affect
+> > !RT traffic. It might yell if there is a preemptible path, I think
+> > ndo_start_xmit could be preeptible. I'm not entirely sure.
+> 
+> I went through the callers and found no preemptible path. netdevices.rst
+> documents ndo_start_xmit as called with BH disabled (interrupts
+> disabled for netconsole), and veth already relies on it: without NAPI,
+> veth_xmit() calls __netif_rx(), which has a lockdep assert for it.
 
-diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
-index 4104b8eb76f6..26d29b6c8207 100644
---- a/mm/damon/paddr.c
-+++ b/mm/damon/paddr.c
-@@ -5,6 +5,7 @@
- 
- #define pr_fmt(fmt) "damon-pa: " fmt
- 
-+#include <linux/memblock.h>
- #include <linux/mmu_notifier.h>
- #include <linux/page_idle.h>
- #include <linux/pagemap.h>
-@@ -19,7 +20,12 @@
- static phys_addr_t damon_pa_phys_addr(
- 		unsigned long addr, unsigned long addr_unit)
- {
--	return (phys_addr_t)addr * addr_unit;
-+	phys_addr_t pa;
-+
-+	pa = (phys_addr_t)addr * addr_unit;
-+	if (sizeof(phys_addr_t) != sizeof(unsigned long))
-+		pa = min(pa, PFN_PHYS(ULONG_MAX) - 1 + PAGE_SIZE);
-+	return pa;
- }
- 
- static unsigned long damon_pa_core_addr(
-diff --git a/mm/damon/tests/paddr-kunit.h b/mm/damon/tests/paddr-kunit.h
-index 547e1b3c989f..4ebb89660854 100644
---- a/mm/damon/tests/paddr-kunit.h
-+++ b/mm/damon/tests/paddr-kunit.h
-@@ -13,7 +13,7 @@
- static void damon_test_pa_phys_addr(struct kunit *test)
- {
- 	KUNIT_EXPECT_EQ(test, damon_pa_phys_addr(0x1000, 1), 0x1000);
--	KUNIT_EXPECT_EQ(test, damon_pa_phys_addr(0x40000, 0x1000), 0x40000000);
-+	KUNIT_EXPECT_EQ(test, damon_pa_phys_addr(0x40000, 0x100), 0x4000000);
- }
- 
- static void damon_test_pa_core_addr(struct kunit *test)
-@@ -33,6 +33,7 @@ static void damon_test_pa_addr_over_4g(struct kunit *test)
- 
- 	KUNIT_EXPECT_EQ(test, damon_pa_phys_addr(addr, addr_unit), pa);
- 	KUNIT_EXPECT_EQ(test, damon_pa_core_addr(pa, addr_unit), addr);
-+
- #else
- 	kunit_skip(test, "phys_addr_t is 32-bit");
- #endif
--- 
-2.47.3
+Correct. I probably mixed it up with something else.
+
+> Florent
+
+Sebastian
