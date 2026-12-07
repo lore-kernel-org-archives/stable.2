@@ -1,100 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796631999;
-	b=FZOomihpDzmwE9goa99Y3h5dIt3lB5GGZQljbXbOcl4Rmxe1heL9XZGFBd0IgbtQx6/1
-	 HbtaEx187N3530T1t6syI55WfA+KMM7+IPGyN9s/DiR1M1rAD2lzq044heLJe29MpOcxP
-	 xQ9TJKAYD/P5/46yAcLvkL8HkJEK0RMHaTl7a5zO6XwVjMysNAexH9jQb4y6Xok17ErHo
-	 nyICnvpJG/44/82tiRRJCMY+qR7rRm1pIje+hmU2ugmjiiLX/e6/xtsPMoxdePTdSM8ca
-	 sHwwU2gh64ln+fyDcUquCxpKv0wpaHpEtcPNOv9cR75WUfXpn8uIKDI20uueJKR1IrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631999;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=En9lftB87gVagcDuLYvgKlwaPD3dvcpsOib9BUeFhOM=;
-	b=bU39hvgpc5o8+pipC7FazDMg2yjudPl2nlShBMKFrraE/4b/SVu8h0GrE+cOfMEO+T0F
-	 QIh8x5fhSoutXPT5CgW/+GrVxgZG8R5HqrIQ/LrmApBA9wAp1tRx7u9UEsa9+BTAGPYEY
-	 56AZd0mNJH6JQ/WclPGw9meF3rmm3MnQuqMPuFLKca4StJIyiJkOFQnXwlmTXU8wpdCws
-	 CnEJZ2uuOiNg3cecGKTiPl7NNebuqTb6mSUNYw2vngzcQkQS4gBqs7wjjNJizVaT2gTX5
-	 J4paH+7edvxeuacvkWTCEC1daO8srnaJdgNWTiE5/lsklKVM7+ykJ2Wo37nbuSQOBrA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ChHExibH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796632039;
+	b=hC2y8S/PnB1/LRRjs7HW0JU9jT4RYzCtGomJBpx1F515MNU+N8l9G8FIkFLiuM+BQd3J
+	 NPQgQGQ57P8NxPVkCxOhzinek9AUY+RB837nrN5r+Y3DKzMFixusTUUL1egu7pWnKnc/x
+	 YEYk/DUm/cFYhfLfduxG8cPoFzB3P59Au1n6lUTIb2ng6ZdIMYawRv3J6J0YXRcaFuHO2
+	 F8PYclKWyS0eso1sU1GI9GJTCpcxRWi5oKjP7MQVyR+6E5OMj28oQ0VSJ9V/0CwMnlSrs
+	 z1hCefiG1QjR7ufc/OFyLKN9BQGm48ZGSqwG9+Qzi6EbJPMuetnfBEyaBvKMqFSJIEw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632039;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=sLDFk8k8Sbgg9NycIEi1u+QK84vyjKMAnIS0VJDVv0k=;
+	b=3dW+PV/2HRqNC2Acg0y6MfwzMPV9QLvheBUnTaZqE1NMG/U6kz+8s6DofNkzxYyg837M
+	 xE3mxYO6uf+cjIzFlmpZdh4cTE7/hfbUVmYryNDE4Pylb85dlFJFM+YRh1zJQzAuWauiX
+	 1aS0RfRA1ePZtsrTPATFx0BAm3ADV7F+0GN7WUyrxH+G2XK8DL1XpftEGjOy8t7mKIFk3
+	 V4KN1KqXwKB9W36fAHjSGjG10lSwiFLAwUCObyTAoJLa8POLXfzW5QOMxwp6tkn3wRoEo
+	 cSHtGfReNva2RHNK8WSfBLALAQJa97niNw6UBat0kacsj5K1Q9VCx/f54heATBE+gSA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qaMPVOoo;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 336D8606A31F
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 08:26:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 336D8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C010606A31D;
+	Mon,  7 Dec 2026 08:27:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C010606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ChHExibH
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so4058112a12.1
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 00:26:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796631998; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JY1HkQFUHR6Y9Tu2FR6+hcGlCI7qCZnkymI6E5KW3YWUROytDixw66vNIq/7FOikcC
-         O/7GY9yqA4oEy/b3X4VARuFPaNaX+wOTd0TAJYFFMKxIthUfO8AkFziSOVt1w21CNJCg
-         T2Vpb3DVoJ+XxD8dLJxMuvGX2UngYcnSirF40F/p2I3hsZQagZSxHuZd/x+bsPQlxERl
-         3ZMwRSoi//P62AjB77xDcGWuUWUag6Erf5MSJm95/dtJgz9yiFVVdlmYJNIkz6WDFNaw
-         ztPwV4eghaeHxkOuqgsqlPPVxrYrva8C5F9QrrSZCYDMmx7F5EwF6f8o8Y2+XZZGz6g3
-         KfQw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=En9lftB87gVagcDuLYvgKlwaPD3dvcpsOib9BUeFhOM=;
-        fh=KlNSAa8PHdAYBp5R05W3/AHG/NBSB+X517fGG/yYskI=;
-        b=W2X53g37z20xGQDHJGiHZNlLqV+r3oxn1sTCymEAK5FmEnBhzB5gZEnCaWjGOdO3aU
-         TPKJqNyU+QPxu1b+U+K7u54xIlKdnPbCYU21QpOCXdyAbKt5x5osbH2/ANjz0P4Sb8Hb
-         XPVnQu3sJOJ6OfsomHmyosGMeEIVH2x8Bi5NgDVq1ofUcm7Vmn8XMk8kJYhhmCKNUecA
-         IAGjsc33MrYJxa8nMNb0GlzzWaVN3ITCdD5bHA/ipVGTh1MCkiCbV5RPqgrxcGOKvfQ7
-         DbRlJtS704l0NDBpzzGLTLuOb6FIBg6bPXuZ6pBb6Rj4wFaS7T8QfugJEXd1UqRgFbqA
-         anQQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796631998; x=1797236798; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=En9lftB87gVagcDuLYvgKlwaPD3dvcpsOib9BUeFhOM=;
-        b=ChHExibHtba+ZIcXuW5DwqwW5QTR9ErXfDduHdQcGlv6GMjw1Hd4c7ccLp4EEJeR1T
-         w8TJw/lZZBM6N9CAaN/FfNNrY2S3fs+PWRVMzurS6NhtzQ5udEnMYQ77dcUE/koRcI53
-         OzDPIBI+klaKSsYiV9AYqPqSmNPFPQ1Qmv0z7ueXf3M2nnUY+ImUTgpQ+D8O7BqRDjAJ
-         q5chtN1dPjaqmQTORggn8DnpICLCudnrhEJwKmiXE9DfH8Z2uRJnH46g4gqT/r8rsrhN
-         p+Vy+NsRhnOpuRPwQGyVyUAJSxiXOZrDjIIaXgweyfksZ5Qw8buGTOOMeaB7KsclIcUk
-         74NA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796631998; x=1797236798;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=En9lftB87gVagcDuLYvgKlwaPD3dvcpsOib9BUeFhOM=;
-        b=yJLOPJQl4x8EMcQWsEQpH91S+5FoQW7cDDSE6PQABHuYJRz9C251XST5kQsQwWRAsq
-         vyKkJfhQekTBr1qsbiNzmhTut7M6cYMC8YVPgnGcK5Ypl+Vg2QK+1hLd1kTPx9wX7ovo
-         bsVfvhKqfnpzHOvU5P9q6q2GXvofQg69sH2dTCdu/IXVzEsaU6coNfI7n1EY8yYB0lUL
-         SMs9c7tSwuceyFvLTci+jDqgta9yFpmXci3DokCoaEtHRCmdDVlnJOAm83tYQ9uZCcBI
-         NX8/Y3E12xF+OAEu1vTPoLixqhyXiFZw6gh38CsK4K4r5xXbhsXN7cld+Y7i1bWnVxew
-         on4Q==
-X-Forwarded-Encrypted: i=1; AL+hErH8cMSwvVBb+pZpM9ZW5RMKuxA5uslUPGZ7id9qaSe/wJOLZ+mIR0OuRceLCI2Hycm6Qmikg6c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcyqjw+oTsAjVQ1n5/+WW1aIMrEIcUlyC2pRGhTHPL9XJFweqA
-	rJZWF5UisN3/WwsPbD24gKp9t0Fr/v67L6LZZf1WBWGUy5RDK64Rg6DSUef6Pbv7Qe7QsIp71CT
-	Ke9NOkmTVmGR2tbnQeL7j2NRklH0mUK8=
-X-Gm-Gg: AZFdTZd4/vNwHNInc3xzD2P2dbsEzE+/zjgd36BGzQ9SOHMJS1nmE/YBIeSW/OlAynJ
-	V1WrRGkLbRuJ57qQTvIoJmKY98nlmz38Wwxx/CZHkFR/fAWj4fNuJOqjpiJSWCsPf5G4XaHQpgI
-	UBe4CHfuFUA5zP36EN1uYJRS/YHRl3DcgwkkNcU0I2CL+LZpTm9S0/LuX3AAWrLl6JKMPFJMM3m
-	ghymbG0T3UlQPPt0WU5fgJuk4yodhrffJnNheZ1GdjFz+OEgvim0bWM/GfDEvJ52XrcTVBK3BqV
-	ehPriQBiVeHEOI76kVxU8LxA0cBhE6jcHb2qUZFGoAIHXRyYFRyPEBzvlSTxNcEDsjcc9LfTNIL
-	Z/zzEFd0FO9dwJmyStb5Fa1nZk+WQtqa9+vIp9BP7kB8YY5aufWw2Zw0FYf0sbEWSpl0f
-X-Received: by 2002:a05:6402:510e:b0:6bc:91a2:2d24 with SMTP id
- 4fb4d7f45d1cf-6bcc1643a4cmr7350501a12.11.1796631997334; Mon, 07 Dec 2026
- 00:26:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qaMPVOoo
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B770HuK1501077;
+	Mon, 7 Dec 2026 08:26:50 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=sLDFk8k8Sbgg9NycIEi1u+QK84vyjK
+	MAnIS0VJDVv0k=; b=qaMPVOooz/xsv1M1zFmFDR2OcZ/cCuAchdotsg8UmVtxj7
+	2n+FcBcsDOkqvkie1famMGhUCti+WwE56kykxrYHxTTFNlP/5RzHSh2+MTFIk4tV
+	AcG0anXpUDjG+vgOv94jxjdw6CCAh5MpMaUfPvNrH90a4jCq1ltrDA2TRe/gJw/d
+	9HkdX7ymP2WfYTS93ONeWQSIOnTsh+bqOUwYY//hpjsdRzsYUGREBUyVrSovhOKm
+	DhLo35FlPD+zEWohsQwGArlniUEwDBn4S+0s/eoaGf/pFplgi7jQNn39Or/0xcN6
+	GjU2BQy7zjyt0bePnH8pOfhLUMWLlnz3CrW7yCDQ==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab3qsm9-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 08:26:49 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nRMD2150037;
+	Mon, 7 Dec 2026 08:26:48 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxm259-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 08:26:48 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B78QlBv21955130
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 08:26:48 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C797358071;
+	Mon,  7 Dec 2026 08:26:47 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3AE5E5805A;
+	Mon,  7 Dec 2026 08:26:41 +0000 (GMT)
+Received: from osiris (unknown [9.68.29.29])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 08:26:40 +0000 (GMT)
+Date: Mon, 7 Dec 2026 09:25:27 +0100
+From: Steffen Eiden <seiden@linux.ibm.com>
+To: Marc Zyngier <maz@kernel.org>
+Cc: Dan Carpenter <dan@pereq.eu>, Oliver Upton <oupton@kernel.org>,
+        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Marcelo Tosatti <mtosatti@redhat.com>,
+        Rusty Russell <rusty@rustcorp.com.au>,
+        James Morse <james.morse@arm.com>, Eric Auger <eric.auger@redhat.com>,
+        Sebastian Ott <sebott@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+        Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
+        Karthik Bhargavan <karthik@pereq.eu>,
+        =?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
+        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-kselftest@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v4 3/9] KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1
+ when resetting a vcpu
+Message-ID: <20261207082527.20120-B-seiden@linux.ibm.com>
+References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
+ <20261204-double_exception_v4-v4-3-523921511673@pereq.eu>
+ <86mrqiwryq.wl-maz@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,85 +107,117 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203141140.1480089-2-cassel@kernel.org> <b1a52a13-02d0-415f-9964-63445431f896@kernel.org>
-In-Reply-To: <b1a52a13-02d0-415f-9964-63445431f896@kernel.org>
-From: keyborad hero <xiaoshifeng521@gmail.com>
-Date: Mon, 7 Dec 2026 16:26:23 +0800
-X-Gm-Features: Aa3M54qkic7jSMio4z3NV5cIBnlXXjtmqjNh_vgZ6hPZJlvzJx2RURlbTRnXGgE
-Message-ID: <CA+Yw5VLfBjfM=XMg90uJzKJSDXd_yJiXeCsXGbh8TGmuuO0x6Q@mail.gmail.com>
-Subject: Re: [PATCH] ata: libata-core: Quirk INTEL SSDSC2KB480G8 max_sectors
-To: Damien Le Moal <dlemoal@kernel.org>
-Cc: Niklas Cassel <cassel@kernel.org>, John Garry <john.garry@linux.dev>, 
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>, "Martin K. Petersen" <mkp@kernel.org>, 
-	Hannes Reinecke <hare@suse.de>, stable@vger.kernel.org, Jens Axboe <axboe@kernel.dk>, 
-	linux-ide@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <86mrqiwryq.wl-maz@kernel.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfX5Js+Ky4oMtso
+ ahpJj+MoFJuyM+DKtgLI+NtN1e/aD2/NY7AINZwU6ldYEp/qeZKa1LV2JSBZoltiGNg1ZpoWChc
+ IbHgQ/LtGndGwim9oyf1R5qIm2Lg4+4JCdeICBok+6c6jguLMIaAKcmyok+53LgsHqzO3p/WCnp
+ irOgoGHv4QKvFMXtCoKCtEOb1ylyly+XQKdDiB+7HS2sFMEBmOO5DLzn0hbN2XXTVSyezIlC46t
+ 7hWcv6PsPHkczj28ww4Vic1qCb2AvM5ylKPySh3SPTczjL/2wLCnPpjVryHbyO2CMm7RWqe3uM6
+ NavfH92FhYbVAriN0naYIO9lQ2u8izw9zApsa9vRYXhl8IMYNfpLLkj6Bfx15CHyYAu5QIx5+tO
+ wvSQ8bcBFR1zx3jtm4ZCzTzRMYTOoXDUgRM6o/uS8d0B4Nh//01WGbjm/0HpkJF5Sb74cN1Ybs/
+ 5QupRcguU6ozU8KhfXQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfX9KUrkxLHgXTL
+ cK1nuWc7UnZTZbRGKPVmqOMPBxfC1FM8yCXJWGW4bkLztVVWFhdvf1wmhpPVY1eQe9HYnEuFaOe
+ qvxM4KJOVx6lapLBRI9gOU84GTcr/gI=
+X-Proofpoint-GUID: wWlRDNwELJcBX6njD1NL-MHLpNwuMBM_
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b166dca cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=9T-HPDOZAAAA:8
+ a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=wM18ePvb0p9YPsoSFzIA:9 a=CjuIK1q_8ugA:10
+ a=PONNgiUjRR_v8ZwuZ4b9:22
+X-Proofpoint-ORIG-GUID: mJlelRVPogjMAfqnUZVh6RQw8hVqBEDQ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070021
 
-Hi all,
-
-> - { "INTEL SSDSC2KG480G8", "XCV10120", 8191 },
-> + { "INTEL SSDSC2K[BG]480G8", "XCV10120", 8191 },
-
-Looks good -- the glob is the right call, the -KB part is the same drive
-with a different form factor.
-
-I can't give you a Tested-by for this one: this is the boot disk of a
-production box under change control, and I can't boot a self-built kernel
-on it. What I can confirm on the running kernel is the boundary: 4096 KiB
-reads time out (Emask 0x4, hard resetting link), 2047 KiB is clean over
-long runs, no throughput cost (383 vs 388 MB/s).
-
-One thing you may not know: 6.17.13 only has maxsec128/1024/lba48, so this
-isn't expressible there -- it needs the generic table. So I'd expect to
-retest this on a 6.18/7.0 based kernel rather than 6.17.
-
-Don't hold it on my account; I'll follow up with a Tested-by when it
-reaches a kernel I can actually run.
-
-Thanks,
-XZY
-
-Damien Le Moal <dlemoal@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=884=E6=
-=97=A5=E5=91=A8=E4=BA=94 15:44=E5=86=99=E9=81=93=EF=BC=9A
->
-> On 12/3/26 23:11, Niklas Cassel wrote:
-> > Commit 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP") increas=
-ed
-> > the default max_sectors_kb from 1280 KiB to 4096 KiB.
-> >
-> > INTEL SSDSC2KB480G8 with FW rev XCV10120 times out when sending I/Os of
-> > size 4096 KiB:
-> >
-> >   ata1.00: exception Emask 0x0 SAct 0x7fdcf806 SErr 0x0 action 0x6 froz=
-en
-> >   ata1.00: failed command: READ FPDMA QUEUED
-> >   ata1.00: cmd 60/00:08:00:70:5c/20:00:01:00:00/40 tag 1 ncq dma 419430=
-4 in
-> >            res ... Emask 0x4 (timeout)
-> >   ata1: hard resetting link
-> >
-> > INTEL SSDSC2KG480G8 with the same FW rev has the same problem, and is
-> > already quirked with ATA_QUIRK_MAX_SEC, with value 8191 (sectors).
-> >
-> > Instead of adding new entries, extend the existing SSDSC2KG480G8 entrie=
-s
-> > to also match the SSDSC2KB480G8. The SSDSC2KB480G8 keeps
-> > ATA_QUIRK_ZERO_AFTER_TRIM, which it previously got from the "INTEL*SSD*=
-"
-> > entry.
-> >
-> > Reported-by: keyborad hero <xiaoshifeng521@gmail.com>
-> > Closes: https://lore.kernel.org/linux-ide/CA+Yw5V+C-Ok0OHWV-9AfbSf+EejH=
-54Z=3D0aSQgmmcGKjie5KM6w@mail.gmail.com/
-> > Fixes: 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP")
+On Sun, Dec 06, 2026 at 11:47:57AM +0000, Marc Zyngier wrote:
+> On Fri, 04 Dec 2026 08:48:07 +0000,
+> Dan Carpenter <dan@pereq.eu> wrote:
+> > 
+> > Resetting a vcpu keeps the old values of SP_EL1, ELR_EL1 and SPSR_EL1.
+> > Commit e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
+> > changed the reset to only clear the general purpose registers, SP, PC
+> > and PSTATE, and later commits moved these three registers to the system
+> > register array without a reset value.  Commit 85d703746154 ("KVM: arm64:
+> > Fully zero the vcpu state on reset") fixed the FP registers and the
+> > 32-bit SPSRs the same commit missed, but not these three.
+> > 
+> > The impact is that the guest that boots next can read the previous
+> > kernel's stack pointer and exception return address.  KVM_GET_ONE_REG
+> > also returns the old values to userspace, and a rebooted VM doesn't
+> > start in the same state as a new one.
+> > 
+> > Zero them in kvm_reset_vcpu_core(), which pkvm_reset_vcpu() also uses
+> > when a protected vcpu is turned on with PSCI CPU_ON.
+> > 
+> > Fixes: e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
+> > Fixes: 9d4ec80be2eb ("KVM: arm64: Handle PSCI calls for protected VMs at EL2")
 > > Cc: stable@vger.kernel.org
-> > Signed-off-by: Niklas Cassel <cassel@kernel.org>
->
-> Looks OK to me.
->
-> Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
->
-> --
-> Damien Le Moal
-> Western Digital Research
+> > Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
+> > Signed-off-by: Dan Carpenter <dan@pereq.eu>
+> > ---
+> > v4: Drop the "NULL on s390" comment (Steffen Eiden)
+> > v3: Suzuki K Poulose pointed out this should be done in
+> >     kvm_reset_vcpu_core() instead of kvm_reset_vcpu().
+> > v2: new patch
+> > ---
+> >  arch/arm64/include/asm/kvm_emulate.h | 7 +++++++
+> >  1 file changed, 7 insertions(+)
+> > 
+> > diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
+> > index 2d7c82cfb8a4..b66689818515 100644
+> > --- a/arch/arm64/include/asm/kvm_emulate.h
+> > +++ b/arch/arm64/include/asm/kvm_emulate.h
+> > @@ -777,6 +777,8 @@ static inline void kvm_reset_fpsimd(struct kvm_vcpu *vcpu)
+> >  /* Reset a vcpu's core registers. */
+> >  static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
+> >  {
+> > +	u64 *elr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, ELR_EL1);
+> > +	u64 *spsr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, SPSR_EL1);
+> >  	u32 pstate;
+> >  
+> >  	if (vcpu_el1_is_32bit(vcpu))
+> > @@ -790,6 +792,11 @@ static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
+> >  	memset(vcpu_gp_regs(vcpu), 0, sizeof(vcpu_gp_regs(vcpu)));
+> >  	*vcpu_pc(vcpu) = 0;
+> >  	*vcpu_sp_el0(vcpu) = 0;
+> > +	*vcpu_sp_el1(vcpu) = 0;
+> > +	if (elr_el1)
+> > +		*elr_el1 = 0;
+> > +	if (spsr_el1)
+> > +		*spsr_el1 = 0;
+> 
+> I don't think we should be concerned with checking for NULL at all.
+> ELR_EL1 and SPSR_EL1 must exist, always, and if that is an issue for
+> S390, that's where it needs to be fixed.
+> 
+> I'll drop that when applying the fixes.
+
+It will break executing s390 on 7.4 but not on 7.5, but not break
+building. Those two registers are introduced on s390 side with the
+sysreg series coming with 7.5.
+
+But TBH there will be no sane person running only the basic support
+anyways. I can try to come up with a hack for 7.4 but I am not sure if
+that is worth it if we overwrite this hack with the sysreg series for
+7.5 anyways.
+
+	Steffen
+
+> 
+> Thanks,
+> 
+> 	M.
+> 
+> -- 
+> Without deviation from the norm, progress is not possible.
