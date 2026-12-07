@@ -1,67 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660565;
-	b=sNJaHtfZq7m/vMAlXpkL/tOH9kFVfnw11aRU162jz/d1aC8jQo7xVu8p4T9UzOjPgS7c
-	 d/+txLU0sClC9LvB9uotPT8jTV54HfGGwwsk4bGxzuimv3Ic5Y4Gaw7qfwWrjdlFTMkSY
-	 QE948bky/yquMxn1K90k5SIzWzM9PZrJwcSPX3jx9w1c6kzyK29UDmcm+zgCtkMBRyBKS
-	 tOHxQqwvxJHrFE90BAIOk6GN23y4ftJsOJjgxy6NQliKus4Xl1nvv+yUfwVDVAqV/cmhA
-	 GFBGRxwFAatsXaKbZIYYRiU9Qr06c2ocVJmBKaR1SxYTkruKn73ob3NnIcVPnT26Tkw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660565;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=zYhyiQpbY8QRmSgx7BaZu6QkXvdNdyDdqCk2XLG1DpgUEXZ5CdpAkWNw2ctTgZDGGEFt
-	 yoMhx2G72CggcNbOZze3h+UTfCMIrLJtgUptyopxABIgEcPMBoVNY7gMFl1vgqw/yE3Kw
-	 EfXY+DdPztBQQ8y5tE5mRpB19AHqiu5RnNDNJs4lRKbXALVBwyLyAmgmrPLKh5Nscwx7M
-	 HaCjBwsCtesqaovV8414orNnnZHPND4aVilO468AuIMYMfQnD2XFLe+EBxZy2IhuzLM2X
-	 Qfq36WgpR/nzwJ3dVD3GZxvP9Ho2nbF0lBcAn14QIVhzyvOZlX4sYXRI3zdAYMZhbIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PP1XHP1O;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796660573;
+	b=1RD8GdrhfwbS95jcqU81bK9cT0hm8/Rz/rFgiwcpDHIhjYLL6hKCNqo3R6XqjIFT59gH
+	 HtFMNr1ZRlHQ1AVPQu8ymGpYf3+MDxVj6IMIUXprH8tsKfQn33rHRDPbC8xIklrAVJlPY
+	 s4ypQ8kPZzEJMPVtw8FYGbgQsiakn3iT5jW6zez+zgIkoiUg3aGBznq3v2iUICTbFRGuJ
+	 8StRwkxzL25CXsBmvJ2mKHT8MqLmNiR421JBrffyKQQzu9CyKVz4dNhGUareVOYn/GKg0
+	 eb+hr8YAJpzXsu1A+91a03Ubxf3m0ezYkjJk3HRhqgRfnyDo0UoW8mjd2JbBYxqmXXQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660573;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=fU3IM7EmvN7wWFrfeM79Wrwg1Kq6HNb5RZ0uE4tX92E=;
+	b=s34WVXD7qjRioE1oSRInQouWaHvRd7GRXu8PUzpvHJ49tNCly5ux/wig6+pt6mw47mOP
+	 jVV8ziifGHS6PAnccFkI/r69etvqvV8GWgUaeyKsYC9YFuN6GkElZtWvegN6/5G1lcteg
+	 cHHLkXL3RF4BbzFqDpK/7z33LS9BmZ3ReBMsAFvdyM48z6aD6oBdQGgcuGHHU2D0I7U7e
+	 scZknw7BzGMe6V1sjJPN6kAvpRPRWsOdYdkgkBCICv4REp+tJsKKSKjjPqIpZCz6eYabD
+	 Xkl6h7O1wjTny6cS2iXEjKKpU4dyKRFWQ7wy+GmNtMCpLBEoT0Ua2jxqzRLWUbBf50Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=qUTgiZTy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.12
+Received: from sender6-op-o12.zoho.com (sender6-op-o12.zoho.com [165.173.180.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C36C606A31D;
-	Mon,  7 Dec 2026 16:22:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C94606A321;
+	Mon,  7 Dec 2026 16:22:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85C94606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PP1XHP1O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C581F00936;
-	Mon,  7 Dec 2026 16:22:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660565;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PP1XHP1OGJvYK55WTP8B3xMAM9iUrrJDSJftAJ/eQ7bO9Z0gD6tSVXo3xnWnhBbUh
-	 6j8zGXr4WIPRpjXVl9giH0Q1ZjG+3WSzmA6b+5u/ADjXw6qyJpZ6qZTRQsQn7XJ+Av
-	 jVQ16V8xLouX8z1vn7XKlS1DAygsOgjp2l/gSABkg3BfJjeTvrBkX1fBLxy/0+ej3I
-	 CLdnvEou2XxGX2XXIDdOdvw/3uCDjZLbo6bCfwoDdLHb74JwUXXcBZDuT+mhFz972M
-	 32B4LcxbTynJAQRlM7a2II3VnBojNnefcGwCMK+F+IwHFWXLoxFoLt6l5GiK0B7eLc
-	 O/+u6q6dViLAg==
-From: netdev-bot+sinfo@kernel.org
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Sergey Ryazanov <ryazanov.s.a@gmail.com>,
- Johannes Berg <johannes@sipsolutions.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Stephan Gerhold <stephan@gerhold.net>,
- Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
- Liu Haijun <haijun.liu@mediatek.com>,
- Ricardo Martinez <ricardo.martinez@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, netdev@vger.kernel.org,
- linux-remoteproc@vger.kernel.org, linux-usb@vger.kernel.org,
- stable@vger.kernel.org, Sashiko AI <sashiko-bot@kernel.org>
-Subject: 
- Re: [PATCH] net: wwan: core: don't expose ports before their driver is ready
-Date: Mon, 07 Dec 2026 16:22:43 +0000
-Message-ID: <179666056374.3307.2360580433101810584@kernel.org>
-In-Reply-To: <20261207-wwan-port-ready-v1-1-c20b8cc0182f@oss.qualcomm.com>
-References: <20261207-wwan-port-ready-v1-1-c20b8cc0182f@oss.qualcomm.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=qUTgiZTy
+ARC-Seal: i=1; a=rsa-sha256; t=1796660545; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=I8B2PzVJKhunpWSwq77ECPhRz4+61SqQ2bEP9ePyq3jhYJG8z6/tP8xvt2T93jxylLIoLdJGyinClGgrUyhdl3UQ3Wj2rrUWnB/j+OcKx/v/v4ZP72tMzsVBGb0uOzADgwtxWD7i0aDaRFmQzciBLeqUsFv3KFkrsQQ1Qqb8/vQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796660545; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=fU3IM7EmvN7wWFrfeM79Wrwg1Kq6HNb5RZ0uE4tX92E=; 
+	b=fy0KzIZR0HoGAJrUv9KdGGaeqWuYK/ESdMIWUdKKoBlM1bIC3xnp9xycsQnOAwJfuT86FFT9FeLj08MfuUMFNCnnlUgN/SLYkPyzMcas4dVHTp2WtHhvsVAW2WNPnKQcYAYPb9trqbyO/O8Ex7pNixEc3d4cEnkTYJGJ0W7gCSs=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=qUTgiZTytbp7aVZ13KyEIpK6k1q26nDLbTFz7KSoR5AORyeSteBl+wHuPP8yG13wlK1XUNGFWuK4nsxedPDm+asJU21MwLScP4WXycUJwhO/ND2wS24vG/3X9SRStFkXsgABe+YtTv5RCwzdtdtlxO4Sj7kDjaCMaUx2LYYz8yP2/Cc1lR1RSuWjGD68AyjOkgP4t8Qo1HNx53BRuATjPYhIFalWFIZt1Zf8XmcEis1faFcGppSVLjL0oTUoaPGEWEJ+yN6PWeO3mpTkvlI2yS8YrcLlZ8dudb1X1UoSP2TS9eedhoAWQt1UQ2IQwyeGhtOnII/CPRYlkIOyca7dFw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=fU3IM7EmvN7wWFrfeM79Wrwg1Kq6HNb5RZ0uE4tX92E=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796660541782777.4995640820546;
+	Mon, 7 Dec 2026 08:22:21 -0800 (PST)
+Message-ID: <9657f122c07b9a933632d2447112b9c5707a79ff.camel@rong.moe>
+Subject: Re: [PATCH 2/3] leds: multicolor: Refuse multi_intensity writes
+ while sysfs is disabled
+From: Rong Zhang <i@rong.moe>
+To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>, Lee Jones
+ <lee@kernel.org>,  Pavel Machek <pavel@kernel.org>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede
+ <hansg@kernel.org>,  Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires
+ <bentiss@kernel.org>, Corentin Chary	 <corentin.chary@gmail.com>, "Luke D.
+ Jones" <luke@ljones.dev>, Denis Benato	 <denis.benato@linux.dev>, Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?=	 <ilpo.jarvinen@linux.intel.com>, David Lee
+ <david.lee@trailofbits.com>,  James Ye <jye836@gmail.com>, Armin Wolf
+ <W_Armin@gmx.de>, Dominik 'Disconnect3d' Czarnota	
+ <dominik.czarnota@trailofbits.com>, linux-input@vger.kernel.org, 
+	platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
+	sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+In-Reply-To: <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com>
+References: <20260709101210.104975-1-david.lee@trailofbits.com>
+	 <20260709103011.60FE51F000E9@smtp.kernel.org>
+	 <20260723112813.GA3363113@google.com>
+	 <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
+	 <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 00:21:35 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,22 +82,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-Hi!
+Hi Adrian,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+On Mon, 2026-12-07 at 15:04 +0100, Adrian Ambrozewicz wrote:
+> multi_intensity_store() takes led_access but, unlike the brightness and
+> trigger stores, never checks led_sysfs_is_disabled(). It ends in
+> led_set_brightness(), which queues set_brightness_work for an LED with
+> brightness_set_blocking(), so a write that races led_classdev_unregister(=
+)
+> can still leave the work queued against an LED its driver is about to
+> free. It also ignores led_sysfs_disable().
+>=20
+> Refuse the write with -EBUSY, as the other LED class stores do. The
+> unregistration case depends on patch 1 of this series.
+>=20
+> Fixes: 55d5d3b46b08 ("leds: multicolor: Introduce a multicolor class defi=
+nition")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+> ---
+>  drivers/leds/led-class-multicolor.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+>=20
+> diff --git a/drivers/leds/led-class-multicolor.c b/drivers/leds/led-class=
+-multicolor.c
+> index 59d46f8a90d..06def87e0fb 100644
+> --- a/drivers/leds/led-class-multicolor.c
+> +++ b/drivers/leds/led-class-multicolor.c
+> @@ -80,6 +80,11 @@ static ssize_t multi_intensity_store(struct device *de=
+v,
+> =20
+>  =09mutex_lock(&led_cdev->led_access);
+> =20
+> +=09if (led_sysfs_is_disabled(led_cdev)) {
+> +=09=09ret =3D -EBUSY;
+> +=09=09goto err_out;
+> +=09}
+> +
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Thanks for working on this. I am actually planing to submit a series to
+align the behavior between multi_intensity and brightness. Since it will
+anyway conflict with yours, could you kindly integrate my patches into
+your series?
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+I will reply with my series soon.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Thanks,
+Rong
+
+>  =09for (i =3D 0; i < mcled_cdev->num_colors; i++) {
+>  =09=09ret =3D sscanf(buf + offset, "%u%n",
+>  =09=09=09     &intensity_value[i], &nrchars);
