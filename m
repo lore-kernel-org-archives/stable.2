@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652979;
-	b=fhljA/zopnfbZVOnO4htvfeUI+/Q4BEcK8jgv0Hj5tBg/jbGMsKtZSCexFrnIb1uPQrQ
-	 IQ6OLNvbAMRbrb8VbbBa3DaQfTaiFvUC7eA/p/Jxr0+OtTaoW6kcFa8cgeNFQz1727zGA
-	 0aQf5EZnrssyrzHt3VeBi7SneDMiTE/jvObvZdwt06BYvP6QhTkBl5dUN384YQkTWZVlm
-	 h1oCYtlQqyk5O0OCj+/l8bVhvClbyC1W3PH9o3tpWinMpqnGKusAv+dWi8ju8O1eTOfDH
-	 y5YP0A0b9ce3PLDI+Tw8UDTorkSyt0xS/OTLZREiJcHnkg2QazYk90xNTu4phLnCXoQ==
+	t=1796653034;
+	b=gxxzhiQl8s178whGIgi4t4HU+0kvWwZEob//dhk5bG7MROj+6AxnFSpuBAKrBIuA44rn
+	 BGg+LTYkPrT4dAB/SZcPm10idDzd1UJXVFH+mDq/wjvTFh9oLkrxqcHwyTBOMKAt7S+lP
+	 Q5Jep5UJkGltYmh70JJZMI3l5Sg492Lcto8yuzc5h9mFUqL/ylzVE4gAkbek+c0DdMEBF
+	 MQDq6vygfY7elLiod2JJwXEwrEVl7sl6HlbrXplhDJaU44reRbVI3h2/fGdlTyeZdwreR
+	 mGqcAGUkVLqBnRHvmkjIc3dFRzuKaZnWjJVzRphkgZFXEGNb0IqYDjGoQtiX/uAcigw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653034;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=bpkxVe5d2ypIlIYDYEBt5dQ8ryyxJca/678j02Ms5wQ=;
-	b=maz2C19Q78Y4KD5dMKvYJEpCkNwLIqrg+lFHiM+rXk28iamngcg/fIKFS9VtB0zD12LF
-	 HZc0TVcAzz9aqwMS2XnCxcKPJOcOUh8KptfmGwOAYhIXMN8UgWRJ+mxYxpNsDqLew583J
-	 pK+lsFUZ0lQr2nqv4WDWh65Sc7ga5bOvnzxUzns1+gtVX0Lo1G9PqgxqaDDX2mKdsTum7
-	 kjnKgTtP+BymXG375yUytWO7qYktXhhUQnjvu05l0N6J0lyzMHN6YSwg8e+N2CzKppQn6
-	 wx9vkKgZgNxWHLIqAFN107y79mIYrUJzx0KLRz4Ngz+PxH6G/OLH4cjh+kr++//L/3w==
+	bh=R7FeUf9fNuDN69J54WHB/1IJnmfMjQOKpux75uORjGg=;
+	b=gJuEgrxOK6qAPk1Y2hpAT5OnMCRpndBtaLVROCHpKsKJcYMzPrETWgqWITn58N2kXL5+
+	 lRsSc9ImRPQBWSaFctFFCi3H8LMD/bnCBafe3YtoLvc+22TwRnvOcAj2mLkt9m2ZLm/cx
+	 rpQ9w2c2zTA4XRfq1mbZFRblTW1TqA/FSN+8ui+5P/uRr5KRx4cQ+QY3m1OlMPS+7E8GO
+	 y8FPe2o8yMqix3b1n68Zc8eElTSklvjlcURWM5cX7C6ejgtSU+txi/LVa1Hcw5AoiIDbF
+	 rtfGVuTNaURHtJseDe+WWoq60/k2h9Pq1vPlK5TnkRDUBlb2z/KPbjqfqoPlQoPGiKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zns7YEGS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KfualrwN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 149AE606A338
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 14:16:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B795606A321
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 14:17:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zns7YEGS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 021FC1F00A12;
-	Mon,  7 Dec 2026 14:16:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KfualrwN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9761F00A17;
+	Mon,  7 Dec 2026 14:17:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796652978;
-	bh=bpkxVe5d2ypIlIYDYEBt5dQ8ryyxJca/678j02Ms5wQ=;
+	s=korg; t=1796653034;
+	bh=R7FeUf9fNuDN69J54WHB/1IJnmfMjQOKpux75uORjGg=;
 	h=Subject:To:Cc:From:Date;
-	b=zns7YEGSpGpNsbAt0ZLk94ybK4mUA3d0utOBzE9z731p7r5pufrhnNl5NmyldkEtK
-	 Xk5VT3EemErkUXZMA17E9iKi57CZfmwjolqZ8M0p7Z4Wu4gX80aBndLpqdcGiKnh4J
-	 XQgHvQmZnUggisV+ssdhTnHua8jcPOBdkUbxIy1k=
-Subject: FAILED: patch "[PATCH] mm/migrate_device: fix ksmd oops on a migrated KSM page" failed to apply to 6.12-stable tree
-To: mason@kernel.org,apopple@nvidia.com,balbirs@nvidia.com,chris@chrisdown.name,david@kernel.org,gourry@gourry.net,ljs@kernel.org
+	b=KfualrwNQs3iUCZqhtgB9lq5qz1uVNiTeS8fbv7HXMyIrkU040mOX+I9y9UVCIjEm
+	 SO7BBlAqCjoKzIACBTnLWNkveFR2OMkfGeMTMI2JPWC2393wH+WukcQrro4JFVm5jx
+	 4In5FPLT5YG0CFpIhcECeY3LEElClMmOZBFUVqsg=
+Subject: FAILED: patch "[PATCH] mm/hugetlb: fix mremap() racing with page migration" failed to apply to 6.1-stable tree
+To: david@kernel.org,4ncienth@gmail.com,ackerleytng@google.com,agordeev@linux.ibm.com,airlied@redhat.com,akpm@linux-foundation.org,aneesh.kumar@kernel.org,apw@canonical.com,arnd@arndb.de,baolin.wang@linux.alibaba.com,borntraeger@linux.ibm.com,corbet@lwn.net,gor@linux.ibm.com,gourry@gourry.net,hca@linux.ibm.com,hughd@google.com,jgg@ziepe.ca,josef@toxicpanda.com,kraxel@redhat.com,leitao@debian.org,liam@infradead.org,linmiaohe@huawei.com,ljs@kernel.org,luojiajun3@huawei.com,mason@kernel.org,mgorman@suse.de,mhocko@suse.com,muchun.song@linux.dev,nao.horiguchi@gmail.com,npiggin@gmail.com,osalvador@kernel.org,osalvador@suse.de,peterx@redhat.com,peterz@infradead.org,rdunlap@infradead.org,riel@surriel.com,rppt@kernel.org,skhan@linuxfoundation.org,stable@vger.kernel.org,surenb@google.com,svens@linux.ibm.com,vbabka@kernel.org,vivek.kasireddy@intel.com,will@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 23:16:07 +0900
-Message-ID: <2026120707-unshaven-antsy-165c@gregkh>
+Date: Mon, 07 Dec 2026 23:17:11 +0900
+Message-ID: <2026120710-mahogany-unveiling-8292@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x 0f41c57aae7fb679e77e8a36f22acc34bc097fe8
+git cherry-pick -x 39e0ae8bf7291d0ab46b2323acb927dd132ce6ca
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120707-unshaven-antsy-165c@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120710-mahogany-unveiling-8292@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,53 +79,146 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 0f41c57aae7fb679e77e8a36f22acc34bc097fe8 Mon Sep 17 00:00:00 2001
-From: Chris Mason <mason@kernel.org>
-Date: Fri, 13 Nov 2026 21:45:26 +0000
-Subject: [PATCH] mm/migrate_device: fix ksmd oops on a migrated KSM page
+From 39e0ae8bf7291d0ab46b2323acb927dd132ce6ca Mon Sep 17 00:00:00 2001
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Mon, 16 Nov 2026 19:29:27 +0100
+Subject: [PATCH] mm/hugetlb: fix mremap() racing with page migration
 
-After a KSM page is migrated to device private memory, ksmd can oops,
-and KSM then stops until reboot. A process that maps the page can also
-loop in page faults when it next accesses the page.
+Migration of anon hugetlb folios walks the anon_vma, so the file's
+i_mmap_rwsem does not serialize it against move_hugetlb_page_tables().
 
-The problem arises because KSM doesn't know not to try to look at device
-private memory that does not exist in the direct map.
+There are various issues with that. Most importantly, move_huge_pte()
+releases both page table locks before the TLB is flushed. Migration can
+then find the destination entry and finish migration, reusing the old
+folio while the TLB still has entries cached.
 
-In addition, ksmd skips all device pages when it scans, so it drops its
-rmap of a KSM page which was migrated to device private or device
-coherent memory.
+Hold the anon_vma write lock across the move and the final TLB flush.
+This also prevents concurrent rmap walks from missing entries moved
+during rollback.
 
-Disallow migrating a KSM page to either by explicitly testing for this
-in __migrate_device_pages().
+When we must allocate a destination page table, flush the TLB before
+dropping the anon_vma lock, then reacquire it after allocation.
 
-Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ ljs: tweak commit message, comment, also refuse device coherent ]
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Acked-by: Balbir Singh <balbirs@nvidia.com>
-Reviewed-by: Alistair Popple <apopple@nvidia.com>
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-8-50a2ed382b61@kernel.org
+Dropping the lock only works around lockdep: hugetlb folios are not
+reclaimed or migrated by allocation compaction, but their anon_vmas
+share the lock class used by ordinary anonymous memory. Having a
+separate lock class for hugetlb's anon_vma (like already done for
+i_mmap_rwsem via hugetlbfs_i_mmap_rwsem_key) requires more thought.
+
+There is a concern that this can block page migration of anonymous
+folios quite a while ... which is not really different to what happens
+to page-cache folios today. If ever a problem, we can temporarily
+release the lock.
+
+So let's keep it simple for now.
+
+It is a shame that hugetlb has to implement everything core-mm implements
+in a different way that just screams for problems.
+
+Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-6-4dd9e94ea9ac@kernel.org
+Fixes: 550a7d60bd5e ("mm, hugepages: add mremap() support for hugepage backed vma")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Chris Mason <mason@kernel.org>
+Acked-by: Muchun Song <muchun.song@linux.dev>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+  Link: https://lore.kernel.org/179490494079.482102.4618915344813254218.b4-reply@b4
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Mel Gorman <mgorman@suse.de>
+Cc: Andy Whitcroft <apw@canonical.com>
+Cc: Miaohe Lin <linmiaohe@huawei.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Rik van Riel <riel@surriel.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
+Cc: Dave Airlie <airlied@redhat.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Breno Leitao <leitao@debian.org>
+Cc: Will Deacon <will@kernel.org>
+Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Sven Schnelle <svens@linux.ibm.com>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Gerd Hoffmann <kraxel@redhat.com>
+Cc: Josef Bacik <josef@toxicpanda.com>
+Cc: Daehyeon Ko <4ncienth@gmail.com>
+Cc: luojiajun <luojiajun3@huawei.com>
+Cc: Ackerley Tng <ackerleytng@google.com>
+Cc: <stable@vger.kernel.org>
 
-diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-index 45e571dbfb4c..141d60d27e90 100644
---- a/mm/migrate_device.c
-+++ b/mm/migrate_device.c
-@@ -1207,6 +1207,11 @@ static void __migrate_device_pages(unsigned long *src_pfns,
+ mm/hugetlb.c |   21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index ce9c8e57b8e5..bf1d0474034e 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -5204,6 +5204,7 @@ unsigned long move_hugetlb_page_tables(struct vm_area_struct *vma,
+ {
+ 	struct hstate *h = hstate_vma(vma);
+ 	struct address_space *mapping = vma->vm_file->f_mapping;
++	struct anon_vma *anon_vma = vma->anon_vma;
+ 	unsigned long sz = huge_page_size(h);
+ 	struct mm_struct *mm = vma->vm_mm;
+ 	unsigned long old_end = old_addr + len;
+@@ -5227,6 +5228,8 @@ unsigned long move_hugetlb_page_tables(struct vm_area_struct *vma,
+ 	/* Prevent race with file truncation */
+ 	hugetlb_vma_lock_write(vma);
+ 	i_mmap_lock_write(mapping);
++	if (anon_vma)
++		anon_vma_lock_write(anon_vma);
+ 	for (; old_addr < old_end; old_addr += sz, new_addr += sz) {
+ 		const unsigned long offset_to_last_entry =
+ 			(old_addr | last_addr_mask) - old_addr;
+@@ -5266,7 +5269,20 @@ unsigned long move_hugetlb_page_tables(struct vm_area_struct *vma,
+ 			continue;
+ 		}
  
- 		if (folio_is_device_private(newfolio) ||
- 		    folio_is_device_coherent(newfolio)) {
-+			/* KSM does not scan or track device pages. */
-+			if (folio_test_ksm(folio)) {
-+				src_pfns[i] &= ~MIGRATE_PFN_MIGRATE;
-+				goto next;
-+			}
- 			if (mapping) {
- 				/*
- 				 * For now only support anonymous memory migrating to
+-		dst_pte = huge_pte_alloc(mm, new_vma, new_addr, sz);
++		dst_pte = hugetlb_walk(new_vma, new_addr, sz);
++		if (!dst_pte) {
++			/*
++			 * We can allocate memory under anon_vma lock with hugetlb,
++			 * but lockdep does not know about that. So for now we simply
++			 * flush the TLB and temporarily drop the lock.
++			 */
++			tlb_flush_mmu_tlbonly(&tlb);
++			if (anon_vma)
++				anon_vma_unlock_write(anon_vma);
++			dst_pte = huge_pte_alloc(mm, new_vma, new_addr, sz);
++			if (anon_vma)
++				anon_vma_lock_write(anon_vma);
++		}
+ 		if (!dst_pte)
+ 			break;
+ 
+@@ -5274,7 +5290,10 @@ unsigned long move_hugetlb_page_tables(struct vm_area_struct *vma,
+ 		tlb_remove_huge_tlb_entry(h, &tlb, src_pte, old_addr);
+ 	}
+ 
++	/* Flush pending moves before allowing migration to walk the entries. */
+ 	tlb_flush_mmu_tlbonly(&tlb);
++	if (anon_vma)
++		anon_vma_unlock_write(anon_vma);
+ 	huge_pmd_unshare_flush(&tlb, vma);
+ 
+ 	mmu_notifier_invalidate_range_end(&range);
 
