@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644231;
-	b=QZ/Ll56xJ+FxlG5rxrgmdXbEMPixXQorNLRH4Rr+8NmPG82g6KREWrKAQY84PqsLL+jQ
-	 i8thffIpbL/91+R3CQNucuyIV0H0ZTmktnRwDLt4MKkGu4xL8tBIaaaeaAa/tMr3LNuEE
-	 I1qyinG3Bdjt+clHd3wZ/hO/M01Q3nUCEYV8oqF5qWbGavAzYgGO/rGNp61Dx/YQQNnuC
-	 w0hYuqZAX1Sow4grXma2xbf6Qsa+yLiaSPNnHwH9hclROmAF/VffiYg7RCHmV0Xk2QFJy
-	 8CcbO4By5RLRSWFww8XQ2wX3LU2VsyHkTIskE0/okiQZl2bzFtuEHCeRKVY/VaF/HzQ==
+	t=1796644237;
+	b=SuSrDVezHJCLh5Wjlo0zW1PqQSDmQafhCDnQzZZPiGgbpD8H35bPUgFkXovE0FjNqnaw
+	 ezFmPET2FF7OWHyFe6GrdscoVohl4jhAhw9Vi0+FHZsWLURRgR2MMXTt/okn5I1bTlCnJ
+	 Uai0IP6iGyoDuvCyq1NQt7K/uGsbbxOHHvA56Tr/ACtvbVKkusll4+uNcdAB+5jvBJwtZ
+	 0rFbQZld8yiISJaE2VM1d6UiaX+CCgNvgSIXyWb0UCp+JzZDTwR3a1hYCOaVWui2NgbAk
+	 PZ7gLtNR/iOrsKTiX79TzTqwNWa1A14aPCVMw473Z/dpr0Ocv7FCiAtnOqd2h3sJ1cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644231;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644237;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=OTcyu/XPVoLevyfzLrYtO9ZVfKjOm9TpfAUY+Xs5E+I=;
-	b=Psb0CxmozHsXYJtyusLW5Rb8PLjnWeIu5nACDjC1gPvz02Mv/cK2hGcOPVdYIPaKAc8B
-	 iE/a57KwNYOIGs6eddXcM8atkD2NDgF50WJddIwFPuXczafjofTj78cfrjF+NGlR1dXAq
-	 CqIyLjWEQIjzcQmVs0SyFZukqtgyncpX8Ly0K5a/dFOqMaxNW61/uOLFNGYH+DVycPYj9
-	 uEa2m5t3DOqtV8KH8Ynbu4o0e0luOXuJOfl+bqiesTHtulnXQnToX2TWW7VbIHXXarWJh
-	 dxzqYsmS0ZztALe3SoiO2jfr7NbQBALD9OEllu9/ZkYrM1vjFn4T9YblMysBF1qOw/A==
+	bh=ke47XFKMnMnBFasq5zXRxOlQebpOwvS9LVBXFuf72M0=;
+	b=jpii90Y30uvvw1UQ/fUAwNWWdOisCYCo1vHxgNkszxAyjPDjCOiqpmgFk9c0oU7+PRYl
+	 S3GfmS05ag7uRXeK4rxNijkxEKUeJyAb6v0mMxhZ7gBXPcDIHaabldD2o3VlOLCgB20jM
+	 u3r7sPRpkfnVy7xcesBZIf9p7UJ7HoZIP0uyxBp8BWv92fAsaMHlkGShJiD2SxIAdxFsC
+	 I3ic0PdiDMd1DuaFWHpHVLsqwzLvzjQon1/s6JkmMZuRRTbUtU9FRQXuACvBtNlTsuQrc
+	 8ScdxEP7WoqUOFVzh/M9h7cpOwc+4jKTixmyNn1/+BCJ+tn1SC7Q3b4LYO5uTYYKAeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2oBtwzj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvgxlI54;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE263606A31D;
-	Mon,  7 Dec 2026 11:50:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD3F606A321;
+	Mon,  7 Dec 2026 11:50:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2oBtwzj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5984F1F00A10;
-	Mon,  7 Dec 2026 11:50:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvgxlI54
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB7811F00936;
+	Mon,  7 Dec 2026 11:50:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796644231;
-	bh=OTcyu/XPVoLevyfzLrYtO9ZVfKjOm9TpfAUY+Xs5E+I=;
+	s=k20260515; t=1796644237;
+	bh=ke47XFKMnMnBFasq5zXRxOlQebpOwvS9LVBXFuf72M0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N2oBtwzjTNn0ljUxFlL4yuM47vHIB28p9eKtJEN0t8Xgi6xARSE+7APFQyu2ybf47
-	 y9JggicWsmHp0RjlRzqjmjA1GV2QUB8/DGqGHdkyfFjYsH3EkA1dlfMwS+RAIJ14N9
-	 OJTE49fwZajBq9MVnJ0dCepix9eGFo9ctZnbtIt+qwfa8AaIFOxcA0qhNMTEabooJm
-	 Q20voNxhLgmsBb9uWcng7uqNOt65mgLawqw5IaA4FYBa/xVV070AkthbZSx49NbKpv
-	 kSQlh9p6M+dDT8b5TpULC0eqEs5YAOvw0DMTfX6SR6ZRVO8OkRSOEJZHKRo5+yLBLE
-	 9E0eW+l6EoZ3g==
+	b=FvgxlI54/EfLvKOkzDXC+j7RHOfGrR9MwV2lThqqzbHV5issR2zqGu82nBypU2nGS
+	 YfptXZTZIlwPpNwb6p6HAo6Hhl2CTcT2KckuutDHtLSw+bMHNVychY8iusU9/KI9yq
+	 jVrP3vALm6rCX//a1K3F7O+TaEVnh1Wpju9l4N3acQOzm/g0E5bDEMgm3qDyrQ+fT/
+	 Sr0n1YY+sP/oCv4MSbrN8D/FIxErXvjNKeGFj1/zEb/NRyjovQj42bdRahJ1afA1fD
+	 vhcBKF6Cz4OGaZ09F0OgOLmn5jJ2UGU9CTZNnTuAKClewamTiiG6IWFAt+iEcN7XB6
+	 tAvLBMLb/bgCg==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	netdev@vger.kernel.org
@@ -48,11 +48,10 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	linux-mips@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH net-next v3 06/13] net: sgi: ioc3-eth: do not wait for the link timer in ioc3_init
-Date: Mon,  7 Dec 2026 12:49:58 +0100
-Message-ID: <20261207115005.32526-7-kaloz@kernel.org>
+Subject: [PATCH net-next v3 08/13] net: sgi: ioc3-eth: allocate the RX refill before consuming the skb
+Date: Mon,  7 Dec 2026 12:50:00 +0100
+Message-ID: <20261207115005.32526-9-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207115005.32526-1-kaloz@kernel.org>
 References: <20261207115005.32526-1-kaloz@kernel.org>
@@ -67,59 +66,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ioc3_init() waits for the link timer with timer_delete_sync(), but runs
-from ioc3_error() in hardirq context with ioc3_lock held, and from
-ioc3_timeout() under spin_lock_irq(). A callback interrupted on this CPU
-never finishes, and one on another CPU spins on ioc3_lock, which the
-waiter holds. ioc3_error() never re-arms the timer, so an error reset
-ends link monitoring.
+ioc3_rx() calls skb_put() and eth_type_trans() before allocating the
+refill, so on failure the skb is recycled with skb->data moved and its
+descriptor read from frame data.
 
-Leave the timer running across resets, and clear ip->emcr's RX and TX
-enables in ioc3_stop(), which the timer writes back.
+Allocate first; check the byte count before skb_put().
 
-Without this change, an injected error interrupt makes
-timer_delete_sync() warn from hardirq context. Tested on an SGI Fuel
-with that injection, also with a failed RX allocation; DMA stays off.
+Discovered by an AI code review agent; without this change, injected
+refill failures stall an SGI Fuel's RX until an overflow reset.
 
-Fixes: cfadbd298e8b ("[PATCH] Fix timer race")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/179504054981.3136.8539477779059154181@kernel.org/
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 850d2fed5bce ("net: sgi: ioc3-eth: refactor rx buffer allocation")
 Cc: stable@vger.kernel.org
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- drivers/net/ethernet/sgi/ioc3-eth.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/sgi/ioc3-eth.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/net/ethernet/sgi/ioc3-eth.c b/drivers/net/ethernet/sgi/ioc3-eth.c
-index d2cff1c91211..1373a2f0357f 100644
+index 35917de1a4d4..b6708c219677 100644
 --- a/drivers/net/ethernet/sgi/ioc3-eth.c
 +++ b/drivers/net/ethernet/sgi/ioc3-eth.c
-@@ -728,8 +728,6 @@ static void ioc3_init(struct net_device *dev)
- 	struct ioc3_private *ip = netdev_priv(dev);
- 	struct ioc3_ethregs *regs = ip->regs;
+@@ -382,11 +382,9 @@ static inline void ioc3_rx(struct net_device *dev)
  
--	timer_delete_sync(&ip->ioc3_timer);	/* Kill if running	*/
+ 	while (w0 & ERXBUF_V) {
+ 		err = be32_to_cpu(rxb->err);		/* It's valid ...  */
+-		if (err & ERXBUF_GOODPKT) {
+-			len = ((w0 >> ERXBUF_BYTECNT_SHIFT) & 0x7ff) - 4;
+-			skb_put(skb, len);
+-			skb->protocol = eth_type_trans(skb, dev);
 -
- 	writel(EMCR_RST, &regs->emcr);		/* Reset		*/
- 	readl(&regs->emcr);			/* Flush WB		*/
- 	udelay(4);				/* Give it time ...	*/
-@@ -783,6 +781,8 @@ static inline void ioc3_stop(struct ioc3_private *ip)
- {
- 	struct ioc3_ethregs *regs = ip->regs;
++		len = ((w0 >> ERXBUF_BYTECNT_SHIFT) & 0x7ff) - 4;
++		if ((err & ERXBUF_GOODPKT) && len >= ETH_HLEN &&
++		    len <= RX_BUF_SIZE - RX_OFFSET - 4) {
+ 			if (ioc3_alloc_skb(ip, &new_skb, &rxb, &d)) {
+ 				/* Ouch, drop packet and just recycle packet
+ 				 * to keep the ring filled.
+@@ -397,6 +395,9 @@ static inline void ioc3_rx(struct net_device *dev)
+ 				goto next;
+ 			}
  
-+	/* Keep later writes of ip->emcr from re-enabling DMA */
-+	ip->emcr &= ~(EMCR_TXDMAEN | EMCR_TXEN | EMCR_RXDMAEN | EMCR_RXEN);
- 	writel(0, &regs->emcr);			/* Shutup */
- 	writel(0, &regs->eier);			/* Disable interrupts */
- 	readl(&regs->eier);			/* Flush */
-@@ -1138,7 +1138,6 @@ static void ioc3_timeout(struct net_device *dev, unsigned int txqueue)
- 	}
- 	ioc3_start(ip);
- 	ioc3_mii_init(ip);
--	ioc3_mii_start(ip);
- 
- 	spin_unlock_irq(&ip->ioc3_lock);
- 
++			skb_put(skb, len);
++			skb->protocol = eth_type_trans(skb, dev);
++
+ 			if (likely(dev->features & NETIF_F_RXCSUM))
+ 				ioc3_tcpudp_checksum(skb,
+ 						     w0 & ERXBUF_IPCKSUM_MASK,
 -- 
 2.47.3
 
