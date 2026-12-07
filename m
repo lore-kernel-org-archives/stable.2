@@ -1,58 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646565;
-	b=2OEjmr4x8bOLmWSz0q8WUXJO9E1VUqqtPDBlVuVdND8sHnXIxtPKFfUMOC4pV+H8pF7X
-	 RtENLNbKiyFWHREP5sA8pxxK+P7YtDhA2jU4TQDfBxSKq4BDcLO3cJcJa6FaLQ/zHI8en
-	 h5yPsLx4I1SVUMhKqUpRL+ks+SF2su8vL3i34m5UABEeTNgOZIV4H/1tXb3+5lEOqq0bU
-	 65Gps9HgjpizdhsMpmmmE03XQKRdjAQP6oTtQz+XQFsg1jL7cY7ervk8ajpmyQUa/gKsH
-	 ZSecN+doEalged9RQ5ZAMPkk2BoyJyMnBxzizUAfCC+ADPy4J07olEhKwAWSgql5BQw==
+	t=1796646862;
+	b=SdVzcwY5aq/Ue/81lt56+/F/a8A9JbAmqvMzwt4K/nRxJbAI8yvuFrKS9h7ChAWodEuA
+	 OhKZqV5oPQpfbkgKtd8Ehla8WqQ+mmQ0oagngCZwfjqXy9VflU7TzHrbjnYmy53MFNOoQ
+	 jSSq5eXb7DvZbEIuXyeI2RTGoSmcRTjAv+7awPMEsHtfYhnPaAY4+jgT+5MkVxMImhkdL
+	 wl48edDDhqcciJl6pipFp8J1/aaZpmNdBhjGBmSWXohm9L4FIbQqf94FmBqQzHMVzfnLk
+	 0b7NSoOgrwm0S0Jn1Ta0p6jhhXkVOUa9TDiwujEIayfeia8AG1eiVrBx2KQBy6GH1EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646565;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=5CMYBR4CeMmw3dgvzBvtQkJ5aBP7bgOjAYGtUbHDNA4=;
-	b=2ScwKBpEM4IKqpE4qLPKB0K08WB3m1jIdRcC0+LK5jZNl3yWgapUCvYdbhtnRv4gOCDD
-	 HLHwobFoBaCk7ECXYbEjyQULJXwvFQPG0IHvCd8L8peZW6RVIu+XKrBL6yef15DIkNpCY
-	 eZu99nvU5S+ronV9cnl17CicQ+QC5DUq15OnVilcSUYYBUGd9Peo+6YXEYuC1HwCLJMHP
-	 MmgP6q7YNssAedkM4bWHeSt7QHL7314sYmukT4r8BYRQN64ePjq9OxERsTrQFqE5lYEJ3
-	 QrXpEPpFm93XP1FiwNMVzoORxX32sZh3WzkYbqiEnrVJ6//BM8Xq4jDLP2zMI0OyNrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646862;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oIAB0+tBaDVtldp+eHUgIvKvUy4QdRmob8PNQ71UQXQ=;
+	b=CT66uWRnmU1bSmcGb5I+SVYOC58tJBRrIuuf8GgXpqLOuAzWCsyZ7qkGHd0LXfiJNIfO
+	 GBhKrbX0VspvEhCRwHIesx7uVDpHaaifLtY0maQnBqH7X28firupYFJoamoBe61Y6sYw9
+	 qj6vYID4YspLeeKKXuAfpo5lOkJVw2bi4QbI+SH7I7Zb9Jcr4g+t6QhawO5mMaROv7Tlu
+	 bKjf7CCmOOUr0ZaVp6uW2DvnTdgB7dzlhnTw+jFSF6t/Grmon16Fum/+Bn9GVOECb3ITS
+	 OneoQ06IHVXtNSBxiWYMYhqyqkhwK6SWz+mr9yFJcLN9+xd4EuTrG7roshIYAf6BndQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZx44SZG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDe3KLvd;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CFA4606A31F;
-	Mon,  7 Dec 2026 12:29:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C8E606A321
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 12:34:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9C8E606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZx44SZG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CCA81F00936;
-	Mon,  7 Dec 2026 12:29:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646565;
-	bh=5CMYBR4CeMmw3dgvzBvtQkJ5aBP7bgOjAYGtUbHDNA4=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=HZx44SZGeSDkjZZjFuZRI3sNWdZBHJvoygF9MNmRojNdAGZhTYvC44/9SWeVinU87
-	 hkH5SPMQGFb1kz0CN0hwKEdBo6G/q447ZBKeEdZ9pl7qFpsiEx/CPUmJfkwWRrpWFY
-	 dPsb7rqhILA9HVyZYhu8JTmZEQwlFEbbUqoxw6fGind2WZVH9p2+ulb5WwhDzOwgkP
-	 THpNu8Og4u4c7Wl/kvjFOKUdRzaK/k7rEBYAVqHeIaFPljEo7DdnV8L6g/qVUzXPxg
-	 ra0cF/Ug09W5Iy2ZYeSA36gKlwNyIVx0Pl64BHUhmY08WF+PexRVF2d47UaNxnWXRV
-	 7s7En++Ts8prw==
-From: Niklas Cassel <cassel@kernel.org>
-To: Damien Le Moal <dlemoal@kernel.org>, John Garry <john.garry@linux.dev>, 
- Johannes Thumshirn <johannes.thumshirn@wdc.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, Hannes Reinecke <hare@suse.de>, 
- Niklas Cassel <cassel@kernel.org>
-Cc: keyborad hero <xiaoshifeng521@gmail.com>, stable@vger.kernel.org, 
- Jens Axboe <axboe@kernel.dk>, linux-ide@vger.kernel.org
-In-Reply-To: <20261203141140.1480089-2-cassel@kernel.org>
-References: <20261203141140.1480089-2-cassel@kernel.org>
-Subject: Re: [PATCH] ata: libata-core: Quirk INTEL SSDSC2KB480G8
- max_sectors
-Message-Id: <179664656324.3040185.10688994935589758381.b4-ty@kernel.org>
-Date: Mon, 07 Dec 2026 13:29:23 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDe3KLvd
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-385c497bf94so2125621eec.1
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 04:34:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796646861; x=1797251661; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oIAB0+tBaDVtldp+eHUgIvKvUy4QdRmob8PNQ71UQXQ=;
+        b=XDe3KLvdaoXu9ubY4O8A4PGVgNrM1fZvBCrLlTtQ/Iyg4+XWM5V0QL93UKAmxknD+O
+         vROMM1OMfU5AjAxpdP12fJD653UWPpUhQkYwvyoYmw9waZsA2QT/6wBDZzZzH/j/Z60W
+         J/mIb9FyAEpo09BjuZw1mYfVWwQdeBehDv58MtA1l/waQXuloWhv5uDkrKkZz5izDgOs
+         HshrWlKOectv7XNaD5loTpcGfC9mGUlq2ZIjocWAcpcmiO4yfYi+25FY7ibhcBtGgsnZ
+         PszFRowlXJ39qsbGX+e5leRMoSX48MZqroxuKu6kNnBJlZh9erYlzX3+kGyN08+CPjcn
+         dj3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796646861; x=1797251661;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oIAB0+tBaDVtldp+eHUgIvKvUy4QdRmob8PNQ71UQXQ=;
+        b=DoBgyjW4net86Mw3/+p/9ZQim9VJvjxwkc+gi01N7YxSb+0Kg9tiXHMfbIl7ojBQG+
+         q1R1stM9NrIhRkPSIw5D0dM+YzCImql46fg5bnVxzD6D6bwTZPq468ZDHQ6U3ap4HxJM
+         XSLlS9HpqgMAEXCjBlixCSY6WVKTYuCDLM3ZuYjBmWeXj3ONguMxPb4gduy9z5knLKRG
+         7HrpsajuIzRr4+ULV3fa/HY56+aFH0d13iEbykU+eHwuIwWUtVWmpEExAQXVxKtYxd96
+         JS9HRmKD/e1duHMuMqWvZP+MQk4DnpANs9ICh5X92p60geero9YyYAYnEbMs9g7MVn16
+         9otg==
+X-Forwarded-Encrypted: i=1; AL+hErHb1oBqaOQKJVa+iJeK6j7xETzqomwfu25vflKzfiEWTKuOsciftJMkyqxfOjHhvnIq0SQ3Nqw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE1CySDLtrjF9qENgpcDVk1NaHQsycWCpfckLsmeLLFnfJVgbPn
+	uAALBbnyEcJsQ3fQpQm7xy/VDDcaEoMBso97EFDJTjYS4y8VA4/cgb0Q
+X-Gm-Gg: AZFdTZfh1arJNBTf6Kjz4QnqAn1d7Bl9HY2FQUfqPj4YKLveadTnlesJ0fLmTwdNjSJ
+	0zLdAGxMfJcrmdjmIHnmoD/xfKiHPAoQ72Tip4uE6WbU0GHkcPGhxQIWia3lQAfhKFoBNY18SAo
+	zNDAIVXVXnzYX5jdw+/MDJk5KL0Lc+AxESj8vdZGw+NhSMdmTv6+I25YsZInHXot62GU9ioS0se
+	CiPKr0lCBobcTVEx77XITdWDxkV1fDcm0mWbfWAyXZSzrIQEcwu7TN7ardmQcOOXrSedatcmwKS
+	Rp5lSao+LYV0DBqK1j+lEOpFB4o6sl8alMZ9+hxg0T+t3CChAdOpbtaVUeo8VwRxBhTFlwt6FHa
+	xfOcJf3w5eKjpEktiX54Z5i70ns0EBP+VHVgbEiEtGGBOxmqgop/OBppC2OxneFlwm8rlNrQvxc
+	V2Bm9iIy3WgXrpLxRM/+uStBMc63hcsM7hiaO5uU49DlPxj2+CXkTnbu8Fb3/SxTyLMChARoi3u
+	b5GAHlpjQ4eDKEYavUJxYOxu/luiTAgYElt6dut16ARInL9NWAuL9oYjMli98kWhCh+l0o7P1ku
+	RIUxhGsMYQNELcK96J0jPFFrLs/m1VZ8ASiFbUMWIR+tcuARPl0rKG7DTPSEiRcK9WVMekQ+rWX
+	oBAFqWeCypf+L18VNHUDN/Q==
+X-Received: by 2002:a05:7300:d0b0:b0:387:49ca:50e5 with SMTP id 5a478bee46e88-3875219a763mr11358384eec.20.1796646860752;
+        Mon, 07 Dec 2026 04:34:20 -0800 (PST)
+Received: from pragnesh-TP14s5AMD.. ([2405:201:1007:22d6:e559:6ee9:ddba:455e])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875226fa94sm39373451eec.29.2026.12.07.04.34.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 04:34:20 -0800 (PST)
+From: pg.radadia@gmail.com
+To: Greg KH <greg@kroah.com>
+Cc: pragnesh <pg.radadia@gmail.com>,
+	Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Linus Walleij <linus.walleij@linaro.org>,
+	Bartosz Golaszewski <brgl@kernel.org>
+Subject: Re: [PATCH v3 6.6.y] pinctrl: provide new GPIO-to-pinctrl glue helpers
+Date: Mon,  7 Dec 2026 18:01:54 +0530
+Message-ID: <20261207123343.9766-1-pg.radadia@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <2026120750-dock-shuffling-8305@gregkh>
+References: <20261207035220.15620-1-pg.radadia@gmail.com> <2026120750-dock-shuffling-8305@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,30 +103,20 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.14.3
+Content-Transfer-Encoding: 8bit
 
-On Thu, 03 Dec 2026 15:11:41 +0100, Niklas Cassel wrote:
-> Commit 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP") increased
-> the default max_sectors_kb from 1280 KiB to 4096 KiB.
-> 
-> INTEL SSDSC2KB480G8 with FW rev XCV10120 times out when sending I/Os of
-> size 4096 KiB:
-> 
->   ata1.00: exception Emask 0x0 SAct 0x7fdcf806 SErr 0x0 action 0x6 frozen
->   ata1.00: failed command: READ FPDMA QUEUED
->   ata1.00: cmd 60/00:08:00:70:5c/20:00:01:00:00/40 tag 1 ncq dma 4194304 in
->            res ... Emask 0x4 (timeout)
->   ata1: hard resetting link
-> 
-> [...]
+From: pragnesh <pg.radadia@gmail.com>
 
-Applied to libata/linux.git (for-7.4-fixes), thanks!
+Hi Greg,
 
-[1/1] ata: libata-core: Quirk INTEL SSDSC2KB480G8 max_sectors
-      https://git.kernel.org/libata/linux/c/948b5510
+Sasha requested that I resend this as a partial backport of ec963d04ca86,
+taking only the linux/gpio/driver.h include hunk:
 
-Kind regards,
-Niklas
+https://lore.kernel.org/r/2026-12-06-1-daily-reply-0016@kernel.org
 
+Sorry, I rewrote the commit message and used a nonstandard upstream
+marker. Should I resend preserving the original upstream message and
+adding a bracketed explanation that only the include hunk is backported?
+
+Thanks,
+pragnesh
