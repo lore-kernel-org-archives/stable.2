@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649057;
-	b=r5JzTkkRS9dE9Jwq7SxbRi9ngiPfH7SL3RmqvTl04eBqZDkoGhIrbO4BBxRtGyvoTkAA
-	 /9x3e30u65pAAfYNk2nkRhIsQmoy2FVNU4hOtyAWd18IixAuec8yM1PvQfNipE9FXgA5l
-	 lh2PqVf5/I/uv3gA8HqXRlYGd5Fuu0tL4fpjYI77hl40nbtCCmIm/0hW6SWI6MndJig9f
-	 pS13GHx64vA/rbrpluR96TjqApsPFSfoug11F3iGfrhaSpQsOpbLOj1NyHRTnNW9Sulqc
-	 WWfKpLqEh6TPywEk9X52J+8gMs98uuVRZJeD+362+NA94BIHGpuIsGtRFv0ElyLu1Qw==
+	t=1796649059;
+	b=PKZZ6sOlo1+JxnQ9ebhfcfQvllMuyR+hjTyX4GfL0+XiEjQIdhxpS6/18qMbWerba6jl
+	 mUENcst9/IPxGeonB1anRhL5da96ZZ5YMMKCobu48wgSsRJcDdr6reDh6XIR2bGHGnsi0
+	 3dLCCK7K5k6RId6glCnaYOw/wZ8JHVO0D0KwPt9xvKiJ4bZfXY5y782R17uGvJjuHDpEv
+	 FA3atdJ7ubL0RGCsA/tmtJ9CXMui/L0PUTA0gvRLW50pApNQo0tEa+w96T/nML61qEQ9s
+	 WSPwVMLH77fuUZTXPTSTQ9NXh2Nxwt7YzhFV+RNi9YgS/1Cgm+4dtEpM5pbnf2xVvNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649059;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ictK3/k6BIxMQ1RnKckalRCC28kysLCdsksrN+4vVz0=;
-	b=zSQsZXNe8l9So3kmipljTH68dKrWUJ8PGtvnWOC1VvWhUo7a8konY4wcHBY65gpGyIQM
-	 Q4ueNwnxYHpP0Ja7PVOAipP58L+vR+5eOb/BcTXpwF//KPSJIiEA1qqa9qjptyWWqgjcz
-	 eydKeaUOAH1GeJ0agPvBBfSJRv3weIA9q1b/b0+3GzP+JHYIQAk4kszNoaO9/3xy36S8Z
-	 EYKKnG/4LVognDhJUWKH0cmGwqf4V17h2S5UMOIMAnXfM2QGdcul2v+NVlCaYw5wsoDwC
-	 0OXOMz/pS+f0dCFIaBwWDKLi9HJEWa+i0Fochz4tZKGqeiiZt0n1PVrr2S1VKn9HdYw==
+	bh=SpU5BKpTfbTACVrcYRBsn9OWLLbM4RyI8b2sWADhFQ4=;
+	b=CGA5zuM+cEBgmKkHbsnFSjD1OrstuACflubXwaACOUjkqdMrBWRoHaAJGZjtAU+BULtJ
+	 Vrq8pK1JRCQiQz9z3uZ4Iqm4knBKlQBiD4NDhqdU9+xknwNcZuRkV/eSimmcJ5NW2eOwm
+	 ctz9Allu8md7Di5k3uYezoM6BNtmT8sjLbOE379jp+IUeuUaupF6Pz/HPb+uy8OB/d7P/
+	 xyA0B7v8uOrGX1JWVallZgeZfny7VHIvSUv72CazCRROd33iw+hX+hlCE/k9CPR20nVvg
+	 8p/bspxmFsb/s08aOweWyjKHeU0kQKwS61RT0SYIvJ/17Afku7rT0+jgw0qukaH7jmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DrHqKwHu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SX7DCsG8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12BE6606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:10:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3748A606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:10:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DrHqKwHu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64E851F00A07;
-	Mon,  7 Dec 2026 13:10:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SX7DCsG8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A81911F0093B;
+	Mon,  7 Dec 2026 13:10:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649056;
-	bh=ictK3/k6BIxMQ1RnKckalRCC28kysLCdsksrN+4vVz0=;
+	s=korg; t=1796649059;
+	bh=SpU5BKpTfbTACVrcYRBsn9OWLLbM4RyI8b2sWADhFQ4=;
 	h=Subject:To:Cc:From:Date;
-	b=DrHqKwHunVrUw7chGgOeP47ZIrWn7zWf+/33voq3EStET7FPexudgjFSjpaJQAR5X
-	 9lfDmXjDiFOQ88m07+c98gdGVHRPzIpmfPC92dM2Obr5gNIbsA5V+7wBS9ouX33Uya
-	 6+tJkNhgdhlxdd/+/nSRiBmRLxhQ2YBzYWoGW6uI=
-Subject: FAILED: patch "[PATCH] tcp: drain the queues of a listen() that fails" failed to apply to 6.6-stable tree
+	b=SX7DCsG8uIyPwVWbTGt8sHLWMH5A/91i6jku38Xsik0FMhfKI5RN5fd6jub1jTmUL
+	 T3eu0IcVpNm2Ro8eCrrUok4cDgrBQyyhQBgRQK5i3GnlFNICmoua6BGgmYKYb9pVdP
+	 e4/YQrKL7r0vwOv/oqNNoeLzQt0f2O1YTMiV0xdo=
+Subject: FAILED: patch "[PATCH] tcp: drain the queues of a listen() that fails" failed to apply to 6.1-stable tree
 To: mason@kernel.org,kuniyu@google.com,matttbe@kernel.org,pabeni@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:10:46 +0900
-Message-ID: <2026120746-stroller-luckiness-e8b6@gregkh>
+Date: Mon, 07 Dec 2026 22:10:47 +0900
+Message-ID: <2026120747-prism-fondling-100c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 90fecf4749729166fc823ffe101d27e595cb5fde
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120746-stroller-luckiness-e8b6@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120747-prism-fondling-100c@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
