@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649038;
-	b=WaBwJusXmRZ206NSS+bes/m9WnhxTEgefRkDpc4ThdDgseCr3ZIUlA7UFFe3gn7CO8hO
-	 C3JN1GZ9+fYu7cutQ6qUaP3/wbEkdDunaRXk1k225qPtycrL5XG4Na9nadc+jgWG+yQcF
-	 Azl9ApEkawAUB4T5mhKfbBs1/ccYJWP/h2KVt9mXZ4RxRaOmEs6JNTGa6Gw9f9Xpgw0/X
-	 e9Qx0MLrONWtci4ZK1jnAVSyIWfmCUOhTE644Y01WRveJeo2rJNJr3FbeogYZlecCwCYV
-	 uT4c82cg2uBnqDtTnybg7ForVA13SHdnNUw730PYyfu+YS2BIi60H5VOgMi+Q5DZZyg==
+	t=1796649040;
+	b=KdNUmXDoflklDzmM0NTlbqbMidoNvN06Sezfw2CXFTAJ0/WwSX096ojFnkFS1c14nK3K
+	 lozmQZk9mA67Ek83X5vO294Mus6bXTPUmeM5cOIcbFHNJ0SuF9n5nnFpLh5Cc2Qu6VsYh
+	 jJpkw/Dq1Ap6OUfFGiM+L0s1Smp1gUFxgIeESaQXorbwXkr1Uu9EphNgHZk64l7oaG+NP
+	 yUHKRVm0BBIO/5X091UvgcOeC/ppdGNSZk/NVIAyGD63ktehUuM1brWC+5vaxNpYoCUqZ
+	 LA423lzNYoGQaWFZQFucPD6zfSWPcDfhKw5kNPKOzWr72ONdXmNDqydWoCTVpnvGC+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649040;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9cBxWKyUSTVmgx9yScQTVdkJeLsnUx1FTD0XfXYQiTg=;
-	b=CXAFANPdY4oCKESv8KnteCEmEL6csccRu1jKJAQFwMPQJvCVCMIH0t94FtgAscXFpT8e
-	 gmyqzFPSsxRXkQG/Mm5IXyvCW/5LxyeWdeU4EBR3F4J6+8JA1FHA89gvnhG23Bo2kAdmJ
-	 VMFVCK2mGhPPQLmVXRwfpRCHtCe8AY35K9ClRm+I9DdPmKyRxs0QkOCSzYK6bNmupbuq6
-	 PW9KaSAV6p7utxhox7gerwLM8F0EIEV7VQ1guwv7s0NFx+MQ5eF1nKO/WlvIgRTNshkMq
-	 X3U1mD5+D6a3MB8sbYFld8oO+v/cWJ9qbWUY36uiE0bOC60jOJMkIl+xQwIAPusTrlg==
+	bh=8mcCbiEP8emRvgIEX8BD+bNW1hN9xIOzg7kmmKV8bcs=;
+	b=bhEGn/t5TkeTZ+Vt+tf8OjDK1uemWDkkbItzVngTbOlKJKJt29LOLYSxg3kvp0mVNStb
+	 beODbGg9vKp1ZecFmnPahVI+2cciqGuJAqwQGrxaVVoqv2P9rZ2Dg7cZubQteJ/tl4mUZ
+	 e+i3STMSHzSZllJiKcNw8WI8ewyNg2N1GPO0Te4YpwL2ThYXJkMBJLkYERN7g6t+BOynn
+	 hFrVcMyx46+s4WqBq/ss3Na2bcXHbcoZvUWOMJwuh0i5Xf3xn30rgIixY+O7AsZeAytJL
+	 bGngAFcGehESd77o8RrCM3LBUO6gnz0jj8BR86+ipi6W+Jbt4TV9cpJJKLNwpIiD4Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O73va60Y;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EI7i3cw4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8773C606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:10:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C626C606A31F
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:10:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O73va60Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF65D1F00936;
-	Mon,  7 Dec 2026 13:10:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EI7i3cw4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E93C81F00936;
+	Mon,  7 Dec 2026 13:10:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649038;
-	bh=9cBxWKyUSTVmgx9yScQTVdkJeLsnUx1FTD0XfXYQiTg=;
+	s=korg; t=1796649040;
+	bh=8mcCbiEP8emRvgIEX8BD+bNW1hN9xIOzg7kmmKV8bcs=;
 	h=Subject:To:Cc:From:Date;
-	b=O73va60YozafjFNVCAh6ZVOnROL8Q7YguHaGTDPKI6e8GsIc6eLi3ciOajivjBB2L
-	 BmoBx3Du7SKbTS7WhpmxbLcLSz+AqhAQcDCDSg1fXYCbIH2yhg5nDsWuuHLbyheKXL
-	 HV3fyf/Isf4zI0sSrGT/MhY9jqWCuJnh7JfrPaTA=
-Subject: FAILED: patch "[PATCH] tcp: fix shift-out-of-bounds in SYN-ACK retransmit timers" failed to apply to 6.12-stable tree
+	b=EI7i3cw4a4FCk4JK2rOMvdgkfTsLW1hyK6qBa1gAOoqr9bgk9dzcIr4YPxJQY7slF
+	 62tdxpplgo5xDeOAvb+ryypFYiUL5n8rNTPMLURnt46WBWyFMp5HwGr+PlY46VI69x
+	 YNlNUgCuJsY6WYFFPo9qF03qaHAvS4EBtule8MQQ=
+Subject: FAILED: patch "[PATCH] tcp: fix shift-out-of-bounds in SYN-ACK retransmit timers" failed to apply to 6.6-stable tree
 To: jiayuan.chen@linux.dev,edumazet@kernel.org,pabeni@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:10:33 +0900
-Message-ID: <2026120733-jovial-reunion-2f12@gregkh>
+Date: Mon, 07 Dec 2026 22:10:34 +0900
+Message-ID: <2026120734-squabble-rotten-19b1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 9f2264b0730ab53993fa67460597824edae708bf
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120733-jovial-reunion-2f12@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120734-squabble-rotten-19b1@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
