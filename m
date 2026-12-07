@@ -1,66 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609550;
-	b=coaL4t1r/3LATeNCk8gNw0KP9WsMFaA2KR86K+sUKC5mbTMP8s5HZXkiMgfHC6FE2Jjs
-	 iY9IvDYaw5e5VxXZ1+JasXLAc3gq++ITmZnh29KIzowndCbLBtDsKdboqOTi7wNDhDaA0
-	 3MEhpmfRlDLUX/YYgc9iHJfwLDMgHx/Q0IjITIoza3R5vjxwMcehEN93n5L88Vz2rxXVm
-	 4IpRJDHEzSoJz3qdycDs30yEPhrcIv98Ws5V5uRGtpGodTeILJfZFEe2+xUkZvoPobI2c
-	 8gNGsxz9IJj542eqr/M1ANV/NEfJ41ma6bC0CXfedGXIa/VPz/ApEYFZIN90OuoeLVg==
+	t=1796609753;
+	b=WS0LmCPQPcB/712A2G9+HMtvGItPHh6h13Rb64ckmxzPYgX0l7Hn+SUjHUH0fdIL3b+Q
+	 lwYoLbngVxJw9YU1wDYMSY2HN7CJLc7MYsVlnwl5vRrGgwiNSetQa/g+6GNhUkxTOxqpo
+	 SsNF8zqHTZ0f4aAes1xyh8s23b4NyLE6W8MEYJmPYRJIewbqW5CsR6zaRiHJz+r/c8B08
+	 mZL3qDdQe7P7HVQs7rEw+b5/Nh4c7uencsdtx+Da7Sxebs98n3tkbaU1LHVSlxog83tlR
+	 mvq2Xw58SwNDpo6uRYDMgGUE9r+uRt9iclCF0QSRVjnm4OXlP3U11cWwuHCLTsYdm5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609550;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=925EvjJ1Xin6SHZ0KfsviRDWtLVOeDAZDRVcCI1xrP0=;
-	b=SMyqxWoAmfyuacefA2IkT3LvEcp2YVF9vVnuVY+tDQbet10yJ1uCXCHvxQsUggDa+fPH
-	 3MDfAtGhRUY1ZWJHFE7hxjU/rJ++6Wl0ywPf+d3WLsX+fKYGFm8jxdzozBQLHppbioRsI
-	 y+rVNGFjhZH3/Yp5qJGMLbb8CDpTnITxD+98NV5Lxn/21Oy+r6ii6tR9oKFOl0kni+ha1
-	 y5MyTea1GNmtA2vQcNT6EnBitV9U0zLcOLysoBrzKupxeIolr3B4QHVsD3OqnJyXec/Hb
-	 GZgrOcN2kitQkWi27lH20ZdJZwbKK3bAW8ZIXiaazewAgxtuSIfpfQxfhPo9V/n9+6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796609753;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=F3BulHRGU9MlIxELX29pgsDh0sUt/f3fCCKrXkyfjOg=;
+	b=hSdhP8MRmc1/7KsP/IwDy7q2hPZBtbKJH9CFw8VeZbcbIdDSBlKlny1nFSw4ynpIKA5H
+	 WkMWUKMRCZF7mgIPmtUoC8VcacdviW4Y7bXcfJ35clHuHkblu/nYXzVX6PAdyLmf4nQrL
+	 nlgGokD15UFMPmhw0T/lsbOxU12Vp3+t2hFIup/yIPjJAwmtm19P06MhX10I52Xvpw6fY
+	 8od4opbJ1wnK8M1zTueHpENMOT3ujI94T7Jd8gBBCSpKnim0GDsA/0A2XeVtdLdUMYZ6Y
+	 DGmIax5wwTnNT9VdCnYicOVbUL0SgaPrh2IrxmNyjPKkMKxBR6lZR8IWSDc32J01U7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=HnS6Rpkd;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DeWnyz2J;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5EBE606A326;
-	Mon,  7 Dec 2026 02:12:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5EBE606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C83AD606A332;
+	Mon,  7 Dec 2026 02:15:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=HnS6Rpkd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1796609166;
-	bh=925EvjJ1Xin6SHZ0KfsviRDWtLVOeDAZDRVcCI1xrP0=;
-	h=From:To:Subject:Date:Message-Id:MIME-Version;
-	b=HnS6Rpkd1P1+8jCMV/J3fBvFrB8s7EoKsrbu6uZS4yHMc0hNkOpCOORMWeprN4m4h
-	 UR5mW3KSeHBM0Oq3pGD3JPxzz5KSLCKUol2igPMlTW7oIfTdTqDCqbUtQHdDsWC760
-	 gtY1QbJvqpGEJVs0nvVvpyZJpH6EtJGrPePHbYZw=
-X-QQ-mid: esmtpsz18t1796609054t2a453f7f
-X-QQ-Originating-IP: cFrFs3GbkD4fP/fHOk6BhuJ82tD5vnjxxgT8PmDzkF0=
-Received: from localhost.localdomain ( [124.126.19.250])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 07 Dec 2026 10:04:11 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 4420668697731237456
-EX-QQ-RecipientCnt: 6
-From: xuehaolin@uniontech.com
-To: aahringo@redhat.com,
-	teigland@redhat.com
-Cc: gfs2@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	xuehaolin <xuehaolin@uniontech.com>
-Subject: [PATCH v3] dlm: fix out-of-bounds read triggered by short rcom messages
-Date: Mon,  7 Dec 2026 10:04:09 +0800
-Message-Id: <20261207020409.1423117-1-xuehaolin@uniontech.com>
-X-Mailer: git-send-email 2.20.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DeWnyz2J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6A781F00A10;
+	Mon,  7 Dec 2026 02:15:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796609753;
+	bh=F3BulHRGU9MlIxELX29pgsDh0sUt/f3fCCKrXkyfjOg=;
+	h=From:Date:Subject:To:Cc;
+	b=DeWnyz2JEuFvJyZlX3e2uCINaCxIopRxFJyKd5KcA/GRC1L9gVwTh/9x40eAUoxzw
+	 mxJys3jbqY5wZgHPOOLXxfNDoy0XPuFffiWNf2cVXUNp4O6nXqtHJ1hudbK2x0Tmvb
+	 9Br4tbSdPh4sLki1tVTkE5lfj3mlPql9aNHBkzOhF3qjbyxhVqtEle6ucQIG03pp80
+	 1sVTVDxwa6p6wt99NXaPnXrcf04fj71jvwQZvZ95wJKj/7eCMb2KnheIDSdr0mtCsD
+	 zWMWC5YstAUE4E7LzsZqDMc3HqV0Es3qkSwKVs2i4vll+HYFcOflaPh45gbW9IV6qv
+	 M/p3OjUUkwTUg==
+From: "Harry Yoo (Meta)" <harry@kernel.org>
+Date: Mon, 07 Dec 2026 02:15:45 +0000
+Subject: [PATCH mm-hotfixes] mm: memcg: move nr_pages on reparenting even
+ when MGLRU is turned off
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,167 +53,226 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: MIGBBOK2RQC48W3b349eeHhY7SiOY9hxdVs8gZUXhvo9guBWZyStwpbC
-	ZxsOMYZn4z3ggrNaqW90q5NWILLJBz0rhqmH85JvmUQNRfrZTLiGu4WU//VCb0Lm3Tvo9nZ
-	HkULcAijGcU5sNNBDksMpTJjXYAIUIZPxUPTrpyiJ7AULjI/dO8aYQGv3xzJzBFI+2GmTsP
-	hKjwjU71fBpn8jP5hM3dPApmQ3s3QDckGcxHTPuxc/UYnDQU1zQEhSwPgNtesTR7ZM3x2vC
-	h2AuEXGdJg3yAZcvPc50Su1LsXQYPbo16BBmIGrSeeaiMHnfACdvkZwDWESTl2b27nYHgnc
-	YFV+VZE6N/LPR54F3xZYsWiaYS86JwwBJc6uo/1VntnioMCQAhCQSLxsQMvxNOHMoFKkUSi
-	nXq1ee20lgXHoWhd6ivhWUHyUrnsdFs6R7We2H5QQI4Yg6kzN1DgsppFKlGkF6ObkO/rkp/
-	f+sD86hM+n5t07JaIIV5i6Y1Fa/Yl5CO3hSgMDO/q/7VUfYJOa6E0JgfkdPWfwTqtUesjn3
-	jGYOY3uNEKcG/Q6Sds8JdLUWC476dtW4fhMY6vS15aL3PBeJds2XfXTT810EMuC6XqYIge1
-	zhWx4un+ltLgZKMwiBd8uArojkif4FMmmjpNB+gsvtqOJyiFvCEATUV0pi399/tyZwr0xex
-	bpmSjWjOmNtBca/3vmkug6NhvcJNn7EDOShwk87XkekCC/19gpprftqcIs980bLBS6dFGqn
-	xGxhDGnHbIbZq3jEfMTr90b3CQVlKJYbfddJn4bDVkIqNx4TN32FsKfCpAQRgOEM/DQ7Oqu
-	4aN4Y+akxfbC1O9MZ1hXENMpyyP+BVM8mJNKvKh0cx8FTggFWVKSAUlHSTkxhVe8iSX80Ui
-	QturGezpRBoR1CgSfZ1kBJWEArXIAjb1HkpAQ4fYKmaLNruZYvAHtRplQ3g40s72iKRvMbx
-	N+HrXkfiigL/rxFg5xROfA1ugvv5tQo0hMQS24cw5I6LPfLrQMm8zowTMdKQbPy/fZDqJ6U
-	JjIknm+krqRASsE0xKtzILRFaVY7BjBlqn+qeIGA==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
+X-B4-Tracking: v=1; b=H4sIANAWFmsC/yWMywqDMBBFf0Vm3YEYGvv4ldKFj1ud0kSZxFIQ/
+ 91Yl+dezlkoQgWR7sVCiq9EGUOG8lRQO9ShB0uXmayxVWnNhX3/0ZkVU60IiV/yY3c2qG5d49z
+ VUBYnRZ7/0Qd5z8OYDn4eZ5ybN9q0Z2ldN2IttoKDAAAA
+X-Change-ID: 20261207-mglru-reparent-fix-540e69db5580
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Johannes Weiner <hannes@cmpxchg.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>
+Cc: kernel-team@meta.com, linux-mm@kvack.org, cgroups@vger.kernel.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-From: xuehaolin <xuehaolin@uniontech.com>
+When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
+updates after memcg reparenting") made the MGLRU page table walker apply
+its deltas to the first non-dying memcg to make sure they are not lost
+on a child memcg whose memory might have been reparented already.
 
-The dlm_validate_incoming_buffer() in midcomms.c only checks that
-received messages are at least sizeof(struct dlm_header) (16 bytes).
-It does not verify that rcom messages meet the sizeof(struct dlm_rcom)
-(48 bytes) minimum.  A malicious cluster member can send a DLM_RCOM_LOOKUP
-or DLM_RCOM_NAMES message with h_length set to 16, causing the payload
-length calculation in receive_rcom_lookup() / receive_rcom_names():
+This implies that the parent of a dying memcg may have inconsistent
+lrugen->nr_pages[] until the child is reparented. The deltas are applied
+to the parent first, and then the child's folios and nr_pages[] are
+moved to the parent at memcg offlining, so the stats become consistent
+again.
 
-  len = le16_to_cpu(rc_in->rc_header.h_length) - sizeof(struct dlm_rcom);
+However, if MGLRU is turned off after the deltas are applied to the
+parent and before offlining the child memcg, nr_pages[] stay
+inconsistent and will never recover. This also leads to inconsistent
+Active/Inactive LRU statistics.
 
-to produce a negative value (16 - 48 = -32).  In the LOOKUP path, the
-negative len is passed to dlm_master_lookup() -> _dlm_master_lookup(),
-where the signed comparison "len > DLM_RESNAME_MAXLEN" (-32 > 64)
-evaluates to false, allowing the negative length to reach
-jhash(name, len, 0); promoted to unsigned for jhash it becomes
-approximately 4 GB, triggering an out-of-bounds read and kernel
-oops/panic (CWE-125, remote DoS).  In the NAMES path, the negative
-inlen reaches dlm_copy_master_names(), where the signed "inlen > 1"
-check misroutes it — a logic bug rather than an out-of-bounds access.
+This shows up as a warning in lru_gen_exit_memcg() when freeing the
+child (it triggers even when MGLRU is off) due to a non-zero value
+in lrugen->nr_pages[]:
 
-Fix this by restoring the sizeof(struct dlm_rcom) length check in
-dlm_midcomms_receive_buffer_3_1() and adding it to the DLM_RCOM case of
-dlm_midcomms_receive_buffer_3_2() before the rcom type is read: the
-DLM_MSG case validates its message size, but the DLM_RCOM cases lost
-this check when the midcomms receive path was restructured, leaving
-only a stale "length already checked" comment.  Without it, short rcom
-messages reach dlm_receive_buffer() and the recovery layer, where
-fields beyond the validated header are read and, in the lockspace
-not-ready path, echoed back to the peer.  Additionally, guard the
-entry of dlm_receive_rcom() with the same check as defense-in-depth
-covering all rcom entry paths, using a rejection log that references
-only the validated header fields, and harden _dlm_master_lookup() in
-lock.c by adding a "len < 0" guard to the existing bounds check, in
-case other call paths bypass the rcom dispatch validation.
+  WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
+  Workqueue: cgroup_free css_free_rwork_fn
+  RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
+  Call Trace:
+   <TASK>
+   mem_cgroup_css_free+0xc0/0x190
+   css_free_rwork_fn+0x121/0xfa0
+   process_one_work+0x98b/0x18b0
+   worker_thread+0x4e6/0xdb0
+   kthread+0x314/0x3f0
+   ret_from_fork+0x5dc/0x770
 
-Found by an internal automated security research pipeline (static
-analysis scan with automated triage and audit).  The fix was drafted
-within the same pipeline and is submitted after review by the human
-signer.  Reproduction was confirmed on a test VM with a kernel module
-demonstrating the out-of-bounds read.
+Split __lru_gen_reparent_memcg() into __lru_gen_reparent_folios() and
+__lru_gen_reparent_size(), and add lru_gen_reparent_size() to move only
+the sizes. Call it during reparenting even when MGLRU is turned off at
+runtime.
 
-Fixes: 63e711b08160 ("fs: dlm: create midcomms nodes when configure")
-Signed-off-by: xuehaolin <xuehaolin@uniontech.com>
+Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
+Cc: stable@vger.kernel.org
+Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 ---
-Resent to gfs2@lists.linux.dev (previous submissions were not delivered
-due to not being subscribed).
+This was found while testing Kairui's MGLRU-FG v8 series. The series did
+not introduce the problem but patch 7 made it much easier to reproduce
+the problem as it exposes a new path (folio_mark_accessed()) to the race.
+---
+ include/linux/mmzone.h |  6 +++++
+ mm/memcontrol.c        |  1 +
+ mm/vmscan.c            | 68 +++++++++++++++++++++++++++++++++++---------------
+ 3 files changed, 55 insertions(+), 20 deletions(-)
 
- fs/dlm/lock.c     |  2 +-
- fs/dlm/midcomms.c | 15 ++++++++++++---
- fs/dlm/rcom.c     |  6 ++++++
- 3 files changed, 19 insertions(+), 4 deletions(-)
-
-Changes in v3:
- - also restore the sizeof(struct dlm_rcom) check in the DLM_RCOM case
-   of dlm_midcomms_receive_buffer_3_2(): 63e711b08160 dropped the check
-   for both protocol versions, and a short 3.2 rcom message reaches the
-   same stale-commented rc_type read; it can also reach the lockspace
-   not-ready path in dlm_send_ls_not_ready(), which reads rc_id/rc_seq
-   past the packet and echoes them back to the peer
- - drop the stale "length already checked" comment it replaced
-
-Changes in v2:
- - restore the sizeof(struct dlm_rcom) length check in
-   dlm_midcomms_receive_buffer_3_1(); the DLM_MSG case kept its check
-   when the midcomms receive path was restructured, the DLM_RCOM case
-   lost it, leaving a stale "length already checked" comment
- - stop dereferencing rc->rc_type in the short-message rejection path
-   of dlm_receive_rcom(); the guard now logs the validated h_length
-   only, since rc_type sits beyond the 16 bytes that
-   dlm_validate_incoming_buffer() guarantees
- - point Fixes at 63e711b08160, the commit that dropped the midcomms
-   length check, instead of the original DLM import
-
-diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
-index c715e171bab7..56ec68e28f93 100644
---- a/fs/dlm/lock.c
-+++ b/fs/dlm/lock.c
-@@ -1270,7 +1270,7 @@ static int _dlm_master_lookup(struct dlm_ls *ls, int from_nodeid, const char *na
- 	int our_nodeid = dlm_our_nodeid();
- 	int dir_nodeid, error;
+diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+index 72ffb2959c4f..81d751ce2466 100644
+--- a/include/linux/mmzone.h
++++ b/include/linux/mmzone.h
+@@ -680,6 +680,7 @@ void lru_gen_release_memcg(struct mem_cgroup *memcg);
+ void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid);
+ bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid);
+ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
++void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
  
--	if (len > DLM_RESNAME_MAXLEN)
-+	if (len < 0 || len > DLM_RESNAME_MAXLEN)
- 		return -EINVAL;
+ #else /* !CONFIG_LRU_GEN */
  
- 	if (from_nodeid == our_nodeid) {
-diff --git a/fs/dlm/midcomms.c b/fs/dlm/midcomms.c
-index 045431524494..bc52c43b0700 100644
---- a/fs/dlm/midcomms.c
-+++ b/fs/dlm/midcomms.c
-@@ -700,9 +700,13 @@ static void dlm_midcomms_receive_buffer_3_2(const union dlm_packet *p, int nodei
- 		/* these rcom message we use to determine version.
- 		 * they have their own retransmission handling and
- 		 * are the first messages of dlm.
--		 *
--		 * length already checked.
- 		 */
-+		if (msglen < sizeof(struct dlm_rcom)) {
-+			log_print("rcom msg too small: %u, will skip this message from node %d",
-+				  msglen, nodeid);
-+			goto out;
-+		}
+@@ -731,6 +732,11 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
+ {
+ }
+ 
++static inline
++void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
++{
++}
 +
- 		switch (p->rcom.rc_type) {
- 		case cpu_to_le32(DLM_RCOM_NAMES):
- 			fallthrough;
-@@ -815,7 +819,12 @@ static void dlm_midcomms_receive_buffer_3_1(const union dlm_packet *p, int nodei
+ #endif /* CONFIG_LRU_GEN */
  
- 	switch (p->header.h_cmd) {
- 	case DLM_RCOM:
--		/* length already checked */
-+		if (msglen < sizeof(struct dlm_rcom)) {
-+			log_print("rcom msg too small: %u, will skip this message from node %d",
-+				  msglen, nodeid);
-+			return;
-+		}
+ struct lru_cost {
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index ec5acc3f8303..37cfb0620849 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -313,6 +313,7 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
+ 			lru_gen_reparent_memcg(memcg, parent, nid);
+ 		} else {
+ 			lru_reparent_memcg(memcg, parent, nid);
++			lru_gen_reparent_size(memcg, parent, nid);
+ 		}
+ 
+ 		objcg = __memcg_reparent_objcgs(memcg, parent, nid);
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index a44cdbb30569..63bdf6900aff 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4725,6 +4725,32 @@ void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
+ 	}
+ }
+ 
++static void __lru_gen_reparent_size(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
++				    int zone, int type)
++{
++	struct lru_gen_folio *child_lrugen, *parent_lrugen;
++	enum lru_list lru = type * LRU_INACTIVE_FILE;
++	int gen;
 +
- 		break;
- 	case DLM_MSG:
- 		if (msglen < sizeof(struct dlm_message)) {
-diff --git a/fs/dlm/rcom.c b/fs/dlm/rcom.c
-index be1a71a6303a..fe23b92a3faf 100644
---- a/fs/dlm/rcom.c
-+++ b/fs/dlm/rcom.c
-@@ -586,6 +586,12 @@ void dlm_receive_rcom(struct dlm_ls *ls, const struct dlm_rcom *rc, int nodeid)
- 	uint32_t status;
- 	uint64_t seq;
- 
-+	if (le16_to_cpu(rc->rc_header.h_length) < sizeof(struct dlm_rcom)) {
-+		log_error(ls, "rcom message from %d is too short (%u bytes)",
-+			  nodeid, le16_to_cpu(rc->rc_header.h_length));
-+		return;
++	child_lrugen = &child_lruvec->lrugen;
++	parent_lrugen = &parent_lruvec->lrugen;
++
++	for (gen = 0; gen < MAX_NR_GENS; gen++) {
++		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
++		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
++		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
++
++		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
++		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
++			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
++
++		if (lru_gen_is_active(child_lruvec, gen) != lru_gen_is_active(parent_lruvec, gen)) {
++			__update_lru_size(child_lruvec, lru + child_lru_active, zone, -nr_pages);
++			__update_lru_size(parent_lruvec, lru + parent_lru_active, zone, nr_pages);
++		}
 +	}
++}
 +
- 	switch (rc->rc_type) {
- 	case cpu_to_le32(DLM_RCOM_STATUS_REPLY):
- 		reply = 1;
--- 
-2.43.0
+ /*
+  * Compared to traditional LRU, MGLRU faces the following challenges:
+  *
+@@ -4760,34 +4786,33 @@ void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
+  * were skipped, the folio would stay behind on a memcg that is about to be
+  * freed. The parent has MAX_NR_GENS gens here, so every index is valid in it.
+  */
+-static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
+-				     int zone, int type)
++static void __lru_gen_reparent_folios(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
++				      int zone, int type)
+ {
+ 	struct lru_gen_folio *child_lrugen, *parent_lrugen;
+-	enum lru_list lru = type * LRU_INACTIVE_FILE;
+ 	int gen;
+ 
+ 	child_lrugen = &child_lruvec->lrugen;
+ 	parent_lrugen = &parent_lruvec->lrugen;
+ 
+-	for (gen = 0; gen < MAX_NR_GENS; gen++) {
+-		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
+-		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
+-		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
+-
+-		/* Assuming that child pages are colder than parent pages */
++	/* Assuming that child pages are colder than parent pages */
++	for (gen = 0; gen < MAX_NR_GENS; gen++)
+ 		list_splice_tail_init(&child_lrugen->folios[gen][type][zone],
+ 				      &parent_lrugen->folios[gen][type][zone]);
++}
+ 
+-		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
+-		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
+-			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
++void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
++{
++	struct lruvec *child_lruvec, *parent_lruvec;
++	int type, zid;
++	struct zone *zone;
+ 
+-		if (lru_gen_is_active(child_lruvec, gen) != lru_gen_is_active(parent_lruvec, gen)) {
+-			__update_lru_size(child_lruvec, lru + child_lru_active, zone, -nr_pages);
+-			__update_lru_size(parent_lruvec, lru + parent_lru_active, zone, nr_pages);
+-		}
+-	}
++	child_lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
++	parent_lruvec = mem_cgroup_lruvec(parent, NODE_DATA(nid));
++
++	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
++		for (type = 0; type < ANON_AND_FILE; type++)
++			__lru_gen_reparent_size(child_lruvec, parent_lruvec, zid, type);
+ }
+ 
+ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
+@@ -4800,9 +4825,12 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
+ 	child_lruvec = get_lruvec(memcg, nid);
+ 	parent_lruvec = get_lruvec(parent, nid);
+ 
+-	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
+-		for (type = 0; type < ANON_AND_FILE; type++)
+-			__lru_gen_reparent_memcg(child_lruvec, parent_lruvec, zid, type);
++	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1) {
++		for (type = 0; type < ANON_AND_FILE; type++) {
++			__lru_gen_reparent_folios(child_lruvec, parent_lruvec, zid, type);
++			__lru_gen_reparent_size(child_lruvec, parent_lruvec, zid, type);
++		}
++	}
+ 
+ 	for_each_lru(lru) {
+ 		for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1) {
+
+---
+base-commit: 1bf8555f485409fa2e71c110155a355c07664f94
+change-id: 20261207-mglru-reparent-fix-540e69db5580
+
+Best regards,
+--  
+Cheers,
+Harry / Hyeonggon
 
