@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666110;
-	b=G/mLY1uIaIi9mE7Xm1RqCAWW8DcPs114bHCH+oX0zegFOvDFLnZAUIgCOP93kXPYKPkG
-	 eUm+RTrmQWkWMIlvV8wXe2JkevJPe/xbcU+hjCv3I5E5VtIbQi+bKEARLRMmoA+6HrY1C
-	 eMt07hbHTg7TUB1LXlXcy6ec8bWkzpwennG94/+Inzt2PySwYoJDGsBpNHK/5rGaswYVV
-	 iQGxZ8Pytg/xnTbPAs/93TijKQ89JjLomjdrHxxHEAxcxVuSQ4hbWAGD6BmBLObQQW8wn
-	 Y0lsxMsj8Vybgww4aeHUaegXS/xDFNv+vYBq1gTYg252o4bhAU7XCQ09I+zSV7fmq/Q==
+	t=1796666241;
+	b=N1d8ypcGZ+m5nbq8ERuExYUB/NzGl3utg/oCArT+nGSBIw8J6/NZSMaS0EvAtDGlIQer
+	 OJlMR1obg7ELvxwIam6eG7qabMGfpFGW0lUZSit1uwKy4GRFpT12WOYusLkEl759R75Sa
+	 pLyCNKiNDITtC11UuDC8H9oTqbjq7AxUC7I+Mn3dr2g90rSRh9ONK3FM6QQz38OSdWCX/
+	 XRcMXvBBVq7B+zJmYW4AWPgaVN8Fs1y2GT9hP6ZwKhzIFL9jjkT4tLYYJyrBwLjvw/twt
+	 M4PzoJRvSYQWIBBhVRLM2e6lDrKtTpbIwQcO0BRUtp7wSdOqh4rTQDYc6rTf6yWsEaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666241;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bQ+6GeiN2+GY5jjIagyrZIv3bayZc8S3jMt469TUIdM=;
-	b=c0HXrNt1B6hReNWyIZYw8YcCe8GRwcsFzH27CCxhJBSSU83iqHzifttPlv3gQCQCxUgS
-	 l12LTFOblIqnX0p9jBGAuxc4cHiLKvKh0G6Mnrjx9aHg1ifEQpeSe0YFZLxOCko5rr0D1
-	 hyLmCQHUj54S5rrN+q7nGU8nHAa9Uq5kSoEh/LU7a3IE+8lfiYDQuPySx9+KCQsHd91SP
-	 BBYYjXieYBD/CnU0q0k2R007dHetTjlE4lwJoiq78mqfcYaR1zJEIcglkG/uLPJYl9/tW
-	 01VTozqnJgGbuMwKJ4rI+UjdHRTU3gCZCn977nJfBxdujW6TkP6pY+P5yA8fnOR7GMg==
+	bh=HABoaWUTz6T5kqEIUa4dDnCUHmkPmhFmf5JkfXanA5Y=;
+	b=WZf0DRHhvcvvPdiGK2NZJYycF1W3D36cMA8hL6QwS36pviPorHg+Fer7ixcIi+bS/4EN
+	 dxKJxeEPfo+igULEwtN5iDc5soxt3ILBVh+GPrD+9uGkobWrUPq2sGw3kVJr+NAyQbOn8
+	 J04jpL1KR1tZxjKzo/2ZXkRRenjyP87d3YHQK3gTf69NQCYmLf01GRhCHzSz9dnTA2Ou6
+	 J4IYxGcN5dXtBxiYH8JTzg1+gSxsmXZ+1fWigHNq4Y53YwE91OSXl1NcaY1EBkqkCVfkR
+	 n3/qjC1fkzsELSHLCB+vcvjjXEaeCJGjb7SxL3W2DPhLVVeR4MRG9dsBB9vIb4zykVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jh1eF0rO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqfTmR8l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66521606A32D;
-	Mon,  7 Dec 2026 17:55:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB67606A31D;
+	Mon,  7 Dec 2026 17:57:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jh1eF0rO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0BD01F0093B;
-	Mon,  7 Dec 2026 17:55:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqfTmR8l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36DCE1F00A06;
+	Mon,  7 Dec 2026 17:57:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666110;
-	bh=bQ+6GeiN2+GY5jjIagyrZIv3bayZc8S3jMt469TUIdM=;
+	s=k20260515; t=1796666240;
+	bh=HABoaWUTz6T5kqEIUa4dDnCUHmkPmhFmf5JkfXanA5Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jh1eF0rOAuMrgTkx9r7SjUPzqNOu5IRmATMFGv67jCKaUNrtlOZNudZfaWk74y+XF
-	 KEYfYt1eBjZ+ZUkB62Qjg6+gNQfxLBIQU+8Ql1iw545wUMzxMb1CKmF8ABWFFDhRR/
-	 Q124PJKTN3nsHhAQknpkezRPunv3sqSaql4Yh+AXmdRNJb7GCaNW099tH04DpOSOP3
-	 mX2VCwgb+e1UneD1ujxd4tV/smLZc2TwNulgQiVypfeXHd4VknwlBLqBaZDCPZlAyA
-	 5P7BYnPNjKn7XjOEwOcOyJwuCpA7bfRNF9AlLfgNz0/exw7cppJqoHhr6eRaFHyuqV
-	 1JxYWXjFD8lrw==
+	b=DqfTmR8lZrilV1OIC02d54CVcxPmyyWGO19cjPPqPVs6zqyjzlDVnbQtB87R+W/FE
+	 HcSf5AGgf7PDaFgUAMIJ27oE2GXsLfgefcKtNktSdyAi7xjEqfTXdgqPwGwo2B2o0r
+	 P59S1+ikrRd83Eq4pxJ1od/FnM6zJVHGMDNduY/rycJuz0rF5tsp5LofAzkJOSB8+F
+	 Sir7gTbgmX5UbeernYQhV0rWG9Uw/ttn0N12AtsMprLwnIEetdlfTLRYSU/jY1s/5z
+	 RhDDq58+ykZwr2Vs/omtPYI9DEeDOkdhp2/i9r9bfPi0LUNcy6eXa6zFjFKsA5rymc
+	 5IEaHrr5PVREQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	Jorge Lopez <jorge.lopez2@hp.com>,
 	Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Muhammad Bilal <meatuni001@gmail.com>,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
 	platform-driver-x86@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 02/10] platform/x86/amd: pmc: Check SMU command errors when fetching DRAM address
-Date: Mon,  7 Dec 2026 17:42:49 +0000
-Message-ID: <20261207175250.1097664-3-lee@kernel.org>
+Subject: [PATCH 03/10] platform/x86: hp-bioscfg: Propagate negative instance ID on attribute store
+Date: Mon,  7 Dec 2026 17:42:50 +0000
+Message-ID: <20261207175250.1097664-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207175250.1097664-1-lee@kernel.org>
 References: <20261207175250.1097664-1-lee@kernel.org>
@@ -64,46 +67,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-amd_pmc_setup_smu_logging() ignores the return values of
-amd_pmc_send_cmd() when querying SMU_MSG_LOG_GETDRAM_ADDR_LO and
-SMU_MSG_LOG_GETDRAM_ADDR_HI.  If either command fails, phys_addr_low or
-phys_addr_hi remains uninitialised stack data, causing devm_ioremap()
-and memset_io() to zero arbitrary physical memory.
+Both ATTRIBUTE_PROPERTY_STORE() and store_password_instance()
+call get_*_instance_id(kobj) and skip validation when the returned index
+is negative while leaving ret == 0.  Subsequent code then indexes
+bioscfg_drv.<type>_data[i] or bioscfg_drv.password_data[id] with a
+negative error code, causing an out-of-bounds memory access.
 
-Check the return value of both amd_pmc_send_cmd() calls and abort on
-error.
+Propagate the negative instance ID into ret so the error path is taken.
 
-Fixes: 766205674962 ("platform/x86: amd-pmc: Add support for logging SMU metrics")
-Closes: https://sashiko.dev/#/bug/linux-cfe7dea0-bc1a-433c-82ef-375312d66622
+Fixes: 5f94f181ca25 ("platform/x86: hp-bioscfg: bioscfg-h")
+Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
+Closes: https://sashiko.dev/#/bug/linux-a0630072-c3ab-4ff3-990c-00e48d8d73e2
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/platform/x86/amd/pmc/pmc.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.h              | 2 ++
+ drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c | 2 ++
+ 2 files changed, 4 insertions(+)
 
-diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
-index 67731cd7c02b..de1256fa5db6 100644
---- a/drivers/platform/x86/amd/pmc/pmc.c
-+++ b/drivers/platform/x86/amd/pmc/pmc.c
-@@ -275,9 +275,16 @@ static int amd_pmc_setup_smu_logging(struct amd_pmc_dev *dev)
- 	if (!dev->smu_virt_addr) {
- 		u32 phys_addr_low, phys_addr_hi;
- 		u64 smu_phys_addr;
-+		int rc;
-+
-+		rc = amd_pmc_send_cmd(dev, 0, &phys_addr_low, SMU_MSG_LOG_GETDRAM_ADDR_LO, true);
-+		if (rc)
-+			return rc;
-+
-+		rc = amd_pmc_send_cmd(dev, 0, &phys_addr_hi, SMU_MSG_LOG_GETDRAM_ADDR_HI, true);
-+		if (rc)
-+			return rc;
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
+index 94619c034187..1aec8a356e35 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
++++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
+@@ -335,6 +335,8 @@ enum hp_wmi_data_elements {
+ 			i = get_##type##_instance_id(kobj);		\
+ 			if (i >= 0)					\
+ 				ret = validate_##type##_input(i, attr_value); \
++			else						\
++				ret = i;				\
+ 		}							\
+ 		if (!ret)						\
+ 			ret = hp_set_attribute(kobj->name, attr_value);	\
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
+index e7921d9295e0..e58b1a457347 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
+@@ -103,6 +103,8 @@ static int store_password_instance(struct kobject *kobj, const char *buf,
  
--		amd_pmc_send_cmd(dev, 0, &phys_addr_low, SMU_MSG_LOG_GETDRAM_ADDR_LO, true);
--		amd_pmc_send_cmd(dev, 0, &phys_addr_hi, SMU_MSG_LOG_GETDRAM_ADDR_HI, true);
- 		smu_phys_addr = ((u64)phys_addr_hi << 32 | phys_addr_low);
+ 		if (id >= 0)
+ 			ret = validate_password_input(id, buf_cp, is_current);
++		else
++			ret = id;
+ 	}
  
- 		dev->smu_virt_addr = devm_ioremap(dev->dev, smu_phys_addr,
+ 	if (!ret) {
 -- 
 2.56.1.915.g69d5ec7298-goog
 
