@@ -1,72 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796675409;
-	b=Cy5OJ/CCBe7HK3dwgE1w4vq80znJVSeapnYiD8nJB6MQjA5gfPpGIJd2hfJsznjh0sh7
-	 8eTZl5UAFd/eZwZ0gnFWPB9fDcAA+SM2ZvaY1Oeit1UgSGqb236Hk5ByCXOT7dWXMzo1Q
-	 XmueVF5Xaud5MJDniJtdpX4g4LyNR+vdIFYrWaxJ84VWCoQpNsGJdYgnIh3XPTZ6G7jm1
-	 Mhy6Hh1ONLh03Bh0wEdiBZKxVZl3n+FL8st1yDKXJMr8Rpdp4xq/GSgkHRZhjpP1FUxPi
-	 OKwzOwbWioYDOMx/hhrvJ8CwHhdYWDbmCjCBZeSs0OrAFKOq8dIc7Bv9rXaSsdMYd+w==
+	t=1796676139;
+	b=aV59abSA6f6SO0/uA/KXMK++KOEfIvmn2zHBeIpAN5UNdworE4R7vR2wNV5l6J21chHm
+	 KHTejSOqFAlpAdQEptZqBvVXeMf0rbCEO7Sin+yk53PPo3mYS+FFo7c2S8M7hISSzKDHv
+	 I9MLobQ1NaEsiSSEXhe76sRLlmV+3yYDB2NHtaraz8PsqbgCq2gV7OX47WcmrASCFVZnU
+	 +KSOvEdECCxAkqVKQ3eBHwiw4Ffpma3o8jrBAkIXL92HrqY793ZJjYetm9w+1/xybkmFT
+	 k6hkbRVYkMAdX7mR9EG0A4Yi+FR0ryPsPF34IJ+ZF/tIEQTw2JKVNDb3yX9ItEQ7F+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675409;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=kTC34fTsO0e0LTgcHW0smWeEl10RIGKo1/BRFfbgwbA=;
-	b=ApEE/w3eeGpoawwmnnWUZqw3n+tlp4ZCZUJh8TE7HQ+pfPxSMArAw/sl7Ecptgu8KuB7
-	 eezCqPBB3Pc/NEbBt3cABV10NuKjYPAjXgBNNej3qp9g6j3gZDGvrhibZIqu+iSK4serY
-	 6fb5MV2QEK7Je7u4QRfsD4ZLCNduSgjfYlG5g7UBJUeOwE1EEMh9wFSFsziPR/ckULf1f
-	 oHSj9hyr5QhftxPoyKaq5UQD0FBvJwT7oZ+hY5YejSupbKS4xagmHFI/5yzlRUCz81qxD
-	 Beu0jLDV7NRkCVrvVABIikTEL69JrP369l6Gw+S2O+Hs4ce10ox+gfb138I2Vdrc/JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676139;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eWc/so2Nb3trhnMRnGFtaTsJUie2it26j241qHPZBe4=;
+	b=bPdyYGIOtFmuyPj7m+gxGPwIiNNKBhmaaf570WJfskwmxEULFCeCBUAdij2kzYkKx4In
+	 JvYNcg3MlLixJpvdQ5n7GphQbQO6qHVYBKwAL5TU2SCW7h9QBp58xNj+Psma3ejrrfjyM
+	 88AJ5umnAPZ1zHWRCM1+ATkP896nAEt2z9dmzrXeTdDdc9hASgZsV7P3XPgzcEg2O1NIX
+	 4kLKDktOn6xz5Ui+nVXvUo1WSpoJUXYUy+S2O9MnqQzUbmR1cpO8YawwWJMWEf/Ggx4jj
+	 +KC4TlVRQzbaPWh4KFwvoVDPN5Y+Zr/22NUYJ4nXhNI0220fd6mjoozgJnXHLB1mSJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=P+O0Mrbw;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VAeEXBeA;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6A7606A33B;
-	Mon,  7 Dec 2026 20:30:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF6A7606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0383F606A695;
+	Mon,  7 Dec 2026 20:42:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0383F606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=P+O0Mrbw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=kTC34fTsO0e0LTgcHW0smWeEl10RIGKo1/BRFfbgwbA=; b=P+O0MrbwDUhzU+QJxb1ORBR8dF
-	/GJGFXndhES/azaGL6oBs1a6OqADYgoopiy4C85g1LjHzUIbc2cKWdNluwruSZnAADGwsA4CVpY97
-	PaqKNf1kw5OyONXe9j44L5cSZcUVLENgdVW3KRf1isqyIJS0ad4927RD70BSS25UuXU4MMlABA6Xu
-	o96qPV/ECcnP224C5GLcGjImz6UkP7Q60pDO5vbGKr8DU0vrMV/bC0At6S1WmSx+1wvdReSvmjhOL
-	Jk0dzvoJg3uUW9KljyiZEMNTyVlez1YBtlltd+W8tEt5bgEYPkwKYIE0W+BgkeC/Lg3Owf0kCCz5V
-	ljT+1GFA==;
-Received: from willy by casper.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xafLA-0000000AcAL-1ziq;
-	Mon, 07 Dec 2026 20:29:40 +0000
-Date: Mon, 7 Dec 2026 20:29:38 +0000
-From: Matthew Wilcox <willy@infradead.org>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, jack@suse.cz,
-	david@kernel.org, axboe@kernel.dk, Christoph Hellwig <hch@lst.de>,
-	hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org,
-	tz2294@columbia.edu, ritesh.list@gmail.com,
-	chentaotao@didiglobal.com, ziy@nvidia.com, bigeasy@linutronix.de,
-	liam@infradead.org, vbabka@kernel.org, rppt@kernel.org,
-	mhocko@suse.com, apopple@nvidia.com, byungchul@sk.com,
-	gourry@gourry.net, joshua.hahnjy@gmail.com, matthew.brost@intel.com,
-	ying.huang@linux.alibaba.com, clrkwllms@kernel.org,
-	rostedt@goodmis.org, linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	kas@kernel.org, riel@surriel.com, shakeel.butt@linux.dev,
-	kernel-team@meta.com, stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] mm/filemap: clear PG_dropbehind only on clean
- folios
-Message-ID: <axcXMjumrwrtxKOv@casper.infradead.org>
-References: <20261207195856.2262491-1-usama.arif@linux.dev>
- <20261207195856.2262491-2-usama.arif@linux.dev>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VAeEXBeA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796676130; x=1828212130;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=eWc/so2Nb3trhnMRnGFtaTsJUie2it26j241qHPZBe4=;
+  b=VAeEXBeA4lDgeF9KbTgarkGmd+Ntf1DebFqe3yt/KGKjus5Y/kQCU7r/
+   NN+CAtEINh1n2hem5kDD7dlcHNQoYJP3mWlr8yItUj+B3qgck8xYvRyD8
+   wUnSRXKQm9N3qe6y2v+mn4hjGNq4SLldXUnEdCKhxMZE0dPCk94/9SfK/
+   e6bcr412SMZTJk/nIRKzhZnde+Ozq44DbBn8jNpq5KLCqcYM8lPs6aD/X
+   c/IsgWrywQu5bl3oLsw5p0Dbq7qNyGK9g9iCwqCH5W2PQWkdcRXoOKsco
+   GhJfWhJ7BKEyDx9JPo5jrcElzQPITMVLW8b1CYwdO95RBGBJ9Iw5seSOB
+   w==;
+X-CSE-ConnectionGUID: L83HAExbReegToGW0Gd8vQ==
+X-CSE-MsgGUID: LerYPX7CTtKopObZrl7qzw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5528837"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5528837"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 12:42:09 -0800
+X-CSE-ConnectionGUID: jNCCUCfjR6uquONKVXO3ug==
+X-CSE-MsgGUID: uezROSthS0CgaHwkP2VV9Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="16444539"
+Received: from b04f130c83f2.jf.intel.com ([10.165.154.98])
+  by fmviesa012.fm.intel.com with ESMTP; 07 Dec 2026 12:42:09 -0800
+From: Tim Chen <tim.c.chen@linux.intel.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Jonathan Corbet <corbet@lwn.net>
+Cc: Tim Chen <tim.c.chen@linux.intel.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Chen Yu <yu.c.chen@intel.com>,
+	Jemmy Wong <jemmywong512@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/2] sched/cache: Fix decision matrix comment above can_migrate_llc()
+Date: Mon,  7 Dec 2026 12:47:00 -0800
+Message-Id: <13ac1c68e6772cd6d1805a0f9722a3f1edbe0980.1796676117.git.tim.c.chen@linux.intel.com>
+X-Mailer: git-send-email 2.32.0
+In-Reply-To: <cover.1796676117.git.tim.c.chen@linux.intel.com>
+References: <cover.1796676117.git.tim.c.chen@linux.intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,55 +96,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207195856.2262491-2-usama.arif@linux.dev>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 11:58:05AM -0800, Usama Arif wrote:
-> +/*
-> + * PG_dropbehind may only change on a locked folio that is clean under the
-> + * i_pages lock. Dirtiers set PG_dirty before taking that lock to count the
-> + * folio in WB_DONTCACHE_DIRTY, so a dirty folio may not be counted yet.
+The example tables in the comment did not match what the function
+computes with the default thresholds. The imbalance test is a ratio,
+so 50% is noticeably busier than 40% (25% above), and several cells
+were wrong: 40%->60% toward the preferred LLC is forbidden, 50%->30%
+out of the preferred LLC is allowed, and 60%->40% out is allowed.
 
-Don't leak so much of the underlying implementation into comments.  It's
-cnfusing bcause there's no mentin of PG_dropbehind in the function.
-Say instead:
+Use 45% instead of 40% so the tables also illustrate the imb_pct
+hysteresis, and recompute every cell from the code.
 
- * The dropbehind flag may only change on a locked folio that is clean
- * under the i_pages lock.  The dirty flag is set before taking that lock
- * to count the folio in WB_DONTCACHE_DIRTY, so a dirty folio may not be
- * counted yet.
+Fixes: 23b2b5ccc45ce ("sched/cache: Introduce helper functions to enforce LLC migration policy")
+Cc: stable@vger.kernel.org # v7.2.y v7.3.y
+Co-developed-by: Chen Yu <yu.c.chen@intel.com>
+Signed-off-by: Chen Yu <yu.c.chen@intel.com>
+Signed-off-by: Tim Chen <tim.c.chen@linux.intel.com>
+---
+ kernel/sched/fair.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Except this is miserably bad writing.  Instead:
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 8a55571b9719..b1d911fd9b89 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -10838,20 +10838,20 @@ static __maybe_unused bool get_llc_stats(int cpu, unsigned long *util,
+  * 1. moving towards the preferred LLC, dst is the preferred
+  *    LLC, src is not.
+  *
+- * src \ dst      30%  40%  50%  60%
+- * 30%            Y    Y    Y    N
+- * 40%            Y    Y    Y    Y
++ * src \ dst      30%  45%  50%  60%
++ * 30%            Y    Y    N    N
++ * 45%            Y    Y    Y    N
+  * 50%            Y    Y    G    G
+  * 60%            Y    Y    G    G
+  *
+  * 2. moving out of the preferred LLC, src is the preferred
+  *    LLC, dst is not:
+  *
+- * src \ dst      30%  40%  50%  60%
++ * src \ dst      30%  45%  50%  60%
+  * 30%            N    N    N    N
+- * 40%            N    N    N    N
+- * 50%            N    N    G    G
+- * 60%            Y    N    G    G
++ * 45%            N    N    N    N
++ * 50%            Y    N    G    G
++ * 60%            Y    Y    G    G
+  *
+  * src :      src_util
+  * dst :      dst_util
+-- 
+2.32.0
 
- * Both the i_pages lock and the folio lock must be held to change the
- * dropbehind flag.
-
-I'm confused why you mention WB_DONTCACHE_DIRTY here.  Maybe because you
-used to adjust it in a previous version of this patch, but does it still
-make sense to mention it now that this function doesn't adjust it?
-
-> +static bool filemap_clear_dropbehind(struct address_space *mapping,
-> +				     struct folio *folio)
-> +{
-> +	unsigned long flags;
-> +	bool cleared = false;
-> +
-> +	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
-> +
-> +	xa_lock_irqsave(&mapping->i_pages, flags);
-> +	if (!folio_test_dirty(folio))
-> +		cleared = folio_test_clear_dropbehind(folio);
-> +	xa_unlock_irqrestore(&mapping->i_pages, flags);
-> +	return cleared;
-> +}
-
-The function itself is fine.
-
-> +/* A lookup without FGP_DONTCACHE keeps a clean folio cached */
-> +static void filemap_lookup_clear_dropbehind(struct address_space *mapping,
-> +					    struct folio *folio, fgf_t fgp_flags)
-
-Indenting to match the opening paren is a mistake.  It forces a
-reindentation when function names or return types change which obscures
-the mening of the change.  Just use two tabs.
