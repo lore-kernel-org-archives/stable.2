@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648365;
-	b=UM1FLQuWoDT5FA+sZUML+k//NR4sL+uUp4LffWFrbq4Z2BK0t3nGd9UZu/6PfG2lmVYZ
-	 HNqWlZ4ZhkH/HzJ3BVergsltI8ABhnCJLaIa5fqaQlacnny1N7ejwo3kQm3SWG6s3+58G
-	 c4fOdbjRBfs9e4vTtUZ2Vx0RszZnOLpdmr6RZirzat/CdMjCAaoIXYWqpg8hpNgQ3Twfe
-	 tgo5fuo6PyYjLdnOKOJxsa3NM3TVMrHqw9RYvbmyVmAZ0DIkJI3U2DN1dG2HzemNI1172
-	 510qwImEPVXA5nzTu1RHiwkqbTF2K39C69eJaFHPoQqAkBSIT+D7JkVIw0EizM/npWw==
+	t=1796648372;
+	b=wII6EN9eGlc8lBw/cXGldldNcd5ix+G3yVYfkwS+kfBtGhN3cifAL9H9o+LhZ5PcbUGO
+	 F3Ae10OxFpSroeVq7P4aOyr8R/hM+/il9P4rVmu13XkAJzN59xTzA8LKtT3mrNfmli6Gy
+	 pUu6vwkotUZMY9eXht1KKVidXelRAa23kQXvJvuFO/TxAAILTGu8vueePaxztlxnRGRDd
+	 crAZeXX88tSd71ZqdVyJ0yhCDZhS9yiHLDDbwQCI26Bpwjww8s/tiAw2eDL1UIpMk60FV
+	 iYgjbgwuBCBHkakmuU8JEhTvy/MlpTijwM8pVyHIYHEwX67sy295/bP9q2a+G7zX22w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648372;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=LxJkLw2Rs/wilv1ZQMlsb3BfTt6HlVzin/EDFHXZeKA=;
-	b=uddznkKlxUwXu0t5hRbMs8iN7CkJbH+Kx+CSD7XYHR4KLInaF93VwozlgDpuatvD3LEK
-	 8i3ePtxDD7fMU+4RbfIepRArkNIoZ+XVSHSkKRw0sPnth7aSKtG9xoZN5wlU2HwfrG+by
-	 /adbeiUTyHj3Sh/lxWFKTnorLWE6VNJYZz6dhA46temsvzot7lvoluAApUDKSnJAXo50c
-	 IrPnDuXUEfzjlOpi63RYDK24pqEa8mno0cM3mpD2bjDLF+puV/egrCxKHOx/mEojNndz7
-	 P7GLSAl2mBksU0Gph8y+crVXt7YjtCE7Ygr04c3OBG/YflZfvt9MvrrF+gaG69gpAPA==
+	bh=bSHFvFMaXdjMzx12zGmQGpYZUfvdTwkuE8dr1N+E7w4=;
+	b=Yasialt3bmerZqqdnd0e97sqSYOGL0e2K3SJ94UvnNIjRcAO8O5hEwFSQy6SyOpTJrc7
+	 rOWbUNEVom71Ng3poeamNusTX2WaXhrUk6AKD+IoE5mZ3GMwmtNGFr/raSN8CTfoAgKdb
+	 9W1rDo7Gd/h2M7tmk+dfcZLK2EMeLWMkoaf3QGPXfwdtKxxOLOQNktAbZdzmI+Va4jONq
+	 Dyy01lihjPTRVshV8UGIIiaWTUcb9XDtVvYr8hf6r/N4KRajpMePUZywmYJfG5eWJsHFB
+	 fwOf+/AfyZ3sv1zjwzcUmjxGCya9wrZT/0bnaBR40yl6nDEnDEIZylH9iTjvGJkiCgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7MxTZMf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oCsvldwA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B3E606A32D;
-	Mon,  7 Dec 2026 12:59:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A47E1606A31F;
+	Mon,  7 Dec 2026 12:59:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7MxTZMf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DCD51F00A10;
-	Mon,  7 Dec 2026 12:59:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oCsvldwA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F12571F00936;
+	Mon,  7 Dec 2026 12:59:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648364;
-	bh=LxJkLw2Rs/wilv1ZQMlsb3BfTt6HlVzin/EDFHXZeKA=;
+	s=k20260515; t=1796648372;
+	bh=bSHFvFMaXdjMzx12zGmQGpYZUfvdTwkuE8dr1N+E7w4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V7MxTZMf/PprL/dz92gsbvGoMcqegxuIDMT5XOrMCVbSDRCfzKdXWLid7RKSGukc+
-	 aJS1qn9/+QnypOuVdgve2YmlKy1AsyLxvn58SNjaDmVrk+c4iqXmsI81BqpWz9hZhg
-	 G3PnFflqeXIB+nQLZjcw3JkWtJN9cyl8LfOMZunFB7UCI4yxXN4HCZ4qXOUXy8cu8S
-	 JGr8pe3ztvkZ3ODoJzPKpKkEWPQgbpxgZ0ArR6peVrk0gzPVrE1wON5pjvVDo3SlDe
-	 xtkMM4C44pFCdMITnh38JYH+MwilDw9PqrfsYJ3NbWlZcHhZP9grAktJsH/rvBdxoH
-	 cb5UsafeaS5/w==
+	b=oCsvldwAopdjbHVt6Zdwat2kJXnp+zpEABAF5YZJzkhQnyq0C2nN1FnLbCCAEdjBc
+	 PjoodpPh2SZQOk7nt2zTn39c3FN8DbHm9tvKP+W7fBZ6ek+p+RbVnJ4/GvTglFqV+M
+	 4hicThNHsJc/Gq76zlcOYjvTEYnm30P8d4oRi7mwF8ProXcUPZ6wIQ4jBPiJ6xZyaK
+	 EniixyYg1K6QjqhuuWXTqA0TEKBeI4sq9AGKWeRqejIn022q+UnnVp9zWI07C4tDY7
+	 cZaJNdV1Ic7qOcSXbKxvYMqFDRpthmddv/C9Ko3H4CelFyt0kCv47xH7wOhrTcaDml
+	 h0EToOyjScm+g==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
-	Abramo Bagnara <abramo@alsa-project.org>,
-	Benny <benny@hostmobility.com>,
-	report to <alsa-devel@alsa-project.org>,
+	Benny Sjostrand <benny@hostmobility.com>,
 	linux-sound@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 7/9] ALSA: cs46xx: Validate bank and range in DSP download helpers
-Date: Mon,  7 Dec 2026 12:57:37 +0000
-Message-ID: <20261207125829.3434236-8-lee@kernel.org>
+Subject: [PATCH 8/9] ALSA: cs46xx: Check shadow_and_reallocate_code() error in module load
+Date: Mon,  7 Dec 2026 12:57:38 +0000
+Message-ID: <20261207125829.3434236-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207125829.3434236-1-lee@kernel.org>
 References: <20261207125829.3434236-1-lee@kernel.org>
@@ -66,82 +64,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-snd_cs46xx_download() and snd_cs46xx_clear_BA1() compute
-bank = offset >> 16 from firmware-supplied offsets and index
-chip->region.idx[bank + 1] without validating bank against the region
-array size or checking offset + len against region->size.  A malformed
-firmware blob can trigger an out-of-bounds read of remap_addr and
-out-of-bounds MMIO writes.
+cs46xx_dsp_load_module() assigns the return value of
+shadow_and_reallocate_code() directly to module->nfixups without
+checking for errors.  When shadow_and_reallocate_code() fails (for
+example on an odd code size), it leaves ins->code.data uninitialised and
+cs46xx_dsp_load_module() proceeds to download uninitialised kernel heap
+memory to the DSP.
 
-Validate bank and the target byte range against region->size before
-writing to DSP memory.
+Check for a negative return value from shadow_and_reallocate_code() and
+return the error immediately.
 
-Fixes: ad233a5f0f33 ("ALSA: cs46xx: Move DSP blob out of kernel tree")
-Closes: https://sashiko.dev/#/bug/linux-be643bad-d1b7-4862-9838-92032d6490d2
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Closes: https://sashiko.dev/#/bug/linux-9fa8bb1a-2502-4d5d-ba3d-38f3edcc2836
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- sound/pci/cs46xx/cs46xx_lib.c | 28 ++++++++++++++++++++--------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+ sound/pci/cs46xx/dsp_spos.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/sound/pci/cs46xx/cs46xx_lib.c b/sound/pci/cs46xx/cs46xx_lib.c
-index 8f7e1716f2ea..7d96a2b15946 100644
---- a/sound/pci/cs46xx/cs46xx_lib.c
-+++ b/sound/pci/cs46xx/cs46xx_lib.c
-@@ -303,16 +303,22 @@ static void snd_cs46xx_ac97_write(struct snd_ac97 *ac97,
+diff --git a/sound/pci/cs46xx/dsp_spos.c b/sound/pci/cs46xx/dsp_spos.c
+index 57b0a6321e0b..b6711d008d3d 100644
+--- a/sound/pci/cs46xx/dsp_spos.c
++++ b/sound/pci/cs46xx/dsp_spos.c
+@@ -418,7 +418,11 @@ int cs46xx_dsp_load_module (struct snd_cs46xx * chip, struct dsp_module_desc * m
+ 			"dsp_spos: downloading code to chip (%08x-%08x)\n",
+ 			    doffset,doffset + dsize);   
  
- int snd_cs46xx_download(struct snd_cs46xx *chip,
- 			u32 *src,
--                        unsigned long offset,
--                        unsigned long len)
-+			unsigned long offset,
-+			unsigned long len)
- {
-+	struct snd_cs46xx_region *region;
- 	void __iomem *dst;
--	unsigned int bank = offset >> 16;
-+	unsigned long bank = offset >> 16;
- 	offset = offset & 0xffff;
+-		module->nfixups = shadow_and_reallocate_code(chip,code->data,code->size,module->overlay_begin_address);
++		err = shadow_and_reallocate_code(chip, code->data, code->size,
++						 module->overlay_begin_address);
++		if (err < 0)
++			return err;
++		module->nfixups = err;
  
- 	if (snd_BUG_ON((offset & 3) || (len & 3)))
- 		return -EINVAL;
--	dst = chip->region.idx[bank+1].remap_addr + offset;
-+	if (bank >= ARRAY_SIZE(chip->region.idx) - 1)
-+		return -EINVAL;
-+	region = &chip->region.idx[bank + 1];
-+	if (len > region->size || offset > region->size - len)
-+		return -EINVAL;
-+	dst = region->remap_addr + offset;
- 	len /= sizeof(u32);
- 
- 	/* writel already converts 32-bit value to right endianness */
-@@ -462,16 +468,22 @@ static int load_firmware(struct snd_cs46xx *chip,
- }
- 
- int snd_cs46xx_clear_BA1(struct snd_cs46xx *chip,
--                         unsigned long offset,
--                         unsigned long len) 
-+			 unsigned long offset,
-+			 unsigned long len)
- {
-+	struct snd_cs46xx_region *region;
- 	void __iomem *dst;
--	unsigned int bank = offset >> 16;
-+	unsigned long bank = offset >> 16;
- 	offset = offset & 0xffff;
- 
- 	if (snd_BUG_ON((offset & 3) || (len & 3)))
- 		return -EINVAL;
--	dst = chip->region.idx[bank+1].remap_addr + offset;
-+	if (bank >= ARRAY_SIZE(chip->region.idx) - 1)
-+		return -EINVAL;
-+	region = &chip->region.idx[bank + 1];
-+	if (len > region->size || offset > region->size - len)
-+		return -EINVAL;
-+	dst = region->remap_addr + offset;
- 	len /= sizeof(u32);
- 
- 	/* writel already converts 32-bit value to right endianness */
+ 		if (snd_cs46xx_download (chip,(ins->code.data + ins->code.offset),doffset,dsize)) {
+ 			dev_err(chip->card->dev,
 -- 
 2.56.1.915.g69d5ec7298-goog
 
