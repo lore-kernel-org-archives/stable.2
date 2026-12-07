@@ -1,47 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649410;
-	b=jaTZzzvCUGb0GYyX6YmG4pm761HPTTi42BBTso6CEfHsHlWefeFNeOhVY3mNA3OmQLXo
-	 Gyg63d4gglvu2BWS1OK7O8Uhn3PhdB2dAk1tTVjGBipd3YwtWSbCrsw8IEmX9PhKCZia9
-	 gsPDEfxi2+c5jCfxNLiIWoU/x0DetGdD9L4M1z+9iqhYeY95keGBJrDAmN/apZpbruA1Z
-	 mjk9RPIo9nL5Ls2/qlpwWFSiiCy9SdYr5n09YH2ujYD0UBMp8k6SiZ13lL9fnqahmqrDk
-	 2HwXKhtnpVzP8OWBh2CjUexIJifJpQ0hN1jjIzdOSn7MdnYy3kMP/06R8rDtGQ5WwIg==
+	t=1796649466;
+	b=3ZBJLbjZOSlXyTX/bRK3oX1WZxoJVBAcc36Gd07a7HyjGKCtXLSKVwO2qafeztjKGdV6
+	 22reuhU7H6H5ftVeKkC1OKw4EZ909r+hiHEOkFMlUT6GXD3f9L+9CtGsWVpveM4YvKjEb
+	 oQqtDT0AX0plRDT2EYvfujSAFEGKisn/eVpMWxsYdPUBrVpkoeJl62V6Pi9AR7ZLxV/if
+	 K4oKYHgWMqTbruWU1CfhKrnicu+7NOYy1CSk4pS/hO3trETn7CC6LM72pfE44lVtkPhI1
+	 GjZ1gMxf6OnesjwOuolOB25rlEKDd0aLe0RENN2w70k3PGKut8kqCRPIR1fU26h7O3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649410;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=mUgwKnV36ZUtWTuLIF2K9zsg+GrauFDDIx2uuE0U6Hs=;
-	b=tER7X9Z4McytR9HL61NPAYFd4Nhl7LSbDX29DaXEXgiZHRC4T+Ffb9zNSvL431E69/tk
-	 Dp6BFx0AFMZPAizpbEZGQrAvR/WoomaAn7eK6QlYmrFs6OzOy6stXHSdJcnGAtUTCgry6
-	 CasswZBl2XjTkIYIhD59G3lywqvfnHtfnjh8MIwYIyb8P6dEizmr2vMa+OB0jvlKdRCoK
-	 2sI64RXwell6HHW0N/wzIlXtHP8HOzyEdJFRBbKyL4Oe9r3iioM5TVpPng+qApZhXUXL/
-	 6dLgJFe6+DsJxUb/o0RlNAN7gXzJ+nMJyIawspoFpznmIfqgmeq7syQWLlLb9JgiVwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649466;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=9UqWfthqDp8rIiQ9/DW+4zVytvSCOcCIrfLW87YbiZs=;
+	b=uEdVWfki5asRWrXP0EcJYaVactUi31+MCYXrYXKC0utiG2xksfsPXW/jpsiMX5u+AnF/
+	 Zj/K9B3ho98ie1dXnRL+o6sbccDbgiGKfu4g9unyvfjCuLs8KDUGVxrtnjtASE+w708dL
+	 WLhUjt/XwYacmPIhfg1JUBpZJeZ3NvqBQDSmmM+lwtkSfdHlXvVhytUjH2Ot6D0lyFCkS
+	 McnilUbxxn4vmY/uwfvSQgzDazQgAtqYghJCgCx607cHfNvU2lm0K7kIYS7y3A0d+cW6R
+	 CilTe7n0IkggW7U07pAN6bUtQfJra3m8vNBON3Okfwz5yVAcg3sc5H8nn8V+MhDGMGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LqGQjThK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=YmtwL87o;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=UynHpSpI;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4C6606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:16:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA0A606A31F;
+	Mon,  7 Dec 2026 13:17:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCA0A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LqGQjThK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BCD11F0093B;
-	Mon,  7 Dec 2026 13:16:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649410;
-	bh=mUgwKnV36ZUtWTuLIF2K9zsg+GrauFDDIx2uuE0U6Hs=;
-	h=Subject:To:Cc:From:Date;
-	b=LqGQjThKWDYDId3liyJLv7aBRgLwROZ6fX7nYDNrIm1Z382+yilm/tlHFzXcwGp3t
-	 bhZk568fXIgItPozCAl1Y7qgaXEWTbszz6uS8E9BgofTIf9shRfP3tnrXwOFJ48DMS
-	 FRBspbXdSSfHVpp8v1rosJ9rX87bh1ZuXzG+oPmw=
-Subject: FAILED: patch "[PATCH] net: hinic: Don't fail probe when firmware lacks" failed to apply to 6.6-stable tree
-To: ruanjinjie@huawei.com,pabeni@redhat.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:16:40 +0900
-Message-ID: <2026120740-defiant-lisp-bf8a@gregkh>
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=YmtwL87o;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=UynHpSpI
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id BB6B221E96;
+	Mon,  7 Dec 2026 13:17:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796649464; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=9UqWfthqDp8rIiQ9/DW+4zVytvSCOcCIrfLW87YbiZs=;
+	b=YmtwL87oPCUdDCuRdtObfB7r91ArNA2Fje89kKD6H8j8OIYaOjOA8O183/492gE4MTS1fo
+	2McrUfNyp1I+udhnQsfZ5vkOj5D5gsv/36yOz39+C1jTqzYDTrv7dPciBCLMIRDsQnSbiw
+	EfvguY46uIBdiO3WTwfne8SDlfxKOCU=
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796649462; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=9UqWfthqDp8rIiQ9/DW+4zVytvSCOcCIrfLW87YbiZs=;
+	b=UynHpSpIMm1sjPemaspFBtsvT0Mz9n5gnCP9iIGidZAnXRDPNxaLpKMlwMBAN7H26xa9kf
+	qEnG1ZMxgnbYDQXEeyp+o90utVuSzOw79BebzZM6hvQ8YdAXu9WX42yth6B6TKJxlASo1I
+	Ud10t1/E9X2G+ogohwGxe4qIx4S/B80=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 544DC13996;
+	Mon,  7 Dec 2026 13:17:42 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id qoOOCvaxFmtUIgAAD6G6ig
+	(envelope-from <jgross@suse.com>); Mon, 07 Dec 2026 13:17:42 +0000
+Message-ID: <b7713cac-6abe-4581-b5d2-d90e177993c9@suse.com>
+Date: Mon, 7 Dec 2026 14:17:41 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,125 +81,283 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] xen/scsiback: disable the IRQ before draining
+ in-flight requests
+To: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+Cc: sstabellini@kernel.org, oleksandr_tyshchenko@epam.com,
+ xen-devel@lists.xenproject.org, linux-scsi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, martin.petersen@oracle.com,
+ stable@vger.kernel.org
+References: <20261113110036.146860-1-yhlee@isslab.korea.ac.kr>
+Content-Language: en-US
+From: Juergen Gross <jgross@suse.com>
+Autocrypt: addr=jgross@suse.com; keydata=
+ xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
+ ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
+ dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
+ NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
+ XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
+ AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
+ CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
+ mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
+ G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
+ kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
+ Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
+ RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
+ vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
+ sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
+ aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
+ w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
+ auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
+ 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
+ fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
+ HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
+ QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
+ ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
+In-Reply-To: <20261113110036.146860-1-yhlee@isslab.korea.ac.kr>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------O8RYBRPuVuyv0mmzv0fPqmqb"
+X-Spamd-Result: default: False [-9.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	NEURAL_SPAM_LONG(3.49)[0.996];
+	BAYES_HAM(-3.00)[100.00%];
+	SIGNED_PGP(-2.00)[];
+	MIME_BASE64_TEXT_BOGUS(1.00)[];
+	MIME_GOOD(-0.20)[multipart/signed,multipart/mixed,text/plain];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_BASE64_TEXT(0.10)[];
+	XM_UA_NO_VERSION(0.01)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+,1:+,2:+,3:~];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[8];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,korea.ac.kr:email,imap1.dmz-prg2.suse.org:helo];
+	HAS_ATTACHMENT(0.00)[]
+X-Spam-Score: -9.80
+X-Spam-Level: 
+X-Spam-Flag: NO
 
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------O8RYBRPuVuyv0mmzv0fPqmqb
+Content-Type: multipart/mixed; boundary="------------5DmkN0VBhTh0F0GfaizjtoyG";
+ protected-headers="v1"; hp="clear"
+Message-ID: <b7713cac-6abe-4581-b5d2-d90e177993c9@suse.com>
+Date: Mon, 7 Dec 2026 14:17:41 +0100
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] xen/scsiback: disable the IRQ before draining
+ in-flight requests
+To: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+Cc: sstabellini@kernel.org, oleksandr_tyshchenko@epam.com,
+ xen-devel@lists.xenproject.org, linux-scsi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, martin.petersen@oracle.com,
+ stable@vger.kernel.org
+References: <20261113110036.146860-1-yhlee@isslab.korea.ac.kr>
+Content-Language: en-US
+From: Juergen Gross <jgross@suse.com>
+Autocrypt: addr=jgross@suse.com; keydata=
+ xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
+ ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
+ dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
+ NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
+ XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
+ AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
+ CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
+ mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
+ G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
+ kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
+ Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
+ RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
+ vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
+ sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
+ aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
+ w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
+ auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
+ 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
+ fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
+ HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
+ QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
+ ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
+In-Reply-To: <20261113110036.146860-1-yhlee@isslab.korea.ac.kr>
 
-The patch below does not apply to the 6.6-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+--------------5DmkN0VBhTh0F0GfaizjtoyG
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-To reproduce the conflict and resubmit, you may use the following commands:
+T24gMTMuMTEuMjYgMTI6MDAsIFllaHllb25nIExlZSB3cm90ZToNCj4gc2NzaWJhY2tfZGlz
+Y29ubmVjdCgpIGRyYWlucyB0aGUgaW4tZmxpZ2h0IGNvdW50IGJlZm9yZSBzdG9wcGluZyB0
+aGUgb25seQ0KPiB0aGluZyB0aGF0IGNhbiByYWlzZSBpdC4gIHNjc2liYWNrX2NtZF9leGVj
+KCkgKHhlbi1zY3NpYmFjay5jOjQyNikgcnVucyBpbg0KPiB0aGUgYmFja2VuZCdzIHRocmVh
+ZGVkIElSUSBoYW5kbGVyLCBzbyBhIHJlcXVlc3QgY2FuIGJlIGFkbWl0dGVkIGp1c3QgYWZ0
+ZXINCj4gd2FpdF9ldmVudCgpIGhhcyBzZWVuIHplcm8sIGFuZCBpdHMgcmVzcG9uc2UgaXMg
+d3JpdHRlbiBsYXRlciBmcm9tIHRhcmdldA0KPiBjb3JlIGNvbnRleHQgYnkgc2NzaWJhY2tf
+c2VuZF9yZXNwb25zZSgpICg6MzQ3KSAtIGFmdGVyIHRoZSByaW5nIGhhcyBiZWVuDQo+IHVu
+bWFwcGVkLCBhbmQgb24gdGhlIHNjc2liYWNrX3JlbW92ZSgpIHBhdGggKDoxMjY4LTEyODAp
+IGFmdGVyIGtmcmVlKGluZm8pLg0KPiANCj4geGVuLWJsa2JhY2sgYW5kIHhlbi1uZXRiYWNr
+IHN0b3AgdGhlaXIgcmVxdWVzdCBwcm9jZXNzaW5nIGZpcnN0Og0KPiBrdGhyZWFkX3N0b3Ao
+KSBiZWZvcmUgcmVhZGluZyByaW5nLT5pbmZsaWdodA0KPiAoeGVuLWJsa2JhY2sveGVuYnVz
+LmM6MjkwLTMwNCksIGFuZCB0aGUga3RocmVhZHMgYW5kIG5hcGkgYmVmb3JlDQo+IHVuYmlu
+ZGluZyBhbmQgdW5tYXBwaW5nICh4ZW4tbmV0YmFjay9pbnRlcmZhY2UuYzo2NzMtNzAwKS4N
+Cj4gDQo+IENhbGwgZGlzYWJsZV9pcnEoKSBiZWZvcmUgdGhlIGRyYWluOiBpdCB3YWl0cyBm
+b3IgYSBydW5uaW5nIGhhbmRsZXIsIHNvDQo+IG5vdGhpbmcgaXMgYWRtaXR0ZWQgYWZ0ZXJ3
+YXJkcywgd2hpbGUgaW5mby0+aXJxIGFuZCBpdHMgZXZlbnQgY2hhbm5lbCBzdGF5DQo+IHZh
+bGlkIGZvciB0aGUgcmVzcG9uc2VzIHdyaXR0ZW4gZHVyaW5nIHRoZSBkcmFpbi4gIFVuYmlu
+ZCBvbmx5IG9uY2UgdGhlDQo+IGRyYWluIGlzIGRvbmUsIHdpdGggdGhlIHJpbmcgc3RpbGwg
+bWFwcGVkIHVudGlsIHRoZW4uDQo+IA0KPiBSZXByb2R1Y2VkIGluIGEgbmVzdGVkLVhlbiBs
+YWIgd2l0aCBLQVNBTi4gIFJlYWNoaW5nIHRoZSB3aW5kb3cgbmVlZGVkIHR3bw0KPiB0ZXN0
+LW9ubHkgdXNsZWVwX3JhbmdlKCkgZGVsYXlzLCBvbmUgYWZ0ZXIgd2FpdF9ldmVudCgpIHJl
+dHVybnMgYW5kIG9uZSBhdA0KPiB0aGUgdG9wIG9mIHNjc2liYWNrX2RvX3Jlc3Bfd2l0aF9z
+ZW5zZSgpIG9uY2UgdGhlIHRlYXJkb3duIGhhcyBzdGFydGVkLg0KPiBXaXRoIGJvdGggb2Zm
+IG5vdGhpbmcgd2FzIHByb2R1Y2VkICg0IHJvdW5kcyB1bnBhdGNoZWQsIDIgcGF0Y2hlZCk7
+IHdpdGgNCj4gYm90aCBvbiB0aGUgdW5wYXRjaGVkIGRyaXZlciBjcmFzaGVkIGluIDYgb2Yg
+NiB2YWxpZCBjZWxscywgdGhlIHBhdGNoZWQgaW4NCj4gMCBvZiA1Og0KPiANCj4gWyAgMTY4
+LjU0NjcwOV0gQlVHOiBLQVNBTjogdm1hbGxvYy1vdXQtb2YtYm91bmRzIGluIHNjc2liYWNr
+X3NlbmRfcmVzcG9uc2UrMHg1MTYvMHg1ZDANCj4gWyAgMTY4LjU1MTAxMl0gV3JpdGUgb2Yg
+c2l6ZSA0IGF0IGFkZHIgZmZmZmM5MDAwMDAyMzBhNCBieSB0YXNrIGt3b3JrZXIvMDoxLzEx
+DQo+IFsgIDE2OC41NTQ3NTddDQo+IFsgIDE2OC41NTU5MDhdIENQVTogMCBVSUQ6IDAgUElE
+OiAxMSBDb21tOiBrd29ya2VyLzA6MSBOb3QgdGFpbnRlZCA3LjMuMC1rQ1RMYmxrMi0xNTQ4
+Mi1nMjFhN2Y0NGZkMDc2LWRpcnR5ICMxMCBQUkVFTVBUKGZ1bGwpDQo+IFsgIDE2OC41NTU5
+MTRdIEhhcmR3YXJlIG5hbWU6IFFFTVUgU3RhbmRhcmQgUEMgKFEzNSArIElDSDksIDIwMDkp
+LCBCSU9TIDEuMTYuMy1kZWJpYW4tMS4xNi4zLTIgMDQvMDEvMjAxNA0KPiBbICAxNjguNTU1
+OTE4XSBXb3JrcXVldWU6IHRhcmdldF9jb21wbGV0aW9uIHRhcmdldF9jb21wbGV0ZV9va193
+b3JrDQo+IFsgIDE2OC41NTU5MzldIENhbGwgVHJhY2U6DQo+IFsgIDE2OC41NTU5NDZdICA8
+VEFTSz4NCj4gWyAgMTY4LjU1NTk0OV0gIGR1bXBfc3RhY2tfbHZsKzB4NjQvMHg4MA0KPiBb
+ICAxNjguNTU1OTU4XSAgcHJpbnRfcmVwb3J0KzB4ZDAvMHg2MzANCj4gWyAgMTY4LjU1NTk2
+Nl0gID8gX19wZnhfX3Jhd19zcGluX2xvY2tfaXJxc2F2ZSsweDEwLzB4MTANCj4gWyAgMTY4
+LjU1NTk3OF0gID8gc2NzaWJhY2tfc2VuZF9yZXNwb25zZSsweDUxNi8weDVkMA0KPiBbICAx
+NjguNTU1OTgzXSAga2FzYW5fcmVwb3J0KzB4Y2UvMHgxMDANCj4gWyAgMTY4LjU1NTk4OF0g
+ID8gc2NzaWJhY2tfc2VuZF9yZXNwb25zZSsweDUxNi8weDVkMA0KPiBbICAxNjguNTU1OTky
+XSAgc2NzaWJhY2tfc2VuZF9yZXNwb25zZSsweDUxNi8weDVkMA0KPiBbICAxNjguNTU1OTk3
+XSAgPyBfX3BmeF9zY3NpYmFja19zZW5kX3Jlc3BvbnNlKzB4MTAvMHgxMA0KPiBbICAxNjgu
+NTU2MDAxXSAgc2NzaWJhY2tfZG9fcmVzcF93aXRoX3NlbnNlKzB4ODcvMHgyMzANCj4gWyAg
+MTY4LjU1NjAwN10gIHNjc2liYWNrX2NtZF9kb25lKzB4YzAvMHgyOTANCj4gWyAgMTY4LjU1
+NjAxMV0gID8gdXBkYXRlX2Nmc19ycV9sb2FkX2F2ZysweDVhLzB4NTYwDQo+IFsgIDE2OC41
+NTYwMjNdICBzY3NpYmFja19xdWV1ZV9zdGF0dXMrMHhkMy8weDEwMA0KPiBbICAxNjguNTU2
+MDI4XSAgdGFyZ2V0X2NvbXBsZXRlX29rX3dvcmsrMHg0NjcvMHhjMzANCj4gWyAgMTY4LjU1
+NjAzMl0gID8gX19wZnhfdGFyZ2V0X2NvbXBsZXRlX29rX3dvcmsrMHgxMC8weDEwDQo+IFsg
+IDE2OC41NTYwMzZdICA/IHB1dF9wcmV2X3Rhc2tfZmFpcisweDQ0ZC8weGEzMA0KPiBbICAx
+NjguNTU2MDM5XSAgPyBmaW5pc2hfdGFza19zd2l0Y2guaXNyYS4wKzB4MWQ5LzB4YTcwDQo+
+IFsgIDE2OC41NTYwNDddICBwcm9jZXNzX29uZV93b3JrKzB4Njk3LzB4MTA2MA0KPiBbICAx
+NjguNTU2MDUyXSAgPyBfX3BmeF9fX3NjaGVkdWxlKzB4MTAvMHgxMA0KPiBbICAxNjguNTU2
+MDU4XSAgPyBfX3BmeF9wcm9jZXNzX29uZV93b3JrKzB4MTAvMHgxMA0KPiBbICAxNjguNTU2
+MDYxXSAgPyBfcmF3X3NwaW5fbG9ja19pcnErMHg4Ni8weGUwDQo+IFsgIDE2OC41NTYwNjVd
+ICA/IF9fcGZ4X3RhcmdldF9jb21wbGV0ZV9va193b3JrKzB4MTAvMHgxMA0KPiBbICAxNjgu
+NTU2MDY5XSAgPyBhc3NpZ25fd29yaysweDExZC8weDM3MA0KPiBbICAxNjguNTU2MDc0XSAg
+d29ya2VyX3RocmVhZCsweDQ1Yi8weGQxMA0KPiBbICAxNjguNTU2MDc4XSAgPyBfX3BmeF93
+b3JrZXJfdGhyZWFkKzB4MTAvMHgxMA0KPiBbICAxNjguNTU2MDgxXSAgPyBfX3BmeF93b3Jr
+ZXJfdGhyZWFkKzB4MTAvMHgxMA0KPiBbICAxNjguNTU2MDgzXSAga3RocmVhZCsweDJjOC8w
+eDNiMA0KPiBbICAxNjguNTU2MDkwXSAgPyByZWNhbGNfc2lncGVuZGluZysweDE1Yy8weDFl
+MA0KPiBbICAxNjguNTU2MDk0XSAgPyBfX3BmeF9rdGhyZWFkKzB4MTAvMHgxMA0KPiBbICAx
+NjguNTU2MDk4XSAgcmV0X2Zyb21fZm9yaysweDM3My8weDViMA0KPiBbICAxNjguNTU2MTA0
+XSAgPyBfX3BmeF9yZXRfZnJvbV9mb3JrKzB4MTAvMHgxMA0KPiBbICAxNjguNTU2MTA3XSAg
+PyBfX3N3aXRjaF90bysweDNjNC8weGI0MA0KPiBbICAxNjguNTU2MTE1XSAgPyBfX3BmeF9r
+dGhyZWFkKzB4MTAvMHgxMA0KPiBbICAxNjguNTU2MTIwXSAgcmV0X2Zyb21fZm9ya19hc20r
+MHgxYS8weDMwDQo+IFsgIDE2OC41NTYxMjddICA8L1RBU0s+DQo+IFsgIDE2OC41NTYxMjld
+DQo+IFsgIDE2OC42Mzk3MDRdIFRoZSBidWdneSBhZGRyZXNzIGJlbG9uZ3MgdG8gYSB2bWFs
+bG9jIHZpcnR1YWwgbWFwcGluZw0KPiBbICAxNjguNjQyMzI0XSBNZW1vcnkgc3RhdGUgYXJv
+dW5kIHRoZSBidWdneSBhZGRyZXNzOg0KPiBbICAxNjguNjQ0NDM5XSAgZmZmZmM5MDAwMDAy
+MmY4MDogZjggZjggZjggZjggZjggZjggZjggZjggZjggZjggZjggZjggZjggZjggZjggZjgN
+Cj4gWyAgMTY4LjY0NzY5OF0gIGZmZmZjOTAwMDAwMjMwMDA6IGY4IGY4IGY4IGY4IGY4IGY4
+IGY4IGY4IGY4IGY4IGY4IGY4IGY4IGY4IGY4IGY4DQo+IFsgIDE2OC42NTA5NTFdID5mZmZm
+YzkwMDAwMDIzMDgwOiBmOCBmOCBmOCBmOCBmOCBmOCBmOCBmOCBmOCBmOCBmOCBmOCBmOCBm
+OCBmOCBmOA0KPiBbICAxNjguNjY5MTk5XSAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgXg0KPiBbICAxNjguNjcxMDU2XSAgZmZmZmM5MDAwMDAyMzEwMDogZjggZjggZjggZjgg
+ZjggZjggZjggZjggZjggZjggZjggZjggZjggZjggZjggZjgNCj4gWyAgMTY4LjY3NDA1MF0g
+IGZmZmZjOTAwMDAwMjMxODA6IGY4IGY4IGY4IGY4IGY4IGY4IGY4IGY4IGY4IGY4IGY4IGY4
+IGY4IGY4IGY4IGY4DQo+IFsgIDE2OC42NzY5NzRdID09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQ0KPiANCj4gWyAg
+MTY4LjY4MjExN10gQlVHOiB1bmFibGUgdG8gaGFuZGxlIHBhZ2UgZmF1bHQgZm9yIGFkZHJl
+c3M6IGZmZmZjOTAwMDAwMjMwYTQNCj4gWyAgMTY4LjY4NDc4NF0gI1BGOiBzdXBlcnZpc29y
+IHdyaXRlIGFjY2VzcyBpbiBrZXJuZWwgbW9kZQ0KPiBbICAxNjguNjg2Nzk3XSAjUEY6IGVy
+cm9yX2NvZGUoMHgwMDAyKSAtIG5vdC1wcmVzZW50IHBhZ2UNCj4gWyAgMTY4LjY4ODc5N10g
+UEdEIDEwMDAwMDA2NyBQNEQgMTAwMDAwMDY3IFBVRCAxMDAxOWMwNjcgUE1EIDEwMDFhMTA2
+NyBQVEUgMA0KPiBbICAxNjguNjkxMzE5XSBPb3BzOiBPb3BzOiAwMDAyIFsjMV0gU01QIEtB
+U0FOIE5PUFRJDQo+IFsgIDE2OC42OTMyNDZdIENQVTogMCBVSUQ6IDAgUElEOiAxMSBDb21t
+OiBrd29ya2VyLzA6MSBUYWludGVkOiBHICAgIEIgICAgICAgICAgICAgICAgNy4zLjAta0NU
+TGJsazItMTU0ODItZzIxYTdmNDRmZDA3Ni1kaXJ0eSAjMTAgUFJFRU1QVChmdWxsKQ0KPiBb
+ICAxNjguNjk5MTQyXSBUYWludGVkOiBbQl09QkFEX1BBR0UNCj4gWyAgMTY4LjcwMDg5Nl0g
+SGFyZHdhcmUgbmFtZTogUUVNVSBTdGFuZGFyZCBQQyAoUTM1ICsgSUNIOSwgMjAwOSksIEJJ
+T1MgMS4xNi4zLWRlYmlhbi0xLjE2LjMtMiAwNC8wMS8yMDE0DQo+IFsgIDE2OC43MDUwNTZd
+IFdvcmtxdWV1ZTogdGFyZ2V0X2NvbXBsZXRpb24gdGFyZ2V0X2NvbXBsZXRlX29rX3dvcmsN
+Cj4gWyAgMTY4LjcwNzcwMV0gUklQOiAwMDEwOnNjc2liYWNrX3NlbmRfcmVzcG9uc2UrMHgx
+YjYvMHg1ZDANCj4gWyAgMTY4LjcxMDE0N10gQ29kZTogNDggODkgZjggODMgZTAgMDcgODMg
+YzAgMDMgNDAgMzggZjAgN2MgMDkgNDAgODQgZjYgMGYgODUgNjAgMDMgMDAgMDAgNDggODkg
+ZDggNDggYzEgZTAgMDYgNDggMjkgZDggNDggYzEgZTAgMDIgNDggOGQgN2MgMDEgNDAgPDg5
+PiA5NCAwMSBhNCAwMCAwMCAwMCA0OCBiOCAwMCAwMCAwMCAwMCAwMCBmYyBmZiBkZiA0OCA4
+OSBmYSA0OCBjMQ0KPiBbICAxNjguNzE4ODgzXSBSU1A6IDAwMTg6ZmZmZmM5MDAwMDBiZmFh
+MCBFRkxBR1M6IDAwMDEwMDQ2DQo+IFsgIDE2OC43MjE0NDddIFJBWDogMDAwMDAwMDAwMDAw
+MDAwMCBSQlg6IDAwMDAwMDAwMDAwMDAwMDAgUkNYOiBmZmZmYzkwMDAwMDIzMDAwDQo+IFsg
+IDE2OC43MjQ3ODVdIFJEWDogMDAwMDAwMDAwMDAwMDAwMCBSU0k6IDAwMDAwMDAwMDAwMDAw
+MDggUkRJOiBmZmZmYzkwMDAwMDIzMDQwDQo+IFsgIDE2OC43Mjc5MTNdIFJCUDogZmZmZjg4
+ODEwYTRhNzIzOCBSMDg6IDAwMDAwMDAwMDAwMDAyNDYgUjA5OiBmZmZmZmJmZmYwZGUyNjM4
+DQo+IFsgIDE2OC43MzA5MzhdIFIxMDogZmZmZmZmZmY4NmYxMzFjNyBSMTE6IGZmZmY4ODgx
+MDAwNzczMjAgUjEyOiAxZmZmZjkyMDAwMDE3ZjU5DQo+IFsgIDE2OC43MzM5MDJdIFIxMzog
+MDAwMDAwMDAwMDAwMDAwMCBSMTQ6IDAwMDAwMDAwMDAwMDAwMDAgUjE1OiBmZmZmODg4MTBh
+NmRlMjAwDQo+IFsgIDE2OC43MzY4NzRdIEZTOiAgMDAwMDAwMDAwMDAwMDAwMCgwMDAwKSBH
+UzpmZmZmODg4MWIwMzRkMDAwKDAwMDApIGtubEdTOjAwMDAwMDAwMDAwMDAwMDANCj4gWyAg
+MTY4Ljc0MDE3MV0gQ1M6ICAwMDEwIERTOiAwMDAwIEVTOiAwMDAwIENSMDogMDAwMDAwMDA4
+MDA1MDAzMw0KPiBbICAxNjguNzQyNDkwXSBDUjI6IGZmZmZjOTAwMDAwMjMwYTQgQ1IzOiAw
+MDAwMDAwMTAzMjcxMDA1IENSNDogMDAwMDAwMDAwMDc3MGVmMA0KPiBbICAxNjguNzQ1MzUw
+XSBQS1JVOiA1NTU1NTU1NA0KPiBbICAxNjguNzQ2NTc3XSBDYWxsIFRyYWNlOg0KPiBbICAx
+NjguNzQ3NzcyXSAgPFRBU0s+DQo+IFsgIDE2OC43NDg4NzJdICA/IF9fcGZ4X3Njc2liYWNr
+X3NlbmRfcmVzcG9uc2UrMHgxMC8weDEwDQo+IFsgIDE2OC43NTEwMjJdICBzY3NpYmFja19k
+b19yZXNwX3dpdGhfc2Vuc2UrMHg4Ny8weDIzMA0KPiBbICAxNjguNzUzMTA5XSAgc2NzaWJh
+Y2tfY21kX2RvbmUrMHhjMC8weDI5MA0KPiBbICAxNjguNzU0ODQ3XSAgPyB1cGRhdGVfY2Zz
+X3JxX2xvYWRfYXZnKzB4NWEvMHg1NjANCj4gWyAgMTY4Ljc1Njc4Ml0gIHNjc2liYWNrX3F1
+ZXVlX3N0YXR1cysweGQzLzB4MTAwDQo+IFsgIDE2OC43NTg2MzBdICB0YXJnZXRfY29tcGxl
+dGVfb2tfd29yaysweDQ2Ny8weGMzMA0KPiBbICAxNjguNzYwNTU2XSAgPyBfX3BmeF90YXJn
+ZXRfY29tcGxldGVfb2tfd29yaysweDEwLzB4MTANCj4gWyAgMTY4Ljc2MjY0NF0gID8gcHV0
+X3ByZXZfdGFza19mYWlyKzB4NDRkLzB4YTMwDQo+IFsgIDE2OC43NjQ1MTJdICA/IGZpbmlz
+aF90YXNrX3N3aXRjaC5pc3JhLjArMHgxZDkvMHhhNzANCj4gWyAgMTY4Ljc2NjU4NF0gIHBy
+b2Nlc3Nfb25lX3dvcmsrMHg2OTcvMHgxMDYwDQo+IFsgIDE2OC43NjgyODJdICA/IF9fcGZ4
+X19fc2NoZWR1bGUrMHgxMC8weDEwDQo+IFsgIDE2OC43Njk5NzNdICA/IF9fcGZ4X3Byb2Nl
+c3Nfb25lX3dvcmsrMHgxMC8weDEwDQo+IFsgIDE2OC43NzE4ODBdICA/IF9yYXdfc3Bpbl9s
+b2NrX2lycSsweDg2LzB4ZTANCj4gWyAgMTY4Ljc3MzU5OV0gID8gX19wZnhfdGFyZ2V0X2Nv
+bXBsZXRlX29rX3dvcmsrMHgxMC8weDEwDQo+IFsgIDE2OC43NzU3MjFdICA/IGFzc2lnbl93
+b3JrKzB4MTFkLzB4MzcwDQo+IFsgIDE2OC43NzczMjRdICB3b3JrZXJfdGhyZWFkKzB4NDVi
+LzB4ZDEwDQo+IFsgIDE2OC43Nzg4OTldICA/IF9fcGZ4X3dvcmtlcl90aHJlYWQrMHgxMC8w
+eDEwDQo+IFsgIDE2OC43ODA2NDhdICA/IF9fcGZ4X3dvcmtlcl90aHJlYWQrMHgxMC8weDEw
+DQo+IFsgIDE2OC43ODI0MTVdICBrdGhyZWFkKzB4MmM4LzB4M2IwDQo+IFsgIDE2OC43ODM4
+NzddICA/IHJlY2FsY19zaWdwZW5kaW5nKzB4MTVjLzB4MWUwDQo+IFsgIDE2OC43ODU2OTdd
+ICA/IF9fcGZ4X2t0aHJlYWQrMHgxMC8weDEwDQo+IFsgIDE2OC43ODcyMThdICByZXRfZnJv
+bV9mb3JrKzB4MzczLzB4NWIwDQo+IFsgIDE2OC43ODg3NTJdICA/IF9fcGZ4X3JldF9mcm9t
+X2ZvcmsrMHgxMC8weDEwDQo+IFsgIDE2OC43OTA1MDBdICA/IF9fc3dpdGNoX3RvKzB4M2M0
+LzB4YjQwDQo+IFsgIDE2OC43OTIwMjldICA/IF9fcGZ4X2t0aHJlYWQrMHgxMC8weDEwDQo+
+IFsgIDE2OC43OTM1NTVdICByZXRfZnJvbV9mb3JrX2FzbSsweDFhLzB4MzANCj4gWyAgMTY4
+Ljc5NTE4MF0gIDwvVEFTSz4NCj4gWyAgMTY4Ljc5NjIwNV0gTW9kdWxlcyBsaW5rZWQgaW46
+DQo+IFsgIDE2OC43OTc1OTZdIENSMjogZmZmZmM5MDAwMDAyMzBhNA0KPiBbICAxNjguNzk5
+MDg0XSAtLS1bIGVuZCB0cmFjZSAwMDAwMDAwMDAwMDAwMDAwIF0tLS0NCj4gDQo+IEZpeGVz
+OiBkOWQ2NjBmNmU1NjIgKCJ4ZW4tc2NzaWJhY2s6IEFkZCBYZW4gUFYgU0NTSSBiYWNrZW5k
+IGRyaXZlciIpDQo+IENjOiBzdGFibGVAdmdlci5rZXJuZWwub3JnDQo+IFNpZ25lZC1vZmYt
+Ynk6IFllaHllb25nIExlZSA8eWhsZWVAaXNzbGFiLmtvcmVhLmFjLmtyPg0KUmV2aWV3ZWQt
+Ynk6IEp1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT4NCg0KDQpKdWVyZ2VuDQo=
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
-git checkout FETCH_HEAD
-git cherry-pick -x c712df600d056cc35ef7621e43c8e12513bae886
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120740-defiant-lisp-bf8a@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+--------------5DmkN0VBhTh0F0GfaizjtoyG--
 
-Possible dependencies:
+--------------O8RYBRPuVuyv0mmzv0fPqmqb
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
 
+wsB4BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsWsfUFAwAAAAAACgkQsN6d1ii/Ey+U
+4Qf3ec+kVA4uIeCpoNz5pMztJvOIYJFccCvLe44gWeZlagYFBenek+2KaGlIF+gkY7DIKRIMJ21d
+MkVg/E+aNsomi0g043LoZtORpSlEAeWElkbxIJH2RKT3neyUbaPG8p+JemvKtY7upl7GGU5pai7B
+e7e3acFxJ0n44EoruAkQcrg4/hKRtzRPK2M5PdLQqa+cjysDu18KdNAPhKir9C9AblC1EhIep1eT
+rtHR39NkogGRBtWbHjZR/o0uRVvsdHC/3wmo8hLxsnpt00gTzn8JDqbMlZHpwDGsz4Get8n8xn4j
+FCBnKZfCd36iWiGEnyjjTa9kPT84H+Qn6k6ezu0C
+=yCZN
+-----END PGP SIGNATURE-----
 
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From c712df600d056cc35ef7621e43c8e12513bae886 Mon Sep 17 00:00:00 2001
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-Date: Tue, 24 Nov 2026 11:09:45 +0800
-Subject: [PATCH] net: hinic: Don't fail probe when firmware lacks
- rx-vlan-filter
-
-nic_dev_init() calls set_features() with force_change set, so it
-unconditionally sends HINIC_PORT_CMD_SET_VLAN_FILTER because
-NETIF_F_HW_VLAN_CTAG_FILTER is advertised.  Firmware that predates
-rx-vlan-filter support answers with HINIC_MGMT_CMD_UNSUPPORTED (0xff).
-
-set_features() treats that as fatal: it folds it into err and returns
--EIO, so nic_dev_init() bails out and the only visible symptom is
-
-	hinic 0000:29:00.0: Failed to initialize NIC device
-	hinic 0000:29:00.0: probe with driver hinic failed with error -5
-
-although nothing is actually broken.  The bit is not in hw_features
-either, so ethtool cannot turn it off.
-
-Keep the feature advertised and let the probe succeed.
-
-Also make hinic_set_vlan_fliter() trust the reply status only once the
-command has been delivered and a full reply has come back.  On a send
-error or a timeout nothing is written to buf_out, so the status read back
-is stale stack contents, and a stray 0xff would now be mistaken for
-"firmware does not support this" instead of failing the probe.
-
-Fixes: 2acf960e3be6 ("net: hinic: Add support for configuration of rx-vlan-filter by ethtool")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Link: https://patch.msgid.link/20261124030946.1229396-2-ruanjinjie@huawei.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-
-diff --git a/drivers/net/ethernet/huawei/hinic/hinic_main.c b/drivers/net/ethernet/huawei/hinic/hinic_main.c
-index 34ed5ea9e46e..3c5d5c7de307 100644
---- a/drivers/net/ethernet/huawei/hinic/hinic_main.c
-+++ b/drivers/net/ethernet/huawei/hinic/hinic_main.c
-@@ -1098,9 +1098,12 @@ static int set_features(struct hinic_dev *nic_dev,
- 		ret = hinic_set_vlan_fliter(nic_dev,
- 					    !!(features &
- 					       NETIF_F_HW_VLAN_CTAG_FILTER));
--		if (ret) {
-+		if (ret && ret != HINIC_MGMT_CMD_UNSUPPORTED) {
- 			err = ret;
- 			failed_features |= NETIF_F_HW_VLAN_CTAG_FILTER;
-+		} else if (ret) {
-+			dev_info(&nic_dev->hwdev->hwif->pdev->dev,
-+				 "Firmware does not support rx-vlan-filter, feature left enabled\n");
- 		}
- 	}
- 
-diff --git a/drivers/net/ethernet/huawei/hinic/hinic_port.c b/drivers/net/ethernet/huawei/hinic/hinic_port.c
-index 7bb6eb2a8917..ad271d7aa52b 100644
---- a/drivers/net/ethernet/huawei/hinic/hinic_port.c
-+++ b/drivers/net/ethernet/huawei/hinic/hinic_port.c
-@@ -462,19 +462,25 @@ int hinic_set_vlan_fliter(struct hinic_dev *nic_dev, u32 en)
- 	err = hinic_port_msg_cmd(hwdev, HINIC_PORT_CMD_SET_VLAN_FILTER,
- 				 &vlan_filter, sizeof(vlan_filter),
- 				 &vlan_filter, &out_size);
--	if (vlan_filter.status == HINIC_MGMT_CMD_UNSUPPORTED) {
--		err = HINIC_MGMT_CMD_UNSUPPORTED;
--	} else if ((err == HINIC_MBOX_VF_CMD_ERROR) &&
--			   HINIC_IS_VF(hwif)) {
--		err = HINIC_MGMT_CMD_UNSUPPORTED;
--	} else if (err || !out_size || vlan_filter.status) {
--		dev_err(&pdev->dev,
--			"Failed to set vlan filter, err: %d, status: 0x%x, out size: 0x%x\n",
--			err, vlan_filter.status, out_size);
--		err = -EINVAL;
-+	if (err == HINIC_MBOX_VF_CMD_ERROR && HINIC_IS_VF(hwif))
-+		return HINIC_MGMT_CMD_UNSUPPORTED;
-+
-+	if (err || !out_size) {
-+		dev_err(&pdev->dev, "Failed to set vlan filter, err: %d, out size: 0x%x\n",
-+			err, out_size);
-+		return -EINVAL;
- 	}
- 
--	return err;
-+	if (vlan_filter.status == HINIC_MGMT_CMD_UNSUPPORTED)
-+		return HINIC_MGMT_CMD_UNSUPPORTED;
-+
-+	if (vlan_filter.status) {
-+		dev_err(&pdev->dev, "Failed to set vlan filter, status: 0x%x\n",
-+			vlan_filter.status);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
- }
- 
- int hinic_set_max_qnum(struct hinic_dev *nic_dev, u8 num_rqs)
-
+--------------O8RYBRPuVuyv0mmzv0fPqmqb--
