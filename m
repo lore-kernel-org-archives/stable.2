@@ -1,148 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.75
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796658672;
-	b=HTKMGw3YJlHiqI3g6bYkPwRFZMz95Ad1T2IXXk6BsZIANYHpfBvDbpauG4DuEv2zkjAt
-	 XGlKz7XUc8i12o6u6gUd5nbCmM85G1a+JgbKEiZxEJ1R7yc0zHG9oIbePeTkGUWBPCWnT
-	 Eqrhw5e3EGao8qX/4VTh7AyB56kBSR+gCrymyhl1ZCmPH82mZsONulHUTis2grZm+MDxR
-	 aIVMehQKXocJ36m7Id2CRLyGJljelVTxfUef/xawX4XVkMoNLEQq0a9tExnfDjGOVhE0i
-	 u+Y7+r/iQ1fjrjOQTC8963NMYlvH8nXwXVYZGJXD0cCI9JBxBTtRo4Zs0Y/y7DRnIQg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658672;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=/sQltl1zQXOg7P/ssQ68EiwL7gRpu7YSIJC96LJbJK0=;
-	b=pgXwbTcjgAdkdrlQhP/tY46Uk7xKpQKuVlrFtvHEirpysthF9IbbZBGG6CvgsdPRf8iY
-	 PltCC0uMtIVYUH8ARhXmULVU6BF+FTrM62IXQMuCwUK3tlRvhIFHLAgXDhAgGw351FEJz
-	 lS6NqM/XA1jG6CqUJsvxD9Z1rs1Kde5oNfixFX+TkKvbn97ySL4aMQHKkF02ncMqWdhO5
-	 U/okBwV/LAkP3oJ2mkEwo45oDmBZYyg6R4it8ESSN2HZ1nKxqeJZ4aqHjO8itVJM+iPqQ
-	 Zl3i+lzP0UJH0DKHC+klsNlnL6qn4iVVXuGMUEb2m3NCqB8EDfADheoXL5Ncrvi1bSw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=BZ3RU6vg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.75
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazolkn19012075.outbound.protection.outlook.com [52.103.11.75])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796659170;
+	b=EJ1KqrMfFQN0+FUsLT2D7lor1l1PfAoX4c9nOIB7M+wI3Cl2YhlK/cVQcis6kLuIsTZl
+	 9Hvzvy+w0e4EXKKDFPKAIfPLg7iEQX0yvcS14eKM2eNc240PejrXq6rkf7zHXJPLDYxy2
+	 sgLqW2fZ8L04bmo+0tmBnSeUIyGl9D9LKQiRi+ZBsgJvOpQjCkeOlMvjtQj79batYNpll
+	 EtyniXZEb9TOO+8x+qcJR0zOgsTAXgXLO+HwgOQlwuxx8Epdjl+x03OdO7Pd/2Iwu9m84
+	 o60kbYhpkn0D71A60sgGsH817NB2rcgeJs0vdEaInNQThTfcJ/WpyDbYtlfva3Pr3Hg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659170;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=t784VcgdA+mVShxcDdXrA4C+Kf1wuiA2I9153MrTPAk=;
+	b=FVNJqfXwitVYwfr5DSq9G49oVbY3VGMuoVzniVdokSOfkEpMQPEhrhGq6DGoDrglP3QI
+	 wGulNvNpa3JJVXL0gdIRdV1UIjg/JdRvnWGDnlhwRYypzmyQV3PBFqP0B/bQhbCM3X75K
+	 QRbMUC3sOpYonIMHi4mIyxqoacVjpUCSYUAILIS1aVlWGkhOgX8v2v07X76a8n1IBa8/q
+	 RSFzkLxVcCdTkREomqpiaKo/iMpF43fGU2+oXvrIIRrTO9Xnre7y7oCeG7K42ajZq7NsX
+	 fSN6nG9C8V9Go9s4pWLtnz4hKUQAHWJprMNIKJmtDnoqZGQOogNqEl9Ye0GclfjeUiA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i+eJmF6l;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CBCE606A324;
-	Mon,  7 Dec 2026 15:51:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CBCE606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE78606A332
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 15:59:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFE78606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=BZ3RU6vg
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wkFi5zGNOYhxo+6xqgq0/p2LRa9DtGXKHwwSNSI0Dfz7LiKl+BPH9pQF8cFUCkL4xyr7lJjlGqB/S6hU9fPp4RHxYMF33AIeFATSDRRATjD/63g+XQuTWUtJbGgVsGRLWkrmcwwzSWRfULHr5bFV+IxtX1UP9VAnHQi5QX5zlDryovVAtfeypZr46xnplhOm3h3nbkWwNEUhfzIuuMOM63r6vWrpxRzBb8ppoR1QXis6EhTbL/fCjz53kY4VJ0XmEdQuuoLarrZCRe2bZ+qfkleXJUj0qn7B9Z7ztPt9wQfb7BHI1/DKiQDJkM6oKZqQsnIqsuk4JKFG7pBwfU1Asw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=/sQltl1zQXOg7P/ssQ68EiwL7gRpu7YSIJC96LJbJK0=;
- b=r0KyCaz7AJZhIfgwQm0NfLsNu5SN8LWnwCuNXaWHL0JuKJ+r2gEQdSVUZqQ5MiOZ0DwrbhYFPXivc9juyIuzQUiUwoQgAS2w3bEkUjt6Ep4QiE57h2Iy8SQgsWkHTrLa89oCdZ04oNY70RgjR8ZiE1FFAjZQdG0h/bhxVMenTUFbp+qsdpT8Fq5xj+toYH5T3Q0WxATcL6jKp7Zlj/bh7VrgfbLdipDt4I/TSGTHxOduMum73rp4SNfKUyhH0XQtVlL+6dzNWWnAWfZBZFqgX246Jv1F14gOY9UwW6mZkRDZS+vMeZz/Lyb9vS/F0JLzIZG3nFfbI7yzcxo80LNWLQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/sQltl1zQXOg7P/ssQ68EiwL7gRpu7YSIJC96LJbJK0=;
- b=BZ3RU6vgT7Kk1kVAh/dn97YGGD77Nxskj86SrU+N2A+uTC7Je+jbXR4V7awKt0tlj7mJGXxle0CIsFT2ejfk9Anyc6hrPKL4PqxT8ft9iJ4Bv7OxgEY6DJuPHw+F10P0JAoH3uFAWT9QRj/06Ln+7AkiOx0Muse6ASrjdndGK9q6iQDxhdRS6EaD963ZaTjhP4GKsH0M3JPOg5xpPA3756TtRcY5q8aIlJfshFMCASQvoDZH5kmy8mZvDxTRkDcCYejRnbyFSQjId0m0uDL+VxycWDXrOT3BWPDmSOdIa1J7uqLO9zhcDjXyk5LIopCg02GuYZVGbQItnHgWWOwnig==
-Received: from BN6PR05MB3281.namprd05.prod.outlook.com (2603:10b6:405:40::35)
- by DS6PR05MB008814.namprd05.prod.outlook.com (2603:10b6:8:4a6::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 15:51:10 +0000
-Received: from BN6PR05MB3281.namprd05.prod.outlook.com
- ([fe80::5b9b:67c7:5397:c42]) by BN6PR05MB3281.namprd05.prod.outlook.com
- ([fe80::5b9b:67c7:5397:c42%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 15:51:10 +0000
-From: Yingjie Wang <x-professor@outlook.com>
-To: Ryusuke Konishi <konishi.ryusuke@gmail.com>, Viacheslav Dubeyko
-	<slava@dubeyko.com>
-CC: "linux-nilfs@vger.kernel.org" <linux-nilfs@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Yingjie Wang
-	<x-professor@outlook.com>, "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: [PATCH] nilfs2: wait for sysfs kobject release before freeing
- containers
-Thread-Topic: [PATCH] nilfs2: wait for sysfs kobject release before freeing
- containers
-Thread-Index: AQHdhmLHRUa8DiuqL0uDTSFJvEG3Bw==
-Date: Mon, 7 Dec 2026 15:51:10 +0000
-Message-ID: <20261207155107.3474802-1-x-professor@outlook.com>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: BN6PR05MB3281:EE_|DS6PR05MB008814:EE_
-x-ms-office365-filtering-correlation-id: 5077d1a8-ee7a-4951-95f2-08df5479e9f2
-x-microsoft-antispam:
- BCL:0;ARA:14566002|24021099003|39105399006|4140399003|25010399006|38102599003|41001999006|5062599005|19110799012|31061999003|15080799012|8060799015|8062599012|22141099003|24121999003|22091999003|12091999003|40105399003|26121999007|102099032|440099028|3412199025|1710799026;
-x-microsoft-antispam-message-info:
- =?iso-8859-1?Q?cCb9sBJtuUQXysgcNX8XPRdTXbulv4vrFnRicfELJL9tvrWjLZnv3/dTYe?=
- =?iso-8859-1?Q?8iWdAEi2F25rJhLxxif4UF0Kl0NPdpNPxIsR1syEc1GKQrPCwgqceUa2g0?=
- =?iso-8859-1?Q?UU0C7rBduvOXrUV77jmZJuQkcDqa3HwyQPmtcEoL5r/4NHjtq5VSL85q1i?=
- =?iso-8859-1?Q?oAgTKXSQy2geSoRx4rxmxSm2Rh9ResdOlFZ2uazMdO45qHtmbShbGNXJV2?=
- =?iso-8859-1?Q?3GZS0wPsBT7jLZknVfORezfwIT4rphpCqIPLeYLjfxYI0tkb5PY4tYyXW2?=
- =?iso-8859-1?Q?8IBuI2iqg5YM5YiSrIBYlmaUkgnkUZ8/caNeA7jABwLaUURLL5bWGTSjCp?=
- =?iso-8859-1?Q?BXckb7Gv3mLMtF+BHaE75oOruP71OCK8EFtr3sECioo079LlT4WtqaZ6HW?=
- =?iso-8859-1?Q?xKRLfVJjjn/Yzuv3iZnTfaNiITXE5N7wgn4CFPxOrVgI2+cxOEwFYHwD3o?=
- =?iso-8859-1?Q?h8Y2FMG17Sf6vx/Yp8JwXMpB0LkTcMxUhHxDLlx9jUiRi5kmsaN8eKhjOH?=
- =?iso-8859-1?Q?O/LeuDk9AC19/o1FDAO6+0xqd6LNfifrZNwBje/PSriaNK0WxTwn4U5jx6?=
- =?iso-8859-1?Q?kZDQJmpsSHXveou+Bkks60xhzW3IO+nm/GmIvXUpWGCtoW3ep3XGn1nMAr?=
- =?iso-8859-1?Q?V5fvs7pk0X/UKpUqCDCRGRzpP34/pbnvOeNO51GIVf20IBlzgAZz9Nr8zD?=
- =?iso-8859-1?Q?FJiKIuGO+Zi7hkuNy6kL+cGOpTsh+9fGLX6/fJ4MAznzuOuI8MZv6TEWTs?=
- =?iso-8859-1?Q?ZoA7zrEdsIH/5xEGkNjLumyeOBLs0AvhO8Ank+adinAZTHhbRCf2m++M2J?=
- =?iso-8859-1?Q?rKVfw8R4zZEckkxDBax5atUXK9ifMbDOxvQPlYhaNk6oued4UovbtBtCjD?=
- =?iso-8859-1?Q?pASKaMVTvu230zXpS4xqZflb3YVGn0o1nOm+tjAf3+zM3j0MIYOVpfBEuV?=
- =?iso-8859-1?Q?Df22qG+qh5NS1g6a5l3qwjMNfZQNy0mfIp3OGD4xPB12eBZbBDepXBtM/4?=
- =?iso-8859-1?Q?HBLhI6AQ1BOCimpXsB9hJvTQPPmnT3MFiNS8MUqXJjjAEF/zJeJ8gW8z8J?=
- =?iso-8859-1?Q?66kILh/A/FLlhgy1FyTFO+Ds9pwHzj1vb2OrcCKkcH0UeyPBVICqUoZNWA?=
- =?iso-8859-1?Q?6woQfteWEPWBjg+sQjbNVGZrO8kpWslAFOA3q4LSU2XOat6u3N/eHaram1?=
- =?iso-8859-1?Q?F8BN/wcw5mT1YEohxBCNBPPEEyovT0Ojd8z8dB00u9CQtAJNYXWnMw1kAr?=
- =?iso-8859-1?Q?q6Sg8NtrbyWUtRE0+twQ=3D=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?dLWeS8zDE4Bu4uMgjkAMjOrXujd3iL/t+V/1QBUmoh0e4pfvYVeTmz8mSN?=
- =?iso-8859-1?Q?qFeqRiFcB1KpKF3dbgj+RwuczL+WX+Y+HblV2oMEqUZjHGPFyY8jI8BesZ?=
- =?iso-8859-1?Q?jSA9yJ8ZDmcKAurb7YgrJiwI/lqfq5jJeVJT7xry2Q1v436X2VHAaZWTdo?=
- =?iso-8859-1?Q?s+MM1mM/LD+L0Z+a30RpIV2mlqqIuYlKqoBp7v8xQgHcc+PClIPMIFtykt?=
- =?iso-8859-1?Q?NgS+hcMgzRte/6FFfiZ7FaJW6VW/5mdY/MnNpBNqwuYJEyfeOq0Xzi9vrY?=
- =?iso-8859-1?Q?YtlBV3dqhrofEFdAy+eQauQN7O9XMMVaqUXErIfGDCZ6TOrENKs/X+T6Wc?=
- =?iso-8859-1?Q?A9qzng5l84LAL2y3KRPsA0iok29VSWX4e4odTqdyMWJDEvbcyMRFzgoZ+s?=
- =?iso-8859-1?Q?Wt695s/C63kCF2R1wnoVfZumaW8DtEBCu0GYlz7kjFfF5AYBRxQRU3MTQs?=
- =?iso-8859-1?Q?qRr44/0i4uWthQF5kqzR3XxhVU1hFM7Tjt+D01dCx6mrKXMBrx3SOJcav+?=
- =?iso-8859-1?Q?aNYlCrjQfu5SHYH2egD76z94ZA5W9LCJwyCjnndZ2II/PywlVkF9cpCd0C?=
- =?iso-8859-1?Q?fGLfVJ4d4s+vJBZDdmahduy7ZwISh66Yb5rAJ5KDBKVQopgTB6/scP83VA?=
- =?iso-8859-1?Q?mwYNz77D9omHFfK6FNZSp9XHoKfvNcShZCaEhdyfW7pXeivWRriFpVSKQc?=
- =?iso-8859-1?Q?0FRr7SnO0cyY3EGpL+Ej78g1LjzwvjRiw7uIS+pP8cOt+NQYL+wC5bDF+Y?=
- =?iso-8859-1?Q?50tVyrWOERt7Ix3r+DMRMsqdQon5FQ1NTT4jWHbc7yd0aUHUW33/033lKF?=
- =?iso-8859-1?Q?3+6/T4ijZLGD01Y41DmLSMvh72EdGDGIcDPeEm9XiuHJ4+tgqP0gcL4XnZ?=
- =?iso-8859-1?Q?KrCnSZagwXNHVoMm8MdeTbfo74HfYFBn0DOLQhf0Y2PhWzMZVypw/oJ0BB?=
- =?iso-8859-1?Q?+qDFKKCjE3dtrIj/AmnltVjaaCrqpHVXykMa+rKBRh6be0vbirzRPt99c+?=
- =?iso-8859-1?Q?x+JNvShRiwByRL9Qt4nM1EsQkZHHZFC6DHZ3gN5wT7KUfQanp6CM1AcvRL?=
- =?iso-8859-1?Q?ra4zKe18vjgEG00MjFKD3SKVL9nv8K7CfTaZcmA9pF0IizJMg7GMUOZyPG?=
- =?iso-8859-1?Q?0AKXl54FbbQ38RRcrUDLZvXCDC4fnmGspB3vDfy2DRb0u75pqOQT8fJLJk?=
- =?iso-8859-1?Q?9fXR5RsylrGx/YYsJZtj94Qc73gMYN3mR2Tgm9xfvDw4hoh7UdCnJdEZLU?=
- =?iso-8859-1?Q?yeSwkJqdwweqkTPn7rFR9jPvcMvTQYUvGW1Wj1tgjCIOfyd3OsPQTtKesY?=
- =?iso-8859-1?Q?VKYYdZCZLGTa2kRUkrKyZo7rkhKuMcddBF1qBANq/iDQZyl1pER3EepJ0c?=
- =?iso-8859-1?Q?diKqBpANZXXxYL3QL0o8k9myk1hh5jolsJBbBh4yW07dY3kQmCzBK308rV?=
- =?iso-8859-1?Q?tk1LAzDL6ShhiIHg?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i+eJmF6l
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so2957690f8f.0
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 07:59:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796659168; x=1797263968; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=t784VcgdA+mVShxcDdXrA4C+Kf1wuiA2I9153MrTPAk=;
+        b=i+eJmF6lmt8pu1y2Aqs+lYzCxsCXFeqSuHClqMQbO4YN7qxvzLQ6d/oFkIYxVQ2LMn
+         /sZbOFkqeNq0tQzoUVVETT8y697cjf/Q3vCIYEZdvWTYjZ6dRcWUngDTeNODSOPVbMDI
+         PQWGCbvoFYj9F6rGzFp2E3s856JxbcL6GShyeEWdxI403hXSbCBXo5GTFgzgIu0+OR8Q
+         Y3IHJQLm22/8AwiNn058IvoSZy0tUnjTjlys6FQb9FFK78wY159NiOPxyXE6GrEmGGcP
+         NrtFtjQF6DrMx+b3ziKIl2Z8vXWJ5WjPXUKB5cND8mH3ds85tvx3lObxJPojIxU4eH+B
+         EpAg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796659168; x=1797263968;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=t784VcgdA+mVShxcDdXrA4C+Kf1wuiA2I9153MrTPAk=;
+        b=pJe3ij2Z1pXj94D1C9Bf7/oeC+zfEbbGoh0qk/bhRtrJ+JFDym0PWb85/vzPCS0sSp
+         7DzPPKWMEFB7PPMs4T3Q6ab2ebHJik7fjgFFuhzpY6iNQ2/s26EIMFXX/EX4jDIcK6FT
+         4HJ60DmCc7fjyzUPAQevRGlVyP6TOHOUHb6Zvp4Nyiah2ibrwxfn9rWy9RAfDJAzBiCV
+         IoyPyrd6L943cKBdtlqMN7OBEB1UH7v4mTXCdFzT9vVr+EB1WhzRxKaERdUUnUs/1e1J
+         zcvqVGAdZ45W5HZjj2oY3rG+8QOaruclVSFh/DJMvx6dL/8U7jJnynevg/F8OrcvMqGb
+         nv9Q==
+X-Forwarded-Encrypted: i=1; AL+hErE9eCdE3zKwi8e5+E19OpvXZG5Giuy2lSFqdTAMqXbb0Y8/beipS/l6K+8LCAXpRHfm82Lxry4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+/hRl5UFMKt1DhVjdNO/xSsQyBHUFCyrNHrDPStVBqoCH3XpfL
+	B188OEEnLzR2J9425gtYaZ2vzVsjEac+zpLU1gxijIsY5IZW8kSTA71A
+X-Gm-Gg: AZFdTZd3XW3Y600Cj4nEkk+sBuTzSdN1Z9VlaxownFpgmgR+1BYr1SFVauUjNkiTPtt
+	IWp6yUjsBXNcRwl4NhCD3XGLCTaU1nmF4F8Wn11jdWs5sjf7qvRF/ZxQlwDXlQsg4Bey0DXWZcp
+	jbQcayTqhHpLm7Gl+76SR+a80YGk2U3hvvhE0hvY3L/0/XmV8yntGfVv7dqqARW/ErHlv5wLqHl
+	atGgpK6opAjwK5OXcJLEvBf88C/1xyJijMqUn78d4N9x2rCZ4EcfmaPPw2XyHQvy1aoQygpxhy0
+	U0Xu6BkGOYW/8YVoYIi1etDQ0FTlThFcmR0x4py25T3z77Pu3RWP7Xg1+k3zPkOgKgm/qko1Xtq
+	vztGfskWuswr+FwWHLUz8E54I2e4+xFcy7qTzgcdB4M3eLTmLLs770Y9D/6fNGgd1HVn9/85MOi
+	8f1RLKW405Z2K1j+Ji1xZLqWcMS+2uVpxB6FNWXEAhWvBArijgFLAwAR09ke3BFlzpq7/xNp6oF
+	6H3SbFyffP+PP0A7QAhiXR+h+J8seRt7fldhkgXZRJ6J5464uQURUZTfw/FYBca7bRUiUht+nRa
+	ox9yGku3I67vgmo8Y/xqSFPRY8noqtZNPt+qm5yWKSwW2Gyj8m69s2WUPRyMNmi4rPKpgx9YD9h
+	heHKaLq/md8sd06RI421p9Ci2NknJSRTvXcxfb+T+c6mH0Z4GZiBiiIUvxifsUQtBGxGzOYpR4X
+	Vuog==
+X-Received: by 2002:a05:600c:3f0c:b0:4b8:d17e:da27 with SMTP id 5b1f17b1804b1-4bbeb8ecc6bmr221765755e9.27.1796659167871;
+        Mon, 07 Dec 2026 07:59:27 -0800 (PST)
+Received: from MYL150-3871.localdomain (57.11.28.93.rev.sfr.net. [93.28.11.57])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00dafdfsm391112145e9.12.2026.12.07.07.59.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 07:59:27 -0800 (PST)
+From: Nicolas Thibert <nithibert@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Heiko Schocher <hs@denx.de>,
+	stable@vger.kernel.org
+Subject: [PATCH v3] serial: 8250_of: set UART_CAP_NOTEMT for the RS485 emulation
+Date: Mon,  7 Dec 2026 16:59:24 +0100
+Message-Id: <20261207155924.1192573-1-nithibert@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -152,111 +99,74 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: BN6PR05MB3281.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5077d1a8-ee7a-4951-95f2-08df5479e9f2
-X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 15:51:10.2642
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR05MB008814
+Content-Transfer-Encoding: 8bit
 
-nilfs_sysfs_delete_device_group() drops the five per-device sysfs=0A=
-subgroups and the device kobject with kobject_put() and immediately frees=
-=0A=
-nilfs->ns_dev_subgroups, after which nilfs_put_super() frees the_nilfs=0A=
-via destroy_nilfs().  kobject_put() does not guarantee that the=0A=
-kobject's release callback has finished before returning: with=0A=
-CONFIG_DEBUG_KOBJECT_RELEASE enabled, kobject_cleanup() is deferred via a=
-=0A=
-delayed_work embedded in the kobject, and the release callbacks=0A=
-(nilfs_*_attr_release() -> complete()) write to completion structures=0A=
-embedded in the containers being freed.=0A=
-=0A=
-As a result, unmounting a nilfs2 filesystem with=0A=
-CONFIG_DEBUG_KOBJECT_RELEASE=3Dy triggers a slab-use-after-free when the=0A=
-embedded timers or release callbacks fire after the containers are freed:=
-=0A=
-=0A=
-  BUG: KASAN: slab-use-after-free in __run_timers+0xae4/0xb10=0A=
-  Write of size 8 at addr ffff888104ae5590 by task swapper/0/0=0A=
-  ...=0A=
-  Allocated by task 83:=0A=
-   nilfs_sysfs_create_device_group+0x7f/0x830=0A=
-   load_nilfs+0x74a/0x1310=0A=
-   nilfs_get_tree+0x7b8/0xf80=0A=
-  Freed by task 86:=0A=
-   kfree+0x160/0x5c0=0A=
-   nilfs_put_super+0x8b/0x1b0=0A=
-   generic_shutdown_super+0x168/0x4b0=0A=
-=0A=
-The same race exists in the creation error paths: a failed=0A=
-nilfs_sysfs_create_*_group() calls kobject_put() and returns, after which=
-=0A=
-cleanup_dev_kobject calls kobject_put(&nilfs->ns_dev_kobj) and=0A=
-immediately frees nilfs->ns_dev_subgroups.=0A=
-=0A=
-Wait for the corresponding completion after each kobject_put() before=0A=
-freeing the containing structure, matching commit 2cb947450e0e ("nilfs2:=0A=
-fix checkpoint root lifetime on sysfs errors"), which added the same=0A=
-waits to the snapshot kobject helpers.=0A=
-=0A=
-Fixes: dd70edbde262 ("nilfs2: integrate sysfs support into driver")=0A=
-Cc: stable@vger.kernel.org=0A=
-Signed-off-by: Yingjie Wang <x-professor@outlook.com>=0A=
----=0A=
- fs/nilfs2/sysfs.c | 8 +++++++-=0A=
- 1 file changed, 7 insertions(+), 1 deletion(-)=0A=
-=0A=
-diff --git a/fs/nilfs2/sysfs.c b/fs/nilfs2/sysfs.c=0A=
-index 5bb74a45ad..50876541bd 100644=0A=
---- a/fs/nilfs2/sysfs.c=0A=
-+++ b/fs/nilfs2/sysfs.c=0A=
-@@ -78,13 +78,17 @@ static int nilfs_sysfs_create_##name##_group(struct the=
-_nilfs *nilfs) \=0A=
- 	init_completion(kobj_unregister); \=0A=
- 	err =3D kobject_init_and_add(kobj, &nilfs_##name##_ktype, parent, \=0A=
- 				    #name); \=0A=
--	if (err) \=0A=
-+	if (err) { \=0A=
- 		kobject_put(kobj); \=0A=
-+		wait_for_completion(kobj_unregister); \=0A=
-+	} \=0A=
- 	return err; \=0A=
- } \=0A=
- static void nilfs_sysfs_delete_##name##_group(struct the_nilfs *nilfs) \=
-=0A=
- { \=0A=
- 	kobject_put(&nilfs->ns_##parent_name##_subgroups->sg_##name##_kobj); \=0A=
-+	wait_for_completion(&nilfs->ns_##parent_name##_subgroups-> \=0A=
-+			    sg_##name##_kobj_unregister); \=0A=
- }=0A=
- =0A=
- /************************************************************************=
-=0A=
-@@ -1055,6 +1059,7 @@ int nilfs_sysfs_create_device_group(struct super_bloc=
-k *sb)=0A=
- =0A=
- cleanup_dev_kobject:=0A=
- 	kobject_put(&nilfs->ns_dev_kobj);=0A=
-+	wait_for_completion(&nilfs->ns_dev_kobj_unregister);=0A=
- 	kfree(nilfs->ns_dev_subgroups);=0A=
- =0A=
- failed_create_device_group:=0A=
-@@ -1070,6 +1075,7 @@ void nilfs_sysfs_delete_device_group(struct the_nilfs=
- *nilfs)=0A=
- 	nilfs_sysfs_delete_segctor_group(nilfs);=0A=
- 	kobject_del(&nilfs->ns_dev_kobj);=0A=
- 	kobject_put(&nilfs->ns_dev_kobj);=0A=
-+	wait_for_completion(&nilfs->ns_dev_kobj_unregister);=0A=
- 	kfree(nilfs->ns_dev_subgroups);=0A=
- }=0A=
- =0A=
-=0A=
-base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5=0A=
--- =0A=
-2.43.0=0A=
-=0A=
+Since commit 0c11b88883db ("tty: 8250_of: Use software emulated RS485
+direction control"), 8250_of uses the software RS485 emulation (em485).
+At the end of a transmission, em485 releases the direction line only
+once the transmitter is empty (TEMT). A 16550 has no interrupt on TEMT,
+so when the last THRE interrupt comes before the shift register is
+empty, __stop_tx() returns and nothing releases the direction line
+later: it stays asserted and the board cannot receive the answer from
+the other RS485 node.
+
+8250_dw solves the same problem by setting UART_CAP_NOTEMT, which makes
+__stop_tx() release the line one frame time later instead. Do the same
+in 8250_of.
+
+Set it after serial8250_register_8250_port(): serial8250_set_defaults()
+applies the default capabilities of the port type only when
+capabilities is 0, so setting it before would drop UART_CAP_FIFO on
+ports without a fifo-size property.
+
+UART_CAP_NOTEMT is only used by the em485 stop path, so ports without
+RS485 are not affected.
+
+Tested on a QCA9531 board (ns16550a UART, no fifo-size property) with a
+CA-IS2092A RS485 transceiver whose DE/RE pins are driven by a GPIO
+(rts-gpios, linux,rs485-enabled-at-boot-time). Without this patch the
+GPIO stays high after the first transmission and no answer is received.
+With it, the GPIO goes low after each transmission, the answers are
+received, and rx_trig_bytes still shows the FIFO trigger level.
+
+The problem was analysed and this patch written with the help of an AI
+coding assistant (Claude, Anthropic); the tests were run on hardware.
+
+Fixes: 0c11b88883db ("tty: 8250_of: Use software emulated RS485 direction control")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nicolas Thibert <nithibert@gmail.com>
+---
+v2: https://lore.kernel.org/r/20261202111032.981532-1-nithibert@gmail.com
+
+v3:
+- Set UART_CAP_NOTEMT after serial8250_register_8250_port(), so that
+  UART_CAP_FIFO from the port type defaults is kept on ports without a
+  fifo-size property (reported by the Sashiko review).
+- Set it for all ports, not only with rts-gpios: em485 also drives the
+  native RTS signal (reported by the Sashiko review).
+
+v2:
+- Rewrite the commit message.
+- Drop the code comment.
+- Put Signed-off-by last.
+
+ drivers/tty/serial/8250/8250_of.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/tty/serial/8250/8250_of.c b/drivers/tty/serial/8250/8250_of.c
+index b41ca604083f..bc7c19f92db8 100644
+--- a/drivers/tty/serial/8250/8250_of.c
++++ b/drivers/tty/serial/8250/8250_of.c
+@@ -298,6 +298,9 @@ static int of_platform_serial_probe(struct platform_device *ofdev)
+ 		goto err_dispose;
+ 	}
+ 
++	/* Set after registration, so that the port type defaults are kept */
++	info->uport->capabilities |= UART_CAP_NOTEMT;
++
+ 	info->type = port_type;
+ 	platform_set_drvdata(ofdev, info);
+ 
+-- 
+2.34.1
+
