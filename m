@@ -1,80 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682006;
-	b=DQQgh3tB9Z7KOr3U08Din5cUj9QzDQBIapBC0zP6g8fz3La/eJM/1EVKI9cX7pruVVeR
-	 JWPHvrVKzyIb9WWwOU5YRfJ9zTBTuNQQlh9eXUja7JA3bjisxU0WlGslDE/bd8+fCYL8v
-	 5yM3ZuQk2j/GkGDwQOz3Z3BLxUbTE1Q41pV5bgNq/MBFci87Sn17eUJMLBT+aTj99Lx0v
-	 YLvo8QerBfYp8gzEpVH3NTI73bnCOJSP1xNp782ueGOHaDlLpYvKO7mk0SUY4cRzdBffE
-	 u4h4RoyHqYN8bOsX+j2YvXmlsXasVqKbp2pxe6ezy0sZrKT6cq5zCaiDQKrb3Un/w6g==
+	t=1796682084;
+	b=2VQrggchO8NmegtOu19aBMsi7tcR4uOIRxN7AhrgapBJREzP4Rj++yxYlQx3LMBnhcF1
+	 lFiGMI9hMviy7qdQvA2bVaR5EyT7xKHBONaTSnSQvy48IlilsNIVwwRmd+AQ/YN/cjx+8
+	 KQoXOH5YlMXezI7X1Bb2jHU2IgJ21ODfPM3tTGVXnv3vi23G99+LxUCMOnjF9rRadP7r6
+	 PeAPWd/5v6JTgYCiwckxzh65X3EKlCqo2Lz0ECMdkuD1Hl5kxLpcn0ZRhRv6bw09jkC3Y
+	 4P5Me90igfn++Fj6NREhgbPFk3zVpVgwPlom69ceIaM5C5BL42m3HcEfipIMgR/Wn6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682006;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=duOBCY1FOBLUowVlv3hOikCx8uKdyXxJZwPBQ1ie8H0=;
-	b=wskzk27DlFYoSr6TTxNb9OolRStxzbrBVb73ecdfX2Zbs5fEJ9/EOP4uVbAcBiEjBKA4
-	 tWHXcEoN5grWTMylR0AH7xeJsOhGGUIaSjBfuG9sv15HrqSn8CJ4w8BbQrbOd2g2HF5HW
-	 8zI1hgOUnRjJPuWERC8GMkZsjicONiozeO5dfZ+ELMr49A5+11lhW+C37oEx6KLDQFBF8
-	 Or2yitJowktaBmNeMAomMUmcD4F2ISvtQU7rup/9g2xZrMXhOlWPhxLtd46D8HysZfZLp
-	 M0mKPeeXPTjDIPijWF3bbXiFy+6wwc+77FPs9pXCPIJpwc0zd2q9FqAI2icUHP6xQkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682084;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=sC/XSUA7PWhRcmRaaWszrGmMBWHh+HXNiXsRiISR4SI=;
+	b=y3Tf1TaRCLUxTZlUMEn20GdTG+jNIxWUhhqo6xY+JsIO7L1DgdcodBckhvOXNv/rtDqM
+	 tsHcJiRr3v2B+U5b/DweluMaFsJ/Ss26UfkxFhPBuwGr/YR883KFY5z8vp6cdjeBpBl/Q
+	 TcYg2cSFCfx2eOZ+pfXgIrQ16oo3jQZttUYZ8c71Tzj08g+njv75Bl/MnpFB8CuVn00kb
+	 i81u5TO1XEGa2KDBAkz+8HmFMioacsqJhl28+JIiS7JDdAprvXTgQ2yx9/MkserqvoNCY
+	 mfD5oKKgjJhd4H3Jol4wwAJKGU5ZwECyBy26Hwdv+1pIwrRbKux5h/qoXfQclYHgn3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WiPxOfdU;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJVfSXN2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F68C606A682
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 22:20:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F68C606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64F11606A69A;
+	Mon,  7 Dec 2026 22:21:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WiPxOfdU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796682006;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=duOBCY1FOBLUowVlv3hOikCx8uKdyXxJZwPBQ1ie8H0=;
-	b=WiPxOfdUkTpZRvVVf/37Od6htrCc/CrgkXuKlEQ7TJTvClRCHEm2l9vjBD73Xv2iX1PrXX
-	LFo54g8Ns+3yqYkRqpqGDaxdJrEWAnbv9rfv8o87JbfHFasXu/MDVHiM1Z4jazbR7aPOUO
-	vL0MFlJ1YmQaWclBElPkUqabvVvKjZM=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-244-SpDPZvb9P62jZDbA6PNw2w-1; Mon,
- 7 Dec 2026 22:20:01 +0000
-X-MC-Unique: SpDPZvb9P62jZDbA6PNw2w-1
-X-Mimecast-MFC-AGG-ID: SpDPZvb9P62jZDbA6PNw2w_1796682000
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B00A319540DF;
-	Mon,  7 Dec 2026 22:19:59 +0000 (UTC)
-Received: from acaringi-thinkpadx1carbongen12.rmtbr.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4F0B31955DA2;
-	Mon,  7 Dec 2026 22:19:55 +0000 (UTC)
-From: Augusto Caringi <acaringi@redhat.com>
-To: christian.poetzsch@kernkonzept.com
-Cc: linux-acpi@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	rafael@kernel.org,
-	mika.westerberg@linux.intel.com,
-	sashal@kernel.org,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org,
-	Augusto Caringi <acaringi@redhat.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power, EC.PUBS power resource left off
-Date: Mon,  7 Dec 2026 19:19:52 -0300
-Message-ID: <20261207221953.212882-1-acaringi@redhat.com>
-In-Reply-To: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
-References: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJVfSXN2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45A3F1F00936;
+	Mon,  7 Dec 2026 22:21:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796682084;
+	bh=sC/XSUA7PWhRcmRaaWszrGmMBWHh+HXNiXsRiISR4SI=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=LJVfSXN277m6PaQNqDX82c4AxFny/d+7Lq3ExLYiCYfb2fCff618mGlxWEerKn70L
+	 VHYYww+DZnKAMQEdLMU+hOcE36aCwiLeaMhandy7KysxNgWMT/d/xn/1ivp8x0nIAV
+	 HK/N5AF4V5S+nwVNrV8FXB5tRzolFuTV9wzPyfavvu+qDvP744Jj3Jv/znOmWeT9TN
+	 3uB0JMHrDNZdM8nMQ5Xiv1RmBOeieKV3w8gOytYWwmi50ys+cEW2ROG4o5iEgwetAn
+	 qqjAxvf6kJyrGfzLwVpEiF1U+S88XPUK8dMsA7bD/qQt0g7Nh0ClK+vamdlR+UoQdV
+	 jOOBsbN9U/YNA==
+From: Brian Masney <masneyb@kernel.org>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Keguang Zhang <keguang.zhang@gmail.com>
+Cc: linux-mips@vger.kernel.org, linux-clk@vger.kernel.org, 
+ stable@vger.kernel.org, Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261127-clk-loongson1-fix-v1-1-fccdb30ae60d@gmail.com>
+References: <20261127-clk-loongson1-fix-v1-1-fccdb30ae60d@gmail.com>
+Subject: Re: [PATCH] clk: loongson1: Fix PLL bitfield definitions
+Message-Id: <179668207065.43109.4378613184017837206.b4-ty@b4>
+Date: Mon, 07 Dec 2026 17:21:10 -0500
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,52 +60,29 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=292; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=qWHoPjqtOddCCFqwMslNdzHc1708od/2PHKWDw9s7cU=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFDSPqWbd9etpUsuXKyRdRCwoWr2vLPOUVs67oxBJTh
+ hA5l38sHaUsDGJcDLJiiixLco0KIlJX2d67o8kCM4eVCWQIAxenAEwk0IyRYW31/7czL3zaH69Z
+ kbn2RpTSdOfVexyNjJv3XRY6s8nmhT7DX+FV729xM4vnM87+8mVauTO3jJXlrb+7NSIY7z3evma
+ VPRsA
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-On Mon, Dec 07, 2026 at 09:43:41PM +0100, Christian Pötzsch wrote:
-> since 6.12.119 the USB-A ports of my ThinkPad T480 [...] lose their 5V
-> supply. [...] Reverting these two commits on top of 6.12.121 restores
-> the 6.12.118 state:
->
->   5b9a6f177d60 ACPI: PM: Avoid initializing power management for absent devices
->                (upstream b91ad39f29ce)
->   4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
->                (upstream 2f4ddf2bd1ba)
 
-We have a related report in Fedora that appears to be the same class of
-regression, but on a different subsystem and stable tree:
+On Fri, 27 Nov 2026 21:09:29 +0800, Keguang Zhang wrote:
+> clk: loongson1: Fix PLL bitfield definitions
 
-  https://bugzilla.redhat.com/show_bug.cgi?id=2592640
+Applied, thanks!
 
-Machine:  NERPA ALOSO I342-14MB165202G (Intel Core i3-1215U, Alder Lake)
-Device:   SYNA3602:00 (Synaptics I2C HID touchpad, 36B6:C001)
-Driver:   i2c_hid_acpi + i2c_designware
-Kernel:   7.3.8-300.fc45.x86_64
+[1/1] clk: loongson1: Fix PLL bitfield definitions
+      https://git.kernel.org/clk/linux/c/6959b4124dcc
 
-The touchpad fails to probe on 3 out of 4 boots with:
-
-  i2c_designware i2c_designware.0: controller timed out
-  i2c_hid_acpi i2c-SYNA3602:00: reading report descriptor failed
-  i2c_hid_acpi i2c-SYNA3602:00: can't add hid device: -110
-
-The relevant power resource is \_SB_.PC00.I2C0.PXTC.  Manually
-rebinding the driver via sysfs after boot restores the touchpad until
-the next reboot.
-
-In the 7.3.y stable tree the commit that introduced the regression is:
-
-  29f3bb41bb31 ACPI: PM: Avoid initializing power management for
-               absent devices
-               [ Upstream commit b91ad39f29ce ]
-
-One key difference from Christian's report: 2f4ddf2bd1ba ("ACPI: scan:
-Stop calling acpi_bus_init_power() early") has been in the 7.3.y tree
-since v7.3-rc2.  Kernel 7.3.6 — which carries 2f4ddf2bd1ba but not
-b91ad39f29ce — works correctly on the NERPA machine.
-
-Happy to ask the Fedora reporter to collect the dyndbg boot log you
-requested (dyndbg="file device_pm.c +p; file glue.c +p") if that would
-help diagnose the 7.3.y case.
+Best regards,
+-- 
+Brian Masney <masneyb@kernel.org>
 
