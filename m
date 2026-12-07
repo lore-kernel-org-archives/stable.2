@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666803;
-	b=QMOv2QuXkllUB8bCPwqJAoTds9FqbegLk1hZrxhzFe9JOCFyO3fH/1ZyViJL4S9lYVHq
-	 80BMX98bPzhXlMQwb+66CdiSSOwsZENY7J/8WvOko+oifg6qWhJWNVQna1BL64kVU8IOC
-	 4uvgeXoQSPp/FybBu7WCYu2lvXTkUVfnHRe34oFuc6k55+ppeoIfjDJomEGG0CktXkyNd
-	 EeBLyJNPHj0u2hJtwdZiEdmdTM1/69q6qVNB0vKXZPNJaXICIYo+nIpXGgsyjJ8ueJitw
-	 QtcI2MoK2d+33luUrvNtOUwBhffpwtO8RkpdH7Py0YvNpRz4cjXLtuxUU+5EC1EQJ7w==
+	t=1796666839;
+	b=RNK7NlcXFJK+lS/iMBhEkpt9rE0Wgnz7ynql43KHKfbjo9epc9kT2UAwBr3H/WHLCcgQ
+	 dcpgwW0C+kN/NxxNmRdsI8YArGs9c5Uqcnq0+HUgFP9WdDYKXjPtuHuXeL+kKc4rbDR8z
+	 mbQv/hSd2ji5P4JkzUSV5NJqux5Yvb1VBGaOT3WegwM08hWmb9e7ipWZnvF2LXHIGIMTT
+	 f8cEHfE2GE7Jk1XOV6FwgQkmpwM+zTpnSCDEP/tzLSbK8+5jVYL31AzCJoIuOnhKfHcMP
+	 9HTStQLlsUZt7K/tAt6vLXw5KVbtsvg8k0eU5QUA+6WQwm+hHCUzvy3aDSdazlxlIdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666803;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=BuQdIgam8/yXvjOo870/WZbAUJpebes/VfQft/8jt28=;
-	b=dv7pWWxGX2yGSfObW9KYJBsPxIfbXhGHRkykev+yvF1YhYAGKNqt2OlhE7LJU3drpUTV
-	 SXRxtDeXK9KYaJtyNIXTw4KCqZIvWpG3A1cDEwkAS0qCpsgIi8nh1Uad7BmwgGERikYzl
-	 5PtE9EBwWbweR+5K9t6rEvov/WYAxssut9sIG2I4GnV0lN3PhIOt7hhl4JWf4jNT6+kpJ
-	 UcQIbN2j2gBc7qPi8wYvsFq83Muvm8RnVCd2sAgNOApZETzOlzL8ktzORpk9QsHnc0cNf
-	 CSZz/CNWjSwp9IFDx79G05qugace3JAGG6HD1SO8U98m86IlTRWLyPYOU11nCPB/8aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666839;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=H4MmRuGXJx/gw6g2RYnY4/yXEb5ipP9OGLdKO+zqZsE=;
+	b=HjRIAroBVpqUIkwpeVfBzTTl2x6YHsdR1K0ec9x6wHkNEDGSj9SjnaZtKberaA0lFsrE
+	 ZeeecovW23CNRMIbOFLohNk3FoqDqtPY7e9ckBPlVTcsMJ/kVtdA8/kbc4C8Emf+QdPgz
+	 4SpYG9uS4CR00bFst0RRYmA4NLwpgfRm3sIvTp/knt2XFhi/dsCA1QByparvifeMr4Ic0
+	 cJL/13H+HOyxmIAJLTHdndFTj63mAqfm+CDpGgTbmGIZpBj0oI4sQpmmrVkgyDdFZER9t
+	 7LXLDUgH8dHTJBJmlUt4WeNr+MZ5JIpLeER5YpYOVbQ82dHVdJpPprhcxXfPg95SANQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eq/p1WSI";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdrtoxtN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30357606A336;
-	Mon,  7 Dec 2026 18:06:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D838606A32D;
+	Mon,  7 Dec 2026 18:07:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eq/p1WSI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C94461F00A06;
-	Mon,  7 Dec 2026 18:06:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdrtoxtN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26CDC1F00936;
+	Mon,  7 Dec 2026 18:07:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666802;
-	bh=BuQdIgam8/yXvjOo870/WZbAUJpebes/VfQft/8jt28=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=eq/p1WSIZQwLyUenFqoyMO9QKC0xaoJwyv+4TMwDm58bVAo5EY5O4kdqleiC0HHTk
-	 BMM8fSG4BukRg81f874jbIvOw5lrwTh7G3pX0zQT9ZS/2n7IdLsWYZO6krG9OtIpmU
-	 OLV5BUIjte73F3ay3HFJaHDZvnNYmJy3v8irpR7XFdkBXsyamrmvWeZE5obheAZoFs
-	 KuZ+v8wV2o+VzpE/Sj5idgTeq7NRSwAJz84BFCRxbhi17fvsADDRbotywcAP3FXqtb
-	 CCHzctuG/dE9nCTV4G5Xf4NhOhV1k9ZF5zGMbnkPWySMpwjR3WsspAijzBeGmbVqOE
-	 Ubmeti8rnUdEw==
-From: Brian Masney <masneyb@kernel.org>
-To: Prashant Gaikwad <pgaikwad@nvidia.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, 
- Praneeth Balasubramanian <praneethb2002@gmail.com>
-Cc: stable@vger.kernel.org, linux-clk@vger.kernel.org, 
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261205064043.2526214-1-praneethb2002@gmail.com>
-References: <20261205064043.2526214-1-praneethb2002@gmail.com>
-Subject: Re: [PATCH] clk: tegra: tegra124: Stop clock init when the
- preamble fails
-Message-Id: <179666679642.22468.11495748964026842342.b4-ty@b4>
-Date: Mon, 07 Dec 2026 13:06:36 -0500
+	s=k20260515; t=1796666839;
+	bh=H4MmRuGXJx/gw6g2RYnY4/yXEb5ipP9OGLdKO+zqZsE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hdrtoxtNaoNVtNERfNp3ooQSIbjfyoTXPVmVSS7IWCmsq6BUMBL2snC1V9e5wiUMF
+	 oCDJ9JKU0iicFocpOhkxWD3k2720i+vZfy3pVVJJYay/cE7Od6PF3RbAqbgwvvz1qr
+	 8MoTLDMdYQTdZ8iZKS5ZPQ4O65WOI64SzYMZ7tlMkGZx+R1ph8sdCLHh+WW0S0KVRj
+	 ElH35LlaBgLzjdFw6PdtRkSNSKcYA85C2wQ3QVFm79QAmSzUbrKufVHXj6YOwbmzWH
+	 V/l6azevnseH6rkVMZNi+ZP3+Zm1KUNMhqFFcDvPwHwhDorbjx5h4oJ5/XIw01kBjK
+	 oZkYVOumJlKUA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 09/10] platform/x86: x86-android-tablets: Avoid use-after-free of adap->dev on error
+Date: Mon,  7 Dec 2026 18:07:06 +0000
+Message-ID: <20261207180715.1252401-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261207175250.1097664-1-lee@kernel.org>
+References: <20261207175250.1097664-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,29 +61,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=337; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=pMabg31bgys+qUUyZYPMxrbGulbqtl859N2nC+Ofvvw=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFvq67F2Vobe7EVPDi6+XdyYLec43rVS+eVTnO05gjH
- ejavcG2o5SFQYyLQVZMkWVJrlFBROoq23t3NFlg5rAygQxh4OIUgInsS2H4KxRhKPpQ4GdNxUQb
- hTscJWX2us9/rAos3bR3C98Hl95QcYbfLHm+F6SfthxKirnz5fKfYLZJU7gPMxUyvPp3619e7+N
- 3fAA=
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Content-Transfer-Encoding: 8bit
 
+x86_instantiate_i2c_client() calls put_device(&adap->dev) before
+passing &adap->dev to dev_err_probe() when i2c_new_client_device()
+fails.  Dropping the reference first allows the adapter device to be
+freed before dev_err_probe() dereferences it.
 
-On Fri, 04 Dec 2026 22:40:43 -0800, Praneeth Balasubramanian wrote:
-> clk: tegra: tegra124: Stop clock init when the preamble fails
+Release the reference on &adap->dev only after dev_err_probe() returns.
 
-Applied, thanks!
+Fixes: 55fa3c9665bf ("platform/x86: x86-android-tablets: New driver for x86 Android tablets")
+Closes: https://sashiko.dev/#/bug/linux-8607e323-594a-4510-b7a4-286d861948ea
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/platform/x86/x86-android-tablets/core.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-[1/1] clk: tegra: tegra124: Stop clock init when the preamble fails
-      https://git.kernel.org/clk/linux/c/3789773e05ca
-
-Best regards,
+diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
+index 2c262f117235..5cd200489ee2 100644
+--- a/drivers/platform/x86/x86-android-tablets/core.c
++++ b/drivers/platform/x86/x86-android-tablets/core.c
+@@ -224,11 +224,15 @@ static __init int x86_instantiate_i2c_client(const struct x86_dev_info *dev_info
+ 	}
+ 
+ 	i2c_clients[idx] = i2c_new_client_device(adap, &board_info);
++	if (IS_ERR(i2c_clients[idx])) {
++		int ret = dev_err_probe(&adap->dev, PTR_ERR(i2c_clients[idx]),
++					"creating I2C-client %d\n", idx);
++
++		put_device(&adap->dev);
++		return ret;
++	}
++
+ 	put_device(&adap->dev);
+-	if (IS_ERR(i2c_clients[idx]))
+-		return dev_err_probe(&adap->dev, PTR_ERR(i2c_clients[idx]),
+-				      "creating I2C-client %d\n", idx);
+-
+ 	return 0;
+ }
+ 
 -- 
-Brian Masney <masneyb@kernel.org>
+2.56.1.915.g69d5ec7298-goog
 
