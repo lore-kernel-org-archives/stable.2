@@ -1,48 +1,116 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796686677;
-	b=ZHe6/P7qCn+QgYSlJVNAFYASTlwUUCSiuxj6fZpG85OIXZTF6Bku9tEuDLj3oXtDLVXx
-	 M0vh1WNUza94QrcqdvlWoLdDNgjq3yk+P/Aa0ei4B1Qv4oXMbD0Dskf+lte/qlKFXrWi2
-	 lgtCVOu8bdcrwCJNOREKvKmuz5RXNymRnSaWiX5hxmayJ3DQwmEL0R6zt6Js8onM94DiO
-	 xY7ZsH0inouMb3CoUBtU22cIhPdFCLRBwG64i2LP3qJ2D1CLTrv+QISDeAVukjb59dYN9
-	 9NaxrcUEy3oLoIqhiDLQu35NupQeucge2r1fGgGqjO19yRRvJYgFFBCYxmBIQqTS/cA==
+	t=1796686692;
+	b=2QeFTEbMmZ5GPEFMSi252ODIKoe2Dfr+Pvuc9mAMPPnYjmk1aNceLYcRs+VVaZ9/QFBy
+	 bQ8uBMlOXMTys4eBfq84HPCUdlqYEvIdVJ5mquVg7HonyH1jgaBe93okI6+zeEkDylaFe
+	 HPfTL8w+eRGCHbpnmoJolbYQvW2fMVUIIhH6hgNS42yVhKDY5/qHHKviTnn3JnepXw5GE
+	 joYDM6/iv7J8wd+RqwyMKU0AR6lP+Pak0nWXOGsnH4VhfEkwSm/FXd8oQi3zRFXiVe60n
+	 T7MyBwpce+dwNVgStecQVBQe0X7KYZ0xh5MToiZEP7X9Hm1gngOHMYXMZ8sLM1h+pRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796686677;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=HjJ+KOmqbO5pyKx1qqUHvTbDR3YYTgNWGBDF+2evwFo=;
-	b=OceeN+25KcbQP5B8G3Y5ZJJh9f7dXg67TCpIs3vzcJitehvvJVjg8pCwdAYhjYUsXkyf
-	 ygeDt6pma5yoIWzFBef+KcbIqOrLAdwK0nXC8rVDbFjHN7QEV7m7v+xsqt21yXlDOCILL
-	 lb50K2w+ySbgFcwBzlIroYrNLbvkKcNC69atYgfpsyglaibvXdLaEDUOunVi179PbJ7pM
-	 hN+7nddjErJawrfOiuFfo/J/WThXX7Su4Oxw3CJvYevXeoyySXlTEVt/MfyZpEv3o7fO0
-	 YVRGMghqEgIeu6lNnpSpJzAsPMEQdZ4U9jLhkiYtHgV1uOzaZpsgRjIecba8DdYYTCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686692;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Fd5YcPbuoFAk9OaP4GKo6bNnmKLRjZrDbyLR1TRgAi0=;
+	b=XoZ+g6NmX1SROh6OS4JYm07z16LUMelKNg0AN6pOstUQa7iMo4Xme6hG7oZk9lNw5N0B
+	 y+aO/xV08xmj7GqmEyIqSIIsY1SH0cfd+dmirYg/79K2BfFnbwrYGN0/xSJ5lIfFOBFgg
+	 gP+xuncabPUnWpy8MR5ym5Hnum/AexS/RumdEFqBWiSnWBM7Q+gt+D0EebNFk6aBsJ3xp
+	 vYrpLwwkXRq0vC4FwC3Hxd9ZScFNG/G2+td9vkP+qvfgefCBSDsLk1sD2HJsKtj6z5l/a
+	 PM68JZW1Tk/OP6fZI3Jxvh7b2zNNt9yfaaEj3689nTuxwnpJy+dsNoEOENa2uro7emg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMD6jqIl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ni9FPObP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A050606A31D;
-	Mon,  7 Dec 2026 23:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9885606A31D;
+	Mon,  7 Dec 2026 23:38:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMD6jqIl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 894C31F00936;
-	Mon,  7 Dec 2026 23:37:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ni9FPObP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71F821F00A04;
+	Mon,  7 Dec 2026 23:38:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796686677;
-	bh=HjJ+KOmqbO5pyKx1qqUHvTbDR3YYTgNWGBDF+2evwFo=;
-	h=From:Date:Subject:To:Cc;
-	b=TMD6jqIld8vyrtdeFH7yUP2CzBu9pcWI1I1K9ukU8fNhUvRXMZY4LFmNeB2iTp7WV
-	 GCTNc3kNM70JwcyXuQL5/7J3iRNq041wcwSijKEpxBdHOzHq6/W4IdgNCK8EbKwacT
-	 jsjgDzdlXkfQMfBO9hl5fSNu7jJPdvlQcQeQtuxsT9JzinzoDyvkDxMrBmQOb+AfEO
-	 erhNB5sCLaafp5gH2SYjpguYuEtGUtUF09lZW21KwLFsK3+Ma1F0KV1j07d1N1Sor3
-	 4oa3o+YGfedbtncHcgaJoWmjrN81haqwGI2ntNpw6eW3uVtDMewlp9UqnGZANBxhTX
-	 t/hrcmSsuSkbw==
-From: Christian Brauner <brauner@kernel.org>
-Date: Tue, 08 Dec 2026 00:37:27 +0100
-Subject: [PATCH] tty: don't spin in set_termios() when a signal is pending
+	s=k20260515; t=1796686692;
+	bh=Fd5YcPbuoFAk9OaP4GKo6bNnmKLRjZrDbyLR1TRgAi0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ni9FPObPHtueaUgnp+kVuWdmsn1V0xyVe6vYBumHsdiS7Yns0fk4VZoOiAjM76VgH
+	 G7VV7E7RQm7D3VxfM94i0YG4vO2wGs3mOX5hEBNoePPxI7mkn6PAUhT8396uGtHlVE
+	 7ndH5hmtqL9jWux4AQivHEfI+sa4xr19/l/T3O1j6SXj/B5Q2Zpqitgn+vr8mXUE8j
+	 jdjJvUXdfrOk+h06qfV9E98KZaJsD42hCgWcDCsd4CevniNvhJQ2bJydkFGWm7eQND
+	 FrkvznbgvXSRGeS4q/fb5G8WhEqlRbGhIWeLS9SnU1dgC1PoQ8BepElodZkuqoAa/o
+	 yT97MS5S3ulSg==
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 5A537198004A;
+	Mon,  7 Dec 2026 18:37:52 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 18:38:05 -0500
+X-ME-Sender: <xms:T0MXa_ZDZdK9kBuIeoLIeqihoIQnlVRcG7ZX0fqOJiNLHZSd2fR45w>
+    <xme:T0MXa0_8tvux0hYlHqhIX0oaZCweT6z-dOUMgqojz_4YszfOtzm8zsD_iMBufUnzl
+    MAsrUAitG2pxhq1Nw9w2yuLA3pxAHFQlzmxmvSxsCmN70578xWx6i7R>
+X-ME-Received: <xmr:T0MXa22QJUH7qwq3Iyu0NvmKMSVbAiR08badbS6ZJNdkqiLVrJP1iNzp5qU>
+X-ME-Proxy-Cause: dmFkZTENR5wh5he4GaJoKyluA0BBK89ZSKGBvxt+XdfpwGUMgFvCPCPiCSm9iTcrq6WXkq
+    v5RJaqiU7NHV5ob3V71SeSwgbsoCPXj3rRjTgMuBkGbRpqUDLklW+0fyMvQ1OtmlIV53/F
+    mV3S1fYARkpgyhl+DaM6DY8gqUbxhV3OjVJ5G/N9/T4JoPXnqhcVHd2RtPFc6/f1R0xx8r
+    uPsIZg3xQJp8Q7rm/Q6BNQqu4j9+LBa4rGv+dSbYJsMphe+gdbzkXYXKJ4SEf8HF8WzyRV
+    8gkb/3TndP/8Aw/GkgIc0ahM4BSwaEDHyWdK/U6bjUlEHgmrjSSC4jMHtQquuelR95D4Lt
+    M0TwjoitoJcv0oNkQWEoPPB6Yv2rAxopjDitte7lRjh6jl8uySlxIZDD3/GRmpufifRdCo
+    UdRpWXv5ljmsIwiemDijB3GPLLmlok7YUHAFYmKEajX33BNCrQs0MJb6yZGyIU9Z+IS8mY
+    VMtWC8M5/Qn7HICx3vBqGJzlDLg6PJ72xFCas1WBIcpb2PsRjI7ezV5bwwACEjMkPDISBQ
+    20yEiv+oGRj+J3YCKe7VylBUCT6YLjj1QaGApQ1MvdI86RJaX/in5BIIhxRdQfFp2PCNcP
+    F1pSs69vw4TfNzY2DdRAQ8+ooyCTqpFtTQmdGQP73wnWMbEQbiEQ3T3ohtUA
+X-ME-Proxy: <xmx:T0MXa792PhSo-Ckl37afmQzLNx--94L66mJrJciybG1eaYXcxmXcFQ>
+    <xmx:T0MXa9gLy-tkj0eqz1fx4Fv-9xn9spmtQnGa9C7IMYPwNLNDMoOIAA>
+    <xmx:T0MXa8mI9tyIArz6X0IncISsr58XR6FhrtPzWcF3dHdtmQQTiSn7ZQ>
+    <xmx:T0MXa9N5zMMRMV2cGcupzIN4pYv2K8GnbkhMC4UHKcYiAVPSyfXyMg>
+    <xmx:T0MXa-L-yh5xNEwGCsbZ9e_e40g3lA9LgQ2rQvwIet_lNviUMpULONrb>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 18:37:48 -0500 (EST)
+Date: Mon, 7 Dec 2026 15:37:47 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Re: [PATCH v2 10/31] mm/khugepaged: don't wait for userfaultfd
+Message-ID: <axdDLEyJ1-xAgukY@shutemov.name>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-10-9aad65727632@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,114 +120,35 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-work-tty-set_termios-v1-1-508f9914b7b0@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/03M3QrCMAyG4VsZOTalqzCGtyIibU1dFVtJOn8Yu
- 3dbPfHwDV+eBYQ4ksCuW4DpESXmVKPfdOAnm86E8VQbjDZDb/SIz8xXLOWNQuVYiG8xC26dDy6
- Mowl6gPp6Zwrx9WX3h1/L7C7kS7PawlkhdGyTn9qpqaqq6k9VbQPr+gHHWnGwpAAAAA==
-X-Change-ID: 20261208-work-tty-set_termios-3bcfbf882f06
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- stable@vger.kernel.org, "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3487; i=brauner@kernel.org;
- h=from:subject:message-id; bh=uks0M3O/nvGNCAGkWB6BK3+64PrZzpyG4NpxquKjbHE=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrF0NPrNKr+vzyvPWkX2wTmWJtQMrYAP9O8HtMu
- TnbQ2kKetqJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxdDTwAKCRCOsFbVPuyx
- LXKQEACrHwewxiHpsXwsDFYoTLY29ud5Xvi+CGncmQaUAyXV0+Mp1N+DqKj5NOZbmc7H87iHkNp
- MEnrW7GHddb+FHM/zJhBtWK6XIfpX4qCkZo0Rn57PATxw4fJDUJcehSco4UL/9ZRaegTLg4zHBg
- lKGOv4KX+YrLy8uZTBYH+J2qKUzULgxf6UeJReaac5AYYg6/Q0Qqref4zIU+4limZzGWdTkGrUD
- kLW9aCDA6+nxy3+WEfFtiSouW4ZdOA1CLC8GIPVlCMkqJIeWGxK4vzsqx11EFrSvWuzHWoQR75n
- +BYP3sm/rssgQ+iOAzBS21xAb31aTiZXunxRJl3yqyh+gR/i2ofTdR8iaXtkfiqNB1k35jt7nF7
- 77q7IX3/H845xw65uhgN58zuhiEUjf4c4Cz0CokAIEs1AGRhL6TgQwgZmHxdUI1cTp81Kdflg46
- /6nZpZLBTD2eiN7b0oIImPB1IDkBK7n7W1/e+TeZ6tufVwVMkxYPwShQJeo8VvnyhVOz10ji3dD
- Dpe2REySDxrkVdTM+6YRhssAty8gR79SkVbUD/hrNa/E8V1YlvrJL+EkJ/PQioS6MT44Who5jE6
- 2PFvoftQfysI53fpXa09CP+3tVIbMIgUcAMpqrjlfy5Vg6n08o+1rOKPIqQOklKkNumvL+grcUB
- 7a/Uz6CEou9/w3Q==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-fixes_core_3-v2-10-9aad65727632@kernel.org>
 
-TCSADRAIN and TCSAFLUSH make set_termios() take the tty's write lock so
-no writer can sneak in while the termios is changed. If someone else
-holds the lock we sleep in mutex_lock_interruptible() and if
-tty_write_lock() fails we jump back to the top:
+On Fri, Dec 04, 2026 at 01:50:01PM +0100, David Hildenbrand (Arm) wrote:
+> khugepaged and MADV_COLLAPSE can end up triggering userfaultfd faults if
+> MADV_DONTNEED + UFFDIO_WRITEPROTECT races with collapse on a VMA
+> registered for both MISSING and WP mode. The fault flags are
+> FAULT_FLAG_ALLOW_RETRY alone, so handle_userfault() sleeps in
+> TASK_UNINTERRUPTIBLE.
+> 
+> Consequently, khugepaged or the MADV_COLLAPSE caller can sleep forever,
+> if user space never resolves the fault.
+> 
+> Let's fix it by rejecting anything non-present that is uffd related by
+> checking pte_swp_uffd_any(), just like in collapse_scan_anon().
+> 
+> This has medium urgency, as unprivileged users can make khugepaged sleep
+> forever.
+> 
+> Fixes: 2bad466cc9d9 ("mm/uffd: UFFD_FEATURE_WP_UNPOPULATED")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-    retry_write_wait:
-            retval = wait_event_interruptible(tty->write_wait,
-                            !tty_chars_in_buffer(tty));
-            if (retval < 0)
-                    return retval;
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
-            if (tty_write_lock(tty, false) < 0)
-                    goto retry_write_wait;
-
-But wait_event_interruptible() only looks at signals when it actually
-has to sleep. If the condition is already true it returns 0 right away.
-And for ptys and virtual consoles it is always true. Neither implements
-->chars_in_buffer() so tty_chars_in_buffer() always returns 0.
-
-So once a signal is pending wait_event_interruptible() returns 0,
-mutex_lock_interruptible() fails right away because of the pending
-signal, and we go around again. We never return to userspace so the
-signal is never delivered. That includes SIGKILL. The task spins in the
-kernel at 100% CPU until the writer drops the lock.
-
-Freezing doesn't work either. The freezer sets TIF_SIGPENDING as well,
-so the task starts spinning instead of freezing and freezing its cgroup
-doesn't complete until the writer lets go.
-
-And the writer can hold the lock for as long as it wants. A writer holds
-atomic_write_lock for the whole write() and sleeps with it held when
-there's no room. That's the case when the output is stopped with Ctrl-S
-or when nobody reads the master side of a pty. So any unprivileged user
-can do:
-
-(1) Open a pty pair and never read from the master.
-(2) Fill the slave from one task. It sleeps in write() holding
-    atomic_write_lock.
-(3) Call tcsetattr(TCSADRAIN) on the slave from another task. It sleeps
-    in mutex_lock_interruptible().
-(4) Send that task a signal.
-
-and end up with a task that burns a CPU and can't be killed. That's a
-DoS. It can also happen by accident. stty(1) uses TCSADRAIN and
-getpass(3) uses TCSAFLUSH. A signal that hits either while another
-process is blocked writing to the same terminal is enough.
-
-There's nothing to retry. tty_write_lock() is called with ndelay set to
-false so it can only fail because of a signal. Return its error like
-its other callers do. The signal is then delivered on the way out:
-SIGKILL ends the task, with SA_RESTART the ioctl is restarted and goes
-back to sleep, and otherwise tcsetattr() fails with EINTR.
-
-Fixes: 094fb49a2d0d ("tty: Prevent writing chars during tcsetattr TCSADRAIN/FLUSH")
-Cc: stable@vger.kernel.org # all LTS kernels
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- drivers/tty/tty_ioctl.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/tty/tty_ioctl.c b/drivers/tty/tty_ioctl.c
-index 90c70d8d14e3..178eae9a6b39 100644
---- a/drivers/tty/tty_ioctl.c
-+++ b/drivers/tty/tty_ioctl.c
-@@ -485,8 +485,9 @@ static int set_termios(struct tty_struct *tty, void __user *arg, int opt)
- 		if (retval < 0)
- 			return retval;
- 
--		if (tty_write_lock(tty, false) < 0)
--			goto retry_write_wait;
-+		retval = tty_write_lock(tty, false);
-+		if (retval < 0)
-+			return retval;
- 
- 		/* Racing writer? */
- 		if (tty_chars_in_buffer(tty)) {
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261208-work-tty-set_termios-3bcfbf882f06
-
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
