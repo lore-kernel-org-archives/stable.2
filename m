@@ -1,111 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671669;
-	b=0gLXIuSoC2eXMXdZgFzbQ6X3LuXp2HPIVJrUPQ+bNKUU+o1GYCgK5FgkwGPjHBFszFIt
-	 eOWH64LiMA41VW691hPbXdtVBZMJp0R/teTzoiLIBGXFqKXSzxn/2siyOPRYFRISZ/fku
-	 4ka6fqTJmrhcSzZm9ql/M76jiECT0TXd98vr2Lo5AXvb8KHJyPfxVDfPkKjv05r5v6Hu6
-	 wELeJ4JoeDrCBifHuBDAvQmu3dLVjencrdEulii3DzCDbktwH5baZwYsuPcqLLmN2s+0i
-	 1cG8iTw5vbneyWMdpZYMAPIuk0Mb9Mp+uZtZdQhseg3Y6DydUpO09QeaDwDuk662VxQ==
+	t=1796671784;
+	b=x35fQARbA/Um7NwRagQC0IpY5vPYssCkxG4dSvyq3qSYDK7dwHKMUfvvoKYzRJSy7fe4
+	 Rj1onxQiMcO4Dj6kLqDAs92jzKGfDeTPDOaeSbeZ3iYo0YsJ4YOLrHAXaR7eEwvYQ2XLk
+	 1RUZe2cznZgdPcghUIj3DCEp39hX7Ybfwv3PCXfvfDA90bn1hZIyRm60S5Y+AaSY6UWLy
+	 zMwETN1GNzCQ6v9wH1YUsYGfhTFlO0eM5MiVke70CSTB72yk73T5T65xZYjYKKmhQrjZ3
+	 MF/9LrQ0VnwVIOeU4ELe+m6hDTwNrk2UOAl4QYVYAGy2TqDOUu8qM0DR6Z+qRbAqMsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671669;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=PffLEQmF4+Lj1l73U3VS4GC5izEjXQI3jlOM3dIPFtA=;
-	b=n1x7ORn4+jM6/XWTvxN04FjRP2tSGXpf4RouMJnRQyDacU1XrcJmkOmuNC0olKbhUlux
-	 gBrySjkokCNUZttjOrS1g6ABj5OJCrzwqtj/PIy2o/pUARwHl/KlBy4c7ClzSohX9pw30
-	 qjV/T5EOkEbuASIWqcY5xIInYZQ1MDVqdPncH6wmGqVZiH5r54bk1waORPZJU2WOOA94L
-	 XWvhND+/sF97LdQ+S5Rm+npov3UzuPNNH24ur+/XpTT6tEwuI7apwe4MzSkMwjWsPnI3e
-	 DmHQB8BXYVTQ30fcMno9g09VHnsivoKUvPnorb93mjaav9cz/qAVeorsYKkgAqumQdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671784;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Organization:Content-Transfer-Encoding;
+	bh=UaHbBjWZlbOuTraiuI171WhDb+/F/w1k4pEpX+kV73w=;
+	b=Ikdzmy7tQOSl5AaznbEWKc17hE/hqY2z0W127DxCxhSUVKNtXzZCGM4qhY2YnrsWriSk
+	 +eUMhNDEc0y+iyL/ffaaLBm47Y9r6SdcZeIhlJ8KaIfwH3BzGg1YPmrj/Yx5zf1J4hL/Q
+	 s30hx3FcZ7QfaK7tEuLpII4oc9dOmINJL5PxMKof+kEau7giJeHW5H5bReauGnG7RfLtd
+	 WZC9iGo0qRaxrMS8Alrz8tUBOVyT3ijeYNbiUnNOdN9px/z6GaumB4VUky8PfTlJj5WKu
+	 fCHYdYNo+YWqCP2tvJ4IVL04hxYFLNGBvLLMkja2IwAvv3pdOLraY2pNRwvxoLwuxqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=squebb.ca;
-	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=OA1CULb0;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HO7kNPc+;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kVAXLKeH;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 271EC606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 19:27:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 271EC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83903606A32D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 19:29:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83903606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=OA1CULb0;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HO7kNPc+
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 99E457A02F0
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 14:27:47 -0500 (EST)
-Received: from stl-imap-02 ([10.204.2.93])
-  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 14:27:47 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796671667;
-	 x=1796758067; bh=PffLEQmF4+Lj1l73U3VS4GC5izEjXQI3jlOM3dIPFtA=; b=
-	OA1CULb0M4nWuMv1vgQpzN3Y+SYqA8ELHhAiOz/t1X0g9/x8txTLqE8sQ0IEq510
-	sM77RVM0goqh6sxzXIVaz8bVKIEwSp6O/WdweAKdCodmUOiOX2QkOqvjbYs0DPqw
-	Izbp8TSH5MexNCWJ4BQYqnVkY4VSfKwlf3qNHAcROJn+w9ZcpPSiULBMNIz0Ouu4
-	rrknZcOVtRT0rXYGy7Vm9MAOKrn9VmgS+xgNqaEvthbSR05OOziF85z8caV/g/BX
-	IaPDCEG25j/TZI6aO6r7jJwoVV9MVxo7F1GHglA+WD8Hx+6Mf+5IouO9zvQ7xPW0
-	eHuqmih9RrzQ7SFDWFc3UQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796671667; x=
-	1796758067; bh=PffLEQmF4+Lj1l73U3VS4GC5izEjXQI3jlOM3dIPFtA=; b=H
-	O7kNPc+UUCsrneJcAM/AIPp1Bpq0WAxa0PxXUEYaHasfj5aF4YNm0m/rBB/9Hjc9
-	uM9jbA2tCLzbJxdAIITam22dlU9ugULoTjs9KQflV5BWbnHbCb4LBIQ7QSEClCOh
-	NNo8YKE+3vYKyusB2OEmdR+9ts8VLyl6gB1LA5wzgX0JBMU7kzbH/dADIgS2gLUl
-	d+CRAQI2JiS+dbTsuMOAzpZNj2MQpX3Th1vaWCsU+0JSa23tU/MqvWY1ggYzrNQ8
-	5hQhgiSUypFfUhJ1xqOycX57BvkAptCIVozVK/epa7gpAYkBaaaLPspNYlEWGkvz
-	9qMYxxXO6JisK1/Ol8Z6A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=squebb.ca a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796671667; d=squebb.ca;
-	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:eHCV7iUMTegxWNhqcfnttM8kUSurBUWd/B+48IbIOMc5z3w
-	qgfClf3UrU57HO+Mja3IpvUTo1fGekovT+e3pXkfWmHdE5Y8wurjFl+CYIg7VGlL
-	MJI48YeHTAadN35URaOZsEky73svqglaEVUbsuLjVxFzPzE7pPFWYv5w/pZKfzTr
-	CpAvLerq82No8n5WaFNfwiiQjPzJTGHTw7KvjZhAG/BVvuz0YaPmvvZqOfAH/vxC
-	49ErExl/VOgHNMLGn1ENqSqTRNs3yW/hQ/Q3cnew2SPBhZXqm/uwtAjZnfcNthiG
-	Gslv96YrbN4+SZqGkB3clsPRkKPQDJtmYmg7mFA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:iKCRTjgVJ/0hUbyns3FW457LsI5NIM2EcOSFOyOgaQo=:ICVVDZfut2nS8QidOzu/fonjZsMLcB7CBLveIrXWxho=;
-X-ME-Sender: <xms:sggXa-m_LKNrHJ98g-Yg_s8WPGqkWIv0i5TYYCWrUBKHxhWOnqaOAg>
-    <xme:sggXawrg04LhBNmEsfNes5YKF_FD_oiOb6BgL4osadOgzHfPQqB3CtGSShCLyp6JK
-    kvWbiVDB4ZaLdt18vN-beY59RHrAMeI0cKpgAaoMJyB_CZPF6MXvA0>
-X-ME-Proxy-Cause: dmFkZTFajopDcFEU7rBFXITGGxNGhGHW1V1dAFXbcPOSCeIkYphlmC4cwQO/vOSkdq1YKA
-    /VGNYEhRbxPmRllUX2wDApkvf4XFBoD9ITCyAhnGA9KJqF+reiOZHPl+VnnLtOV1CTS0mQ
-    6ZpmmrUVKxXHu/+XM3BY96Vk6wBW53dzgaNHkDIS+8HxN4iXrG7S6za5MGpK1hWhDXqO6V
-    vErztXyq0PlozHaVEL2zwTb5RrjfkmKxou9lkMitEFcqHnWJ1nRt1i0vj3pg+f8nxS+xz1
-    XT9kWVJO6yGECmK/QYZ3Z/J23eBKdtU/q1Ub3TiUHj46TkmRFy/UBY4HWfBhXcEqU7wkmm
-    qwCvCDrXShcXu8uzQvGlMEbzMuILwtFUHy9mimsp6Ch4BnTaeyOrOLShM1Js8+Tzbx8N1N
-    0c5iMvaIT1RqCIARD0j4Hy9s3EbFtNgtDCYznwvPHUiR/z47tRs4xrHJTFtc79xrxMotGx
-    glQDNdkXXqtdoKdTNlIDAraril9PWZixkRSWnOvsGTtY3RSEQDdBojbQk3ZBaIgKBJe1be
-    qNuZrz77ybTu3cSk6w0Sb8DudLsLyYgKxozj+m78IhHgncnDmpWZnw2Lx5N5B37paJh/ch
-    rklNhzfq7qldO8T3+MHhmJc6RVYx6bjjc2aqedxEw/VeLjDw0eXlSH0ZvobQ
-X-ME-Proxy: <xmx:sggXa3CAaHlzcqrxU-qmfVDTbS1970vtLWci1J5QP8W2XuOOwjm-kQ>
-    <xmx:sggXaycFsCnSt2EB2RXfcC_8dJJoxPys-7I7OY3iXdBokEUeRsBqKg>
-    <xmx:sggXa21rB_jn3ASoFMBliqYYxk4vD7rlXDSXxfNgjx8u-I6xC-DUfw>
-    <xmx:sggXa5hhyuX8r5eAekFYAMj5oPdZUagUDQXHfsPgf-sYjLmpanZlrg>
-    <xmx:swgXa1mB3Ax3CQvmQ3VBejCrGGa7nr_fywfQ3bmZffvQoZngCHIl1AMW>
-Feedback-ID: ibe194615:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id AE8C72C00085; Mon,  7 Dec 2026 14:27:46 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kVAXLKeH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796671784; x=1828207784;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=UaHbBjWZlbOuTraiuI171WhDb+/F/w1k4pEpX+kV73w=;
+  b=kVAXLKeH1rKdPigaV8WlpO0fmHtbW4HGxTguXRK7BNI0Bau8q1v+8Qp4
+   UJgt1/Pxjnbzdz+5S/ytONb0WYlLKqNfpjPYEhO7dSe4s1EBE2SldYqrA
+   QwsPA6TBfduIHPah3Xiv2s+7CUK8DDgmzM5Nk6OXRK8TP49Px4lX1+ZaR
+   3iNmy+7p3fA4f2NulZ2RNalG68bL2Ew9fBicFQTW1xy0kfE5wJ/KVHpHo
+   uk4LQ+bfRy5s1L2LWKQKlHERux+hKXqrJMc3QbFTzBpdGzdEa2nw7BG03
+   eoacUjKCfwD4NH6LCuvt0x1KhTqO0XrIDMTqjlKTQ4ixqgCxP+JgjjjlF
+   g==;
+X-CSE-ConnectionGUID: ZzVTFTTER/GQQBmcVMShmQ==
+X-CSE-MsgGUID: kHZI7EZqRgKgywqBlPfsnQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5707968"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5707968"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:29:44 -0800
+X-CSE-ConnectionGUID: B1xScme1Sau13djAnfEnXg==
+X-CSE-MsgGUID: PEImmjqWSjuHIo4haYS0PQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14707028"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.90])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:29:41 -0800
+From: Ville Syrjala <ville.syrjala@linux.intel.com>
+To: intel-gfx@lists.freedesktop.org
+Cc: stable@vger.kernel.org,
+	=?UTF-8?q?Mateusz=20Jo=C5=84czyk?= <mat.jonczyk@o2.pl>,
+	"Barry K. Nathan" <barryn@pobox.com>,
+	Holger Raschke <hraschke@freenet.de>
+Subject: [PATCH v2] drm/i915/cdclk: Don't WARN for a missing DPLL0 override bit on SKL/derivatives
+Date: Mon,  7 Dec 2026 21:29:37 +0200
+Message-ID: <20261207192937.23703-1-ville.syrjala@linux.intel.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204231720.922-1-ville.syrjala@linux.intel.com>
+References: <20261204231720.922-1-ville.syrjala@linux.intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,86 +82,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AbWEvnCc_ZmJ
-Date: Mon, 07 Dec 2026 14:27:26 -0500
-From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
-To: "Lee Jones" <lee@kernel.org>,
- "Derek J . Clark" <derekjohn.clark@gmail.com>, "Rong Zhang" <i@rong.moe>,
- "Hans de Goede" <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Message-Id: <224c8830-c42f-4b62-8102-80e26961d4a7@app.fastmail.com>
-In-Reply-To: <20261207175250.1097664-9-lee@kernel.org>
-References: <20261207175250.1097664-1-lee@kernel.org>
- <20261207175250.1097664-9-lee@kernel.org>
-Subject: Re: [PATCH 08/10] platform/x86: lenovo-yogabook: Request IRQ after
- yogabook_probe()
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 7, 2026, at 12:42 PM, Lee Jones wrote:
-> yogabook_pdev_probe() requests data->pen_touch_irq before calling
-> yogabook_probe(), which initialises data->work.  If the interrupt fires
-> before yogabook_probe() runs INIT_WORK(&data->work, ...),
-> yogabook_pen_touch_irq() calls schedule_work() on an uninitialised
-> work_struct.
->
-> Call yogabook_probe() before requesting the IRQ and unwind with
-> yogabook_remove() if request_irq() fails.
->
-> Fixes: 6df1523fa0b7 ("platform/x86: lenovo-yogabook: Add platform 
-> driver support")
-> Closes: 
-> https://sashiko.dev/#/bug/linux-6e425505-27f9-4ff2-a77c-95aac646b6f5
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/platform/x86/lenovo/yogabook.c | 16 +++++++---------
->  1 file changed, 7 insertions(+), 9 deletions(-)
->
-> diff --git a/drivers/platform/x86/lenovo/yogabook.c 
-> b/drivers/platform/x86/lenovo/yogabook.c
-> index 102f078f168d..877cf9c07fce 100644
-> --- a/drivers/platform/x86/lenovo/yogabook.c
-> +++ b/drivers/platform/x86/lenovo/yogabook.c
-> @@ -496,24 +496,22 @@ static int yogabook_pdev_probe(struct 
-> platform_device *pdev)
->  	}
->  	data->pen_touch_irq = r;
-> 
-> +	data->set_kbd_backlight = yogabook_pdev_set_kbd_backlight;
-> +
-> +	r = yogabook_probe(dev, data, "yogabook::kbd_backlight");
-> +	if (r)
-> +		goto error_put_devs;
-> +
->  	r = request_irq(data->pen_touch_irq, yogabook_pen_touch_irq, 
-> IRQF_TRIGGER_FALLING,
->  			"pen_touch_event", data);
->  	if (r) {
->  		dev_err_probe(dev, r, "Requesting pen_touch_event IRQ\n");
-> +		yogabook_remove(data);
->  		goto error_put_devs;
->  	}
-> 
-> -	data->set_kbd_backlight = yogabook_pdev_set_kbd_backlight;
-> -
-> -	r = yogabook_probe(dev, data, "yogabook::kbd_backlight");
-> -	if (r)
-> -		goto error_free_irq;
-> -
->  	return 0;
-> 
-> -error_free_irq:
-> -	free_irq(data->pen_touch_irq, data);
-> -	cancel_work_sync(&data->work);
->  error_put_devs:
->  	put_device(data->dig_dev);
->  	put_device(data->kbd_dev);
-> -- 
-> 2.56.1.915.g69d5ec7298-goog
+From: Ville Syrjälä <ville.syrjala@linux.intel.com>
 
-Looks good to me.
-Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-Mark
+Apparently most (all?) SKL/derivative systems come back from
+S3 with DPLL0 enabled and locked but without the override bit
+being set.
+
+Suppress the WARN for the missing override bit but proceed to
+sanitize DPLL0 to make sure it's in a state we want. During
+boot the GOP does set the override bit correctly, so the
+sanitization doesn't kick in there.
+
+So far this behavior has been observed on HP 17-by0001nw,
+Dell Latitude 7480/7490, Lenovo ThinkPad T14 Gen 1, and
+NUC7i5BNH.
+
+v2: Only suppress the WARN, not the sanitization
+
+Cc: stable@vger.kernel.org
+Reported-by: Mateusz Jończyk <mat.jonczyk@o2.pl>
+Reported-by: Barry K. Nathan <barryn@pobox.com>
+Reported-by: Holger Raschke <hraschke@freenet.de>
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17997
+Fixes: a6e9767ca2e3 ("drm/i915/cdclk: Ignore SWF18 in SKL CDCLK sanitization")
+Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+---
+I decided that since this only happens during S3 resume that it's
+probably better to keep the sanitization and just skip the WARN.
+
+It also looks like this might be how it works on all SKL/derivative
+systems. In addition to the already reported machines I dug up a
+few KBLs locally and also saw the problem there. Sadly someone has
+removed all suspend tests from the CI BAT runs so we're not
+catching any of this in CI :(
+
+ drivers/gpu/drm/i915/display/intel_cdclk.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/i915/display/intel_cdclk.c b/drivers/gpu/drm/i915/display/intel_cdclk.c
+index 5d50f0e3b0df..9e969ac9c7fc 100644
+--- a/drivers/gpu/drm/i915/display/intel_cdclk.c
++++ b/drivers/gpu/drm/i915/display/intel_cdclk.c
+@@ -1020,12 +1020,20 @@ static void skl_dpll0_update(struct intel_display *display,
+ 	val = intel_de_read(display, DPLL_CTRL1);
+ 
+ 	if (drm_WARN_ON(display->drm,
+-			(val & (DPLL_CTRL1_HDMI_MODE(SKL_DPLL0) |
+-				DPLL_CTRL1_SSC(SKL_DPLL0) |
+-				DPLL_CTRL1_OVERRIDE(SKL_DPLL0))) !=
+-			DPLL_CTRL1_OVERRIDE(SKL_DPLL0)))
++			val & (DPLL_CTRL1_HDMI_MODE(SKL_DPLL0) |
++			       DPLL_CTRL1_SSC(SKL_DPLL0))))
+ 		return;
+ 
++	/*
++	 * On most (all?) systems DPLL0 gets enabled without
++	 * DPLL_CTRL1_OVERRIDE being set during S3 resume.
++	 * Don't WARN about a DPLL_CTRL1_OVERRIDE mismatch.
++	 */
++	if ((val & DPLL_CTRL1_OVERRIDE(SKL_DPLL0)) == 0) {
++		drm_dbg_kms(display->drm, "DPLL0 override bit not set\n");
++		return;
++	}
++
+ 	switch (val & DPLL_CTRL1_LINK_RATE_MASK(SKL_DPLL0)) {
+ 	case DPLL_CTRL1_LINK_RATE(DPLL_CTRL1_LINK_RATE_810, SKL_DPLL0):
+ 	case DPLL_CTRL1_LINK_RATE(DPLL_CTRL1_LINK_RATE_1350, SKL_DPLL0):
+-- 
+2.56.1
+
