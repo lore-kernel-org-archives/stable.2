@@ -1,62 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.200.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676210;
-	b=o+InCKD5AONza8arL0hgk5CU0o4RNljLxB1QfuNehVrypqh36vU7DxKaCo8qSc7uxT6A
-	 Cf4LH8A9koL39jA2VsYCtluLyFb5q0GBYbreqd9cSSlEbL+X82/qAERGWLa/PpX4ka6Vw
-	 Al9XA8XIHw7yphWCM55ckn4u6N8GpDQoRl9+E0A2cnAO8DkCSzx6I2a+7A9RUaRpyr5IQ
-	 aW1CqdKE7wvNuVI8uEu6Vym8n7kPhp6xpnPMjGnqvD6Gu4aFUaGYfel6qZG143X6O1Y5/
-	 dA+xBr0sLeC+Q2a8pS/ko6yr0I3YDfTkvjUYk8yE7ZrNc57PZG45jWJoXMplV+aw29w==
+	t=1796677093;
+	b=3FIpVmXa7lBRBhHGgWiekOI/J1nzZhQrDKmzrozx/d7xScZazZcbPGGwKmmWa8SBPfYF
+	 u+SL5qphUWaVu0dA7qe4+4KxH5X5NRngdqwHx3Ta+8FSX+4NszBDm1E0EfRBbMe0ZZeg8
+	 bwN4Xmh2SOyZuQ1RE9zDg+ljI3fz1QhgEnNis5ixW0Sx0ZlUX/fhqjFk/SIe4H1ljqEj3
+	 AXAor2DAhdQo3zQ2bCwv+kRESDWoDpxMFaWR5H3QJftqPKlnCwfz3uTJ1tlkdzqTa6yNM
+	 gaweBLu6F5AvB6OVwuTiYgFICjSIViV4KrTQpaJGr5n2+z0dFrhIUTGPldoJZOpSoZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676210;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NMKNM2EhLdsTVtS6/rp4bGtDa3n8bQIMpE2cHnpKLRs=;
-	b=YCzWQGHwUoVfCUG6Kn357XiRnmqoE6yi1iiWCwEMobAY8CHAr2Po/+OVM4jG02jfDGbl
-	 h9qicDeN0lzm1pFpRNN9AUdIEmuzR/AUacij8DTZqtTFJNmMmTtdB3JRcdsVQuZ0c6GQD
-	 YP1EDiiLJZyFCXOjSz6GdiyZm/XLuToNYuLBz0fYgboq9j8Hw9zH7XlJMfk8BoFF9Wr5p
-	 Y0fRHkcXw1Bz6Qegl2gK/OHbnQ9mq36YSYrFbtqMKNs7DWIBDo/3OcnaOh7HjuxvtzLBH
-	 wbY6V1hWYHC0m0KuqEioawY398XRN7EyMuPzxhwrcXblIcUQHUks++CHJJv4lwi+x3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677093;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=GHidhCX64pTTGzQBegSSpSSBcs/jAWtXkvHBTOXBqf8=;
+	b=TaomhemaKo18afMoTRifJVAyzT5X1DUvN8laxQ38W9iruF2188AaZdBPsXvD0PX6hysh
+	 n4gSsIfw3NQ2vtbvFvhvRSFySpEmNnZLRwP3X9Rbe14e9kfdnZvF6JUvZpM+8/bLdqk2w
+	 m/KH9v7EHMQGoVvYvdHUhOBvjCkWs23qYTPHYKAdx04ZigOiOc14l2hqCxYFjwsFrNR1U
+	 NBvIovHG8OVGgb63x91kTEIu33sBCuWj23JzSvkz8+OGXM7r9FbvnYEHXRDOV+MhM2HhO
+	 xA0nQy5U5vSYXsWcPO5f5wHptFlYIFME58laEty1QtvuNGk879OUFTk1Alpj4ytgYLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernkonzept.com;
-	spf=pass smtp.mailfrom=kernkonzept.com;
-	dkim=pass header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b=UkBvHqkZ;
-	arc=none smtp.remote-ip=159.69.200.6
-Received: from mx.kernkonzept.com (kk1.kernkonzept.com [159.69.200.6])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTJMYNU6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F71606A685;
-	Mon,  7 Dec 2026 20:43:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36F71606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernkonzept.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernkonzept.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15422606A31C;
+	Mon,  7 Dec 2026 20:58:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b=UkBvHqkZ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kernkonzept.com; s=mx1; h=Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:References:In-Reply-To:
-	Reply-To:Content-ID:Content-Description;
-	bh=NMKNM2EhLdsTVtS6/rp4bGtDa3n8bQIMpE2cHnpKLRs=; b=UkBvHqkZX8IakqNanIMI17QTWa
-	was83tk0vIZUR03iMy8flXH/qIW87dWS0zj9HxLaTG7LJUx8CW2uCtyvUTfcfn99AwJZakH/1hWRB
-	EqMmC7pRV1rMg7sGM+eaW4zruuvjDQKy8p9g4QIbk2wWZvOw0w8VR/esVQYzubgcA08vbb2zR7xpq
-	bdez+eMqze0r/96REWSgmdd+o6tde9dpcAOGQtE2QcSSCwPl7OJMAObeaZoX3jhFKbDqf5Pxe78d4
-	P+r72ExbjQLWS3/w+6FZ7YvDjrsoKO8F0Fwil84OWIyLNuyOvhHIwl8mJU44P2t6uv84JEDFWAYWV
-	rO2WDBxQ==;
-Received: from pd9fe9894.dip0.t-ipconnect.de ([217.254.152.148] helo=iris.dd1.int.kernkonzept.com)
-	by mx.kernkonzept.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim 4.98.2)
-	id 1xafYM-00000003CPT-2t6v;
-	Mon, 07 Dec 2026 21:43:18 +0100
-From: =?UTF-8?q?Christian=20P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: linux-acpi@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power, EC.PUBS power resource left off
-Date: Mon,  7 Dec 2026 21:40:20 +0100
-Message-ID: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTJMYNU6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89C781F00936;
+	Mon,  7 Dec 2026 20:58:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796677092;
+	bh=GHidhCX64pTTGzQBegSSpSSBcs/jAWtXkvHBTOXBqf8=;
+	h=From:Subject:Date:To:Cc;
+	b=bTJMYNU6OGdBZhCi9cKeohFYTZH0eU4D4eLAwva2uhounLa/OMRwqPr1YwtDBP2o4
+	 +LavJxe9B463Sz6vI5/285Hu3SVdk8jxnKN50PLb200oF4mE9LqmXAHpQCo+Eng1bs
+	 GVeIwqkvEHXQ6Hinz+OLpRMpumLJPZObtHFaLARDXxnqANbu1WRSnO8iwpNTvshLvt
+	 ubJxR7hMjItj9rq2HXhLpUj6sDsWnNXQhvq1O2vTCv8RZ7fpyE2OEZQZf7dRbWJMXa
+	 FZh/OW1+eh3OzAAeJsxOjTbYGEZo7urHelLldCXLksWW+K13Y0eU4UgIJOKRPCju5p
+	 IzS0c6pPiN9mA==
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH RFC v2 00/21] exec: move sleeping work out of
+ exec_update_lock
+Date: Mon, 07 Dec 2026 21:57:05 +0100
+Message-Id: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,77 +54,164 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOyw6CMBREf4XctSUtDwVXJiZ+gFtDTFsuUCGUt
+ IAYwr9L0YUblzOZOTkzWDQKLRy9GQyOyirdriHYeSAr3pZIVL5mCGiwZyyg5KlNTXBCSYYu5z3
+ eGy1rcigigZJGIk8YrN/OYKGmjXuD6+UM2ae0g3ig7B3RzQS3SIThraxc5di+Y/s/bN+N3LhSt
+ tfmtamObCN/raI/ViMjlGCUpDSMwzQWyalG02Lja1NCtizLG4bXtWT/AAAA
+X-Change-ID: 20261120-work-exec-update_lock-7f4bec04bd81
+To: linux-fsdevel@vger.kernel.org
+Cc: Jann Horn <jannh@google.com>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
+ selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
+ linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
+ David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org, 
+ "Serge Hallyn (AMD)" <sergeh@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6180; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=SekAvww8iCaEJNG5xWKLdt5fqw9wx42iFoZ/oZatkGI=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFx26dioj0BUKsJVEN2fMABOj8ur6fSHi2yUFk
+ xRtHTP0+jaJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxcdugAKCRCOsFbVPuyx
+ LVo3D/wM4kHbXiQlpdtf52SY2ve6/WDeFh9dFPDsIOfI3Os70aWGKGM1HX8BaUYDWNkr/73eEME
+ 5awhBae78qMtdje0PlxliW4GOVdwlsxGwWzXu/up6tLVk7sfRAdPnThx1wYnE1Dw5bel98x7Lh+
+ 6/hPDzIG401aqsXa77DZ2w//NPStqEwvnQ573duyFLKoq6TwvmdLGq4qXYY00+WeNpv+i8+aUox
+ 2nTIGWfoiLKO4RcDahV6H1l3zCVd0CxgwahGzbCRM8uHc2ePIF9rQSxuTJQLV/MmBegmdR2mx7C
+ uylqihMbD3/O8DFsuOUCUPzsB95z3rLvabqJchnK4qZCi7aHgLAV9er3eURovCgEpWcZ66FOUq/
+ KWWy/J/gHkVvN6hl5S/8Z++25bmBKWQH3ytSfELDz7soKnJMyNmZarzaVf1NvMenl55fC5PWYGn
+ KfvzLqWgV31930bcQO1zK0epAzl73aDyislueKr0lD5Ab20dXsLldMJ/swSdS6peFbRxN7endVj
+ Z3xz84g3kwp695NDWEXspGHnGFaRdVBsupnQijBGRbSsy6e7Oo8yfjgQJrZBtxhBJdKBBIicjGo
+ CA66qoScDBmlexGR6HFRw+QGM8KHNH1sbP0zAn3CALJkRAsrgQzcvnY+59wAopoxpgBQrc1+Mcf
+ rPC2i8suOesn3TA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Hi,
+I've been massaging exec quite a bit to move a bunch of stuff around
+and get rid of a lot of sleeping work out of that path or at least move
+it out from precious locks that are used for access checks.
 
-since 6.12.119 the USB-A ports of my ThinkPad T480 (20L50000GE, BIOS
-1.56, EC 1.22) lose their 5V supply. 6.12.118 works, 6.12.121 (latest
-6.12.y) is still broken. Kernels are the Debian trixie builds
-6.12.118+deb13-amd64 and 6.12.121+deb13-amd64. Mainline not tested yet.
+This is another round I plan to upstream. The gist is that we're relying
+on exec_update_lock in a bunch more places now and we've been
+willy-nilly moving stuff beneath that lock for a while. That's not
+sustainable. We need to clean that up and really only do the absolute
+minimum of work under that lock to avoid stalling tasks indefinitely
+just because stalls an exec. It's also just good hygiene because it's
+getting really hard to understand what that lock really protects.
 
-Symptoms on 6.12.121:
-- As soon as a USB-C power source (the Lenovo charger or a dock) is
-  connected, both USB-A ports on the PCH xHCI (8086:9d2f, 00:14.0) stop
-  working: devices do not enumerate and a phone does not charge.
-- The kernel logs nothing at all, no connect, no error.
-- The ports stay dead after the charger is removed, until a full
-  power-off.
-- In the BIOS setup screen both ports supply power.
+I've spent some time playing with various patches. Some of them went out
+independently. This is another core chunk:
 
-The xHCI's ACPI companion uses PUBS for D0-D2 and wake (DSDT excerpt,
-PUBS is the only power resource it references):
+* proc_ns_readlink() copies the link to userspace with the lock held.
 
-    Name (_PR0, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
-    Name (_PR1, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
-    Name (_PR2, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
-    Name (_PRW, Package (0x03) { 0x6D, 0x03, \_SB.PCI0.LPCB.EC.PUBS })
+* kcmp(KCMP_EPOLL_TFD) copies the epoll slot from userspace with the
+  lock of both tasks held and then waits for the epoll mutex which
+  epoll_wait() holds across a page fault.
 
-    PowerResource (PUBS, 0x03, 0x0000)
-    {
-        Method (_STA, 0, NotSerialized)
-        {
-            If (\H8DR) { Local0 = HUBS }
-            Else { Local0 = (\RBEC (0x3B) & 0x10) }
-            ...
+* perf_read() and perf_ioctl() copy to and from userspace with the mutex
+  of the perf context held. perf_event_exec() takes that mutex with
+  exec_update_lock held.
 
-sysfs on 6.12.118:
+* SELinux ignores a failing replace_fd() when it revokes inherited files
+  during exec.
 
-    \_SB_.PCI0.LPCB.EC__.PUBS in_use=1
-    \_SB_.PCI0.XHC_ state=D0 real=D0
+* A vfork() parent is woken up in exec_mmap() but a child that shares
+  its signal table with the parent only gets a private one after that.
 
-sysfs on 6.12.121 (on battery and with the charger connected, also
-after writing "on" to /sys/bus/pci/devices/0000:00:14.0/power/control):
+* SELinux and AppArmor revalidate the inherited files from the
+  bprm_committing_creds hook, i.e., with the lock held.
 
-    \_SB_.PCI0.LPCB.EC__.PUBS in_use=0
-    \_SB_.PCI0.XHC_ state=D3hot real=D3hot
+* Move the time namespace switch out of the lock. It doesn't need it.
 
-Evaluating \_SB.PCI0.LPCB.EC.PUBS._ON with acpi_call on 6.12.121
-brings both ports back immediately, also with the charger or the dock
-connected.
+* Drop the lock right after the new credentials are committed instead of
+  in setup_new_exec().
 
-Reverting these two commits on top of 6.12.121 restores the 6.12.118
-state:
+* Don't take the mmap lock of the old mm in exec_mmap().
 
-  5b9a6f177d60 ACPI: PM: Avoid initializing power management for
-               absent devices
-               (upstream b91ad39f29ce, 6.12.121, fixes the one below)
-  4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
-               (upstream 2f4ddf2bd1ba, 6.12.119)
+* Look up the vma for a link in /proc/<pid>/map_files without
+  exec_update_lock held.
 
-    \_SB_.PCI0.LPCB.EC__.PUBS in_use=1
-    \_SB_.PCI0.XHC_ state=D0 real=D0
+While at it, don't take the mmap lock in exit_mm() either. It's the same
+leftover. A vfork() child that exits without having exec'ed waits on the
+mmap lock of the parent it has just woken up.
 
-and both USB-A ports keep working with the dock connected.
+* A vfork() parent is woken up before the child has left the mm, in exec
+  as well as in exit.
 
-Before 2f4ddf2bd1ba, the extra reference described in its commit
-message seems to have kept PUBS on permanently on this machine. Now
-the xHCI companion is in D3hot, PUBS has no user, it is turned off,
-and the EC cuts the port power once external power is connected.
+What's left under the lock that can block is the hardware breakpoint
+flush in flush_thread(), perf_event_exec(), perf_event_exit_task(), the
+allocation in set_cred_ucounts() and a sleepable bpf lsm program on the
+bprm_committing_creds hook.
 
-Thx
-C. Pötzsch
+The perf ones still take the mutex of the perf context but perf_read()
+and perf_ioctl() don't sleep in a page fault with it held anymore.
 
-#regzbot introduced: 2f4ddf2bd1ba
-#regzbot title: ACPI: ThinkPad T480 USB-A ports lose power, EC.PUBS power resource left off
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+Changes in v2:
+- Rename the task before security_bprm_revalidate_files() is called so
+  that the denial records of the file revalidation keep carrying the
+  comm of the new program as requested by Paul.
+- Call security_bprm_revalidate_files() after would_dump().
+- Allocate the new exec state before the task is renamed.
+- Add Peter's rework of PERF_EVENT_IOC_SET_FILTER and rebase the perf
+  ioctl patch on top of it.
+- Add a patch to call task_vsize() without exec_update_lock held.
+- Minor commit message fixes.
+- Rebase onto current mainline.
+- Link to v1: https://patch.msgid.link/20261124-work-exec-update_lock-v1-0-e489035395b8@kernel.org
+
+---
+Christian Brauner (20):
+      proc: copy namespace link after dropping exec_update_lock
+      kcmp: look up epoll target without exec_update_lock held
+      perf: copy counter values after dropping ctx->mutex
+      perf: copy ioctl arguments without ctx->mutex held
+      selinux: close inherited files that can't be replaced
+      exec: move unshare_sighand() before exec_mmap()
+      selftests/exec: test exec with a task sleeping in a page fault
+      selftests/exec: test exec with a shared signal table
+      lsm: add security_bprm_revalidate_files()
+      bpf: mark bprm_revalidate_files as sleepable
+      selinux: revalidate inherited files before taking exec_update_lock
+      apparmor: revalidate inherited files before taking exec_update_lock
+      exec: drop exec_update_lock after the credentials are committed
+      exec: switch time namespace after dropping exec_update_lock
+      exec: don't take the mmap lock of the old mm
+      exit: don't take the mmap lock in exit_mm()
+      proc: look up map_files vma without exec_update_lock held
+      proc: call task_vsize() without exec_update_lock held
+      vfork: wake up the parent once the child has left the mm
+      selftests/exec: test when a vfork() parent is woken up
+
+Peter Zijlstra (1):
+      perf: look up address filter files without ctx->mutex held
+
+ fs/exec.c                                        | 160 ++++---
+ fs/proc/array.c                                  |  13 +-
+ fs/proc/base.c                                   |  68 ++-
+ fs/proc/namespaces.c                             |   7 +-
+ include/linux/lsm_hook_defs.h                    |   1 +
+ include/linux/sched/mm.h                         |   4 +-
+ include/linux/security.h                         |   5 +
+ kernel/bpf/bpf_lsm.c                             |   1 +
+ kernel/events/core.c                             | 257 ++++++-----
+ kernel/exit.c                                    |  10 +-
+ kernel/fork.c                                    |  24 +-
+ kernel/kcmp.c                                    |  72 ++-
+ security/apparmor/lsm.c                          |  23 +-
+ security/security.c                              |  28 +-
+ security/selinux/hooks.c                         |  22 +-
+ tools/testing/selftests/exec/.gitignore          |   3 +
+ tools/testing/selftests/exec/Makefile            |   6 +
+ tools/testing/selftests/exec/config              |   3 +
+ tools/testing/selftests/exec/unshare-sighand.c   | 236 ++++++++++
+ tools/testing/selftests/exec/update-lock-fault.c | 547 +++++++++++++++++++++++
+ tools/testing/selftests/exec/vfork-mm.c          | 363 +++++++++++++++
+ 21 files changed, 1597 insertions(+), 256 deletions(-)
+---
+base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
+change-id: 20261120-work-exec-update_lock-7f4bec04bd81
+
