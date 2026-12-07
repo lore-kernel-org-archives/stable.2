@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671227;
-	b=a3dz90Qh4gqdQyjipPilhNaTd5HoXilVnwJ0OLhK9RR4ROcmt7S65SCXyQ55chCZKmn3
-	 cjGpgW0SbLsh+mqiLfzdEjdXVyGlTGVooYN9eEA4PO1hcu775sjEw1FoIlOeh5Xv4t3L5
-	 m8tHFQ4JiCsumM35fTJEPQ8CstC65/g+ReI3MmCBqQvRTU4mlIJGTMbpsuQaWA9DGSEIx
-	 IgxgA51QM7E6tKny4stTliqiTOHwQ6GO7OZm0wbd2KGQGNMwL6nE3FF8bbMEgV6Nq2VOq
-	 Em5GA3h4XolciqYXaK6V7AH+A4DBUAVfSZNV8P6cAhpSOkSre912sM0fBjRQyKc33dw==
+	t=1796671237;
+	b=r1t9JGx8oXStSvxg96Wa+2pCc4iesRdfSYf9Q0FErT0nEN+tmZbgvPrx0bFqtp/vv3T+
+	 YgtbT4FOQycw23KT7MqLwh5RDw5jrCd0CiTBY9F3d8ZdZkPamAOF4zXeXftbUjlHkkg4R
+	 asQf/blWZwR2XStqxXmg99YFK3wk5eYxyDCNP2Q2eeimrBrr6Gh0/748Y/uhhYoRAqVw/
+	 wzJYegduDXFNBHKqLYZ/K3PQan/Y2Enn760KOX85Bi/JN2M218fE81EGmtkyPXRfrGNJK
+	 kqMN4xRnvmPGuBoUGyKa1FJDcrOPS3rGSuevdqyRB9kTsKySt/69RKunQrmzBPqCpXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671237;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XXrYHEhfyp9HfciBkcYx8lIM7XnO482HhCNZiblmULw=;
-	b=EqbNamNrcFhleiH+DseFpwg6D3bowdJlSWepvt5XbLnOxmtg+MavLtu/URf676YowtRf
-	 qDnDpFjJTF/evitAUJFbAn6T73gz1fP+Ot0vscd89DMJS54KCjQX+DKkuI/+UgVDghi24
-	 po+Woa1jkJ1mdupOtU//0gKAQ3J5XvovT6sDZ8eGkNWNprFF9MUH51uwURCg+RzaP3U0v
-	 CzSy5pEUdB8uERGFmtzFs28CRS6UgJI/7RwHkF3elPjFzdkGsQ1wGPws0nzMC+iheaxbd
-	 XMw+CmM4XaLP4pJtw2Xh/2XqPZapMPANmpPp7GP0+sk2ENbO/YbNjd8SxE/aEKwMMPA==
+	bh=yyIQE5IgHi/e2lkLgsijUGW3sDkFq1VucQOJhLhOyIU=;
+	b=A1erN4/6MUbjf8L0RaOVvl9fST2zUS3gVplZ5iRylvTxkze8079n6ps0PZ4IzhCRA4WB
+	 urbTpkGJZ66ZwLOZmmnOUsRdbDAEMwyeKyn1VWYawdjv8hCirZgKceRHNyIcXxluJZ8LX
+	 sARXbe2lmam/mfiB1EKzV0/MD611bF3eF+yfe/qH3cBQHsOf8a8LvAmQ4aU5TN/1lyI4K
+	 DIbEiPe5a3BRd+rptz7sW7PgeJN3MgOrx9MVP2rMW74ukP4EtkN4PtkM5oJnE0pbR8LGp
+	 zMb9EVqIF0JfOC/ejbncQ/8O3z6BH4YzMK8B9KwUsEBVeUwxxv7RjNOs30lqR1YQP0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LT8mWH/f";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKJOsmlN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6483606A31D;
-	Mon,  7 Dec 2026 19:20:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 309F1606A32F;
+	Mon,  7 Dec 2026 19:20:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LT8mWH/f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230061F00A10;
-	Mon,  7 Dec 2026 19:20:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKJOsmlN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80AD31F00A07;
+	Mon,  7 Dec 2026 19:20:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671227;
-	bh=XXrYHEhfyp9HfciBkcYx8lIM7XnO482HhCNZiblmULw=;
+	s=k20260515; t=1796671236;
+	bh=yyIQE5IgHi/e2lkLgsijUGW3sDkFq1VucQOJhLhOyIU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LT8mWH/f7yfiBAhBet8zkbXq1LhjwtQwO2E8DqqymQ1e77IpC//6GiW8/v9e9iwMr
-	 Iw+bs01GnOb10GcMi/+qNa2Sjirtz1wNKGyoeeeifi15ImT3DrYi6y71NqXwCYiNBw
-	 Vh5ZJuj2YUUAEsvmLu16srX1TpQk/yEZzXCAFUNBKXei0VHrYjz1TD7TlTUdTSCS+E
-	 Lu5IKETqrpA+0NGoR6NtYLR9gHI1OJdhvAgHqH/KTgyABbqTc/v1HrKWRc2FEeliaV
-	 942b1KwX+MonzkW6YTFUJ5iwEFoOTf+LAGOWLDaizd1NUhkHsYq5+CsCHT2eqcN7fx
-	 lS5EtJhkU6ybA==
+	b=DKJOsmlNg9v0C51wGhReNGOn2Lbzu8LhfWaLBuaHdrPirvFUMBSzVb4IWDJYwl/4Z
+	 pZfn6xr07EmUjF117bdxlIC4QBbF0ZIAAAXPmuoVD21jYzejrMo5adhId7sRs/4hi0
+	 Qll2GCZOzRlNoz618wQIgHg4mgFU/4eoE4wh/lDsxYV8kYU5lhrTvoLw7S3GuanFbJ
+	 RvQdiyYMcxAdIc9rVQ9dZl0fKCZwsvaNHeOQRCxNpL7x0UUCCqSaSEZD9uLT/w4OCv
+	 3Aamc+S9jfpM+g0RhWpNAgyfwOivKNDzXi+3EIBUCpxGd2qPKIqYCyS5UzbRFr5itB
+	 RU2DA4l4etw+g==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
 	Borislav Petkov <bp@alien8.de>,
 	Tony Luck <tony.luck@intel.com>,
+	Andrew Morton <akpm@osdl.org>,
 	linux-edac@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 11/14] EDAC/versalnet: Guard against NULL mci in remove_one_mc()
-Date: Mon,  7 Dec 2026 19:17:23 +0000
-Message-ID: <20261207191843.1919506-12-lee@kernel.org>
+Subject: [PATCH 12/14] EDAC/i82875p: Balance overflow PCI device reference counting
+Date: Mon,  7 Dec 2026 19:17:24 +0000
+Message-ID: <20261207191843.1919506-13-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261207191843.1919506-1-lee@kernel.org>
 References: <20261207191843.1919506-1-lee@kernel.org>
@@ -65,34 +64,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If a controller slot was skipped or failed during initialisation,
-priv->mci[i] is NULL.  remove_one_mc() dereferences mci->pdev
-unconditionally, causing a NULL pointer dereference during teardown.
+When i82875p_setup_overfl_dev() unhides and scans device 6 via
+pci_scan_single_device() + pci_bus_add_device(), it does not acquire a
+driver reference matching pci_get_device(), so i82875p_remove_one()'s
+pci_dev_put() drops the bus's reference and can cause a use-after-free.
+Conversely, error paths in i82875p_setup_overfl_dev() and
+i82875p_probe1() leak the reference acquired by pci_get_device().
 
-Return early from remove_one_mc() when priv->mci[i] is NULL.
+Take a reference with pci_dev_get(dev) after pci_bus_add_device(dev),
+publish *ovrfl_pdev only on success, and release the reference with
+pci_dev_put() on all failure paths.
 
-Fixes: 62a9fc50e8d9 ("EDAC/versalnet: Refactor memory controller initialization and cleanup")
-Closes: https://sashiko.dev/#/bug/linux-26c5b687-dccc-44fc-80e1-ce4e738063a2
+Fixes: 0d88a10e566d ("[PATCH] EDAC: drivers for Intel i82860, i82875")
+Closes: https://sashiko.dev/#/bug/linux-31fec4e1-fe16-4d33-87ec-05b922f1eab6
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/edac/versalnet_edac.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/edac/i82875p_edac.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
-index 6f2ade444019..c3d4a8ed0ac3 100644
---- a/drivers/edac/versalnet_edac.c
-+++ b/drivers/edac/versalnet_edac.c
-@@ -781,6 +781,9 @@ static void remove_one_mc(struct mc_priv *priv, int i)
- 	struct device *dev;
+diff --git a/drivers/edac/i82875p_edac.c b/drivers/edac/i82875p_edac.c
+index 59a92a209dea..d49fb68ed740 100644
+--- a/drivers/edac/i82875p_edac.c
++++ b/drivers/edac/i82875p_edac.c
+@@ -292,14 +292,13 @@ static int i82875p_setup_overfl_dev(struct pci_dev *pdev,
  
- 	mci = priv->mci[i];
-+	if (!mci)
-+		return;
-+
- 	dev = mci->pdev;
+ 		pci_assign_unassigned_bus_resources(dev->bus);
+ 		pci_bus_add_device(dev);
++		pci_dev_get(dev);
+ 	}
  
- 	edac_mc_del_mc(dev);
+-	*ovrfl_pdev = dev;
+-
+ 	if (pci_enable_device(dev)) {
+ 		i82875p_printk(KERN_ERR, "%s(): Failed to enable overflow "
+ 			"device\n", __func__);
+-		return 1;
++		goto fail_put;
+ 	}
+ 
+ 	if (pci_request_regions(dev, pci_name(dev))) {
+@@ -316,6 +315,7 @@ static int i82875p_setup_overfl_dev(struct pci_dev *pdev,
+ 		goto fail1;
+ 	}
+ 
++	*ovrfl_pdev = dev;
+ 	*ovrfl_window = window;
+ 	return 0;
+ 
+@@ -326,6 +326,8 @@ static int i82875p_setup_overfl_dev(struct pci_dev *pdev,
+ fail0:
+ 	pci_disable_device(dev);
+ #endif
++fail_put:
++	pci_dev_put(dev);
+ 	/* NOTE: the ovrfl proc entry and pci_dev are intentionally left */
+ 	return 1;
+ }
+@@ -463,6 +465,7 @@ static int i82875p_probe1(struct pci_dev *pdev, int dev_idx)
+ 	pci_release_regions(ovrfl_pdev);
+ 
+ 	pci_disable_device(ovrfl_pdev);
++	pci_dev_put(ovrfl_pdev);
+ 	/* NOTE: the ovrfl proc entry and pci_dev are intentionally left */
+ 	return rc;
+ }
 -- 
 2.56.1.915.g69d5ec7298-goog
 
