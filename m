@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649601;
-	b=w92Nyn4Jxlz7LT0YjHQfIRDwOF4imoD0nov8frs9fThpQ2wFosZ5Vhm+NTSrlmFvpYw1
-	 T9AyC/PdITXIOnCyZ3OaXjCjuu+imxIcz5nWXVBRhz34JfEk7xvSngXes1o3AIxx2wi57
-	 fgpE0epXBFU4yXfZG8C76JqkPJ0pXf9a3gm/06dmN0yGQ8tzKviXM7QMd+73D4IPhGXUD
-	 qwpsDz2X8/mcIdzoayVacQ/GmqXyIhzwh9EH5aHBPNoi9CAwIMb5Yh1W/1eh6UjASAoRI
-	 bUcDgMSY2UOOgL+N/rT8PdFUMtTbMdN9IzYwIeoSH+tPa92R3nTOKd366oW/wlVYbfA==
+	t=1796649604;
+	b=h+/P/EVxUCVpPff1sC8WEi//q+OdnSgWGnrQYMsllQUWDi6WmCb2MayvQhUMb6sXYOMi
+	 FgKnrEqSF7z16RC3/4baNjZ2zFCMNCjyLSPPErmK2WFOsYmI9dxGHwW8JDKecrJxHlxuJ
+	 ZMfKDPIaGDTB3qpew+X/Z2UrgnrUL9r8eZqyz33wmRDsI+eGCuUSuLYaF6ADt5eUJ5yCl
+	 wjs6HCpc+jZwLklHiQGhuj/Y1BhMZmkMKm8VZzIqAUf56riSsb62FjAWSsr6ne8f1e1/T
+	 Nl3/tDyDPvD+fxqxm+Ld49KRGT56K3RK0lQ75/Dn6ZzWuj/erUoBSJWloDC2bmcL8Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649604;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=zqr6xiwDEwlvfs4lnP0eLVLB7418qX1amCbDQirFvPw=;
-	b=48al/h21TY1eRFCQGuI2Kb43MRzlNnB9prdzNHEt2y8JfIGok9lZ7BrFTbXIl2Gqs4D0
-	 RRNvtJsFU0gk3+xgzDyHdz1IwjasFe8JxLpeHBRR8FVXY7nnVovwtwwl8U2RtUoIfgraU
-	 SH5Gp8Qi0J0H6/NF2A6+EImcVrloPRMNKwD1LlkrnXf/HCVzsHhvo50a0QDmDNnyU0N0P
-	 crdYDM5uQ3c45UbgjqETbhUpcdiw5F7n28gBKruboV1zQFhYh9HBfo1aoMsKowPiSqtn+
-	 vFGpBJtPAefkZZm5Zb+3O033ZJwXD0tu+thENb9G+4T3h2RpBjQuv4hPp/8GH3BNGtA==
+	bh=eqyNfaeDpFbLLoOk81YYpwc0eZi//Ft8OdehgMMPXPk=;
+	b=Umi7oMsOaqxrMfV0hHN3I6EhcpD9Ms4rhUEejZqNp5PmIkA2cjgy4D5C3kccSiPE5wS7
+	 KesyplTW5DdRJzKeAKxjckAFCwzKX01uy3fKyGJMh0J1bPqczLF+AjxbYefsC4Snv45fN
+	 EejwJvSsYbKDyvyFd30Q6QA/WvH4HDF+XoDreDHidZP4oVsr+FuqQE2Przh5X4+NfunCG
+	 NIk6mOkMLmf/8MEKdAFIQr7fmrE+1AI/YGjIkqhsySIPDJNWhP21QosFLeB+QhyB/4UiA
+	 q7eG+W/v3u1Z3mY2zY75YHWnnxpu5YGIFaIMAaDNo3kzlijhn38LhTVNJglvajw1mHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NPXSFj4n;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BN2v76G2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 010BE606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:20:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A529606A31F
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:20:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NPXSFj4n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FE061F00936;
-	Mon,  7 Dec 2026 13:20:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BN2v76G2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C8F81F00936;
+	Mon,  7 Dec 2026 13:20:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649600;
-	bh=zqr6xiwDEwlvfs4lnP0eLVLB7418qX1amCbDQirFvPw=;
+	s=korg; t=1796649603;
+	bh=eqyNfaeDpFbLLoOk81YYpwc0eZi//Ft8OdehgMMPXPk=;
 	h=Subject:To:Cc:From:Date;
-	b=NPXSFj4n84KwP/MGnfBsp3N7V2gEUUSueojFe9Olyn8OwRKOcH7L64sRAvU/G4rM7
-	 pEZuAyWHDrkqItZ6qHxguMs61YOU8w2lIfqStbUY/brN+pWgr3mw6o+Hz8HJoIuGn2
-	 67ZmmH2fFyjRw5rs3TE6zZ5FrozER4CNcCCbG3Zk=
-Subject: FAILED: patch "[PATCH] mm/migrate: allocate destination folios before locking a" failed to apply to 6.12-stable tree
+	b=BN2v76G2XEVGfN0cdg5WhBM9tk2rJfxlxoZeZrDYRq520gqZnat16C61nGg9PV4L+
+	 PZIlNjOJLI9feSgRw9HKBeOjrJ+w3mkAKWsxrMGpQUFE/GaMWxapMyaKkZpvaHVimG
+	 AJm3QURPQ6Iw9o02fJG80whDQ1HGKeHbbZB6D/bs=
+Subject: FAILED: patch "[PATCH] mm/migrate: allocate destination folios before locking a" failed to apply to 6.6-stable tree
 To: david@kernel.org,chris@chrisdown.name,gourry@gourry.net,mason@kernel.org,ziy@nvidia.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Mon, 07 Dec 2026 22:19:56 +0900
-Message-ID: <2026120756-magazine-pavement-6a1b@gregkh>
+Message-ID: <2026120756-tiring-impotency-fb35@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 51fdc28d34659c9a956ecdcc3554213d0ca34f99
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120756-magazine-pavement-6a1b@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120756-tiring-impotency-fb35@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
