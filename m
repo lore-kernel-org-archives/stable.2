@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649135;
-	b=zbQ/hAG0+bCKu5d5Mezp1DfMvfFzoS8luHW1sx2BXeL5xrpUwOmCnAJxMkqWJKkESlQ+
-	 m37pzzOVCDbjH71svaKJLOVsJr2mZOf4b1X6vLzy72SL/ZHNwMsuo10bO8eenQdAfH4Ww
-	 +3xMr0mcpoHspzPALHYpJbHCPf0LKgCEnfGme2pbESysjofq67F8EtrsVFgms6fkMYOfA
-	 Nw3w4f4KobwzJ8z2X/XLJHykyPZ4VOZ6TcaNFWhJQJn8t1J8O1o0Iq5h0zhvhay2e8sEh
-	 cSRvEksu1+98HESBQcy0hbDWTpzlCKOBS1ckhHo6INXIn63K4D0k3Rfc4rj8ezWx6iA==
+	t=1796649144;
+	b=myL0uwkj+o25E3JTTrVEzermcXl9nGZmFysVEYgGMPxU03BZ+Uem6JHuot5boHF0U2yE
+	 +S60G1sWkitDAF9xFq+ECdYm3x5OCjRjtN3jSJaoAzjN8K5/0vS+CbOk70wyK+Q0MlgQq
+	 JLhGZo4NPwunF8HcICGxIvlbCwHkYt21rqctZBqXCtOACfBji0hzCWJHNpLL/vThbtD6j
+	 zRHOO6+T01xf+tv+SVHa9y5yPtFeLOuEgkhsaCLYjmLS+hBjbtuvPurVzAfyPpee34Qzb
+	 js0m+q2QER7pEO1k1lTBUkGk3vDcw2QcK6Ju4ZZCEKLg4hutBXJrt+g5gXz9SoMbNoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649144;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YnkI0vwsjVFXbluuX12YUv3Hrnlf78ZV9xwWTXqZLhs=;
-	b=B6NZ4X7tcI0jh6RULMiOHA4FfO1+jWfD6ZIuTKoDXTydrh4HYO8VKXLLWs58eyvkgkmu
-	 oGZXKAjq6gYK+BCitQka6Zr3mPwumKc1E4aIBJ7oG+lHxzQMvsw3UA9eUO6stF1bgg1zb
-	 ralFmJRHZv8JHU8ZTIjFpIy/zv3ipIaw3HihEdycYuxe0Gp/pp5+pslK79yBUys0YOQJw
-	 4UhQ9NZakl8Zw8Sh6Izpka0TBUj5fbtsetBtqqdhWyNVceGuXSwp2k0ZLwyRB/UVe46Mu
-	 moVfeZvvCKKoq55l0oauzuXAF0GAHpjtWi9zu2PVNiRguHrVz5xxRTp8lp7rO0nwVDA==
+	bh=E22xhYPogbGsja07DyjGC+U4SmiTLUhBcy32S9IopNs=;
+	b=jkAn44RZ0/uAkNs9y5iqajeHpaUQt+pAKZWmbBolAHKFPmDNIsgWmjctanmJFZwzN2EW
+	 exyW3ObnIOdCjL5ohHLFrrqQDLwp+qXrkd9qphupevmHOXOw9xMUfM/Yzyb3rxtwb3MTN
+	 TQWlSLlxinfU8eYtlz3suCSz+yKWS5zYYfWtbQaMUU4fngYnVZLAmwf/sW519Yx1YDmoh
+	 0AwfQjNmrNIZY4FBTI7t7KnkFLhNuJ92LS5QniAWBoiz6aqUh3HMnbuusU7BdS0RJ731m
+	 FlJkortfuTkKmOz9NPxlw0RHBso3DCxlb1XQLgwF9Uklq+VT+1kSVXEnkMg4wJ93ccA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ysZl4sb6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NjHebySh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 059A2606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:12:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE91B606A32F
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:12:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ysZl4sb6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60AF21F0093B;
-	Mon,  7 Dec 2026 13:12:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NjHebySh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 206051F00936;
+	Mon,  7 Dec 2026 13:12:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649134;
-	bh=YnkI0vwsjVFXbluuX12YUv3Hrnlf78ZV9xwWTXqZLhs=;
+	s=korg; t=1796649143;
+	bh=E22xhYPogbGsja07DyjGC+U4SmiTLUhBcy32S9IopNs=;
 	h=Subject:To:Cc:From:Date;
-	b=ysZl4sb6UMJyGqOlYdKScA73lPY0U6ko9bRdKId0vYW0Yb019EKVN/X9kNVMlFj7R
-	 CeGpgaoNRdp6rTxW5nki6sWQlkPG+GVI/8ugtQNbTAiJjUW9hT+N5X3SC+aSPC4d6O
-	 hj4eAE4V7+SdjeAmA3UOX+pqTnsg9fpaROrWFsPQ=
-Subject: FAILED: patch "[PATCH] ocfs2: unregister the JBD2 shrinker before journal shutdown" failed to apply to 6.6-stable tree
+	b=NjHebySh6jf8DNzPJgZsihecoO2ZbmdWJs3Wf08ASQSHVhWMEc0Dg7Wp+jATcdJI7
+	 TtTXisX9d0Ywcsr29qw/+GZAyFZZ3pQ4NC8Vlk1IKsTykQaK7ErDzHNukHDUFPKtDn
+	 NH+KAqvo0AkTEvr8VFxLhfGfIlYIaZzUQ4/cT3h4=
+Subject: FAILED: patch "[PATCH] ocfs2: unregister the JBD2 shrinker before journal shutdown" failed to apply to 6.1-stable tree
 To: akpm@linux-foundation.org,heming.zhao@suse.com,jack@suse.cz,jlbec@evilplan.org,joseph.qi@linux.alibaba.com,mark@fasheh.com,stable@vger.kernel.org,syzbot+38fdbb551940270021f1@syzkaller.appspotmail.com,tytso@mit.edu,zzzccc427@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:12:12 +0900
-Message-ID: <2026120712-degrading-venture-f644@gregkh>
+Date: Mon, 07 Dec 2026 22:12:13 +0900
+Message-ID: <2026120713-compile-array-7d40@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 3ed969df4756067a7bf633b48a173a2bb3d9b683
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120712-degrading-venture-f644@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120713-compile-array-7d40@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
