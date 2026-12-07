@@ -1,80 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632320;
-	b=RW59a/lR2phx6wVaVhlfdj/7gLYCWvcB4fQHmkZWI129nGItt59aLNsvA9rCG/DuZPJl
-	 VV3SaTILnbkHKd1KRyumQPFHEanGwRLYFi8dnjy38cpT0z06ms+peDQHv5TpFfhsXgivv
-	 o11xWO1Li0twGvVB5TtuX9TqsnDI5t8pQVs3YgifmZY1bE2gWeEox8jaw53c0f2eXDYfP
-	 4VGhTKdZejcOdYW882o5KdWeTT32u99jScwlc0+FaeUJZOs/jciLxJg1uCCT8u/1JfKGG
-	 9rxJPU4u/QW2ylsxLOUMN7Eyd7QH5G/edoFMTfoMiov52LPBGFBTEGotUPGlN/6hVvQ==
+	t=1796632491;
+	b=Dx3rRQ80RyYGZg4q6pmYQh+GfvPmW2mSXPEHRd/saW1Ask35Ss1Q74d+e1vXnwzwVim7
+	 VNVYGzRLsheTul3nBJqCcskAH9yWEMaXMT2HGs+6RzE+tqHYXQVCJ8r047jMFDdjClZGO
+	 x/ljtJ9TqkR3la5pPRdBcbrkoL93ssjaiEKxjxIoOZ7YdYIg6aT2dioR1xdO6DVmZuBPg
+	 GGLive3PadIF/NhNKow+tZ6nAEuZnjvVRGRs745cosZwKN0f9A1BeFURhpVTHHvnEnHcz
+	 ZiK5UXCZ0yETfJ61kgOmPo6wISWfTLMtjmogah3BYJGFQQIcA3KA5k+w4nks387ZUfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632320;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=dh+1u4JObSmsccLwzsJ3MXgW7C0qkbhgh9rkYS+PXqw=;
-	b=ZMyV+DeFgtnK90SudUAc0MNHTVamiv5QVS3l8KhkwkIE2SvCGM9NAphdspR24XRlt1ta
-	 StcKMuRl6zO3XUdFoK4nMmQP0SDmFZzhUP5pc134swn24S3CTyWZDwZdCQ0bFE3OTSM7b
-	 BVYT4StCm7oEez7fx9Ckx8Or2clXzjkmv1VC7+O/Hm3N4Ra4hzU7obhZmv053qmitiWoF
-	 Xbfgt8qK5cAJwaIWWFRUhdxENLLE9Y4HUzVO4UZ7sCU2B3k9GZALFP9HX17iEOKWgpHuP
-	 DbzGAQ5VQTS1MBjguBZFZjr/iA9L82h1zWeFwbFPl8HSgG+rKXTPo/favg6agJwq1qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632491;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2iZ/D5TdswbIXWvippyJ/J4y52FqOpXPABm5wCWykTg=;
+	b=ECtyu/rfPl8+JAciHrrTT0m0jEMZUNhPrTlmhwwX4KZlWTQELAtJOy3edY67ydcm8NLX
+	 wtJbcW4/8M2diKUB0QKrknP1Xt0AyGg6pb3VQRn17cxlewQoh3cwk1Rn0xEVCYqT8Jrp6
+	 uhODBDw3DWOsaWRjW2hrTWAGis7UBC3yt4zDrPgwR2GYr5EYq6rVtirglBU58b6Thc3R8
+	 hA7EiYnFz2K5ivfe82/qqx43jYxyXoKxoxBsgi3KZgriUXj5PBNBFsfg3bHihrd14EcWR
+	 66Ypmzbx2fBiRWNP1qB/Yz1vwjwOwfQQoNMVLGtzEwrWXi/+vRcgq8YqHYOfsn07L1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BJAPcDhQ;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KpGAxCQ9;
+	arc=none smtp.remote-ip=95.215.58.53
+Received: from mta1.migadu.com (out-53.mta1.migadu.com [95.215.58.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C25606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 08:31:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79C25606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C3DC606A321
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 08:34:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C3DC606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BJAPcDhQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796632318;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dh+1u4JObSmsccLwzsJ3MXgW7C0qkbhgh9rkYS+PXqw=;
-	b=BJAPcDhQ19tyGUGoH8uIAvAV+QD26cxCyUwEupzyBF3XWstx5p6/+qpO4Fq0SAxkvl+/nc
-	KktIG2oOUrMLfPctPFvwlU6tV+hxL6Ne5LnB54OcRmykRxRaPzIejNWL6cFTXJR9OUVmi3
-	Q5nz2dEV+Zooj0lITc/mlUJ+DSKBryE=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-433-A9jlPPUjNfGdwt81nC4hOA-1; Mon,
- 7 Dec 2026 08:31:55 +0000
-X-MC-Unique: A9jlPPUjNfGdwt81nC4hOA-1
-X-Mimecast-MFC-AGG-ID: A9jlPPUjNfGdwt81nC4hOA_1796632312
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 0B9C41944B15;
-	Mon,  7 Dec 2026 08:31:52 +0000 (UTC)
-Received: from jbenc-thinkpadp1gen4i.rmtcz.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5A85B18011F3;
-	Mon,  7 Dec 2026 08:31:46 +0000 (UTC)
-Date: Mon, 7 Dec 2026 09:31:43 +0100
-From: Jiri Benc <jbenc@redhat.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: ljp1205831794@gmail.com, aconole@redhat.com, almasrymina@google.com,
- davem@davemloft.net, dev@openvswitch.org, echaudro@redhat.com,
- edumazet@kernel.org, horms@kernel.org, i.maximets@ovn.org,
- jiayuan.chen@linux.dev, josef@toxicpanda.com, kuba@kernel.org,
- littleddfu@gmail.com, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, jiapenglin@tencent.com, stable@vger.kernel.org,
- corvus@tencent.com
-Subject: Re: [PATCH net v2] net: mpls: clear stale inner state on pop
-Message-ID: <20261207093143.426dd335@jbenc-thinkpadp1gen4i.rmtcz.csb>
-In-Reply-To: <179645555620.3146.4545655418016880741@kernel.org>
-References: <20261204070712.82311-1-ljp1205831794@gmail.com>
-	<179645555620.3146.4545655418016880741@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KpGAxCQ9
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=4sIRQRl/YyN63OwbWthuKJGQVaraWAxJeGIXjg3D0iY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796632488; v=1; x=1797237288;
+ b=KpGAxCQ9xNP6+h3Bf+UT5h6sQju8vFHajd3X0L6//C4QHU/cw1h2GWNXOUYtxNz7VpwBZTSk
+ 2gRihq1Im35QkA4pFJntxVZdpuoDn078CgMJCpT6zWrN9YcxmsuvRh58Xo3Erw/zn9+g+SAGoem
+ ZDxsmu+KoqSEnR2rFSfpjY1s=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id dfc9ab1ac37bb9a1;
+	Mon, 07 Dec 2026 08:34:48 +0000
+X-Mizu-Trace-ID: dfc9ab1ac37bb9a1
+X-Migadu-Flow: FLOW_OUT
+From: Lance Yang <lance.yang@linux.dev>
+To: zhujia.zj@bytedance.com
+Cc: akpm@linux-foundation.org,
+	lance.yang@linux.dev,
+	mhiramat@kernel.org,
+	pmladek@suse.com,
+	senozhatsky@chromium.org,
+	atomlin@atomlin.com,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] hung_task: avoid losing hung blocker stack on budget exhaustion
+Date: Mon,  7 Dec 2026 16:34:38 +0800
+Message-ID: <20261207083438.84769-1-lance.yang@linux.dev>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <20261207051706.25100-1-zhujia.zj@bytedance.com>
+References: <20261207051706.25100-1-zhujia.zj@bytedance.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,27 +72,186 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sat, 05 Dec 2026 07:25:56 +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: High]
-> Does this fully close the excess-pop path into ovs_fragment()?
+
+On Mon, Dec 07, 2026 at 01:17:06PM +0800, Jia Zhu wrote:
+>Commit 1440648c0fee ("hung_task: dump blocker task if it is not hung")
+>skips dumping the lock owner's stack in debug_show_blocker() when
+>task_is_hung() is true, assuming the outer scan will dump it later. If
+>the hung_task_warnings budget runs out before the outer scan reaches the
+>owner, its call trace is never printed (and remains suppressed while the
+>stall persists). This happens both when remaining budget is 1 and under
+>the default budget of 10, since copy_process() appends new tasks to the
+>tail of init_task.tasks, placing long-lived waiters ahead of a newly
+>spawned owner (e.g. holding cgroup_mutex, s_umount, or i_rwsem).
+>
+>Fix this by tracking tasks already dumped during the current scan in a
+>fixed-size array of task_struct pointers (pinned with get_task_struct()
+>across rcu_lock_break() and released after rcu_read_unlock()). Keep
+>logging every waiter-to-owner line and dump the owner on first sight
+>instead of calling task_is_hung(), while keeping formal hung-task
+>reports (including a hung owner's own report and next-hop blocker if
+>budget remains) and warning budget accounting unchanged, falling back to
+>duplicate blocker dumps if the array fills.
+>
+>This also avoids repeatedly dumping the same non-hung owner (such as an
+>owner sleeping interruptibly or killably in FUSE/NFS requests, woken
+>periodically in writeback waits, or CFS-throttled) and avoids updating
+>last_switch_count and last_switch_time outside the outer scan.
+
+Thanks!
+
+I'd expect such cases to be fairly rare ... A blocker has to be hung as
+well, and we have to run out of budget before reaching it.
+
+If you're worried about missing those stacks, why not just set
+hung_task_warnings to -1 or a sufficiently large value?
+
+I wouldn't expect to see hung tasks all that often anyway. When khungtaskd
+fires, something is already wrong and needs looking into, regardless of
+budget.
+
+As for blocker dedup, I haven't seen a simple way to do it. Adding a
+cache, extra task references and per-scan cleanup feels like too much
+code for what it buys us ...
+
+Cheers, Lance
+
+>Fixes: 1440648c0fee ("hung_task: dump blocker task if it is not hung")
+>Cc: stable@vger.kernel.org
+>Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
+>---
+> kernel/hung_task.c | 73 +++++++++++++++++++++++++++++++++++++++++-----
+> 1 file changed, 65 insertions(+), 8 deletions(-)
+>
+>diff --git a/kernel/hung_task.c b/kernel/hung_task.c
+>index b8554aedc589b..d55523c985f04 100644
+>--- a/kernel/hung_task.c
+>+++ b/kernel/hung_task.c
+>@@ -146,7 +146,48 @@ static bool task_is_hung(struct task_struct *t, unsigned long timeout)
+> }
 > 
-> After an excess pop with an MPLS next_proto, skb->protocol stays MPLS. The
-> bytes at the current network header are no longer an IP header. They start
-> MPLS_HLEN or more bytes into the original IP header.
+> #ifdef CONFIG_DETECT_HUNG_TASK_BLOCKER
+>-static void debug_show_blocker(struct task_struct *task, unsigned long timeout)
+>+/*
+>+ * Per-scan cache of tasks whose stack trace has already been dumped.
+>+ * Default hung_task_warnings is 10 (each dumping the hung task and at
+>+ * most one direct blocker), so 32 slots cover typical configurations
+>+ * without dynamic allocation. Accessed only by khungtaskd.
+>+ */
+>+#define HUNG_TASK_DUMPED_MAX 32
+>+
+>+static struct task_struct *dumped_tasks[HUNG_TASK_DUMPED_MAX];
+>+static unsigned int nr_dumped_tasks;
+>+
+>+static bool hung_task_already_dumped(const struct task_struct *t)
+>+{
+>+	unsigned int i;
+>+
+>+	for (i = 0; i < nr_dumped_tasks; i++) {
+>+		if (dumped_tasks[i] == t)
+>+			return true;
+>+	}
+>+	return false;
+>+}
+>+
+>+static void hung_task_record_dumped(struct task_struct *t)
+>+{
+>+	if (hung_task_already_dumped(t) ||
+>+	    nr_dumped_tasks >= HUNG_TASK_DUMPED_MAX)
+>+		return;
+>+
+>+	get_task_struct(t);
+>+	dumped_tasks[nr_dumped_tasks++] = t;
+>+}
+>+
+>+static void hung_task_clear_dumped(void)
+>+{
+>+	while (nr_dumped_tasks > 0) {
+>+		nr_dumped_tasks--;
+>+		put_task_struct(dumped_tasks[nr_dumped_tasks]);
+>+		dumped_tasks[nr_dumped_tasks] = NULL;
+>+	}
+>+}
+>+
+>+static void debug_show_blocker(struct task_struct *task)
+> {
+> 	struct task_struct *g, *t;
+> 	unsigned long owner, blocker, blocker_type;
+>@@ -223,14 +264,29 @@ static void debug_show_blocker(struct task_struct *task, unsigned long timeout)
+> 			       t->pid, rwsem_blocked_by);
+> 			break;
+> 		}
+>-		/* Avoid duplicated task dump, skip if the task is also hung. */
+>-		if (!task_is_hung(t, timeout))
+>+		/*
+>+		 * Dump the blocker's stack once per scan so that a hung
+>+		 * blocker is still captured if the warning budget runs out
+>+		 * before the outer scan reaches it, while avoiding repeated
+>+		 * dumps when multiple waiters share the same blocker.
+>+		 */
+>+		if (!hung_task_already_dumped(t)) {
+> 			sched_show_task(t);
+>+			hung_task_record_dumped(t);
+>+		}
+> 		return;
+> 	}
+> }
+> #else
+>-static inline void debug_show_blocker(struct task_struct *task, unsigned long timeout)
+>+static inline void debug_show_blocker(struct task_struct *task)
+>+{
+>+}
+>+
+>+static inline void hung_task_record_dumped(struct task_struct *t)
+>+{
+>+}
+>+
+>+static inline void hung_task_clear_dumped(void)
+> {
+> }
+> #endif
+>@@ -238,13 +294,12 @@ static inline void debug_show_blocker(struct task_struct *task, unsigned long ti
+> /**
+>  * hung_task_info - Print diagnostic details for a hung task
+>  * @t: Pointer to the detected hung task.
+>- * @timeout: Timeout threshold for detecting hung tasks
+>  * @this_round_count: Count of hung tasks detected in the current iteration
+>  *
+>  * Print structured information about the specified hung task, if warnings
+>  * are enabled or if the panic batch threshold is exceeded.
+>  */
+>-static void hung_task_info(struct task_struct *t, unsigned long timeout,
+>+static void hung_task_info(struct task_struct *t,
+> 			   unsigned long this_round_count)
+> {
+> 	trace_sched_process_hang(t);
+>@@ -274,7 +329,8 @@ static void hung_task_info(struct task_struct *t, unsigned long timeout,
+> 		pr_err("\"echo 0 > /proc/sys/kernel/hung_task_timeout_secs\""
+> 			" disables this message.\n");
+> 		sched_show_task(t);
+>-		debug_show_blocker(t, timeout);
+>+		hung_task_record_dumped(t);
+>+		debug_show_blocker(t);
 > 
-> invalidate_flow_key() only touches key->mac_proto, so key->eth.type still
-> says IPv4 or IPv6.
-
-While all of this might be true (sounds like it but I haven't checked),
-it seems to be a separate bug and not something to respin the proposed
-fix for.
-
-(And yes, the architecture behind this is unfortunate; just waiting for
-more nasty stuff to appear.)
-
- Jiri
-
+> 		if (!hung_task_warnings_budget && !hung_task_call_panic)
+> 			pr_info("hung_task: further per-task details suppressed until warning budget is reset (see sysctl kernel.hung_task_warnings)\n");
+>@@ -351,11 +407,12 @@ static void check_hung_uninterruptible_tasks(unsigned long timeout)
+> 			 */
+> 			atomic_long_inc(&sysctl_hung_task_detect_count);
+> 			this_round_count++;
+>-			hung_task_info(t, timeout, this_round_count);
+>+			hung_task_info(t, this_round_count);
+> 		}
+> 	}
+>  unlock:
+> 	rcu_read_unlock();
+>+	hung_task_clear_dumped();
+> 
+> 	if (!this_round_count) {
+> 		hung_task_warnings_budget =
+>-- 
+>2.39.5 (Apple Git-154)
+>
