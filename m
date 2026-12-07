@@ -1,115 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.249
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611834;
-	b=OLXJDAEGIrSPYua6YlO+kGa8Iqt66T1KhsSw5NSogFOX4gJix5EUS2Jt0+bwyWkXzshB
-	 ExpjmtNzlOLxZ3yByZW3so8XdbUANQ0TfdnGEZa9uJm7qwkSAChk97Swq2pX3ftJvdcku
-	 neE5X68LSIp63DtLA48nUjqo6ZbWkKPGsUKWiWls+fSeESyfvpytSwhdBBNfhvlWXugSD
-	 Nz/UVdPKZGzIv+jl6VwR6VGcF2VgwjbIofyQjuZLsmIhVXJOFFWsKDIPt8BAyYjpW04lR
-	 KKFW9fBop71wupoxlSOtiZVKqySXJ5q/ucnuAsCJAgMNDljDyARAIti28h0gCHBb8nw==
+	t=1796611994;
+	b=IwPDXGeiRCREuB0ur2gMwojUmZaUBn8ACOrUEJSuNsRVYUy/RNXkvnzRVkXDlx+77Dtv
+	 io6BKzGHi+Bh+xmvDbWcQ8BkPX2TCsgG7SZaXwGo2hsmGoNFDFE2niIgm4gaa1NmgJEhA
+	 sfjvT+p3otQjqkS+8mtmbFzqU+ouHfSUoaINBbtSWrYHWsedxHZSFOqr8xNl8XlzbcIf1
+	 KPcgGqGhbWxQPKgVdtf3MawXk8Z3Qk9XGMf2JyBtQ2Xm0fqpzWlr5DvTuM67LQdEUsrE0
+	 9TmdA+Un4k/Pg3PGI1CwhQqWJSX9HPyNOmG882glLl0Sw74WMvmcczMO4jb5J7SKIxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611834;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796611994;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=NL58EAgyIT6wWZ3YdtHSEJBccw9moXZIQVNVlYMB320=;
-	b=g9yNqd4gyJJIM2/k35DQc2e4ya0WAy7ZZjh9pZXW+nfzmxW3XIcpCDhVFHOHBBizAhv9
-	 sMVQVTpiqtMIU5qgTlNck3dah812kMAu0xiCrsJ9+bmeWdXfCNIltr6ytRQ/oW59BA4Fb
-	 KYMlUU3G0PH/fqGQl7ewOqnIBwmC9TlNRvYoOFAj5extDCggE1nOYnpsN3KaNYGvFHEpu
-	 SQK4x23kSRsgnafE17V/l8UHJdhs/+sonXIMssrUBs1XLpInUHolKGHMsUu3ovePTGxhi
-	 gfFhiJxIW9plKfwa0kI/CBeLSOJTjeAdcDMRKTA0SUslJ9GZyw/NKz+XHlXVZeLxlpg==
+	bh=IMMQpYJQgKL/wyFwkHUE8Y35CJ5wDb9OnWcrhnNxtK4=;
+	b=g9ujScTsW2Wkxl+tbdentcuMYvwx7Niz32VapyYWNeCgxd3JjTf699ZNLHIzTLTQOzyK
+	 TPq3o3eksJP/1+bmJXXbDmaiU9jTmA8O5RdNKrwA/JrffxlQstE6s8andlTfQrGmBIrRZ
+	 vMdwDJieXXfK1P625KwgmXhSWSBQvRbrg4o/k/mLqJ7MN49QxzQGWCzmpBx9fprTN7goo
+	 AkGH3sLY/oGo3T2qV/60OtItADwi2HzxDFlahAEpNoBQ8vAxyssb0mXqodl7Qrl/7cL78
+	 98TFKQL0aVab3eyAecT5x9683US7/MiuRHVpdJs5817FRv9Nr9zh+5vc7k+mYKcFq9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=kYqJWjdf;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lbjnXfEp;
-	arc=none smtp.remote-ip=202.12.124.158
-Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cUGqnFlE;
+	arc=none smtp.remote-ip=91.218.175.249
+Received: from mta0.migadu.com (out-249.mta0.migadu.com [91.218.175.249])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C6FD606A326
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 02:50:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C6FD606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A2FC606A321
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 02:53:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A2FC606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=kYqJWjdf;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lbjnXfEp
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id F28977A0294
-	for <stable@vger.kernel.org>; Sun,  6 Dec 2026 21:50:32 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-10.internal (MEProxy); Sun, 06 Dec 2026 21:50:33 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796611832;
-	 x=1796698232; bh=NL58EAgyIT6wWZ3YdtHSEJBccw9moXZIQVNVlYMB320=; b=
-	kYqJWjdfBwpMVdhbZoEUuolg+GSBQNXsSmCSHEqsPu9reiLVO9aGEr7hXQP2Ktbs
-	zE6vH7N6ZkGbG0sjB5ik3pkHseB/ARaU7bxP+T6qFFewxw1KW1/CeZxl7NaVs7PG
-	TfmpwhE0WUKfkFToUIAnXkzpIsAuwv5henNVOagyKiIg2fiXFWBMiRXJHCZfNf9d
-	hoBt42T8jkg6GhbVUIS61mj8vicMfAQeg5FLM/1AFkYm7yD/iE0b0obPj6zMfsCb
-	ds+2dBllPnim89XoUxiiNALQwgZCeK+nkvhCyHazkHCUJmIF5mBnTXmlBLWcTFuW
-	tPiGhjc/ddESgNmuB+5RjQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796611832; x=
-	1796698232; bh=NL58EAgyIT6wWZ3YdtHSEJBccw9moXZIQVNVlYMB320=; b=l
-	bjnXfEpP7ZpVgKq/uzGCq10OnJRGWWibIwz9k4RFGPD9QnymtujflhFU5I5jyOV2
-	UJt1pnrLwpnp64rhwLjruQw3jXebrFH7ZRAoNGCcgFLhKgL8WEzli1pi4sdLKXDn
-	SYzyH+q/OAIW4NNKIncjadcUKdFO61ZDF4zTy9MSgo0M+FOsFhHVIVI+1Xr1wSL2
-	0EW9yr7+FUFXSrR733/vGoab62LsjO3nDGLZzOVRKRmvlfuNTzU/SHTJvLiwmWEy
-	1Z3usnhOykpjWScrGlPN7Df6pRdli+ep2y8agtr/FRmE70/3BN35PYnqdwsKnJM/
-	KPDydTE2r/3IvSkUs3kUQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796611832; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:TVY+8E+oJHuadfBB/HdXCo6BluNbLtWuXc4pUrnZyWuOh8Z
-	Y/P1Ih1RVRogWK8pQmavyJ2hN/uLJ8KqVOVjakUwYHeTnCoOZkldjL7O+wenaX9F
-	mUBtpjTL4M6oJmn3Slb2hP6fYVobc4InfVCdzDjbKnyjoD/Q2wd6uIaYxQ5XogH3
-	CpY3jZ7KntPr76E1MpUDFPr1/jUVJDZhOg7LbsrUvNxg9dGNRZwkJcdydWGeguhq
-	iy3s9BB3c6YyeR0OsVI2Q1GRxyM5J0B/yW0Za4Rs7DYjuS3TUyL9ndoapRibu77b
-	tp2ATdNJta12lnu8Wu4Xr1RjxZfmIslFUnPZ6mg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:8m21ZVjkTivKgEJHIPQtdQXkDAQzHlwGLX5hRCQwHIs=:+IyneYqFnsPiFskK1SDCZ76MpKioqxgOLPWoYMBNuWo=;
-X-ME-Sender: <xms:-B4Wa15zXD_zjru1Jmws15yMWZbTI_rkbgMy9UsSt20gAxiawk1R1Q>
-    <xme:-B4Wa1-UIBnyFbo4ig3T3jxGt7q5LJwqdX4KrmAXfL-ZCQUBSFwApIYj3H8VWwptp
-    SoiosVKDkze2U1TM_vdyetjad_q7H3OnBY9fVzHSRqgqiWN4xR1meQ4>
-X-ME-Received: <xmr:-B4Wa3Fe3n1pgXm7Odq7_vHS7mqG29wScwkeeriksRnRUiH6VHj0jp4S6qtEMRMr-AM39p6q5wayKzNwF6Xqt07i16Qtf92g>
-X-ME-Proxy-Cause: dmFkZTFVkQ3BTAK2RzogRSh1cij7v2wob+AfMCMZX2H7Y/BrKJ1n/N8ksrxrw885rYh90R
-    rzsqRYBjmAVDblO44W0d/567qNkevv9ZqGNr2Dtk1OAU2QNJcWzxUIpxUiP+9M/5k+5lnX
-    w6CYNzgxKL8+yfw90Ieb51QIQuZyugO6LpvgrX3AL+ra5Df/PhOQg9+U6rGHnTqH2PmYkg
-    OXw92AAY5P6EOfLPri8qgFCBIY/8A2PupQvrgqebUO0X5MbjUocUll4BxEsiMz9xSOZBOt
-    fFammey8fIv6s5jslpnSIynaoBx+hqwAi2Bo4J9oDhctKELeOmHXSBnV031+tqX6nQNerQ
-    NQVzX9pk3pFCnmIlcCcICTXA6YzJDl58v9+XklhRG90Mm7i8wqaAkuR8LUCM/YrKC0aGnn
-    keEHQ6Q/nwVDPfA/BZXhbiRLrz240jqsrLO2/G18HeJeNCpHi2qoRulCuC+GWpQRrW9nmZ
-    6lK7mFE22Wjszte7d5lJG/28mRhP4L+5EnKe1xtUwTWevasooLzKJP9Sb6x8FIN9raWDAE
-    ZJNPk541udMj4hTCPyrd4CDo/FSuHzDOMXF0WBSzkT3a08dtRTp0wdWUNxh3iTbnVww0rl
-    Vse3GRt18T62eoCqFuzD9iUXaOMccnDc/7wBUrzSio0oMWvTowcX9cGM5lKA
-X-ME-Proxy: <xmx:-B4Wa6Uztkfnerz2MV166QR7Xo7xRbWE9mz6fVruuf_SBEthxrjtxw>
-    <xmx:-B4Waz-k1oCf1oUm4f25h44f_IB8MREIjQMzFbxAQhhJElcuShaauA>
-    <xmx:-B4Wa36ZeoELp3n1G9oA04RrcAwuMpuT39ueu950I1Il9IfW1pd7_g>
-    <xmx:-B4Wa8lQvZTwfvKkfVVrw3OTgNDRir1DEboDGQXTjnNp9ISuUjOASQ>
-    <xmx:-B4WawIIeAUL2EYQuLFgOo_SCRk-xxR8SyB-KPCc9R_Sisno8ij7x1Pl>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 6 Dec 2026 21:50:30 -0500 (EST)
-Message-ID: <09aed2a3-bf4e-43b0-822b-f0dffaa86207@pobox.com>
-Date: Sun, 6 Dec 2026 18:50:29 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cUGqnFlE
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=V5AvP5IJH2YAQbbd3lwe3UndmlXBYIshAXL/oXv8n20=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796611991; v=1; x=1797216791;
+ b=cUGqnFlEW7+1ipcUif37qj6CA2z8rH97W1XYzOxmIUOoCT0xldX4wyy630dqefyxysxQ5lCZ
+ yM9qQ2yKcufL9ElgyUyj7qIr0gnsnmy/MpYqLjqCo0p+0C9NFalwqb2PlvqMRdqPRJD9BiIPIl5
+ KQiSEje6zcAdY9FqEgX0BQkI=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 272a7f10e42a433e;
+	Mon, 07 Dec 2026 02:53:10 +0000
+X-Mizu-Trace-ID: 272a7f10e42a433e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <5373ceb5-3a9c-49ca-b738-7fcb13530f27@linux.dev>
+Date: Mon, 7 Dec 2026 10:53:05 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -120,42 +59,149 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 7.3 338/742] drm/i915/cdclk: Ignore SWF18 in SKL CDCLK
- sanitization
-To: Sasha Levin <sashal@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?=
- <ville.syrjala@linux.intel.com>, Mika Kahola <mika.kahola@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- regressions@lists.linux.dev, hrprv@freenet.de
-References: <1909629e-0e1e-4642-93b1-1996459f7616@pobox.com>
- <2026-12-06-1-daily-reply-0018@kernel.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <2026-12-06-1-daily-reply-0018@kernel.org>
+Subject: Re: [PATCH mm-hotfixes] mm: memcg: move nr_pages on reparenting even
+ when MGLRU is turned off
+To: "Harry Yoo (Meta)" <harry@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>,
+ Barry Song <baohua@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Muchun Song <muchun.song@linux.dev>
+Cc: kernel-team@meta.com, linux-mm@kvack.org, cgroups@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
+From: Qi Zheng <qi.zheng@linux.dev>
+In-Reply-To: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/6/26 1:24 PM, Sasha Levin wrote:
->> git bisect says:
->> # first bad commit: [39fdc94eced6f42fd25c21e7344012262dc743c2] drm/i915/cdclk: Ignore SWF18 in SKL CDCLK sanitization
->>
->> When I revert this patch on 7.3.8, the splat no longer happens.
-> 
-> Ville posted a fix for this, "drm/i915/cdclk: Ignore the DPLL0 override
-> bit on SKL/derivatives":
-> 
-> https://lore.kernel.org/all/20261204231720.922-1-ville.syrjala@linux.intel.com/
-> 
-> It isn't in mainline yet. Could you try it on top of 7.3.8 and see if
-> it fixes the splat on S3 resume? I'd rather take that fix for 7.3 once
-> it lands than revert this one.
+Hi Harry,
 
-I just tested "drm/i915/cdclk: Ignore the DPLL0 override bit on
-SKL/derivatives" on top of 7.3.8 and it successfully fixes the
-splat for me.
+Thanks for fixing this!
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+On 12/7/26 10:15 AM, Harry Yoo (Meta) wrote:
+> When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
+> updates after memcg reparenting") made the MGLRU page table walker apply
+> its deltas to the first non-dying memcg to make sure they are not lost
+> on a child memcg whose memory might have been reparented already.
+> 
+> This implies that the parent of a dying memcg may have inconsistent
+> lrugen->nr_pages[] until the child is reparented. The deltas are applied
+> to the parent first, and then the child's folios and nr_pages[] are
+> moved to the parent at memcg offlining, so the stats become consistent
+> again.
+> 
+> However, if MGLRU is turned off after the deltas are applied to the
+> parent and before offlining the child memcg, nr_pages[] stay
+> inconsistent and will never recover. This also leads to inconsistent
+> Active/Inactive LRU statistics.
+> 
+> This shows up as a warning in lru_gen_exit_memcg() when freeing the
+> child (it triggers even when MGLRU is off) due to a non-zero value
+> in lrugen->nr_pages[]:
+> 
+>    WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
+>    Workqueue: cgroup_free css_free_rwork_fn
+>    RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
+>    Call Trace:
+>     <TASK>
+>     mem_cgroup_css_free+0xc0/0x190
+>     css_free_rwork_fn+0x121/0xfa0
+>     process_one_work+0x98b/0x18b0
+>     worker_thread+0x4e6/0xdb0
+>     kthread+0x314/0x3f0
+>     ret_from_fork+0x5dc/0x770
+> 
+> Split __lru_gen_reparent_memcg() into __lru_gen_reparent_folios() and
+> __lru_gen_reparent_size(), and add lru_gen_reparent_size() to move only
+> the sizes. Call it during reparenting even when MGLRU is turned off at
+> runtime.
+> 
+> Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> ---
+> This was found while testing Kairui's MGLRU-FG v8 series. The series did
+> not introduce the problem but patch 7 made it much easier to reproduce
+> the problem as it exposes a new path (folio_mark_accessed()) to the race.
+> ---
+>   include/linux/mmzone.h |  6 +++++
+>   mm/memcontrol.c        |  1 +
+>   mm/vmscan.c            | 68 +++++++++++++++++++++++++++++++++++---------------
+>   3 files changed, 55 insertions(+), 20 deletions(-)
+> 
+> diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+> index 72ffb2959c4f..81d751ce2466 100644
+> --- a/include/linux/mmzone.h
+> +++ b/include/linux/mmzone.h
+> @@ -680,6 +680,7 @@ void lru_gen_release_memcg(struct mem_cgroup *memcg);
+>   void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid);
+>   bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid);
+>   void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
+> +void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
+>   
+>   #else /* !CONFIG_LRU_GEN */
+>   
+> @@ -731,6 +732,11 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
+>   {
+>   }
+>   
+> +static inline
+> +void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
+> +{
+> +}
+> +
+>   #endif /* CONFIG_LRU_GEN */
+>   
+>   struct lru_cost {
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index ec5acc3f8303..37cfb0620849 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -313,6 +313,7 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
+>   			lru_gen_reparent_memcg(memcg, parent, nid);
+>   		} else {
+>   			lru_reparent_memcg(memcg, parent, nid);
+> +			lru_gen_reparent_size(memcg, parent, nid);
+>   		}
+>   
+>   		objcg = __memcg_reparent_objcgs(memcg, parent, nid);
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index a44cdbb30569..63bdf6900aff 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -4725,6 +4725,32 @@ void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
+>   	}
+>   }
+>   
+> +static void __lru_gen_reparent_size(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
+> +				    int zone, int type)
+> +{
+> +	struct lru_gen_folio *child_lrugen, *parent_lrugen;
+> +	enum lru_list lru = type * LRU_INACTIVE_FILE;
+> +	int gen;
+> +
+> +	child_lrugen = &child_lruvec->lrugen;
+> +	parent_lrugen = &parent_lruvec->lrugen;
+> +
+> +	for (gen = 0; gen < MAX_NR_GENS; gen++) {
+> +		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
 
--- 
--Barry K. Nathan  <barryn@pobox.com>
+Do we need:
+
+                 if (!nr_pages)
+                         continue;
+
+With that, the common "this memcg never had MGLRU pages" case is a pure
+read, and the redundant lru_gen_is_active() evaluations in the loop go
+away as well.
+
+Thanks,
+Qi
+
