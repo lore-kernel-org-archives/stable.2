@@ -1,100 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796657480;
-	b=Wu05kmjBi5yyLrvPA0buuw0l7aZZtQcRBtkOulB6O1NjyUk12ohUPn58t1hHgzPJfPI5
-	 Fb8vFy1frWU5km2zSR/8hhdpY06tPGBRTIB3tQYN60ToYVw4BkU97UlG6l3tjwfV64MCr
-	 eoDn3ORzTQtruzHACRmBHJPpkvJb31AE7Mq/R4A+DtEEzjEm+cTmGBJ9zVHyzf9n3LJeN
-	 R1tueXLg+FdgNhnGQ88exiLF2FMh3cUEJlzBdP5T7yk6OpxdSbtiPZIU1DvuG9Q5HvQrn
-	 tDnwPYF43pMOT2OmQIDBrPpGIy11ZFFmfJOgrx+6/PeC/yy8jW5HtLf5hhc6LArAdYg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657480;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=utvhWFrGeLyjPiEyV3gyWGhTOY/1yTTsyb0XULDx/sY=;
-	b=14fUKXDbEiz+z9Hf37pyPXhV5T4W0k3NRYhARcdVq6YrRrf2caXRw73fc8r9UG8Uawj7
-	 P2l6vNzFPNHqKAs8tfzYUqm92imiak5aJVSZs0SgK+DF1xD293appWpRRzZAsvJgdcZHs
-	 20V2vV8cN6wwwgKsJHTZ93v1dlGN30HLH657P0y9oQxABW7xy7/Knc9YIJz4qbj79bOng
-	 eDyvj3uJh3vUEZsz40Pa1j5PrjGmdf5PcW+xL0rDaJ+JZ7qaEbLmcpJqeYB34IPvmVn0r
-	 OXcl94ydrpT8iRxYnvcMVwxDQ1aoTLLZUABfxp4jjggKDTl85jhma1IJp5nYGKxpBxg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gu3UOK0q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796657538;
+	b=f81fIOoT9q8zBgE8pOFQiYqoxdx8iTsittTONmFD46MiuI8S61gm5gPK+6r8lF8Wprm+
+	 F4oDijGupF+bqJ+NTUp+5QExhcpgVXNdhtWRoJLpjkL3deWAF9xQct/0OK1WA9AWwU8VI
+	 GlbknN6As9nSq5FxZpZUHIdArYPzUu2MS/trRFq5L0Zy+GPLtCqhQ0GoT3XBJLwgLiTwW
+	 PF4tG/xE+2Hbc6U0vRH6gZ4tva+VP0yh32XvDoBXSJEdQRE39zWGOD47YHEPx0ofG0ifc
+	 fSWuQb2IUGxNHcntZUT/lZezfq1+JRc29RGTjhgmtFabHI5RElKmIDRVD5hr5mbAOuA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657538;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:X-Rspamd-Action:
+	 X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
+	bh=J+klfDP780+FP6JYSck5olqv0ikLD55tqgbXjJncvOE=;
+	b=tYafpgcMRJ/stBOMfHYqSZ99ZVpuZ+DrY+f6sSOS/OUgAhGMzmDQSrYByAuA7ohu4ijF
+	 U9AscRXDVtYKccvszxJIG1fNcxkJ0ReIQsdWMz95BpX6L4Mk/El8q5/YVeSNh0lt0gRXT
+	 O9BpjNgJ5uVmDLZt4WxMYOj7kgUV58ll+KJQ7APv6xW9ZxMpN9l0+KZiZl7NjP+qcE75C
+	 BcDRURKe57lPh1bStzbzMUOtwC9Uwgc3AmkC5o7KNQ9yMPnDxSIelRZXeyd4kg5r3+Ep7
+	 aM5r0rvMk7Mrfh82K9Hs5bHF34c4zwpL+ItlZYpY415jJpQfngoafj+rnEzILdfXLEw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=GPRykAAq;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=GPRykAAq;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A15E606A691
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 15:31:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A15E606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40B30606A6AD;
+	Mon,  7 Dec 2026 15:32:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40B30606A6AD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gu3UOK0q
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso4612943a12.2
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 07:31:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796657473; cv=none;
-        d=google.com; s=arc-20260327;
-        b=R6uJndJbEj2GflxO665UOxyxLEsM2/xlDUkI+TluKH0W7Xn4e4cPKcAxp0NDlBj3CD
-         GocEdchnlQEcjcBD/pSdoI5dWeURR+JKCods0HT9MnET/5gehTWJlW4K5upiuYdfGJMh
-         3MdKUHDjlnMth1objsqsyJu8AOnUhTSHiihsABxdjVrsao6bCx/QiF8utoWIVxh3qw26
-         vZl3OQqrT4Cec2Y4wwOp24TMfisFvgCv97QUqH3HwSphLX12vSIIyUptc92Q0FMYNr9v
-         z34UHPItGmYvNF2zHdzDrkuna3dSGRVuQ/F3zyp0vhEY+1uO+3vw2RWnXKA0qYboZOKL
-         oGpA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=utvhWFrGeLyjPiEyV3gyWGhTOY/1yTTsyb0XULDx/sY=;
-        fh=xitPzrlFeKaOM/gUGTuMNwNchktEFY7vPfkeSHjXH0Q=;
-        b=DAxM5YDotmg4pbXSgERxXJcXVOkJkboQcObB3GWFG17/wTMwbwZPCUVzrUGP2Jfy1o
-         6XLUqapBfHMWbrDNSLwgfoOf1eLcI0JHBXlRsrjoufvxS4UypFfjrhk1uvx05RFsAOJ4
-         +LuL1fZx82CrPkkV0UNLBKrdt/EqUEGT/uu8muGnzab0iE0oCjtlHqL5o3003ui+pHeP
-         ieD5olrqSL0Ba+H2QXX/CWNUjasFl+1zTZT7rWgy5Rj/O2eZMqI2aZZcXVXwVgZBeuSl
-         WCc7qShODGAB+e+h7bifTMAWL3D+uZyDyKY46X+sIDJMe91ukoJOyvJT0fpo3TEju2PW
-         2pag==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796657473; x=1797262273; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=utvhWFrGeLyjPiEyV3gyWGhTOY/1yTTsyb0XULDx/sY=;
-        b=Gu3UOK0q3xookYu2uT180H8T8TnBJ6cunxOB2Yg7zPgmS1H3V4+RIk9H/oRpmKWpXt
-         ox2q2hxMWrG2uHOrLNq53Mm6ouZap1JecQOH5ZVd9xkoqJcL38ybkSrhZkO1olB9+t41
-         miTG6bb032EHxB8/FmF9pwi5J3k4DVlX44lwLzH1QKu67vOd68vyqbLOKmb16UROgQiZ
-         xSpVpyqeZ9+bhrzkn0PD9DWTSs/bcFDVL1TPpXIoUQFqIcP9z14EeeS5VWj0DiNjVpDP
-         hnNbuwf2YHGQxwO7c+Dc21VWiqerDS0qzyVQNna/ptJsyRLgsYA+rAfEa/+XtpiStr+f
-         rRvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657473; x=1797262273;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=utvhWFrGeLyjPiEyV3gyWGhTOY/1yTTsyb0XULDx/sY=;
-        b=mbo294DDshRwZYnkKbgiQkBs9PcEG2gUscxNoghkxeN8MqO0xCxkhbJElzd/aLNQkv
-         RRTSuaklWsXNe4cFy9I1n4VC0jzpXtFLQOFgEiIQVKWDg2qMcmrrXxeoJVmEX7sENg7O
-         1hEl4Piahx8Ew5qkmFQ9YTPyigoPO3LMPnEnQ8Kwi0Q+yo4l2y4SYhyhBa6H7qPSk3Du
-         xYjini+pa3gwUozL+pOCRSLUKxVvVEqXJBHm2Ijd2SNU6Z5etA7QA3TW8DIwagLMU5Xo
-         xtCA0XvOshW/rCGKBa3tdjF7/oNdxQz8LiNLAZUdVaqwHwqBZIxZKwzNzczBzQEeOg1S
-         N3PQ==
-X-Forwarded-Encrypted: i=1; AL+hErF9Hl5761PimppkiwNuRQaYwPVTQIz/Qd6oJ64+YCtTUAoOI9YiIy9HSKb8Qy5C5Ah9N0g73Ng=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/ZlT97/96QExH11gSLbVSriUjLm3cWF3RhpwCefRRsHxWf6I6
-	exnSc7Iplanmn4XolHDDo5+KQLNjHSo967q14zMhSHCX8+wq9YtEdAJSnFxaxEfDJi9FPFedGzl
-	lVp7OhmxaeybMlbhdrI3Xk5pyKofI3zI=
-X-Gm-Gg: AZFdTZeVfP4ZARRZPZPVEhwCl7r47hzJ5GNS3C231dmVzdX93OZJT26nMyRQ6swcEEg
-	kbHNRUh84vPdWnzf5k9xArAyBnoa+g+fTGZdDxU418moh3KFwUp2dV7dYsYkih6a0UlQF+seKHG
-	zlcgYcZB1a/lHHv8FUsmiJQMYarPFeTnC3aMv4tOSck9jPDbUBulLBj/aXBHSlMPf/uPi4gCRrz
-	rvDgbhYAneJ2UgXpSGa36onFxnaXevs1vdSMwM4mm/h3h5HTzO+RI4tflD+ALzc5TZCqtFOMung
-	ZlzPUfWXWdRergZTZ7CFUANc+o9jEN4vH/iieTXS49vRjLpdJ8gPLHPyiiXO/SYvXrt+oH7Z0c1
-	LGJIWHlEdudHy0q6KFFOl2cmeiooBzyaApnAM2NtWKjNN1HQCsokgX9So7W9SvIbjJs1mw/dSe+
-	WavOk+ZMjKOKJZoJUFpy3NrSZBiV9H4yqofkSVOBLiJE2RB6SRpg==
-X-Received: by 2002:a05:6402:2713:b0:6b8:7e86:3e90 with SMTP id
- 4fb4d7f45d1cf-6bcc2254933mr6524952a12.38.1796657472425; Mon, 07 Dec 2026
- 07:31:12 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=GPRykAAq;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=GPRykAAq
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 460952210E;
+	Mon,  7 Dec 2026 15:32:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796657535; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=J+klfDP780+FP6JYSck5olqv0ikLD55tqgbXjJncvOE=;
+	b=GPRykAAqFBckUewtmzola/tgwvoEmS8b/7zJSDc56qoo+BuEWpe+zks/otrdpGUaeQubjE
+	o18UTXRt7LZ8JoLZsNUpcqtXU1sHaEd7iCr110T2fQ77ohnhgHRaERVvi9T7rDzw4UZ8m9
+	Hwbi98dDD9/r8rgAXHfA4AOXOd+YOb4=
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.com header.s=susede1 header.b=GPRykAAq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796657535; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=J+klfDP780+FP6JYSck5olqv0ikLD55tqgbXjJncvOE=;
+	b=GPRykAAqFBckUewtmzola/tgwvoEmS8b/7zJSDc56qoo+BuEWpe+zks/otrdpGUaeQubjE
+	o18UTXRt7LZ8JoLZsNUpcqtXU1sHaEd7iCr110T2fQ77ohnhgHRaERVvi9T7rDzw4UZ8m9
+	Hwbi98dDD9/r8rgAXHfA4AOXOd+YOb4=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E0BF8137AC;
+	Mon,  7 Dec 2026 15:32:14 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id miTXLH7RFmtUKgAAD6G6ig
+	(envelope-from <jgross@suse.com>); Mon, 07 Dec 2026 15:32:14 +0000
+Message-ID: <acb6c49d-a22f-45f7-b475-52104c80a92d@suse.com>
+Date: Mon, 7 Dec 2026 16:32:14 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,45 +82,177 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
-In-Reply-To: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
-From: =?UTF-8?B?7J207ISx7ZiE?= <ihopenre@gmail.com>
-Date: Mon, 7 Dec 2026 22:31:00 +0700
-X-Gm-Features: Aa3M54rZe2OWJsGpute8yxiYytYpZgr6cnnAbDg1OEfj-8PjPZFHYP1VSFUuFAA
-Message-ID: <CANTrAmxg9CGpJMB3pmEPvYvtUSF6kqkSQGdFxbzsLbhTGFSU9A@mail.gmail.com>
-Subject: Re: [PATCH v2 0/4] landlock: serialize TSYNC without exec_update_lock
-To: brauner@kernel.org
-Cc: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	torvalds@linux-foundation.org, stable@vger.kernel.org, mic@digikod.net, 
-	gnoack@google.com, oleg@redhat.com, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] xen-pciback: Hold the device lock when initializing
+ seized devices late
+To: Praneeth Balasubramanian <praneethb2002@gmail.com>,
+ Stefano Stabellini <sstabellini@kernel.org>
+Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261204185143.1688493-1-praneethb2002@gmail.com>
+Content-Language: en-US
+From: Juergen Gross <jgross@suse.com>
+Autocrypt: addr=jgross@suse.com; keydata=
+ xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
+ ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
+ dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
+ NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
+ XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
+ AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
+ CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
+ mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
+ G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
+ kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
+ Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
+ RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
+ vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
+ sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
+ aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
+ w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
+ auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
+ 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
+ fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
+ HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
+ QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
+ ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
+In-Reply-To: <20261204185143.1688493-1-praneethb2002@gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------1Ch0LFHE2RZN5YI8k8JBRA08"
+X-Rspamd-Queue-Id: 460952210E
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-13.34 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SIGNED_PGP(-2.00)[];
+	NEURAL_SPAM_LONG(1.16)[0.330];
+	MIME_BASE64_TEXT_BOGUS(1.00)[];
+	DWL_DNSWL_LOW(-1.00)[suse.com:dkim];
+	MIME_GOOD(-0.20)[multipart/signed,multipart/mixed,text/plain];
+	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_BASE64_TEXT(0.10)[];
+	XM_UA_NO_VERSION(0.01)[];
+	MX_GOOD(-0.01)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	FREEMAIL_TO(0.00)[gmail.com,kernel.org];
+	MIME_TRACE(0.00)[0:+,1:+,2:+,3:~];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	HAS_ATTACHMENT(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	DKIM_TRACE(0.00)[suse.com:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:dkim,suse.com:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -13.34
 
-Hi Christian,
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------1Ch0LFHE2RZN5YI8k8JBRA08
+Content-Type: multipart/mixed; boundary="------------CylZtJx4JfiuIyptg7sgoB8u";
+ protected-headers="v1"; hp="clear"
+Message-ID: <acb6c49d-a22f-45f7-b475-52104c80a92d@suse.com>
+Date: Mon, 7 Dec 2026 16:32:14 +0100
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] xen-pciback: Hold the device lock when initializing
+ seized devices late
+To: Praneeth Balasubramanian <praneethb2002@gmail.com>,
+ Stefano Stabellini <sstabellini@kernel.org>
+Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261204185143.1688493-1-praneethb2002@gmail.com>
+Content-Language: en-US
+From: Juergen Gross <jgross@suse.com>
+Autocrypt: addr=jgross@suse.com; keydata=
+ xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
+ ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
+ dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
+ NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
+ XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
+ AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
+ CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
+ mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
+ G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
+ kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
+ Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
+ RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
+ vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
+ sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
+ aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
+ w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
+ auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
+ 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
+ fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
+ HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
+ QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
+ ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
+In-Reply-To: <20261204185143.1688493-1-praneethb2002@gmail.com>
 
-I applied v2 on top of mainline 20eef29b7c84 (tsync.c and tsync_test.c
-are identical to your base there) and ran my original reproducer again
-(x86_64, KASAN, 2 CPUs under QEMU/KVM). A uid 1000 process calls
-landlock_restrict_self(TSYNC) while a sibling sits on the parent side of
-vfork(), and root reads its /proc files during the wait.
+--------------CylZtJx4JfiuIyptg7sgoB8u
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-Unpatched, /proc/<pid>/stat, io and syscall block in
-down_read_killable() until the vfork child exits. With v2 they return
-right away while TSYNC is still waiting, landlock_restrict_self()
-returns 0 once the vfork child exits, and there are no KASAN or WARN
-splats:
+T24gMDQuMTIuMjYgMTk6NTEsIFByYW5lZXRoIEJhbGFzdWJyYW1hbmlhbiB3cm90ZToNCj4g
+cGNpc3R1Yl9pbml0X2RldmljZSgpIHJlc2V0cyB0aGUgZGV2aWNlIHRocm91Z2gNCj4gcGNp
+c3R1Yl9yZXNldF9kZXZpY2Vfc3RhdGUoKSwgd2hpY2ggY2FsbHMgX19wY2lfcmVzZXRfZnVu
+Y3Rpb25fbG9ja2VkKCkuDQo+IFRoYXQgZnVuY3Rpb24gcmVxdWlyZXMgdGhlIGRldmljZSBs
+b2NrLCBhbmQgc2luY2UgY29tbWl0IGYwNmUwYWQyMjZmZA0KPiAoIlBDSTogVXNlIGRldmlj
+ZV9sb2NrX2Fzc2VydCgpIHRvIHZlcmlmeSBkZXZpY2UgbG9jayBpcyBoZWxkIikgaXQNCj4g
+YXNzZXJ0cyBpdC4NCj4gDQo+IFdoZW4gdGhlIGRyaXZlciBpcyBwcm9iZWQgZm9yIGEgZGV2
+aWNlIGFmdGVyIGluaXRpYWxpemF0aW9uLCBhcyBmb3IgYQ0KPiBkZXZpY2UgYm91bmQgdGhy
+b3VnaCBzeXNmcywgcGNpc3R1Yl9zZWl6ZSgpIHJ1bnMgcGNpc3R1Yl9pbml0X2RldmljZSgp
+DQo+IGZyb20gLT5wcm9iZSgpLCBzbyB0aGUgZHJpdmVyIGNvcmUgaG9sZHMgdGhlIGxvY2su
+IERldmljZXMgdGhhdCBhcmUNCj4gc2VpemVkIHdoaWxlIHRoZSBkcml2ZXIgcmVnaXN0ZXJz
+LCBzdWNoIGFzIHRob3NlIGxpc3RlZCBpbg0KPiB4ZW4tcGNpYmFjay5oaWRlPSwgYXJlIGlu
+aXRpYWxpemVkIGxhdGVyIGJ5IHBjaXN0dWJfaW5pdF9kZXZpY2VzX2xhdGUoKSwNCj4gd2hp
+Y2ggZG9lcyBub3QgdGFrZSB0aGUgbG9jay4gQSBkb20wIGtlcm5lbCB3aXRoIGxvY2tkZXAg
+d2FybnMgb25jZSBmb3INCj4gZWFjaCBzdWNoIGRldmljZSBhdCBib290LCBhbmQgdGhlIHJl
+c2V0IGlzIG5vdCBzZXJpYWxpemVkIGFnYWluc3Qgb3RoZXINCj4gdXNlcnMgb2YgdGhlIGRl
+dmljZSBsb2NrLg0KPiANCj4gVGFrZSB0aGUgZGV2aWNlIGxvY2sgYXJvdW5kIHBjaXN0dWJf
+aW5pdF9kZXZpY2UoKSBpbg0KPiBwY2lzdHViX2luaXRfZGV2aWNlc19sYXRlKCksIHNvIGl0
+IHJ1bnMgaW4gdGhlIHNhbWUgY29udGV4dCBhcyBvbiB0aGUNCj4gcHJvYmUgcGF0aC4NCj4g
+DQo+IFRoZSBtaXNzaW5nIGxvY2sgd2FzIGZvdW5kIGJ5IGEgc3RhdGljIGNoZWNrIHRoYXQg
+dHVybnMgdGhlIGxvY2tpbmcgcnVsZQ0KPiBpbiBhIGZ1bmN0aW9uJ3MgY29tbWVudCBpbnRv
+IGEgQ2xhbmcgY29udGV4dC1hbmFseXNpcyByZXF1aXJlbWVudCBvbiBpdHMNCj4gY2FsbGVy
+cy4gQ29tcGlsZSB0ZXN0ZWQgb25seS4NCj4gDQo+IEZpeGVzOiBjZDlkYjgwZTUyNTcgKCJ4
+ZW4vcGNpYmFjazogU3VwcG9ydCBwY2lfcmVzZXRfZnVuY3Rpb24sIGFrYSBGTFIgb3IgRDMg
+c3VwcG9ydC4iKQ0KPiBDYzogc3RhYmxlQHZnZXIua2VybmVsLm9yZw0KPiBTaWduZWQtb2Zm
+LWJ5OiBQcmFuZWV0aCBCYWxhc3VicmFtYW5pYW4gPHByYW5lZXRoYjIwMDJAZ21haWwuY29t
+Pg0KQWNrZWQtYnk6IEp1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT4NCg0KDQpKdWVy
+Z2VuDQo=
 
-[poc] while TSYNC waits:
-[poc] read /proc/143/stat: returned (exit 0)
-[poc] read /proc/143/io: returned (exit 0)
-[poc] read /proc/143/syscall: returned (exit 0)
-[poc] read /proc/143/status: returned (exit 0)
-[poc] read /proc/143/cmdline: returned (exit 0)
-[poc] landlock_restrict_self returned 0 (ok)
+--------------CylZtJx4JfiuIyptg7sgoB8u--
 
-tsync_test passes 13/13 including the new sibling_in_vfork, and the
-Landlock KUnit suites pass as well.
+--------------1Ch0LFHE2RZN5YI8k8JBRA08
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
-Tested-by: Lee Seong Hyeon <ihopenre@gmail.com>
+-----BEGIN PGP SIGNATURE-----
 
-Thanks,
-Lee Seong Hyeon
+wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsW0X4FAwAAAAAACgkQsN6d1ii/Ey9y
+gwf/Y9YZEmeE7Shz/8VZzvxOg+662iUIRippdrjLVBdzr//YsphEycUUYX6GOdx0b6IUmWvAUpH5
+/031CHgNtZa/1iw8CXy3PQKuGKNxrkhQuZCya/jbp0OhYXHKLnuWJGodQNJ99pCZDVOe+L4SqIf/
+/+URf47fR7o0WZnJpIl+IeM3Vx0/oBlYHQ7XHUbuiBXC7QCQfIXyxGtlznIiyti4/1EIjCM7DJji
+QAX7hDZ6kmqh3i0mSD3y/u0jPjfd64CMlBg+cHg3nMg1U/KBsoNV1cDfBeNwgqPlqaCNDVBVPV7Q
+DlDjooeDDxeXzCMvcAw0EXewTODO5l22J2Xj8a1XeA==
+=9mNf
+-----END PGP SIGNATURE-----
+
+--------------1Ch0LFHE2RZN5YI8k8JBRA08--
