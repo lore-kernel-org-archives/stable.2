@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796640882;
-	b=oiIqHZBUrUaU2griKo5wGlXacjR/A7P2rkH8Ei6kSNVRlE6iZ2JmgHDR1ntLITlnIiqY
-	 Xehg+yRCgFxSrfa+ft8YcMSsHTbjJ/PPilRuDduP6qPsYSnLCGrCTEJv+8y+pyyljfCIZ
-	 iqETcKqd6gZYUFo9JICbZiRwFkUlV0UIqg+LKo3WTXij+vzemTuxe5ik5CRbLNwkIFezv
-	 Q2SYqmU9+crKZxasY4xEue8ymw7olC0L7KfjcLASEm2XSlAJUw714gZz6pLAsCj4t5vvJ
-	 klHUSXGSmidvsJjwY2BbdmYsVw9hoBVPNfYrJtdbL0CJC+QzphG5cr+e0XFUo32ABdQ==
+	b=wtUFEcXP4mxSnJfqJW8WwCJ9LV0EQcAqo5afUK70Aqbas15UC2cAgu4l7YdTWfMiFwbL
+	 PI8DuadPm4m+HTMA7Dt3Df46g8R7IUq7XbdpihDBB2xVfjLjJAXo712kERCEeChUXyYkn
+	 jhBHabGiNsvJx//QJh3MS50QJ9Jy0AOoE1+NKkmmEp0qzoOOv71FbjLjSKZ9bU6D5l0s6
+	 r43UyZWiNx2kRyPIS8I9Y+m4VJdMvKE70r2kbtI9t9J49FgR/uSgS6EowzUyEb/quFNMx
+	 yflGHcBEwvKLEWpH6bTE0dkQWrJcTr/Q6CJ0/BPVv5ILs4BKroJP6kGLJSAzdivLQ1g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796640882;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=MXWuJjEIt4xW6FSQI9KySe0ILXJDyJ7KA1qFhaDlOeo=;
-	b=VV+CfEx7bnISPPOAUuElqkhk9czRlfyqS/gK1MiLAp98EoVtFjZAWG4mZnucLCV5sFFn
-	 g4HzLCSVY/hjL9wgE3JXXGtKJtyaKA1Ulgf2Ikn7EAGJXhx/7X4M9+GIn6EqMLBqgKJ+W
-	 FalyWWak1wH3oeKA6BeFe1k7BynRV6zqQH3yWGkoZLfsDxfSAN9gzOejGyQvT8Y+VMA8M
-	 G/fMc9SiR7KILnv33R8i2u8eu1N2YePLnQCfuFily9B1wzyYzkp3KRFYR/+WIbA6V/FGC
-	 Yqx9BlfMC3INCpMsxh5DDydMXcGEMU3yz6t4iExEJS/+mkvdu3WKEpCH6hB2PibA21A==
+	bh=696DBPrYd+ocQxJFBJ/aS7QcKkMqZQsUdkYfCukQwGk=;
+	b=z+ra1D1GzK7D/j+SURC41FvzmK3+oXZym8niNxv4WX3RBknRWqHIRInL9PUn29zOz0Gx
+	 cmHaBb/Shx/00asCSsK/76DLGgxEdZ+slVhdk4e3MzY5KfQF5wrWYwTkBmuyX6bgCSyVE
+	 DNN8Hmqeh/t0DQ8UwENl6e3p4aVmeIeGhQuupIFUEzLjsBvvh87dfiZAfVbNvXKZwD+PF
+	 4eMaxlrMwGqNsH3dlBiNw1iXChsd+ZOn0ii1/IsnSttsIxQBdhZ+tVVHz6NEOy/sIgu2J
+	 66JKr/ipYapBTal5L7VH7X9yHpT4ogsiHsnYC6WrW3reXqLpOaYZO0p4Ro9/gVMpPSg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f2ewQil/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/SppmtR";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA97606A322;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA12D606A326;
 	Mon,  7 Dec 2026 10:54:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2ewQil/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/SppmtR
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796640882;
-	b=blxhjDIcXX5IOgRIz/0ZknDVE6W2JAEAu4zX7PwVBRgIGAs1rtzNrhqRaR9w4Umw2ZWO
-	 PnH0xZaDclhqrLpvfixBZQKPS6z+DSoRfhSGVNUkXoJZMja/PaEJG4UzAKOXUv4jk3/Yf
-	 1v/8zsYG3/MumR7vcQWQBvChCARAinFYBuZ4QZqs6YoWTS+I2cYoC6ze6RVYLp3NqdJ4G
-	 4oiaK2a/ARLFGt+7H54mtqy+zF2Yq1bhxVb9+IdfadWTuZu0PHuJRkkVBGTDceXX7/N26
-	 eaqFeY5zpXcTkzut6yRgL1dTDJ1WgIS5iHCfuVgb1mWx8DnUuRuW7njUzEfNQf7w9SQ==
+	b=KRR9aRLhZTmvgIJclVrOFDffkJxfy6oJ6OqrKDaCs16R6dE9RvNUV+zDJ8YxKFmTYFNk
+	 lxqqyfrlPTbbZOLtl58v+AOM5aSq3SM9YoaNKmn41V21mrN2w4eR9zY75WO05M+fc4PXo
+	 uTa+P7QZWlfF/DyJy40Oz4d5S1fIIzG+AOZx6NfRolAPEFTKizp/EUwUpb/Utthhmzp8h
+	 /uhZZRQkgZqYa2k2eXZUs0EJsGqn+OeF+n7dGHp4Bpqzq/zkpfUdgguUQcxQsTrWOXmYY
+	 r2mynq4PePB5dDb1DvWlBie+l/sjVDXit+FvcVhrTM6geZ/ke/kKs1WFEcQlQseaZyA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796640882;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=MXWuJjEIt4xW6FSQI9KySe0ILXJDyJ7KA1qFhaDlOeo=;
-	b=Cfk3Pu0MeKFF/90qWAixU+ZWKamsuSvbAO69H8OpnyKTonZVPZWeo1iefkdig9ZeIehz
-	 ZngX2ZKyk7nVj7mng8VI2dMdNPrc9XEqnVCkzhTJ9DCfoCSVm72gC2amncWKBmQfr1OKf
-	 wLmPTnj2L362IkKr7D96pu+U/lXXLtpKdgsP3y09/5DRKWZZi5KvBtFMmnJjTZNO4YV2M
-	 IVZh7EZrt/v8Ci3vLUypScHN0PzUH2lqWuc4mPXFRKgW8uG1YQpKBquowTxsbBjkevNRx
-	 BL5gJhbdExsMzOBFIffh0VKMFW8zxzZqPcHniHlA7z+/0a8Hh6dXHSGBaifSi+MfWbQ==
+	bh=696DBPrYd+ocQxJFBJ/aS7QcKkMqZQsUdkYfCukQwGk=;
+	b=FMIVCfEBQBx6QfRDTs+HgmFRj1wZ30wr6l2XfjJ83HLdqO/YuBzTXzXBTNbq46AqJ21B
+	 h5j3oyLmd5EQXHwkGOJ10YDRzJL3z/4VBnbHjuHkMQkxnuZn50+AOUgC6bKAWeDKwMpUp
+	 xbeZstKCjxgeYwscH1mfVLEzaL8JlOF5qib6TJIJI1Y3UKpZLfr/idPOb+FdSl7n18frR
+	 VfdRceHem7qzarCMmTQOyNViYi8J4Cy0xUON29AblL9sY3tuWsjZZSS6+xa+sCTh6lVZV
+	 duwdLJm4yfsJ+Wf2/Us2UEulJajv9bwlgIAWEi34pnvnh38fn5UUfj9qwBcVJo09wPQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AC1FA1F00A07;
+	by smtp.kernel.org (Postfix) with ESMTPS id D72541F00A10;
 	Mon,  7 Dec 2026 10:54:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796640882;
-	bh=MXWuJjEIt4xW6FSQI9KySe0ILXJDyJ7KA1qFhaDlOeo=;
+	bh=696DBPrYd+ocQxJFBJ/aS7QcKkMqZQsUdkYfCukQwGk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=f2ewQil/DrgQ5Kbu8s0oYZra4yCz4SpgzUidheE/2mRGxghKb8GWcNc4obE7ptuSZ
-	 Uw1yiwv/yM2uc9f0XqUHboIkKcn/mbwM0uTv98ViQuYOJhlDoJ7LaLYvqTD/mZSOQV
-	 4NrFDHdDPbpy+3T6p2lSu/zDZ2lIACnkQmWlGWoQea+nEqsz+hZpMkejj2WuzfB8b5
-	 azsFaJQchj4vUdLLdLHwf76sJWT/nIaU+IY7oQx06JUlKZJLwUJV9N8QqCgI8ue78x
-	 FpQocfqkB9ibv5DkWwcHF4PAAwG9MVrCSjKPizNd3skS3mu7OJOreg1wzptU3y9gFa
-	 3rWfPWHYHNyag==
+	b=A/SppmtRqFNR1LL4Xmi3v+4vHbv7nmj6D8HI+NMhMbQjkf5dPLxLVYsys59Ql8fHl
+	 NnbTBh8TyOq4zOQIdz7BLSKr07a7ZzRmfzYHRG9nb1LLPFr26fF5uH78DjLjN2eBW6
+	 P54vHKnjBv0s0lGyftfQh/C4PvNbBBQ7Ts12HI2/U9sqGeLXTIxPYPZMSeyxptWRf9
+	 s08p7djIhHLWhRdFDPpf84FXDnmDH0eLvulsOt8ity4p/2Z6kiCE2pgEjPXAF0pJXu
+	 NgCA/eEtDAAal291XkvKPD4B7luOS+3miLLAJaO1u9yVbqNQhyNfU98DY+itmsEN/X
+	 yAzioUJ8MzjUg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3BFA650C5B;
+	by lkml.kernel.org (Postfix) with ESMTP id 6730450C66;
 	Mon,  7 Dec 2026 10:54:41 +0000 (UTC)
 From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
 To: bleung@chromium.org, tzungbi@kernel.org, abhishekpandit@chromium.org
 Cc: jthies@google.com, akuchynski@chromium.org, groeck@chromium.org, 
  chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org, 
  stable@vger.kernel.org
-Subject: [PATCH 1/3] platform/chrome: cros_typec_altmode: drop lock before
- typec_altmode_vdm()
-Date: Mon, 07 Dec 2026 18:54:40 +0800
-Message-ID: <20261207105439.380-2-luob87709@gmail.com>
+Subject: [PATCH 2/3] platform/chrome: cros_typec_altmode: disable work on
+ altmode release
+Date: Mon, 07 Dec 2026 18:54:41 +0800
+Message-ID: <20261207105439.380-3-luob87709@gmail.com>
 In-Reply-To: <20261207105439.380-1-luob87709@gmail.com>
 References: <20261207105439.380-1-luob87709@gmail.com>
 Content-Type: text/plain; charset="utf-8"
@@ -93,11 +93,11 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796640879; l=2832;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796640879; l=4058;
  i=luob87709@gmail.com; h=from:subject:message-id;
- bh=+w4h5hmEWDxaBHjEykGHrLpBAUHvp+tVFip1+MJutQA=;
- b=10tfVU4IWFLxrYnihK8V+g+Vs3CVn201PiVms4PVbVRtmG4AVyVdT28bgOGMfWHRDMFuo/+sP
- HI4c5H179T+CG1C2RczkoH5bzagPwgWOr9JRaaZVNI5y02ZipkwN7sp
+ bh=ksnyFMYIZrRs7h2SUdevt4dgYQUNBqjfjL08IqW7Ttw=;
+ b=C1RifRpJARRCylwpA2gAOIKB1AeQwi6YDGX9OsOrNboznkLblk6pAmaOTYn87pnZ5XLEPy8na
+ b5UiElmb/yfAW48Ha0wwnvw7juhRciFYPaw95nqq4fEb61oeXOxbU0j
 X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
  pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
 X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
@@ -107,80 +107,109 @@ Reply-To: luob87709@gmail.com
 
 From: Bin Luo <luob87709@gmail.com>
 
-cros_typec_altmode_work() holds &data->lock across typec_altmode_vdm(),
-which invokes the partner altmode driver's .vdm() callback (e.g.
-dp_altmode_vdm()) and acquires &dp->lock. Meanwhile, dp_altmode_work()
-holds &dp->lock when sending a VDM via dp_altmode_configure_vdm() ->
-typec_altmode_vdm() -> cros_typec_altmode_vdm(), which acquires
-&adata->lock.
+cros_typec_register_displayport() and cros_typec_register_thunderbolt()
+allocate driver data with devm_kzalloc_obj() on &alt->dev and initialize
+adata->work with cros_typec_altmode_work(). That work item is scheduled
+from five functions (six schedule_work() call sites):
+cros_typec_altmode_enter(), cros_typec_altmode_exit(),
+cros_typec_displayport_vdm(), cros_typec_thunderbolt_vdm(), and
+cros_typec_displayport_status_update().
 
-This creates an ABBA lock inversion between &adata->lock and &dp->lock,
-caught by lockdep in QEMU KVM KUnit testing with typec_displayport bound:
+However, adata->work is never cancelled or disabled before altmode
+teardown. When typec_unregister_altmode() unregisters the device,
+devres_release_all() (during device_del()/device_release()) frees the
+devm-managed adata and device_release() then frees alt while
+cros_typec_altmode_work() may still be queued or running, causing a
+use-after-free of both adata and alt.
 
-  WARNING: possible circular locking dependency detected
-  kworker/3:2/60 is trying to acquire lock:
-  ffff88800a577cf8 (&adata->lock){+.+.}-{4:4}, at: cros_typec_altmode_vdm+0x2cb/0x650
-  but task is already holding lock:
-  ffff88800a5774b8 (&dp->lock){+.+.}-{4:4}, at: dp_altmode_work+0x96/0x7e0
-  -> #1 (&dp->lock):
-         dp_altmode_vdm+0x64/0x5b0
-         cros_typec_altmode_work+0xd4/0x270
-  -> #0 (&adata->lock):
-         cros_typec_altmode_vdm+0x2cb/0x650
-         dp_altmode_configure_vdm+0x144/0x1f0
-         dp_altmode_work+0x60e/0x7e0
+Reproduced on unpatched v7.4-rc4 in QEMU KVM via a KUnit lifecycle test
+that schedules adata->work via VDM/status update and immediately calls
+typec_unregister_altmode():
 
-Snapshot header, vdo_size, and the single VDO word (when vdo_data is
-non-NULL) under &data->lock, clear the fields, and unlock &data->lock
-before calling typec_altmode_vdm().
+  ODEBUG: free active (active state 0) object: 000000009f944d51
+          object type: work_struct hint: cros_typec_altmode_work+0x0/0x270
+  Call Trace:
+   debug_check_no_obj_freed+0x4b7/0x600
+   kfree+0x2e0/0x530
+   release_nodes+0xbe/0x120
+   devres_release_all+0x105/0x170
+   device_del+0x574/0xcf0
+   device_unregister+0x12/0x30
+
+And with no_debug_objects:
+
+  BUG: KASAN: slab-use-after-free in dev_vprintk_emit+0x336/0x350
+  Read of size 8 at addr ffff888008498008 by task kworker/0:1/12
+  Workqueue: events cros_typec_altmode_work
+  Call Trace:
+   dev_vprintk_emit+0x336/0x350
+   _dev_err+0xda/0x110
+   cros_typec_altmode_work+0x1b3/0x270
+  Allocated by task 62:
+   typec_register_altmode+0x124/0xbf0
+   cros_typec_register_displayport+0x43/0x360
+  Freed by task 62:
+   kfree+0x308/0x530
+   device_release+0xcd/0x240
+
+Register a devm action right after INIT_WORK() to call
+disable_work_sync(&adata->work). Because devres actions execute in LIFO
+order during device_del()/device_release() in process context, the work
+item is synchronized and permanently disabled while both adata and alt
+are still valid. If devm_add_action_or_reset() fails before
+mutex_init(), disable_work_sync() is safe because adata->work has not
+been scheduled and disable_work_sync() does not touch adata->lock.
 
 Fixes: dbb3fc0ffa95 ("platform/chrome: cros_ec_typec: Displayport support")
 Fixes: 3b00be26b16a ("platform/chrome: cros_ec_typec: Thunderbolt support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
- drivers/platform/chrome/cros_typec_altmode.c | 22 ++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ drivers/platform/chrome/cros_typec_altmode.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/drivers/platform/chrome/cros_typec_altmode.c b/drivers/platform/chrome/cros_typec_altmode.c
-index 0d06fb2..a93f80f 100644
+index a93f80f..4cbfc44 100644
 --- a/drivers/platform/chrome/cros_typec_altmode.c
 +++ b/drivers/platform/chrome/cros_typec_altmode.c
-@@ -41,18 +41,28 @@ static void cros_typec_altmode_work(struct work_struct *work)
+@@ -37,6 +37,13 @@ struct cros_typec_dp_data {
+ 	bool pending_status_update;
+ };
+ 
++static void cros_typec_altmode_work_disable(void *data)
++{
++	struct cros_typec_altmode_data *adata = data;
++
++	disable_work_sync(&adata->work);
++}
++
+ static void cros_typec_altmode_work(struct work_struct *work)
  {
  	struct cros_typec_altmode_data *data =
- 		container_of(work, struct cros_typec_altmode_data, work);
-+	u32 header;
-+	u32 vdo_data = 0;
-+	u8 vdo_size;
-+	bool has_vdo;
+@@ -336,6 +343,11 @@ cros_typec_register_displayport(struct cros_typec_port *port,
  
- 	mutex_lock(&data->lock);
--
--	if (typec_altmode_vdm(data->alt, data->header, data->vdo_data,
--			      data->vdo_size))
--		dev_err(&data->alt->dev, "VDM 0x%x failed\n", data->header);
--
-+	header = data->header;
-+	vdo_size = data->vdo_size;
-+	has_vdo = !!data->vdo_data;
-+	if (has_vdo)
-+		vdo_data = *data->vdo_data;
- 	data->header = 0;
- 	data->vdo_data = NULL;
- 	data->vdo_size = 0;
--
- 	mutex_unlock(&data->lock);
-+
-+	if (!header)
-+		return;
-+
-+	if (typec_altmode_vdm(data->alt, header, has_vdo ? &vdo_data : NULL,
-+			      vdo_size))
-+		dev_err(&data->alt->dev, "VDM 0x%x failed\n", header);
- }
+ 	adata = &dp_data->adata;
+ 	INIT_WORK(&adata->work, cros_typec_altmode_work);
++	if (devm_add_action_or_reset(&alt->dev, cros_typec_altmode_work_disable,
++				     adata)) {
++		typec_unregister_altmode(alt);
++		return ERR_PTR(-ENOMEM);
++	}
+ 	mutex_init(&adata->lock);
+ 	adata->alt = alt;
+ 	adata->port = port;
+@@ -369,6 +381,11 @@ cros_typec_register_thunderbolt(struct cros_typec_port *port,
+ 	}
  
- static int cros_typec_altmode_enter(struct typec_altmode *alt, u32 *vdo)
+ 	INIT_WORK(&adata->work, cros_typec_altmode_work);
++	if (devm_add_action_or_reset(&alt->dev, cros_typec_altmode_work_disable,
++				     adata)) {
++		typec_unregister_altmode(alt);
++		return ERR_PTR(-ENOMEM);
++	}
+ 	mutex_init(&adata->lock);
+ 	adata->alt = alt;
+ 	adata->port = port;
 -- 
 2.43.0
 
