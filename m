@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644218;
-	b=DbdeEVKRtxNGZZs3ksVZf6EckzUWTkJbkS6leAMFBa1EweS7dyeEWHq1ywPCqpZjZaZG
-	 4rYWgXHuxKv3iK8fvtw3CQlqMabm76R1axdleYJjWV4imIYxf/+RfnCppbi/i1Zh59/Wm
-	 kx3L4RpqO/iVtSwsLSHnGKbAgmhKTb1mDDRbWpRJNkqsqNyqoNw85ELEKlphfxzuksgSV
-	 4r8cktrWOIYyGvXfgZlAqEcowsDroMOfF3ybQguo4IvfQO+TTGDES+pvRmRPlizUWDLKz
-	 +OUIYeJdQ9X4ZYkDwX40sJ7qU5OvdO7y3BJFyWAVsSF+25Sprbk+i0lvpp1aTjPLacQ==
+	t=1796644221;
+	b=BUkzhcPd1A2frt+mME0giDyFgSnnpRuGjmdV1gIjRWPPU2HaUnjRfOXWxomvUgCyifPW
+	 II8WCJeuHUvHLhysd9OLt+/HiZc/dBkJRnHA/dVKvLG9EPZOcEHnnQNHBlRehBgUV/uFQ
+	 kWhK4S5lj1fMr587I/IFyLNtiYyYh3ic98U941QOXSo8Ij65eGcH++PksxTH+KsWzfM7z
+	 7g0StU66wAfof+GKVDxlaSq1vrTQ8EIK/xRrew9kD/rCEQzqJUedaRF4JyXN3MwUFp9Dx
+	 ysIT44sfoFoNgP80307Yfxkt8N/lE5d05e5MrFFyixxwZgATilfcwuoq8omR41BqBmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644221;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wTpEK/0xaDAnznu25PsyNObh+jPvVGhMcmQXlvbA5k8=;
-	b=3e1YTK3ieJK+9L3rwmYwVFabpwAZ9pOBmb157Zu20v3GRXygcVFzPrp+kxmWUjaAqVNr
-	 A3JwgiG90/aF8cb+xwYX5+RAha3xvjAkSQOW2G1sPRpzmZP/V9pWyGA7F3ogCohWmEXPo
-	 XouJCf+GAUbk49W8kKp3GeuAxN4dJm6dUIZJjJZsgolq7iTEg6eomZ4dPtSK1B/dRWh3n
-	 wnZP9xIF28ehBc2l7Awiv5zDmDKRkmt5U6TUAiRX0JJlkrOj8JTh4HP99PjpFyNt7aqRz
-	 kYdPmCA3EDDDk7924Vn2JoIZiAwskqW3K0rhdYxsllQeTHlEH2BWW1Kb0xKhMGvriHg==
+	bh=6sEA2cND5GQgGGemY2ttIqAeMDEJh+gGj2A5b/yLD6s=;
+	b=Kc2oQtfc0f5yDRED0RoDZ14Q7cKNm+XOEzUL0Okag58wB/uxAWYQXITv0uNi3blxN8dU
+	 ktCypj4E7tL3XtC0jLeBq+84odvWRZqKRjENhEW18vBctq0a0ROLqhgkGE32TpvZseHdO
+	 0zI1T0EhOI+jLmc2wOVyTSgUyQZT/D4ActePeR3xoenowaWIKvavStPEU6cMegD39IDAI
+	 1T/9jD1XF5N1FgyZcUTWHH9/NmCfn+/RlhNfGYIBZFTUyD1OIFD7JKDawc4RXR+J1a3p9
+	 58jbjSJudSJN3CjHpCPMCwFzmKpdikELva0NHi9iXz9DYCCYNMjJILFAuJKomq/4UgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jyciwY68;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RkmdJSuM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12E98606A31D;
-	Mon,  7 Dec 2026 11:50:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE15606A31D;
+	Mon,  7 Dec 2026 11:50:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jyciwY68
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C3F71F00A07;
-	Mon,  7 Dec 2026 11:50:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RkmdJSuM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BAFF1F0093B;
+	Mon,  7 Dec 2026 11:50:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796644217;
-	bh=wTpEK/0xaDAnznu25PsyNObh+jPvVGhMcmQXlvbA5k8=;
+	s=k20260515; t=1796644221;
+	bh=6sEA2cND5GQgGGemY2ttIqAeMDEJh+gGj2A5b/yLD6s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jyciwY68YyajY/cxHRIXhPihSMtSqdFm9+eu+fY/eas7Z+aldpIHXYKSv5bMlJq2v
-	 W3zvDAflRNc7lFeFNIE6HTKtKg2hLQ3UOoi1/gjFqcx5QUj3qei3PnLTfPGaEBqzSO
-	 RXrRgEnQ1DGrEo89kPAUICtvYubOd1KAv8vbopKVuu3KcP0gvnpOH4fVGOl+F/9Q7W
-	 26Qk3xH71/6t9zPxqA5CTdWtaheMbU40ENiL803RZH8Xp/BTSK9SIckYJEpfxIb8i4
-	 2c/DB5gzHtYwPb7SH2MK4/NP71YVR/hHodYedxg0LDINKd41l0uYz8KJQuFAvjteU8
-	 Xq0bkgIRs7xIA==
+	b=RkmdJSuM5Cy+KQ6w4lIxios4Ch9J5CFKLY3VBhFfMbeB5fRD6Vpem6kGKzpDAdh6t
+	 or9Yo3IIMBpOBDS+w/XxCqwW1sH7Lh7OgPbTLRWPWS2oo02FMxcOyd1RUG6mWvaO4W
+	 WH9biSHFeyWyMxbM1xUv34YCiJUtFDTw/qeDmYVcgVl7Sm4YIUHInlm4m2LL+gWCod
+	 EpRwPni8J41mlWvKfZpFX2h+ZvVVejXBBrAdqSM/gConrl0e7OGDiqi7ZxCiLKhWPx
+	 DgKrIUCffK+pvFux2e9h50oZkXc/4/ELbJkxkZsqxW11A0PKm5Ys1ALPOGQyoCib55
+	 0OUZpIw5YsFbg==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	netdev@vger.kernel.org
@@ -48,10 +48,11 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	linux-mips@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH net-next v3 02/13] net: sgi: ioc3-eth: free a partial RX ring when allocation fails
-Date: Mon,  7 Dec 2026 12:49:54 +0100
-Message-ID: <20261207115005.32526-3-kaloz@kernel.org>
+Subject: [PATCH net-next v3 03/13] net: sgi: ioc3-eth: request the IRQ in open, not probe
+Date: Mon,  7 Dec 2026 12:49:55 +0100
+Message-ID: <20261207115005.32526-4-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207115005.32526-1-kaloz@kernel.org>
 References: <20261207115005.32526-1-kaloz@kernel.org>
@@ -66,48 +67,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ioc3_alloc_rx_bufs() returns on failure without freeing what it
-allocated, while rx_ci and rx_pi still describe the old, freed ring.
-ioc3_close() then frees those skbs again and leaks the new ones.
+The shared IRQ is requested in probe before the rings, lock and timer
+its handler uses exist, and under devm it outlives free_netdev() on the
+error paths and in remove.
 
-Free the partial allocation and leave a freed ring empty.
+Request it in ndo_open once the RX buffers exist and free it in
+ndo_stop before stopping the chip, because free_irq() waits for a
+running handler and ioc3_error() restarts the chip.
 
-Discovered by an AI code review agent; tested on an SGI Fuel by
-injecting the failure.
+Found by review; with DEBUG_SHIRQ, unbinding the driver without this
+change faults on freed memory. Tested on an SGI Fuel with DEBUG_SHIRQ
+and SLUB_DEBUG_ON: link down/up and driver unbind/rebind.
 
-Fixes: 850d2fed5bce ("net: sgi: ioc3-eth: refactor rx buffer allocation")
+Fixes: 0ce5ebd24d25 ("mfd: ioc3: Add driver for SGI IOC3 chip")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/179473760071.2199510.16065103101920438822@kernel.org/
+Closes: https://lore.kernel.org/all/179504054981.3136.8539477779059154181@kernel.org/
 Cc: stable@vger.kernel.org
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- drivers/net/ethernet/sgi/ioc3-eth.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/sgi/ioc3-eth.c | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/net/ethernet/sgi/ioc3-eth.c b/drivers/net/ethernet/sgi/ioc3-eth.c
-index 0199b10bdf1e..b5a137371ff2 100644
+index b5a137371ff2..15bd2abb6e97 100644
 --- a/drivers/net/ethernet/sgi/ioc3-eth.c
 +++ b/drivers/net/ethernet/sgi/ioc3-eth.c
-@@ -666,6 +666,7 @@ static void ioc3_free_rx_bufs(struct ioc3_private *ip)
- 		}
- 		n_entry = (n_entry + 1) & RX_RING_MASK;
+@@ -789,6 +789,7 @@ static inline void ioc3_stop(struct ioc3_private *ip)
+ static int ioc3_open(struct net_device *dev)
+ {
+ 	struct ioc3_private *ip = netdev_priv(dev);
++	int err;
+ 
+ 	ip->ehar_h = 0;
+ 	ip->ehar_l = 0;
+@@ -798,6 +799,13 @@ static int ioc3_open(struct net_device *dev)
+ 		netdev_err(dev, "%s: rx buffer allocation failed\n", __func__);
+ 		return -ENOMEM;
  	}
-+	ip->rx_ci = rx_entry;
- }
++	err = request_irq(dev->irq, ioc3_interrupt, IRQF_SHARED, "ioc3-eth",
++			  dev);
++	if (err) {
++		netdev_err(dev, "Can't get irq %d\n", dev->irq);
++		ioc3_free_rx_bufs(ip);
++		return err;
++	}
+ 	ioc3_start(ip);
+ 	ioc3_mii_start(ip);
  
- static int ioc3_alloc_rx_bufs(struct net_device *dev)
-@@ -680,8 +681,12 @@ static int ioc3_alloc_rx_bufs(struct net_device *dev)
- 	 * this for performance and memory later.
- 	 */
- 	for (i = 0; i < RX_BUFFS; i++) {
--		if (ioc3_alloc_skb(ip, &ip->rx_skbs[i], &rxb, &d))
-+		if (ioc3_alloc_skb(ip, &ip->rx_skbs[i], &rxb, &d)) {
-+			ip->rx_ci = 0;
-+			ip->rx_pi = i;
-+			ioc3_free_rx_bufs(ip);
- 			return -ENOMEM;
-+		}
+@@ -811,6 +819,9 @@ static int ioc3_close(struct net_device *dev)
  
- 		rxb->w0 = 0;	/* Clear valid flag */
- 		ip->rxr[i] = cpu_to_be64(ioc3_map(d, PCI64_ATTR_BAR));
+ 	timer_delete_sync(&ip->ioc3_timer);
+ 
++	/* ioc3_error() restarts the chip, so free the IRQ before stopping it */
++	free_irq(dev->irq, dev);
++
+ 	netif_stop_queue(dev);
+ 
+ 	ioc3_stop(ip);
+@@ -878,13 +889,6 @@ static int ioc3eth_probe(struct platform_device *pdev)
+ 		goto out_free;
+ 	}
+ 
+-	if (devm_request_irq(&pdev->dev, dev->irq, ioc3_interrupt,
+-			     IRQF_SHARED, "ioc3-eth", dev)) {
+-		dev_err(&pdev->dev, "Can't get irq %d\n", dev->irq);
+-		err = -ENODEV;
+-		goto out_free;
+-	}
+-
+ 	spin_lock_init(&ip->ioc3_lock);
+ 	timer_setup(&ip->ioc3_timer, ioc3_timer, 0);
+ 
 -- 
 2.47.3
 
