@@ -1,119 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796664335;
-	b=nkt55SN27Hl9Fsd5dfXjdVun57MJ2+bs4lFhncfWHT0xJW++6kUcDLFux3eBOSQk/OUy
-	 r9bJGTVUghM4UqPzNjejl34sXCi+2qguRPDmdJUstuVuhcKlNYvDCfd77d8YQvKavTlCa
-	 Cyvxut2dl7C9IuVsgg2TvePGnOC5g7Q4RBQbHkWjdLC1rJqmHoefJLk78ugtlae/0jTgw
-	 4t80jtjHarQGI86gbBK+cKuCNHEZjIEDTEv0mZhxZHwoW6tRfrWswWUaj9w6jPZ0kEQu5
-	 khZo5ZvY2Uw9fBHwCadJGkRNDgdAfLv16Jdo2an8LFcArKOewfRePHSM8NNWa/yWqaQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796664335;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=TG+LhFY4M3VhOhu12bPatM31ebf4lV4fc/D/K52aX+c=;
-	b=VTcSQ8rPxFfk1+GuJrJZmNctLgAaKKkGH1LDPdeE0CkbbCcX6OvaLv3VVk7rbW7EN4NV
-	 B3Lhyjv6QkNNIPdKDBME3j0vaWZIboVAR9et17iVwPHna6yi9VGWzcQTSNgLp2oJNwfvr
-	 Y/osurWMZEF/NbbhVDVt1IJeRcNx7QNTdTe2JBKEinQ34CdZ4PJXNIPbMAxA7b/TsIB49
-	 suw7bXG5mCGbogiJ1ns+DhugreWWMrqbWZScTroqOHIAi0os2cVHYY7THSgDXkJpMCD8x
-	 V+kTH3xv+IFXqD1CIZueh5+dz1OeH9dN1RTuee1dB6VA4u6bE9Yx5GxzyHBwfr5hLaQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=WAv5UZYM;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yZ++Lop3;
-	arc=none smtp.remote-ip=103.168.172.154
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796664412;
+	b=g+uWm4+abKbHyfHEyTCG6T9ONit4+3vuAeGPUbDf/RzWbukd5sQJ6QJJUVYpM6G56dmo
+	 /ppT3T2KsdQ7cktQ5GU/PFjehVdauwu65xK0jnbb+u4gJEwpzctbsCUb+/X2sdqvgjZKd
+	 yBRIJtTFPm8qG6Ac8NvCWXk5wr5sb5GBiYKPVryEtm+DQRJoInLQhNWpxD1WmOy9rpSlt
+	 HfhITVU7sdI6h3asOlt8a9dKe4zTPqrRi/zCr05DfckphmEMeW5Xq4yrBDfMC9cHi6FfQ
+	 1ddGJxm1dbW2UrTjhfgay78uadnrgwpncdZuxUvKhSAJO119J63XjN7c6K/VJ3xNtJw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664412;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YzhbIoyoVZC8TpRnz+JTh3C2g+pu4XMWdTQQcyR4Og4=;
+	b=hRQY5igj9gPdgDk5MO/nfnCayMr5fV4+Od/sH6/fWS+2pjsunopKlk9s6EjWfH5BttJB
+	 TwLrvvNGtwiRdIEZ0nemFO+vkZ5Hdx8w72tHt9/4tWmzaCgSAuY56a4iHzwWqgRpryF8s
+	 hA1dSd2/ivBGWyzlImjex4hGELTy88DqApMPV9HHWBJxoFIsO9WjABh/l3d94PKmgj2TL
+	 94oHWRva8Kz5fuwjuYjCGTDfC5TuQXS35//hY6UTAq0gCpy/CcmEVxe07BzxHK/364Qg9
+	 SnDx3Q21W629vmE73CzFnrnx9yBcHVlngdjn2gWUycRgtRx7XfHJueVVkHTwhwuKyhw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oFOthnlj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9EBC606A31F
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 17:25:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9EBC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71396606A332;
+	Mon,  7 Dec 2026 17:26:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=WAv5UZYM;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yZ++Lop3
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 32F0D1400140
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 12:25:34 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 12:25:34 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1796664334; x=1796750734; bh=TG+LhFY4M3
-	VhOhu12bPatM31ebf4lV4fc/D/K52aX+c=; b=WAv5UZYMew5rcarXk9amim4pS8
-	sTvCNHl2FzQ7FVeuAhf7w20FfdzjlZL1VJcpTnld21q6NB8kHGbs1FdvsEiSczmg
-	Haqhj89Fm2Pz6pY+M1VATqjsaqOmMNhed2bBoR/xUY3zgvwlsiP4i5kt0mvYUy7c
-	ICxNozP6Qx8utw0fte+mviSVDc42YLKHLihS63Vd/H593212DF9nScKzh8PSWdUU
-	X2AkamMSDEdClMqauhSJj4S1eOTp4wWofvBHPAWFeu8mxvTO33JmcrIaJsbuVCu7
-	Ih6W7vl6c4v0M0EKGaBGYMJyI1tKU7fMqyRg/T+rYP0cgwJ+eQhIoMJORyVw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796664334; x=1796750734; bh=TG+LhFY4M3VhOhu12bPatM31ebf4lV4fc/D
-	/K52aX+c=; b=yZ++Lop3u2vFIClurWjUNtiM3mU/kLaziCoCu8ZlOGL/sFJc6MR
-	6PPKFyZoIjU2aq+ZE/G8gYdv6npVv9ApBDHHWLBFMeuuj8jFQ5AW2vLeP/shgPwM
-	/IgemiE/e9guJn5qPpqb/KQCFzxa9jhAnhnjDYp6uzCILAiNySNUi0cDFpPGaGc0
-	1nUQoLbARjRdzTwuVikqlX7bEW2dmiFrvZ7vE6OwTV5K07XZ7kzslsNGAIf+sD0/
-	9kIT0txudOnXqu1oee5xuzN/pYfWH4Ufhw0C6H9lFw1HzKgTvo78JSpkBifzHMBe
-	MXv6i46A6aSootrBX3f0bDHKtjdLCC++1Og==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796664334; d=fastmail.com;
-	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:E3ylzE5WeN1ONuNi2j9Ky8iaVbxqSxPs+zG9Kmc+s7sXXFL
-	LqNvjo6IJ83p/5dOau936Sc7D7u7C86ap9J/50jWJQC+polq6a5acWoyvOHRpzPz
-	IH0lSrGP8SMpYVMNXle4TmMrPxMPrLmI6+JygNxfhrBIxbVmmjnHzlA88mssYPz9
-	ENOISctpAXN8m3Oet57YPUqsz2ogcWdhfuh70ca+7KrQoU+vH+ucegAPDCWwm5k2
-	ZgiT2ojx4lVhMffcQPcFpSJ3HzUrqVGx4FHykmvS8ZPHunfr1hG4uNLgyjoQfz6D
-	jgOrJNIY58BEkW61msaFAfEcTecf+PoDEeToedA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:wzlDWOvqpnvuFe8pTeyQryq8LaQuSqOgZCxvtqxR1Hg=:6vSfquV0kKW9QoxuMoDAFhvBq11NEvuEx03Q2wdXOeY=;
-X-ME-Sender: <xms:DuwWa6OiYwH0RkqXvF5HZq7jmTvsthU473UkJuWLRKTJ-GgsrdUUOg>
-    <xme:DuwWa4CsN_Ic2hcwGMkBmLm7Ug0CBdNsQnwOctmPYBZPuG36C7ASLX96E_W15kz5W
-    gVzoObs0hTMKYBDPVC33j8Ok1OopZs8Cefz5S1Bx_s8we0IFQtzG-F6>
-X-ME-Received: <xmr:DuwWa3cwPMA5ltrOaDtP0HOaZ4hvZ0HQiztxDxnCINcP1SCYGGRG1Et1jwbzcHIsfJJs90NyN4Tb6yK32KI>
-X-ME-Proxy-Cause: dmFkZTFiUAsdw7DGzg7Yfu1KNi6QtTYh+Sx7Nf3UlItexHv6V+B4ArBUna76pyd4qltSKp
-    95lCro58lB/N9ACz1zGcHrQm1/PHx+e0TZuC4QWCN7uwBxI0VHJCGTAZ+/j+AQmvLQc4Rm
-    /Me9h0aBsiXSkOiFZz7rWoMt6Qs6H9kGKTG32NAkL0Sy0rhpG4/5idInCQqbBAx3FmnLSt
-    /7lTdNU3hDyUsTMrc3ng0+8yqvJ1Ts7uNXrbDKomEIWBX3PIQGiH0vZ9RlSR92fyYFeqMZ
-    i/ObknTJGSPnEwW9K7VpJ2NBFGgrKPZC+VYw8/1DNctA4K9LwcZAEaxgyrJ58IvjUqoet0
-    Nk2/v7gm1tAwgjLN83W2VMIo9CEfny9m6JuUtet6Gg039AMpVaErWTe7SqA6qdVlV52YOo
-    AwMOarKMNRkzPCW/fLI8GGSWaq31LI32cFpwF09wHprGptcvKQEqc3IKJ1RNn7PP7YMz23
-    Jd9Z5+43iVDnTL0/LTCYxfIC+hGRwzzZftBySdex8SoM9sfdZts7+JLjrdOFFGlwCdBjhT
-    Zor0vduBdAucdt7TrMwBiC9ryAtsV7yJpHoSosSbDMsxRhfdP5HXEjefbbyZe6YbUoiLlg
-    SHZuHOIoPCyQBqnoFwaS/ec9IjYwFEvzWMipdpVNsetIqg4XoYvXhTsPLS3A
-X-ME-Proxy: <xmx:DuwWa3OqyEGDj0hGpSFksMOYg7S_wJWYwxCwOOIlBo6CDFf84N0KkA>
-    <xmx:DuwWa3Jz1k_7U3hD0iIKWbDw5kfHKIbwQMIrn9Sx0MqfS2yetk6KGA>
-    <xmx:DuwWa3KR19PTZSwm-YZAtTLNOut-w_DYiMdq2nnJx2emKj3hpRR_CQ>
-    <xmx:DuwWax6qUFPDmXQsCwyHd4hRPuimc6iUUEfYWsE3yavOf5suVR1Vcw>
-    <xmx:DuwWa1ad8K6EKD4FT7rwJqn8IzpE2ls2j-_mfjY8hfrvyE00t45t_FuY>
-Feedback-ID: i80b64ba7:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 12:25:33 -0500 (EST)
-Date: Mon, 7 Dec 2026 09:25:33 -0800
-From: Juanlu Herrero <juanlu@fastmail.com>
-To: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: io-uring@vger.kernel.org, netdev@vger.kernel.org, 
-	stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Yedidya Feldblum <yfeldblum@meta.com>
-Subject: Re: [PATCH] io_uring/zcrx: reclaim returned fallback buffers before
- ENOMEM
-Message-ID: <axbrxm3vDONVez0e@devvm8761.dkl0.facebook.com>
-References: <20261123-b4-zcrx-fallback-reclaim-v1-1-17e9202cbc77@fastmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oFOthnlj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796664412;
+	b=ePSZ1TQDLgzvek07QGeMHV3ynEf5cTERXXMTqrDN+KKy8y8PlVBLGcK+wfNbvgAc3OPp
+	 SQgI8EERazDNCgbDX8IFFK8B6pM2w1NVBGbZly4V6Ja1nmAlbR82Axl73CIRrvC/E6Y7g
+	 SwnXrU196V1DYQkXzahzRGjd8AxatDBVZPIdVbLfTltdKRvGImp2Tl5va5vl7xN/5yOnw
+	 9XLvjwVoBBS7Cw9J1hDI+f02n9XT3ESVj6PSuFLYvZ4K1S6sa6Ml/3mAQWAI7MJGicn5F
+	 m9JBV351CaDFl9KykyOI9xeswI+UFc2yYoFSK/fod63nRvBevGH8wRWTjFA1iRZ/0zA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796664412;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YzhbIoyoVZC8TpRnz+JTh3C2g+pu4XMWdTQQcyR4Og4=;
+	b=wLSJ88594RHxCFfTfqoVnuOTJDGQWCzX632u8WB9BilGCUNE/FNsLNeWvgTS1agSevPS
+	 NhB4xeC8QbIevj2VakPo1wBC99haR0WPjp1X++F2V5JIn0bchHFcq7a1fUsoW96wo5+0x
+	 +MynmzHOC+3nYYF/zFEF8h7Jf/SSEE/m6AG7/PBK8nBEbLXoFdNg01w4T7T74DIlXr6mt
+	 pJIJ2jaG7nck/VR4vG4hfFDxEoU9TWtOdRzbTWimJr7JnwfBaQfQ/wSBh1ydz8vkZvh9L
+	 9SkJibO1GJ3O+/5I0rN0QHVrhe7suH2yaxONKks1xvWx7yG0V2hBD4ASoik0GV+q66A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3FE481F00A06;
+	Mon,  7 Dec 2026 17:26:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796664412;
+	bh=YzhbIoyoVZC8TpRnz+JTh3C2g+pu4XMWdTQQcyR4Og4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=oFOthnljMR83+t9Qdbr2Pg/xX12e++X7E50sfAd4YiyBLXyUDEAXnJp8eWkUMlL7a
+	 iWiU21QUTeX+xneSxTLYeW06xvZgy0IroeK2w4gdTw5TIhO454yUBN9HsUtpoz7EaX
+	 07u0DjhszDPvdlIOQht2dksqTrjtbMazJgnrshEGg5j6ipzLotwMGAflJEWCgagXht
+	 fNarWUx0q9p/u6wK/03jNKVXxkxOCRUVGHaj7Yn9AjEdtShzMZAavzIDEV44YF2JjE
+	 FPYjVpU97bKIa5OsH5BjKQIFtH85rxMAqoNhKB4R8hm2KtX9sbuv8XI4bJpAoTQGpI
+	 DG3HEJgicCuwg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BE76C50E5C;
+	Mon,  7 Dec 2026 17:26:50 +0000 (UTC)
+From: Austin Schlegel via B4 Relay <devnull+schlegelas.outlook.com@kernel.org>
+Date: Mon, 07 Dec 2026 12:25:43 -0500
+Subject: [PATCH v4 3/3] serial: tegra: ignore stale DMA completion
+ callbacks
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -123,128 +83,165 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123-b4-zcrx-fallback-reclaim-v1-1-17e9202cbc77@fastmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-serial-tegra-dma-uaf-v4-3-4fdb99d96117@outlook.com>
+References: <20261207-serial-tegra-dma-uaf-v4-0-4fdb99d96117@outlook.com>
+In-Reply-To: <20261207-serial-tegra-dma-uaf-v4-0-4fdb99d96117@outlook.com>
+To: Laxman Dewangan <ldewangan@nvidia.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Alan Cox <alan@linux.intel.com>, 
+ Stephen Warren <swarren@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ linux-tegra@vger.kernel.org, Austin Schlegel <austin.schlegel@arthrex.com>, 
+ Austin Schlegel <schlegelas@outlook.com>, stable@vger.kernel.org, 
+ Karl Mehltretter <kmehltretter@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796664409; l=5517;
+ i=schlegelas@outlook.com; s=20261001; h=from:subject:message-id;
+ bh=nldNVWeNggwk/Q7EKaHT1tnzrdRg0AUHkIXPr0Zk4Go=;
+ b=RcoA/BQGGKgBDRWPk4tVSx2LvdMR7gFvWhC5oNTlT5Ls0nAyDPXDuV9LZxshiDFrPGDljdpXh
+ DPFYPwLtrFPAEZToxkJyYqlgr5xF0R4Jyiladp1FCCGkXArATE438Tz
+X-Developer-Key: i=schlegelas@outlook.com; a=ed25519;
+ pk=ddgmH7VQaSWderjJFy4hDyq+P7hdHupPxQvwnGRBzCs=
+X-Endpoint-Received: by B4 Relay for schlegelas@outlook.com/20261001 with
+ auth_id=1098
+X-Original-From: Austin Schlegel <schlegelas@outlook.com>
+Reply-To: schlegelas@outlook.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 23, 2026 at 10:07:04AM -0800, Juanlu Herrero wrote:
-> Copy fallback can return `-ENOMEM` with an empty freelist even when
-> reusable buffers are queued in the refill ring.
-> 
-> Drain pending returns on an allocation miss and retry once. Drop
-> `alloc_lock` before draining so buffer returns can acquire it.
-> 
-> Link: https://github.com/jlhe97/liburing/commit/0509277390db1e25a340b7b5bf5dedb158c702f3
-> Fixes: bc57c7d36c4c ("io_uring/zcrx: add copy fallback")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Yedidya Feldblum <yfeldblum@meta.com>
-> Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
-> ---
-> Drain queued returns when copy fallback runs out of free buffers.
-> 
-> Testing: premature `-ENOMEM` after reusable returns, 20 liburing trials
-> per arm:
->   7.4-rc1:         20 before, 0 after.
->   7.1.3 backport:  20 before, 0 after.
-> The existing ZCRX suite and regression use loopback `ZCRX_REG_NODEV`.
-> 
-> Regression test:
-> https://github.com/jlhe97/liburing/commit/0509277390db1e25a340b7b5bf5dedb158c702f3
-> ---
->  io_uring/zcrx.c | 39 ++++++++++++++++++++++++++-------------
->  1 file changed, 26 insertions(+), 13 deletions(-)
-> 
-> diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
-> index 6d7abb1636e7f..35ad924970064 100644
-> --- a/io_uring/zcrx.c
-> +++ b/io_uring/zcrx.c
-> @@ -1517,17 +1517,12 @@ static void zcrx_return_buffers(netmem_ref *netmems, unsigned nr)
->  	}
->  }
->  
-> -static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
-> -			 struct zcrx_ctrl *ctrl)
-> +static void io_zcrx_flush_rq(struct io_zcrx_ifq *zcrx)
->  {
-> -	struct zcrx_ctrl_flush_rq *frq = &ctrl->zc_flush;
->  	netmem_ref netmems[ZCRX_FLUSH_BATCH];
->  	unsigned total = 0;
->  	unsigned nr;
->  
-> -	if (!mem_is_zero(&frq->__resv, sizeof(frq->__resv)))
-> -		return -EINVAL;
-> -
->  	do {
->  		struct zcrx_rq *rq = &zcrx->rq;
->  
-> @@ -1542,7 +1537,17 @@ static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
->  			break;
->  		cond_resched();
->  	} while (nr == ZCRX_FLUSH_BATCH && total < zcrx->rq.nr_entries);
-> +}
-> +
-> +static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
-> +			 struct zcrx_ctrl *ctrl)
-> +{
-> +	struct zcrx_ctrl_flush_rq *frq = &ctrl->zc_flush;
-> +
-> +	if (!mem_is_zero(&frq->__resv, sizeof(frq->__resv)))
-> +		return -EINVAL;
->  
-> +	io_zcrx_flush_rq(zcrx);
->  	return 0;
->  }
->  
-> @@ -1656,20 +1661,28 @@ static struct net_iov *io_alloc_fallback_niov(struct io_zcrx_ifq *ifq)
->  {
->  	struct net_iov *niov = NULL;
->  	unsigned area_idx;
-> +	bool reclaimed = false;
->  
->  	if (!ifq->kern_readable)
->  		return NULL;
->  
-> -	guard(spinlock_bh)(&ifq->alloc_lock);
-> -
-> -	for (area_idx = 0; area_idx < ifq->nr_areas; area_idx++) {
-> -		niov = zcrx_get_free_niov(ifq->areas[area_idx]);
-> -		if (niov) {
-> -			page_pool_fragment_netmem(net_iov_to_netmem(niov), 1);
-> -			return niov;
-> +retry:
-> +	scoped_guard(spinlock_bh, &ifq->alloc_lock) {
-> +		for (area_idx = 0; area_idx < ifq->nr_areas; area_idx++) {
-> +			niov = zcrx_get_free_niov(ifq->areas[area_idx]);
-> +			if (niov) {
-> +				page_pool_fragment_netmem(net_iov_to_netmem(niov), 1);
-> +				return niov;
-> +			}
->  		}
->  	}
->  
-> +	if (!reclaimed) {
-> +		io_zcrx_flush_rq(ifq);
-> +		reclaimed = true;
-> +		goto retry;
-> +	}
-> +
->  	return NULL;
->  }
->  
-> 
-> ---
-> base-commit: 0659e44ce739ecd856164c75a5325b7959a2921d
-> change-id: 20261120-b4-zcrx-fallback-reclaim-39d7a99f71dd
-> 
-> Best regards,
-> -- 
-> Juanlu Herrero
-> 
+From: Austin Schlegel <schlegelas@outlook.com>
 
-Hi Jens, Pavel,
+The TX and RX DMA completion callbacks run from the DMA engine's
+tasklet. tegra_uart_stop_tx(), tegra_uart_flush_buffer() and
+tegra_uart_terminate_rx_dma() can stop the same transfer under the port
+lock, and dmaengine_terminate_all() does not wait for a callback that
+is already running. A callback can therefore be waiting on the port
+lock for a transfer that the driver has already stopped and accounted
+for.
 
-A gentle ping on this patch. Is there any additional testing or info I
-can give to help with the review?
+tegra_uart_tx_dma_complete() reads the DMA status and acks the
+descriptor before it takes the port lock, then advances the xmit FIFO
+by the whole transfer and starts the next one unconditionally. If
+tegra_uart_stop_tx() got there first, the bytes it already accounted
+for are advanced a second time, skipping data that was never sent.
+After tegra_uart_flush_buffer() the FIFO is empty and the advance runs
+past it. If a new transfer was started in between, the stale callback
+reads the new transfer's cookie, acks its descriptor and clears
+tx_in_progress while that transfer is still running.
+
+tegra_uart_rx_dma_complete() has the same problem: after
+tegra_uart_terminate_rx_dma() has pushed the received data and cleared
+rx_dma_active, the callback pushes the whole buffer again and restarts
+RX DMA, even if RX has been stopped.
+
+Take the port lock before looking at the transfer in the TX callback,
+and in both callbacks return early unless the transfer is still the
+driver's current one: tx_in_progress is still TEGRA_UART_TX_DMA and the
+cookie is complete for TX, rx_dma_active is still set for RX. The stop
+paths clear these flags under the port lock, and a transfer started
+after them is normally still in progress, so the existing
+DMA_IN_PROGRESS check in the RX callback and the new DMA_COMPLETE check
+in the TX callback skip it. If it has already completed, the stale
+callback handles it, and its own callback then finds it is no longer
+current.
+
+Found by Sashiko automated review (see Link below). Not reproduced on
+hardware. Tested together with the rest of the series on Tegra234
+(Jetson AGX Orin) with a UART loopback test that also stops and flushes
+TX while DMA is running: no KFENCE reports and no data mismatches in a
+10-minute run with kfence.sample_interval=1.
+
+Fixes: e9ea096dd225 ("serial: tegra: add serial driver")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/all/sashiko-outbox-172211@kernel.org/
+Assisted-by: LLM
+Tested-by: Karl Mehltretter <kmehltretter@gmail.com>
+Signed-off-by: Austin Schlegel <schlegelas@outlook.com>
+---
+v4:
+ - No code changes.
+ - Added Tested-by from Karl Mehltretter (Tegra210, APB DMA).
+
+v3:
+ - New patch, addressing the Sashiko review of v2:
+   https://sashiko.dev/#/patchset/20261014-serial-tegra-dma-uaf-v2-0-b142b31b67e3@outlook.com?part=1
+---
+ drivers/tty/serial/serial-tegra.c | 43 +++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 41 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/tty/serial/serial-tegra.c b/drivers/tty/serial/serial-tegra.c
+index c179a09b8fe2..6e1a67d83e0e 100644
+--- a/drivers/tty/serial/serial-tegra.c
++++ b/drivers/tty/serial/serial-tegra.c
+@@ -532,16 +532,39 @@ static void tegra_uart_tx_dma_complete(void *args)
+ 	struct dma_tx_state state;
+ 	unsigned long flags;
+ 	unsigned int count;
++	enum dma_status status;
++
++	uart_port_lock_irqsave(&tup->uport, &flags);
++
++	/*
++	 * dmaengine_terminate_all() does not wait for a callback that is
++	 * already running. If tegra_uart_stop_tx() or
++	 * tegra_uart_flush_buffer() stopped this transfer while we were
++	 * waiting for the port lock, they have already handled it and
++	 * cleared tx_in_progress, so there is nothing left to do.
++	 */
++	if (tup->tx_in_progress != TEGRA_UART_TX_DMA)
++		goto out;
++
++	/*
++	 * A new transfer may have been started after this one was stopped.
++	 * Its cookie is normally still in progress, so leave it to its own
++	 * callback. If it has already completed, handling it here is fine:
++	 * its own callback will then find it is no longer current.
++	 */
++	status = dmaengine_tx_status(tup->tx_dma_chan, tup->tx_cookie, &state);
++	if (status != DMA_COMPLETE)
++		goto out;
+ 
+-	dmaengine_tx_status(tup->tx_dma_chan, tup->tx_cookie, &state);
+ 	count = tup->tx_bytes_requested - state.residue;
+ 	async_tx_ack(tup->tx_dma_desc);
+-	uart_port_lock_irqsave(&tup->uport, &flags);
+ 	uart_xmit_advance(&tup->uport, count);
+ 	tup->tx_in_progress = 0;
+ 	if (kfifo_len(&tport->xmit_fifo) < WAKEUP_CHARS)
+ 		uart_write_wakeup(&tup->uport);
+ 	tegra_uart_start_next_tx(tup);
++
++out:
+ 	uart_port_unlock_irqrestore(&tup->uport, flags);
+ }
+ 
+@@ -748,6 +771,22 @@ static void tegra_uart_rx_dma_complete(void *args)
+ 
+ 	uart_port_lock_irqsave(u, &flags);
+ 
++	/*
++	 * dmaengine_terminate_all() does not wait for a callback that is
++	 * already running. If tegra_uart_terminate_rx_dma() stopped this
++	 * transfer while we were waiting for the port lock, it has already
++	 * pushed the received data and cleared rx_dma_active, so there is
++	 * nothing left to do.
++	 */
++	if (!tup->rx_dma_active)
++		goto done;
++
++	/*
++	 * A new transfer may have been started after this one was stopped.
++	 * Its cookie is normally still in progress, so leave it to its own
++	 * callback. If it has already completed, handling it here is fine:
++	 * its own callback will then find it is no longer current.
++	 */
+ 	status = dmaengine_tx_status(tup->rx_dma_chan, tup->rx_cookie, &state);
+ 
+ 	if (status == DMA_IN_PROGRESS) {
 
 -- 
-Juanlu Herrero
+2.53.0
+
+
