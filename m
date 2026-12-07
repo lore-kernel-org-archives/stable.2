@@ -1,91 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660517;
-	b=I8AuFqyG3YB6I1/y7e9z/uEJ+rhYT9a+WmNy4g4YxuYUDXYbLWWdhNxU9U2V5kk+dFkJ
-	 +tO6fyffo7stVWqhcbETL1iDAmy+iYloc2F6pZ06p5BVzRC0eZ8flQCBi17G00z95DIp3
-	 JEmvBIyN5aJ8oNRswMecNHkHxbQjJHAmIHJAwhzVKgN/XBUukiqYnpcE8lbN3xyyEvW9t
-	 WZv4sWLXgq3YT5HbIFjIvXzobh/EfAD2EHB13NxCLFWSNX59rZS/GM5Fud+rs4k1DRMFy
-	 YTJ342MXrEaclSJJ2RZGo0Fc27V+eage5w1F2DjKGVxeGmCKoQrs0wyvv1RdKQxJSNg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660517;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796660523;
+	b=qxtz1oQrUhBgVZOqoaDV4Bqvq9booAnYj5ytaGdM29jY5YwD/RvnVmKS1tsMNW6pdPiR
+	 XeLLdXZFAZ9XiwoSXttPGFaLVO7Pp6/Bm7XeuNyhvBl8Q3VziPdgufvK4Lf9q/zPUJVBA
+	 bHx/Ocofw3mGufthuf1Iyz9lKlPUWlDQA2oIGseo5xHDXoYBUSsirgp6nKBrsGl7x15Ly
+	 5zHLgdlsTiRRXFb0h4Ksaw7M4LM6HuvhENrc5aNTIDGXJ2wqMybBIg+AQRIxshZvW7Kom
+	 codt0hwSKaDj4bX76fij4uve9CEElelae1tE/Hwb9uqRRl7o0rPZlauRmQYu5Hr6kAQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660523;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2Qsn9/tD7eVTryuDAIxNNxv/TSAuJlsD+eoVCSnE7to=;
-	b=Xm6HIyXIcFSVJwGsDYPv02cjRmZ2VOJ7QPJqgmdr7IsibVzGUmLLMPUlQxRzbEWMvF23
-	 OcWa6pcZ0zWEUXi6x23q6DVErIU360GXEzFyj2fWe+pkkAKhgx07/NttFRkwvoHZBmY54
-	 /CyEZHk3atMiIzeS/p3+gvp1bfrdhtlHuAEVWL9LAqNvIori5Nvu+AVyvcVygnHHa75Fg
-	 60hGQWfOqDoUylvJG10lM5CE/pYeMzH3d6MkJZTjmLsqr5QdhMfLqQPF70hfN1BRfxX9x
-	 cUYxNzyEO72m9oUxaxzJaXciTqhYWn3AGiTPYp551VacsvyZDMWMFMKHpsalyXipplw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=oF20fAlugKwt9W15bwZXmUC8prQUgpAdDOrHyb0d8MU=;
+	b=fFfi5YFREHJ+wrsc9U/RRAxDncMWY4TIrqM3lb8HhNppJVyNrgAi4YBXfexml3L+BomT
+	 8OWrDtlcTgMhvM++VdgdQbI41NN8ZOCVk+8bXHJrAIrFZ/AkYg/O9NCatCxJiKWevdYdz
+	 AswJHHiJVSr4dc5wzLAT8cwPH8HTjGiH/wQP/z5Fp0xwt+ewWDOqlHljmdSXFdVZ+fKKf
+	 taJW57MgGOyJ8S91iNRJfbTVi2SefNepDh5pCJ/vKs/OhcivAgpLCKopu90xXxSrDYeiJ
+	 9DotzxHpN9F9xWn8qiUWnmI3Ex4Bc/xGUyCG1gPiTeBJjDgNlzX5gBKOz12x9ZODtzw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xG7CoKq0;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CFIDShwA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD1CB606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 16:21:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD1CB606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77976606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 16:22:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77976606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xG7CoKq0
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c52748f6330so379046666b.1
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 08:21:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CFIDShwA
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so1841841a91.1
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 08:22:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796660523; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lGwfhsP2prh4n5bulNWG0xn25zimZxpoLIg/O++o5S0NFNkzzcaxqX/C9y0LIsDZND
+         QGaKf++HVW9mSPtX+laBccKErTwaUMGmBi4fPSESHTDrFX+8tuwZ1J0jjN7Q9eUNv+cS
+         Zi2uTST44nK2niFiinOxxg1dyUQwZNH7kG7c8Uq8Ws0pL5u59vWRqlJWB20cQ63snCEF
+         xHeToE/CHG8FyXjqpx2b3dyj36zoHkVXyQpkLuj5Sg32vKq4CxX8PmSQsEtTqm86Z/aq
+         IhJF51vEB0YQEtbzm5eMtxrfKErVRTfFkqnFYx6ofMJ2XXISqeOANUEPTMqigr3K3WoX
+         zHhg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=oF20fAlugKwt9W15bwZXmUC8prQUgpAdDOrHyb0d8MU=;
+        fh=7lTkpHB/2KH34UpRXojdVAaQ5j50tR8fdl38+mx4PyQ=;
+        b=iSJDp4JCyQq1YuOtfmdXfimTEBt+egyiCqq710Ztj9Skuj+HTN3rZk4fdQ6gdjXGhB
+         HRAh8hRgpZG2XEtBn+v/iBake2JIhM4t0pcjD82o3f9iNJ/6BH5eOFOLNFGZRM/y8iiN
+         R4FdKkV5XQvSQ3GgWIVr1o5MutamJJg+Lol8Q4KYySPHE03GKAsPeqX7i8tV8z5qA2yU
+         U0LaWxVE26uGsqJm4dIijmvlwuROAeGOMaisUMYVEmXaDrE2x690yw/ter5+VFLqF6rL
+         vmUbU3BpplhKSHmgGydquP4g8mq2+cYvR7QAPCJAz2QGEE4MGS7vH+zIBrpt+ml2H7DR
+         nmbw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796660515; x=1797265315; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796660523; x=1797265323; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2Qsn9/tD7eVTryuDAIxNNxv/TSAuJlsD+eoVCSnE7to=;
-        b=xG7CoKq0Ij55JsVvFnBapBoUrd1Dc/Tz2M9/8xfMu1ZLNSanJLfq+EUbvAunLdOYPy
-         nvUbte/NWZZsR9eZCFYtxevnRBVu2ExjVCdlbKjsN9wV/cxOy+sEF9Lip8bfQtk0fFpa
-         uh6eDyAz6U5GZDwBatYEwhm+WaQzGVBpJ566Q7OBduMOXaGgIfdchbec8TWyRfm7YaV9
-         Pnha8CSKpzC3gEmBy9SdhnnSWWDjEj4E4bHoj2ZVfN3lZxRJt1J7uilHOil2sXtcd06X
-         nX3GkCbd36+coU5rDXAW5NCDJqKWdnTtsATBU7WvInL15CR1JveK0/U/aV8nk74Jh4u/
-         WpEA==
+        bh=oF20fAlugKwt9W15bwZXmUC8prQUgpAdDOrHyb0d8MU=;
+        b=CFIDShwACm3khlKca74093DjAX66aS0SNOwPhthfx9QbvQy43SxA4bXEpZTz/Vst2C
+         uqd8wSMBKTfl4O8c6iB+uSNGghpxPn5kiio0u5+T+kdvZRqZXkIHuSkFnT8k5pVRsf5l
+         F6J++Ap1LPlk5Gn7sHEG7lMI83zqBPD/JFKOVFfcFsgt+M0Y2cg09WiXbWO1B4iC1zqG
+         ifItmNPMzKBf6hjBa0woaXxq7KY+rQM3Gimg5KpjfVBwkzEGUoYT+0M78hThxgDjW4NP
+         gQ6vf4l2AKGilniighYCHvy3pdci4sDwKYcDglMav7mJ/pA0ku6nCVMpsKPgfzbA5Mu5
+         NDKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796660515; x=1797265315;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2Qsn9/tD7eVTryuDAIxNNxv/TSAuJlsD+eoVCSnE7to=;
-        b=2Mp1G4QH6dMyN4bb/Tl463mllPdTb6QKCLu9CoJlIHemo6PAJkqUN4ZVSJAoJfuZdT
-         O4LqrKxSvJBCjIIw1+cnnefEpvG7hLDjYJAuUXhfK7NC51aFhTYDuQpUthykpy8kq9Ne
-         jCDEbfGeDgHwLFZnCuyA2Kn7a/KpQtamOXMEDEmFWwNPlV7yuFWpp0NPJzwipnFRFKJZ
-         TGResGgo1om5v50a+xOR/YpklbHpO2svLVaBkWviDR4o82/In4WWRhkevQtc4UEBH9uG
-         kbL/+2ltkHLcJY4bVRaH/WoLueQuHjISDkl4XqGEBkO3zM77NG+d7OZNCRgBTkX6OC4U
-         +iwg==
-X-Forwarded-Encrypted: i=1; AL+hErFoNX0TpFe+Ud8KiTn13ZUMRq1GY8JlXWagjunRcOsNpB8UamBLjIA7Vvj3i/sc31TjUtzEX2o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/h9SkrPl8Yv6htiBM5QX3TQcek1lJl2AyYXSNgxzmXEvBQO+Za
-	Ib3yz5sork8YSVsYWu8c0lOM1FQ3p92s10eDWkRC+zUgceP5gKx+gsPE
-X-Gm-Gg: AZFdTZdK/8YvDSWa5ozloFsHvxbqtfxzgImhNUWSkhN7KYsu7WapNbCb9tctoIIXK0x
-	GNLHBVCu26luVcStfSpeCCZ+TP88taIWaaamv12aGvgqfKQCESjEuJWtpuTxw1nBuKqMZimB1Io
-	/GrO/afh39YnwQzGT2ivM/WCSk1KIhvXjgG9EJyn6qPAVSO2VKXxAh6s2mtiQtWuXgj+57qHYX4
-	EDByOBBbiluugwNHMIiFsW5Rr/ADY7ArfyX8f/WTg39/u1FD2MUMEiM006gyTpjUOat5OdGcwSH
-	aHKbV5M46J0aKw2wQWrZoBFDIV68os4jm7l5/RVHV/n0ZvTGK82AxNJQrc2Wmv/6sq0OJeBbWGu
-	a17YM0RR28fbSt11aqy+wPvmXA0tN+MLOAm+itShND9UAkFoN2pa8GxIlydqc8hiynbVaAlTFr+
-	yHl6BQm240iu2n+XchJXwAa5/SEEKeIb9IJ6jdo+FQ9YO9GlIVLgIAvODdth+DrUhAFsO1r68/p
-	AIVivq2fX/jSvfPdzwVuLy8EZEdY53HVetJD1bCeF5B4CxTNivSYgVxbUbA2q0oDNUqq9EVCIp6
-	5viZnVWHiRRC5A/1wa3skyXb4Nozfm3kB7bpvnpXzvoBCi7C6yKN/ipVXHYrheTfG7CM8vdebvL
-	UvUDfQN/18RlrnqqjjGqSq5+IweSi6naeI4hMAoZbEOldDvJdj2BCKZVIP7OivZPUgvSDecQSmJ
-	w6Zl7sDmZwQAX0FVmHpgDYevdULt8bl+Zbk3rgh5T91SQpNHJmYMhH30G59x/4da0KXtCh46h92
-	YqVv9wvo5g=
-X-Received: by 2002:a17:907:73c7:b0:c3f:7e8:235d with SMTP id a640c23a62f3a-c5261a38b90mr686902566b.5.1796660515068;
-        Mon, 07 Dec 2026 08:21:55 -0800 (PST)
-Received: from [192.168.100.100] (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b64dfe3sm437234666b.84.2026.12.07.08.21.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 08:21:54 -0800 (PST)
-Message-ID: <a29475a0-c270-4b4f-a312-374f00640fe9@gmail.com>
-Date: Mon, 7 Dec 2026 17:21:53 +0100
+        d=1e100.net; s=20260707; t=1796660523; x=1797265323;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oF20fAlugKwt9W15bwZXmUC8prQUgpAdDOrHyb0d8MU=;
+        b=oGgoUDgegKVqrZsy2cvHlq1M/a/6N13hQEU3eeTCB+XXJI+72YVXBSytX4v3ytKWve
+         qpqt3QmjoeHAVj/qqc8vf2CP1qwEqZUWHmt6yWTmFdFKOeHUX5q8PPTIMsyOvx4VTy85
+         SnidSBaRf0UijwhPkCOf3Xgp/5VMYdOkMeS0a6h9XxMZQi0dO1QF9KIM4jQYTYeKGy2d
+         9QbWlbCv/rz2lJM2jges2lP0z9smnU35Fr48UIFhYORQl16WkFFTjbvUYA/2fu1oljl2
+         Lk1ZokE61ll7wfhZ4pTkbEur+80BtJl64HfO8rjqMsNfqNtEiMAztARVlih3mHpI2TFt
+         IcVw==
+X-Forwarded-Encrypted: i=1; AL+hErETGH5CUsfCER0dR48+lw20zYw5XoU2ZIx6l7D7TbqYScTaHwuTQfZgEihzL1nYxBQCQUrSAkQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEUSlIRapfAzfUSTILlruFeScE9usD5tyJXaRFMMVgg7BK3Qu8
+	EaGc1z6IkBbHAx8Xnw0NqhFTdD7s4wosDHbBZnQl8bChK7x+8ZOnLscUMmAS09uOLoTu0GuvsQM
+	YzkNiGPSh/rX1Ji/kB0A5Y87I8/WckmE=
+X-Gm-Gg: AZFdTZer8hYr55TZTTsBOnJa3tk44cc99XGIapUtdjoIQNr8ofcoXIi4dTQGsfd+1Sw
+	nbRIN+JAmvgIcr+eOrybrfrSiJeb4DSMgHMi6IbvluHIpVMKxbOueZoTi7Sh4UdiSPn//NyPvnr
+	z3wt3uJRK31j0/dy5I0Z8yOqLeMk7UfFs2R1wXDo/JmujCI1/xLAYUAIvntcmlR4cRWv+sxPsp+
+	xZD8x8htoRiukpk+G+2AdUlG8howEY0HDl2YyZ+up0lOhxa9Ci9gplhgeTaVb9sWIKIYkOhctEW
+	JSxUzco9xaukpGaVnbL0Qo8R9hfRN3LaI1vkyNCkZW92exNzQyionQQ+ZyJM8YAsjDveiicUAtO
+	AqaHF4OVTQjBBvYXdLSz3ap0FCH4RUGf/U8Cwl58NZPbLikGxAO1QzfZJMkul2ldj6mk=
+X-Received: by 2002:a17:90b:5910:b0:3b5:32db:12d with SMTP id
+ 98e67ed59e1d1-3b5e0658b8dmr10257892a91.16.1796660522745; Mon, 07 Dec 2026
+ 08:22:02 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,52 +103,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] jfs: drain lazy commit queue during unmount to
- prevent use-after-free
-To: Tristan Madani <tristmd@gmail.com>, Dave Kleikamp <shaggy@kernel.org>
-Cc: jfs-discussion@lists.sourceforge.net, linux-kernel@vger.kernel.org,
- syzbot+c244f4a09ca85dd2ebc1@syzkaller.appspotmail.com,
- syzbot+885a4f3281b8d99c48d8@syzkaller.appspotmail.com,
- stable@vger.kernel.org, Tristan Madani <tristan@talencesecurity.com>
-References: <20260501110236.43226-1-tristmd@gmail.com>
- <20260505123330.2822833-1-tristmd@gmail.com>
- <20260505123330.2822833-2-tristmd@gmail.com>
-Content-Language: en-US
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-In-Reply-To: <20260505123330.2822833-2-tristmd@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
+ <20261204092007.CKM9zFQP@linutronix.de> <CAJuRqcAyCDyxi3ijhPvpJQth85BnEzD7PWRcnOtV5FRcxp3L1A@mail.gmail.com>
+ <20261207093623.1JEfL_Wn@linutronix.de> <CAJuRqcBR=HpZ+ExWe485JFzuXMU=XzY2raPZEO6hS-HC8J9aDQ@mail.gmail.com>
+ <20261207154820.nKzjBDHm@linutronix.de>
+In-Reply-To: <20261207154820.nKzjBDHm@linutronix.de>
+From: Florent Carli <fcarli@gmail.com>
+Date: Mon, 7 Dec 2026 17:21:51 +0100
+X-Gm-Features: Aa3M54rr2rcG8k6jBpq3kxmEN-JI8o508jgfcum3niSTYZOgPwkMZlgGO0nJyMw
+Message-ID: <CAJuRqcBBt_ovc_BWZUzK0haW3KCHf7+4BvEbD0C-AdqcQRs-4g@mail.gmail.com>
+Subject: Re: [PATCH net] veth: disable preemption between the NAPI mark and
+ its wake-up
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+	bpf@vger.kernel.org, Toshiaki Makita <toshiaki.makita1@gmail.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Tristan,
+> > I also got one thing wrong
+> > in my previous mail: on PREEMPT_RT, the backlog runs in the
+> > backlog_napi threads only for packets queued from another CPU. For a
+> > packet queued locally, ____napi_schedule() goes to use_local_napi, and
+> > the task that runs NET_RX on that CPU handles it.
+>
+> This is enqueued on a remote CPU due to RPS?
 
-I tested this exact revision against Linux commit
-5d6919055dec134de3c40167a490f33c74c12581 with the KASAN and lockdep
-configuration from syzbot report c732e285f8fc38d15916.
+Yes. enqueue_to_backlog() gets another CPU only from get_rps_cpu(), so
+only with RPS or RFS configured. napi_schedule_rps() then schedules the
+backlog of that CPU, and ____napi_schedule() wakes its backlog_napi
+thread. Without RPS or RFS, as in the reproducer, a packet always goes
+to the backlog of the local CPU, and the task that runs NET_RX there
+handles it.
 
-The unpatched kernel reproduced the lazy-commit use-after-free after
-24 seconds with the original C reproducer and after 20 seconds with
-the original syz reproducer. With this patch applied, both inputs ran
-for their full 600 second test windows without KASAN, BUG, panic,
-lockdep, or hung-task reports.
+> > With two interfaces, one of them for RT traffic only:
+[...]
+> The part that both use the same backlog device is probably subject to
+> delays.
 
-The patched kernel also completed 1189 read-only remount iterations in
-605 seconds, covering jfs_umount_rw(). A clean mount, read-only
-remount, read-write remount, unmount, and fsck loop completed 370
-iterations. The fresh build and W=1 build passed. Coccinelle found no
-report introduced by the patch.
+Yes, that is step 3: A's packet waits for B in the shared backlog, and
+the patch does not change that. Step 4 is the veth window again. It
+holds the packets that other CPUs send to the RT interface, which never
+went through that backlog.
 
-Tested-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+> Correct. I probably mixed it up with something else.
 
-One detail concerns the c732e285f8fc38d15916 syzbot report. Its
-original crash has the same jfsCommit to txEnd to jfs_syncpt path and
-is fixed by this drain. The same syzbot page now also groups later
-crashes in write_special_inodes() called directly from
-jfs_flush_journal() during concurrent unmounts on a shared log. Those
-crashes have a separate log->sb_list lifetime race that this patch
-does not fix. I would therefore not use that report as a Closes tag
-for this patch alone. The relationship is still useful to record:
+Thanks for checking. v2 is out, with preempt_disable_nested():
+https://lore.kernel.org/r/20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com
 
-Link: https://syzkaller.appspot.com/bug?extid=c732e285f8fc38d15916
--- 
-Krystian Kaniewski
+Florent
