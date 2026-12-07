@@ -1,78 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671784;
-	b=x35fQARbA/Um7NwRagQC0IpY5vPYssCkxG4dSvyq3qSYDK7dwHKMUfvvoKYzRJSy7fe4
-	 Rj1onxQiMcO4Dj6kLqDAs92jzKGfDeTPDOaeSbeZ3iYo0YsJ4YOLrHAXaR7eEwvYQ2XLk
-	 1RUZe2cznZgdPcghUIj3DCEp39hX7Ybfwv3PCXfvfDA90bn1hZIyRm60S5Y+AaSY6UWLy
-	 zMwETN1GNzCQ6v9wH1YUsYGfhTFlO0eM5MiVke70CSTB72yk73T5T65xZYjYKKmhQrjZ3
-	 MF/9LrQ0VnwVIOeU4ELe+m6hDTwNrk2UOAl4QYVYAGy2TqDOUu8qM0DR6Z+qRbAqMsQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671784;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Organization:Content-Transfer-Encoding;
-	bh=UaHbBjWZlbOuTraiuI171WhDb+/F/w1k4pEpX+kV73w=;
-	b=Ikdzmy7tQOSl5AaznbEWKc17hE/hqY2z0W127DxCxhSUVKNtXzZCGM4qhY2YnrsWriSk
-	 +eUMhNDEc0y+iyL/ffaaLBm47Y9r6SdcZeIhlJ8KaIfwH3BzGg1YPmrj/Yx5zf1J4hL/Q
-	 s30hx3FcZ7QfaK7tEuLpII4oc9dOmINJL5PxMKof+kEau7giJeHW5H5bReauGnG7RfLtd
-	 WZC9iGo0qRaxrMS8Alrz8tUBOVyT3ijeYNbiUnNOdN9px/z6GaumB4VUky8PfTlJj5WKu
-	 fCHYdYNo+YWqCP2tvJ4IVL04hxYFLNGBvLLMkja2IwAvv3pdOLraY2pNRwvxoLwuxqA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kVAXLKeH;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796672029;
+	b=Ug0MtGcqmO5V4fT7iaH7znr2rLiAGYqpKtxYJEimBNTS2i07ksx6D7V/MwfO8qshBybo
+	 kqzvmlOGjYo3Z9t7mGxGFD9A/moFjORMfGax7uh1jWZ8UG1QUIOQrO3vCLIZ6Jrp3fQPs
+	 C2oiblfRJPxlE6AfewgcfSdsuFxweqDT/umki/tOYiX1a++Lm0UdYv4TDj73BrCFmPapY
+	 nYne0Bqcb9pdJgb0O+mYt7cXssuvduHJae5iyB0uhA0Q/PA+aJv5cyhaghU0SNDzoMSeO
+	 tLyU16y3+WKQC8KHo5+Q3RiaBbaCDB0AeetFs6gZGQRGtRSUDFy+jWyjzIl1mFP79CA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672029;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:From:In-Reply-To:References:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=UpK+ZWDE2p1c+tHgbw+pf1VzOXaGO0D+HDmIyPzTlTA=;
+	b=nnIICaUo2UK7qJFrgW8FM3q75kLvszFEV/ZUqRaDCU5+GsK7m7sc8/GuETm263Pdym+e
+	 PCx6jWhq4fP0WTnWouj0SLWcD6LS5U330Kw5UvfxAYswgVuKblyDOveJnTC3lBVLKV2Ha
+	 fC3Pn21kza5XEAGu/Ch2C4ECh2sHqQDF0DMjhtfB02Lt/+YmDbsWxfU7a2UsUSkciHfcr
+	 JzuU7vRMTjxvNUHSGma6OjZIjRC/NaVVm/1HC2vl8nDSNaa6nwqkjMZwl+dyN6+dlXbcL
+	 P9Hpo/a34uf60i+iK4tB5MnEpUduGM7Si1Rfbt9NGSmzPwoT0Luo+G95uPR/jl9pDrw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ikotaslabs.com;
+	spf=pass smtp.mailfrom=ikotaslabs.com;
+	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=EJr72IvF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.182
+Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com [209.85.167.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83903606A32D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 19:29:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83903606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79086606A31C
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 19:33:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79086606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kVAXLKeH
+	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=EJr72IvF
+Received: by mail-oi1-f182.google.com with SMTP id 5614622812f47-57ed36fe639so1608053b6e.2
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 11:33:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796672028; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jvm+imSvwMGiHyQDTIHNeZRy99v08+NZAV9Fam3Nf/qh8kOm+CD3BBhKLWQ/hvJFK7
+         +2DCLNPIllhlvk0kBXZyUU3i8LsRUge8c37T2Z17jTJBHgX4tazzdaOEsHqQ9PBwy7lE
+         pWR2VdlrOpEWeELpxNtv6y6GO+Yds30h0TsRd/e0XVxiutT9K7Ecj83rmotsvDZAXPzc
+         2QT/F8NnDP6JDDoAtiwRieH0zv3hJGEbD9OA0ZDH5y9EPxK9Vh7T0WvXzJS/seUPOkbj
+         u48vx92bKFXiKgse+IXCQegXmj5cUJsMkZXU/IXh1+ZVmGyzhWLdnv7nCv3rSy2EQEDz
+         c5xQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:references:in-reply-to:from
+         :mime-version:dkim-signature;
+        bh=UpK+ZWDE2p1c+tHgbw+pf1VzOXaGO0D+HDmIyPzTlTA=;
+        fh=VI09FXe4l0RTalj/Wl172OkIJ7bQz0/tW9T1eMpgPNE=;
+        b=YpvzRca5zzzOxlqedBt4Pb+7x7giGn9Ksf29vUyEe/PvB+UFLQvxmN8spVWum/TzbV
+         31/CL/TEhL8u01j7Mul5idfpXCXCK84sZ1v/I/fcqeF2UXK3qrNml7V/a1O1vkaRLuEm
+         bIzyT5i/fvhjea9gRVtuLF+T5ZDv85OT2DFdI2WCaui4VmY2FkVhiNFW1+QnOzWtECJ/
+         23Jvyjd/VwkxOnrUiPz4/7uyhxTrfDSCaAKl+J15E/JIr2ISSL5nMC9+PHU4TLfhWt0p
+         zmpteMnikRd7qY8ScikRsy7DWUvK4vThwcZft0+GHr+NG/WI86LXDvT5asHpA7c8tjQT
+         dXOg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796671784; x=1828207784;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=UaHbBjWZlbOuTraiuI171WhDb+/F/w1k4pEpX+kV73w=;
-  b=kVAXLKeH1rKdPigaV8WlpO0fmHtbW4HGxTguXRK7BNI0Bau8q1v+8Qp4
-   UJgt1/Pxjnbzdz+5S/ytONb0WYlLKqNfpjPYEhO7dSe4s1EBE2SldYqrA
-   QwsPA6TBfduIHPah3Xiv2s+7CUK8DDgmzM5Nk6OXRK8TP49Px4lX1+ZaR
-   3iNmy+7p3fA4f2NulZ2RNalG68bL2Ew9fBicFQTW1xy0kfE5wJ/KVHpHo
-   uk4LQ+bfRy5s1L2LWKQKlHERux+hKXqrJMc3QbFTzBpdGzdEa2nw7BG03
-   eoacUjKCfwD4NH6LCuvt0x1KhTqO0XrIDMTqjlKTQ4ixqgCxP+JgjjjlF
-   g==;
-X-CSE-ConnectionGUID: ZzVTFTTER/GQQBmcVMShmQ==
-X-CSE-MsgGUID: kHZI7EZqRgKgywqBlPfsnQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5707968"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5707968"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:29:44 -0800
-X-CSE-ConnectionGUID: B1xScme1Sau13djAnfEnXg==
-X-CSE-MsgGUID: PEImmjqWSjuHIo4haYS0PQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14707028"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.90])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:29:41 -0800
-From: Ville Syrjala <ville.syrjala@linux.intel.com>
-To: intel-gfx@lists.freedesktop.org
-Cc: stable@vger.kernel.org,
-	=?UTF-8?q?Mateusz=20Jo=C5=84czyk?= <mat.jonczyk@o2.pl>,
-	"Barry K. Nathan" <barryn@pobox.com>,
-	Holger Raschke <hraschke@freenet.de>
-Subject: [PATCH v2] drm/i915/cdclk: Don't WARN for a missing DPLL0 override bit on SKL/derivatives
-Date: Mon,  7 Dec 2026 21:29:37 +0200
-Message-ID: <20261207192937.23703-1-ville.syrjala@linux.intel.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204231720.922-1-ville.syrjala@linux.intel.com>
-References: <20261204231720.922-1-ville.syrjala@linux.intel.com>
+        d=ikotaslabs.com; s=google; t=1796672028; x=1797276828; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UpK+ZWDE2p1c+tHgbw+pf1VzOXaGO0D+HDmIyPzTlTA=;
+        b=EJr72IvF0/QGYibjy7CT5lW2iUVW33CX9V6jBzZ3H0JOT7CEws8bflnwn0fW953hcz
+         36c+0Gt3Q8X2rQAk8VpLi7wihDKvWGOxMMA5ZVzOUOuZCBoeHq6l9bUmYBZLQJCArCKk
+         TeSUC2n1JawlU7vKiQNvCeMl50LIzQsXjsOfHRvFdpcBdBvCf6pmEPBNIdUjfKb2RR4X
+         bBWgTuWRZfleAVlTMEN7SdHSGYrvHLNAB4X6qwd3tqfgG5h+1kdR68of/tXL00wjnQSC
+         4YNiXTwnOv8ZHq33dGrlFrg1kwWqTKw/dzRSORNPIlr35qwp315KrD+N8b36R7k8MXZJ
+         P44g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796672028; x=1797276828;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UpK+ZWDE2p1c+tHgbw+pf1VzOXaGO0D+HDmIyPzTlTA=;
+        b=luG9QGzPTs6JpsWUAggeK0Me66/9zknuirvnWw+fIGIf9Pe9vTA6ZNjCqBcMSxQAxU
+         JipQiL4gAvDnW02cR/pzh+VWES7DoLZRfJrgz83BdGrEHWymqz14Pokw5HtvFe+jmmlI
+         ipVrGzYIwDKNqtykBnimX27XNTm81k05EHWR51thiF9IIaffmjCdsAqOdUFf3u333O0E
+         sF4dPsJVSVediywQKuT0eFYH3OE8m4jN9lf+Z/9Zk1WRWHJTTmflo0SI0eTyn/gut7Lc
+         PGYlFb+kAvozRYSCNIhLdSljHl/EUtSx58EU2+tWXecVGAhFaqxabvzE+Bk7fMOPkVRL
+         casA==
+X-Forwarded-Encrypted: i=1; AL+hErEp/kEBakrq8MXsYqe5QtqKGAwJ1AodNjk2iyQQmlCKYRdZ8/BVK2fRMQ/yqqYoCcx2/rnXEx4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/iOou2avxQWQVr71sOpmhGII6r++DDL8laLbNBvfb+dYU6Lpqe
+	Cb77RuixVzsBrp5kruulIihp1OD0kuea4+4uGPVTrslC6jHZE+770iylvuZT2IFNseRc8uA86xe
+	acGxR+2jcU9JS2K+7h+cBCw3hvvyUrIYKfYc5qivZIrI=
+X-Gm-Gg: AZFdTZepjtIrDwJgyzHOa152/80jOBSjs/m89H0X24RUsD3e17mo+CJTFSXq7bsxDpe
+	4sDJKFeZu+pJJAAfhAL6xo6NzCReN/x4dNtGzqymLWwpvqun90mj9kiDUWbn7j2Q/11rbLEAdjf
+	wQDzu1JTvV0KA/RKseOVZbo8WJivyFURawPYuObLn3w3e0y3wVzyiAY1yRbS0bduIx5uFttA+Fj
+	czPsZs76k5Ch3jOdsm35N2ZR0kSINvZWmF7deY7j6zTYvi8FUDIEd0LaIDIIs1N0YA2u4RF08wz
+	kzolPk+ulmn9ZtwfGqeZkO7mnmmFztKXNf6XumhRAK13m931o1XbV5Y7JvvB2bm5Y8SxsURm86x
+	w4hu0vxV/a1KtRmNXL1xGFoOTsXfC9X4r2BK6IRdOmqpe8bWWnhUcMTDRlwyvrWIt36BmA0Dtu7
+	8C7ccGdOHUqA1/vEbTAQ46hYy40fhMyZQcpPbTzemVq0lAGuHs/zvo
+X-Received: by 2002:a05:6808:1811:b0:567:c9d6:b2b2 with SMTP id
+ 5614622812f47-57f20806496mr9520324b6e.47.1796672028384; Mon, 07 Dec 2026
+ 11:33:48 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 7 Dec 2026 13:33:47 -0600
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 7 Dec 2026 13:33:42 -0600
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,76 +108,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-Content-Transfer-Encoding: 8bit
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 7 Dec 2026 13:33:28 -0600
+From: ryosuke@ikotaslabs.com
+In-Reply-To: <axacyZjVlwiXcSE1@chamomile>
+References: <d648a02b8a1928708125e07b.nf-v3-ryosuke@ikotaslabs.com> <axacyZjVlwiXcSE1@chamomile>
+Date: Mon, 7 Dec 2026 13:33:47 -0600
+X-Gm-Features: Aa3M54oemB05c46U3dzBH_0iegSO-ebSKmKpoAZYW4J_iO6E3CBxkaGWa8RHeRA
+Message-ID: <CAN2NGG71p+tjvaRpO30RrduiUTAn1-H14y-ufrWDgAyrjHJrtg@mail.gmail.com>
+Subject: Re: [PATCH v3 nf] netfilter: nf_conntrack_reasm: fix IPv6 transport
+ header offset
+To: Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: fw@strlen.de, Phil Sutter <phil@nwl.cc>, netfilter-devel@vger.kernel.org, 
+	coreteam@netfilter.org, stable@vger.kernel.org, n.fellner@logics.de, 
+	yudai@ikotaslabs.com, satoki@ikotaslabs.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Hi Pablo,
 
-Apparently most (all?) SKL/derivative systems come back from
-S3 with DPLL0 enabled and locked but without the override bit
-being set.
+On Mon, 7 Dec 2026 12:47:21 +0100, Pablo Neira Ayuso wrote:
+> Would it be possible to stop mingling with the transport offset?
+>
+> ie. just adjust if it is set, to remove the frag_hdr.
 
-Suppress the WARN for the missing override bit but proceed to
-sanitize DPLL0 to make sure it's in a state we want. During
-boot the GOP does set the override bit correctly, so the
-sanitization doesn't kick in there.
+Not touching skb->transport_header would definitely be cleaner, so I
+tried two local variants along those lines, but both ran into issues.
 
-So far this behavior has been observed on HP 17-by0001nw,
-Dell Latitude 7480/7490, Lenovo ThinkPad T14 Gen 1, and
-NUC7i5BNH.
+> if (skb_transport_header_was_set(skb))
+>         skb->transport_header += sizeof(struct frag_hdr);
 
-v2: Only suppress the WARN, not the sanitization
+Always adding sizeof(struct frag_hdr) when skb_transport_header_was_set()
+is true left transport_header at 48 instead of 40 for IPv6 -> Fragment ->
+UDP on OVS, since memmove() only shifts bytes before the Fragment header.
+OVS re-parses the packet so delivery still works, but the offset is off.
 
-Cc: stable@vger.kernel.org
-Reported-by: Mateusz Jończyk <mat.jonczyk@o2.pl>
-Reported-by: Barry K. Nathan <barryn@pobox.com>
-Reported-by: Holger Raschke <hraschke@freenet.de>
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17997
-Fixes: a6e9767ca2e3 ("drm/i915/cdclk: Ignore SWF18 in SKL CDCLK sanitization")
-Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
----
-I decided that since this only happens during S3 resume that it's
-probably better to keep the sanitization and just skip the WARN.
+    if (!skb_transport_header_was_set(skb) ||
+        skb_transport_header(skb) < (u8 *)(ipv6_hdr(skb) + 1))
+            skb_reset_transport_header(skb);
+    else if (skb_transport_header(skb) <= (u8 *)fhdr)
+            skb->transport_header += sizeof(*fhdr);
 
-It also looks like this might be how it works on all SKL/derivative
-systems. In addition to the already reported machines I dug up a
-few KBLs locally and also saw the problem there. Sadly someone has
-removed all suspend tests from the CI BAT runs so we're not
-catching any of this in CI :(
+Limiting the shift to when transport_header is at or before the Fragment
+header, with a reset fallback, fixed that OVS case, but caused port-match
+misses on egress tc (act_ct) for IPv6 -> Destination Options -> Fragment
+-> UDP, where transport_header stayed on Destination Options instead of
+UDP. I also saw port-match misses on a Linux bridge when Destination
+Options or Hop-by-Hop preceded Fragment.
 
- drivers/gpu/drm/i915/display/intel_cdclk.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+For the same IPv6 -> Destination Options -> Fragment -> UDP packet,
+native IPv6 input needs transport_header to stay on Destination Options
+after reassembly, whereas egress tc (act_ct) expects it on UDP.
 
-diff --git a/drivers/gpu/drm/i915/display/intel_cdclk.c b/drivers/gpu/drm/i915/display/intel_cdclk.c
-index 5d50f0e3b0df..9e969ac9c7fc 100644
---- a/drivers/gpu/drm/i915/display/intel_cdclk.c
-+++ b/drivers/gpu/drm/i915/display/intel_cdclk.c
-@@ -1020,12 +1020,20 @@ static void skl_dpll0_update(struct intel_display *display,
- 	val = intel_de_read(display, DPLL_CTRL1);
- 
- 	if (drm_WARN_ON(display->drm,
--			(val & (DPLL_CTRL1_HDMI_MODE(SKL_DPLL0) |
--				DPLL_CTRL1_SSC(SKL_DPLL0) |
--				DPLL_CTRL1_OVERRIDE(SKL_DPLL0))) !=
--			DPLL_CTRL1_OVERRIDE(SKL_DPLL0)))
-+			val & (DPLL_CTRL1_HDMI_MODE(SKL_DPLL0) |
-+			       DPLL_CTRL1_SSC(SKL_DPLL0))))
- 		return;
- 
-+	/*
-+	 * On most (all?) systems DPLL0 gets enabled without
-+	 * DPLL_CTRL1_OVERRIDE being set during S3 resume.
-+	 * Don't WARN about a DPLL_CTRL1_OVERRIDE mismatch.
-+	 */
-+	if ((val & DPLL_CTRL1_OVERRIDE(SKL_DPLL0)) == 0) {
-+		drm_dbg_kms(display->drm, "DPLL0 override bit not set\n");
-+		return;
-+	}
-+
- 	switch (val & DPLL_CTRL1_LINK_RATE_MASK(SKL_DPLL0)) {
- 	case DPLL_CTRL1_LINK_RATE(DPLL_CTRL1_LINK_RATE_810, SKL_DPLL0):
- 	case DPLL_CTRL1_LINK_RATE(DPLL_CTRL1_LINK_RATE_1350, SKL_DPLL0):
--- 
-2.56.1
+Would it make sense to keep the caller distinction from v3 and
+simplify the offset handling, or do you have another approach in mind?
 
+In the v4 changelog, I'll also credit Artemii Mashanov for reporting the
+v2 Destination Options regression, as his name was missing in v3.
+
+Niko, thanks for testing v3. Since v4 will have code changes, I'll drop
+your Tested-by for now, and I'd be glad to add it back if you get a
+chance to test v4.
+
+Thanks,
+Ryosuke
