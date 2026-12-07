@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649593;
-	b=ZQoV5Pl8rXjVvlH1irWCdz+zqmkkVOC4l9I2NYpbNGLrh4HUDXJOlxpTNudDvC4Ltc0X
-	 GmziZDiBAvwuonBh1hB/7e1/NcbNDVE5bNv9pMlCqZlmRF5A8bFxZm3lEe8uxzuLEgMOj
-	 PcC7b5vvJsN4OWWHQF+VcS5nokMURvLMMJUDx/fMpXjkrWG/eebx1ZsUI5LezOD0pdlEL
-	 Zbesk3gX2Z4YaFlHdejVUZ+IWlmzss3Iyqd22c9mWgwucnqqvYcFBpig5HjgDS+i0r/pf
-	 XObD0dH17XPOK8TeM/qmzUh8uxFP9sh5NG9Twe4WZnRoq7yaLwy4v8NiNLkPSDvNHeA==
+	t=1796649595;
+	b=xQhHD015EGw/hGXV0p6F0m7qggZJmoyyMRGaOMLQEbDgtk6gD0obPgEsLNq/hFPAcuuO
+	 PPOJF99wZ+b2dr29AiOAKtlClOtslfrDaSoObSJScKp8oQV+UEpkSwP8sCkLsB9+4adqR
+	 LvqvZoNKQ+CMCb/6hdPXV+DhwW2iW8zwmMbC1eL2LbXuDZt1cenDOdBl37vtFcrX+J6vX
+	 5/vcnFB6FyK/CzzZ4vUT3zo2cljEEA5E/IWpiQfnf4vP2BbTze0jyQB6YgLXbDmkajyEo
+	 OrA80tdLSOVELJMxC7vy8dQ9niDx7vLu9DLldCoKP1flIb5qwalSs7lon8vlUTluiZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649595;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vr5lWhH5N78l+unN9GC7W5ctavhJHzCvvaCNi7puACU=;
-	b=EA3xyh/bSdoXVUe3BmuGTGLRrQj4mwpFLIYTmiM1LYPxm3eRPTiM7y+a1QMwjXm3MmPM
-	 y9xvps7DFjkmn1SQ2j9mboMTrM1wWr9nLXCR+FlxZUD4XrZ69i8tpYPlN/l64nBepsOxv
-	 XnoddiDJj7ZQIWNS8SDNPyshLIlVc0jZgmAaeg5+u8C6l/t3V9C17GLNYIbopcfbuuIfq
-	 njdD7qxrRKDicljXAOUwGdgNZnmYIaOuFyzGMEmGBSV+0mpd7NCo58RviTQJ+IlAKQ5Ze
-	 ZTgp67eOrf8mceGXNkDTnStMsnd4de1jgRjD9rh6iawVqVLxhjGcxVAmjG/U+3glHNQ==
+	bh=3KuS2FE3Vbe+voj3UzoWwHXLDEw1MRg3qN1OBTDMOa4=;
+	b=FPfewd4i/WrReffYUWNxGkkbrOGNMqNbRQuQz5KV0HVbxWxxuXlvtVJmRaABPnQJVL+B
+	 fbIDm7azZuQ6yDbLn2REfu++17yteFD2uNAu9qgAGF4Dm8ZHOAVIdHquaVNgr4l/uVghm
+	 2KP4vS/5m0SVzlVyh9k2t2jm0YRYN+6cQ9O79iFRCxN4m+ESEu+IqYrpz7f8IpHT3UdJF
+	 dP8BM1GYRydAJNIrbcgpdxmCvOtW3fyuZZw+XqY95VPkAc7EnIh1JvGU8l1z3SzmHqfRB
+	 11He6g1k5CxtKgZaBcpUXp0HwHYKBpgu2UsnNGimao0O0jpOocrOxZeWrQaZbhDwAXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KmQMNAXu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xVyp81ZY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16664606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:19:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E2E8606A31F
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:19:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KmQMNAXu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 071281F0093B;
-	Mon,  7 Dec 2026 13:19:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xVyp81ZY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C80E91F00936;
+	Mon,  7 Dec 2026 13:19:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649592;
-	bh=vr5lWhH5N78l+unN9GC7W5ctavhJHzCvvaCNi7puACU=;
+	s=korg; t=1796649595;
+	bh=3KuS2FE3Vbe+voj3UzoWwHXLDEw1MRg3qN1OBTDMOa4=;
 	h=Subject:To:Cc:From:Date;
-	b=KmQMNAXuqpssQrW04fTAV2w2IXErI8/Bm7IQ2AXM0OFzyrhU3xkCfx9m8jDYGh5fE
-	 mZSveaAWMz0QuIVdQljvoe6p1GUb7R9/6iT5dD5bQf6Ohlx3jY4u/xDYIT+Fw85nZU
-	 YuiOrWg6kVi/fE41FcCLIF9LY33fsNMfoeDxguac=
-Subject: FAILED: patch "[PATCH] mm/memory: mark unshare copies dirty to fix MADV_FREE data" failed to apply to 6.1-stable tree
-To: danjwade95@gmail.com,david@kernel.org
+	b=xVyp81ZYO+Ph60ejnsoHEbLUv/+EHJ+NY8QJ486nuZEVrN1qFS+vpTD/jbZv3dvKr
+	 fe1zHROvu9ZuUpAMa9UvFOsv6ybuSPmlYKZkQG9j0s2FqsV5x6Evi9BZ2XjY0TBgEg
+	 MaxvqOfssWGHNlbiCQxP5M2SrJx2ncHRPVHbTRLU=
+Subject: FAILED: patch "[PATCH] mm/mglru: fix a no-op lru_gen_clear_refs() call in" failed to apply to 6.18-stable tree
+To: zhuhui@kylinos.cn,akpm@linux-foundation.org,baohua@kernel.org,david@kernel.org,kasong@tencent.com,liam@infradead.org,ljs@kernel.org,mhocko@suse.com,rppt@kernel.org,stable@vger.kernel.org,surenb@google.com,vbabka@kernel.org,yuzhao@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:19:38 +0900
-Message-ID: <2026120738-ignore-defiant-1f5a@gregkh>
+Date: Mon, 07 Dec 2026 22:19:45 +0900
+Message-ID: <2026120745-travesty-captivate-73f9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x e81dfb6df941a84ec004b1eff0a5492ca919d537
+git cherry-pick -x 448293c44d86abaff45d6f6919e6056ad97eaa31
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120738-ignore-defiant-1f5a@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120745-travesty-captivate-73f9@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,49 +79,73 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From e81dfb6df941a84ec004b1eff0a5492ca919d537 Mon Sep 17 00:00:00 2001
-From: Daniel Wade <danjwade95@gmail.com>
-Date: Tue, 17 Nov 2026 20:36:22 +1030
-Subject: [PATCH] mm/memory: mark unshare copies dirty to fix MADV_FREE data
- loss
+From 448293c44d86abaff45d6f6919e6056ad97eaa31 Mon Sep 17 00:00:00 2001
+From: Hui Zhu <zhuhui@kylinos.cn>
+Date: Mon, 9 Nov 2026 10:16:11 +0800
+Subject: [PATCH] mm/mglru: fix a no-op lru_gen_clear_refs() call in
+ lru_lazyfree()
 
-wp_page_copy() only calls pte_mkdirty() for write faults, so the copy it
-makes for FAULT_FLAG_UNSHARE comes out clean. Nothing marks the folio
-dirty either and there is no swap entry.
+lru_lazyfree() calls lru_gen_clear_refs() after lruvec_del_folio(), but
+lru_gen_del_folio() has already cleared LRU_GEN_MASK, so folio_lru_gen()
+returns -1 and lru_gen_clear_refs() exits at its "gen < 0" check without
+clearing the refs or PG_workingset.
 
-Unshare faults come from R/O GUP pins, like process_vm_readv() on a page
-shared with a child. If the process forks after the pin is gone,
-MADV_FREE in one of them marks the folio lazyfree and reclaim frees it.
-The other process then reads zeroes.
+A MADV_FREE folio therefore keeps the state it had before madvise(2),
+even though madvise_free_pte_range() has already cleared the accessed and
+dirty bits of its PTEs.  lru_gen_folio_seq() places it one generation
+younger, and PG_workingset puts it in the last tier, so sort_folio()
+promotes and protects it instead of evicting it and charges it to
+lrugen->protected[], which read_ctrl_pos() uses to balance anon against
+file reclaim.  __folio_inc_gen() clears the refs but not PG_workingset,
+so this repeats every time the folio reaches the oldest generation.  If
+the folio is redirtied first, ttu_anon_lazyfree_folio() keeps it and
+lru_gen_eviction() packs the stale state into the shadow entry, so a
+later refault is promoted to the youngest generation.
 
-Mark the copy's PTE dirty. pte_mkdirty() also sets soft-dirty on x86, so
-take soft-dirty from the old PTE in both directions.
+Call lru_gen_clear_refs() while the folio is still on the generation
+list, as deactivate_file_folio() and folio_deactivate() already do.  Its
+return value only says whether the folio is in the oldest generation,
+which lru_lazyfree() does not need because it re-adds the folio below.
+Keep folio_clear_referenced() unconditional: the classic LRU needs it,
+and it also covers the folios that lru_gen_clear_refs() skips.
 
-Side effect: smaps and numa_maps count an unshare copy as Private_Dirty
-or Shared_Dirty rather than _Clean.
+Link: https://patch.msgid.link/20261109021611.22247-1-hui.zhu@linux.dev
+Fixes: cc8ec7be78ff ("mm/mglru: optimize deactivation")
+Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Suggested-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Yu Zhao <yuzhao@google.com>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: <stable@vger.kernel.org>
 
-Fixes: c89357e27f20 ("mm: support GUP-triggered unsharing of anonymous pages")
-Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
-Cc: stable@vger.kernel.org
-Signed-off-by: Daniel Wade <danjwade95@gmail.com>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261117100622.807-1-danjwade95@gmail.com
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+ mm/folio.c |    6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/mm/memory.c b/mm/memory.c
-index cd954afb146f..aa6e59323197 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -4149,8 +4149,11 @@ static vm_fault_t wp_page_copy(struct vm_fault *vmf)
- 		entry = folio_mk_pte(new_folio, vma->vm_page_prot);
- 		entry = pte_sw_mkyoung(entry);
- 		if (unlikely(unshare)) {
-+			entry = pte_mkdirty(entry);
- 			if (pte_soft_dirty(vmf->orig_pte))
- 				entry = pte_mksoft_dirty(entry);
-+			else
-+				entry = pte_clear_soft_dirty(entry);
- 			if (pte_uffd(vmf->orig_pte)) {
- 				entry = pte_mkuffd(entry);
- 				if (userfaultfd_rwp(vma))
+diff --git a/mm/folio.c b/mm/folio.c
+index 38046a40a9db..7a3394e7c5dc 100644
+--- a/mm/folio.c
++++ b/mm/folio.c
+@@ -623,12 +623,10 @@ static void lru_lazyfree(struct lruvec *lruvec, struct folio *folio)
+ 	    folio_test_swapcache(folio) || folio_test_unevictable(folio))
+ 		return;
+ 
++	lru_gen_clear_refs(folio);
+ 	lruvec_del_folio(lruvec, folio);
+ 	folio_clear_active(folio);
+-	if (lru_gen_enabled())
+-		lru_gen_clear_refs(folio);
+-	else
+-		folio_clear_referenced(folio);
++	folio_clear_referenced(folio);
+ 	/*
+ 	 * Lazyfree folios are clean anonymous folios.  They have
+ 	 * the swapbacked flag cleared, to distinguish them from normal
 
