@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649787;
-	b=JRyhacVool5sK9N5v6diTC1KDj0wlQtwPyA9glR7Bp7dljX5/YVbM63rdqc1/SYHhn/w
-	 PqQhiWGhb2bmeK/TeBChU+69n84BjxBN3S9ta6Vvj6zMjK8BSP4ZmbvlmcclLCH6Kq+os
-	 7yi4Jvz64SU28nl+u5zwpf3v+rU4aNQNACv+QLz9oO39W+q9uw163E5fAGJNXcC0TBIzS
-	 g0g94cfrO+IIuj1JF+/ScG9+QUYP7k7c+Op7zguPrL1wqHPdRpJ5E48KV9iyGFT7WaWWK
-	 /h9KwRO0AenI6fa4TB/AMeyWphT7E11FJ15HdKE8d6lQiU9/kC1xi0ryllgpBxDR9Eg==
+	t=1796649790;
+	b=JpTZ2JhYngLoQiEZj0HOwo/astCMcAHffE5JBO+fJQXho2hcH8Q0ql3zvmbWIl43dp84
+	 yv8lJa7M6NWOoohwtUv0ar9AKb/jTmtqvhxWGsZTwXW+auFN9g5IPQNtOi39315npUz5H
+	 x0zK63YAbkoVK/tvQ/rGsneB76thHJcUcNUsB2qUx+340xuJzIXABxY/n/T0xSBRVM/xD
+	 Tgcx9iwYDmPmeWaZGtoF4hQnNdPmInYWyzo71s37OZ5NhXlJ3AaD6ho7yvyYIMgT4EgVu
+	 oD1KQkKe0VNB7mJdS6uxU6ELcp5wa2hvw3gAz7aYhIDPgIYtpRI1VkyPBORORMoSKmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649790;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=0Dui7do7DaCEp5l7So1bNcBFO2JnTvT8boy78Mc19qo=;
-	b=vBjSFzXSRLy38SnaI4Notqqb5J6wEX33R+ZCkuwOysQbI0ricOLizFEIr/09jG7plEpK
-	 jaY0MJhQaoQt1nk+8kf232mC26UTkr5am6w4FsI9PhdtZ4wokPeWvcq3QD0jdArYlEgLC
-	 +xe5cojeYOeySZ3k2BO1g+Vc6ugUG2XcLhsBKa6DvV+HTIr8Rg0QQyzumGRn0JdTiduMY
-	 E28Ks2BsNX9as74tDmHgZmU4ma8gY+exJXHtXGIoNBbpn9k7ccHTqm5NlRaz3R3AI59Sg
-	 EKpPOIjBGGvlez3pWlctGV3gXcr0nl566Vs85QoTTuUI7VrLJErK2NAAqhgcIYJuqpQ==
+	bh=y5/6HoT8/amEWtwtJhpW5uh3+itWTDh5xamfJmEFGp4=;
+	b=qfvvtte/GbbtLisRsFvGG7N3qvNDEiNZ/3WaGYThMNItpE36kg6zOa23kToKOuVaUG32
+	 rVtCaFOrJ2vgYgl6buXAVEuN2Rm5LbMxpEYd2/JQ3jzKy3ovTih+yLg24KAZMHxAJUblf
+	 rm3IygaunSksaWsXIwRJfTWe1XHor3cr6LjXc3g25PHwOXzgebjeW+LftZTU+7L+TqU/w
+	 5KjNaJoDtfSfcBNkt9RZ0QZVw7uDoVE3sLOrdYlPrFHz6lLp9WZk1JEYHK58Ts234RO8x
+	 +NpMFLSpq+OrA926cQcVaO4NVxSB+sxBBc6DpbhZYLAFgtYTAE1v12KQkfAEKw5eAKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y38AjHHo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s2vENGu9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7B2606A33D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:23:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A6AB606A31F
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:23:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y38AjHHo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF24F1F00A11;
-	Mon,  7 Dec 2026 13:23:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s2vENGu9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C4DC1F00A10;
+	Mon,  7 Dec 2026 13:23:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649787;
-	bh=0Dui7do7DaCEp5l7So1bNcBFO2JnTvT8boy78Mc19qo=;
+	s=korg; t=1796649789;
+	bh=y5/6HoT8/amEWtwtJhpW5uh3+itWTDh5xamfJmEFGp4=;
 	h=Subject:To:Cc:From:Date;
-	b=Y38AjHHoBz0jwpEvmFvv6P2WKJQcfe6J5JVG0WFwgBh+Rj5NMSP4XfNF/7Hfp65U3
-	 gwPiOgiUDhZntDtLOiIpLrxjS9LFFcS+VOQs/Kq7cgKBCGOOHzhM6fOQgTXSrY/DHQ
-	 qxGIoH9crZTUUUvwSMupPLASi+ICQYby3n0FZjc0=
-Subject: FAILED: patch "[PATCH] mm: use PFN_PHYS() in phys_mem_access_prot()" failed to apply to 7.3-stable tree
+	b=s2vENGu9rO2bNzqNzoIKDWZOvNI8ghSQKqqO8pYfm5i073fyfhKn0g1s0oJWE7prT
+	 9o3LV+ro5vUplSfIpJYbp9uR2LG4meVIe6Wmm+jgZWOAt0Q7pQP26CVCTqdCsdOPYL
+	 wqWxpYmi7Gsc+pzBIDq6EcYUITGR9OPkVrC0fUbk=
+Subject: FAILED: patch "[PATCH] mm: use PFN_PHYS() in phys_mem_access_prot()" failed to apply to 6.18-stable tree
 To: ivanrwcm25@gmail.com,akpm@linux-foundation.org,david@kernel.org,jannh@google.com,liam@infradead.org,ljs@kernel.org,mhocko@suse.com,pfalcato@suse.de,rppt@kernel.org,stable@vger.kernel.org,surenb@google.com,vbabka@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Mon, 07 Dec 2026 22:23:05 +0900
-Message-ID: <2026120705-icky-dotted-7cb5@gregkh>
+Message-ID: <2026120705-five-scapegoat-f9cc@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x fe7e4ee305cf62f86e2545b7f657949399af8aeb
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120705-icky-dotted-7cb5@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120705-five-scapegoat-f9cc@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
