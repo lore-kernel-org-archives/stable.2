@@ -1,47 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653524;
-	b=XzkaiajT+sLxydgnplaPpur7WwlOFCPvFNWXVzgn107P5PBTdXSt1cwFnnU5qIPkABt8
-	 J4VG3VmYwk8rDDzhJsIvatcCJmKSHBJw9EoIA+jJE2argt5LjyOsioK7JLvxNcuIb/J3B
-	 UdFLxLT+NWfeTCbFDbbfETUVr446LabZW+vDPEftgTMDC/1J5hG5ZWPncgL3nj53sii72
-	 rhQRhGDncBrFt5fCj+dfwsp8x7Xjmj2qFMixGt+hoFVXBxiciN+gxTtcwglYeHEvO9CiT
-	 7/ePZFPi5xiQAZwqk2vezriEuKDfkIzxmW5TILNkb4HvWqzcRRFY4dhNt9r8ldV7FHQ==
+	t=1796653758;
+	b=kY5PVP4QeGIQ19xAxbYxdYq4vz0UdlijPbW3lg9LOMpZsWFZUushicmiQLMcl1He9swL
+	 m/l2Zph2iMyzYtVDj9yigz1j5Fk5g6MqyuT0ID4HTWChiY17AeYLu80WQyNlsaLK1ZMyC
+	 0EB5MBY1XkBcWGWb6ZBfySxJ0e67yg4LX7O91IPMmuLFKW3Qx2Ji++Rsy+x8DVRKjTJAH
+	 5+Mrn8T2jLe3QQ5OdxXo6x0yvadnos7qDLF93BgyX/JedAjCsvjjjanm/cXgSNMlC1gIq
+	 OlFlQ+A2L3Lm+i9QCWtxXvOFhuQP/l+80Kh/V+3UHOyi3ujenuN0SUd9z14k3rMfoNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653524;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=hHuL0KlxFSWzvrS/IKY7vb/ZxQ/H036LLUab9X8Oys4=;
-	b=M8xVGKZXFq2awBFKBbAalpPxC7SQ2szrgMwhY9OgYYm++FWc1r1urOmz5Eh93qG8izgY
-	 jtnJSF+DNIWdWL2PpUR37pz9C5StS+bPbqL9UEQQPXSLDw8+SAtj1IPulosppqXUXIHGr
-	 sztn7ws+Zf5UL/8ZcNaI4syhY0ERVzKUguPrF77zjKq9mr1osa8kDickGtnEPNbiBYX8i
-	 HcNzA0RmFJS86dG+L8X9+vxcShmN9G8o23tZjQufY2QfM3pnjFrttBn54e9AsWzWmUgKc
-	 tql0xACC79STYwjHWw6WCxDWBohtGKlbKJdpBwtEGHCJHvbrt8y3sS8oU0FUciIpj0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653758;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=U8ELMVbfMJ/3dUc3FJ1YhcSB7ZEAElyqOuZFCpAeGaU=;
+	b=NOytasTdOCAMXiFGg0q81iroVmifkqJnBM5FKLac7HHv6IELGFAr0WXivoJAYauGpXSQ
+	 oaRPqxqvyy1ILCMxWiB4p9dwZVhBFSZtzCQkllbT+AvnnGb3jTsJimYqR5GUqDQDN5Fr2
+	 fIE4hWztB5LOyWm3236xmtn26NKahYz5q3ERwe/uv+LrEluufYbY88adV6NqObNb9HFF5
+	 LwwDIdKhw8Myq0sGwCiusalpPUNZUvDCNkNjrmaIYPMSoqhxXJ8zNtd59654GZtM5oOkL
+	 5lyfeFewKf824JfjqxG1SNkhpAp/GwPmBzCOZ8srQQKnNf6Zl2uY57A2ap1h+e1HR4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="LXUlTTU/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A093C606A32D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 14:25:24 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CHXic2rw;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3B83E606A321;
+	Mon,  7 Dec 2026 14:29:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B83E606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LXUlTTU/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B18D11F00A07;
-	Mon,  7 Dec 2026 14:25:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796653524;
-	bh=hHuL0KlxFSWzvrS/IKY7vb/ZxQ/H036LLUab9X8Oys4=;
-	h=Subject:To:Cc:From:Date;
-	b=LXUlTTU/tYgbJz99CKeGNKBoI7G5/1Kbl5evFcNI5+YE+d8cvmAm74jfwpbnayYAf
-	 n2yPHfI7lh4pL+BCBkZeNFfpw3Y+cQAAjeIgEuiJku7vHqLooSyyHJUYa5Udu4M9J7
-	 Uefw/9RKudM+Gnewm+IZ9NIXjl5B3J4ntL2ylOqo=
-Subject: FAILED: patch "[PATCH] hugetlbfs: fix unmapping folios from private VMAs" failed to apply to 6.1-stable tree
-To: josef@toxicpanda.com,4ncienth@gmail.com,ackerleytng@google.com,agordeev@linux.ibm.com,airlied@redhat.com,akpm@linux-foundation.org,aneesh.kumar@kernel.org,apw@canonical.com,arnd@arndb.de,baolin.wang@linux.alibaba.com,borntraeger@linux.ibm.com,corbet@lwn.net,david@kernel.org,gor@linux.ibm.com,gourry@gourry.net,hca@linux.ibm.com,hughd@google.com,jgg@ziepe.ca,kraxel@redhat.com,leitao@debian.org,liam@infradead.org,linmiaohe@huawei.com,ljs@kernel.org,luojiajun3@huawei.com,mason@kernel.org,mgorman@suse.de,mhocko@suse.com,muchun.song@linux.dev,nao.horiguchi@gmail.com,npiggin@gmail.com,osalvador@kernel.org,osalvador@suse.de,peterx@redhat.com,peterz@infradead.org,rdunlap@infradead.org,riel@surriel.com,rppt@kernel.org,skhan@linuxfoundation.org,stable@vger.kernel.org,surenb@google.com,svens@linux.ibm.com,vbabka@kernel.org,vivek.kasireddy@intel.com,will@kernel.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 23:25:21 +0900
-Message-ID: <2026120721-violate-lemon-41b4@gregkh>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CHXic2rw
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C64AD1477;
+	Mon,  7 Dec 2026 06:29:13 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 501373F7B4;
+	Mon,  7 Dec 2026 06:29:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796653756; bh=j58ZOVtNLFZf4912U8OFBtYqCZuR24n7QY1e7ZeoSV4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=CHXic2rwC1lX7D5yg8pkm+pM3bbuJLuZpUY259Av1/smsbLP6OP7IBO3jWuzvuwRb
+	 G/umHy+OIEkzUHncBGJtPAF7FQJ49aAwUC4BmwQRPc5Uil5RMhpXhzYTrl6u+RxGog
+	 C3tY4pjCYh8K76ndZZfQrc2+FD8UjOnxh9cK6EFk=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Dan Carpenter <dan@pereq.eu>,
+	Yao Yuan <yaoyuan@linux.alibaba.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v4 1/3] KVM: arm64: Initialise vCPU state before vcpu_load() in KVM_SET_VCPU_EVENTS
+Date: Mon,  7 Dec 2026 14:28:49 +0000
+Message-Id: <20261207142851.3709151-2-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261207142851.3709151-1-justin.he@arm.com>
+References: <20261207142851.3709151-1-justin.he@arm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,123 +84,235 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
+KVM_SET_VCPU_EVENTS calls vcpu_load() before the first KVM_RUN, whereas
+arm64 only initialises sysreg_masks, trap configuration, vncr_tlb,
+nested vGIC state, timers and PMU on the first KVM_RUN in
+kvm_arch_vcpu_run_pid_change().
 
-The patch below does not apply to the 6.1-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Running vcpu_load() before then reads unsanitised guest sysregs and
+touches uninitialised nested state. For instance, if userspace clears
+ID_AA64MMFR4_EL1.NV_frac to 0 (so vncr_tlb is never allocated), sets
+HCR_EL2.NV=1 at EL1 and calls KVM_SET_VCPU_EVENTS,
+kvm_vcpu_load_hw_mmu() queues KVM_REQ_MAP_L1_VNCR_EL2. The first
+KVM_RUN then dereferences a NULL vncr_tlb in kvm_map_l1_vncr() with
+preemption disabled and kvm->mmu_lock held for read:
 
-To reproduce the conflict and resubmit, you may use the following commands:
+  [   73.636014] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000078
+  [   73.801972] pc : kvm_map_l1_vncr+0x48/0x2d0
+  [   73.884820] Call trace:
+  [   73.887253]  kvm_map_l1_vncr+0x48/0x2d0 (P)
+  [   73.891422]  check_nested_vcpu_requests+0xb8/0x168
+  [   73.896200]  check_vcpu_requests+0x2a0/0x428
+  [   73.900458]  kvm_arch_vcpu_ioctl_run+0x2d8/0x6d8
+  [   73.905062]  kvm_vcpu_ioctl+0x388/0xaf0
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
-git checkout FETCH_HEAD
-git cherry-pick -x da48afefa78d358da74e7cef435e18c28451277a
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120721-violate-lemon-41b4@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+In addition, for nested vCPUs, KVM_SET_VCPU_EVENTS evaluates exception
+routing against unfinalised sysreg masks if called before the first run.
 
-Possible dependencies:
+Extract the one-time initialisation from kvm_arch_vcpu_run_pid_change()
+into kvm_vcpu_first_run_init(), tracked by a dedicated VCPU_HAS_RUN_ONCE
+flag rather than vcpu->pid (which is only set by KVM_RUN). All existing
+vcpu_has_run_once() users check whether this one-time initialisation has
+completed rather than relying on vcpu->pid.
 
+In __kvm_arm_vcpu_set_events(), return 0 early when no exception is
+pending, validate the input before running the one-time init, and only
+run kvm_vcpu_first_run_init() and vcpu_load()/vcpu_put() for NV vCPUs.
+Non-NV event injection does not switch EL1/EL2 contexts or need loaded
+hardware state; for protected VMs, running kvm_vcpu_first_run_init()
+early would call pkvm_create_hyp_vcpu() and make pkvm_filter_vcpu_ioctl()
+reject subsequent KVM_SET_ONE_REG/KVM_GET_ONE_REG/KVM_ARM_VCPU_INIT
+calls with -EPERM.
 
+Fixes: 5651590be08a ("KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jia He <justin.he@arm.com>
+---
+ Documentation/virt/kvm/api.rst    |  6 +++++
+ arch/arm64/include/asm/kvm_host.h |  6 ++++-
+ arch/arm64/kvm/arm.c              | 21 ++++++++-------
+ arch/arm64/kvm/guest.c            | 43 +++++++++++++++++++++++--------
+ 4 files changed, 54 insertions(+), 22 deletions(-)
 
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From da48afefa78d358da74e7cef435e18c28451277a Mon Sep 17 00:00:00 2001
-From: Josef Bacik <josef@toxicpanda.com>
-Date: Mon, 16 Nov 2026 19:29:28 +0100
-Subject: [PATCH] hugetlbfs: fix unmapping folios from private VMAs
-
-hugetlb_unmap_file_folio() assumes vm_private_data points to a struct
-hugetlb_vma_lock when hugetlb_vma_trylock_write() fails. Since hugetlb VMA
-locking was extended to private VMAs, this can also happen when
-vm_private_data contains a resv_map pointer; treating it as a
-hugetlb_vma_lock corrupts memory and can cause crashes or hangs.
-
-Only take the VMA lock when a shareable lock exists, as additional locking
-is only needed for PMD table sharing. The fault mutex and i_mmap_rwsem
-already provide the required protection for private VMAs.
-
-Fix generated by an LLM and sent by Josef Bacik in private.
-
-[david@kernel.org: simplify description and comment]
-Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-7-4dd9e94ea9ac@kernel.org
-Fixes: bf4916922c60 ("hugetlbfs: extend hugetlb_vma_lock to private VMAs")
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Daehyeon Ko <4ncienth@gmail.com>
-  Link: https://lore.kernel.org/20261116-fixes_hugetlb-v2-7-4dd9e94ea9ac@kernel.org
-Acked-by: Muchun Song <muchun.song@linux.dev>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-  Link: https://lore.kernel.org/179490430300.482102.17633361840450824485.b4-reply@b4
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Mel Gorman <mgorman@suse.de>
-Cc: Andy Whitcroft <apw@canonical.com>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Rik van Riel <riel@surriel.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
-Cc: Dave Airlie <airlied@redhat.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Breno Leitao <leitao@debian.org>
-Cc: Will Deacon <will@kernel.org>
-Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Heiko Carstens <hca@linux.ibm.com>
-Cc: Vasily Gorbik <gor@linux.ibm.com>
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
-Cc: Sven Schnelle <svens@linux.ibm.com>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: Chris Mason <mason@kernel.org>
-Cc: luojiajun <luojiajun3@huawei.com>
-Cc: Ackerley Tng <ackerleytng@google.com>
-Cc: <stable@vger.kernel.org>
-
- fs/hugetlbfs/inode.c |   10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index d6ec140365e1..f83c85caf874 100644
---- a/fs/hugetlbfs/inode.c
-+++ b/fs/hugetlbfs/inode.c
-@@ -401,6 +401,16 @@ static void hugetlb_unmap_file_folio(struct hstate *h,
- 		if (!hugetlb_vma_maps_pfn(vma, v_start, pfn))
- 			continue;
+diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.rst
+index e95c9cda085d..6cb904943722 100644
+--- a/Documentation/virt/kvm/api.rst
++++ b/Documentation/virt/kvm/api.rst
+@@ -1331,6 +1331,12 @@ See KVM_GET_VCPU_EVENTS for the data structure.
+ Calling this ioctl on a vCPU that hasn't been initialized will return
+ -ENOEXEC.
  
-+		/*
-+		 * We only need additional VMA locking here for PMD table
-+		 * sharing, which synchronizes on the shareable lock.
-+		 */
-+		if (!__vma_shareable_lock(vma)) {
-+			unmap_hugepage_range(vma, v_start, v_end, NULL,
-+					     ZAP_FLAG_DROP_MARKER);
-+			continue;
-+		}
++For a nested virtualisation (EL2) vCPU, injecting a pending exception
++performs the one-time VM and vCPU initialisation normally done on the first
++KVM_RUN, so VM and vCPU configuration must be completed beforehand. It can
++return the same errors as the first KVM_RUN, including marking the VM dead
++(-EIO on subsequent ioctls) if vGIC resource mapping fails.
 +
- 		if (!hugetlb_vma_trylock_write(vma)) {
- 			vma_lock = vma->vm_private_data;
- 			/*
+ 4.33 KVM_GET_DEBUGREGS
+ ----------------------
+ 
+diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+index c75b0c623824..9e5a71718867 100644
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -1143,6 +1143,8 @@ struct kvm_vcpu_arch {
+ #define VCPU_SVE_FINALIZED	__vcpu_single_flag(cflags, BIT(1))
+ /* pKVM VCPU setup completed */
+ #define VCPU_PKVM_FINALIZED	__vcpu_single_flag(cflags, BIT(2))
++/* First-run initialisation completed */
++#define VCPU_HAS_RUN_ONCE	__vcpu_single_flag(cflags, BIT(3))
+ 
+ int kvm_arm_vcpu_finalize(struct kvm_vcpu *vcpu, int feature);
+ bool kvm_arm_vcpu_is_finalized(struct kvm_vcpu *vcpu);
+@@ -1361,7 +1363,9 @@ void kvm_arm_resume_guest(struct kvm *kvm);
+ void kvm_pause_vcpu(struct kvm_vcpu *vcpu);
+ void kvm_resume_vcpu(struct kvm_vcpu *vcpu);
+ 
+-#define vcpu_has_run_once(vcpu)	(!!READ_ONCE((vcpu)->pid))
++#define vcpu_has_run_once(vcpu)	vcpu_get_flag(vcpu, VCPU_HAS_RUN_ONCE)
++
++int kvm_vcpu_first_run_init(struct kvm_vcpu *vcpu);
+ 
+ int handle_exit(struct kvm_vcpu *vcpu, int exception_index);
+ void handle_exit_early(struct kvm_vcpu *vcpu, int exception_index);
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 21cd872ea394..1403ab447919 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -1043,11 +1043,10 @@ static void kvm_init_mpidr_data(struct kvm *kvm)
+ }
+ 
+ /*
+- * Handle both the initialisation that is being done when the vcpu is
+- * run for the first time, as well as the updates that must be
+- * performed each time we get a new thread dealing with this vcpu.
++ * Perform the one-time VM and vCPU initialisation required before the
++ * hardware vCPU state can be loaded.
+  */
+-int kvm_arch_vcpu_run_pid_change(struct kvm_vcpu *vcpu)
++int kvm_vcpu_first_run_init(struct kvm_vcpu *vcpu)
+ {
+ 	struct kvm *kvm = vcpu->kvm;
+ 	int ret;
+@@ -1122,11 +1121,17 @@ int kvm_arch_vcpu_run_pid_change(struct kvm_vcpu *vcpu)
+ 
+ 	mutex_lock(&kvm->arch.config_lock);
+ 	set_bit(KVM_ARCH_FLAG_HAS_RAN_ONCE, &kvm->arch.flags);
++	vcpu_set_flag(vcpu, VCPU_HAS_RUN_ONCE);
+ 	mutex_unlock(&kvm->arch.config_lock);
+ 
+ 	return ret;
+ }
+ 
++int kvm_arch_vcpu_run_pid_change(struct kvm_vcpu *vcpu)
++{
++	return kvm_vcpu_first_run_init(vcpu);
++}
++
+ bool kvm_arch_intc_initialized(struct kvm *kvm)
+ {
+ 	return vgic_initialized(kvm);
+@@ -2007,7 +2012,7 @@ static int kvm_arm_vcpu_get_events(struct kvm_vcpu *vcpu,
+ static int kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
+ 				   struct kvm_vcpu_events *events)
+ {
+-	int i, ret;
++	int i;
+ 
+ 	/* check whether the reserved field is zero */
+ 	for (i = 0; i < ARRAY_SIZE(events->reserved); i++)
+@@ -2019,11 +2024,7 @@ static int kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
+ 		if (events->exception.pad[i])
+ 			return -EINVAL;
+ 
+-	vcpu_load(vcpu);
+-	ret = __kvm_arm_vcpu_set_events(vcpu, events);
+-	vcpu_put(vcpu);
+-
+-	return ret;
++	return __kvm_arm_vcpu_set_events(vcpu, events);
+ }
+ 
+ /*
+diff --git a/arch/arm64/kvm/guest.c b/arch/arm64/kvm/guest.c
+index b7d36c2abfdf..693e29b51bc1 100644
+--- a/arch/arm64/kvm/guest.c
++++ b/arch/arm64/kvm/guest.c
+@@ -790,8 +790,12 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
+ 	bool has_esr = events->exception.serror_has_esr;
+ 	bool ext_dabt_pending = events->exception.ext_dabt_pending;
+ 	u64 esr = events->exception.serror_esr;
++	bool need_load = vcpu_has_nv(vcpu);
+ 	int ret = 0;
+ 
++	if (!ext_dabt_pending && !serror_pending)
++		return 0;
++
+ 	/*
+ 	 * EL2 injects an external abort only to complete a forwarded abort.
+ 	 * SError injection is forwarded.
+@@ -799,6 +803,27 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
+ 	if (vcpu_is_protected(vcpu) && ext_dabt_pending)
+ 		return -EPERM;
+ 
++	if (serror_pending) {
++		if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN) && has_esr)
++			return -EINVAL;
++
++		if (has_esr && (esr & ~ESR_ELx_ISS_MASK))
++			return -EINVAL;
++	}
++
++	/*
++	 * Nested exception injection switches between EL1 and EL2 contexts
++	 * via kvm_arch_vcpu_{put,load}() and evaluates routing against the
++	 * finalised sysreg masks.
++	 */
++	if (need_load) {
++		ret = kvm_vcpu_first_run_init(vcpu);
++		if (ret)
++			return ret;
++
++		vcpu_load(vcpu);
++	}
++
+ 	/*
+ 	 * Immediately commit the pending SEA to the vCPU's architectural
+ 	 * state which is necessary since we do not return a pending SEA
+@@ -809,17 +834,8 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
+ 		commit_pending_events(vcpu);
+ 	}
+ 
+-	if (ret < 0)
+-		return ret;
+-
+-	if (!serror_pending)
+-		return 0;
+-
+-	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN) && has_esr)
+-		return -EINVAL;
+-
+-	if (has_esr && (esr & ~ESR_ELx_ISS_MASK))
+-		return -EINVAL;
++	if (ret < 0 || !serror_pending)
++		goto out;
+ 
+ 	if (has_esr)
+ 		ret = kvm_inject_serror_esr(vcpu, esr);
+@@ -832,6 +848,11 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
+ 	 * to inject more exceptions for some strange reason.
+ 	 */
+ 	commit_pending_events(vcpu);
++
++out:
++	if (need_load)
++		vcpu_put(vcpu);
++
+ 	return (ret < 0) ? ret : 0;
+ }
+ 
+-- 
+2.34.1
 
