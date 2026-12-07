@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796626386;
-	b=2WonVIzPp5GOXoNyrmN///N34mb/TtCaSCIUC6PrSMr4904bcysUif6DkOfGa6YrllPA
-	 Ci06V/rLY+7C6cgrUKXZEuYcDWFAi/8A9yFz8erO7viGfDsEHnIPkhT+Cyy8FfGfvEVRD
-	 6Yd52CV12ntIv5MZP3dJwD7KXVT/TgjMszEF9InUsTAAUcw6v0zm3SGX6oDSHpj19A58N
-	 qy63CCYuG3+ther2t+qMFOjsP+bnH9Stf/KSO2oknkwMi5hvomrp+O9oUiEdCn95muUIH
-	 YELwqgMrRskUDz1IB2Myn6TLsdXbzLn+tAp8vhwTJAsrbJs7xZ1Ws8m3sYKY1VfipQQ==
+	b=VrbxKa24qDAMQonzoYUVscDNONL1ei+lofyBeJuLJD7HE1PzgRlMGys/P22gNlau3mzR
+	 yluZzAyPmsW3G0+jkr/vXEi7GBg7+xECD/Gui9XKR8BFqZboiQd6rBD80JcwaYdmZE3SQ
+	 050fNZQbQfi0+xUIFUlenbIZUNOaPCH5jaZsVwNLh7gsnzqJqY9o7aSwNWLEdE85P9GFu
+	 z8IwgjjGhfmlh64d2HaVWSMCc9C1rg4E0E0I4oxvNfcXaH+F5utJ6qox7ubD0ab1UkS5B
+	 qWW0CHpGOfkEzAqWn89MS5ybqQ9GCOXh9LZ7jlemZS8rypCfrPms1JVzclsGKSzZN3Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796626386;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=1B8p+OUsv31rBB0xIEM/3v9VXmhMehX+cIUT7WSIUJ4=;
-	b=bZUwZA3QiDvEFGyI07ypXQoEektSJvfVjZim7jw61WlsleGftq+qsrQAr5pmP9HFgnDu
-	 aOwq/rR7MGSeqWG7CBXjj5/09b9yfpSUXYMes173w2HcZsfLWsOVb9sGoNuYRuCL0S2Zy
-	 XSHDAyTra41GV60ewea8vCm7FAF5Xx9b6FDFfpzwNILolO8AQ5XuLr7eSaAtPFhlxWNfe
-	 Aoy92ntjRIP9Qqz+LVRB6FrJaYMAHjz+VSp9OqX+/5hcKuzxGH2YW4bnODRJ7VlTH+U4a
-	 rjrX84t95wcPO5QwR3G/eQO3r0yB480dCnkczUIU+pDeMLdUxThk7X8ob8Le7yuqPzQ==
+	bh=MT+Y8kKzsicO2Y/ePHKDj+F4Pc/xtn3nKZKBEei2860=;
+	b=PxE8dFwhcIVXs4kWj/IyNJUKi8WB+zIJzmwGCJVFehVwrkmCPmVYnh9/XrTr8L36mDcG
+	 veO3unFLgPVNPDIb9q28PmDK7ZxToUy88buNAwn9t3w9RZTKC9z1WDMZewEMaoUxbv2i4
+	 s2Q7jM8U42KDrMKTOb6wgPEOZsdeg0XwZ1lViAD1Fkl0POjcKGpGPEuP84hnqDmuBONJn
+	 f7H0YbQG4qGXB68HBRFq9hYWV//Xr9hKeScI089hGFlo+4EnxuRDpWAF2HQCfezufmyWY
+	 QwbRJNkPPD+qtQAmIfwsoRBovXTqNfIV5bOgIusI0D1ZZzrr6DuB51EB92tMY0RYRJw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7IL0kTZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="E2D/gPBk";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97072606A33C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA52606A330;
 	Mon,  7 Dec 2026 06:53:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7IL0kTZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2D/gPBk
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796626386;
-	b=DK389cEOc9Aoj21Q2N+0/GAz3YhVEKCrfngFNs8NMxChxIqu2Dk1FZHuN5NxR2BOd4xv
-	 LVTFGG1QOQqbRQ9wsswB5AzC3LOmoU32L6BSc2DfPWy/SYW2nPyoUGh671EvrksJSlejG
-	 soKrEsOwPVS0NrgrWT9IatmKzlPxUD0j9VTdba2nN/4aUUEJphFYmHcQligk0jEsdi3R9
-	 1XvI44qhBrSRBSNx2Z5OYyXry/rCJ6VwTG7VPmBZ4VKGhbcm+mhOs2XoRKza6PyAlQj/F
-	 rCO3PDVeVJ0Kmwk0bV91lQjefCREdFsgz/AgRn2jEP22cxm/HrOT3F/sBdTWtI7tyLQ==
+	b=etmRHRGnHNLhH7TvNQ0Uu4TpW5NPxMx3A/NTKCv8cvPBOeHU1BWWpNJGrDJ+H1+MZ3Ax
+	 LOFNYPdE2mnhuY7y1p2mFYlvHuJrFt8U2J5uNT+YTnruHeWjqwm5NURCGXOJZXGREUOYY
+	 jv/mAz5fRHTJ9+uA3RBWIEg8yOtIqUYB4e73TN0wwmO+Co4eVLxgttdc38q1oVFetOIVK
+	 G6fNGARkwuOZHH5Ls7psy72LaWM1b4xjPTGFsDGGgSAZxkSa9ENovK8VZyaL7lxYdbv4a
+	 A2QSjwQVmFmGrDn68TXiMyb76SRWrP3gkiKK/W/hqUK+Iwyh/aLjlwdL1VgEx4yw4Fw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796626386;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=1B8p+OUsv31rBB0xIEM/3v9VXmhMehX+cIUT7WSIUJ4=;
-	b=V5/FPfBnjaEBt7j8E7A/quf4UuVQ3RTqqwKTTy1gzTrHDAnd39KYq9NwYCNLvtidtiMN
-	 uBL7uMK4TIrnytxxozSz3AgSEI3JMCgd+4xjF+he1ORbzg7tbxcK9tZRjN+2is0bPxydD
-	 KApBHGL9x6qna1dSguIZmObY1N4J53bSE8dGt3qcLdqRljJNs0xvpSOZaMyyi5YrdTzVk
-	 WA2clJkTZqNxedkwBKthe+7XiT1HBdEx4Dn6u8XclYa140EwrOFgdntd58Owwm8+9PZcz
-	 nHEv9gH75yN4qKg/u8Cune3R4t5ev+uhzn3iRkeEy5o0dxud2cCemLA7yUAh6gj5v1A==
+	bh=MT+Y8kKzsicO2Y/ePHKDj+F4Pc/xtn3nKZKBEei2860=;
+	b=pjyjvGECP5a6+BNSjgW7WTBCidGjstAQfE8koIUf95VgkRSyfoQxN5PS5M2LgwRzGqcm
+	 60+swEidfXt54fhCCOsEUrztKxNHd3V+0ILdkgasH/TK237ppcNAJy5MN799DsX5Uc7wO
+	 /h5H4hPMpD7Mhu9dDoHFDnCoDTyZ2GbP7rC0kBkcVi0AanpDKQqvjrtd1goRGv7z+oQBq
+	 PyyVZoup6rn+gMYXv6lY+FkexVbotw2yp1+uZNVmsYonWANZKEHjL86fW0hHpm5cvHQlP
+	 HLBK1jQhFiio31Il9hkuTNZ7yIDPcpxMVmKzj6mUF3lEnccE953+nOgsCB9ip6N93iA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 41F1F1F00A11;
+	by smtp.kernel.org (Postfix) with ESMTPS id A80A51F00A24;
 	Mon,  7 Dec 2026 06:53:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796626386;
-	bh=1B8p+OUsv31rBB0xIEM/3v9VXmhMehX+cIUT7WSIUJ4=;
+	bh=MT+Y8kKzsicO2Y/ePHKDj+F4Pc/xtn3nKZKBEei2860=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=E7IL0kTZg7SyVTDD9/GBWCgtUEb6mXSFhvuYj+eOxX86KTDm5+Zk7ZHvE8LXNqYqQ
-	 ccliQRQOLqEo3qMNGduYu9Xg41VoG0xFCCdEAeUode7aiRpqSNJ7G3FafObSWsS4jW
-	 V9YiFmiVsWIf/jH0tEJzVxCJPWPGgLUibkDEFFDUhQR1N2jMGjtA2wsQcuoH1InypJ
-	 GrM+V6cwcHQm0uGSbsRu5jtm4J5X8wkouwMcnBPaebsjiHEEEsrRb7VOvQ4C1BuFcT
-	 vNEVQN3Pjkpd06ADfIemMXQ4nueRRVg20ujPgO42XyR+h1JZ/QXAIDbjaHwEreTKo2
-	 6J6ppilAgnaHg==
+	b=E2D/gPBklGbhp9CCjURxt+aN6yzTlhF/WrnQTQ/oWJXDcT/2z2WVnFiONxs3cs55g
+	 QQUwzPSsGWmBlePMRz204IzFQRwVkzcB0arWDGzTxpb8LCpIGDWgXt4Yx5bT+JFb1R
+	 fp4ejknsAdI9RDcMHwD0FWXYpA708vPGE1SPgRnB+/WvgLfkXOFFmUp+VQK6dCWagG
+	 tEAVLd5y6BiVBtoxWnKeYXAfnj6dk67tkiMv1IzdhIDy+iCbSIAvDlvRiCxq2XnYlW
+	 mhkXuHpQegRwBfnR1xW4lP8FB/YZBxYHondNDAQ9Klcj4eCQyIhTMvRNOSoUe9FZP3
+	 God8Lch0NuIyA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C77A050B35;
-	Mon,  7 Dec 2026 06:53:04 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 30C9350B3A;
+	Mon,  7 Dec 2026 06:53:05 +0000 (UTC)
 From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
 To: David Heidelberg <david@ixit.cz>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -78,10 +78,10 @@ To: David Heidelberg <david@ixit.cz>,
 Cc: Krzysztof Kozlowski <krzk@kernel.org>, oe-linux-nfc@lists.linux.dev, 
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
  stable@vger.kernel.org
-Subject: [PATCH net v4 1/3] nfc: llcp: fix work and timer teardown order in
- local_cleanup()
-Date: Mon, 07 Dec 2026 14:53:03 +0800
-Message-ID: <20261207065302.474-2-luob87709@gmail.com>
+Subject: [PATCH net v4 3/3] nfc: digital: stop works and drain commands
+ before nfc_remove_device()
+Date: Mon, 07 Dec 2026 14:53:05 +0800
+Message-ID: <20261207065302.474-4-luob87709@gmail.com>
 In-Reply-To: <20261207065302.474-1-luob87709@gmail.com>
 References: <20261207065302.474-1-luob87709@gmail.com>
 Content-Type: text/plain; charset="utf-8"
@@ -96,11 +96,11 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796626382; l=3314;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796626382; l=3985;
  i=luob87709@gmail.com; h=from:subject:message-id;
- bh=gRtQaGcJpzqnnpNvpLOaZ0MIujoIZwZxoGnPI4f7nhs=;
- b=Pl6NrfKiAqD/EMYCmoHc8Zak4vlQUoE5z1kPunsNqDqyu732u1jDtWVitqgnn/2CSnAiaUDt6
- bLGPwQEGtRoDcsAPn35MubvKNdm8r1xasxqV32tLXs8jEQBroJdas1o
+ bh=yhqonme7DIDQCfoteU4dUVJcFgSrd8UWQqAiSz/tqwc=;
+ b=I563CmmlVP7jA5RHct1EusiqxV1M/2pEG+fYVuAFFYbhbO+mLvfm5ekX8xZZqQzgR5qjOQZa9
+ 0hRAPTlgvM8C/cTBdJoho8aVd/iU4H3fQdcXsmbCG01F2BdWFvhOR/R
 X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
  pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
 X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
@@ -110,40 +110,40 @@ Reply-To: luob87709@gmail.com
 
 From: Bin Luo <luob87709@gmail.com>
 
-In net/nfc/llcp_core.c, the LLCP worker and timer dependency chains are:
+nfc_digital_unregister_device() currently calls nfc_unregister_device()
+before cancelling poll_work, cmd_work, and cmd_complete_work and before
+draining ddev->cmd_queue.
 
-  1. rx_work -> schedules tx_work -> arms link_timer ->
-     schedules timeout_work
-  2. sdreq_timer <-> sdreq_timeout_work (mutually re-arming when
-     pending_sdreqs is non-empty)
+nfc_unregister_device() calls nfc_llcp_unregister_device(), which
+tears down and releases struct nfc_llcp_local (dropping its reference
+and scheduling local_release_work() to kfree(local)).  Afterwards, a
+still-running cmd_complete_work delivering a valid response invokes
+cmd->cmd_cb(ddev, cmd->cb_context, cmd->resp) -> nfc_llcp_recv(local,
+skb, 0) -> __nfc_llcp_recv(local, skb), dereferencing a struct
+nfc_llcp_local pointer that has already been unregistered and may
+already be freed.  In addition, digital_wq_cmd_complete() can
+re-schedule cmd_work after cancel_work_sync(&ddev->cmd_work) returns.
 
-However, local_cleanup() currently deletes link_timer before cancelling
-tx_work, purges tx_queue before cancelling tx_work (which can put an
-skb back via skb_queue_head() when !llcp_sock->remote_ready), and
-cancels tx_work before cancelling rx_work.  Likewise, it calls
-timer_delete_sync(&local->sdreq_timer) before cancelling
-sdreq_timeout_work, which can re-arm sdreq_timer via mod_timer().
+Mirror nci_unregister_device(): call nfc_unregister_rfkill() first to
+set dev->shutting_down and prevent new core operations, permanently
+stop poll_work, cmd_work, and cmd_complete_work with
+disable_delayed_work_sync()/disable_work_sync(), defensively drain
+cmd_queue while LLCP is still registered, and finally call
+nfc_remove_device().
 
-As a result, an in-flight rx_work can re-queue tx_work after
-cancel_work_sync(&local->tx_work), tx_work can re-arm link_timer after
-timer_delete_sync(&local->link_timer) or leave a re-queued skb in
-tx_queue, and sdreq_timeout_work can re-arm sdreq_timer after
-timer_delete_sync(&local->sdreq_timer), leaving active works, timers,
-or leaked skbs on struct nfc_llcp_local when local_release_work() frees
-it.
+While draining cmd_queue, also free cmd->req when !cmd->pending (the
+command was never handed to the driver, e.g. chained from a final
+cmd_complete_work after cmd_work was disabled) and free cmd->resp when
+!IS_ERR_OR_NULL(cmd->resp) (a valid response was queued but
+cmd_complete_work was cancelled and replaced with ERR_PTR(-ENODEV)),
+avoiding sk_buff leaks on teardown.
 
-Tear down the work items and timers in producer-to-consumer order using
-disable_work_sync() and timer_shutdown_sync(), which permanently
-prevent re-queuing and re-arming once local_cleanup() begins, and purge
-tx_queue after tx_work is disabled.
+Regression-tested in QEMU KVM (KASAN, LOCKDEP, DEBUG_OBJECTS) across
+200 nfcsim load/unload cycles and against
+tools/testing/selftests/nci/nci_dev (8/8 passed).
 
-Regression-tested in QEMU KVM (KASAN, LOCKDEP, DEBUG_OBJECTS_TIMERS,
-DEBUG_OBJECTS_WORK) across 200 nfcsim module load/unload cycles with
-active LLCP links and against tools/testing/selftests/nci/nci_dev
-(8/8 passed).
-
-Fixes: d646960f7986 ("NFC: Initial LLCP support")
-Fixes: 40213fa8513c ("NFC: llcp: Add cleanup support for unreplied SNL requests")
+Fixes: 59ee2361c924 ("NFC Digital: Implement driver commands mechanism")
+Fixes: 82e57952869f ("NFC: digital: Call pending command callbacks at device unregister")
 Cc: stable@vger.kernel.org
 Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
@@ -152,41 +152,61 @@ Changes in v4:
   quoted-printable mangled '==' into '='. No code changes from v3.
 
 Changes in v3:
-- Fix first Fixes tag to d646960f7986 ("NFC: Initial LLCP support").
+- In the cmd_queue drain loop, free cmd->req when !cmd->pending and
+  free cmd->resp when !IS_ERR_OR_NULL(cmd->resp) to avoid skb leaks.
+- Clarify the commit message to distinguish the live cmd_complete_work
+  UAF path from defensive drain reordering.
+- Fix first Fixes tag to 59ee2361c924 ("NFC Digital: Implement driver
+  commands mechanism").
 - Normalize From:/Signed-off-by: author metadata.
 
 Changes in v2:
 - Resend cleanly via b4 web relay and include all three NFC teardown
   fixes as a threaded series.
 
- net/nfc/llcp_core.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ net/nfc/digital_core.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/net/nfc/llcp_core.c b/net/nfc/llcp_core.c
-index 74bf817..32530a2 100644
---- a/net/nfc/llcp_core.c
-+++ b/net/nfc/llcp_core.c
-@@ -173,15 +173,15 @@ static struct nfc_llcp_local *nfc_llcp_local_get(struct nfc_llcp_local *local)
- static void local_cleanup(struct nfc_llcp_local *local)
+diff --git a/net/nfc/digital_core.c b/net/nfc/digital_core.c
+index 1823622..77e2fec 100644
+--- a/net/nfc/digital_core.c
++++ b/net/nfc/digital_core.c
+@@ -836,15 +836,15 @@ void nfc_digital_unregister_device(struct nfc_digital_dev *ddev)
  {
- 	nfc_llcp_socket_release(local, false, ENXIO);
--	timer_delete_sync(&local->link_timer);
-+	disable_work_sync(&local->rx_work);
-+	disable_work_sync(&local->tx_work);
- 	skb_queue_purge(&local->tx_queue);
--	cancel_work_sync(&local->tx_work);
--	cancel_work_sync(&local->rx_work);
--	cancel_work_sync(&local->timeout_work);
-+	timer_shutdown_sync(&local->link_timer);
-+	disable_work_sync(&local->timeout_work);
- 	kfree_skb(local->rx_pending);
- 	local->rx_pending = NULL;
--	timer_delete_sync(&local->sdreq_timer);
--	cancel_work_sync(&local->sdreq_timeout_work);
-+	timer_shutdown_sync(&local->sdreq_timer);
-+	disable_work_sync(&local->sdreq_timeout_work);
- 	nfc_llcp_free_sdp_tlv_list(&local->pending_sdreqs);
+ 	struct digital_cmd *cmd, *n;
+ 
+-	nfc_unregister_device(ddev->nfc_dev);
++	nfc_unregister_rfkill(ddev->nfc_dev);
+ 
+ 	mutex_lock(&ddev->poll_lock);
+ 	ddev->poll_tech_count = 0;
+ 	mutex_unlock(&ddev->poll_lock);
+ 
+-	cancel_delayed_work_sync(&ddev->poll_work);
+-	cancel_work_sync(&ddev->cmd_work);
+-	cancel_work_sync(&ddev->cmd_complete_work);
++	disable_delayed_work_sync(&ddev->poll_work);
++	disable_work_sync(&ddev->cmd_work);
++	disable_work_sync(&ddev->cmd_complete_work);
+ 
+ 	list_for_each_entry_safe(cmd, n, &ddev->cmd_queue, queue) {
+ 		list_del(&cmd->queue);
+@@ -856,9 +856,16 @@ void nfc_digital_unregister_device(struct nfc_digital_dev *ddev)
+ 		if (cmd->cmd_cb)
+ 			cmd->cmd_cb(ddev, cmd->cb_context, ERR_PTR(-ENODEV));
+ 
++		if (!cmd->pending)
++			kfree_skb(cmd->req);
++		if (!IS_ERR_OR_NULL(cmd->resp))
++			kfree_skb(cmd->resp);
++
+ 		kfree(cmd->mdaa_params);
+ 		kfree(cmd);
+ 	}
++
++	nfc_remove_device(ddev->nfc_dev);
  }
+ EXPORT_SYMBOL(nfc_digital_unregister_device);
  
 -- 
 2.43.0
