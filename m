@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648359;
-	b=tZm7q87LsEdGHTZEJ8BCClYy/tHUaNhHHwtC8tgGfyPOU/NsDZnr5hJOtIYc47PvTuDj
-	 Ghd/TlHIE35oilFyr1ijeUv3hrZ8ryeWlNqdtQ8WFB057HmWZ/DchCEryeX4EFkttkRQt
-	 8Qym+VP+yDdPXnFLuxjXpg7QWMJZDRFvxXrf+dlSDFmP0ATrvOLgxUIw7alemvgOj0uK5
-	 GlAV8mwwwKE1UOnidfP4qyRfH7MC/Qzfl9xofmWnZeN7QHIO/5I9Mqke5EIRQYmQEqt8k
-	 +OIk6+xtRlxwcwEqODB5p7TkcEVHcWPPzSXBi0b25HY/w32EGyu14xHW8skYQWk7G3g==
+	t=1796648365;
+	b=UM1FLQuWoDT5FA+sZUML+k//NR4sL+uUp4LffWFrbq4Z2BK0t3nGd9UZu/6PfG2lmVYZ
+	 HNqWlZ4ZhkH/HzJ3BVergsltI8ABhnCJLaIa5fqaQlacnny1N7ejwo3kQm3SWG6s3+58G
+	 c4fOdbjRBfs9e4vTtUZ2Vx0RszZnOLpdmr6RZirzat/CdMjCAaoIXYWqpg8hpNgQ3Twfe
+	 tgo5fuo6PyYjLdnOKOJxsa3NM3TVMrHqw9RYvbmyVmAZ0DIkJI3U2DN1dG2HzemNI1172
+	 510qwImEPVXA5nzTu1RHiwkqbTF2K39C69eJaFHPoQqAkBSIT+D7JkVIw0EizM/npWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648365;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=BWSj2Cth4+gTvwAhI6Q8Q+3R1rlYqx4b48UH+BNJdvQ=;
-	b=OOORXu7e/kN8onyU2jDxIa/yoJP9UYoJjxYKrO7EJScLTb4iFFYtJ+jJGegDO1NbU4bi
-	 SGrfjjc1xvYG50PsZM0ainuujsJkM0L7Iw7Ad5EtQkAJuz2rU12fWZJ7Kp3qHjUnAIIn5
-	 LgZYnBZxpfdZ01TK/rwDDY1ELvvjTqXmiA90h0LkiPljWPLlE84vobTD3X7rhlXbkEEhf
-	 MmNiLAUKKnyz8iSyjDe7dg8ncReVePz9YyHzvzHlWCWJPERt/Cc2k03iTqsLy14LzTH6u
-	 vM9XZyc4xzaEwlmrAn5PUECgYfdCbfjwG/roV4YXvpmMs6RGkDlawYb1lrpZ04Z3n8Q==
+	bh=LxJkLw2Rs/wilv1ZQMlsb3BfTt6HlVzin/EDFHXZeKA=;
+	b=uddznkKlxUwXu0t5hRbMs8iN7CkJbH+Kx+CSD7XYHR4KLInaF93VwozlgDpuatvD3LEK
+	 8i3ePtxDD7fMU+4RbfIepRArkNIoZ+XVSHSkKRw0sPnth7aSKtG9xoZN5wlU2HwfrG+by
+	 /adbeiUTyHj3Sh/lxWFKTnorLWE6VNJYZz6dhA46temsvzot7lvoluAApUDKSnJAXo50c
+	 IrPnDuXUEfzjlOpi63RYDK24pqEa8mno0cM3mpD2bjDLF+puV/egrCxKHOx/mEojNndz7
+	 P7GLSAl2mBksU0Gph8y+crVXt7YjtCE7Ygr04c3OBG/YflZfvt9MvrrF+gaG69gpAPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SchOCBP/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7MxTZMf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2774E606A31D;
-	Mon,  7 Dec 2026 12:59:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B3E606A32D;
+	Mon,  7 Dec 2026 12:59:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SchOCBP/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A0D81F00936;
-	Mon,  7 Dec 2026 12:59:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7MxTZMf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DCD51F00A10;
+	Mon,  7 Dec 2026 12:59:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648358;
-	bh=BWSj2Cth4+gTvwAhI6Q8Q+3R1rlYqx4b48UH+BNJdvQ=;
+	s=k20260515; t=1796648364;
+	bh=LxJkLw2Rs/wilv1ZQMlsb3BfTt6HlVzin/EDFHXZeKA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SchOCBP/YV/a4sfFRjbwKSx0YK7YFVRTt36Pq/MhnS/W6TVcD0mFffX4YKa8YAl3m
-	 bA0EMUtyMJgxdSUACDAM9jo1lmn89R8MPKP38enWdGCact4mav8M0cj+n6SPllQcCf
-	 SxYsYWrxjz06gLeLrtvkWlDqBctZsCqiYMiQoZJzdw6x7IQx0ONmfR92G7Gyb+iaeT
-	 jz6cDWrKkIGJfNCbAissGaN5uwFBfImTQrxbwNzn6JJg7wvftEE//WlsKYyCq6Wja0
-	 hVZKxM27EDFw/WHMpPQ4la/AGfidtvXrWLAok1Kd2cwazIQmvkwFC6ySAabT5JOneK
-	 dUadpRbY7OMYA==
+	b=V7MxTZMf/PprL/dz92gsbvGoMcqegxuIDMT5XOrMCVbSDRCfzKdXWLid7RKSGukc+
+	 aJS1qn9/+QnypOuVdgve2YmlKy1AsyLxvn58SNjaDmVrk+c4iqXmsI81BqpWz9hZhg
+	 G3PnFflqeXIB+nQLZjcw3JkWtJN9cyl8LfOMZunFB7UCI4yxXN4HCZ4qXOUXy8cu8S
+	 JGr8pe3ztvkZ3ODoJzPKpKkEWPQgbpxgZ0ArR6peVrk0gzPVrE1wON5pjvVDo3SlDe
+	 xtkMM4C44pFCdMITnh38JYH+MwilDw9PqrfsYJ3NbWlZcHhZP9grAktJsH/rvBdxoH
+	 cb5UsafeaS5/w==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Uros Bizjak <uros@kss-loka.si>,
+	Abramo Bagnara <abramo@alsa-project.org>,
+	Benny <benny@hostmobility.com>,
+	report to <alsa-devel@alsa-project.org>,
 	linux-sound@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 6/9] ALSA: opl3: Synchronise patch table updates with voice_lock
-Date: Mon,  7 Dec 2026 12:57:36 +0000
-Message-ID: <20261207125829.3434236-7-lee@kernel.org>
+Subject: [PATCH 7/9] ALSA: cs46xx: Validate bank and range in DSP download helpers
+Date: Mon,  7 Dec 2026 12:57:37 +0000
+Message-ID: <20261207125829.3434236-8-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207125829.3434236-1-lee@kernel.org>
 References: <20261207125829.3434236-1-lee@kernel.org>
@@ -65,124 +66,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-snd_opl3_clear_patches() and snd_opl3_load_patch() mutate and free
-entries in opl3->patch_table without locking, racing with each other
-and with snd_opl3_note_on() (which holds opl3->voice_lock) to cause
-use-after-free and double-free.
+snd_cs46xx_download() and snd_cs46xx_clear_BA1() compute
+bank = offset >> 16 from firmware-supplied offsets and index
+chip->region.idx[bank + 1] without validating bank against the region
+array size or checking offset + len against region->size.  A malformed
+firmware blob can trigger an out-of-bounds read of remap_addr and
+out-of-bounds MMIO writes.
 
-Initialise opl3->voice_lock in snd_opl3_new() so it is ready before any
-hwdep ioctl or write arrives, pre-allocate new_patch before acquiring
-opl3->voice_lock in snd_opl3_load_patch(), and detach opl3->patch_table
-under opl3->voice_lock in snd_opl3_clear_patches() before freeing the
-entries outside the lock.
+Validate bank and the target byte range against region->size before
+writing to DSP memory.
 
-Fixes: 224a033252bb ("[ALSA] opl3 - Use hwdep for patch loading")
-Closes: https://sashiko.dev/#/bug/linux-1685fe73-aa88-46fa-82a5-597daef0fdf2
+Fixes: ad233a5f0f33 ("ALSA: cs46xx: Move DSP blob out of kernel tree")
+Closes: https://sashiko.dev/#/bug/linux-be643bad-d1b7-4862-9838-92032d6490d2
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- sound/drivers/opl3/opl3_lib.c   |  3 +++
- sound/drivers/opl3/opl3_seq.c   |  2 --
- sound/drivers/opl3/opl3_synth.c | 36 ++++++++++++++++++++++++++-------
- 3 files changed, 32 insertions(+), 9 deletions(-)
+ sound/pci/cs46xx/cs46xx_lib.c | 28 ++++++++++++++++++++--------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/sound/drivers/opl3/opl3_lib.c b/sound/drivers/opl3/opl3_lib.c
-index ea9b258b1e4b..977d3918307a 100644
---- a/sound/drivers/opl3/opl3_lib.c
-+++ b/sound/drivers/opl3/opl3_lib.c
-@@ -332,6 +332,9 @@ int snd_opl3_new(struct snd_card *card,
- 	opl3->hardware = hardware;
- 	spin_lock_init(&opl3->reg_lock);
- 	spin_lock_init(&opl3->timer_lock);
-+#if IS_ENABLED(CONFIG_SND_SEQUENCER)
-+	spin_lock_init(&opl3->voice_lock);
-+#endif
+diff --git a/sound/pci/cs46xx/cs46xx_lib.c b/sound/pci/cs46xx/cs46xx_lib.c
+index 8f7e1716f2ea..7d96a2b15946 100644
+--- a/sound/pci/cs46xx/cs46xx_lib.c
++++ b/sound/pci/cs46xx/cs46xx_lib.c
+@@ -303,16 +303,22 @@ static void snd_cs46xx_ac97_write(struct snd_ac97 *ac97,
  
- 	err = snd_device_new(card, SNDRV_DEV_CODEC, opl3, &ops);
- 	if (err < 0) {
-diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
-index 1004a7df1b8c..85fdd8736c64 100644
---- a/sound/drivers/opl3/opl3_seq.c
-+++ b/sound/drivers/opl3/opl3_seq.c
-@@ -213,8 +213,6 @@ static int snd_opl3_seq_probe(struct snd_seq_device *dev)
- 	if (opl3 == NULL)
+ int snd_cs46xx_download(struct snd_cs46xx *chip,
+ 			u32 *src,
+-                        unsigned long offset,
+-                        unsigned long len)
++			unsigned long offset,
++			unsigned long len)
+ {
++	struct snd_cs46xx_region *region;
+ 	void __iomem *dst;
+-	unsigned int bank = offset >> 16;
++	unsigned long bank = offset >> 16;
+ 	offset = offset & 0xffff;
+ 
+ 	if (snd_BUG_ON((offset & 3) || (len & 3)))
  		return -EINVAL;
+-	dst = chip->region.idx[bank+1].remap_addr + offset;
++	if (bank >= ARRAY_SIZE(chip->region.idx) - 1)
++		return -EINVAL;
++	region = &chip->region.idx[bank + 1];
++	if (len > region->size || offset > region->size - len)
++		return -EINVAL;
++	dst = region->remap_addr + offset;
+ 	len /= sizeof(u32);
  
--	spin_lock_init(&opl3->voice_lock);
--
- 	/* Initialize the timer before an attached port can receive events. */
- 	timer_setup(&opl3->tlist, snd_opl3_timer_func, 0);
- 	spin_lock_init(&opl3->sys_timer_lock);
-diff --git a/sound/drivers/opl3/opl3_synth.c b/sound/drivers/opl3/opl3_synth.c
-index 47a2486be46d..21e9aec66d05 100644
---- a/sound/drivers/opl3/opl3_synth.c
-+++ b/sound/drivers/opl3/opl3_synth.c
-@@ -5,6 +5,7 @@
-  *  Routines for OPL2/OPL3/OPL4 control
-  */
- 
-+#include <linux/cleanup.h>
- #include <linux/slab.h>
- #include <linux/export.h>
- #include <linux/nospec.h>
-@@ -242,13 +243,28 @@ int snd_opl3_load_patch(struct snd_opl3 *opl3,
- 			const unsigned char *ext,
- 			const unsigned char *data)
- {
--	struct fm_patch *patch;
-+	struct fm_patch *new_patch, *patch;
- 	int i;
- 
--	patch = snd_opl3_find_patch(opl3, prog, bank, 1);
--	if (!patch)
-+	new_patch = kzalloc_obj(*new_patch);
-+	if (!new_patch)
- 		return -ENOMEM;
- 
-+	guard(spinlock_irqsave)(&opl3->voice_lock);
-+
-+	patch = snd_opl3_find_patch(opl3, prog, bank, 0);
-+	if (patch) {
-+		kfree(new_patch);
-+	} else {
-+		unsigned int key = (prog + bank) % OPL3_PATCH_HASH_SIZE;
-+
-+		new_patch->prog = prog;
-+		new_patch->bank = bank;
-+		new_patch->next = opl3->patch_table[key];
-+		opl3->patch_table[key] = new_patch;
-+		patch = new_patch;
-+	}
-+
- 	patch->type = type;
- 
- 	for (i = 0; i < 2; i++) {
-@@ -329,15 +345,21 @@ EXPORT_SYMBOL(snd_opl3_find_patch);
-  */
- void snd_opl3_clear_patches(struct snd_opl3 *opl3)
- {
--	int i;
--	for (i = 0; i <  OPL3_PATCH_HASH_SIZE; i++) {
-+	struct fm_patch *patches[OPL3_PATCH_HASH_SIZE];
-+
-+	scoped_guard(spinlock_irqsave, &opl3->voice_lock) {
-+		memcpy(patches, opl3->patch_table, sizeof(patches));
-+		memset(opl3->patch_table, 0, sizeof(opl3->patch_table));
-+	}
-+
-+	for (int i = 0; i < OPL3_PATCH_HASH_SIZE; i++) {
- 		struct fm_patch *patch, *next;
--		for (patch = opl3->patch_table[i]; patch; patch = next) {
-+
-+		for (patch = patches[i]; patch; patch = next) {
- 			next = patch->next;
- 			kfree(patch);
- 		}
- 	}
--	memset(opl3->patch_table, 0, sizeof(opl3->patch_table));
+ 	/* writel already converts 32-bit value to right endianness */
+@@ -462,16 +468,22 @@ static int load_firmware(struct snd_cs46xx *chip,
  }
- #endif /* OPL3_SUPPORT_SYNTH */
  
+ int snd_cs46xx_clear_BA1(struct snd_cs46xx *chip,
+-                         unsigned long offset,
+-                         unsigned long len) 
++			 unsigned long offset,
++			 unsigned long len)
+ {
++	struct snd_cs46xx_region *region;
+ 	void __iomem *dst;
+-	unsigned int bank = offset >> 16;
++	unsigned long bank = offset >> 16;
+ 	offset = offset & 0xffff;
+ 
+ 	if (snd_BUG_ON((offset & 3) || (len & 3)))
+ 		return -EINVAL;
+-	dst = chip->region.idx[bank+1].remap_addr + offset;
++	if (bank >= ARRAY_SIZE(chip->region.idx) - 1)
++		return -EINVAL;
++	region = &chip->region.idx[bank + 1];
++	if (len > region->size || offset > region->size - len)
++		return -EINVAL;
++	dst = region->remap_addr + offset;
+ 	len /= sizeof(u32);
+ 
+ 	/* writel already converts 32-bit value to right endianness */
 -- 
 2.56.1.915.g69d5ec7298-goog
 
