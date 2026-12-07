@@ -1,106 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.50.60.190
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638774;
-	b=k0dYsq3dJShMM86STvKGr4tlqNdg+XM7V8+CeBz4RHqOk1tCbPWN5cwklzu6eXizMBut
-	 HWZbBsmEMs1X2rlq0cvRSvJyPM2CN0VbZRGI3IrIi/P2BplwLxweCXoLVgyWAvAnrRxjV
-	 zShrO9VJt5s06gAh8JYpvQbhTCyWcPuL2d3/3TR0csxHuQ3nrEnOk68F+JLKSfq2L1ujG
-	 Hq8XILD5q4rSKkicedJ6p5pTe2zM9vUpCawfUO1reNvGBM0HDVcAfK0DlraQ/MDAu5HKr
-	 Kn2UZDVgexYgISDcDtg2PdVct+ANhu0UutNVjMH+n/lF4ZTxATVHQ9j34uSSszPsu3Q==
+	t=1796638907;
+	b=VC/mvaTFVOsSHsMJQHXLFJ+UeWS2AjUTn47CCZNOsfcf8zkhnSEM+G7cHW+mselFa+Ld
+	 UNNqTav70pPF5zdwKychDhNfjQcj1Inj86SJzJTok9z4gOBoXF3jL8M9asoClnAPY11lK
+	 VgyLl1Rho+7j7/RtHLxL9glNg7B1CSEtiw3gWmWGZUOjLilBqqtpToU00uoAk9n7iE1Qf
+	 3M1uKMvfsZHu2ji6lnHYyt2CTKDxbF9su4p4oGYRMFE+eofZwCOi8v7IpF8XGt+0LQqcp
+	 UmbbDkfuKzogqe9cWAMCYRjXScrhZ3+n3PU7HCv6djg+4seeK919W6SyXmIm9roLY2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638774;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wA6k6oLb3OBstWE7dIHEpUGrN2+WQ5hF7TRT2NJ20Xk=;
-	b=iADSNcsHE2riynIb0o9zae/OkQdGaJTd1F/69+asYXbD+ktu8hi9wrPTr5bnUhS8RDO/
-	 16k5BgHi1PzFpu41Bpz69BmMd+E5OUMhqRE5pRYqO/Gma5DydiTuCpLOjn/LkbeZkpyEy
-	 g8JQBMCFKdGwlNg3fbmPjbtZ9GR9Xu7pVsI4JXGYJGYvdhTKqUi7J4SNNURKZPXyYSQC/
-	 MT9kSimb4N4MQ7cIpfDbLuGl0THD6Vo5OX+I3ECIMuvkP63dj1PkiwpsybcMYl/aAWjpN
-	 yeWytQFAk6KNo2DhGM93pAvGDsN3RlpxYch6e6RnAIyoQR/lSVBTh60oeq6XaiAZn1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638907;
+	h=DMARC-Filter:Received:Received:Received:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-MailControlDKIMCheck:
+	 X-Forcepoint-DLP-Email:X-MailControl-OutInfo:X-Scanned-By:
+	 X-Mailcontrol-Refers-To:DKIM-Signature;
+	bh=PuV9VsS0ed6f9dh+hkRHQh/FQZJE6N/rmal+fjumlTg=;
+	b=rM131Ds6oTBF8tam1r/UXHhOxmRmZixFwzMorf8WHeBC4sECSFdy4aV+MYMHbzsDDume
+	 fjn4a5VWXCXwtTybO5G3cfAvuqonqoJN0c9mnttLgmNoh8qOeKXPCPQ54lEEYWfu+8VVX
+	 Xdpfg+dxDTUseby4GU7jQEePn7kHBvs/o/u1RCuXuntMmyPSq8QxMz9xeh9LqwitfPMKx
+	 hWEggS01Q1p8+R2bpKnnV9BTfs9YXaYEcq7GYlVGMLvr8Wk29Autok1v4Z+oNDdzWc7YN
+	 sihywkG0R2GGC0t8WP1BDUtbz0Bq2p2ATvQO8WI73GFijN+aWSn3LAp2jcxZi4cUDXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KeWNEr01;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linecorp.com;
+	spf=pass smtp.mailfrom=lycorp.co.jp;
+	dkim=pass header.d=linecorp.com header.i=@linecorp.com header.a=rsa-sha256 header.s=google header.b=hZmZ3fyH;
+	dkim=pass header.d=lycorp.co.jp header.i=@lycorp.co.jp header.a=rsa-sha256 header.s=fpkey82084-1 header.b=LXUlLOuG;
+	arc=none smtp.remote-ip=116.50.60.190
+Received: from cluster-r.mailcontrol.com (cluster-r.mailcontrol.com [116.50.60.190])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B861E606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 10:19:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B861E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06BAE606A336
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 10:21:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06BAE606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linecorp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lycorp.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KeWNEr01
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3873d290514so481494eec.1
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 02:19:33 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linecorp.com header.i=@linecorp.com header.a=rsa-sha256 header.s=google header.b=hZmZ3fyH;
+	dkim=pass (2048-bit key, unprotected) header.d=lycorp.co.jp header.i=@lycorp.co.jp header.a=rsa-sha256 header.s=fpkey82084-1 header.b=LXUlLOuG
+Received: (from mailcontrol@localhost)
+	by rly05r.srv.mailcontrol.com (MailControl) with ESMTP id 6B7ALgCY3177903
+	for stable@vger.kernel.org; Mon, 7 Dec 2026 10:21:42 GMT
+Received: from rly05r.srv.mailcontrol.com (localhost [127.0.0.1])
+	by localhost (envelope-sender kenta.akagi@lycorp.co.jp) (MIMEDefang) with ESMTP id 6B7ALY6c3176574
+	(TLS bits=256 verify=OK)
+	for stable@vger.kernel.org; Mon, 07 Dec 2026 10:21:42 +0000 (UTC)
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by rly05r.srv.mailcontrol.com (MailControl) id 6B7ALYqV3176571
+	for stable@vger.kernel.org; Mon, 7 Dec 2026 10:21:34 GMT
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by [10.82.0.115] (envelope-sender kenta.akagi@lycorp.co.jp) (MIMEDefang) with ESMTP id 6B7ALWb83176455
+	(TLS bits=256 verify=OK)
+	for stable@vger.kernel.org; Mon, 07 Dec 2026 10:21:34 +0000 (UTC)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38531c1a566so9201352eec.1
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 02:21:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796638773; x=1797243573; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wA6k6oLb3OBstWE7dIHEpUGrN2+WQ5hF7TRT2NJ20Xk=;
-        b=KeWNEr01Jg/DnMbogbsIsiEKjhM16vFXI6SrPq/A6KsUEWS3/H4STD0fbcmBsBob7C
-         aNFl88V6Nql1K9jBptJhKbKDVc0FqBnBfFwBfZ1CWhsvl63n29ERk91L76Ihmnl3a9uv
-         7RdBYxWcsolBRG1rhYPQFDu77WEpvggPO7Zk9jo0g/DUbvGXTqRHDTm6KhyqWNF/OZFU
-         Eqvda0fj50hh6sAddq9booc3nt3CxWFiA8XLX5ckr+qvnk223BSC5FrcBgQmMCBbw26O
-         H8lNrCwMxFYCXA0Fezw8uUZeuKOAwZE8sf9ZZlSJs04Lmm0EkRuGhpp1mdZUZYcd2XDU
-         kHow==
+        d=linecorp.com; s=google; t=1796638892; x=1797243692; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PuV9VsS0ed6f9dh+hkRHQh/FQZJE6N/rmal+fjumlTg=;
+        b=hZmZ3fyHUxg+snGDNgtwaAVaMiodEw5hisiv8xrUbYrdgeehLUgOy/p0ZaZuLSKp7g
+         NLC3u+zL9iMZEceXFZ0GdAfi6hN1Pw55tJGnRnLKQYKI+AtUtqCAC2KAy0KRGOi0ZVaT
+         HCco8jXqQwlpJUuS5iOa1P8Llbk4sMQe5OP4Y=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796638773; x=1797243573;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wA6k6oLb3OBstWE7dIHEpUGrN2+WQ5hF7TRT2NJ20Xk=;
-        b=jZUdovzxDrqEbjsuFaPZFzWgsn/FjJjkbzKKN+op0sesPlGtptkeIwGCV3iz9z500h
-         PdVmHsjlw3DBw0hBMgb4gKfJ5K678RVot0kDy8jpOTvWCKVeQFPIJe0CkMHCibnlhvgu
-         wFXMGocahpA7VFN8x3TQ7AjsRcnvmcBYIBh1vvj4Kf4ULqkZhbCQ8DxkBfoTepwVUOOX
-         zkvmgHTthap28ZlB3bUkXoO757Qa3jNNYuGaZfsoXYUIFh55qT09ST28isqFy/UE7cuo
-         TLV6Wkc85Gn+iikAuZxoD+xLbTV4ubKqFYdEH/aKW6NA0uD1lQeaVHZi2DYYNUnJhuz+
-         l1VQ==
-X-Forwarded-Encrypted: i=1; AL+hErHtxUIZ+lKwd8BNohOZRPrVEuzksaw6f+BVdeMHQFTLJnKaFuC8wiVe5DZ7g4KXtZxGxuG/kH4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8zgZ55dI24YSdgM0PWnLMvl38vnBJcyNef7AMt7FZrBxUiXKw
-	94o5VKh9mIeyMLwQ+a14/msH66C2bxW365VjlJrdXCCIku61H+UqfCRm
-X-Gm-Gg: AZFdTZdoB+LpV0kZ969HYyvyFB9CyQgGAlMnYqed2yo72W6K+OtrGt6FPQa/tVT2QFa
-	WbT43ThXZSGRSHrxoU45kjsMBjXHF1FuUpSh3CbULh+ZVCkEYS53eKCXivYvZHf7xQsIjdhlbmt
-	F8kMIh/fmw1/1qbJCBFwnF2g3mrtU3le3oWKTo5C0OxoTHaxWb4zAdymeFbode5RjGj7HxnemgS
-	o83yLt7FQYjO9cUBpunV/7BFN9ewz0Ecd6o2/5qepVRvhKgsyq54sNHYmqD9Yz599YthLV4RuLJ
-	ecAfiVmYQIIluM77oyBO1FsOS/FrXoQEKiDxogNTJXN+G+ovYF8AUjPZzDi0UK4UisM+8UrK1uc
-	9pmjFdVxojScYO9Mwv8NiGmhfkOIHJMS8cs238m6s3vetAE8TISum7gtxzKQD695wzuWQp03dFi
-	lVRl4SUYHwa+L5p88W+baBV7YfSqzkclA8ESlVKO96Xw2d6dWFdCL8H04GuEnAbI1HnRs5mLYit
-	RjOa3vGjYeLiSSnO4tZZ2qMQj9OASURjHrwWhUeqFMk0hnrDh2972OiPi1NKKJOIw0V5NecVPLT
-	HaZ2R1LVY1dngy1WTWg+nln9SZd0+f6qoEMH+WTKZt6TxplBppGWKQaQfUxF16UWlDrGr7hy6dz
-	dl6Z/V+ymgliViAJ3m+VSUeBAOvZZlHIJBTaCJpE+BmBS0otPZjsyKuc+7bZ0jn9Bpy5LyrEs37
-	e4tHiwzGrVM0N3GH+Pl4rYV3N8kWPadh0sl08Z35+f/ECdJBUcneOiea1oj6wqVMLc1KM4SAgJV
-	Gl6zcn9Iws4EMBfVjZMB+G4
-X-Received: by 2002:a05:7300:4718:b0:36d:5fbc:8c8d with SMTP id 5a478bee46e88-38760710baamr11040160eec.2.1796638772691;
-        Mon, 07 Dec 2026 02:19:32 -0800 (PST)
-Received: from cachyos-aura ([2409:40f3:1440:6287:3548:2f5:38c6:3cfb])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm39615587eec.15.2026.12.07.02.19.24
+        d=1e100.net; s=20260707; t=1796638892; x=1797243692;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PuV9VsS0ed6f9dh+hkRHQh/FQZJE6N/rmal+fjumlTg=;
+        b=xzH6WO6RNln/1+Xrlmeiqf1vFFrkhrg/J3wYEDaI38Kiq8cT1CwoRi4L0kSmifZmKc
+         Wl5R8b9xtnQGOWUysbFcPoNmoOfubWfj4HYzfxIT+5CGhNy/85lEMz2zmicSBTVvC5Zi
+         tR99+4coV+N0gDrurZH1qJuvY3SevRus5X3hCkxdJJ/qQwJCm5snrZfKRbBRArLGs4Aj
+         TYt/wTUNb8bc6SJfim8QnfXsm2CEKk7+RSpLAQ9PNWegXVIXi/++32nyWIJmLtq9uowy
+         iMyXVFKTCdgP6jpmLaLpXQw04X2oC15nOuJ56lbgBTZbae2Tn2Ct9lvN1IkNXmog6hZu
+         xRLg==
+X-Forwarded-Encrypted: i=1; AL+hErG2d6+7qn0oaG2UmvMa7/0JZn17h+3K+ciE78a17jExk0cY9Jk7NHijHI+mNAj/lA2wF1LsDDc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFsehT2wqvNlJPCfmDv4JhuO/yavDzVVG/5sjxEF6V4bKpqZDi5
+	00k+aQ8GUYsoCvvTOFtgldzL4mTtl8JUkNjlyE75g5hQ04PcHVoDHcwMAPwNmmNXq/e4uCqIscI
+	r5E2ow+aJittGEtTgAlgdm3ZEjKhzSBUqpLcuIzM2TlMzS8hnTRMR9PYBQMaX8mrf/l9OHjlBwt
+	JxPgvmV4T7
+X-Gm-Gg: AZFdTZfaQhVmcFghE3OYikWk52hB1GhG/U9mAVTTxKDI0XV0rM1TtsFeZ/ilcQwm7xp
+	lpBfQZK/0gGPuE8dhyd/ocmRa6/mRWKDqg0x1ub3daQ/mO8CAoS3DDmFrRqjJJSqQdRIB7G9wag
+	zyzu5fPxyan9IBj+yJ3DcYSFitmB2eMLrRQHWy1frmWQDP/wwDpa0oYSr+Nm3Zkv1oJiSDJLDVc
+	Ld4s81ubPyLmAVZo8WTwS3ztZehKQA6EqikTPEeidvwJRuGwIMEs1aO7yIOgX7kC0E57RX0VGZv
+	apHHNlqtUcavPrjiXrrZumwYM+MnKwU0ZiJBplG+XPrMkyb3tIDUlihNEIZsGcg9gJOYHpNZf8M
+	0gh1afbadvygkWGBPDUT9kD5yLQoCWeLdfNSzFr15Dxo3kHiSiD/jkrHCABgggkQ=
+X-Received: by 2002:a05:7301:a28:b0:386:9d4b:9403 with SMTP id 5a478bee46e88-38752126cb5mr10321222eec.19.1796638891880;
+        Mon, 07 Dec 2026 02:21:31 -0800 (PST)
+X-Received: by 2002:a05:7301:a28:b0:386:9d4b:9403 with SMTP id 5a478bee46e88-38752126cb5mr10321193eec.19.1796638891129;
+        Mon, 07 Dec 2026 02:21:31 -0800 (PST)
+Received: from [127.0.0.1] ([103.2.246.228])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd32sm39036027eec.9.2026.12.07.02.21.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 02:19:32 -0800 (PST)
-From: Navon John Lukose <navonjohnlukose@gmail.com>
-To: ukw2d <kromerx@gmail.com>,
-	=?UTF-8?q?Tales=20A=2E=20Mendon=C3=A7a?= <talesam@gmail.com>
-Cc: Matthew Brost <matthew.brost@intel.com>,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
-	jani.nikula@intel.com,
-	julia.filipchuk@intel.com,
-	stuart.summers@intel.com,
-	intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v6 3/3] drm/xe: Implement Wa_22016122933
-Date: Mon,  7 Dec 2026 15:49:20 +0530
-Message-ID: <20261207101920.1266774-1-navonjohnlukose@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CA+hdmUN2TB8N2aOyZ7fk-q58ON79+W=k6zFkOpg0mHWsM6DNKg@mail.gmail.com>
-References: <CA+hdmUN2TB8N2aOyZ7fk-q58ON79+W=k6zFkOpg0mHWsM6DNKg@mail.gmail.com>
+        Mon, 07 Dec 2026 02:21:30 -0800 (PST)
+From: Kenta Akagi <kenta.akagi@linecorp.com>
+To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+        Chaitanya Kulkarni <kch@nvidia.com>,
+        Ibrahim Hashimov <security@auditcode.ai>,
+        Keith Busch <kbusch@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+        gerencia@idkmanager.com, mlombard@arkamax.eu,
+        Kenta Akagi <kenta.akagi@linecorp.com>, stable@vger.kernel.org
+Subject: [PATCH v2 1/2] nvmet-tcp: fix stale comment on NVMET_TCP_MAXH2CDATA
+Date: Mon,  7 Dec 2026 19:21:15 +0900
+Message-ID: <20261207102116.70518-1-kenta.akagi@linecorp.com>
+X-Mailer: git-send-email 2.51.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,24 +116,56 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-MailControlDKIMCheck: cGFzcyBsaW5lY29ycC5jb20gW3Bhc3Nd
+X-Forcepoint-DLP-Email: DLP-Accept
+X-MailControl-OutInfo: MTc5NjYzODkwMjpGUEtleTEucHJpdjqNgxtlaYgHb3vX7fCgAfM/2H2xMQdBiZbkcCyTHyFBGdHyZh418abDPr5RPF1BPRMh5wM/nUE1v4k7jG+SUShW7MUrPXPYttRo722ATXHZcptTMXnO7sQJfuqtL29jzajefspYwhyBA4KtpzXEZOW47OS5akM5l5GaktBScu4Rcm30+By+QW83K9n4a9XA/CaDhLVXVfjqzKHsMa5A0eoJqdQ12KwGTHtGIpnbfBocnX7hmyAcI4AaQjnY6lJd6bP4eSJXhaoizU34/OQlux03HDxxoODY5Mirmo00hD1dvLDBGtyfqNtEBMkxl7G4XBh1WW4QmZCnXawYhLqEIZ1E
+X-Scanned-By: MailControl 20261030100711 (www.mailcontrol.com) on 74.125.82.197
+X-Mailcontrol-Refers-To: 6B7ALY6c3176574
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lycorp.co.jp; h=from:to:cc:subject:date:message-id:mime-version:content-transfer-encoding; s=fpkey82084-1; bh=PuV9VsS0ed6f9dh+hkRHQh/FQZJE6N/rmal+fjumlTg=; b=LXUlLOuGMLApRvmXMWX74Xxhu7aLEhXOBlAONn/FIR6K+OY6iJ7CmVCXo/LK7y6IGuWvLA2ocSB+yJaqFJfrm+uKvVbQ3ip5tqrOe8evrh9ak3ZCm0j+Q7vZvg3LfmdpPsW1svaqhrA28/yCsW38QiKBzI4HrEHhQO01lBvZ/cgoVSsoDKCbqdjqH13vCJDTEq1ns/R4FwlaDUhD+XVeLmRXa+UHbPzN8V3KK/x3oxmLbQ8c2yK1Bkqy9KgUKZoMTZxgMKIK6WfVaBVyxSPWTKOTy894TjnbJ2+v0aqYVafRASUjP5SRq3jzlM+/XISvbJTEJsG8wRpGBYy8er0meQ==
 
-Hi Vlad,
+The constant is 0x400000, 4 MiB, but the comment next to it said 16M.
+Use SZ_4M instead of a value and a comment that can drift out of sync
+with each other.
 
-That variant is already posted as a follow-up to d5b0bf3f37f1:
+The limit is unchanged at 4 MiB.
 
-https://lore.kernel.org/all/20261003222145.67240-1-navonjohnlukose@gmail.com/
+Cc: stable@vger.kernel.org
+Link: http://patch.msgid.link/179013720383.9364.11263428288753603011@idkmanager.com
+Suggested-by: Alfonso Kuen <gerencia@idkmanager.com>
+Signed-off-by: Kenta Akagi <kenta.akagi@linecorp.com>
+---
+v1: https://lore.kernel.org/linux-nvme/CAHAfc0cDXFSNcm-ekhMLjw6VfCV+3P_MfmxEFSXGvByjdMyrvQ@mail.gmail.com/
+Changes from v1:
+- Use SZ_4M based on review comments.
+  - This is mostly a resend of Alfonso's work, except the include placement has
+    been adjusted so it can be backported cleanly to v6.12 and earlier.
+- Cc'ing stable for context on the subsequent commit.
+---
+ drivers/nvme/target/tcp.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-It adds XE_BO_FLAG_FORCE_WC next to NEEDS_UC for the workaround buffers,
-so the CPU mapping is write-combined while the GGTT side stays uncached.
-On Tales's 7d51 it took resume from 2.43-2.97 s to 0.39-0.40 s, and he
-gave it his Reviewed-by and Tested-by. No maintainer has replied yet and
-Intel CI has not run on it.
+diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
+index 8a2e0e056131..b649eb61cb7b 100644
+--- a/drivers/nvme/target/tcp.c
++++ b/drivers/nvme/target/tcp.c
+@@ -5,6 +5,7 @@
+  */
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ #include <linux/module.h>
++#include <linux/sizes.h>
+ #include <linux/init.h>
+ #include <linux/jiffies.h>
+ #include <linux/slab.h>
+@@ -24,7 +25,7 @@
+ #include "nvmet.h"
+ 
+ #define NVMET_TCP_DEF_INLINE_DATA_SIZE	(4 * PAGE_SIZE)
+-#define NVMET_TCP_MAXH2CDATA		0x400000 /* 16M arbitrary limit */
++#define NVMET_TCP_MAXH2CDATA		SZ_4M
+ #define NVMET_TCP_BACKLOG 128
+ 
+ static int param_store_val(const char *str, int *val, int min, int max)
+-- 
+2.51.2
 
-It applies to 7.3.y (I carry it on 7.3.5). If it brings your resume back
-to ~0.3 s, a Tested-by on that thread would help.
 
-#regzbot monitor: https://lore.kernel.org/all/20261003222145.67240-1-navonjohnlukose@gmail.com/
-#regzbot fix: drm/xe: Map Wa_22016122933 buffers WC on the CPU side
-
-Thanks,
-Navon
