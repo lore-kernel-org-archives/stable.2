@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649177;
-	b=0vSKtyHV+Ox729edyv8KCE0SaxWGnJWn12ednraLsw4rv6Fh6PWq0kf9f07udwH2S4oR
-	 vgmIiAUUN7vfbGoLpwOfZEpb2Xcx6B+PxfIxXql20R/tkB3qhpXv0AZeLU2ssk0Y8INgA
-	 mOTuD3wrRYGezHVSRt+YVCTKMrvj8pW+YkqfQ49lwwfuYK52uXr511G7TxJa/UJJI56QC
-	 lOdV2rKSj6+S1Jq8/aE6ZzA8rzODBgKxB0CVyZZbffqjP+bkEQGioo+q3ngChWQtCI6Za
-	 Q/X4G0tLeyLfmFT2YHgNIadaaTWwOnuWJDv0mpwElQ+xGHLPItQ9zsDdKzigH5LIp7g==
+	t=1796649184;
+	b=Zcb6914wNO9yUydSPEkwNcKualqn24UhT08TzbgKjrlorl55qyufudD0RM2JiAtEJPCx
+	 GtXT88O0NC+NcyKrJf9VX6fET1gpZb0qcQ0R7pk360LXtIXaZYzk6iCFjc+TS4w4n3fIp
+	 IFfYrnL7//vDiYeSH5TBBoyXtkl8BtHlBpaAOWaWcy8MkjDrAcinQGWPTlyGOeXc2aSf+
+	 Aa2Sw72El3aRjQ/aoC8KzRQvYWJt1uO0lauVFIgOhUl8itckqIrotPSQ73QS608+pQGRs
+	 +x8eKHR8i4TZKdSB/qbFdFiSS7ffAJBw7f9HiJZL0YmG7IR0HfMIMK4LpSs+LSMgrFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649177;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649184;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=k8qpRhwSpS/D8gW34TvbD05geIdYcb0/o6d02R/h6us=;
-	b=xSZl/n0N2kuHAGA+i9SPKnyrDY6iwe2qj3aDa6cDnn5XXoco5F1dJ2TTlXmKzmSvV6wV
-	 104oT1W12cFblf8BGqbcN3wok1uTc0b3MnR5Fdjum4eEMG638zmH6BNw0ZOZHrI1tRGiX
-	 piMYSLotb8PIjavprd7e++LJyCGvG7aHK75WhfrNplsjXW8EOajaCM97rgBeRzk41ONq5
-	 4kLFEGONQp4kO7rn/lxjTID1AirjtEFRGhS6njXbsqOuqg3fIvMU5eAIJpNtgtewLdhoX
-	 ssiTmTnwqfzgc6pq/O5RyZDHwAfd9IOsB5gFle7dako4msmu8HXD6gqB572IBHZNdzQ==
+	bh=Xobx9iwaZjFyM2AhHPZCfTsM43lTYjVTrVEXAnenpw4=;
+	b=1hvrIEE693CbBMVgsAzYsKjRmZgim+cD5+MrZuTgh7PGSVHUvK8I3l2KeGrz5+ULtDL1
+	 VTpJ0f4atSZz0ngdI9x/N6hW9R3GcGzND38iGmk8O67A/qrRocOh9E0nb0X2oXP27hQK4
+	 VJC1KZWhWFCCwJyQzMUbsw4iQJ2NJfoEWYHA8d/bgX/+N3r9xgdEgg3P5jAl8QezjGjPQ
+	 x95H6xuR9E+URMrX6F7VTOcHvPslGoJVrhjFWa4Y6oMZ9WPxcaGcAOenhnt9mZfgLnAU7
+	 f1yi8az1+m/XWKiyG0brlsqOIn4s4hbRsxE281jn/tCwvzygji8VwOgXzPEt9N7vsxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YhxYCyKA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=knqV8ld4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 425C0606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:12:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCFD606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:13:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YhxYCyKA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C0E91F0093B;
-	Mon,  7 Dec 2026 13:12:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=knqV8ld4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D8671F00936;
+	Mon,  7 Dec 2026 13:13:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649177;
-	bh=k8qpRhwSpS/D8gW34TvbD05geIdYcb0/o6d02R/h6us=;
+	s=korg; t=1796649184;
+	bh=Xobx9iwaZjFyM2AhHPZCfTsM43lTYjVTrVEXAnenpw4=;
 	h=Subject:To:Cc:From:Date;
-	b=YhxYCyKAAlPK+9HxncxUlv5FOXGtJqEp/KTkJksNOI7iy7tFUqqys7CEFVFsH9v6g
-	 ZOf1VZ9vm8x1h99f+TJuG2Y8zwb564GU2dztn4m0Ngnyi7NmljLVx/KPv2WZhdmQ62
-	 ER/o6GxqU73PKkDxlpyFMXna3Aaq3LbGSPnEmG2Y=
-Subject: FAILED: patch "[PATCH] nvmet: bound zone append to BIO_MAX_VECS segments" failed to apply to 6.12-stable tree
+	b=knqV8ld4Y+Dbv+isgFd158dqdDSOikR7LL+gGMRIY6NbmGw45bNX5UU46JStGR5r7
+	 0CgKTsssshFdKzSnI5NrvG1JYSHA7pR2m4MMKZV+NFqB9gz1Kwbxjc8AavNIuSRV66
+	 b8PFsqjwxb/VFZo4Z+lo2SxBYLgY17/uVFMe3fVI=
+Subject: FAILED: patch "[PATCH] nvmet: bound zone append to BIO_MAX_VECS segments" failed to apply to 6.6-stable tree
 To: kanie@linux.alibaba.com,hch@lst.de,kbusch@kernel.org,nilay@linux.ibm.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:12:53 +0900
-Message-ID: <2026120753-clay-twiddle-5e6d@gregkh>
+Date: Mon, 07 Dec 2026 22:12:54 +0900
+Message-ID: <2026120754-deviator-growing-f23f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 7c1b4ba4988fb8c2f28a8d3ddc92686f25c24225
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120753-clay-twiddle-5e6d@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120754-deviator-growing-f23f@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
