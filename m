@@ -1,111 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651286;
-	b=NbaX/+99LMSjkvtQjE4z/Uv6urZ/kNJijX5E2XxgsHrVpMVjbKDSftefI7PKdy7tIp76
-	 tbuYKc2/9XP/2wCddP1abf5GOkuNUzYF3gjVlEoSCHNwhjnLclhUVHh2peZXF4m9ZYlA1
-	 KHPW6jPSgTHHZt3QxoM848LOvB6kCI4RbkqsqlTPAtGfo//j7GGhoSapntO0yC2N28kfH
-	 y5zum6GkU+w4E8pkSsRxA44GTBWVYAWkrUGAO7hCWqq9nbUO+aGiiJh6sMGtvYPa+Sr4P
-	 kDz+p8twdcuYagLu/ACMGtgVbpLJllFpXRmGdb4icQ+cKU3x/dv1QPXkLeVHFVjD50Q==
+	t=1796651303;
+	b=2oZhbAyEPQimfxA+7acb1mbtCka+NT7WVt12TNx153qA4trn25xnfzz7sSHYstDOOXSL
+	 qFbv5X9M/6Fishr1T6wyJ/hqQUmhJW6GayMLbf3W+zjpwsgBa3WATH98R2XI6p0Al9w+F
+	 349JHgqtzsdMFo/eHpMb1qm/sHGR1QrI+QHG0K2R5SgdYi1S1WkKpBAuIUW9PKN9FYGwb
+	 0prdbUhQXE1iT3hwmukEweCRKpSbFVm9opdivNtMUyOKy4l5QOWVuW/G1RY1eHG0Ms1h/
+	 ijc1OkuOqij9BWXYYShDbUedTvbfqA50vkWCYjVifc4HUBKpeTXyYxSPLQY8GkWpDWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651286;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651303;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=30giZjruALZygC4HJkhIBvRtkJd6fVgbwSCcQGKu4oo=;
-	b=lqwjfKoXQGKx8kDkfWEOBIl/8Xo0gvy7ZG2OvEW0cYH/22LNee5tO13DqcfrsRvctSj9
-	 r9aMA8p7id2hT7b9kA21gkRA+YpzMm/WM1nwQlBo6ynGrlhjCasuD85MNz7TqHHSGkIBx
-	 yj3bwoqWEWEohvHTH4cI6EdKmk98UP06B6P3qRA706zinLMWR6aSagQK0XfNAhHd6aEJL
-	 gc+glVFwm4An1zOtVmXsanw+QMoB2jwpCb5uzQMjJZb7ibr/pWkWgHBuWfeny14LKuAnI
-	 9go4qo6IOqAQKePwS9mI/N/XsIkGggQLuuHY4YH05YEXycW1R65qkRGVLHm1h5T1wLg==
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=5Pcl4QtCsaUMmF2UR8l+0uESIkvYAnkp7Urvnhk7jLw=;
+	b=sWCyCCbfHSOg90fLfltdsvdURuRC7Jd/mXs8VvpEbmDBEwgCbw/FaDF7Vwp++o0Y2ryJ
+	 0AK3CEVXbaFda+Nxo1KRgH6g/Oorlu/bO2bL72/MYZ4RKvEQklTLoAiKtLRifa0dIOwLX
+	 HH3trS/sLE0tI74e0ehA5NZnxJq7glZAe9hiRufy84XX9ULktN4tiq7ca3Eh3wyHqOwwJ
+	 Ef5X7r/c+hP3oCMlfCOUJtAhVpASmrNh5L33aYlMumEdyZ2ErBzlO+DjB1KtcH6PPVZxa
+	 ylB5uPaEJ7H3zlIKUV9/2AW/QHk0oGbBzAoqJYZhxTeatAMLR9XZDw+jQM8FGRRcofQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BQIylBuE;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Gw6y13tj;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BiFqfRlN;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=t+ucsP1u;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XoJt6UyB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95BC606A332;
-	Mon,  7 Dec 2026 13:48:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B95BC606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A734606A31D;
+	Mon,  7 Dec 2026 13:48:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BQIylBuE;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Gw6y13tj;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BiFqfRlN;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=t+ucsP1u
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id DFE015FEC0;
-	Mon,  7 Dec 2026 13:48:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796651283; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=30giZjruALZygC4HJkhIBvRtkJd6fVgbwSCcQGKu4oo=;
-	b=BQIylBuEvI3wimYTWbEcR6frgFiXwXDcmbu8B8ma7SYQehsRJxgACZ0tLGusJV+8W72UQC
-	lAlC8kcXpDkhXXyUC/+s2pdSDm0fZ/Gc0ZvsaiCG3JeYOuBdbtZ54EcyXUfWkEguHXi7+c
-	ucYDzaELOREDGt80EKuRAVvP5qQRsLs=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796651283;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=30giZjruALZygC4HJkhIBvRtkJd6fVgbwSCcQGKu4oo=;
-	b=Gw6y13tjnS402f5y2XyJlFEFayRWcHB0WgjWuNnDcHuL/qaSHb662A0avzEracpmPEdUW8
-	81YMdWakdSH/ASBA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796651282; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=30giZjruALZygC4HJkhIBvRtkJd6fVgbwSCcQGKu4oo=;
-	b=BiFqfRlNvaKjLcaZDFm8X1SQ0fKP0SUHYk1+c9RqR36tcg6y/fEXDqsXiL6IipBITGBFcI
-	7XgPz2yynrPaiT+yibBHgDHNfGWgU+X8vOhJQb2sl9UYP08Ohr1g2M3nRx+dBUYW5ZoRJS
-	Zt/WPXqTeH5euaGvyR87vGkcFgE3eAg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796651282;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=30giZjruALZygC4HJkhIBvRtkJd6fVgbwSCcQGKu4oo=;
-	b=t+ucsP1uDUbc+rtAAiSYRY5pQWAk2Ratv8pjr0TUdBcflQFcP+dtfFfr0KouiWvKH+1NHH
-	DKznHay08AiiRWDA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7FDE3134C6;
-	Mon,  7 Dec 2026 13:48:02 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id /76jFRK5Fmt8QAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Mon, 07 Dec 2026 13:48:02 +0000
-Date: Mon, 07 Dec 2026 14:48:01 +0100
-Message-ID: <87cxrdqk1a.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Lee Jones <lee@kernel.org>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Uros Bizjak <uros@kss-loka.si>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 6/9] ALSA: opl3: Synchronise patch table updates with voice_lock
-In-Reply-To: <20261207125829.3434236-7-lee@kernel.org>
-References: <20261207125829.3434236-1-lee@kernel.org>
-	<20261207125829.3434236-7-lee@kernel.org>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XoJt6UyB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA5C51F00A07;
+	Mon,  7 Dec 2026 13:48:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796651303;
+	bh=5Pcl4QtCsaUMmF2UR8l+0uESIkvYAnkp7Urvnhk7jLw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=XoJt6UyBw/vONSmGauBkLBtQScVggAzBXgUN19B09YoqbZBjr9/IFsqWllV8IGi0b
+	 FQjDYRg0y9Oetjv0aqYgFhYlkmICercZiH5VH8y8mWRLyLwfISOAjgnFBJc4U7HcSG
+	 YvBPNXPpyYpUa5v9I9tjqJZ/Qa2qT4fB0L9TZsb74HU6bsS02crmXf56iXfyt082hQ
+	 ZAcZ2DFu+DbcazLL0C//TuP3zA9JD1usaOiBCT7lHKZ+QnGJmk0lqbfwqIJBpXaBim
+	 f9uYzVO/zcf0KSZWtkPSBsh97BgHcjF1cjqROVjN/aI1gqVldXOe06/RbOuknwf1s5
+	 iGFJd6zI3Moww==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xaZ4m-00000008AlP-1X6F;
+	Mon, 07 Dec 2026 13:48:20 +0000
+Date: Mon, 07 Dec 2026 13:48:19 +0000
+Message-ID: <86ecbtw6ak.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Dan Carpenter <dan@pereq.eu>
+Cc: Oliver Upton <oupton@kernel.org>,	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,	Zenghui Yu
+ <yuzenghui@huawei.com>,	Catalin Marinas <catalin.marinas@arm.com>,	Will
+ Deacon <will@kernel.org>,	Mark Rutland <mark.rutland@arm.com>,	Karthik
+ Bhargavan <karthik@pereq.eu>,	=?UTF-8?B?Q2zDqW1lbnQ=?= Blaudeau
+ <clement@cryspen.com>,	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,	stable@vger.kernel.org
+Subject: Re: [PATCH v4 2/5] KVM: arm64: Load no-access permissions when S1PIE or S1POE is hidden
+In-Reply-To: <20261202-nv-tcr2-v4_send-v4-2-6baf9cfdae8e@pereq.eu>
+References: <20261202-nv-tcr2-v4_send-v4-0-6baf9cfdae8e@pereq.eu>
+	<20261202-nv-tcr2-v4_send-v4-2-6baf9cfdae8e@pereq.eu>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,128 +76,173 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_SEVEN(0.00)[8];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_CC(0.00)[perex.cz,suse.com,gmail.com,kss-loka.si,vger.kernel.org];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[sashiko.dev:url,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: dan@pereq.eu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, karthik@pereq.eu, clement@cryspen.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Mon, 07 Dec 2026 13:57:36 +0100,
-Lee Jones wrote:
+On Wed, 02 Dec 2026 10:08:57 +0000,
+Dan Carpenter <dan@pereq.eu> wrote:
 > 
-> snd_opl3_clear_patches() and snd_opl3_load_patch() mutate and free
-> entries in opl3->patch_table without locking, racing with each other
-> and with snd_opl3_note_on() (which holds opl3->voice_lock) to cause
-> use-after-free and double-free.
+> A VMM can offer FEAT_TCR2 to a guest but hide FEAT_S1PIE or FEAT_S1POE,
+> for example to keep the VM migratable.
 > 
-> Initialise opl3->voice_lock in snd_opl3_new() so it is ready before any
-> hwdep ioctl or write arrives, pre-allocate new_patch before acquiring
-> opl3->voice_lock in snd_opl3_load_patch(), and detach opl3->patch_table
-> under opl3->voice_lock in snd_opl3_clear_patches() before freeing the
-> entries outside the lock.
+> But the complication is that the guest can still write to the PIE, POE
+> and E0POE bits in TCR2_EL1, and when those bits are set the CPU uses
+> the permission registers.  So the guest runs with the permissions that
+> another VM left in PIR_EL1, PIRE0_EL1 and POR_EL1, or with the VMM's
+> POR_EL0.  By checking which accesses fault, the guest can work out
+> another VM's permission settings.  This is a kind of small information
+> leak.
 > 
-> Fixes: 224a033252bb ("[ALSA] opl3 - Use hwdep for patch loading")
-> Closes: https://sashiko.dev/#/bug/linux-1685fe73-aa88-46fa-82a5-597daef0fdf2
+> Currently, KVM doesn't save or load PIR_EL1, PIRE0_EL1, POR_EL1 and
+> POR_EL0 for a guest where S1PIE or S1POE is hidden.  After this patch,
+> KVM switches these registers whenever the CPU has the feature, even for
+> a guest that doesn't have it: PIR_EL1, PIRE0_EL1 and POR_EL1 when the
+> vcpu is loaded and put, and POR_EL0, which the VMM uses, on every guest
+> entry and exit.  For a guest that doesn't have the feature, KVM loads 0
+> instead of the guest's value.  A permission of 0 allows no access, so if
+> the guest sets PIE, POE or E0POE anyway, the accesses all fault and the
+> information leak is gone.
+> 
+> Fixes: 58627b722ee2 ("KVM: arm64: Make PIR{,E0}_EL1 UNDEF if S1PIE is not advertised to the guest")
+> Fixes: b86c9bea6349 ("KVM: arm64: Save/restore POE registers")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+> Signed-off-by: Dan Carpenter <dan@pereq.eu>
 > ---
->  sound/drivers/opl3/opl3_lib.c   |  3 +++
->  sound/drivers/opl3/opl3_seq.c   |  2 --
->  sound/drivers/opl3/opl3_synth.c | 36 ++++++++++++++++++++++++++-------
->  3 files changed, 32 insertions(+), 9 deletions(-)
+> v3: Load no-access permissions instead of trapping TCR_EL1 and TCR2_EL1
+>     writes, as Marc suggested.  This also covers nested virtualization, so
+>     the follow-up patch for it is gone.
+> ---
+>  arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 40 ++++++++++++++++++++++--------
+>  arch/arm64/kvm/hyp/vhe/sysreg-sr.c         | 15 +++++++----
+>  2 files changed, 40 insertions(+), 15 deletions(-)
 > 
-> diff --git a/sound/drivers/opl3/opl3_lib.c b/sound/drivers/opl3/opl3_lib.c
-> index ea9b258b1e4b..977d3918307a 100644
-> --- a/sound/drivers/opl3/opl3_lib.c
-> +++ b/sound/drivers/opl3/opl3_lib.c
-> @@ -332,6 +332,9 @@ int snd_opl3_new(struct snd_card *card,
->  	opl3->hardware = hardware;
->  	spin_lock_init(&opl3->reg_lock);
->  	spin_lock_init(&opl3->timer_lock);
-> +#if IS_ENABLED(CONFIG_SND_SEQUENCER)
-> +	spin_lock_init(&opl3->voice_lock);
-> +#endif
+> diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> index 4a008c8a696b..ca9c2f6ae5da 100644
+> --- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> +++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> @@ -17,6 +17,7 @@
+>  #include <asm/kvm_mmu.h>
 >  
->  	err = snd_device_new(card, SNDRV_DEV_CODEC, opl3, &ops);
->  	if (err < 0) {
-> diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
-> index 1004a7df1b8c..85fdd8736c64 100644
-> --- a/sound/drivers/opl3/opl3_seq.c
-> +++ b/sound/drivers/opl3/opl3_seq.c
-> @@ -213,8 +213,6 @@ static int snd_opl3_seq_probe(struct snd_seq_device *dev)
->  	if (opl3 == NULL)
->  		return -EINVAL;
+>  static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt);
+> +static inline u64 ctxt_s1poe_val(struct kvm_cpu_context *ctxt, u64 val);
+>  static inline bool ctxt_has_accdata(struct kvm_cpu_context *ctxt);
 >  
-> -	spin_lock_init(&opl3->voice_lock);
-> -
->  	/* Initialize the timer before an attached port can receive events. */
->  	timer_setup(&opl3->tlist, snd_opl3_timer_func, 0);
->  	spin_lock_init(&opl3->sys_timer_lock);
-> diff --git a/sound/drivers/opl3/opl3_synth.c b/sound/drivers/opl3/opl3_synth.c
-> index 47a2486be46d..21e9aec66d05 100644
-> --- a/sound/drivers/opl3/opl3_synth.c
-> +++ b/sound/drivers/opl3/opl3_synth.c
-> @@ -5,6 +5,7 @@
->   *  Routines for OPL2/OPL3/OPL4 control
->   */
+>  static inline struct kvm_vcpu *ctxt_to_vcpu(struct kvm_cpu_context *ctxt)
+> @@ -60,7 +61,7 @@ static inline void __sysreg_save_common_state(struct kvm_cpu_context *ctxt)
+>  	*ctxt_mdscr_el1(ctxt)	= read_sysreg(mdscr_el1);
 >  
-> +#include <linux/cleanup.h>
->  #include <linux/slab.h>
->  #include <linux/export.h>
->  #include <linux/nospec.h>
-> @@ -242,13 +243,28 @@ int snd_opl3_load_patch(struct snd_opl3 *opl3,
->  			const unsigned char *ext,
->  			const unsigned char *data)
->  {
-> -	struct fm_patch *patch;
-> +	struct fm_patch *new_patch, *patch;
->  	int i;
+>  	// POR_EL0 can affect uaccess, so must be saved/restored early.
+> -	if (ctxt_has_s1poe(ctxt))
+> +	if (system_supports_poe())
+>  		ctxt_sys_reg(ctxt, POR_EL0)	= read_sysreg_s(SYS_POR_EL0);
+>  }
 >  
-> -	patch = snd_opl3_find_patch(opl3, prog, bank, 1);
-> -	if (!patch)
-> +	new_patch = kzalloc_obj(*new_patch);
-> +	if (!new_patch)
->  		return -ENOMEM;
+> @@ -117,6 +118,21 @@ static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt)
+>  	return kvm_has_s1poe(kern_hyp_va(vcpu->kvm));
+>  }
 >  
-> +	guard(spinlock_irqsave)(&opl3->voice_lock);
+> +/*
+> + * A guest can turn on TCR2_EL1.PIE, POE or E0POE even when the feature is
+> + * hidden from it.  Give it permissions of 0, which allow no access, instead
+> + * of whatever another context left in the registers.
+> + */
+> +static inline u64 ctxt_s1pie_val(struct kvm_cpu_context *ctxt, u64 val)
+> +{
+> +	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : val;
+> +}
 > +
-> +	patch = snd_opl3_find_patch(opl3, prog, bank, 0);
-> +	if (patch) {
-> +		kfree(new_patch);
-> +	} else {
-> +		unsigned int key = (prog + bank) % OPL3_PATCH_HASH_SIZE;
+> +static inline u64 ctxt_s1poe_val(struct kvm_cpu_context *ctxt, u64 val)
+> +{
+> +	return ctxt_is_guest(ctxt) && !ctxt_has_s1poe(ctxt) ? 0 : val;
+> +}
 > +
-> +		new_patch->prog = prog;
-> +		new_patch->bank = bank;
-> +		new_patch->next = opl3->patch_table[key];
-> +		opl3->patch_table[key] = new_patch;
-> +		patch = new_patch;
-> +	}
 
-Since this was the only caller of snd_opl3_find_patch() with
-create_patch=1, it's cleaner to change snd_opl3_find_patch() to only
-look up the entry, and drop the element creation, too.
+I'd rather we leverage the concept of effective value for a register.
+It is basically what you have here, only taking a register number
+instead of a raw value. I came up with the following hack, which I'm
+happy to squash into the patch if you're OK with it.
 
+Thanks,
 
-thanks,
+	M.
 
-Takashi
+diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+index 2a99b1cec8baf..459f89620863f 100644
+--- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
++++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+@@ -114,14 +114,14 @@ static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt)
+  * hidden from it.  Give it permissions of 0, which allow no access, instead
+  * of whatever another context left in the registers.
+  */
+-static inline u64 ctxt_s1pie_val(struct kvm_cpu_context *ctxt, u64 val)
++static inline u64 ctxt_effective_s1pie_reg_val(struct kvm_cpu_context *ctxt, enum vcpu_sysreg reg)
+ {
+-	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : val;
++	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : ctxt_sys_reg(ctxt, reg);
+ }
+ 
+-static inline u64 ctxt_s1poe_val(struct kvm_cpu_context *ctxt, u64 val)
++static inline u64 ctxt_effective_s1poe_reg_val(struct kvm_cpu_context *ctxt, enum vcpu_sysreg reg)
+ {
+-	return ctxt_is_guest(ctxt) && !ctxt_has_s1poe(ctxt) ? 0 : val;
++	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : ctxt_sys_reg(ctxt, reg);
+ }
+ 
+ static inline bool ctxt_has_ras(struct kvm_cpu_context *ctxt)
+@@ -218,8 +218,7 @@ static inline void __sysreg_restore_common_state(struct kvm_cpu_context *ctxt)
+ 
+ 	// POR_EL0 can affect uaccess, so must be saved/restored early.
+ 	if (system_supports_poe())
+-		write_sysreg_s(ctxt_s1poe_val(ctxt, ctxt_sys_reg(ctxt, POR_EL0)),
+-			       SYS_POR_EL0);
++		write_sysreg_s(ctxt_effective_s1poe_reg_val(ctxt, POR_EL0), SYS_POR_EL0);
+ }
+ 
+ static inline void __sysreg_restore_user_state(struct kvm_cpu_context *ctxt)
+@@ -257,15 +256,12 @@ static inline void __sysreg_restore_el1_state(struct kvm_cpu_context *ctxt,
+ 		write_sysreg_el1(ctxt_sys_reg(ctxt, TCR2_EL1),	SYS_TCR2);
+ 
+ 		if (cpus_have_final_cap(ARM64_HAS_S1PIE)) {
+-			write_sysreg_el1(ctxt_s1pie_val(ctxt, ctxt_sys_reg(ctxt, PIR_EL1)),
+-					 SYS_PIR);
+-			write_sysreg_el1(ctxt_s1pie_val(ctxt, ctxt_sys_reg(ctxt, PIRE0_EL1)),
+-					 SYS_PIRE0);
++			write_sysreg_el1(ctxt_effective_s1pie_reg_val(ctxt, PIR_EL1), SYS_PIR);
++			write_sysreg_el1(ctxt_effective_s1pie_reg_val(ctxt, PIRE0_EL1), SYS_PIRE0);
+ 		}
+ 
+ 		if (system_supports_poe())
+-			write_sysreg_el1(ctxt_s1poe_val(ctxt, ctxt_sys_reg(ctxt, POR_EL1)),
+-					 SYS_POR);
++			write_sysreg_el1(ctxt_effective_s1poe_reg_val(ctxt, POR_EL1), SYS_POR);
+ 	}
+ 	write_sysreg_el1(ctxt_sys_reg(ctxt, ESR_EL1),	SYS_ESR);
+ 	write_sysreg_el1(ctxt_sys_reg(ctxt, AFSR0_EL1),	SYS_AFSR0);
+diff --git a/arch/arm64/kvm/hyp/vhe/sysreg-sr.c b/arch/arm64/kvm/hyp/vhe/sysreg-sr.c
+index b06d85cb085a3..457785d9b53a6 100644
+--- a/arch/arm64/kvm/hyp/vhe/sysreg-sr.c
++++ b/arch/arm64/kvm/hyp/vhe/sysreg-sr.c
+@@ -138,15 +138,12 @@ static void __sysreg_restore_vel2_state(struct kvm_vcpu *vcpu)
+ 		write_sysreg_el1(__vcpu_sys_reg(vcpu, TCR2_EL2), SYS_TCR2);
+ 
+ 		if (cpus_have_final_cap(ARM64_HAS_S1PIE)) {
+-			write_sysreg_el1(ctxt_s1pie_val(ctxt, __vcpu_sys_reg(vcpu, PIR_EL2)),
+-					 SYS_PIR);
+-			write_sysreg_el1(ctxt_s1pie_val(ctxt, __vcpu_sys_reg(vcpu, PIRE0_EL2)),
+-					 SYS_PIRE0);
++			write_sysreg_el1(ctxt_effective_s1pie_reg_val(ctxt, PIR_EL2), SYS_PIR);
++			write_sysreg_el1(ctxt_effective_s1pie_reg_val(ctxt, PIRE0_EL2), SYS_PIRE0);
+ 		}
+ 
+ 		if (system_supports_poe())
+-			write_sysreg_el1(ctxt_s1poe_val(ctxt, __vcpu_sys_reg(vcpu, POR_EL2)),
+-					 SYS_POR);
++			write_sysreg_el1(ctxt_effective_s1poe_reg_val(ctxt, POR_EL2), SYS_POR);
+ 	}
+ 
+ 	write_sysreg_el1(__vcpu_sys_reg(vcpu, ESR_EL2),		SYS_ESR);
+
+-- 
+Without deviation from the norm, progress is not possible.
