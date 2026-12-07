@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796677790;
-	b=l8Ca2a7E7vT6xizT7dSlaKo+gHO6yIuftFDFn5C+nuRXzKJJkCvRIUMGLxZjzJZLlRSt
-	 Bidu4C2M73GpzHBLsXZ/b1zRwjde7loedPlCN0ixkY08GywkuTNqJv94cMtfYX0LwtVI/
-	 vDbw9JGMTRryvO0j3KcFJ1jD54tOn8GEzjfRRXA/3QxtP71rriWZvN9DT8utj72bY8kv7
-	 V4wA9DW18GzZiQlK3zuZfM15/zBJ0CmzFwSb7VqAHJuYcUnX7qP3pMS3YdcxI3yzjuWCr
-	 iKxIBYKlHOYsERVXb0cf/Dzbbol0ZlXasityOqRaJk+5gtAfcpzhsHlKYwHqq2O6Prg==
+	t=1796677791;
+	b=WubyAb9FlIALK8nl/3uZIvQdAblJFtXpJ5kfpW0QF5/Ld3ReroMkNL//si3zoDo4cZgG
+	 y4BB2/QHw6PW3jNjj8UnB1rwshm9YZcDq5KjrzVW29Dt97ZQ6UEMs7UASpMMePgw1v+Ex
+	 br90wQyVeJESOTc3hYWWn8uEOl+Ytvo7JCnmQbr4aPDlACKRr+SSD2a1AAnuQE7jmbiVW
+	 DMm8KyFklWFVtKpmh1zmbXDn/aB+fScIMWeI5rXdRVCcyxwiwjuTdyoiZgj3L6gwjSyq9
+	 QR4x5ntPz755zlrtlRMiuWn5G45e89vGQLixkEfLdclRFUwOKomrFePJ/6yjkSYUnKg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677790;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=7jWLM3FxgSnAohipXC9jgHxMnP3FJZuELNWeuT6/mZw=;
-	b=uTiLXndL3TOwqFAXFrggq1Og5qIeuVZK2vQaYatntNLG/u8KzgAjqj8d0LSdh6Cr4UcU
-	 tBG5z/laCNcBo0EWsV85kfeTbN7vwEE2NoJFgbl/vEjk0y11cg2fgHCsaXU27dpcOckBv
-	 uCSviEtOciybQe9m9WfPNlg/YL1ICCKn9DefgVKi+cwpgAimNSnH0/RoS01d4DTTDA0ys
-	 ab5Wmmtl8MssTr++6eGtU8mTmeudHhuwtSa3g7cTeE0HZVBBJTrX9Og5oXkiEo76aWu5O
-	 /tHmBmwv8f0nzb73AbdbO096xTnePIFAzHz+l/vOEcbYkXWs4yOxUBYNfRGecA9cKew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677791;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/NzH1rhZXryKqAIW3xYaYmK2h9uNsZm4h5YpkrUrUOI=;
+	b=0vAe5OcAE0N5PW2i8fOQrcw15Lg6fwNMbxTdAyG8KOH+n//dOkUWTK/hn4F2RPu6mK5y
+	 fjfR6Iwi4Q7M20gTlULMAYIc3X64jYbXQI3MSsD0depXQb15M0utAu875C+2xQm9ekZzg
+	 2b6LNKniJf3B/XgXGttu/SgQIFrlghbPZeqsyqusqNP59J4iF/8yX0IVZDxyIyJJ90Xrq
+	 JbfgSiDH1bKwMLiZiRfeLe4kosSqFnzX44sxrTfKpS+OQgH2B+eHZxvDsTArxeJDOzAd+
+	 6k/Kywuor9R/A+nm1IDGZ9rJT+ZLdeVr/mRrybNWsvfMirz7bCeNZtyOa1bx8zLBVVA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvgioaHg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCbPheOi;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF9AB606A32F;
-	Mon,  7 Dec 2026 21:09:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D04606A32D;
+	Mon,  7 Dec 2026 21:09:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvgioaHg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCbPheOi
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796677790;
-	b=SC6JQgDrYKErMDFfyX+nFohLIe4VJylFmKVUpU6cslzli6iJnSrxHdIfrpPSAE4YA0wS
-	 LADbPoA0iADInGAcS/7GB07xIMIXNbk56N/zi+kqlAIaxXzwj4fnMVgStfWKUWAM/N8dZ
-	 tWlwC4dv1Cxzx8eXzsX9zqE6Nq/wodHBHBZ0XJXjPRMVN0o8NJYvHheAk7ZTE9G7O/OUv
-	 D4HXYskWRvOmDKg1szjtGY533y9pMNtIsUpITV8gPLy3GQoTHLbJAHUeFsYICnB/pz38O
-	 rGeWnNCqJcBaGIH43R7BwP1K4pR5uNRE6cgG6Y5ir9ZjSDP8+KZNQrWN9QyfYsjXZvg==
+	t=1796677791;
+	b=BB4Jm0z32Lj896RiidMhYmwiX6BcxztCjr5gNatTmz6BFV/6hx8zlAK2siK41uUtAR3m
+	 zAlmnE+EPKdDDLrxn2B/FcvPS7wmB+ZESWdgQ24OgtsvElylpOilJxy3sBeo/ljGAQv+c
+	 M1QolO+Vu8afL6JIidofR8BHLHC/ZNEdtdEUjywD/gTRCtLAcifaPmGD4qEj+UTuK1LSE
+	 ozXopCBBJg6rfZONnd1sbHxQmWRl3LR6ezx62wabHKTB4/Srdry7dzd6io4TiYp1R0fsW
+	 8I6kwyyNaxDQGLTvQJuKBxmXE+nAu4IlO4OhKPoEmJrbKdT5Koo2SneiTRoam/q019A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796677790;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=7jWLM3FxgSnAohipXC9jgHxMnP3FJZuELNWeuT6/mZw=;
-	b=K7U0nr3LVW9IUk572bNCDzmbqaqeA/Iaj/K4Vht9N5ATkSCptgjjjXQsULKLNFlVmqeA
-	 0V2NRwCjOjSsINCg7MaA430KDf9mb1FR7aBllBx+vqzu0AY78Y8R0zO/13hSoiXgZJgeo
-	 OTkGGxSjUkG7tk4GpcFaT2Pfsb0ZQdfw8h6I0onFKdoRfLuJM9tdKmLCnBXhBb2bDoybY
-	 bte/Qf9kwjACkeOf2OQAIvSDcxIud7qUUZUIq1nx0yIDSABn1uGjwGXIjmvfMuPpQtVhj
-	 OtvqjHmhK6XiSLrqpnuTJEgwGPyTz97HhwZlSPxIWAJRdSCx9j3aYFvcvN6HqlB91XA==
+	c=relaxed/relaxed; t=1796677791;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/NzH1rhZXryKqAIW3xYaYmK2h9uNsZm4h5YpkrUrUOI=;
+	b=o0mY6PgYeyxcbmoH7XcimHXdMX5JsubKA/Ro3LmVI1VmjGUyUB6Ugen1BLBcFOyyx1wQ
+	 UWNEWsW5/E5TYZDswxGEEbKHx4uir3kPy+IbLDQK6cWe9QuFKvU8JbzZrLOy8qytHBgzB
+	 STFf4yTB0zyGLRYLm8tB4NGnq+f+M/xbEVKXh5NHpFguZhht8dLIUlpvpl/kE5VpLQ1ci
+	 rBcEgz90Mzc2LG0EXJ03LvIgfteagr2lxIrgcgaYdQA0W8mp3kvxg/MVGYQZJ4u0kwzlE
+	 555Mhf5UTjOOiQNjye+3o6hxCnWBra0gcuRN1Uim2fsfdpCYLpxmAszMCsQqrso8bAQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1CB841F0093B;
+	by smtp.kernel.org (Postfix) with ESMTPS id A1A161F00A06;
 	Mon,  7 Dec 2026 21:09:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677790;
-	bh=7jWLM3FxgSnAohipXC9jgHxMnP3FJZuELNWeuT6/mZw=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=AvgioaHgo6min3zT3eBK5Z283MAiRbwAuq50sufVQujcCJQuHZgPJfal7UYauQu/r
-	 ekaj3Uan9bJ+E/qwyBWXsj/lBPxg02ppYrE8EHtA2uGOtCHdzQcKHUxNKoXh0JaWvx
-	 9GkolX1KtRbG7hdwaiOzFRbXL/wn3skA3LUIx15tocNG/xcTy8XtTqfz9O+yCCCT8r
-	 7DhJIbcRwah4xCTuCGN8s5hrL/4EXoq69WMF1kYm99l6b7iCkZIwR5mFBowGZ5654v
-	 TOv3f4w/vCrA4nT0KQRvJdSmlZZLH7gIvKTerf2N7UTQsygAjlEhU06KOC8Pwm9Gfm
-	 qiEjqszuuyYDQ==
+	s=k20260515; t=1796677791;
+	bh=/NzH1rhZXryKqAIW3xYaYmK2h9uNsZm4h5YpkrUrUOI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=YCbPheOiOsBWb5LQ/8vKg+N+IrDGMim6NbsfTLZv4fxmpCf9oeVUdNi/YOVOBv8ZO
+	 W8ucsbmsgP6BiDru1qMP1zk1Eh4s6n2RGz2XBcqhofeeS6EwCOR2pB5FiDxvnWQcir
+	 Lf4A0fFer4/v4Rrsk7YxjQqVZJtCNCjDsAOUMuuCVcOCrWuYOxvn2DRL4TdeUHo6Zi
+	 25SQGuDCS9kMKGwNG3nLb6vvAOtHFj22nHG3kRDD8ECUMkviHFN6+zgINRWtmQrTE+
+	 HiJLKvYyXsq1S/+MJff0KquV0eZIEjNA2qH1+fkkrpEI7B5uHboGOPVr83rxeZ3Hmm
+	 3t5W9uKByPIfQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9188F50F07;
-	Mon,  7 Dec 2026 21:09:49 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 32C5A50F0B;
+	Mon,  7 Dec 2026 21:09:50 +0000 (UTC)
 From: Malcolm Macdonald via B4 Relay <devnull+malcmacd.gmail.com@kernel.org>
-Subject: [PATCH 0/2] usb: dwc2: gadget: two fixes for stuck OUT traffic and
- resume
-Date: Tue, 08 Dec 2026 08:09:44 +1100
-Message-Id: <20261208-dwc2-gadget-fixes-v1-0-1568b806b095@gmail.com>
+Date: Tue, 08 Dec 2026 08:09:46 +1100
+Subject: [PATCH 2/2] usb: dwc2: gadget: return to L0 on resume when no
+ low-power state was entered
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,75 +84,96 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqDMBCF4VeRWTsQgwTbVxEXcTJNpwsrGW8gv
- rtRlx+H/+ygnIQV3sUOiRdR+Q8ZVVkAff0QGSVkgzXWVdY0GFayGH2IPOFHNlZ8Ue0bR7UzwUD
- uxsT3kLO2e6xz/2OariM4jhNt03VcdQAAAA==
-X-Change-ID: 20261208-dwc2-gadget-fixes-9c4a86c460d0
+Message-Id: <20261208-dwc2-gadget-fixes-v1-2-1568b806b095@gmail.com>
+References: <20261208-dwc2-gadget-fixes-v1-0-1568b806b095@gmail.com>
+In-Reply-To: <20261208-dwc2-gadget-fixes-v1-0-1568b806b095@gmail.com>
 To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: linux-usb@vger.kernel.org, Marek Szyprowski <m.szyprowski@samsung.com>, 
- Malcolm Macdonald <malcmacd@gmail.com>, stable@vger.kernel.org
+ stable@vger.kernel.org, Malcolm Macdonald <malcmacd@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796677788; l=2214;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796677788; l=3012;
  i=malcmacd@gmail.com; s=b4-relay; h=from:subject:message-id;
- bh=+FobDlbe9hwV8CkqkTEzS449EG9BSNtwm6nknLqb7oo=;
- b=jrPIuLSykCLan0XlzRtWxQUzzU5SYqnYfu0+Ftz+aa4IexN6zTsElfuNQY9GEppIc+6poW3N5
- 1LFHHpxGMJoCyqejo8PT7wJZV4JcDmHy5HTmwgf8NyGLzhVLfEgSsbR
+ bh=3MWdi8EP8qJAuhUv7aPoVdKPkvykgVkiGRcg+g2Hj+8=;
+ b=TUvTdbBtPEmMHt+k6Yjci8mCQMvEWEIswAfAlE5syg0pPhy7BWUiAdjLIcH8pEyyzeZXP1u3y
+ rr0glSm+uBWAsmpltD87JdX6IvnXXeGjvKJjsILCOsTSJdH6eAJ+O/X
 X-Developer-Key: i=malcmacd@gmail.com; a=ed25519;
  pk=lNfzs8hyfkJEtisQEVZrLloLvayK2UW73syodewlHPE=
 X-Endpoint-Received: by B4 Relay for malcmacd@gmail.com/b4-relay with
  auth_id=1785
 X-Original-From: Malcolm Macdonald <malcmacd@gmail.com>
 Reply-To: malcmacd@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Two dwc2 gadget fixes found while bringing up Linux on an Apple A5
-(iPad mini, DWC2 2.72a, out of tree) as a USB gadget, then checked on a
-Raspberry Pi Zero 2 W with the Raspberry Pi OS 6.18.60 kernel.
+From: Malcolm Macdonald <malcmacd@gmail.com>
 
-1/2: an OUT endpoint with no request queued takes the host's packet into
-the shared RxFIFO, and in DMA mode that stops every OUT endpoint until
-the core is reset. One byte written to the host's ttyACM of an ECM+ACM
-gadget whose tty is closed is enough (ModemManager's probe does it).
-On the Pi (buffer DMA): 7 of 7 stalls without the patch, 0 of 5 with it.
+Since commit c4a0f7a6ab54 ("usb: dwc2: Skip clock gating on Samsung
+SoCs"), a core with power_down = DWC2_POWER_DOWN_PARAM_NONE and
+no_clock_gating set (the s3c6400, rk and socfpga-agilex params) enters
+no low-power state on USB suspend: dwc2_handle_usb_suspend_intr() sets
+lx_state to DWC2_L2 and calls the gadget's suspend, nothing more. But
+the wakeup handler leaves L2 only by exiting partial power down or clock
+gating, so on these cores lx_state stays DWC2_L2 after the host resumes
+the bus, and the gadget's resume is never called.
 
-2/2: with power_down NONE and no_clock_gating (s3c6400, rk and
-socfpga-agilex params) the core stays in L2 after a bus resume, so the
-reply to the host's GET_STATUS fails and the host has to reset the
-device. On the Pi with no_clock_gating forced on: 3 of 3 failed resumes
-without the patch, 0 of 3 with it.
+In L2, dwc2_hsotg_ep_queue() refuses every request with -EAGAIN. The
+reply to the GET_STATUS the host sends after the resume fails:
 
-Both were developed with an AI coding assistant (Anthropic's Claude, run
-through Hermes Agent), which traced the bugs, wrote the fixes and
-changelogs, and ran the tests; see each changelog.
+  dwc2_hsotg_send_reply: cannot queue req
+  dwc2_hsotg_process_req_status: failed to send reply
+  dwc2_hsotg_enqueue_setup: failed queue (-11)
 
-Not done:
-- Runtime tests were on 6.12 (A5) and 6.18.60 (Pi), not on usb-next.
-  On usb-next (d6ed2c3c5bb6) it was only compile-tested: x86_64,
-  W=1, no new warnings.
-- 2/2 is not tested on a board that really has the s3c6400, rk or
-  socfpga-agilex params; the Pi only emulates them via no_clock_gating.
-- 1/2: the descriptor DMA window described in its changelog (a packet
-  back to back with the last request, cores before 2.93a) is not closed
-  by this patch and was not tested on the Pi (buffer DMA only).
+and u_ether keeps its tx queue stopped: gether_suspend() set
+is_suspend, which only gether_resume() clears. A Linux host recovers by
+resetting the device after the failed GET_STATUS; a host that does not
+reset is left with a gadget that does not work until it is reconnected.
 
-These are functional bugs that need a USB host connected to the gadget,
-not security issues.
+When neither exit path ran, set lx_state to DWC2_L0 and call the
+gadget's resume, in that order, so that the resume callback can queue
+requests.
 
+Reproduced on an Apple A5 (iPad mini, DWC2 2.72a, out of tree, with the
+same params) by runtime-suspending its USB device from a Linux host.
+Also reproduced on a Raspberry Pi Zero 2 W (bcm2835 params,
+power_down NONE) with no_clock_gating forced on, Raspberry Pi OS 6.18.60
+kernel: the errors above and a host reset after 3 out of 3 resumes
+without this patch, none in 3 with it. With the board's own params,
+which use clock gating, both pass.
+
+This change was developed with an AI coding assistant (Anthropic's
+Claude, run through Hermes Agent): it traced the bug, wrote the fix and
+this changelog, and ran the tests described above on the hardware.
+
+Fixes: c4a0f7a6ab54 ("usb: dwc2: Skip clock gating on Samsung SoCs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Malcolm Macdonald <malcmacd@gmail.com>
 ---
-Malcolm Macdonald (2):
-      usb: dwc2: gadget: NAK OUT endpoints that have no request queued
-      usb: dwc2: gadget: return to L0 on resume when no low-power state was entered
-
  drivers/usb/dwc2/core_intr.c | 10 ++++++++++
- drivers/usb/dwc2/gadget.c    | 15 ++++++++++++++-
- 2 files changed, 24 insertions(+), 1 deletion(-)
----
-base-commit: d6ed2c3c5bb60dc173b2edf38044695b6aefedd2
-change-id: 20261208-dwc2-gadget-fixes-9c4a86c460d0
+ 1 file changed, 10 insertions(+)
 
-Best regards,
---  
-Malcolm Macdonald <malcmacd@gmail.com>
+diff --git a/drivers/usb/dwc2/core_intr.c b/drivers/usb/dwc2/core_intr.c
+index e7bb9709c..6af790acc 100644
+--- a/drivers/usb/dwc2/core_intr.c
++++ b/drivers/usb/dwc2/core_intr.c
+@@ -447,6 +447,16 @@ static void dwc2_handle_wakeup_detected_intr(struct dwc2_hsotg *hsotg)
+ 			    DWC2_POWER_DOWN_PARAM_NONE && hsotg->bus_suspended &&
+ 			    !hsotg->params.no_clock_gating)
+ 				dwc2_gadget_exit_clock_gating(hsotg, 0);
++
++			/*
++			 * No low-power state was entered on suspend (power_down
++			 * NONE with no_clock_gating): leave L2 here, before the
++			 * gadget's resume, which may queue requests.
++			 */
++			if (hsotg->lx_state == DWC2_L2 && !hsotg->in_ppd) {
++				hsotg->lx_state = DWC2_L0;
++				call_gadget(hsotg, resume);
++			}
+ 		} else {
+ 			/* Change to L0 state */
+ 			hsotg->lx_state = DWC2_L0;
+
+-- 
+2.56.1
 
 
