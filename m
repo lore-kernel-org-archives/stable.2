@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649585;
-	b=KGvjavzupm9konxBq79nX1D+/V7m2uTKB3RThZ17CqUr62qwCunUbwwhNoO7GQpXtjjK
-	 4DOm1D4urjZC4Bk7nhvUbjxOCsacMnZRRxrOy9Ns3b+/nQlEpGqRQI5pzaJE9ybMPKmAv
-	 Y+e2jNau3pjUn5kozbvVGzDjeO0hCdjZxeV52c1cS0xInV0SDIQUa3Sj15+bM/XqjJ2Zr
-	 R0q0ixk6UJUwVMyPxpFH11yXekPDPEDDGu71BgaRnic+GEP0i68T3nVVSG9rClHegNynf
-	 iKTlT6Ecn5gIjATIE4KbmLMUn9x5WtZI4AFFRZsxCYjL+TcoLeITOX+nnqdviicfDrA==
+	t=1796649587;
+	b=FPaC2kfFLIgB3CIykGNklNi/mu3gtLqK39XeeLr6LjymfPa7TWHCgz+gs0S8vMkW3djQ
+	 z+6tlDkX/tNO5rklkDutQ+zXCi7BylC57cpT33QBTm1+ooZchqZjak8auRAPk282NzveQ
+	 RAMkfopJaM6ySmYpISlfNtsYkHsjaz1NeUf2SmD4NvaPBd1ffB6k0LIFWKi0Vqb5tlKao
+	 rv7tbIVC/xY47+w0k6u+1MuG2LeZOxvassKX4/ImXoUa1bDnxL9iKte/Kof+f+Y4BdeK4
+	 iVQY/yQ+dOFSYYoWZtYKiasDf126P0ZUjguf/5ESUzfDDpM/oSw5Hsi+qfAlFWMP45g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649587;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=4pTgN/21A8p9uo38V0o6L7itXTz5rjvSRg+B2IdZOtQ=;
-	b=3jO9iCJeZhlXXE2Knsevzi/bcZqoJcRGHwX4ELsZrmqCsBs8k1YBdQS+EV/5T+mMUbok
-	 gXh6MNXzm5LBO+cssN1Kdw/RQlhtr/V+dvlbTFshav5jFo6E7/w7pgtBXIEjULHA40mWg
-	 s2IJvgtJSz/6A8gn3eWiqoncF+NC3ExIRjw8rOOY19j+4PE5mfHZFbKmEcFI45P/hX1GQ
-	 XtIyeA42wnZ/gutAdE2rAOmgrWmF/3E7dL8Flq/lYK4wzfe1rnbp/JRG82SeDNedZA8dd
-	 vXSDOhpUQt/1rnGtumjDyRYP+R4rp1w5zszN9dmejtHnt8Xh/c25xd29RpVdYdF6dyQ==
+	bh=wSCjLpclUDNVvxVvwvlmSZfbBFGNt9qQFsLb9KNO568=;
+	b=gsQlgRPRbPfPxT4hLn6vXQZ6gORBz4O7DdjBYDvxonUar8lRMCQRgY6Z8wg2wkj2kDcv
+	 vqFadLbRDgg4dVRayuH+lWL3qmfxWOZW+2V0aKW91pz6iHQWtWg1PZkzI1/E+TEB/nuGg
+	 LN31JZ0LXkEMshT5jWp7DO2WUooDRqKz4JMka65e2qpUVxCr1tlLnkH0HwucEZXp5KMnB
+	 WrQTUnKX+U82ctRyewmAT/WGfJPpyguMF74Fd/nrsRc2Ubm+OocFmMsblmShbshyJx9SF
+	 fQHa6Kk0BQyKO6Q8xKydGA8+nPW3qXHNQkolnw+nCHSIOpUdkfZuBJfzI+HZWQ9I5Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JgLPEpX0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PPOB35PB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B264606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:19:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B597D606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:19:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JgLPEpX0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45E521F00936;
-	Mon,  7 Dec 2026 13:19:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PPOB35PB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 322631F00936;
+	Mon,  7 Dec 2026 13:19:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649584;
-	bh=4pTgN/21A8p9uo38V0o6L7itXTz5rjvSRg+B2IdZOtQ=;
+	s=korg; t=1796649587;
+	bh=wSCjLpclUDNVvxVvwvlmSZfbBFGNt9qQFsLb9KNO568=;
 	h=Subject:To:Cc:From:Date;
-	b=JgLPEpX0NDOubjEhd0e0pdSHF09RZ/ixHnVVONWYZvPX+xxhaAFplwU20h6E28qmm
-	 HMump1qJ244cBZXPGZOZHowE0R0fiqE4t+L9FaQQ+hf2aMl1E7jLpWxe5j1Y52R7lM
-	 4n6mHLiLx2N9E7mo9+wxxZ4Rm/OuuhwyMAF7ebZs=
-Subject: FAILED: patch "[PATCH] mm/memory: mark unshare copies dirty to fix MADV_FREE data" failed to apply to 6.12-stable tree
+	b=PPOB35PBHHxhJV/0R2btQ/lCzjQJa/n6RkzzfwKdoNIUsoBaziJVAH56AxsPBoQIR
+	 Dc5axpRatTrN5L0bzlnWyJvI6SppJilOYl4VFu6icuaXsW4YQSkFsOu9PNgDAXwi5l
+	 8D+CAVviPhbCITASvfRN+QpLRqlfGyEKLZrUxEF0=
+Subject: FAILED: patch "[PATCH] mm/memory: mark unshare copies dirty to fix MADV_FREE data" failed to apply to 6.18-stable tree
 To: danjwade95@gmail.com,david@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Mon, 07 Dec 2026 22:19:36 +0900
-Message-ID: <2026120736-untagged-applause-3129@gregkh>
+Message-ID: <2026120736-tingle-staring-ceeb@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x e81dfb6df941a84ec004b1eff0a5492ca919d537
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120736-untagged-applause-3129@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120736-tingle-staring-ceeb@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
