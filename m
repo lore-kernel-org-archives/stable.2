@@ -1,67 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796613355;
-	b=VjtLXympsDIuN+EfXREkPgYYOd5SmYWaA/XXlFWPdJImNugb/yYLvLVbr+Y2ZEhs1iwM
-	 PY5cc2RfdUipJe9DTx0GbmvKxlk5AvJZp3Se8++e4UF589w+CfaX2251LIyK9ykYT6TUB
-	 8/a4i+UJXsG1/v3SBcf8Bu9cCb757FXPYw/BL2QVXZDOl9JTZW7xHZOYTZe38rELb4ZV2
-	 F8b7MeDsWRBgmLlWri8LMm9gTERmJc0O04Qj/oCsBGSVg/aOdmhlEHrgxZUkuAlLSRgZe
-	 t7nXyrZ0x1sGxGmMNxzuOL2SFIzCOr3O9lq1lh8Hq4hX+ZcaJCkdzrrj/QZWAH+6tSw==
+	t=1796613407;
+	b=WTiTx5xDwj9GyfS9KIuFki0ktLZJAOmOD3Nj0Xqk5D3OuMwTAwkSl0SqK71u/ZGBEpTp
+	 dNjtVzurjsYVEHEJyNY8h5U0kla3h5wic9J3XR/XwYf7Ta3Uyy+zUW3lglbaAtbQQi1uD
+	 erP701Oo97DWk2VPnMOurV3rpfCRYFoDzjREMC5XXwbx4iIpuuNivF7dL/8ARn9QlvJQP
+	 a60fmLUYsVLgCRlSENluQNHejwhxJkPnk6rbQAfQMi4YYchSfHDEo4s3bxTs2b4pwIQQU
+	 hhbRwVdU5j9zin73ykC/Ov4c57WRQ6M7Bq4DZm9vbN0OIiwS5OBeHxj1tjSahOzFuvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796613355;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796613407;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=JW+syuREIBxYQr0rOPlml6nzjoA0LQgNMKnMPPxhDUs=;
-	b=s1DH0vVzS9mDyNvteP1YrudSHyMgVCMIf0a6WXqw7M9V/2Mz6Us172b3zv8Elcq/MoQr
-	 Lvb6cbihuTpbTmL4wCE8JV+ZcQAaHewpE342iYGnNDvW9PL/P5N4AK8CWoTV3W1/T19qZ
-	 R0V3SbH5Q/l/jn4rx2W7sSrxxpORvFH4BbQcwA52RzLUDAvqO/9/FXJY1j0UnCccARUlN
-	 CcIefMyoKc9Awp3cObQL+LQU9xPsxmjTXwCmkamDJgD5At9mlZIDTsBgyrI7yoEgCjl53
-	 5D8bni8UTHH8ErSGNJn06eBXzeMzv73ycDGo/xAtebxdJ88rNIOmlt4b9J56Ri36w/w==
+	bh=jkRdJVpaPE2vVxnsg9/wryUnh/kNEJh3Y6kFDjz7Rw8=;
+	b=DB74NAGyBytf8bPWNE+VQeaAaxdwGQUos5FLgKfk+snqdHNLh/qMaVdPauKY61BrA92F
+	 7AEmUS9Bz0ZiiDrO1KpQIhQstt8YHWWDmb/yVp3oxgTjrL45oUVs5fHV8Pf7eNrF5WQaN
+	 riDJxtgDL/Ko8d1NLqwOkJBr1ZzYTJy2Fbha9o72ljRywZhNyrcId7XbHPzY2DM0PlO4W
+	 al55tVcSP9FCvnHLvaFDIOBzNCv1xRKM3JX5D1Av4cOr3UxxWvnVR6bngu8aHKlkgt0d3
+	 dHt5i5rCTaXQRJa1SxdVLJqpotZgXqVVjZ2VLsv0RDDVB8t2+48cuKh/JsNWiBEnqGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=nD6rqZcN;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EAD0A606A31D;
-	Mon,  7 Dec 2026 03:15:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAD0A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="UK73Kk/n";
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 774A7606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 03:16:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 774A7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=nD6rqZcN
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UK73Kk/n
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1a2af4c8d00so3333980c88.0
+        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 19:16:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=nD6rqZcNsZNk9NouqrykzS+3eefFNQiafckb/xSJcNjcxVc6H1oBZRjmmBu2mny06XhJu4smLTh5L
-	 ZdtxCPZ+NR69Quf0crzxkqlcZYhdWacBsXIWVv7iUByj4K51tH9ryKLXZxAWS9jcZz1bThPfDv51Wf
-	 FqANJ4eeADOFd5HU=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b1624e6a13-f2b85;
-	Mon, 07 Dec 2026 11:15:51 +0800 (CST)
-X-RM-TRANSID:2ee26b1624e6a13-f2b85
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from localhost.localdomain (unknown[223.112.32.189])
-	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b1624e6b00-ea668;
-	Mon, 07 Dec 2026 11:15:51 +0800 (CST)
-X-RM-TRANSID:2ee86b1624e6b00-ea668
-From: guohongyu <guohongyu@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: xuanzhuo@linux.alibaba.com,
-	guwen@linux.alibaba.com,
-	lulie@linux.alibaba.com,
-	13057616121@163.com,
-	Hongyu Guo <guohongyu@cmss.chinamobile.com>,
+        d=gmail.com; s=20260707; t=1796613406; x=1797218206; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jkRdJVpaPE2vVxnsg9/wryUnh/kNEJh3Y6kFDjz7Rw8=;
+        b=UK73Kk/nu9mSIBeGZqN+YUuV6UsLT5geRQls+GQUfTRn9L2Tq/FuZG+agypOUZOBoE
+         0Rlvo67L8xOzcz+PwBJEJpbaN1SYqvxQRBp2sZ4zAowhGOL71okypNQNuuVsEXvsbYJl
+         TQAJ8ThZkUvDFWQPzsaKd23DEg1FieWZdszuBpl4Ts9F6AqW6E3VngeUStQntGRIF72G
+         t/gjeM76M4/3Ds+EHyXaOqqeuM3zIW0I1otoNbpztf9+i6RBPZh/d2V3Y0qiLTf15ot8
+         JxNq45UGpmbUDutb8+wnOJG4VfVgWEKDVsiFC33TpJQqyAXUHzwhyu5waUKviGuby05a
+         ssig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796613406; x=1797218206;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jkRdJVpaPE2vVxnsg9/wryUnh/kNEJh3Y6kFDjz7Rw8=;
+        b=n2ImH1QQ0cor8BSJjC9g8FSUPS9LWb6+uMvG7SkbUE8etx4SP8qYXHfxWgZ1vj6vjh
+         SVOXig+T0bFHyj2jyYQxgre1ztGMaAJaAmCWlw4Ng5num/Kfk8zD9b4PfV8U6sAEbAxu
+         IAKfkdhnLnV6aQc8C4CnLYcViGzeIrCpXdHyUBZVn6R6ZqOfMInTHDcQUAzZUnGxVLly
+         jN2CK5+W8UzuaWmmDMzzHkIne7rzSbOoUVKIHXhjPYGywaAj3ZMD9McG38+42NJ5VXZy
+         YC2ZmvqpqGe4PVi7sk7Hj11s5uBfV7Xuvl8OiDhOzvjyea5/enRBFTD03qSZobVCBufF
+         bzjg==
+X-Forwarded-Encrypted: i=1; AL+hErE4qFJE0c51tLw/NOajHQK8PXGblt75qT7xfTnlHf3gf3DjtZu4Sy9+oV/C1JF3l/6g+KT3mac=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8sOL54CG5140tzORD5KTNFd3hG/NWYKcu+nxiqVGurOC7TfqtL
+	ajSdIVXGQwqC10CNwCa2wq6ckW4M66wOgnmXBMIkUkTRo0HXfYuDaGWn
+X-Gm-Gg: AZFdTZf7/KPmWKEkBPpVLws4D8HZK5V6AxcPpwJKD4oh3f0FRqRvAQXTuqaS0ctdmim
+	xkPFWsOEciu26tAPq/KHv6Z8jQjpkyOonmysXWeMOA0Of0qODue/1+dZvfY5q7lxyDPG3S4qw10
+	mHe8dF1yUNO1HstPTFQyByxfAs4fUn8A196zC5rg8vm9O3as042gNPi385lby7np3UXpNiXyu8H
+	D8yEOIP7mxA+ylJATE/f6iz5L2FIxNQKZRi84khB5o4wxveU+wOhWzr7bnqvjPt3/l8xn7HCh+c
+	d/3LMWJdlVmebkdd8RQsFv4MTUVBOXDLRokY4q8oaCFRxoqWTNXjThlkg3iTi8GrauhxnQCASlD
+	XLcJsWrGaYK2RuyAxpxESIA7G7/GFKJP+2pUXGBCEPmkN8xHyDwebNAh4Lv+eYHCHhg3qcV3eN3
+	rvJSrYObB2wFSufyJls86X0hFoF0tvpSbAEpjHcSBtFRJDzaqJJJ9jxMcSBB4YyKPVydJQwIYPX
+	9kZ7LTNzBvTPt8/UR6/J9vuzdoIO5LnOzWBgGr7JWOMTPToojzyQrYSX3MtVDvts3kJNEkURzWJ
+	n9f/POgyAkQULZM/Y6H60JxHgUWTRvLgBbXHOnrVE8qGC4lbGCHI2m+NB0VkV4iSdDo=
+X-Received: by 2002:a05:701a:ca04:b0:1b5:d170:5ae7 with SMTP id a92af1059eb24-1b5d70f6ad8mr10492332c88.15.1796613406468;
+        Sun, 06 Dec 2026 19:16:46 -0800 (PST)
+Received: from narcisav-mac.thefacebook.com ([2620:10d:c090:400::5:c0f9])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6455949sm30776797c88.9.2026.12.06.19.16.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 06 Dec 2026 19:16:46 -0800 (PST)
+From: Narcisa Vasile <narcisav.kernel@gmail.com>
+To: Michael Chan <michael.chan@broadcom.com>,
+	Pavan Chebbi <pavan.chebbi@broadcom.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Coco Li <lixiaoyan@google.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Joe Damato <joe@dama.to>
+Cc: netdev@vger.kernel.org,
+	Narcisa Vasile <narcisav.kernel@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2] eea: do not credit TX completions without a matching descriptor
-Date: Mon,  7 Dec 2026 11:08:32 +0800
-Message-ID: <20261207030832.363137-1-guohongyu@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH net v4] eth: bnxt: split TX buffers that don't fit in a single BD
+Date: Sun,  6 Dec 2026 19:16:37 -0800
+Message-ID: <20261207031637.42671-1-narcisav.kernel@gmail.com>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,212 +106,334 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Hongyu Guo <guohongyu@cmss.chinamobile.com>
+The TX BD length field is 16 bits wide. Since BIG TCP raised
+tso_max_size to GSO_MAX_SIZE, skbs can exceed 64KB.
+A single frag can be 64KB or larger, e.g. with MSG_ZEROCOPY from a huge
+page or in the case of a frag filling a whole 64KB page on arm64.
 
-eea_clean_tx() credits num_free for every completion it takes off the
-CQ, even when it maps to no in-flight descriptor: an id outside the
-ring, or a meta whose data is NULL. num_free is the only transmit
-throttle, so a device that emits such completions inflates the credit
-count past the free descriptors: the queue never stops, the free-meta
-list runs dry, and __eea_tx_desc_fill() dereferences the NULL returned
-by eea_tx_meta_get().
+The driver silently truncates the length of these oversized buffers.
+For example, a 65536 byte frag becomes a zero length BD, so the NIC sends
+malformed LSO packets or stalls the TX queue.
 
-Advance the CQ without crediting the ring for such completions, and
-fail eea_tx_desc_fill() when no free meta is available, unmapping a
-fragment whose descriptor was never taken.
+Split these buffers over multiple BDs, at the largest 4KB multiple that
+fits a BD (0xF000), so that a 64KB frag (e.g. a full page on 64KB-page
+systems) becomes 60KB + 4KB rather than ending with a 1-byte BD.
 
-Fixes: aef5055e9764 ("eea: implement packet transmit logic")
-Cc: stable@vger.kernel.org
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
-Cc: Wen Gu <guwen@linux.alibaba.com>
-Cc: Philo Lu <lulie@linux.alibaba.com>
-Signed-off-by: Hongyu Guo <guohongyu@cmss.chinamobile.com>
+Splitting can add up to 8 BDs to a GSO_MAX_SIZE skb. Raise the minimum
+TX ring size (BNXT_MIN_TX_DESC_CNT) and the point at which the TX queue
+is stopped, so that a packet of the largest size always fits. With
+MAX_SKB_FRAGS at 17, the minimum TX ring size grows from 19 to 27 BDs.
+
+With CONFIG_MAX_SKB_FRAGS raised above the default, an skb can need more
+data BDs than a packet can have, either because splitting added BDs or
+because it has more than TX_MAX_FRAGS frags. Clear the GSO features of
+such skbs in bnxt_features_check() so the stack segments them.
+Also drop skbs that still need more than TX_MAX_FRAGS data BDs in
+bnxt_start_xmit(), so that the BD count in the long BD never wraps.
+The check in bnxt_features_check() is not enough, since the skb size can
+be modified afterwards. For example, validate_xmit_vlan() can push a
+4-byte VLAN tag into the head after bnxt_features_check() has counted the
+BDs.
+
+Found by enabling BIG TCP on a Broadcom NIC host.
+Tested on x86_64 with the tso.py selftest and with tcp_mmap sending
+MSG_ZEROCOPY BIG TCP traffic with frags larger than 64KB.
+
+This patch relies on commit 3cb430e62c83 ("net: bnxt: Use dma_unmap_len
+for TX completion unmapping"), so it can only be backported to stable
+trees as far back as 7.1.
+
+Fixes: b6488b161ab2 ("bnxt: Use generic HBH removal helper in tx path")
+Cc: stable@vger.kernel.org # 7.1.x
+Signed-off-by: Narcisa Vasile <narcisav.kernel@gmail.com>
 ---
-Changes since v1 (https://lore.kernel.org/netdev/20261204062855.344139-1-guohongyu@cmss.chinamobile.com/):
+v4:
+ - bring back the TX_MAX_FRAGS check in bnxt_start_xmit(), the skb can
+   still change after bnxt_features_check() (e.g. a SW VLAN push) and
+   only xmit sees the final skb (Sashiko)
+ - update the commit message
 
-- eea_tx_desc_fill() now unmaps a fragment when it fails to take a
-  descriptor for it. In v1 that mapping was leaked.
-- The commit message no longer claims protection against replayed
-  completions whose id was reused by a newer packet. The CQE carries
-  no generation number, so eea_clean_tx() cannot distinguish such a
-  replay from the new packet's own completion.
-- eea_ering_cq_ack_desc() now calls eea_ering_cq_skip_desc() instead
-  of duplicating the CQ advance.
+v3: https://lore.kernel.org/netdev/20261204060015.15576-1-narcisav.kernel@gmail.com/
+- No code changes
+- Update commit message to remove a stale reference and note
+  the dependency on commit 3cb430e62c83 for backports. (Joe)
+- Add CC line for stable to limit backports to 7.1 (Joe)
+- Kept the Reviewed-by tags from Michael and Joe, since no
+  code changes were made in this version.
 
- drivers/net/ethernet/alibaba/eea/eea_ring.c | 12 ++++-
- drivers/net/ethernet/alibaba/eea/eea_ring.h |  1 +
- drivers/net/ethernet/alibaba/eea/eea_tx.c   | 59 ++++++++++++++++++---
- 3 files changed, 63 insertions(+), 9 deletions(-)
+v2: https://lore.kernel.org/netdev/20261201030158.28732-1-narcisav.kernel@gmail.com/
+- Remove the check in bnxt_start_xmit() for skbs needing more
+  than TX_MAX_FRAGS data BDs, as it can't trigger (Michael)
 
-diff --git a/drivers/net/ethernet/alibaba/eea/eea_ring.c b/drivers/net/ethernet/alibaba/eea/eea_ring.c
-index fac7d4647ecb..d5b104df9928 100644
---- a/drivers/net/ethernet/alibaba/eea/eea_ring.c
-+++ b/drivers/net/ethernet/alibaba/eea/eea_ring.c
-@@ -107,8 +107,10 @@ void eea_ering_sq_cancel(struct eea_ring *ering)
- 	ering->sq.shadow_num = 0;
+v1: https://lore.kernel.org/netdev/20261119223854.3050-1-narcisav.kernel@gmail.com/
+
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c | 126 ++++++++++++++++++----
+ drivers/net/ethernet/broadcom/bnxt/bnxt.h |  21 +++-
+ 2 files changed, 120 insertions(+), 27 deletions(-)
+
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+index 52606db3f7b4a..66d7656797bfb 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+@@ -478,6 +478,64 @@ static void bnxt_txr_db_kick(struct bnxt *bp, struct bnxt_tx_ring_info *txr,
+ 	txr->kick_pending = 0;
  }
  
--/* cq api */
--void eea_ering_cq_ack_desc(struct eea_ring *ering, u32 num)
-+/* Advance the CQ for num completions without returning those
-+ * descriptor credits.
-+ */
-+void eea_ering_cq_skip_desc(struct eea_ring *ering, u32 num)
- {
- 	struct eea_ring_cq *cq = &ering->cq;
- 
-@@ -119,6 +121,12 @@ void eea_ering_cq_ack_desc(struct eea_ring *ering, u32 num)
- 		cq->head -= ering->num;
- 		cq->phase ^= EEA_RING_DESC_F_CQ_PHASE;
- 	}
++static unsigned int bnxt_tx_buf_extra_bds(unsigned int len)
++{
++	return len > BNXT_TX_MAX_BD_LEN ?
++	       DIV_ROUND_UP(len, BNXT_TX_SPLIT_BD_LEN) - 1 : 0;
 +}
 +
-+/* cq api */
-+void eea_ering_cq_ack_desc(struct eea_ring *ering, u32 num)
++static unsigned int bnxt_tx_buf_first_bd_len(unsigned int len)
 +{
-+	eea_ering_cq_skip_desc(ering, num);
- 
- 	ering->num_free += num;
- }
-diff --git a/drivers/net/ethernet/alibaba/eea/eea_ring.h b/drivers/net/ethernet/alibaba/eea/eea_ring.h
-index a7ce465943a5..6e43d0179f6d 100644
---- a/drivers/net/ethernet/alibaba/eea/eea_ring.h
-+++ b/drivers/net/ethernet/alibaba/eea/eea_ring.h
-@@ -93,6 +93,7 @@ void eea_ering_sq_commit_desc(struct eea_ring *ering);
- void eea_ering_sq_cancel(struct eea_ring *ering);
- 
- void eea_ering_cq_ack_desc(struct eea_ring *ering, u32 num);
-+void eea_ering_cq_skip_desc(struct eea_ring *ering, u32 num);
- 
- void eea_ering_irq_active(struct eea_ring *ering, struct eea_ring *tx_ering);
- void *eea_ering_cq_get_desc(const struct eea_ring *ering);
-diff --git a/drivers/net/ethernet/alibaba/eea/eea_tx.c b/drivers/net/ethernet/alibaba/eea/eea_tx.c
-index c9292bca1a8b..e00c53457649 100644
---- a/drivers/net/ethernet/alibaba/eea/eea_tx.c
-+++ b/drivers/net/ethernet/alibaba/eea/eea_tx.c
-@@ -117,7 +117,7 @@ static int eea_clean_tx(struct eea_net_tx *tx, int budget)
- 			if (net_ratelimit())
- 				netdev_err(tx->enet->netdev, "tx invalid id %d\n",
- 					   id);
--			eea_ering_cq_ack_desc(tx->ering, 1);
-+			eea_ering_cq_skip_desc(tx->ering, 1);
- 			continue;
- 		}
- 
-@@ -127,15 +127,19 @@ static int eea_clean_tx(struct eea_net_tx *tx, int budget)
- 			eea_tx_meta_put_and_unmap(tx, meta);
- 			eea_meta_free_xmit(tx, meta, budget, desc, &stats);
- 			desc_n = meta->num;
-+			eea_ering_cq_ack_desc(tx->ering, desc_n);
- 		} else {
- 			if (net_ratelimit())
- 				netdev_err(tx->enet->netdev,
- 					   "tx meta->data is null. id %d num: %d\n",
- 					   meta->id, meta->num);
--			desc_n = 1;
-+			/* Completion without a matching in-flight descriptor.
-+			 * Drop it: do not return descriptor credits to the
-+			 * ring, otherwise num_free grows past the number of
-+			 * free descriptors and the queue never stops.
-+			 */
-+			eea_ering_cq_skip_desc(tx->ering, 1);
- 		}
--
--		eea_ering_cq_ack_desc(tx->ering, desc_n);
- 	}
- 
- 	if (stats.packets) {
-@@ -214,6 +218,8 @@ static struct eea_tx_meta *__eea_tx_desc_fill(struct eea_net_tx *tx,
- 	struct eea_tx_desc *desc;
- 
- 	meta = eea_tx_meta_get(tx);
-+	if (!meta)
-+		return NULL;
- 
- 	desc = eea_ering_sq_alloc_desc(tx->ering, meta->id, last, flags);
- 	desc->addr = cpu_to_le64(addr);
-@@ -261,6 +267,16 @@ static struct eea_tx_meta *eea_tx_desc_fill(struct eea_net_tx *tx,
- 
- 	meta = __eea_tx_desc_fill(tx, head_meta, addr, len, length,
- 				  last, data, flags, true);
-+	if (!meta) {
-+		/* The head buffer is unmapped by the caller's error path.
-+		 * A fragment was mapped by eea_tx_add_skb_frag() and no
-+		 * meta is linked for it, so unmap it before failing.
-+		 */
-+		if (head_meta)
-+			dma_unmap_page(tx->dma_dev, addr, length,
-+				       DMA_TO_DEVICE);
-+		return NULL;
-+	}
- 
- 	if (length > USHRT_MAX) {
- 		if (!head_meta)
-@@ -269,8 +285,24 @@ static struct eea_tx_meta *eea_tx_desc_fill(struct eea_net_tx *tx,
- 		addr += USHRT_MAX;
- 		len = length - USHRT_MAX;
- 
--		__eea_tx_desc_fill(tx, head_meta, addr, len, 0, is_last,
--				   NULL, 0, false);
-+		if (!__eea_tx_desc_fill(tx, head_meta, addr, len, 0, is_last,
-+					NULL, 0, false)) {
-+			/* Drop the descriptor taken for the first half of
-+			 * the buffer. For a chained fragment unmap its
-+			 * mapping here; for a head buffer the caller
-+			 * unmaps addr on its error path.
-+			 */
-+			if (head_meta != meta) {
-+				head_meta->next = meta->next;
-+				--head_meta->num;
-+				dma_unmap_page(tx->dma_dev, meta->dma_addr,
-+					       meta->dma_len, DMA_TO_DEVICE);
-+			}
-+			meta->data = NULL;
-+			meta->next = tx->free;
-+			tx->free = meta;
-+			return NULL;
-+		}
- 	}
- 
- 	return meta;
-@@ -287,7 +319,8 @@ static int eea_tx_add_skb_frag(struct eea_net_tx *tx,
- 	if (unlikely(dma_mapping_error(tx->dma_dev, addr)))
- 		return -ENOMEM;
- 
--	eea_tx_desc_fill(tx, head_meta, addr, len, is_last, NULL, 0);
-+	if (!eea_tx_desc_fill(tx, head_meta, addr, len, is_last, NULL, 0))
-+		return -ENOMEM;
- 
- 	return 0;
- }
-@@ -332,6 +365,10 @@ static int eea_tx_post_skb(struct eea_net_tx *tx, struct sk_buff *skb)
- 	flags = skb->ip_summed == CHECKSUM_PARTIAL ? EEA_DESC_F_DO_CSUM : 0;
- 
- 	meta = eea_tx_desc_fill(tx, NULL, addr, len, last, skb, flags);
-+	if (!meta) {
-+		err = -ENOMEM;
-+		goto err_unmap;
-+	}
- 	meta->unmap_single = !!hlen;
- 
- 	err = eea_fill_desc_from_skb(skb, meta->desc);
-@@ -360,6 +397,14 @@ static int eea_tx_post_skb(struct eea_net_tx *tx, struct sk_buff *skb)
- 	eea_tx_meta_put_and_unmap(tx, meta);
- 	meta->data = NULL;
- 	return err;
++	return len > BNXT_TX_MAX_BD_LEN ? BNXT_TX_SPLIT_BD_LEN : len;
++}
 +
-+err_unmap:
-+	eea_ering_sq_cancel(tx->ering);
-+	if (hlen)
-+		dma_unmap_single(tx->dma_dev, addr, len, DMA_TO_DEVICE);
-+	else
-+		dma_unmap_page(tx->dma_dev, addr, len, DMA_TO_DEVICE);
-+	return err;
- }
++static unsigned int bnxt_tx_nr_data_bds(const struct sk_buff *skb)
++{
++	const struct skb_shared_info *shinfo = skb_shinfo(skb);
++	unsigned int i, bds;
++
++	if (likely(skb->len <= BNXT_TX_MAX_BD_LEN))
++		return shinfo->nr_frags;
++
++	/* Count data BDs, excluding the first head BD and the extended BD. */
++	bds = shinfo->nr_frags + bnxt_tx_buf_extra_bds(skb_headlen(skb));
++	for (i = 0; i < shinfo->nr_frags; i++)
++		bds += bnxt_tx_buf_extra_bds(skb_frag_size(&shinfo->frags[i]));
++
++	return bds;
++}
++
++/* Fill the BDs for the tail of a mapped buffer that didn't fit in its
++ * first BD.  Only the first BD of the buffer holds the DMA unmap info.
++ * Returns the last BD filled.
++ */
++static struct tx_bd *bnxt_tx_split_buf(struct bnxt *bp,
++				       struct bnxt_tx_ring_info *txr,
++				       u16 *prod, dma_addr_t mapping,
++				       unsigned int len)
++{
++	struct bnxt_sw_tx_bd *tx_buf;
++	unsigned int bd_len;
++	struct tx_bd *txbd;
++
++	do {
++		*prod = NEXT_TX(*prod);
++		txbd = &txr->tx_desc_ring[TX_RING(bp, *prod)][TX_IDX(*prod)];
++		tx_buf = &txr->tx_buf_ring[RING_TX(bp, *prod)];
++		dma_unmap_len_set(tx_buf, len, 0);
++
++		bd_len = min(len, BNXT_TX_SPLIT_BD_LEN);
++		txbd->tx_bd_haddr = cpu_to_le64(mapping);
++		txbd->tx_bd_len_flags_type =
++			cpu_to_le32(bd_len << TX_BD_LEN_SHIFT);
++
++		mapping += bd_len;
++		len -= bd_len;
++	} while (len);
++
++	return txbd;
++}
++
+ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ {
+ 	struct bnxt *bp = netdev_priv(dev);
+@@ -489,8 +547,8 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	unsigned int length;
+ 	u32 len, free_size, vlan_tag_flags, cfa_action, flags;
+ 	struct bnxt_ptp_cfg *ptp = bp->ptp_cfg;
++	u16 prod, last_frag, nr_bds, txts_prod;
+ 	struct pci_dev *pdev = bp->pdev;
+-	u16 prod, last_frag, txts_prod;
+ 	struct bnxt_tx_ring_info *txr;
+ 	struct bnxt_sw_tx_bd *tx_buf;
+ 	__le32 lflags = 0;
+@@ -546,8 +604,16 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		goto tx_kick_pending;
+ 	}
  
- static void eea_tx_kick(struct eea_net_tx *tx)
++	/* Data BDs after the long BD and the extended BD */
++	nr_bds = bnxt_tx_nr_data_bds(skb);
++	if (unlikely(nr_bds > TX_MAX_FRAGS)) {
++		netdev_warn_once(dev, "SKB needs too many (%d) TX BDs, max supported is %d\n",
++				 nr_bds, TX_MAX_FRAGS);
++		goto tx_free;
++	}
++
+ 	free_size = bnxt_tx_avail(bp, txr);
+-	if (unlikely(free_size < skb_shinfo(skb)->nr_frags + 2)) {
++	if (unlikely(free_size < nr_bds + 2)) {
+ 		/* We must have raced with NAPI cleanup */
+ 		if (net_ratelimit() && txr->kick_pending)
+ 			netif_warn(bp, tx_err, dev,
+@@ -565,7 +631,7 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 
+ 	tx_buf = &txr->tx_buf_ring[RING_TX(bp, prod)];
+ 	tx_buf->skb = skb;
+-	tx_buf->nr_frags = last_frag;
++	tx_buf->nr_frags = nr_bds;
+ 
+ 	vlan_tag_flags = 0;
+ 	cfa_action = bnxt_xmit_get_cfa_action(skb);
+@@ -689,11 +755,11 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 
+ 	dma_unmap_addr_set(tx_buf, mapping, mapping);
+ 	dma_unmap_len_set(tx_buf, len, len);
+-	flags = (len << TX_BD_LEN_SHIFT) | TX_BD_TYPE_LONG_TX_BD |
+-		TX_BD_CNT(last_frag + 2);
++	flags = (bnxt_tx_buf_first_bd_len(len) << TX_BD_LEN_SHIFT) |
++		TX_BD_TYPE_LONG_TX_BD | TX_BD_CNT(nr_bds + 2);
+ 
+ 	txbd->tx_bd_haddr = cpu_to_le64(mapping);
+-	txbd->tx_bd_opaque = SET_TX_OPAQUE(bp, txr, prod, 2 + last_frag);
++	txbd->tx_bd_opaque = SET_TX_OPAQUE(bp, txr, prod, 2 + nr_bds);
+ 
+ 	prod = NEXT_TX(prod);
+ 	txbd1 = bnxt_init_ext_bd(bp, txr, prod, lflags, vlan_tag_flags,
+@@ -731,13 +797,17 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	if (unlikely(length >= ARRAY_SIZE(bnxt_lhint_arr))) {
+ 		dev_warn_ratelimited(&pdev->dev, "Dropped oversize %d bytes TX packet.\n",
+ 				     skb->len);
+-		i = 0;
+-		goto tx_dma_error;
++		goto tx_unmap_head;
+ 	}
+ 	flags |= bnxt_lhint_arr[length];
+ 	txbd->tx_bd_len_flags_type = cpu_to_le32(flags);
+ 
+ 	txbd0 = txbd;
++	if (unlikely(len > BNXT_TX_MAX_BD_LEN))
++		txbd = bnxt_tx_split_buf(bp, txr, &prod,
++					 mapping + BNXT_TX_SPLIT_BD_LEN,
++					 len - BNXT_TX_SPLIT_BD_LEN);
++
+ 	for (i = 0; i < last_frag; i++) {
+ 		frag = &skb_shinfo(skb)->frags[i];
+ 		prod = NEXT_TX(prod);
+@@ -757,8 +827,13 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 
+ 		txbd->tx_bd_haddr = cpu_to_le64(mapping);
+ 
+-		flags = len << TX_BD_LEN_SHIFT;
++		flags = bnxt_tx_buf_first_bd_len(len) << TX_BD_LEN_SHIFT;
+ 		txbd->tx_bd_len_flags_type = cpu_to_le32(flags);
++
++		if (unlikely(len > BNXT_TX_MAX_BD_LEN))
++			txbd = bnxt_tx_split_buf(bp, txr, &prod,
++						 mapping + BNXT_TX_SPLIT_BD_LEN,
++						 len - BNXT_TX_SPLIT_BD_LEN);
+ 	}
+ 
+ 	txbd->tx_bd_len_flags_type |= cpu_to_le32(TX_BD_FLAGS_PACKET_END);
+@@ -784,7 +859,7 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 
+ tx_done:
+ 
+-	if (unlikely(bnxt_tx_avail(bp, txr) <= MAX_SKB_FRAGS + 1)) {
++	if (unlikely(bnxt_tx_avail(bp, txr) < BNXT_TX_MAX_SKB_BDS)) {
+ 		if (txr->kick_pending)
+ 			bnxt_txr_db_kick(bp, txr, prod);
+ 
+@@ -794,26 +869,25 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	return NETDEV_TX_OK;
+ 
+ tx_dma_error:
+-	last_frag = i;
+-
+-	/* start back at beginning and unmap skb */
+-	prod = txr->tx_prod;
+-	tx_buf = &txr->tx_buf_ring[RING_TX(bp, prod)];
+-	dma_unmap_single(&pdev->dev, dma_unmap_addr(tx_buf, mapping),
+-			 skb_headlen(skb), DMA_TO_DEVICE);
+-	prod = NEXT_TX(prod);
+-
+-	/* unmap remaining mapped pages */
+-	for (i = 0; i < last_frag; i++) {
++	/* unmap the BDs between the extended BD and the failed one */
++	nr_bds = prod - txr->tx_prod - 2;
++	prod = NEXT_TX(txr->tx_prod);
++	for (i = 0; i < nr_bds; i++) {
+ 		prod = NEXT_TX(prod);
+ 		tx_buf = &txr->tx_buf_ring[RING_TX(bp, prod)];
+-		frag = &skb_shinfo(skb)->frags[i];
++		if (!dma_unmap_len(tx_buf, len))
++			continue;
+ 		netmem_dma_unmap_page_attrs(&pdev->dev,
+ 					    dma_unmap_addr(tx_buf, mapping),
+-					    skb_frag_size(frag),
++					    dma_unmap_len(tx_buf, len),
+ 					    DMA_TO_DEVICE, 0);
+ 	}
+ 
++tx_unmap_head:
++	tx_buf = &txr->tx_buf_ring[RING_TX(bp, txr->tx_prod)];
++	dma_unmap_single(&pdev->dev, dma_unmap_addr(tx_buf, mapping),
++			 skb_headlen(skb), DMA_TO_DEVICE);
++
+ tx_free:
+ 	dev_kfree_skb_any(skb);
+ tx_kick_pending:
+@@ -14350,6 +14424,12 @@ static netdev_features_t bnxt_features_check(struct sk_buff *skb,
+ 
+ 	features = vlan_features_check(skb, features);
+ 
++#if (BNXT_TX_MAX_SKB_BDS > TX_MAX_BD_CNT)
++	/* Let the stack segment skbs that exceed the TX BD limit per packet. */
++	if (unlikely(bnxt_tx_nr_data_bds(skb) > TX_MAX_FRAGS))
++		features &= ~NETIF_F_GSO_MASK;
++#endif
++
+ 	/* SW USO pads at most the last segment; let the stack segment skbs
+ 	 * where every segment would be shorter than BNXT_MIN_PKT_SIZE.
+ 	 */
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.h b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
+index 41d05efd6307a..14948b7800dcf 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.h
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
+@@ -26,6 +26,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/rhashtable.h>
+ #include <linux/crash_dump.h>
++#include <linux/sizes.h>
+ #include <net/devlink.h>
+ #include <net/dst_metadata.h>
+ #include <net/xdp.h>
+@@ -90,6 +91,20 @@ struct tx_bd {
+ 
+ #define TX_MAX_FRAGS		(TX_MAX_BD_CNT - 2)
+ 
++/* Largest length that fits in TX_BD_LEN. */
++#define BNXT_TX_MAX_BD_LEN	0xffff
++
++/* BD length for split buffers, a multiple of 4K so that 64K frags don't
++ * end with a 1-byte BD.
++ */
++#define BNXT_TX_SPLIT_BD_LEN	(BNXT_TX_MAX_BD_LEN & ~(SZ_4K - 1))
++
++/* Most BDs one skb can need: one per frag, extra BDs from splitting,
++ * plus the long BD and the extended BD.
++ */
++#define BNXT_TX_MAX_SKB_BDS	\
++	(MAX_SKB_FRAGS + GSO_MAX_SIZE / BNXT_TX_SPLIT_BD_LEN + 2)
++
+ struct tx_bd_ext {
+ 	__le32 tx_bd_hsize_lflags;
+ 	#define TX_BD_FLAGS_TCP_UDP_CHKSUM			(1 << 0)
+@@ -824,10 +839,8 @@ struct nqe_cn {
+ #define BNXT_MAX_RX_JUM_DESC_CNT	(RX_DESC_CNT * MAX_RX_AGG_PAGES - 1)
+ #define BNXT_MAX_TX_DESC_CNT		(TX_DESC_CNT * MAX_TX_PAGES - 1)
+ 
+-/* Minimum TX BDs for a TX packet with MAX_SKB_FRAGS + 1.  We need one extra
+- * BD because the first TX BD is always a long BD.
+- */
+-#define BNXT_MIN_TX_DESC_CNT		(MAX_SKB_FRAGS + 2)
++/* Minimum TX BDs to fit the largest TX packet. */
++#define BNXT_MIN_TX_DESC_CNT		BNXT_TX_MAX_SKB_BDS
+ 
+ #define RX_RING(bp, x)	(((x) & (bp)->rx_ring_mask) >> (BNXT_PAGE_SHIFT - 4))
+ #define RX_AGG_RING(bp, x)	(((x) & (bp)->rx_agg_ring_mask) >>	\
 -- 
-2.43.0
-
-
+2.53.1-Meta
 
