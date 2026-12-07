@@ -1,92 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.200.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676139;
-	b=aV59abSA6f6SO0/uA/KXMK++KOEfIvmn2zHBeIpAN5UNdworE4R7vR2wNV5l6J21chHm
-	 KHTejSOqFAlpAdQEptZqBvVXeMf0rbCEO7Sin+yk53PPo3mYS+FFo7c2S8M7hISSzKDHv
-	 I9MLobQ1NaEsiSSEXhe76sRLlmV+3yYDB2NHtaraz8PsqbgCq2gV7OX47WcmrASCFVZnU
-	 +KSOvEdECCxAkqVKQ3eBHwiw4Ffpma3o8jrBAkIXL92HrqY793ZJjYetm9w+1/xybkmFT
-	 k6hkbRVYkMAdX7mR9EG0A4Yi+FR0ryPsPF34IJ+ZF/tIEQTw2JKVNDb3yX9ItEQ7F+Q==
+	t=1796676210;
+	b=o+InCKD5AONza8arL0hgk5CU0o4RNljLxB1QfuNehVrypqh36vU7DxKaCo8qSc7uxT6A
+	 Cf4LH8A9koL39jA2VsYCtluLyFb5q0GBYbreqd9cSSlEbL+X82/qAERGWLa/PpX4ka6Vw
+	 Al9XA8XIHw7yphWCM55ckn4u6N8GpDQoRl9+E0A2cnAO8DkCSzx6I2a+7A9RUaRpyr5IQ
+	 aW1CqdKE7wvNuVI8uEu6Vym8n7kPhp6xpnPMjGnqvD6Gu4aFUaGYfel6qZG143X6O1Y5/
+	 dA+xBr0sLeC+Q2a8pS/ko6yr0I3YDfTkvjUYk8yE7ZrNc57PZG45jWJoXMplV+aw29w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676139;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676210;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=eWc/so2Nb3trhnMRnGFtaTsJUie2it26j241qHPZBe4=;
-	b=bPdyYGIOtFmuyPj7m+gxGPwIiNNKBhmaaf570WJfskwmxEULFCeCBUAdij2kzYkKx4In
-	 JvYNcg3MlLixJpvdQ5n7GphQbQO6qHVYBKwAL5TU2SCW7h9QBp58xNj+Psma3ejrrfjyM
-	 88AJ5umnAPZ1zHWRCM1+ATkP896nAEt2z9dmzrXeTdDdc9hASgZsV7P3XPgzcEg2O1NIX
-	 4kLKDktOn6xz5Ui+nVXvUo1WSpoJUXYUy+S2O9MnqQzUbmR1cpO8YawwWJMWEf/Ggx4jj
-	 +KC4TlVRQzbaPWh4KFwvoVDPN5Y+Zr/22NUYJ4nXhNI0220fd6mjoozgJnXHLB1mSJQ==
+	bh=NMKNM2EhLdsTVtS6/rp4bGtDa3n8bQIMpE2cHnpKLRs=;
+	b=YCzWQGHwUoVfCUG6Kn357XiRnmqoE6yi1iiWCwEMobAY8CHAr2Po/+OVM4jG02jfDGbl
+	 h9qicDeN0lzm1pFpRNN9AUdIEmuzR/AUacij8DTZqtTFJNmMmTtdB3JRcdsVQuZ0c6GQD
+	 YP1EDiiLJZyFCXOjSz6GdiyZm/XLuToNYuLBz0fYgboq9j8Hw9zH7XlJMfk8BoFF9Wr5p
+	 Y0fRHkcXw1Bz6Qegl2gK/OHbnQ9mq36YSYrFbtqMKNs7DWIBDo/3OcnaOh7HjuxvtzLBH
+	 wbY6V1hWYHC0m0KuqEioawY398XRN7EyMuPzxhwrcXblIcUQHUks++CHJJv4lwi+x3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VAeEXBeA;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=kernkonzept.com;
+	spf=pass smtp.mailfrom=kernkonzept.com;
+	dkim=pass header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b=UkBvHqkZ;
+	arc=none smtp.remote-ip=159.69.200.6
+Received: from mx.kernkonzept.com (kk1.kernkonzept.com [159.69.200.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0383F606A695;
-	Mon,  7 Dec 2026 20:42:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0383F606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F71606A685;
+	Mon,  7 Dec 2026 20:43:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36F71606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernkonzept.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernkonzept.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VAeEXBeA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796676130; x=1828212130;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=eWc/so2Nb3trhnMRnGFtaTsJUie2it26j241qHPZBe4=;
-  b=VAeEXBeA4lDgeF9KbTgarkGmd+Ntf1DebFqe3yt/KGKjus5Y/kQCU7r/
-   NN+CAtEINh1n2hem5kDD7dlcHNQoYJP3mWlr8yItUj+B3qgck8xYvRyD8
-   wUnSRXKQm9N3qe6y2v+mn4hjGNq4SLldXUnEdCKhxMZE0dPCk94/9SfK/
-   e6bcr412SMZTJk/nIRKzhZnde+Ozq44DbBn8jNpq5KLCqcYM8lPs6aD/X
-   c/IsgWrywQu5bl3oLsw5p0Dbq7qNyGK9g9iCwqCH5W2PQWkdcRXoOKsco
-   GhJfWhJ7BKEyDx9JPo5jrcElzQPITMVLW8b1CYwdO95RBGBJ9Iw5seSOB
-   w==;
-X-CSE-ConnectionGUID: L83HAExbReegToGW0Gd8vQ==
-X-CSE-MsgGUID: LerYPX7CTtKopObZrl7qzw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5528837"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5528837"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 12:42:09 -0800
-X-CSE-ConnectionGUID: jNCCUCfjR6uquONKVXO3ug==
-X-CSE-MsgGUID: uezROSthS0CgaHwkP2VV9Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="16444539"
-Received: from b04f130c83f2.jf.intel.com ([10.165.154.98])
-  by fmviesa012.fm.intel.com with ESMTP; 07 Dec 2026 12:42:09 -0800
-From: Tim Chen <tim.c.chen@linux.intel.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>
-Cc: Tim Chen <tim.c.chen@linux.intel.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Chen Yu <yu.c.chen@intel.com>,
-	Jemmy Wong <jemmywong512@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b=UkBvHqkZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kernkonzept.com; s=mx1; h=Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:References:In-Reply-To:
+	Reply-To:Content-ID:Content-Description;
+	bh=NMKNM2EhLdsTVtS6/rp4bGtDa3n8bQIMpE2cHnpKLRs=; b=UkBvHqkZX8IakqNanIMI17QTWa
+	was83tk0vIZUR03iMy8flXH/qIW87dWS0zj9HxLaTG7LJUx8CW2uCtyvUTfcfn99AwJZakH/1hWRB
+	EqMmC7pRV1rMg7sGM+eaW4zruuvjDQKy8p9g4QIbk2wWZvOw0w8VR/esVQYzubgcA08vbb2zR7xpq
+	bdez+eMqze0r/96REWSgmdd+o6tde9dpcAOGQtE2QcSSCwPl7OJMAObeaZoX3jhFKbDqf5Pxe78d4
+	P+r72ExbjQLWS3/w+6FZ7YvDjrsoKO8F0Fwil84OWIyLNuyOvhHIwl8mJU44P2t6uv84JEDFWAYWV
+	rO2WDBxQ==;
+Received: from pd9fe9894.dip0.t-ipconnect.de ([217.254.152.148] helo=iris.dd1.int.kernkonzept.com)
+	by mx.kernkonzept.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim 4.98.2)
+	id 1xafYM-00000003CPT-2t6v;
+	Mon, 07 Dec 2026 21:43:18 +0100
+From: =?UTF-8?q?Christian=20P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: linux-acpi@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	regressions@lists.linux.dev,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] sched/cache: Fix decision matrix comment above can_migrate_llc()
-Date: Mon,  7 Dec 2026 12:47:00 -0800
-Message-Id: <13ac1c68e6772cd6d1805a0f9722a3f1edbe0980.1796676117.git.tim.c.chen@linux.intel.com>
-X-Mailer: git-send-email 2.32.0
-In-Reply-To: <cover.1796676117.git.tim.c.chen@linux.intel.com>
-References: <cover.1796676117.git.tim.c.chen@linux.intel.com>
+Subject: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power, EC.PUBS power resource left off
+Date: Mon,  7 Dec 2026 21:40:20 +0100
+Message-ID: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,58 +66,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The example tables in the comment did not match what the function
-computes with the default thresholds. The imbalance test is a ratio,
-so 50% is noticeably busier than 40% (25% above), and several cells
-were wrong: 40%->60% toward the preferred LLC is forbidden, 50%->30%
-out of the preferred LLC is allowed, and 60%->40% out is allowed.
+Hi,
 
-Use 45% instead of 40% so the tables also illustrate the imb_pct
-hysteresis, and recompute every cell from the code.
+since 6.12.119 the USB-A ports of my ThinkPad T480 (20L50000GE, BIOS
+1.56, EC 1.22) lose their 5V supply. 6.12.118 works, 6.12.121 (latest
+6.12.y) is still broken. Kernels are the Debian trixie builds
+6.12.118+deb13-amd64 and 6.12.121+deb13-amd64. Mainline not tested yet.
 
-Fixes: 23b2b5ccc45ce ("sched/cache: Introduce helper functions to enforce LLC migration policy")
-Cc: stable@vger.kernel.org # v7.2.y v7.3.y
-Co-developed-by: Chen Yu <yu.c.chen@intel.com>
-Signed-off-by: Chen Yu <yu.c.chen@intel.com>
-Signed-off-by: Tim Chen <tim.c.chen@linux.intel.com>
----
- kernel/sched/fair.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Symptoms on 6.12.121:
+- As soon as a USB-C power source (the Lenovo charger or a dock) is
+  connected, both USB-A ports on the PCH xHCI (8086:9d2f, 00:14.0) stop
+  working: devices do not enumerate and a phone does not charge.
+- The kernel logs nothing at all, no connect, no error.
+- The ports stay dead after the charger is removed, until a full
+  power-off.
+- In the BIOS setup screen both ports supply power.
 
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 8a55571b9719..b1d911fd9b89 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -10838,20 +10838,20 @@ static __maybe_unused bool get_llc_stats(int cpu, unsigned long *util,
-  * 1. moving towards the preferred LLC, dst is the preferred
-  *    LLC, src is not.
-  *
-- * src \ dst      30%  40%  50%  60%
-- * 30%            Y    Y    Y    N
-- * 40%            Y    Y    Y    Y
-+ * src \ dst      30%  45%  50%  60%
-+ * 30%            Y    Y    N    N
-+ * 45%            Y    Y    Y    N
-  * 50%            Y    Y    G    G
-  * 60%            Y    Y    G    G
-  *
-  * 2. moving out of the preferred LLC, src is the preferred
-  *    LLC, dst is not:
-  *
-- * src \ dst      30%  40%  50%  60%
-+ * src \ dst      30%  45%  50%  60%
-  * 30%            N    N    N    N
-- * 40%            N    N    N    N
-- * 50%            N    N    G    G
-- * 60%            Y    N    G    G
-+ * 45%            N    N    N    N
-+ * 50%            Y    N    G    G
-+ * 60%            Y    Y    G    G
-  *
-  * src :      src_util
-  * dst :      dst_util
--- 
-2.32.0
+The xHCI's ACPI companion uses PUBS for D0-D2 and wake (DSDT excerpt,
+PUBS is the only power resource it references):
 
+    Name (_PR0, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
+    Name (_PR1, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
+    Name (_PR2, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
+    Name (_PRW, Package (0x03) { 0x6D, 0x03, \_SB.PCI0.LPCB.EC.PUBS })
+
+    PowerResource (PUBS, 0x03, 0x0000)
+    {
+        Method (_STA, 0, NotSerialized)
+        {
+            If (\H8DR) { Local0 = HUBS }
+            Else { Local0 = (\RBEC (0x3B) & 0x10) }
+            ...
+
+sysfs on 6.12.118:
+
+    \_SB_.PCI0.LPCB.EC__.PUBS in_use=1
+    \_SB_.PCI0.XHC_ state=D0 real=D0
+
+sysfs on 6.12.121 (on battery and with the charger connected, also
+after writing "on" to /sys/bus/pci/devices/0000:00:14.0/power/control):
+
+    \_SB_.PCI0.LPCB.EC__.PUBS in_use=0
+    \_SB_.PCI0.XHC_ state=D3hot real=D3hot
+
+Evaluating \_SB.PCI0.LPCB.EC.PUBS._ON with acpi_call on 6.12.121
+brings both ports back immediately, also with the charger or the dock
+connected.
+
+Reverting these two commits on top of 6.12.121 restores the 6.12.118
+state:
+
+  5b9a6f177d60 ACPI: PM: Avoid initializing power management for
+               absent devices
+               (upstream b91ad39f29ce, 6.12.121, fixes the one below)
+  4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
+               (upstream 2f4ddf2bd1ba, 6.12.119)
+
+    \_SB_.PCI0.LPCB.EC__.PUBS in_use=1
+    \_SB_.PCI0.XHC_ state=D0 real=D0
+
+and both USB-A ports keep working with the dock connected.
+
+Before 2f4ddf2bd1ba, the extra reference described in its commit
+message seems to have kept PUBS on permanently on this machine. Now
+the xHCI companion is in D3hot, PUBS has no user, it is turned off,
+and the EC cuts the port power once external power is connected.
+
+Thx
+C. Pötzsch
+
+#regzbot introduced: 2f4ddf2bd1ba
+#regzbot title: ACPI: ThinkPad T480 USB-A ports lose power, EC.PUBS power resource left off
