@@ -1,55 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662206;
-	b=4RiS2xvvcjUQNRYLVVEJm9Iv+CJnGiK1tp6kD+wMn5dClV35HRY9zWwLH7kGFIQj/Kzc
-	 MQfNYm1W88fkotFUicFaEPHNUuiI43SrIq1MmqpO8ehy/iopxahE/xRfxu2WDBHxXHeL7
-	 1AL91Y0WDb0VqMdOjxti4jr8Y6VtM5elmspl7J/cqmW4ydNN9BtmhQd3YolhPbnj+2sKd
-	 JBVOjxV/cu5vNwGPUIprAWm8HV6p3vN6DFNZL7AnmZlfuOFCEVWg4CVv0zN9rwXWQbDqk
-	 YXGuuiqUz6rScM0I+SQWfBlG3oJxzqaa5wxDA5ANlLVRd1HuzixiWBS/qm/tSE8i+/A==
+	t=1796662348;
+	b=RwFPpJgMfeHe/eVVm81d1XswhPRrMa8U6QyK73qyNHiGI8rO2oFsrIdFMhxZoy+MpQ1p
+	 R3UiYzI1zFm1d4y84TWEGn+kyJSSDE9cjdun/1sZc63lSrWbY5H1jXMDG/YMrjeLugzJs
+	 ZPYT1lJeNRYsWSX9dV6iSR0gVELqlpKqXdhoscDmZyoo1+p0KOrp8XLA1IAS6z0iyYa5G
+	 OrTG/6o/RexM3VZ02kmLaq9UKLIf9kPer489PBL6Z06yueDm6t5Ywl/4jHd3xDoXc8sck
+	 GJRY03qXsOWkWPX3uJrf90L8c87s5jm+AvYcrT+Kw40+q6Cj9HpQDWBWbre1pKcKlAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662206;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=z0Z/UpmKKUqENmWbulhRf2VIx/LfypHjLzEZWEkIwPg=;
-	b=iymw2N27ef1G08cmnfaDvUDqS/lXaT02EHxAtIkNICTTvGJ+a0IIx53UNoa9ZBNRQbCr
-	 B1YoSLk6xNMx7U4i/Biz4mfelHMwqYRpsXrxCdFCCYAoRnmB0iclgrCgHQJEZ7skx4VhC
-	 9nsSlE7WoC5Cq3PevO1akL+tiWaytfMKJButaQ+41ergyCF4qP7YekTT9aJ3kmm4ksTuv
-	 b7/CPfmB3dZIhsGigaK9CQlsVWEMhSSp4YmsHYgmvPUKIIAZkc2HWmBIQy2I1JMS14/wl
-	 r6iW35DcnnVZFqvxnd7aHFbIwzsau8T6YCCXWsinkack+4SM/5PjyP1EaxhU63vNBew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662348;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=947nkW7h9Gj7fW9DicHniC3rMrTDAyZwCE0oZk2Ot7Y=;
+	b=HABEtt+31ICps7PFKJGiw4En9NmUzpjyVh+aBZMXDtsl1KDKjhhXZD5FYwoCtASsV8OJ
+	 txVgydr0E0pZGUXvoiEjVST+Eo/b1s9w2WP37ODBSsFimNc9uOHhrim1Vaj4I8HiMeUoe
+	 KOekfsiq2Ih0ex7uMCyiw57VxB7JjdKFZNIxg9TSQMF+iLh8hn+FlKhhJ6xJ+GKX9nFmc
+	 w61gzqEY/tgvBaBkPfxeECi1+sdjT/55GeXg3k7wEsBzXskYaq8atP1mNAK+Fw8Zb2B/R
+	 pI83esIXMbKSp1LezjOVmHLJj77rCABvuni1xm4JlUpJhNRsLm1OkWB/OvyDr+nSrtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kq2eS+sf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=w2cQon7R;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 534F1606A326;
-	Mon,  7 Dec 2026 16:50:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9098A606A31F;
+	Mon,  7 Dec 2026 16:52:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9098A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kq2eS+sf
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9FAA61F0093B;
-	Mon,  7 Dec 2026 16:50:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796662206;
-	bh=z0Z/UpmKKUqENmWbulhRf2VIx/LfypHjLzEZWEkIwPg=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=kq2eS+sf3rcJ42K3NRQLDwnRjIHpZF9gU+7bTPAU3LvSecv0kIWhx5z4pFPmjroF+
-	 sK7UEb1s0d1FH+zYF3cyFNQQsrprLbkxe1LZVORYT/u6THFS7YqQIdw1RLzGJDuQhY
-	 SXab+6xbreVZMHcn34K01w4gG/iCIn0S+RmyPoTiikJxNTQVPF48n5Uzz1vpO1D4Dk
-	 sTPTqt0EzAOT5LZEMmRofpDn99v74HQajAgGdn0JeCsOpl7AzAUmSJbR+59wH65jqK
-	 0/Z3A2rqe6T5vSF15uahcAKeKDfCtDQmFn886ZbHwXFaT7IER7jQglEXHVY7rRUZ6+
-	 wNqG4jovieOSA==
-From: Nicolas Schier <nsc@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>, HONG Yifan <elsk@google.com>
-Cc: Masahiro Yamada <masahiroy@kernel.org>, linux-kbuild@vger.kernel.org, 
- linux-kernel@vger.kernel.org, kernel-team@android.com, 
- stable@vger.kernel.org
-In-Reply-To: <20261203191820.2576904-1-elsk@google.com>
-References: <20261203191820.2576904-1-elsk@google.com>
-Subject: Re: [PATCH] kbuild: serialize scripts after scripts_unifdef
-Message-Id: <179666029019.634644.7658809424373409366.b4-ty@b4>
-Date: Mon, 07 Dec 2026 17:18:10 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=w2cQon7R
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 879ED1A19C0;
+	Mon,  7 Dec 2026 16:52:24 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 4C0FF60435;
+	Mon,  7 Dec 2026 16:52:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8AB9511EA0C4F;
+	Mon, 07 Dec 2026 17:52:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796662343; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=947nkW7h9Gj7fW9DicHniC3rMrTDAyZwCE0oZk2Ot7Y=;
+	b=w2cQon7R2e8iohRNNzvBk/gK6vyApEXwFdC5NLvQ/smsUzML/2ePulaP9tKT8XV3FbIVaH
+	kMQEBScuDKWkF/dUAcTM+JoWq+pixM/3siG1PoDPSQa28lJmPXO0aFI0cy27VPORRUd6o9
+	Hg9Spv9QoBfNbE/lgyfOgqxbxLyL3cG5NasHrQkBjCNHCVqx043tSHXSgUP15Q4GCWtOeP
+	5+TVU11yipirJFdammtbRc3wXBppEkdDpljJDcR11NszBR3BJfaKjUofm3oVGIBJJuurcx
+	iAmyvHkmZO/F6h/KMoUuhWUwAVqDIycpuQu8DWOrAOxJN48xtIP64Yj4ZZlftw==
+From: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
+Subject: [PATCH v9 00/11] Congatec Board Controller: Add storage devices
+ support
+Date: Mon, 07 Dec 2026 17:51:57 +0100
+Message-Id: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,44 +65,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-96b3f
-X-Developer-Signature: v=1; a=openpgp-sha256; l=710; i=nsc@kernel.org;
- s=20250924; h=from:subject:message-id;
- bh=APkGEHZby9NdJDnBe+pxpMW/0UUaSqowb6bD5V1AG6E=;
- b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrFtxDYEAUcbgyTRMBd8ssi5CVDZY9cIt7eav4Y
- gzAg96aiUqJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCaxbcQwAKCRAHUgpwFiYS
- aWK3D/9br23wVazoBlGqUWYvWa1ChSUApa6GECt/c3FneQl5waDbAfj+HEei38uF3bW+qfjKGOo
- k9DktztGVUYKhWDNIJHRV4ZBLBAdPuSmE/v9BDWsmyQAJIFIgpBTCXYyzmaYcGdLzm9Tqj6QERs
- XtKv3JNwlusBSY1Zn9GuU4HyEr5DNUQYxR0wet9hczL2IbYxcSd+n1duQ+xWmra92Kc4ZutE9Ux
- U/RWUIKXuVXkEjRU67dabNZXymOavqY9wNfxoSolUG8j65Lhg1tSY1O2b3jRFaJHvXzM200hC+o
- ZwU+fouawlHWoTaMWXqad/u+Q7kA7E2GU4oA1Pf0lVfC9y9IHVu5c1sxXNi/OV6rUirSpLMt4CE
- 4G2Hf+uajghmOsVGEOw9k+UGXo6AUUlbAeBk0pcUojQiUkWSUVzrfiUZU8jiMKve3QXQkpKzb7/
- BK92lQIPQ9cJJvJeEof9dycTaJqUSn2f/dINizZG7leBhW8bMnQn30hkbmt9d7QBf9mm/GQL9dQ
- wQlHv4CwZIMqEib1Npe1g94mDA6sPdJSrOPWFoPLBq5zlkZznDX37Y9C1PnZUiFOsVkWNt/Iys8
- 4tGAT3ne5++kLlvL0mZ9TbuAX2O7mf7BlJDU+JYGaGWsblgl7jHoF1nmKco0DrGSKWSoYZIEtwy
- OeF/Ej9FuluEIEQ==
-X-Developer-Key: i=nsc@kernel.org; a=openpgp;
- fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43SQW7DIBAF0KtUrEs1wxgDXfUeVReAhwSpjVPbs
+ VpFuXtJIjWuHKks/yDeZySOYuQh8yieH45i4DmPud+V4B4fRNz63YZl7koWClQLBo2MmxBlVlG
+ OUz/4ct6VW5FHOR72+36YZCBmE9kTKRCF2Q+c8tel4vXtmgf+PJSm6Tbc5jP3fXnGjOfptdFC8
+ 3/jjBJk4o6sRmgNxpfQ99N73j3F/kOc+VktSMQKUhWSOHnnLAMnvSbpRroqkgqpXRM0pRA1+zX
+ Z/JIIoCrIppAcGsWQsEvarUl9IxGogtSF9BExKUqeNa7JdkHWfIi5LWQIYMB3xM7fWdwsSFVDm
+ kJ2wAZS1MaaO4vbBUlQQdpCWjLU+La13tm/5Ol0+gGBbWL6LAMAAA==
+X-Change-ID: 20260717-cgbc-i2c-storage-devices-support-b3ee7cea3320
+To: Lee Jones <lee@kernel.org>, Andi Shyti <andi.shyti@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Werner Gartner <Werner.Gartner@congatec.com>, mfd@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org, 
+ "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>, 
+ stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+ Markus Haberlander <markus.haberlander@rosenberger.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, 03 Dec 2026 19:18:20 +0000, HONG Yifan wrote:
-> kbuild: serialize scripts after scripts_unifdef
+9th iteration, nothing fancy, I just added Andi's tags and fixed the
+nitpick reported by Peter.
 
-Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
+Best Regards,
+Thomas
 
-[1/1] kbuild: serialize scripts after scripts_unifdef
-      https://git.kernel.org/kbuild/c/8d730c7b
+Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
+---
+Changes in v9:
+- PATCH 5: Add Andi's RB tag and fix nitpick in commit title.
+- PATCH 7/10/11: Add Andi's RB tag.
+- Link to v8: https://patch.msgid.link/20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com
 
-Please look out for regression or issue reports or other follow up
-comments, as they may result in the patch/series getting dropped,
-reverted or modified (e.g. trailers).
+Changes in v8:
+- PATCH 7: check if bus_frequency (instead of data) is zero. 
+- Link to v7: https://patch.msgid.link/20261127-cgbc-i2c-storage-devices-support-v7-0-d0e70fc57879@bootlin.com
 
-Patches applied to the kbuild-next-unstable branch are accepted pending
-wider testing in linux-next and any post-commit review; they will
-generally be moved to the kbuild-next branch in about a week if no
-issues are found.
+Changes in v7:
+- Rebased on top of for-mfd-next.
+- PATCH 2: add Andi's RB tag.
+- PATCH 3: add Andi's AB tag, also remove Cc and Fixes tags.
+- PATCH 7: initialize data to '0' and prevent potential division by '0'.
+- PATCH 10: make the I2C bus probe fail if device instantiation fails.
+- PATCH 11: add Markus' patch.
+- Link to v6: https://patch.msgid.link/20261117-cgbc-i2c-storage-devices-support-v6-0-bb070ad3e9aa@bootlin.com
+
+Changes in v6:
+- rebased on top of next-20261116.
+- add Lee's I2C patch (PATCH 2).
+- Link to v5: https://patch.msgid.link/20261103-cgbc-i2c-storage-devices-support-v5-0-ac11f23fae51@bootlin.com
+
+Changes in v5:
+- mfd: fix error message in case we fail to get session handle.
+- fix I2C bus names earlier in the series.
+- Link to v4: https://patch.msgid.link/20261002-cgbc-i2c-storage-devices-support-v4-0-eb42e0f1df59@bootlin.com
+
+Changes in v4:
+- Fix struct cgbc_i2c_platform_data comment (kernel-doc warning)
+- Move struct cgbc_i2c_platform_data from linux/platform_data/i2c-cgbc.h to
+  linux/mfd/cgbc.h
+- Use MFD_CELL_NAME macros.
+- Link to v3: https://patch.msgid.link/20260911-cgbc-i2c-storage-devices-support-v3-0-594b53fbc5ea@bootlin.com
+
+Changes in v3:
+- rebased on v7.3-rc2
+- use PLATFORM_DEVID_AUTO for child devices
+- move I2C bus and I2C device definition in the MFD driver
+- Link to v2: https://patch.msgid.link/20260811-cgbc-i2c-storage-devices-support-v2-0-3efa998e0ef5@bootlin.com
+
+Changes in v2:
+- i2c: fix typo in CGBC BIOS EEPROM label.
+- mfd: make cgbc_devs const
+- Link to v1: https://patch.msgid.link/20260804-cgbc-i2c-storage-devices-support-v1-0-fed38510671c@bootlin.com
+
+To: Thomas Richard <thomas.richard@bootlin.com>
+To: Lee Jones <lee@kernel.org>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Cc: Werner Gartner <Werner.Gartner@congatec.com>
+Cc: mfd@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-i2c@vger.kernel.org
+
+---
+Lee Jones (1):
+      i2c: cgbc: Propagate hardware errors when polling read status
+
+Markus Haberlander (1):
+      i2c: cgbc: Fetch the status of a write transfer
+
+Thomas Richard (congatec GmbH) (9):
+      mfd: cgbc: Fix use of negative error code as valid session handle
+      i2c: cgbc: Use real I2C bus names
+      mfd: cgbc: Add I2C platform data
+      i2c: cgbc: Use platform data to get bus ID and adapter name
+      mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device registration
+      i2c: cgbc: Add support for fixed frequency buses
+      mfd: cgbc: Add virtual I2C bus support
+      mfd: cgbc: Add virtual storage devices on the virtual I2C bus
+      i2c: cgbc: Register known I2C devices on the bus
+
+ drivers/i2c/busses/i2c-cgbc.c | 164 ++++++++++++++++++++++--------------
+ drivers/mfd/cgbc-core.c       | 187 +++++++++++++++++++++++++++++++++++++++---
+ include/linux/mfd/cgbc.h      |  16 ++++
+ 3 files changed, 294 insertions(+), 73 deletions(-)
+---
+base-commit: 93360adf279353f5518e4afdc79a67c256dd352a
+change-id: 20260717-cgbc-i2c-storage-devices-support-b3ee7cea3320
 
 Best regards,
--- 
-Nicolas
-
+--  
+Best Regards,
+Thomas Richard
 
