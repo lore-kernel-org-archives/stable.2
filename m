@@ -1,102 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796674692;
-	b=KowkaI6p6vczIgBDcok2JOywdsX+9iPwgpnDlucTYctVDLoVeWLjG4cq16jwE7YwhPIp
-	 tsMFdxwOEcDRzzD8+PYyFi19GAfGJDSuPMtnWj4Vua40voNM/XfdH/hFEz01SxhnSF8Ni
-	 k+xWlJRJuPaMfin8Fjp1iyFC0RaGOf3AFD3Fp0X0FWqbCXFC9H4eY7vlMAWcli9uZc4gF
-	 Sw976OKIDkUnRmiI1rg5KS544t8C/u2h+lL7KIkq3VlSAmu9qRNoeZSdZEv+IH+ZHe6xt
-	 E5BnIWgqj8/0WeOYEz73MSZ9Y3qFWtSV6QJTiK7b3ixoC4EKcpaLGfB354guBNdOsXQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674692;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796675376;
+	b=PkkWd4xObckbRqjHMXcnOS+JOHoNh0eyX/uw7aJDHo/RMogbfedaNpzMskYTGqlgCrWU
+	 Wy2yAL8nGPJzOWU2a0uHVc7Jtwk7OBk0pP9B6mNNXirfp/Gs2l3JqxXuotBeYsT94KTaf
+	 OcfFs7kA/9xR9ZFPMhAJqPNnodMKveqUnXPkwPJF5G8biQCHae3rkvbVy9wW21JBEOa25
+	 5Zrr7cQhwKwYCyC6msKwc74y/CK0q/B0N2wjKXxgcvhCNvkYWjflJB9JTK8pXFdpzVUmZ
+	 TTU33AohMDniNQ+7rzJsDpYtPLlcE6wz06exoq2ihnLf/g9EjGiOM74Fnm0Vlao9HOg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675376;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5m8JmeIeB/D9jJ3kGYYgqQ4ONuLt2KlFg11ctmTzhA8=;
-	b=QqdP24LmVDMN8K75OfXuTNceLJ35hi0peKHldcBKqa/98faxPTefiBB5cvIH/y1TrwsB
-	 fnLiBYWB2fj+nf+QHqYJD+M7pphHTYQx2Lw7atmJVSbHsFV7lq3obS9RSmLvuRoiUdzC0
-	 ZEjuT+E9LqlFW4mA/+Jud6J4R79ZF+GYw6Lx8+zUbMn8BrhOkJO4qqWwKaLfIbuc/gNvq
-	 Ugo68eS4w+5p7FxBpjM1wlCEAM6E/9zXX/ZmIpFYNVfjQYlPGxMP+uRaSBq9hoFu+JGd3
-	 VCHIQvGCIvkXDkboEQP7XgK6hj/2oDRI7jxVlgKG+dChrnaHgdwOTY9l74O0FvMZ/dw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tTjDIL1M;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=smPt2fe/WapexWg0OQp8pgrx/FaehIsJYS6iTRXtWZY=;
+	b=1qHTbibpeHq/hV8uRDz1Du/IJqteHmL0BOQuCneYdqen3lKj0+gjQKhsChMhPaN5JPhR
+	 +uHihtAcqAQfDsc+bKKTc5fSqe3oxHu0M2hYTT7NteyI3iq8Mu5xBuHyMnjypDQ+g0jix
+	 3KliQOEJvwThXb3902kSwiRW+ZVrtWk+3w6cjKv3o8N8CJtDmPc2b+nJVGGgI2xKaX4go
+	 o3fWIBFndmr5XoYKhcykd5K45LOiBbAUaPmbRY3PP4PESzkz127/B1/zs631eCG5akFXY
+	 xqEdS1E3l1EK4ufkHoIBpaVPIPAltwbzb+H3EoMzKGdvL6qfo0+oYlhHk5vtGSkPyxw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cC+adChb;
+	arc=none smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB89606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 20:18:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DB89606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38599606A32D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 20:29:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38599606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tTjDIL1M
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b4d26094beso30115757b3.1
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 12:18:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796674691; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Mg7NGEMYJIKFo9tZ4n2TD5uXRqWH8bcQKqCEGlVZRm0ODbEdLkButd6XTWJ4iSrgtj
-         0LQiq46QeNORQam+sfgIJEPu1DpBpASsOy2IfAbPMDEipAVZ1OF4cmkbOD8/3k2UZKkO
-         dtBZ0c72+X/Qmm7D8HoH6jP3jEoV8jOOr+1dPJ5ltZrYbT0D19UPbGrjWgNIzJOrie0S
-         1FxJPb03/CrI7n/G3RPaOG+TexpUmTAsNtJO4rlnyJAcVUPa+qEoqDAlIX0ILuMm/1rQ
-         T7uVEFHcosFo9fcQ15WGSx0BOjafjU0c+HvhIM8yH9qLji6SMfiRy6wX3ZabPgOTQEwL
-         63xg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5m8JmeIeB/D9jJ3kGYYgqQ4ONuLt2KlFg11ctmTzhA8=;
-        fh=CZOjLXRdxUk0qQiVPcwcfQbS5r2bs1PcROxUmEMy8Co=;
-        b=OT5hGYm+bwP6NAXlpLoiTyVMqzghlzOVT2SY3ovhsWSRn7w3w1On0AJJA1M+srCIL+
-         zytsUp+kGzNd00pfmyrP2VofGiq11N6wnY9RxhX96rSKJnFyhujyuxJFj9MX6RzjXa2e
-         PwhVBppgr+v6VLP9OnqtLTCKz8QdUmxF5kDrxbayVDn5hclz+6fV43WPDjj0yiN6tcF9
-         hCSRt/8nt0WeHGapmBn1aPWHQXFxkCP/GmxBILQNr49mE3u8RKqwlgAOxs0xiUrCqrV0
-         NyueS3xrGNraXUePcsODV86hBzTgQnDFV+emTyc0pqou3AxnFJ9lKgrEh1l1XHbVgOWv
-         sr5w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cC+adChb
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67990a45e02so3553965d50.3
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 12:29:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796674691; x=1797279491; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5m8JmeIeB/D9jJ3kGYYgqQ4ONuLt2KlFg11ctmTzhA8=;
-        b=tTjDIL1MntJugziyXIS9w9TsNdTnBcxs+Ibv47vmSsQa6bJ4Cqnvn8FGfazpjyDIkt
-         X0+bKMNxKVsl0/84oqKD0utjjrq6IpNy4jHa1ffmhGZHx9yL2UjUQTtsWHCetr8QvYmW
-         K+8pbZjuEB7QvVZFlptduH4T1OSs+/tRi4s7O5i9yiqkJ53WQYBKaz/dQW27V82yZFBg
-         axcLpmDm0oKKv/9ZPVj7of0J+BhxAecW5zQpP/dtglyNgm8SGg4mDfOeNczIHne8eNPc
-         tZFoJ2Xc3l1suYleIjQQ1QaIH2Nz+Jqn4YdhmZ4ftgr2q14otKscR8jSG982QXuvKk3u
-         HEEg==
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796675374; x=1797280174; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=smPt2fe/WapexWg0OQp8pgrx/FaehIsJYS6iTRXtWZY=;
+        b=cC+adChbj0D5CATesL2d6Ekk+DuMhSh6rrabiZak2fdc/q17KlH5he0Xsz4ufo6A69
+         2eWlgJtD8NvI7s1FVPoy9PCsgOerZLT2KquYGMOfo7iOFOfIn5dcBkUseOuMVEo8CKPM
+         uabCo4LY4uBPYR8qm1vzJmox/LOYuiQBXKKLiWGrBjSkG7duHZhxn8BKMbe4DSr1IdPX
+         AbMLpQx5r/LuL6E2siZyC3SaVTrJ25jU/v5WzzWbPF9MzVfA5GJUiPgvG2a9ErFQWMcx
+         2vddPlOB6kOm0WzsetSTqXl1K66/hUxWNql9SQkvTxAVxWfMWu1aUMdKQAAZvGQDlJ/4
+         NrKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796674691; x=1797279491;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5m8JmeIeB/D9jJ3kGYYgqQ4ONuLt2KlFg11ctmTzhA8=;
-        b=B8SgScAiaI6ZWPtfLGjT4wawByNusDkrmRE8YYOzBGYWVl6msScpvYjUw5kDDreQ6L
-         JI7DnSgzGmgKjHn3nIt1EeIzxwa/ym6562fEROlwhPDXeIlTu+4axqVcibiSrHGX0IBY
-         1gcb7GdtUUYYquY0RI8qB9PvuDRgWg4683kTwpobZw6box+MDx/gKlSkE+q04wxrps6u
-         9MvLsIUMmkF8V9hFE0eGJOQUT+GazNPWZdtsO5UI2zjJMHf1I9EVBn7goBENl1iL9fYx
-         Sj3RH/9O71TZCETOh/JBGyTbJkKyae1WduPZchdhBlB229b4ReYibVDBpgt2etav0r+9
-         s6/Q==
-X-Forwarded-Encrypted: i=1; AL+hErGRln52yHofL3eM1cWIPf46LsXuNbv6cnD7nhXQ/CnLzWdXC5Ldst7DyA1sZpzx09KRPEoy74g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF86IRHiKiRsuvnnO5GvwXedq6L9eaQhD8bbFzil7PxnCiMqyjX
-	lNRS06bDX3uRptY0RghwH5XZCwhntl3+yxJb2ovlJiXVvnnwUkrVf8KDDA769/z3TNOrINPJzs4
-	5MsYGuLOC2oiCW/nUIr47DeCAeGpu1B4=
-X-Gm-Gg: AZFdTZexcsdiJQMFoyhK5q7xeFYX0Ogcm7klJ9emnATGNvaChG8QvYZcvbothsT3aDY
-	aJg/I8Rd1Bgy+s7zfBOmsPx89RSExYx2RSvvlp8stA1ZugNSZyF6At4ilGn7e6j8CCZPqt4mj9n
-	/+Ho7KE4VwwVvo4yUs868JjvIi5OKR+hMqMqDPPcxzfDTgjHMdHEpBOtFkhj+52ZdxpzjWmA2Cm
-	3OmTDpKXORv8l7C/gHIzPuAEy3AY+nGa6Y959bs7OJ8Clwsf94o6eodeWtBsSftWzqf2cTkPHP1
-	WcECRMbN1tYdnx/krBe3H+F5WHJuuiVmeNSRsYO6yKTLe7GwtRHeE9RAPKuFvRgqFlK7K6Jm0ZE
-	SeTa6APwnbW+3xfCL9c8HwuM7Kjce9/VH/Ts02I42bXn8fKWry4zXfFQnJ5PGgGXRntTcFRHJEy
-	YgR91+AqRcb8u6Aear8I0+I7RZIdrercOQ4JzHhi/numLDcFi5/2C+BYxn/wVgaVHQAWZmFs8Qp
-	rksKA==
-X-Received: by 2002:a05:690c:260f:b0:8b4:c71b:e4d6 with SMTP id
- 00721157ae682-8b660d64e7bmr53563867b3.35.1796674691234; Mon, 07 Dec 2026
- 12:18:11 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796675374; x=1797280174;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=smPt2fe/WapexWg0OQp8pgrx/FaehIsJYS6iTRXtWZY=;
+        b=HEm4bqeqKw8rICy4nIWQBRCLZXoHk0mlYdrMf8wDJMXjL0H1popZm3VmPFvHoJpjNL
+         tBIEU6BA8MoiHiZasJXokggZfe7XYsRYMoz+BvzPdYTEvys2wEwFdCn3BsQ26hs3CQrx
+         4G1OMaYuk7vnKnN7md742sfBppoxbOGKyhCs8RAokL66WHEMC3LH1iEfcRLlUTS0y0ls
+         rqdIp7IcJBlZl55/UedDejKqvxVF1TzBWuAFbkcVO/6FWLSV4Kc9xstpFxPhYDXxQ2WU
+         PKsIiU9fGFMDlgOIbYSEnMDmrTJziwAPrUWN22vI1ifyC5hVD/aW5Srs4daiu2WAdeLd
+         Mrsw==
+X-Forwarded-Encrypted: i=1; AL+hErGcAye9TNcsWRdlYr2Xp8kjwZdCd+kV3AjxrclMwcO52+IhtIyUxkn9njQp2+u6iBFZJVlrgGs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH6CIXVkmyDsGV0J0j+26nQVRMBh1wwOmVPOzPGYWWhfEtO9Gdw
+	qWZngeubQ9gzbrlnQIU7Ap7wW9As4EZ3ia9y8vEHxi9N86xXcY+MloPmbeUkEj0Gyws=
+X-Gm-Gg: AZFdTZeFwJ3E+btkxMNkJNcMXqwPHrhYVFMLaYNsS2XI0RZLh5liOfoYboybRzmPl79
+	UFBuOowsg/DVUPesw5qxFqneybR5S3Q1rqSbgdBkDoTa8PK8K9W1EkDFmD3YaJYLVsdro58EdXx
+	hUTfTcCYRH2WQjtczrCFkwZ5XdPM4lk+DBjgXnQYtjbhDISX/Xj30SG6DD4oj45ob/z0Dfdiofw
+	olcQewEcldE380wfMNQVwK2MDF/USJpMounA4KJirRCWAwdMThRwD/S1H2/d2IP3b741v/R8CRh
+	RVuPzO7wzy/8X5QhFVlgEkfXv7tm7ubeudtcIucU2YtO3sUkNjUz48aT4hu7zJ2dIsAqGYWOf52
+	xjfJQxhsDqEpaidFzJitPQeJ7OlnHXUptL+r/NMZWCH8098jFAkWlWjoTZR64lP9LFORpOkwKH8
+	iYVJuas6lWP3QDc3M5JZ6wCJ/cJhGvpoGnLER3IhkzdiClDZ+OuYZs5MBmN4ohTqSPzzGNMh2zD
+	fdJeva0z6DgM74KC21MsoaWlHk0CwR4xRIEdutqQU1xzuOBDoeHI6rUiuWLk9QpzeWkTixsy3tO
+	Dna17S+Qmvw5n5m/nPwFtcXnlV0dd21giNkWNn8vA+zGdHaP5S+nxqGKca28I5dL9WVsq1eoOc2
+	Uu5U/YfqlEb4XShTTeF9ua+h6OFMgHL+YmTSSg5pUr7PJfFGygVfSZ0F4QE/6us20jS2s1qebp+
+	hhclvs5kTPYMFCIQ8uaIo=
+X-Received: by 2002:a05:690e:138b:b0:67d:bd3b:2887 with SMTP id 956f58d0204a3-67f6ec69dcfmr5903440d50.24.1796675374234;
+        Mon, 07 Dec 2026 12:29:34 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:e6ca:1dec:7395:65b5? ([2600:1700:6476:1430:e6ca:1dec:7395:65b5])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd067absm5015504d50.12.2026.12.07.12.29.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 12:29:33 -0800 (PST)
+Message-ID: <a227f77f67319409e39c1c97a54dfa279f8d8b2b.camel@dubeyko.com>
+Subject: Re: [PATCH] nilfs2: wait for sysfs kobject release before freeing
+ containers
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Ryusuke Konishi <konishi.ryusuke@gmail.com>, Yingjie Wang
+	 <x-professor@outlook.com>
+Cc: "linux-nilfs@vger.kernel.org" <linux-nilfs@vger.kernel.org>, 
+ "linux-kernel@vger.kernel.org"
+	 <linux-kernel@vger.kernel.org>, "stable@vger.kernel.org"
+	 <stable@vger.kernel.org>
+Date: Mon, 07 Dec 2026 12:29:32 -0800
+In-Reply-To: <CAKFNMonCdOH9fPHEQZK1BbDLMcrJ_knecnOG0EyB2=7zZ9adwg@mail.gmail.com>
+References: <20261207155107.3474802-1-x-professor@outlook.com>
+	 <CAKFNMonCdOH9fPHEQZK1BbDLMcrJ_knecnOG0EyB2=7zZ9adwg@mail.gmail.com>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,241 +140,170 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207084959.12852-1-loreferro01@gmail.com>
-In-Reply-To: <20261207084959.12852-1-loreferro01@gmail.com>
-From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Mon, 7 Dec 2026 15:17:59 -0500
-X-Gm-Features: Aa3M54qzhOGyG9HryPHuUJ6x_WAIPboCmpKrOe3_p9PJ0v1O6vzRwsgKBBiGWEQ
-Message-ID: <CABBYNZJcVEfVuhW-58zMv6xSr6kDxYh3S+JGipZTo=dTcqfG6w@mail.gmail.com>
-Subject: Re: [PATCH v3] Bluetooth: RFCOMM: Serialize tty unparenting with hci_conn_del_sysfs()
-To: Lorenzo Ferrari <loreferro01@gmail.com>
-Cc: Marcel Holtmann <marcel@holtmann.org>, linux-bluetooth@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Lorenzo,
+On Tue, 2026-12-08 at 03:30 +0900, Ryusuke Konishi wrote:
+> On Tue, Dec 8, 2026 at 12:51=E2=80=AFAM Yingjie Wang wrote:
+> >=20
+> > nilfs_sysfs_delete_device_group() drops the five per-device sysfs
+> > subgroups and the device kobject with kobject_put() and immediately
+> > frees
+> > nilfs->ns_dev_subgroups, after which nilfs_put_super() frees
+> > the_nilfs
+> > via destroy_nilfs().=C2=A0 kobject_put() does not guarantee that the
+> > kobject's release callback has finished before returning: with
+> > CONFIG_DEBUG_KOBJECT_RELEASE enabled, kobject_cleanup() is deferred
+> > via a
+> > delayed_work embedded in the kobject, and the release callbacks
+> > (nilfs_*_attr_release() -> complete()) write to completion
+> > structures
+> > embedded in the containers being freed.
+> >=20
+> > As a result, unmounting a nilfs2 filesystem with
+> > CONFIG_DEBUG_KOBJECT_RELEASE=3Dy triggers a slab-use-after-free when
+> > the
+> > embedded timers or release callbacks fire after the containers are
+> > freed:
+> >=20
+> > =C2=A0 BUG: KASAN: slab-use-after-free in __run_timers+0xae4/0xb10
+> > =C2=A0 Write of size 8 at addr ffff888104ae5590 by task swapper/0/0
+> > =C2=A0 ...
+> > =C2=A0 Allocated by task 83:
+> > =C2=A0=C2=A0 nilfs_sysfs_create_device_group+0x7f/0x830
+> > =C2=A0=C2=A0 load_nilfs+0x74a/0x1310
+> > =C2=A0=C2=A0 nilfs_get_tree+0x7b8/0xf80
+> > =C2=A0 Freed by task 86:
+> > =C2=A0=C2=A0 kfree+0x160/0x5c0
+> > =C2=A0=C2=A0 nilfs_put_super+0x8b/0x1b0
+> > =C2=A0=C2=A0 generic_shutdown_super+0x168/0x4b0
+> >=20
+> > The same race exists in the creation error paths: a failed
+> > nilfs_sysfs_create_*_group() calls kobject_put() and returns, after
+> > which
+> > cleanup_dev_kobject calls kobject_put(&nilfs->ns_dev_kobj) and
+> > immediately frees nilfs->ns_dev_subgroups.
+> >=20
+> > Wait for the corresponding completion after each kobject_put()
+> > before
+> > freeing the containing structure, matching commit 2cb947450e0e
+> > ("nilfs2:
+> > fix checkpoint root lifetime on sysfs errors"), which added the
+> > same
+> > waits to the snapshot kobject helpers.
+> >=20
+> > Fixes: dd70edbde262 ("nilfs2: integrate sysfs support into driver")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Yingjie Wang <x-professor@outlook.com>
+> > ---
+> > =C2=A0fs/nilfs2/sysfs.c | 8 +++++++-
+> > =C2=A01 file changed, 7 insertions(+), 1 deletion(-)
+> >=20
+> > diff --git a/fs/nilfs2/sysfs.c b/fs/nilfs2/sysfs.c
+> > index 5bb74a45ad..50876541bd 100644
+> > --- a/fs/nilfs2/sysfs.c
+> > +++ b/fs/nilfs2/sysfs.c
+> > @@ -78,13 +78,17 @@ static int
+> > nilfs_sysfs_create_##name##_group(struct the_nilfs *nilfs) \
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 init_completion(kobj_unregis=
+ter); \
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 err =3D kobject_init_and_add=
+(kobj, &nilfs_##name##_ktype,
+> > parent, \
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 #name); =
+\
+> > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (err) \
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (err) { \
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 kobject_put(kobj); \
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 wait_for_completion(kobj_unregister); \
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 } \
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return err; \
+> > =C2=A0} \
+> > =C2=A0static void nilfs_sysfs_delete_##name##_group(struct the_nilfs
+> > *nilfs) \
+> > =C2=A0{ \
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 kobject_put(&nilfs->ns_##par=
+ent_name##_subgroups-
+> > >sg_##name##_kobj); \
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 wait_for_completion(&nilfs->ns_##=
+parent_name##_subgroups->
+> > \
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 sg_##name##_kobj_unregister); \
+> > =C2=A0}
+> >=20
+> > =C2=A0/****************************************************************=
+*
+> > *******
+> > @@ -1055,6 +1059,7 @@ int nilfs_sysfs_create_device_group(struct
+> > super_block *sb)
+> >=20
+> > =C2=A0cleanup_dev_kobject:
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 kobject_put(&nilfs->ns_dev_k=
+obj);
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 wait_for_completion(&nilfs->ns_de=
+v_kobj_unregister);
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 kfree(nilfs->ns_dev_subgroup=
+s);
+> >=20
+> > =C2=A0failed_create_device_group:
+> > @@ -1070,6 +1075,7 @@ void nilfs_sysfs_delete_device_group(struct
+> > the_nilfs *nilfs)
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 nilfs_sysfs_delete_segctor_g=
+roup(nilfs);
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 kobject_del(&nilfs->ns_dev_k=
+obj);
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 kobject_put(&nilfs->ns_dev_k=
+obj);
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 wait_for_completion(&nilfs->ns_de=
+v_kobj_unregister);
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 kfree(nilfs->ns_dev_subgroup=
+s);
+> > =C2=A0}
+> >=20
+> >=20
+> > base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
+> > --
+> > 2.43.0
+> >=20
+>=20
+> Hi Yingjie,
+>=20
+> Thank you for the patch.=C2=A0 The changes look good to me.
+>=20
+> One note for future submissions: running scripts/checkpatch.pl on the
+> patch reported corruption errors (such as "ERROR: patch seems to be
+> corrupt (line wrapped?)").=C2=A0 To isolate the cause, I checked the raw
+> message at
+> https://lore.kernel.org/all/20261207155107.3474802-1-x-professor@outlook.=
+com/raw
+> and found that the submitted message has broken quoted-printable
+> encoding (with literal "=3D0A=3D" and "=3D3D" sequences and line wraps,
+> likely related to sending via outlook.com).=C2=A0 Please be careful to
+> avoid
+> encoding corruption in future submissions (for example, by sending
+> via
+> git send-email).
+>=20
+> Acked-by: Ryusuke Konishi <konishi.ryusuke@gmail.com>
+>=20
+> Hi Viacheslav,
+>=20
+> Could you please apply this patch directly to your nilfs2 tree?
+> Note that while "git am" reconstructed a clean commit in my
+> environment,
+> the submitted message encoding is broken as noted above, so please be
+> careful when applying it.
+>=20
+>=20
 
-On Mon, Dec 7, 2026 at 3:53=E2=80=AFAM Lorenzo Ferrari <loreferro01@gmail.c=
-om> wrote:
->
-> An RFCOMM tty device is reparented under the hci_conn device of its peer
-> by rfcomm_reparent_device(). When the ACL link goes away,
-> hci_conn_del_sysfs() moves the rfcomm tty children of the connection to
-> no parent before unregistering it, and nothing serializes that move with
-> the unregistration of the tty in rfcomm_dev_destruct():
->
->  - device_del() reads dev->parent once on entry and later calls
->    klist_del(&dev->p->knode_parent) for that parent. If the tty is moved
->    in between, its node is unlinked twice and klist_put() dereferences
->    a NULL klist:
->
->   RFCOMMRELEASEDEV                   HCI Disconnection Complete
->   device_del(tty)
->     parent =3D dev->parent (hci0:1)
->                                      hci_conn_del_sysfs()
->                                        device_move(tty, NULL)
->                                          klist_remove(knode_parent)
->     klist_del(&dev->p->knode_parent)
->       klist_put(): knode_klist() is NULL
->
->   KASAN: null-ptr-deref in range [0x0000000000000058-0x000000000000005f]
->   RIP: 0010:klist_put+0x47/0x160
->   Call Trace:
->    device_del+0x1ee/0xc90
->    device_destroy+0x8a/0xd0
->    tty_unregister_device+0x79/0x1c0
->    rfcomm_dev_destruct+0x11a/0x290
->    rfcomm_dev_ioctl+0x1b1/0x1a00
->
->  - if hci_conn_del_sysfs() finds the tty just before it is deleted, its
->    device_move() then runs on a device that device_del() has removed:
->
->   KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
->   RIP: 0010:kernfs_rename_ns+0x3e/0x980
->   Call Trace:
->    kobject_move+0x126/0x270
->    device_move+0x2ea/0xdc0
->    hci_conn_del_sysfs.cold+0x7e/0x12f
->    hci_conn_del+0x56f/0xeb0
->    hci_conn_hash_flush+0x155/0x1f0
->    hci_dev_close_sync+0x595/0x10a0
->
-> Commit 9b851b09b392 ("Bluetooth: hci_sysfs: Fix NULL pointer dereference
-> in device_del()") removed the same race for BNEP network devices by
-> limiting hci_conn_del_sysfs() to rfcomm ttys again; for the ttys it is
-> still there.
->
-> Add a lock to hci_sysfs.c that hci_conn_del_sysfs() holds while it moves
-> the rfcomm ttys, and hci_conn_detach_child() that detaches a device
-> under the same lock. rfcomm_dev_destruct() calls it before
-> tty_unregister_device(): either hci_conn_del_sysfs() has already moved
-> the tty, or it no longer finds it among the children of the connection,
-> and device_del() always runs with no parent. The lock is global and
-> innermost, so RFCOMM needs neither to find the controller of the
-> connection, which hci_get_route() no longer returns once HCI_UP is
-> cleared, nor to take hdev->lock, which is ordered before rfcomm_mutex
-> and rfcomm_dev_destruct() can run in krfcommd under rfcomm_mutex.
->
-> Reproduced on bluetooth.git (b8897792d795) with a vhci controller: an
-> L2CAP connect brings up an ACL link, RFCOMMCREATEDEV creates a tty that
-> is reparented under hci0:1, and RFCOMMRELEASEDEV races an HCI
-> Disconnection Complete event, HCIDEVDOWN or the removal of the
-> controller. With msleep() calls widening the windows in device_del()
-> and in hci_conn_del_sysfs(), every run crashes as above in the first
-> round. Without any delay, a stress test with four threads creating,
-> opening and releasing ttys while the link is repeatedly dropped crashes
-> with the first trace within 20 seconds.
->
-> With this patch, with and without the delays, 100 rounds of each
-> ordering and trigger, rounds with a connected DLC (an emulated RFCOMM
-> peer), the syzbot BNEP reproducer and 90 seconds of the stress test
-> (about 33000 tty cycles and 2700 link drops) ran with no KASAN, lockdep
-> or hung task report, and a KCSAN build reported nothing in the code
-> changed here.
->
-> Fixes: acea6852f32b ("[BLUETOOTH]: Move children of connection device to =
-NULL before connection down.")
-> Cc: stable@vger.kernel.org
-> Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
-> Signed-off-by: Lorenzo Ferrari <loreferro01@gmail.com>
-> ---
-> Changes v2 -> v3:
->  - Serialize with a lock in hci_sysfs.c instead of hdev->lock, after the
->    sashiko review of v2: hci_get_route() returns NULL once
->    hci_dev_close_sync() has cleared HCI_UP while the connections are
->    still being deleted, and taking hdev->lock in rfcomm_dev_destruct(),
->    which can run in krfcommd under rfcomm_mutex, inverts the order that
->    commit ac022970e9fb ("Bluetooth: RFCOMM: connect the session socket
->    without rfcomm_mutex") restored for rfcomm_dlc_open().
->  - Leave rfcomm_dev_shutdown() unchanged: concurrent device_move() calls
->    are serialized by device_pm_lock(), only device_del() is not.
->  - Rebased on bluetooth.git b8897792d795.
-> Changes v1 -> v2:
->  - Take and release hdev->lock in the same branch (clang context
->    analysis).
->
-> v2: https://lore.kernel.org/linux-bluetooth/20261130173508.78016-1-lorefe=
-rro01@gmail.com/
-> v1: https://lore.kernel.org/linux-bluetooth/20261130103529.65147-1-lorefe=
-rro01@gmail.com/
->
-> Unrelated to this patch, the same inversion is still taken when the DLC
-> of an RFCOMM tty connects: rfcomm_dev_state_change() calls
-> rfcomm_reparent_device(), which takes hdev->lock, from krfcommd under
-> rfcomm_mutex. With an emulated peer, opening the tty and then sending an
-> Encryption Change event makes lockdep report it on b8897792d795:
->
->   -> #2 (&hdev->lock): rfcomm_reparent_device <- rfcomm_dev_state_change
->                        <- rfcomm_run
->   -> #0 (rfcomm_mutex): rfcomm_security_cfm <- hci_encrypt_cfm
->                         <- hci_encrypt_change_evt
->
->  include/net/bluetooth/hci_core.h |  1 +
->  net/bluetooth/hci_sysfs.c        | 23 +++++++++++++++++++++++
->  net/bluetooth/rfcomm/tty.c       | 10 +++++++++-
->  3 files changed, 33 insertions(+), 1 deletion(-)
->
-> diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci=
-_core.h
-> index 7cf63bc0f4..85ac1dff0f 100644
-> --- a/include/net/bluetooth/hci_core.h
-> +++ b/include/net/bluetooth/hci_core.h
-> @@ -1998,6 +1998,7 @@ void hci_init_sysfs(struct hci_dev *hdev);
->  void hci_conn_init_sysfs(struct hci_conn *conn);
->  void hci_conn_add_sysfs(struct hci_conn *conn);
->  void hci_conn_del_sysfs(struct hci_conn *conn);
-> +void hci_conn_detach_child(struct device *dev);
->
->  #define SET_HCIDEV_DEV(hdev, pdev) ((hdev)->dev.parent =3D (pdev))
->  #define GET_HCIDEV_DEV(hdev) ((hdev)->dev.parent)
-> diff --git a/net/bluetooth/hci_sysfs.c b/net/bluetooth/hci_sysfs.c
-> index c2065abf75..71bb61f0df 100644
-> --- a/net/bluetooth/hci_sysfs.c
-> +++ b/net/bluetooth/hci_sysfs.c
-> @@ -34,6 +34,27 @@ static int __match_tty(struct device *dev, const void =
-*data)
->         return !strncmp(dev_name(dev), "rfcomm", 6);
->  }
->
-> +/* Serializes hci_conn_del_sysfs() moving the rfcomm ttys out of a conne=
-ction
-> + * with hci_conn_detach_child() detaching one before it is unregistered.
-> + */
-> +static DEFINE_MUTEX(hci_conn_child_lock);
-> +
-> +/* Detach @dev from the connection device it was moved under, if any.
-> + *
-> + * device_del() reads dev->parent once and later unlinks the device from
-> + * that parent's klist, and a device_move() concurrent with device_del()=
- acts
-> + * on a device that is going away. Callers detach the device with this b=
-efore
-> + * unregistering it, so that hci_conn_del_sysfs() can't move it meanwhil=
-e.
-> + */
-> +void hci_conn_detach_child(struct device *dev)
-> +{
-> +       mutex_lock(&hci_conn_child_lock);
-> +       if (dev->parent)
-> +               device_move(dev, NULL, DPM_ORDER_DEV_LAST);
-> +       mutex_unlock(&hci_conn_child_lock);
-> +}
-> +EXPORT_SYMBOL(hci_conn_detach_child);
-> +
->  void hci_conn_init_sysfs(struct hci_conn *conn)
->  {
->         struct hci_dev *hdev =3D conn->hdev;
-> @@ -79,6 +100,7 @@ void hci_conn_del_sysfs(struct hci_conn *conn)
->         /* If there are devices using the connection as parent reset it t=
-o NULL
->          * before unregistering the device.
->          */
-> +       mutex_lock(&hci_conn_child_lock);
->         while (1) {
->                 struct device *dev;
->
-> @@ -88,6 +110,7 @@ void hci_conn_del_sysfs(struct hci_conn *conn)
->                 device_move(dev, NULL, DPM_ORDER_DEV_LAST);
->                 put_device(dev);
->         }
-> +       mutex_unlock(&hci_conn_child_lock);
->
->         device_unregister(&conn->dev);
->  }
-> diff --git a/net/bluetooth/rfcomm/tty.c b/net/bluetooth/rfcomm/tty.c
-> index 43a03837e3..166878a66d 100644
-> --- a/net/bluetooth/rfcomm/tty.c
-> +++ b/net/bluetooth/rfcomm/tty.c
-> @@ -89,8 +89,16 @@ static void rfcomm_dev_destruct(struct tty_port *port)
->
->         rfcomm_dlc_put(dlc);
->
-> -       if (dev->tty_dev)
-> +       if (dev->tty_dev) {
-> +               /* hci_conn_del_sysfs() moves the tty out of its connecti=
-on when
-> +                * the link goes down: detach it serialized with that fir=
-st.
-> +                * With the last port reference gone and the DLC detached=
- above,
-> +                * rfcomm_dev_shutdown() and rfcomm_reparent_device() can=
- no
-> +                * longer move it.
-> +                */
-> +               hci_conn_detach_child(dev->tty_dev);
->                 tty_unregister_device(rfcomm_tty_driver, dev->id);
-> +       }
->
->         mutex_lock(&rfcomm_dev_lock);
->         list_del(&dev->list);
-> --
-> 2.56.1
+Applied.
 
-Sashiko flagged one more problem:
+I don't have/see the initial patch in my email client. Probably, it is
+because of this issue.
 
-https://sashiko.dev/#/patchset/20261207084959.12852-1-loreferro01%40gmail.c=
-om
-
---=20
-Luiz Augusto von Dentz
+Thanks,
+Slava.
