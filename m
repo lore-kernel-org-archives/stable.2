@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671203;
-	b=c6MGK5XGtNPKNLLaImVe9SKO6YmBiK3rQDkbYgE7tEqHZoxpua/os/HHxgbFNkwz5mAH
-	 7+JFIuSPipgJmHEMEX29S62uwqejOh5Hx+muVL/Ju09FQAGm/9I5bGzuGbSLvM2t6xVOr
-	 Sm7Q4+4pDQZc+mtRbaMLXQkfWXZN4tj/dONabSkoty++7waw2x4f/bvJI3FyTMem+7121
-	 DHXpFilTXqEMXfnAXeRagixoqpXV/TdH/iiMQ+BmHU3NkiQLuccWR768t8hKOhA7BOYN1
-	 pipjOqZgdlBaD+hvNhsbOCSYj5bFNRk/2eMjdWVdLzNNkrocTNv8SkfqmSw2rXf4MfQ==
+	t=1796671209;
+	b=O7uNAcBFgDib+NLG77ZCAEbSCAnfeIFC2SsLil4nM66kNr1a8wE0j29IprWkMacG0BQx
+	 yFVc0cqhjq8lKyQRQRRV3hpSx+Z7PyIjVVSxpdyCJM/wAIqhObapGk5bYmtFRHEQ8Lsch
+	 EXEVnBl5HtY5s5wSOQ+u1kldB8uXGW4H235UiXWsfv6VXK6zoX4LGnQWngPYmm2UPBHQ2
+	 jVqARHgdPw7F1PNMCQjwySMFXVbE5vvYX7AuEsNdkfLNL0Rr+UJVVd/XqwAiFRHXX5MWX
+	 GRqLlAQU62BZs2EVu3RnZYzq3/vXyJNM6eYe5pi8+OrhYPw9FsCeYuH5vhqcHJCluow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671209;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qZZrryltP9ORlSi2IMI53I+HQDrz7Ifi8MP/cr1lduA=;
-	b=O8OofJSVVinwqOHlxkghtjdOo7qsNRl9/PJmqbT0noUZSB5XDL2NWkIRgZtJ/khbVMyf
-	 gqV0yjIa/q1/XwaFJY/bRKHc/RsmP92HbbHKUrPvlv4Zl3z05v8ILD573OYFIw73cLLbD
-	 U2AET0muVLi+nJx5jZdIJO+QdvWG57U1EqpubEUdfMn9u1F9YTpimfRWo9bY7A3SbRjnT
-	 SDLOd7+3sieGfbCvFrwr3HOyTrQZ1ESrsyUypS54D+aMSu19DTyJMdWSzbB45E1n001oe
-	 77B9Eb7Kx24sqWH5sDOU253T3fxDnbO8YCNus6mTYOOt3JQZgYNL1TQLGS6d/FfH8Ug==
+	bh=Xi5WX8AQRSKN4jpLfI2W9WIOoF5CCyKHXhr0ijw/MKI=;
+	b=nVJKj8qjr3VXSR+lS2vAJPKSSDDWkzYb6saunaAbun+OzYflYtnbQs6OrGEMo6rrqzKu
+	 Yh7x/i2VXJ3kZqG5zja6LKuI/AWdXnNmdEYHRJFhuTtXiFMQZ0tXt2O7WZslbTgmAfSSw
+	 CNTB3NL7izq4eDpN2v4/+QnIGpgmJhIJXA6UPjW/lhTYl3MeSIUMCJXkl3J5lp/4z4JS6
+	 o2FZGLWLd/mZRYhKFQ2t9q+Nm+iz7Ukm3eJ+kIpbAlk0A7f8LXe+OHu7AiyPl76eC24mQ
+	 IjKYIZu9dENyf1c31ySwqvN6og3xGPZmfT8MMSUeiHx1v74kQRIdDZLs8yedCdmkbfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sz3iuy0b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6QpUQu6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A389606A31D;
-	Mon,  7 Dec 2026 19:20:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B84C5606A31D;
+	Mon,  7 Dec 2026 19:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sz3iuy0b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2B391F0093B;
-	Mon,  7 Dec 2026 19:20:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6QpUQu6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07DAC1F00936;
+	Mon,  7 Dec 2026 19:20:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671203;
-	bh=qZZrryltP9ORlSi2IMI53I+HQDrz7Ifi8MP/cr1lduA=;
+	s=k20260515; t=1796671209;
+	bh=Xi5WX8AQRSKN4jpLfI2W9WIOoF5CCyKHXhr0ijw/MKI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Sz3iuy0bwJnfweHR+ImVsCLwkIidhJJVAMG3cW7k1hQblgngH0qAyYOPAT+b0eoc9
-	 YZzv0qrKPz0XOEXdugefezN7kf+aGDqKwdj6ORfEqeUzMu6/qiNFRxJpO+kd84rP+Q
-	 IQTsC5Vk/JTXegCyqi2mWBUlBIxIT2AYX4dQRISxkgQdw6jOYHhzAkr82SIT+q9jWh
-	 FuxctQ6CqLMtpJ1jZs4uit3sAheJkstf9EWAfCYg5Bb4g2qA6aHrRAVIXY5gp+hBQ9
-	 ZHZDJOPKwM47oPhCWrwWAI3U9ZyZthozcldubH9a5X8KnqRbUcDXrDgtyL51D1sP+N
-	 pzXlF5xqjvsOg==
+	b=g6QpUQu63R99QjI/a/zm+iMicoUsgq+Q8LW3sYZvGedeSiJ2W4s2So6M2Sfpv3i88
+	 wInKezVTjgFCzCqGO+GqaraJZqwAC/wz7FJeVKeV61qA+0XLBdDEH7eXRtzbSah1y5
+	 Z0toW1v8duk0lk4lxn/KUr4HMcEN5lWythg4PnGdy8AgbqqsuzxDijAZm8lrzmDHm7
+	 Go9Sz0VoeSHwEUNGi06f17W6AcWEVE8CPvZb3UZieX/7rEk6ye3AGwjC/nL3E9cZfc
+	 2PCSkAElyrLm07arzxyzPVSPQ56XfSoS9ph2VQv4sSUyL/2aviPEfgczRA0/94dKrr
+	 2fcyS0Jba0Gow==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
@@ -48,9 +48,9 @@ To: lee@kernel.org,
 	linux-edac@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 08/14] EDAC/versalnet: Fix channel count calculation in init_one_mc()
-Date: Mon,  7 Dec 2026 19:17:20 +0000
-Message-ID: <20261207191843.1919506-9-lee@kernel.org>
+Subject: [PATCH 09/14] EDAC/versalnet: Fix bit shifts and 64-bit arithmetic in convert_to_physical()
+Date: Mon,  7 Dec 2026 19:17:21 +0000
+Message-ID: <20261207191843.1919506-10-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261207191843.1919506-1-lee@kernel.org>
 References: <20261207191843.1919506-1-lee@kernel.org>
@@ -65,34 +65,122 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-MC5_NUM_CHANS_MASK encodes the channel count zero-based (0 for 1
-channel, 1 for 2 channels).  Passing the raw field directly to
-edac_mc_alloc() allocates zero channels on single-channel controllers or
-a single channel on dual-channel controllers, breaking DIMM layer sizing.
+convert_to_physical() contains several address decoding bugs:
+- The ADEC8 row4 bit omits row >>= MC5_EACHBIT before decoding ADEC9.
+- pinf.col is shifted before extracting col_bit_0 and uses 32-bit
+  (pinf.col & 1) shifts instead of BIT(0).
+- The bank-group bits erroneously read pinf.bank instead of pinf.group.
+- high_mem_base, ilcmem_base, blk, rsh_req_addr, and ilc_base_ctrl_add
+  perform 32-bit arithmetic that truncates physical addresses above 4 GiB.
 
-Add 1 to the decoded MC5_NUM_CHANS_MASK value.
+Fix the missing row shift, column shift ordering and width, bank-group
+field reference, and 64-bit address arithmetic.
 
 Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR controller")
-Closes: https://sashiko.dev/#/bug/linux-bf7d13c1-5ad7-4f66-b0ae-5b954c64d24f
+Closes: https://sashiko.dev/#/bug/linux-05ec2cd2-952d-4749-bfbb-b2f069cbce9c
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/edac/versalnet_edac.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/edac/versalnet_edac.c | 36 ++++++++++++++++++-----------------
+ 1 file changed, 19 insertions(+), 17 deletions(-)
 
 diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
-index 70cc35acb4d3..9ac4747ed3ce 100644
+index 9ac4747ed3ce..0ae896eff719 100644
 --- a/drivers/edac/versalnet_edac.c
 +++ b/drivers/edac/versalnet_edac.c
-@@ -796,7 +796,7 @@ static int init_one_mc(struct mc_priv *priv, struct platform_device *pdev, int i
- 	int rc;
+@@ -271,7 +271,8 @@ static unsigned long convert_to_physical(struct mc_priv *priv,
+ 					 union ecc_error_info pinf,
+ 					 int controller, int *error_data)
+ {
+-	u32 row, blk, rsh_req_addr, interleave, ilc_base_ctrl_add, ilc_himem_en, reg, offset;
++	u32 row, interleave, ilc_himem_en, reg, offset;
++	u64 blk, rsh_req_addr, ilc_base_ctrl_add;
+ 	u64 high_mem_base, high_mem_offset, low_mem_offset, ilcmem_base;
+ 	unsigned long err_addr = 0, addr;
+ 	union row_col_mapping cols;
+@@ -318,6 +319,7 @@ static unsigned long convert_to_physical(struct mc_priv *priv,
+ 	err_addr |= (row & BIT(0)) << rows.row3;
+ 	row >>= MC5_EACHBIT;
+ 	err_addr |= (row & BIT(0)) << rows.row4;
++	row >>= MC5_EACHBIT;
  
- 	config = priv->adec[CONF + i * ADEC_NUM];
--	num_chans = FIELD_GET(MC5_NUM_CHANS_MASK, config);
-+	num_chans = FIELD_GET(MC5_NUM_CHANS_MASK, config) + 1;
- 	rank = 1 << FIELD_GET(MC5_RANK_MASK, config);
- 	dwidth = FIELD_GET(MC5_BUS_WIDTH_MASK, config);
+ 	reg = error_data[ADEC9];
+ 	rows.i = reg;
+@@ -330,31 +332,31 @@ static unsigned long convert_to_physical(struct mc_priv *priv,
+ 	row >>= MC5_EACHBIT;
  
+ 	col_bit_0 = FIELD_GET(MASK_24, error_data[ADEC9]);
++	err_addr |= (pinf.col & BIT(0)) << col_bit_0;
+ 	pinf.col >>= 1;
+-	err_addr |= (pinf.col & 1) << col_bit_0;
+ 
+ 	cols.i = error_data[ADEC10];
+-	err_addr |= (pinf.col & 1) << cols.col1;
++	err_addr |= (pinf.col & BIT(0)) << cols.col1;
+ 	pinf.col >>= 1;
+-	err_addr |= (pinf.col & 1) << cols.col2;
++	err_addr |= (pinf.col & BIT(0)) << cols.col2;
+ 	pinf.col >>= 1;
+-	err_addr |= (pinf.col & 1) << cols.col3;
++	err_addr |= (pinf.col & BIT(0)) << cols.col3;
+ 	pinf.col >>= 1;
+-	err_addr |= (pinf.col & 1) << cols.col4;
++	err_addr |= (pinf.col & BIT(0)) << cols.col4;
+ 	pinf.col >>= 1;
+-	err_addr |= (pinf.col & 1) << cols.col5;
++	err_addr |= (pinf.col & BIT(0)) << cols.col5;
+ 	pinf.col >>= 1;
+ 
+ 	cols.i = error_data[ADEC11];
+-	err_addr |= (pinf.col & 1) << cols.col1;
++	err_addr |= (pinf.col & BIT(0)) << cols.col1;
+ 	pinf.col >>= 1;
+-	err_addr |= (pinf.col & 1) << cols.col2;
++	err_addr |= (pinf.col & BIT(0)) << cols.col2;
+ 	pinf.col >>= 1;
+-	err_addr |= (pinf.col & 1) << cols.col3;
++	err_addr |= (pinf.col & BIT(0)) << cols.col3;
+ 	pinf.col >>= 1;
+-	err_addr |= (pinf.col & 1) << cols.col4;
++	err_addr |= (pinf.col & BIT(0)) << cols.col4;
+ 	pinf.col >>= 1;
+-	err_addr |= (pinf.col & 1) << cols.col5;
++	err_addr |= (pinf.col & BIT(0)) << cols.col5;
+ 	pinf.col >>= 1;
+ 
+ 	reg = error_data[ADEC12];
+@@ -363,11 +365,11 @@ static unsigned long convert_to_physical(struct mc_priv *priv,
+ 	err_addr |= (pinf.bank & BIT(0)) << FIELD_GET(MC5_BANK1_MASK, reg);
+ 	pinf.bank >>= MC5_EACHBIT;
+ 
+-	err_addr |= (pinf.bank & BIT(0)) << FIELD_GET(MC5_GRP_0_MASK, reg);
++	err_addr |= (pinf.group & BIT(0)) << FIELD_GET(MC5_GRP_0_MASK, reg);
+ 	pinf.group >>= MC5_EACHBIT;
+-	err_addr |= (pinf.bank & BIT(0)) << FIELD_GET(MC5_GRP_1_MASK, reg);
++	err_addr |= (pinf.group & BIT(0)) << FIELD_GET(MC5_GRP_1_MASK, reg);
+ 	pinf.group >>= MC5_EACHBIT;
+-	err_addr |= (pinf.bank & BIT(0)) << FIELD_GET(MASK_24, reg);
++	err_addr |= (pinf.group & BIT(0)) << FIELD_GET(MASK_24, reg);
+ 	pinf.group >>= MC5_EACHBIT;
+ 
+ 	reg = error_data[ADEC4];
+@@ -386,14 +388,14 @@ static unsigned long convert_to_physical(struct mc_priv *priv,
+ 	err_addr |= (pinf.lrank & BIT(0)) << FIELD_GET(MASK_24, reg);
+ 	pinf.lrank >>= MC5_EACHBIT;
+ 
+-	high_mem_base = (priv->adec[ADEC2 + offset] & MC5_MEM_MASK) * MC5_HIMEM_BASE;
++	high_mem_base = (u64)(priv->adec[ADEC2 + offset] & MC5_MEM_MASK) * MC5_HIMEM_BASE;
+ 	interleave = priv->adec[ADEC13 + offset] & MC5_INTERLEAVE_SEL;
+ 
+ 	high_mem_offset = priv->adec[ADEC3 + offset] & MC5_MEM_MASK;
+ 	low_mem_offset = priv->adec[ADEC1 + offset] & MC5_MEM_MASK;
+ 	reg = priv->adec[ADEC14 + offset];
+ 	ilc_himem_en = !!(reg & MC5_ILC_HIMEM_EN);
+-	ilcmem_base = (reg & MC5_ILC_MEM) * SZ_1M;
++	ilcmem_base = (u64)(reg & MC5_ILC_MEM) * SZ_1M;
+ 	if (ilc_himem_en)
+ 		ilc_base_ctrl_add = ilcmem_base - high_mem_offset;
+ 	else
 -- 
 2.56.1.915.g69d5ec7298-goog
 
