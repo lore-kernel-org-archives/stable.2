@@ -1,79 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796612900;
-	b=sZ23mah+SBS5qp99v9udrxGWJAd34HdDkJDfUDg76LjdapCQFg73naADWjkpg9AU40WX
-	 NaF2d/xXukaMi3pQyrVwPeXEQZLARNsVpSmMvDgz9iqcVj8CLHt8+abnQrcfFkdTXuVjF
-	 JYHg7Kdt36OMt00Ek/OI3bbmL9xyqsir4MwEmwssWr3CEOafXr4UNtT7e08VUkr+l5Fac
-	 yNqh3/ssmYR4kqpP1HRyECJCudq3tZV4eowzpxmC08jjMp+MTS/MbPDXj5Uuj3AQ4VZQB
-	 fFboNn26SAKjrVY3d+jSVsbNxM1D93DPd5pcJYG/lpqGwUuWycYMgCe23cfngaO0sQg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612900;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wKd3GWdLn03ZUL+v8lSK8t0UjyHAYS/8ZI0iVhYtnHA=;
-	b=s4jt6NEWS7lXTfmr4ETCoakMgbXhfXmu06VJAVTmSCc1Djw7Q1K1wvtQfzOLM8CcUnic
-	 kIYXMXu8fTZLehJmT2XDyO49qXP2c2ZKZCmXPbaTTKdgx1Rw7oNli7Zl6M8gvd1y2oFnt
-	 i9CY7dKmW03q/Rk4Ji4G8+xt1AYJ8lwQqcqHfhJEbtmqp1FRFSanrtP5lsNAoBdqJgsHo
-	 ZPbN4EHzFKEHfOOlM3PKn/pfUWJF4yFHvH038fsK0YDkqfQfDBVC/dcZys1wWIPiWmk9P
-	 jK8t6CMIIk1rReCeYywWXs5HmfcCBse7YGrHteUd0nLYwYRjKkMCXW3OZlCgg+swxCA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ne3EVh9x;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1666606A31F;
-	Mon,  7 Dec 2026 03:08:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ne3EVh9x
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796612900;
-	b=1RNL72wg0EhDzJ0aaqtf5iKEsPLCoFSQDoFEkdfTYhtGXBJz0uSgYBbrtR+3z+QFnq73
-	 QsKkl0+gw2cwLKcV7iWaGRx3vG6yo4WIvTrRlImAMfLQu81cY0e97ibewqvba/24qIcYt
-	 rt+BblMuUg5zQnSPNzYv2G1eAAbH24rCTDjkEES2Ya1ldsnFV4DZ9W93m83cFIH7NRYRs
-	 MYlkrEhBWCkGx6Fsz/w6M6rLF92ehOSkUZiPCMwHK1UUuVoAj/vSnieo9HTHzpEtoXQ8Z
-	 kQPNVCZ6Zj9lxzo0HOujYy4tmNhBpP7C2ebdgAdXAt+nD2OMsy8MRIsk3HZqPKTvmWw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796612900;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796613355;
+	b=VjtLXympsDIuN+EfXREkPgYYOd5SmYWaA/XXlFWPdJImNugb/yYLvLVbr+Y2ZEhs1iwM
+	 PY5cc2RfdUipJe9DTx0GbmvKxlk5AvJZp3Se8++e4UF589w+CfaX2251LIyK9ykYT6TUB
+	 8/a4i+UJXsG1/v3SBcf8Bu9cCb757FXPYw/BL2QVXZDOl9JTZW7xHZOYTZe38rELb4ZV2
+	 F8b7MeDsWRBgmLlWri8LMm9gTERmJc0O04Qj/oCsBGSVg/aOdmhlEHrgxZUkuAlLSRgZe
+	 t7nXyrZ0x1sGxGmMNxzuOL2SFIzCOr3O9lq1lh8Hq4hX+ZcaJCkdzrrj/QZWAH+6tSw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796613355;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wKd3GWdLn03ZUL+v8lSK8t0UjyHAYS/8ZI0iVhYtnHA=;
-	b=brdO9nEALb2iE+14XnLDEeBn781jmhLqCiD8shpgdnHG/+P9e9oUJmaCBCr/AnnFdb99
-	 7hA8W6Qyrm0BUpVztO8SMcqlJPTXHsJ/E9P+A6m+4Z6VcnM7A/RRdcARaOp9hqJ/ULhDA
-	 j3S6KfTsMYZDCVEswht0kND68IsFSGJ4aWoxF/5vWcrgbopq8QMfW89Lq2IPVuD9Sn01u
-	 1mxeuC453wJIw2+XgGekvjnO3/gINgAvUgyZiKXiTIT94Gk5CEeEzpPut0epJmdfL+w2l
-	 HCu2pfnLF8dLkH/MauNFcHDQpwcAg5UglxlbJJmaK5zPwoBCbiDP9heWvKjBhDjM/Fw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F04971F0093B;
-	Mon,  7 Dec 2026 03:08:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796612900;
-	bh=wKd3GWdLn03ZUL+v8lSK8t0UjyHAYS/8ZI0iVhYtnHA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ne3EVh9xsRRhriapoPz7dYw4zwSGPghDNVzKwv5iDOKB2nAKx8avd8V5xTr3R7NPC
-	 ky4icMj1e9FSDSLgOttykKw5B30wmBCvChSUJFyptIuwYeCL4Nf393a8E0R4dkkiRf
-	 PyxAiJSWj/9/zvcVB2Krguihv3JygUwYzsVOYSWgJUqwkzsIw6RGUEAgM0W33XyBA/
-	 c9Z3ZjNUFbrLowPzm++r/Jo9CELuDgZdk4Rlc04mN6kelLL9kw8YI97KxWqjE2tCb8
-	 4tc5ngqnKJQ9OX096tL0XW6zg6JdRKw7xULIv4CmQAdM0U9gmT1SDHYEUNAj2nVSLf
-	 RlyZ48rCn3cQw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6C81F50A7F;
-	Mon,  7 Dec 2026 03:08:18 +0000 (UTC)
-From: Mostafa Amin via B4 Relay <devnull+mostafa.amin.windriver.com@kernel.org>
-Date: Sun, 06 Dec 2026 22:08:17 -0500
-Subject: [PATCH] nvme-fabrics: drop nvmf_dev_mutex in nvmf_dev_show() to
- avoid deadlock
+	bh=JW+syuREIBxYQr0rOPlml6nzjoA0LQgNMKnMPPxhDUs=;
+	b=s1DH0vVzS9mDyNvteP1YrudSHyMgVCMIf0a6WXqw7M9V/2Mz6Us172b3zv8Elcq/MoQr
+	 Lvb6cbihuTpbTmL4wCE8JV+ZcQAaHewpE342iYGnNDvW9PL/P5N4AK8CWoTV3W1/T19qZ
+	 R0V3SbH5Q/l/jn4rx2W7sSrxxpORvFH4BbQcwA52RzLUDAvqO/9/FXJY1j0UnCccARUlN
+	 CcIefMyoKc9Awp3cObQL+LQU9xPsxmjTXwCmkamDJgD5At9mlZIDTsBgyrI7yoEgCjl53
+	 5D8bni8UTHH8ErSGNJn06eBXzeMzv73ycDGo/xAtebxdJ88rNIOmlt4b9J56Ri36w/w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=nD6rqZcN;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EAD0A606A31D;
+	Mon,  7 Dec 2026 03:15:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAD0A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=nD6rqZcN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=nD6rqZcNsZNk9NouqrykzS+3eefFNQiafckb/xSJcNjcxVc6H1oBZRjmmBu2mny06XhJu4smLTh5L
+	 ZdtxCPZ+NR69Quf0crzxkqlcZYhdWacBsXIWVv7iUByj4K51tH9ryKLXZxAWS9jcZz1bThPfDv51Wf
+	 FqANJ4eeADOFd5HU=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b1624e6a13-f2b85;
+	Mon, 07 Dec 2026 11:15:51 +0800 (CST)
+X-RM-TRANSID:2ee26b1624e6a13-f2b85
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[223.112.32.189])
+	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b1624e6b00-ea668;
+	Mon, 07 Dec 2026 11:15:51 +0800 (CST)
+X-RM-TRANSID:2ee86b1624e6b00-ea668
+From: guohongyu <guohongyu@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: xuanzhuo@linux.alibaba.com,
+	guwen@linux.alibaba.com,
+	lulie@linux.alibaba.com,
+	13057616121@163.com,
+	Hongyu Guo <guohongyu@cmss.chinamobile.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] eea: do not credit TX completions without a matching descriptor
+Date: Mon,  7 Dec 2026 11:08:32 +0800
+Message-ID: <20261207030832.363137-1-guohongyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,164 +71,214 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-fix-krn-2026-0010-v1-1-2b3188ac1d78@windriver.com>
-X-B4-Tracking: v=1; b=H4sIACAjFmsC/x2MUQqAIBAFryL73cIqYdhVoo/QtZbAQiEC6e5Zn
- /OYNxUKZ+ECo6qQ+ZIiR2qgOwV+W9LKKKExGDJWG7IY5cY9J/wGJNKEto+D80NwkRy035m5SX9
- zmp/nBRjpCIFjAAAA
-To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
- Armen Baloyan <armenx.baloyan@intel.com>, Ming Lin <ming.l@ssi.samsung.com>, 
- Jay Freyensee <james.p.freyensee@intel.com>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org, 
- syzbot+2398b0f6924a70b7de12@syzkaller.appspotmail.com, 
- stable@vger.kernel.org, Mostafa Amin <mostafa.amin@windriver.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796612898; l=6026;
- i=mostafa.amin@windriver.com; s=20261126; h=from:subject:message-id;
- bh=FNwAJT8TuZ6O3AS5uipw8Z7XRfolRYTnzqR/CyruzRw=;
- b=jrgxiTRDoKgaL6BxxYoYgqGmGacu9iflP9sjb7YTbS6dADvHJky4e3ORXClPV45rS0clWHFDU
- anyfqxEB92+Ann3WrG8+BxY6USAwVtcW4jfN4x/3+YBpj6l4CxXi1ci
-X-Developer-Key: i=mostafa.amin@windriver.com; a=ed25519;
- pk=miyC6GYBn9SqytJ6Cgwe1MLT98rhnwuFEIO8ErmAetY=
-X-Endpoint-Received: by B4 Relay for mostafa.amin@windriver.com/20261126
- with auth_id=1656
-X-Original-From: Mostafa Amin <mostafa.amin@windriver.com>
-Reply-To: mostafa.amin@windriver.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Mostafa Amin <mostafa.amin@windriver.com>
+From: Hongyu Guo <guohongyu@cmss.chinamobile.com>
 
-syzbot reported a circular locking dependency involving nvmf_dev_mutex,
-sockfs inode_lock, generic netlink cb_lock, IMA iint->mutex, and
-seq_file->lock (&p->lock):
+eea_clean_tx() credits num_free for every completion it takes off the
+CQ, even when it maps to no in-flight descriptor: an id outside the
+ring, or a meta whose data is NULL. num_free is the only transmit
+throttle, so a device that emits such completions inflates the credit
+count past the free descriptors: the queue never stops, the free-meta
+list runs dry, and __eea_tx_desc_fill() dereferences the NULL returned
+by eea_tx_meta_get().
 
-  CPU0 (write /dev/nvme-fabrics)    CPU1 (read /dev/nvme-fabrics + IMA)
-  ------------------------------    -----------------------------------
-  nvmf_dev_write()                  seq_read_iter()
-    mutex_lock(&nvmf_dev_mutex)       mutex_lock(&p->lock)
-    nvmf_create_ctrl()                nvmf_dev_show()
-      nvme_tcp_create_ctrl()            mutex_lock(&nvmf_dev_mutex)
-        nvme_tcp_alloc_queue()
-          __fput_sync(sock->file)   /* coupled via IMA FILE_CHECK:
-            __sock_release()         *   sockfs inode_lock -> cb_lock
-              inode_lock(inode)      *   -> iint->mutex -> &p->lock
-                                     */
+Advance the CQ without crediting the ring for such completions, and
+fail eea_tx_desc_fill() when no free meta is available, unmapping a
+fragment whose descriptor was never taken.
 
-Because seq_open() shares a single lockdep class (&p->lock) across
-seq_file instances, acquiring nvmf_dev_mutex inside nvmf_dev_show()
-orders nvmf_dev_mutex below seq_file->lock and every lock that reads a
-seq_file (such as IMA measuring a sysfs or tracefs file during firmware
-loading), while nvmf_dev_write() holds nvmf_dev_mutex across
-nvmf_create_ctrl() (which creates and tears down transport sockets,
-sysfs attributes, and queues). Holding nvmf_dev_mutex in nvmf_dev_show()
-also stalls readers of /dev/nvme-fabrics behind unrelated slow or
-timing-out connect attempts.
-
-nvmf_dev_mutex is still needed in nvmf_dev_write() to serialize global
-controller creation (preserving the !duplicate_connect check across
-transports) and to ensure seq_file->private transitions at most once
-from NULL to a live struct nvme_ctrl pointer per open file. However,
-nvmf_dev_show() does not need nvmf_dev_mutex: VFS keeps the open struct
-file pinned for the duration of read(), so nvmf_dev_release() cannot
-drop the controller reference until all nvmf_dev_show() calls finish,
-and ctrl->instance is immutable after nvme_init_ctrl().
-
-Publish seq_file->private in nvmf_dev_write() with smp_store_release()
-and read it in nvmf_dev_show() with smp_load_acquire(), using
-READ_ONCE() for ctrl->cntlid in case a concurrent controller reconnect
-updates it. Removing nvmf_dev_mutex from nvmf_dev_show() leaves
-nvmf_dev_mutex with no outer lock dependencies and breaks the cycle.
-
-Fixes: 07bfcd09a288 ("nvme-fabrics: add a generic NVMe over Fabrics library")
-Reported-by: syzbot+2398b0f6924a70b7de12@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=2398b0f6924a70b7de12
+Fixes: aef5055e9764 ("eea: implement packet transmit logic")
 Cc: stable@vger.kernel.org
-Signed-off-by: Mostafa Amin <mostafa.amin@windriver.com>
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
+Cc: Wen Gu <guwen@linux.alibaba.com>
+Cc: Philo Lu <lulie@linux.alibaba.com>
+Signed-off-by: Hongyu Guo <guohongyu@cmss.chinamobile.com>
 ---
-Note: this also resolves the reverse-ordered sister syzbot report
-"possible deadlock in nvmf_dev_show"
-(https://syzkaller.appspot.com/bug?extid=0e8964254f19d55e5679).
+Changes since v1 (https://lore.kernel.org/netdev/20261204062855.344139-1-guohongyu@cmss.chinamobile.com/):
 
-Tested on v7.4-rc5 (x86_64 QEMU/KVM, 4 vCPUs, CONFIG_PROVE_LOCKING=y,
-CONFIG_KASAN=y, CONFIG_UBSAN=y, CONFIG_DEBUG_ATOMIC_SLEEP=y,
-CONFIG_DEBUG_KMEMLEAK=y, CONFIG_NVME_FABRICS=y, CONFIG_NVME_TCP=y,
-CONFIG_NVME_TARGET_LOOP=y, CONFIG_CFG80211=y, CONFIG_IMA=y,
-CONFIG_IMA_WRITE_POLICY=y, panic_on_warn=1):
-  - Deterministic C reproducer (read /dev/nvme-fabrics + IMA FILE_CHECK
-    on sysfs/tracefs + NL80211_CMD_RELOAD_REGDB + netlink close +
-    /dev/nvme-fabrics failed TCP connect): 3/3 crashes before fix, 0/10
-    crashes after fix, and 3/3 crashes with fix reverted.
-  - /dev/nvme-fabrics functional & concurrency suite (pre-write token
-    listing, TCP connect failure cleanup, live nvme-loop connect +
-    post-write read + sequential/concurrent shared-fd duplicate write
-    returning -EINVAL, 4-thread read vs write publish stress, and
-    reverse-order IMA/nl80211/nvmf_dev_show lockdep check): 1/1 crash
-    before fix, 0/5 crashes (all subtests passing) after fix, plus 0/5
-    KCSAN data races on nvmf_* under CONFIG_KCSAN=y (kcsan.skip_watch=200).
-  - Unmodified syzbot C reproducer (200-fork /dev/nvme-fabrics exit race
-    with IMA FILE_CHECK + NL80211_CMD_RELOAD_REGDB): 0/3 crashes after
-    fix.
-  - W=1 builds of drivers/nvme/host/ on x86_64 debug (GCC), x86_64
-    allmodconfig CONFIG_NVME_FABRICS=m (GCC), x86_64 (Clang 18.1.3), and
-    arm64 cross-build (Clang 18.1.3), plus sparse (C=2) and
-    checkpatch.pl --strict: 0 new warnings, 0 sparse findings, 0
-    checkpatch warnings/checks.
+- eea_tx_desc_fill() now unmaps a fragment when it fails to take a
+  descriptor for it. In v1 that mapping was leaked.
+- The commit message no longer claims protection against replayed
+  completions whose id was reused by a newer packet. The CQE carries
+  no generation number, so eea_clean_tx() cannot distinguish such a
+  replay from the new packet's own completion.
+- eea_ering_cq_ack_desc() now calls eea_ering_cq_skip_desc() instead
+  of duplicating the CQ advance.
 
-Not tested: physical NVMe-oF RDMA/FC fabric hardware, non-x86_64 runtime,
-Clang >= 23 CONFIG_WARN_CONTEXT_ANALYSIS (host has Clang 18.1.3),
-smatch/coccinelle (not installed on test host).
----
- drivers/nvme/host/fabrics.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ drivers/net/ethernet/alibaba/eea/eea_ring.c | 12 ++++-
+ drivers/net/ethernet/alibaba/eea/eea_ring.h |  1 +
+ drivers/net/ethernet/alibaba/eea/eea_tx.c   | 59 ++++++++++++++++++---
+ 3 files changed, 63 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
-index 5ed91557f070..4a59d8e34254 100644
---- a/drivers/nvme/host/fabrics.c
-+++ b/drivers/nvme/host/fabrics.c
-@@ -1423,7 +1423,8 @@ static ssize_t nvmf_dev_write(struct file *file, const char __user *ubuf,
- 		goto out_unlock;
- 	}
- 
--	seq_file->private = ctrl;
-+	/* Publish ctrl initialization before setting seq_file->private. */
-+	smp_store_release(&seq_file->private, ctrl);
- 
- out_unlock:
- 	mutex_unlock(&nvmf_dev_mutex);
-@@ -1455,18 +1456,18 @@ static int nvmf_dev_show(struct seq_file *seq_file, void *private)
- {
- 	struct nvme_ctrl *ctrl;
- 
--	mutex_lock(&nvmf_dev_mutex);
--	ctrl = seq_file->private;
-+	/*
-+	 * Pair with smp_store_release() in nvmf_dev_write().  Once published,
-+	 * ctrl stays valid until nvmf_dev_release() after all readers finish.
-+	 */
-+	ctrl = smp_load_acquire(&seq_file->private);
- 	if (!ctrl) {
- 		__nvmf_concat_opt_tokens(seq_file);
--		goto out_unlock;
-+		return 0;
- 	}
- 
- 	seq_printf(seq_file, "instance=%d,cntlid=%d\n",
--			ctrl->instance, ctrl->cntlid);
--
--out_unlock:
--	mutex_unlock(&nvmf_dev_mutex);
-+		   ctrl->instance, READ_ONCE(ctrl->cntlid));
- 	return 0;
+diff --git a/drivers/net/ethernet/alibaba/eea/eea_ring.c b/drivers/net/ethernet/alibaba/eea/eea_ring.c
+index fac7d4647ecb..d5b104df9928 100644
+--- a/drivers/net/ethernet/alibaba/eea/eea_ring.c
++++ b/drivers/net/ethernet/alibaba/eea/eea_ring.c
+@@ -107,8 +107,10 @@ void eea_ering_sq_cancel(struct eea_ring *ering)
+ 	ering->sq.shadow_num = 0;
  }
  
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261206-fix-krn-2026-0010-64f79c7d9f09
-
-Best regards,
+-/* cq api */
+-void eea_ering_cq_ack_desc(struct eea_ring *ering, u32 num)
++/* Advance the CQ for num completions without returning those
++ * descriptor credits.
++ */
++void eea_ering_cq_skip_desc(struct eea_ring *ering, u32 num)
+ {
+ 	struct eea_ring_cq *cq = &ering->cq;
+ 
+@@ -119,6 +121,12 @@ void eea_ering_cq_ack_desc(struct eea_ring *ering, u32 num)
+ 		cq->head -= ering->num;
+ 		cq->phase ^= EEA_RING_DESC_F_CQ_PHASE;
+ 	}
++}
++
++/* cq api */
++void eea_ering_cq_ack_desc(struct eea_ring *ering, u32 num)
++{
++	eea_ering_cq_skip_desc(ering, num);
+ 
+ 	ering->num_free += num;
+ }
+diff --git a/drivers/net/ethernet/alibaba/eea/eea_ring.h b/drivers/net/ethernet/alibaba/eea/eea_ring.h
+index a7ce465943a5..6e43d0179f6d 100644
+--- a/drivers/net/ethernet/alibaba/eea/eea_ring.h
++++ b/drivers/net/ethernet/alibaba/eea/eea_ring.h
+@@ -93,6 +93,7 @@ void eea_ering_sq_commit_desc(struct eea_ring *ering);
+ void eea_ering_sq_cancel(struct eea_ring *ering);
+ 
+ void eea_ering_cq_ack_desc(struct eea_ring *ering, u32 num);
++void eea_ering_cq_skip_desc(struct eea_ring *ering, u32 num);
+ 
+ void eea_ering_irq_active(struct eea_ring *ering, struct eea_ring *tx_ering);
+ void *eea_ering_cq_get_desc(const struct eea_ring *ering);
+diff --git a/drivers/net/ethernet/alibaba/eea/eea_tx.c b/drivers/net/ethernet/alibaba/eea/eea_tx.c
+index c9292bca1a8b..e00c53457649 100644
+--- a/drivers/net/ethernet/alibaba/eea/eea_tx.c
++++ b/drivers/net/ethernet/alibaba/eea/eea_tx.c
+@@ -117,7 +117,7 @@ static int eea_clean_tx(struct eea_net_tx *tx, int budget)
+ 			if (net_ratelimit())
+ 				netdev_err(tx->enet->netdev, "tx invalid id %d\n",
+ 					   id);
+-			eea_ering_cq_ack_desc(tx->ering, 1);
++			eea_ering_cq_skip_desc(tx->ering, 1);
+ 			continue;
+ 		}
+ 
+@@ -127,15 +127,19 @@ static int eea_clean_tx(struct eea_net_tx *tx, int budget)
+ 			eea_tx_meta_put_and_unmap(tx, meta);
+ 			eea_meta_free_xmit(tx, meta, budget, desc, &stats);
+ 			desc_n = meta->num;
++			eea_ering_cq_ack_desc(tx->ering, desc_n);
+ 		} else {
+ 			if (net_ratelimit())
+ 				netdev_err(tx->enet->netdev,
+ 					   "tx meta->data is null. id %d num: %d\n",
+ 					   meta->id, meta->num);
+-			desc_n = 1;
++			/* Completion without a matching in-flight descriptor.
++			 * Drop it: do not return descriptor credits to the
++			 * ring, otherwise num_free grows past the number of
++			 * free descriptors and the queue never stops.
++			 */
++			eea_ering_cq_skip_desc(tx->ering, 1);
+ 		}
+-
+-		eea_ering_cq_ack_desc(tx->ering, desc_n);
+ 	}
+ 
+ 	if (stats.packets) {
+@@ -214,6 +218,8 @@ static struct eea_tx_meta *__eea_tx_desc_fill(struct eea_net_tx *tx,
+ 	struct eea_tx_desc *desc;
+ 
+ 	meta = eea_tx_meta_get(tx);
++	if (!meta)
++		return NULL;
+ 
+ 	desc = eea_ering_sq_alloc_desc(tx->ering, meta->id, last, flags);
+ 	desc->addr = cpu_to_le64(addr);
+@@ -261,6 +267,16 @@ static struct eea_tx_meta *eea_tx_desc_fill(struct eea_net_tx *tx,
+ 
+ 	meta = __eea_tx_desc_fill(tx, head_meta, addr, len, length,
+ 				  last, data, flags, true);
++	if (!meta) {
++		/* The head buffer is unmapped by the caller's error path.
++		 * A fragment was mapped by eea_tx_add_skb_frag() and no
++		 * meta is linked for it, so unmap it before failing.
++		 */
++		if (head_meta)
++			dma_unmap_page(tx->dma_dev, addr, length,
++				       DMA_TO_DEVICE);
++		return NULL;
++	}
+ 
+ 	if (length > USHRT_MAX) {
+ 		if (!head_meta)
+@@ -269,8 +285,24 @@ static struct eea_tx_meta *eea_tx_desc_fill(struct eea_net_tx *tx,
+ 		addr += USHRT_MAX;
+ 		len = length - USHRT_MAX;
+ 
+-		__eea_tx_desc_fill(tx, head_meta, addr, len, 0, is_last,
+-				   NULL, 0, false);
++		if (!__eea_tx_desc_fill(tx, head_meta, addr, len, 0, is_last,
++					NULL, 0, false)) {
++			/* Drop the descriptor taken for the first half of
++			 * the buffer. For a chained fragment unmap its
++			 * mapping here; for a head buffer the caller
++			 * unmaps addr on its error path.
++			 */
++			if (head_meta != meta) {
++				head_meta->next = meta->next;
++				--head_meta->num;
++				dma_unmap_page(tx->dma_dev, meta->dma_addr,
++					       meta->dma_len, DMA_TO_DEVICE);
++			}
++			meta->data = NULL;
++			meta->next = tx->free;
++			tx->free = meta;
++			return NULL;
++		}
+ 	}
+ 
+ 	return meta;
+@@ -287,7 +319,8 @@ static int eea_tx_add_skb_frag(struct eea_net_tx *tx,
+ 	if (unlikely(dma_mapping_error(tx->dma_dev, addr)))
+ 		return -ENOMEM;
+ 
+-	eea_tx_desc_fill(tx, head_meta, addr, len, is_last, NULL, 0);
++	if (!eea_tx_desc_fill(tx, head_meta, addr, len, is_last, NULL, 0))
++		return -ENOMEM;
+ 
+ 	return 0;
+ }
+@@ -332,6 +365,10 @@ static int eea_tx_post_skb(struct eea_net_tx *tx, struct sk_buff *skb)
+ 	flags = skb->ip_summed == CHECKSUM_PARTIAL ? EEA_DESC_F_DO_CSUM : 0;
+ 
+ 	meta = eea_tx_desc_fill(tx, NULL, addr, len, last, skb, flags);
++	if (!meta) {
++		err = -ENOMEM;
++		goto err_unmap;
++	}
+ 	meta->unmap_single = !!hlen;
+ 
+ 	err = eea_fill_desc_from_skb(skb, meta->desc);
+@@ -360,6 +397,14 @@ static int eea_tx_post_skb(struct eea_net_tx *tx, struct sk_buff *skb)
+ 	eea_tx_meta_put_and_unmap(tx, meta);
+ 	meta->data = NULL;
+ 	return err;
++
++err_unmap:
++	eea_ering_sq_cancel(tx->ering);
++	if (hlen)
++		dma_unmap_single(tx->dma_dev, addr, len, DMA_TO_DEVICE);
++	else
++		dma_unmap_page(tx->dma_dev, addr, len, DMA_TO_DEVICE);
++	return err;
+ }
+ 
+ static void eea_tx_kick(struct eea_net_tx *tx)
 -- 
-Mostafa Amin <mostafa.amin@windriver.com>
+2.43.0
+
 
 
