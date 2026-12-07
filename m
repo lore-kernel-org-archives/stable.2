@@ -1,81 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=37.230.196.243
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662181;
-	b=QaLKOnvAOZVFpA2//Ge4h6D30qLWw8Dqc6XnrxQ6vtAxij0UKSWmctiq5GRvzZsPYZmZ
-	 a+gtbJ9pZ3vo9J3JYqUAbGHrqM6ul/Bwk+fONx/RRN0Jur6grh0BOOwmPg4zVb4Mvp0no
-	 tSEXcpelQPfM5iylhWdAUwjxiSehV6feEcZ4FKwCYP7lZa7vhOXnAIB6QrnAM4QNv8vKs
-	 Mjddny8tMXIMB/B7QOeKdt684oO2O1M5Wy7+cFPSD3p5YwXoaSvAvLWv/joIiH0yFlN3+
-	 OWNsiitg8No9dsjMHY1z6P3raZQz0VhS3hQTE8YGKo+zYu+rjBjGJ5K7o7ciEwCxFVg==
+	t=1796662203;
+	b=wI/e1oXJdgkIxvOglFwxO09K2o6XctPBcwgcs7YHI4SZY7Ta6NVoXLEkSpBSTZ2PsIe1
+	 eP3swITmbX3+71zpcz94PCc+9ibyAuLPutQ+6wRQaUfoQgwzygpLU7d4mYElCcGbhN9zu
+	 P5BXKS4Nc2GMJdfB3tOmGrnG2KdWZkVLfTXFHa+DQzCQKGzcbvQSLMiwCz/01G2TOyYgv
+	 T/6rQSKJyKYtY9tZp4x4DkTx1JFDi90xSHpAepKB5+Bgbe3Ev2idGvgedW2SSTimJulNM
+	 qIwJWFOuTkwdhe3qtgGPgEvZ3O9/OOnotOIWBCF6Wumx50mMiMN2jNC1hwSyA/ZKKRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662181;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-KSMG-AntiPhishing:X-KSMG-AntiSpam-Auth:
-	 X-KSMG-AntiSpam-Envelope-From:X-KSMG-AntiSpam-Info:
-	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Lua-Profiles:
-	 X-KSMG-AntiSpam-Method:X-KSMG-AntiSpam-Rate:X-KSMG-AntiSpam-Status:
-	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
-	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID;
-	bh=nyQj86LIrik7QzDstfPADxMcbHgYZRK9ExeGjHjG/4k=;
-	b=XVdCjiNRBl2aHXd3h3Em2v5V+NLx47sXSG9JGW3xTSrl+hsg3XezHxqi147pNk6e3kSI
-	 XNkcEbKDbtAt7t7max+i3BBE0fnyU2g+fAZGKQxYwKMq6n6DdP97cjv94HaIf5S7+D7lu
-	 nH7332+ktnXBrHXNE+pybjib0EbAEyuBXwKlHfuzQhHlPTkGKHHEwfgIZ2A5rgcURf30s
-	 Q9Rw0bWbFItPyl+t0bvzVeIdo1ULvJiE2I2YW5dVC15XSRQIwRpL9fgQ56/aix53e+SAd
-	 I/Jd6ev27d/ZMtd4xQWJoFabocs0HEjk4lqB0g0qGSEyH7PghcIrxlGSZdTZu8uKavw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662203;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=GuFADAX54CiKM6Wx2nDVZIMr5CavPX+EVGnTAkiAwm0=;
+	b=ZXMNIcpB0Y8J0RH4JwRpbXzkIEjODRScio1WcNbKhbvfverOgBq1EebTcZk0Sp/0xqea
+	 4otDS9zTMPsJbB4WT0oYOYcY4eM9zy0A95TCwFQFsj525UU63fCTAiSq7FjzH75TdWkq4
+	 ZAW/ly73+CGL9i7HqOzVd+Yz5o+ASUXgIK4gon4zQpzlPwNCydZ69MRvJa2KvvuqqW1Ir
+	 K0AIjSe6iegCzlYBGPW/wy6TtWSykvAr0e+yl9oYvLYUQS7CK+s+iQbziRrYe+YXWrogl
+	 JUjyyk2rPe+yboOm/Lz+ADaMOEMsnGD9Hj27ik6MlufAGVa63GCP9++9akPeCQgXVRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=astralinux.ru;
-	spf=pass smtp.mailfrom=astralinux.ru;
-	dkim=pass header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=Nr3jM02g;
-	arc=none smtp.remote-ip=37.230.196.243
-Received: from mail-gw01.astralinux.ru (mail-gw01.astralinux.ru [37.230.196.243])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+RrHxYq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3E9606A31D;
-	Mon,  7 Dec 2026 16:49:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A3E9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=astralinux.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astralinux.ru
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DE772606A321;
+	Mon,  7 Dec 2026 16:50:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=Nr3jM02g
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=astralinux.ru;
-	s=mail; t=1796662171;
-	bh=58Hf6sgsmgVqVRvYTKyhf4ipPOt9mMakIqOfV+kzR2w=;
-	h=From:To:Cc:Subject:Date:From;
-	b=Nr3jM02gidmDqFQ9f2dNxVMFb5Oo6lqI+j7xAmQxc182ovNuHKcKjz0nM3FnnNPas
-	 yBMwuXVUabmgIp2sqZv6b7bLoweCCS6ayGpzvLSTRbt46FIbV5D3DI4euHKCfE8QnW
-	 0AjUzBTU55DkZkHQtodd+sB0s2uAWRKo1ouaXMOu1lSa6zHaSJXx86ojaBCutCSrRJ
-	 kAOAP9IRDCJGhWIN2WvGLUbyKBehyx0ytKFiCk5YxKuWjpxA5acvjWTYbVjHvG7OnX
-	 x9WH3rNWVdgTYGJ/dDUGrS27+HLaIEIv119jEzLaoccE4PeO9aQquAM4bdhlqjsqvT
-	 zznHqINQAuG4A==
-Received: from gca-sc-a-srv-ksmg01.astralinux.ru (localhost [127.0.0.1])
-	by mail-gw01.astralinux.ru (Postfix) with ESMTP id 063E725703;
-	Mon,  7 Dec 2026 19:49:31 +0300 (MSK)
-Received: from mail.astralinux.ru (unknown [10.205.207.6])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail-gw01.astralinux.ru (Postfix) with ESMTPS;
-	Mon,  7 Dec 2026 19:49:28 +0300 (MSK)
-Received: from DESKTOP-D46TNHI (unknown [10.198.23.253])
-	by mail.astralinux.ru (Postfix) with ESMTPA id 4jjp3W6H51zdM0;
-	Mon, 07 Dec 2026 19:49:27 +0300 (MSK)
-From: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>
-To: stable@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>,
-	Michael Bommarito <michael.bommarito@gmail.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Jori Koolstra <jkoolstra@xs4all.nl>,
-	linux-kernel@vger.kernel.org,
-	lvc-project@linuxtesting.org
-Subject: [PATCH 6.1 0/2] Backport Minix bitmap overflow fix
-Date: Mon,  7 Dec 2026 19:49:06 +0300
-Message-ID: <20261207164913.893-1-mdmitrichenko@astralinux.ru>
-X-Mailer: git-send-email 2.54.0.windows.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+RrHxYq
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 45FEC1F0093B;
+	Mon,  7 Dec 2026 16:50:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796662203;
+	bh=GuFADAX54CiKM6Wx2nDVZIMr5CavPX+EVGnTAkiAwm0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=C+RrHxYqiHoh8NEWBQ3WFnYmLHnR13wohQ+RlP0LMNygGGvXlWnusKpUwE0fjZNl2
+	 TlNW1HieRGm+EsgRTgd1rRIcXA4+nrNFSiCEbMUkTqZOvGi2fT+CPS16RBRmA3gtFi
+	 AhC8fEFDKW1/ShSoZeQuceFhvSsTTGf5OItOBfT5KRldnzQfMpDOzLYlSbctd0HeRw
+	 xncWAGkz3dRsQgHmH4SvuXgxa/kYr3V4/9NjuxqMtZP5qMBCqfRaxwY3AcaJ1e7jlI
+	 6vQyX7j0eKQvnT3dOFWqVj5Z/+IKjKpfqCMumf4sfFq//wIk1Rrz0M/IPMedRjafOu
+	 etUYZksYNsxPQ==
+From: Nicolas Schier <nsc@kernel.org>
+To: Nathan Chancellor <nathan@kernel.org>, HONG Yifan <elsk@google.com>
+Cc: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>, 
+ Masahiro Yamada <masahiroy@kernel.org>, Richard Weinberger <richard@nod.at>, 
+ Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+ Johannes Berg <johannes@sipsolutions.net>, linux-kbuild@vger.kernel.org, 
+ linux-um@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261204232102.1380500-1-elsk@google.com>
+References: <20261204232102.1380500-1-elsk@google.com>
+Subject: Re: [PATCH] kbuild: avoid recursive make headers when HEADER_ARCH
+ is set
+Message-Id: <179666028251.634644.11000162281106441279.b4-ty@b4>
+Date: Mon, 07 Dec 2026 17:18:02 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,48 +63,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-KSMG-AntiPhishing: NotDetected
-X-KSMG-AntiSpam-Auth: dkim=none
-X-KSMG-AntiSpam-Envelope-From: mdmitrichenko@astralinux.ru
-X-KSMG-AntiSpam-Info: LuaCore: 137 0.3.137 b38bf689564ab3736c649271a1585df5cebd87d6, {diag_burst_silent}, {date_rfc_vio_soft_silent}, {Tracking_from_domain_doesnt_match_to}, 127.0.0.199:7.1.2;mail.astralinux.ru:7.1.1;astralinux.ru:7.1.1;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1, FromAlignment: s
-X-KSMG-AntiSpam-Interceptor-Info: scan successful
-X-KSMG-AntiSpam-Lua-Profiles: 208216 [Dec 07 2026]
-X-KSMG-AntiSpam-Method: none
-X-KSMG-AntiSpam-Rate: 0
-X-KSMG-AntiSpam-Status: not_detected
-X-KSMG-AntiSpam-Version: 6.1.1.29
-X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 2.1.0.7854, bases: 2026/12/07 14:09:00 #29052452
-X-KSMG-AntiVirus-Status: NotDetected, skipped
-X-KSMG-LinksScanning: NotDetected
-X-KSMG-Message-Action: skipped
-X-KSMG-Rule-ID: 1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-96b3f
+X-Developer-Signature: v=1; a=openpgp-sha256; l=736; i=nsc@kernel.org;
+ s=20250924; h=from:subject:message-id;
+ bh=55VE46ndIiNHYhjsUznvKi7Tn79UOrtkJ9kuKJxB6rY=;
+ b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrFtw9H1CoHIGZQuRSkaF5HuQATAxJQy6N9wFIE
+ DrlHPPjfpiJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCaxbcPQAKCRAHUgpwFiYS
+ aco2EACeqY7S0jqbkCFm8bkNw6C4egWheS1GHY+0aVPtzY8uF9RrDtU+1d5qaXi/iBLJnXTfdrC
+ vBmBdX15kJx/E+Ekj5qgd0La6kT/8VQfuxwJmASniu80MRb+v73CVE6I6BBIQX7TiPjHkrGL+S8
+ U/5Co4XAsSoMLBCwF10zMCdLgWPzeL+Qg1t9XW5rdIMHqlJxAM2TbqXJgXbsx9zh5g5PTLB06cH
+ NY13d8qKy69Wt4MUxJ0FY4V0nVLoC1TB/4kvFFMU9jF3dvYjzfdGgUj3Bmzs6Ik9cZHuaL9RiWP
+ N6PikvlFGKePGSCT43GpVqrj/42LRG3SU3LpbZd6EaS2Fb5Sed9i/MxepWQ9IvdJ4eI+HEkm4jQ
+ z2Yie7Yk0bp3s2V4liZmE1BbtDxR0KtxCFmDsOt3DAJu1E7NBdYfLomWtoepJjJgrfRLGZk739n
+ s6btiTUMwU2ywNL1Lm+9YNA9HI8Igf0y3CxrU3w0NcNqYYJazjD1Ef4/QF/sxdH2jE9PuP1DosX
+ xIdln99NrYtSEEp+82Tvyzm8B8Ha2fyBhD210rjp7+NLsQ/kQWonwzUoQk3yG7zO1/vMuIYzkeG
+ 428EJVie2k7fLoCRuMkurLjANXAh67pMADmHv5DdRNFNY5cKXYx4YtG6wnC3ia9nJ29MzMwxDW3
+ HSBvWU3yS3clDsQ==
+X-Developer-Key: i=nsc@kernel.org; a=openpgp;
+ fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
 
-Please apply these two patches to 6.1 to fix CVE-2026-72369.
+On Fri, 04 Dec 2026 23:21:02 +0000, HONG Yifan wrote:
+> kbuild: avoid recursive make headers when HEADER_ARCH is set
 
-The regression was introduced into 6.1 by 66c7c239c653 ("minix: Add
-required sanity checking to minix_check_superblock()"), the backport of
-upstream 8c97a6ddc956. It replaced the explicit rejection of zero bitmap
-block counts with checks using minix_blocks_needed(). The helper can
-overflow near UINT_MAX and return zero, allowing a malformed Minix v3
-filesystem to pass those checks and crash the kernel during mount.
+Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
 
-Patch 1 takes only the math.h addition from upstream b16510a530d1.
-The crypto helper and frontends changed by that commit are absent in
-6.1, so their changes are omitted. Patch 2 backports fb3e566cafc3
-without code adaptations.
+[1/1] kbuild: avoid recursive make headers when HEADER_ARCH is set
+      https://git.kernel.org/kbuild/c/5c07d041
 
-Build-tested only, on v6.1.194 for x86_64 and i386.
+Please look out for regression or issue reports or other follow up
+comments, as they may result in the patch/series getting dropped,
+reverted or modified (e.g. trailers).
 
-Lukas Wunner (1):
-  crypto: ecdsa - Harden against integer overflows in DIV_ROUND_UP()
+Patches applied to the kbuild-next-unstable branch are accepted pending
+wider testing in linux-next and any post-commit review; they will
+generally be moved to the kbuild-next branch in about a week if no
+issues are found.
 
-Michael Bommarito (1):
-  minix: avoid overflow in bitmap block count calculation
-
- fs/minix/minix.h     |  2 +-
- include/linux/math.h | 12 ++++++++++++
- 2 files changed, 13 insertions(+), 1 deletion(-)
-
+Best regards,
 -- 
-2.43.0
+Nicolas
+
+
