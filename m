@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796629962;
-	b=MUfDd4eUlwe+gjYSYPyjOCKi+laW3fn3/cABvI7S1slYIyU703RAx+v9pc4snxJYaFcX
-	 0vgxkVUbxAbDBaelUc2HrkjMdwuW7ZbSlWMHpWFmYwOMYRaQFeST40S9ZzQi4CjsHOCT/
-	 HNJ7/Z1HB22kMxQDx6PLbNX64TmRy4agbRQ3xSXmah0LhOzeAtECjKuHr0qb2Vbed0hH7
-	 kiSg5UKUO+U2S8ARqCIc6TPaW9rosmHNNrBpugaCTG0WgspDiro130jI/bK6NzLb2D7sJ
-	 xnTvHNhIo76snWRpVTlkmtkxYkb5fEbvUOeptux0Q+UyEx2jK8nUkQ5iB3zxppvpm4g==
+	t=1796630069;
+	b=FT5iC9BFoUBkTKijR5ggbRgcyBu3yylbe3UYfTtplU2OmrZEpw3bGPTDYUCr4GecI6k0
+	 lXfVCmTWJsKIX53lqSLIpwGNL9oNjcdFFT/mRn2sFzsf0pOseC7xHT0hqYp32tkxQnexM
+	 gIN8gyApOMc53hj8hKsVgIGde42Bmc+avgKbvZ+Ws8Qr/Dn50L6ok3gWw8F4AUdjR+BL1
+	 ceFoCL+5y8pQWbj7oC4fU2+YlL1L37tCZ1faewtcpF/mGg7tqgzW+zqY1BGQCg8shND5R
+	 hkWioAzFmcbX4VUqNK/cSnu+TTExIn+WmE/gnFVr5PJXyO+5yxLwdVuC5PeQNosS3LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629962;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Bbc615omsK7HaegkvMLEwg1EFkXLMcnC08wqbqp2Sto=;
-	b=X1/b00oCLlvTwVt01BjGGHbJZe1p/WPw0FsOZB9ZkuwTiaibN1RZjmUOc1apzYriNqSz
-	 eRa8/ITW5XLaTaZQmFOtKFh6CFPIfWZ7i4z4BOIH8fsVMMFXTdGDL9nUvZeucefOvHXnl
-	 kfrY5jPnMv9DegIFYgg6jujjtb0lPFRX/triqTOEV6iWWzCJsKS80+ffOGQjCh/5fiX8x
-	 rvEPy5O2bnUf2/aJA06uWi34cCOl5fNqj+F4E8CzFY3rLV3OGjHC7Y/F+npnGLm8wCsXG
-	 F9AcfsN6CCgXbLQIGPT/d8BghsqSCXGi5IoynWL/tR2hQVs2yHXkKL+vIvEQvPdP6sA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796630069;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NCSQH31DnxcyxV/uoH6QmiS3gE56UlqTR/3a0xOMZIA=;
+	b=1O2o0Wiu2g4k18FCDxb63qD4d2QBmR1D0R00IsPObiI3tVMEg2xSyaxSZFv+eUqgkDZo
+	 LOhTAGDAAsVmvrTy3RdFSHE8h9MzdcL1bMByS1mB91mir8TEbgsavEfwAW5UZLPFaYvQG
+	 K7owUEexouxgV7MhZv/T091wINnMZ9BrvDz7/+wZhqBsptsMqwQtGJlcH/OhzXrKXgr1Z
+	 CjvTfynStQESgFh34LWJOTcSq16sEzRm62MswP2vZLHfOhzIIkjSEMLQxpYJjFnW9hKG9
+	 1A/45WjMxevOfhvBeM9cFSoNyKuSdUKg10hVRQPSMMCiMvxAHU3G9m0CYRal/vdaFoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=i5SReeRn;
-	arc=none smtp.remote-ip=115.124.28.219
-Received: from out28-219.mail.aliyun.com (out28-219.mail.aliyun.com [115.124.28.219])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2nm3YMK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B07F606A322;
-	Mon,  7 Dec 2026 07:52:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B07F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 179A7606A31D;
+	Mon,  7 Dec 2026 07:54:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=i5SReeRn
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796629951; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=Bbc615omsK7HaegkvMLEwg1EFkXLMcnC08wqbqp2Sto=;
-	b=i5SReeRnaqZKtfoQZXV2ekDjvKPpD5nxzB+FrolKg4ls9UZCftkaUm9Dljpsp+sFTs4ZfLElY3PTB9FagrJC9Wd6KVjTv+eiL54NnzQb0BDlKWe7XP3p/7hdxzh0+znnmEKoy4ccCXWJIYbUWAhV6EWyA4lDlek/cVNyXF+ix6o=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04440594|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0123785-0.000652669-0.986969;FP=15538571037723133651|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kIItWxR_1796629949;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kIItWxR_1796629949 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 15:52:30 +0800
-From: Fang Xieyan <fangxy@xiaopeng.com>
-To: Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>
-Cc: Aaron Tomlin <atomlin@atomlin.com>,
-	linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2nm3YMK
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1F4DF1F0093B;
+	Mon,  7 Dec 2026 07:54:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796630068;
+	bh=NCSQH31DnxcyxV/uoH6QmiS3gE56UlqTR/3a0xOMZIA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=S2nm3YMKrUqNQEUn+JQjJI5BId+DxEVSuZdQ7by5Y54zN/xbCfuvWikfh6e0NvCV/
+	 gCWY6LRkhsqu1UlJFiXATYKhqRs8R04wrBsIKobox3+8htwuQmbNajy+E4pTs4wRVU
+	 38sM35dVf2NMURqGrcgLgMdesap8lbt+ivdzbQSp4Qbge7CLqFyhQQBYQsDjiAkf91
+	 z6o4wBQVoh6GlspcXXbFCyrCM9dD6jIcoIHaTaa2zBj/UivoefCbOrATtdrqLAuww9
+	 SRXtJkKGNA2lEjfd1uZwaw3pw7H7zZMUCvQuORt8e5NnmgJqmV1qtR2MLThw3nbyXw
+	 ecDIPyBctLJrA==
+Date: Mon, 7 Dec 2026 08:54:26 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Cc: Michal Wilczynski <m.wilczynski@samsung.com>, 
+	Franklin-Qi <yusq77@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, 
+	Danilo Krummrich <dakr@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, linux-pwm@vger.kernel.org, rust-for-linux@vger.kernel.org, 
 	stable@vger.kernel.org
-Subject: [PATCH] module: Require SHT_PROGBITS for the .gnu.linkonce.this_module section
-Date: Mon,  7 Dec 2026 15:52:29 +0800
-Message-ID: <20261207075229.81491-1-fangxy@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+Subject: Re: [PATCH] rust: pwm: remove unsound Device::chip helper
+Message-ID: <axZl23rMEu3edcNG@monoceros>
+References: <CGME20261203104315eucas1p11120dbb54f34d4c9685d7ab8c7482a9d@eucas1p1.samsung.com>
+ <20261203104241.101453-1-yusq77@gmail.com>
+ <16b23dbc-f929-4e29-b7c9-0418aa0d8915@samsung.com>
+ <CANiq72kvA9MMAo-Bt43Q75OKMXQQpMKHc4Uozh=SSc1hkxJypQ@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,71 +66,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="bmeg7hksmcvp7yhf"
+Content-Disposition: inline
+In-Reply-To: <CANiq72kvA9MMAo-Bt43Q75OKMXQQpMKHc4Uozh=SSc1hkxJypQ@mail.gmail.com>
 
-elf_validity_cache_index_mod() rejects a SHT_NOBITS
-.gnu.linkonce.this_module section, but not a SHT_NULL one:
 
-	if (shdr->sh_type == SHT_NOBITS) {
+--bmeg7hksmcvp7yhf
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] rust: pwm: remove unsound Device::chip helper
+MIME-Version: 1.0
 
-The generic section validation skips the offset check for SHT_NULL
-too, so a SHT_NULL section with SHF_ALLOC and the right sh_size
-passes with an unvalidated sh_offset. elf_validity_cache_copy()
-turns it into the struct module pointer and early_mod_check() reads
-the module name through it, an out-of-bounds read when sh_offset is
-past the end of the module image:
+On Sun, Dec 06, 2026 at 03:01:14PM +0100, Miguel Ojeda wrote:
+> On Fri, Dec 4, 2026 at 11:19=E2=80=AFAM Michal Wilczynski
+> <m.wilczynski@samsung.com> wrote:
+> >
+> > I don't think this needs Cc: stable, as there are no in-tree users.
+>=20
+> Yeah, it is not a big worry, but in general, we do our best to
+> backport soundness issues where possible/reasonable:
+>=20
+>   https://lore.kernel.org/rust-for-linux/20261020163358.176088-1-ojeda@ke=
+rnel.org/
 
-  BUG: KASAN: vmalloc-out-of-bounds in strlen+0x8f/0xb0
-  Read of size 1 at addr ffa0000000bc6998 by task insmod/79
-  CPU: 0 UID: 0 PID: 79 Comm: insmod Not tainted 7.4.0-rc1-g6628e7d4c6b2 #1
-  Call Trace:
-   strlen+0x8f/0xb0
-   module_patient_check_exists.isra.0+0x82/0x250
-   load_module+0x1515/0x71d0
+OK, I applied the patch to
 
-The section holds the initialized struct module and must carry real
-file data. Require SHT_PROGBITS; an offset bound would still accept
-an in-bounds SHT_NULL section and read unrelated image data as
-struct module.
+https://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git pwm/for-=
+next
 
-Fixes: 46752820f9ab ("module: add sanity check for ELF module section")
-Cc: stable@vger.kernel.org
-Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
----
+with Michal's R-b and kept the stable tag.
 
-Reproducer: a normal .ko with the .gnu.linkonce.this_module section
-header rewritten to set sh_type = SHT_NULL, retaining SHF_ALLOC and
-the original sh_size. With an out-of-bounds sh_offset the load
-triggers the KASAN report above; that failure occurs before
-move_module() copies sh_size bytes from the same out-of-bounds
-address. With an in-bounds sh_offset, the loader gets past the early
-checks and later rejects the module during relocation with "Invalid
-relocation target". The patched kernel rejects both with -ENOEXEC;
-an unmodified module still loads.
+Best regards
+Uwe
 
-Tested on 6628e7d4c6b2 (v7.4-rc1), x86_64 defconfig plus
-CONFIG_KASAN_GENERIC and CONFIG_KASAN_VMALLOC, gcc 9.4.0, QEMU TCG;
-both kernels built from identical .config files, differing only by
-this patch.
+--bmeg7hksmcvp7yhf
+Content-Type: application/pgp-signature; name="signature.asc"
 
- kernel/module/main.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+-----BEGIN PGP SIGNATURE-----
 
-diff --git a/kernel/module/main.c b/kernel/module/main.c
-index 34e0204..c9920a2 100644
---- a/kernel/module/main.c
-+++ b/kernel/module/main.c
-@@ -2157,8 +2157,8 @@ static int elf_validity_cache_index_mod(struct load_info *info)
- 
- 	shdr = &info->sechdrs[mod_idx];
- 
--	if (shdr->sh_type == SHT_NOBITS) {
--		pr_err("module %s: .gnu.linkonce.this_module section must have a size set\n",
-+	if (shdr->sh_type != SHT_PROGBITS) {
-+		pr_err("module %s: .gnu.linkonce.this_module section must be of type SHT_PROGBITS\n",
- 		       info->name ?: "(missing .modinfo section or name field)");
- 		return -ENOEXEC;
- 	}
--- 
-2.50.1 (Apple Git-155)
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsWZi4ACgkQj4D7WH0S
+/k4JCAf/c4ZnNe8xKB3mCt/ytvDMCpfRKNmG+FicKlwJg8xHij6tUKtua5+9rfSy
+2XvD/kNjahUjH+k9SR1yedLevVHYJEYhJ1OOabP5/RYjSmpW9FdlZu5XpCr0Rzc0
+nlwc/Gfm428D6fNbk9neMKBqWhjZmH//DIjKP8OB9XyAdC9LLWIEenbAtdj6IVTH
+SdW8E3IKUmmN7/yclCwDlLUhmkag+VLq3s/cVa6Xu+eh6EGBH2EFfI/FqxjX3sbb
+CdUkPEsaZdiUF1+jht1OLzpjw8orQdMpWKjV/hRexuP++eZu5q6X1QO2kTS+cuSt
+qhjTb43khUTMU4Onkev7yvJnXcXgqw==
+=MPzD
+-----END PGP SIGNATURE-----
 
+--bmeg7hksmcvp7yhf--
