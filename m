@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614522;
-	b=tVl/JksERfdJniH1hvL73T6HOjj2HLGVp3EV8b0ZlL/sDJyPt5YQpC1DWWNW3Nnu1hwA
-	 33you6Gi3HD3fB5ut5DSJHCYMBXyGRCQ40c1qPS90r/B+VPQ3qV9Ah9chHPQkfGzsW1t9
-	 phAZPOlVfpgxU2+M7fU2qggThUAo79BPd83yX/LKRHFR5G+dvKyqHyKZitr6u+UHLc/pI
-	 serFRc+/pbKYwv8tA03b32jQrYxq1arj6+FSOVhNoFXr9cAHOezGV2HfmD2SrHJO9eP+R
-	 LOqKXCUAIHFDtZwpkIILNSsPAXlbMGJBaBG4J/QeFH8fQOLR1nK+hb4WgoEw5AwEVSg==
+	t=1796614523;
+	b=ySC06NkR1dWDwzkcWxYv1XSnNepqVwwE+CzRxVsm4G6hSt1UNc6Ga8d3h4fk8q82WPk4
+	 ZtSYCMjQpRhgBb3Ou8l+lr7bHxLsiW/1y4PO7Zw15RBQRhkHmZDDMS+vMRaS7cWM/BSn/
+	 /XzWtdT7iZgrM2GsCPz7BaJLNgkiulhdjMi6m97swx86NKVvYZirVQiQ2My4RQO9PB/av
+	 x50TKcyGJNbdbMvcrO23YUaBMfznUwEKa7HY2wgzIFm5h3thGHWk8jbBj1hGcrsMrYEnf
+	 xYvrEZOGwQlMwBQgbcfFKoMdozyyJh10JdiCG6ddlVMUtRduWNgGYGjmI0QQmAG/lGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796614523;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=Dsn+RiqffIYqVsjBLNSOcMoAJ+njZsn8QmXErqgosW8=;
-	b=tqOthVSmpLp15jFPq88dHbfBelU0O35CoECb/rkz2yVRkjCd+tq/exAfk8WCAN0Xrzji
-	 MswoAkvEol1lZjmIstWv8kZOGd3xxYgSA0dwpoMfkUqWpiMiaR02NZSiRdPkWwYdOVmgR
-	 n6c+W5Bk4fUqOfN1vDvVmx2nhzNVjNZARnFLn1lkiDiEd6/0GgSVXSFn+BZ1EQPJu1PhK
-	 ChcPRsWhDU/YvkfntwXVvPbK0CGGnC8t0t9IUxGu21vf6iIEMqdrsRt4uz7A2y1+cKJcB
-	 vvxRxw8/TkEJMNhOuFskCkO+xtANmfMFXFad31NeuN90RSjmcucEl3j0XgdwKOO8NrQ==
+	bh=m/5r/GtDfYE3wUanlFtSsEU5JyPgDm9WnF9NU7uvpOU=;
+	b=rAvc5LMcoQvl2Pwk+4fafZDoXas2PXWEbXyhaa+el1rVRlYRk3+zTY41BLLkP2bGHRX5
+	 auxq3THdc4XvjmrJOOZzyanv13WLy2i37st3N9hcRgLXZhmT3s9gxEy00m3WeLoljUBXo
+	 LVYe3oLHOf5sNew1ol8CAtf/NREFCGg7vHO80UN+PeHItd2G8RdQnTUoduTQYXOYhbZPI
+	 90k4kgNqTLXFVd2OFsu/l01atXOBYukiouvC15t/l0ZydhVZHN2ZldX2tu3tHzBMUywEs
+	 aNdf3DX3TU62fCE+j6A7hGEmlgTVoMdTJ64zNfSgDo1MJGRHw+xdv76CI0O5vJ4W3qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="b9/qldos";
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=hsOI8y7x;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F199C606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 03:35:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F199C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D9FA606A338
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 03:35:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D9FA606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=b9/qldos
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3874cf36e63so4388517eec.0
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 19:35:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=hsOI8y7x
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d60183f9so3416271c88.1
+        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 19:35:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796614521; x=1797219321; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796614523; x=1797219323; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Dsn+RiqffIYqVsjBLNSOcMoAJ+njZsn8QmXErqgosW8=;
-        b=b9/qldoshFgeXn5hS7lGQfhF617knbTAXgiKM0yKoWnlrAzREF1xpSUNkwTg6vdLya
-         L4CVnt7rQmQehxroh+NiKJUkkRfJnsSiIY6od5Gn1pzvpLnl7j8zT18wBgVaI5qQMUzc
-         eR8L6DOqX38abUKql6OcQ4QgGZX9DLM4gPD0LzLGBgMuE14/J3O906y+/J9nhvGimOU8
-         7dBgu81njeA8fD1/wqoQ5oJ9dlDzz1J25nqLIlKzBS5u6kf+kA0sodT0ZMuQqokr1kIP
-         kXv3SUp4u8JwoxZ5FNFASWXXoLSQOgB1NYLNAeitYq22r7silFkwyEgoEg2gL/C2gZN8
-         7wgg==
+        bh=m/5r/GtDfYE3wUanlFtSsEU5JyPgDm9WnF9NU7uvpOU=;
+        b=hsOI8y7x3wJ+PVuW791KilruIyOPQdsDuxQBalLGFtdHaFaCHKuYhcumMXpX+S5ct2
+         s3Id9xW/4g4LQ7yBxPKe3y7XTS26NsDtnNZ+Sm26BkYbwDOwBGWEqB22YYzt+OVGSpqd
+         gJBx6ISy3GDYj9bbdjanoLCsBnr87D5/9bv1SoeJlX7Jej3CRw/+K0vodyHGNEixDs+a
+         P4Uh8H61kbL21aFyc5EEUfND+6vJWABNmpFZYU2XG4Y00nhzDqZSuuk1+69BF0wxH6eF
+         Ve9cntN4Hx0oDRkx2hj79RydDsjYmZnGtnnZx8I5vw+ICrqcyJ/VdvJANNntL3KJvBnY
+         oyrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796614521; x=1797219321;
+        d=1e100.net; s=20260707; t=1796614523; x=1797219323;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Dsn+RiqffIYqVsjBLNSOcMoAJ+njZsn8QmXErqgosW8=;
-        b=AqwEAvghL37uwG5tmFHS+IwxIWdWtXjV12RK12lHkVj48250K8Fti9HEyVpgJgtYoS
-         66zbCC8mzh2mTiMwPghDJ8TbsiETSURDLA3asQcAGPh2V2Fsyyk9WOFmTOogIokxOMzm
-         EiO30I5VL1ZC1p8kv3KMSduVD4VG5YG52DoQ506c8tA9O1oPr2LqYxcNuZLiiG7FF/FS
-         b5Jqg0eUyzxnCmkk/YuCcAAD4ZBwNiEYyyNVoUfjhllAK3hG4jDPWKWi9nheBTcAPtW5
-         TpVFoz/DLpgh7EN9M/sujowYRAOWHzvFeSP2ij/Ix56R5Yl1jK6ufmmpRNHo5+0zsjT+
-         K3gA==
-X-Forwarded-Encrypted: i=1; AL+hErEIrHJSQihUQTznuWHyFHaSlWHK9sGSnvSAbu+fNx/5VdSkguvTp0nG+STFs2pxX+tKNfsPFKU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQCX2nwU3OFgKN5gb7LBpV6AVmjdNSdUWaNkOsWgJ/vMKxf5fo
-	bgRS+sI/LT05xB6pvtEeTW9/fEJMz8RiwtT3t0HAbLATPlHfeMCP29N7aEf5V6XF9bs=
-X-Gm-Gg: AZFdTZdRTIpPrWLOBiELUEVyCADH99JCfz1SNFQ5oMGEfoTQW0IsvgQQhHNxvVYl0GU
-	frL5LBnDyxyh4xjyYo1+8d9JpvivJLOfM7/KieCBQa935/0GYxudQg+evce1/WQC0SSp6yQQR2k
-	fXMIr2xUGW4Fn469yS163BiJbUA67r3nxc3HNAQ5sHQp0H/tFgbW5iUzLvca39iLxAQwfjSuNS/
-	G0KmSEHacGwLjpdlnM3Ea9/iRgzFLYsIUlBkQ3Ur9waf3ugv8hOfhenIbK/ix0ScXtN2qGjZu+2
-	Qxm7jhl/Qd0iU7aWazLDpi5B8It5yYL2VNWJglcFRgQBWLg2CBapjtjkRcC8YDhvE1qslxkES3v
-	xKr9gOmtFPpj/L7PrPVkmN7ADfmpInb3sG+6kqw7D6SjTTOLws20iQAxm64WSJ6eTURR94rVUcT
-	oUr2WSQ/txgHsHvAKlv0zBEHGJr1YaT4HVN/vKuilRQLvehGUgeAcnsPkCfNFYkDAGAdaSbSWMW
-	PEPlHzBvI5Y+WcpTWtm09GzW/+4A1zo1ELisE2WONubwLt4kSSb/CXYmneaQXVKS9lDnW1XPfk2
-	fbVIGqWCBWm6fSolPf83uz/7fBk9lyEu11ca1WDHqozDKHeBMLXdWcQRHg/VDnFRTOBgLkCkzjj
-	r92pTUphaBjJCGOUBc7CAwuND5/wvzXJcfjoo6VUWjTZd7T7r
-X-Received: by 2002:a05:7300:828c:b0:369:5583:bf4c with SMTP id 5a478bee46e88-3875216e324mr8925462eec.28.1796614520961;
-        Sun, 06 Dec 2026 19:35:20 -0800 (PST)
+        bh=m/5r/GtDfYE3wUanlFtSsEU5JyPgDm9WnF9NU7uvpOU=;
+        b=PwtUiQpK34IV8pgZ/PtAGlShtOUaxCdGooYttxT4ledWoW3tNO2x49RLGhjAmiJPhk
+         nyyp3EaG9uj2FK97IcOz0E3GUwbFXtFIJ8nLhkmtrrj02FU8nYHTmwW8xRnQ6AqBU/2r
+         Ee1Qo6kVHuwZuXvBI8wdkzsfEfgbrNj3jkStVgBXMx42jcwO05XRfRckTOUlg0TkYFhS
+         YnN1f9y+9ps2cO+Jess0PZZ9B/rJIzjS/+iEN6r7b6uEon2xMQ5/PZlcCRmUAIN5F8/w
+         v0Bq6rSCJtcraGeuHeS7+u4UwQ72dONkYvUCCZpJ6syybi+JLl1vyI6oBAiz3u/MGB5a
+         FlTA==
+X-Forwarded-Encrypted: i=1; AL+hErGiT07Hvexx5DRDFEaSwFGHh7DpFmnKiirSxF9qY7Q3Xa/qhzT8M9rwv0yR4AkSqUcsCnijphE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAFensX78vO59wgj5HOvlElF6psWU50MSNp7s9e9LKiwJ/A0Hu
+	Kk7ajJV52mOglInUBz42K4SSHDJEnLG2dgjrVy9wpQf/9wzJTpH+F+bHW2hQ23GZhto=
+X-Gm-Gg: AZFdTZfS/6fc6rOy7Ew0T9C4CQlgncbj1gSKUY0AjZ5lyudBdVcuHg0scLmT6DFcuwP
+	lngLtDGsAOzkS4iS3lSD2/x+A+nSYqJCFfoLZ8pxRK9DXmXEqb9rqsHh5/MOvvMoO/123NE/zZ5
+	buKSU4lruooMfROn7cIu7JPtdiQfEKuROSZYDxHvEaQZGbYnE0kEDNhd8cWt68ELk8tVd5/KoNF
+	Z02jkjuJbVVlUGUXf2x0wubV7TQdsDcnZ5OoH/aVEeEdnIya3lOhQtDM+wRMJi9h2XWYamX3GAM
+	kR08+V8iYe4MBLusA6Cjj7CB4TdVR6y0JgWTSxJ5WOMlHtVdUyrZf9eT3smEysAD/xCYrGAmu8m
+	3borSMNcUYBRC16JD5A+xhSCnw0i6LnTF+su8zztJG6MIX02Tv5qT4H0vQuCVejk6aDR8g714qZ
+	vhUA0pBFQbeVBJPIUwOI/5uk+ct05Q6SCVnkguXiyl9QxMkPQqJul5GcHlWrl2rMGtdfy4D8Qs5
+	8z5FHmppOw4JPW8rR96E+jJKOILcnASFMzSW0WmSmbz0mVfRS+kOl6yrA+L8q7SlPelFPJ6CmYc
+	ijhPcCAYyGrAIDVIUGGGkR85a9Hlq78U+X7tvqN/HAjDLDnImk5SPSlaeP1vVFz+oHHf14wubDm
+	NXVe/zU5SBCYlbN297hwfS2omfe7Ah0frRABMZaxN7A3fGviR
+X-Received: by 2002:a05:7301:1a83:b0:387:4916:5f2c with SMTP id 5a478bee46e88-38752153968mr9911648eec.31.1796614522694;
+        Sun, 06 Dec 2026 19:35:22 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387522491dasm38829966eec.28.2026.12.06.19.35.20
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387522491dasm38829966eec.28.2026.12.06.19.35.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:35:20 -0800 (PST)
+        Sun, 06 Dec 2026 19:35:22 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Cc: Yang Xiuwei <yangxiuwei@kylinos.cn>, io-uring@vger.kernel.org, 
+Cc: Andres Berbescu <aberbescu@gmail.com>, io-uring@vger.kernel.org, 
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261206042101.2023015-1-hang.zhengyang1010@gmail.com>
-References: <20261206042101.2023015-1-hang.zhengyang1010@gmail.com>
-Subject: Re: [PATCH] io_uring/futex: don't fail a cancelled futexv wait
- that got woken
-Message-Id: <179661452026.271878.10279056134271378687.b4-ty@b4>
-Date: Sun, 06 Dec 2026 20:35:20 -0700
+In-Reply-To: <20261206093502.2059824-1-hang.zhengyang1010@gmail.com>
+References: <20261206093502.2059824-1-hang.zhengyang1010@gmail.com>
+Subject: Re: [PATCH] io_uring/kbuf: keep ring buffer selection length
+ within MAX_RW_COUNT
+Message-Id: <179661452197.271878.6862471997266687604.b4-ty@b4>
+Date: Sun, 06 Dec 2026 20:35:21 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,23 +104,22 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
 
-On Sun, 06 Dec 2026 04:21:01 +0000, Hang Zhengyang wrote:
-> Commit 9a7cbe50dd95 ("io_uring/futex: fail soft links when cancelling a
-> wait") marks the request failed in __io_futex_cancel(). Since
-> commit 7faaa6812aba ("io_uring/futex: ensure partial wakes are
-> appropriately dequeued"), a wakeup of a FUTEX_WAITV can still mark one
-> of its futexes woken after the cancel has claimed the request, and
-> io_futexv_complete() then replaces -ECANCELED with the index of that
-> futex. The request completes with that index but is still marked
-> failed: its links are cancelled, and with IOSQE_CQE_SKIP_SUCCESS the
-> success CQE is posted while the CQEs of the links are not.
+On Sun, 06 Dec 2026 09:35:02 +0000, Hang Zhengyang wrote:
+> io_ring_buffer_select() can select a length of 2G or more: ring entries
+> have a 32-bit length, and a request length of 0 takes the whole entry.
+> When the buffer is committed right away, for a file that can't be polled
+> or from io-wq, io_kbuf_commit() takes that length as a negative int. It
+> then clears REQ_F_BUFFERS_COMMIT without moving the ring head, and the
+> next selection hands out the same buffer again. With one 0x80000000-byte
+> buffer in the ring, two reads of a tmpfs file with a length of 0 both
+> get the same buffer ID.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] io_uring/futex: don't fail a cancelled futexv wait that got woken
-      commit: e0a4ecdc750f4bbe70018a6637237c3f97c2f2a8
+[1/1] io_uring/kbuf: keep ring buffer selection length within MAX_RW_COUNT
+      commit: fcbb9cc2a2a69b28f2769618e633c949348be563
 
 Best regards,
 -- 
