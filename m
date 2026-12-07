@@ -1,84 +1,91 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796646928;
-	b=0IWXlxPVLmqo3ItLzYrHYAXKuAi0PLRH+gLiJQjF//Yx5kRyxO7TyOeEbKakM1wd6q40
-	 EWFqKQgmtlIqfmArTJLB0VdVCxihVKKRubdAUdlRG9o1aEV8Q03bfo+XYFs60c9Bj2wji
-	 Hqg10bac/meZ/XcH/fltCyzSVcVVxXbil8EletB8FYKGF1YzuMTZURCdA4QA6jyhCuQsR
-	 fnpHni32HyI+HBUsTyevpqKzhn3SsWfUgIjdjPWKOejrMDOr8cIC53IzJqQOW27TpFLLe
-	 MUOB1Eml5ggOaBb5h7a60UZiwgQnh6ziaDXkbpay0FqFDyBaMhePC9eoULlCjY9fFXA==
+	b=PJRnYTzO1X2OrkVAU0JvmZ7hJXxWvO5eX9XrrHmcMv9gd0jax4RoKU6oF7/uRrSkYKls
+	 l68W7p3mZq5WOU00dv7WbtwG9G9xEZr6GXa16ivlPi8mmdIbKTXLbjkflP6MBuIOL94CK
+	 IVyoxjfbjeBjTdR5SsvMXAlNE1j1eZg958W4lLrLiY79FB7Ls+bBNHuWPttOe3kM6iOEy
+	 dWBzuzC3XZfUJ8vJr1MVmqaPjGEyabGTii5exnjlHSex4tqLeZnCSRBmDbpBeM/ANEd5f
+	 syvV+/Edg71Wi3fwcJw9n7PNEnv79o181NvOIyUhp8MTKoWTCY3I1MrzgPz18LtjsEg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796646928;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Rk9axncBwzGBVlvh68M/XQnWV7gBJLEiUxLHhXk05uI=;
-	b=V3mg2fPmRSXkByC4WbYX/XA8YwV6U7MogbZJWf+ifN3qVIsw3E421TU9U11JM1drC/yN
-	 ZX9kjJHoIV3nwr7K+98c5lUh8BC7fn3KEa6U9GwvIMMxkqmk9wSgtjn3frCdVgvHNhqAd
-	 JB1ETvE1ez9BnBHsMI9QhRHf3nudsBC20GK72OFJSvCk6919LDjVHUHrjtb8dCc4L29SL
-	 K19vDKcIpHe2vyGP9fA7UEdt6jj/+l20fzd5+yKpiZTN3LBIb8197+bx51wTan3fwgrnr
-	 1A3ExG8NCSv57shnmZPLRoMo+zTFIJiYsTV/Dz6BEEOiVdDptHRy4MoaK3Ru7FWj6bA==
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=2Y3UC8C0weV8RR8MlRmZ4DtvmlrDjT2WkL0XwGKlzR0=;
+	b=cpkxW39Hinpvk4dpGWsRj8bbwODa92WYSTeNohxYDqUD9toivYkEqRjfTss22nXFvZ2O
+	 o/CazeXWzYxcIQw9sDEvxwlq9ux6AxP9dljJDE5ja0Q++W10zM0nSmT0d81yHpU4WG1xl
+	 79LJFcohmkQ7aDinr6ncY9YStsCYT834kqQQP3QKxsRUUR1mijgPYKFh8ES5+9MH/ESm5
+	 zgdpcIQjIJ72I0q0DOyhWRLyE5f3wvaI5gIkPHrTA5oFTrKFWP5qEPUDdGjnetBj5T2IB
+	 YvJyMaJXJldEtL/wt1DTB8Z0A7pGgNr06EmYj4vrJ73Zuj7HQEYa9lLaARLHP+V2ECQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCfnkKmo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EI6irsGw;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B50606A336;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1626606A68C;
 	Mon,  7 Dec 2026 12:35:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCfnkKmo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EI6irsGw
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796646928;
-	b=UWV8rZtulHUxSld1tWq2sSWftC8wi0CbijSCcO+m4cSyunXDVK7diL2T14TTM7TWOeJP
-	 9i5ddL28wPrYY18ftxPiU9gQfuaOj9BjsBXXdQB6h/5Cnizl/DkHioKeSBiUuh8ypTqz+
-	 4h9qc0m5ARk0AfHnGcCMTXM9okI2fWb6Fq+TpIVi6XXA9u3r5po33t3qucW423rmC4F+i
-	 8fRYhta0PR3YaTPYAXxg8jN8lfUmF2/G8LCY1Wzx8ZvTx3661ppJJra8cYNBRHlGkiSfE
-	 /RJeJ4/sB/YeUoZeuICRc+vPVJtBlprYUvvtl9c4sLdLLFaLNjPFqth/LELgwsv+WJQ==
+	b=MKMFrd7fs1w9yzC3ltJCdrp45sN97GH5uoAo+AZIHiRq/7GJleHSFa76KkTvo2eJOTXS
+	 SfiCE8mg/gruzbgBU3br4UQh6KoiMQ2q6juqTxl/3HkMJFwcpscnCcgGzx6QhvRl61kAb
+	 OdK09+Hy6C2T+WoYNLwZAOwTRtbKwLZUjPldRZK/WfabQqXXDoGCxm6cQYH6goJFpTiOg
+	 Uvi8K5hrsEp2kfSfFccw5TMMeiJO7kUuRLzk2aesTmLuUWAkHpvOryHr2xBH9Wy5K3g2v
+	 9VixJ2Aqdor9A4dtleD+5SuzF5H02BLXcxufKbTz6hBs47WqU5NinwJKhUzUGfBgOiA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796646928;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Rk9axncBwzGBVlvh68M/XQnWV7gBJLEiUxLHhXk05uI=;
-	b=YqC+2OP7ys/21hXYhfS2oSH/F9zI09vEn1u8948Psro4JXF6D43Xq2pdAao4UOpHnubG
-	 K6euu37TeRi4UREK4XKdWMVD/srJbO8axAaoVHiq/m1RiT6qza2IffaJ7fSttYq4rw4lt
-	 V/4JF69ttqg+CyPJ8kzNSmB5fXFWYkN/CmgNJOyhpihqxllzSzWVFd5Fe0D1uQGmNArrc
-	 Gx+/FOgpk9hSMZAKg61kieluql5iX5aimeHYucLnqfpm9iTvVZnB+cO6mTGKDM5PxxhTm
-	 nODt9n03ZOLZm77N9jh8438k0uTu3aNL6mwrGd1F75Q11ZElCE7dGJLVfhbA+EJiI3Q==
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=2Y3UC8C0weV8RR8MlRmZ4DtvmlrDjT2WkL0XwGKlzR0=;
+	b=zI2Qk3mBrHXS8wdQ15gRSTTW8w6ROuFlElAwnA1r7CGzs9w+SK7MpVrLcPJCckSvQCMH
+	 SJkMx6bjV5N9XRxalxxJIZHhOm4miNE3drWmzfbOtY+Py1fG8hkT+ntpmxmczrsg1YdtC
+	 jkEajUIqosNRHC+Zmxhx66ydDImBZsQv9YfJ8COStR/JwlQ7jQXk94YqUElYHJ7Bol0xd
+	 iB1QG7U8tVFBMtSs3wvyK7jFw6ExzJUvJ00OHGLiYc/tSBdDOJ/8M1ouShgYXfub5rY38
+	 +NgV7Lq+XvS+x0+R4Z5tpqVmwCfG0sksQIIL1n0Z5BZBLpYFuA8SnqRKHO/ZGpLuF9Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5EE611F00AC3;
-	Mon,  7 Dec 2026 12:35:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id CAC491F00AD1;
+	Mon,  7 Dec 2026 12:35:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796646928;
-	bh=Rk9axncBwzGBVlvh68M/XQnWV7gBJLEiUxLHhXk05uI=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=VCfnkKmogPpI5OEtwO1ODpKXPgvZ2A0NmBBAeUmrc5qO7LjDBP1wWInExiQOA5QQR
-	 G1RO/rAVqnyQ3jikY6DoR8kL0UTjLi6thgw0BWMsfMtL0SwJqBG5vQPlQvxDOY4lmP
-	 BaVj/Wq31KSLqlh0/wVogFV8/MQ+JWreT7bw25Q1ekoNxhiJ0YHR02sLG4BNFN8OzP
-	 f4gHtmf0dOwFBwwDslSZps5NLL5DboxSRnJ2jVPkxbsngz4++zG95gIBDqkO8AZK6M
-	 3vEevI1jwMLyn2vY+z5cRZFZfQifluON00JkooQ/kK49wDs/PVOdR26dkiEaMKSEVk
-	 DgRcyXLozWveA==
+	bh=2Y3UC8C0weV8RR8MlRmZ4DtvmlrDjT2WkL0XwGKlzR0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=EI6irsGwKWfPyHrg4QyWlAByCK+0UNAEVRGz8oqwzGKFRgJHpL6PYexBl0jTkafI/
+	 HeEJx6FlyVlgLHDAkX90m1ClFE+ZTy/rWhpg8KHqa3Uzpri/jHG6UuDFry+utqav5a
+	 JwFg78QIwMTfGq4SI9PFDEaDTe4K2bTIRSa/muAPgyuLFVHm2/h3So5ZY9Ph9830XW
+	 yqEBfyyUiaqakkulj/CScVBgqXXgrC0Pftd+DhlDvKqork51X8ArZsTdXss8p9kaJn
+	 SakDCtxAHmnqbgJBWrE5BrP1LmM81VFpMECuEJX7Uy8DCcl9/oa+7QX4Il8OFoQCjx
+	 vc8ZtiDwQMuOQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E5D8A50CDD;
-	Mon,  7 Dec 2026 12:35:18 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 5BB9C50CEB;
+	Mon,  7 Dec 2026 12:35:21 +0000 (UTC)
 From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Neill Kapron <nkapron@google.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+To: David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>
+Cc: Gurchetan Singh <gurchetansingh@chromium.org>, 
+ Chia-I Wu <olvaffe@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
+ virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
  stable@vger.kernel.org
-Subject: [PATCH v2] usb: gadget: f_uac1_legacy: fix playback_work and
- endpoint teardown races
-Date: Mon, 07 Dec 2026 20:35:17 +0800
-Message-ID: <20261207123517.514-1-luob87709@gmail.com>
+Subject: [PATCH v2 2/2] drm/virtio: release vbuf->objs on control queue
+ submission failure
+Date: Mon, 07 Dec 2026 20:35:21 +0800
+Message-ID: <20261207123519.523-3-luob87709@gmail.com>
+In-Reply-To: <20261207123519.523-1-luob87709@gmail.com>
+References: <20261207123519.523-1-luob87709@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -91,11 +98,11 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646917; l=11807;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646919; l=3586;
  i=luob87709@gmail.com; h=from:subject:message-id;
- bh=wdZIJh/ru0sh7P6IGpt81W8BVbfCbg06G1Q9+TlFdHs=;
- b=6jJknREvh4UwZjkL+IK5j5ZUGtGeZA7vX6NrruS/y+CpryKw+X1NUVccWQmjFrCgZ6OIHT5nj
- TS26Z2Yr19CB7CW0yRo2WV7RkkH40cW/mQldFHw2gW/6aMfJJ3C1ZSn
+ bh=0XT1t/sJARMBnjP1takPGT/Nki4ljsZ3+SQxx9gKcw0=;
+ b=KTSI9NOBJBUlEIGdqGcT91teZM/dCNzK5ZydJp5fzZQgXUuSqqzkrQALi/JVMea5oGRk/4fdE
+ 2Z14yhhgWD+DV+wxD3MTHTcSK/Ssem9GC0ubfK4tHlbnAOsvzawXcRR
 X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
  pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
 X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
@@ -105,348 +112,99 @@ Reply-To: luob87709@gmail.com
 
 From: Bin Luo <luob87709@gmail.com>
 
-drivers/usb/gadget/function/f_uac1_legacy.c has several lifecycle,
-locking, and request-leak bugs around playback_work, out_ep, and
-copy_buf:
+Callers of virtio_gpu_queue_ctrl_buffer() and
+virtio_gpu_queue_fenced_ctrl_buffer() that attach a GEM object array to
+vbuf->objs transfer ownership of that reference array to the submission
+path and do not free vbuf->objs on error.
 
-1. f_audio_free() calls gaudio_cleanup(&audio->card) and kfree(audio)
-   without cancelling or disabling audio->playback_work, and
-   f_audio_unbind() never disables audio->out_ep or cancels
-   playback_work either.  If playback_work is pending or running on
-   system_wq during unbind/free, f_audio_playback_work() accesses freed
-   audio->lock / audio->play_queue and the already-closed ALSA card in
-   u_audio_playback().  Remaining f_audio_buf entries in play_queue or
-   copy_buf are also leaked.
+When virtio_gpu_queue_ctrl_sgs() aborts because drm_dev_enter() fails
+or vgdev->vqs_released is set during device unplug, it unlocks the
+reservation objects (if fenced) and calls free_vbuf(), but never calls
+virtio_gpu_array_put_free(vbuf->objs).  Similarly, when
+vmalloc_to_sgt() fails in virtio_gpu_queue_fenced_ctrl_buffer(), both
+vbuf and vbuf->objs are leaked.
 
-2. f_audio_disable() is an empty stub and never calls
-   usb_ep_disable(audio->out_ep), leaving queued OUT requests active on
-   disconnect or configuration reset.  When requests complete with a
-   non-zero status (e.g. -ESHUTDOWN) or fail inside
-   f_audio_out_ep_complete() (!copy_buf, allocation failure, or
-   usb_ep_queue() error), req->buf and req are leaked.
+Under concurrent userspace submissions (such as
+DRM_IOCTL_VIRTGPU_TRANSFER_TO_HOST) during PCI unbind, leaking
+vbuf->objs pins the GEM objects past device removal and triggers:
 
-3. In f_audio_set_alt() for alt == 0, copy_buf is added to
-   audio->play_queue without holding audio->lock, without disabling
-   out_ep, and without clearing audio->copy_buf = NULL.  A second
-   set_alt(alt=0) re-queues the same copy_buf onto play_queue (causing
-   list corruption and double-free once f_audio_playback_work() frees
-   it).  Likewise, f_audio_out_ep_complete() reads, copies into, and
-   updates audio->copy_buf outside audio->lock, racing with concurrent
-   usb_ep_disable() / f_audio_set_alt() / f_audio_unbind() on another
-   CPU.
+  Memory manager not clean during takedown.
+  WARNING: drivers/gpu/drm/drm_mm.c:965 at drm_mm_takedown+0x40/0x60
+  Call Trace:
+   drm_managed_release+0x155/0x450
+   drm_dev_put.part.0+0x94/0xe0
+   virtio_dev_remove+0xbf/0x1f0
 
-4. f_audio_out_ep_complete() runs in USB completion context (with IRQs
-   potentially disabled) but uses spin_lock_irq()/spin_unlock_irq()
-   instead of spin_lock_irqsave()/spin_unlock_irqrestore(), and leaves
-   audio->copy_buf pointing to the queued buffer if
-   f_audio_buffer_alloc() subsequently fails.
+Fix this by saving vbuf->objs before freeing vbuf and releasing it with
+virtio_gpu_array_put_free() (after drm_dev_exit() where applicable) on
+all three error paths, and freeing vbuf in the !sgt error path.
 
-Fix these issues by:
-- Protecting all audio->copy_buf accesses, out_ep_enabled state,
-  play_queue insertions, and playback_work scheduling under
-  spin_lock_irqsave(&audio->lock, flags) in f_audio_out_ep_complete(),
-  f_audio_set_alt(), and f_audio_disable_out_ep(), allocating new
-  buffers into a local variable before publishing under audio->lock.
-- Freeing req->buf and req on all non-requeued error paths in
-  f_audio_out_ep_complete(), f_audio_complete(), and f_audio_set_alt().
-- Disabling audio->out_ep and clearing out_ep_enabled in
-  f_audio_disable(), f_audio_unbind(), and f_audio_set_alt(), and
-  cancelling/disabling audio->playback_work and draining remaining
-  play_queue/copy_buf buffers in f_audio_unbind() and f_audio_free()
-  before gaudio_cleanup() and kfree(audio).
+Reproduced on v7.4-rc4 in QEMU KVM under concurrent
+DRM_IOCTL_VIRTGPU_TRANSFER_TO_HOST traffic and PCI driver unbind/bind
+(46/46 cycles triggered drm_mm_takedown() before the fix; 0/55 cycles
+after).
 
-Tested in QEMU KVM (v7.4-rc4, KASAN + LOCKDEP + DEBUG_OBJECTS_WORK)
-using usbip-vudc + vhci_hcd + snd-dummy + g_audio: 24 cycles across
-three suites (repeated alt=1/alt=0/alt=0 transitions scheduling
-playback_work, immediate disconnect and module unload with playback_work
-pending, and disconnect/unload while out_ep is active with queued
-requests), all passing with 0 KASAN, 0 ODEBUG, and 0 Lockdep warnings.
-
-Fixes: c6994e6f067c ("USB: gadget: add USB Audio Gadget driver")
-Fixes: 8778eb0927dd ("usb: gadget: function: fix missing spinlock in f_uac1_legacy")
+Fixes: b1df3a2b24a9 ("drm/virtio: add drm_driver.release callback.")
+Fixes: e1218b8c0cc1 ("drm/virtio: Use vmalloc for command buffer allocations.")
+Fixes: a46991b334f6 ("drm/virtio: abort virtqueue wait on device removal to avoid hung task")
 Cc: stable@vger.kernel.org
 Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
 Changes in v2:
-- Protect all audio->copy_buf reads/writes, out_ep_enabled state, and
-  schedule_work(&audio->playback_work) calls under audio->lock so a
-  concurrent f_audio_out_ep_complete() on another CPU cannot UAF
-  copy_buf, double-queue it, or re-schedule playback_work after
-  disable/unbind.
-- Allocate copy_buf into a local variable before assigning under
-  audio->lock in f_audio_set_alt(alt == 1) so ERR_PTR(-ENOMEM) is
-  never published to audio->copy_buf.
-- Free req->buf and req on all non-requeued error paths in
-  f_audio_out_ep_complete() and f_audio_set_alt().
-- Use disable_work_sync(&audio->playback_work) in f_audio_free().
+- Add Fixes tag for a46991b334f6.
 
- drivers/usb/gadget/function/f_uac1_legacy.c | 167 ++++++++++++++++----
- 1 file changed, 132 insertions(+), 35 deletions(-)
+ drivers/gpu/drm/virtio/virtgpu_vq.c | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/usb/gadget/function/f_uac1_legacy.c b/drivers/usb/gadget/function/f_uac1_legacy.c
-index 7c8d60c7e87d..9b833b86f0ed 100644
---- a/drivers/usb/gadget/function/f_uac1_legacy.c
-+++ b/drivers/usb/gadget/function/f_uac1_legacy.c
-@@ -281,6 +281,7 @@ struct f_audio {
- 	struct usb_ep			*out_ep;
+diff --git a/drivers/gpu/drm/virtio/virtgpu_vq.c b/drivers/gpu/drm/virtio/virtgpu_vq.c
+index 0a4b0d86e91d..292312589d65 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_vq.c
++++ b/drivers/gpu/drm/virtio/virtgpu_vq.c
+@@ -437,9 +437,12 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
+ 	int ret, idx;
  
- 	spinlock_t			lock;
-+	bool				out_ep_enabled;
- 	struct f_audio_buf *copy_buf;
- 	struct work_struct playback_work;
- 	struct list_head play_queue;
-@@ -318,43 +319,96 @@ static void f_audio_playback_work(struct work_struct *data)
- 	f_audio_buffer_free(play_buf);
- }
- 
-+static void f_audio_disable_out_ep(struct f_audio *audio)
-+{
-+	unsigned long flags;
+ 	if (!drm_dev_enter(vgdev->ddev, &idx)) {
+-		if (fence && vbuf->objs)
+-			virtio_gpu_array_unlock_resv(vbuf->objs);
++		struct virtio_gpu_object_array *objs = vbuf->objs;
 +
-+	spin_lock_irqsave(&audio->lock, flags);
-+	audio->out_ep_enabled = false;
-+	spin_unlock_irqrestore(&audio->lock, flags);
-+
-+	if (audio->out_ep && audio->as_alt) {
-+		usb_ep_disable(audio->out_ep);
-+		audio->as_alt = 0;
-+	}
-+}
-+
-+static void f_audio_free_playback_buffers(struct f_audio *audio)
-+{
-+	struct f_audio_buf *play_buf, *tmp;
-+	struct f_audio_buf *copy_buf;
-+	unsigned long flags;
-+	LIST_HEAD(to_free);
-+
-+	spin_lock_irqsave(&audio->lock, flags);
-+	list_splice_init(&audio->play_queue, &to_free);
-+	copy_buf = audio->copy_buf;
-+	audio->copy_buf = NULL;
-+	spin_unlock_irqrestore(&audio->lock, flags);
-+
-+	list_for_each_entry_safe(play_buf, tmp, &to_free, list) {
-+		list_del(&play_buf->list);
-+		f_audio_buffer_free(play_buf);
-+	}
-+	if (copy_buf)
-+		f_audio_buffer_free(copy_buf);
-+}
-+
- static int f_audio_out_ep_complete(struct usb_ep *ep, struct usb_request *req)
- {
- 	struct f_audio *audio = req->context;
- 	struct usb_composite_dev *cdev = audio->card.func.config->cdev;
--	struct f_audio_buf *copy_buf = audio->copy_buf;
-+	struct f_audio_buf *copy_buf;
- 	struct f_uac1_legacy_opts *opts;
-+	unsigned long flags;
- 	int audio_buf_size;
--	int err;
-+	int err = 0;
- 
- 	opts = container_of(audio->card.func.fi, struct f_uac1_legacy_opts,
- 			    func_inst);
- 	audio_buf_size = opts->audio_buf_size;
- 
--	if (!copy_buf)
--		return -EINVAL;
-+	spin_lock_irqsave(&audio->lock, flags);
-+	if (!audio->out_ep_enabled || !audio->copy_buf) {
-+		spin_unlock_irqrestore(&audio->lock, flags);
-+		err = -EINVAL;
-+		goto free_req;
-+	}
-+
-+	copy_buf = audio->copy_buf;
- 
- 	/* Copy buffer is full, add it to the play_queue */
- 	if (audio_buf_size - copy_buf->actual < req->actual) {
--		spin_lock_irq(&audio->lock);
- 		list_add_tail(&copy_buf->list, &audio->play_queue);
--		spin_unlock_irq(&audio->lock);
-+		audio->copy_buf = NULL;
- 		schedule_work(&audio->playback_work);
- 		copy_buf = f_audio_buffer_alloc(audio_buf_size);
--		if (IS_ERR(copy_buf))
--			return -ENOMEM;
-+		if (IS_ERR(copy_buf)) {
-+			spin_unlock_irqrestore(&audio->lock, flags);
-+			err = PTR_ERR(copy_buf);
-+			goto free_req;
-+		}
-+		audio->copy_buf = copy_buf;
++		if (fence && objs)
++			virtio_gpu_array_unlock_resv(objs);
+ 		free_vbuf(vgdev, vbuf);
++		virtio_gpu_array_put_free(objs);
+ 		return -ENODEV;
  	}
  
--	memcpy(copy_buf->buf + copy_buf->actual, req->buf, req->actual);
--	copy_buf->actual += req->actual;
--	audio->copy_buf = copy_buf;
-+	if (req->actual <= audio_buf_size - copy_buf->actual) {
-+		memcpy(copy_buf->buf + copy_buf->actual, req->buf, req->actual);
-+		copy_buf->actual += req->actual;
-+	}
-+	spin_unlock_irqrestore(&audio->lock, flags);
- 
- 	err = usb_ep_queue(ep, req, GFP_ATOMIC);
--	if (err)
-+	if (err) {
- 		ERROR(cdev, "%s queue req: %d\n", ep->name, err);
-+		goto free_req;
-+	}
- 
- 	return 0;
- 
-+free_req:
-+	kfree(req->buf);
-+	usb_ep_free_request(ep, req);
-+	return err;
- }
- 
- static void f_audio_complete(struct usb_ep *ep, struct usb_request *req)
-@@ -404,6 +458,10 @@ static void f_audio_complete(struct usb_ep *ep, struct usb_request *req)
+@@ -459,10 +462,13 @@ again:
+ 		 * synchronize_srcu() wait in drm_dev_unplug().
+ 		 */
+ 		if (vgdev->vqs_released) {
+-			if (fence && vbuf->objs)
+-				virtio_gpu_array_unlock_resv(vbuf->objs);
++			struct virtio_gpu_object_array *objs = vbuf->objs;
++
++			if (fence && objs)
++				virtio_gpu_array_unlock_resv(objs);
+ 			free_vbuf(vgdev, vbuf);
+ 			drm_dev_exit(idx);
++			virtio_gpu_array_put_free(objs);
+ 			return -ENODEV;
  		}
- 		break;
- 	default:
-+		if (ep == out_ep) {
-+			kfree(req->buf);
-+			usb_ep_free_request(ep, req);
-+		}
- 		break;
- 	}
- }
-@@ -630,48 +688,78 @@ static int f_audio_set_alt(struct usb_function *f, unsigned intf, unsigned alt)
- 		return 0;
- 	} else if (intf == audio->as_intf) {
- 		if (alt == 1) {
-+			struct f_audio_buf *new_buf;
-+			unsigned long flags;
+ 		goto again;
+@@ -542,8 +548,12 @@ static int virtio_gpu_queue_fenced_ctrl_buffer(struct virtio_gpu_device *vgdev,
+ 			sgt = vmalloc_to_sgt(vbuf->data_buf, vbuf->data_size,
+ 					     &sg_ents);
+ 			if (!sgt) {
+-				if (fence && vbuf->objs)
+-					virtio_gpu_array_unlock_resv(vbuf->objs);
++				struct virtio_gpu_object_array *objs = vbuf->objs;
 +
-+			f_audio_disable_out_ep(audio);
- 			err = config_ep_by_speed(cdev->gadget, f, out_ep);
- 			if (err)
- 				return err;
- 
--			usb_ep_enable(out_ep);
--			audio->copy_buf = f_audio_buffer_alloc(audio_buf_size);
--			if (IS_ERR(audio->copy_buf))
-+			new_buf = f_audio_buffer_alloc(audio_buf_size);
-+			if (IS_ERR(new_buf))
++				if (fence && objs)
++					virtio_gpu_array_unlock_resv(objs);
++				free_vbuf(vgdev, vbuf);
++				virtio_gpu_array_put_free(objs);
  				return -ENOMEM;
- 
-+			spin_lock_irqsave(&audio->lock, flags);
-+			if (!audio->copy_buf) {
-+				audio->copy_buf = new_buf;
-+				new_buf = NULL;
-+			}
-+			audio->out_ep_enabled = true;
-+			spin_unlock_irqrestore(&audio->lock, flags);
-+			if (new_buf)
-+				f_audio_buffer_free(new_buf);
-+
-+			err = usb_ep_enable(out_ep);
-+			if (err) {
-+				spin_lock_irqsave(&audio->lock, flags);
-+				audio->out_ep_enabled = false;
-+				spin_unlock_irqrestore(&audio->lock, flags);
-+				return err;
-+			}
-+
- 			/*
- 			 * allocate a bunch of read buffers
- 			 * and queue them all at once.
- 			 */
- 			for (i = 0; i < req_count && err == 0; i++) {
- 				req = usb_ep_alloc_request(out_ep, GFP_ATOMIC);
--				if (req) {
--					req->buf = kzalloc(req_buf_size,
--							GFP_ATOMIC);
--					if (req->buf) {
--						req->length = req_buf_size;
--						req->context = audio;
--						req->complete =
--							f_audio_complete;
--						err = usb_ep_queue(out_ep,
--							req, GFP_ATOMIC);
--						if (err)
--							ERROR(cdev,
--							"%s queue req: %d\n",
--							out_ep->name, err);
--					} else
--						err = -ENOMEM;
--				} else
-+				if (!req) {
-+					err = -ENOMEM;
-+					break;
-+				}
-+				req->buf = kzalloc(req_buf_size, GFP_ATOMIC);
-+				if (!req->buf) {
-+					usb_ep_free_request(out_ep, req);
- 					err = -ENOMEM;
-+					break;
-+				}
-+				req->length = req_buf_size;
-+				req->context = audio;
-+				req->complete = f_audio_complete;
-+				err = usb_ep_queue(out_ep, req, GFP_ATOMIC);
-+				if (err) {
-+					ERROR(cdev, "%s queue req: %d\n",
-+					      out_ep->name, err);
-+					kfree(req->buf);
-+					usb_ep_free_request(out_ep, req);
-+				}
  			}
- 
- 		} else {
--			struct f_audio_buf *copy_buf = audio->copy_buf;
-+			struct f_audio_buf *copy_buf;
-+			unsigned long flags;
-+
-+			f_audio_disable_out_ep(audio);
-+			spin_lock_irqsave(&audio->lock, flags);
-+			copy_buf = audio->copy_buf;
-+			audio->copy_buf = NULL;
- 			if (copy_buf) {
- 				list_add_tail(&copy_buf->list,
--						&audio->play_queue);
-+					      &audio->play_queue);
- 				schedule_work(&audio->playback_work);
- 			}
-+			spin_unlock_irqrestore(&audio->lock, flags);
- 		}
- 		audio->as_alt = alt;
- 	}
-@@ -697,7 +785,9 @@ static int f_audio_get_alt(struct usb_function *f, unsigned intf)
- 
- static void f_audio_disable(struct usb_function *f)
- {
--	return;
-+	struct f_audio *audio = func_to_audio(f);
-+
-+	f_audio_disable_out_ep(audio);
- }
- 
- /*-------------------------------------------------------------------------*/
-@@ -943,6 +1033,8 @@ static void f_audio_free(struct usb_function *f)
- 	struct f_audio *audio = func_to_audio(f);
- 	struct f_uac1_legacy_opts *opts;
- 
-+	disable_work_sync(&audio->playback_work);
-+	f_audio_free_playback_buffers(audio);
- 	gaudio_cleanup(&audio->card);
- 	opts = container_of(f->fi, struct f_uac1_legacy_opts, func_inst);
- 	kfree(audio);
-@@ -953,6 +1045,11 @@ static void f_audio_free(struct usb_function *f)
- 
- static void f_audio_unbind(struct usb_configuration *c, struct usb_function *f)
- {
-+	struct f_audio *audio = func_to_audio(f);
-+
-+	f_audio_disable_out_ep(audio);
-+	cancel_work_sync(&audio->playback_work);
-+	f_audio_free_playback_buffers(audio);
- 	usb_free_all_descriptors(f);
- }
  
 -- 
 2.43.0
