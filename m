@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649882;
-	b=O8mQhrvKrHH5aNTErDfEpNviniHGgIEf+cFvYDQRyy1j7fR+0SFcpy5+SpV6w1f0YhR2
-	 a5ZwsB6/17IHrlX3WtHcrXaSdT5Di1I9YWkKRhE0qtWNfqJv9eVGn0efGMctsKxyIsi2F
-	 FvWv82uvzICxMyhq3ywXAEbCqpIv8zUudFAijylZCs0sVuSs6hU1JaQ4bHyr8FZEaIntm
-	 C9oXTwROG4ulTr4P3PTzUcqlSj7MvV4cwC5DEfUpLO/klnNFzju4T3ETtgJw0rH7eTvUI
-	 2gSG3QEJlTNalQkDw/bQ5PXcPxub8jbnMmUalRPjgC+EXtU+yF9v+kChAVzu+uZYYvA==
+	t=1796649885;
+	b=vRswYl8Qu0BAc2Yk7yDcfE6XimwXyg1Gi/iYTYK/W15PW+ZvQzQRnIzQFIIQqCY3N4WW
+	 xHi5A1YldIM/HJ6/jmnETg20z2q6YqyBWtJmO624YleuCYPos5UE7LXVyZAtEdZXhFZDX
+	 oyQ3aUwP8hftaZ/nfwC5F/OBDmmKEK5Hf9CtxMh5d4qEGjEs7KvjwW7tP8S9tiJ3fbs7X
+	 gYJX93NT8yiJrLzM8j2URNHHXGBvPQjHwQEBz1PtV814iDBdJld7gkNB5aSQFB1jlHPf+
+	 EJ7HsEq9mvv5FlHwmZM/qaScHY4ouMW5PT5byc2jRdN/u/2HtTs+Jtx3yr9xr5HPlSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649885;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=u0CQ/z27s+PK0iIV2bzEIiXf8aOSOsNLO4S/tMLsyF0=;
-	b=JHIF5VL5uaVXNDu/lCrR6PkoWGQwyU4V45uDWavidrqqaCF8eLKmPChFY/cjvM95T/lA
-	 ezGW7eRSeL5Mvl2d8YVEk/GEqiep0S0kqINwXTAG3IeVZ4uM7dkWVQ5zcwdvJJnkt82qX
-	 BN0SWmp151Q2n+8JC7akHWriQuaue6bWFfXG9eKI7Den4hK6tvfE+vTtoXA212iYNnZ40
-	 UYccKF+sCwrK5Jbml/o9JspAOadbnyEl+qn4RjUjwq8qwFVCt3mbNSVPzswtcg98+5kNs
-	 rSgkWmO9zzGZyE4vdcQRp9iY+w6NN06559pCWSbxXVQoHiwbjjYH0zNCzoA4sYs8D6g==
+	bh=bE7apwgfvJH3vgtlJrttqltGRtNmM6TrSqXPbgNb3UE=;
+	b=xLiZP3XiSqYa/cVEkPfqgpXhxapNEIFZhQkpb4Ma15eOCK8uVQmZygkagCj9uOPlY4J6
+	 sAcvBPf1Eer7eqgRJU7Cys884eAlJpOWrL/RUdOyE/sl9Q/+zkpJQPys79/XBB2LRV5DL
+	 EZuRd/P5K7iFY98AsFbm2Bm6vm/CHQR2UwWimw5tys5VSJiRLbpf7Z0QyOALfCYjpLIUl
+	 CLUP4H2cXHO5Rdp2OXXv3YzSyLrYvSoDIwz5p8qimcryVgwVzL0A7+gGVnFs4jM7M0Qfv
+	 MHD6a2II63eis8GYzx1GhBH8QsA1EyxLY3sFxwAJ99iBwKLgsPA7pBcg8T01FoPS8bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xPYcAzYh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="hU0+/oCz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96FF1606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:24:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DA35606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:24:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xPYcAzYh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C20601F00936;
-	Mon,  7 Dec 2026 13:24:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hU0+/oCz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77B711F00A07;
+	Mon,  7 Dec 2026 13:24:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649882;
-	bh=u0CQ/z27s+PK0iIV2bzEIiXf8aOSOsNLO4S/tMLsyF0=;
+	s=korg; t=1796649884;
+	bh=bE7apwgfvJH3vgtlJrttqltGRtNmM6TrSqXPbgNb3UE=;
 	h=Subject:To:Cc:From:Date;
-	b=xPYcAzYh+TP6bIsahvGqqQ6cupe5PiLpfgFm4ZoXZDeQfBBam+po6EbzbgKL/NOEy
-	 bW9GO605S7glad0rBRdvx0IL7CRQ/kwNMt+rPmQJ9/ER6OmjISV5fdh4VQv3ezM7vG
-	 uK2MaPYm4JjY7RDFyzAM4xrFK07qowzXHz4LsBs4=
-Subject: FAILED: patch "[PATCH] net: skbuff: limit folio refcount when copying skb frag" failed to apply to 6.1-stable tree
+	b=hU0+/oCzAl7FeKO47Qjfm/FBLvR6QCAjLuLuMqwCqfEIuUrCfRR5gPEDhrQPubLkQ
+	 7aL6waOtasapnvdMw+M7GmIIhhIUmOMIurtbd3hhooAuPUFSqxpVNVEKV4+nJmq/qP
+	 bA6fC+BtTuUbWlocbnbCpCQTwER/hI3J2YFxo3fM=
+Subject: FAILED: patch "[PATCH] net: skbuff: limit folio refcount when copying skb frag" failed to apply to 6.6-stable tree
 To: david@kernel.org,pfalcato@suse.de,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Mon, 07 Dec 2026 22:24:26 +0900
-Message-ID: <2026120726-aerosol-subside-db46@gregkh>
+Message-ID: <2026120726-villain-nutshell-ea8f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x ee5c8fcd02634e5a694f7fdcd352a0b0eb90de6a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120726-aerosol-subside-db46@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120726-villain-nutshell-ea8f@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
