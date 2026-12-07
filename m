@@ -1,49 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609753;
-	b=WS0LmCPQPcB/712A2G9+HMtvGItPHh6h13Rb64ckmxzPYgX0l7Hn+SUjHUH0fdIL3b+Q
-	 lwYoLbngVxJw9YU1wDYMSY2HN7CJLc7MYsVlnwl5vRrGgwiNSetQa/g+6GNhUkxTOxqpo
-	 SsNF8zqHTZ0f4aAes1xyh8s23b4NyLE6W8MEYJmPYRJIewbqW5CsR6zaRiHJz+r/c8B08
-	 mZL3qDdQe7P7HVQs7rEw+b5/Nh4c7uencsdtx+Da7Sxebs98n3tkbaU1LHVSlxog83tlR
-	 mvq2Xw58SwNDpo6uRYDMgGUE9r+uRt9iclCF0QSRVjnm4OXlP3U11cWwuHCLTsYdm5g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609753;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer;
-	bh=F3BulHRGU9MlIxELX29pgsDh0sUt/f3fCCKrXkyfjOg=;
-	b=hSdhP8MRmc1/7KsP/IwDy7q2hPZBtbKJH9CFw8VeZbcbIdDSBlKlny1nFSw4ynpIKA5H
-	 WkMWUKMRCZF7mgIPmtUoC8VcacdviW4Y7bXcfJ35clHuHkblu/nYXzVX6PAdyLmf4nQrL
-	 nlgGokD15UFMPmhw0T/lsbOxU12Vp3+t2hFIup/yIPjJAwmtm19P06MhX10I52Xvpw6fY
-	 8od4opbJ1wnK8M1zTueHpENMOT3ujI94T7Jd8gBBCSpKnim0GDsA/0A2XeVtdLdUMYZ6Y
-	 DGmIax5wwTnNT9VdCnYicOVbUL0SgaPrh2IrxmNyjPKkMKxBR6lZR8IWSDc32J01U7w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DeWnyz2J;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796610097;
+	b=PmL6HOhM4taktpfP43iJ65mPYGRe2Od9Q3jCX3i8Q2RyGaxHvD1Sd8QTrjK/JDZX2KhJ
+	 HVUChqFpJcIfTKbMhR1NglQFaBU0iv5xf2zAWovVHGtCZzYGoLdaNAU3vhG2n92zHLD6a
+	 zyhHPb/Q3Jntu5L2EQqUDNI7HtkAPE+pZgXzgz3fPUtSSYc5RZ2i0eode8k//TRfmwZkr
+	 uWToZ/joYke0bncp95hImVjbn/tQ0f15ovYBqpABSPe3Tg8ETwOhhdT0YoBSCFx63vJ3V
+	 hgv0H5SanApjojcq1OrydLIgOSe3eIXuwy35PT9IsPqjJdsXrmy1icKjuSbAFLxfylg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796610097;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WuQ4KK+2ujT1LkpKe+3cgJbNn4fMIFSlOCduqZ2VmII=;
+	b=3X/gNoD4HfUi9rvtXf2pkmNKy2tMA56Z3crNlkA4xZtOzPpCWV+DEVAmS6QLuPWlaNPv
+	 tMuqInQLx6cc85WsLj+o72yV1ehTuxQDuurAbG09BlZ9r+NWeX/zEvN12nsql2NRjUbcZ
+	 j1OcmPTrdMKbVSimBQ85ur9n1qSnIqRvEwgRQXWFryr5CmM/LP2WIcbxXPRM99UYPRbeu
+	 jyaOpjGm1jpgsiPDzd7AqPDTc683LtttUc8LE+n48b8cbZv2LLqP2XRES3GcoixA09Yis
+	 z45PatsdzcQEmvLXY6G/8ndb66zSPVLcVuARaK7giUca/GyUAsxWUPtgB63O+ZAuKLg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cDK4Nd/M";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C83AD606A332;
-	Mon,  7 Dec 2026 02:15:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD691606A333;
+	Mon,  7 Dec 2026 02:21:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DeWnyz2J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6A781F00A10;
-	Mon,  7 Dec 2026 02:15:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cDK4Nd/M
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796610097;
+	b=QPvUbBW2fdtDF/IsOWHpk70ZKUCWTSr3Kw64pYBSIK1zWQ6DFqL6mhF84Fsv4EKsGK8v
+	 wBwNFfGNZnUor0z9dfiCpJmH5+sTrfpjIWaMXh0qfC/lZC7GeV1wbONS6K20uoiyQC2gS
+	 wEaHEay5W1z3Swnsa954iu9s9GaIZICgUhLrMZodA6Py/jCa++qscJgIFfH6zK8M7m+s1
+	 /RiY0TQLtUHjV82ctYLWTibUAtzSMSU2+rXMeaDtPoBKedv6q6Wh+/At5NexnchsLkEzX
+	 Zq+Y1ngGyhaIpPO79gPkbYGr52LoqLouSSdIyZFlQZ87fzcegX3sR5X3Uemex6ADLAQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796610097;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WuQ4KK+2ujT1LkpKe+3cgJbNn4fMIFSlOCduqZ2VmII=;
+	b=EvHAEGplY6hmKSdvoTUfyrbtWlNsFvQ5ZQDJzNJ3ujRc/WyTJ+6kZlAuax9y5d/uIoge
+	 mHnP3o7hj3F5O7o3959Nkhii1kI3znsBmfLpzhs7uFRoFsaEif0Ac5ccKePRbOusOc+aZ
+	 ZF7T4qx0SXm3paboWWaSzFuSZz+JgsqJXBih1+JJmXXMlrDpDXU0p2kcyviEoPCK2nRv7
+	 Bd4SbeF4mC4D1Mn4hrVBfgk70XTkbJu48oWZUt+sh3gn2738OiE1BssD8QRiMNGzmSHhu
+	 hCc0SZ62CltaXfdrxypMIoKITymxglXgRDwNvNyRAq7gbsXfxHJlg7MkMNS4TYDWsiQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 714521F00A14;
+	Mon,  7 Dec 2026 02:21:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796609753;
-	bh=F3BulHRGU9MlIxELX29pgsDh0sUt/f3fCCKrXkyfjOg=;
-	h=From:Date:Subject:To:Cc;
-	b=DeWnyz2JEuFvJyZlX3e2uCINaCxIopRxFJyKd5KcA/GRC1L9gVwTh/9x40eAUoxzw
-	 mxJys3jbqY5wZgHPOOLXxfNDoy0XPuFffiWNf2cVXUNp4O6nXqtHJ1hudbK2x0Tmvb
-	 9Br4tbSdPh4sLki1tVTkE5lfj3mlPql9aNHBkzOhF3qjbyxhVqtEle6ucQIG03pp80
-	 1sVTVDxwa6p6wt99NXaPnXrcf04fj71jvwQZvZ95wJKj/7eCMb2KnheIDSdr0mtCsD
-	 zWMWC5YstAUE4E7LzsZqDMc3HqV0Es3qkSwKVs2i4vll+HYFcOflaPh45gbW9IV6qv
-	 M/p3OjUUkwTUg==
-From: "Harry Yoo (Meta)" <harry@kernel.org>
-Date: Mon, 07 Dec 2026 02:15:45 +0000
-Subject: [PATCH mm-hotfixes] mm: memcg: move nr_pages on reparenting even
- when MGLRU is turned off
+	s=k20260515; t=1796610097;
+	bh=WuQ4KK+2ujT1LkpKe+3cgJbNn4fMIFSlOCduqZ2VmII=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=cDK4Nd/MksEvdylH8GS35UV4Y8QgATgFU8vkmoUTIwRmxmBxQMQRuLX4zUSmZ+D2T
+	 FJjO4mfmU8DXYSy/s8GA0xW/X1za3LWsdRxq121zORcJ5vKCUy3ULqhSne/3l00fFo
+	 QoJ5jRmemGuyeVEKtZ/OeRYX59nmGY6yMXdNXiDlAL3e7q78HrGgTUL4oen3zYc7tZ
+	 pYJpjrIxcEafcnhgnPoxozIF4AO5SWcb5vhE2U2BDeIXfo9Ytgfh2n40oQPgrPkNfD
+	 wlQUvD3wtTPZQ/JseHRiLagEr4wU27qkiWEcqyTtd1uD5m0KiEn6aMQKzETPSYAb6V
+	 +ZrPqomg49DrA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C3F9C50A40;
+	Mon,  7 Dec 2026 02:21:35 +0000 (UTC)
+From: Leontii Maksimov via B4 Relay <devnull+leontii.maksimov.tuta.com@kernel.org>
+Date: Mon, 07 Dec 2026 03:21:34 +0100
+Subject: [PATCH] media: em28xx: fix list corruption on disconnect of
+ dual-TS devices
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,225 +84,99 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-em28xx-fix-v1-1-aa6c332ed31d@tuta.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqAIBCF4VeJWSfo0EV6lWiRNtUEXdAKIXr3r
+ JbfgfNf4MkxeaiSCxyd7HldIlSagB3bZSDBXTSgxEKhLAXNqEMQPQeBskWjbWbyzkI8bI7i/MX
+ q5rc/zER2fwtw3w9jA7eabgAAAA==
+X-Change-ID: 20261207-em28xx-fix-20a2b8c4b5dc
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, stable@vger.kernel.org, 
+ Leontii Maksimov <leontii.maksimov@tuta.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796610095; l=2951;
+ i=leontii.maksimov@tuta.com; s=20261207; h=from:subject:message-id;
+ bh=/lqv4I9e5iUaLu/fDMkUNy44Rbj8G51klIO+w4+qpPM=;
+ b=Pcrhj4DwIV0VUFwZnu4ogF0x+2X6nNojTMCP8YlnT09De5yWgCPcXRu7BusFFPTWhnysMjdab
+ BkdByvqiep+BEZFyI1Wrv7w34QhAFV6hpv8/qXcXDYWIUVUKEpFHp1N
+X-Developer-Key: i=leontii.maksimov@tuta.com; a=ed25519;
+ pk=B9JhJDRI0oSH4r3Epo13ucPf/+sUBcW6F+RAR5X+njs=
+X-Endpoint-Received: by B4 Relay for leontii.maksimov@tuta.com/20261207
+ with auth_id=1773
+X-Original-From: Leontii Maksimov <leontii.maksimov@tuta.com>
+Reply-To: leontii.maksimov@tuta.com
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
-X-B4-Tracking: v=1; b=H4sIANAWFmsC/yWMywqDMBBFf0Vm3YEYGvv4ldKFj1ud0kSZxFIQ/
- 91Yl+dezlkoQgWR7sVCiq9EGUOG8lRQO9ShB0uXmayxVWnNhX3/0ZkVU60IiV/yY3c2qG5d49z
- VUBYnRZ7/0Qd5z8OYDn4eZ5ybN9q0Z2ldN2IttoKDAAAA
-X-Change-ID: 20261207-mglru-reparent-fix-540e69db5580
-To: Andrew Morton <akpm@linux-foundation.org>, 
- Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Johannes Weiner <hannes@cmpxchg.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>
-Cc: kernel-team@meta.com, linux-mm@kvack.org, cgroups@vger.kernel.org, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
 
-When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
-updates after memcg reparenting") made the MGLRU page table walker apply
-its deltas to the first non-dying memcg to make sure they are not lost
-on a child memcg whose memory might have been reparented already.
+From: Leontii Maksimov <leontii.maksimov@tuta.com>
 
-This implies that the parent of a dying memcg may have inconsistent
-lrugen->nr_pages[] until the child is reparented. The deltas are applied
-to the parent first, and then the child's folios and nr_pages[] are
-moved to the parent at memcg offlining, so the stats become consistent
-again.
+em28xx_close_extension() unconditionally removes dev->dev_next->devlist
+from em28xx_devlist, but the secondary device of a dual-TS board is not
+on that list. em28xx_init_extension() links only the primary device,
+and since commit 95f76f51937f ("media: em28xx: defer audio-only
+extension registration") no other path links the secondary either.
 
-However, if MGLRU is turned off after the deltas are applied to the
-parent and before offlining the child memcg, nr_pages[] stay
-inconsistent and will never recover. This also leads to inconsistent
-Active/Inactive LRU statistics.
+The secondary is created by em28xx_duplicate_dev() with kmemdup() of
+the primary, at a time when the primary is not linked yet, so its
+devlist node is all zeroes. Disconnecting any dual-TS device therefore
+calls list_del() on a node whose next and prev pointers are NULL.
 
-This shows up as a warning in lru_gen_exit_memcg() when freeing the
-child (it triggers even when MGLRU is off) due to a non-zero value
-in lrugen->nr_pages[]:
+With CONFIG_DEBUG_LIST=y this is caught and the kernel hits a BUG:
 
-  WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
-  Workqueue: cgroup_free css_free_rwork_fn
-  RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
+  em28xx 1-1:0.13: Identified as Hauppauge WinTV-dualHD DVB (card=99)
+  ...
+  em28xx 1-1:0.13: Disconnecting em28xx #1
+  em28xx 1-1:0.13: Disconnecting em28xx
+  list_del corruption, ff1100003fbf8250->next is NULL
+  kernel BUG at lib/list_debug.c:52!
+  RIP: 0010:__list_del_entry_valid_or_report+0xf2/0x200
   Call Trace:
-   <TASK>
-   mem_cgroup_css_free+0xc0/0x190
-   css_free_rwork_fn+0x121/0xfa0
-   process_one_work+0x98b/0x18b0
-   worker_thread+0x4e6/0xdb0
-   kthread+0x314/0x3f0
-   ret_from_fork+0x5dc/0x770
+   em28xx_close_extension+0x147/0x460
+   em28xx_usb_disconnect+0x1a0/0x5b0
 
-Split __lru_gen_reparent_memcg() into __lru_gen_reparent_folios() and
-__lru_gen_reparent_size(), and add lru_gen_reparent_size() to move only
-the sizes. Call it during reparenting even when MGLRU is turned off at
-runtime.
+Without CONFIG_DEBUG_LIST the same disconnect ends in a general
+protection fault in em28xx_close_extension().
 
-Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
+Initialize the secondary's devlist node in em28xx_duplicate_dev(), so
+that it is a valid empty list entry instead of a copy of the primary's
+node. Removing it in em28xx_close_extension() is then harmless when the
+secondary was never linked, and still unlinks it in trees where the
+audio-only path links the secondary, which is the case the offending
+commit addressed.
+
+Found with syzkaller USB fuzzing, using an AI-assisted loop to triage
+the fuzzer reports. The crash was then reproduced and analysed by hand.
+
+Fixes: 826915b6b65e ("media: em28xx: fix use-after-free of dev_next->devlist on disconnect")
 Cc: stable@vger.kernel.org
-Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+Signed-off-by: Leontii Maksimov <leontii.maksimov@tuta.com>
 ---
-This was found while testing Kairui's MGLRU-FG v8 series. The series did
-not introduce the problem but patch 7 made it much easier to reproduce
-the problem as it exposes a new path (folio_mark_accessed()) to the race.
----
- include/linux/mmzone.h |  6 +++++
- mm/memcontrol.c        |  1 +
- mm/vmscan.c            | 68 +++++++++++++++++++++++++++++++++++---------------
- 3 files changed, 55 insertions(+), 20 deletions(-)
+ drivers/media/usb/em28xx/em28xx-cards.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index 72ffb2959c4f..81d751ce2466 100644
---- a/include/linux/mmzone.h
-+++ b/include/linux/mmzone.h
-@@ -680,6 +680,7 @@ void lru_gen_release_memcg(struct mem_cgroup *memcg);
- void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid);
- bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid);
- void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
-+void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
- 
- #else /* !CONFIG_LRU_GEN */
- 
-@@ -731,6 +732,11 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
- {
+diff --git a/drivers/media/usb/em28xx/em28xx-cards.c b/drivers/media/usb/em28xx/em28xx-cards.c
+index 1d4f30cba8..c40cf3efe8 100644
+--- a/drivers/media/usb/em28xx/em28xx-cards.c
++++ b/drivers/media/usb/em28xx/em28xx-cards.c
+@@ -4024,6 +4024,13 @@ static int em28xx_duplicate_dev(struct em28xx *dev)
+ 	sec_dev->devno = nr;
+ 	snprintf(sec_dev->name, 28, "em28xx #%d", nr);
+ 	sec_dev->dev_next = NULL;
++	/*
++	 * kmemdup() copied the primary's list node, which is not linked yet.
++	 * The secondary is reached through dev->dev_next and is not added to
++	 * em28xx_devlist, so give it a valid empty node that
++	 * em28xx_close_extension() can safely unlink.
++	 */
++	INIT_LIST_HEAD(&sec_dev->devlist);
+ 	dev->dev_next = sec_dev;
+ 	return 0;
  }
- 
-+static inline
-+void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
-+{
-+}
-+
- #endif /* CONFIG_LRU_GEN */
- 
- struct lru_cost {
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index ec5acc3f8303..37cfb0620849 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -313,6 +313,7 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
- 			lru_gen_reparent_memcg(memcg, parent, nid);
- 		} else {
- 			lru_reparent_memcg(memcg, parent, nid);
-+			lru_gen_reparent_size(memcg, parent, nid);
- 		}
- 
- 		objcg = __memcg_reparent_objcgs(memcg, parent, nid);
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index a44cdbb30569..63bdf6900aff 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4725,6 +4725,32 @@ void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
- 	}
- }
- 
-+static void __lru_gen_reparent_size(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
-+				    int zone, int type)
-+{
-+	struct lru_gen_folio *child_lrugen, *parent_lrugen;
-+	enum lru_list lru = type * LRU_INACTIVE_FILE;
-+	int gen;
-+
-+	child_lrugen = &child_lruvec->lrugen;
-+	parent_lrugen = &parent_lruvec->lrugen;
-+
-+	for (gen = 0; gen < MAX_NR_GENS; gen++) {
-+		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
-+		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
-+		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
-+
-+		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
-+		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
-+			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
-+
-+		if (lru_gen_is_active(child_lruvec, gen) != lru_gen_is_active(parent_lruvec, gen)) {
-+			__update_lru_size(child_lruvec, lru + child_lru_active, zone, -nr_pages);
-+			__update_lru_size(parent_lruvec, lru + parent_lru_active, zone, nr_pages);
-+		}
-+	}
-+}
-+
- /*
-  * Compared to traditional LRU, MGLRU faces the following challenges:
-  *
-@@ -4760,34 +4786,33 @@ void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
-  * were skipped, the folio would stay behind on a memcg that is about to be
-  * freed. The parent has MAX_NR_GENS gens here, so every index is valid in it.
-  */
--static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
--				     int zone, int type)
-+static void __lru_gen_reparent_folios(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
-+				      int zone, int type)
- {
- 	struct lru_gen_folio *child_lrugen, *parent_lrugen;
--	enum lru_list lru = type * LRU_INACTIVE_FILE;
- 	int gen;
- 
- 	child_lrugen = &child_lruvec->lrugen;
- 	parent_lrugen = &parent_lruvec->lrugen;
- 
--	for (gen = 0; gen < MAX_NR_GENS; gen++) {
--		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
--		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
--		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
--
--		/* Assuming that child pages are colder than parent pages */
-+	/* Assuming that child pages are colder than parent pages */
-+	for (gen = 0; gen < MAX_NR_GENS; gen++)
- 		list_splice_tail_init(&child_lrugen->folios[gen][type][zone],
- 				      &parent_lrugen->folios[gen][type][zone]);
-+}
- 
--		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
--		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
--			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
-+void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
-+{
-+	struct lruvec *child_lruvec, *parent_lruvec;
-+	int type, zid;
-+	struct zone *zone;
- 
--		if (lru_gen_is_active(child_lruvec, gen) != lru_gen_is_active(parent_lruvec, gen)) {
--			__update_lru_size(child_lruvec, lru + child_lru_active, zone, -nr_pages);
--			__update_lru_size(parent_lruvec, lru + parent_lru_active, zone, nr_pages);
--		}
--	}
-+	child_lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
-+	parent_lruvec = mem_cgroup_lruvec(parent, NODE_DATA(nid));
-+
-+	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
-+		for (type = 0; type < ANON_AND_FILE; type++)
-+			__lru_gen_reparent_size(child_lruvec, parent_lruvec, zid, type);
- }
- 
- void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
-@@ -4800,9 +4825,12 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
- 	child_lruvec = get_lruvec(memcg, nid);
- 	parent_lruvec = get_lruvec(parent, nid);
- 
--	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
--		for (type = 0; type < ANON_AND_FILE; type++)
--			__lru_gen_reparent_memcg(child_lruvec, parent_lruvec, zid, type);
-+	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1) {
-+		for (type = 0; type < ANON_AND_FILE; type++) {
-+			__lru_gen_reparent_folios(child_lruvec, parent_lruvec, zid, type);
-+			__lru_gen_reparent_size(child_lruvec, parent_lruvec, zid, type);
-+		}
-+	}
- 
- 	for_each_lru(lru) {
- 		for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1) {
 
 ---
-base-commit: 1bf8555f485409fa2e71c110155a355c07664f94
-change-id: 20261207-mglru-reparent-fix-540e69db5580
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261207-em28xx-fix-20a2b8c4b5dc
 
 Best regards,
 --  
-Cheers,
-Harry / Hyeonggon
+Leontii Maksimov <leontii.maksimov@tuta.com>
+
 
