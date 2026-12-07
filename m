@@ -1,41 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626699;
-	b=k7UmmTOxPHMVG9zg0Dg4bJobB0zLyLJPQmKH84Y2NKDAZgnLjpQpcXTn8nedI5EcKgfB
-	 HsK3jvTss5QuraeoQwdVdiaGUIKjsAa5cZdJhn4LLDXvyG2EkUoQn8oSudu8pNAwV0GXs
-	 wp7fKSgpC6rmPvjcnZr5QijnQIn1//Dk1qAWkV9AVxQfCVeue0CJQL3coG82gFbKvZ6vg
-	 Ayg0J6tZqFQa2J10yHgEYekevpoCdIXu11Utd/bZvRmLUdfIjVKoihikCFwZf5bxDihry
-	 Ksj7Qfe7MrIOTjExQsRyl48fXW7Uqq0qFsAsTODwFUCmKvVlwZR9ZGPCfewvl93GfPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626699;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=D8QnNqbaUjOPGb7nKMMw1iEA6LUgQbKX79Bpy7fOaXY=;
-	b=eCtHvV44f0BxYoDUlcNouv2Gn/4vzt9TXljl4GNXVlQFA2TwGNxeXAKgTe8xSv2rmJE3
-	 Q/eWww8ZX1cM4w/pmmy0tM7wVQ7ZSTjH0ej99ZV4CvYxF5tmmOjNCo7XOBKNFxYOwDqev
-	 vnuXHxLvda8kr+8v2GPYN+vckPX4WKv6ELli/OcGi9FLMQa7tSoCSyMe3rn5uHkOwgqBm
-	 uRZkPFUpPgGOvrBkhx9VwmzstH6IkEDfU5lXRFV4uaY7uFY1BnHXJAJcJv0am0ed4okbE
-	 +Y+h/G1tbnz1AkOUpVfUEaNVpRF2EIjLLCyIqlI6TNc6pxohEPh9Fopbog3VxhkoV8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81DAC606A31F;
-	Mon,  7 Dec 2026 06:58:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81DAC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.20.42.102])
-	by gateway (Coremail) with SMTP id _____8Cx+9EGWRZr2VQmAA--.1391S3;
-	Mon, 07 Dec 2026 14:58:14 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJBxJs0DWRZrUSU6AA--.6504S2;
-	Mon, 07 Dec 2026 14:58:11 +0800 (CST)
-Message-ID: <40de5e0e-0f5f-4628-aa6d-2b2670ffed40@loongson.cn>
-Date: Mon, 7 Dec 2026 14:55:21 +0800
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796626933;
+	b=lyDe6K/W4ozNtDUS4t4ZWoefDySWH8zIwZqsvRSmC+hxJf3Z5qORx6/0diQ+mNzIThqD
+	 cZc0gwIOeqOFaST5rnFDebH4XY1WUeoSODl3lrZ+dGFnjA2ytVMtePMWmWRImLyNiv6S6
+	 df8FxUZG+f11yb1E9SFDHKo+abxIXNv4du01ACsW/z6Z+CPjp1KGn14Wv9J/9xOiMMVf0
+	 SOArBR5JkgX7p2InXqX5JAxqRAfDRFrgdOllz9942fpByhm55DUiFBeqBz/gUvSILgx8z
+	 G1p9mkVXt+ehHEdCxsnVrAEn/kGl6cbvPoT3jp5Aen8qJkn+Yfew2Alj2gJzZd8hEww==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626933;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tYLDcxJk0c1KCt/am0dNwo8R5Wx66BBFUy7lRz6A7ws=;
+	b=Q2b8BFKU3qFu0orIAOFubxhfslDun4IU0N4DKI73mXH1GSNzQvM6SpyrjdfVnxf5Rrl7
+	 YUqlxtWVQ+kOZa1t17PEIBCCq5JH6EgCTYrTIQQwl4U7ebgU8U0DFteI3Bb1yWRdVov/K
+	 pu+nMoSmsPs9pASwmX18u2F++qlrUE71KCvSAzBdpKoSaJaf6g/ZnakQj8lgiguu4r7Z3
+	 RV0e9fsWSysFu8KLujipq25j0vPRNqWQjtmKILy0V+0oANf/z2sn8ARI6T5IkrTtC6FuL
+	 /s2ULYpjpNa3lN1q1mM80PEQQllmGq2RJ5vVC7/gcfDpuxVwXjG5KU9rY3MJdkWdLHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iUGNi4C1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 656AE606A31D;
+	Mon,  7 Dec 2026 07:02:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iUGNi4C1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796626933;
+	b=CqQPfo5HdlbIa/gvsKMd7zu2gV7kqdYbBMRicTbxmQ3t5ruJ0e2trJYkuLOoJZd/0aU6
+	 foAcTMIQnAlu9tSznxm81eo5MEn3DYAcLrqzkT9JW1Gev1Tx6A8+z400z4qloq+S9ReFj
+	 2+m8UsYAisJDidh+vUHEIz/5Ezm19O8PEYrLcBZj8K497CJBFwpdOe3ZwaG9dOuOuKuNK
+	 ofDD4YUeEvEit55hd/+8pw2Z/pZCG/8Fj5WjM/AxH2DKezFh33QfwDsemkba7afSZ8lIm
+	 Muny7TXNPGONoAyQXrt0n8PMsnw8Lti8Jhz1toDcCao8WT8jjACpg5zI0fo7oDqTEmA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796626933;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tYLDcxJk0c1KCt/am0dNwo8R5Wx66BBFUy7lRz6A7ws=;
+	b=OyWRD9ebEf13yTyOxuzTc5zc8Zv9gHSkgNngT/pTSPpoqJ5aPItbl3J+c398POm6CaDm
+	 2UM3jiEdZKcWWRlof5RePr7AEAfvrxCSarbo+PBPWsvC8BBwaiFBXCd2Eybz4yJpnY0+h
+	 jYRy48PXOQFAK/ipqNxet72a0+8T73YoS0JKE4J+Fcu54HfGLkXjTL1PDfocHyQd7LczO
+	 Dm6Cg6TmnoFiCeWmJUojbRNvBYvItwrrp58ePwEWY38aZFBh4xuZpqfz9QlIfCCFN5xqR
+	 mLqiaDsxLZXA8kKyDWxmiqUUhopUf6MhSYDI6Fks6SBwtVjshgJqZIZJ3OAszizUqSw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7CC0C1F00936;
+	Mon,  7 Dec 2026 07:02:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796626933;
+	bh=tYLDcxJk0c1KCt/am0dNwo8R5Wx66BBFUy7lRz6A7ws=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=iUGNi4C1eph4nAmQ15PH5lWZwcDZFcq8vJQ3G6s15gNJEYnQDOqgshmJ4HvfkI8j8
+	 mBWBCWhCKQ+ypVwqBwRUANqFvNIMpaXuqL+2azYR/KGFtTYjV3bkSXtrjjhIqNYbbo
+	 ipcXl8CXikKBL5Vi1EyN7s9RD4MfemtpmT5n+3EuYkw/3Be4jOZiX/z3DxMKB/h/GG
+	 0VkBm+VLF+FFGy9vAk2SwmW7XJqxeHGH1Pyoy3w6cFONOYlBWz1nE+A05RKjvuD/zo
+	 +JU3O0m9/MaIOHrJybXUVYfv5i+s+ZDA5TAQPDUk8GeB4ZMFbxLufsFL+zM5DEI54I
+	 3ZOWjj5YQeD3g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CAD8B50B48;
+	Mon,  7 Dec 2026 07:02:11 +0000 (UTC)
+From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 01:02:12 -0600
+Subject: [PATCH] smb: client: use the primary server's netns for secondary
+ channels
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -45,131 +83,102 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] tpm: loongson: bound the response by the DMA window
-To: Fang Xieyan <fangxy@xiaopeng.com>, Peter Huewe <peterhuewe@gmx.de>,
- Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Lee Jones <lee@kernel.org>,
- Huacai Chen <chenhuacai@kernel.org>, Yinggang Gu <guyinggang@loongson.cn>,
- linux-crypto@vger.kernel.org, linux-integrity@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Lin Qiaojie <linqj@xiaopeng.com>
-References: <20261204155246.60786-1-fangxy@xiaopeng.com>
-Content-Language: en-US
-From: Qunqin Zhao <zhaoqunqin@loongson.cn>
-In-Reply-To: <20261204155246.60786-1-fangxy@xiaopeng.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJBxJs0DWRZrUSU6AA--.6504S2
-X-CM-SenderInfo: 52kd01pxqtx0o6or00hjvr0hdfq/
-X-Coremail-Antispam: 1Uk129KBj93XoWxXry5XF1fXF43JryUZF4UJrc_yoW5KFWDpF
-	WYyw15Crn5tF18CwnIy3y5AFyavFyrXFyqga97Aa4UuF98twn3Wry8Kryaq3429wn7JF1I
-	qrWkGFW8uF1UZrcCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUvFb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
-	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q6rW5McIj6I8E87Iv
-	67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l42xK82IYc2Ij64
-	vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG
-	67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MI
-	IYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E
-	14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJV
-	W8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU2T5l
-	UUUUU
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-kbug-l1982-v1-1-146737074688@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAPNZFmsC/yXMyw5AMBBA0V+RWWuiI63Hr4iFx5RBkBaRiH9XL
+ M/i3gscWSYHeXCBpYMdL7OHDANo+mruSHDrDRihlhhpMdZ7JyaZpShiLY0hVFplCfhgtWT4/GZ
+ F+dvt9UDN9h7gvh8EGw4cbgAAAA==
+X-Change-ID: 20261206-kbug-l1982-361ffe256597
+To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
+ Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
+ Bharath SM <bharathsm@microsoft.com>, Steve French <stfrench@microsoft.com>, 
+ Henrique Carvalho <henrique.carvalho@suse.com>, linux-cifs@vger.kernel.org, 
+ samba-technical@lists.samba.org, stable@vger.kernel.org, 
+ Anh Nguyen Hoang <anhnh.4work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796626931; l=2648;
+ i=anhnh.4work@gmail.com; s=20261127; h=from:subject:message-id;
+ bh=oDc5reScJinHlXBiHTbye8bI3x0wd+GnD5r/eOE60ls=;
+ b=1Zv6TXt/q9UWTFyD1bFa3Qlr9c9bTPJC/w/sF2IV62xab3TBuDAZI7YBOE85b2TmjHxTCf75x
+ o4LMAty2mTxAavJE4GHsCMnJrhx2fFpi8+3rpIIYe+FpYHOpNGJdE3s
+X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
+ pk=9NJ/0SKqaFZmt1/I5XY11TZSNY2ys6RWB3gvqzrLHmI=
+X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261127 with
+ auth_id=1662
+X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Reply-To: anhnh.4work@gmail.com
+Content-Transfer-Encoding: 7bit
 
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-在 2026/12/4 23:52, Fang Xieyan 写道:
-> The Security Engine MFD driver splits the ACPI "dmam_size" DMA region
-> into SE_ENGINE_MAX (16) equal windows, so the TPM engine holds at most
-> dmam_size / 16 bytes of response, while the TPM core sizes the recv()
-> buffer from TPM_BUFSIZE and may raise that constant.
->
-> tpm_loongson_recv() only bounds the response against count, so a reply
-> longer than the engine window but no longer than count makes memcpy()
-> read into the neighbouring engine windows of the shared DMA region.
->
-> Bound the response by the engine window as well and report -EIO when the
-> engine returns more than it can hold.  Publish the window size in the
-> first reserved word of tpm_loongson_cmd, so the limit is also available
-> to the engine, and load data_len once with READ_ONCE() so the checks,
-> the copy length and the returned length use the same value.
->
-> Fixes: 5c83b07df9c5 ("tpm: Add a driver for Loongson TPM device")
-> Suggested-by: Qunqin Zhao <zhaoqunqin@loongson.cn>
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
-> Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+cifs_get_tcp_session() takes the network namespace of a new connection
+from current, even when it adds a channel to an existing session.
+Channels are added from a cifsiod_wq worker at mount time, from
+smb2_reconnect() and from smb3_reconfigure(). So the extra channels of
+a multichannel mount made in a non-init netns fail to open:
 
-Reviewed-by: Qunqin Zhao <zhaoqunqin@loongson.cn>
+  CIFS: VFS: failed to open extra channel on iface:10.9.2.1 rc=-101
 
-Thanks,
+or connect from the initial netns when it can reach the address.
 
-Qunqin.
+Use the namespace of the primary server when there is one.
 
-> ---
-> Changes v3 -> v4:
-> - Drop the probe-time rejection; it would stop probing a working platform
->   once TPM_BUFSIZE grows past the engine window.
-> - Bound the response by the engine window on the receive path again.
-> - Publish the window size in the first reserved word of tpm_loongson_cmd;
->   the structure keeps its size and layout.
->
-> Base: d998a300b881 (mainline).
->
-> v3 discussion:
->   https://lore.kernel.org/all/20261202114445.37551-1-fangxy@xiaopeng.com/
->
-> Boundary analysis: data_len is loaded once and must not exceed either
-> count or buffer_size, so memcpy() reads [0, data_len) from inside the
-> engine window and writes [0, data_len) inside the caller's buffer.
->
-> Testing: builds with W=1 for ARCH=loongarch with CONFIG_MFD_LOONGSON_SE
-> and CONFIG_TCG_LOONGSON enabled.  No runtime test, as no Loongson
-> platform with a Security Engine is available.
->
->  drivers/char/tpm/tpm_loongson.c | 11 +++++++----
->  1 file changed, 7 insertions(+), 4 deletions(-)
->
-> diff --git a/drivers/char/tpm/tpm_loongson.c b/drivers/char/tpm/tpm_loongson.c
-> index 9e50250763d1..59f3947bec5d 100644
-> --- a/drivers/char/tpm/tpm_loongson.c
-> +++ b/drivers/char/tpm/tpm_loongson.c
-> @@ -12,20 +12,22 @@ struct tpm_loongson_cmd {
->  	u32 cmd_id;
->  	u32 data_off;
->  	u32 data_len;
-> -	u32 pad[5];
-> +	u32 buffer_size;
-> +	u32 pad[4];
->  };
->  
->  static int tpm_loongson_recv(struct tpm_chip *chip, u8 *buf, size_t count)
->  {
->  	struct loongson_se_engine *tpm_engine = dev_get_drvdata(&chip->dev);
->  	struct tpm_loongson_cmd *cmd_ret = tpm_engine->command_ret;
-> +	u32 data_len = READ_ONCE(cmd_ret->data_len);
->  
-> -	if (cmd_ret->data_len > count)
-> +	if (data_len > count || data_len > tpm_engine->buffer_size)
->  		return -EIO;
->  
-> -	memcpy(buf, tpm_engine->data_buffer, cmd_ret->data_len);
-> +	memcpy(buf, tpm_engine->data_buffer, data_len);
->  
-> -	return cmd_ret->data_len;
-> +	return data_len;
->  }
->  
->  static int tpm_loongson_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz, size_t count)
-> @@ -61,6 +63,7 @@ static int tpm_loongson_probe(struct platform_device *pdev)
->  	cmd = tpm_engine->command;
->  	cmd->cmd_id = SE_CMD_TPM;
->  	cmd->data_off = tpm_engine->buffer_off;
-> +	cmd->buffer_size = tpm_engine->buffer_size;
->  
->  	chip = tpmm_chip_alloc(dev, &tpm_loongson_ops);
->  	if (IS_ERR(chip))
+Found by a static analysis tool.
+
+Fixes: 705fc522fe9d ("cifs: handle when server starts supporting multichannel")
+Fixes: 556bb341f9f2 ("smb: client: introduce multichannel async work during mount")
+Cc: stable@vger.kernel.org
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+---
+Tested in QEMU on cifs-next 0fbf78feb38a (x86_64 defconfig + CIFS +
+VETH). Samba 4.19.5 runs in one netns with two interfaces. mount.cifs
+with vers=3.1.1,multichannel,max_channels=2 runs from a second netns
+linked by two veth pairs. The initial netns has no route to the server.
+
+Before: one channel and "failed to open extra channel ... rc=-101" at
+mount, after an smbd restart and after a remount from the initial
+netns. With a route in the initial netns, the extra channel connects
+from there.
+
+After: two channels in all three cases, with both sockets in the
+mount's netns. A mount from the initial netns still gets two channels.
+
+Same result with rdma (rxe, ksmbd as server), and on v6.18 for a
+channel added on reconnect.
+
+This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1): fs/smb/client/connect.o;
+  no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ fs/smb/client/connect.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index 064b70bf1fdf..b56b9022d120 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -1820,7 +1820,9 @@ cifs_get_tcp_session(struct smb3_fs_context *ctx,
+ 
+ 	tcp_ses->ops = ctx->ops;
+ 	tcp_ses->vals = ctx->vals;
+-	cifs_set_net_ns(tcp_ses, get_net(current->nsproxy->net_ns));
++	cifs_set_net_ns(tcp_ses, get_net(primary_server ?
++					 cifs_net_ns(primary_server) :
++					 current->nsproxy->net_ns));
+ 
+ 	tcp_ses->sign = ctx->sign;
+ 	tcp_ses->conn_id = atomic_inc_return(&tcpSesNextId);
+
+---
+base-commit: 0fbf78feb38a18c9eb49f67ad3d3095d11c46295
+change-id: 20261206-kbug-l1982-361ffe256597
+
+Best regards,
+--  
+Anh Nguyen Hoang <anhnh.4work@gmail.com>
+
 
