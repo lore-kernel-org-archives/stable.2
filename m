@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796629537;
-	b=q4olpLR1d0O5+YncGcorEvoURUu4gH1ICfUvcrogKAQO340n9ea9/7Vt/IWjnPWaVl25
-	 ENc+f8z/01O7ACoQLOCu2E5iMvayjwK9ps/h6XIenieNq4ewxSMvg8+ucDn/K5BRE197d
-	 4CkM/YIDo21aipdS/jR0v8NkvbIABKdjFLlQwDDuy8LqmwYY9p3aKzhOK+5XlyIz2VS1a
-	 sCNN6aNLfjcTJwZx+lCYVpb/AJCabuYeqWku0/bs6QvHdPYy8Gg+KKS8Q+ceAV2J5ElEJ
-	 LHNqpB0n2ickiceTBuefCb9TgpHag+BWVG5tOGIsAMpkbidTWGG8+yOwI8KxqEx0kFA==
+	t=1796629716;
+	b=wJCd9v+69pxil7DPLSl67UAuU6dGPRr7yTRNBo1zcLTJEDcYs6zEk6pY2/J4W91Se/EK
+	 YiuPnOb2o07nrKwtv75WeVUj0HFasZbmchg1XCB+hQq+A0yUkzvN6XYF2TF0fizZHSvl+
+	 sm7FhoBQ6q2fRwo9uskL1WqkPTjq8QRIGCHOzskTGpM71nFdP6OfXbvsSl+d1WP3EzQD1
+	 DNg9P04b2OnV8lwGbr8OCvKOTykBPsvmv6kaIXAXsgKoFkcZIcQazmSP+6yWMvGHfSIRQ
+	 5WJDrcyFr10QBrEuRU3vv+6shAUSCn/clG4AxIErf8qhQCGB3RVeO8rX4EKJ4q8I/0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629537;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=KVvYFdgkgVqx+8qyRoE5LpdGLXOVUk/KqKFql2pocnY=;
-	b=HzhuiUkbbUZ6TN32lRab4cwxRFHW5URz5RhuKNBzCqcpikAfBRf5WPey7jnKX3OsV3a+
-	 UwP8pnYn3AWK1/fI18Lyhj3Y9In/zNU6mYAc+26YknTyQF4SUfYcY09GetEoqaS7STJm0
-	 T06/rAd+yMdpNpELXxkZPg6X9+lfbyrUwp7PJeQy2qnxVcP9TDJf9MfDVRC3dzanU1P0d
-	 W3ZACzTDuf5rYPPWNVpWq6MAqmbg4b4JW0WSn25U8sxOzUzEq9IOS8XmSA3kOaMQvSy7G
-	 VNfbIW4OfePEGAKIaNlikEo27IcEvptYkF35J3VctzjGqTugjy+OmMsaEtTf7L20Rjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629716;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=vNlDZE8e+b8Tc+GH0NHv0oIeugoTt4KgBo6j1km0zjY=;
+	b=Ocm5B6mW9KqFEraMgnOiuNmm8JL1LSlpEnY2AUobemBTYsOtnKUUN5Ld6WJYgTBxIsTK
+	 0vUXzVJZEcjrCjJbSikNr0kQOo5I3s4u1VMKoqe4aUAK6HcMHlAUMQAGYtMlpaQcRjAmV
+	 vzEZOGmqlXe2bAtfSC57tgcUw17tu48/Cd7drgJDi2sTTmEWAm2ndujdxhouhzF+T7YTk
+	 gjiw9++wYf52RlrxDRZ8CATmTqqQUoYixVMJIl1lqFvPMMzlgejU27OBFUyKTgd8141I0
+	 kIZARu2NdI0grlLI1LMTfgUYm1eNLxkyOfiKyJ77Qg+oguVc8G54g1W182wszkqSCPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="mQ7KOnI/";
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=bCw6OSgA;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06933606A31F
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 07:45:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06933606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86257606A332;
+	Mon,  7 Dec 2026 07:48:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86257606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mQ7KOnI/
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso28141375e9.1
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 23:45:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796629535; x=1797234335; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KVvYFdgkgVqx+8qyRoE5LpdGLXOVUk/KqKFql2pocnY=;
-        b=mQ7KOnI/ermDxMS117u+uyMNiP5vKz202NOyLWmmpfCxv4kLLdQ3gXNxHy2h9SEN/I
-         JE4g/XcHvoJEVbQlTE9ZLzrBUSCDSs8jLY8bvfynZ3o9gq9qUqc9CraY8LTdBixYesIn
-         KQ/ZBT5eGELwO2r/pZYS3ccHgdeXqFBRpSsGhFJJMI53IdTNoIvLXMlGGRMtxSgyAAJ4
-         2xDnoAoePf9VJ90ZqUIVsjS0aKKN3YFSKmQTphwYk2h8G+isLrz+gY+C0OQrxJ+Z8uZM
-         xjNdlS1KStBoUxCqpbFKo/Wpc06QQNC4kTtDaM0zd2xlUm8K7pQBbmE9t02LYgnLngYw
-         uQmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796629535; x=1797234335;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KVvYFdgkgVqx+8qyRoE5LpdGLXOVUk/KqKFql2pocnY=;
-        b=mh5NToxewzypPdYGSQN9XGpsVoGJ56xUGjvSs9jNE+hudE7MXP/xtY8DNoyKTcQfJJ
-         Yu60SOaAxz+8NtNAQKPTXwl1cb3fF659vpBgB5SZIJN2wopsh3kC7pUCPW7WBwScZ/DK
-         fR95V6e0aECUEdlAYzBFcPzQaI8W+dn83b2KAI8SVJc0n764RF6GDpEQdHVLGngCihcC
-         oO3iOFFhsCiuXHeh+Sq56utsU05nBtq4q+AKntXLclBAMGfD+fEMzHozDameMRabvorc
-         bBT8T4OKVJQKo6fi78sUoRg1QsPDYlc9pmiaTfp/yPZwAa32Dfciw/M8zkXFBlzfMEWN
-         AslA==
-X-Forwarded-Encrypted: i=1; AL+hErFJmMwui6mByZqNHazy1dUvmVhwmxhYCO0lkDP3KJjiWKRcjptEM+h8x8kRzxFAYzABWED6KtU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/NH2CPXK0Q0pO731mONluDpqPWyDbp0JXdWINnvGpBpelYhzLM
-	V32EVARecID247C7clYTkaGQC8aAzNgx1JzEFjlFgFTe8Ybzt5MfZ/Ceb6902Q==
-X-Gm-Gg: AZFdTZfy4wjT3HLBVGBdNtiorucDbCi5pafTM2i+Emqylc59V0OtX4yYrhxp7PCl4A6
-	8yPAXA1XUscYZIPPn23VpIqPcmanx1tXYyLiFvVBjCXBPbeooTyUYanvp+tCuKlW/M0FM3dLIef
-	w7ekQGNL56kXfiuQ/DsY4CK5tXhGzjrcLK04vDCEAQ5NIvj+xOM30NgV+X2n/g51Yt5CV877KqT
-	DnkHH3M3i1Y/t0II2EKO/+zjdKBkObAzjXTLO/qS9UVPktCY+yButo452mzYhTDFNZwLrYaJSAb
-	lv2HzvAiP6PCpaX7HwOmTc2Gkuwzzi69Art/ilDPeB/uZjArWlCPAs9mbNekMbiaRIsVY1JpVSn
-	7e/ESSAt9K9Dl8zdhGajZ0mDNkn57HPNQPJVxNJF0uDOTeSq8hWBlLNNUxOLpJ343IcMV2B8xZg
-	EFHW4RKVwCk3IcdPLHVwqE0nwzFuKUK8mj2TWR65W8hGi0+6mqpy25f/ZMfb3X2s6AAd8ZLdaNr
-	3Pe7vezCF2RYLipYhij+gbYka9o6TlFRMpPZND6f3lZSYeP3jFDclyQ/hlZO7+RuIw8Y+9y0/z5
-	O+PNmcsf2xlTB7dEikQehbSGhXoqf51xiWDT+U9pLq51tcY2hRoyBd46l3VUJyzHq7C4D9kjFCt
-	6d6bj2g==
-X-Received: by 2002:a05:600c:19d0:b0:4bb:a9f7:681 with SMTP id 5b1f17b1804b1-4bbeb6fce55mr183713585e9.3.1796629535343;
-        Sun, 06 Dec 2026 23:45:35 -0800 (PST)
-Received: from SurHub.localdomain ([102.213.68.141])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe003108asm351131995e9.1.2026.12.06.23.45.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 23:45:35 -0800 (PST)
-From: Abdifatah Suruur <suruurism@gmail.com>
-To: Paulo Alcantara <pc@manguebit.org>
-Cc: Steve French <smfrench@gmail.com>, linux-cifs@vger.kernel.org,
- stable@vger.kernel.org
-Subject: [PATCH v2] smb: client: reject oversized SMB1 SET_SECURITY_DESC data
-Date: Mon, 07 Dec 2026 10:24:18 +0300
-Message-ID: <20261207102418.22837-2-suruurism@gmail.com>
-In-Reply-To: <0123330912f899e2f60ea647d767880d@manguebit.org>
-References: <20261118125249.25375-1-suruurism@gmail.com>
- <0123330912f899e2f60ea647d767880d@manguebit.org>
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=bCw6OSgA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796629715; x=1828165715;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=y87Apb+iWLrY+RxwAxFl1YTsZ5bdqCyExS33luTZzJ8=;
+  b=bCw6OSgASgYs8Th+13IuQ2Q15TzjEWyeToFrHgk1AiVX1xj4Lyck5kPr
+   HxlT6Ndcd0e5QWyadVJkE1Qetp4eaGc+sIxlwDaBn0Tb5TmNVRYm/Utq8
+   oGkzxDtt4DjLHBOHMKHLZ2B8Ss8yiLhLHltjk7/NrG6y7fBYyHtTFwFTi
+   YyM8tWpKdB+3wDgEpkXJJREieQOo5KKHDkaD8MP4G26wdoHt4IzaOGeMb
+   vRMM3l7d2Mr02+fCpvFjv6e9RcQwXVwOsLCg0aqwbTC2J3oEPyaT4ZSjz
+   jbanqSMWHdI6Ixq6T+fV+OkDYPN9vQy9/TMSYKYBFtM5aT8+n0eE7qQbe
+   g==;
+X-CSE-ConnectionGUID: LiqwI4uTRC26/FYeftjPJg==
+X-CSE-MsgGUID: IPMNlxsOQ0Oy1/pCakhlPQ==
+X-IronPort-AV: E=Sophos;i="6.29,83,1794898800"; 
+   d="scan'208";a="66549157"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 00:48:35 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
+ chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Mon, 7 Dec 2026 00:48:34 -0700
+Received: from che-ll-i17164.microchip.com (10.10.85.11) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Mon, 7 Dec 2026 00:48:31 -0700
+From: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>
+To: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+	<kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
+	<linux@armlinux.org.uk>
+CC: <netdev@vger.kernel.org>, <UNGLinuxDriver@microchip.com>,
+	<Parthiban.Veerasooran@microchip.com>, Parthiban Veerasooran
+	<parthiban.veerasooran@microchip.com>, <stable@vger.kernel.org>
+Subject: [PATCH net-next v5 2/5] net: ethernet: oa_tc6: deliver the PHY interrupt to phylib
+Date: Mon, 7 Dec 2026 13:18:14 +0530
+Message-ID: <20261207074817.735437-3-parthiban.veerasooran@microchip.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261207074817.735437-1-parthiban.veerasooran@microchip.com>
+References: <20261207074817.735437-1-parthiban.veerasooran@microchip.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,87 +83,398 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-smb: client: reject oversized SMB1 SET_SECURITY_DESC data
+The OA TC6 standard defines PHY interrupt delivery via the SPI status
+register as optional. The PHY has no dedicated interrupt line in that
+case; its interrupt is signalled through the MAC-PHY SPI interface, but
+phy_mac_interrupt() can't make the PHY driver read and acknowledge its
+own status registers. Expose it to phylib instead as a nested virtual
+IRQ, gated by a new OA_TC6_PHY_INT quirk flag for drivers that route
+PHY interrupts in-band.
 
-CIFSSMBSetCIFSACL() copies acllen bytes into the single cifs_buf_get()
-request buffer at data_offset without checking that the data fits.  The
-request object is CIFSMaxBufSize + MAX_SMB2_HDR_SIZE bytes, while
-SendReceive() only accepts frames up to CIFSMaxBufSize +
-MAX_CIFS_HDR_SIZE.  Since the ACL starts at data_offset (equal to
-MAX_CIFS_HDR_SIZE), at most CIFSMaxBufSize bytes can be appended.  A
-malicious server can return a security descriptor whose rewritten ACL is
-larger, and a chmod()/chown() on a cifsacl mount over SMB1 then either
-overruns the request object or fails late in SendReceive() with -EIO.
-A userspace setxattr() can also supply such a descriptor directly.
+When set, a nested virtual IRQ is created in oa_tc6_mdiobus_register()
+before mdiobus_register(), and all mii_bus->irq[] entries are populated
+with it so phy_device_create() picks it up regardless of MDIO address.
+Teardown is integrated into oa_tc6_mdiobus_unregister().
 
-The SMB1 ByteCount field is only 16 bits and covers the 3-byte pad, the
-8-byte parameter block and the ACL data, so also reject data that would
-wrap it.  Keep data_count 32-bit while doing so; the descriptor length
-and the on-wire DataCount are both 32-bit, and truncating it to 16 bits
-would reintroduce the overflow through a different path.
+A custom irq_chip (oa_tc6_phy_irq_chip) implements mask/unmask via
+irq_bus_lock/irq_bus_sync_unlock, writing the mask bit to hardware over
+SPI. The interrupt starts masked (hardware reset default) and is only
+unmasked when phylib requests it, so disabling the nested IRQ actually
+masks the hardware source too, preventing interrupt storms.
 
-Reject data that cannot fit before the memcpy().
+Dispatch is deferred to a workqueue rather than run synchronously from
+the threaded IRQ: phy_interrupt() takes phydev->lock and PHY
+handle_interrupt() issues synchronous SPI transfers, either of which
+would otherwise stall the single thread pumping every TX/RX data chunk.
+PHYINT is level triggered and stays asserted until acked, so a no-op
+reschedule on an already-pending work item can't lose or duplicate an
+event.
 
-This is the legacy SMB1 counterpart of the SMB2_set_info_init() bound
-check.
+Select IRQ_DOMAIN in Kconfig for the irq_domain APIs used here.
 
-Fixes: 97837582bc1e ("[CIFS] Allow setting mode via cifs acl")
-Cc: stable@vger.kernel.org
-Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
+Prerequisite for "net: phy: microchip_t1s: fix collision detection on
+PLCA status change" (Fixes: 78341049fbcd) to fully cover the LAN865X
+internal PHY.
 
+Cc: stable@vger.kernel.org # Prerequisite for LAN865X CDEN fix
+Signed-off-by: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>
 ---
-Paulo, I checked sashiko's review; v2 uses the SMB1 frame limit,
-bounds the 16-bit ByteCount field, keeps data_count 32-bit, and
-corrects the Fixes tag.
+ drivers/net/ethernet/Kconfig  |   1 +
+ drivers/net/ethernet/oa_tc6.c | 237 ++++++++++++++++++++++++++++++++++
+ include/linux/oa_tc6.h        |   3 +
+ 3 files changed, 241 insertions(+)
 
-Changes in v2:
-- Bound the ACL to CIFSMaxBufSize, matching SendReceive()'s
-  CIFSMaxBufSize + MAX_CIFS_HDR_SIZE frame limit (sashiko).
-- Reject acllen that would overflow the 16-bit ByteCount field
-  (sashiko).
-- Keep data_count 32-bit to avoid truncation (sashiko).
-- Correct the Fixes tag to 97837582bc1e, which introduced
-  CIFSSMBSetCIFSACL() (sashiko).
-
- fs/smb/client/cifssmb.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions, 2 deletions
-
-diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
---- a/fs/smb/client/cifssmb.c
-+++ b/fs/smb/client/cifssmb.c
-@@ -3946,7 +3946,8 @@
- CIFSSMBSetCIFSACL(const unsigned int xid, struct cifs_tcon *tcon, __u16 fid,
- 			struct smb_ntsd *pntsd, __u32 acllen, int aclflag)
- {
--	__u16 byte_count, param_count, data_count, param_offset, data_offset;
-+	__u16 byte_count, param_count, param_offset, data_offset;
-+	__u32 data_count;
- 	int rc = 0;
- 	int bytes_returned = 0;
- 	SET_SEC_DESC_REQ *pSMB = NULL;
-@@ -3964,10 +3965,21 @@
+diff --git a/drivers/net/ethernet/Kconfig b/drivers/net/ethernet/Kconfig
+index c2b0161d0bec..9b102a91c36a 100644
+--- a/drivers/net/ethernet/Kconfig
++++ b/drivers/net/ethernet/Kconfig
+@@ -151,6 +151,7 @@ config OA_TC6
+ 	tristate "OPEN Alliance TC6 10BASE-T1x MAC-PHY support" if COMPILE_TEST
+ 	depends on SPI
+ 	select PHYLIB
++	select IRQ_DOMAIN
+ 	help
+ 	  This library implements OPEN Alliance TC6 10BASE-T1x MAC-PHY
+ 	  Serial Interface protocol for supporting 10BASE-T1x MAC-PHYs.
+diff --git a/drivers/net/ethernet/oa_tc6.c b/drivers/net/ethernet/oa_tc6.c
+index 8e86cfde6d1c..5847dea46b38 100644
+--- a/drivers/net/ethernet/oa_tc6.c
++++ b/drivers/net/ethernet/oa_tc6.c
+@@ -10,6 +10,8 @@
+ #include <linux/gpio/consumer.h>
+ #include <linux/iopoll.h>
+ #include <linux/interrupt.h>
++#include <linux/irq.h>
++#include <linux/irqdomain.h>
+ #include <linux/mdio.h>
+ #include <linux/phy.h>
+ #include <linux/oa_tc6.h>
+@@ -72,6 +74,12 @@ struct oa_tc6 {
+ 	struct phy_device *phydev;
+ 	struct mii_bus *mdiobus;
+ 	struct spi_device *spi;
++	struct mutex phy_irq_lock; /* Serialises irq_bus_lock/sync_unlock */
++	bool phy_irq_masked; /* Shadow of OA_TC6_INT_MASK0_PHY_INT_MASK */
++	bool phy_irq_dispatched; /* Set while PHY IRQ is in flight */
++	struct irq_domain *phy_irq_domain;
++	int phy_virq;
++	struct work_struct phy_irq_work;
+ 	struct mutex spi_ctrl_lock; /* Protects spi control transfer */
+ 	spinlock_t tx_skb_lock; /* Protects tx skb handling */
+ 	void *spi_ctrl_tx_buf;
+@@ -531,6 +539,181 @@ int oa_tc6_mdiobus_write_c45(struct mii_bus *bus, int addr, int devnum,
+ }
+ EXPORT_SYMBOL_GPL(oa_tc6_mdiobus_write_c45);
  
- 	param_count = 8;
- 	param_offset = offsetof(struct smb_com_transaction_ssec_req, Fid);
--	data_count = acllen;
- 	data_offset = param_offset + param_count;
- 	byte_count = 3 /* pad */  + param_count;
- 
-+	/*
-+	 * SendReceive() limits an SMB1 frame to CIFSMaxBufSize +
-+	 * MAX_CIFS_HDR_SIZE bytes, and the ACL starts at data_offset,
-+	 * which is MAX_CIFS_HDR_SIZE.  ByteCount is a 16-bit field, so
-+	 * the data must fit in both limits.
-+	 */
-+	if (acllen > CIFSMaxBufSize || acllen > U16_MAX - byte_count) {
-+		cifs_buf_release(pSMB);
-+		return -EINVAL;
++static int oa_tc6_phy_irq_unmask_hw(struct oa_tc6 *tc6)
++{
++	u32 regval;
++	int ret;
++
++	mutex_lock(&tc6->phy_irq_lock);
++
++	if (READ_ONCE(tc6->phy_irq_masked)) {
++		ret = 0;
++		goto unlock;
 +	}
 +
-+	data_count = acllen;
- 	pSMB->DataCount = cpu_to_le32(data_count);
- 	pSMB->TotalDataCount = pSMB->DataCount;
- 	pSMB->MaxParameterCount = cpu_to_le32(4);
++	ret = oa_tc6_read_register(tc6, OA_TC6_REG_INT_MASK0, &regval);
++	if (ret)
++		goto unlock;
++
++	regval &= ~OA_TC6_INT_MASK0_PHY_INT_MASK;
++	ret = oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0, regval);
++
++unlock:
++	mutex_unlock(&tc6->phy_irq_lock);
++
++	return ret;
++}
++
++static void oa_tc6_phy_irq_work(struct work_struct *work)
++{
++	struct oa_tc6 *tc6 = container_of(work, struct oa_tc6, phy_irq_work);
++	int ret;
++
++	/* Dispatched off the SPI chunk-processing thread so that
++	 * phy_interrupt() taking phydev->lock and issuing synchronous SPI
++	 * control transfers from PHY handle_interrupt() cannot stall the single
++	 * thread pumping TX/RX data chunks.
++	 */
++	handle_nested_irq(tc6->phy_virq);
++
++	ret = oa_tc6_phy_irq_unmask_hw(tc6);
++	WRITE_ONCE(tc6->phy_irq_dispatched, false);
++	if (ret) {
++		dev_err(&tc6->spi->dev, "Failed to unmask PHY interrupt: %d\n",
++			ret);
++		schedule_work(&tc6->phy_irq_work);
++	}
++}
++
++static int oa_tc6_phy_irq_mask_hw(struct oa_tc6 *tc6)
++{
++	u32 regval;
++	int ret;
++
++	mutex_lock(&tc6->phy_irq_lock);
++
++	ret = oa_tc6_read_register(tc6, OA_TC6_REG_INT_MASK0, &regval);
++	if (ret)
++		goto unlock;
++
++	regval |= OA_TC6_INT_MASK0_PHY_INT_MASK;
++	ret = oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0, regval);
++
++unlock:
++	mutex_unlock(&tc6->phy_irq_lock);
++
++	return ret;
++}
++
++static void oa_tc6_phy_irq_mask(struct irq_data *irqd)
++{
++	struct oa_tc6 *tc6 = irq_data_get_irq_chip_data(irqd);
++
++	WRITE_ONCE(tc6->phy_irq_masked, true);
++}
++
++static void oa_tc6_phy_irq_unmask(struct irq_data *irqd)
++{
++	struct oa_tc6 *tc6 = irq_data_get_irq_chip_data(irqd);
++
++	WRITE_ONCE(tc6->phy_irq_masked, false);
++}
++
++static void oa_tc6_phy_irq_disable(struct irq_data *irqd)
++{
++	struct oa_tc6 *tc6 = irq_data_get_irq_chip_data(irqd);
++
++	WRITE_ONCE(tc6->phy_irq_masked, true);
++}
++
++static void oa_tc6_phy_irq_bus_lock(struct irq_data *irqd)
++{
++	struct oa_tc6 *tc6 = irq_data_get_irq_chip_data(irqd);
++
++	mutex_lock(&tc6->phy_irq_lock);
++}
++
++static void oa_tc6_phy_irq_bus_sync_unlock(struct irq_data *irqd)
++{
++	struct oa_tc6 *tc6 = irq_data_get_irq_chip_data(irqd);
++	u32 regval;
++	int ret;
++
++	ret = oa_tc6_read_register(tc6, OA_TC6_REG_INT_MASK0, &regval);
++	if (ret) {
++		dev_err(&tc6->spi->dev, "Failed to read INT_MASK0: %d\n", ret);
++		goto unlock;
++	}
++
++	if (READ_ONCE(tc6->phy_irq_masked))
++		regval |= OA_TC6_INT_MASK0_PHY_INT_MASK;
++	else
++		regval &= ~OA_TC6_INT_MASK0_PHY_INT_MASK;
++
++	ret = oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0, regval);
++	if (ret) {
++		dev_err(&tc6->spi->dev, "Failed to write INT_MASK0: %d\n", ret);
++		/* Note: on SPI failure, mask state is undefined until next
++		 * sync. This follows genirq's regmap_irq_sync_unlock() pattern
++		 * since the callback returns void and has nowhere to propagate
++		 * errors.
++		 */
++	}
++
++unlock:
++	mutex_unlock(&tc6->phy_irq_lock);
++}
++
++static struct irq_chip oa_tc6_phy_irq_chip = {
++	.name                   = "oa_tc6_phy",
++	.irq_mask               = oa_tc6_phy_irq_mask,
++	.irq_unmask             = oa_tc6_phy_irq_unmask,
++	.irq_disable            = oa_tc6_phy_irq_disable,
++	.irq_bus_lock           = oa_tc6_phy_irq_bus_lock,
++	.irq_bus_sync_unlock    = oa_tc6_phy_irq_bus_sync_unlock,
++};
++
++static int oa_tc6_phy_irq_map(struct irq_domain *domain, unsigned int irq,
++			      irq_hw_number_t hwirq)
++{
++	irq_set_chip_data(irq, domain->host_data);
++	irq_set_chip_and_handler(irq, &oa_tc6_phy_irq_chip, handle_simple_irq);
++	irq_set_nested_thread(irq, true);
++	irq_set_noprobe(irq);
++
++	return 0;
++}
++
++static const struct irq_domain_ops oa_tc6_phy_irq_domain_ops = {
++	.map = oa_tc6_phy_irq_map,
++};
++
++static int oa_tc6_phy_irq_setup(struct oa_tc6 *tc6)
++{
++	INIT_WORK(&tc6->phy_irq_work, oa_tc6_phy_irq_work);
++
++	tc6->phy_irq_domain =
++		irq_domain_create_linear(NULL, 1,
++					 &oa_tc6_phy_irq_domain_ops, tc6);
++	if (!tc6->phy_irq_domain)
++		return -ENOMEM;
++
++	tc6->phy_virq = irq_create_mapping(tc6->phy_irq_domain, 0);
++	WRITE_ONCE(tc6->phy_irq_masked, true);
++	if (!tc6->phy_virq) {
++		irq_domain_remove(tc6->phy_irq_domain);
++		return -ENOMEM;
++	}
++
++	return 0;
++}
++
++static void oa_tc6_phy_irq_teardown(struct oa_tc6 *tc6)
++{
++	irq_dispose_mapping(tc6->phy_virq);
++	irq_domain_remove(tc6->phy_irq_domain);
++}
++
+ static int oa_tc6_mdiobus_register(struct oa_tc6 *tc6)
+ {
+ 	int ret;
+@@ -562,9 +745,25 @@ static int oa_tc6_mdiobus_register(struct oa_tc6 *tc6)
+ 	snprintf(tc6->mdiobus->id, ARRAY_SIZE(tc6->mdiobus->id), "%s",
+ 		 dev_name(&tc6->spi->dev));
+ 
++	if (tc6->quirk_flags & OA_TC6_PHY_INT) {
++		ret = oa_tc6_phy_irq_setup(tc6);
++		if (ret) {
++			mdiobus_free(tc6->mdiobus);
++			return ret;
++		}
++		/* Populate all irq[] entries before registration so
++		 * phy_device_create() picks up the virtual IRQ regardless of
++		 * the PHY's MDIO address.
++		 */
++		for (int i = 0; i < PHY_MAX_ADDR; i++)
++			tc6->mdiobus->irq[i] = tc6->phy_virq;
++	}
++
+ 	ret = mdiobus_register(tc6->mdiobus);
+ 	if (ret) {
+ 		netdev_err(tc6->netdev, "Could not register MDIO bus\n");
++		if (tc6->quirk_flags & OA_TC6_PHY_INT)
++			oa_tc6_phy_irq_teardown(tc6);
+ 		mdiobus_free(tc6->mdiobus);
+ 		return ret;
+ 	}
+@@ -575,6 +774,8 @@ static int oa_tc6_mdiobus_register(struct oa_tc6 *tc6)
+ static void oa_tc6_mdiobus_unregister(struct oa_tc6 *tc6)
+ {
+ 	mdiobus_unregister(tc6->mdiobus);
++	if (tc6->quirk_flags & OA_TC6_PHY_INT)
++		oa_tc6_phy_irq_teardown(tc6);
+ 	mdiobus_free(tc6->mdiobus);
+ }
+ 
+@@ -624,6 +825,8 @@ static void oa_tc6_phy_exit(struct oa_tc6 *tc6)
+ 	if (tc6->quirk_flags & OA_TC6_BROKEN_PHY)
+ 		return;
+ 
++	if (tc6->phy_virq)
++		cancel_work_sync(&tc6->phy_irq_work);
+ 	phy_disconnect(tc6->phydev);
+ 	oa_tc6_mdiobus_unregister(tc6);
+ }
+@@ -780,7 +983,12 @@ static void oa_tc6_disable_traffic(struct oa_tc6 *tc6)
+ 	netif_tx_disable(tc6->netdev);
+ 	oa_tc6_drop_tx_skb(tc6, skb);
+ 	oa_tc6_free_ongoing_skbs(tc6);
++	/* Serialize INT_MASK0 write with phylib's mask/unmask to prevent
++	 * read-modify-write races in oa_tc6_phy_irq_bus_sync_unlock().
++	 */
++	mutex_lock(&tc6->phy_irq_lock);
+ 	oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0, regval);
++	mutex_unlock(&tc6->phy_irq_lock);
+ 	oa_tc6_read_register(tc6, OA_TC6_REG_STATUS0, &regval);
+ 	oa_tc6_write_register(tc6, OA_TC6_REG_STATUS0, regval);
+ 	dev_err(&tc6->spi->dev, "Device interrupt disabled to avoid interrupt storm");
+@@ -813,6 +1021,34 @@ static int oa_tc6_process_extended_status(struct oa_tc6 *tc6)
+ 		return ret;
+ 	}
+ 
++	/* Dispatch the PHY interrupt to phylib via the nested virtual IRQ so
++	 * the PHY driver reads and acknowledges its status. This is deferred
++	 * to a workqueue rather than dispatched synchronously here, since
++	 * phy_interrupt() takes phydev->lock and PHY handle_interrupt() issues
++	 * synchronous SPI control transfers, which would otherwise block this
++	 * thread.
++	 *
++	 * Mask the hardware interrupt immediately to avoid wasting SPI cycles
++	 * on redundant STATUS0 reads until the worker runs and phylib acks it.
++	 * PHYINT is level triggered and stays asserted until acked, so every
++	 * RX chunk footer would re-read STATUS0 until the worker schedules.
++	 * Gate on phy_virq (the actual resource) rather than just the flag to
++	 * be self-consistent if OA_TC6_BROKEN_PHY skips initialization.
++	 */
++	if (tc6->phy_virq && !READ_ONCE(tc6->phy_irq_masked) &&
++	    !READ_ONCE(tc6->phy_irq_dispatched) &&
++	    FIELD_GET(OA_TC6_STATUS0_PHY_INT, value)) {
++		WRITE_ONCE(tc6->phy_irq_dispatched, true);
++		ret = oa_tc6_phy_irq_mask_hw(tc6);
++		if (ret) {
++			dev_err(&tc6->spi->dev,
++				"Failed to mask PHY interrupt: %d\n", ret);
++			WRITE_ONCE(tc6->phy_irq_dispatched, false);
++		} else {
++			schedule_work(&tc6->phy_irq_work);
++		}
++	}
++
+ 	if (FIELD_GET(OA_TC6_STATUS0_RX_BUFFER_OVERFLOW_ERROR, value)) {
+ 		oa_tc6_look_for_new_frame(tc6);
+ 		net_err_ratelimited("%s: Receive buffer overflow error\n",
+@@ -1471,6 +1707,7 @@ struct oa_tc6 *oa_tc6_init(struct spi_device *spi, struct net_device *netdev,
+ 	tc6->spi = spi;
+ 	tc6->netdev = netdev;
+ 	SET_NETDEV_DEV(netdev, &spi->dev);
++	mutex_init(&tc6->phy_irq_lock);
+ 	mutex_init(&tc6->spi_ctrl_lock);
+ 	spin_lock_init(&tc6->tx_skb_lock);
+ 
+diff --git a/include/linux/oa_tc6.h b/include/linux/oa_tc6.h
+index 27f652d4920b..1c8cc263c5e5 100644
+--- a/include/linux/oa_tc6.h
++++ b/include/linux/oa_tc6.h
+@@ -30,6 +30,7 @@
+ 
+ /* Status Register #0 */
+ #define OA_TC6_REG_STATUS0			0x0008
++#define OA_TC6_STATUS0_PHY_INT			BIT(7)
+ #define OA_TC6_STATUS0_RESETC			BIT(6)	/* Reset Complete */
+ #define OA_TC6_STATUS0_HEADER_ERROR		BIT(5)
+ #define OA_TC6_STATUS0_LOSS_OF_FRAME_ERROR	BIT(4)
+@@ -43,6 +44,7 @@
+ 
+ /* Interrupt Mask Register #0 */
+ #define OA_TC6_REG_INT_MASK0				0x000C
++#define OA_TC6_INT_MASK0_PHY_INT_MASK			BIT(7)
+ #define OA_TC6_INT_MASK0_HEADER_ERR_MASK		BIT(5)
+ #define OA_TC6_INT_MASK0_LOSS_OF_FRAME_ERR_MASK		BIT(4)
+ #define OA_TC6_INT_MASK0_RX_BUFFER_OVERFLOW_ERR_MASK	BIT(3)
+@@ -68,6 +70,7 @@ struct oa_tc6;
+ 
+ enum oa_tc6_quirk_flag {
+ 	OA_TC6_BROKEN_PHY = BIT(0),
++	OA_TC6_PHY_INT    = BIT(1),
+ };
+ 
+ struct oa_tc6_quirks {
+-- 
+2.43.0
+
