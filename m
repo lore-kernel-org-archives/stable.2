@@ -1,84 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658505;
-	b=jMlDKfpsQ9eF6fMOrzaAHvvFa4OQL0fENB9cNqZT6DbUSnfbFfmTO8N4uyGVfRv0UTzB
-	 4PSm5xrY9i96Mwu+CcstgMfoUfmpyBKI30pQecFqYbc16c0D8tz9ZQt3lgDEZBiFoNwxT
-	 rAEX03BZRXqmVfAyVqukQsrp6twaH6Eot5ofvjfWqPXmcUyMRE4jyuTsaxOBflqZqqdjp
-	 ofp2Pg9lH/r9s//fb7aSa+NfKLtKMQq4UzBNl6bdi3HBv05UA/nSdVwIuEcVaz6zJ9ffT
-	 U6psNLAyXC2UWPKbqdeO1dWEA6xthvX6SSnUPDDeCcGbUb1IYFcMmEK9RZ4WscLokSQ==
+	t=1796658567;
+	b=ukmX/HdDyG27DUsGtmYm0YZY110NwSWRZkZrPUlzLwL98m0w4M6nh7CDV+rDabP+oJcF
+	 DgnSAfFlUHPFKBLy4/FwfIKOD2akfDJGgLbwf88/rJFXa3/u0TdQTtGG30Yd9BWj4wRsZ
+	 LXPziwSzxAAD0HZ2Y+xoT9blYPpcZ9/ZDL563aJqCyi+67vdWjbqh/mzmD52h6EEG9K7A
+	 y3Mj/KrxuBAGzSAvh9zlAGE7LTsvdKU5smhTRxF0V74sl4ujgv93ZGCm0W6bfzRo0ToR7
+	 qG938Mh2Tn8OMDb3bbUv60CkfNt6GJjzV0wapLeTtkd8bUb31BpYzcq6bp1ETmmN+RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658505;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=o1JfKZP+vkYD2mDM689auNU4X73duKGeQI1I0iq2bCQ=;
-	b=cYTCoZ1mnlcuSpN6hcODZL0tnAY0uedBEGWc4tFObHzbxjLOZpAGZe7tPzxdK8Ox6EWF
-	 8XWjh6bVbU8bpQ9bpnQQZfUZOsxnh0yYql6Y3sASuO5uxqvCMn0lgvjY7KEBsjo/lSdN4
-	 eL1iG4RSR1qxfd2wLPS0HP3/nbk6OV02WJK+tw099shTnjZyzV8kK3POMa0CdlkIY1duJ
-	 lkySJCvMtl7pZCKWl1cq2A79rrij9MhT+wtC6d3ZuzV2rlOwoWTtemx3TJXTWg3MsSq8c
-	 1w+ofKw6opg6G/B1u38v6clpUx/6OHsdgN+2XztlrUiCXYlb4c9El+C/hpFDSTDKBSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658567;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=eoA3T8jhOo/snkDcNCuBdndKRp2vVxbRO6mdfwF2Yug=;
+	b=APENPXGBk3ZQHiIRGaOJjlwJ+Exxi9JscYHoyO9FPPXR6QqGpP7fhEVn6yQflP3p69XR
+	 XfiDEfTCmGwOps1JE4xDscyvUgzDu9Tpv/WUCiix6Yc4DeMGzXjCw34l5ZlnU6URE9LLE
+	 OJ5s+403QtcTSSryfF4SwwP6bNT6mSbOyahX6rpHRVSxmt5+zicDsPPGRl0H93ugVbclJ
+	 pIepG2CzPnB6NTjgh4u9tsk83nCsUfkqrQA0uckH1A+Bh20ZLEgF5yghDLN6jHuHHnGQ2
+	 pOINUn7u/hZXUk3bP+tFp0OirJiNzsLU4Y48yJ/HH5vXOkcCEkkEpwRhu9SGekNR7bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="qslo7+u/";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=53+TBvp9;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gb7ArRMI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4D9606A31D;
-	Mon,  7 Dec 2026 15:48:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E4D9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 903EF606A326;
+	Mon,  7 Dec 2026 15:49:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=qslo7+u/;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=53+TBvp9
-Date: Mon, 7 Dec 2026 16:48:20 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796658502;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=o1JfKZP+vkYD2mDM689auNU4X73duKGeQI1I0iq2bCQ=;
-	b=qslo7+u/MOLNmZGlV0Ur8AZA16LcAxrXBGQVny7LkhwioBZvU85P6oHH+hro9FyGhURBdB
-	4XniW38k1/OMTe0m+J1FZW18x0QuZ9I0IbHfNzucYNx0PEsUw+orSvy3j6ykRl8Qyskjhp
-	sUV3pnEvC2RLyC7r9k2P5xBJ/Ph8g+BxUWlo/P24ERJOL6/3MoJIFkashpBUEYYLH/SKiB
-	BC1xjeqr8vueJLDMdzHCJ75zrdaN1MlGtbNbGo8RkkCOabm4pX0W4m5i9Ad77hEjdFMoNR
-	3FPISb5pNVvkGbHXL7Ole2L0b8rVoDFD7QkfdLbLBVw2daVNLbo9eD9UqEhSxQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796658502;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=o1JfKZP+vkYD2mDM689auNU4X73duKGeQI1I0iq2bCQ=;
-	b=53+TBvp91dsbVUe9PtfYAULjJP10/to1Im1l9nBCNo1hc4EQSBhSaCJ/ozfhxrWMYHW9BT
-	+iN9x06A1TtubfCA==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Florent Carli <fcarli@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org,
-	Toshiaki Makita <toshiaki.makita1@gmail.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gb7ArRMI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02AE01F00A13;
+	Mon,  7 Dec 2026 15:49:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796658567;
+	bh=eoA3T8jhOo/snkDcNCuBdndKRp2vVxbRO6mdfwF2Yug=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=gb7ArRMIc+LzucCBrlw6GJDSXW5DrYRMxN3wYjCP99ZUTm0mr/+5au1Vqz8bBXWiL
+	 zHNYm2l5ys+DM25ZWG6qt3CaVUXgtlTHrLJJ4OPFLl52mHrE29ayLscgQG7kAv6hQ0
+	 iyv/YoDttO6246dfWygQ2CdeteAmuUIylVdUWmiDe02ndrYImH7Ycto/gSVtMJS5qp
+	 GeZfByLo2cxIEitMTZbvEUaobaVv8R3VvILD+NXQUmkueLXuLex5HKdkBw6peMYTP0
+	 m7jQOuSXpWexV4zRfzA3L4NazPWONG32ZK6WX0v1RCqe3H0RMjjDP8iunGB/OSYVdQ
+	 BCKMPiyJEMsqA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Jukka Rissanen <jukka.rissanen@linux.intel.com>,
+	Alexander Aring <alex.aring@gmail.com>,
+	linux-bluetooth@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH net] veth: disable preemption between the NAPI mark and
- its wake-up
-Message-ID: <20261207154820.nKzjBDHm@linutronix.de>
-References: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
- <20261204092007.CKM9zFQP@linutronix.de>
- <CAJuRqcAyCDyxi3ijhPvpJQth85BnEzD7PWRcnOtV5FRcxp3L1A@mail.gmail.com>
- <20261207093623.1JEfL_Wn@linutronix.de>
- <CAJuRqcBR=HpZ+ExWe485JFzuXMU=XzY2raPZEO6hS-HC8J9aDQ@mail.gmail.com>
+Subject: [PATCH 01/10] Bluetooth: 6lowpan: Ensure dispatch byte is linear in recv_pkt()
+Date: Mon,  7 Dec 2026 15:48:22 +0000
+Message-ID: <20261207154915.2417-2-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+In-Reply-To: <20261207154915.2417-1-lee@kernel.org>
+References: <20261207154915.2417-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -88,52 +63,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAJuRqcBR=HpZ+ExWe485JFzuXMU=XzY2raPZEO6hS-HC8J9aDQ@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-07 11:31:15 [+0100], Florent Carli wrote:
-> > veth is not real hardware. Why not have two interfaces, one for low and
-> > one for high priority.
-> [...]
-> > This part I don't follow.
-> 
-> I agree that the two should be separated, and two interfaces help. They
-> leave a case open, which I explained badly. I also got one thing wrong
-> in my previous mail: on PREEMPT_RT, the backlog runs in the
-> backlog_napi threads only for packets queued from another CPU. For a
-> packet queued locally, ____napi_schedule() goes to use_local_napi, and
-> the task that runs NET_RX on that CPU handles it.
+recv_pkt() only checks skb->len before dereferencing
+*skb_network_header(skb) and calling skb_pull(skb, 1).  If the incoming
+skb is non-linear with skb_headlen(skb) == 0, reading the dispatch byte
+accesses uninitialised or out-of-bounds headroom and skb_pull() triggers
+BUG_ON().
 
-This is enqueued on a remote CPU due to RPS?
+Call skb_share_check() first, then pskb_may_pull(skb, 1) to pull the
+dispatch byte into linear storage before resetting the network header.
 
-> With two interfaces, one of them for RT traffic only:
-> 
-> 1. An ordinary task B, which only sends on the other interface, is in
->    process_backlog(). The RT sender A preempts it, on the same CPU.
-> 2. A sends. Its packet first crosses a veth without NAPI, so it goes
->    to the backlog of this CPU. B already owns that backlog
->    (NAPI_STATE_SCHED), so A only queues the packet.
-> 3. A sleeps. B continues, finds A's packet in the backlog, forwards it
->    and calls veth_xmit() on the RT interface.
-> 4. B is preempted again, between napi_schedule_prep() and
->    __napi_schedule(). The RT packets that other CPUs send to the RT
->    interface now wait for B.
+Fixes: cefdb801c807 ("bluetooth: 6lowpan: use lowpan dispatch helpers")
+Closes: https://sashiko.dev/#/bug/linux-51d0a43c-af7d-44dc-9d5d-32f331e05f06
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ net/bluetooth/6lowpan.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-The part that both use the same backlog device is probably subject to
-delays.
+diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
+index 68ca2f49dadc..978ce7068c2d 100644
+--- a/net/bluetooth/6lowpan.c
++++ b/net/bluetooth/6lowpan.c
+@@ -270,15 +270,18 @@ static int recv_pkt(struct sk_buff *skb, struct net_device *dev,
+ 	if (!netif_running(dev))
+ 		goto drop;
+ 
+-	if (dev->type != ARPHRD_6LOWPAN || !skb->len)
++	if (dev->type != ARPHRD_6LOWPAN)
+ 		goto drop;
+ 
+-	skb_reset_network_header(skb);
+-
+ 	skb = skb_share_check(skb, GFP_ATOMIC);
+ 	if (!skb)
+ 		goto drop;
+ 
++	if (!pskb_may_pull(skb, 1))
++		goto drop;
++
++	skb_reset_network_header(skb);
++
+ 	/* check that it's our buffer */
+ 	if (lowpan_is_ipv6(*skb_network_header(skb))) {
+ 		/* Pull off the 1-byte of 6lowpan header. */
+-- 
+2.56.1.915.g69d5ec7298-goog
 
-> > If it is contained with the nested version then it wouldn't even affect
-> > !RT traffic. It might yell if there is a preemptible path, I think
-> > ndo_start_xmit could be preeptible. I'm not entirely sure.
-> 
-> I went through the callers and found no preemptible path. netdevices.rst
-> documents ndo_start_xmit as called with BH disabled (interrupts
-> disabled for netconsole), and veth already relies on it: without NAPI,
-> veth_xmit() calls __netif_rx(), which has a lockdep assert for it.
-
-Correct. I probably mixed it up with something else.
-
-> Florent
-
-Sebastian
