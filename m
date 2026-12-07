@@ -1,92 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796630840;
-	b=YBtW7DPdjrz0a30XcOBNCN9F+129UBxZtEl6yRTiBA4pK4GgEm4WMKt6YuMIBxEWpRGb
-	 vzb9HuPCbRkso7ObXHYjOZ+DFaAICluwvbrQJZ6z/GErP5219WZuEbQN9abrBlFOLzyQH
-	 Xd5PaAa1N4kupEdxZrKHWIJUrfKZF3QcRPW3EdegnmfmlYJUROANwc73Mkx8WlwfLAgxu
-	 ipJSRiKEv6ha2+0Hk9IW2nSMNay2PcU0D++6Q43PI7KHTngUL50K1rIp06Dxmhq+o8ovP
-	 JXAPkDp+M2BRfvMqTXcm+G9ziFEkWNI/mQS9F4bn+xp3QvV1iHBiG9DfFJS2tJhyWSQ==
+	t=1796630858;
+	b=vqeR1UKTubLwW2HJB26hNkBFWSYZwrVzsAxiDz3vrhxvxOw3C8o02wu3LZAItPV3aj6J
+	 HKGIbwgZ5YkwP5qUoarYvADOSuzE8AmwCR+SNfJ5JDhWHnwBTeKwu8WIPGMCueyqL1kHH
+	 f66lXdOBPz5+5VqeQcRG91zXyU0CVHGeeHR3TL/wcE4xeXVPLC4X6kH26mQIsYjWhKsZ2
+	 en1kZXvwCHDkVi+4+8LQO8+aTSNVBxC/Z7KQ+Q0w/wV1YtUiaiSC4/8McmZoi9fKZIj7y
+	 1E0dhIv9tomIBFtlXceBeS6tMvo86519Oa6xeWVf4mKNKMqvlbi+/+I2ZAK+unDSZ0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796630840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796630858;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=DUSzJ5DtgBqEou8xUrF7IBH5W07VtlELvPiLxgt5Ztc=;
-	b=M++rk3nk+GJ974QvqIsytrZ0v/GARNE6avWTeuxTKFucqxY71EmVtXYfVUB6u2gVhmV9
-	 Z8MzTLJa3wfxdvPhHKq/S+/KS3sCCb67OBIQGHht1MPnGaUCmKUu90cvjuo+TI4N4qXv9
-	 HdEDHySfQP6h5wUE+/LNPTQsrJ5RbmHiCdr9obUa762m5ebnKYZyaJzjCesBHGNaLN+FM
-	 vvn8DivBE4iZps07gsXDd97ol4VDAC5LAAoYdE+Do3KjWEfmAG5ZplKt0ajp1rlI+Bv62
-	 6P1FHlLAxEFq4mEdQLlKVeaUsHJzK3gSsmOvvsDz7KwAMQHxGWcvVmqvpBZd7E/5v5A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QPaQqQ74shodJQrWmMKPzgmUSogdrkG3GYfkKQmBTLk=;
+	b=T+jChVS4NirTe3xslaIwHdF9Pms98m/N4qT+Alk5+q++YboGIHyASqbPI1/K3zzBfX1T
+	 2YwfaUP5SrUpid2VkFH67RQk8x0lo4AIjhcwdfibnIGe7QAklWe2dVHjNqYV6Q4V9fYGL
+	 Z3MVMTqoTveVL7gavZKSY8gWoLJw6TBk9smxMDqACrYyMPua6Rif1qrHYbh/b1JzUUWg1
+	 6EE476m5E2CkJvS5JPg2kmV9aZACVL7GMbogmVpNapOyQd11P8PLFk8LoLsDmyjkC5QGI
+	 KK5896+uVpa5c3+3VhhCN5UOURvzQzhDbo4RCk0QhhxQtcYlE8x/hKEglhwL0wJyNLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eq7mBLNK;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZgFMx0HN;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E3C606A321
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 08:07:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91E3C606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59BBD606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 08:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59BBD606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eq7mBLNK
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c526cd606f0so308631966b.3
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 00:07:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZgFMx0HN
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3ae691283ecso1607950a91.0
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 00:07:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796630838; x=1797235638; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DUSzJ5DtgBqEou8xUrF7IBH5W07VtlELvPiLxgt5Ztc=;
-        b=Eq7mBLNKYsjktXkDFj7bao0+4mfsB+7OtArtfyrQwzFGOhRKoS9QnKPf7NOO39CKhR
-         KyKyNDsUWtEYpWpyV0hbp4GhcuszgLgAjhgbILFjeG3wiy00NdrpztX6suc5R6B5wM0K
-         GtktufAloJPb7o/g728h77kcakKQCkCEVYsF9Rt2JP507LC/Adp6O2KJkrmISFexrRa1
-         LtKYQ2nZFO2U2Lc3KAlxOoJNF7hZMue5+davdoBtsHv14O6mNrY6L/1vtzwIpwuaYtMm
-         0xVBmL3KVBhV5GruELk8YPenqCh9SFZnbXhe5qScT1B51uAn+K9VL3ijPpFD10guxZ6s
-         iRdA==
+        d=gmail.com; s=20260707; t=1796630856; x=1797235656; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QPaQqQ74shodJQrWmMKPzgmUSogdrkG3GYfkKQmBTLk=;
+        b=ZgFMx0HN0vAKiL4sbc5HMxvFKt78fzl6JAmeI4zU+330JCv6pDvC9jbJY190+Phc9e
+         qSQXcimixUMYjiwhqb6JY4Dc+Y9Ij6V3Wn+J/1+tSJsF4WOE/cjjylE3fomUuHvO+sWh
+         s86a/jYCb7bR/++oxG/GOumPWQgXk14j0ueqO6xq1DMD93/SK7joN59m0szNsAuNfxQU
+         S52FA008BG4bt5b8WuxLYTMUF/4jmgFIUxtJ6aAEfnZXOHSppYALMeaW482KaKArgKdy
+         52gMnbBYO7GXV7lQjh4TiQg0WeSB3xuLfX04URGcotmYTOofm3aPeVuL1rLheT3E2Fbm
+         Uhow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796630838; x=1797235638;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796630856; x=1797235656;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DUSzJ5DtgBqEou8xUrF7IBH5W07VtlELvPiLxgt5Ztc=;
-        b=NE3hzQ2y/Jszyp+KVWNriBYjDXZiNcQcAPxAD4dBdc1lpkPxZRknOEtOAURP+jfSB5
-         zTzDpgc1stS/npGekNha3z2JPR7LNIkcHHjmbCLXLW1D1p3bNRcQx+KZfYdGVSs3PhQ4
-         fYt2W4+KOL6bNlAffjl7UPw6AgG4I4eas2vR1cxmf0aCnJrMzL81PDF709kpb7CYWoy6
-         FjL2p4b26X24ezgtmjrDxYgbKnTOnZ49ROxSqSYhj9gQVFMhP7aVuLTGVBwxhhUyFx46
-         ORhDrqgk917yn7b+Mw61QROcRhB01gojd2p1l/49HlQjFT+UIalnxQ/MkXGNM4R4cVzd
-         selw==
-X-Forwarded-Encrypted: i=1; AL+hErG9XcqZEjVBIHG0LDL50gStien8wXIGq8y8EUBWprTVWRW0TTKUKyO4GPBHjDWSQ149g9cfDTA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Ia5KdCxat37nZWUuxwQcC2z4Y50/NlNn7eQwRsyx5cJR6vq/S
-	UB51TuYrmviZ1BQ0HKEXgw3xdghdCf9EQ3aThsSyBuev/qN/6jTG4IVG
-X-Gm-Gg: AZFdTZfrfAxlN/FIDOO023tZAdZ+F7R+jMb8Fw1CRTEtMqh2qlKkfFn6gwVNg2CNGeQ
-	AkNxqw5+1jFB+3ogHpsQrDMdhkx++myy/C6NacP+eDXtKo8BNlM/Trao91pOwiS+YzNkLpIdA6+
-	v+z6AkhV2YPCPt0pSwv4cNCqPQXBPG/PmVwTqARBJmC1Ip9wtkHoqWD4W5FxcVqA4KMRawwMngW
-	DV6u6FS/hSeqnHq2eRqhBoR+4GUlgbH6CNK8k20IvidHbug8EwLwFO+7q2WdoCMw4LbWVLLWkrQ
-	p/Ovdlw1zQp6VMYU/s3V/7vL6XwYQBlc6huGXBW3vAsGOn3jSlxMGbFmjB3YFv5E2GVTKh4L9Df
-	nEXpAbZsQzWWY/BspcIqnWUAH5Y4tMHdMLYIvx5wqY06bR18v6rr8lp3z0Z3BWFGCN/ybXxjsHN
-	laBriY402+6UoOhStkoIxWl8ApFR1SHyEuYsXmpS+zhNjS8Ys0aBGU/DRaERYij09pGWpSyO640
-	xoWD/d9+D+NKec+y6H/eUc7ntGBQepHd7eUDCuEPmc2qGYtlpPoReakoWeYsRTQK/Sz4puDmoBp
-	J8WH14F55zkK/ts9SnMe387qpkMzACefHmTVs0j/GDVekywKt7JgQ5gw1A==
-X-Received: by 2002:a17:907:9618:b0:c2e:40a0:7978 with SMTP id a640c23a62f3a-c52621da5admr546683766b.9.1796630837715;
-        Mon, 07 Dec 2026 00:07:17 -0800 (PST)
-Received: from localhost ([188.146.172.182])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b433f23sm399492466b.69.2026.12.07.00.07.17
+        bh=QPaQqQ74shodJQrWmMKPzgmUSogdrkG3GYfkKQmBTLk=;
+        b=VbpCYbSPg4Ljgb6hsjz7/AkR6AaeHeOeLfWxNKyU9gDigqVY2OjrOWGlWzdpt08Iwf
+         FElYiRJPcm0YesTTfKkpeFZsuitnwSYe3OXSJCx60nWs5A7JFUc98GikoTHeKZWmryu+
+         390Q4SjE3ZcXfjVv5sJ4J3sFvhaM+cegbSam1YXB5z3DM1SEbvSbDcp3n9elMtxiuodb
+         iTPGNaNtQAOcx+MSDZfOnBBJOb1pqdukMTGaTMVZ/DwcoEvEJwcn8EGNkLCxfZfDn/yO
+         TZ1w6hGqN7V98boTsXWR5cFOJSg4/Nsl5dl+P4qCUbFPAdrJxdJqzmbkzx6fWbuwawuq
+         Q6/g==
+X-Forwarded-Encrypted: i=1; AL+hErFZBqkeors8LvV/LHqZt3Z2NyJOrw9IsayeUpu4vHWb8oZVqGPQZjoox32SuR1Ab8bT81WUPcE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQa/QeDM9V2lZdPkhLeSAd68KI4g9Y7jijeBavkGDOIWm5On1M
+	m8oHSN+PHJc0YRQKK6OBzR71EbUsgrcmS7J5j4Vbk1bYPU2EzAy4Z4hE
+X-Gm-Gg: AZFdTZcUDCGMMVPPG0T79l8qa+xE3NmvuFni4oFBuQCypz2JNchB6ZsGIS2Ld0UQvt4
+	xYHrrpZu8Vh5v6x7S3Kpc/hcJlAoWZrHUuK6ejDBTvK36oagQvloGsjVfKDB948JnDqozY+bl4l
+	ffVzxcodh+ruwZTvk8m5vPvod9whEBlu7aV8MLXkDI+CT5yeh6ZNuh+mEyM8rAgg/48vIA8KzlT
+	uhu9IISLwxhPxHuPjvtOgCR23OIpOOmbFlH4jRQnTgyBVectJGdn6l+AJVjLwQk67cevMD3Xxk6
+	LM+7xQdtJvdCQSEDxmQ4WuOX6vipY3NBz2FkM3bZ/skKn3NOufiembPmrsJ1+QW5baJhveDOumT
+	+yxd6D0wSadjTV32rGbRpE/wZor3Esp3bkD7VZaXUw03aQgl9RZHiOTysBmQQ1gjpZYQHocAlIZ
+	E4xbPWNtsL/ZnCcuWR9yqKXfFqs6Pp899XILqv7WYJzjZsqhbBzoeMF7oVYEHlLLBs6QqiOKQDJ
+	QjQdqXzrCvtLREx7wZPfu3DsoRNHRAfWWxVz2vlE2F8F5L1vaUt64i6qa6xEioC1bAQeGuktibD
+	s4lNLTo8OkDm3hSVTMM6baZsJ/hxjAK0iNnLmAvdXXF7ndj/DrgI2w==
+X-Received: by 2002:a17:90b:3c42:b0:3b4:f507:1f38 with SMTP id 98e67ed59e1d1-3b5cb638dc8mr8931705a91.6.1796630856383;
+        Mon, 07 Dec 2026 00:07:36 -0800 (PST)
+Received: from dell (pdf8686c5.kngwnt01.ap.so-net.ne.jp. [223.134.134.197])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e0cc88c543sm1865055b3a.39.2026.12.07.00.07.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 00:07:17 -0800 (PST)
-Date: Mon, 7 Dec 2026 09:07:11 +0100
-From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
-To: linux-media@vger.kernel.org, mchehab@kernel.org, mkrufky@linuxtv.org
-Cc: linux-kernel@vger.kernel.org, stoth@kernellabs.com, 
-	syzkaller-bugs@googlegroups.com, stable@vger.kernel.org, media-ci@linuxtv.org, 
-	patchwork@media-ci.org
-Subject: [PATCH v4] media: dvb-usb-v2: initialize mxl111sf device pointer
- earlier
-Message-ID: <iirq3owt3lznduvrqfaq7fkogfssb7lpcchkxyjtwpvnsnc6y7@lkmv2rvbgqoi>
+        Mon, 07 Dec 2026 00:07:35 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Brian Norris <briannorris@chromium.org>
+Cc: Francesco Dolcini <francesco@dolcini.it>,
+	linux-wireless@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: mwifiex: fix skb double-free on TDLS frame error
+Date: Mon,  7 Dec 2026 16:07:30 +0800
+Message-ID: <20261207080730.3314967-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,63 +95,174 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Userspace that can access a newly registered MxL111SF I2C adapter can
-trigger a NULL pointer dereference while the USB device is probing. The
-resulting general protection fault can crash the kernel.
+Both mwifiex_send_tdls_data_frame() and mwifiex_send_tdls_action_frame()
+allocate a sole sk_buff reference and pass it to
+mwifiex_prep_tdls_encap_data() or mwifiex_construct_tdls_action_frame(),
+calling dev_kfree_skb_any(skb) if the helper returns non-zero.
 
-dvb_usbv2_i2c_init() publishes the I2C adapter before frontend
-attachment. However, the frontend-attach callbacks are the first places
-that initialize mxl111sf_state::d. An I2C transfer in this window reaches
-mxl111sf_ctrl_msg() with state->d still NULL, and
-dvb_usbv2_generic_write() dereferences it while taking usb_mutex.
+However, the IE-construction failure branches in
+mwifiex_prep_tdls_encap_data() and mwifiex_construct_tdls_action_frame()
+also call dev_kfree_skb_any(skb) before returning non-zero, while the
+default switch branch returns -EINVAL without freeing skb. On paths
+such as WLAN_TDLS_SETUP_CONFIRM for a peer without an existing entry in
+priv->sta_list, mwifiex_prep_tdls_encap_data() frees skb and returns -1,
+causing mwifiex_send_tdls_data_frame() to free the already-freed skb a
+second time:
 
-Initialize state->d in mxl111sf_probe(), which runs before the adapter is
-published. This closes the exposure window without changing the I2C
-transfer path or generic DVB USB ordering.
+  BUG: KASAN: slab-use-after-free in sk_skb_reason_drop
+  Read of size 4
+  Call Trace:
+   sk_skb_reason_drop
+   dev_kfree_skb_any_reason
+   mwifiex_send_tdls_data_frame
 
-The same probe-time assignment was present in the linked syzbot AI patch
-job, which used Gemini:gemini-3.8-flash. Separate validation narrowed the
-fix to this assignment.
+Remove the redundant dev_kfree_skb_any(skb) calls from
+mwifiex_prep_tdls_encap_data() and mwifiex_construct_tdls_action_frame()
+so that skb ownership consistently stays with the callers on all error
+paths.
 
-Fixes: 4c66c9205c07 ("[media] dvb-usb: add ATSC support for the Hauppauge WinTV-Aero-M")
-Reported-by: syzbot <syzbot+f9f5333782a854509322@syzkaller.appspotmail.com>
-Closes: https://syzkaller.appspot.com/bug?extid=f9f5333782a854509322
-Link: https://syzkaller.appspot.com/ai_job?id=c5284b5c-3f14-4e95-a4b7-6ee38f0d2e1f
+Fixes: b23bce296568 ("mwifiex: add tdls_mgmt handler support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
-Changes since v3:
-- Keep v3's probe-time state->d assignment and narrow the patch to that
-  one line.
-- Leave fe_lock initialization and the later state->d assignments
-  unchanged because neither change is needed for the reported crash.
-- Validation used mainline commit 007722b8211f. The target crash occurred
-  in 4/4 unpatched test VMs and did not occur in 4/4 patched test VMs
-  during 300-second runs. A separate diagnostic run reached the same
-  I2C/control path in 4/4 patched test VMs without the target GPF.
-- Rebase onto v7.4-rc5; the relevant source files are identical between
-  the tested commit and this submission base.
+Compiled drivers/net/wireless/marvell/mwifiex/tdls.o with W=1 on x86_64
+(0 warnings, 0 errors) and verified on v7.4-rc5 in an x86_64 KASAN QEMU
+guest via mwifiex_send_tdls_data_frame() with WLAN_TDLS_SETUP_CONFIRM:
+before this fix, KASAN reports slab-use-after-free / double-free in
+sk_skb_reason_drop() via mwifiex_send_tdls_data_frame(); after this fix,
+10/10 iterations unwind cleanly with -1 return and 0 KASAN, BUG, or
+WARNING diagnostics.
 
- drivers/media/usb/dvb-usb-v2/mxl111sf.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/wireless/marvell/mwifiex/tdls.c | 48 ++++++---------------
+ 1 file changed, 12 insertions(+), 36 deletions(-)
 
-diff --git a/drivers/media/usb/dvb-usb-v2/mxl111sf.c b/drivers/media/usb/dvb-usb-v2/mxl111sf.c
-index 6404eb74db32..7a060361b3f6 100644
---- a/drivers/media/usb/dvb-usb-v2/mxl111sf.c
-+++ b/drivers/media/usb/dvb-usb-v2/mxl111sf.c
-@@ -1068,6 +1068,7 @@ static int mxl111sf_probe(struct dvb_usb_device *dev)
- {
- 	struct mxl111sf_state *state = d_to_priv(dev);
+diff --git a/drivers/net/wireless/marvell/mwifiex/tdls.c b/drivers/net/wireless/marvell/mwifiex/tdls.c
+index c71ffe839..41b140e4c 100644
+--- a/drivers/net/wireless/marvell/mwifiex/tdls.c
++++ b/drivers/net/wireless/marvell/mwifiex/tdls.c
+@@ -488,10 +488,8 @@ static int mwifiex_prep_tdls_encap_data(struct mwifiex_private *priv,
+ 		tf->u.setup_req.dialog_token = dialog_token;
+ 		tf->u.setup_req.capability = cpu_to_le16(capab);
+ 		ret = mwifiex_tdls_append_rates_ie(priv, skb);
+-		if (ret) {
+-			dev_kfree_skb_any(skb);
++		if (ret)
+ 			return ret;
+-		}
  
-+	state->d = dev;
- 	mutex_init(&state->msg_lock);
- 	return 0;
- }
+ 		pos = skb_put(skb, sizeof(struct ieee80211_ht_cap) + 2);
+ 		*pos++ = WLAN_EID_HT_CAPABILITY;
+@@ -499,17 +497,13 @@ static int mwifiex_prep_tdls_encap_data(struct mwifiex_private *priv,
+ 		ht_cap = (void *)pos;
+ 		radio = mwifiex_band_to_radio_type(priv->curr_bss_params.band);
+ 		ret = mwifiex_fill_cap_info(priv, radio, ht_cap);
+-		if (ret) {
+-			dev_kfree_skb_any(skb);
++		if (ret)
+ 			return ret;
+-		}
+ 
+ 		if (priv->adapter->is_hw_11ac_capable) {
+ 			ret = mwifiex_tdls_add_vht_capab(priv, skb);
+-			if (ret) {
+-				dev_kfree_skb_any(skb);
++			if (ret)
+ 				return ret;
+-			}
+ 			mwifiex_tdls_add_aid(priv, skb);
+ 		}
+ 
+@@ -528,10 +522,8 @@ static int mwifiex_prep_tdls_encap_data(struct mwifiex_private *priv,
+ 		tf->u.setup_resp.dialog_token = dialog_token;
+ 		tf->u.setup_resp.capability = cpu_to_le16(capab);
+ 		ret = mwifiex_tdls_append_rates_ie(priv, skb);
+-		if (ret) {
+-			dev_kfree_skb_any(skb);
++		if (ret)
+ 			return ret;
+-		}
+ 
+ 		pos = skb_put(skb, sizeof(struct ieee80211_ht_cap) + 2);
+ 		*pos++ = WLAN_EID_HT_CAPABILITY;
+@@ -539,17 +531,13 @@ static int mwifiex_prep_tdls_encap_data(struct mwifiex_private *priv,
+ 		ht_cap = (void *)pos;
+ 		radio = mwifiex_band_to_radio_type(priv->curr_bss_params.band);
+ 		ret = mwifiex_fill_cap_info(priv, radio, ht_cap);
+-		if (ret) {
+-			dev_kfree_skb_any(skb);
++		if (ret)
+ 			return ret;
+-		}
+ 
+ 		if (priv->adapter->is_hw_11ac_capable) {
+ 			ret = mwifiex_tdls_add_vht_capab(priv, skb);
+-			if (ret) {
+-				dev_kfree_skb_any(skb);
++			if (ret)
+ 				return ret;
+-			}
+ 			mwifiex_tdls_add_aid(priv, skb);
+ 		}
+ 
+@@ -570,21 +558,15 @@ static int mwifiex_prep_tdls_encap_data(struct mwifiex_private *priv,
+ 		mwifiex_tdls_add_wmm_param_ie(priv, skb);
+ 		if (priv->adapter->is_hw_11ac_capable) {
+ 			ret = mwifiex_tdls_add_vht_oper(priv, peer, skb);
+-			if (ret) {
+-				dev_kfree_skb_any(skb);
++			if (ret)
+ 				return ret;
+-			}
+ 			ret = mwifiex_tdls_add_ht_oper(priv, peer, 1, skb);
+-			if (ret) {
+-				dev_kfree_skb_any(skb);
++			if (ret)
+ 				return ret;
+-			}
+ 		} else {
+ 			ret = mwifiex_tdls_add_ht_oper(priv, peer, 0, skb);
+-			if (ret) {
+-				dev_kfree_skb_any(skb);
++			if (ret)
+ 				return ret;
+-			}
+ 		}
+ 		break;
+ 
+@@ -767,10 +749,8 @@ mwifiex_construct_tdls_action_frame(struct mwifiex_private *priv,
+ 		eth_broadcast_addr(pos);
+ 
+ 		ret = mwifiex_tdls_append_rates_ie(priv, skb);
+-		if (ret) {
+-			dev_kfree_skb_any(skb);
++		if (ret)
+ 			return ret;
+-		}
+ 
+ 		pos = skb_put(skb, sizeof(struct ieee80211_ht_cap) + 2);
+ 		*pos++ = WLAN_EID_HT_CAPABILITY;
+@@ -778,17 +758,13 @@ mwifiex_construct_tdls_action_frame(struct mwifiex_private *priv,
+ 		ht_cap = (void *)pos;
+ 		radio = mwifiex_band_to_radio_type(priv->curr_bss_params.band);
+ 		ret = mwifiex_fill_cap_info(priv, radio, ht_cap);
+-		if (ret) {
+-			dev_kfree_skb_any(skb);
++		if (ret)
+ 			return ret;
+-		}
+ 
+ 		if (priv->adapter->is_hw_11ac_capable) {
+ 			ret = mwifiex_tdls_add_vht_capab(priv, skb);
+-			if (ret) {
+-				dev_kfree_skb_any(skb);
++			if (ret)
+ 				return ret;
+-			}
+ 			mwifiex_tdls_add_aid(priv, skb);
+ 		}
+ 
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.43.0
-
+2.53.0
