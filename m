@@ -1,49 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652606;
-	b=XxIIcfR0e7HkSksxdG5QjchAArdlxvr5R5pG4BL6wup2LjkSEF2aTgmmQeaIp2xE9JZW
-	 6ywz16RoEUrF7A13NYSE4n3Fx/ag7rrQd9OQDMlD7P4cZClxYMYOPw3jMfZW2+anY3aSW
-	 ZdPN8czyUEOHVZLDVOTYTuNzYXf6IhCnqluB3eyLpAFXC3INguaEh5+4dDOZ0sodwe5cK
-	 o5v0e00jT6S9WzJ+VKOJnhU9Hiq8np+/82pUMaHUsy2HyKGTWoknU5Ibae48C9NcigS/e
-	 WEHxp695kHbKuakLxVfdrovceksI1nP0UQifSCo+as9PnZTmzAlcXMgvlq/EHx1omcQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652606;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=XdIv2DkXZku8lPKOsmLisBeQ6heGJBSAZBaZ9o2q194=;
-	b=jbt9n3o1Q63xJYuYBGJ8kzd7TMeLPxcb27UhJNB4xncwHpaAgWMiAhKQJPK6pCwCDOu9
-	 jH715EHQystZLdkZSJ+h1yggmHkQAxWOVUQERUpW0m8NyPJ94JoeRKScO4mMU+Nnk6r7r
-	 gKRk8PJPIApHqHBSWn24H2zYn2hpKvHhVpCxq+CVDirjliJziFXkpkdnBjfVkTcOZfkoV
-	 ljE5MvUYicTW0TjtqNfoe+RiakvBbjq2VUJ4C3XrZWjeLTBKFwJpE+pELAJ5lzkt+NCsI
-	 g/7L0EITvaCJyBn2NGahyybVEEN6Z9isdqAOi0bCIvJ/tsfxsmOZfckke7VBF/kmMXQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FE2z7qPs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.81
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796652781;
+	b=Y142MMfr33S+47FMHTygbRjlrFonmGSbl/EWf00TUj8v3VnKuUR/8c1oaDvBFpD40MM5
+	 9CGkhEfATSnJI4A1cRDhp0NG2aEaecvvvUtwAxFTeT+2IJqXteOoBBOSt/bxziRn/a2f7
+	 QKW5E6B4vBZUODNj94XqMN0ECa7MT0JFGfKqnRaMd2hyLhMlYKtJrc2hWuyFMLDSylmMU
+	 d7R1dJjZcOK3Nuuw46lvYpYyKduk7QeR28oMU0Ciuw5yVrRCTUNngXm7FfEbvKtR+55Xw
+	 ZrmJ0/C54UMI8uwg/h3PKEkzcUveU3WKz5/ymbjBOPsPMTItrj800B2nBWgEpuHcMkg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652781;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=D1BbrTiPWVduA9BvbQbCwR2OtuPC6CTx+9PlOY7oYzI=;
+	b=ZTq/sWPR7k0r2d/5IdjwWjzD+leCA+i+pbN36HApr0CkTkh/9K2TvZd36OOV0nXAGO5u
+	 LKZF354kz7VK46ad96fmp6XpZLAHfbr4JMpHvAOf/ssjOG/fW52zbD7YjiPyRNgbluX6j
+	 9WO8cRBy1Msm2GJTBLoudpJ//lIaXWwdHdU3y0d15933LeHRuJlQr0LLcyJQe0HxdJJfj
+	 R+sEuZyCVZ5Ng2ioRe7zf8ahxtMjaQGRfUSkKP/8ywE5xkEeHjnXdTkQjdOhexEVunsYa
+	 piDPXZ1Hsx4gcC+I9oJUFK82kqyNY78TetzeXuHArVN4foJ/CfxlebnR9gtP9QFLItA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=valinux.co.jp;
+	spf=pass smtp.mailfrom=valinux.co.jp;
+	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=qJKqrGAr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.81
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11020081.outbound.protection.outlook.com [52.101.229.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD5D606A326;
-	Mon,  7 Dec 2026 14:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 614D2606A31F;
+	Mon,  7 Dec 2026 14:12:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 614D2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valinux.co.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valinux.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FE2z7qPs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12F191F00A1F;
-	Mon,  7 Dec 2026 14:10:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796652606;
-	bh=XdIv2DkXZku8lPKOsmLisBeQ6heGJBSAZBaZ9o2q194=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=FE2z7qPsy6tdXEDVbWaKbPK269jWrSBbRwlmy2KiFHZLcBb4oAArPYdK1wWsoKkhb
-	 xj4hrqP1Td5CuOHIwltjUYnh7y+CwW3RzuIWl86T/mX7OOJHdkdUJRK8Ie2/nW/L8K
-	 DzYtM0iK15fyiMPWy42oD7P6qurfUH0ZWW8HMpKukWZxKQ+uJUrTGbTX9pWuo05lkZ
-	 osBxt3UisIDZcpa/i0oedMaXXySB9sn87D1aEESXkz3GIfPsG17rZeym3TuxSMdqiV
-	 SfIZXoPBp7jQBFTVIsx2cvi2mB3RobOEcRJ+K5V4+VE1ZXukrqy050jqOdWLgTDwa/
-	 m8E4sNnNH4BBA==
-From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 07 Dec 2026 15:09:37 +0100
-Subject: [PATCH v2 4/4] selftests/landlock: add a TSYNC test with a sibling
- in vfork()
+	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=qJKqrGAr
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=np3uNreWq6Nyp+vLYath7rpzA9V5y/dMjZz4qX95maNIWNXkz13SIcWq5HRQnQOqw6xjfTNb3+ZgoveqR/pUhjt4MR870IItQZWXsee2M9STsNMw4I1ETX8hE0BSQAoQ7GG/E0O2/jNQoZ6d51GS8O5oWJHpmLS43h8JTtI1po3KB1vv3GVHVwKCajGcXK/CWC6KA6LWpQNAfkk9d80KLCBetKxldJOgdkmp8zvfJqk71K8/aYJ2fkbcUhQNpcRNArkRoH+q8Iy6tN8DtTtbkQcLEZKwV3Q/vYtyn+CfYovhUC//WDGeHcjDcEuHV080ckjRn4bn3Q+oumQmVeJ/uQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=D1BbrTiPWVduA9BvbQbCwR2OtuPC6CTx+9PlOY7oYzI=;
+ b=GBzLRlucGyBTnwKtgNwqfuHcW2woQvg0RlK1xyCkgfhnPulu0lcCXEUZ4HdldHrLD7PvUg3tA1CBaAvlvH6M/+yiuk4z9LtbsLyLbglkEUWVbMKVEESlIRrf4ENDAflvBtkvdQ0RfBM8Rj3eDIAcnXrEhKaoq2yX+Ds5lAeZCmNFXmcznoYDOOHE4ihDLZA8KK99B3e0Wj52PBD8ko9djOEls7NcsKmBi1l94I3DHU6eX659wDzyNVZ6PQm+oDmHVGKkHHePPlddwllTISBYzNyY8U0rZG/mfh/i1PU3Vn/2MPnu2RTXLej6kdgSzdHHdTT75N8ksyQolwgzVaksfw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
+ header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=D1BbrTiPWVduA9BvbQbCwR2OtuPC6CTx+9PlOY7oYzI=;
+ b=qJKqrGArueeC8vDVYvmWYXkX3vPiaL2zMOEHnAxUMtPJj2qhxmq6z0ueyj8YS6DDD6OcocnfzLb5viw+Ryoy6utNVmdspird0X0HRsj7m9yp3NTFdx6zRo0cHvF1y+AXVJz6x9LiOG9kz/YEfOYr5+OPrlaF4NgHQqwptmHDZ+Y=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=valinux.co.jp;
+Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:325::11)
+ by TYWP286MB3648.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:3f3::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 14:12:55 +0000
+Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::cce5:2aa8:53f9:dba9]) by TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::cce5:2aa8:53f9:dba9%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 14:12:55 +0000
+Date: Mon, 7 Dec 2026 23:12:54 +0900
+From: Koichiro Den <den@valinux.co.jp>
+To: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
+Cc: Jon Mason <jdmason@kudzu.us>, Dave Jiang <dave.jiang@intel.com>, 
+	Allen Hubbe <allenbh@gmail.com>, Frank Li <Frank.Li@kernel.org>, 
+	Logan Gunthorpe <logang@deltatee.com>, fuyuanli <fuyuanli0722@gmail.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Nicholas Bellinger <nab@linux-iscsi.org>, 
+	Joey Zhang <joey.zhang@microchip.com>, ntb@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v4 00/15] NTB: ntb_transport: Miscellaneous fixes
+Message-ID: <axa6Pk53sEhBUTnQ@z790sl>
+References: <20261127020533.2481725-1-den@valinux.co.jp>
+ <20261206071501.10871-1-kaynak.oguzhan0@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206071501.10871-1-kaynak.oguzhan0@gmail.com>
+X-ClientProxiedBy: TYZPR01CA0014.apcprd01.prod.exchangelabs.com
+ (2603:1096:400:361::9) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:325::11)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,182 +100,117 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-work-landlock-tsync-v2-4-c81abb696388@kernel.org>
-References: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
-In-Reply-To: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
-To: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, stable@vger.kernel.org, 
- =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
- =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
- Lee Seong Hyeon <ihopenre@gmail.com>, Oleg Nesterov <oleg@redhat.com>, 
- linux-kernel@vger.kernel.org, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4130; i=brauner@kernel.org;
- h=from:subject:message-id; bh=kr8GljWgdR2bXamYfOnmDkg5FR7PnMF1HQdT52uN8n4=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFr4t5StAfiYLet22M8Qis3W7ntccR9u/JuTRq
- NPQtJIsnkuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxa+LQAKCRCOsFbVPuyx
- LfvDEACBDdm+/MCLL3p8hw3EbCRky3tYs5w7HGRV6zGdktvP8JzQNIteK4przXrBnW1ssTyDqQk
- KaPTSto6YaRl3pgBPHPt7niIInbB2KQdfMIT4ap1JDZQ9NdS6yhA+CDVTrK2RZt6LTROFxPvtd2
- ZotZ5O6mxgOeyKULZcgoZc0PJb29chrwMeOsz42TE5m87eaA4OjdYUvx9AAkTtB5WlZ8Joxt2uH
- UsrXfmq/uSGYLH9pvWNxScO6ooe01H/rrZADGuopBlTiEW50DjuZoHao+IHjA2dukzXcexKadX/
- qeb48NhIdoSPGpjJ5WDgiSDXhZPmTPWhED3np0v4nJgG9ZVgcdZpCFzUI7k2nESDSsBrx+C/OFN
- UtwgAtdDGrKxPoPQHk1rSIweDxk+chAgfFcSAxCxv3zwgiOOTemNS0Xa/IuTtFDoZe7L3t3bbOt
- tuWLkidO9EG4mH72tQMu1hcWhvzofYt4R+CRVCnvKfgVUwLP/4EASpfDhpFfXn2otLK+jWwx2f6
- nyajzUwO1a79zGq05RiE9A/9Kfat+9K83W//JbfJ6BDykE+Sum4vSqnWgu/qE2XOY1E96CKPAqG
- f2qhSVU209O/yzfA8ZPTxcBqMpbW3yfdhLA+XxrvDyu8erF/UQm7N+xiibD2C/0MOpxQe148vGk
- sZZYyk85yzVfscQ==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TY7P286MB6866:EE_|TYWP286MB3648:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4de0b75a-c124-44d6-8bc3-08df546c3049
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|7416014|376014|23010399003|1800799024|10070799003|4143699003|261009223027099003|22082099003|18002099003|56012099006|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	CGcO+PnTMJWUidD0KqxkKKAMp0XHVwFHi8Q/Bh+VwG5Fao2fJSL5l9JQ9tbFgh2g7nxhOaCix3NId3JAU3U+0W0SCVpnUovFi+6QX26LFROTUDB509TpOPyiG0EmxhrgzdSW1y86q47JOjO/OsjKHgIphAwmLElFcSiUZNtCQdLdRb0VXHAhYnxJSooe3yh8B1Ubti8liZY18sMNFyjPi6z0PiSylQnDCWmp2seJwUQXzuLyxhuktY6Fy6zbxYscHWpIOEGo8f47n1z9trbReRIk+kYKAy/1fVTqzCUeU+Ok1+ThbWVl0Xw0qoohGKIuYqfdk5SJTXjviDVHay4UtFGBEqN6ayM+a0jURHFxpMh/fdhqFUuySgS9igWQz4JLsnu/Y57jy6gZPOhmSyH7167p/0jfR5o//tnGsYEZRv7fIO6a+jQ/zIiN2qipr0QDtcwyqqogevt3K8G/iZhRFgyyVOlhFj6F0DV4HGXsm/ZFtX1hDS+tLx1Kb0aZnGkaVMjjjS+AP90mDP6x7a3W/6dIJboXV18NiDygRGDFT/KjHYW00Ds6VtrQMwb7w4ZyrBJew2uQndpqiPpUdSqgK4VR8+LeohZ7a+ngzQfzHCg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(23010399003)(1800799024)(10070799003)(4143699003)(261009223027099003)(22082099003)(18002099003)(56012099006)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?ZYLp6ReGo9Z+RbuslPtDbiB8Gs4E45CvsAB67GoPDEIiIt0NF682iml25LWj?=
+ =?us-ascii?Q?ohjFaNVKPcvCf8Fouw1C3ATVwDGN6modHJbaN5IpwjCCymol9/jroNxy30v/?=
+ =?us-ascii?Q?Hoxbrprbmae16ImEvHqRiuC2j5Mv7cgbv98ULn3OzzoBQXE9kUoKCICoOIj4?=
+ =?us-ascii?Q?45jnpP7Ooo6WhSzYCzajyYq5HtwToCaK4/WlNuk4x4DPfN3ihX4RZsPME0oF?=
+ =?us-ascii?Q?ie58iXHlU/V7LjMliKalOwQdDi6hxKeDwaoCK+lUnl5IPJ2I8tv1jjYN55Hc?=
+ =?us-ascii?Q?PNWutRFrWr5ANoQfwd5dmBM3P+Dge5ZYqd72zLyhCUn73PogYoNjicw5Mj3L?=
+ =?us-ascii?Q?Rx+FeRCRFEs9zCnsahKQbJ0MQMcDrEYKGea/8cxxbyl02lOrjM8XCJrz8Dv8?=
+ =?us-ascii?Q?WwwMzCYwOQ8q4NPxbFn6/GPdoui2aYhATsNyWYK2fb8L8ovhFMwThUG4uPkC?=
+ =?us-ascii?Q?5cGvnraywFlinaI05ExRax9lxIe4PGZ3K060dHHk8VvMfV/+qroQEFpiPYWj?=
+ =?us-ascii?Q?r4lLrf6t1pekB0iaIGPV7xQDChG6VUqslGtq/HbmQ56OmIgFOTAyN/Q4lbEd?=
+ =?us-ascii?Q?bNsrpTfGI83LOazybj4UWxBFPc+9TDEWz38Fn/1fhjQbIvd6NzvGtZYl7Q6n?=
+ =?us-ascii?Q?vqxhvFLOaQzsMCl24OT1xEAAMkZdt3i7XLcH2GV5fvPsiXKeDx5tpueFB+tR?=
+ =?us-ascii?Q?6OerRWbX+oJlCnffgycMGYoijErVSBkhj7KuQgRp11HzGBZXa4hXLO8Ir/Ez?=
+ =?us-ascii?Q?XAtbzDku+vbre547Z73QyeKP8eECkFj+RqmxbiLgpdUh5tTb5jYKq+FJHG7i?=
+ =?us-ascii?Q?Er33c9T9zkY+HwJWBQf7D8Q/knK2fsmcWSF5EHj86p/h+3lYMKM7BC6xIi7A?=
+ =?us-ascii?Q?7Af9wNWAQpHAeSSoQ8ha4skUNm/y/E/NTkTA/Qpo5uKaOw0To/VIrU7D9t9L?=
+ =?us-ascii?Q?R5q7AkK6Na9pW+AoWOiQoX1kFz4aXmLpVE+1BXlIeZWD5jtu/ZLRDZ3BWhds?=
+ =?us-ascii?Q?xfbGwRAtMkjJZWuh4Ae/6NEtroAJ7RXMhZaEm/yA2XS6+KEtV3B+ZVqTA26I?=
+ =?us-ascii?Q?yZW3/gdZuOY+5lpZUKBPD0UBIrDCkRP3pI6EVG9li4LgJMZBZlJ6ctVROUqV?=
+ =?us-ascii?Q?yAI+srPaTSKWumWaqanriSRlLpk4uXrfXUnMKVXfYjiPbnFPLHYeJ4ZtZYpN?=
+ =?us-ascii?Q?5/Dosb3v8Dbqyb8XTW4n1coZYNhUPCT09dIEECb5ldTlLCQHS2n5LrRz1mkB?=
+ =?us-ascii?Q?XR4mazK4Sn+hVMvzz5z4exoumAImqAg0KHKVPzrMSGOyJHWk/AAJLQWwHgrl?=
+ =?us-ascii?Q?hMkOAaehp3V0WavCNXiUzRPqotzrIm5SzilxQ4aNACv9e3dRRk/6PX6Sk0gL?=
+ =?us-ascii?Q?xUthA3si4vmFvPlFB3Jw/p+uSknkhwUTzCfDYHxwuHjYwAHAObATkepV0LM6?=
+ =?us-ascii?Q?zWkBgobKqXARZyMzlMJo3Sz2dTJAgi2ICJr3aHPSRhWJh8ZNohYMQT0bs1Po?=
+ =?us-ascii?Q?8o1QD4f8wR71CSGLh3Gn4yRHHnzgj5nE094FVW9YezT+XjF9Jm9NED/Btv8O?=
+ =?us-ascii?Q?YOkucft99hmLq3Qr2rkNS3pTXXIEyX8/EZsUmM/llMeGYH7Q22vgPQ03/Hxu?=
+ =?us-ascii?Q?qQ1PzOwyjKTYNOf6Dtid8uEPzKXuloGfRhs20zhx/ElAJTHU589mVSpztLzy?=
+ =?us-ascii?Q?kVpHFViO2PbxszrB/VkaKholz0jB/11FSan8l2gxw5D8bCkp4wVEuZTrEnr0?=
+ =?us-ascii?Q?yfC9pm6/73Ap91UMlYu6YMgsPamQUoXN2q4nvref1WM7SqZNxwRg?=
+X-OriginatorOrg: valinux.co.jp
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4de0b75a-c124-44d6-8bc3-08df546c3049
+X-MS-Exchange-CrossTenant-AuthSource: TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:12:55.4526
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: PkyS/Q9XCJ22Bz23HzGY/I0PDH9DKZ0NgBeZDqfUL0FtnmgZGsIaDHpzvbYGuFmBQgumSe/2JWlQ5ujG01EHxg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYWP286MB3648
 
-Add a test where a sibling sleeping in vfork() holds up a TSYNC
-operation:
+On Sun, Dec 06, 2026 at 10:15:01AM +0300, Oguzhan KAYNAK wrote:
+> On Fri, Nov 27, 2026 at 11:05:18AM +0900, Koichiro Den wrote:
+> > This series attempts to fix miscellaneous issues in ntb_transport.
+> 
+> Tested on x86_64/KVM: two guests joined by an emulated NTB device
+> (qemu-ntb [1]), ntb_netdev over ntb_transport, use_dma=0 and 1,
+> ntb-next 0aa2e6bc39f1 with KASAN and lockdep.
+> 
+> Without the series I hit (matched to the patches by their changelogs;
+> the leak and the transport-context use-after-free under patch 15 also
+> checked with patches 1-14 only):
+> - patch 1: debugfs "already exists" on rebind
+> - patch 4: the link_work/link_cleanup deadlock (lockdep + hung task)
+> - patch 10: KASAN in ntb_transport_rxc_db() during unbind
+> - patch 13, step 3-(B): KASAN in ntb_qp_link_down_reset()
+> - patch 15: KASAN in ntb_transport_tx_free_entry() (via the DMA
+>   completion callback), an RX skb leak (below), and a use-after-free
+>   of the transport context in ntb_transport_link_cleanup_work()
+>   during rmmod
+> 
+> The leak: unbinding ntb_transport while ntb_netdev is bound logs
+> "Freeing item from non-empty rx_pend_q" 100 times per unbind.
+> ntb_transport_free() frees the queues before ntb_bus_remove() removes
+> ntb_netdev, and ntb_transport_free_queue() frees the entries but not
+> the skbs ntb_netdev posted, so ntb_netdev cannot take them back with
+> ntb_transport_rx_remove(). SUnreclaim on that side went from 39 MB
+> before the first unbind to 589 MB after 41, about 13 MB per unbind.
+> With patches 1-14 it still grows (39 MB to 309 MB after 19 unbinds);
+> with patch 15 it does not. This is not in the patch 15 changelog;
+> maybe worth a line.
+> 
+> With the series:
+> - patch 1 test and step 3-(B): pass, 11 of 11 runs for 3-(B)
+> - unbind under load: 100 rounds with use_dma=0 (SUnreclaim stays
+>   between 61 and 72 MB), 667 with use_dma=1 (in 10 runs; 3 of them
+>   stopped early on the link-up race below, 2 on a stall of the test
+>   script that has since been fixed)
+> - load/unload churn: 150 rounds with use_dma=0, 100 with use_dma=1
+> - no KASAN, lockdep or hung task report in any of these runs
+> 
+> While testing I also hit an older race, not caused by this series: the
+> link sometimes does not come up after both sides load ntb_transport,
+> when the link cleanup queued at probe time runs after the peer's
+> link-up. I am handling it separately, details and an RFC in [3].
+> 
+> Tests and the failure reports: [2]
+> 
+> [1] https://github.com/oguzhankynk/qemu-ntb
+> [2] https://github.com/oguzhankynk/qemu-ntb/blob/ntb-transport-teardown/docs/transport-teardown.md
+> [3] https://lore.kernel.org/r/20261206070959.8519-1-kaynak.oguzhan0@gmail.com/
+> 
+> Tested-by: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
 
-- the operation waits until the vfork() child exits
-- another process can read /proc/<pid>/stat in the meantime
+Hi Oguzhan,
 
-The second check fails as long as TSYNC holds exec_update_lock.
+Thanks for all the testing!
 
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- tools/testing/selftests/landlock/tsync_test.c | 110 ++++++++++++++++++++++++++
- 1 file changed, 110 insertions(+)
-
-diff --git a/tools/testing/selftests/landlock/tsync_test.c b/tools/testing/selftests/landlock/tsync_test.c
-index 2b53596c986e..7d05fcf27acd 100644
---- a/tools/testing/selftests/landlock/tsync_test.c
-+++ b/tools/testing/selftests/landlock/tsync_test.c
-@@ -6,10 +6,12 @@
-  */
- 
- #define _GNU_SOURCE
-+#include <fcntl.h>
- #include <linux/landlock.h>
- #include <pthread.h>
- #include <signal.h>
- #include <sys/prctl.h>
-+#include <time.h>
- 
- #include "common.h"
- 
-@@ -319,6 +321,114 @@ TEST(tsync_interrupt)
- 	EXPECT_EQ(0, close(ruleset_fd));
- }
- 
-+/* How long a sibling in vfork() holds up a TSYNC operation, in ms. */
-+#define VFORK_STALL_MS 2000
-+
-+static long long now_ms(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return ts.tv_sec * 1000LL + ts.tv_nsec / 1000000;
-+}
-+
-+/*
-+ * Sleeps in vfork() until the child exits; the child signals @data first.
-+ * Closes @data afterwards, so the readers see EOF instead of blocking if
-+ * vfork() or the child's write failed.
-+ */
-+static void *vfork_sibling(void *data)
-+{
-+	const int *ready_fd = data;
-+	const struct timespec stall = {
-+		.tv_sec = VFORK_STALL_MS / 1000,
-+	};
-+	pid_t child;
-+
-+	child = vfork();
-+	if (child == 0) {
-+		/* One for the TSYNC caller and one for the reader. */
-+		if (write(*ready_fd, "..", 2) != 2)
-+			_exit(1);
-+		nanosleep(&stall, NULL);
-+		_exit(0);
-+	}
-+	close(*ready_fd);
-+	if (child > 0)
-+		waitpid(child, NULL, 0);
-+	return NULL;
-+}
-+
-+/*
-+ * A sibling in vfork() holds up a TSYNC operation until its child exits.
-+ * Readers of the process must not have to wait for that.
-+ */
-+TEST(sibling_in_vfork)
-+{
-+	const int ruleset_fd = create_ruleset(_metadata);
-+	long long start, tsync_ms, read_ms;
-+	int ready[2], result[2], status;
-+	pthread_t sibling;
-+	pid_t reader;
-+	char c;
-+
-+	disable_caps(_metadata);
-+
-+	ASSERT_EQ(0, prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0));
-+	ASSERT_EQ(0, pipe2(ready, O_CLOEXEC));
-+	ASSERT_EQ(0, pipe2(result, O_CLOEXEC));
-+
-+	reader = fork();
-+	ASSERT_LE(0, reader);
-+	if (reader == 0) {
-+		char path[64], buf[4096];
-+		int fd;
-+
-+		close(ready[1]);
-+		close(result[0]);
-+
-+		/* Waits for the vfork() child and for the TSYNC call to start. */
-+		if (read(ready[0], &c, 1) != 1)
-+			_exit(1);
-+		usleep(200 * 1000);
-+
-+		snprintf(path, sizeof(path), "/proc/%d/stat", getppid());
-+		start = now_ms();
-+		fd = open(path, O_RDONLY | O_CLOEXEC);
-+		if (fd < 0 || read(fd, buf, sizeof(buf)) <= 0)
-+			_exit(1);
-+		read_ms = now_ms() - start;
-+		if (write(result[1], &read_ms, sizeof(read_ms)) !=
-+		    sizeof(read_ms))
-+			_exit(1);
-+		_exit(0);
-+	}
-+	ASSERT_EQ(0, close(result[1]));
-+
-+	ASSERT_EQ(0, pthread_create(&sibling, NULL, vfork_sibling, &ready[1]));
-+	ASSERT_EQ(1, read(ready[0], &c, 1));
-+
-+	start = now_ms();
-+	EXPECT_EQ(0, landlock_restrict_self(ruleset_fd,
-+					    LANDLOCK_RESTRICT_SELF_TSYNC));
-+	tsync_ms = now_ms() - start;
-+
-+	ASSERT_EQ(sizeof(read_ms), read(result[0], &read_ms, sizeof(read_ms)));
-+	ASSERT_EQ(reader, waitpid(reader, &status, 0));
-+	ASSERT_EQ(1, WIFEXITED(status));
-+	ASSERT_EQ(EXIT_SUCCESS, WEXITSTATUS(status));
-+	ASSERT_EQ(0, pthread_join(sibling, NULL));
-+
-+	/* The TSYNC operation waited for the sibling... */
-+	EXPECT_LE(VFORK_STALL_MS / 2, tsync_ms);
-+	/* ...but reading /proc/<pid>/stat didn't wait for the operation. */
-+	EXPECT_GT(VFORK_STALL_MS / 2, read_ms);
-+
-+	EXPECT_EQ(0, close(ready[0]));
-+	EXPECT_EQ(0, close(result[0]));
-+	EXPECT_EQ(0, close(ruleset_fd));
-+}
-+
- /* clang-format off */
- FIXTURE(tsync_without_ruleset) {};
- /* clang-format on */
-
--- 
-2.53.0
-
+Best regards,
+Koichiro Den
