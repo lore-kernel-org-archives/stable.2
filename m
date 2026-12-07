@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649335;
-	b=G2gmq1PUrcUsMjIVsU+/v3lomtO8yb6fXmXHPXMX2fyA3bbERJyJ77wuNw/g5snoiPjs
-	 6+ekhitkaH8x2LOqjHaWju+tb3cGahVj5eyePdGFZSSxdmQ7gDjoLrUUnxp6vm9kvyB2L
-	 bxW1vqWQqu834WI28YZGFghmTbl5CtDgHDOrXqr3rZscXzwMscUqWso0zbZb+kXzKAqWN
-	 BxFEAOoXD9u1G/PhHGVrRO4WJFOkI9VPrSxQAdY+GJLu5qwLiNp1Er0B5T8SfSMWREUI+
-	 D2SrpUnkDLFFnQeWmmENLXDyHgXwm6jOAnqILEPFXmn7QFHl/BRg6IaoTdAGWMWStCw==
+	t=1796649402;
+	b=rFq1Eb5gAUPt7UU/x1cVbdAjA3zV63SK1nwtZ9n3TMpOT+BRb/QSzU5Fnon7EEL0kjQ4
+	 CcC+IdSyJqdaMTY2X5rdnldlMURAUkXhze6tC24T76WaIDPQThxrZczv7LrUSYADyIhhA
+	 9Qdur8rdeUqne99alYCLmx1UNLM+OOc2gziDhtfyvgZ4VlP02LkVDRacP3SEjAehZnjnN
+	 g63c4AiTljnuVje2dsjJTd53ye3AdwaSsE/QN7Z+u2FMv1Jk12nPucaj9J9hDrnwtZFYs
+	 M32SwQiK0JqmkV/0WfecgbRWJtxQ9/cELp7zIqDjPrTG+LNE7wYI5yncwF5acgLHCHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649402;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=4jogzui069zdbttMvMyiV+3MMlApyFLaNVNB+RbfT1A=;
-	b=WEkiIyqYGYPsx2OHSq7zQ1zISw+ueYdMA+7cdbRlRPM+bSHbSnrO8YqjtF0IMf+RLT4x
-	 laLvS23PJa2aYzLxomCP8toxEaadmNtN7LrYn2Ze64drSCuDkAD8kGrS0a2kzxsTJk6J/
-	 cCYnzJnrnpFwOmjvXJtOP+mFzKjGSXNCwK9DtweV/ojzZ8yNNsdqMPz7pIiVbHFJOqny2
-	 uq2gUFCcgqi6jbmzfEZ6AcGojpUs7AkXxUSAODztIHN7Mw6l4QKrwydmqWDaJ5jp5eJ9P
-	 nFF+wjabsmKt+It65V+iR/o8ezMzkszVcMAeL/Mh+Q2rFKe3LB1eeN602BdrtO9dPGg==
+	bh=3SdBodaznNbeYV+kGzQqsqZwVQ3/dKH6qOXleNa3pWQ=;
+	b=OpkQsn2YSEAbtUqzUcfVu4aebGGH2ZykoegvDjawRzsEV/iJ0syyr+txWqzOiQJwpMYV
+	 gR8+8Utc4FERFzapmhJd9wX5O01K8cKPwbFF8FNjyUAHRN5nKNIb/ANOeVl01+mlehqSW
+	 CKXllGqIYWJVAqGmSgUan1nAeCY+ebkBnMqwwFoWxb2QMMOvaTig2nDEmU9rIBQSwncrR
+	 fOGDC4VZKzXnR69/AIfAMK+bsU7rx3YDSEod7sSMIJoFH5TCiMS8JfBXcYO92r9IvV3KU
+	 0/IwjwWaGDRb12v18p34KPTQ18sXcwf7Zdlm3GY9qOQozWTREC5k1WwZVp7yf3ClLkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YdAEtGRr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=psrGUrg0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28DC3606A31F
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:15:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41345606A31F
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:16:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YdAEtGRr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C5331F00936;
-	Mon,  7 Dec 2026 13:15:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=psrGUrg0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59D251F0093B;
+	Mon,  7 Dec 2026 13:16:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649335;
-	bh=4jogzui069zdbttMvMyiV+3MMlApyFLaNVNB+RbfT1A=;
+	s=korg; t=1796649401;
+	bh=3SdBodaznNbeYV+kGzQqsqZwVQ3/dKH6qOXleNa3pWQ=;
 	h=Subject:To:Cc:From:Date;
-	b=YdAEtGRrwzxGSMHhzv0nkaAQOct0/NrJ2iuzMHf5VqGzTE06k2qy5ra13uPOY96U7
-	 ZKPbzDlUXEt6Y44uL1ngjQeQOKzRcI2X6YhNwgapGySclpiIIoD75JzK/gzE5IWjRL
-	 4KS97rMAnLVLTiZITPng8N4585pMkskeH4wuDaTg=
-Subject: FAILED: patch "[PATCH] net: initialize sk_peer_lock in cloned sockets" failed to apply to 6.1-stable tree
-To: bsdhenrymartin@gmail.com,edumazet@kernel.org,kuba@kernel.org,kuniyu@google.com
+	b=psrGUrg0qbZzGRURG7D7yoIReXh78r3Kj0BFEHTaN5zLfxmrP4oIu5We+SJVmTaKZ
+	 mAQETiR7+eHooYbJ5SLrtmptebsXRN3vsJiSZ1DFWLZlfYfWQlGLRSNZYJISrd0L46
+	 0FcwGjrUMcJ8zspHDgStpenBQCEivVU3by/yoluI=
+Subject: FAILED: patch "[PATCH] net: hinic: Don't fail probe when firmware lacks" failed to apply to 6.12-stable tree
+To: ruanjinjie@huawei.com,pabeni@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:15:21 +0900
-Message-ID: <2026120721-acts-empower-2223@gregkh>
+Date: Mon, 07 Dec 2026 22:16:39 +0900
+Message-ID: <2026120739-sincere-unloved-6a28@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x ff73a2bb558f1279aa7d9c83285f93d2d644e558
+git cherry-pick -x c712df600d056cc35ef7621e43c8e12513bae886
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120721-acts-empower-2223@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120739-sincere-unloved-6a28@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,44 +79,97 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From ff73a2bb558f1279aa7d9c83285f93d2d644e558 Mon Sep 17 00:00:00 2001
-From: Henry Martin <bsdhenrymartin@gmail.com>
-Date: Wed, 18 Nov 2026 18:17:52 +0800
-Subject: [PATCH] net: initialize sk_peer_lock in cloned sockets
+From c712df600d056cc35ef7621e43c8e12513bae886 Mon Sep 17 00:00:00 2001
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+Date: Tue, 24 Nov 2026 11:09:45 +0800
+Subject: [PATCH] net: hinic: Don't fail probe when firmware lacks
+ rx-vlan-filter
 
-sock_copy() clones a struct sock with two memcpys that both include
-sk_peer_lock.  sk_clone() re-initializes sk_lock, but nothing resets
-sk_peer_lock, so a clone created while the parent's sk_peer_lock is held
-inherits the lock in the locked state.
+nic_dev_init() calls set_features() with force_change set, so it
+unconditionally sends HINIC_PORT_CMD_SET_VLAN_FILTER because
+NETIF_F_HW_VLAN_CTAG_FILTER is advertised.  Firmware that predates
+rx-vlan-filter support answers with HINIC_MGMT_CMD_UNSUPPORTED (0xff).
 
-The first getsockopt(SO_PEERCRED) on such a child spins forever in
-queued_spin_lock_slowpath().  spin_lock() disables preemption, so the
-task never schedules and its CPU stops reporting quiescent states; RCU
-grace periods then stop and callers of synchronize_rcu(), such as
-expand_files() from accept(), hang.
+set_features() treats that as fatal: it folds it into err and returns
+-EIO, so nic_dev_init() bails out and the only visible symptom is
 
-Initialize sk_peer_lock explicitly for the clone.
+	hinic 0000:29:00.0: Failed to initialize NIC device
+	hinic 0000:29:00.0: probe with driver hinic failed with error -5
 
-This issue was discovered by Tencent CodeBuddy Security.
+although nothing is actually broken.  The bit is not in hw_features
+either, so ethtool cannot turn it off.
 
-Fixes: 35306eb23814 ("af_unix: fix races in sk_peer_pid and sk_peer_cred accesses")
+Keep the feature advertised and let the probe succeed.
+
+Also make hinic_set_vlan_fliter() trust the reply status only once the
+command has been delivered and a full reply has come back.  On a send
+error or a timeout nothing is written to buf_out, so the status read back
+is stale stack contents, and a stray 0xff would now be mistaken for
+"firmware does not support this" instead of failing the probe.
+
+Fixes: 2acf960e3be6 ("net: hinic: Add support for configuration of rx-vlan-filter by ethtool")
 Cc: stable@vger.kernel.org
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261118101752.1989502-1-bsdhenrymartin@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Link: https://patch.msgid.link/20261124030946.1229396-2-ruanjinjie@huawei.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 
-diff --git a/net/core/sock.c b/net/core/sock.c
-index 74a00a5e2d11..5675053625e6 100644
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -2547,6 +2547,7 @@ struct sock *sk_clone(const struct sock *sk, const gfp_t priority,
+diff --git a/drivers/net/ethernet/huawei/hinic/hinic_main.c b/drivers/net/ethernet/huawei/hinic/hinic_main.c
+index 34ed5ea9e46e..3c5d5c7de307 100644
+--- a/drivers/net/ethernet/huawei/hinic/hinic_main.c
++++ b/drivers/net/ethernet/huawei/hinic/hinic_main.c
+@@ -1098,9 +1098,12 @@ static int set_features(struct hinic_dev *nic_dev,
+ 		ret = hinic_set_vlan_fliter(nic_dev,
+ 					    !!(features &
+ 					       NETIF_F_HW_VLAN_CTAG_FILTER));
+-		if (ret) {
++		if (ret && ret != HINIC_MGMT_CMD_UNSUPPORTED) {
+ 			err = ret;
+ 			failed_features |= NETIF_F_HW_VLAN_CTAG_FILTER;
++		} else if (ret) {
++			dev_info(&nic_dev->hwdev->hwif->pdev->dev,
++				 "Firmware does not support rx-vlan-filter, feature left enabled\n");
+ 		}
+ 	}
  
- 	sk_node_init(&newsk->sk_node);
- 	sock_lock_init(newsk);
-+	spin_lock_init(&newsk->sk_peer_lock);
+diff --git a/drivers/net/ethernet/huawei/hinic/hinic_port.c b/drivers/net/ethernet/huawei/hinic/hinic_port.c
+index 7bb6eb2a8917..ad271d7aa52b 100644
+--- a/drivers/net/ethernet/huawei/hinic/hinic_port.c
++++ b/drivers/net/ethernet/huawei/hinic/hinic_port.c
+@@ -462,19 +462,25 @@ int hinic_set_vlan_fliter(struct hinic_dev *nic_dev, u32 en)
+ 	err = hinic_port_msg_cmd(hwdev, HINIC_PORT_CMD_SET_VLAN_FILTER,
+ 				 &vlan_filter, sizeof(vlan_filter),
+ 				 &vlan_filter, &out_size);
+-	if (vlan_filter.status == HINIC_MGMT_CMD_UNSUPPORTED) {
+-		err = HINIC_MGMT_CMD_UNSUPPORTED;
+-	} else if ((err == HINIC_MBOX_VF_CMD_ERROR) &&
+-			   HINIC_IS_VF(hwif)) {
+-		err = HINIC_MGMT_CMD_UNSUPPORTED;
+-	} else if (err || !out_size || vlan_filter.status) {
+-		dev_err(&pdev->dev,
+-			"Failed to set vlan filter, err: %d, status: 0x%x, out size: 0x%x\n",
+-			err, vlan_filter.status, out_size);
+-		err = -EINVAL;
++	if (err == HINIC_MBOX_VF_CMD_ERROR && HINIC_IS_VF(hwif))
++		return HINIC_MGMT_CMD_UNSUPPORTED;
++
++	if (err || !out_size) {
++		dev_err(&pdev->dev, "Failed to set vlan filter, err: %d, out size: 0x%x\n",
++			err, out_size);
++		return -EINVAL;
+ 	}
  
- 	if (lock)
- 		bh_lock_sock(newsk);
+-	return err;
++	if (vlan_filter.status == HINIC_MGMT_CMD_UNSUPPORTED)
++		return HINIC_MGMT_CMD_UNSUPPORTED;
++
++	if (vlan_filter.status) {
++		dev_err(&pdev->dev, "Failed to set vlan filter, status: 0x%x\n",
++			vlan_filter.status);
++		return -EINVAL;
++	}
++
++	return 0;
+ }
+ 
+ int hinic_set_max_qnum(struct hinic_dev *nic_dev, u8 num_rqs)
 
