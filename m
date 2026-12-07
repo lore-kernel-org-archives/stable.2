@@ -1,81 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648519;
-	b=NTM+JDCqUw2Il3RtofoWR1cnfNabfRsHDPZTrcIhBqIAaolwUctb20Eo+77KfE8OZQrq
-	 /XYbRwDrpOtsg6Ift0bjbl3cWeyGH7dWBozQEY/dnmBQITDjpGI0QsklibliN13B16WwD
-	 op8Dbo/XBexAdUzoSHy/0nMOUltyfMwD9Vwt/OKp6Dpw5QfptMv4HvmdHOd8Ah3yos6bb
-	 uHkac+LroK4wYJN5voj4oprlcUjtXRIJ1wi4pPFmBtWKnA6Sf9pxoTuvPxL3thPsXcpKQ
-	 YzqyeL5ec9u9amjkgXILokIgt7QEvZAhyN5lLcPcuIgpU7ndP5ZPRkx9eUDrUL9uLCQ==
+	t=1796648664;
+	b=LQVU39jyYOKAuMpavYFNexZaV4iht3tQ2NlkLdJjSrpis4RsTlGGZF01NfeuK6iXni5y
+	 oNu/ZX39QlI8T7KBftS0RqeQn/EV7zWapA4lXbX+QuhlZhJ2ZfQFoCN3YQ6HxhItwuZL2
+	 5yqmylesS8YlT+C+YhH5Lo43B0L3tzoHem56IOpUu6jmSS5hg2+caKwFtzQK15UimrGAd
+	 drYPAKZn3RR96AzBEk/WxLenrNGZhB6H70aXcjlLR5VJxVnmylQM5ZzDNT4fNuZcAA16z
+	 k5+fQVorgCNo9X+tLVSwNk5DNfhRnNBBY870v6JVXEbYXovivSotkeoHkTSQSNnq3XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648519;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=YvmzW1AKbIitbY4s8oJGdS6oIqQ4h81zPlAQH1XghDo=;
-	b=WxEiA3gNiJrDg5nPIVmgZsYQfpoaKAnIuV9qbzXO8VuicjDLNLPL8o9fSjsYe4cjTCA8
-	 2xm/a/49zO9GQ71JdYqXefFdQEpwwln/gAKlY6dJcv+EtcQKPxFZckdX9XEwBdMWJx3wn
-	 ND8WIuRI7bY7S433Ckl3OQ5/jnW+9DzTCW0J4zKINtw+Q68S73DHOgPQ454tD51qOpN4A
-	 pCgP+k5p8bdVCf4YWgGLRot38EcwkyjZNGaEbt/kL3q/5sVTqTQPjeq3MAqqaRpdfocLC
-	 n3fjWpkuYuxBERT3Iuw4GWnuQgf/l4mqeYyz7/+qECBSNoJuaScsa+eTdK9ldglxB+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648664;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2X8WEDS2mINyQmQRqRdseboy4Kv6j+LFtaOZ7VTs0qc=;
+	b=cJXj3bgWjhKPtL+mu29fCRRNasH5w4HL+htjzJh7kl3YGDjock9b/dzg1oPEclF3CJAu
+	 jR8EhIi9iJRG/JYE9+4uNDU8Rvfm+QW4IvdP6QWdLomCI0wqThvvjRODfvaBZnfqex1MH
+	 vWJ61L7+LvEVYnvhOzNnBxuh6HNrjN0fwy9p/5mEOpJlCy9Y7h3W4VbySLuMu3LIAOT07
+	 1NGxdfpihynp4uSyrB/7Y5YZySv8GOsRHQKyahxuGrH0gb9DfYMR4dbv2srPomtzDoaoV
+	 lvsDpIbHJA7mAwx1Pb+slJVENK86taHrGggh3QtvwEr0mB9+2I5Tu2lFnC7fIvwGgkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EdGEniab;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IUXhBlLQ;
+	arc=none smtp.remote-ip=115.124.30.99
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF798606A31D;
-	Mon,  7 Dec 2026 13:01:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF798606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59BF0606A321;
+	Mon,  7 Dec 2026 13:04:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59BF0606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EdGEniab
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796648519; x=1828184519;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=YvmzW1AKbIitbY4s8oJGdS6oIqQ4h81zPlAQH1XghDo=;
-  b=EdGEniab+oNsL1gHiYENm5HLig9Uy4OxQabL28jXy4ithg5IY23hnIG6
-   fS23K35CArJhek/MYtPXY7yXyn4TFv6r/qmAgD+vRLR3Wdp21X+yEos1u
-   BYMgGdRtuA8kjHpbwTSeBPTBXoyBiRP9xtcwRywSP8JYQ13/88ZALIdEQ
-   RCJd0X9BpcYCytmoCd5OnaD6uCF4ZBjoLKmDCna35ttpmIiWB1WmKhXeT
-   g3RfV3Ma4LWuGKe1mL25wPiFnTw3u6z+vbDzOvlknpnHFrvN5yd7CF2FG
-   pFBevp1IgfCLZWRqgmSoH0xwypQ6Kz+EESgpW8Xw4eJnV37DCqm+F6DK+
-   A==;
-X-CSE-ConnectionGUID: 0kRdslgqSX+GH2y6358MzA==
-X-CSE-MsgGUID: ZpYCDtO5Rj+08aztsNDtDw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5447331"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5447331"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:01:42 -0800
-X-CSE-ConnectionGUID: +Lr51EXFRoeWZlfq2k9SXQ==
-X-CSE-MsgGUID: fSmEmQmDRSKgbAOFGvAqcw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14714373"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.228])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:01:40 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with SMTP id 3D94511F8C5;
-	Mon, 07 Dec 2026 15:01:38 +0200 (EET)
-Date: Mon, 7 Dec 2026 15:01:38 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: yusuhao <ryusoohow@gmail.com>
-Cc: Bingbu Cao <bingbu.cao@amd.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Tomasz Figa <tfiga@chromium.org>,
-	Qingwu Zhang <qingwu.zhang@intel.com>, linux-media@vger.kernel.org,
-	stable@vger.kernel.org, yusuhao <2025461029@korea.edu>
-Subject: Re: [PATCH] media: ov2740: release OTP buffer after NVMEM removal
-Message-ID: <axauMmPpvliIKysF@kekkonen.localdomain>
-References: <179646974929.118577.2587417512317364517@gmail.com>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IUXhBlLQ
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796648658; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=2X8WEDS2mINyQmQRqRdseboy4Kv6j+LFtaOZ7VTs0qc=;
+	b=IUXhBlLQTR8NRz95HTFZWfz9ROn+dOXa0yHBBjjZmHiJhQyleGHqpcUbCv+TNOqwUQeUSDHWtvcuLMKzMBh4Oy++is6dlKYIH0fYilQz3qQXyZQMQThupE1O+zJv/UYeed56jtW060on+/kp+IR/5uovWmi/qVjaW62F0X7RNiE=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R741e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XGWrzHT_1796648656;
+Received: from 30.221.146.93(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGWrzHT_1796648656 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 07 Dec 2026 21:04:17 +0800
+Message-ID: <8f70b29f-b350-4ee6-a1c4-bdf9fa796df3@linux.alibaba.com>
+Date: Mon, 7 Dec 2026 21:04:16 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,36 +53,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179646974929.118577.2587417512317364517@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ocfs2: do not reject an inline punch that ends past the
+ inline area
+To: Hengyu Liang <hengyul@cs.unc.edu>
+Cc: Heming Zhao <heming.zhao@suse.com>, Mark Fasheh <mark@fasheh.com>,
+ Joel Becker <jlbec@evilplan.org>, Andrew Morton <akpm@linux-foundation.org>,
+ Edward Adam Davis <eadavis@qq.com>, ocfs2-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261207051500.949104-1-hengyul@cs.unc.edu>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <20261207051500.949104-1-hengyul@cs.unc.edu>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi,
 
-On Sat, Dec 05, 2026 at 11:22:29AM +0000, yusuhao wrote:
-> From: yusuhao <2025461029@korea.edu>
-> 
-> The OTP buffer is allocated on the first NVMEM read and retained as a
-> cache.  It is allocated with kzalloc(), while the containing nvm_data
-> structure is managed by devres, so the buffer is not released when the
-> sensor is removed.
-> 
-> Register a devres action before registering the NVMEM device.  Devres
-> releases actions in reverse order, so the NVMEM device is unregistered
-> before the cached buffer is freed.
-> 
-> An AI assistant found this leak and drafted the fix.
 
-You'll also need to review the output before posting a patch.
-
+On 12/7/26 1:15 PM, Hengyu Liang wrote:
+> Commit bc0a2f3a73fc ("ocfs2: pass u64 to ocfs2_truncate_inline maybe
+> overflow") made ocfs2_remove_inode_range() return -EINVAL when the range
+> ends past the inline capacity of the inode. However, the data of an inline
+> file ends at i_size, and a range past that is normal. It works on extent
+> files and on the other filesystems.
 > 
-> Fixes: 798f1a6b0efc ("media: ov2740: only do OTP data read on demand from user")
+> As of now, fallocate(FALLOC_FL_PUNCH_HOLE) and madvise(MADV_REMOVE) of a
+> block or more on a small file fail with EINVAL and leave the data as it is.
+> 
+> The issue can be reproduced on a default 4K volume with:
+> 
+>     xfs_io -f -c "pwrite 0 3000" -c "fpunch 1000 4096" /mnt/f
+> 
+> Before that commit, the call returns 0 and zeroes 2000 bytes. After that
+> commit, it returns EINVAL.
+> 
+> This patch limits the range to i_size and returns early when nothing is
+> left. Both ends then fit in the unsigned int arguments of
+> ocfs2_truncate_inline(), so the syzbot issue stays fixed. i_size of an
+> inline inode is already checked against id_count when the inode is read.
+> 
+
+So it depends on 1524af3685b3, right?
+
+But 1524af3685b3 lands on 7.0, while is newer than the "Fixes" commit
+bc0a2f3a73fc. So if LTS maintainer backports this onto a old kernel
+without 1524af3685b3, it seems unsafe.
+
+So either:
+1. Declare the prerequisite, e.g. mark the Cc stable kernel version
+which has the 1524af3685b3 backported.
+2. Make it self-safe, bound by id_count as well, e.g. 
+min3(byte_start + byte_len, i_size, id_count).
+
+Thanks,
+Joseph
+
+> Fixes: bc0a2f3a73fc ("ocfs2: pass u64 to ocfs2_truncate_inline maybe overflow")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: yusuhao <2025461029@korea.edu>
+> Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
+> ---
+>  fs/ocfs2/file.c | 11 +++++------
+>  1 file changed, 5 insertions(+), 6 deletions(-)
+> 
+> diff --git a/fs/ocfs2/file.c b/fs/ocfs2/file.c
+> index 82c88fa8e98f..08f701b3f34f 100644
+> --- a/fs/ocfs2/file.c
+> +++ b/fs/ocfs2/file.c
+> @@ -1824,16 +1824,15 @@ int ocfs2_remove_inode_range(struct inode *inode,
+>  		return 0;
+>  
+>  	if (OCFS2_I(inode)->ip_dyn_features & OCFS2_INLINE_DATA_FL) {
+> -		int id_count = ocfs2_max_inline_data_with_xattr(inode->i_sb, di);
+> +		u64 byte_end = min_t(u64, byte_start + byte_len,
+> +				     i_size_read(inode));
+>  
+> -		if (byte_start > id_count || byte_start + byte_len > id_count) {
+> -			ret = -EINVAL;
+> -			mlog_errno(ret);
+> +		/* Both fit in the unsigned int of ocfs2_truncate_inline(). */
+> +		if (byte_start >= byte_end)
+>  			goto out;
+> -		}
+>  
+>  		ret = ocfs2_truncate_inline(inode, di_bh, byte_start,
+> -					    byte_start + byte_len, 0);
+> +					    byte_end, 0);
+>  		if (ret) {
+>  			mlog_errno(ret);
+>  			goto out;
 
-Is that how your name is spelled?
-
--- 
-Regards,
-
-Sakari Ailus
