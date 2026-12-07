@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650849;
-	b=ML9FMZ13rzMtimYfx53aJyHNLTBEpS+46bpQLhAJ4WIQ/Zw6G7k3VwXupqeC2qykxLYv
-	 Vn2cnhNeuKSNw8eOIFXt3ol8pu+9HTZ5H0BOaGHap1nFfJUm1HLVbkicLLWhO8I1b45kG
-	 +iAhxGRLd1LOtN+gWHHLd8Q9a6LbuWlIgsOABS1suTv6gpCu1scDOS/03WKm0SojQ207Q
-	 wWWb5WwAEzXQ5h05CLkRqdz/YSCWoKCImuqaXJxoQPOZdCIwPb6ku6pE2Vs71zg89haVS
-	 WVpspkxjFYWmVNVFNaHU9S7fwA43AksIgjCTVxDy/1pL3pifUQsqqsq2/oSzaKDo4/Q==
+	t=1796650856;
+	b=vVsKxAsHUjrge5y1R+ZU9qX9umlelYgzrxiGAf5mkPF9XiIbPHtruvbtfYMnUrpNH9g2
+	 C4Z/ZTbHgI9Dtx5RsrgaQmvBt45UVaKC0PYabW6KkjmZyPyfwnkRCa+3ma1D7iLeSZPpv
+	 FP2+D5AmBJqYv+qwwNBH6YJ6v/yn0rEGwk3PaMKxUkjSBIAQofjnsIWs2vnQf3eXzFUiw
+	 7lcA5Y7TKtFTXB4Q6ekhMlzAJKALxapX/LstIv/2y0ieRl6nMxcHgnLm45QBrLVIv1T2e
+	 Vsm2AgEeje4jEZ3egtmIRiv9ogiMCajArJJqc5SMVYFHnemV2T9PtxsSEhkcOQp8dBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650856;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=JHQElI0Fc0i1IHlzJ+zAn4sRyiRHDfitd5jFDd6Pcug=;
-	b=K5FlXFjWPZ1rw5Tb3p0zuuPYY2+S9RfPYc/JYk2o1vAgjeQ0Z18kwlaJ9/6s3Bx73ybf
-	 wUaIrndoIHlFBgg7vtPyCLYR5H7k60RtT4t16CuP4vvo40ajOuRRMSfwbUZ0rKjThcpLJ
-	 mvYNUR6J+AgZGGZL/85w/YG598HMMTy0VuUlrEtJ12v9ESUdYhvu5O5MUGBME2coyAhgg
-	 2kT65/9mhJ0clzrgh37ro8bosYipHAFe0ryVtiu8MMHpFr6zAQxh2SrFfqaCKWucHkpF4
-	 6r5xaSIP0rP4SX1wE5GXkFFUqnGHwwpvGHo8Vr+bjeXneeoeJoWhWJrygG4eAqGPlXw==
+	bh=cEuwPwG6rsrQywvmKX6oGkftxjWdKrkK7G4PIdxWcF4=;
+	b=uTxuD/ZKgKuoNLpYUx8HaKI8sA3SdWQQn/dq7wJE46VGvGCYTM+gVbhtCUQLyJKvk8c1
+	 AVB8aCfFls5NvzpHqWWGdp/VeiCTky3outmqeSYrDx619e4HSDl/yn/cO2LbLOKhILWSH
+	 Pi6yQdn7Tvw84hycPNkZCrQO6Nr0y/Bzz5CPyhgq+dxjxysmPYcTx+XpLdxWRpCYd4NIb
+	 mn7OEPH9/y+cqwJm6DV1ngQGMH5St8Mww5Kt2B/QHVhZaq12aXZF4bTnNiWjC4H4mBhz/
+	 Y+VLdhSLROVqcNd8t6/F39dy0hqp3glowWeSsFnbEz/ae3DTRA6LcNgtC3l8wjQIKyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuWznAv7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPirjG+W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8AB6606A68F;
-	Mon,  7 Dec 2026 13:40:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2839F606A68A;
+	Mon,  7 Dec 2026 13:40:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuWznAv7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE0AF1F00A07;
-	Mon,  7 Dec 2026 13:40:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPirjG+W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AE851F00A11;
+	Mon,  7 Dec 2026 13:40:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796650849;
-	bh=JHQElI0Fc0i1IHlzJ+zAn4sRyiRHDfitd5jFDd6Pcug=;
+	s=k20260515; t=1796650856;
+	bh=cEuwPwG6rsrQywvmKX6oGkftxjWdKrkK7G4PIdxWcF4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WuWznAv7d3Om2MEQJs4ky3/C343ur2nuzVzDjOzlYq+5xryTJ0zGUIuifkwMEBxIn
-	 osiXKZiQJoW6yPgFwLi7rLhPDdd+raB4iTnMi+FkT5UFaZLGh7/1aYTIBuUwieV5Vt
-	 njviAcF4EFE3N6tzUIFIJnvnLUTknonMxWa+dlkyWHLSHozAubAjNX3CAo49PdqnJa
-	 oU3gYt5jmMsAZfu4ajaQPZ85XZo9cgc17cCCcDrEQMkJzTKo4VKZnjfXBvHTkjdsY+
-	 yqi/g1omQcD1bsaEgW8v5hpGrqrfvF99OHr2U1pUFgJ2JNg+y6tZEBgc46itTcOpJ4
-	 Ds2l2W0RRWalg==
+	b=lPirjG+WL0DbUjOFI5qf1famqL0NISfQRaDCETTzHVFbKOpn4H2TtTHWR72ky+p8m
+	 LS1SP1XoVSbSwWnEg5MqNvH6EXjNO2W4gxLFp6J6dmakrmOj9YiFjfF99IeuHcKrUq
+	 IXSvW0zNd4VDu/xrpDwnIbfFO6vNAyxgGdv3N2RPAVPxN4IwM+JrOgRS/RoLdRS1AD
+	 1VHeHsRIgpbbxohvp/pARoL73WUD+fBBYFHncDqTRtVamShneb8uyFHIkQ3EFsO645
+	 byuyrlVg0AedVpP60bLKGGhloyLoLNntL+avf6hg6mUgIP2TfYcZEt6dRQVezkiF5V
+	 0OxandY85TKsQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Miquel Raynal <miquel.raynal@bootlin.com>,
 	Richard Weinberger <richard@nod.at>,
 	Vignesh Raghavendra <vigneshr@ti.com>,
-	Guennadi Liakhovetski <g.liakhovetski@gmx.de>,
-	Bastian Hecht <hechtb@googlemail.com>,
+	Vipin Kumar <vipin.kumar@st.com>,
+	Viresh Kumar <vireshk@kernel.org>,
 	Artem Bityutskiy <artem.bityutskiy@linux.intel.com>,
+	David Woodhouse <David.Woodhouse@intel.com>,
 	linux-mtd@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 08/10] mtd: rawnand: sh_flctl: Fix DMA unmap on mapping and prep errors
-Date: Mon,  7 Dec 2026 13:39:01 +0000
-Message-ID: <20261207133948.3527519-9-lee@kernel.org>
+Subject: [PATCH 09/10] mtd: rawnand: fsmc: Reinitialise completion and sync DMA on timeout
+Date: Mon,  7 Dec 2026 13:39:02 +0000
+Message-ID: <20261207133948.3527519-10-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207133948.3527519-1-lee@kernel.org>
 References: <20261207133948.3527519-1-lee@kernel.org>
@@ -67,61 +68,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In flctl_dma_fifo0_transfer(), a dma_map_single() failure falls into
-the else branch, releases the DMA channels, and jumps to out where
-dma_unmap_single() is called on DMA_MAPPING_ERROR.  Likewise, a
-dmaengine_prep_slave_single() failure releases the DMA channels before
-dma_unmap_single() uses dma_dev.
+host->dma_access_complete is initialised once during probe and never
+reinitialised in dma_xfer(), and timeouts call the asynchronous
+dmaengine_terminate_all().  A late completion callback after a timeout
+can leave dma_access_complete signalled so the next dma_xfer() returns
+immediately and unmaps an active DMA buffer.
 
-Return early without unmapping on dma_mapping_error(), and unmap the
-buffer before calling flctl_release_dma() when descriptor preparation
-fails.
+Call reinit_completion(&host->dma_access_complete) before preparing each
+transfer and use dmaengine_terminate_sync() on timeout.
 
-Fixes: 83738d87e3a0 ("mtd: sh_flctl: Add DMA capabilty")
-Closes: https://sashiko.dev/#/bug/linux-4343bc24-eaed-4c6c-933c-ae63803fc8a5
+Fixes: 4774fb0a48aa ("mtd: nand/fsmc: Add DMA support")
+Closes: https://sashiko.dev/#/bug/linux-836e69de-023a-4bd2-8b41-03e05feb8137
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/mtd/nand/raw/sh_flctl.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ drivers/mtd/nand/raw/fsmc_nand.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/mtd/nand/raw/sh_flctl.c b/drivers/mtd/nand/raw/sh_flctl.c
-index 9e209ae8c25c..4abfcac3b3c5 100644
---- a/drivers/mtd/nand/raw/sh_flctl.c
-+++ b/drivers/mtd/nand/raw/sh_flctl.c
-@@ -397,10 +397,15 @@ static int flctl_dma_fifo0_transfer(struct sh_flctl *flctl, unsigned long *buf,
- 
- 	dma_dev = dmaengine_get_dma_device(chan);
- 	dma_addr = dma_map_single(dma_dev, buf, len, dir);
-+	if (dma_mapping_error(dma_dev, dma_addr)) {
-+		flctl_release_dma(flctl);
-+		dev_warn(&flctl->pdev->dev,
-+			 "DMA mapping failed, falling back to PIO\n");
-+		return -EIO;
-+	}
- 
--	if (!dma_mapping_error(dma_dev, dma_addr))
--		desc = dmaengine_prep_slave_single(chan, dma_addr, len,
--			tr_dir, DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
-+	desc = dmaengine_prep_slave_single(chan, dma_addr, len, tr_dir,
-+					   DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
- 
- 	if (desc) {
- 		reinit_completion(&flctl->dma_complete);
-@@ -422,11 +427,11 @@ static int flctl_dma_fifo0_transfer(struct sh_flctl *flctl, unsigned long *buf,
- 		dma_async_issue_pending(chan);
- 	} else {
- 		/* DMA failed, fall back to PIO */
-+		dma_unmap_single(dma_dev, dma_addr, len, dir);
- 		flctl_release_dma(flctl);
- 		dev_warn(&flctl->pdev->dev,
- 			 "DMA failed, falling back to PIO\n");
--		ret = -EIO;
--		goto out;
-+		return -EIO;
+diff --git a/drivers/mtd/nand/raw/fsmc_nand.c b/drivers/mtd/nand/raw/fsmc_nand.c
+index 31db23593ff2..4d58ed7ad809 100644
+--- a/drivers/mtd/nand/raw/fsmc_nand.c
++++ b/drivers/mtd/nand/raw/fsmc_nand.c
+@@ -514,6 +514,8 @@ static int dma_xfer(struct fsmc_nand_data *host, void *buffer, int len,
+ 		dma_dst = dma_addr;
  	}
  
- 	time_left =
++	reinit_completion(&host->dma_access_complete);
++
+ 	tx = dmaengine_prep_dma_memcpy(chan, dma_dst, dma_src, len, flags);
+ 	if (!tx) {
+ 		dev_err(host->dev, "device_prep_dma_memcpy error\n");
+@@ -537,7 +539,7 @@ static int dma_xfer(struct fsmc_nand_data *host, void *buffer, int len,
+ 	wait_for_completion_timeout(&host->dma_access_complete,
+ 				    msecs_to_jiffies(3000));
+ 	if (time_left == 0) {
+-		dmaengine_terminate_all(chan);
++		dmaengine_terminate_sync(chan);
+ 		dev_err(host->dev, "wait_for_completion_timeout\n");
+ 		ret = -ETIMEDOUT;
+ 		goto unmap_dma;
 -- 
 2.56.1.915.g69d5ec7298-goog
 
