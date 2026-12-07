@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655290;
-	b=YOPSZ2RkGuGDeYBE3evyL5uwaMqQTVctDsR9XcKxrh49FOKN3v7KjmR6lvwxXUpqKuVa
-	 i63L4IfnZfU4gcLRGnrIThVdhuRb+5Ry8SUoXxk9AT0tTZ13nE59Ty/rmvQL9jhEoExRh
-	 LBPINJ8XgCYYqQM+hhXvqxMjR4cY1YFWZ+MvfJ1oN9ZBxieC2k4gCkehCWBFCXl9vVZ84
-	 caXC7YS0/E8Yuhgstyx0L51/uSLxCWaEwsNwsayylOcmBswzVeUpJO9cXRQrEYq1H1rFf
-	 PvdtlulKcuujSSy+j186lKDkFnTe5IZeOwInbvKMcc0ZQ/cRRs8GVfbGd2da/vZmGhg==
+	t=1796655296;
+	b=NhQC1voLhCDkSrAt8dYplC++df4YfV/gwBMJuL81f3UeErW72eRUXNFnPrY9/+OkTjgV
+	 hn8Q+Wv0QF1NlE2tEffNGg2bU7MkC9/OUcJDZdEYWpi1jYkgz0fzgnlPj92NtJ6IKQzTR
+	 iEjYvJGrH3wFAyC/cPQ5pioPcU7yTLTYnIGuwkGy/U0pHwPc8KnJv093RkNrHCXGjB9Al
+	 uPzlN57z5GQ/g+0sPw/exDiov4TAl/P+xZLYLeV3hvP8+MbA7vfy2w0xQKSUn+xg+WcKJ
+	 LMJeYfrUeLv/HwrMv4axhpwXT7m/tyr39LacCxlbdgZbKfBD7qNFagJzh5IEWUAcw9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655290;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655296;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=9iwqH2Anuu933Y9yBKu1dTsvByLWh5zcXfvBDjr4W7w=;
-	b=q+RCilZ2X3jRewF0jDbUqIIVkORhIPErMQLuo/l8vuL9N/LylaZdScidBovrchuZehzU
-	 utj7T5SadhqYEpquzc8hw4I610OZkRw0ivL43c20DiXYr1Z6VWHNpIa2W/rxWQsWk0ofn
-	 RTfmbJENgmgXxDsUZSI7UjB9/Q9hjZ/+7uyI4/mR57fs2ohf0y3LvmfI8Lwtci6cfNy11
-	 iVjurFPvMDbwCvA1COeK5t5rfZswWTrB4UP+YgvkF3VP0x7ISbONw+EqDF90gYnb3Si49
-	 3bbwpnbdcwPlboWKczA85LLhZqU4SxPnyAhx88sQAph1Hw8fbC4YjqP3TNyYvtN0M3w==
+	bh=Lx2vX6kfGoYCoo4BQT0zBNBTdeGRXUv3BLj7fC+Kpqg=;
+	b=q6uK2r5MajrUlQ0aF3rtwReNdWsU2aHX0GhtD27Mh6pglIaTCa3pJ72W+YoF9TEDUryM
+	 gN/Us2njT1LZ+VkxaVIZN5JVxrFaizEaYyaBe1eJtNI4UpHfEcr53gx1T/xnsysYJpyvd
+	 T0qoM505ns4EqkfuJziViyXQMXEhUtz/hQnEZ0+Z/e1e+IXQ6cpDOHESk3pXKZo3ULhG3
+	 TBaoL0cr4k4bJ00WAlsKrCIAQudvF9zEIoIWYP60n+zRtJMvzhrPei9wWKyS1Mz+yKjHP
+	 kTzqAjXPpkvNOEV9gvh7M9uTYo+X1Fhzr7CYJKekztgSzmpyXKZo/35gQ2+m92FICRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBvLWXDH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFHMh5c4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C90C606A33C;
-	Mon,  7 Dec 2026 14:54:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 605C2606A68D;
+	Mon,  7 Dec 2026 14:54:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBvLWXDH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 936AF1F00936;
-	Mon,  7 Dec 2026 14:54:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFHMh5c4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63B551F00A13;
+	Mon,  7 Dec 2026 14:54:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655289;
-	bh=9iwqH2Anuu933Y9yBKu1dTsvByLWh5zcXfvBDjr4W7w=;
+	s=k20260515; t=1796655296;
+	bh=Lx2vX6kfGoYCoo4BQT0zBNBTdeGRXUv3BLj7fC+Kpqg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dBvLWXDH5RGaVuG6Km/u7c++KA/F5ogSjbXjtBT2L7Y6xPsnvIchzClZ9rT5twiv8
-	 Jq6YphuCZgqG6I8ms1NQmiP3i9+2U5kD7xC2B9PWxGi2Nux1HV9D5WqYk+6g3zM8AM
-	 YsEk6gfp/oUVLVrEPhpRGA4rHjwlGs1C3alFNY6SkA/raZhd6fvRyYUk+xhMmgbD2O
-	 QkLKzDvKRFMXl1H5TtWY/iP3InQ/zLSf5sxFxGtUhBiCD8/Ry4tjJyOOBeFtWbUeV0
-	 R36e+x3frk2Z2mt+U2Zs+Q8w+usoCkEx2g9K5ts2Yq10Tyov61SwhNnpBz42e7QgwI
-	 /eeYsDxdIvo2w==
+	b=fFHMh5c4QUL+atE+jlvuRRqs4CbIVLPp8BeOZ2bzg/QRt8bSUDZYq6TBPhNeT5SVf
+	 WTldlTBHF+X55VsgW4Z1/KdkhXyppvKFvJv8z32jJ4JqzAz8DLNvsRlvzZQr+HCsYs
+	 Qu4B/52ku9sNPYH2jjYHs8n5hlctdm/y0OaFM2zWpobqqowzuGTgBJpDrvRQ9+7MBq
+	 ePnGVFPo0FCY2ptkg3QQAIGP6KQbVEdzc48JYXRg0sa8GdVd4qVlTjUSGsxTJEZWPj
+	 moD06p1TPGsZPnZcK+nWzdaM9b25Ga45iM10fIbivdx0lrXEiKY6KOufrIt2kgvKeS
+	 N0rgFM2l/1gHA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Justin Tee <justin.tee@broadcom.com>,
-	Naresh Gottumukkala <nareshgottumukkala83@gmail.com>,
-	Paul Ely <paul.ely@broadcom.com>,
 	Christoph Hellwig <hch@lst.de>,
 	Sagi Grimberg <sagi@grimberg.me>,
 	Chaitanya Kulkarni <kch@nvidia.com>,
-	James Smart <jsmart2021@gmail.com>,
-	Johannes Thumshirn <jthumshirn@suse.de>,
-	Jay Freyensee <james_p_freyensee@linux.intel.com>,
+	Keith Busch <kbusch@kernel.org>,
+	Hannes Reinecke <hare@suse.de>,
+	Nilay Shroff <nilay@linux.ibm.com>,
 	linux-nvme@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 04/10] nvmet-fc: Fix use-after-free in nvmet_fc_delete_ctrl()
-Date: Mon,  7 Dec 2026 14:53:24 +0000
-Message-ID: <20261207145416.3697979-5-lee@kernel.org>
+Subject: [PATCH 05/10] nvmet: Free namespace via kfree_rcu_mightsleep()
+Date: Mon,  7 Dec 2026 14:53:25 +0000
+Message-ID: <20261207145416.3697979-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207145416.3697979-1-lee@kernel.org>
 References: <20261207145416.3697979-1-lee@kernel.org>
@@ -70,74 +67,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nvmet_fc_delete_ctrl() iterates nvmet_fc_target_list with
-list_for_each_entry_safe() while dropping nvmet_fc_tgtlock on every
-iteration.  A concurrent nvmet_fc_unregister_targetport() can remove and
-free the cached next entry while the lock is dropped, causing a
-use-after-free on the next iteration.
+nvmet_ns_free() erases ns from subsys->namespaces and frees ns
+immediately with kfree() without waiting for an RCU grace period.  A
+concurrent nvmet_req_find_ns() under rcu_read_lock() can load ns just
+before xa_erase() and dereference ns->flags or ns->ref after kfree(ns).
 
-Since assoc_list traversal now runs under rcu_read_lock() and
-nvmet_fc_schedule_delete_assoc() does not sleep or acquire
-tgtport->lock, hold nvmet_fc_tgtlock across the entire list traversal.
+Free ns with kfree_rcu_mightsleep() so RCU readers complete safely
+without stalling per-namespace configfs removal with synchronize_rcu().
 
-Fixes: c53432030d86 ("nvme-fabrics: Add target support for FC transport")
-Closes: https://sashiko.dev/#/bug/linux-65b46c2d-ac67-49bb-8262-b05ddf6f6dd6
+Fixes: 408232680707 ("nvmet: Fix crash when a namespace is disabled")
+Closes: https://sashiko.dev/#/bug/linux-a674b331-ed9a-4029-b6d0-2a1abec4aaf0
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/nvme/target/fc.c | 23 +++++------------------
- 1 file changed, 5 insertions(+), 18 deletions(-)
+ drivers/nvme/target/core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/nvme/target/fc.c b/drivers/nvme/target/fc.c
-index 8530c18054f4..4ccd4a2af8e5 100644
---- a/drivers/nvme/target/fc.c
-+++ b/drivers/nvme/target/fc.c
-@@ -1549,20 +1549,13 @@ EXPORT_SYMBOL_GPL(nvmet_fc_invalidate_host);
- static void
- nvmet_fc_delete_ctrl(struct nvmet_ctrl *ctrl)
- {
--	struct nvmet_fc_tgtport *tgtport, *next;
-+	struct nvmet_fc_tgtport *tgtport;
- 	struct nvmet_fc_tgt_assoc *assoc;
- 	struct nvmet_fc_tgt_queue *queue;
- 	unsigned long flags;
--	bool found_ctrl = false;
+diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
+index e31d65228c11..4a8c1b989f5b 100644
+--- a/drivers/nvme/target/core.c
++++ b/drivers/nvme/target/core.c
+@@ -711,7 +711,7 @@ void nvmet_ns_free(struct nvmet_ns *ns)
+ 	up_write(&nvmet_ana_sem);
  
--	/* this is a bit ugly, but don't want to make locks layered */
- 	spin_lock_irqsave(&nvmet_fc_tgtlock, flags);
--	list_for_each_entry_safe(tgtport, next, &nvmet_fc_target_list,
--			tgt_list) {
--		if (!nvmet_fc_tgtport_get(tgtport))
--			continue;
--		spin_unlock_irqrestore(&nvmet_fc_tgtlock, flags);
--
-+	list_for_each_entry(tgtport, &nvmet_fc_target_list, tgt_list) {
- 		rcu_read_lock();
- 		list_for_each_entry_rcu(assoc, &tgtport->assoc_list, a_list) {
- 			queue = assoc->queues[0];
-@@ -1574,19 +1567,13 @@ nvmet_fc_delete_ctrl(struct nvmet_ctrl *ctrl)
- 				 * RCU keeps the assoc alive until unlock.
- 				 */
- 				nvmet_fc_schedule_delete_assoc(assoc);
--				found_ctrl = true;
--				break;
-+				rcu_read_unlock();
-+				goto out_unlock;
- 			}
- 		}
- 		rcu_read_unlock();
--
--		nvmet_fc_tgtport_put(tgtport);
--
--		if (found_ctrl)
--			return;
--
--		spin_lock_irqsave(&nvmet_fc_tgtlock, flags);
- 	}
-+out_unlock:
- 	spin_unlock_irqrestore(&nvmet_fc_tgtlock, flags);
+ 	kfree(ns->device_path);
+-	kfree(ns);
++	kfree_rcu_mightsleep(ns);
  }
  
+ struct nvmet_ns *nvmet_ns_alloc(struct nvmet_subsys *subsys, u32 nsid)
 -- 
 2.56.1.915.g69d5ec7298-goog
 
