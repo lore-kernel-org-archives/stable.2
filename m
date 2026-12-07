@@ -1,59 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796656265;
-	b=Z8zbH9lTrxqiGB1pZQUY534YXVwGN3WBhJjcIs/lsGXkiId9AoKTbliFcEuhRfzeKfY/
-	 +1Q1Xx9PymD3TwogEDWHvXyr/Wm/lWdWHY9a1ebhizB3jCLxB8wEXwAUP96lYiRXQbOUL
-	 bwgKhYpzSKZO40JTAxonV/B9g8H87xNtBbn7iMYG368O4SvBU17hFV4XoWZr8zgCzpC3m
-	 8qLYMVke7NHEfNaCHZj0u/bva5SVmKoc/6RKo1F6+aREH3x/oHeimv2GaBYa/1vvJAo2P
-	 gTaUAweaK67g7wjm6kz3O31Z/51qP9VbNDfLW7KtqQ/dOmpNQOBJi+SPYI0eLdCtjhw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656265;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=LbAHyg/it7ZVgpsEOgCPMImA+bxV5B3oa7Y+0ImrmE0=;
-	b=Aaj9uNs8hgRkz5sxT0LryJg95wbESAbwB2hLg14KNnrVUEMvJiW2RofNm/GXkigDJN3I
-	 FlVOx4q5YaEh4rCRXQYbOsEF9kZ82TNeGKI0NKBiEsPDKWsikosD1+8M4ZQTjDTf8mpwp
-	 KPtm5eMpcXxT24CHatLmuzw9toq96582b5b31HcIrJljFhh3hN+5Rx3ruKngEAlNgX/v3
-	 RjZbg5A94KH9vAGrdc/nJJKH05YZWC8eAv+gk9FiPkgLC5gCn1RUHOnizzA8ctt5f9w3G
-	 w4Lxy3OYfz1Zt7msEyap03YprEhiwMABwgjFHaOjhwF86DQ62/v3SKgpb86E/ZmrZqQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHhdrZqx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796656394;
+	b=HHpawJRq6rXtEjdQps1qk8rh5yTTSo4K231q3LhqIhCrr0M54VaA1BNDLxsE0VliiG6c
+	 OpFP48BxC6ApuZJJXmf8XgJYDbT0Yjg1L/1QI2Etd4Kwxgp9zWLuiHIYC9SA5nekqEwXP
+	 wWwt2ARJMXiB1YTNI2LpDnFZZUhJqSkpotzwgPEouO25oOH6tLx0xfhXzjn6bzueOdPkw
+	 z0qPvjkNAkbduWHNzUgxNqCKRpqGo3W6XkAS15SK1a3menGm/j6SBIl+W6/p4fgsHgamf
+	 7CzNuNqUpMpPOWqFNtoU3wILhzsk0LuiOmTK6ow4THTe3OK5tb4YeCtuJCcMJtekplw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656394;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=aYk8i0qErrLQIq1lsWxPKETF/BRO984mbotHcCQrqZs=;
+	b=mP6CWFP3BmYnjYw798o1qAfmpmXQkerI3k+Erq9EL5/Q2OMokP3WKPTttGnq/ECQrtLj
+	 6W1Mju3/DgVza0XJ+NvaBA0+bdkYczS0NlTTWXgWU9NMa6IFNqXPuPah9z6un256FizZ9
+	 /gqS5eacJ5DILdZ0Igs/A2hkkzgYFFD8oEDIhgvLb4tMM5ucz4yyiw0E3JBXGPDwUHtyO
+	 2NPFIZwyWxaJtqDvX4BCju30ZZry4RmxYNl7ymz68lsozbdH9EAZun6qAdZ46tO/+z5i4
+	 yVms3M5q8W2ERlg4uG8ZLd9UosGvlJNPARoxBdxje7tiF8Pe8fkylifd+PhPIKd/AnA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=renesas.com;
+	spf=pass smtp.mailfrom=renesas.com;
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=QRKXtI7S;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.44
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010044.outbound.protection.outlook.com [52.101.229.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D63D606A689;
-	Mon,  7 Dec 2026 15:11:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 099F0606A33F;
+	Mon,  7 Dec 2026 15:13:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 099F0606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHhdrZqx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F9021F00A10;
-	Mon,  7 Dec 2026 15:11:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656264;
-	bh=LbAHyg/it7ZVgpsEOgCPMImA+bxV5B3oa7Y+0ImrmE0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZHhdrZqxzXTlwGJtA10BynwtMH82wM3WdnuZ82G7FtgZK52poe+2hxgiyg+9Xn5Dx
-	 IdhR1a+zzkZWro+rC3ZjRwFKVhEWzpCSinec1H4Co3GD+I7tnJzoC9xdDGNu2bDUrI
-	 wuvkM8lPUWAxR0Us5hfEK+PCMwUdlw5MiVHONwrcJB7WI6wIDAcxoCzCagDVi/puxl
-	 m8CwRU1NjhyjBnKVJomIhPHC81ELdjbJIeALdHuFUCr64AzP9zX4dX/K6kByaVK6iB
-	 7+EnpOREja28IQzn7n+W6l/fgB3zVqiRhdyTJakD380dLAycWYfRAuJY6Xvhw8NRls
-	 Bgsw37a3TwB2g==
-From: SJ Park <sj@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Kyuwon Cho <kyuwon.cho@skku.edu>,
-	Aveline Noir <jm5905938@gmail.com>,
-	Quanmin Yan <yanquanmin1@huawei.com>,
-	SJ Park <sj@kernel.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 4/4] mm/damon/paddr: prevent address wrap in stat walks
-Date: Mon,  7 Dec 2026 07:10:48 -0800
-Message-ID: <20261207151050.88453-5-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207151050.88453-1-sj@kernel.org>
-References: <20261207151050.88453-1-sj@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=QRKXtI7S
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dcAdpr35LT8fMuZ03eyH4f/DMgrUDaBmMSgagsYR1kXb18IRsdd9VfaGnLEvRLAHadK1szSPjzPMhxNo9pZPTIXgp4gnZOW6kI104KCNTRBOBCPGtvzGdbbDZDhRoQmbfsaYZw1g8fPWDhHRCWscms4cT7aBz+ICuoFnHxpTuE0yCaABV5WT2SQKQch6X6qxe/A6/nsGYRRT46fVRLHqC8tvNTq88PohWgU+dAkgT5CkSpQW42SR4KI1d/qnk84PrS8Lx0dx06cF+vxdqgm6GTQ+0nIVSetPAZC+D+4JHRPe9CMku31KN04/5UHZzcxxbz+QIUQ97t/5qookUChtNg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=aYk8i0qErrLQIq1lsWxPKETF/BRO984mbotHcCQrqZs=;
+ b=Zedjbn4ltmEPd7sck8fo82MfwK6gzhO1gyeY7dLdF3NXDOUnDZnnll92ZEDYr4U+Em4XfwJRz7BY2OQ/MXuESwvZ+32Z37rrlkikBok183VD5At4RczI+OZEvHnGjJ3NfDrBZyYZObtOch4eFU6i7Gotx1zYxPrIoCrxnGw/1mxMtgOXUwq7jSq5jYG7qlCJ9nYS44l1CCmt1syQSYZxHYIKWL38vltCGwRsnsDuBX/TPObe6YcAGG7pvOt8hAzIhA96FwWDEPiwf1fz5JV2lf1fDyXmMP/m8Cg92qu7VMZ1o77CQpPemPQXbWBH+elAQqEZY8BIF24yJ8kqmDcDUg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 8.62.32.50) smtp.rcpttodomain=bp.renesas.com smtp.mailfrom=renesas.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=aYk8i0qErrLQIq1lsWxPKETF/BRO984mbotHcCQrqZs=;
+ b=QRKXtI7SkmjIrNjkCXxn1lcYtKYsYDhYN+xeBwa/eIWLYpmeDCDto0Yg/4lqAIU4FewtWe2fuRiQYxZZV4tJdw7BKF4xJUuIHykry122nF+g+qjebhV64ij7FojFrYA+HLSiteeQUewixdQTcwdwC72FjC7/2eSvVnCBccF79dU=
+Received: from TYCP286CA0193.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:382::6)
+ by OS9PR01MB053675.jpnprd01.prod.outlook.com (2603:1096:604:514::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 15:13:08 +0000
+Received: from TY1PEPF0000BAD9.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:382:cafe::87) by TYCP286CA0193.outlook.office365.com
+ (2603:1096:400:382::6) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
+ Dec 2026 15:13:08 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=renesas.com;
+Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
+ 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
+ client-ip=8.62.32.50; helo=ejcrelay005p.adwin.renesas.com; pr=E
+Received: from ejcrelay005p.adwin.renesas.com (8.62.32.50) by
+ TY1PEPF0000BAD9.mail.protection.outlook.com (10.167.240.38) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Mon, 7 Dec 2026 15:13:08 +0000
+Received: from [10.56.13.1] (unknown [10.226.92.91])
+	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id A9ABB3000271;
+	Tue,  8 Dec 2026 00:13:02 +0900 (JST)
+From: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Subject: [PATCH v6 0/3] Fix transmit handling on SCI/RSCI ports
+Date: Mon, 07 Dec 2026 15:12:57 +0000
+Message-Id: <20261207-g2ul_sci-v6-0-0df23f74433d@renesas.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,74 +101,143 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23OTWrDMBCG4asErSszM/qx3FXuUUKxrGmi0NpBa
+ kza4LtXDoWoNMt30POhq8icImfxvLmKxHPMcRpL2KeNGA79uGcZQ2lBQBaBQO7p/P6ahyh9aQu
+ We+ONKM9Pid/i5Tb1sit9iPlzSl+35RnX6+8IdtgCqq7RrXLgJEofj+cm9Lk5fm/9qUk8ci41T
+ B9iXZqp0oT3L8wkQXrNoBwRALqHWtXaVlqtWkHXolUcgnmo9V0jqkrroq1DwxpDB4PZ/qOmpm1
+ FTaEKvHHco+tI/aXLsvwAOJGqfJcBAAA=
+X-Change-ID: 20261020-g2ul_sci-b610606ea5b5
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-renesas-soc@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>, 
+ Au Dang <au.dang.jx@renesas.com>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
+ Thierry Bultel <thierry.bultel.yh@bp.renesas.com>, stable@vger.kernel.org, 
+ Diogo Ivo <diogo.ivo.sx@renesas.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796656381; l=4129;
+ i=diogo.ivo.sx@renesas.com; s=20240529; h=from:subject:message-id;
+ bh=IuvI0vUDyXhmRLFHHGkmtJVOsoKAhuABlICK0JS5aI8=;
+ b=bfiwHB0gLLWGzSRyMfzelU2I+2ZQW0iAnYyh5iBut1oU+xcnQ4mUXrRN8AaZ4GtF4F5vLRkvY
+ wybtCvKR1gmBrS7kOpPK2pHMYdbU+0zPRR9XMx7Uc4l8t3p8pH45Hui
+X-Developer-Key: i=diogo.ivo.sx@renesas.com; a=ed25519;
+ pk=BRGXhMh1q5KDlZ9y2B8SodFFY8FGupal+NMtJPwRpUQ=
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TY1PEPF0000BAD9:EE_|OS9PR01MB053675:EE_
+X-MS-Office365-Filtering-Correlation-Id: b4dbee70-6d0d-4c05-6d3a-08df54749a23
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|82310400026|23010399003|1800799024|36860700016|5023799004|11063799006|6133799003|261009223027099003|261021123027099003|261021121427099003|18002099003|3023799007|13003099007|56012099006|261102123227099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	qIFOQc9cdPS+7iich8hrGB5Mftzzpn7gSiaoMDtrxa++jrNRXSg9KC/8mfMUb0QFEhwFwEYEZsoF27LqbHaZ6huta5mQBQ5FqHrRR8TV0LRi/Fam3p0C4JZsHpZvvIf146e5usZMnzn5tybD3vdyRiXuVieBNfbRSCmYrwj5fe5ORVPdThdxy5tlmVdu4lj+Y6ccW+2/dPrtF9I+/72EECoZEXWFrIpFMUU9c77IL1t2cykriVWg1NDnWbJkQ09kllFu3SxOsprG/IMs32Va7wL/onRsoMULfwp1tHkpFXilk0PDku+KDojb9SG/Y9mVl6DnBnEUf/h6f/B0oOjo8BE/E42XWQ6M2x9T1HZuSzSKvQZ5ilagOx7enTu4SWlWIjAqXOBWf2+HiMZOJdnIsN/P6njx3D5L4clEujtkZoLQ7GvPJv1eFYgxDaOjJXSPg/A26P5Si43OjF+nE8WgyvFyZG4FdOfpL06Qg60JeoW0h5DV1mqXChMKkT2e8n1H5ioV4k+xY3NzHXKLy4E9F9xvyOLUAolBMGoEKW3uFvemJZ/t0GVQ0qK/cE7G1VIT0hdnGEXX7Ap2KziQvnLMqU//+UWiYH3rle6lSbrKKKYKprYHR47zyGPYLxbWSWzdaXDkZtfsg0Cg1WW+xEEF+A==
+X-Forefront-Antispam-Report:
+	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(23010399003)(1800799024)(36860700016)(5023799004)(11063799006)(6133799003)(261009223027099003)(261021123027099003)(261021121427099003)(18002099003)(3023799007)(13003099007)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	nDzwglMylzHjEiKf1OzsEOTVBm1oanJyjz+yD1P2lx2O2mmUwAEBkZgQefH5+QEzVFyLWzKzjXQIkrWhVI5WPvSxdn/AvXXr7Sy4AQT/RT+NQvb+1FycKO+oKXSbwTnd6tkH1i3KHgCZe5d+e/YvmfwS5d4lMAKtviqEgGLTU4n4KedIj2PGDiKn1vzwD7Pz6sowNdG+3YBz2GG6+0dBj3ah4PoQt24JCrEWmA+BuiqTHKmSwi2jtKTY5kscznzm2ad0YJ/t5UB2/PIOdyaSKZyn1Pp3zhAIgFsnyG4Xzo7vmBxpirVkBOMTTIYIVin/lb/sfS99GmyF69SfcSCpyvdIqPKe2RnYXie9HP1jrZN22xj1g0o+EI48xPOxwoTsz9q9fC6GtsDBmYzF0RtZepVThlbS2BDUSAYfMy6+6oSPq4SvTavPdaL4PImv4w6F
+X-OriginatorOrg: renesas.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 15:13:08.8343
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b4dbee70-6d0d-4c05-6d3a-08df54749a23
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay005p.adwin.renesas.com]
+X-MS-Exchange-CrossTenant-AuthSource: TY1PEPF0000BAD9.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB053675
 
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
+Hi all,
 
-damon_pa_stat() advances its cursor by PAGE_SIZE or the current folio
-size.  If the physical end of a region is near PHYS_ADDR_MAX, either
-addition can wrap the cursor to zero.
+The series addresses transmit stalls and spurious interrupts on the
+RSCI ports of the rsci driver:
 
-Depending on where the wrap makes the loop restart, and on the folio
-states and sizes in the address range, the walk can repeat multiple times.
-In the worst case, it can be infinite.
+ - Patch 1 enables TEIE in rsci_stop_tx() when TE is set, allowing
+   transmit-end handling to clear TE after the hardware FIFO drains.
+ - Patch 2 avoids kicking RSCI transmission from the receive-error
+   handler, which could otherwise cause spurious TEI interrupts or
+   leave the transmitter in a state that stalls later output.
+ - Patch 3 simplifies rsci_transmit_chars() now that the receive-error
+   handler no longer invokes it, and reuses rsci_stop_tx().
 
-As a result, kdamond can consume CPU and system resources indefinitely
-while accounting filter statistics.  Users cannot stop it because the
-busy kdamond does not respond to DAMON sysfs input.  Regions ending near
-PHYS_ADDR_MAX are rare in practice, but the consequence is severe.
+OpenCode (GPT-6.1 Sol and Gemini 4 Argon) assisted with reviewing the
+previous discussion, preparing and reordering this series, updating
+trailers and recipients, and drafting this cover letter, as well as
+helping debug the various edge cases and proposing code changes.
 
-Calculate the converted end once before the loop and saturate each advance
-at that end.
+Changes in v6:
+- Drop patches 1, 2, 5, 6 from v5 as they were already applied.
+- Rebase on top of latest tty-next branch
+- Detail backporting changes for patch 2
+- Link to v5: https://patch.msgid.link/20261117-g2ul_sci-v5-0-30b58ea18923@renesas.com
 
-Fixes: c0cb9d91bf29 ("mm/damon/paddr: report filter-passed bytes back for DAMOS_STAT action")
-Cc: stable@vger.kernel.org
-Cc: Quanmin Yan <yanquanmin1@huawei.com>
-Cc: Aveline Noir <jm5905938@gmail.com>
-Suggested-by: SJ Park <sj@kernel.org>
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-Reviewed-by: SJ Park <sj@kernel.org>
-Signed-off-by: SJ Park <sj@kernel.org>
+Changes in v5:
+ * Patch 2:
+   - Make the commit message more succinct.
+   - Drop unused tie and teie initializers from sci_scif_port_params_bits.
+   - Enable SCSCR.TEIE in sci_stop_tx() on PORT_SCI and call
+     sci_stop_tx() in sci_transmit_chars() when empty or stopped.
+   - Check poll_sent_bits in sci_tx_end_interrupt() before acting on TEI.
+   - Prevent sci_tx_end_interrupt() from restarting TX during suspend.
+- Link to v4: https://patch.msgid.link/20261113-g2ul_sci-v4-0-6815e41d90c5@renesas.com
+
+Changes in v4:
+ * Trim unrelated x86/TDX recipients identified in the v3 discussion.
+ * Keep the code and descriptions of the four v3 patches unchanged.
+ * Add patch 3 to enable transmit-end interrupts in rsci_stop_tx().
+ * Add patch 4 to avoid kicking RSCI TX from the receive-error handler.
+ * Add patch 7 to simplify rsci_transmit_chars().
+ * Group patches with Fixes tags first (patches 1-4) and mark them for
+   stable.
+ * Base the combined series on next-20261019.
+- Link to v3: https://lore.kernel.org/all/20261026-g2ul_sci-v3-0-b3097163edd5@bp.renesas.com/
+
+Changes in v3:
+ * Updated commit description for patch#2
+ * When the port is stopped with data still queued, the transmit_chars()
+   paths (sci_transmit_chars() and rsci_transmit_chars()) now also swap
+   TIE for TEIE, as they already did for an empty kfifo. Without this, TIE
+   would keep firing with nothing the driver is allowed to send, and TEI
+   would never be raised to complete the transmission.
+ * Replaced sci_tx_interrupt() with port's transmit_chars() to avoid
+   lock drop race in sci_tx_end_interrupt() before TX handoff.
+ * Added missing has_tdxe_auto_clear init in scix_early_console_setup().
+ * Replaced to_sci_port(port)->type with sci_port->type in
+   serial_console_write().
+- Link to v2: https://lore.kernel.org/r/20261021-g2ul_sci-v2-0-b4e038220018@bp.renesas.com
+
+Changes in v2:
+ * Updated commit header and description for patch#2 and #3.
+ * Take the port lock before reading the control register, so the
+   read-modify-write in sci_tx_end_interrupt() is protected.
+ * Extended the pending-data check in sci_tx_end_interrupt() to cover
+   x_char and a stopped port, not only a non-empty xmit kfifo.
+ * Replaced the PORT_SCI check with a has_tdxe_auto_clear flag in
+   struct sci_port, set from the new tdxe_auto_clear field in
+   struct sci_of_data.
+- Link to v1: https://lore.kernel.org/r/20261019170139.473808-1-biju.das.jz@bp.renesas.com
+
 ---
- mm/damon/paddr.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+Diogo Ivo (3):
+      serial: rsci: Enable transmit end interrupt in rsci_stop_tx()
+      serial: sh-sci: Do not kick TX from sci_er_interrupt() on RSCI
+      serial: rsci: Simplify rsci_transmit_chars()
 
-diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
-index 98edc65be0fe..1ef4ed1d86af 100644
---- a/mm/damon/paddr.c
-+++ b/mm/damon/paddr.c
-@@ -402,23 +402,28 @@ static unsigned long damon_pa_stat(struct damon_region *r,
- 		unsigned long addr_unit, struct damos *s,
- 		unsigned long *sz_filter_passed)
- {
--	phys_addr_t addr;
-+	phys_addr_t addr, end;
-+	unsigned long size;
- 	struct folio *folio = NULL;
- 
- 	if (!damos_ops_has_filter(s))
- 		return 0;
- 
- 	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
--	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
-+	end = damon_pa_phys_addr(r->ar.end, addr_unit);
-+	while (addr < end) {
- 		folio = damon_get_folio(PHYS_PFN(addr));
- 		if (damon_pa_invalid_damos_folio(folio, s)) {
--			addr += PAGE_SIZE;
-+			size = PAGE_SIZE;
-+			addr = size < end - addr ? addr + size : end;
- 			continue;
- 		}
- 
- 		if (!damos_pa_filter_out(s, folio))
- 			*sz_filter_passed += folio_size(folio) / addr_unit;
--		addr = PFN_PHYS(folio_pfn(folio)) + folio_size(folio);
-+		addr = PFN_PHYS(folio_pfn(folio));
-+		size = folio_size(folio);
-+		addr = size < end - addr ? addr + size : end;
- 		folio_put(folio);
- 	}
- 	s->last_applied = folio;
--- 
-2.47.3
+ drivers/tty/serial/rsci.c   | 21 ++++++---------------
+ drivers/tty/serial/sh-sci.c |  2 +-
+ 2 files changed, 7 insertions(+), 16 deletions(-)
+---
+base-commit: db526cdf196e184b39089ac5e7418d2bcf2e7868
+change-id: 20261020-g2ul_sci-b610606ea5b5
+
+Best regards,
+--  
+Diogo Ivo <diogo.ivo.sx@renesas.com>
+
