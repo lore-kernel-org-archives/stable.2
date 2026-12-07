@@ -1,78 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796660573;
-	b=1RD8GdrhfwbS95jcqU81bK9cT0hm8/Rz/rFgiwcpDHIhjYLL6hKCNqo3R6XqjIFT59gH
-	 HtFMNr1ZRlHQ1AVPQu8ymGpYf3+MDxVj6IMIUXprH8tsKfQn33rHRDPbC8xIklrAVJlPY
-	 s4ypQ8kPZzEJMPVtw8FYGbgQsiakn3iT5jW6zez+zgIkoiUg3aGBznq3v2iUICTbFRGuJ
-	 8StRwkxzL25CXsBmvJ2mKHT8MqLmNiR421JBrffyKQQzu9CyKVz4dNhGUareVOYn/GKg0
-	 eb+hr8YAJpzXsu1A+91a03Ubxf3m0ezYkjJk3HRhqgRfnyDo0UoW8mjd2JbBYxqmXXQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660573;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=fU3IM7EmvN7wWFrfeM79Wrwg1Kq6HNb5RZ0uE4tX92E=;
-	b=s34WVXD7qjRioE1oSRInQouWaHvRd7GRXu8PUzpvHJ49tNCly5ux/wig6+pt6mw47mOP
-	 jVV8ziifGHS6PAnccFkI/r69etvqvV8GWgUaeyKsYC9YFuN6GkElZtWvegN6/5G1lcteg
-	 cHHLkXL3RF4BbzFqDpK/7z33LS9BmZ3ReBMsAFvdyM48z6aD6oBdQGgcuGHHU2D0I7U7e
-	 scZknw7BzGMe6V1sjJPN6kAvpRPRWsOdYdkgkBCICv4REp+tJsKKSKjjPqIpZCz6eYabD
-	 Xkl6h7O1wjTny6cS2iXEjKKpU4dyKRFWQ7wy+GmNtMCpLBEoT0Ua2jxqzRLWUbBf50Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=qUTgiZTy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.12
-Received: from sender6-op-o12.zoho.com (sender6-op-o12.zoho.com [165.173.180.12])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796660575;
+	b=LKi+g3uNFkb27+f5lJiF4UoFSYLV91BRvsM8n1S35NGP2I3u/0OYUP7Z/fZCGoNmwSFQ
+	 /49wPLOMapj9bUULvkabe6gxWR2NVDZg6VRrCA0k98sr+KDFkjaAo+BdDNFgqXbV/u9y4
+	 nsQnDzwywVV78ZCE4lpUPiED0fNZyrNSIGrdEoHkVLZOraKDFElURbzhivtVuxyaaR2bD
+	 lIylYFfhGvO+Q8MG/HfNq7V+g1fydoAJEmn/zQwxoyMroJJCqzBvcI8xVZGCq0rBmuSkA
+	 NaUpNVnd9tKWEyHuEsiJ4P679t8EIzT5+rBkvy7KJYEhNfDvnF3fQQFduNGBcEQLqNw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660575;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=d58yZEjZGd/f80INEw4wVi1e2yiVNLFlZpwOdTIg6V8=;
+	b=Cy9iy5dW73Sxvrlbi7Jf+4p2+7k/Tet1uExCqLbRF1KvTeqfAtusJ1m8Nz+Pr6HYmHqe
+	 oGM69uhLneLdbqpVyXukS3apg+qZig9fE6ypyA1ympzNUtBY5rQEtaxDaZ/UeMpz8ShfY
+	 nLn336A3YsFF+6mnioKQzbcWGCPquOP+2gjCzD+xfncFXW6Nbyba4N87z1v4cv2HSii2i
+	 17pd4T2kYgXaYlx3TDufORvG9eATMb0kq3esNnwYVeJh7dfGBRX/PmEAWLdJAPsnGCbj3
+	 2ywfxZqRBzA8mjNb62U8FcUwVIoYhQSmC3XOsxBu5MPNu7tQCXbKtQnCry0yyJDJhOg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C94606A321;
-	Mon,  7 Dec 2026 16:22:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85C94606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=qUTgiZTy
-ARC-Seal: i=1; a=rsa-sha256; t=1796660545; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=I8B2PzVJKhunpWSwq77ECPhRz4+61SqQ2bEP9ePyq3jhYJG8z6/tP8xvt2T93jxylLIoLdJGyinClGgrUyhdl3UQ3Wj2rrUWnB/j+OcKx/v/v4ZP72tMzsVBGb0uOzADgwtxWD7i0aDaRFmQzciBLeqUsFv3KFkrsQQ1Qqb8/vQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796660545; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=fU3IM7EmvN7wWFrfeM79Wrwg1Kq6HNb5RZ0uE4tX92E=; 
-	b=fy0KzIZR0HoGAJrUv9KdGGaeqWuYK/ESdMIWUdKKoBlM1bIC3xnp9xycsQnOAwJfuT86FFT9FeLj08MfuUMFNCnnlUgN/SLYkPyzMcas4dVHTp2WtHhvsVAW2WNPnKQcYAYPb9trqbyO/O8Ex7pNixEc3d4cEnkTYJGJ0W7gCSs=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=qUTgiZTytbp7aVZ13KyEIpK6k1q26nDLbTFz7KSoR5AORyeSteBl+wHuPP8yG13wlK1XUNGFWuK4nsxedPDm+asJU21MwLScP4WXycUJwhO/ND2wS24vG/3X9SRStFkXsgABe+YtTv5RCwzdtdtlxO4Sj7kDjaCMaUx2LYYz8yP2/Cc1lR1RSuWjGD68AyjOkgP4t8Qo1HNx53BRuATjPYhIFalWFIZt1Zf8XmcEis1faFcGppSVLjL0oTUoaPGEWEJ+yN6PWeO3mpTkvlI2yS8YrcLlZ8dudb1X1UoSP2TS9eedhoAWQt1UQ2IQwyeGhtOnII/CPRYlkIOyca7dFw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=fU3IM7EmvN7wWFrfeM79Wrwg1Kq6HNb5RZ0uE4tX92E=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796660541782777.4995640820546;
-	Mon, 7 Dec 2026 08:22:21 -0800 (PST)
-Message-ID: <9657f122c07b9a933632d2447112b9c5707a79ff.camel@rong.moe>
-Subject: Re: [PATCH 2/3] leds: multicolor: Refuse multi_intensity writes
- while sysfs is disabled
-From: Rong Zhang <i@rong.moe>
-To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>, Lee Jones
- <lee@kernel.org>,  Pavel Machek <pavel@kernel.org>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede
- <hansg@kernel.org>,  Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires
- <bentiss@kernel.org>, Corentin Chary	 <corentin.chary@gmail.com>, "Luke D.
- Jones" <luke@ljones.dev>, Denis Benato	 <denis.benato@linux.dev>, Ilpo
- =?ISO-8859-1?Q?J=E4rvinen?=	 <ilpo.jarvinen@linux.intel.com>, David Lee
- <david.lee@trailofbits.com>,  James Ye <jye836@gmail.com>, Armin Wolf
- <W_Armin@gmx.de>, Dominik 'Disconnect3d' Czarnota	
- <dominik.czarnota@trailofbits.com>, linux-input@vger.kernel.org, 
-	platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
-	sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-In-Reply-To: <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com>
-References: <20260709101210.104975-1-david.lee@trailofbits.com>
-	 <20260709103011.60FE51F000E9@smtp.kernel.org>
-	 <20260723112813.GA3363113@google.com>
-	 <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
-	 <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 00:21:35 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA208606A32F;
+	Mon,  7 Dec 2026 16:22:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA208606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 6c362890f25a11f19a56ed5b684f684d-20261208
+X-CTIC-Tags:
+	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
+	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
+	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
+	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NAME
+	IP_UNTRUSTED, SRC_UNTRUSTED, IP_UNFAMILIAR, SRC_UNFAMILIAR, SA_TRUSTED
+	SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS
+	DMARC_NOPASS, CIE_BAD, CIE_GOOD_SPF, CIE_UNKNOWN, GTI_FG_BS
+	GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:c0e81964-43f8-4a03-b16d-c02144acfef7,IP:10,
+	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:10
+X-CID-INFO: VERSION:1.3.19,REQID:c0e81964-43f8-4a03-b16d-c02144acfef7,IP:10,UR
+	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
+	elease,TS:10
+X-CID-META: VersionHash:7db8b62,CLOUDID:ba3b4827f5b54235aa3a19676d3c1616,BulkI
+	D:2612080022439XXTRIEX,BulkQuantity:0,SF:17|19|38|66|78|102|127|153|850|86
+	5|898,TC:nil,Content:0|15|50|99|300|350,EDM:-3,IP:-2,URL:0,File:nil,RT:nil
+	,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,B
+	RR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 6c362890f25a11f19a56ed5b684f684d-20261208
+X-User: maguicai@kylinos.cn
+Received: from localhost.localdomain [(106.47.122.176)] by mailgw.kylinos.cn
+	(envelope-from <maguicai@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1969360009; Tue, 08 Dec 2026 00:22:40 +0800
+From: Guicai Ma <maguicai@kylinos.cn>
+To: Paul Moore <paul@paul-moore.com>,
+	Eric Paris <eparis@redhat.com>
+Cc: Ricardo Robaina <rrobaina@redhat.com>,
+	audit@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Guicai Ma <maguicai@kylinos.cn>
+Subject: [PATCH] audit: preserve exe mark directory and inode in audit_dupe_exe()
+Date: Tue,  8 Dec 2026 00:22:37 +0800
+Message-ID: <20261207162237.1535137-1-maguicai@kylinos.cn>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,57 +84,274 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
 
-Hi Adrian,
+Commit 81905b5acbe7 ("audit: fix recursive locking deadlock in
+audit_dupe_exe()") passed the watch event's {dir, child} through
+struct audit_watch_ctx into audit_alloc_mark() to avoid calling
+kern_path_parent() during audit_update_watch().
 
-On Mon, 2026-12-07 at 15:04 +0100, Adrian Ambrozewicz wrote:
-> multi_intensity_store() takes led_access but, unlike the brightness and
-> trigger stores, never checks led_sysfs_is_disabled(). It ends in
-> led_set_brightness(), which queues set_brightness_work for an LED with
-> brightness_set_blocking(), so a write that races led_classdev_unregister(=
-)
-> can still leave the work queued against an LED its driver is about to
-> free. It also ignores led_sysfs_disable().
->=20
-> Refuse the write with -EBUSY, as the other LED class stores do. The
-> unregistration case depends on patch 1 of this series.
->=20
-> Fixes: 55d5d3b46b08 ("leds: multicolor: Introduce a multicolor class defi=
-nition")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-> ---
->  drivers/leds/led-class-multicolor.c | 5 +++++
->  1 file changed, 5 insertions(+)
->=20
-> diff --git a/drivers/leds/led-class-multicolor.c b/drivers/leds/led-class=
--multicolor.c
-> index 59d46f8a90d..06def87e0fb 100644
-> --- a/drivers/leds/led-class-multicolor.c
-> +++ b/drivers/leds/led-class-multicolor.c
-> @@ -80,6 +80,11 @@ static ssize_t multi_intensity_store(struct device *de=
-v,
-> =20
->  =09mutex_lock(&led_cdev->led_access);
-> =20
-> +=09if (led_sysfs_is_disabled(led_cdev)) {
-> +=09=09ret =3D -EBUSY;
-> +=09=09goto err_out;
-> +=09}
-> +
+When a rule combines AUDIT_WATCH and AUDIT_EXE with different paths
+(for example -F path=/etc/shadow -F exe=/usr/bin/passwd), ctx->dir
+and ctx->child belong to the watched file, not to the executable.
+On a create, delete or rename of the watched file, the rule is
+duplicated and audit_alloc_mark() attaches the duplicated AUDIT_EXE
+mark to the watch's parent directory, overwriting audit_mark->dev and
+audit_mark->ino with the watched file's inode (AUDIT_INO_UNSET on
+delete).  The rule stays listed, but audit_exe_compare() stops
+matching the executable and updates to the executable are no longer
+tracked.
 
-Thanks for working on this. I am actually planing to submit a series to
-align the behavior between multi_intensity and brightness. Since it will
-anyway conflict with yours, could you kindly integrate my patches into
-your series?
+Move audit_dupe_exe() to audit_fsnotify.c, next to
+audit_fsnotify_group and audit_update_mark(), and duplicate the
+existing mark directly.  The parent directory inode is read from
+old->exe->mark.connector under conn->lock, so no path lookup is
+needed.  old->exe->dev and old->exe->ino are kept unless the event
+happened in the executable's parent directory and its dname matches
+the executable name.  audit_alloc_mark() goes back to its
+three-argument form.
 
-I will reply with my series soon.
+Fixes: 81905b5acbe7 ("audit: fix recursive locking deadlock in audit_dupe_exe()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
+---
+ kernel/audit.h          | 10 +++--
+ kernel/audit_fsnotify.c | 93 +++++++++++++++++++++++++++++++----------
+ kernel/audit_watch.c    | 32 +++++---------
+ kernel/auditfilter.c    |  2 +-
+ 4 files changed, 89 insertions(+), 48 deletions(-)
 
-Thanks,
-Rong
+diff --git a/kernel/audit.h b/kernel/audit.h
+index 7640d2c0fba45..7c0c27a233b8f 100644
+--- a/kernel/audit.h
++++ b/kernel/audit.h
+@@ -262,6 +262,7 @@ extern struct list_head audit_filter_list[];
+ struct audit_watch_ctx {
+ 	struct inode *dir;
+ 	struct inode *child;
++	const struct qstr *dname;
+ };
+ 
+ extern struct audit_entry *audit_dupe_rule(struct audit_krule *old,
+@@ -291,8 +292,7 @@ extern char *audit_watch_path(struct audit_watch *watch);
+ extern int audit_watch_compare(struct audit_watch *watch, u64 ino, dev_t dev);
+ 
+ extern struct audit_fsnotify_mark *audit_alloc_mark(struct audit_krule *krule,
+-						    char *pathname, int len,
+-						    struct audit_watch_ctx *ctx);
++						    char *pathname, int len);
+ extern char *audit_mark_path(struct audit_fsnotify_mark *mark);
+ extern void audit_remove_mark(struct audit_fsnotify_mark *audit_mark);
+ extern void audit_remove_mark_rule(struct audit_krule *krule);
+@@ -332,7 +332,11 @@ extern struct list_head *audit_killed_trees(void);
+ #define audit_watch_path(w) ""
+ #define audit_watch_compare(w, i, d) 0
+ 
+-#define audit_alloc_mark(k, p, l, c) (ERR_PTR(-EINVAL))
++static inline struct audit_fsnotify_mark *
++audit_alloc_mark(struct audit_krule *krule, char *pathname, int len)
++{
++	return ERR_PTR(-EINVAL);
++}
+ #define audit_mark_path(m) ""
+ #define audit_remove_mark(m) do { } while (0)
+ #define audit_remove_mark_rule(k) do { } while (0)
+diff --git a/kernel/audit_fsnotify.c b/kernel/audit_fsnotify.c
+index fa33d57e43207..0a95017c42e9a 100644
+--- a/kernel/audit_fsnotify.c
++++ b/kernel/audit_fsnotify.c
+@@ -71,30 +71,22 @@ static void audit_update_mark(struct audit_fsnotify_mark *audit_mark,
+ 	audit_mark->ino = inode ? inode->i_ino : AUDIT_INO_UNSET;
+ }
+ 
+-struct audit_fsnotify_mark *audit_alloc_mark(struct audit_krule *krule, char *pathname,
+-					     int len, struct audit_watch_ctx *ctx)
++struct audit_fsnotify_mark *audit_alloc_mark(struct audit_krule *krule,
++					     char *pathname, int len)
+ {
+ 	struct audit_fsnotify_mark *audit_mark;
+ 	struct path path;
+ 	struct dentry *dentry;
+-	struct inode *dir, *child;
+-	int ret, allow_dups;
++	struct inode *inode;
++	int ret;
+ 
+ 	if (pathname[0] != '/' || pathname[len-1] == '/')
+ 		return ERR_PTR(-EINVAL);
+ 
+-	if (!ctx) {
+-		dentry = kern_path_parent(pathname, &path);
+-		if (IS_ERR(dentry))
+-			return ERR_CAST(dentry); /* returning an error */
+-		dir = d_inode(path.dentry);
+-		child = d_inode(dentry);
+-		allow_dups = 0;
+-	} else {
+-		dir = ctx->dir;
+-		child = ctx->child;
+-		allow_dups = 1;
+-	}
++	dentry = kern_path_parent(pathname, &path);
++	if (IS_ERR(dentry))
++		return ERR_CAST(dentry); /* returning an error */
++	inode = d_inode(path.dentry);
+ 
+ 	audit_mark = kzalloc_obj(*audit_mark);
+ 	if (unlikely(!audit_mark)) {
+@@ -107,8 +99,8 @@ struct audit_fsnotify_mark *audit_alloc_mark(struct audit_krule *krule, char *pa
+ 	audit_mark->path = pathname;
+ 	audit_mark->rule = krule;
+ 
+-	audit_update_mark(audit_mark, child);
+-	ret = fsnotify_add_inode_mark(&audit_mark->mark, dir, allow_dups);
++	audit_update_mark(audit_mark, d_inode(dentry));
++	ret = fsnotify_add_inode_mark(&audit_mark->mark, inode, 0);
+ 
+ 	if (ret < 0) {
+ 		audit_mark->path = NULL;
+@@ -116,13 +108,70 @@ struct audit_fsnotify_mark *audit_alloc_mark(struct audit_krule *krule, char *pa
+ 		audit_mark = ERR_PTR(ret);
+ 	}
+ out:
+-	if (!ctx) {
+-		dput(dentry);
+-		path_put(&path);
+-	}
++	dput(dentry);
++	path_put(&path);
+ 	return audit_mark;
+ }
+ 
++int audit_dupe_exe(struct audit_krule *new, struct audit_krule *old,
++		   struct audit_watch_ctx *ctx)
++{
++	struct audit_fsnotify_mark *old_mark = old->exe;
++	struct audit_fsnotify_mark *audit_mark;
++	struct fsnotify_mark_connector *conn;
++	struct inode *dir = NULL;
++	char *pathname;
++	int ret;
++
++	pathname = kstrdup(old_mark->path, GFP_KERNEL);
++	if (!pathname)
++		return -ENOMEM;
++
++	conn = READ_ONCE(old_mark->mark.connector);
++	if (conn) {
++		spin_lock(&conn->lock);
++		if (conn->type == FSNOTIFY_OBJ_TYPE_INODE && conn->obj)
++			dir = igrab(conn->obj);
++		spin_unlock(&conn->lock);
++	}
++	if (!dir) {
++		kfree(pathname);
++		return -ENOENT;
++	}
++
++	audit_mark = kzalloc_obj(*audit_mark);
++	if (unlikely(!audit_mark)) {
++		iput(dir);
++		kfree(pathname);
++		return -ENOMEM;
++	}
++
++	fsnotify_init_mark(&audit_mark->mark, audit_fsnotify_group);
++	audit_mark->mark.mask = AUDIT_FS_EVENTS;
++	audit_mark->path = pathname;
++	audit_mark->rule = new;
++
++	if (ctx && dir == ctx->dir &&
++	    !audit_compare_dname_path(ctx->dname, pathname, AUDIT_NAME_FULL)) {
++		audit_update_mark(audit_mark, ctx->child);
++	} else {
++		audit_mark->dev = READ_ONCE(old_mark->dev);
++		audit_mark->ino = READ_ONCE(old_mark->ino);
++	}
++
++	ret = fsnotify_add_inode_mark(&audit_mark->mark, dir, 0);
++	iput(dir);
++	if (ret < 0) {
++		audit_mark->path = NULL;
++		fsnotify_put_mark(&audit_mark->mark);
++		kfree(pathname);
++		return ret;
++	}
++
++	new->exe = audit_mark;
++	return 0;
++}
++
+ static void audit_mark_log_rule_change(struct audit_fsnotify_mark *audit_mark, char *op)
+ {
+ 	struct audit_buffer *ab;
+diff --git a/kernel/audit_watch.c b/kernel/audit_watch.c
+index 28fab822ca0c6..15c25f62e5315 100644
+--- a/kernel/audit_watch.c
++++ b/kernel/audit_watch.c
+@@ -483,12 +483,20 @@ static int audit_watch_handle_event(struct fsnotify_mark *inode_mark, u32 mask,
+ 		return 0;
+ 
+ 	if (mask & (FS_CREATE|FS_MOVED_TO) && inode) {
+-		struct audit_watch_ctx ctx = { .dir = dir, .child = inode };
++		struct audit_watch_ctx ctx = {
++			.dir = dir,
++			.child = inode,
++			.dname = dname,
++		};
+ 
+ 		audit_update_watch(parent, dname, inode->i_sb->s_dev, inode->i_ino, 0,
+ 				   &ctx);
+ 	} else if (mask & (FS_DELETE|FS_MOVED_FROM)) {
+-		struct audit_watch_ctx ctx = { .dir = dir, .child = NULL };
++		struct audit_watch_ctx ctx = {
++			.dir = dir,
++			.child = NULL,
++			.dname = dname,
++		};
+ 
+ 		audit_update_watch(parent, dname, AUDIT_DEV_UNSET, AUDIT_INO_UNSET, 1,
+ 				   &ctx);
+@@ -515,26 +523,6 @@ static int __init audit_watch_init(void)
+ }
+ device_initcall(audit_watch_init);
+ 
+-int audit_dupe_exe(struct audit_krule *new, struct audit_krule *old,
+-		   struct audit_watch_ctx *ctx)
+-{
+-	struct audit_fsnotify_mark *audit_mark;
+-	char *pathname;
+-
+-	pathname = kstrdup(audit_mark_path(old->exe), GFP_KERNEL);
+-	if (!pathname)
+-		return -ENOMEM;
+-
+-	audit_mark = audit_alloc_mark(new, pathname, strlen(pathname), ctx);
+-	if (IS_ERR(audit_mark)) {
+-		kfree(pathname);
+-		return PTR_ERR(audit_mark);
+-	}
+-	new->exe = audit_mark;
+-
+-	return 0;
+-}
+-
+ int audit_exe_compare(struct task_struct *tsk, struct audit_fsnotify_mark *mark)
+ {
+ 	struct file *exe_file;
+diff --git a/kernel/auditfilter.c b/kernel/auditfilter.c
+index cf91ba6f3617b..50311326aac89 100644
+--- a/kernel/auditfilter.c
++++ b/kernel/auditfilter.c
+@@ -621,7 +621,7 @@ static struct audit_entry *audit_data_to_entry(struct audit_rule_data *data,
+ 				err = PTR_ERR(str);
+ 				goto exit_free;
+ 			}
+-			audit_mark = audit_alloc_mark(&entry->rule, str, f_val, NULL);
++			audit_mark = audit_alloc_mark(&entry->rule, str, f_val);
+ 			if (IS_ERR(audit_mark)) {
+ 				kfree(str);
+ 				err = PTR_ERR(audit_mark);
+-- 
+2.47.3
 
->  =09for (i =3D 0; i < mcled_cdev->num_colors; i++) {
->  =09=09ret =3D sscanf(buf + offset, "%u%n",
->  =09=09=09     &intensity_value[i], &nrchars);
