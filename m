@@ -1,55 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633405;
-	b=iOcBN4kEAX18QHVW8eZVfdr3EC4XQSeU+b5ko+PCuarNl9rzesALani8ERVUMd3jl2+K
-	 32KgjOzY5PyujiwwJSsefhNHJLZrt7PakiDJwlxE7/FdexA80fM48bt+P9GwNA0hXKi+Z
-	 CO2Lc9dhX1JumTwt8YsiqkNCCWRqI/Lv9pFixXJFGESWAWzXdPKQQTn9nEzV2pgGXrhnr
-	 cVvokSGuBHbaPrqHxXLUnRr27YXSLMjd5418nvyPJ+MOmAjLat36Dxcpj05dk5b3Z4upL
-	 FZbTTqsC1OHsOD5ZHboko2fzZFSr7ghFHrxududyEGXimRyxT4TSr7xeqqFh27p/+Og==
+	t=1796633593;
+	b=xKjxbjVXKi9KXwYZhvOtzmjKHiNCscagHNVxyTVJ1f1se7mQx/LXV0h8i+iFHUyDBeQc
+	 kOnh+It1+EgVVx2u+6dmb2LzT+qbMpXrepP+5UzXyha0MCxHRnLJoBIT+tejOeKzRCish
+	 fIJZIUm3X1zRKgiER2bNLaqik1Q+7KI3HuTgCIdKJ8cA/+U+sPYy7k61U9wbucUT7KhJD
+	 fg2tN6dplvYy5fiFNkFCnjXwyfWJbirOpaFRwSmcxM+xydI6KIwhCvDT2oahx+Nu6pmN9
+	 GHt1y+qoiAkcx4/XNJdPdqYK1vSxA+1ReYmDoyuZoR4rPDmHWWWWz4FQgPhFLFWx2FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633405;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=DlnS5+pZMkYPUkLf3NzQa/Bazq2twFt+9rXOWoQRV2c=;
-	b=HknllM5ybnNMnd1ro5cIFPsTsnWL7bn1sFk8eRN8uqWEkMHPYtfuEBED38KsmsE5pJmK
-	 Qlo7TZg2D5372gfNFNZDuO8bK6nd3t3wxEN/tsYZS9Yfkdl4pptmGoFFl7Spreuu2+OhX
-	 ujPwS/paLx3U2TIHy6zFrLop5u8FIwhGzYcb4jOnW5FRWpWzmmHoslSsymWLdm3liaQEn
-	 OFSLbuc3b3WvvYqp/Kri9eFFvSAi5LWlyTr/+K3PAwzxuo1Yg8lgg+jrSnN3waL0bqK0c
-	 NPaKDeLkmIa2sjsGg4NC/A41bY3CGL96arSC47RjaQQcZpMyY7jNHPBIZemikv7+MiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633593;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iMZBKvcl0FPBBXZ+uqwUCsL/GAetkv2QM5qb5XmDJdc=;
+	b=W+HyBwxeAxE1Aw4qbd6m4p9jWywhV8df6jfln80uPbv+exJ9MoElPklA+OXmUFYlEjL5
+	 HiMXI/dWN+iuID9N4Ls9VdiVIH2FAMyD0zG8d7c5m/MmnF77Mr8fqsld+Qgqw9XyVeZHT
+	 9OeCeDer1M1RlgBEWOgMuozQDWAAr3gJNJTuTYeP6aGorknCITi+pbpjBms927hQmYDfS
+	 t21RRUXrHSMuAlF2aGIPYbYI1vQ0rA/niNrUEE7pihyDvLz3nyM3ewLOQBFQGgBeRFwRO
+	 sFT6D1vmjB1AKpscKRply/DFVozFWatw1qTCyXxCqFjIhUy9GhBMhX8pU/+d7auUwuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YI1NXtkB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EU5DFiJL;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E9F606A31F
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 08:50:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCFEC606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 08:53:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCFEC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YI1NXtkB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EAA51F00A07
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 08:50:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796633405;
-	bh=DlnS5+pZMkYPUkLf3NzQa/Bazq2twFt+9rXOWoQRV2c=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YI1NXtkBvCOqnsGv/XR5MLb1X2R5mrzqReRprhdZvehKmQPTUuCt/v2+j3NF1tN92
-	 fGMRE7D3GcEBqLVsOF+fZZwF0vbEHyW+kz/gL1xSrTL3gSrWSxjBM/K/fqjphdk7kW
-	 vbkWxQH82oNprhaOJX7o4bV6a8ZW6aSCQFGCkk9iHRPTtp0ie7Li8sNw0VSOJWFlB7
-	 xjepfjW2l2lONqPhAC4cVd3DHEtJMwKBqwvbir3kqUjdBo7ZNQLVcgfS/rxql9cj35
-	 +PUW0mqBW+dobNmEAVtKpvvzDx/G9PBbUOQO5SWHB2p8+NOzA8qgEXXgQoUaNN4lJJ
-	 TT/oQOG9HY6nA==
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5198302d38so501599566b.0
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 00:50:05 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGbI3m0xdNFniYKwFoEBihjRAedFZPZ486XUINsngRsTdlqWwo0uIJG3piHfwterf+DmgfgAF0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGW6GaI24vpwXNZobF7D/RQ+nOXaoh1tjs0MdjLhAoZ1y02zgIv
-	2pYP2hfo06b6LV2WHqWbSLNDUqTTD+J1B8p6I64f18FQ0mLJc0lHxdjhtlfGPygX0K1z0yCn3XY
-	aPSnb/wRzdsUCR7OZIxYyCsKEDpuiuXA=
-X-Received: by 2002:a17:907:1c87:b0:c31:9a1c:de76 with SMTP id
- a640c23a62f3a-c52624e5626mr570333866b.14.1796633404012; Mon, 07 Dec 2026
- 00:50:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EU5DFiJL
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a9be758734so2458678f8f.1
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 00:53:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796633591; x=1797238391; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iMZBKvcl0FPBBXZ+uqwUCsL/GAetkv2QM5qb5XmDJdc=;
+        b=EU5DFiJLq8HDVKIP8lbIbVm9IdMajjLyFqL/QG3DMa7YIYBOJxHuQo2Nx9CThwd/cC
+         xJT3Kkh6rXF6CkSeRsvhKGyg7s2cthJG3bdXMb35p+8+i4dq0Fm44ZBohCQF0rK3wI5X
+         i8mO6tbUsAGE7uSLAc+2ld5aezWqJmmA9DkDELY06PXOQZDqh6sjBOZJI6E/lZRXCopp
+         M/+hpAwIeJVNss9gCjIQZd5NUyw6Gwb6N6gVg09nMOdI7TH7Ds0knAccGwRvM5fR3Jg9
+         c1+yqEEzXSVcxq03sZXC5wyemdZ90OIdN4mbruZf4q0OurBFdZsyKsHaP19yvxFtQCM2
+         dCsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796633591; x=1797238391;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iMZBKvcl0FPBBXZ+uqwUCsL/GAetkv2QM5qb5XmDJdc=;
+        b=RkEUJ6DwUg5TjM/TMxXZr0pR2sgjqdpYFu0AtVpMnXeL091QGrelT4KC2Khrx1FlMF
+         ALaQfmI8NALgdnIAzeEkaDMJHh3KDyIWtAs+cCQ1DMUY6i1BCI7ZIzkftdUMcNBSrmqz
+         cTuscNlarEaq+nbGHcCyHyXK4jhmT3wyBAdgeajOWiXhVq37HiOpyzYNaWP2OXPfJoPQ
+         UoV/tmquFTUA+aRSutBrvC4f/DT5xq62Kem6XWfX/3bfwuGV30dAI9aW9EqL20d2206x
+         0IVmc0x2UiMShPTyqW2TMQwQlHyvikjp9hKKNszpVEwlj/wU2JKvfBluMvkTe8V+ChgN
+         5eVA==
+X-Forwarded-Encrypted: i=1; AL+hErFDWTq6C2t9MhfZayuC77S5C8q1E7y80NnTdAW2f/nC3J/3vyb3cNs8wzRzWAO9Z90/UH4xEqc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRkCxobTjic3BjoKqAiGyv61OZXRyQJ2R7KkGPbPxh3l3Ed3zx
+	icvtx70OvvFW5QXUPu/WyzCtY6/U8JvsIV+l7cv7gX1gXlq8HfiDXV0H
+X-Gm-Gg: AZFdTZd4vn5QB84OpvPLVbsc4tkLpZ8816EmBFiKW87I0/b+1qe9hIHP9Y0mqbw8mgZ
+	0ofowPkT2d8QzIBYLwOyFiNCJUwqe2bg4Kzp1a36ait5nDgz7VbKtJ5sC5DS2RWevEYwa/0miIO
+	qhLIS/Vrn1PLaeF+d/xfP3Ptm4xUJgoiRFWq9IIngV1p3uNJQq0JC01bS3vD4aADiOkxJdxHUx4
+	i4wffr8POmordICITK59psMPylUH5u1dM4c2XG7U5NxFcvIy+ciM2MbQE+P84B2rG+LStWZEq8F
+	KnKLkJ1fI5LKs+5YL72rvlkZuOM7nEIiftSUQaTi0aOBf5WBPbsnec67+8MQs4AocnrGlz0Shs5
+	oN8TGcOUC7o5VLCqhgpyxePDXUxlD4MPWVkc6hCTjFSw0L9MxECewFPanQAq2yMU3nRSBP3dU2D
+	07v8LgCgcWplPbSjobsTdZR7WRjxNb+kS0zstSkQPiGigzcGoh25yd9HcmjmE4QLxAppckRxpSU
+	YmfAtqxFJJXU6aOAMqSe2Ay0or8+LnJSToWlxQ6JptdPB5a/z4XCcZb9ymfQL5du0nJM+1tRANg
+	vJ1m0al+f/lokuO6lrU25zEzxDf5sncxE0S4jp1sKFCsRib2XTvyDcMvXEmaaSyUGw6Xu/6lQKx
+	P5Rrp0S1HmGSSxYLlLl8Yk8mQXfGdi0s=
+X-Received: by 2002:a05:6000:299c:10b0:4d1:73e9:44c2 with SMTP id ffacd0b85a97d-4d1eb8cc8aemr13707300f8f.54.1796633590873;
+        Mon, 07 Dec 2026 00:53:10 -0800 (PST)
+Received: from fedora.homenet.telecomitalia.it (host-79-29-251-162.business.telecomitalia.it. [79.29.251.162])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8ac3sm21469935f8f.13.2026.12.07.00.53.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 00:53:10 -0800 (PST)
+From: Lorenzo Ferrari <loreferro01@gmail.com>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>
+Cc: linux-bluetooth@vger.kernel.org,
+	Lorenzo Ferrari <loreferro01@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v3] Bluetooth: RFCOMM: Serialize tty unparenting with hci_conn_del_sysfs()
+Date: Mon,  7 Dec 2026 09:49:59 +0100
+Message-ID: <20261207084959.12852-1-loreferro01@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,71 +97,204 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206232750.2157914-1-icb@fastmail.org> <20261206232750.2157914-5-icb@fastmail.org>
-In-Reply-To: <20261206232750.2157914-5-icb@fastmail.org>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Mon, 7 Dec 2026 17:49:51 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd__Jo0BV4aJ8_9LL_sox+SO49WK_sM819eqj6zdmSNmFw@mail.gmail.com>
-X-Gm-Features: Aa3M54olk_FmlEr20UZQtmm49KJ8zJ6dt8sO4D_AgbhueAnnsxZkau6flGBLwEk
-Message-ID: <CAKYAXd__Jo0BV4aJ8_9LL_sox+SO49WK_sM819eqj6zdmSNmFw@mail.gmail.com>
-Subject: Re: [PATCH v3 4/4] ksmbd: delete only the stream whose handle has delete-on-close
-To: Ian Bridges <icb@fastmail.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, Gael Blivet <gael.blivet@gmail.com>, 
-	linux-cifs@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 7, 2026 at 8:28=E2=80=AFAM Ian Bridges <icb@fastmail.org> wrote=
-:
->
-> A delete-on-close open of a named stream sets a flag on the inode, not
-> on the handle. The next stream handle of the file to close takes the
-> flag and deletes its own stream, with its own credentials. So the wrong
-> stream can be deleted, and a user who cannot write the file can make
-> another user's handle delete it. A stream that is marked with
-> FileDispositionInformation is also removed when the marking handle
-> closes, while other handles of the stream are still open.
->
-> Keep the deletion mark on a stream object that all handles of the
-> stream share, as MS-FSA does. A delete-on-close handle marks the stream
-> when it closes. The last close of a marked stream removes it, with the
-> credentials of the handle that marked it first. A new open of a marked
-> stream fails with STATUS_DELETE_PENDING, and an open that must create
-> it still fails with STATUS_OBJECT_NAME_COLLISION.
->
-> The stream object is kept per file name, like the other state of an
-> open file. So a handle opened through another hard link does not see
-> the mark. A new mutex orders the opens of the streams of a file against
-> the removal of a stream, and against an overwrite that removes them.
->
-> Because the mark now belongs to the stream, some other behaviour
-> changes with it.
->
-> - A failed delete-on-close CREATE no longer deletes a stream that
->   existed before it.
-> - A delete-on-close open of a stream no longer closes the disconnected
->   durable handles of the file, since deleting a stream never removes
->   the file.
-> - A stream handle reports DeletePending when any handle marked the
->   stream, not only when it marked the stream itself.
-> - A delete-on-close or disposition request on a stream fails with
->   STATUS_ACCESS_DENIED when the file permissions do not allow the
->   removal. Before, the request succeeded and the removal failed at
->   close.
-> - A stream can be removed while it has handles, by an overwrite of the
->   file, through another hard link, or outside ksmbd. Its mark does not
->   pass to a stream that a later open through the same file name
->   creates. That open is not refused, and the handles of the removed
->   stream do not remove the new stream.
->
-> Fixes: f44158485826 ("cifsd: add file operations")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ian Bridges <icb@fastmail.org>
-I have applied 0001 ~ 0003 patches to #ksmbd-for-next.
-Sashiko reported several issues on patch 0004. Could you please check
-if these are false alarms?
+An RFCOMM tty device is reparented under the hci_conn device of its peer
+by rfcomm_reparent_device(). When the ACL link goes away,
+hci_conn_del_sysfs() moves the rfcomm tty children of the connection to
+no parent before unregistering it, and nothing serializes that move with
+the unregistration of the tty in rfcomm_dev_destruct():
 
-https://sashiko.dev/#/patchset/20261206232750.2157914-1-icb%40fastmail.org
+ - device_del() reads dev->parent once on entry and later calls
+   klist_del(&dev->p->knode_parent) for that parent. If the tty is moved
+   in between, its node is unlinked twice and klist_put() dereferences
+   a NULL klist:
 
-Thanks.
+  RFCOMMRELEASEDEV                   HCI Disconnection Complete
+  device_del(tty)
+    parent = dev->parent (hci0:1)
+                                     hci_conn_del_sysfs()
+                                       device_move(tty, NULL)
+                                         klist_remove(knode_parent)
+    klist_del(&dev->p->knode_parent)
+      klist_put(): knode_klist() is NULL
+
+  KASAN: null-ptr-deref in range [0x0000000000000058-0x000000000000005f]
+  RIP: 0010:klist_put+0x47/0x160
+  Call Trace:
+   device_del+0x1ee/0xc90
+   device_destroy+0x8a/0xd0
+   tty_unregister_device+0x79/0x1c0
+   rfcomm_dev_destruct+0x11a/0x290
+   rfcomm_dev_ioctl+0x1b1/0x1a00
+
+ - if hci_conn_del_sysfs() finds the tty just before it is deleted, its
+   device_move() then runs on a device that device_del() has removed:
+
+  KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
+  RIP: 0010:kernfs_rename_ns+0x3e/0x980
+  Call Trace:
+   kobject_move+0x126/0x270
+   device_move+0x2ea/0xdc0
+   hci_conn_del_sysfs.cold+0x7e/0x12f
+   hci_conn_del+0x56f/0xeb0
+   hci_conn_hash_flush+0x155/0x1f0
+   hci_dev_close_sync+0x595/0x10a0
+
+Commit 9b851b09b392 ("Bluetooth: hci_sysfs: Fix NULL pointer dereference
+in device_del()") removed the same race for BNEP network devices by
+limiting hci_conn_del_sysfs() to rfcomm ttys again; for the ttys it is
+still there.
+
+Add a lock to hci_sysfs.c that hci_conn_del_sysfs() holds while it moves
+the rfcomm ttys, and hci_conn_detach_child() that detaches a device
+under the same lock. rfcomm_dev_destruct() calls it before
+tty_unregister_device(): either hci_conn_del_sysfs() has already moved
+the tty, or it no longer finds it among the children of the connection,
+and device_del() always runs with no parent. The lock is global and
+innermost, so RFCOMM needs neither to find the controller of the
+connection, which hci_get_route() no longer returns once HCI_UP is
+cleared, nor to take hdev->lock, which is ordered before rfcomm_mutex
+and rfcomm_dev_destruct() can run in krfcommd under rfcomm_mutex.
+
+Reproduced on bluetooth.git (b8897792d795) with a vhci controller: an
+L2CAP connect brings up an ACL link, RFCOMMCREATEDEV creates a tty that
+is reparented under hci0:1, and RFCOMMRELEASEDEV races an HCI
+Disconnection Complete event, HCIDEVDOWN or the removal of the
+controller. With msleep() calls widening the windows in device_del()
+and in hci_conn_del_sysfs(), every run crashes as above in the first
+round. Without any delay, a stress test with four threads creating,
+opening and releasing ttys while the link is repeatedly dropped crashes
+with the first trace within 20 seconds.
+
+With this patch, with and without the delays, 100 rounds of each
+ordering and trigger, rounds with a connected DLC (an emulated RFCOMM
+peer), the syzbot BNEP reproducer and 90 seconds of the stress test
+(about 33000 tty cycles and 2700 link drops) ran with no KASAN, lockdep
+or hung task report, and a KCSAN build reported nothing in the code
+changed here.
+
+Fixes: acea6852f32b ("[BLUETOOTH]: Move children of connection device to NULL before connection down.")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
+Signed-off-by: Lorenzo Ferrari <loreferro01@gmail.com>
+---
+Changes v2 -> v3:
+ - Serialize with a lock in hci_sysfs.c instead of hdev->lock, after the
+   sashiko review of v2: hci_get_route() returns NULL once
+   hci_dev_close_sync() has cleared HCI_UP while the connections are
+   still being deleted, and taking hdev->lock in rfcomm_dev_destruct(),
+   which can run in krfcommd under rfcomm_mutex, inverts the order that
+   commit ac022970e9fb ("Bluetooth: RFCOMM: connect the session socket
+   without rfcomm_mutex") restored for rfcomm_dlc_open().
+ - Leave rfcomm_dev_shutdown() unchanged: concurrent device_move() calls
+   are serialized by device_pm_lock(), only device_del() is not.
+ - Rebased on bluetooth.git b8897792d795.
+Changes v1 -> v2:
+ - Take and release hdev->lock in the same branch (clang context
+   analysis).
+
+v2: https://lore.kernel.org/linux-bluetooth/20261130173508.78016-1-loreferro01@gmail.com/
+v1: https://lore.kernel.org/linux-bluetooth/20261130103529.65147-1-loreferro01@gmail.com/
+
+Unrelated to this patch, the same inversion is still taken when the DLC
+of an RFCOMM tty connects: rfcomm_dev_state_change() calls
+rfcomm_reparent_device(), which takes hdev->lock, from krfcommd under
+rfcomm_mutex. With an emulated peer, opening the tty and then sending an
+Encryption Change event makes lockdep report it on b8897792d795:
+
+  -> #2 (&hdev->lock): rfcomm_reparent_device <- rfcomm_dev_state_change
+                       <- rfcomm_run
+  -> #0 (rfcomm_mutex): rfcomm_security_cfm <- hci_encrypt_cfm
+                        <- hci_encrypt_change_evt
+
+ include/net/bluetooth/hci_core.h |  1 +
+ net/bluetooth/hci_sysfs.c        | 23 +++++++++++++++++++++++
+ net/bluetooth/rfcomm/tty.c       | 10 +++++++++-
+ 3 files changed, 33 insertions(+), 1 deletion(-)
+
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+index 7cf63bc0f4..85ac1dff0f 100644
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -1998,6 +1998,7 @@ void hci_init_sysfs(struct hci_dev *hdev);
+ void hci_conn_init_sysfs(struct hci_conn *conn);
+ void hci_conn_add_sysfs(struct hci_conn *conn);
+ void hci_conn_del_sysfs(struct hci_conn *conn);
++void hci_conn_detach_child(struct device *dev);
+ 
+ #define SET_HCIDEV_DEV(hdev, pdev) ((hdev)->dev.parent = (pdev))
+ #define GET_HCIDEV_DEV(hdev) ((hdev)->dev.parent)
+diff --git a/net/bluetooth/hci_sysfs.c b/net/bluetooth/hci_sysfs.c
+index c2065abf75..71bb61f0df 100644
+--- a/net/bluetooth/hci_sysfs.c
++++ b/net/bluetooth/hci_sysfs.c
+@@ -34,6 +34,27 @@ static int __match_tty(struct device *dev, const void *data)
+ 	return !strncmp(dev_name(dev), "rfcomm", 6);
+ }
+ 
++/* Serializes hci_conn_del_sysfs() moving the rfcomm ttys out of a connection
++ * with hci_conn_detach_child() detaching one before it is unregistered.
++ */
++static DEFINE_MUTEX(hci_conn_child_lock);
++
++/* Detach @dev from the connection device it was moved under, if any.
++ *
++ * device_del() reads dev->parent once and later unlinks the device from
++ * that parent's klist, and a device_move() concurrent with device_del() acts
++ * on a device that is going away. Callers detach the device with this before
++ * unregistering it, so that hci_conn_del_sysfs() can't move it meanwhile.
++ */
++void hci_conn_detach_child(struct device *dev)
++{
++	mutex_lock(&hci_conn_child_lock);
++	if (dev->parent)
++		device_move(dev, NULL, DPM_ORDER_DEV_LAST);
++	mutex_unlock(&hci_conn_child_lock);
++}
++EXPORT_SYMBOL(hci_conn_detach_child);
++
+ void hci_conn_init_sysfs(struct hci_conn *conn)
+ {
+ 	struct hci_dev *hdev = conn->hdev;
+@@ -79,6 +100,7 @@ void hci_conn_del_sysfs(struct hci_conn *conn)
+ 	/* If there are devices using the connection as parent reset it to NULL
+ 	 * before unregistering the device.
+ 	 */
++	mutex_lock(&hci_conn_child_lock);
+ 	while (1) {
+ 		struct device *dev;
+ 
+@@ -88,6 +110,7 @@ void hci_conn_del_sysfs(struct hci_conn *conn)
+ 		device_move(dev, NULL, DPM_ORDER_DEV_LAST);
+ 		put_device(dev);
+ 	}
++	mutex_unlock(&hci_conn_child_lock);
+ 
+ 	device_unregister(&conn->dev);
+ }
+diff --git a/net/bluetooth/rfcomm/tty.c b/net/bluetooth/rfcomm/tty.c
+index 43a03837e3..166878a66d 100644
+--- a/net/bluetooth/rfcomm/tty.c
++++ b/net/bluetooth/rfcomm/tty.c
+@@ -89,8 +89,16 @@ static void rfcomm_dev_destruct(struct tty_port *port)
+ 
+ 	rfcomm_dlc_put(dlc);
+ 
+-	if (dev->tty_dev)
++	if (dev->tty_dev) {
++		/* hci_conn_del_sysfs() moves the tty out of its connection when
++		 * the link goes down: detach it serialized with that first.
++		 * With the last port reference gone and the DLC detached above,
++		 * rfcomm_dev_shutdown() and rfcomm_reparent_device() can no
++		 * longer move it.
++		 */
++		hci_conn_detach_child(dev->tty_dev);
+ 		tty_unregister_device(rfcomm_tty_driver, dev->id);
++	}
+ 
+ 	mutex_lock(&rfcomm_dev_lock);
+ 	list_del(&dev->list);
+-- 
+2.56.1
+
