@@ -1,47 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.42.244.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649687;
-	b=WTkITU+kw1XHGNC/t3Os3Buh97YryVDM/mV6oKjNXenozFqIbZiJFAXy/TWuVd1wQMsF
-	 71O5Nd7Z1eHJjnGLCtd5oRiJvvUeBEp0YaV9JOI/7Xm/ANbr9Oqv2a2RWNHQy05xt14jH
-	 +QQcZ3WRX2faOVzQB7Wq1AJkV6ZqMBprUSGTi+HEesXDR/9Howl0uvFzwe41rjM+g8TRX
-	 RY7KHcmT2gJiHefj7vyx573glFQs/+pjV/zjMn5GEqlfaqwCWH4qCZrzNUpcbakV4cWN1
-	 gCo/z/XTlgf0KMpeGzUClBsF4xk7pianRgXuPBuOX5UAK/wVs47zVFAphI0SEKZ9wvg==
+	t=1796649698;
+	b=j3B4GwHayMviSYMAblBaZUkQZkOig9Vh5a/A2RVF4qIhGcGA4mgTHrFJ7QSDk4F6pj2D
+	 TTeoWy8iZj616mosTaaEEQ5qOw1Za9RhiQRtdXfBwz2N2XKNHIyO37uPJ+zq6OTDSx9nU
+	 RfKvFvAPtgyan7xAsauJwSDIEyR/ueaeU1ta/s8lY3vZaiN95JtbVXQujchwUoQ7wtdXt
+	 BlMcdklzPZRPY8wvd5udIgImrhwRj3zfd9l/UYE/idVQwsxMshm+KpVDViCe85v/30Gk4
+	 lLpR2cpLE8p/9NsAzdK3Qilx8+Eni/+EZVDfi6UpQGldiLaqDzUtBu+iCUWtWRfJZKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649687;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=4H2PGMi2mxHN149Y4q8w4lC4x/chZ0ZZeRaALSjiXP0=;
-	b=CKrQxqfYWZwCdvGq6McWLwZzE4Cf9VZ3+0wjTFmxoI5zI1eYobRVDrnNEFNLBEtLdwWB
-	 y4nGq+FiC770NXRqrTFe8yfv0C9BH412Zhz+qblVECfRB2XgRdPt/KJ6U8HTkZ+nDWuDO
-	 b6mRpo4DvHRX9tpnlfwueCLgXsD5m0TvtFq65/NIBsB9FXVBi5L8/kKhUWzehuBayGhRK
-	 TZuU30Cik3vqC0hnETMfxxCR9UBRSMMSZAeVLEP7azsk7IQK7yM4aC1Q7zB7PqfLaC1dP
-	 /MDgTTGCJ/OBXreb5+FuL/EVcpmBYJqrIvX+9OYmtW1sozJ8DtR5gTikPsE9WWyN0pA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649698;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization:x-ms-reactions:
+	 X-purgate-ID:X-purgate-type:X-purgate-size:X-purgate:X-purgate:
+	 X-pfmilter;
+	bh=I7HF0GEnr5CgLs4qyzhj3kmzxvNbAkdlwELwc/ZyrWA=;
+	b=hMyQ0S8olIPZ9Cd+UZoc6nCRvydFgTfonyl5KnFFjnSvJGdJEj1KRM2innBKeFwRpv+T
+	 n/rvo1ulq08KPnMZPos9xVWhjrpe2nPve9N2YwF+iLaKaelc+GJeqDS0LXMNJSLCSL5Ja
+	 qPiUY0iTzu3oIU1ZS1LS0Pp3ikxE90TR4wdzDOEml72dLQteu6wEExYGHqBr8rfQyw1HV
+	 e+7UMQ+H048idfO9mPVs27rgCVMFoJ99nEcfB0tjCx+gmyGvOoSIBA+6OtQQFaw7h4nX9
+	 3ZOJm7n/IGjCa61Yrt38K1x3nrT69vDlpN5nuRkevZJ271CRq6T3RTivVErBJquGc9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KlZ4nDZt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fritz.com;
+	spf=pass smtp.mailfrom=fritz.com;
+	dkim=pass header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=ilDPiTk3;
+	arc=none smtp.remote-ip=212.42.244.119
+Received: from mail.avm.de (mail.avm.de [212.42.244.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35FE2606A682
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:21:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C0A606A31F;
+	Mon,  7 Dec 2026 13:21:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00C0A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fritz.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fritz.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KlZ4nDZt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E2DD1F00936;
-	Mon,  7 Dec 2026 13:21:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649687;
-	bh=4H2PGMi2mxHN149Y4q8w4lC4x/chZ0ZZeRaALSjiXP0=;
-	h=Subject:To:Cc:From:Date;
-	b=KlZ4nDZtKHw04UeVkbIJgfWIBvNfYjodr4GGITqtIO6CbydgeFo0HauyrcNIh492C
-	 de8HKpAisvFO19Zxsj2zpXM3xzUXL5gYvnLMcxOc2OxQget+39n0dn6UfabnrZChUA
-	 /0xyibHmx8uQxuprWF9/xbusz27iTx1+iW04kvs4=
-Subject: FAILED: patch "[PATCH] mm: vmscan: allow writeout of swapcache folios without anon" failed to apply to 6.18-stable tree
-To: nphamcs@gmail.com,akpm@linux-foundation.org,axelrasmussen@google.com,baohua@kernel.org,baolin.wang@linux.alibaba.com,baoquan.he@linux.dev,brauner@kernel.org,chrisl@kernel.org,david@kernel.org,hannes@cmpxchg.org,kasong@tencent.com,ljs@kernel.org,mhocko@kernel.org,qi.zheng@linux.dev,ryncsn@gmail.com,sashiko-bot@kernel.org,shakeel.butt@linux.dev,shikemeng@huaweicloud.com,stable@vger.kernel.org,weixugc@google.com,willy@infradead.org,youngjun.park@lge.com,yuanchu@google.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:21:24 +0900
-Message-ID: <2026120724-zips-flakily-7425@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=ilDPiTk3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
+	t=1796649687; bh=nQMDah5T0LU3DfuHkkJeYlQ/pOXC4ahw3KNXP7vglts=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ilDPiTk3a2GpigVVovQsZNNegBXgIixzgtmJiJAzRTtWubeQBNoripzw7ovqNZmzQ
+	 aMU8/0iVPgZ07+OM3D0eroYI12lO9jLXGF8gGh7zny26G3OPwtdB2crMIFRNXlTrp7
+	 98/ET36nVU1EaSfAsI/gr5lT8Jw0kcPMOVnIdX/+ovSUY8bp1yLZiE9mS7N9+I1hrD
+	 6NKCUqtwpOALmLK3UP9/mpsPRTDE7FrhPev89h4WVpbS8cZtfeCo+5B/6hxb4rLI6C
+	 tMELk7ktPyVqPFFOsWzhgj9arBcngLeDJX2AX3KR7yq657Z6Jt9bldBm+UM9XLpJW2
+	 DWf1moMRDfTHw==
+Received: from [2001:bf0:244:244::78] (helo=mail.avm.de)
+	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
+	(envelope-from <n.schier@fritz.com>)
+	id 6b16b2d7-9684-7f0000032729-7f000001c9c6-1
+	for <multiple-recipients>; Mon, 07 Dec 2026 14:21:27 +0100
+Received: from mail-auth.fritz.com (unknown [IPv6:2001:bf0:244:244::78])
+	by mail.avm.de (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 14:21:27 +0100 (CET)
+Date: Mon, 7 Dec 2026 14:21:26 +0100
+From: Nicolas Schier <n.schier@fritz.com>
+To: HONG Yifan <elsk@google.com>
+Cc: Nathan Chancellor <nathan@kernel.org>,
+	Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
+	Masahiro Yamada <masahiroy@kernel.org>,
+	Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	linux-kbuild@vger.kernel.org, linux-um@lists.infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] kbuild: avoid recursive make headers when HEADER_ARCH is
+ set
+Message-ID: <20261207-sophisticated-fine-starling-1818ae@l-nschier-aarch64>
+References: <20261204232102.1380500-1-elsk@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,102 +76,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261204232102.1380500-1-elsk@google.com>
+Organization: FRITZ! Technology GmbH
+x-ms-reactions: disallow
+X-purgate-ID: 149429::1796649687-DBDB4B72-06A7E1B2/0/0
+X-purgate-type: clean
+X-purgate-size: 1714
+X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
+X-purgate: clean
+X-pfmilter: host: postfix-mx-02  mail-id: 85772A0536  external: no
 
+On Fri, Dec 04, 2026 at 11:21:02PM +0000, HONG Yifan wrote:
+> When HEADER_ARCH is set (ARCH=um), the headers target spawns a recursive
+> $(MAKE) -f $(srctree)/Makefile HEADER_ARCH= SRCARCH=$(HEADER_ARCH) headers.
+> This re-runs $(version_h), scripts_unifdef, uapi-asm-generic, and
+> archheaders a second time.
+> 
+> Because headers is in no-dot-config-targets, the recursive sub-make skips
+> include/config/auto.conf and drops CONFIG_WERROR flags (-Werror and
+> -Wl,--fatal-warnings) from KBUILD_HOSTCFLAGS and KBUILD_HOSTLDFLAGS,
+> causing scripts/unifdef to be recompiled on every prepare build with
+> CONFIG_HEADERS_INSTALL=y and CONFIG_WERROR=y. During parallel builds, the
+> recursive $(build)=scripts scripts/unifdef also races with the scripts
+> target even when scripts depends on the outer scripts_unifdef.
+> 
+> arch/um/Makefile's archheaders target already invokes
+> ARCH=$(HEADER_ARCH) asm-generic archheaders, generating the required
+> arch/$(HEADER_ARCH)/include/generated/uapi/ headers. Invoke $(hdr-inst)
+> directly for include/uapi (passing SRCARCH for include/uapi/Kbuild) and
+> arch/$(or $(HEADER_ARCH),$(SRCARCH))/include/uapi instead of recursing
+> into top-level headers.
+> 
+> Investigation, verification, and patch drafting were assisted by Gemini.
+> 
+> Fixes: 268d191abc57 ("kbuild: implement CONFIG_HEADERS_INSTALL for Usermode Linux")
+> Cc: stable@vger.kernel.org
+> Link: https://lore.kernel.org/r/CAABy=s2iGODbNUdjYFd3MHLsTWsoN3_L5=v4aTX_wW4C3n1_Rg@mail.gmail.com
+> Signed-off-by: HONG Yifan <elsk@google.com>
+> ---
+>  Makefile | 8 ++------
+>  1 file changed, 2 insertions(+), 6 deletions(-)
+> 
 
-The patch below does not apply to the 6.18-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Thanks!
 
-To reproduce the conflict and resubmit, you may use the following commands:
-
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
-git checkout FETCH_HEAD
-git cherry-pick -x 4436e171b0a46e06c16b8eb7dcc9e7ff5436dcee
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120724-zips-flakily-7425@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 4436e171b0a46e06c16b8eb7dcc9e7ff5436dcee Mon Sep 17 00:00:00 2001
-From: Nhat Pham <nphamcs@gmail.com>
-Date: Tue, 10 Nov 2026 07:14:05 -0800
-Subject: [PATCH] mm: vmscan: allow writeout of swapcache folios without anon
- mappings
-
-Patch series "mm: fix swapcache writeout and cluster table races", v2.
-
-Reviews of vswap and v1 of this series found bugs in existing swap code.
-Allow swapcache writeout without anon mappings, publish cluster tables
-with the allocator locks held, and leave tableless clusters to the
-allocator.
-
-
-This patch (of 3):
-
-Unfaulted zswap readahead folios can be dirty and in swapcache without
-an anonymous mapping. pageout() rejects them before swap_writeout(),
-so reclaim cannot write them out while their swap entries remain
-referenced.
-
-Allow swapcache folios through the filesystem folio check. They already
-have swap entries and can use the existing swap writeout path. Anonymous
-folios outside swapcache have no mapping and already return PAGE_KEEP.
-
-Link: https://lore.kernel.org/20261110151407.789960-1-nphamcs@gmail.com
-Link: https://patch.msgid.link/20261110151407.789960-2-nphamcs@gmail.com
-Fixes: 84798514db50 ("mm: Remove swap_writepage() and shmem_writepage()")
-Signed-off-by: Nhat Pham <nphamcs@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-181078@kernel.org/
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: <ryncsn@gmail.com>
-Cc: <stable@vger.kernel.org>
-
- mm/vmscan.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 6a1af9b92349..877664642fa6 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -714,7 +714,8 @@ static pageout_t pageout(struct swap_io_ctx *ctx, struct address_space *mapping,
- 	 */
- 	if (folio_ref_count(folio) != 1 + folio_nr_pages(folio) || !mapping)
- 		return PAGE_KEEP;
--	if (!shmem_mapping(mapping) && !folio_test_anon(folio))
-+	/* Anonymous folios outside swapcache returned PAGE_KEEP above. */
-+	if (!shmem_mapping(mapping) && !folio_test_swapcache(folio))
- 		return PAGE_ACTIVATE;
- 	if (!folio_clear_dirty_for_io(folio))
- 		return PAGE_CLEAN;
-
+Reviewed-by: Nicolas Schier <n.schier@fritz.com>
