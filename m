@@ -1,105 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796664232;
-	b=pU4DGYvaB4oU0DpQWVdROm5jCh5nvk5jp6TVsThOjL4cJfw7Vmus0s2R/v1znSRkliBm
-	 6ogt/9uwWgW2GzEipa5S5zuXG4xOSzEAuLoRzOqOvFtWjnPplkaJCsAd7gIg2+0sk7Pji
-	 xbIPwgz3tDstXWJ9QS+Oetlxn9jIsOCH2zrTl1e4+i46lq3ZI6vyLGYLmEC42v9ZbRleE
-	 7JAVIxJIr3UxEt6HXNq9RDPgQRBrun7xpAIPz6Cq6VnhdelLhZSy7Z6n485N+kJZENDYG
-	 CBKHSeT036RFW3e5bRMgctmqAeD386IgUhnbbmtfE11FVfaWP73zp6N8CW4YYlqlfIA==
+	t=1796664335;
+	b=nkt55SN27Hl9Fsd5dfXjdVun57MJ2+bs4lFhncfWHT0xJW++6kUcDLFux3eBOSQk/OUy
+	 r9bJGTVUghM4UqPzNjejl34sXCi+2qguRPDmdJUstuVuhcKlNYvDCfd77d8YQvKavTlCa
+	 Cyvxut2dl7C9IuVsgg2TvePGnOC5g7Q4RBQbHkWjdLC1rJqmHoefJLk78ugtlae/0jTgw
+	 4t80jtjHarQGI86gbBK+cKuCNHEZjIEDTEv0mZhxZHwoW6tRfrWswWUaj9w6jPZ0kEQu5
+	 khZo5ZvY2Uw9fBHwCadJGkRNDgdAfLv16Jdo2an8LFcArKOewfRePHSM8NNWa/yWqaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796664232;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xLpSxGAMB/1GpcHb7ZEEUoxiBlZaqFnFjzjTDYvtgWM=;
-	b=Zk9Kv7jGh7DzBAxi3u3l1QDRBLdh8Jd6PpMIY/FbZUyX5JjwBwArrgKBpd9SWhlCcRm2
-	 u1XWeTaapE+Uppz8IIKJcgKB9Is/C/VMcd3K2g26tzLf3XUH88CNjj1gTKYdh/m/nfkyw
-	 l4sGkw6k0G/Sg1VouS+0HQbCM/qamvqGPGcbBuav5FWMV3so7NOBwMakI4I+yJtZ7Hwu5
-	 jDTxGb0TXA0xoWSKU0n3gqh2Pa8x2si7fO/bppNdu4Ik9Fz4N+RhOQWx4t9ILdhYVOQHZ
-	 P/mB117kKxxi0qOui+F0Ld53ZubX4/yaoUyXdR3wKXal660noDXYHUv/z+fWMcMW6Yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664335;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=TG+LhFY4M3VhOhu12bPatM31ebf4lV4fc/D/K52aX+c=;
+	b=VTcSQ8rPxFfk1+GuJrJZmNctLgAaKKkGH1LDPdeE0CkbbCcX6OvaLv3VVk7rbW7EN4NV
+	 B3Lhyjv6QkNNIPdKDBME3j0vaWZIboVAR9et17iVwPHna6yi9VGWzcQTSNgLp2oJNwfvr
+	 Y/osurWMZEF/NbbhVDVt1IJeRcNx7QNTdTe2JBKEinQ34CdZ4PJXNIPbMAxA7b/TsIB49
+	 suw7bXG5mCGbogiJ1ns+DhugreWWMrqbWZScTroqOHIAi0os2cVHYY7THSgDXkJpMCD8x
+	 V+kTH3xv+IFXqD1CIZueh5+dz1OeH9dN1RTuee1dB6VA4u6bE9Yx5GxzyHBwfr5hLaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K0ivCNWV;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=fastmail.com;
+	spf=pass smtp.mailfrom=fastmail.com;
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=WAv5UZYM;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yZ++Lop3;
+	arc=none smtp.remote-ip=103.168.172.154
+Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8476606A6A4
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 17:23:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8476606A6A4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9EBC606A31F
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 17:25:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9EBC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K0ivCNWV
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so3043867f8f.1
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 09:23:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796664230; x=1797269030; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xLpSxGAMB/1GpcHb7ZEEUoxiBlZaqFnFjzjTDYvtgWM=;
-        b=K0ivCNWVHQZ1hQYf3kjqp/zIY87JQRrMSybEQastDoLd8xtcAVmd4Xia8Faor3Jd5u
-         ThT6/xSa4GJVwlhXxJM9wC6R8ibPbqvoW3YCk2qPSc3RFetKb3W9AMbG8wap73sKfuec
-         cmpZbflTrm9FrwJ99M4JDzMSCUfqQu69KhW2HXIltqeH2CNCmGqsSNukHoDIWqihL1y9
-         RI/84YlhMea4yGKrGOFOmhp2ZuCyzZhHMoZO3c+SV8HHtrVKBQB0uvj2X0U6z2Xe9DGG
-         lvTGvApKifJnhYuU4kN/0pZhKHcNTsOrI14CTAb2CPlDCfyl2J8rbqbFhUSraaNMvuPq
-         PmSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796664230; x=1797269030;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xLpSxGAMB/1GpcHb7ZEEUoxiBlZaqFnFjzjTDYvtgWM=;
-        b=F6Gz8VvLWweilrBlDxcdEYGZ3a3i3R55Xm5LS2QBfL+K7ClEQEAtGB55xN/uE485Ps
-         I89AWH8K2vTw2xbB/+zCaIq2OIjOZK05kKtOuUo+PGGgP4unthTQ3/ezVmBQbRdASQgV
-         LPUzx7qmqzBBKRgKXlyuMoIIdrKdJ8d0Yi/oqWxKazk6h5DL6fPpIW0ztJ2Az/rsx8bk
-         FwuyqwDW0BM3VeUgdB1xSfo0lZqaiZJoUpdaWwj07Zp3jlTQjCzQX31U9vDaL9llaLpt
-         /8L+w/HbIc/qJzaY3GEsh8gYQlmRBMTXPt3nstXzKJqhuM9VlVjUOsqDDYkQYnnFdb2H
-         50aQ==
-X-Forwarded-Encrypted: i=1; AL+hErF5G/F2suRBxD/Qy+D4zc/LExo4g4M+nJV9DLolp7h3nZcUer0rjavTH47q0OBefpzlboIlk4I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKDGI31O8oOgKkCzE1D1RemI2KOPiyYqUW8mQoXPxzaJpWcWwf
-	R2gm+8/r5JxGzL56s2poyfAH+NpzfQDuC0BYbiBF0b2fH8sA8dMVjSZo
-X-Gm-Gg: AZFdTZdbEPu0ONKx9fUpLZAq9PeSZUOdAn1JKPgde5iWMgO2GE7NgRfSf/50SA6cFXZ
-	Id/3HN+eGMb5ZtkwgH77pQZjJvw0uyXP34rRtXIyKsVQdb1f2RPY/ee1FxLadzi0WVDzjqMirhP
-	PUe03iRiD2UioOpmeY/9IIXO4MXiwmd3zNJuLZ3UeZmcn1f/nxa0XFzHGafenw/ryih+lqU9dbV
-	OZKYisFZ0dMNGkyuMbVw1BaCCadYe5I0LJ6DTCP0yoG2riW4NSIIRoCv0PRpnhU6wR1hwU4h6BP
-	zvd4DPNKXWD2GEsx0Ipmfr7rE9hcKqbzVbg7UHOuB0a560dESzvSYfx6Ws5IxnoEDhRIIqRJeM0
-	xG3MyvkishiR7x4Cg0fyemYpLX/MuT0QJadvjrMmPW1j589DnYMma2n/o7a/FyPKpyLT/PDJ4ox
-	/ZOU7Iw7r8YoituUS1K3NChPC2g8Bd2ZwZKY99hbdkrd+QfGNnsR5LOv/YaZ4R7m+sIFeN2zNMJ
-	mHPPMYXdujFmihS0jNM5QLNSNp7xR2Jk6T0HS+d5QN/wWh8k/rgDvMpC++zjoKHKJqEb2782lI7
-	Fuv+2DyRwvcQevl69RKbfuZfBNHqp3FEj4I=
-X-Received: by 2002:a05:6000:4518:b0:4ce:53bf:f78b with SMTP id ffacd0b85a97d-4d1e2a133cbmr14763058f8f.4.1796664230091;
-        Mon, 07 Dec 2026 09:23:50 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e1a59a3sm25844985f8f.7.2026.12.07.09.23.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:23:49 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Stefan Eichenberger <eichest@gmail.com>,
-	Yao Yuan <yao.yuan@freescale.com>,
-	Wolfram Sang <wsa@kernel.org>,
-	linux-i2c@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: [PATCH v3 4/4] i2c: imx: return -ENXIO at once when a DMA write is not acknowledged
-Date: Mon,  7 Dec 2026 18:23:44 +0100
-Message-ID: <20261207172344.3616028-5-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261207172344.3616028-1-mehmet.fide@gmail.com>
-References: <20261207172344.3616028-1-mehmet.fide@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=WAv5UZYM;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yZ++Lop3
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 32F0D1400140
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 12:25:34 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 12:25:34 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1796664334; x=1796750734; bh=TG+LhFY4M3
+	VhOhu12bPatM31ebf4lV4fc/D/K52aX+c=; b=WAv5UZYMew5rcarXk9amim4pS8
+	sTvCNHl2FzQ7FVeuAhf7w20FfdzjlZL1VJcpTnld21q6NB8kHGbs1FdvsEiSczmg
+	Haqhj89Fm2Pz6pY+M1VATqjsaqOmMNhed2bBoR/xUY3zgvwlsiP4i5kt0mvYUy7c
+	ICxNozP6Qx8utw0fte+mviSVDc42YLKHLihS63Vd/H593212DF9nScKzh8PSWdUU
+	X2AkamMSDEdClMqauhSJj4S1eOTp4wWofvBHPAWFeu8mxvTO33JmcrIaJsbuVCu7
+	Ih6W7vl6c4v0M0EKGaBGYMJyI1tKU7fMqyRg/T+rYP0cgwJ+eQhIoMJORyVw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796664334; x=1796750734; bh=TG+LhFY4M3VhOhu12bPatM31ebf4lV4fc/D
+	/K52aX+c=; b=yZ++Lop3u2vFIClurWjUNtiM3mU/kLaziCoCu8ZlOGL/sFJc6MR
+	6PPKFyZoIjU2aq+ZE/G8gYdv6npVv9ApBDHHWLBFMeuuj8jFQ5AW2vLeP/shgPwM
+	/IgemiE/e9guJn5qPpqb/KQCFzxa9jhAnhnjDYp6uzCILAiNySNUi0cDFpPGaGc0
+	1nUQoLbARjRdzTwuVikqlX7bEW2dmiFrvZ7vE6OwTV5K07XZ7kzslsNGAIf+sD0/
+	9kIT0txudOnXqu1oee5xuzN/pYfWH4Ufhw0C6H9lFw1HzKgTvo78JSpkBifzHMBe
+	MXv6i46A6aSootrBX3f0bDHKtjdLCC++1Og==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796664334; d=fastmail.com;
+	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:E3ylzE5WeN1ONuNi2j9Ky8iaVbxqSxPs+zG9Kmc+s7sXXFL
+	LqNvjo6IJ83p/5dOau936Sc7D7u7C86ap9J/50jWJQC+polq6a5acWoyvOHRpzPz
+	IH0lSrGP8SMpYVMNXle4TmMrPxMPrLmI6+JygNxfhrBIxbVmmjnHzlA88mssYPz9
+	ENOISctpAXN8m3Oet57YPUqsz2ogcWdhfuh70ca+7KrQoU+vH+ucegAPDCWwm5k2
+	ZgiT2ojx4lVhMffcQPcFpSJ3HzUrqVGx4FHykmvS8ZPHunfr1hG4uNLgyjoQfz6D
+	jgOrJNIY58BEkW61msaFAfEcTecf+PoDEeToedA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:wzlDWOvqpnvuFe8pTeyQryq8LaQuSqOgZCxvtqxR1Hg=:6vSfquV0kKW9QoxuMoDAFhvBq11NEvuEx03Q2wdXOeY=;
+X-ME-Sender: <xms:DuwWa6OiYwH0RkqXvF5HZq7jmTvsthU473UkJuWLRKTJ-GgsrdUUOg>
+    <xme:DuwWa4CsN_Ic2hcwGMkBmLm7Ug0CBdNsQnwOctmPYBZPuG36C7ASLX96E_W15kz5W
+    gVzoObs0hTMKYBDPVC33j8Ok1OopZs8Cefz5S1Bx_s8we0IFQtzG-F6>
+X-ME-Received: <xmr:DuwWa3cwPMA5ltrOaDtP0HOaZ4hvZ0HQiztxDxnCINcP1SCYGGRG1Et1jwbzcHIsfJJs90NyN4Tb6yK32KI>
+X-ME-Proxy-Cause: dmFkZTFiUAsdw7DGzg7Yfu1KNi6QtTYh+Sx7Nf3UlItexHv6V+B4ArBUna76pyd4qltSKp
+    95lCro58lB/N9ACz1zGcHrQm1/PHx+e0TZuC4QWCN7uwBxI0VHJCGTAZ+/j+AQmvLQc4Rm
+    /Me9h0aBsiXSkOiFZz7rWoMt6Qs6H9kGKTG32NAkL0Sy0rhpG4/5idInCQqbBAx3FmnLSt
+    /7lTdNU3hDyUsTMrc3ng0+8yqvJ1Ts7uNXrbDKomEIWBX3PIQGiH0vZ9RlSR92fyYFeqMZ
+    i/ObknTJGSPnEwW9K7VpJ2NBFGgrKPZC+VYw8/1DNctA4K9LwcZAEaxgyrJ58IvjUqoet0
+    Nk2/v7gm1tAwgjLN83W2VMIo9CEfny9m6JuUtet6Gg039AMpVaErWTe7SqA6qdVlV52YOo
+    AwMOarKMNRkzPCW/fLI8GGSWaq31LI32cFpwF09wHprGptcvKQEqc3IKJ1RNn7PP7YMz23
+    Jd9Z5+43iVDnTL0/LTCYxfIC+hGRwzzZftBySdex8SoM9sfdZts7+JLjrdOFFGlwCdBjhT
+    Zor0vduBdAucdt7TrMwBiC9ryAtsV7yJpHoSosSbDMsxRhfdP5HXEjefbbyZe6YbUoiLlg
+    SHZuHOIoPCyQBqnoFwaS/ec9IjYwFEvzWMipdpVNsetIqg4XoYvXhTsPLS3A
+X-ME-Proxy: <xmx:DuwWa3OqyEGDj0hGpSFksMOYg7S_wJWYwxCwOOIlBo6CDFf84N0KkA>
+    <xmx:DuwWa3Jz1k_7U3hD0iIKWbDw5kfHKIbwQMIrn9Sx0MqfS2yetk6KGA>
+    <xmx:DuwWa3KR19PTZSwm-YZAtTLNOut-w_DYiMdq2nnJx2emKj3hpRR_CQ>
+    <xmx:DuwWax6qUFPDmXQsCwyHd4hRPuimc6iUUEfYWsE3yavOf5suVR1Vcw>
+    <xmx:DuwWa1ad8K6EKD4FT7rwJqn8IzpE2ls2j-_mfjY8hfrvyE00t45t_FuY>
+Feedback-ID: i80b64ba7:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 12:25:33 -0500 (EST)
+Date: Mon, 7 Dec 2026 09:25:33 -0800
+From: Juanlu Herrero <juanlu@fastmail.com>
+To: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>
+Cc: io-uring@vger.kernel.org, netdev@vger.kernel.org, 
+	stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Yedidya Feldblum <yfeldblum@meta.com>
+Subject: Re: [PATCH] io_uring/zcrx: reclaim returned fallback buffers before
+ ENOMEM
+Message-ID: <axbrxm3vDONVez0e@devvm8761.dkl0.facebook.com>
+References: <20261123-b4-zcrx-fallback-reclaim-v1-1-17e9202cbc77@fastmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,62 +123,128 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261123-b4-zcrx-fallback-reclaim-v1-1-17e9202cbc77@fastmail.com>
 
-From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+On Mon, Nov 23, 2026 at 10:07:04AM -0800, Juanlu Herrero wrote:
+> Copy fallback can return `-ENOMEM` with an empty freelist even when
+> reusable buffers are queued in the refill ring.
+> 
+> Drain pending returns on an allocation miss and retry once. Drop
+> `alloc_lock` before draining so buffer returns can acquire it.
+> 
+> Link: https://github.com/jlhe97/liburing/commit/0509277390db1e25a340b7b5bf5dedb158c702f3
+> Fixes: bc57c7d36c4c ("io_uring/zcrx: add copy fallback")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Yedidya Feldblum <yfeldblum@meta.com>
+> Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
+> ---
+> Drain queued returns when copy fallback runs out of free buffers.
+> 
+> Testing: premature `-ENOMEM` after reusable returns, 20 liburing trials
+> per arm:
+>   7.4-rc1:         20 before, 0 after.
+>   7.1.3 backport:  20 before, 0 after.
+> The existing ZCRX suite and regression use loopback `ZCRX_REG_NODEV`.
+> 
+> Regression test:
+> https://github.com/jlhe97/liburing/commit/0509277390db1e25a340b7b5bf5dedb158c702f3
+> ---
+>  io_uring/zcrx.c | 39 ++++++++++++++++++++++++++-------------
+>  1 file changed, 26 insertions(+), 13 deletions(-)
+> 
+> diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
+> index 6d7abb1636e7f..35ad924970064 100644
+> --- a/io_uring/zcrx.c
+> +++ b/io_uring/zcrx.c
+> @@ -1517,17 +1517,12 @@ static void zcrx_return_buffers(netmem_ref *netmems, unsigned nr)
+>  	}
+>  }
+>  
+> -static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
+> -			 struct zcrx_ctrl *ctrl)
+> +static void io_zcrx_flush_rq(struct io_zcrx_ifq *zcrx)
+>  {
+> -	struct zcrx_ctrl_flush_rq *frq = &ctrl->zc_flush;
+>  	netmem_ref netmems[ZCRX_FLUSH_BATCH];
+>  	unsigned total = 0;
+>  	unsigned nr;
+>  
+> -	if (!mem_is_zero(&frq->__resv, sizeof(frq->__resv)))
+> -		return -EINVAL;
+> -
+>  	do {
+>  		struct zcrx_rq *rq = &zcrx->rq;
+>  
+> @@ -1542,7 +1537,17 @@ static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
+>  			break;
+>  		cond_resched();
+>  	} while (nr == ZCRX_FLUSH_BATCH && total < zcrx->rq.nr_entries);
+> +}
+> +
+> +static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
+> +			 struct zcrx_ctrl *ctrl)
+> +{
+> +	struct zcrx_ctrl_flush_rq *frq = &ctrl->zc_flush;
+> +
+> +	if (!mem_is_zero(&frq->__resv, sizeof(frq->__resv)))
+> +		return -EINVAL;
+>  
+> +	io_zcrx_flush_rq(zcrx);
+>  	return 0;
+>  }
+>  
+> @@ -1656,20 +1661,28 @@ static struct net_iov *io_alloc_fallback_niov(struct io_zcrx_ifq *ifq)
+>  {
+>  	struct net_iov *niov = NULL;
+>  	unsigned area_idx;
+> +	bool reclaimed = false;
+>  
+>  	if (!ifq->kern_readable)
+>  		return NULL;
+>  
+> -	guard(spinlock_bh)(&ifq->alloc_lock);
+> -
+> -	for (area_idx = 0; area_idx < ifq->nr_areas; area_idx++) {
+> -		niov = zcrx_get_free_niov(ifq->areas[area_idx]);
+> -		if (niov) {
+> -			page_pool_fragment_netmem(net_iov_to_netmem(niov), 1);
+> -			return niov;
+> +retry:
+> +	scoped_guard(spinlock_bh, &ifq->alloc_lock) {
+> +		for (area_idx = 0; area_idx < ifq->nr_areas; area_idx++) {
+> +			niov = zcrx_get_free_niov(ifq->areas[area_idx]);
+> +			if (niov) {
+> +				page_pool_fragment_netmem(net_iov_to_netmem(niov), 1);
+> +				return niov;
+> +			}
+>  		}
+>  	}
+>  
+> +	if (!reclaimed) {
+> +		io_zcrx_flush_rq(ifq);
+> +		reclaimed = true;
+> +		goto retry;
+> +	}
+> +
+>  	return NULL;
+>  }
+>  
+> 
+> ---
+> base-commit: 0659e44ce739ecd856164c75a5325b7959a2921d
+> change-id: 20261120-b4-zcrx-fallback-reclaim-39d7a99f71dd
+> 
+> Best regards,
+> -- 
+> Juanlu Herrero
+> 
 
-When a byte of a DMA write is not acknowledged the controller raises its
-interrupt and no DMA request, so i2c_imx_dma_write() blocks for
-DMA_TIMEOUT (1 s) and returns -ETIMEDOUT, where the interrupt driven
-write returns -ENXIO.
+Hi Jens, Pavel,
 
-Let the interrupt handler end the wait when it sees a missing
-acknowledge during a DMA write, and return -ENXIO. The last byte the DMA
-writes is still on the bus when its completion arrives: look at its
-acknowledge once the byte is out, before the final byte is sent.
+A gentle ping on this patch. Is there any additional testing or info I
+can give to help with the review?
 
-Fixes: ce1a78840ff7 ("i2c: imx: add DMA support for freescale i2c driver")
-Cc: stable@vger.kernel.org
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
----
- drivers/i2c/busses/i2c-imx.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
-index fbfabceb29ac..06b082c677a3 100644
---- a/drivers/i2c/busses/i2c-imx.c
-+++ b/drivers/i2c/busses/i2c-imx.c
-@@ -480,6 +480,9 @@ static int i2c_imx_dma_wait(struct imx_i2c_struct *i2c_imx)
- 	if (!wait_for_completion_timeout(&dma->cmd_complete,
- 					 msecs_to_jiffies(DMA_TIMEOUT)))
- 		result = -ETIMEDOUT;
-+	else if (dma->dma_transfer_dir == DMA_MEM_TO_DEV &&
-+		 (i2c_imx->i2csr & I2SR_RXAK))
-+		result = -ENXIO;
- 
- 	if (result)
- 		dmaengine_terminate_sync(dma->chan_using);
-@@ -1123,6 +1126,9 @@ static irqreturn_t i2c_imx_master_isr(struct imx_i2c_struct *i2c_imx, unsigned i
- 	switch (i2c_imx->state) {
- 	case IMX_I2C_STATE_DMA:
- 		i2c_imx->i2csr = status;
-+		if ((status & I2SR_RXAK) &&
-+		    i2c_imx->dma->dma_transfer_dir == DMA_MEM_TO_DEV)
-+			complete(&i2c_imx->dma->cmd_complete);
- 		wake_up(&i2c_imx->queue);
- 		break;
- 
-@@ -1248,6 +1254,9 @@ static int i2c_imx_dma_write(struct imx_i2c_struct *i2c_imx,
- 		schedule();
- 	}
- 
-+	if (temp & I2SR_RXAK)
-+		return -ENXIO;
-+
- 	temp = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2CR);
- 	temp &= ~I2CR_DMAEN;
- 	imx_i2c_write_reg(temp, i2c_imx, IMX_I2C_I2CR);
 -- 
-2.56.0
-
+Juanlu Herrero
