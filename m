@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796641012;
-	b=FjKmZVt6kNdYq6byEd1vkVTgW1fh9cU/AXhFcuyHcbPGXksIJ4Ver3UEo/qUI+gsDQer
-	 Gw3iSg//+W+UHJfzr/GCTjBTxKVGQuZOCfPOb1CH1fFHfCkxQy5+UzpoaO9en75yTRRR7
-	 xNcpH/vXJMAmqVPl5y35/BOcJEQm3S7e//traITPsEvuqARNK5tk2wZfgh5UMN1agarne
-	 S7H16dHDSKZDrBYXKOdA3TZ6FUFvQpleQZZR8zcDvcmNgtX+vSrIYMJimwMQhqFmMyhe7
-	 j+DEbzzPgEIv5u2x9CSPMdIrVCd4bmrQGUqfXA9CnlX/fr35O9675FuEtHT9EWgM4uQ==
+	t=1796641075;
+	b=DRgPjJ1M04BA8zFVK8GnVNvokMBmjuDHIHt3iyiWC/6jGmUkmfqs1g25X64AaDmQQOFX
+	 Uxf/ZCquJlyvvDNFx5f/lItvWmTMRATTZfcdPeVE3r+wW2bODhbJsHRlyM2E06l5FS9k9
+	 0ZOHsRS4T57UahpuLUp5rVoqyNJt/hkxdpC168hAJAL4xpIdcHfJ1QxtHRvIBSKXCRQob
+	 vH9J2+hqfmZ8/ly/IhHf7iCRrYx0zwQQJiV1OPBXhiRymqMM7I79xuYk/jYsrRpamCFPQ
+	 nkJ2UX3MzhTSURZ7EZN61uWh/nsDy6N+7wDKRZlHBN1M85yUNJFL8NIHI5HfbGDAUwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641012;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=EWHo9B9UTr2nHDSZA6Q13wG6F+hpOgn0xmgAIPxFiuQ=;
-	b=5BHtq8NytNivxWFZ93UMBxsU1xWyD3M+TFLNNZSM2XJcQ6Sl2Frs3C7eiOCG627Hqwdo
-	 gAaep4EYRCMZdgTFh+C37e09I4/K5tNS+Wyn+dBiGqMd3/ORsbmAMcLkqogtiQ4nTL86K
-	 FBg52LOvCeNkXnnMdQZwb1CZulDxBu91s28Ex3/GqijQyhebE10Izee4Tj6uO0mNQ77PY
-	 Y5fCuABuzxGDli6NYwbNSEQnELowrsm+4SZd19xe+Zhakc2AcHkSTsny+yavMpbAM+wNX
-	 vsMHj+dvrnaq168MB3vBk4893l5RVhNiNbHPkzWo3H6T9VAZpwrZuBRcLAiS3kFzxEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641075;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=OZaPwhfb5+PsG47pfwlk+8GP2AhuuPOitJUltgde7gg=;
+	b=f/cDH1Ca6ShGOpMD4n+xEjqMh6eKvNQNQGKVhoiUbubbY/Skq9c89bwfFPioiIUwilG2
+	 2d8HuUYzn/5wDB15nsdMo3RUl6VN8a0Bja7z71G63+0vaoEFaaXVKqu1xNDd8YaO0quSD
+	 rQWc8qnglgZ24FudyTvL6an3lyvAvT0hd+NLvLOrC2x7z35vK9CSsv+oFSziZhey/slRY
+	 9dqNC0fbxGcDfge3g/EcE/NI55iyDi+OopFVfufR3RFUPQHULy0MNrP8dqBQEcEh2IiWq
+	 XEj9osJCmqED8jtpPTru4niBTyZMoDZ05VC6UAVJ0DrNwtoObzsyXSIgj9OYWTVRBvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qqOSgTT3;
-	arc=none smtp.remote-ip=202.12.124.136
-Received: from flow-b1-smtp.messagingengine.com (flow-b1-smtp.messagingengine.com [202.12.124.136])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9fjSfPh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0177C606A33B;
-	Mon,  7 Dec 2026 10:56:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0177C606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 803E2606A31D;
+	Mon,  7 Dec 2026 10:57:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qqOSgTT3
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 319291300480;
-	Mon,  7 Dec 2026 05:56:50 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 05:56:50 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796641009; x=
-	1796644609; bh=EWHo9B9UTr2nHDSZA6Q13wG6F+hpOgn0xmgAIPxFiuQ=; b=q
-	qOSgTT3mCTnwFtZtMNM63YqLi5FMZYBSPnEGqYWci4nnUFRoBav8saoJKfMS6pxr
-	N6zrLOFM+S970T83TemiQ0ButxgoKAr1r62KwD/K3Ueg9MLASEgxjEd49aGnU9Nw
-	Lf28rXsCAtFIsb9pXYMEWTzfhQWhdRdh9S2u2Dxxqpf0dIpPyMIVqdRguouailTr
-	1s2ODEwnEjIaklwgFyXYfL2gF7bTV3Jx2ZEtTq5v9YgYErmEDIpD/aauJZERC3I5
-	FwDxExPrMME2alXXpkM1ch2pg5tJtzM7jb23dVU7JNCcKk6+ty6W/JcPjKaKZR5b
-	BfydJaf8Zpq9XWPJDxLrQ==
-X-ME-Sender: <xms:7pAWa3CHuvMarPUA_GFu3XZNrkNY64M_c83XwWSeiBfETjItU9rQdg>
-    <xme:7pAWa4Ue6TJy4vGd9zbq5ndknzca68SCngtqFNOlmFY3RNDpSQFL8h0UcU2UWLELd
-    xEh9-EJ6XJvmBcLEmjNBuN506I56x_U7yy7zVLQK32tib9-eLzDjMNs>
-X-ME-Proxy-Cause: dmFkZTGxZTigXKTJC9aITdrVZQsGJVl32l2Pkdrr79mADbDUdKTu4JmpV3/rPvUm7Zxlt5
-    irYYDNfVYr6NHix8V+9JkKilY6X71HaOm1/eWImyFWVpwINZGa41r9CrJ374vzd3lLeCiI
-    KzGeZ7IONZLsW61I1iLBLEREMUTo3FxVMW9awx9BDsLsIuS/hL+l832mGj55/OPJr51Dvu
-    thyoiUhXlq9F77KqVuCXfsMI/W1uUiD4yPiDWokKNlGOip1Cbuyyxb+ohpZHKPbeNdM0Sx
-    T4GeWcj7tJyFXXx2HRQTYr+Qmvxls/EPP62vUw9f8wVwahKqqaJBvkl+hI6+uMoObfXncJ
-    Nu1jSdRGgBxk2xs2RqxXI8eGEXP1DDSdGqoAQz1lWfqSD3Hhl7hLeB1LCY46TnA7dviN8h
-    YSjWmQ4HR/tE5Rh3N79MzvGNa7of79zKldquCn2a5eV6yWsGwd/Z2hM1xq5TdrBEEz6LEo
-    +lGkaj3CRlNtWQVKPYfMD12wjKyaqGlUKApJwk5RbAJiATaP8WzPplubC91Uwl3SuxroxQ
-    UeIlJyzsU5J5sZg3PhjFHcjgwh7f5P3YR7cELpYIxWlzjDNuMLqH9btwOteHd/c6fM4f58
-    5h1UAVxU2FIKDjvInXkxHGqt/S+PVQ3LsNKdZ03aTRtJb0ynPB/eUTiDWJAQ
-X-ME-Proxy: <xmx:8JAWa8APOzajSJCH5GYjLMFOicmLh7WmUY1e7x7DAt68bFUins9hhg>
-    <xmx:8JAWa6gyBA2cSV7jg62af-HwteXLmV5D7MezV9MPqFAxQVGJvEzIzA>
-    <xmx:8JAWaxzS7zXUPg5GuCtyDofozyaD76WJVjXedi2Z4eiktScdNh-nUQ>
-    <xmx:8JAWaz1-ZZqjRRwm2ygXjZDaIth_XrdAnStUSDtL5ekcLqhCl6VImg>
-    <xmx:8ZAWa6uoZAWDfOrWLM2lHFm8KDcr7kXvp0wIuStwc2kwYBFNv_Fnp1up>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 97EC4F8009C; Mon,  7 Dec 2026 05:56:46 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9fjSfPh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAB1A1F00A12;
+	Mon,  7 Dec 2026 10:57:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796641075;
+	bh=OZaPwhfb5+PsG47pfwlk+8GP2AhuuPOitJUltgde7gg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=V9fjSfPhRQrLOOQvF4/OVjdGNnn1+nha8q88MNmwamH3jOVJ2xTyAMkg0ns3m3hCK
+	 Xnq1ZlcCuT+ZtXhoJ0XwSIKxoY0NrVTq5dwJZRBxgYdsYMFEBZKsjPHJCtOZSf2hnX
+	 IWyIgV8zmmKpEZ/t+EEeB1nbPcJBxMXjUB1Oz4sZy95WcQIDKoABXkA7zwUy6aWAQN
+	 kZfKXe5hjldFRaWy1XHZ94Ng+7CggGyCnKkp/T5ekHlZSM/9LAgKiCxoIFLeatxWQj
+	 mZNdKtRNXTJyiJCTqT6j8VoHBGsvN+zI2KqcEL2CVaaoHlFNqtEpcnLY5Ff/S5nF6G
+	 c3rZSGTIrTqUA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Douglas Gilbert <dgilbert@interlog.com>,
+	linux-scsi@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 01/10] scsi: scsi_debug: Mark COMPARE AND WRITE as a write access
+Date: Mon,  7 Dec 2026 10:56:42 +0000
+Message-ID: <20261207105742.2643076-2-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+In-Reply-To: <20261207105742.2643076-1-lee@kernel.org>
+References: <20261207105742.2643076-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,80 +62,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ADOM0BFBCuYo
-Date: Mon, 07 Dec 2026 11:56:26 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "Steffen A. Mork" <linux-dev@morknet.de>
-Cc: "Dmitry Torokhov" <dmitry.torokhov@gmail.com>,
- linux-input@vger.kernel.org, linux-m68k@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- "Debian m68k" <debian-68k@lists.debian.org>
-Message-Id: <8ac9fba1-e1f1-4df9-a366-f124e8fab46e@app.fastmail.com>
-In-Reply-To: <c74bd1b7-4a54-4ad5-ad91-42130291bd54@morknet.de>
-References: <20261201164021.1170152-1-linux-dev@morknet.de>
- <99f5d4890e592841187d73efeb7f4fa5@gmail.com>
- <0679839b-d603-49a3-a065-9f16f1bbaffd@morknet.de>
- <CAMuHMdVYemmm9Lz--acnXCQr20_nvtJhV6MjdaoUt7dEM=9_ow@mail.gmail.com>
- <c74bd1b7-4a54-4ad5-ad91-42130291bd54@morknet.de>
-Subject: Re: [PATCH v2] input: amikbd: fix scancode to key code conversion
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Steffen,
+resp_comp_write() modifies emulated media blocks, yet passes false for
+the write parameter of check_device_access_params().  Passing false
+skips both software write-protection checks and ZBC sequential-write
+validation, allowing COMPARE AND WRITE commands to mutate read-only
+or write-protected devices.
 
-On Mon, Dec 7, 2026, at 11:47, Steffen A. Mork wrote:
-> Am 06.12.26 um 17:33 schrieb Geert Uytterhoeven:
->> On Wed, 2 Dec 2026 at 16:53, Steffen A. Mork <linux-dev@morknet.de> wrote:
->>> Am 01.12.26 um 23:10 schrieb Dmitry Torokhov:
->>>> Commit 5fa28ea42f28 was an intentional change in 2006 to keep 2.4 Amiga
->>>> console keymaps working, and Roman Zippel pushed back against switching
->>>> to standard Linux keycodes when this came up again in 2007:
->>>>
->>>> https://lore.kernel.org/r/d120d5000705031217h64db0644qb1e8bc8d8af6e78c@mail.gmail.com
->>>>
->>>> It has been the driver's behavior for 20 years now and changing it will
->>>> break setups still using existing Amiga keymaps. Unless Geert wants this
->>>> change, we should leave the driver alone.
->> 
->>> IMO we should rethink the 20 year old behaviour since there is no
->>> scancode mapping in evdev and X11. So X and espacially xterm is unusable
->>> with the actual amikbd.c
->> 
->> Unfortunately currently I am not in a position to test this.
->> This definitely needs synchronization with the distro people, as
->> recovering from broken keymaps is never fun.
->
-> I know what you mean. ;-) I'm using Debian/Sid since it is the only
-> currently supported m68k distro. Based on the pc105/de keyboard layout,
-> I've adjusted the Amiga keys, which differ from a standard PC keyboard,
-> on both the VT and X. It's a lightweight workaround that should be easy
-> for the distro maintainers to merge.
->
->> BTW, which X server are you using?
->
-> I'm still using fvwm on my Ubuntu/x86 machines, so it's straightforward
-> to use Xorg/fvwm on my Amiga 2000 as well.
->
->> AFAIK there is no more support for non-packed frame buffers in recent
->> Xorg releases.  XF68_FBDev was removed ages ago.
->> Same for KDrive/Xfbdev, which gained non-packed frame buffer support
->> just before its early retirement.
->
-> Xorg/fvwm works fine with a BSC FrameMaster true-color gfx card running
+Move check_device_access_params() under sdeb_meta_write_lock(sip), pass
+true for the write parameter so ZBC zone state checks and implicit zone
+opens are properly serialised, and advance the write pointer with
+zbc_inc_wp() after comp_write_worker() succeeds on zoned devices.
 
-OK, packed pixels.
+Fixes: 9447b6ce944b ("scsi: scsi_debug: Implement support for write protect")
+Closes: https://sashiko.dev/#/bug/linux-0b24b1f8-28c0-4efa-915b-66147893a0f1
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/scsi/scsi_debug.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-> the resurrected fm2fb driver.
+diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
+index f64cd701d64b..ef679ee85708 100644
+--- a/drivers/scsi/scsi_debug.c
++++ b/drivers/scsi/scsi_debug.c
+@@ -5725,9 +5725,6 @@ static int resp_comp_write(struct scsi_cmnd *scp,
+ 	    (cmd[1] & 0xe0) == 0)
+ 		sdev_printk(KERN_ERR, scp->device, "Unprotected WR "
+ 			    "to DIF device\n");
+-	ret = check_device_access_params(scp, lba, num, false);
+-	if (ret)
+-		return ret;
+ 	dnum = 2 * num;
+ 	arr = kcalloc(lb_size, dnum, GFP_ATOMIC);
+ 	if (NULL == arr) {
+@@ -5745,6 +5742,9 @@ static int resp_comp_write(struct scsi_cmnd *scp,
+ 			    dnum * lb_size, ret);
+ 
+ 	sdeb_meta_write_lock(sip);
++	retval = check_device_access_params(scp, lba, num, true);
++	if (retval)
++		goto cleanup_meta_unlock;
+ 	sdeb_data_write_lock(sip);
+ 	if (!comp_write_worker(sip, lba, num, arr, false)) {
+ 		mk_sense_buffer(scp, MISCOMPARE,
+@@ -5756,8 +5756,11 @@ static int resp_comp_write(struct scsi_cmnd *scp,
+ 	/* Cover sip->map_storep (which map_region() sets) with the meta lock */
+ 	if (scsi_debug_lbp())
+ 		map_region(sip, lba, num);
++	if (sdebug_dev_is_zoned(devip))
++		zbc_inc_wp(devip, lba, num);
+ cleanup_unlock:
+ 	sdeb_data_write_unlock(sip);
++cleanup_meta_unlock:
+ 	sdeb_meta_write_unlock(sip);
+ cleanup_free:
+ 	kfree(arr);
+-- 
+2.56.1.915.g69d5ec7298-goog
 
-resurrected?
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
