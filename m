@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655275;
-	b=To8gYGKNjtooYIPvyfkhbqJJyL/RCvKwOadvbCLj16wmAAXA6J11wgNsLbvxKc8TCFlr
-	 q79OS/ktARhqmYHKs0WdJwpoetKkwX5D9/+fvpZAajrO3IkZcvzYQAx1rHWvw1AEkXvQ3
-	 nd6BDJiyLuka+YcKMGW9cSPABOZWD9AZlBPp6TqDVEkJ2jhzBXFF5f9PE081YRYTSU0pl
-	 4gIw8tyElA5ro77RHURxT+f72LVL/+9vHoPeMzDZMWa4nCam+VpsqI2grLMmtVueW46WP
-	 QElnkTq9jDx6N5zgnvOm6smp6pnA2gFSkgaAIaUU6RJ3a1Vri33UKOuu4O9/Eaab/VQ==
+	t=1796655282;
+	b=pnSwf7SceGYG+rYn6zjjrxZsU+2BZp5Ad09pxrHjk8xMxKZ3XCmz4Wjkrz6Py/ax7mE/
+	 hlRvCh9EkM0zQ4Ha9xrbi4AltSfZXcPEocXXtRTyrlVONP/ahkJWA70jyA3s4cwOmf8VM
+	 itJol9wvs9PkuLjzOzOjKY1HfTqwPSZz55E6v/Kt2E6RkA/eTb+vNxsyR4MeaeKmNTVn3
+	 pNtX+Llk0+aFGjiJMXlULdpw3za5XWKr2e9/Mx/Ha3kuwMEfhDzUysgHRu/fr3zeicPFo
+	 L3qwohEBUkWVVA/xSri5F+I3TNwfl0xAfO902X1ck+7gBWHv/1oKVD+DhBSXUGvubeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655282;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Lhn0YLPdY/7gMrS4y8fF3wus+DIyPBXvUJOFHp7jqbM=;
-	b=VFWGG7opmgQ1RSfbcC5u/emQSGZlC1vhRFqnK9IOZI6vbqASsKU2cXrgSZc5JfCx0bbi
-	 8ppqMWG3DU4+EkO+XM7eiMSMZ08FKMeCMfjvo8vnhP8tpXDMRTuUfqzvMivPh/sosUnXv
-	 rUMLxYoV7S0mZd8xK+wBZhyLnERuA0JYAGIaTFQhxamYEaBCmyURg/bbpv+DguB4UtICq
-	 Fwrdgw+5yPYqPGEzENYBEs9FKudTPvvgIuaWv1w2yXy75qU55IeRPAjg63Ncri2ZuDkX6
-	 z3tKzCu6eHBvJ3JOJ9hxbdM3sblj7OajbKr0+luNiEXPKvT/KoB79zxZ9BN0AylrDWw==
+	bh=2CYX3V7orDSHwgDhVG58g61GTEnZSmwcJUPPGIuU0K4=;
+	b=jA05L9ffhbDaoHqHor73SBmeLGZm4LKeWkI1EK4adv+i1hlZEUUQOrz/ZFlPScPa/FDT
+	 dpRg3QwicNXZwJqAsSgM+nEr2ZjHtuCWPyJ7pgW8QE51StUQmu2FxYcPb2z1vSIQYhAWa
+	 Ka8DFuASCisTs3a+o2/Ttv+Fy2eO1frAhiez0Oa9QjHPz4D7oTU3VvulK0lQec8MYErOd
+	 9ywViTd524Otb6dIFPpktAYeIr7L9NXLsTdW982wFywOwFDOdfURmnOPHh7bCQdlK4Gje
+	 UHoBv42GY0AsYpLq2L/XAx+abnxC41oArIch4/XgQq6fSp2QmuCEUIlzDZnhHHlbXIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmTC8YXY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ovj/Py3Z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C78D4606A69C;
-	Mon,  7 Dec 2026 14:54:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B97F9606A33F;
+	Mon,  7 Dec 2026 14:54:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmTC8YXY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B342F1F00936;
-	Mon,  7 Dec 2026 14:54:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ovj/Py3Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D8531F00936;
+	Mon,  7 Dec 2026 14:54:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655275;
-	bh=Lhn0YLPdY/7gMrS4y8fF3wus+DIyPBXvUJOFHp7jqbM=;
+	s=k20260515; t=1796655282;
+	bh=2CYX3V7orDSHwgDhVG58g61GTEnZSmwcJUPPGIuU0K4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gmTC8YXY+8Ujdat7p1W6gs4pnnd7WCBe4isTY8MVRTIms4rx9tkvTrh/L9fuuPPZm
-	 BYLU6GpR6Nrn/FA1h6Xj8RD0sqYidx/jamB9qhTIQaGLnZSnkeNBFp2yUK3dCZ44PC
-	 HcDcqcZiiX05VCdtIzwYgkmxyyH3LbYkglb2aV8gJj9T+nSY7OeiYLDGe5uk7wlK0n
-	 9SebxId6sDCxA5Zs3uWiXsV4w+KXajWF4MSB3v7rJW9ykV9tM00daUydg809hMKv+q
-	 b1JCOWnQm0W4Zb5qGb84FAIQGkP0Mdqm/eu8hpqZQv0iWci769PEaR0VRFU8Ndh5uO
-	 TUbwjPimKriHQ==
+	b=ovj/Py3ZnO/kbx7HXy1P1Ool1H4Uta0TwAKPtPdULv5PBFrJ4ht3X0ci6zND7AO+K
+	 wCvXZIpIvjRWzaGNr/HcqkgJaOt0Fbxebm6afJOS4qwN98gLNWEQZN7MWLm1w8+xIE
+	 5gX++7cGR1xI4q94LSnhHNZB3KUrEsJ0nBDP7uAuueUotWQw8lQmV91sMtGTRHUg7O
+	 tLKmpnWJn1zyMGHcqgPrRL5NTFcF07gJbG5Kn2WD5C2yCk9fqjr/NDS3NLqHY8obwb
+	 JVydz3dnIGa0PY9LwcE8edwaS/TOzA7qAug/V87TqRmLKk/x/4qtLHTRuyErWCI2tZ
+	 6L352xOyIA1bg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Justin Tee <justin.tee@broadcom.com>,
+	Naresh Gottumukkala <nareshgottumukkala83@gmail.com>,
+	Paul Ely <paul.ely@broadcom.com>,
 	Christoph Hellwig <hch@lst.de>,
 	Sagi Grimberg <sagi@grimberg.me>,
 	Chaitanya Kulkarni <kch@nvidia.com>,
-	Rick Wertenbroek <rick.wertenbroek@gmail.com>,
-	Le Moal <dlemoal@kernel.org>,
-	Keith Busch <kbusch@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
+	Jay Freyensee <james_p_freyensee@linux.intel.com>,
+	Johannes Thumshirn <jthumshirn@suse.de>,
+	James Smart <jsmart2021@gmail.com>,
 	linux-nvme@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 02/10] nvmet-pci-epf: Handle ring wrap-around in CQ full check
-Date: Mon,  7 Dec 2026 14:53:22 +0000
-Message-ID: <20261207145416.3697979-3-lee@kernel.org>
+Subject: [PATCH 03/10] nvmet-fc: Preserve SG count and handle DMA map failure in alloc_tgt_pgs
+Date: Mon,  7 Dec 2026 14:53:23 +0000
+Message-ID: <20261207145416.3697979-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207145416.3697979-1-lee@kernel.org>
 References: <20261207145416.3697979-1-lee@kernel.org>
@@ -69,35 +70,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nvmet_pci_epf_cq_work() tests cq->head == cq->tail + 1 to detect a full
-completion queue.  When cq->tail is at cq->depth - 1 and cq->head is 0,
-the check fails to detect wrap-around, allowing memcpy_toio() to
-overwrite an unconsumed completion queue entry.
+nvmet_fc_alloc_tgt_pgs() overwrites fod->data_sg_cnt with the return
+value of fc_dma_map_sg().  Both fc_dma_unmap_sg() and target backends
+expect the original CPU scatterlist entry count nent rather than the
+IOMMU-coalesced count.  In addition, when fc_dma_map_sg() fails and
+returns 0, the error is ignored and the allocated scatterlist is leaked.
 
-Use (cq->tail + 1) % cq->depth when checking whether the completion
-queue is full.
+Check the return value of fc_dma_map_sg(), free the scatterlist on
+failure, and keep fod->data_sg_cnt set to nent.
 
-Fixes: 0faa0fe6f90e ("nvmet: New NVMe PCI endpoint function target driver")
-Closes: https://sashiko.dev/#/bug/linux-73e81766-2ff4-47c0-b6ab-aac7fdf1f66b
+Fixes: c53432030d86 ("nvme-fabrics: Add target support for FC transport")
+Closes: https://sashiko.dev/#/bug/linux-889bf776-c221-4785-b491-3f60434425f4
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/nvme/target/pci-epf.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/nvme/target/fc.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/nvme/target/pci-epf.c b/drivers/nvme/target/pci-epf.c
-index cd97f77d7d16..1732a3f8e516 100644
---- a/drivers/nvme/target/pci-epf.c
-+++ b/drivers/nvme/target/pci-epf.c
-@@ -1772,7 +1772,7 @@ static void nvmet_pci_epf_cq_work(struct work_struct *work)
+diff --git a/drivers/nvme/target/fc.c b/drivers/nvme/target/fc.c
+index 2b7dc3f03912..8530c18054f4 100644
+--- a/drivers/nvme/target/fc.c
++++ b/drivers/nvme/target/fc.c
+@@ -2104,12 +2104,16 @@ nvmet_fc_alloc_tgt_pgs(struct nvmet_fc_fcp_iod *fod)
+ 	if (!sg)
+ 		goto out;
  
- 		/* Check that the CQ is not full. */
- 		cq->head = nvmet_pci_epf_bar_read32(ctrl, cq->db);
--		if (cq->head == cq->tail + 1) {
-+		if (cq->head == (cq->tail + 1) % cq->depth) {
- 			ret = -EAGAIN;
- 			break;
- 		}
++	/* note: write from initiator perspective */
++	if (!fc_dma_map_sg(fod->tgtport->dev, sg, nent,
++			   fod->io_dir == NVMET_FCP_WRITE ?
++				DMA_FROM_DEVICE : DMA_TO_DEVICE)) {
++		sgl_free(sg);
++		goto out;
++	}
++
+ 	fod->data_sg = sg;
+ 	fod->data_sg_cnt = nent;
+-	fod->data_sg_cnt = fc_dma_map_sg(fod->tgtport->dev, sg, nent,
+-				((fod->io_dir == NVMET_FCP_WRITE) ?
+-					DMA_FROM_DEVICE : DMA_TO_DEVICE));
+-				/* note: write from initiator perspective */
+ 	fod->next_sg = fod->data_sg;
+ 
+ 	return 0;
 -- 
 2.56.1.915.g69d5ec7298-goog
 
