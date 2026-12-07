@@ -1,47 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652970;
-	b=z+Mnp1VWfRpK7hufDEJOTzkn9HGIwGXXdA1v3t6C6z1fUQwdagad+8FJE+X4OxNY3adN
-	 300HJLhi8JgwHPlDxITgAhFJoMyd5/DcDfOOaLwBPAL26vJ5wVybePERwxWzMnuhZnfGt
-	 0107LmY3viQqwAuKptXatd/E9PbUhNhbj7p/SbiXyAuNibs8X3cqD2qIMWD/tGqHm6BxJ
-	 cQoKyZNJwYOQjX8xjA3JWERr1qmNYgsHJgaEv7HclsTUGLKoF+DjvCSsi4bhQwIwGoBC/
-	 yPJeSen9F2Mr6KfHzB5Kmwavrks7lUNT/BbRWcdNufm1q5QkjVpf8mSH+caSl2NM4+w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652970;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=N13+hlYCQc8ZvhwhccWCYIyKtymEwZCR8GzgFsVtjvo=;
-	b=42BJlN3EaobiHtij3mEhw5o4HNhiqeXD2ODHtfV1VsgoNKeTbTnJlnvyCjOLlMUgoPj1
-	 N3cuxphWhnaIsK6RsAliU7F1jwpcXH9nJWClmMg89jvk+EmWKZU1DOK7mRPHCRMq1ZTC0
-	 qd00KJiB2LtsAdetLWOXRdPvyaVLSFHO587MMfo2jqvORBTfgg4H7ExyPhDs/uBaDXFn7
-	 gRPPfsm3jv4GGbbBoSDWhuhWLV1TrOrJPRR4PjIGiofx1LaczHGGfHEtYwek6KpoQgirh
-	 eSkMtwKUdH+EYaKvwVhI2PWWQNLPqkUZGBAbuTh5xd/JRhH+C9H2EzyrvPDzLtRxgfw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nwRqJbWy;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796652971;
+	b=OcR/15Tim8TAiPsg1O04NmpWSVi/s0UzQxGm31bHC9UNuyx2GGunb2SKV2RfPvNHCW7J
+	 xSsd21ua/UmXg1XqKL+ysoiR3foY6/Tu9aTeg5P5F1U2JTi0cO5YjiZgpHa89W+cLLiFT
+	 48SMnIiJw9qh1PpgkUTgJA/OTzoAfNQ5eg5vi/KaDodZLJfzqmGGpRRLr0Js5NUgtjth9
+	 /kEmeDxTbhiF6if4ghqRtph3Ns8gdOHyPcGyUAO4sFLqRREjdnOVswrWezpVA8EcVow3R
+	 j6Q/jFSxvsMYYgLKVNkN4z/m6Ac51HmHBtt2VYzk+n6hZH3jyyYiRDvTjeOoWIgilIQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652971;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=m3WREX8+dPhgMBnRZfBTvKpZI6+kf8uh0WoW6bclwMM=;
+	b=P92nb9AMJExEUU2pBoQEj1CI/UEINBhUZ1TzRCKfc0bPQKo9VwhttHy29qxFG4H1ilun
+	 qtJj7jRO6xws2PC3fjgHnVkrx1ESNQDWPi7lyG9KqIJ7Dgv6Zz0XVCBrvzoqzd2HC2Ytg
+	 k6QPcErEOynhaMf9zJmdtPybJYHd4PyBNsCWBvj5rSiuFRmaQq9p5qw8T7mMaZaCQlgw0
+	 lgLlA48cb8MSicWQaYD8S3cPxIPQKK0/5AfqDxYnbJXz4LNbcxyswN1e697obtgANV74m
+	 +MnBBJTnoO//PzgphKilYLPpI72XQxMVu9Zvoi7w8jOF6j4eDfJkEzGh+X7Xv8a4PxA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwH5y821;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E643606A31F
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 14:16:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27A6606A31F;
+	Mon,  7 Dec 2026 14:16:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nwRqJbWy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47AC31F00A13;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwH5y821
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796652970;
+	b=AsbPkATHHmV5vjxOIx0QeEyjHYL1bCJIMoauRkCxngrUeOLbXZQqqIvpRLvW5EcICyVQ
+	 v8L+qT2uBknsVD3VY4KnI9xJ1qft6MQSKDgPUfPw7A5v/+Ed1KnKjP9R0iWYZ7pgSuYJa
+	 unT26IHrrgGGzFov7qFJrgnjZLjYeiDzgw/FbZ7S4vI0beiRrVQZ/Iap+l7zFLKQ43JxS
+	 0uMKHVCYvnmQOcMULXYAPUFAwkQX+oj5t+0vesGiXbC4bO+q5zQq5jh8O/Bv/FgcI5gh+
+	 XemYLKa7O9t0GxDJ36pSu+/GNdcsMPSSpBtokeyjJ3wwBC8alLSRujLh9xAjLoYaaWQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796652970;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=m3WREX8+dPhgMBnRZfBTvKpZI6+kf8uh0WoW6bclwMM=;
+	b=EhiVuh6c3lX0ANDELpmQhYxW1Q0c5mQlATenyszs3uKS2p5MrY0Q1u+upWJdVva6Xovf
+	 GQbIIrg3u/CsSsnrfXtTMwquxIDSnFWNnvZTRSSKjLBROoxu7g894bMX5Lp5gRyI0SWFj
+	 8Win74CXuNuaqxDf6l4AIUFMtARqdlgAa4flRZ+ThyN967FLuAHcR45JRLQQPtPqK3BMd
+	 +mFAEKi2hV3oHug2xbFhNYcJN+9p+aKrw+X83OXYIUl4j9HDJmuinhrZzK9yEHNGgwLvk
+	 bsYzlh7f2EXadiOzrrjeoAEzU2BwQssZO8+TYPOzLz3lgxUdH+nNmJLUW6PQN52a/cg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 33A4F1F00A10;
+	Mon,  7 Dec 2026 14:16:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796652970;
+	bh=m3WREX8+dPhgMBnRZfBTvKpZI6+kf8uh0WoW6bclwMM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=OwH5y821APVL1YpWwnbwol0qcX0DxOz8FQmVg7KqsLQsnMm9t4byVpGp10u2kvOn1
+	 vTkkJN9p40XBOXtw29zjIkCf5jZ8/uN3+3LdKCLcRqUPFNVNeYuxYngVJlGqdkVd1S
+	 cfE7xfwmjw68xMMZjCZXHuTdtdPJmMq/sdfP2f77A7RL9eqw27Pyb3YfzcjFsEKqM/
+	 V8YaK3UVdZ/7jmqTU2eKFbCPCnMD+eVNGRIAynupwEsMrshNctbjLGLyKBzy6zTcvU
+	 xG/remfji56PWezdGnPUsXQr9TS1GOaQYsACCjjtDs8jq4DTO1TVcwPHAAo5XSer24
+	 bCkDaQ6FpCmww==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9471450D42;
 	Mon,  7 Dec 2026 14:16:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796652969;
-	bh=N13+hlYCQc8ZvhwhccWCYIyKtymEwZCR8GzgFsVtjvo=;
-	h=Subject:To:Cc:From:Date;
-	b=nwRqJbWyGXh12FDToohCyhTLZ5SZJ28/liKbv+GOcuVAwM9E1WD79452alMJK5e9R
-	 BE7/uhcTPIT81D4ECxCSBnaetEyuXoto3s26VBDktKR+tcZws7o5B4xBXNoNzagcj9
-	 xDyvnXuajmhPKRFF7K1tXM7dvCfdzFc9VqS5cVlk=
-Subject: FAILED: patch "[PATCH] mm/migrate_device: fix ksmd oops on a migrated KSM page" failed to apply to 6.18-stable tree
-To: mason@kernel.org,apopple@nvidia.com,balbirs@nvidia.com,chris@chrisdown.name,david@kernel.org,gourry@gourry.net,ljs@kernel.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 23:16:06 +0900
-Message-ID: <2026120706-ooze-mutual-b0fe@gregkh>
+From: =?utf-8?q?Kry=C5=A1tof_=C4=8Cern=C3=BD_via_B4_Relay?= <devnull+cleverline1mc.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 15:16:09 +0100
+Subject: [PATCH v2] iio: adc: mcp3422: Add the compatibles from the binding
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,81 +82,113 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-mcp3422-compatibles-v2-1-645a65968453@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAKi/FmsC/22NywqDMBBFf0Vm3ZRkfFS68j+KizymOsUXiZUW8
+ d8bddvNwIEz96wQyDMFuCcreFo48DhEwEsCttVDQ4JdZECJhVJYit5OaYYo7NhPembTURCykFn
+ mlMmNthA/J09P/hyrj/rk8DYvsvM+tRsth3n03yO7qN07C/H8LSxKKOFcmadSa2PxVjW95u4aH
+ ai3bfsBSORxgsgAAAA=
+X-Change-ID: 20261128-mcp3422-compatibles-06044d1b5bac
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Angelo Compagnucci <angelo.compagnucci@gmail.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring <robh@kernel.org>, 
+ Akinobu Mita <akinobu.mita@gmail.com>, Wolfram Sang <wsa@kernel.org>, 
+ Javier Martinez Canillas <javierm@redhat.com>
+Cc: linux-iio@vger.kernel.org, stable@vger.kernel.org, 
+ =?utf-8?q?Kry=C5=A1tof_=C4=8Cern=C3=BD?= <cleverline1mc@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796652969; l=3085;
+ i=cleverline1mc@gmail.com; s=20261121; h=from:subject:message-id;
+ bh=LIK/tJcCxNycyiurWKJKJM6nXBQ5uUDPORAcyV9iESc=;
+ b=na59KPJvGDef2QZIyCnentrxUN+3OK/NTlU9sj9UwkcvbPwpUkQV/p3AUK9NrNfPspfCx9EgQ
+ o/fr90yEPzQC3NNvv4jg8RxpI1o687NW83Lh+uazo01cm0KwCzmcT7y
+X-Developer-Key: i=cleverline1mc@gmail.com; a=ed25519;
+ pk=2UEUVmQyfsiFZkNS7dkgFg0rUmhbcMIytM6NYhxFt/Y=
+X-Endpoint-Received: by B4 Relay for cleverline1mc@gmail.com/20261121 with
+ auth_id=1594
+X-Original-From: =?utf-8?q?Kry=C5=A1tof_=C4=8Cern=C3=BD?= <cleverline1mc@gmail.com>
+Reply-To: cleverline1mc@gmail.com
 Content-Transfer-Encoding: 8bit
 
+From: Kryštof Černý <cleverline1mc@gmail.com>
 
-The patch below does not apply to the 6.18-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+The MCP342x binding, first iio/adc/mcp3422.txt and now
+trivial-devices.yaml, documents the compatibles "microchip,mcp3421" to
+"microchip,mcp3428", but the OF match table only has the undocumented
+"mcp3422". A device described as the binding says still binds, because
+the I2C core falls back to the I2C ID table, but its module is not
+loaded automatically: since commit af503716ac14 ("i2c: core: report OF
+style module alias for devices registered via OF"), the uevent of such
+a device carries only the OF modalias, and none of the module aliases
+match it.
 
-To reproduce the conflict and resubmit, you may use the following commands:
+Add the documented compatibles. Keep "mcp3422" so that device trees
+using it keep loading the module.
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
-git checkout FETCH_HEAD
-git cherry-pick -x 0f41c57aae7fb679e77e8a36f22acc34bc097fe8
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120706-ooze-mutual-b0fe@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+Tested on a Raspberry Pi 4 B board with an MCP3422 described as
+"microchip,mcp3422". Without this patch (on v6.12), the device's uevent
+carries MODALIAS=of:Nmcp3422T(null)Cmicrochip,mcp3422, modprobe finds no
+module for it and the module is not loaded; loading it by hand probes
+the device. With this patch, the module is loaded at boot and the ADC
+reads.
 
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 0f41c57aae7fb679e77e8a36f22acc34bc097fe8 Mon Sep 17 00:00:00 2001
-From: Chris Mason <mason@kernel.org>
-Date: Fri, 13 Nov 2026 21:45:26 +0000
-Subject: [PATCH] mm/migrate_device: fix ksmd oops on a migrated KSM page
-
-After a KSM page is migrated to device private memory, ksmd can oops,
-and KSM then stops until reboot. A process that maps the page can also
-loop in page faults when it next accesses the page.
-
-The problem arises because KSM doesn't know not to try to look at device
-private memory that does not exist in the direct map.
-
-In addition, ksmd skips all device pages when it scans, so it drops its
-rmap of a KSM page which was migrated to device private or device
-coherent memory.
-
-Disallow migrating a KSM page to either by explicitly testing for this
-in __migrate_device_pages().
-
-Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
+Fixes: af503716ac14 ("i2c: core: report OF style module alias for devices registered via OF")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ ljs: tweak commit message, comment, also refuse device coherent ]
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Acked-by: Balbir Singh <balbirs@nvidia.com>
-Reviewed-by: Alistair Popple <apopple@nvidia.com>
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-8-50a2ed382b61@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
+Signed-off-by: Kryštof Černý <cleverline1mc@gmail.com>
+---
+Thanks for feedback and sorry I forgot to signoff,
+I was testing a new setup.
 
-diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-index 45e571dbfb4c..141d60d27e90 100644
---- a/mm/migrate_device.c
-+++ b/mm/migrate_device.c
-@@ -1207,6 +1207,11 @@ static void __migrate_device_pages(unsigned long *src_pfns,
+I added Cc: stable because module autoloading for the documented
+compatibles has been broken since v4.17.
+Please drop it if you don't think it qualifies.
+
+Regarding the old compatible, I was not sure if it should be kept or
+removed, I kept it to keep compatibility with old dtb, as it can be
+removed easily any time in future.
+
+An AI assistant (Claude) helped write the commit message, following the
+commit-message, find-fixes and stable-tag skills from Sasha Levin's
+agents branch (git://git.kernel.org/pub/scm/linux/kernel/git/sashal/linux.git
+agents, d8d07dd58c62).
+---
+Changes in v2:
+- Fixed missing sign off.
+- Link to v1: https://patch.msgid.link/20261202-mcp3422-compatibles-v1-1-dd8530aabc27@gmail.com
+---
+ drivers/iio/adc/mcp3422.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/iio/adc/mcp3422.c b/drivers/iio/adc/mcp3422.c
+index 36ba00edf3017..c24119bb41529 100644
+--- a/drivers/iio/adc/mcp3422.c
++++ b/drivers/iio/adc/mcp3422.c
+@@ -395,6 +395,14 @@ static const struct i2c_device_id mcp3422_id[] = {
+ MODULE_DEVICE_TABLE(i2c, mcp3422_id);
  
- 		if (folio_is_device_private(newfolio) ||
- 		    folio_is_device_coherent(newfolio)) {
-+			/* KSM does not scan or track device pages. */
-+			if (folio_test_ksm(folio)) {
-+				src_pfns[i] &= ~MIGRATE_PFN_MIGRATE;
-+				goto next;
-+			}
- 			if (mapping) {
- 				/*
- 				 * For now only support anonymous memory migrating to
+ static const struct of_device_id mcp3422_of_match[] = {
++	{ .compatible = "microchip,mcp3421" },
++	{ .compatible = "microchip,mcp3422" },
++	{ .compatible = "microchip,mcp3423" },
++	{ .compatible = "microchip,mcp3424" },
++	{ .compatible = "microchip,mcp3425" },
++	{ .compatible = "microchip,mcp3426" },
++	{ .compatible = "microchip,mcp3427" },
++	{ .compatible = "microchip,mcp3428" },
+ 	{ .compatible = "mcp3422" },
+ 	{ }
+ };
+
+---
+base-commit: 3dd8c790a7b7027abdd568e36db5e82ffaea7c77
+change-id: 20261128-mcp3422-compatibles-06044d1b5bac
+
+Best regards,
+--  
+Kryštof Černý <cleverline1mc@gmail.com>
+
 
