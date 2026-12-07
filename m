@@ -1,47 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649313;
-	b=AUlkcto86crIFWFLBqPzs2v9VWo7BMZsrhfKFsNhUjHtF6Rd7forhsa3yhQbOQ6lqcgh
-	 fd47N+nTqdl6LXrqul3RSrdc+bWAAIs1ua662u5gfB28Rj7e4+MWqBsuDmKPvWjnC/6Gf
-	 OPndBacNLPL/6Da8JQ5IGaQgVriI2aVz+43lhN5W9Og0MFiPXX0L5VRKUO9gWkHLHqAKK
-	 5Vzv7eRlu6T0O6VXbeAVSR5mPdj3wgiMD0wqCSnD1I0Q5aDenfKf4rtiE+pgqD2Zbb4h6
-	 G8CM5TLm/LwWYRo0azdg3RLL4fz8b+q3tBBLIokzKug3NBmGllOrbZMGmOeb6fyMUNw==
+	t=1796649319;
+	b=LRimb/43bZMJmVujjfaiSunzFnKO/dJJlJEtTjcvkKCNDG/b1SRz1l4krzNJQPbXdzcj
+	 d+mt4fL4I8jFOH36uCDJuak7OrVSdqwIqSqakIyE6FbhWR9Z1J6g19CLwceV/fKKND1rC
+	 aaPWJc/F/sJ9dVVs/WE+LUuTrNkOY5ZPkBQd12Ktut7211KC0T3291vDAUR6BSozd2BLE
+	 sYaw9mhHNeUnhGpedwKkWa4bGnLcFQZnZvKtO4NWCuTl+em1ubkWVqeiiWLsQRzbfROnZ
+	 aNt8Mrhhuwn0FyL5asiemQCyIjbUQxlAlW3z2I/QVacbS9UVAJYMq8iNc5c+D7UrtuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649313;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=5L17Cg1N7ILk6n7YQdvBuAMfv3+BYVHe9OSJKqXor+A=;
-	b=zTX9jPqM74ejyKFpNxUntmigtCP3Y0J0nUcME2w3aqZ0s5sz+0D5sufUH1XCcCZ1ZKNE
-	 9gwPdENcp+mGgMDqHgeohda0sex7NOxboFiClE5vzjtDdGCeVVoA72OUZW06KH0rIir9W
-	 dFAJHHW+OphcspbAJhIgJCkY6oZ9J+0oKgS/mopPJOt0C9Kpacf6r74eRhGZGxbD9oYKj
-	 QFFmBKLTZewHNB5J008rcVJsuaLeqFeJE5npGyWsSRyLZkcJ2hFDE0tM0mrZUsDccfs/3
-	 bO/l/PY4Qr7zqn8IHmsW4+FANMRM9kXy5t5EMrnevDeYHB8BDKStrYgix2xsz9uee2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649319;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=68knkD4+Wa4RCjO9Un9F3DdztrFBtUfsmBZOyTlulxc=;
+	b=x+4OxHXv4WvaeWMHxoARK5HJhe9n06pn33im5M/X28f/C6dttlKHTEq/Nkv+Q0kRseMy
+	 VvgbDB6nL587AQcoTzP3oXoSs7wby9PWx1XITrkDSGIaAVlBRqg1t6qBV8wNui20Icjxx
+	 7eEKL1CDxfxe0z/JOIaHS1vL6kDi5YSFnqvyaNSKYgnB2gbINi1KfSmJHdCewqRkhL5la
+	 /ht2FALmtn6+MVkVPEkVypibt69j5e05dNsAPF1G9158WAWsvNGsgRA9nzrxrBvBbIEnN
+	 nwzni4HxH3OZqJSpX5NpfPbWpMEMa4PDjmYrokWEiGZS8sa6rI0EJgb023VC1fVH9oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aVrSwLV4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z3HPwdLi;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50118606A322
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:15:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ADEE606A339
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:15:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ADEE606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aVrSwLV4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFC111F00A07;
-	Mon,  7 Dec 2026 13:15:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649313;
-	bh=5L17Cg1N7ILk6n7YQdvBuAMfv3+BYVHe9OSJKqXor+A=;
-	h=Subject:To:Cc:From:Date;
-	b=aVrSwLV4lgdv/WtflWr6doHtWMrF8ebfU3GlfemNo+qmN+RjqlN9P+7aV3auETg04
-	 DpOy/V3IWVigGLk2WMq445DW5XG6F8DESGEzdoYTWoIc8feUKnovKNh5IAT5WnxcZX
-	 f17zxLEZEqJE0Q51Xgo41bgAuWZOhcvuEx4B/iVw=
-Subject: FAILED: patch "[PATCH] net: hinic: Don't fail probe when firmware lacks" failed to apply to 6.12-stable tree
-To: ruanjinjie@huawei.com,pabeni@redhat.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:15:10 +0900
-Message-ID: <2026120710-unguided-greeter-60b1@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z3HPwdLi
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3866a784546so4650316eec.0
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 05:15:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796649317; x=1797254117; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=68knkD4+Wa4RCjO9Un9F3DdztrFBtUfsmBZOyTlulxc=;
+        b=z3HPwdLi7xPVZ0rIBADogaLwXqqOLlXoXbG2jfi3+mK03+zl4YriNgkSz2Pjq+aMVu
+         UuyrxeG9L76d7CnJcCFzenb5IMo8If80mWG64JtpuB2umUvRgMwqYC9z2k3oWS6rGoIz
+         HBJqPR9JXMLwcBZXbuSmNwv0VtB//qQTMnhZj0rLjugmfhSUSmhYCAVOhxUtKF2vnHgK
+         pPxRx2LWzK/onbboeTQ+xkg972yUkHfO4ZxxjiUfYxZDJxSv7puCyW2BEQtIxK5riNvE
+         jE1GbfLzI6JwRD2iWu/kBmIQ8WjTzB0gT1Aq5bwAllxqis4vr7qYofxqFQP2q7Cso0do
+         7X5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796649317; x=1797254117;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=68knkD4+Wa4RCjO9Un9F3DdztrFBtUfsmBZOyTlulxc=;
+        b=OZ+DtY7YXXal1056pz9lw4O8lVJRFliSkEEyzR5U19SqIis6m77j6mB+qqiSrZrdWv
+         T+ikc57B0jggB+L+6A4UiCdKWlDAShXUScQsibQnbJqj6WwNhlNIU4cEKWyvQSvVADfQ
+         UctrqyQAVlkT66xq1nH7+Hbk++FtYlco9tHI/u6kxVUqmDHE3KY/WKrHnLJ5uOGw5iOd
+         kXVMJFDmhzwn6Wt4nIvxhVezzedIqEkp15WNMaLIfAjmX9f425pYZO6zinF42r58gTYm
+         UJKvMBB1PSa24Kv5zGqIvB6y3Q3vuOd8YrqtUZEoN6e0as/wE5ioiCTb8FB2DnSvt6ng
+         NYhQ==
+X-Gm-Message-State: AB4q+uFzoyoTsWTDLT4OD4vOFG7TszQ9cMDUtttFLth757l+qykr/vrS
+	vc5YbB9PpoO5JApIWDm4T8yRqL8uO1WfoOMXc12OWpWieFfJZkHuSbT+vdExp9fV
+X-Gm-Gg: AZFdTZfNBEi4mwkg+lXqOVqgMondVjafnkaLKd8fZpbrJdTEKotvoaClK+WibHA3imq
+	eSLzs7tplR/jRJGiCpw0jyEQyGcQyoECHL7v2oTSsSr2OArRUHmymUmXBE4XsfvZiP9AOEe/NWH
+	HZSNw2QwdTxoGOXVYGumUSpae4auXGdeObTt0dO2PUs1k2fX7V0zMBZF1zNnZ+szYPCwUGoZukG
+	aCvaOo2NZL0uB1pFemrzSw44QvDDp13cQf4t0gV2xTsWSQ/fPARwq5YYy1LrE3vbphj0ErDZOtY
+	ZCGuryLCLli/PaUbMKIx4PzPsa7+yiffHLKSHKmy8EWMymrJif8tx/SabpASfJGGKMR/UY6pzaz
+	62nOyRn23iEgUo42lOK3WksmtJKbJpWwkB8/80Mcl4jGsm8mpCIzjy6nDPv2XCIuVo4cNGF/jUK
+	VNAb75Di5DXl1WwvwAwnqtuOHJoLFCfO7II3xUT3VRuDRd6CKPAlcZhV0HXvbFaX5o6t1qMGetw
+	6n9ZtJXmIK8g1gcoZ1dVYMXJ69mpSZw+sXYNAC1pyjr/+EPQPYEvwHrCJPlCqv3eupRdfjp1rQd
+	uyE8rlJbBho+iKBAHOU12JRQcZk/zDK40UJjkwIOQNX1VceumZ5SmhbugRygn7tst758m//JT9e
+	z
+X-Received: by 2002:a05:7300:df04:b0:386:b070:6f1c with SMTP id 5a478bee46e88-387521080eemr15858900eec.21.1796649316928;
+        Mon, 07 Dec 2026 05:15:16 -0800 (PST)
+Received: from pragnesh-TP14s5AMD.. ([2405:201:1007:22d6:e559:6ee9:ddba:455e])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm49476066eec.21.2026.12.07.05.15.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 05:15:16 -0800 (PST)
+From: pg.radadia@gmail.com
+To: stable@vger.kernel.org
+Cc: Greg KH <greg@kroah.com>,
+	Sasha Levin <sashal@kernel.org>,
+	Linus Walleij <linus.walleij@linaro.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bartosz Golaszewski <bartosz.golaszewski@linaro.org>,
+	pragnesh <pg.radadia@gmail.com>
+Subject: [PATCH v4 6.6.y] pinctrl: provide new GPIO-to-pinctrl glue helpers
+Date: Mon,  7 Dec 2026 18:44:56 +0530
+Message-ID: <20261207131456.18658-1-pg.radadia@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <2026120753-purse-grandson-76e2@gregkh>
+References: <2026120753-purse-grandson-76e2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,125 +103,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
+From: Bartosz Golaszewski <brgl@kernel.org>
 
-The patch below does not apply to the 6.12-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+commit ec963d04ca8651cc3738bc8e013b3ab7fdb95e3d upstream.
 
-To reproduce the conflict and resubmit, you may use the following commands:
+Currently the pinctrl GPIO helpers all take a number from the global
+GPIO numberspace - of which we're trying to get rid of as argument.
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
-git checkout FETCH_HEAD
-git cherry-pick -x c712df600d056cc35ef7621e43c8e12513bae886
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120710-unguided-greeter-60b1@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+These helpers are almost universally called from GPIOLIB driver
+callbacks which take a pointer to the backing gpio_chip and the
+controller-relative offset as arguments.
 
-Possible dependencies:
+Let's provide improved variants of these functions that match the
+GPIOLIB signatures as the first step in removing the older flavor.
 
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From c712df600d056cc35ef7621e43c8e12513bae886 Mon Sep 17 00:00:00 2001
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-Date: Tue, 24 Nov 2026 11:09:45 +0800
-Subject: [PATCH] net: hinic: Don't fail probe when firmware lacks
- rx-vlan-filter
-
-nic_dev_init() calls set_features() with force_change set, so it
-unconditionally sends HINIC_PORT_CMD_SET_VLAN_FILTER because
-NETIF_F_HW_VLAN_CTAG_FILTER is advertised.  Firmware that predates
-rx-vlan-filter support answers with HINIC_MGMT_CMD_UNSUPPORTED (0xff).
-
-set_features() treats that as fatal: it folds it into err and returns
--EIO, so nic_dev_init() bails out and the only visible symptom is
-
-	hinic 0000:29:00.0: Failed to initialize NIC device
-	hinic 0000:29:00.0: probe with driver hinic failed with error -5
-
-although nothing is actually broken.  The bit is not in hw_features
-either, so ethtool cannot turn it off.
-
-Keep the feature advertised and let the probe succeed.
-
-Also make hinic_set_vlan_fliter() trust the reply status only once the
-command has been delivered and a full reply has come back.  On a send
-error or a timeout nothing is written to buf_out, so the status read back
-is stale stack contents, and a stray 0xff would now be mistaken for
-"firmware does not support this" instead of failing the probe.
-
-Fixes: 2acf960e3be6 ("net: hinic: Add support for configuration of rx-vlan-filter by ethtool")
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
+Acked-by: Linus Walleij <linus.walleij@linaro.org>
+[pragnesh: Backport only the <linux/gpio/driver.h> include hunk.
+The 6.6.y GPIO direction helpers dereference struct gpio_chip, but its
+definition was only included indirectly when CONFIG_GPIOLIB=y. This
+fixes the build with CONFIG_PINCTRL=y and CONFIG_GPIOLIB=n; the GPIO
+helper rework in the rest of the upstream commit is not backported.]
+Fixes: f53dd26462b8 ("pinctrl: remove pinctrl_gpio_direction_output()")
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222122
 Cc: stable@vger.kernel.org
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Link: https://patch.msgid.link/20261124030946.1229396-2-ruanjinjie@huawei.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: pragnesh <pg.radadia@gmail.com>
+---
+Changes in v4:
+- Preserve the original upstream commit message and trailers, as Greg
+  confirmed in reply to v3.
+- Use the standard "commit <sha1> upstream." marker.
+- Explain the include-only partial backport in a bracketed note.
+- No code changes from v3.
 
-diff --git a/drivers/net/ethernet/huawei/hinic/hinic_main.c b/drivers/net/ethernet/huawei/hinic/hinic_main.c
-index 34ed5ea9e46e..3c5d5c7de307 100644
---- a/drivers/net/ethernet/huawei/hinic/hinic_main.c
-+++ b/drivers/net/ethernet/huawei/hinic/hinic_main.c
-@@ -1098,9 +1098,12 @@ static int set_features(struct hinic_dev *nic_dev,
- 		ret = hinic_set_vlan_fliter(nic_dev,
- 					    !!(features &
- 					       NETIF_F_HW_VLAN_CTAG_FILTER));
--		if (ret) {
-+		if (ret && ret != HINIC_MGMT_CMD_UNSUPPORTED) {
- 			err = ret;
- 			failed_features |= NETIF_F_HW_VLAN_CTAG_FILTER;
-+		} else if (ret) {
-+			dev_info(&nic_dev->hwdev->hwif->pdev->dev,
-+				 "Firmware does not support rx-vlan-filter, feature left enabled\n");
- 		}
- 	}
- 
-diff --git a/drivers/net/ethernet/huawei/hinic/hinic_port.c b/drivers/net/ethernet/huawei/hinic/hinic_port.c
-index 7bb6eb2a8917..ad271d7aa52b 100644
---- a/drivers/net/ethernet/huawei/hinic/hinic_port.c
-+++ b/drivers/net/ethernet/huawei/hinic/hinic_port.c
-@@ -462,19 +462,25 @@ int hinic_set_vlan_fliter(struct hinic_dev *nic_dev, u32 en)
- 	err = hinic_port_msg_cmd(hwdev, HINIC_PORT_CMD_SET_VLAN_FILTER,
- 				 &vlan_filter, sizeof(vlan_filter),
- 				 &vlan_filter, &out_size);
--	if (vlan_filter.status == HINIC_MGMT_CMD_UNSUPPORTED) {
--		err = HINIC_MGMT_CMD_UNSUPPORTED;
--	} else if ((err == HINIC_MBOX_VF_CMD_ERROR) &&
--			   HINIC_IS_VF(hwif)) {
--		err = HINIC_MGMT_CMD_UNSUPPORTED;
--	} else if (err || !out_size || vlan_filter.status) {
--		dev_err(&pdev->dev,
--			"Failed to set vlan filter, err: %d, status: 0x%x, out size: 0x%x\n",
--			err, vlan_filter.status, out_size);
--		err = -EINVAL;
-+	if (err == HINIC_MBOX_VF_CMD_ERROR && HINIC_IS_VF(hwif))
-+		return HINIC_MGMT_CMD_UNSUPPORTED;
-+
-+	if (err || !out_size) {
-+		dev_err(&pdev->dev, "Failed to set vlan filter, err: %d, out size: 0x%x\n",
-+			err, out_size);
-+		return -EINVAL;
- 	}
- 
--	return err;
-+	if (vlan_filter.status == HINIC_MGMT_CMD_UNSUPPORTED)
-+		return HINIC_MGMT_CMD_UNSUPPORTED;
-+
-+	if (vlan_filter.status) {
-+		dev_err(&pdev->dev, "Failed to set vlan filter, status: 0x%x\n",
-+			vlan_filter.status);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
- }
- 
- int hinic_set_max_qnum(struct hinic_dev *nic_dev, u8 num_rqs)
+ drivers/pinctrl/core.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
+diff --git a/drivers/pinctrl/core.c b/drivers/pinctrl/core.c
+index f8d084f9f..66dbefcb5 100644
+--- a/drivers/pinctrl/core.c
++++ b/drivers/pinctrl/core.c
+@@ -23,6 +23,8 @@
+ #include <linux/seq_file.h>
+ #include <linux/slab.h>
+ 
++#include <linux/gpio/driver.h>
++
+ #include <linux/pinctrl/consumer.h>
+ #include <linux/pinctrl/devinfo.h>
+ #include <linux/pinctrl/machine.h>
+-- 
+2.43.0
