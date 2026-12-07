@@ -1,112 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670704;
-	b=yNOFakvE6x3irUlMUSpog2HAeZyFqJYHdp06vSOYMzkcHKUeEntAnESs2mT8qQeP2ski
-	 Que09AG1lsvTtIlVyagWaaGXP7p4mr7ACY69Yz6j6l2FYHb4pVFuYY2wDp/kUFkFgiqg3
-	 GIP0+dyHywfp9FEa7hbht4kCSYxAdZDQzbM308VSm+ihPvG3qDjwV6XtNjhK3obR3QCKB
-	 61LwGQeVPjQhFXycc/LdZ5tRx5lVAvydZF5uyw5uScnBLIjl/oxuRxdTRSrzh+y9xLQjm
-	 OIbNwRRgwQzjLrxpHxpbv8+XlwCmpROUhRvsAPw5oIJ3Q5ST43WuH48Y9gRInSQCV9A==
+	t=1796670923;
+	b=dTTM5NRSwsFtGgnflEQCK3q//wiCEIzupGsa6pPYTpxn+bgxqOZFknnfZ6obFSVftqT6
+	 x5t0Irk9tA/maDmu0OiOq8yX43YLtz1qxP9YEz6W1aZ+A/rAE+Amgn6j4A1cosQ0fpiyI
+	 rcZWwfpumi4y9leVR035aZpo4JvGSDNr8M8u0jvAGEbvqTzTMma6OoAM56WyAqRi8OPlo
+	 qz1n83CkMe2qLgzVDU+j3Af74W9fhJjtMVVj8UETF9VcZuwzGBgbMpebD6NFFmt6QUCUl
+	 CvV5V49Pbm9QMsi5Tl+tbMgr8+76GFM1XqPyRits+Q4akgBYuPnqyWHLFgKFHTn/4VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670704;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6YXOvEmIeEskMosk00Hji91eP5YbjzUoBDjyjtHKpsc=;
-	b=k3dfvrciZ6loldl7sHQMIAIz2uTR1dRTbVXGmkbO2HXRzilhM5KSLvvqxjl2zVOOC84V
-	 qi4jfNJ9i5gRONAhk+p96UGYvQbpF5ViAalBSfEZYUrCKJKhS/ygGBBYiEzvcB4/fAo8B
-	 U2ZHWcRn9WXuwI8bUJBRLTI4qNVFO5VHUFSlajpz4KhOINCY/bFjc6g0gGcnccfF4meno
-	 fPeYkkEwO1qVFQnHOk/hyjKYTmIs6g4fMJXiiIgxD5YMYnZLo6Wsu9twEqkCLIpTfEckv
-	 Y3ZoEPXdRcj1yeP4hv0RbnETNyZkEWpkgiCehZHyLZ81BwQGhTnqPc8Gq1v1HSW4BVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670923;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Mime-Version:Content-Type:
+	 Date:Message-Id:From:To:Subject:Cc:References:In-Reply-To:
+	 X-Scanned-By;
+	bh=s7cXZyTzrE5UbfxPn8dGB9tEmtWxGzt/mL/z/vNPHP8=;
+	b=a+3PQZp1y8HfMwqKToiUH4N2GakdNhkfXEymbLVGkhpxK6JgBEE9yC127ziBvRJxSuVP
+	 17otRhSGuZvVBt+EgXVB4XfJKdr69fybw0emSIRqw4hFOEpyHkfvvQokFANgAwColB/A3
+	 KXWHPCYoDOeukjGMu2FMiQJKUD4ZaNFla16SHdEjYtnrMkOMlGXawJTWrwuTv/TwBWZps
+	 ym0MFNVdaCW60K0rl4ZlW5QN2rtedVZkBIHwrX345eXnsSAWURaStqoAywAU/PTCkIUmR
+	 5Ds7jvTLBtnq6AYEQYm5Z+M25BLBxemyz41dhFGDMSLLQrSwEuFgxzgoTHFx7us+aNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NvfjcKZU;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IIVTS1tN;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D47B4606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 19:11:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D47B4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E88606A32D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 19:15:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13E88606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NvfjcKZU
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f0458cc9easo37429175ad.3
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 11:11:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796670703; x=1797275503; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6YXOvEmIeEskMosk00Hji91eP5YbjzUoBDjyjtHKpsc=;
-        b=NvfjcKZUa6HB5TQgQW5Wn+H5YPtbVkvqY6ap9ZJKP6PvIivwSasNGa55svGBDWVjEB
-         LZH3rBrTZRWWtbJmtf9iY6YOSFMVPBA6tQQFT4it/szm/dKFKf5EVeCdT8Zod20ZMuCx
-         UqkOl4dQwFhbZLb3nmtWjy3l7EBrxk1l8NCwcKgSsMNDJsY2bbghaobRCKI5toA9JuZC
-         DMV3aVBGBXg6889Us66wEcdnvMYF7jhSdrMdkEdnc5XkTZIyGYv+s2oogGkI/bu1MkWk
-         3ekdYSiOjAkOgMRE4DCqtiV8vXjgewfSCMvwM7sp0s6ND2maeDBrWiZIipPfWFdV6vcs
-         BkiA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796670703; x=1797275503;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=6YXOvEmIeEskMosk00Hji91eP5YbjzUoBDjyjtHKpsc=;
-        b=ZUUuaGL3kFlTyugMwt3fOOIfmhxwAP5vo/gF3sWv1e0iN7KfO3Jqnziz3F0vLYefQN
-         62oxipJUhGAw6JHxVxgXhXM+4vxwREOr4k5/8JvTpIBmJ0APMHc2bfwiECvhsjN01g/j
-         m5Sv6/TdFN4cqZlV1VKlac4LfXb4ChI2TF26iPzv0IHB3nr415QOPDAYeK+gdsgx8cr5
-         QUGQ6UTNUtDfJ6nKO2Nu0LoPTIPj5Y08S3bwbx7UR4andgXJ1gML3cNhjhFf83/HBaaC
-         ESTGAStHAut5dyScdem2ibr9rMlpQx/2/1Ai43TX9nqus5F6tBhlzMJIyZZh3OdH/S6U
-         cdBQ==
-X-Forwarded-Encrypted: i=1; AL+hErGDiQUVet1LNki2aASewtL8jWYLbJNLILAdQcyrTU89vlzALfWGF9ThtnhxM/eJ2Yqrj0FFK1g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHyNIj50yrnCEq5KXOxt6Q37is36pqg58ZrBz3oOg4RBJsIFj+p
-	P9Fb11c49u+qbblh/UIH+jRXM3byHx/6kOYbLniqmOsIqrZroFAl/9Bh81rHN5FXJlE=
-X-Gm-Gg: AZFdTZfvJKRqg0++W38fZc+R4iE+9URK57ovp+igGhLKZFz40EYxvk8ZWGFMlkr4yhT
-	fkKUMxfHaPf7PFrYrrEV7/OlrxNpvTi5bblEMa+zDiGySHTBoDy0OxTdeINc2EGv+fxFu7QJJvv
-	VMQ8Q/OaM2ImLi0SDaq6C6nPGHvF5y1S5gILLL3A4CmDvsIP3ilZGRTIj1tVMfwmPp3xH0bp7z4
-	Rkcl8+khhRD+wrMc5US6vqNQ0LjB6irFv+KE9e25brQvuAixiFT7ybWYM0NSZVkCVK92E1XXfpS
-	JonZjrdYV0u7MLkopnvyQebCfjokNvNvuB0+73mUrwNJQLi40pp0VfsXKru7ePr2qOTKUaT8hQ8
-	U7HmRkaum0go+fqDAQopPHSa9uR1ow71xoA8nc196g2O/SGvtZSShBJyDDMSzrBJ+onvH2RkuQl
-	7rsNaFaRV7rHquKQE0G1AvTdpEnVw0ped75AHj3oLDT8d46/Yh19TlfBqVx2Z4ZBrZETrSGLO21
-	fARkcY3zKZSy/M2io6g4M71lBz7nricgzCGUbiTJ5W3nfAYeWDZYW99brYK+EpoX8tK7XGwkSTH
-	2YQxkdd6dFwwWimrgpobzLexte8dNMnsdT1bHfAB
-X-Received: by 2002:a17:902:e541:b0:2ed:2b43:483c with SMTP id d9443c01a7336-2f1ba1abab3mr118777665ad.38.1796670703235;
-        Mon, 07 Dec 2026 11:11:43 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:9::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7940772sm55983125ad.48.2026.12.07.11.11.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:11:42 -0800 (PST)
-Date: Mon, 7 Dec 2026 11:11:41 -0800
-From: Joe Damato <joe@dama.to>
-To: Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: Tahsin Erdogan <tahsin@meta.com>, netdev@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Ray Zhang <sgzhang@google.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v2] tcp: fix scheduler starvation in
- tcp_sendmsg_locked()
-Message-ID: <axcE7UxW/ZPPvqQ4@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Tahsin Erdogan <tahsin@meta.com>, netdev@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Ray Zhang <sgzhang@google.com>,
-	stable@vger.kernel.org
-References: <20261206112432.2391601-1-tahsin@meta.com>
- <dce8c962-396c-4ac8-aece-c27926dd6a54@linux.dev>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IIVTS1tN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796670921;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=s7cXZyTzrE5UbfxPn8dGB9tEmtWxGzt/mL/z/vNPHP8=;
+	b=IIVTS1tNNTAN8XYAa/Hv1UnquqTKvQ9pww+tfBl+o5et39vi1zpQYEtGA2UWMymeKoSbwL
+	8zkXChhNbmdPf34aSZMotQhcEIwiVMGoqcKdUsgjb7WM0s9cZI3VEalxMuq5YZRfsntjN/
+	67LgGPzVmCn8VZRkMTZJe3ZpshtX4EM=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-494-rc64_aA2PG2mbCfFPBGXYw-1; Mon,
+ 7 Dec 2026 19:15:17 +0000
+X-MC-Unique: rc64_aA2PG2mbCfFPBGXYw-1
+X-Mimecast-MFC-AGG-ID: rc64_aA2PG2mbCfFPBGXYw_1796670915
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 35C63195398E;
+	Mon,  7 Dec 2026 19:15:15 +0000 (UTC)
+Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 6B4E6300039F;
+	Mon,  7 Dec 2026 19:15:14 +0000 (UTC)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,51 +67,168 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <dce8c962-396c-4ac8-aece-c27926dd6a54@linux.dev>
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=c734bac70aac591bcec182469ff9b6da20a7c9715a5f5b1af48cc851b998;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Mon, 07 Dec 2026 16:15:12 -0300
+Message-Id: <DNEQOMVKHU9J.37F7A8L1H5C5M@redhat.com>
+From: "Bruno Meneguele" <bmeneg@redhat.com>
+To: "Mimi Zohar" <zohar@linux.ibm.com>, <linux-integrity@vger.kernel.org>
+Subject: Re: [RFC PATCH 2/8] pkcs7: return the content digest from
+ pkcs7_get_digest()
+Cc: <linux-kernel@vger.kernel.org>, <keyrings@vger.kernel.org>,
+ <roberto.sassu@huawei.com>, <dhowells@redhat.com>, "Eric Biggers"
+ <ebiggers@kernel.org>, <bauerman@linux.ibm.com>, <stable@vger.kernel.org>,
+ <linux-crypto@vger.kernel.org>
+References: <20261127025912.1383750-1-bmeneg@redhat.com>
+ <20261127025912.1383750-3-bmeneg@redhat.com>
+ <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
+In-Reply-To: <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On Mon, Dec 07, 2026 at 06:48:33PM +0800, Jiayuan Chen wrote:
-> 
-> 
-> On 12/6/26 7:24 PM, Tahsin Erdogan wrote:
+--c734bac70aac591bcec182469ff9b6da20a7c9715a5f5b1af48cc851b998
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8; format=Flowed
 
-[...]
+On Mon Dec 7, 2026 at 12:02 PM -03, Mimi Zohar wrote:
+> [Cc: Eric Biggers, linux-crypto@vger.kernel.org]
+>
+> On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
+>> When generating an appended module signature with authenticated attribut=
+es,
+>> allowed only for ML-DSA with OpenSSL v3.x, pkcs7_digest() stores the fil=
+e
+>> content digest in sig->m and then check it against the messageDigest
+>> attribute, later on it overwrites sig->m with a copy of the whole
+>> attributes set, setting sig->m_size to its length and returning it to th=
+e
+>> caller.
+>>
+>> As consequence, a caller like IMA always fails on its binary blacklist
+>> check because it's, possibly, comparing a file digest (blacklisted diges=
+t)
+>> against the authenticated attributes data (computed and stored at sig->m=
+).
+>> On such case, return the messageDigest attribute instead.
+>>
+>> Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever diges=
+tion it wants itself")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
+>
+> Thanks, Bruno.  This is the right fix.  It parallels IMA sigv3, where the
+> signature covers a structure containing the hash algorithm and the file d=
+ata
+> hash, and IMA includes that hash in the measurement list.  Here the signa=
+ture
+> covers the authenticated attributes, and messageDigest, with sig->hash_al=
+go, is
+> the file data hash.  It belongs in the d-modsig template field, not only =
+in the
+> blacklist check.  More on that in 5/8.
+>
+> Nits: "check" -> "checks", "As consequence" -> "As a consequence".  Also,=
+ sign-
+> file only generates authenticated attributes for ML-DSA with OpenSSL < 4,=
+ but
+> pkcs7_digest()'s handling of them isn't ML-DSA specific, so a short wordi=
+ng
+> change would avoid confusion.
+>
+> This leaves pure ML-DSA, without authenticated attributes.  The signature=
+ is
+> over the file data itself, so the PKCS#7 message contains no file data ha=
+sh, and
+> the parser sets hash_algo to "none".  As a result pkcs7_get_digest() has =
+no
+> digest to return, which IMA needs for both the blacklist check and the d-=
+modsig
+> template field.
+>
 
-> >  	__acquires(&sk->sk_lock.slock)
-> >  {
-> >  	struct sk_buff *skb, *next;
-> > +	int last_resched_nb = 0;
-> >  	int nb = 0;
-> >  
-> > +	/* Call cond_resched() at least once per non-empty backlog drain.
-> > +	 * Space subsequent calls 16 SKBs apart.
-> > +	 */
-> 
-> 
-> 
-> It also adds back a cond_resched() for small backlogs, which is what
-> 16c610162d1f tried to avoid.
-> 
-> 
-> 
-> Since 7dadeaa6e851 ("sched: Further restrict the preemption modes"),
-> PREEMPT_NONE is only left for ARCH_NO_PREEMPT archs (alpha, hexagon,
-> m68k), and the plan is to get rid of cond_resched() eventually.
-> 
-> 16c610162d1f landed in 6.18, so in practice only 6.18.y needs this.
-> 
-> I'd rather look forward and not touch the cond_resched() policy in
-> __release_sock() upstream. How about a 6.18.y only patch?
+I'm going to update the description to include the additional context.
 
-FWIW if you check the conversation [1] about commit c4e4056b2135
-("net: count last skb of each sk_backlog pass in __release_sock()") a fix was
-proposed that only impacts pre-7.x kernels and was accepted.
+>> ---
+>>  crypto/asymmetric_keys/pkcs7_verify.c | 15 +++++++++++----
+>>  1 file changed, 11 insertions(+), 4 deletions(-)
+>>
+>> diff --git a/crypto/asymmetric_keys/pkcs7_verify.c b/crypto/asymmetric_k=
+eys/pkcs7_verify.c
+>> index 356570b6d6aa..db3f6d080ccf 100644
+>> --- a/crypto/asymmetric_keys/pkcs7_verify.c
+>> +++ b/crypto/asymmetric_keys/pkcs7_verify.c
+>> @@ -155,15 +155,22 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, =
+const u8 **buf, u32 *len,
+>>  	ret =3D pkcs7_digest(pkcs7, sinfo);
+>>  	if (ret)
+>>  		return ret;
+>> -	if (!sinfo->sig->m_free) {
+>> +
+>> +	/* 'm' holds the digest or a copy of authattr, if the algorithm signs
+>> +	 * the data directly.
+>> +	 */
+>
+> This comment is confusing.  When there are authenticated attributes, sig-=
+>m no
+> longer holds the file data hash, but the signed attributes. The file data=
+ hash
+> is the messageDigest attribute, which is why it's returned directly.
+>
+> Please update the comment.
+>
 
-So, IDK. Assuming the code is correct (which I can't say for sure since I am
-not an expert on the TCP code) it would seem the same reasoning would apply
-for this code as the commit I mentioned above.
+Sure.
 
-[1]: https://lore.kernel.org/all/20261101075145.698399-1-sgzhang@google.com/
+>> +	if (sinfo->authattrs) {
+>> +		*buf =3D sinfo->msgdigest;
+>> +		*len =3D sinfo->msgdigest_len;
+>> +	} else if (sinfo->sig->m_free) {
+>> +		*buf =3D sinfo->sig->m;
+>> +		*len =3D sinfo->sig->m_size;
+>> +	} else {
+>>  		pr_notice_once("%s: No digest available\n", __func__);
+>>  		return -EINVAL; /* TODO: MLDSA doesn't necessarily calculate an
+>>  				 * intermediate digest. */
+>
+> Eric, David: could you explain what this TODO is intended to address?
+>
+>>  	}
+>>
+>> -	*buf =3D sinfo->sig->m;
+>> -	*len =3D sinfo->sig->m_size;
+>> -
+>>  	i =3D match_string(hash_algo_name, HASH_ALGO__LAST,
+>>  			 sinfo->sig->hash_algo);
+>>  	if (i >=3D 0)
+>
+> thanks,
+>
+> Mimi
+
+
+
+
+
+--
+Bruno Meneguele
+PGP Key: http://bmeneg.com/pubkey.txt
+
+
+--c734bac70aac591bcec182469ff9b6da20a7c9715a5f5b1af48cc851b998
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQFGBAABCgAwFiEEdWo6nTbnZdbDmXutYdRkFR+RokMFAmsXBcASHGJtZW5lZ0By
+ZWRoYXQuY29tAAoJEGHUZBUfkaJDQS4IALCTBj3hyQFGug/Vn1RWrnfAS0DI/hP1
+Lcih6bkPklm5JhPIcKDfLmu4sVq/di5dteJUvW6Ihi6GefANtFY1xgi5DUWJjn/J
+gziOO9oTg06Z1r2FrdW1mIKyxz0UikkkDIcjmZsfejb2GFveIGTYp7+DjKMsaSZ+
+ev9RepRydKE4UM2edwLr+Sazf0bA/ZhD5+eootKgd2Mk5DFyeObDnMr9DJimmktQ
+iUxJv+VjmrkM2jJ7fnQrIIuyfX/d2jN0S10HUj1G2f6ebBfCkbT56mfY0CKUmlbJ
+lEqllLcgTKXxslcPOxRaeR4EqX14A7lw2e4KINbcZMnStwDcxjF7vC4=
+=I9VU
+-----END PGP SIGNATURE-----
+
+--c734bac70aac591bcec182469ff9b6da20a7c9715a5f5b1af48cc851b998--
 
