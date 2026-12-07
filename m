@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796640883;
-	b=iu/z9yt+LUDRNvCEkDdF3+VN0rhLLIwyDHd6ZjzMo0518ZbTunpjTWUVgjem8CX00J8K
-	 4GRwRYdNguvBOw6GPCESHawWgZWIDzyepW0xGDgjAFA53zTiUexh5sX+0ExhfUZ8B5CRg
-	 46ICCEYNAJkJIqUz2oFCRe8wv5D+GWKUSTPyqhKEuGVVxnxQyOFPDeVvERA32DagyF28x
-	 5GoFnhlwIlNg28uVDwXQRW78Y2SMhPoRBxAOMU7oIImGApM8OElQVJg3weRG/MGKu5/w5
-	 e0lmSymh3l65A4rOvSR5ssO/JkEpfSOgHy1mnJOQnZUElBpAZA5kNPnYMQbumMHToWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640883;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=VPV5LRVmgCoiyhZL57wjUp/hkCjiGIbM9s49as8ESv8=;
-	b=ycWYM6jSz4CCaKp7SqWKERXrd0QKLxt7EOVKVsRVDCRldEbrK9hspFxNvKtbx6X5BKM4
-	 Q1hKNSMUFhVZm58bAVRIR/uHBGLkb6rh6cKEP46ezn+SdGOATdlD/izHrVJDQz/czIUQw
-	 KgEAoATksX8tw6hqUiOFujqnpB57VFfl3Yee3qR3TShUzPmj5qZ2Ki3nlMWt4cTmVkfFo
-	 xx++JCvpFUmyX3G1PnM7hisC3NyI2H3ru+IjQrpvEqT5MQEJGd4TBIPYCBs/LMZX5yu/q
-	 nhL/MfnClbXIzbbW+EaO5ieU6QgYo3HoafsxWF3EZ5sn6B3QmkCFfTFbos88pVR916Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESCU7H4u;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B60606A336;
-	Mon,  7 Dec 2026 10:54:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESCU7H4u
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796640882;
-	b=q1mQixDuXa/CytI1b/6KaLwReOZdwIu9tSgsXtUp9pKR7P85nV3c8HMzYVzsXkfGWj/H
-	 4LslJqAOo9KSpyDJBjTNfAZihIrrLkEhZwGRWT0ChvB2k2lqGBJtjd1f7VUsEa2rAGzIL
-	 NO6xRoMP87cGaRETJgYOg5o575p6y4jHcFpjGNaX2S2hpQahMUGLkax5hBTq/DC5KUtpT
-	 r/fFEGkNpYo1NbojfS3tCxhQ9AraHrxcYrHJ4tbMgei7Wk561Onr8nHTm2EKOojAR/4UV
-	 wK6DQhWbiS2YJCuCnVVdUaWGWot9hi++BN6WiqJqy+6F63E2yUgj5nCc/eAhlYN381w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796640882;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=VPV5LRVmgCoiyhZL57wjUp/hkCjiGIbM9s49as8ESv8=;
-	b=S90cYtZaBI+atp0MWx02WHOlrV/WloajfIJECS2iaPHyFV3nOigVubO1kahCeujo0dl2
-	 dRdHxToffnMRFCFJ1wt7rUanrhkINzkK63e2hkLvVJqsWN8ilFiZD47E7BwdfCu2suqxD
-	 ZP8+IbZBC8nucHGZoXRp2mBn330o0MQSjqxpr0wUS4muO1RUzXSesrFPZj2PHeEYYYIh+
-	 oW/UMSuKpmy4PGYbPz5akZkyzBrCsYjXqu6ukVHnFZjjCcRlJUtOqkDBW6JbAM+i3kp1b
-	 DktSP0/IXi43JqxIF2goxaOnOeOEzSq9GtjY+C1gLiRPqzdF1dioZ4masbJCgtKa7AQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.136
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796641012;
+	b=FjKmZVt6kNdYq6byEd1vkVTgW1fh9cU/AXhFcuyHcbPGXksIJ4Ver3UEo/qUI+gsDQer
+	 Gw3iSg//+W+UHJfzr/GCTjBTxKVGQuZOCfPOb1CH1fFHfCkxQy5+UzpoaO9en75yTRRR7
+	 xNcpH/vXJMAmqVPl5y35/BOcJEQm3S7e//traITPsEvuqARNK5tk2wZfgh5UMN1agarne
+	 S7H16dHDSKZDrBYXKOdA3TZ6FUFvQpleQZZR8zcDvcmNgtX+vSrIYMJimwMQhqFmMyhe7
+	 j+DEbzzPgEIv5u2x9CSPMdIrVCd4bmrQGUqfXA9CnlX/fr35O9675FuEtHT9EWgM4uQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641012;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=EWHo9B9UTr2nHDSZA6Q13wG6F+hpOgn0xmgAIPxFiuQ=;
+	b=5BHtq8NytNivxWFZ93UMBxsU1xWyD3M+TFLNNZSM2XJcQ6Sl2Frs3C7eiOCG627Hqwdo
+	 gAaep4EYRCMZdgTFh+C37e09I4/K5tNS+Wyn+dBiGqMd3/ORsbmAMcLkqogtiQ4nTL86K
+	 FBg52LOvCeNkXnnMdQZwb1CZulDxBu91s28Ex3/GqijQyhebE10Izee4Tj6uO0mNQ77PY
+	 Y5fCuABuzxGDli6NYwbNSEQnELowrsm+4SZd19xe+Zhakc2AcHkSTsny+yavMpbAM+wNX
+	 vsMHj+dvrnaq168MB3vBk4893l5RVhNiNbHPkzWo3H6T9VAZpwrZuBRcLAiS3kFzxEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qqOSgTT3;
+	arc=none smtp.remote-ip=202.12.124.136
+Received: from flow-b1-smtp.messagingengine.com (flow-b1-smtp.messagingengine.com [202.12.124.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1162E1F00A12;
-	Mon,  7 Dec 2026 10:54:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796640882;
-	bh=VPV5LRVmgCoiyhZL57wjUp/hkCjiGIbM9s49as8ESv8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=ESCU7H4uY0D6YMaTHBLa+7eADZs3AveJPlVt2e5dgtLRWq6Sf9x9XAuhmvHQw8Iyd
-	 dp8JSMRwx10pR9155FE3puVusjLpEnA5xPYE0otHGqT2s1dDiGiknkNN2bvWz7XpnY
-	 nHKrSAGmlwqtL10oRiukTljqb14vMCTUedwdIhC6PQewgVp+zo81h2VVKRe3ghcJfz
-	 8q7Z4LTki2NtapccU6uqo82igaXDTlJ4IfqnmE1Ret3qtRZivElceODUWgk3WCD9gv
-	 WTuf4i4RdTsghSJ6jJYic8ZShn5wxmRG5OHChXIIFBsiSWp2SJsx0SnPQGKt+k+e39
-	 WqWU5ptS6K/cQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9428A50C6A;
-	Mon,  7 Dec 2026 10:54:41 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: bleung@chromium.org, tzungbi@kernel.org, abhishekpandit@chromium.org
-Cc: jthies@google.com, akuchynski@chromium.org, groeck@chromium.org, 
- chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH 3/3] platform/chrome: cros_ec_typec: disable altmode work
- during partner removal
-Date: Mon, 07 Dec 2026 18:54:42 +0800
-Message-ID: <20261207105439.380-4-luob87709@gmail.com>
-In-Reply-To: <20261207105439.380-1-luob87709@gmail.com>
-References: <20261207105439.380-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0177C606A33B;
+	Mon,  7 Dec 2026 10:56:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0177C606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qqOSgTT3
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id 319291300480;
+	Mon,  7 Dec 2026 05:56:50 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 05:56:50 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796641009; x=
+	1796644609; bh=EWHo9B9UTr2nHDSZA6Q13wG6F+hpOgn0xmgAIPxFiuQ=; b=q
+	qOSgTT3mCTnwFtZtMNM63YqLi5FMZYBSPnEGqYWci4nnUFRoBav8saoJKfMS6pxr
+	N6zrLOFM+S970T83TemiQ0ButxgoKAr1r62KwD/K3Ueg9MLASEgxjEd49aGnU9Nw
+	Lf28rXsCAtFIsb9pXYMEWTzfhQWhdRdh9S2u2Dxxqpf0dIpPyMIVqdRguouailTr
+	1s2ODEwnEjIaklwgFyXYfL2gF7bTV3Jx2ZEtTq5v9YgYErmEDIpD/aauJZERC3I5
+	FwDxExPrMME2alXXpkM1ch2pg5tJtzM7jb23dVU7JNCcKk6+ty6W/JcPjKaKZR5b
+	BfydJaf8Zpq9XWPJDxLrQ==
+X-ME-Sender: <xms:7pAWa3CHuvMarPUA_GFu3XZNrkNY64M_c83XwWSeiBfETjItU9rQdg>
+    <xme:7pAWa4Ue6TJy4vGd9zbq5ndknzca68SCngtqFNOlmFY3RNDpSQFL8h0UcU2UWLELd
+    xEh9-EJ6XJvmBcLEmjNBuN506I56x_U7yy7zVLQK32tib9-eLzDjMNs>
+X-ME-Proxy-Cause: dmFkZTGxZTigXKTJC9aITdrVZQsGJVl32l2Pkdrr79mADbDUdKTu4JmpV3/rPvUm7Zxlt5
+    irYYDNfVYr6NHix8V+9JkKilY6X71HaOm1/eWImyFWVpwINZGa41r9CrJ374vzd3lLeCiI
+    KzGeZ7IONZLsW61I1iLBLEREMUTo3FxVMW9awx9BDsLsIuS/hL+l832mGj55/OPJr51Dvu
+    thyoiUhXlq9F77KqVuCXfsMI/W1uUiD4yPiDWokKNlGOip1Cbuyyxb+ohpZHKPbeNdM0Sx
+    T4GeWcj7tJyFXXx2HRQTYr+Qmvxls/EPP62vUw9f8wVwahKqqaJBvkl+hI6+uMoObfXncJ
+    Nu1jSdRGgBxk2xs2RqxXI8eGEXP1DDSdGqoAQz1lWfqSD3Hhl7hLeB1LCY46TnA7dviN8h
+    YSjWmQ4HR/tE5Rh3N79MzvGNa7of79zKldquCn2a5eV6yWsGwd/Z2hM1xq5TdrBEEz6LEo
+    +lGkaj3CRlNtWQVKPYfMD12wjKyaqGlUKApJwk5RbAJiATaP8WzPplubC91Uwl3SuxroxQ
+    UeIlJyzsU5J5sZg3PhjFHcjgwh7f5P3YR7cELpYIxWlzjDNuMLqH9btwOteHd/c6fM4f58
+    5h1UAVxU2FIKDjvInXkxHGqt/S+PVQ3LsNKdZ03aTRtJb0ynPB/eUTiDWJAQ
+X-ME-Proxy: <xmx:8JAWa8APOzajSJCH5GYjLMFOicmLh7WmUY1e7x7DAt68bFUins9hhg>
+    <xmx:8JAWa6gyBA2cSV7jg62af-HwteXLmV5D7MezV9MPqFAxQVGJvEzIzA>
+    <xmx:8JAWaxzS7zXUPg5GuCtyDofozyaD76WJVjXedi2Z4eiktScdNh-nUQ>
+    <xmx:8JAWaz1-ZZqjRRwm2ygXjZDaIth_XrdAnStUSDtL5ekcLqhCl6VImg>
+    <xmx:8ZAWa6uoZAWDfOrWLM2lHFm8KDcr7kXvp0wIuStwc2kwYBFNv_Fnp1up>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 97EC4F8009C; Mon,  7 Dec 2026 05:56:46 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,160 +83,80 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796640879; l=5042;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=iV4KTgK2IYinIK3FQyXGGbeD17m8Y9pF6XTUET396HE=;
- b=EYdDsT9/BurFnRgPEpHrFpLI7lerkshckIuvPxQLO3a/8dEXy+0zd5r2LCHU86QrkRsL7LdDv
- 9OYp+oEjuJHCWG6wU8z22CDPP/TBRuwnP5Pi6MrrKEEfoyB13KvlELK
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+X-ThreadId: ADOM0BFBCuYo
+Date: Mon, 07 Dec 2026 11:56:26 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Steffen A. Mork" <linux-dev@morknet.de>
+Cc: "Dmitry Torokhov" <dmitry.torokhov@gmail.com>,
+ linux-input@vger.kernel.org, linux-m68k@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ "Debian m68k" <debian-68k@lists.debian.org>
+Message-Id: <8ac9fba1-e1f1-4df9-a366-f124e8fab46e@app.fastmail.com>
+In-Reply-To: <c74bd1b7-4a54-4ad5-ad91-42130291bd54@morknet.de>
+References: <20261201164021.1170152-1-linux-dev@morknet.de>
+ <99f5d4890e592841187d73efeb7f4fa5@gmail.com>
+ <0679839b-d603-49a3-a065-9f16f1bbaffd@morknet.de>
+ <CAMuHMdVYemmm9Lz--acnXCQr20_nvtJhV6MjdaoUt7dEM=9_ow@mail.gmail.com>
+ <c74bd1b7-4a54-4ad5-ad91-42130291bd54@morknet.de>
+Subject: Re: [PATCH v2] input: amikbd: fix scancode to key code conversion
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-From: Bin Luo <luob87709@gmail.com>
+Hi Steffen,
 
-When a Type-C partner is disconnected or ports are unregistered,
-cros_typec_remove_partner() -> cros_typec_unregister_altmodes() calls
-typec_unregister_altmode() on each partner altmode while the paired
-port altmode's cros_typec_altmode_work() may still be queued or running
-typec_altmode_vdm() into the partner altmode driver (e.g.
-dp_altmode_vdm()).
+On Mon, Dec 7, 2026, at 11:47, Steffen A. Mork wrote:
+> Am 06.12.26 um 17:33 schrieb Geert Uytterhoeven:
+>> On Wed, 2 Dec 2026 at 16:53, Steffen A. Mork <linux-dev@morknet.de> wrote:
+>>> Am 01.12.26 um 23:10 schrieb Dmitry Torokhov:
+>>>> Commit 5fa28ea42f28 was an intentional change in 2006 to keep 2.4 Amiga
+>>>> console keymaps working, and Roman Zippel pushed back against switching
+>>>> to standard Linux keycodes when this came up again in 2007:
+>>>>
+>>>> https://lore.kernel.org/r/d120d5000705031217h64db0644qb1e8bc8d8af6e78c@mail.gmail.com
+>>>>
+>>>> It has been the driver's behavior for 20 years now and changing it will
+>>>> break setups still using existing Amiga keymaps. Unless Geert wants this
+>>>> change, we should leave the driver alone.
+>> 
+>>> IMO we should rethink the 20 year old behaviour since there is no
+>>> scancode mapping in evdev and X11. So X and espacially xterm is unusable
+>>> with the actual amikbd.c
+>> 
+>> Unfortunately currently I am not in a position to test this.
+>> This definitely needs synchronization with the distro people, as
+>> recovering from broken keymaps is never fun.
+>
+> I know what you mean. ;-) I'm using Debian/Sid since it is the only
+> currently supported m68k distro. Based on the pc105/de keyboard layout,
+> I've adjusted the Amiga keys, which differ from a standard PC keyboard,
+> on both the VT and X. It's a lightweight workaround that should be easy
+> for the distro maintainers to merge.
+>
+>> BTW, which X server are you using?
+>
+> I'm still using fvwm on my Ubuntu/x86 machines, so it's straightforward
+> to use Xorg/fvwm on my Amiga 2000 as well.
+>
+>> AFAIK there is no more support for non-packed frame buffers in recent
+>> Xorg releases.  XF68_FBDev was removed ages ago.
+>> Same for KDrive/Xfbdev, which gained non-packed frame buffer support
+>> just before its early retirement.
+>
+> Xorg/fvwm works fine with a BSC FrameMaster true-color gfx card running
 
-Because typec_remove() clears adev->ops without waiting for an
-in-flight typec_altmode_vdm() and device_del() then releases the
-partner altmode's devm-managed driver data (struct dp_altmode),
-cros_typec_altmode_work() can race with partner altmode teardown and
-trigger a use-after-free in dp_altmode_vdm():
+OK, packed pixels.
 
-  BUG: KASAN: slab-use-after-free in dp_altmode_vdm+0x312/0x5b0
-  Read of size 4 at addr ffff88800a577448 by task kworker/3:2/60
-  Workqueue: events cros_typec_altmode_work
-  Call Trace:
-   dp_altmode_vdm+0x312/0x5b0
-   cros_typec_altmode_work+0xd4/0x270
-  Allocated by task 66:
-   devm_kmalloc+0x74/0x230
-   dp_altmode_probe+0x156/0x710
+> the resurrected fm2fb driver.
 
-Add cros_typec_altmode_disable_work() and
-cros_typec_altmode_enable_work() helpers and bracket partner altmode
-unregistration in cros_typec_unregister_altmodes() with them (also
-resetting DisplayPort per-partner state). Disabling the port altmode
-work item before typec_unregister_altmode() drains any running worker
-and prevents partner driver removal from re-queuing it until the
-partner altmode is fully unregistered, then re-enables it for future
-partners.
+resurrected?
 
-Fixes: dbb3fc0ffa95 ("platform/chrome: cros_ec_typec: Displayport support")
-Fixes: 3b00be26b16a ("platform/chrome: cros_ec_typec: Thunderbolt support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/platform/chrome/cros_ec_typec.c      |  9 +++++
- drivers/platform/chrome/cros_typec_altmode.c | 38 ++++++++++++++++++++
- drivers/platform/chrome/cros_typec_altmode.h | 15 ++++++++
- 3 files changed, 62 insertions(+)
+Gr{oetje,eeting}s,
 
-diff --git a/drivers/platform/chrome/cros_ec_typec.c b/drivers/platform/chrome/cros_ec_typec.c
-index df502db..bb50b0a 100644
---- a/drivers/platform/chrome/cros_ec_typec.c
-+++ b/drivers/platform/chrome/cros_ec_typec.c
-@@ -321,8 +321,17 @@ static void cros_typec_unregister_altmodes(struct cros_typec_data *typec, int po
- 
- 	head = is_partner ? &port->partner_mode_list : &port->plug_mode_list;
- 	list_for_each_entry_safe(node, tmp, head, list) {
-+		struct typec_altmode *port_amode = NULL;
-+
- 		list_del(&node->list);
-+		if (is_partner) {
-+			port_amode = (struct typec_altmode *)
-+				typec_altmode_get_partner(node->amode);
-+			cros_typec_altmode_disable_work(port_amode);
-+		}
- 		typec_unregister_altmode(node->amode);
-+		if (is_partner)
-+			cros_typec_altmode_enable_work(port_amode);
- 		devm_kfree(typec->dev, node);
- 	}
- }
-diff --git a/drivers/platform/chrome/cros_typec_altmode.c b/drivers/platform/chrome/cros_typec_altmode.c
-index 4cbfc44..4a565ed 100644
---- a/drivers/platform/chrome/cros_typec_altmode.c
-+++ b/drivers/platform/chrome/cros_typec_altmode.c
-@@ -289,6 +289,44 @@ static const struct typec_altmode_ops cros_typec_altmode_ops = {
- 	.vdm = cros_typec_altmode_vdm,
- };
- 
-+void cros_typec_altmode_disable_work(struct typec_altmode *altmode)
-+{
-+	struct cros_typec_altmode_data *adata;
-+
-+	if (!altmode || altmode->ops != &cros_typec_altmode_ops)
-+		return;
-+
-+	adata = typec_altmode_get_drvdata(altmode);
-+	if (!adata)
-+		return;
-+
-+	disable_work_sync(&adata->work);
-+
-+	if (adata->sid == USB_TYPEC_DP_SID) {
-+		struct cros_typec_dp_data *dp_data =
-+			container_of(adata, struct cros_typec_dp_data, adata);
-+
-+		mutex_lock(&adata->lock);
-+		dp_data->configured = false;
-+		dp_data->pending_status_update = false;
-+		mutex_unlock(&adata->lock);
-+	}
-+}
-+
-+void cros_typec_altmode_enable_work(struct typec_altmode *altmode)
-+{
-+	struct cros_typec_altmode_data *adata;
-+
-+	if (!altmode || altmode->ops != &cros_typec_altmode_ops)
-+		return;
-+
-+	adata = typec_altmode_get_drvdata(altmode);
-+	if (!adata)
-+		return;
-+
-+	enable_work(&adata->work);
-+}
-+
- #if IS_ENABLED(CONFIG_TYPEC_DP_ALTMODE)
- int cros_typec_displayport_status_update(struct typec_altmode *altmode,
- 					 struct typec_displayport_data *data)
-diff --git a/drivers/platform/chrome/cros_typec_altmode.h b/drivers/platform/chrome/cros_typec_altmode.h
-index 3f2aa95..95f130e 100644
---- a/drivers/platform/chrome/cros_typec_altmode.h
-+++ b/drivers/platform/chrome/cros_typec_altmode.h
-@@ -48,4 +48,19 @@ cros_typec_register_thunderbolt(struct cros_typec_port *port,
- }
- #endif
- 
-+#if IS_ENABLED(CONFIG_CROS_EC_TYPEC_ALTMODES)
-+void cros_typec_altmode_disable_work(struct typec_altmode *altmode);
-+void cros_typec_altmode_enable_work(struct typec_altmode *altmode);
-+#else
-+static inline void
-+cros_typec_altmode_disable_work(struct typec_altmode *altmode)
-+{
-+}
-+
-+static inline void
-+cros_typec_altmode_enable_work(struct typec_altmode *altmode)
-+{
-+}
-+#endif
-+
- #endif /* __CROS_TYPEC_ALTMODE_H__ */
--- 
-2.43.0
+                                                Geert
 
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
