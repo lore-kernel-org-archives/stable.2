@@ -1,58 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666931;
-	b=UaYspM6acFPEvxOJ7tHyIE8Ln0Ne6Ao0/iCrtPBmnZbGzE+kpY7esp25Z2dG7+OpjG6v
-	 YxnmnQ3kKHgQwEDfL12cKQ/qNUuAKtnE/wYuhjJvUICtDIW2A+bSVApmJljin5ETgOsXK
-	 Fcn1hYEsaebHCriek7Dai+XT+jrzM7rTDAjqjvFOIv9Vfmrrw4ESnx0LXdMw2XpK73ztJ
-	 Y4ggLlxlbn4j92Vj4oB5ajuzWwkyjHVOYdCkgSrOrk92EOZDDiTFW+saYkxPmgCMsUzt9
-	 cOGZZ5qXtku1UIAX+mPG5dg+GjJQO5mMKz2sKXiQAgvnc5tJ2rc97wbwQuBFK3PvxKA==
+	t=1796667213;
+	b=nbbaIpCVp16V7H7d2G3O3GtMS0aq5VMZr6YKAmvzSMePEXTgOOAtOxqcAdjsFMyv2iP9
+	 mBxvNbDV9ehnj1PMFDwx+XNBT+UjyuQzd7X98YripjnclMuId11XQblsgf7mAb74DkNtx
+	 jSz2NcQ6EZ6X/nbStMTnDHm3P7pb2/arI2hbWtkzH0XMwtctGfuYD6wLiL3lm1X93qKNK
+	 1xflqgMyO1hc4qVe2BFtC2XD/9pvmO4XvaBaRJeFpt2UcwYEhWEs+PKLm7aOvO6ufvxor
+	 kHXkt7G0ZT+a2I4EuFa8xPNDwHzW+bCFvxxTZ/aYnjsS7T1+IQz2+88JKM9XAv8tA3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666931;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=CeNt6zYQ3KAOxZX8LpjGrObUt6eAF8ZkPvoovRF8wwk=;
-	b=ec0Yhl2xmh4kJFOiZIdhSw3vHkSHBD40bq1uqyRbX93Xjdpi++x7NMfUxOCdESfvxuDV
-	 q4BqNVJzW0SvbVLPgOHIhCVpTCCQxqvf00KSfZ+0gF9Ny2WU8wnXByu4gdU9d0uFtUS+p
-	 e5tguZ0YjsyebS18UeYvWCu3AuTGK579u6br8Upm/mGy3RAY+PVvyzzgmR+ahsAQnybvB
-	 4vRH21pUAXE+t/KxfOOjYfGxosuNqnh4Ar1DFwQ6FxhwLfioTcmB1l3AS/UAplN+AvnhE
-	 EVLTzZRJ1hbvqSP3uarqundN1h9bxbg+bpgv7XwIR3hwHOQXwM0j1VPpcly5YNLRWZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667213;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eP6SKR3wQqCbVfN57QE0UoDY088fTXpN1IBYLSHtwco=;
+	b=nCEwLu6nTWuGtMSZa8tGmuEeBTP3DAYFclCzUi50+cp+YVeYeTZ3l1d3wrDoPUx5GnND
+	 iASxL2zGYoL7kCDeD4wD1igdSDmJSQ/N7/WaodVHv5ig1HXf7LwMjj+Et/zWbVlxxm3uy
+	 mW7omVRR59/40kcAv1r+SobrCvfsHHvowwsrTUk8JjAw+FHRDn9DstGETTQQRID/+KBqO
+	 pCbkSWCpJ1zVSiOWXHxR/Vt+BXfacU+PnzywM9kC+fpIyoTtcaDI50RlRGjBRpAkwxsrK
+	 ic3pIs9Btrk0tEX54zLLtM/jxiLtxJPTAGGiZGL8ZGCQ3fo87HRPdPzVD7EinEs2xKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTpCmyzk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9ZxyPB+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0E30606A31D;
-	Mon,  7 Dec 2026 18:08:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FB78606A333;
+	Mon,  7 Dec 2026 18:13:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTpCmyzk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 321BE1F00A10;
-	Mon,  7 Dec 2026 18:08:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9ZxyPB+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E24A1F00936;
+	Mon,  7 Dec 2026 18:13:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666930;
-	bh=CeNt6zYQ3KAOxZX8LpjGrObUt6eAF8ZkPvoovRF8wwk=;
-	h=From:To:Cc:Subject:Date;
-	b=UTpCmyzkEMEJKh3zR1p9VNQI76wstzKMrUYd9znSksQ+YaobGxL/SZKbCGOm1oIcD
-	 T+vg8boLSSdVRck+gh3w1RhpGzuS68gbOGwxTmA1RfGRyvtYvQgk9o9tUPGna8hhSk
-	 /X1mcmoHZmYCsccRhppJ6ZlN6pQ28EOSD13Kdq0zHaqgGTsKEaqeX5ATN6rrtXpizD
-	 Ot0G+oCoWxeL/s2lUc7yrTckl0DUGCOOZhzVWrTZnn3AcvbmNeD2uRq56snTCBwikc
-	 Vpm/qDXH0WRkcF2Lk0rTpPupGH5DFLVwA02/Bdm0nrqN8mOnCG3BbhiTatzPmaIOR2
-	 DtsGCCzMt88MA==
-From: Yosry Ahmed <yosry@kernel.org>
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
-	Nathan Tempelman <natet@google.com>,
-	Peter Gonda <pgonda@google.com>,
-	Marc Orr <marcorr@google.com>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yosry Ahmed <yosry@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free and VM migration
-Date: Mon,  7 Dec 2026 18:08:43 +0000
-Message-ID: <20261207180843.920630-1-yosry@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	s=k20260515; t=1796667212;
+	bh=eP6SKR3wQqCbVfN57QE0UoDY088fTXpN1IBYLSHtwco=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Z9ZxyPB+yx9vI4MsPJwAHEH/6Eg0H8Ha1MO8e04FXhpz4wrd74aJTb90alP9t6qXi
+	 +DH37b48bBKw/moaNubs28TzLkPN3OdCa8Pn9aczN4XQZdiYt83FkqPyfKSKrZUC5d
+	 SP1qIDq0QNscqlrkSKNLK70JaGPwPgole2K7vHmK49veqJ1IZIC7/hoJwk/G+IshGs
+	 NuXlwUlechX5KwcFJDkNnLGsQz2vffBtmKjUrGhvEGravbJ+YKQ432yb9kfgU4ujmr
+	 1oY5cNgkEKXgw8zOIYBcVLxPyC7t5vD4XD1SFwBSaLvV9E+dsLQioA2DSHB1EhSR8X
+	 XBSXnqn11e3tQ==
+Message-ID: <6793d96c-ba37-4bbc-aebf-5675866c1225@kernel.org>
+Date: Mon, 7 Dec 2026 19:13:29 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,135 +51,136 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 09/10] Bluetooth: hci_bcm: Avoid dereferencing freed
+ device in bcm_device_exists()
+To: Lee Jones <lee@kernel.org>, Marcel Holtmann <marcel@holtmann.org>,
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+ "Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>,
+ linux-bluetooth@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261207154915.2417-1-lee@kernel.org>
+ <20261207154915.2417-10-lee@kernel.org>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261207154915.2417-10-lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Clear per-CPU VMCB pointers for an ASID in sev_vmcbs[] when a vCPU is
-freed or when an SEV VM is migrated, not just when freeing an ASID.
+Hi,
 
-SEV tracks last used VMCB per ASID per pCPU in sev_vmcbs[], to flush the
-ASID when switching vCPUs from the same VM on the same pCPU (as they all
-use the same ASID).  When an SEV VM is destroyed, sev_asid_free() frees
-the ASID and clears all the VMCB pointers in sev_vmcbs[] on all pCPUs.
+On 7-Dec-26 16:48, Lee Jones wrote:
+> bcm_device_exists() is used to verify whether a cached bcm_device
+> pointer is still present on bcm_device_list after platform or ACPI
+> unbinding.  However, with CONFIG_PM enabled, it dereferences device->hu
+> before scanning the list, causing a use-after-free whenever the
+> underlying bcm_device has already been removed and freed.
+> 
+> Pass the live struct hci_uart pointer into bcm_device_exists() and check
+> hu->serdev directly without dereferencing the untrusted device pointer.
+> 
+> Fixes: 8a92056837fd ("Bluetooth: hci_bcm: Add (runtime)pm support to the serdev driver")
+> Closes: https://sashiko.dev/#/bug/linux-047cc845-677e-473e-b1b6-9fc628888239
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-However, when an SEV VM is mirrored (via
-KVM_CAP_VM_COPY_ENC_CONTEXT_FROM) or migrated (via
-KVM_CAP_VM_MOVE_ENC_CONTEXT_FROM), the VMCBs can be freed but not the
-ASID. This leaves dangling pointers to freed VMCBs in sev_vmcbs[]. If
-the same freed page is re-allocated as a VMCB, the tracking could miss
-that the ASID is now used for a new vCPU, leading to a new VM using
-stale TLB entries of an old one.
+Thanks, patch looks good to me:
 
-Refactor clearing sev_vmcbs[] for a specific ASID out of
-sev_asid_free(), and call it in the vCPU teardown path. This covers the
-mirroring case, since the source VM remains alive and attached to the
-ASID after mirroring, so cleaning up the VMCB pointers can only be done
-when the mirror VM is destroyed. Note that clearing has to be done for
-each vCPU destruction, not on VM destruction, as that would leave a
-window between the VMCB being freed and the dangling pointers being
-cleared.
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-For the migration case, clear all VMCB pointers for the ASID right away
-as the ASID is detached from the source VM during migration, so it
-cannot wait until vCPU destruction.
+Regards,
 
-Since sev_vmcbs[] can now be written/read concurrently from remote CPUs,
-use READ_ONCE()/WRITE_ONCE() for accesses.
+Hans
 
-Note that resetting the tracked VMCB pointers is always safe. It can
-cause extra TLB flushes, but never missing a flush.
 
-Fixes: 54526d1fd593 ("KVM: x86: Support KVM VMs sharing SEV context")
-Fixes: b56639318bb2 ("KVM: SEV: Add support for SEV intra host migration")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yosry Ahmed <yosry@kernel.org>
----
- arch/x86/kvm/svm/sev.c | 36 ++++++++++++++++++++++++++----------
- 1 file changed, 26 insertions(+), 10 deletions(-)
 
-diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-index f91a477fbbbbb..d71856b8d3235 100644
---- a/arch/x86/kvm/svm/sev.c
-+++ b/arch/x86/kvm/svm/sev.c
-@@ -320,19 +320,30 @@ static unsigned int sev_get_asid(struct kvm *kvm)
- 	return to_kvm_sev_info(kvm)->asid;
- }
- 
--static void sev_asid_free(struct kvm_sev_info *sev)
-+static void __sev_clear_asid_vmcb_tracking(unsigned int asid, struct vmcb *vmcb)
- {
- 	struct svm_cpu_data *sd;
- 	int cpu;
- 
-+	for_each_possible_cpu(cpu) {
-+		sd = per_cpu_ptr(&svm_data, cpu);
-+		if (!vmcb || READ_ONCE(sd->sev_vmcbs[asid]) == vmcb)
-+			WRITE_ONCE(sd->sev_vmcbs[asid], NULL);
-+	}
-+}
-+
-+static void sev_clear_asid_vmcb_tracking(unsigned int asid)
-+{
-+	__sev_clear_asid_vmcb_tracking(asid, NULL);
-+}
-+
-+static void sev_asid_free(struct kvm_sev_info *sev)
-+{
- 	mutex_lock(&sev_bitmap_lock);
- 
- 	__set_bit(sev->asid, sev_reclaim_asid_bitmap);
- 
--	for_each_possible_cpu(cpu) {
--		sd = per_cpu_ptr(&svm_data, cpu);
--		sd->sev_vmcbs[sev->asid] = NULL;
--	}
-+	sev_clear_asid_vmcb_tracking(sev->asid);
- 
- 	mutex_unlock(&sev_bitmap_lock);
- 
-@@ -2128,6 +2139,8 @@ static void sev_migrate_from(struct kvm *dst_kvm, struct kvm *src_kvm)
- 		src_svm->vmcb->control.vmsa_pa = INVALID_PAGE;
- 		src_vcpu->arch.guest_state_protected = false;
- 	}
-+
-+	sev_clear_asid_vmcb_tracking(dst->asid);
- }
- 
- static int sev_check_source_vcpus(struct kvm *dst, struct kvm *src)
-@@ -3568,12 +3581,15 @@ void sev_es_unmap_ghcb(struct vcpu_svm *svm)
- 
- void sev_free_vcpu(struct kvm_vcpu *vcpu)
- {
--	struct vcpu_svm *svm;
-+	struct vcpu_svm *svm = to_svm(vcpu);
- 
--	if (!is_sev_es_guest(vcpu))
-+	if (!is_sev_guest(vcpu))
- 		return;
- 
--	svm = to_svm(vcpu);
-+	__sev_clear_asid_vmcb_tracking(sev_get_asid(vcpu->kvm), svm->vmcb01.ptr);
-+
-+	if (!is_sev_es_guest(vcpu))
-+		return;
- 
- 	/*
- 	 * If it's an SNP guest, then the VMSA was marked in the RMP table as
-@@ -3634,11 +3650,11 @@ int pre_sev_run(struct vcpu_svm *svm, int cpu)
- 	 * 1) when different VMCB for the same ASID is to be run on the same host CPU.
- 	 * 2) or this VMCB was executed on different host CPU in previous VMRUNs.
- 	 */
--	if (sd->sev_vmcbs[asid] == svm->vmcb &&
-+	if (READ_ONCE(sd->sev_vmcbs[asid]) == svm->vmcb &&
- 	    svm->vcpu.arch.last_vmentry_cpu == cpu)
- 		return 0;
- 
--	sd->sev_vmcbs[asid] = svm->vmcb;
-+	WRITE_ONCE(sd->sev_vmcbs[asid], svm->vmcb);
- 	svm->vmcb->control.tlb_ctl = TLB_CONTROL_FLUSH_ASID;
- 	return 0;
- }
-
-base-commit: c1b9315f601c33327f94f1bd104b88265432421d
--- 
-2.56.1.987.g2ec0ab4260-goog
+> ---
+>  drivers/bluetooth/hci_bcm.c | 22 +++++++++++++---------
+>  1 file changed, 13 insertions(+), 9 deletions(-)
+> 
+> diff --git a/drivers/bluetooth/hci_bcm.c b/drivers/bluetooth/hci_bcm.c
+> index 1f62a8c2fb38..bd523eaa8053 100644
+> --- a/drivers/bluetooth/hci_bcm.c
+> +++ b/drivers/bluetooth/hci_bcm.c
+> @@ -226,13 +226,16 @@ static int bcm_set_baudrate(struct hci_uart *hu, unsigned int speed)
+>  }
+>  
+>  /* bcm_device_exists should be protected by bcm_device_lock */
+> -static bool bcm_device_exists(struct bcm_device *device)
+> +static bool bcm_device_exists(struct hci_uart *hu, struct bcm_device *device)
+>  {
+>  	struct list_head *p;
+>  
+> +	if (!device)
+> +		return false;
+> +
+>  #ifdef CONFIG_PM
+>  	/* Devices using serdev always exist */
+> -	if (device && device->hu && device->hu->serdev)
+> +	if (hu && hu->serdev)
+>  		return true;
+>  #endif
+>  
+> @@ -331,13 +334,14 @@ static irqreturn_t bcm_host_wake(int irq, void *data)
+>  	return IRQ_HANDLED;
+>  }
+>  
+> -static int bcm_request_irq(struct bcm_data *bcm)
+> +static int bcm_request_irq(struct hci_uart *hu)
+>  {
+> +	struct bcm_data *bcm = hu->priv;
+>  	struct bcm_device *bdev = bcm->dev;
+>  	int err;
+>  
+>  	mutex_lock(&bcm_device_lock);
+> -	if (!bcm_device_exists(bdev)) {
+> +	if (!bcm_device_exists(hu, bdev)) {
+>  		err = -ENODEV;
+>  		goto unlock;
+>  	}
+> @@ -410,7 +414,7 @@ static int bcm_setup_sleep(struct hci_uart *hu)
+>  	return 0;
+>  }
+>  #else
+> -static inline int bcm_request_irq(struct bcm_data *bcm) { return 0; }
+> +static inline int bcm_request_irq(struct hci_uart *hu) { return 0; }
+>  static inline int bcm_setup_sleep(struct hci_uart *hu) { return 0; }
+>  #endif
+>  
+> @@ -536,7 +540,7 @@ static int bcm_close(struct hci_uart *hu)
+>  
+>  	if (hu->serdev) {
+>  		bdev = serdev_device_get_drvdata(hu->serdev);
+> -	} else if (bcm_device_exists(bcm->dev)) {
+> +	} else if (bcm_device_exists(hu, bcm->dev)) {
+>  		bdev = bcm->dev;
+>  #ifdef CONFIG_PM
+>  		bdev->hu = NULL;
+> @@ -654,7 +658,7 @@ static int bcm_setup(struct hci_uart *hu)
+>  	if (hci_test_quirk(hu->hdev, HCI_QUIRK_INVALID_BDADDR))
+>  		hci_set_quirk(hu->hdev, HCI_QUIRK_USE_BDADDR_PROPERTY);
+>  
+> -	if (!bcm_request_irq(bcm))
+> +	if (!bcm_request_irq(hu))
+>  		err = bcm_setup_sleep(hu);
+>  
+>  	return err;
+> @@ -716,7 +720,7 @@ static int bcm_recv(struct hci_uart *hu, const void *data, int count)
+>  	} else if (!bcm->rx_skb) {
+>  		/* Delay auto-suspend when receiving completed packet */
+>  		mutex_lock(&bcm_device_lock);
+> -		if (bcm->dev && bcm_device_exists(bcm->dev)) {
+> +		if (bcm_device_exists(hu, bcm->dev)) {
+>  			pm_runtime_get(bcm->dev->dev);
+>  			pm_runtime_put_autosuspend(bcm->dev->dev);
+>  		}
+> @@ -747,7 +751,7 @@ static struct sk_buff *bcm_dequeue(struct hci_uart *hu)
+>  
+>  	mutex_lock(&bcm_device_lock);
+>  
+> -	if (bcm_device_exists(bcm->dev)) {
+> +	if (bcm_device_exists(hu, bcm->dev)) {
+>  		bdev = bcm->dev;
+>  		pm_runtime_get_sync(bdev->dev);
+>  		/* Shall be resumed here */
 
