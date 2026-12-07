@@ -1,96 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.81
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.136.161.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796652781;
-	b=Y142MMfr33S+47FMHTygbRjlrFonmGSbl/EWf00TUj8v3VnKuUR/8c1oaDvBFpD40MM5
-	 9CGkhEfATSnJI4A1cRDhp0NG2aEaecvvvUtwAxFTeT+2IJqXteOoBBOSt/bxziRn/a2f7
-	 QKW5E6B4vBZUODNj94XqMN0ECa7MT0JFGfKqnRaMd2hyLhMlYKtJrc2hWuyFMLDSylmMU
-	 d7R1dJjZcOK3Nuuw46lvYpYyKduk7QeR28oMU0Ciuw5yVrRCTUNngXm7FfEbvKtR+55Xw
-	 ZrmJ0/C54UMI8uwg/h3PKEkzcUveU3WKz5/ymbjBOPsPMTItrj800B2nBWgEpuHcMkg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=n71pQSEdV9nE7H8VlFgYjJRnmlY81lgIoh4kre9eXJGe6JtMGzBjdqYFMh67ZUz1FDRH
+	 qSEV5alsO8ENcyvyHY6z0LNJWMfe4chiXuQ9QuZ9RcuazRpe4uZZTMTYKaxMSDjAhFX2b
+	 D2OSdfwhcPCN1RsKbywg6/9nKzys4sTr+JuWICLGe0PtV6BObM/f7AAR7YiwfDt9WcpUM
+	 G4F7KfodZalZA4p7Q1kwv0s/oAh3yNKWhWFKIDy53QP3W38oqvQ9tqK0d6LeHf5eX96o5
+	 mx07kbfzPFcV+hyr4uoqVHQLfs9pKG36DZkfuAME0h0EU7PAsD9anyRPGePMu5DznGw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796652781;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=D1BbrTiPWVduA9BvbQbCwR2OtuPC6CTx+9PlOY7oYzI=;
-	b=ZTq/sWPR7k0r2d/5IdjwWjzD+leCA+i+pbN36HApr0CkTkh/9K2TvZd36OOV0nXAGO5u
-	 LKZF354kz7VK46ad96fmp6XpZLAHfbr4JMpHvAOf/ssjOG/fW52zbD7YjiPyRNgbluX6j
-	 9WO8cRBy1Msm2GJTBLoudpJ//lIaXWwdHdU3y0d15933LeHRuJlQr0LLcyJQe0HxdJJfj
-	 R+sEuZyCVZ5Ng2ioRe7zf8ahxtMjaQGRfUSkKP/8ywE5xkEeHjnXdTkQjdOhexEVunsYa
-	 piDPXZ1Hsx4gcC+I9oJUFK82kqyNY78TetzeXuHArVN4foJ/CfxlebnR9gtP9QFLItA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=valinux.co.jp;
-	spf=pass smtp.mailfrom=valinux.co.jp;
-	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=qJKqrGAr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.81
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11020081.outbound.protection.outlook.com [52.101.229.81])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 614D2606A31F;
-	Mon,  7 Dec 2026 14:12:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 614D2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valinux.co.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valinux.co.jp
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bd+eQIkcwj3m0qaDqiu/AOOJB2TGUV6JxJ4k1Z7C1gI=;
+	b=PtYpcQz06qncT5MMn2WXKy7O/VKV2ganvKz6sxkdsvJfbe8GNzzE95omlNplr5sn8sBQ
+	 bICmB9F9cMa9yHhnvra4LbrMaYYNdt4H725/dZmlxljIm8YB4KwaEEbCBKVl1UP69ZJ2q
+	 zHSFY+msdtqQaB8suqpqGC8xed8ibZxjUfbYB8p44I3XcIaym4w1fkck9nappXNop7qhF
+	 fv1dFm1cIfxtguGUoGrA9FS5GfYLo7jb6rMyyWLPAuU+O449Asy/arJJHrNaTK54g3fUP
+	 +mZcKYdFZntBtPyQoD7S4IoEiR/NGqCHNRApgRLKnYuVRRkjxkOdujst6cO+tU5xJMw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cs.unibo.it;
+	spf=pass smtp.mailfrom=cs.unibo.it;
+	dkim=pass header.d=cs.unibo.it header.i=@cs.unibo.it header.a=rsa-sha256 header.s=virtlab header.b=sIkA6uIB;
+	arc=none smtp.remote-ip=130.136.161.50
+Received: from mail.virtlab.unibo.it (mail.virtlab.unibo.it [130.136.161.50])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 926E9606A324;
+	Mon,  7 Dec 2026 14:13:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 926E9606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cs.unibo.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.unibo.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=qJKqrGAr
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=np3uNreWq6Nyp+vLYath7rpzA9V5y/dMjZz4qX95maNIWNXkz13SIcWq5HRQnQOqw6xjfTNb3+ZgoveqR/pUhjt4MR870IItQZWXsee2M9STsNMw4I1ETX8hE0BSQAoQ7GG/E0O2/jNQoZ6d51GS8O5oWJHpmLS43h8JTtI1po3KB1vv3GVHVwKCajGcXK/CWC6KA6LWpQNAfkk9d80KLCBetKxldJOgdkmp8zvfJqk71K8/aYJ2fkbcUhQNpcRNArkRoH+q8Iy6tN8DtTtbkQcLEZKwV3Q/vYtyn+CfYovhUC//WDGeHcjDcEuHV080ckjRn4bn3Q+oumQmVeJ/uQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=D1BbrTiPWVduA9BvbQbCwR2OtuPC6CTx+9PlOY7oYzI=;
- b=GBzLRlucGyBTnwKtgNwqfuHcW2woQvg0RlK1xyCkgfhnPulu0lcCXEUZ4HdldHrLD7PvUg3tA1CBaAvlvH6M/+yiuk4z9LtbsLyLbglkEUWVbMKVEESlIRrf4ENDAflvBtkvdQ0RfBM8Rj3eDIAcnXrEhKaoq2yX+Ds5lAeZCmNFXmcznoYDOOHE4ihDLZA8KK99B3e0Wj52PBD8ko9djOEls7NcsKmBi1l94I3DHU6eX659wDzyNVZ6PQm+oDmHVGKkHHePPlddwllTISBYzNyY8U0rZG/mfh/i1PU3Vn/2MPnu2RTXLej6kdgSzdHHdTT75N8ksyQolwgzVaksfw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
- header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=D1BbrTiPWVduA9BvbQbCwR2OtuPC6CTx+9PlOY7oYzI=;
- b=qJKqrGArueeC8vDVYvmWYXkX3vPiaL2zMOEHnAxUMtPJj2qhxmq6z0ueyj8YS6DDD6OcocnfzLb5viw+Ryoy6utNVmdspird0X0HRsj7m9yp3NTFdx6zRo0cHvF1y+AXVJz6x9LiOG9kz/YEfOYr5+OPrlaF4NgHQqwptmHDZ+Y=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=valinux.co.jp;
-Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:325::11)
- by TYWP286MB3648.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:3f3::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 14:12:55 +0000
-Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- ([fe80::cce5:2aa8:53f9:dba9]) by TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- ([fe80::cce5:2aa8:53f9:dba9%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 14:12:55 +0000
-Date: Mon, 7 Dec 2026 23:12:54 +0900
-From: Koichiro Den <den@valinux.co.jp>
-To: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
-Cc: Jon Mason <jdmason@kudzu.us>, Dave Jiang <dave.jiang@intel.com>, 
-	Allen Hubbe <allenbh@gmail.com>, Frank Li <Frank.Li@kernel.org>, 
-	Logan Gunthorpe <logang@deltatee.com>, fuyuanli <fuyuanli0722@gmail.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Nicholas Bellinger <nab@linux-iscsi.org>, 
-	Joey Zhang <joey.zhang@microchip.com>, ntb@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	dkim=pass (1024-bit key) header.d=cs.unibo.it header.i=@cs.unibo.it header.a=rsa-sha256 header.s=virtlab header.b=sIkA6uIB
+Received: from eipi10.home.studiodavoli.it (unknown [94.32.99.206])
+	by mail.virtlab.unibo.it (Postfix) with ESMTPA id 44EF41C025B;
+	Mon,  7 Dec 2026 15:12:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=cs.unibo.it;
+	s=virtlab; t=1796652773;
+	bh=nYn0GPW//4D0OwuUqSzKHoILIgfJQ1Zl4/ibwg+gC8Q=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=sIkA6uIBuhjXM780/tYA77Ql7dvMyqFcNVoixaWQu4yA6TH3ZlELcFbVwOICUTELX
+	 EBRzEOFbRVJ+llaQIua45ucWEuPAXEVFszlFWl1et8tlyzltwNLTWwIt36YHbiEIa5
+	 wO6fF2q1lE4O7CjS5fq5u/GAM5fIyKSYSXCF+VDg=
+From: Renzo Davoli <renzo@cs.unibo.it>
+To: Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>
+Cc: Renzo Davoli <renzo@cs.unibo.it>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	=?UTF-8?q?Michal=20Such=C3=A1nek?= <msuchanek@suse.de>,
+	Mukesh Kumar Chaurasiya <mkchauras@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Athira Rajeev <atrajeev@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	"Dmitry V . Levin" <ldv@strace.io>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v4 00/15] NTB: ntb_transport: Miscellaneous fixes
-Message-ID: <axa6Pk53sEhBUTnQ@z790sl>
-References: <20261127020533.2481725-1-den@valinux.co.jp>
- <20261206071501.10871-1-kaynak.oguzhan0@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206071501.10871-1-kaynak.oguzhan0@gmail.com>
-X-ClientProxiedBy: TYZPR01CA0014.apcprd01.prod.exchangelabs.com
- (2603:1096:400:361::9) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:325::11)
+Subject: [PATCH v4 1/2] powerpc/syscall: Remove TIF_SYSCALL_RET
+Date: Mon,  7 Dec 2026 15:12:36 +0100
+Message-ID: <20261207141239.1912048-2-renzo@cs.unibo.it>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261207141239.1912048-1-renzo@cs.unibo.it>
+References: <20261207141239.1912048-1-renzo@cs.unibo.it>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,117 +74,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TY7P286MB6866:EE_|TYWP286MB3648:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4de0b75a-c124-44d6-8bc3-08df546c3049
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|7416014|376014|23010399003|1800799024|10070799003|4143699003|261009223027099003|22082099003|18002099003|56012099006|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	CGcO+PnTMJWUidD0KqxkKKAMp0XHVwFHi8Q/Bh+VwG5Fao2fJSL5l9JQ9tbFgh2g7nxhOaCix3NId3JAU3U+0W0SCVpnUovFi+6QX26LFROTUDB509TpOPyiG0EmxhrgzdSW1y86q47JOjO/OsjKHgIphAwmLElFcSiUZNtCQdLdRb0VXHAhYnxJSooe3yh8B1Ubti8liZY18sMNFyjPi6z0PiSylQnDCWmp2seJwUQXzuLyxhuktY6Fy6zbxYscHWpIOEGo8f47n1z9trbReRIk+kYKAy/1fVTqzCUeU+Ok1+ThbWVl0Xw0qoohGKIuYqfdk5SJTXjviDVHay4UtFGBEqN6ayM+a0jURHFxpMh/fdhqFUuySgS9igWQz4JLsnu/Y57jy6gZPOhmSyH7167p/0jfR5o//tnGsYEZRv7fIO6a+jQ/zIiN2qipr0QDtcwyqqogevt3K8G/iZhRFgyyVOlhFj6F0DV4HGXsm/ZFtX1hDS+tLx1Kb0aZnGkaVMjjjS+AP90mDP6x7a3W/6dIJboXV18NiDygRGDFT/KjHYW00Ds6VtrQMwb7w4ZyrBJew2uQndpqiPpUdSqgK4VR8+LeohZ7a+ngzQfzHCg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(23010399003)(1800799024)(10070799003)(4143699003)(261009223027099003)(22082099003)(18002099003)(56012099006)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?ZYLp6ReGo9Z+RbuslPtDbiB8Gs4E45CvsAB67GoPDEIiIt0NF682iml25LWj?=
- =?us-ascii?Q?ohjFaNVKPcvCf8Fouw1C3ATVwDGN6modHJbaN5IpwjCCymol9/jroNxy30v/?=
- =?us-ascii?Q?Hoxbrprbmae16ImEvHqRiuC2j5Mv7cgbv98ULn3OzzoBQXE9kUoKCICoOIj4?=
- =?us-ascii?Q?45jnpP7Ooo6WhSzYCzajyYq5HtwToCaK4/WlNuk4x4DPfN3ihX4RZsPME0oF?=
- =?us-ascii?Q?ie58iXHlU/V7LjMliKalOwQdDi6hxKeDwaoCK+lUnl5IPJ2I8tv1jjYN55Hc?=
- =?us-ascii?Q?PNWutRFrWr5ANoQfwd5dmBM3P+Dge5ZYqd72zLyhCUn73PogYoNjicw5Mj3L?=
- =?us-ascii?Q?Rx+FeRCRFEs9zCnsahKQbJ0MQMcDrEYKGea/8cxxbyl02lOrjM8XCJrz8Dv8?=
- =?us-ascii?Q?WwwMzCYwOQ8q4NPxbFn6/GPdoui2aYhATsNyWYK2fb8L8ovhFMwThUG4uPkC?=
- =?us-ascii?Q?5cGvnraywFlinaI05ExRax9lxIe4PGZ3K060dHHk8VvMfV/+qroQEFpiPYWj?=
- =?us-ascii?Q?r4lLrf6t1pekB0iaIGPV7xQDChG6VUqslGtq/HbmQ56OmIgFOTAyN/Q4lbEd?=
- =?us-ascii?Q?bNsrpTfGI83LOazybj4UWxBFPc+9TDEWz38Fn/1fhjQbIvd6NzvGtZYl7Q6n?=
- =?us-ascii?Q?vqxhvFLOaQzsMCl24OT1xEAAMkZdt3i7XLcH2GV5fvPsiXKeDx5tpueFB+tR?=
- =?us-ascii?Q?6OerRWbX+oJlCnffgycMGYoijErVSBkhj7KuQgRp11HzGBZXa4hXLO8Ir/Ez?=
- =?us-ascii?Q?XAtbzDku+vbre547Z73QyeKP8eECkFj+RqmxbiLgpdUh5tTb5jYKq+FJHG7i?=
- =?us-ascii?Q?Er33c9T9zkY+HwJWBQf7D8Q/knK2fsmcWSF5EHj86p/h+3lYMKM7BC6xIi7A?=
- =?us-ascii?Q?7Af9wNWAQpHAeSSoQ8ha4skUNm/y/E/NTkTA/Qpo5uKaOw0To/VIrU7D9t9L?=
- =?us-ascii?Q?R5q7AkK6Na9pW+AoWOiQoX1kFz4aXmLpVE+1BXlIeZWD5jtu/ZLRDZ3BWhds?=
- =?us-ascii?Q?xfbGwRAtMkjJZWuh4Ae/6NEtroAJ7RXMhZaEm/yA2XS6+KEtV3B+ZVqTA26I?=
- =?us-ascii?Q?yZW3/gdZuOY+5lpZUKBPD0UBIrDCkRP3pI6EVG9li4LgJMZBZlJ6ctVROUqV?=
- =?us-ascii?Q?yAI+srPaTSKWumWaqanriSRlLpk4uXrfXUnMKVXfYjiPbnFPLHYeJ4ZtZYpN?=
- =?us-ascii?Q?5/Dosb3v8Dbqyb8XTW4n1coZYNhUPCT09dIEECb5ldTlLCQHS2n5LrRz1mkB?=
- =?us-ascii?Q?XR4mazK4Sn+hVMvzz5z4exoumAImqAg0KHKVPzrMSGOyJHWk/AAJLQWwHgrl?=
- =?us-ascii?Q?hMkOAaehp3V0WavCNXiUzRPqotzrIm5SzilxQ4aNACv9e3dRRk/6PX6Sk0gL?=
- =?us-ascii?Q?xUthA3si4vmFvPlFB3Jw/p+uSknkhwUTzCfDYHxwuHjYwAHAObATkepV0LM6?=
- =?us-ascii?Q?zWkBgobKqXARZyMzlMJo3Sz2dTJAgi2ICJr3aHPSRhWJh8ZNohYMQT0bs1Po?=
- =?us-ascii?Q?8o1QD4f8wR71CSGLh3Gn4yRHHnzgj5nE094FVW9YezT+XjF9Jm9NED/Btv8O?=
- =?us-ascii?Q?YOkucft99hmLq3Qr2rkNS3pTXXIEyX8/EZsUmM/llMeGYH7Q22vgPQ03/Hxu?=
- =?us-ascii?Q?qQ1PzOwyjKTYNOf6Dtid8uEPzKXuloGfRhs20zhx/ElAJTHU589mVSpztLzy?=
- =?us-ascii?Q?kVpHFViO2PbxszrB/VkaKholz0jB/11FSan8l2gxw5D8bCkp4wVEuZTrEnr0?=
- =?us-ascii?Q?yfC9pm6/73Ap91UMlYu6YMgsPamQUoXN2q4nvref1WM7SqZNxwRg?=
-X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4de0b75a-c124-44d6-8bc3-08df546c3049
-X-MS-Exchange-CrossTenant-AuthSource: TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:12:55.4526
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: PkyS/Q9XCJ22Bz23HzGY/I0PDH9DKZ0NgBeZDqfUL0FtnmgZGsIaDHpzvbYGuFmBQgumSe/2JWlQ5ujG01EHxg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYWP286MB3648
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 06, 2026 at 10:15:01AM +0300, Oguzhan KAYNAK wrote:
-> On Fri, Nov 27, 2026 at 11:05:18AM +0900, Koichiro Den wrote:
-> > This series attempts to fix miscellaneous issues in ntb_transport.
-> 
-> Tested on x86_64/KVM: two guests joined by an emulated NTB device
-> (qemu-ntb [1]), ntb_netdev over ntb_transport, use_dma=0 and 1,
-> ntb-next 0aa2e6bc39f1 with KASAN and lockdep.
-> 
-> Without the series I hit (matched to the patches by their changelogs;
-> the leak and the transport-context use-after-free under patch 15 also
-> checked with patches 1-14 only):
-> - patch 1: debugfs "already exists" on rebind
-> - patch 4: the link_work/link_cleanup deadlock (lockdep + hung task)
-> - patch 10: KASAN in ntb_transport_rxc_db() during unbind
-> - patch 13, step 3-(B): KASAN in ntb_qp_link_down_reset()
-> - patch 15: KASAN in ntb_transport_tx_free_entry() (via the DMA
->   completion callback), an RX skb leak (below), and a use-after-free
->   of the transport context in ntb_transport_link_cleanup_work()
->   during rmmod
-> 
-> The leak: unbinding ntb_transport while ntb_netdev is bound logs
-> "Freeing item from non-empty rx_pend_q" 100 times per unbind.
-> ntb_transport_free() frees the queues before ntb_bus_remove() removes
-> ntb_netdev, and ntb_transport_free_queue() frees the entries but not
-> the skbs ntb_netdev posted, so ntb_netdev cannot take them back with
-> ntb_transport_rx_remove(). SUnreclaim on that side went from 39 MB
-> before the first unbind to 589 MB after 41, about 13 MB per unbind.
-> With patches 1-14 it still grows (39 MB to 309 MB after 19 unbinds);
-> with patch 15 it does not. This is not in the patch 15 changelog;
-> maybe worth a line.
-> 
-> With the series:
-> - patch 1 test and step 3-(B): pass, 11 of 11 runs for 3-(B)
-> - unbind under load: 100 rounds with use_dma=0 (SUnreclaim stays
->   between 61 and 72 MB), 667 with use_dma=1 (in 10 runs; 3 of them
->   stopped early on the link-up race below, 2 on a stall of the test
->   script that has since been fixed)
-> - load/unload churn: 150 rounds with use_dma=0, 100 with use_dma=1
-> - no KASAN, lockdep or hung task report in any of these runs
-> 
-> While testing I also hit an older race, not caused by this series: the
-> link sometimes does not come up after both sides load ntb_transport,
-> when the link cleanup queued at probe time runs after the peer's
-> link-up. I am handling it separately, details and an RFC in [3].
-> 
-> Tests and the failure reports: [2]
-> 
-> [1] https://github.com/oguzhankynk/qemu-ntb
-> [2] https://github.com/oguzhankynk/qemu-ntb/blob/ntb-transport-teardown/docs/transport-teardown.md
-> [3] https://lore.kernel.org/r/20261206070959.8519-1-kaynak.oguzhan0@gmail.com/
-> 
-> Tested-by: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
+Commit 69cb2be898be ("powerpc/syscall: Fix syscall skip handling for
+seccomp and ptrace") added TIF_SYSCALL_RET, set by
+syscall_set_return_value(), so that system_call_exception() skips a
+system call whose return value has already been set.
 
-Hi Oguzhan,
+The flag is set with set_thread_flag(), i.e. on current rather than on
+the task passed to syscall_set_return_value().  When the caller is a
+tracer, as with PTRACE_SET_SYSCALL_INFO and op ==
+PTRACE_SYSCALL_INFO_EXIT, the flag ends up on the tracer, and the next
+system call of the tracer is silently not executed.  Setting it on the
+right task would not be enough either: at a syscall-exit stop the flag
+would then skip the next system call of the tracee.
 
-Thanks for all the testing!
+The flag is not needed anymore.  Commit 05c033db7e9a ("entry, treewide:
+Make syscall_enter_from_user_mode[_work]() indicate syscall execution")
+made syscall_enter_from_user_mode_randomize_stack() return false when
+ptrace or seccomp skip the system call, and every in-kernel caller of
+syscall_set_return_value() on the syscall entry path (SECCOMP_RET_ERRNO,
+SECCOMP_RET_TRACE without a tracer, SECCOMP_RET_USER_NOTIF) also makes
+it return false.  A system call with an invalid number, including
+syscall(-1), still gets -ENOSYS.
 
-Best regards,
-Koichiro Den
+Remove the flag.
+
+Fixes: 69cb2be898be ("powerpc/syscall: Fix syscall skip handling for seccomp and ptrace")
+Cc: stable@vger.kernel.org # v7.3
+Suggested-by: Michal Suchánek <msuchanek@suse.de>
+Assisted-by: claude-opus-5-5
+Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
+Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
+Signed-off-by: Renzo Davoli <renzo@cs.unibo.it>
+---
+ arch/powerpc/include/asm/syscall.h     | 6 ------
+ arch/powerpc/include/asm/thread_info.h | 1 -
+ arch/powerpc/kernel/syscall.c          | 4 +---
+ 3 files changed, 1 insertion(+), 10 deletions(-)
+
+diff --git a/arch/powerpc/include/asm/syscall.h b/arch/powerpc/include/asm/syscall.h
+index 32be22b995cc..4b3c52ed6e9d 100644
+--- a/arch/powerpc/include/asm/syscall.h
++++ b/arch/powerpc/include/asm/syscall.h
+@@ -98,12 +98,6 @@ static inline void syscall_set_return_value(struct task_struct *task,
+ 			regs->gpr[3] = val;
+ 		}
+ 	}
+-	/*
+-	 * Mark that a return value has been explicitly set by seccomp or
+-	 * ptrace so that system_call_exception() can skip the syscall
+-	 * unconditionally, even when the user requested syscall(-1).
+-	 */
+-	set_thread_flag(TIF_SYSCALL_RET);
+ }
+ 
+ static inline void syscall_get_arguments(struct task_struct *task,
+diff --git a/arch/powerpc/include/asm/thread_info.h b/arch/powerpc/include/asm/thread_info.h
+index f05975a658a6..8ea422efcff3 100644
+--- a/arch/powerpc/include/asm/thread_info.h
++++ b/arch/powerpc/include/asm/thread_info.h
+@@ -115,7 +115,6 @@ void arch_setup_new_exec(void);
+ #endif
+ #define TIF_POLLING_NRFLAG	19	/* true if poll_idle() is polling TIF_NEED_RESCHED */
+ #define TIF_32BIT		20	/* 32 bit binary */
+-#define TIF_SYSCALL_RET		21	/* syscall error value set */
+ 
+ /* as above, but as bit values */
+ #define _TIF_SIGPENDING		(1<<TIF_SIGPENDING)
+diff --git a/arch/powerpc/kernel/syscall.c b/arch/powerpc/kernel/syscall.c
+index 8529827d697f..f7412556a9e8 100644
+--- a/arch/powerpc/kernel/syscall.c
++++ b/arch/powerpc/kernel/syscall.c
+@@ -18,9 +18,7 @@ notrace long system_call_exception(struct pt_regs *regs, unsigned long r0)
+ 	long ret;
+ 	syscall_fn f;
+ 
+-	if (unlikely(!syscall_enter_from_user_mode_randomize_stack(regs, &r0) ||
+-			test_thread_flag(TIF_SYSCALL_RET))) {
+-		clear_thread_flag(TIF_SYSCALL_RET);
++	if (unlikely(!syscall_enter_from_user_mode_randomize_stack(regs, &r0))) {
+ 		return syscall_get_error(current, regs);
+ 	}
+ 
+-- 
+2.47.3
+
