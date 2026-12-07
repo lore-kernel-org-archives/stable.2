@@ -1,55 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632579;
-	b=R75RM3nrBGrbOjF1maU9rQxrizv/q93BCKxKBUZGvqQ+tqTKEr6ibRpwFXAI1aqTeLHj
-	 jwQOylZ9JUwlFslspZgEmTntdT2E4Xu5irgRzErN67FU0/V2RU87cunvdBlP6tnPLJwUN
-	 pZCk90ECXlGOsHygk2ab2+joYlHgbBXXCsc2qgaY4IhDv/qwsT02hFxlGIsrGvclEBvD4
-	 AM7qIWw8kINtzcYpb3he1zl1x/UslErQGCdAC8bFjIZ4fWOwSEEUzxiWcIL3TtY4SEcDK
-	 PIwxAqEE+DOxNmEez42Wyc0XQ6bdzTuXq3IIlLJvAA6rPMAkSFpJLUu/Jmt1IvtimkQ==
+	t=1796632745;
+	b=ZUwkFeMqDEIrgkz5c1u1O7QXHi+Q7hI7/uY2l1VjN/QR+ATJbn/BQuelg+gTrTYODh9e
+	 V2fK2r479o/0yAC5QEejWFdVBCmBzeobjqUXPcOVfthy61bOwmNv4AUpXVFpmNygAnklz
+	 mUeIYA4olO+VO4qqPLKNc7JG7o6055CgwXMLA35aHXJhxt+f7P7E/o1K9HtJxbeTmfRaD
+	 Bdvj7p1jAxuxu7JVU2n+o9gtPGpo1TrpD10CZUvLXykmTrSxD8xkpscv/ojoTV7WxbjT5
+	 bqD2LSstdN7KqwPixKnI/fxJiI8l+C2ModIZBNauT/JT9mHiQMdLGhlAStzrulCgagw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632579;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ys783UFe0N+fb+1nk7tXsbEipHP2BF1oVkocUNonO2s=;
-	b=IA0xh3H/KDQoS0NH/wx5vJoSNdNBh6Wg2VQln53MZLWS04WPeFBK3PoB2bwCxCA06jMc
-	 dvBYiDs/8CxWfHp1cm+EEWc89VN/WEnNDUusYARuSg9yfHuIbR7qJueLsQB5i27TB+fGb
-	 glPT0Ka0Q7urSK4MFZuM61b1aUsTksGx8FTsFe9D0KVgmTOK0O9q4a+ghQ+g4FJBZR0F9
-	 UgwM6wndE+qL2PzIMQis2o6UDzQieK661R0Mevdi1v+VWWDqBH2kui7DHlYCYRaVhS8xF
-	 /4FiMrBlL2kPj3jQWlb796SxijyFVWghWJlOtnUMWNkET7qpqbYaV7Ux7lPiSiLQe1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632745;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Ztg4WEnvWnc1lu5c9eRuYU6SLIgOtkS2HkFOY/2hzTU=;
+	b=fKW1Xiqpr5pCN+Swi/ZtjAS4PNmyVxbGesCo8jBLy+42piWhcw7NpHIRdvFdHl5fKsU0
+	 /a1+gt/r7rl/G+RrnjNiEV1Kpp53LT+zFLw5BEdNXTPTH4dPVWxM9q2vAEP4/+Ned8u8H
+	 G0qtx8OUNQ7DobKBF1OpgrlXkbjzwfT5a+Ard6x5sbaKddMDRvAlKEE0dlf7kYENrVO1p
+	 YyPrbM4XcKTSWaVoIiXQBbH2Da9RIUFtMZBZjYDJcpNdFNlHSKRPB1NUUFaZxZMdoCJwe
+	 O9r4ntPyXwnynq8YwoEk72U6LFQzSD2XT1Woj88v2yG+yQ9zSaMD5nC+YWVOi326PzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uaku96cy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CGenjbWH;
+	arc=none smtp.remote-ip=91.218.175.1
+Received: from mta0.migadu.com (out-1.mta0.migadu.com [91.218.175.1])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B471F606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 08:36:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A879C606A31F
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 08:39:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A879C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uaku96cy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 920071F0093B
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 08:36:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796632579;
-	bh=ys783UFe0N+fb+1nk7tXsbEipHP2BF1oVkocUNonO2s=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Uaku96cyv94kO/6XYAznDPzPE88VL6O1BKGgAMoMfVdynwlZom85Wp4KnD+psiRqH
-	 eyivSdvVOwoNPk2eJkH03SRdiwgDMYEwxS7VYRF4WuXRqUQEL8jY9lRSVEyC2shNnX
-	 BWvyKuQE74hf6XLngQqt+wwlCO9Ob9kzXh1PWoQ23rIOtvA35LIxE/lhaVaGG2K2Mc
-	 XRNc1Slq0L2MxTFAfA7o29rE4ILZva2Fib0CxhftRoSK1YDuP10u11jyOS7s7ud2LQ
-	 7gl7wRxTxEXxEP3o7unBfHAgC/9bwSlQRitM97LImWqmx232dWB5Y6/lghwmCilfD6
-	 sKXILIzvNdReQ==
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c4d28f75d62so459130966b.0
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 00:36:19 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEfCoo3H1vJLGsHVjcQ5FVruHBUE4sTB0mo5n35CY5zIYoFC8Sj3jHDC6PsFxZ9/14maY1R+5g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+J6xXgxzLzE6TpM3SyzLv8XN5YJ/VEG6ITY76ztC/W8lrAQ/MM
-	3EepNFJFmYfDNdUgUqnkit72UUe+EpPP6lybWNBvQRjBJro/o++No5Tn/X/Yuqi1BmE5zdrIP/6
-	og+nDrTdEtQpnlOuRKTylIbPLVnBcQXw=
-X-Received: by 2002:a17:907:5c5:b0:c2e:317e:d711 with SMTP id
- a640c23a62f3a-c52624738a9mr574518866b.27.1796632578290; Mon, 07 Dec 2026
- 00:36:18 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CGenjbWH
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=SuSHVOnRWF0PSYyqo6hKuz+5E+umFheUj1okvJ1EGAw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796632742; v=1; x=1797237542;
+ b=CGenjbWHT0HzAqdtSwfbZLSQzcuBLq4TumDXkqqlOifQS75S1NOifuagHpra0bkcEtChxy4g
+ LOOcjbOgk2Od95Xh4xHXHEaaO9fdaGHygvf0GsEdsP3cuvdnUu4jhnSuJC08AtXfM4ZppzkRIPX
+ Supn7xAH0BS8c7MjIorWYVmE=
+X-Envelope-To: stable@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 6d5af4d0c2cc22d2;
+	Mon, 07 Dec 2026 08:39:02 +0000
+X-Mizu-Trace-ID: 6d5af4d0c2cc22d2
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 7 Dec 2026 16:38:54 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Jiaming Zhang <r772577952@gmail.com>
+Cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, Simon Horman <horms@kernel.org>,
+	Cong Wang <cong.wang@bytedance.com>,
+	Peilin Ye <peilin.ye@bytedance.com>, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] netdevsim: bound port_count and num_queues in
+ new_device_store()
+Message-ID: <axZwnvdciEGCUv2k@fedora>
+References: <20261206141144.713822-1-r772577952@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,54 +69,97 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207044845.814798-1-hengyul@cs.unc.edu>
-In-Reply-To: <20261207044845.814798-1-hengyul@cs.unc.edu>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Mon, 7 Dec 2026 17:36:04 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd82C5jW3Rgu+yoLjUaL-oPRassEJosUhdcCx_mmjGQDqg@mail.gmail.com>
-X-Gm-Features: Aa3M54qtICbi0OPGEYuBcf8GIhrQXyPrS0HF9tN5heOzcKnpPbLLtqVH4pQ4jGc
-Message-ID: <CAKYAXd82C5jW3Rgu+yoLjUaL-oPRassEJosUhdcCx_mmjGQDqg@mail.gmail.com>
-Subject: Re: [PATCH] exfat: do not change the volume label of a read-only mount
-To: Hengyu Liang <hengyul@cs.unc.edu>
-Cc: Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
-	Ethan Ferguson <ethan.ferguson@zetier.com>, exfat@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206141144.713822-1-r772577952@gmail.com>
 
-On Mon, Dec 7, 2026 at 1:48=E2=80=AFPM Hengyu Liang <hengyul@cs.unc.edu> wr=
-ote:
->
-> Commit d01579d590f7 ("exfat: Add support for FS_IOC_{GET,SET}FSLABEL")
-> added the FS_IOC_SETFSLABEL ioctl to exfat.
->
-> However, exfat_ioctl_set_volume_label() does not ask for write access
-> to the mount. As of now, the ioctl changes the label on disk when the
-> volume is mounted read-only, and when it is called through a read-only
-> bind mount.
->
-> The issue can be reproduced with:
->
->     mkfs.exfat -L OLD /dev/vda
->     mount -o ro /dev/vda /mnt
->     xfs_io -r -c "label -s NEW" /mnt
->     xfs_io -r -c "label" /mnt
->
-> The result is:
->
->     label =3D "NEW"
->     label =3D "NEW"
->
-> On xfs, the same commands give:
->
->     label: Read-only file system
->     label =3D "OLD"
->
-> This patch will call mnt_want_write_file() before the label is
-> written, as FAT_IOCTL_SET_ATTRIBUTES does.
->
-> Fixes: d01579d590f7 ("exfat: Add support for FS_IOC_{GET,SET}FSLABEL")
-> Cc: stable@vger.kernel.org # v6.18
-> Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
-Applied it to #dev.
-Thanks!
+Hi Jiaming,
+On Sun, Dec 06, 2026 at 10:11:44PM +0800, Jiaming Zhang wrote:
+> Writing "id port_count num_queues" to /sys/bus/netdevsim/new_device
+> creates a simulated device and registers one network device per port.
+> new_device_store() checks only id before passing the parsed counts into
+> device creation:
+> 
+> 	if (id > INT_MAX) {
+> 		pr_err("Value of \"id\" is too big.\n");
+> 		return -EINVAL;
+> 	}
+> 
+> Since commit d4861fc6be58 ("netdevsim: Add multi-queue support"),
+> num_queues goes straight to alloc_netdev_mq(), which accepts up to
+> 65535 queues in netif_alloc_netdev_queues().  Unlike rtnl_create_link(),
+> which caps TX and RX queues to 1..4096, netdevsim leaves both
+> port_count and num_queues unbounded.
+> 
+> With an oversized num_queues, both register_netdevice() during probe
+> and ETHTOOL_SCHANNELS updates in nsim_set_channels() hold rtnl_lock()
+> while creating or tearing down tens of thousands of rx-* and tx-* sysfs
+> queue kobjects.  An unbounded port_count likewise loops in
+> nsim_dev_port_add_all() under bus and devlink locks.
+> 
+> Chained channel toggles or large registrations hold rtnl_mutex long
+> enough to stall concurrent network namespace cleanup (ops_undo_list() ->
+> ops_exit_rtnl_list()) and netlink queries past the default hung-task
+> timeout.  Triggering this requires root write access to sysfs on a
+> kernel with netdevsim enabled.
+> 
+> Define NSIM_BUS_DEV_MAX_PORTS (256) and NSIM_BUS_DEV_MAX_QUEUES (4096,
+> matching rtnl_create_link()) and reject out-of-range values in
+> new_device_store().  Allow port_count == 0 so existing devlink trap
+> selftests continue to work, while requiring num_queues >= 1 because
+> ports can be added later through new_port_store().
+> 
+> Fixes: d4861fc6be58 ("netdevsim: Add multi-queue support")
+> Closes: https://lore.kernel.org/lkml/CANypQFb9VpwKA2ipZ32fddoehVvn5fBKqMYGOwXPjNQ7j3N_RA@mail.gmail.com/
+> Cc: stable@vger.kernel.org
+> Assisted-by: Antigravity:Gemini
+> Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
+> ---
+>  drivers/net/netdevsim/bus.c       | 8 ++++++++
+>  drivers/net/netdevsim/netdevsim.h | 2 ++
+>  2 files changed, 10 insertions(+)
+> 
+> diff --git a/drivers/net/netdevsim/bus.c b/drivers/net/netdevsim/bus.c
+> index b792ee10b1c1..39bcca0cd2b9 100644
+> --- a/drivers/net/netdevsim/bus.c
+> +++ b/drivers/net/netdevsim/bus.c
+> @@ -175,6 +175,14 @@ new_device_store(const struct bus_type *bus, const char *buf, size_t count)
+>  			pr_err("Value of \"id\" is too big.\n");
+>  			return -EINVAL;
+>  		}
+> +		if (port_count > NSIM_BUS_DEV_MAX_PORTS) {
+> +			pr_err("Value of \"port_count\" is too big.\n");
+> +			return -EINVAL;
+> +		}
+> +		if (num_queues < 1 || num_queues > NSIM_BUS_DEV_MAX_QUEUES) {
+> +			pr_err("Value of \"num_queues\" is out of range.\n");
+> +			return -EINVAL;
+> +		}
+>  		break;
+>  	default:
+>  		pr_err("Format for adding new device is \"id port_count num_queues\" (uint uint uint).\n");
+> diff --git a/drivers/net/netdevsim/netdevsim.h b/drivers/net/netdevsim/netdevsim.h
+> index fd5599cd3bb9..550681106290 100644
+> --- a/drivers/net/netdevsim/netdevsim.h
+> +++ b/drivers/net/netdevsim/netdevsim.h
+> @@ -474,6 +474,8 @@ int nsim_setup_tc(struct net_device *dev, enum tc_setup_type type,
+>  		  void *type_data);
+>  
+>  #define NSIM_BUS_DEV_MAX_VFS 4
+> +#define NSIM_BUS_DEV_MAX_PORTS 256
+> +#define NSIM_BUS_DEV_MAX_QUEUES 4096
+>  struct nsim_bus_dev {
+>  	struct device dev;
+>  	struct list_head list;
+> 
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+> -- 
+> 2.43.0
+> 
+
+Adding a guard looks reasonable to me. But I'm not sure if the max port or
+queue is enough. Personally, I would prefer doubling them. Let's wait for
+others opinion.
+
+Thanks
+Hangbin
