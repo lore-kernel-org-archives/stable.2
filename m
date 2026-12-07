@@ -1,44 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636392;
-	b=Z3QGTodmpUS2Q0kQOkoSoMTt0CGvlURU03R9s3xxj+p73Na98POXq5lG2/5D2DTPsY7d
-	 DFPYFcFnWZ2zAL9/MNkDKlNNl9I2J2Vmc3P4bP55rwCFdaRwnrODtu6lMJ3Ek/g4tWC8x
-	 Vzl21vRLYdaK7AfzHVzD0RLtAbfkn6e5nAinOThqVgUPmrBZWUa+eW2QY5gFB3mAmpgJS
-	 eFfNPwi7wJ7blgd2umfQuT7z9v3kMPIJmws9JUbVgU7gE+KLWHryhyezvsFfX6L/cJtLm
-	 1pvv7ukY7n/TI04zh4pY1qk1JbUSsvqt77arV6IlDHzhyL6WnF44KTvjhc8WiWBorAw==
+	t=1796636700;
+	b=DCG8+2w/N40pxRAmEN5+1I5QnIGPopSpN8FeueQpy4Ryawjat5XVsFOaoD9Qv6LB/DS5
+	 N2xjK/WHzTPugKH2N5+fDYXscdOpWKayHfrjQamfjKFaxK301gcgMN2z9suNMszHryiYg
+	 6fSmBTcLBbPpC4S6igAKIWhrixJWgYg4UIbI9EL+51RAf0YLl8tho2cSwxWblPu3tA9O3
+	 PdkVE5gMJzoVGZksA8IB6RnqlI1ALl9oomRQiKLD9RekQ20b7TdODSBYoQ0FMxUrglRKq
+	 Nne3/M86O6rgI5tGiUVOCRxFXeKSWFsT9yTfMlseq34vOy+sLg4AP7F4Z0kIj4cgYBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636392;
-	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:
-	 Subject:Cc:From:To:X-Mailer:References:In-Reply-To;
-	bh=BOYf8EPITGpRmASQ5rOrhQRQegHjLaSZ3VC7h17zuEU=;
-	b=j4fgVlERQtIaBQhHmlPZuRVzDrrmeey89TmimUhBrYoYILbGwYRt5zMn+1GaQ0Kouq6c
-	 Ekdn3QQJ2ePNyDZEio4T9q/pknpkFlrob9fbRS1jR+uwPmsAbNXs7FvhaFiD5Q2rcwUyQ
-	 awohirmEzJRKVIbSw/bVqjO9YEZwDxbi81SnA8h9Rb4GRXRAvhqGtDBEsfxVC1TSO9+Ua
-	 LRq7z6sfbY+djLrBIXWU3F98r1A6FFf2bdWx1YBBwA9hIMw2Y6b/IuAStcz8yJW5FzJ63
-	 gmqTsNclgXLbVFzQJUTO9STnHLDCeiFUkjXXCWfUU1tZW8TOIHvoGxK/jnqUPpNx3eA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636700;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 In-Reply-To:References;
+	bh=Z23+T0KUHWjv0js8a4PZ1x7YY15SvsutmPGOqXcaJk4=;
+	b=KB86RBenMQda1eEXBFkl3xFy9Ifrs8D0WArlmDAv33TCBZlktRgYn6IM/LLWh4twNaZn
+	 7iIpzoVQmofOzOAXZOShsOLpb2ND6wHLgUpGjuOgsQWvyub4A9rRLFhhAqcvkfyWxxK7z
+	 VnJyRqzGHpI7qhT5OuanSNTUmRylvInWEjJ4/y0yT7l67vmYNKWYbAT8i3devL1QuHwyA
+	 RsNNQYAlh3vx0VtNP018jv9WbZtlY8Kr9mAZuN+TZ4DhN/op3VYzLBuljOAxifDGGVYo+
+	 Vvtzx1v/ChvYddTIQ/VrzgIxMZactdKe3/MVV/emk2Otn3PD3PoNTs/k3GflnBA8HuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hqs2tsKr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GSG2lOrJ;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C3982606A31D;
-	Mon,  7 Dec 2026 09:39:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A02A606A324
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 09:45:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A02A606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hqs2tsKr
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C33FA1F0093B;
-	Mon,  7 Dec 2026 09:39:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796636392;
-	bh=BOYf8EPITGpRmASQ5rOrhQRQegHjLaSZ3VC7h17zuEU=;
-	h=Date:Subject:Cc:From:To:References:In-Reply-To;
-	b=Hqs2tsKr1MgOXqcm8wNyLwVDVoUEl8JyJFkSCVRU6QG5O2wST+m+CVMQtvpZ+Uv2E
-	 QOxbb4CmLV0nY22vi58uUTs3g0FYXgU0Eufu8LiXoFQIrk1Q3Zb/GKCiU0Hc+oneN/
-	 dw9FZuwTtDmgYORK/Dri+sFMg0a7B+d5eboEEIuD1am1vqb06NQg4nZnmsl5r3Yl7T
-	 g4d7Eb/8MhJ+t95qGSasm8W1331dTh31IxlapVDu9D6f0jxnsL4k39R9taOia0Y8rh
-	 yjZXCpwcs9E1k/xyfonPoz6c4xJyCEsGObLaPVNVlbW5DsfNVyN2f6cUMOUZBr5R4W
-	 8YG7x7ZYzKmbg==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GSG2lOrJ
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f03eeda984so17695275ad.2
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 01:45:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796636699; x=1797241499; darn=vger.kernel.org;
+        h=references:in-reply-to:mime-version:content-transfer-encoding
+         :content-type:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Z23+T0KUHWjv0js8a4PZ1x7YY15SvsutmPGOqXcaJk4=;
+        b=GSG2lOrJpA41ds6Em/UojQaiGppyZhH0k4DCnVDwq8Qi7qsltzn7Hcqv+TQg2mf5B/
+         NdVk0v4Pho1ScUlV8DktKlcn9rx8XQrZ1DCfT8rVNneMdHF9aGc6spmeKMwuvvdiLETf
+         t18OE/OG4TJ0lFu1/uVh77bIEPEgQa1bstBmE+12qgTXRyN8r6RbNbut67zZ2oJy9GqZ
+         9yhlWMOHb5CRvsHJfNhgaQ/zyTx0B+nIQZTREegjg8phxY/PRLeZzRfueB+09mRA2dsQ
+         MjI7ypaWJk2eP4cBM0GDeBroTMGGN3HOp64aNNnIqfLWTvkJihlmBO9QFy3FSgFt28/Y
+         ZzRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796636699; x=1797241499;
+        h=references:in-reply-to:mime-version:content-transfer-encoding
+         :content-type:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z23+T0KUHWjv0js8a4PZ1x7YY15SvsutmPGOqXcaJk4=;
+        b=cq1u8v3xk5NXxikxjlUw3u+KhZt0m9w+i2JVfHvmVmZOAwuNxmlyXMDPzfK7fJ6kfj
+         VJEZFIaAxI+ONQo4pK8rrLenoVJ9GBrWDH0a2XmKJWXajDirpiMN0LGH28SJYdldRnky
+         VZd/9lYy7VjCPdawQVKQshzHOgfiBoENp1oQ/7iMTqInA53YYQGGy+5hheMbniHKzCaN
+         r7Lg64EZvFE/3lp/iR5qiM2bxpY/umTB1IwA0Qo4WMynXFQVdBHxvStlkyYeANgXYXqL
+         zbmfFLRgeknt9hkaKXmg9s9Fvlbnkl908iJnm85KZ6HQJAxUBUgpwUuKMKOYgrGC8lxS
+         yABw==
+X-Gm-Message-State: AB4q+uHjzUHg6hMjmuPQNHpY3DwWFNZBxo9+PfdYineL03OG2frU9zCf
+	lEUlFlosSi0Uah8/UpuItp9EUqJ7IwFxU4evNHMe4nqadHZGMhOEEsktD2s8YE403DUeA/w=
+X-Gm-Gg: AZFdTZetvXJ3H4cDMBQGo3xSnYdNO0JrpFs/3Cu5TopFGODMc6lLVC4wtUptJsEmHsC
+	2KA5Dx+x7ggOofGeXg9MVYXLnKYAOpnI1to18JGooSoiFkrthU5Ci6yLm816PMy4YpS/ASadt6a
+	JhsgMI90Mgc0sRWTjTT3eEUY2j27VYEWcl/UElq3NicxlruVtYFSnYIEx6JG8AhCTrEDMlBdkuM
+	/mK2aFeipHgCZbJpzqZ7KLCyXLVdVt92/ysduqEOllxAAgy7h6HBriimfuV1N/Pi1tSTqZGMpx5
+	au5CuN5XqWpUNkbYg/qY4Pc+GXkENQhUh8uautIYnwXO1qlhYCNquInXdmmmRUa/gKq7+XMg5Ec
+	WDK5h/NLbrW9VvShs3pIocMlcaL9QRyAXYtJ/hP7PLMvB1hnW0f2iI5UzsWpQPdFw9MMvHuY5qP
+	IWy2lpy2Lidfhk0+e9LVrbvYDK5pkEQPNsj7gILZ/sJT+AL/Iyr2TxKi9xgeAN0hJjuwfmzZ0v9
+	Aqg5iy5HB7d7KcQ+A9pc0xlqhVnKlzp+JIqJKpzkpDSHGdOIwrjRFHC6UUjN8mlRqtfEwKM2W8W
+	6TBsCQ/pszpgYb0c413QZVYUbUGE3Xhw3ueRo0g4rj9fyhWNw9ueZL6/onPk5+3ZDa7+01aWGYq
+	/OrV4kNe9
+X-Received: by 2002:a17:902:e5c2:b0:2f0:44b2:645c with SMTP id d9443c01a7336-2f1b9eb5361mr102668495ad.2.1796636699526;
+        Mon, 07 Dec 2026 01:44:59 -0800 (PST)
+Received: from [127.0.0.1] (ec2-44-246-252-45.us-west-2.compute.amazonaws.com. [44.246.252.45])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79625e1sm45188895ad.57.2026.12.07.01.44.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 01:44:59 -0800 (PST)
+From: Ibrahim Zain <zeroxjacks@gmail.com>
+To: stable@vger.kernel.org
+Cc: gregkh@linuxfoundation.org,sashal@kernel.org,linux-usb@vger.kernel.org
+Subject: Re: [PATCH 6.12.y] Backport request:
+ de92fb3fc2bd20ac9ad267af4dfb075b8e792fbc ("usb: gadget: f_tcm: Track BOT
+ command kref")
+Date: Mon, 07 Dec 2026 11:44:58 +0200
+Message-ID: <179663669876.947.5258262240228279531@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -47,59 +97,12 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=9f10c79e05bd5697d2f81bf1a38e0e1490932213bc4b3e032a6f9fb9d82a;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Mon, 07 Dec 2026 10:39:48 +0100
-Message-Id: <DNEEG2KEKJ1J.AYY9T3DWGAS5@kernel.org>
-Subject: Re: [PATCH 07/10] gpio: regmap: Use resolved chip->ngpio for
- default ngpio_per_reg
-Cc: "Linus Walleij" <linusw@kernel.org>, "Bartosz Golaszewski"
- <brgl@kernel.org>, "Mathieu Dubois-Briand"
- <mathieu.dubois-briand@bootlin.com>, <linux-gpio@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-From: "Michael Walle" <mwalle@kernel.org>
-To: "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>, "Lee Jones"
- <lee@kernel.org>
-X-Mailer: aerc 0.20.0
-References: <20261203205606.3905705-1-lee@kernel.org>
- <20261203205606.3905705-8-lee@kernel.org>
- <axKlwOydWaGoR5n4@ashevche-desk.local>
-In-Reply-To: <axKlwOydWaGoR5n4@ashevche-desk.local>
+MIME-Version: 1.0
+In-Reply-To: <179663633694.1167.1315164612529986188@gmail.com>
+References:
+ <CAH+LAqQKAp2sex4F2CBb2S00Cwgkkhp+PPLknv2Aj-+5LL5gTw@mail.gmail.com>
+ <179663633694.1167.1315164612529986188@gmail.com>
 
---9f10c79e05bd5697d2f81bf1a38e0e1490932213bc4b3e032a6f9fb9d82a
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+Confirming on linux-6.6.y as well: vanilla linux-6.6.y at 5988c32aec6c (6.6.164-g5988c32aec6c), KASAN build with dummy_hcd, a host that binds usb-storage to the BOT interface and sends a plain INQUIRY during enumeration produces the same slab-use-after-free in dummy_timer, freed in usbg_release_cmd, with refcount_warn_saturate, first report 32.58s after boot. Same stack as the 6.12.y report, fuzz=0.
 
-On Fri Dec 4, 2026 at 12:36 PM CET, Andy Shevchenko wrote:
-> On Thu, Dec 03, 2026 at 08:55:05PM +0000, Lee Jones wrote:
->> When a caller leaves config->ngpio as 0 so gpiochip_get_ngpios() reads
->> chip->ngpio from firmware and also leaves config->ngpio_per_reg as 0,
->> gpio_regmap_register() falls back to setting gpio->ngpio_per_reg from
->> config->ngpio (0) instead of chip->ngpio.  Subsequent calls to
->> gpio_regmap_simple_xlate() divide by zero.
->>=20
->> Use chip->ngpio as the default value for gpio->ngpio_per_reg.
->
-> I believe Michael already addressed this in his series.
-
-Yes, see:
-https://lore.kernel.org/linux-gpio/20261127145232.814492-2-mwalle@kernel.or=
-g/
-
--michael
-
---9f10c79e05bd5697d2f81bf1a38e0e1490932213bc4b3e032a6f9fb9d82a
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCaxZ+5BIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/j/dgGA4Ly4RxFLgEVsPyb74lu+h7LH+cgWGxxJ
-GTouD34zhh4g0t5MfOW/wTl9s10/DspVAX4pqTCFmsBvKBgwOn4fAWtOF1J6cYIg
-gjlHSfU6jCDNRtKMKCZ6OuOZBIxATYNY3ys=
-=698p
------END PGP SIGNATURE-----
-
---9f10c79e05bd5697d2f81bf1a38e0e1490932213bc4b3e032a6f9fb9d82a--
+Ibrahim Zain <zeroxjacks@gmail.com>
