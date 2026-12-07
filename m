@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649066;
-	b=fKeVTA8MK+xdDKZcAmkCoFovfxd+Waqri3hrUWxtxNh81mdscokrkOm78XP44FWWaH19
-	 w31ZF887yJHcYAuzSUl1ERg7yqFuMFCk0zfXwmOfjuYsh2J8kzcxuz2BiHSp+HmzuMHeS
-	 xR+/EXhd4RlgERpI5Z6N25iYn8RQY7HYTqvLgsd1O0YBHSByGSeVYzQ+Ki0V9L2D/LA+z
-	 7+jur3TCATJBNYYfi7LsCxk5FlwbO4p+JBt5h1JqRigNeMlOHxNepQxdzaowETzWUXWyf
-	 PakW5Ef5Nsf4jimIKco4ld7jHpo33zCsxHsRdyeh6fcwAHebd0nEQNRReUyUpJiyvSQ==
+	t=1796649068;
+	b=vAlBEUwfrkNic4p6MmOszZlI8zDmYFskulF4B3/e3Uc6tUtjuyod2D8WzpXbT2DG8BsQ
+	 sHC0VQDqupGwtr4I11adDh+cZUPmvPK4A1QHb+mPMMZIFjAIKtO2KDXarSTz9NlkXF0gZ
+	 WEio/DQpdL0/KuOqKd/yrmCKRoJLvm4nYnw/NLFU2qo4nJ7KLZceX8RJYMXhrrUabsDWf
+	 g67ikMJ2A3IR9xOVse22ZaH7cezEPskZbnAIDevmMv/1iSu/EERshxaeJzWRsqOdkk9GG
+	 J4ORzz2PastSS+HanJaPfijUnYn0PCvm6NsbGUHHyYzvc9d2iu3uoB7osw4e9n0CBaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649068;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=pRMQMwS9hPAw3DFZRqr+CtamnguBnXQNCMQiToikn8Y=;
-	b=2zqjBXZVSkVxg1oSSn+8U6nyAB4CQpA53TZy3xVkQyBjxbmqXexVKb44cJgp/oUxxS0C
-	 kNmASafnBqBKapqxE6r8WoBvtOnBdttWrNzF17ZsfmMZTwq9Q42uIgx8zXLhkNP6nPV0w
-	 eBPS2KyKASoN8Db3MSip5+tCht+c9eQGJQilHN9IDmDM2wis9lM3l4UQCbpwmgkvRcdFF
-	 CWSkBGt7fiqFE6lWCwZvqH5wX4FDupvV7Y0kP3vBa+KHhMZOr9fZZsFhBvAkLTOB7gu3e
-	 4NUeXsyBg2CjkHoqcpuOPUYd5/dFxUzADm2RpH9Qj09s5Is9g9CKqDkwWetLvQluf/A==
+	bh=5AvN2BywKbEeil95Hxp5dZ7wMONX+GlD2duDBQ1lMRQ=;
+	b=VRhVcFENBhpUBDjRs8bC0937/qT08RxREJfWV9YSq/aU+K55Iqe2MBNuwPLUjL6xA9e+
+	 Clv9Znso0wSD3A75MPnZi6SSTFWPvepaqNLaPcxg8gmjnrScLeV2ucK3x3Kn02X2VqmsU
+	 lxv1HgEzDYI0pR6jppZJKSJGZ+Q9rwTl1x604MuhyUrtL/9NEbHyoiG4rEmmb+kQYU6Qg
+	 KZrkN7ASPJZ0nUJBCgv3SquaRxajnpFb3TxSGJKJBH2cKOTiw67bEUoAzUTrezF52IHHm
+	 ni0MxYVHYzt99snzS3bDFE378Ze3VHIqPh5Cnyt4/fkx+lZ6ZRQde9wuRSyRfiCYh3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CWJe0DAT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WsNSwJNK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3446606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:11:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5028606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:11:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CWJe0DAT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33EC51F0093B;
-	Mon,  7 Dec 2026 13:11:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WsNSwJNK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D635A1F0093B;
+	Mon,  7 Dec 2026 13:11:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649065;
-	bh=pRMQMwS9hPAw3DFZRqr+CtamnguBnXQNCMQiToikn8Y=;
+	s=korg; t=1796649068;
+	bh=5AvN2BywKbEeil95Hxp5dZ7wMONX+GlD2duDBQ1lMRQ=;
 	h=Subject:To:Cc:From:Date;
-	b=CWJe0DATPs81qHWaSXINYmajA4/gPj9fYKKlu9DFgSkl8EzR1UkQC14oGnBh+FrbX
-	 exBT0z1KzFK+0ebNocCLa++2khMnkKsIKi+jgIknxJ8NVo02PazXU/XkJCvtVcZ0mk
-	 vymJXGkOmL77iSXdjBgMYAOt/9khWZ+Yk8ymq400=
-Subject: FAILED: patch "[PATCH] ptp: vmclock: keep the device state until the last file is" failed to apply to 7.3-stable tree
+	b=WsNSwJNKjlA1w40BnuoSpIFRmmcHk6ldhDIApCgEkRsfL+CUyR97UiTf2iIMyH/LJ
+	 eUSRlYS+OrRsDCkPg3R3E1ELQ+lr5Eo+iqX2ia9SEjzJro3/t6tll87ElixrOhbGFm
+	 AhLDm5lX9X6aCZWUZeGUc0Yz5iWC5JHjbrrvA4xQ=
+Subject: FAILED: patch "[PATCH] ptp: vmclock: keep the device state until the last file is" failed to apply to 6.18-stable tree
 To: ca@modelmiser.com,dwmw@amazon.co.uk,pabeni@redhat.com,shuangpeng.kernel@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:11:03 +0900
-Message-ID: <2026120703-ascension-champion-1768@gregkh>
+Date: Mon, 07 Dec 2026 22:11:04 +0900
+Message-ID: <2026120704-strenuous-operable-e6ec@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x e6474ead54b8acecb8b0462dde2d77f46d2b7dc1
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120703-ascension-champion-1768@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120704-strenuous-operable-e6ec@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
