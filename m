@@ -1,98 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.157.188.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659230;
-	b=vRx9ngu3nE5qt/pKoDIS0uMjbDfy0UgH4oONeD7nvIk10mYw2Novi4hF7+OwThqrlMN2
-	 EyZ+8SbmmJyZR03OavWPoI+wWdeS2TwsNAdh81E3jmZl7/8ndcoBwqjfcl2eHt/XsMMFp
-	 38EsD1mTeaO4z57dXPtlz7hQOXD5JgkVTF9BTI/nsuy5x+AGX7TzkVq5Tko0LMFwudHCA
-	 RnAgZgWRqTyGcwAulOmaHD0v+UHRw3uPtFd98rD6K55sX0TSSNqS8D5gA+61XmatZFhoy
-	 quVupCxnKyK1wXJzVBz6/ydWD1KrL8POcB7PJ34SIKBaVwsOD7lEndvjKmXpygEryQw==
+	t=1796659247;
+	b=3YLFB/COLRENuzOYn8ID7+aTE1HQM8S3S8EuJ61UHev0g9KWyZWkSN4SJ+bImLwAeOGl
+	 bVwIoLcd8ihyT09NU14kngiXTgaU7pxd3BK2QyrxG7tM0IvDkDRhOiR9GhyygrN5uZWkU
+	 qeXTbTkVKps6GvOZSANohYw4WiOUUB02IP71XjuUU1j7mh1dRBO8XlKXk+VJhhXcBKVYP
+	 ZZKO6uWbJQgOK8hzPNpBL18EKaT0YVH7NXxmSVVPvnzz3XJr/XwjThA4iIwCQcxHwAD4h
+	 t4fwAg9q/CLS5U4qPAv62zssvO7qN43r/MJVultEi7kzBss6tGUy5IyEgoeYQBjliHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659230;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=Zr9/fUj+S4qysDwFye9feSTrgKT0+ZmOJ14EmpGbaDs=;
-	b=BjSQKXdBx44Qv1ceVK+c8zLmXk2oVQzQ75fCdYuc3bHZel3VII45TO+F/mjtvzRjH4Th
-	 gUobDYaPLVDkRjXN/EBLZs7WrJFS8f93ob2pf7+dCUFjzKOlk94nvsPiPW+mE+TJlSp9i
-	 fEIGzi4mR7o1ZefySh9UDJzQRqhZLdGZyfGR+cmiJS3LJTCpdUp+b8bM0VdcElwIOgXuu
-	 7J+Q0c3dSdEHmOYvjuIXFsrQXk3JT5wfvNuCcnTet1EELLcgp1N0qewMQL6Ca3VYKZyz8
-	 +lGUZS6Dr/ZYae2StCExHrvkaNJD87rVJf6nqwhmir3mYZYMXTwX39ayseA7G+Fl6SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659247;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Infomaniak-Routing;
+	bh=YQSkIOa9KLeg/BGdWeZdJOG7pnQN3BuzcLP8EVD/cGk=;
+	b=rPo2gp6CDaE+zmWTfAr0hn6ahv9TsKsYc+p7UIZiIgVDqh/UD4vZ58qndrsn5ZQfwMwf
+	 PRvQoh/gSjBWkWLD8I6yd0fO2GCIqGOw19n1naVvNUsJn2xEHL93Vj7NBwJHaTunvbY28
+	 IWnSUGfbUj+Y8qXYMbJ6n+wyio5WSPXaxL4Fn8MNXQr9++f9dMS6n5+A0+htlmN6z7fWX
+	 zu5lUiLSrx03rXursY0wIyH/d6BRcgzPx/PTmpBDwyOeMZDyhBovCsFOHKftXpqj/xYVA
+	 xtioIntfxZ6nui+R1hWki4EENGqsYDOMI+agb+Q14j7UFADgQUv+TT8A+BRvGeFEQRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Stc4E7lk;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=fuo3onmH;
+	arc=none smtp.remote-ip=45.157.188.12
+Received: from smtp-bc0c.mail.infomaniak.ch (smtp-bc0c.mail.infomaniak.ch [45.157.188.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD02606A324
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 16:00:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DD02606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF498606A32D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 16:00:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF498606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Stc4E7lk
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so35366025e9.3
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 08:00:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796659228; x=1797264028; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zr9/fUj+S4qysDwFye9feSTrgKT0+ZmOJ14EmpGbaDs=;
-        b=Stc4E7lkIVDMpgiU8kKZgEsjxsrwPSC18BI5YULuhYldGUvRqoCrRwxQTpZxGmlmrx
-         i/3YerGezQqGSt+RqV/1YY6SI/UjRSQfDuGIMRmvpWWm2OLyAn+TnFpMi8BfxbBhRii2
-         iOYVl7+73nBDmY3rQmLb0aVj6rEEsxlcxkDaFrxQXzKzGMnF8drxmyrmM/XatW54Si3H
-         WtsP942zTNjcyBtcclNw16vb05Okrzsvol+KCXZRMSWBz/9AmIXSSOO8XYK7rdu8HXpK
-         Il/1BLlKyximgrN0xLlKYFJPAO9uOfbuiqCy1xlt/Z9tfNzKPUWVJeWtwlD8uiD8hhpl
-         x4zg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796659228; x=1797264028;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Zr9/fUj+S4qysDwFye9feSTrgKT0+ZmOJ14EmpGbaDs=;
-        b=mPYBBrfz8a5G4OUfFJ1vosNCftuY8GCPRA15WOZrnoOUVo9g498K+j5PRA2r78YqYI
-         1RDE+65eLW4K1EFSOCWU/0rBAqHaN16yBpdI3+XNAjIlPOUrzrcGvL6oUgYGhvubNGFb
-         CuG+wv7HJdvrNrbVV9iLUkuy9fk5RcGs04PZ/Apm3X+vlnzAFRoiIsUza8J+YncZIQcR
-         YHCs0jlyjp5PmucJBuIfG1Jlx7uzSAP45LI3h8bOKWneEyuwwMmZYKXVINbfWfB02Rh5
-         dGhv8vXRhhOOrlVd2Udi3Ca9QSEy4R2vVxLP1DM9WgFBbF5b3gzu+xuV8i+5WJr6bvsw
-         WHPA==
-X-Forwarded-Encrypted: i=1; AL+hErE3AoJwytHSMTlWD9NfIeH3VjzwRaGsUl8N2F+9rUPHKeH3Q1vmMVroPePQNZ0FfjxJAT/kfQg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Hvgs4zCU+XUprJCf5hOx+LO+M3RvB/nJ5Hi7fzdaWHXzRtKML
-	TTMeyJxnP5kTqYSSN+9JVzKy4gpBXLtS9XDYOp+evjj7IakodP7wSUnD
-X-Gm-Gg: AZFdTZfcdN+rhPV+N9VAEY9+/rqXCXL0FYvgQ89AuamZKUn/gdJ4Gb+yxIUfvVgvWu/
-	JtcdRn2B39pKFdoZgMfytwDalYw0CrCxFKEQR4NzcuvP1cV/fOz/pseTOf98pf3siTFX64qqxk5
-	2RNAMBd3DEoJgg8BP0QacAFz7dqluj7MYNWhZ4Pw2ORhcFLA0cyqpJmkx81G7MON6hmqqUnJWqd
-	psgucJjL1eEI7erqPc1KusPXr4YPcMFIETI6yitpKZSMqbD8fZnZ2nC27qTNU9k6HljfFEHtI8o
-	WG6P2L77661DwJhp3F9Fc84wLz5i1+J6veNFNhv9p8ocuUb1Nz5W1zHjrX4UeGcdUupyj1N4VGk
-	aIISKCZa6JcYOTuxjKBvoz5mwNqcgpL4r/GCqj/0X1HWgbD/Wyx4gMnYuiFlslXR359AKm1IU2W
-	XwbBpli0rewGaNmfN57L21TA+Oy/agfC+uYbnWn6JeSrtIBhV4hR84OZnit31U7wftzJT1Eiprz
-	hBzVjhLsGmoDFIXBDGwV0zZ7znTGjdu0LaIHnU3lwJKTGFXaqaw4eep2cJciCt13ERPm/7gVELV
-	F1MbSK6pIEC1im++f2Eyj/RRupU96NZ+fuRTYHs8lk2jkqGAsNknJg5/WL/kawhJ8k21YnJ7rMB
-	lkzI/tMB1oQ/w72BW0grqUd0OY1IuK2irzA==
-X-Received: by 2002:a05:600c:a48:b0:4a1:da58:1ee with SMTP id 5b1f17b1804b1-4bbeb8ef5ebmr238135515e9.31.1796659227019;
-        Mon, 07 Dec 2026 08:00:27 -0800 (PST)
-Received: from pc.tail250202.ts.net ([87.110.86.243])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm429126225e9.3.2026.12.07.08.00.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:00:26 -0800 (PST)
-Date: Mon, 7 Dec 2026 18:00:26 +0200
-From: Janis Edvarts Lacis <janislacis06@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com, 
-	jasowangio@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, peterpenkov96@gmail.com, maheshb@google.com, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v2] tun: reject iterators that are not user backed in
- NAPI frags mode
-Message-ID: <xbpww6b3teovtyuf7ehldkfs2ehzjlfyngvpdqjjzrindn7pei@cvqvqhaidwkz>
-References: <20261204152303.1731917-1-janislacis06@gmail.com>
- <179648532908.3146.9858580034054402326@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=fuo3onmH
+Received: from smtp-3-0001.mail.infomaniak.ch (unknown [IPv6:2001:1600:4:17::246c])
+	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jjmz86fPjz3XXr;
+	Mon,  7 Dec 2026 17:00:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1796659236;
+	bh=YQSkIOa9KLeg/BGdWeZdJOG7pnQN3BuzcLP8EVD/cGk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=fuo3onmHERjarG7VqtzM856dRl8BUsRUBWsP5IlYSFyo7dQy0RFlf/SQodEcP4sGO
+	 xP0TG20gTZNMCyHGm8iFU6huGxnTunwMNMj+MMaZMoJiNmv326/oAeofqynIOEZB0B
+	 2TgusvXLTx/vMctmDKWCdHYYUQmiV6w2NLQKWXHs=
+Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jjmz70zpwzRMb;
+	Mon,  7 Dec 2026 17:00:35 +0100 (CET)
+Date: Mon, 7 Dec 2026 17:00:28 +0100
+From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	Linus Torvalds <torvalds@linux-foundation.org>, stable@vger.kernel.org, 
+	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Lee Seong Hyeon <ihopenre@gmail.com>, 
+	Oleg Nesterov <oleg@redhat.com>, linux-kernel@vger.kernel.org, Jann Horn <jannh@google.com>
+Subject: Re: [PATCH v2 1/4] landlock: don't sleep uninterruptibly in the
+ TSYNC task work
+Message-ID: <20261207.poc0IaL1Johp@digikod.net>
+References: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
+ <20261207-work-landlock-tsync-v2-1-c81abb696388@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,189 +68,180 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179648532908.3146.9858580034054402326@kernel.org>
+In-Reply-To: <20261207-work-landlock-tsync-v2-1-c81abb696388@kernel.org>
+X-Infomaniak-Routing: alpha
 
-On 05 Dec 15:42, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] tun: -EOPNOTSUPP in tun_napi_alloc_frags() triggers io_uring
->   EAGAIN retry loop
-> 
-> Pre-existing issues:
-> - [High] tun_napi_alloc_frags() can still build a malformed skb after
->   this patch.
-> 
-> --
-> 
-> tun: reject iterators that are not user backed in NAPI frags mode
-> 
-> This commit makes tun_napi_alloc_frags() reject iterators that are not
-> user backed, returning -EOPNOTSUPP. The reason is that the fragment loop
-> reads the iterator segments as struct iovec, and an io_uring fixed-buffer
-> write uses ITER_BVEC. Both early error paths now go through the free
-> label, so any skb cached in napi->skb is released.
-> 
-> Link: https://lore.kernel.org/netdev/willemdebruijn.kernel.3587ccd7685e2@gmail.com/
-> 
-> > diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-> > index ae05b1e58abaa..f0e254a194c8a 100644
-> > --- a/drivers/net/tun.c
-> > +++ b/drivers/net/tun.c
-> > @@ -1502,9 +1502,16 @@ static struct sk_buff *tun_napi_alloc_frags(struct tun_file *tfile,
-> >  	int err;
-> >  	int i;
-> >  
-> > +	if (unlikely(!user_backed_iter(it))) {
-> > +		err = -EOPNOTSUPP;
-> > +		goto free;
-> > +	}
-> > +
-> >  	if (it->nr_segs > MAX_SKB_FRAGS + 1 ||
-> > -	    len > (ETH_MAX_MTU - NET_SKB_PAD - NET_IP_ALIGN))
-> > -		return ERR_PTR(-EMSGSIZE);
-> > +	    len > (ETH_MAX_MTU - NET_SKB_PAD - NET_IP_ALIGN)) {
-> > +		err = -EMSGSIZE;
-> > +		goto free;
-> > +	}
-> 
-> [Severity: Medium]
-> Can returning -EOPNOTSUPP here cause trouble for the io_uring path this
-> patch is aimed at?
-> 
-> tun_chr_open() sets FMODE_NOWAIT, so io_write() makes the first attempt
-> with IOCB_NOWAIT set. If ->write_iter() fails with -EOPNOTSUPP while
-> IOCB_NOWAIT is set, io_write() turns it into -EAGAIN:
-> 
-> io_uring/rw.c:io_write() { ...
-> 	if (ret2 == -EOPNOTSUPP && (kiocb->ki_flags & IOCB_NOWAIT))
-> 		ret2 = -EAGAIN;
-> 	/* no retry on NONBLOCK nor RWF_NOWAIT */
-> 	if (ret2 == -EAGAIN && (req->flags & REQ_F_NOWAIT))
-> 		goto done;
->     ...
-> }
-> 
-> For an IORING_OP_WRITE_FIXED or IORING_OP_WRITEV_FIXED write to an
-> IFF_NAPI_FRAGS queue, that leads to three different results.
-> 
-> With RWF_NOWAIT, userspace gets -EAGAIN. That looks like a temporary
-> condition, but the write can never succeed.
-> 
-> Without RWF_NOWAIT and with the device IFF_UP, the request goes to
-> io_arm_poll_handler(). tun_chr_poll() reports EPOLLOUT at once, so the
-> request is requeued and fails again in the same way. This continues
-> until apoll->poll.retries runs out (APOLL_MAX_RETRY is 128) and the
-> request is punted to io-wq. There the last attempt runs without
-> IOCB_NOWAIT and finally returns -EOPNOTSUPP. Every attempt also passes
-> through the drop label in tun_get_user(), so one rejected write adds
-> 129 to rx_dropped.
-> 
-> Without RWF_NOWAIT and with the device down, tun_napi_alloc_frags() is
-> still called, since the IFF_UP check in tun_get_user() comes after skb
-> allocation. The error is rewritten to -EAGAIN as before, but
-> tun_sock_writeable() needs IFF_UP, so tun_chr_poll() returns 0. The
-> request then waits for EPOLLOUT instead of failing, and can stay stuck
-> until the interface is brought up.
-> 
-> The function already returns -EINVAL for a bad segment layout. Would
-> -EINVAL, or some other errno that io_write() does not rewrite, be a
-> better choice for this check?
+Thanks for these patches, they look good.
 
-I reproduced the retry behaviour using the original reproducer, observing
-129 calls to tun_get_user() for a single write. I will change the error
-from -EOPNOTSUPP to -EINVAL.
+On Mon, Dec 07, 2026 at 03:09:34PM +0100, Christian Brauner wrote:
+> Once a sibling prepared its credentials in restrict_one_thread() it
+> waits for the calling thread to tell it to commit or abort and it does
+> so in TASK_UNINTERRUPTIBLE. But the calling thread only gets there once
+> every other sibling prepared as well. A single sibling that sleeps in
+> vfork() keeps all of them waiting for as long as the vfork() child
+> likes.
+> 
+> The hung task detector reports TASK_UNINTERRUPTIBLE tasks that weren't
+> scheduled for hung_task_timeout_secs. So an unprivileged task can
+> produce hung task warnings at will and panic the machine if
+> kernel.hung_task_panic is set:
+> 
+>   INFO: task P-S1:183 blocked for more than 5 seconds.
+>   Call Trace:
+>    <TASK>
+>    __schedule+0x1694/0x4b10
+>    schedule+0xe0/0x2e0
+>    schedule_timeout+0x1ab/0x290
+>    wait_for_completion+0x199/0x3b0
+>    restrict_one_thread_callback+0x451/0xab0
+>    task_work_run+0x12c/0x240
+>    get_signal+0x1ab/0x1e80
+>    arch_do_signal_or_restart+0xc8/0x700
+>    exit_to_user_mode_loop+0xd8/0x560
+>    do_syscall_64+0x412/0x600
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> 
+> Wait killably instead. A fatal signal kills the calling thread as well
+> but the sibling can't just abort its credentials and bail. The calling
+> thread wouldn't notice and would still commit everyone else. So let the
+> calling thread record its decision in preparation_error before it tells
+> the siblings and never change preparation_error once it's set. A killed
+> sibling then aborts the whole operation unless the calling thread
+> already decided to commit. In that case it commits as well.
+> 
+> Fixes: 42fc7e6543f6 ("landlock: Multithreading support for landlock_restrict_self()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> ---
+>  security/landlock/tsync.c | 43 ++++++++++++++++++++++++++++---------------
+>  1 file changed, 28 insertions(+), 15 deletions(-)
+> 
+> diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
+> index cfa73a2a67ca..948acf679b70 100644
+> --- a/security/landlock/tsync.c
+> +++ b/security/landlock/tsync.c
+> @@ -36,7 +36,11 @@ struct tsync_shared_context {
+>  	/* True if sibling tasks need to set the no_new_privs flag. */
+>  	bool set_no_new_privs;
+>  
+> -	/* An error encountered in preparation step, or 0. */
+> +	/*
+> +	 * 0 until the operation is decided, then either TSYNC_COMMIT or the
+> +	 * first error that a sibling or the calling thread ran into.  It is
+> +	 * only ever changed from 0, so whoever gets there first decides.
+> +	 */
+>  	atomic_t preparation_error;
+>  
+>  	/*
+> @@ -59,6 +63,9 @@ struct tsync_shared_context {
+>  	struct completion all_finished;
+>  };
+>  
+> +/* The calling thread decided to commit, see tsync_shared_context. */
+> +#define TSYNC_COMMIT 1
+> +
+>  struct tsync_work {
+>  	struct callback_head work;
+>  	struct task_struct *task;
+> @@ -83,7 +90,6 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
+>  {
+>  	const struct landlock_domain *new_dom =
+>  		landlock_cred(ctx->new_cred)->domain;
+> -	int err;
+>  	struct cred *cred = NULL;
+>  
+>  	if (current_cred() == ctx->old_cred) {
+> @@ -105,7 +111,7 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
+>  		cred = prepare_creds();
+>  
+>  		if (!cred) {
+> -			atomic_set(&ctx->preparation_error, -ENOMEM);
+> +			atomic_cmpxchg(&ctx->preparation_error, 0, -ENOMEM);
+>  
+>  			/*
+>  			 * Even on error, we need to adhere to the protocol and
+> @@ -129,14 +135,18 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
+>  		complete_all(&ctx->all_prepared);
+>  
+>  	/*
+> -	 * Wait for signal from calling thread that it's safe to read the
+> -	 * preparation error now and we are ready to commit (or abort).
+> +	 * Wait for the calling thread to decide whether we commit or abort.
+> +	 *
+> +	 * A sibling that doesn't get to run its task work holds this up for
+> +	 * as long as it likes, so don't sleep uninterruptibly.  A fatal signal
+> +	 * kills the calling thread as well, so abort the whole operation
+> +	 * unless the calling thread already decided to commit it.
+>  	 */
+> -	wait_for_completion(&ctx->ready_to_commit);
+> +	if (wait_for_completion_killable(&ctx->ready_to_commit))
+> +		atomic_cmpxchg(&ctx->preparation_error, 0, -ERESTARTNOINTR);
 
-I'm not sure if I'm missing the meaning of -EOPNOTSUPP, but this
-io_uring error handling seems questionable to me.
+What about using TASK_IDLE for the sibling's decision wait, as in patch
+2 for the caller's final drain?
 
-> [Severity: High]
-> This isn't a bug introduced by this patch, but can the same "sum of the
-> fragment sizes does not match skb->data_len" symptom still happen with an
-> ITER_IOVEC iterator that passes the new check?
-> 
-> Nothing here checks that len matches iov_iter_count(it). In tun_get_user(),
-> when msg_control is set (vhost-net zerocopy TX, TUN_MSG_UBUF), copylen is
-> cut short and zerocopy is set before the frags branch:
-> 
-> drivers/net/tun.c:tun_get_user() {
->     ...
-> 	if (msg_control) {
-> 		...
-> 		copylen = min(hdr_len ? hdr_len : GOODCOPY_LEN, good_linear);
-> 		linear = copylen;
-> 		iov_iter_advance(&i, copylen);
-> 		if (iov_iter_npages(&i, INT_MAX) <= MAX_SKB_FRAGS)
-> 			zerocopy = true;
-> 	}
->     ...
-> 		if (!zerocopy) {
-> 			copylen = len;
-> 			linear = min(hdr_len, good_linear);
-> 		}
-> 
-> 		if (frags) {
-> 			mutex_lock(&tfile->napi_mutex);
-> 			skb = tun_napi_alloc_frags(tfile, copylen, from);
-> 			...
-> 			zerocopy = false;
->     ...
-> }
-> 
-> zerocopy is only cleared after the call, so the copylen = len reset is
-> skipped. tun_napi_alloc_frags() then gets copylen (128, or a hdr_len the
-> guest picks) while the iterator still covers the whole frame.
-> 
-> Inside tun_napi_alloc_frags(), linear is the length of the first
-> descriptor:
-> 
-> 	linear = iov_iter_single_seg_count(it);
-> 	err = __skb_grow(skb, linear);
-> 	...
-> 	skb->len = len;
-> 	skb->data_len = len - linear;
-> 
-> With a single 1500 byte descriptor, skb->len becomes 128 and
-> skb->data_len wraps to about 0xFFFFFAA4. skb_headlen() wraps back to 1500,
-> so the head copy and pskb_may_pull() both succeed. For a TAP device the
-> next step is:
-> 
-> tun_get_user()
->   eth_type_trans()
->     eth_skb_pull_mac()
->       skb_pull_inline()
->         __skb_pull()
-> 
-> That pull leaves skb->len below skb->data_len, and __skb_pull() calls
-> BUG().
-> 
-> Could a guest crash the host this way, just by sending a frame of 256
-> bytes or more in one descriptor with a zeroed vnet header?
-> 
-> A second case: the first descriptor is shorter than copylen and more
-> descriptors follow. Then data_len = copylen - linear, but frags[] gets the
-> full lengths of the later descriptors. That is the mismatch the commit
-> message describes, and the iterator is a valid ITER_IOVEC.
-> 
-> Reaching this needs vhost_net loaded with experimental_zcopytx=1, plus a
-> TAP queue created with IFF_NAPI_FRAGS (CAP_NET_ADMIN). vhost can still
-> attach to such a queue through tun_get_socket().
-> 
-> Would it make sense for frags mode to use copylen = len (or never set
-> zerocopy) in tun_get_user()? Another option is for tun_napi_alloc_frags()
-> to reject len != iov_iter_count(it).
-> 
+  wait_for_completion_state(&ctx->ready_to_commit, TASK_IDLE);
 
-I will try to reproduce the issue. If I'm successful, I'll send a second
-patch.
+That avoids hung-task reports without changing the existing
+commit-or-abort protocol.  A killable sibling wait can end earlier, but
+the caller still has to drain the callbacks, so it doesn't necessarily
+make the process exit sooner.  That drops the new decision arbitration
+and avoids the sibling originated restart issue Sashiko pointed out.
 
-pw-bot: cr
+
+>  
+> -	/* Abort the commit if any of the other threads had an error. */
+> -	err = atomic_read(&ctx->preparation_error);
+> -	if (err) {
+> +	/* Abort unless the calling thread decided to commit. */
+> +	if (atomic_read(&ctx->preparation_error) != TSYNC_COMMIT) {
+>  		abort_creds(cred);
+>  		goto out;
+>  	}
+> @@ -560,7 +570,7 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+>  		err = tsync_works_grow_by(&works, newly_discovered_threads,
+>  					  GFP_KERNEL_ACCOUNT);
+>  		if (err) {
+> -			atomic_set(&shared_ctx.preparation_error, err);
+> +			atomic_cmpxchg(&shared_ctx.preparation_error, 0, err);
+>  			break;
+>  		}
+>  
+> @@ -595,8 +605,8 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+>  				 * In case of interruption, we need to retry
+>  				 * the system call.
+>  				 */
+> -				atomic_set(&shared_ctx.preparation_error,
+> -					   -ERESTARTNOINTR);
+> +				atomic_cmpxchg(&shared_ctx.preparation_error,
+> +					       0, -ERESTARTNOINTR);
+>  
+>  				/*
+>  				 * Opportunistic improvement: try to cancel task
+> @@ -621,9 +631,12 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+>  
+>  	/*
+>  	 * We now have either (a) all sibling threads blocking and in "prepared"
+> -	 * state in the task work, or (b) the preparation error is set. Ask all
+> -	 * threads to commit (or abort).
+> +	 * state in the task work, or (b) the preparation error is set. Decide
+> +	 * and ask all threads to commit (or abort).  A sibling that gets killed
+> +	 * while it waits for this aborts the operation only if it gets there
+> +	 * first.
+>  	 */
+> +	err = atomic_cmpxchg(&shared_ctx.preparation_error, 0, TSYNC_COMMIT);
+>  	complete_all(&shared_ctx.ready_to_commit);
+>  
+>  	/*
+> @@ -635,5 +648,5 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+>  
+>  	tsync_works_release(&works);
+>  	up_write(&current->signal->exec_update_lock);
+> -	return atomic_read(&shared_ctx.preparation_error);
+> +	return err;
+>  }
+> 
+> -- 
+> 2.53.0
+> 
+> 
