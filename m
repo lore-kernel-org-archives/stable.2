@@ -1,70 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636162;
-	b=nC8d1Fx+77RENdiwyQdfPFGJi42xbtoH/8SGRflx/hv7Otqn22yWNigxqW2r+OAMa/V0
-	 OtbL/Y4tsuDfojZMboKtl5G4260xG3Uyfuywae7nYIACt1C9gaGa17W51YaYbNLmsCxwZ
-	 TR7c1a+OekOyO/rHwH25dJxYdXdmy+T/q84Fa8YBXmgcyw73knj/4pf30Y6i/R3LfQ7bW
-	 P97Bk24sRW/f6d6+99njANXBr9G+sjUkFlrQUNaS3yNrUtRUVflHGcUx5i/01iAmZG4/b
-	 ZtLaf/qZU+J3Dyu2eaaoEg2VOVFPp7l1X2Q+ghGYUgizUd7L42MxuRx9Bsk8/r6AdTg==
+	t=1796636186;
+	b=qr9Z4GI8JNHai8d3a3GzGH2Y+LvfTqoRXwdDW7OCFt9c66x5huZqRdNEKv818YeyjsF+
+	 by9pwz77Ey+amk5yXj3XZBq+3R0nZNfzvqqv1OPYDp34Tsu3V4x7mv/m9mNZz4DsC8+KJ
+	 1+V8Cf0pA7DPfFhenezYYp/Gvvg7WiBGF8j169pit1IlgIgkld6418SB6Oqz4l44xlnOX
+	 YHI2vdN7UEN0xJAD4/ZQLBcbP/z4nPHl4OfE6G2ecpGEbfolTWMkNe4oLsExVQy60AjjZ
+	 AjWOaLb8svnPchCQVjRmOhtaYJeTrDegcZx6wvXvURYPloqzjbOrI4RmzsY5W8tjiZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636162;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=h3FGKxK7U4QNyl4mat17X1x34ayeLu0afCodzzuBBUA=;
-	b=l2yhdwCzHFzPQHDDl7Sl9J90pCwqeTQTQFa1g4DQu9JgwR3lon/tKXWsDJXfJa/u1R0I
-	 DzkCEA0eU82igfi5I0/pEQwwjL93uc+gFKyb7F8WOIBl+pYzMI7igwMDdorTD2/fwNH1a
-	 3SM64uzxuVSeqHeyns1SP/UHbCouIYMRJry2RveYbBeyt/svuqrlrDAOFesyEU0ZV8AUy
-	 d9QT+vf6Hgwqgx4J6vY/Rn4UIXO/u2LGzEO2qtr7HJeNEJ2sOKpfKbxkC2XbN4uFjGgTo
-	 lcM47oInYxVWMBGgwIWRvKWaiUCdIe+ZexkUAkhcGGd30Pw1nkBd7vk2JaJT+zA+2Tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636186;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=kSVW71kRO4lIVUj/OBX6STT2Krhk6k+KkCvvNsk4GSU=;
+	b=J7idENT5qbY4FXp8BzdidZJ7j7k9cnmJy2Xzx+hxfeCDs32IviUVLeXeDDjgjNvTevmt
+	 Xl98H20OdWfOIQ6Nc4lRuT9RL1hPgXIwibZeBLsoHLU7f8rPutjm+2VCIB4p8TUU6OgYn
+	 +MKqw/2yMujZDLyNeONQiNZKJIIscM3ve04udGnIHLYaihL4sRR6/PqiB9glp+G4W4IyW
+	 JLYG0S6ZyGihzEYwMzU7VYx85EmC36mlJlGnBcU5G4cf3AvRJcENVc1mhj6n7WtRMWSaL
+	 gFyhoLEt//+WKixxh91jYHnskZlZDyx/F+uQxGNG2t/8cL1A8tYyXj3131gbqXJMc9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=SUMxcx8T;
-	arc=none smtp.remote-ip=188.68.63.102
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xgMQFqGL;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=f7tkTRcm;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C50606A31D;
-	Mon,  7 Dec 2026 09:36:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4C50606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 453A3606A322;
+	Mon,  7 Dec 2026 09:36:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 453A3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=SUMxcx8T
-Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jjcRF4VGZz6TlW;
-	Mon,  7 Dec 2026 10:35:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796636153;
-	bh=IOjovLgPJZ2LNgN/QSG6TnzansbpvspyPP5TZqiF1zs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=SUMxcx8TBg3kRHM/xJRI8Na1nH8rS0YD46Ls9/er7Y9ksG9hAjhnrnPKElOdSSUMo
-	 tM6HKhUrVePwCL/cIakFpcf3n7jlHzv30wbP/KtrOYJ8WfcvZFTJxtuh75yhS/KTqn
-	 7acRkpXgnmRxXtElECaP1wdMBt/uT0Qd30c5tN2fIoXOYsJ+J7Ac16h88kzIIAkX8l
-	 JgBUli/QI618EZyuvYUXjqNuqBwx2dHs26OK1/lgfSogm1rXBz2Fgo43AEH9bpcFk1
-	 1JHtcn+BLmstSlX5qBbL/THYZaPmc1kL3gTqP0NbDCXgRmMwCbfjIm8SJWBWHQrLJA
-	 ucyjftIHgsxOw==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jjcRF3g0Wz4yVM;
-	Mon,  7 Dec 2026 10:35:53 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jjcRD4Hx6z8svZ;
-	Mon,  7 Dec 2026 10:35:52 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 8DB215F9ED;
-	Mon,  7 Dec 2026 10:35:36 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <9831f184-7a57-4c99-8871-79f555389f24@leemhuis.info>
-Date: Mon, 7 Dec 2026 10:35:34 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xgMQFqGL;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=f7tkTRcm
+Date: Mon, 7 Dec 2026 10:36:23 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796636184;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kSVW71kRO4lIVUj/OBX6STT2Krhk6k+KkCvvNsk4GSU=;
+	b=xgMQFqGLeGrqRRu7BhvAJRMoA7UPZxIM5ClA1g7nDLXmW9GzM2FiE+0Hc6CX/90oxk2x5M
+	83my8OCxJkIKw/Zr4xbK5owaSGYMhISKyriWc5xwMybWEkdZAdpoLJobKKtBMVRwn31igv
+	HEl85bORsKz4rJ2QIUaEqa0G37KR3+ys8m2kpdhK+GIM/ul205yXoEmxXs3qYUiMXU1xe6
+	gNYwI84nZSGcLtUFSDQN+rBo64aefStd4b7z+PDL/4f2eZke4VGQpbbPBZTQc5tIqFskH6
+	4pYscKc7nbLl9Zxf2TGGRmxhcld2D3GNL485/CPHFEOtKXSyVdg0HN1oxx5NlQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796636184;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kSVW71kRO4lIVUj/OBX6STT2Krhk6k+KkCvvNsk4GSU=;
+	b=f7tkTRcm1m3TmP3u7YCloJRtLhDrdZVQ/VFKO8zK3uVa4hfLjcdPOaEWcbgD+gtVztD1f2
+	/BarwAsZte3eRLAg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Florent Carli <fcarli@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org,
+	Toshiaki Makita <toshiaki.makita1@gmail.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] veth: disable preemption between the NAPI mark and
+ its wake-up
+Message-ID: <20261207093623.1JEfL_Wn@linutronix.de>
+References: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
+ <20261204092007.CKM9zFQP@linutronix.de>
+ <CAJuRqcAyCDyxi3ijhPvpJQth85BnEzD7PWRcnOtV5FRcxp3L1A@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,49 +88,67 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] md/raid10: far-layout member left with stale data
- after bitmap re-add (6.11+, 6.12.y, 6.18.y)
-To: Eric Hagberg <ehagberg@janestreet.com>, linux-raid@vger.kernel.org,
- Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>,
- stable@vger.kernel.org, regressions@lists.linux.dev
-References: <20261130193139.1401044-1-ehagberg@janestreet.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <20261130193139.1401044-1-ehagberg@janestreet.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179663613713.1582021.8847888696680562239@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 8DB215F9ED
-X-NC-CID: TGHoLj0LUZz9O1CwJx4ygHODVY2e8F+AduczRyNa0dlqqVIjk7c=
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <CAJuRqcAyCDyxi3ijhPvpJQth85BnEzD7PWRcnOtV5FRcxp3L1A@mail.gmail.com>
 
-On 11/30/26 20:31, Eric Hagberg wrote:
->
-> On 6.12.y and 6.18.y, re-adding a member to a RAID10 array with the far
-> layout and an internal bitmap can complete "successfully" ([UU]) while
-> the re-added member still holds stale data for regions written while it
-> was absent. 6.1.y is not affected. This was seen on 2-disk
-> far=2 arrays (NVMe, internal bitmap, 64 MiB bitmap chunk) after a member
-> dropped out and came back; filesystems on the arrays were corrupted and
-> "check" reported non-zero mismatch_cnt.
-
-Thx for the report.
-
+On 2026-12-04 11:38:09 [+0100], Florent Carli wrote:
 > [...]
-> Questions:
-> 
-> 1. Does this analysis look right to you?
-> 2. What is the preferred fix for 6.12.y and 6.18.y: backporting
->    7435b73f05fb together with the patches it depends on, or a smaller
->    targeted fix?
-This is not my area or expertise, but as nobody afaics replied so far
-let me give it a shot FWIW:
+> > I would argue that you shouldn't have a nice-19 task sending packets.
+>=20
+> The nice 19 sender is in the reproducer on purpose: it stands for the
+> traffic we cannot control. Our critical sender runs SCHED_FIFO, but the
+> same host also runs ordinary tasks, and any of them can send ARP, ND or
+> MLD frames that reach the reader's veth. No configuration can make all
+> of them RT.
 
-Usually the stable team prefers to stay close to mainline, so they
-likely prefer "backporting 7435b73f05fb together with the patches it
-depends on". But note the "usually" and "likely": if that would mean
-huge changes then the other option will likely be preferred.
+RV (runtime-verification) should complain here because low prio wakes
+high prio. While this reduces the window, you can still have "low prio
+sender" sends a lot of data and "high prio sender" gets at the back of
+the queue.
+veth is not real hardware. Why not have two interfaces, one for low and
+one for high priority.
 
-Ciao, Thorsten
+=E2=80=A6
+> > With real hardware, the traffic is usually split into high and low
+> > priority. For that NICs provide queues and you can configure them.
+>=20
+> veth has queues as well, and steering the periodic frames to an rx
+> queue of their own would keep the ordinary traffic away from that
+> queue's NAPI. Its producers would still be the tasks that happen to
+> carry these frames, as above. Our setup also has event frames, just as
+> critical, that RT threads send from housekeeping CPUs: there, any
+> ordinary task that leaves a BH section can carry them to veth_xmit().
+
+This part I don't follow.
+
+> On a real NIC, the NAPI of an rx queue is scheduled by that queue's
+> interrupt, from hardirq or from its RT irq thread. On veth, every
+> sender schedules the peer's NAPI at its own priority, and nothing
+> boosts the one that set NAPI_STATE_SCHED.
+
+That is correct, but I would expect the RT on non-RT traffic to be
+separated.
+
+> Without PREEMPT_RT the patch changes nothing, since BH disabled already
+> implies preemption disabled. With PREEMPT_RT the non-preemptible
+> section covers napi_schedule_prep() and the wakeup of the NAPI thread.
+> For v2 I would use preempt_disable_nested(), as
+> Documentation/core-api/real-time/differences.rst suggests for code that
+> relies on BH disabling preemption; it is a no-op without PREEMPT_RT.
+> Would a v2 with the commit message limited to the threaded NAPI case
+> work for you?
+
+Conceptually it looks wrong if the two classes (RT and non-RT) of
+traffic can affect each other. On the other hand it just affects veth
+and is not a class-problem for all drivers. So if this closes the small
+hole, why not.=20
+If it is contained with the nested version then it wouldn't even affect
+!RT traffic. It might yell if there is a preemptible path, I think
+ndo_start_xmit could be preeptible. I'm not entirely sure.
+
+> Thanks,
+> Florent
+
+Sebastian
