@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679418;
-	b=EzXaVREJaXNmInOaVawTmq7I+tnU/eGIhttPnbuVo3uPP+ahRk9vEPssSzPeA259UA5D
-	 oMY2P6yJ/DTYf1phkpmWsKKeOCtAHoQj3dlWCB5ZzBSIC1o+AcsZAhjJcmB6E4dFM8/dt
-	 zWMew7Fva8KQxYHm9yx7KNr944EAlp12g0+2jsSNolmGPl3X5g/pRwh8+2QvKc9wU4gRo
-	 5NL3EUUUuK30IJQKYz13Bac+ebNDHc59o0MnfftEwWf+/N2XVvnhSuCgRHFku5ECvFQ3d
-	 1l5HJNJhHTlORvOH/TO3QqHp6gcWF5TLux4rD4iQCePwPsZtbEQNlzGRVLk2E/qKtRA==
+	t=1796679420;
+	b=t/305XivuahNBH39Oy60doetqsui75bu6adPuIBRgbmpsfW7daTxQ4oswHkW/+VsFDEn
+	 G3R8Q7shtAQ/j6a6/ecUydHdYZ3X51Q/chAE5rPCf9A2+Rii2pxPF/McGb/XDamRo/ewg
+	 g+THnYCoil7U3cuOCz8eoL/YZI8/VubznMP1m+T+/VVa3Pe3eSWCRtrxJ3T1IgnPUuxae
+	 GMkvSe1R1k1RcXzGbZcsJa+RwhERsHrXvydhZQ417NOFmoa2Agwlwkmo0seqO5MBeLAA5
+	 QauhOLTcTgCnLYAuM045NIIl78nxqAbNcyM8xYGYBbvX+XRgYU1XRnsSXgHqPyS9Bgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679420;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DhGYNURhU5jNGwa7YbDPE1zA2cW1jeqUepcFNPHqar8=;
-	b=gl/P3uA+nDrOLSEw9LWjxljk0QF8iKg4CyXCA+l7W0fO5CUiCRNSKq5EBHaSDx0aKGWe
-	 fB4z0T+QBs+iDJsRrGlRHj/+kro+qwlsXKT+7CP1IAtLwOTlvHnU7T+Vud5r/Obg83Xz6
-	 6fi7YXyqoHIgzpabB0NqG0rnTP+/THFb+TZAeWLHciq7l/AKsGkQ31bry6R8jeUV1il+k
-	 dISaBiknu5Iq/APt+glx8JgIE9PZuNNJNb2PtDwvthRhqhDkMO/QwW+MqM4uY6g22K8TI
-	 6CubnhO3xgaY0dEBobxuLHpnzfOwGToB9cTsh9RhbZerxNKaCTVRYrB05Ro8RwcQTwA==
+	bh=KyVfqZbRjaGabBZ5h+OyhVKvoyIyNO8iL8U8VRPQSiQ=;
+	b=4dwugYEpSy5TZvf0sHjd/H6It3gmGFc1NEWQmVA6ON7x/d3Hl4zsfSyIzaoX2tAcwg/g
+	 WWqcOSnTXBhnmoDyxxP9vDCa3OH3bwxcXgCWbAE4G573+rnrVcdmI/GC3FPO5O0hPwXY2
+	 bTq4zUWAHjfL+hjIkBExbCSWOL47ILXYeyPVhecSVnXbVR+mEDIWnG+467e/QQJ0tv54u
+	 SStYLnsQkmvDwqgVR28JBfR2lhcVTbbX1TqpMCMx1d9sRPT9+lXu9xpMzdOpFd1uFEWNP
+	 edmphChCugA+S7QGSQ8a9M3zs/0PhBYGdxhs2vd04Wana1SXCsR1xBoNynkMEHU9E8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P7x3olV9;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hSoegtT1;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45B52606A680
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 21:36:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45B52606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E43606A682
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 21:36:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6E43606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P7x3olV9
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a56e05568aso10043475e9.1
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 13:36:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hSoegtT1
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4af52002471so2294425e9.1
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 13:36:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796679417; x=1797284217; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796679418; x=1797284218; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DhGYNURhU5jNGwa7YbDPE1zA2cW1jeqUepcFNPHqar8=;
-        b=P7x3olV9vhY1zdQy5gnvToXHPoUs8xmwNNTMGYpiKif97YXQELqpmH5c9aZOSOHIHm
-         BMTCTTh9W+JJGdDwBTfpFsZ5OtOQWpqryBWU2EH5MFINeaMl7vRquhiLgSi5XXcxCqB9
-         Eu6oTTF1mjZ6cw+dtjtcLrYa9CAox2LZgy7tisHwbJecIGVW/rZPiFqqZpvhBux402pr
-         2XMD4RWTWSqL5B/y2oGw29gK0Y++yp71pGfZyGDs1rMo8gfom32I4PCVmp88Bkm400wD
-         GyqJl/uiWedY4JehkEbcuiDfeJdISnkffezwJEK3ZS0CUlykOf0I3qrQl9yu06W+d7tU
-         poFg==
+        bh=KyVfqZbRjaGabBZ5h+OyhVKvoyIyNO8iL8U8VRPQSiQ=;
+        b=hSoegtT1UNRKyl6llGZB5p0ue/ecHPpZrDNnasTjFgTR9jyHwkNB6f+hu1CDHkrZ5t
+         X7UB7L+iNMPPvECIZgf817DkxcYzxMdc1gZHJPsc4nh/sRH+6qnwjBVtXgwT1W/68zDv
+         /a3Wz7nPC6LeO/XBcf/N//9fKRHZGTFjacCI7dY8RPqGxjey7W6RN2PvUHlk168OepDe
+         5Rt5cREPkx/ip57DiH5hkKXd9VOErsWN4mVBrbP/mKiqDWkZq3gu3/IQlaB6ddDrKw8P
+         10pTUda9XV08OV0s8x9/Yh+SyqZ73Ui92mHIhgH91GP9gIKpQ9eGxUr3JeycKymF9dYs
+         R+bg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679417; x=1797284217;
+        d=1e100.net; s=20260707; t=1796679418; x=1797284218;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DhGYNURhU5jNGwa7YbDPE1zA2cW1jeqUepcFNPHqar8=;
-        b=YuAv4nIKvjBWFtULIdbsEXLayqlGD3Wjkr6xEzwQJOQ+yRop/RHq2zy/byPXfhzLt7
-         Mpn77Tnn/Q+U422KMYsu/Npmp9allCtsyaXYDq+vlFZfHgUjH1izkIeRZbVx8btSwtbc
-         7l4eCxNTWZgufWP/DPIzRDenjUzZtmIUicLDJSiyVO6CLJmCVKW1zmpB2nWmyr0wi2Cv
-         ak5alV6wHZq6Hd5Uime6NxLT3NSologB9fofG7Nk2FJaHidZjZxKirDb0xCT0VmEDh72
-         xwoSjhOwnSdqCZ85wIiwGqZ6upDPDCEET/H5NVbSdXQnr/2sCxG929hfyaLknjQdlsRA
-         1e+A==
-X-Forwarded-Encrypted: i=1; AL+hErFII6gXSi2bHqAJDDv8winyTdrx18kwdDOttvcbOcliOm2N1Qdfpy1vHtnP3YRA8ElbL8jfWlM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z80vP7sTruwPK1rBs2JHbl/v6Pxm/s7BCd93k+Yg6UFWgBsFlK+
-	4PwA3u4uAqHxIUdZWKEUB3QJOxVTD6+HK/UcO2w1oaWRVYxuD9POgQx+
-X-Gm-Gg: AZFdTZfsgIv6vtFCr+vbJb8XrLU4PbeRFmfqpBt3lsiaLFQzh4DBKM50v/J0kZ6oLOR
-	X3hd8DkXtPFZs5tUdMfEMSo647HX5+cZbi/7XDXHusbAh74gTYLodkcEuerxn3283zrIOB4iK9t
-	XRbcSVQ0GB4kZXnfEGQ6eqgQQlq+3SoJ4jXq68fAHvet1QL2UhzOYb6SQCZGY+RI53o2BmTU9wv
-	sPoYsfTFFmHpKahIimYrHQ6P0+5gmcF1qOOqOfddzyIgCQbR0UUvovWppzuwEWoQ80PCvCuPM77
-	FeyG/fpJMfBCfRsBMp9ZDT4/v83/U5Wd4As3hWV3GwkIsetbTn0tfrK6iduSBiATXUcY5PuZNl/
-	i80y6AKV0rG+EzzMkjxEPz0q6SMrMMeaKknv0JMSsjpDyZo5SUplW9rt4I7QQFXgx6o23TYUctR
-	DoLfLj4gIXC3MT9e9uH6LqDFyrhTUMy0mknNO+TS8BlODlFEI03SuT2vVPL5EFVAO//RlHKBvae
-	e/U/idC1FeWb3CMEL6IIXqmsmNBYUJvjtbKNRaBzfuq7VurgS3ylnLGcHUxyGnmKR2NSYGlX0zx
-	Jl3jl8j3a/Mlk4hLZHYjDXhxZmTwsW2DsGHE/tkhQz6zC6dEILw5aGDbk0+PzjJxmbbI5q/tfhV
-	vZyH074RjltVjYW4iB+GBChMtyaaEbLsZREEaadLUP7EhdQIZXWrz/Qr1Hn5zMvwivKU7H/w2YI
-	BUiJl1+Q==
-X-Received: by 2002:a05:600c:3f18:b0:4bb:bf7e:e264 with SMTP id 5b1f17b1804b1-4bbf10a980fmr173602305e9.2.1796679416455;
-        Mon, 07 Dec 2026 13:36:56 -0800 (PST)
+        bh=KyVfqZbRjaGabBZ5h+OyhVKvoyIyNO8iL8U8VRPQSiQ=;
+        b=byNJ60oxaY3pjwG1oDfFMKFQx+twR+3QuLEAB5IDPffXHYoEqS/fLgdwRYlzniK4w3
+         7NZ9zl5yv0W4E0I7FmGHVGCqK1cVhxAtSNPi8iGG8rCLRN8tDnDZ97mppWlnd3qO39gz
+         yWlBfkxXmArGieYy9guIt8LwgVuOiNPyZ1CFY37+hpgadDOiecUrRSgRMHkhWTzYRWLP
+         wv7uxnpw9AfW6njUx9eASmMXp7oMunLORor1GeIw0717kZmxt/LIEMG//6e2FmutvzmV
+         6yGuT8Z5NuHC+weDj+VcQ+8qkVtOGxBLuspx5ax43BgcvafJQTDGqv0fk4JncN8/dtN0
+         hu8w==
+X-Forwarded-Encrypted: i=1; AL+hErGqjbeoz+KxS4S+1bPe0rsAd9EfJLpehcD6cADKasWT7y5frmrxaezzGIEcW/R1bPnoJEEoIzM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+3OyQ81M0xqmrtAnyoKsl24hMb4akfGT5ot3YE3czWqaE7ebps
+	WlLQjMImaXAY6288melSv7+zhLtH1vIQ+7ByMSJvjHf/DvrRP4BeLLph
+X-Gm-Gg: AZFdTZeKNjhwL7DD+sDmv+df3MRCd8ncPHosemSTf7VeatVU+h3QhRTttnPGQ+7mHj2
+	5uRyusphkrymrSYH3ia4r6iXGDxFUDMhhTKvb10V4MLH2pZnFRK5IR73iK/Urpt6qV0znipfZpj
+	4YAqF9FL7UG2hlBGn/VaB52H7cXjriywn7PoDwCOOXAW+6Q6xZAFFwwKpyVdwfJeWz+ID9bFhbC
+	euH8PChpf2o8/MNt23Wac3+ZO+qgPGMvqPECWK2TKTqqOT6mHBB+DweOcIXzK72b3TgUaB1lMx1
+	QZ/nflwR3aD/ZER0Wa5VAiaeFJP9vQVYN7Pk2JzrCAUHQhrzoYXGXx/lND1fJrDC8LUXwuTc76+
+	qM11inZS504Sz88H8ShHvJ1C4ja99/5f6I0l8Ce6UVmBya6JY05WFyZ7bwOV0LrLg9e9p6QZjX2
+	RKJLYUhcvPnkCDnk63ELi2oKx5NuibHuRkQgrifsQFw9QUGFcVRDFxAhT52D1u59orB54GC8pPB
+	8GGY2WtDdDTR9Y8oepC0N+qQ7Xs0swPnmlmIbkSOS2fK3c6QY5JhZhVEp4uV8kHlPBOfipn9UOF
+	BOYztfPo9Iw0NJvjfuG6f3rhah55OB9vjbitazS4nZoebFdW4TafCRsA3oetIoZn8BPCF+9UYgQ
+	D3ERZWPXIwV07sRJXMnw0R5druf9EM/OONRl9fzOH83Tkhvn01PEmOAXs8u20rsLwG5jqAroGO+
+	HLb2dCVA==
+X-Received: by 2002:a05:600c:5707:b0:4bb:b884:7ec6 with SMTP id 5b1f17b1804b1-4bbf101f084mr121633065e9.0.1796679417946;
+        Mon, 07 Dec 2026 13:36:57 -0800 (PST)
 Received: from L-022584.energy.envision.com (dynamic-077-012-155-244.77.12.pool.telefonica.de. [77.12.155.244])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06b4de3asm17951305e9.0.2026.12.07.13.36.55
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06b4de3asm17951305e9.0.2026.12.07.13.36.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:36:56 -0800 (PST)
+        Mon, 07 Dec 2026 13:36:57 -0800 (PST)
 From: Xin Xie <xiexinet@gmail.com>
 To: netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
@@ -107,10 +107,14 @@ Cc: davem@davemloft.net,
 	lukma@denx.de,
 	fmancera@suse.de,
 	danishanwar@ti.com,
+	syzbot+fbf74291c3b7e753b481@syzkaller.appspotmail.com,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	linux-rt-devel@lists.linux.dev,
 	richardcochran@gmail.com
-Subject: [PATCH net v11 1/3] net: hsr: segment GSO before per-frame forwarding
-Date: Mon,  7 Dec 2026 22:36:49 +0100
-Message-ID: <20261207213652.1989-2-xiexinet@gmail.com>
+Subject: [PATCH net v11 2/3] net: hsr: detect transmit recursion
+Date: Mon,  7 Dec 2026 22:36:50 +0100
+Message-ID: <20261207213652.1989-3-xiexinet@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207213652.1989-1-xiexinet@gmail.com>
 References: <20261207213652.1989-1-xiexinet@gmail.com>
@@ -125,140 +129,160 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-HSR and PRP tag and de-duplicate each wire frame separately. A GSO
-super-packet reaching the forwarding path hides several wire frames,
-which cannot be tagged or numbered per frame. Such skbs come from GRO
-on a member, or from a container or VM attached through veth, tap or
-virtio to a software RedBox.
+Master TX, interlink input and both supervision senders hand each frame
+to the ports with the device's seqnr_lock held, so that the frames leave
+in the order of their sequence numbers. If a port's transmit path leads
+back into an HSR/PRP device in the same call chain, that device takes a
+seqnr_lock while this one is held. The core does not catch it: the HSR
+master is lltx, and one level of nesting is within the transmit
+recursion limit.
 
-Add one forwarding entry, hsr_forward_input(), for master TX and for
-frames received on any port. It segments GSO input outside seqnr_lock,
-and each segment then takes the per-frame forwarding and local delivery
-path of its entry port. Frames from master TX and interlink RX are
-numbered locally and submitted under the lock one at a time, as before;
-the lock is now taken in hsr_forward_frame() instead of in the callers.
-LAN A/B input is not numbered locally and takes no lock.
+syzbot reported this with an HSR device whose slave is a bridge, and
+that bridge has the master of a second HSR device as a port. The first
+device sends its supervision frames with its seqnr_lock held; the
+bridge floods them to the second master, whose hsr_dev_xmit() takes
+the seqnr_lock of that device. Lockdep reports recursive locking of the
+same lock class; the two devices do not deadlock:
 
-Classify by the effective inner protocol with the core's bounded VLAN
-decoder (802.1Q, 802.1AD, nested or accelerated). Drop aggregates with
-inner HSR/PRP or undecodable headers, and IPv4 or IPv6 aggregates whose
-nonzero IP length ends before the skb does, since the trailing bytes
-would become segment payload. GSO_PARTIAL and zero IP lengths are left
-to the segmenter. Aggregates with unreadable fragments, for example
-device memory, are left whole, because segmenting them here would have
-to copy payload that cannot be read; they are not checked and take the
-per-frame path as before, so locally destined ones are still delivered.
-An aggregate that hsr_forward_input() drops is counted once on the
-entry device in the core per-CPU drop counters. Segmentation writes the
-control block, the headers and the L4 checksum, so a still-shared input
-is unshared first, and a head still shared with a clone, for example
-from a packet socket, is copied.
+  WARNING: possible recursive locking detected
+  ...
+   hsr_dev_xmit+0x18a/0x210 net/hsr/hsr_device.c:234
+   ...
+   br_dev_xmit+0x1202/0x1b40
+   ...
+   hsr_forward_skb+0x171c/0x2ac0 net/hsr/hsr_forward.c:728
+   send_hsr_supervision_frame+0x63b/0xcc0 net/hsr/hsr_device.c:351
+   hsr_announce+0x1f8/0x3a0 net/hsr/hsr_device.c:408
 
-Older HSR and PRP senders can pass a whole GSO skb with one tag or one
-RCT, for example over tap or virtio. When the checks above recognize
-such an aggregate, it is now dropped, even if locally destined, instead
-of being delivered. They recognize the tag, and the RCT only behind an
-IPv4 or IPv6 datagram with a nonzero length outside GSO_PARTIAL; they
-do not look at aggregates with unreadable fragments.
+When the frame comes back into the same device, for example through a
+tc redirect from a port's egress to the master, the same lock is taken
+again and the CPU deadlocks.
 
-Remove the NETIF_F_GSO_MASK types from the master's hw_features so the
-core segments local traffic before ndo_start_xmit(). This also holds
-over ports with HSR tag insertion offload, at some cost in performance.
+Mark the locked section in the per-CPU struct netdev_xmit, per task on
+PREEMPT_RT, as the core does for its transmit recursion counter, and
+take seqnr_lock only while the mark is clear. The mark is read and set
+with bottom halves disabled. A frame that arrives while it is set is
+dropped, counted once on its entry device and reported with a
+rate-limited message; userspace can set this up, so there is no WARN.
+LAN A/B input takes no lock and is not affected.
 
-Fixes: f421436a591d ("net/hsr: Add support for the High-availability Seamless Redundancy protocol (HSRv0)")
+The mark is shared by all HSR/PRP devices. While one device is in its
+locked section, any frame arriving at the master TX or interlink input
+of an HSR/PRP device in the same call chain is dropped, whatever
+produced it, for example a frame queued earlier on a qdisc of a second
+master and dequeued in that chain.
+
+Reported-by: syzbot+fbf74291c3b7e753b481@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=fbf74291c3b7e753b481
+Fixes: 06afd2c31d33 ("hsr: Synchronize sending frames to have always incremented outgoing seq nr.")
+Fixes: 430d67bdcb04 ("net: hsr: Use the seqnr lock for frames received via interlink port.")
+Suggested-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Xin Xie <xiexinet@gmail.com>
 ---
 Integration with net-next: Sebastian's pending series "hsr: Allow to
-send packets on specific port and pass the timestamp" (v14) changes
-hsr_forward_skb() to take the requested TX port and a has_hsr_header
-flag, and keeps seqnr_lock in hsr_dev_xmit() and in the interlink path
-of hsr_handle_frame(). With both series:
-- keep his PTP header parsing in hsr_dev_xmit(), then call
-  hsr_forward_input(skb, master, req_tx_port, has_hsr_header) without
-  taking seqnr_lock there;
-- call hsr_forward_input(skb, port, HSR_PT_NONE, false) from
-  hsr_handle_frame(), without the interlink lock;
-- add both arguments to hsr_forward_input() and hsr_forward_frame()
-  and pass them down on every path: a non-GSO skb, an aggregate with
-  unreadable fragments and each segment;
-- keep both include sets in hsr_forward.c.
-A frame with the PTP header is not GSO and takes the single-frame path
-under the lock, as in his series. A readable GSO input with the header
-is classified after the pull: with an HSR header it is dropped like any
-inner HSR/PRP aggregate, otherwise each segment keeps req_tx_port.
+send packets on specific port and pass the timestamp" (v14) keeps
+seqnr_lock in hsr_dev_xmit() and in the interlink path of
+hsr_handle_frame(); with the previous patch's resolution both call
+hsr_forward_input() instead, so this patch has no lock to replace
+there. With both series:
+- in the two supervision senders, keep his four-argument
+  hsr_forward_skb() calls between hsr_seqnr_lock() and
+  hsr_seqnr_unlock();
+- in hsr_forward_frame(), pass req_tx_port and has_hsr_header to
+  hsr_forward_skb() on both paths.
 Checked: on net-next a16891a6c2f7 with his v14 applied, this series with
 the resolution builds without warnings, and on a lockdep kernel
 hsr_ptp.sh, the two tests of patch 3 and the existing hsr selftests
 pass.
 
- net/hsr/hsr_device.c  |   6 +-
- net/hsr/hsr_forward.c | 162 ++++++++++++++++++++++++++++++++++++++++++
- net/hsr/hsr_forward.h |   1 +
- net/hsr/hsr_slave.c   |  12 ++--
- 4 files changed, 169 insertions(+), 12 deletions(-)
+ include/linux/netdevice_xmit.h |  3 ++
+ net/hsr/hsr_device.c           | 18 ++++---
+ net/hsr/hsr_forward.c          | 87 +++++++++++++++++++++++++++-------
+ net/hsr/hsr_forward.h          |  3 ++
+ 4 files changed, 88 insertions(+), 23 deletions(-)
 
+diff --git a/include/linux/netdevice_xmit.h b/include/linux/netdevice_xmit.h
+index 286ae5a6101e..dbfbf5260e51 100644
+--- a/include/linux/netdevice_xmit.h
++++ b/include/linux/netdevice_xmit.h
+@@ -21,6 +21,9 @@ struct netdev_xmit {
+ #if IS_ENABLED(CONFIG_NETFILTER)
+ 	u8 nf_xmit_skb_recursion;
+ #endif
++#if IS_ENABLED(CONFIG_HSR)
++	u8 hsr_xmit_busy;
++#endif
+ };
+ 
+ #endif
 diff --git a/net/hsr/hsr_device.c b/net/hsr/hsr_device.c
-index fc512204600c..2521a72280ac 100644
+index 2521a72280ac..a3c53ef0fc7c 100644
 --- a/net/hsr/hsr_device.c
 +++ b/net/hsr/hsr_device.c
-@@ -232,9 +232,7 @@ static netdev_tx_t hsr_dev_xmit(struct sk_buff *skb, struct net_device *dev)
- 		skb->dev = master->dev;
- 		skb_reset_mac_header(skb);
- 		skb_reset_mac_len(skb);
--		spin_lock_bh(&hsr->seqnr_lock);
--		hsr_forward_skb(skb, master);
+@@ -325,7 +325,10 @@ static void send_hsr_supervision_frame(struct hsr_port *port,
+ 	set_hsr_stag_HSR_ver(hsr_stag, hsr->prot_version);
+ 
+ 	/* From HSRv1 on we have separate supervision sequence numbers. */
+-	spin_lock_bh(&hsr->seqnr_lock);
++	if (!hsr_seqnr_lock(hsr)) {
++		hsr_drop_nested(skb, port);
++		return;
++	}
+ 	if (hsr->prot_version > 0) {
+ 		hsr_stag->sequence_nr = htons(hsr->sup_sequence_nr);
+ 		hsr->sup_sequence_nr++;
+@@ -355,12 +358,12 @@ static void send_hsr_supervision_frame(struct hsr_port *port,
+ 	}
+ 
+ 	if (skb_put_padto(skb, ETH_ZLEN)) {
 -		spin_unlock_bh(&hsr->seqnr_lock);
-+		hsr_forward_input(skb, master);
- 	} else {
- 		dev_core_stats_tx_dropped_inc(dev);
- 		dev_kfree_skb_any(skb);
-@@ -686,7 +684,7 @@ void hsr_dev_setup(struct net_device *dev)
- 	dev->needs_free_netdev = true;
++		hsr_seqnr_unlock(hsr);
+ 		return;
+ 	}
  
- 	dev->hw_features = NETIF_F_SG | NETIF_F_FRAGLIST | NETIF_F_HIGHDMA |
--			   NETIF_F_GSO_MASK | NETIF_F_HW_CSUM |
-+			   NETIF_F_HW_CSUM |
- 			   NETIF_F_HW_VLAN_CTAG_TX |
- 			   NETIF_F_HW_VLAN_CTAG_FILTER;
+ 	hsr_forward_skb(skb, port);
+-	spin_unlock_bh(&hsr->seqnr_lock);
++	hsr_seqnr_unlock(hsr);
+ 	return;
+ }
  
+@@ -396,7 +399,10 @@ static void send_prp_supervision_frame(struct hsr_port *master,
+ 	set_hsr_stag_HSR_ver(hsr_stag, (hsr->prot_version ? 1 : 0));
+ 
+ 	/* From HSRv1 on we have separate supervision sequence numbers. */
+-	spin_lock_bh(&hsr->seqnr_lock);
++	if (!hsr_seqnr_lock(hsr)) {
++		hsr_drop_nested(skb, master);
++		return;
++	}
+ 	hsr_stag->sequence_nr = htons(hsr->sup_sequence_nr);
+ 	hsr->sup_sequence_nr++;
+ 	hsr_stag->tlv.HSR_TLV_type = PRP_TLV_LIFE_CHECK_DD;
+@@ -423,12 +429,12 @@ static void send_prp_supervision_frame(struct hsr_port *master,
+ 	}
+ 
+ 	if (skb_put_padto(skb, ETH_ZLEN)) {
+-		spin_unlock_bh(&hsr->seqnr_lock);
++		hsr_seqnr_unlock(hsr);
+ 		return;
+ 	}
+ 
+ 	hsr_forward_skb(skb, master);
+-	spin_unlock_bh(&hsr->seqnr_lock);
++	hsr_seqnr_unlock(hsr);
+ }
+ 
+ /* Announce (supervision frame) timer function
 diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
-index 44f6d9c83180..de820b8e2100 100644
+index de820b8e2100..2860fb7fcc2e 100644
 --- a/net/hsr/hsr_forward.c
 +++ b/net/hsr/hsr_forward.c
-@@ -12,6 +12,9 @@
- #include <linux/skbuff.h>
- #include <linux/etherdevice.h>
- #include <linux/if_vlan.h>
-+#include <linux/ip.h>
-+#include <linux/ipv6.h>
-+#include <net/gso.h>
- #include "hsr_main.h"
- #include "hsr_framereg.h"
- 
-@@ -794,3 +797,162 @@ void hsr_forward_skb(struct sk_buff *skb, struct hsr_port *port)
- 	port->dev->stats.tx_dropped++;
+@@ -798,6 +798,64 @@ void hsr_forward_skb(struct sk_buff *skb, struct hsr_port *port)
  	kfree_skb(skb);
  }
-+
-+/* Master TX and interlink RX are numbered locally: number and submit
-+ * one frame at a time under seqnr_lock, as before. LAN A/B input
-+ * is not numbered here and needs no lock.
-+ */
-+static void hsr_forward_frame(struct sk_buff *skb, struct hsr_port *port)
-+{
-+	struct hsr_priv *hsr = port->hsr;
-+	bool numbered = port->type == HSR_PT_MASTER ||
-+			port->type == HSR_PT_INTERLINK;
-+
-+	if (numbered)
-+		spin_lock_bh(&hsr->seqnr_lock);
-+	hsr_forward_skb(skb, port);
-+	if (numbered)
-+		spin_unlock_bh(&hsr->seqnr_lock);
-+}
-+
-+/* One count per rejected GSO input on its entry device. */
-+static void hsr_gso_drop_stat(struct hsr_port *port)
+ 
++/* One count per dropped input on its entry device. */
++static void hsr_entry_drop_stat(struct hsr_port *port)
 +{
 +	if (port->type == HSR_PT_MASTER)
 +		dev_core_stats_tx_dropped_inc(port->dev);
@@ -266,174 +290,123 @@ index 44f6d9c83180..de820b8e2100 100644
 +		dev_core_stats_rx_dropped_inc(port->dev);
 +}
 +
-+/* Return the inner EtherType using the core's bounded 802.1Q/802.1AD
-+ * decoder. An accelerated outer tag is metadata, not frame bytes.
++/* seqnr_lock is held while a numbered frame is handed to the ports.
++ * A port's transmit path can lead back into an HSR/PRP device in the
++ * same call chain, for example through a tc redirect. That device
++ * would take a seqnr_lock under this one: its own again, or a second
++ * device's in an order another CPU may take the other way round. Mark
++ * the section per CPU, per task on PREEMPT_RT, and never enter it
++ * twice.
 + */
-+static __be16 hsr_gso_effective_proto(const struct sk_buff *skb, int *l3off)
++static u8 *hsr_xmit_busy(void)
 +{
-+	struct ethhdr eh;
-+	const struct ethhdr *eth;
-+
-+	if (skb_vlan_tag_present(skb) &&
-+	    !eth_type_vlan(skb->vlan_proto))
-+		return 0;
-+
-+	eth = skb_header_pointer(skb, 0, sizeof(eh), &eh);
-+	if (!eth)
-+		return 0;
-+
-+	return __vlan_get_protocol(skb, eth->h_proto, l3off);
++#ifdef CONFIG_PREEMPT_RT
++	return &current->net_xmit.hsr_xmit_busy;
++#else
++	return this_cpu_ptr(&softnet_data.xmit.hsr_xmit_busy);
++#endif
 +}
 +
-+/* Bytes beyond the IP datagram must not become segment payload. Older
-+ * PRP senders can append an RCT to a whole GSO skb. Zero IP lengths and
-+ * GSO_PARTIAL headers do not provide the full aggregate length here.
-+ */
-+static bool hsr_gso_trailing_data(const struct sk_buff *skb, __be16 proto,
-+				  int l3off)
++/* Returns false, without the lock, when called from inside the section. */
++bool hsr_seqnr_lock(struct hsr_priv *hsr)
 +{
-+	unsigned int l3len;
++	u8 *busy;
 +
-+	if (skb_shinfo(skb)->gso_type & SKB_GSO_PARTIAL)
-+		return false;
-+
-+	if (proto == htons(ETH_P_IP)) {
-+		struct iphdr buffer;
-+		const struct iphdr *iph;
-+
-+		iph = skb_header_pointer(skb, l3off, sizeof(buffer), &buffer);
-+		if (!iph)
-+			return true;
-+		l3len = ntohs(iph->tot_len);
-+	} else if (proto == htons(ETH_P_IPV6)) {
-+		struct ipv6hdr buffer;
-+		const struct ipv6hdr *ip6h;
-+
-+		ip6h = skb_header_pointer(skb, l3off, sizeof(buffer), &buffer);
-+		if (!ip6h)
-+			return true;
-+		l3len = ntohs(ip6h->payload_len);
-+		if (l3len)
-+			l3len += sizeof(*ip6h);
-+	} else {
++	local_bh_disable();
++	busy = hsr_xmit_busy();
++	if (unlikely(*busy)) {
++		local_bh_enable();
 +		return false;
 +	}
-+
-+	return l3len && l3off + l3len < skb->len;
++	*busy = 1;
++	spin_lock(&hsr->seqnr_lock);
++	return true;
 +}
 +
-+/* Unfold GSO super-packets before per-frame processing so that each
-+ * wire frame gets its own HSR tag or PRP RCT and sequence number.
-+ * Segmentation runs outside seqnr_lock; each segment then takes the
-+ * per-frame path of its entry port.
-+ */
-+void hsr_forward_input(struct sk_buff *skb, struct hsr_port *port)
++void hsr_seqnr_unlock(struct hsr_priv *hsr)
 +{
-+	struct sk_buff *segs, *next;
-+	__be16 proto;
-+	int l3off;
++	spin_unlock(&hsr->seqnr_lock);
++	*hsr_xmit_busy() = 0;
++	local_bh_enable();
++}
 +
-+	if (likely(!skb_is_gso(skb))) {
-+		hsr_forward_frame(skb, port);
-+		return;
-+	}
-+
-+	/* Segmenting an aggregate with unreadable fragments here would
-+	 * have to copy payload that cannot be read. Pass it on whole:
-+	 * HSR's local delivery does not read the payload, a PRP copy
-+	 * that needs a software RCT cannot be made, and egress is left
-+	 * to the core transmit path.
-+	 */
-+	if (!skb_frags_readable(skb)) {
-+		hsr_forward_frame(skb, port);
-+		return;
-+	}
-+
-+	/* The gate is content-based, not port-based. An aggregate
-+	 * whose effective protocol is ETH_P_HSR or ETH_P_PRP cannot be
-+	 * segmented safely and is dropped, as is any skb whose headers
-+	 * cannot be read. Ordinary VLAN GSO (802.1Q/802.1AD at any
-+	 * reachable tag depth, accelerated or in-band) is classified to
-+	 * its inner protocol through the core VLAN decoder and segmented
-+	 * like plain input. With NETIF_F_HW_HSR_TAG_RM the lower has
-+	 * already stripped the tag, so such aggregates arrive plain.
-+	 */
-+	proto = hsr_gso_effective_proto(skb, &l3off);
-+	if (!proto)
-+		goto drop;
-+	if (proto == htons(ETH_P_HSR) || proto == htons(ETH_P_PRP))
-+		goto drop;
-+	if (hsr_gso_trailing_data(skb, proto, l3off))
-+		goto drop;
-+
-+	/* Segmentation writes skb->cb, header metadata and the L4
-+	 * checksum in the head: work on a private skb if the input is
-+	 * still shared, and on a private head if a clone (for example
-+	 * from a packet socket) still shares it.
-+	 */
-+	skb = skb_share_check(skb, GFP_ATOMIC);
-+	if (!skb) {
-+		hsr_gso_drop_stat(port);
-+		return;
-+	}
-+	if (skb_cow_head(skb, 0))
-+		goto drop;
-+
-+	/* features = 0 requests full software segmentation into single
-+	 * wire frames; tx_path is true only for locally generated
-+	 * traffic on the master.
-+	 */
-+	segs = __skb_gso_segment(skb, 0, port->type == HSR_PT_MASTER, 0);
-+	if (IS_ERR_OR_NULL(segs))
-+		goto drop;
-+
-+	consume_skb(skb);
-+	skb_list_walk_safe(segs, segs, next) {
-+		skb_mark_not_on_list(segs);
-+		hsr_forward_frame(segs, port);
-+	}
-+	return;
-+
-+drop:
-+	hsr_gso_drop_stat(port);
++/* Free a frame refused by hsr_seqnr_lock(); one count on its entry device. */
++void hsr_drop_nested(struct sk_buff *skb, struct hsr_port *port)
++{
++	net_warn_ratelimited("%s: frame re-entered HSR/PRP transmit, dropped\n",
++			     netdev_name(port->dev));
++	hsr_entry_drop_stat(port);
 +	kfree_skb(skb);
 +}
++
+ /* Master TX and interlink RX are numbered locally: number and submit
+  * one frame at a time under seqnr_lock, as before. LAN A/B input
+  * is not numbered here and needs no lock.
+@@ -805,23 +863,18 @@ void hsr_forward_skb(struct sk_buff *skb, struct hsr_port *port)
+ static void hsr_forward_frame(struct sk_buff *skb, struct hsr_port *port)
+ {
+ 	struct hsr_priv *hsr = port->hsr;
+-	bool numbered = port->type == HSR_PT_MASTER ||
+-			port->type == HSR_PT_INTERLINK;
+ 
+-	if (numbered)
+-		spin_lock_bh(&hsr->seqnr_lock);
+-	hsr_forward_skb(skb, port);
+-	if (numbered)
+-		spin_unlock_bh(&hsr->seqnr_lock);
+-}
++	if (port->type != HSR_PT_MASTER && port->type != HSR_PT_INTERLINK) {
++		hsr_forward_skb(skb, port);
++		return;
++	}
+ 
+-/* One count per rejected GSO input on its entry device. */
+-static void hsr_gso_drop_stat(struct hsr_port *port)
+-{
+-	if (port->type == HSR_PT_MASTER)
+-		dev_core_stats_tx_dropped_inc(port->dev);
+-	else
+-		dev_core_stats_rx_dropped_inc(port->dev);
++	if (!hsr_seqnr_lock(hsr)) {
++		hsr_drop_nested(skb, port);
++		return;
++	}
++	hsr_forward_skb(skb, port);
++	hsr_seqnr_unlock(hsr);
+ }
+ 
+ /* Return the inner EtherType using the core's bounded 802.1Q/802.1AD
+@@ -931,7 +984,7 @@ void hsr_forward_input(struct sk_buff *skb, struct hsr_port *port)
+ 	 */
+ 	skb = skb_share_check(skb, GFP_ATOMIC);
+ 	if (!skb) {
+-		hsr_gso_drop_stat(port);
++		hsr_entry_drop_stat(port);
+ 		return;
+ 	}
+ 	if (skb_cow_head(skb, 0))
+@@ -953,6 +1006,6 @@ void hsr_forward_input(struct sk_buff *skb, struct hsr_port *port)
+ 	return;
+ 
+ drop:
+-	hsr_gso_drop_stat(port);
++	hsr_entry_drop_stat(port);
+ 	kfree_skb(skb);
+ }
 diff --git a/net/hsr/hsr_forward.h b/net/hsr/hsr_forward.h
-index 206636750b30..ec08c4330259 100644
+index ec08c4330259..a7f041eea60a 100644
 --- a/net/hsr/hsr_forward.h
 +++ b/net/hsr/hsr_forward.h
-@@ -14,6 +14,7 @@
- #include "hsr_main.h"
+@@ -15,6 +15,9 @@
  
  void hsr_forward_skb(struct sk_buff *skb, struct hsr_port *port);
-+void hsr_forward_input(struct sk_buff *skb, struct hsr_port *port);
+ void hsr_forward_input(struct sk_buff *skb, struct hsr_port *port);
++bool hsr_seqnr_lock(struct hsr_priv *hsr);
++void hsr_seqnr_unlock(struct hsr_priv *hsr);
++void hsr_drop_nested(struct sk_buff *skb, struct hsr_port *port);
  struct sk_buff *prp_create_tagged_frame(struct hsr_frame_info *frame,
  					struct hsr_port *port);
  struct sk_buff *hsr_create_tagged_frame(struct hsr_frame_info *frame,
-diff --git a/net/hsr/hsr_slave.c b/net/hsr/hsr_slave.c
-index a546f70f9cc8..3611c820e9a5 100644
---- a/net/hsr/hsr_slave.c
-+++ b/net/hsr/hsr_slave.c
-@@ -74,15 +74,11 @@ static rx_handler_result_t hsr_handle_frame(struct sk_buff **pskb)
- 	skb_reset_mac_len(skb);
- 
- 	/* Only the frames received over the interlink port will assign a
--	 * sequence number and require synchronisation vs other sender.
-+	 * sequence number and require synchronisation vs other sender;
-+	 * hsr_forward_input() takes seqnr_lock for them, one frame at a
-+	 * time.
- 	 */
--	if (port->type == HSR_PT_INTERLINK) {
--		spin_lock_bh(&hsr->seqnr_lock);
--		hsr_forward_skb(skb, port);
--		spin_unlock_bh(&hsr->seqnr_lock);
--	} else {
--		hsr_forward_skb(skb, port);
--	}
-+	hsr_forward_input(skb, port);
- 
- finish_consume:
- 	return RX_HANDLER_CONSUMED;
 -- 
 2.53.0
 
