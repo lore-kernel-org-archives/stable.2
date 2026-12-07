@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653034;
-	b=gxxzhiQl8s178whGIgi4t4HU+0kvWwZEob//dhk5bG7MROj+6AxnFSpuBAKrBIuA44rn
-	 BGg+LTYkPrT4dAB/SZcPm10idDzd1UJXVFH+mDq/wjvTFh9oLkrxqcHwyTBOMKAt7S+lP
-	 Q5Jep5UJkGltYmh70JJZMI3l5Sg492Lcto8yuzc5h9mFUqL/ylzVE4gAkbek+c0DdMEBF
-	 MQDq6vygfY7elLiod2JJwXEwrEVl7sl6HlbrXplhDJaU44reRbVI3h2/fGdlTyeZdwreR
-	 mGqcAGUkVLqBnRHvmkjIc3dFRzuKaZnWjJVzRphkgZFXEGNb0IqYDjGoQtiX/uAcigw==
+	t=1796653037;
+	b=UDZEY2nz8b6lpj2RJ5HuopfO6dPdh8b+dDV5czvu8HW0TcjWSvqfnFofRhGWMifqZVdp
+	 +zoyzEgRw1aXpQeZ2n0E250hsYv2spXwPa2lV+8IJeiYE4d9QUy4E3s/HyzyeAAOsA63R
+	 ZodfKWhvTxjEL2SU3nB5uKVig6B3FZIfA4CQjpIgOEXaaacbPplnlTv1OZWVSApfJ5QZb
+	 8zb76Ok8X5A7KtBbk5KHqn5lCDpBmTKKAZrLjViASBlfjVjk5cFMrAmhBnwnl0Kyf9awG
+	 0lX2Pfczy1YPMyIlT/IQOJROSW/e8+nx7J9/VKMPYgNVFedltfpCm22FXXAYd7GcLfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653034;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=R7FeUf9fNuDN69J54WHB/1IJnmfMjQOKpux75uORjGg=;
-	b=gJuEgrxOK6qAPk1Y2hpAT5OnMCRpndBtaLVROCHpKsKJcYMzPrETWgqWITn58N2kXL5+
-	 lRsSc9ImRPQBWSaFctFFCi3H8LMD/bnCBafe3YtoLvc+22TwRnvOcAj2mLkt9m2ZLm/cx
-	 rpQ9w2c2zTA4XRfq1mbZFRblTW1TqA/FSN+8ui+5P/uRr5KRx4cQ+QY3m1OlMPS+7E8GO
-	 y8FPe2o8yMqix3b1n68Zc8eElTSklvjlcURWM5cX7C6ejgtSU+txi/LVa1Hcw5AoiIDbF
-	 rtfGVuTNaURHtJseDe+WWoq60/k2h9Pq1vPlK5TnkRDUBlb2z/KPbjqfqoPlQoPGiKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653037;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ziPYML1Ysxyw+PnMxM3z3MVoiuUX/vcPz096bWt1Ydg=;
+	b=DlrDj8JoqvHGzwR6/KqsRguRKDODTONf2yAO9HMger9FobQgyDfFWUiocwOzWch0saH+
+	 6fAwnbFwPLllM/Oy/YyiLJ4uHaBzVUBQ8DWlX1RW4KGuhzkbG/8ZoBPSpNsOLJ7R/x+/5
+	 iYMZBL4h4JaXfxVK0lUVPUP6o2tO9awe9nh4xDAHrFO2xBUQiYomSn/E4J7L1pKFJso40
+	 x4PFCRSoEU1crDYBA5EfyMZUok2B1WF8jkY8ePERGz/fX5Kj6bID6OsvONrzU4jx9lA7D
+	 AAeI39lc6dZlLm/X4I0vV7L7Pm/XTKGImf4OjrbUgYXVYK7PD3Ze3jQ/jaYMWhPpEkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KfualrwN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cloudlinux.com;
+	spf=pass smtp.mailfrom=cloudlinux.com;
+	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=DZYvBHcK;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B795606A321
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 14:17:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 661A3606A31F
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 14:17:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 661A3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KfualrwN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9761F00A17;
-	Mon,  7 Dec 2026 14:17:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796653034;
-	bh=R7FeUf9fNuDN69J54WHB/1IJnmfMjQOKpux75uORjGg=;
-	h=Subject:To:Cc:From:Date;
-	b=KfualrwNQs3iUCZqhtgB9lq5qz1uVNiTeS8fbv7HXMyIrkU040mOX+I9y9UVCIjEm
-	 SO7BBlAqCjoKzIACBTnLWNkveFR2OMkfGeMTMI2JPWC2393wH+WukcQrro4JFVm5jx
-	 4In5FPLT5YG0CFpIhcECeY3LEElClMmOZBFUVqsg=
-Subject: FAILED: patch "[PATCH] mm/hugetlb: fix mremap() racing with page migration" failed to apply to 6.1-stable tree
-To: david@kernel.org,4ncienth@gmail.com,ackerleytng@google.com,agordeev@linux.ibm.com,airlied@redhat.com,akpm@linux-foundation.org,aneesh.kumar@kernel.org,apw@canonical.com,arnd@arndb.de,baolin.wang@linux.alibaba.com,borntraeger@linux.ibm.com,corbet@lwn.net,gor@linux.ibm.com,gourry@gourry.net,hca@linux.ibm.com,hughd@google.com,jgg@ziepe.ca,josef@toxicpanda.com,kraxel@redhat.com,leitao@debian.org,liam@infradead.org,linmiaohe@huawei.com,ljs@kernel.org,luojiajun3@huawei.com,mason@kernel.org,mgorman@suse.de,mhocko@suse.com,muchun.song@linux.dev,nao.horiguchi@gmail.com,npiggin@gmail.com,osalvador@kernel.org,osalvador@suse.de,peterx@redhat.com,peterz@infradead.org,rdunlap@infradead.org,riel@surriel.com,rppt@kernel.org,skhan@linuxfoundation.org,stable@vger.kernel.org,surenb@google.com,svens@linux.ibm.com,vbabka@kernel.org,vivek.kasireddy@intel.com,will@kernel.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 23:17:11 +0900
-Message-ID: <2026120710-mahogany-unveiling-8292@gregkh>
+	dkim=pass (2048-bit key) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=DZYvBHcK
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b40f4d4b5dso1553644a91.1
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 06:17:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudlinux.com; s=google; t=1796653037; x=1797257837; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ziPYML1Ysxyw+PnMxM3z3MVoiuUX/vcPz096bWt1Ydg=;
+        b=DZYvBHcKx778rfFiHXQUaCpX35ZZeapb0m+aHD9zzW263PMoKNxXmIr+tSWsM87PkC
+         qCsDF1LZCXYEMsU1SToEEc5HB1gS1BcZ5k1qfG/YrsGSsFdWqS6rcbDuqrNIH3r2hNMy
+         W7EXPR3+sr0U4vBuD4UN2W4pizSUpnaK8MqGG3puSGFrAojpijHoby2T+KpIR2HDzLCj
+         CkjVIL5eDdM718YgEmbEsF8JPk7D5Kdy+6h1DjohrvAxF+E/2c2oLEbJIIDL+34MtZol
+         O0xYQtn/F54maunkboMBaZgfxPQo0y9TbX+KYhzRtftr9eBBAa0Obytfwz0VzStgb5wJ
+         G6oA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796653037; x=1797257837;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ziPYML1Ysxyw+PnMxM3z3MVoiuUX/vcPz096bWt1Ydg=;
+        b=kNxuBkPwiKnFd2S8iO0xsRTzXU+ERfOWnYoZsVA28KBGfEXCT24db6l94Q0gsLdgSX
+         fSC2QuXs/rKxaZ0954E1HaF5fLMwc38NYo6WmixG/CE/UASZIGaDAVccZWPSbYaMXKuo
+         i8DvbBKsIzmi35B1wBATUf+biLFzYbVIeLQeZ0d0hAf5t4+a1Rjjdu3Wex4iTsk2DdX8
+         HgHlK7JR2nn7w1HbObs053eq0zjKwdFiS9kIcyK6ZpO82BeiOqsfeFnvY1/hQULofFmm
+         T75lN0oU6LB7X+tYhBsk6xipVXNgquGBU7yrKBZfYzilXPCtY8K5lAoQfm3pPZXUzmEI
+         Q+Gg==
+X-Forwarded-Encrypted: i=1; AL+hErHSKupefEhyYBfVVieEHezcBrXXZH2o4uLhd/fvJ4dDLIDaQ7SPVdvwVTiUy4xH1mOu5R7Hocs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJfcbKGk2IlyHzGuBx+gq7ZaMxnI5e2tJDRQKfTZb+MluD1A23
+	5hvAvO/iTU7DmPV4bn5MsOf2A9+R2m/9QgyUJ9Xq5aCaqAOwvSi2vaQ4oKrF7WvywiE=
+X-Gm-Gg: AZFdTZecs55TXRFP0jpk0YugJxSSAeg/ROzBKD8tecbW0Kvv5oQE1oBMpQAvLp2k+8w
+	U6iU33CuUZhl5rCiJ0OvHMZw4sYx4GU8sm7kj/Smx8U0L+VmSalFdM7Vxc55GJdnclJtRXbu5kB
+	U823lowACvGt/QAAeO2hXa8gd4liXXUL3jVpKucbMDAtql30tWjzB/JLnen7mzBHe81YEGkWcNt
+	oGs4ezznQhXd0Tzx2mRdDSTgE16HJQNtVK0zltu5rgSmVLtBJpjP2OO9HOq9Mbm40eYqnESsx74
+	zTt1acpcOznRJCSg4MTCkBm84VUuyTxlppkGvpebrsfLBcaxdxc1Em6NygumET0fhrtXfHK4V60
+	cdo+ZH2+cH0t6cxTkaMi6a3Kik9bCUro4doCBiSsJM1IIvV2n9mjM52ysCi9YPwj0xR1B4tp943
+	vCweTsxX1b8HKzOqw0Or83rSdJ1ha9wA4NPIk9lf4yBdeY5WY0A2iH98y8wyjJ7/bFT3vUzcu/0
+	/DFkkADCj5HM5Sr3TYEb4wRCB130EkcZ8RXehcImL5nnhenmOPyz6ouwObxHNA3nRv5LQSqRcdp
+	9RSUQX779e8KnDGKHfV1/746g5jtX9oiBKjzZVWIDhKFgooy6l+V5+p68nk4
+X-Received: by 2002:a17:90b:5607:b0:3ad:5c64:c7a0 with SMTP id 98e67ed59e1d1-3b5e064cb69mr9849513a91.38.1796653036635;
+        Mon, 07 Dec 2026 06:17:16 -0800 (PST)
+Received: from rmustafin-laptop ([118.69.61.65])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d11sm22889307a91.6.2026.12.07.06.17.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:17:16 -0800 (PST)
+From: Rustam Mustafin <rmustafin@cloudlinux.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Rustam Mustafin <rmustafin@cloudlinux.com>,
+	stable@vger.kernel.org
+Subject: [PATCH ipsec v3] xfrm: use the frame's own socket in the too big checks
+Date: Mon,  7 Dec 2026 21:17:07 +0700
+Message-ID: <20261207141707.927138-1-rmustafin@cloudlinux.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,174 +104,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
+__xfrm6_output() decides how to report a too big frame by looking at
+its sk argument, but xfrm_local_error() reports to skb->sk and
+dereferences it unchecked.  The two differ for a UDP tunnel: vxlan,
+geneve and other udp_tunnel6_xmit_skb() users pass the tunnel socket as
+sk, while a frame they forward has no skb->sk.  When such a frame takes
+an IPv6 tunnel mode xfrm bundle and exceeds its MTU, xfrm_local_error()
+oopses:
 
-The patch below does not apply to the 6.1-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+  Oops: general protection fault, probably for non-canonical address
+  0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
+  KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
+  RIP: 0010:xfrm_local_error+0x92/0x190
+  Call Trace:
+   <IRQ>
+   xfrm6_output+0x599/0xae0
+   udp_tunnel6_xmit_skb+0x713/0xd90
+   vxlan_xmit_one+0x1ebc/0x3490
+   vxlan_xmit+0x1369/0x6540
+   dev_hard_start_xmit+0xe3/0x5b0
+   __dev_queue_xmit+0x18e7/0x3550
+   ip6_output+0x360/0xec0
+   ip6_forward+0x1573/0x35c0
 
-To reproduce the conflict and resubmit, you may use the following commands:
+Commit 1620c88887b1 ("xfrm: Fix the usage of skb->sk") changed both the
+IPV6_DONTFRAG test and the local error test from skb->sk to sk.  Test
+skb_to_full_sk(skb) in both, as xfrm6_tunnel_check_size() does.
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
-git checkout FETCH_HEAD
-git cherry-pick -x 39e0ae8bf7291d0ab46b2323acb927dd132ce6ca
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120710-mahogany-unveiling-8292@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+A frame without a socket then goes to ip6_fragment(), which sends an
+ICMPv6 Packet Too Big, also when the tunnel socket sets IPV6_DONTFRAG,
+where it was dropped silently.  For callers that pass a NULL sk, such as
+ip6_tunnel, the error goes to skb->sk again, as before 1620c88887b1, and
+a request or timewait socket that vrf passes as sk is no longer read as
+a full socket.
 
-Possible dependencies:
+Found by an AI code review agent. Reproduced on an unmodified kernel
+under KASAN with a frame forwarded through vxlan over an IPv6 ESP
+tunnel, and verified in virtme-ng; the xfrm selftests pass.
 
+Fixes: 1620c88887b1 ("xfrm: Fix the usage of skb->sk")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rustam Mustafin <rmustafin@cloudlinux.com>
+---
 
+Notes:
+    Assisted by Claude Opus 5.5 (claude-opus-5-5).
+    
+    v3: add how the bug was found
+    v2: https://lore.kernel.org/all/20261123104236.4179425-1-rmustafin@cloudlinux.com/
+    v2: also use skb_to_full_sk(skb) for the IPV6_DONTFRAG test, as the
+    review of v1 suggested; drop the code comment.
+    v1: https://lore.kernel.org/all/20261114125552.1319352-1-rmustafin@cloudlinux.com/
+    
+    Tested with KASAN on 7e1392a42ea2: a frame forwarded through vxlan over
+    IPv6 ESP oopses without the patch and not with it.  Through ip6ip6 over
+    the same ESP tunnel, a too big frame is dropped as before; ping now gets
+    EMSGSIZE on its error queue instead of a Packet Too Big.
+    
+    Not touched here:
+    - iptfs_is_too_big() has the same mismatch (IPv6 oops, IPv4 silent drop);
+      it was pointed out in two reviews:
+      https://lore.kernel.org/all/20260908224856.1591189-1-kuba@kernel.org/
+      https://lore.kernel.org/all/179369310739.488856.16665150928122536725@kernel.org/
+    - skb_to_full_sk() can read a freed listener when a bpf syncookie request
+      socket is redirected and queued; the bpf_sk_assign series handles it:
+      https://lore.kernel.org/all/20261119142231.2612515-2-razor@blackwall.org/
 
-thanks,
+ net/ipv6/xfrm6_output.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 39e0ae8bf7291d0ab46b2323acb927dd132ce6ca Mon Sep 17 00:00:00 2001
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Mon, 16 Nov 2026 19:29:27 +0100
-Subject: [PATCH] mm/hugetlb: fix mremap() racing with page migration
-
-Migration of anon hugetlb folios walks the anon_vma, so the file's
-i_mmap_rwsem does not serialize it against move_hugetlb_page_tables().
-
-There are various issues with that. Most importantly, move_huge_pte()
-releases both page table locks before the TLB is flushed. Migration can
-then find the destination entry and finish migration, reusing the old
-folio while the TLB still has entries cached.
-
-Hold the anon_vma write lock across the move and the final TLB flush.
-This also prevents concurrent rmap walks from missing entries moved
-during rollback.
-
-When we must allocate a destination page table, flush the TLB before
-dropping the anon_vma lock, then reacquire it after allocation.
-
-Dropping the lock only works around lockdep: hugetlb folios are not
-reclaimed or migrated by allocation compaction, but their anon_vmas
-share the lock class used by ordinary anonymous memory. Having a
-separate lock class for hugetlb's anon_vma (like already done for
-i_mmap_rwsem via hugetlbfs_i_mmap_rwsem_key) requires more thought.
-
-There is a concern that this can block page migration of anonymous
-folios quite a while ... which is not really different to what happens
-to page-cache folios today. If ever a problem, we can temporarily
-release the lock.
-
-So let's keep it simple for now.
-
-It is a shame that hugetlb has to implement everything core-mm implements
-in a different way that just screams for problems.
-
-Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-6-4dd9e94ea9ac@kernel.org
-Fixes: 550a7d60bd5e ("mm, hugepages: add mremap() support for hugepage backed vma")
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Acked-by: Muchun Song <muchun.song@linux.dev>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-  Link: https://lore.kernel.org/179490494079.482102.4618915344813254218.b4-reply@b4
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Mel Gorman <mgorman@suse.de>
-Cc: Andy Whitcroft <apw@canonical.com>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Rik van Riel <riel@surriel.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
-Cc: Dave Airlie <airlied@redhat.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Breno Leitao <leitao@debian.org>
-Cc: Will Deacon <will@kernel.org>
-Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Heiko Carstens <hca@linux.ibm.com>
-Cc: Vasily Gorbik <gor@linux.ibm.com>
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
-Cc: Sven Schnelle <svens@linux.ibm.com>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: Daehyeon Ko <4ncienth@gmail.com>
-Cc: luojiajun <luojiajun3@huawei.com>
-Cc: Ackerley Tng <ackerleytng@google.com>
-Cc: <stable@vger.kernel.org>
-
- mm/hugetlb.c |   21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
-
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index ce9c8e57b8e5..bf1d0474034e 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -5204,6 +5204,7 @@ unsigned long move_hugetlb_page_tables(struct vm_area_struct *vma,
- {
- 	struct hstate *h = hstate_vma(vma);
- 	struct address_space *mapping = vma->vm_file->f_mapping;
-+	struct anon_vma *anon_vma = vma->anon_vma;
- 	unsigned long sz = huge_page_size(h);
- 	struct mm_struct *mm = vma->vm_mm;
- 	unsigned long old_end = old_addr + len;
-@@ -5227,6 +5228,8 @@ unsigned long move_hugetlb_page_tables(struct vm_area_struct *vma,
- 	/* Prevent race with file truncation */
- 	hugetlb_vma_lock_write(vma);
- 	i_mmap_lock_write(mapping);
-+	if (anon_vma)
-+		anon_vma_lock_write(anon_vma);
- 	for (; old_addr < old_end; old_addr += sz, new_addr += sz) {
- 		const unsigned long offset_to_last_entry =
- 			(old_addr | last_addr_mask) - old_addr;
-@@ -5266,7 +5269,20 @@ unsigned long move_hugetlb_page_tables(struct vm_area_struct *vma,
- 			continue;
- 		}
+diff --git a/net/ipv6/xfrm6_output.c b/net/ipv6/xfrm6_output.c
+index 44b221a09a0c..d38311645908 100644
+--- a/net/ipv6/xfrm6_output.c
++++ b/net/ipv6/xfrm6_output.c
+@@ -88,14 +88,14 @@ static int __xfrm6_output(struct net *net, struct sock *sk, struct sk_buff *skb)
  
--		dst_pte = huge_pte_alloc(mm, new_vma, new_addr, sz);
-+		dst_pte = hugetlb_walk(new_vma, new_addr, sz);
-+		if (!dst_pte) {
-+			/*
-+			 * We can allocate memory under anon_vma lock with hugetlb,
-+			 * but lockdep does not know about that. So for now we simply
-+			 * flush the TLB and temporarily drop the lock.
-+			 */
-+			tlb_flush_mmu_tlbonly(&tlb);
-+			if (anon_vma)
-+				anon_vma_unlock_write(anon_vma);
-+			dst_pte = huge_pte_alloc(mm, new_vma, new_addr, sz);
-+			if (anon_vma)
-+				anon_vma_lock_write(anon_vma);
-+		}
- 		if (!dst_pte)
- 			break;
+ 	toobig = skb->len > mtu && !skb_is_gso(skb);
  
-@@ -5274,7 +5290,10 @@ unsigned long move_hugetlb_page_tables(struct vm_area_struct *vma,
- 		tlb_remove_huge_tlb_entry(h, &tlb, src_pte, old_addr);
- 	}
- 
-+	/* Flush pending moves before allowing migration to walk the entries. */
- 	tlb_flush_mmu_tlbonly(&tlb);
-+	if (anon_vma)
-+		anon_vma_unlock_write(anon_vma);
- 	huge_pmd_unshare_flush(&tlb, vma);
- 
- 	mmu_notifier_invalidate_range_end(&range);
+-	if (toobig && xfrm6_local_dontfrag(sk)) {
++	if (toobig && xfrm6_local_dontfrag(skb_to_full_sk(skb))) {
+ 		xfrm6_local_rxpmtu(skb, mtu);
+ 		kfree_skb(skb);
+ 		return -EMSGSIZE;
+ 	} else if (toobig && xfrm6_noneed_fragment(skb)) {
+ 		skb->ignore_df = 1;
+ 		goto skip_frag;
+-	} else if (!skb->ignore_df && toobig && sk) {
++	} else if (!skb->ignore_df && toobig && skb_to_full_sk(skb)) {
+ 		xfrm_local_error(skb, mtu);
+ 		kfree_skb(skb);
+ 		return -EMSGSIZE;
+-- 
+2.52.0
 
