@@ -1,89 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681476;
-	b=Vfmp9iZ8oJcxyqNfdsW0oH5gA4u58J/DXiZ7zPziuCtgWPxW8+tMNGNCw1cGi2+FlIlJ
-	 IHaZilqwkriWk2QbJ2+Q0YJobFfDHCS0NZzMmFGfK++yp0Wjm5gtk9Xw395djbaRZEtMn
-	 vHa44sSRD/2GGQrOBelYZP1wjeMta1lULNI+4rCk4/K2rnJQZtygxPLTS6UFJErbgqkjQ
-	 fZP6TcGOqJtM91wiX2QVkhzf2JKkqNkMhdxj+1FVckq6MY1RtC7TLFaIr/2wPKRyJQurp
-	 w7xb5a/n7sz2VY5wYLWUdYfjR+VC+/Bndol6lpMaFDdTGrQfEhclc0vqU50u4XOYu6Q==
+	t=1796681555;
+	b=n6rl3x0gCbsFT4NKNixNpucV0rjWzWsRWIxOAWHq4zhurtWuwlo+w+oKDVRiuxc+mphP
+	 eGh1VnL9nGqLAuVrPmoQSFo0hovJfbvWI3iE7E6gzl/BWFkZnWgVHYncrblY0ms4dEHGn
+	 zSV4pDMFOneztgbicWxVCmIauFKUJ1Re8lYiO+UP/0iKEx185a1IZp+rTIae8cPtPY6r7
+	 ZVGUpAbqqjtcLdK4YyCVveUAKvhUCsmWO58/O7fhxu1tJoqUepyQXBMKhWKc4CN0KpFr7
+	 ISEFIC2lQ8VBioEWTTGyYiBiA8+JD2NEZlXvv7YDBXz1tFyztLktl7iHn8+T71xOehg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681476;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=tk8fnKhGlk6CwHJzxlr29axS5Jxgu0Mrc1+RKqyS+2k=;
-	b=ZzTNxZ/jgzrOtAUzvUgxAfZwZXSIDVWBFBr+1g7lGD2ndfyBJsrRJsKDHY+ggDUyYabg
-	 jhk5vWhKAecgMfTkgBhEnOLyCVoFutgmNTKly5ClOcj5KBOPh/6uPq+6q3aZ9r23VGRaU
-	 4y/hQ/QF6V6fBC8mE8Lp0U3n2VQzDyahkx5Vqf8TbUY4oEwKSwVwDg4IALgo0v5/VfHlD
-	 IqWoglWjgOEPA/x8Xom/cae2aoHUseKOG8qJoDdL8y3MO8g3yY0E3+3Lb+OSv0jO94HgU
-	 jvq/YYUiN5nkdLygC6DIsVK92O6Mio2oMtVU9WD3FGXtA/oHVPX3KqLrn8rEgAp8ZUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681555;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3N8/AxAmSRyhS6KaZMWx5jKoOX/4VYRPb2Jk2GLv2As=;
+	b=BqjqF0g0Mtsu76BHYmU28fQ8Ijb16K1dc0dZboxFeq9zFHxOiEB515/Oq+P6iHpBjTlq
+	 w7OvyYLU/8NV10L+SMs6onQXzNtMwPvBqzeb92ThFc8UUDV9r4GsH2YXbLmjcN7q+RGuF
+	 N3Bb+J3/ZG7dtZgY9fwy3JRh1EQFt7Y9912afOffID59EcclLNGVpxfQfoCkgyI7seUkj
+	 pRfBf4ZbimlGXl42YuF77ZKVXSDo2QLI3Ek4xCIpwsK95pxrxmNL5QWyf1ZS3KmtGd+jC
+	 k/Lpb7bP6leU2P8szvGWA6d8bHDwj0j5Whqqz4Sdv7/Y3u28JThxVsnThQdfbdVpt5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=udYMiCX7;
-	arc=none smtp.remote-ip=209.85.161.42
-Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1YQIu6g;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DBA1606A6AE
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 22:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DBA1606A6AE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4F8C606A31D;
+	Mon,  7 Dec 2026 22:12:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=udYMiCX7
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-6ddef424972so3360696eaf.3
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 14:11:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796681475; x=1797286275; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tk8fnKhGlk6CwHJzxlr29axS5Jxgu0Mrc1+RKqyS+2k=;
-        b=udYMiCX7fpUa36IfjaZ9tzEiDlLeHns5NMwErtit1FH5PKGYdeFCQySrfbZDbAQ0FS
-         vzlRVyKe8QEtd84c96xOMmUCcqVf4PaK3U82G/i93Cg/AJep+tUtzlMrCIcLmd/qwyUV
-         Yg37Mi7MEdYBYxupIq/V/VInYvvc8TdC5z2CT2TJ/viYbv13Kmcz+t4vfyoam5u8jHhC
-         41yPG53uWSg5W8/mb6gyGW0U0zItN4cC9GgrDyn4m4ElcUsnKIVUHjrVXexrMaKWK97e
-         5qPi6OxMVc/+QxersuwT2d/H8c8jZlWCjcCn53p/1bqt1O29XJJRw4k7mljI0IAjvSil
-         WD7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681475; x=1797286275;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tk8fnKhGlk6CwHJzxlr29axS5Jxgu0Mrc1+RKqyS+2k=;
-        b=XPk7SGCeUoVRlUudCL3jeeYyfYrT0gWMt5xM2o8u2V8jqFk+qVlPJrjgUZgLzQ1Vbk
-         0QkwkLCLFx2Yn45dVstxqLW7xwgPUhV+0UiGaKxNexeRy5ZGvKoEF8dfF6EGAdemeS//
-         cGEH5gIWr6TUEkNKFSx0xFscNawn29Ndwe0MTS7rPYC8F4qtDD4SrbRD0htmtqGhViw2
-         qNwuGyb82mhTO5xkLVcaa5Mr+gGNlvcAxdh4MI1GnqKwBay0SY6mvfytUcsi78D9K0Wi
-         HvXAU7v+6sF6uNsoHBdPi/9a/2VjxvsTcs0ZxcpEoyFhzlK4vJmW1xy29lsgi6QHEYUf
-         OJ7A==
-X-Forwarded-Encrypted: i=1; AL+hErElEbxoQjUCliedaPiIHKTxkPtms8NRGNWjmtLX5OKsAEbrXheXQhnQK0aQEgWp92bKAfk1rLo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9boLo73qTMoN/bBXUIjmY/JtNWaXuMrmKPAEAtnyTeEs2D+l/8
-	zDyn+t+fIM2I9rBAbTmF7Jb/yFFez67GZGCE4R7T9krgIHJQrZ+AJ5tg
-X-Gm-Gg: AZFdTZd3J0SOtAM0wOPixdExAhwS1sZY+eswkJM2ZBY8w4/ek9Os0AAytWX9BwllEsM
-	PNMC8u836n+IOpQrJeadrXYVutge1EIK8mE94C/7nU7iNu34ejwdnHGmmwDzywX1UfFAmmjKuk0
-	IeAj9ErrXq8ZTvLmg/BCB1tgGbArBy0G5qZpRRSIr9wrnnLpdmbZHEkRlTzDSHffYrCZMscfN2B
-	9d15C8vBO+IoJCTS0DTGEKkYnMjd4bA6/hPQIZI78GCqkXTH+f/cKWBHeJYa9TcdclzLHYJEQxO
-	6YzzSneBwptSdw/Wcu1qUibE8Y/H1pxcDatK0EZCsSI49x7S3gLYSUB9dwWWS3FpTe+XoNY31nQ
-	6VEuU5AQn7UxvRMS8jzcVUusDeTBoWHbfCrGtdMlNyUKdCA6S7M9TcPPj/yiWe0Qa0IysW3nO0Q
-	m1ORjpEHO0lIECGrgrgw/q0jihrvWSNwY6NSLxboKa2LM7vZLDU3W1xYgah2Thj5zawkBvLSSF0
-	f0ECo07Kg/CYvOdzSLOnhuGa8QJVvHnech7Th9+yeqYoGG6m+Wx1sEhC95mwOdiLmYoVXsXHVdC
-	v/ITw6Vzc29c6M80KNNPy7b/7nTR1XNz3Kf7YlwaqsZcpXJrvXigqay3hV/PbwQyfd0wRX7xCGY
-	02tckhzL5jRedZwUJuG+FKX9ONfZcIr7PD5ruHSmbyvwO5hFKpkSsbhdyMlx/z2O91yMBnP/faf
-	JMB9MFuBdxEHRNijs3ZF0qWedMpNxkoVVe2xfRrh0d7G3wTQ2UDq57WOw=
-X-Received: by 2002:a05:6820:f003:b0:71b:cd75:ea0b with SMTP id 006d021491bc7-71bf1acf6bdmr9714598eaf.5.1796681475157;
-        Mon, 07 Dec 2026 14:11:15 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313e75sm11751763a34.18.2026.12.07.14.11.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 14:11:14 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 07 Dec 2026 15:11:02 -0700
-Subject: [PATCH v4 2/7] nvmem: core: bound sysfs reads to the cell contents
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1YQIu6g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEF8C1F00936;
+	Mon,  7 Dec 2026 22:12:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796681555;
+	bh=3N8/AxAmSRyhS6KaZMWx5jKoOX/4VYRPb2Jk2GLv2As=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=B1YQIu6gwE9MLbsyP2SvTSF1sTqppwgVsIMx3K0kG35WUQpYnjtaqGVoeHi6h3DDD
+	 iLYuRpAxoOo/MtmQa745byIYO5jlcG2pFPi0HWUv7nd1yllcDwjL5x5A47IGExW4Y5
+	 HSj4jxGBiJiGVFTEKNWoG+vTSq0e1e/2L1ym3FeMJswSU4ks5r06z+7B21oWzLrmKU
+	 ff50e4KTI2kVIkBHqDz/uCp4ydzXsYNJUIpqCDXRRQN5YLFIUNL8wWEFe0XdweSbFS
+	 otZx0l5AQbKapIhPIqvNu0Z3XOgM/01DTGlW6oBHazyEq0A3s6stMgVfJzfrF10S/r
+	 A3/ZydkE1mm1w==
+Date: Mon, 7 Dec 2026 22:12:33 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>, 
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>
+Cc: kernel-team@meta.com, linux-mm@kvack.org, cgroups@vger.kernel.org, 
+	stable@vger.kernel.org, Chris Down <chris@chrisdown.name>
+Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
+ reparenting for all zones
+Message-ID: <axctWWujs0DKWQF4@thinkstation>
+References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,92 +65,130 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-submit-nvmem-provider-lifetime-v1-v4-2-97f75ffaee6d@gmail.com>
-References: <20261207-submit-nvmem-provider-lifetime-v1-v4-0-97f75ffaee6d@gmail.com>
-In-Reply-To: <20261207-submit-nvmem-provider-lifetime-v1-v4-0-97f75ffaee6d@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
- Michael Walle <mwalle@kernel.org>, 
- =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
- Michael Walle <michael@walle.cc>, Linus Walleij <linusw@kernel.org>, 
- Khouloud Touil <ktouil@baylibre.com>, Bartosz Golaszewski <brgl@kernel.org>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Paul Cercueil <paul@crapouillou.net>, linux-kernel@vger.kernel.org, 
- linux-mtd@lists.infradead.org, James Hilliard <james.hilliard1@gmail.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
 
-A U-Boot environment variable with an empty value can expose a
-zero-length NVMEM cell. For a binary attribute with size zero, sysfs
-leaves the read bounds to the driver. At a nonzero offset the cell
-reader subtracts the offset from zero and can copy beyond the buffer
-instead of returning EOF.
+On Mon, Dec 07, 2026 at 09:07:25PM +0000, Harry Yoo (Meta) wrote:
+> When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
+> updates after memcg reparenting") made the MGLRU page table walker apply
+> its deltas to the first non-dying memcg to make sure they are not lost
+> on a child memcg whose memory might have been reparented already.
+> 
+> This implies that the parent of a dying memcg may have inconsistent
+> lrugen->nr_pages[] until the child is reparented. The deltas are applied
+> to the parent first, and then the child's folios and nr_pages[] are
+> moved to the parent at memcg offlining, so the stats become consistent
+> again.
+> 
+> However, if either 1) MGLRU is turned off or 2) all memory of a zone is
+> offlined while the child memcg waits for offlining with its deltas
+> already applied to the parent, nr_pages[] stay inconsistent and will
+> never recover. This also leads to inconsistent Active/Inactive LRU stats.
+> 
+> This shows up as a warning in lru_gen_exit_memcg() when freeing the
+> child (it triggers even when MGLRU is off) due to a non-zero value
+> in lrugen->nr_pages[]:
+> 
+>   WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
+>   Workqueue: cgroup_free css_free_rwork_fn
+>   RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
+>   Call Trace:
+>    <TASK>
+>    mem_cgroup_css_free+0xc0/0x190
+>    css_free_rwork_fn+0x121/0xfa0
+>    process_one_work+0x98b/0x18b0
+>    worker_thread+0x4e6/0xdb0
+>    kthread+0x314/0x3f0
+>    ret_from_fork+0x5dc/0x770
+> 
+> Split __lru_gen_reparent_memcg() into __lru_gen_reparent_folios() and
+> __lru_gen_reparent_size(), and add lru_gen_reparent_size() to move only
+> the sizes. Move nr_pages[] during reparenting even when MGLRU is turned
+> off at runtime.
+> 
+> As pointed out by Sashiko [1], walk all zones (not just managed ones)
+> during reparenting. This means __lru_gen_reparent_folios() will now go
+> through all zones, but the reparenting path should not be frequent
+> enough for that to matter in practice.
+> 
+> Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
+> Cc: stable@vger.kernel.org
+> Link: https://lore.kernel.org/linux-mm/sashiko-outbox-253315@kernel.org [1]
+> Reviewed-by: Chris Down <chris@chrisdown.name>
+> Tested-by: Chris Down <chris@chrisdown.name>
+> Acked-by: Kairui Song <kasong@tencent.com>
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> ---
+> This was found while testing Kairui's MGLRU-FG v8 series. The series did
+> not introduce the problem but patch 7 made it much easier to reproduce
+> the problem as it exposes a new path (folio_mark_accessed()) to the race.
+> ---
+>
+> Changes in v2:
+> - Skip gens with zero nr_pages in __lru_gen_reparent_size() (Qi Zheng)
+> - Walk all zones instead of managed ones only when moving nr_pages[] (Sashiko)
+>   - I was able to reproduce the issue (quite artificially by inserting
+>     delays) without disabling MGLRU and confirmed it's fixed by this patch.
+> - Collect tags (Chris Down, Kairui Song)
+> - Link to v1: https://patch.msgid.link/20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org
 
-Use memory_read_from_buffer() to check the offset before subtracting it
-and limit each read to the remaining bytes. Return EOF for an empty
-cell without reading the provider.
+Now Sashiko looks happy, good.
 
-Fixes: 0331c611949f ("nvmem: core: Expose cells through sysfs")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/nvmem/core.c | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+I'm bit less happy because I feel like I'm overcomplicating the fix to
+optimize things prematurely.
 
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index 6f51805deced..fa00a03f6534 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -20,6 +20,7 @@
- #include <linux/gpio/consumer.h>
- #include <linux/of.h>
- #include <linux/slab.h>
-+#include <linux/string.h>
+This should do the job.
+Or did I finally lose my mind?
+
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index ec5acc3f8303..5f067a8e7e42 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -313,6 +313,8 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
+ 			lru_gen_reparent_memcg(memcg, parent, nid);
+ 		} else {
+ 			lru_reparent_memcg(memcg, parent, nid);
++			/* MGLRU may have left nr_pages[] behind */
++			lru_gen_reparent_memcg(memcg, parent, nid);
+ 		}
  
- #include "internals.h"
+ 		objcg = __memcg_reparent_objcgs(memcg, parent, nid);
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index a44cdbb30569..26f05db685c9 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4772,13 +4772,18 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec
  
-@@ -369,8 +370,12 @@ static ssize_t nvmem_cell_attr_read(struct file *filp, struct kobject *kobj,
- {
- 	struct nvmem_cell_entry *entry;
- 	struct nvmem_cell *cell = NULL;
--	size_t cell_sz, read_len;
-+	size_t cell_sz;
- 	void *content;
-+	ssize_t ret;
+ 	for (gen = 0; gen < MAX_NR_GENS; gen++) {
+ 		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
+-		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
+-		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
++		int child_lru_active, parent_lru_active;
+ 
+ 		/* Assuming that child pages are colder than parent pages */
+ 		list_splice_tail_init(&child_lrugen->folios[gen][type][zone],
+ 				      &parent_lrugen->folios[gen][type][zone]);
+ 
++		if (!nr_pages)
++			continue;
 +
-+	if (!attr->size)
-+		return 0;
++		child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
++		parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
++
+ 		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
+ 		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
+ 			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
+@@ -4800,7 +4805,7 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
+ 	child_lruvec = get_lruvec(memcg, nid);
+ 	parent_lruvec = get_lruvec(parent, nid);
  
- 	entry = attr->private;
- 	cell = nvmem_create_cell(entry, entry->name, 0);
-@@ -382,19 +387,18 @@ static ssize_t nvmem_cell_attr_read(struct file *filp, struct kobject *kobj,
- 
- 	content = nvmem_cell_read(cell, &cell_sz);
- 	if (IS_ERR(content)) {
--		read_len = PTR_ERR(content);
-+		ret = PTR_ERR(content);
- 		goto destroy_cell;
- 	}
- 
--	read_len = min_t(unsigned int, cell_sz - pos, count);
--	memcpy(buf, content + pos, read_len);
-+	ret = memory_read_from_buffer(buf, count, &pos, content, cell_sz);
- 	kfree(content);
- 
- destroy_cell:
- 	kfree_const(cell->id);
- 	kfree(cell);
- 
--	return read_len;
-+	return ret;
- }
- 
- /* default read/write permissions */
+-	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
++	for (zid = 0; zid < MAX_NR_ZONES; zid++)
+ 		for (type = 0; type < ANON_AND_FILE; type++)
+ 			__lru_gen_reparent_memcg(child_lruvec, parent_lruvec, zid, type);
+
 
 -- 
-2.53.0
-
+Cheers,
+Harry / Hyeonggon
