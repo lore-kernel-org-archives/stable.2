@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612453;
-	b=1k8sEgNziDDc0bbZ1cb6qsJMZ23wbJEOHY7pIXZqzBeRsonVKHpswuhVIbSZJ226TIMP
-	 u1a5nOmt2RGsYWRkTiH/n6QgfAYkX2RW+zIKgPLNOdG82TTyPGkA8FTLppQv4a8fD49WV
-	 yXuIBchV9no+pf8g52BxPyzf0pjg8/2pPYQ19Ab9YMgUB8NYVhSiYYsM2IHzO40luaJkI
-	 6tid0fK+dr/IHl6wBMv8D2+y/uSwbvpaO4Jyr+1f7uwuMwfsD1JeZhcOHyDSsCh5Zhzg0
-	 Tb6b5yTJOTyCS4Rl+USA6PmRDfO/vlYAQrRgXtltZpAzD9kYaJLCM/4iLDVsdEldMWA==
+	t=1796612456;
+	b=OvLK9ff7U7sstJkUN7ztj7rbP/xZHLUNMqGdH31PT++Fuhp4WPF4WFi9BWVGgo6VFlju
+	 hEYpn5qCr6o/rLgG3OC56JEK5xss/8qOkcKAsrKSZaAJIjGmgQMH2Gm88vxXBBEwAyAi1
+	 iq2jc9kxfFMgz6gtkDF7hb5OszQQ9qMDKEL8eo+O7DgVfe/4Nd7VUBDUxp1vvFILvofHf
+	 6O6ObUlNJ9mY8PNhILJqxo2z3sw369pb2UTYd6gOxlEnEvdssALxaXAFsMdg0QmrDbYW0
+	 JlsVTHUPct7nA/1VJTtwKQaWLbYeMls9QFl2BdS1A4WwTN+CNnOPjs8wAf5sNLUZE2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612456;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=X7Duga7hERvR6+CDtHePhNAaDJhX3BZx8FNdRdBfL5Y=;
-	b=fThb0+0g7j+/5yuNjaUVOWJnnWjwveShFhayJAOvzNx0W5z7QSzd7hAOL1TV3F/owGgQ
-	 yiAyFmSvLiyduSZeKT5dpqs59dgBpBsUnzdG4mV3WdFxLf83Wk0uJH7B0PDUkqstJP9EE
-	 Aau8O8ELFXkI4OtTTeoYtBEo6Ou2dhCgApz68yxLc8Y3KXemzmZfMp9g+i5sn0IVHelTw
-	 JpRYo3cO3vnmro1YKnkPh5IdRjUngFoEiLjJyrIYNH1Vr3Gn4obz1sENzBXrrCK65taR3
-	 io+10yNeU8d+XB7VFD+BWcqicCuyQs865L6otT8Vnv/gPOzQqKRTZBkWgHbGSr1GfqA==
+	bh=Rh2/KaBXKd1WWVlQFM7lt/FsPVjRGvgE9Jyy/Af6nN8=;
+	b=Q+zIJ08zb05jNjGgRaRHKxTTX+ZUzDlFl/Ab4B+X3ER4bz4sfJSvtt+RFn+H5S+Yhqkd
+	 kQEfEIhnChSh5Xw/CdoVHcRyo+4spLztM9i3IciycfqWRI7YZ00371L9VjEzijeuFI4Ws
+	 Apy5bnrjwZt59z/qeiaW17AeK6LHONoqvtKKJfOqzd61k6N7wCfEtlV6SKAqzPb87LoVo
+	 iUP1gVIoN+DOQJ9555kS32GBfZMDRir+u53wx2jS1tN1FY86SyzKa3eWlk4yfUnezsdIG
+	 f1ODCVJEVCElhvs7kfVhHe43XWTvIjOmq18kDOGJmbyHiVaaCYt/gVwXILuVcUMcTqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D2Qe+AaM;
-	arc=none smtp.remote-ip=209.85.128.169
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HKVqcJMj;
+	arc=none smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6077B606A31F
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 03:00:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6077B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBCC1606A31F
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 03:00:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBCC1606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D2Qe+AaM
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b5f67966adso24129347b3.3
-        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 19:00:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HKVqcJMj
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b5f67966adso24129627b3.3
+        for <stable@vger.kernel.org>; Sun, 06 Dec 2026 19:00:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796612452; x=1797217252; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=X7Duga7hERvR6+CDtHePhNAaDJhX3BZx8FNdRdBfL5Y=;
-        b=D2Qe+AaMLu2NZL6j/6NJgB8MgQ5cMkJAcO/8Z4j3EDfjf3Nu72R83PMkFJ6qLHPVe4
-         eJioOw1+KMqkyCyXE6jvlMwHFW6fqZl2DS7SgGFKgez7eW7fRyu1uUk+GJrRIp1WwUv5
-         5DN5MgDjQ0gLfrvcwj1hGKs6KFX2GGTi6REypck60LTFEmvX7qH7ayj94VG0GFbMkW8y
-         A1Qo5sT8Ul0ptnWKYtEZ35d9Wvef34HYNsUvJyGQuCZYW8RC+zcWd+b3JeYX6eAUVXqm
-         PTO5m0iIS1ry/gbcTefSprStapGpFVyJvuE3jpF3PWyCUS6LSmBEEJ6OpkOGDS279DHy
-         Z7UA==
+        d=gmail.com; s=20260707; t=1796612455; x=1797217255; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Rh2/KaBXKd1WWVlQFM7lt/FsPVjRGvgE9Jyy/Af6nN8=;
+        b=HKVqcJMjooRkx0HrNf1q3PeIy2Q342Vz45BLovYiLyxYia5UCVMq4zsftpu+CS2mvE
+         IP5llGXBJmxnLiK9qRBu0nFJdXhd3Y3IlOuQ2xulDsYSaBae1Kx+jhOsDDyEvsj7MFR4
+         Keus8pwKTuCThfbRt01oWb4kZMDgPiOmG/C30lpLDlFsSlg4NLjinZycEgQ/dL9U7g7x
+         GfBeEyzCb7veAZbBzQmoi8ISOVShE5NuFPjuz9qdEbAIpcch1ALJAcLGrmEerMOudo2D
+         kxQZe5c4ACiL73ON5MuzcVPgyXMjtkIzN1xOywhhL0aBYu5lddyRwuqBL9bmiMq0fGj0
+         tPww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612452; x=1797217252;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=X7Duga7hERvR6+CDtHePhNAaDJhX3BZx8FNdRdBfL5Y=;
-        b=KmOqQbL1GxXcmt6OSNex5ezCaMyDbjc/xT0PxVzEBaTreMtfqlUB6EPV6AszmAsQ5P
-         9nZqHZ4gt9/4XSkrm0rF/KgIXR0NzGaix2YlgpuQ/sJ/wKPe2+rAkft9jWX86jHC2bqA
-         aEO77BKGWvOpKP8XoEnSIilMBcfFIPapdSgNZJlnVdqks9E32ysYUCsiS+mV3GS9pD5E
-         fWCKJyWMkBNovzmeGR2wqctMpb/jD7QMB0Tgi/GK0OGWT823Y/hb2WYeN64hL4F9bPpr
-         urReIZkhHDy7zBdjUNGD318jN53mWWLYIV+xWJoF1vEjWY75FUksyH387tMuPriqQ97D
-         SZ7A==
-X-Forwarded-Encrypted: i=1; AL+hErEdEHIBuc5BMyAlxMKkIkFpkkySgD2mI4WTF2VBJr8seItFXhZyruekCWrSrbj3hg4uBJVMxow=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1qNqTGDkEXipYgg0J4UVvkuiW/KpHQFoWLX5IOESW/gFufiFF
-	2PpuA/fen1/Tzh/2NoGnyfeFaom70+AxpVtXOOzjrl6Kh/H1xV2/BrPk
-X-Gm-Gg: AZFdTZchio3vmlHFIR49vqmGbRsjxDtS8T45UQoWEqEFGQLPqEMObd4uEl3URd1+i9O
-	V1r/PiDXLClW8r1lMBTrR06dc68kpdIhORQSQg7icMg/cngq//fGK9uPdcBw/JpsNsyzgeSSkTb
-	JWdtZ/B83VhvJQYJgp8SJ+lL/Vij0SRISYxOJXBvZnT5ZWLJb9lwtgQqkFAd78vUX7VtfXoVAZR
-	KTUZuVcixKzUmXRz0bqOOkXNud0xoWU9bIM3ONK4wIZhrcIOb+0YMGsbvjzXHB2BQoyLQe7Fnd/
-	mkAcC7TLucHX/VVrS7WGlQ8ie1Mg0eVrW7gah4wX7CcutstV/iceeutKpMn9nZyN80EwGcfgDXa
-	aYQ9vsieq/5v3LGA9syCE1zsfVcwq/VIMRFp0B5SfISi88fVa4zDEefJha7aqhf59s8CNTXjPBN
-	tYo29bp+ccOOhZHZjfui9XRgAKQX7Vc8UZv8mZ5TsHSkHY/Qp0BEgseFl8g04yOdEbyq5r9MN0b
-	hpYTscv4modZuEKFxF1eL/GNi2FAB5Gs6licjcJtqKeDnwVYK2X437sWTRRaffN89717fJrV6Vs
-	U5/OaxJ05aUtT0UGldpei2nsgJ96q+nU5c78lON7RQrnd+69HEGhwpNe1DtC9PewBa37XHS6c98
-	KUAmd24F4czfb6ByjcP5CikYqY7NlL7VkzZnzze/y3A==
-X-Received: by 2002:a05:690c:c96:b0:8b3:1fab:fbdc with SMTP id 00721157ae682-8b660de5d2dmr41404287b3.64.1796612452157;
-        Sun, 06 Dec 2026 19:00:52 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796612455; x=1797217255;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Rh2/KaBXKd1WWVlQFM7lt/FsPVjRGvgE9Jyy/Af6nN8=;
+        b=nwMFG6OEzal4QtURw8T4YnSCX0Faur2/iYtqJrrbSH1emBu6INua1yHgE5T72j8PrD
+         8CslJlpAuQZHEJxPCBghUdAP5Pzgn4j6LqS8MWXtqRdoQBPP8oZ3itu8oGnEm9DG0NAL
+         FcM4LNw3nzZi+m7KQFToYEFxHJtpxkwPU6w4QhkT2iGU1Cr4xBUxteLFBSs1Z+S/se0c
+         onyptGP/4lHOt3PpTTaX5QVrh9SNWUxmP7bLNNgV1TlrTh7JMsqXioYEPURSub7su805
+         kcUKg08fWvr/LtJj2hp/KeERkZmdKbUh4HqUe2Bt8eslHQAGuHAZUlDftefyKTcenHYm
+         PYEA==
+X-Forwarded-Encrypted: i=1; AL+hErGEX1I0h0l4bAiCg8CPar1qUYEHov8fgxP9fU86XAw+io05zxtY8N24I5O34IqyMi2bH345iWs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFTJIDWh0sUvDAVnx8m/GXyRh3/eQhViY++x6CAnMltRH9h4S8j
+	S+Q42OEP+Ao9W7XX0TnFgJsj4H9zLr0pzRDG39MFDwa8flAe5m8yzEdb
+X-Gm-Gg: AZFdTZfbBHjtUreLEweuSzQDLZ084Td0QxYwgUpIL8Goy3SuhKDlqFxTQR6DIyKUf8y
+	Bbng8dDZb079y5c2YSRm8vUtdSM8nrBciDSnm9xGSbv7FGOm4pLczrgvZm+7dv7PzPQvSwJUfm3
+	7SIlAFKFYpNggWc5jAr8zTCZg6FoXnfwImuGo65DBO436bxZTd2KFgElnRwAsamQQ/vF3Za0Umz
+	T5uxhTcd25j10gGYH5DOeXbPjYF5mYNH0DnDHmPBbFqik8j3B1tlRJE5xLkbis79GCClyn+fyi/
+	8s5UZ9qnnpP+RD6wbXdM4E5xKaMu6J9pLKDhc7qXnjFDdA1Hq+Dlwy/B67Ss1esvCCrwy6TUrSB
+	3pAQJjYIkLfNgoK/M6rLE1YJPhbNJvRGkWn/xwxFI94IR7gFnBvlQEUszP/2J4XmbFc/qKBBbWk
+	0IV5ezQcegFS3On2No7uF2sr8Z/cpr81w8eUvPwAnonO+ATzLUCqK2re3lT9dhv4ZC+FgfX6XM0
+	ON2SrL+tebeAMbOt9r3ZPKY53r4zrd4q4dNl3KVHaS7kOx5+TyS0JZBSEE6+bwwNpx8w14p+oDL
+	jsqB8vNSAj62r85TvOqLJNezbiYMOxNzxXwakNQXxQGy7Nt+C2yN6LHT6v4bkokXNPcrq97BMdT
+	DVsIuaIhIQfhe74O9T7m4I5XQEfHrerVp2DQa/rqSCw==
+X-Received: by 2002:a05:690c:592:b0:8b4:d9d2:df93 with SMTP id 00721157ae682-8b660677c30mr47805207b3.24.1796612454680;
+        Sun, 06 Dec 2026 19:00:54 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660e12321sm39271827b3.44.2026.12.06.19.00.51
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d85f8esm40883927b3.27.2026.12.06.19.00.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:00:51 -0800 (PST)
+        Sun, 06 Dec 2026 19:00:53 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Subject: [PATCH 0/2] drm/nouveau/tmr: fix the PTIMER rate on pre-NV41
- PowerPC Macs
-Date: Sun, 06 Dec 2026 22:00:50 -0500
-Message-Id: <20261206-nouveau-nv04-ptimer-v1-0-15ec82782c51@gmail.com>
+Date: Sun, 06 Dec 2026 22:00:51 -0500
+Subject: [PATCH 1/2] drm/nouveau/tmr: derive the NV04-NV36 PTIMER rate from
+ NVCLK
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,10 +96,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrB1IhqaiVyldxDi2UzBKYoIg3
- r1Rl2/x/w6Rg3CErtohcJYosy/QdQXua/2HUYZiIEVPralBP6fMNqHP6oHLKhMH1IpM0w+uNWS
- glEvgUbbr+nrfjqn/sVvPFRzHH3R4Z6h3AAAA
-X-Change-ID: 20261127-nouveau-nv04-ptimer-10257bdc9525
+Message-Id: <20261206-nouveau-nv04-ptimer-v1-1-15ec82782c51@gmail.com>
+References: <20261206-nouveau-nv04-ptimer-v1-0-15ec82782c51@gmail.com>
+In-Reply-To: <20261206-nouveau-nv04-ptimer-v1-0-15ec82782c51@gmail.com>
 To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
@@ -107,43 +106,123 @@ To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
 Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
  Matt Turner <mattst88@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1186; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=8+gu2kYItUZqwcrOoow9HLGSUElBr5qS2nckHgtGGl8=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLLFFJNEHEzYDrjlyzap7rcOsDb7Y5yvta5nsuPJbLNnh
- gk/9/h2fGRhEONimCmmyBK3XpFlVtuOpT6npX/BzGFlAhkiLdLAAAQsDHy5iXmlRjpGeqbahnqG
- QIaOUTxETo9BI7O4uDS1SDetoMghL78ksSQzP69YL78gNa8gvUAvLTOtJCMjv6g4FWiEXl5qiam
- ro5uRoYGJpaOFmZOFo6mJs7OToZObo6Ozq5ORpbmJgbOlo4mrpTkDF6cAzDVpuxn+u1xR/MchcF
- xE7LGq88MbIQybxI5H7ivIeKk/w5p9956FpYwMM58rH5rW9MjgstzrA5P9nsp77Pzud0+hp/G3D
- EvZkmP8bAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3613; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=1/G8veSBqf9QXygu2zXZPzaxfJUptxWNMp8zuluc01Q=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLLFFJPEki5unL1Zruig+Fydl6r+W1j1s43vJwdbMC16H
+ CMhMXdpx0cWBjEuhpliiixx6xVZZrXtWOpzWvoXzBxWJpAh0iINDEDAwsCXm5hXaqRjpGeqbahn
+ CGToGMVD5PQYNDKLi0tTi3TTCooc8vJLEksy8/OK9fILUvMK0gv00jLTSjIy8ouKU4FG6OWllpi
+ 6OroZGRqYWDpamDlZOJqaODs7GTq5OTo6uzoZWZqbGDhbOpq4WpozcHEKwFzDP5mR4fJtS/Mkb2
+ a5lqUq90LXxOpKskxd2LhEbcrDCa2npvxTfs/IsErHj19Ha4KJDPPKeYkVEh4fU92TNmqfz9v6v
+ 12FMbScEQA=
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-Apple's Open Firmware leaves the PTIMER NUMERATOR/DENOMINATOR at 1/1,
-and nv04_timer_init() keeps whatever firmware programmed because it
-does not know NVCLK. On PowerPC Macs with NV04-NV36 GPUs, GPU
-timestamps therefore run several times too fast (8.35x on an NV34 iMac
-G4), breaking GL timer queries. This has been broken since v3.7, when
-the port to nvkm disabled the NVCLK calibration.
+Before NV41, PTIMER is clocked by NVCLK. Commit 591b06d73bb8
+("drm/nouveau/tmr: calibrate for ns timestamps on init") programmed
+NUMERATOR/DENOMINATOR from it, but commit 5a5c7432bbbd
+("drm/nouveau/timer: port to subdev interfaces") disabled that path,
+and since then nv04_timer_init() has kept whatever the firmware set. A
+PC VBIOS sets them up, but Apple's Open Firmware leaves both at 1, so
+on PowerPC Macs PTIMER advances 32 ns per NVCLK cycle instead of per
+32 ns.
 
-Patch 1 decodes NVCLK from NVPLL and programs the divider from it.
-Patch 2 corrects the units in the PTIMER debug messages, which say Hz
-but print kHz.
+On an iMac G4 with an NV34 (27 MHz crystal, NVPLL 0x00013a03, so NVCLK
+is 261 MHz) the GPU timestamps run about 8.35 times too fast, which
+breaks GL_TIMESTAMP and timer queries.
 
+Decode NVCLK the way the old code did through nouveau_hw_get_clock():
+the NVPLL coefficients, including the second VCO stage on NV30/NV35
+(same register) and NV31/NV36 (0x680570), times the reference clock
+from the BIOS PLL limits table. nvkm cannot call into dispnv04, and the
+NV04 clk subdev has no read-back, so the decoding is duplicated here.
+Keep the firmware values if the PLL cannot be decoded. On PCs this
+replaces the VBIOS-programmed ratio with one computed from the same
+clock.
+
+On the iMac G4 this programs 1044/125, and PTIMER then agrees with an
+NTP server to within 3 ppm over five minutes. Only the single-stage
+path was tested; the two-stage decoding follows nouveau_hw_decode_pll().
+
+NV40 has the same problem, but its NVPLL is at 0x4000 and is left for
+a separate change.
+
+Fixes: 5a5c7432bbbd ("drm/nouveau/timer: port to subdev interfaces")
+Cc: stable@vger.kernel.org
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
-Matt Turner (2):
-      drm/nouveau/tmr: derive the NV04-NV36 PTIMER rate from NVCLK
-      drm/nouveau/tmr: fix the units in the PTIMER debug messages
+ drivers/gpu/drm/nouveau/nvkm/subdev/timer/nv04.c | 46 +++++++++++++++++++++++-
+ 1 file changed, 45 insertions(+), 1 deletion(-)
 
- drivers/gpu/drm/nouveau/nvkm/subdev/timer/nv04.c | 50 ++++++++++++++++++++++--
- drivers/gpu/drm/nouveau/nvkm/subdev/timer/nv40.c |  4 +-
- drivers/gpu/drm/nouveau/nvkm/subdev/timer/nv41.c |  4 +-
- 3 files changed, 51 insertions(+), 7 deletions(-)
----
-base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
-change-id: 20261127-nouveau-nv04-ptimer-10257bdc9525
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/timer/nv04.c b/drivers/gpu/drm/nouveau/nvkm/subdev/timer/nv04.c
+index 0058e856b378..f42d7abf6ad9 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/timer/nv04.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/timer/nv04.c
+@@ -24,6 +24,9 @@
+ #include "priv.h"
+ #include "regsnv04.h"
+ 
++#include <subdev/bios.h>
++#include <subdev/bios/pll.h>
++
+ void
+ nv04_timer_time(struct nvkm_timer *tmr, u64 time)
+ {
+@@ -87,12 +90,53 @@ nv04_timer_intr(struct nvkm_timer *tmr)
+ 	}
+ }
+ 
++/* Return NVCLK in kHz, decoded from the NVPLL coefficients, or 0. */
++static u32
++nv04_timer_nvclk(struct nvkm_device *device)
++{
++	u32 pll1 = nvkm_rd32(device, 0x680500);
++	u32 N1 = (pll1 >> 8) & 0xff, M1 = pll1 & 0xff;
++	u32 N2 = 1, M2 = 1;
++	u32 log2P = (pll1 >> 16) & 0x7;
++	struct nvbios_pll info;
++
++	if (nvbios_pll_parse(device->bios, 0x680500, &info))
++		info.refclk = device->crystal;
++
++	switch (device->chipset) {
++	case 0x30:
++	case 0x35:
++		/* The second stage's coefficients are in the same register. */
++		M1 &= 0xf;
++		if (pll1 & 0x00000080) {
++			M2 = (pll1 >> 4) & 0x7;
++			N2 = ((pll1 >> 21) & 0x18) | ((pll1 >> 19) & 0x7);
++		}
++		break;
++	case 0x31:
++	case 0x36: {
++		u32 pll2 = nvkm_rd32(device, 0x680570);
++
++		if (pll2 & 0x80000000) {
++			N2 = (pll2 >> 8) & 0xff;
++			M2 = pll2 & 0xff;
++		}
++		break;
++	}
++	}
++
++	if (!M1 || !M2)
++		return 0;
++
++	return info.refclk * N1 * N2 / (M1 * M2) >> log2P;
++}
++
+ static void
+ nv04_timer_init(struct nvkm_timer *tmr)
+ {
+ 	struct nvkm_subdev *subdev = &tmr->subdev;
+ 	struct nvkm_device *device = subdev->device;
+-	u32 f = 0; /*XXX: nvclk */
++	u32 f = nv04_timer_nvclk(device); /* PTIMER runs from NVCLK before NV41 */
+ 	u32 n, d;
+ 
+ 	/* aim for 31.25MHz, which gives us nanosecond timestamps */
 
-Best regards,
---  
-Matt Turner <mattst88@gmail.com>
+-- 
+2.56.1
 
