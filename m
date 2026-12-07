@@ -1,112 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796636896;
-	b=a01RsGqLXrOhJk7Jwu1DJvdlb65Jsq4OS7HI/YOJS1ZJui0Uzn4jazWqz6ogjOqF2enE
-	 ach18bpYEko4BZKO6Zy6L6NPARzlkzvsMeBkT1BJ5WBsW2Is7nQbH9947m3iZ3bBJT1M+
-	 vpRkotCzgMT0eNPZ7IauDpS1ftrH3v15ZDRnykPMdvbwOucNEdKCvc3/j+bJ/P38dTe28
-	 QoeM61gQ1Y2JCSs7V62viXo8GCoTg4oBEIobbry2/UNSjYDOWJgIp21mNxdXyCKOFE2nQ
-	 1e45oNgg4lKyj5qe0aEHOE//GkZEGmtEjBc3mmTid8x7ij1oIaB0zX2JbZ2RhnbbHQg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636896;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-Disclaimer:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=8H8LEhufSKoermhIETm8nZsjHieH2CVdDoV8sn+l5rQ=;
-	b=gSsx3xG+aqQv8xdtlx8/TrDqsx8sBxQ1hKiUtekYJR8BcbCIB+WrWl5Izc8zRDngwfyp
-	 SAu0/s4sGzm57YZokch/cV5xbhFmM2oe+O9O1MaXF8p3N41Mn3ji+pHhWdRjmlIAeFEk7
-	 LpAc2YR+4G+HIc7V8YFmRiG9fDMKFVC1cvM8oHdu0rCokexDH+Cny7pdwY8uAAYYzQ4kd
-	 oJU8eo54nxw+aTl2fLBYJbqiQLLm0eLlYLdWORm5UejdhC8VQnqAtvixMfwaQBLbV/FOn
-	 cgSkVArwaKJzTBAkj7pewdXwdbkNrIroPJ4X2wiSgELF+rK1cn640e2fFBAvMYCTEwQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=mgWDcMAb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.4
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013004.outbound.protection.outlook.com [40.107.159.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.102
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796636956;
+	b=OJ2JsPSvj6Hfb7hqvAbc5Q+4JmsKNDiKVBPYrNcT2I5pSAX+NDXKwbrHsyLwUQxUxVkU
+	 qLKvpiSrhFxZ6k7brPKOQjzue+xOs648LfZuzE47NU41nMORgxFjZOuFfHZHgVnnkKPKR
+	 vnwKdVFc2tOcefjVuRE15wiXdbPmhGLyKh/8yo591oNeq7uf59RfNRNRXSevJbjvqRR3q
+	 OEHcVNyu0pDBDvQmeEcvJoZFDAI7F5ngTQf97g1zGWtVI7MgtzntECIXpG9PBa535cDsD
+	 q8QQwwvEA1HUM6VUULm7MKlqI099EVhpjdVkIyruBY7ZIsWuIdVEV39G2/1NEUEMk8w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636956;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rmZCzTudq+2BD2x4tiG/ZpLVpnP1Ao3wUf5D1EuFL6g=;
+	b=EkIDHhZ0yiOU4+2S+19Q6O0CcIlK3Cg8AwfMH4M76rz5LYH9UgOMnVp4R4MM7uljc/uU
+	 MgqgtEVsDss3PeMBCt2+i8Z2yIZz5Kemab0o/mpfs+4PqmjBNMD/72rGM1vjMCuRkryTk
+	 f6mGEEs1K48YhiZNoGKONtlHRrgkefTF6di2ag5ekuqn3295VEYO0++xnuh1F3GHnV6zp
+	 XYA7wWsymDAOUpN91r5PsBdXiWlyA/JOYAuPeyA+z6YQ77ocQgqLt2EqgF6We3QfHkX2V
+	 zow1JpgwdXycXevX9tDlfAhsAJKSSyhUyHPmSCcF5/r3M2NoGy766ALk4LAkdXV2Ksw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=quZfMIcv;
+	arc=none smtp.remote-ip=91.218.175.102
+Received: from mta0.migadu.com (out-102.mta0.migadu.com [91.218.175.102])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE95606A322;
-	Mon,  7 Dec 2026 09:48:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FE95606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DF5C606A33F
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 09:49:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DF5C606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=mgWDcMAb
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xtXMWJCpvAjgZzD+DYZyR4IsAUxkCafCmKziqT3nsDM9ZUA7EF68/COSj1CVevqoSvOLq2iux+WOHfiQWjVOOERcIztrEJljRBccDlDD+rT81vjxp78mZsOmLwHuKPDYDnKQDBswQUSVr9WAqNLDNonYsl+OULjvrxF5e6iNLjfVthkpVBBl286ew2bVp1eJMMYwb32z6DyGkGOcfEyQ7GT94Ujm9ME4pSH9lfM0X4ZH/ATq4BAeOi2K1H7F1qYFc11SuFN/6INzdFcZb5gTAvxXsuOoqvZ5irGGGeG4bKVNKNAmL9yErXNj2HOEclKCPfZV3SelpDMjnnBXwbAq2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8H8LEhufSKoermhIETm8nZsjHieH2CVdDoV8sn+l5rQ=;
- b=CaaAiyLQEUCmbr58yTI+rxRk+Zs4oTjbwUKYe5vvTQzfWmoq4A3UxKzo0TlV5MkwBj6vBrqPoymuiMINDAaA8o5p+WwUlD19+e3MAvpgGghtWxpf2UFAHkG0zieCIs7S+x9tDa3JMTPKkc9g/yCTUkFIRpqAVgf8+EcylHrDIUhLi+/W2JNwT3sERcl95BAEgAgtOzuauev+MJFFRLqNd022cFPCMrUVcWxkc+QC6b/Wg3tSbmI9Gki6stqagW0iMcREjrlnnU49PCekmEWx94BW2zYY8t7DTDIwFrf+TxR/YtxqNgn3Y7xeWIPXj1C7zqfq9obMo+xZkDwT78x0jg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8H8LEhufSKoermhIETm8nZsjHieH2CVdDoV8sn+l5rQ=;
- b=mgWDcMAbi0GFIK2hxUsxtro+NozRpXiniAK2ZdovIxSpZMmNRIOjthIgQIRGUFoUKJ3T8gb7/y8qqkITmda9YMPm+fOVStVNzbE8kUwcNAnsIw+gnryjFi79JK2nfVTo9vh2Cy4m9+9TBhQG6NOxa9yDUQuoITrGJrljEcmS452mOROE4ueAoIjE+xMU8XObhoMoN5u/3HzfJm2Nv6i0so4JzDzk3kmbLfQdr74GwVkNZ42AUc5uC6t9EXaGuRgLQjJQBUXzcX4KpIX4mHehq2E1y7h2W91fA4HCSkQWpeE7CX2oYjf0Cn+1tNmbVsWMHExYH0eLKHe41IEzVOIT8g==
-Received: from AS9PR01CA0006.eurprd01.prod.exchangelabs.com
- (2603:10a6:20b:540::9) by CPHPR10MB665820.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:380:106::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 7 Dec 2026
- 09:48:09 +0000
-Received: from AMS1EPF0000008D.eurprd05.prod.outlook.com
- (2603:10a6:20b:540:cafe::7a) by AS9PR01CA0006.outlook.office365.com
- (2603:10a6:20b:540::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 09:48:09 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- AMS1EPF0000008D.mail.protection.outlook.com (10.167.242.84) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 09:48:09 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 7 Dec
- 2026 10:49:17 +0100
-Received: from gnbcxd0016.gnb.st.com.gnb.st.com (10.130.77.119) by
- STKDAG1NODE2.st.com (10.75.128.133) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 7 Dec 2026 10:48:08 +0100
-Date: Mon, 7 Dec 2026 10:48:05 +0100
-From: Alain Volmat <alain.volmat@foss.st.com>
-To: Lee Jones <lee@kernel.org>
-CC: Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, Andi Shyti
-	<andi.shyti@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Cedric Madianga
-	<cedric.madianga@gmail.com>, Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	<linux-i2c@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH 06/10] i2c: stm32f7: Allocate smbus_buf separately for
- DMA safety
-Message-ID: <axaA1RjeeWkChOkT@gnbcxd0016.gnb.st.com.gnb.st.com>
-References: <20261203183214.1939736-1-lee@kernel.org>
- <20261203183214.1939736-7-lee@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=quZfMIcv
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=o7AEi6Cd8WuCBJ3CiTDAA9RTbccXEv3RKnavDEprqig=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796636948; v=1; x=1797241748;
+ b=quZfMIcv3Hv9dW+AV6uoHWVRF/GDSMw7wI5drvTCMuemUsJd5JGnKquatvWe/M/UAQmJ59KC
+ tgQT4uE/ytPMhQsyhA7IVJakH6go3WQMpATrg6QP+6hvNL4Z+2cmPrbZ8wJNtGBA8loXEzttXXz
+ zyJYN6R+w31W46fsj7N499j4=
+X-Envelope-To: stable@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id bad14448baef1107;
+	Mon, 07 Dec 2026 09:49:08 +0000
+X-Mizu-Trace-ID: bad14448baef1107
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 7 Dec 2026 17:49:00 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: albin_yang@163.com
+Cc: akpm@linux-foundation.org, chrisl@kernel.org, kasong@tencent.com,
+	nphamcs@gmail.com, baohua@kernel.org, youngjun.park@lge.com,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	albinwyang@tencent.com, stable@vger.kernel.org
+Subject: Re: [PATCH v3] mm/swap: skip devices without SWP_PAGE_DISCARD in
+ swap_sync_discard()
+Message-ID: <axaBDLDp1wgbaNW_@fedora>
+References: <20261205031449.319131-1-albin_yang@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,62 +66,95 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203183214.1939736-7-lee@kernel.org>
-X-Disclaimer: ce message est personnel / this message is private
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMS1EPF0000008D:EE_|CPHPR10MB665820:EE_
-X-MS-Office365-Filtering-Correlation-Id: 593e6c2e-4b41-4a2f-4e5e-08df54473365
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|36860700016|82310400026|23010399003|7416014|376014|22082099003|18002099003|10067099003|56012099006|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	GEL+ecwOAh6gXw5bidBjo/fFJIL7YcJ5sK3Av3EpbPcDW2Lt3U50u/gvgfSTKOLE4VBbqaexjg1kb/t8YZLRQq/XeGZHEdsBDUNXMQBJyTRnVnGAL8cXdToix7eY+fMvb4I28NzifJusHRprngg+H9YXXXFRbVM7YtEy68buT0KBFdIMXq6LMmMvSEfzMdOubAtwYuWFN+tydgY2hRqKa8o3ySfPdB8JLk3Qt5uY7/B7oPqCZaeUeDkrUuALyspKvnSQpT+06vtH0RlImJ4nlAT/a0Zjc9gPj136kbHwgNuYVN7b5DI834J3ar5zHLSJdDl5LtVnzyDtBmoDdtjH/xf+mnMU4OCIIScEwLmwhEtpqtvyE83bLmKuUM/0HCGEc6yVHJlWe20PAs83W1u9iePT4cndHVMepgNLrG4mompDxSAiFhzv7vMOyUUDPRhGCJnb4EJw+Vn/3zkG/1wmZ7io7m9dA2sa+T9MkS/vovyaqxtGumHQssYLswVDGSvBbKjjFVyVnN9ocqlSyZTzPucSnflM+FtqpzGKDyn3+qpwRK7KwqT2Tgx2NfNKYP+Wo14awLjHHByWNbYOYlI59wejDXrBYBNOUA9vcr/TgUGoY8OapjJruSp4jp3b1xVlLUvoIreB5Dxvpt2JLSa5EA==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(82310400026)(23010399003)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	ZW65Q83uFKWldhe5ntMfk+jXZfoGtpTodqkk3ybcOtF6lzv5scjnzUNygAbH1+sOSC5bvksPiyi6JKXwmOP+4P0EB1+OSyJ2t9z0iWTJghduazrwnTcouDOX8A2kDpqxKfcYdDRkI2D+6Sdw+MRjZ5K+503EWXXaHO1JI7dGlPwMzpXP0Yz/DQiZqsoS5WZvtVcmMSPIrqYXrJ61udc1DQStQzQiYY9qKWsG+yue88as2x90zJVTL4Y6vTq5Yy+2wEAKDB6ifkCNlwkBqJCnI6McYaxxfXFRKKisd+gCoUH2cksMKU7oHeutvcevJAU9wYymTAJcSjWprbkDmrRcsVKZDJ1IczLEI/SDxIhWUqO0VXtC0e9mlo7JvQXgNsxnX2SP1NJpuZOXknK6yYZhtSmEwPnRxrpkmigAyLyoGlDmddj8mtK/aggY+PoIafYN
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 09:48:09.0826
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 593e6c2e-4b41-4a2f-4e5e-08df54473365
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	AMS1EPF0000008D.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CPHPR10MB665820
+In-Reply-To: <20261205031449.319131-1-albin_yang@163.com>
 
-Hi,
-
-thanks for the patch.
-
-On Thu, Dec 03, 2026 at 06:31:10PM +0000, Lee Jones wrote:
-> smbus_buf is embedded directly inside struct stm32f7_i2c_msg (and thus
-> struct stm32f7_i2c_dev), sharing a CPU cacheline with adjacent driver
-> state.  Passing it to dma_map_single() on non-coherent ARM/ARM64 SoCs
-> can corrupt adjacent fields during cache invalidation or corrupt DMA
-> data via concurrent CPU writes.
+On 12/05/26 at 11:14am, albin_yang@163.com wrote:
+> From: Wei Yang <albinwyang@tencent.com>
 > 
-> Allocate smbus_buf separately with devm_kzalloc() during probe so it is
-> isolated in its own DMA-safe allocation.
+> swap_sync_discard() walks swap_active_head and, for every device, drops
+> and re-takes the global swap_lock and does a get/put_swap_device()
+> round trip.  A device without SWP_PAGE_DISCARD can never make this
+> function return true, because swap_do_scheduled_discard() is only
+> reached under that flag.  For such devices all of that work is pure
+> overhead.
 > 
-> Fixes: 7ecc8cfde553 ("i2c: i2c-stm32f7: Add DMA support")
-> Closes: https://sashiko.dev/#/bug/linux-0de0fdd3-8e61-4777-a456-ad4761a2207c
+> Skip them without dropping swap_lock.  A skipped device cannot affect
+> ret or any global state, so folio_alloc_swap() behaves identically.
+> Holding the lock keeps 'next' on the list (plist_del() takes the same
+> lock), so the plist_node_empty() re-check below is unnecessary here;
+> visited devices still unlock/relock and re-validate as before.
+> The inner check after spin_unlock() is redundant, so drop it as well.
+> 
+> We backported the upstream swap sync-discard changes into our 6.6-based
+> kernel.  LTP/stress-ng swap stress testing then drove swap 100% full
+> and triggered a hung_task panic: the vmcore showed 17 of 256 CPUs
+> spinning on swap_lock here, with 25 active devices and none carrying
+> SWP_PAGE_DISCARD, while the mmap_read_lock holder starved on block
+> tags.
+> 
+> With swap full, each failed folio_alloc_swap() on an order-0,
+> non-swapcache folio walks all N devices, costing 1+N+N+1 global
+> swap_lock operations plus N get/put round trips.  The walk is over
+> swap_active_head, so an empty avail list no longer lets it exit early.
+> The same code is present in current mainline.
+> 
+> Measured on v7.4-rc4, strictly paired on the same machine (26 x 256MB
+> swap devices, 16 concurrent workers, 512MB MADV_PAGEOUT chunks, swap
+> 100% full), unpatched vs patched:
+> 
+>   folio_alloc_swap avg      32.745 us  ->  1.505 us   (21.8x)
+>   allocations in 30s         916,734   ->  6,216,609  (6.8x)
+>   per-page                   30.2 us   ->  4.0 us     (7.6x)
+>   spinlock slowpath/alloc     27.1     ->  1.87       (14.5x lower)
+> 
+> The per-allocation cost used to grow linearly with the device count
+> and is now independent of it.
+> 
+> Semantics are unchanged: swap stayed 100% full in both runs, so
+> allocation outcomes were identical, and swap_do_scheduled_discard()
+> had 0 hits.  A separate test with 25 no-flag devices plus one enabled
+> with --discard=pages confirmed that flag-bearing devices still take
+> the original path: swap_do_scheduled_discard() was called once per
+> folio_alloc_swap() call, with no hung tasks or regression.
+> 
+> Fixes: f9e82f99b377 ("mm/swapfile: fix list iteration when next node is removed during discard")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+> Signed-off-by: Wei Yang <albinwyang@tencent.com>
 > ---
->  drivers/i2c/busses/i2c-stm32f7.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
+> Changes in v3:
+>   - Drop the now-redundant inner SWP_PAGE_DISCARD check (Youngjun Park)
+> 
+> v2: https://lore.kernel.org/r/20261204024446.3612318-1-albin_yang@163.com
+> v1: https://lore.kernel.org/r/20261128134810.3203203-1-albin_yang@163.com
+> 
+>  mm/swapfile.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
 
-Reviewed-by: Alain Volmat <alain.volmat@foss.st.com>
+LGTM,
 
-Regards,
-Alain
+Reviewed-by: Baoquan He <baoquan.he@linux.dev>
+
+> 
+> diff --git a/mm/swapfile.c b/mm/swapfile.c
+> index 226230dda0aa..89abc9e09b27 100644
+> --- a/mm/swapfile.c
+> +++ b/mm/swapfile.c
+> @@ -1509,10 +1509,11 @@ static bool swap_sync_discard(void)
+>  	spin_lock(&swap_lock);
+>  start_over:
+>  	plist_for_each_entry_safe(si, next, &swap_active_head, list) {
+> +		if (!(si->flags & SWP_PAGE_DISCARD))
+> +			continue;
+>  		spin_unlock(&swap_lock);
+>  		if (get_swap_device_info(si)) {
+> -			if (si->flags & SWP_PAGE_DISCARD)
+> -				ret = swap_do_scheduled_discard(si);
+> +			ret = swap_do_scheduled_discard(si);
+>  			put_swap_device(si);
+>  		}
+>  		if (ret)
+> -- 
+> 2.43.7
+> 
