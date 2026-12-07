@@ -1,86 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=37.230.196.243
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661379;
-	b=H3hWOrWQ/vPZqHqHsqB45gMQ3Nx0ctUxHjSfWVDZr6DbNmnUnQlF3lgjTY59z3xCGNM/
-	 D8UUnsDd6sR3/j11ko8agUrnP8Lp2LPOjaxee1+kQ8a1/9fL8drxyzd6bqHcnp2nhMgk3
-	 FqjPzL777f771VLstOhBs6TApwbl0WW679jz3g/Qhus8EAor6pKyMiWyDV8QPER/P+n4G
-	 Xuqz2UrvM4HmJDO3lO5hf5EXhXuRX+DWtSGu/p0ddQVyOnICOAicoDCBZ437QgJM8sRWj
-	 3SNMSPX8RWEjtuVDudteBfeKq0b5tM2ILv0ktcj3nktz43VgRqHF9hDePLgTrcN4TBA==
+	t=1796662181;
+	b=jnracBmiS8//RX7UsVbH0kZLboXDRf6JRlF7lJEH5gGyFfaL/tjRCjriLiwWYrLIiDe+
+	 42hLiT4Ku15diUNNG7W2vMjQwvqxnCKj5yNTTY9Eybo/YKEqRPuTitERk8d9+yTTsrATk
+	 FH6I6PjPldnoAsRGBh0fzw4CLRmWa0Xmmn1hkHsfvD4jWZXhlYg3buqcgEYaAE5MKlmVa
+	 +ArgB0KaPmOKkEa72Xoi81JptpOpCkgYg+bUC5usOnsrWPIC/AmbL8izo4JxhyJMRojOM
+	 rbBdrqiQb7/fno282pSont5l7s8eBNqpYpcSLIgVjjO5rWKC4VGwErAGpjVYXwRMjwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661379;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=c9BtdyPX+1xOZi0i5TVYJLdr5nzg2E2QiYi8F/eozzA=;
-	b=AGKWju32zM8KCa218lO402fR8MYjxePH4jPRxcjhNIpmddA3dsgUmZoiZKKVfKjuOOXF
-	 UOfSnKKqpOsbyw1OgNxH52OkphIvOAtgL2bReI8Jw6XNHpCIe2tWogUune2m9QfnP8uw7
-	 Vuzpv+odYaU84VFyOVYcUDV8UFwikJ2pk4bUQf2EjpZQZfjt8ZQeqzr8Mzcwd1EDxkB36
-	 wwZEYANrcv7hHB5aL0qXCZEEsF9l8AyeBjXxKWBhvfXJ2hmuyA5cbQ6869VYvCRAKvpKK
-	 XyJgS0X1H7/AH/MDNufeYYziBkRsmO+uKrhG7ZA4JsAHrpLIqnSYkjTvkfcSs4FpXSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662181;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-KSMG-AntiPhishing:X-KSMG-AntiSpam-Auth:
+	 X-KSMG-AntiSpam-Envelope-From:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Lua-Profiles:
+	 X-KSMG-AntiSpam-Method:X-KSMG-AntiSpam-Rate:X-KSMG-AntiSpam-Status:
+	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
+	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID;
+	bh=BiPvhAYGj44ffbTGGe6tscF7No2H0ra3r0IsceP3ll8=;
+	b=Jtn30vQ3hxq2QJBkwZWB0fv76CSGlmzHv9nKsX1oGPZLpq2II3+ORVS2gh/7gGRAKW7z
+	 SzCxJ9wQP/43JhikbWao6zIDgWoRtxSruH/Tcq2BHs83pQd4LmYf5CoRa2AJAxKP26Anj
+	 S3E8Lb6LlO26ERKXfQzv4xjHoZCfpIvk96tDIt8O+kbyhWVy7n3iJhKQ/xZQ07BftcxiM
+	 /P7RhjjZZHffo3inyWeyQlbq4MnDXmpe8BS91hbkx+YBEaTugXEGHGCTzTNL4Qhu6KyDt
+	 SF+XmuciLvg5jvTiKEYycFfP0Z0jT9G431hv2v7CWWE56oQFMXYf9WXb2XsxC4DGhbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZTDXCSj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=astralinux.ru;
+	spf=pass smtp.mailfrom=astralinux.ru;
+	dkim=pass header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=DyG6LoVu;
+	arc=none smtp.remote-ip=37.230.196.243
+Received: from mail-gw01.astralinux.ru (mail-gw01.astralinux.ru [37.230.196.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4BD1A606A33C;
-	Mon,  7 Dec 2026 16:36:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E54606A322;
+	Mon,  7 Dec 2026 16:49:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E54606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=astralinux.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astralinux.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZTDXCSj
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3A43F1F00A07;
-	Mon,  7 Dec 2026 16:36:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661378;
-	bh=c9BtdyPX+1xOZi0i5TVYJLdr5nzg2E2QiYi8F/eozzA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PZTDXCSjhHnxiQJi5R89rsRm8FGR2HFJ+dTH4A+hQJNbWkB7lRRQl37JnGnX1FsJJ
-	 054wW9rkFaxVP8B84F1lUBYRv80KcImyGaJhyV2PD0fG0aK9kEs0g8YYo6TVQUerPq
-	 9GTgB+gcCTHGLz20FGkMA9eI2I7DPEaRGS10fC2dXXLWXQG7N4ted4jNUqyUAMhVMK
-	 n3Aj0awrUXjdbq0iqS4v3ZiaKg4o3zqO35QwO8boebw/mSI3c+HxIriwY/0K1BlKjz
-	 cCrsftgrl3Zlieazn7olxAyD2UYPY/50AfYbgpkijUs468wBJYZueValpziqu93779
-	 qbYC1bGP3LrCg==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	Alec Brown <alec.r.brown@oracle.com>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Benno Lossin <lossin@kernel.org>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Gary Guo <gary@garyguo.net>,
-	James Bottomley <James.Bottomley@HansenPartnership.com>,
-	James Morris <jmorris@namei.org>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ross Philipson <ross.philipson@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	stable@vger.kernel.org,
-	Jonathan McDowell <noodles@meta.com>
-Subject: [PATCH 02/14] tpm2-sessions: Drop TPM2_NAME_SIZE
-Date: Mon,  7 Dec 2026 18:35:42 +0200
-Message-ID: <20261207163555.1045690-3-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207163555.1045690-1-jarkko@kernel.org>
-References: <20261207163555.1045690-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=DyG6LoVu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=astralinux.ru;
+	s=mail; t=1796662178;
+	bh=G0+VigUFjhenJu79ZmFR5GWtMMinXaEIZhigW9/+cr8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=DyG6LoVu0dBFEBBmEUhgjc3NWIErhqAJoq88cU821Ptjml6f9bOjlCVi5O7rb63k7
+	 nxtBNvJOvmRO6c/E5zeUKhq+sFrAR/WH+UKmHCwWsXEUA6e22KubXuWzg/DrQ7Dhi9
+	 kJ0HVJZGVeA3zl6ZFEIpxPkPoKyMZ52ZlLoT3uUi+TRWXWCxcM6Sdz3XRy94RVlJm0
+	 ZhZYzh9CvhmbJzWlHt9TRRXe8h2L8h70l6I2m0dqka1zCPFgKsImbyw2qDgUmpCu5a
+	 J7XYn0V3If0h35aMfWy3SycoafcIBmuDsq8b/nknxy1NpYSHbWBDDdRANT8U2fPyf1
+	 fU4fhijFWKUYQ==
+Received: from gca-sc-a-srv-ksmg01.astralinux.ru (localhost [127.0.0.1])
+	by mail-gw01.astralinux.ru (Postfix) with ESMTP id AD97E26229;
+	Mon,  7 Dec 2026 19:49:38 +0300 (MSK)
+Received: from mail.astralinux.ru (unknown [10.205.207.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail-gw01.astralinux.ru (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 19:49:36 +0300 (MSK)
+Received: from DESKTOP-D46TNHI (unknown [10.198.23.253])
+	by mail.astralinux.ru (Postfix) with ESMTPA id 4jjp3h1Ks5zdM2;
+	Mon, 07 Dec 2026 19:49:36 +0300 (MSK)
+From: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>
+To: stable@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Jori Koolstra <jkoolstra@xs4all.nl>,
+	linux-kernel@vger.kernel.org,
+	lvc-project@linuxtesting.org
+Subject: [PATCH 6.1 1/2] crypto: ecdsa - Harden against integer overflows in DIV_ROUND_UP()
+Date: Mon,  7 Dec 2026 19:49:07 +0300
+Message-ID: <20261207164913.893-2-mdmitrichenko@astralinux.ru>
+X-Mailer: git-send-email 2.54.0.windows.1
+In-Reply-To: <20261207164913.893-1-mdmitrichenko@astralinux.ru>
+References: <20261207164913.893-1-mdmitrichenko@astralinux.ru>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -91,74 +88,75 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-KSMG-AntiPhishing: NotDetected, bases: 2026/12/07 16:03:00
+X-KSMG-AntiSpam-Auth: dkim=none
+X-KSMG-AntiSpam-Envelope-From: mdmitrichenko@astralinux.ru
+X-KSMG-AntiSpam-Info: LuaCore: 137 0.3.137 b38bf689564ab3736c649271a1585df5cebd87d6, {date_rfc_vio_soft_silent}, {Tracking_uf_ne_domains}, {Tracking_from_domain_doesnt_match_to}, 127.0.0.199:7.1.2;mail.astralinux.ru:7.1.1;astralinux.ru:7.1.1;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;lore.kernel.org:7.1.1, FromAlignment: s
+X-KSMG-AntiSpam-Interceptor-Info: scan successful
+X-KSMG-AntiSpam-Lua-Profiles: 208216 [Dec 07 2026]
+X-KSMG-AntiSpam-Method: none
+X-KSMG-AntiSpam-Rate: 0
+X-KSMG-AntiSpam-Status: not_detected
+X-KSMG-AntiSpam-Version: 6.1.1.29
+X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 2.1.0.7854, bases: 2026/12/07 14:09:00 #29052452
+X-KSMG-AntiVirus-Status: NotDetected, skipped
+X-KSMG-LinksScanning: NotDetected, bases: 2026/12/07 16:03:00
+X-KSMG-Message-Action: skipped
+X-KSMG-Rule-ID: 1
 
-TPM2_NAME_SIZE was left to include/linux/tpm.h when the base definitions
-were consolidated. Switch struct tpm2_auth to TPM2_MAX_NAME_SIZE and
-convert TPM2_NAME_SIZE users to TPM2_NULL_NAME_SIZE, removing the
-redundant TPM2_NAME_SIZE definition.
+From: Lukas Wunner <lukas@wunner.de>
 
-Cc: stable@vger.kernel.org # v7.3+
-Fixes: 88c5a62c3af7 ("tpm: Move TPM common base definitions to the command header")
-Reviewed-by: Jonathan McDowell <noodles@meta.com>
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+commit b16510a530d1e6ab9683f04f8fb34f2e0f538275 upstream.
+
+Herbert notes that DIV_ROUND_UP() may overflow unnecessarily if an ecdsa
+implementation's ->key_size() callback returns an unusually large value.
+Herbert instead suggests (for a division by 8):
+
+  X / 8 + !!(X & 7)
+
+Based on this formula, introduce a generic DIV_ROUND_UP_POW2() macro and
+use it in lieu of DIV_ROUND_UP() for ->key_size() return values.
+
+Additionally, use the macro in ecc_digits_from_bytes(), whose "nbytes"
+parameter is a ->key_size() return value in some instances, or a
+user-specified ASN.1 length in the case of ecdsa_get_signature_rs().
+
+Link: https://lore.kernel.org/r/Z3iElsILmoSu6FuC@gondor.apana.org.au/
+Signed-off-by: Lukas Wunner <lukas@wunner.de>
+Signed-off-by: Lukas Wunner <lukas@wunner.de>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Stable-dep-of: fb3e566cafc3 ("minix: avoid overflow in bitmap block count calculation")
+[mdmitrichenko: Only backport DIV_ROUND_UP_POW2() in math.h. The crypto
+ changes use ecc_digits_from_bytes(), ecdsa-p1363.c and ecdsa-x962.c,
+ which are absent in 6.1.]
+Signed-off-by: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>
 ---
- drivers/char/tpm/tpm-sysfs.c     | 2 +-
- drivers/char/tpm/tpm2-sessions.c | 2 +-
- include/linux/tpm.h              | 8 +-------
- 3 files changed, 3 insertions(+), 9 deletions(-)
+ include/linux/math.h | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/char/tpm/tpm-sysfs.c b/drivers/char/tpm/tpm-sysfs.c
-index d915307ae833..0f726cf65189 100644
---- a/drivers/char/tpm/tpm-sysfs.c
-+++ b/drivers/char/tpm/tpm-sysfs.c
-@@ -318,7 +318,7 @@ static ssize_t null_name_show(struct device *dev, struct device_attribute *attr,
- 			      char *buf)
- {
- 	struct tpm_chip *chip = to_tpm_chip(dev);
--	int size = TPM2_NAME_SIZE;
-+	int size = TPM2_NULL_NAME_SIZE;
- 
- 	bin2hex(buf, chip->null_key_name, size);
- 	size *= 2;
-diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-index 2aaaad69760d..7afcfaaf84d9 100644
---- a/drivers/char/tpm/tpm2-sessions.c
-+++ b/drivers/char/tpm/tpm2-sessions.c
-@@ -137,7 +137,7 @@ struct tpm2_auth {
- 	 * we must compute and remember
- 	 */
- 	u32 name_h[AUTH_MAX_NAMES];
--	u8 name[AUTH_MAX_NAMES][2 + SHA512_DIGEST_SIZE];
-+	u8 name[AUTH_MAX_NAMES][TPM2_MAX_NAME_SIZE];
- };
- 
- #ifdef CONFIG_TCG_TPM2_HMAC
-diff --git a/include/linux/tpm.h b/include/linux/tpm.h
-index 0db277af45c3..84c8fe226235 100644
---- a/include/linux/tpm.h
-+++ b/include/linux/tpm.h
-@@ -94,12 +94,6 @@ struct tpm_chip_seqops {
- /* Fixed define for the curve we use which is NIST_P256 */
- #define EC_PT_SZ	32
- 
--/*
-- * fixed define for the size of a name.  This is actually HASHALG size
-- * plus 2, so 32 for SHA256
-- */
--#define TPM2_NAME_SIZE	34
--
- /*
-  * The maximum size for an object context
+diff --git a/include/linux/math.h b/include/linux/math.h
+index 439b8f0b9ebd3201b48cfe82c134e379d398dc3d..a0f943e145eb41a207ab1b6696863e34dbb6c9e0 100644
+--- a/include/linux/math.h
++++ b/include/linux/math.h
+@@ -34,6 +34,18 @@
   */
-@@ -166,7 +160,7 @@ struct tpm_chip {
- 	/* saved context for NULL seed */
- 	u8 null_key_context[TPM2_MAX_CONTEXT_SIZE];
- 	 /* name of NULL seed */
--	u8 null_key_name[TPM2_NAME_SIZE];
-+	u8 null_key_name[TPM2_NULL_NAME_SIZE];
- 	u8 null_ec_key_x[EC_PT_SZ];
- 	u8 null_ec_key_y[EC_PT_SZ];
- 	struct tpm2_auth *auth;
+ #define round_down(x, y) ((x) & ~__round_mask(x, y))
+ 
++/**
++ * DIV_ROUND_UP_POW2 - divide and round up
++ * @n: numerator
++ * @d: denominator (must be a power of 2)
++ *
++ * Divides @n by @d and rounds up to next multiple of @d (which must be a power
++ * of 2). Avoids integer overflows that may occur with __KERNEL_DIV_ROUND_UP().
++ * Performance is roughly equivalent to __KERNEL_DIV_ROUND_UP().
++ */
++#define DIV_ROUND_UP_POW2(n, d) \
++	((n) / (d) + !!((n) & ((d) - 1)))
++
+ #define DIV_ROUND_UP __KERNEL_DIV_ROUND_UP
+ 
+ #define DIV_ROUND_DOWN_ULL(ll, d) \
 -- 
-2.47.3
+2.43.0
 
