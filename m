@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649068;
-	b=vAlBEUwfrkNic4p6MmOszZlI8zDmYFskulF4B3/e3Uc6tUtjuyod2D8WzpXbT2DG8BsQ
-	 sHC0VQDqupGwtr4I11adDh+cZUPmvPK4A1QHb+mPMMZIFjAIKtO2KDXarSTz9NlkXF0gZ
-	 WEio/DQpdL0/KuOqKd/yrmCKRoJLvm4nYnw/NLFU2qo4nJ7KLZceX8RJYMXhrrUabsDWf
-	 g67ikMJ2A3IR9xOVse22ZaH7cezEPskZbnAIDevmMv/1iSu/EERshxaeJzWRsqOdkk9GG
-	 J4ORzz2PastSS+HanJaPfijUnYn0PCvm6NsbGUHHyYzvc9d2iu3uoB7osw4e9n0CBaQ==
+	t=1796649135;
+	b=zbQ/hAG0+bCKu5d5Mezp1DfMvfFzoS8luHW1sx2BXeL5xrpUwOmCnAJxMkqWJKkESlQ+
+	 m37pzzOVCDbjH71svaKJLOVsJr2mZOf4b1X6vLzy72SL/ZHNwMsuo10bO8eenQdAfH4Ww
+	 +3xMr0mcpoHspzPALHYpJbHCPf0LKgCEnfGme2pbESysjofq67F8EtrsVFgms6fkMYOfA
+	 Nw3w4f4KobwzJ8z2X/XLJHykyPZ4VOZ6TcaNFWhJQJn8t1J8O1o0Iq5h0zhvhay2e8sEh
+	 cSRvEksu1+98HESBQcy0hbDWTpzlCKOBS1ckhHo6INXIn63K4D0k3Rfc4rj8ezWx6iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649068;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649135;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=5AvN2BywKbEeil95Hxp5dZ7wMONX+GlD2duDBQ1lMRQ=;
-	b=VRhVcFENBhpUBDjRs8bC0937/qT08RxREJfWV9YSq/aU+K55Iqe2MBNuwPLUjL6xA9e+
-	 Clv9Znso0wSD3A75MPnZi6SSTFWPvepaqNLaPcxg8gmjnrScLeV2ucK3x3Kn02X2VqmsU
-	 lxv1HgEzDYI0pR6jppZJKSJGZ+Q9rwTl1x604MuhyUrtL/9NEbHyoiG4rEmmb+kQYU6Qg
-	 KZrkN7ASPJZ0nUJBCgv3SquaRxajnpFb3TxSGJKJBH2cKOTiw67bEUoAzUTrezF52IHHm
-	 ni0MxYVHYzt99snzS3bDFE378Ze3VHIqPh5Cnyt4/fkx+lZ6ZRQde9wuRSyRfiCYh3w==
+	bh=YnkI0vwsjVFXbluuX12YUv3Hrnlf78ZV9xwWTXqZLhs=;
+	b=B6NZ4X7tcI0jh6RULMiOHA4FfO1+jWfD6ZIuTKoDXTydrh4HYO8VKXLLWs58eyvkgkmu
+	 oGZXKAjq6gYK+BCitQka6Zr3mPwumKc1E4aIBJ7oG+lHxzQMvsw3UA9eUO6stF1bgg1zb
+	 ralFmJRHZv8JHU8ZTIjFpIy/zv3ipIaw3HihEdycYuxe0Gp/pp5+pslK79yBUys0YOQJw
+	 4UhQ9NZakl8Zw8Sh6Izpka0TBUj5fbtsetBtqqdhWyNVceGuXSwp2k0ZLwyRB/UVe46Mu
+	 moVfeZvvCKKoq55l0oauzuXAF0GAHpjtWi9zu2PVNiRguHrVz5xxRTp8lp7rO0nwVDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WsNSwJNK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ysZl4sb6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5028606A31D
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:11:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 059A2606A31D
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:12:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WsNSwJNK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D635A1F0093B;
-	Mon,  7 Dec 2026 13:11:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ysZl4sb6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60AF21F0093B;
+	Mon,  7 Dec 2026 13:12:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649068;
-	bh=5AvN2BywKbEeil95Hxp5dZ7wMONX+GlD2duDBQ1lMRQ=;
+	s=korg; t=1796649134;
+	bh=YnkI0vwsjVFXbluuX12YUv3Hrnlf78ZV9xwWTXqZLhs=;
 	h=Subject:To:Cc:From:Date;
-	b=WsNSwJNKjlA1w40BnuoSpIFRmmcHk6ldhDIApCgEkRsfL+CUyR97UiTf2iIMyH/LJ
-	 eUSRlYS+OrRsDCkPg3R3E1ELQ+lr5Eo+iqX2ia9SEjzJro3/t6tll87ElixrOhbGFm
-	 AhLDm5lX9X6aCZWUZeGUc0Yz5iWC5JHjbrrvA4xQ=
-Subject: FAILED: patch "[PATCH] ptp: vmclock: keep the device state until the last file is" failed to apply to 6.18-stable tree
-To: ca@modelmiser.com,dwmw@amazon.co.uk,pabeni@redhat.com,shuangpeng.kernel@gmail.com
+	b=ysZl4sb6UMJyGqOlYdKScA73lPY0U6ko9bRdKId0vYW0Yb019EKVN/X9kNVMlFj7R
+	 CeGpgaoNRdp6rTxW5nki6sWQlkPG+GVI/8ugtQNbTAiJjUW9hT+N5X3SC+aSPC4d6O
+	 hj4eAE4V7+SdjeAmA3UOX+pqTnsg9fpaROrWFsPQ=
+Subject: FAILED: patch "[PATCH] ocfs2: unregister the JBD2 shrinker before journal shutdown" failed to apply to 6.6-stable tree
+To: akpm@linux-foundation.org,heming.zhao@suse.com,jack@suse.cz,jlbec@evilplan.org,joseph.qi@linux.alibaba.com,mark@fasheh.com,stable@vger.kernel.org,syzbot+38fdbb551940270021f1@syzkaller.appspotmail.com,tytso@mit.edu,zzzccc427@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:11:04 +0900
-Message-ID: <2026120704-strenuous-operable-e6ec@gregkh>
+Date: Mon, 07 Dec 2026 22:12:12 +0900
+Message-ID: <2026120712-degrading-venture-f644@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
-git cherry-pick -x e6474ead54b8acecb8b0462dde2d77f46d2b7dc1
+git cherry-pick -x 3ed969df4756067a7bf633b48a173a2bb3d9b683
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120704-strenuous-operable-e6ec@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120712-degrading-venture-f644@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,201 +79,112 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From e6474ead54b8acecb8b0462dde2d77f46d2b7dc1 Mon Sep 17 00:00:00 2001
-From: Chad Aldreda <ca@modelmiser.com>
-Date: Thu, 19 Nov 2026 06:15:26 +0000
-Subject: [PATCH] ptp: vmclock: keep the device state until the last file is
- closed
+From 3ed969df4756067a7bf633b48a173a2bb3d9b683 Mon Sep 17 00:00:00 2001
+From: Andrew Morton <akpm@linux-foundation.org>
+Date: Sat, 21 Nov 2026 19:34:56 -0800
+Subject: [PATCH] ocfs2: unregister the JBD2 shrinker before journal shutdown
 
-vmclock_probe() allocates struct vmclock_state with devm_kzalloc_obj()
-and maps the shared page with devm_memremap(), so both are released
-when the driver is unbound, but an open /dev/vmclockN keeps using them
-through its file state. After an unbind, read() runs on the freed
-struct and reads through the released mapping, and a poll() in
-progress sleeps on a wait queue in the freed struct. KASAN reports a
-slab-use-after-free in vmclock_miscdev_read(). In testing, the same
-read() faulted on the unmapped page once the device had been bound
-again.
+sysbot reports a lockdep cycle through shrinker_mutex, filesystem reclaim
+and osb->journal_shutdown_sem.  Unmount holds the superblock's s_umount
+exclusively, while the OCFS2 reclaim path must first get its read side
+with super_trylock_shared().  That excludes the two paths for the same
+superblock; the report does not establish a runtime deadlock.  Still, the
+lock ordering is visible to lockdep and produces the warning.
 
-Allocate the state with kzalloc_obj() and map the page with memremap(),
-and release both on the last reference: open() takes a reference and
-release() drops it, and a devm action drops the device's own reference
-after vmclock_remove() has called misc_deregister(). misc_open() calls
-open() with misc_mtx held, and misc_deregister() takes misc_mtx, so
-open() always runs while the device's reference is held.
+The write side of journal_shutdown_sem must cover all of
+jbd2_journal_destroy(): ocfs2_clear_inode() can otherwise release a JBD2
+inode through a journal that is being destroyed.  Move only the JBD2
+shrinker unregister operation before taking the semaphore.
+shrinker_free() waits for active shrinker users, so the journal and its
+checkpoint counter remain alive while they finish.  A successfully
+initialized JBD2 journal always has a checkpoint counter.  Destroy it
+after unregistering the shrinker, whether unregistering happened here or
+before taking the OCFS2 semaphore.  The semaphore continues to protect
+JBD2 destruction, removal of osb->journal and freeing the OCFS2 journal.
 
-vmclock_remove() now marks the device as removed and wakes every waiter
-on the wait queue. A read() or mmap() on a file that is still open fails
-with -ENODEV once it sees the mark. On a device that supports
-notifications, poll() returns EPOLLHUP | EPOLLERR, including a poll()
-that was already waiting; it tests the mark after poll_wait(), so it
-cannot miss the wake-up. The wake-up uses wake_up_interruptible_all(),
-because no later notification will reach a waiter that the remove-time
-wake-up skips, such as a second epoll instance that registered the file
-with EPOLLEXCLUSIVE. Without notifications poll() already returns
-POLLHUP.
+The userspace-visible result is removal of this lockdep warning during
+OCFS2 unmount; the report does not demonstrate a hung unmount.
 
-Separately from the report below, the bug was also found by a
-Coccinelle script that reports device nodes in devm-allocated memory,
-posted at
-https://lore.kernel.org/r/20261106193517.3267013-2-ca@modelmiser.com,
-and reproduced in QEMU 10.2.4 with -device vmclock. There is no access
-to EC2 hardware with this device, so the fix has only been tested in
-QEMU. QEMU's device has no notifications, so the poll() path was tested
-with a local change that lets poll() wait without them.
+Link: https://lore.kernel.org/6b0257ca.6ccd1e40.868ea.001a.GAE@google.com
+Fixes: f277230d002d ("ocfs2: serialize inode journal access with shutdown")
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: <syzbot+38fdbb551940270021f1@syzkaller.appspotmail.com>
+Closes: https://syzkaller.appspot.com/bug?extid=38fdbb551940270021f1
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+  Link: https://lore.kernel.org/20261122093400.b726ecddf154f493dec1c892@linux-foundation.org
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Cen Zhang <zzzccc427@gmail.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: Theodore Ts'o <tytso@mit.edu>
+Cc: Jan Kara <jack@suse.cz>
+Cc: <stable@vger.kernel.org>
 
-Fixes: 205032724226 ("ptp: Add support for the AMZNC10C 'vmclock' device")
-Reported-by: Shuangpeng Bai <shuangpeng.kernel@gmail.com>
-Closes: https://lore.kernel.org/all/178144969601.60470.14493569608271069160@gmail.com/
-Cc: stable@vger.kernel.org # 7.0+
-Signed-off-by: Chad Aldreda <ca@modelmiser.com>
-Reviewed-by: David Woodhouse <dwmw@amazon.co.uk>
-Link: https://patch.msgid.link/20261119061517.1142436-2-ca@modelmiser.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-
-diff --git a/drivers/ptp/ptp_vmclock.c b/drivers/ptp/ptp_vmclock.c
-index 7f25fe6c2ce2..3e32a9030661 100644
---- a/drivers/ptp/ptp_vmclock.c
-+++ b/drivers/ptp/ptp_vmclock.c
-@@ -17,6 +17,7 @@
- #include <linux/io.h>
- #include <linux/interrupt.h>
- #include <linux/kernel.h>
-+#include <linux/kref.h>
- #include <linux/miscdevice.h>
- #include <linux/mm.h>
- #include <linux/module.h>
-@@ -51,6 +52,8 @@ struct vmclock_state {
- 	enum clocksource_ids cs_id, sys_cs_id;
- 	int index;
- 	char *name;
-+	struct kref kref;
-+	bool removed;
- };
- 
- #define VMCLOCK_MAX_WAIT ms_to_ktime(100)
-@@ -369,6 +372,9 @@ static int vmclock_miscdev_mmap(struct file *fp, struct vm_area_struct *vma)
- 	struct vmclock_file_state *fst = fp->private_data;
- 	struct vmclock_state *st = fst->st;
- 
-+	if (READ_ONCE(st->removed))
-+		return -ENODEV;
-+
- 	if ((vma->vm_flags & (VM_READ|VM_WRITE)) != VM_READ)
- 		return -EROFS;
- 
-@@ -398,6 +404,9 @@ static ssize_t vmclock_miscdev_read(struct file *fp, char __user *buf,
- 	uint32_t seq, old_seq;
- 	size_t max_count;
- 
-+	if (READ_ONCE(st->removed))
-+		return -ENODEV;
-+
- 	if (*ppos >= PAGE_SIZE)
- 		return 0;
- 
-@@ -450,6 +459,10 @@ static __poll_t vmclock_miscdev_poll(struct file *fp, poll_table *wait)
- 
- 	poll_wait(fp, &st->disrupt_wait, wait);
- 
-+	/* After poll_wait(), so vmclock_remove()'s wake-up is not missed */
-+	if (READ_ONCE(st->removed))
-+		return EPOLLHUP | EPOLLERR;
-+
- 	seq = le32_to_cpu(st->clk->seq_count);
- 	if (atomic_read(&fst->seq) != seq)
- 		return POLLIN | POLLRDNORM;
-@@ -466,6 +479,12 @@ static int vmclock_miscdev_open(struct inode *inode, struct file *fp)
- 	if (!fst)
- 		return -ENOMEM;
- 
-+	/*
-+	 * misc_open() calls this with misc_mtx held, and vmclock_remove()
-+	 * calls misc_deregister(), which takes misc_mtx, before the device's
-+	 * own reference is dropped.
-+	 */
-+	kref_get(&st->kref);
- 	fst->st = st;
- 	atomic_set(&fst->seq, 0);
- 
-@@ -474,9 +493,22 @@ static int vmclock_miscdev_open(struct inode *inode, struct file *fp)
+diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+index eb8e944f1f9e..ee8c916cb922 100644
+--- a/fs/jbd2/journal.c
++++ b/fs/jbd2/journal.c
+@@ -75,6 +75,7 @@ EXPORT_SYMBOL(jbd2_journal_check_available_features);
+ EXPORT_SYMBOL(jbd2_journal_set_features);
+ EXPORT_SYMBOL(jbd2_journal_load);
+ EXPORT_SYMBOL(jbd2_journal_destroy);
++EXPORT_SYMBOL(jbd2_journal_unregister_shrinker);
+ EXPORT_SYMBOL(jbd2_journal_abort);
+ EXPORT_SYMBOL(jbd2_journal_errno);
+ EXPORT_SYMBOL(jbd2_journal_ack_err);
+@@ -2126,6 +2127,16 @@ int jbd2_journal_load(journal_t *journal)
  	return 0;
  }
  
-+static void vmclock_free(struct kref *kref)
++void jbd2_journal_unregister_shrinker(journal_t *journal)
 +{
-+	struct vmclock_state *st =
-+		container_of(kref, struct vmclock_state, kref);
++	struct shrinker *shrinker = journal->j_shrinker;
 +
-+	if (st->clk)
-+		memunmap(st->clk);
-+	kfree(st);
++	if (!shrinker)
++		return;
++	journal->j_shrinker = NULL;
++	shrinker_free(shrinker);
 +}
 +
- static int vmclock_miscdev_release(struct inode *inode, struct file *fp)
- {
--	kfree(fp->private_data);
-+	struct vmclock_file_state *fst = fp->private_data;
-+
-+	kref_put(&fst->st->kref, vmclock_free);
-+	kfree(fst);
- 	return 0;
- }
- 
-@@ -649,9 +681,20 @@ static void vmclock_remove(void *data)
- 	if (st->miscdev.minor != MISC_DYNAMIC_MINOR)
- 		misc_deregister(&st->miscdev);
- 
-+	/* Files still open now fail, and a poll() in progress returns */
-+	WRITE_ONCE(st->removed, true);
-+	wake_up_interruptible_all(&st->disrupt_wait);
-+
- 	dev->driver_data = NULL;
- }
- 
-+static void vmclock_put(void *data)
-+{
-+	struct vmclock_state *st = data;
-+
-+	kref_put(&st->kref, vmclock_free);
-+}
-+
- static void vmclock_put_idx(void *data)
- {
- 	struct vmclock_state *st = data;
-@@ -665,9 +708,15 @@ static int vmclock_probe(struct platform_device *pdev)
- 	struct vmclock_state *st;
- 	int ret;
- 
--	st = devm_kzalloc_obj(dev, *st);
-+	/* Open files can outlive the device, so st is not devm memory */
-+	st = kzalloc_obj(*st);
- 	if (!st)
- 		return -ENOMEM;
-+	kref_init(&st->kref);
-+
-+	ret = devm_add_action_or_reset(dev, vmclock_put, st);
-+	if (ret)
-+		return ret;
- 
- #if IS_ENABLED(CONFIG_ACPI)
- 	if (has_acpi_companion(dev))
-@@ -686,13 +735,11 @@ static int vmclock_probe(struct platform_device *pdev)
- 			 resource_size(&st->res));
- 		return -EINVAL;
- 	}
--	st->clk = devm_memremap(dev, st->res.start, resource_size(&st->res),
--				MEMREMAP_WB | MEMREMAP_DEC);
--	if (IS_ERR(st->clk)) {
--		ret = PTR_ERR(st->clk);
-+	st->clk = memremap(st->res.start, resource_size(&st->res),
-+			   MEMREMAP_WB | MEMREMAP_DEC);
-+	if (!st->clk) {
- 		dev_info(dev, "failed to map shared memory\n");
--		st->clk = NULL;
--		return ret;
-+		return -ENXIO;
+ /**
+  * jbd2_journal_destroy() - Release a journal_t structure.
+  * @journal: Journal to act on.
+@@ -2199,10 +2210,8 @@ int jbd2_journal_destroy(journal_t *journal)
+ 		brelse(journal->j_sb_buffer);
  	}
  
- 	if (le32_to_cpu(st->clk->magic) != VMCLOCK_MAGIC ||
+-	if (journal->j_shrinker) {
+-		percpu_counter_destroy(&journal->j_checkpoint_jh_count);
+-		shrinker_free(journal->j_shrinker);
+-	}
++	jbd2_journal_unregister_shrinker(journal);
++	percpu_counter_destroy(&journal->j_checkpoint_jh_count);
+ 	if (journal->j_proc_entry)
+ 		jbd2_stats_proc_exit(journal);
+ 	iput(journal->j_inode);
+diff --git a/fs/ocfs2/journal.c b/fs/ocfs2/journal.c
+index 9c4a48887c9a..a08ee229eff8 100644
+--- a/fs/ocfs2/journal.c
++++ b/fs/ocfs2/journal.c
+@@ -1115,6 +1115,7 @@ void ocfs2_journal_shutdown(struct ocfs2_super *osb)
+ 			mlog_errno(status);
+ 	}
+ 
++	jbd2_journal_unregister_shrinker(journal->j_journal);
+ 	/*
+ 	 * Exclude the final JBD2 inode cleanup in ocfs2_clear_inode() while
+ 	 * the journal is destroyed and freed.
+diff --git a/include/linux/jbd2.h b/include/linux/jbd2.h
+index 69f12366a09a..94f71291ba1f 100644
+--- a/include/linux/jbd2.h
++++ b/include/linux/jbd2.h
+@@ -1567,6 +1567,7 @@ extern void	   jbd2_journal_clear_features
+ 		   (journal_t *, unsigned long, unsigned long, unsigned long);
+ extern int	   jbd2_journal_load       (journal_t *journal);
+ extern int	   jbd2_journal_destroy    (journal_t *);
++extern void	   jbd2_journal_unregister_shrinker(journal_t *);
+ extern int	   jbd2_journal_recover    (journal_t *journal);
+ extern int	   jbd2_journal_wipe       (journal_t *, int);
+ extern int	   jbd2_journal_skip_recovery	(journal_t *);
 
