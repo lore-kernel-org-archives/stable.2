@@ -1,105 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679360;
-	b=QLcjJINy/2UyyOlb/iJ6/8zBTQjhukU88LtDlernPYqV1NMZrVcs6vII+t0J+P5VD978
-	 A9hjMcoYxGwlctlW+OXAp3pFDcaqPfQgP2ftpHaFOwPTJ6057atfitFEvSmNeHl3IUqsB
-	 bKeDF4Glc5ZyzxATTrBOP7l3YzahyEZyWcwGrydKlTKSN509roJDE00dq+BqKRNqDwAmT
-	 d3CY4Rjjd58QuQGwkcjSjNvL5BqASoJ282tm4hc8o653r/3XmVdG8w7hsFEN8HjwGU8EX
-	 EpyaqSVE3YmverEYgWp/r3xo5iM9vrp6UTWVoqQeXiQfaTlG5ZEDsM/mibwafzPY9tw==
+	t=1796679417;
+	b=wbFu6nnxGhO0TrX8QNzmYzADnChXyykSlmcPRyVwhgUpjZ2fjNSaoDNubSNNSci1m3WH
+	 bn7/w7cvIBs/B1xckvfWvXqtwCQwPEY6GoMOORJj4IqrLbozhoqOewK1s9h3JTew7cXUD
+	 N7HVGZ95ENMQVWogWkZV+aJDXqNibUE8qMD4U1MriphTVGuh9jlnFVsCOeAGGQSXXulC6
+	 tllWJOSPGV99u+tiS8mBDhDol6Xgl+zyKKNDVS1oBNZdgWIxUyW/sDni5Hl3ATWTyyw0y
+	 2x0jL/6oeeFjI8tCjmbEXfmIY/qaPX/8XlNQKNhwMlO+sXv9dduz3ncCEUwpE++sNlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679360;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679417;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0E0HVJSHnqfiG54AM1UyLcMbwd3j4dJ3yFjOZ5d9U/0=;
-	b=g2Jyvf0GPXpB4/M394MsNcx51GjW4Rx2NmUbJcIcOxB8bzqMS5VeGvM0qW/g/l6gJisZ
-	 ef/08BhShP6tjNxcmPvNbGRHa1o0PDXbgG+QGnPCNLXhJHpu25jdYtHsSYCJeIEkuflZ4
-	 wO6W9pFqCb3AcyHvO43u2HWPbsbcbzfeNI46kk9OAzGWGQEz4dBEbYjWuissZECzxP2zG
-	 fcareac1xuBiGlbSX1B5/ObfffCUAuaJ8LdxU75sO11CXgiQ8QuBts8numRMzepIOPjOe
-	 mCfo2Vls7ha9W5lWwK6j2I4LBQ0KCDK1+bSs3TmTmJ7eeciY5yIi1n+ETzZP8zZh8gg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2v/7wAEIt5sQCanKIwPlBh9Ni+LCwyHZDKVB2RCzvvk=;
+	b=j5qtVi9za4YXjFfC11sEpQdyTDIHyaZFIyJDAwwcJr3oDlqvX0R9JFmdS05xTMjpgUmh
+	 pWVtq1Tz8mdJys5xEMAgxIkTCE4wFMdCQcUX2evCWFlMY2tPzmYxdSXz/KbFt5PpWBAF0
+	 efrZPqCgZXdo2POkBenH+w7Mons0RV6EMbv8EQ3JepNu/EFu4jegcVd+u09m2ozrV1SUA
+	 W9JYIeU4/ZGdKjsg9pMDdaKFQt75oqqCY74m2sK6vcq2FfUUgbHJQwWTSmVkpHZqQlWaA
+	 NQk8IoQu4IaZkTKpi5W37gcPDKdeX78bAmTkZZ+252W3sU6/+uTC890pmyj6VeYhu4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLHQbTV4;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTVLbbwn;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E860606A680
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 21:36:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E860606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0303606A32F
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 21:36:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0303606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLHQbTV4
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so27375285e9.0
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 13:36:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTVLbbwn
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bbe5374f4fso2593725e9.1
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 13:36:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796679359; x=1797284159; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0E0HVJSHnqfiG54AM1UyLcMbwd3j4dJ3yFjOZ5d9U/0=;
-        b=gLHQbTV48/2EfQQlExrj60z7EOX2ILiq1Jzc3TVaSsPSP8yzeuuTPA1RLNBn94I+22
-         6NrfU1K0w4udOHECK4NPY4ZxHIatnl3yoSVmYucPkmrqgXSDlS+XZyOy/AHzzimQqsLb
-         SHX/2qPtZ1+72QBSqyJB/QzbId2Z6GFm/woOBmXkQGfWWyChze5M4pW6xkHDsnqNJ5Qi
-         bi/HRym3J+UM2vQfL9cZa8qMhyO6lCudktmMi1wy24RMOPT6JWPdYyBHt7Zxkd8kXktv
-         w/QsdAnONHpfDG6JdBrmPZJGOu0bxBY/RcltLL6x3xKb4Fcz6kLb+uLvws9CZ95Gf49D
-         2h1A==
+        d=gmail.com; s=20260707; t=1796679415; x=1797284215; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2v/7wAEIt5sQCanKIwPlBh9Ni+LCwyHZDKVB2RCzvvk=;
+        b=OTVLbbwnztCLoXIWa9fzQcWjjRtaJ6TB+HNJvf49xmkWAZxV8WbxTfAX4WJUAe1QQV
+         24wI/fQ/poakuZOFUsKal8y6z5MUNkshu9P0sDiDLeajMl5vc2y4TQp+TmrBGdM5zkp3
+         gLjZgGmJyRbRu9U7ll4PxbE0sd+WsTWROyAsga7gXnZPQvb9gALBXdXJMwt2KNXX2sio
+         SJXJwHucFvU0lCoWr8xV1bVVV68nqzQBLckaSE2m4LQ2B0XEq1toeO2oEAo5J3NI4Xkd
+         TxJedFmuIPtsc6vtpTvvScOeF7JH49lA1LeNaCl6etb53gE0dR9QXqwI95TWxeakNo8s
+         UYhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679359; x=1797284159;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0E0HVJSHnqfiG54AM1UyLcMbwd3j4dJ3yFjOZ5d9U/0=;
-        b=BOIYW2GyQcYBflWqoqGFeWTazAGwNPSlxW3dZYM3iZxSU73QUM2p766EFQWSNpV8Lc
-         0GA4sCbagITVHfqEftEVS29QkX5uwhEUZtGj1HTCzaiUfwESSBqbvb1+xLq5ABykUAFx
-         NJch/2OfBq5+cWYOjn4ko76WqWSiq5L2GYaVeP1tVOD8wFxpZ7//0ClEh0kgNqKoQ1Qy
-         9oqP5r8Ql9YHXTv2nWou4TxKcQd5sE9WW783U3ZyekAmJoG3+kivhIlqP0590XULtPYP
-         VtYfTU0VNnfXM6qUDue9zCQ23hoBpK9FJ+br9vn/tYtqiwvmovNY/NmgfLO7qUPw55Mh
-         deqQ==
-X-Forwarded-Encrypted: i=1; AL+hErErM09cf0L9tCDzsMU6r0bu3zgb1rxtUtun5tAm9fztX3JY2I+5rxQjMTzYnFmwJedGvp75aKo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8yn+0qKRW1ryWPkTdVHxgu9kPxZnCoX1+eOGTjCbAwArUv5EO0
-	PpV2uQPGsmwMJRgRzMoQ0qhzfiLv0Yu7vntW5Dn0j+hPPLDvLUGr6pS7
-X-Gm-Gg: AZFdTZfSIOEhmzMKyjFiKawUBolyJ+pRgdg3JCrzsalNbskr5yvZxh5iyIFZc1uiHiw
-	Zz79CxJbuCeF3KGYImO5dObKM1JZqABKvH917ayukD2nW3B7clXXgGIU8BkFSQo+lWloxRKjWoU
-	J3aZW/e9MQg8Seyv+aN5n4+rF6SmPryDLotVu2rHZDVFBF1sVtPl9ckXRgccd7B+JoNf67bAcgP
-	kvJBLjA6gyQemxHq6FYVVCSDnVIxsoGqvHMWxI4sMBTmbjsWVNae5RBcaSi/Ng4BBQdQmUYD4ty
-	ThL473DJQe69QRhE0UQ7msr9BmGIfyvvfNqQpPMiXV066xWeuAzajKdfWY4q+fYt3Swe9HxJ0Am
-	hpErqWs1zLZ5dEVwccH6YM/DoMwOLhyUbsvN2MzDva9SB6eTjtlYqYgw2mVBCgHK5pvUkkLw0+L
-	MMDglyzxlq+tJHSjn+YR/b6/OQOsNp1gcZRvGVZ+wfCKs51K4DLtqCED1d4kFggJ1+kkF9iV8zl
-	0A8CwGsY1kdVxn+/WdjDqA2JGZQ36knvGyhEkjql/0NTR5WiTlZZyP9JRKj79wuukR/MHxPhxC2
-	5oIuyZblih5wGVmlKOFoMc2xy2BIdHsXdT8=
-X-Received: by 2002:a05:600c:310b:b0:4bb:e992:1dd7 with SMTP id 5b1f17b1804b1-4bbeb8cf9d5mr249046205e9.14.1796679358543;
-        Mon, 07 Dec 2026 13:35:58 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc078a19d7sm4265805e9.0.2026.12.07.13.35.57
+        d=1e100.net; s=20260707; t=1796679415; x=1797284215;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2v/7wAEIt5sQCanKIwPlBh9Ni+LCwyHZDKVB2RCzvvk=;
+        b=K/sZfj+iruDbhW8IPnZyOnjZ7nRD2lVKJU/qGjCBQkmkFXygRTNuIx4lL1PhWGmjc7
+         XsUcISzMEWHIZ9SdHyIB4oiVQ/m03/r1EJ49ZhX4Mh49h1n/H4OG1hGpTTTuU+NKYRY0
+         7X0uyErAJLRGEBBD0U0fIUxHxjNQZhhB4b6YjFz6ctcngf2iJcO9jXxjJ7V6Ej9KHRXE
+         Kw50SiMzwq0wu0MYCA+injQHwSpgun80xDBbv8j3hzSgEpTqynb7Q03Sylju31AD++HP
+         yuSonhrl11CslzM1cixJZ5snV28hgFa+xhvptb1EfqahgaEdASWin5ZJkD9ufHts2JvU
+         xGfA==
+X-Forwarded-Encrypted: i=1; AL+hErHIfX6gzWSDvpaIdUKUuinImohjKwAOyase4NR7vGdSHtQPz5FJq6h+7fPym1clgMM8T5SfgSo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z99yuvW4om5jawWD0uls7Sf02iwXSkFjeca1PQ/sPE65IFba4qf
+	w+lI/ms4nn4gb58cRwB43nTG6REN03/YP13PBPrAdAwSP+FQcF4fn6Mi
+X-Gm-Gg: AZFdTZdqrtXX6dThFnKIizZFeII3SJ0gkL9tkuvIKhOhCyyScLLMzAJCYhuwtvqJgOR
+	F1+mqmfoEQx9qbemmkMviACD2/yTdWMI6CRa03bwHnV44Bgij0OOLQ2LIPqZxgziIqIr+MqJU3y
+	uJajo9DzSpT12f5YwU1j9J1vffGW9gLGbsWlZG0Eg02PKbVyjYrEf4nXiG3FcuzcRpF7JU5UjZ6
+	c4hYimMQjanrcVtgVZvkm8sYGmlR9/2wvGKxvh6LkXIpk+UdVdJeoXTM4tLSnRSVWTFatXgnpR3
+	QJzIYuLTr94SiH7uCimyuwvm2YokI/dTNhVRrf+Rzsm7Lw5J1nUrq0vyaD8SCswJ7yAsyWVwYGw
+	V/90g4BxbJQEKPo8lHKAKr0tKSJOEi2N+uKE+XvO6ZQr4ZunfC8bJ9BPZdM7Cecgt4FZbweZcA5
+	cV5cY1Vj5BrCyZJVamo1fqCi5xRhf0qA3kPmBQlllE/jRBQyRWI3KsSFtYs344WuJhKpVWKoGSe
+	nbsyhrSWJSE8K4gnCmlOYnhR7IPpTCzPVSGGUkdDZ8W21Y8FwFZeQiqqF57gX1Mk1Yya4qyHrxO
+	Q4MvlIwnbNANAUAkc9IfQannyCxv84bGKp8kSost96xw3+kTxqU4PTU3XpDnexaePBgzjL0GSYC
+	YeAgDazRZM2fyQSUPZ7YLVwtOJEL8d/s/rLJAsCqvxJhs9LZUybTlGjP6MQeA
+X-Received: by 2002:a05:600c:502a:b0:4bb:bec2:33ee with SMTP id 5b1f17b1804b1-4bbf109d05amr194305395e9.1.1796679414391;
+        Mon, 07 Dec 2026 13:36:54 -0800 (PST)
+Received: from L-022584.energy.envision.com (dynamic-077-012-155-244.77.12.pool.telefonica.de. [77.12.155.244])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06b4de3asm17951305e9.0.2026.12.07.13.36.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:35:58 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Stefan Eichenberger <eichest@gmail.com>,
-	Yao Yuan <yao.yuan@freescale.com>,
-	Wolfram Sang <wsa@kernel.org>,
-	linux-i2c@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
+        Mon, 07 Dec 2026 13:36:53 -0800 (PST)
+From: Xin Xie <xiexinet@gmail.com>
+To: netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	andrew+netdev@lunn.ch,
+	willemb@google.com,
+	shuah@kernel.org,
+	kees@kernel.org,
+	petr.wozniak@gmail.com,
+	qingfang.deng@linux.dev,
+	fmaurer@redhat.com,
+	luka.gejak@linux.dev,
+	bigeasy@linutronix.de,
+	xiaoliang.yang_1@nxp.com,
+	skhawaja@google.com,
+	liuhangbin@gmail.com,
 	stable@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH v3 4/4] i2c: imx: return -ENXIO at once when a DMA write is not acknowledged
-Date: Mon,  7 Dec 2026 22:35:56 +0100
-Message-ID: <20261207213556.1093041-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <sashiko-outbox-254925@kernel.org>
-References: <20261207172344.3616028-1-mehmet.fide@gmail.com> <20261207172344.3616028-5-mehmet.fide@gmail.com> <sashiko-outbox-254925@kernel.org>
+	sdf.kernel@gmail.com,
+	xiexinet@gmail.com,
+	lukma@denx.de,
+	fmancera@suse.de,
+	danishanwar@ti.com
+Subject: [PATCH net v11 0/3] net: hsr: fix super-packet forwarding
+Date: Mon,  7 Dec 2026 22:36:48 +0100
+Message-ID: <20261207213652.1989-1-xiexinet@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,17 +120,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can this complete() fire after a transfer has already ended and wake the
-> next DMA transfer prematurely, unmapping an active DMA buffer?
+HSR and PRP tag, number and de-duplicate each frame on the wire. GRO
+and GSO can hand them one skb holding several frames, which the lower
+device then drops or which goes out with a single tag or RCT and
+sequence number.
 
-Yes, with a threaded IRQ preempted after the store. v4 completes only
-when the I2CR value the ISR read has I2CR_DMAEN set.
+Patch 1 segments GSO skbs before per-frame processing, outside
+seqnr_lock. They come from GRO on a port, or from a container attached
+to a PRP RedBox interlink through veth:
 
-> Does returning -ENXIO directly from the polling loop leave the NACK
-> interrupt pending and unsynchronized with i2c_imx_stop()?
+  container/netns                  host PRP RedBox
+  prp0-peer ---- veth ---- prp0-int (interlink RX)
+                                  |
+                           split GSO into frames
+                                  |
+                           sequence number + RCT
+                              /          \
+                           LAN A        LAN B
 
-Every error return of the DMA paths reaches i2c_imx_stop() that way, the
--ETIMEDOUT one too; the missing IRQ synchronization is older than this
-patch.
+Some old Linux PRP senders put one RCT on a whole GSO skb; patch 1
+drops such aggregates when it can detect them. With GRO_HW off on
+virtio-net, the host may segment them first and the RCT arrives as
+payload; upgrade the sender or disable GSO and TSO on its master.
 
-Mehmet
+Patch 2 adds the recursion check Paolo suggested [1]. Master TX,
+interlink input and the supervision senders hand frames to the ports
+with seqnr_lock held, so a port that leads back into an HSR/PRP device
+in the same call chain takes a seqnr_lock under it. syzbot's bridge
+topology gives a lockdep report; a tc redirect from a port to its own
+master deadlocks. The locked section is now marked, and a frame that
+reaches it again is dropped and counted. Unlike the sketch, the mark
+is kept in struct netdev_xmit (per task on PREEMPT_RT), set with BH
+off, and the report is a rate-limited message.
+
+The mark is shared by all HSR/PRP devices: inside a locked section, any
+frame that reaches an HSR/PRP master transmit or interlink input in
+the same call chain is dropped, also an unrelated one dequeued from a
+master's qdisc. Passing them needs seqnr_lock released before the port
+transmit, which is left to net-next [2].
+
+Patch 3 adds selftests.
+
+Tested on a lockdep kernel: the new and existing hsr selftests pass,
+and the syzbot reproducer no longer reports recursive locking.
+PREEMPT_RT is compile-tested only; GSO skbs with unreadable fragments
+are untested. No new W=1 warnings.
+
+No stable backport is requested.
+
+Based on net 6902a2bb708c; also applies to net-next. Patches 1 and 2
+conflict with Sebastian's pending net-next series [3]; their notes give
+the resolution.
+
+Changes since v10:
+- Dropped the GRO patch (v10 patch 1), as Paolo asked [4], with its
+  tests.
+- The port type refusal (v10 patch 2) is replaced by the recursion
+  check [1], which also fixes the redirect deadlock from the AI review
+  of v10 [5]. Unlike announced in that thread, the refusal is gone:
+  the check covers the syzbot report alone.
+- Patch 1 (was 3): GSO skbs with unreadable fragments (for example
+  device memory) are left whole, as before this series; dropping them
+  broke their local delivery. Reviewed-by dropped with the code change.
+- Patch 3 (was 4): GRO policy and port refusal cases removed, cases
+  for GRO on the interlink port and the redirect added. Single-producer
+  cases now send from one CPU (raised in [5]). Reviewed-by dropped.
+
+[1] https://lore.kernel.org/netdev/923664db-2b04-4440-8b07-2965c1e97aa0@redhat.com/
+[2] https://lore.kernel.org/netdev/20260805-hsr_deadlock-v1-1-d8a6f06fc5a8@kylinos.cn/
+[3] https://lore.kernel.org/netdev/20261203-hsr_ptp-v14-0-1511ffd4c362@linutronix.de/
+[4] https://lore.kernel.org/netdev/6aae7800-5306-4839-a4c8-56265a0fae45@redhat.com/
+[5] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261117141922.20-1-xiexinet@gmail.com
+
+v10: https://lore.kernel.org/netdev/20261117141922.20-1-xiexinet@gmail.com/
+v9: https://lore.kernel.org/netdev/20261112153333.20-1-xiexinet@gmail.com/
+v8: https://lore.kernel.org/netdev/20261107220544.20-1-xiexinet@gmail.com/
+v7: https://lore.kernel.org/netdev/20261009201324.17-1-xiexinet@gmail.com/
+v6: https://lore.kernel.org/netdev/20260809121455.1745-1-xiexinet@gmail.com/
+v5: https://lore.kernel.org/netdev/20260807140751.1351-1-xiexinet@gmail.com/
+v4: https://lore.kernel.org/netdev/20260803222211.877-1-xiexinet@gmail.com/
+v3: https://lore.kernel.org/netdev/20260731090224.18-1-xiexinet@gmail.com/
+v2: https://lore.kernel.org/netdev/20260724161253.79-1-xiexinet@gmail.com/
+v1: https://lore.kernel.org/netdev/20260722171836.196-1-xiexinet@gmail.com/
+
+Xin Xie (3):
+  net: hsr: segment GSO before per-frame forwarding
+  net: hsr: detect transmit recursion
+  selftests: net: hsr: verify segmentation and ordered forwarding
+
+ include/linux/netdevice_xmit.h                |    3 +
+ net/hsr/hsr_device.c                          |   24 +-
+ net/hsr/hsr_forward.c                         |  215 +++
+ net/hsr/hsr_forward.h                         |    4 +
+ net/hsr/hsr_slave.c                           |   12 +-
+ tools/testing/selftests/net/hsr/Makefile      |    7 +-
+ tools/testing/selftests/net/hsr/config        |    6 +
+ .../selftests/net/hsr/hsr_gro_superpacket.py  | 1199 +++++++++++++++++
+ .../selftests/net/hsr/hsr_gro_superpacket.sh  |    9 +
+ .../net/hsr/hsr_ordered_forwarding.sh         |    9 +
+ 10 files changed, 1469 insertions(+), 19 deletions(-)
+ create mode 100755 tools/testing/selftests/net/hsr/hsr_gro_superpacket.py
+ create mode 100755 tools/testing/selftests/net/hsr/hsr_gro_superpacket.sh
+ create mode 100755 tools/testing/selftests/net/hsr/hsr_ordered_forwarding.sh
+
+
+base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
+-- 
+2.53.0
+
