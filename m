@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649773;
-	b=P59q/SxFBc5eT8nzJ7SJ+TXTzqpeNmcHINhD0ThF0qdFGSnZAuTjns8+lsrWrHh5CqDV
-	 ZRXAv1Zqpm8tyuaHsdUyrLFzBtXY2gARDSpfpFXV7jQoBP68q9vd3cBKDB2uwYzsZe2dU
-	 S0hkmlx9+PtZdH1+HiGShqV5bgN0387v2qAdBygFCZ9zt+bcJ85fS+/U9UWATdfTDmaPf
-	 WEERPkZIgdIAC38w9mjxtqeKYQztLTmLoA1WKfcNTQgD1RiYVnSruPaxovJ39zpndO4m1
-	 hvuqb6H9wLtc6nVaaWo8JhrzjOumc3qnZdYdvAm6LLneYX4/G7RYBcD5dC4R1DtwMPg==
+	t=1796649775;
+	b=GBSx8OT1zL0nwp59kVfh5Kx+sqoADFcx++UxewnY+UwGNrGj7hCcEgfgzwl10FZRdWzw
+	 5VbKd8Jl+f3wsIHMjpgeVcEV5NxK6Hh8H2wJtbByR/X8QPyDtZ/+syrQs5PQVxQqKomxy
+	 ELpbTpUIZIQCPnVRAMkbSy+hMGIzYedbvhWf/LKbfyV1k7E/U79Q3BoqdQ9ZgsOXKn1EE
+	 UN1uTSHpDjsMk2uwrkF+5FIL3y6iS7wa7EJgucEiHW2DDPq3gNXazPJUHab8N6kOciRPl
+	 jzF60sceU0mUahGcPDT5f2qgJRchtR4XaD1NFxtXRqb5E4O6nFKbMz9DoWhmbvX4xfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649775;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=AkqHNEkfGNmOPMybViFw1/JqQ2PqkMwPOFzM7LssOpo=;
-	b=sjm27tFh02WdufFAOe/+DJeN/wzrANXsoSLOXbizbkyqnRy9InoJWxp4BJLJHvQ7MVmr
-	 ontWAZ36tp/2+hdlLtKKgb8E14Z++ZYZ2CNRVMyAQ+ZCAkoYNklctasl3/CfhYETCr7Sv
-	 r3zIPbAlVdrjLiEKidJRfGf9CxRkP2YqujIj68RihRHKH1pitaxsx0LFnjSaSx04ef5eY
-	 95o5zlW0lZhMX6eMh+5jEWlmPEFpC5TR9y3a27Rd5+DIrLeEIjy29y6K9HsYibCKYKqU7
-	 CtINnnxlyXz8w+DNzZW7TUurRBjBP0vIhOlNV1g1do8ukP1swLBWUnKDaZvSOQsZsWg==
+	bh=B8xQZTaKvlqiwNyvcGYgPl9Z2YrQ84KQulnYDwf3E1w=;
+	b=ku2r97ipRrsMstLSX1UJvRRIKGclbtkObIV4dnnQFyMtmEACs5LwUy0dEpJrvbn+mTZY
+	 mV/ceJ2S/XasZSAM4o8ySlMSHFgOv2wVDw58aYSqGLa82uZOOrNV0Ym6TT1x2Yn6dZjkv
+	 dB90RIM5K/QHy5T4/BH11PMq3LYUMUiv+UX2sSmdxZS8/z4wBuWeSv+QF74F3JVoZK5Zh
+	 9iZQq06ofpEsjpDyydwU8k6vS6upXJgamyKrM/FdsrTyemUcpTfHo+dNqyK3SxrAr5ZqG
+	 6QtkOepLnRwgkqKUpReDqELbANXz0SM/xWArn+OvF7v9KmdLtqkcThfANt1LgfZjCTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="2iBpD/Mh";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZV6W39GG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 390CA606A68A
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6937C606A330
+	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 13:22:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2iBpD/Mh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51DE11F00936;
-	Mon,  7 Dec 2026 13:22:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZV6W39GG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5D831F00A12;
+	Mon,  7 Dec 2026 13:22:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796649772;
-	bh=AkqHNEkfGNmOPMybViFw1/JqQ2PqkMwPOFzM7LssOpo=;
+	s=korg; t=1796649775;
+	bh=B8xQZTaKvlqiwNyvcGYgPl9Z2YrQ84KQulnYDwf3E1w=;
 	h=Subject:To:Cc:From:Date;
-	b=2iBpD/MhjrNqSxl2vPnIbXL4wSrcjZILKHE5d3kw6LCyzPNyS5q/JV8bEkmkCwMSq
-	 6UkFYhESuLBwLpLIo01QijGsPkyC5DG8k910RQhpXTGcuYO3r0idChHHGJ4kzy3GnH
-	 URnhY6W0VRKTfrQATsvGo7VuKioxPrVl6V0vXHN0=
-Subject: FAILED: patch "[PATCH] mm/migrate_device: fix use-after-free of the anon rmap" failed to apply to 6.12-stable tree
+	b=ZV6W39GG9elMPkb+XhHrWF/9TRHV/v6vNAa89v8TD9siBESayqn34ZBnw2WNqCAg3
+	 xfvPsBxx7sxa5+K4mdmiZadcumF6lXLoKqit/lQxElC1srI4CzQPeqUW3qlXaJQLA/
+	 Bbecx9x7VnpNQk4GrLU0IxlNyRMMXVH5bj81iz8E=
+Subject: FAILED: patch "[PATCH] mm/migrate_device: fix use-after-free of the anon rmap" failed to apply to 6.6-stable tree
 To: ljs@kernel.org,apopple@nvidia.com,chris@chrisdown.name,david@kernel.org,gourry@gourry.net,mason@kernel.org,ziy@nvidia.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Mon, 07 Dec 2026 22:22:42 +0900
-Message-ID: <2026120742-clerk-dangle-1b77@gregkh>
+Date: Mon, 07 Dec 2026 22:22:43 +0900
+Message-ID: <2026120743-valium-small-e8fe@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 11990871862e699dd41f16a77cd5bcefe33883db
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120742-clerk-dangle-1b77@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120743-valium-small-e8fe@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
