@@ -1,71 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677185;
-	b=Hh24Enul2Gewl9KgWxssDse4tRvV75+A2La6c6QKB5No0GQ4DsUUgq/fUlvpacMTCkRg
-	 P4rZn4wPmO2xI/s4q1K6qh+VSpmdFBA10FL3pEBiXsrkB34aynPLUp7jhqcR4OwZXf+hN
-	 Cdkhy9TPiavkyejLhaGOUFjx7KsO+QBxffF0o4Z/5XmLQNVzREHgOqgfJUU6GBlJYI7sq
-	 bZfWoilMexC8iWqmwR6cmzKFLlfUtSdSKs21lcsjDi6ztVA6ghpVK3OTJ5i11lCxKyh2J
-	 eejd1TjVnq1osSW2f8ItM2RvTF4+BrWgzS/4gyZ1c5R3c34OsvZpWwIiRH+gzSymMVA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677185;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=YwzRFw01aUUKzDKph2DJnp8F+ELxOxhnzaYMt/TJTJM=;
-	b=MEmRyd+siW1jxxah3LizTw0WcKIAiphDD0c7WN3cm0AEGqK4fDwtFgPSaKKF9kQBjmGo
-	 Vrm2X0JFgL3THPPPeOzOQOUvSX2Dbgkt9roF9WDE64Q7a0fq9ZGPIZFVFSYj8ma68Sx+g
-	 DS93x3hc/VTsOPjIRc5kYSuInqqBWMY5pf7Vle6yH7Zn1oyVrjxqjjcFfR4vS5W918Nua
-	 KJRwm8my6sgR+MRB1Om0Vpg77BwyjkqmIgsWo+6vhnRNOa/MBnOpOUF0B/4vdY8xEIT3J
-	 C4m0AO4DuCYRRbN3HVe3NqeilU0O6bwmihL7egTlH3QQojHN5GsniFFKSXSEbjEtzuw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ENG2x41I;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796677328;
+	b=hv90WGLYuj7iIdU9S2EnDIUPwIqh3X5GWXzHVBvDIzNmKbprfn2QNRnYtebDX5G5K16S
+	 +0kEYhqOPPrXSGSnCaPXQ8yfMj+z0yi5jvfpwOcApQgiNyjAO2NH/rjEEJPjXeE0sk2fZ
+	 zt8pGMQLIBzs1COpx+ZwGFNsnXfOCxpY08DHv2asvY40OHcc6H/K/WT4n8uTdf1fDQ0Yu
+	 jz8tfdVwWn101JH09hFLTAvBLeEnH5nwHk9aqAT8RdqYfI/2vPpsRmX+iPhM60HrGM5q1
+	 CtEWJWnFgF46KF48P61Si5lg626jN29nEBfwTqblu6s6L+nKaRHSTx1U6n0UKSU8DaA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677328;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=tWZ2JhliijSgP5Oo5FaBHq/AcOjmPhuLX1ajInRD2dg=;
+	b=242LpdLes5Fm3W9dQE5ZYsaK9wRtY4q9zNDkS/umhy88CMJrH0gQC/cffV/3aUKQ9cBO
+	 4UhXLjZqBhyDB2Pu8TuhdkNRY3FxsKzEXZG393zgqqiDg5rZHSNDuEGO9TjzwPBf7DZr4
+	 Xoiok/NJrtsLChqDKIbiyyqA3cYXC3mtgPvU1rTCvol/MxVSDurc98BBgVIllwXIa5+59
+	 oDyVPdRobM2aV3Bg0Gi1NJ7TPu1qhFzin2+9EWv2sbdncfS1114ogyHVz9C2AQQAgD+DA
+	 Yk/OePsKJSiNA6Gz88x3LgShWU1+oisnwszM8Vx2Pt8gkGbdsJgEJqrkPWkSIZR5EEw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=nCpxdPtn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.51
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010051.outbound.protection.outlook.com [52.101.56.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAE5606A32D;
-	Mon,  7 Dec 2026 20:59:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6774606A31D;
+	Mon,  7 Dec 2026 21:02:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6774606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ENG2x41I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED27A1F00936;
-	Mon,  7 Dec 2026 20:59:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677185;
-	bh=YwzRFw01aUUKzDKph2DJnp8F+ELxOxhnzaYMt/TJTJM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ENG2x41IAVMWKMljOmmUq5by/dWiTOcd7ymZJb4il7cENC3p3K2wpfOSntWLmCoEx
-	 HbTPUc9FOf8n5XpuxuVgRJ5Sc9jahDmRUEBoOMT4bJTcOPZ2uq10BKTpBjAJb0ZerB
-	 XlTOFpKjXUmudeAKFLcstQ4iyxL9Y4GWuMbfeUL0MS5QK436qbuWA7gRsJy8jgHuf3
-	 Y3KBfDgUco8V6H+an4udZWNa7aT2J543LneGq+wRD+fkodXscVrzVoid8OdKSxZtQ5
-	 F+GsyP/jh7Kv/3GiETL15DcfCr0bix021tgLCT0yZbaIE94SL9BEUldRv2GAd/XBVP
-	 n6H4FhAOlponA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xafoE-00000008MlT-2FYh;
-	Mon, 07 Dec 2026 20:59:42 +0000
-Date: Mon, 07 Dec 2026 21:03:36 +0000
-Message-ID: <87bj6wolav.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: Oliver Upton <oupton@kernel.org>,	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,	Zenghui Yu
- <yuzenghui@huawei.com>,	Catalin Marinas <catalin.marinas@arm.com>,	Will
- Deacon <will@kernel.org>,	Mark Rutland <mark.rutland@arm.com>,	Karthik
- Bhargavan <karthik@pereq.eu>,	=?UTF-8?B?Q2zDqW1lbnQ=?= Blaudeau
- <clement@cryspen.com>,	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,	stable@vger.kernel.org
-Subject: Re: [PATCH v4 1/5] KVM: arm64: nv: Fix AT emulation for TCR2_EL1
-In-Reply-To: <20261202-nv-tcr2-v4_send-v4-1-6baf9cfdae8e@pereq.eu>
-References: <20261202-nv-tcr2-v4_send-v4-0-6baf9cfdae8e@pereq.eu>
-	<20261202-nv-tcr2-v4_send-v4-1-6baf9cfdae8e@pereq.eu>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=nCpxdPtn
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=C4A1NzvFovJuQkCchLW38+T612JamDoV1gFqiOSo0Qos7ClurqdZPZrMtsvMs+vU7XgdYjhH8SdfdCw35V+EMacS7S4mTccs3SfQHlSlSjE2IaBV2ZwMfO+YzFpNOktiQuXwc3xvo0JFQy8iEq3kw7ZJrWyHrxzQsLu/4k8WL7p4UuZpJTgtJZdComZswQRLRYt5+ZUj4JO7z16hlHlUADAeMQvcTZYQsi6+ijzD5zmrSEcjBoEm/+MPYz3kAB5skXpR9XfoYfrOr6E4/4F7MrqufDh0ZuqDtiJuB/Zy6LADpvuu3/zM6r28IobuaBp/8sFm4DicSs87U7TMvSIfHA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tWZ2JhliijSgP5Oo5FaBHq/AcOjmPhuLX1ajInRD2dg=;
+ b=ChSrMNfds7XUMm4dxPVNjOqHoNMMa95rNg2Cyzizy3ygKKmztCKqbVOdmo3suQax1b97J4m+O5G0Ua40MdYoS7+UEOycqqUPITAOWTeSGd7Zo9CMfEH+TT0OdibHHtpM9Gcv0KkOWlyefyD5pvhjvGoBHMk76bhYL+ANlmV40D/an+ALTwKvgiNS4DnbNso72znr0hdv+rgWJnj8ol6W1SRD/MtiaGkBfhccMGxJABJw14edgELLYwxhSdVHPZsmhxVhFgEiH5z9JUc80uzVfe1X0OFHUlqmAAv/xbf4NR7LivePm20aTyc+jErBPEpK2uYWSE/Io1z2JZp27EuXfg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=tWZ2JhliijSgP5Oo5FaBHq/AcOjmPhuLX1ajInRD2dg=;
+ b=nCpxdPtndhOYCpkPFl2qoLidxf1kPpb3f7GVimb6SknA2Jv6dfYnBhoS+w0K4jzpZQKw7zlISXP6zHnNeu2g1iGcc9o4ZjmdsV7rB7MzkC7ldABmXp/6jlsJAkZO1DDAFQyIIEPR0AwFKUWoNUjfN4ZPnrDuluGwJUjMVSId4NZaqvVg8wpm2HTxRAD0wLSV9XWjMZIevdDWc/o6fqBVXx3TfBjeNXtWZbDcbdUyDmgAZe+NfuBDjQ05w9LTNdDxVQPera8nCnYvgU/tX1AKjEIDCDrNhkRhoeoyeLBstz7x6lReVYIQoNxHe77iIgq5hOsiSbmDimbArNRqgArxng==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
+ by BL1PR12MB5851.namprd12.prod.outlook.com (2603:10b6:208:396::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 21:02:02 +0000
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0%3]) with mapi id 15.21.0688.011; Mon, 7 Dec 2026
+ 21:02:01 +0000
+From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+To: Rong Zhang <i@rong.moe>
+Cc: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Corentin Chary <corentin.chary@gmail.com>,
+	"Luke D. Jones" <luke@ljones.dev>,
+	Denis Benato <denis.benato@linux.dev>,
+	Ilpo =?UTF-8?q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	David Lee <david.lee@trailofbits.com>,
+	James Ye <jye836@gmail.com>,
+	Armin Wolf <W_Armin@gmx.de>,
+	Dominik 'Disconnect3d' Czarnota <dominik.czarnota@trailofbits.com>,
+	linux-input@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 1/3] leds: class: Refuse sysfs writes once unregistration has started
+Date: Mon,  7 Dec 2026 22:01:57 +0100
+Message-ID: <20261207210156.3639516-5-aambrozewicz@nvidia.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <fe88a6272ccc455e74f957fda74ba1e0fcaf70f3.camel@rong.moe>
+References: <20260709101210.104975-1-david.lee@trailofbits.com> <20260709103011.60FE51F000E9@smtp.kernel.org> <20260723112813.GA3363113@google.com> <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com> <20261207-leds-unregister-v1-1-aambrozewicz@nvidia.com> <fe88a6272ccc455e74f957fda74ba1e0fcaf70f3.camel@rong.moe>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TL0P290CA0005.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::16) To PH7PR12MB5974.namprd12.prod.outlook.com
+ (2603:10b6:510:1d9::19)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,252 +113,85 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: dan@pereq.eu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, karthik@pereq.eu, clement@cryspen.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|BL1PR12MB5851:EE_
+X-MS-Office365-Filtering-Correlation-Id: b7f3f92a-c74e-4cb8-54b1-08df54a556ec
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|22082099003|18002099003|10067099003|56012099006|261021121427099003|261026121527099003|261102123227099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	xD3+7N3AX2H96KovuLBhf1yS2IFEvdFkZXaakGejOpMPywBxPbPtJYNFK1M4E2P1qRh4TyswSvTGfJQQ2hWsmNy23O7bevkjJwEmQa8WxmhoXQkihKIoYwoL5c9YqBlGiURr9Oyfx2f/zfjrCgGlMaEFQAyV6fFPYc5HwOepgs8zWYItgm0Zn2SwB3Dv3kKCvmFrkvj+B4ikvXcCey9N3WjKCbGe/V29PQ76hAIRx7h3relfBbBWW42JFdDJo1EKZ0vYEQhdKZF/+dpo+T00gQtkMqUx5izfpynvbxZdgApB2Rj10VMOv6Bd2TS1K/c0jjS77Nzf0WW/e3C3wVvkVuIYu4MCLVuItNmiXvHmrzMCyBme1K+34Ke/4nkfZHh7wngACSbp7C7vpUsBqIqBBoOb0IHg7jdQAZaPgaNKOkAlw2U8G5iKF1ATcUyBPfybbMzb3kjWrCs6MeNn3ynjkQp8K8RMn6DO0wF7W5c4KmtQywyJ54mRIaTDJ4WWmobKeWm5OhoSktJK/Uvl/7NNnJ3BDl43odTPTUeitiSBSWBLkbDRV0Vu8hqcOaNOhn8T1AdhRKqj2XiwQfHJt+uVO2tnnAzD5mI585+4kfz7TsHxccVzuzXm07PLpWK2AvRg4h7bl0VaooIuuq+vc5Ndeqeqbmtzh2anPRMwZ+dqnHc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261021121427099003)(261026121527099003)(261102123227099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Zz0tP8DPeGZApu7FKafG0BscAYR6SgAiAiAYOaqf/xhBtrBpj0nuIzO9c1Mh?=
+ =?us-ascii?Q?p6syUeLnKwhUXuvKpUUIjC+pPLdoqVKGgVPmJKrOjlHGZIIbu0Eg3GTRL59X?=
+ =?us-ascii?Q?q+8O7INcNGBX3lrYhhqAOsmqLExPu6UROiTtQOrwMMhC3vfHdfeNJz9uxQOo?=
+ =?us-ascii?Q?ligu2KQFRjBv1suydGg+V/TYN1k9oqR5OoLjbSLqbLKa/7UQX8hwWDYAzYgs?=
+ =?us-ascii?Q?nW/Je8RjhYv0K+OaXYPmVBXg0h75rPkIWg/SmCWRa/33DlwLVYxcj+L7pncN?=
+ =?us-ascii?Q?ALPIVcQNKsSYuav6fQxkQ0EJXO3fjfXLk2VFphXNW80hr4qZsZuhFn/aNrtH?=
+ =?us-ascii?Q?EzFrihcP8lDPKaaiolNdj50F+j+h3Th+xIhzkXwbsHam+ZEgX/O2XtCHidOF?=
+ =?us-ascii?Q?sRxnfvFNNrG5Eh5YPNIvjUuiuZMkyU9N7liw44/aYVlaFQjJCWydPws56LM2?=
+ =?us-ascii?Q?YLacRyNWD0JdyYsC/6ZMv1uWcYGPStE1uUb/BHVaFc5Fo85mneX555TFfa1o?=
+ =?us-ascii?Q?xUbycmiUZ7MZd36rl4kYUzFrSqmDh/YlDIX7uCu2pYqpqRxR54cHoMztFwT1?=
+ =?us-ascii?Q?AfrG7Xrn53hLZvp3BJFBij7gSEPo69inW/1oqA/FxJtZ3g0rL+qAhj0qhOeA?=
+ =?us-ascii?Q?mR7omvOEkmzMSwZ0mwpBC5im/31TsQIe/7b+BWrSRrIUmAprIvg/zAcamVed?=
+ =?us-ascii?Q?S6ObvmoFAuLyWCe78hE0g9P0h9TeRJhZDyz7Dh//ZILUItQY404m7BEl0ZZf?=
+ =?us-ascii?Q?WIs9DlRmL9BWccXkCMXQ/KQTGR5UKSZMxfzqdIrPRFfPO1LsfIfNG81p8mwa?=
+ =?us-ascii?Q?rjYvsFjiO5QsI6Y4TXmc0PTEXzI2hZpO5mL5PwbZWCIW9+/fZZi0q3hHpJkD?=
+ =?us-ascii?Q?MI4OPrbBwB5gGkypqLdFGW7x8g5csHXwg/6Aa2lNyf54o0rT9Fz/8y1smWWY?=
+ =?us-ascii?Q?3AUH6FH73QdVuvbu284vU+L2ZUEgAy4PFv7+4kYZcrbaw7sRXRjlpmoNk51Y?=
+ =?us-ascii?Q?JqFL/6HNjvhRALTwVl7VTCC+33VV83S+sAXtDxJqnPmuoGbaDb9l+1aT3b1p?=
+ =?us-ascii?Q?sqJ2ZsSZK5780hCDer134cBLjg9N9umdsnFb4gpLSQNFEYr5NLuVC4gYZhk/?=
+ =?us-ascii?Q?ChTVhj5nyYdXogFiR3VkbPuGhQgFXizfAaCYV2NiyucVdCG28PLOx1Xl8jQn?=
+ =?us-ascii?Q?xfBHy5+ORHmRCY73pd9qU8U3n7MhW2AijxqS64BltIuPxOZMyXLMerwPySie?=
+ =?us-ascii?Q?BoNXGCiIbzse+zeVEH9Dfx5HXQSE3jMYf6HETjyck40LlfS3DimbDgMkxchm?=
+ =?us-ascii?Q?7mfIj3T9QxODHdkO0dJ+jokbO3UgXKH7/oevh1nIdcGCJ8Fhm5kKZ2rmLQAV?=
+ =?us-ascii?Q?tUKYRP9lLMIU/T5qS6tNNBUvvkKt35ZfH4Q2iSMumDmx/eyAxmrid7kCqT4R?=
+ =?us-ascii?Q?1yJFITd9JzlFDPIFzTVz9rFZZfJhFnvoYapdDxOj1tJUImp746+Agzk+HYav?=
+ =?us-ascii?Q?qMwn3ZS9YNdeQilUTZMp4U2A09tyHA0AW+1C5TGI8AFGHa8wWhJn3HeZGSGz?=
+ =?us-ascii?Q?YgeYuf0DCASFRa5JrkyxOi3jrdf9tdjeZlll1Aj8jcLvE8m0YbSSg0HXtcvr?=
+ =?us-ascii?Q?j9ZQ6Q9Nji0/YwgZs4u1361XqMBrvGFAtGBiLcGZpaKCR8Qc9hi3k6YFmQZm?=
+ =?us-ascii?Q?ITneaEFYM1TDTG5vDJZqJy0y7x60ptuKuNDRADvfSgxVo2fHsGak1m2xhyM+?=
+ =?us-ascii?Q?TJoe6XbtwQ=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b7f3f92a-c74e-4cb8-54b1-08df54a556ec
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 21:02:01.7818
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: GBk1EbcE+9O6vE1n72KbgTTNFf7p3+z75F8XSmQz1lgTAUdXC9gPbxPWyqCKlsr8A63sOx/6tKoAnqQ7yoQnqA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5851
 
-On Wed, 02 Dec 2026 10:08:56 +0000,
-Dan Carpenter <dan@pereq.eu> wrote:
-> 
-> Arm provides an AT instruction that translates a virtual address the way
-> the MMU would and returns the result.  We emulate this instruction by
-> setting up the state and calling the actual AT instruction.  There is a
-> bug in how the TCR2_EL1 permission bits are handled.
-> 
-> The TCR2_EL1 register has bits which turn on permission indirection (PIE)
-> and permission overlays (POE).  When these bits are set, the AT
-> instruction reads the permissions stored in permission registers PIR_EL1,
-> PIRE0_EL1, POR_EL1 and POR_EL0.  If you have the right features and
-> permissions then the return value from the AT instruction has bit that is
-> 0 if the access is allowed or 1 if it would fault.
-> 
-> The bug is that the current code assumes that if the VM doesn't have
-> the feature then the host doesn't have it either, and isn't necessarily
-> true.  The host can have the features but disable them for a guest.  The
-> way the current code is written, if the VM doesn't have the features then
-> KVM doesn't bother to load the TCR2_EL1 or the permission registers, but
-> uses whatever was left there previously.
-> 
-> The impact of this information leak is very small.  It's hard to imagine
-> how knowing someone else's permission bits is useful to an attacker.
-> Claude suggests that potentially two guests could set up a secret
-> back channel where they communicate by flipping their permissions on and
-> off.  :)
-> 
-> Fix this by clearing the PIE and POE bits in effective_tcr2() when the
-> VM doesn't have those features, and load the result into TCR2_EL1
-> whenever the CPU has TCR2, not only when the VM has it.
-> 
-> When the AT runs on the guest hypervisor's own registers, in
-> __kvm_at_s1e2() and __kvm_at_s1e01_fast(), use the new load_guest_tcr2()
-> function to load the guest's TCR2_EL2 for the AT and restore the
-> original value afterwards.  If the VM doesn't have the PIE and POE
-> features, those bits of TCR2_EL2 are RES0 because
-> kvm_vcpu_apply_reg_masks() clears them.
-> 
-> There is a closely related bug in __kvm_at_s1e01_fast().  Here the issue
-> is that KVM is performing an AT command for a guest hypervisor but the
-> POR_EL0 isn't loaded, so we use the VMM's.  This bug is triggered when
-> the guest hypervisor runs with HCR_EL2.{E2H,TGE} = {1,1}.  Fix this by
-> loading the guest's POR_EL0 before the AT and restoring the VMM's value
-> afterwards.
-> 
-> Fixes: 477e89cabb14 ("KVM: arm64: nv: Add basic emulation of AT S1E{0,1}{R,W}")
-> Fixes: 23e7a34c8397 ("KVM: arm64: Add AT fast-path support for S1PIE")
-> Fixes: 846c993df982 ("KVM: arm64: Add POE save/restore for AT emulation fast-path")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Dan Carpenter <dan@pereq.eu>
-> ---
-> v3: Re-write commit message
->     Add a new fix for the guest's POR_EL0 when HCR_EL2.{E2H,TGE} = {1,1}
->     and add a new Fixes tag for that.
-> 
->     Btw, Marc the zeros in the load_guest_tcr2() don't come from the
->     reset value, they're actually set in tcr2_el2_feat_map[] so that
->     should re-assure you.  :)  Update that comment.
-> 
-> v2: Restore the original TCR2 at the end as pointed out by Sashiko.
->     Cleanup the code based on Marc's review.
->     Clear the guest's TCR2 in effective_tcr2().
-> ---
->  arch/arm64/kvm/at.c | 55 ++++++++++++++++++++++++++++++++++++++++++++++++++---
->  1 file changed, 52 insertions(+), 3 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
-> index 30d8f062b2c2..893bf88f2f75 100644
-> --- a/arch/arm64/kvm/at.c
-> +++ b/arch/arm64/kvm/at.c
-> @@ -91,11 +91,18 @@ static enum trans_regime compute_translation_regime(struct kvm_vcpu *vcpu, u32 o
->  static u64 effective_tcr2(struct kvm_vcpu *vcpu, enum trans_regime regime)
->  {
->  	if (regime == TR_EL10) {
-> +		u64 val;
-> +
->  		if (vcpu_has_nv(vcpu) &&
->  		    !(__vcpu_sys_reg(vcpu, HCRX_EL2) & HCRX_EL2_TCR2En))
->  			return 0;
->  
-> -		return vcpu_read_sys_reg(vcpu, TCR2_EL1);
-> +		val = vcpu_read_sys_reg(vcpu, TCR2_EL1);
-> +		if (!kvm_has_s1pie(vcpu->kvm))
-> +			val &= ~TCR2_EL1_PIE;
-> +		if (!kvm_has_s1poe(vcpu->kvm))
-> +			val &= ~(TCR2_EL1_POE | TCR2_EL1_E0POE);
-> +		return val;
->  	}
->  
->  	return vcpu_read_sys_reg(vcpu, TCR2_EL2);
-> @@ -1384,6 +1391,23 @@ static int handle_at_slow(struct kvm_vcpu *vcpu, u32 op, u64 vaddr, u64 *par)
->  	return 0;
->  }
->  
-> +/*
-> + * Load the guest's TCR2_EL2 and return the original TCR2 so we can restore
-> + * it after running the AT command.
-> + */
-> +static u64 load_guest_tcr2(struct kvm_vcpu *vcpu)
-> +{
-> +	u64 orig = read_sysreg_el1(SYS_TCR2);
-> +
-> +	/*
-> +	 * TCR2 features are not always exposed to the guests.  If they
-> +	 * aren't exposed then the bits are RES0.
-> +	 */
-> +	write_sysreg_el1(vcpu_read_sys_reg(vcpu, TCR2_EL2), SYS_TCR2);
-> +
-> +	return orig;
-> +}
-> +
->  /*
->   * Return the PAR_EL1 value as the result of a valid translation.
->   *
-> @@ -1397,7 +1421,9 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
->  {
->  	struct mmu_config config;
->  	struct kvm_s2_mmu *mmu;
-> +	bool swap_tcr2 = false, swap_por_el0 = false;
->  	bool fail, mmu_cs;
-> +	u64 orig_tcr2, orig_por_el0;
->  	u64 par;
->  
->  	par = SYS_PAR_EL1_F;
-> @@ -1437,8 +1463,9 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
->  	write_sysreg_el1(vcpu_read_sys_reg(vcpu, TTBR1_EL1),	SYS_TTBR1);
->  	write_sysreg_el1(vcpu_read_sys_reg(vcpu, TCR_EL1),	SYS_TCR);
->  	write_sysreg_el1(vcpu_read_sys_reg(vcpu, MAIR_EL1),	SYS_MAIR);
-> +	if (cpus_have_final_cap(ARM64_HAS_TCR2))
-> +		write_sysreg_el1(effective_tcr2(vcpu, TR_EL10), SYS_TCR2);
->  	if (kvm_has_tcr2(vcpu->kvm)) {
-> -		write_sysreg_el1(vcpu_read_sys_reg(vcpu, TCR2_EL1), SYS_TCR2);
->  		if (kvm_has_s1pie(vcpu->kvm)) {
->  			write_sysreg_el1(vcpu_read_sys_reg(vcpu, PIR_EL1), SYS_PIR);
->  			write_sysreg_el1(vcpu_read_sys_reg(vcpu, PIRE0_EL1), SYS_PIRE0);
-> @@ -1452,6 +1479,17 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
->  	__load_stage2(mmu);
->  
->  skip_mmu_switch:
-> +	if (!mmu_cs && vcpu_has_nv(vcpu) &&
-> +	    cpus_have_final_cap(ARM64_HAS_TCR2)) {
-> +		swap_tcr2 = true;
-> +		orig_tcr2 = load_guest_tcr2(vcpu);
-> +	}
-> +	if (!mmu_cs && vcpu_has_nv(vcpu) && kvm_has_s1poe(vcpu->kvm)) {
-> +		swap_por_el0 = true;
-> +		orig_por_el0 = read_sysreg_s(SYS_POR_EL0);
-> +		write_sysreg_s(vcpu_read_sys_reg(vcpu, POR_EL0), SYS_POR_EL0);
-> +	}
-> +
+Hi Rong,
 
-I think it'd make more sense if this was moved up on the !mmu_cs path
-that leads here, so that any MMU context switch is done upfront.
-Toying with this patch, I ended up with the following diff on top of
-your patch. If that works for you, I can squash it in.
+On Tue, Dec 08, 2026 at 12:20:49AM +0800, Rong Zhang wrote:
+> This can be simplified with scoped_guard(), i.e.,
+>
+> 	scoped_guard(mutex, &led_cdev->led_access) {
+> #ifdef CONFIG_LEDS_TRIGGERS
+> 		scoped_guard(rwsem_write, &led_cdev->trigger_lock)
+> #endif
+> 			led_cdev->flags |= LED_UNREGISTERING;
+> 	}
 
-Thanks,
+Thanks, that is much shorter. For v2 I plan to use a close variant:
 
-	M.
+	scoped_guard(mutex, &led_cdev->led_access) {
+#ifdef CONFIG_LEDS_TRIGGERS
+		guard(rwsem_write)(&led_cdev->trigger_lock);
+#endif
+		led_cdev->flags |= LED_UNREGISTERING;
+	}
 
-diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
-index 8fe5e912c63dd..10b7330e4c6ed 100644
---- a/arch/arm64/kvm/at.c
-+++ b/arch/arm64/kvm/at.c
-@@ -1419,11 +1419,9 @@ static u64 load_guest_tcr2(struct kvm_vcpu *vcpu)
-  */
- static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
- {
-+	bool fail, mmu_cs, tcr2_cs, por_el0_cs;
- 	struct mmu_config config;
- 	struct kvm_s2_mmu *mmu;
--	bool swap_tcr2 = false, swap_por_el0 = false;
--	bool fail, mmu_cs;
--	u64 orig_tcr2, orig_por_el0;
- 	u64 par;
- 
- 	par = SYS_PAR_EL1_F;
-@@ -1445,8 +1443,18 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
- 	 */
- 	mmu_cs = (vcpu_has_nv(vcpu) &&
- 		  !(vcpu_el2_e2h_is_set(vcpu) && vcpu_el2_tge_is_set(vcpu)));
--	if (!mmu_cs)
-+	if (!mmu_cs) {
-+		tcr2_cs = vcpu_has_nv(vcpu) && cpus_have_final_cap(ARM64_HAS_TCR2);
-+		if (tcr2_cs)
-+			config.tcr2 = load_guest_tcr2(vcpu);
-+		por_el0_cs = vcpu_has_nv(vcpu) && kvm_has_s1poe(vcpu->kvm);
-+		if (por_el0_cs) {
-+			config.por_el0 = read_sysreg_s(SYS_POR_EL0);
-+			write_sysreg_s(vcpu_read_sys_reg(vcpu, POR_EL0), SYS_POR_EL0);
-+		}
-+
- 		goto skip_mmu_switch;
-+	}
- 
- 	/*
- 	 * Obtaining the S2 MMU for a L2 is horribly racy, and we may not
-@@ -1483,17 +1491,6 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
- 	__load_stage2(mmu);
- 
- skip_mmu_switch:
--	if (!mmu_cs && vcpu_has_nv(vcpu) &&
--	    cpus_have_final_cap(ARM64_HAS_TCR2)) {
--		swap_tcr2 = true;
--		orig_tcr2 = load_guest_tcr2(vcpu);
--	}
--	if (!mmu_cs && vcpu_has_nv(vcpu) && kvm_has_s1poe(vcpu->kvm)) {
--		swap_por_el0 = true;
--		orig_por_el0 = read_sysreg_s(SYS_POR_EL0);
--		write_sysreg_s(vcpu_read_sys_reg(vcpu, POR_EL0), SYS_POR_EL0);
--	}
--
- 	/* Temporarily switch back to guest context */
- 	write_sysreg_hcr(vcpu->arch.hcr_el2);
- 	isb();
-@@ -1527,17 +1524,17 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
- 	if (!fail)
- 		par = read_sysreg_par();
- 
--	if (swap_tcr2)
--		write_sysreg_el1(orig_tcr2, SYS_TCR2);
--	if (swap_por_el0)
--		write_sysreg_s(orig_por_el0, SYS_POR_EL0);
--
- 	write_sysreg_hcr(HCR_HOST_VHE_FLAGS);
- 
- 	if (mmu_cs) {
- 		kvm_arm_vmid_update(&vcpu->arch.hw_mmu->vmid);
- 		config.vttbr = kvm_get_vttbr(vcpu->arch.hw_mmu);
- 		__mmu_config_restore(&config);
-+	} else {
-+		if (tcr2_cs)
-+			write_sysreg_el1(config.tcr2, SYS_TCR2);
-+		if (por_el0_cs)
-+			write_sysreg_s(config.por_el0, SYS_POR_EL0);
- 	}
- 
- 	return par;
+so that the #ifdef wraps a whole statement rather than the head of one,
+as the scoped_guard() calls under an #ifdef elsewhere in the tree do
+(e.g. sound/core/ump.c).
 
--- 
-Jazz isn't dead. It just smells funny.
+Adrian
