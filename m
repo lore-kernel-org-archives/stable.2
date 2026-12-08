@@ -1,77 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738872;
-	b=hnKq5+NdwDg3vmp2k836zd+7iZbMi0vw6JVNbFYsl95g5oiV2QPgrCutGNLpqof8UiZs
-	 J1plr7qUuR4EDb3hsOBnL3Xzc5dn2Q9uoN/sXrW9WOvk6t0AgDe97G8w7hduUIxmidKWB
-	 N5W10ioI14riFa5JFQZ3XqP/VtkIZGGUAf4WjDWAisKcB/mSN1uGW3jpy6cwcebFJvKEC
-	 luZtlmcbxpUSVpPYril8bz1puswIhbSpIoZVaN7hYo3etKzFJKc30URqxRy0OpHcVuVw0
-	 OJ9RCBNWhlDCZiYp5f0Rh4a/TRQfQDCOyi7ZR5f9VNNPRC5S096WLS0MEGbGdnsWkSg==
+	t=1796738873;
+	b=thtalWJPGWf/LaRdMUMSlKgcrGJSZLtdtSVYFFjfCLfkqQxHmacjmDhDQsyJG5PtuTXt
+	 j+2wTauhXOXTYiwBAWWq5aFhYJNf0oF9due/ayfqjbP0RSMMSvM/W6g4BemdAh24EP4ji
+	 zDB10+F0TiUghfjrmeqLek5aLl3TIPMxzippvFipgL8e8/VQMHi7bD8yzhZxCkq7UTEEg
+	 VMtZcpPHimWssLUARI8BBswJBOWjZcvcXr/lOj+RRJvG88Eea7FQouTOcg352EmQ4CVQL
+	 3y/PCxpZ3H/zTHUUOWGo3fYHWULx/gdPxX8Iaxd4L2NIVymQ8UprSdwt0ByPJLLffZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738873;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=lYZAHnvQ5ZLV4BIZbKQpeXPJ1qqNgB1vqT1I63RKwwU=;
-	b=GgxI/u3f9iVHGvfx/eBA3cBWg5Hj/SaVAKKRkjJ42cr2DDskq7jSmU+RctJxrSwUj5RS
-	 xdMVNMkroctUYXbpjXTCH8OM5AXE+fJubtnk2XSi9UlRAMsA4lbBMmepq2nKIvjFJvjg9
-	 ZlkKwd1z3gZKTmihMFgc4X5jL9SDBGmInimfftT1JF5vR+NWh7Y98hCR0GTYQMWuXdajk
-	 g6NINRVos7Plen+ncK31XWbe0eAWQ4d1AQGDchtiPEOHVJrN2aKMVSFS34+bxEhpLd/0f
-	 /HkJta3RitorKDfjIozQ2H/rMv2dJU9I1QkfrYZzFsoPpfqqHY2s7vz658gDWmlBU9Q==
+	bh=tUUWmSAWCkM198FKLROEfpZbGK6NSskPhSCim1OsBt0=;
+	b=hIOXsM90kMTYESutkw+XQXw8wAMJiLX1GjaM9e8bLJqaqlhuEcYTVwnY8RVHf3ZvoMLx
+	 2IZW8yJ0yyasJrx3sVqQ29HOEnrkNlGnY+H1/m7rka8SltxB4Z6wrHa2NK2NbBBcT3ft4
+	 Aj03aiAfUeNSX41/rIWjWzX9c333GSHj6C/wXQeACBaSVKvYroMKGNc27Y+L1N127LLlK
+	 Vt/LO+9xQCYthLcny3YNgh6wfx8u5If06rCQsTIFj5vzyak0MqPXszQtKOo6DaLwuyUny
+	 rqhMbmhyKRr9MiyFxk2w3QTpzXyrwMAj8QDszhMjT+DlYCfMMMZ1ZSMhuAuH78pmJXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=S+KOV7HJ;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=t1+oZ6p3;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1Wmv4UIb;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=2vrOiplJ;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5911960A2602;
-	Tue,  8 Dec 2026 14:07:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5911960A2602
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E5A160A3809;
+	Tue,  8 Dec 2026 14:07:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E5A160A3809
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=S+KOV7HJ;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=t1+oZ6p3
-Date: Tue, 08 Dec 2026 14:07:39 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1Wmv4UIb;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=2vrOiplJ
+Date: Tue, 08 Dec 2026 14:07:49 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796738861;
+	s=2020; t=1796738871;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=lYZAHnvQ5ZLV4BIZbKQpeXPJ1qqNgB1vqT1I63RKwwU=;
-	b=S+KOV7HJtPr66Ot8UyVPwQiIGqe4Af/hx8MhAHVdWwdi6wgDgRA1QnMYwEzgCPgcd8X9+B
-	jh90NQ0DLscNkQfcpPa0VGylWPdFSnQuf/X5pYpHPqrlf3hWeNne8GDHs3n/Uj+EkUKr5r
-	GcYAHxbmhNWjT/Hr4QKUF4gLoJl8at5cdfsKPeRlA5+yAB2ml3zwZEkiVhOamVUmSUF9h0
-	NCeQCntN9vez5rhoghRBL0TCxCT47HcBqpRDi97bi5U10mmNzeD57HWlX+E4NkzJli2lR0
-	wtiAuswcL+cbOnLMLrifXs/VLjZJFQ3S5IjG1Es1LRwJ7WewHc4kSIGNB/8DvA==
+	bh=tUUWmSAWCkM198FKLROEfpZbGK6NSskPhSCim1OsBt0=;
+	b=1Wmv4UIbugeeS8atCSTYwfaDdLTBDAzYrIZWfCGxaiTke4EyeSruHjV95p8KOrQSR4mjhv
+	bXRgvDybCDYuXoa99gerGHr8x5J91O4riqBEqqMGvn+aXLv795iA55xaLFt46Ys/3otAGY
+	du37CYxDiMBU0YSCD8zMUI3xw6bl8TPFAzMiV/5pPRJKQQ/Fw3bAx8LujLU1ANBwTOfr54
+	aKRUe0Ahj1k8ViXH8OYcNZwUNgnM1ZL8m6+7gn8p+OoU0wLFFt/QKUwPvRd9QyLzcmYKJY
+	OGp8kHa836aq3T4sI/RMdYTsmRTZdBmGo5omrmDAk2HZo15msNrKdJvWHv+6zg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796738861;
+	s=2020e; t=1796738871;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=lYZAHnvQ5ZLV4BIZbKQpeXPJ1qqNgB1vqT1I63RKwwU=;
-	b=t1+oZ6p3li0e/pX3GOoQEDeDtHlt+mH+zYvdClO6aPabnE7E48voFrPWn/u7qCNIZE9dvM
-	6hZVzSlGJFKvPUBg==
+	bh=tUUWmSAWCkM198FKLROEfpZbGK6NSskPhSCim1OsBt0=;
+	b=2vrOiplJXAzjfa8eVDiNpvTRyirCzdDEeNR3MemGkt1nBJ+JqWKWO6QsYClsA1rLa8KkwH
+	Y/hILzgneemfYoDA==
 From: "tip-bot2 for Mathieu Desnoyers" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject: [tip: sched/core] sched/deadline: Do not lose a throttled task
- switched out and back
+Subject: [tip: sched/core] sched/core: Refuse SCHED_FLAG_KEEP_PARAMS that
+ would change the policy or the class
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
  "Peter Zijlstra (Intel)" <peterz@infradead.org>,
  Ingo Molnar <mingo@kernel.org>, Juri Lelli <juri.lelli@redhat.com>,
  stable@vger.kernel.org, x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: =?utf-8?q?=3Ce58738e763010632a024a6874a97f1d980b90ce3=2E1795115?=
+In-Reply-To: =?utf-8?q?=3Cba41e54ddc52f13b1889c204220882fb79e9099d=2E1795115?=
  =?utf-8?q?075=2Egit=2Emathieu=2Edesnoyers=40efficios=2Ecom=3E?=
-References: =?utf-8?q?=3Ce58738e763010632a024a6874a97f1d980b90ce3=2E17951150?=
+References: =?utf-8?q?=3Cba41e54ddc52f13b1889c204220882fb79e9099d=2E17951150?=
  =?utf-8?q?75=2Egit=2Emathieu=2Edesnoyers=40efficios=2Ecom=3E?=
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -82,7 +82,7 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179673885927.2286038.17541546616959384397.tip-bot2@tip-bot2>
+Message-ID: <179673886920.2286038.6182114292801481810.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -92,82 +92,129 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the sched/core branch of tip:
 
-Commit-ID:     78bb39f82062c8fa7ae8fabc57e7c071549c071e
-Gitweb:        https://git.kernel.org/tip/78bb39f82062c8fa7ae8fabc57e7c071549=
-c071e
+Commit-ID:     9e86bd0f478d60044390850e632ca45545e57a81
+Gitweb:        https://git.kernel.org/tip/9e86bd0f478d60044390850e632ca45545e=
+57a81
 Author:        Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-AuthorDate:    Thu, 19 Nov 2026 14:07:04 -05:00
+AuthorDate:    Thu, 19 Nov 2026 14:06:58 -05:00
 Committer:     Ingo Molnar <mingo@kernel.org>
-CommitterDate: Tue, 08 Dec 2026 15:00:04 +01:00
+CommitterDate: Tue, 08 Dec 2026 14:53:51 +01:00
 
-sched/deadline: Do not lose a throttled task switched out and back
+sched/core: Refuse SCHED_FLAG_KEEP_PARAMS that would change the policy or the=
+ class
 
-A SCHED_DEADLINE task can be throttled, switched to another policy, and
-switched back before its 0-lag time. It may then never run again, not
-even to die of a fatal signal.
+A sched_setattr() request with SCHED_FLAG_KEEP_PARAMS can ask for
+another policy. __sched_setscheduler() then applies only half of the
+change, and returns 0:
 
-A task that leaves SCHED_DEADLINE keeps its parameters until its 0-lag
-time, so that leaving and coming back gains nothing. Commit 209a0cbda7a0
-("sched/deadline: Improve the tracking of active utilization") moved
-their reset from the replenishment timer to the inactive timer, which
-switched_to_dl() cancels.
+- SCHED_OTHER to SCHED_BATCH leaves the policy as it was.
+- SCHED_DEADLINE to SCHED_OTHER sets DEQUEUE_CLASS. switched_from_dl()
+  then runs on a task that stays in the class. It would release
+  bandwidth the task still uses.
+- SCHED_DEADLINE on a task of another policy reserves bandwidth in
+  sched_dl_overflow(). The task keeps its policy and a dl_bw of 0, so
+  nothing releases that bandwidth. For a task boosted into the deadline
+  class, it is not even a class change.
 
-This misses a task that was throttled when it left. An overrun can put
-its 0-lag time after its replenishment timer. That timer fires while
-the task is out of the class, and does nothing. On the return of the
-task, enqueue_dl_entity() leaves it to that timer, which has fired. The
-task is then on no dl_rq, with no timer pending, until it leaves
-SCHED_DEADLINE again.
+SCHED_FLAG_KEEP_PARAMS came with utilization clamping. With
+SCHED_FLAG_KEEP_POLICY, it lets sched_setattr() change only the clamps
+of a task. So __sched_setscheduler() skips __setscheduler_params(),
+which sets p->policy, and the sched_class assignment. Nothing checks
+that the request keeps the policy.
 
-Fix this by replenishing the task when the timer finds it out of the
-class, as for a throttled task that is not queued. Its return then
-enqueues it.
+In testing on v7.4-rc2, a deadline waiter boosted a SCHED_OTHER mutex
+owner with a 40ms slice. One such call on the owner left 0.4 CPU in
+total_bw, until the next rebuild of the root domains.
 
-Clearing dl_throttled alone would not do. It would forgive the overrun.
-A yield left set, or the old deadline of a constrained task, would
-throttle the task again. The Sashiko AI review of this series found this
-in the first version of this patch.
+Fix this by refusing a request for another policy or class with
+EINVAL. Move sched_dl_overflow() after it, as the last check. Nothing
+gives back the bandwidth it reserves. A refused request also leaves
+sched_reset_on_fork alone.
 
-A cgroup selftest under development hung on this bug about once in
-1350 runs. The throttled_round_trip case of deadline_switch_test, added
-later in this series, fails 8 times out of 8 on v7.3 and v7.4-rc2. It
-passes with this patch.
+With this patch, that call is refused and total_bw does not change. The
+params_keep_boosted case of deadline_bw_test, added later in this
+series, tests it.
 
-Fixes: 209a0cbda7a0 ("sched/deadline: Improve the tracking of active utilizat=
-ion")
+Juri Lelli found the class change, from a report by Tejun Heo. The
+Sashiko AI review of this series found the policy change and the boosted
+case.
+
+Fixes: a509a7cd7974 ("sched/uclamp: Extend sched_setattr() to support utiliza=
+tion clamping")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Acked-by: Juri Lelli <juri.lelli@redhat.com>
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/e58738e763010632a024a6874a97f1d980b90ce3.17951=
+Link: https://lore.kernel.org/all/2b5fb3f22bca6aa383be8f4781923392@kernel.org/
+Link: https://lore.kernel.org/all/20261103-b4-sched-dl-bw-fixes-v1-3-dd761fe0=
+05b4@redhat.com/
+Link: https://patch.msgid.link/ba41e54ddc52f13b1889c204220882fb79e9099d.17951=
 15075.git.mathieu.desnoyers@efficios.com
 ---
- kernel/sched/deadline.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ kernel/sched/syscalls.c | 40 +++++++++++++++++++++++++++++-----------
+ 1 file changed, 29 insertions(+), 11 deletions(-)
 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index c06b201..36baa2d 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -1232,9 +1232,18 @@ static enum hrtimer_restart dl_task_timer(struct hrtim=
-er *timer)
- 	/*
- 	 * The task might have changed its scheduling policy to something
- 	 * different than SCHED_DEADLINE (through switched_from_dl()).
-+	 * It keeps its parameters until its 0-lag time. If it comes back
-+	 * before then, nothing else would lift its throttle. So replenish
-+	 * it now, as the !queued case below does. Its return enqueues it.
- 	 */
--	if (!dl_task(p))
-+	if (!dl_task(p)) {
-+		if (dl_se->dl_throttled && !is_dl_boosted(dl_se)) {
-+			sched_clock_tick();
-+			update_rq_clock(rq);
-+			replenish_dl_entity(dl_se);
-+		}
- 		goto unlock;
-+	}
+diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
+index d12d3ef..8c7960c 100644
+--- a/kernel/sched/syscalls.c
++++ b/kernel/sched/syscalls.c
+@@ -665,17 +665,6 @@ change:
+ 		goto recheck;
+ 	}
 =20
- 	/*
- 	 * The task might have been boosted by someone else and might be in the
+-	/*
+-	 * If setscheduling to SCHED_DEADLINE (or changing the parameters
+-	 * of a SCHED_DEADLINE task) we need to check if enough bandwidth
+-	 * is available.
+-	 */
+-	if ((dl_policy(policy) || dl_task(p)) && sched_dl_overflow(p, policy, attr)=
+) {
+-		retval =3D -EBUSY;
+-		goto unlock;
+-	}
+-
+-	p->sched_reset_on_fork =3D reset_on_fork;
+ 	oldprio =3D p->prio;
+=20
+ 	newprio =3D __normal_prio(policy, attr->sched_priority, attr->sched_nice);
+@@ -695,9 +684,38 @@ change:
+ 	prev_class =3D p->sched_class;
+ 	next_class =3D __setscheduler_class(policy, newprio);
+=20
++	/*
++	 * With SCHED_FLAG_KEEP_PARAMS, the change below skips
++	 * __setscheduler_params() and the sched_class assignment. The
++	 * policy and the class stay as they are. Refuse a request for
++	 * another policy or class, rather than carry out half of it.
++	 *
++	 * The class depends on the priority, which priority inheritance
++	 * can raise. It also depends on whether a BPF scheduler is in
++	 * charge. So test the class too, not only the policy.
++	 */
++	if ((attr->sched_flags & SCHED_FLAG_KEEP_PARAMS) &&
++	    (policy !=3D p->policy || prev_class !=3D next_class)) {
++		retval =3D -EINVAL;
++		goto unlock;
++	}
++
+ 	if (prev_class !=3D next_class)
+ 		queue_flags |=3D DEQUEUE_CLASS;
+=20
++	/*
++	 * If setscheduling to SCHED_DEADLINE (or changing the parameters
++	 * of a SCHED_DEADLINE task) we need to check if enough bandwidth
++	 * is available. Keep this check last. If a later check failed,
++	 * nothing would give back the bandwidth it reserves.
++	 */
++	if ((dl_policy(policy) || dl_task(p)) && sched_dl_overflow(p, policy, attr)=
+) {
++		retval =3D -EBUSY;
++		goto unlock;
++	}
++
++	p->sched_reset_on_fork =3D reset_on_fork;
++
+ 	scx_prepare_setscheduler(p, policy);
+=20
+ 	scoped_guard (sched_change, p, queue_flags) {
