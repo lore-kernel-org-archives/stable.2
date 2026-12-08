@@ -1,89 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692291;
-	b=i5Us7BC/4YyYWn4qcDdYjSuG0V5B4ZveSGaSV1jSYeqbziw8NDvlsO02cbRmXuJl3DtB
-	 4TJakR7d/dN1a9fcvy+kuXPwRpq03hZBa9AgDFgONuICsNZ5fmLaZLOtVCWchDcthE/K5
-	 c1jaBc0G1st+w1RboQTk0QQ/q2vIiTjrMDmVTc8ts//lkrndkmlV32TbXnojLYKd+JqaQ
-	 sNp6inAkLR4hmmkHZMH0U3DAvcBoV6iVP6rm6PCNkzNTMbhD7xSN8ojDoS7DIMrMxQwDi
-	 AjVR8331h00g00bzOETP2O1SHGxGDUrzDK3Fv75svdW61YEedI4FQxBBQPqd8RS8eZw==
+	t=1796692593;
+	b=jtvXORiz5jw4dZJeiM/+oiCURqvWDu1VVFxoKfijLpHNU6eNQk7iPHc3SjreUXf44Yf1
+	 3mDilpjTCPOh4FtZtWGy9syN17ECl8IYN3mH0YnUlWILtfDnEkloAZd4kB44rd678tyOf
+	 3YcHogKsSUlc16aprtsUk5NhjqhYeypFIUecG/xqnPAtvj0JwE5o9p4RKbr3Q4/OK6/Yw
+	 fqw0P0YTE/Hmx8C76CeCglTcYd/QZjO2YLFhzKAYGLkG2GXeqL+RfhG1581+uNgdgXV51
+	 KXrKb7swn3Hvmn6W8EgqXTO0jbfNn3bAFZhepxS84jovUSg1TmRZmkXI4DYhrHrTnGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692291;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3SekfZBlMlzZR6OzSC8pPlKHkOOKIxIZrV5rD6klOwM=;
-	b=zAPfu8k0oC3/EIfSVCTEXeA/IZFBxvLKNfNaU0S+H0e3umO39a+fTP4K+aReYAeeZiMj
-	 fuyet8fmPKgpAUXef5XylsB60rqbiTcyF0qr8ob/+d27l210iVg5lgH/CBi3d5fQdJVoz
-	 nqX/HPyjjja5F5mheUtDGMCneoSTzbB+BVBAGtv/bpdo+BSeOJA0TZCx+zqyrHoTOfgAK
-	 9qLnZQY/LsbRsZ/1jfwT6D/FLtm3WU+Nh4LuouyoRW8bbUWabxY2gelaKmn4ebJ4EklT0
-	 lzyzL7Czxrgn6KkDHG/qSNMH4pFG9DvFpUy3GtHlIE1fkZHytZb3FON2Y0NliQHPLWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692593;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=I5IdJVOyzCqlkOTjZ3Fmh0wvOdPBY4x4PGpVtDcyYKE=;
+	b=nwzmKA/DK7BKuwzHShlRrLsuBNeAFCLDVwDnqBjTjZ6nlzAVxMVM0/4efI0TlM5ZvOg7
+	 L76TveEsdUdQ0kCzLZGj6hYFuSeyhtH7HLQ8tPKhr+m2ehnImhpy7F8Er9DXBRwXIUp97
+	 +qS4xO+tJ24T6Crb0s7t5DEsIJ5EnoqwktxSYt/o7uuK0IGqU/sysrcySDpj1+mVVbpw0
+	 pX1/7dBrPwEZLx/CbqVZ/mSlP1dlaHt6UOWAZY+GHZlDIIM+1OqJuOLuBz7/eQ3+zakYS
+	 eKOuUSMoCfB9P30pk3ocxUsKy0Zt0dP7QSn1SvhdbeVBnZ+PLJrchgnNlH68Zg3HHJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=j3kIPH0c;
-	arc=none smtp.remote-ip=203.205.221.153
-Received: from out203-205-221-153.mail.qq.com (out203-205-221-153.mail.qq.com [203.205.221.153])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uvzWdAP4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 055C3606A32F
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:11:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 055C3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8639606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:16:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=j3kIPH0c
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796692282; bh=3SekfZBlMlzZR6OzSC8pPlKHkOOKIxIZrV5rD6klOwM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j3kIPH0c5tr/eM2WqDa9HqLg2rBmC48/6feETWkfBvYrecIkeuN+VaaftYPx3Xv3U
-	 YOIA64UPFgqMNihsQ1LfOoSx1lNs8wqjGy4LnhDkQdMXgqs9rfOIBpP05tU1lyF7VZ
-	 N0Dvjy/oP/4xM/FFyyJ76TTgCnOfx1kmy6Od9NW0=
-Received: from localhost.localdomain ([116.128.244.169])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 2491DCD9; Tue, 08 Dec 2026 09:09:09 +0800
-X-QQ-mid: xmsmtpt1796692277t2ul91cnf
-Message-ID: <tencent_CB73E31AF8D22D87C641409E572C12799109@qq.com>
-X-QQ-XMAILINFO: N/WmRbclY25GBn+l0xuAflt3C+PJ6G805qSs7T1cq1cEJK8sPh/6pJygd2wQJ+
-	 N24642bqHWlk4yMVDrtApGF8jV4/xom1afvpV/dxPIMp5H0I7fZeF71SAu3hYprYOTJYzmIL84fB
-	 vC7AKhrkUZuCnTT+d4D4T6uZxzDCCKUhmwl7PMlNT4itnGeMS6qBSJNyan8jI34V8XkNWFCnoXgS
-	 CHHzhD+tWeP9OiZonWRD8ENbbkjHJejDQzG/zVuZ4tqs7ZbuTAp/4iW/75dbYrZbBjypApmpNBm2
-	 4ljVxA/ul4sBBSNLqqqoc8jgUYsWEfD2UQtB3p2+1RyN30Um0FzwSqGZGMY7fGBj/ZWZHkGpHUAf
-	 nWFMUsyOWJhpfGb9F1+B+Oeac+m4Kkr3TP6buIBFROMjFNdKCjUWx1qMWa4jojbDnI/ZjDT4tS5C
-	 +Zja5TmLh6gmCrsLxcJ4qsBLL6ncvet8wP7xo9vatydLr0+fOwd9QsOvZE/Fs6vTMFYIgDRN+PG4
-	 qiwca9AnMFrElrmCAt8+qek9/NKwdKQexhfNiNvtqjUvwOmwLMc1ykqKc4IcwdG7v8H077Yiem7Q
-	 M8JpruWmtrFxCZX0Ih0Bow6g0w7qn+Hrj9PLKUDE2ZK30FuqD8dR5bkAuIiCowJZy5sV9vkdoe5a
-	 CoIqwNmTEfvrXMegRJgJoKvm20PtH/wsl/Frt70v52HgqiEd82zNTZhVRXoX7n4Vypp4bN2e4HZX
-	 C/KgmwknTl20Rc07UP/0Rp6QwO63jTLTify6hJViw71dt1/N77iiF1CCpLUyGTFJ9n4JN2MQSfDZ
-	 siNbfau8EjPIFzR13XCr+IPY31xuayUW4NJPOCZoW5L7YeKTtPiKAAZBpIT9m78X8+Qr7tqXw/oV
-	 eGSLMN5a38e4DopiDR7tS9SID8yS78fwta2ZuXWYSGUW2qi/qnlIsVViE9TDLmT4O+WJp6yrq1Yh
-	 RqetF1ZVfYJ50ZClWW6x5y7aSI7guKinUZqEx1Fad6rEQkj5DpD/Eqp2RxktktWUA2hR6w9JTlyN
-	 Hmkfeb/rPKUQgFkk7RENameg5ac6aD37AsVbmGYQ==
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Minhang Zhang <sesame_h@qq.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Christoffer Dall <christoffer.dall@linaro.org>,
-	James Morse <james.morse@arm.com>,
-	Ben Horgan <ben.horgan@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	Minhang Zhang <zhangminhang@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 3/3] KVM: arm64: Only clamp MTE_frac when the VM has MTE
-Date: Tue,  8 Dec 2026 09:09:04 +0800
-X-OQ-MSGID: <20261208010904.51444-4-sesame_h@qq.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
-References: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uvzWdAP4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEC9C1F0092B;
+	Tue,  8 Dec 2026 01:16:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796692593;
+	bh=I5IdJVOyzCqlkOTjZ3Fmh0wvOdPBY4x4PGpVtDcyYKE=;
+	h=Subject:To:Cc:From:Date;
+	b=uvzWdAP4v/kiNeIGxDNXefzSR5d6Bjd/+HwoUJz5KFd8ph/qFXwuLWsYTZgAfhvXu
+	 eoPwxZk1J19FT4eCb8ZwzoJ+UkYUvC8ytQEJ6SUacNFbgt7Nrg6IisMelqTfufxf0m
+	 Ff6o6G00nb0FsR70X4lbs6jH3qtV35md3utpx2vI=
+Subject: FAILED: patch "[PATCH] fhandle: only warn about disconnected directories" failed to apply to 6.12-stable tree
+To: brauner@kernel.org
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Tue, 08 Dec 2026 10:16:30 +0900
+Message-ID: <2026120830-showcase-conflict-c896@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,63 +51,108 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
-From: Minhang Zhang <zhangminhang@kylinos.cn>
 
-From: Minhang Zhang <zhangminhang@kylinos.cn>
+The patch below does not apply to the 6.12-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-On a host with ID_AA64PFR1_EL1.MTE == 2 and MTE_frac == 0xf,
-set_id_aa64pfr1_el1() rewrites a userspace MTE_frac value of 0 to 0xf.
-This preserves compatibility with older KVM versions that hid MTE_frac,
-without advertising asynchronous tag check faults that the host does
-not support.
+To reproduce the conflict and resubmit, you may use the following commands:
 
-The rewrite also applies to VMs without MTE. For these VMs,
-sanitise_id_aa64pfr1_el1() clears both MTE and MTE_frac, so userspace
-reads MTE_frac == 0. Writing that value back changes it to 0xf, which
-does not match the sanitised value of this non-writable field.
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git checkout FETCH_HEAD
+git cherry-pick -x 7d7a30aa59b5815446466dfaa61145dfc68e12e8
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120830-showcase-conflict-c896@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
-When restoring the register to a VM whose ID registers have not yet
-been finalised, this causes arm64_check_features() to return -E2BIG,
-which set_id_reg() translates to -EINVAL for KVM_SET_ONE_REG. This can
-prevent userspace from restoring a VM even though MTE is disabled.
+Possible dependencies:
 
-Checking the VM's MTE capability alone is insufficient: nested
-virtualisation also hides MTE and MTE_frac, even when that capability
-is enabled.
 
-Use the MTE field from KVM's sanitised ID register, which includes both
-the VM's MTE capability and the nested virtualisation restrictions.
-Only apply the compatibility rewrite when that field reports MTE2,
-leaving MTE_frac at zero for VMs where KVM hides MTE.
 
-Fixes: fe21ff5d4b46 ("KVM: arm64: Make MTE_frac masking conditional on MTE capability")
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-Signed-off-by: Minhang Zhang <zhangminhang@kylinos.cn>
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From 7d7a30aa59b5815446466dfaa61145dfc68e12e8 Mon Sep 17 00:00:00 2001
+From: Christian Brauner <brauner@kernel.org>
+Date: Sun, 22 Nov 2026 10:44:39 +0100
+Subject: [PATCH] fhandle: only warn about disconnected directories
+
+When I relaxed the permission checks for open_by_handle_at() in
+commit 620c266f3949 ("fhandle: relax open_by_handle_at() permission
+checks") I added a warning for when walking up from a decoded directory
+ends neither at the root of the mount fd nor at the root of the
+superblock. But a superblock can have more than one root. nfs shares a
+superblock between mounts of disjoint subtrees of the same server
+filesystem and each of them has its own root dentry. If the decoded
+directory lives below one of the other roots the walk ends there and we
+warn.
+
+Mount two subdirectories of the same export with vers=3, encode a
+directory below the second mount with name_to_handle_at() and decode it
+from a new user and mount namespace with open_by_handle_at() and the
+first mount as the mount fd:
+
+  WARNING: fs/fhandle.c:260 at vfs_dentry_acceptable+0x2e3/0x4b0
+  Call Trace:
+   <TASK>
+   exportfs_decode_fh_raw+0x1de/0x840
+   do_handle_open+0x46e/0xb20
+   do_syscall_64+0x110/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
+
+The handle is still refused because the directory isn't reachable from
+the mount fd. But an unprivileged user can trigger the warning if the
+directories involved belong to them, e.g. if their home directory is
+one of the mounts.
+
+nfs isn't the only filesystem with more than one root per superblock.
+Every root that d_obtain_root() creates is IS_ROOT() without
+DCACHE_DISCONNECTED. reconnect_path() stops there and so does our walk.
+nilfs2 shares one superblock between the current tree and all read-only
+snapshot mounts and the root of each snapshot comes from
+d_obtain_root(). So decoding a directory handle from a snapshot with the
+main mount as the mount fd warns the same way. ceph gives the snapdir of
+a snapshotted directory whose head directory was unlinked a root from
+d_obtain_root() too.
+
+What the warning is supposed to catch is a walk that ends at a
+disconnected dentry, i.e., exportfs_decode_fh_raw() handing us a
+directory that reconnect_path() didn't connect. The root of the
+superblock and every root from d_obtain_root() are fine. So only warn if
+the walk ends at a dentry with DCACHE_DISCONNECTED.
+
+Not warning for superblocks with SB_I_MULTIROOT would work for nfs but
+nilfs2 and ceph would have to raise it as well and then path_connected()
+would call is_subdir() for every ".." on them.
+
+Fixes: 620c266f3949 ("fhandle: relax open_by_handle_at() permission checks")
 Cc: stable@vger.kernel.org
----
-Changes in v2:
-- No code changes; add Fuad Tabba's Reviewed-by and renumber as 3/3.
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
- arch/arm64/kvm/sys_regs.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 3eb872c11428..bdb8da50d74f 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -2364,8 +2364,9 @@ static int set_id_aa64pfr1_el1(struct kvm_vcpu *vcpu,
- 			       const struct sys_reg_desc *rd, u64 user_val)
- {
- 	u64 hw_val = read_sanitised_ftr_reg(SYS_ID_AA64PFR1_EL1);
-+	u64 vm_val = kvm_read_sanitised_id_reg(vcpu, rd);
- 	u64 mpam_mask = ID_AA64PFR1_EL1_MPAM_frac_MASK;
--	u8 mte = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE, hw_val);
-+	u8 mte = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE, vm_val);
- 	u8 user_mte_frac = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE_frac, user_val);
- 	u8 hw_mte_frac = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE_frac, hw_val);
- 
--- 
-2.25.1
+diff --git a/fs/fhandle.c b/fs/fhandle.c
+index 32fcff14f88f..0af3f557eaf6 100644
+--- a/fs/fhandle.c
++++ b/fs/fhandle.c
+@@ -254,10 +254,11 @@ static int vfs_dentry_acceptable(void *context, struct dentry *dentry)
+ 	/*
+ 	 * exportfs_decode_fh_raw() does not call acceptable() callback with
+ 	 * a disconnected directory dentry, so we should have reached either
+-	 * mount fd directory or sb root.
++	 * mount fd directory or a root that isn't disconnected. That's the sb
++	 * root or another root from d_obtain_root().
+ 	 */
+ 	if (ctx->fh_flags & EXPORT_FH_DIR_ONLY)
+-		WARN_ON_ONCE(d != root && d != root->d_sb->s_root);
++		WARN_ON_ONCE(d != root && (d->d_flags & DCACHE_DISCONNECTED));
+ 	dput(d);
+ 	return retval;
+ }
 
