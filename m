@@ -1,74 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796760498;
-	b=lZ1bgvMDKnYjNfCSjM7CuMpSQJYUotBEySK9KsFSkw4Nm5pe7J/s04sUb/zPVui4ok87
-	 b7MZ6ToGWkZn+KSbsQgEMGu38TkPsyXq0gamxeQez2XopPns0b6MtZELCLpbNiiLLC/Vt
-	 ARocNc7huBIu+ikjNVNttPy9qCaESttUvTLG45zg7sJhqe/ZbxOc5VJzqoRXm68/ACJbE
-	 mftfwZdD7ynGf2Ay0dROIH15+m+BbDZqhzREz1UPs+nHDRRhO0nvrCuzmZqsgIDyf0Zp+
-	 YSbpNj1iVAcLbtn76/c0A4GfuhcAO1Gvx0tlyd36kdUneMxJxS4ZQnl2ZSlpbK0Eccw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796760498;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=q+sMJB1V/upvVdcmxCVf6/B0yg0g/Zf2yL6SCDuqEMQ=;
-	b=ddH9xoOgoHuRujy6mfkaCj47+67VB5n1FYbAP0xndMpj7vcfKKLRl1g+RANFQ822BuDn
-	 3PnGuXUNZtoONL+vDsx6vCeSpqzdeZ7oSB3XITWki8EdEnn8WXv9CAIfjua3r51DYX+hp
-	 KRnwW3DzrDWY+JXjY9xzRplRuP1uMEdbWl+Pa6pXjShpWbtsQ1Y+0tw0SgH+TsG9ChuDJ
-	 3ZuQyeljsQa8f7GUoDghMHWSofovwN5j/N5gUU/dw1BdFY8EL/ETpsCfkL/hRODXCAwEj
-	 21UvhOQZwsQs9i6JXWGwRyjYiQyH4qxeYVDaXJpmYXIrsAf8TjFcgI8rqKKH3WR/riA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--treapking.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FoNzedlT;
-	arc=none smtp.remote-ip=209.85.215.200
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796760694;
+	b=TAn6OzklL2/C2fhXj6iYIBuvoZP+kXzx95rRZApvCWoEwPkt7shuhrim5kNoyMf4NZPF
+	 97w0nknpDwSYCCkOf1gxGEE8FnBVX46SJOScIIeZF2lnxscADyApNAXQoR+x+ooprK8SM
+	 fBTcVTz05bRr7UyBalgcQtQyBc7PezJOy8xmbhpiqFrAJF6aOUZSSGq5RDoYFYwasSfk4
+	 iumkiQaexqwUxLdnQAu69TGHfWU5k2mp3GoMd9TYiq07Oc2JD8ARzVaN1tVumX9RK/gkb
+	 S8ChPUaP7l/Z3u92UWobemwRFsFdd2+zjV0FCov0nuMv5Hqci8gLEHWWO9d+SDUOCpw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760694;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:From:To:
+	 CC:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=9zM+IsZs0dl99/MiGC1LBB423+2CYTXQM7cI7+/WA2o=;
+	b=5KenJF4IVVPB/kqrgUP56gyjayLeHwcHmjLlZ0G2KWRavBGr+NqqC1pBQzZ3RpMayibR
+	 yjmbZ8iMxmceCvOKXBpXlEbnK7XTtZcy0yRueOofksJ6iGANgELzj0kd8HvoZVLskWSXC
+	 44nxympXTiooRHdT03iq2h9JwQsNLEB94uDISfRoSZGdxL04+gk2fW0cWwCQ9m43clSme
+	 +2EnUKC/Vff+TXafx+qJrKO9rhuAKAUedeQubG54pxZBoinEZ22Ffgr7EpvWQ+ddKTEp+
+	 gkPg/l6eOtp7n69qGNfZFnWhl6zjp2sjLgyjqkX+JStSchufQhQoCNKQfB3N0QgRnpg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZELMz8xv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D248606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 20:08:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D248606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--treapking.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADE4606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 20:11:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ADE4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FoNzedlT
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce131c6d29dso99403a12.1
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 12:08:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZELMz8xv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796760498; x=1797365298; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=q+sMJB1V/upvVdcmxCVf6/B0yg0g/Zf2yL6SCDuqEMQ=;
-        b=FoNzedlTfYirBFnkyfkx9Dw8MpmTlE4ngsOK4vAnHOXNJ5DRqsPnV1PRiFpFsDn59O
-         VfXNLK53CEm7N7ktuLvw6S/gPb0DCAHfOsqalKTVPZLltQ0DOzZ8vbAtV653PkN2HyI5
-         TP5zrvX2bphDl/KfYgZBpuLixzQLMfSlSfVfe/tuV66JTq08NYUiWlgNvTaIqFD/Urtg
-         GJAMUgUt206fo3jjCX69QWpSCNy6BK8SrDzyeY3ZfSKbNNJQhSWXhJ+RbGrstuSC45Od
-         WUO/xCl9ImCfj+Slth26wHGJKq7qb6QfQ78ija3IcowCtxrVi6t9uplr8AV34ti1Qnll
-         /8xA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796760498; x=1797365298;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=q+sMJB1V/upvVdcmxCVf6/B0yg0g/Zf2yL6SCDuqEMQ=;
-        b=aSj0X+9uknKrS0vxBYc5qG5ECS2h/WguCa6rrWagvwJY0xMb+bNqMk77TgdvwiMwfz
-         X9xf/7HD5K6039Ya4oOUTiQJlgM8+U04f9S+6gaecWauPm+m+tGaR20JYkpONybM+vCs
-         6NiyXPFGahxFe5zMDbA4Onn3h6IlFbR0v6nd0X0CVDnyVIzNXsao9BFmu31f4DY+ZJXf
-         N/LozE8/ogToqATmBie1Y6H/RecHVvHxgEmEoE28pET5J7iGOhbhxTcj60byrk6zGMYv
-         1PUZg7vdTYofV0lYK4t/73h7D/hOPZRxtUYIY4eB3i/bhZxaidqJ34/D5clV1F+4MZok
-         7MVA==
-X-Gm-Message-State: APuU4Z8FIHcuNsBtQ9Xe/R18BtTYDT7mkxl5HYHxsDuIyAFs3dNsPW77
-	veW6QzuM94h3dDCMu7IeEl9M5IGAAvrQtTJkVaUYO35R1FJMqNRs1k1EbIentbgWnrATt4WV0Up
-	IIcullB47hcOd0VhDK3+kUa9djJlTi1ziqPO5lAskoQY8hVBurQs4md+xl+461cYkbDG0B9J6pY
-	SybJVQQ8uWg3uWW0VLgxzr8eYMJTPfBq816DmFRqFHPAz7q2RBcYk4
-X-Received: from pgbm10-n2.prod.google.com ([2002:a05:6a02:618a:20b0:ce1:6302:cec8])
- (user=treapking job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6372:45b3:b0:3e2:2b76:bf40 with SMTP id adf61e73a8af0-41c5b1e6dc2mr343406637.26.1796760497673;
- Tue, 08 Dec 2026 12:08:17 -0800 (PST)
-Date: Tue,  8 Dec 2026 12:08:07 -0800
-In-Reply-To: <20261208200808.1472894-1-treapking@google.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796760693; x=1828296693;
+  h=message-id:date:subject:from:to:cc:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=9zM+IsZs0dl99/MiGC1LBB423+2CYTXQM7cI7+/WA2o=;
+  b=ZELMz8xv0nHwcW40F9GhA9skx61EDC7/E4tzOtwzw6gtC/QmARGns0XJ
+   zFeUHCGKN7od0kalCnmLZDZf/XgV8PKfANQgTRAjsERrR/hsrpjtJUO1n
+   Zu0ccMZPAqovmqdupBxwrzDB7CWupvDqoafWoqLxWyqKyL60Wzh8LO51E
+   7SFkFely74Lxp3uxb1N5q/jn6RCzT7rzlH+bRpxFz90ogH4W/aa0y/AtK
+   U2KPmuRgxyazvX1thqvrHHI1w5wzk9e58Yc1bVlKqgWDibBLjrhfgcJCz
+   o2SFrp2bJjaTz8x5DJ+0bxS5PhnIKsx4M6hOBsQQJo/AdTxW89UCqDAdc
+   Q==;
+X-CSE-ConnectionGUID: PAo4GvU8TLGsyPu7H65bDw==
+X-CSE-MsgGUID: JapvCAS3QEKFY3jnG5zTJQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5625062"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5625062"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 12:11:33 -0800
+X-CSE-ConnectionGUID: h+wqoYK0TWaCGZYvPchqqA==
+X-CSE-MsgGUID: K9HWf8n4QFi3goLAJgxROA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15671126"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 12:11:33 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 12:11:32 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 12:11:32 -0800
+Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.23) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 12:11:32 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qnnjaIdo4GFiTMPcN0VYaS5kDgaOxHAK+kBXKCYP8qwkiN3ifreDpGwN9kdLtOKvkOiTg4r8771zmqQE60mbzY2IopNk2YXcfk4eMKj3Z0WL/XxjYV5kRyjqHIUF91WBb2WH9LEn0eHjwyH3QCZsonkQX6ODb0NLqjxuPIJ67l6OUWoNnQJvn0n0FlImcKr2dzRR9Tp8M3GBfvfpyv7wPfGQLwe02CETih9kLyF1J7w8xBGR7JKil1c+jDUrG6JWvTktYbFW7EItTRJax7wSknBsZcBrezLkjNIfmEx0jWGZjNW0Xs8+TmcS3U6kPXkucIdMqvGUp6gEOtPVHUKAlA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=9zM+IsZs0dl99/MiGC1LBB423+2CYTXQM7cI7+/WA2o=;
+ b=Xp0fYGXxMvW5a7B78u73jjh4dQ+TUlF6Yk97SSN6OJ4yQVczl5DfL4UmsaAckgZ48pA0ruuOgYTTNEx/+otMfVp2t2EZ1J+vTp78ptOi9gr5IXAIVXQ/djai3IUvgCNIAtY42ehgxnfeEwW0ugMZ3RO/Y8pcnu3Y+DFxjoOc5Lkrow7MkcTej1novVsyAeLM3MPKC5QyYOFMNiydHwfkYaSxerZk7xb8dssegkEh8jLzaMY3HNdUISEHcPacmecixbN6P73fN9NG2Vk3LF8xavUwBl0a7Y6gX7xp2NFF+3YyMr7Fc50ClBQJ2HETEkL+NHqOLi/ftpchUBhk2Q1eUw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DM3PPF63A6024A9.namprd11.prod.outlook.com
+ (2603:10b6:f:fc00::f27) by CC6PR11MB666330.namprd11.prod.outlook.com
+ (2603:10b6:170:20a::8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
+ 20:11:30 +0000
+Received: from DM3PPF63A6024A9.namprd11.prod.outlook.com
+ ([fe80::5764:cf1b:d552:2b14]) by DM3PPF63A6024A9.namprd11.prod.outlook.com
+ ([fe80::5764:cf1b:d552:2b14%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 20:11:30 +0000
+Message-ID: <c3d35829-a4ae-47d2-a4eb-4f541c2f35c6@intel.com>
+Date: Tue, 8 Dec 2026 21:11:26 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] 6.12.y: broken USB since "ACPI: scan: Stop calling
+ acpi_bus_init_power() early"
+From: "Wysocki, Rafael J" <rafael.j.wysocki@intel.com>
+To: Sasha Levin <sashal@kernel.org>, <stable@vger.kernel.org>
+CC: <regressions@lists.linux.dev>, Mark H Weaver <mhw@netris.org>
+References: <874icvjqzl.fsf@netris.org>
+ <2026-12-03-1-daily-reply-0008@kernel.org>
+ <1ec43951-e7b0-4168-aa46-f8cd14396cd3@intel.com>
+Content-Language: en-US
+In-Reply-To: <1ec43951-e7b0-4168-aa46-f8cd14396cd3@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: VI1PR01CA0044.eurprd01.prod.exchangelabs.com
+ (2603:10a6:803::48) To DM3PPF63A6024A9.namprd11.prod.outlook.com
+ (2603:10b6:f:fc00::f27)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,142 +134,93 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208200808.1472894-1-treapking@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208200808.1472894-4-treapking@google.com>
-Subject: [PATCH 6.1.y 3/3] gve: Fix link flap after ethtool ops
-From: Pin-yen Lin <treapking@google.com>
-To: stable@vger.kernel.org
-Cc: kuba@kernel.org, hramamurthy@google.com, joshwash@google.com, 
-	Pin-yen Lin <treapking@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM3PPF63A6024A9:EE_|CC6PR11MB666330:EE_
+X-MS-Office365-Filtering-Correlation-Id: d6384aeb-8a5c-42a5-c5e8-08df55677296
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|4143699003|11063799006|22082099003|18002099003|4133799003|56012099006|261026140227099003|261028144727099003|261026121527099003|10067099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: adHTSl/GSswd8+GOjJmRtWT9LQ3eSIUtHpsDXShiv0+/DQTeRECslk61YueJ0tA1MkQTg4ZgtkAF7Lb/kiP9j+EQnAXZ0/LyirOkhf0sAeffRIn6uJ3We/3dEJbB5yWMfDo9IWZhpzUGeJlMka/SnmeVNUHycOKurDZWf5T//2B8XmR4o1CTgcUF02kj6OaEHn+cXZIRaQC+XlVkZfWGhiqnitwYq+gE9gmkOJlvMAEkNhsqW8reA0wueXLCyoWqqYYfcUxbWAmW82lK6uB1pyBKQZewjJPUhiwmmMz8I3Oi0Tne25AFAnBxGZvcb6+c//2/OG3ief4dmbYAxHPsWKkWx+EO4tzgKzwQbxN3054h978ft8kNvd5puT3ILfzgiA35EpLz795BebvSt7ZUAgLEHzIvqfBFleZ0fRPuzku8+JUnQZPq8NVePqD22zRWqlnbKwMuUoybnsczzvJCfRME2jsMb6KovkJN9OJL/asweib9ygCOm/yEdgPuf8p3knJ06q6syVoTUqeKbIfh+krO6t4t+zzEAVlIvpUaI6nbVDI7/J1oTiZppiYCY1zOOrAPftL254mnrpjpwT1QbtwQpO/iqx+M8OJqYvdXaJYgLk38kGEh0BS7PdwfVRcS
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM3PPF63A6024A9.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(22082099003)(18002099003)(4133799003)(56012099006)(261026140227099003)(261028144727099003)(261026121527099003)(10067099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VUZuazZTb3RhMWIwNlFxVTcwUXZNUFI5RVFGT21WWk5MdUlKTlVJQVdDbFJo?=
+ =?utf-8?B?R0Jjc3g2T2s5K2locTNyTndUOVdFdnRSU0U5NHc3cks5QkJXeHQyV0VQQ2tn?=
+ =?utf-8?B?dDBwRi9ONjBVSHMrZllPYmZrTE9ZdGtnY0tzTlpobWpJVTdXRWRVSHhRcnFn?=
+ =?utf-8?B?S2tITmpLbVRnY1F4aTBnbk5iU1ppYmxqZGtNKy9PTk4ydnk1RlJldTJ1SkJX?=
+ =?utf-8?B?Uy9FU2tVdHZMaWpIejE0bUpvcFR5bVZ3NTFhaXptZHVPSVdBY3pyVFRVN1Nn?=
+ =?utf-8?B?SEdRbHRjZnowRWEzbGZNb0xnWDVvVTdZZ3ZKMExDcDhyUm1vUnExUFYwNGlU?=
+ =?utf-8?B?T3RvT2pPVk9lWitXK3I3NWtKcmdvQUtzUnpnKzV5QkNtUUx3WGRad0JQTmxS?=
+ =?utf-8?B?bUdxYW9aaDhEdXA1b1Vjem1PaGV2cGN3OFBXd2p6MFNxVStjUWNPTkx0bVla?=
+ =?utf-8?B?Q3pFdEQwNkZQa2tsd1pJckFNQmk4cm5NV29TR1FDeVdNOG4xL0k5Wk84TjE2?=
+ =?utf-8?B?UmNWZkUyMFVJVU5ob0pQaGEvdWxBVksvVnF6Ykg1YkVkL2pRTlNFRzVMMGdT?=
+ =?utf-8?B?MGRwVThVenFvYlJBVFJ6TmcwWm5zUmNCV01KcWV1RUNWUGxsOU5LVE01S0Ji?=
+ =?utf-8?B?TFRKdCt4K0tpcnBMdWExeG80U2cyRFpUMTZTTHhrUVlPYmlMSGhSRmIvMERu?=
+ =?utf-8?B?YyszdnZCMDlYeU5IQ0REVmtGN0RsM0paUlhFdU0ycU50WDZ4WVYyUEZUY01i?=
+ =?utf-8?B?UnlwNTIyWGoxVkdiZXNJME41VFh5d3BnbUZGek1NTW91ZmViYTUvK2wvbHNo?=
+ =?utf-8?B?VzZyMUZXYTVGeHRkNGFML3VzT01oTjgweWtFV0dyUlg0UG5vWlVnQk1GR3FU?=
+ =?utf-8?B?cDJYWGRJS2dxcUtFOFcwWGZLSlV6eE9RVlpIVmRxM012NnpoVVgzRXFFaUxV?=
+ =?utf-8?B?Mm0yZk8rTS8zRS8wbUlyalRuWU1KM244Zk1sQzBhQm0zNmNMaUM1SHN3cGh1?=
+ =?utf-8?B?RVpRK1gxWFhTZDhFTnlra0hVcnpZVE1GeVFEbkVJSXE1RjRoTTQxME1ieWRa?=
+ =?utf-8?B?d0ZMT3hvc1dlMWU3MEd6SGFKM2M5ZzFlTmY3MTc5R05udEp6ZWxBclFqcHph?=
+ =?utf-8?B?b25xRU9uRWNxSDFjNmdBVTV4T1dNeDVvcFQ4NlJ0UWo1bDdjZmlRam1NSHdH?=
+ =?utf-8?B?eDNUU2FNTE4weG8yVFdNN1JJVGlUd0pjbFFrTkoxYStFN1dlSWEyQUtlTWY3?=
+ =?utf-8?B?UjZtTnpvdHdWNzJRcTQxLy9tdGtENllUSGtYYkFlRmxDZFBISkppVFBGMzVt?=
+ =?utf-8?B?S2p4d1VCaE8wY0pjUWhUa2wyKzB6QUlWSTRkNS9yd29RSitUbmduQnAveXpV?=
+ =?utf-8?B?bEl0SUtOcHBINkNvOTYrKzdmTGhDOStpaUIrQU84cC8wRHdTM2owbjVPeHpO?=
+ =?utf-8?B?TDJSRlpiVHBvR3Y2VnNNN0RyUithYzRLRUEzOTR1Njc0ekJQWWlaY3orcDY3?=
+ =?utf-8?B?MExGbmFXZUxEZzIzUUMrdEF6OFpvZ2ptOXEzaUE2aGkxYzN0djh6NkhqcEJu?=
+ =?utf-8?B?YzRTSEhyZ0JNKy9MVFM3d1RlR2NhWWFYTk5TZWRjTCtHcDZ1NnpobnY5NVBK?=
+ =?utf-8?B?QU1jVUhIYi9yVGpSZHV2TUlMMlFZdCtvV01YRGRMTG02TkNxTVNaRE12ZEEw?=
+ =?utf-8?B?UnJMRGlrNTBkclhlRTBObzVYTjNBbXRmZ3RhVzB2NmE0Q3VlUytXMU9pdGVO?=
+ =?utf-8?B?MXRWb1ZYeEJoeDE3ZHgrMDBGR1FHMWxNTjhKblVJN0g5bjNKOU9Nbys0aWZo?=
+ =?utf-8?B?Z0tmaWNhMjNha3NTYWV3STBDTlN3aXFMZnoxU284R3pXRDFLU29qYWF4Uncv?=
+ =?utf-8?B?MmdIUmFpTVJnTS9QeEJXSEpMSXdDSGlVTEJnZURkbDhCTUZoS2hZaWJJMGdV?=
+ =?utf-8?B?WHNTS0ZLUjZkdlFWc0RLTkpjaTBMS0IrTkVrL0hxTXJmWCtIbEJTSUVsbGJ0?=
+ =?utf-8?B?L0VPeE1KRUx5VkZ2akJBQzZDN2hOOUEwYUVSR2RpVE9wZE1LbUg1aXRJTkJq?=
+ =?utf-8?B?QVVzeDA4MTlxSSs0bkRzbk5iVlhIMGVGYzRHbmtmNnh1N1V2enpMaFdabnpW?=
+ =?utf-8?B?MVo3dnFKV0V2emtlaGMwd1JRcXArMm5NTkJHTFZwbjRMNjB1N2pYNUs1Qm85?=
+ =?utf-8?B?RTFFNysweGY2QzdGVnJRNDZvTXVIRmlmYzV2SVFSU1AxY0l0ckZ4c2RjT21D?=
+ =?utf-8?B?a1JpbTc0UEV4OVdBcnZjOGllWmZmZm1WUlp3WXBhdlZ0K3FGUHB0anZzeTJy?=
+ =?utf-8?B?T2s2N0N5UkxxRStFZ2FLUnJ2UDdnKzU2WS9ocHVZaHdYOTlyZVB1aXkwc00w?=
+ =?utf-8?Q?UMuKftkHmDHBmeUI=3D?=
+X-Exchange-RoutingPolicyChecked: HTn3xxmKipxNqaPLr3RkJ+o35CapK/qwJ32Nad8qtwptA+pPAG+8JZgHurxt6m/oYcLYPZK3IVRx2v6hpGC4I1ir4y5qUzNPK3oZoP3WRZ33Z4Cmb01+z4ozhSjBuKATCyQ+M2ngKSpNizPuyocZBzzD/gy4DnTSzN10qvgW/Wl5BWPRDccHDimGLHs3ZwdmznZpg6hW91JACJeqvd23MGf6JTjrXk4zsbJXq5ixTFRb5NLBBed+FI2q3WWSuFwXvWM73g8l46LDVITv7ishSUbJzwJWdG//iteqxzh+xjOGaC3jzA0pZ6wbSu8P1aNZ9SXJIaI6EFcgY2+Q20f7FQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: d6384aeb-8a5c-42a5-c5e8-08df55677296
+X-MS-Exchange-CrossTenant-AuthSource: DM3PPF63A6024A9.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 20:11:30.3898
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: imG8Sc1BX5ns3hmNAKYPRPofBwBT5lqyfhdpvP0b1ldUYFmBiAaZhCF3POaHI4RqFHxFw1hv2i79oOTjgRrL6kVxhvHdJOijEOxY4qPE87s=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CC6PR11MB666330
+X-OriginatorOrg: intel.com
 
-[ Upstream commit b1a53c452457d003909ea5a55fb8190012dac947 ]
 
-When modifying device features via ethtool, GVE causes a short link-down
-after the ethtool command completes, which can break scripts that use
-the network interface right after the ethtool command.
+On 12/3/2026 10:01 PM, Wysocki, Rafael J wrote:
+> On 12/3/2026 2:47 PM, Sasha Levin wrote:
+>>> Git bisect between v6.12.118 and v6.12.119 indicates commit 
+>>> 4c20b872f666
+>>> "ACPI: scan: Stop calling acpi_bus_init_power() early" as the first bad
+>>> commit.  Reverting that commit on top of v6.12.119 or v6.12.120 fixes
+>>> the problem.
+>> b91ad39f29ce ("ACPI: PM: Avoid initializing power management for absent
+>> devices") fixes that commit and is queued for the next 6.12.y release.
+>> Could you test v6.12.120 with that fix applied, and current mainline as
+>> well?
+>>
+>> Rafael, does this need anything beyond that fix?
+>
+> I'm not aware of any other issues related to "ACPI: scan: Stop calling 
+> acpi_bus_init_power() early".
 
-This issue was discovered and actually triggered by the
-drivers/net/ping.py selftest. Modifying checksum offload features via
-ethtool caused a transient carrier drop ("Lost carrier", DHCP lease lost),
-causing the immediate ping invocation to fail.
+Actually, I was wrong, please see
 
-Fix it by calling gve_turnup_and_check_status() in gve_queues_start()
-instead of deferring the link status update to the service task, so the
-carrier status is updated synchronously before returning to userspace.
+https://lore.kernel.org/linux-acpi/CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com/
 
-Take netdev_lock() around the link status update in gve_service_task(),
-so that it is serialized with the synchronous update. All other callers
-of gve_handle_link_status() already hold the instance lock.
-Still queue the service task after the synchronous update, so that a
-reset requested while the service task was disabled during gve_reset()
-or suspend is handled once the queues come back up.
+I think that dropping both 4c20b872f666 and b91ad39f29ce from 6.12.y is 
+the way to go as they turn out to depend on additional changes in 
+behavior present in the mainline.
 
-This change was tested using the DQO RDA queue format.
-
-Cc: stable@vger.kernel.org
-Fixes: 3b7cc73628ff ("gve: Use link status register to report link status")
-Signed-off-by: Pin-yen Lin <treapking@google.com>
-Reviewed-by: Joshua Washington <joshwash@google.com>
-Signed-off-by: Harshitha Ramamurthy <hramamurthy@google.com>
-Link: https://patch.msgid.link/20261109182036.2910559-5-hramamurthy@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ Pin-yen: no ctrl_ops or gve_queues_start(); check link status in
-  gve_open() and hold rtnl_lock() for the service task's link update ]
-Signed-off-by: Pin-yen Lin <treapking@google.com>
----
- drivers/net/ethernet/google/gve/gve_main.c | 54 ++++++++++++++--------
- 1 file changed, 36 insertions(+), 18 deletions(-)
-
-diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
-index f5df568eae0a..8ac72912b50e 100644
---- a/drivers/net/ethernet/google/gve/gve_main.c
-+++ b/drivers/net/ethernet/google/gve/gve_main.c
-@@ -987,6 +987,34 @@ static int gve_reset_recovery(struct gve_priv *priv, bool was_up);
- static void gve_turndown(struct gve_priv *priv);
- static void gve_turnup(struct gve_priv *priv);
- 
-+static void gve_handle_link_status(struct gve_priv *priv, bool link_status)
-+{
-+	ASSERT_RTNL();
-+
-+	if (!gve_get_napi_enabled(priv))
-+		return;
-+
-+	if (link_status == netif_carrier_ok(priv->dev))
-+		return;
-+
-+	if (link_status) {
-+		netdev_info(priv->dev, "Device link is up.\n");
-+		netif_carrier_on(priv->dev);
-+	} else {
-+		netdev_info(priv->dev, "Device link is down.\n");
-+		netif_carrier_off(priv->dev);
-+	}
-+}
-+
-+static void gve_turnup_and_check_status(struct gve_priv *priv)
-+{
-+	u32 status;
-+
-+	gve_turnup(priv);
-+	status = ioread32be(&priv->reg_bar0->device_status);
-+	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
-+}
-+
- static int gve_open(struct net_device *dev)
- {
- 	struct gve_priv *priv = netdev_priv(dev);
-@@ -1028,7 +1056,7 @@ static int gve_open(struct net_device *dev)
- 			  round_jiffies(jiffies +
- 				msecs_to_jiffies(priv->stats_report_timer_period)));
- 
--	gve_turnup(priv);
-+	gve_turnup_and_check_status(priv);
- 	queue_work(priv->gve_wq, &priv->service_task);
- 	priv->interface_up_cnt++;
- 	return 0;
-@@ -1396,23 +1424,6 @@ void gve_handle_report_stats(struct gve_priv *priv)
- 	spin_unlock_bh(&priv->stats_lock);
- }
- 
--static void gve_handle_link_status(struct gve_priv *priv, bool link_status)
--{
--	if (!gve_get_napi_enabled(priv))
--		return;
--
--	if (link_status == netif_carrier_ok(priv->dev))
--		return;
--
--	if (link_status) {
--		netdev_info(priv->dev, "Device link is up.\n");
--		netif_carrier_on(priv->dev);
--	} else {
--		netdev_info(priv->dev, "Device link is down.\n");
--		netif_carrier_off(priv->dev);
--	}
--}
--
- /* Handle NIC status register changes, reset requests and report stats */
- static void gve_service_task(struct work_struct *work)
- {
-@@ -1423,7 +1434,14 @@ static void gve_service_task(struct work_struct *work)
- 	gve_handle_status(priv, status);
- 
- 	gve_handle_reset(priv);
-+
-+	/* Serialize with the synchronous link status updates, which all run
-+	 * under rtnl_lock.
-+	 */
-+	rtnl_lock();
-+	status = ioread32be(&priv->reg_bar0->device_status);
- 	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
-+	rtnl_unlock();
- }
- 
- static int gve_init_priv(struct gve_priv *priv, bool skip_describe_device)
--- 
-2.56.1.987.g2ec0ab4260-goog
 
