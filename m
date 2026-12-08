@@ -1,69 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796748125;
-	b=AgtnNzz/k+PIcAq9C44883L0LewakSi9xjNS7GVuFl3XPYCw4USIC6Kr6+H83SzYopy8
-	 hWf8Zy5taArv5v738qJWEjNtlffLg1KFdpI84GFTLPRcGKaZGB2qeicfLNNB5MbQ8zPxS
-	 Kdpj4PaSB3C/ObaORQMcKvNnYgkkKXpnXWdR/W28CNscmt9xfqGzbsZQ0bCTNTFOsK/FU
-	 X0+KkhZYhTiDsc47VwXp2OLaoLCxt5f7eNnD+kn5FF8wWx7ohw5KW/WWfBSJHCR3U+gob
-	 VQfldNJ778urkdj5pNC1lhFNQeGKDhkfFIWG+qbJgW5R9Od/pTWTUOMaGTRu0v3zAFw==
+	t=1796748168;
+	b=DIEP6yiIRdPyxmLXajPxMjfeFDW0HNfuds6yj+lv9W1dMKI0IDCXJBdtA6iEQ0Pff4BO
+	 OqvVhfPfTvV9lXkoj68YKbqtDF37KeedYmfDay52xTKNkdptKsl+N6GxveT++/7fhXYpO
+	 9s+K2nLXzMlhmVL0oFagQ3BSBEYuI+EksBzPxCoPcyTDE2dya1XbkCYgsizF0/+6fqMLA
+	 5l+KyX7n3XcOQskdKC9aaC9Zlg7OJQ3F/fs6nbLtazXM5/tglFTBNR/bHT35xR2UM1x09
+	 KslqoW4+8ul54WHrfBNFkNlsg2hf7KwBhwEqHBY+lPA2XZRzMaxlyfMuB1k7GUvSuQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796748125;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=K3XsWOkl63dhdQt9ID+WTn2kMamQIbyOyEK02AZEdfI=;
-	b=3HMXKAyFZcL8PO/neOjV/Dlx5aOb7w2g0udGdu74FwI9pXy7yVvQhJ3vGDMUqncOHPpJ
-	 mGap5QUIiDYjB7tiOaqGZwKHIUypZ8j71wtsMDICIl0Z0hKQPQSsWeU8DZa+lbLD3gHKn
-	 eVUDFg35DLKUc4/f9Myb9+zYj2fUpA0++1Q+XNqh4OMFcUmIUAJQuWGi35DP7Ttg5/U1L
-	 MjfD2aysnuGlRo/M0pR4JPFZWIKCIRcbxFR5OSyl2qMbAEvdopvyD76qqWs8aH9sj+1Cc
-	 bPwRPUPTL0e3UdzOqVsfeik7T+Kk4lod203v6EBeHpxGZKKG3VLVpdVdhpzYpCTeS7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748168;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=qw40XCKJNiarMMkb/Ini2Er0ryLCLSVDdf/57X9r9ec=;
+	b=hhTgvxf+nkjAH888UACi8MqobMnLJa8tKiwGIN+jUQ0P6CCNfLA1IQhvnCkKO3FuUH68
+	 3x3+W98TovBnOrSvvUdx+XCRlrdrUdpo1rfvHVUegtoqxXKevftcHLZzwcu6m9s4JRucU
+	 2u0Zpv9sx0ecQui7kJP0DlvF+rY8+HANRgg7YoIyoGwFH+hWOzf/1JQzl21Q03oBuok7J
+	 xKrPNCF8NI6pNip7LzH22bZzGANNbuYa0Cv8RCaxQEJ4Kid06E/XXTs7+qChEKEairBxx
+	 makc+oYbeb0qngkpoHRIiAtdW5cnu92mfOKUvA+jPl7GiqU5cnUEic/koxN6kaFOWPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=P+p86b1+;
-	arc=none smtp.remote-ip=43.163.128.44
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.44])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfjNhAMh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F7AD606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:42:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F7AD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF2F3606A32F
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:42:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=P+p86b1+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796748115; bh=K3XsWOkl63dhdQt9ID+WTn2kMamQIbyOyEK02AZEdfI=;
-	h=From:To:Cc:Subject:Date;
-	b=P+p86b1+PifpB6t9fBL7UQW6xfChi9WwmpOLsPAFaYvXTLHoJJmaSumU9Cm5s4EeP
-	 pRygTTU1qKIoXkxA38Wb2xU1wUBP9nWJbRMoQ+vffDbmf1s8KsRGxJ/Howo7n7xjvR
-	 CyP2/o7IZP3hBcpWkhk6Z0sx3kbhLICyFE4L6Ohk=
-Received: from doubao.local ([182.90.221.181])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id A75B5ABB; Wed, 09 Dec 2026 00:41:53 +0800
-X-QQ-mid: xmsmtpt1796748113tm147x48g
-Message-ID: <tencent_18C4483D3E00896F081ECA6E3CAC76F19F06@qq.com>
-X-QQ-XMAILINFO: NPa98HB0c72N+F4oQ6BWJ1ETNGttjM1BPpfoevtW2y1AZpBMCF1AOPMUGOMJmF
-	 AJeS6VFckJyBJIX1UKPpCHB5p7tY3PFG5iJIFqeSWEgoJ/ggxONXSOOjWyjlSm/7x9hDbWMiS2mc
-	 Yh2U6x0R4UdRaxKIJn89ZDUlWGXoegfq6T3O0c3KTWNRccUHwxMeNYV8VhsFqhug8WRRFGlX2tP3
-	 +mD6XvYOOrag3+bdXy2YbHn6JjeMf4SeEC2TvuXRbJ1mOTJrO/T98L512fCXA9sP3qNSl7nBhSQU
-	 Y5z3hEblYbSIN717pBnhiVBW46zdtRvQoqtKwHxBakScZK7C6OhpsqIlwmuVU+bYfEp612XYS7TD
-	 CpVeEE3rnOG29eAPDkXI544TIF4P5NHTHI3UPJ1Vc+mO0S8bNjI4i2NOKeWi1CJJ2T01969iM5j2
-	 ddfDIuz8f5Y8s2tvzaC47gjYZxK6FLK9Ff1n4EsAqKWQoy54IOo2Xa13uMkTvmv7vt+0idckrupy
-	 bseQJH2WQmFdHNiNW63oWwWtS0PHO4cFb0CrVdZrjJBLdgs4WbGkIpYYspyXFL9vJas/567QDsQr
-	 VWc9NL0VgKWcDYpBl2s3crxYRMwd8hpHXuZD6zWq2KhWy0AgNj0iO7nwqhNniIVK40nL8HLmpldC
-	 qfMbbSDi+Nlxn362XuNdIoOqqDbTt4ea9FXjesbjbLSCVcPLgs2Gjftmaj+EInZGAXtA11/dt9Ce
-	 KMuvSKbwsn1hsWn57IwQ/0dh8/SmH0QAh4oYyoY/nwj4/2ab3TmAKWp24/I9a51sZh/1HAcVlTzt
-	 VUBLetilU07Md7VXr1ydqmBWqgriokiVAKRvulbKkyf/Cuuqpgqqcqy7bUJjn+9u21LC8avePvqv
-	 w+hTY9wd4mlbs6bcLevfRITsZt9SNfiom9bNQnOGFYi65znAkW53f1Cft7eHPqHunew2mZjkRpef
-	 3nayj2HQ6/jzEjQIYL/YfIvPCVoBMxgyAAsvRFK25J88wD3muWjUH22qiyQFiq
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: kkU1444 <1691565877@qq.com>
-To: gregkh@linuxfoundation.org
-Cc: stable@vger.kernel.org
-Subject: Re: [PATCH] ntfs3: backport 859d777646b5 to 6.18.y and 6.12.y
-Date: Wed, 09 Dec 2026 00:41:53 +08:00
-X-OQ-MSGID: <84e36bbcd98d4802919593684c46d74f@qq.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfjNhAMh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08ABE1F0092B;
+	Tue,  8 Dec 2026 16:42:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796748167;
+	bh=qw40XCKJNiarMMkb/Ini2Er0ryLCLSVDdf/57X9r9ec=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=CfjNhAMh2WypTv1ufMfXgwE6kBi6n2UwtjBGQDkOQRfXazRNq766rFKVh2V2WsMuC
+	 M+cZI80V9lotSq6X+b/DbRB5I8hv5qWeqSWS3r/PImn6gxel5fLjb0GiWlV1TwWLbi
+	 b94pybYvvQYQRSTwSTjX1VXZaBH5Lo2viXksw3pX3WTArqAheTGWsEOEWmNz5lfVPS
+	 4kwlb9RjqFz427hO9iWI6TMNxh1FPcTTePpdgd2/UrFHdyBsCv262uwvR3Ez8Z/GAQ
+	 kTC2z8A1cYvxyOHjB2DEMSBDRCmWdZ2CWQQV/IfmkbyVR9mqk8Te7f4HYLC5/JxJM4
+	 mWzrNA/f8jDNQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Daniel Wade <danjwade95@gmail.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] mm/memory: mark unshare copies dirty to fix MADV_FREE data loss
+Date: Tue,  8 Dec 2026 11:42:45 -0500
+Message-ID: <20261208164228.2902670-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120736-untagged-applause-3129@gregkh>
+References: <2026120736-untagged-applause-3129@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,132 +59,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Hi Greg,
+From: Daniel Wade <danjwade95@gmail.com>
 
-v2 of both backports: same code as the first version, now with the
-upstream changelog and the original authorship instead of a placeholder.
-The commit is 859d777646b56dd878b136392f3d03fb8153b559, by 0xkato.
+[ Upstream commit e81dfb6df941a84ec004b1eff0a5492ca919d537 ]
 
+wp_page_copy() only calls pte_mkdirty() for write faults, so the copy it
+makes for FAULT_FLAG_UNSHARE comes out clean. Nothing marks the folio
+dirty either and there is no swap entry.
 
--------- 6.18.y --------
+Unshare faults come from R/O GUP pins, like process_vm_readv() on a page
+shared with a child. If the process forks after the pin is gone,
+MADV_FREE in one of them marks the folio lazyfree and reclaim frees it.
+The other process then reads zeroes.
 
-From: 0xkato <0xkkato@gmail.com>
-Date: Wed, 9 Dec 2026 23:10:00 +0800
-Subject: [PATCH 6.18.y] ntfs3: fix OOB write in attr_wof_frame_info()
+Mark the copy's PTE dirty. pte_mkdirty() also sets soft-dirty on x86, so
+take soft-dirty from the old PTE in both directions.
 
-commit 859d777646b56dd878b136392f3d03fb8153b559 upstream.
+Side effect: smaps and numa_maps count an unshare copy as Private_Dirty
+or Shared_Dirty rather than _Clean.
 
-In attr_wof_frame_info(), the offset-table read range for a nonresident
-WofCompressedData stream is:
-
-    u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
-    u64 to   = min(from + PAGE_SIZE, wof_size);
-    ...
-    ntfs_read_run(sbi, run, addr, from, to - from);
-
-A crafted image sets WofCompressedData.nres.data_size to 0xfff while the
-file is large enough to request frame 1024 (offset 0x400000). This gives
-from=0x1000, to=0xfff. The unsigned (to - from) wraps to 0xffffffffffffffff
-and ntfs_read_write_run() overflows the single-page offs_folio via memcpy.
-
-Triggered by pread() on a mounted NTFS image. Depending on adjacent
-memory layout at the time of the overflow, KASAN reports this as
-slab-out-of-bounds, use-after-free, or slab-use-after-free all at
-ntfs_read_write_run(). Secondary corruption/panic paths were also observed.
-
-Reject the read when the offset-table page is outside the stream.
-
-Signed-off-by: 0xkato <0xkkato@gmail.com>
-Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-[ backport of 859d777646b5 to 6.18.y ]
-Signed-off-by: kkU1444 <1691565877@qq.com>
+Fixes: c89357e27f20 ("mm: support GUP-triggered unsharing of anonymous pages")
+Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
+Cc: stable@vger.kernel.org
+Signed-off-by: Daniel Wade <danjwade95@gmail.com>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261117100622.807-1-danjwade95@gmail.com
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Adjusted wp_page_copy() context for page-based mk_pte() and the pte_uffd_wp() and pte_mkuffd_wp() helpers. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ntfs3/attrib.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ mm/memory.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
---- a/fs/ntfs3/attrib.c
-+++ b/fs/ntfs3/attrib.c
-@@ -1482,8 +1482,14 @@ int attr_wof_frame_info(struct ntfs_inode *ni, struct ATTRIB *attr,
- 		pgoff_t index = vbo[i] >> PAGE_SHIFT;
- 
- 		if (index != folio->index) {
- 			u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
- 			u64 to = min(from + PAGE_SIZE, wof_size);
-+
-+			if (from >= wof_size) {
-+				_ntfs_bad_inode(&ni->vfs_inode);
-+				err = -EINVAL;
-+				goto out1;
-+			}
- 
- 			err = attr_load_runs_range(ni, ATTR_DATA, WOF_NAME,
- 						   ARRAY_SIZE(WOF_NAME), run,
-
--------- 6.12.y --------
-
-From: 0xkato <0xkkato@gmail.com>
-Date: Wed, 9 Dec 2026 23:10:00 +0800
-Subject: [PATCH 6.12.y] ntfs3: fix OOB write in attr_wof_frame_info()
-
-commit 859d777646b56dd878b136392f3d03fb8153b559 upstream.
-
-In attr_wof_frame_info(), the offset-table read range for a nonresident
-WofCompressedData stream is:
-
-    u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
-    u64 to   = min(from + PAGE_SIZE, wof_size);
-    ...
-    ntfs_read_run(sbi, run, addr, from, to - from);
-
-A crafted image sets WofCompressedData.nres.data_size to 0xfff while the
-file is large enough to request frame 1024 (offset 0x400000). This gives
-from=0x1000, to=0xfff. The unsigned (to - from) wraps to 0xffffffffffffffff
-and ntfs_read_write_run() overflows the single-page offs_folio via memcpy.
-
-Triggered by pread() on a mounted NTFS image. Depending on adjacent
-memory layout at the time of the overflow, KASAN reports this as
-slab-out-of-bounds, use-after-free, or slab-use-after-free all at
-ntfs_read_write_run(). Secondary corruption/panic paths were also observed.
-
-Reject the read when the offset-table page is outside the stream.
-
-Signed-off-by: 0xkato <0xkkato@gmail.com>
-Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-[ backport of 859d777646b5 to 6.12.y ]
-Signed-off-by: kkU1444 <1691565877@qq.com>
----
- fs/ntfs3/attrib.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
---- a/fs/ntfs3/attrib.c
-+++ b/fs/ntfs3/attrib.c
-@@ -1482,8 +1482,14 @@ int attr_wof_frame_info(struct ntfs_inode *ni, struct ATTRIB *attr,
- 		pgoff_t index = vbo[i] >> PAGE_SHIFT;
- 
- 		if (index != folio->index) {
- 			u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
- 			u64 to = min(from + PAGE_SIZE, wof_size);
-+
-+			if (from >= wof_size) {
-+				_ntfs_bad_inode(&ni->vfs_inode);
-+				err = -EINVAL;
-+				goto out1;
-+			}
- 
- 			err = attr_load_runs_range(ni, ATTR_DATA, WOF_NAME,
- 						   ARRAY_SIZE(WOF_NAME), run,
-
-
-Both apply clean here against the current linux-6.18.y and linux-6.12.y
-trees (git apply --check).  The hunk context deliberately stops before the
-I/O call, since 6.18.y has ntfs_read_write_run() there and 6.12.y has
-ntfs_read_run().
-
-Thanks,
-kkU1444
+diff --git a/mm/memory.c b/mm/memory.c
+index 87436da4a9f35..d6246e5d4d51b 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -3427,8 +3427,11 @@ static vm_fault_t wp_page_copy(struct vm_fault *vmf)
+ 		entry = mk_pte(&new_folio->page, vma->vm_page_prot);
+ 		entry = pte_sw_mkyoung(entry);
+ 		if (unlikely(unshare)) {
++			entry = pte_mkdirty(entry);
+ 			if (pte_soft_dirty(vmf->orig_pte))
+ 				entry = pte_mksoft_dirty(entry);
++			else
++				entry = pte_clear_soft_dirty(entry);
+ 			if (pte_uffd_wp(vmf->orig_pte))
+ 				entry = pte_mkuffd_wp(entry);
+ 		} else {
+-- 
+2.53.0
 
