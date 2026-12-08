@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796759734;
-	b=qmfB1W2pHZEYMlvHJFFQL6kWw9cSkZcra2GuBUOgSUZh5pgI9BL5tRWHdErIlofEnlMs
-	 Eg7wuV1ltFkXowaIBBGIlnmxcpXyLZjg2ZIU44CQnLlsAJBjaYhIcCPgj8ABMeYq5DsXF
-	 C9tISqZQg7gU/g26uQSz0vQqZc+DP7QOm++pURsFkMgdor6sugaUugN8tyXbUnC/LRqLC
-	 OFAO0KySQTKem6v2aD0lkFTkEuIq2JhsPqyfcUajAenI/rEs+w3PnIOhmEfGa9Jl24cmP
-	 XwR32CRCdpNR37Nb0hx8TWyh5sPCcPFla8PojE+xA8sNEbD3jI2W2BMfDHCk1E55e7Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759734;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4R/q9Jnm5tiboWsdsVs349DCN+yfSQajRaf4627B7RQ=;
-	b=02haBctzlU/GI78URekXe05tQ4Loslx7Ia3y3YK7Az/uXsIT1nA48oXhygYbuf/6nvvA
-	 1rAUWCGK4ozOHjFozDNLrTR+FkEw4kqanwaq27tbx1nbQgO0BpRwMwgtMZJmfNggeAbS6
-	 hblOASRiKov3qxm+o+923iYBL4a3F5EOuCBV74GWN3i+tDIbZHbq3SlotOAze2KqFW32X
-	 OrUEDST3WizDAM8E5hNAtQHqENz24FqrykTeSImCUYn/QTSWrzyPNgtKHX+KXxPU4Cf4i
-	 k5ROu1xio/8kYc1/cog0MOI6+ZpGcUOgZQ9uNizqHwGA9P7GuonYPFLAEOlq1+3RsTA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/P01HGq";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796759822;
+	b=ETFfb58q+MKFlW1hcLWC9hS3kr7oFOS5OckpqC0ZzPCSOze8bdReymnQA80LTrOU5TkD
+	 m1551rzYnMpgvb+2+SvNHdFAX5TRb46bO1grFD47j0xTDetFqx33Ub+oJCJhDp3bGtApp
+	 Tkp7vlF1gatKjdaQAliiEdHBT3p3+UpclNOQFyW1ZQ9BdvarYHaG5Airk92Un8JdjaJ/y
+	 rrYIOeZZaYT4vX3QwQmt1MHyK6yZj+38g/j60TIOXvY15mGcuMfAsXB+pyHFOutUyR0NF
+	 Q3PAHArvYmuwnc1tYGiHRc3dVuTvJ8yKi9z92cGXObpy9oo0xdGGLy/S/DcqnMPcGYA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759822;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=rCivt5kpAdh5MuJuFbJNJ+O0IHxw0RCvTudZrF32Viw=;
+	b=jYFrLbd/cO4hmtuyBdrXwhoUNFevITTT1F85oVV2bLypJ8JFihGgNkmy2WCY6iiYBxOT
+	 qEiW0xugvGa4t7klKSg+dLYw9d9MTgwGubnN85WG3aG/g/viWaQjtCigMI+eR65lkizoX
+	 4k+FPLPoEIZSHjsr6gMRss24PK4DIXDGq1Ygst0CEdzeDsmX4lSmUuDuUOp97wuyc2snR
+	 xUlN9WTyjq1u3m28Sd25NcO1uWWSh0WvUZTF4fZ9R9SV9JmrPldXH4j2HAaVczEite3Go
+	 kVvBGOOIhnqzcRRsY+2WoPMn+w5qaWKrDii1lctHOqchQ3HsuxKX5bE9x9E5qKA3uSQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SefweIth;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B2E606A330;
-	Tue,  8 Dec 2026 19:55:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF09C606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 19:57:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/P01HGq
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796759733;
-	b=gBXpYiwvOFRNRrzZioZx52Ojbyp85Zu7SD2J+jhzI6pkZ9fGvtK8ahk2xF0GbX0KR9Ru
-	 7bmFn4wWtV7crSnf80RBNL5N8ihLcmtGffJxK7UqkRPsOlpssEHyzfxo3T8J+dWFQ+8lf
-	 1N/7PIIElB8keRb7qHQf8EO8a87FdXXKUZoliCo7XQH++u9geSghlMVFXKelJcY+yBtaV
-	 FH8EarbZ1CqXptlop2qVYqQX75CVB8Nn/L5TLGl6kZaRxoQFYb8rQv4givq8RvC4TDmV1
-	 z/W+NEINbE9vqRywuequLqX7dMSscsX9gkhwqsIGbM78IXdvh/2hIzdlG+L0OZmbm8w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796759733;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4R/q9Jnm5tiboWsdsVs349DCN+yfSQajRaf4627B7RQ=;
-	b=CPS3hxmQ6mJcyW+PCXdMlMwbm3c4eQTH7clgR/FG2xQHAvPmQUk/7oD9AYM2V2ObtYf5
-	 kHiovo/2zpxvaTTdrjzF3bztuUGPeGtMTLsN9a4EGfoA/7+kMgckjCiR1G+n8bhLVkQ+D
-	 ijKbj0LXrFB8PoJWv434gLZ9UVavsMvj1M3VZ64ceAwcmpaBDSaqj6c5w5V6m77cF+0lR
-	 UZXW8sbVARe92mr5icg8MF/4qQK4RVEhOZkSiN0cbEnRlsgnl9BC+RBhL35zUIvbNIAQ5
-	 b3Bt+jjdVx+Prm8taGARxI2BfE3pjWtuVhH0HVX3/ql4hCRdJHg/T9fc8ox9xXKmaNg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 50F491F00936;
-	Tue,  8 Dec 2026 19:55:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SefweIth
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D203D1F00A11;
+	Tue,  8 Dec 2026 19:57:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796759733;
-	bh=4R/q9Jnm5tiboWsdsVs349DCN+yfSQajRaf4627B7RQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=a/P01HGqjnouNyKvV8Jfl5y5uDK/m7v+J8zM2EI/haZDjEvJxHRSZfbt19y+iJ7CT
-	 jEF6Nu7TsUo5zuj//s9qeJla44OFKsdw/koC2q06yG3T3n19XtYJGKAVaId3IKzG8n
-	 SZOTSssK3TLqMnhwl2VWfVAJJcpBZ0BqkbxqGcEbdKzuGkVGxsvfujRkZBaLWe25tx
-	 81iImESW4ij/A7+5N4cv/AVLH1sHyG05/iRvp42ulFa0PrJjGCpQFYWv1ko10qER79
-	 vLCUp//W4VCT6U6Ba7txx+vqI+1GiJFWmhM+yUnE9LAQoYwQRpq5foTWhMkf+kki6Y
-	 0MXJTNcSFYM1w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D085751520;
-	Tue,  8 Dec 2026 19:55:32 +0000 (UTC)
-From: Bagus Hanindhito via B4 Relay <devnull+hanindhito.bagus.my.id@kernel.org>
-Date: Tue, 08 Dec 2026 19:55:24 +0000
-Subject: [PATCH 1/2] drm/xe: Limit the sg segment size of dma-buf mappings
- of TT BOs
+	s=k20260515; t=1796759822;
+	bh=rCivt5kpAdh5MuJuFbJNJ+O0IHxw0RCvTudZrF32Viw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=SefweIthuFw9eSn2+beTh7ZFVBeSiMYx6EhQsNvxkMYbwZuCHGJh1BotX8V6QirFb
+	 uS0dmgz2n4WnA78UGTm+lc2verZjpa2qP5oktSGGHty67v/+aOUj9ZK5Q27hPvazlr
+	 P92+LGKoFXCgcXByR8+JmxBmLexGPUbTJTGG/Ar4x3LpaMO70Yik/bqX1Qnv52+CNt
+	 8MAwEQv3I2gwulyasLPSsX0fi1pxFikDhrXN7QPUOvQfDWBmRjpeyQBEYeocfIUXhV
+	 7xoqgW/aAMZAgBNsiUQm+k/sJBDWq8z0rZK/fDBWPvU4PRejojvdHBL4uiYLToTAt+
+	 AGd0DlLcon4qQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Christian Brauner <brauner@kernel.org>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] fs: reintroduce SB_I_MULTIROOT
+Date: Tue,  8 Dec 2026 14:57:00 -0500
+Message-ID: <20261208195623.3538611-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120839-aversion-renewable-dfdc@gregkh>
+References: <2026120839-aversion-renewable-dfdc@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,105 +60,139 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-xe-dmabuf-segsize-v1-1-e2c3d54001b5@bagus.my.id>
-References: <20261208-xe-dmabuf-segsize-v1-0-e2c3d54001b5@bagus.my.id>
-In-Reply-To: <20261208-xe-dmabuf-segsize-v1-0-e2c3d54001b5@bagus.my.id>
-To: Matthew Brost <matthew.brost@intel.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>
-Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Bagus Hanindhito <hanindhito@bagus.my.id>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796759732; l=3040;
- i=hanindhito@bagus.my.id; s=20261208; h=from:subject:message-id;
- bh=IMSVs+X3NFnwTZ33SjDZfuUknQaRqMoKv+K2LCt6h+Y=;
- b=B7NmWRFEDAS0xMYDTnqyg6KqAcXp/snPhfl8shR3KT4S9LwzLbt28nhK0WTVZ5+FhbAwM0/gX
- xnVjesBoJkkDZnPKOKc+OChaJKU+n400JSCKE4ZyNxl+KftZciXuAQs
-X-Developer-Key: i=hanindhito@bagus.my.id; a=ed25519;
- pk=0+Cz2ZVMrTO0M0BA4K5O3pTzRtODR/t9e15u1KX/sz4=
-X-Endpoint-Received: by B4 Relay for hanindhito@bagus.my.id/20261208 with
- auth_id=1807
-X-Original-From: Bagus Hanindhito <hanindhito@bagus.my.id>
-Reply-To: hanindhito@bagus.my.id
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Bagus Hanindhito <hanindhito@bagus.my.id>
+From: Christian Brauner <brauner@kernel.org>
 
-xe_dma_buf_map() builds the sg table of a BO in XE_PL_TT with
-drm_prime_pages_to_sg(), which merges physically contiguous pages into
-segments of up to UINT_MAX & PAGE_MASK bytes. When the importer is
-behind an IOMMU, iommu_dma_map_sg() pads segments so that none of them
-crosses the importer's DMA segment boundary (4 GiB for PCI devices) and
-adds the padding to the length of the previous segment. With segments
-larger than 2 GiB this overflows the 32-bit sg->length.
+[ Upstream commit a9f0be2c5cb901d6a3df1aa59f8fa21bd327c1c5 ]
 
-Without commit 1c8f6308e557 ("iommu/dma: Catch scatterlist length
-overflows") the length wraps, iommu_map_sg() maps less than the
-allocated IOVA range and the error path frees the IOVA range without
-unmapping it. Every retry of the mapping then logs
-"DMAR: ERROR: DMA PTE for vPFN 0x... already set" once per page. With
-that commit the mapping fails with -EINVAL. Either way a second GPU
-cannot import the BO.
+On NFSv2 and NFSv3 ".." can walk out of a mount and out of a chroot as
+well (again).
 
-This is the overflow that xe_sg_segment_size() already avoids for the
-sg tables of xe's own TT mappings. Build the dma-buf sg table with
-sg_alloc_table_from_pages_segment() and the segment size limit of the
-importing device.
+path_connected() makes ".." fail with ENOENT when the parent isn't
+reachable from the root of the mount anymore. It was added in
+commit 397d425dc26d ("vfs: Test for and handle paths that are
+unreachable from their mnt_root") for directories that get renamed out
+from under a bind mount. To avoid calling is_subdir() for every ".." it
+takes a shortcut. If the root of the mount is the root of the superblock
+every dentry is assumed to be reachable and the check is skipped.
 
-Seen with two Arc Pro B70 GPUs and the Intel IOMMU in DMA translation
-mode: an 8 GiB host USM allocation in a Level Zero context spanning both
-GPUs, used from the second GPU, made VM_BIND on that GPU fail. With this
-patch, host buffers of 4 GiB + 4 MiB, 8 GiB and 12 GiB copy correctly to
-and from the second GPU, with no DMAR errors.
+That doesn't hold for nfs. By default the client shares a single
+superblock between mounts of the same server filesystem, i.e. mounts
+that report the same filesystem identifier and use the same mount
+options. Those mounts can be of disjoint subtrees, e.g. two
+subdirectories of one export. NFSv2 and NFSv3 provide no way to find
+the common root of these trees so s_root is simply the root of whatever
+subtree got mounted first. For that mount mnt_root == s_root and
+path_connected() never calls is_subdir().
 
-Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9944
+This was fixed in commit 95dd77580ccd ("fs: Teach path_connected to
+handle nfs filesystems with multiple roots."). That added SB_I_MULTIROOT
+which nfs raised on every superblock it might share, and
+path_connected() stopped taking the shortcut for such superblocks.
+
+When nfs was converted to the new mount api in commit f2aedb713c28
+("NFS: Add fs_context support.") nfs_fs_mount_common() was rewritten
+into nfs_get_tree_common() and the two lines raising SB_I_MULTIROOT got
+lost on the way. The changelog doesn't mention it. Nothing else raised
+the flag so from v5.6 onwards path_connected() took the shortcut for nfs
+again.
+
+Then commit 402dd2cf46b1 ("fs: remove the unused SB_I_MULTIROOT flag")
+noticed that the flag was dead, named the fs_context conversion as the
+commit that removed its last user, and removed the flag together with
+the check in path_connected().
+
+But the flag was only unused because the conversion had dropped it by
+accident. Et voila, we're back in 2018. Mount two disjoint
+subdirectories of the same export with vers=3 and without nosharecache:
+
+    mount -t nfs -o vers=3 srv:/export/a /mnt/a
+    mount -t nfs -o vers=3 srv:/export/b/sub /mnt/b
+
+Both mounts share a superblock and s_root is the root of /mnt/a. A
+process sits in /mnt/a/D1/D. Someone with write access to both trees
+renames D into b/sub, either on the server, through another client or
+through a mount of a common parent on the same client. For a rename on
+the server it's enough that anyone looks up /mnt/b/D afterwards.
+nfs_lookup() finds the cached directory inode and d_splice_alias()
+moves the existing dentry under the root of /mnt/b.
+
+Now ".." from the old working directory lands in /mnt/b which isn't
+reachable from /mnt/a at all. That works from inside a chroot to /mnt/a
+as well. And if the root of the export is mounted too and someone walks
+down to b/sub through it then the root of /mnt/b gets spliced in below
+it and ".." climbs all the way up to the root of the exported
+filesystem.
+
+This reproduces on v7.4-rc3 with a single ext4 filesystem exported by
+knfsd and both subdirectories mounted over loopback. With this patch
+applied ".." fails with ENOENT instead.
+
+Only mounts whose root is s_root are affected, i.e. the subtree that got
+mounted first and bind mounts of its root. Mounts with nosharecache get
+their own superblock.
+
+Reintroduce SB_I_MULTIROOT and raise it again in nfs_get_tree_common()
+where nfs_fs_mount_common() used to raise it. Like before nfs raises it
+on every superblock it may share, independent of the protocol version.
+That means ".." on such superblocks always goes through is_subdir()
+again.
+
+Fixes: f2aedb713c28 ("NFS: Add fs_context support.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Bagus Hanindhito <hanindhito@bagus.my.id>
+Link: https://patch.msgid.link/20261118-work-nfs-multiroot-v1-1-66e4458b7d32@kernel.org
+Acked-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ sashal: Defined SB_I_MULTIROOT in the general filesystem header alongside the existing superblock flags. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_dma_buf.c | 24 +++++++++++++++++++-----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+ fs/namei.c         | 4 ++--
+ fs/nfs/super.c     | 2 ++
+ include/linux/fs.h | 1 +
+ 3 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_buf.c
-index 90c9b90de..1339b0b48 100644
---- a/drivers/gpu/drm/xe/xe_dma_buf.c
-+++ b/drivers/gpu/drm/xe/xe_dma_buf.c
-@@ -138,11 +138,25 @@ static struct sg_table *xe_dma_buf_map(struct dma_buf_attachment *attach,
+diff --git a/fs/namei.c b/fs/namei.c
+index bdca82064d3d5..28bf6cebd96c4 100644
+--- a/fs/namei.c
++++ b/fs/namei.c
+@@ -659,8 +659,8 @@ static bool path_connected(struct vfsmount *mnt, struct dentry *dentry)
+ {
+ 	struct super_block *sb = mnt->mnt_sb;
  
- 	switch (bo->ttm.resource->mem_type) {
- 	case XE_PL_TT:
--		sgt = drm_prime_pages_to_sg(obj->dev,
--					    bo->ttm.ttm->pages,
--					    obj->size >> PAGE_SHIFT);
--		if (IS_ERR(sgt))
--			return sgt;
-+		sgt = kmalloc_obj(*sgt);
-+		if (!sgt)
-+			return ERR_PTR(-ENOMEM);
-+
-+		/*
-+		 * Limit the segment size for the importer: iommu_dma_map_sg()
-+		 * pads segments so that none of them crosses the importer's DMA
-+		 * segment boundary, and the padding of a segment close to 4 GiB
-+		 * overflows sg->length. See xe_sg_segment_size().
-+		 */
-+		r = sg_alloc_table_from_pages_segment(sgt, bo->ttm.ttm->pages,
-+						      obj->size >> PAGE_SHIFT, 0,
-+						      obj->size,
-+						      xe_sg_segment_size(attach->dev),
-+						      GFP_KERNEL);
-+		if (r) {
-+			kfree(sgt);
-+			return ERR_PTR(r);
-+		}
+-	/* Bind mounts can have disconnected paths */
+-	if (mnt->mnt_root == sb->s_root)
++	/* Bind mounts and multi-root filesystems can have disconnected paths */
++	if (!(sb->s_iflags & SB_I_MULTIROOT) && (mnt->mnt_root == sb->s_root))
+ 		return true;
  
- 		if (dma_map_sgtable(attach->dev, sgt, dir,
- 				    DMA_ATTR_SKIP_CPU_SYNC))
-
+ 	return is_subdir(dentry, mnt->mnt_root);
+diff --git a/fs/nfs/super.c b/fs/nfs/super.c
+index 5c14c30a84c0e..fca0d69347400 100644
+--- a/fs/nfs/super.c
++++ b/fs/nfs/super.c
+@@ -1313,6 +1313,8 @@ int nfs_get_tree_common(struct fs_context *fc)
+ 		error = nfs_get_cache_cookie(s, ctx);
+ 		if (error < 0)
+ 			goto error_splat_super;
++		if (!(server->flags & NFS_MOUNT_UNSHARED))
++			s->s_iflags |= SB_I_MULTIROOT;
+ 	}
+ 
+ 	error = nfs_get_root(s, fc);
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 9e8cc75adceef..6c1628b4aa9ae 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -1170,6 +1170,7 @@ extern int send_sigurg(struct fown_struct *fown);
+ #define SB_I_PERSB_BDI	0x00000200	/* has a per-sb bdi */
+ #define SB_I_TS_EXPIRY_WARNED 0x00000400 /* warned about timestamp range expiry */
+ #define SB_I_RETIRED	0x00000800	/* superblock shouldn't be reused */
++#define SB_I_MULTIROOT	0x00010000	/* Multiple roots to the dentry tree */
+ 
+ /* Possible states of 'frozen' field */
+ enum {
 -- 
-2.51.0
-
+2.53.0
 
