@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741953;
-	b=iMMCXN9OiB+vr/uiCPnUr3aw4+Id5IsFPavremCHHnpg7zZkU2HsrkZ36GTdZG4fsxQY
-	 GvPLtUdXx2ynUygBaLjXm4rboojM3EgsNzlgH/BGY0mg0D8FssNpgcXQQf3do2JCbreFn
-	 BMVOE2MICTEh+Es35JegqEZo63tXTli/FUe0OABBLKT0NIxpFeC2kIwiMbUxL76PxIoBB
-	 n91VZSwl9VGAnAytpSityoUKiYb3AQ75QeMVhV3uh2vDrmEs+3M9E79y/jV9I+5quV5ax
-	 3gUgRWZ2+qyGhFi4sZxdVU8tz1bTgHuPVKL2UdtD8NjSq1btN5DKiy8YKUYyF5JFeGQ==
+	t=1796741969;
+	b=kNJMtr3uRBs9fzVGramRrpLu66sjrKgfk/SyPsh23YGcLQcs+t+dJ88tiv4CExlBU+hj
+	 xWmAjA0qfRK96I4Tx6p9NNEjgGaIPET9ajJ5CpqqDkWwxXtWI3hFusoozA+Od9sdQ4cun
+	 FMCaz7BY/zVbZ4b5BwhVdW9wBtGOPN7zKjN/nwmCXjU9fJnFrdWKPrgrG8wgmPmr8XA5L
+	 ABBkMfib5E2uqSbtb5Z5ld4IjI9gO6hOmLbSEnu8Cq2sMT92gsW5qZ0JOmy28fSmgKDXP
+	 aeep2KgUpO0owRx5ym3txzN0BQDvB9uoI9sJ5NLOVTFa1raA74qEV4RKDfCyMiCZhxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741969;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=vEeIuG/OP9MY6HlGaa0gjwi0RTcPQT67RjgihrlvWjM=;
-	b=MRK4to0wZGloCRI5H9AUMS/E5T+3Ri1L1TrG3WJMvmdLBBzcaGcuGO1YCGHepcKAsOE/
-	 NTiOEY+Ln8p6ATrKrS/ffWObnpfHM7aMvw6faUaqJnxrBMdbr6KdJOC1arcSoYjifq0NN
-	 aLrWrMVXi5tIez5XpRg2zo0EuE6DbMSohvGaBHLIjAgy8oaRKv0hJ6t78U29/ptO3S33M
-	 n99B66Nv4FY8RaVl48OvG5lMuclrOjVlbLnI/KNYNNQfRjJnHnSe33P2ceAztQMZyuotm
-	 /0vwLFrxWsKCPy0FQyx4Cxi7fkDhH1tUYVkeIl4UQFVmYCGYW+BBOfSBosTmCpfuy2A==
+	bh=KLDEcWrOkxSL7iBvemSb6hi6O+3DOdkfm2T13R8SFlQ=;
+	b=0i29u0zz15Ge5GKdngVZgVDiU5QPmA60E+O+U7CS/hWl+cqYsFw61IOkDc9Fys5XCeJm
+	 C3heBr8WkXUm0vDZn6EUDUxhGR3UFOJLKDL9AM5Fjc/NlPfeLLEguRF912CWDWy0iwSvj
+	 PyGISxFD09ED5F5MhEcnjz/9z8Vt3520nZZKbxrmlJ58ArLlejao+YSRZvBe5nv9J3Q9V
+	 q+ei4Ay2BtvY08yAootjsu55PcGYwQy4d7NvJLlsamrcbu0orpECIOgeISv4chbzSZfxr
+	 sksu8AlJOYtZ6vZBwTYKhKgvp9PmOnkuozgo5YFUELmEgS9BqOYWUihV31ghHQxn1WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDmZjWKX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCGbvrws;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C237606A32D;
-	Tue,  8 Dec 2026 14:59:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0EA0606A681
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 14:59:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDmZjWKX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADBDC1F00A04;
-	Tue,  8 Dec 2026 14:59:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCGbvrws
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F9221F0092B;
+	Tue,  8 Dec 2026 14:59:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741952;
-	bh=vEeIuG/OP9MY6HlGaa0gjwi0RTcPQT67RjgihrlvWjM=;
+	s=k20260515; t=1796741969;
+	bh=KLDEcWrOkxSL7iBvemSb6hi6O+3DOdkfm2T13R8SFlQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=MDmZjWKXkzvy2f2PA/klNyze2T/s1urFpcc9bs+KZBtuMniZMp4a7ejOCAotuhWx1
-	 k9ysnfHTXME+/a2POPNaUXO/NFOSNJRJLsS1wGu8ngy+d79RRj6qA7nUTxQAs7YBLu
-	 wglVsqYRbRbYjwhQ0BO/IoS/ItGYfpdJUSNrq+TN2/un873VtUriJ9nBIUN+TvfTlT
-	 m8EhoUPHA6Qm3SkiXxWKDFL3tOUtLJL0VE5ZWhyHexrRsSoAGBTyB2gcFBfz6xjo9d
-	 fzEcdo8FHgNGBMqx43+/OFPtAgGI5+wKXJyYWFAOUNgbDHduyr7aIeakTKENJYeQPZ
-	 GX3k8i70XA7vg==
-Message-ID: <abb8117d-a482-41f5-83a4-a2b54f1fd771@kernel.org>
-Date: Tue, 8 Dec 2026 15:59:08 +0100
+	b=PCGbvrwsimyXxz8IgsM8bkchQnauYequgkq6WQQ5CxOrNYeAairrpJ0jYcu+LvP51
+	 imOrtikByL/Rl3fzmGTlJ8yjrcGPsAx+nOq3i2cpS8IhiLx1/ArwUZS3uX+RiwdOdp
+	 4jea2VrziahuqLfDdmvXafWlbs8bFay5aJ63qiNa+ndODYZbgAZQW9yVU/RsS3O3Tq
+	 uNbNqeGke0FgSvAiFftjJPz3h8FWMkbzCTslXYmZ8qCasyew+nuAtGxTLYUzahxuaW
+	 Oy4w9v1AxmiI9AIrt2NPOnBgZ8PL8qB+DW94JPF6StnTqWq/RETTxXgndghwDPpjqK
+	 Zi+jZLWmSLoBQ==
+Message-ID: <c9840d0e-0b21-4dfe-b220-988d68ec938b@kernel.org>
+Date: Tue, 8 Dec 2026 15:59:24 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,140 +52,107 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling
- QMan and BMan
-To: Vladimir Oltean <vladimir.oltean@nxp.com>
-Cc: Anthony Pighin <anthony.pighin@nokia.com>,
- Madalin Bucur <madalin.bucur@nxp.com>,
- Claudiu Manoil <claudiu.manoil@nxp.com>,
- Camelia Alexandra Groza <camelia.groza@nxp.com>,
- "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>,
- lkml <linux-kernel@vger.kernel.org>
-References: <20261203160158.766599-1-anthony.pighin@nokia.com>
- <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
- <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
- <1e16caf1-c4ee-4af5-bcf6-5faacd987703@kernel.org>
- <axfUutZFkegEAACs@lxl00025.wbi.nxp.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <axfUutZFkegEAACs@lxl00025.wbi.nxp.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH] hugetlbfs: unmap private CoW copies that race with
+ truncation
+To: Jin Huang <studyjinhuang@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>
+Cc: linux-mm@kvack.org, David Carlier <devnexen@gmail.com>,
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+References: <20261208144146.611017-1-studyjinhuang@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261208144146.611017-1-studyjinhuang@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Vladimir,
+On 12/8/26 15:41, Jin Huang wrote:
+> When a fault in a MAP_PRIVATE hugetlb mapping finds a folio in the page
+> cache, it maps that folio, and write faults replace it with an anonymous
+> copy: hugetlb_no_page() does that right away, and hugetlb_fault() does
+> it for a folio that a read fault or UFFDIO_CONTINUE mapped earlier.
+> 
+> Truncation updates i_size, unmaps the truncated range from all VMAs, and
+> then removes the page cache folios under the fault mutex, unmapping them
+> again if they got mapped in the meantime. If a fault maps and CoWs a
+> page cache folio after truncation unmapped the range, but before
+> truncation removed the folio, nothing unmaps the anonymous copy:
+> truncation only unmaps the page cache folio.
+> 
+> Consequently, the copy stays mapped beyond EOF after ftruncate()
+> returned: accessing it does not raise SIGBUS, and the process keeps the
+> folio until it unmaps it.
+> 
+> Before commit fa27759af4a6 ("hugetlb: clean up code checking for
+> fault/truncation races"), hugetlb_no_page() and UFFDIO_CONTINUE
+> rechecked EOF under the PTL, so a page cache folio could not get mapped,
+> and consequently not get CoWed, after truncation unmapped the range.
+> 
+> Fix it like truncate_pagecache() does: unmap the range again after
+> removing the page cache folios. Mapping and CoWing a page cache folio
+> happens under the fault mutex, which remove_inode_hugepages() holds
+> while unmapping the folio and removing it from the page cache. So once
+> remove_inode_hugepages() returned, any such copy is already mapped and
+> no new ones can be created, so unmapping the range again unmaps them.
+> hugetlb_vmdelete_list() does not skip private VMAs, as it does not have
+> to take their VMA lock.
+> 
+> Faults are not affected; only truncation walks the mappings twice.
+> 
+> Fixes: fa27759af4a6 ("hugetlb: clean up code checking for fault/truncation races")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-389d5e1c-e977-41c0-81d7-9e67d87447ed
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
+> ---
+I'm reworking the relevant fixes right now and will resent them. So this should
+be left out for now.
 
-Le 08/12/2026 à 14:41, Vladimir Oltean a écrit :
-> On Thu, Dec 03, 2026 at 08:14:07PM +0100, Christophe Leroy (CS GROUP) wrote:
->>>>> +/*
->>>>> + * QMan and BMan access their private memory without snooping the CPU
->>>>> + * caches, so no line of it may be held in a cache once the hardware is
->>>>> + * given the region.
->>>>> + */
->>>>> +static inline void dpaa_flush_private_mem(void *ptr, size_t size)
->>>>> +{
->>>>> +#if defined(CONFIG_PPC)
->>>>> +     flush_dcache_range((unsigned long)ptr, (unsigned long)ptr + size);
->>>>> +#elif defined(CONFIG_ARM64)
->>>>> +     dcache_clean_inval_poc((unsigned long)ptr, (unsigned long)ptr +
->>>
->>> Technically here, dcache_clean_poc() is sufficient, correct? Cache flush
->>> is what we need, not necessarily invalidate (there are no subsequent reads).
->>>
->>> Note that we already have this distinction in the existing dpaa_flush()
->>> and dpaa_invalidate() macros. These are only implemented for PPC, however.
->>> I am not requesting you to reuse these macros on arm64, because that
->>> would create a larger change than the minimal fix for the issue.
->>> But once cache maintenance operations are also implemented on arm64,
->>> dpaa_flush_private_mem() should be replaced by dpaa_flush(), not by
->>> dpaa_invalidate(). And while on PPC they map to the same primitives
->>> (hence the latter being mapped to the former), on arm64 they don't.
->>
->> On powerpc, shouldn't dpaa_invalidate() call invalidate_dcache_range()
->> instead ?
->>
->> Christophe
->>
-> 
-> Good question. You've made me open some PowerPC manuals and look this up :-/
-> 
-> On PPC we have:
-> 
-> Instruction  Function                   write dirty line to mem?                              invalidate line from cache?    supervisor privileged?
-> dcbf         flush_dcache_range()       y                                                     y                              n
-> dcbi         invalidate_dcache_range()  only if Memory Coherence Required (WIMGE = 0bx01xx)   y                              y
-> dcbst        clean_dcache_range()       y                                                     implementation-defined         n
-> 
-> On e500v2, e500mc, e5500 and e6500, dcbst is implemented identically to dcbf.
-> 
-> On arm64 (A53, A72), we have:
-> 
-> instruction    function                   write dirty line to mem?             invalidate line from cache?    supervisor privileged?
-> dc ivac        dcache_inval_poc()         just surrounding areas of range      y                              y (EL1)
-> dc cvac        dcache_clean_poc()         y                                    n                              n if SCTLR_EL1.UCI=1
-> dc civac       dcache_clean_inval_poc()   y                                    y                              n if SCTLR_EL1.UCI=1
-> 
-> The dpaa_invalidate() and dpaa_flush() helpers are there to help us
-> annotate what kind of data cache maintenance operation is conceptually
-> required (without a clear 1:1 mapping to assembly). In particular, we
-> perform dpaa_invalidate() on those structures where HW is a producer
-> and SW is a consumer, and dpaa_flush() where SW is a producer and HW a
-> consumer:
-> 
->                   CPU core
->              read  ^    | write
->                    |    v
->                    Cache
->   dpaa_invalidate()^    | dpaa_flush()
->                    |    v
->          QMan/BMan software portal
-> 
-> Note that the lines dpaa_invalidate() touches should by construction
-> never be dirty.
-> 
-> In practice, on ppc, flush_dcache_range() maps to dcbf which already
-> both flushes and invalidates, so it achieves both dpaa_invalidate() and
-> dpaa_flush() behaviours simultaneously. So there's no correctness issue.
+-- 
+Cheers,
 
-
-Thanks for the explanation.
-
-By the way, looking at all the discussion around this patch I understand 
-that it shall not be applied as is to soc/fsl tree, right ?
-
-Summary I get from b4 adds a Signed-off-by yourself which I think is 
-unrelated, and I also noted you rejected the Tested-by: from Anthony, 
-which is also weird.
-
-$ b4 shazam -l 20261203160158.766599-1-anthony.pighin@nokia.com
-Grabbing thread from 
-lore.kernel.org/all/20261203160158.766599-1-anthony.pighin@nokia.com/t.mbox.gz
-Checking for newer revisions
-Grabbing search results from lore.kernel.org
-Analyzing 15 messages in the thread
-Looking for additional code-review trailers on lore.kernel.org
-Analyzing 0 code-review messages
-Checking attestation on all messages, may take a moment...
----
-   ✓ [PATCH] soc: fsl: qbman: flush the private memory before enabling 
-QMan and BMan
-     + Tested-by: Anthony Pighin <anthony.pighin@nokia.com> (✓ 
-DKIM/nokia.com)
-     + Fixes: 1f9c0a77278b ("soc/fsl: Introduce DPAA 1.x BMan device 
-driver") (✓ DKIM/nxp.com)
-     + Signed-off-by: Vladimir Oltean <vladimir.oltean@nxp.com> (✓ 
-DKIM/nxp.com)
-     + Link: 
-https://lore.kernel.org/r/20261203160158.766599-1-anthony.pighin@nokia.com
-   ---
-   ✓ Signed: DKIM/nokia.com
----
-Total patches: 1
----
-  Base: base-commit 0df89587a56e0f0392a9d5380334fb87ec4f2690 not known, 
-ignoring
-Application de  soc: fsl: qbman: flush the private memory before 
-enabling QMan and BMan
-
+David
