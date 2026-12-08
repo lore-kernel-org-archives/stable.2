@@ -1,55 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744329;
-	b=s/DBipnWaiuYZdoD2BzBQcAHu2GreSJMWLb0KK8naV+JJcrNWQHsKGfbVxK8pJcn9bXr
-	 rRfL9MT8rgjloX84NawG/7H+LJNP0Cj58fzEw5eNfo34q28KScQ90JavQcALU6UJogz4M
-	 CCiNTMbGeXjPPpo65rxU08gIr0c4KgO21LqwD8UJezSp6MFj1vE4bBS+u5xaBv1oZAphZ
-	 HjKCOLuFFgzeWVwVdlCQOGkC9R6zIE6J+BW3lgTvFl6zcAQIZGNgtF9cEnjMmzNVzvXmo
-	 5wOx7zhYDOReoHXnQYrDYI1ET34uE8Outn5LQIpR2oCIT1422rL9qMmiEtxw9eoXAeA==
+	t=1796744454;
+	b=b7a+OtEVkAZ7wPOG6wBSJCnPs2QICWuj3K+UjPTOHnldjZI6i9+6i8XvRkqUcChZln+N
+	 e/Vjusllfua9I/pwGu0VctGamwi9gplNPeGKi/VKkowGPHeqv1I4RiSGS5R/YLpkj/2dX
+	 uI0Ze6s+4NI/nvBSpQsfaZlP48vCh8omcr+Q14IMF8tG2yqKOGg79bb45cmKhWAi4BJJa
+	 8/MDEIDEagDBkMdxOYX9kRuv/ppYp435ajJuo8LRzs9Rt61nYDjZfVLQCXq9ZTvgzjDfz
+	 feGLV1qzih49QAzoUNuWoCm06P6tACz9bfar0hffVsKiAkFe8RtXHDbL44FVgtGGiJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744329;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ENB5E7PG9M5iNsda9NONYdpsoywCcDHtXFXb9H3yW3U=;
-	b=GWAHHj9y0BJSidNjgfv/1vajhswecsmcfLkM9En001VQMKKXU4tQU+J+ZFTTHBLlmCXC
-	 FT7UAyhZlXMhgMBsAAbsHtePPTHiwYze3pfakO3taBRFONR14jnXD1iEAcoK0jz6jZxvF
-	 VDYGN6yKOtj8WBrU5/r+f1G4g38b+aLnap3YjJnlwy9CsEmEFbe5JTryEXCNs5efdRJMl
-	 8ArKE8m1PFnl1Tx+g++PJM66Lgw4PhjIOKklVr5Ol2cxTPakzcGEz80ogSqAyBPDhsUvG
-	 eECfSZBjbrrHYUE5oCbOfLEoGOCMVgypr+zRa2R60GTqtm3fdMLYLZIjAeJDDGHDa8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744454;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=lxVjQ4hO1Z66wWkhV5B72I0KUmu3QkORKdckVUsqeH4=;
+	b=ViHK3s7AFWJsKqK7iKDac3ZGwrypxr+3zHF696tSBjKXArgLeC6rwx2ggbBUbXcTmU02
+	 1e6U6EHdDMtFN0PGNckum+7CihqfkbJaU77mR2QUatCA1mGPMtTSonGMtHFo6KVxQFlra
+	 6bClBMpZK2MXdh0HkPiMHJ+geF5xjVcpTe0T2Clm+iXqS7rdkrWO585oxQLjkDN77ML60
+	 FGueM14zI5+yTC8hBcW4fEWE8QPXFF3/CYYsqpSs1z076ql/9xZVGysmH56M1nbAeg0gH
+	 jzb4APO/7bjDPtva8ZLWyOVe1PASCeINcC9ODULOUR6Xu4qztYRCzDcUml30JbtEJkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VeoLI3VM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=G9Qv6gJk;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF8D606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:38:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A36EB606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:40:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A36EB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VeoLI3VM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07D5E1F0092B;
-	Tue,  8 Dec 2026 15:38:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744328;
-	bh=ENB5E7PG9M5iNsda9NONYdpsoywCcDHtXFXb9H3yW3U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VeoLI3VMuaf7nKrBXmjrkuTWEGsMWD7hWNRkzWsiddBzB/gdKpUkRXaYHYywQu9p+
-	 SVwNp/QvxNQgJO24i2QpHwY4kwMUkgybmUgCN1Qe1vi4IbzsgrZ4/rnBOZ4IcsSqOI
-	 jYKr7lsCk2Jviaimubmn9N/+hlIOZfnEA+VhnIRIly751iATIhdn/NE46fyT8H9cH0
-	 /WKa5InKrU0Lh0ZhEP9h7Y+EFDso6Ez1sdgi46gYqN0XwHLRx1PvRNrjKPlTtHdfMu
-	 a+hZNaT04m/+WdW/Zu/0EPg8Kr3YOIik+nzmqjLxjD8Cxqk8I0EW81O3kOpj8r0PDh
-	 VuDPT/jXEe8fw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Breno Leitao <leitao@debian.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] bootconfig: Exclude alignment padding from bootconfig max size
-Date: Tue,  8 Dec 2026 10:38:46 -0500
-Message-ID: <20261208153830.2704626-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120725-wrist-unlined-539b@gregkh>
-References: <2026120725-wrist-unlined-539b@gregkh>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=G9Qv6gJk
+Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
+	by cmsmtp with ESMTPS
+	id auiAxCGQnVK9UaxJFx0nk7; Tue, 08 Dec 2026 15:40:53 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id axJExutsyYsqSaxJExxcnt; Tue, 08 Dec 2026 15:40:52 +0000
+X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b182505
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=c92rfblmAAAA:8
+ a=VwQbUJbxAAAA:8 a=BZLYBcVZHIhoVdXYYtAA:9 a=CjuIK1q_8ugA:10
+ a=GvGzcOZaWPEFPQC_NcjD:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=lxVjQ4hO1Z66wWkhV5B72I0KUmu3QkORKdckVUsqeH4=; b=G9Qv6gJk9OgRodguVJXwOvmdf1
+	wjOBVzL2ZWKTR2iQM9BpbM/aVNdZAyY1KkI5rZ/BBz9RKLu7RmzzUCrMedLOSkk5GEUPvvZLnPLik
+	GWjFy9Flf84Xk44xTP9L7BmCoeoEIdusAscbd84W1/EAUFhXJyMDItobQTqq5jinsDbiSGzGN1WvF
+	XjzYgUB1+Mgo71VHa0KZ1VkMqX9ZZmwzjJu6mcTJJNTJR730veCROEbhu8w6Cv+aIj9mPNAmfQ/mB
+	Am7ZBsumIEEPHIIA+CbJM2LgJVxtwp8gyXbdj+nyH9zMXOnLLFfHAmp8ddet3uuiAiOTD+TvQ7y+Y
+	zIi9udbw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:54052 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xaxJE-000000002Ku-145f;
+	Tue, 08 Dec 2026 21:10:52 +0530
+Date: Tue, 8 Dec 2026 07:40:51 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Lee Jones <lee@kernel.org>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Alan Cox <alan@lxorguk.ukuu.org.uk>,
+	Cavium Inc <support@cavium.com>,
+	David Daney <ddaney@caviumnetworks.com>,
+	linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 3/3] watchdog: octeon-wdt: Serialise countdown and IRQ
+ state with per-CPU raw spinlock
+Message-ID: <bd18e220-9d20-43a3-abf2-af049c310235@roeck-us.net>
+References: <20261208125014.4059679-1-lee@kernel.org>
+ <20261208125014.4059679-4-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,220 +90,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208125014.4059679-4-lee@kernel.org>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xaxJE-000000002Ku-145f
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:54052
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 25
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfAgdMkC8CzQNa34vn5XjpuRcpkWU0G6qG0ZzSHTdqS5U8t/mKOrM11luki/cdEiXR8ErE40fNrl5e6ycPZ9Mk4nfNmWUrwSFFIRIwsiQUIPY8J1vBZIY
+ e6GGbys1ypIi+34n1eJv6+RD8l7LEEeKAclOg0kw4Buyt8FzmeLN00O0HFkyNi3xvou8QZTH+t/oFCiyrSLazLiCEOqx7j3NTd0vervVpIsB9SHP0QTnMdit
 
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+On Tue, Dec 08, 2026 at 12:49:57PM +0000, Lee Jones wrote:
+> octeon_wdt_poke_irq() runs in hardirq context (IRQF_NO_THREAD) and
+> updates per_cpu_countdown[], disables the watchdog IRQ, and clears
+> irq_enabled_cpus without locking.  Concurrently, octeon_wdt_ping()
+> writes per_cpu_countdown[] and tests irq_enabled_cpus in process
+> context.  This allows octeon_wdt_ping() to miss the cleared bit and
+> leave the watchdog IRQ permanently disabled, or lose a countdown reset.
+> 
+> Protect per-CPU countdown and IRQ-enable state with a per-CPU
+> raw_spinlock_t across the IRQ handler, ping, and CPU hotplug callbacks
+> so hardirq handlers on different CPUs never contend with one another,
+> use READ_ONCE()/WRITE_ONCE() for do_countdown and countdown_reset,
+> defer enable_irq() and panic() until after the lock is released, and
+> guard online-CPU iterations with cpus_read_lock().
+> 
+> Fixes: 4c076fb41ac9 ("WATCHDOG: Add watchdog driver for OCTEON SOCs")
+> Closes: https://sashiko.dev/#/bug/linux-1d98fa88-4055-42e9-b51b-69f0073793a8
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-[ Upstream commit a89ca0d6e5c03f1b9fcd076fa0cef2c2505b6aab ]
+Applied.
 
-When attaching a bootconfig to an initrd image, apply_xbc() appends 0-3
-null padding bytes to align the total image size to 4 bytes and includes
-those padding bytes in the footer size field. As documented in
-Documentation/admin-guide/bootconfig.rst, the maximum bootconfig size
-(XBC_DATA_MAX, 32767 bytes including the terminal null) is not supposed
-to include these padding null characters.
+Note that I split the patch into two parts: One as bug fix, and one
+to address panic_on_timeout handling in watchdog-next.
 
-However, both load_xbc_from_initrd() in tools/bootconfig and
-get_boot_config_from_initrd() / xbc_init() in the kernel check the raw
-footer size directly against XBC_DATA_MAX. As a result, a valid
-32766-byte config (size = 32767 with the terminal null) gets a footer
-size of 32768..32770 when alignment padding is added, and is rejected
-with "bootconfig size is too big" depending on the initrd size.
-
-Define XBC_DATA_MAX_PADDED (XBC_DATA_MAX + BOOTCONFIG_ALIGN - 1) for the
-raw trailer size check, and add xbc_exclude_padding() to strip up to
-BOOTCONFIG_ALIGN - 1 trailing null padding bytes (keeping the terminal
-null byte) before checking the unpadded bootconfig size against
-XBC_DATA_MAX and passing it to xbc_init(). Keep using the raw footer
-size when truncating or trimming the initrd so that both the bootconfig
-and its alignment padding are removed.
-
-Also expand test-bootconfig.sh to verify applying, reading back, and
-deleting a maximum-size bootconfig across all 4 alignment paddings.
-
-Link: https://lore.kernel.org/all/179495925054.237695.2777053796977822521.stgit@devnote2/
-
-Fixes: e1cef2d4c379 ("tools/bootconfig: Align the bootconfig applied initrd image size to 4")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Reviewed-by: Breno Leitao <leitao@debian.org>
-[ sashal: Adapted bootconfig to use le32_to_cpu() on indexed header words and call xbc_init() directly, with tests using truncate and echo. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- include/linux/bootconfig.h          | 24 ++++++++++++++++++++++++
- init/main.c                         | 23 +++++++++++++++--------
- tools/bootconfig/main.c             | 14 ++++++++++----
- tools/bootconfig/test-bootconfig.sh | 16 ++++++++++++++--
- 4 files changed, 63 insertions(+), 14 deletions(-)
-
-diff --git a/include/linux/bootconfig.h b/include/linux/bootconfig.h
-index eb091218a285c..c1c820b0bcf33 100644
---- a/include/linux/bootconfig.h
-+++ b/include/linux/bootconfig.h
-@@ -58,6 +58,30 @@ struct xbc_node {
- #define XBC_VALUE	(1 << 15)
- /* Maximum size of boot config is 32KB - 1 */
- #define XBC_DATA_MAX	(XBC_VALUE - 1)
-+/* Maximum size of padded boot config in initrd trailer */
-+#define XBC_DATA_MAX_PADDED	(XBC_DATA_MAX + BOOTCONFIG_ALIGN - 1)
-+
-+/**
-+ * xbc_exclude_padding() - Exclude trailing null padding bytes from size
-+ * @data: Bootconfig data (including padding).
-+ * @size: The size of @data from the bootconfig footer.
-+ *
-+ * Exclude up to BOOTCONFIG_ALIGN - 1 trailing null padding bytes while
-+ * keeping the terminal null byte of the bootconfig data, and return the
-+ * unpadded bootconfig size.
-+ */
-+static inline __init uint32_t xbc_exclude_padding(const char *data, uint32_t size)
-+{
-+	int i;
-+
-+	for (i = 0; i < BOOTCONFIG_ALIGN - 1; i++) {
-+		if (size <= 1 || data[size - 1] != '\0' || data[size - 2] != '\0')
-+			break;
-+		size--;
-+	}
-+
-+	return size;
-+}
- 
- #define XBC_NODE_MAX	8192
- #define XBC_KEYLEN_MAX	256
-diff --git a/init/main.c b/init/main.c
-index ffc6b1b759448..ab45e3b2650ff 100644
---- a/init/main.c
-+++ b/init/main.c
-@@ -263,7 +263,7 @@ early_param("loglevel", loglevel);
- #ifdef CONFIG_BLK_DEV_INITRD
- static void * __init get_boot_config_from_initrd(size_t *_size)
- {
--	u32 size, csum;
-+	u32 size, raw_size, csum;
- 	char *data;
- 	u32 *hdr;
- 	int i;
-@@ -289,24 +289,31 @@ static void * __init get_boot_config_from_initrd(size_t *_size)
- 	if ((unsigned long)hdr < initrd_start)
- 		return NULL;
- 
--	size = le32_to_cpu(hdr[0]);
-+	raw_size = le32_to_cpu(hdr[0]);
- 	csum = le32_to_cpu(hdr[1]);
- 
--	if (size > XBC_DATA_MAX) {
-+	if (raw_size > XBC_DATA_MAX_PADDED) {
- 		pr_err("bootconfig size %u is greater than max size %d\n",
--			size, XBC_DATA_MAX);
-+			raw_size, XBC_DATA_MAX);
- 		return NULL;
- 	}
- 
--	if (size > ((unsigned long)hdr - initrd_start)) {
-+	if (raw_size > ((unsigned long)hdr - initrd_start)) {
- 		pr_err("bootconfig size %u is greater than initrd size %lu\n",
--			size, initrd_end - initrd_start);
-+			raw_size, initrd_end - initrd_start);
- 		return NULL;
- 	}
- 
--	data = ((void *)hdr) - size;
-+	data = ((void *)hdr) - raw_size;
-+
-+	size = xbc_exclude_padding(data, raw_size);
-+	if (size > XBC_DATA_MAX) {
-+		pr_err("bootconfig size %u is greater than max size %d\n",
-+			size, XBC_DATA_MAX);
-+		return NULL;
-+	}
- 
--	if (xbc_calc_checksum(data, size) != csum) {
-+	if (xbc_calc_checksum(data, raw_size) != csum) {
- 		pr_err("bootconfig checksum failed\n");
- 		return NULL;
- 	}
-diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-index 4c569c83c5b10..edfb6ba3e8673 100644
---- a/tools/bootconfig/main.c
-+++ b/tools/bootconfig/main.c
-@@ -154,7 +154,7 @@ static int load_xbc_fd(int fd, char **buf, int size)
- {
- 	int ret;
- 
--	if (size < 0 || size > XBC_DATA_MAX)
-+	if (size < 0 || size > XBC_DATA_MAX_PADDED)
- 		return -EINVAL;
- 
- 	*buf = malloc(size + 1);
-@@ -213,7 +213,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
- {
- 	struct stat stat;
- 	int ret;
--	uint32_t size = 0, csum = 0, rcsum;
-+	uint32_t size = 0, data_size, csum = 0, rcsum;
- 	char magic[BOOTCONFIG_MAGIC_LEN];
- 	const char *msg;
- 
-@@ -246,7 +246,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
- 	csum = le32toh(csum);
- 
- 	/* Wrong size error  */
--	if (size > XBC_DATA_MAX ||
-+	if (size > XBC_DATA_MAX_PADDED ||
- 	    size > stat.st_size - BOOTCONFIG_FOOTER_SIZE) {
- 		pr_err("bootconfig size is too big\n");
- 		return -E2BIG;
-@@ -260,6 +260,12 @@ static int load_xbc_from_initrd(int fd, char **buf)
- 	if (ret < 0)
- 		return ret;
- 
-+	data_size = xbc_exclude_padding(*buf, size);
-+	if (data_size > XBC_DATA_MAX) {
-+		pr_err("bootconfig size is too big\n");
-+		return -E2BIG;
-+	}
-+
- 	/* Wrong Checksum */
- 	rcsum = xbc_calc_checksum(*buf, size);
- 	if (csum != rcsum) {
-@@ -267,7 +273,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
- 		return -EINVAL;
- 	}
- 
--	ret = xbc_init(*buf, size, &msg, NULL);
-+	ret = xbc_init(*buf, data_size, &msg, NULL);
- 	/* Wrong data */
- 	if (ret < 0) {
- 		pr_err("parse error: %s.\n", msg);
-diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-index 42bac54e74b25..d2e9ddc40769a 100755
---- a/tools/bootconfig/test-bootconfig.sh
-+++ b/tools/bootconfig/test-bootconfig.sh
-@@ -108,9 +108,21 @@ dd if=/dev/urandom bs=768 count=32 | base64 -w0 >> $TEMPCONF
- echo "\"" >> $TEMPCONF
- xfail $BOOTCONF -a $TEMPCONF $INITRD
- 
-+truncate -s 32765 $TEMPCONF
-+echo "\"" >> $TEMPCONF	# 32767 bytes + terminal ('\0') = 32768 (> max)
-+xfail $BOOTCONF -a $TEMPCONF $INITRD
-+
- truncate -s 32764 $TEMPCONF
--echo "\"" >> $TEMPCONF	# add 2 bytes + terminal ('\"\n\0')
--xpass $BOOTCONF -a $TEMPCONF $INITRD
-+echo "\"" >> $TEMPCONF	# add 2 bytes + terminal ('\"\n\0') = 32767
-+# Test max size across all 4 alignment paddings (0..3 bytes)
-+for sz in 4096 4097 4098 4099; do
-+  dd if=/dev/zero of=$INITRD bs=1 count=$sz 2>/dev/null
-+  xpass $BOOTCONF -a $TEMPCONF $INITRD
-+  $BOOTCONF -l $INITRD > $OUTFILE
-+  xpass cmp $TEMPCONF $OUTFILE
-+  xpass $BOOTCONF -d $INITRD
-+  xpass test $(wc -c < $INITRD) -eq $sz
-+done
- 
- echo "Adding same-key values"
- cat > $TEMPCONF << EOF
--- 
-2.53.0
-
+Thanks,
+Guenter
