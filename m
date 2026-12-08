@@ -1,91 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743457;
-	b=IF35FUUlE2Q01Zj8D5kcSJ6GWCuLtp5t8PLlmse7iHIM22XIe3WlnpDkEVqILxM0OiOn
-	 JcEJcfQ0FRzEFSLPRIOWcfSD6qZ7zoPDvKg+K3sa7ruJvL9jfXoib7M/atWWOJdVeLojb
-	 UooqgktSi6w7a0oSpMO7eQYI0BkfgHIXU1QaD1Q7ivJlDfc86v1+bbA/nEdI0HrY7z28L
-	 Z6Vn2RYibpLcV6M7oqhIvD0DXT+jhekK6mkjHSG08qZTzi00k42yLgSEl+pB/y9ma9jrH
-	 pa5Om55AahU4xRAosAVLKetpqI5NSWIBfv98z+ItNFTAUXsIL2dasC01iOR18RKUvMA==
+	t=1796743519;
+	b=rOv3JCM00lzepqCboH8gakh7jTU/9VOxqvvn9eLTMb8UTYImnRB/g7F26ToEr7eek3sU
+	 28gHuPX8WpSDz9M6qvHFbzT91UrSasADhgbsdAc6J/IdLrxdcIw5sW8O6aCLHgGh85+hY
+	 E/4BLqN9hg7DtMV/9nTjvPx1H3lqQO2oFnUsNupVXuVdfnuyUSMl+1NYSWeIrdnofzBVx
+	 ZMgS3gmmC/97DhbCtfBCX2MJEEIhsv0ruM1gXVJalse5ikOLRHtb9myKEut0GStbEs/NX
+	 A4pBb/gAy+hqQoGnNbU7CEqZlAQssiOeESSczfbasbI/cdf5cx4ho4PaNpDRCTZbf8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743457;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Wyo6bxoc+ZN+G+mE59pe6yHdLECpVEbyLt5YCjH1CYs=;
-	b=MbNsip/+sp2iOMkGnV6QyHoY1kUqkkUbW1uFkv8JyHF0kouUuj2M8CqBBmBceQvhxa9Q
-	 kDP4coPGWRPVoBtHw1T3Auch3XeH1BvL5O2KYsbKzrtBPGCGjtnunyR2DOgKhGsAiFLOD
-	 uBXGz64PCmWbPZJ9p095E9Elx8BD2PYczDxzfkxYR5Wtq01TPnY6a5XeNzaXEjum12B9Q
-	 C7aPB1ZROeg/ij7vG0BvuYM+m4eDwglmvdv7u9fN7Hd+jpMf3xmZSzHYUi7MK6Gim4DZV
-	 PCz+2BCiA+pp8SEKPnJfhILGY7HBIIpXyDxdMh0vqQ45ZnJP2eOhvHt0hdLN4jVpCiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743519;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=qurPK4UPbOlBcn94gKK699Lqr/JSl0piigSqK99AyVo=;
+	b=wVQ6eCGDpKCb+KPwsRMJ237CeLaBiVKifU6hdA84xnx4zBl5LqwkC5ICVoQER39b9bTA
+	 F5C7YlOdWbNV+dfsKf5sFyd58DBvqKVpv47K5P4KUEFfJkf66gWDiWVwxY7i+O16OyHlf
+	 xJvyZ1psQbE4pO5gPcwk64PjgRbAsOG+cKYMxSieuslkhcN4f9imq9vJ27jBFua8KVVnd
+	 U49isemmLjBHQH6MERTVpMLvQEjaNCuWAElRRuht12YsM7hVM9l98f8SVmXM0nM0B7VUS
+	 Pz4/yiCjlOZCD4dlbfimU8/Spo/Qbi0TYOzTQpftm/lh0RhRTXcsakwu8W/H4pPf9FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ra3W9+MI;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gq49V+wX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE54606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:24:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AE54606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D592F606A33A;
+	Tue,  8 Dec 2026 15:25:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ra3W9+MI
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso44635845e9.3
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 07:24:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796743456; x=1797348256; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Wyo6bxoc+ZN+G+mE59pe6yHdLECpVEbyLt5YCjH1CYs=;
-        b=ra3W9+MIB3jP8fDBiljW8h+Gk8lXLq8eiYxS+p6se1W+G+Lh1fYXdRc0mM44u02YXv
-         pfM7thqORes1Q2fN0Wm4XmudhlK7YFOSWsGIVU7wHNIv+DZPrTvET51rC/7evVlFNMcF
-         D7i2JabBj526T5+Z0orGW50vWQC+aylwQ0V5xi5ZrecLVnO0oWeCfXE20sMo36iBIRe4
-         gSjPVv4lWfvxhMtvXwUB7cy+nMThsgufSA7o3o5l6su6bY8UiGumcEdOQNGKZzTaQ5py
-         xCojjC/PAwDVNnAtuv/mB7FX+wt4gIvHt05gVYD7mlHR+lxu+4b9KRFTJyPn6UYrAkgv
-         otuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796743456; x=1797348256;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Wyo6bxoc+ZN+G+mE59pe6yHdLECpVEbyLt5YCjH1CYs=;
-        b=lvmjMEDcPh+cbcWXfe51jswgSdPvl3s92Yr19Rd4o6i0Ir02EmOfyoRw9MzeMITX7d
-         ea8ysi5yW3Pu37D1la/gPk5CVoj97SXeRHcH+g36sojJKIf9VYCGB/QSDd0TSlYcRdgs
-         jDdpAFx2+0obGYrx8bT12Pf6XEerLcfdZiLzh6ySZN9Vcq7DCN+MQhJ1HbOF7d+S4gP7
-         1wE4IRfajlUdjFkzBXi+BO4A9MKaw2Mc10SjTocTdCZ/GAfJ6nhbk0gH/h0+re8ItpEv
-         DrDI7N17ZD1dgzdawLQgdEUGGAA22YVj4pWfNTlxZ+iFmbqzSJAvELIrtRbd+7iUhju7
-         VBZQ==
-X-Forwarded-Encrypted: i=1; AL+hErG31EZ+rmnCDPAWx1PjCrmUjq/aKDorWg//J77Pa7pDOyhCLHS2AR5x2KXNDgEzTEOl7sgcaWM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+E9PeqG0E91CKkABz65/PU3AUr7+6OdPYr5S6Sz/ZW9mY0kCLj
-	bw2DgzFIFhRV6yAKAYHTFq2XxuWaueHw5XYDdI+QjDzP4pCqBrrYhCm5qjGqjKC8
-X-Gm-Gg: AZFdTZeie1LLEEoUaWgdwg3ZrjVo1s9Rbe9I7xDdF8gkjNvqhk0i3hECpL1zzAhB104
-	PfE2ELSkJATzSkbGcCknddwM9lMGcsgPuhYxyIK0tlaqXi9j+vAW7lupS7HDY9StPvxKEluFYtA
-	I74k/LrLbyqY8NyQYipeYUARO3ogUrRESDyu0Q9uPAhKPjdPqQRHUX7C6hCSqsdEsVUG5HaB9vH
-	SoCt/yEFcl0p2rfA/N7y5j/HahuKRbNNyPnh5UOvNq5Cfyw3Q+cflf+0m/F/EgtOHw7IjGeTy+I
-	JtohgQwz9h4uAxtjtCn43f5IY91iOZg9+L8i8J06oExnywIlLvnFTt9vZt9JjdeJ1gys63zWN2U
-	2tsaU5d8b0ZbaNjLG2YmJC/Dgv5Ob5x4qkBP/OlpPHtlXzaRH1+dIh4v3ld16z+lpSiYH1SB9YO
-	al3K322MkGXz7DEwmnVrwgBEx5pggtxefyA1GyR7VoS9scMpESqKJxd5CrS8YvzzuU7SRYCFUyy
-	5OgxiWrjs/YZu9VwtvQ3Ur+hSlgKR37DSq2KDooy3hlXQMedLE3HfX31HfjuQDO9KYmp+46IgEP
-	wKKf5TVYc61tND0sozSkgMi/eCVP2369hTjiSxvgImf2SeflPBzknGwpsJ3yEj8k
-X-Received: by 2002:a05:600c:4f47:b0:4a8:cb23:f71b with SMTP id 5b1f17b1804b1-4bbeb89d91amr285999005e9.18.1796743455770;
-        Tue, 08 Dec 2026 07:24:15 -0800 (PST)
-Received: from andrey-NucBox-M7.lan ([41.249.11.92])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41d6asm32259410f8f.25.2026.12.08.07.24.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 07:24:15 -0800 (PST)
-From: Andrei Koshkosh <andreykoshkosh@gmail.com>
-To: linux-media@vger.kernel.org
-Cc: mchehab@kernel.org,
-	stable@vger.kernel.org,
-	Andrei Koshkosh <andreykoshkosh@gmail.com>
-Subject: [PATCH] media: dvb-frontends: m88ds3103: re-enable TS output on warm init
-Date: Tue,  8 Dec 2026 15:24:05 +0000
-Message-ID: <20261208152408.65796-1-andreykoshkosh@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gq49V+wX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4413C1F0092B;
+	Tue,  8 Dec 2026 15:25:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796743519;
+	bh=qurPK4UPbOlBcn94gKK699Lqr/JSl0piigSqK99AyVo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Gq49V+wXHUOUGu/ASowpDVD1qz9smyShShkeoTyZxsS+TZqKXrPunKRolhkQo8HvW
+	 95CGpxYIVkdhPaIewDXcjlhL4P0aK9rk0sJmE7s+CqVBLZTuHl1GH9unTbixVXXbpv
+	 argp6k4mmBM6WFy4XIiCWLju3wnDPdKT85Eh+lx7I/3ncHkCJCWwNMZD/32CvWk2Ie
+	 3ndd4h7x14LTbI+DVt3ZDgrbgaghTVcAY4VvQwXFBcuH+mBPkB9j/dnr2Lp7SOQqaQ
+	 nJWaVsiEpQLdNkAT2mjZh17sOlALUL2rTks2GbaSelbGLVnQ5Q5d93TTR1vNcV3Tut
+	 qkKpRlIfxqj2g==
+Message-ID: <396d1016-0367-402d-bfc3-c8e6a6dbbf88@kernel.org>
+Date: Tue, 8 Dec 2026 16:25:15 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,63 +51,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling
+ QMan and BMan
+To: Vladimir Oltean <vladimir.oltean@nxp.com>
+Cc: Anthony Pighin <anthony.pighin@nokia.com>,
+ Madalin Bucur <madalin.bucur@nxp.com>,
+ Claudiu Manoil <claudiu.manoil@nxp.com>,
+ Camelia Alexandra Groza <camelia.groza@nxp.com>,
+ "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>,
+ "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>,
+ lkml <linux-kernel@vger.kernel.org>
+References: <20261203160158.766599-1-anthony.pighin@nokia.com>
+ <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
+ <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
+ <1e16caf1-c4ee-4af5-bcf6-5faacd987703@kernel.org>
+ <axfUutZFkegEAACs@lxl00025.wbi.nxp.com>
+ <abb8117d-a482-41f5-83a4-a2b54f1fd771@kernel.org>
+ <axgbZ89BgK-8HrC5@lxl00025.wbi.nxp.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <axgbZ89BgK-8HrC5@lxl00025.wbi.nxp.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-m88ds3103_sleep() sets the MPEG output pins to high impedance
-(CTRL_14, register 0x27, bit 0 MPEG_HIMP = 0; datasheet: "MPEG Output
-High Impedance: 0: MPEG pins outputs high impedance; 1: MPEG pins are
-in normal operation").
 
-The warm init path of m88ds3103_init() wakes the demod from sleep
-(registers 0x08/0x04/0x23) but never restores MPEG_HIMP. After the
-demod has been put to sleep (e.g. USB autosuspend calling
-dvb_usbv2_suspend() -> dvb_frontend_suspend() -> ops.sleep) the chip
-locks again on the next tune and reports good SNR, but never outputs
-any TS data. Only a cold re-init (module reload / USB replug, which
-re-downloads the firmware and lets it re-enable the TS output) makes
-the device work again.
 
-Fix it by setting MPEG_HIMP back to 1 in the warm init path. The
-M88RS6000 uses register 0x29 and the M88DS3103C configures its TS
-interface differently, so only the plain M88DS3103/3103B case (0x27)
-is handled here.
+Le 08/12/2026 à 16:12, Vladimir Oltean a écrit :
+> On Tue, Dec 08, 2026 at 03:59:08PM +0100, Christophe Leroy (CS GROUP) wrote:
+>> By the way, looking at all the discussion around this patch I understand
+>> that it shall not be applied as is to soc/fsl tree, right ?
+> 
+> Yeah, the patch is wrong and should not be applied.
+> 
+>> Summary I get from b4 adds a Signed-off-by yourself which I think is
+>> unrelated,
+> 
+> Yeah, this is because I pasted my own patch inline and b4 picked it up.
+> I've been told not to do that before and attach them instead, but here I
+> did it anyway because I was sure you wouldn't need to run 'b4' on it :)
+> 
+>> and I also noted you rejected the Tested-by: from Anthony, which
+>> is also weird.
+> 
+> Yeah. In context, Anthony's Tested-by could have been understood as
+> "I have a bug, and your patch fixes it", which is not proven to be true
+> and will take a long time to tell.
+> 
+> Given the time frame given by Anthony to reproduce the original problem,
+> what I can do is resubmit the bug fix anyway, without any claims that it
+> fixes his original problem (just the problem that's written on the tin)
+> and time will tell whether the two problems are one and the same.
+> Anthony can resend his Tested-by tag on the change for what it is. OK?
+> 
+> Then there's the other issue I was working on due to which Madalin CCed
+> me - QMan PFDR corruption - which is in the same state: I found a bug
+> which fits the symptoms, but testing hasn't fully confirmed that with it
+> applied, QMan PFDR corruption stops. I'll also bundle that up and wait
+> for time to tell, OK?
 
-Tested on DVBSky S960 (plain M88DS3103, dvb-usb-v2, kernel 6.12): with
-this change dvblast stop/start cycles keep streaming without a module
-reload, on a MIPS OpenWrt router.
+Sure OK for both, for second one let me know if you think it is mature 
+enough for v7.5 or if you want it in linux-next for v7.6
 
-Signed-off-by: Andrei Koshkosh <andreykoshkosh@gmail.com>
----
- drivers/media/dvb-frontends/m88ds3103.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
-diff --git a/drivers/media/dvb-frontends/m88ds3103.c b/drivers/media/dvb-frontends/m88ds3103.c
-index d79b88848a8c..b639088bbd8e 100644
---- a/drivers/media/dvb-frontends/m88ds3103.c
-+++ b/drivers/media/dvb-frontends/m88ds3103.c
-@@ -1375,6 +1375,22 @@ static int m88ds3103_init(struct dvb_frontend *fe)
- 	/* warm state */
- 	dev->warm = true;
- 
-+	/* Re-enable TS output: m88ds3103_sleep() sets the MPEG output pins to
-+	 * high impedance (CTRL_14, register 0x27, bit 0 MPEG_HIMP = 0) and the
-+	 * warm init path never restores them. After a suspend/sleep cycle the
-+	 * demod locks again but delivers no TS until a cold re-init (module
-+	 * reload / USB replug) boots the firmware anew.
-+	 * M88RS6000 uses register 0x29 and M88DS3103C configures its TS
-+	 * interface differently, so only touch 0x27 on the plain M88DS3103(B)
-+	 */
-+
-+	if (dev->chip_id != M88RS6000_CHIP_ID &&
-+	    dev->chip_id != M88DS3103C_CHIP_ID) {
-+		ret = m88ds3103_update_bits(dev, 0x27, 0x01, 0x01);
-+		if (ret)
-+			goto err;
-+	}
-+
- 	/* init stats here in order signal app which stats are supported */
- 	c->cnr.len = 1;
- 	c->cnr.stat[0].scale = FE_SCALE_NOT_AVAILABLE;
--- 
-2.53.0
-
+Christophe
