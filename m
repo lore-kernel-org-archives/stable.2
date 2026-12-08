@@ -1,115 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796688997;
-	b=CbLXPBtsPFPml554bTsLepkBmRb4IdZ71Pc8b4RNXsxCRY6MKAzTFOWloi9AHhnqWqJ7
-	 V1Tbg4UJr7vsOCCNvHb9ADbnRGmbhHcFm5KsPzC9DkWUEOj370AF01Ck4nfO//v4CiuKT
-	 Ca6OsqC8fLJs13SOpQs/NDayNl/WJfk3+q3fzWwWYKGNRntcbsx1gaHGPPkxPVpEHZXNT
-	 Vvqw+GJ3Rz+y/iNPlXCh52IVuNFo8X3kgmd7i9R4uKM8OCQRs6KmyGyWIo03Jeb37sN1p
-	 kwZZIY1VbWUXMtpRmcI+T+22NZhyCgjL8doZNb/RpvHLfJ5LVyIR0K7dFW7cx6tbdSA==
+	t=1796689153;
+	b=bUSGxmqxUN99rs7GkqFQf09EKBmgFyxxn4JD60TRNit+bdqhxDwOGFelf2mP144YaWtG
+	 jSTZgEkb/2mH28iW1GgewXu06s1Y4S/YH2Wi9N+BgME0RnyiYTrB0boqVX8tc8t6loc7w
+	 Q386MYKpSU5YI7Eux+bETXlYEd4nl+Kz6soPQy3bvihw+FUaB/2rvGBno7A9gB4/q+Ju3
+	 W3Oke9F7fDjeA/eX3WuUhreuSG8VJRENqlzzJg7R8xv6dDLSPOwjHO9y4XiTDlGBBzeiL
+	 tPQR/MQjCOD0Rw4fKYuatfaFnWVTZGxJBtGHcEp/MrcxqChi13NwMR7cTJMC4RPdrWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688997;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pK2AP6ZtIs0kvwY8uX1CEBKsN+akHbTpPlf0/z3HIxY=;
-	b=uSpbUfmWMMlDZyEs5tp7IpuDiCx4B7NijOVMyGxut1bjIPwCpWYqt2ZHJe+O0NwDdfrN
-	 Le1HgCovwm2zip+kwOc/uzug3Tu3sYkJGbHzqoLPabTjNmJ2Kfps8L4eVA4w+EzJJsgF1
-	 9tTahLCsRAOI4jbgmKHasq0eNyEz4vqg+JnfSlVT+ZGOGWGx+SQjuRhc9dI23Zsa8P5Ae
-	 snWMFHvkPLZMQGzXDQCbrc+wCS5FbNhUk90jToZ9FhevSvauEGugKhghhtFbAJqGkgL+C
-	 gIvziouIsMSI26xNnSeQqfAeA2Nocq5GhQJKIR+LicGot8CmwBffU7zl1S1f5YXVd+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689153;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=BCcLwQvbZvg7k4iMzE4YR0FQoDfvTRASfugW/pb6VR4=;
+	b=j3iXemdwiy2NDCw16oqU63J8uVvUdVQ134VaIbvalzQ91ndKXJIYAQD9b3o5w/6dVCGI
+	 L741uxSTRrFO2i7El1wey17bATH8ab7YNz7MPg2vkv5D+lnJybN8D/jYYWF1X0pBcwnB3
+	 H/7ewsSCxDSVLGXeC58pQCgV8XHAKhg/ImnrlHjg2qMnf+4oMLQjV7vtg7aSy/rP5dE3l
+	 VwXagKmyqsAzSGsfQvP8IOAKd5mD3TGjqFcSnaeDRDUcBnJ/Wl4udZhYp1J+VRJ7vS4qN
+	 QflYjDS+i1GxSrMREY/L1cMhOjG3BWNXh5nfldL16w+koQMbCFrc1iPTOFAhnyzVe6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bsbernd.com;
-	spf=pass smtp.mailfrom=bsbernd.com;
-	dkim=pass header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm2 header.b=QvOzOXDn;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bOSrS8Vy;
-	arc=none smtp.remote-ip=103.168.172.155
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUJQmHCa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1B0E606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 00:16:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1B0E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bsbernd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bsbernd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F212F606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 00:19:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm2 header.b=QvOzOXDn;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bOSrS8Vy
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id DE7D9140011C
-	for <stable@vger.kernel.org>; Mon,  7 Dec 2026 19:16:35 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Mon, 07 Dec 2026 19:16:35 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bsbernd.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796688995;
-	 x=1796775395; bh=pK2AP6ZtIs0kvwY8uX1CEBKsN+akHbTpPlf0/z3HIxY=; b=
-	QvOzOXDnUEwsGiUutM/8Kvia+Fjk0vsKsdilVo+gWw97hdIVWiERKbQLid21770Z
-	iKzQ0RGcr5/sfWkQr4rmKK2JkYObkoSbGKPFJXOB/J1H7M48EQG4macAz2xeTu59
-	a+Ub0bOS5kx5PZTp7xIH7TFPFh9aMcjE0hZtSSnCaAKFfyWjN1btR0qlx0dwYwMR
-	rOS60QFTYvEkV8FS5lXkMB4dWewWwl9VQ9f7xDJYCxGtRkSGaxnCzu1tmPEga6Us
-	kjD93DZWzDD84mIdmD0YYhSoSFAW5OveRkAx9FGmZiQ9EBfKSBQqCsrXNkqM0lr/
-	bQVAzxQ0lr3VN6wXxRPHbA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796688995; x=
-	1796775395; bh=pK2AP6ZtIs0kvwY8uX1CEBKsN+akHbTpPlf0/z3HIxY=; b=b
-	OSrS8Vyx3NUF2+kxQvcPVtu/M5kLHb7rrdjTafmJlafR9Ce4XzgkhJhvXWK4aF8d
-	6jpqGLapiZooLAelyKel9fiAzTs19RFOlw0DYdPyEesw380s3OYtjbT88LCK/FKy
-	otp6HFoWIkwi8ZAJ2pd3bG60dDtS4A8mx/d10oOM9nTPc4NeHHB0dRahCgRiW3fj
-	+3yrKRoOTa6fCIfpc2IATLKPkA6S73D9hoxXIl+JtmSJcnaDRkqYoYJ/nPxnpCgn
-	Bffg/oGMyZ8V7FLNgKxkp2780gSp7mRU7XXNzUWFkDCglMk+xmfzfzE9nEALYtwg
-	qmfpMeQ3V81GfzL1FcSyQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bsbernd.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796688995; d=bsbernd.com;
-	mf=PGJlcm5kQGJzYmVybmQuY29tPg==;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:DBKIwf+BOwo9USy3Wp47DDgMdojY1TVv/U8rwsEzXfx6AbZ
-	J6NHbWlMYU0KI7/tXpYIOQvJM81WTY/PieUEuTnoENpcjI6vIPzbshU8e7qgB738
-	5o0Spy+aW3DGc1x9CL19vTbbrkt3SeSSbWIw57TRpdGsaIN9c9kBLUM0lQNh0BF1
-	9mbEBJQ86nQrKXrLqXtlxobPpmJRX/IwD+2gLU/G8NPaTFIePCjLF8GxTBDQ/8cW
-	lUZXxCK+/5g7kLmyG4sRFLWUESY8WrgEetgqnrGUQnUMjcizOzKe3xYoxkMXME6X
-	4TnMzQBjkrzFbFbLfAQPLq3MAvD90lGL6Vl3gKw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:4c9qnDdQKzG1U79Bvg3YQDmNauOIul5GMmppNti2ZYk=:paJw5b9itcNF4jIj6tc3IxnaEzTieVKEL0v5Hwj06y4=;
-X-ME-Sender: <xms:Y0wXayNpzbknCYYOSRklSQxTcpELWldpIL7_hpjCbU0BwbW3UKOBqQ>
-    <xme:Y0wXa8ygYKzz7UfJ1-rl4-3fSmqKrgXuypGoCl6hbk-3QQGXEyKE_Y4esAgFtAH7j
-    ukTLuCPV9_OEuE3urd___JRaiapZKkg9APUKiSlbXRv1Ik64pHoUg>
-X-ME-Received: <xmr:Y0wXa0r4_CEk8YpfUVh6Zchov6oM9IVF1B6h-cmTBl-Oc5jEMKbw6uRwdOPKXg2ujtjbnB1gsHGiTH_IMNb60g37UnwxaupxoCXhq33yMLCFsiVTqQ>
-X-ME-Proxy-Cause: dmFkZTETcRw4UquC85p6w4pOZEa/qH3MO3zAQc3ofaU2scswoTqaptZH3Lt3xaj72qoujk
-    fgy4Sw0D/TQqpo9QS6uw4FR0vnSLZLuOA6NOhYlsQzobgBls+jiT1nGIwWAYl29B/UZLSq
-    dTLrICP/EKZOxt9TOLLLIocx6gzkY0TIv2oLKbovFDGe27c5ouGaK+SRkvoOxV2c/+xU3A
-    Jnciqj6WepkVfmnfb18nVtQQt+Osi0xzScCSPmSWdNToe33CPCV7L4RNXqwHXjAr+hK6YN
-    0tq0x9dlirSkuI6VrngIj1yMTltpcmvdriu0F+Vdei7MEp7MwwRO8ptHd79PbYsV/686hq
-    4HY5saxn9KGGHn/QHD17Xp/04iB7IR6WMKNxDmsLqdOOAQT+5rSdV2k6lFsKl4Kkw1y8U6
-    hhvmjrUtCyiqimVHvynNiNfZOfkCkwiSMRkZysNhSe/Dv7JlUEhaygIUQk7DuqSz1F7hEr
-    Lt25XmlvNR5l9afXJKGqwEtwwUE1h/lT7ciW988Ex9JOMAW30dTuOSM2Z37tpNNVTyCWka
-    aZNbn4QfGn7WYN74jvN/oEWC6kq3BVZtLxhQ15j1z3fJv2y4RvCwF221FwrKQwbNckDLPd
-    hiniJyUOs2fgDMMuYAl+aR3YGJxdd5bX3SWqaPZECrCfkqE6EKYRhtwJX7NQ
-X-ME-Proxy: <xmx:Y0wXa8NwrgInMQmYHX1kitKvzoBvZ85j_J04xTmi502V04O7iTkSrw>
-    <xmx:Y0wXa4fL4zHtd9Iitpp3vVeIh_kzjCK2d_ec729YYrqlvsSAXrSDFA>
-    <xmx:Y0wXayXES8RPJW73bdmOf8Y6HGM6DCQypkXwLKptZV9D25ktyQnD9A>
-    <xmx:Y0wXa5DPMFgsm8YE8rE1qK09kVJwgTs-pY2zrZmBLtWCT5KRzr35SQ>
-    <xmx:Y0wXa9sbwzisL0Pe_ji37ps3hSeA7SV5KI9a29VbbrWXPDUyPqnEtvrf>
-Feedback-ID: i5c2e48a5:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 19:16:33 -0500 (EST)
-Message-ID: <47aea60f-0427-4afd-9e79-fe3bf0be26fa@bsbernd.com>
-Date: Tue, 8 Dec 2026 01:16:30 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUJQmHCa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34F781F0092B;
+	Tue,  8 Dec 2026 00:19:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796689152;
+	bh=BCcLwQvbZvg7k4iMzE4YR0FQoDfvTRASfugW/pb6VR4=;
+	h=From:To:Cc:Subject:Date;
+	b=ZUJQmHCaMs8H4mI6gCglSaWa3+/Al/H0XmHnk/Sg0rADcc9Va1iJfLPA2F/jEWicI
+	 7cEsnx7H3pfxr/RzcD8WEmJdfvEUU/kp69NDv4zTWrRszsTjsympdzSX6Gm+pWOGxs
+	 Zi4o7C8gC4r8iRFPZjql/Z3uZik5AWdpr7yw7BEfNV6Iq620aRW6BEkprqPp5/QzVi
+	 7jQvWdp7WMQSRANaqfuWi/56rqwQ0/MUEjkSGS0eOvYgtC6Wuuek4eM+u0TLfQddgZ
+	 0HX5cJvJ/SRgcyI/e6MMDBVdMPxuQ7+Wd0NZQFEoy3x1D+mN4ydO/TJMlj7VPoXm8G
+	 lvuG0iN0EwDxQ==
+From: Nathan Chancellor <nathan@kernel.org>
+To: gregkh@linuxfoundation.org,
+	sashal@kernel.org,
+	stable@vger.kernel.org
+Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Nathan Chancellor <nathan@kernel.org>
+Subject: [PATCH 7.3] serial: 8250: Make uart_match_port() a 8250 specific function
+Date: Mon,  7 Dec 2026 17:17:56 -0700
+Message-ID: <20261208001755.2636890-2-nathan@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -119,252 +59,158 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] fuse: io-uring: end the request of a pending send on
- abort
-To: joberdorf@ddn.com, Joanne Koong <joannelkoong@gmail.com>,
- Miklos Szeredi <miklos@szeredi.hu>, Pavel Begunkov <asml.silence@gmail.com>,
- Luis Henriques <luis@igalia.com>
-Cc: Miklos Szeredi <mszeredi@redhat.com>, Bernd Schubert <bschubert@ddn.com>,
- fuse-devel@lists.linux.dev, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261201-fuse-uring-abort-pending-send-v1-1-3386615f48c3@ddn.com>
-From: Bernd Schubert <bernd@bsbernd.com>
-Content-Language: fr, en-US, de-DE, ru-RU
-In-Reply-To: <20261201-fuse-uring-abort-pending-send-v1-1-3386615f48c3@ddn.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+From: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
 
+commit a0ffa28e874683cea74518936634155e89c27762 upstream.
 
-On 12/1/26 17:12, Justin Oberdorf via B4 Relay wrote:
-> From: Justin Oberdorf <joberdorf@ddn.com>
-> 
-> When a request is queued through io-uring and a ring entry is available,
-> fuse_uring_queue_fuse_req() (and fuse_uring_queue_bq_req()) assigns the
-> request to the entry and dispatches the send as task work in the server's
-> task (fuse_uring_dispatch_ent -> io_uring_cmd_complete_in_task). Until that
-> task work runs, the entry sits on ent_w_req_queue and the request is on no
-> list at all (fuse_uring_add_req_to_ring_ent() detaches it; it is hashed
-> into fpq->processing only by fuse_uring_send()).
-> 
-> A stopped server never runs that task work: SIGSTOP, a frozen cgroup, a
-> debugger. That is exactly the server the request timeout is there for, and
-> fuse_uring_request_expired() does see the entry (ent_list_request_expired()
-> on ent_w_req_queue) and aborts the connection. But the abort ends nothing
+The 8250 driver conglomerate is the only user of uart_match_port() and
+in fact it already is 8250 specific as it uses hub6_match_port() which
+is defined in drivers/tty/serial/8250/8250_hub6.c unless the dummy
+implementation is in use.
 
-[...]
+Acked-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Signed-off-by: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
+Link: https://patch.msgid.link/be86d77ed317b0e77249c9a2f4d68780c1f60f90.1786697789.git.u.kleine-koenig@baylibre.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+---
+I see the following error after the backport of upstream commit
+c526404a4a92 ("serial: 8250: Fix corner case for port matching") to 7.3
+and 6.18 when building ARCH=i386, as the built-in serial_core.c refers
+to hub6_match_port() in the modular 8250 driver.
 
-Do you mind if we use a version that integrates into the existing timeout
-infrastructure? I have the following in my branch
+  i386-linux-ld: drivers/tty/serial/serial_core.o: in function `uart_match_port':
+  serial_core.c:(.text+0xace): undefined reference to `hub6_match_port'
 
+This commit from the same series upstream resolves it for me.
+---
+ Documentation/driver-api/serial/driver.rst |  2 +-
+ drivers/tty/serial/8250/8250_core.c        | 27 +++++++++++++++++++++-
+ drivers/tty/serial/serial_core.c           | 27 ----------------------
+ include/linux/serial_core.h                |  2 --
+ 4 files changed, 27 insertions(+), 31 deletions(-)
 
-commit dd29a8cb3b5e163f3378ba803de474a637d3bafb
-Author: Justin Oberdorf <joberdorf@ddn.com>
-Date:   Sun Dec 6 16:40:50 2026 +0100
-
-    fuse: io-uring: end the request of a pending send on abort
-    
-    fuse_uring_queue_fuse_req() and fuse_uring_queue_bq_req() assigned a
-    request to a ring entry and dispatched the send as task work in the
-    server's task. Until that task work ran, the request was on no list.
-    
-    A stopped server (SIGSTOP, a frozen cgroup) never ran that task work.
-    The request timeout aborted the connection, but the abort did not end
-    the request. The caller stayed in request_wait_answer() until the
-    server was continued or killed. With FUSE_HAS_SYNCFS the caller is
-    sync(2), so one stopped server blocked every sync on the host.
-    
-    Reproducer, with libfuse 3.18's example/passthrough_ll:
-    
-      echo 10 > /proc/sys/fs/fuse/default_request_timeout
-      passthrough_ll -f -o io_uring -o source=/some/dir /mnt/x &
-      cat /mnt/x/file          # the ring serves
-      kill -STOP $!
-      stat /mnt/x/file         # from another shell
-    
-    With this patch the stat returns ECONNABORTED after the timeout, while
-    the server is still stopped.
-    
-    Entries whose send waits in task work get the state
-    FRRS_FUSE_REQ_PENDING_SEND. The abort ends their requests and marks
-    the entries FRRS_TEARDOWN. fuse_uring_send_in_task() then releases
-    the entry without ending the request a second time.
-    
-    [Bernd:
-     - put FRRS_FUSE_REQ_PENDING_SEND entries on their own list,
-       ent_pending_send, instead of ent_w_req_queue
-     - end their requests in fuse_uring_abort_end_queue_requests() and
-       mark the entries FRRS_TEARDOWN, instead of a separate function
-       that only cleared the request of the entry
-     - fuse_uring_send_in_task() keeps its if/else and decides from the
-       entry state, not from the stopped queue; the cmd of an aborted
-       entry completes with -ECANCELED
-    ]
-    
-    Fixes: c2c9af9a0b13 ("fuse: Allow to queue fg requests through io-uring")
-    Cc: stable@vger.kernel.org
-    Signed-off-by: Justin Oberdorf <joberdorf@ddn.com>
-
-diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
-index c8d4652614d5..379689ccdc7d 100644
---- a/fs/fuse/dev_uring.c
-+++ b/fs/fuse/dev_uring.c
-@@ -199,6 +199,7 @@ static void fuse_uring_req_end(struct fuse_ring_ent *ent, struct fuse_req *req,
- /* Abort all list queued request on the given ring queue */
- static void fuse_uring_abort_end_queue_requests(struct fuse_ring_queue *queue)
- {
-+	struct fuse_ring_ent *ent;
- 	struct fuse_req *req;
- 	LIST_HEAD(req_list);
+diff --git a/Documentation/driver-api/serial/driver.rst b/Documentation/driver-api/serial/driver.rst
+index c1db6a1a67c4..975b0ba53e98 100644
+--- a/Documentation/driver-api/serial/driver.rst
++++ b/Documentation/driver-api/serial/driver.rst
+@@ -70,7 +70,7 @@ Other functions
  
-@@ -206,6 +207,18 @@ static void fuse_uring_abort_end_queue_requests(struct fuse_ring_queue *queue)
- 	list_for_each_entry(req, &queue->fuse_req_queue, list)
- 		clear_bit(FR_PENDING, &req->flags);
- 	list_splice_init(&queue->fuse_req_queue, &req_list);
-+
-+	/*
-+	 * The send task work of these entries does not run while the server
-+	 * is stopped (SIGSTOP, a frozen cgroup), and their requests are on no
-+	 * other list. The entries stay for that task work, which releases
-+	 * them (fuse_uring_send_in_task).
-+	 */
-+	list_for_each_entry(ent, &queue->ent_pending_send, list) {
-+		list_add_tail(&ent->fuse_req->list, &req_list);
-+		ent->fuse_req = NULL;
-+		ent->state = FRRS_TEARDOWN;
-+	}
- 	spin_unlock(&queue->lock);
+ .. kernel-doc:: drivers/tty/serial/serial_core.c
+    :identifiers: uart_update_timeout uart_get_baud_rate uart_get_divisor
+-           uart_match_port uart_write_wakeup uart_register_driver
++           uart_write_wakeup uart_register_driver
+            uart_unregister_driver uart_suspend_port uart_resume_port
+            uart_add_one_port uart_remove_one_port uart_console_write
+            uart_parse_earlycon uart_parse_options uart_set_options
+diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/8250/8250_core.c
+index b875d394796f..d8199c583830 100644
+--- a/drivers/tty/serial/8250/8250_core.c
++++ b/drivers/tty/serial/8250/8250_core.c
+@@ -673,6 +673,31 @@ EXPORT_SYMBOL(serial8250_resume_port);
+  */
+ static DEFINE_MUTEX(serial_mutex);
  
- 	/* must not hold queue lock to avoid order issues with fi->lock */
-@@ -243,7 +256,10 @@ static bool ent_list_request_expired(struct fuse_chan *fch, struct list_head *li
- 	if (!ent)
- 		return false;
- 
-+	/* NULL once an abort ended the request of a pending send */
- 	req = ent->fuse_req;
-+	if (!req)
++/**
++ * serial8250_match_port - are the two ports equivalent?
++ * @port1: first port
++ * @port2: second port
++ *
++ * This utility function can be used to determine whether two uart_port
++ * structures describe the same port.
++ */
++static bool serial8250_match_port(const struct uart_port *port1,
++				  const struct uart_port *port2)
++{
++	if (port1->iotype != port2->iotype)
 +		return false;
- 
- 	return time_is_before_jiffies(req->create_time +
- 				      fch->timeout.req_timeout);
-@@ -267,6 +283,7 @@ bool fuse_uring_request_expired(struct fuse_chan *fch)
- 		if (fuse_request_expired(fch, &queue->fuse_req_queue) ||
- 		    fuse_request_expired(fch, &queue->fuse_req_bg_queue) ||
- 		    ent_list_request_expired(fch, &queue->ent_w_req_queue) ||
-+		    ent_list_request_expired(fch, &queue->ent_pending_send) ||
- 		    ent_list_request_expired(fch, &queue->ent_in_userspace)) {
- 			spin_unlock(&queue->lock);
- 			return true;
-@@ -295,6 +312,7 @@ void fuse_uring_destruct(struct fuse_chan *fch)
- 		WARN_ON(!list_empty(&queue->ent_avail_queue));
- 		WARN_ON(!list_empty(&queue->ent_w_req_queue));
- 		WARN_ON(!list_empty(&queue->ent_commit_queue));
-+		WARN_ON(!list_empty(&queue->ent_pending_send));
- 		WARN_ON(!list_empty(&queue->ent_in_userspace));
- 
- 		list_for_each_entry_safe(ent, next, &queue->ent_released,
-@@ -388,6 +406,7 @@ static struct fuse_ring_queue *fuse_uring_create_queue(struct fuse_ring *ring,
- 	INIT_LIST_HEAD(&queue->ent_avail_queue);
- 	INIT_LIST_HEAD(&queue->ent_commit_queue);
- 	INIT_LIST_HEAD(&queue->ent_w_req_queue);
-+	INIT_LIST_HEAD(&queue->ent_pending_send);
- 	INIT_LIST_HEAD(&queue->ent_in_userspace);
- 	INIT_LIST_HEAD(&queue->fuse_req_queue);
- 	INIT_LIST_HEAD(&queue->fuse_req_bg_queue);
-@@ -541,6 +560,10 @@ static void fuse_uring_log_ent_state(struct fuse_ring *ring)
- 			pr_info(" ent-commit-queue ring=%p qid=%d ent=%p state=%d\n",
- 				ring, qid, ent, ent->state);
- 		}
-+		list_for_each_entry(ent, &queue->ent_pending_send, list) {
-+			pr_info(" ent-pending-send ring=%p qid=%d ent=%p state=%d\n",
-+				ring, qid, ent, ent->state);
-+		}
- 		spin_unlock(&queue->lock);
- 	}
- 	ring->stop_debug_log = 1;
-@@ -1793,9 +1816,22 @@ static void fuse_uring_send_in_task(struct io_tw_req tw_req, io_tw_token_t tw)
- 	struct io_uring_cmd *cmd = io_uring_cmd_from_tw(tw_req);
- 	struct fuse_ring_ent *ent = uring_cmd_to_ring_ent(cmd);
- 	struct fuse_ring_queue *queue = ent->queue;
-+	bool aborted;
- 	int err;
- 
--	if (!tw.cancel) {
-+	/*
-+	 * Claim the entry: once claimed, an abort leaves it and its request
-+	 * to this path; before, the abort ends the request.
-+	 */
-+	spin_lock(&queue->lock);
-+	aborted = ent->state == FRRS_TEARDOWN;
-+	if (!aborted) {
-+		ent->state = FRRS_FUSE_REQ;
-+		list_move_tail(&ent->list, &queue->ent_w_req_queue);
-+	}
-+	spin_unlock(&queue->lock);
++	else if (port1->iotype == UPIO_PORT)
++		return port1->iobase == port2->iobase;
++	else if (port1->iotype == UPIO_HUB6)
++		return hub6_match_port(port1, port2);
++	else if (uart_iotype_mmio(port1->iotype))
++		return port1->mapbase == port2->mapbase;
++	else if (port1->iotype == UPIO_BUS)
++		return true;
++	else
++		return false;
++}
 +
-+	if (!tw.cancel && !aborted) {
- 		err = fuse_uring_prepare_send(ent, ent->fuse_req, issue_flags);
- 		if (err) {
- 			if (!fuse_uring_get_next_fuse_req(ent, queue,
-@@ -1814,7 +1850,8 @@ static void fuse_uring_send_in_task(struct io_tw_req tw_req, io_tw_token_t tw)
+ static struct uart_8250_port *serial8250_find_match_or_unused(const struct uart_port *port)
+ {
+ 	int i;
+@@ -681,7 +706,7 @@ static struct uart_8250_port *serial8250_find_match_or_unused(const struct uart_
+ 	 * First, find a port entry which matches.
+ 	 */
+ 	for (i = 0; i < nr_uarts; i++)
+-		if (uart_match_port(&serial8250_ports[i].port, port))
++		if (serial8250_match_port(&serial8250_ports[i].port, port))
+ 			return &serial8250_ports[i];
  
- 		io_uring_cmd_done(cmd, err, issue_flags);
+ 	/* try line number first if still available */
+diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
+index c379686186d8..d13812e795cb 100644
+--- a/drivers/tty/serial/serial_core.c
++++ b/drivers/tty/serial/serial_core.c
+@@ -33,7 +33,6 @@
+ #include <linux/uaccess.h>
  
--		fuse_uring_req_end(ent, ent->fuse_req, err, issue_flags);
-+		if (!aborted)
-+			fuse_uring_req_end(ent, ent->fuse_req, err, issue_flags);
- 		kfree(ent);
- 		if (atomic_dec_and_test(&queue->ring->queue_refs))
- 			wake_up_all(&queue->ring->stop_waitq);
-@@ -1879,6 +1916,9 @@ void fuse_uring_queue_fuse_req(struct fuse_iqueue *fiq, struct fuse_req *req)
- 	}
+ #include "serial_base.h"
+-#include "8250/8250.h" /* For hub6_match_port() */
  
- 	fuse_uring_add_req_to_ring_ent(ent, req);
-+	/* sent by the server's task work; an abort before that ends the req */
-+	ent->state = FRRS_FUSE_REQ_PENDING_SEND;
-+	list_move_tail(&ent->list, &queue->ent_pending_send);
- 	spin_unlock(&queue->lock);
- 	fuse_uring_dispatch_ent(ent);
- 	return;
-@@ -1930,6 +1970,9 @@ bool fuse_uring_queue_bq_req(struct fuse_req *req)
- 				       list);
- 	if (ent && req && !fuse_uring_prep_buffer(ent, req)) {
- 		fuse_uring_add_req_to_ring_ent(ent, req);
-+		/* sent by the server's task work; an abort before that ends the req */
-+		ent->state = FRRS_FUSE_REQ_PENDING_SEND;
-+		list_move_tail(&ent->list, &queue->ent_pending_send);
- 		spin_unlock(&queue->lock);
- 		fuse_uring_dispatch_ent(ent);
- 	} else {
-diff --git a/fs/fuse/dev_uring_i.h b/fs/fuse/dev_uring_i.h
-index 263d0f8b9714..8ea0cb7e30c5 100644
---- a/fs/fuse/dev_uring_i.h
-+++ b/fs/fuse/dev_uring_i.h
-@@ -28,6 +28,12 @@ enum fuse_ring_req_state {
- 	/* The ring entry got assigned a fuse req */
- 	FRRS_FUSE_REQ,
+ /*
+  * This is used to lock changes in serial line configuration.
+@@ -3273,32 +3272,6 @@ static void serial_core_remove_one_port(struct uart_driver *drv,
+ 	state->uart_port = NULL;
+ }
  
-+	/*
-+	 * The ring entry got assigned a fuse req and the send is pending as
-+	 * task work in the server's task (fuse_uring_dispatch_ent)
-+	 */
-+	FRRS_FUSE_REQ_PENDING_SEND,
-+
- 	/* The ring entry is in or on the way to user space */
- 	FRRS_USERSPACE,
+-/**
+- * uart_match_port - are the two ports equivalent?
+- * @port1: first port
+- * @port2: second port
+- *
+- * This utility function can be used to determine whether two uart_port
+- * structures describe the same port.
+- */
+-bool uart_match_port(const struct uart_port *port1,
+-		const struct uart_port *port2)
+-{
+-	if (port1->iotype != port2->iotype)
+-		return false;
+-	else if (port1->iotype == UPIO_PORT)
+-		return port1->iobase == port2->iobase;
+-	else if (port1->iotype == UPIO_HUB6)
+-		return hub6_match_port(port1, port2);
+-	else if (uart_iotype_mmio(port1->iotype))
+-		return port1->mapbase == port2->mapbase;
+-	else if (port1->iotype == UPIO_BUS)
+-		return true;
+-	else
+-		return false;
+-}
+-EXPORT_SYMBOL(uart_match_port);
+-
+ static struct serial_ctrl_device *
+ serial_core_get_ctrl_dev(struct serial_port_device *port_dev)
+ {
+diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
+index 904760876ca8..4eeb8253752a 100644
+--- a/include/linux/serial_core.h
++++ b/include/linux/serial_core.h
+@@ -1140,8 +1140,6 @@ int uart_add_one_port(struct uart_driver *reg, struct uart_port *port);
+ void uart_remove_one_port(struct uart_driver *reg, struct uart_port *port);
+ int uart_read_port_properties(struct uart_port *port);
+ int uart_read_and_validate_port_properties(struct uart_port *port);
+-bool uart_match_port(const struct uart_port *port1,
+-		const struct uart_port *port2);
  
-@@ -123,6 +129,9 @@ struct fuse_ring_queue {
- 	struct list_head ent_w_req_queue;
- 	struct list_head ent_commit_queue;
- 
-+	/* entries in state FRRS_FUSE_REQ_PENDING_SEND */
-+	struct list_head ent_pending_send;
-+
- 	/* entries in userspace */
- 	struct list_head ent_in_userspace;
- 
+ /*
+  * Power Management
 
+base-commit: 5c986616994475d0e5f56f22dfddd2fadcd2c07b
+-- 
+2.56.1
 
-Thanks,
-Bernd
