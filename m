@@ -1,65 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747595;
-	b=o70RNGmdlyyds5x6WhlO2Igab89l9gxRsnrb2u/Mjvn+YrSNuwROScRTSKIwztIHdguy
-	 HXKqr9AKpA6dgfKKZMa87Fq70IczMwLs1QIS3FGg5p7TSqzq2yAcvXDwGjlrKvClo58Ye
-	 rCr19FW5fmRysKHcMrxITEnhiGxqGQsU82ULsN+uajyrMszWz8lqqP6gHn1M7mdqWrkDu
-	 nr3ntxqXwdOIvf/IlTxyPG9X44RxyOpREUCWTgPquAzt9xwt7EHJX5E6u3r34ephNEeKP
-	 dkfl5sJdiY/EZqT1Scc2NlHo5+IAv/Ek/QzNZ5tfTGU+SQwp2ghpRHTJRoBiD7uuaVA==
+	t=1796747603;
+	b=m1ipcnDbokG2m8tRjDm9hvsHdrlHJ7W3rtZ0KS6S9Y3McpytwApi7JxZQS+yMQoQ+zYp
+	 BRMtxzVVZPP91kipydzlmHUA3GbYdsUWoy/0umsUR9/WPtGuWIEJyJU0rSZ1CdgirweFh
+	 ZHP+ikzrsRv28hmgvNkisltRzs3yc/C5G4Nup0WqonfwksLL6fygf3ilw3WjcmBNKPCir
+	 MNWx4uB6gCf4dUjlpw+uLrk97RXfT7ohy2QhI2jjsxDWCI+C/DVeziJj5nG9Ov3huWP33
+	 I2FwjqQ44RkFxgR7UN5Sln8yAK+kK/Kgka1bnMTk+60iNqiCiALEaXRE1mUtuCkm8/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747603;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RUMA/p5q4uUND/0Ajus8M/xrtDGxYR+Yrt2JSJyhhM4=;
-	b=RIgiEjpI2rM0cJ4Py22mx3jPvWdRN9gDqNb6bXSRQaDZhZcgM2MVunho+Gw5GpZsksvv
-	 9lC+NCJ+My4uJmJWzG0mq5OAGex5txGjKDaIh1wustyvV/FF3DRCs57Y5mv5N2oGn95Ut
-	 dYKNMHrb9qJEeZqYSviT/Cvc3Fnb2JJkxwMmq0dQUqbg1GgvdhfFeEfULOPVYuBE5lRO/
-	 +mU1v1mzOVPGCzgjKpnxcnVGD7nkuCoI4ItPKUcQuc7jI6VLzibeb3XzsrirqDV4Qc0W9
-	 b/pmOOk1B4EHsZvD1o/uC/4zsPhfX/g7t7UNOtPJArzqd7T5HO2TVxpZ2zT5reU8jJw==
+	bh=fi8cq5BDveX9gDmmbf2LBg/rw9l8d6XPgSTuYa9fy2k=;
+	b=zjX6jP45ob56t59gQHIEvvknhEu7Wu4BRJVbDpytjDnYnVe0W3AeNR8AAsUUw2bMoP/T
+	 4yxu0RBKfKZ1Ta8CwyaZjDvsK0oo2GGkmMEM/StIiCRPCdlKubRT9jjFtwO+0CbsSXsWA
+	 k7aVvdHD5LwENBGG291QZEwywPbmZASc3hsFBwR9I4Si1fykl6Q1O5U8kGRqyni4yWt3a
+	 uTJOlqOuZVLbeEk1K2dkV2bxLQoKk0hxvXUm8VXL3oBsJ8IozSlSb9tmmZ8/KYbGSEKhU
+	 27yYrItuEB3HsrxUIhtQAZvjfop4eKGDOAD0+zinAKA9vHEt1aBkclHU37K+jMuG5rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDk0P2ts;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLixOOhT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B524A606A31D;
-	Tue,  8 Dec 2026 16:33:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ABA9606A32D;
+	Tue,  8 Dec 2026 16:33:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDk0P2ts
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD6101F00936;
-	Tue,  8 Dec 2026 16:33:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLixOOhT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADE641F0092B;
+	Tue,  8 Dec 2026 16:33:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747595;
-	bh=RUMA/p5q4uUND/0Ajus8M/xrtDGxYR+Yrt2JSJyhhM4=;
+	s=k20260515; t=1796747603;
+	bh=fi8cq5BDveX9gDmmbf2LBg/rw9l8d6XPgSTuYa9fy2k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UDk0P2tsWITQEVEpw2E3qvVIwR6XKC0ywfb+zC1gXtJ1MRcuNqt8nZJJBPKSwE5Yo
-	 3b60cnDqAuyASRO4Xdw49sfLL/y8HJ4CA8eSS25OhXlXFzPEHOEmk4bRRkbi1qmhzP
-	 j1XI9ovUKbao84tOl0eFJa/dusEI3xOFda7D6Oh44gDIwP5XACTno31XEhk1ci1Adn
-	 Zx+YDmYmTeeWpM3cT7SS1TU0oHwkKp3lfzATct9PnwQxAyogjCDgByRzOHnSZ0A97e
-	 AHbBjs07DGP+fTu0qewYIJWD/3FTMnRYS3vSHqPGjYX91gon5z/1WLMAgmRERHgCh4
-	 IDdi8h/AKvwLA==
+	b=QLixOOhTaaZmO18x5jnVs0NmIHozell9jKsQc5bst5XoenASUMVS+Y7+2xuK5YYI4
+	 zoOr70adVHGc9t9y71YUQVI98Fc+a62nDHu8o0Ow1PR0hykXFNkFpDWjvPlyMfeElP
+	 qLwFfNJdJptnqpRheQZM2HAbB0TgSzwi6ArOrPCm2BaT+4XNFq/8mvxRvgmOJ0rp9s
+	 VW08oBdXP28lwZ5qymPqD7tk1/jhp/gWL59J24p9mdeqTiF7e0HijgRQFmae5BPRcm
+	 cfoxZMQwRXk7pU9zlMlhT/E36TqKLrt8NbFrshzi7NADrnRtqwpbaV1C1EPcw8FF19
+	 EDRlcpIaUfv7A==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
-	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
 	Andi Shyti <andi.shyti@kernel.org>,
 	Sumit Semwal <sumit.semwal@linaro.org>,
 	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
 	Philipp Stanner <phasta@kernel.org>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Akash Asthana <akashast@codeaurora.org>,
-	Roja Rani Yarubandi <rojay@codeaurora.org>,
+	Carlos Munoz <carlos@kenati.com>,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+	linux-renesas-soc@vger.kernel.org,
 	linux-i2c@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
 	linux-media@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	linaro-mm-sig@lists.linaro.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/9] i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
-Date: Tue,  8 Dec 2026 16:31:45 +0000
-Message-ID: <20261208163248.1658285-3-lee@kernel.org>
+Subject: [PATCH v2 3/9] i2c: sh_mobile: Terminate DMA before freeing bounce buffer in sh_mobile_xfer()
+Date: Tue,  8 Dec 2026 16:31:46 +0000
+Message-ID: <20261208163248.1658285-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261208163248.1658285-1-lee@kernel.org>
 References: <20261208163248.1658285-1-lee@kernel.org>
@@ -74,47 +72,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-geni_i2c_rx_msg_cleanup() and geni_i2c_tx_msg_cleanup() release
-gi2c->dma_buf without setting it back to NULL.  If a subsequent
-transfer fails geni_se_{rx,tx}_dma_prep() and falls back to FIFO mode,
-gi2c->dma_buf retains the stale pointer from the previous transfer,
-causing the cleanup helper to unprepare and free the buffer a second
-time.
+sh_mobile_xfer() calls i2c_put_dma_safe_msg_buf() before checking
+time_left and calling sh_mobile_i2c_cleanup_dma(pd, true).  On timeout
+or early NACK (ICSR_TACK), the DMA bounce buffer is freed while the DMA
+channel is still active or its callback is running, causing a
+use-after-free.  In addition, sh_mobile_i2c_cleanup_dma() reads
+pd->dma_direction before dmaengine_terminate_sync() and without
+re-checking it afterwards, which can race with
+sh_mobile_i2c_dma_callback() to select the wrong channel or double
+unmap the buffer.
 
-Set gi2c->dma_buf to NULL after releasing it in both cleanup functions.
+Select the DMA channel from the immutable message direction flag rather
+than mutable pd->dma_direction, terminate and synchronise the channel
+on timeout or NACK before calling i2c_put_dma_safe_msg_buf(), and
+re-check pd->dma_direction after dmaengine_terminate_sync() to avoid
+double unmapping.  Normal completions continue to unmap in
+sh_mobile_i2c_dma_callback() before advancing pd->pos and
+pd->stop_after_dma without incurring dmaengine_terminate_sync()
+overhead.
 
-Fixes: 357ee8841d0b ("i2c: qcom-geni: Store DMA mapping data in geni_i2c_dev struct")
-Closes: https://sashiko.dev/#/bug/linux-d60db3da-ca85-40ac-8a6c-62b1d80be7ac
+Fixes: cebc07d84ad7 ("i2c: sh_mobile: fix leak when using DMA bounce buffer")
+Closes: https://sashiko.dev/#/bug/linux-af86edab-c752-40c1-9d09-2abb42f140f3
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Rebase onto next-20261207 (no functional change)
+ - Call sh_mobile_i2c_cleanup_dma(pd, true) only on timeout or NACK so normal DMA completions avoid dmaengine_terminate_sync() overhead
+ - Preserve original sh_mobile_i2c_dma_callback() ordering so DMA unmap finishes before SW_DONE can wake sh_mobile_xfer()
 
- drivers/i2c/busses/i2c-qcom-geni.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/i2c/busses/i2c-sh_mobile.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/i2c/busses/i2c-qcom-geni.c b/drivers/i2c/busses/i2c-qcom-geni.c
-index 926bc484ead2..6779719bbefa 100644
---- a/drivers/i2c/busses/i2c-qcom-geni.c
-+++ b/drivers/i2c/busses/i2c-qcom-geni.c
-@@ -505,6 +505,7 @@ static void geni_i2c_rx_msg_cleanup(struct geni_i2c_dev *gi2c,
- 			geni_i2c_rx_fsm_rst(gi2c);
- 		geni_se_rx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
- 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
-+		gi2c->dma_buf = NULL;
- 	}
- }
+diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
+index 0d10742a8ec0..cf4552c61df4 100644
+--- a/drivers/i2c/busses/i2c-sh_mobile.c
++++ b/drivers/i2c/busses/i2c-sh_mobile.c
+@@ -445,12 +445,17 @@ static irqreturn_t sh_mobile_i2c_isr(int irq, void *dev_id)
  
-@@ -517,6 +518,7 @@ static void geni_i2c_tx_msg_cleanup(struct geni_i2c_dev *gi2c,
- 			geni_i2c_tx_fsm_rst(gi2c);
- 		geni_se_tx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
- 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
-+		gi2c->dma_buf = NULL;
- 	}
- }
+ static void sh_mobile_i2c_cleanup_dma(struct sh_mobile_i2c_data *pd, bool terminate)
+ {
+-	struct dma_chan *chan = pd->dma_direction == DMA_FROM_DEVICE
++	struct dma_chan *chan = (pd->msg->flags & I2C_M_RD)
+ 				? pd->dma_rx : pd->dma_tx;
  
+ 	/* only allowed from thread context! */
+-	if (terminate)
++	if (terminate) {
++		if (IS_ERR_OR_NULL(chan))
++			return;
+ 		dmaengine_terminate_sync(chan);
++		if (pd->dma_direction == DMA_NONE)
++			return;
++	}
+ 
+ 	dma_unmap_single(chan->device->dev, sg_dma_address(&pd->sg),
+ 			 pd->msg->len, pd->dma_direction);
+@@ -682,15 +687,15 @@ static int sh_mobile_xfer(struct sh_mobile_i2c_data *pd,
+ 					pd->sr & (ICSR_TACK | SW_DONE),
+ 					pd->adap.timeout);
+ 
++			if (pd->dma_buf && (!time_left || (pd->sr & ICSR_TACK)))
++				sh_mobile_i2c_cleanup_dma(pd, true);
++
+ 			/* 'stop_after_dma' tells if DMA xfer was complete */
+ 			i2c_put_dma_safe_msg_buf(pd->dma_buf, pd->msg,
+ 						 pd->stop_after_dma);
+ 		}
+ 
+ 		if (!time_left) {
+-			if (pd->dma_direction != DMA_NONE)
+-				sh_mobile_i2c_cleanup_dma(pd, true);
+-
+ 			err = -ETIMEDOUT;
+ 			break;
+ 		}
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
