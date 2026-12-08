@@ -1,47 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719551;
-	b=lLzhFMJtTNDG6sx99Yf77y2cSGv+sqdUL6lhZgUcw8BCsYibYCLLfo946r58sJshLpdy
-	 WswCkQksU4gjBFwmBZMv8N9/Fmbn3F2NrPFvWPm8d30VzkW+gmMiQ/TzBXyUYmlFpu88j
-	 treV0lgMOB/rw42ZeuVq+Yzb0xERkiH7ACz72EX06njQMyvEAZ1iFQ4wAqOhsGNe+2eWH
-	 CkMCMTCHv4hGcBYx0hGo9ILH9rxBpvd2Q2wOB92hxR48JuByPTLm/P/z6AEy1cGVXkQa5
-	 uw3Fe4zzOwaDmMrB2n21DsUhCLxLVJ6Nbeb+OFJOdxo4gTwJAwMkzLbAf/o5mDe9MVA==
+	t=1796719599;
+	b=Ut8Odq+2zOkiNzZtdyJigJ+blyNqJEsbPd/Hrfqlhnn05/fbc1BjCS6GulATuO8x4rpN
+	 JriaBMhBB98NoTr/PDpiaeCeRoexfg+vu+xnxq0zVCGqz7NKAIy4E/e5ek2w2r4YMC03f
+	 1O4Q7lGASvgfR8SKx2kL7l+1TDhvb6OwbSmRKTwKHkKwTbwJGbBKlmfHfvefEAkWn+zJH
+	 kWb8u07T8y/tGu9KqsuR7ceiaJLXqcGrLtvh7CqzX9ybFJCFSYNSNzD0b2vykFTsnIAyq
+	 PLkC2Ug8oFy0djXfhM1kFKQYk+6I/Z4AHGS+2mNJ58faxfeHSFfZTNXHPSdwCb9aNwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719551;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xKBljtTbg7xD43dI96izjVCNjBzI8uGmBBtBqOpLjtQ=;
-	b=YLwOzD7dtM2jq7d/0kAW9gYa2K4rfRuSgjh9Fwmh6FVFUuyx12Z44ABrQZOBM19kcZ1n
-	 lyfIiAOlbp4AP6pdkjrvXoilLGYbHKWiPopmP3nCKpXa5JVEKMMQzgzjo219Sxj4gebOG
-	 w0ySNrFcIFGRrYLH+kDQf4b5tcXaWTRdqjKJ02uu2YConT1pXItfecb/iqjjZ87d57pMF
-	 V6T5s1CaVyI0kTQ04GIUIPzdGydXloz8fQ7WESFuuoxfdZ+4ic+vSVbd4Pe0NZR45PY9A
-	 YvrJPunzLU9QQauGImLtz/h/UqCHQWadGU9KwvRmIWuF//E1nPuR077kOWZsu3iOjfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719599;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tT+ViavMzX8cpVYhQTSKasch3fnAaDnwTlgproADUiE=;
+	b=g3GQL2kVfyJehFPBeQmTV9hKcAFwZZdWOdRzTmUxXaQwFe4I64AcgHiCWoHqGOVGFwgd
+	 1/W91vvb534UgxAeeAnQo+A5NUj8sz3ZVVQrJOdl2BPFPkqvdwwddCJ6OpAUZwdul7I5O
+	 f52kD7ZKv+ysILUerRUmWkrfqchVh+JdXJD/ANGWfE0PRAQrSXZqjRKIaumqdCNGUEXf0
+	 Ja12DqsUA5zD/Pm3ydZLQlCLUumKPFoj5yO6e5CEW3nMIGDQ50QpgOkuJzPDxbUFlSlgO
+	 kVdK555j91baD7YDWq5kXDQyieYy3/79pFSMJD76oEJrQtLNIj/3hsQ9GTRu9UcvRdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gQi4ubFh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=yandex.ru;
+	spf=pass smtp.mailfrom=yandex.ru;
+	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=wLpxetse;
+	arc=none smtp.remote-ip=93.77.172.69
+Received: from forward105e.mail.yandex.net (forward105e.mail.yandex.net [93.77.172.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 386D2606A333
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 08:45:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B5E606A31D;
+	Tue,  8 Dec 2026 08:46:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50B5E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gQi4ubFh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5276B1F0092B;
-	Tue,  8 Dec 2026 08:45:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796719550;
-	bh=xKBljtTbg7xD43dI96izjVCNjBzI8uGmBBtBqOpLjtQ=;
-	h=Subject:To:Cc:From:Date;
-	b=gQi4ubFhE45weZwAsB4537LlyizjaUTGhzfTskneWoQkM/ZT13zbkzfn0S9w69Jq3
-	 PR7EfNf11S3pJKQkC9Ac+j/qPbthdvl/WrIAKlayDxwdBaup5MNf+HWpQBbDjxixaP
-	 p/73J3hpQZRnSFa2+akQoDAJ79aFTPndvAqa372w=
-Subject: FAILED: patch "[PATCH] ntfs: don't let a fatal signal interrupt metadata reads" failed to apply to 7.3-stable tree
-To: xkeyc@qq.com,linkinjeon@kernel.org,liubaolin@kylinos.cn
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Tue, 08 Dec 2026 17:45:47 +0900
-Message-ID: <2026120847-matchbook-myth-1700@gregkh>
+	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=wLpxetse
+Received: from mail-nwsmtp-smtp-production-main-83 (mail-nwsmtp-smtp-production-main-83.yp-c.yandex.net)
+	by forward105e.mail.yandex.net (postfix) with ESMTPS id C5420C23E0;
+	Tue, 08 Dec 2026 11:46:33 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-83 with ESMTPSA id VkM8Xi6cUW20-bEnQcGXf;
+	Tue, 08 Dec 2026 11:46:33 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+	t=1796719593; bh=tT+ViavMzX8cpVYhQTSKasch3fnAaDnwTlgproADUiE=;
+	h=Message-ID:Date:Cc:Subject:To:From;
+	b=wLpxetseWrYHDHiA2qxTKK7LugQZqh57mUmYgUmKzl6Zue3bpofsTZqXyldvXPTNi
+	 NS3lnBPnRpQAr9kWhZ+w2NOTvz47ntXK/fDuL3airU4evp3S1TpM5uA1js69C2xLq7
+	 kY9ZOvwTnN7OfRiXWZViAFhf2/WIWuSalW4apcTY=
+Authentication-Results: mail-nwsmtp-smtp-production-main-83; dkim=pass header.i=@yandex.ru
+From: Dmitry Antipov <dmantipov@yandex.ru>
+To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	Mehmet Fide <mehmet.fide@gmail.com>,
+	Kalle Valo <kvalo@kernel.org>
+Cc: Navid Emamdoost <navid.emamdoost@gmail.com>,
+	Qiujun Huang <hqjagain@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	lvc-project@linuxtesting.org,
+	Dmitry Antipov <dmantipov@yandex.ru>,
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: ath9k: fix skb leak in ath9k_wmi_cmd()
+Date: Tue,  8 Dec 2026 11:46:22 +0300
+Message-ID: <20261208084622.192714-1-dmantipov@yandex.ru>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,438 +69,82 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
+Local fuzzing of 6.12.118 has reported the following memory leak:
 
-The patch below does not apply to the 7.3-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+unreferenced object 0xffff8880163a5140 (size 240):
+  comm "kworker/0:3", pid 4966, jiffies 4294959280
+  hex dump (first 32 bytes):
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  backtrace (crc 83462835):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:43 [inline]
+    slab_post_alloc_hook mm/slub.c:4186 [inline]
+    slab_alloc_node mm/slub.c:4231 [inline]
+    kmem_cache_alloc_node_noprof+0x184/0x2d0 mm/slub.c:4283
+    __alloc_skb+0x10f/0x470 net/core/skbuff.c:671
+    alloc_skb include/linux/skbuff.h:1356 [inline]
+    ath9k_wmi_cmd+0xb8/0x580 drivers/net/wireless/ath/ath9k/wmi.c:326
+    ath9k_regread+0x7c/0xc0 drivers/net/wireless/ath/ath9k/htc_drv_init.c:242
+    ath9k_hw_read_revisions drivers/net/wireless/ath/ath9k/hw.c:287 [inline]
+    __ath9k_hw_init drivers/net/wireless/ath/ath9k/hw.c:572 [inline]
+    ath9k_hw_init+0x4b4/0x21d0 drivers/net/wireless/ath/ath9k/hw.c:700
+    ath9k_init_priv drivers/net/wireless/ath/ath9k/htc_drv_init.c:662 [inline]
+    ath9k_init_device+0x74f/0x1bc0 drivers/net/wireless/ath/ath9k/htc_drv_init.c:839
+    ath9k_htc_probe_device+0x1d0/0x280 drivers/net/wireless/ath/ath9k/htc_drv_init.c:963
+    ath9k_htc_hw_init+0x32/0x70 drivers/net/wireless/ath/ath9k/htc_hst.c:532
+    ath9k_hif_usb_firmware_cb+0x20b/0x4a0 drivers/net/wireless/ath/ath9k/hif_usb.c:1265
+    request_firmware_work_func+0xd9/0x2f0 drivers/base/firmware_loader/main.c:1208
+    process_one_work kernel/workqueue.c:3266 [inline]
+    process_scheduled_works+0x83f/0x1110 kernel/workqueue.c:3347
+    worker_thread+0x994/0xd90 kernel/workqueue.c:3428
+    kthread+0x292/0x330 kernel/kthread.c:389
+    ret_from_fork+0x4b/0x80 arch/x86/kernel/process.c:152
+    ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:244
 
-To reproduce the conflict and resubmit, you may use the following commands:
+Initially this leak was claimed to be fixed in commit 728c1e2a05e4
+("ath9k: release allocated buffer if timed out"), but later it was
+reverted in commit ced21a4c726b ("ath9k: Fix use-after-free Read
+in htc_connect_service"). Actual problem arises when WMI commands
+are sent to the bulk TX pipe as requested by the device in its
+connect response, and hif_usb_send_tx() drops them without sending
+or freeing. So adjust the latter to handle this case with -ENODEV,
+thus enforcing ath9k_wmi_cmd() to reclaim skb in question.
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
-git checkout FETCH_HEAD
-git cherry-pick -x 136760737a7659518e5aaa17b2630246ad0b7f33
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120847-matchbook-myth-1700@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 136760737a7659518e5aaa17b2630246ad0b7f33 Mon Sep 17 00:00:00 2001
-From: Yue Yang <xkeyc@qq.com>
-Date: Fri, 13 Nov 2026 11:26:15 +0800
-Subject: [PATCH] ntfs: don't let a fatal signal interrupt metadata reads
-
-read_mapping_folio() returns -EINTR when the caller has a fatal signal
-pending while it waits for the read it submitted. ntfs reads its metadata
-through it and treats the failure as a volume error, so killing a task
-that waits on a metadata read turns the volume read-only with
-errors=remount-ro. A read that is part of an update also stops the update
-half way: killing an rm can leave clusters allocated in $Bitmap, an MFT
-record in use without a directory entry, or a directory index with
-entries that point to freed records. Killing a mount makes it fail with
-bogus $AttrDef and $UpCase errors, or leaves the volume mounted read-only
-with a bogus $MFTMirr or $BadClus error.
-
-Add ntfs_read_metadata_folio(), which waits for the read uninterruptibly,
-and use it for metadata reads. Named stream contents, compressed data and
-the read-only bitmap scans through ntfs_get_locked_folio(), whose callers
-do not report a volume error, keep using read_mapping_folio(). A named
-stream write that is interrupted that way no longer reports a volume
-error either. A killed task now waits for its metadata read to complete,
-as it does on filesystems that use the buffer cache.
-
-Closes: https://github.com/namjaejeon/linux-ntfs/issues/98
-Fixes: 11ccc9107dc4 ("ntfs: update runlist handling and cluster allocator")
-Fixes: 115380f9a2f9 ("ntfs: update mft operations")
-Fixes: af0db57d4293 ("ntfs: update inode operations")
-Fixes: 495e90fa3348 ("ntfs: update attrib operations")
-Fixes: 0a8ac0c1fa0b ("ntfs: update directory operations")
-Fixes: 5218cd102aec ("ntfs: update misc operations")
-Fixes: 6251f0b0de7d ("ntfs: update super block operations")
-Fixes: 8506a8031ebf ("ntfs: validate and reserve bad clusters at mount")
+Tested-by: Mehmet Fide <mehmet.fide@gmail.com>
+Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
 Cc: stable@vger.kernel.org
-Signed-off-by: Yue Yang <xkeyc@qq.com>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+---
+ drivers/net/wireless/ath/ath9k/hif_usb.c | 2 ++
+ drivers/net/wireless/ath/ath9k/htc.h     | 1 +
+ 2 files changed, 3 insertions(+)
 
-diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
-index cb3d5443ee1d..d0d1a8402bc4 100644
---- a/fs/ntfs/aops.c
-+++ b/fs/ntfs/aops.c
-@@ -7,6 +7,7 @@
-  * Copyright (c) 2025 LG Electronics Co., Ltd.
-  */
+diff --git a/drivers/net/wireless/ath/ath9k/hif_usb.c b/drivers/net/wireless/ath/ath9k/hif_usb.c
+index 7d2f292e20c5..a40ae8144dce 100644
+--- a/drivers/net/wireless/ath/ath9k/hif_usb.c
++++ b/drivers/net/wireless/ath/ath9k/hif_usb.c
+@@ -394,6 +394,8 @@ static int hif_usb_send_tx(struct hif_device_usb *hif_dev, struct sk_buff *skb)
+ 	spin_unlock_irqrestore(&hif_dev->tx.tx_lock, flags);
  
-+#include <linux/swap.h>
- #include <linux/writeback.h>
+ 	tx_ctl = HTC_SKB_CB(skb);
++	if (unlikely(tx_ctl->type == ATH9K_HTC_NONE))
++		return -ENODEV;
  
- #include "attrib.h"
-@@ -304,6 +305,65 @@ static int ntfs_swap_activate(struct swap_info_struct *sis,
- 			ntfs_read_iomap_next);
- }
+ 	/* Mgmt/Beacon frames don't use the TX buffer pool */
+ 	if ((tx_ctl->type == ATH9K_HTC_MGMT) ||
+diff --git a/drivers/net/wireless/ath/ath9k/htc.h b/drivers/net/wireless/ath/ath9k/htc.h
+index 59e0b3cf7f0f..dddaf9c76a86 100644
+--- a/drivers/net/wireless/ath/ath9k/htc.h
++++ b/drivers/net/wireless/ath/ath9k/htc.h
+@@ -60,6 +60,7 @@ enum htc_opmode {
+ 	HTC_M_WDS	= 2
+ };
  
-+/**
-+ * ntfs_read_metadata_folio - read a metadata folio, ignoring fatal signals
-+ * @mapping:	address space of the metadata inode or block device
-+ * @index:	page cache index to read
-+ *
-+ * Like read_mapping_folio(), but the wait for the read cannot be interrupted,
-+ * so a fatal signal cannot fail a metadata read in the middle of an update.
-+ * The caller must not hold the lock of the folio at @index.
-+ *
-+ * Return: the uptodate folio with a reference held, or an ERR_PTR().
-+ */
-+struct folio *ntfs_read_metadata_folio(struct address_space *mapping,
-+				       pgoff_t index)
-+{
-+	struct folio *folio;
-+	int err;
-+
-+	folio = filemap_get_folio(mapping, index);
-+	if (!IS_ERR(folio)) {
-+		if (folio_test_uptodate(folio))
-+			goto out;
-+		folio_put(folio);
-+	}
-+repeat:
-+	folio = __filemap_get_folio(mapping, index, FGP_LOCK | FGP_CREAT,
-+				    mapping_gfp_mask(mapping));
-+	if (IS_ERR(folio))
-+		return folio;
-+	/* $MFT updates clear uptodate under the folio lock, so check it locked. */
-+	if (folio_test_uptodate(folio))
-+		goto unlock;
-+
-+	/* ->read_folio() unlocks the folio when the read completes. */
-+	err = mapping->a_ops->read_folio(NULL, folio);
-+	if (err) {
-+		folio_put(folio);
-+		if (err == AOP_TRUNCATED_PAGE)
-+			goto repeat;
-+		return ERR_PTR(err);
-+	}
-+	folio_lock(folio);
-+	if (folio->mapping != mapping) {
-+		/* Truncated while the read was in flight. */
-+		folio_unlock(folio);
-+		folio_put(folio);
-+		goto repeat;
-+	}
-+	if (!folio_test_uptodate(folio)) {
-+		folio_unlock(folio);
-+		folio_put(folio);
-+		return ERR_PTR(-EIO);
-+	}
-+unlock:
-+	folio_unlock(folio);
-+out:
-+	folio_mark_accessed(folio);
-+	return folio;
-+}
-+
- const struct address_space_operations ntfs_aops = {
- 	.read_folio		= ntfs_read_folio,
- 	.readahead		= ntfs_readahead,
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index ce7c1b524180..1a3ee7da240b 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -2323,7 +2323,7 @@ int ntfs_attr_set(struct ntfs_inode *ni, s64 ofs, s64 cnt, const u8 val)
- 
- 	index = ofs >> PAGE_SHIFT;
- 	while (cnt) {
--		folio = read_mapping_folio(mapping, index, NULL);
-+		folio = ntfs_read_metadata_folio(mapping, index);
- 		if (IS_ERR(folio)) {
- 			ret = PTR_ERR(folio);
- 			ntfs_error(VFS_I(ni)->i_sb, "Failed to read a page %lu for attr %#x: %ld",
-diff --git a/fs/ntfs/bdev-io.c b/fs/ntfs/bdev-io.c
-index 4f27eed3b072..afb1d1df37e0 100644
---- a/fs/ntfs/bdev-io.c
-+++ b/fs/ntfs/bdev-io.c
-@@ -99,7 +99,7 @@ int ntfs_bdev_write(struct super_block *sb, void *buf, loff_t start, size_t size
- 	for (; idx < idx_end; idx++, from = 0) {
- 		u32 len;
- 
--		folio = read_mapping_folio(sb->s_bdev->bd_mapping, idx, NULL);
-+		folio = ntfs_read_metadata_folio(sb->s_bdev->bd_mapping, idx);
- 		if (IS_ERR(folio)) {
- 			ntfs_error(sb, "Unable to read %ld page", idx);
- 			return PTR_ERR(folio);
-diff --git a/fs/ntfs/bitmap.c b/fs/ntfs/bitmap.c
-index af86fb1c199b..0ad80255d622 100644
---- a/fs/ntfs/bitmap.c
-+++ b/fs/ntfs/bitmap.c
-@@ -36,8 +36,7 @@ int ntfs_bitmap_check_used(struct ntfs_volume *vol, s64 start, s64 count,
- 		return -EROFS;
- 
- 	while (count) {
--		folio = read_mapping_folio(mapping,
--					   start >> (PAGE_SHIFT + 3), NULL);
-+		folio = ntfs_read_metadata_folio(mapping, start >> (PAGE_SHIFT + 3));
- 		if (IS_ERR(folio))
- 			return PTR_ERR(folio);
- 
-@@ -203,7 +202,7 @@ int __ntfs_bitmap_set_bits_in_run(struct inode *vi, const s64 start_bit,
- 
- 	/* Get the page containing the first bit (@start_bit). */
- 	mapping = vi->i_mapping;
--	folio = read_mapping_folio(mapping, index, NULL);
-+	folio = ntfs_read_metadata_folio(mapping, index);
- 	if (IS_ERR(folio)) {
- 		if (!is_rollback)
- 			ntfs_error(vi->i_sb,
-@@ -267,7 +266,7 @@ int __ntfs_bitmap_set_bits_in_run(struct inode *vi, const s64 start_bit,
- 		folio_unlock(folio);
- 		kunmap_local(kaddr);
- 		folio_put(folio);
--		folio = read_mapping_folio(mapping, ++index, NULL);
-+		folio = ntfs_read_metadata_folio(mapping, ++index);
- 		if (IS_ERR(folio)) {
- 			ntfs_error(vi->i_sb,
- 				   "Failed to map subsequent page (error %li), aborting.",
-diff --git a/fs/ntfs/dir.c b/fs/ntfs/dir.c
-index 9fb5bb3d3512..ce87799a28e8 100644
---- a/fs/ntfs/dir.c
-+++ b/fs/ntfs/dir.c
-@@ -327,8 +327,8 @@ u64 ntfs_lookup_inode_by_name(struct ntfs_inode *dir_ni, const __le16 *uname,
- 	 * of PAGE_SIZE and map the page cache page, reading it from
- 	 * disk if necessary.
- 	 */
--	folio = read_mapping_folio(ia_mapping, vcn <<
--			dir_ni->itype.index.vcn_size_bits >> PAGE_SHIFT, NULL);
-+	folio = ntfs_read_metadata_folio(ia_mapping, vcn <<
-+			dir_ni->itype.index.vcn_size_bits >> PAGE_SHIFT);
- 	if (IS_ERR(folio)) {
- 		ntfs_error(sb, "Failed to map directory index page, error %ld.",
- 				-PTR_ERR(folio));
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index b799e6668a69..20949ac16f34 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -3773,8 +3773,14 @@ s64 ntfs_inode_attr_pread(struct inode *vi, s64 pos, s64 count, u8 *buf)
- 
- 	index = pos >> PAGE_SHIFT;
- 	do {
--		/* Update @index and get the next folio. */
--		folio = read_mapping_folio(mapping, index, NULL);
-+		/*
-+		 * Update @index and get the next folio.  The contents of a named
-+		 * stream are user data, so a fatal signal may still stop that read.
-+		 */
-+		if (ntfs_inode_is_named_stream(ni))
-+			folio = read_mapping_folio(mapping, index, NULL);
-+		else
-+			folio = ntfs_read_metadata_folio(mapping, index);
- 		if (IS_ERR(folio)) {
- 			err = PTR_ERR(folio);
- 			break;
-@@ -3926,9 +3932,18 @@ static s64 __ntfs_inode_non_resident_attr_pwrite(struct inode *vi,
- 				break;
- 			}
- 		} else {
--			folio = read_mapping_folio(mapping, index, NULL);
-+			/*
-+			 * Named stream contents are user data; keep that read
-+			 * killable, as in ntfs_inode_attr_pread().
-+			 */
-+			if (ntfs_inode_is_named_stream(ni))
-+				folio = read_mapping_folio(mapping, index, NULL);
-+			else
-+				folio = ntfs_read_metadata_folio(mapping, index);
- 			if (IS_ERR(folio)) {
- 				ret = PTR_ERR(folio);
-+				if (ret == -EINTR)
-+					break;
- 				ntfs_error(vi->i_sb, "Failed to read a page %lu for attr %#x: %ld",
- 						index, ni->type, PTR_ERR(folio));
- 				break;
-diff --git a/fs/ntfs/lcnalloc.c b/fs/ntfs/lcnalloc.c
-index 3ebcac4c2864..7e00016f42ad 100644
---- a/fs/ntfs/lcnalloc.c
-+++ b/fs/ntfs/lcnalloc.c
-@@ -340,7 +340,7 @@ struct runlist_element *ntfs_cluster_alloc(struct ntfs_volume *vol, const s64 st
- 		if (vol->lcn_empty_bits_per_page[index] == 0)
- 			goto next_bmp_pos;
- 
--		folio = read_mapping_folio(mapping, index, NULL);
-+		folio = ntfs_read_metadata_folio(mapping, index);
- 		if (IS_ERR(folio)) {
- 			err = PTR_ERR(folio);
- 			ntfs_error(vol->sb, "Failed to map page.");
-diff --git a/fs/ntfs/logfile.c b/fs/ntfs/logfile.c
-index 2f27ae7a3927..cdc951309d0c 100644
---- a/fs/ntfs/logfile.c
-+++ b/fs/ntfs/logfile.c
-@@ -367,7 +367,7 @@ static int ntfs_check_and_load_restart_page(struct inode *vi,
- 		to_read = le32_to_cpu(rp->system_page_size) - size;
- 		idx = (pos + size) >> PAGE_SHIFT;
- 		do {
--			folio = read_mapping_folio(vi->i_mapping, idx, NULL);
-+			folio = ntfs_read_metadata_folio(vi->i_mapping, idx);
- 			if (IS_ERR(folio)) {
- 				ntfs_error(vi->i_sb, "Error mapping LogFile page (index %lu).",
- 						idx);
-@@ -514,7 +514,7 @@ bool ntfs_check_logfile(struct inode *log_vi, struct restart_page_header **rp)
- 				kunmap_local(kbase);
- 				folio_put(folio);
- 			}
--			folio = read_mapping_folio(mapping, idx, NULL);
-+			folio = ntfs_read_metadata_folio(mapping, idx);
- 			if (IS_ERR(folio)) {
- 				ntfs_error(vol->sb, "Error mapping LogFile page (index %lu).",
- 						idx);
-diff --git a/fs/ntfs/mft.c b/fs/ntfs/mft.c
-index 60734500a406..d2852fc68838 100644
---- a/fs/ntfs/mft.c
-+++ b/fs/ntfs/mft.c
-@@ -143,7 +143,7 @@ static inline struct mft_record *map_mft_record_folio(struct ntfs_inode *ni)
- 	}
- 
- 	/* Read, map, and pin the folio. */
--	folio = read_mapping_folio(mft_vi->i_mapping, index, NULL);
-+	folio = ntfs_read_metadata_folio(mft_vi->i_mapping, index);
- 	if (!IS_ERR(folio)) {
- 		u8 *addr;
- 
-@@ -549,8 +549,8 @@ static int ntfs_sync_mft_mirror_unit(struct ntfs_volume *vol,
- 	if (unit->folio_ofs + unit->len > folio_size(source))
- 		return -EIO;
- 
--	mirror = read_mapping_folio(vol->mftmirr_ino->i_mapping,
--				    mirror_file_ofs >> PAGE_SHIFT, NULL);
-+	mirror = ntfs_read_metadata_folio(vol->mftmirr_ino->i_mapping,
-+					  mirror_file_ofs >> PAGE_SHIFT);
- 	if (IS_ERR(mirror))
- 		return PTR_ERR(mirror);
- 
-@@ -1023,7 +1023,7 @@ static bool mft_reserved_is_free(struct ntfs_volume *vol,
- 	if (!m)
- 		return false;
- 
--	folio = read_mapping_folio(vol->mft_ino->i_mapping, index, NULL);
-+	folio = ntfs_read_metadata_folio(vol->mft_ino->i_mapping, index);
- 	if (IS_ERR(folio))
- 		goto free_m;
- 
-@@ -1199,8 +1199,8 @@ static s64 mft_bitmap_alloc_free_rec(struct ntfs_volume *vol,
- 		 * for a zero bit.
- 		 */
- 		if (size) {
--			folio = read_mapping_folio(mftbmp_mapping,
--					ofs >> PAGE_SHIFT, NULL);
-+			folio = ntfs_read_metadata_folio(mftbmp_mapping,
-+							 ofs >> PAGE_SHIFT);
- 			if (IS_ERR(folio)) {
- 				ntfs_error(vol->sb, "Failed to read mft bitmap, aborting.");
- 				return PTR_ERR(folio);
-@@ -1392,8 +1392,8 @@ static int ntfs_mft_bitmap_extend_allocation_nolock(struct ntfs_volume *vol)
- 	 * to us.
- 	 */
- 	ll = lcn >> 3;
--	folio = read_mapping_folio(vol->lcnbmp_ino->i_mapping,
--			ll >> PAGE_SHIFT, NULL);
-+	folio = ntfs_read_metadata_folio(vol->lcnbmp_ino->i_mapping,
-+					 ll >> PAGE_SHIFT);
- 	if (IS_ERR(folio)) {
- 		up_write(&mftbmp_ni->runlist.lock);
- 		ntfs_error(vol->sb, "Failed to read from lcn bitmap.");
-@@ -2207,7 +2207,7 @@ static int ntfs_mft_record_format(const struct ntfs_volume *vol, const s64 mft_n
- 	}
- 
- 	/* Read, map, and pin the folio containing the mft record. */
--	folio = read_mapping_folio(mft_vi->i_mapping, index, NULL);
-+	folio = ntfs_read_metadata_folio(mft_vi->i_mapping, index);
- 	if (IS_ERR(folio)) {
- 		ntfs_error(vol->sb, "Failed to map page containing mft record to format 0x%llx.",
- 				(long long)mft_no);
-@@ -2725,7 +2725,7 @@ int ntfs_mft_record_alloc(struct ntfs_volume *vol, const int mode,
- 	index = NTFS_MFT_NR_TO_PIDX(vol, bit);
- 	ofs = NTFS_MFT_NR_TO_POFS(vol, bit);
- 	/* Read, map, and pin the folio containing the mft record. */
--	folio = read_mapping_folio(vol->mft_ino->i_mapping, index, NULL);
-+	folio = ntfs_read_metadata_folio(vol->mft_ino->i_mapping, index);
- 	if (IS_ERR(folio)) {
- 		ntfs_error(vol->sb, "Failed to map page containing allocated mft record 0x%llx.",
- 				bit);
-diff --git a/fs/ntfs/ntfs.h b/fs/ntfs/ntfs.h
-index fac72d40f583..f33df986f5ee 100644
---- a/fs/ntfs/ntfs.h
-+++ b/fs/ntfs/ntfs.h
-@@ -294,6 +294,10 @@ static inline int ntfs_ffs(int x)
- 	return r;
- }
- 
-+/* From fs/ntfs/aops.c */
-+struct folio *ntfs_read_metadata_folio(struct address_space *mapping,
-+				       pgoff_t index);
-+
- /* From fs/ntfs/bdev-io.c */
- int ntfs_bdev_read(struct block_device *bdev, char *data, loff_t start, size_t size);
- int ntfs_bdev_write(struct super_block *sb, void *buf, loff_t start, size_t size);
-diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
-index f38f35434995..103d2b1b630b 100644
---- a/fs/ntfs/super.c
-+++ b/fs/ntfs/super.c
-@@ -1187,8 +1187,8 @@ static bool check_mft_mirror(struct ntfs_volume *vol)
- 				folio_put(mft_folio);
- 			}
- 			/* Get the $MFT page. */
--			mft_folio = read_mapping_folio(vol->mft_ino->i_mapping,
--					index, NULL);
-+			mft_folio = ntfs_read_metadata_folio(vol->mft_ino->i_mapping,
-+							     index);
- 			if (IS_ERR(mft_folio)) {
- 				ntfs_error(sb, "Failed to read $MFT.");
- 				return false;
-@@ -1196,8 +1196,8 @@ static bool check_mft_mirror(struct ntfs_volume *vol)
- 			kmft_base = kmap_local_folio(mft_folio, 0);
- 			kmft = kmft_base;
- 			/* Get the $MFTMirr page. */
--			mirr_folio = read_mapping_folio(vol->mftmirr_ino->i_mapping,
--					index, NULL);
-+			mirr_folio = ntfs_read_metadata_folio(vol->mftmirr_ino->i_mapping,
-+							      index);
- 			if (IS_ERR(mirr_folio)) {
- 				ntfs_error(sb, "Failed to read $MFTMirr.");
- 				goto mft_unmap_out;
-@@ -1404,7 +1404,7 @@ static int check_windows_hibernation_status(struct ntfs_volume *vol)
- 		goto iput_out;
- 	}
- 
--	folio = read_mapping_folio(vi->i_mapping, 0, NULL);
-+	folio = ntfs_read_metadata_folio(vi->i_mapping, 0);
- 	if (IS_ERR(folio)) {
- 		ntfs_error(vol->sb, "Failed to read from hiberfil.sys.");
- 		ret = PTR_ERR(folio);
-@@ -1469,7 +1469,7 @@ static bool load_and_init_attrdef(struct ntfs_volume *vol)
- 	while (index < max_index) {
- 		/* Read the attrdef table and copy it into the linear buffer. */
- read_partial_attrdef_page:
--		folio = read_mapping_folio(ino->i_mapping, index, NULL);
-+		folio = ntfs_read_metadata_folio(ino->i_mapping, index);
- 		if (IS_ERR(folio))
- 			goto free_iput_failed;
- 		addr = kmap_local_folio(folio, 0);
-@@ -1535,7 +1535,7 @@ static bool load_and_init_upcase(struct ntfs_volume *vol)
- 	while (index < max_index) {
- 		/* Read the upcase table and copy it into the linear buffer. */
- read_partial_upcase_page:
--		folio = read_mapping_folio(ino->i_mapping, index, NULL);
-+		folio = ntfs_read_metadata_folio(ino->i_mapping, index);
- 		if (IS_ERR(folio))
- 			goto iput_upcase_failed;
- 		addr = kmap_local_folio(folio, 0);
++#define ATH9K_HTC_NONE   0
+ #define ATH9K_HTC_AMPDU  1
+ #define ATH9K_HTC_NORMAL 2
+ #define ATH9K_HTC_BEACON 3
+-- 
+2.56.1
 
