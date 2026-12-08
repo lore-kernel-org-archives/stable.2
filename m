@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692857;
-	b=ABoMt5kSlXp2+AvcN0MlqI3RGe/uQy2grHFZifso5gX2sTn7S4BWHNNjJ0ZVqoYm5BS9
-	 JpGCwXdrOvN1tavjoW/JJa9AFtc/Sew5qde1mOwWCNZeFaj1zC712XhF/hjHgZlRiWsbv
-	 tZs8qmFKer4PdYuoNkq5croWljhkbtwV/oqKhM+Ow2yHK/9Uj1tQcOif9JxTtzR154mQg
-	 WoRhTPCX5yvntFr07eDcBV6bfIAhdKQTEMGJBENkcQ+YNQ2zuAp1m8A81KdsiBU6P22gZ
-	 WHaFl9RXMSwwql6nBb89RpdggfHrbG3vAVeWvKxY4mSp8IxZTwoExVsVhWySH4JMHVQ==
+	t=1796692852;
+	b=TF+8HsfurGwJgf/aV/z19+lZxy4Qb07ftk46uINpNkyVeUPJl3Y83xDY42bySnT68fIl
+	 i2MO5QpSgSa93Tf9pCAHD3qaSoZxNlAnu/wmM72RLuFeCxOC3ckAIW/N4mYEi2NfsvGCr
+	 XO/OLfCY9DTBxZVZHBkux1RI/nwfPzUngGiWRCirIfJ0NcKDxjzyxJ7vv5vHBGtUSSZto
+	 RT3eFYf87/SMjKuad4oE6BTKXyKhtbgn3gPGZxUmI7wbpqtUEmZV/pzD8h4fwdlAb8LLk
+	 GmHqNw8cPj07q1yqtiNr2y4AMJAhjEzsf/2B7szWqkUDBrZk8IgEQgqk2a+RpgEm+aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692852;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=P/RHTRl9yV6NnqvuY0eLNz4Uu3FT+DOImJA5qZQYYAU=;
-	b=IOyJTpTYClIvgdOrs2knzab2AoCZaslP4c9WQssaMAnAKESAKa6w1QexL7+qTaVxgNhG
-	 F8OqWfmJ6oGL+mrp46DvrMEDPxWHKMCMrm291stWh9gTnQoQ1a5wC1Qwie/yTWLTtXXZ8
-	 1COPvPv9/JsgTYU47PxCsnLKvTosw2ABU2awHmoaqcH1lP81TV9vHF9b6OQ0SG6vhCYsU
-	 +K5/QV8ZmOf0OIOSUra3H4wwOzU1/BxmbE9+OSbD4oLlkhy3MpMhMGEpVY2GgdrB7Jc0O
-	 cSUntSerwloAPdXctPxAWMtVHdx4Zps9ocJ4U31pE8l81AWCLKpHhl9eX01+te9Bk+w==
+	bh=ojDJnlpTITpizXrDgMLvLBWhUOMmpJzH4HjzxekyQTM=;
+	b=pzGLEHZRVvjouFuBL9Jy8OKpY5Bqpe+UcwjB0EUZXSTybx6MAqcxmQpLqmknu1auAZR3
+	 eEfWJxlstI4KSTFqpzfjsdhF4J0Qtu7D+VINXhlMKQmXV1pvHWl4Phj4jbSzmhcb5Y9aO
+	 JbP+/q85IWV4ne/QY4VbJ5vkaDf84qhhTbJkl+5ibCXQOsBWwCncPEs1pcu26JcH+Ms/5
+	 fvoahNm2SbIzxWUffcZmPNbryWR1X0y5V1rPqlbBOCAXSajEezHClZNV0CDMKwLla5hYB
+	 ZJkg0KYAuDqT60pD9G6LsEngjaTTNOGXjcuaRm9u3HuUQDQpAWNEr+4sc9BfWGBl6lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=odaCjuKK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0mG6Lv+Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB0A9606A330
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:20:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E91606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:20:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=odaCjuKK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61B0E1F00A04;
-	Tue,  8 Dec 2026 01:20:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0mG6Lv+Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B02B1F0092B;
+	Tue,  8 Dec 2026 01:20:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796692856;
-	bh=P/RHTRl9yV6NnqvuY0eLNz4Uu3FT+DOImJA5qZQYYAU=;
+	s=korg; t=1796692851;
+	bh=ojDJnlpTITpizXrDgMLvLBWhUOMmpJzH4HjzxekyQTM=;
 	h=Subject:To:Cc:From:Date;
-	b=odaCjuKKb7P4r9sGPVZnx7NUNgVC5CMyqnm+Wl3nFoZhadVMaxcYxWSmgiYlXDAWf
-	 a1eXDdMrvLbpr0f8OEpxmT2D5v2k62dpxhO63NkxYAwhE4Bnc6ay7uCiCnJ2i6UwXh
-	 5brCKYYNubtcO7FFRTCTXEVuOlJu+SslOKphsaik=
-Subject: FAILED: patch "[PATCH] block: fix discard alignment for non-power-of-two" failed to apply to 6.1-stable tree
+	b=0mG6Lv+QBKQMkGFJmc18ty9F46QHI30u5ziN8yPbPi5CeATB/OS6iLKmzGOCqegEN
+	 Ww+AVxgk5GCz9XgNHCrFmwbCt2/DNj+Jb415RgIL8Ld7nCNrEHzbRP8+IljHlXoXX+
+	 m/SUTXFovYld9LDmKl8gAeL9Wa+CnvSeqKExNnBQ=
+Subject: FAILED: patch "[PATCH] block: fix discard alignment for non-power-of-two" failed to apply to 6.12-stable tree
 To: dennylin0707@gmail.com,axboe@kernel.dk,hch@infradead.org,hch@lst.de,mtsai@redhat.com,usama.arif@linux.dev
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 08 Dec 2026 10:20:49 +0900
-Message-ID: <2026120849-flatworm-shine-313c@gregkh>
+Date: Tue, 08 Dec 2026 10:20:47 +0900
+Message-ID: <2026120847-unbuckled-liberty-6b39@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x f6ce3d09d6480b56e357336ac080952f9525eab0
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120849-flatworm-shine-313c@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120847-unbuckled-liberty-6b39@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
