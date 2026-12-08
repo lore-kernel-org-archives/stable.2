@@ -1,55 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796767184;
-	b=xiDRVfKlO3mQsLHnVV1TR1YiqVNihHzhW8vFtKy9kG+5SxR/X/8ZmUIFYs7p5f7ESuVP
-	 CO5lo3tyDvQrdwRkWe9hMwfUcrAAEUnw49I9vQH7yXlqPg0RdRJNfqcePf8DlIzz09mw/
-	 LpJk8+g7dmV2y2lFCHULrYFRMHQ6hypAEagFSWxuVP8PO7B1nvDpxcnrmq1fCRpSO3oB+
-	 5DogNr4wu4f6veVHfrLK9/5aojJ9YsA2U8JTT3u2fAl0PLim6xHxAR/mR8ZWpgp9n2vhk
-	 NK6Kx1S1xROE0B3edVcKmzAOuLcccYu7ez/zJWW69wy2XagLp9qiTdpmGsodOgKA/ZQ==
+	t=1796767432;
+	b=d2HFWvv5l17AePoF+VZVuklW7ScQ9DjbXUMus89CO7dTkt/OTYMoBRdqa1p/yR/4aH/T
+	 Gm7e/ZOnTb2unVbrsJT8e3Zp7+amOMrfGhsWntY0tHZnyLSMByyBNckjIkAb5BqvmTPiB
+	 9FUdT7rydHnyjRL+5C/DDjUkO/BdYgkALfJwFPtMt0YlZeehBQUsoyZXM1dIv/XvhoPFY
+	 1/bRxmUtgU5sEDKGAullrs4Q4Y4RAn2Yck5e+jgXZn0T0qmslW758sXrOx5VUVuTwhOXw
+	 EQLO403dmL26M1a0ZMiq9uIgzdHMJbAdujMl4CKnmfpOP396gvDc7ekZqkECzqVfEfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796767184;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=DkC9lGW2v/Fm6fuQXVz0qMx512mlh1pLh4YZwyO/3Zg=;
-	b=YtClUfivNJPzrv2TYJZxrP0JOkmSa/s+HXE8UpFT9Ky1nykthrlf/UFzxm6z7/3AXtX5
-	 eUGGbEA3gng/IUH/mOdHbcaqfoFDkDGhVThRHVQ/eX9Iq6hTW1Vk6gHwZ8vaWrafalYPb
-	 4SQ0DJP36Rkbx4ftku8ZiY/XkH/8MI+3AyeHZdk3mI9c/d2ZxtBo9jqXyZuisspKpcfSd
-	 FR5p4B4F9rSDBhXuKscUht+anfbyKLR3dv5XuRfABeD8d9UDEARVqp5j6CPnJk1zMxKx+
-	 r29x97L62d259jdQtWYxT7pAMTDXt0IvEMflsIvKeMAo+qLQ6S0Ac9iKx4wRCiHTMJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796767432;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=ID5kmdfF+2UA2P/xi+urB1rrKN6+Mg+QB+r+cyxF/2c=;
+	b=I5EsKHE/H5oFd1PJo3JeHbMe0v97cQJ19wsygQAqW+ddmu2J2z5LQi+sexUB6zYmI+MT
+	 Wz4VNnF4VZXS1fRViPtiieIylQPYNFF3luU79O1bdcR/FyihSZXChkblUYtRuH/g6I6PG
+	 7SUn0Nuu9Y9Oq7UqZWDKx6RhOCS/TDlN+6JXs/u4aJvMGnXohEyziuRprNJXIE2ZF6Sug
+	 gGCG0s/HYCGzU+3UY9z3pVjXuYr2FDlwoClgneoAkZZwtxDBTXe4Ydkhd0Ha2M1b2Wh0j
+	 Dmd0Et1IHjPYoZyFgFyU+Qo6/Q34lvdyqnvg7OAqFKr6WMd9OjqVCWNbdq9VMw9w4nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKeow5ui;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Zp79n6xt;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C876606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 21:59:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B72606A31D;
+	Tue,  8 Dec 2026 22:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73B72606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKeow5ui
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 423D21F00A07
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 21:59:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796767184;
-	bh=DkC9lGW2v/Fm6fuQXVz0qMx512mlh1pLh4YZwyO/3Zg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=CKeow5uiIoe3CpwjUjisQHLjvsa8pT6HQDPud9RRRK7lPMEwb/0pNPoXI8nZFc1o4
-	 69nNdKdmpiFKuNG6DrmiZOsi0mCHypY4L9Cl+MiQPkFnLj20PBztbx8iDindOdDGO3
-	 zMbtObHirR4sL9f70xpDmp3gYSa32C277WI7VkaE/rRlgwifP1hIgEdZQ0j9tXkIRw
-	 aIGE/nwoYt5TuKWx1aWSZ4emv4rweY9L2Tf5e4ZUc/iQFBR8JU6bAdyGgOyOUpkrFp
-	 VcQ5K30XfeHW+UBFrb9dGDPt5OSGhBudJEzY765Mat6Ax4Of8Q4UdyWyxiksyccnaU
-	 RK7Yov119T91A==
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-55d2d380f6aso2194921cf.2
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 13:59:44 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEXJA/CskPC8yphFKNGJxey2g8jX/6ovgHRUjYMjuafgq4syBJ/eK2jxTihcHxWz494V7OElaY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuwz/j3npLrBmBp9nuAdePIoNvQN4mDkhq2ACSWiUxMqe6qjt8
-	+EsHb6SeIagFNC5izEtcrSjIm4TtOUt+FtR1XLC51+OfnioxXIM9xkHJyV4076iIfAuWRCpfZNe
-	C5CZgWjSz3t9RlSbk3oRufFStovhhaBU=
-X-Received: by 2002:a05:622a:2282:b0:535:1f7a:e29c with SMTP id
- d75a77b69052e-55e7da5f5bdmr5975711cf.37.1796767183636; Tue, 08 Dec 2026
- 13:59:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Zp79n6xt
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id CA6ABC08C98;
+	Tue,  8 Dec 2026 22:04:01 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DA15660259;
+	Tue,  8 Dec 2026 22:03:47 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 053C611ED0139;
+	Tue, 08 Dec 2026 23:03:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796767423; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=ID5kmdfF+2UA2P/xi+urB1rrKN6+Mg+QB+r+cyxF/2c=;
+	b=Zp79n6xtmeZ8thCft9nEEuZfHiUKrSs6Dt4jzTJH9McNAQ8mlMvx05LQnu4XK9lIr75Aek
+	Ud7hAkZXBmx5Gj8w4nXSWQvAtk96IhU8QMCdX+ogh2OGVtgyvXRdQeteqEYNiK+/XbOSHm
+	CrgqYYsxTc3CtRdk6mUNEM1Il5ikwSucqBijBX0rHUVzzT+NixiwDxf17qvMmMLqV4+UT7
+	Y//JAHp1/aPM49ckfxJcLEkAuC99iaGX+aUYWOBgrEMtpfwwgl7s2iWgeS1fF6B16Rrc8o
+	8pJRNQNBL+Scp8Uk9bLiiXuPDV7ZgvTKVjHCbYnUDzlaqu4+sLvGeN9vMj+vsQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  stable@vger.kernel.org
+Subject: Re: [PATCH v3] mtd: serialize dynamic partition registration with
+ removal
+In-Reply-To: <20261129-submit-mtd-partition-publication-v1-v3-1-add0dd55fbc8@gmail.com>
+	(James Hilliard's message of "Sun, 29 Nov 2026 10:22:54 -0700")
+References: <20261129-submit-mtd-partition-publication-v1-v3-1-add0dd55fbc8@gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Tue, 08 Dec 2026 23:03:39 +0100
+Message-ID: <875wx377lw.fsf@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,98 +73,132 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208-mglru-reparent-fix-v3-1-d0de7818ba38@kernel.org>
-In-Reply-To: <20261208-mglru-reparent-fix-v3-1-d0de7818ba38@kernel.org>
-From: Barry Song <baohua@kernel.org>
-Date: Wed, 9 Dec 2026 05:59:32 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4wnz7fMM7if-5LZzT6gaYV2P3Uq-Mghjqs+x8gpS4_DCA@mail.gmail.com>
-X-Gm-Features: Aa3M54ogb6f3dW4pKv14sYB3ITLxgaz7xR_0_b8-4z2wjYZp0i7K0hQUx9TXtWM
-Message-ID: <CAGsJ_4wnz7fMM7if-5LZzT6gaYV2P3Uq-Mghjqs+x8gpS4_DCA@mail.gmail.com>
-Subject: Re: [PATCH mm-hotfixes v3] mm: memcg: always move nr_pages on
- reparenting for all zones
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, kernel-team@meta.com, 
-	linux-mm@kvack.org, cgroups@vger.kernel.org, 
-	Chris Down <chris@chrisdown.name>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, Dec 8, 2026 at 7:14=E2=80=AFPM Harry Yoo (Meta) <harry@kernel.org> =
-wrote:
->
-> When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
-> updates after memcg reparenting") made the MGLRU page table walker apply
-> its deltas to the first non-dying memcg to make sure they are not lost
-> on a child memcg whose memory might have been reparented already.
->
-> This implies that the parent of a dying memcg may have inconsistent
-> lrugen->nr_pages[] until the child is reparented. The deltas are applied
-> to the parent first, and then the child's folios and nr_pages[] are
-> moved to the parent at memcg offlining, so the stats become consistent
-> again.
->
-> However, if either 1) MGLRU is turned off or 2) all memory of a zone is
-> offlined while the child memcg waits for offlining with its deltas
-> already applied to the parent, nr_pages[] stay inconsistent and will
-> never recover. This also leads to inconsistent Active/Inactive LRU stats.
->
-> This shows up as a warning in lru_gen_exit_memcg() when freeing the
-> child (it triggers even when MGLRU is off) due to a non-zero value
-> in lrugen->nr_pages[]:
->
->   WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kwo=
-rker/2:0/32
->   Workqueue: cgroup_free css_free_rwork_fn
->   RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
->   Call Trace:
->    <TASK>
->    mem_cgroup_css_free+0xc0/0x190
->    css_free_rwork_fn+0x121/0xfa0
->    process_one_work+0x98b/0x18b0
->    worker_thread+0x4e6/0xdb0
->    kthread+0x314/0x3f0
->    ret_from_fork+0x5dc/0x770
->
-> Fix this by 1) calling lru_gen_reparent_memcg() even when MGLRU is
-> turned off, and by 2) walking all zones as pointed out by Sashiko [1].
->
-> When MGLRU is off, its folio lists are already empty and only
-> nr_pages[] and the active/inactive LRU stats are affected. This adds
-> a slight overhead in the reparenting path when MGLRU is
-> disabled at runtime. But let's fix the correctness problem and avoid
-> optimizing it prematurely with additional complexity.
->
-> Skip gens with zero nr_pages[] but only after splicing the list, as
-> it may still hold folios of another generation. Document that as well
-> as it is not immediately obvious.
->
-> Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg repa=
-renting")
-> Cc: stable@vger.kernel.org
-> Link: https://lore.kernel.org/linux-mm/sashiko-outbox-253315@kernel.org [=
-1]
-> Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+On 29/11/2026 at 10:22:54 -07, James Hilliard <james.hilliard1@gmail.com> w=
+rote:
 
-It seems to me that this patch addresses two distinct issues.
-Calling lru_gen_reparent_memcg() in memcontrol.c addresses yet
-another issue with the monster that is MGLRU runtime switching,
-while walking all zones in lru_gen_reparent_memcg() fixes the
-relatively straightforward issue with offlined zones.
+> If a flash driver is unbound during BLKPG_ADD_PARTITION, removal can
+> find a new partition before its device is registered or while the ioctl
 
-Ideally, these could be split into two separate patches, though
-I don't feel strongly about it since both fixes address similar
-accounting issues.
+I am so tired of those endless stupidly fuzzed situations.
 
-Also, reading through this code has completely drained me.
-These corner cases are real brain-burners.
-There goes my energy budget for the day. :-)
+> is creating its sysfs files. An open master can also accept a new
+> partition after teardown. With CONFIG_MTD_PARTITIONED_MASTER, the same
+> race is possible if partition parsing fails after the master is visible.
+>
+> Allow dynamic partition updates only after registration succeeds. Use
+> the master's ioctl mutex to finish any active update and close admission
+> before teardown, without holding the partition-list mutex across the
+> bad-block scan or add notifiers. Both native and compat BLKPG already
+> hold the ioctl mutex; direct callers take it in the exported helpers.
+>
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+...
+
+> --- a/drivers/mtd/mtdcore.c
+> +++ b/drivers/mtd/mtdcore.c
+> @@ -692,7 +692,7 @@ static void mtd_check_of_node(struct mtd_info *mtd)
+>  }
+>=20=20
+>  /**
+> - *	add_mtd_device - register an MTD device
+> + *	__add_mtd_device - register an MTD device
+
+We already have add_mtd_device, mtd_device_add and yet another version,
+I don't think I can survive another so badly named helper. Please don't
+use __ as a prefix.
+=20
+>   *	@mtd: pointer to new MTD device info structure
+>   *
+>   *	Add a device to the list of MTD devices present in the system, and
+> @@ -700,7 +700,7 @@ static void mtd_check_of_node(struct mtd_info *mtd)
+>   *	zero on success or non-zero on failure.
+>   */
+>=20=20
+> -int add_mtd_device(struct mtd_info *mtd)
+> +static int __add_mtd_device(struct mtd_info *mtd)
+>  {
+>  	struct device_node *np =3D mtd_get_of_node(mtd);
+>  	struct mtd_info *master =3D mtd_get_master(mtd);
+> @@ -866,7 +866,7 @@ int add_mtd_device(struct mtd_info *mtd)
+>  }
+>=20=20
+>  /**
+> - *	del_mtd_device - unregister an MTD device
+> + *	__del_mtd_device - unregister an MTD device
+>   *	@mtd: pointer to MTD device info structure
+>   *
+>   *	Remove a device from the list of MTD devices present in the system,
+> @@ -875,7 +875,7 @@ int add_mtd_device(struct mtd_info *mtd)
+>   *	if the requested device does not appear to be present in the list.
+>   */
+>=20=20
+> -int del_mtd_device(struct mtd_info *mtd)
+> +static int __del_mtd_device(struct mtd_info *mtd)
+>  {
+>  	int ret;
+>  	struct mtd_notifier *not;
+> @@ -914,10 +914,64 @@ static void mtd_set_dev_defaults(struct mtd_info *m=
+td)
+>  	} else {
+>  		pr_debug("mtd device won't show a device symlink in sysfs\n");
+>  	}
+> +}
+> +
+> +static void mtd_set_partition_updates(struct mtd_info *master, bool allo=
+wed)
+> +{
+> +	guard(mutex)(&master->master.chrdev_lock);
+> +	master->master.partition_updates_allowed =3D allowed;
+> +}
+> +
+> +static void mtd_init_partition_updates(struct mtd_info *master)
+> +{
+> +	if (!master->master.partitions_initialized) {
+> +		INIT_LIST_HEAD(&master->partitions);
+> +		mutex_init(&master->master.partitions_lock);
+> +		mutex_init(&master->master.chrdev_lock);
+> +		master->master.partitions_initialized =3D true;
+> +	}
+> +	mtd_set_partition_updates(master, false);
+> +}
+> +
+> +/* A directly registered master has no partition parser to wait for. */
+> +int add_mtd_device(struct mtd_info *mtd)
+> +{
+> +	int ret;
+> +
+> +	if (mtd_is_partition(mtd))
+> +		return __add_mtd_device(mtd);
+> +	if (device_is_registered(&mtd->dev))
+> +		return -EEXIST;
+> +
+> +	mtd_init_partition_updates(mtd);
+> +	ret =3D __add_mtd_device(mtd);
+> +	if (!ret)
+> +		mtd_set_partition_updates(mtd, true);
+> +
+> +	return ret;
+> +}
+> +
+> +static int mtd_del_master(struct mtd_info *master)
+> +{
+> +	int ret;
+> +
+> +	ret =3D del_mtd_partitions(master);
+> +	if (ret || !device_is_registered(&master->dev))
+> +		return ret;
+> +
+> +	return __del_mtd_device(master);
+> +}
+
+Maybe you can split this into smaller chunks because it's hard to
+review. I probably makes sense like that, but I would like to separate
+the code refactoring from the fixes. Fine to have the fixes in a second
+or third patch only.
+
+Thanks,
+Miqu=C3=A8l
