@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747007;
-	b=R0aKD9FvyRQd3P//AY2/Ucw9jUFePRH99pL5qEClrZtOhTWRFD5In1gGQXvMWFoJk6H+
-	 MDRUnBnj2Dhg4hGu/+yIksriAT7iwg/kxIRabBgGrnTY8VoisLzAwKENugUFu/leLmlgh
-	 1s3QkfSYRrLl/j1Uwpx4UPiiIZAntzlzLX6dX3qbSmJTMqkmPhG3+HRzPnJNgxXSu4OHO
-	 EiSQ+dzggNTz3xbECgSX44tOSi4+ErUK4N3s2Orm+XLgxDcBbdBtIKhZZRN9n6Xf280z/
-	 SgPE/7chfc9JeWpdsAEqnHrxfBWNcV7RFlOOz7n9EQPk8HOLapBfYUdM3DOVT1A7xXA==
+	t=1796747026;
+	b=FnJF+vA6IqDbMs6+ZdcXFlgBElSOZaOG5wfkwDQXISo24ygDVM06BxUCBAnqtQKR7z7K
+	 olS7aVkqA32aMn3cKWW1eAmd5vcSgG2pcmWAzbuqp7qgQo+dRRl+oJ5SHJrXcpgjyXGU+
+	 y1pzNmeBr+Qp6geWtH0+vXfBfz2/ADAoy1JqpqD44v3kXalGL2HuD4glcYmyayfd98XQ9
+	 xh0hbGWqrsFYQX2jDsH9yHNdSzJYLkk0ojlv3UInm+q/8vc/zU1isV2sXktAK8/jyNM8z
+	 S3fja54QUhIRSUzFElP7ocrp1DEltpGGSAOHkvJGY/hf0kdcD5nrLet5ylsmUAQF6TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747007;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IdZNBcuP2Kfulkih5UmUj799wZ8MB+TWoebzLk76zyY=;
-	b=2D67pXZjD1llZMhJU8qRNVt5smS5cjrzNJq/KXAnXdxBc+ugJ1d3lFmlvQz5ZuB+3xda
-	 RWeUyoGyWKrICmEznpa/xtdqaU+e2lA/pjaQRG6HMbKE4xRKz18rj5KWV5HaxjenXS99s
-	 23wjEch+/LpkZM33W8hPHw1BzoK/mbdpHMuBVU9YtOzirH4jvehqptcK7NqOVjPvYYtbI
-	 QUQ6ZlA5qkOkegntlchZDQupNcMiHZvLFxBpIS7q5Wh4q0KoeJH51jyxRD6C2yJKV2tPV
-	 /GA9kV88Z0kCl/jF457Y8pXLoLubDALk0MuSyEwP5Y/LIAKWMcrmmHv/sXzfbd+M44Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747026;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=HCuXxJQAGkTJmrMLPrtv3BeBPTJYOWYbhIIB/+KFzkk=;
+	b=y8eOGDF00BKAHFDt/deJs7W/XQ2thQe12aHiaiOaJ+CuvD0Ed+MsvFMGCk88qomnJ8Nd
+	 oClq49mZhejCpfzUoLeF5j0ybSb5zRP1ENPr03FL04yvJUuNPCafYuPc9JJlsD8dK9Dp1
+	 tYMgh/Satx7t82ynhprW2vpoo4mIyfvT/c4pnQv5lwyplwUWl1JShFMgnayRXumjucsZI
+	 axUKPpFZ1cUUNJU1MoOq5C6yNMhbn7JOCdTNHs0dotUFiH50U50PT21Bt2yPTe0b0BBjS
+	 Ryv5JeYM6eo03eYmEBbKgqXH0n0k1oSLAKE/Pz4sOP/UPPyjtwFJeB2KBx4hUd8NPtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Po/wlksf";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZqf4NOK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A54606A32D;
-	Tue,  8 Dec 2026 16:23:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57842606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:23:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Po/wlksf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 542551F0092B;
-	Tue,  8 Dec 2026 16:23:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZqf4NOK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 963BD1F0092B;
+	Tue,  8 Dec 2026 16:23:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747006;
-	bh=IdZNBcuP2Kfulkih5UmUj799wZ8MB+TWoebzLk76zyY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Po/wlksfzGIQZ71CKtW/hC8PvrTpIRhafIykmLldzM8HjgpKpNv6Fl3R+zfi1JOtK
-	 6HoT6mf5ymoZSznbjjooKEu1y+MqXWbSQYufXcyXvc8HlVy9YO28gF+yit/rCLGq/w
-	 7qBRVBoDWDXi3MMm2+SFL5vz3g8FIvBtWdycbIYBd42n0z7bz2BlLWAqTol/SzdLlR
-	 6dOOlWePrG61zffDgANm4BvLK8/9e3DIDzojUdSRUB/U53qs1qQdLQWPSrPvyie8A+
-	 mwUPLNH6hmv/5TG3iywVrFZo5kJlrpX3sForcjzpiULLGy+LnIezT//jXiTPdS/NNh
-	 kMve9/SfKStRw==
-Date: Tue, 08 Dec 2026 06:23:25 -1000
-Message-ID: <bb111514d227930662791327906e8d6d@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 05/12] cgroup/freezer: don't update the frozen state of removed cgroups
-In-Reply-To: <20261204184041.1489976-6-shakeel.butt@linux.dev>
-References: <20261204184041.1489976-1-shakeel.butt@linux.dev> <20261204184041.1489976-6-shakeel.butt@linux.dev>
+	s=k20260515; t=1796747026;
+	bh=HCuXxJQAGkTJmrMLPrtv3BeBPTJYOWYbhIIB/+KFzkk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RZqf4NOKUcOjGq7JCmJfREP/qpVTrFbzUec9HbE/pjZZqSZ1xAB9qmFWJoEOzBh/y
+	 VgrM3TormSQw849o7tL90P3QnRePTxRQnMr6JL+K52jL5zN5FCrEoJ2PvbJq0liFJD
+	 nwxfKJCn7waDtdcJz7EywR5it7tui7qRVJAurAfGHTWsy7NSyMakHIzMfZWTRt2pOl
+	 MUPW4op+NSjZlzKoH+Ck3qTPK8/hg4mMhtfWDOQCxGHTpZVYuSp25/LTJdbifWlWq7
+	 NEL5YpcPjUoF1PJgKZc3vB4uhU52W9Kc/8rcnfmQbxE6lNAmJeqRSmNEF5+CZ8AjHY
+	 g+yb3V/cHDTfA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Andrew Kreimer <algonell@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y 1/2] net: hinic: Fix typo in dev_err message
+Date: Tue,  8 Dec 2026 11:23:43 -0500
+Message-ID: <20261208162336.2818577-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120740-defiant-lisp-bf8a@gregkh>
+References: <2026120740-defiant-lisp-bf8a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,46 +60,38 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hello,
+From: Andrew Kreimer <algonell@gmail.com>
 
-On Fri, Dec 04, 2026 at 10:40:34AM -0800, Shakeel Butt wrote:
-...
->  static inline bool cgroup_is_dead(const struct cgroup *cgrp)
->  {
-> -	return !(cgrp->self.flags & CSS_ONLINE);
-> +	return !(READ_ONCE(cgrp->self.flags) & CSS_ONLINE);
->  }
+[ Upstream commit 6bb6ab852c19442285c50874954da454ae60c6c3 ]
 
-A cgroup's CSS_ONLINE is now cleared with both cgroup_mutex and
-css_set_lock held, so it's stable under either, and only the other bits of
-the word can change under a reader. I think asserting that and using
-data_race() on the read is a better annotation than READ_ONCE(). Something
-like:
+There is a typo in dev_err message: fliter -> filter.
+Fix it via codespell.
 
-	static inline bool cgroup_is_dead(const struct cgroup *cgrp)
-	{
-		lockdep_assert(lockdep_is_held(&cgroup_mutex) ||
-			       lockdep_is_held(&css_set_lock));
-		return !(data_race(cgrp->self.flags) & CSS_ONLINE);
-	}
+Signed-off-by: Andrew Kreimer <algonell@gmail.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20241209124804.9789-1-algonell@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: c712df600d05 ("net: hinic: Don't fail probe when firmware lacks rx-vlan-filter")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/net/ethernet/huawei/hinic/hinic_port.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-As this is a different locking rule for that single bit, can you also add
-comments explaining it here, where the bit is cleared and maybe on
-CSS_ONLINE itself too? The bit is set in init_cgroup_housekeeping(), before
-anyone else can see the cgroup, so the rule only covers the clear.
+diff --git a/drivers/net/ethernet/huawei/hinic/hinic_port.c b/drivers/net/ethernet/huawei/hinic/hinic_port.c
+index f81a43d2cdfcd..486fb0e20beff 100644
+--- a/drivers/net/ethernet/huawei/hinic/hinic_port.c
++++ b/drivers/net/ethernet/huawei/hinic/hinic_port.c
+@@ -469,7 +469,7 @@ int hinic_set_vlan_fliter(struct hinic_dev *nic_dev, u32 en)
+ 		err = HINIC_MGMT_CMD_UNSUPPORTED;
+ 	} else if (err || !out_size || vlan_filter.status) {
+ 		dev_err(&pdev->dev,
+-			"Failed to set vlan fliter, err: %d, status: 0x%x, out size: 0x%x\n",
++			"Failed to set vlan filter, err: %d, status: 0x%x, out size: 0x%x\n",
+ 			err, vlan_filter.status, out_size);
+ 		err = -EINVAL;
+ 	}
+-- 
+2.53.0
 
-AFAICS, freezer_change_state() and cgroup_get_tree(), through
-cgroup_get_live(), call it without either lock.
-
-...
-> +	WRITE_ONCE(cgrp->self.flags, cgrp->self.flags & ~CSS_ONLINE);
-
-and this can stay a plain store.
-
-Thanks.
-
---
-tejun
