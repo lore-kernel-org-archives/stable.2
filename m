@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796742866;
-	b=IDiJ1SI+vdmiCcViOKLWLmhTAXjxAOa1Q41Sk6b88LHmfVmv1X+NR3l0FQ+MIlrvm+mg
-	 cfX6nxMOau35z4GvJ7MmdMokgEhoF/IK/bVEex3sJYsJyFQcqUKkXq0bPhvPR7VqR4fgl
-	 cPYaaor6YQS1DO8mhz8hkrcPwPbn94VhWaFw/JfO9apNjCEfvnftWIAeeVlg2tSX0JEEv
-	 XIMbJ+rYoG4ZGbAxEg4fQInItSIQhJueLQTuCAt+foGejEM52UqwrJEZ5NwclCQ0aYntI
-	 SB0ylZXRp05WcC1GUUmG+MBmb6oM6MmgSvvzNN34NzMGdVkNe228fHCsksTnq2u7p0Q==
+	b=C74d4J9ubEI0i4790vR8H059bLlsIVqQAOs9x1j2J6QrWTfR04oV2zHAZ41dDZ+jDoP3
+	 QxrFEByufn1fiQAdqGtYwJlECkHFkMi+75B8ThX/Rbi7zjFkf5N4nIjznMTUEnyEp81Vr
+	 AC6xAd6fvxTXm0Qaa33MPYABmVklihSzEw5uAr1KoC86hcD3iFtPPdLNc+2WobCRnsHXr
+	 qDuga8wNp8ooeJ9O0GORsBiMSfIkD9l4r0pNpAv5belBjN/jZ4JOfxd0kaJean6UegDaY
+	 8+DNOHgSn+CSWYZzqZdoQm/mN8bhdl4+/DpuMzMjAiXrgc7XHBeSZaBQzzRZDIDIXng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796742866;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7R9fWymOyuRXH96ug9xK6VGaoNMOd+NwjSUrLrYoq6k=;
-	b=lSD0ExxPerUYiFRag1Ed4iefob116k5lh7YMCC7UB3ZtzfGxYM8w8Wxe/bnXZCcHf2St
-	 Fj14aF89MaOXMa3UPLc7im8v5WiWp49Nm4oGYJPU2BJZzs7gmsHd1hj5Z2McaI0akfN7x
-	 BHHuawvixF7YSc4Vm7i49W9R5LzIJS6Dc88SQdEEghhgdSbPuO2wWNshIkxqtCwebtait
-	 YAq75nbmguWyfsccGtaBKF1hkhrvXNouV//HPVLGknpkmP86hs1Cywoqov9KC+PHO0WnS
-	 F00mbCGKKI9+7JIO2LZuh9e/oUI0rQ0K/QT7GPCqWb5FOZdb1Cg0F3xaM6IQx8hfmrA==
+	bh=nXoNm+UeXRktIAuaW/wnA85tJFnlOd+vUmExbXca5Ec=;
+	b=ZuR6WICu1BkSOOgxYbLQecCfmzvcPlAQl7f4XASTHAMTytvJwpEudE21JT79OWXj3unY
+	 0uoLcnO9CoExhFHUf4lfIklEZXYOIWUr2CFZcMSgRvT52S+MRSgWo8uK37rXfqGf3J0qH
+	 qPdjVxtyjPrudhe8bQDxrDRLXaQodg5XknAlZCah55QRRkG+texv6lPXS98FwNT9XzTu0
+	 nde0JGhjjfVPf3g2LVLsp2lfg0pqrYHXXhngSMJLYEV/eL3COpiJ2yr4ct+WUDLCrmcEU
+	 FjL4UsNwok6Q6TgVJx3pBfRSVeRMCqSW2ZiL3/D6uZbWNR5XF4Uo3KTz+uT9MKsPblA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqUZXrZK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FkZqnIJw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25B16606A33A
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:14:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3261606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 15:14:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqUZXrZK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51EE01F0092B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FkZqnIJw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D0A31F00A06;
 	Tue,  8 Dec 2026 15:14:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742865;
-	bh=7R9fWymOyuRXH96ug9xK6VGaoNMOd+NwjSUrLrYoq6k=;
+	s=k20260515; t=1796742866;
+	bh=nXoNm+UeXRktIAuaW/wnA85tJFnlOd+vUmExbXca5Ec=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XqUZXrZK69ySa6wzkVUR0/GclQoMGWPNiANgsNrlnSOT5Ug+pWpejxd1QduhWxMZp
-	 mdefzEZ2IKSH1EcyghYhNL7klV1KcsQeTts5gcl8kIycozB0KYV4Y1Vw6UYfjo6FPL
-	 BI2X0CWzRGbm/dl4CYXYMqLIBF/bOfv0VMYNy2zwV9/zbVWkjnuiOpbGBFOOzW7DEP
-	 5+XHb9koP4x4d7w3u5PBZk4LMpjHvPIL3OZUOgD2LoLuRPoaIhgKm+DKxq0bsdZ4xU
-	 Qfm4E20ofPxQy4vpd306Xywf1QSQE6/+goJu9KGTHcrYrFEFj+PDLZdzBdL1uaFlV7
-	 EacFaNnqRB4mA==
+	b=FkZqnIJwnx2x+5XENmXsuSEI8Ccy7IHnQf4qvH9pU9GDvHfq6c3AlIFJjNUep0pXy
+	 N2l6/IrRG8OGg5/jx22x9CJ+7ZWHm1EnJyvUoRdRCWAYEPwmrlZZI4JfkeGEA1Fquo
+	 nG/3XCHhsFaYco749ZsKmguJk87kEP1SiZylgzETkRAq9VLLuyIVXNOZjmzewRJQ2/
+	 EnCKclVtNLffAEyNsJz1hq50B0Ndc7y0MUBDRIy8h8dmiISClK2j4h47+CKgj1EcCc
+	 x9YE39uH2i2/q3/bVIIG9swzgxbXo0J9cxJ7erlbMu5FsuqAjnDwqC0E/OpEbhikY5
+	 dqU/b0qGyih4g==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Breno Leitao <leitao@debian.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 1/2] tools/bootconfig: Consolidate xbc_init() to error message wrapper
-Date: Tue,  8 Dec 2026 10:14:23 -0500
-Message-ID: <20261208151418.2545970-1-sashal@kernel.org>
+Subject: [PATCH 7.3.y 2/2] bootconfig: Exclude alignment padding from bootconfig max size
+Date: Tue,  8 Dec 2026 10:14:24 -0500
+Message-ID: <20261208151418.2545970-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120722-lapel-smugness-459f@gregkh>
+In-Reply-To: <20261208151418.2545970-1-sashal@kernel.org>
 References: <2026120722-lapel-smugness-459f@gregkh>
+ <20261208151418.2545970-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,170 +64,217 @@ Content-Transfer-Encoding: 8bit
 
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 
-[ Upstream commit 78715511921cc8f331a2de79655f9850a71ae48c ]
+[ Upstream commit a89ca0d6e5c03f1b9fcd076fa0cef2c2505b6aab ]
 
-Use init_xbc_with_error() for all bootconfig initialization in the
-bootconfig tool instead of showing errors in different way.
+When attaching a bootconfig to an initrd image, apply_xbc() appends 0-3
+null padding bytes to align the total image size to 4 bytes and includes
+those padding bytes in the footer size field. As documented in
+Documentation/admin-guide/bootconfig.rst, the maximum bootconfig size
+(XBC_DATA_MAX, 32767 bytes including the terminal null) is not supposed
+to include these padding null characters.
 
-This simplifies the code logic and make it easy to maintain.
+However, both load_xbc_from_initrd() in tools/bootconfig and
+get_boot_config_from_initrd() / xbc_init() in the kernel check the raw
+footer size directly against XBC_DATA_MAX. As a result, a valid
+32766-byte config (size = 32767 with the terminal null) gets a footer
+size of 32768..32770 when alignment padding is added, and is rejected
+with "bootconfig size is too big" depending on the initrd size.
 
-Link: https://lore.kernel.org/all/178913599508.248794.10388592925402087434.stgit@devnote2/
+Define XBC_DATA_MAX_PADDED (XBC_DATA_MAX + BOOTCONFIG_ALIGN - 1) for the
+raw trailer size check, and add xbc_exclude_padding() to strip up to
+BOOTCONFIG_ALIGN - 1 trailing null padding bytes (keeping the terminal
+null byte) before checking the unpadded bootconfig size against
+XBC_DATA_MAX and passing it to xbc_init(). Keep using the raw footer
+size when truncating or trimming the initrd so that both the bootconfig
+and its alignment padding are removed.
 
+Also expand test-bootconfig.sh to verify applying, reading back, and
+deleting a maximum-size bootconfig across all 4 alignment paddings.
+
+Link: https://lore.kernel.org/all/179495925054.237695.2777053796977822521.stgit@devnote2/
+
+Fixes: e1cef2d4c379 ("tools/bootconfig: Align the bootconfig applied initrd image size to 4")
+Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Stable-dep-of: a89ca0d6e5c0 ("bootconfig: Exclude alignment padding from bootconfig max size")
+Reviewed-by: Breno Leitao <leitao@debian.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/bootconfig/main.c | 100 +++++++++++++++++-----------------------
- 1 file changed, 43 insertions(+), 57 deletions(-)
+ include/linux/bootconfig.h          | 24 ++++++++++++++++++++++++
+ init/main.c                         | 23 +++++++++++++++--------
+ tools/bootconfig/main.c             | 14 ++++++++++----
+ tools/bootconfig/test-bootconfig.sh | 17 +++++++++++++++--
+ 4 files changed, 64 insertions(+), 14 deletions(-)
 
+diff --git a/include/linux/bootconfig.h b/include/linux/bootconfig.h
+index deda507500da2..3cb7386e6955d 100644
+--- a/include/linux/bootconfig.h
++++ b/include/linux/bootconfig.h
+@@ -59,6 +59,30 @@ struct xbc_node {
+ #define XBC_VALUE	(1 << 15)
+ /* Maximum size of boot config is 32KB - 1 */
+ #define XBC_DATA_MAX	(XBC_VALUE - 1)
++/* Maximum size of padded boot config in initrd trailer */
++#define XBC_DATA_MAX_PADDED	(XBC_DATA_MAX + BOOTCONFIG_ALIGN - 1)
++
++/**
++ * xbc_exclude_padding() - Exclude trailing null padding bytes from size
++ * @data: Bootconfig data (including padding).
++ * @size: The size of @data from the bootconfig footer.
++ *
++ * Exclude up to BOOTCONFIG_ALIGN - 1 trailing null padding bytes while
++ * keeping the terminal null byte of the bootconfig data, and return the
++ * unpadded bootconfig size.
++ */
++static inline __init uint32_t xbc_exclude_padding(const char *data, uint32_t size)
++{
++	int i;
++
++	for (i = 0; i < BOOTCONFIG_ALIGN - 1; i++) {
++		if (size <= 1 || data[size - 1] != '\0' || data[size - 2] != '\0')
++			break;
++		size--;
++	}
++
++	return size;
++}
+ 
+ #define XBC_NODE_MAX	8192
+ #define XBC_KEYLEN_MAX	256
+diff --git a/init/main.c b/init/main.c
+index ed258c5257a7d..cd994b674fbbc 100644
+--- a/init/main.c
++++ b/init/main.c
+@@ -272,7 +272,7 @@ early_param("loglevel", loglevel);
+ #ifdef CONFIG_BLK_DEV_INITRD
+ static void * __init get_boot_config_from_initrd(size_t *_size)
+ {
+-	u32 size, csum;
++	u32 size, raw_size, csum;
+ 	char *data;
+ 	u8 *hdr;
+ 	int i;
+@@ -298,24 +298,31 @@ static void * __init get_boot_config_from_initrd(size_t *_size)
+ 	if ((unsigned long)hdr < initrd_start)
+ 		return NULL;
+ 
+-	size = get_unaligned_le32(hdr);
++	raw_size = get_unaligned_le32(hdr);
+ 	csum = get_unaligned_le32(hdr + 4);
+ 
+-	if (size > XBC_DATA_MAX) {
++	if (raw_size > XBC_DATA_MAX_PADDED) {
+ 		pr_err("bootconfig size %u is greater than max size %d\n",
+-			size, XBC_DATA_MAX);
++			raw_size, XBC_DATA_MAX);
+ 		return NULL;
+ 	}
+ 
+-	if (size > ((unsigned long)hdr - initrd_start)) {
++	if (raw_size > ((unsigned long)hdr - initrd_start)) {
+ 		pr_err("bootconfig size %u is greater than initrd size %lu\n",
+-			size, initrd_end - initrd_start);
++			raw_size, initrd_end - initrd_start);
+ 		return NULL;
+ 	}
+ 
+-	data = ((void *)hdr) - size;
++	data = ((void *)hdr) - raw_size;
++
++	size = xbc_exclude_padding(data, raw_size);
++	if (size > XBC_DATA_MAX) {
++		pr_err("bootconfig size %u is greater than max size %d\n",
++			size, XBC_DATA_MAX);
++		return NULL;
++	}
+ 
+-	if (xbc_calc_checksum(data, size) != csum) {
++	if (xbc_calc_checksum(data, raw_size) != csum) {
+ 		pr_err("bootconfig checksum failed\n");
+ 		return NULL;
+ 	}
 diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-index 8e0f92329ce25..c827a48125859 100644
+index c827a48125859..64fd49ab757c2 100644
 --- a/tools/bootconfig/main.c
 +++ b/tools/bootconfig/main.c
-@@ -21,6 +21,39 @@
- #define BOOTCONFIG_FOOTER_SIZE	\
- 	(sizeof(uint32_t) * 2 + BOOTCONFIG_MAGIC_LEN)
- 
-+static void show_xbc_error(const char *data, const char *msg, int pos)
-+{
-+	int lin = 1, col, i;
-+
-+	if (pos < 0) {
-+		pr_err("Error: %s.\n", msg);
-+		return;
-+	}
-+
-+	/* Note that pos starts from 0 but lin and col should start from 1. */
-+	col = pos + 1;
-+	for (i = 0; i < pos; i++) {
-+		if (data[i] == '\n') {
-+			lin++;
-+			col = pos - i;
-+		}
-+	}
-+	pr_err("Parse Error: %s at %d:%d\n", msg, lin, col);
-+
-+}
-+
-+static int init_xbc_with_error(char *buf, int len)
-+{
-+	const char *msg;
-+	int ret, pos;
-+
-+	ret = xbc_init(buf, len, &msg, &pos);
-+	if (ret < 0)
-+		show_xbc_error(buf, msg, pos);
-+
-+	return ret;
-+}
-+
- static int xbc_show_value(struct xbc_node *node, bool semicolon)
+@@ -188,7 +188,7 @@ static int load_xbc_fd(int fd, char **buf, int size)
  {
- 	const char *val, *eol;
-@@ -216,7 +249,6 @@ static int load_xbc_from_initrd(int fd, char **buf)
  	int ret;
- 	uint32_t size = 0, csum = 0, rcsum;
+ 
+-	if (size < 0 || size > XBC_DATA_MAX)
++	if (size < 0 || size > XBC_DATA_MAX_PADDED)
+ 		return -EINVAL;
+ 
+ 	*buf = malloc(size + 1);
+@@ -247,7 +247,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
+ {
+ 	struct stat stat;
+ 	int ret;
+-	uint32_t size = 0, csum = 0, rcsum;
++	uint32_t size = 0, data_size, csum = 0, rcsum;
  	char magic[BOOTCONFIG_MAGIC_LEN];
--	const char *msg;
  
  	ret = fstat(fd, &stat);
+@@ -279,7 +279,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
+ 	csum = le32toh(csum);
+ 
+ 	/* Wrong size error  */
+-	if (size > XBC_DATA_MAX ||
++	if (size > XBC_DATA_MAX_PADDED ||
+ 	    size > stat.st_size - BOOTCONFIG_FOOTER_SIZE) {
+ 		pr_err("bootconfig size is too big\n");
+ 		return -E2BIG;
+@@ -293,6 +293,12 @@ static int load_xbc_from_initrd(int fd, char **buf)
  	if (ret < 0)
-@@ -268,52 +300,9 @@ static int load_xbc_from_initrd(int fd, char **buf)
+ 		return ret;
+ 
++	data_size = xbc_exclude_padding(*buf, size);
++	if (data_size > XBC_DATA_MAX) {
++		pr_err("bootconfig size is too big\n");
++		return -E2BIG;
++	}
++
+ 	/* Wrong Checksum */
+ 	rcsum = xbc_calc_checksum(*buf, size);
+ 	if (csum != rcsum) {
+@@ -300,7 +306,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
  		return -EINVAL;
  	}
  
--	ret = xbc_init(*buf, size, &msg, NULL);
--	/* Wrong data */
--	if (ret < 0) {
--		pr_err("parse error: %s.\n", msg);
--		return ret;
--	}
--
--	return size;
--}
--
--static void show_xbc_error(const char *data, const char *msg, int pos)
--{
--	int lin = 1, col, i;
--
--	if (pos < 0) {
--		pr_err("Error: %s.\n", msg);
--		return;
--	}
--
--	/* Note that pos starts from 0 but lin and col should start from 1. */
--	col = pos + 1;
--	for (i = 0; i < pos; i++) {
--		if (data[i] == '\n') {
--			lin++;
--			col = pos - i;
--		}
--	}
--	pr_err("Parse Error: %s at %d:%d\n", msg, lin, col);
-+	ret = init_xbc_with_error(*buf, size);
+-	ret = init_xbc_with_error(*buf, size);
++	ret = init_xbc_with_error(*buf, data_size);
  
--}
--
--static int init_xbc_with_error(char *buf, int len)
--{
--	char *copy = strdup(buf);
--	const char *msg;
--	int ret, pos;
--
--	if (!copy)
--		return -ENOMEM;
--
--	ret = xbc_init(buf, len, &msg, &pos);
--	if (ret < 0)
--		show_xbc_error(copy, msg, pos);
--	free(copy);
--
--	return ret;
-+	return ret < 0 ? ret : size;
+ 	return ret < 0 ? ret : size;
  }
+diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
+index 26cfef5d2b311..a1a03942f4138 100755
+--- a/tools/bootconfig/test-bootconfig.sh
++++ b/tools/bootconfig/test-bootconfig.sh
+@@ -108,10 +108,23 @@ dd if=/dev/urandom bs=768 count=32 | base64 -w0 >> $TEMPCONF
+ printf "\"\n" >> $TEMPCONF
+ xfail $BOOTCONF -a $TEMPCONF $INITRD
  
- static int show_xbc_kernel_cmdline(void)
-@@ -442,9 +431,8 @@ static int apply_xbc(const char *path, const char *xbc_path)
- 	char *buf, *data;
- 	size_t total_size;
- 	struct stat stat;
--	const char *msg;
- 	uint32_t size, csum;
--	int pos, pad;
-+	int pad;
- 	int ret, fd;
- 
- 	ret = load_xbc_file(xbc_path, &buf);
-@@ -455,6 +443,13 @@ static int apply_xbc(const char *path, const char *xbc_path)
- 	size = strlen(buf) + 1;
- 	csum = xbc_calc_checksum(buf, size);
- 
-+	/* Verify the data format */
-+	ret = init_xbc_with_error(buf, size);
-+	if (ret < 0) {
-+		free(buf);
-+		return ret;
-+	}
++dd if=$TEMPCONF of=$OUTFILE bs=1 count=32765
++cp $OUTFILE $TEMPCONF
++printf "\"\n" >> $TEMPCONF	# 32767 bytes + terminal ('\0') = 32768 (> max)
++xfail $BOOTCONF -a $TEMPCONF $INITRD
 +
- 	/* Backup the bootconfig data */
- 	data = calloc(size + BOOTCONFIG_ALIGN + BOOTCONFIG_FOOTER_SIZE, 1);
- 	if (!data) {
-@@ -463,15 +458,6 @@ static int apply_xbc(const char *path, const char *xbc_path)
- 	}
- 	memcpy(data, buf, size);
+ dd if=$TEMPCONF of=$OUTFILE bs=1 count=32764
+ cp $OUTFILE $TEMPCONF
+-printf "\"\n" >> $TEMPCONF	# add 2 bytes + terminal ('\"\n\0')
+-xpass $BOOTCONF -a $TEMPCONF $INITRD
++printf "\"\n" >> $TEMPCONF	# add 2 bytes + terminal ('\"\n\0') = 32767
++# Test max size across all 4 alignment paddings (0..3 bytes)
++for sz in 4096 4097 4098 4099; do
++  dd if=/dev/zero of=$INITRD bs=1 count=$sz 2>/dev/null
++  xpass $BOOTCONF -a $TEMPCONF $INITRD
++  $BOOTCONF -l $INITRD > $OUTFILE
++  xpass cmp $TEMPCONF $OUTFILE
++  xpass $BOOTCONF -d $INITRD
++  xpass test $(wc -c < $INITRD) -eq $sz
++done
  
--	/* Check the data format */
--	ret = xbc_init(buf, size, &msg, &pos);
--	if (ret < 0) {
--		show_xbc_error(data, msg, pos);
--		free(data);
--		free(buf);
--
--		return ret;
--	}
- 	printf("Apply %s to %s\n", xbc_path, path);
- 	xbc_get_info(&ret, NULL);
- 	printf("\tNumber of nodes: %d\n", ret);
+ echo "Adding same-key values"
+ cat > $TEMPCONF << EOF
 -- 
 2.53.0
 
