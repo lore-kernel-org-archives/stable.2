@@ -1,49 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753550;
-	b=3MCopfwRuxJEpl8nfSZxDj1aXkSQ76Lnrc0sII4AdbXHV4mkIQjjeGbpuWuMESQWOj49
-	 iOkNWbzoVk/VdJGv59TpKcB/BRFnRKKU6sFz85tDazqNF26Anfrv7EH2VsyE+Pb7dWd8G
-	 aDbtXJRwLQdFwwH8rE0kmJOjqoPW2BYmlrw+4qUBMBMDCe8cpizkLelZ6RLC+tzs4C5Lg
-	 /ung1qdPhMqJBl7XIDAK5UxhjL6otT1Y9H3hOh47eosXIxdH+PjfVw6enbUnXqx0mz3Wh
-	 DEy27XsffHIYK5FiT4PMYSpe37mPBAWGP/HwXgzwdOnFKBYXFhQ+7/1AQwsJTbOeGUA==
+	t=1796753781;
+	b=hd2IBbmTV98KB3lJXvoWKUgUZl3yf4f+flpyX3kBO5+vdu1g443C9FOof/fUdNbic1wX
+	 XGdyINKf9NbegIYBC+81cLSavNW6GdZwKm97E/YEpC500dz8nAWWZKmCE61DN5wp0x3cN
+	 yEmDuoJ793161KJP8cEs4+6KkGy1hs32iWrL8WxAR1loBmXULK6dc9urRSB3wMTXaxoVU
+	 xXY9doqN+5TRIrbrW4R8QOH4WwT9Wzkf2ymWEcta/iLDw9+fiO5SwYN8wLJyuluD8JC0c
+	 c5CayBoRXYKUo+++wMz7wvfnIDKh2m7tDCrN+TCpeLRClSfcdC4cZDv1Al5Z/2oqKog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753550;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=wNCUuPfks5CZI4t46T9jybDCzvYAQGO495LdBTrYMc8=;
-	b=tqOQKwv/bpKRRmP/9x9e3FYP/dVTAX/HxJ/kEi9YVWMH4wM76W7lxxm2U+Qka4G1toT6
-	 BC7qq4eUvBzxXp1j3dyIOQKFy2nzJ1kBFkUmhXBd8VRdunUwzxzYVrfQpbOcjS6rvvxcQ
-	 mhCoZURzD3fK913uPuaW81aMeMB3p7zITZPnXzw3MRARGBf9mACSVGxEZB84iPkxm6mK5
-	 Bndoujmn1hFI5XTpgU6fymHeQTyOXKFoPUVDrUTN+raQTvqPI7EreR4fJJT4Uw4VRcfsR
-	 vOAFGl3XxxAZevg3QVj3iQjJOPLEp9in4SE47ALSj9s+SqM4NuWEiJyf+LEMZwBODCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753781;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=7w8CQ3orTxYtX/wPkagnAYd6NRq9iIz5BEOd+g4stH0=;
+	b=dtxLiOAQ9BUccOq4XbS68j6trJDB55eZkFI4/pwSlCGsUcPK4zSqy0KGKaXlurTe7YUU
+	 Zj2oXz82QB65CGQuGO38Ab1tm6MsJDzcwy/xHFqxS4UtOaqajRF2t6kEDNchl36r6IbMO
+	 boRBg1SYjW9u8TLJjRQTCBIfCwkn0XweiNVDNWOzGCdfLk8E0298qU55we3u3KuFedRJp
+	 xsJABhRAfLDi66bCZcCEDBj9LVvbI9CvqX2ZVLGL2nn4jWixo63xfEzcfbMvlm86aXO8P
+	 sgQBfECrOFLhwB2B1m93g1L5PKVVctG5ZF8CNvZAG36AQ2WvqnVMPfziBeb4iMPCAbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUcqq+Jj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlzi8a+Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E63A606A334;
-	Tue,  8 Dec 2026 18:12:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39B29606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:16:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUcqq+Jj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27E7B1F00A06;
-	Tue,  8 Dec 2026 18:12:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlzi8a+Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 397451F0092B;
+	Tue,  8 Dec 2026 18:16:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796753550;
-	bh=wNCUuPfks5CZI4t46T9jybDCzvYAQGO495LdBTrYMc8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=XUcqq+JjtvmPJ9WxUfzgq9SFUkFTnBS1PhjNIgqeRcD2fHzFvsNfpc/cp6YwuWNff
-	 eTwbmMal/Ze2nzcZRpsnvExgsNnlugJrx22YlHadbdVwaf6nqpd5jaoW2/VbNHoPjm
-	 DEvG4Ut8KU598ZUOjPCCSF2tYnyQ5IbeG2zWarUlOFBphyVvB83QolehDof/PNMpdt
-	 97wkKnlL4bM6oEruJgHESdmKMlUrpB4tJZ5oDvFqzw9Oh7Qk7iC28rSNxEsmq4HwtN
-	 F3XpPXZYEiaFqmRO06B1oPOCLsL4vwW9ARn2E90pavkzdxtcpLRWgOfQZ/IkPDr1Mo
-	 +NV9xVXobx00w==
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Date: Tue, 08 Dec 2026 19:12:03 +0100
-Subject: [PATCH 3/4] mm, page_alloc: honour PF_MEMALLOC_PIN in
- alloc_contig_frozen_pages()
+	s=k20260515; t=1796753780;
+	bh=7w8CQ3orTxYtX/wPkagnAYd6NRq9iIz5BEOd+g4stH0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=mlzi8a+QM7TkSuAwzVV0QwosQPe0WhtshGpQbYv524EiDMmgEDLEXc923iKRR9M2d
+	 jCmxNYd1sC5fCWo+NpJAMhIpz6wQpwwH2Qs5lPJOF8onnGcZnM1SZoT6HD70p4kYqh
+	 ebvIi6/bWVfZ4wS2BU3wHi/imc38pmZQ9wE5EwRfz1wgBISIc8Me8SbXU6OP77MgAI
+	 KmpcwKRXinXfCNrchGqZXTk3YGE2vhvN60BZBsa8GsyyNrrBCsvz1tPl7mj6MXtPSI
+	 eFsGKIM+o7d8sx5DVan35e9IUtcvIlJjGLUaQRbhNpXfj1Y6ObmmBberCPqFTw7MOP
+	 OuEqw07wt1A1Q==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y 1/2] ipv4: use check_net()
+Date: Tue,  8 Dec 2026 13:16:17 -0500
+Message-ID: <20261208181609.3325209-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120820-heroism-resupply-5e7e@gregkh>
+References: <2026120820-heroism-resupply-5e7e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,70 +59,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-page_alloc-sashiko-fixes-v1-3-ee7f3bb197d4@kernel.org>
-References: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
-In-Reply-To: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
-To: Alexander Lobakin <alobakin@pm.me>, 
- Mel Gorman <mgorman@techsingularity.net>, 
- "David Hildenbrand (Red Hat)" <david@kernel.org>, 
- David Rientjes <rientjes@google.com>, Gregory Price <gourry@gourry.net>, 
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Shakeel Butt <shakeel.butt@linux.dev>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Usama Arif <usamaarif642@gmail.com>
-Cc: "Harry Yoo (Meta)" <harry@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, 
- Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
-With ZONE_MOVABLE, gigantic HugeTLB overcommit, and the
-vm.movable_gigantic_pages sysctl enabled,
-alloc_contig_frozen_pages_noprof() in mm/page_alloc.c ignores
-PF_MEMALLOC_PIN during zone selection when faulting in a gigantic HugeTLB
-mapping under FOLL_LONGTERM.
+From: Christian Brauner <brauner@kernel.org>
 
-This can lead to allocation from ZONE_MOVABLE and later fail
-folio_is_longterm_pinnable(). GUP would then try to migrate the folio,
-but alloc_migrate_hugetlb_folio() does not support gigantic hstates, so
-the pin can fail with -ENOMEM, even if contiguous pinnable memory is
-available in ZONE_NORMAL.
+[ Upstream commit f12021e68a13f4f867b8d55212254f1f83f75e00 ]
 
-Fix this by applying current_gfp_context() before gfp_zone().
+Don't directly acess the namespace count. There's even a dedicated
+helper for this.
 
-Fixes: 9e80e66ddaf7 ("mm, hugetlb: implement movable_gigantic_pages sysctl")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-f06466c2-0ceb-47c6-8d67-87e94eb01b8b
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Christian Brauner <brauner@kernel.org>
+Stable-dep-of: 780a1d2de86a ("inet: reject unhashed sockets during timewait purge")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/page_alloc.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/ipv4/inet_timewait_sock.c | 4 ++--
+ net/ipv4/tcp_metrics.c        | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 79c236636ca7..b4db0bf7792e 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -7566,11 +7566,11 @@ struct page *alloc_contig_frozen_pages_noprof(unsigned long nr_pages,
- 	struct zoneref *z;
- 	bool skip_hugetlb = true;
- 	bool skipped_hugetlb = false;
-+	enum zone_type highest_zoneidx = gfp_zone(current_gfp_context(gfp_mask));
+diff --git a/net/ipv4/inet_timewait_sock.c b/net/ipv4/inet_timewait_sock.c
+index 0bc921ccb9986..b4aa6fcea0313 100644
+--- a/net/ipv4/inet_timewait_sock.c
++++ b/net/ipv4/inet_timewait_sock.c
+@@ -323,13 +323,13 @@ void inet_twsk_purge(struct inet_hashinfo *hashinfo)
+ 					     TCPF_NEW_SYN_RECV))
+ 				continue;
  
- retry:
- 	zonelist = node_zonelist(nid, gfp_mask);
--	for_each_zone_zonelist_nodemask(zone, z, zonelist,
--					gfp_zone(gfp_mask), nodemask) {
-+	for_each_zone_zonelist_nodemask(zone, z, zonelist, highest_zoneidx, nodemask) {
- 		spin_lock_irqsave(&zone->lock, flags);
+-			if (refcount_read(&sock_net(sk)->ns.count))
++			if (check_net(sock_net(sk)))
+ 				continue;
  
- 		pfn = ALIGN(zone->zone_start_pfn, nr_pages);
-
+ 			if (unlikely(!refcount_inc_not_zero_acquire(&sk->sk_refcnt)))
+ 				continue;
+ 
+-			if (refcount_read(&sock_net(sk)->ns.count)) {
++			if (check_net(sock_net(sk))) {
+ 				sock_gen_put(sk);
+ 				goto restart;
+ 			}
+diff --git a/net/ipv4/tcp_metrics.c b/net/ipv4/tcp_metrics.c
+index 52bbbd3f83bfd..2e71788047dd9 100644
+--- a/net/ipv4/tcp_metrics.c
++++ b/net/ipv4/tcp_metrics.c
+@@ -925,7 +925,7 @@ static void tcp_metrics_flush_all(struct net *net)
+ 		spin_lock_bh(&tcp_metrics_lock);
+ 		for (tm = deref_locked(*pp); tm; tm = deref_locked(*pp)) {
+ 			match = net ? net_eq(tm_net(tm), net) :
+-				!refcount_read(&tm_net(tm)->ns.count);
++				!check_net(tm_net(tm));
+ 			if (match) {
+ 				rcu_assign_pointer(*pp, tm->tcpm_next);
+ 				kfree_rcu(tm, rcu_head);
 -- 
-2.56.1
+2.53.0
 
