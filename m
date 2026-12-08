@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746656;
-	b=vTk9tVjIp1EOlfKVH6oxh42JDP1oVVxvd/zdNStUq/6vAgmR23tMDQv7bIDlrTsd7LXL
-	 Wnyo0RK0OskVdu5qFyhycGAepNpXTb+3wfHsPUH8+ykutv3rFxmNUqOKz/5W3Jfu3q40H
-	 MXs/CcypKCo+57YXC6eUlBWAA2cQ/wRndD4SprfGozZyQaq5jn0+BHtlS+XH60ANnSsMu
-	 rofve1JioDFa3GzUwhsMQHq2yOBIyFmOz95mcVeDDaOnfUPRSaustB9ShivBUoYFCzQBy
-	 qLZF3hcyHTMUKIHIZ7G6na7a0fwXUeSkbuGsY3dzloTqJ8XvlfavHtTko7oEO4ivvVA==
+	t=1796746657;
+	b=vM8CgeFuth8mVWTCBjOyHs/N/qClD1s123wpdmLQSMFM5JBdW+2JXQUoijoB/+7SxojD
+	 8wQlgTZ69qkcKZ/nXQNiBYpSOGH6WbNmvT5FeVJ60f+drAZ0SGwWnEvodxnjxR0NRoyb2
+	 TVlmF526i2ggmA4+rFi5YIu+K1J3fyJoD0Vd+BuKffxjwU+O32zPgwUWVWNlGA1V60aOE
+	 zZl0gUpKs6dq+xIa/grXCQOy4wZYuE8+2weJaZxxcVKBPDs0g6wdzbTs9+9EqhBmUbN3V
+	 Tn9HoUtB9rovElt82wUv6hOobVNij4JLIFN3Eoj2SKTUQabcirNl0M3/QDTgPaJ71Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746657;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Zs169OZm4DzYfOV2i1m8r42M+J2OVMCdF2SA5otg7m8=;
-	b=tPNhmNH1DGTT2o/7WlImGvo8HeG7OpnTbIq+13fFLVYW4Pl4LJwlbs0dDj6Qb1liKfY/
-	 hEepCOzNku+4yi+uQ2tT/KPfrukU2yw4S5G5aT7OchFfC2k58W2nJfR/PFAPRa+UzGC5T
-	 JOHz9VZhLTNMIKLLhj6CwSOgHfcI/ihF1JTNEZC0qIAbP1Zn8XC0vmGr0QXBOUWqiHbRn
-	 7mOCUNmRabGkgqTANwv17QdzSHG+09rOL86DBzxlu9BGHdKZ9Th2hCMFfcAYcqgRp1sEd
-	 ifgK5Mgbiz2zNjlVS9rg75g01SkD+ufJHutBrN3iF0unDqAFk+RKoxy4JjeiOQPK80w==
+	bh=dneG0z1KyL7a7XtHpg9z4DUy8B3+tUHKT9B7UXGcHZo=;
+	b=uB1mah8T0hDmc4uW76rsRbGiPLQlJmp4IRlszJEsbS4AKguUGLzY4bHNPmkkk+hkaoMS
+	 FCYlftFrSRl1deHKJVXTF/RvF8KG8QFPUhl6WjsGhTQm0+1qS5NmFp/cf8bZtfKaw/Q26
+	 Lpv42FoNA5Rfc/krCwbozB9Nl4dPMGIN+jG/XTvfSxjI32n7XysHF6779lSmtLtRVfRcB
+	 wWrTxvNBlV6tma5dgC2WlhOuPo5T4yu3edoH9tfXECxKfyqLabsT8Sw8EqfnRQ34xFWVU
+	 lfpxCsGg6wqnsfsriSRX199kf/ND9ctUFl4KKtIqc7Uq46r/IRDq2xCPPVh3+YGLvMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ds+1EVmV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+UlpqVB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94869606A333
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:17:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9455606A330
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ds+1EVmV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61951F00936;
-	Tue,  8 Dec 2026 16:17:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+UlpqVB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0D6C1F0092B;
+	Tue,  8 Dec 2026 16:17:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796746656;
-	bh=Zs169OZm4DzYfOV2i1m8r42M+J2OVMCdF2SA5otg7m8=;
+	s=k20260515; t=1796746657;
+	bh=dneG0z1KyL7a7XtHpg9z4DUy8B3+tUHKT9B7UXGcHZo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ds+1EVmViTQKpVZtp2GmBBAK+Esp4mxQY80kRp6fYG2vAqHdlnugkUJ5/HjBS88HQ
-	 tg3gCYWLwaP6z9H4wglPoHxcipVK0qpe2W2XNBmDx19swv/I+gDUdbKpC6kHAMOpiR
-	 w5seD2Bfa8bdGFS1Sj2rQmmYOoq2YjkKTDVbXp7qTghefrfxh8uB8U62g9Y4vNoDPB
-	 SAxB3iRwL3V2PX6CtWD4wF6f6nAbKlxhNRgLZgAZQ4PPL5QidR3O5S93lzwikPY9R0
-	 WfbanTAVNU40DuMshrdz+b7H7898qYEa6qFSNA+PLKr3mGIjUqz0c7VPMc9p6chpVr
-	 YH+ZxUMO0sa2w==
+	b=l+UlpqVBWVyPHRyQ73WNZU5kvxtev+/1Cdlo24QRTxCuufWhEECAP7hOIJ4gRnh7T
+	 2H3hLlv+wEPwRSH+tAmnSnjH+m2iay0Vj2+cYBNgiPoFGcjCu/67mVSrQvASsvjAfM
+	 QIDrjj4Uw/L+lVvO26pqXnSmfl1wHQzu5Dp2xO2iajVc3oSEYwu+5Fs/f0S6Z9QdjW
+	 79JSRK3ZLjBwvMNOq4UggpYPlyaUqGPcskIzLsRIC+tTaBz/QNWe7lUxdPwBbwVvtg
+	 GjA3xoatDxeWNWhhHzZkTb1fgRIJ4/Fft1sBpNBoUp5sDZ8203ko6nYqKrRfsy5Vb7
+	 MScIA3PMDJo5A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Christoph Hellwig <hch@lst.de>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Jens Axboe <axboe@kernel.dk>,
+Cc: Guixin Liu <kanie@linux.alibaba.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Nilay Shroff <nilay@linux.ibm.com>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 1/2] block: remove bio_add_zone_append_page
-Date: Tue,  8 Dec 2026 11:17:33 -0500
-Message-ID: <20261208161659.2782908-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y 2/2] nvmet: bound zone append to BIO_MAX_VECS segments
+Date: Tue,  8 Dec 2026 11:17:34 -0500
+Message-ID: <20261208161659.2782908-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120754-deviator-growing-f23f@gregkh>
+In-Reply-To: <20261208161659.2782908-1-sashal@kernel.org>
 References: <2026120754-deviator-growing-f23f@gregkh>
+ <20261208161659.2782908-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,139 +64,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Christoph Hellwig <hch@lst.de>
+From: Guixin Liu <kanie@linux.alibaba.com>
 
-[ Upstream commit f187b9bf1a639090893c31030ddb60f9beae23f0 ]
+[ Upstream commit 7c1b4ba4988fb8c2f28a8d3ddc92686f25c24225 ]
 
-This is only used by the nvmet zns passthrough code, which can trivially
-just use bio_add_pc_page and do the sanity check for the max zone append
-limit itself.
+nvmet_bdev_execute_zone_append() builds a single bio with req->sg_cnt
+entries. A fabric host can submit a zone append whose data length
+exceeds BIO_MAX_VECS pages, and bio_alloc() then hits the BUG() in
+biovec_slab(), killing the target. Unlike the read/write path, zone
+append cannot be split into multiple bios.
 
-All future zoned file systems should follow the btrfs lead and let the
-upper layers fill up bios unlimited by hardware constraints and split
-them to the limits in the I/O submission handler.
+The ZASL advertised to the host is derived from the backend device
+limit without accounting for this, so even a host that respects the
+advertised limit can trigger the BUG.
 
-Signed-off-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Chaitanya Kulkarni <kch@nvidia.com>
-Link: https://lore.kernel.org/r/20241030051859.280923-3-hch@lst.de
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Stable-dep-of: 7c1b4ba4988f ("nvmet: bound zone append to BIO_MAX_VECS segments")
+Cap the advertised ZASL at BIO_MAX_VECS pages, mirroring the passthru
+mdts cap, and reject commands with more segments than a single bio
+can hold with Invalid Field.
+
+Fixes: aaf2e048af27 ("nvmet: add ZBD over ZNS backend support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- block/bio.c               | 33 ---------------------------------
- drivers/nvme/target/zns.c | 21 +++++++++++++--------
- include/linux/bio.h       |  2 --
- 3 files changed, 13 insertions(+), 43 deletions(-)
+ drivers/nvme/target/zns.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/block/bio.c b/block/bio.c
-index 14aefb1905454..58ba8ce4325b7 100644
---- a/block/bio.c
-+++ b/block/bio.c
-@@ -1023,39 +1023,6 @@ int bio_add_pc_page(struct request_queue *q, struct bio *bio,
- }
- EXPORT_SYMBOL(bio_add_pc_page);
- 
--/**
-- * bio_add_zone_append_page - attempt to add page to zone-append bio
-- * @bio: destination bio
-- * @page: page to add
-- * @len: vec entry length
-- * @offset: vec entry offset
-- *
-- * Attempt to add a page to the bio_vec maplist of a bio that will be submitted
-- * for a zone-append request. This can fail for a number of reasons, such as the
-- * bio being full or the target block device is not a zoned block device or
-- * other limitations of the target block device. The target block device must
-- * allow bio's up to PAGE_SIZE, so it is always possible to add a single page
-- * to an empty bio.
-- *
-- * Returns: number of bytes added to the bio, or 0 in case of a failure.
-- */
--int bio_add_zone_append_page(struct bio *bio, struct page *page,
--			     unsigned int len, unsigned int offset)
--{
--	struct request_queue *q = bdev_get_queue(bio->bi_bdev);
--	bool same_page = false;
--
--	if (WARN_ON_ONCE(bio_op(bio) != REQ_OP_ZONE_APPEND))
--		return 0;
--
--	if (WARN_ON_ONCE(!bdev_is_zoned(bio->bi_bdev)))
--		return 0;
--
--	return bio_add_hw_page(q, bio, page, len, offset,
--			       queue_max_zone_append_sectors(q), &same_page);
--}
--EXPORT_SYMBOL_GPL(bio_add_zone_append_page);
--
- /**
-  * __bio_add_page - add page(s) to a bio in a new segment
-  * @bio: destination bio
 diff --git a/drivers/nvme/target/zns.c b/drivers/nvme/target/zns.c
-index b6613dcd40f9c..f25f53c5e6de9 100644
+index f25f53c5e6de9..3fe475b5e8f76 100644
 --- a/drivers/nvme/target/zns.c
 +++ b/drivers/nvme/target/zns.c
-@@ -559,6 +559,7 @@ void nvmet_bdev_execute_zone_append(struct nvmet_req *req)
- 	u16 status = NVME_SC_SUCCESS;
- 	unsigned int total_len = 0;
- 	struct scatterlist *sg;
-+	u32 data_len = nvmet_rw_data_len(req);
- 	struct bio *bio;
- 	int sg_cnt;
+@@ -34,7 +34,12 @@ static int validate_conv_zones_cb(struct blk_zone *z,
  
-@@ -566,6 +567,13 @@ void nvmet_bdev_execute_zone_append(struct nvmet_req *req)
+ bool nvmet_bdev_zns_enable(struct nvmet_ns *ns)
+ {
+-	u8 zasl = nvmet_zasl(bdev_max_zone_append_sectors(ns->bdev));
++	/*
++	 * Zone append is submitted as a single bio, so limit the ZASL
++	 * based on BIO_MAX_VECS as well.
++	 */
++	u8 zasl = nvmet_zasl(min_t(u32, bdev_max_zone_append_sectors(ns->bdev),
++				   BIO_MAX_VECS << PAGE_SECTORS_SHIFT));
+ 	struct gendisk *bd_disk = ns->bdev->bd_disk;
+ 	int ret;
+ 
+@@ -567,6 +572,12 @@ void nvmet_bdev_execute_zone_append(struct nvmet_req *req)
  	if (!nvmet_check_transfer_len(req, nvmet_rw_data_len(req)))
  		return;
  
-+	if (data_len >
-+	    bdev_max_zone_append_sectors(req->ns->bdev) << SECTOR_SHIFT) {
++	if (req->sg_cnt > BIO_MAX_VECS) {
 +		req->error_loc = offsetof(struct nvme_rw_command, length);
 +		status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
 +		goto out;
 +	}
 +
- 	if (!req->sg_cnt) {
- 		nvmet_req_complete(req, 0);
- 		return;
-@@ -598,20 +606,17 @@ void nvmet_bdev_execute_zone_append(struct nvmet_req *req)
- 		bio->bi_opf |= REQ_FUA;
- 
- 	for_each_sg(req->sg, sg, req->sg_cnt, sg_cnt) {
--		struct page *p = sg_page(sg);
--		unsigned int l = sg->length;
--		unsigned int o = sg->offset;
--		unsigned int ret;
-+		unsigned int len = sg->length;
- 
--		ret = bio_add_zone_append_page(bio, p, l, o);
--		if (ret != sg->length) {
-+		if (bio_add_pc_page(bdev_get_queue(bio->bi_bdev), bio,
-+				sg_page(sg), len, sg->offset) != len) {
- 			status = NVME_SC_INTERNAL;
- 			goto out_put_bio;
- 		}
--		total_len += sg->length;
-+		total_len += len;
- 	}
- 
--	if (total_len != nvmet_rw_data_len(req)) {
-+	if (total_len != data_len) {
- 		status = NVME_SC_INTERNAL | NVME_STATUS_DNR;
- 		goto out_put_bio;
- 	}
-diff --git a/include/linux/bio.h b/include/linux/bio.h
-index 089008d1d21ef..2576c3b1fa61b 100644
---- a/include/linux/bio.h
-+++ b/include/linux/bio.h
-@@ -495,8 +495,6 @@ bool __must_check bio_add_folio(struct bio *bio, struct folio *folio,
- 				size_t len, size_t off);
- extern int bio_add_pc_page(struct request_queue *, struct bio *, struct page *,
- 			   unsigned int, unsigned int);
--int bio_add_zone_append_page(struct bio *bio, struct page *page,
--			     unsigned int len, unsigned int offset);
- void __bio_add_page(struct bio *bio, struct page *page,
- 		unsigned int len, unsigned int off);
- void bio_add_folio_nofail(struct bio *bio, struct folio *folio, size_t len,
+ 	if (data_len >
+ 	    bdev_max_zone_append_sectors(req->ns->bdev) << SECTOR_SHIFT) {
+ 		req->error_loc = offsetof(struct nvme_rw_command, length);
 -- 
 2.53.0
 
