@@ -1,62 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751625;
-	b=BHynNRLtO3SOJ0fslUXU2usz3bCmNF3mmGbAgSR5XRp0n1KDovMk7VtAJ5BJl23HOnkc
-	 QkJLwKJ566o2N3PIDIq6VnKOEUbhiAlP4n6/+kru8bWW/QTCFTnIVrsfeqKxVCPgCBXKY
-	 XuXUgPHl8INLNQ3esH7eD1pK5tbZ/23OBvKEQruhU2Ts05O5KLFzHHcgrfGWkuI0xUqJp
-	 okpPH8jCFop4CHqK9fgT32Znstq3tmNG6/bP8MC7tuy80DJ/NIiZKJtkwxoJBBxDweFwY
-	 yecOVGX3gDBRFFTQ+8tmfMBrTtRv6a8KB9t7qk5VHSs6l4tOBE/GtDyYGxxw/zoaqdA==
+	t=1796751653;
+	b=Yg8FR7p9L03WjdRt0JEVX8bGucpOH184TlNjQQP7f7eRiZ08jvRbG2coaGhwtMS2DRwo
+	 3cCXjPMlWlr5CvT4aPX0Kg2zKRYhIylsDOuggs+7YEEQXmKjyldTPbLs24d1bXWvjHnXv
+	 sg3TWhx09nMYZxvl5gi56IXCnuVFOBmD/b/DRHAC8pGHn87cqo+iKH9+c9UgCnCotKspz
+	 qBeGiiqot6v+7so6mJ2NvlMhGcATT3VReqd1HCZ+H1kMj/4SV0m25cU4AQBNMz3UkiMJz
+	 ugymb3yuNQ76fBv6beqr2hqKFeJaIWzZoRuj+sMHcXRh38gKlc4/gAWg1D9GzlFSbOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751625;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bjoc0yChdaOYAUoZUf9RAnlFsx7c+WSeKJtBtIA/EYk=;
-	b=Sv1XIV3AmWAQPfRCzxbyjEhWzqmstH17k1AXFnfmuVUokeNLzWjYsOFLrx+fTS+m/X4Y
-	 JtSsyFyuEsg/s83BWJ/KlffNQpn+QaQbaojeCAWamMzN7Qi9HLZCJGNEU2Nc4e8Q73+sM
-	 00i/TI2jSVHQ+z7rsAh3AiKfcgKdO8DNLoAWrti7AKIkWbqAf9pFQaePTeD40gdskwgdn
-	 C1OY3RcnDs3QtFjwhqSCj1XZMlsOj0nbd/oC9g0Dx952t1sfSP6LuT+ZYufjr3fVcPnTm
-	 P0psNT66f3xbC5rVIz1Ud3PzS8RlvNIYJKc1XSjP+Uqb2YPXmVy7c/9MG53bOhebzTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751653;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=8H/Nkcwda6mRuGwrcHL66gH83UaZhwxhI67svf3GAnA=;
+	b=mFVkCnPqcppWnEBd+t1sFn77wXnDZKbtY4fez7Tsnalwdft+FQmLwsk1EwfV/569D3af
+	 1UWuF7N0fULkRLjzY+wgZvBJLlBKuZf8dh0MS8KyeDQ7OWPqWlGbhlhh9+K2qUi3ApKTv
+	 KvjsxCVW2rHTVDx1a2Vr20vAjTWBsrHIlDWuIb6l5DX8lmgJUiGwinxVMVGOY2t9TPFiF
+	 VghM0k8TQjMIxKE+e5D0/Ai3f1dtApyvFxdaciLJdfi65cYlPf0j91TVbp2+Vh9I272RB
+	 Dh3j0jQtsuDLuwSvM1KhPdc/1nlVvsXpH5KIA6xNnNLDwKeRq7vFhM5FB2rKTR5BdDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WubPrVlR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=RHtUfbTi;
+	arc=none smtp.remote-ip=216.40.44.16
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61B43606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:40:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E421B606A68C;
+	Tue,  8 Dec 2026 17:40:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E421B606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WubPrVlR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 253CA1F0092B;
-	Tue,  8 Dec 2026 17:40:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796751625;
-	bh=bjoc0yChdaOYAUoZUf9RAnlFsx7c+WSeKJtBtIA/EYk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WubPrVlRLkyx/cbrZXkvoU6QR0Q34bnQwaNk2ezaQBTrKy81OAed2TdsrmgY0rhUg
-	 EfHjw2cmxuGDQwi6Q5JsLzS2oQpphopBddhBijyDX1z287lqvKoT3rF/Nno+UXGGPU
-	 01Zea+8/mgobD3ubpvySwPKQiVJ7OqIaaHAhJhf2weYZ8QfOkvgxMgv+GUaL/o2Qeu
-	 uPWExCqgwyKLXHFHfodkw4FRKsmC74cg7NYR/0uL3eoQlanTwBj/0hAJgCFLqdawoB
-	 rSkpE1Qnz2RvrqQOR3+jkToc1azvEftbB0MRD4fGoug95pYj8DJMnUdz9ICPDDL2rT
-	 MXPd+s4SZSlCw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	Chris Mason <mason@kernel.org>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Barry Song <baohua@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Zi Yan <ziy@nvidia.com>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Chris Down <chris@chrisdown.name>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] mm/huge_memory: use NOFS when allocating while splitting folios
-Date: Tue,  8 Dec 2026 12:40:22 -0500
-Message-ID: <20261208173958.3234956-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120717-angrily-possibly-ab62@gregkh>
-References: <2026120717-angrily-possibly-ab62@gregkh>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=RHtUfbTi
+Received: from omf15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 5876BC018D;
+	Tue,  8 Dec 2026 17:40:51 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf15.hostedemail.com (Postfix) with ESMTPA id 9598517;
+	Tue,  8 Dec 2026 17:40:49 +0000 (UTC)
+Date: Tue, 8 Dec 2026 12:40:48 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Matthias Bertschy <matthias.bertschy@gmail.com>
+Cc: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Mykyta Yatsenko <yatsenko@meta.com>, linux-trace-kernel@vger.kernel.org,
+ bpf@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [REGRESSION] 7.1.y: BPF programs on syscall enter tracepoints
+ only run on CPUs with a perf event
+Message-ID: <20261208124048.0fa604d1@gandalf.local.home>
+In-Reply-To: <CAJr6hDTZ0-G+wiwctRzQ5Wed2Pt4Qr43+54pUDnnE6ueWRWGwA@mail.gmail.com>
+References: <CAJr6hDTZ0-G+wiwctRzQ5Wed2Pt4Qr43+54pUDnnE6ueWRWGwA@mail.gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,110 +61,36 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: qfd1rpr84593sumgzogfm7n77o33c4s3
+X-Rspamd-Server: rspamout02
+X-Rspamd-Queue-Id: 9598517
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18e3PPYaHqwFtNObv9Pm27hu7OyFGz0mRk=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=8H/Nkcwda6mRuGwrcHL66gH83UaZhwxhI67svf3GAnA=; b=RHtUfbTiiKraL4fR0j4L0p0EOVuWpjog4iX4b6yGFBwL6PYSlezuu4DJNtFC9Wu/dBUBNQbzMZVrGo8J7edm3kVrgA9b2CXzTeePq8o4OBPQQVLjd1xcembp67hp+J3dtVF7vzevn5s1QNBqxx5fQfQP+fcw2juaLH6QOkud1TY=
+X-HE-Tag: 1796751649-669404
+X-HE-Meta: U2FsdGVkX180ufyb7iRqf+UwiwTlA3+sfuDERz7d9Peah52BvJt8chqaPq9bEh6O2n8eTwvA7DI2dsVFIQ3KWe3hPXxVyITIN8tPBMCOgu/7IM75mQKxvlDNJnJlNhcYRvcVo4zQhpQUWG/8cdlyPK0D2gKlyQrhorMymkJxRiOILvoOmm7YRQvpa+5sW/MRpV5TXKxVC7hDMv7raJmBa3YlX1VjjMtWraiHwADOW089cL6DwbacJG29XbQqEDJNNVA7RQU7z0mt/Nih0E4T/lXtQIGPIpUxCfaTa6svbptY5iMh2k6KQPQ6uwgSgj2Dnk2v6/YF0hPBsHF/CDL5gPkQEOBAcFvk
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+On Tue, 8 Dec 2026 13:51:33 +0100
+Matthias Bertschy <matthias.bertschy@gmail.com> wrote:
 
-[ Upstream commit b4f63023d7cc2cd824f982a6f76ceb462b51fed7 ]
+> Possible fixes
+> --------------
+> 
+> Either drop the early return from the mayfault block in 7.1.y, keeping
+> the existing "if (!valid_prog_array && hlist_empty(head))" check after
+> it, or backport 57918341dd19 before be94a3a77e7e, as in mainline.
 
-Splitting a file folio might allocate memory for the xarray and call
-filemap_release_folio(). If either ends up in direct reclaim or
-compaction with __GFP_FS, we can deadlock on the folio lock.
+The only fix is simply to revert be94a3a77e7e ("tracing: perf: Fix stale
+head for perf syscall tracing").
 
-For example, when reclaim evicts the inode through the dcache shrinker
-it can wait in truncate_inode_pages_final() for the folio that we hold
-locked:
+It had the wrong fixes, and was incorrectly backported to 7.1. It doesn't
+fix anything in that release. It just creates this bug. That commit's fixes
+should have been:
 
-    try_split_folio()
-      folio_lock(A)
-      split_folio_to_list(A)
-        xas_split_alloc()
-          try_to_free_pages()
-            super_cache_scan()
-              prune_dcache_sb()
-                iput_final()
-                  evict()
-                    truncate_inode_pages_final()
-                      folio_lock(A)
+ Fixes: 57918341dd19e ("bpf: Add sleepable support for classic tracepoint programs")
 
-This example requires that nothing else holds a reference on the inode,
-and can be triggered most easily with FUSE, which evicts inodes on the
-last reference.
+Which was introduced in 7.2.
 
-We really must not allocate with __GFP_FS while holding a folio lock. As
-Willy explains [1], direct compaction can also trigger deadlocks.
-
-Further, xas_split_alloc() charges the XArray nodes to the memcg, and on
-cgroup v1, memcg reclaim waits for file folios under writeback if
-__GFP_FS is set. That can deadlock if writeback waits for a folio lock
-that we hold, for example with ext4.
-
-Let's fix it by splitting folios in a NOFS scope, so callers don't have
-to care. A NOFS scope also covers allocations that filesystems make with
-their own gfp flags, for example in filemap_release_folio().
-
-On NFS, splitting folios with pending writes or ongoing writes to
-fscache might now fail slightly more often, until these writes have
-completed. On netfs, only folios that are being written to fscache are
-affected. All fairly irrelevant.
-
-This has medium urgency.
-
-Fixes: 6b24ca4a1a8d ("mm: Use multi-index entries in the page cache")
-Fixes: eef88fe45ac9 ("s390/uv: Split large folios in gmap_make_secure()")
-Fixes: 789763523fb4 ("xarray: honor XA_FLAGS_ACCOUNT in xas_split_alloc()")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Barry Song <baohua@kernel.org>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Link: https://lore.kernel.org/r/awSgk1VTUsiVQOAT@casper.infradead.org [1]
-Link: https://patch.msgid.link/20261124-migrate_reclaim_deadlock-v2-1-03cc147e1e36@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Adjusted context in __folio_split() to match the out_no_memcg error path and the direct comparison with HPAGE_PMD_ORDER. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- mm/huge_memory.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 28c65d5309f35..0b236f6441e64 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -3855,11 +3855,20 @@ static int __folio_split(struct folio *folio, unsigned int new_order,
- 	int nr_shmem_dropped = 0;
- 	enum ttu_flags ttu_flags = 0;
- 	pgoff_t end = 0;
-+	unsigned int nofs_flags;
- 	int ret;
- 
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_large(folio), folio);
- 
-+	/*
-+	 * We might allocate memory while holding the folio lock. Direct
-+	 * reclaim or compaction could try evicting the inode, isolating and
-+	 * locking our folio, or wait for writeback on cgroup v1, to then
-+	 * deadlock on folio locks.
-+	 */
-+	nofs_flags = memalloc_nofs_save();
-+
- 	if (folio != page_folio(split_at) || folio != page_folio(lock_at)) {
- 		ret = -EINVAL;
- 		goto out_no_memcg;
-@@ -4160,6 +4169,7 @@ static int __folio_split(struct folio *folio, unsigned int new_order,
- 	if (old_order == HPAGE_PMD_ORDER)
- 		count_vm_event(!ret ? THP_SPLIT_PAGE : THP_SPLIT_PAGE_FAILED);
- 	count_mthp_stat(old_order, !ret ? MTHP_STAT_SPLIT : MTHP_STAT_SPLIT_FAILED);
-+	memalloc_nofs_restore(nofs_flags);
- 	return ret;
- }
- 
--- 
-2.53.0
-
+-- Steve
