@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749301;
-	b=SSjtOayxG/21vGCnptkyjBeJ0B3ntOxb+Ar+52x0WjQRJX6Ao0LXYZ5ALLyc4yMtasdi
-	 KM8CAdlmfcL26Eroqhgx02CLj5CpfmFrCx/KmK3QjCZshoGSHFuO9l3u1VJWDyCBz77u8
-	 qNqXS3lQ0gOu2L9GXg7YXJvheMtTyR25xuQSbjdYh4lSGcTFpt2neVAt+YQQ/QeLBQHhC
-	 NY2H1TNAr+c7xCiN3bLlw1nY1WRfZIU1Ra05n9ZvPkRTagyhVXqtsMsetjqr7sawIur07
-	 ZwVvzleLgTL09X+NEpdA+exIDppy/MU2qUx4xVLKFARlBDknZw7R4gFDXJWA3LKyyFg==
+	t=1796749302;
+	b=hsiVYujU8kxxFbk4kIpACvuhl7JPH7BLrKh2whnf77YkNeADiSV7EAxNgtTWcLYGVRNK
+	 a6lxmjQLy3ZLaxZCzli670tGJ3qskNhhXd3fD2LPFmc6XxygTAPcFurJ6N1ly4ubIhudW
+	 gQoq2sL3Skr1/9zarK2VwypDcgBfNqSkpn1TjrRi7MZO3r6fLI5p9MS4R35A81ORNV1my
+	 O7NyC2MlF/YYykwGti+MfBJDsDwixa/5bte45DytRRL8jXSCNrjCunAt4/8bbGCHWo3Wv
+	 SgdTaTGb5Lt28j5VUa+tt8G6x8+Hc9J9gpRds4QhCZzRMBTU5KgbDGOFg3wTjPrqOEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749302;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7JiZK0dCWhJuXdzW1dk5uY+6xRq1Xr8kV/i4bWfef40=;
-	b=mwm3G48H3uL0NY6qwcDmKihLezcMEmH8Tmxdnwmvn3QS6AU38sWogvnNbQ7uN2f6R/0w
-	 p+uSHxlTtLt2eczmGlVjQbE3q32XCg8lrmGSzPwQxiwbdmTfOC7EkafxvR7MkbGW02snl
-	 IKUVJfe10M9QFIx/ul47KCdn2sYoQ+q4mYYNkdxzqRuz3NLx2YBfp9/+NmduSeCThvwbp
-	 PynUJ9qWfr4yUivi2T6Ggw7Q6BfLKmvpQaLtjE166fbD7K4or7Qch5hR16Oe8dMC2ERT3
-	 KkkM8BUAdvF/9UbgfV5sEbMyJTkMGhBvffUvfGlYLpX9TlZi6bdLVUHpaB0s9e6hXOw==
+	bh=AnJ/aNveWfYKn4W1QM519lIHsJldIbZznWrRA3XUGQg=;
+	b=aKdV+OZ7Ukfttynzfb0Y5/LwQac0HvG1Pca1WObW0ocVThcKSntJNfwax+bxg1kpqZJc
+	 Cy8ni3sb5dPh6QOEeLf4Bfta+zki8F+BTa4piNS4fSQX4fzGIc3ShW5XukQHQhJccIeUv
+	 VgH8eeHuEh6pH8bsFg1UgvB1puSekM6OWV+0t2+GETHmkNAV7dBZ64uukzPr0pTjYYxUY
+	 OJXlbtanEaIDyzLYpN1g8yTzeNLZjzkPznlLf/rsrSsXLk7m0vWMt+TtND9qDseG6svj3
+	 NJenkNWHBrfEk32dqAJ3ydbCubJhSBb0KDHRVkAY1zuRIG2Vwc9oS2iRI0baT3cUJ2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOWl4w2U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbOhMjfo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4464A606A338;
-	Tue,  8 Dec 2026 17:01:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9C8D606A33C
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 17:01:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOWl4w2U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F7F31F00A04;
-	Tue,  8 Dec 2026 17:01:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbOhMjfo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6697C1F00936;
+	Tue,  8 Dec 2026 17:01:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749301;
-	bh=7JiZK0dCWhJuXdzW1dk5uY+6xRq1Xr8kV/i4bWfef40=;
+	s=k20260515; t=1796749302;
+	bh=AnJ/aNveWfYKn4W1QM519lIHsJldIbZznWrRA3XUGQg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oOWl4w2UhMCjDWC9Mfi1s3WJEZ7A/l1o2GJkEZbydcY6jsOeogONO8dqLeCJR8S64
-	 fM/7ey6RzZy0FgBaufv389kXpVfQ7YMqApd1+peDpgBD6gyozXLa55ZHcKa5DD6e2z
-	 JXHj/Ufx/C1gc5ngKn8mwUwVr6+/yW1ywMcB1nlxshqTFHvNVyyPmsKqB9WURtrw9J
-	 4921/SNEcuk+DMtO9WGHpj6z8XkClUeCG8vcL/I4CgvMeAEN+qZApxxho3cpORpzHe
-	 xC9UAzEdmJPQivIIPnlUi14b8P2FXq7sITukQBylExQq7+5z7sS3iUG78CRi2UQyIx
-	 hZxcBc2xd+6QA==
+	b=gbOhMjfoAah1xSTqKjOuSkpWlWiQ8+mVnq8GvIzT5Qrtf8DnWQTl6WI4v+KiV2zRK
+	 N+2gjNRk9VYn51hRgUomBZyfwaTziecnfihDGswbjU61DfwcsCNqhQNyeD5xBkO+RU
+	 D6s6huiB1lrJ3BovFKrvNIvlK1jTApjuOG90upjTgN2wDWvD/m9ol+OAVHi71Iy2sP
+	 77/IHrIXNoeunLbmEk/mmnorpdHoZ4pCJZf9P/W+lDVtZ2BFF/ONhDKyvJwwkv+6BT
+	 GvYUX3457kqmMLKR+j8MafjMr2vao82v61/dlyEDYwDZTDOBqCrEV8qOJ3hecV/C2N
+	 SIrLJmESofmGw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	sebastian.reichel@collabora.com,
-	sre@kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	Imre Kaloz <kaloz@kernel.org>,
+	Harry Yoo <harry@kernel.org>,
+	azpijr@gmail.com,
+	Vlastimil Babka <vbabka@kernel.org>,
+	linux-mm@kvack.org,
 	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Subject: Re: [PATCH 6.12.y] power: supply: Use power_supply_external_power_changed() in __power_supply_changed_work()
-Date: Tue,  8 Dec 2026 12:01:12 -0500
-Message-ID: <2026-12-08-1-daily-reply-0009@kernel.org>
+Subject: Re: [PATCH 6.6.y] mm/slab: sample slab_state once in kmem_cache_destroy()
+Date: Tue,  8 Dec 2026 12:01:13 -0500
+Message-ID: <2026-12-08-1-daily-reply-0010@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261206-psy-guard-612b-v1-1-81b8efd7bc14@certik.com>
-References: <20261206-psy-guard-612b-v1-1-81b8efd7bc14@certik.com>
+In-Reply-To: <20261206-slab-66c-v1-1-2eb068a9f5c6@certik.com>
+References: <20261206-slab-66c-v1-1-2eb068a9f5c6@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,9 +65,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> commit 04d9741493e7a1d17d2109f4c9ea21f3314666b4 upstream.
+> [ adapted to 6.6.y: guard sysfs teardown with kobject state bits ]
 
-Queued for 6.12, thanks.
+This doesn't do what 088bfdc0d794 ("mm/slab: sample slab_state once in
+kmem_cache_destroy()") does: it makes sysfs_slab_unlink() and
+sysfs_slab_release() test s->kobj.state_in_sysfs and s->kobj.state_initialized,
+under the upstream commit message.
+
+Harry, Vlastimil, could one of you ack this approach for 6.6?
 
 -- 
 Thanks,
