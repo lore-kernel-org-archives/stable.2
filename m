@@ -1,72 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796773654;
-	b=RxtrKFIkEOLRuVWbg4kIlKsVvqLIGWiis7LNTYo4t97sTkZJ8LMyzC7f5Azy5LH/8h3p
-	 VR9EpNEGhBHHaShHvvu50ezXJ4BTYBNfqj/2HftgxYq0Abid5wXlEY4DdYi+Qw6faMrmE
-	 e7pgvNP3uu/BKNE1q/jie7zMYHC4WVD7lW+Bma/2vgu3mh4ioQz+02ipNQWDo/3cUo55d
-	 SriZQgAr2rlxE2Kj8iu2SeynLR9JtyFs+YxgiroH2g9kM3NluNHe0nu6EcUDxV3SRyNkK
-	 ui30QYKnldZbtYmq+oRr7gBo1OkMYLSZmPo1FIBkjY7KrhVB6debWrPGcULoY8y9ZKg==
+	t=1796773679;
+	b=AU/dGHNhyiM5A6Wh8o1gq5dDWx3G983unOCFoO1K5jrEVgICvsxKBwYqsEz6C9kb+xwM
+	 7q1NNGJMULqrd9wUlE+X9SzKEotElaS+msGQPuxeVQ0h6NvlV4bXk1yxvN/fIYEaP9rS9
+	 bcleXHG86GgzwmjgVqibLBivf+oOBrab+L39/cbeSe1sXu3YK1CyFHYsdzi23/VbfOb0C
+	 VHAIGYgEc3NhDtr/35ukGr4PgOYKv30buWndMj9KojSvHHojqNgMtwsh69EkaJ7R/Ht9H
+	 PB0Ctau3B1IM6sAJpwfASmDwBlF8a1HmhRVs6r5ztHwOnOidr6Eyv7pO+vV15ekqhPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796773654;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=hepfasIIjIXAo+69FowwIOgO4l3KX5V9wHqR3BdCZj4=;
-	b=yaK9xuvF26/xGrF7OIdpCPoA79JV451atA0btMQUHpKpYTSkS4kf2ajAHR218+aFR5jp
-	 zhzhWvjsnsXPPv810zEiG5q7489f5uPZ727hZ01g8lgcDe0PwaGp2st5PWcA6ZeSi74F7
-	 nfQrJb25P1ek4pOS2Tph+NCW1MEuj62+Zh0vYzICDDM65xacHC0tGG9FaU2ZBSCpYTWxR
-	 yrohMoLAiWD8knF5URqZfGmwRzy3EYkp+i7NNNQ7NMYAl35TYNeLPejeQMoYMh14nz5oe
-	 qaESYQ5RhLlH78wXUIksbDYy11h7Jh3xWWIHY5/O7Uhgx4NWs+vHA5w5YdauCNgxvog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796773679;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
+	bh=ZQBW/iJXs6xU4yonQl1QO0q1i97L0eomqOB4lMqDmL8=;
+	b=Kk28T02G/iaBEbb08h2c5PYrCjmVd+RS4K3ai6L2Euc6IhjWyZVFnvl+E2uHi6c5W30T
+	 dyRdZyswfaTz75ia1Dc0UbIF8jGdknzgo0LYp8fcierCvt07Pp82/Rb/EqNlpPrEFtA6U
+	 UJAkRCkzEyfQbkdQX9suZrRyz7ZZtSrRcl3B4lhFwGUvf/91++oV3sbZMiOi3+cGe/349
+	 So9cT1zulMxZlUlnnd7mSsR3BsqtanmB3u5mEIuIlu1JHRQPB+pLCpueiSMiGHEO5uA3L
+	 xYqiNmr7/eqGY+XbYk0BvsgTlW+CU8fP3zG0tGcobIVkPMe4TSWd6IMQ34bzbo4YRbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="mcta/nFF";
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=HoFOrM91;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A63FD606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 23:47:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A63FD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 51599606A33F;
+	Tue,  8 Dec 2026 23:47:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51599606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mcta/nFF
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5ebd4f4so784794c88.0
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 15:47:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796773653; x=1797378453; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hepfasIIjIXAo+69FowwIOgO4l3KX5V9wHqR3BdCZj4=;
-        b=mcta/nFFSaB2fJWOBMB4pblUk6WbzjaeB896PyLUHkILpiYkYVHbTYPHfmARlx7Pva
-         oNCB7Iywqy8U41BBs94/sLoVFwBO65Q9upukN1iW3wWSIZV0LESNOAFczJ5+nUZ3gV3y
-         q6psYhCp8/rXkKgC0nwB3fyvVsMqCgDX7vaM/2DajuUek22N603jlMylkJW60/yIpTjC
-         7QKBIe3E9Gz0l6dvOCmH7bQaq3lmu8xQakV4fg4ZG0ZTc35BlObu7p6Osh5yThJHnNn4
-         11pyEDBBHR9sMlyDdjOQtgZcCR06+nignm3JUxPtn3symMABwSxiGOYJDZ0GjrvtCcGP
-         btqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796773653; x=1797378453;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hepfasIIjIXAo+69FowwIOgO4l3KX5V9wHqR3BdCZj4=;
-        b=ECVRSHeqw5V5yJkd69nCV3qYj0gWwcPO/w3fYSd6iQsKvFOYuSy0PcT7q4/77hXjge
-         apChVJBY73UW2L5WG8XeiegIK9ua1Iwo17HOhmHiImFICe1QvOVlojdyIGUQPAmHVoOx
-         RhL9fMznmrGuhrcbdOffy7m9WqzBF/02Zi0bRP8oQuQhyznyty2MwJs0po12I3vOCzDQ
-         hu8IflhF4oXL9QL4ILX7DcrgWMe7JB0zIbt/IEDLFsEmUKpAH779RNXfg8SzlhWIhwSO
-         sEUyGdSRYieSEYAos2v9FlFt27dNIhs1NMFtOPuCoFzuOV9cpnkW+zKRaT5YPIg1bjif
-         oV7Q==
-X-Forwarded-Encrypted: i=1; AL+hErE/NJALP0z+dO2j9EFiPNfEYmyGQPmDq7umcj09piGP4Kqo6cChVdZia/1DTF9jbYqouEHcdjA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+nux1KOuWgj1dzdX5yH1sYqyoVfFSo8GZUp/sAS57HlTHOMMHt
-	qSFaufBFf3bOq6fibvEV/8AF34qkV6q6MEiwz3cydQu+J0ic8738eoTQTjMsa5jR9CyJ40jZRw9
-	57A==
-X-Received: from dleb3-n2.prod.google.com ([2002:a05:701b:4243:20b0:1b2:3edb:a716])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:c9dd:10b0:1b5:ed25:1252
- with SMTP id a92af1059eb24-1b5fe8139admr588645c88.8.1796773652511; Tue, 08
- Dec 2026 15:47:32 -0800 (PST)
-Date: Tue,  8 Dec 2026 23:47:31 +0000
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=HoFOrM91
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1796773665;
+	bh=ZQBW/iJXs6xU4yonQl1QO0q1i97L0eomqOB4lMqDmL8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=HoFOrM91g2XD1d09wYqAQHbfPlq8j6H9qpfjK73yHM+yUq3etgJiX2j4BBCCf3EUt
+	 PGddQ0/PYydXfu56DQygaiyzNj9UNJwaXyTT2HdjRlHzepSZOhLOOZK+jJDKejX63z
+	 Fd5bEiRihFPbM81AcgN7IuGcrpHuvZnEi4j62U4WOgCsEPj/0yICOmhLJ5o/5F4mZo
+	 vLCv8GKTsvFnu9emYeQgYCmadTXct/rKvNZXG4tVDrHmvSln+nqc2oSYyq5Os4lHzF
+	 58Qwb9o2zqUIZxZHCyBlVusGxvOv1yh6lfVdfj3HrxTCIafan46UTZGge9O2RKLa8U
+	 iHkrKI1F/+YoQ==
+Received: from netfilter.org (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 3F56C6005A;
+	Wed,  9 Dec 2026 00:47:45 +0100 (CET)
+Date: Wed, 9 Dec 2026 00:47:42 +0100
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: ryosuke@ikotaslabs.com
+Cc: fw@strlen.de, phil@nwl.cc, netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org, stable@vger.kernel.org, n.fellner@logics.de,
+	yudai@ikotaslabs.com, satoki@ikotaslabs.com
+Subject: Re: [PATCH v3 nf] netfilter: nf_conntrack_reasm: fix IPv6 transport
+ header offset
+Message-ID: <axiXHpAK8oAX9PTA@chamomile>
+References: <d648a02b8a1928708125e07b.nf-v3-ryosuke@ikotaslabs.com>
+ <axacyZjVlwiXcSE1@chamomile>
+ <CAN2NGG71p+tjvaRpO30RrduiUTAn1-H14y-ufrWDgAyrjHJrtg@mail.gmail.com>
+ <axcTvj2FjboxVP8A@chamomile>
+ <axdAAx_O3td6Syw6@chamomile>
+ <CAN2NGG5uWSPm1PmstPg2kpgtzyJyS4Ekvo4QWcS3ktsMf7FD9g@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,128 +69,96 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208234731.1916602-1-elkin@google.com>
-Subject: [PATCH] tty: hvc: avoid publishing ERR_PTR or waking NULL hvc_task
-From: Elkin Cruz <elkin@google.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>
-Cc: linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	linux-serial@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
-	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAN2NGG5uWSPm1PmstPg2kpgtzyJyS4Ekvo4QWcS3ktsMf7FD9g@mail.gmail.com>
 
-hvc_alloc() uses atomic_inc_not_zero(&hvc_needs_init) so only the first
-caller invokes hvc_init(), without serializing concurrent or subsequent
-callers. This exposes two crashes in hvc_kick():
+Hi,
 
-1. hvc_init() assigns the return value of kthread_run() directly to the
-   global hvc_task before checking IS_ERR(), leaving an ERR_PTR() in
-   hvc_task on failure (or briefly publishing a task that is then
-   stopped if tty_register_driver() fails). A concurrent hvc_alloc()
-   (or a later caller after hvc_init() fails, or an interrupt calling
-   hvc_kick() from virtio_console) then passes an ERR_PTR() or NULL
-   hvc_task to wake_up_process().
-2. While the first hvc_alloc() is still inside hvc_init(), a concurrent
-   hvc_alloc() skips hvc_init(), registers its console, and can reach
-   hvc_kick() while hvc_task is still NULL.
+On Tue, Dec 08, 2026 at 02:35:51PM -0800, ryosuke@ikotaslabs.com wrote:
+> Hi Pablo,
+> 
+> > But where is transport header used in act_ct?
+> 
+> In my test act_ct only does the defrag; a later basic ematch
+> (cmp u16 at 2 layer transport) reads the port, in em_cmp_match().
+> 
+> > I'm missing what breaks with my patch here, help me see.
+>
+> Plain IPv6 -> Fragment -> UDP on virtio-net clsact ingress
+> (CONFIG_DEBUG_NET off). On entry to gather transport_header equals
+> network_header; your December transport_header patch keeps them equal,
+> so the ematch reads the low 16 bits of the flow label: fragmented dport
+> 9204 (flow label 0) misses, 9205 (flow label 9204) matches. Unpatched
+> net ends at 40 and gets both right. Your scan-limit fix does not change
+> this. Only tc classification differs.
 
-Create the kthread unstarted via kthread_create() into a local variable
-in hvc_init(), publish it with smp_store_release(&hvc_task, task) only
-after tty_register_driver() succeeds, and then wake it with
-wake_up_process(task) so khvcd cannot miss a concurrent hvc_kick()
-wakeup while hvc_task is still NULL (if tty_register_driver() fails,
-kthread_stop() cleanly terminates the unstarted kthread). In hvc_kick(),
-order WRITE_ONCE(hvc_kicked, 1) with smp_mb() before loading hvc_task
-via smp_load_acquire() and checking for NULL so Store-Load reordering
-cannot stall a wakeup.
+Plain IPv6 -> UDP on virtio-net clsact ingress (act_ct in place). No
+fragmentation at all. The transport_header equals network_header; then
+ematch reads the low 16 bits of the flow label: No match.
 
-Fixes: 3e6c6f630a52 ("Delay creation of khcvd thread")
-Fixes: f76a1cbed18c ("hvc: ensure hvc_init is only ever called once in hvc_console.c")
-Cc: stable@vger.kernel.org
-Signed-off-by: Elkin Cruz <elkin@google.com>
----
+Plain IPv6 -> Fragment -> UDP. In old code, the transport_header
+equals network_header now points. The transport header equals the UDP
+header: Match.
 
-I am trying out new Clang static analysis checks for kernel bug
-classes, and they flagged this code as possibly buggy. The findings
-were triaged/fixed and commit descriptions were drafted with help of AI,
-then checked against linux-next (not runtime-tested on hardware).
+How consistent is this behaviour?
 
-Thanks,
-Elkin
+Such ematch is already broken depending on whether the UDP packet
+comes fragmented or not.
 
- drivers/tty/hvc/hvc_console.c | 29 ++++++++++++++++++++++-------
- 1 file changed, 22 insertions(+), 7 deletions(-)
+How popular is the combination of act_ct + ematch? I'm surveying LLMs,
+they claim this is rare.
 
-diff --git a/drivers/tty/hvc/hvc_console.c b/drivers/tty/hvc/hvc_console.c
-index 45d090bf090e..cdacfc29b5d8 100644
---- a/drivers/tty/hvc/hvc_console.c
-+++ b/drivers/tty/hvc/hvc_console.c
-@@ -312,8 +312,19 @@ EXPORT_SYMBOL_GPL(hvc_instantiate);
- /* Wake the sleeping khvcd */
- void hvc_kick(void)
- {
--	hvc_kicked = 1;
--	wake_up_process(hvc_task);
-+	struct task_struct *task;
-+
-+	WRITE_ONCE(hvc_kicked, 1);
-+	/*
-+	 * Order hvc_kicked = 1 before reading hvc_task so a concurrent
-+	 * hvc_init() startup cannot miss the kick; pairs with
-+	 * smp_store_release() / wake_up_process() in hvc_init().
-+	 */
-+	smp_mb();
-+	/* Pairs with smp_store_release() in hvc_init(). */
-+	task = smp_load_acquire(&hvc_task);
-+	if (task)
-+		wake_up_process(task);
- }
- EXPORT_SYMBOL_GPL(hvc_kick);
- 
-@@ -1014,6 +1025,7 @@ EXPORT_SYMBOL_GPL(hvc_remove);
- /* Driver initialization: called as soon as someone uses hvc_alloc(). */
- static int hvc_init(void)
- {
-+	struct task_struct *task;
- 	struct tty_driver *drv;
- 	int err;
- 
-@@ -1035,10 +1047,10 @@ static int hvc_init(void)
- 
- 	/* Always start the kthread because there can be hotplug vty adapters
- 	 * added later. */
--	hvc_task = kthread_run(khvcd, NULL, "khvcd");
--	if (IS_ERR(hvc_task)) {
-+	task = kthread_create(khvcd, NULL, "khvcd");
-+	if (IS_ERR(task)) {
- 		printk(KERN_ERR "Couldn't create kthread for console.\n");
--		err = PTR_ERR(hvc_task);
-+		err = PTR_ERR(task);
- 		goto put_tty;
- 	}
- 
-@@ -1048,6 +1060,10 @@ static int hvc_init(void)
- 		goto stop_thread;
- 	}
- 
-+	/* Pairs with smp_load_acquire() in hvc_kick(). */
-+	smp_store_release(&hvc_task, task);
-+	wake_up_process(task);
-+
- 	/*
- 	 * Make sure tty is fully registered before allowing it to be
- 	 * found by hvc_console_device.
-@@ -1057,8 +1073,7 @@ static int hvc_init(void)
- 	return 0;
- 
- stop_thread:
--	kthread_stop(hvc_task);
--	hvc_task = NULL;
-+	kthread_stop(task);
- put_tty:
- 	tty_driver_kref_put(drv);
- out:
--- 
-2.56.1.987.g2ec0ab4260-goog
+> With an 8-byte Destination Options header before Fragment, your patch
+> ends at 40, the start of that header, instead of 48 (UDP) on routed and
+> bridge egress (the br_netfilter reset runs before gather), so the cmp
+> at +2 reads the PadN type/length (0x0104). But unfragmented packets
+> already miss there on both kernels, and my November v3 also misses when
+> a forwarded packet is reassembled at PRE_ROUTING.
 
+I assume this is again an ematch coming after br_netfilter.
+
+Plain IPv6 -> dstopt -> UDP. No fragmentation at all. The ematch
+matches on the dstopt header, not the UDP header.
+
+Plain IPv6 -> dstopt -> Fragment -> UDP. The ematch matches on the UDP
+header.
+
+Again inconsistent behaviour?
+
+> Would it make sense to keep skb_reset_transport_header() in
+> nf_ct_frag6_reasm() and restore the offset only on local delivery? In my
+> local candidate, nf_ct_frag6_queue() saves the transport header offset
+> of the offset-zero fragment, measured from the IPv6 header, in
+> IP6CB(skb)->frag_rx_offset, and ip6_input_finish() restores it before
+> ip6_protocol_deliver_rcu().
+> 
+> 	if (unlikely(opt->flags & IP6SKB_FRAG_RX_OFFSET)) {
+> 		unsigned int offset = skb_network_offset(skb) + opt->frag_rx_offset;
+> 
+> 		opt->flags &= ~IP6SKB_FRAG_RX_OFFSET;
+> 		if (offset > skb->len || !skb_set_transport_header_careful(skb, offset)) {
+> 			reason = SKB_DROP_REASON_PKT_TOO_SMALL;
+> 			goto drop;
+> 		}
+> 	}
+> 
+> In my tests, the plain case above got both ports right, and a valid
+> local Destination Options -> Fragment -> UDP packet was delivered, while
+> one whose option calls for discard was dropped.
+> 
+> I'm reading the source and RFCs with AI help and don't fully understand
+> the kernel networking code, so sorry if I missed a case.
+
+If my reasoning is correct, if the breakage is limited to rare
+combination where inconsistent behaviour is shown, we have two
+options:
+
+a) Keep pretending this can work, ie. add a workaround to
+   nf_conntrack_reasm to workaround the exposed use-case.
+
+b) Break these rare? use-cases and fix the inconsistency behaviour
+   in nf_conntrack_reasm, for good.
+
+Let me know if I'm missing anything, thanks!
