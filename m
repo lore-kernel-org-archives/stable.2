@@ -1,100 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.57
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796713668;
-	b=fD8WCenu2nuW6Zug2KoQvpnOsIncJ8ayfM1jUrkdWwChSgs2nq+tOxXsi1QxdwsZa0e8
-	 DI9QMg+JHU4bU5d/kDnkeCL912HKj2k2PNJcVe/scwv+457iIv1AHywk2qIFdW0vJB4Bu
-	 zc7V2h5oPRe5Km4ku43V60xgs24/TtTjFfVyatHzdT41QQPbYCq0hWxYa/I/cYM8X9NMH
-	 l7e+GaaYulafX4NtDBLly015JspTRfpdD6YVg++GVODpZ4HQ0vLrX1h3MhYsiyWMreFij
-	 87I/VxIl3w/1PkS+KeuRT8WMkSXFUww/yoDitCmKyLupkgVyxzwLkvB6NjL8j//9P3g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713668;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Type:Content-Transfer-Encoding:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=BR32ieM3SjV9+aGjUTRhGsoCFer3FQa9BwUS4tKoG58=;
-	b=OpMsXrV869Fh+g+JR0SX6/suR+7kNhVF8PCkRSohROg3MSDz431Jz6JLwAZDjWAHA8W+
-	 h7kOp/SBMTZbLd/3yoxbrOoLD8KU0s++ZPnlZIi5OquNUkEljECJaR7hGmDUsKRQ448DW
-	 snq602Ho7oyA8S1FE5kW/QtwEUYAHqalTK1rWieMU4m/hRqsDou/gus8mPOHcCHDZ8zYM
-	 HbTEoQLJYcGzXRnVacuIddxqgCmOMMbI2xLU9gyrtQfHWp/GhtADE5sHGQoIJ4WxTTjzf
-	 314b+bOI9Gud48kNdtHQx4Vt0R5StF4F45hl9EXKBxT2umfR7e8LBH36nM96bRpGNVQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LOVbbV5s;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.57
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011057.outbound.protection.outlook.com [40.93.194.57])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796713995;
+	b=n344erLcOtEKnnMsb4dIsUvcKBQfebzqEDbCU0OzJEAvoaWx0zaairIgEc5Ewhhx9Xa8
+	 czjcZjjACBi2uhGwQdOKAXLzzQruumstIeY+hjBgO8JPB9jB4BrEW0+mXU/12eD87BmFX
+	 ihqW4PFdrGJh+P3uu7vG4Gz+li5Fkod5pyL5Nap4EJ+Y6tMMlBIoZb4TiB7maSr2G8xEi
+	 whpmgUG8wdsi/k2z1FAc8eFmx7i5yBRK7GL20VA8DZIzqSHQcNCM3yCp30mKnBUosdeVP
+	 Ki3E2pn4qvvbRKBejxXZYG4Jffn6VKCPuAll1wAE7HCw4J3R2Bsj7VP1K39C48rnfwA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713995;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info;
+	bh=JJCie7ZIxIAPDGXyxiPm0IgWlPHDYSBpyeNKo6rucH8=;
+	b=mBV9YjDHrCuzVQykYrV30aBmnYLs5JKZPDWAMcolYk2DlpXFAxoZvQ2QlDLNTzqKBgZ3
+	 kUGoWaKdI93PhNjNhhiUqD5KdFKC0LgbzkyRtndfrO0N1KDQ5WC8uH1NoOwSa59EDMvpu
+	 cMkkWQbjFRIhOaj5TvB+gC6OjD7XrrtT5K3E7cFVEkyv3adlrS79UB79bNI6DLVDGzPt4
+	 v7dLOKpci39zn6bGWQEFINDAk3cciNCd+bQhwHzjzpoPdvxbEL7/LYxiZ2qti/sz91n2m
+	 9gXN7gpNy+yS7QNSj1aJNojTzZb/RZk3nA6gNEbBq6ASX4/7ymWOM8ht7deoMKEj67w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=v7NEBqQb;
+	arc=none smtp.remote-ip=91.207.212.86
+Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB91606A31D;
-	Tue,  8 Dec 2026 07:07:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FB91606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF73606A32D;
+	Tue,  8 Dec 2026 07:13:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EF73606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LOVbbV5s
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aUL1ibBH0lqRnOgnFHt7xJ0hxFUGuCBVQC5R32udmwE4Tc1u98MDNEpxcgBgHaH42HfDdLiVedkUkccOyQLntjT90hsFkcPhBrdKp+oXAVYQaiujqkZstu/B/bDxruYud8MEinZ5XvCZi/mY2O0gdTvyN50ranXTCfix/mVcvyBc5m2kT15GdZLEo5jP5FiKBRx5QOi9hnnFUhPWcovSVx937+rBAdxQvE45Ehd9NgDpckKpwL68OzrNLutRZZV4oG3FOKOLznRB6wXxbENarXI2PxXStqqTaI6uQEH35OCzZsAs0nT2cXblFk9i9RnSLWGow7Z9AA9izotDKOIF8g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BR32ieM3SjV9+aGjUTRhGsoCFer3FQa9BwUS4tKoG58=;
- b=rzCfCFDJ/h8L/LGmPShK9Cwk+9DleY7q3GvYFkJA5SBV4SAhW577vmUSfnu1atNavYPM4EHXCM8L/gqTcDNv81iYkn0x6q2Au5c49hFa0bumdAl9fMfmsMl+0wWTebEGFDw33k1VLtKEvX4x4ALOq6hDpRPwzdHD06V01r6HhM3bNM6Wq3Z93fa+PM0s76jIVY2qanihYB4q+Yx9iZoP0I8B4pvNwRbOicpCJgnrnnwkemdmiKzxg9bszxH56GxX7HH7QerW9RL2qQcT4327l3rwfsn9UvbRhB791OGYD6n81b3ASaRuXyHTVtvUxWMVszfCMogJ3oz3jlTZQPHDbg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BR32ieM3SjV9+aGjUTRhGsoCFer3FQa9BwUS4tKoG58=;
- b=LOVbbV5sd5VxwdOIIkhNR+c0bVRPqUlFrUCkHfb0apqmNZmCMvAgvH0pFnW966HL/2MnrKIr3fq4yv0yf3KUypP8bo5jtKcsd5BeKgrvec00HiaXXo92yNMCVuJ/bpO5Jm/r+4avgmV5edo+5nloDNKtGbs7cskCypgDjar34zZxdlaCTyYq5TVMT/SSKEwFEn1O9H1P81h3o8YYJJoIbTnBZFlyo7vQwxMa1dZ/kaD7thyRczpk8aN8l1VBVNHx6zP+DGR6buCV8QDIKj66lXax4EJIANYcuG6Y+gaQMgMrXXYhhJGkd6uLRjf91lCExFgTaLdCOWmRjVsctP/4Lw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by SA3PR12MB7806.namprd12.prod.outlook.com (2603:10b6:806:31d::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 07:07:44 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 07:07:44 +0000
-From: Ido Schimmel <idosch@nvidia.com>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	edumazet@kernel.org,
-	willemb@google.com,
-	dsahern@kernel.org,
-	horms@kernel.org,
-	kafai@fb.com,
-	weiwan@google.com,
-	ozgunkultekin@gmail.com,
-	Ido Schimmel <idosch@nvidia.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] ipmr: Fix use-after-free when resolving queued packets
-Date: Tue,  8 Dec 2026 09:06:00 +0200
-Message-ID: <20261208070600.821420-1-idosch@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TL0P290CA0004.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:5::17) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=v7NEBqQb
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B86OVZK2410724;
+	Tue, 8 Dec 2026 07:12:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=J
+	JCie7ZIxIAPDGXyxiPm0IgWlPHDYSBpyeNKo6rucH8=; b=v7NEBqQbFrAE0SdCp
+	Oqr38c6g5tqF9OsfchkrPhl2Sx/fi6PJ6BL/gM6NQ0oJjZht2IYd2CyNLRPbDE55
+	7DbDfwVLNug+DhWYfmXmqD5q6xccF+sK3gPfdhqLvM0lxlxfDogmNYTQBhkJLMSL
+	gsazs0k9HBR1TR7rHjBq306gJBoQOs4XcMX8gWkOg7ngVoLyCZQiQ+A5YyZWJWI2
+	AMvoPQK1s032/F+MdZUjzZ+4EBBXW70Sb+FH1RAUkI69pzNoEl9sOYl9dc5qfqCU
+	vaiRo24tt200RjkkPoUN9/EJP00oWYD59GAJhtI4nuhrxqGZqaZy9Q39K8oRJH9F
+	QeBjQ==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ff0dxc-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Tue, 08 Dec 2026 07:12:58 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.128.158) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
+ 2026 07:12:55 +0000
+From: Brajesh Gupta <brajesh.gupta@imgtec.com>
+Date: Tue, 8 Dec 2026 12:42:21 +0530
+Subject: [PATCH v2 2/2] drm/imagination: Add padding field check for GPU
+ info query
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,157 +70,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|SA3PR12MB7806:EE_
-X-MS-Office365-Filtering-Correlation-Id: ae23499f-1b9a-4dfa-c0c0-08df54f9f4b8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|56012099006|10067099003|261022105027099003|261009223027099003|261102123227099003|261021121427099003|261028144727099003|261026140227099003|261026121527099003|18002099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	kN4CbUP1OhfMLy5KJr1OvQejyC5JXvryS7MP7fn7m2mgiiVvU5Kajt9UvcpYzLUtIjGdGMBwjgnrkkeypncZIK3dOiNp23Cas0F7DHaAV8k/cT9ZUM3r+03v/2WHlth5CGM0T7klMU7aVSB31WKN2B7q4CAVcJYViH0qDuhxevGmrHxLTQLZf/LEa2YbgLCo/vqrETvcW2Gg5HCXDj6hFhtLKjPimG4SdKtrtUNHus88r8jGlw2X07n7fg1lC7ASkGVY17hoDKpOH09E3PjMfDCYVDI4ODd6jraH+X+OeonI4oMUkw8cY5mcVvY4Yd3z4zU8asdlIsolhz/nJeXmTCMzsELMhcc5DT+3VrX0FaXz+3+AcSdUdUnrFAZiFIpDdkbtvAuSuzD0TJAwgJOyg+myz6KVDQBujc8mxdzv4S+iFOpbIMxQ2oM5bpLYhUVDfBtsS0g0GSoV2LxKcmS4hae/B3jxUHboZqOtuqaqyK5Sw1VFAEpm0ZGXnThF6olMpptKSWph9QLjszFg08Xyh+j0tQAue6rerN6jansPMp3x+bIrFGtvrFzgNJWuiRFm/N7jups7qpNVujOlwXDpg+oBeLeylMS6P7Pft9XC0tsmixjSEJ1hLTzYoKDUjybMTfWxmdqZgDrU9PYM5isp45oZ6Ldvc9KzarnQECarQTk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(56012099006)(10067099003)(261022105027099003)(261009223027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026140227099003)(261026121527099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UzN0RkFTMWRKdFlkY1VHNUxkYUllWkx0QWxDNWQrTUlPZ0pURmlOdHNFRkRW?=
- =?utf-8?B?Zk9kVVVlR2ZWS2xOM3RtUEJVdW05d1FiVXRucVZyS1N1QnZvcjhxdGx3Z3RW?=
- =?utf-8?B?dGR0emV3bjJqZFpHa3FpRkZSSUJIQklvV21US08rY2cwalB2clBtcjQralp0?=
- =?utf-8?B?MEFxMEc1TDJmVGJRS29mY1hUSUhjdGhPZUhsTVpNM2k0dTNlWDFoQVlIa2kx?=
- =?utf-8?B?SHZMandGUkdYb0o3ZkVxdHRtbk5iTEJkcnpUWWw2bnByak1Bcm1vTUpPeUVp?=
- =?utf-8?B?VmliL2JlNFhIL2VZMnBhM28xaGdPNTRBWWtBb2MreER0blBrTGZ3b2Yrb2JF?=
- =?utf-8?B?NTVrT0N4QW0rVG42MC8yaWsvZ0lpZEFTODI5SlJleGtLNmpxTEsyVFlxa0xU?=
- =?utf-8?B?bEdzTUJNc0pScGg3cmVFaDlWbzB2UHFtQ05VRzJka0cvNk5QVGFKTlVQdlFT?=
- =?utf-8?B?cmFTbmhraG5EWk4vTkVORENIWlEzSFhYZjBXeFArL2tCWUNzR2dTdHR5MWwy?=
- =?utf-8?B?OEIyY1NoZ2V5VjhGYTVxSkVwenRQTThKTjF6S0tqbGFSSGNhMyt6MVEzZWhN?=
- =?utf-8?B?VjZBQXllSEZabUdyQStqanhhd3FBbnp2VWxlOTd0UFltUFA4bDZxTVc5VEZF?=
- =?utf-8?B?dW9tcDlmK3pUWDh3K1FFNWNXVEx1UVEvOGlEd0hRckErNlFSTklRTGUrMSti?=
- =?utf-8?B?aVh1UG1xZEhXQnpJVWMwdlNNWWhJSENYN3J6bVBiYkdLM0o3WVFVSnQ5Uk9t?=
- =?utf-8?B?ZFppVm5GY2xja1o3SS8rRldxK2o3Y09sdUk5SjRVV3dQZFFlK3R3aWIvWDk3?=
- =?utf-8?B?ZU50djBEK1dVaGxyTXk5NWNQUTV0OS91U3FrOGdNRFhlSGsrU0ZiSTAzSzJq?=
- =?utf-8?B?akZJaUFnRk9PbFdGL1doeFVmRHRsaWhrOWp0c0RUMlQyL0szSGdhTCtEM3Ro?=
- =?utf-8?B?d1N6K0JGRzJWczZYem4vNHIrTDFrcVhCeXcvczJya3gxeHlJR1p3ZkpOeEQw?=
- =?utf-8?B?a25nWmMveU1ISHl4YjBoWEVROHd1VUpRVTZlcjFSSnF4d3p5UmRxbHF5ZzR5?=
- =?utf-8?B?enRSd3lWT0pYNWM1c1lEWGxRMzRIZkNaVVB4Wm9Ud1VrOWQrTnFPZzdlVFB4?=
- =?utf-8?B?ck5pMFd5U2ZSWlM2ejdSTHZZdVFMa3NKbmZWelVuZ1JQSHpMNW9ucGUwWG5E?=
- =?utf-8?B?enNyc3B3UnM4UXdyaVJGWTR6UU9mZVM4d0IrcUJ6TVY1YUF6bXNZS3A5T29X?=
- =?utf-8?B?eUVDYlMzQ1lwVVdtM0xJcEI5a25iNnVYanQvQ2U4MTJwZnFDTHdtT0JIeEVl?=
- =?utf-8?B?UWdMQnFYSEpZZFJZSm1mNWdmZkR3Y3lBMU9GTHdyUjVZdE1YeDBJeXo5T1hB?=
- =?utf-8?B?dXBMSS8xdUlVdFBRQ0dUMlgrUkVRQS9vRm4xSGVPWUI3NUtRME5hcU9valQy?=
- =?utf-8?B?RlNkZjlqTTRRU0daZ1Rkd24rUG1URFU3ZUhNT1owVXBiMjAzNVVCd1JkZkFz?=
- =?utf-8?B?czhMajhPNWZFeWpDSTNZVmRhL1ZFdG53NE93T3ZpM3dQWEdZZVJGRGpWRnpD?=
- =?utf-8?B?Z2M3ZnpTQ0o1UFNkdEdlWDJIenpUL01vMGdKdUFnVjZzUkpzdEVvazJ1aUF2?=
- =?utf-8?B?WWt6azY1aGREaG9SQlFFMENyZW1VcHdFTlZUbEdFUW1ocldkcFFSZk9RdXdW?=
- =?utf-8?B?R1p5M202cll2alJsUU0rSVhYZW1yZVU3RWEvdmlPUExNYldLT1YvMnEzVFVz?=
- =?utf-8?B?Z3BaTWNKQisrRG5RSW1uUTdNeUxXcWdXb3N6WXdHMkl0NU5TRTdlRUVsdEFm?=
- =?utf-8?B?QzR1UW8rUUFaYk40dFYyUUk2SndHUmhmNUUvMUVLRDZMajMvMUZoT0FjR0JS?=
- =?utf-8?B?ckUvWFRNK1pSaXpidUI2TUJXZ0FjeXNEVEgxVExEM0RmUmtFclM4RTFYUWdx?=
- =?utf-8?B?NHNtTjcrbDY4bUZqUHpuODlKckQ3N3FkR2UwNzhIVGV3Y2xIckt3RDYybm9N?=
- =?utf-8?B?b2pIWWVqdWV5V1pYRElJU3FuNGRxRDQvekVXZFAvV0VRRlhJQ3dHeTJQcFVU?=
- =?utf-8?B?WWFTdCtUY3piQlE1RmlKS0NJTjFNcktzRVcwWll3WXZKOC85TXhvbnJUTTBo?=
- =?utf-8?B?ellFaS9SL0JVZkVCUm9JaHovdEFWSFRNejh2S3Vld28yd1dZUzM0K1BJU3Vh?=
- =?utf-8?B?Sm1QQWFqK1h6TjNKbU5ueXFBejkzcmFhVFhzRmZsZXNFdnE5TDhkREV2WHky?=
- =?utf-8?B?cER5TUIyREt0aDEzdFRsdkw1OFk3TEYvNkpHcTRhLzFWZ3h3NG9zMHdORVpy?=
- =?utf-8?Q?64fMGUUqbqcTxvjTnn?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ae23499f-1b9a-4dfa-c0c0-08df54f9f4b8
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 07:07:44.2034
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yac8DS3pZ/Xs10TSLXkxHtbPiehKQP38ZImlS8QEX91TMCntlarxC7wq9wGHnfkVZZdAjCRm/j13G8DA/0cbLA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB7806
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261208-dev_query_ioctl_fix-v2-2-7a878323c189@imgtec.com>
+References: <20261208-dev_query_ioctl_fix-v2-0-7a878323c189@imgtec.com>
+In-Reply-To: <20261208-dev_query_ioctl_fix-v2-0-7a878323c189@imgtec.com>
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Frank Binns <frank.binns@imgtec.com>,
+        "Matt
+ Coster" <opensource@mtcoster.net>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>,
+        Brajesh Gupta
+	<brajesh.gupta@imgtec.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=927;
+ i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
+ bh=pJxUxpI6giJYucGQkmtaJ31wvQGjDalK7My5sYZG87Y=;
+ b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrF63vZ3GAi9YOTgGix3Tncbi7bjlP4m9oic5eH
+ mubLUmTvguJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCaxet7wAKCRDQJndZfgLx
+ cKRmEACzYlY/UGLcThfU/ig1Cihuv+x8gYV+v1/kqO6e8mqL4BJLgP79BA4xvv8mkYfubuVQPD1
+ ShCZgXrW6DWc30AJ0ekiG2PAoGCFvcmi9UmZbo84m6ScgMF2Sxqa7LKjbf4akdZXg9/54glpmRZ
+ Ki22UsMy3wKmwp8FmGESJ1rJ3B1zSv2N3k3iFEhbOTJoLjTrYLKwcmTQVJgOOZFp2JlGhoxiLF/
+ gT6FiLkhC1LnmpiGsxu8y5im5lkVUPBGh4xF47F+FLs9GI7OA4va0KSEQpb6JS+oQIAO3E8xphq
+ g1yu7GZQTdBpSfkEUV+Gghh0bf7LyEw99mnzlGbihwsqNUU6i3pkMW2I+sZ5nlTEmVNxsF0SPqN
+ Hy4n+L5+eGh12pQDQKWJLpI9VP/HgrqGCGUk7M5PiaJ7ybWeZv+3Q1AQf6Aq1z3VvCMuiHVnEgp
+ 92SCkN4efPVrK9TK6JkQuFjA4UY98MDxOO9Krrh8FE9FileBm5/yiH/w90KSJ7jc8511wub0txw
+ kXRkm7Z6JE0aTw0rSTcxI4OyQv3XoQnzzL0ZzFwCsNHHCj8KOrvEa+XW1i6u712vvZ7DDBflCs/
+ VUO2olk10yV/Miht33R+HCyEjcGvE1MG9CMTm3jADc5wiSjHIyqkpgQr723ltfHreOJBAEsH+nA
+ x9xVp8+jbFUG10A==
+X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
+ fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
+X-Authority-Analysis: v=2.4 cv=dtZOmFg4 c=1 sm=1 tr=0 ts=6b17adfa cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=x1VBDH5lXswA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=r_1tXGB3AAAA:8 a=b8V_V5aJ3SLQabpvMZMA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyNSBTYWx0ZWRfX6Ap3ipFY+BNd
+ WYlE6W3kJJ3OKX5fknbGKpTDtT8suv1XjkzTrCOazhyi4PyGMH22e+W2R3xjpzsN8PRlZuHPXPQ
+ q1okdZyVK3mLjbv4XXird5ZV+HKVugSfXTEWXn7/zxFtMF8dKLIkYhcR7lrr3TZLrNtsQoLW0Jo
+ VcRbS4Rtcwnerr86Z6dSpCaazYQCkaGh5VCCGyM7Jp2WwI2nlMG3nBipISmF27rT76m6tS4kEkP
+ XPmzYFIRWZsQk/Bk5KPG4Hq44ifl5RoR94+s8fPiAWgHtI1vghyRBMVgYa4/OjggjdFND5g4O2/
+ ir9TKyi3+xqEHQPsJQShnwOAkIlQHMLhKdUNA9iR1MZxpjUA7sATAM8vrcPKCQbfxbNgN1XoDsA
+ BIQ85VT0hYQ0t6BU3y4BRLO4si7nYPqQ3VAyJkdOXuINjhySonmy7N7FzRKP7VVJM1ErZSMWEmo
+ FFaM+032HKL24OI1aUQ==
+X-Proofpoint-GUID: cWcC7WX5_C1xqHQtRy_Hv0tiD4U29A8v
+X-Proofpoint-ORIG-GUID: cWcC7WX5_C1xqHQtRy_Hv0tiD4U29A8v
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyNSBTYWx0ZWRfX556AlDK/WkX4
+ VJXI315K/huj4fCGxw/8X0APSfKGsJMkfxlYR2IhxABLTgXQwnhxQYKj7l/LVW3TTC5Dy07CTKC
+ Ycp6ujGT1LmR7A3bxLQSaFFciNhBR2I=
 
-UDP early demux attaches the socket's cached dst to the skb without
-taking a reference. Such a dst is only valid in the current RCU
-read-side critical section.
+Update pvr_dev_query_gpu_info_get to check and handle the non zero
+padding field.
 
-When a multicast packet does not match an MFC entry, ip_mr_input()
-queues it (or a clone of it) on the unresolved queue of the (S, G) until
-user space installs a matching entry or the unresolved entry expires. If
-the socket is closed in the meantime, the dst is freed and when the
-entry is later resolved the queued packets are forwarded with a dangling
-dst, resulting in a use-after-free [1].
-
-Unlike in ip6mr, the dst cannot simply be dropped before queueing the
-packet as ip_mr_forward() uses it to identify looped back packets.
-
-Fix by taking a reference on the dst before queueing the packet and drop
-the packet if this fails. Do it before taking the unresolved queue lock
-since it is a global lock and we want to avoid doing unnecessary work
-while holding it. This also avoids creating an unresolved entry and
-notifying user space about a packet that is going to be dropped.
-
-[1]
-BUG: KASAN: slab-use-after-free in skb_dst_force.isra.0 (include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327)
-Write of size 4 at addr ffff88800b852080 by task d5-ipmr-noref/328
-
-Call Trace:
-<TASK>
-[...]
-skb_dst_force.isra.0 (include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327)
-__sock_queue_rcv_skb (net/core/sock.c:512)
-sock_queue_rcv_skb_reason (net/core/sock.c:535 net/core/sock.c:526)
-ipmr_cache_report (include/net/sock.h:2553 net/ipv4/ipmr.c:1154)
-ipmr_prepare_xmit (net/ipv4/ipmr.c:1949)
-ipmr_queue_fwd_xmit.isra.0 (net/ipv4/ipmr.c:2016)
-ip_mr_forward (net/ipv4/ipmr.c:2182)
-ipmr_cache_resolve (net/ipv4/ipmr.c:1063)
-ipmr_mfc_add (net/ipv4/ipmr.c:1341)
-ip_mroute_setsockopt (net/ipv4/ipmr.c:1550)
-[...]
-
-Freed by task 0:
-[...]
-kmem_cache_free (include/linux/kasan.h:239 mm/slub.c:2780 mm/slub.c:6637 mm/slub.c:6764)
-dst_destroy (net/core/dst.c:122)
-rcu_do_batch (kernel/rcu/tree.c:2650)
-rcu_core (kernel/rcu/tree.c:2919)
-handle_softirqs (kernel/softirq.c:669)
-[...]
-
-Fixes: d24406c85d12 ("udp: call dst_hold_safe() in udp_sk_rx_set_dst()")
-Cc: stable@vger.kernel.org
-Reported-by: Özgün Kültekin <ozgunkultekin@gmail.com>
-Signed-off-by: Ido Schimmel <idosch@nvidia.com>
+Fixes: f99f5f3ea7ef ("drm/imagination: Add GPU ID parsing and firmware loading")
+Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
 ---
+ drivers/gpu/drm/imagination/pvr_drv.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Notes:
-    Sashiko:
-    
-    [Severity: Medium]
-    Can ipmr_cache_unresolved() avoid taking a destination reference for
-    packets that will be rejected because the unresolved queue is full?
-    
-    Answer:
-    
-    Only packets carrying a NOREF dst (UDP early demux) take an extra
-    reference. For other packets skb_dst_force() is a no-op. The other
-    option is taking the reference under the global lock, which the commit
-    message explains is avoided on purpose.
-
- net/ipv4/ipmr.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/net/ipv4/ipmr.c b/net/ipv4/ipmr.c
-index 836f3f95b20c..9c7c8a74c988 100644
---- a/net/ipv4/ipmr.c
-+++ b/net/ipv4/ipmr.c
-@@ -1173,6 +1173,11 @@ static int ipmr_cache_unresolved(struct mr_table *mrt, vifi_t vifi,
- 	bool found = false;
- 	int err;
+diff --git a/drivers/gpu/drm/imagination/pvr_drv.c b/drivers/gpu/drm/imagination/pvr_drv.c
+index 2d522a8e46ad..566d5d373862 100644
+--- a/drivers/gpu/drm/imagination/pvr_drv.c
++++ b/drivers/gpu/drm/imagination/pvr_drv.c
+@@ -365,6 +365,12 @@ pvr_dev_query_gpu_info_get(struct pvr_device *pvr_dev,
+ 		return 0;
+ 	}
  
-+	if (!skb_dst_force(skb)) {
-+		kfree_skb(skb);
++	err = PVR_UOBJ_GET(gpu_info, args->size, args->pointer);
++	if (err < 0)
++		return err;
++	if (gpu_info._padding_c)
 +		return -EINVAL;
-+	}
 +
- 	spin_lock_bh(&mfc_unres_lock);
- 
- 	if (!check_net(net)) {
+ 	gpu_info.gpu_id =
+ 		pvr_gpu_id_to_packed_bvnc(&pvr_dev->gpu_id);
+ 	gpu_info.num_phantoms = rogue_get_num_phantoms(pvr_dev);
+
 -- 
-2.56.1
+2.43.0
 
