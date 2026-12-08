@@ -1,99 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747773;
-	b=kuwPGzy83KSwpE9xCAkza+UILqC6z57PE+PNBTKZXOttAmt5l0Xecv3Hnopu+Xq37bMw
-	 fTr2ajaJT84StPxePtUOKBerCbw1Ni9znTX89Gf01YJMdtVqI6JmAFPHqwR14fxxmtQyt
-	 BUqjI6XuGIFa19p8edxFOY67jh5Mh0tRKygPj05ThNqoCMRLsW/T5Www6dwduQXIMyY9L
-	 kouRtsnYwuuIc9jMeZAJ5CP4NerTY6tFnH47PCPRoMpS8xcJBf52pb86atUt8DV75BJ54
-	 WXkc8eApUWAHz490MBttCf51retXp24E1qMRMIiwByThhXx3toLtgMc+0hNRfEOJ57Q==
+	t=1796747955;
+	b=OVyZcfru9ByotsCSoctM7sDTHVip47d7oxfuUSpay+rwjeawDHM93SBTRJmxwMoQClRu
+	 XK+yLPt24rVadkr8iBNynU0f8Q4eKo0pNdzY3BI2oabXXrHcLozXAx5BQaoIG9BRvT/NX
+	 cPGd3X59jyWKusKzXJCDHISkTnR7i0U6ke5qw97b2p5wJCSqzeO7J/985ueOFeNjqdRWF
+	 VmUHMzs8QZmgXUTh4bcI6GFQmF1R6pks0CULFOmUAB1pA/Nq/UQzWWiP35OF0hiS6b8D8
+	 LLzVfng0C9Oz6pOSLsNTn6bJjd5bfobJREf9JU+rxcZUCNwZyiUkHwYhJTTaLmww1VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747773;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=zKXSaGJ3r3RfK3Yufh8TRqpga7uWsFs1XWqVPWHhpgM=;
-	b=iHTXbwGnzZDxqmXswfrHZyUOXt6EJJA9eUxOSWU20eNRi3jA9dAAWJMAhvyUU04XnsTA
-	 4iUOfpndMHyJHRb4l/Rvpbmbky4hYL1CXeunV+9WTUFkhJgWcfzaUjcSdahO0E0WHl1ap
-	 26SGBuKFL7uvd0KLGnpKzPiV5vAl33amnpzqIiT3v8b1wFStOQk8dEaXpnUmwNHtHI2nX
-	 5H4PsPMXS3xMqsB2c16+dtd2xjIaeEy9ERAruAyz9wsc/MN9hX9uTI/L85Cy+Ey6lbyzD
-	 GWcPwEaJEbbe2TRyzlg7/LGtA/g8XL3iugcC0RZxvxWyGg/3IQUxH49BNC/tjpSiWOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747955;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2aW5ot/Yzw+ORTCQmS+Cl0goYwmLVGg7CV5UHyPZGJY=;
+	b=fBC/RGNYR1SkIkygoyFBK2TSWrQ6EzjBNAKIbxJtUThrKfZmlr5vKQ9s1Q3wKjlhZ4Be
+	 kxEkqQdyvsLnbKgCJdmw+QyQGzEEkEaZf9IH1a3jl1VX/EKQBeEmz2qTDwBWID+4OEGmQ
+	 SXIGZy4ECilbU+xEHB+0f5XmvdTMlLzopuG98JAzaH7sU35uOkNoxoGtIgvjEXN759CLk
+	 ufB67VmUjbV7xAgoJ4h/Oj0NrhT0I0IkrqZTSE8DB8pko+kMhUUk+DOGjBSAGYmg3LVTz
+	 hP5kIUQbI6pAmcWBsqWwLOXVzeeZh/fe6KPXStcQ7t9cFOqlY4HG8tHGTYYP8gUQLlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OjyaUTab;
-	arc=none smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D05606A339
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 16:36:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8D05606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=r8vVenuu;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D557B606A33B;
+	Tue,  8 Dec 2026 16:39:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D557B606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OjyaUTab
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67be4f2f4d4so5189737d50.2
-        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 08:36:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796747772; x=1797352572; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zKXSaGJ3r3RfK3Yufh8TRqpga7uWsFs1XWqVPWHhpgM=;
-        b=OjyaUTabMV2+qHd6lInUmfhqNsI7DQVaptSaoHQ0NckuyptcFTfM3wZowUm5SwnsAm
-         9QcEHqp7QQZlYMZqEx8iRiDBWmwMVhmKXmFxQBTts+l9MPKTqfi2nwkM5BJLkkN0r4MS
-         +JwL3BmBe/vFqvzaSmINUUWdS5e79DTOEx66TlSS0bgKz1k4OluhRBwCo4jGH/aP0+C8
-         IRRBzlUqrqTHLF7mlsL/z2ME2VKkt7l0kqy8QlJz+21cTbt1U9kVxdb81D0Xq0A/Rnj9
-         2zV+DZCa3gJNmnWnzOL/U28MgYb/haAnxg+IWqRDr5gKoFJOPYyExqq0dfSuwPtUXvpA
-         dG+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747772; x=1797352572;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zKXSaGJ3r3RfK3Yufh8TRqpga7uWsFs1XWqVPWHhpgM=;
-        b=a1IP0OhgtHrFgLyk7pUiQuK4r1emaKljFLrQa3SakD3Fr7sDcMOISMB39f8IFOUHO/
-         s8f7OhgnUl0XF9gml1Z5QKgTPrX9i341CeHAM6rfdyx1rLKuF5Qgw4NRmHZ6Hw1nPjx9
-         CegZOvBYQX3yR52MxRn0UjB4ZX6seg8yshzboKELUgDO8/hSpb5MSQGPZD0p9dASrlZy
-         ypxqZ/DtnB2juZLx3b6zQ7nQzeJUrplw0qBSYAXPgppi0jP2WrVH2gCxYz160/GPg++X
-         gOalxxpjVjEtjnI3y4H/yuUNVlbJiuB4HEvSwj15FEFH37PMZd8TqTLVq+uuX2bMsZti
-         VqDA==
-X-Forwarded-Encrypted: i=1; AL+hErGVyhyBmRkuNQP+51KhN7rR9rUFYeRAjC3VgsX5ZjeikK1Nji4fDMCZZcNzKQSSPD2TsjGozyY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcdYStaCIIbsS8SkZ1LfBu3RlKLi8TKJ1rdP9J0reqrcQcHc05
-	adXpc4ZaVYjYGNQmn8Hzu9vq32F+MjYHKs8vQHpOZvIZgBB80XMjeyNT
-X-Gm-Gg: AZFdTZeQNwW7sWFYteE8J0Ol2T973bwN0+rQIZvVyR3ZKQZjPqpYcnOkjXbAcTbzWdR
-	LyOZr5eeH2ARZdamKhFC0XANn+NuG71/Sn7u8Kz15KzcVPp94ak8eTid5cGC1HAIkLtmypbDz53
-	ziJ1QR2NWnbLeIOF3ZuRYjxco4Il6o6LGOTIfTIJubwliLuySRlnpzCrpboSv+wTcVSJPFJL2FS
-	2TKrcZme8utH5+zivmogf4Xhu3Q4gCC2Ca+k8JdSLKEoswdofpBYrkzec0nu0lDmZJhWOpNbu9K
-	K9WGcgC0e8vSDVxrVon9wZBX3qMhDvL7m3SdCR8E9fWgmNDHdVaBxydOOBaA7TwUJytmxkceL2f
-	dnaXpymRMozVdJh8M5eBzDVrPYmgiTUQOJg4bP335/07rUuLTBI0PjxTHsZ3bqr+CzwrZVbuwXJ
-	Abkg9kX4+nf9gD5h0wH+B+go/2ugTB4Murru8MSBbxeORW468C7bJI027PkBA6jYOdtPCwN8bEQ
-	wbiPFYCBnP+ZjnBR96NpZ4ZNgjBmgUziyObOLsPQr4JipS3ALkC6ROouaqDHYxDmX2L1eCR3k1+
-	1bBlEN43oueUyixGofQIiHHRSzqrfVbnYB6vO40OiINa5FukD5EHXjjaZO+m9w==
-X-Received: by 2002:a05:690e:11cd:b0:67e:d925:f584 with SMTP id 956f58d0204a3-67f7245e3bcmr4935821d50.93.1796747771598;
-        Tue, 08 Dec 2026 08:36:11 -0800 (PST)
-Received: from mm-saas.. ([162.142.111.32])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cadd53esm8008d50.13.2026.12.08.08.36.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:36:11 -0800 (PST)
-From: James Widner <jameswidner2@gmail.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>
-Cc: James Widner <jameswidner2@gmail.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	iommu@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH] iommufd/selftest: Reject real devices before mock_dev conversion
-Date: Tue,  8 Dec 2026 16:36:09 +0000
-Message-ID: <20261208163610.1069158-1-jameswidner2@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208011000.GT1074888@ziepe.ca>
-References: <20261208011000.GT1074888@ziepe.ca>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=r8vVenuu
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 675021476;
+	Tue,  8 Dec 2026 08:39:11 -0800 (PST)
+Received: from [10.2.212.8] (e134344.arm.com [10.2.212.8])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A42A13F86F;
+	Tue,  8 Dec 2026 08:39:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796747954; bh=SaPVM2Ia8v9jN+gHzknHmB/snFX4XDVVZDangL3jGng=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=r8vVenuucLKaBRDVRGr19tJoRz+d1T4mLV9h3Y62AD1syr1QClp/onE4xtCnUnlMI
+	 THm/IoDZVgVAPHbWm0EByzeJsfptDDRh3WDwz/5wPKv0Sq9jQrzeQMDE0ZX9nfRFeS
+	 527U33piNrwVBO7lrR+avT0RBW1TCTmo9sw9590Q=
+Message-ID: <1b7cbefe-9b93-465d-a116-ea91649747ca@arm.com>
+Date: Tue, 8 Dec 2026 16:39:08 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,66 +53,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 1/7] arm_mpam: Fix the RIS index range check in
+ mpam_ris_create_locked
+To: Yin Li <yin.li@oss.qualcomm.com>, James Morse <james.morse@arm.com>,
+ Rob Herring <robh@kernel.org>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Reinette Chatre <reinette.chatre@intel.com>, Fenghua Yu
+ <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>
+Cc: Andre Przywara <andre.przywara@arm.com>, Drew Fustini
+ <fustini@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>, Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
+ trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
+ ganapatrao.kulkarni@oss.qualcomm.com,
+ Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
+ Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
+ linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+ devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>,
+ stable@vger.kernel.org
+References: <20261109-mpam-resctrl-dt-knp-support-v5-0-150335a79381@oss.qualcomm.com>
+ <20261109-mpam-resctrl-dt-knp-support-v5-1-150335a79381@oss.qualcomm.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261109-mpam-resctrl-dt-knp-support-v5-1-150335a79381@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-IOMMU_TEST_OP_DEV_CHECK_CACHE and IOMMU_TEST_OP_TRIGGER_VEVENT resolve a
-user-supplied iommufd device ID and convert the resulting struct device to
-struct mock_dev without first checking that it belongs to a selftest mock
-device.
+Hi Yin,
 
-A real VFIO PCI device embeds struct device in struct pci_dev instead. The
-mock-only field accesses then overlap unrelated PCI state. On the tested
-x86-64 debug-kernel layout, TRIGGER_VEVENT changed BAR0 metadata from
-0xfeb80000-0xfeb9ffff to 0xfeb80000-3.
+On 09/11/2026 10:05, Yin Li wrote:
+> The RIS selector field is defined as MPAMCFG_PART_SEL_RIS (bits 27:24),
+> which is 4 bits wide and gives valid indices 0..15. MPAM_MSC_MAX_NUM_RIS
+> is defined as 16, so the check should use >= to reject index 16 and
+> above. The previous > check incorrectly accepted index 16 as valid.
+> 
+> Fixes: 01fb4b822472 ("arm_mpam: Add the class and component structures for firmware described ris")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yin Li <yin.li@oss.qualcomm.com>
+> Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+> Reviewed-by: Ben Horgan <ben.horgan@arm.com>
+> Reviewed-by: Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>
 
-Reject non-mock devices before either conversion and release the held
-iommufd object before returning an error. Use to_mock_dev() after the check
-for consistency with the other selftest paths.
+I've passed this patch on to the arm64 maintainers and asked them to pick it up. [1]
 
-The change passed an exact-current full-kernel vulnerable/fixed A/B. The
-vulnerable kernel accepted both unsafe paths and reproduced the BAR0
-mutation. The patched kernel returned -EINVAL, kept BAR0 intact, retained
-VFIO usability, and produced none of the relevant warnings.
+[1] https://lore.kernel.org/linux-arm-kernel/20261208163130.1840164-1-ben.horgan@arm.com/
 
-This finding, its tests, this fix, and this changelog were prepared with
-substantial assistance from language-model-based coding tools.
+Thanks,
 
-Fixes: 576ad6eb45d6 ("iommufd/selftest: Add IOMMU_TEST_OP_DEV_CHECK_CACHE test command")
-Fixes: b3cc0b7599cc ("iommufd/selftest: Add IOMMU_TEST_OP_TRIGGER_VEVENT for vEVENTQ coverage")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Widner <jameswidner2@gmail.com>
----
- drivers/iommu/iommufd/selftest.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/iommu/iommufd/selftest.c b/drivers/iommu/iommufd/selftest.c
-index 25387969ab75..6ca2a1ef9067 100644
---- a/drivers/iommu/iommufd/selftest.c
-+++ b/drivers/iommu/iommufd/selftest.c
-@@ -1303,7 +1303,11 @@ static int iommufd_test_dev_check_cache(struct iommufd_ucmd *ucmd, u32 idev_id,
- 	idev = iommufd_get_device(ucmd, idev_id);
- 	if (IS_ERR(idev))
- 		return PTR_ERR(idev);
--	mdev = container_of(idev->dev, struct mock_dev, dev);
-+	if (!iommufd_selftest_is_mock_dev(idev->dev)) {
-+		iommufd_put_object(ucmd->ictx, &idev->obj);
-+		return -EINVAL;
-+	}
-+	mdev = to_mock_dev(idev->dev);
- 
- 	if (cache_id > MOCK_DEV_CACHE_ID_MAX || mdev->cache[cache_id] != cache)
- 		rc = -EINVAL;
-@@ -1788,6 +1792,10 @@ static int iommufd_test_trigger_vevent(struct iommufd_ucmd *ucmd,
- 	idev = iommufd_get_device(ucmd, cmd->trigger_vevent.dev_id);
- 	if (IS_ERR(idev))
- 		return PTR_ERR(idev);
-+	if (!iommufd_selftest_is_mock_dev(idev->dev)) {
-+		iommufd_put_object(ucmd->ictx, &idev->obj);
-+		return -EINVAL;
-+	}
- 	mdev = to_mock_dev(idev->dev);
- 
- 	down_read(&mdev->viommu_rwsem);
--- 
-2.43.0
+Ben
 
