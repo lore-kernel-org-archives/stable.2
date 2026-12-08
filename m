@@ -1,110 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796708315;
-	b=s7EN5F0Fav5B6LsiGq0zZxBq2PmlRNiSrpWoi8N6qPxNMlTkVsbd35Ao118juXGuHU3r
-	 v64oF2nGIoRG0qrVJA2IqBJIgQS5IKRR/pndSJmZ9g667JIoptTn5C9uSpXvmHluX6JIE
-	 spTOTrOXnlKGJa8gSAx+vidt9nLffwUjj5xkgrwx+zkHCKPMvjKo67O3d7XT/y23n3X3v
-	 acFt05rVXdbCv/DYFQWAL17rT36RbmiGUSujyv59KdSfBy9SUO0TfiSupjQc8ZTQTYX/v
-	 6R/SLh9aips8O9Jhb9cBaSWVXkXyfFe7MSz2Ad2dAenH5g7a4IZzF2+WFGkBfTDz7gQ==
+	t=1796708518;
+	b=bNZdr1hfi3kVR41VydRqK/0o4akvI5mkZ0TDQe9fO+k+lrZpw3AM9eHD6dtMzBnj9yyS
+	 HS1O7JWZo/B9SiNl2AMgBavS+bn5nWD00SPBEUgYYsuuYHPC++QwYjhEOT+NReGHnVgyI
+	 6pTNpI9xUpeuTOAyEZKHGwDoQjd9ZjWdbMd+gc5F2j42fTTaEas0C4rJeAHSWTJYwMt55
+	 jm8Dd1RlMpO4JdoRUrzckSyfhx2/p/CeRiS0S9Rk3xGBBd3WxGhLvzlKRTekVZIRvIKPQ
+	 H94EtqynA6vtosX7rdQxbwXrS9A0RyEO1mov5513ty3hLlnX7okQtGo+rSccogulm1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796708315;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=O2uUJWDNGAgcVsOxB7iGQGyHhIVmKqibz2r3ZcXtGHk=;
-	b=EqxT3dIWdAIpqfb7PtuwypZIy+lTk64d+6VIhyqgS9lhhpeNBV+Kjs56Wc+sHmDbM7SU
-	 giEpNRgkN/H/g7YsJy76VYX2+W17qo0gULGitf90Pa3wZ3ryisCybSwskRH1qq3c6KhKS
-	 qZBDqC9PajsfnmozhO8y4IdExEB5nusBWAqXW+XLAvqQykXNIZBgYN+VrH+vRdauKOCCA
-	 fG9Ccamd5uCdIMLK2shi5CNVshi6JmS51R7jA+C8fpwobrDn4mAfLUC3uu9V3uSKWFW5X
-	 ZWiQpW3qw9zGbUnwpKYhO0E/eC6t9Aa5wnp07VIkd24QA1EMeUPcr5Ae0tkm3jgGfKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796708518;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CL1fO1uM0rF/hKTfoR7IdqqERMgRGYVJDVk7yER9p1I=;
+	b=wBOWpQXLk4VhcyBphRJuOdGTNG/91HCi7NxYYYuTqiow7bymDawfUdqGnDTY3iO3hLIg
+	 RieWqg0h5d0mzwzOuhuiBZZojjUcNems+uACLFe1ZTxMrdQxQi7X4L3Pu27mldLWWI3lY
+	 LdYgcTApFPLyIlHtELtp4bHAtJ61bFJG+DqQPqN/8XGahO3FcksC3ZlDHH3kXiTgB8sos
+	 DWvArEO6thca7czTSK7kFJVpK9dKxPsHL8mHZNNAL6G5snAlsqdgwCOcCaxFfTy1OTK9I
+	 PY+vnxxotfFgDJCckQt/YABG6zeX90dsfSasqR6OMDrqx+M1lMzbZjcEcH9Rs22+Tew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NSSWdCxp;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eXtx7FGh;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tozwum8B;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87ED2606A330
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 05:38:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87ED2606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97D2C606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 05:41:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97D2C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NSSWdCxp;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eXtx7FGh
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7NDWqf345164
-	for <stable@vger.kernel.org>; Tue, 8 Dec 2026 05:38:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	O2uUJWDNGAgcVsOxB7iGQGyHhIVmKqibz2r3ZcXtGHk=; b=NSSWdCxpUvgKqqb4
-	nySwbJtL685lKU//pbhGTOn+6epg2OtNwqdEz294ZBrmeb4206PIAOkz4bGf1Yp9
-	/2/VKop57RwxoWtLPMluwooYT8cGKVcB35eiev9LJLkSZi53DOyweeqnocUbYVxc
-	QDcf2pXUrqCjkfLDP2wotilx3+Qsfy4HX0QO4neBImW6EuhOZATWjHKrz9ts3Pd1
-	zq24Po5GD04OXiY+x/wBLtdRg6J7buhyy7eH5oVHvFylp8PauAcO3wODZrvpfQrJ
-	24CWmHp2Pc+Pd59FlPWLFBa/iqg4/AQjznnVxAvpiDgIn1F6DB1TREI52oUJuXKB
-	Y894lw==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduf4469m-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Tue, 08 Dec 2026 05:38:34 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f074b87307so39123905ad.2
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 21:38:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tozwum8B
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5df1f13so4939423c88.0
+        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 21:41:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796708314; x=1797313114; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O2uUJWDNGAgcVsOxB7iGQGyHhIVmKqibz2r3ZcXtGHk=;
-        b=eXtx7FGhe6utmNmGhit1y1d1uAY+5ipnSG+IgzTrGZplovAY4hFmXnx62dHruPUczg
-         Lg6kFJvJrKXnUSZxyX+coRWwKmRAr//k7rJ9bEs8HcaHKDi8pDOLuMnuVH/VCfW+jAYT
-         qJ2zdX2NPseLGo71/T4N2FO4c8r0SqDL0hI/wMINIJIMuGXOk+lXJKhruBhv9iUCifr+
-         NZqvSFcJML9Hmdi4JcxprLZDVE2B1cVHAB8ArhwxWzareIRO5YVpRhuHT17Ow/fY+Ymo
-         LP7Mx4C4FV103DUOP/VO5VsQ/tRxIwAHt1Rr/CkliAKQJm83UZad4lRJWUfX5U1veGxA
-         /bkQ==
+        d=gmail.com; s=20260707; t=1796708517; x=1797313317; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CL1fO1uM0rF/hKTfoR7IdqqERMgRGYVJDVk7yER9p1I=;
+        b=Tozwum8BxY0dfhIH/1R8tjOO3y7/JvCrzLP2zJSAhGfn+60N3doaO5yXwzi/Y3wyFx
+         ak3tDURd77nR04AopAplZoBPbZBiR6JmYDQ9AHQjwOYj4sWfyX3aacvv2d0iSFDb6fP+
+         5q1ck7uyl6QcIHaXJJnodeOr8oL7wz8m7gAmCzAggY1yLGcXS3BaFCFcTyH2O+3krujj
+         eJBmxCkwhCp2pG0me7DPTaBYx1rzU3h0vNpgAC56WbLHed5jdYxr9KOh6PvodMBqByAm
+         dxmUaRDAk7G64zzcjngDK745Mi5UteGcbv9PPVcOyprNwRmV7Xooa1iC4ET+Y1ebCgBZ
+         sP1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796708314; x=1797313114;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796708517; x=1797313317;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=O2uUJWDNGAgcVsOxB7iGQGyHhIVmKqibz2r3ZcXtGHk=;
-        b=RtaJakrtAr30b6l4V9sDckmk+bZ32PgUKENwReVvRfcbvb06D3i3I4if3NOh/zoTZg
-         GDAZLxZ4gH249StKQ7bty0f1DKyc690t6302IKUT3f3673R9YTJhmKv/H7VLeFFMCPfo
-         ehpxrx6Scqbi+wKWH3Ls3IISBLdA6SS4qzEiDZdVV3o8p4JkL5n3mQebW0bZ/rocWXN0
-         /YiXzp0+TiyvP+cv3OWk6h/KUW4SSW/Iqomra/hApBhLeaCk7D+Bhx0t6NlZ8rQRhWyD
-         be7k7OciiV7ioa/CYkESHdpXOWxFzVhTeG0o0JVc3E9nfl6Aefv1IYv44gDu0A/gmYLa
-         Myfg==
-X-Forwarded-Encrypted: i=1; AL+hErGFCoUaixHqosGBzLMQ4ztCRuoQ5rGwtbHqi/jS476CgzBQ1xqqmlhHCN9b4ysyB6F5eAcLt7w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEI00QtUNVp4ixGLWoOt7gFEML2WN4S5vPPjyxw0Xhpb1rZwDeE
-	rN9vvjpXad107yx0kH5S063By+/cGEsm46ut+RSyMB5n3mdFqiElfL9urie/URaIA81zCXHEUBD
-	2BsV1xu0l00bn1GmvXe5QRv2cPyiVkVgPy2Tz5OMXlHMyu5NHUS5bLUGtkyo=
-X-Gm-Gg: AZFdTZdYtb8uSBG7qPknft1ufSlxbGQrlmFxW7u1HqQO168NQAEo2yDXEKlj50/kD+y
-	dCbOf5rWsapVCLuNTaph7cUfus/BizpZwwG1HS9E0e0WzNI0qcOcmgJluBmS9ThS2XCArp31g5F
-	Lb+U/yysEN1W+dToWXGBqmk77zNn+VzA7R5hbjN1cSsJHGPEpJuAga8b5kgo+CAnvPSn7wTlo+1
-	Q+9biUiDCDR2y2A7uMKylDJ4Y2X6IitJhT2fZ8YQPkVCUfMz+Px4P8KC10nOEi3zdT0bSQgEUZP
-	APkrPwzU3dyZACS7x+eN6XSy8bBWGdghmhNohjYR8swUYdTpLrrOH8e+1J6rLiO1egya2Iy0301
-	Wx8yxxm8SjSkx+/SzPnaRdkTaDtYCdXuNzrz7w9yLJDIafhKg0+e2uKalFco/e16iBJL0TriVRW
-	vc+HcRC5ZWJrq8nGDAD3hqlVmcQ276UKmKLC+FQj1sdRA=
-X-Received: by 2002:a17:90b:3807:b0:3b3:cab4:5060 with SMTP id 98e67ed59e1d1-3b5e0657961mr12488517a91.17.1796708313997;
-        Mon, 07 Dec 2026 21:38:33 -0800 (PST)
-X-Received: by 2002:a17:90b:3807:b0:3b3:cab4:5060 with SMTP id 98e67ed59e1d1-3b5e0657961mr12488503a91.17.1796708313549;
-        Mon, 07 Dec 2026 21:38:33 -0800 (PST)
-Received: from [10.133.33.83] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237e1730sm6390474a12.23.2026.12.07.21.38.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 21:38:33 -0800 (PST)
-Message-ID: <de57976b-0c02-42d9-8c38-54f20d1f2ef1@oss.qualcomm.com>
-Date: Tue, 8 Dec 2026 13:38:26 +0800
+        bh=CL1fO1uM0rF/hKTfoR7IdqqERMgRGYVJDVk7yER9p1I=;
+        b=gYWQwxMOvJTS1n2ZROxo4u5Bs90DGOOJg+NtY6WFfozRhyG+MYj47RCVSaFGU2jU5I
+         USktp1+U4NEyPXX/MqD6lRz9AL15E83iPCwPwYugu5bk6+q1yTS7T0mUcbfEtWD96YeD
+         fmjLfTR16xIKprsIz7rrEhBwQFWOxoyBQFRsy3MPVA2nSMpNM44G7xkpMZhILFxYrU03
+         ljFbYKgmfDF0zZCtueF+83G/FsW4OKxOKPRdcHg7BK4xn9xsrA8wolC1U+1LlZkWNtrj
+         FUnrjEstfgES03UQ+nmMfsBOap8jNSuAn2kEchXX1lFqOrMALcAozU0M8LQiQ4V37XM7
+         r32Q==
+X-Forwarded-Encrypted: i=1; AL+hErEu0AFTuQev1+JF8HPG7pA8xSQ/H9lgsCtuALzwpKxI5wnVuPsxZyRtOPs6p4g2+29WBYZOCKk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+jWlS6XLAkycQFVMOgF4rIA1wshuz/yJJLmasU5NLdMiGKIePd
+	tcGnkyWEujOdXCIV2MKxj14qldfrC3Is5NKIO+sqRCuYBulTX+2ejEsb
+X-Gm-Gg: AZFdTZf1YDg8xBJ8w1WRmSqLFRT0D2KXofC5vHAL5c/Mg5rMvmGlenJVKmiVW2LICdp
+	D/KqARh8QtxDh5ggV7hZFktG48ol7f3JYySU5rQzXHXaaCyKGnQXUO/nSg/cH8u5lUI1IBW3UXR
+	DcxsvcqGnkneRoyHJD6vF0MJZga4kyrr3lR24HHofiVbKx06mWeKxh+Kf3YnXUkrGCoxGvgw1/F
+	rb5hJaNNCiRU0Qki/4fSy8XJQ3cpOSoJe6qAehTMYLmr6aDBsh3kL11Ihg2yBNO8SC1mada9XpK
+	mFmlmLsQ+mQCWZQLdh5EXF2NVqSgceicYf7xrvNrK/A7bVx+/H5NwpQZKfk+jz9/ePcABHPczls
+	p5bSO1PcETIgXHbzVMU4RC6n96EYaoGRgdqFypHVEtsHBavIg4wZAv7a3KYGgxuzDxC3Qq5ikyZ
+	uAsggfachQlsrmd9PvMoXVuMAqweXw5I9OXZeF+vRG2Slt9auJPwkRYhtHiq0TUpsWgkruQIgk6
+	sQaL3s97RZRGD37h7Rg1ffqqW3hgFHowXZ0CsVnt1JLEG3MZD2jB9ykDlfjSwR9+NPUsqEuJDOQ
+	gX81Ovo9x6s/AH2Q/+U+36bBruVo8r+RE+RwxNNKQL9TijOm/dwWtDepvLSpwg==
+X-Received: by 2002:a05:7022:7f06:b0:1b5:5a87:5862 with SMTP id a92af1059eb24-1b5d7125d83mr11710740c88.21.1796708516525;
+        Mon, 07 Dec 2026 21:41:56 -0800 (PST)
+Received: from narcisav-mac.thefacebook.com ([2620:10d:c090:400::5:f086])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646ce0fsm38266507c88.12.2026.12.07.21.41.53
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 21:41:56 -0800 (PST)
+From: Narcisa Vasile <narcisav.kernel@gmail.com>
+To: Michael Chan <michael.chan@broadcom.com>,
+	Pavan Chebbi <pavan.chebbi@broadcom.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Coco Li <lixiaoyan@google.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Joe Damato <joe@dama.to>
+Cc: netdev@vger.kernel.org,
+	Narcisa Vasile <narcisav.kernel@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v5] eth: bnxt: split TX buffers that don't fit in a single BD
+Date: Mon,  7 Dec 2026 21:41:41 -0800
+Message-ID: <20261208054141.95947-1-narcisav.kernel@gmail.com>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -114,83 +104,354 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] wifi: ath11k: add KUnit tests for crash recovery and
- TX status allocation
-To: Yunseong Kim <yunseong.kim@est.tech>, Jeff Johnson <jjohnson@kernel.org>,
-        Muhammad Usama Anjum <usama.anjum@arm.com>,
-        Maharaja Kennadyrajan <quic_mkenna@quicinc.com>,
-        Karthikeyan Periyasamy <quic_periyasa@quicinc.com>,
-        Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
-        Shashidhar Lakkavalli <slakkavalli@datto.com>,
-        Kalle Valo <kvalo@kernel.org>
-Cc: Jeroen Trappers <jeroen.trappers@gmail.com>,
-        mike Seo <mikeseohyungjin@gmail.com>, 1152007@bugs.debian.org,
-        stable@vger.kernel.org, Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
-        Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
-        John Crispin <john@phrozen.org>,
-        Venkateswara Naralasetty <quic_vnaralas@quicinc.com>,
-        Sriram R <sriram.ramachandran@oss.qualcomm.com>,
-        linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
-        linux-kernel@vger.kernel.org
-References: <20261102-ath11k-oom-v1-0-f3c391bd63f3@est.tech>
- <20261102-ath11k-oom-v1-3-f3c391bd63f3@est.tech>
-From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <20261102-ath11k-oom-v1-3-f3c391bd63f3@est.tech>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: Hhl9kl3x4ZiipaSAjZPzeAKuDRvew8Ie
-X-Proofpoint-GUID: Hhl9kl3x4ZiipaSAjZPzeAKuDRvew8Ie
-X-Authority-Analysis: v=2.4 cv=dJszC+Zb c=1 sm=1 tr=0 ts=6b1797da cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=ujTAPUWZACl3Cdm2ZhMA:9 a=QEXdDO2ut3YA:10 a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyMiBTYWx0ZWRfX/xqYzK3+xz6o
- XXaXq9+0KuAJlgDWwU28LiKNCWnLjhGUqf9mjJ3vAh1ugVCQxHDRxsYOUKWCT4nosmfEqbgr8aa
- axi2n2XEWGtinL66EBhcBaO9SQ2UV30=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyMiBTYWx0ZWRfXwVdkYpvh8QRO
- jhj8ypgLvgFNPTxL3m2vE0n6f/KzyT/jvSM7Flx8OAkboorW+NoGETcuURui2h4KgtwtZmOWG5D
- y3PqS9R43J8sQlV5/YEkT1vZD9ECKKghblsEVF9W6IuEThyNq/Q1WOXfO5qPTjKj6efiJ/46Yqs
- etUVH6FVTrRRhoSeTLovUK6yITz7yd2pvDAqcf7ZGix+heOV0WGuK2eeP3Ov6qN08VSBTH1QOT2
- 0XmhKyIkBAHnzt3X0UtNTo7sg/qlxwpfAllqNO+g2X699YTeneKhxQHljyzd1lpKHnTRI/eAAKq
- NPtpadv3SSm3dtyqIMm8EasMEK1Iw24bI5XclHdu1C+1B7U6Rqa2ylC7AspuaegtYw+RL8D4PkZ
- KcZdWu2G18JnLjUMDKdE3wbEpYJq3B0Rn+TsZBZx3k/Er7RSNcQH4lAQ/bisnDlop5chqkDHsgG
- m91TzOBHTitQljnkH5w==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 adultscore=0 suspectscore=0 spamscore=0
- clxscore=1015 bulkscore=0 lowpriorityscore=0 priorityscore=1501
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612080022
+Content-Transfer-Encoding: 8bit
 
+The TX BD length field is 16 bits wide. Since BIG TCP raised
+tso_max_size to GSO_MAX_SIZE, skbs can exceed 64KB.
+A single frag can be 64KB or larger, e.g. with MSG_ZEROCOPY from a huge
+page or in the case of a frag filling a whole 64KB page on arm64.
 
+The driver silently truncates the length of these oversized buffers.
+For example, a 65536 byte frag becomes a zero length BD, so the NIC sends
+malformed LSO packets or stalls the TX queue.
 
-On 11/2/2026 7:59 PM, Yunseong Kim wrote:
-> Add hardware-independent KUnit tests covering the ath11k recovery flow,
-> TX status buffer allocation, error handling, and subsequent traffic
-> rejection.
-> 
-> The test suite exercises production driver code without hardware emulation
-> by stubbing firmware exchange and injecting deterministic allocation
-> failures. It verifies:
-> - ath11k_test_recovery_success: normal recovery flow through
->   ath11k_core_reconfigure_on_crash().
-> - ath11k_test_recovery_tx_status_alloc_fail: deterministic failure
->   injection in ath11k_dp_alloc(), verifying that recovery returns -ENOMEM,
->   sets ATH11K_FLAG_CRASH_FLUSH, and leaves HAL SRNG memory allocated.
-> - ath11k_test_recovery_subsequent_send_prevented: verifies that after a
->   recovery failure, subsequent attempts to transmit via ath11k_ce_send()
->   are rejected with -ESHUTDOWN without accessing hardware rings.
-> - ath11k_test_recovery_resource_cleanup_and_teardown: verifies that
->   resources (IDR, tx_status) are cleanly unwound and full driver teardown
->   succeeds without double-free.
-> - ath11k_test_dp_tx_status_kvmalloc: validates kvmalloc allocation and
->   kvfree teardown lifecycle.
+Split these buffers over multiple BDs, at the largest 4KB multiple that
+fits a BD (0xF000), so that a 64KB frag (e.g. a full page on 64KB-page
+systems) becomes 60KB + 4KB rather than ending with a 1-byte BD.
 
-Hmm, not really sure whether we should introduce KUnit test into ath11k. Even it makes
-sense, we should not include this new feature in this BUGFIX series.
+Splitting can add up to 8 BDs to a GSO_MAX_SIZE skb. Raise the minimum
+TX ring size (BNXT_MIN_TX_DESC_CNT) and the point at which the TX queue
+is stopped, so that a packet of the largest size always fits. With
+MAX_SKB_FRAGS at 17, the minimum TX ring size grows from 19 to 27 BDs.
+
+With CONFIG_MAX_SKB_FRAGS raised above the default, an skb can need more
+data BDs than a packet can have, either because splitting added BDs or
+because it has more than TX_MAX_FRAGS frags. Clear the GSO features of
+such skbs in bnxt_features_check() so the stack segments them.
+Also linearize skbs that still need more than TX_MAX_FRAGS data BDs in
+bnxt_start_xmit(), so that the BD count in the long BD never wraps.
+The check in bnxt_features_check() is not enough, since the skb size can
+be modified afterwards. For example, validate_xmit_vlan() can push a
+4-byte VLAN tag into the head after bnxt_features_check() has counted the
+BDs.
+
+Found by enabling BIG TCP on a Broadcom NIC host.
+Tested on x86_64 with the tso.py selftest and with tcp_mmap sending
+MSG_ZEROCOPY BIG TCP traffic with frags larger than 64KB.
+
+This patch relies on commit 3cb430e62c83 ("net: bnxt: Use dma_unmap_len
+for TX completion unmapping"), so it can only be backported to stable
+trees as far back as 7.1.
+
+Fixes: b6488b161ab2 ("bnxt: Use generic HBH removal helper in tx path")
+Cc: stable@vger.kernel.org # 7.1.x
+Signed-off-by: Narcisa Vasile <narcisav.kernel@gmail.com>
+---
+v5:
+ - linearize skbs that need more than TX_MAX_FRAGS data BDs in the
+   existing linearize check in bnxt_start_xmit() instead of dropping
+   them (Michael)
+
+v4: https://lore.kernel.org/netdev/20261207031637.42671-1-narcisav.kernel@gmail.com/
+ - bring back the TX_MAX_FRAGS check in bnxt_start_xmit(), the skb can
+   still change after bnxt_features_check() (e.g. a SW VLAN push) and
+   only xmit sees the final skb (Sashiko)
+ - drop the Reviewed-by tags from Michael and Joe: the code is v3 plus
+   the check above, i.e. v1 minus a comment line
+
+v3: https://lore.kernel.org/netdev/20261204060015.15576-1-narcisav.kernel@gmail.com/
+- No code changes
+- Update commit message to remove a stale reference and note
+  the dependency on commit 3cb430e62c83 for backports. (Joe)
+- Add CC line for stable to limit backports to 7.1 (Joe)
+- Kept the Reviewed-by tags from Michael and Joe, since no
+  code changes were made in this version.
+
+v2: https://lore.kernel.org/netdev/20261201030158.28732-1-narcisav.kernel@gmail.com/
+- Remove the check in bnxt_start_xmit() for skbs needing more
+  than TX_MAX_FRAGS data BDs, as it can't trigger (Michael)
+
+v1: https://lore.kernel.org/netdev/20261119223854.3050-1-narcisav.kernel@gmail.com/
+
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c | 131 +++++++++++++++++-----
+ drivers/net/ethernet/broadcom/bnxt/bnxt.h |  21 +++-
+ 2 files changed, 121 insertions(+), 31 deletions(-)
+
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+index 3c5cb617f1edb..b8e06501ae35b 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+@@ -478,6 +478,64 @@ static void bnxt_txr_db_kick(struct bnxt *bp, struct bnxt_tx_ring_info *txr,
+ 	txr->kick_pending = 0;
+ }
+ 
++static unsigned int bnxt_tx_buf_extra_bds(unsigned int len)
++{
++	return len > BNXT_TX_MAX_BD_LEN ?
++	       DIV_ROUND_UP(len, BNXT_TX_SPLIT_BD_LEN) - 1 : 0;
++}
++
++static unsigned int bnxt_tx_buf_first_bd_len(unsigned int len)
++{
++	return len > BNXT_TX_MAX_BD_LEN ? BNXT_TX_SPLIT_BD_LEN : len;
++}
++
++static unsigned int bnxt_tx_nr_data_bds(const struct sk_buff *skb)
++{
++	const struct skb_shared_info *shinfo = skb_shinfo(skb);
++	unsigned int i, bds;
++
++	if (likely(skb->len <= BNXT_TX_MAX_BD_LEN))
++		return shinfo->nr_frags;
++
++	/* Count data BDs, excluding the first head BD and the extended BD. */
++	bds = shinfo->nr_frags + bnxt_tx_buf_extra_bds(skb_headlen(skb));
++	for (i = 0; i < shinfo->nr_frags; i++)
++		bds += bnxt_tx_buf_extra_bds(skb_frag_size(&shinfo->frags[i]));
++
++	return bds;
++}
++
++/* Fill the BDs for the tail of a mapped buffer that didn't fit in its
++ * first BD.  Only the first BD of the buffer holds the DMA unmap info.
++ * Returns the last BD filled.
++ */
++static struct tx_bd *bnxt_tx_split_buf(struct bnxt *bp,
++				       struct bnxt_tx_ring_info *txr,
++				       u16 *prod, dma_addr_t mapping,
++				       unsigned int len)
++{
++	struct bnxt_sw_tx_bd *tx_buf;
++	unsigned int bd_len;
++	struct tx_bd *txbd;
++
++	do {
++		*prod = NEXT_TX(*prod);
++		txbd = &txr->tx_desc_ring[TX_RING(bp, *prod)][TX_IDX(*prod)];
++		tx_buf = &txr->tx_buf_ring[RING_TX(bp, *prod)];
++		dma_unmap_len_set(tx_buf, len, 0);
++
++		bd_len = min(len, BNXT_TX_SPLIT_BD_LEN);
++		txbd->tx_bd_haddr = cpu_to_le64(mapping);
++		txbd->tx_bd_len_flags_type =
++			cpu_to_le32(bd_len << TX_BD_LEN_SHIFT);
++
++		mapping += bd_len;
++		len -= bd_len;
++	} while (len);
++
++	return txbd;
++}
++
+ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ {
+ 	struct bnxt *bp = netdev_priv(dev);
+@@ -489,8 +547,8 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	unsigned int length;
+ 	u32 len, free_size, vlan_tag_flags, cfa_action, flags;
+ 	struct bnxt_ptp_cfg *ptp = bp->ptp_cfg;
++	u16 prod, last_frag, nr_bds, txts_prod;
+ 	struct pci_dev *pdev = bp->pdev;
+-	u16 prod, last_frag, txts_prod;
+ 	struct bnxt_tx_ring_info *txr;
+ 	struct bnxt_sw_tx_bd *tx_buf;
+ 	__le32 lflags = 0;
+@@ -507,10 +565,12 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	txr = &bp->tx_ring[bp->tx_ring_map[i]];
+ 	prod = txr->tx_prod;
+ 
+-#if (MAX_SKB_FRAGS > TX_MAX_FRAGS)
+-	if (skb_shinfo(skb)->nr_frags > TX_MAX_FRAGS) {
+-		netdev_warn_once(dev, "SKB has too many (%d) fragments, max supported is %d.  SKB will be linearized.\n",
+-				 skb_shinfo(skb)->nr_frags, TX_MAX_FRAGS);
++#if (BNXT_TX_MAX_SKB_BDS > TX_MAX_BD_CNT)
++	/* Linearize skbs that need more BDs than one packet can use. */
++	nr_bds = bnxt_tx_nr_data_bds(skb);
++	if (unlikely(nr_bds > TX_MAX_FRAGS)) {
++		netdev_warn_once(dev, "SKB needs too many (%d) TX BDs, max supported is %d.  SKB will be linearized.\n",
++				 nr_bds, TX_MAX_FRAGS);
+ 		if (skb_linearize(skb))
+ 			goto tx_free;
+ 	}
+@@ -546,8 +606,11 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		goto tx_kick_pending;
+ 	}
+ 
++	/* Data BDs after the long BD and the extended BD */
++	nr_bds = bnxt_tx_nr_data_bds(skb);
++
+ 	free_size = bnxt_tx_avail(bp, txr);
+-	if (unlikely(free_size < skb_shinfo(skb)->nr_frags + 2)) {
++	if (unlikely(free_size < nr_bds + 2)) {
+ 		/* We must have raced with NAPI cleanup */
+ 		if (net_ratelimit() && txr->kick_pending)
+ 			netif_warn(bp, tx_err, dev,
+@@ -565,7 +628,7 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 
+ 	tx_buf = &txr->tx_buf_ring[RING_TX(bp, prod)];
+ 	tx_buf->skb = skb;
+-	tx_buf->nr_frags = last_frag;
++	tx_buf->nr_frags = nr_bds;
+ 
+ 	vlan_tag_flags = 0;
+ 	cfa_action = bnxt_xmit_get_cfa_action(skb);
+@@ -689,11 +752,11 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 
+ 	dma_unmap_addr_set(tx_buf, mapping, mapping);
+ 	dma_unmap_len_set(tx_buf, len, len);
+-	flags = (len << TX_BD_LEN_SHIFT) | TX_BD_TYPE_LONG_TX_BD |
+-		TX_BD_CNT(last_frag + 2);
++	flags = (bnxt_tx_buf_first_bd_len(len) << TX_BD_LEN_SHIFT) |
++		TX_BD_TYPE_LONG_TX_BD | TX_BD_CNT(nr_bds + 2);
+ 
+ 	txbd->tx_bd_haddr = cpu_to_le64(mapping);
+-	txbd->tx_bd_opaque = SET_TX_OPAQUE(bp, txr, prod, 2 + last_frag);
++	txbd->tx_bd_opaque = SET_TX_OPAQUE(bp, txr, prod, 2 + nr_bds);
+ 
+ 	prod = NEXT_TX(prod);
+ 	txbd1 = bnxt_init_ext_bd(bp, txr, prod, lflags, vlan_tag_flags,
+@@ -731,13 +794,17 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	if (unlikely(length >= ARRAY_SIZE(bnxt_lhint_arr))) {
+ 		dev_warn_ratelimited(&pdev->dev, "Dropped oversize %d bytes TX packet.\n",
+ 				     skb->len);
+-		i = 0;
+-		goto tx_dma_error;
++		goto tx_unmap_head;
+ 	}
+ 	flags |= bnxt_lhint_arr[length];
+ 	txbd->tx_bd_len_flags_type = cpu_to_le32(flags);
+ 
+ 	txbd0 = txbd;
++	if (unlikely(len > BNXT_TX_MAX_BD_LEN))
++		txbd = bnxt_tx_split_buf(bp, txr, &prod,
++					 mapping + BNXT_TX_SPLIT_BD_LEN,
++					 len - BNXT_TX_SPLIT_BD_LEN);
++
+ 	for (i = 0; i < last_frag; i++) {
+ 		frag = &skb_shinfo(skb)->frags[i];
+ 		prod = NEXT_TX(prod);
+@@ -757,8 +824,13 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 
+ 		txbd->tx_bd_haddr = cpu_to_le64(mapping);
+ 
+-		flags = len << TX_BD_LEN_SHIFT;
++		flags = bnxt_tx_buf_first_bd_len(len) << TX_BD_LEN_SHIFT;
+ 		txbd->tx_bd_len_flags_type = cpu_to_le32(flags);
++
++		if (unlikely(len > BNXT_TX_MAX_BD_LEN))
++			txbd = bnxt_tx_split_buf(bp, txr, &prod,
++						 mapping + BNXT_TX_SPLIT_BD_LEN,
++						 len - BNXT_TX_SPLIT_BD_LEN);
+ 	}
+ 
+ 	txbd->tx_bd_len_flags_type |= cpu_to_le32(TX_BD_FLAGS_PACKET_END);
+@@ -784,7 +856,7 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 
+ tx_done:
+ 
+-	if (unlikely(bnxt_tx_avail(bp, txr) <= MAX_SKB_FRAGS + 1)) {
++	if (unlikely(bnxt_tx_avail(bp, txr) < BNXT_TX_MAX_SKB_BDS)) {
+ 		if (txr->kick_pending)
+ 			bnxt_txr_db_kick(bp, txr, prod);
+ 
+@@ -794,26 +866,25 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	return NETDEV_TX_OK;
+ 
+ tx_dma_error:
+-	last_frag = i;
+-
+-	/* start back at beginning and unmap skb */
+-	prod = txr->tx_prod;
+-	tx_buf = &txr->tx_buf_ring[RING_TX(bp, prod)];
+-	dma_unmap_single(&pdev->dev, dma_unmap_addr(tx_buf, mapping),
+-			 skb_headlen(skb), DMA_TO_DEVICE);
+-	prod = NEXT_TX(prod);
+-
+-	/* unmap remaining mapped pages */
+-	for (i = 0; i < last_frag; i++) {
++	/* unmap the BDs between the extended BD and the failed one */
++	nr_bds = prod - txr->tx_prod - 2;
++	prod = NEXT_TX(txr->tx_prod);
++	for (i = 0; i < nr_bds; i++) {
+ 		prod = NEXT_TX(prod);
+ 		tx_buf = &txr->tx_buf_ring[RING_TX(bp, prod)];
+-		frag = &skb_shinfo(skb)->frags[i];
++		if (!dma_unmap_len(tx_buf, len))
++			continue;
+ 		netmem_dma_unmap_page_attrs(&pdev->dev,
+ 					    dma_unmap_addr(tx_buf, mapping),
+-					    skb_frag_size(frag),
++					    dma_unmap_len(tx_buf, len),
+ 					    DMA_TO_DEVICE, 0);
+ 	}
+ 
++tx_unmap_head:
++	tx_buf = &txr->tx_buf_ring[RING_TX(bp, txr->tx_prod)];
++	dma_unmap_single(&pdev->dev, dma_unmap_addr(tx_buf, mapping),
++			 skb_headlen(skb), DMA_TO_DEVICE);
++
+ tx_free:
+ 	dev_kfree_skb_any(skb);
+ tx_kick_pending:
+@@ -14367,6 +14438,12 @@ static netdev_features_t bnxt_features_check(struct sk_buff *skb,
+ 
+ 	features = vlan_features_check(skb, features);
+ 
++#if (BNXT_TX_MAX_SKB_BDS > TX_MAX_BD_CNT)
++	/* Let the stack segment skbs that exceed the TX BD limit per packet. */
++	if (unlikely(bnxt_tx_nr_data_bds(skb) > TX_MAX_FRAGS))
++		features &= ~NETIF_F_GSO_MASK;
++#endif
++
+ 	/* SW USO pads at most the last segment; let the stack segment skbs
+ 	 * where every segment would be shorter than BNXT_MIN_PKT_SIZE.
+ 	 */
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.h b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
+index 51c1568432b67..c9ecac37531d1 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.h
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
+@@ -26,6 +26,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/rhashtable.h>
+ #include <linux/crash_dump.h>
++#include <linux/sizes.h>
+ #include <net/devlink.h>
+ #include <net/dst_metadata.h>
+ #include <net/xdp.h>
+@@ -90,6 +91,20 @@ struct tx_bd {
+ 
+ #define TX_MAX_FRAGS		(TX_MAX_BD_CNT - 2)
+ 
++/* Largest length that fits in TX_BD_LEN. */
++#define BNXT_TX_MAX_BD_LEN	0xffff
++
++/* BD length for split buffers, a multiple of 4K so that 64K frags don't
++ * end with a 1-byte BD.
++ */
++#define BNXT_TX_SPLIT_BD_LEN	(BNXT_TX_MAX_BD_LEN & ~(SZ_4K - 1))
++
++/* Most BDs one skb can need: one per frag, extra BDs from splitting,
++ * plus the long BD and the extended BD.
++ */
++#define BNXT_TX_MAX_SKB_BDS	\
++	(MAX_SKB_FRAGS + GSO_MAX_SIZE / BNXT_TX_SPLIT_BD_LEN + 2)
++
+ struct tx_bd_ext {
+ 	__le32 tx_bd_hsize_lflags;
+ 	#define TX_BD_FLAGS_TCP_UDP_CHKSUM			(1 << 0)
+@@ -824,10 +839,8 @@ struct nqe_cn {
+ #define BNXT_MAX_RX_JUM_DESC_CNT	(RX_DESC_CNT * MAX_RX_AGG_PAGES - 1)
+ #define BNXT_MAX_TX_DESC_CNT		(TX_DESC_CNT * MAX_TX_PAGES - 1)
+ 
+-/* Minimum TX BDs for a TX packet with MAX_SKB_FRAGS + 1.  We need one extra
+- * BD because the first TX BD is always a long BD.
+- */
+-#define BNXT_MIN_TX_DESC_CNT		(MAX_SKB_FRAGS + 2)
++/* Minimum TX BDs to fit the largest TX packet. */
++#define BNXT_MIN_TX_DESC_CNT		BNXT_TX_MAX_SKB_BDS
+ 
+ #define RX_RING(bp, x)	(((x) & (bp)->rx_ring_mask) >> (BNXT_PAGE_SHIFT - 4))
+ #define RX_AGG_RING(bp, x)	(((x) & (bp)->rx_agg_ring_mask) >>	\
+-- 
+2.53.1-Meta
+
