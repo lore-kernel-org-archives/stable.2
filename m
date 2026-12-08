@@ -1,124 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796773383;
-	b=VWsLXjkixUiIRH3lXk3XbS2UVnW//AWg5T59Dtz8vbvO5w1Qa8gjCS+lbr0hmQCnlgps
-	 KcDbLZ/PLwJ81AJ9U/ljBk1qeTxM6W4GrDVHchQToeyvTGJvQ20XnDPVZObEXT8l0XG9l
-	 NasVkydSmHdti4si9wa7nXN392U7f6UjZbbnWTCzPTKIxdbfT5X9o97nEfqB1lSGfTdfs
-	 xMe4fm+FrE53W407mjvvqZ1RBCvP625lYCFlNQTM8dCRTWo3smzm/todf5W3y96COzQkJ
-	 elCwBozXGcaMXfvMsWARlTw6rvljMI+DcOtF93cWlZLWRKe8h0aIG5JXZ7dBmY/5+2A==
+	t=1796773453;
+	b=kDkLiJctolzdhjhv/lpUL6KEyCA4BLMHt8I5CLa4oyNU/pN0NgexPZND946GYsaBtgUU
+	 PVqPbPI3RhKq0QFwnzx+n3M4dSXZ4LTjVOP8JNRAud1QrBtSVbQEEF8hlUyhDeMr/tU7r
+	 qmSuy13OMq3Rem0vXscuXRaXmBAooSdjkiGnX8aW4AvsoJRYK4RhCIozgER9ir+b5P1UP
+	 6E0pu3asw2l7KOYTSBdYpmxp7L62imxiCsF8Afxg8pXJjXE4lv56rJ2dkr4VVHprd4AtM
+	 9P0Va2uMK4+Upli72TS7/Cx64zkQtz19LRwgmnzbG15yZ7YoFXg7dN1A1WgiMOt+Ulw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796773383;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=5e5R+IrbxV405f8dgGGy/UhCVp9edqy6/l1cltoQj8Y=;
-	b=CqkXwiN4IxEjCNWcUKVGeYQXfdfUo3zJ6+kKd6uNyta4zdu+dkDmVOnosGpg0WIH3UWQ
-	 Paj8wu3NCGLZeQIEaiZXojjAS8SXJwQetJXTb1Ewo2DOsX5yyhP//DmIgz7+hl2Zur7mx
-	 BqWK2SpKXoiQEiKfTgrEzS+U0gbdYmF9eeSjiQNyC6LixCBQpP4PnHBRIDiXzrXjFrfu6
-	 Fpd8u9gDLAQpxUBUmOAo63DDH1z+xLdFkvLH9EVkwzwnETckqIPmnTxE6pu+djFOMZc+h
-	 F/asPBvyh4uRtHij2fz0qJZpaO15yDabmAbZXpUd5c5BZOPbGZLf2385+TO2xk0b2Vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796773453;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=mMx5CHpkJEDhGqh0XoAaP7jCT8qaNjXPWDtCOpp1XcM=;
+	b=1eiLNFwiaYHaCm9l9ud+R7kX0X5CB0cjwFlSs2leKA+u/umdfEw9jdfayurS4fIPgko4
+	 tomX7ezfInEJgHik0SFSRu0XLFptvUveoozkBiED0q1SPPgKTN4R67xQ3fkVUn0C/S3FB
+	 JNyJykM/HPa3Hea7b58e2QAF3YZmADZN8ad0yN/SEH2v4IACmzPBRGip4NU8C6V/fioXu
+	 VPIEWCaEq25Qbxeh42DZm/iP0SYB3A5qoc/oeCHx/Fej8KRo79ZnC+4Tt6u3abaqPE1zj
+	 3NgJmCXCnAJAUv/CqSpKjLDOLWfZJRvEOwub834KRySe4wpNcIc8CWtjf3/9r3slVZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=Hvsmk7iU;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="aK/FjCWs";
-	arc=none smtp.remote-ip=202.12.124.155
-Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Fq+1cYKF;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 129B8606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 23:43:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 129B8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F84B606A32D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 23:44:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F84B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=Hvsmk7iU;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=aK/FjCWs
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 5C96F7A01C2
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 18:43:01 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Tue, 08 Dec 2026 18:43:01 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796773380;
-	 x=1796859780; bh=5e5R+IrbxV405f8dgGGy/UhCVp9edqy6/l1cltoQj8Y=; b=
-	Hvsmk7iUzKrMOQhc1/ZEME3spUiWNjnu4usBEhi9FLTK6uANp2ZMQhDVJoikDlPD
-	Z8uHebtNC9XPp4y/RocNhZtopz/5mrhta2F9+sZ3FDhoms8yG7Oc6e5V0mi06Gn5
-	gFj3ENXJEF3upUQBskEypbSnNbn33TqgYN9x0k3lVsj4duF+FBZHnlVqQ7Ga3fET
-	9LztAeT+I571K7zlPCVvQGQgyiIIywpNve+Ywp61X11eJgxxVifF1Csu0o/QB97F
-	IQzQ3W1VIVmILL42nnfrzqgfJB6mGcJIZtY/+o3hhoi2GRCwyRYgWB3PAiVnU/qz
-	vlwymcY5GS87u7pj07u2VQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796773380; x=
-	1796859780; bh=5e5R+IrbxV405f8dgGGy/UhCVp9edqy6/l1cltoQj8Y=; b=a
-	K/FjCWsD1690g8Ggl1tZMw9KRZHSvdsJX3KWUrNj8lNMEkSxiZRCOYJZFc0ayxJq
-	1tfx44N/cBSxFaBUKwAhLDZt0ugLzsU47t9iIRa0FRAyaa1ZV+y2lul0R8UINKP7
-	poY7zIwVlgMO1460hDThsj4LAA6XBaWN6YlclQNFB4mw6Fn5MfnMAE207hXlFrHL
-	J7sO0yy0MgYi//kTQrZWQBNNNZ7QaTHAAeY+CZbPx5EbRbY8VBBsaCMO4y9HqyyO
-	Z1mKKfF4HQBasu8MfBWqd4PswgDMGKuIM5f2Qjo9y2WTIncZuHWuRQck8uQrXvUN
-	AqsUXWukTwL7L8yulrXLQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796773380; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:JwnnL6W/JqthaRBAEgYgM0Vhezfk/5iCI1fGXitsxC7B+Zz
-	FRcbNv8m4wOU6QzIafIUBog53YQ3FTVvVxRkJVB4d6kw9VSMfhUjTnDewJHJyPz/
-	6U2eGsHk1eCjJ6TSYpdfy9zWXfS1UXynVcBS/t6UAxg57sIUtwaPahBHY8vzWzTp
-	j/9xAE/EFJbrBew4uuuwMG28w98gXARzFhyN2hxzVMVILqW+LZ5Ops3MWFZADZyO
-	m/7Le15/JkGARmjYENCP1URkPrdtqi0Od+KisZEvCNjPHWQQCt1i/pWAc3PS1GPq
-	0eny9Vq87LMzd8ykveKv0Md6QHiYt6ckXfCLgSA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:nQp7MMrRAz1+svW5zq/AcaTNqs/3XZZ5Yp5J7n0BzxA=:BdMDI7pC1VChmOgEwp7Lz2NdVVSnnZOORDWYkb5xRNg=;
-X-ME-Sender: <xms:BJYYa-Opk4Umx-ySuDlMMkUL-4Ky_QD6llmNn3Y8AZO7FXDez8Fdpg>
-    <xme:BJYYa2S3suU1Uvll3RYhGWKmhjU9fScF2tXdO6K5gXoyXlW7vvKQjnQApiYqykUM-
-    RiHKjK_294GiFXl-SZwtl6QUwgzp4pefR_tc-zwu70HvK6bIeLDjgU>
-X-ME-Received: <xmr:BJYYa8i8gYy6WvQEssP7Xd7xSUaHPaEY835uHbZoetre36-yr06K98XZLlxOJQ>
-X-ME-Proxy-Cause: dmFkZTFm7OBSEKvS1xHADKoTNcdDXHxQJM88CNGKHs0N2mufRtOMnRVOsXl4AQiat7FO1v
-    sPMcwmDug7bF/Dq1TAHTEjVQUiGTLuFPqPKYpWCSSkVqCfdydQhonyyOHc8kn7sLSLN9lu
-    t8/d/ynhLbwvEAeBMhi7JF2O29pknEG2chO2PAZMQcHC5zyI8JPjeNz92OAZw44D37CXBi
-    zOGnqmEKepA+rea1tpVvIWXkbejhUn5RzA9hXHW7shlvvWlgBRy0D/W5YZj2SqvEU6ps6g
-    Qqm/xRxjLY4j/CLQ+NAGoGY1fu4sQqR+0hNnHimeQVF+AJUs+HlV3OLhf1QXmFl313q5Wj
-    tGR45G2WRlCOg1+XKtXDzsI/B7sCbMDizraUXHrzoyvQZe+qp3orm4x3rotSJBsUa2Smzf
-    KeY2XCAo5XxVxOzp2wZcH2r+/JofjD1M6y/kAcxBDVzc2CT6Y2yuT2Dd+MqjvUHLS2GsEh
-    iolB2eJTF73wtk2G6JA32gc44ML37WuSlEBkRbVSHTv6aDILaiKcbxSB8p0EBdOggb46QH
-    WY1ISwQThIQ+rADdEF3ma6TdGed2dic0lyX95NAtT+eZmrph4M6cMIlbcTs2D2boJig0Cw
-    oGK4EdxCb57IVr7gRvoIzjPeAAVJz7V6C9LXweBRBCIwYZc/Hvat5Mxhah7Q
-X-ME-Proxy: <xmx:BJYYa_8vaWrkTL3jco16OJ6u_ztlUti1k0o2VBRw9Es-0SCf7llxww>
-    <xmx:BJYYazEABT-0IV6tL_OEJ7Ir4AOxsoNdUTY-2TRzkoihghyUm5cOxg>
-    <xmx:BJYYaykfR_1ltPOsMwsvd1PiUv6tg9r2tgH9M-vZi3Nn5RnShSVMeQ>
-    <xmx:BJYYa3b2VvCj8MK8m1FtFTAHjSl9txuwq2Rre1jYtWBwH8s5Mbv7mw>
-    <xmx:BJYYa2yfnZumtP5wta7nPzhYVfxvdFvtmjply9PdlxnnmoNOzGsemnZy>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 18:42:59 -0500 (EST)
-Date: Tue, 8 Dec 2026 16:42:57 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: James Houghton <jthoughton@google.com>
-Cc: Cornelia Huck <cohuck@redhat.com>, Samiullah Khawaja
- <skhawaja@google.com>, kvm@vger.kernel.org, stable@vger.kernel.org,
- alex@shazbot.org
-Subject: Re: [PATCH 1/3] vfio/type1: Don't unpin pages on iommu_unmap()
- failure in vfio_iommu_replay()
-Message-ID: <20261208164257.39d9b859@shazbot.org>
-In-Reply-To: <20261208191945.2481980-2-jthoughton@google.com>
-References: <20261208191945.2481980-1-jthoughton@google.com>
-	<20261208191945.2481980-2-jthoughton@google.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Fq+1cYKF
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-382af5cfc58so914124eec.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 15:44:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796773452; x=1797378252; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mMx5CHpkJEDhGqh0XoAaP7jCT8qaNjXPWDtCOpp1XcM=;
+        b=Fq+1cYKFBDf5O24JSEewkw0JsUY15TAx+l2j67R6Z3F0Q6ztqynU3+Oa4/caHi9DPV
+         WTn3h48uL3KT9pXwnSMVENZqmLwlNNaeX0slsbHTvLocLeph652DJk8t3edXODoMAOWJ
+         w4/klvaVUBVGW1LZ9sB36IhDnno9UBWNHhWVv4b9cLoJjXYnJAd87RmXOwePshhgj9UQ
+         XahZu1dPktfhAuqulQD1o7vl8tHdthC+00JuVypDSUqahA/liTNgOghmFDdyzmIvhTVA
+         EYAdDwgSCezEm85dexnUuYnFs6owShYvq/u1oQHtd17bjiMkG8G6hLa3+z3Ob8lE1pMc
+         ae6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796773452; x=1797378252;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mMx5CHpkJEDhGqh0XoAaP7jCT8qaNjXPWDtCOpp1XcM=;
+        b=UbDOVjzNiO3qDxTgkpg1CX9//t74/fhcrnv3dBYFsRCY8ISVkoBGg/M6EApf5CZokS
+         WbRXjp4d+UAotK3wvi8iKCtjFVGFwHpq9sA48omNdEvICCKVTb969qGqhWX9YrdB6xrw
+         A5vvnCZDHvvB77uqCk7tFLbdAor8XfjiYvCIkhcYpl0i+ve32amighhGAOpxqKyvAcc1
+         JhQJi6L/1EzFs+eU6KxmGrSt7N/EHhnLJdf4RS432h7cTF31x7PfTWfhjTAsfuMPLPpn
+         mKHoL1nY3NfLXzdhnFjIAuwqGoPNch+9cnT7AibBzG0SfpW33wkBkmIz+1+V1toBLuel
+         zQlA==
+X-Forwarded-Encrypted: i=1; AL+hErHlGfTMJjYuKFkYp8/tzFWM5nxE7lxEqfI8ocNaoUYor7mb+iDTQR8wMUOtssQ5Flh6xaTdT/o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1XGPtdsyJfeGwdk4orgov/B3PYzn4SfwPPSkD4MrcINGI3hk5
+	jBqbTwyeI4vBGnwQYEmlr3v4E3blZuoXS+6b1Y0ZxT9F8R6XFY+/fLPxLWMjFRYWMvBxLSTfGll
+	8cw==
+X-Received: from dybgx3.prod.google.com ([2002:a05:7301:2403:b0:386:a9a2:8073])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:6191:10b0:385:774:fb23
+ with SMTP id 5a478bee46e88-389bc4fc55bmr799732eec.6.1796773452089; Tue, 08
+ Dec 2026 15:44:12 -0800 (PST)
+Date: Tue,  8 Dec 2026 23:44:08 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -127,76 +75,146 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208234408.1910503-1-elkin@google.com>
+Subject: [PATCH] virtio_pci: clear vqs[] on error in vp_find_vqs_{msix,intx}()
+From: Elkin Cruz <elkin@google.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+	"=?UTF-8?q?Eugenio=20P=C3=A9rez?=" <eperezma@redhat.com>
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>, virtualization@lists.linux.dev, 
+	llvm@lists.linux.dev, irogers@google.com, linux-kernel@vger.kernel.org, 
+	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue,  8 Dec 2026 19:19:43 +0000
-James Houghton <jthoughton@google.com> wrote:
+vp_find_vqs_msix() and vp_find_vqs_intx() write the return value of
+vp_find_one_vq_msix() and vp_setup_vq() directly into caller-supplied
+vqs[i], and on failure call vp_del_vqs(vdev) without clearing either the
+ERR_PTR() stored in vqs[i] or the freed struct virtqueue pointers in
+vqs[0..i-1].
 
-> In vfio_iommu_replay()'s error unwind path, iommu_unmap()'s return value
-> is ignored before calling vfio_unpin_pages_remote(). If iommu_unmap()
-> fails or only partially unmaps the range, pages that are still mapped in
-> the IOMMU get unpinned (risking DMA UAF), and because pos is not
-> advanced when iommu_iova_to_phys() remains non-zero, the unwind loop
-> spins indefinitely and repeatedly unpins the same pages.
+Virtio drivers that tear down virtqueues across freeze/restore (such as
+virtio_can in drivers/net/can/virtio_can.c, or virtio_transport prior
+to commit 2a24ba1694f1 ("vsock/virtio: clear vqs[] to avoid a UAF on a
+failed PM restore")) clear their vqs[] array on freeze and re-populate
+it via virtio_find_vqs() on restore. If vp_find_vqs() fails during
+virtio_can_restore() while the device remains bound, a subsequent
+virtio_can_remove() or freeze calls virtio_can_del_vq(), which bypasses
+if (!vq) return and passes the ERR_PTR() or dangling virtqueue pointers
+into virtqueue_detach_unused_buf().
 
-But this is suggesting that there's a mapping that we can't unmap, is
-that really possible?
+Stage each virtqueue pointer in a local variable before storing it into
+vqs[i], and clear all populated vqs[0..i-1] slots to NULL after
+vp_del_vqs() on the error unwind paths.
+
+Fixes: d2a7ddda9ffb ("virtio: find_vqs/del_vqs virtio operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Elkin Cruz <elkin@google.com>
+---
+
+I am trying out new Clang static analysis checks for kernel bug
+classes, and they flagged this code as possibly buggy. The findings
+were triaged/fixed and commit descriptions were drafted with help of AI,
+then checked against linux-next (not runtime-tested on hardware).
+
+Thanks,
+Elkin
+
+ drivers/virtio/virtio_pci_common.c | 33 ++++++++++++++++++------------
+ 1 file changed, 20 insertions(+), 13 deletions(-)
+
+diff --git a/drivers/virtio/virtio_pci_common.c b/drivers/virtio/virtio_pci_common.c
+index 79d3395f3705..fb68c7cb7477 100644
+--- a/drivers/virtio/virtio_pci_common.c
++++ b/drivers/virtio/virtio_pci_common.c
+@@ -387,7 +387,7 @@ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
+ 	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
+ 	struct virtio_pci_admin_vq *avq = &vp_dev->admin_vq;
+ 	struct virtqueue_info *vqi;
+-	int i, err, nvectors, allocated_vectors, queue_idx = 0;
++	int i = 0, err, nvectors, allocated_vectors, queue_idx = 0;
+ 	struct virtqueue *vq;
+ 	bool per_vq_vectors;
+ 	u16 avq_num = 0;
+@@ -419,6 +419,7 @@ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
+ 		nvectors = 2;
+ 	}
  
-> Only unpin the pages that were actually unmapped,
++	i = 0;
+ 	err = vp_request_msix_vectors(vdev, nvectors, per_vq_vectors, desc);
+ 	if (err)
+ 		goto error_find;
+@@ -431,15 +432,16 @@ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
+ 			vqs[i] = NULL;
+ 			continue;
+ 		}
+-		vqs[i] = vp_find_one_vq_msix(vdev, queue_idx, vqi->callback,
+-					     vqi->name, vqi->ctx, false,
+-					     &allocated_vectors, vector_policy,
+-					     &vp_dev->vqs[queue_idx]);
++		vq = vp_find_one_vq_msix(vdev, queue_idx, vqi->callback,
++					 vqi->name, vqi->ctx, false,
++					 &allocated_vectors, vector_policy,
++					 &vp_dev->vqs[queue_idx]);
+ 		queue_idx++;
+-		if (IS_ERR(vqs[i])) {
+-			err = PTR_ERR(vqs[i]);
++		if (IS_ERR(vq)) {
++			err = PTR_ERR(vq);
+ 			goto error_find;
+ 		}
++		vqs[i] = vq;
+ 	}
+ 
+ 	if (!avq_num)
+@@ -457,6 +459,8 @@ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
+ 
+ error_find:
+ 	vp_del_vqs(vdev);
++	while (--i >= 0)
++		vqs[i] = NULL;
+ 	return err;
+ }
+ 
+@@ -466,7 +470,7 @@ static int vp_find_vqs_intx(struct virtio_device *vdev, unsigned int nvqs,
+ {
+ 	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
+ 	struct virtio_pci_admin_vq *avq = &vp_dev->admin_vq;
+-	int i, err, queue_idx = 0;
++	int i = 0, err, queue_idx = 0;
+ 	struct virtqueue *vq;
+ 	u16 avq_num = 0;
+ 
+@@ -494,14 +498,15 @@ static int vp_find_vqs_intx(struct virtio_device *vdev, unsigned int nvqs,
+ 			vqs[i] = NULL;
+ 			continue;
+ 		}
+-		vqs[i] = vp_setup_vq(vdev, queue_idx, vqi->callback,
+-				     vqi->name, vqi->ctx,
+-				     VIRTIO_MSI_NO_VECTOR, &vp_dev->vqs[queue_idx]);
++		vq = vp_setup_vq(vdev, queue_idx, vqi->callback,
++				 vqi->name, vqi->ctx,
++				 VIRTIO_MSI_NO_VECTOR, &vp_dev->vqs[queue_idx]);
+ 		queue_idx++;
+-		if (IS_ERR(vqs[i])) {
+-			err = PTR_ERR(vqs[i]);
++		if (IS_ERR(vq)) {
++			err = PTR_ERR(vq);
+ 			goto out_del_vqs;
+ 		}
++		vqs[i] = vq;
+ 	}
+ 
+ 	if (!avq_num)
+@@ -518,6 +523,8 @@ static int vp_find_vqs_intx(struct virtio_device *vdev, unsigned int nvqs,
+ 	return 0;
+ out_del_vqs:
+ 	vp_del_vqs(vdev);
++	while (--i >= 0)
++		vqs[i] = NULL;
+ 	return err;
+ }
+ 
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-I can get behind that.  We could probably even trust the IOMMU to
-advance pos by unmapped.
-
-> and WARN_ON_ONCE and
-> break out of the unwind loop if unmapped != size, matching the error
-> handling pattern used in unmap_unpin_slow().
-
-But the existing code already handles unmapped < size.  We step through
-iova_to_phys, advancing pos, to the point where we find an entry and
-continue from there.  The WARN_ON+break at the first slightly
-unexpected unmap is actually reducing the robustness.
-
-Is the better WARN_ON+break condition (!unmapped)?  Thanks,
-
-Alex
-
-> Fixes: aae7a75a821a ("vfio/type1: Add proper error unwind for vfio_iommu_replay()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: James Houghton <jthoughton@google.com>
-> ---
->  drivers/vfio/vfio_iommu_type1.c | 13 +++++++++----
->  1 file changed, 9 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/vfio/vfio_iommu_type1.c b/drivers/vfio/vfio_iommu_type1.c
-> index f7addfbe1aab..00d4d2a6e977 100644
-> --- a/drivers/vfio/vfio_iommu_type1.c
-> +++ b/drivers/vfio/vfio_iommu_type1.c
-> @@ -1919,7 +1919,7 @@ static int vfio_iommu_replay(struct vfio_iommu *iommu,
->  		while (pos < dma->size) {
->  			dma_addr_t iova = dma->iova + pos;
->  			phys_addr_t phys, p;
-> -			size_t size;
-> +			size_t size, unmapped;
->  			dma_addr_t i;
->  
->  			phys = iommu_iova_to_phys(domain->domain, iova);
-> @@ -1938,9 +1938,14 @@ static int vfio_iommu_replay(struct vfio_iommu *iommu,
->  				i += PAGE_SIZE;
->  			}
->  
-> -			iommu_unmap(domain->domain, iova, size);
-> -			vfio_unpin_pages_remote(dma, iova, phys >> PAGE_SHIFT,
-> -						size >> PAGE_SHIFT, true);
-> +			unmapped = iommu_unmap(domain->domain, iova, size);
-> +			if (unmapped)
-> +				vfio_unpin_pages_remote(dma, iova,
-> +							phys >> PAGE_SHIFT,
-> +							unmapped >> PAGE_SHIFT,
-> +							true);
-> +			if (WARN_ON_ONCE(unmapped != size))
-> +				break;
->  		}
->  	}
->  
