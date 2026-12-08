@@ -1,52 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713083;
-	b=o6MD4l5HGgAXwWxqVSMLTWVvj92Q8pM1vS8eo/yB/DVAfJZaNlIXksyijvZ0LbF20H/q
-	 kl+QTTeMgWnCCIthShWQQXi4NLXtBCGlZwHv/fdbF2PJw5J34bW528lwHEH4J0Rj05GyF
-	 2/PLdV6T0aGFgULMe2e4jPRML3ilqOgfBUp/7nGaDZfw+rlWdyVuU1y/H9aIoZHzFrABi
-	 fNBLYKPtOdFXJUvtNnqmD4QTAejL/WtQszEem5WeacP5xDkf2HBDPeSiUAV4QeQ9KU0Ue
-	 LLVaW5ShxlOPVxwrGqwQoI/x8n+O9yY5e2wgLouyv3abRfOsf/83Y5pCzzLv2kboehw==
+	t=1796713112;
+	b=le6cIkncNBPAKnu1sxSkZ/8mqdMRNcLxWdASMaD/Rv59nWZ9NUwqPm4BCGwe4WnxO/1G
+	 ZP9N1FOLbdjWnm6jmh2gTieHS7DmYV87VkniIY7wEB8XUGcXpE7XMy0cfWb/BTxO9vzdX
+	 wAccM5AZQNk0sLymmI3qusIt/opl5mFN4tKDVjlYDvL8bDgrrQCFriHlds5BlRpDydrWI
+	 kpwtGJoKx1Ks4GF63cAYkdwrHEX5g8yvk39DgXPJoLHmOjUJXIMRZG8GUPsVkMZEcRCvi
+	 TIHQprxcs5UmAJtYvqaV9/fnlJFckzg0T9keIrWbiDwMbQuEfHAQyIJ5j45XBaifCGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713083;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gRK/VaSYrITBMZOuMMkb8+Jk/9SBrry873C3ygYrLjg=;
-	b=yagUj10T+Dp8Hwj3X59SUst3fWilL37B6tLxcPJVZ+lnoGzvQmfrHBZh+P38FMw1t8G2
-	 P6ejrOQ0sOa+oA+GtDj2oc8GPasF8TFudBuc1w71PSNCOzN021VBb9tlDQMwVPS78i4hr
-	 PQ4vIPWGuollPi/vpr8/+24DaiTEY5uJIo67G5i1DvnpEUVA6Ye6atQXy2IEpMk630qeL
-	 v2N+RliZ/KXEGMfWZIZQiTf+QVD6/DWI4PWUs2LhMGeanu2TEkDG0Bl5BMn6zur8xmV7c
-	 Xn8Z8m4Jr1bdxczWn7Y0wa/AHmdjhF+xOnlr/IvUFoAIcG9ZpIXPM8PeWGUdwOLRXAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713112;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=whYEDvbGNnwlcl+mURAR/bcaDBZ7cvO5E9eKzLFOQp4=;
+	b=WbnICX/s6LRyxkaq+3w2j0x+STt5cRuvSR/rYdWYcLHzB0KXHM3TG8iGm+gzfOSnju6N
+	 OI+k34voJPQHgyW28a2e3GSRonrb8RuUsMAAvmQv7HcbybH2Z4NuvL4XZI7AX7oeaUmCe
+	 hMvV9dhoLYgnYM6vO3T6hJFVr9R5jGv2IR2e8vdolsc75E4balXS7D7auS2bcTttl9xVw
+	 Fg8PdRU961iLLGZ3aSDqg9y3T5iWeuF4JJiKqx90M8jP7B+0wCxI6lv/ght6xe9SnTSqo
+	 EyChjkfX8/OJ2a/+wbPS2D2FfaaAnwWNgzSkvpJm/Bv50JPcg+UBibZR2ksJvuPrskA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WlcT66QF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jq4ZclYS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92383606A31D;
-	Tue,  8 Dec 2026 06:58:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACF6606A31D
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 06:58:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WlcT66QF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6E2C1F0092B;
-	Tue,  8 Dec 2026 06:58:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796713083;
-	bh=gRK/VaSYrITBMZOuMMkb8+Jk/9SBrry873C3ygYrLjg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WlcT66QFl5ifj/yZBvBQ8bcIDzU4g0bdAdRp+V0SZM/Mp+LhT5laownM/0F9WLX2f
-	 8EARWcwA6Bh/UlmN2vpxcgNeXBiqrMTaOrKbuiPURRi5b8E4zsN5+54L/OmtY2qkts
-	 Xf2WWfyEkRRa/YU9ZKywSXIFIZNi/OH0xn2kp0Qg=
-Date: Tue, 8 Dec 2026 15:57:57 +0900
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Lee Jones <lee@kernel.org>
-Cc: Jiri Slaby <jirislaby@kernel.org>, Ingo Molnar <mingo@elte.hu>,
-	Alan Cox <alan@redhat.com>, linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 05/10] serial: 8250: Hold hash_mutex across
- serial_link_irq_chain()
-Message-ID: <2026120822-patriarch-drainage-6701@gregkh>
-References: <20261207165913.619240-1-lee@kernel.org>
- <20261207165913.619240-6-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jq4ZclYS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC2991F0092B
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 06:58:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796713112;
+	bh=whYEDvbGNnwlcl+mURAR/bcaDBZ7cvO5E9eKzLFOQp4=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=jq4ZclYSWDpR6z/XOOt+aFFqx/nU54/eXwnFMMwZbmImutlGU6NwNkC6+os0MVlcn
+	 rjE2CmUUXl/0RZKac0UWQ2gltocbaIVZ3P4c1FlZMUbPX7xCiK0jDpX+R9MqhUYCFM
+	 o41L6T8n4Aq2pwhVY6ENnBZe2GhXb1nNjyel01DQW5ZH8yG/cDYeVwlfP66ec+7yn4
+	 oUhLipKJ82hoGV28png9kOoENtBJfTUVGAHSlDL28wkEcDy+8y8MMvYr/8JNW8PgfO
+	 cVtT8cJ9CnhmRQwlTpuSONHKBp1KMqFg4ImN7uv+ILhXd0LhIeZeepyNc5c+w0Aodd
+	 EQKjCzpVCBI+Q==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id DD9F5198003A;
+	Tue,  8 Dec 2026 01:58:29 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Tue, 08 Dec 2026 01:58:29 -0500
+X-ME-Sender: <xms:lKoXazFjSSa6gq6ogJGEQ72eURVhee-dJNq2k5Bou4MT5YtHEs21rw>
+    <xme:lKoXa7IVGAdFx7eCXWdgdFBKdfc30Bw8psViauiLveMoEqsUKIqpn7lZrkYXfPBoN
+    p46Q8SRVcfwewmr7XQrtxjWHY9LFWayiL9wdFZhx-ruy6XH4N4YlVf1>
+X-ME-Proxy-Cause: dmFkZTEO0N6jjjx3G+kgTmBXJkPk0brMg2jlpn34YSdiqVj/mlDzQ25bkPe25mchYiLypY
+    j2FqciX328WARiL98DVNXyw6QEvGdBf2NfokYdVj0uJcfP+CAV3j5Mbi424PUwVE4php9W
+    Cm39bxeE5BXI31aPXeL9pvoBe/CEU1pLAYqVr3m6qp8Bn9hRpo+7V0/Rou5ZWOl6Cex9wD
+    kJy4iYJHb241PMifDubHKp8I7+5m1LdzGrFLEjwn0O/ASVUVLTuqybIBCu+nTFUN+TF005
+    eQBV0okRXS+OLI8Goe4aeieCIuVh4BNt9Vn356qrHrGIrb9amQmjFTD7o69773AaDas/X0
+    uxWfgQQulw1xK5jwn+z/2uorAQbHjTvIiz70HE3k1N7Mbt1jg2YViG7gsV/dgWHgonCIlP
+    ghhyLQRwrqIE4Dg4Q8G1+JsG2y1lbbU7j3rNiFIcbt9SxrsIwUKlzz2PvDtLY9G7UYr7cD
+    YeVUH068Wl7j/nOs9M1q8DbDo/nPcbWVMpm4y+sJmrdI6WCsuOZAqjptJb1chVhRLx19LK
+    H2t8cgSaFZorjaLDIow5KbJuzs+TXv4jbKzuSSqqnIZmnzVFOqoT0U9ftO8KfMjsGD6svN
+    Z/7ul49/3m/3IEAWfMP3oEUuNysl1A9GHFwJvzLgyxooRCMlVXGbdgEcGB7w
+X-ME-Proxy: <xmx:laoXa5z45pi5Vg8TDn2g1sZ_szhgCMSoU8gbFiqs7LRg0CXiktiesA>
+    <xmx:laoXa3NLXj2a-MwxG5AXSS0_WSFOOCC3Na8VRwFW2fM7EAuQ6lisRA>
+    <xmx:laoXa67vuQoYsw-IGXLghomULGpPUYDQ4v-cbpSakW2FQXusqeWuDA>
+    <xmx:laoXa4NMgRQ7ByQqUWNKQY90WxNArMCFhq_d35Og9xQjWUZF2ogwLQ>
+    <xmx:laoXa4n4I-QkrplsWqSlBXER1rXTJrag2eRJRJ1qO8ETierorYIZVaAX>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id C44C8F80096; Tue,  8 Dec 2026 01:58:28 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,42 +77,36 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207165913.619240-6-lee@kernel.org>
+Date: Tue, 08 Dec 2026 07:58:09 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org
+Message-Id: <c719429b-0449-452b-96be-0871ca7cc86b@app.fastmail.com>
+In-Reply-To: <2026120829-crowd-starving-e247@gregkh>
+References: <8d53eecb-7ca4-45e5-aa7b-9a9c5d4e3cd8@app.fastmail.com>
+ <2026120829-crowd-starving-e247@gregkh>
+Subject: Re: missing backports for 6.12.y
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 04:58:22PM +0000, Lee Jones wrote:
-> serial_get_or_create_irq_info() releases hash_mutex before returning
-> struct irq_info *i to serial_link_irq_chain().  A concurrent
-> serial_unlink_irq_chain() can therefore unlink and kfree(i) before
-> serial_link_irq_chain() locks i->lock, causing a use-after-free, and
-> serial_do_unlink() on request_irq() failure mutates the hash table
-> without holding hash_mutex.
-> 
-> Acquire guard(mutex)(&hash_mutex) at the start of
-> serial_link_irq_chain() and assert it is held in
-> serial_get_or_create_irq_info() and serial_do_unlink().
-> 
-> Fixes: 25db8ad5c567 ("serial, 8250: remove NR_IRQ usage")
-> Closes: https://sashiko.dev/#/bug/linux-a01c121e-7710-47c2-888a-d9a510eb9341
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/tty/serial/8250/8250_core.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/8250/8250_core.c
-> index 42319843cb5b..a14e31d3dd75 100644
-> --- a/drivers/tty/serial/8250/8250_core.c
-> +++ b/drivers/tty/serial/8250/8250_core.c
-> @@ -108,6 +108,8 @@ static irqreturn_t serial8250_interrupt(int irq, void *dev_id)
->   */
->  static void serial_do_unlink(struct irq_info *i, struct uart_8250_port *up)
->  {
-> +	lockdep_assert_held(&hash_mutex);
 
-Shouldn't this also have __must_hold() if this is the case?
 
-thanks,
+On Tue, 8 Dec 2026, at 01:46, Greg KH wrote:
+> On Mon, Dec 07, 2026 at 02:46:23PM +0100, Ard Biesheuvel wrote:
+>> The following patches were backported all the way back to 5.10.y but were
+>> omitted from 6.12.y inadvertently. Please add them there as well.
+>> 
+>> aaf3ed0f4629 efi/libstub: Don't replace an existing LINUX_EFI_MEMRESERVE table
+>
+> This was missing, now queued up.
+>
 
-greg k-h
+Thanks!
+
+>> 4c86b5f3fa78 efi/libstub: arm64: Don't use the platform register x18
+>
+> This was in 6.12.118, so all should be ok.
+>
+> thanksm,
+>
+> greg k-h
