@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.179
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796692961;
-	b=szlu2KB0hJnodpVU5W7uSYPUguM/mqlJIiC3mLIFJ3J0mAGH5Rp4F/6LWiliAWo1PsyF
-	 /VlQmIt5CHKf8lc4xfnOKv/5s+n8vG+TxcS4MAzat9K+Iak45dDAjCgqbdkSwOwljBWMi
-	 HkqpkEpgeNJjSVB+t467CiblzsW1jkZLd7OpYkCUIeAifJOyknzGbnrOWPzl/ggsZFbCk
-	 MY8uFNAiou+o3y7j1oRoVTOmOaYfVLes/NUkJx10lAi7EsNQsCsNtSttx8YNBlPRbZPM2
-	 1HXKROl7+pFb3ZjFTQIaK2+7RiS/ea8IDVtTn/8QiDKZPLdaVBLylSC8qxeK6mpypOg==
+	b=yMdYe/2N4IqodFcnHGmnhK1qghG7HvPM9stEHZOVONAew5JWNdxqRQVi8Xcxtx9583P6
+	 gL4c4Pa9xT1cgpjTCK2osbMZKv8pVazLTKwIImyJojGhtYvO8GGN9L6poTrHPsCAvk9FJ
+	 CaB065u8Yz08EkuKiOWc5S8hATid6WSxkMJnpe2A/fMNWm04YmEXVTk7i4pRkahzrNxiV
+	 2gsRerFlXIc0XZnjrFr9yutSZCTfZRm6yTxgrXb7/13ZzEWNulzoQYbfl1gutBmZvXgEM
+	 oo3N6b8uP2OW9MuuujbgWQULSu21fDWuc6Si3bWKw50BZc3Srgr2V4dtuJEMFqQSbRg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796692961;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=C80jqhv5ZU8O4+EK9nxfxNh3WuDLKaJbmJtMWkPnsGI=;
-	b=pQuYvgumIaNTB7JwYj40LFxZ4NEKHB0MXNA+8w4Js/000rKjaP1uTQ3c1/r5bPmgVziT
-	 tz1q+FGS1/KBgN/ZuHCYTv/lM0P72cUQcdN/lsSp1taYuVB35qFUrdxnus/fJ0oGgxnVK
-	 eQI4pWKtUwKZAO8yOLK+Uym1bW4jPq2WCT6+NWhJ09NqlHYIXUIYtmTIujwhvkJBi9Q7b
-	 z1uSVA2IfzsyXfcAMPak8tZX1A6YF4l7kJqWQgIrGLAUTmBTp9ALC9Hh7ARttgLI7Cdqy
-	 CyCECDHSWK8oFqOsZoPFF6+KKVWlRKA9JcfYbmN10wuYyFBLgodz3crhzYoBIumu7sQ==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZHUw4HxZCAH2mhEQcswaWQVF6GzrqUTC4hgb/1RYRfY=;
+	b=fYyvyrFmHyHd5/I70Vg8sZEhu+QsVreG3whe6Nj+CpxMday6dl8/J6bweOBzTS44NC0x
+	 ckiuHZ2Fj0hA3ttu/2oxzDW32NK4+rgQ6tg86qeC0K4T9oX9/m60v7FGkoO6M1TTX6vo5
+	 HpkCMkRzp5Q3dZA4pacbkQC7Cz+mjvCPBLQS/XdUGng2AvKRV2uM7PVHqzlqEXPsYkN4A
+	 /VxpEtUePwZ96Lc0W5eE5TO9TXgZA/vKAL4vSxae7jmi1I6ZTnXJpLzy7A4+rwZ1alVqB
+	 jKRsjLvPApE/GZrhy9Yw5+FEGYUhbOnm9Eng8dp2Oj2TJ4ZAIz4CvDrY5SCI/0RXm6g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f3ZvxuRK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.179
-Received: from mail-oi1-f179.google.com (mail-oi1-f179.google.com [209.85.167.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwC4EpOW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A412606A330;
+	Tue,  8 Dec 2026 01:22:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwC4EpOW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796692961;
+	b=xpPBziqKatZPTO7rW8RUr4+CUToh+oL+OSrU0oqshKVmBPQ9K0kCMHF1TJTwx9KWsvJF
+	 +PoExsDNozwBjsFfrY5QFUXEH1lqU5LAK0HpfS6ZJVN8G7mZP+YBYXZPMXsVVMfHX1hMI
+	 toWsbIWi12pL3B9vRGIfJPsQGNRfL0yL8WXsoFMtH3ADrowy0/ibeDsJCVWkQXWzv1bnh
+	 OUrok8VBbnIcAv0Sz5Q9erNpMiAMLttTDsfggVUnMqAeslBscWxoQ8aznObqOzNFXnF9K
+	 5adfo9DAmduwH9pv88fB1AK4wy+eO51iD1eCfI4pXE7GGTaQt3wIJnA6e2KRG752Rhg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796692961;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZHUw4HxZCAH2mhEQcswaWQVF6GzrqUTC4hgb/1RYRfY=;
+	b=Qc1JfK6hJaBIHttBhBuSVFpiqoMODkTd20TW8/e+0zjscDfdEg43wDJ67FqIEev8FRtR
+	 1Zp9fK82NPhgpcaEBF3xMRp7hGFB56rMMVupLL/TXboemBXmj0GqLd6Rue2RDLHQsWi+p
+	 9AMJSnRFzq3x5L99QuyvIPVEK76AFPLLkOJlDl7y0W6pD6CXglccwv4vCfUVH/Okj5DgG
+	 rG9hFdT5dLjM6nuyFw5xo32j84mElPxRqc+dkmuaVfu9yxA6blM4tSvOSMzUsVFs6nl4d
+	 ryVas7AtSNREiAZklKYJ9nOCCCLKjIKuZ32jsFrkST6R9z3zwbtDj14JC3Vu//idWrA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F1A606A32D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 01:22:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2F1A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f3ZvxuRK
-Received: by mail-oi1-f179.google.com with SMTP id 5614622812f47-4af81963f35so2643638b6e.0
-        for <stable@vger.kernel.org>; Mon, 07 Dec 2026 17:22:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796692960; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YRQPiQDssSUksCD8hfD5Oh/RXywl+nKdZ6JHpupFVywmxC2LnueRk8oZ8DrdO0t/iP
-         /IV5sbkj0Du4nFBC+PeaQL33hqHVLoMuHUtvcng9hX5+4xiyBAxZwhyd4TdBQZF5T1dh
-         ahRXsmpjPJDUGd0o7fx3QgvJaOoytBgK9t1QEQYcGImBd3x81sZtsbpIG49HTjx9B+33
-         nJHvFzPhsAvfODFYtr6JKOZsSgMzyabvVB/01fQb1f0JjFl0cA5LdxVAJEmSuPaFD77A
-         QQnQVogRMUWvp/t/5a474ODQISrsmtuNHUKsnKyJn/xi/wilB/G95QmW8cgO2ukroGbL
-         jcYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=C80jqhv5ZU8O4+EK9nxfxNh3WuDLKaJbmJtMWkPnsGI=;
-        fh=8eIfq46Xdq8gEdJ79z0oWePmY4Zaq/itfKQ+u077sLk=;
-        b=NQc0wKxBRmWW3Jb637N5YTEiKNs+ADFr/Sv9ZvhCBmV4xpc0GuYVQp687ke07c5pA3
-         MAPzgiovle4gJjntlh4qzpwuxTrGgJOWqn3LHaDfXwSkU+2CW92zXz4KwM34Riyqhy8K
-         FuvMcs0a/f6dBVZvj6oJZmKt5i2sAXdk87c9Nz8xvUKXuWv0A0WSoccVlCqmoPo319rj
-         6u4xG8xCwktu2V2q48dLaQhkCCzGtuPPNVn0PfSikBYNQ8fEQvygmeG3/YFg9vNvbo3E
-         7g/C4YeA4OWkT+ETDK61ydTzai/M6kKZBY+EBFOzOpmx+LMMEz5F1Gx4z1tv9Ph53stQ
-         iEJg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796692960; x=1797297760; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=C80jqhv5ZU8O4+EK9nxfxNh3WuDLKaJbmJtMWkPnsGI=;
-        b=f3ZvxuRK4xtfTOolcYLFSMkhA7rYIxychODzgqQyA7jUWaD13R9Heu2feXMsN2a+Q0
-         NpS4H+nt0YBT5Vix7KHY1nLB/HNrXOzVYe/Hza1Ylm7Em5iexUUBSxLrdv4T+wNcOKCp
-         jwtO/WbjPySZqJAt8u1mmow49SFAavTNbz6d7/M7hdF5xN2fTd+Wqy2CE4TIpYJccsJC
-         bUtRIP1KcP5P2Dhma+CV7ansV5etGsPYODcVFsp6fGDa0wyzZ+LmSZyfECDGSPoQSKGI
-         wP+XEBtECM7mTT6WuoCeS1RMDLUpvRbdSQhlL8ywpehqceB1jUX0azS5lvDKwKMmlhLE
-         Gn/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796692960; x=1797297760;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C80jqhv5ZU8O4+EK9nxfxNh3WuDLKaJbmJtMWkPnsGI=;
-        b=ZTSq2SP58/d2S/sFSGBd9tGr39xsq6Rboonv32o9ZW6XERtMdps9/wjCwyF0XOAA54
-         +fUz1OBX6yaSlqg1r0BQVt2bhfVucPeRmqV+pwEr9AAixIaPhPrkv9OLDwVn/Qizhmzf
-         9wS80qqNX5b/DGiJzcrq556jLhLFsHJWAJpKhocGMdLvU+oph45uCfgsUnqKYa2wJziM
-         jDURSlNpQo3+Jikjl4IWVEXMg74LjkAxpa5QLXInx1C5LqKx0sC/obO0y7WmPzhwMuC7
-         FMsIonHwwV9UzK8zm6Tw+/4q632jWWRteMkpBMcyVI3ILopcAS89iS/3U88fqp4F+uPh
-         wHUA==
-X-Forwarded-Encrypted: i=1; AL+hErGwu1/eUMkx0ckqQS5frA+vxc6v5jKTd5JTC3euRMgEBNP8bvbUwjJwj/o3KIFUvwroadBytzw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/I08x68maZAmBEREdZSKQFVztOYAn66OAd3BrpVaZoFGAI3wEf
-	Fl/B5ONmvuk3mLhDpPpPqjqKZOeZeJELIi1JJCOBBpV1WCguZnGNOY4gVWmjelbUKF5Zb8F1ctr
-	QFMLgMXT95L719EN203g16uEl5BJxvGY=
-X-Gm-Gg: AZFdTZdPbG5lvzdO3OJAoBtLJc2hi3iuQjftVybegLQskIPklQjzfnQDWAMW3wyr5Gn
-	ZqNDbRH4qFrDcD0jm8R4ODUujjRdCRK1Xd485sNrB8qhSJClmrZxP5PSKGHkj7C+3u1WUi1uBN5
-	G6Q+xgYLiEVDxOCCYvn0iYNeAgFEcXGzTcniahbsDPsrsTkRc+RgHp+4eRO/zzPZhAN9AApttgx
-	i7L8UaovY7/E4n7WfvbgYDKyZ8vhSq7RCJgFECUQK4S3/v6hVguiYLmJm37v8PQFcImpDka5dHx
-	YtekConWb2412O4gwIZuMzMzTx2Xa2ZTpKJdE+uFWvzOWdakKrnmwAo3mjIroOtPEgUI/DWxWOz
-	cDFCErV7fHUT8mUw6pJBiKX9UZPAwmpGrSWnC69cSfCsn0VCCsy7AGjxrYW27Qc92riKJXutEU2
-	bBlDezL3J6mvNmU6gFaHzgyg+8Jlv09YTJziNgwnXQwrpScZhy9az+TLBJDafi
-X-Received: by 2002:a05:6808:13c9:b0:55c:127b:b769 with SMTP id
- 5614622812f47-57f20716336mr12231301b6e.32.1796692959657; Mon, 07 Dec 2026
- 17:22:39 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2129B1F00A06;
+	Tue,  8 Dec 2026 01:22:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796692961;
+	bh=ZHUw4HxZCAH2mhEQcswaWQVF6GzrqUTC4hgb/1RYRfY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=FwC4EpOW+92ETi4xUduNpxnE77w2BZ9sf0FxY4qP5aGGywPtifFbsTeLWItzuoH3d
+	 8JMnICKPrPQyI3qTiyp3z/wZfZ4iVIiX1OSKRbSg8jZ6cDRJFuVx2VjDkZf0bJcJhU
+	 aA//2UzN64vXB3ifor92k1v98ZIOrcWrRRewOt23aU37B4A9+WyMSyvETPwaMCPFqE
+	 gltWUBwbomOmIz2r2/ad6nYtcdzIuSjKk9xQgS4zho8gfwVunThmNBBXVMOhl3HNmo
+	 dIdaLVp0bpDoU3ICmBVqKeBuD+vv1A9clbSQ6LRIEg4S30ApXD5UO+i0vuA6YCx/ki
+	 URD1WVEop7UyQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A299D51018;
+	Tue,  8 Dec 2026 01:22:39 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Date: Tue, 08 Dec 2026 02:22:37 +0100
+Subject: [PATCH v6 03/16] ntfs: release delalloc reservations cut off by
+ truncate
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,50 +83,120 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207223647.472703-1-dhavale@google.com>
-In-Reply-To: <20261207223647.472703-1-dhavale@google.com>
-From: Ming Lei <tom.leiming@gmail.com>
-Date: Tue, 8 Dec 2026 02:22:27 +0100
-X-Gm-Features: Aa3M54pZ-le9qWGqO81_Sqc35afF23QWjUF-9TgZhlV5_UZb1MMFTJ-WN-Cxe28
-Message-ID: <CACVXFVPv0+=zJHc5dMiJB6keBErfa2uuafAKPt80Jz1V7-yTBw@mail.gmail.com>
-Subject: Re: [PATCH] ublk: set BLK_MQ_F_STACKING on tag_set
-To: Sandeep Dhavale <dhavale@google.com>
-Cc: Jens Axboe <axboe@kernel.dk>, kernel-team@android.com, stable@vger.kernel.org, 
-	Ming Lei <ming.lei@redhat.com>, linux-block@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-b4-ntfs-delalloc-fixes-v6-3-90dd30989711@proton.me>
+References: <20261208-b4-ntfs-delalloc-fixes-v6-0-90dd30989711@proton.me>
+In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v6-0-90dd30989711@proton.me>
+To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Baolin Liu <liubaolin12138@163.com>
+Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
+ "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
+ linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
+ stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>, 
+ Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3457;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=xsDjC0JUbNvTCUdo+HxDs0yEOrr3835PmH4gBxFzS9g=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzx6NvaJZc82AOOZ3uH63/vOxMmtWF7xaeJDSrFD7l1K
+ lVmXLjbUcrCIMbFICumyNLx/0aIT8i3T8vitPpg5rAygQxh4OIUgIlY6TIyTDI4smEFQ+QxLoWr
+ fy7c+e8tKnHJcv6Vh4KHnj379PXnrS8Mf0WWy/EcXsRolvTwaLKWkYbdraLcAJ39D/Pdzc0/XVw
+ 6gxMA
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 7, 2026 at 11:36=E2=80=AFPM Sandeep Dhavale <dhavale@google.com=
-> wrote:
->
-> ublk_add_tag_set() currently omits BLK_MQ_F_STACKING from tag_set.flags,
-> so blk-mq registers every ublk hardware queue on CPUHP_AP_BLK_MQ_ONLINE.
-> When the last online CPU mapped to a hctx goes offline while requests
-> are still in flight on that hctx, blk-mq waits for all in-flight
-> requests to complete before allowing the CPU to go offline.
->
-> Because ublk requests are completed by a userspace daemon rather than
-> hardware interrupts, the daemon may be unable to make progress while a
-> CPU is being taken offline. For example, on Android systems where
-> snapuserd uses multi-queue ublk to serve virtual A/B OTA snapshots,
-> system suspend freezes userspace (including snapuserd) before
-> freeze_secondary_cpus() takes non-boot CPUs offline. If an asynchronous
-> read (such as readahead) remains in flight on a non-boot hctx when
-> userspace is frozen, taking the last CPU of that hctx offline stalls
-> waiting for the frozen daemon to complete the request until a wakeup
-> event occurs or a hardware watchdog resets the device.
->
-> Like loop and dm-rq, ublk is a virtual driver whose userspace server
-> commonly stacks I/O on top of underlying blk-mq storage devices, has no
-> managed IRQs or per-CPU hardware resources that must be quiesced before
-> CPU hotplug, and can complete in-flight I/O from any online CPU once
-> thawed or rescheduled. Set BLK_MQ_F_STACKING on ub->tag_set.flags so
-> blk-mq skips the CPUHP_AP_BLK_MQ_ONLINE drain callback and lets CPU
-> offline proceed without deadlocking.
+From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-Good catch, and ublk is similar with dm-rq & loop wrt. BLK_MQ_F_STACKING.
+A buffered write into a hole turns the hole into an LCN_DELALLOC run and
+reserves its clusters in vol->dirty_clusters
+(ntfs_write_simple_iomap_begin_non_resident()).  Writeback hands the
+reservation back when ntfs_cluster_alloc() allocates the run.
 
-Reviewed-by: Ming Lei <tom.leiming@gmail.com>
+A truncate that cuts off delalloc runs before writeback drops their
+dirty folios, frees the clusters of the attribute with
+ntfs_cluster_free(), which skips everything that is not a real cluster,
+and removes the runs with ntfs_rl_truncate_nolock().  Nothing gives the
+reservation back, so the free space reported by statfs() and used by
+ntfs_available_clusters_count() shrinks by that many clusters until the
+volume is unmounted.  $Bitmap is not affected.
 
-Thanks,
+Workloads that rewrite files (open(O_TRUNC) + write) or truncate freshly
+written data lose free space quickly: a test that writes, truncates and
+punches holes in six 400 KiB files on a 128 MiB volume sees statfs()
+free space drop from 79 MB to zero in 80 seconds, after which writes
+fail with ENOSPC or come back short.  A 1 MiB buffered write followed by
+ftruncate(fd, 0) and sync leaves 256 (4 KiB) clusters reserved.
+
+Release the reservation of the delalloc runs that the shrink cuts off,
+before the runlist is truncated.
+
+Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+Cc: stable@vger.kernel.org
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+---
+ fs/ntfs/attrib.c | 33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+
+diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+index c192333be83..3f19fd2ec76 100644
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -4420,6 +4420,37 @@ static int ntfs_attr_make_resident(struct ntfs_inode *ni, struct ntfs_attr_searc
+ 	return 0;
+ }
+ 
++/*
++ * ntfs_release_delalloc_from - give back the reservation of delalloc runs
++ * @ni:		non-resident ntfs attribute whose runlist is about to be truncated
++ * @start_vcn:	first vcn that is cut off
++ *
++ * Delayed allocation reserves vol->dirty_clusters for every LCN_DELALLOC
++ * cluster when the buffered write is done and only gives it back when
++ * writeback allocates the clusters.  Runs cut off by a truncate never reach
++ * writeback (their dirty folios are dropped from the page cache), so their
++ * reservation has to be released here or it is lost until unmount.
++ *
++ * The runlist must be mapped completely and locked for writing.
++ */
++static void ntfs_release_delalloc_from(struct ntfs_inode *ni, s64 start_vcn)
++{
++	struct runlist_element *rl = ni->runlist.rl;
++	s64 nr = 0;
++
++	lockdep_assert_held_write(&ni->runlist.lock);
++
++	for (; rl && rl->length; rl++) {
++		if (rl->lcn != LCN_DELALLOC || rl->vcn + rl->length <= start_vcn)
++			continue;
++		nr += rl->vcn + rl->length - max(rl->vcn, start_vcn);
++	}
++	if (!nr)
++		return;
++	ntfs_release_dirty_clusters(ni->vol, nr);
++	ni->i_dealloc_clusters -= min_t(s64, nr, ni->i_dealloc_clusters);
++}
++
+ /*
+  * ntfs_non_resident_attr_shrink - shrink a non-resident, open ntfs attribute
+  * @ni:		non-resident ntfs attribute to shrink
+@@ -4516,6 +4547,8 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+ 		}
+ 		ntfs_attr_put_search_ctx(ctx);
+ 
++		ntfs_release_delalloc_from(ni, first_free_vcn);
++
+ 		/* Truncate the runlist itself. */
+ 		if (ntfs_rl_truncate_nolock(vol, &ni->runlist, first_free_vcn)) {
+ 			/*
+
+-- 
+2.56.1
+
+
