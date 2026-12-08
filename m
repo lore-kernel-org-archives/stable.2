@@ -1,76 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796700126;
-	b=r//bpiG8dVIp2aS4LO6lYCex7s8+sIVv74radpRfQW82E0B3TBz+0/AoR2gPaoLmmnFz
-	 Ix3eN8awz2DkEKWWI00hbDfpHShHqoy7vzeHfYTdNmMC+X1vpCyoO2bMOJuI5LYet+Fha
-	 HcpNXX3BCg/bYT0HyFFX5WvYz2z6w4MNk8+twc/EmiKjHEfvHP8c8ymCqSM5LCRh+YzF9
-	 bI/AVCT4xPq5npzOTweuClqsbGkQJLDwpSEji4YPZw8Jzni3UFG2VM25iewuFlTIQ92R7
-	 ByEiEQopaIXz81dJ3xZuyXszFA19WFu0NuNda96iBLBSC+mQaydgjImPtYJULjjDuPg==
+	t=1796700611;
+	b=eF4AA/+hd1r+w8S08gt+VAKWRXdskyKuMxVlhys2HVDwTGCjJ/9zKouKM1T/zSxqd4WB
+	 6qdQvz6puAJQmHbvbhdGAg1+PTDRiqI6DIKUX8xBO1bHLcP7K4z+ZDjpL1/lb8UxLU0ZR
+	 hLNZ4YWKL8jF4nnvPTd2L2vjxE7Prqgtisl8N9sqE9q/xr0ACZSq/H2QH9/dX3aIiw8Ki
+	 rTn812QH9DWKS+R7iipAkJ/MoDowrz2/YGNbjDIIXX0UtjB9Du+zhuHayoq9I/4KwiYPT
+	 NJrmqOKSyack7ZaI5a2FXZTvkAnwzfYL3iqj+6e4l6MYCwnIazcGnSK33BLBzYhsRJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700126;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Mqe6QA3fiIyVzDT8gs6PbkOTBiMRJGaBFjiFonemhhU=;
-	b=3FtAaZCA/ngZwkbV4lGCNOY8TuA10bYKYWmPhHfiLpdEKlJtXPbvyMzTY+9DeEBwPr5f
-	 tYx+VjTtmSSUrm61XrpvARHYb7UA+G3iltY8oQBwBKOosh/RSk0BgoHgbCo8rjPX+boyE
-	 7CGxUqEvQ+/Ts2tYRqwyKPL/Y7ch1y3Ykv2Mt51elwgqqc0yEte2+uchRTxGU1ubXO0uL
-	 Yqo8MD7XEO4Ob2WHXkE9kvphZqAiMO8Cu4luLpDU65hjCfrxzsv7fwAGX0weX5bmWUbYK
-	 zOWAp+r2HmG0NwZs4+2RaV0FTbcFCYu21p8i+fpCthqq0uobRNVpwNeoN7Q3T9HTAyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796700611;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:References:
+	 Content-Type:To:Message-Id:Cc:Subject:Mime-Version:In-Reply-To:
+	 X-Lms-Return-Path:Content-Transfer-Encoding:Date;
+	bh=FBl3//pzWyXdCKgWDfO0UENvI8rnXs61txzyns1RxJs=;
+	b=XMVXvbE0CTaRZb7/3soz7s2u4os4Q20vVwqeDiCvwVOBrbn+EeoO0oV1JhTI3awm/PQ6
+	 xjToBLryQoQ1M8lBHoKinDizt1zJbxkcMun5AgBVeFrOOEpnb1xUlWzSK9YYcXZKOqaWw
+	 SItCsGaw42IyPLPeV/GUZKJ7Shd0EBMgcXRSmuLykAYKaLqVLHPejiR51XGkUSDtdhEnI
+	 wIS3szIiKt0GYCg/h3Q/xa+J+KmpWbqhN5zbKfvPmE8kqDX35lK0E97hh8khI/n/f/h8S
+	 FVeMJXmOukraSmiuZT+FbYNJnWZaGW7BWZoSLMqVBxVUEzQINk4rN2kc4Y8jRou2IaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FQ77FOSs;
-	arc=none smtp.remote-ip=91.218.175.156
-Received: from mta0.migadu.com (out-156.mta0.migadu.com [91.218.175.156])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kaihong.com;
+	spf=pass smtp.mailfrom=kaihong.com;
+	arc=none smtp.remote-ip=115.124.28.98
+Received: from out28-98.mail.aliyun.com (out28-98.mail.aliyun.com [115.124.28.98])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EAF606A31D
-	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 03:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3EAF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FQ77FOSs
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=0W3O7vpmtzuFq5ctiWrhogAZDnDHC6+Xp9O90tIjaSw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796700124; v=1; x=1797304924;
- b=FQ77FOSsmW/peOuXs/vur5GNeWc/P/9u/x3J2ua6ZJ3xdwQOJckJc4cQDWoFLtScJjoYP9z4
- ryBbuDToacOhwAA6jcQD/UGli9/Pvb7PaLXlJArPHkGZzoBWS27YtXQZJarNJjP9A1K8eIQFvy6
- 3S2kEdLKJPa0hXD+csn1luBU=
-X-Envelope-To: stable@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id dfe318a062e0908a;
-	Tue, 08 Dec 2026 03:22:03 +0000
-X-Mizu-Trace-ID: dfe318a062e0908a
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 8 Dec 2026 11:21:58 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Harry Yoo <harry@kernel.org>, Kairui Song <kasong@tencent.com>,
-	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>, kernel-team@meta.com,
-	linux-mm@kvack.org, cgroups@vger.kernel.org, stable@vger.kernel.org,
-	Chris Down <chris@chrisdown.name>
-Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
- reparenting for all zones
-Message-ID: <axd31pIk6XCEwOsM@fedora>
-References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
- <axctWWujs0DKWQF4@thinkstation>
- <axdh31IhAVHrPvkS@fedora>
- <20261207185951.a0ed404bf5ae3510967811c8@linux-foundation.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B4B606A32D;
+	Tue,  8 Dec 2026 03:30:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31B4B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07628839|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0224452-0.000431395-0.977123;FP=12554799593666110581|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kIv56l2_1796700598;
+Received: from localhost(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kIv56l2_1796700598 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 08 Dec 2026 11:29:59 +0800
+From: "Xiaolei Wang" <wangxiaolei01@kaihong.com>
+References: <20261201090717.2470936-1-wangxiaolei01@kaihong.com> <20261201090717.2470936-2-wangxiaolei01@kaihong.com>
+	<axacgvjxg6M6vZZk@apocalypse>
+Content-Type: text/plain; charset=UTF-8
+To: "Andrea della Porta" <andrea.porta@suse.com>
+Message-Id: <e457d7c64cc913174affb10b272225cc3cbe88a3.2b100a3c.5808.40e5.92bc.07c7fd743b31@feishu.cn>
+Cc: <linusw@kernel.org>, <florian.fainelli@broadcom.com>, 
+	<bcm-kernel-feedback-list@broadcom.com>, <daniel@dragonzap.com>, 
+	<iivanov@suse.de>, <andrea.porta@suse.com>, <phil@raspberrypi.com>, 
+	<linux-gpio@vger.kernel.org>, <linux-rpi-kernel@lists.infradead.org>, 
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>, 
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH v2 1/2] pinctrl: rp1: use raw spinlock for gpio regmap
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,36 +55,97 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207185951.a0ed404bf5ae3510967811c8@linux-foundation.org>
+Mime-Version: 1.0
+In-Reply-To: <axacgvjxg6M6vZZk@apocalypse>
+X-Lms-Return-Path: <lba+16b1779b4+b7d56b+suse.com+wangxiaolei01@kaihong.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 11:29:55 +0800
 
-On 12/07/26 at 06:59pm, Andrew Morton wrote:
-> On Tue, 8 Dec 2026 09:48:15 +0800 Baoquan He <baoquan.he@linux.dev> wrote:
-> 
-> > > Now Sashiko looks happy, good.
-> > > 
-> > > I'm bit less happy because I feel like I'm overcomplicating the fix to
-> > > optimize things prematurely.
-> > 
-> > After fighting with Sashiko for a while, I personally feel that we should
-> > not follow Sashiko's threats and suggestions completely. We need to find a
-> > balance between maintainability, readability, and closing every gap to make
-> > the code bulletproof in theory.
-> 
-> Please yes, it's advisory - don't make undesirable changes just to shut
-> it up.
-> 
-> > Sometimes, when a scenario is very unlikely
-> > to happen in practice but closing it would greatly increase code complexity,
-> > we should have the courage to say no to Sashiko. Personal opinion.
-> 
-> Well.  "unlikely to happen in practice" isn't the threshold nowadays. 
-> Another question is whether LLM-using bad actors who are using
-> LLM-crafted code with 16 CPUs for an hour can hit it and cause trouble
-> when they do so.
+Hi Andrea,
+Thanks for the review,
+> From: "Andrea della Porta"<andrea.porta@suse.com>
+> Date:=C2=A0 Mon, Dec 7, 2026, 19:42
+> Subject:=C2=A0 Re: [PATCH v2 1/2] pinctrl: rp1: use raw spinlock for gpio=
+ regmap
+> To: "Xiaolei Wang"<wangxiaolei01@kaihong.com>
+> Cc: <linusw@kernel.org>, <florian.fainelli@broadcom.com>, <bcm-kernel-fee=
+dback-list@broadcom.com>, <daniel@dragonzap.com>, <iivanov@suse.de>, <andre=
+a.porta@suse.com>, <phil@raspberrypi.com>, <linux-gpio@vger.kernel.org>, <l=
+inux-rpi-kernel@lists.infradead.org>, <linux-arm-kernel@lists.infradead.org=
+>, <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+> Hi Xiaolei,
+>=C2=A0
+> On 09:07 Tue 01 Dec =C2=A0 =C2=A0 , Xiaolei Wang wrote:
+> > The rp1 gpio irq_chip callbacks run in atomic context: irq_set_type()
+> > is called with the irq descriptor's raw spinlock held, and the driver
+> > itself also disables preemption/interrupts while accessing the GPIO
+> > registers. =C2=A0On PREEMPT_RT, however, the gpio regmap is created wit=
+h the
+> > default spinlock_t, which becomes a sleepable rt_spin_lock. =C2=A0Writi=
+ng a
+> > register field from that atomic context therefore attempts to sleep and
+> > triggers a "sleeping function called from invalid context" BUG.
+> >=C2=A0
+> > This is reachable from ordinary userspace: requesting a GPIO line with
+> > an edge trigger through the GPIO cdev ioctl ends up in irq_set_type(),
+> > so any application using edge-detected GPIO lines hits it on an RT
+> > kernel.
+> >=C2=A0
+> > =C2=A0 Call trace:
+> > =C2=A0 =C2=A0__might_resched
+> > =C2=A0 =C2=A0rt_spin_lock
+> > =C2=A0 =C2=A0regmap_lock_spinlock
+> > =C2=A0 =C2=A0regmap_field_update_bits_base
+> > =C2=A0 =C2=A0rp1_gpio_irq_set_type
+> > =C2=A0 =C2=A0__irq_set_trigger
+> > =C2=A0 =C2=A0__setup_irq
+> > =C2=A0 =C2=A0request_threaded_irq
+> > =C2=A0 =C2=A0edge_detector_setup
+> > =C2=A0 =C2=A0linereq_create
+> > =C2=A0 =C2=A0gpio_ioctl
+> >=C2=A0
+> > Make the gpio regmap use a raw spinlock so its lock matches the atomic
+> > contexts the registers are accessed from.
+> >=C2=A0
+> > Fixes: 4732f079cd19 ("pinctrl: rp1: Implement RaspberryPi RP1 gpio supp=
+ort")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
+> > ---
+> > =C2=A0drivers/pinctrl/pinctrl-rp1.c | 1 +
+> > =C2=A01 file changed, 1 insertion(+)
+> >=C2=A0
+> > diff --git a/drivers/pinctrl/pinctrl-rp1.c b/drivers/pinctrl/pinctrl-rp=
+1.c
+> > index dd0e85c2ca33..99566a25ecb4 100644
+> > --- a/drivers/pinctrl/pinctrl-rp1.c
+> > +++ b/drivers/pinctrl/pinctrl-rp1.c
+> > @@ -1693,6 +1693,7 @@ static const struct regmap_config rp1_pinctrl_gpi=
+o_regmap_cfg =3D {
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.rd_table =3D &rp1_gpio_reg_table,
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.name =3D "rp1-gpio",
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.max_register =3D 0xb11c,
+> > + =C2=A0 =C2=A0 =C2=A0 =C2=A0.use_raw_spinlock =3D true,
+>=C2=A0
+> Shouldn't we use .use_raw_spinlock =3D true on rp1_pinctrl_rio_regmap_cfg=
+ as well?
+The rp1 gpio_chip declares .can_sleep =3D false, which promises gpiolib tha=
+t
+the .get()/.set() callbacks may be called from atomic context (hardirq).
 
-Fair enough. Will remember this and quote your saying when we meet the
-case with potential risk. 
+I'll add .use_raw_spinlock =3D true to rp1_pinctrl_rio_regmap_cfg in v3.
+Thanks
+Xiaolei
 
+>=C2=A0
+> Regards,
+> Andrea
+>=C2=A0
+> > =C2=A0};
+> > =C2=A0
+> > =C2=A0static const struct regmap_config rp1_pinctrl_rio_regmap_cfg =3D =
+{
+> > --=C2=A0
+> > 2.34.1
+> >
+>=C2=A0
