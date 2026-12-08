@@ -1,49 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796728474;
-	b=rp3+sY4IZrzEjL15a65FYKx6/P+B2RgF6Qn507vxuWRPyKVGMzUoUpU93pogC6A0fMl9
-	 kgWVpd2YW6HpUaEWh8YW24Qb18nST/EdwDKgRfL+lpuBrZgEElo1jEGau2++SfCNXRvxy
-	 y5gdbfL9mdGxtltGbrj8vOIWhFRw+SMtSx4RTf63eDyiUYzNxElHp66kvUKZftbtrWXGV
-	 UYEvMP0aPoFD0QzkfSbgejMCuy3pPp1lXCg3yATt0wHrblgT1pc3AVWoKA0J6POikudzQ
-	 FyVkKsCQU2mpXy/uMN/9iNjSzBMq19On7PW9gvNEYdzBMmmqTPI/R+cnoXZQd3hC3/Q==
+	t=1796729116;
+	b=W34u43tcNX4/Q9lkhgIWxIfTeXbnSjdNeFHI1GU7Pg+fSgYM12UMNxL/bc6bHsQ9K0c6
+	 P0WXLJUpMmqbfiY8F6WsG6x0UtZcmXtDLnF7Kh4YqBmlm31WRozd0rn4EU8w2xlcZfD1p
+	 lhUnkUvanbU033XWLOZPU4oMk2fIJ2Ck5kX3r+UlhC7HG1nno/jug5Tzeh/Q7Vhon4a1c
+	 TJ+zS/uqYZAeBbLe0phlKfrFZtNp7nlovHmJu6V/rdsRWQzXYoieQLEFjfol9yJPUXcz+
+	 liZCnEN6w6Odb+LQf9aGgOicxIMAD3BuXnjaE9Ap3DKN9+dCSISfQQnCdnxTzNUlKug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796728474;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer;
-	bh=DT56cJrOgORRALAx4k+sIPSJ3qUbS/5DYyQYlMBbZRQ=;
-	b=QiAJJLOztbfuyE4ve80egvpcrXnvZjF+eWgx560YSPxpeizLTbCICxp1bLbosNuDTwH8
-	 OjUEYzQ0sDxehuNHjjdCDzKyTtZz2vGJXyCAAAFIQTBtWB/pE051dT4yR2OjX96h3GqYG
-	 q1Kq4KCy4pm+aqZZtdDtmlxlKuD+A3uOGkS9UfcjOAvMIOVB3gdjLA81rcKicK7wTHsXU
-	 9gRRhVJH/L7tKsZGMrbCGF7/qkd0OLyR73XpleYw8G/If/GJkCllRJFHUR2+tH1RkvjXZ
-	 YeTVRrLdQM1/0phqHf1UBgXTukADemF3t1IY04z6SagF968lyeRplsn3lUAqlLTUjrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729116;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Lh9zEa5J7F2oU+Lh5n7UXOah/3SPq9PTsWb2RfIKxck=;
+	b=lowRr73H21euEjOUGRNfxReiWUNjNXEAWiRX1DIVWS/xMPtISSXhEHA+aNKqsqJRdOco
+	 mt87w9pn8JCJ4IjqTMGzRfTq/ryBdHwWOLpNbunq6whqQwYCohddaA5CW7KrRO/GnnDXq
+	 kyKSo3tAAMWxQ1N365k8eBPMulThlU/vE6Q4GRwghcuDa9d+u4fjoZNvDsiX/RCsPJdWw
+	 yDHfA2zs/nVIjX4wnfsjF6EZB0Xk9t7OwuUHOem26Hyvg/lMy/iRu/Vk2kF3UhVew/Yu9
+	 IkM9HbtC15StNdHX23Y9qoSU7KvyUMEUY0TYGoJGJ36VSmxeclO5856tuSKEWzEoaVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PXYmnkdQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=Px3hZho2;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74DF0606A330;
-	Tue,  8 Dec 2026 11:14:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C962F606A32F
+	for <stable@vger.kernel.org>; Tue,  8 Dec 2026 11:25:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C962F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PXYmnkdQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30F711F00A07;
-	Tue,  8 Dec 2026 11:14:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796728473;
-	bh=DT56cJrOgORRALAx4k+sIPSJ3qUbS/5DYyQYlMBbZRQ=;
-	h=From:Date:Subject:To:Cc;
-	b=PXYmnkdQ0SI7SfpVAtpZFU0RoMDB8v+s8UYrwu5pIVd85EL/vgSYQLte4/32l+K2Q
-	 R1zFtx3FWTnfD3Ce9uMUHJtykkeQvhug0ifFkMe3xCtSx/JpL0R3/F6cXqpR8yZhnB
-	 0UmwXeKhdH931NMvGeN7Zu24GnbKigKCiSdhcWASZknm9K5KPCGdtWNUl6bQmEySbR
-	 KdPwa85c1OGHra878fmM0C8sTcZ3Z4iROdD2JlOrV/rg7tregLWI+ZsVMf35tKD3C0
-	 qQ9chKC78afkQIMDhGSyRGevLqiyaOcFpCZkhPAEqOUv5qYP76yPvaAN8Z/JLhDNhc
-	 ozE4ctmyoQCBA==
-From: "Harry Yoo (Meta)" <harry@kernel.org>
-Date: Tue, 08 Dec 2026 11:14:27 +0000
-Subject: [PATCH mm-hotfixes v3] mm: memcg: always move nr_pages on
- reparenting for all zones
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=Px3hZho2
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e44359a6c7so155537b3a.0
+        for <stable@vger.kernel.org>; Tue, 08 Dec 2026 03:25:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796729115; x=1797333915; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lh9zEa5J7F2oU+Lh5n7UXOah/3SPq9PTsWb2RfIKxck=;
+        b=Px3hZho24fGQoElxgBU9IqU17s5lsRx2de2CxvZ15EZaecoaodtK2k24Gn9zBxo3Lt
+         NPnpqzvYOoDMweuNrmtl3F375G2seeLnGuMGylv4bC7P1ijPQZLOUUEpgFXxqDX7Wrkl
+         S9FMvIZr4sUmtcCh/+DAO2RjHFNNIguyBlPlo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796729115; x=1797333915;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lh9zEa5J7F2oU+Lh5n7UXOah/3SPq9PTsWb2RfIKxck=;
+        b=G8dxgsvR53T1hN0Z05U+xDs7M7eNaCxJtlbE3llQ1jZwMqyLps+Us+DuFmBPKUFqd4
+         VCs18UIXEhmwlPCkeasQT2VihnqaH+RBJmVVbYxSEQuPpI49EiNqQ9xLv8KjunoIbk39
+         jxoSyQhGtjcTf5badnOes6jbL2Glj97U95FU1ctrgZZOD6lwzoa1OmYr5gLcsrbaXm3B
+         QkFz0B6pzhfNu5Kg3xepLuvBqI9lxr8tse0w5w8Lxe/1l9FyiEEwvke4D+digKnJ5PB3
+         UjvBJr6eRDCxy9l1L/Ip7nLvbwVBn8Sr5pR1c6Zh9F50CcKTotVRQkUunfLva6DeNQco
+         6e/w==
+X-Forwarded-Encrypted: i=1; AL+hErHWd2U625ko3ykKGqjPTQvuZOKo6DoobWXgA37gBhWFSeQkddcqAJLnaaGx/L61TUOgZoUaMlc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFoSi6+xqkbFWlwWicLNWCktKmm0pF9PNGXn2kc+WFKnKZh/9og
+	kmrauqZfXPd/Zj2+KrY2J6866fsC0w841YstHHKm2CMGvpy57Dicw1VYhZ4neUa/y9E=
+X-Gm-Gg: AZFdTZeuTsagMuMsGjxad5pRddj3LGyiL3ymocyo9cJd1RzK9+OhJY/eVYJJftpS+6e
+	csksgKh7uNwkbAAmJ4wH/Iu0/dB0L8cyhAsqPUSJ01imyGcC5Eo9rgDg8alJP2CIez37va45wSa
+	FC3GPn4G3hM7RSoUe3XpHPRHkp79gK0Q1rcrTfSaQ7qBXruCgD4IU9O9+VkiC+YYag4eHAe4AoW
+	5/zH1nkHQ/XOu/s3jNLtwfNnwcYd4HnjdZwzzu/tHPOc01ztOEvacwHO5p6NHZ5bRelz9k3GbcN
+	XQJGoxl0C4MhdrRGKq8lgsrFE/EzTUhVqPcvZUUndbib0dpmS4cGKdlpfh4+pWdlAeoC7RfgvJX
+	0pe/GeO/3tiHLbxF6EEU85Eh1XPwVqAQ9uleiPVMe+jpOyBGB/QVUSzFja5HNHadXaRV085zRtY
+	lCd69YdUYZQ96TaFrq4jJfKinhqmW4Oy+s8h9KmiarecnX1yl6JXEmM4NI6mF8Guk0mePSdaKJL
+	xgHZalEbpoKWDuAmmyn6wSPVy5NjoI1vqi8N1c7RpoJaPT8FmoH4jOtMUNuZUglQJswTEEWkCVE
+	j/tNa+OmtBTxthHFMT4VwBiUAeKihb8jMygZKAMripuVmvzb8lFue6mGANKU3I8NtCF+6CtY+Va
+	8zS+0bb5jdooF7qm/dH/Xf/raXwoZvHHF1kItqsB53rqWrwoCW1qNfUganpli2KU/QnrAJhEeU4
+	4PSsw32yPBfA==
+X-Received: by 2002:a17:90b:4990:b0:3b3:a1fc:136e with SMTP id 98e67ed59e1d1-3b5e06ecf3emr11111812a91.58.1796729115111;
+        Tue, 08 Dec 2026 03:25:15 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd2066asm3967827a91.7.2026.12.08.03.25.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 03:25:14 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Johannes Berg <johannes@sipsolutions.net>,
+	linux-wireless@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH wireless v3] wifi: mac80211: mesh: avoid duplicating RSN IE
+Date: Tue,  8 Dec 2026 16:55:10 +0530
+Message-Id: <20261208112510.4039322-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,157 +96,103 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-mglru-reparent-fix-v3-1-d0de7818ba38@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAJLmF2sC/4WOyxKCMAxFf4Xp2jqhSimu/A/HRQsBqrwmBUaH4
- d8tZeVGlyfJPTcLc0gWHbtECyOcrbN95+F0iFhe665CbgvPTICQsYCUt1VDEyccNGE38tK+eHI
- GlFlhkkQB88GB0I+D9Mbaltf9uPN9X7rJPDAfN+12Xls39vQOL8xxCP1qm2MecwMq0wA6k2CuT
- 6QOm2NPVWiYxX+H8A6tTJmCLJWR4suxrusHkfSp3BgBAAA=
-X-Change-ID: 20261207-mglru-reparent-fix-540e69db5580
-To: Andrew Morton <akpm@linux-foundation.org>, 
- Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Johannes Weiner <hannes@cmpxchg.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>
-Cc: kernel-team@meta.com, linux-mm@kvack.org, cgroups@vger.kernel.org, 
- Chris Down <chris@chrisdown.name>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
-When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
-updates after memcg reparenting") made the MGLRU page table walker apply
-its deltas to the first non-dying memcg to make sure they are not lost
-on a child memcg whose memory might have been reparented already.
+ieee80211_mesh_build_beacon() reserves ifmsh->ie_len bytes for the mesh
+setup IEs once, but two helpers copy from them: mesh_add_rsn_ie() copies
+the RSN IE and mesh_add_vendor_ies() copies everything from the first
+vendor IE onward.  If the RSN IE comes after a vendor IE, both copy it.
 
-This implies that the parent of a dying memcg may have inconsistent
-lrugen->nr_pages[] until the child is reparented. The deltas are applied
-to the parent first, and then the child's folios and nr_pages[] are
-moved to the parent at memcg offlining, so the stats become consistent
-again.
+The RSN IE is also copied twice when NL80211_MESH_SETUP_IE is longer
+than 255 bytes, because ifmsh->ie_len is a u8.  If the truncated length
+ends inside an element, ieee80211_ie_split_vendor() returns a position
+past it, the u8 offset in mesh_add_vendor_ies() wraps (256 becomes 0)
+and the whole blob is copied again.  With a 511-byte blob that starts
+with the RSN IE:
 
-However, if either 1) MGLRU is turned off or 2) all memory of a zone is
-offlined while the child memcg waits for offlining with its deltas
-already applied to the parent, nr_pages[] stay inconsistent and will
-never recover. This also leads to inconsistent Active/Inactive LRU stats.
+  BUG: KASAN: slab-out-of-bounds in ieee80211_mesh_build_beacon
+  Write of size 479 at addr ffff8880203ac07b by task poc/9462
+   __asan_memcpy (mm/kasan/shadow.c:106)
+   ieee80211_mesh_build_beacon (net/mac80211/mesh.c:1110)
+   ieee80211_start_mesh (net/mac80211/mesh.c:1187)
+   ieee80211_join_mesh (net/mac80211/cfg.c:3636)
+   __cfg80211_join_mesh (net/wireless/mesh.c:214)
+   nl80211_join_mesh (net/wireless/nl80211.c:15923)
 
-This shows up as a warning in lru_gen_exit_memcg() when freeing the
-child (it triggers even when MGLRU is off) due to a non-zero value
-in lrugen->nr_pages[]:
+Store the length and the offsets derived from it as size_t, as struct
+mesh_setup does, and only look for the RSN IE before the first vendor
+IE.  Peering frames are built by the same two helpers and get the same
+fix.
 
-  WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
-  Workqueue: cgroup_free css_free_rwork_fn
-  RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
-  Call Trace:
-   <TASK>
-   mem_cgroup_css_free+0xc0/0x190
-   css_free_rwork_fn+0x121/0xfa0
-   process_one_work+0x98b/0x18b0
-   worker_thread+0x4e6/0xdb0
-   kthread+0x314/0x3f0
-   ret_from_fork+0x5dc/0x770
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
 
-Fix this by 1) calling lru_gen_reparent_memcg() even when MGLRU is
-turned off, and by 2) walking all zones as pointed out by Sashiko [1].
-
-When MGLRU is off, its folio lists are already empty and only
-nr_pages[] and the active/inactive LRU stats are affected. This adds
-a slight overhead in the reparenting path when MGLRU is
-disabled at runtime. But let's fix the correctness problem and avoid
-optimizing it prematurely with additional complexity.
-
-Skip gens with zero nr_pages[] but only after splicing the list, as
-it may still hold folios of another generation. Document that as well
-as it is not immediately obvious.
-
-Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
+Fixes: 2b5e19677592 ("mac80211: cache mesh beacon")
 Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/linux-mm/sashiko-outbox-253315@kernel.org [1]
-Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
-Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 ---
-This was found while testing Kairui's MGLRU-FG v8 series. The series did
-not introduce the problem but patch 7 made it much easier to reproduce
-the problem as it exposes a new path (folio_mark_accessed()) to the race.
----
-Changes in v3:
-- Call lru_gen_reparent_memcg() also when MGLRU is off instead of
-  adding lru_gen_reparent_size() (Baoquan He, Qi Zheng).
-  - Thanks for voting for a simpler fix! I'm now happy <3
-  - And apologies for causing bit of noise at -rc6.
-- Explain why the !nr_pages check comes after splicing the list (Qi Zheng)
-- Drop tags from Chris Down and Kairui Song as the code has changed,
-  and collect tag from Qi Zheng.
-- Re-tested and confirmed the two cases described in the changelog
-  are resolved.
-- Link to v2: https://patch.msgid.link/20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org
----
- mm/memcontrol.c |  2 ++
- mm/vmscan.c     | 13 ++++++++++---
- 2 files changed, 12 insertions(+), 3 deletions(-)
+v3: fold in "wifi: mac80211: store the mesh IE blob's length without
+truncating it", so this no longer depends on it, and drop the clamp
+(Sashiko review).  New subject.
+v2: https://lore.kernel.org/r/20261125043805.883952-1-piyus@iiitd.ac.in/
+Tested with KASAN on d70570cf8003 (mac80211 as in mainline c3500c5ef648):
+two 511-byte layouts and one with the RSN IE after a vendor IE wrote past
+the beacon in 9 of 9 runs before, v2 in 6 of 6 of the 511-byte ones, this
+patch in 0 of 9; a control ran clean on all three.
 
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index ec5acc3f8303..5f067a8e7e42 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -313,6 +313,8 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
- 			lru_gen_reparent_memcg(memcg, parent, nid);
- 		} else {
- 			lru_reparent_memcg(memcg, parent, nid);
-+			/* MGLRU may have left nr_pages[] behind */
-+			lru_gen_reparent_memcg(memcg, parent, nid);
- 		}
- 
- 		objcg = __memcg_reparent_objcgs(memcg, parent, nid);
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index a44cdbb30569..5fa48a903eed 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4772,13 +4772,19 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec
- 
- 	for (gen = 0; gen < MAX_NR_GENS; gen++) {
- 		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
--		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
--		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
-+		int child_lru_active, parent_lru_active;
- 
- 		/* Assuming that child pages are colder than parent pages */
- 		list_splice_tail_init(&child_lrugen->folios[gen][type][zone],
- 				      &parent_lrugen->folios[gen][type][zone]);
- 
-+		/* nr_pages can be 0 while the list holds folios of another gen */
-+		if (!nr_pages)
-+			continue;
-+
-+		child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
-+		parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
-+
- 		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
- 		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
- 			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
-@@ -4800,7 +4806,8 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
- 	child_lruvec = get_lruvec(memcg, nid);
- 	parent_lruvec = get_lruvec(parent, nid);
- 
--	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
-+	/* Walk all zones as unmanaged zones may still have nonzero nr_pages[] */
-+	for (zid = 0; zid < MAX_NR_ZONES; zid++)
- 		for (type = 0; type < ANON_AND_FILE; type++)
- 			__lru_gen_reparent_memcg(child_lruvec, parent_lruvec, zid, type);
- 
+ net/mac80211/ieee80211_i.h |  2 +-
+ net/mac80211/mesh.c        | 12 ++++++++----
+ 2 files changed, 9 insertions(+), 5 deletions(-)
 
----
-base-commit: 1bf8555f485409fa2e71c110155a355c07664f94
-change-id: 20261207-mglru-reparent-fix-540e69db5580
-
-Best regards,
---  
-Cheers,
-Harry / Hyeonggon
+diff --git a/net/mac80211/ieee80211_i.h b/net/mac80211/ieee80211_i.h
+index 7a64aef6890d..e0f1bc0a618f 100644
+--- a/net/mac80211/ieee80211_i.h
++++ b/net/mac80211/ieee80211_i.h
+@@ -826,7 +826,7 @@ struct ieee80211_if_mesh {
+ 	int num_gates;
+ 	struct beacon_data __rcu *beacon;
+ 	const u8 *ie;
+-	u8 ie_len;
++	size_t ie_len;
+ 	enum {
+ 		IEEE80211_MESH_SEC_NONE = 0x0,
+ 		IEEE80211_MESH_SEC_AUTHED = 0x1,
+diff --git a/net/mac80211/mesh.c b/net/mac80211/mesh.c
+index 8f8814125375..5259c27567a9 100644
+--- a/net/mac80211/mesh.c
++++ b/net/mac80211/mesh.c
+@@ -354,7 +354,7 @@ int mesh_add_vendor_ies(struct ieee80211_sub_if_data *sdata,
+ 			struct sk_buff *skb)
+ {
+ 	struct ieee80211_if_mesh *ifmsh = &sdata->u.mesh;
+-	u8 offset, len;
++	size_t offset, len;
+ 	const u8 *data;
+ 
+ 	if (!ifmsh->ie || !ifmsh->ie_len)
+@@ -377,14 +377,18 @@ int mesh_add_vendor_ies(struct ieee80211_sub_if_data *sdata,
+ int mesh_add_rsn_ie(struct ieee80211_sub_if_data *sdata, struct sk_buff *skb)
+ {
+ 	struct ieee80211_if_mesh *ifmsh = &sdata->u.mesh;
+-	u8 len = 0;
++	size_t prefix, len;
+ 	const u8 *data;
+ 
+ 	if (!ifmsh->ie || !ifmsh->ie_len)
+ 		return 0;
+ 
+-	/* find RSN IE */
+-	data = cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, ifmsh->ie_len);
++	/*
++	 * Only search before the first vendor IE: mesh_add_vendor_ies()
++	 * copies everything from that point onward.
++	 */
++	prefix = ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0);
++	data = cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, prefix);
+ 	if (!data)
+ 		return 0;
+ 
+-- 
+2.34.1
 
